@@ -24942,9 +24942,10 @@
       ]
     },
     "ordinary-low-dimensional-compactification--boundary-interior-charts": {
-      "nodeSha256": "fe05f8e249751909c7a1697cf89c121658e2ad141519efd7f78bdb43e61d3fbc",
+      "nodeSha256": "3ef16ca59cee9f23ceb045e65b4001bd0d4db51bf4efea2e95a33806153b33c9",
       "reviewBasis": [
-        "blueprintSplit025"
+        "blueprintSplit025",
+        "nativeInteriorChartsD032"
       ],
       "sourceChecks": [
         {
@@ -24967,6 +24968,69 @@
           "line": 30,
           "materialHypotheses": "An input: regular-zero coordinates of the sliced zero sets.",
           "role": "statement"
+        },
+        {
+          "path": "JainFirst/Unconditional/NativeInteriorCharts/LocalDimension.lean",
+          "declaration": "localOpenModel_real_iff_finrank_eq_one",
+          "line": 40,
+          "materialHypotheses": "Finite-dimensional local model and its original topology; the converse uses invariance of dimension.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/NativeInteriorCharts/ClassOpen.lean",
+          "declaration": "exists_close_native_full_class_eq",
+          "line": 45,
+          "materialHypotheses": "Compact ambient manifold M, compact boundary sets L a and L b, and the supplied SquareNeighborhoodRetracts M W (L a) (L b); the original compactified strip maps keep the same full ordered input and output chords.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/NativeInteriorCharts/ChartIndex.lean",
+          "declaration": "localIntervalAt_zero_iff_full_index_two",
+          "line": 40,
+          "materialHypotheses": "The same realized regular phase slice, onto full derivative and original sliced index drop give both interval/index directions.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/NativeInteriorCharts/BaseRank.lean",
+          "declaration": "baseExterior_full_index_eq_retained_product",
+          "line": 45,
+          "materialHypotheses": "The same OriginalLocalPacket and retained base product Q; (P.data empty).hamiltonian equals (mixedStageRoundData axes').hamiltonian; the supplied CompletedPhysicalSection for that same strip and weight has a Fredholm and surjective linearization.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/NativeInteriorCharts/ProperStratum.lean",
+          "declaration": "properStageFullIndexTwoClassHomeomorph",
+          "line": 78,
+          "materialHypotheses": "The retained P, original StageWeight and AllStripsRegular witness; the index is the literal selectedSection index.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/NativeInteriorCharts/BaseStratum.lean",
+          "declaration": "baseStageFullIndexTwoClassHomeomorph",
+          "line": 84,
+          "materialHypotheses": "The same original local packet, original positive weight, BaseModelWeightCap and bound, with the caller's exact retained product choices.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/NativeInteriorCharts/RetainedTrineStratum.lean",
+          "declaration": "retainedTrineFullIndexTwoClassHomeomorph",
+          "line": 174,
+          "materialHypotheses": "The original F/aL/full chord pair/class and OriginalLocalPacket at the same weight; the full index is certified on the actual spatial section.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/NativeInteriorCharts/Selected.lean",
+          "declaration": "retainedSelectedInteriorHomeomorphisms",
+          "line": 45,
+          "materialHypotheses": "One supplied P, hw, Qbase, hRegular, full hPacket, hCap and hdelta-cap are reused in all proper/base/local-S consumers; the common initial selection remains an explicit prerequisite.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/NativeInteriorCharts/ConsumerD032.lean",
+          "declaration": "stripPoint_mem_stage_native_class_subspace",
+          "line": 52,
+          "materialHypotheses": "The original full signed class uses mixedStagePairClassMap at every stage, including empty; companion readbacks retain both original unary quotient directions.",
+          "role": "proof"
         }
       ]
     },
@@ -59839,7 +59903,8 @@
     "evidence/collared-class-c70e/verification.json": "943abb88f9d4ec88ff9e65f880c0bf9eca940b13d0978dbf62f8962aa9f36b0e",
     "evidence/continuation-class-constancy-577a/accepted/independent-acceptance.json": "90cd158e1547092b68fc000a1ea87e3bf6eb56f76cf07bd37d6445609283826a",
     "evidence/continuation-class-constancy-577a/accepted/producer-manifest.json": "d716e43e2451f50d32f6b0d50c19214bc81de1e661e1711887ca67e708269e5b",
-    "evidence/continuation-class-constancy-577a/mathematical-review.md": "c8cc2bbd7c9e8d93b3ba50507b96d12778a7ea46b69d5acee01e223de0ca9964"
+    "evidence/continuation-class-constancy-577a/mathematical-review.md": "c8cc2bbd7c9e8d93b3ba50507b96d12778a7ea46b69d5acee01e223de0ca9964",
+    "evidence/native-interior-charts-d032/acceptance.json": "e594ec81dfaae9a8d9b3c246220bfabf12ef4536334b1768d0259a802aea1974"
   },
   "schema": "jain-first.complete-blueprint-source-audit.v1",
   "scope": "Complete source/hypothesis/dependency/status/atomicity/witness/relevance audit of every original active action, followed by independent repair review. No fresh whole-project Lean replay.",
@@ -63128,7 +63193,43 @@
     "JainFirst/Unconditional/ContinuationJets/Paper.lean": "c849bfec7ab50972476c90d194fc145f8dee15edb3bb1d0027176a64d134522f",
     "JainFirst/Unconditional/ContinuationJets/PaperClosedLabels.lean": "13c2942591d1a4f15a2380e5de1e17d8bf144bee2979fb9ec1694efd858628be",
     "JainFirst/Unconditional/ContinuationJets/RetainedFamilies.lean": "de40a182ca8a9b8448f149818bb9a8a4b431d24b3d3097b4ad8079704a77dcf5",
-    "JainFirst/Unconditional/ContinuationJets/ApplicationAudit.lean": "2bcb31365ae0583c97ad679af3df78a57706c58a702c642e3a64e9490cb262b1"
+    "JainFirst/Unconditional/ContinuationJets/ApplicationAudit.lean": "2bcb31365ae0583c97ad679af3df78a57706c58a702c642e3a64e9490cb262b1",
+    "JainFirst/Unconditional/NativeInteriorCharts/AuditD032.lean": "38b7b4db406f3338ebd52d1f125eeb5c645f7f5f427445cc71aa8c0a73d6aa2e",
+    "JainFirst/Unconditional/NativeInteriorCharts/BaseForwardPhysicalCore.lean": "50a1b8e4dae09f5d9c0f01b1eb96d001df484835f575e996870cf1eee58407e0",
+    "JainFirst/Unconditional/NativeInteriorCharts/BaseRank.lean": "0bba43e28c2eb6d86467503a2fa1897f82600bb815ecd17d2a1ceaddf6ed46c4",
+    "JainFirst/Unconditional/NativeInteriorCharts/BaseRankUpper.lean": "ca7f52cd7b2a233a457092d7b22d0659076c5bd7a1b0c8f8e9130178c37ae4a8",
+    "JainFirst/Unconditional/NativeInteriorCharts/BaseSlice.lean": "883d2f879a7eb9129a9cdbc0bba6f6b3829c839e8e886ccc758fb27c999050d5",
+    "JainFirst/Unconditional/NativeInteriorCharts/BaseStratum.lean": "646cf0fd44a02194ccab83f50a436ccc4ab54e11b14c2cbade41e05273de819a",
+    "JainFirst/Unconditional/NativeInteriorCharts/ChartIndex.lean": "be5f16156f5c04a6f6f2b7608a3dd38b662ca83ea9d3f3a87c5a1471edb33d14",
+    "JainFirst/Unconditional/NativeInteriorCharts/ClassOpen.lean": "0fcef573eb0a753ca40b78fe07e03c84b4bbccfa80031e23c48145881b2ac9f1",
+    "JainFirst/Unconditional/NativeInteriorCharts/ConsumerD032.lean": "a2201fb2b4fffe6a20e040026a83530f03a901cdc2c01a1f7ff9706eea3cd226",
+    "JainFirst/Unconditional/NativeInteriorCharts/LocalDimension.lean": "8083a8234f7f403e039d1b402e62ebee8a66e4fa0628ca1c61a4dedf755f1fd9",
+    "JainFirst/Unconditional/NativeInteriorCharts/OpenChart.lean": "45ce4039a487bc921cfa699562ef076138292a3cbb2663f6b40aa99310b7397c",
+    "JainFirst/Unconditional/NativeInteriorCharts/Ordinary.lean": "84e1ee8ec7e361a9b3383603266476b9f229f4978f1b30f3e7934b0088cf019a",
+    "JainFirst/Unconditional/NativeInteriorCharts/ProperSlice.lean": "cb925c7c885deb571e6c0411bd70236a8fef1c5bbe1dc8c92d54a320f0b45d78",
+    "JainFirst/Unconditional/NativeInteriorCharts/ProperStratum.lean": "b3d56895ca5ed65021f71ed73c3299331b74653a2d8afc9a81545c77e44cc4cf",
+    "JainFirst/Unconditional/NativeInteriorCharts/RetainedTrineChart.lean": "0b966313e8c38091474d2caaf5e1db0af05ae0e9eb358960f63a63ae00426a95",
+    "JainFirst/Unconditional/NativeInteriorCharts/RetainedTrineStratum.lean": "0dd90c010b3d90c83e046bf28989bc754e3d2dfd157c3a390fa1d2345c44328d",
+    "JainFirst/Unconditional/NativeInteriorCharts/Selected.lean": "5766ef495460f1cc867d6d3ff1b7b6d9780abf505a051e829a3069c0c055c16b",
+    "JainFirst/Unconditional/NativeInteriorCharts/StageClass.lean": "d9b209fcdf75790a0444537c15254d1b6be151cdf66873f3cf22caf6c8160300",
+    "JainFirst/Unconditional/NativeInteriorCharts/StratumTransport.lean": "5bb8c12d942ad330a3d84c04622d80354c408f4c2d3cf60ef383db4f49f38c9d",
+    "docs/validation/native-interior-charts-d032/actual-original-contract-review-d032.json": "838c02c1a277fe1e100728420fcda652251027a3a508454b17a954d1b03716a9",
+    "docs/validation/native-interior-charts-d032/actual-original-contract-review-d032.md": "dd4879af189ddf2521acc932bf2dd1ec87ba8e694ad573f417764600c7ad1661",
+    "docs/validation/native-interior-charts-d032/actual-source-contract-check-d032.json": "439f26398024793277b5d2d4fdab074243502f4527c7275d863066e5a132b0a4",
+    "docs/validation/native-interior-charts-d032/actual-source-closure-map-d032.json.gz": "72afe80a2dea42997219be1f69fb55e4290389c3a0f191b8974083ca3343747e",
+    "docs/validation/native-interior-charts-d032/actual-source-closure-map-d032.json.gz.json": "2b3faeb47ac72c3f1304ba7da95e7a639aad157abeb67d3058ede3526bbff2d2",
+    "docs/validation/native-interior-charts-d032/actual-compiler-review-d032/actual-compiler-review.json": "f434db76b7dfad29849a535ef04d1ffbf1857c59fc785a5a491a8864e09b9686",
+    "docs/validation/native-interior-charts-d032/actual-compiler-review-d032/review_actual_compiler_records.py": "145bd9299bf4cd759000a5d6a74fa1cbaec34ffc7f720ba09d48a2b2ad5d89de",
+    "docs/validation/native-interior-charts-d032/actual-compiler-review-d032/materialization-independent-review.json": "71c08c3a36924122b3c1bb1e8adca45ad6ada67d23e52b77b4854580aee76d2b",
+    "docs/validation/native-interior-charts-d032/actual-mathematical-review-d032.md": "184c59f488c3d4a8e8f1e581daf3d9b1f19bcd7357efe55bb1b5bce3478e3eb4",
+    "docs/validation/native-interior-charts-d032/actual-audit-observation-d032.json": "f3fb80d311de5c06f6471f42eb16e3b6ae49b9d5e00957eb90f74f8a48cf8fcf",
+    "docs/validation/native-interior-charts-d032/actual-audit-recount-d032.py": "9f679401cbbc878a04667d970f0ddeaf42a254259b78e3727ecb6a466122b39e",
+    "blueprint/evidence/native-interior-charts-d032/scoped-success-48373133683-1/transport-review.json": "8dfb7a820a6e296d84cf5387fb6a0d3832c1c0ff0180c2ca7704b9b5146c2dd9",
+    "docs/validation/native-interior-charts-d032/actual-original-contract-acceptance-d032.json": "b1d1c1c9ef2ed7669c7fdd54016cd9e31ef9186df2893b8a279614bd9d5b4cb7",
+    "docs/validation/native-interior-charts-d032/actual-original-contract-acceptance-d032.md": "3650a055ffde577502cada9122a8a8b5450b591125fc4034cc24b9bb3c8d43c0",
+    "docs/validation/native-interior-charts-d032/pr151-selected-packet-interface-review-d032.md": "f2d56525e12ba1bbb90b0eb17189862026101f7722eb480eb95005a194fa6400",
+    "docs/validation/native-interior-charts-d032/disc-norm-applicability-d032.md": "669102543a1c5d882f021d52d7bd0b8434a747b76f04c5c635b68b6a42114b30",
+    "docs/validation/native-interior-charts-d032/base-chain-disc-norm-applicability-d032.md": "829776a979257ccf89af01db740dd24d8d8a292bc6fc9d0be6fecd67b96b46d8"
   },
   "stageCoherentCorrections": {
     "date": "2026-12-06",
@@ -63346,8 +63447,8 @@
   },
   "statusCounts": {
     "proved": 608,
-    "open": 172,
-    "conditional": 11
+    "open": 171,
+    "conditional": 12
   },
   "trineCoherentCorrections": {
     "date": "2026-12-06",
@@ -65850,5 +65951,224 @@
     "arrowsRemoved": 0,
     "providerArtifactURL": "https://api.github.com/repos/gexahedron/unit-vector-flows-lean/actions/artifacts/16311777131",
     "binaryReplicaAcceptance": "not claimed by this receipt; original provider ZIP and durable readable evidence are source-bound"
+  },
+  "nativeInteriorChartsD032": {
+    "schema": "native-interior-actual-acceptance-d032/v1",
+    "action": "ordinary-low-dimensional-compactification--boundary-interior-charts",
+    "status": "conditional",
+    "nodeSha256": "3ef16ca59cee9f23ceb045e65b4001bd0d4db51bf4efea2e95a33806153b33c9",
+    "accepted_scope": "The original interior-stratum identification on its unchanged supplied data and assumptions. The unresolved original joint selected-packet application is explicit; no selector/global-conjecture acceptance.",
+    "original_statement_and_assumptions_preserved": true,
+    "ordered_original_prerequisites": [
+      "ordinary-low-dimensional-compactification--native-geometry",
+      "mixed-regularity--native-quotient-coverage",
+      "mixed-regularity--base-native-quotient-coverage",
+      "varying-vertex-data--native-quotient-coverage",
+      "local-index-gluing--proper-stage",
+      "local-index-gluing--base-stage",
+      "ordinary-low-dimensional-compactification--trine-compactness-selection"
+    ],
+    "conditionalOn": [
+      {
+        "node": "ordinary-low-dimensional-compactification--trine-compactness-selection",
+        "hypothesis": "One common initial ordinary packet is supplied at the fixed graph, generic axes and local parameter: the same F, aL, rate and original positive delta meet the original height/base bounds and all three datum-independent local-S compactness caps, retain the full OriginalLocalPacket, local index system S, selected-chain, critical concentration-alternative and relative-chain conclusions, and retain the universal ordinary-stage/base conclusions with the same gap, hAcc and hOff. Choose the ordinary member P once within that fixed F/aL/delta family using the existing all-strip regularity result; retain its StageWeight and AllStripsRegular witnesses and the exact products Qbase i o u = retainedBaseProductChoice G phi F aL P hAcc hOff i o u. All downstream consumers use this same P, S, F, aL, delta, retained products and original source charts. No later datum/weight/member reselection or new base-chart choice is included in this premise."
+      }
+    ],
+    "proof_head": "e0c40ba3bd9495f53750c074550e77c5d20307a0",
+    "checked_integration": "a00ab7760efa6ae715e366a0757c2ba2f44e5018",
+    "checked_base": "53cb74c56ca869acc0db338fcf8856d998e4b278",
+    "proof_run": 48373133683,
+    "proof_attempt": 1,
+    "artifact_id": 16327771620,
+    "original_zip_bytes": 11379747,
+    "original_zip_sha256": "5682c8cc91fc38fb4d98608f803addcac1b4462bfecb44eac92a42d166584040",
+    "original_zip_parts_manifest": "blueprint/evidence/native-interior-charts-d032/scoped-success-48373133683-1/original-artifact.zip.parts.json",
+    "hosted_evidence_report": "blueprint/evidence/native-interior-charts-d032/scoped-success-48373133683-1/evidence-review.json",
+    "fresh_compiler_counts": {
+      "record": "actual-compiler-review-d032/actual-compiler-review.json",
+      "record_sha256": "f434db76b7dfad29849a535ef04d1ffbf1857c59fc785a5a491a8864e09b9686",
+      "reviewer_sha256": "145bd9299bf4cd759000a5d6a74fa1cbaec34ffc7f720ba09d48a2b2ad5d89de",
+      "fresh_roots": 19,
+      "physical_owned_companions": 114,
+      "owned_import_edges": 42,
+      "input_bindings": 1178,
+      "preceding_fresh_owned_bindings": 252,
+      "inherited_project_bindings": 715,
+      "external_bindings": 211,
+      "cross_root_hash_conflicts": 0,
+      "verdict": "Actual compiler portion accepted by separate reviewer."
+    },
+    "actual_audit_counts": {
+      "public_heads": 48,
+      "public_kernel_kinds": {
+        "theorem": 31,
+        "definition": 15,
+        "inductive": 1,
+        "constructor": 1
+      },
+      "expanded_bodies": 18,
+      "expanded_definition_bodies": 15,
+      "expanded_instance_proofs": 3,
+      "implementation_origins": 18,
+      "all_originating_declarations": 252,
+      "private_declarations": 157,
+      "exported_declarations": 95,
+      "raw_structured_log_rows": 337,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "all_nonstandard_axioms_rejected": true,
+      "complete_original_audit_log_bytes": 193575,
+      "complete_original_audit_log_sha256": "b0cfd92ff55ad518b4a77079af423a637e37e582a8128491a108fc4f4b69f197"
+    },
+    "actual_project_source_closure": {
+      "modules": 3446,
+      "canonical_sha256": "bfc7fc1874c1ba470bfc135f98d4e4eec82d64e2cd9203738b61cfe905618ff0",
+      "record": "docs/validation/native-interior-charts-d032/actual-source-closure-map-d032.json.gz"
+    },
+    "publication_baseline": "50c24c40ff53e54f04e15dab9b662c443c7c693a",
+    "inherited_implementation_credit": "Seventeen unchanged released implementation modules are prior work; D032 adds six literal consumer readbacks and the actual acceptance/audit evidence.",
+    "implementation_and_audit_sources": [
+      "JainFirst/Unconditional/NativeInteriorCharts/AuditD032.lean",
+      "JainFirst/Unconditional/NativeInteriorCharts/BaseForwardPhysicalCore.lean",
+      "JainFirst/Unconditional/NativeInteriorCharts/BaseRank.lean",
+      "JainFirst/Unconditional/NativeInteriorCharts/BaseRankUpper.lean",
+      "JainFirst/Unconditional/NativeInteriorCharts/BaseSlice.lean",
+      "JainFirst/Unconditional/NativeInteriorCharts/BaseStratum.lean",
+      "JainFirst/Unconditional/NativeInteriorCharts/ChartIndex.lean",
+      "JainFirst/Unconditional/NativeInteriorCharts/ClassOpen.lean",
+      "JainFirst/Unconditional/NativeInteriorCharts/ConsumerD032.lean",
+      "JainFirst/Unconditional/NativeInteriorCharts/LocalDimension.lean",
+      "JainFirst/Unconditional/NativeInteriorCharts/OpenChart.lean",
+      "JainFirst/Unconditional/NativeInteriorCharts/Ordinary.lean",
+      "JainFirst/Unconditional/NativeInteriorCharts/ProperSlice.lean",
+      "JainFirst/Unconditional/NativeInteriorCharts/ProperStratum.lean",
+      "JainFirst/Unconditional/NativeInteriorCharts/RetainedTrineChart.lean",
+      "JainFirst/Unconditional/NativeInteriorCharts/RetainedTrineStratum.lean",
+      "JainFirst/Unconditional/NativeInteriorCharts/Selected.lean",
+      "JainFirst/Unconditional/NativeInteriorCharts/StageClass.lean",
+      "JainFirst/Unconditional/NativeInteriorCharts/StratumTransport.lean"
+    ],
+    "accepted_review_files": {
+      "docs/validation/native-interior-charts-d032/actual-original-contract-review-d032.json": {
+        "bytes": 13503,
+        "sha256": "838c02c1a277fe1e100728420fcda652251027a3a508454b17a954d1b03716a9"
+      },
+      "docs/validation/native-interior-charts-d032/actual-original-contract-review-d032.md": {
+        "bytes": 5994,
+        "sha256": "dd4879af189ddf2521acc932bf2dd1ec87ba8e694ad573f417764600c7ad1661"
+      },
+      "docs/validation/native-interior-charts-d032/actual-source-contract-check-d032.json": {
+        "bytes": 502183,
+        "sha256": "439f26398024793277b5d2d4fdab074243502f4527c7275d863066e5a132b0a4"
+      },
+      "docs/validation/native-interior-charts-d032/actual-source-closure-map-d032.json.gz": {
+        "bytes": 164731,
+        "sha256": "72afe80a2dea42997219be1f69fb55e4290389c3a0f191b8974083ca3343747e"
+      },
+      "docs/validation/native-interior-charts-d032/actual-source-closure-map-d032.json.gz.json": {
+        "bytes": 910,
+        "sha256": "2b3faeb47ac72c3f1304ba7da95e7a639aad157abeb67d3058ede3526bbff2d2"
+      },
+      "docs/validation/native-interior-charts-d032/actual-compiler-review-d032/actual-compiler-review.json": {
+        "bytes": 45318,
+        "sha256": "f434db76b7dfad29849a535ef04d1ffbf1857c59fc785a5a491a8864e09b9686"
+      },
+      "docs/validation/native-interior-charts-d032/actual-compiler-review-d032/review_actual_compiler_records.py": {
+        "bytes": 19995,
+        "sha256": "145bd9299bf4cd759000a5d6a74fa1cbaec34ffc7f720ba09d48a2b2ad5d89de"
+      },
+      "docs/validation/native-interior-charts-d032/actual-compiler-review-d032/materialization-independent-review.json": {
+        "bytes": 7381,
+        "sha256": "71c08c3a36924122b3c1bb1e8adca45ad6ada67d23e52b77b4854580aee76d2b"
+      },
+      "docs/validation/native-interior-charts-d032/actual-mathematical-review-d032.md": {
+        "bytes": 15331,
+        "sha256": "184c59f488c3d4a8e8f1e581daf3d9b1f19bcd7357efe55bb1b5bce3478e3eb4"
+      },
+      "docs/validation/native-interior-charts-d032/actual-audit-observation-d032.json": {
+        "bytes": 36062,
+        "sha256": "f3fb80d311de5c06f6471f42eb16e3b6ae49b9d5e00957eb90f74f8a48cf8fcf"
+      },
+      "docs/validation/native-interior-charts-d032/actual-audit-recount-d032.py": {
+        "bytes": 12342,
+        "sha256": "9f679401cbbc878a04667d970f0ddeaf42a254259b78e3727ecb6a466122b39e"
+      },
+      "blueprint/evidence/native-interior-charts-d032/scoped-success-48373133683-1/transport-review.json": {
+        "bytes": 14567,
+        "sha256": "8dfb7a820a6e296d84cf5387fb6a0d3832c1c0ff0180c2ca7704b9b5146c2dd9"
+      },
+      "docs/validation/native-interior-charts-d032/actual-original-contract-acceptance-d032.json": {
+        "bytes": 10153,
+        "sha256": "b1d1c1c9ef2ed7669c7fdd54016cd9e31ef9186df2893b8a279614bd9d5b4cb7"
+      },
+      "docs/validation/native-interior-charts-d032/actual-original-contract-acceptance-d032.md": {
+        "bytes": 5794,
+        "sha256": "3650a055ffde577502cada9122a8a8b5450b591125fc4034cc24b9bb3c8d43c0"
+      },
+      "docs/validation/native-interior-charts-d032/pr151-selected-packet-interface-review-d032.md": {
+        "bytes": 7164,
+        "sha256": "f2d56525e12ba1bbb90b0eb17189862026101f7722eb480eb95005a194fa6400"
+      },
+      "docs/validation/native-interior-charts-d032/disc-norm-applicability-d032.md": {
+        "bytes": 10046,
+        "sha256": "669102543a1c5d882f021d52d7bd0b8434a747b76f04c5c635b68b6a42114b30"
+      },
+      "docs/validation/native-interior-charts-d032/base-chain-disc-norm-applicability-d032.md": {
+        "bytes": 9832,
+        "sha256": "829776a979257ccf89af01db740dd24d8d8a292bc6fc9d0be6fecd67b96b46d8"
+      }
+    },
+    "source_and_review_sha256": {
+      "JainFirst/Unconditional/NativeInteriorCharts/AuditD032.lean": "38b7b4db406f3338ebd52d1f125eeb5c645f7f5f427445cc71aa8c0a73d6aa2e",
+      "JainFirst/Unconditional/NativeInteriorCharts/BaseForwardPhysicalCore.lean": "50a1b8e4dae09f5d9c0f01b1eb96d001df484835f575e996870cf1eee58407e0",
+      "JainFirst/Unconditional/NativeInteriorCharts/BaseRank.lean": "0bba43e28c2eb6d86467503a2fa1897f82600bb815ecd17d2a1ceaddf6ed46c4",
+      "JainFirst/Unconditional/NativeInteriorCharts/BaseRankUpper.lean": "ca7f52cd7b2a233a457092d7b22d0659076c5bd7a1b0c8f8e9130178c37ae4a8",
+      "JainFirst/Unconditional/NativeInteriorCharts/BaseSlice.lean": "883d2f879a7eb9129a9cdbc0bba6f6b3829c839e8e886ccc758fb27c999050d5",
+      "JainFirst/Unconditional/NativeInteriorCharts/BaseStratum.lean": "646cf0fd44a02194ccab83f50a436ccc4ab54e11b14c2cbade41e05273de819a",
+      "JainFirst/Unconditional/NativeInteriorCharts/ChartIndex.lean": "be5f16156f5c04a6f6f2b7608a3dd38b662ca83ea9d3f3a87c5a1471edb33d14",
+      "JainFirst/Unconditional/NativeInteriorCharts/ClassOpen.lean": "0fcef573eb0a753ca40b78fe07e03c84b4bbccfa80031e23c48145881b2ac9f1",
+      "JainFirst/Unconditional/NativeInteriorCharts/ConsumerD032.lean": "a2201fb2b4fffe6a20e040026a83530f03a901cdc2c01a1f7ff9706eea3cd226",
+      "JainFirst/Unconditional/NativeInteriorCharts/LocalDimension.lean": "8083a8234f7f403e039d1b402e62ebee8a66e4fa0628ca1c61a4dedf755f1fd9",
+      "JainFirst/Unconditional/NativeInteriorCharts/OpenChart.lean": "45ce4039a487bc921cfa699562ef076138292a3cbb2663f6b40aa99310b7397c",
+      "JainFirst/Unconditional/NativeInteriorCharts/Ordinary.lean": "84e1ee8ec7e361a9b3383603266476b9f229f4978f1b30f3e7934b0088cf019a",
+      "JainFirst/Unconditional/NativeInteriorCharts/ProperSlice.lean": "cb925c7c885deb571e6c0411bd70236a8fef1c5bbe1dc8c92d54a320f0b45d78",
+      "JainFirst/Unconditional/NativeInteriorCharts/ProperStratum.lean": "b3d56895ca5ed65021f71ed73c3299331b74653a2d8afc9a81545c77e44cc4cf",
+      "JainFirst/Unconditional/NativeInteriorCharts/RetainedTrineChart.lean": "0b966313e8c38091474d2caaf5e1db0af05ae0e9eb358960f63a63ae00426a95",
+      "JainFirst/Unconditional/NativeInteriorCharts/RetainedTrineStratum.lean": "0dd90c010b3d90c83e046bf28989bc754e3d2dfd157c3a390fa1d2345c44328d",
+      "JainFirst/Unconditional/NativeInteriorCharts/Selected.lean": "5766ef495460f1cc867d6d3ff1b7b6d9780abf505a051e829a3069c0c055c16b",
+      "JainFirst/Unconditional/NativeInteriorCharts/StageClass.lean": "d9b209fcdf75790a0444537c15254d1b6be151cdf66873f3cf22caf6c8160300",
+      "JainFirst/Unconditional/NativeInteriorCharts/StratumTransport.lean": "5bb8c12d942ad330a3d84c04622d80354c408f4c2d3cf60ef383db4f49f38c9d",
+      "docs/validation/native-interior-charts-d032/actual-original-contract-review-d032.json": "838c02c1a277fe1e100728420fcda652251027a3a508454b17a954d1b03716a9",
+      "docs/validation/native-interior-charts-d032/actual-original-contract-review-d032.md": "dd4879af189ddf2521acc932bf2dd1ec87ba8e694ad573f417764600c7ad1661",
+      "docs/validation/native-interior-charts-d032/actual-source-contract-check-d032.json": "439f26398024793277b5d2d4fdab074243502f4527c7275d863066e5a132b0a4",
+      "docs/validation/native-interior-charts-d032/actual-source-closure-map-d032.json.gz": "72afe80a2dea42997219be1f69fb55e4290389c3a0f191b8974083ca3343747e",
+      "docs/validation/native-interior-charts-d032/actual-source-closure-map-d032.json.gz.json": "2b3faeb47ac72c3f1304ba7da95e7a639aad157abeb67d3058ede3526bbff2d2",
+      "docs/validation/native-interior-charts-d032/actual-compiler-review-d032/actual-compiler-review.json": "f434db76b7dfad29849a535ef04d1ffbf1857c59fc785a5a491a8864e09b9686",
+      "docs/validation/native-interior-charts-d032/actual-compiler-review-d032/review_actual_compiler_records.py": "145bd9299bf4cd759000a5d6a74fa1cbaec34ffc7f720ba09d48a2b2ad5d89de",
+      "docs/validation/native-interior-charts-d032/actual-compiler-review-d032/materialization-independent-review.json": "71c08c3a36924122b3c1bb1e8adca45ad6ada67d23e52b77b4854580aee76d2b",
+      "docs/validation/native-interior-charts-d032/actual-mathematical-review-d032.md": "184c59f488c3d4a8e8f1e581daf3d9b1f19bcd7357efe55bb1b5bce3478e3eb4",
+      "docs/validation/native-interior-charts-d032/actual-audit-observation-d032.json": "f3fb80d311de5c06f6471f42eb16e3b6ae49b9d5e00957eb90f74f8a48cf8fcf",
+      "docs/validation/native-interior-charts-d032/actual-audit-recount-d032.py": "9f679401cbbc878a04667d970f0ddeaf42a254259b78e3727ecb6a466122b39e",
+      "blueprint/evidence/native-interior-charts-d032/scoped-success-48373133683-1/transport-review.json": "8dfb7a820a6e296d84cf5387fb6a0d3832c1c0ff0180c2ca7704b9b5146c2dd9",
+      "docs/validation/native-interior-charts-d032/actual-original-contract-acceptance-d032.json": "b1d1c1c9ef2ed7669c7fdd54016cd9e31ef9186df2893b8a279614bd9d5b4cb7",
+      "docs/validation/native-interior-charts-d032/actual-original-contract-acceptance-d032.md": "3650a055ffde577502cada9122a8a8b5450b591125fc4034cc24b9bb3c8d43c0",
+      "docs/validation/native-interior-charts-d032/pr151-selected-packet-interface-review-d032.md": "f2d56525e12ba1bbb90b0eb17189862026101f7722eb480eb95005a194fa6400",
+      "docs/validation/native-interior-charts-d032/disc-norm-applicability-d032.md": "669102543a1c5d882f021d52d7bd0b8434a747b76f04c5c635b68b6a42114b30",
+      "docs/validation/native-interior-charts-d032/base-chain-disc-norm-applicability-d032.md": "829776a979257ccf89af01db740dd24d8d8a292bc6fc9d0be6fecd67b96b46d8"
+    },
+    "paper_mismatch": false,
+    "paper_edit_required": false,
+    "unconditional_selected_packet_construction_accepted": false,
+    "compiled_closed_PR151_adapter_claimed": false,
+    "jain_conjecture_completed": false,
+    "limits": [
+      "The successful one-run nineteen-root evidence is complete; earlier partial/failed packets are not used to fill missing roots.",
+      "All 3,446 project sources agree, but only nineteen owned roots are claimed freshly compiled.",
+      "Borrowed/external binary bodies are absent from the scoped packet; their stable input records and authenticated unchanged Lake phase remain the stated dependency evidence, without an independent physical replay claim.",
+      "Final transport review 8dfb7a82 supersedes the interim transport wording; its independently checked materialization 71c08c3a and both provider captures are bound here."
+    ]
   }
 }
