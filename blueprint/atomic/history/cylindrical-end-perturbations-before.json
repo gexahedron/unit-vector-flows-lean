@@ -1,0 +1,67 @@
+{
+  "sourceCommit": "0e441df3db56d14e5beca7898af496216bd00917",
+  "request": "User goal, 5 Dec 2026: formalize anything else (to formalized state), update blueprint, commit and push; do not stop until all is formalized.",
+  "decisions": {
+    "cylindrical-test-curves--end-perturbations": {
+      "action": "keep",
+      "reason": "Source of the regular isolated-end data of the cylinder: interior-time perturbations of the end paths at the common height. Recorded from the design decision of consult 021 (GPT Astra 6 on the owner's delegation; cylindricalRegularityDecision in evidence/complete-source-audit.json)."
+    }
+  },
+  "nodes": [
+    {
+      "id": "cylindrical-test-curves--end-perturbations",
+      "title": "Construct permitted end perturbations",
+      "statement": "At the retained common height a, construct one separable-Hilbert-parameterized family Q(p) of compatible isolated-end data, one datum per end index i ∈ Finset E × Bool, that varies only the time-dependent complex structure, at interior times and outside fixed neighbourhoods of the chords: every member keeps the height Hamiltonian, the common lower slice at time 0, the prescribed upper slice at time 1 and the chord germs, hence the endpoint nondegeneracy and the finite chord carriers; Q(0) is the aligned Cayley reference, and the perturbation directions are dense in the permitted class.",
+      "status": "open",
+      "needs": [
+        "transverse-test-image--common-height-family",
+        "cylindrical-test-curves--end-nondegeneracy",
+        "cylindrical-test-curves--compact-end-chords-finite"
+      ],
+      "files": [
+        "JainFirst/Pairwise/NativeCylindricalEndReferenceData.lean",
+        "JainFirst/Pairwise/NativeCylindricalOriginalEndSplitData.lean"
+      ],
+      "evidence": "Not constructed. The isolated-end equations of the cylinder are the fixed aligned Cayley reference paths with the height Hamiltonian (nativeCylindricalEndReferenceData, originalHeightData); they carry no perturbation parameter. Manuscript: perturbations supported at interior times give ordinary strip transversality (lines 764–766); the end structures are chosen before the cylinder (1166–1174). First lemmas named by the decision: for arbitrary references with the common lower slice, the final-frame data have one common lower slice (from nativeTraceEnds_heightFlow_reference_eq and nativeCylindricalFinalFrame_common_lower), and endpoint nondegeneracy does not depend on the reference. Decision and survey: blueprint/evidence/cylindrical-regularity-decision.md.",
+      "legacyId": "cylindrical-test-curves",
+      "group": "Replacing one edge",
+      "paper": "s31",
+      "paperLabel": "§3.1",
+      "assumptions": "Finite graph and incidence data, 0 < R < 1/8, the fixed edge, the reference structure and the upper boundary structures, the buffered test window, the one retained common height a with its endpoint nondegeneracy and finite chord carriers, and the actual end branes. Selection order (consult 021): height a; end family Q(p) and cylindrical families F(p, s); one weight cap for all (p, b); the retained weight δ; the regular end tuple p*; then b*_s for each stage. Every downstream action uses the same Q(p*), families, weight and A*_s = F(p*, s)(b*_s). One end datum per index, reused through endIndex at every stage; never a separate witness for a repeated occurrence of an end. The outgoing ends (insert edge s, true) are treated directly with their own brane nativeTraceEndStageBrane. The Cayley paths are seeds; their explicit construction does not establish regularity."
+    }
+  ],
+  "references": {
+    "cylindrical-test-curves--end-perturbations": {
+      "context": "§3.1 · Choose the two test curves and end data",
+      "references": [
+        "r-end",
+        "r-planar-collar"
+      ],
+      "note": "Proved: the end family over every collar, with the member properties."
+    }
+  },
+  "reviewRecords": {
+    "cylindrical-test-curves--end-perturbations": {
+      "nodeSha256": "94f8152fa1f8e0be45fbd5bf103f4c6521f94bb400a0436a54ea1ae21612732f",
+      "reviewBasis": [
+        "cylindricalRegularityDecision"
+      ],
+      "sourceChecks": [
+        {
+          "path": "JainFirst/Pairwise/NativeCylindricalEndReferenceData.lean",
+          "declaration": "nativeCylindricalEndReferenceData",
+          "line": 57,
+          "materialHypotheses": "Definition: the fixed aligned Cayley reference path.",
+          "role": "statement"
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeCylindricalOriginalEndSplitData.lean",
+          "declaration": "originalHeightData",
+          "line": 205,
+          "materialHypotheses": "Definition: the isolated-end data over the Cayley reference.",
+          "role": "statement"
+        }
+      ]
+    }
+  }
+}

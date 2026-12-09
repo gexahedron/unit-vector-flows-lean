@@ -1,0 +1,142 @@
+{
+  "contract_definitions": [
+    {
+      "body": "fun {V E : Type} [Fintype V] [Fintype E] [DecidableEq E] {G : JainFirst.Graph V E} {\u03c6 : (v : V) \u2192 Fin 3 \u2243 G.Incident v} {axes : JainFirst.Dart E \u2192 JainFirst.Vec3} {\u03b5L : \u211d} {F : JainFirst.Pairwise.TrineAmbient.TrineKleinHilbertHeightFamily \u03b5L} {aL : \u21a5JainFirst.Analysis.HilbertParameters} {P : JainFirst.Unconditional.OrdinaryStage.OrdinaryStageFamily G \u03c6 axes F aL} {\u03b4 : \u211d} (W : JainFirst.Unconditional.DiscNonlinear.RetainedJointOriginalDiscW P \u03b4) (s : Finset E) (c : JainFirst.Unconditional.DiscNonlinear.RetainedOrdinaryDiscCarrier P s) (node \u03b5 : \u211d) (h\u03b5 : 0 < \u03b5) => JainFirst.Unconditional.DiscNonlinear.TrineFace.FaceConformalW1p c.snd.fst node \u03b5 \u03b4 (W.ordinaryMeasured s c node \u03b5 h\u03b5).native.chart.planes",
+      "body_fingerprint": 2183656815,
+      "module": "JainFirst.Unconditional.DiscFiniteEnergy.Family",
+      "name": "JainFirst.Unconditional.DiscFiniteEnergy.OrdinaryState"
+    },
+    {
+      "body": "fun {V E : Type} [Fintype V] [Fintype E] [DecidableEq E] {G : JainFirst.Graph V E} {\u03c6 : (v : V) \u2192 Fin 3 \u2243 G.Incident v} {axes : JainFirst.Dart E \u2192 JainFirst.Vec3} {\u03b5L : \u211d} {F : JainFirst.Pairwise.TrineAmbient.TrineKleinHilbertHeightFamily \u03b5L} {aL : \u21a5JainFirst.Analysis.HilbertParameters} {P : JainFirst.Unconditional.OrdinaryStage.OrdinaryStageFamily G \u03c6 axes F aL} {\u03b4 : \u211d} (W : JainFirst.Unconditional.DiscNonlinear.RetainedJointOriginalDiscW P \u03b4) (x : JainFirst.Floer.HamiltonianChord (F.data aL) JainFirst.Pairwise.TrineAmbient.globalTrine JainFirst.Pairwise.TrineAmbient.globalEquators) (side : Bool) (b : JainFirst.Unconditional.DiscNonlinear.RetainedOriginalTrineFaceFibre F aL x side) (node \u03b5 : \u211d) (h\u03b5 : 0 < \u03b5) => JainFirst.Unconditional.DiscNonlinear.TrineFace.FaceConformalW1p side node \u03b5 \u03b4 (W.trineMeasured x side b node \u03b5 h\u03b5).native.chart.planes",
+      "body_fingerprint": 1491159152,
+      "module": "JainFirst.Unconditional.DiscFiniteEnergy.Family",
+      "name": "JainFirst.Unconditional.DiscFiniteEnergy.TrineState"
+    },
+    {
+      "body": "fun {V E : Type} [Fintype V] [Fintype E] [DecidableEq E] {G : JainFirst.Graph V E} {\u03c6 : (v : V) \u2192 Fin 3 \u2243 G.Incident v} {axes : JainFirst.Dart E \u2192 JainFirst.Vec3} {\u03b5L : \u211d} {F : JainFirst.Pairwise.TrineAmbient.TrineKleinHilbertHeightFamily \u03b5L} {aL : \u21a5JainFirst.Analysis.HilbertParameters} {P : JainFirst.Unconditional.OrdinaryStage.OrdinaryStageFamily G \u03c6 axes F aL} {\u03b4 : \u211d} (W : JainFirst.Unconditional.DiscNonlinear.RetainedJointOriginalDiscW P \u03b4) (s : Finset E) (scale : \u211d) (node : JainFirst.Unconditional.DiscNonlinear.RetainedOrdinaryDiscCarrier P s \u2192 \u211d) => (c : JainFirst.Unconditional.DiscNonlinear.RetainedOrdinaryDiscCarrier P s) \u2192 (\u03b5 : \u211d) \u2192 (h\u03b5 : 0 < \u03b5) \u2192 \u03b5 \u2264 scale \u2192 \u21a5(JainFirst.Unconditional.DiscFiniteEnergy.OrdinaryState W s c (node c) \u03b5 h\u03b5)",
+      "body_fingerprint": 2388496842,
+      "module": "JainFirst.Unconditional.DiscFiniteEnergy.Family",
+      "name": "JainFirst.Unconditional.DiscFiniteEnergy.OrdinaryStateFamily"
+    },
+    {
+      "body": "fun {V E : Type} [Fintype V] [Fintype E] [DecidableEq E] {G : JainFirst.Graph V E} {\u03c6 : (v : V) \u2192 Fin 3 \u2243 G.Incident v} {axes : JainFirst.Dart E \u2192 JainFirst.Vec3} {\u03b5L : \u211d} {F : JainFirst.Pairwise.TrineAmbient.TrineKleinHilbertHeightFamily \u03b5L} {aL : \u21a5JainFirst.Analysis.HilbertParameters} {P : JainFirst.Unconditional.OrdinaryStage.OrdinaryStageFamily G \u03c6 axes F aL} {\u03b4 : \u211d} (W : JainFirst.Unconditional.DiscNonlinear.RetainedJointOriginalDiscW P \u03b4) (scale : \u211d) (node : JainFirst.Unconditional.DiscNonlinear.RetainedOriginalTrineDiscCarrier F aL \u2192 \u211d) => (c : JainFirst.Unconditional.DiscNonlinear.RetainedOriginalTrineDiscCarrier F aL) \u2192 (\u03b5 : \u211d) \u2192 (h\u03b5 : 0 < \u03b5) \u2192 \u03b5 \u2264 scale \u2192 \u21a5(JainFirst.Unconditional.DiscFiniteEnergy.TrineState W c.fst c.snd.fst c.snd.snd (node c) \u03b5 h\u03b5)",
+      "body_fingerprint": 4232727162,
+      "module": "JainFirst.Unconditional.DiscFiniteEnergy.Family",
+      "name": "JainFirst.Unconditional.DiscFiniteEnergy.TrineStateFamily"
+    }
+  ],
+  "public": [
+    {
+      "kind": "theorem",
+      "level_parameters": [],
+      "module": "JainFirst.Unconditional.DiscFiniteEnergy.OrdinaryCentre",
+      "name": "JainFirst.Unconditional.DiscFiniteEnergy.ordinary_preglue_longitudinal_memLp_two",
+      "type": "\u2200 {V E : Type} [inst : Fintype V] [inst_1 : Fintype E] [inst_2 : DecidableEq E] {G : JainFirst.Graph V E} {\u03c6 : (v : V) \u2192 Fin 3 \u2243 G.Incident v} {axes : JainFirst.Dart E \u2192 JainFirst.Vec3} {\u03b5L : \u211d} {F : JainFirst.Pairwise.TrineAmbient.TrineKleinHilbertHeightFamily \u03b5L} {aL : \u21a5JainFirst.Analysis.HilbertParameters} {P : JainFirst.Unconditional.OrdinaryStage.OrdinaryStageFamily G \u03c6 axes F aL} {s : Finset E} {x : JainFirst.Pairwise.mixedStageChord G (P.data s) s} {side : Bool} (b : JainFirst.NativeDiscFacePreglue.OrdinaryFaceFibre G \u03c6 P s x side) (node : \u211d) {\u03b5 : \u211d} (h\u03b5 : 0 < \u03b5), MeasureTheory.MemLp (fun (z : \u211d \u00d7 \u211d) => (fderiv \u211d (JainFirst.Floer.V4.sphereProductInclusion (JainFirst.Dart E) \u2218 JainFirst.Floer.stripMap (JainFirst.NativeDiscFacePreglue.ordinaryPreglue b node h\u03b5)) z) (1, 0)) 2 (MeasureTheory.volume.restrict JainFirst.Floer.openStrip)",
+      "type_fingerprint": 658238663
+    },
+    {
+      "kind": "theorem",
+      "level_parameters": [],
+      "module": "JainFirst.Unconditional.DiscFiniteEnergy.OrdinaryGeometry",
+      "name": "JainFirst.Unconditional.DiscFiniteEnergy.ordinary_tube_ambient_readback",
+      "type": "\u2200 {V E : Type} [inst : Fintype V] [inst_1 : Fintype E] [inst_2 : DecidableEq E] (G : JainFirst.Graph V E) (\u03c6 : (v : V) \u2192 Fin 3 \u2243 G.Incident v) (axes : JainFirst.Dart E \u2192 JainFirst.Vec3) {s : Finset E} (m : JainFirst.Pairwise.MixedStageCompatibleCoreMap G s) (T : JainFirst.Floer.V4.StripProductTransport (m.straightened axes)) {\u03b4 : \u211d} {planes : Bool \u2192 \u211d \u2192 Submodule \u211d (JainFirst.Dart E \u2192 EuclideanSpace \u211d (Fin 2))} (S : JainFirst.NativeInterface.V2.SpatialStripTube (JainFirst.Floer.sphereProductModel (JainFirst.Dart E)) \u03b4 planes), planes = JainFirst.Pairwise.mixedStageCompatibleCoreSpatialPlanes G \u03c6 axes m T \u2192 S.compactTube = JainFirst.Pairwise.mixedStageCompatibleCoreSpatialCompactTube G \u03c6 axes m T \u2192 \u2200 b \u2208 S.region, Set.EqOn (JainFirst.Floer.V4.sphereProductInclusion (JainFirst.Dart E) \u2218 JainFirst.Floer.stripMap (S.map b)) (fun (z : \u211d \u00d7 \u211d) => JainFirst.Pairwise.mixedStageCompatibleCoreSpatialAmbient G \u03c6 axes m (JainFirst.Pairwise.mixedStageCompatibleCoreSpatialFeatureMap G axes m T z, (S.fullBoundedValue b) z)) JainFirst.Floer.closedStrip",
+      "type_fingerprint": 1135483119
+    },
+    {
+      "kind": "theorem",
+      "level_parameters": [],
+      "module": "JainFirst.Unconditional.DiscFiniteEnergy.OrdinaryGeometry",
+      "name": "JainFirst.Unconditional.DiscFiniteEnergy.ordinary_tube_full_coefficientDomain",
+      "type": "\u2200 {V E : Type} [inst : Fintype V] [inst_1 : Fintype E] [inst_2 : DecidableEq E] (G : JainFirst.Graph V E) (\u03c6 : (v : V) \u2192 Fin 3 \u2243 G.Incident v) (axes : JainFirst.Dart E \u2192 JainFirst.Vec3) {s : Finset E} (m : JainFirst.Pairwise.MixedStageCompatibleCoreMap G s) (T : JainFirst.Floer.V4.StripProductTransport (m.straightened axes)) {\u03b4 : \u211d} {planes : Bool \u2192 \u211d \u2192 Submodule \u211d (JainFirst.Dart E \u2192 EuclideanSpace \u211d (Fin 2))} (S : JainFirst.NativeInterface.V2.SpatialStripTube (JainFirst.Floer.sphereProductModel (JainFirst.Dart E)) \u03b4 planes), planes = JainFirst.Pairwise.mixedStageCompatibleCoreSpatialPlanes G \u03c6 axes m T \u2192 S.compactTube = JainFirst.Pairwise.mixedStageCompatibleCoreSpatialCompactTube G \u03c6 axes m T \u2192 \u2200 (z : \u211d \u00d7 \u211d), \u2200 v \u2208 Metric.ball 0 S.radius, (JainFirst.Pairwise.mixedStageCompatibleCoreSpatialFeatureMap G axes m T z, v) \u2208 JainFirst.Pairwise.mixedStageCompatibleCoreSpatialCoefficientDomain G \u03c6 axes m",
+      "type_fingerprint": 1293731105
+    },
+    {
+      "kind": "theorem",
+      "level_parameters": [],
+      "module": "JainFirst.Unconditional.DiscFiniteEnergy.OrdinaryGeometry",
+      "name": "JainFirst.Unconditional.DiscFiniteEnergy.ordinary_tube_value_smooth_of_physicalSmooth",
+      "type": "\u2200 {V E : Type} [inst : Fintype V] [inst_1 : Fintype E] [inst_2 : DecidableEq E] (G : JainFirst.Graph V E) (\u03c6 : (v : V) \u2192 Fin 3 \u2243 G.Incident v) (axes : JainFirst.Dart E \u2192 JainFirst.Vec3) {s : Finset E} (m : JainFirst.Pairwise.MixedStageCompatibleCoreMap G s) (T : JainFirst.Floer.V4.StripProductTransport (m.straightened axes)) {\u03b4 : \u211d} {planes : Bool \u2192 \u211d \u2192 Submodule \u211d (JainFirst.Dart E \u2192 EuclideanSpace \u211d (Fin 2))} (S : JainFirst.NativeInterface.V2.SpatialStripTube (JainFirst.Floer.sphereProductModel (JainFirst.Dart E)) \u03b4 planes), planes = JainFirst.Pairwise.mixedStageCompatibleCoreSpatialPlanes G \u03c6 axes m T \u2192 S.compactTube = JainFirst.Pairwise.mixedStageCompatibleCoreSpatialCompactTube G \u03c6 axes m T \u2192 \u2200 b \u2208 S.region, ContMDiffOn (modelWithCornersSelf \u211d (\u211d \u00d7 \u211d)) (JainFirst.Floer.sphereProductModel (JainFirst.Dart E)) (\u2191\u22a4) (JainFirst.Floer.stripMap (S.map b)) JainFirst.Floer.closedStrip \u2192 ContDiffOn \u211d (\u2191\u22a4) (\u21d1(S.fullBoundedValue b)) JainFirst.Floer.closedStrip",
+      "type_fingerprint": 2972806566
+    },
+    {
+      "kind": "theorem",
+      "level_parameters": [],
+      "module": "JainFirst.Unconditional.DiscFiniteEnergy.OrdinaryEnergy",
+      "name": "JainFirst.Unconditional.DiscFiniteEnergy.ordinary_native_longitudinal_memLp_two",
+      "type": "\u2200 {V E : Type} [inst : Fintype V] [inst_1 : Fintype E] [inst_2 : DecidableEq E] {G : JainFirst.Graph V E} {\u03c6 : (v : V) \u2192 Fin 3 \u2243 G.Incident v} {axes : JainFirst.Dart E \u2192 JainFirst.Vec3} {\u03b5L : \u211d} {F : JainFirst.Pairwise.TrineAmbient.TrineKleinHilbertHeightFamily \u03b5L} {aL : \u21a5JainFirst.Analysis.HilbertParameters} {P : JainFirst.Unconditional.OrdinaryStage.OrdinaryStageFamily G \u03c6 axes F aL} {\u03b4 : \u211d} {s : Finset E} {x : JainFirst.Pairwise.mixedStageChord G (P.data s) s} {side : Bool} (b : JainFirst.NativeDiscFacePreglue.OrdinaryFaceFibre G \u03c6 P s x side) (node : \u211d) {\u03b5 : \u211d} (h\u03b5 : 0 < \u03b5) (readAxes : JainFirst.Dart E \u2192 JainFirst.Vec3), (P.data s).hamiltonian = (JainFirst.Pairwise.mixedStageRoundData readAxes).hamiltonian \u2192 \u2200 (T : JainFirst.Floer.V4.StripProductTransport ((JainFirst.Unconditional.DiscNonlinear.ordinaryDiscFaceCore b node h\u03b5).straightened readAxes)) {planes : Bool \u2192 \u211d \u2192 Submodule \u211d (JainFirst.Dart E \u2192 EuclideanSpace \u211d (Fin 2))} (S : JainFirst.NativeInterface.V2.SpatialStripTube (JainFirst.Floer.sphereProductModel (JainFirst.Dart E)) \u03b4 planes), planes = JainFirst.Pairwise.mixedStageCompatibleCoreSpatialPlanes G \u03c6 readAxes (JainFirst.Unconditional.DiscNonlinear.ordinaryDiscFaceCore b node h\u03b5) T \u2192 S.compactTube = JainFirst.Pairwise.mixedStageCompatibleCoreSpatialCompactTube G \u03c6 readAxes (JainFirst.Unconditional.DiscNonlinear.ordinaryDiscFaceCore b node h\u03b5) T \u2192 S.map 0 = JainFirst.NativeDiscFacePreglue.ordinaryPreglue b node h\u03b5 \u2192 0 < \u03b4 \u2192 \u2200 v \u2208 S.region, ContMDiffOn (modelWithCornersSelf \u211d (\u211d \u00d7 \u211d)) (JainFirst.Floer.sphereProductModel (JainFirst.Dart E)) (\u2191\u22a4) (JainFirst.Floer.stripMap (S.map v)) JainFirst.Floer.closedStrip \u2192 MeasureTheory.MemLp (fun (z : \u211d \u00d7 \u211d) => (fderiv \u211d (JainFirst.Floer.V4.sphereProductInclusion (JainFirst.Dart E) \u2218 JainFirst.Floer.stripMap (S.map v)) z) (1, 0)) 2 (MeasureTheory.volume.restrict JainFirst.Floer.openStrip)",
+      "type_fingerprint": 3040947610
+    },
+    {
+      "kind": "theorem",
+      "level_parameters": [],
+      "module": "JainFirst.Unconditional.DiscFiniteEnergy.OrdinaryEnergy",
+      "name": "JainFirst.Unconditional.DiscFiniteEnergy.ordinary_measured_longitudinal_memLp_two",
+      "type": "\u2200 {V E : Type} [inst : Fintype V] [inst_1 : Fintype E] [inst_2 : DecidableEq E] {G : JainFirst.Graph V E} {\u03c6 : (v : V) \u2192 Fin 3 \u2243 G.Incident v} {axes : JainFirst.Dart E \u2192 JainFirst.Vec3} {\u03b5L : \u211d} {F : JainFirst.Pairwise.TrineAmbient.TrineKleinHilbertHeightFamily \u03b5L} {aL : \u21a5JainFirst.Analysis.HilbertParameters} {P : JainFirst.Unconditional.OrdinaryStage.OrdinaryStageFamily G \u03c6 axes F aL} {\u03b4 : \u211d} (W : JainFirst.Unconditional.DiscNonlinear.RetainedJointOriginalDiscW P \u03b4), JainFirst.Unconditional.SelectedWeight.StageWeight G \u03c6 P \u03b4 \u2192 \u2200 (s : Finset E) (c : JainFirst.Unconditional.DiscNonlinear.RetainedOrdinaryDiscCarrier P s) (node \u03b5 : \u211d) (h\u03b5 : 0 < \u03b5), \u2200 d \u2208 (W.ordinaryMeasured s c node \u03b5 h\u03b5).region, ContMDiffOn (modelWithCornersSelf \u211d (\u211d \u00d7 \u211d)) (JainFirst.Floer.sphereProductModel (JainFirst.Dart E)) (\u2191\u22a4) (JainFirst.Floer.stripMap ((W.ordinaryMeasured s c node \u03b5 h\u03b5).map d)) JainFirst.Floer.closedStrip \u2192 MeasureTheory.MemLp (fun (z : \u211d \u00d7 \u211d) => (fderiv \u211d (JainFirst.Floer.V4.sphereProductInclusion (JainFirst.Dart E) \u2218 JainFirst.Floer.stripMap ((W.ordinaryMeasured s c node \u03b5 h\u03b5).map d)) z) (1, 0)) 2 (MeasureTheory.volume.restrict JainFirst.Floer.openStrip)",
+      "type_fingerprint": 2916559660
+    },
+    {
+      "kind": "theorem",
+      "level_parameters": [],
+      "module": "JainFirst.Unconditional.DiscFiniteEnergy.OrdinaryEnergy",
+      "name": "JainFirst.Unconditional.DiscFiniteEnergy.ordinary_measured_finiteEnergy",
+      "type": "\u2200 {V E : Type} [inst : Fintype V] [inst_1 : Fintype E] [inst_2 : DecidableEq E] {G : JainFirst.Graph V E} {\u03c6 : (v : V) \u2192 Fin 3 \u2243 G.Incident v} {axes : JainFirst.Dart E \u2192 JainFirst.Vec3} {\u03b5L : \u211d} {F : JainFirst.Pairwise.TrineAmbient.TrineKleinHilbertHeightFamily \u03b5L} {aL : \u21a5JainFirst.Analysis.HilbertParameters} {P : JainFirst.Unconditional.OrdinaryStage.OrdinaryStageFamily G \u03c6 axes F aL} {\u03b4 : \u211d} (W : JainFirst.Unconditional.DiscNonlinear.RetainedJointOriginalDiscW P \u03b4), JainFirst.Unconditional.SelectedWeight.StageWeight G \u03c6 P \u03b4 \u2192 \u2200 (s : Finset E) (c : JainFirst.Unconditional.DiscNonlinear.RetainedOrdinaryDiscCarrier P s) (node \u03b5 : \u211d) (h\u03b5 : 0 < \u03b5), \u2200 d \u2208 (W.ordinaryMeasured s c node \u03b5 h\u03b5).region, ContMDiffOn (modelWithCornersSelf \u211d (\u211d \u00d7 \u211d)) (JainFirst.Floer.sphereProductModel (JainFirst.Dart E)) (\u2191\u22a4) (JainFirst.Floer.stripMap ((W.ordinaryMeasured s c node \u03b5 h\u03b5).map d)) JainFirst.Floer.closedStrip \u2192 (\u2200 z \u2208 JainFirst.Floer.openStrip, JainFirst.NativeInterface.V2.stripResidual (P.data s) ((W.ordinaryMeasured s c node \u03b5 h\u03b5).map d) z = 0) \u2192 MeasureTheory.IntegrableOn (JainFirst.Floer.stripDensity (P.data s) ((W.ordinaryMeasured s c node \u03b5 h\u03b5).map d)) JainFirst.Floer.openStrip MeasureTheory.volume",
+      "type_fingerprint": 1839753810
+    },
+    {
+      "kind": "definition",
+      "level_parameters": [],
+      "module": "JainFirst.Unconditional.DiscFiniteEnergy.Family",
+      "name": "JainFirst.Unconditional.DiscFiniteEnergy.OrdinaryState",
+      "type": "{V E : Type} \u2192 [inst : Fintype V] \u2192 [inst_1 : Fintype E] \u2192 [inst_2 : DecidableEq E] \u2192 {G : JainFirst.Graph V E} \u2192 {\u03c6 : (v : V) \u2192 Fin 3 \u2243 G.Incident v} \u2192 {axes : JainFirst.Dart E \u2192 JainFirst.Vec3} \u2192 {\u03b5L : \u211d} \u2192 {F : JainFirst.Pairwise.TrineAmbient.TrineKleinHilbertHeightFamily \u03b5L} \u2192 {aL : \u21a5JainFirst.Analysis.HilbertParameters} \u2192 {P : JainFirst.Unconditional.OrdinaryStage.OrdinaryStageFamily G \u03c6 axes F aL} \u2192 {\u03b4 : \u211d} \u2192 JainFirst.Unconditional.DiscNonlinear.RetainedJointOriginalDiscW P \u03b4 \u2192 (s : Finset E) \u2192 JainFirst.Unconditional.DiscNonlinear.RetainedOrdinaryDiscCarrier P s \u2192 \u211d \u2192 (\u03b5 : \u211d) \u2192 0 < \u03b5 \u2192 Submodule \u211d \u21a5(JainFirst.NativeInterface.V2.StripLp 4)",
+      "type_fingerprint": 3965126468
+    },
+    {
+      "kind": "definition",
+      "level_parameters": [],
+      "module": "JainFirst.Unconditional.DiscFiniteEnergy.Family",
+      "name": "JainFirst.Unconditional.DiscFiniteEnergy.TrineState",
+      "type": "{V E : Type} \u2192 [inst : Fintype V] \u2192 [inst_1 : Fintype E] \u2192 [inst_2 : DecidableEq E] \u2192 {G : JainFirst.Graph V E} \u2192 {\u03c6 : (v : V) \u2192 Fin 3 \u2243 G.Incident v} \u2192 {axes : JainFirst.Dart E \u2192 JainFirst.Vec3} \u2192 {\u03b5L : \u211d} \u2192 {F : JainFirst.Pairwise.TrineAmbient.TrineKleinHilbertHeightFamily \u03b5L} \u2192 {aL : \u21a5JainFirst.Analysis.HilbertParameters} \u2192 {P : JainFirst.Unconditional.OrdinaryStage.OrdinaryStageFamily G \u03c6 axes F aL} \u2192 {\u03b4 : \u211d} \u2192 JainFirst.Unconditional.DiscNonlinear.RetainedJointOriginalDiscW P \u03b4 \u2192 (x : JainFirst.Floer.HamiltonianChord (F.data aL) JainFirst.Pairwise.TrineAmbient.globalTrine JainFirst.Pairwise.TrineAmbient.globalEquators) \u2192 (side : Bool) \u2192 JainFirst.Unconditional.DiscNonlinear.RetainedOriginalTrineFaceFibre F aL x side \u2192 \u211d \u2192 (\u03b5 : \u211d) \u2192 0 < \u03b5 \u2192 Submodule \u211d \u21a5(JainFirst.NativeInterface.V2.StripLp 4)",
+      "type_fingerprint": 2157258457
+    },
+    {
+      "kind": "definition",
+      "level_parameters": [],
+      "module": "JainFirst.Unconditional.DiscFiniteEnergy.Family",
+      "name": "JainFirst.Unconditional.DiscFiniteEnergy.OrdinaryStateFamily",
+      "type": "{V E : Type} \u2192 [inst : Fintype V] \u2192 [inst_1 : Fintype E] \u2192 [inst_2 : DecidableEq E] \u2192 {G : JainFirst.Graph V E} \u2192 {\u03c6 : (v : V) \u2192 Fin 3 \u2243 G.Incident v} \u2192 {axes : JainFirst.Dart E \u2192 JainFirst.Vec3} \u2192 {\u03b5L : \u211d} \u2192 {F : JainFirst.Pairwise.TrineAmbient.TrineKleinHilbertHeightFamily \u03b5L} \u2192 {aL : \u21a5JainFirst.Analysis.HilbertParameters} \u2192 {P : JainFirst.Unconditional.OrdinaryStage.OrdinaryStageFamily G \u03c6 axes F aL} \u2192 {\u03b4 : \u211d} \u2192 JainFirst.Unconditional.DiscNonlinear.RetainedJointOriginalDiscW P \u03b4 \u2192 (s : Finset E) \u2192 \u211d \u2192 (JainFirst.Unconditional.DiscNonlinear.RetainedOrdinaryDiscCarrier P s \u2192 \u211d) \u2192 Type",
+      "type_fingerprint": 3965720598
+    },
+    {
+      "kind": "definition",
+      "level_parameters": [],
+      "module": "JainFirst.Unconditional.DiscFiniteEnergy.Family",
+      "name": "JainFirst.Unconditional.DiscFiniteEnergy.TrineStateFamily",
+      "type": "{V E : Type} \u2192 [inst : Fintype V] \u2192 [inst_1 : Fintype E] \u2192 [inst_2 : DecidableEq E] \u2192 {G : JainFirst.Graph V E} \u2192 {\u03c6 : (v : V) \u2192 Fin 3 \u2243 G.Incident v} \u2192 {axes : JainFirst.Dart E \u2192 JainFirst.Vec3} \u2192 {\u03b5L : \u211d} \u2192 {F : JainFirst.Pairwise.TrineAmbient.TrineKleinHilbertHeightFamily \u03b5L} \u2192 {aL : \u21a5JainFirst.Analysis.HilbertParameters} \u2192 {P : JainFirst.Unconditional.OrdinaryStage.OrdinaryStageFamily G \u03c6 axes F aL} \u2192 {\u03b4 : \u211d} \u2192 JainFirst.Unconditional.DiscNonlinear.RetainedJointOriginalDiscW P \u03b4 \u2192 \u211d \u2192 (JainFirst.Unconditional.DiscNonlinear.RetainedOriginalTrineDiscCarrier F aL \u2192 \u211d) \u2192 Type",
+      "type_fingerprint": 751013470
+    },
+    {
+      "kind": "theorem",
+      "level_parameters": [],
+      "module": "JainFirst.Unconditional.DiscFiniteEnergy.Consumer",
+      "name": "JainFirst.Unconditional.DiscFiniteEnergy.ordinaryFamily_finiteEnergy",
+      "type": "\u2200 {V E : Type} [inst : Fintype V] [inst_1 : Fintype E] [inst_2 : DecidableEq E] {G : JainFirst.Graph V E} {\u03c6 : (v : V) \u2192 Fin 3 \u2243 G.Incident v} {axes : JainFirst.Dart E \u2192 JainFirst.Vec3} {\u03b5L : \u211d} {F : JainFirst.Pairwise.TrineAmbient.TrineKleinHilbertHeightFamily \u03b5L} {aL : \u21a5JainFirst.Analysis.HilbertParameters} {P : JainFirst.Unconditional.OrdinaryStage.OrdinaryStageFamily G \u03c6 axes F aL} {\u03b4 : \u211d} (W : JainFirst.Unconditional.DiscNonlinear.RetainedJointOriginalDiscW P \u03b4), JainFirst.Unconditional.SelectedWeight.StageWeight G \u03c6 P \u03b4 \u2192 \u2200 (s : Finset E) (scale : \u211d) (node : JainFirst.Unconditional.DiscNonlinear.RetainedOrdinaryDiscCarrier P s \u2192 \u211d) (state : JainFirst.Unconditional.DiscFiniteEnergy.OrdinaryStateFamily W s scale node), (\u2200 (c : JainFirst.Unconditional.DiscNonlinear.RetainedOrdinaryDiscCarrier P s) (\u03b5 : \u211d) (h\u03b5 : 0 < \u03b5) (hsmall : \u03b5 \u2264 scale), state c \u03b5 h\u03b5 hsmall \u2208 (W.ordinaryMeasured s c (node c) \u03b5 h\u03b5).region) \u2192 (\u2200 (c : JainFirst.Unconditional.DiscNonlinear.RetainedOrdinaryDiscCarrier P s) (\u03b5 : \u211d) (h\u03b5 : 0 < \u03b5) (hsmall : \u03b5 \u2264 scale), ContMDiffOn (modelWithCornersSelf \u211d (\u211d \u00d7 \u211d)) (JainFirst.Floer.sphereProductModel (JainFirst.Dart E)) (\u2191\u22a4) (JainFirst.Floer.stripMap ((W.ordinaryMeasured s c (node c) \u03b5 h\u03b5).map (state c \u03b5 h\u03b5 hsmall))) JainFirst.Floer.closedStrip) \u2192 (\u2200 (c : JainFirst.Unconditional.DiscNonlinear.RetainedOrdinaryDiscCarrier P s) (\u03b5 : \u211d) (h\u03b5 : 0 < \u03b5) (hsmall : \u03b5 \u2264 scale), \u2200 z \u2208 JainFirst.Floer.openStrip, JainFirst.NativeInterface.V2.stripResidual (P.data s) ((W.ordinaryMeasured s c (node c) \u03b5 h\u03b5).map (state c \u03b5 h\u03b5 hsmall)) z = 0) \u2192 \u2200 (c : JainFirst.Unconditional.DiscNonlinear.RetainedOrdinaryDiscCarrier P s) (\u03b5 : \u211d) (h\u03b5 : 0 < \u03b5) (hsmall : \u03b5 \u2264 scale), MeasureTheory.IntegrableOn (JainFirst.Floer.stripDensity (P.data s) ((W.ordinaryMeasured s c (node c) \u03b5 h\u03b5).map (state c \u03b5 h\u03b5 hsmall))) JainFirst.Floer.openStrip MeasureTheory.volume",
+      "type_fingerprint": 3501186108
+    },
+    {
+      "kind": "theorem",
+      "level_parameters": [],
+      "module": "JainFirst.Unconditional.DiscFiniteEnergy.Consumer",
+      "name": "JainFirst.Unconditional.DiscFiniteEnergy.trineFamily_finiteEnergy",
+      "type": "\u2200 {V E : Type} [inst : Fintype V] [inst_1 : Fintype E] [inst_2 : DecidableEq E] {G : JainFirst.Graph V E} {\u03c6 : (v : V) \u2192 Fin 3 \u2243 G.Incident v} {axes : JainFirst.Dart E \u2192 JainFirst.Vec3} {\u03b5L : \u211d} {F : JainFirst.Pairwise.TrineAmbient.TrineKleinHilbertHeightFamily \u03b5L} {aL : \u21a5JainFirst.Analysis.HilbertParameters} {P : JainFirst.Unconditional.OrdinaryStage.OrdinaryStageFamily G \u03c6 axes F aL} {\u03b4 : \u211d} (W : JainFirst.Unconditional.DiscNonlinear.RetainedJointOriginalDiscW P \u03b4), 0 < \u03b5L \u2192 \u03b5L < Real.pi \u2192 \u2200 (scale : \u211d) (node : JainFirst.Unconditional.DiscNonlinear.RetainedOriginalTrineDiscCarrier F aL \u2192 \u211d) (state : JainFirst.Unconditional.DiscFiniteEnergy.TrineStateFamily W scale node), (\u2200 (c : JainFirst.Unconditional.DiscNonlinear.RetainedOriginalTrineDiscCarrier F aL) (\u03b5 : \u211d) (h\u03b5 : 0 < \u03b5) (hsmall : \u03b5 \u2264 scale), state c \u03b5 h\u03b5 hsmall \u2208 (W.trineMeasured c.fst c.snd.fst c.snd.snd (node c) \u03b5 h\u03b5).region) \u2192 (\u2200 (c : JainFirst.Unconditional.DiscNonlinear.RetainedOriginalTrineDiscCarrier F aL) (\u03b5 : \u211d) (h\u03b5 : 0 < \u03b5) (hsmall : \u03b5 \u2264 scale), (W.trineMeasured c.fst c.snd.fst c.snd.snd (node c) \u03b5 h\u03b5).equation (state c \u03b5 h\u03b5 hsmall) = 0) \u2192 \u2200 (c : JainFirst.Unconditional.DiscNonlinear.RetainedOriginalTrineDiscCarrier F aL) (\u03b5 : \u211d) (h\u03b5 : 0 < \u03b5) (hsmall : \u03b5 \u2264 scale), MeasureTheory.IntegrableOn (JainFirst.Floer.stripDensity (F.data aL) ((W.trineMeasured c.fst c.snd.fst c.snd.snd (node c) \u03b5 h\u03b5).map (state c \u03b5 h\u03b5 hsmall))) JainFirst.Floer.openStrip MeasureTheory.volume",
+      "type_fingerprint": 4205645055
+    },
+    {
+      "kind": "theorem",
+      "level_parameters": [],
+      "module": "JainFirst.Unconditional.DiscNonlinear.CompletedTrineFaceWMeasuredZeroFiniteEnergy",
+      "name": "JainFirst.Unconditional.DiscNonlinear.RetainedJointOriginalDiscW.actual_trine_measured_zero_finite_energy",
+      "type": "\u2200 {V E : Type} [inst : Fintype V] [inst_1 : Fintype E] [inst_2 : DecidableEq E] {G : JainFirst.Graph V E} {\u03c6 : (v : V) \u2192 Fin 3 \u2243 G.Incident v} {axes : JainFirst.Dart E \u2192 JainFirst.Vec3} {\u03b5L : \u211d} {F : JainFirst.Pairwise.TrineAmbient.TrineKleinHilbertHeightFamily \u03b5L} {aL : \u21a5JainFirst.Analysis.HilbertParameters} {P : JainFirst.Unconditional.OrdinaryStage.OrdinaryStageFamily G \u03c6 axes F aL} {\u03b4 : \u211d} (W : JainFirst.Unconditional.DiscNonlinear.RetainedJointOriginalDiscW P \u03b4),\n  0 < \u03b5L \u2192\n    \u03b5L < Real.pi \u2192\n      \u2200 (x : JainFirst.Floer.HamiltonianChord (F.data aL) JainFirst.Pairwise.TrineAmbient.globalTrine JainFirst.Pairwise.TrineAmbient.globalEquators) (side : Bool) (b : JainFirst.Unconditional.DiscNonlinear.RetainedOriginalTrineFaceFibre F aL x side) (node \u03b5 : \u211d) (h\u03b5 : 0 < \u03b5),\n        have Q : JainFirst.Unconditional.DiscNonlinear.ConformalRetainedDiscSection (F.data aL) x (JainFirst.Pairwise.TrineAmbient.trineArcBrane false) (JainFirst.Pairwise.TrineAmbient.trineArcBrane true) (JainFirst.Unconditional.DiscNonlinear.TrineFace.preglue b node h\u03b5) \u03b4 side node \u03b5 := W.trineMeasured x side b node \u03b5 h\u03b5;\n        let X : Submodule \u211d \u21a5(JainFirst.NativeInterface.V2.StripLp 4) := JainFirst.Unconditional.DiscNonlinear.TrineFace.FaceConformalW1p side node \u03b5 \u03b4 Q.native.chart.planes;\n        \u2200 d \u2208 Q.region, Q.equation d = 0 \u2192 MeasureTheory.IntegrableOn (JainFirst.Floer.stripDensity (F.data aL) (Q.map d)) JainFirst.Floer.openStrip MeasureTheory.volume",
+      "type_fingerprint": 1869882113
+    }
+  ]
+}

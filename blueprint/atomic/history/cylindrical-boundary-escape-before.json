@@ -1,0 +1,181 @@
+{
+  "sourceCommit": "d06f7933578bc9a69eadca147bfe9307b7ccfcca",
+  "request": "User goal, 5 Dec 2026: formalize anything else (to formalized state), update blueprint, commit and push; do not stop until all is formalized.",
+  "decisions": {
+    "cylindrical-test-curves--fixed-boundary-structures": {
+      "action": "keep",
+      "reason": "The manuscript fixes the boundary structures of every strip problem; the end regularity and the end complexes are stated for them. Recorded from the design decision of consult 022 (GPT Astra 6 on the owner's delegation; cylindricalEndRegularityDecision in evidence/complete-source-audit.json)."
+    },
+    "cylindrical-test-curves--end-escape-collar": {
+      "action": "keep",
+      "reason": "The perturbations act only off the collar; the Sard–Smale selection needs every nonstationary strip to visit the permitted region. Recorded from the design decision of consult 022 (GPT Astra 6 on the owner's delegation; cylindricalEndRegularityDecision in evidence/complete-source-audit.json)."
+    },
+    "cylindrical-test-curves--false-end-residual-regularity": {
+      "action": "keep",
+      "reason": "One of the two residual statements from which the regular end tuple is selected. Recorded from the design decision of consult 022 (GPT Astra 6 on the owner's delegation; cylindricalEndRegularityDecision in evidence/complete-source-audit.json)."
+    }
+  },
+  "nodes": [
+    {
+      "id": "cylindrical-test-curves--fixed-boundary-structures",
+      "title": "Fix the manuscript boundary structures of the ends",
+      "statement": "The actual end map Φ = nativeTraceEdgeEndMap is a smooth diffeomorphism of the sphere product. With the common lower structure J₀ (the round product structure) and the upper structures J₀ at the false end indices (s, false) and Φ_*J₀ at the outgoing-image indices (s, true), every boundary structure of the cylinder ends is compatible with the product form, and the seed of every false end index is the round height datum.",
+      "status": "open",
+      "needs": [
+        "transverse-test-image",
+        "cylindrical-test-curves--compact-end-branes"
+      ],
+      "files": [
+        "JainFirst/Pairwise/NativeCylindricalEndsSimultaneousImage.lean",
+        "JainFirst/Pairwise/NativeCylindricalEndReferenceData.lean",
+        "JainFirst/Pairwise/NativeCylindricalOriginalEndSplitData.lean"
+      ],
+      "evidence": "Not proved (a proof agent of the Claude lane is working on it). The cylindrical sources take arbitrary compatible structures Jref and upper; this action instantiates them, with no new choice. Starting points named by the decision: nativeTraceEdgeEndHomeomorph with its explicit inverse nativeTraceEdgeEndHomeomorphInv, the Hamiltonian flows and nativeTraceEdgeEndMap_mpullback for the smooth diffeomorphism; roundDiscHamiltonianPushACS for the pushed structure; cayleyPath_self for the false seeds. The specialization is required by the manuscript's proof: boundary bubbles are identified with the regular disc moduli that define m₀, and the cone proof uses those potentials for its end complexes. Decision and survey: blueprint/evidence/cylindrical-end-regularity-decision.md.",
+      "legacyId": "cylindrical-test-curves",
+      "group": "Replacing one edge",
+      "paper": "s31",
+      "paperLabel": "§3.1",
+      "assumptions": "Manuscript boundary structures (lines 740–766): the round product structure J₀ on the vertex brane and on the stage branes, Φ_*J₀ on the outgoing image, for the actual retained Φ = nativeTraceEdgeEndMap. Same retained height a, collar, end family Q, weight δ and cylindrical families throughout; nothing is re-selected downstream. No new choice of structure and no arbitrary-boundary regularity as an active obligation; the general construction lemmas are preserved."
+    },
+    {
+      "id": "cylindrical-test-curves--end-escape-collar",
+      "title": "Fix a collar that nonstationary end strips escape",
+      "statement": "At the retained height there is a neighbourhood N of the chord starts of all end indices such that, for every collar U ⊆ N, every end family Q over U, every parameter p and every end index, every nonstationary strip of Q(p) between the vertex brane and the end brane has an interior point whose image lies in the permitted region of U; one such collar U and an end family over it are fixed and retained.",
+      "status": "open",
+      "needs": [
+        "cylindrical-test-curves--end-perturbations"
+      ],
+      "files": [
+        "JainFirst/Unconditional/CylindricalEndData/Interfaces.lean",
+        "JainFirst/Unconditional/CylindricalEndData/Collars.lean",
+        "JainFirst/Unconditional/CylindricalEndData/Main.lean"
+      ],
+      "evidence": "Not proved (a proof agent of the Claude lane is working on it). Collars inside every neighbourhood of the chord starts exist (smallCollars, exists_height_smallCollar_endFamilies, JainFirst/Unconditional/CylindricalEndData). The escape is the manuscript's local-exactness argument: near a nondegenerate chord the pair is exact in an end Darboux chart (exists_chordFlow_endDarbouxChart), and the members agree with the seed on the moving collar, so a strip that stays in the collar has zero energy; visits in the form of the Sard–Smale engines from exists_chordFlowStraightened_freeRegularRegion. Decision and survey: blueprint/evidence/cylindrical-end-regularity-decision.md.",
+      "legacyId": "cylindrical-test-curves",
+      "group": "Replacing one edge",
+      "paper": "s31",
+      "paperLabel": "§3.1",
+      "assumptions": "Manuscript boundary structures (lines 740–766): the round product structure J₀ on the vertex brane and on the stage branes, Φ_*J₀ on the outgoing image, for the actual retained Φ = nativeTraceEdgeEndMap. Same retained height a, collar, end family Q, weight δ and cylindrical families throughout; nothing is re-selected downstream. All end indices, including the outgoing-image ends and the stages ∅ and full. The collar is fixed before the end family and the cylinder are retained. No regularity is assumed."
+    },
+    {
+      "id": "cylindrical-test-curves--false-end-residual-regularity",
+      "title": "Regularize the false ends residually",
+      "statement": "For the retained end family Q over the escape collar, with the manuscript boundary structures, and the retained weight δ: for every stage s (including ∅ and the full stage), residually many parameters p make every nonstationary strip of the end equation Q(p) at the index (s, false), between the vertex brane and the stage brane, regular in a realized chart.",
+      "status": "open",
+      "needs": [
+        "cylindrical-test-curves--end-perturbations",
+        "cylindrical-test-curves--fixed-boundary-structures",
+        "cylindrical-test-curves--end-escape-collar",
+        "cylindrical-test-curves--end-family-weight-cap",
+        "mixed-regularity"
+      ],
+      "files": [
+        "JainFirst/Unconditional/CylindricalEndData/Interfaces.lean",
+        "JainFirst/Unconditional/StageRegularity/Interfaces.lean"
+      ],
+      "evidence": "Not proved. The seeds of the false indices are the round height data, so each literal family p ↦ Q(p)(s, false) can be fed to the proved analytic packages of mixed-regularity (jointCentersExist, residualRegular, JainFirst/Unconditional/StageRegularity) through an adapter: zero base coefficient from base_eq and injectivity of the Cayley formula, GenericHeightAxes from the retained endpoint nondegeneracy, the global coverage field replaced by support inclusion at active visits (cutoff_active, cutoff_support), and the stage statements extended to every stage, including ∅ and the full stage (whose zero-Hamiltonian no-chord argument does not apply to the height equation). Decision and survey: blueprint/evidence/cylindrical-end-regularity-decision.md.",
+      "legacyId": "cylindrical-test-curves",
+      "group": "Replacing one edge",
+      "paper": "s31",
+      "paperLabel": "§3.1",
+      "assumptions": "Manuscript boundary structures (lines 740–766): the round product structure J₀ on the vertex brane and on the stage branes, Φ_*J₀ on the outgoing image, for the actual retained Φ = nativeTraceEdgeEndMap. Same retained height a, collar, end family Q, weight δ and cylindrical families throughout; nothing is re-selected downstream. A new selection inside Q at the common height and retained weight: the selected member of mixed-regularity and residualRegularMember are not reused, and the protected base branch of ordinary-stage-data is not redefined (its local-product datum is different). Only the analytic packages of mixed-regularity are reused."
+    }
+  ],
+  "references": {
+    "cylindrical-test-curves--fixed-boundary-structures": {
+      "context": "§3.1 · Choose the two test curves and end data",
+      "references": [
+        "r-end",
+        "r-planar-collar"
+      ],
+      "note": "Proved: the end map is a smooth diffeomorphism and the manuscript's boundary structures are compatible."
+    },
+    "cylindrical-test-curves--end-escape-collar": {
+      "context": "§3.1 · Choose the two test curves and end data",
+      "references": [
+        "r-end",
+        "r-planar-collar"
+      ],
+      "note": "Proved: an escape neighbourhood of the chord starts at every height with the compact end hypotheses; every collar inside it gives visits for all members of every end family."
+    },
+    "cylindrical-test-curves--false-end-residual-regularity": {
+      "context": "§3.1 · Choose the two test curves and end data",
+      "references": [
+        "r-end",
+        "r-planar-collar"
+      ],
+      "note": "Open: residual regularity of the false ends inside the retained end family."
+    }
+  },
+  "reviewRecords": {
+    "cylindrical-test-curves--fixed-boundary-structures": {
+      "nodeSha256": "206f757fe6d8c06b6594f9e28f36b628572dd47014284225e062c33610669749",
+      "reviewBasis": [
+        "cylindricalEndRegularityDecision"
+      ],
+      "sourceChecks": [
+        {
+          "path": "JainFirst/Pairwise/NativeCylindricalEndsSimultaneousImage.lean",
+          "declaration": "nativeTraceEdgeEndMap",
+          "line": 79,
+          "materialHypotheses": "Definition: the actual outgoing end map.",
+          "role": "statement"
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeCylindricalEndReferenceData.lean",
+          "declaration": "nativeCylindricalEndReferenceData",
+          "line": 57,
+          "materialHypotheses": "Definition: the aligned Cayley reference path for arbitrary compatible boundary structures.",
+          "role": "statement"
+        }
+      ]
+    },
+    "cylindrical-test-curves--end-escape-collar": {
+      "nodeSha256": "242d57b618d15b0b65aa53f1b0496e3ccc07fba76b26b119c1e1f9fc4c278fb4",
+      "reviewBasis": [
+        "cylindricalEndRegularityDecision"
+      ],
+      "sourceChecks": [
+        {
+          "path": "JainFirst/Unconditional/CylindricalEndData/Interfaces.lean",
+          "declaration": "EndCollar",
+          "line": 148,
+          "materialHypotheses": "Definition: a closed set whose interior contains every chord start of every end index.",
+          "role": "statement"
+        },
+        {
+          "path": "JainFirst/Unconditional/CylindricalEndData/Collars.lean",
+          "declaration": "smallCollars",
+          "line": 48,
+          "materialHypotheses": "None.",
+          "role": "statement"
+        }
+      ]
+    },
+    "cylindrical-test-curves--false-end-residual-regularity": {
+      "nodeSha256": "22177e0eb3be613a7320243b3d495847c42991f49df56b432d573acb1975b09a",
+      "reviewBasis": [
+        "cylindricalEndRegularityDecision"
+      ],
+      "sourceChecks": [
+        {
+          "path": "JainFirst/Unconditional/CylindricalEndData/Interfaces.lean",
+          "declaration": "EndFamily",
+          "line": 161,
+          "materialHypotheses": "Structure: the end family over a collar.",
+          "role": "statement"
+        },
+        {
+          "path": "JainFirst/Unconditional/StageRegularity/Interfaces.lean",
+          "declaration": "ResidualRegular",
+          "line": 409,
+          "materialHypotheses": "Definition: the residual package of the stage regularity.",
+          "role": "statement"
+        }
+      ]
+    }
+  },
+  "added": [
+    "cylindrical-test-curves--false-end-round-seeds"
+  ]
+}

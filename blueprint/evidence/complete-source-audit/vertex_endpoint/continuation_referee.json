@@ -1,0 +1,901 @@
+{
+  "scope": "Independent cross-shard source referee of ordinary_b and edge_b continuation plans; all applications below remain Open. Apply after those proposals, overriding their listed continuation needs.",
+  "updates": [
+    {
+      "id": "continuation-regularity",
+      "set": {
+        "statement": "Select one member K of the retained admissible family for which every required full native continuation solution has surjective original state derivative.",
+        "assumptions": "For each fixed graph instance retain the exact required ordered endpoint data, full chord paths, original boundary labels or prescribed moving tracks, coefficient field and characters. K_b denotes one retained admissible family; K is its one selected regular member. Never replace an endpoint or reselect the datum independently in a downstream action. Prove global regular selection across all required fibres in this same family, with native chart coverage and the needed countable/global transversality argument. Local index-zero isolation at one solution is insufficient. Once selected, all energy, compactness, count and chain-map actions use this identical K.",
+        "needs": [
+          "continuation-data",
+          "continuation-analysis--native-local-zeros",
+          "continuation-analysis--fredholm",
+          "continuation-analysis--universal-onto"
+        ],
+        "files": [
+          "JainFirst/Pairwise/HamiltonianImageContinuationLocalRegularity.lean",
+          "JainFirst/Pairwise/HamiltonianImageContinuationUniversal.lean",
+          "JainFirst/Pairwise/HamiltonianImageContinuationLocalCounts.lean"
+        ]
+      }
+    },
+    {
+      "id": "continuation-maps--zero-dimensional-compactness",
+      "set": {
+        "title": "Compactify the actual rigid continuation fibres",
+        "statement": "Every sequence in a full index-zero native continuation fibre of the same selected K has a convergent subsequence in that original fibre.",
+        "status": "open",
+        "needs": [
+          "continuation-regularity",
+          "continuation-analysis--native-local-zeros",
+          "continuation-analysis--endpoint-compactness",
+          "continuation-maps--fixed-index-energy",
+          "cylindrical-comparison--actual-index-attachment",
+          "continuation-homotopies--negative-bubble-remainder",
+          "cylindrical-window"
+        ],
+        "files": [
+          "JainFirst/Floer/ContinuationCore.lean",
+          "JainFirst/Pairwise/HamiltonianImageContinuationChartCompactness.lean",
+          "JainFirst/Pairwise/HamiltonianImageContinuationBoundaryCompactness.lean",
+          "JainFirst/NativeInterface/V2/Boundary.lean"
+        ],
+        "assumptions": "For each fixed graph instance retain the exact required ordered endpoint data, full chord paths, original boundary labels or prescribed moving tracks, coefficient field and characters. K_b denotes one retained admissible family; K is its one selected regular member. Never replace an endpoint or reselect the datum independently in a downstream action. Retain the actual K, full fixed ends, boundary tracks and Fredholm index. Construct continuation-specific extraction and exclude bubbling and end breaking using the actual index losses and endpoint regularity; no energy cutoff or ordinary-strip translation quotient is introduced. Autonomous endpoint compactness supports only its identified limiting pieces.",
+        "evidence": "Open full continuation compactness. ChartCompactness:117 is confined to an interior chart; BoundaryCompactness:51 is fixed-boundary value convergence under supplied chart/scaled-gradient bounds. Neither constructs full continuation building extraction or rules out breaking.",
+        "legacyId": "continuation-maps",
+        "group": "Ordinary strips and minimal discs",
+        "paper": "s3",
+        "paperLabel": "§3"
+      }
+    },
+    {
+      "id": "continuation-maps--fixed-index-energy",
+      "set": {
+        "assumptions": "For each fixed graph instance retain the exact required ordered endpoint data, full chord paths, original boundary labels or prescribed moving tracks, coefficient field and characters. K_b denotes one retained admissible family; K is its one selected regular member. Never replace an endpoint or reselect the datum independently in a downstream action. Use the literal Fredholm index of the selected K and its actual Maslov/class attachment; prove the energy bound on the full fixed-index carrier. Ordinary degree-energy estimates support only the already identified autonomous pieces.",
+        "needs": [
+          "continuation-regularity",
+          "continuation-analysis--fredholm",
+          "cylindrical-comparison--actual-index-attachment",
+          "cylindrical-continuation-energy"
+        ]
+      }
+    },
+    {
+      "id": "continuation-maps--finite-counts",
+      "set": {
+        "assumptions": "For each fixed graph instance retain the exact required ordered endpoint data, full chord paths, original boundary labels or prescribed moving tracks, coefficient field and characters. K_b denotes one retained admissible family; K is its one selected regular member. Never replace an endpoint or reselect the datum independently in a downstream action. Count the entire index-zero fibre of K without cutoff. Use native zero-chart coverage to transfer regular isolation to the same topology in which full continuation compactness is proved.",
+        "needs": [
+          "continuation-maps--zero-dimensional-compactness",
+          "continuation-analysis--native-local-zeros",
+          "continuation-regularity"
+        ]
+      }
+    },
+    {
+      "id": "cylindrical-comparison--actual-index-attachment",
+      "set": {
+        "statement": "For every required member of K_b and the relative candidate family H_tau,c, the index of its original fixed-parameter continuation state operator equals the geometric relative Maslov index used in the comparison.",
+        "assumptions": "For each fixed graph instance retain the exact required ordered endpoint data, full chord paths, original boundary labels or prescribed moving tracks, coefficient field and characters. K_b denotes one retained admissible family; K is its one selected regular member. Never replace an endpoint or reselect the datum independently in a downstream action. Identify the index of the identical state block L=fderiv_state at fixed family/neck parameter with its actual collared/capped Maslov class. Do not substitute an ordinary, same-height, trine, or independently selected index witness.",
+        "needs": [
+          "continuation-analysis--fredholm",
+          "cylindrical-test-curves--actual-brane-attachment",
+          "moving-boundary-index",
+          "cylindrical-continuation-energy--class-identification"
+        ]
+      }
+    },
+    {
+      "id": "continuation-homotopies--parameter-compactification",
+      "set": {
+        "assumptions": "For each fixed graph instance retain the exact required ordered endpoint data, full chord paths, original boundary labels or prescribed moving tracks, coefficient field and characters. K_b denotes one retained admissible family; K is its one selected regular member. Never replace an endpoint or reselect the datum independently in a downstream action. This is full compactness for the same relative regular H_tau, including escaping neck regimes and actual parameter boundary. Construct central continuation limits, ordinary end pieces and permitted bubbles with full matching. Ordinary S/P compactification supports only the identified autonomous endpoint pieces.",
+        "needs": [
+          "continuation-maps",
+          "continuation-analysis--parameter-data",
+          "continuation-analysis--parameter-fredholm",
+          "continuation-analysis--parameter-regularity",
+          "continuation-analysis--endpoint-compactness",
+          "cylindrical-window",
+          "cylindrical-continuation-energy"
+        ],
+        "files": [
+          "JainFirst/Floer/ContinuationCore.lean",
+          "JainFirst/NativeInterface/V2/Boundary.lean",
+          "JainFirst/Pairwise/HamiltonianImageContinuationEndWindows.lean"
+        ]
+      }
+    },
+    {
+      "id": "continuation-homotopies--bubble-negative-index",
+      "set": {
+        "statement": "For every required fixed-K or selected H_tau continuation family of total expected dimension at most one, each nonconstant-bubble remainder has negative expected dimension.",
+        "assumptions": "For each fixed graph instance retain the exact required ordered endpoint data, full chord paths, original boundary labels or prescribed moving tracks, coefficient field and characters. K_b denotes one retained admissible family; K is its one selected regular member. Never replace an endpoint or reselect the datum independently in a downstream action. Prove index loss at least two for every allowed sphere, upper-trace disc and lower-factor disc in the identical selected family. For fixed K use its state operator; for H_tau include its actual geometric parameter contribution. Retain the original area/Maslov calibrations and trace evenness. This numerical result is independent of compactification existence.",
+        "needs": [
+          "continuation-analysis--parameter-index",
+          "cylindrical-comparison--actual-index-attachment",
+          "trace-maslov",
+          "trace-maslov--image-even-integers",
+          "degree-energy-bound--vertex-maslov-degree",
+          "degree-energy-bound--stage-maslov-degree",
+          "degree-energy-bound--compact-stage-class-area"
+        ]
+      }
+    },
+    {
+      "id": "continuation-homotopies--negative-bubble-remainder",
+      "set": {
+        "statement": "All negative-expected-dimension bubble remainders in the required low-dimensional fixed-K and selected H_tau families are absent.",
+        "assumptions": "For each fixed graph instance retain the exact required ordered endpoint data, full chord paths, original boundary labels or prescribed moving tracks, coefficient field and characters. K_b denotes one retained admissible family; K is its one selected regular member. Never replace an endpoint or reselect the datum independently in a downstream action. For fixed K use its original regular state operator; for H_tau use the original regular state-plus-geometric-parameter operator. The same chosen K and H_tau are retained. This exclusion follows from numerical index loss and the appropriate regularity, without assuming the compactifications it later supports.",
+        "needs": [
+          "continuation-homotopies--bubble-negative-index",
+          "continuation-regularity",
+          "continuation-analysis--parameter-regularity"
+        ]
+      }
+    },
+    {
+      "id": "continuation-homotopies--weighted-boundary",
+      "set": {
+        "assumptions": "For each fixed graph instance retain the exact required ordered endpoint data, full chord paths, original boundary labels or prescribed moving tracks, coefficient field and characters. K_b denotes one retained admissible family; K is its one selected regular member. Never replace an endpoint or reselect the datum independently in a downstream action. Use exactly the H_tau compactification and physical recovery collars. Prove the original relative-class/weight identities on these collars so that the boundary formula has the fixed K composition and identity terms.",
+        "needs": [
+          "continuation-homotopies--parameter-compactification",
+          "continuation-homotopies--negative-bubble-remainder",
+          "continuation-homotopies--parameter-gluing",
+          "capped-weights",
+          "transverse-test-image--continuation-sewing-weight"
+        ]
+      }
+    },
+    {
+      "id": "transverse-test-image--independent-weighted-map",
+      "set": {
+        "assumptions": "For each fixed graph instance retain the exact required ordered endpoint data, full chord paths, original boundary labels or prescribed moving tracks, coefficient field and characters. K_b denotes one retained admissible family; K is its one selected regular member. Never replace an endpoint or reselect the datum independently in a downstream action. Use the already constructed K count operator and prove its actual chain-map equation from this same index-one compactification, recovery collars and original sewing weights; ordinary endpoint regularity supports only the corresponding end pieces.",
+        "needs": [
+          "continuation-maps",
+          "continuation-maps--one-dimensional-compactification",
+          "continuation-maps--boundary-gluing",
+          "transverse-test-image--continuation-sewing-weight"
+        ]
+      }
+    },
+    {
+      "id": "cylindrical-continuation-energy--fixed-boundary-collar",
+      "set": {
+        "assumptions": "For each fixed graph instance retain the exact required ordered endpoint data, full chord paths, original boundary labels or prescribed moving tracks, coefficient field and characters. K_b denotes one retained admissible family; K is its one selected regular member. Never replace an endpoint or reselect the datum independently in a downstream action. Construct the collar for the actual selected K and relative H_tau tracks; the original noncompact lower cylinder remains a coefficient support, not an unproved Lagrangian replacement.",
+        "needs": [
+          "continuation-data",
+          "continuation-analysis--parameter-data",
+          "cylindrical-test-curves--actual-brane-attachment",
+          "cylindrical-test-curves--complete-shear"
+        ]
+      }
+    },
+    {
+      "id": "cylindrical-continuation-energy--analytic-correction-bound",
+      "set": {
+        "assumptions": "For each fixed graph instance retain the exact required ordered endpoint data, full chord paths, original boundary labels or prescribed moving tracks, coefficient field and characters. K_b denotes one retained admissible family; K is its one selected regular member. Never replace an endpoint or reselect the datum independently in a downstream action. Bound the same ordered Hamiltonian end-integral difference minus integrated curvature uniformly for every required neck length of H_tau and every selected perturbation. The literal round-trip estimate can support this only after exact-family attachment; a compact parameter estimate alone does not cover unbounded neck length.",
+        "needs": [
+          "continuation-data",
+          "continuation-analysis--parameter-data",
+          "cylindrical-window",
+          "continuation-energy-identity--end-limits",
+          "continuation-energy-identity--curvature-allowance"
+        ],
+        "files": [
+          "JainFirst/Floer/ContinuationEnds.lean",
+          "JainFirst/Floer/ContinuationFamilies.lean",
+          "JainFirst/Pairwise/HamiltonianImageContinuationRoundTrip.lean",
+          "JainFirst/Pairwise/HamiltonianImageContinuationPerturbCurvature.lean"
+        ],
+        "evidence": "Open actual-family attachment. RoundTrip:150 gives uniform curvature cost ≤2B for the literal unperturbed interpolation at all R>1 with a global Hamiltonian-gap bound. Families:48/80 applies only to compact parameter sets and common support radius; neither establishes the final perturbed full-product family bound."
+      }
+    }
+  ],
+  "addNodes": [
+    {
+      "id": "continuation-data",
+      "title": "Construct the admissible continuation family",
+      "statement": "Construct one admissible family K_b of native continuation data joining every required ordered pair of the retained endpoint data.",
+      "status": "open",
+      "needs": [
+        "ordinary-stage-data",
+        "cylindrical-test-curves--actual-brane-attachment",
+        "transverse-test-image--independent-data-interpolation"
+      ],
+      "files": [
+        "JainFirst/Floer/ContinuationCore.lean",
+        "JainFirst/Pairwise/HamiltonianImageContinuationData.lean",
+        "JainFirst/Pairwise/HamiltonianImageContinuationEndWindows.lean",
+        "JainFirst/Pairwise/HamiltonianImageContinuationFiniteFamily.lean"
+      ],
+      "assumptions": "For each fixed graph instance retain the exact required ordered endpoint data, full chord paths, original boundary labels or prescribed moving tracks, coefficient field and characters. K_b denotes one retained admissible family; K is its one selected regular member. Never replace an endpoint or reselect the datum independently in a downstream action. Every member must retain exact H and J on its negative/positive collars, the original boundary tracks and all permitted perturbation/support restrictions. Native input is the positive end and output the negative end. Select the family and its eventual regular member jointly with the following actions; an arbitrary interpolation is only a baseline.",
+      "evidence": "Open full-product/support attachment. ContinuationCore:30/75 only defines data/solutions; interpolation Data:130/146 has exact H,J end identities Data:151/172 and EndWindows:44/213/220. It does not construct the required admissible regular family on all actual boundary geometries.",
+      "legacyId": "continuation-regularity",
+      "group": "Ordinary strips and minimal discs",
+      "paper": "s3",
+      "paperLabel": "§3"
+    },
+    {
+      "id": "continuation-analysis--common-weight",
+      "title": "Choose the continuation end weight",
+      "statement": "One retained positive weight is admissible for every actual end operator in each required endpoint family of K_b.",
+      "status": "open",
+      "needs": [
+        "continuation-data",
+        "ordinary-stage-data--chord-finiteness",
+        "cylindrical-test-curves--whole-cylindrical-chords-finite"
+      ],
+      "files": [
+        "JainFirst/Pairwise/HamiltonianImageContinuationEndWindows.lean",
+        "JainFirst/Pairwise/HamiltonianImageContinuationTrineNativeSection.lean"
+      ],
+      "assumptions": "For each fixed graph instance retain the exact required ordered endpoint data, full chord paths, original boundary labels or prescribed moving tracks, coefficient field and characters. K_b denotes one retained admissible family; K is its one selected regular member. Never replace an endpoint or reselect the datum independently in a downstream action. Construct the gaps/nondegeneracy for the full actual endpoint operators. Choose the weight before the solution charts, retaining it over all supported perturbations and required neck lengths because their actual endpoints are fixed. Compact-end reference gaps apply only after an exact operator identification; no common-height substitution is allowed.",
+      "evidence": "Open actual-end spectral attachment. The trine section theorem takes δ≥0 as input and does not prove a spectral interval or identify arbitrary graph/cylindrical endpoint operators.",
+      "legacyId": "continuation-regularity",
+      "group": "Ordinary strips and minimal discs",
+      "paper": "s3",
+      "paperLabel": "§3"
+    },
+    {
+      "id": "continuation-analysis--end-jets",
+      "title": "Control the actual continuation end jets",
+      "statement": "Every full native solution for K_b has the weighted end jets required by its original continuation charts at the retained weight.",
+      "status": "open",
+      "needs": [
+        "continuation-data",
+        "continuation-analysis--common-weight"
+      ],
+      "files": [
+        "JainFirst/Pairwise/HamiltonianImageContinuationEndWindows.lean",
+        "JainFirst/Pairwise/HamiltonianImageContinuationTrineNativeSection.lean"
+      ],
+      "assumptions": "For each fixed graph instance retain the exact required ordered endpoint data, full chord paths, original boundary labels or prescribed moving tracks, coefficient field and characters. K_b denotes one retained admissible family; K is its one selected regular member. Never replace an endpoint or reselect the datum independently in a downstream action. Use exact H,J and boundary attachment at each end, actual asymptotic chord paths and the same weight. Establish the geometric first-jet bounds needed for finite-feature coefficients and the higher tails used in Fredholm/gluing. Bounds here may depend on the solution; uniform estimates for compactness and neck gluing remain separate obligations.",
+      "evidence": "Open full continuation end analysis. EndWindows:228 gives only ordinary equations and an energy inequality on escaping compact windows. TrineNativeSection:118 still assumes its geometric hB first-jet bound.",
+      "legacyId": "continuation-regularity",
+      "group": "Ordinary strips and minimal discs",
+      "paper": "s3",
+      "paperLabel": "§3"
+    },
+    {
+      "id": "continuation-analysis--sections",
+      "title": "Realize the full continuation section",
+      "statement": "The original full s-dependent continuation residual for K_b defines a jointly smooth section on its retained weighted state completion.",
+      "status": "open",
+      "needs": [
+        "continuation-data",
+        "continuation-analysis--common-weight",
+        "continuation-analysis--end-jets"
+      ],
+      "files": [
+        "JainFirst/Pairwise/HamiltonianImageContinuationWeightedSection.lean",
+        "JainFirst/Pairwise/HamiltonianImageContinuationTrineNativeSection.lean",
+        "JainFirst/Pairwise/HamiltonianImageContinuationTrineParameterSection.lean"
+      ],
+      "assumptions": "For each fixed graph instance retain the exact required ordered endpoint data, full chord paths, original boundary labels or prescribed moving tracks, coefficient field and characters. K_b denotes one retained admissible family; K is its one selected regular member. Never replace an endpoint or reselect the datum independently in a downstream action. Construct the physical tubes/frames and exact coefficient identities for all required actual branes and tracks, retaining the native endpoint paths and tangent planes. The section includes the admissible perturbation parameters and its derivative is the literal derivative of that same residual, not an ordinary zero-H or trine model.",
+      "evidence": "Open full-product realization. WeightedSection:58 proves a smooth-core residual identity for a supplied tube/background and exact coefficients. TrineNativeSection:118 and TrineParameterSection:179 construct only the fixed trine/equator application with exact collars and a supplied geometric first-jet bound.",
+      "legacyId": "continuation-regularity",
+      "group": "Ordinary strips and minimal discs",
+      "paper": "s3",
+      "paperLabel": "§3"
+    },
+    {
+      "id": "continuation-analysis--native-local-zeros",
+      "title": "Identify the native continuation zero charts",
+      "statement": "Near every actual solution, the full original continuation solution space is homeomorphic to the zero set of its retained nonlinear section.",
+      "status": "open",
+      "needs": [
+        "continuation-analysis--sections",
+        "continuation-analysis--end-jets"
+      ],
+      "files": [
+        "JainFirst/Floer/ContinuationCore.lean",
+        "JainFirst/Pairwise/HamiltonianImageContinuationNativeWeightedTube.lean",
+        "JainFirst/Pairwise/HamiltonianImageContinuationLocalRegularity.lean"
+      ],
+      "assumptions": "For each fixed graph instance retain the exact required ordered endpoint data, full chord paths, original boundary labels or prescribed moving tracks, coefficient field and characters. K_b denotes one retained admissible family; K is its one selected regular member. Never replace an endpoint or reselect the datum independently in a downstream action. Prove both native-to-weighted-chart coverage and smooth native recovery from weak zeros, in the topology used for compactness. Use the same physical tube, boundary tracks, original endpoints and weight; do not restrict to an already selected compact chart subset or quotient a genuinely s-dependent equation by translation.",
+      "evidence": "Open complete native chart identification. Smooth-core residual equality alone does not identify every nearby native solution. LocalRegularity:39 isolates zeros inside a supplied Banach chart; LocalCounts:29 counts only inside a supplied compact chart region.",
+      "legacyId": "continuation-regularity",
+      "group": "Ordinary strips and minimal discs",
+      "paper": "s3",
+      "paperLabel": "§3"
+    },
+    {
+      "id": "continuation-analysis--fredholm",
+      "title": "Prove the full continuation derivative Fredholm",
+      "statement": "At every actual solution for K_b, the derivative in the state variable at fixed b of its retained original continuation section is Fredholm.",
+      "status": "open",
+      "needs": [
+        "continuation-analysis--sections",
+        "continuation-analysis--common-weight",
+        "continuation-analysis--end-jets"
+      ],
+      "files": [
+        "JainFirst/Pairwise/HamiltonianImageContinuationWeightedSection.lean",
+        "JainFirst/Pairwise/HamiltonianImageContinuationUniversal.lean"
+      ],
+      "assumptions": "For each fixed graph instance retain the exact required ordered endpoint data, full chord paths, original boundary labels or prescribed moving tracks, coefficient field and characters. K_b denotes one retained admissible family; K is its one selected regular member. Never replace an endpoint or reselect the datum independently in a downstream action. Use the same weighted completion, physical boundary tangent paths and full s-dependent coefficients. This state derivative is distinct from the universal derivative including perturbation parameters and supplies the operator whose index is used later; the geometric index formula is the separate actual-index-attachment action.",
+      "evidence": "Open actual full continuation Fredholm application. Universal:53 and FiniteFamily:204 assume L.IsFredholm; neither constructs it. The ordinary same-height and zero-H cylindrical strip theorems do not apply to arbitrary K_b.",
+      "legacyId": "continuation-regularity",
+      "group": "Ordinary strips and minimal discs",
+      "paper": "s3",
+      "paperLabel": "§3"
+    },
+    {
+      "id": "continuation-analysis--universal-onto",
+      "title": "Realize the permitted continuation variations",
+      "statement": "The full state-plus-admissible-perturbation derivative of the retained continuation section is surjective at every required zero.",
+      "status": "open",
+      "needs": [
+        "continuation-analysis--sections",
+        "continuation-analysis--fredholm",
+        "continuation-data"
+      ],
+      "files": [
+        "JainFirst/Pairwise/HamiltonianImageContinuationUniversal.lean",
+        "JainFirst/Pairwise/HamiltonianImageContinuationFiniteDirections.lean",
+        "JainFirst/Pairwise/HamiltonianImageContinuationFiniteFamily.lean"
+      ],
+      "assumptions": "For each fixed graph instance retain the exact required ordered endpoint data, full chord paths, original boundary labels or prescribed moving tracks, coefficient field and characters. K_b denotes one retained admissible family; K is its one selected regular member. Never replace an endpoint or reselect the datum independently in a downstream action. Identify the actual CR interior test operators and parameter derivative on the same spaces. Show the permitted perturbations realize the required source-supported Hamiltonian directions while preserving all endpoint, brane, lower-structure and support restrictions; arbitrary target vectors do not suffice.",
+      "evidence": "Open actual-family attachment to Universal:53. The source requires htest, exact frame, nonzero weight, coefficient regularity and hApprox for the same B and L. FiniteFamily:204 gives local finite directions after those premises.",
+      "legacyId": "continuation-regularity",
+      "group": "Ordinary strips and minimal discs",
+      "paper": "s3",
+      "paperLabel": "§3"
+    },
+    {
+      "id": "continuation-analysis--endpoint-compactness",
+      "title": "Compactify the actual autonomous end pieces",
+      "statement": "The actual autonomous endpoint fibres that can occur as limits of the selected continuation family have the required native compactifications.",
+      "status": "open",
+      "needs": [
+        "continuation-data",
+        "ordinary-low-dimensional-compactification",
+        "cylindrical-window",
+        "cylindrical-test-curves--all-strip-fredholm",
+        "cylindrical-test-curves--all-strip-regularity"
+      ],
+      "files": [
+        "JainFirst/Pairwise/HamiltonianImageContinuationEndWindows.lean",
+        "JainFirst/NativeInterface/V2/Boundary.lean"
+      ],
+      "assumptions": "For each fixed graph instance retain the exact required ordered endpoint data, full chord paths, original boundary labels or prescribed moving tracks, coefficient field and characters. K_b denotes one retained admissible family; K is its one selected regular member. Never replace an endpoint or reselect the datum independently in a downstream action. Identify each limiting end equation, brane, full chord carrier, index and weight with the identical selected endpoint. Ordinary S/P compactification supports only an end piece proved equal to that S/P datum. Supply remaining actual endpoint compactifications separately within this action. No statement here compactifies the central s-dependent continuation component.",
+      "evidence": "Open endpoint application. EndWindows:110/143/179 and228 retain the exact ordinary equation/energy on translated end windows, not a full end profile or its compactification.",
+      "legacyId": "continuation-regularity",
+      "group": "Ordinary strips and minimal discs",
+      "paper": "s3",
+      "paperLabel": "§3"
+    },
+    {
+      "id": "continuation-analysis--parameter-data",
+      "title": "Construct the relative continuation homotopies",
+      "statement": "Construct one admissible family H_tau,c of smooth continuation homotopies whose finite boundary data are the already selected continuation maps.",
+      "status": "open",
+      "needs": [
+        "continuation-data",
+        "continuation-regularity"
+      ],
+      "files": [
+        "JainFirst/Pairwise/HamiltonianImageContinuationRoundTrip.lean",
+        "JainFirst/Pairwise/HamiltonianImageContinuationData.lean"
+      ],
+      "assumptions": "For each fixed graph instance retain the exact required ordered endpoint data, full chord paths, original boundary labels or prescribed moving tracks, coefficient field and characters. K_b denotes one retained admissible family; K is its one selected regular member. Never replace an endpoint or reselect the datum independently in a downstream action. Let H_tau,c denote this retained candidate family, where tau is the geometric homotopy/neck parameter and c is the permitted relative perturbation parameter. The regularity action chooses one c* and thereafter H_tau means H_tau,c*. Include every required neck length. Its finite boundary data are exactly the already selected K and the required literal identity data; its infinite-neck composition limits are the matched buildings of those same selected K maps, not a finite continuation datum equated to an algebraic composition operator. Every candidate is relative to these faces and retains the same full endpoints, tracks and admissible family K_b; later selection of c* must not reselect the K map faces.",
+      "evidence": "Open actual relative family construction. The explicit round-trip interpolation is a baseline; it does not supply regular compatible homotopy faces or full-product moving-boundary attachment.",
+      "legacyId": "continuation-homotopies",
+      "group": "Replacing one edge",
+      "paper": "s31",
+      "paperLabel": "§3.1"
+    },
+    {
+      "id": "continuation-analysis--parameter-sections",
+      "title": "Realize the parameterized continuation section",
+      "statement": "The full native residual of H_tau,c is jointly smooth in the original state, geometric homotopy parameter and permitted relative perturbation parameter.",
+      "status": "open",
+      "needs": [
+        "continuation-analysis--parameter-data",
+        "continuation-analysis--sections",
+        "continuation-analysis--native-local-zeros"
+      ],
+      "files": [
+        "JainFirst/Pairwise/HamiltonianImageContinuationWeightedParameter.lean",
+        "JainFirst/Pairwise/HamiltonianImageContinuationTrineParameterSection.lean"
+      ],
+      "assumptions": "For each fixed graph instance retain the exact required ordered endpoint data, full chord paths, original boundary labels or prescribed moving tracks, coefficient field and characters. K_b denotes one retained admissible family; K is its one selected regular member. Never replace an endpoint or reselect the datum independently in a downstream action. Use the identical H_tau,c and actual parameter-dependent boundary tracks. Construct the parameter tangent term in the same frame and completion and retain local native zero correspondence, including relative boundary charts. The parameter is not an ordinary strip translation.",
+      "evidence": "Open actual homotopy application. TrineParameterSection:179 concerns finite Hamiltonian variations on fixed trine/equator boundaries, not all required full-product moving-boundary homotopies.",
+      "legacyId": "continuation-homotopies",
+      "group": "Replacing one edge",
+      "paper": "s31",
+      "paperLabel": "§3.1"
+    },
+    {
+      "id": "continuation-analysis--parameter-fredholm",
+      "title": "Prove the full parameter derivative Fredholm",
+      "statement": "At fixed c, the derivative in state and the actual homotopy parameter for H_tau,c is Fredholm on its retained original completion.",
+      "status": "open",
+      "needs": [
+        "continuation-analysis--parameter-sections",
+        "continuation-analysis--fredholm",
+        "cylindrical-comparison--actual-index-attachment"
+      ],
+      "files": [
+        "JainFirst/Pairwise/HamiltonianImageContinuationWeightedParameter.lean",
+        "JainFirst/Native/StripAnalysis/StripEuclideanMovingBoundaryIndex.lean"
+      ],
+      "assumptions": "For each fixed graph instance retain the exact required ordered endpoint data, full chord paths, original boundary labels or prescribed moving tracks, coefficient field and characters. K_b denotes one retained admissible family; K is its one selected regular member. Never replace an endpoint or reselect the datum independently in a downstream action. The fixed-parameter state block must be exactly the full continuation operator already identified for H_tau in the retained admissible family. Include the literal geometric parameter contribution and actual moving boundary variation, with the original weight. No zero-H ordinary operator may replace that block.",
+      "evidence": "Open actual operator attachment. Finite-dimensional parameter extension is algebraic only after the actual section and state block have been identified.",
+      "legacyId": "continuation-homotopies",
+      "group": "Replacing one edge",
+      "paper": "s31",
+      "paperLabel": "§3.1"
+    },
+    {
+      "id": "continuation-analysis--parameter-index",
+      "title": "Identify the continuation parameter index",
+      "statement": "At fixed c, the Fredholm index of the actual state-plus-homotopy derivative for H_tau,c equals its state index plus the dimension of the geometric parameter.",
+      "status": "open",
+      "needs": [
+        "continuation-analysis--parameter-fredholm",
+        "cylindrical-comparison--actual-index-attachment"
+      ],
+      "files": [
+        "JainFirst/Pairwise/HamiltonianImageContinuationWeightedParameter.lean",
+        "JainFirst/Pairwise/HamiltonianImageContinuationLocalRegularity.lean"
+      ],
+      "assumptions": "For each fixed graph instance retain the exact required ordered endpoint data, full chord paths, original boundary labels or prescribed moving tracks, coefficient field and characters. K_b denotes one retained admissible family; K is its one selected regular member. Never replace an endpoint or reselect the datum independently in a downstream action. Use the identical total derivative from parameter-sections and its actual state block, with the original moving boundary tangent data. Boundary faces use their own actual parameter dimension. No ordinary translation subtraction is permitted.",
+      "evidence": "Open actual index attachment. The supplied-index premises in LocalRegularity:39/116 and exact derivative construction WeightedParameter:143/155 do not compute this arbitrary homotopy application.",
+      "legacyId": "continuation-homotopies",
+      "group": "Replacing one edge",
+      "paper": "s31",
+      "paperLabel": "§3.1"
+    },
+    {
+      "id": "continuation-analysis--parameter-regularity",
+      "title": "Make the same homotopy family regular",
+      "statement": "Select one c* in the retained relative family so that H_tau=H_tau,c* has surjective state-plus-homotopy-parameter derivative at every required zero.",
+      "status": "open",
+      "needs": [
+        "continuation-analysis--parameter-data",
+        "continuation-analysis--parameter-sections",
+        "continuation-analysis--parameter-fredholm",
+        "continuation-analysis--universal-onto"
+      ],
+      "files": [
+        "JainFirst/Pairwise/HamiltonianImageContinuationUniversal.lean",
+        "JainFirst/Pairwise/HamiltonianImageContinuationLocalRegularity.lean"
+      ],
+      "assumptions": "For each fixed graph instance retain the exact required ordered endpoint data, full chord paths, original boundary labels or prescribed moving tracks, coefficient field and characters. K_b denotes one retained admissible family; K is its one selected regular member. Never replace an endpoint or reselect the datum independently in a downstream action. Choose c* once inside H_tau,c, preserving its already fixed K boundary faces and all support restrictions. Prove a single global relative selection for all required fibres and use that identical H_tau=H_tau,c* in every later action. Fixed-member state regularity is not parameter-family regularity, and the homotopy parameter contributes to expected dimension.",
+      "evidence": "Open relative transversality. The local index-zero source theorem does not prove global regularity of an arbitrary one-parameter family or its faces.",
+      "legacyId": "continuation-homotopies",
+      "group": "Replacing one edge",
+      "paper": "s31",
+      "paperLabel": "§3.1"
+    },
+    {
+      "id": "continuation-homotopies--parameter-gluing",
+      "title": "Construct the actual continuation homotopy collars",
+      "statement": "Every retained identity/composition boundary configuration has a native recovery collar in the same H_tau compactification.",
+      "status": "open",
+      "needs": [
+        "continuation-homotopies--parameter-compactification",
+        "continuation-homotopies--negative-bubble-remainder",
+        "continuation-analysis--parameter-regularity",
+        "continuation-analysis--end-jets"
+      ],
+      "files": [
+        "JainFirst/NativeInterface/V2/Gluing.lean",
+        "JainFirst/Floer/ContinuationCore.lean"
+      ],
+      "assumptions": "For each fixed graph instance retain the exact required ordered endpoint data, full chord paths, original boundary labels or prescribed moving tracks, coefficient field and characters. K_b denotes one retained admissible family; K is its one selected regular member. Never replace an endpoint or reselect the datum independently in a downstream action. Construct physical pregluing, a right inverse and nonlinear correction for the actual parameter-dependent operator and tracks, recovering the original K faces and full limiting configurations. Establish collar coverage/uniqueness in the same compactification. Ordinary S/P strip gluing is auxiliary only after exact component attachment.",
+      "evidence": "Open actual continuation/homotopy recovery. Ordinary autonomous collars do not construct these parameter-dependent collars.",
+      "legacyId": "continuation-homotopies",
+      "group": "Replacing one edge",
+      "paper": "s31",
+      "paperLabel": "§3.1"
+    },
+    {
+      "id": "continuation-maps--one-dimensional-compactification",
+      "title": "Compactify the actual continuation chain-map fibres",
+      "statement": "Every required index-one fibre of the selected K has a native compactification whose boundary consists exactly of the two allowed ordinary/continuation breakings.",
+      "status": "open",
+      "needs": [
+        "continuation-regularity",
+        "continuation-analysis--native-local-zeros",
+        "continuation-analysis--endpoint-compactness",
+        "continuation-maps--fixed-index-energy",
+        "cylindrical-comparison--actual-index-attachment",
+        "continuation-homotopies--negative-bubble-remainder",
+        "cylindrical-window"
+      ],
+      "files": [
+        "JainFirst/Floer/ContinuationCore.lean",
+        "JainFirst/NativeInterface/V2/Boundary.lean"
+      ],
+      "assumptions": "For each fixed graph instance retain the exact required ordered endpoint data, full chord paths, original boundary labels or prescribed moving tracks, coefficient field and characters. K_b denotes one retained admissible family; K is its one selected regular member. Never replace an endpoint or reselect the datum independently in a downstream action. This is a fixed-K fibre, without quotient by translation. Prove actual extraction, matching and exclusion of unwanted bubbles or breakings using the same full continuation index and actual regular endpoint operators.",
+      "evidence": "Open full continuation one-dimensional compactification. Zero-dimensional finiteness alone gives no chain-map equation.",
+      "legacyId": "continuation-regularity",
+      "group": "Ordinary strips and minimal discs",
+      "paper": "s3",
+      "paperLabel": "§3"
+    },
+    {
+      "id": "continuation-maps--boundary-gluing",
+      "title": "Recover the actual continuation breakings",
+      "statement": "Each allowed broken boundary of an index-one K fibre has a native recovery collar in that same continuation compactification.",
+      "status": "open",
+      "needs": [
+        "continuation-maps--one-dimensional-compactification",
+        "continuation-regularity",
+        "continuation-analysis--end-jets"
+      ],
+      "files": [
+        "JainFirst/NativeInterface/V2/Gluing.lean",
+        "JainFirst/Floer/ContinuationCore.lean"
+      ],
+      "assumptions": "For each fixed graph instance retain the exact required ordered endpoint data, full chord paths, original boundary labels or prescribed moving tracks, coefficient field and characters. K_b denotes one retained admissible family; K is its one selected regular member. Never replace an endpoint or reselect the datum independently in a downstream action. Keep the actual continuation component, ordinary end component, matching chord and coefficients. Prove recovery and uniqueness/coverage for the full K operator; do not replace the continuation component by an autonomous strip.",
+      "evidence": "Open continuation-specific gluing. The existing ordinary strip gluing theorem does not supply this collar.",
+      "legacyId": "continuation-regularity",
+      "group": "Ordinary strips and minimal discs",
+      "paper": "s3",
+      "paperLabel": "§3"
+    }
+  ],
+  "removeIds": [
+    "transverse-test-image--global-carrier-finiteness"
+  ],
+  "dependencyRewrites": {},
+  "replacementNotes": {
+    "continuation-maps--zero-dimensional-compactness": "Replace ordinary_b proposed addition with this update record; if not yet added, treat the complete set payload as the new node record.",
+    "cylindrical-continuation-energy--analytic-correction-bound": "Override edge_b proposed addition fields; keep its single-scalar-action statement.",
+    "transverse-test-image--global-carrier-finiteness": "Preserve original record outside active graph. It repeats full required-pair carrier finiteness now owned by continuation-maps--finite-counts; its sole old consumer is rewritten."
+  },
+  "sourceChecks": [
+    {
+      "path": "JainFirst/Floer/ContinuationCore.lean",
+      "declaration": "ContinuationData",
+      "line": 30,
+      "materialHypotheses": "Smooth H(s,t,x), smooth compatible J(s,t,x); endpoint equality/support restrictions not included."
+    },
+    {
+      "path": "JainFirst/Pairwise/HamiltonianImageContinuationData.lean",
+      "declaration": "cylindricalContinuationBetween",
+      "line": 146,
+      "materialHypotheses": "Same ambient form and two supplied endpoint StripData; native direction is Q positive input to P negative output."
+    },
+    {
+      "path": "JainFirst/Pairwise/HamiltonianImageContinuationEndWindows.lean",
+      "declaration": "ContinuationData.ExactOnStripData",
+      "line": 44,
+      "materialHypotheses": "Literal H and J equality on the specified source interval, every t and target point."
+    },
+    {
+      "path": "JainFirst/Pairwise/HamiltonianImageContinuationTrineNativeSection.lean",
+      "declaration": "exists_trineContinuation_nativeSpatialSection",
+      "line": 118,
+      "materialHypotheses": "Fixed trine/equator boundaries, exact H,J collars and supplied geometric hB; δ≥0 is supplied, not a spectral-gap conclusion."
+    },
+    {
+      "path": "JainFirst/Pairwise/HamiltonianImageContinuationEndWindows.lean",
+      "declaration": "eventually_cylindricalContinuationBetween_ordinary_window",
+      "line": 228,
+      "materialHypotheses": "Exact original interpolation; escaping source windows retain only the identified autonomous H,J equation and energy bound."
+    },
+    {
+      "path": "JainFirst/Pairwise/HamiltonianImageContinuationTrineNativeSection.lean",
+      "declaration": "exists_trineContinuationSpatialJetBackground",
+      "line": 55,
+      "materialHypotheses": "Actual full derivative of physical feature map has a supplied uniform-in-source bound hB for this solution."
+    },
+    {
+      "path": "JainFirst/Pairwise/HamiltonianImageContinuationWeightedSection.lean",
+      "declaration": "spatialSection_realized_of_continuationCoefficients",
+      "line": 59,
+      "materialHypotheses": "Fixed boundary sets, supplied tube S centered at actual u, bounded smooth finite-feature coefficients and exact hG/hF identities. No arbitrary-family tube or atlas is constructed."
+    },
+    {
+      "path": "JainFirst/Pairwise/HamiltonianImageContinuationTrineParameterSection.lean",
+      "declaration": "exists_trineContinuation_nativeParameterSection",
+      "line": 179,
+      "materialHypotheses": "Fixed trine/equator spatial tube and finite supported Hamiltonian family; not arbitrary graph/moving-boundary homotopy parameters."
+    },
+    {
+      "path": "JainFirst/Pairwise/HamiltonianImageContinuationNativeWeightedTube.lean",
+      "declaration": "exists_trineSpatialContinuationTube",
+      "line": 58,
+      "materialHypotheses": "Fixed trine/equator native strip with chosen product transport and nonnegative δ; constructs its literal weighted tube, not all general native local charts."
+    },
+    {
+      "path": "JainFirst/Pairwise/HamiltonianImageContinuationLocalRegularity.lean",
+      "declaration": "exists_open_indexZero_isolated_regularParameters",
+      "line": 39,
+      "materialHypotheses": "Index0 is an explicit input on the state block, not a computed generic continuation index."
+    },
+    {
+      "path": "JainFirst/Pairwise/HamiltonianImageContinuationUniversal.lean",
+      "declaration": "surjective_continuationWeightedUniversal_of_hamiltonianDirections",
+      "line": 53,
+      "materialHypotheses": "Supplied same L Fredholm, correct CR tests, continuous nonzero weight, coefficient regularity and approximation of actual supported Hamiltonian directions by the same B."
+    },
+    {
+      "path": "JainFirst/NativeInterface/V2/Boundary.lean",
+      "declaration": "StableExtractionAcceptance",
+      "line": 423,
+      "materialHypotheses": "Contract quantifies actual geometry configurations and FullConverges; no arbitrary continuation instantiation/extraction supplied."
+    },
+    {
+      "path": "JainFirst/Pairwise/HamiltonianImageContinuationRoundTrip.lean",
+      "declaration": "cylindricalContinuationRoundTrip",
+      "line": 120,
+      "materialHypotheses": "Explicit smooth clock interpolation of supplied endpoint P,Q only; no relative regular family or selected face attachment."
+    },
+    {
+      "path": "JainFirst/Pairwise/HamiltonianImageContinuationEndWindows.lean",
+      "declaration": "cylindricalContinuationRoundTrip_exact_intervals",
+      "line": 271,
+      "materialHypotheses": "Literal roundtrip R≥1; central Q interval and outside P intervals, both H and J."
+    },
+    {
+      "path": "JainFirst/Pairwise/HamiltonianImageContinuationWeightedParameter.lean",
+      "declaration": "hasFDerivAt_continuationStateFamily",
+      "line": 155,
+      "materialHypotheses": "Exact supplied-block total derivative; actual geometric state identification required before finite-dimensional index addition."
+    },
+    {
+      "path": "JainFirst/Pairwise/HamiltonianImageContinuationWeightedParameter.lean",
+      "declaration": "continuationStateFamilyLinearization",
+      "line": 143,
+      "materialHypotheses": "Explicit state+parameter linear map built from supplied L and columns; no Fredholm assertion."
+    },
+    {
+      "path": "JainFirst/Pairwise/HamiltonianImageContinuationLocalRegularity.lean",
+      "declaration": "exists_locally_rigid_continuationFiniteHamiltonianFamily",
+      "line": 116,
+      "materialHypotheses": "Supplied state Fredholm,index0,CR tests,frame,and exact native C1 chart; only local regular parameters near one solution, not global relative homotopy transversality."
+    },
+    {
+      "path": "JainFirst/NativeInterface/V2/Gluing.lean",
+      "declaration": "NativeEndGluingAcceptance",
+      "line": 36,
+      "materialHypotheses": "Same original geometry/configurations and FullConverges; requires actual physical recovery and collar coverage."
+    },
+    {
+      "path": "JainFirst/NativeInterface/V2/Boundary.lean",
+      "declaration": "CompactificationFibreAcceptance",
+      "line": 591,
+      "materialHypotheses": "Actual fibre compactification/boundary realization contract, not provided for K."
+    },
+    {
+      "path": "JainFirst/Pairwise/HamiltonianImageContinuationChartCompactness.lean",
+      "declaration": "exists_continuationChart_subseq_off_finset",
+      "line": 117,
+      "materialHypotheses": "Interior target-chart compactness under supplied chart confinement; no boundary or end full-building statement."
+    },
+    {
+      "path": "JainFirst/Pairwise/HamiltonianImageContinuationBoundaryCompactness.lean",
+      "declaration": "exists_continuationBoundaryChart_subseq",
+      "line": 51,
+      "materialHypotheses": "Fixed boundary labels, supplied compact target-chart localization and scaled-gradient bounds; output only locally uniform values along boundary windows."
+    },
+    {
+      "path": "JainFirst/Pairwise/HamiltonianImageContinuationLocalCounts.lean",
+      "declaration": "finite_chartContinuationZeros_of_compact_confinement",
+      "line": 29,
+      "materialHypotheses": "Supplied compact set K in a state chart and local isolated zeros; not compactness/finiteness of whole native carrier."
+    }
+  ],
+  "sourceChecksByNode": {
+    "continuation-data": [
+      {
+        "path": "JainFirst/Floer/ContinuationCore.lean",
+        "declaration": "ContinuationData",
+        "line": 30,
+        "materialHypotheses": "Smooth H(s,t,x), smooth compatible J(s,t,x); endpoint equality/support restrictions not included."
+      },
+      {
+        "path": "JainFirst/Pairwise/HamiltonianImageContinuationData.lean",
+        "declaration": "cylindricalContinuationBetween",
+        "line": 146,
+        "materialHypotheses": "Same ambient form and two supplied endpoint StripData; native direction is Q positive input to P negative output."
+      },
+      {
+        "path": "JainFirst/Pairwise/HamiltonianImageContinuationEndWindows.lean",
+        "declaration": "ContinuationData.ExactOnStripData",
+        "line": 44,
+        "materialHypotheses": "Literal H and J equality on the specified source interval, every t and target point."
+      }
+    ],
+    "continuation-analysis--common-weight": [
+      {
+        "path": "JainFirst/Pairwise/HamiltonianImageContinuationTrineNativeSection.lean",
+        "declaration": "exists_trineContinuation_nativeSpatialSection",
+        "line": 118,
+        "materialHypotheses": "Fixed trine/equator boundaries, exact H,J collars and supplied geometric hB; δ≥0 is supplied, not a spectral-gap conclusion."
+      }
+    ],
+    "continuation-analysis--end-jets": [
+      {
+        "path": "JainFirst/Pairwise/HamiltonianImageContinuationEndWindows.lean",
+        "declaration": "eventually_cylindricalContinuationBetween_ordinary_window",
+        "line": 228,
+        "materialHypotheses": "Literal unperturbed interpolation, escaping shifts and compact source windows; output only end equation and energy inequality."
+      },
+      {
+        "path": "JainFirst/Pairwise/HamiltonianImageContinuationTrineNativeSection.lean",
+        "declaration": "exists_trineContinuationSpatialJetBackground",
+        "line": 55,
+        "materialHypotheses": "Actual full derivative of physical feature map has a supplied uniform-in-source bound hB for this solution."
+      }
+    ],
+    "continuation-analysis--sections": [
+      {
+        "path": "JainFirst/Pairwise/HamiltonianImageContinuationWeightedSection.lean",
+        "declaration": "spatialSection_realized_of_continuationCoefficients",
+        "line": 59,
+        "materialHypotheses": "Fixed boundary sets, supplied tube S centered at actual u, bounded smooth finite-feature coefficients and exact hG/hF identities. No arbitrary-family tube or atlas is constructed."
+      },
+      {
+        "path": "JainFirst/Pairwise/HamiltonianImageContinuationTrineParameterSection.lean",
+        "declaration": "exists_trineContinuation_nativeParameterSection",
+        "line": 179,
+        "materialHypotheses": "Fixed trine/equator application, exact H,J end collars, δ≥0 and geometric first-jet bound; supported finite Hamiltonian directions."
+      }
+    ],
+    "continuation-analysis--native-local-zeros": [
+      {
+        "path": "JainFirst/Pairwise/HamiltonianImageContinuationNativeWeightedTube.lean",
+        "declaration": "exists_trineSpatialContinuationTube",
+        "line": 58,
+        "materialHypotheses": "Fixed trine/equator native strip with chosen product transport and nonnegative δ; constructs its literal weighted tube, not all general native local charts."
+      },
+      {
+        "path": "JainFirst/Pairwise/HamiltonianImageContinuationLocalRegularity.lean",
+        "declaration": "exists_open_indexZero_isolated_regularParameters",
+        "line": 39,
+        "materialHypotheses": "Supplied smooth Banach chart f, Fredholm state derivative,index0,onto total derivative; concludes local chart-zero isolation only."
+      }
+    ],
+    "continuation-analysis--fredholm": [
+      {
+        "path": "JainFirst/Pairwise/HamiltonianImageContinuationUniversal.lean",
+        "declaration": "surjective_continuationWeightedUniversal_of_hamiltonianDirections",
+        "line": 53,
+        "materialHypotheses": "hL:L.IsFredholm is a PREMISE; same actual htest, frame, weighted CR coefficients and admissible hApprox directions required."
+      }
+    ],
+    "continuation-analysis--universal-onto": [
+      {
+        "path": "JainFirst/Pairwise/HamiltonianImageContinuationUniversal.lean",
+        "declaration": "surjective_continuationWeightedUniversal_of_hamiltonianDirections",
+        "line": 53,
+        "materialHypotheses": "Supplied same L Fredholm, correct CR tests, continuous nonzero weight, coefficient regularity and approximation of actual supported Hamiltonian directions by the same B."
+      }
+    ],
+    "continuation-analysis--endpoint-compactness": [
+      {
+        "path": "JainFirst/Pairwise/HamiltonianImageContinuationEndWindows.lean",
+        "declaration": "eventually_cylindricalContinuationBetween_ordinary_window",
+        "line": 228,
+        "materialHypotheses": "Exact original interpolation; escaping source windows retain only the identified autonomous H,J equation and energy bound."
+      },
+      {
+        "path": "JainFirst/NativeInterface/V2/Boundary.lean",
+        "declaration": "StableExtractionAcceptance",
+        "line": 423,
+        "materialHypotheses": "Contract quantifies actual geometry configurations and FullConverges; no arbitrary continuation instantiation/extraction supplied."
+      }
+    ],
+    "continuation-analysis--parameter-data": [
+      {
+        "path": "JainFirst/Pairwise/HamiltonianImageContinuationRoundTrip.lean",
+        "declaration": "cylindricalContinuationRoundTrip",
+        "line": 120,
+        "materialHypotheses": "Explicit smooth clock interpolation of supplied endpoint P,Q only; no relative regular family or selected face attachment."
+      },
+      {
+        "path": "JainFirst/Pairwise/HamiltonianImageContinuationEndWindows.lean",
+        "declaration": "cylindricalContinuationRoundTrip_exact_intervals",
+        "line": 271,
+        "materialHypotheses": "Literal roundtrip R≥1; central Q interval and outside P intervals, both H and J."
+      }
+    ],
+    "continuation-analysis--parameter-sections": [
+      {
+        "path": "JainFirst/Pairwise/HamiltonianImageContinuationTrineParameterSection.lean",
+        "declaration": "exists_trineContinuation_nativeParameterSection",
+        "line": 179,
+        "materialHypotheses": "Fixed trine/equator spatial tube and finite supported Hamiltonian family; not arbitrary graph/moving-boundary homotopy parameters."
+      },
+      {
+        "path": "JainFirst/Pairwise/HamiltonianImageContinuationWeightedParameter.lean",
+        "declaration": "hasFDerivAt_continuationStateFamily",
+        "line": 155,
+        "materialHypotheses": "Supplied original state derivative and differentiable columns; exact algebraic state+parameter derivative formula."
+      }
+    ],
+    "continuation-analysis--parameter-fredholm": [
+      {
+        "path": "JainFirst/Pairwise/HamiltonianImageContinuationWeightedParameter.lean",
+        "declaration": "continuationStateFamilyLinearization",
+        "line": 143,
+        "materialHypotheses": "Explicit state+parameter linear map built from supplied L and columns; no Fredholm assertion."
+      },
+      {
+        "path": "JainFirst/Pairwise/HamiltonianImageContinuationLocalRegularity.lean",
+        "declaration": "exists_open_indexZero_isolated_regularParameters",
+        "line": 39,
+        "materialHypotheses": "Uses Fredholm fixed-parameter state block as an input; no full graph continuation Fredholm construction."
+      }
+    ],
+    "continuation-analysis--parameter-index": [
+      {
+        "path": "JainFirst/Pairwise/HamiltonianImageContinuationWeightedParameter.lean",
+        "declaration": "hasFDerivAt_continuationStateFamily",
+        "line": 155,
+        "materialHypotheses": "Exact supplied-block total derivative; actual geometric state identification required before finite-dimensional index addition."
+      },
+      {
+        "path": "JainFirst/Pairwise/HamiltonianImageContinuationLocalRegularity.lean",
+        "declaration": "exists_open_indexZero_isolated_regularParameters",
+        "line": 39,
+        "materialHypotheses": "Index0 is an explicit input on the state block, not a computed generic continuation index."
+      }
+    ],
+    "continuation-analysis--parameter-regularity": [
+      {
+        "path": "JainFirst/Pairwise/HamiltonianImageContinuationLocalRegularity.lean",
+        "declaration": "exists_locally_rigid_continuationFiniteHamiltonianFamily",
+        "line": 116,
+        "materialHypotheses": "Supplied state Fredholm,index0,CR tests,frame,and exact native C1 chart; only local regular parameters near one solution, not global relative homotopy transversality."
+      }
+    ],
+    "continuation-homotopies--parameter-gluing": [
+      {
+        "path": "JainFirst/NativeInterface/V2/Gluing.lean",
+        "declaration": "NativeEndGluingAcceptance",
+        "line": 36,
+        "materialHypotheses": "Full native recovery/collar contract for supplied geometry and original FullConverges; no actual parameterized continuation application constructed."
+      }
+    ],
+    "continuation-maps--one-dimensional-compactification": [
+      {
+        "path": "JainFirst/NativeInterface/V2/Boundary.lean",
+        "declaration": "CompactificationFibreAcceptance",
+        "line": 591,
+        "materialHypotheses": "Actual fibre compactification/boundary realization contract, not provided for K."
+      },
+      {
+        "path": "JainFirst/Pairwise/HamiltonianImageContinuationChartCompactness.lean",
+        "declaration": "exists_continuationChart_subseq_off_finset",
+        "line": 117,
+        "materialHypotheses": "Interior target-chart compactness under supplied chart confinement; no boundary or end full-building statement."
+      }
+    ],
+    "continuation-maps--boundary-gluing": [
+      {
+        "path": "JainFirst/NativeInterface/V2/Gluing.lean",
+        "declaration": "NativeEndGluingAcceptance",
+        "line": 36,
+        "materialHypotheses": "Same original geometry/configurations and FullConverges; requires actual physical recovery and collar coverage."
+      }
+    ],
+    "continuation-maps--zero-dimensional-compactness": [
+      {
+        "path": "JainFirst/Pairwise/HamiltonianImageContinuationBoundaryCompactness.lean",
+        "declaration": "exists_continuationBoundaryChart_subseq",
+        "line": 51,
+        "materialHypotheses": "Fixed boundary labels, supplied compact target-chart localization and scaled-gradient bounds; output only locally uniform values along boundary windows."
+      },
+      {
+        "path": "JainFirst/Pairwise/HamiltonianImageContinuationLocalCounts.lean",
+        "declaration": "finite_chartContinuationZeros_of_compact_confinement",
+        "line": 29,
+        "materialHypotheses": "Supplied compact set K in a state chart and local isolated zeros; not compactness/finiteness of whole native carrier."
+      }
+    ]
+  },
+  "guardrails": [
+    "No direct dependency from full continuation regularity/compactification to ordinary strip-fredholm, trine spatial-sections, or zero-H all-strip-fredholm as if they prove the central continuation case. Endpoint results enter through the explicit endpoint-compactness action.",
+    "Require same family/endpoints, weight, section and state operator identifiers through sections→Fredholm→universal onto→regular selection and through parameter-sections→parameter-Fredholm→relative regularity.",
+    "Require fixed-index energy and full zero-dimensional compactness plus native chart coverage before finite full counts; local compact-chart counts cannot discharge them.",
+    "Require the original fixed K faces in parameter-data and parameter-regularity; parameter dimension must enter actual-index/negative-remainder checks.",
+    "Keep generic source implications proved at their actual hypotheses. These checks target actual application nodes, not every generic theorem hypothesis."
+  ],
+  "validation": "Read-only source/interface referee. No Lean compilation, new evidence acceptance or canonical edits. New dependency IDs checked against snapshot plus the two shard proposals; active merge must be DAG-checked by coordinator."
+}

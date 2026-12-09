@@ -1,0 +1,485 @@
+#!/usr/bin/env python3
+"""Build the offline, curated paper blueprint. This does not run Lean."""
+
+import datetime
+import argparse
+import hashlib
+from html import escape
+import json
+import re
+import subprocess
+import textwrap
+import xml.etree.ElementTree as ET
+from collections import Counter
+from pathlib import Path
+from urllib.parse import urlsplit
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parent
+COLORS = {
+    "proved": ("#c8e9ae", "#60953b"),
+    "partial": ("#c4e2f3", "#507e9a"),
+    "open": ("#ffffff", "#777777"),
+    "conditional": ("#e5d9f2", "#8a6ba6"),
+}
+STATUS_NAMES = {
+    "proved": "Formalized", "partial": "Partial",
+    "open": "Open", "conditional": "Conditional",
+}
+SVG_NS = "http://www.w3.org/2000/svg"
+XLINK_NS = "http://www.w3.org/1999/xlink"
+ET.register_namespace("", SVG_NS)
+ET.register_namespace("xlink", XLINK_NS)
+
+
+def dependency_graph(data):
+    quote = lambda value: json.dumps(value, ensure_ascii=False)
+    lines = [
+        'digraph blueprint {',
+        'graph [rankdir=TB, bgcolor="transparent", pad="0.15", nodesep="0.22", ranksep="0.5", outputorder="edgesfirst"];',
+        'node [shape=ellipse, style=filled, fontname="Times-Roman", fontsize=13, margin="0.11,0.06", height=0.36, penwidth=1];',
+        'edge [color="#999999", arrowsize=0.55, penwidth=0.7];',
+    ]
+    for node in data["nodes"]:
+        fill, stroke = COLORS[node["status"]]
+        label = "\n".join(textwrap.wrap(node.get("label", node["title"]), 27))
+        tooltip = f'{node["title"]} — {STATUS_NAMES[node["status"]]} · {node["paperLabel"]}'
+        attrs = {
+            "id": f'node-{node["id"]}', "label": label,
+            "fillcolor": fill, "color": stroke,
+            "URL": f'#{node["id"]}', "tooltip": tooltip,
+        }
+        if node["id"] == "target":
+            attrs["penwidth"] = "2"
+            attrs["shape"] = "box"
+        lines.append(f'{quote(node["id"])} [' + ", ".join(f'{key}={quote(value)}' for key, value in attrs.items()) + '];')
+    for node in data["nodes"]:
+        for dependency in node["needs"]:
+            lines.append(f'{quote(dependency)} -> {quote(node["id"])};')
+    lines.append('}')
+    dot = "\n".join(lines) + "\n"
+    (HERE / "dependency_graph.dot").write_text(dot)
+    svg = subprocess.run(["dot", "-Tsvg"], input=dot, text=True,
+                         capture_output=True, check=True).stdout
+    svg = svg[svg.index("<svg"):]
+    return svg
+
+
+def structure(data):
+    """Fields that cannot change during ordinary status/evidence maintenance."""
+    return {
+        'groups': data['meta']['groups'],
+        'nodes': [{key: node[key] for key in ('id', 'title', 'group', 'needs')}
+                  for node in data['nodes']],
+    }
+
+
+def layout_data(element):
+    """Store the locked vector layout as data, not as a second published SVG."""
+    return {
+        "tag": element.tag,
+        "attributes": element.attrib,
+        "text": element.text,
+        "tail": element.tail,
+        "children": [layout_data(child) for child in element],
+    }
+
+
+def layout_element(data):
+    element = ET.Element(data["tag"], data["attributes"])
+    element.text, element.tail = data["text"], data["tail"]
+    element.extend(layout_element(child) for child in data["children"])
+    return element
+
+
+def freeze(data, reason):
+    """Explicit structural revision, used only for a user-authorized refreeze."""
+    assert reason.strip(), 'Record the explicit user request authorizing this freeze'
+    (HERE / 'frozen.json').write_text(json.dumps(structure(data), ensure_ascii=False, indent=2) + '\n')
+    layout = layout_data(ET.fromstring(dependency_graph(data)))
+    (HERE / 'frozen_layout.json').write_text(json.dumps(layout, ensure_ascii=False, indent=2) + '\n')
+    lock = dict(date=data['meta']['freezeDate'], reason=reason,
+                nodes=len(data['nodes']), edges=sum(len(n['needs']) for n in data['nodes']),
+                files={name:hashlib.sha256((HERE/name).read_bytes()).hexdigest()
+                       for name in ('frozen.json','frozen_layout.json')})
+    (HERE / 'frozen.lock.json').write_text(json.dumps(lock, indent=2) + '\n')
+
+
+def fixed_graph(data):
+    """Render the locked layout data with current status styling."""
+    lock = json.loads((HERE / "frozen.lock.json").read_text())
+    for name, digest in lock["files"].items():
+        assert hashlib.sha256((HERE / name).read_bytes()).hexdigest() == digest, \
+            f"Frozen blueprint changed: {name}"
+    inventory = json.loads((HERE / "frozen.json").read_text())
+    assert structure(data) == inventory, \
+        'Frozen structure changed. Ordinary updates may change statuses/evidence only; a structural revision requires an explicit user-authorized refreeze.'
+    frozen = {node["id"]: node for node in inventory["nodes"]}
+    assert len(frozen) == len(inventory["nodes"]) == lock["nodes"]
+    assert sum(len(node["needs"]) for node in frozen.values()) == lock["edges"]
+    live = {node["id"]: node for node in data["nodes"]}
+    svg = layout_element(json.loads((HERE / "frozen_layout.json").read_text()))
+    groups = svg.findall(f".//{{{SVG_NS}}}g")
+    svg_nodes = {group.attrib["id"].removeprefix("node-"): group
+                 for group in groups if group.get("class") == "node"}
+    assert svg_nodes.keys() == frozen.keys(), "Frozen SVG node mismatch"
+    edges = {group.find(f"{{{SVG_NS}}}title").text
+             for group in groups if group.get("class") == "edge"}
+    expected_edges = {f'{dep}->{node["id"]}'
+                      for node in frozen.values() for dep in node["needs"]}
+    assert edges == expected_edges, "Frozen SVG edge mismatch"
+    for key, group in svg_nodes.items():
+        node = live[key]
+        fill, stroke = COLORS[node["status"]]
+        for tag in ("ellipse", "polygon", "path"):
+            for shape in group.iter(f"{{{SVG_NS}}}{tag}"):
+                shape.set("fill", fill)
+                shape.set("stroke", stroke)
+        for link in group.iter(f"{{{SVG_NS}}}a"):
+            link.set(f"{{{XLINK_NS}}}title",
+                     f'{node["title"]} — {STATUS_NAMES[node["status"]]} · {node["paperLabel"]}')
+    rendered = ET.tostring(svg, encoding="unicode") + "\n"
+    return rendered
+
+
+def write_page(template, data, svg):
+    payload = json.dumps(data, ensure_ascii=False).replace("<", "\\u003c")
+    status_counts = Counter(node["status"] for node in data["nodes"])
+    legend = "\n".join(
+        f'    <span><i class="key {status}"></i>{label} ({status_counts[status]})</span>'
+        for status, label in STATUS_NAMES.items() if status_counts[status]
+    )
+    page = template.replace("/*BLUEPRINT_DATA*/", payload)
+    page = page.replace("<!--BLUEPRINT_DAG-->", svg)
+    page = page.replace("<!--BLUEPRINT_LEGEND-->", legend)
+    (HERE / "index.html").write_text(page)
+    (HERE / "dependency_graph.svg").write_text(svg)
+
+
+def preserved_routes(data):
+    """Keep the displayed graph on the reviewed route and retain every old record."""
+    if data['meta'].get('atomicPlan'):
+        return preserved_atomic_routes(data)
+    manifest = json.loads((HERE / "pruning/manifest.json").read_text())
+    for name, digest in manifest["before"].items():
+        assert hashlib.sha256((HERE / "pruning" / name).read_bytes()).hexdigest() == digest, \
+            f"Pre-pruning catalogue changed: {name}"
+    catalogue = json.loads((HERE / "pruning/catalogue.json").read_text())
+    original = {node["id"]: node for node in catalogue["nodes"]}
+    baseline = json.loads((HERE / "pruning/before-milestones.json").read_text())
+    assert {node["id"] for node in baseline["nodes"]} <= original.keys(), \
+        "The pruning catalogue lost a pre-existing milestone"
+    assert len(original) == len(catalogue["nodes"]), "Duplicate catalogue node"
+    archive = json.loads((HERE / "archived.json").read_text())
+    retired = {node["id"]: node for node in archive["nodes"]}
+    live = {node["id"]: node for node in data["nodes"]}
+    assert len(retired) == len(archive["nodes"]), "Duplicate archived node"
+    assert not live.keys() & retired.keys(), "A node is both active and archived"
+    assert live.keys() | retired.keys() == original.keys(), "Pruning lost a node"
+    decisions = json.loads((HERE / "pruning/decisions.json").read_text())["nodes"]
+    assert decisions.keys() == original.keys(), "Every retained/archived node needs a reason"
+    for key, node in live.items():
+        assert decisions[key]["action"] == "keep" and decisions[key]["reason"]
+        assert node["needs"] == decisions[key]["needs"], f"Unreviewed dependencies: {key}"
+    for key, node in retired.items():
+        assert decisions[key]["action"] == "archive" and decisions[key]["reason"]
+        assert node["archiveReason"] == decisions[key]["reason"]
+        assert {field: node[field] for field in original[key]} == original[key], \
+            f"Archived statement/evidence changed: {key}"
+        for name in node["files"]:
+            path = (ROOT / name).resolve()
+            assert path.is_relative_to(ROOT) and path.is_file(), f"Archived source lost: {name}"
+    required = set()
+
+    def require(key):
+        assert key in live, f"Current proof refers to archived/missing node: {key}"
+        if key in required:
+            return
+        required.add(key)
+        for dependency in live[key]["needs"]:
+            require(dependency)
+
+    require(data["meta"]["proofRoot"])
+    assert required == live.keys(), "The current diagram contains nodes outside the final proof"
+    aliases = catalogue["meta"].get("aliases", {})
+    data["meta"]["archivedView"] = dict(path="archived.html", ids=list(retired),
+        aliases=[key for key, targets in aliases.items() if not set(targets) & live.keys()])
+    return archive
+
+
+def preserved_atomic_routes(data):
+    """Validate the single-action graph without deleting its bundled ancestry."""
+    directory = HERE / 'atomic'
+    manifest = json.loads((directory / 'manifest.json').read_text())
+    for name, digest in manifest['preserved'].items():
+        path = (HERE / name).resolve()
+        assert path.is_relative_to(HERE) and path.is_file()
+        assert hashlib.sha256(path.read_bytes()).hexdigest() == digest, \
+            f'Preserved blueprint history changed: {name}'
+    baseline = json.loads((directory / 'before-milestones.json').read_text())
+    assert not baseline['meta'].get('atomicPlan')
+    archive = preserved_routes(baseline)
+    for node in baseline['nodes']:
+        for name in node['files']:
+            path = (ROOT / name).resolve()
+            assert path.is_relative_to(ROOT) and path.is_file(), f'Original bundled source lost: {name}'
+    catalogue = json.loads((directory / 'catalogue.json').read_text())
+    candidates = {node['id']: node for node in catalogue['nodes']}
+    assert len(candidates) == len(catalogue['nodes']), 'Duplicate action in atomic catalogue'
+    legacy = {node['id'] for node in baseline['nodes']}
+    coverage = json.loads((directory / 'coverage.json').read_text())
+    assert set(coverage['nodes']) == legacy, 'Every bundled record needs a preservation/decomposition decision'
+    for node in baseline['nodes']:
+        original_digest = hashlib.sha256(json.dumps(node, ensure_ascii=False, sort_keys=True).encode()).hexdigest()
+        assert coverage['nodes'][node['id']]['originalSha256'] == original_digest, \
+            f'Original bundled record lost or changed: {node["id"]}'
+    decisions = json.loads((directory / 'decisions.json').read_text())['nodes']
+    assert set(decisions) == set(candidates), 'Every candidate action needs a relevance decision'
+    live = {node['id']: node for node in data['nodes']}
+    assert len(live) == len(data['nodes']) and set(live) <= set(candidates)
+    for key, node in candidates.items():
+        assert node['legacyId'] in legacy
+        assert node['status'] in {'proved', 'open', 'conditional'}, f'Bundled progress status: {key}'
+        assert isinstance(node['statement'], str) and node['statement'].strip()
+        assert not set(node) & {'done', 'partial', 'todo', 'scopeNote', 'summary'}, \
+            f'Bundled work list in action: {key}'
+        assert decisions[key]['reason'], f'Missing proof-relevance reason: {key}'
+        if key in live:
+            assert node == live[key], f'Unreviewed action change: {key}'
+            assert decisions[key]['action'] == 'keep'
+        else:
+            assert decisions[key]['action'] == 'preserve-only'
+        for name in node['files']:
+            path = (ROOT / name).resolve()
+            assert path.is_relative_to(ROOT) and path.is_file(), f'Preserved action source lost: {name}'
+    # A source library can remain useful after its action leaves the diagram.
+    # Keep every recorded source, and pin the explicitly current snapshot.
+    for packet in catalogue.get('sourceEvidence', {}).values():
+        seen_sources = set()
+        for record in packet.get('records', []):
+            name = record['path']
+            assert name not in seen_sources, f'Duplicate recorded source: {name}'
+            seen_sources.add(name)
+            path = (ROOT / name).resolve()
+            assert path.is_relative_to(ROOT) and path.is_file(), f'Preserved library source lost: {name}'
+            assert re.fullmatch(r'[0-9a-f]{64}', record['sourceSha256'])
+            if packet.get('current'):
+                assert hashlib.sha256(path.read_bytes()).hexdigest() == record['sourceSha256'], \
+                    f'Current reviewed source changed: {name}'
+                assert set(record.get('activeSupport', [])) <= live.keys(), \
+                    f'Source refers to a pruned action: {name}'
+    required = set()
+
+    def require(key):
+        assert key in live, f'Full proof refers to a pruned/missing action: {key}'
+        if key not in required:
+            required.add(key)
+            for dependency in live[key]['needs']:
+                require(dependency)
+
+    require(data['meta']['proofRoot'])
+    assert required == set(live), 'Unneeded actions remain outside the full-proof prerequisite closure'
+    data['meta']['archivedView'] = baseline['meta']['archivedView']
+    data['meta']['bundledView'] = {'path': 'bundled.html', 'ids': sorted(legacy - set(live))}
+    return archive
+
+
+def write_bundled_history(data):
+    """Keep the original multi-claim cards available outside the active diagram."""
+    baseline = json.loads((HERE / 'atomic/before-milestones.json').read_text())
+    references = json.loads((HERE / 'atomic/before-math-references.json').read_text())
+    payload = {
+        'nodes': baseline['nodes'], 'active': [],
+        'recordPath': 'bundled.html',
+        'otherRecords': [dict(id=node['id'], title=node['title'], path='archived.html')
+                         for node in json.loads((HERE / 'archived.json').read_text())['nodes']],
+        'aliases': baseline['meta'].get('aliases', {}),
+        'mathReferences': references['references'],
+        'mathSources': {
+            key: {field: source.get(field) for field in ('author', 'title', 'edition', 'url', 'linkType')}
+            for key, source in references['sources'].items()
+        },
+    }
+    for node in payload['nodes']:
+        node['archiveReason'] = 'Original bundled record preserved before the single-action proof revision.'
+        binding = references['nodes'][node['id']]
+        node['mathReferences'] = binding['references']
+        node['mathContext'] = binding['context']
+        node['mathReferenceNote'] = binding.get('note', '')
+    template = (HERE / 'archive_template.html').read_text()
+    template = template.replace('Archived proof routes', 'Preserved bundled records')
+    template = template.replace('archived.html', 'bundled.html')
+    template = template.replace('href="archived.json"', 'href="atomic/before-milestones.json"')
+    template = template.replace('href="pruning/decisions.json"', 'href="atomic/decisions.json"')
+    template = template.replace('Pruning decisions', 'Action relevance decisions')
+    page = template.replace('/*ARCHIVED_DATA*/', json.dumps(payload, ensure_ascii=False).replace('<', '\\u003c'))
+    (HERE / 'bundled.html').write_text(page)
+
+
+def write_archive(data, archive):
+    """Publish the preserved statements separately from the current proof DAG."""
+    catalogue = json.loads((HERE / "pruning/catalogue.json").read_text())
+    references = json.loads((HERE / "pruning/catalogue-math-references.json").read_text())
+    assert references["nodes"].keys() == {node["id"] for node in catalogue["nodes"]}
+    payload = json.loads(json.dumps(archive))
+    payload["active"] = [{"id": node["id"], "title": node["title"]} for node in data["nodes"]]
+    if data['meta'].get('atomicPlan'):
+        bundled = json.loads((HERE / 'atomic/before-milestones.json').read_text())
+        payload['otherRecords'] = [dict(id=node['id'], title=node['title'], path='bundled.html')
+                                   for node in bundled['nodes']]
+    payload["aliases"] = catalogue["meta"].get("aliases", {})
+    payload["mathReferences"] = references["references"]
+    payload["mathSources"] = {
+        key: {field: source.get(field) for field in ("author", "title", "edition", "url", "linkType")}
+        for key, source in references["sources"].items()
+    }
+    for node in payload["nodes"]:
+        binding = references["nodes"][node["id"]]
+        node["mathReferences"] = binding["references"]
+        node["mathContext"] = binding["context"]
+        node["mathReferenceNote"] = binding.get("note", "")
+    template = (HERE / "archive_template.html").read_text()
+    assert template.count("/*ARCHIVED_DATA*/") == 1
+    page = template.replace("/*ARCHIVED_DATA*/", json.dumps(payload, ensure_ascii=False).replace("<", "\\u003c"))
+    (HERE / "archived.html").write_text(page)
+
+
+def add_math_references(data, reference_dir=None):
+    """Attach checked reading locations without changing the frozen graph."""
+    path = HERE / "math-references.json"
+    catalogue = json.loads(path.read_text())
+    sources, references, bindings = (catalogue[key] for key in ("sources", "references", "nodes"))
+    node_ids = {node["id"] for node in data["nodes"]}
+    assert bindings.keys() == node_ids, "Mathematical references must cover exactly the frozen nodes"
+    for key, source in sources.items():
+        assert source["pages"] > 0 and re.fullmatch(r"[0-9a-f]{64}", source["sha256"])
+        # Only the manuscript ships with the repository. External editions retain
+        # their checked fingerprints and can be revalidated from a local collection.
+        source_path = None
+        if source.get("path"):
+            source_path = (ROOT / source["path"]).resolve()
+            assert source_path.is_relative_to(ROOT), f"Source outside repository: {key}"
+        else:
+            reference_file = Path(source["referenceFile"])
+            assert not reference_file.is_absolute() and ".." not in reference_file.parts
+            if reference_dir is not None:
+                source_path = (reference_dir / reference_file).resolve()
+                assert source_path.is_relative_to(reference_dir)
+        if source_path is not None:
+            assert source_path.is_file() and source_path.suffix == ".pdf", \
+                f"Missing mathematical source: {key} ({source_path})"
+            assert hashlib.sha256(source_path.read_bytes()).hexdigest() == source["sha256"], \
+                f"Mathematical source changed; recheck its reading locations: {source_path}"
+        assert all(source.get(field) for field in ("author", "title", "edition"))
+        assert source.get("linkType") in {"none", "page", "pdf"}, f"Missing public link policy: {key}"
+        if key == "manuscript":
+            assert source["linkType"] == "none" and not source.get("url"), \
+                "The manuscript must remain an unlinked citation"
+        else:
+            url = urlsplit(source.get("url", ""))
+            assert source["linkType"] in {"page", "pdf"} and url.scheme == "https" \
+                and url.hostname and url.hostname not in {"localhost", "127.0.0.1", "::1"} \
+                and not url.fragment, f"Missing public HTTPS source URL: {key}"
+        if source.get("tex"):
+            tex = (ROOT / source["tex"]).resolve()
+            assert tex.is_relative_to(ROOT) and tex.is_file()
+            assert hashlib.sha256(tex.read_bytes()).hexdigest() == source["texSha256"], \
+                f"Manuscript changed; recheck its reading locations: {source['tex']}"
+    for key, ref in references.items():
+        assert ref["source"] in sources, f"Unknown mathematical source: {key}"
+        source = sources[ref["source"]]
+        assert 1 <= ref["page"] <= ref["endPage"] <= source["pages"], \
+            f"Invalid PDF page range: {key}"
+        assert ref["location"] and ref["search"], f"Missing reading location/search phrase: {key}"
+        if ref.get("texLabel"):
+            assert "\\label{" + ref["texLabel"] + "}" in (ROOT / source["tex"]).read_text(), \
+                f"Missing manuscript label: {key}"
+    for node in data["nodes"]:
+        binding = bindings[node["id"]]
+        keys = binding["references"]
+        assert keys and len(keys) == len(set(keys)), f"Missing/duplicate mathematical references: {node['id']}"
+        assert all(key in references for key in keys), f"Unknown mathematical reference: {node['id']}"
+        assert binding["context"], f"Missing mathematical context: {node['id']}"
+        node["mathReferences"] = keys
+        node["mathContext"] = binding["context"]
+        node["mathReferenceNote"] = binding.get("note", "")
+    # Local PDF paths/fingerprints are build-time evidence, not publication links.
+    data["mathSources"] = {
+        key: {field: source[field] for field in ("author", "title", "edition", "url", "linkType")
+              if field in source}
+        for key, source in sources.items()
+    }
+    data["mathReferences"] = references
+    data["meta"]["math_reference_digest"] = hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--freeze', metavar='USER_REQUEST',
+                        help='Explicitly replace the locked structure/layout after a user-authorized revision')
+    parser.add_argument('--reference-dir', type=Path,
+                        help='Optionally recheck the external PDF editions in this local directory')
+    args = parser.parse_args()
+    data = json.loads((HERE / "milestones.json").read_text())
+    if (HERE / 'atomic/manifest.json').exists():
+        assert data['meta'].get('atomicPlan'), 'An older bundled revision cannot replace the single-action blueprint'
+    archive = preserved_routes(data)
+    nodes = {node["id"]: node for node in data["nodes"]}
+    assert len(nodes) == len(data["nodes"]), "Duplicate node IDs"
+    for alias, targets in data["meta"].get("aliases", {}).items():
+        assert alias not in nodes and targets and set(targets) <= nodes.keys(), \
+            f"Invalid blueprint bookmark: {alias}"
+    visited, active = set(), set()
+
+    def visit(key):
+        assert key in nodes, f"Missing dependency: {key}"
+        assert key not in active, f"Dependency cycle at {key}"
+        if key in visited:
+            return
+        active.add(key)
+        for dependency in nodes[key]["needs"]:
+            visit(dependency)
+        active.remove(key)
+        visited.add(key)
+
+    for node in nodes.values():
+        visit(node["id"])
+        assert 'current' not in node, 'The frozen diagram has no hidden milestones'
+        assert node["status"] in {"proved", "conditional", "partial", "open"}
+        assert node["group"] in data["meta"]["groups"]
+        assert node["files"] or node["status"] != "proved", f"Missing sources for {node['id']}"
+        node["sources"] = []
+        for name in node["files"]:
+            path = ROOT / name
+            assert path.is_file(), f"Missing source: {name}"
+            assert path.resolve().is_relative_to(ROOT)
+            node["sources"].append({
+                "path": name,
+                "sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
+            })
+    sections = data["meta"].get("sections", [])
+    section_ids = {section["id"] for section in sections}
+    for node in nodes.values():
+        assert node.get("paper", "foundations") in section_ids
+    data["meta"]["generated"] = datetime.datetime.now(datetime.timezone.utc).isoformat()
+    data["meta"]["source_digest"] = hashlib.sha256((HERE / "milestones.json").read_bytes()).hexdigest()
+    add_math_references(data, args.reference_dir.resolve() if args.reference_dir else None)
+    template = (HERE / "template.html").read_text()
+    assert template.count("/*BLUEPRINT_DATA*/") == 1
+    assert template.count("<!--BLUEPRINT_DAG-->") == 1
+    assert template.count("<!--BLUEPRINT_LEGEND-->") == 1
+    if args.freeze is not None:
+        freeze(data, args.freeze)
+    svg = fixed_graph(data)
+    write_page(template, data, svg)
+    write_archive(data, archive)
+    if data['meta'].get('atomicPlan'):
+        write_bundled_history(data)
+    print(f"Built the single frozen blueprint: {len(nodes)} nodes, "
+          f"{sum(len(n['needs']) for n in nodes.values())} arrows; "
+          f"{len(archive['nodes'])} preserved separately in the archive. "
+          "Mathematical references, source preservation, final-proof reachability, DAG and structure/layout lock checked.")
+
+
+if __name__ == "__main__":
+    main()

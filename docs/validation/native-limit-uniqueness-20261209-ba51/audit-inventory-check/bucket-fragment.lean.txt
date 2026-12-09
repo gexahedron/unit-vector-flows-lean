@@ -1,0 +1,10 @@
+  let ownerSet : Std.HashSet Name := owners.foldl (fun acc owner ↦ acc.insert owner) {}
+  let namesByOrigin : Std.HashMap Name (Array Name) :=
+    fullEnv.constants.fold (init := {}) fun buckets name _ ↦
+      match fullEnv.getModuleIdxFor? name with
+      | none => buckets
+      | some idx =>
+        let owner := fullEnv.header.moduleNames[idx.toNat]!
+        if ownerSet.contains owner then
+          buckets.insert owner ((buckets.getD owner #[]).push name)
+        else buckets

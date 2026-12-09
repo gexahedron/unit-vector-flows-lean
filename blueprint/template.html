@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jain’s first conjecture</title>
+<style>
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: white; color: #111; }
+body { display: flex; flex-direction: column; font: 14px Georgia, serif; }
+header { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 18px; padding: 6px 10px; border-bottom: 1px solid #ddd; }
+h1 { font-size: 16px; margin: 0; }
+.legend { display: flex; flex-wrap: wrap; gap: 5px 12px; font: 12px Arial, sans-serif; }
+.legend span { white-space: nowrap; }
+.key { display: inline-block; width: 12px; height: 9px; border: 1px solid #888; border-radius: 50%; margin-right: 4px; }
+.proved { background: #c8e9ae; }.partial { background: #c4e2f3; }.conditional { background: #e5d9f2; }
+.key.inputs-formalized { background: #fff; border: 2px solid #263341; }
+.controls { margin-left: auto; display: flex; align-items: center; gap: 5px; font: 12px Arial, sans-serif; }
+button { color: #111; background: #fff; border: 1px solid #bbb; border-radius: 2px; padding: 2px 7px; font: inherit; cursor: pointer; }
+button:hover { background: #eee; }
+a { color: #254f95; }
+#graph { position: relative; flex: 1; min-height: 0; overflow: hidden; cursor: grab; touch-action: none; }
+#graph.dragging { cursor: grabbing; }
+#graph > svg { display: block; width: 100%; height: 100%; }
+.proof-area, .proof-panel { pointer-events: none; }
+header { position: relative; z-index: 2; }
+#area-nav { flex-basis: 100%; display: flex; flex-wrap: wrap; gap: 5px; font: 12px Arial, sans-serif; }
+#area-nav:empty { display: none; }
+#area-nav .area-item { position: relative; display: inline-flex; gap: 1px; }
+#area-nav button { border: 1px solid transparent; border-radius: 999px; padding: 4px 10px; background: color-mix(in srgb, var(--area-color) 12%, white); }
+#area-nav button:hover { background: color-mix(in srgb, var(--area-color) 18%, white); }
+#area-nav .area-item.has-menu .area-main { border-radius: 999px 0 0 999px; padding-right: 7px; }
+#area-nav .area-caret { border-radius: 0 999px 999px 0; padding: 4px 8px 4px 5px; font-size: 10px; line-height: 14px; }
+#area-nav .area-item[data-selected="true"] > button { background: color-mix(in srgb, var(--area-color) 25%, white); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--area-color) 65%, white); }
+#area-nav button:focus-visible { outline: 2px solid #254f95; outline-offset: 2px; }
+#area-nav .area-menu { display: none; position: absolute; top: 100%; left: 0; z-index: 5; min-width: max-content; max-width: calc(100vw - 16px); padding: 4px; border: 1px solid color-mix(in srgb, var(--area-color) 45%, white); border-radius: 12px; background: white; box-shadow: 0 6px 18px #0002; }
+#area-nav .area-menu::before { content: ""; position: absolute; left: 0; right: 0; top: -5px; height: 5px; }
+#area-nav .area-item.open .area-menu { display: flex; flex-direction: column; gap: 2px; margin-top: 4px; }
+#area-nav .area-menu button { text-align: left; background: transparent; padding: 5px 10px; }
+#area-nav .area-menu button:hover { background: color-mix(in srgb, var(--area-color) 16%, white); }
+#area-nav .area-menu button[aria-current="true"] { background: color-mix(in srgb, var(--area-color) 25%, white); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--area-color) 65%, white); }
+.node { cursor: pointer; }
+.node:hover ellipse, .node:hover polygon { stroke: #111; stroke-width: 2; }
+.node a:focus { outline: none; }
+.node a:focus ellipse, .node a:focus polygon { stroke: #111; stroke-width: 3; }
+.node[data-inputs-formalized="true"] ellipse, .node[data-inputs-formalized="true"] polygon { stroke-width: var(--ready-stroke, 3px); }
+.node[data-inputs-formalized="true"]:hover ellipse, .node[data-inputs-formalized="true"]:hover polygon,
+.node[data-inputs-formalized="true"] a:focus ellipse, .node[data-inputs-formalized="true"] a:focus polygon { stroke-width: calc(var(--ready-stroke, 3px) * 1.15); }
+.edge { pointer-events: none; }
+.edge[data-cross-panel="true"] { opacity: 0.38; }
+.edge[data-cross-area="true"] { opacity: 0.28; }
+svg.has-node-focus .edge { opacity: 0.07; }
+svg.has-node-focus .edge.incident { opacity: 1; }
+.edge.incident path { stroke: #315f91; stroke-opacity: 1; stroke-width: 1.6; vector-effect: non-scaling-stroke; }
+.edge.incident polygon { fill: #315f91; stroke: #315f91; fill-opacity: 1; stroke-opacity: 1; }
+dialog { width: min(560px, calc(100vw - 24px)); max-height: 80vh; padding: 16px 20px; border: 1px solid #777; overflow: auto; font: 14px/1.5 Georgia, serif; }
+dialog::backdrop { background: #0003; }
+dialog h2 { margin: 0 28px 8px 0; font-size: 19px; line-height: 1.2; }
+dialog h3 { font-size: 14px; margin: 14px 0 3px; }
+dialog p { margin: 8px 0; }
+dialog ul { margin: 4px 0; padding-left: 20px; }
+dialog li { margin: 3px 0; }
+dialog .close { position: absolute; right: 8px; top: 7px; font: 18px Arial, sans-serif; }
+dialog .meta { font: 12px Arial, sans-serif; color: #444; }
+dialog .sources { font: 12px/1.7 monospace; overflow-wrap: anywhere; }
+dialog .math-references { margin: 4px 0; padding-left: 20px; }
+dialog .math-references li { margin: 10px 0; }
+dialog .math-references p { margin: 2px 0; }
+dialog .reference-search { font-size: 12px; overflow-wrap: anywhere; }
+dialog .reference-note { color: #444; font-size: 12px; }
+@media print { header .controls, #area-nav { display: none; } #graph { overflow: visible; } }
+</style>
+<header>
+  <h1>Jain’s first conjecture</h1>
+  <div class="legend" aria-label="Node status">
+<!--BLUEPRINT_LEGEND-->
+  </div>
+  <div class="controls">
+    <button id="zoom-out" aria-label="Zoom out">−</button>
+    <button id="zoom-in" aria-label="Zoom in">+</button>
+    <button id="fit">Fit</button>
+  </div>
+  <nav id="area-nav" aria-label="Zoom to a proof area"></nav>
+</header>
+<main id="graph" aria-label="Proof dependency DAG. Arrows point from prerequisites to results. Drag to pan; scroll to zoom; click a node for its statement, mathematical references and Lean sources.">
+<!--BLUEPRINT_DAG-->
+</main>
+<dialog id="detail" aria-labelledby="detail-title">
+  <button class="close" aria-label="Close result">×</button>
+  <div id="detail-body"></div>
+</dialog>
+<script>
+const data = /*BLUEPRINT_DATA*/;
+const nodes = new Map(data.nodes.map(n => [n.id, n]));
+const statusNames = {proved:'Formalized',partial:'Partial',open:'Open',conditional:'Conditional'};
+const graph = document.getElementById('graph');
+const svg = graph.querySelector('svg');
+const initial = svg.getAttribute('viewBox').split(/\s+/).map(Number);
+let box = [...initial], drag = null, moved = false;
+function updateReadyOutlines() {
+  const matrix = svg.getScreenCTM();
+  if(!matrix) return;
+  const scale = Math.hypot(matrix.a, matrix.b);
+  if(!scale) return;
+  // Keep the overview legible without the old heavy fixed-width rings.
+  const screenWidth = Math.max(0.9, Math.min(2.4, 3 * scale));
+  svg.style.setProperty('--ready-stroke', `${screenWidth / scale}px`);
+}
+function redraw() { svg.setAttribute('viewBox', box.join(' ')); updateReadyOutlines(); }
+new ResizeObserver(updateReadyOutlines).observe(graph);
+// The view is kept in the URL fragment, so that a link reproduces it: #area=<id>, #panel=<id>,
+// #view=<x>,<y>,<width>,<height> (after a free pan or zoom); #<action id> opens that action.
+let anchor = '', viewTimer = null;
+function setAnchor(value, push) {
+  clearTimeout(viewTimer); anchor = value;
+  if(dialog.open) return;
+  const url = value ? '#'+value : location.pathname+location.search;
+  if(push && location.hash !== (value ? '#'+value : '')) history.pushState(null,'',url);
+  else history.replaceState(null,'',url);
+}
+function freeView() {
+  selectArea(null); clearTimeout(viewTimer);
+  viewTimer = setTimeout(() => setAnchor('view='+box.map(v => Math.round(v)).join(','), false), 250);
+}
+function fit() { box = [...initial]; selectArea(null); redraw(); }
+function zoom(factor, point) {
+  const newWidth = box[2] * factor;
+  if (newWidth < 150 || newWidth > initial[2] * 2) return;
+  const p = point || {x:box[0]+box[2]/2,y:box[1]+box[3]/2};
+  box = [p.x+(box[0]-p.x)*factor, p.y+(box[1]-p.y)*factor, newWidth, box[3]*factor];
+  redraw(); freeView();
+}
+function localPoint(event) {
+  return new DOMPoint(event.clientX,event.clientY).matrixTransform(svg.getScreenCTM().inverse());
+}
+document.getElementById('fit').onclick = () => { fit(); setAnchor('', true); };
+document.getElementById('zoom-in').onclick = () => zoom(0.75);
+document.getElementById('zoom-out').onclick = () => zoom(1/0.75);
+graph.addEventListener('wheel', e => { e.preventDefault(); zoom(Math.exp(Math.max(-150,Math.min(150,e.deltaY))*0.003),localPoint(e)); }, {passive:false});
+graph.addEventListener('pointerdown', e => {
+  if(e.button !== 0 || e.target.closest('#area-nav')) return;
+  moved = false;
+  drag = {x:e.clientX,y:e.clientY,box:[...box],matrix:svg.getScreenCTM().inverse()};
+});
+graph.addEventListener('pointermove', e => {
+  if(!drag) return;
+  if(Math.hypot(e.clientX-drag.x,e.clientY-drag.y) > 4) moved = true;
+  if(!moved) return;
+  const p = new DOMPoint(e.clientX,e.clientY).matrixTransform(drag.matrix);
+  const q = new DOMPoint(drag.x,drag.y).matrixTransform(drag.matrix);
+  box = [drag.box[0]-(p.x-q.x),drag.box[1]-(p.y-q.y),drag.box[2],drag.box[3]];
+  graph.classList.add('dragging'); redraw();
+});
+window.addEventListener('pointerup', () => { if(drag && moved) freeView(); drag = null; graph.classList.remove('dragging'); });
+window.addEventListener('pointercancel', () => { drag = null; graph.classList.remove('dragging'); });
+const dialog = document.getElementById('detail');
+const body = document.getElementById('detail-body');
+function element(tag,text,cls) { const e=document.createElement(tag); if(text)e.textContent=text; if(cls)e.className=cls; return e; }
+function showMathReferences(n) {
+  const section=element('section'); section.setAttribute('aria-label','Mathematical references');
+  section.append(element('h3','Mathematical references'));
+  if(n.mathReferenceNote) section.append(element('p',n.mathReferenceNote,'reference-note'));
+  const list=element('ol',null,'math-references');
+  for(const id of n.mathReferences) {
+    const ref=data.mathReferences[id], source=data.mathSources[ref.source];
+    const item=element('li');
+    const citation=element(source.url?'a':'span',source.author+' — '+source.title);
+    if(source.url) {
+      citation.href=source.url+(source.linkType==='pdf'?'#page='+ref.page:'');
+      citation.target='_blank'; citation.rel='noopener';
+      citation.title=source.linkType==='pdf'?'Open online PDF page '+ref.page:'Open publication page';
+    }
+    item.append(citation,element('p',source.edition,'reference-note'),element('p',ref.location));
+    if(ref.search) item.append(element('p','Find in text: “'+ref.search+'”','reference-search'));
+    if(ref.note) item.append(element('p',ref.note,'reference-note'));
+    list.append(item);
+  }
+  section.append(list); body.append(section);
+}
+function show(id) {
+  const n = nodes.get(id); if(!n){showAlias(id);return;}
+  body.replaceChildren();
+  const h=element('h2',n.title); h.id='detail-title'; body.append(h);
+  body.append(element('p',`${n.paperLabel} · ${statusNames[n.status]}`,'meta'));
+  body.append(element('p',n.statement));
+  if(n.assumptions) body.append(element('p',n.assumptions,'meta'));
+  showMathReferences(n);
+  if(n.needs.length) {
+    body.append(element('h3','Dependencies')); const list=element('ul');
+    const conditions=new Map((n.conditionalOn || []).map(input=>[input.node,input.hypothesis]));
+    for(const key of n.needs) {
+      const input=nodes.get(key), li=element('li'), a=element('a',input.title);
+      a.href='#'+key; a.onclick=e=>{e.preventDefault();show(key);};
+      li.append(a,element('span',' · '+statusNames[input.status],'meta'));
+      if(conditions.has(key)) li.append(element('p',conditions.get(key),'meta'));
+      list.append(li);
+    }
+    body.append(list);
+  }
+  const sources=element('div',null,'sources');
+  for(const path of n.files){
+    const line=element('div');const a=element('a',path);a.href='../'+path;a.target='_blank';a.rel='noopener';line.append(a);sources.append(line);
+  }
+  if(sources.childElementCount){body.append(element('h3','Lean / project evidence'),sources);}
+  history.replaceState(null,'','#'+id);
+  if(!dialog.open)dialog.showModal();
+}
+function showAlias(id) {
+  const archived=data.meta.archivedView;
+  if(archived && (archived.ids.includes(id) || archived.aliases.includes(id))) {
+    location.replace(archived.path+'#'+encodeURIComponent(id));
+    return;
+  }
+  const previous=data.meta.previousView;
+  if(previous?.ids.includes(id)) {
+    location.replace(previous.path+'#'+encodeURIComponent(id));
+    return;
+  }
+  const targets=data.meta.aliases?.[id];
+  if(!targets) {
+    const bundled=data.meta.bundledView;
+    if(bundled?.ids.includes(id)) location.replace(bundled.path+'#'+encodeURIComponent(id));
+    return;
+  }
+  if(targets.length===1){show(targets[0]);return;}
+  body.replaceChildren(); const h=element('h2','Milestones'); h.id='detail-title'; body.append(h);
+  const list=element('ul');
+  for(const key of targets){const li=element('li'), a=element('a',nodes.get(key).title); a.href='#'+key; a.onclick=e=>{e.preventDefault();show(key);};li.append(a);list.append(li);}
+  body.append(list); if(!dialog.open)dialog.showModal();
+}
+graph.addEventListener('click', e => {
+  const link=e.target.closest('a'); if(!link)return;
+  e.preventDefault(); if(moved){moved=false;return;}
+  show((link.getAttribute('href') || link.getAttribute('xlink:href')).slice(1));
+});
+dialog.querySelector('.close').onclick=()=>dialog.close();
+dialog.addEventListener('close',()=>history.replaceState(null,'',anchor ? '#'+anchor : location.pathname+location.search));
+dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();}});
+for(const link of graph.querySelectorAll('.node a'))link.setAttribute('tabindex','0');
+const areaNav = document.getElementById('area-nav');
+const areaItems = new Map(), panelItems = new Map();
+function selectArea(areaId, panelId) {
+  for(const [id,item] of areaItems) item.dataset.selected = String(id === areaId);
+  for(const [id,entry] of panelItems) entry.button.setAttribute('aria-current', String(id === panelId));
+}
+function closeMenus(except) {
+  for(const item of areaItems.values()) if(item !== except && item.classList.contains('open')) {
+    item.classList.remove('open'); item.querySelector('.area-caret')?.setAttribute('aria-expanded','false');
+  }
+}
+function openMenu(item, open) {
+  closeMenus(item); item.classList.toggle('open', open);
+  item.querySelector('.area-caret')?.setAttribute('aria-expanded', String(open));
+  const menu = item.querySelector('.area-menu');
+  if(!open || !menu) return;
+  // keep the list inside the window: shift it left when it would overflow on the right
+  menu.style.left = '';
+  const windowWidth = document.documentElement.clientWidth, itemLeft = item.getBoundingClientRect().left;
+  const width = menu.getBoundingClientRect().width;
+  if(itemLeft + width > windowWidth - 4) menu.style.left = Math.max(4 - itemLeft, windowWidth - 4 - width - itemLeft)+'px';
+}
+function focusBounds(target) {
+  const bounds = target.getBBox();
+  const matrix = svg.getScreenCTM().inverse().multiply(target.getScreenCTM());
+  const corners = [[bounds.x,bounds.y],[bounds.x+bounds.width,bounds.y],
+    [bounds.x,bounds.y+bounds.height],[bounds.x+bounds.width,bounds.y+bounds.height]]
+    .map(([x,y]) => new DOMPoint(x,y).matrixTransform(matrix));
+  const x = Math.min(...corners.map(p=>p.x)), y = Math.min(...corners.map(p=>p.y));
+  const width = Math.max(...corners.map(p=>p.x))-x;
+  const height = Math.max(...corners.map(p=>p.y))-y;
+  const padding = Math.max(30, Math.min(width,height)*0.035);
+  box = [x-padding,y-padding,width+padding*2,height+padding*2];
+  redraw();
+}
+function focusArea(id, push) {
+  const item = areaItems.get(id); if(!item) return false;
+  focusBounds(item.area); selectArea(id, null); setAnchor('area='+id, push); return true;
+}
+function focusPanel(id, push) {
+  const entry = panelItems.get(id); if(!entry) return false;
+  focusBounds(entry.panel); selectArea(entry.areaId, id); setAnchor('panel='+id, push); return true;
+}
+// Panels follow their area in the drawing; each area button gets the list of its panels.
+const hoverMenus = matchMedia('(hover: hover)').matches;
+let lastArea = null;
+for(const group of svg.querySelectorAll('.proof-area, .proof-panel')) {
+  if(group.classList.contains('proof-area')) {
+    const id = group.dataset.areaId, title = group.dataset.areaTitle;
+    const item = element('span',null,'area-item'); item.area = group; item.panels = [];
+    item.style.setProperty('--area-color',group.dataset.areaColor); item.dataset.selected = 'false';
+    const button = element('button',title,'area-main');
+    button.type = 'button'; button.dataset.areaId = id; button.title = 'Zoom to '+title;
+    button.onclick = () => { closeMenus(); focusArea(id, true); };
+    item.append(button); areaNav.append(item); areaItems.set(id, item); lastArea = id;
+  } else if(lastArea) {
+    const id = group.id.replace(/^panel-/,''), title = group.querySelector('text')?.textContent || id;
+    const button = element('button',title); button.type = 'button'; button.setAttribute('role','menuitem');
+    button.setAttribute('aria-current','false'); button.title = 'Zoom to '+title;
+    button.onclick = () => { closeMenus(); focusPanel(id, true); };
+    areaItems.get(lastArea).panels.push(button);
+    panelItems.set(id, {panel:group, areaId:lastArea, button});
+  }
+}
+for(const item of areaItems.values()) {
+  if(item.panels.length < 2) continue;
+  item.classList.add('has-menu');
+  const title = item.area.dataset.areaTitle;
+  const caret = element('button','▾','area-caret'); caret.type = 'button';
+  caret.setAttribute('aria-haspopup','menu'); caret.setAttribute('aria-expanded','false');
+  caret.setAttribute('aria-label','Parts of '+title); caret.title = 'Parts of '+title;
+  caret.onclick = () => openMenu(item, !item.classList.contains('open'));
+  const menu = element('div',null,'area-menu'); menu.setAttribute('role','menu');
+  menu.setAttribute('aria-label','Parts of '+title); menu.append(...item.panels);
+  item.append(caret, menu);
+  if(hoverMenus) {
+    let timer = null;
+    item.addEventListener('mouseenter', () => { clearTimeout(timer); openMenu(item, true); });
+    item.addEventListener('mouseleave', () => { timer = setTimeout(() => openMenu(item, false), 180); });
+  }
+}
+document.addEventListener('pointerdown', e => { if(!e.target.closest('.area-item')) closeMenus(); });
+document.addEventListener('keydown', e => { if(e.key === 'Escape') closeMenus(); });
+const incidentEdges = new Map(data.nodes.map(node => [node.id, []]));
+for(const edge of svg.querySelectorAll('.edge')) {
+  const [source,target] = edge.querySelector('title').textContent.split('->');
+  incidentEdges.get(source)?.push(edge); incidentEdges.get(target)?.push(edge);
+}
+let highlightedEdges = [];
+function highlightArrows(id) {
+  for(const edge of highlightedEdges) edge.classList.remove('incident');
+  highlightedEdges = incidentEdges.get(id) || [];
+  for(const edge of highlightedEdges) edge.classList.add('incident');
+  svg.classList.toggle('has-node-focus',highlightedEdges.length > 0);
+}
+for(const node of svg.querySelectorAll('.node')) {
+  const id = node.id.slice(5);
+  node.addEventListener('mouseenter',()=>highlightArrows(id));
+  node.addEventListener('mouseleave',()=>highlightArrows(null));
+  node.addEventListener('focusin',()=>highlightArrows(id));
+  node.addEventListener('focusout',()=>highlightArrows(null));
+}
+function applyHash() {
+  let value = location.hash.slice(1);
+  try { value = decodeURIComponent(value); } catch(error) {}
+  const match = value.match(/^(area|panel|view)=(.+)$/);
+  if(value && !match) { show(value); return; }
+  clearTimeout(viewTimer); anchor = value;
+  if(dialog.open) dialog.close();
+  if(match?.[1] === 'area' && focusArea(match[2], false)) return;
+  if(match?.[1] === 'panel' && focusPanel(match[2], false)) return;
+  const view = match?.[1] === 'view' ? match[2].split(',').map(Number) : [];
+  if(view.length === 4 && view.every(Number.isFinite) && view[2] > 0 && view[3] > 0) {
+    box = view; selectArea(null); redraw(); return;
+  }
+  fit(); anchor = '';
+  if(value) history.replaceState(null,'',location.pathname+location.search);
+}
+fit();
+applyHash();
+window.addEventListener('hashchange',applyHash);
+window.addEventListener('popstate',applyHash);
+</script>
+</html>

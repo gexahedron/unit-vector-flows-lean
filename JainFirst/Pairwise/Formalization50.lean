@@ -1,0 +1,68 @@
+module
+
+public import JainFirst.Pairwise.Formalization49
+public import JainFirst.Floer.V4.PairExistence.SpatialSpliceFixedInverse
+public import JainFirst.Pairwise.MixedStageCobordismRelativePhaseWeightedShiftDerivative
+public import JainFirst.Pairwise.MixedStageCobordismRelativePhaseWeightedShiftFamily
+public import JainFirst.Pairwise.MixedStageCobordismRelativePhaseWeightedShiftOrbit
+public import JainFirst.Pairwise.TrineHeightGluingCorrectedFamily
+public import JainFirst.Pairwise.TrineHeightGluingCorrection
+public import JainFirst.Pairwise.TrineHeightGluingFixedWeight
+public import JainFirst.Pairwise.TrineHeightGluingInverse
+public import JainFirst.Pairwise.TrineHeightGluingInverseCoefficients
+public import JainFirst.Pairwise.TrineHeightGluingInverseOperators
+public import JainFirst.Pairwise.TrineHeightGluingLocalModels
+public import JainFirst.Pairwise.TrineHeightGluingNonlinearBackground
+public import JainFirst.Pairwise.TrineHeightGluingNonlinearData
+public import JainFirst.Pairwise.TrineHeightGluingNonlinearNeck
+public import JainFirst.Pairwise.TrineHeightGluingNonlinearNewton
+public import JainFirst.Pairwise.TrineHeightGluingNonlinearTube
+public import JainFirst.Pairwise.TrineHeightGluingOffset
+public import JainFirst.Pairwise.TrineHeightGluingOffsetData
+public import JainFirst.Pairwise.TrineHeightGluingOffsetResidual
+public import JainFirst.Pairwise.TrineHeightGluingOffsetUniform
+public import JainFirst.Pairwise.TrineHeightGluingPatchConstruction
+public import JainFirst.Pairwise.TrineHeightGluingPatchTube
+public import JainFirst.Pairwise.TrineHeightGluingStationary
+public import JainFirst.Pairwise.TrineKleinHilbertHeightGluingCorrection
+public import JainFirst.Pairwise.TrineSpatialGluingCommutatorActual
+public import JainFirst.Pairwise.TrineSpatialGluingCommutatorModels
+public import JainFirst.Pairwise.TrineSpatialGluingCommutatorNonlinear
+public import JainFirst.Pairwise.TrineSpatialGluingCommutatorReadback
+public import JainFirst.Pairwise.TrineSpatialGluingCommutatorTails
+public import JainFirst.Pairwise.TrineSpatialGluingFixedWeight
+public import JainFirst.Pairwise.TrineSpatialGluingFixedWeightCoefficients
+public import JainFirst.Pairwise.TrineSpatialGluingFixedWeightGauge
+public import JainFirst.Pairwise.TrineSpatialGluingFixedWeightModel
+public import JainFirst.Pairwise.TrineSpatialGluingFixedWeightProjection
+public import JainFirst.Pairwise.TrineSpatialGluingNonlinearBackground
+public import JainFirst.Pairwise.TrineSpatialGluingNonlinearEquation
+public import JainFirst.Pairwise.TrineSpatialGluingNonlinearReadout
+public import JainFirst.Pairwise.TrineSpatialGluingNonlinearTails
+public import JainFirst.Pairwise.TrineSpatialGluingNonlinearWhole
+public import JainFirst.Pairwise.TrineSpatialGluingOffsetReadout
+public import JainFirst.Pairwise.TrineSpatialGluingPatchActual
+public import JainFirst.Pairwise.TrineSpatialGluingPatchBounds
+public import JainFirst.Pairwise.TrineSpatialGluingPatchFeatures
+public import JainFirst.Pairwise.TrineSpatialGluingPatchMaps
+public import JainFirst.Pairwise.TrineSpatialGluingStationaryComparison
+public import JainFirst.Pairwise.TrineSpatialGluingStationaryCovariance
+public import JainFirst.Pairwise.TrineSpatialGluingStationaryFeatures
+
+/-!
+# Formalization 50
+
+Original isolated pairs now have actual weak corrections of their
+physical long-neck splice at the unchanged regularity weight. A common
+weight interval precedes the compatible datum. Actual moving-frame
+patches, full commutator estimates, a uniform right inverse of the
+whole nonlinear derivative, exact exponential offsets, and a uniform
+Newton source ball are constructed on the same retained geometry.
+The correction is unique on that ball in the chosen inverse range.
+
+Smooth finite-energy recovery, parameter-dependent quotient uniqueness,
+coverage, and coherent ordinary and disc gluing collars remain separate.
+The generic completed-zero recovery lane stays with its contributor.
+No paper change or proof simplification is made. The full geometric
+square and remaining proper-stage/continuation producers remain open.
+-/

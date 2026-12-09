@@ -1,0 +1,627 @@
+{
+  "updates": [
+    {
+      "id": "assembled-handle",
+      "set": {
+        "assumptions": "R > 0, deformation parameter 0 ≤ v ≤ 1, and Complex.normSq ν = 1, on the same globalFlattenedHandle."
+      }
+    },
+    {
+      "id": "straight-handle-tails",
+      "set": {
+        "assumptions": "R > 0; ν.re = −ν.im for the horizontal incoming ends; roundedHandleBase first coordinate > 5R. Retain the same ν, branch and completed source."
+      }
+    },
+    {
+      "id": "straight-handle-tails--affine-primitive",
+      "set": {
+        "title": "Compute the primitive on each straight tail",
+        "statement": "For σ² = ε² = 1, |q| < R/4 and R ≤ εt, the actual flattened primitive at (q,t) is −σε·collarFactor(δ,v,q)q²/2.",
+        "assumptions": "R > 0; the same cutoff parameters δ,v and signed tail.",
+        "files": [
+          "JainFirst/Pairwise/ExactStraightTails.lean"
+        ]
+      }
+    },
+    {
+      "id": "outgoing-local-collars",
+      "set": {
+        "assumptions": "R > 0; the final deformation v = 1; on the same source point with 0 ≤ roundedHandleBase.1 < R/6 and the same rotation ν.",
+        "files": [
+          "JainFirst/Pairwise/HorizontalOutgoingCollar.lean"
+        ]
+      }
+    },
+    {
+      "id": "outgoing-local-collars--disjoint-components",
+      "set": {
+        "assumptions": "R > 0 and ν ≠ 0; the +1 and −1 nativeHorizontalOutgoingCollar ranges.",
+        "files": [
+          "JainFirst/Pairwise/HorizontalOutgoingCollar.lean"
+        ]
+      }
+    },
+    {
+      "id": "completed-local-trace",
+      "set": {
+        "assumptions": "R > 0 and Complex.normSq ν = 1; the same completedTraceDomain defined by Re c > −1."
+      }
+    },
+    {
+      "id": "edge-shear",
+      "set": {
+        "statement": "For each c < 1, one parameter a > 1 makes deriv (shift a) x positive at every x with cos(2x) ≤ c.",
+        "assumptions": "shift is the same normalized logarithmic Hamiltonian derivative from EdgeShear. Actual arc use supplies its cosine bound and retains the selected a.",
+        "evidence": "EdgeShear.exists_positive_slope proves this supplied-region statement. The actual arc application is exists_sphereEndHeightShear in SphereEndHeightShear.lean:172, for 0<R<1/8 and sufficiently small positive scale."
+      }
+    },
+    {
+      "id": "edge-shear--periodic-derivative",
+      "set": {
+        "assumptions": "The same parameter a > 1, so potential_hasDerivAt identifies the derivative with the π-periodic shift."
+      }
+    },
+    {
+      "id": "trace-maslov",
+      "set": {
+        "needs": [
+          "actual-trace-maslov-character",
+          "actual-trace-relative-h2",
+          "actual-trace-incoming-area",
+          "trace-maslov--hemisphere-index",
+          "actual-trace-incoming-area--standard-pair-isomorphism"
+        ]
+      }
+    },
+    {
+      "id": "trace-maslov--image-even-integers",
+      "set": {
+        "needs": [
+          "trace-maslov--hemisphere-index",
+          "actual-trace-relative-h2",
+          "actual-trace-incoming-area--standard-pair-isomorphism"
+        ]
+      }
+    },
+    {
+      "id": "trace-maslov--hemisphere-index",
+      "set": {
+        "assumptions": "0 < R < 1/8 and q > 5R; each of the four standard hemisphere classes is pushed through the same actual incoming slice and pair maps."
+      }
+    },
+    {
+      "id": "planar-fibre-rigidity",
+      "set": {
+        "title": "A constant lower boundary forces a constant projection",
+        "statement": "For an ordinary or moving-boundary native strip, constancy on the entire compactified lower boundary and analyticity near that fibre force the compactified planar projection to be constant.",
+        "assumptions": "Use the same smooth projection π, c in one open target neighborhood W, hb : ∀ a, π(u.map(a,chordStart)) = c, and the actual J-intertwining and projected-Hamiltonian-vanishing conditions on W."
+      }
+    },
+    {
+      "id": "cross-block-equation--broken-end-weights",
+      "set": {
+        "assumptions": "For the same actual zero-H cylindrical datum A, full ordered chords, selected physical family and original upper/lower characters, prove the limiting relative-class/weight identity at each required cross-block breaking. Compact-stage selected profile weights are supporting only.",
+        "needs": [
+          "cross-block-bubbles",
+          "trace-character",
+          "lower-cylinder-weight"
+        ]
+      }
+    },
+    {
+      "id": "cross-block-equation--index-two-boundary",
+      "set": {
+        "assumptions": "The same selected zero-H cylindrical A, full-index-two fixed ends, original δ and physical selection as cross-block-bubbles. This open action must supply the actual compactification and broken-boundary identification, including the gradient-blowup→Concentrates subsequence/translate application and actual cylindrical gluing/recovery; ordinary S/P results do not count as those applications.",
+        "files": [
+          "JainFirst/Unconditional/CrossBlock/NodeSummary.lean",
+          "JainFirst/NativeInterface/V2/Boundary.lean",
+          "JainFirst/NativeInterface/V2/Gluing.lean"
+        ],
+        "needs": [
+          "cross-block-bubbles",
+          "cylindrical-window",
+          "cylindrical-test-curves--all-strip-fredholm",
+          "cylindrical-test-curves--all-strip-regularity"
+        ]
+      }
+    },
+    {
+      "id": "continuation-homotopies--parameter-compactification",
+      "set": {
+        "assumptions": "Use the same full actual continuation data, endpoints, moving boundary tracks, original coefficients and parameter as the chosen continuation maps. This open action owns compactness for that family; ordinary S/P finiteness and collar coverage do not supply the actual continuation application.",
+        "files": [
+          "JainFirst/Floer/ContinuationCore.lean",
+          "JainFirst/NativeInterface/V2/Boundary.lean"
+        ],
+        "needs": [
+          "continuation-maps",
+          "cylindrical-window",
+          "cylindrical-continuation-energy",
+          "continuation-analysis--parameter-data",
+          "continuation-analysis--parameter-fredholm",
+          "continuation-analysis--parameter-regularity"
+        ]
+      }
+    },
+    {
+      "id": "continuation-homotopies--weighted-boundary",
+      "set": {
+        "assumptions": "For the same full-product parameter family, use the actual collars and recovery from continuation-homotopies--parameter-gluing and prove the weighted identity/composition boundary formula with the original endpoints, classes and characters. No ordinary S/P collar is substituted.",
+        "files": [
+          "JainFirst/Pairwise/EdgeReplacement.lean",
+          "JainFirst/NativeInterface/V2/Gluing.lean"
+        ],
+        "needs": [
+          "continuation-homotopies--parameter-compactification",
+          "continuation-homotopies--negative-bubble-remainder",
+          "capped-weights",
+          "continuation-homotopies--parameter-gluing",
+          "continuation-analysis--parameter-regularity"
+        ]
+      }
+    },
+    {
+      "id": "continuation-homotopies--bubble-negative-index",
+      "set": {
+        "statement": "In the required actual continuation parameter family of total expected dimension at most one, every nonconstant-bubble remainder has negative expected dimension.",
+        "assumptions": "Use the same full continuation operator and actual parameter contribution. Establish the index loss of at least two for every allowed sphere, upper-trace disc and lower-factor disc, with the original factor area/Maslov calibrations and no ordinary/trine index substitution.",
+        "needs": [
+          "cylindrical-comparison--actual-index-attachment",
+          "trace-maslov",
+          "degree-energy-bound--vertex-maslov-degree",
+          "degree-energy-bound--stage-maslov-degree",
+          "degree-energy-bound--compact-stage-class-area",
+          "trace-maslov--image-even-integers",
+          "continuation-analysis--parameter-fredholm"
+        ]
+      }
+    },
+    {
+      "id": "cylindrical-continuation-energy",
+      "set": {
+        "assumptions": "Use the same full actual strip, degree, endpoint caps, collared class and continuation datum throughout. The geometric collar bound and the analytic end/curvature correction must both be uniform for every required neck length.",
+        "needs": [
+          "cylindrical-continuation-energy--equal-end-area-degree",
+          "cylindrical-continuation-energy--endpoint-area-bound",
+          "long-neck-collar-bound",
+          "continuation-energy-identity",
+          "cylindrical-continuation-energy--analytic-correction-bound"
+        ]
+      }
+    },
+    {
+      "id": "cylindrical-continuation-energy--equal-end-area-degree",
+      "set": {
+        "assumptions": "Compare the same full-product collared/capped classes with identical ordered endpoints. Attach their original graph-degree difference and both actual factor Maslov/area calibrations, with the fixed trace radius; no ordinary same-ended energy bound substitutes for class identification.",
+        "needs": [
+          "cylindrical-continuation-energy--class-identification",
+          "cylindrical-continuation-energy--collared-maslov",
+          "trace-maslov",
+          "degree-energy-bound--compact-stage-class-area",
+          "degree-energy-bound--vertex-maslov-degree",
+          "degree-energy-bound--stage-maslov-degree"
+        ]
+      }
+    },
+    {
+      "id": "graph-collar-area",
+      "set": {
+        "statement": "For C¹ graphs σ₀,σ₁ and cutoff ρ, the constructed planar collar on the native lower coordinate has area equal to the endpoint difference of ρF minus the integral of ρ′F, where F is the fixed primitive of σ₁−σ₀.",
+        "assumptions": "Same native continuation strip and smooth planar projection; any finite integration interval. Full-product fixed-boundary attachment remains a separate open action.",
+        "needs": []
+      }
+    },
+    {
+      "id": "long-neck-collar-bound",
+      "set": {
+        "assumptions": "Same C¹ graph functions σ₀,σ₁ and monotone C¹ cutoff η taking values in [0,1]; ρT(s)=η(s+T)−η(s−T), T≥0; same native lower coordinate lies in [−R,R] on the finite interval a≤b. The bound is for planar collar area."
+      }
+    },
+    {
+      "id": "long-neck-collar-bound--cutoff-variation",
+      "set": {
+        "statement": "For a C¹ nondecreasing cutoff η with values in [0,1], ρT(s)=η(s+T)−η(s−T) satisfies ∫ₐᵇ|ρT′| ≤ 2 for every T and every a ≤ b.",
+        "assumptions": "Use this same cutoff in the round-trip collar construction.",
+        "needs": []
+      }
+    },
+    {
+      "id": "continuation-energy-identity",
+      "set": {
+        "assumptions": "Nondegenerate form; jointly C¹ Hamiltonian family on compact parameter set P; one compact target C containing the strip images; a common cylindrical support radius and continuous end Hamiltonians; exhausting finite interior rectangles and the supplied geometric area limit. This theorem alone gives no uniformity for an unbounded neck parameter.",
+        "needs": [
+          "continuation-energy-identity--finite-window-identity",
+          "continuation-energy-identity--end-limits",
+          "continuation-energy-identity--curvature-allowance"
+        ]
+      }
+    },
+    {
+      "id": "continuation-energy-identity--finite-window-identity",
+      "set": {
+        "statement": "On each finite interior rectangle [a,b]×[c,d], the native continuation strip satisfies the energy/area/Hamiltonian/curvature identity.",
+        "assumptions": "Nondegenerate form; a≤b and 0<c≤d<1; the same actual native continuation strip and data."
+      }
+    },
+    {
+      "id": "continuation-energy-identity--end-limits",
+      "set": {
+        "assumptions": "The same datum has CylindricalEnds R Hminus Hplus, both end Hamiltonians are continuous, a→−∞, b→+∞, c→0 and d→1; input/output are the original compactified end paths."
+      }
+    },
+    {
+      "id": "continuation-energy-identity--curvature-allowance",
+      "set": {
+        "assumptions": "The Hamiltonian family is jointly C¹; parameter set P and target window C are compact; every datum has cylindrical ends outside the same radius R; all relevant maps take the open strip into C. This is a compact-parameter estimate, not an all-neck-length attachment."
+      }
+    },
+    {
+      "id": "trace-local-contractible-patch--open",
+      "set": {
+        "assumptions": "0 < R < 1/8. The actual enlarged |t|<1/2 source and same planeHandle."
+      }
+    },
+    {
+      "id": "actual-trace-open-cover-h1--overlap-formula",
+      "set": {
+        "assumptions": "0 < R < 1/8. Use the signs ±1, the native signed-latitude coordinate, and the same planar line/orbit-circle factors.",
+        "needs": [
+          "actual-trace-open-cover-h1--open-cover",
+          "actual-plane-handle-exterior-topology--meridian-product"
+        ]
+      }
+    },
+    {
+      "id": "actual-trace-open-cover-h1--connected-overlaps",
+      "set": {
+        "assumptions": "0 < R < 1/8. Use each sign σ with σ²=1 and the same polar/core cover."
+      }
+    },
+    {
+      "id": "actual-plane-handle-exterior-topology",
+      "set": {
+        "assumptions": "0 < R < 1/8. The actual longitude exterior Eτ."
+      }
+    },
+    {
+      "id": "actual-plane-handle-exterior-topology--meridian-product",
+      "set": {
+        "assumptions": "0 < R < 1/8. Each sign σ with σ²=1; the actual signed-meridian exterior Eσ."
+      }
+    },
+    {
+      "id": "actual-plane-handle-exterior-topology--overlap-membership",
+      "set": {
+        "assumptions": "0 < R < 1/8. Same exterior-circle/annulus coordinate and arbitrary planar coordinates."
+      }
+    },
+    {
+      "id": "actual-plane-handle-exterior-topology--section-equivalence",
+      "set": {
+        "assumptions": "0 < R < 1/8. Any fixed real planar coordinate q₀; retain the whole overlap including both components."
+      }
+    },
+    {
+      "id": "actual-trace-integration-area",
+      "set": {
+        "assumptions": "0 < R < 1/8. Actual native closed form, smooth Lagrangian full noncompact trace atlas and geometric integration pairing."
+      }
+    },
+    {
+      "id": "actual-trace-maslov-character",
+      "set": {
+        "assumptions": "0 < R < 1/8. The same actual tangent determinant rays and full trace pair, independent of the chosen extension."
+      }
+    },
+    {
+      "id": "actual-trace-maslov-character--real-form",
+      "set": {
+        "assumptions": "0 < R < 1/8. At every point of the same full trace, using its actual inclusion derivative and native complex product core."
+      }
+    },
+    {
+      "id": "actual-trace-maslov-character--determinant-section",
+      "set": {
+        "assumptions": "0 < R < 1/8. The ambient determinant-square section lies over the identity and is nonzero along the entire actual trace."
+      }
+    },
+    {
+      "id": "actual-plane-handle-open-cover--straight-arm-radius",
+      "set": {
+        "assumptions": "R > 0; R < |t| on the same stretched completed-source tail; use the fixed horizontalTraceRotation and actual second complex coordinate w."
+      }
+    },
+    {
+      "id": "actual-incoming-nonpolar-homology",
+      "set": {
+        "needs": [
+          "actual-incoming-nonpolar-homology--incoming-circle",
+          "embedded-trace-lift"
+        ]
+      }
+    },
+    {
+      "id": "actual-trace-integration-area--incoming-naturality",
+      "set": {
+        "assumptions": "0 < R < 1/8 and q > 5R; retain the same literal incoming slice, full incoming pair and native form."
+      }
+    },
+    {
+      "id": "actual-trace-incoming-area",
+      "set": {
+        "assumptions": "0 < R < 1/8 and q > 5R; retain the same literal incoming slice, full incoming pair and native form."
+      }
+    },
+    {
+      "id": "actual-trace-incoming-area--standard-pair-isomorphism",
+      "set": {
+        "title": "Standard hemispheres generate the incoming relative classes",
+        "statement": "For 0 < R < 1/8 and q > 5R, the literal standard two-sphere equator slice map surjects on integral relative H₂ of the actual incoming torus pair.",
+        "assumptions": "Use the actual constant-planar slice and its boundary coordinates, with the explicit relative planar contraction.",
+        "evidence": "NativeCylindricalTraceIncomingPair.cylindricalTraceIncomingSlicePair_homologyTwo_surjective:123 is the exact exported result. Its composition with cylindricalTraceIncomingPairMap gives the standard-hemisphere surjection consumed by monotonicity and evenness."
+      }
+    },
+    {
+      "id": "actual-trace-incoming-area--standard-area-pairing",
+      "set": {
+        "title": "Pull back incoming area along each sphere factor",
+        "statement": "For each actual coordinate-sphere pair map into the incoming torus pair, pullback of its geometric integration area character is the native round-sphere area character.",
+        "assumptions": "0 < R < 1/8 and q > 5R; i∈Fin 2; retain the same literal factor map, incoming pair and native form.",
+        "evidence": "NativeCylindricalTraceIncomingArea.traceIncomingRoundFactorPair_area:100 proves factorwise integration naturality. traceIncomingFactor_comp_slice:113 identifies the same map with the standard hemisphere source; this is the result used by cylindricalTraceIncoming_area_hemisphere:128."
+      }
+    },
+    {
+      "id": "actual-trace-maslov-character--far-left-slice",
+      "set": {
+        "assumptions": "0 < R < 1/8; the same incoming cylinder at any tail coordinate q > 5R, with fixed horizontalTraceRotation."
+      }
+    },
+    {
+      "id": "actual-trace-maslov-character--incoming-product-tangent",
+      "set": {
+        "assumptions": "0 < R < 1/8; the same incoming-cylinder point with q > 5R and actual torus parameters, read in the constructed product complex core."
+      }
+    },
+    {
+      "id": "cylindrical-window--boundary-tails",
+      "set": {
+        "statement": "For the same chosen boundary tracks, all projected heights satisfy |Im πx| ≤ B, and whenever |Re πx| > R the height Im πx lies in one common finite set F.",
+        "assumptions": "The same R,B,F work for both ordinary boundary labels and all moving lower/upper tracks of the selected family; retain the original datum and endpoints."
+      }
+    },
+    {
+      "id": "cross-block-bubbles--profile-bubble-mass",
+      "set": {
+        "needs": [
+          "cross-block-bubbles--relative-chain-energy-index",
+          "cylindrical-window",
+          "cylindrical-test-curves--actual-brane-attachment",
+          "trace-maslov--image-even-integers"
+        ]
+      }
+    },
+    {
+      "id": "actual-incoming-nonpolar-homology--incoming-circle",
+      "set": {
+        "needs": [
+          "actual-plane-handle-exterior-topology--section-equivalence",
+          "open-cover-homology-comparison",
+          "actual-plane-handle-exterior-topology"
+        ]
+      }
+    },
+    {
+      "id": "actual-trace-open-cover-h1--open-cover",
+      "set": {
+        "needs": [
+          "trace",
+          "actual-plane-handle-open-cover"
+        ]
+      }
+    },
+    {
+      "id": "continuation-homotopies--negative-bubble-remainder",
+      "set": {
+        "needs": [
+          "continuation-homotopies--bubble-negative-index",
+          "continuation-analysis--parameter-regularity"
+        ]
+      }
+    }
+  ],
+  "addNodes": [
+    {
+      "id": "cylindrical-continuation-energy--analytic-correction-bound",
+      "title": "Bound the same continuation analytic correction",
+      "statement": "For the same required full-product continuation family, the ordered Hamiltonian end-integral difference minus the integrated curvature is bounded above by one constant for every required neck length.",
+      "status": "open",
+      "needs": [
+        "cylindrical-window",
+        "continuation-energy-identity--end-limits",
+        "continuation-energy-identity--curvature-allowance",
+        "continuation-data",
+        "continuation-analysis--parameter-data"
+      ],
+      "files": [
+        "JainFirst/Floer/ContinuationEnds.lean",
+        "JainFirst/Floer/ContinuationFamilies.lean",
+        "JainFirst/Pairwise/HamiltonianImageContinuationRoundTrip.lean"
+      ],
+      "assumptions": "Keep the same full data, ordered endpoint maps and physical strips as cylindrical-continuation-energy. Include unbounded round-trip neck length. A compact parameter estimate alone does not supply this bound; an actual zero-H family can discharge the correction by proving its vanishing.",
+      "evidence": "ContinuationStrip.energy_eq_of_area_limit at ContinuationEnds.lean:156 identifies the exact combined correction. ContinuationFamilies.lean:48 and80 provide only compact-parameter/common-support sufficient estimates; the all-neck actual application is unmet. HamiltonianImageContinuationRoundTrip.cylindricalContinuationRoundTrip_curvatureCost_le:150 supplies a stronger all-neck estimate ≤2B for its literal unperturbed round trip under a global endpoint Hamiltonian gap bound. It does not identify that literal family with the chosen regular full-product family or control a perturbation. Preserve this support while keeping the actual attachment Open.",
+      "group": "Replacing one edge",
+      "paper": "s31",
+      "paperLabel": "§3.1",
+      "legacyId": "cylindrical-continuation-energy"
+    }
+  ],
+  "removeIds": [
+    "actual-plane-handle-exterior-topology--exterior-contractibility"
+  ],
+  "dependencyRewrites": [
+    {
+      "id": "trace-maslov",
+      "removeNeeds": [],
+      "addNeeds": [
+        "actual-trace-incoming-area--standard-pair-isomorphism"
+      ]
+    },
+    {
+      "id": "trace-maslov--image-even-integers",
+      "removeNeeds": [],
+      "addNeeds": [
+        "actual-trace-incoming-area--standard-pair-isomorphism"
+      ]
+    },
+    {
+      "id": "cross-block-equation--broken-end-weights",
+      "removeNeeds": [
+        "capped-weights"
+      ],
+      "addNeeds": [
+        "trace-character",
+        "lower-cylinder-weight"
+      ]
+    },
+    {
+      "id": "cross-block-equation--index-two-boundary",
+      "removeNeeds": [
+        "strip-gluing",
+        "strip-compactness"
+      ],
+      "addNeeds": [
+        "cylindrical-window",
+        "cylindrical-test-curves--all-strip-fredholm",
+        "cylindrical-test-curves--all-strip-regularity"
+      ]
+    },
+    {
+      "id": "continuation-homotopies--parameter-compactification",
+      "removeNeeds": [
+        "strip-compactness",
+        "collar-coverage"
+      ],
+      "addNeeds": [
+        "continuation-analysis--parameter-data",
+        "continuation-analysis--parameter-fredholm",
+        "continuation-analysis--parameter-regularity"
+      ]
+    },
+    {
+      "id": "continuation-homotopies--weighted-boundary",
+      "removeNeeds": [
+        "strip-gluing"
+      ],
+      "addNeeds": [
+        "continuation-homotopies--parameter-gluing",
+        "continuation-analysis--parameter-regularity"
+      ]
+    },
+    {
+      "id": "continuation-homotopies--bubble-negative-index",
+      "removeNeeds": [],
+      "addNeeds": [
+        "degree-energy-bound--vertex-maslov-degree",
+        "degree-energy-bound--stage-maslov-degree",
+        "degree-energy-bound--compact-stage-class-area",
+        "trace-maslov--image-even-integers",
+        "continuation-analysis--parameter-fredholm"
+      ]
+    },
+    {
+      "id": "cylindrical-continuation-energy",
+      "removeNeeds": [],
+      "addNeeds": [
+        "cylindrical-continuation-energy--analytic-correction-bound"
+      ]
+    },
+    {
+      "id": "cylindrical-continuation-energy--equal-end-area-degree",
+      "removeNeeds": [
+        "degree-energy-bound"
+      ],
+      "addNeeds": [
+        "degree-energy-bound--compact-stage-class-area",
+        "degree-energy-bound--vertex-maslov-degree",
+        "degree-energy-bound--stage-maslov-degree"
+      ]
+    },
+    {
+      "id": "graph-collar-area",
+      "removeNeeds": [
+        "moving-strip-window"
+      ],
+      "addNeeds": []
+    },
+    {
+      "id": "long-neck-collar-bound--cutoff-variation",
+      "removeNeeds": [
+        "graph-collar-area"
+      ],
+      "addNeeds": []
+    },
+    {
+      "id": "continuation-energy-identity",
+      "removeNeeds": [
+        "full-window-area",
+        "native-class-area"
+      ],
+      "addNeeds": []
+    },
+    {
+      "id": "actual-trace-open-cover-h1--overlap-formula",
+      "removeNeeds": [],
+      "addNeeds": [
+        "actual-plane-handle-exterior-topology--meridian-product"
+      ]
+    },
+    {
+      "id": "actual-incoming-nonpolar-homology",
+      "removeNeeds": [
+        "surface-circle-lift"
+      ],
+      "addNeeds": [
+        "embedded-trace-lift"
+      ]
+    },
+    {
+      "id": "cross-block-bubbles--profile-bubble-mass",
+      "removeNeeds": [],
+      "addNeeds": [
+        "trace-maslov--image-even-integers"
+      ]
+    },
+    {
+      "id": "actual-incoming-nonpolar-homology--incoming-circle",
+      "removeNeeds": [
+        "actual-plane-handle-exterior-topology--exterior-contractibility"
+      ],
+      "addNeeds": [
+        "actual-plane-handle-exterior-topology"
+      ]
+    },
+    {
+      "id": "actual-trace-open-cover-h1--open-cover",
+      "removeNeeds": [
+        "actual-incoming-nonpolar-homology",
+        "trace-polar-cap-topology"
+      ],
+      "addNeeds": [
+        "actual-plane-handle-open-cover"
+      ]
+    },
+    {
+      "id": "continuation-homotopies--negative-bubble-remainder",
+      "removeNeeds": [
+        "continuation-regularity"
+      ],
+      "addNeeds": [
+        "continuation-analysis--parameter-regularity"
+      ]
+    }
+  ],
+  "coordinationNotes": [
+    "The referenced new continuation-data, continuation-analysis--parameter-data/--parameter-fredholm/--parameter-regularity and continuation-homotopies--parameter-gluing IDs are provided by root/evidence_audit continuation repair. Apply the two proposal packages together. Fixed-cylinder all-strip-fredholm is deliberately absent from continuation parameter inputs.",
+    "The new analytic-correction-bound uses the same chosen full continuation data/parameter family and original endpoints. Literal round-trip and compact-family estimates are supporting implications, not that attachment."
+  ]
+}

@@ -1,0 +1,279 @@
+{
+  "sourceCommit": "f46cd87397a380e62dd6faf84df0103e53ddf212",
+  "request": "User, 4 Dec 2026: Formalize anything else (to formalized state), update blueprint, commit and push.",
+  "decisions": {
+    "mixed-regularity--selected-weight": {
+      "action": "keep",
+      "reason": "Required by the precise action(s): mixed-regularity--selected-physical-section, mixed-regularity--selected-end-jets"
+    },
+    "mixed-regularity--selected-physical-section": {
+      "action": "keep",
+      "reason": "Required by the precise action(s): mixed-regularity--arbitrary-zero-recovery, mixed-regularity--selected-fredholm, mixed-regularity--represented-translation-jet, mixed-regularity--selected-actual-weighted-inverse"
+    },
+    "mixed-regularity--selected-end-jets": {
+      "action": "keep",
+      "reason": "Required by the precise action(s): mixed-regularity--represented-translation-jet, mixed-regularity--selected-actual-weighted-inverse, mixed-regularity--selected-shift-derivative"
+    },
+    "continuation-analysis--common-weight": {
+      "action": "keep",
+      "reason": "Complete source audit: this precise action is required by continuation-analysis--end-jets, continuation-analysis--sections, continuation-analysis--fredholm. Its hypotheses, source scope and same-witness input contract are reviewed in evidence/complete-source-audit.json."
+    }
+  },
+  "nodes": [
+    {
+      "id": "mixed-regularity--selected-weight",
+      "title": "Choose the selected-stage analysis weight",
+      "statement": "Choose one positive weight δ admissible for every full original chord pair of the same selected ordinary-stage family P.",
+      "status": "open",
+      "needs": [
+        "ordinary-stage-data",
+        "ordinary-stage-data--chord-finiteness",
+        "common-weight"
+      ],
+      "files": [
+        "JainFirst/Pairwise/MixedStageCompatibleCoreFredholm.lean"
+      ],
+      "assumptions": "Use the same selected family P and its full original chord paths and branes. Retain the single positive δ from selected-weight, chosen before varying the strip.",
+      "evidence": "Open same-P attachment. The compatible-core theorem supplies a uniform interval under its exact same-height, all-stage nondegeneracy and round-end hypotheses; establish these for P or prove the required interval directly. The existing common-weight node is a restricted supporting construction, not a second choice for P.",
+      "legacyId": "mixed-regularity",
+      "group": "Ordinary strips and minimal discs",
+      "paper": "s3",
+      "paperLabel": "§3",
+      "witnesses": {
+        "family": "ordinary-stage-data",
+        "weight": "mixed-regularity--selected-weight"
+      }
+    },
+    {
+      "id": "mixed-regularity--selected-physical-section",
+      "title": "Realize each selected-stage physical section",
+      "statement": "For every actual native strip u of P, construct its completed physical section Cᵤ at the retained weight δ on the full original moving-trace domain.",
+      "status": "open",
+      "needs": [
+        "ordinary-stage-data",
+        "mixed-regularity--selected-weight",
+        "mixed-index--physical-section"
+      ],
+      "files": [
+        "JainFirst/Pairwise/MixedStageCompatibleCoreSpatialSection.lean",
+        "JainFirst/NativeInterface/V2/Analysis.lean"
+      ],
+      "assumptions": "Use the same selected family P and its full original chord paths and branes. Retain the single positive δ from selected-weight, chosen before varying the strip. Retain Cᵤ and exactly its frame Fᵤ, tube Tᵤ and moving trace planes from selected-physical-section.",
+      "evidence": "Open attachment to the exact selected P. Retain the actual frame and tube chosen in this construction in Cᵤ. Its map is the original nonlinear residual and its centre is the original u; a compatible-core source theorem under additional height/background hypotheses does not establish this application.",
+      "legacyId": "mixed-regularity",
+      "group": "Ordinary strips and minimal discs",
+      "paper": "s3",
+      "paperLabel": "§3",
+      "witnesses": {
+        "family": "ordinary-stage-data",
+        "weight": "mixed-regularity--selected-weight",
+        "section": "mixed-regularity--selected-physical-section"
+      }
+    },
+    {
+      "id": "mixed-regularity--selected-end-jets",
+      "title": "Control the selected full chord-end jets",
+      "statement": "Every actual native strip of P has all-order exponential jets toward its original parametrized end chords at a rate greater than the retained δ, common to each entire fixed-ended stratum.",
+      "status": "open",
+      "needs": [
+        "ordinary-stage-data",
+        "mixed-regularity--selected-weight",
+        "decay"
+      ],
+      "files": [
+        "JainFirst/Floer/V4/PairExistence/ChordAutonomousTailJets.lean",
+        "JainFirst/Floer/V4/PairExistence/ChordNativeDecayTransport.lean"
+      ],
+      "assumptions": "Use the same selected family P and its full original chord paths and branes. Retain the single positive δ from selected-weight, chosen before varying the strip.",
+      "evidence": "Open same-P full-end attachment. Prove the required end hypotheses for P; the generic autonomous-tail theorem is only a supporting tool. Constants may depend on the strip and derivative order; the rate for a fixed datum and chord pair is common before varying the strip. A trine-only end estimate or a supplied zero-H readout is not this conclusion.",
+      "legacyId": "mixed-regularity",
+      "group": "Ordinary strips and minimal discs",
+      "paper": "s3",
+      "paperLabel": "§3",
+      "witnesses": {
+        "family": "ordinary-stage-data",
+        "weight": "mixed-regularity--selected-weight"
+      }
+    },
+    {
+      "id": "continuation-analysis--common-weight",
+      "title": "Choose the continuation end weight",
+      "statement": "One retained positive weight is admissible for every actual end operator in each required endpoint family of K_b.",
+      "status": "open",
+      "needs": [
+        "continuation-data",
+        "ordinary-stage-data--chord-finiteness",
+        "cylindrical-test-curves--whole-cylindrical-chords-finite"
+      ],
+      "files": [
+        "JainFirst/Pairwise/HamiltonianImageContinuationEndWindows.lean",
+        "JainFirst/Pairwise/HamiltonianImageContinuationTrineNativeSection.lean"
+      ],
+      "assumptions": "For each fixed graph instance retain the exact required ordered endpoint data, full chord paths, original boundary labels or prescribed moving tracks, coefficient field and characters. K_b denotes one retained admissible family; K is its one selected regular member. Never replace an endpoint or reselect the datum independently in a downstream action. Construct the gaps/nondegeneracy for the full actual endpoint operators. Choose the weight before the solution charts, retaining it over all supported perturbations and required neck lengths because their actual endpoints are fixed. Compact-end reference gaps apply only after an exact operator identification; no common-height substitution is allowed.",
+      "evidence": "Open actual-end spectral attachment. The trine section theorem takes δ≥0 as input and does not prove a spectral interval or identify arbitrary graph/cylindrical endpoint operators.",
+      "legacyId": "continuation-regularity",
+      "group": "Ordinary strips and minimal discs",
+      "paper": "s3",
+      "paperLabel": "§3",
+      "witnesses": {
+        "continuationData": "continuation-data",
+        "continuationWeight": "continuation-analysis--common-weight"
+      }
+    }
+  ],
+  "references": {
+    "mixed-regularity--selected-weight": {
+      "references": [
+        "oh-regularity",
+        "ks-local-variations",
+        "r-local"
+      ],
+      "context": "§3 · Choose the selected-stage analysis weight",
+      "note": "Proved for every member of the class: one weight cap from the axes alone for all stages s ≠ ∅. Nothing is claimed for the product chords of the base stage."
+    },
+    "mixed-regularity--selected-physical-section": {
+      "references": [
+        "oh-regularity",
+        "ks-local-variations",
+        "r-local"
+      ],
+      "context": "§3 · Realize each selected-stage physical section",
+      "note": "Open application to the same selected ordinary-stage family P. The cited Lean sources provide restricted supporting results; their hypotheses are not an existence proof for the retained P inputs."
+    },
+    "mixed-regularity--selected-end-jets": {
+      "references": [
+        "oh-regularity",
+        "ks-local-variations",
+        "r-local"
+      ],
+      "context": "§3 · Control the selected full chord-end jets",
+      "note": "Open application to the same selected ordinary-stage family P. The cited Lean sources provide restricted supporting results; their hypotheses are not an existence proof for the retained P inputs."
+    },
+    "continuation-analysis--common-weight": {
+      "references": [
+        "oh-regularity",
+        "r-cross",
+        "r-reverse"
+      ],
+      "context": "§3 · Choose the continuation end weight",
+      "note": "Supporting mathematical context; exact selected-data scope and source audit are recorded in the action and audit receipt."
+    }
+  },
+  "reviewRecords": {
+    "mixed-regularity--selected-weight": {
+      "nodeSha256": "e2c90f7d0def32d82d470336daed8976b04d2df8c169e85fae16ffc790c0a835",
+      "reviewBasis": [
+        "ordinary_a"
+      ],
+      "sourceChecks": [
+        {
+          "path": "JainFirst/Pairwise/MixedStageCompatibleCoreFredholm.lean",
+          "declaration": "exists_mixedStageCompatibleCore_uniform_fredholm_spatialSectionCharts",
+          "line": 102,
+          "materialHypotheses": "Supplies before-A uniform interval ONLY under same-height reference, all-stage nondegenerate finite chords and round ends; same selected arbitrary P attachment remains expressly Open.",
+          "role": "proof"
+        }
+      ]
+    },
+    "mixed-regularity--selected-physical-section": {
+      "nodeSha256": "67431ba5a713865203dc2746ac1031303d1cf64a3e489a5afee7dd4b433053e0",
+      "reviewBasis": [
+        "ordinary_a"
+      ],
+      "sourceChecks": [
+        {
+          "path": "JainFirst/Pairwise/MixedStageCompatibleCoreSpatialSection.lean",
+          "declaration": "exists_mixedStageCompatibleCore_spatialSectionChart_of_jetBackground",
+          "line": 85,
+          "materialHypotheses": "Requires supplied same-height/background/transport; selected P node correctly requires own original physical section with unchanged frame/tube/weight and leaves attachment Open.",
+          "role": "proof"
+        }
+      ]
+    },
+    "mixed-regularity--selected-end-jets": {
+      "nodeSha256": "d0f26201c4e20ff25b3b311a0f93c7a2e87b04ccfaf6c168a91e4acebd060d76",
+      "reviewBasis": [
+        "ordinary_a"
+      ],
+      "sourceChecks": [
+        {
+          "path": "JainFirst/Floer/V4/PairExistence/ChordAutonomousTailJets.lean",
+          "declaration": "exists_autonomous_tail_allOrders_exp",
+          "line": 156,
+          "materialHypotheses": "Autonomous tame tail, actual Lagrangian embeddings, centered chart, C1 exponential estimate at supplied positive rate and full boundary equation. Gives all orders at same rate; selected P applicability not proved.",
+          "role": "restricted support; actual P attachment Open"
+        },
+        {
+          "path": "JainFirst/Floer/V4/PairExistence/ChordNativeDecayTransport.lean",
+          "declaration": "exponentialChordAsymptotics_of_chordFlow_coordinates",
+          "line": 65,
+          "materialHypotheses": "Supplied all-order decay in true centered chord-flow coordinates at same rate; transports back to native parametrized full chords. Does not prove a uniform P rate.",
+          "role": "restricted support"
+        }
+      ]
+    },
+    "continuation-analysis--common-weight": {
+      "nodeSha256": "894b8c22047eeffba75011302eace0b2b325ad9bc2e3b6d2c72b911005446d2b",
+      "reviewBasis": [
+        "integration-overrides/60-continuation-referee.json"
+      ],
+      "sourceChecks": [
+        {
+          "path": "JainFirst/Pairwise/HamiltonianImageContinuationTrineNativeSection.lean",
+          "declaration": "exists_trineContinuation_nativeSpatialSection",
+          "line": 118,
+          "materialHypotheses": "Fixed trine/equator boundaries, exact H,J collars and supplied geometric hB; δ≥0 is supplied, not a spectral-gap conclusion."
+        }
+      ]
+    }
+  },
+  "pruned": [
+    {
+      "node": {
+        "id": "common-weight",
+        "title": "Choose the selected common weight",
+        "statement": "The same selected graph-pair family admits one positive admissible weight below all its actual chord thresholds.",
+        "status": "proved",
+        "needs": [
+          "pairs",
+          "finite-generators"
+        ],
+        "files": [
+          "JainFirst/Floer/V4/PairExistence/RoundGraphHeightDecayAcceptance.lean"
+        ],
+        "assumptions": "Use the same selected height family as pairs and finite-generators, not an independently selected roundGraphPairData family.",
+        "evidence": "exists_roundGraphHeightPairData_chordDecayAcceptance, common δ/gap/AdmissibleWeight conclusion.",
+        "legacyId": "common-weight",
+        "group": "Domains and selected data",
+        "paper": "foundations",
+        "paperLabel": "Analytic foundations"
+      },
+      "reference": {
+        "context": "Analytic foundations · Common spectral weight",
+        "references": [
+          "rs-decay",
+          "oh-fredholm"
+        ]
+      },
+      "reviewRecord": {
+        "nodeSha256": "31ebb3b80fec92b018e79fa4c132878618ece5cb7b3c327eaefd874b9eca0fc4",
+        "reviewBasis": [
+          "foundations"
+        ],
+        "sourceChecks": [
+          {
+            "path": "JainFirst/Floer/V4/PairExistence/RoundGraphHeightDecayAcceptance.lean",
+            "actualDeclaration": "exists_roundGraphHeightPairData_chordDecayAcceptance",
+            "line": 45,
+            "materialHypotheses": "Finite G, cubic phi, exact roundGraphHeightPairData; finite actual native chord types.",
+            "conclusion": "Exists one positive delta, all chord gap witnesses and AdmissibleWeight/EndSpectralRealization/decay for the fixed family."
+          }
+        ]
+      },
+      "decision": {
+        "action": "keep",
+        "reason": "Complete source audit: this precise action is required by mixed-regularity--selected-weight. Its hypotheses, source scope and same-witness input contract are reviewed in evidence/complete-source-audit.json."
+      }
+    }
+  ]
+}

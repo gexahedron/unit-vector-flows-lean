@@ -1,0 +1,42 @@
+# Actual moving relative continuation sections
+
+Action: `continuation-analysis--parameter-sections`.
+
+Coordination: issue #170, session `0d075`, 9 December 2026.
+Starting main: `14389c1bebb71335e2ad8bbecb51409c475c9fc8`.
+
+## Original contract
+
+Construct the jointly smooth full native residual for the original relative
+family, retaining the state completion, weight, full chords, moving boundary
+tracks, tube and radius.  The geometric parameter derivative includes the
+physical map and inverse frame.  Preserve native zero correspondence and
+relative boundary charts.  The family-data prerequisite remains separately
+owned and is not constructed in this contribution.
+
+## Work in progress
+
+This research checkpoint contains the joint-readout coefficient calculus,
+full cylindrical normalization, actual two-direction moving coefficient
+attachment, original reference chart/readout and its boundary transport,
+moving zero recognition, and the constructed completed-section theorem.
+Compilation is in progress; these sources are not yet acceptance evidence.
+The independent mathematical review is saved alongside them.
+
+The actual target is `translatedData` with the two original Hilbert
+directions, not the older one-direction `selectedData` family. The generic reference chart is constructed from the original solution with
+an explicit full-end-jet hypothesis at the original weight. The actual
+retained-family consumer derives those jets from the original selected
+spectral-rate witnesses and supplies the original boundary embeddings. Smooth-core zero recognition and completed
+weak zero recognition are included. Smooth recovery and local native-chart
+coverage for arbitrary completed zeros remain separate obligations.
+
+The original blueprint action remains **Open**.  No blueprint statement,
+witness, dependency, status or frozen layout is changed by this checkpoint.
+
+## Build provenance
+
+Lean 4.36.0, release commit `611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9`.
+Dependencies are to be verified against the locked manifest and current
+source before reuse.  Fresh owned roots, exhaustive origin/axiom audits,
+and independent original-contract/evidence review will be recorded here.

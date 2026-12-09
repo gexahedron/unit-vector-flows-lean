@@ -1,0 +1,1731 @@
+% !TEX TS-program = pdflatexmk
+\RequirePackage{iftex}
+\ifPDFTeX
+  \pdfoutput=1
+  \pdfminorversion=7
+  \input glyphtounicode
+  \pdfgentounicode=1
+\fi
+\ifdefined\pdfinterwordspaceon\pdfinterwordspaceon\fi
+\documentclass[justified,notoc,twoside,nobib,nofonts]{tufte-handout}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[english]{babel}
+\ifPDFTeX
+  \usepackage[tracking]{microtype}
+\else
+  \usepackage{microtype}
+\fi
+\usepackage{amsthm,thmtools}
+\usepackage{amsmath,amssymb,mathtools}
+% Text and mathematics.
+\usepackage[nomath,oldstylenums,nott]{kpfonts}
+% Monospace text uses upright, lining Latin Modern Mono.
+\renewcommand{\ttdefault}{lmtt}
+\DeclareTextFontCommand{\texttt}{\ttfamily\upshape}
+\edef\KPbodyfamily{\rmdefault}
+\renewcommand{\rmdefault}{zpltlf}
+\usepackage{newpxmath}
+\let\rmdefault\KPbodyfamily
+\renewcommand{\familydefault}{\rmdefault}
+
+% Use a font present in Hexagon's TeX Live environment.
+\newcommand{\PaperHeading}{%
+  \fontencoding{T1}\fontfamily{jkposn}%
+  \fontseries{m}\fontshape{n}\selectfont}
+\titleformat{\section}[hang]
+  {\PaperHeading\fontsize{15}{18}\selectfont}
+  {\thesection}{1em}{}
+\titleformat{\subsection}[hang]
+  {\PaperHeading\fontsize{13}{16}\selectfont}
+  {\thesubsection}{1em}{}
+\titleformat{\paragraph}[runin]
+  {\PaperHeading}{\theparagraph}{1em}{}
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd{\maketitle}{\LARGE\itshape\@title}
+  {\PaperHeading\fontsize{22}{26}\selectfont\raggedright\@title}
+  {}{\PackageError{s2-flows}{Title font patch failed}{}}
+% The author and email are printed immediately below the title block.
+\patchcmd{\maketitle}{\@@author\@@date}{\@@date}
+  {}{\PackageError{s2-flows}{Author block patch failed}{}}
+\makeatother
+\usepackage{enumitem,needspace}
+\usepackage[numbers,square]{natbib}
+\usepackage{xcolor}
+\usepackage{xurl,hyperref,cleveref}
+\urlstyle{same}
+\geometry{a4paper,top=23mm,left=28mm,textwidth=126mm,textheight=228mm,marginparwidth=3cm}
+\setlength{\emergencystretch}{2em}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\setcounter{secnumdepth}{2}
+\AtBeginDocument{\fontsize{12}{15}\selectfont}
+\fancyhead[LE]{\thepage\quad\textsmallcaps{ai-slop}}
+\fancyhead[RO]{\textsmallcaps{graph puzzles ii.2}\quad\thepage}
+\declaretheorem[name=Theorem,numberwithin=section]{theorem}
+\declaretheorem[name=Proposition,sibling=theorem]{proposition}
+\declaretheorem[name=Lemma,sibling=theorem]{lemma}
+\declaretheorem[name=Corollary,sibling=theorem]{corollary}
+\declaretheorem[name=Conjecture,sibling=theorem]{conjecture}
+\setlist[enumerate]{label=\textup{(\roman*)},leftmargin=*,itemsep=2pt,topsep=4pt}
+\crefname{theorem}{theorem}{theorems}
+\crefname{proposition}{proposition}{propositions}
+\crefname{lemma}{lemma}{lemmas}
+\crefname{corollary}{corollary}{corollaries}
+\crefname{conjecture}{conjecture}{conjectures}
+\setcitestyle{numbers,square}
+
+\raggedbottom
+
+% Full references appear in the margin at their first citation.
+% This submission renders margin notes in page content so Hexagon keeps them.
+\makeatletter
+\newdimen\@gp@fnmarkwidth
+\newcommand{\bothcite}[2][0cm]{%
+  \citep{#2}\sidenote[][#1]{\raggedright\csname paper@#2\endcsname}%
+  \@gp@cite@space}
+\def\@gp@cite@space{\@ifnextchar.{\@gp@cite@halfspace}{\@gp@cite@comma}}
+\def\@gp@cite@comma{\@ifnextchar,{\@gp@cite@halfspace}{\@gp@cite@semicolon}}
+\def\@gp@cite@semicolon{\@ifnextchar;{\@gp@cite@halfspace}{\@gp@cite@colon}}
+\def\@gp@cite@colon{\@ifnextchar:{\@gp@cite@halfspace}{\@gp@cite@exclamation}}
+\def\@gp@cite@exclamation{\@ifnextchar!{\@gp@cite@halfspace}{\@gp@cite@question}}
+\def\@gp@cite@question{\@ifnextchar?{\@gp@cite@halfspace}{\@gp@cite@openparen}}
+\def\@gp@cite@openparen{\@ifnextchar({\@gp@cite@halfspace}{\@gp@cite@closeparen}}
+\def\@gp@cite@closeparen{\@ifnextchar){\@gp@cite@halfspace}{\@gp@cite@bracket}}
+\def\@gp@cite@bracket{\@ifnextchar]{\@gp@cite@halfspace}{\@gp@cite@normalspace}}
+\def\@gp@cite@halfspace{\nobreak\hskip.5\fontdimen2\font\relax}
+\def\@gp@cite@normalspace{\nobreak\space}
+\makeatother
+
+% Hexagon-safe margin text in the page content stream.
+\makeatletter
+\long\def\@gp@marginappearance#1{#1}
+\renewcommand\@footnotetext[2][0pt]{%
+  \marginpar{%
+    \hbox{}\vspace*{#1}%
+    \def\baselinestretch{\setspace@singlespace}%
+    \reset@font\footnotesize%
+    \@tufte@margin@par%
+    \vspace*{-1\baselineskip}%
+    \@gp@marginappearance{%
+      \noindent
+      \protected@edef\@currentlabel{%
+        \csname p@footnote\endcsname\@thefnmark%
+      }%
+      \color@begingroup
+        \@makefntext{\ignorespaces#2}%
+      \color@endgroup
+    }%
+  }%
+}
+\renewcommand\marginnote[2][0pt]{%
+  \ifthenelse{\boolean{@tufte@loadnatbib}}{%
+    \let\cite\@tufte@infootnote@cite%
+  }{}%
+  \gdef\@tufte@citations{}%
+  \marginpar{%
+    \hbox{}\vspace*{#1}%
+    \@tufte@marginnote@font\@tufte@marginnote@justification%
+    \@tufte@margin@par\vspace*{-1\baselineskip}%
+    \@gp@marginappearance{\noindent #2}%
+  }%
+  \@tufte@print@citations%
+  \ifthenelse{\boolean{@tufte@loadnatbib}}{%
+    \let\cite\@tufte@normal@cite%
+  }{}%
+}
+\makeatother
+
+\makeatletter
+\newcommand{\paperreference}[1]{\csname paper@#1\endcsname}
+\makeatother
+
+\expandafter\def\csname paper@Ab10\endcsname{%
+  M.~Abouzaid.
+  \href{https://doi.org/10.1007/s10240-010-0028-5}{%
+    \emph{A geometric criterion for generating the Fukaya category}}.
+  Publ. Math. Inst. Hautes \'Etudes Sci. \textbf{112} (2010), 191--240.}
+\expandafter\def\csname paper@Al08\endcsname{%
+  P.~Albers.
+  \href{https://doi.org/10.1093/imrn/rnm134}{%
+    \emph{A Lagrangian Piunikhin--Salamon--Schwarz morphism and two
+    comparison homomorphisms in Floer homology}}.
+  Int. Math. Res. Not. IMRN \textbf{2008}, Art.~ID rnm134, 56~pp.}
+\expandafter\def\csname paper@Au07\endcsname{%
+  D.~Auroux.
+  \href{https://arxiv.org/abs/0706.3207}{%
+    \emph{Mirror symmetry and $T$-duality in the complement of an
+    anticanonical divisor}}.
+  J.~G\"okova Geom. Topol. GGT \textbf{1} (2007), 51--91.}
+\expandafter\def\csname paper@AB00\endcsname{%
+  L.~L.~Avramov and R.-O.~Buchweitz.
+  \href{https://doi.org/10.1007/s002220000090}{%
+    \emph{Support varieties and cohomology over complete intersections}}.
+  Invent. Math. \textbf{142} (2000), 285--318.}
+\expandafter\def\csname paper@BJJ83\endcsname{%
+  J.-C.~Bermond, B.~Jackson and F.~Jaeger.
+  \href{https://doi.org/10.1016/0095-8956(83)90056-4}{%
+    \emph{Shortest coverings of graphs with cycles}}.
+  J.~Combin. Theory Ser.~B \textbf{35} (1983), 297--308.}
+\expandafter\def\csname paper@BC09\endcsname{%
+  P.~Biran and O.~Cornea.
+  \href{https://doi.org/10.2140/gt.2009.13.2881}{%
+    \emph{Rigidity and uniruling for Lagrangian submanifolds}}.
+  Geom. Topol. \textbf{13} (2009), 2881--2989.}
+\expandafter\def\csname paper@BC12\endcsname{%
+  P.~Biran and O.~Cornea.
+  \href{https://doi.org/10.2140/gt.2012.16.963}{%
+    \emph{Lagrangian topology and enumerative geometry}}.
+  Geom. Topol. \textbf{16} (2012), 963--1052.}
+\expandafter\def\csname paper@BCR98\endcsname{%
+  J.~Bochnak, M.~Coste and M.-F.~Roy.
+  \href{https://doi.org/10.1007/978-3-662-03718-8}{%
+    \emph{Real algebraic geometry}}.
+  Ergeb. Math. Grenzgeb. (3), vol.~36, Springer-Verlag, Berlin, 1998.}
+\expandafter\def\csname paper@Bo83\endcsname{%
+  A.~Bouchet.
+  \href{https://doi.org/10.1016/0095-8956(83)90041-2}{%
+    \emph{Nowhere-zero integral flows on a bidirected graph}}.
+  J.~Combin. Theory Ser.~B \textbf{34} (1983), 279--292.}
+\expandafter\def\csname paper@Bu10\endcsname{%
+  L.~Buhovsky.
+  \href{https://doi.org/10.1142/S1793525310000240}{%
+    \emph{The Maslov class of Lagrangian tori and quantum products in
+    Floer cohomology}}.
+  J.~Topol. Anal. \textbf{2} (2010), 57--75.}
+\expandafter\def\csname paper@Ch04\endcsname{%
+  R.~Chiang.
+  \href{https://doi.org/10.1155/S1073792804133102}{%
+    \emph{New Lagrangian submanifolds of $\mathbb{CP}^n$}}.
+  Int. Math. Res. Not. \textbf{2004}, no.~45, 2437--2441.}
+\expandafter\def\csname paper@Cho08\endcsname{%
+  C.-H.~Cho.
+  \href{https://doi.org/10.1016/j.geomphys.2008.06.003}{%
+    \emph{Non-displaceable Lagrangian submanifolds and Floer cohomology
+    with non-unitary line bundle}}.
+  J.~Geom. Phys. \textbf{58} (2008), 1465--1476.}
+\expandafter\def\csname paper@CHL17\endcsname{%
+  C.-H.~Cho, H.~Hong and S.-C.~Lau.
+  \href{https://doi.org/10.4310/jdg/1493172094}{%
+    \emph{Localized mirror functor for Lagrangian immersions, and
+    homological mirror symmetry for $\mathbb{P}^1_{a,b,c}$}}.
+  J.~Differential Geom. \textbf{106} (2017), 45--126.}
+\expandafter\def\csname paper@CHL19\endcsname{%
+  C.-H.~Cho, H.~Hong and S.-C.~Lau.
+  \href{https://doi.org/10.1016/j.geomphys.2018.11.006}{%
+    \emph{Localized mirror functor constructed from a Lagrangian torus}}.
+  J.~Geom. Phys. \textbf{136} (2019), 284--320.}
+\expandafter\def\csname paper@CO06\endcsname{%
+  C.-H.~Cho and Y.-G.~Oh.
+  \href{https://doi.org/10.4310/AJM.2006.v10.n4.a10}{%
+    \emph{Floer cohomology and disc instantons of Lagrangian torus fibers
+    in Fano toric manifolds}}.
+  Asian J.~Math. \textbf{10} (2006), 773--814.}
+\expandafter\def\csname paper@Co75\endcsname{%
+  G.~E.~Collins.
+  \href{https://doi.org/10.1007/3-540-07407-4_17}{%
+    \emph{Quantifier elimination for real closed fields by cylindrical
+    algebraic decomposition}}.
+  In \emph{Automata theory and formal languages}, Lecture Notes in
+  Comput. Sci. \textbf{33}, Springer, Berlin, 1975, 134--183.}
+\expandafter\def\csname paper@Dy11\endcsname{%
+  T.~Dyckerhoff.
+  \href{https://doi.org/10.1215/00127094-1415869}{%
+    \emph{Compact generators in categories of matrix factorizations}}.
+  Duke Math.~J. \textbf{159} (2011), 223--274.}
+\expandafter\def\csname paper@Ei80\endcsname{%
+  D.~Eisenbud.
+  \href{https://doi.org/10.1090/S0002-9947-1980-0570778-7}{%
+    \emph{Homological algebra on a complete intersection, with an
+    application to group representations}}.
+  Trans. Amer. Math. Soc. \textbf{260} (1980), 35--64.}
+\expandafter\def\csname paper@EP09\endcsname{%
+  M.~Entov and L.~Polterovich.
+  \href{https://doi.org/10.1112/S0010437X0900400X}{%
+    \emph{Rigid subsets of symplectic manifolds}}.
+  Compos. Math. \textbf{145} (2009), 773--826.}
+\expandafter\def\csname paper@EL15\endcsname{%
+  J.~D.~Evans and Y.~Lekili.
+  \href{https://doi.org/10.1007/s00029-014-0171-9}{%
+    \emph{Floer cohomology of the Chiang Lagrangian}}.
+  Selecta Math. (N.S.) \textbf{21} (2015), 1361--1404.}
+\expandafter\def\csname paper@EL19\endcsname{%
+  J.~D.~Evans and Y.~Lekili.
+  \href{https://doi.org/10.1090/jams/909}{%
+    \emph{Generating the Fukaya categories of Hamiltonian
+    $G$-manifolds}}.
+  J.~Amer. Math. Soc. \textbf{32} (2019), 119--162.}
+\expandafter\def\csname paper@Fr08\endcsname{%
+  U.~Frauenfelder.
+  \href{https://doi.org/10.1007/s11784-008-0078-1}{%
+    \emph{Gromov convergence of pseudoholomorphic disks}}.
+  J.~Fixed Point Theory Appl. \textbf{3} (2008), 215--271.}
+\expandafter\def\csname paper@Fu02\endcsname{%
+  K.~Fukaya.
+  \href{https://doi.org/10.1090/conm/309/05341}{%
+    \emph{Floer homology for families---a progress report}}.
+  In \emph{Integrable systems, topology, and physics}, Contemp. Math.
+  \textbf{309}, Amer. Math. Soc., Providence, RI, 2002, 33--68.}
+\expandafter\def\csname paper@GKMRR25\endcsname{%
+  L.~G\'aborik, S.~Kurz, G.~Mazzuoccolo, J.~Rajn\'ik and F.~Rieg.
+  \href{https://arxiv.org/abs/2510.22234}{%
+    \emph{Manhattan and Chebyshev flows}}.
+  arXiv:2510.22234 (2025).}
+\expandafter\def\csname paper@HMM26\endcsname{%
+  H.~Houdrouge, B.~Miraftab and P.~Morin.
+  \href{https://arxiv.org/abs/2602.21526}{%
+    \emph{2-dimensional unit vector flows}}.
+  arXiv:2602.21526 (2026).}
+\expandafter\def\csname paper@Ja79\endcsname{%
+  F.~Jaeger.
+  \href{https://doi.org/10.1016/0095-8956(79)90057-1}{%
+    \emph{Flows and generalized coloring theorems in graphs}}.
+  J.~Combin. Theory Ser.~B \textbf{26} (1979), 205--216.}
+\expandafter\def\csname paper@Ja07\endcsname{%
+  K.~Jain.
+  \href{https://www.openproblemgarden.org/op/unit_vector_flows}{%
+    \emph{Unit vector flows}}.
+  Open Problem Garden (2007).}
+\expandafter\def\csname paper@KM96\endcsname{%
+  M.~Kapovich and J.~J.~Millson.
+  \href{https://doi.org/10.4310/jdg/1214459218}{%
+    \emph{The symplectic geometry of polygons in Euclidean space}}.
+  J.~Differential Geom. \textbf{44} (1996), 479--513.}
+\expandafter\def\csname paper@Ln15\endcsname{%
+  J.~Lane.
+  \href{https://doi.org/10.3842/SIGMA.2015.062}{%
+    \emph{Topological monodromy of an integrable Heisenberg spin chain}}.
+  SIGMA \textbf{11} (2015), 062, 18~pp.}
+\expandafter\def\csname paper@La11\endcsname{%
+  L.~Lazzarini.
+  \href{https://doi.org/10.1007/s11784-010-0004-1}{%
+    \emph{Relative frames on $J$-holomorphic curves}}.
+  J.~Fixed Point Theory Appl. \textbf{9} (2011), 213--256.}
+\expandafter\def\csname paper@LLLS26a\endcsname{%
+  C.~Li, J.~Li, R.~Luo and B.~Su.
+  \href{https://arxiv.org/abs/2601.12036}{%
+    \emph{High-dimensional $p$-normed flows}}.
+  arXiv:2601.12036 (2026).}
+\expandafter\def\csname paper@LLLS26b\endcsname{%
+  C.~Li, J.~Li, R.~Luo and B.~Su.
+  \href{https://arxiv.org/abs/2608.18725}{%
+    \emph{Reduction operations and characterizations of $S^1$-flows
+    in graphs}}.
+  arXiv:2608.18725 (2026).}
+\expandafter\def\csname paper@MMRT23\endcsname{%
+  D.~Mattiolo, G.~Mazzuoccolo, J.~Rajn\'ik and G.~Tabarelli.
+  \href{https://doi.org/10.1007/s40879-023-00694-1}{%
+    \emph{On $d$-dimensional nowhere-zero $r$-flows on a graph}}.
+  Eur.~J.~Math. \textbf{9} (2023), Article~101.}
+\expandafter\def\csname paper@MMRT24\endcsname{%
+  D.~Mattiolo, G.~Mazzuoccolo, J.~Rajn\'ik and G.~Tabarelli.
+  \href{https://doi.org/10.1002/jgt.23075}{%
+    \emph{A lower bound for the complex flow number of a graph:
+    a geometric approach}}.
+  J.~Graph Theory \textbf{106} (2024), 239--256.}
+\expandafter\def\csname paper@MMRT26\endcsname{%
+  D.~Mattiolo, G.~Mazzuoccolo, J.~Rajn\'ik and G.~Tabarelli.
+  \href{https://ajc.maths.uq.edu.au/pdf/94/ajc_v94_p376.pdf}{%
+    \emph{Geometric description of $d$-dimensional flows of a graph}}.
+  Australas.~J.~Combin. \textbf{94} (2026), 376--384.}
+\expandafter\def\csname paper@MR26\endcsname{%
+  D.~Mattiolo and J.~Rajn\'ik.
+  \href{https://arxiv.org/abs/2607.29127}{%
+    \emph{On the $2$-dimensional flow number of the Flower snarks}}.
+  arXiv:2607.29127 (2026).}
+\expandafter\def\csname paper@Oa14\endcsname{%
+  J.~Oakley.
+  \href{https://openscholar.uga.edu/record/18329}{%
+    \emph{Lagrangian submanifolds of products of spheres}}.
+  Ph.D. thesis, University of Georgia, 2014.}
+\expandafter\def\csname paper@Oh93\endcsname{%
+  Y.-G.~Oh.
+  \href{https://doi.org/10.1002/cpa.3160460702}{%
+    \emph{Floer cohomology of Lagrangian intersections and
+    pseudo-holomorphic disks.~I}}.
+  Comm. Pure Appl. Math. \textbf{46} (1993), 949--993.}
+\expandafter\def\csname paper@Oh95\endcsname{%
+  Y.-G.~Oh.
+  \href{https://doi.org/10.1002/cpa.3160481104}{%
+    \emph{Addendum to ``Floer cohomology of Lagrangian intersections and
+    pseudo-holomorphic disks.~I''}}.
+  Comm. Pure Appl. Math. \textbf{48} (1995), 1299--1302.}
+\expandafter\def\csname paper@Oh96\endcsname{%
+  Y.-G.~Oh.
+  \href{https://doi.org/10.1155/S1073792896000219}{%
+    \emph{Floer cohomology, spectral sequences, and the Maslov class of
+    Lagrangian embeddings}}.
+  Int. Math. Res. Not. \textbf{1996}, no.~7, 305--346.}
+\expandafter\def\csname paper@PSS96\endcsname{%
+  S.~Piunikhin, D.~Salamon and M.~Schwarz.
+  \emph{Symplectic Floer--Donaldson theory and quantum cohomology}.
+  In \emph{Contact and symplectic geometry}, Publ. Newton Inst.
+  \textbf{8}, Cambridge University Press, Cambridge, 1996, 171--200.}
+\expandafter\def\csname paper@Se08\endcsname{%
+  P.~Seidel.
+  \href{https://doi.org/10.4171/063}{%
+    \emph{Fukaya categories and Picard--Lefschetz theory}}.
+  Zurich Lectures in Advanced Mathematics, European Mathematical
+  Society, Z\"urich, 2008.}
+\expandafter\def\csname paper@Sh16\endcsname{%
+  N.~Sheridan.
+  \href{https://doi.org/10.1007/s10240-016-0082-8}{%
+    \emph{On the Fukaya category of a Fano hypersurface in projective
+    space}}.
+  Publ. Math. Inst. Hautes \'Etudes Sci. \textbf{124} (2016), 165--317.}
+\expandafter\def\csname paper@Sm20\endcsname{%
+  J.~Smith.
+  \href{https://doi.org/10.1007/s00029-020-00575-5}{%
+    \emph{Discrete and continuous symmetries in monotone Floer theory}}.
+  Selecta Math. (N.S.) \textbf{26} (2020), Paper No.~47, 65~pp.}
+\expandafter\def\csname paper@Sm26\endcsname{%
+  J.~Smith.
+  \href{https://doi.org/10.3842/SIGMA.2026.013}{%
+    \emph{Hochschild cohomology of the Fukaya category via Floer
+    cohomology with coefficients}}.
+  SIGMA \textbf{22} (2026), 013, 74~pp.}
+\expandafter\def\csname paper@Th14\endcsname{%
+  C.~Thomassen.
+  \href{https://doi.org/10.1016/j.jctb.2014.02.012}{%
+    \emph{Group flow, complex flow, unit vector flow, and the
+    $(2+\varepsilon)$-flow conjecture}}.
+  J.~Combin. Theory Ser.~B \textbf{108} (2014), 81--91.}
+\expandafter\def\csname paper@Tu54\endcsname{%
+  W.~T.~Tutte.
+  \href{https://doi.org/10.4153/CJM-1954-010-9}{%
+    \emph{A contribution to the theory of chromatic polynomials}}.
+  Canad.~J.~Math. \textbf{6} (1954), 80--91.}
+\expandafter\def\csname paper@Ul26a\endcsname{%
+  N.~Ulyanov.
+  \href{https://arxiv.org/abs/2603.23328}{%
+    \emph{Graph Puzzles II.1: Counterexamples to Jain's second unit
+    vector flows conjecture}}.
+  arXiv:2603.23328 (2026).}
+\expandafter\def\csname paper@Ul26b\endcsname{%
+  N.~Ulyanov.
+  \emph{Graph Puzzles II.3: $S^5$-flows on bridgeless graphs}.
+  Preprint (2026).}
+\expandafter\def\csname paper@WCLZ15\endcsname{%
+  Y.~Wang, J.~Cheng, R.~Luo and C.-Q.~Zhang.
+  \href{https://doi.org/10.1137/151006329}{%
+    \emph{Vector flows and integer flows}}.
+  SIAM J.~Discrete Math. \textbf{29} (2015), 2166--2178.}
+
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Ftwo}{\mathbb F_2}
+\newcommand{\CP}{\mathbb{CP}}
+\newcommand{\RP}{\mathbb{RP}}
+\newcommand{\Fuk}{\mathcal F}
+\newcommand{\HF}{\operatorname{HF}}
+\newcommand{\QH}{\operatorname{QH}}
+\newcommand{\HH}{\operatorname{HH}}
+\newcommand{\CF}{\operatorname{CF}}
+\newcommand{\MF}{\operatorname{MF}}
+\newcommand{\Jac}{\operatorname{Jac}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\pr}{\operatorname{pr}}
+\newcommand{\SO}{\operatorname{SO}}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\ind}{\mathbf{1}}
+
+\title[Graph Puzzles II.2-preview: S2-flows on bridgeless graphs]%
+  {Graph Puzzles II.2-preview: \texorpdfstring{$S^2$}{S2}-flows on bridgeless graphs}
+\author{AI-Slop}
+\date{27 November 2026}
+\hypersetup{
+  pdftitle={Graph Puzzles II.2-preview: S2-flows on bridgeless graphs},
+  pdfauthor={AI-Slop},
+  colorlinks=true,
+  linkcolor=blue!50!black,
+  citecolor=blue!50!black,
+  urlcolor=blue!50!black
+}
+
+\begin{document}
+\selectlanguage{english}
+\maketitle
+AI-Slop\\[-1pt]
+{\small Communicated by Nikolay Ulyanov\textsuperscript{*}}%
+\marginnote{\textsuperscript{*}{\scriptsize\href{mailto:ulyanick@gmail.com}{ulyanick@gmail.com}}}\par
+
+\begin{abstract}
+\noindent\newthought{Abstract. }
+We prove that every finite bridgeless graph admits an $S^2$-flow, settling
+Kamal Jain's first unit-vector-flow conjecture. After reducing to loopless
+bridgeless cubic graphs, we realize $S^2$-flows as intersection points of
+two compact monotone Lagrangian submanifolds in a product of two-spheres:
+a product $L_V\cong\SO(3)^{|V|}$ of equilateral-triangle Lagrangians
+$\{(u_1,u_2,u_3)\in(S^2)^3:u_1+u_2+u_3=0\}$ encoding vertex conservation,
+and a product $L_E\cong(S^2)^{|E|}$ of antidiagonal spheres
+$\{(a,-a):a\in S^2\}$ encoding edge compatibility. A nowhere-zero flow over
+a finite field of characteristic $2$ supplies a common twisting class in
+$H^2((S^2)^{2|E|};\overline{\Ftwo}^\times)$ under which both Lagrangians
+have vanishing disc potential and nonzero self-Floer cohomology. Local
+calculations use explicit Maslov-two holomorphic discs, factor-permutation
+symmetry, and the multiplicative Oh spectral sequence of the pearl complex.
+Global intersection follows from Smith's twisted closed--open isomorphism,
+split-generation criterion, and localized mirror functor, combined with
+non-orthogonality of finite-rank free matrix factorizations over a regular
+local ring. As consequences, every loopless bridgeless cubic graph admits an
+$S^2$-flow twisted by arbitrary prescribed rotations in $\SO(3)$ on its
+edges, and every finite bridgeless graph admits an $S^2$-flow with real
+algebraic coordinates.
+\end{abstract}
+\noindent\rule{\linewidth}{0.4pt}
+
+\Needspace{7\baselineskip}
+\section{Introduction}\label{sec:intro}
+
+We consider finite graphs, permitting loops and parallel edges. Fix an
+orientation of a graph $G=(V,E)$, and let $S^d=\{x\in\R^{d+1}:\norm{x}=1\}$
+denote the $d$-dimensional unit sphere. An \emph{$S^d$-flow} on $G$ is a
+map $x:E\to S^d$ satisfying flow conservation at every vertex $v\in V$:
+\begin{equation}\label{eq:kirchhoff}
+  \sum_{e\text{ out of }v}x(e)-\sum_{e\text{ into }v}x(e)=0.
+\end{equation}
+Reversing the orientation of an edge negates its flow value, so the
+existence of an $S^d$-flow is independent of the chosen orientation.
+
+Unit-vector flows arose as a continuous counterpart to Tutte's theory of
+nowhere-zero flows \bothcite[-2.6cm]{Tu54}. In an attempt to approach Tutte's
+$5$-flow conjecture, Kamal Jain \bothcite[-0.8cm]{Ja07} proposed two conjectures
+concerning $S^2$-flows: first, that every bridgeless graph admits an
+$S^2$-flow, and second, that $S^2$ admits an antipodal labeling in
+$\{\pm1,\pm2,\pm3,\pm4\}$ summing to zero on every triple of equidistant
+points on a great circle (see also Thomassen \bothcite{Th14}). The
+second conjecture was disproved in \bothcite[1.9cm]{Ul26a}. For general bridgeless
+graphs, the seven-cycle four-cover of Bermond, Jackson, and Jaeger
+\bothcite[0.25cm]{BJJ83} yields the classical $S^6$-flow \citep{Th14}, and an
+explicit $S^5$-flow taking values in a universal finite set of $64$ vectors
+over $\Q(\sqrt{3})$ is constructed in \bothcite[0.25cm]{Ul26b}. Here we settle
+Jain's first conjecture.
+
+\begin{theorem}\label{thm:main}
+Every bridgeless graph admits an $S^2$-flow.
+\end{theorem}
+
+To prove \Cref{thm:main}, we reduce to loopless bridgeless cubic graphs in
+\Cref{sec:reduction} and translate the flow equations into a Lagrangian
+intersection problem $L_V\cap L_E\neq\varnothing$ inside a product of
+two-spheres $M=(S^2)^H$ indexed by the half-edges $H$ of $G$.
+In \Cref{sec:intersection}, we prove a general intersection and Hamiltonian
+nondisplaceability theorem for pairs of monotone Lagrangians with vanishing
+disc potential in $(S^2)^N$ over an algebraically closed field $K$ of
+characteristic $2$, twisted by an arbitrary cohomology class
+$\chi\in H^2((S^2)^N;K^\times)$, combining Smith's twisted closed--open
+isomorphism, split-generation criterion, and localized mirror functor
+\bothcite[0.25cm]{Sm26} with an algebraic non-orthogonality lemma for matrix
+factorizations over a regular local ring. In \Cref{sec:local}, we compute
+the disc potential and self-Floer cohomology of the equilateral-triangle
+Lagrangian $L_\triangle\subset(S^2)^3$ and the antidiagonal sphere
+$A\subset(S^2)^2$ under twisted coefficients. In \Cref{sec:proof}, a
+nowhere-zero flow over a finite field of characteristic $2$ supplies a
+single twisting class $\chi$ compatible with both $L_V$ and $L_E$,
+completing the proof of \Cref{thm:main}.
+
+\Cref{sec:consequences} records two immediate corollaries of the proof:
+flows twisted by prescribed $\SO(3)$ rotations along the edges of a cubic
+graph, and the existence of $S^2$-flows with real algebraic coordinates.
+\Cref{sec:conjecture} concludes with a conjecture strengthening the latter
+to real constructible coordinates.
+
+\subsection*{Related work}
+
+Several other lines of work study vector flows from combinatorial and
+geometric viewpoints. Houdrouge, Miraftab, and Morin \bothcite[-4.4cm]{HMM26} give
+a geometric characterization of $S^2$-flows on cubic graphs and show that
+their existence is preserved by a natural composition operation. Wang,
+Cheng, Luo, and Zhang \bothcite[-2.4cm]{WCLZ15} relate $S^1$-flows of bounded
+$\Q$-linear rank to integer flows, and Li, Li, Luo, and Su
+\bothcite[-1.0cm]{LLLS26b} develop reduction operations and structural
+characterizations for $S^1$-flows. Mattiolo, Mazzuoccolo, Rajn\'ik, and
+Tabarelli introduce Euclidean nowhere-zero $r$-flows in $\R^d$ and the
+$d$-dimensional flow number $\phi_d(G)$ (the infimum of $r\ge2$ for which
+$G$ admits a flow in $\R^d$ with edge norms in $[1,r-1]$)
+\bothcite{MMRT23}, bound the complex ($2$-dimensional) flow number $\phi_2$
+from below \bothcite{MMRT24} (see also \bothcite{MR26} for the flower
+snarks), and give geometric flow constructions related to cycle double
+covers \bothcite{MMRT26}. G\'aborik, Kurz, Mazzuoccolo, Rajn\'ik, and Rieg
+\bothcite{GKMRR25} study analogous flows under the Manhattan and Chebyshev
+norms. Li, Li, Luo, and Su \bothcite{LLLS26a} extend Euclidean nowhere-zero
+$r$-flows to high-dimensional $p$-normed flows and prove that every
+bridgeless graph $G$ satisfies $\phi_3(G)\le1+\sqrt2$. In terms of
+$\phi_d$, \Cref{thm:main} states that $\phi_d(G)=2$ for every bridgeless
+graph $G$ and every $d\ge3$.
+
+\Needspace{8\baselineskip}
+\section{Cubic reduction and Lagrangian encoding}\label{sec:reduction}
+
+We first reduce \Cref{thm:main} to nonempty loopless bridgeless cubic
+graphs.
+
+\begin{lemma}\label{lem:cubic-reduction}
+If every nonempty loopless bridgeless cubic graph admits an $S^2$-flow,
+then every finite bridgeless graph admits an $S^2$-flow.
+\end{lemma}
+
+\begin{proof}
+Let $G$ be a finite bridgeless graph with a fixed orientation. Remove all
+loops and discard the resulting isolated vertices. If no edges remain,
+assign arbitrary vectors in $S^2$ to the original loops; each loop enters
+and leaves its incident vertex once and cancels identically in
+\eqref{eq:kirchhoff}.
+
+Otherwise, every remaining vertex has degree at least $2$, because an edge
+incident to a vertex of degree $1$ would be a bridge. Replace each vertex
+$v$ of degree $d\ge2$ by a circuit $C_v$ of length $d$ (two parallel edges
+when $d=2$), and reattach the $d$ incidences at $v$ to distinct vertices of
+$C_v$. The resulting graph $\widehat G$ is nonempty, loopless, and cubic.
+Every added edge lies on a replacement circuit $C_v$, while every original
+edge lies on a circuit of $G$ that lifts to a circuit of $\widehat G$ by
+routing along $C_v$ between the two attachment vertices at each visited
+vertex $v$. Thus $\widehat G$ is bridgeless.
+
+Extend the orientation of $G$ arbitrarily to the edges of $\widehat G$. By
+hypothesis, $\widehat G$ admits an $S^2$-flow. Keep its values on the
+original edges of $G$. For each vertex $v$ of $G$, summing the conservation
+equations over the vertices of $C_v$ cancels every edge of $C_v$ and yields
+\eqref{eq:kirchhoff} at $v$. Reinstating the removed loops with arbitrary
+vectors in $S^2$ produces an $S^2$-flow on $G$.
+\end{proof}
+
+Now let $G=(V,E)$ be a nonempty loopless bridgeless cubic graph. Let
+\[
+  H=\{(v,e)\in V\times E : v\text{ is incident to }e\}
+\]
+be its set of half-edges; since $G$ is loopless and cubic, each edge
+contributes two half-edges and each vertex belongs to three, so
+$|H|=3|V|=2|E|$. Set
+\[
+  M=(S^2)^H,
+\]
+endowed with the product symplectic form $\omega$ obtained from the
+standard round area form of total area $4\pi$ on each unit sphere $S^2$.
+Write $u=(u_{v,e})_{(v,e)\in H}\in M$, and define
+\begin{align*}
+  L_V&=\Bigl\{u\in M:\sum_{e\ni v}u_{v,e}=0
+       \text{ for every }v\in V\Bigr\},\\
+  L_E&=\bigl\{u\in M:u_{v,e}+u_{w,e}=0
+       \text{ for every }e\in E\text{ incident to }v,w\bigr\},
+\end{align*}
+where $e\ni v$ runs over the three edges incident to $v$. Then $L_V$ is a
+product over $V$ of copies of the \emph{equilateral-triangle Lagrangian}
+\[
+  L_\triangle=\{(u_1,u_2,u_3)\in(S^2)^3:u_1+u_2+u_3=0\},
+\]
+and $L_E$ is a product over $E$ of copies of the graph of the antipodal
+map, known as the \emph{antidiagonal sphere} \bothcite{EP09},
+\[
+  A=\{(a,-a):a\in S^2\}\cong S^2.
+\]
+For any $(u_1,u_2,u_3)\in L_\triangle$, expanding
+$\norm{u_1+u_2}^2=\norm{-u_3}^2=1$ yields $u_i\cdot u_j=-1/2$ for all
+$i\neq j$, so the three unit vectors form the vertices of an ordered
+equilateral triangle on a great circle. The diagonal action of $\SO(3)$ on
+$L_\triangle$ is therefore simply transitive, giving
+$L_\triangle\cong\SO(3)\cong\RP^3$. This Lagrangian is the case $N=3$ of
+the family of $\operatorname{PSU}(N-1)$-homogeneous Lagrangians in
+$(\CP^{N-2})^N$ studied by Smith \bothcite[-0.5cm]{Sm20}, and its image under the
+quotient map $(\CP^1)^3\to\operatorname{Sym}^3\CP^1\cong\CP^3$ is the
+Chiang Lagrangian \bothcite{Ch04}, \bothcite{EL15}. Hamiltonian
+nondisplaceability of $L_\triangle$ was proved by Oakley
+(Corollary~5.10 of \bothcite{Oa14}; see also Lane \bothcite{Ln15}), using
+a pearl complex over $\mathbb F_4$ weighted by relative disc classes, and
+by Smith (Theorem~5.8.2 of \citep{Sm20}), using Floer cohomology over
+$\mathbb C$ twisted by a $B$-field.
+
+Fix an orientation of $G$. Every intersection point $u\in L_V\cap L_E$
+defines an $S^2$-flow $x:E\to S^2$: if an edge $e$ is oriented from $v$ to
+$w$, set $x(e)=u_{v,e}$. Then $u_{w,e}=-x(e)$ by the defining equation of
+$L_E$, and the defining equation of $L_V$ at each vertex $v$ becomes
+\eqref{eq:kirchhoff}.
+
+Throughout Sections~\ref{sec:intersection}--\ref{sec:proof}, let $K$ be an
+algebraically closed field of characteristic $2$ (for example,
+$K=\overline{\Ftwo}$). Whenever $K^\times$ appears as a coefficient group
+for cohomology, it is regarded as a discrete abelian group under
+multiplication.
+
+\Needspace{8\baselineskip}
+\section{An intersection theorem in products of spheres}\label{sec:intersection}
+
+Let $N\ge1$, let $M=(S^2)^N$ carry the product symplectic form $\omega$
+giving each factor area $4\pi$, and let $S_1,\dots,S_N$ be the positively
+oriented factor sphere classes generating $H_2(M;\Z)$. Recall from Oh
+\bothcite{Oh93} that a compact
+Lagrangian submanifold $L\subset(M,\omega)$ is \emph{monotone} if there
+exists a constant $\tau>0$ such that $\omega(B)=\tau\,\mu(B)$ for all
+$B\in\pi_2(M,L)$, where $\mu:\pi_2(M,L)\to\Z$ is the Maslov index; its
+\emph{minimal Maslov number} is $N_L=\min\{\mu(B)>0:B\in\pi_2(M,L)\}$.
+Because $\omega|_L=0$ whereas every factor sphere satisfies
+$\omega(S_i)=4\pi$ and $c_1(S_i)=2$, the ambient manifold $M$ has minimal
+Chern number $2$, and every monotone Lagrangian in $M$ automatically has
+$\mu(S_i)=4$ in $\pi_2(M,L)$ and monotonicity constant $\tau=\pi$, meaning
+$\omega(B)=\pi\mu(B)$ for all $B\in\pi_2(M,L)$.
+
+By the universal coefficient theorem, a cohomology class
+$\chi\in H^2(M;K^\times)$ (which we call a \emph{twisting class}) is
+uniquely determined by assigning nonzero weights $q_1,\dots,q_N\in K^\times$
+to $S_1,\dots,S_N$. Following Remark~1.16(iii) and Appendix~C.3 of
+\citep{Sm26}, we twist the quantum cohomology and compact monotone Fukaya
+category of $M$ by $\chi$: in quantum cohomology each pseudoholomorphic
+sphere $u$ is weighted by $\chi([u])$, while in the Fukaya category
+pseudoholomorphic curves are weighted using a multiplicative $2$-cocycle
+$b$ representing $\chi$ together with trivializations along the
+Lagrangians. Over $\mathbb C$, twists of this kind are the $B$-field
+deformations of Lagrangian Floer cohomology introduced by Fukaya
+\bothcite{Fu02} and Cho \bothcite{Cho08}. Whereas Proposition~C.7 of \citep{Sm26} states the twisted
+closed--open isomorphism directly, the $\chi$-twisted versions of the
+Fukaya-category results from \citep{Sm26} used below (Theorem~1.1,
+Theorem~C, Definition~2.10, Proposition~7.1(ii), and Corollary~7.2) rely
+on Remark~1.16(iii) of \citep{Sm26}, which notes that all arguments of
+that paper extend automatically to coefficients twisted by a class in
+$H^2(M;K^\times)$. Working over characteristic $2$ allows us to omit signs
+and pin structures, while orientability of a compact monotone Lagrangian
+$L\subset M$ (with $N_L\ge2$) supplies a $\Z/2$-grading (see Section~2.2 of
+\citep{Sm26}). To specify a trivialization of $\chi|_L$, we equip $L$ with
+a \emph{lift} $\widetilde\chi\in H^2(M,L;K^\times)$ of $\chi$, given at the
+cochain level by a $1$-cochain $a_L$ on $L$ with $\delta a_L=b|_L$. Since
+$H^1(M;K^\times)=0$, the long exact cohomology sequence of the pair $(M,L)$
+shows that a lift exists if and only if $\chi|_L=1$, and any two lifts
+differ by a rank-one $K$-local system in $H^1(L;K^\times)$. For each pair
+$(L,\widetilde\chi)$, its \emph{disc potential} is the element
+\[
+  m_0(L)=\sum_{\mu(B)=2} n_B\,\widetilde\chi(B)\in K,
+\]
+where $B$ ranges over classes in $\operatorname{im}(\pi_2(M,L)\to H_2(M,L;\Z))$
+of Maslov index $2$ and $n_B\in\Ftwo$ is the mod-$2$ count of
+$J$-holomorphic discs in class $B$ passing through a generic point of $L$
+for a regular $\omega$-compatible almost complex structure $J$. Since $M$
+has minimal Chern number $2$, no holomorphic sphere of Chern number $1$
+can bubble off, and weighting pseudoholomorphic strips and polygons by
+the relative evaluations
+of these cochains (which are multiplicative under gluing) equips the
+$\chi$-twisted Floer cochain space $\CF^*_\chi(P,Q)$ over $K$ with a
+differential $d$ satisfying $d^2=(m_0(P)-m_0(Q))\id$ (see Oh
+\bothcite{Oh95} for the minimal-Maslov-two case and Sections~2.2
+and~2.4 of \citep{Sm26}); hence the Floer cohomology $\HF^*_\chi(P,Q)$ is
+defined whenever $m_0(P)=m_0(Q)$. Pairs $(L,\widetilde\chi)$ with
+$m_0(L)=0$ form the objects (or \emph{branes}) of the $\Z/2$-graded
+$K$-linear compact monotone Fukaya category $\Fuk_\chi(M)_0$, the
+$\chi$-twisted version of the monotone Fukaya category of Sheridan
+\bothcite{Sh16}.
+
+\begin{theorem}\label{thm:intersection}
+Let $N\ge1$, let $M=(S^2)^N$ have equal-area factors of area $4\pi$, let
+$K$ be an algebraically closed field of characteristic $2$, and let
+$\chi\in H^2(M;K^\times)$ be a twisting class assigning arbitrary weights
+$q_1,\dots,q_N\in K^\times$ to the positively oriented factor sphere
+classes. Suppose that $P,Q\subset M$ satisfy the following conditions:
+\begin{enumerate}
+  \item $P$ and $Q$ are compact connected orientable monotone Lagrangians
+    with minimal Maslov number at least $2$;
+  \item $P$ and $Q$ carry lifts $\widetilde\chi_P\in H^2(M,P;K^\times)$ and
+    $\widetilde\chi_Q\in H^2(M,Q;K^\times)$ of $\chi$ with vanishing disc
+    potentials $m_0(P)=m_0(Q)=0$;
+  \item $\HF^*_\chi(P,P)\neq0$ and $\HF^*_\chi(Q,Q)\neq0$.
+\end{enumerate}
+Then $\HF^*_\chi(P,Q)\neq0$. In particular, $P$ and $Q$ intersect and
+remain mutually nondisplaceable under Hamiltonian isotopies.
+\end{theorem}
+
+\subsection{Non-orthogonality of matrix factorizations}\label{subsec:mf}
+
+For a commutative ring $R$ and an element $w\in R$, let $\MF(R,w)$ denote
+the $\Z/2$-graded $R$-linear dg-category of finite-rank free matrix
+factorizations of $w$ over $R$ \bothcite[-0.6cm]{Ei80}, \bothcite{Dy11}. The proof
+of \Cref{thm:intersection} reduces Lagrangian intersection to the
+following commutative-algebra fact. It is a matrix-factorization
+counterpart of a theorem of Avramov and Buchweitz: over a local
+hypersurface ring, finitely generated modules $M$ and $N$ satisfy
+$\Ext^n(M,N)=0$ for all large $n$ exactly when $M$ or $N$ has finite
+projective dimension (parts~(3) and~(8) of Theorem~5.6 of
+\bothcite{AB00}).
+
+\begin{lemma}\label{lem:mf-nonorthogonality}
+Let $(R,\mathfrak m)$ be a commutative regular Noetherian local ring and
+let $w\in\mathfrak m$. If $E$ and $F$ are objects of $\MF(R,w)$ that are
+nonzero in the homotopy category of $\MF(R,w)$, then
+\[
+  H^*\Hom_{\MF(R,w)}(E,F)\neq0.
+\]
+\end{lemma}
+
+\begin{proof}
+A matrix factorization $E=(E^0\oplus E^1,d_0,d_1)$ consists of finite-rank
+free $R$-modules $E^0,E^1$ with $R$-linear maps $d_0:E^0\to E^1$ and
+$d_1:E^1\to E^0$ satisfying $d_1d_0=w\,\id_{E^0}$ and
+$d_0d_1=w\,\id_{E^1}$. Whenever a matrix entry of $d_0$ or $d_1$ is a unit
+in $R$, elementary row and column operations normalize that entry to $1$
+and clear the rest of its row and column; the factorization identities then
+force the complementary entry of the other differential to be $w$ with zero
+off-diagonal entries in its row and column. This splits off a rank-one
+direct summand $(R\xrightarrow{1}R\xrightarrow{w}R)$ or
+$(R\xrightarrow{w}R\xrightarrow{1}R)$, which is contractible.
+
+Since $E$ and $F$ have finite rank, iterating this splitting terminates
+after finitely many steps, replacing $E$ and $F$ by homotopy-equivalent
+minimal matrix factorizations whose differential matrices have all entries
+in $\mathfrak m$. Because $E$ and $F$ are nonzero in the homotopy category,
+their minimal summands have nonzero underlying free modules.
+
+Form the internal $\Hom$ complex $C=\Hom_{\MF(R,w)}(E,F)$, with
+\begin{align*}
+  C^0&=\Hom_R(E^0,F^0)\oplus\Hom_R(E^1,F^1),\\
+  C^1&=\Hom_R(E^0,F^1)\oplus\Hom_R(E^1,F^0),
+\end{align*}
+and differential $D(\phi)=d_F\phi-(-1)^{|\phi|}\phi d_E$. Since both
+factorizations have potential $w$ and $R$ is commutative, $D^2=0$, so
+$(C,D)$ is a two-periodic complex of finite-rank free $R$-modules with
+$C^0\oplus C^1\neq0$ (as $E$ and $F$ have nonzero underlying free modules
+and $R\neq0$) and $D(C)\subset\mathfrak m C$.
+
+Suppose for contradiction that $(C,D)$ is acyclic, and write
+$Z^i=\ker(D:C^i\to C^{i+1})=\operatorname{im}(D:C^{i+1}\to C^i)$ for
+$i\in\Z/2$. The resulting short exact sequences
+\[
+  0\longrightarrow Z^0\longrightarrow C^0\longrightarrow Z^1\longrightarrow0,
+  \qquad
+  0\longrightarrow Z^1\longrightarrow C^1\longrightarrow Z^0\longrightarrow0
+\]
+display $Z^0$ and $Z^1$ as two-periodic syzygies. As submodules of the
+finite-rank free modules $C^i$ over the Noetherian ring $R$, both $Z^0$ and
+$Z^1$ are finitely generated; since $(R,\mathfrak m)$ is a regular local
+ring, every finitely generated $R$-module has finite projective dimension.
+Dimension shifting along these two sequences yields
+$\Ext^k_R(Z^i,U)\cong\Ext^{k+2}_R(Z^i,U)$ for every $R$-module $U$ and
+every $k\ge1$; iterating until the index exceeds the projective dimension
+of $Z^i$ gives $\Ext^1_R(Z^i,U)=0$ for every $U$. Hence $Z^0$ and $Z^1$ are
+projective $R$-modules.
+
+Both exact sequences therefore split, so $C^i=Z^i\oplus P^i$ with $D$
+mapping $P^i$ isomorphically onto $Z^{i+1}$. Defining $h:C^{i+1}\to C^i$ to
+be $(D|_{P^i})^{-1}$ on $Z^{i+1}$ and $0$ on $P^{i+1}$ produces a
+contracting homotopy $Dh+hD=\id_C$. Reducing modulo $\mathfrak m$ annihilates
+$D$ and yields $0=\id_{C/\mathfrak m C}$ on the nonzero $R/\mathfrak m$-vector
+space $C/\mathfrak m C$, a contradiction.
+\end{proof}
+
+\subsection{Toric split-generation and the localized mirror functor}%
+\label{subsec:mirror}
+
+\begin{proof}[Proof of \Cref{thm:intersection}]
+Let $T=(S^1)^N\subset(S^2)^N=M$ be the Clifford torus (the product of
+equators in the $N$ sphere factors). Since the $2N$ hemisphere disc classes
+form a $\Z$-basis of $H_2(M,T;\Z)$ and $H_1(M,T;\Z)=0$, there is a lift
+$\widetilde\chi\in H^2(M,T;K^\times)$ of $\chi$ assigning weights $1$ and
+$q_i$ to the two hemisphere disc classes of the $i$-th factor (whose sum is
+$S_i$). Let $S=K[H_1(T;\Z)]=K[z_1^{\pm1},\dots,z_N^{\pm1}]$ be the group
+algebra of $H_1(T;\Z)$, and denote by $\mathbf T$ the torus $T$ equipped
+with $\widetilde\chi$ and its tautological rank-one local system over $S$.
+By the classification of Maslov-two discs on toric fibers due to Cho and
+Oh \bothcite{CO06}, the superpotential of $\mathbf T$ is
+\[
+  W(z_1,\dots,z_N)=\sum_{i=1}^N(z_i+q_iz_i^{-1})\in S.
+\]
+
+Because $K$ is algebraically closed of characteristic $2$, each
+$q_i\in K^\times$ has a unique square root $\lambda_i\in K^\times$. Set
+$\lambda=(\lambda_1,\dots,\lambda_N)$, let
+$\mathfrak m=(z_1-\lambda_1,\dots,z_N-\lambda_N)\subset S$ be the
+corresponding maximal ideal, and let $T_\lambda$ denote the brane obtained
+by equipping $(T,\widetilde\chi)$ with the rank-one local system of
+monodromy $\lambda$. In characteristic $2$,
+\[
+  W(\lambda)=\sum_{i=1}^N(\lambda_i+q_i\lambda_i^{-1})=0,
+  \qquad
+  z_i\frac{\partial W}{\partial z_i}=z_i-q_iz_i^{-1}=z_i+q_iz_i^{-1},
+\]
+so $\lambda$ is a critical point of $W$ with $m_0(T_\lambda)=W(\lambda)=0$;
+in particular, $T_\lambda$ is an object of $\Fuk_\chi(M)_0$.
+
+Let $x_i\in H^2(M;K)$ denote the pullback of the point class from the
+$i$-th factor. The $\chi$-twisted quantum cohomology of $M$ and the
+Jacobian ring of $W$ are
+\begin{gather*}
+  \QH^*_\chi(M)\cong K[x_1,\dots,x_N]/(x_i^2-q_i:1\le i\le N),\\
+  \Jac(W)=S/(z_i\partial W/\partial z_i:1\le i\le N)
+         =S/(z_i^2-q_i:1\le i\le N).
+\end{gather*}
+By Proposition~C.7 of \citep{Sm26}, the twisted length-zero closed--open
+map
+\[
+  CO^0_{\mathbf T,\widetilde\chi}:
+  \QH^*_\chi(M)\longrightarrow\HF^*_{S,\widetilde\chi}(\mathbf T,\mathbf T)
+  \cong\Jac(W)
+\]
+is an isomorphism of $K$-algebras sending $x_i$ to $z_i$. Setting
+$\varepsilon_i=z_i-\lambda_i$, we have $z_i^2-q_i=\varepsilon_i^2$ in
+characteristic $2$, so
+$\Jac(W)\cong K[\varepsilon_1,\dots,\varepsilon_N]/\allowbreak
+(\varepsilon_1^2,\dots,\varepsilon_N^2)$ is a finite-dimensional local
+algebra whose unique maximal ideal is the image of $\mathfrak m$.
+
+Let $R=\widehat S_{\mathfrak m}\cong K[[t_1,\dots,t_N]]$ be the
+$\mathfrak m$-adic completion of $S$, where $t_i=z_i-\lambda_i$; this is a
+regular Noetherian local ring of Krull dimension $N$ with maximal ideal
+$\mathfrak m_R=(t_1,\dots,t_N)$. Since $R$ is flat over the Noetherian ring
+$S$, tensoring with $R$ commutes with taking cohomology of the finite-rank
+Floer complex $\CF^*_{S,\widetilde\chi}(\mathbf T,\mathbf T)$, and since
+$\mathfrak m^{N+1}\Jac(W)=0$, we have $R\otimes_S\Jac(W)\cong\Jac(W)$. The
+completed length-zero closed--open map
+\[
+  \widehat{CO}^{\,0}_{\mathbf T,\widetilde\chi}:
+  \QH^*_\chi(M)\longrightarrow\HF^*_{R,\widetilde\chi}(\mathbf T,\mathbf T)
+\]
+is therefore an isomorphism. Since $M$ is simply connected, condition~(ii)
+of Section~2.2 of \citep{Sm26} holds for all compact Lagrangians in $M$.
+By Theorem~C (proved via Theorem~4.5 and Proposition~4.6) and
+Remark~1.16(iii) of \citep{Sm26}, injectivity of
+$\widehat{CO}^{\,0}_{\mathbf T,\widetilde\chi}$ implies that the full
+closed--open map
+\[
+  CO_{T_\lambda}:\QH^*_\chi(M)\longrightarrow
+  \HH^*\bigl(\CF^*_\chi(T_\lambda,T_\lambda)\bigr)
+\]
+is injective. By the generation criterion of Abouzaid \bothcite{Ab10} and
+Sheridan \citep{Sh16}, in the form of Theorem~1.1 of \citep{Sm26},
+$T_\lambda$ split-generates $\Fuk_\chi(M)_0$: every object is built from
+$T_\lambda$ by finitely many shifts, mapping cones, and passing to direct
+summands. For the untwisted Fukaya category, split-generation by monotone
+toric fibers in arbitrary characteristic is due to Evans and Lekili
+\bothcite{EL19}.
+
+Extending scalars along $S\to R$ in the localized mirror functor of Cho,
+Hong, and Lau \bothcite{CHL17}, \bothcite{CHL19}, in the form of
+Definition~2.10 of \citep{Sm26}, yields a cohomologically unital
+$A_\infty$-functor
+\[
+  \mathcal L:\Fuk_\chi(M)_0\longrightarrow\MF(R,W),
+  \qquad
+  P\longmapsto\CF^*_{R,\chi}(\mathbf T,P).
+\]
+Because the disc potentials of $\mathbf T$ and $P$ are $W$ and $0$, the
+differential on $\mathcal L(P)$ squares to $W\,\id$. After choosing
+transverse Hamiltonian perturbations for $(T,P)$ (or a pearl model when
+$P=T$), the Floer complex has finitely many generators, each carrying a
+free rank-one $R$-module. Hence $\mathcal L(P)$ is a finite-rank free
+$\Z/2$-graded matrix factorization of $W$ over $R$.
+
+Since $T$ is a torus and $\lambda$ is a critical point of $W$,
+Proposition~7.1(ii) and Corollary~7.2 (together with Remark~1.16(iii)) of
+\citep{Sm26} furnish auxiliary data on $T_\lambda$ for which $\mathcal L$
+induces a quasi-isomorphism
+\[
+  \CF^*_\chi(T_\lambda,T_\lambda)\longrightarrow
+  \End_{\MF(R,W)}\bigl(\mathcal L(T_\lambda)\bigr).
+\]
+Choose the global Floer and perturbation data for $\Fuk_\chi(M)_0$ and
+$\mathcal L$ to extend these auxiliary data on $T_\lambda$ (equivalently,
+by the invariance argument of Section~3.4 of \citep{Sm26}, the
+quasi-isomorphism property on $\CF^*_\chi(T_\lambda,T_\lambda)$ is
+independent of the choice of auxiliary data). Extend $\mathcal L$ to
+twisted complexes and split-closures (idempotent completions; Sections~(3l)
+and~(4c) of \bothcite{Se08}).
+With one argument fixed, the class of objects on which $\mathcal L$ induces
+an isomorphism on morphism cohomology is closed under shifts, mapping cones
+(by the five lemma), and direct summands. Starting from $(T_\lambda,T_\lambda)$,
+applying this closure in each argument, and invoking split-generation of
+$\Fuk_\chi(M)_0$ by $T_\lambda$, we find that $\mathcal L$ is
+cohomologically fully faithful on $\Fuk_\chi(M)_0$. Since $\MF(R,W)$ embeds
+cohomologically fully faithfully into its split-closure,
+morphism cohomology between $\mathcal L(P)$ and $\mathcal L(Q)$ is computed
+directly in $\MF(R,W)$:
+\[
+  \HF^*_\chi(P,Q)\cong
+  H^*\Hom_{\MF(R,W)}\bigl(\mathcal L(P),\mathcal L(Q)\bigr).
+\]
+
+By hypothesis, $\HF^*_\chi(P,P)\neq0$ and $\HF^*_\chi(Q,Q)\neq0$, so full
+faithfulness implies that $\mathcal L(P)$ and $\mathcal L(Q)$ are nonzero
+in the homotopy category of $\MF(R,W)$. Because $W(\lambda)=0$, the image
+of $W$ in $R$ lies in $\mathfrak m_R$. Applying \Cref{lem:mf-nonorthogonality}
+to $\mathcal L(P)$ and $\mathcal L(Q)$ gives $\HF^*_\chi(P,Q)\neq0$, so
+$P\cap Q\neq\varnothing$. For any Hamiltonian diffeomorphism $\phi$ of $M$,
+transporting the lift $\widetilde\chi_Q$ along a Hamiltonian isotopy from
+$\id_M$ to $\phi$ preserves $\chi$, the disc potential, and self-Floer
+cohomology; the same argument yields $\HF^*_\chi(P,\phi(Q))\neq0$ and
+hence $P\cap\phi(Q)\neq\varnothing$.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\section{Local Floer calculations}\label{sec:local}
+
+We now verify the monotonicity, disc potential, and self-Floer cohomology
+of the local building blocks $L_\triangle\subset(S^2)^3$ and
+$A\subset(S^2)^2$. To compute self-Floer cohomology in
+\Cref{lem:weighted-triangle,lem:edge}, we use the cohomological pearl
+complex of Biran and Cornea \bothcite[-3.6cm]{BC09} weighted by a lift
+$\widetilde\chi\in H^2(M,L;K^\times)$ of $\chi$. On a single Lagrangian
+$(L,\widetilde\chi)$ with a $C^2$-small Morse Hamiltonian, each Floer
+strip $u$ between constant chords compactifies to a relative $2$-cycle in
+$(M,L)$ whose cochain weight $b(u)\,a_L(\partial u)^{-1}$ equals
+$\widetilde\chi([u])$; for a general Hamiltonian Floer datum with chosen
+chord cappings, the cochain and relative-class weightings agree after a
+diagonal rescaling of generators by units in $K^\times$. Choosing a
+regular pearl datum $(f,g,J)$ independently of the Hamiltonian Floer
+datum, the Piunikhin--Salamon--Schwarz isomorphism \bothcite[-3.6cm]{PSS96},
+in its Lagrangian form \bothcite{Al08} extended to relative-class
+coefficients as in Section~2.4.1 of Biran and Cornea \bothcite{BC12} (see
+also Section~2.2 of \citep{Sm26}), counts mixed configurations
+interpolating between pearly trajectories and Floer strips, and together
+with continuation invariance identifies the $\widetilde\chi$-weighted
+pearl cohomology with $\HF^*_\chi(L,L)$.
+
+\subsection{The equilateral-triangle Lagrangian and its minimal discs}%
+\label{subsec:triangle-discs}
+
+Write $X=(\CP^1)^3\cong(S^2)^3$, with area $4\pi$ on each factor, and let
+$L_\triangle=\{(u_1,u_2,u_3)\in(S^2)^3:u_1+u_2+u_3=0\}\cong\SO(3)\cong\RP^3$.
+The diagonal $\SO(3)$-action on $X$ is Hamiltonian with moment map
+$(u_1,u_2,u_3)\mapsto u_1+u_2+u_3$ (identifying $\mathfrak{so}(3)^*$ with
+$\R^3$) \bothcite{KM96}. Its zero level $L_\triangle$ is a free three-dimensional orbit and
+therefore a compact connected orientable Lagrangian submanifold of $X$.
+Writing $(z_1,z_2,z_3)$ for points of $X=(\CP^1)^3$, consider the three
+complex diagonal hypersurfaces
+\[
+  D_1=\{z_2=z_3\},\qquad D_2=\{z_3=z_1\},\qquad D_3=\{z_1=z_2\}.
+\]
+Since any point $(u_1,u_2,u_3)\in L_\triangle$ satisfies $u_i\cdot u_j=-1/2$
+for $i\neq j$, the Lagrangian $L_\triangle$ is disjoint from
+$D_1\cup D_2\cup D_3$. Oakley computed $\pi_2(X,L_\triangle)$, showed
+that $L_\triangle$ is monotone, and found the three classes of Maslov-two
+holomorphic discs (Lemma~3.8 and Propositions~3.9 and~4.1--4.3 of
+\citep{Oa14}); for the whole family of \citep{Sm20}, the corresponding
+basis of disc classes and the classification of holomorphic discs
+invariant under a one-parameter subgroup of $\operatorname{PSU}(N-1)$
+(\emph{axial discs}) are given in Lemma~5.3.1 and Proposition~5.2.2
+there. The next lemma states these
+facts in terms of the divisors $D_i$.
+
+\begin{lemma}\label{lem:triangle-classes}
+The relative Hurewicz map $\pi_2(X,L_\triangle)\to H_2(X,L_\triangle;\Z)$
+is an isomorphism, and $H_2(X,L_\triangle;\Z)$ admits a $\Z$-basis
+$B_1,B_2,B_3$ such that
+\[
+  B_i\cdot D_j=\delta_{ij},\qquad
+  S_1=B_2+B_3,\quad S_2=B_3+B_1,\quad S_3=B_1+B_2.
+\]
+Each $B_i$ is represented by a holomorphic disc for the product complex
+structure $J_0$, has symplectic area $2\pi$ and Maslov index $2$, and has
+boundary generating $H_1(L_\triangle;\Z)\cong\Z/2$. For every class
+$B\in H_2(X,L_\triangle;\Z)$,
+\[
+  \omega(B)=\pi\mu(B),\qquad \mu(B)=2\sum_{i=1}^3 B\cdot D_i.
+\]
+For $J_0$, the only classes represented by Maslov-two holomorphic discs are
+$B_1,B_2,B_3$.
+\end{lemma}
+
+\begin{proof}
+Since $X$ is simply connected and $L_\triangle\cong\RP^3$ satisfies
+$\pi_2(L_\triangle)=H_2(L_\triangle;\Z)=0$ and
+$\pi_1(L_\triangle)\cong H_1(L_\triangle;\Z)\cong\Z/2$, comparing the long
+exact homotopy and homology sequences of the pair $(X,L_\triangle)$ via the
+five lemma shows that the relative Hurewicz map is an isomorphism and yields
+the short exact sequence
+\[
+  0\longrightarrow\Z\langle S_1,S_2,S_3\rangle
+  \longrightarrow H_2(X,L_\triangle;\Z)
+  \xrightarrow{\ \partial\ }\Z/2\longrightarrow0.
+\]
+
+Identify $S^2$ with $\CP^1$ via the orientation-preserving stereographic
+projection with $\infty$ at the north pole $(0,0,1)$ and $0$ at the south
+pole $(0,0,-1)$, so that $z\in\mathbb C$ corresponds to
+$\bigl(2\operatorname{Re}z,-2\operatorname{Im}z,|z|^2-1\bigr)/(1+|z|^2)$.
+Let $\mathbb D=\{\zeta\in\mathbb C:|\zeta|\le1\}$, and define the
+$J_0$-holomorphic disc $\beta_1:\mathbb D\to X$ by
+\[
+  \beta_1(\zeta)=\bigl(\infty,\;\zeta/\sqrt{3},\;-\zeta/\sqrt{3}\bigr),
+  \qquad |\zeta|\le1.
+\]
+On $|\zeta|=1$, the last two vectors have vertical coordinate $-1/2$ and
+opposite horizontal components, while the first is $(0,0,1)$, so
+$\beta_1(\partial\mathbb D)\subset L_\triangle$. Moreover, $\beta_1$ meets
+$D_1$ transversely in the single point $\zeta=0$ and avoids $D_2$ and $D_3$.
+As $\zeta$ traverses $\partial\mathbb D$, the ordered equilateral triangle
+makes one full rotation about its first vertex, representing the generator
+of $\pi_1(\SO(3))\cong\Z/2$. Put $B_1=[\beta_1]$, and define $B_2,B_3$ by
+cyclic permutation of the three sphere factors.
+
+Consider the intersection homomorphism
+$I:H_2(X,L_\triangle;\Z)\to\Z^3$, $I(B)=(B\cdot D_1,B\cdot D_2,B\cdot D_3)$.
+The sphere classes map to $I(S_1)=(0,1,1)$, $I(S_2)=(1,0,1)$, and
+$I(S_3)=(1,1,0)$, which form a $\Z$-basis of the index-two sublattice of
+vectors in $\Z^3$ with even coordinate sum. Since $I(B_1),I(B_2),I(B_3)$
+are the three standard basis vectors of $\Z^3$, the map $I$ is surjective.
+To check injectivity, let $B\in\ker I$. If $\partial B=0$, then $B$ lies in
+$\Z\langle S_1,S_2,S_3\rangle$, on which $I$ is injective, so $B=0$. If
+$\partial B\neq0$, then $\partial(B-B_1)=0$, so $B-B_1$ is a sphere class;
+hence $I(B-B_1)$ has even coordinate sum, forcing $I(B)$ to have odd
+coordinate sum, which is impossible for $B\in\ker I$. Thus $I$ is an
+isomorphism, establishing the basis $B_1,B_2,B_3$ and the sphere relations
+$S_1=B_2+B_3$, $S_2=B_3+B_1$, $S_3=B_1+B_2$.
+
+Via the relative Hurewicz isomorphism, both symplectic area $\omega$ and
+the Maslov index $\mu$ are homomorphisms on $H_2(X,L_\triangle;\Z)$.
+Evaluating them on the three sphere relations using $\omega(S_i)=4\pi$ and
+$\mu(S_i)=2c_1(S_i)=4$ yields $\omega(B_i)=2\pi$ and $\mu(B_i)=2$ for each
+$i$, whence $\omega(B)=\pi\mu(B)$ and $\mu(B)=2\sum_{i=1}^3 B\cdot D_i$
+for all $B$ (compare Lemma~3.1 of Auroux \bothcite{Au07}; the divisor
+$D_1+D_2+D_3$ is anticanonical). Finally, because $L_\triangle$ is disjoint from the complex hypersurfaces
+$D_i$, no $J_0$-holomorphic disc with boundary on $L_\triangle$ lies in
+$D_i$, so positivity of intersection ensures that every $J_0$-holomorphic
+disc $u$ satisfies $u\cdot D_i\ge0$ for $i=1,2,3$. If $\mu([u])=2$, then
+$\sum_{i=1}^3 u\cdot D_i=1$, forcing $[u]\in\{B_1,B_2,B_3\}$.
+\end{proof}
+
+We now pass to regular $\omega$-compatible almost complex structures $J$
+sufficiently close to $J_0$. We claim that for every $J$ in a sufficiently
+small $C^\infty$ neighborhood of $J_0$, any Maslov-two $J$-holomorphic disc still
+represents one of $B_1,B_2,B_3$. Indeed, if a sequence of Maslov-two
+$J_\nu$-holomorphic discs with $J_\nu\to J_0$ represented classes outside
+$\{B_1,B_2,B_3\}$, Gromov compactness (Theorem~3.3 and Proposition~3.2
+of \bothcite{Fr08}) would yield a $J_0$-holomorphic
+stable disc of total area $2\pi$ in a class outside $\{B_1,B_2,B_3\}$. By
+monotonicity (\Cref{lem:triangle-classes}), every nonconstant disc has area
+at least $2\pi$ and every nonconstant sphere has area at least $4\pi$, so
+the limit must consist of a single nonconstant $J_0$-holomorphic disc
+(possibly together with constant components), whose class belongs to
+$\{B_1,B_2,B_3\}$ by \Cref{lem:triangle-classes}, a contradiction.
+
+For any $\omega$-compatible almost complex structure $J$, every Maslov-two
+$J$-holomorphic disc has minimal positive area $2\pi$ and is therefore
+simple by Theorem~A of Lazzarini \bothcite{La11}, so standard generic
+transversality applies (Section~3.3 of \citep{BC09}). Moreover, the same energy bounds rule out disc or
+sphere bubbling for any Maslov-two class $B\in H_2(X,L_\triangle;\Z)$, both
+for a fixed regular $J$ and along generic one-parameter families of
+$\omega$-compatible almost complex structures. Thus the moduli space
+$\mathcal M_1(B,J)$ of unparametrized $J$-holomorphic discs in class $B$
+with one marked boundary point is a compact $3$-manifold, and the mod-$2$
+degree $n_B\in\Ftwo$ of its boundary evaluation map
+$\mathcal M_1(B,J)\to L_\triangle$ is independent of the choice of regular
+$J$. Choosing a regular $J$ in the neighborhood of $J_0$ above shows that
+$n_B=0$ for every Maslov-two class $B\notin\{B_1,B_2,B_3\}$. Writing
+$n_i=n_{B_i}$ for $i=1,2,3$, permutations of the three sphere factors are
+symplectomorphisms of $X$ preserving $L_\triangle$ and acting transitively
+on $\{B_1,B_2,B_3\}$ (compare Lemma~5.5.2 of \citep{Sm20}); by naturality and invariance of these degrees, all
+three coincide:
+\begin{equation}\label{eq:sym-degree}
+  n_1=n_2=n_3=:n\in\Ftwo.
+\end{equation}
+
+\subsection{Floer cohomology of the equilateral-triangle Lagrangian}%
+\label{subsec:triangle-hf}
+
+With the trivial twisting class, $L_\triangle$ has vanishing self-Floer cohomology in
+characteristic $2$ (Theorem~5.4.5 of \citep{Sm20}). Over $\mathbb C$,
+Theorem~5.8.2 of \citep{Sm20} shows that a $B$-field whose weights
+$b_1,b_2,b_3$ on the basic disc classes satisfy
+$b_1+b_2+b_3=b_1b_2+b_2b_3+b_3b_1=0$ gives $L_\triangle$ self-Floer
+cohomology isomorphic to its ordinary cohomology. In characteristic $2$,
+Oakley weights $B_1,B_2,B_3$ by the three nonzero elements of
+$\mathbb F_4$, whose sum is zero, and shows that the resulting pearl
+homology of $L_\triangle$ is nonzero (Theorem~5.9 of \citep{Oa14}). The
+next lemma extends this to all weights $b_1,b_2,b_3\in K^\times$ with
+$b_1+b_2+b_3=0$ and computes the full cohomology.
+
+\begin{lemma}\label{lem:weighted-triangle}
+Let $q_1,q_2,q_3\in K^\times$ satisfy
+\[
+  q_1^{-1}+q_2^{-1}+q_3^{-1}=0,
+\]
+and let $\chi\in H^2(X;K^\times)$ assign weight $q_i$ to $S_i$. Then
+$L_\triangle$ admits a lift $\widetilde\chi\in H^2(X,L_\triangle;K^\times)$
+of $\chi$ satisfying
+\[
+  m_0(L_\triangle)=0,\qquad
+  \HF^*_\chi(L_\triangle,L_\triangle)\cong H^*(\RP^3;K)
+\]
+as $\Z/2$-graded $K$-vector spaces.
+\end{lemma}
+
+\begin{proof}
+Because $K$ is algebraically closed of characteristic $2$, let
+$d=\sqrt{q_1q_2q_3}\in K^\times$ and put $b_i=d/q_i\in K^\times$ for
+$i=1,2,3$. Then $b_jb_k=q_i$ whenever $\{i,j,k\}=\{1,2,3\}$. By
+\Cref{lem:triangle-classes}, sending $B_i\mapsto b_i$ defines a
+homomorphism $H_2(X,L_\triangle;\Z)\to K^\times$ extending $S_i\mapsto q_i$;
+since $H_1(X,L_\triangle;\Z)=0$, the universal coefficient theorem
+identifies $\Hom(H_2(X,L_\triangle;\Z),K^\times)$ with
+$H^2(X,L_\triangle;K^\times)$, supplying the desired lift
+$\widetilde\chi\in H^2(X,L_\triangle;K^\times)$ of $\chi$. Since
+$H_1(L_\triangle;\Z)\cong\Z/2$ and $K^\times$ has no $2$-torsion in
+characteristic $2$, we have $H^1(L_\triangle;K^\times)=0$, so this lift is
+unique. Furthermore,
+\[
+  b_1+b_2+b_3=d(q_1^{-1}+q_2^{-1}+q_3^{-1})=0.
+\]
+Using $n_B=0$ for $B\notin\{B_1,B_2,B_3\}$ and \eqref{eq:sym-degree}, the
+disc potential is
+\[
+  m_0(L_\triangle)=\sum_{i=1}^3 n_i b_i=n(b_1+b_2+b_3)=0.
+\]
+
+To compute $\HF^*_\chi(L_\triangle,L_\triangle)$, use the pearl complex
+of \citep{BC12} with cohomological grading $|x|=3-\operatorname{ind}(x)$.
+Under Poincar\'e duality, its classical intersection product becomes the
+cup product, as in Buhovsky \bothcite{Bu10}. Work over $K[T,T^{-1}]$
+with a formal variable $T$ of cohomological degree $2$, weighting each disc of class
+$B\in H_2(X,L_\triangle;\Z)$ by $\widetilde\chi(B)\,T^{\mu(B)/2}$
+following the relative-class coefficient specialization of
+Sections~2.1--2.2 and~2.4 (equation~(9)) of \citep{BC12}. Write its
+chain-level differential as $d=\sum_{r\ge0}\partial_r\otimes T^r$, where
+$\partial_0$ is the Morse differential and $\partial_r$ has cohomological
+degree $1-2r$. Consider the associated Oh spectral sequence
+\bothcite{Oh96}, whose first page is
+\[
+  E_1=H^*(L_\triangle;K)\otimes K[T,T^{-1}],\qquad
+  H^*(L_\triangle;K)\cong K[a]/(a^4),\quad |a|=1,
+\]
+where $a\in H^1(L_\triangle;K)$ is the image of the nonzero class in
+$H^1(L_\triangle;\Ftwo)$ under scalar extension. Write the $r$-th
+spectral-sequence differential as $d_r=\delta_r\otimes T^r$, where
+$\delta_r$ has cohomological degree $1-2r$. Because total relative
+homology class is preserved along codimension-one boundary degenerations
+of pearly configurations, the chain-level Leibniz rule of Sections~2--3
+and Theorems~4--5 of \citep{Bu10} lifts to relative-class coefficients and
+specializes via $\widetilde\chi$ as in Sections~2.1--2.2 and~2.4 of
+\citep{BC12}. Consequently, the spectral sequence is multiplicative: the
+first-page product coincides with the ordinary cup product on
+$H^*(L_\triangle;K)$, and each $\delta_r$ is a derivation for the page
+product.
+
+Equation~(17) in the proof of Proposition~3.3.1 of \citep{BC12} holds in
+integral homology $H_1(L_\triangle;\Z)$ (including torsion) and therefore
+applies to the $2$-torsion boundary classes $\partial B_i$. Reducing
+modulo $2$ gives the boundary-evaluation identity for the first pearl
+differential on the generator $a\in H^1(L_\triangle;K)$:
+\[
+  \delta_1(a)=\sum_{i=1}^3 n_i\langle a,\partial B_i\rangle b_i\cdot 1
+  =n(b_1+b_2+b_3)\cdot 1=0,
+\]
+since fixing one marked boundary point and sweeping a second around the
+disc boundary yields the mod-$2$ cycle $n_i\partial B_i$, and each
+$\partial B_i$ maps to the nonzero generator of $H_1(L_\triangle;\Ftwo)$,
+so $\langle a,\partial B_i\rangle=1$. Because $a$ generates the algebra
+$H^*(L_\triangle;K)$ and $\delta_1$ is a derivation, $\delta_1$ vanishes
+identically, whence $E_2=E_1$ as algebras. Inductively, for every $r\ge2$,
+degree considerations place $\delta_r(a)\in H^{2-2r}(L_\triangle;K)=0$, so
+the derivation property forces $\delta_r=0$ on all of $E_r$.
+
+Finally, choose a regular pearl datum with a perfect Morse function on
+$\RP^3$ having a single critical point in each index $0,1,2,3$. Its Morse differential
+$\partial_0$ vanishes over $K$. Consequently, $\partial_1=\delta_1=0$,
+whence $\partial_2=\delta_2=0$, while every operator $\partial_r$ with
+$r\ge3$ has cohomological degree $1-2r\le-5$ and vanishes identically on a
+complex concentrated in degrees $0,1,2,3$. The entire pearl differential is
+therefore zero over $K[T,T^{-1}]$, and remains zero upon specializing
+$T=1$. Thus $\HF^*_\chi(L_\triangle,L_\triangle)\cong H^*(\RP^3;K)$ as
+$\Z/2$-graded $K$-vector spaces.
+\end{proof}
+
+\subsection{Floer cohomology of the antidiagonal sphere}%
+\label{subsec:antidiagonal}
+
+\begin{lemma}\label{lem:edge}
+Equip $S^2\times S^2$ with equal-area factors of area $4\pi$ and assign
+equal weights $q,q\in K^\times$ to the two factor sphere classes,
+specifying $\chi\in H^2(S^2\times S^2;K^\times)$. Then the antidiagonal
+sphere $A=\{(a,-a):a\in S^2\}$ is a compact connected orientable monotone
+Lagrangian with minimal Maslov number $4$, and it admits a lift
+$\widetilde\chi\in H^2(S^2\times S^2,A;K^\times)$ of $\chi$ satisfying
+\[
+  m_0(A)=0,\qquad \HF^*_\chi(A,A)\cong H^*(S^2;K)
+\]
+as $\Z/2$-graded $K$-vector spaces.
+\end{lemma}
+
+\begin{proof}
+The antipodal map $a\mapsto -a$ is an orientation-reversing isometry of
+$S^2$ and therefore negates the round area form, so its graph $A\cong S^2$
+is a compact connected orientable Lagrangian submanifold. Its fundamental
+class maps to $S_1-S_2\in H_2(S^2\times S^2;\Z)$, on which $\chi$ evaluates
+to $q\cdot q^{-1}=1$. Thus $\chi|_A$ is trivial, and $A$ admits a lift
+$\widetilde\chi\in H^2(S^2\times S^2,A;K^\times)$ of $\chi$.
+
+From the homotopy long exact sequence of $(S^2\times S^2,A)$ together with
+$\pi_1(A)=0$, we obtain
+\[
+  \pi_2(S^2\times S^2,A)\cong
+  \Z\langle S_1,S_2\rangle/\Z\langle S_1-S_2\rangle\cong\Z,
+\]
+generated by the image of $S_1$, which has area $4\pi$ and Maslov index
+$2c_1(S_1)=4$. Hence $A$ is monotone with $\omega=\pi\mu$ and minimal
+Maslov number $4$. Since there are no Maslov-two relative classes,
+$m_0(A)=0$.
+
+Equip $S^2$ with a standard height function, which is a perfect Morse
+function with one critical point of degree $0$ and one of degree $2$. Both
+the Morse differential (of degree $1$) and every positive-Maslov pearl
+operator (of Maslov index $4r$ and cohomological degree $1-4r\le-3$ for
+$r\ge1$) vanish between degrees $0$ and $2$. The pearl differential
+therefore vanishes identically, both over $K[T,T^{-1}]$ and after setting
+$T=1$, giving $\HF^*_\chi(A,A)\cong H^*(S^2;K)$.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\section{Proof of the main theorem}\label{sec:proof}
+
+By \Cref{lem:cubic-reduction}, it suffices to construct an $S^2$-flow on a
+nonempty loopless bridgeless cubic graph $G=(V,E)$. Since $G$ is nonempty,
+cubic, and bridgeless, every edge lies in a circuit, so the cycle space of
+$G$ over $\Ftwo$ (the $\Ftwo$-vector space of even subgraphs under
+symmetric difference) has dimension $g\ge1$. Let $C_1,\dots,C_g$ be a basis
+of this space, and choose an $\Ftwo$-basis $\alpha_1,\dots,\alpha_g$ of the
+finite subfield $\mathbb F_{2^g}\subset K$. For each edge $e\in E$, set
+\[
+  f_e=\sum_{j=1}^g \alpha_j\,\ind_{e\in C_j}\in\mathbb F_{2^g}\subset K.
+\]
+Since every edge $e$ belongs to some circuit and hence to some member of
+the cycle space, the indicator vector
+$(\ind_{e\in C_1},\dots,\ind_{e\in C_g})\in\Ftwo^g$ is nonzero, and
+$\Ftwo$-linear independence of $\alpha_1,\dots,\alpha_g$ gives
+$f_e\in K^\times$. At each vertex $v\in V$, every $C_j$ is an even subgraph
+and has even incidence at $v$, so
+\[
+  \sum_{e\ni v}f_e=0.
+\]
+Thus $f$ is a nowhere-zero flow on $G$ with values in the elementary
+abelian $2$-group $\mathbb F_{2^g}$, built from even subgraphs in the
+manner of Jaeger \bothcite{Ja79}.
+
+Put $q_e=f_e^{-1}\in K^\times$ for every $e\in E$. On the symplectic
+manifold $M=(S^2)^H$ of \Cref{sec:reduction}, assign weight $q_e$ to both
+half-edge sphere factors $S_{v,e}$ and $S_{w,e}$ belonging to each edge
+$e\in E$ (with incident vertices $v$ and $w$). This defines a single
+twisting class $\chi\in H^2(M;K^\times)$.
+
+We verify that $L_V$ and $L_E$ satisfy all hypotheses of
+\Cref{thm:intersection} for this twisting class $\chi$. At every vertex
+$v\in V$ with incident edges $e_1,e_2,e_3$, we have
+\[
+  q_{e_1}^{-1}+q_{e_2}^{-1}+q_{e_3}^{-1}=f_{e_1}+f_{e_2}+f_{e_3}=0,
+\]
+so \Cref{lem:weighted-triangle} applies to every factor $L_{\triangle,v}$
+of $L_V=\prod_{v\in V}L_{\triangle,v}$. On every edge $e\in E$, both
+half-edge sphere factors carry weight $q_e$, so \Cref{lem:edge} applies to
+every factor $A_e$ of $L_E=\prod_{e\in E}A_e$.
+
+Let $\chi_v\in H^2((S^2)^3;K^\times)$ and $\chi_e\in H^2((S^2)^2;K^\times)$
+denote the restrictions of $\chi$ to the vertex factor at $v\in V$ and edge
+factor at $e\in E$, respectively, so that
+$\chi=\prod_{v\in V}\pr_v^*\chi_v=\prod_{e\in E}\pr_e^*\chi_e$ under the
+coordinate projections $\pr_v:M\to(S^2)^3$ and $\pr_e:M\to(S^2)^2$. Pulling
+back the local lifts $\widetilde\chi_v\in H^2((S^2)^3,L_{\triangle,v};K^\times)$
+of \Cref{lem:weighted-triangle} and
+$\widetilde\chi_e\in H^2((S^2)^2,A_e;K^\times)$ of \Cref{lem:edge} along
+the maps of pairs $\pr_v:(M,L_V)\to((S^2)^3,L_{\triangle,v})$ and
+$\pr_e:(M,L_E)\to((S^2)^2,A_e)$ produces global lifts of $\chi$:
+\begin{align*}
+  \widetilde\chi_V&=\prod_{v\in V}\pr_v^*\widetilde\chi_v\in H^2(M,L_V;K^\times),\\
+  \widetilde\chi_E&=\prod_{e\in E}\pr_e^*\widetilde\chi_e\in H^2(M,L_E;K^\times).
+\end{align*}
+
+By \Cref{lem:triangle-classes,lem:edge}, both $L_V$ and $L_E$ are compact,
+connected, orientable, monotone Lagrangians in $M$ with minimal Maslov
+numbers $2$ and $4$, respectively. Choosing split regular perturbation data
+(product almost complex structures and split Hamiltonian Floer data), every
+Maslov-two holomorphic disc and every index-one Floer strip in a product is
+nonconstant in a single factor and constant in all remaining factors (where
+the linearized operator at a constant disc or nondegenerate constant chord
+is surjective, so the split data remain regular). Consequently, disc
+potentials add across factors and the finite-rank Floer cochain complexes
+tensor over $K$ with the standard tensor-product differential. Applying
+\Cref{lem:weighted-triangle,lem:edge} factor by factor yields
+\begin{align*}
+  m_0(L_V)&=m_0(L_E)=0,\\
+  \HF^*_\chi(L_V,L_V)&\cong\bigotimes_{v\in V}H^*(\RP^3;K)\neq0,\\
+  \HF^*_\chi(L_E,L_E)&\cong\bigotimes_{e\in E}H^*(S^2;K)\neq0.
+\end{align*}
+
+All hypotheses of \Cref{thm:intersection} hold for $P=L_V$ and $Q=L_E$ with
+the common twisting class $\chi$. Consequently,
+\[
+  \HF^*_\chi(L_V,L_E)\neq0,
+\]
+so $L_V\cap L_E\neq\varnothing$. By the encoding in \Cref{sec:reduction},
+any point of $L_V\cap L_E$ yields an $S^2$-flow on $G$. This completes the
+proof of \Cref{thm:main}.
+
+\Needspace{8\baselineskip}
+\section{Consequences}\label{sec:consequences}
+
+\subsection{Prescribed edge rotations}\label{subsec:rotations}
+
+\begin{corollary}\label{cor:gauge}
+Let $G=(V,E)$ be a loopless bridgeless cubic graph with an arbitrary
+orientation, and assign a rotation $h_e\in\SO(3)$ to each edge $e\in E$.
+Then there exist unit vectors $x(e)\in S^2$ ($e\in E$) such that at every
+vertex $v\in V$,
+\[
+  \sum_{e\text{ out of }v}x(e)-\sum_{e\text{ into }v}h_e x(e)=0.
+\]
+\end{corollary}
+
+\begin{proof}
+If $E=\varnothing$ there is nothing to prove; assume $G$ is nonempty. For
+each edge $e\in E$ oriented from $v$ to $w$, replace the antidiagonal
+factor $A_e\subset S^2\times S^2$ by the twisted graph
+\[
+  A_{e,h}=\{(a,-h_ea):a\in S^2\}.
+\]
+Every proper rotation $h_e\in\SO(3)$ acts on $S^2$ as a Hamiltonian
+diffeomorphism (generated by the height function along its rotation axis),
+so $\id_{S^2}\times h_e$ is a Hamiltonian diffeomorphism of $S^2\times S^2$
+carrying $A_e$ to $A_{e,h}$. Hence $L_{E,h}=\prod_{e\in E}A_{e,h}$ is the
+image of $L_E$ under a Hamiltonian diffeomorphism of $M=(S^2)^H$. By the
+Hamiltonian nondisplaceability conclusion of \Cref{thm:intersection}
+applied to the pair $(L_V,L_E)$ with the twisting class $\chi$ of
+\Cref{sec:proof}, we obtain $L_V\cap L_{E,h}\neq\varnothing$. Setting
+$x(e)=u_{v,e}$ for a point $u\in L_V\cap L_{E,h}$ gives
+$u_{w,e}=-h_ex(e)$, and the defining equation of $L_V$ at each vertex
+yields the claimed conservation identity.
+\end{proof}
+
+Restricting the edge transformations to orientation-preserving rotations in
+$\SO(3)$ is essential. On the theta graph consisting of two vertices joined
+by three parallel edges all oriented in the same direction, the assignment
+$h_1=h_2=I$ and $h_3=-I\in\operatorname{O}(3)\setminus\SO(3)$ forces both
+$x_1+x_2+x_3=0$ and $x_1+x_2-x_3=0$, implying $x_3=0$ and leaving no
+unit-vector solution. Edge transformations $h_e\in\{\pm I\}$ describe
+unit-vector flows on bidirected graphs in the sense of Bouchet
+\bothcite{Bo83}.
+
+\subsection{Real algebraic coordinates}\label{subsec:algebraic}
+
+\begin{corollary}\label{cor:algebraic}
+Every finite bridgeless graph admits an $S^2$-flow whose edge vectors have
+coordinates in the field $\overline{\Q}\cap\R$ of real algebraic numbers.
+\end{corollary}
+
+\begin{proof}
+Fix an orientation of $G=(V,E)$, and for each $e\in E$ write
+$x(e)=(x_{e,1},x_{e,2},x_{e,3})\in\R^3$. An $S^2$-flow is a solution to the
+finite system of polynomial equations with integer coefficients given by
+\eqref{eq:kirchhoff} together with
+\[
+  x_{e,1}^2+x_{e,2}^2+x_{e,3}^2=1\qquad(e\in E).
+\]
+By \Cref{thm:main}, this system has a solution in $\R^{3|E|}$. By the
+Tarski transfer principle for real closed fields
+\bothcite{BCR98}, Chapter~5, it also admits a solution
+in $(\overline{\Q}\cap\R)^{3|E|}$.
+\end{proof}
+
+In particular, decision procedures for real closed fields (such as
+cylindrical algebraic decomposition \bothcite{Co75}) terminate with an
+exact $S^2$-flow for any finite bridgeless graph.
+
+\Needspace{8\baselineskip}
+\section{An open conjecture}\label{sec:conjecture}
+
+\Cref{cor:algebraic} leaves open how small a subfield of
+$\overline{\Q}\cap\R$ suffices for the coordinates of an $S^2$-flow. Let
+$\mathcal{R}_{\surd}\subset\overline{\Q}\cap\R$ denote the smallest
+subfield of $\R$ closed under taking real square roots
+$a\mapsto\sqrt{a}$ ($a\ge 0$); equivalently, $\mathcal{R}_{\surd}$ is the
+field of real constructible numbers, whose elements lie in finite towers of
+real quadratic extensions of $\Q$.
+
+\begin{conjecture}[Constructible $S^2$-flow conjecture]\label{conj:constructible}
+Every finite bridgeless graph admits an $S^2$-flow with coordinates in
+$\mathcal{R}_{\surd}$.
+\end{conjecture}
+
+By the proof of \Cref{lem:cubic-reduction} (assigning a rational unit
+vector such as $(1,0,0)$ to each loop), \Cref{conj:constructible} is
+equivalent to its restriction to finite loopless bridgeless cubic graphs.
+Every bridgeless graph admitting a nowhere-zero $4$-flow---in particular,
+every $3$-edge-colorable cubic graph---already satisfies the conjecture
+over $\Q(\sqrt{2})$: three even subgraphs covering each edge twice yield
+circulations $c_1,c_2,c_3\in\{0,\pm1\}^E$ with two nonzero entries per
+edge, giving the $S^2$-flow $(c_1,c_2,c_3)/\sqrt{2}$ \citep{Ja07}. In
+contrast to the
+universal $64$-vector $S^5$-flow over $\Q(\sqrt{3})$ in \citep{Ul26b},
+\Cref{conj:constructible} permits the real quadratic tower and its height
+to depend on the graph.
+
+% Keep reference text explicit for source-based bibliography extractors.
+\begin{thebibliography}{GKMRR25}
+\bibitem[Ab10]{Ab10}%
+  M.~Abouzaid.
+  \href{https://doi.org/10.1007/s10240-010-0028-5}{%
+    \emph{A geometric criterion for generating the Fukaya category}}.
+  Publ. Math. Inst. Hautes \'Etudes Sci. \textbf{112} (2010), 191--240.
+\bibitem[Al08]{Al08}%
+  P.~Albers.
+  \href{https://doi.org/10.1093/imrn/rnm134}{%
+    \emph{A Lagrangian Piunikhin--Salamon--Schwarz morphism and two
+    comparison homomorphisms in Floer homology}}.
+  Int. Math. Res. Not. IMRN \textbf{2008}, Art.~ID rnm134, 56~pp.
+\bibitem[Au07]{Au07}%
+  D.~Auroux.
+  \href{https://arxiv.org/abs/0706.3207}{%
+    \emph{Mirror symmetry and $T$-duality in the complement of an
+    anticanonical divisor}}.
+  J.~G\"okova Geom. Topol. GGT \textbf{1} (2007), 51--91.
+\bibitem[AB00]{AB00}%
+  L.~L.~Avramov and R.-O.~Buchweitz.
+  \href{https://doi.org/10.1007/s002220000090}{%
+    \emph{Support varieties and cohomology over complete intersections}}.
+  Invent. Math. \textbf{142} (2000), 285--318.
+\bibitem[BJJ83]{BJJ83}%
+  J.-C.~Bermond, B.~Jackson and F.~Jaeger.
+  \href{https://doi.org/10.1016/0095-8956(83)90056-4}{%
+    \emph{Shortest coverings of graphs with cycles}}.
+  J.~Combin. Theory Ser.~B \textbf{35} (1983), 297--308.
+\bibitem[BC09]{BC09}%
+  P.~Biran and O.~Cornea.
+  \href{https://doi.org/10.2140/gt.2009.13.2881}{%
+    \emph{Rigidity and uniruling for Lagrangian submanifolds}}.
+  Geom. Topol. \textbf{13} (2009), 2881--2989.
+\bibitem[BC12]{BC12}%
+  P.~Biran and O.~Cornea.
+  \href{https://doi.org/10.2140/gt.2012.16.963}{%
+    \emph{Lagrangian topology and enumerative geometry}}.
+  Geom. Topol. \textbf{16} (2012), 963--1052.
+\bibitem[BCR98]{BCR98}%
+  J.~Bochnak, M.~Coste and M.-F.~Roy.
+  \href{https://doi.org/10.1007/978-3-662-03718-8}{%
+    \emph{Real algebraic geometry}}.
+  Ergeb. Math. Grenzgeb. (3), vol.~36, Springer-Verlag, Berlin, 1998.
+\bibitem[Bo83]{Bo83}%
+  A.~Bouchet.
+  \href{https://doi.org/10.1016/0095-8956(83)90041-2}{%
+    \emph{Nowhere-zero integral flows on a bidirected graph}}.
+  J.~Combin. Theory Ser.~B \textbf{34} (1983), 279--292.
+\bibitem[Bu10]{Bu10}%
+  L.~Buhovsky.
+  \href{https://doi.org/10.1142/S1793525310000240}{%
+    \emph{The Maslov class of Lagrangian tori and quantum products in
+    Floer cohomology}}.
+  J.~Topol. Anal. \textbf{2} (2010), 57--75.
+\bibitem[Ch04]{Ch04}%
+  R.~Chiang.
+  \href{https://doi.org/10.1155/S1073792804133102}{%
+    \emph{New Lagrangian submanifolds of $\mathbb{CP}^n$}}.
+  Int. Math. Res. Not. \textbf{2004}, no.~45, 2437--2441.
+\bibitem[Cho08]{Cho08}%
+  C.-H.~Cho.
+  \href{https://doi.org/10.1016/j.geomphys.2008.06.003}{%
+    \emph{Non-displaceable Lagrangian submanifolds and Floer cohomology
+    with non-unitary line bundle}}.
+  J.~Geom. Phys. \textbf{58} (2008), 1465--1476.
+\bibitem[CHL17]{CHL17}%
+  C.-H.~Cho, H.~Hong and S.-C.~Lau.
+  \href{https://doi.org/10.4310/jdg/1493172094}{%
+    \emph{Localized mirror functor for Lagrangian immersions, and
+    homological mirror symmetry for $\mathbb{P}^1_{a,b,c}$}}.
+  J.~Differential Geom. \textbf{106} (2017), 45--126.
+\bibitem[CHL19]{CHL19}%
+  C.-H.~Cho, H.~Hong and S.-C.~Lau.
+  \href{https://doi.org/10.1016/j.geomphys.2018.11.006}{%
+    \emph{Localized mirror functor constructed from a Lagrangian torus}}.
+  J.~Geom. Phys. \textbf{136} (2019), 284--320.
+\bibitem[CO06]{CO06}%
+  C.-H.~Cho and Y.-G.~Oh.
+  \href{https://doi.org/10.4310/AJM.2006.v10.n4.a10}{%
+    \emph{Floer cohomology and disc instantons of Lagrangian torus fibers
+    in Fano toric manifolds}}.
+  Asian J.~Math. \textbf{10} (2006), 773--814.
+\bibitem[Co75]{Co75}%
+  G.~E.~Collins.
+  \href{https://doi.org/10.1007/3-540-07407-4_17}{%
+    \emph{Quantifier elimination for real closed fields by cylindrical
+    algebraic decomposition}}.
+  In \emph{Automata theory and formal languages}, Lecture Notes in
+  Comput. Sci. \textbf{33}, Springer, Berlin, 1975, 134--183.
+\bibitem[Dy11]{Dy11}%
+  T.~Dyckerhoff.
+  \href{https://doi.org/10.1215/00127094-1415869}{%
+    \emph{Compact generators in categories of matrix factorizations}}.
+  Duke Math.~J. \textbf{159} (2011), 223--274.
+\bibitem[Ei80]{Ei80}%
+  D.~Eisenbud.
+  \href{https://doi.org/10.1090/S0002-9947-1980-0570778-7}{%
+    \emph{Homological algebra on a complete intersection, with an
+    application to group representations}}.
+  Trans. Amer. Math. Soc. \textbf{260} (1980), 35--64.
+\bibitem[EP09]{EP09}%
+  M.~Entov and L.~Polterovich.
+  \href{https://doi.org/10.1112/S0010437X0900400X}{%
+    \emph{Rigid subsets of symplectic manifolds}}.
+  Compos. Math. \textbf{145} (2009), 773--826.
+\bibitem[EL15]{EL15}%
+  J.~D.~Evans and Y.~Lekili.
+  \href{https://doi.org/10.1007/s00029-014-0171-9}{%
+    \emph{Floer cohomology of the Chiang Lagrangian}}.
+  Selecta Math. (N.S.) \textbf{21} (2015), 1361--1404.
+\bibitem[EL19]{EL19}%
+  J.~D.~Evans and Y.~Lekili.
+  \href{https://doi.org/10.1090/jams/909}{%
+    \emph{Generating the Fukaya categories of Hamiltonian
+    $G$-manifolds}}.
+  J.~Amer. Math. Soc. \textbf{32} (2019), 119--162.
+\bibitem[Fr08]{Fr08}%
+  U.~Frauenfelder.
+  \href{https://doi.org/10.1007/s11784-008-0078-1}{%
+    \emph{Gromov convergence of pseudoholomorphic disks}}.
+  J.~Fixed Point Theory Appl. \textbf{3} (2008), 215--271.
+\bibitem[Fu02]{Fu02}%
+  K.~Fukaya.
+  \href{https://doi.org/10.1090/conm/309/05341}{%
+    \emph{Floer homology for families---a progress report}}.
+  In \emph{Integrable systems, topology, and physics}, Contemp. Math.
+  \textbf{309}, Amer. Math. Soc., Providence, RI, 2002, 33--68.
+\bibitem[GKMRR25]{GKMRR25}%
+  L.~G\'aborik, S.~Kurz, G.~Mazzuoccolo, J.~Rajn\'ik and F.~Rieg.
+  \href{https://arxiv.org/abs/2510.22234}{%
+    \emph{Manhattan and Chebyshev flows}}.
+  arXiv:2510.22234 (2025).
+\bibitem[HMM26]{HMM26}%
+  H.~Houdrouge, B.~Miraftab and P.~Morin.
+  \href{https://arxiv.org/abs/2602.21526}{%
+    \emph{2-dimensional unit vector flows}}.
+  arXiv:2602.21526 (2026).
+\bibitem[Ja79]{Ja79}%
+  F.~Jaeger.
+  \href{https://doi.org/10.1016/0095-8956(79)90057-1}{%
+    \emph{Flows and generalized coloring theorems in graphs}}.
+  J.~Combin. Theory Ser.~B \textbf{26} (1979), 205--216.
+\bibitem[Ja07]{Ja07}%
+  K.~Jain.
+  \href{https://www.openproblemgarden.org/op/unit_vector_flows}{%
+    \emph{Unit vector flows}}.
+  Open Problem Garden (2007).
+\bibitem[KM96]{KM96}%
+  M.~Kapovich and J.~J.~Millson.
+  \href{https://doi.org/10.4310/jdg/1214459218}{%
+    \emph{The symplectic geometry of polygons in Euclidean space}}.
+  J.~Differential Geom. \textbf{44} (1996), 479--513.
+\bibitem[Ln15]{Ln15}%
+  J.~Lane.
+  \href{https://doi.org/10.3842/SIGMA.2015.062}{%
+    \emph{Topological monodromy of an integrable Heisenberg spin chain}}.
+  SIGMA \textbf{11} (2015), 062, 18~pp.
+\bibitem[La11]{La11}%
+  L.~Lazzarini.
+  \href{https://doi.org/10.1007/s11784-010-0004-1}{%
+    \emph{Relative frames on $J$-holomorphic curves}}.
+  J.~Fixed Point Theory Appl. \textbf{9} (2011), 213--256.
+\bibitem[LLLS26a]{LLLS26a}%
+  C.~Li, J.~Li, R.~Luo and B.~Su.
+  \href{https://arxiv.org/abs/2601.12036}{%
+    \emph{High-dimensional $p$-normed flows}}.
+  arXiv:2601.12036 (2026).
+\bibitem[LLLS26b]{LLLS26b}%
+  C.~Li, J.~Li, R.~Luo and B.~Su.
+  \href{https://arxiv.org/abs/2608.18725}{%
+    \emph{Reduction operations and characterizations of $S^1$-flows
+    in graphs}}.
+  arXiv:2608.18725 (2026).
+\bibitem[MMRT23]{MMRT23}%
+  D.~Mattiolo, G.~Mazzuoccolo, J.~Rajn\'ik and G.~Tabarelli.
+  \href{https://doi.org/10.1007/s40879-023-00694-1}{%
+    \emph{On $d$-dimensional nowhere-zero $r$-flows on a graph}}.
+  Eur.~J.~Math. \textbf{9} (2023), Article~101.
+\bibitem[MMRT24]{MMRT24}%
+  D.~Mattiolo, G.~Mazzuoccolo, J.~Rajn\'ik and G.~Tabarelli.
+  \href{https://doi.org/10.1002/jgt.23075}{%
+    \emph{A lower bound for the complex flow number of a graph:
+    a geometric approach}}.
+  J.~Graph Theory \textbf{106} (2024), 239--256.
+\bibitem[MMRT26]{MMRT26}%
+  D.~Mattiolo, G.~Mazzuoccolo, J.~Rajn\'ik and G.~Tabarelli.
+  \href{https://ajc.maths.uq.edu.au/pdf/94/ajc_v94_p376.pdf}{%
+    \emph{Geometric description of $d$-dimensional flows of a graph}}.
+  Australas.~J.~Combin. \textbf{94} (2026), 376--384.
+\bibitem[MR26]{MR26}%
+  D.~Mattiolo and J.~Rajn\'ik.
+  \href{https://arxiv.org/abs/2607.29127}{%
+    \emph{On the $2$-dimensional flow number of the Flower snarks}}.
+  arXiv:2607.29127 (2026).
+\bibitem[Oa14]{Oa14}%
+  J.~Oakley.
+  \href{https://openscholar.uga.edu/record/18329}{%
+    \emph{Lagrangian submanifolds of products of spheres}}.
+  Ph.D. thesis, University of Georgia, 2014.
+\bibitem[Oh93]{Oh93}%
+  Y.-G.~Oh.
+  \href{https://doi.org/10.1002/cpa.3160460702}{%
+    \emph{Floer cohomology of Lagrangian intersections and
+    pseudo-holomorphic disks.~I}}.
+  Comm. Pure Appl. Math. \textbf{46} (1993), 949--993.
+\bibitem[Oh95]{Oh95}%
+  Y.-G.~Oh.
+  \href{https://doi.org/10.1002/cpa.3160481104}{%
+    \emph{Addendum to ``Floer cohomology of Lagrangian intersections and
+    pseudo-holomorphic disks.~I''}}.
+  Comm. Pure Appl. Math. \textbf{48} (1995), 1299--1302.
+\bibitem[Oh96]{Oh96}%
+  Y.-G.~Oh.
+  \href{https://doi.org/10.1155/S1073792896000219}{%
+    \emph{Floer cohomology, spectral sequences, and the Maslov class of
+    Lagrangian embeddings}}.
+  Int. Math. Res. Not. \textbf{1996}, no.~7, 305--346.
+\bibitem[PSS96]{PSS96}%
+  S.~Piunikhin, D.~Salamon and M.~Schwarz.
+  \emph{Symplectic Floer--Donaldson theory and quantum cohomology}.
+  In \emph{Contact and symplectic geometry}, Publ. Newton Inst.
+  \textbf{8}, Cambridge University Press, Cambridge, 1996, 171--200.
+\bibitem[Se08]{Se08}%
+  P.~Seidel.
+  \href{https://doi.org/10.4171/063}{%
+    \emph{Fukaya categories and Picard--Lefschetz theory}}.
+  Zurich Lectures in Advanced Mathematics, European Mathematical
+  Society, Z\"urich, 2008.
+\bibitem[Sh16]{Sh16}%
+  N.~Sheridan.
+  \href{https://doi.org/10.1007/s10240-016-0082-8}{%
+    \emph{On the Fukaya category of a Fano hypersurface in projective
+    space}}.
+  Publ. Math. Inst. Hautes \'Etudes Sci. \textbf{124} (2016), 165--317.
+\bibitem[Sm20]{Sm20}%
+  J.~Smith.
+  \href{https://doi.org/10.1007/s00029-020-00575-5}{%
+    \emph{Discrete and continuous symmetries in monotone Floer theory}}.
+  Selecta Math. (N.S.) \textbf{26} (2020), Paper No.~47, 65~pp.
+\bibitem[Sm26]{Sm26}%
+  J.~Smith.
+  \href{https://doi.org/10.3842/SIGMA.2026.013}{%
+    \emph{Hochschild cohomology of the Fukaya category via Floer
+    cohomology with coefficients}}.
+  SIGMA \textbf{22} (2026), 013, 74~pp.
+\bibitem[Th14]{Th14}%
+  C.~Thomassen.
+  \href{https://doi.org/10.1016/j.jctb.2014.02.012}{%
+    \emph{Group flow, complex flow, unit vector flow, and the
+    $(2+\varepsilon)$-flow conjecture}}.
+  J.~Combin. Theory Ser.~B \textbf{108} (2014), 81--91.
+\bibitem[Tu54]{Tu54}%
+  W.~T.~Tutte.
+  \href{https://doi.org/10.4153/CJM-1954-010-9}{%
+    \emph{A contribution to the theory of chromatic polynomials}}.
+  Canad.~J.~Math. \textbf{6} (1954), 80--91.
+\bibitem[Ul26a]{Ul26a}%
+  N.~Ulyanov.
+  \href{https://arxiv.org/abs/2603.23328}{%
+    \emph{Graph Puzzles II.1: Counterexamples to Jain's second unit
+    vector flows conjecture}}.
+  arXiv:2603.23328 (2026).
+\bibitem[Ul26b]{Ul26b}%
+  N.~Ulyanov.
+  \emph{Graph Puzzles II.3: $S^5$-flows on bridgeless graphs}.
+  Preprint (2026).
+\bibitem[WCLZ15]{WCLZ15}%
+  Y.~Wang, J.~Cheng, R.~Luo and C.-Q.~Zhang.
+  \href{https://doi.org/10.1137/151006329}{%
+    \emph{Vector flows and integer flows}}.
+  SIAM J.~Discrete Math. \textbf{29} (2015), 2166--2178.
+\end{thebibliography}
+
+\end{document}

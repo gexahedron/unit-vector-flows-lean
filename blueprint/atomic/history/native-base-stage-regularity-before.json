@@ -1,0 +1,76 @@
+{
+  "mathReferenceBefore": {
+    "context": "§3 · Regularity of ordinary mixed strips",
+    "references": [
+      "oh-regularity",
+      "ks-local-variations",
+      "r-local"
+    ],
+    "note": "Open: native product regularity of the base stage, split off from mixed-regularity."
+  },
+  "actionId": "mixed-regularity--base-stage",
+  "before": {
+    "id": "mixed-regularity--base-stage",
+    "title": "Prove base-stage regularity from the local datum",
+    "statement": "For axes a generic for all stages, the local packet (F, aL) and the weight δ retained by mixed-regularity--selected-weight (the local selector at the cap ε(a), with its per-factor acceptance at δ), the base datum P(∅) — the vertex product of the local datum, the same for every member of 𝒫(a, F, aL) — has nondegenerate product chords, δ lies below a realized end spectral gap of every product chord, and every actual native strip u of P(∅) between two product chords, stationary or not, is the centre of a realized native section chart at weight δ (vertex brane and empty-stage brane) whose derivative at u is onto.",
+    "status": "open",
+    "needs": [
+      "ordinary-stage-data",
+      "mixed-regularity--selected-weight",
+      "varying-vertex-data"
+    ],
+    "files": [
+      "JainFirst/Unconditional/StageRegularity/Interfaces.lean",
+      "JainFirst/Unconditional/SelectedWeight/Interfaces.lean"
+    ],
+    "evidence": "Open. Split off from mixed-regularity by its statement referee (blueprint/evidence/regularity-actions-mixed-regularity-referee.md): the old record assigned the base stage to that action, but the retained sections exist only at the stages s ≠ ∅ and the selection of the member cannot affect P(∅). Lean shapes of the statement, neither proved: BaseStageNativeAdmissible (JainFirst/Unconditional/SelectedWeight/Interfaces.lean) for the gaps and BaseStageNativeRegular (JainFirst/Unconditional/StageRegularity/Interfaces.lean) for the onto derivative, to be extended to stationary strips, together with product nondegeneracy at ∅. Not provable from the proved inputs today: product nondegeneracy at ∅ is compiled (vertexProduct_baseStage_nondegeneratePair, JainFirst/Pairwise/OrdinaryStageBaseEndNondegenerate.lean; used by ordered-levels through stageNondegenerate_base), but it needs a product end gap above δ (the elementary product bound gives only the minimal factor gap divided by the square root of the number of vertices), a product section chart and the transfer of the per-factor regularity of the local selector to the product. The gap part overlaps continuation-analysis--common-weight. The count fields at ∅ do not need it (baseZero uses topologically isolated strips, the product transfer and the vertex model); it is needed where P(∅) is a regular continuation endpoint (replaceEdge ∅ e).",
+    "legacyId": "mixed-regularity",
+    "group": "Ordinary strips and minimal discs",
+    "paper": "s3",
+    "paperLabel": "§3",
+    "assumptions": "Use the same axes, local packet and retained weight as mixed-regularity--selected-weight and the base datum fixed by the class of ordinary-stage-data. The statement is about P(∅) only and does not depend on the member. The per-factor regularity at δ is the local selector's acceptance (varying-vertex-data); the product statement is this action."
+  },
+  "beforeAuditContract": {
+    "nodeSha256": "1040c3cdd0afe258583889a36370698cab7802e748dda6cf034bfc5f6c4f8ae3",
+    "reviewBasis": [
+      "stageRegularMember",
+      "orderedPrincipalLevels"
+    ],
+    "sourceChecks": [
+      {
+        "path": "JainFirst/Unconditional/StageRegularity/Interfaces.lean",
+        "declaration": "BaseStageNativeRegular",
+        "line": 163,
+        "materialHypotheses": "Definition, not proved: every nonstationary strip of P(∅) is the centre of a realized native section chart with onto derivative.",
+        "role": "statement"
+      },
+      {
+        "path": "JainFirst/Unconditional/SelectedWeight/Interfaces.lean",
+        "declaration": "BaseStageNativeAdmissible",
+        "line": 184,
+        "materialHypotheses": "Definition, not proved: the retained weight lies below a realized end gap of every product chord.",
+        "role": "statement"
+      }
+    ]
+  },
+  "oldSupportingSourceRecords": [],
+  "oldSupportingReferences": [
+    {
+      "path": "JainFirst/Unconditional/SelectedWeight/Interfaces.lean",
+      "sha256": "022572844963f104698b4b9137837cb7654e5f1180d02ad889ad926c06ee1b8a"
+    },
+    {
+      "path": "JainFirst/Unconditional/StageRegularity/Interfaces.lean",
+      "sha256": "b26ad2516498d4f4e15cadffc66e9abe015eb45251a3fc673b3f1080c5d2b487"
+    }
+  ],
+  "protectedSHA256": {
+    "blueprint/frozen.json": "3d1d44180c7384fe68cfe9db74f000e1695009898903f5887d5cdd38f256ea54",
+    "blueprint/frozen_layout.json": "d9d8d0c0fc3597cd5c1935cd20dab7f062303997450038fa94ace608281281f3",
+    "blueprint/frozen.lock.json": "e238f726c1cb5953332275752157d21379347fc6a8690b70a7646995d7ea249d",
+    "blueprint/layout_areas.json": "a60c2b014da09724d3cfd5d699aaa61bac6ce6acffae5a7abd38685fb659c6ac",
+    "blueprint/template.html": "5e4d630d35a42ec982a07b3d14617a7b4cd11e3e8f127070c2bf4872fc60ae51",
+    "JainFirst/Pairwise.lean": "019c8a613216de4dde2f34c53100bb1f34516d57aa616527ced65d6e70af66e6",
+    "lake-manifest.json": "540f08fed61b6db85a958104186d3ca2b97060c3ce2d23cad248225e81e60c10"
+  }
+}

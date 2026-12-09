@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Archived proof routes — Jain’s first conjecture</title>
+<style>
+* { box-sizing:border-box; }
+body { margin:0 auto; max-width:1100px; padding:24px; color:#111; background:white; font:15px/1.5 Georgia,serif; }
+h1 { margin:0 0 8px; font-size:26px; } h2 { font-size:17px; margin:16px 0 4px; }
+p { margin:8px 0; } a { color:#254f95; } nav { display:flex; flex-wrap:wrap; gap:8px 24px; margin:16px 0; }
+label { display:block; font:14px Arial,sans-serif; margin-bottom:5px; }
+input { width:100%; padding:10px; border:1px solid #999; border-radius:3px; font:15px Arial,sans-serif; }
+#count,.meta { color:#555; font:12px/1.5 Arial,sans-serif; }
+details { border:1px solid #ccc; border-radius:3px; margin:12px 0; padding:12px 16px; }
+summary { cursor:pointer; font-size:17px; } summary .meta { display:block; margin-top:4px; }
+.reason { border-left:3px solid #888; padding-left:12px; }
+.status { display:inline-block; padding:1px 5px; margin-right:6px; border:1px solid #aaa; border-radius:3px; }
+.proved { background:#c8e9ae; } .partial { background:#c4e2f3; } .conditional { background:#e5d9f2; }
+.sources { overflow-wrap:anywhere; font:12px/1.8 monospace; }
+ul { padding-left:20px; } [hidden] { display:none; }
+</style>
+<header>
+  <h1>Archived proof routes</h1>
+  <p>These statements, partial results and Lean sources are preserved for reuse. They are outside the current proof diagram.</p>
+  <nav><a href="index.html">Current proof</a><a href="archived.json">Archived node records</a><a href="pruning/decisions.json">Pruning decisions</a></nav>
+  <label for="search">Search archived statements, reasons and source files</label>
+  <input id="search" type="search" autocomplete="off">
+  <p id="count" role="status"></p>
+</header>
+<main id="records"></main>
+<script>
+const data=/*ARCHIVED_DATA*/;
+const active=new Map(data.active.map(n=>[n.id,n]));
+const nodes=new Map(data.nodes.map(n=>[n.id,n]));
+const others=new Map((data.otherRecords||[]).map(n=>[n.id,n]));
+const names={proved:'Formalized',partial:'Partial',open:'Open',conditional:'Conditional'};
+const records=document.getElementById('records'), search=document.getElementById('search');
+const cards=[];
+function el(tag,text,cls){const e=document.createElement(tag);if(text)e.textContent=text;if(cls)e.className=cls;return e;}
+function nodeLink(id){const n=nodes.get(id)||active.get(id)||others.get(id),a=el('a',n?.title||id);a.href=(nodes.has(id)?(data.recordPath||'archived.html'):active.has(id)?'index.html':others.get(id)?.path||'archived.html')+'#'+encodeURIComponent(id);return a;}
+for(const n of data.nodes){
+  const card=el('details');card.id=n.id;
+  const summary=el('summary',n.title),meta=el('span',null,'meta');
+  meta.append(el('span',names[n.status],'status '+n.status),document.createTextNode(n.id+' · '+n.paperLabel));
+  summary.append(meta);card.append(summary,el('p',n.archiveReason,'reason'),el('p',n.summary));
+  if(n.scopeNote)card.append(el('p',n.scopeNote,'reason'));
+  for(const [key,title] of [['done','Completed'],['partial','Partial progress'],['todo','Former remaining work']]){
+    if(!n[key]?.length)continue;const list=el('ul');for(const text of n[key])list.append(el('li',text));card.append(el('h2',title),list);
+  }
+  if(n.needs.length){const p=el('p');n.needs.forEach((id,i)=>{if(i)p.append(', ');p.append(nodeLink(id));});card.append(el('h2','Original dependencies'),p);}
+  const sources=el('div',null,'sources');
+  for(const path of n.files){const row=el('div'),a=el('a',path);a.href='../'+path;a.target='_blank';a.rel='noopener';row.append(a);sources.append(row);}
+  if(n.files.length)card.append(el('h2','Preserved Lean / project evidence'),sources);
+  const refs=el('ul');
+  for(const key of n.mathReferences){const r=data.mathReferences[key],s=data.mathSources[r.source],li=el('li');
+    const citation=el(s.url?'a':'span',s.author+' — '+s.title);if(s.url){citation.href=s.url+(s.linkType==='pdf'?'#page='+r.page:'');citation.target='_blank';citation.rel='noopener';}
+    li.append(citation,el('p',s.edition+' · '+r.location+' · PDF pages '+r.page+'–'+r.endPage),el('p','Search: '+r.search,'meta'));refs.append(li);
+  }
+  if(n.mathReferences.length){card.append(el('h2','Mathematical references'),el('p',n.mathContext),refs);if(n.mathReferenceNote)card.append(el('p',n.mathReferenceNote,'meta'));}
+  records.append(card);cards.push({card,text:[n.id,n.title,n.summary,n.archiveReason,...n.files].join(' ').toLowerCase()});
+}
+function filter(){const q=search.value.trim().toLowerCase();let shown=0;for(const item of cards){item.card.hidden=!item.text.includes(q);if(!item.card.hidden)shown++;}document.getElementById('count').textContent=shown+' of '+cards.length+' archived milestones';}
+function showHash(){const id=decodeURIComponent(location.hash.slice(1));if(!id)return;
+  if(active.has(id)){location.replace('index.html#'+encodeURIComponent(id));return;}
+  let card=document.getElementById(id);
+  if(!card&&others.has(id)){location.replace(others.get(id).path+'#'+encodeURIComponent(id));return;}
+  if(!card){const target=data.aliases?.[id]?.find(k=>nodes.has(k)||active.has(k)||others.has(k));if(target){if(nodes.has(target))card=document.getElementById(target);else{location.replace(nodeLink(target).href);return;}}}
+  if(card){search.value='';filter();card.open=true;card.scrollIntoView();}
+}
+search.addEventListener('input',filter);window.addEventListener('hashchange',showHash);filter();showHash();
+</script>
+</html>

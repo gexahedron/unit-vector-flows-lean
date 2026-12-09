@@ -1,0 +1,509 @@
+{
+  "schema": "jain-first.action-review-history.v1",
+  "date": "2026-12-04",
+  "baseCommit": "dce069f3d9ea6d3875e846abc2f834a2e48ff4d9",
+  "beforeStatusCounts": {
+    "proved": 387,
+    "open": 166,
+    "conditional": 4
+  },
+  "nodes": {
+    "native-hemisphere-weight-calibration": {
+      "id": "native-hemisphere-weight-calibration",
+      "title": "Calibrate the native hemisphere coefficients",
+      "statement": "For every required round native torus factor, identify its actual relative-character value on each coordinate hemisphere with the prescribed inverse circulation unit.",
+      "status": "open",
+      "needs": [
+        "torus-character",
+        "integral-stage-degrees",
+        "labelled-evaluation",
+        "weights",
+        "torus-hemisphere-basis"
+      ],
+      "files": [
+        "JainFirst/Pairwise/NativeTorusPoleDegrees.lean",
+        "JainFirst/Pairwise/NativeTorusDegreeArea.lean",
+        "JainFirst/Pairwise/NativeGraphDegrees.lean",
+        "JainFirst/Pairwise/NativeStageDegreeArea.lean",
+        "JainFirst/Pairwise/NativeGraphBackground.lean",
+        "JainFirst/EquatorTorusHomology.lean"
+      ],
+      "assumptions": "Use the same original coefficient field, circulation f, incidence enumeration and inverse-degree sign convention as the selected local S or graph P(s); identify the actual inserted hemisphere classes under the exact factor maps. Same native lift and both opposite hemispheres throughout.",
+      "evidence": "Open equality on the original inserted hemisphere classes. nativeTorusPoleDegree_eq_projected_hemisphere and stageEquatorDegree_eq_stagePoleDegree provide the exact local/stage hemisphere-degree readouts; the integral hemisphere basis identifies these classes and polygonWeight_disc supplies the inverse-degree coefficient convention. No separate q,z scalar formula or algebraically-closed lift is needed.",
+      "legacyId": "hemisphere-weights",
+      "group": "Disc weights",
+      "paper": "s4",
+      "paperLabel": "§4"
+    },
+    "round-minimal-disc-charts--remaining-actual-classes": {
+      "id": "round-minimal-disc-charts--remaining-actual-classes",
+      "title": "Identify the active minimal-disc factor",
+      "statement": "Identify each actual Maslov-two disc on a required fixed-round compact graph label with its single active factor.",
+      "status": "open",
+      "needs": [
+        "degree-energy-bound--vertex-maslov-degree",
+        "degree-energy-bound--stage-maslov-degree",
+        "degree-energy-bound--compact-stage-class-area",
+        "trine-minimal-types",
+        "round-disc-counts--torus-evaluation",
+        "antidiagonal-area"
+      ],
+      "files": [
+        "JainFirst/Floer/RoundDiscProductClasswiseAcceptance.lean",
+        "JainFirst/Floer/V4/Cards/PotentialArea.lean",
+        "JainFirst/Floer/V4/Cards/PotentialVertexModuli.lean",
+        "JainFirst/Floer/V4/Cards/PotentialSupport.lean",
+        "JainFirst/J0SplitDiscs.lean",
+        "JainFirst/J0ProductDiscs.lean",
+        "JainFirst/EquatorTorusDisc.lean",
+        "JainFirst/Floer/GraphVertexDiscClass.lean",
+        "JainFirst/Floer/GraphVertexDiscMarked.lean",
+        "JainFirst/Floer/GraphVertexDiscEvaluation.lean"
+      ],
+      "evidence": "graphVertexMaslovTwoFibreEquiv and graphVertexMaslovTwoFibreEquiv_class exhaustively parametrize the round vertex-brane evaluation fibre at the existing vertexMaslov by V times Fin 3, retaining every full integral insertion class. graphVertexMarked_reconstruct retains the whole original closed-disc map and its actual marked value. The exact fibre cardinality is three times the number of vertices. Application to the true native determinant Maslov and classification of actual intermediate edgeStage mixtures remain Open. The existing scalar hemisphere decompositions remain reusable at their named pairings, while RoundDiscProductClasswiseAcceptance remains a generic endpoint template. See evidence/native-stage-vertex-disc.json.",
+      "legacyId": "round-minimal-disc-charts",
+      "group": "Ordinary strips and minimal discs",
+      "paper": "s5",
+      "paperLabel": "§5",
+      "assumptions": "Same finite graph/incidence numbering; literal vertexConstraint or edgeStage s; original round product structure and true native determinant Maslov; same original closed-disc map, marked value and full insertion class; image transports separate."
+    },
+    "round-minimal-disc-charts--remaining-marked-quotients": {
+      "id": "round-minimal-disc-charts--remaining-marked-quotients",
+      "title": "Chart the remaining marked quotients",
+      "statement": "Construct native marked quotient charts for every actual fibre point of those remaining branches.",
+      "status": "open",
+      "needs": [
+        "round-minimal-disc-charts--remaining-nonlinear-residuals"
+      ],
+      "files": [
+        "JainFirst/Floer/RoundDiscProductMarkedChart.lean",
+        "JainFirst/Floer/GraphVertexDiscMarked.lean",
+        "JainFirst/Floer/GraphVertexDiscEvaluation.lean"
+      ],
+      "evidence": "For the literal round vertex brane, graphVertexClassEvaluationHomeomorph identifies each original one-marked conformal quotient in a full diagonal insertion class with the entire vertex constraint by literal boundary evaluation. Its inverse is a continuous physical marked representative with mark exactly one. This constructs the original quotient topology and gives one orbit in each classwise evaluation fibre. The chart from the actual completed native CR zero slice and the other required product branches remain Open. No Fredholm or sliced-kernel evaluation-rank conclusion is inferred. See evidence/native-stage-vertex-disc.json.",
+      "legacyId": "round-minimal-disc-charts",
+      "group": "Ordinary strips and minimal discs",
+      "paper": "s5",
+      "paperLabel": "§5"
+    },
+    "round-minimal-disc-charts--required-graph-regroupings": {
+      "id": "round-minimal-disc-charts--required-graph-regroupings",
+      "title": "Realize the required graph regroupings",
+      "statement": "Construct the finite product regroupings needed to attach these actual disc endpoints to the original graph branes.",
+      "status": "open",
+      "needs": [
+        "round-minimal-disc-charts--remaining-marked-quotients"
+      ],
+      "files": [
+        "JainFirst/Floer/RoundDiscProductDomain.lean",
+        "JainFirst/Floer/GraphVertexDiscClass.lean",
+        "JainFirst/Floer/GraphVertexDiscMarked.lean"
+      ],
+      "evidence": "GraphVertexDiscClass proves by an actual pair homotopy that the entire relative homology map of vertex insertion is independent of the constant complementary graph point. GraphVertexDiscMarked supplies literal finite-graph insertion/projection and reconstructs every representative in the specified full class from its active trine factor and constant complement. This preserves the original physical maps and full integral classes. The required regrouping of completed native source spaces, tubular charts and physical operators remains Open. See evidence/native-stage-vertex-disc.json.",
+      "legacyId": "round-minimal-disc-charts",
+      "group": "Ordinary strips and minimal discs",
+      "paper": "s5",
+      "paperLabel": "§5"
+    },
+    "pair-square--same-family-potential-cancellation": {
+      "id": "pair-square--same-family-potential-cancellation",
+      "title": "Cancel the same-family curvature",
+      "statement": "The required boundary potentials cancel for the same selected stage family P over the chosen characteristic-two coefficient field.",
+      "status": "open",
+      "needs": [
+        "ordinary-stage-data--round-boundary-data",
+        "ordinary-stage-data--transported-boundary-data",
+        "trine-potential",
+        "torus-potential",
+        "weights--characteristic-two",
+        "weights--cubic-sum",
+        "edge-curvature",
+        "native-hemisphere-weight-calibration"
+      ],
+      "files": [
+        "JainFirst/Pairwise/GraphEndpoint.lean"
+      ],
+      "evidence": "No geometric curvature cancellation is assumed; the round boundary/image attachment must concern the same P.",
+      "legacyId": "pair-square",
+      "group": "Ordinary strips and minimal discs",
+      "paper": "s3",
+      "paperLabel": "§3",
+      "assumptions": "The coefficient units are exactly f = GenericCirculation.circulation G hb, with its vertex conservation relations, in the chosen generic characteristic-two field."
+    },
+    "ordinary-low-dimensional-compactification": {
+      "id": "ordinary-low-dimensional-compactification",
+      "title": "Construct ordinary compactified moduli spaces",
+      "statement": "The required index-two configurations, with their designated broken-strip and minimal-disc limits, form a compact space in the original configuration topology.",
+      "status": "open",
+      "needs": [
+        "ordered-levels",
+        "equation-convergence",
+        "energy-equality",
+        "class-stabilization",
+        "ordinary-index-two-bubble-control",
+        "collar-coverage",
+        "mixed-regularity--native-quotient-coverage"
+      ],
+      "files": [
+        "JainFirst/NativeInterface/V2/Boundary.lean"
+      ],
+      "evidence": "Unmet obligation in the original record; supporting references do not establish this claim.",
+      "legacyId": "ordinary-low-dimensional-compactification",
+      "group": "Ordinary strips and minimal discs",
+      "paper": "s3",
+      "paperLabel": "§3",
+      "assumptions": "Q is the fixed local trine datum S or an ordinary stage P(s), with its original datum, positive weight, full carriers and chosen corrections."
+    },
+    "end-blocks--constant-boundary-interval": {
+      "id": "end-blocks--constant-boundary-interval",
+      "title": "Force a constant boundary interval in an equal-end strip",
+      "statement": "For the actual equal-end strip, the lower graph boundary sign and equal-end monotonicity force a constant boundary interval.",
+      "status": "open",
+      "needs": [
+        "cylindrical-window",
+        "cylindrical-test-curves"
+      ],
+      "files": [
+        "JainFirst/Pairwise/NativePlanarRigidity.lean"
+      ],
+      "evidence": "The actual equal-end sign/monotonicity attachment has not been completed.",
+      "legacyId": "end-blocks",
+      "group": "Replacing one edge",
+      "paper": "s31",
+      "paperLabel": "§3.1"
+    },
+    "end-blocks--constant-projection": {
+      "id": "end-blocks--constant-projection",
+      "title": "Equal-end cylindrical strips have constant projection",
+      "statement": "The whole compactified planar projection of each required actual equal-end cylindrical strip is constant.",
+      "status": "open",
+      "needs": [
+        "end-blocks--constant-boundary-interval",
+        "planar-fibre-rigidity",
+        "cylindrical-test-curves--admissible-perturbations"
+      ],
+      "files": [
+        "JainFirst/Pairwise/NativePlanarRigidity.lean"
+      ],
+      "evidence": "The proved propagation theorem requires the actual constant interval and distinguished-fibre analytic hypotheses.",
+      "legacyId": "end-blocks",
+      "group": "Replacing one edge",
+      "paper": "s31",
+      "paperLabel": "§3.1"
+    },
+    "end-blocks": {
+      "id": "end-blocks",
+      "title": "Identify each diagonal block with its end complex",
+      "statement": "The diagonal block of the actual cylindrical weighted complex equals the corresponding isolated-end Floer complex.",
+      "status": "open",
+      "needs": [
+        "end-blocks--constant-projection",
+        "trace-character",
+        "lower-cylinder-weight--fibre-restriction",
+        "cylindrical-test-curves--all-strip-regularity"
+      ],
+      "files": [
+        "JainFirst/Pairwise/NativePlanarRigidity.lean",
+        "JainFirst/Pairwise/NativeImageCylinderCoefficients.lean"
+      ],
+      "evidence": "Conditional planar rigidity and coefficient restrictions are proved; this actual complex identification remains open.",
+      "legacyId": "end-blocks",
+      "group": "Replacing one edge",
+      "paper": "s31",
+      "paperLabel": "§3.1"
+    },
+    "cylindrical-comparison--identify-triangular-complex": {
+      "id": "cylindrical-comparison--identify-triangular-complex",
+      "title": "Identify actual continuation maps with the triangular complex",
+      "statement": "Identify the finite actual cylindrical continuation maps with the required triangular two-end complex maps.",
+      "status": "open",
+      "needs": [
+        "transverse-test-image--independent-weighted-map",
+        "continuation-homotopies",
+        "end-blocks",
+        "cross-block-equation"
+      ],
+      "files": [
+        "JainFirst/Pairwise/EdgeReplacement.lean"
+      ],
+      "evidence": "Open actual application. The cited supporting declarations do not establish this selected-data construction; exact source hypotheses are recorded in evidence/complete-source-audit.json.",
+      "legacyId": "cylindrical-comparison",
+      "group": "Replacing one edge",
+      "paper": "s31",
+      "paperLabel": "§3.1"
+    }
+  },
+  "activeContracts": {
+    "native-hemisphere-weight-calibration": {
+      "nodeSha256": "f692cc220a34c1cb276043e4ce73996d825b9a7e0d60da26e12ca3da471d9a61",
+      "reviewBasis": [
+        "discs",
+        "integration-overrides/40-disc-referee.json",
+        "integration-overrides/90-final-disc-pruning.json"
+      ],
+      "sourceChecks": [
+        {
+          "path": "JainFirst/Pairwise/NativeTorusDegreeArea.lean",
+          "declaration": "nativeTorusPoleDegree_eq_projected_hemisphere",
+          "line": 73,
+          "materialHypotheses": "Private exact local relative projection/pole-degree equality; public nativeTorusDegrees uses the two values. Original hemisphere class insertion still must be identified."
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeStageDegreeArea.lean",
+          "declaration": "stageEquatorDegree_eq_stagePoleDegree",
+          "line": 131,
+          "materialHypotheses": "Every actual equator stage coordinate e notin s, dart b and pole k; relative degrees agree under exact stageEquatorPairMap."
+        },
+        {
+          "path": "JainFirst/EquatorTorusHomology.lean",
+          "declaration": "equatorTorusHemisphereBasis_apply",
+          "line": 387,
+          "materialHypotheses": "The actual integral relative basis vector is the literal inserted hemisphereClass."
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeGraphBackground.lean",
+          "declaration": "polygonWeight_disc",
+          "line": 118,
+          "materialHypotheses": "For same graph/incidence and original field units f, evaluates the exact inserted single-label class as product f_e^(-labelDegrees_e). This supplies the inverse sign, without a q,z normalization card."
+        }
+      ]
+    },
+    "round-minimal-disc-charts--remaining-actual-classes": {
+      "nodeSha256": "cf7cff819557ed5d588c0b3ce424ac2af106ead3eafed9c67a5ee98721b70936",
+      "reviewBasis": [
+        "ordinary_b"
+      ],
+      "sourceChecks": [
+        {
+          "path": "JainFirst/Floer/V4/Cards/PotentialVertexModuli.lean",
+          "declaration": "vertex_maslovTwo_one_nonconstant_factor",
+          "line": 147,
+          "materialHypotheses": "Fixed round product ACS; actual vertex disc, total Maslov2, and zero-Maslov factor constancy; proper-stage factors need their own exact attachment."
+        },
+        {
+          "path": "JainFirst/Floer/RoundDiscEndpointChart.lean",
+          "declaration": "DiscEndpointChart / discEndpointAcceptance_iff_charts",
+          "line": 27,
+          "materialHypotheses": "One actual normalized representative, same finite-q>2 completion, tube/map/frame/section/slice/orbits/evaluation; full index dim(L)+2, sliced index dim(L), sliced onto and kernel-evaluation onto are independent required clauses."
+        },
+        {
+          "path": "JainFirst/Floer/GraphVertexDiscEvaluation.lean",
+          "line": 128,
+          "declaration": "graphVertexMaslovTwoFibreEquiv",
+          "materialHypotheses": "Finite graph G and incidence enumeration phi; literal product-round vertexConstraint and specified full graphVertexDiscClass. No native determinant-Maslov identification, completed Sobolev/CR chart, operator or evaluation-kernel rank is constructed. Uses the existing vertexMaslov, with the full Maslov-two evaluation fibre equivalent to V times Fin3."
+        },
+        {
+          "path": "JainFirst/Floer/GraphVertexDiscEvaluation.lean",
+          "line": 137,
+          "declaration": "graphVertexMaslovTwoFibreEquiv_class",
+          "materialHypotheses": "Finite graph G and incidence enumeration phi; literal product-round vertexConstraint and specified full graphVertexDiscClass. No native determinant-Maslov identification, completed Sobolev/CR chart, operator or evaluation-kernel rank is constructed. Retains each full integral insertion class under that same equivalence."
+        },
+        {
+          "path": "JainFirst/Floer/GraphVertexDiscEvaluation.lean",
+          "line": 156,
+          "declaration": "graphVertexMaslovTwoFibre_card",
+          "materialHypotheses": "Finite graph G and incidence enumeration phi; literal product-round vertexConstraint and specified full graphVertexDiscClass. No native determinant-Maslov identification, completed Sobolev/CR chart, operator or evaluation-kernel rank is constructed. Cardinality is three times the number of vertices at existing vertexMaslov; intermediate-stage mixtures remain separate."
+        }
+      ]
+    },
+    "round-minimal-disc-charts--remaining-marked-quotients": {
+      "nodeSha256": "c81f17d35e141b45d4dd3054b4030affa786ebcfd11162356c1e28e09c6cc0b7",
+      "reviewBasis": [
+        "ordinary_b"
+      ],
+      "sourceChecks": [
+        {
+          "path": "JainFirst/Floer/RoundDiscProductMarkedChart.lean",
+          "declaration": "roundDiscMarkedConstantOpenChart / apply_rep",
+          "line": 38,
+          "materialHypotheses": "Exact product quotient homeomorphism requires constant-factor condition hzero; retains same source mark and representative."
+        },
+        {
+          "path": "JainFirst/Floer/RoundDiscEndpointChart.lean",
+          "declaration": "DiscEndpointChart / discEndpointAcceptance_iff_charts",
+          "line": 27,
+          "materialHypotheses": "One actual normalized representative, same finite-q>2 completion, tube/map/frame/section/slice/orbits/evaluation; full index dim(L)+2, sliced index dim(L), sliced onto and kernel-evaluation onto are independent required clauses."
+        },
+        {
+          "path": "JainFirst/Floer/GraphVertexDiscMarked.lean",
+          "line": 72,
+          "declaration": "graphVertexClassMarkedSection",
+          "materialHypotheses": "Finite graph G and incidence enumeration phi; literal product-round vertexConstraint and specified full graphVertexDiscClass. No native determinant-Maslov identification, completed Sobolev/CR chart, operator or evaluation-kernel rank is constructed. Constructs a physical representative with the exact full insertion class."
+        },
+        {
+          "path": "JainFirst/Floer/GraphVertexDiscMarked.lean",
+          "line": 100,
+          "declaration": "graphVertexClassMarkedSection_mark",
+          "materialHypotheses": "Finite graph G and incidence enumeration phi; literal product-round vertexConstraint and specified full graphVertexDiscClass. No native determinant-Maslov identification, completed Sobolev/CR chart, operator or evaluation-kernel rank is constructed. The original representative mark is exactly one."
+        },
+        {
+          "path": "JainFirst/Floer/GraphVertexDiscMarked.lean",
+          "line": 106,
+          "declaration": "graphVertexClassMarkedSection_eval",
+          "materialHypotheses": "Finite graph G and incidence enumeration phi; literal product-round vertexConstraint and specified full graphVertexDiscClass. No native determinant-Maslov identification, completed Sobolev/CR chart, operator or evaluation-kernel rank is constructed. Evaluation equals the supplied original vertex-brane point."
+        },
+        {
+          "path": "JainFirst/Floer/GraphVertexDiscMarked.lean",
+          "line": 114,
+          "declaration": "continuous_graphVertexClassMarkedSection",
+          "materialHypotheses": "Finite graph G and incidence enumeration phi; literal product-round vertexConstraint and specified full graphVertexDiscClass. No native determinant-Maslov identification, completed Sobolev/CR chart, operator or evaluation-kernel rank is constructed. Continuity is on original physical marked representatives."
+        },
+        {
+          "path": "JainFirst/Floer/GraphVertexDiscEvaluation.lean",
+          "line": 76,
+          "declaration": "graphVertexClassEvaluationHomeomorph",
+          "materialHypotheses": "Finite graph G and incidence enumeration phi; literal product-round vertexConstraint and specified full graphVertexDiscClass. No native determinant-Maslov identification, completed Sobolev/CR chart, operator or evaluation-kernel rank is constructed. Literal evaluation is a homeomorphism of the original one-marked conformal quotient in this full class with the entire vertex constraint, not a completed native zero-slice chart."
+        }
+      ]
+    },
+    "round-minimal-disc-charts--required-graph-regroupings": {
+      "nodeSha256": "d66e044483d0e0fa82729d904477ad3e31da945c723b96e9383d6e0740abfc10",
+      "reviewBasis": [
+        "ordinary_b"
+      ],
+      "sourceChecks": [
+        {
+          "path": "JainFirst/Floer/RoundDiscProductDomain.lean",
+          "declaration": "roundDiscProductDomainEquiv",
+          "line": 137,
+          "materialHypotheses": "Two fixed actual trace-plane fields and original raw completion p≥1; general finite graph regrouping remains an application."
+        },
+        {
+          "path": "JainFirst/Floer/RoundDiscEndpointChart.lean",
+          "declaration": "DiscEndpointChart / discEndpointAcceptance_iff_charts",
+          "line": 27,
+          "materialHypotheses": "One actual normalized representative, same finite-q>2 completion, tube/map/frame/section/slice/orbits/evaluation; full index dim(L)+2, sliced index dim(L), sliced onto and kernel-evaluation onto are independent required clauses."
+        },
+        {
+          "path": "JainFirst/Floer/GraphVertexDiscClass.lean",
+          "line": 85,
+          "declaration": "vertexBraneFactor_homologyMap_eq",
+          "materialHypotheses": "Finite graph G and incidence enumeration phi; literal product-round vertexConstraint and specified full graphVertexDiscClass. No native determinant-Maslov identification, completed Sobolev/CR chart, operator or evaluation-kernel rank is constructed. Actual pair homotopy proves the entire insertion relative homology map independent of complementary graph point."
+        },
+        {
+          "path": "JainFirst/Floer/GraphVertexDiscMarked.lean",
+          "line": 92,
+          "declaration": "graphVertexClassMarkedSection_map",
+          "materialHypotheses": "Finite graph G and incidence enumeration phi; literal product-round vertexConstraint and specified full graphVertexDiscClass. No native determinant-Maslov identification, completed Sobolev/CR chart, operator or evaluation-kernel rank is constructed. Retains the exact finite-graph physical insertion map."
+        },
+        {
+          "path": "JainFirst/Floer/GraphVertexDiscMarked.lean",
+          "line": 148,
+          "declaration": "graphVertexMarked_inactive_constant",
+          "materialHypotheses": "Finite graph G and incidence enumeration phi; literal product-round vertexConstraint and specified full graphVertexDiscClass. No native determinant-Maslov identification, completed Sobolev/CR chart, operator or evaluation-kernel rank is constructed. Every inactive graph factor of an arbitrary representative in the class is constant."
+        },
+        {
+          "path": "JainFirst/Floer/GraphVertexDiscMarked.lean",
+          "line": 161,
+          "declaration": "graphVertexMarked_reconstruct",
+          "materialHypotheses": "Finite graph G and incidence enumeration phi; literal product-round vertexConstraint and specified full graphVertexDiscClass. No native determinant-Maslov identification, completed Sobolev/CR chart, operator or evaluation-kernel rank is constructed. Reconstructs the whole original closed-disc map from its active trine factor and constant complement; completed sources/operators still require regrouping."
+        }
+      ]
+    },
+    "pair-square--same-family-potential-cancellation": {
+      "nodeSha256": "c98bc5657c9bc5f54e7d26f40c6f2cb646828d66ef34bfa5c441e49133bf5f00",
+      "reviewBasis": [
+        "discs",
+        "integration-overrides/90-final-disc-pruning.json"
+      ],
+      "sourceChecks": [
+        {
+          "path": "JainFirst/Pairwise/GraphEndpoint.lean",
+          "declaration": "GraphStripWitness",
+          "line": 145,
+          "materialHypotheses": "graphCirculation_conserved/vertex prove algebraic conservation of chosen generic circulation; original SAME P boundary potential identification must still be constructed.",
+          "role": "consumer contract; square and coherent stage data are supplied fields, not proved here"
+        }
+      ]
+    },
+    "ordinary-low-dimensional-compactification": {
+      "nodeSha256": "ccfdd828d7fe1aed1042758c213d648aa3ce059cbc1c8d61c81ce269ecdca26d",
+      "reviewBasis": [
+        "ordinary_a"
+      ],
+      "sourceChecks": [
+        {
+          "path": "JainFirst/NativeInterface/V2/Boundary.lean",
+          "declaration": "CompactificationAcceptance",
+          "line": 558,
+          "materialHypotheses": "Actual full-building realization/exhaustion, original class and convergence, compact T2 first-countable carrier and original open dense interior; an acceptance contract, not existence.",
+          "role": "unmet acceptance contract; not construction"
+        }
+      ]
+    },
+    "end-blocks--constant-boundary-interval": {
+      "nodeSha256": "5838b0138e265c96b92aa1b8737fd14c5d5b2740b7669aba65837a938437c83a",
+      "reviewBasis": [
+        "edge_b"
+      ],
+      "sourceChecks": [
+        {
+          "path": "JainFirst/Pairwise/NativePlanarRigidity.lean",
+          "declaration": "native_strip_constant_projection (unmet hb input)",
+          "line": 158,
+          "materialHypotheses": "Consumer requires ∀a, π(u.map(a,chordStart))=c; no actual equal-end sign/monotonicity construction in cited source."
+        }
+      ]
+    },
+    "end-blocks--constant-projection": {
+      "nodeSha256": "c84d421fa21f253ad56a0b9af546fccecf83ee6b470f3f7e4f39ae0ca334c6ba",
+      "reviewBasis": [
+        "edge_b"
+      ],
+      "sourceChecks": [
+        {
+          "path": "JainFirst/Pairwise/NativePlanarRigidity.lean",
+          "declaration": "native_strip_constant_projection (application)",
+          "line": 158,
+          "materialHypotheses": "Same u and full lower-boundary constancy, hJ and hX on one open neighborhood of c; actual attachments remain Open."
+        }
+      ]
+    },
+    "end-blocks": {
+      "nodeSha256": "2532438c8f5c07375346ed184842e45898235f912b1db361f60a6d6987d34760",
+      "reviewBasis": [
+        "edge_b"
+      ],
+      "sourceChecks": [
+        {
+          "path": "JainFirst/Pairwise/NativePlanarRigidity.lean",
+          "declaration": "native_strip_constant_projection",
+          "line": 158,
+          "materialHypotheses": "Only rigidity from entire constant lower boundary, smooth projection, open fibre neighborhood and split J/zero projected X there; does not identify diagonal complexes."
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeImageCylinderCoefficients.lean",
+          "declaration": "imageCylinderBrane_evaluate_slice",
+          "line": 82,
+          "materialHypotheses": "Same G,φ,h,H and literal slice; character restriction only, not moduli/index correspondence."
+        }
+      ]
+    },
+    "cylindrical-comparison--identify-triangular-complex": {
+      "nodeSha256": "9a5dc3f9cfd2e9f852ebe7a5b83658225e7d3ada0dfe95bbf2fea32af3b6265a",
+      "reviewBasis": [
+        "edge_a"
+      ],
+      "sourceChecks": [
+        {
+          "path": "JainFirst/Pairwise/EdgeReplacement.lean",
+          "declaration": "EdgeComparison (outstanding triangular identification)",
+          "line": 35,
+          "materialHypotheses": "Same maps and actual triangular differential on the full two-end carrier; exact ordering",
+          "reading": "Open triangular identification does not follow merely from abstract EdgeComparison constructors.",
+          "scope": "outstanding action; cited source is an interface or limited precursor"
+        },
+        {
+          "path": "blueprint/atomic/history/complete-source-audit-before/milestones.json",
+          "line": 8327,
+          "declaration": "cylindrical-comparison--identify-triangular-complex (open blueprint action)",
+          "materialHypotheses": "The exact selected data and prerequisites in this open action remain to be constructed or attached.",
+          "reading": "This is an honest outstanding action, not an accepted source theorem. Other source checks show the precise boundary of the existing precursor/interface.",
+          "scope": "open contract; no proof certificate claimed",
+          "originalPath": "research/agents/blueprint_complete_audit_2026_12_04/base-milestones.json",
+          "role": "Historical obligation context only; no mathematical formalization."
+        }
+      ]
+    }
+  }
+}

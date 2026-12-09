@@ -1,0 +1,976 @@
+{
+  "nodes": [
+    {
+      "id": "topology",
+      "title": "Identify the trine with RP³",
+      "statement": "The actual trine is homeomorphic to real projective three-space.",
+      "status": "proved",
+      "needs": [],
+      "files": [
+        "JainFirst/TrineTopology.lean",
+        "JainFirst/TrineProjectiveHomology.lean"
+      ],
+      "assumptions": "",
+      "evidence": "trineHomeomorphSO3 and trineTopologicalHomeomorphRealProjectiveThree.",
+      "legacyId": "topology",
+      "group": "Trine discs and local coefficients",
+      "paper": "s5",
+      "paperLabel": "§5"
+    },
+    {
+      "id": "trine-double-lift",
+      "title": "Lift twice a trine class",
+      "statement": "Every integral trine relative class B has a unique additive absolute lift S(B) satisfying j(S(B)) = 2B.",
+      "status": "proved",
+      "needs": [
+        "topology"
+      ],
+      "files": [
+        "JainFirst/Pairwise/NativeTrineCharacter.lean"
+      ],
+      "assumptions": "",
+      "evidence": "nativeTrineDouble_exists, nativeTrineDoubleLift and nativeTrineDoubleLift_spec.",
+      "legacyId": "trine-double-lift",
+      "group": "Trine discs and local coefficients",
+      "paper": "s5",
+      "paperLabel": "§5"
+    },
+    {
+      "id": "trine-projection-degrees",
+      "title": "Define the doubled projection degrees",
+      "statement": "Projection of the absolute doubled lift defines an additive three-coordinate integer degree map on trine relative homology.",
+      "status": "proved",
+      "needs": [
+        "trine-double-lift"
+      ],
+      "files": [
+        "JainFirst/Pairwise/NativeTrineCharacter.lean",
+        "JainFirst/TrineSphereDegrees.lean"
+      ],
+      "assumptions": "",
+      "evidence": "nativeTrineDoubleDegrees and trineProjectionDegrees.",
+      "legacyId": "trine-projection-degrees",
+      "group": "Trine discs and local coefficients",
+      "paper": "s5",
+      "paperLabel": "§5"
+    },
+    {
+      "id": "trine-cyclic",
+      "title": "Rotate the doubled degrees",
+      "statement": "Native cyclic rotation sends the doubled degree at i to the original doubled degree at i + 2 in Fin 3.",
+      "status": "proved",
+      "needs": [
+        "trine-projection-degrees"
+      ],
+      "files": [
+        "JainFirst/Pairwise/NativeTrineRotation.lean"
+      ],
+      "assumptions": "",
+      "evidence": "nativeTrineDoubleDegrees_rotate.",
+      "legacyId": "trine-cyclic",
+      "group": "Trine discs and local coefficients",
+      "paper": "s5",
+      "paperLabel": "§5"
+    },
+    {
+      "id": "doubled-trine-character",
+      "title": "Extend the prescribed sphere character",
+      "statement": "The product ∏ᵢ λᵢ^dᵢ(B) defines the relative trine character with the prescribed restriction on absolute classes.",
+      "status": "proved",
+      "needs": [
+        "trine-projection-degrees"
+      ],
+      "files": [
+        "JainFirst/Pairwise/NativeTrineCharacter.lean"
+      ],
+      "assumptions": "λᵢ are units and dᵢ are the doubled projection degrees.",
+      "evidence": "nativeTrineCharacter, nativeTrineCharacter_sphere and nativeTrineCharacter_unique.",
+      "legacyId": "doubled-trine-character",
+      "group": "Trine discs and local coefficients",
+      "paper": "s5",
+      "paperLabel": "§5"
+    },
+    {
+      "id": "trine-antipodal",
+      "title": "Invert the trine character",
+      "statement": "The antipodal relative pair map sends the trine character of B to its inverse.",
+      "status": "proved",
+      "needs": [
+        "doubled-trine-character",
+        "trine-antipodal--negated-degrees"
+      ],
+      "files": [
+        "JainFirst/Pairwise/NativeTrineSymmetry.lean"
+      ],
+      "assumptions": "",
+      "evidence": "nativeTrineCharacter_antipode.",
+      "legacyId": "trine-antipodal",
+      "group": "Trine discs and local coefficients",
+      "paper": "s5",
+      "paperLabel": "§5"
+    },
+    {
+      "id": "trine-antipodal--negated-degrees",
+      "title": "Negate doubled degrees under the antipode",
+      "statement": "The antipodal relative pair map negates every doubled projection degree.",
+      "status": "proved",
+      "needs": [
+        "trine-projection-degrees"
+      ],
+      "files": [
+        "JainFirst/Pairwise/NativeTrineSymmetry.lean"
+      ],
+      "assumptions": "",
+      "evidence": "nativeTrineDoubleDegrees_antipode.",
+      "legacyId": "trine-antipodal",
+      "group": "Trine discs and local coefficients",
+      "paper": "s5",
+      "paperLabel": "§5"
+    },
+    {
+      "id": "quotient-sphere-test",
+      "title": "Determine a relative homomorphism on spheres",
+      "statement": "A trine relative homomorphism into a group with injective doubling is determined by its ambient restriction.",
+      "status": "proved",
+      "needs": [
+        "topology"
+      ],
+      "files": [
+        "JainFirst/TrineSphereRestriction.lean"
+      ],
+      "assumptions": "",
+      "evidence": "trine_relative_ext, using trine_double_lifts.",
+      "legacyId": "quotient-sphere-test",
+      "group": "Trine discs and local coefficients",
+      "paper": "s5",
+      "paperLabel": "§5"
+    },
+    {
+      "id": "diagonal-relative-degree",
+      "title": "Descend the diagonal degree",
+      "statement": "The sum of the two complementary sphere projection degrees descends to an integral relative degree for the diagonal-complement pair.",
+      "status": "proved",
+      "needs": [
+        "topology"
+      ],
+      "files": [
+        "JainFirst/TrineIntersectionDegrees.lean"
+      ],
+      "assumptions": "",
+      "evidence": "diagonalRelativeDegree and singularHomologyπ_comp_diagonalRelativeDegree.",
+      "legacyId": "diagonal-relative-degree",
+      "group": "Trine discs and local coefficients",
+      "paper": "s5",
+      "paperLabel": "§5"
+    },
+    {
+      "id": "trine-degrees-from-intersections",
+      "title": "Recover doubled degrees from intersections",
+      "statement": "For complementary indices i,j,k, every trine relative class satisfies dᵢ = Iⱼ + Iₖ − Iᵢ.",
+      "status": "proved",
+      "needs": [
+        "trine-projection-degrees",
+        "diagonal-relative-degree",
+        "trine-degrees-from-intersections--complementary-sum"
+      ],
+      "files": [
+        "JainFirst/Pairwise/NativeTrineIntersectionDegrees.lean"
+      ],
+      "assumptions": "",
+      "evidence": "nativeTrineDoubleDegrees_eq_intersections.",
+      "legacyId": "trine-degrees-from-intersections",
+      "group": "Trine discs and local coefficients",
+      "paper": "s5",
+      "paperLabel": "§5"
+    },
+    {
+      "id": "trine-degrees-from-intersections--complementary-sum",
+      "title": "Relate intersections to complementary degrees",
+      "statement": "For complementary indices i,j,k, every trine relative class satisfies 2Iᵢ = dⱼ + dₖ.",
+      "status": "proved",
+      "needs": [
+        "trine-projection-degrees",
+        "diagonal-relative-degree"
+      ],
+      "files": [
+        "JainFirst/Pairwise/NativeTrineIntersectionDegrees.lean"
+      ],
+      "assumptions": "",
+      "evidence": "nativeTrineIntersection_double.",
+      "legacyId": "trine-degrees-from-intersections",
+      "group": "Trine discs and local coefficients",
+      "paper": "s5",
+      "paperLabel": "§5"
+    },
+    {
+      "id": "trine-area",
+      "title": "Evaluate the relative trine area",
+      "statement": "The actual relative trine area is 2π times the sum of its diagonal intersection coordinates.",
+      "status": "proved",
+      "needs": [
+        "quotient-sphere-test",
+        "trine-area--sphere-area"
+      ],
+      "files": [
+        "JainFirst/RelativeAreaValues.lean"
+      ],
+      "assumptions": "",
+      "evidence": "trineRelativeArea_eq_intersection_sum.",
+      "legacyId": "trine-area",
+      "group": "Trine discs and local coefficients",
+      "paper": "s5",
+      "paperLabel": "§5"
+    },
+    {
+      "id": "trine-area--sphere-area",
+      "title": "Evaluate a trine factor sphere",
+      "statement": "Every oriented factor sphere has actual product-form area 4π.",
+      "status": "proved",
+      "needs": [],
+      "files": [
+        "JainFirst/RelativeAreaValues.lean"
+      ],
+      "assumptions": "",
+      "evidence": "trineRelativeArea_sphereFactor.",
+      "legacyId": "trine-area",
+      "group": "Trine discs and local coefficients",
+      "paper": "s5",
+      "paperLabel": "§5"
+    },
+    {
+      "id": "trine-maslov",
+      "title": "Evaluate the trine Maslov homomorphism",
+      "statement": "The integral trine Maslov homomorphism equals twice the sum of the three diagonal intersection homomorphisms.",
+      "status": "proved",
+      "needs": [
+        "quotient-sphere-test"
+      ],
+      "files": [
+        "JainFirst/RelativeMonotonicity.lean",
+        "JainFirst/TrineMaslovValues.lean"
+      ],
+      "assumptions": "",
+      "evidence": "trineRelativeMaslov_eq_intersection_sum, calibrated by trineRelativeMaslov_diagonalBasis.",
+      "legacyId": "trine-maslov",
+      "group": "Trine discs and local coefficients",
+      "paper": "s5",
+      "paperLabel": "§5"
+    },
+    {
+      "id": "trine-periods",
+      "title": "Relate trine area to Maslov index",
+      "statement": "Every integral trine relative class has actual area π times its Maslov index.",
+      "status": "proved",
+      "needs": [
+        "trine-area",
+        "trine-maslov"
+      ],
+      "files": [
+        "JainFirst/RelativeMonotonicity.lean"
+      ],
+      "assumptions": "",
+      "evidence": "trineRelativeArea_eq_pi_mul_maslov.",
+      "legacyId": "trine-periods",
+      "group": "Trine discs and local coefficients",
+      "paper": "s5",
+      "paperLabel": "§5"
+    },
+    {
+      "id": "trine-minimal-types",
+      "title": "Classify a minimal trine disc class",
+      "statement": "Every product-holomorphic Maslov-two trine disc represents one of the three diagonal basis classes.",
+      "status": "proved",
+      "needs": [
+        "coincidence-degree",
+        "trine-periods"
+      ],
+      "files": [
+        "JainFirst/J0TriangleIntersections.lean"
+      ],
+      "assumptions": "",
+      "evidence": "maslovTwo_unique_simple_collision.",
+      "legacyId": "trine-minimal-types",
+      "group": "Trine discs and local coefficients",
+      "paper": "s5",
+      "paperLabel": "§5"
+    },
+    {
+      "id": "antidiagonal-topology",
+      "title": "Generate antidiagonal relative π₂",
+      "statement": "The antidiagonal relative second homotopy group is generated uniquely over ℤ by the factor-sphere class.",
+      "status": "proved",
+      "needs": [],
+      "files": [
+        "JainFirst/AntidiagonalRelativePiTwo.lean"
+      ],
+      "assumptions": "",
+      "evidence": "existsUnique_zsmul_antidiagonalRelativePiTwoGenerator.",
+      "legacyId": "antidiagonal-topology",
+      "group": "Antidiagonal Hamiltonian strips",
+      "paper": "s4",
+      "paperLabel": "§4"
+    },
+    {
+      "id": "antidiagonal-area",
+      "title": "Evaluate antidiagonal relative area",
+      "statement": "The actual antidiagonal relative area is 4π times its integral generator degree.",
+      "status": "proved",
+      "needs": [
+        "antidiagonal-topology"
+      ],
+      "files": [
+        "JainFirst/RelativeAreaValues.lean"
+      ],
+      "assumptions": "",
+      "evidence": "antidiagonalRelativeArea_eq_degree_mul and antidiagonalRelativeArea_sphereFactor.",
+      "legacyId": "antidiagonal-area",
+      "group": "Antidiagonal Hamiltonian strips",
+      "paper": "s4",
+      "paperLabel": "§4"
+    },
+    {
+      "id": "antidiagonal-maslov",
+      "title": "Evaluate the antidiagonal Maslov index",
+      "statement": "The antidiagonal relative Maslov index is four times its integral generator degree.",
+      "status": "proved",
+      "needs": [
+        "antidiagonal-topology"
+      ],
+      "files": [
+        "JainFirst/RelativeMonotonicity.lean"
+      ],
+      "assumptions": "",
+      "evidence": "antidiagonalRelativeMaslov_eq_degree_mul.",
+      "legacyId": "antidiagonal-maslov",
+      "group": "Antidiagonal Hamiltonian strips",
+      "paper": "s4",
+      "paperLabel": "§4"
+    },
+    {
+      "id": "edge-curvature",
+      "title": "Vanishing antidiagonal disc potential",
+      "statement": "The actual antidiagonal disc potential vanishes.",
+      "status": "proved",
+      "needs": [
+        "edge-curvature--no-index-two"
+      ],
+      "files": [
+        "JainFirst/Floer/AntidiagonalCounts.lean"
+      ],
+      "assumptions": "",
+      "evidence": "antidiagonal_discPotential_eq_zero.",
+      "legacyId": "edge-curvature",
+      "group": "Antidiagonal Hamiltonian strips",
+      "paper": "s4",
+      "paperLabel": "§4"
+    },
+    {
+      "id": "edge-curvature--no-index-two",
+      "title": "Exclude Maslov-two antidiagonal discs",
+      "statement": "No antidiagonal relative disc class has Maslov index two.",
+      "status": "proved",
+      "needs": [
+        "antidiagonal-maslov"
+      ],
+      "files": [
+        "JainFirst/J0TriangleIntersections.lean"
+      ],
+      "assumptions": "",
+      "evidence": "antidiagonalRelativeMaslov_ne_two.",
+      "legacyId": "edge-curvature",
+      "group": "Antidiagonal Hamiltonian strips",
+      "paper": "s4",
+      "paperLabel": "§4"
+    },
+    {
+      "id": "capped-weights",
+      "title": "Conserve weights at every compactified end",
+      "statement": "At each designated compactified end, the original strip coefficient equals the product of its limiting strip and disc coefficients.",
+      "status": "open",
+      "needs": [
+        "actual-strip-exponents",
+        "capped-weights--finite-profile-weights",
+        "class-stabilization--critical-native-weight",
+        "capped-weights--proper-stage-controls",
+        "capped-weights--continuation-controls"
+      ],
+      "files": [
+        "JainFirst/Pairwise/NativeGraphFiniteSelectedBreakWeights.lean",
+        "JainFirst/Pairwise/TrineHeightCriticalClassConservation.lean"
+      ],
+      "assumptions": "",
+      "evidence": "Open only for the designated low-dimensional proper-stage and continuation boundary faces; the selected first-disc and bubble-free trine class/weight results retain their exact proved scopes.",
+      "legacyId": "capped-weights",
+      "group": "Disc weights",
+      "paper": "s3",
+      "paperLabel": "§3"
+    },
+    {
+      "id": "capped-weights--finite-profile-weights",
+      "title": "Multiply the weights of a selected finite break",
+      "statement": "In the same nonempty bubble-free selected prescribed-height trine branch, the eventual original native graph weight is the product of all profile weights.",
+      "status": "proved",
+      "needs": [
+        "class-stabilization--selected-class-sum",
+        "actual-strip-exponents"
+      ],
+      "files": [
+        "JainFirst/Pairwise/NativeGraphFiniteSelectedBreakWeights.lean"
+      ],
+      "assumptions": "Use the same original datum, extracted profiles and subsequence as class-stabilization--selected-class-sum; this does not select remaining proper-stage or continuation data.",
+      "evidence": "exists_actualStage_selected_finite_weighted_profiles and actualStage_selected_finite_energy_and_unitMonomial.",
+      "legacyId": "capped-weights",
+      "group": "Disc weights",
+      "paper": "s3",
+      "paperLabel": "§3"
+    },
+    {
+      "id": "capped-weights--proper-stage-controls",
+      "title": "Conserve the proper-stage first-disc class",
+      "statement": "At each required proper-stage first-disc boundary face, the source native class equals the retained-main class plus the disc class.",
+      "status": "open",
+      "needs": [
+        "capped-weights--proper-stage-node",
+        "capped-weights--proper-stage-neck"
+      ],
+      "files": [
+        "JainFirst/Floer/NativeStripBoundaryDiscMainComponent.lean"
+      ],
+      "assumptions": "",
+      "evidence": "The general main-component implication is proved; these remaining concrete family inputs are not established.",
+      "legacyId": "capped-weights",
+      "group": "Disc weights",
+      "paper": "s3",
+      "paperLabel": "§3"
+    },
+    {
+      "id": "capped-weights--continuation-controls",
+      "title": "Derive continuation disc attachment controls",
+      "statement": "Construct the retained-main first-disc comparison for the actual continuation families.",
+      "status": "open",
+      "needs": [
+        "continuation-regularity"
+      ],
+      "files": [
+        "JainFirst/Floer/NativeStripBoundaryDiscMainComponent.lean",
+        "JainFirst/Floer/NativeStripUpperDiscMainComponent.lean"
+      ],
+      "assumptions": "",
+      "evidence": "The fixed prescribed-height critical attachment does not prove this moving-data attachment.",
+      "legacyId": "capped-weights",
+      "group": "Disc weights",
+      "paper": "s3",
+      "paperLabel": "§3"
+    },
+    {
+      "id": "integral-stage-degrees",
+      "title": "Match all label degrees on ambient classes",
+      "statement": "The vertex and every stage edge-degree vector restrict to the same vector of twice the paired ambient sphere degrees.",
+      "status": "proved",
+      "needs": [
+        "integral-stage-degrees--vertex-degrees",
+        "integral-stage-degrees--stage-degrees"
+      ],
+      "files": [
+        "JainFirst/Pairwise/NativeGraphDegrees.lean"
+      ],
+      "assumptions": "",
+      "evidence": "vertexDegrees_absolute and stageDegrees_absolute.",
+      "legacyId": "integral-stage-degrees",
+      "group": "Disc weights",
+      "paper": "s6",
+      "paperLabel": "§6"
+    },
+    {
+      "id": "integral-stage-degrees--vertex-degrees",
+      "title": "Construct the integral vertex degree vector",
+      "statement": "The actual doubled trine degrees assemble into one integer degree per graph edge at the vertex label.",
+      "status": "proved",
+      "needs": [
+        "pair-supports",
+        "trine-projection-degrees"
+      ],
+      "files": [
+        "JainFirst/Pairwise/NativeGraphDegrees.lean"
+      ],
+      "assumptions": "",
+      "evidence": "vertexDartDegree and vertexDegrees.",
+      "legacyId": "integral-stage-degrees",
+      "group": "Disc weights",
+      "paper": "s6",
+      "paperLabel": "§6"
+    },
+    {
+      "id": "integral-stage-degrees--stage-degrees",
+      "title": "Construct the integral stage degree vector",
+      "statement": "Actual antidiagonal diagonal degrees and equator pole degrees assemble into one integer degree per graph edge at every stage.",
+      "status": "proved",
+      "needs": [
+        "pair-supports",
+        "diagonal-relative-degree",
+        "torus-character"
+      ],
+      "files": [
+        "JainFirst/Pairwise/NativeGraphDegrees.lean",
+        "JainFirst/Pairwise/NativeTorusPoleDegrees.lean"
+      ],
+      "assumptions": "",
+      "evidence": "stageDegrees and its actual stageDiagonalDegree/stagePoleDegree components.",
+      "legacyId": "integral-stage-degrees",
+      "group": "Disc weights",
+      "paper": "s6",
+      "paperLabel": "§6"
+    },
+    {
+      "id": "graph-relative-lifts",
+      "title": "Lift one native background to every label",
+      "statement": "The common integral ambient background admits the prescribed compatible relative lift on every actual vertex and stage label.",
+      "status": "proved",
+      "needs": [
+        "connected-stage-labels",
+        "integral-stage-degrees"
+      ],
+      "files": [
+        "JainFirst/Pairwise/IntegralCoefficientAssembly.lean",
+        "JainFirst/Pairwise/NativeGraphBackground.lean"
+      ],
+      "assumptions": "",
+      "evidence": "relativeBackground_lifts, background, branes and branes_evaluate.",
+      "legacyId": "graph-relative-lifts",
+      "group": "Disc weights",
+      "paper": "s6",
+      "paperLabel": "§6"
+    },
+    {
+      "id": "labelled-evaluation",
+      "title": "Descend the native labelled evaluation",
+      "statement": "One ambient cocycle with the compatible label primitives defines an evaluation on the integral labelled-class quotient.",
+      "status": "proved",
+      "needs": [
+        "graph-relative-lifts",
+        "signed-classes"
+      ],
+      "files": [
+        "JainFirst/Pairwise/NativeGraphBackground.lean",
+        "JainFirst/Pairwise/NativeCoefficientAssembly.lean"
+      ],
+      "assumptions": "",
+      "evidence": "polygonDegrees and nativePolygonEvaluation.",
+      "legacyId": "labelled-evaluation",
+      "group": "Disc weights",
+      "paper": "s6",
+      "paperLabel": "§6"
+    },
+    {
+      "id": "actual-strip-exponents",
+      "title": "Assign the native strip exponent",
+      "statement": "The negative native labelled evaluation of the actual compactified strip square defines its integral edge-exponent vector.",
+      "status": "proved",
+      "needs": [
+        "labelled-evaluation"
+      ],
+      "files": [
+        "JainFirst/Pairwise/NativeGraphStrips.lean"
+      ],
+      "assumptions": "",
+      "evidence": "stageStripExponent; the native square and sign convention are retained.",
+      "legacyId": "actual-strip-exponents",
+      "group": "Disc weights",
+      "paper": "s6",
+      "paperLabel": "§6"
+    },
+    {
+      "id": "quotient-exponents",
+      "title": "Descend the labelled class under translation",
+      "statement": "The actual integral labelled strip class is well-defined on the nonstationary translation quotient.",
+      "status": "proved",
+      "needs": [
+        "quotient-exponents--reparametrization"
+      ],
+      "files": [
+        "JainFirst/Floer/StripQuotientClass.lean"
+      ],
+      "assumptions": "",
+      "evidence": "Strip.polygonClass_eq_of_translation and StripModuli.polygonClass.",
+      "legacyId": "quotient-exponents",
+      "group": "Disc weights",
+      "paper": "s3",
+      "paperLabel": "§3"
+    },
+    {
+      "id": "quotient-exponents--reparametrization",
+      "title": "Preserve class under longitudinal reparametrization",
+      "statement": "A longitudinal reparametrization fixing both ends preserves the actual signed labelled strip class.",
+      "status": "proved",
+      "needs": [
+        "actual-strip-exponents"
+      ],
+      "files": [
+        "JainFirst/Floer/SignedSquareReparametrization.lean",
+        "JainFirst/Floer/StripQuotientClass.lean"
+      ],
+      "assumptions": "",
+      "evidence": "signedSquareClass_length_reparam and Strip.polygonClass_eq_of_length_reparam.",
+      "legacyId": "quotient-exponents",
+      "group": "Disc weights",
+      "paper": "s3",
+      "paperLabel": "§3"
+    },
+    {
+      "id": "canonical-stage-count",
+      "title": "Construct counts on the complete native carriers",
+      "statement": "For a supplied datum P(s) with finite whole native carriers, its canonical StageCounts has exponent exactly stageIsolatedExponent for that same P(s).",
+      "status": "proved",
+      "needs": [
+        "quotient-exponents"
+      ],
+      "files": [
+        "JainFirst/Pairwise/NativeGraphModuli.lean",
+        "JainFirst/Pairwise/StageCountsCore.lean"
+      ],
+      "assumptions": "Use the same P(s), incidence enumeration, full chord/isolated-strip carriers and chosen coefficient field throughout; their finiteness is supplied.",
+      "evidence": "canonicalStageCounts and canonicalStageCounts_exponent.",
+      "legacyId": "canonical-stage-count",
+      "group": "Disc weights",
+      "paper": "s6",
+      "paperLabel": "§6"
+    },
+    {
+      "id": "coincidence-degree",
+      "title": "Prove positivity of diagonal intersections",
+      "statement": "Every product-holomorphic trine disc has nonnegative diagonal intersection coordinates.",
+      "status": "proved",
+      "needs": [
+        "coincidence-degree--multiplicity-sum"
+      ],
+      "files": [
+        "JainFirst/TrineDiagonalPositivity.lean"
+      ],
+      "assumptions": "",
+      "evidence": "trineIntersection_nonneg.",
+      "legacyId": "coincidence-degree",
+      "group": "Disc weights",
+      "paper": "s5",
+      "paperLabel": "§5"
+    },
+    {
+      "id": "coincidence-degree--multiplicity-sum",
+      "title": "Compute intersection by coincidence multiplicities",
+      "statement": "The diagonal intersection coordinate of an actual product-holomorphic trine disc is the sum of vanishing orders on its finite coincidence set.",
+      "status": "proved",
+      "needs": [
+        "diagonal-relative-degree"
+      ],
+      "files": [
+        "JainFirst/TrineDiagonalPositivity.lean"
+      ],
+      "assumptions": "",
+      "evidence": "trineIntersection_eq_sum_diagonalMultiplicity; multiple zeros are included.",
+      "legacyId": "coincidence-degree",
+      "group": "Disc weights",
+      "paper": "s5",
+      "paperLabel": "§5"
+    },
+    {
+      "id": "trine-potential",
+      "title": "Cancel the actual round trine potential",
+      "statement": "The complete actual round trine disc potential vanishes over a commutative characteristic-two ring for inverse unit circulation weights with sum-zero circulation.",
+      "status": "proved",
+      "needs": [
+        "round-disc-counts",
+        "round-disc-counts--point-independence",
+        "doubled-trine-character",
+        "trine-potential--common-parity",
+        "weights"
+      ],
+      "files": [
+        "JainFirst/Pairwise/TrineRoundPotential.lean"
+      ],
+      "assumptions": "The three circulation values are units and their sum is zero; the structure is the fixed product-round structure.",
+      "evidence": "nativeRoundTrinePotential_eq_zero and roundTriangleWeightedCount_inverse_eq_zero.",
+      "legacyId": "trine-potential",
+      "group": "Disc weights",
+      "paper": "s5",
+      "paperLabel": "§5"
+    },
+    {
+      "id": "trine-potential--basis-degrees",
+      "title": "Evaluate the doubled degrees of a diagonal disc",
+      "statement": "The doubled degree vector of the ith diagonal basis class is −1 at i and +1 in each complementary coordinate.",
+      "status": "proved",
+      "needs": [
+        "trine-degrees-from-intersections"
+      ],
+      "files": [
+        "JainFirst/Pairwise/TrineRoundPotential.lean"
+      ],
+      "assumptions": "",
+      "evidence": "nativeTrineDoubleDegrees_diagonalBasis.",
+      "legacyId": "trine-potential",
+      "group": "Disc weights",
+      "paper": "s5",
+      "paperLabel": "§5"
+    },
+    {
+      "id": "trine-potential--disc-character",
+      "title": "Evaluate the canonical diagonal-disc character",
+      "statement": "The canonical character of the ith diagonal basis class is λⱼλₖ/λᵢ for complementary i,j,k.",
+      "status": "proved",
+      "needs": [
+        "trine-potential--basis-degrees",
+        "doubled-trine-character"
+      ],
+      "files": [
+        "JainFirst/Pairwise/TrineRoundPotential.lean"
+      ],
+      "assumptions": "",
+      "evidence": "nativeTrineCharacter_diagonalBasis.",
+      "legacyId": "trine-potential",
+      "group": "Disc weights",
+      "paper": "s5",
+      "paperLabel": "§5"
+    },
+    {
+      "id": "trine-potential--common-parity",
+      "title": "Factor the round trine count by one parity",
+      "statement": "The actual round weighted trine count equals one common class-fibre parity times the sum of the three diagonal-disc weights.",
+      "status": "proved",
+      "needs": [
+        "round-disc-counts",
+        "trine-potential--disc-character"
+      ],
+      "files": [
+        "JainFirst/Pairwise/TrineRoundPotential.lean"
+      ],
+      "assumptions": "",
+      "evidence": "roundTriangleWeightedCount_eq_common_mul_sum, using the full actual finite fibres.",
+      "legacyId": "trine-potential",
+      "group": "Disc weights",
+      "paper": "s5",
+      "paperLabel": "§5"
+    },
+    {
+      "id": "torus-potential",
+      "title": "Cancel the fixed round torus potential",
+      "statement": "The complete actual product-round torus potential vanishes in characteristic two when opposite hemispheres have equal weights.",
+      "status": "proved",
+      "needs": [
+        "round-disc-counts--torus-evaluation",
+        "hemisphere-weights",
+        "torus-potential--weighted-formula"
+      ],
+      "files": [
+        "JainFirst/Floer/V4/Cards/PotentialTorus.lean",
+        "JainFirst/EquatorTorusWeights.lean"
+      ],
+      "assumptions": "This is the fixed product-round structure; no moving-J count comparison is claimed.",
+      "evidence": "criticalTorusPotentialZero_product and equatorWeightedDiscCount_eq_zero_of_sq.",
+      "legacyId": "torus-potential",
+      "group": "Disc weights",
+      "paper": "s4",
+      "paperLabel": "§4"
+    },
+    {
+      "id": "torus-potential--weighted-formula",
+      "title": "Evaluate the fixed round torus potential",
+      "statement": "The actual product-round torus potential is the sum of the prescribed coordinate-hemisphere weights.",
+      "status": "proved",
+      "needs": [
+        "round-disc-counts--torus-evaluation",
+        "hemisphere-weights"
+      ],
+      "files": [
+        "JainFirst/Floer/V4/Cards/PotentialTorus.lean"
+      ],
+      "assumptions": "",
+      "evidence": "discPotential_product_eq_equatorWeightedDiscCount and ringDiscPotential_product_eq_potential.",
+      "legacyId": "torus-potential",
+      "group": "Disc weights",
+      "paper": "s4",
+      "paperLabel": "§4"
+    },
+    {
+      "id": "edge-disc-character",
+      "title": "Match the antidiagonal character to sphere weights",
+      "statement": "The edge character defined by twice the antidiagonal relative degree restricts to the prescribed ambient sphere weights.",
+      "status": "proved",
+      "needs": [
+        "antidiagonal-area",
+        "edge-curvature",
+        "weights",
+        "integral-stage-degrees"
+      ],
+      "files": [
+        "JainFirst/Pairwise/NativeGraphDegrees.lean"
+      ],
+      "assumptions": "",
+      "evidence": "stageDiagonalDegree and stageDiagonalDegree_absolute; the inverse-circulation monomial convention is retained.",
+      "legacyId": "edge-disc-character",
+      "group": "Disc weights",
+      "paper": "s4",
+      "paperLabel": "§4"
+    },
+    {
+      "id": "torus-character",
+      "title": "Construct the equator relative background lift",
+      "statement": "The actual equator relative character lifts the prescribed sphere background to the product equator.",
+      "status": "proved",
+      "needs": [],
+      "files": [
+        "JainFirst/EquatorTorusWeights.lean"
+      ],
+      "assumptions": "",
+      "evidence": "equatorBackgroundBrane and equatorAmbientBackground_eq_sphereBackground.",
+      "legacyId": "torus-character",
+      "group": "Disc weights",
+      "paper": "s4",
+      "paperLabel": "§4"
+    },
+    {
+      "id": "hemisphere-weights",
+      "title": "Evaluate the two hemisphere weights",
+      "statement": "Each actual coordinate hemisphere has the prescribed background-and-holonomy coefficient weight.",
+      "status": "proved",
+      "needs": [
+        "torus-character"
+      ],
+      "files": [
+        "JainFirst/EquatorTorusWeights.lean"
+      ],
+      "assumptions": "",
+      "evidence": "equatorHemisphereWeight_eq_polygonEvaluation and equatorUniversalHemisphereWeight; pointwise product-J potential evaluation is reused at torus-potential--weighted-formula.",
+      "legacyId": "hemisphere-weights",
+      "group": "Disc weights",
+      "paper": "s4",
+      "paperLabel": "§4"
+    },
+    {
+      "id": "torus-hemisphere-basis",
+      "title": "Use the coordinate hemisphere basis",
+      "statement": "The 2N coordinate hemisphere classes form the integral relative H₂ basis of the N-fold product equator.",
+      "status": "proved",
+      "needs": [],
+      "files": [
+        "JainFirst/EquatorTorusMaslovGenerators.lean"
+      ],
+      "assumptions": "",
+      "evidence": "equatorTorusRelativeHom_ext invokes equatorTorusHemisphereBasis and its explicit hemisphere values.",
+      "legacyId": "torus-hemisphere-basis",
+      "group": "Disc weights",
+      "paper": "s4",
+      "paperLabel": "§4"
+    },
+    {
+      "id": "torus-hemisphere-phase",
+      "title": "Compute hemisphere determinant winding",
+      "statement": "The actual squared determinant of the product-equator tangent planes has winding two along either coordinate hemisphere.",
+      "status": "proved",
+      "needs": [
+        "torus-hemisphere-phase--tangent-readout"
+      ],
+      "files": [
+        "JainFirst/EquatorTorusDeterminantMaslov.lean",
+        "JainFirst/EquatorTorusHemisphereFrame.lean"
+      ],
+      "assumptions": "",
+      "evidence": "complexLineSectionWinding_equatorTorus_tangent_eq and maslovIndex_equatorTorusHemisphereTangentLoop.",
+      "legacyId": "torus-hemisphere-phase",
+      "group": "Disc weights",
+      "paper": "s4",
+      "paperLabel": "§4"
+    },
+    {
+      "id": "torus-hemisphere-phase--tangent-readout",
+      "title": "Read the actual hemisphere boundary tangent planes",
+      "statement": "In a chart extending over the actual hemisphere, the product-equator boundary tangent planes are the active rotating line with constant inactive factor directions.",
+      "status": "proved",
+      "needs": [
+        "torus-hemisphere-basis"
+      ],
+      "files": [
+        "JainFirst/EquatorTorusTangentCharts.lean",
+        "JainFirst/EquatorTorusDeterminantMaslov.lean"
+      ],
+      "assumptions": "",
+      "evidence": "equatorTorusTangentPlane_hemisphereChart and equatorTorusSupportTangentPlane_hemisphereFrame.",
+      "legacyId": "torus-hemisphere-phase",
+      "group": "Disc weights",
+      "paper": "s4",
+      "paperLabel": "§4"
+    },
+    {
+      "id": "reference-gauge",
+      "title": "Compare characters by an endpoint unit",
+      "statement": "Characters agreeing on closed labelled classes differ by one fixed unit on each fixed complete end-chain fibre.",
+      "status": "proved",
+      "needs": [
+        "labelled-evaluation",
+        "quotient-exponents"
+      ],
+      "files": [
+        "JainFirst/Pairwise/NativeCoefficientGauge.lean",
+        "JainFirst/Pairwise/NativeCoefficientModuli.lean"
+      ],
+      "assumptions": "The two evaluations agree on closed classes and the complete ordered endpoint chain is fixed.",
+      "evidence": "nativeEvaluation_reference_gauge and nativeModuliEvaluation_ratio_same_chords; this is a gauge ratio, not raw-class coefficient equality.",
+      "legacyId": "reference-gauge",
+      "group": "Disc weights",
+      "paper": "s3",
+      "paperLabel": "§3"
+    },
+    {
+      "id": "reference-gauge--coefficient-naturality",
+      "title": "Specialize one native degree evaluation",
+      "statement": "Specializing the one fixed integer degree vector commutes with the native coefficient-field map on every open class.",
+      "status": "proved",
+      "needs": [
+        "labelled-evaluation"
+      ],
+      "files": [
+        "JainFirst/Pairwise/NativeVertexCompletedCharacter.lean"
+      ],
+      "assumptions": "",
+      "evidence": "nativeDegreeWeight_map; the active use is in the original coefficient field, with no completed-field extension.",
+      "legacyId": "reference-gauge",
+      "group": "Disc weights",
+      "paper": "s3",
+      "paperLabel": "§3"
+    },
+    {
+      "id": "capped-weights--proper-stage-node",
+      "title": "Attach the proper-stage first-disc node",
+      "statement": "The required proper-stage rescaled disc is attached at the same actual retained-main boundary point.",
+      "status": "open",
+      "needs": [
+        "ordinary-index-two-bubble-control"
+      ],
+      "files": [
+        "JainFirst/Floer/NativeStripBoundaryDiscMainComponent.lean"
+      ],
+      "assumptions": "",
+      "evidence": "Explicit remaining attachment; no completion is inferred from the supporting abstract or restricted theorems.",
+      "legacyId": "capped-weights",
+      "group": "Disc weights",
+      "paper": "s3",
+      "paperLabel": "§3"
+    },
+    {
+      "id": "capped-weights--proper-stage-neck",
+      "title": "Control the proper-stage first-disc neck",
+      "statement": "The actual proper-stage first-disc neck satisfies the small-neighbourhood comparison needed by the native class excision.",
+      "status": "open",
+      "needs": [
+        "capped-weights--proper-stage-node"
+      ],
+      "files": [
+        "JainFirst/Floer/NativeStripBoundaryDiscMainComponent.lean"
+      ],
+      "assumptions": "",
+      "evidence": "Explicit remaining attachment; no completion is inferred from the supporting abstract or restricted theorems.",
+      "legacyId": "capped-weights",
+      "group": "Disc weights",
+      "paper": "s3",
+      "paperLabel": "§3"
+    }
+  ]
+}

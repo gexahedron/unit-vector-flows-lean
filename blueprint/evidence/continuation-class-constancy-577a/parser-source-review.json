@@ -1,0 +1,155 @@
+{
+  "schema": "continuation-class-complete-parser-source-review-577a/v1",
+  "status": "source-reviewed-runtime-validation-pending",
+  "purpose": "Repair a false-negative representation parser and measured resource limits; no mathematical acceptance",
+  "original_checker": {
+    "git_blob": "7be02569a33049bc5a70c33280665b172fd7f071",
+    "sha256": "505d8398be3224bc313e3ab52151820597aaf468e02953da233467f7f9c96e50",
+    "bytes": 46567
+  },
+  "storage_only_candidate": {
+    "git_blob": "b701ad1e63c5e3a5fd744cdea7f57e5603c34b21",
+    "sha256": "576dfd9319fea3c40ceac06f66fed6ed5adbffea0d745c44732469e4070854da",
+    "bytes": 46569
+  },
+  "candidate": {
+    "git_blob": "7c95ff2976eda96abda4971742a082c05333ca21",
+    "sha256": "949f549d99c05cecabbcf91a498c878f396328cd84b68172c2f8565f1a925495",
+    "bytes": 49631,
+    "intended_path": "blueprint/evidence/continuation-class-constancy-577a/review_evidence.py"
+  },
+  "exact_reversal": {
+    "verified": true,
+    "edits": [
+      "Replace only closed_expression with its exact original body",
+      "Replace total <= 2049 * 1024**2 by total <= 385 * 1024**2",
+      "Replace manifest total <= 2048 * 1024**2 by <= 384 * 1024**2"
+    ],
+    "result_sha256": "505d8398be3224bc313e3ab52151820597aaf468e02953da233467f7f9c96e50",
+    "original_function_sha256": "295a75bbd93aecd094b32b655179ea5492c6263d80985729cb51caec96227854",
+    "candidate_function_sha256": "9032058cd75f5b2977eff54b0e0960ccfce99c1e45ed960778fe1b863b22545d",
+    "prefix_matches_storage_candidate": true,
+    "suffix_matches_original": true
+  },
+  "observed_failure": {
+    "run_id": 48231445933,
+    "job_id": 148056022185,
+    "proof_source": "e2d34d49e85ba37795b5ff025d9334c5fdcfef61",
+    "original_proof_run_id": 48226490366,
+    "complete_distinct_public_rows": 23,
+    "complete_audit_passes": 2,
+    "parser_outcomes": {
+      "Malformed/open universe level": 15,
+      "Unparseable or excessive raw type expression": 5,
+      "returned": 3
+    },
+    "maximum_raw_type_bytes": 232998365,
+    "maximum_tokens": 37505227,
+    "acceptance": false
+  },
+  "complete_successful_producer": {
+    "run_id": 48230401036,
+    "attempt": 1,
+    "source": "0318bed02034cb3b7c20ec554aa084f38de1c51f",
+    "integration_base": "240b0bb997acdbdce7fed7211309aca7506bc1e6",
+    "official_conclusion": "success",
+    "selected_files": 95,
+    "selected_uncompressed_bytes": 686993178,
+    "original_zip_artifact_id": 16250272247,
+    "original_zip_bytes": 17039566,
+    "original_zip_sha256": "1dd27617d9ad477759151e04dd7489debd627b67b5e53125881219b0c40dd743",
+    "independent_acceptance": "pending"
+  },
+  "primary_sources": [
+    {
+      "repository": "leanprover/lean4",
+      "commit": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+      "path": "src/Init/Data/Repr.lean",
+      "sha256": "d61665f84f97f41c7d49a6e7746621dd6842878b127306ea67a27d706187ec15",
+      "relevance": "repr uses precedence zero; List.repr retains comma-delimited whole elements"
+    },
+    {
+      "repository": "leanprover/lean4",
+      "commit": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+      "path": "src/Lean/Level.lean",
+      "sha256": "b75ad8260d2af3c77ad62545143def41d1f0c0a918e9ab0f79a74afad0df630e",
+      "relevance": "Exactly zero/succ/max/imax/param/mvar constructors; mvar remains forbidden"
+    },
+    {
+      "repository": "leanprover/lean4",
+      "commit": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+      "path": "src/Lean/Expr.lean",
+      "sha256": "c2483cdc2c5d7444b27b2e4018444b271f1d32571d6740a05946b8d7fe07222b",
+      "relevance": "All Expr constructor arguments and binder/body positions"
+    },
+    {
+      "repository": "leanprover/lean4",
+      "commit": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+      "path": "src/Init/Meta/Defs.lean",
+      "sha256": "3da99f84ebbe0f56f7870a95565452523c8843198e79dca6998a2c977a7f5a02",
+      "relevance": "Name representation, numeric components and escaped components"
+    },
+    {
+      "repository": "leanprover/lean4",
+      "commit": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+      "path": "src/Lean/Elab/Deriving/Repr.lean",
+      "sha256": "6a317309d42a52e8b5f3fc7ad65e1a2c8da237ca26d704dc76e063bfe02ece52",
+      "relevance": "Constructor applications at precedence zero and grouped compound arguments"
+    }
+  ],
+  "grammar_repair": "Typed comma-delimited Level list elements replace the old comma-erasing generic tree. For example, the complete valid raw term Lean.Expr.const `Foo [Lean.Level.param `u] is now parsed as one universe element.",
+  "traversal": [
+    "One-token lookahead over the entire original raw string; no retained token list or materialized syntax tree",
+    "Explicit typed work stack visits every Expr argument, Name component and Level constructor, with exact closing delimiters and full-input exhaustion",
+    "Domain/type/value frames use the existing binder depth; only lam/forallE/letE body frames increase it",
+    "Unquoted Lean.Expr.fvar, Lean.Expr.mvar and Lean.Level.mvar remain globally forbidden, including every token of opaque balanced metadata",
+    "The escaped-Name lexer excludes opening guillemets from unquoted fragments, retaining valid prefixed escaped names as single tokens",
+    "String arguments must match a complete quoted escaped string, strengthening the old first/last-character test"
+  ],
+  "resource_limits": {
+    "uncompressed_manifest_bytes": 2147483648,
+    "all_tar_member_bytes": 2148532224,
+    "compressed_inner_bytes": 134217728,
+    "outer_zip_bytes": 138412032,
+    "raw_type_bytes": 268435456,
+    "raw_type_tokens_strictly_below": 64000000,
+    "pending_syntax_frames": 100000
+  },
+  "unchanged_checks": [
+    "All original source/official-run/artifact/ZIP/tar identity and exact inventory gates",
+    "All ten fresh root receipts, all sixty output companions, actual owned import reuse and stable inherited imports",
+    "All nine original implementation origins and twenty-three exact public heads, declaration kinds, visibility and source-bound original-contract review",
+    "Complete raw and printed types, raw SHA256, recursive axiom closure, independently counted actual origins and exact Std3",
+    "All mathematical Lean sources and the mathematical-review source fingerprints",
+    "The complete packet reader and audit_rows, except the separately reviewed two storage-bound integers; no speculative memory refactor"
+  ],
+  "result_compatibility": {
+    "preserved_keys": [
+      "nodes",
+      "maximum_binder_depth",
+      "sha256"
+    ],
+    "added_measured_keys": [
+      "tokens",
+      "raw_bytes",
+      "maximum_pending_frames"
+    ]
+  },
+  "source_reviews": {
+    "root": "PASS; exact reversal and all typed frame branches independently read",
+    "cache_setup": "PASS; exact hashes, primary-source grammar, traversal, scope and metadata invariants independently read",
+    "runtime": "Pending the separate pinned diagnostic; no runtime pass or proof acceptance asserted here"
+  },
+  "fixtures": {
+    "authored_supplemental_blob": "f54f87ec13e63e1098c6a11b5da66ce831608d27",
+    "authored_supplemental_sha256": "a996902f9a43f12f0b24be1ab388fea3d79e734965366054d07f887f984e2aba",
+    "authored_supplemental_cases": 68,
+    "authored_supplemental_executed": false,
+    "selected_independent_diagnostic_blob": "24bd6893d7cdf9300dc60984c04404303aa0ac9e",
+    "selected_independent_diagnostic_sha256": "fc7cfa834f74a852c5c052008b5a1a50c4085a3ba59d9eae4a33af97dab2e62f",
+    "selected_independent_fixtures": 51,
+    "required_real_types": 23,
+    "required_full_passes": 2
+  },
+  "publication": "No branch, tree, commit, workflow execution or mathematical status was changed by the checker author. Candidate and reviews are unreferenced Git blobs only."
+}

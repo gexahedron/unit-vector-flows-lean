@@ -1,0 +1,302 @@
+module
+
+public import JainFirst.Pairwise.MixedStageRelativeCompatibleCoreSectionIndex
+public import JainFirst.Pairwise.MixedStageVertexMaslovDegree
+public import JainFirst.Pairwise.MixedStageStageMaslovDegree
+public import JainFirst.Pairwise.MixedStageSelectedEnergyDegree
+import all JainFirst.Pairwise.MixedStageCompatibleCoreFredholm
+import all JainFirst.Floer.V4.PairExistence.SpatialStripSectionChart
+import all JainFirst.NativeInterface.V2.Application
+
+/-!
+# Physical energy at the same actual native Fredholm index
+
+SOURCE-ONLY, UNCOMPILED. The pending actual vertex/stage Maslov-degree and
+selected physical-energy sources are logical dependencies, not kernel receipts.
+
+The operator package below contains exactly the geometric and analytic
+witnesses already returned by MixedStageCompatibleCoreFredholmAt. Its index is
+the index of the literal full spatial linearization, and is also the index of
+the derivative of its realized native nonlinear chart. The relative theorem
+accepts ANY two such witnesses. No index-degree or energy identity is supplied
+as a package field, and no invariance for unrelated abstract charts is claimed.
+
+All statements retain the original compatible datum, height axes, Hamiltonian,
+complex structure, full ordered chords, positive weight and native classes.
+The actual physical energy difference is pi times the native index difference.
+Equal actual operator indices therefore give equal physical energies.
+-/
+
+@[expose] public noncomputable section
+
+open AlgebraicTopology CategoryTheory Filter Function Manifold Metric Set TauCeti
+open scoped BigOperators BoundedContinuousFunction ContDiff ENNReal Manifold Matrix.Norms.Operator
+
+namespace JainFirst.Pairwise
+
+open Floer Floer.V4 NativeInterface.V2 Analysis Native.StripAnalysis GraphCoefficients
+open Native.Slice.Block (stripConstantPrincipal)
+
+set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option maxHeartbeats 6700000
+set_option synthInstance.maxHeartbeats 180000
+
+variable {V E : Type} [Fintype V] [Fintype E] [DecidableEq E]
+  (G : Graph V E) (φ : ∀ v, Fin 3 ≃ G.Incident v)
+
+local notation "Dt" => Dart E
+local notation "Target" => (Dt → UnitSphere)
+local notation "Iₛ" => sphereProductModel Dt
+local notation "Iᵥ" => ModelWithCorners.pi (fun _ : V ↦ 𝓘(ℝ, Fin 3 → ℝ))
+local notation "Fibre" => (Dt → EuclideanSpace ℝ (Fin 2))
+local notation "Point" => (ℝ × ℝ)
+local notation "Jets" => RoundGraphSpatialJetFeatures E
+local notation "σ" => sphereProductForm Dt
+local notation "hω" => SmoothTwoForm.IsSymplectic.isNondegenerate (sphereProductForm_isSymplectic Dt)
+local notation "L" => graphBranes G φ Floer.V2.Label.vertex
+local notation "m" u:max => MixedStageCompatibleCoreMap.ofStrip G u
+local notation "w" a:max u:max => (m u).straightened a
+local notation "planes" a:max u:max T:max => mixedStageCompatibleCoreSpatialPlanes G φ a (m u) T
+local notation "principal" a:max u:max A:max => mixedStageCompatibleCoreSpatialPrincipal G φ a (m u) A.complexStructure
+local notation "residual" a:max u:max A:max => mixedStageCompatibleCoreSpatialZerothResidual G φ a (m u) A.complexStructure
+local notation "Jr" a:max u:max => (mixedStageCompatibleCoreSpatialReferenceComplex G a (m u)).toLinearMap.toContinuousLinearMap
+
+local instance nativeSelectedFixedIndexExponent : Fact ((1 : ℝ≥0∞) ≤ 4) := ⟨by norm_num⟩
+
+/-- A retained witness of the EXISTING physical Fredholm-at theorem.
+The fields are actual tube/background/full-derivative data and its existing
+round-operator comparison, not a desired degree or energy certificate. -/
+structure NativeSelectedFredholmData (axes : Dt → Vec3)
+    {A : StripData σ} {stage : Finset E} {input output : mixedStageChord G A stage}
+    (u : Strip A input output) (δ : ℝ) where
+  transport : StripProductTransport (w axes u)
+  background : Point →ᵇ Jets
+  background_jet : ∀ z ∈ closedStrip,
+    background z = mixedStageCompatibleCoreSpatialJetAt G axes (m u) transport z
+  tube : SpatialStripTube Iₛ (M := Target) δ (planes axes u transport)
+  domain : Set Jets
+  domain_open : IsOpen domain
+  principal_smooth : ContDiffOn ℝ ∞ (principal axes u A) (domain ×ˢ ball (0 : Fibre) tube.radius)
+  residual_smooth : ContDiffOn ℝ ∞ (residual axes u A) (domain ×ˢ ball (0 : Fibre) tube.radius)
+  background_mem : background ∈ boundedCompositionDomain domain
+  tube_literal : tube.compactTube = mixedStageCompatibleCoreSpatialCompactTube G φ axes (m u) transport
+  map_zero : tube.map 0 = u.map
+  realized : (tube.spatialSectionChart background domain domain_open
+    (principal axes u A) (residual axes u A) principal_smooth residual_smooth A input output).SectionRealized
+      A input output L (nativeStageBrane stage)
+  derivative : HasFDerivAt
+    (tube.spatialSectionChart background domain domain_open
+      (principal axes u A) (residual axes u A) principal_smooth residual_smooth A input output).sectionMap
+    (tube.spatialLinearization background domain domain_open
+      (principal axes u A) (residual axes u A) principal_smooth residual_smooth) 0
+  fredholm : (tube.spatialLinearization background domain domain_open
+    (principal axes u A) (residual axes u A) principal_smooth residual_smooth).IsFredholm
+  index_eq_round : (tube.spatialLinearization background domain domain_open
+    (principal axes u A) (residual axes u A) principal_smooth residual_smooth).index =
+      (stripConstantPrincipal (Jr axes u) δ (planes axes u transport) 4).index
+  round_fredholm : (stripConstantPrincipal (Jr axes u) δ (planes axes u transport) 4).IsFredholm
+
+namespace NativeSelectedFredholmData
+
+variable {G φ} {axes : Dt → Vec3} {A : StripData σ} {stage : Finset E}
+  {input output : mixedStageChord G A stage} {u : Strip A input output} {δ : ℝ}
+  (C : NativeSelectedFredholmData G φ axes u δ)
+
+/-- The literal original full nonlinear native section chart. -/
+def chart : StripSectionChart A input output 4 δ :=
+  C.tube.spatialSectionChart C.background C.domain C.domain_open
+    (principal axes u A) (residual axes u A) C.principal_smooth C.residual_smooth A input output
+
+/-- The actual full operator on the unchanged completed moving-plane domain. -/
+def operator : StripW1p δ (planes axes u C.transport) 4 →L[ℝ] StripLp (E := Fibre) 4 :=
+  C.tube.spatialLinearization C.background C.domain C.domain_open
+    (principal axes u A) (residual axes u A) C.principal_smooth C.residual_smooth
+
+/-- This is an actual Fredholm operator index, not a selected integer. -/
+def index : ℤ := C.operator.index
+
+theorem operator_eq_chart_fderiv : C.operator = fderiv ℝ C.chart.sectionMap 0 :=
+  C.derivative.fderiv.symm
+
+theorem index_eq_chart_fderiv : C.index = (fderiv ℝ C.chart.sectionMap 0).index := by
+  rw [index, C.operator_eq_chart_fderiv]
+
+theorem chart_realized : C.chart.SectionRealized A input output L (nativeStageBrane stage) := C.realized
+
+theorem chart_map_zero : C.chart.map 0 = u.map := C.map_zero
+
+theorem chart_zero_mem_core : 0 ∈ C.chart.core := C.tube.zero_mem_core
+
+theorem chart_section_zero : C.chart.sectionMap 0 = 0 :=
+  C.tube.spatialSection_zero C.background C.domain C.domain_open
+    (principal axes u A) (residual axes u A) C.principal_smooth C.residual_smooth
+
+theorem operator_fredholm : C.operator.IsFredholm := C.fredholm
+
+end NativeSelectedFredholmData
+
+/-- The existing analytic producer supplies the package without any new
+physical, index-degree, or energy assumption. -/
+theorem nativeSelectedFredholmData_of_fredholmAt (axes : Dt → Vec3)
+    {A : StripData σ} {stage : Finset E} {input output : mixedStageChord G A stage}
+    (u : Strip A input output) (δ : ℝ)
+    (h : MixedStageCompatibleCoreFredholmAt G φ axes u δ) :
+    Nonempty (NativeSelectedFredholmData G φ axes u δ) := by
+  obtain ⟨T, b, hJet, S, U, hU, hG, hF, hBg, hTube, hMap, hReal, hFD, hFred, hIndex, hRound⟩ := h
+  exact ⟨{
+    transport := T
+    background := b
+    background_jet := hJet
+    tube := S
+    domain := U
+    domain_open := hU
+    principal_smooth := hG
+    residual_smooth := hF
+    background_mem := hBg
+    tube_literal := hTube
+    map_zero := hMap
+    realized := hReal
+    derivative := hFD
+    fredholm := hFred
+    index_eq_round := hIndex
+    round_fredholm := hRound }⟩
+
+/-- The actual determinant integer of two same-ended original maps is
+twice their original global graph-degree sum. No numerical identity is input. -/
+theorem nativeSelected_closedMaslov_eq_two_sum_graphDegree
+    {A : StripData σ} {stage : Finset E} {input output : mixedStageChord G A stage}
+    (u v : Strip A input output) :
+    mixedStageClosedDeterminantMaslov G φ (mixedStageClosedStripDifference G u v) =
+      2 * ∑ e : E, polygonDegrees G φ
+        (mixedStagePairClassMap G stage (u.polygonClass - v.polygonClass)) e := by
+  obtain ⟨a, b, hClass, hMaslov⟩ := exists_mixedStage_discClass_difference G φ u v
+  have hvec : polygonDegrees G φ
+      (mixedStagePairClassMap G stage (u.polygonClass - v.polygonClass)) =
+        vertexDegrees G φ a + stageDegrees stage b := by
+    rw [hClass, map_add, mixedStagePairClassMap_disc_lower, mixedStagePairClassMap_disc_upper,
+      map_add, polygonDegrees_disc, polygonDegrees_disc]
+    rfl
+  have hsum : (∑ e : E, polygonDegrees G φ
+      (mixedStagePairClassMap G stage (u.polygonClass - v.polygonClass)) e) =
+        (∑ e : E, vertexDegrees G φ a e) + ∑ e : E, stageDegrees stage b e := by
+    simp only [hvec, Pi.add_apply, Finset.sum_add_distrib]
+  rw [hMaslov, mixedStageDiscMaslov_none_eq_two_sum_vertexDegrees,
+    mixedStageDiscMaslov_some_eq_two_sum_stageDegrees, hsum]
+  ring
+
+/-- One interval precedes the compatible core and both strips. ANY actual
+operator packages at its unchanged weight have the true signed graph-degree
+difference and physical energy difference; equal actual indices give equal
+physical energy. No unrelated-chart invariance is assumed. -/
+theorem exists_nativeSelected_fixedIndexEnergy_comparison [Nonempty Dt] (axes : Dt → Vec3)
+    (hnd : ∀ stage : Finset E, NondegeneratePair (I₀ := Iᵥ) (I₁ := nativeStageModel stage)
+      (mixedStageRoundData axes) hω (vertexBraneParam G φ) (nativeStageParam stage)
+        (chordFlow (mixedStageRoundData axes) 0))
+    (hfinite : ∀ stage : Finset E, Finite (mixedStageChord G (mixedStageRoundData axes) stage)) :
+    ∃ ε > (0 : ℝ), ∀ (A : StripData σ),
+      A.hamiltonian = (mixedStageRoundData axes).hamiltonian →
+      (∀ stage, MixedStageCompatibleCoreRoundEnds G A stage) →
+      ∀ (stage : Finset E) (input output : mixedStageChord G A stage)
+        (u v : Strip A input output) (δ : ℝ), 0 < δ → δ < ε →
+        ∀ (C : NativeSelectedFredholmData G φ axes u δ) (D : NativeSelectedFredholmData G φ axes v δ),
+          C.index - D.index = 2 * ∑ e : E, polygonDegrees G φ
+            (mixedStagePairClassMap G stage (u.polygonClass - v.polygonClass)) e ∧
+          u.energy - v.energy = Real.pi * ((C.index - D.index : ℤ) : ℝ) ∧
+          (C.index = D.index → u.energy = v.energy) := by
+  obtain ⟨ε, hε, hRelative⟩ := exists_mixedStageRelativeCompatibleCoreIndex_eq_native G φ axes hnd hfinite
+  refine ⟨ε, hε, fun A hH hRound stage input output u v δ hδ hδε C D ↦ ?_⟩
+  let aEnd (positive : Bool) := (if positive then input else output).val chordStart
+  have hEnd (q : Strip A input output) (positive : Bool) (t : ChordInterval) :
+      (m q).straightened axes (if positive then chordFinish else chordStart, t) = aEnd positive := by
+    rw [MixedStageCompatibleCoreMap.straightened_ofStrip_eq axes hH q]
+    cases positive
+    · exact chordFlowStraightenedMap_atOutput hω q t
+    · exact chordFlowStraightenedMap_atInput hω q t
+  have hC := C.transport.certifiedTails_of_constantEnds aEnd (hEnd u)
+  have hD := D.transport.certifiedTails_of_constantEnds aEnd (hEnd v)
+  have hJu := mixedStageCompatibleCoreSpatialReferenceComplex_matrix G axes (m u)
+  have hJv := mixedStageCompatibleCoreSpatialReferenceComplex_matrix G axes (m v)
+  have hCu := C.round_fredholm
+  have hDv := D.round_fredholm
+  have hCi := C.index_eq_round
+  have hDi := D.index_eq_round
+  rw [hJu] at hCu hCi
+  rw [hJv] at hDv hDi
+  have hSign : C.index - D.index =
+      mixedStageClosedDeterminantMaslov G φ (mixedStageClosedStripDifference G u v) := by
+    change C.operator.index - D.operator.index = _
+    rw [hCi, hDi]
+    exact hRelative A hH hRound stage input output u v C.transport D.transport hC hD
+      δ hδ.le hδε hCu hDv
+  have hDegree := hSign.trans (nativeSelected_closedMaslov_eq_two_sum_graphDegree G φ u v)
+  have hEnergy := GraphCoefficients.SelectedEnergyDegree.mixedStage_energy_sub_eq_two_pi_mul_graphDegree
+    G φ (mixedStageCompatibleCore_nondegenerate G φ axes hH stage (hnd stage)) u v
+  have hCast : ((C.index - D.index : ℤ) : ℝ) =
+      2 * ((∑ e : E, polygonDegrees G φ
+        (mixedStagePairClassMap G stage (u.polygonClass - v.polygonClass)) e : ℤ) : ℝ) := by
+    exact_mod_cast hDegree
+  have hEnergyIndex : u.energy - v.energy = Real.pi * ((C.index - D.index : ℤ) : ℝ) := by
+    rw [hEnergy, hCast]
+    ring
+  refine ⟨hDegree, hEnergyIndex, ?_⟩
+  intro hSame
+  have hZero : u.energy - v.energy = 0 := by simpa only [hSame, sub_self, Int.cast_zero, mul_zero] using hEnergyIndex
+  exact sub_eq_zero.mp hZero
+
+/-- The full analytic witnesses exist for ALL actual strips of the same
+already selected datum, and the original positive weight is unchanged.
+This gives a nonvacuous actual-index criterion, not arbitrary supplied
+integers or a new selection of Hamiltonian/structure/height/endpoints. -/
+theorem exists_nativeSelected_fixedIndexEnergy [Nonempty Dt] (axes : Dt → Vec3)
+    (hnd : ∀ stage : Finset E, NondegeneratePair (I₀ := Iᵥ) (I₁ := nativeStageModel stage)
+      (mixedStageRoundData axes) hω (vertexBraneParam G φ) (nativeStageParam stage)
+        (chordFlow (mixedStageRoundData axes) 0))
+    (hfinite : ∀ stage : Finset E, Finite (mixedStageChord G (mixedStageRoundData axes) stage)) :
+    ∃ ε > (0 : ℝ), ∀ (A : StripData σ),
+      A.hamiltonian = (mixedStageRoundData axes).hamiltonian →
+      (∀ stage, MixedStageCompatibleCoreRoundEnds G A stage) →
+      ∀ (stage : Finset E) (input output : mixedStageChord G A stage)
+        (u v : Strip A input output) (δ : ℝ), 0 < δ → δ < ε →
+        Nonempty (NativeSelectedFredholmData G φ axes u δ) ∧
+        Nonempty (NativeSelectedFredholmData G φ axes v δ) ∧
+        (∀ (C : NativeSelectedFredholmData G φ axes u δ) (D : NativeSelectedFredholmData G φ axes v δ),
+          u.energy - v.energy = Real.pi * ((C.index - D.index : ℤ) : ℝ) ∧
+            (C.index = D.index → u.energy = v.energy)) ∧
+        (∀ (C D : NativeSelectedFredholmData G φ axes u δ), C.index = D.index) := by
+  obtain ⟨ε₀, hε₀, hCharts⟩ := exists_mixedStageCompatibleCore_uniform_fredholm_spatialSectionCharts G φ axes hnd hfinite
+  obtain ⟨ε₁, hε₁, hCompare⟩ := exists_nativeSelected_fixedIndexEnergy_comparison G φ axes hnd hfinite
+  refine ⟨min ε₀ ε₁, lt_min hε₀ hε₁, fun A hH hRound stage input output u v δ hδ hδε ↦ ?_⟩
+  have hδ₀ := hδε.trans_le (min_le_left ε₀ ε₁)
+  have hδ₁ := hδε.trans_le (min_le_right ε₀ ε₁)
+  refine ⟨nativeSelectedFredholmData_of_fredholmAt G φ axes u δ
+      (hCharts A hH hRound stage input output u δ hδ hδ₀),
+    nativeSelectedFredholmData_of_fredholmAt G φ axes v δ
+      (hCharts A hH hRound stage input output v δ hδ hδ₀),
+    fun C D ↦ ?_, fun C D ↦ ?_⟩
+  · exact (hCompare A hH hRound stage input output u v δ hδ hδ₁ C D).2
+  · have h := (hCompare A hH hRound stage input output u u δ hδ hδ₁ C D).1
+    have hZero : C.index - D.index = 0 := by
+      simpa only [sub_self, map_zero, Pi.zero_apply, Finset.sum_const_zero, mul_zero] using h
+    exact sub_eq_zero.mp hZero
+
+/-- The empty-edge graph has zero physical product form, hence zero
+original strip energy. This branch needs no Fredholm index premise,
+height choice, complex-structure specialization or nonempty dart type. -/
+theorem nativeSelected_energy_zero_of_isEmpty [IsEmpty E]
+    {A : StripData σ} {stage : Finset E} {input output : mixedStageChord G A stage}
+    (u : Strip A input output) : u.energy = 0 := by
+  have hDensity (z : Point) : stripDensity A u.map z = 0 := by
+    change (sphereProductForm Dt).eval₂ _ _ _ = 0
+    rw [sphereProductForm_eval]
+    exact Finset.sum_eq_zero fun d _ ↦ isEmptyElim d
+  simp only [Strip.energy, hDensity, integral_zero]
+
+/-- Explicit empty-graph complement to the nonempty relative-index API.
+No graph case is discarded when using equal-energy consequences. -/
+theorem nativeSelected_energy_eq_of_isEmpty [IsEmpty E]
+    {A : StripData σ} {stage : Finset E} {input output : mixedStageChord G A stage}
+    (u v : Strip A input output) : u.energy = v.energy := by
+  rw [nativeSelected_energy_zero_of_isEmpty G u, nativeSelected_energy_zero_of_isEmpty G v]
+
+end JainFirst.Pairwise

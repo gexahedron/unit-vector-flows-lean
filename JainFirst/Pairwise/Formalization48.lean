@@ -1,0 +1,70 @@
+module
+
+public import JainFirst.Pairwise.Formalization47
+public import JainFirst.Pairwise.CobordismFixedBoundaryFiniteJointCokernel
+public import JainFirst.Pairwise.CobordismFixedBoundaryFiniteJointNearbyDerivative
+public import JainFirst.Pairwise.CobordismFixedBoundaryFiniteJointSection
+public import JainFirst.Pairwise.CobordismFixedBoundaryFiniteJointZeroChart
+public import JainFirst.Pairwise.CobordismFixedBoundaryFiniteStateReadout
+public import JainFirst.Pairwise.CobordismFixedBoundaryFiniteTubeWindow
+public import JainFirst.Pairwise.MixedStageCobordismRelativeActualPhase
+public import JainFirst.Pairwise.MixedStageCobordismRelativePhaseAmbientDifference
+public import JainFirst.Pairwise.MixedStageCobordismRelativePhaseCompactMapReadback
+public import JainFirst.Pairwise.MixedStageCobordismRelativePhaseConnectedTrace
+public import JainFirst.Pairwise.MixedStageCobordismRelativePhaseCoordinates
+public import JainFirst.Pairwise.MixedStageCobordismRelativePhaseEmbeddedReadback
+public import JainFirst.Pairwise.MixedStageCobordismRelativePhaseKernel
+public import JainFirst.Pairwise.MixedStageCobordismRelativePhaseSelectedReturn
+public import JainFirst.Pairwise.MixedStageCobordismRelativePhaseTargetCoordinates
+public import JainFirst.Pairwise.MixedStageCobordismRelativePhaseTraceReadback
+public import JainFirst.Pairwise.MixedStageCobordismRelativePhaseWeightedMapRecovery
+public import JainFirst.Pairwise.TrineConcentrationBudget
+public import JainFirst.Pairwise.TrineConcentrationBudgetFinite
+public import JainFirst.Pairwise.TrineConcentrationBudgetInterior
+public import JainFirst.Pairwise.TrineHeightBrokenBoundaryFinite
+public import JainFirst.Pairwise.TrineHeightClosedChainIndex
+public import JainFirst.Pairwise.TrineHeightCriticalEnergyCompactness
+public import JainFirst.Pairwise.TrineHeightCriticalEnergyCompactnessBudget
+public import JainFirst.Pairwise.TrineHeightCriticalEnergyCompactnessDisc
+public import JainFirst.Pairwise.TrineHeightCrossCircleFinite
+public import JainFirst.Pairwise.TrineHeightCrossCircleSymmetry
+public import JainFirst.Pairwise.TrineHeightDiagonalIndexEnergy
+public import JainFirst.Pairwise.TrineHeightIndexOneCompactness
+public import JainFirst.Pairwise.TrineHeightIndexOneConcentration
+public import JainFirst.Pairwise.TrineHeightIndexTwoCompactness
+public import JainFirst.Pairwise.TrineHeightIndexTwoCompactnessSmooth
+public import JainFirst.Pairwise.TrineHeightIndexTwoOffDiagonalCompactness
+public import JainFirst.Pairwise.TrineHeightIndexTwoProfiles
+public import JainFirst.Pairwise.TrineHeightIndexTwoProfilesSelected
+public import JainFirst.Pairwise.TrineHeightProfileSmoothConvergence
+public import JainFirst.Pairwise.TrineHeightProfileSmoothConvergenceFlow
+public import JainFirst.Pairwise.TrineHeightProfileSmoothConvergenceHomogeneous
+public import JainFirst.Pairwise.TrineHeightRelativeChainIndex
+public import JainFirst.Pairwise.TrineHeightSelectedConcentrationBudget
+public import JainFirst.Pairwise.TrineHeightSelectedConcentrationBudgetChain
+public import JainFirst.Pairwise.TrineHeightSelectedEndpoints
+public import JainFirst.Pairwise.TrineHeightWholeBrokenPairsFinite
+public import JainFirst.Pairwise.TrineHeightWholeFibreFinite
+public import JainFirst.Pairwise.TrineKleinHilbertHeightConstructedFiniteVertex
+public import JainFirst.Pairwise.TrineKleinHilbertHeightCrossCircleFinite
+public import JainFirst.Pairwise.TrineKleinHilbertHeightWholeFibreFinite
+public import JainFirst.Pairwise.TrineSpatialClosedChainThom
+public import JainFirst.Pairwise.TrineSpatialClosedChainThomGeometry
+public import JainFirst.Pairwise.TrineSpatialRelativeChainThom
+public import JainFirst.Pairwise.TrineSpatialRelativeChainThomGeometry
+
+/-!
+# Formalization 48
+
+Unrestricted original index-one compactness and whole isolated-fibre
+finiteness for the prescribed-height pair, with sharp actual concentration
+budgets and genuine relative-chain energy-index calibration. Actual
+index-two sequences have original smooth one/two-level breaking or a
+single stationary boundary concentration at energy 2π. All physical
+operators, quotient carriers and integral classes are retained.
+
+The symmetric accepted datum constructs its complete finite native count
+carriers. The geometric square and gluing remain separate. Concurrent
+mixed-strip phase and joint-section sources are preserved unchanged.
+The manuscript and final finite-count proof route remain unchanged.
+-/
