@@ -79,8 +79,8 @@ theorem contDiffOn_rawStraightC_joint {γ : C(ChordInterval, D → UnitSphere)}
     (contMDiffOn_straightC_joint C Y hY)).contDiffOn
   apply contDiffOn_pi.2
   intro d
-  simpa only [Function.comp_apply, rawProj_sphereIncl] using
-    (rawProj d).contDiff.comp_contDiffOn hAmbient
+  exact ((rawProj d).contDiff.comp_contDiffOn hAmbient).congr
+    (fun p _ ↦ (rawProj_sphereIncl (stripMap (C.straightC (Y p.1)) p.2) d).symm)
 
 /-- Actual negative preglue raw coordinates, across both moving seams. -/
 theorem contDiffOn_negativeRawStraight_joint
@@ -133,8 +133,8 @@ theorem contDiffOn_rawSphereCoords_joint (Y : ℝ → C(Square, Target)) {N : �
     hY).contDiffOn
   apply contDiffOn_pi.2
   intro d
-  simpa only [Function.comp_apply, sphereProj_incl, sphereCoordsC_apply, stripMap] using
-    (sphereProj d).contDiff.comp_contDiffOn hAmbient
+  exact ((sphereProj d).contDiff.comp_contDiffOn hAmbient).congr
+    (fun p _ ↦ (sphereProj_incl (stripMap (Y p.1) p.2) d).symm)
 
 /-- Negative moving raw preglue coordinates are jointly smooth. -/
 theorem contDiffOn_negativeMovingRaw_joint

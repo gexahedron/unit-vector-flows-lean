@@ -90,9 +90,10 @@ theorem readoutFirstJet_eq_slice (f : C(Square, X))
     (hasFDerivAt_snd.hasFDerivWithinAt.prodMk hd)
   have hD := ((hH.differentiable (by simp))
     (q, z.2, stripMap f (z.1 + c, z.2))).hasFDerivAt.comp_hasFDerivWithinAt z hInput
-  apply Prod.ext rfl
-  rw [readoutFirstJet, readoutInputDerivative_eq]
-  exact (hD.fderivWithin (uniqueDiffOn_closedStrip_sections z hz)).symm
+  apply Prod.ext
+  · rfl
+  · rw [readoutFirstJet, readoutInputDerivative_eq]
+    exact (hD.fderivWithin (uniqueDiffOn_closedStrip_sections z hz)).symm
 
 /-- An exact exterior identity on an open region identifies the full actual
 jet with the explicit smooth-readout jet, not merely its value. -/

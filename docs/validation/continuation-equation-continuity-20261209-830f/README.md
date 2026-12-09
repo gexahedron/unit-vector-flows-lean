@@ -52,4 +52,14 @@ Checkpoint8 repairs the specific strip-domain, retained preglue, transpose-impor
 
 Checkpoint9 resolves the exact remaining conversion, derivative-application and notation diagnostics. The accompanying compact and moving independent reviews bind their full geometric routes and find no new final-paper hypothesis. A current-main recheck confirms the claimed action is unchanged from the saved original. Mathematical source reviews and incremental successes remain distinct from complete fresh proof/audit acceptance.
 
-The checkpoint9 supplement expands captured local type aliases in ten downstream variable-declaration blocks/files. The explicit types are exactly the previous alias expansions, and an independent diff check confirms every non-variable byte is unchanged. The two commits are published together before the next scoped run.
+The checkpoint9 supplement expands captured local type aliases in variable declarations in ten downstream files. The explicit types are exactly the previous alias expansions, and an independent diff check confirms every non-variable byte is unchanged. The two commits are published together before the next scoped run.
+
+## Sixth scoped hosted run
+
+[Run 48246463769](https://github.com/gexahedron/unit-vector-flows-lean/actions/runs/48246463769) checked head `27b7b2448766735033cc2752f4afc6f611060393` through integration `c5cc31415975c02f6341d46d625b3b8eb0937e22`, base `4648d55d05c15915c1e6da89091f560dbd264752`. Literal preglue continuity and actual compact-frame identities compiled without warnings. Preglue smoothness elaborated but was rejected for four deprecated names. Five roots failed in total, before fresh/audit checks; the warm cache was saved. The original packet, 68 inventory files and 57 owned source hashes were independently verified. All 14 original support files explicitly hashed in the mathematical reviews match this checked integration; the compiler and three original configurations also match, so no support-source drift was found.
+
+Checkpoint10 addresses only those specific readout, ambient-coordinate, moving-instance and deprecated-name diagnostics. The original geometric and paper contract remains unchanged, and full fresh proof/audit acceptance is still pending.
+
+## Checkpoint 10 repair scope
+
+The next candidate addresses only the five roots diagnosed by run 48246463769: deprecated membership lemmas in `PreglueSmooth`, explicit product extensionality in `FramesJetsReadout`, pointwise ambient readout equalities in `FramesRawJoint`, the original strip-to-continuation map equality in `MovingJetsFixed`, and a derived finite-dimensional jet-space instance in `MovingContinuity`. Existing theorem statements and geometric inputs are preserved. The local auxiliary instance will be included in the exhaustive actual-origin audit. Independent source reviews are included; compiler acceptance remains pending.

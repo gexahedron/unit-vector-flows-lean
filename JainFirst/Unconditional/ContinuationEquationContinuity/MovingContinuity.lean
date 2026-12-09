@@ -21,7 +21,7 @@ open scoped ContDiff Manifold Matrix.Norms.Operator
 
 namespace JainFirst.Unconditional.ContinuationEquationContinuity
 
-open JainFirst.Floer JainFirst.Floer.V4 JainFirst.Pairwise
+open JainFirst.Floer JainFirst.Floer.V4 JainFirst.Pairwise JainFirst.NativeInterface.V2
 open JainFirst.Unconditional.ContinuationBreakingPreglue
 open JainFirst.Unconditional.ContinuationBreakingFrames
 open JainFirst.Unconditional.StageGluing.Frames.Transport
@@ -96,6 +96,12 @@ local notation "Amb" => ((ℂ × (Vec3 × Vec3)) × (D → Vec3))
 local notation "Base" => CobordismFixedBoundaryFeatures Fibre Amb
 local notation "Feature" => (Point × (ℝ × Base))
 local notation "incl" => cobordismFixedBoundary_fullAmbientInclusion D
+
+local instance movingContinuityJetProper : ProperSpace (Feature × (Point →L[ℝ] Feature)) := by
+  let _ : FiniteDimensional ℝ (Fibre →L[ℝ] Amb) := ContinuousLinearMap.finiteDimensional
+  let _ : FiniteDimensional ℝ Feature := inferInstance
+  let _ : FiniteDimensional ℝ (Point →L[ℝ] Feature) := ContinuousLinearMap.finiteDimensional
+  exact FiniteDimensional.proper ℝ (Feature × (Point →L[ℝ] Feature))
 
 variable {r : ℝ} {hr : 0 < r} {W : NativeCylindricalTestWindow hr} {forward : Bool}
   {form : SmoothTwoForm

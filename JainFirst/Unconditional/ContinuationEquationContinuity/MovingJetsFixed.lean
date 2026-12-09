@@ -169,8 +169,8 @@ theorem movingTransportFeatures_derivative_tails :
       (fun q ↦ sphereProj i ((cobordismFixedBoundary_fullAmbientInclusion D) q))
       ((sphereProj i).contDiff.contMDiff.comp (cobordismFixedBoundary_fullAmbientInclusion D).contMDiff)
     cases positive <;> simpa only [Bool.not_false, Bool.not_true, Bool.false_eq_true,
-      if_false, if_true, Function.comp_apply, sphereProj_incl, sphereCoordsC_apply,
-      stripMap, a, rawPt] using h
+      ite_false, ite_true, Function.comp_apply, sphereProj_incl, sphereCoordsC_apply,
+      Strip.toContinuation_map, stripMap, a, rawPt] using h
   have hFace (t : ChordInterval) :
       sphereCoordsC u.map (if positive = true then chordFinish else chordStart, t) = a := by
     change sphereCoords (u.map (if positive = true then chordFinish else chordStart, t)) = a

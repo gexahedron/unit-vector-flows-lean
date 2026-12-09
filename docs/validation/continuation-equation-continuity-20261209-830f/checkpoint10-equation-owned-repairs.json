@@ -1,0 +1,308 @@
+{
+  "schema": "diagnostic-source-repair-review-830f/v1",
+  "checkpoint": "10 candidate",
+  "reviewer": "/root/equation_transport",
+  "review_date_utc": "2026-12-09T06:56:59.843466+00:00",
+  "hosted_run": 48246463769,
+  "checked_head": "27b7b2448766735033cc2752f4afc6f611060393",
+  "log_sha256": "25e7e0a1814b1cfac27ccb407cbec51c6d96eec8c49246c3ff0ba7b56cb6f521",
+  "diagnostic_index_sha256": "2e6a36931f31d5f6cadb2c45f5eabe1272b2858db6ac039feca0748d256d0e09",
+  "sources": [
+    {
+      "module": "JainFirst.Unconditional.ContinuationEquationContinuity.MovingJetsFixed",
+      "path": "JainFirst/Unconditional/ContinuationEquationContinuity/MovingJetsFixed.lean",
+      "before_sha256": "19f5d0c6136e819d562e16a8c595d2b651aadb41551abd7ece90bc1320182e48",
+      "after_sha256": "917eec8c851928114c152d497b11ff752c4b6e3d117434c8b00986a995deab0a",
+      "written_public_theorem_headers_unchanged": true,
+      "public_theorem_heads": [
+        "exists_zeroHStripEndJets",
+        "zeroHChord_readoutProfile",
+        "movingTransportFeatures_derivative_tails",
+        "movingTransportFeatures_jet_translation",
+        "movingTransportFeatures_jet_bound"
+      ],
+      "imports_unchanged": true,
+      "diagnostics": {
+        "source_sha256": "19f5d0c6136e819d562e16a8c595d2b651aadb41551abd7ece90bc1320182e48",
+        "source_in_owned_plan": true,
+        "errors": [
+          {
+            "line": 171,
+            "column": 23,
+            "message": "Type mismatch: After simplification, term"
+          }
+        ],
+        "warnings": [
+          {
+            "line": 172,
+            "column": 6,
+            "message": "`if_false` has been deprecated: Use `ite_false` instead"
+          },
+          {
+            "line": 172,
+            "column": 16,
+            "message": "`if_true` has been deprecated: Use `ite_true` instead"
+          }
+        ]
+      },
+      "diff": "--- MovingJetsFixed.before.lean\n+++ MovingJetsFixed.lean\n@@ -169,8 +169,8 @@\n       (fun q ↦ sphereProj i ((cobordismFixedBoundary_fullAmbientInclusion D) q))\n       ((sphereProj i).contDiff.contMDiff.comp (cobordismFixedBoundary_fullAmbientInclusion D).contMDiff)\n     cases positive <;> simpa only [Bool.not_false, Bool.not_true, Bool.false_eq_true,\n-      if_false, if_true, Function.comp_apply, sphereProj_incl, sphereCoordsC_apply,\n-      stripMap, a, rawPt] using h\n+      ite_false, ite_true, Function.comp_apply, sphereProj_incl, sphereCoordsC_apply,\n+      Strip.toContinuation_map, stripMap, a, rawPt] using h\n   have hFace (t : ChordInterval) :\n       sphereCoordsC u.map (if positive = true then chordFinish else chordStart, t) = a := by\n     change sphereCoords (u.map (if positive = true then chordFinish else chordStart, t)) = a\n"
+    },
+    {
+      "module": "JainFirst.Unconditional.ContinuationEquationContinuity.FramesRawJoint",
+      "path": "JainFirst/Unconditional/ContinuationEquationContinuity/FramesRawJoint.lean",
+      "before_sha256": "135ca2c46114004e5a0a036fe06e45b0df749a2e0e679116e917c8709861695e",
+      "after_sha256": "017b89473dbe3b9f3bce4f92daea5f39eee3bca01e6ead30c2bb5d38030f7681",
+      "written_public_theorem_headers_unchanged": true,
+      "public_theorem_heads": [
+        "contMDiffOn_straightC_joint",
+        "contDiffOn_rawStraightC_joint",
+        "contDiffOn_negativeRawStraight_joint",
+        "contDiffOn_positiveRawStraight_joint",
+        "contDiffOn_rawSphereCoords_joint",
+        "contDiffOn_negativeMovingRaw_joint",
+        "contDiffOn_positiveMovingRaw_joint",
+        "contMDiffOn_planarGaugePullbackCenter_joint",
+        "contDiffOn_movingAmbientPullback_joint"
+      ],
+      "imports_unchanged": true,
+      "diagnostics": {
+        "source_sha256": "135ca2c46114004e5a0a036fe06e45b0df749a2e0e679116e917c8709861695e",
+        "source_in_owned_plan": true,
+        "errors": [
+          {
+            "line": 82,
+            "column": 2,
+            "message": "Type mismatch: After simplification, term"
+          },
+          {
+            "line": 136,
+            "column": 2,
+            "message": "Type mismatch: After simplification, term"
+          }
+        ],
+        "warnings": []
+      },
+      "diff": "--- FramesRawJoint.before.lean\n+++ FramesRawJoint.lean\n@@ -79,8 +79,8 @@\n     (contMDiffOn_straightC_joint C Y hY)).contDiffOn\n   apply contDiffOn_pi.2\n   intro d\n-  simpa only [Function.comp_apply, rawProj_sphereIncl] using\n-    (rawProj d).contDiff.comp_contDiffOn hAmbient\n+  exact ((rawProj d).contDiff.comp_contDiffOn hAmbient).congr\n+    (fun p _ ↦ (rawProj_sphereIncl (stripMap (C.straightC (Y p.1)) p.2) d).symm)\n \n /-- Actual negative preglue raw coordinates, across both moving seams. -/\n theorem contDiffOn_negativeRawStraight_joint\n@@ -133,8 +133,8 @@\n     hY).contDiffOn\n   apply contDiffOn_pi.2\n   intro d\n-  simpa only [Function.comp_apply, sphereProj_incl, sphereCoordsC_apply, stripMap] using\n-    (sphereProj d).contDiff.comp_contDiffOn hAmbient\n+  exact ((sphereProj d).contDiff.comp_contDiffOn hAmbient).congr\n+    (fun p _ ↦ (sphereProj_incl (stripMap (Y p.1) p.2) d).symm)\n \n /-- Negative moving raw preglue coordinates are jointly smooth. -/\n theorem contDiffOn_negativeMovingRaw_joint\n"
+    },
+    {
+      "module": "JainFirst.Unconditional.ContinuationEquationContinuity.MovingContinuity",
+      "path": "JainFirst/Unconditional/ContinuationEquationContinuity/MovingContinuity.lean",
+      "before_sha256": "5ca2cb20793254e2a5829b76d8cbb691fbf981097863ba8e7af890cb1e709e61",
+      "after_sha256": "f97c5aa450ab508ed04d1998a7a8b9cf74aa3de9780ccc3b31136959968d0c3b",
+      "written_public_theorem_headers_unchanged": true,
+      "public_theorem_heads": [
+        "continuous_formulaRotationMatrix",
+        "continuous_formulaRotationMatrixMap",
+        "continuous_formulaRotationAlignments",
+        "continuous_negativeMovingMatrixMap",
+        "continuous_negativeMovingAlignments",
+        "continuous_negativeMovingFeatures",
+        "continuous_positiveMovingMatrixMap",
+        "continuous_positiveMovingAlignments",
+        "continuous_positiveMovingFeatures"
+      ],
+      "imports_unchanged": true,
+      "diagnostics": {
+        "source_sha256": "5ca2cb20793254e2a5829b76d8cbb691fbf981097863ba8e7af890cb1e709e61",
+        "source_in_owned_plan": true,
+        "errors": [
+          {
+            "line": 107,
+            "column": 43,
+            "message": "Unknown identifier `BraneData`"
+          },
+          {
+            "line": 127,
+            "column": 28,
+            "message": "failed to synthesize instance of type class"
+          },
+          {
+            "line": 128,
+            "column": 57,
+            "message": "failed to synthesize instance of type class"
+          },
+          {
+            "line": 129,
+            "column": 41,
+            "message": "failed to synthesize instance of type class"
+          },
+          {
+            "line": 134,
+            "column": 57,
+            "message": "failed to synthesize instance of type class"
+          },
+          {
+            "line": 135,
+            "column": 5,
+            "message": "failed to synthesize instance of type class"
+          },
+          {
+            "line": 139,
+            "column": 28,
+            "message": "failed to synthesize instance of type class"
+          },
+          {
+            "line": 140,
+            "column": 30,
+            "message": "failed to synthesize instance of type class"
+          },
+          {
+            "line": 141,
+            "column": 57,
+            "message": "failed to synthesize instance of type class"
+          },
+          {
+            "line": 142,
+            "column": 41,
+            "message": "failed to synthesize instance of type class"
+          },
+          {
+            "line": 147,
+            "column": 58,
+            "message": "failed to synthesize instance of type class"
+          },
+          {
+            "line": 148,
+            "column": 5,
+            "message": "failed to synthesize instance of type class"
+          },
+          {
+            "line": 154,
+            "column": 28,
+            "message": "failed to synthesize instance of type class"
+          },
+          {
+            "line": 154,
+            "column": 39,
+            "message": "failed to synthesize instance of type class"
+          },
+          {
+            "line": 155,
+            "column": 57,
+            "message": "failed to synthesize instance of type class"
+          },
+          {
+            "line": 157,
+            "column": 38,
+            "message": "failed to synthesize instance of type class"
+          },
+          {
+            "line": 161,
+            "column": 38,
+            "message": "failed to synthesize instance of type class"
+          },
+          {
+            "line": 166,
+            "column": 42,
+            "message": "failed to synthesize instance of type class"
+          },
+          {
+            "line": 197,
+            "column": 28,
+            "message": "failed to synthesize instance of type class"
+          },
+          {
+            "line": 198,
+            "column": 57,
+            "message": "failed to synthesize instance of type class"
+          },
+          {
+            "line": 199,
+            "column": 41,
+            "message": "failed to synthesize instance of type class"
+          },
+          {
+            "line": 204,
+            "column": 57,
+            "message": "failed to synthesize instance of type class"
+          },
+          {
+            "line": 205,
+            "column": 5,
+            "message": "failed to synthesize instance of type class"
+          },
+          {
+            "line": 209,
+            "column": 28,
+            "message": "failed to synthesize instance of type class"
+          },
+          {
+            "line": 210,
+            "column": 30,
+            "message": "failed to synthesize instance of type class"
+          },
+          {
+            "line": 211,
+            "column": 57,
+            "message": "failed to synthesize instance of type class"
+          },
+          {
+            "line": 212,
+            "column": 41,
+            "message": "failed to synthesize instance of type class"
+          },
+          {
+            "line": 217,
+            "column": 58,
+            "message": "failed to synthesize instance of type class"
+          },
+          {
+            "line": 218,
+            "column": 5,
+            "message": "failed to synthesize instance of type class"
+          },
+          {
+            "line": 224,
+            "column": 28,
+            "message": "failed to synthesize instance of type class"
+          },
+          {
+            "line": 224,
+            "column": 39,
+            "message": "failed to synthesize instance of type class"
+          },
+          {
+            "line": 225,
+            "column": 57,
+            "message": "failed to synthesize instance of type class"
+          },
+          {
+            "line": 227,
+            "column": 38,
+            "message": "failed to synthesize instance of type class"
+          },
+          {
+            "line": 231,
+            "column": 38,
+            "message": "failed to synthesize instance of type class"
+          },
+          {
+            "line": 236,
+            "column": 42,
+            "message": "failed to synthesize instance of type class"
+          }
+        ],
+        "warnings": []
+      },
+      "diff": "--- MovingContinuity.before.lean\n+++ MovingContinuity.lean\n@@ -21,7 +21,7 @@\n \n namespace JainFirst.Unconditional.ContinuationEquationContinuity\n \n-open JainFirst.Floer JainFirst.Floer.V4 JainFirst.Pairwise\n+open JainFirst.Floer JainFirst.Floer.V4 JainFirst.Pairwise JainFirst.NativeInterface.V2\n open JainFirst.Unconditional.ContinuationBreakingPreglue\n open JainFirst.Unconditional.ContinuationBreakingFrames\n open JainFirst.Unconditional.StageGluing.Frames.Transport\n@@ -96,6 +96,12 @@\n local notation \"Base\" => CobordismFixedBoundaryFeatures Fibre Amb\n local notation \"Feature\" => (Point × (ℝ × Base))\n local notation \"incl\" => cobordismFixedBoundary_fullAmbientInclusion D\n+\n+local instance movingContinuityJetProper : ProperSpace (Feature × (Point →L[ℝ] Feature)) := by\n+  let _ : FiniteDimensional ℝ (Fibre →L[ℝ] Amb) := ContinuousLinearMap.finiteDimensional\n+  let _ : FiniteDimensional ℝ Feature := inferInstance\n+  let _ : FiniteDimensional ℝ (Point →L[ℝ] Feature) := ContinuousLinearMap.finiteDimensional\n+  exact FiniteDimensional.proper ℝ (Feature × (Point →L[ℝ] Feature))\n \n variable {r : ℝ} {hr : 0 < r} {W : NativeCylindricalTestWindow hr} {forward : Bool}\n   {form : SmoothTwoForm\n"
+    }
+  ],
+  "repairs": {
+    "MovingJetsFixed": "Add the original public Strip.toContinuation_map equality to the explicit simp-only list; replace deprecated if_false/if_true names by ite_false/ite_true. The raw readout remains exactly the same original strip map.",
+    "FramesRawJoint": "Replace each unsuccessful whole-function simp with ContDiffOn.congr and the same public rawProj_sphereIncl/sphereProj_incl pointwise identity, reversed as required by congr. No smoothness input or conclusion changes; no definition visibility override.",
+    "MovingContinuity": "Open the existing NativeInterface.V2 namespace for BraneData. Supply the required local ProperSpace instance for the actual feature-jet space using ContinuousLinearMap.finiteDimensional and FiniteDimensional.proper, as in the original finite-dimensional construction. This derives the instance and adds no premise."
+  },
+  "new_auxiliary_declarations": [
+    "movingContinuityJetProper (local instance, proved from the original finite-dimensional fibre and ambient spaces)"
+  ],
+  "checks": {
+    "all_existing_public_theorem_headers_unchanged": true,
+    "all_existing_geometric_hypotheses_preserved": true,
+    "all_imports_unchanged": true,
+    "same_original_maps_and_transports": true,
+    "new_axiom_or_sorry": false,
+    "lean_invoked": false,
+    "compiler_acceptance": "Pending next hosted source checkpoint.",
+    "action_accepted": false
+  }
+}

@@ -1,0 +1,100 @@
+{
+  "schema": "independent-moving-repair-review-830f/v1",
+  "reviewer": "/root/gap_scout",
+  "implementation_author": "/root/equation_transport",
+  "created_utc": "2026-12-09T07:03:19.463405+00:00",
+  "status": "source review passed; hosted elaboration pending",
+  "checked_checkpoint9a_head": "27b7b2448766735033cc2752f4afc6f611060393",
+  "checked_run": "48246463769",
+  "diagnostic_index_sha256": "2e6a36931f31d5f6cadb2c45f5eabe1272b2858db6ac039feca0748d256d0e09",
+  "sources": [
+    {
+      "module": "JainFirst.Unconditional.ContinuationEquationContinuity.MovingContinuity",
+      "source": "JainFirst/Unconditional/ContinuationEquationContinuity/MovingContinuity.lean",
+      "checkpoint9a_sha256": "5ca2cb20793254e2a5829b76d8cbb691fbf981097863ba8e7af890cb1e709e61",
+      "reviewed_checkpoint10_sha256": "f97c5aa450ab508ed04d1998a7a8b9cf74aa3de9780ccc3b31136959968d0c3b",
+      "snapshot_matches_checked_diagnostic_source": true,
+      "exact_diff_independently_reproduced": true,
+      "existing_written_theorem_headers_unchanged": true,
+      "theorem_count": 9,
+      "imports_unchanged": true,
+      "diff_sha256": "ebbf23850e32b2da3e7b061bd58b8f5d95cd83f9afa7e42e2c78661fd558a56e"
+    },
+    {
+      "module": "JainFirst.Unconditional.ContinuationEquationContinuity.FramesRawJoint",
+      "source": "JainFirst/Unconditional/ContinuationEquationContinuity/FramesRawJoint.lean",
+      "checkpoint9a_sha256": "135ca2c46114004e5a0a036fe06e45b0df749a2e0e679116e917c8709861695e",
+      "reviewed_checkpoint10_sha256": "017b89473dbe3b9f3bce4f92daea5f39eee3bca01e6ead30c2bb5d38030f7681",
+      "snapshot_matches_checked_diagnostic_source": true,
+      "exact_diff_independently_reproduced": true,
+      "existing_written_theorem_headers_unchanged": true,
+      "theorem_count": 9,
+      "imports_unchanged": true,
+      "diff_sha256": "4919717f085272a12d675c7eb5c58874b79fda9dd880457878532027f4a1ce24"
+    },
+    {
+      "module": "JainFirst.Unconditional.ContinuationEquationContinuity.MovingJetsFixed",
+      "source": "JainFirst/Unconditional/ContinuationEquationContinuity/MovingJetsFixed.lean",
+      "checkpoint9a_sha256": "19f5d0c6136e819d562e16a8c595d2b651aadb41551abd7ece90bc1320182e48",
+      "reviewed_checkpoint10_sha256": "917eec8c851928114c152d497b11ff752c4b6e3d117434c8b00986a995deab0a",
+      "snapshot_matches_checked_diagnostic_source": true,
+      "exact_diff_independently_reproduced": true,
+      "existing_written_theorem_headers_unchanged": true,
+      "theorem_count": 5,
+      "imports_unchanged": true,
+      "diff_sha256": "70e969b44826d464a335546d90e50bdaba4366aa31208ffe1ca71d4bd76abfcf"
+    }
+  ],
+  "findings": [
+    {
+      "module": "MovingContinuity",
+      "finding": "The local movingContinuityJetProper instance proves ProperSpace of the exact full Feature x (Point ->L Feature) type using finite-dimensionality of the existing finite fibre, ambient and linear-map spaces. It supplies a derived Prop instance, changes no norm or metric, and adds no premise to any theorem. Both signed retained feature families and all existing proof bodies remain unchanged. Opening NativeInterface.V2 resolves the original BraneData name."
+    },
+    {
+      "module": "FramesRawJoint",
+      "finding": "Both unsuccessful whole-function simp steps are replaced by pointwise ContDiffOn.congr using the same original rawProj_sphereIncl and sphereProj_incl equalities. Their .symm direction matches the pinned congr API. The target functions remain the exact straightened raw compact map and the exact moving sphere projection at the original physical strip point; no new regularity assumption or coordinate surrogate appears."
+    },
+    {
+      "module": "MovingJetsFixed",
+      "finding": "The explicit Strip.toContinuation_map simp lemma identifies the same underlying strip map; it is the public rfl identity from the original ContinuationCore. Replacing deprecated if_true/if_false with ite_true/ite_false changes proof spelling only. The zero-Hamiltonian premise, original end jets, certified transport, tail directions, complete ambient derivative estimate, translation conclusion and global jet bound are unchanged."
+    }
+  ],
+  "supporting_sources": [
+    {
+      "path": "JainFirst/Unconditional/ContinuationBreakingFrames/BreakingSplice.lean",
+      "sha256": "f521d6080b41199329691571c84bd8eab8f74aff2f1401d283dd13709960cb8a",
+      "checked_fact": "rawProj_sphereIncl: the bounded linear raw projection of the original ambient inclusion equals the original raw sphere value."
+    },
+    {
+      "path": "JainFirst/Unconditional/ContinuationBreakingFrames/MovingFlow.lean",
+      "sha256": "e57132d6d4d0dbf2cb2b93a980fa18b4ecf79e668445c6b12c605011d13a9ab7",
+      "checked_fact": "sphereCoordsC and sphereProj_incl: the original moving sphere-coordinate readout is the same literal projection of the full physical ambient map."
+    },
+    {
+      "path": "JainFirst/Floer/ContinuationCore.lean",
+      "sha256": "c2294d791b65eaff5c7777537f5ffac9c66f037791c9866258ea1909648012a6",
+      "checked_fact": "Strip.toContinuation_map: converting the same strip to a continuation strip preserves its exact map by rfl."
+    },
+    {
+      "path": "JainFirst/Pairwise/CobordismFixedBoundaryRetraction.lean",
+      "sha256": "0421bec9c983359be1474a373a68601525ea691435cef3fdff64cb8a71be5825",
+      "checked_fact": "CobordismFixedBoundaryFeatures: the existing feature type is R x (ambient x (fibre ->L ambient)); the new ProperSpace proof uses precisely this type."
+    },
+    {
+      "path": "/workspace/scratch/c70ead4e90cf/jain-paper-gap/.lake/packages/mathlib/Mathlib/Analysis/Calculus/ContDiff/Defs.lean",
+      "sha256": "9456d037f62f55a47370838f885d9055a14541c982a46d7059262493c9294c27",
+      "checked_fact": "ContDiffOn.congr requires the new function value to equal the old function value, so both reversed projection identities have the correct orientation."
+    }
+  ],
+  "scope_checks": {
+    "existing_written_theorem_headers_unchanged": 23,
+    "all_three_import_lists_unchanged": true,
+    "no_new_mathematical_hypothesis": true,
+    "same_original_geometric_objects": true,
+    "source_edited_by_reviewer": false,
+    "lean_executed_by_reviewer": false,
+    "remote_writes_by_reviewer": false,
+    "kernel_acceptance_claimed": false
+  },
+  "validation_boundary": "This is an independent exact-source and mathematical-delta review. It does not certify compiler acceptance, a fresh build, an axiom audit or action completion. No paper mismatch was identified by these repairs."
+}
