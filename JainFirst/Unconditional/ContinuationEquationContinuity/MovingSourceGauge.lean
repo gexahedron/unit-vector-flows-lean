@@ -111,7 +111,9 @@ theorem nonempty_sourceGauge_ofMovingTrace
     cases b
     · change (∀ w, projector0 ((f R (stripParameter s, chordStart)).2.2)
           (projector0 ((f R (stripParameter s, chordStart)).2.2) w) =
-          projector0 ((f R (stripParameter s, chordStart)).2.2) w) ∧ _
+          projector0 ((f R (stripParameter s, chordStart)).2.2) w) ∧
+          (∀ w, projector0 ((f R (stripParameter s, chordStart)).2.2) w = w ↔
+            w ∈ planes R R.property false s)
       rw [hFeature, hPlanes]
       have h := hExact₀ (v R) (Fr R R.property) (stripParameter s, chordStart)
         (h₀ (stripParameter s)).choose (h₀ (stripParameter s)).choose_spec
@@ -119,7 +121,9 @@ theorem nonempty_sourceGauge_ofMovingTrace
       exact ⟨h.2.1, h.2.2⟩
     · change (∀ w, projector1 ((f R (stripParameter s, chordFinish)).2.2)
           (projector1 ((f R (stripParameter s, chordFinish)).2.2) w) =
-          projector1 ((f R (stripParameter s, chordFinish)).2.2) w) ∧ _
+          projector1 ((f R (stripParameter s, chordFinish)).2.2) w) ∧
+          (∀ w, projector1 ((f R (stripParameter s, chordFinish)).2.2) w = w ↔
+            w ∈ planes R R.property true s)
       rw [hFeature, hPlanes]
       have h := hExact₁ (v R) (Fr R R.property) (stripParameter s, chordFinish)
         (h₁ (stripParameter s)).choose (h₁ (stripParameter s)).choose_spec

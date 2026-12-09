@@ -174,7 +174,7 @@ theorem exists_straightenedEndpoint_rawProfile
         (W.ψ.open_source.mem_nhds (hp ▸ W.hx)))
   have hS : Set.prod (univ : Set ℝ) Width = Floer.closedStrip := by
     ext z
-    simp [Floer.closedStrip]
+    simp [Set.prod, Floer.closedStrip]
   obtain ⟨B₀, hB₀, h₀⟩ := hJets 0
   obtain ⟨B₁, hB₁, h₁⟩ := hJets 1
   let B := B₀ + B₁ + 1

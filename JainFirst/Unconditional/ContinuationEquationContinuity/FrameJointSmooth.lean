@@ -1,6 +1,7 @@
 module
 
 public import JainFirst.Unconditional.ContinuationEquationContinuity.FramesSplice
+public import JainFirst.Unconditional.ContinuationBreakingFrames.BreakingSplice
 
 /-!
 # Joint smoothness of the literal normalized frame formula

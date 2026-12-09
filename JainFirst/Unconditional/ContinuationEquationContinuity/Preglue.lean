@@ -41,7 +41,9 @@ theorem continuous_straight {γ : C(ChordInterval, M)}
     (C : ChordFlowCoordinates P L₀ L₁ γ V) (m : C(Square, M)) :
     Continuous (C.straight m) :=
   C.back_smooth.continuous.comp
-    (continuous_snd.prodMk (SpatialStripTube.continuous_stripMap m))
+    (continuous_snd.prodMk (m.continuous.comp
+      ((Floer.continuous_stripParameter.comp continuous_fst).prodMk
+        (continuous_projIcc.comp continuous_snd))))
 
 section Negative
 
@@ -108,12 +110,14 @@ theorem continuous_negativeBreakingPreglue :
     ((continuous_subtype_val.div_const 2).neg.add continuous_const)
     (fun R z _ hz ↦ by
       rw [C.negativeFormula_left w.map u.map hz, stripMap_compactStripShift]
-      rfl)
+      congr 1
+      exact Prod.ext rfl (add_zero _))
     (fun _ z _ hz ↦ C.negativeFormula_right w.map u.map hz)
   apply h.congr
   intro p
   have hc := (B.at_length p.1 p.1.property).continuous_raw
-  simp only [negativeBreakingPreglue, hc, ↓reduceDIte, ContinuousMap.coe_mk, negativeRaw]
+  change negativeRaw C w u p.1 p.2 = negativeBreakingPreglue C w u p.1 p.2
+  rw [negativeBreakingPreglue, dif_pos hc]
 
 end Negative
 
@@ -188,7 +192,8 @@ theorem continuous_positiveBreakingPreglue :
   apply h.congr
   intro p
   have hc := (B.at_length p.1 p.1.property).continuous_raw
-  simp only [positiveBreakingPreglue, hc, ↓reduceDIte, ContinuousMap.coe_mk, positiveRaw]
+  change positiveRaw C w u p.1 p.2 = positiveBreakingPreglue C w u p.1 p.2
+  rw [positiveBreakingPreglue, dif_pos hc]
 
 end Positive
 

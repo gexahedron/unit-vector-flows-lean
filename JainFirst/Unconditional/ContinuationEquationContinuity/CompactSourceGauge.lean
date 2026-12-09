@@ -112,7 +112,9 @@ theorem nonempty_sourceGauge_ofCompactTrace
     cases b
     · change (∀ v, projector0 ((f R (stripParameter s,chordStart)).2)
           (projector0 ((f R (stripParameter s,chordStart)).2) v) =
-          projector0 ((f R (stripParameter s,chordStart)).2) v) ∧ _
+          projector0 ((f R (stripParameter s,chordStart)).2) v) ∧
+          (∀ v, projector0 ((f R (stripParameter s,chordStart)).2) v = v ↔
+            v ∈ planes R R.property false s)
       rw [hFeature, hPlanes]
       have h := hExact₀ (P R) (Fr R R.property) (stripParameter s,chordStart)
         (h₀ (stripParameter s)).choose (h₀ (stripParameter s)).choose_spec
@@ -120,7 +122,9 @@ theorem nonempty_sourceGauge_ofCompactTrace
       exact ⟨h.2.1,h.2.2⟩
     · change (∀ v, projector1 ((f R (stripParameter s,chordFinish)).2)
           (projector1 ((f R (stripParameter s,chordFinish)).2) v) =
-          projector1 ((f R (stripParameter s,chordFinish)).2) v) ∧ _
+          projector1 ((f R (stripParameter s,chordFinish)).2) v) ∧
+          (∀ v, projector1 ((f R (stripParameter s,chordFinish)).2) v = v ↔
+            v ∈ planes R R.property true s)
       rw [hFeature, hPlanes]
       have h := hExact₁ (P R) (Fr R R.property) (stripParameter s,chordFinish)
         (h₁ (stripParameter s)).choose (h₁ (stripParameter s)).choose_spec

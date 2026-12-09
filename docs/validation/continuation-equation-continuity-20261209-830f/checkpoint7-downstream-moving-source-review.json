@@ -1,0 +1,92 @@
+{
+  "review_kind": "Read-only downstream review of concrete prior failure patterns",
+  "source_checkpoint": "cd867431d9c20548f24f2960dfebad2f3dadefa7",
+  "reviewed_sources": [
+    {
+      "module": "MovingContinuity",
+      "path": "JainFirst/Unconditional/ContinuationEquationContinuity/MovingContinuity.lean",
+      "sha256": "8d396a5d12b8f92f822b32492bf2e1acb24d8b589592ea297084f0df15643d72",
+      "lines": 250,
+      "read_only": true
+    },
+    {
+      "module": "MovingJetsFixed",
+      "path": "JainFirst/Unconditional/ContinuationEquationContinuity/MovingJetsFixed.lean",
+      "sha256": "e699216dbe1d4fc0c851262f8889f79e63c53033ee2c14707aecaf917e200cfd",
+      "lines": 221,
+      "read_only": true
+    },
+    {
+      "module": "MovingSourceGauge",
+      "path": "JainFirst/Unconditional/ContinuationEquationContinuity/MovingSourceGauge.lean",
+      "sha256": "4f24fb264f1cba5a64f161e4f7aa32c116057e5ed090953b3ff575b1173d705f",
+      "lines": 137,
+      "read_only": true
+    },
+    {
+      "module": "MovingEquationContinuity",
+      "path": "JainFirst/Unconditional/ContinuationEquationContinuity/MovingEquationContinuity.lean",
+      "sha256": "e2c790558ad8779cca2c84323f21737d23e1be09e168a82474121eefdefb393e",
+      "lines": 196,
+      "read_only": true
+    },
+    {
+      "module": "MovingClass",
+      "path": "JainFirst/Unconditional/ContinuationEquationContinuity/MovingClass.lean",
+      "sha256": "ebeabe1dc64d282b040c2bd7d8023f2e41a78997a18f8b12cda447a70d6c7309",
+      "lines": 105,
+      "read_only": true
+    },
+    {
+      "module": "MovingPaper",
+      "path": "JainFirst/Unconditional/ContinuationEquationContinuity/MovingPaper.lean",
+      "sha256": "7ae042387805cddb35859d7aef66792155605ac06ba4c475e7607c2a42d227a8",
+      "lines": 291,
+      "read_only": true
+    }
+  ],
+  "concerns": [
+    {
+      "module": "MovingJetsFixed",
+      "source_sha256": "e699216dbe1d4fc0c851262f8889f79e63c53033ee2c14707aecaf917e200cfd",
+      "kind": "Concrete repeated notation elaboration cause",
+      "lines": [
+        41,
+        144,
+        153,
+        161,
+        182,
+        185
+      ],
+      "finding": "The local parameterized tail notation repeats the same if-filter notation that produced the checkpoint5 FramesJetsFixed letMVar/quotation-precheck error. All uses expand to the literal same Bool-selected atTop/atBot filter. Independently also identified by gap_scout.",
+      "suggested_minimal_repair": "Remove the local tail notation and replace each use with (if positive = true then (atTop : Filter ℝ) else atBot), as already done in FramesJetsFixed.",
+      "edit_applied": false
+    },
+    {
+      "module": "MovingJetsFixed",
+      "source_sha256": "e699216dbe1d4fc0c851262f8889f79e63c53033ee2c14707aecaf917e200cfd",
+      "kind": "Concrete repeated derivative-function presentation mismatch",
+      "lines": [
+        196,
+        199,
+        200
+      ],
+      "finding": "hD is formed directly from T.matrixMap_smooth, whose function is fun z => T.matrixMap (stripParameter z.1, chordParameter z.2); the rewrite target is the product with stripMap T.matrixMap. This repeats the exact MovingJetsBound checkpoint5 line103 rewrite mismatch. MovingJetsBound and FramesJetsFixed now first type the matrix differentiability/smoothness as stripMap T.matrixMap.",
+      "suggested_minimal_repair": "Introduce hTs : DifferentiableWithinAt ℝ (stripMap T.matrixMap) closedStrip (s,t) from matrixMap_smooth before forming the product derivative, preserving the same original full derivative.",
+      "edit_applied": false
+    }
+  ],
+  "checks": {
+    "proof_only_section_parameters": "MovingContinuity includes certificate/q₀/hY/hR/hκ and each signed hFormula; MovingJetsFixed includes hH/hCert/hEnds. All other reviewed theorem proof inputs appear explicitly in their declarations or referenced types; no further evident missing include found.",
+    "Type_valued_existential_elimination": "No recurrence found. Existential/Nonempty case splits in these six sources occur within proposition-valued theorem proofs. MovingContinuousFramesOf is a proposition definition.",
+    "defining_imports": "RotationField.matrixMap, sphereCoordsC, movingAssemble/movingAmbientFrame, moving gauge pullback, Strip.toContinuation and StripDomain are exposed by their actual defining modules. No additional unambiguous opaque-definition candidate found beyond the literal derivative rewrite presentation above.",
+    "norms": "MovingContinuity and MovingJetsFixed explicitly open Matrix.Norms.Operator, matching RotationField and certified transport APIs. The source-gauge boundary operators use continuous-linear-map operator norms. No separate evident Pi/operator norm mismatch found in these six sources.",
+    "remaining_five_modules": "No additional concrete same-cause concern found; this is source review, not a compilation claim."
+  },
+  "validation": {
+    "no_source_edits": true,
+    "no_Lean_process_started": true,
+    "hosted_diagnostics_still_required": true,
+    "action_acceptance_claimed": false
+  }
+}

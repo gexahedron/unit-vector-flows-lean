@@ -1,0 +1,60 @@
+{
+  "schema": "diagnostic-source-repair-review-830f/v1",
+  "checkpoint": "8 candidate",
+  "reviewer": "/root/equation_transport",
+  "scope": "Authorized exact source-gauge repairs only; reviewer authored these proof edits.",
+  "diagnostic": {
+    "run_id": 48242804339,
+    "checked_pr_head": "cd867431d9c20548f24f2960dfebad2f3dadefa7",
+    "integration_commit": "3524c03b3f73a9a4999fdde3a4aa12941641d3db",
+    "log_path": "/home/agent/jain-830f/hosted/run-48242804339/unpacked/run/logs/incremental.log",
+    "log_sha256": "56ae05801a7d10b6b324dd17b037500c0267a5343500e44c8a049cbb3ff9ee5f",
+    "locations": {
+      "CompactSourceGauge": [
+        120,
+        128
+      ],
+      "MovingSourceGauge": [
+        119,
+        127
+      ]
+    },
+    "cause": "The Bool branch change spelled out only the projector-idempotence conjunct and left the fixed-space conjunct as _. Consequently hFeature rewrote the explicit projector feature in the first conjunct but the second still contained projector false/true (f R (..., projectorWidth false/true)); the exact projector theorem had the native cobordismFixedBoundaryFeature instead."
+  },
+  "repair": "Spell out the fixed-space conjunct with the same projector0/projector1, actual feature projection and original retained planes in each Bool branch. The existing hFeature and hPlanes rewrites now reach both conjuncts. No change to projector choices, trace witnesses, geometry, hypotheses, conclusions or imported modules.",
+  "sources": [
+    {
+      "module": "JainFirst.Unconditional.ContinuationEquationContinuity.CompactSourceGauge",
+      "path": "JainFirst/Unconditional/ContinuationEquationContinuity/CompactSourceGauge.lean",
+      "before_sha256": "42ed88dfbc63e3af65b78dab1979e6c8fa62da16b168003b792a7324cc116c72",
+      "after_sha256": "58dc1cef4d80cf354516aee8bcb2bf13a48dc1de4f3caf9650df183ad03b378e",
+      "public_declaration_names": [
+        "stripMap_projectorWidth",
+        "nonempty_sourceGauge_ofCompactTrace"
+      ],
+      "public_statement_and_all_input_prefix_byte_identical": true,
+      "diff": "--- CompactSourceGauge.before.lean\n+++ CompactSourceGauge.lean\n@@ -112,7 +112,9 @@\n     cases b\n     · change (∀ v, projector0 ((f R (stripParameter s,chordStart)).2)\n           (projector0 ((f R (stripParameter s,chordStart)).2) v) =\n-          projector0 ((f R (stripParameter s,chordStart)).2) v) ∧ _\n+          projector0 ((f R (stripParameter s,chordStart)).2) v) ∧\n+          (∀ v, projector0 ((f R (stripParameter s,chordStart)).2) v = v ↔\n+            v ∈ planes R R.property false s)\n       rw [hFeature, hPlanes]\n       have h := hExact₀ (P R) (Fr R R.property) (stripParameter s,chordStart)\n         (h₀ (stripParameter s)).choose (h₀ (stripParameter s)).choose_spec\n@@ -120,7 +122,9 @@\n       exact ⟨h.2.1,h.2.2⟩\n     · change (∀ v, projector1 ((f R (stripParameter s,chordFinish)).2)\n           (projector1 ((f R (stripParameter s,chordFinish)).2) v) =\n-          projector1 ((f R (stripParameter s,chordFinish)).2) v) ∧ _\n+          projector1 ((f R (stripParameter s,chordFinish)).2) v) ∧\n+          (∀ v, projector1 ((f R (stripParameter s,chordFinish)).2) v = v ↔\n+            v ∈ planes R R.property true s)\n       rw [hFeature, hPlanes]\n       have h := hExact₁ (P R) (Fr R R.property) (stripParameter s,chordFinish)\n         (h₁ (stripParameter s)).choose (h₁ (stripParameter s)).choose_spec\n"
+    },
+    {
+      "module": "JainFirst.Unconditional.ContinuationEquationContinuity.MovingSourceGauge",
+      "path": "JainFirst/Unconditional/ContinuationEquationContinuity/MovingSourceGauge.lean",
+      "before_sha256": "4f24fb264f1cba5a64f161e4f7aa32c116057e5ed090953b3ff575b1173d705f",
+      "after_sha256": "e29728e7d15013457f1f98b491f0744c101a7eefd295d765b49eb051f4c5f2bf",
+      "public_declaration_names": [
+        "nonempty_sourceGauge_ofMovingTrace"
+      ],
+      "public_statement_and_all_input_prefix_byte_identical": true,
+      "diff": "--- MovingSourceGauge.before.lean\n+++ MovingSourceGauge.lean\n@@ -111,7 +111,9 @@\n     cases b\n     · change (∀ w, projector0 ((f R (stripParameter s, chordStart)).2.2)\n           (projector0 ((f R (stripParameter s, chordStart)).2.2) w) =\n-          projector0 ((f R (stripParameter s, chordStart)).2.2) w) ∧ _\n+          projector0 ((f R (stripParameter s, chordStart)).2.2) w) ∧\n+          (∀ w, projector0 ((f R (stripParameter s, chordStart)).2.2) w = w ↔\n+            w ∈ planes R R.property false s)\n       rw [hFeature, hPlanes]\n       have h := hExact₀ (v R) (Fr R R.property) (stripParameter s, chordStart)\n         (h₀ (stripParameter s)).choose (h₀ (stripParameter s)).choose_spec\n@@ -119,7 +121,9 @@\n       exact ⟨h.2.1, h.2.2⟩\n     · change (∀ w, projector1 ((f R (stripParameter s, chordFinish)).2.2)\n           (projector1 ((f R (stripParameter s, chordFinish)).2.2) w) =\n-          projector1 ((f R (stripParameter s, chordFinish)).2.2) w) ∧ _\n+          projector1 ((f R (stripParameter s, chordFinish)).2.2) w) ∧\n+          (∀ w, projector1 ((f R (stripParameter s, chordFinish)).2.2) w = w ↔\n+            w ∈ planes R R.property true s)\n       rw [hFeature, hPlanes]\n       have h := hExact₁ (v R) (Fr R R.property) (stripParameter s, chordFinish)\n         (h₁ (stripParameter s)).choose (h₁ (stripParameter s)).choose_spec\n"
+    }
+  ],
+  "verification": {
+    "source_diff_reviewed": true,
+    "public_statement_prefixes_unchanged": true,
+    "same_trace_witnesses": true,
+    "same_choose_and_choose_spec_expressions": true,
+    "new_axiom_or_sorry": false,
+    "lean_invoked": false,
+    "compiler_acceptance": "Pending hosted checkpoint8; this report is source inspection only.",
+    "action_accepted": false
+  }
+}

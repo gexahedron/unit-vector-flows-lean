@@ -38,7 +38,6 @@ local notation "Square" => (ChordInterval × ChordInterval)
 local notation "Point" => (ℝ × ℝ)
 local notation "S₀" => Floer.closedStrip
 local notation "Width" => Icc (0 : ℝ) 1
-local notation "tail" b => (if b = true then (atTop : Filter ℝ) else atBot)
 
 section ZeroHEnds
 
@@ -141,7 +140,7 @@ include hH hCert hEnds
 derivative tails. Both the planar derivative and every certified sphere
 transport derivative are included in this single operator-norm statement. -/
 theorem movingTransportFeatures_derivative_tails :
-    ∀ positive : Bool, ∀ ε > (0 : ℝ), ∀ᶠ s in tail positive, ∀ t ∈ Width,
+    ∀ positive : Bool, ∀ ε > (0 : ℝ), ∀ᶠ s in (if positive = true then (atTop : Filter ℝ) else atBot), ∀ t ∈ Width,
       ‖fderivWithin ℝ (stripMap (movingTransportFeatures u.map T)) S₀ (s, t)‖ ≤ ε := by
   intro positive ε hε
   obtain ⟨rate, hRate, hEnd⟩ := hEnds (!positive)
@@ -150,7 +149,7 @@ theorem movingTransportFeatures_derivative_tails :
     cases positive <;> simpa [g] using hEnd
   have hAmbient := zeroHChord_readoutProfile hH u.toContinuation g (!positive) hJets
     incl (cobordismFixedBoundary_fullAmbientInclusion D).contMDiff
-  have hAmbient' : ∃ A > (0 : ℝ), ∀ᶠ s in tail positive, ∀ t ∈ Width,
+  have hAmbient' : ∃ A > (0 : ℝ), ∀ᶠ s in (if positive = true then (atTop : Filter ℝ) else atBot), ∀ t ∈ Width,
       DifferentiableWithinAt ℝ (fun z ↦ incl (stripMap u.map z)) S₀ (s, t) ∧
       ‖incl (stripMap u.map (s, t)) - incl (g.val chordStart)‖ +
         ‖fderivWithin ℝ (fun z ↦ incl (stripMap u.map z)) S₀ (s, t)‖ ≤
@@ -158,7 +157,7 @@ theorem movingTransportFeatures_derivative_tails :
     cases positive <;> simpa using hAmbient
   obtain ⟨A, hA, hAmb⟩ := hAmbient'
   let a := sphereCoords (g.val chordStart)
-  have hRaw (i : Bool ⊕ D) : ∃ B > (0 : ℝ), ∀ᶠ s in tail positive, ∀ t ∈ Width,
+  have hRaw (i : Bool ⊕ D) : ∃ B > (0 : ℝ), ∀ᶠ s in (if positive = true then (atTop : Filter ℝ) else atBot), ∀ t ∈ Width,
       DifferentiableWithinAt ℝ (fun z ↦ ofLp (stripMap (sphereCoordsC u.map) z i : Vec3))
         S₀ (s, t) ∧
       ‖ofLp (stripMap (sphereCoordsC u.map) (s, t) i : Vec3) - ofLp (a i : Vec3)‖ +
@@ -179,10 +178,10 @@ theorem movingTransportFeatures_derivative_tails :
     · change sphereCoords (u.map (chordFinish, t)) = sphereCoords (x.val chordStart)
       rw [u.atInput, JainFirst.Native.Gluing.chord_constant_of_zeroHamiltonian P hH x t]
   have hρ := cobordismFixedBoundary_exponentialMatrixRate_tendsto hRate positive
-  have hρ₀ : ∀ᶠ s in tail positive, 0 ≤ Real.exp (-rate * |s|) :=
+  have hρ₀ : ∀ᶠ s in (if positive = true then (atTop : Filter ℝ) else atBot), 0 ≤ Real.exp (-rate * |s|) :=
     Eventually.of_forall fun _ ↦ Real.exp_nonneg _
   obtain ⟨-, B, hB, hMatrix⟩ := T.exists_certified_end_C1 hCert positive hFace hρ hρ₀ hRaw
-  have hsmall : ∀ᶠ s in tail positive, (A + B) * Real.exp (-rate * |s|) < ε := by
+  have hsmall : ∀ᶠ s in (if positive = true then (atTop : Filter ℝ) else atBot), (A + B) * Real.exp (-rate * |s|) < ε := by
     have h := hρ.const_mul (A + B)
     rw [mul_zero] at h
     exact (tendsto_order.1 h).2 ε hε
@@ -193,9 +192,10 @@ theorem movingTransportFeatures_derivative_tails :
   have hTd : ‖fderivWithin ℝ (stripMap T.matrixMap) S₀ (s, t)‖ ≤
       B * Real.exp (-rate * |s|) :=
     (le_add_of_nonneg_left (norm_nonneg _)).trans (hM t ht)
-  have hD := ((hs t ht).1.hasFDerivWithinAt.prodMk
-    (T.matrixMap_smooth.differentiableOn (by simp) (s, t) ht).hasFDerivWithinAt).fderivWithin
-      (uniqueDiffOn_closedStrip_sections _ ht)
+  have hTs : DifferentiableWithinAt ℝ (stripMap T.matrixMap) S₀ (s, t) :=
+    (T.matrixMap_smooth.differentiableOn (by simp)) (s, t) ht
+  have hD := ((hs t ht).1.hasFDerivWithinAt.prodMk hTs.hasFDerivWithinAt).fderivWithin
+    (uniqueDiffOn_closedStrip_sections _ ht)
   change ‖fderivWithin ℝ (fun z ↦ (incl (stripMap u.map z), stripMap T.matrixMap z)) S₀ (s, t)‖ ≤ ε
   rw [hD, ContinuousLinearMap.opNorm_prod, Prod.norm_def]
   exact max_le (by nlinarith [Real.exp_nonneg (-rate * |s|)])

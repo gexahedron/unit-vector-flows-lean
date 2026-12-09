@@ -2,6 +2,7 @@ module
 
 public import JainFirst.Unconditional.ContinuationEquationContinuity.FramesJetsReadout
 import all JainFirst.Floer.V4.PairExistence.StripProductTransport
+import all JainFirst.Floer.StripDomain
 public import JainFirst.Unconditional.ContinuationBreakingFrames.Assembly
 
 /-!
@@ -48,10 +49,14 @@ variable {form : SmoothTwoForm (sphereProductModel D) (D → UnitSphere)}
 /-- Raw position and actual certified transport of an arbitrary fixed strip. -/
 def straightTransportFeatures (m : C(Square, D → UnitSphere))
     (T : StripProductTransport (C.straightC m)) : C(Square, Raw × Rot) :=
-  ⟨fun q ↦ ((fun d ↦ ofLp (C.straightC m q d : Vec3)), T.matrixMap q),
-    (continuous_pi fun d ↦ (PiLp.continuous_ofLp 2 (fun _ : Fin 3 ↦ ℝ)).comp
-      (continuous_subtype_val.comp ((continuous_apply d).comp (C.straightC m).continuous))).prodMk
-      T.matrixMap.continuous⟩
+  ⟨fun q ↦ ((fun d ↦ ofLp (C.straightC m q d : Vec3)), T.matrixMap q), by
+    apply Continuous.prodMk
+    · apply continuous_pi
+      intro d
+      have hd : Continuous (fun q : Square ↦ (C.straightC m q d : Vec3)) :=
+        continuous_subtype_val.comp ((continuous_apply d).comp (C.straightC m).continuous)
+      exact (PiLp.continuous_ofLp 2 (fun _ : Fin 3 ↦ ℝ)).comp hd
+    · exact T.matrixMap.continuous⟩
 
 theorem contDiffOn_straightTransportFeatures (m : C(Square, D → UnitSphere))
     (hm : ContMDiffOn 𝓘(ℝ, Point) (sphereProductModel D) ∞ (stripMap m) Floer.closedStrip)
