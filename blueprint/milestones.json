@@ -4982,7 +4982,7 @@
       "assumptions": "Q is S at its original local packet, or P(s) of the selected member at the retained weight, every stage s, ∅ included. In the native geometry of Q this is the finiteness of Floer.V2.StableEnds D_Q J μ ![l₀, l₁] (unaryInputs x) y, that is of Floer.V2.PositiveBroken (isolated points of D_Q.Moduli, read through unaryConfigurationModuliHomeomorph) and of Floer.V2.StationaryBubbles. Nothing is claimed about which faces are limits."
     },
     {
-      "status": "open",
+      "status": "proved",
       "legacyId": "ordinary-low-dimensional-compactification",
       "group": "Ordinary strips and minimal discs",
       "paper": "s3",
@@ -4992,17 +4992,24 @@
       "statement": "For every required pair Q with its native geometry D_Q (ordinary-low-dimensional-compactification--native-geometry), all chords x, y of Q and every sequence (u_m) of unary configurations of D_Q from x to y: if (u_m) FullConverges to the full building assigned to a point c and to the full building assigned to a point c′ of the compactified index-two set of Q from x to y — to an index-two quotient point its one-level strip-chain building, to a rigid broken pair its positive face building (positiveFaceBuilding), to a minimal-disc face its building of ordinary-low-dimensional-compactification--disc-face-buildings — then c = c′.",
       "needs": [
         "ordinary-low-dimensional-compactification--native-geometry",
-        "ordinary-low-dimensional-compactification--disc-face-buildings"
+        "ordinary-low-dimensional-compactification--disc-face-buildings",
+        "collar-coverage--disc-native-convergence",
+        "collar-coverage--stage-slice-closeness",
+        "collar-coverage--trine-slice-closeness"
       ],
       "files": [
+        "JainFirst/Unconditional/NativeLimitUniqueness/Main.lean",
+        "JainFirst/Unconditional/NativeLimitUniqueness/FamilyConsumers.lean",
+        "JainFirst/Unconditional/NativeLimitUniqueness/Assembly.lean",
+        "JainFirst/Unconditional/NativeLimitUniqueness/Consumer.lean",
+        "JainFirst/Unconditional/NativeLimitUniqueness/Audit.lean",
         "JainFirst/NativeInterface/V2/Boundary.lean",
         "JainFirst/Unconditional/Extraction/StripChain.lean",
         "JainFirst/Unconditional/Extraction/PositiveFaceBuildings.lean",
         "JainFirst/Unconditional/Gluing/CollarAcceptance.lean",
-        "JainFirst/Unconditional/Gluing/CollarAssembly.lean",
-        "JainFirst/Pairwise/NativeCylindricalIndexTwoBoundaryGlobalCompactification.lean"
+        "JainFirst/Unconditional/Gluing/CollarAssembly.lean"
       ],
-      "evidence": "Open. Formed with FullConverges (JainFirst/NativeInterface/V2/Boundary.lean), stripChainBuilding (JainFirst/Unconditional/Extraction/StripChain.lean), positiveFaceBuilding (JainFirst/Unconditional/Extraction/PositiveFaceBuildings.lean) and the minimal-disc face buildings. It is the uniqueness conjunct of FibreConvergence (JainFirst/Unconditional/Gluing/CollarAcceptance.lean), an open hypothesis of the collar route there, and the hypothesis on unique limits of FaceCollars.exists_compactification (JainFirst/Unconditional/Gluing/CollarAssembly.lean). The cylindrical analog is the triple of uniqueness theorems used by exists_actual_selected_cylindrical_indexTwo_compactification (JainFirst/Pairwise/NativeCylindricalIndexTwoBoundaryGlobalCompactification.lean): unbroken limits, broken against unbroken, and broken limits, in strip-level form. Missing: the whole statement for FullConverges.",
+      "evidence": "Formalized for every retained ordinary stage, including the empty stage, and the original local-trine family. Main.stage_limit_uniqueness, base_limit_uniqueness and trine_limit_uniqueness prove the full designated FullConverges statement; their direct corollaries retain the original configurations, complete chords, integral class and published assembled assignments. Consumer.nativeConv_unique and FamilyConsumers.stage_nativeConv_uniqueness, base_nativeConv_uniqueness and trine_nativeConv_uniqueness also compare the different configuration lifts allowed by the actual nativeConv consumer through original physical source translations. The six geometric comparisons cover all nine ordered cases, and the closed contracts construct carrier nonemptiness from the first source point. Exact proof 48d2cf79ff4e0394e1ade73797eb36e80d83b733 passed all 29 fresh strict roots and the exhaustive 28-origin audit (114 required public heads; 183 declarations, including 61 private declarations; only propext, Classical.choice and Quot.sound). The separate hosted evidence review and independent original-contract review accepted this exact proof. Evidence and source bindings: evidence/native-limit-uniqueness-ba51/acceptance.json. This establishes the uniqueness conjunct; extraction, existence of limits and the remaining compactification obligations retain their own statuses.",
       "assumptions": "Q is S or P(s), every stage s, ∅ included, with the retained data; the assignment of buildings is the one of the parent (the published positive face buildings, the stationary ones of --disc-face-buildings). The statement is the uniqueness hypothesis of FaceCollars.exists_compactification on the points of the compactified set: it contains the uniqueness of native limits and the injectivity of the assignment on buildings that are limits of some sequence, but not the injectivity on buildings that are no limit (a separate clause of CompactificationFibreAcceptance). No existence of limits is claimed."
     },
     {
