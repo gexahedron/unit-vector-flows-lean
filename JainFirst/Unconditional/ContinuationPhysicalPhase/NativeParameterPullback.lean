@@ -130,6 +130,7 @@ theorem nativeParameterPullback_continuousOn
     (T (f p.1.val)).map
       ((G.gauge (nativeGaugeParameterInclusion f hf b G p.1)).sourceEquiv δ hδ 4 p.2)
   rw [nativeGaugeParameterInclusion_gauge f hf b G p.1]
+  rfl
 
 /-- The native C0 projection of the original local equation contract
 pulls back with exactly its existing positive radius and the preimage
