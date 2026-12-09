@@ -118,7 +118,7 @@ theorem exists_uniform_centre_frame_bound (A : FixedCoefficients incl F) :
     intro q hq x hx
     exact W.readout_tube q hq x (by simpa only [W.tube_radius] using hx)
   have h := hBound δ W.planes W.tube (stripMap W.features)
-    (fun q _ ↦ W.features_mem _) hRead z hz v
+    (fun q _ ↦ W.features_mem (stripParameter q.1, chordParameter q.2)) hRead z hz v
   simpa only [← hFrame, hCentre] using h
 
 /-- Transfer an eventual ambient physical residual estimate to the exact

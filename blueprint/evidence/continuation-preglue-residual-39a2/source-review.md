@@ -1,0 +1,214 @@
+# Independent source review: continuation preglue residual
+
+Reviewer: agent `/root/gap_scout`, session `39a2a626808e`.
+
+Action: `continuation-maps--breaking-preglue-error`, compared with the original
+action record preserved in `original-action.json`.
+
+Status: source review only. These findings do not certify Lean elaboration,
+dependency provenance, the exhaustive axiom audit, or acceptance of the action.
+Those checks are pending. The reviewer authored `Core.lean`, `Compact.lean` and
+`Moving.lean`; this report does **not** represent independent review of those
+three files.
+
+## Coordinate transfer
+
+Independently reviewed `CoordinateJets.lean` and its invoked first-jet and
+cutoff APIs against their source definitions.
+
+The input is the established end-jet statement for the complete Hamiltonian
+chord. Orders zero and one provide the value discrepancy and the discrepancy
+of actual within-strip derivatives. The proof does not treat the chord as a
+constant path. In particular, its frozen time derivative is retained.
+
+The auxiliary ambient map is `(t, inclusion(map(s,t)))`, and the frozen curve
+is `(t, inclusion(chord(t)))`. The time coordinates cancel in their value and
+derivative differences. The existing relative first-jet composition theorem
+therefore applies with precisely the given rate. There is no halving or other
+loss of that rate in this transfer.
+
+The inverse-flow/chart readout is smoothly extended from a neighborhood of the
+compact graph of the whole chord. The proof constructs a cutoff that is one
+near that graph. It proves that the global extension agrees with the literal
+original chart composed with the original inverse flow at sufficiently late
+tail points. The resulting equality is a germ within the original closed
+strip, so it identifies both the values and the actual within-strip first
+derivatives, including at the two boundary edges.
+
+The frozen readout is zero on the whole closed width by `C.back_chord` and
+`C.center_zero`. Its within-strip derivative is then zero by equality on the
+closed strip and the standard within-derivative congruence theorem. This is
+the required cancellation of the full frozen first jet.
+
+The argument assumes only the smoothness of the full chord already contained
+in `HamiltonianChord.property.2.2.1`; this was checked directly against
+`Floer/StripCore.lean`. The actual chord-flow identity comes from the same
+retained `ChordFlowCoordinates`. No additional chord, flow, chart, map or
+rate is selected. The auxiliary extension changes none of them.
+
+The inspected APIs have the required shapes: the cutoff supplies an open
+neighborhood on which it is one, its support lies in the readout domain, the
+cutoff multiplication globalizes the smooth map, `opNorm_prod` gives the
+product norm of the derivative pair, and `fderivWithin_congr'` and
+`EventuallyEq.fderivWithin_eq_of_mem` identify the frozen and actual jets.
+No concrete API mismatch was found by this source inspection. Elaboration is
+still required.
+
+## Original-weight suppliers
+
+Independently reviewed `EndJets.lean` and `Paper.lean`.
+
+`EndpointRateSupplier` applies to a strip for an arbitrary continuation datum
+that is exactly the original endpoint datum on the specified collar. Thus it
+also applies to the autonomous component viewed through `Strip.toContinuation`.
+For a negative breaking it pairs the continuation output end with the
+autonomous input end; for a positive breaking it pairs the continuation input
+end with the autonomous output end. These are the correct opposite ends for
+the original splice conventions.
+
+The two supplied rates are replaced by their minimum. The proof shows that
+the minimum is still positive and strictly larger than the original weight.
+The end-jet inequalities weaken to this common rate using `|s| >= 0`. The
+maps, endpoint data and full chord paths remain unchanged.
+
+The paper supplier enumerates precisely the nine existing constructors:
+ordinary, compact physical, compact final, ordinary-to-incoming,
+incoming-to-ordinary, selected compact, ordinary-to-selected-incoming,
+selected-incoming-to-ordinary, and selected moving. The ordinary all-stage
+supplier includes the protected empty stage. The selected compact suppliers
+use the original `Q.data pm i` and `Q.data pp i`.
+
+For the moving constructor the datum is literally `retainedData hQ W p s b`.
+The outgoing and incoming rate witnesses use the two original buffered
+profiles, and the original family collar identities assign them to the two
+ends according to the actual `forward` flag. The incoming admissibility
+condition is taken from the constructor's own `he`. The original
+`OriginalPacketCylindricalWeight` supplies all these witnesses, at the same
+weight. There is no extra residual-decay premise.
+
+## Retained frame and norm transfer
+
+Independently reviewed `Frame.lean`, `Norm.lean`, `Window.lean`, and the relevant original
+`FramedSectionAt` / `BreakingFrameFamily` fields.
+
+The ambient comparison differentiates the actual retained readout identity
+in the fibre variable. `tube_frame_symm` identifies that fibre derivative
+with the inverse of the actual native frame. Compactness of the fixed
+feature set and injectivity of the vertical readout derivative give one
+inverse norm bound before the neck, centre map or per-neck frame is chosen.
+This does not require an equality between two different nonlinear tubes.
+
+`section_zero_norm_le` uses `sectionMap_zero_ae` for the same retained
+`sectionMap`. Its weight remains `exp(delta * |s|)`, centred at the original
+source coordinate. The ambient-to-frame comparison does not select another
+frame family. The final generic norm theorem quantifies over the supplied
+`T` and every proof that `R >= T.start`.
+
+The window calculation uses exactly the closed longitudinal interval of
+width two and the open transverse interval of width one. Its measure for
+the restricted original strip measure is two, independent of the window
+centre. On this window `|s| <= R/2 + 1`; the original weight contributes
+`exp(delta) * exp(delta*R/2)`. The unweighted rate `exp(-rate*R/2)` therefore
+leaves precisely `exp(-(rate-delta)*R/2)`, with the fixed additional norm
+factor `2^(1/4)`. No translated weight or enlarged support is used.
+
+Consequently this leg of the proof concerns the original restored completed
+equation, rather than only an auxiliary coordinate residual. It also remains
+applicable to a later admissible retained family selected for neck continuity.
+It does not assume or establish the separate full-fibre naturality contract
+needed by the phase-slice work.
+
+## Final all-nine statement
+
+Independently reviewed the completed `Main.lean` against
+`ContinuationBreakingFrames/Paper.lean`, the exact moving-collar declarations,
+and the original action record.
+
+`ResidualDecay` has the required order of quantifiers: there exist a positive
+exponent and a positive constant, followed by an eventual assertion over the
+neck length, followed by every proof of admissibility of that neck. The norm
+is literally the `StripLp 4` norm of `(T.frames R hR).sectionMap 0`. Its positive
+constant is stronger than the original nonnegative-constant requirement.
+The eventual assertion is nonvacuous for sufficiently large necks because
+`T.start` is one fixed real number.
+
+The negative generic theorem uses the continuation component's output tail
+at negative infinity and the autonomous component's input tail at positive
+infinity. The positive theorem uses the opposite pair. Each reads the same
+full matched chord `x` and its original smoothness property. The coordinate
+constants are enlarged to their sum, while the actual common rate is retained.
+Passing from `exp(-rate*|s|)` to its two signed forms uses only eventual
+`s >= 0` or `s <= 0`. The final exponent is `(rate - delta)/2` and is strictly
+positive by the original surplus rate.
+
+`CompactResidualBounds` and `MovingResidualBounds` each quantify both signs,
+all outer and matched chords, and all continuation/autonomous component pairs.
+They refer to the sections of the supplied retained family. The compact and
+moving generic proofs require finite-dimensional chart targets explicitly;
+the actual paper targets are the canonical finite-dimensional coordinate
+spaces in the existing `RetainedPaperFrames` definition.
+
+`PaperResidualBounds` enumerates all nine original constructors and quantifies
+every member of each stored continuation family. `paperResidualBounds` takes
+only the original packet weight, original problem, and given retained family.
+It discharges the rate suppliers with `paperRateSuppliers`, and the two exact
+collars with the actual stored family collar identities. The moving branch
+uses the original buffered window and its exact tracks, with the original
+forward flag. The nested positivity projection was checked against the
+definitions: `OriginalPacketCylindricalWeight` contains `EndTupleWeight`,
+whose false-end component begins with `0 < delta`.
+
+The theorem does not retain coordinate-tail, physical-residual, frame-bound,
+or new weight hypotheses. Its universal quantifier over the given original
+family also covers admissible families subsequently selected for continuity.
+`retainedPaperResidualBounds` specializes it to the literal existing
+`retainedPaperFrames` expression, rather than choosing a replacement family.
+
+No original-contract mismatch was identified in this independent source
+review of `Main.lean`. Kernel elaboration and executable audits remain
+necessary. The physical cancellation and splice estimates in the reviewer's
+own three modules require a different reviewer.
+
+## Explicit thresholds and audit source
+
+Independently reviewed `Consumer.lean`. `CentreEstimate` fixes the positive
+exponent, nonnegative constant, and a threshold at least `T.start` before
+quantifying the neck. `ResidualDecay.centreEstimate` takes the maximum of
+the original start and the eventual-bound threshold. The original section
+and every proof of its validity remain unchanged. `ResidualDecay.mono`
+uses the original `BreakingFrameFamily.mono`, which changes only the start
+and feeds the composed validity proof to exactly the original frames. The
+same exponent and constant survive that allowed threshold increase.
+
+The audit source was also inspected. Its inventory includes all eleven
+implementation origins and all fifty-eight required named public heads. It
+checks public visibility, actual owner, declaration kind and closed types,
+and enumerates every actual-origin declaration, including private and
+generated declarations, for recursive standard-three axiom checking.
+It prints public types and origin/axiom records. Five copied diagnostic
+messages retained another lane's name; the parent was asked to correct that
+cosmetic residue. This is inspection of the gate's source, not a report that
+the gate has run successfully. Fresh exact-source execution and the final
+repository manifest attachment remain separate acceptance requirements.
+
+No manuscript mismatch was found in the independently reviewed components.
+This statement is limited to the source components listed here and does not
+promote the original action from Open.
+
+## Reviewed source snapshots
+
+SHA-256 values at this checkpoint:
+
+| File in `JainFirst/Unconditional/ContinuationPreglueResidual/` | SHA-256 |
+| --- | --- |
+| `CoordinateJets.lean` | `5c37020ed4baf8d5671d332ddeee9916a29ecefbf9baa90764b45ca34514e23d` |
+| `EndJets.lean` | `6a7a465dbd93cb781cb66eb09d6585b9b9abddcb0cc99151697444a3719e9eb3` |
+| `Paper.lean` | `7f086802d9854b5fba4418493a858ef3f8afa8f252f05fd1fe585ba90c219ead` |
+| `Frame.lean` | `69e9c8039e471b456eed2c6dd906f1829f5f1d7871c9c6c3451cb293184679cc` |
+| `Norm.lean` | `e6efd4e8029362dbfbae0d63de7ed85879c48a85be6aa68eb69de4954a2c3dd3` |
+| `Main.lean` | `9f70ccc50e71b2eb98935733836b85cc3d18379a47fc718dedfcabf88d6f0f83` |
+| `Consumer.lean` | `63a864cbe3c53554eddfb0ed5c12a2768a87e4ada2bc75acaa94c1841f8699dd` |
+| `Window.lean` | `6d39e20838bb1d0615b0a7e5fcbd53b16ec1e733ec39de7260b529b6fc4be209` |
+
+Subsequent source changes need review against this checkpoint; these hashes
+are source identifiers, not build receipts.
