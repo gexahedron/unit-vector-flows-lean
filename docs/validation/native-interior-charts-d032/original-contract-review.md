@@ -298,3 +298,45 @@ must be the eighteenth implementation origin in the exhaustive audit and
 must pass fresh strict compilation with the inherited seventeen origins.
 This verdict does not assert that compilation or final evidence review has
 already succeeded.
+
+## Independent audit-source and base-bridge checks
+
+The reviewer also read `AuditD032.lean` at SHA256
+`b3a8bd7c57d7874b874b49755152d40586a05e640ce5fc8738c01ea27a9a7733`
+and `audit-inventory-d032.json` at SHA256
+`450498fc7f8af9d88f15ae5a2035876d7c0d40de0263a55599225cf67bb8c782`.
+The 18 implementation-file hashes match the actual reviewed files. The
+inventory has 48 distinct required public heads: 28 theorems, 18 definitions,
+one inductive declaration and its constructor. All six consumer theorems
+are explicitly included as the eighteenth origin. Eighteen public defining
+bodies are required, including the three strata, class predicates,
+homeomorphisms, combined retained application, and named local instances.
+
+The audit checks actual module ownership, public export visibility,
+declaration kind, and closed elaborated types. It separately enumerates all
+actual-origin declarations from the full imported environment, including
+private/generated declarations, and rejects any recursively used axiom
+outside `propext`, `Classical.choice`, and `Quot.sound`. It records complete
+public type and selected definition-body renderings and rejects finite-budget
+ellipsis. The source and inventory are suitable for the intended exhaustive
+audit. These are checks of audit source and static inventory consistency;
+the actual compiled audit transcript is still required.
+
+A closer examination of the empty-stage dependency bridge found no hidden
+isolation or rank-one assumption. Although `BaseRankUpper` imports the older
+single-moving-factor rank module, it uses
+`exists_originalBaseKernelInjection_to_activeFactors`, which allows all
+nonstationary vertex factors, including several or none. It sums their
+original retained indices. The old `baseExterior_ker_finrank_le_one` theorem
+and its isolation hypothesis are not used in that all-index conclusion.
+The auxiliary zero-weight stationary model only proves that a stationary
+factor's weighted value readout vanishes; it does not change the weight of
+the physical operator or the moving factors.
+
+The general dense-core transfer used here is supported by a proved norm
+bound for the joint derivative/value map: Fredholmness and onto-ness give a
+bounded right inverse, finite-dimensionality controls the kernel through
+the injective value readout, and consequently the joint map has closed
+range. Core transport extends into that closed range and then yields the
+required injective kernel maps. No unproved Sobolev equivalence, uniform
+first-derivative frame bound, or operator conjugacy is assumed at this step.

@@ -147,9 +147,19 @@ run_cmd do
     `JainFirst.Unconditional.NativeInteriorCharts.retainedSelectedInteriorHomeomorphisms,
     `JainFirst.Unconditional.NativeInteriorCharts.stage_native_class_subspace,
     `JainFirst.Unconditional.NativeInteriorCharts.classwiseLocalIntervalHomeomorph]
+  unless contractDefinitions.size == 18 do
+    throwError "Native interior-stratum expanded-definition inventory changed"
+  let mut seenContractDefinitions : Array Name := #[]
   for contractName in contractDefinitions do
+    if seenContractDefinitions.contains contractName then
+      throwError m!"Duplicate native interior-stratum contract definition: {contractName}"
+    seenContractDefinitions := seenContractDefinitions.push contractName
     unless required.any (fun row ↦ row.1 == contractName && row.2.2 == "definition") do
       throwError m!"Native interior-stratum contract definition is absent from required inventory: {contractName}"
+  for (name, _, kind) in required do
+    if kind == "definition" then
+      unless contractDefinitions.contains name do
+        throwError m!"Native interior-stratum required definition lacks expanded body: {name}"
   let kindOf : ConstantInfo → String := fun info ↦ match info with
     | .axiomInfo _ => "axiom"
     | .defnInfo _ => "definition"
