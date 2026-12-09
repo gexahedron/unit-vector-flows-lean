@@ -1,0 +1,64 @@
+name: Continuation smooth recovery claim release blob bfe9
+on:
+  push:
+    branches: [codex/continuation-smooth-recovery-integrate-20261209-bfe9]
+    paths: ['.github/workflows/continuation-smooth-recovery-coordination-bfe9.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publish-immutable-claim-blob:
+    if: github.repository == 'gexahedron/unit-vector-flows-lean' && github.event_name != 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Replace only the accepted lane's own paragraph and publish an immutable blob
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          python3 - <<'PYTHON'
+          import base64, hashlib, json, os, urllib.request
+          repo = 'gexahedron/unit-vector-flows-lean'
+          assert os.environ['GITHUB_REPOSITORY'] == repo
+          baseline_main = 'bf57128ff962c3c8e2f1f21390b0fabcc20dc1a1'
+          baseline_blob = '9c562266615853860270b47dc6104abb3d1a9e0c'
+          replacement = "Completed Codex continuation smooth-recovery lane (9 Dec, session `bfe99ba5fb3e`): proof COMPLETE; claim RELEASED for exactly `continuation-maps--breaking-smooth-recovery` ([PR #142](https://github.com/gexahedron/unit-vector-flows-lean/pull/142), [claim #141](https://github.com/gexahedron/unit-vector-flows-lean/issues/141)). The original action is Conditional solely on `continuation-maps--breaking-coherent-corrections`. For all nine original paper constructors, every stored member, both breaking signs and both moving directions, the accepted implication gives physical closed-strip smoothness, the full original boundary including all four corners, complete endpoint chord paths and uniform limits for the same supplied restored preglue zeros, frame families, weight, literal maps and threshold. Accepted proof `84a38cf7e411084a7c2b0c036bb61591786d3087` passed [run 48297215790](https://github.com/gexahedron/unit-vector-flows-lean/actions/runs/48297215790): ten fresh roots, nine implementation origins, 180 actual-origin declarations including 107 private declarations, and 22 required public heads with complete types and kinds; recursive axioms are confined to `propext`, `Classical.choice` and `Quot.sound` (Std3). Source-qualified imported caches were reused; all owned roots were freshly checked. Independent original-contract and executable-evidence reviews are accepted. See the [accepted verification](../docs/validation/continuation-smooth-recovery-20261209-bfe9/verification.md) and [final independent review](../docs/validation/continuation-smooth-recovery-20261209-bfe9/author-independent-contract-review.md). The coherent producer, physical-equation, energy and all other gaps retain their existing owners."
+          headers = {'Authorization': 'Bearer ' + os.environ['GH_TOKEN'],
+              'Accept': 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28',
+              'User-Agent': 'jain-bfe9-own-claim-blob'}
+          def api(path, body=None):
+              assert path.startswith('/repos/' + repo + '/git/blobs')
+              data = None if body is None else json.dumps(body).encode()
+              h = dict(headers)
+              if data is not None:
+                  h['Content-Type'] = 'application/json'
+              request = urllib.request.Request('https://api.github.com' + path,
+                  data=data, headers=h, method='GET' if body is None else 'POST')
+              with urllib.request.urlopen(request, timeout=90) as response:
+                  return json.load(response)
+          def git_sha(raw):
+              return hashlib.sha1(b'blob ' + str(len(raw)).encode() + b'\0' + raw).hexdigest()
+          original = api('/repos/' + repo + '/git/blobs/' + baseline_blob)
+          assert original['sha'] == baseline_blob and original['encoding'] == 'base64'
+          before = base64.b64decode(original['content'])
+          assert git_sha(before) == baseline_blob
+          text = before.decode('utf-8')
+          prefix = 'Active Codex continuation smooth-recovery lane (9 Dec, session `bfe99ba5fb3e`'
+          matches = [p for p in text.split('\n\n') if p.startswith(prefix)]
+          assert len(matches) == 1 and text.count(matches[0]) == 1
+          after_text = text.replace(matches[0], replacement, 1)
+          assert after_text.replace(replacement, 'OWN') == text.replace(matches[0], 'OWN')
+          after = after_text.encode('utf-8')
+          expected = git_sha(after)
+          result = api('/repos/' + repo + '/git/blobs',
+              {'encoding': 'base64', 'content': base64.b64encode(after).decode()})
+          assert result['sha'] == expected
+          report = {'path': 'blueprint/coordination.md', 'mainBaseline': baseline_main,
+              'beforeGitBlob': baseline_blob, 'afterGitBlob': expected,
+              'afterSha256': hashlib.sha256(after).hexdigest(), 'afterBytes': len(after),
+              'exactlyOneOwnedParagraphChanged': True, 'allPeerBytesPreserved': True,
+              'controller': os.environ['GITHUB_SHA'], 'run': os.environ['GITHUB_RUN_ID'],
+              'attempt': os.environ['GITHUB_RUN_ATTEMPT'], 'noTreeCommitOrRefMutation': True}
+          print('COORDINATION_PUBLICATION ' + json.dumps(report, separators=(',', ':')), flush=True)
+          PYTHON
