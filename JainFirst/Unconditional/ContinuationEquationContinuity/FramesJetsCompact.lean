@@ -202,10 +202,13 @@ theorem negativeCompactBaseJoint_eq (hT : NegativeSplicedFormula T.spliced)
     funext d
     have h := DFunLike.congr_fun (hT.matrix_eq R (T.spliced_le R R.property) d)
       (stripParameter z.1, chordParameter z.2)
-    simpa only [RotationField.matrixMap, ContinuousMap.coe_mk] using
-      h.trans (jointSplicedMatrix_eq _ _ _ _ _ _
-        (hT.neck R (T.spliced_le R R.property)) hT.fixed
-        (hT.good R (T.spliced_le R R.property)) d hz)
+    have hJoint := jointSplicedMatrix_eq
+      (a := C.straightC u.map) (b := C.straightC w.map)
+      (fun r ↦ C.straightC (negativeBreakingPreglue C w u r)) (fun r ↦ -(r / 2))
+      T.spliced.Tu T.spliced.Tw (x.val chordStart) T.flow.toRotationFamily
+      (R := (R : ℝ)) (hT.neck R (T.spliced_le R R.property)) hT.fixed
+      (hT.good R (T.spliced_le R R.property)) d (z := z) hz
+    simpa only [RotationField.matrixMap, ContinuousMap.coe_mk] using h.trans hJoint
   simp only [negativeCompactBaseFeatures, stripMap, cobordismFixedBoundaryFeature,
     ContinuousMap.coe_mk, negativeCompactBaseJoint]
   apply Prod.ext
@@ -305,10 +308,13 @@ theorem positiveCompactBaseJoint_eq (hT : PositiveSplicedFormula T.spliced)
     funext d
     have h := DFunLike.congr_fun (hT.matrix_eq R (T.spliced_le R R.property) d)
       (stripParameter z.1, chordParameter z.2)
-    simpa only [RotationField.matrixMap, ContinuousMap.coe_mk] using
-      h.trans (jointSplicedMatrix_eq _ _ _ _ _ _
-        (hT.neck R (T.spliced_le R R.property)) hT.fixed
-        (hT.good R (T.spliced_le R R.property)) d hz)
+    have hJoint := jointSplicedMatrix_eq
+      (a := C.straightC w.map) (b := C.straightC u.map)
+      (fun r ↦ C.straightC (positiveBreakingPreglue C w u r)) (fun r ↦ r / 2)
+      T.spliced.Tw T.spliced.Tu (x.val chordStart) T.flow.toRotationFamily
+      (R := (R : ℝ)) (hT.neck R (T.spliced_le R R.property)) hT.fixed
+      (hT.good R (T.spliced_le R R.property)) d (z := z) hz
+    simpa only [RotationField.matrixMap, ContinuousMap.coe_mk] using h.trans hJoint
   simp only [positiveCompactBaseFeatures, stripMap, cobordismFixedBoundaryFeature,
     ContinuousMap.coe_mk, positiveCompactBaseJoint]
   apply Prod.ext

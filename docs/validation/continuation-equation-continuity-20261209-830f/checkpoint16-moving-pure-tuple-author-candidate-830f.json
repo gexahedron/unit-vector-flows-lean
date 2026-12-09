@@ -1,0 +1,56 @@
+{
+  "audit_note": "The new private helper remains within the existing MovingContinuity origin and is included by the actual-origin recursive axiom scan; no explicit public-head inventory change is required.",
+  "before_sha256": "4b32207c98b5766d24cfd40585cee2089f73902749bc8a6ab7721685a32b388d",
+  "candidate_path": "/home/agent/jain-830f/review/candidates/checkpoint16-moving-tuple/MovingContinuity.lean",
+  "candidate_sha256": "c922faacfafcda6ce14843d0692166793f92f9a299109756d6df2d328b6bbff8",
+  "changes": [
+    "Add one private pure five-product lemma outside the geometric Moving section. Its proof substitutes the known tuple and applies one congrArg to the existing last-coordinate equality.",
+    "In each signed pointwise helper, evaluate the actual original T.features_eq once, normalize only the two literal original feature constructors and ContinuousMap.coe_mk once, then use the pure lemma with original T.features_frame."
+  ],
+  "compiler_acceptance": false,
+  "existing_header_checks": {
+    "contribution_required_public_head_count_unchanged": 365,
+    "existing_headers_unchanged": 12,
+    "existing_private_headers_unchanged": 3,
+    "existing_public_headers_unchanged": 9,
+    "new_public_heads": 0,
+    "one_new_private_helper": "tuple_replace_final"
+  },
+  "frozen_before_head": "61d423b172266fc3e35bd93e93825df144fa6d38",
+  "frozen_source_still_equal_before": true,
+  "lean_executed": false,
+  "mathematical_acceptance": false,
+  "memory_improvement_claimed": false,
+  "patch": {
+    "exact_diff": "--- a/JainFirst/Unconditional/ContinuationEquationContinuity/MovingContinuity.lean\n+++ b/JainFirst/Unconditional/ContinuationEquationContinuity/MovingContinuity.lean\n@@ -83,6 +83,15 @@\n     exact h.congr (fun q \u21a6 ((certificate q).right_eq d).symm)\n \n end Formula\n+\n+/-- Replace only the final coordinate of an already identified tuple. -/\n+private theorem tuple_replace_final\n+    {A B C D E : Type*} {p : A \u00d7 B \u00d7 C \u00d7 D \u00d7 E}\n+    {a : A} {b : B} {c : C} {d : D} {e e' : E}\n+    (h : p = (a, b, c, d, e)) (hLast : p.2.2.2.2 = e') :\n+    p = (a, b, c, d, e') := by\n+  subst p\n+  exact congrArg (fun z : E \u21a6 (a, b, c, d, z)) hLast\n \n section Moving\n \n@@ -155,21 +164,9 @@\n           (negativeBreakingPreglue C w u R) q),\n           movingAssemble (sphereCoords (w.map (mid, mid))) ((T.field R hR).matrixMap q)))) := by\n   have he := DFunLike.congr_fun (T.features_eq R hR) q\n-  have hClock := congrArg Prod.fst he\n-  have hTaper := congrArg (fun v \u21a6 v.2.1) he\n-  have hTime := congrArg (fun v \u21a6 v.2.2.1) he\n-  have hPosition := congrArg (fun v \u21a6 v.2.2.2.1) he\n-  apply Prod.ext\n-  \u00b7 simpa only [compactContinuationPhysicalFeature, ContinuousMap.coe_mk] using hClock\n-  apply Prod.ext\n-  \u00b7 simpa only [compactContinuationPhysicalFeature, ContinuousMap.coe_mk] using hTaper\n-  apply Prod.ext\n-  \u00b7 simpa only [compactContinuationPhysicalFeature, cobordismFixedBoundaryFeature,\n-      ContinuousMap.coe_mk] using hTime\n-  apply Prod.ext\n-  \u00b7 simpa only [compactContinuationPhysicalFeature, cobordismFixedBoundaryFeature,\n-      ContinuousMap.coe_mk] using hPosition\n-  exact T.features_frame R hR q\n+  simp only [compactContinuationPhysicalFeature, cobordismFixedBoundaryFeature,\n+    ContinuousMap.coe_mk] at he\n+  exact tuple_replace_final he (T.features_frame R hR q)\n \n include hFormula\n \n@@ -229,21 +226,9 @@\n           (positiveBreakingPreglue C w u R) q),\n           movingAssemble (sphereCoords (w.map (mid, mid))) ((T.field R hR).matrixMap q)))) := by\n   have he := DFunLike.congr_fun (T.features_eq R hR) q\n-  have hClock := congrArg Prod.fst he\n-  have hTaper := congrArg (fun v \u21a6 v.2.1) he\n-  have hTime := congrArg (fun v \u21a6 v.2.2.1) he\n-  have hPosition := congrArg (fun v \u21a6 v.2.2.2.1) he\n-  apply Prod.ext\n-  \u00b7 simpa only [compactContinuationPhysicalFeature, ContinuousMap.coe_mk] using hClock\n-  apply Prod.ext\n-  \u00b7 simpa only [compactContinuationPhysicalFeature, ContinuousMap.coe_mk] using hTaper\n-  apply Prod.ext\n-  \u00b7 simpa only [compactContinuationPhysicalFeature, cobordismFixedBoundaryFeature,\n-      ContinuousMap.coe_mk] using hTime\n-  apply Prod.ext\n-  \u00b7 simpa only [compactContinuationPhysicalFeature, cobordismFixedBoundaryFeature,\n-      ContinuousMap.coe_mk] using hPosition\n-  exact T.features_frame R hR q\n+  simp only [compactContinuationPhysicalFeature, cobordismFixedBoundaryFeature,\n+    ContinuousMap.coe_mk] at he\n+  exact tuple_replace_final he (T.features_frame R hR q)\n \n include hFormula\n \n",
+    "path": "/home/agent/jain-830f/review/candidates/checkpoint16-moving-tuple/moving-tuple-replacement.patch",
+    "sha256": "c92bf64482e15ec3de83a54a3d8b0a7369ae76fe7557aa573eecee6c27717776"
+  },
+  "schema": "scratch-moving-pure-tuple-repair-candidate-830f/v1",
+  "source": "JainFirst/Unconditional/ContinuationEquationContinuity/MovingContinuity.lean",
+  "source_edits_applied": false,
+  "status": "scratch-candidate-not-applied-not-compiled",
+  "support_source_sha256": {
+    "JainFirst/Pairwise/CobordismFixedBoundaryCompactTube.lean": "6438265d1755a602ac7f780df94a2575e668a8b64bafae84e68bca863fd20d56",
+    "JainFirst/Pairwise/NativeSelectedContinuationSectionReadout.lean": "a932d20d9151e43dae7ab31d1693efda00b4a429b0abd75c21278db736f8b0be",
+    "JainFirst/Unconditional/ContinuationBreakingFrames/MovingAssembly.lean": "68a8885d2726744befe7db0db59f7c10a370baebad0a80fe772429f53034dc59"
+  },
+  "term_structure_qualification": "Four retained-dependent projected equalities and four repeated simplification proofs are replaced by one normalized original equality and one application of a geometry-free lemma. This is a syntactic/proof-structure reduction; compiled term size and kernel memory have not been measured.",
+  "trigger": {
+    "configured_kernel_memory_mib": 10000,
+    "exact_errors": [
+      "error: JainFirst/Unconditional/ContinuationEquationContinuity/MovingContinuity.lean:151:16: (kernel) excessive memory consumption detected",
+      "error: JainFirst/Unconditional/ContinuationEquationContinuity/MovingContinuity.lean:225:16: (kernel) excessive memory consumption detected"
+    ],
+    "log_sha256": "9f46a074cdafe1163b39eee0a5c058553a3b7d121b439a2871fafc67e7a498fe",
+    "run_id": 48280138139
+  },
+  "unchanged": [
+    "every original theorem statement",
+    "all theorem bodies other than the two signed pointwise helpers",
+    "all imports, options and six original local-instance activations",
+    "all original geometry, clocks, ambient position, midpoint and frame certificates",
+    "all original inputs, data types, source weight, resource and common proof gates"
+  ],
+  "why_target_constraint_is_separated": "The generic lemma has independent old and new final coordinates e and e'. The old e appears only in its input equality, so the final goal does not require the original whole-feature equality to contain the already replaced matrix."
+}

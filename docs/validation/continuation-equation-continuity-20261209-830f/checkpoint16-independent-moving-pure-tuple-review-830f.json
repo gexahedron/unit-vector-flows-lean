@@ -1,0 +1,99 @@
+{
+  "schema": "independent-moving-pure-tuple-source-review-830f/v1",
+  "reviewer": "/root/gap_scout",
+  "author": "/root/equation_transport",
+  "status": "source-review-passed-scratch-candidate-not-applied-not-compiled",
+  "source": "JainFirst/Unconditional/ContinuationEquationContinuity/MovingContinuity.lean",
+  "frozen_head": "61d423b172266fc3e35bd93e93825df144fa6d38",
+  "baseline_source_sha256": "4b32207c98b5766d24cfd40585cee2089f73902749bc8a6ab7721685a32b388d",
+  "candidate_path": "/home/agent/jain-830f/review/candidates/checkpoint16-moving-tuple/MovingContinuity.lean",
+  "candidate_sha256": "c922faacfafcda6ce14843d0692166793f92f9a299109756d6df2d328b6bbff8",
+  "author_report": {
+    "path": "/home/agent/jain-830f/review/checkpoint16-moving-pure-tuple-author-candidate-830f.json",
+    "sha256": "d8768683086793039057c6a6ffdf12042d5e7ef733ba424077910caa5cc4ae4d"
+  },
+  "trigger": {
+    "original_run_id": 48280138139,
+    "log_path": "/home/agent/jain-830f/hosted/run-48280138139/unpacked/run/logs/incremental.log",
+    "log_sha256": "9f46a074cdafe1163b39eee0a5c058553a3b7d121b439a2871fafc67e7a498fe",
+    "diagnostics": [
+      "error: JainFirst/Unconditional/ContinuationEquationContinuity/MovingContinuity.lean:151:16: (kernel) excessive memory consumption detected",
+      "error: JainFirst/Unconditional/ContinuationEquationContinuity/MovingContinuity.lean:225:16: (kernel) excessive memory consumption detected"
+    ]
+  },
+  "mechanical_checks": {
+    "baseline_matches_immutable_git_object": true,
+    "candidate_matches_author_bound_hash": true,
+    "all_12_existing_written_headers_byte_identical": true,
+    "existing_public_headers": 9,
+    "existing_private_headers": 3,
+    "new_public_heads": 0,
+    "new_private_helper": "tuple_replace_final",
+    "exact_scope": "One private helper insertion outside geometric sections and two signed pointwise helper-body substitutions; reversing these three changes recovers every baseline byte.",
+    "imports_options_local_instances_all_other_proof_bodies_unchanged": true,
+    "no_proof_source_applied": true
+  },
+  "mathematical_findings": [
+    {
+      "check": "product-shape",
+      "finding": "CobordismFixedBoundaryFeatures Fibre Amb is literally real × (Amb × (Fibre →L[real] Amb)); the moving Feature is Point × (real × Base). The five right-associated slots are the physical source clock pair, taper, strip width, original ambient physical centre, and complete ambient frame. The final slot is exactly p.2.2.2.2."
+    },
+    {
+      "check": "generic-lemma-orientation",
+      "finding": "The input equality is p = (a,b,c,d,e) and the original frame certificate is p.2.2.2.2 = e-prime. After substituting p, hLast is e = e-prime. congrArg of z ↦ (a,b,c,d,z) has exactly the required orientation and leaves all other slots unchanged. Old and new final slots remain distinct implicit variables; no original matrix equality is assumed."
+    },
+    {
+      "check": "negative-original-data",
+      "finding": "DFunLike.congr_fun evaluates the exact original T.features_eq at the same R,hR,q. Only compactContinuationPhysicalFeature, cobordismFixedBoundaryFeature and ContinuousMap.coe_mk are simplified. The first four slots remain T.clock, taperedGaugeClock forward, q.2, and full ambient inclusion of planarGaugePullbackCenter W forward (negativeBreakingPreglue C w u R) q. The matrix is replaced by the original NegativeMovingFrames.features_frame at that identical R,hR,q."
+    },
+    {
+      "check": "positive-original-data",
+      "finding": "The positive proof is identical with the original positiveBreakingPreglue C w u R. The original signed hypotheses and strip directions are unchanged; no sign, time shift, continuation centre, or plane is exchanged."
+    },
+    {
+      "check": "fixed-midpoint-and-full-frame",
+      "finding": "Both signed original features_frame conclusions use movingAssemble (sphereCoords (w.map (mid,mid))) applied to exactly (T.field R hR).matrixMap q. The candidate uses that certificate directly, without substituting a varying preglue midpoint or changing the planar/full ambient frame."
+    },
+    {
+      "check": "same-witness-and-norm",
+      "finding": "The candidate does not change T, its retained section, its source weight, its trace planes, its clock, its field or any norm structure. It retains all six original movingAssembly local instances byte-for-byte. The new helper is a theorem about bare product types and introduces no topological or analytic premise."
+    },
+    {
+      "check": "scope-and-audit",
+      "finding": "The new private helper belongs to the existing MovingContinuity origin. The unchanged Audit enumerates fullEnv.constants by actual module origin and therefore must include this additional private declaration in a future successful audit. The 365 required public heads remain unchanged; actual declaration/private counts must be taken from that future packet."
+    }
+  ],
+  "support_sources_sha256": {
+    "AGENTS.md": "e8ee80c9155a866605280483f2180c90a3c6f98a2b5543fe60c90589576c8c62",
+    "JainFirst/Pairwise/CobordismFixedBoundaryRetraction.lean": "0421bec9c983359be1474a373a68601525ea691435cef3fdff64cb8a71be5825",
+    "JainFirst/Pairwise/CobordismFixedBoundaryCompactTube.lean": "6438265d1755a602ac7f780df94a2575e668a8b64bafae84e68bca863fd20d56",
+    "JainFirst/Pairwise/NativeSelectedContinuationSectionReadout.lean": "a932d20d9151e43dae7ab31d1693efda00b4a429b0abd75c21278db736f8b0be",
+    "JainFirst/Unconditional/ContinuationBreakingFrames/MovingAssembly.lean": "68a8885d2726744befe7db0db59f7c10a370baebad0a80fe772429f53034dc59",
+    "JainFirst/Unconditional/ContinuationEquationContinuity/Audit.lean": "9dc9d817602cca07b8a4bacd074d35c608a9f149685855aa5708e8052d8e0ca5"
+  },
+  "written_header_sha256": {
+    "continuous_formulaRotationMatrix": "1cbf8f01be9ba537b492a6e91cad79bcc1c87dbc0bc6d654c1650988187d5382",
+    "continuous_formulaRotationMatrixMap": "c149aeb7f13f99bc74e7608c29debc533ddb55fb8a5e1b2e8959f618510c86b8",
+    "continuous_formulaRotationAlignments": "fd6052a3c149b7f6b41e7304afc4cc9d16a73d0265dffa3913fbadee94026afb",
+    "continuous_movingFeatureTuple": "a0a88df310b23007c36f44a42642d8430e204d8599149f09bb0a601483478e17",
+    "negativeMovingFeatures_apply": "d79e76f1ef770be5f08ae7dbb10a4501179576640bd7c2f7a2d21c50e8bf87a5",
+    "continuous_negativeMovingMatrixMap": "c02a0ef828583add379d2ce094c4ebb7322b6e94a7e9713c55ede721441e4a81",
+    "continuous_negativeMovingAlignments": "cf2792f708f05ac1282e8778247a8b51e25d1f31a5082873af9e8014d39d9c74",
+    "continuous_negativeMovingFeatures": "6302ae29f4e016fe51b4972840661717ad1b50e4b958b4f2fb9841f9c854d639",
+    "positiveMovingFeatures_apply": "8eb147d2e503318b12bf8018d7d767f612c5f115e5db269b83a70c1930c2fce1",
+    "continuous_positiveMovingMatrixMap": "05da6a193efe6638b41cd5a00ded2e0c27074a872b93d03c084689da2e1541ea",
+    "continuous_positiveMovingAlignments": "16d9ed883acc6317d971891966d8283c09d3c171896b6968e9c2139f8ece9e44",
+    "continuous_positiveMovingFeatures": "01917f59985b5d3ce39867494f873b344301feb0a8a5b990287e59c985cee7e6"
+  },
+  "exact_diff": "--- a/JainFirst/Unconditional/ContinuationEquationContinuity/MovingContinuity.lean\n+++ b/JainFirst/Unconditional/ContinuationEquationContinuity/MovingContinuity.lean\n@@ -83,6 +83,15 @@\n     exact h.congr (fun q ↦ ((certificate q).right_eq d).symm)\n \n end Formula\n+\n+/-- Replace only the final coordinate of an already identified tuple. -/\n+private theorem tuple_replace_final\n+    {A B C D E : Type*} {p : A × B × C × D × E}\n+    {a : A} {b : B} {c : C} {d : D} {e e' : E}\n+    (h : p = (a, b, c, d, e)) (hLast : p.2.2.2.2 = e') :\n+    p = (a, b, c, d, e') := by\n+  subst p\n+  exact congrArg (fun z : E ↦ (a, b, c, d, z)) hLast\n \n section Moving\n \n@@ -155,21 +164,9 @@\n           (negativeBreakingPreglue C w u R) q),\n           movingAssemble (sphereCoords (w.map (mid, mid))) ((T.field R hR).matrixMap q)))) := by\n   have he := DFunLike.congr_fun (T.features_eq R hR) q\n-  have hClock := congrArg Prod.fst he\n-  have hTaper := congrArg (fun v ↦ v.2.1) he\n-  have hTime := congrArg (fun v ↦ v.2.2.1) he\n-  have hPosition := congrArg (fun v ↦ v.2.2.2.1) he\n-  apply Prod.ext\n-  · simpa only [compactContinuationPhysicalFeature, ContinuousMap.coe_mk] using hClock\n-  apply Prod.ext\n-  · simpa only [compactContinuationPhysicalFeature, ContinuousMap.coe_mk] using hTaper\n-  apply Prod.ext\n-  · simpa only [compactContinuationPhysicalFeature, cobordismFixedBoundaryFeature,\n-      ContinuousMap.coe_mk] using hTime\n-  apply Prod.ext\n-  · simpa only [compactContinuationPhysicalFeature, cobordismFixedBoundaryFeature,\n-      ContinuousMap.coe_mk] using hPosition\n-  exact T.features_frame R hR q\n+  simp only [compactContinuationPhysicalFeature, cobordismFixedBoundaryFeature,\n+    ContinuousMap.coe_mk] at he\n+  exact tuple_replace_final he (T.features_frame R hR q)\n \n include hFormula\n \n@@ -229,21 +226,9 @@\n           (positiveBreakingPreglue C w u R) q),\n           movingAssemble (sphereCoords (w.map (mid, mid))) ((T.field R hR).matrixMap q)))) := by\n   have he := DFunLike.congr_fun (T.features_eq R hR) q\n-  have hClock := congrArg Prod.fst he\n-  have hTaper := congrArg (fun v ↦ v.2.1) he\n-  have hTime := congrArg (fun v ↦ v.2.2.1) he\n-  have hPosition := congrArg (fun v ↦ v.2.2.2.1) he\n-  apply Prod.ext\n-  · simpa only [compactContinuationPhysicalFeature, ContinuousMap.coe_mk] using hClock\n-  apply Prod.ext\n-  · simpa only [compactContinuationPhysicalFeature, ContinuousMap.coe_mk] using hTaper\n-  apply Prod.ext\n-  · simpa only [compactContinuationPhysicalFeature, cobordismFixedBoundaryFeature,\n-      ContinuousMap.coe_mk] using hTime\n-  apply Prod.ext\n-  · simpa only [compactContinuationPhysicalFeature, cobordismFixedBoundaryFeature,\n-      ContinuousMap.coe_mk] using hPosition\n-  exact T.features_frame R hR q\n+  simp only [compactContinuationPhysicalFeature, cobordismFixedBoundaryFeature,\n+    ContinuousMap.coe_mk] at he\n+  exact tuple_replace_final he (T.features_frame R hR q)\n \n include hFormula\n \n",
+  "limits": [
+    "This is independent source review, not Lean elaboration, kernel acceptance, or a fresh compiled axiom audit.",
+    "No performance improvement is claimed: the candidate reduces repeated dependent tuple projections syntactically; the existing 10000 MiB kernel cap and 6200000 heartbeats remain unchanged and the next original hosted run must test it.",
+    "Byte-identical written headers and unchanged instance expressions do not by themselves establish equality of elaborated closed types; those must be checked in the successful fresh Audit.",
+    "The literal continuity action, all nine paper branches and final retained selection remain subject to the original full success, source binding and independent contract gates."
+  ],
+  "lean_executed": false,
+  "compiler_acceptance": false,
+  "mathematical_acceptance": false,
+  "memory_improvement_claimed": false
+}

@@ -1,0 +1,141 @@
+{
+  "schema": "independent-compact-explicit-joint-candidate-review-830f/v1",
+  "reviewer": "equation_transport",
+  "status": "source-level review passed; scratch candidate not applied or compiled",
+  "frozen_commit": "61d423b172266fc3e35bd93e93825df144fa6d38",
+  "source": "JainFirst/Unconditional/ContinuationEquationContinuity/FramesJetsCompact.lean",
+  "before_sha256": "7239827a7076e4d193c47f480d1c77aa87b5163aa76b50e42f430e17ed5b4b03",
+  "candidate_path": "/home/agent/jain-830f/review/candidates/checkpoint16-compact-explicit-joint/FramesJetsCompact.lean",
+  "candidate_sha256": "9f6d14513ee378755a20abbd60167b8647039d9b1bc8c2cde5ef9ebede8df9b2",
+  "author_report": {
+    "path": "/home/agent/jain-830f/review/checkpoint16-compact-explicit-joint-candidate-830f.json",
+    "sha256": "69fd8b9f7a1d9f96f2849e6d0bb4b532787427f6fad185744cb4e895dcc1ac32",
+    "exact_diff_independently_reproduced": true
+  },
+  "diagnostic": {
+    "run_id": 48280138139,
+    "log_path": "/home/agent/jain-830f/hosted/run-48280138139/unpacked/run/logs/incremental.log",
+    "log_sha256": "9f46a074cdafe1163b39eee0a5c058553a3b7d121b439a2871fafc67e7a498fe",
+    "exact_errors": [
+      {
+        "line": 208,
+        "column": 9,
+        "message": "(deterministic) timeout at `isDefEq`, maximum number of heartbeats (6200000) has been reached"
+      },
+      {
+        "line": 211,
+        "column": 2,
+        "message": "(deterministic) timeout at `«tactic execution»`, maximum number of heartbeats (6200000) has been reached"
+      },
+      {
+        "line": 311,
+        "column": 9,
+        "message": "(deterministic) timeout at `whnf`, maximum number of heartbeats (6200000) has been reached"
+      },
+      {
+        "line": 314,
+        "column": 2,
+        "message": "(deterministic) timeout at `«tactic execution»`, maximum number of heartbeats (6200000) has been reached"
+      }
+    ]
+  },
+  "checks": {
+    "frozen_source_equals_immutable_commit": true,
+    "exactly_two_expected_replacements": true,
+    "all_other_source_bytes_unchanged": true,
+    "all14_existing_written_headers_unchanged": true,
+    "both_data_definition_bodies_unchanged": true,
+    "imports_options_instances_unchanged": true,
+    "same_retained_neck_fixed_good_certificates": true,
+    "remaining_tuple_width_position_midpoint_readout_proof_unchanged": true,
+    "common_proof_gates_unchanged": true
+  },
+  "exact_arguments": [
+    {
+      "sign": "negative",
+      "endpoint_a": "C.straightC u.map",
+      "endpoint_b": "C.straightC w.map",
+      "Y": "fun r ↦ C.straightC (negativeBreakingPreglue C w u r)",
+      "kappa": "fun r ↦ -(r / 2)",
+      "left_transport": "T.spliced.Tu",
+      "right_transport": "T.spliced.Tw",
+      "centre": "x.val chordStart",
+      "rotation": "T.flow.toRotationFamily",
+      "neck": "R : ℝ",
+      "point": "z",
+      "retained_proofs": "same hT.neck R (T.spliced_le R R.property), hT.fixed, hT.good R (T.spliced_le R R.property)"
+    },
+    {
+      "sign": "positive",
+      "endpoint_a": "C.straightC w.map",
+      "endpoint_b": "C.straightC u.map",
+      "Y": "fun r ↦ C.straightC (positiveBreakingPreglue C w u r)",
+      "kappa": "fun r ↦ r / 2",
+      "left_transport": "T.spliced.Tw",
+      "right_transport": "T.spliced.Tu",
+      "centre": "x.val chordStart",
+      "rotation": "T.flow.toRotationFamily",
+      "neck": "R : ℝ",
+      "point": "z",
+      "retained_proofs": "same hT.neck R (T.spliced_le R R.property), hT.fixed, hT.good R (T.spliced_le R R.property)"
+    }
+  ],
+  "reasoning": [
+    "jointSplicedMatrix_eq takes Y, kappa, the two original transports, the chord centre and the same rotation family; its hG is indexed by the exact hN. Both explicit applications use precisely the certificates stored in the signed original NegativeSplicedFormula/PositiveSplicedFormula.",
+    "Original NegativeCompactFrames.spliced is indexed by its own flow, as is the positive counterpart; therefore T.flow.toRotationFamily matches the rotation family in hT.matrix_eq without reselecting a flow or transport.",
+    "The evaluated retained matrix equality h runs from the original field matrix to splicedMatrix. The separately materialized hJoint runs from this same splicedMatrix to jointSplicedMatrix at the same physical closed-strip point, so h.trans hJoint retains the direction and value of the previous composition.",
+    "Explicit negative endpoint order u,w, shift -(R/2), transports Tu,Tw and positive order w,u, shift R/2, transports Tw,Tu agree exactly with their signed certificate structures and unchanged joint data definitions.",
+    "No theorem hypothesis, conclusion, carrier, bound, threshold, map, derivative, trace plane, frame, selected witness or equality obligation was weakened."
+  ],
+  "support_sources": [
+    {
+      "path": "JainFirst/Unconditional/ContinuationEquationContinuity/FrameJointSmooth.lean",
+      "sha256": "386056cf1fad37b3cbd666803df732162087358ac55cf8e1ec6d597105865648"
+    },
+    {
+      "path": "JainFirst/Unconditional/ContinuationEquationContinuity/FramesCanonical.lean",
+      "sha256": "f33b53fd39d5b5f4b131488f30dd00e81e6416308b4d53fe46473c9a24490315"
+    },
+    {
+      "path": "JainFirst/Unconditional/ContinuationBreakingFrames/Assembly.lean",
+      "sha256": "fa5dbcd6e1a93374f5f7664812c373a58fa21cab3411d5c410490e56580496e5"
+    },
+    {
+      "path": "JainFirst/Unconditional/ContinuationEquationContinuity/Audit.lean",
+      "sha256": "9dc9d817602cca07b8a4bacd074d35c608a9f149685855aa5708e8052d8e0ca5"
+    },
+    {
+      "path": "tools/lean/ci.py",
+      "sha256": "8acf5bb0d143e712ac10061b4020c562c4ace0e749f4c41df753af29580335be"
+    },
+    {
+      "path": "tools/lean/lean_gate.py",
+      "sha256": "83bc9b2addcfe870bc211e0727cc0b376c7d6cdfa4e7a26ea908e1b41579bd3e"
+    }
+  ],
+  "declaration_names": [
+    "tendstoUniformlyOn_of_exteriors",
+    "tendstoUniformlyOn_featureJet_prodMk_fixed",
+    "negativeCompactBaseJoint",
+    "contDiffOn_negativeCompactBaseJoint",
+    "negativeCompactBaseJoint_eq",
+    "contDiffOn_negativeCompactBaseFeatures",
+    "tendstoUniformlyOn_negativeCompactBaseFeatureJet",
+    "tendstoUniformlyOn_negativeCompactFeatureJet",
+    "positiveCompactBaseJoint",
+    "contDiffOn_positiveCompactBaseJoint",
+    "positiveCompactBaseJoint_eq",
+    "contDiffOn_positiveCompactBaseFeatures",
+    "tendstoUniformlyOn_positiveCompactBaseFeatureJet",
+    "tendstoUniformlyOn_positiveCompactFeatureJet"
+  ],
+  "qualification": {
+    "diagnosed_fact": "Run15 deterministically exhausted the unchanged 6200000 heartbeat limit at the dependent good argument and a later Prod.ext in each signed equality proof.",
+    "unproved_performance_hypothesis": "Explicit dependent data and a goal-free hJoint may reduce metavariable inference/definitional comparison. The later timeout may be a consequence of the exhausted declaration budget; neither causal attribution nor improvement is established.",
+    "lean_executed": false,
+    "candidate_compiler_acceptance": false,
+    "resource_improvement_claimed": false,
+    "full_action_acceptance_claimed": false,
+    "repo_source_modified": false
+  }
+}
