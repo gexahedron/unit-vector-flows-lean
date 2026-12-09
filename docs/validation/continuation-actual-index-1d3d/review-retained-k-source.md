@@ -34,5 +34,15 @@ No peer implementation or blueprint record was changed by this review. Fresh str
 |---|---|
 | `JainFirst/Unconditional/ContinuationActualIndexAttachment/RetainedKNormalizedState.lean` | `23bed2c36951bd33b3a94a42cd667ab754191e2012b2b7b059b057c9a3b92902` |
 | `JainFirst/Unconditional/ContinuationActualIndexAttachment/RetainedKPacket.lean` | `f0d3bbded9be915dce98d1d5dfb0bcdf85f570b2525fc3b33298132c3c17a90f` |
-| `JainFirst/Unconditional/ContinuationActualIndexAttachment/RetainedKAnalyticLoop.lean` | `0ad01b38f448207151df41f2df17db3f7c407a197f09ea5c7a57523487f4dadd` |
-| `JainFirst/Unconditional/ContinuationActualIndexAttachment/RetainedKRelativeIndex.lean` | `5c79cdc952baf270199c189d8560c339b48e8b859bf2c59ea2e2d9a6386897ba` |
+| `JainFirst/Unconditional/ContinuationActualIndexAttachment/RetainedKAnalyticLoop.lean` | `12addb785c38d62a9cd7d94eae3d02136f71ed9bf3df4ea1d6a24bdbe3bc30fd` |
+| `JainFirst/Unconditional/ContinuationActualIndexAttachment/RetainedKRelativeIndex.lean` | `cf897d7c10dd3b0b95f11d12b5ca40bc01ca93a2d252f1afb3db5078530fd0cc` |
+
+
+## Explicit variable-binder recheck
+
+Rechecked the later `EndFamily` / `EndMembers` variable binders after the author expanded the hygienic `hRef`, `Up`, and `hUp` abbreviations to their literal original terms. This changes neither mathematical statement nor proof scope. The source hashes above and in the companion JSON now bind the expanded source.
+
+
+## Analytic-loop annotation recheck
+
+The explicit local types and D/n arguments in `RetainedKAnalyticLoop` were independently rechecked against the maintained measured-round theorem. The public statement prefix is byte-identical; only proof elaboration annotations changed. See `review-analytic-loop-elaboration-independent.md` for the narrow review and before/after hashes. Compiler acceptance remains pending.

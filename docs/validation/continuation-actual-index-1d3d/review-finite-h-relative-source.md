@@ -44,11 +44,16 @@ One possible Lean proof-script issue was reported to the author: the final zero-
 
 | Source | SHA256 |
 |---|---|
-| `JainFirst/Unconditional/ContinuationActualIndexAttachment/FiniteHNativePhase.lean` | `d07841305e77bee2c290fdae47943822c595b6c47998d31ac0c9d549dcfa60d6` |
-| `JainFirst/Unconditional/ContinuationActualIndexAttachment/FiniteHRelativeIndex.lean` | `7cad3617779d884506eeafb3bc109c59798f5f4c319c93c74972b6cd5dbca4fc` |
-| `JainFirst/Unconditional/ContinuationActualIndexAttachment/FiniteHPhysicalRelativeIndex.lean` | `d3149f91aacd1f7eb3e0356358743f7cfe7dd3ac674b3fbd40c54c57968b4894` |
+| `JainFirst/Unconditional/ContinuationActualIndexAttachment/FiniteHNativePhase.lean` | `8f839dd0e6682a53c8130d696d300bc56d758647d9cbe654c0e49c480c054169` |
+| `JainFirst/Unconditional/ContinuationActualIndexAttachment/FiniteHRelativeIndex.lean` | `cc0f26bbef25d2cba936fe9e26d32600dc38169d15851e7570b71673a14fa558` |
+| `JainFirst/Unconditional/ContinuationActualIndexAttachment/FiniteHPhysicalRelativeIndex.lean` | `1af2cc788d749c03a492adb7986f285ecb6fc50efec12d2fac2045c38ef6b161` |
 
 
 ## Namespace correction recheck
 
 The source-hash binding was refreshed after `FiniteHNativePhase` and `FiniteHRelativeIndex` changed the ambiguous bare `Pairwise` namespace open to `_root_.JainFirst.Pairwise`. The theorem statements and mathematical proof paths were unchanged. This recheck remains a source-contract review; consult the qualified build receipts for compiler status.
+
+
+## Explicit variable-binder recheck
+
+Rechecked the later `EndFamily` / `EndMembers` variable binders after the author expanded the hygienic `hRef`, `Up`, and `hUp` abbreviations to their literal original terms. This changes neither mathematical statement nor proof scope. The source hashes above and in the companion JSON now bind the expanded source.

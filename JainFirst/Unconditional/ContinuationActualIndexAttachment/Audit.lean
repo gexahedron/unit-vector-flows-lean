@@ -50,6 +50,8 @@ public import JainFirst.Unconditional.ContinuationActualIndexAttachment.Nonnegat
 import all JainFirst.Unconditional.ContinuationActualIndexAttachment.NonnegativeRates
 public import JainFirst.Unconditional.ContinuationActualIndexAttachment.NonnegativeRawTrace
 import all JainFirst.Unconditional.ContinuationActualIndexAttachment.NonnegativeRawTrace
+public import JainFirst.Unconditional.ContinuationActualIndexAttachment.PaperSelectionWithGeometry
+import all JainFirst.Unconditional.ContinuationActualIndexAttachment.PaperSelectionWithGeometry
 public import JainFirst.Unconditional.ContinuationActualIndexAttachment.RetainedCollaredClass
 import all JainFirst.Unconditional.ContinuationActualIndexAttachment.RetainedCollaredClass
 public import JainFirst.Unconditional.ContinuationActualIndexAttachment.RetainedKAnalyticLoop
@@ -159,6 +161,13 @@ run_cmd do
       (`JainFirst.Unconditional.ContinuationActualIndexAttachment.finiteH_fixedTraceAndCoefficientRate_of_originalSignedJets_nonnegative, "theorem")]),
     (`JainFirst.Unconditional.ContinuationActualIndexAttachment.NonnegativeRawTrace, #[
       (`JainFirst.Unconditional.ContinuationActualIndexAttachment.finiteH_fixedRawTraceProfiles_of_originalSignedJets_nonnegative, "theorem")]),
+    (`JainFirst.Unconditional.ContinuationActualIndexAttachment.PaperSelectionWithGeometry, #[
+      (`JainFirst.Unconditional.ContinuationActualIndexAttachment.PaperFamilyRegularWithGeometry, "definition"),
+      (`JainFirst.Unconditional.ContinuationActualIndexAttachment.PaperFamilyRegularWithGeometry.regular, "theorem"),
+      (`JainFirst.Unconditional.ContinuationActualIndexAttachment.residual_paperContinuation_regularWithGeometry, "theorem"),
+      (`JainFirst.Unconditional.ContinuationActualIndexAttachment.residual_paperContinuations_regularWithGeometry, "theorem"),
+      (`JainFirst.Unconditional.ContinuationActualIndexAttachment.exists_oneParameter_for_paperContinuations_withGeometry_mem_open, "theorem"),
+      (`JainFirst.Unconditional.ContinuationActualIndexAttachment.exists_oneParameter_for_paperContinuations_withGeometry_mem_ball, "theorem")]),
     (`JainFirst.Unconditional.ContinuationActualIndexAttachment.RetainedCollaredClass, #[
       (`JainFirst.Unconditional.ContinuationActualIndexAttachment.retainedNativeChart_fullSides, "theorem"),
       (`JainFirst.Unconditional.ContinuationActualIndexAttachment.actualCollaredClass_eq_of_fixed_clock_homotopy, "theorem"),
@@ -199,8 +208,8 @@ run_cmd do
     (`JainFirst.Unconditional.ContinuationActualIndexAttachment.RetainedNativeSelectedGeometry, #[
       (`JainFirst.Unconditional.ContinuationActualIndexAttachment.selectedMoving_retainedRegularChart_of_actualSpectra_withGeometry, "theorem"),
       (`JainFirst.Unconditional.ContinuationActualIndexAttachment.selectedMoving_retainedRegularChart_of_originalPacketWeight_withGeometry, "theorem")])]
-  unless scopes.size == 38 do
-    throwError "Continuation actual index must audit exactly 38 implementation origins"
+  unless scopes.size == 39 do
+    throwError "Continuation actual index must audit exactly 39 implementation origins"
   let kindOf : ConstantInfo → String := fun info ↦
     match info with
     | .axiomInfo _ => "axiom"
@@ -294,8 +303,8 @@ run_cmd do
       ("private", toJson originPrivate),
       ("required_public", toJson required.size)]
     logInfo m!"CONTINUATION_ACTUAL_INDEX_ATTACHMENT_ORIGIN {originSummary.compress}"
-  unless checkedPublic.size == 62 do
-    throwError "Continuation actual index attachment must audit exactly 62 required public heads"
+  unless checkedPublic.size == 68 do
+    throwError "Continuation actual index attachment must audit exactly 68 required public heads"
   let summary := Json.mkObj [
     ("origins", toJson checkedOwners.size),
     ("declarations", toJson declarationCount),

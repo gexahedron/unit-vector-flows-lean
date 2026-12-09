@@ -24,4 +24,9 @@ The result produces a strengthened residual property that can be retained during
 
 ## Lean source inspection
 
-Compared the exact chord finiteness types with the maintained source and checked the nesting of the residual quantifiers, original lower/upper labels, paired Boolean families, and represented-state tuple. No mathematical mismatch was found. The author was notified of a likely local-notation hygiene issue in the later `Q` variable declaration; namespace/type elaboration remains for the compiler, and harmless explicit binder expansions will require a refreshed hash binding.
+Compared the exact chord finiteness types with the maintained source and checked the nesting of the residual quantifiers, original lower/upper labels, paired Boolean families, and represented-state tuple. No mathematical mismatch was found. The author expanded the later `Q` variable binder to avoid local-notation hygiene ambiguity; the unchanged original terms were rechecked. General namespace/type elaboration remains for the compiler.
+
+
+## Explicit variable-binder recheck
+
+Rechecked the later `EndFamily` / `EndMembers` variable binders after the author expanded the hygienic `hRef`, `Up`, and `hUp` abbreviations to their literal original terms. This changes neither mathematical statement nor proof scope. The source hashes above and in the companion JSON now bind the expanded source.

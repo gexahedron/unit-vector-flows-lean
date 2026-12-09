@@ -109,19 +109,22 @@ theorem retainedK_originalAnalyticLoop_of_normalizedStates
   choose r hRound hArea hShear hEnd using
     fun i ↦ exists_retainedMovingK_roundFrameReadback W forward (u i) (F i)
       (hRotation i) (hStat i)
-  let v (i : Bool) := planarGaugePullbackCenter W forward (u i)
-  let σ (i : Bool) := hω.symplecticFormAt (v i (mid,mid))
-  let Jround (i : Bool) := mixedStageCobordismRelativeCommonRound D (F i)
-  let Qn (i : Bool) := continuationIndexNormalizedEndPlanes (Q i) gain
-  let C (d : Bool) := mixedStageCobordismRelativeRealComparison D (F false) (F true)
+  let v (i : Bool) : C(Square,Target) := planarGaugePullbackCenter W forward (u i)
+  let σ (i : Bool) : SymplecticForm Fibre := hω.symplecticFormAt (v i (mid,mid))
+  let Jround (i : Bool) : AlmostComplexStructure Fibre :=
+    mixedStageCobordismRelativeCommonRound D (F i)
+  let Qn (i : Bool) : Bool → Bool → Submodule ℝ Fibre :=
+    continuationIndexNormalizedEndPlanes (Q i) gain
+  let C (d : Bool) : Fibre ≃L[ℝ] Fibre :=
+    mixedStageCobordismRelativeRealComparison D (F false) (F true)
     (face d,chordStart) (face d,chordStart)
   obtain ⟨hRound₀,hRound₁,n,e₀,e₁,c₀,c₁,Ω,U,hr₀,hr₁,hΩ,hΩJ,
       heI₀,heI₁,heArea₀,heArea₁,hComm,hU,hEndQ⟩ :=
     exists_retainedMovingK_roundCopiedEndMatch W forward hω (u false) (u true) hCopies j₀ j₁
       (F false) (F true) (r false) (r true) (hRound false) (hRound true) (Qn false) (Qn true)
       (hArea false) (hArea true) (hShear false) (hShear true) (hEndTrace false) (hEndTrace true)
-  let e (i : Bool) := if i then e₁ else e₀
-  let c (i : Bool) := if i then c₁ else c₀
+  let e (i : Bool) : Fibre ≃L[ℝ] H (n+1) := if i then e₁ else e₀
+  let c (i : Bool) : H (n+1) ≃L[ℂ] Raw := if i then c₁ else c₀
   have hRead (i : Bool) : r i = (e i).trans (mixedStageCobordismRelativeEndpointRealReadout D (c i)) := by
     cases i
     · exact hr₀
@@ -138,17 +141,35 @@ theorem retainedK_originalAnalyticLoop_of_normalizedStates
     cases i
     · exact heI₀ x
     · exact heI₁ x
-  have hState := retainedMovingK_pairedFixedMeasuredRound_index δ P L Q gain σ Jmid Jround
-    (fun i ↦ (a i).compatible) hRoundCompatible e Ω heArea heI
-    (fun i ↦ (a i).r) (fun i ↦ (a i).r_pos)
-    (fun i ↦ (a i).Y) (fun i ↦ (a i).YE)
-    (fun i ↦ (a i).Y_idem) (fun i ↦ (a i).YE_idem)
-    (fun i ↦ (a i).Y_smooth) (fun i ↦ (a i).Y_rate)
-    (fun i ↦ (a i).lag) (fun i ↦ (a i).endLag) (fun i ↦ (a i).endDisjoint)
-    (fun i ↦ (a i).Y_range) (fun i ↦ (a i).YE_range)
-    (fun i ↦ ⟨(a i).fredholm,(a i).modelFredholm,(a i).index_eq⟩)
+  let Pn (i : Bool) : Bool → ℝ → Submodule ℝ Fibre :=
+    continuationIndexNormalizedPlanes (P i) (gain false) (gain true)
+  let N (i b : Bool) (s : ℝ) : Submodule ℝ (H (n+1)) :=
+    (Pn i b s).map (e i).toLinearMap
+  let Qm (i d b : Bool) : Submodule ℝ (H (n+1)) :=
+    (Qn i d b).map (e i).toLinearMap
+  have hReduction (i : Bool) : (L i).IsFredholm ∧
+      (Native.Slice.Block.stripConstantPrincipal
+        (Jmid i).toLinearMap.toContinuousLinearMap 0 (Pn i) 4).IsFredholm ∧
+      (L i).index = (Native.Slice.Block.stripConstantPrincipal
+        (Jmid i).toLinearMap.toContinuousLinearMap 0 (Pn i) 4).index :=
+    ⟨(a i).fredholm,(a i).modelFredholm,(a i).index_eq⟩
+  have hState : ∀ i, (∀ d b, Ω.IsLagrangian (Qm i d b)) ∧
+      (∀ d, Disjoint (Qm i d false) (Qm i d true)) ∧
+      Nonempty (StripEuclideanEndModel Ω 0 (N i) (Qm i)) ∧
+      (L i).IsFredholm ∧
+      (L i).index = (Native.Slice.Block.stripConstantPrincipal
+        (stripEuclideanPrincipal (n+1)) 0 (N i) 4).index :=
+    retainedMovingK_pairedFixedMeasuredRound_index (D := D) (n := n) δ P L Q gain σ Jmid Jround
+      (fun i ↦ (a i).compatible) hRoundCompatible e Ω heArea heI
+      (fun i ↦ (a i).r) (fun i ↦ (a i).r_pos)
+      (fun i ↦ (a i).Y) (fun i ↦ (a i).YE)
+      (fun i ↦ (a i).Y_idem) (fun i ↦ (a i).YE_idem)
+      (fun i ↦ (a i).Y_smooth) (fun i ↦ (a i).Y_rate)
+      (fun i ↦ (a i).lag) (fun i ↦ (a i).endLag) (fun i ↦ (a i).endDisjoint)
+      (fun i ↦ (a i).Y_range) (fun i ↦ (a i).YE_range) hReduction
   obtain ⟨A,Θ,hA,_hARaw,hΘ,hFred₀,hFred₁,hIndex⟩ :=
-    exists_retainedMovingK_orderedMeasuredRelativeLoop δ P L Q gain hω (fun i ↦ v i (mid,mid))
+    exists_retainedMovingK_orderedMeasuredRelativeLoop (D := D) (n := n)
+      δ P L Q gain hω (fun i ↦ v i (mid,mid))
       e c r hRead Ω hΩ hΩJ heArea U C hComm hU hEndQ hState
   exact ⟨n,e,c,r,hRead,hRound,hEnd,A,Θ,hA,hΘ,hFred₀,hFred₁,hIndex⟩
 

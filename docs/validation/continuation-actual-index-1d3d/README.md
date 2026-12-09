@@ -25,10 +25,11 @@ point: the displayed formula in the paper already has the correct form.
 
 ## Saved proof sources
 
-Checkpoint 3 adds retained-native-chart integration to the earlier physical
-index construction. The current inventory has 38 implementation roots plus
-the exhaustive origin/type/axiom audit. Source files are still proof candidates
-until their individual strict checks and the complete audit pass.
+Checkpoint 4 retains the native-chart integration and adds a faithful
+strengthening of the original simultaneous paper selector. The current
+inventory has 39 implementation roots plus the exhaustive origin/type/axiom
+audit. Source files are still proof candidates until their individual strict
+checks and the complete audit pass.
 
 * The one-way K construction uses the original selected family and original
   packet weight, constructs both physical sections and coefficients, derives
@@ -48,6 +49,14 @@ until their individual strict checks and the complete audit pass.
   proof. The final K candidate covers all original full endpoint fibres and
   both supplied K families at residual common parameters. It retains the same
   chart, represented state and derivative in each witness.
+* The original `PaperContinuation` problem type is retained. The additive
+  `PaperSelectionWithGeometry` source strengthens only its selected-moving
+  branch; all eight other branches keep their original regularity predicates.
+  One parameter in the original prescribed open set or curvature-control ball
+  satisfies both every original condition and the stronger K chart certificate.
+  The countable problem list, earlier retained members, K families and weight
+  are fixed before that parameter is chosen. Independent source review passes;
+  compiler acceptance remains pending. This type has no finite-H constructor.
 * For H, a same-tube equality theorem attaches the frozen physical section to
   the literal joint neck/Hilbert section. Equality on the dense smooth core
   extends to the open region, giving equality of actual state derivatives.
@@ -59,17 +68,24 @@ until their individual strict checks and the complete audit pass.
 The original action refers to the identical original fixed-parameter state
 block. A previously selected chart or parameter from an erased, weaker
 predicate cannot be upgraded by inspecting the producer's proof. The new
-K selector retains its geometric certificate before erasure; downstream
-selection must carry that witness and retain all previously required selection
-conditions. The all-endpoint theorem does not claim that an independently
-previously chosen parameter lies in its newly strengthened residual set.
+K selector retains its geometric certificate before erasure. The additive
+paper selector now constructs one common parameter satisfying all original
+conditions together with that certificate. Downstream uses must retain and
+consume the stronger witness when choosing the required K member. No theorem
+claims that an independently previously chosen parameter or erased chart
+witness automatically satisfies the new stronger property.
 
 For H, the current formal witness is a displayed joint section with native
 coefficient readbacks, not an unrelated preselected RetainedNativeChart.
 Joint parameter-section construction and local zero correspondence remain a
-separate Open action. The index attachment uses the identical same-tube state
-block whenever those original joint inputs are supplied. It does not claim to
-close the separate construction action. See the exact H witness assessment.
+separate Open action. Given the maintained joint realization on the exact
+same physical tube, the adapter identifies its fixed-state derivative with
+the computed frozen derivative. Applying it to the two compared strips gives
+the original joint state-index difference equal to the same actual collared
+Maslov value. This holds at arbitrary supplied fixed relative parameters and
+nonnegative necks, so no additional H selector is needed for this fixed-state
+index implication. A global H regularity selector and identity-face
+regularity remain separate actions. See the exact H witness assessment.
 
 The original action contract remains verbatim in `original-contract.json`.
 The paper's relative formula does not require correction. These remaining
@@ -77,12 +93,16 @@ selection/data-retention questions are formal integration obligations.
 
 ## Current acceptance status
 
-The action is **Open** and PR #168 remains a draft. Checkpoint 3 preserves
-103 successful compiler receipts, including six fresh owned implementation
-passes, at its timestamp. Subsequent source fixes and further passes are
-recorded by the running build. Earlier resource aborts and elaboration errors
-are preserved with their exact source hashes; failed attempts are not counted
-as accepted proofs. No full contribution or blueprint acceptance is asserted.
+The action is **Open** and PR #168 remains a draft. At the checkpoint-4
+pre-restart snapshot, the receipt inventory has 106 successful dependency or
+owned-module receipts, including eight fresh owned implementation passes.
+Six older blocked-by-dependency records are retained and excluded from passes.
+The `FiniteHAnalyticLoop` attempt was interrupted without a completed result;
+that interruption is neither an accepted pass nor a reported proof failure.
+The remaining implementation roots and full audit are pending. Earlier
+resource aborts and elaboration errors are preserved with their exact source
+hashes; failed or interrupted attempts are not counted as accepted proofs.
+No full contribution or blueprint acceptance is asserted.
 
 Fresh strict checks of every owned implementation and audit root, exhaustive
 origin/type/axiom inspection, independent original-contract review and exact

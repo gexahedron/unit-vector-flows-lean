@@ -35,3 +35,20 @@ The same normalized packet transports across this literal derivative equality. T
 The adapter preserves the maintained joint coefficient hypotheses. It does not construct joint G/F or the H native zero correspondence. Producing those on the selected S is work in the still-open parameter-sections action. In particular the maintained full one-unit neck neighborhood readout uses the bounded source clock `|T|+2`; the frozen producer uses `T+1`. A joint construction may enlarge the finite readout by an additional bounded clock while retaining S and its original radius, or prove a suitably smaller neighborhood variant. It must not pretend the two clock identities are identical.
 
 Once an original joint realization on this S is supplied, the adapter computes that exact original state block without any unrelated-chart identification. If a later H selector intentionally stores another chart, a transition or certificate-preserving selection may then become necessary. Such a future choice is not currently a prerequisite in the displayed original H section contract.
+
+
+## Exact implication with a genuine joint realization supplied
+
+For each compared strip i, let Ψᵢ⁰ be the constructed frozen physical section and let Ψᵢ be the maintained joint section on the identical physical tube Sᵢ, with its original coefficient smoothness/native readbacks supplied. `finiteH_jointReference_eq_of_samePhysicalSection` proves
+
+`fderiv (fun x => Ψᵢ (x,pᵢ)) 0 = fderiv Ψᵢ⁰ 0`.
+
+Substitution into the proved physical relative-index conclusion gives exactly
+
+`index (fderiv_state Ψ₀ at p₀) - index (fderiv_state Ψ₁ at p₁) = nativeMaslov (actual original collared difference)`.
+
+The parameters pᵢ contain the supplied original neck and relative Hilbert pair. The frozen theorem holds at arbitrary supplied fixed relative parameters and nonnegative necks; therefore applying this fixed-state implication to a subsequently selected c* needs only instantiation, not a new H selection theorem. The state-plus-neck index conclusion is a separate +1 consequence of the same joint section.
+
+The exact remaining data obligation is a genuine joint realization **on these same physical tubes**, or an original joint producer that retains the geometry needed to calculate its own same state block. The maintained formal joint section takes S as an input, so a caller can preserve the tube throughout. If an external producer instead returns an independently chosen S with its geometry erased, the present implication alone does not identify that unrelated operator. No such unrelated preselected H chart is currently part of the displayed maintained witness.
+
+Constructing joint coefficients and native zero correspondence is the existing parameter-sections dependency. Constructing the relative family and choosing a globally regular relative parameter are their own Open actions. Requiring either selector construction as an additional premise for this fixed-state index implication would enlarge the actual-index contract; neither is assumed here.
