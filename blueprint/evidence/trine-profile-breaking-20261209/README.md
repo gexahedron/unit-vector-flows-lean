@@ -16,8 +16,11 @@ All operators use the same original positive weight and full chord paths.
 
 The minimal `RetainedInput` contains the fixed original family, parameter,
 positive weight, complete local packet, actual index system, relative-chain
-law, acceptance and off-centre regularity. Those fields already occur together
-in `selectedWeightOrder_with_originalPacket_retainedIndex`. The proof performs
+law, acceptance and off-centre regularity. The kernel-checked
+`Check.original_selector_retains_fixed_input` invokes
+`selectedWeightOrder_with_originalPacket_retainedIndex` once and returns
+its complete original outer graph/base output, together with a subtype equality
+identifying `RetainedInput` with the literal returned fields. The proof performs
 no packet selection, weight reduction, replacement profile extraction or
 further subsequence selection. It derives the fixed-index source energy bound.
 The three additional compactness caps are unused by this breaking route;
@@ -32,8 +35,8 @@ and [provenance](provenance.json) preserve that credit and scope.
 
 All six owned roots passed isolated native diagnostic compilation with
 `-DwarningAsError=true -j1 -M10000`. The executed exhaustive audit enumerated
-120 declarations in five implementation origins, including 16 private names,
-and checked 18 required public heads: 14 theorems, one definition and three
+121 declarations in five implementation origins, including 16 private names,
+and checked 19 required public heads: 15 theorems, one definition and three
 inductive heads. Its recursive axioms are exactly `propext`, `Classical.choice`
 and `Quot.sound`. [Diagnostic summary](native-diagnostic/summary.json) and
 [full audit transcript](native-diagnostic/logs/Audit.log) are preserved.
@@ -53,7 +56,8 @@ This source publication launches no Linux build and changes no blueprint status,
 dependency, layout, header or manuscript. Selection proof acceptance remains
 separate from this contribution.
 
-Exact recovered proof source: `6a711deac4be654b98880130b318552004719051`.
+Initial recovery source: `6a711deac4be654b98880130b318552004719051`.
+The current six-hash snapshot additionally includes the kernel projection bridge.
 The draft-PR documentation head uses `[skip ci]` to defer automatic Linux work
 until the reviewed portable checkpoint is available. The final acceptance build
 must be deliberately launched with its own six-root manifest and fresh checks.

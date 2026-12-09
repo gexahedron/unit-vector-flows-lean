@@ -96,3 +96,16 @@ All five implementation origins, including the interface and expanded consumer,
 are enumerated exhaustively by Audit. The six-root contribution manifest is
 `ci/lean/contributions/trine-profile-breaking-20261209.json`. No mathematical
 acceptance or blueprint promotion is inferred from this source recovery.
+
+## Kernel fit of the fixed input
+
+`Check.original_selector_retains_fixed_input` applies the older on-main
+`selectedWeightOrder_with_originalPacket_retainedIndex` once, at the caller's
+unchanged positive external cap. It returns every original outer graph/base
+field, including all ordinary weights, admissibility, realized charts and the
+same retained base-product derivative-index equality. A subtype equality
+identifies the breaking input with the literal returned family, parameter,
+rate, positive weight, packet, local system, relative law, gap, acceptance and
+off-centre witnesses. No cap from action151 and no later selector is used.
+This bridge and the affected exhaustive audit passed native diagnostic checks;
+authoritative Linux/artifact acceptance remains pending.

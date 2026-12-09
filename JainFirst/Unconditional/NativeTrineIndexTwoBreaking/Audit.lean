@@ -44,6 +44,8 @@ run_cmd do
       `JainFirst.Unconditional.NativeTrineIndexTwoBreaking.Input, "inductive"),
     (`JainFirst.Unconditional.NativeTrineIndexTwoBreaking.Check.original_action_expanded,
       `JainFirst.Unconditional.NativeTrineIndexTwoBreaking.Check, "theorem"),
+    (`JainFirst.Unconditional.NativeTrineIndexTwoBreaking.Check.original_selector_retains_fixed_input,
+      `JainFirst.Unconditional.NativeTrineIndexTwoBreaking.Check, "theorem"),
     (`JainFirst.Unconditional.NativeTrineIndexTwoBreaking.isolated_of_actualIndex_one,
       `JainFirst.Unconditional.NativeTrineIndexTwoBreaking.Isolation, "theorem"),
     (`JainFirst.Unconditional.NativeTrineIndexTwoBreaking.local_index_eq_of_certified,
@@ -78,10 +80,10 @@ run_cmd do
       `JainFirst.Unconditional.NativeTrineIndexTwoBreaking.Breaking, "theorem")]
   unless owners.size == 5 do
     throwError "Retained local-S index-two breaking audit requires five implementation owners"
-  unless required.size == 18 do
-    throwError "Retained local-S index-two breaking audit requires eighteen public heads"
-  unless (required.filter (fun row ↦ row.2.2 == "theorem")).size == 14 do
-    throwError "Retained local-S index-two breaking audit requires fourteen public theorems"
+  unless required.size == 19 do
+    throwError "Retained local-S index-two breaking audit requires nineteen public heads"
+  unless (required.filter (fun row ↦ row.2.2 == "theorem")).size == 15 do
+    throwError "Retained local-S index-two breaking audit requires fifteen public theorems"
   unless (required.filter (fun row ↦ row.2.2 == "definition")).size == 1 do
     throwError "Retained local-S index-two breaking audit requires one public definition"
   unless (required.filter (fun row ↦ row.2.2 == "inductive")).size == 3 do

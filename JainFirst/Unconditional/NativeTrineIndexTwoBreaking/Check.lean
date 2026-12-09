@@ -1,6 +1,7 @@
 module
 
 public import JainFirst.Unconditional.NativeTrineIndexTwoBreaking.Breaking
+public import JainFirst.Pairwise.NativeAllStageRetainedConservation
 import all JainFirst.Floer.StripTopologyCore
 
 /-!
@@ -25,6 +26,11 @@ open scoped BigOperators ContDiff Manifold Topology
 namespace JainFirst.Unconditional.NativeTrineIndexTwoBreaking.Check
 
 open Floer Floer.V4 NativeInterface.V2 _root_.JainFirst.Pairwise TrineAmbient
+open NativeBaseStage NativeBaseStageRetained NativeBaseStageLimiting
+  NativeBaseStageRelativeEnergyMaslov NativeAllStageRetainedConservation
+open JainFirst.Unconditional.OrdinaryStage JainFirst.Unconditional.SelectedWeight
+
+attribute [local instance] JainFirst.Pairwise.nativeSelectedStageEnergyBoundExponentInst
 
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
@@ -86,6 +92,69 @@ theorem original_action_expanded
     (fun hOne i ↦ B.full_index_two_of_one hOne i),
     (fun hTwo i ↦ ⟨B.full_index_one_of_two hTwo i, B.isolated hTwo i⟩),
     B.smooth_at_centres, B.class_conservation⟩
+
+/-- The older common selector supplies this exact fixed input in the kernel.
+Every original graph/base witness is returned unchanged. The subtype equality
+records the literal returned family, parameter, rate, weight, packet, local
+system, relative law and acceptance/off-centre proofs; no second packet or
+extra compactness cap is selected. -/
+theorem original_selector_retains_fixed_input
+    {V E : Type} [Fintype V] [DecidableEq V] [Fintype E] [DecidableEq E]
+    (G : Graph V E) (φ : ∀ v, Fin 3 ≃ G.Incident v)
+    (axes : Dart E → Vec3) (ha : GenericHeightAxes G φ axes) :
+    ∃ cap : ℝ, HeightWeightCap G φ axes cap ∧
+      ∀ {εL : ℝ} (hεL : 0 < εL) (hπL : εL < Real.pi) (β : ℝ), 0 < β →
+        ∃ (rate : ℝ) (hRate : 0 < rate) (δ : ℝ) (hδ : 0 < δ), δ < cap ∧ δ < β ∧
+          ∃ (F : TrineKleinHilbertHeightFamily εL) (aL : JainFirst.Analysis.HilbertParameters)
+            (hPacket : OriginalLocalPacket εL hεL hπL rate δ F aL)
+            (S : LocalIndexSystem (F.data aL) δ)
+            (hRelative : LocalRelativeChainEnergyIndexAt (F.data aL) δ),
+              (∃ baseCap, BaseModelWeightCap G φ εL baseCap ∧ δ < baseCap) ∧
+              (∀ P : OrdinaryStageFamily G φ axes F aL, StageWeight G φ P δ) ∧
+              (∀ P : OrdinaryStageFamily G φ axes F aL,
+                NondegeneratePair
+                  (I₀ := ModelWithCorners.pi fun _ : V ↦ 𝓘(ℝ, Fin 3 → ℝ))
+                  (I₁ := nativeStageModel (∅ : Finset E)) (P.data ∅)
+                  (sphereProductForm_isSymplectic (Dart E)).isNondegenerate
+                  (Floer.V4.vertexBraneParam G φ) (nativeStageParam ∅)
+                  (chordFlow (P.data ∅) 0)) ∧
+              BaseStageNativeAdmissible G φ axes F aL δ ∧
+              (∀ (P : OrdinaryStageFamily G φ axes F aL)
+                (i o : mixedStageChord G (P.data ∅) ∅) (u : Strip (P.data ∅) i o),
+                ∃ C : StripSectionChart (P.data ∅) i o 4 δ,
+                  C.SectionRealized (P.data ∅) i o (graphBranes G φ Floer.V2.Label.vertex)
+                    (nativeStageBrane ∅) ∧
+                  ∃ b ∈ C.core, C.map b = u.map ∧ C.sectionMap b = 0 ∧
+                    HasFDerivAt C.sectionMap (fderiv ℝ C.sectionMap b) b ∧
+                    Surjective (fderiv ℝ C.sectionMap b)) ∧
+              ∃ (gap : HamiltonianChord (F.data aL) globalTrine globalEquators → ℝ)
+                (hAcc : PairRegularityAcceptance (F.data aL) ambientForm_nondegenerate
+                  (trineArcBrane false) (trineArcBrane true) 4 δ (chordFlow (F.data aL) 0) gap)
+                (hOff : ∀ (input output : HamiltonianChord (F.data aL) globalTrine globalEquators)
+                  (u : Strip (F.data aL) input output),
+                  u.Nonstationary → Nonempty (TrineSpatialOffCenterRegularity u δ)),
+                (∀ (P : OrdinaryStageFamily G φ axes F aL)
+                  (i o : mixedStageChord G (P.data ∅) ∅) (u : Strip (P.data ∅) i o),
+                  baseIndex G φ P S u =
+                    let Q := retainedBaseProductChoice G φ F aL P hAcc hOff i o u
+                    (fderiv ℝ Q.chart.sectionMap Q.center).index) ∧
+                Nonempty { K : RetainedInput εL hεL hπL // K = {
+                  family := F, parameter := aL, rate := rate, rate_pos := hRate,
+                  weight := δ, weight_pos := hδ, packet := hPacket, localSystem := S,
+                  relative := hRelative, gap := gap, acceptance := hAcc, offCenter := hOff } } := by
+  obtain ⟨cap, hCap, hSelect⟩ :=
+    selectedWeightOrder_with_originalPacket_retainedIndex G φ axes ha
+  refine ⟨cap, hCap, ?_⟩
+  intro εL hεL hπL β hβ
+  obtain ⟨rate, hRate, δ, hδ, hδCap, hδβ, F, aL, hPacket, S,
+      hRelative, hBase, hWeight, hND, hNative, hRegular, gap, hAcc, hOff, hIndex⟩ :=
+    hSelect hεL hπL β hβ
+  refine ⟨rate, hRate, δ, hδ, hδCap, hδβ, F, aL, hPacket, S, hRelative,
+    hBase, hWeight, hND, hNative, hRegular, gap, hAcc, hOff, hIndex, ?_⟩
+  exact ⟨⟨{
+    family := F, parameter := aL, rate := rate, rate_pos := hRate,
+    weight := δ, weight_pos := hδ, packet := hPacket, localSystem := S,
+    relative := hRelative, gap := gap, acceptance := hAcc, offCenter := hOff }, rfl⟩⟩
 
 end JainFirst.Unconditional.NativeTrineIndexTwoBreaking.Check
 
