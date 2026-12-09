@@ -25,10 +25,19 @@ accounting. Componentwise convergence alone is insufficient.
 adapter, original ordinary and trine paper applications, geometry lemmas,
 contribution manifest, exhaustive audit source and independent source review.
 Later compiler repairs and complete diagnostics are retained sequentially.
-The two concrete paper theorems use exactly `stageCarrierDiscReading` and
-`trineCarrierDiscReading`. No new reading, subsequence, disc, node or scale
-is selected. The ordinary stage is unrestricted, including the empty stage;
-the trine datum retains the original admissible height range.
+The active paper theorems accept every supplied original `StripDiscReading`
+and use that same record's nodes and scales in the conclusion. This is the
+original action's strip-level premise. It includes the retained
+`stageCarrierDiscReading` and `trineCarrierDiscReading` as well as a separately
+supplied normalized reading, without selecting another reading, subsequence,
+disc, node or scale. The ordinary stage is unrestricted, including the empty
+stage; the trine datum retains the original admissible height range.
+
+The earlier direct `FullConverges` applications are preserved byte for byte
+under `research/CarrierApplication.lean`, explicitly uncompiled research.
+The independent review confirms that the universal supplied-reading interface
+fulfils the original analytical contract. No upstream carrier or reading
+definition was changed.
 
 Source-contract review found no mathematical mismatch requiring a paper
 change. This review is separate from compiler and axiom acceptance.
@@ -41,7 +50,16 @@ be covered by multiple saved strict runs only when their full source and
 import/output/compiler hashes agree. The manifest contains 36 implementation
 origins and one audit root; the audit requires 51 named public theorems,
 includes every private and generated declaration from the actual origins,
-and prints six original definition bodies to check selected-data identity.
+and prints the original reading's node and scale projections and four original
+disc/preglue definition bodies to check selected-data identity.
+
+Seven supporting modules passed locally before repeated process-kill exits
+without Lean diagnostics. The complete attempts, including these failures,
+are preserved. The dedicated hosted check uses the unchanged common checker
+and gate, a verified successful full-main dependency checkpoint from run
+`48169698680/1`, and fresh checks of all 36 implementation roots and the audit.
+Its scoped packet includes sources, controls, logs, receipts, output companions,
+and donor provenance. Compiler output remains subject to independent review.
 
 Partial progress archives are explicitly not acceptance evidence. The final
 applications and exhaustive audit remain unchecked until their corresponding

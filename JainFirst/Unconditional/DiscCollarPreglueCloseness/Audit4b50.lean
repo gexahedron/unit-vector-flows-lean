@@ -72,7 +72,7 @@ public import JainFirst.Unconditional.DiscCollarPreglueCloseness.TimeTransfer
 import all JainFirst.Unconditional.DiscCollarPreglueCloseness.TimeTransfer
 public import JainFirst.Unconditional.DiscCollarPreglueCloseness.WholeSquareReadback
 import all JainFirst.Unconditional.DiscCollarPreglueCloseness.WholeSquareReadback
-import all JainFirst.Unconditional.DiscNativeConvergence.Carriers
+import all JainFirst.Unconditional.DiscNativeConvergence.Main
 import all JainFirst.Native.NativeDiscFacePreglueFibre
 import all JainFirst.Native.NativeDiscFacePreglueOrdinary
 import all JainFirst.Native.NativeDiscFacePreglueTrineFibre
@@ -152,8 +152,8 @@ run_cmd do
       (`JainFirst.Unconditional.DiscCollarPreglueCloseness.nativeWholeSquareClose_of_originalReading, "theorem"),
       (`JainFirst.Unconditional.DiscCollarPreglueCloseness.nativeWholeSquareClose_of_retainedReading, "theorem")]),
     (`JainFirst.Unconditional.DiscCollarPreglueCloseness.PaperApplication, #[
-      (`JainFirst.Unconditional.DiscCollarPreglueCloseness.stageCarrier_wholeSquare_preglue_close, "theorem"),
-      (`JainFirst.Unconditional.DiscCollarPreglueCloseness.trineCarrier_wholeSquare_preglue_close, "theorem")]),
+      (`JainFirst.Unconditional.DiscCollarPreglueCloseness.ordinaryWholeSquareClose_of_suppliedReading, "theorem"),
+      (`JainFirst.Unconditional.DiscCollarPreglueCloseness.trineWholeSquareClose_of_suppliedReading, "theorem")]),
     (`JainFirst.Unconditional.DiscCollarPreglueCloseness.PaperGeometry, #[
       (`JainFirst.Unconditional.DiscCollarPreglueCloseness.ordinaryFibreDisc_area_two_pi, "theorem"),
       (`JainFirst.Unconditional.DiscCollarPreglueCloseness.ordinaryDisc_chordInitial_discrete, "theorem"),
@@ -288,12 +288,12 @@ run_cmd do
 
 
 /-! These complete original definition bodies certify that the final theorem
-uses the already selected reading and the literal original preglue maps. -/
+uses the supplied reading's own projections and the literal original preglue maps. -/
 run_cmd do
   let env := (← getEnv).setExporting false
   let names : Array Name := #[
-    `JainFirst.Unconditional.DiscNativeConvergence.stageCarrierDiscReading,
-    `JainFirst.Unconditional.DiscNativeConvergence.trineCarrierDiscReading,
+    `JainFirst.Unconditional.DiscNativeConvergence.StripDiscReading.node,
+    `JainFirst.Unconditional.DiscNativeConvergence.StripDiscReading.scale,
     `JainFirst.NativeDiscFacePreglue.fibreDisc,
     `JainFirst.NativeDiscFacePreglue.fibrePreglue,
     `JainFirst.NativeDiscFacePreglue.ordinaryPreglue,

@@ -42,11 +42,13 @@ The statement also applies when the separately owned slice-normalization
 construction supplies a normalized reading. This lane does not construct that
 normalization or change its witnesses.
 
-The final ordinary statement must quantify every member of
+The final ordinary statement must cover every member of
 `OrdinaryFaceCarrier P stage`, for every stage including the empty stage. The
-local-trine statement must quantify every member of `TrineFaceCarrier F aL`.
-These carriers retain the full chord, side, and original Maslov-two fibre
-element, hence its actual marked representative `fibreDisc`.
+local-trine statement must cover every member of `TrineFaceCarrier F aL`.
+Equivalently, a theorem may quantify the full chord, Boolean side and
+original fibre element explicitly: those are exactly the three components
+of these dependent-sum abbreviations. These carriers retain the original
+Maslov-two fibre element, hence its actual marked representative `fibreDisc`.
 
 ## Retained native convergence and the fixed-node translation
 
@@ -77,12 +79,22 @@ longitudinal invariance of the stationary chord map. Longitudinal translation
 preserves the original energy and both complete endpoints.
 
 The published carriers have designated readings
-`stageCarrierDiscReading` and `trineCarrierDiscReading`. The paper-facing
-wrappers must consume those exact definitions. Re-running a generic
-`nativeDiscReading` choice is not justified by equality of the represented
-limit. A generic theorem for any supplied `StripDiscReading` is useful as a
-separate consumer, including for normalized choices; it must not replace the
-literal retained-carrier specializations.
+`stageCarrierDiscReading` and `trineCarrierDiscReading`. A wrapper that starts
+from native `FullConverges` and names a designated carrier reading must
+consume that exact definition. Re-running a generic `nativeDiscReading`
+choice is not justified by equality of the represented limit.
+
+The original action itself starts from a supplied strip-level reading.
+A paper-specific theorem universal in that supplied original
+`StripDiscReading`, with the actual ordinary/trine geometry discharged and
+the same record's projections in the conclusion, satisfies that contract
+directly. Its universal quantifier includes each designated retained
+reading and separately supplied normalized readings. It does not choose
+another reading. An earlier revision of this review required an additional
+named-constructor wrapper; that was a reviewer-added implementation
+requirement, not a requirement of the pinned action. The correction and
+the exact reviewed replacement are recorded in the supplied-reading
+addendum below. The original action statement and assumptions are unchanged.
 
 ## Premise-by-premise assessment of PaperNative
 
@@ -461,3 +473,314 @@ are still separate from this source-only review.
 | `JainFirst/Pairwise/GraphVertexNativeEnergy.lean` | `25e156d9fd370deef875b859bfe7102424859aa1996a3edb332f8a346392d761` |
 | `JainFirst/Pairwise/GraphStageNativeMaslov.lean` | `49c9ed44ed3628d4ae6d0459e54ac18256446a136fc3043c14498c6bf3d5deb1` |
 | `JainFirst/Pairwise/TrineHeightCriticalDiscIndex.lean` | `1abe2ae0e55ab1b32324eafb0ff36bc231d687b28393227e52a0e6df3899714e` |
+
+## Independent verifier and partial-evidence review
+
+This addendum reviews
+`tools/lean/verify_disc_preglue_closeness_4b50.py` at SHA256
+`e78583fd947d714ee54c50673f042593db21c411287d93a1a6c088c5893753f5`,
+the actual saved producer and receipt formats, and the seven-pass report
+described below. It does not record a new verifier execution or a new Lean
+process. The report's producing agent ran the verifier once; this review
+inspected that saved report and its original inputs without duplicating
+the full hashing pass.
+
+### Policy and machine-check scope
+
+`AGENTS.md` requires fresh owned-root checks, exhaustive axiom audits and
+independent original-contract/evidence review; caches and compiler receipts
+are explicitly not mathematical acceptance. `docs/build-cache.md` likewise
+distinguishes source-qualified reusable dependencies, fresh strict
+implementation/audit roots, and independent artifact acceptance. The
+verifier correctly retains this distinction in its exit-code documentation
+and JSON `acceptance` field. It does not invoke Lean, modify a blueprint
+node or claim mathematical acceptance.
+
+The reviewed machine checks correctly perform the following tasks:
+
+- Pin the contribution manifest, complete 36-origin/51-public-head source
+  inventory, original four-node action/prerequisite snapshot, audit source,
+  toolchain configuration and common checking/gate source. Unlisted Lean
+  files in the implementation directory are rejected.
+- Compare the current complete project source closure of each candidate
+  with its recorded qualification snapshot, including the candidate's own
+  source hash in both plan and receipt. Later source changes invalidate
+  the affected candidate even if its old output still exists.
+- Require a successful fresh compiler invocation with the pinned compiler,
+  `warningAsError=true`, actual gate, one job, private output namespace,
+  six nonsymlink root outputs, stable recorded inputs and exact recorded
+  source/import/output/log hashes. Direct imports are resolved in the
+  recorded search-path order and their existing companion inventory is
+  compared exactly.
+- Require a successful audit candidate with all 36 origins and 51 complete
+  required public-type dumps, and bind all six output companions of every
+  selected fresh implementation pass to the actual companions directly
+  imported by that audit. Merely having unrelated successful receipts is
+  insufficient for its final complete-bundle result.
+
+`check_audit` does not establish mathematical equivalence of the printed
+types by comparing nonempty strings. That remains an independent inspection
+of the complete public types and six original definition dumps against the
+contract reviewed above.
+
+### Generated and private declaration coverage
+
+The pinned `Audit4b50.lean` has SHA256
+`97adeb8c0684d8d82c2c803c80ce71e4628e7456e3c70e28eddb0550abb5b940`.
+It imports each implementation module both publicly and with `import all`,
+uses `env.setExporting false`, traverses the full constant environment, and
+groups declarations by `getModuleIdxFor?`. Therefore the intended
+enumeration includes compiler-generated helpers and private declarations,
+including names outside an implementation's visible namespace. It is not
+a list restricted to source-written theorem names.
+
+For every originating declaration the audit calls `collectAxioms`, rejects
+anything beyond `propext`, `Classical.choice` and `Quot.sound`, and prints
+the declaration's actual origin, kind, privacy and recursive axioms.
+The installed Lean implementation of `collectAxioms` itself switches to
+the private environment before recursively collecting axioms; private proof
+bodies are not omitted by the public/private environment distinction.
+Required public heads are additionally checked in the exporting environment
+and must have their expected actual owner and theorem kind.
+
+The verifier cross-checks every origin summary against the declaration
+rows, checks the recursive-axiom union, locates each source-named private
+helper, and checks a lower bound including anonymous instances. Its source
+scanner currently identifies three named private helpers and six anonymous
+instances. Completeness for other generated declarations comes from the
+pinned compiler-executed full-environment traversal, not from this regex
+scanner or the numerical lower bound. No successful audit transcript exists
+in the seven-pass report, so these are accepted audit-source mechanisms,
+not an assertion that the final exhaustive audit has run.
+
+### Concrete transitive-cache acceptance boundary
+
+The reviewed verifier independently binds current project sources and each
+fresh invocation's direct imported artifacts. It does **not** independently
+reconstruct the entire transitive cached artifact/source provenance chain.
+In particular, its `check_run` hashes the original source-graph and inherited
+inventory files but does not inspect their records to bind inherited module
+outputs to the recorded original source inputs. It does not consume
+`inherited_artifacts_sha256`, `dependency_origins`, the supplement
+qualification/index fields, or the newer packet/package qualification
+fields. Removing those unused fields would not by itself cause a candidate
+to be rejected. Package `HEAD` equality is checked, but that is not a check
+of dirty package source bytes or the source provenance of cached package
+outputs. A run summary is checked when present, but is not required for a
+still-running candidate.
+
+These are concrete limits of the current validation code. Consequently a
+future `complete-machine-evidence` result from this version would still
+leave transitive cache provenance pending independent review; it must not
+be described as having re-qualified arbitrary transitive artifacts merely
+because a source snapshot and direct-import hashes agree. An explicit
+machine-scope/pending-provenance field would make this boundary clearer.
+No invalid dependency was found in the seven-pass run by the checks
+described below.
+
+The saved first-run driver does verify its inherited six-companion hashes,
+supplementary original import records and dependency source snapshots.
+The newer `compile_current.py` additionally rebinds prior owned-receipt
+imports to its new private namespace, verifies authenticated current-cache
+records and an external-package qualification packet, and records these
+inputs. These are useful provenance evidence, but they must be pinned and
+reviewed with the final selected receipts. The oldest hosted-cache branch
+does not itself compare each original source-graph `source_inputs` edge
+to the current closure; comparing only each module's own source does not
+generally prove that its compiled dependencies are the same.
+
+As a concrete check on the actual first run, all 731 hosted modules were
+compared against their original source-graph project-input records. All
+2,079 recorded direct project-source edges match the run's current source
+snapshot, with zero missing inputs and zero hash mismatches. The other
+five inherited project modules are identified as supplement-qualified
+preglue modules. This comparison checks the source edges; it is not a
+claim to have independently rehashed every transitive artifact or external
+package source in this addendum.
+
+### Narrow final-gate recommendation
+
+Before final acceptance, bind the complete provenance chain reachable from
+the final audit bundle, while leaving unrelated cache artifacts outside the
+review. This can be done by a reviewed driver/provenance certificate or by
+an added verifier check. The required content is:
+
+1. Pin and inspect every used checkpoint source graph, original artifact
+   inventory, supplement/current-packet index and authentication record,
+   external-package qualification and prior owned receipt. A recorded hash
+   of an unread index is not by itself a source/output relationship.
+2. For hosted inherited modules, match their original source hashes and
+   original recorded project-source input edges to the final current source
+   closure, and match their six artifacts to the original qualified
+   inventory. For record-based inherited modules and prior owned passes,
+   rebind every recorded imported companion to the final private namespace
+   and require the original source, compiler, configuration and output
+   identities. Preserve the external qualification's actual byte bindings;
+   package revision names alone are insufficient.
+3. Check that the selected owned receipts' project-import bytes agree with
+   the exact corresponding bundles imported by the final audit. Their
+   output-to-audit equality is already checked by the current verifier;
+   equality of the imported dependency bundles is a separate relationship
+   when aggregating multiple private runs.
+4. Perform one final hash/stability pass over the reachable artifact set,
+   with memoization, and require a completed relevant run's inherited-input
+   stability result. Keep live partial receipts as progress while this gate
+   is pending. No repeated broad hashing is needed during ongoing builds.
+
+This recommendation and the explicit pending-provenance boundary were sent
+to the verifier owner and the root agent. The original-contract review,
+public-type/definition review, fresh 36+1 root coverage and exhaustive
+recursive-axiom transcript remain independently necessary.
+
+### Actual seventh pass: AreaFromCapture
+
+The inspected saved report is
+`/home/agent/jain-4b50/disc-machine-evidence-seven.json`, SHA256
+`8110b67c66efe47563076bed2a2d868a3d5c8952d556b17f27fbf1704a63f8f6`.
+It reports `partial-machine-evidence`, seven of 36 implementation roots,
+zero successful audit candidates, no complete audit-bound bundle, and no
+run errors or rejected candidates. Every selected receipt has
+`audit_bound = false`. The original action remains Open.
+
+The added root is
+`JainFirst.Unconditional.DiscCollarPreglueCloseness.AreaFromCapture` in run
+`/home/agent/jain-4b50/build/1796830445544168825`. Its original receipt
+records exit code zero, `inputs_stable = true`, warning-as-error compilation,
+six output companions, 36 direct-import companion entries and a 659-module
+project source closure. Its zero-byte compiler log has the recorded empty
+file SHA256. The original receipt's canonical hash equals the saved report
+entry, and the current source hash equals the original receipt's source
+hash. The report's producing verification pass rehashed the recorded
+output/import files; this reviewer did not repeat that full pass.
+
+| Identity | SHA256 |
+| --- | --- |
+| `AreaFromCapture.lean` source | `b4d3b5bccbe5cff92e76d3fea9d7bcf0839b3bd4a3d60684ca2b7e9e2a325450` |
+| Original AreaFromCapture receipt, canonical JSON | `67539760acd251181d8abf8a0f16fc946fe7979ac42623f25b28f38cfac61421` |
+| Project source-closure map, canonical JSON | `67377fc53aaac75a1f1835ce33bc8885446de42cf24ead0b6828e546c1d7a8f9` |
+| Saved first-run `driver.py` | `ba44c0807c4973e72cfda4b87e6f6d598e00e344e0ba998aee593baabc3076ca` |
+| Saved first-run `qualification.json` | `51d9ddaf81ad4f6f24590f6f74455b6af581f58cb26ba2a5f8a47d9d72f80b3c` |
+
+The seventh pass is valid recorded compiler progress within the stated
+machine scope. It is not final public-contract, axiom, cache-provenance or
+blueprint acceptance.
+
+## Independent source review: exact supplied-reading paper action
+
+The active `PaperApplication.lean` was reviewed at SHA256
+`941f712fd2687310849848a06172900c0f67b028a6de548ce272e0f0ee62b83e`,
+against the unchanged original action in the pinned
+`original-action.json`. Its two new theorem statements are accepted at the
+source-contract level as the complete original strip-level action.
+Compiler, public-type, exhaustive-axiom and artifact/provenance acceptance
+remain pending. This addendum supersedes the earlier requirement to check
+the additional full-configuration constructor wrappers as part of this
+action.
+
+### Why a supplied reading is the exact original premise
+
+The original statement begins with a sequence converging at strip level to
+the fixed face, in its retained translations and rescalings. Its assumptions
+require the same disc, nodes, scales and original native strips as the
+supplied convergence, and explicitly require applicability to separately
+normalized choices. The prerequisite
+`collar-coverage--disc-native-convergence` supplies the original structure
+`StripDiscReading`; constructing that structure from `FullConverges` is the
+prerequisite's job.
+
+A theorem universal in an already supplied record of this original type
+is therefore sufficient, provided it actually specializes the geometry and
+preglue to the original paper families. Its conclusion for every record
+immediately includes the already designated `stageCarrierDiscReading` and
+`trineCarrierDiscReading`, without selecting a new witness. It also includes
+every supplied normalized record of the same original type. In contrast,
+a theorem that merely assumes `Nonempty StripDiscReading` and selects a
+possibly different record would not establish the assertion for the retained
+nodes and scales. Nor would a generic geometric implication with the
+ordinary/trine geometry still left as assumptions complete this action.
+
+The earlier review wording requiring literal named-constructor wrappers
+was stronger than the original contract. This is a correction to that
+reviewer-added interface requirement, not a change to the original action
+or a weakening of its global conclusion. The additional wrappers remain
+preserved as explicitly uncompiled research rather than receiving build
+credit from this decision.
+
+### Actual new theorem statements and proofs
+
+`ordinaryWholeSquareClose_of_suppliedReading` quantifies over every
+original `OrdinaryStageFamily P`, every `s : Finset E`, every full stage
+chord `x`, either Boolean side `upper`, every
+`a : OrdinaryFaceFibre G φ P s x upper`, the original nonstationary native
+strip sequence `w`, and a supplied `StripDiscReading` of that same `w`.
+The record's limit map is literally
+`(fibreDisc a).disc (((fibreDisc a).mark : ℂ) * standardCayley ζ)` and its
+energy index is `2 * Real.pi`. No nonempty-stage or additional regularity
+premise appears.
+
+The conclusion is the full compactified-map distance between
+`((w n).val.longitudinalShift (reading.node n - node)).map` and
+`ordinaryPreglue a node (reading.scale_pos n)`, tending to zero. Thus both
+the node and the scale are read from the exact supplied record. The proof
+passes that same `fibreDisc a`, `w` and `reading` to
+`nativeWholeSquareClose_of_retainedReading`; the original isometry,
+immersion, boundary embeddings, full chord-start discreteness and actual
+disc area are discharged by the same already reviewed geometric theorems.
+
+`trineWholeSquareClose_of_suppliedReading` has the corresponding full
+original trine/equator scope, with exactly the original range
+`0 < εL < Real.pi`. Its explicit product model with corners is
+definitionally the original `triangleModel` from `Floer/Triangle.lean`.
+It uses the same original fibre, native sequence, marked half-plane map,
+energy index and supplied record in its conclusion with
+`trineFibrePreglue`. Its proof likewise discharges all original geometric
+facts rather than adding them as user premises.
+
+Explicitly quantifying `x`, `upper` and `a` covers the complete original
+carrier: `OrdinaryFaceCarrier` and `TrineFaceCarrier` are precisely the
+dependent sums over those three entries. No fibre, chord, side, ordinary
+stage or part of the compactified square has been removed. There is no
+new energy-capture, confinement, subsequence, node-drift or scale-ratio
+assumption.
+
+### Audit update and preserved additional application
+
+The corresponding `Audit4b50.lean` source at SHA256
+`5e60739f628166972b6a4f1f0a61bcebefe3c9e962839a4efa10a9b035af9f2d`
+was independently compared with its previously reviewed source. The two
+required `PaperApplication` heads are updated to the two theorem names
+above. The audit imports the original `DiscNativeConvergence.Main` for the
+record projections instead of importing the full carrier-constructor
+module. Its six original definition dumps are now:
+
+- `DiscNativeConvergence.StripDiscReading.node`;
+- `DiscNativeConvergence.StripDiscReading.scale`;
+- `NativeDiscFacePreglue.fibreDisc`;
+- `NativeDiscFacePreglue.fibrePreglue`;
+- `NativeDiscFacePreglue.ordinaryPreglue`;
+- `NativeDiscFacePreglue.trineFibrePreglue`.
+
+The actual-origin traversal, 36 implementation origins, 51 required public
+heads, complete public-type printing, private/generated declaration
+enumeration and recursive-axiom restrictions are otherwise unchanged.
+The final verifier must use these newly reviewed names and audit source
+hash; the earlier `97adeb8c...` pin documents the earlier version only.
+
+The old full-configuration application source is preserved at
+`docs/validation/disc-preglue-closeness-4b50/research/CarrierApplication.lean`.
+Its complete bytes are equal to the `PaperApplication.lean` Git object at
+`ab7bf037b09ec8058d42edd9ac2ef7713c8884cb`, with SHA256
+`3ef27dba9540cccc7b46ab71b6c3d7951b478306701c2adb8af29a0553447fb1`.
+The accompanying README, SHA256
+`fb3ba139b0d78f8b72134d2993e982d0f0b246fa3f5c0aa0bb00de2d152a2496`,
+labels it uncompiled research outside the contribution's implementation
+and audit roots. No successful compilation or blueprint acceptance is
+claimed for those additional `FullConverges` applications.
+
+The proposed extraction of two aliases from `DiscResidual/Faces.lean` was
+paused before any source edit. No `DiscResidual/Carriers.lean` was created;
+`Faces.lean`, `DiscNativeConvergence/Families.lean`, its `Carriers.lean` and
+its `Main.lean` remain unchanged. Consequently no original carrier name,
+definition body, witness constructor or upstream actual-origin ownership
+was changed by this choice. No manuscript or blueprint mathematical
+contract edit was made.
