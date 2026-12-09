@@ -7,12 +7,14 @@ public import JainFirst.Unconditional.ContinuationEquationContinuity.Retained
 # Actual equation-continuity predecessor to the complete paper phase contract
 
 Integration source pinned to continuation-equation PR134 commit
-36b150cad95f67da2dd14a0b91942531d300764c. This file is staged on the
+05da16d29d15be9f2c6eaf62e405aadd1fa69b3c. This file is staged on the
 phase helper branch and is pending compilation against that actual
 dependency. It is not part of the ordinary phase roots before that
 dependency is integrated.
 
-The adapter projects existing native C1 witnesses to native C0 with
+The stronger native C1 predicate retains background and offset continuity.
+The adapter projects its native C0 witness from the same existing local
+existential, without asserting equality to an earlier selected family. It keeps
 the same gauge, radius, neighborhood and region clause. It transfers
 the existing whole-fibre readout laws and then applies the complete
 phase construction to the same explicitly retained original family.
@@ -67,7 +69,7 @@ theorem hasLocalGaugeNativeC1_to_nativeC0
     (G : ContinuousWeightedSourceGaugeFamily (fun q ↦ (W q).planes) a)
     (hδ : 0 ≤ δ) (h : HasLocalGaugeNativeC1 W G hδ) :
     HasLocalGaugeNativeC0 (fun q ↦ (W q).tube) G hδ := by
-  obtain ⟨ρ, hρ, N, hN, hbase, hregion, _hSmooth, _hC1, hnative⟩ := h
+  obtain ⟨ρ, hρ, N, hN, hbase, hregion, _hSmooth, _hC1, hnative⟩ := h.2.2
   refine ⟨ρ, hρ, N, hN, hbase, hregion, ?_⟩
   simpa only [ContinuationEquationContinuity.gaugeNativeMap] using hnative
 
