@@ -346,3 +346,41 @@ Commit `466b20b828de54e5f5b666453e3173aecc624ff6` integrates main `670a632339b34
 The hosted receiver pins the independently reviewed checker and authenticates the exact producer run, PR integration parents and complete artifact before creating bounded, content-addressed, unreferenced Git blobs. The checker requires all 19 successful fresh receipts, 114 owned output companions, all 48 actual public heads, all 18 complete contract bodies and the exhaustive 18-origin/private/generated Std3 audit. It preserves the full logs and raw inherited records and states precisely which source and dependency checks it performs. The common build/acceptance code is unchanged.
 
 The transport is a success-path receiver. A pending or failed producer yields an explicit availability record with zero evidence blobs and does not download the proof ZIP; a failed packet still needs its separate narrow authenticated archival. A rejected packet likewise grants no acceptance. The completed synthetic transport/checker probes and source reviews validate this infrastructure only. They are not actual Lean/compiler evidence or mathematical acceptance. Until the actual packet and original contract have passed independent review, this action remains Open.
+
+
+## Reviewed selected-packet interface and main 14389c1b integration
+
+The source-scope review at `951b8b28` versus `670a6323` accepts the exact
+140-path contribution: the 17 inherited mathematical implementations are
+unchanged and credited, the six consumer readbacks preserve their original
+inputs, and the strengthened audit preserves the complete origin/type/body
+and recursive axiom requirements. The original action, all seven prerequisite
+records, common build gates, manuscript and frozen layout are unchanged.
+The complete archived payload inventory was independently rehashed; that
+integrity finding does not turn partial or failed records into action acceptance.
+
+The peer-selected packet interface was reviewed at PR #151 head
+`009b187588277aebeb3321600e0ffb45f894e48b`. Its ordinary-family fields are
+universal at the already selected `F`, `aL` and original positive weight.
+Existing fixed-family regularity can choose one `P`, after which all universal
+fields and the exact named retained base products are instantiated at that
+same `P`. The consumer uses the inner `BaseModelWeightCap`, not the outer
+`HeightWeightCap`. No second local selection or weight shrink is needed.
+This is source-level compatibility; no end-to-end adapter has been compiled.
+The full proposed retained-selection conditional premise is recorded in the
+independent interface review, without modifying either blueprint action.
+
+Latest main `14389c1bebb71335e2ad8bbecb51409c475c9fc8` is integrated at
+`ede2823138b3b10d2aebfa5935677252645ad73e`, exact reviewed tree
+`cf9ea23c9239245e8c4402689049bae65ff8a8c3`. Independent review confirms all
+268 incoming non-coordination paths, every latest-main coordination line and
+both owned additions are retained. The updated peer progress paragraph
+correctly supersedes its older version. All 28 producer source/control pins
+and all 49 owned proof/control paths remain unchanged. The 25 incoming
+ContinuationJets Lean sources lie outside the pinned 3,446-module proof closure.
+
+The corrected proof producer remains the actual fixed run `48373133683/1`
+at `e0c40ba3`; the source integration is not represented as a new compiler
+execution. Complete hosted evidence and its independent mathematical review
+are still pending. The action remains **Open**, PR #160 remains draft, and
+all seven original prerequisites remain in their original order.
