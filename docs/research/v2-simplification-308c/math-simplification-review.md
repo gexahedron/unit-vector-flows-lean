@@ -243,6 +243,22 @@ The coefficient of `t^j` in `f_{e_j}` is one, so each edge weight is nonzero. At
 
 The universal local ring is an exception to a manuscript convention that all chain objects are vector spaces over a field. State the local calculation in finite free R-modules, and then specialize to K. The raw graph spaces remain finite-dimensional K-vector spaces.
 
+### Cheaper implementation through the universal fraction field
+
+Most existing native weight and symmetry interfaces are written for `[Field K]`. They do not all need to be generalized to arbitrary rings to implement the preceding argument. Let F be the fraction field of R. The original integer-labelled evaluation defines the same finite monomial matrix over R, and its coefficientwise image under the injective map `R→F` is the canonical finite matrix over F. Existing field-valued symmetry/character results prove that image matrix is zero. Injectivity reflects each zero entry back to R. Only then apply the evaluation `R→K`.
+
+The original native field evaluation may differ from the canonical integer one by endpoint units. The existing theorem `exists_nativeIsolatedCoefficient_nativeModuli_scalar` in `NativeHeightFiniteLaurentCount.lean` already gives exactly that comparison on each entire fixed-ended carrier. Its finite sum consequence transfers vanishing without choosing a new carrier or normalizing the units. Thus the required new algebra is finite-sum compatibility with ring homomorphisms and injectivity, plus the localization/evaluation construction. There is still no specialization map from F to an arbitrary K. This route reuses the established field APIs and avoids a broad ring-generalization project.
+
+No invariant-subring theorem is needed by the cancellation. If one is wanted for an alternative coefficient presentation, the exact fixed ring is
+
+\[
+R^\sigma=\mathbb F_2[a^{\pm1},(b(b+a))^{\pm1}].
+\]
+
+Indeed put z=b/a and w=z(z+1). The ring is the free rank-two module `A⊕Az` over `A=F2[a^{±1},w^{±1}]`, with relation `z²+z=w`. Inverses are `z^{-1}=(z+1)/w` and `(z+1)^{-1}=z/w`, and σ(z)=z+1. A fixed `r0+r1z` has r1=0. This verifies the actual fixed ring without averaging in characteristic two.
+
+The graph adapter has now been implemented additively in `RationalGraphCirculation.lean`. It uses the original actual `GenericCirculation.binaryCirculation G hb j`, reindexes edges through `Fintype.equivFin E`, applies the already proved `PolynomialCirculation.rationalEncoded`, and promotes the resulting nonzero values to units. A polynomial additive homomorphism transfers the original binary divergence identities. `circulation_vertex` proves the literal three-weight zero-sum equation for the chosen incident-edge equivalence. `RationalRetractedFiniteEndpoint.lean` gives the corresponding conditional graph endpoint over the fixed field `RatFunc (ZMod 2)`.
+
 ## 7. Other simplifications assessed
 
 ### 7.1 Direct Fredholm conjugacy
@@ -300,9 +316,11 @@ The additive contribution currently consists of:
 * `RetractedEdgeComparison.lean`;
 * `RetractedFiniteStageCountEndpoint.lean`;
 * `OneDiagonalVertexCancellation.lean`;
+* `RationalGraphCirculation.lean`;
+* `RationalRetractedFiniteEndpoint.lean`;
 * `V2ProofReductionAudit.lean`.
 
-The implementation manifest is `ci/lean/contributions/v2-simplification-308c.json`. The audit enumerates all declarations by their six origin modules, including generated/private declarations, and allows only `propext`, `Classical.choice` and `Quot.sound`.
+The implementation manifest is `ci/lean/contributions/v2-simplification-308c.json`. The audit enumerates all declarations by their eight origin modules, including generated/private declarations, and allows only `propext`, `Classical.choice` and `Quot.sound`. It separately checks exact origin, public export and declaration kind for all 36 required public heads: 23 theorems, ten definitions and three record/inductive types.
 
 The new files preserve the original interfaces and stronger results. No axiom or sorry is introduced. They prove conditional algebraic/native-endpoint implications; they do not supply a `RetractedFiniteCountWitness` for an arbitrary graph, a new full Floer package, a local disc compactification, or the open continuation homotopies. Compiler success will establish elaboration and the stated axiom dependency, not those omitted constructions.
 
