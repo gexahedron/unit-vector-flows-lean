@@ -78,11 +78,18 @@ local instance movingRecoveryJetProper : ProperSpace Jet := by
 
 variable {rW : ℝ} {hrW : 0 < rW}
   {W : NativeCylindricalTestWindow hrW} {forward : Bool}
-  {form : SmoothTwoForm IM Target} {K : ContinuationData form}
-  {lower upper : ChordInterval → Set Target}
-  {lowerBrane upperBrane : ChordInterval → BraneData IM Target}
+  {form : SmoothTwoForm
+    (ModelWithCorners.prod
+      (ModelWithCorners.prod Ic (ModelWithCorners.prod (𝓡 2) (𝓡 2)))
+      (sphereProductModel D)) (CobordismFixedBoundaryAmbient (D → UnitSphere))}
+  {K : ContinuationData form}
+  {lower upper : ChordInterval → Set (CobordismFixedBoundaryAmbient (D → UnitSphere))}
+  {lowerBrane upperBrane : ChordInterval → BraneData
+    (ModelWithCorners.prod
+      (ModelWithCorners.prod Ic (ModelWithCorners.prod (𝓡 2) (𝓡 2)))
+      (sphereProductModel D)) (CobordismFixedBoundaryAmbient (D → UnitSphere))}
   {δ : ℝ} {Pm Pp : StripData form}
-  {L₀m L₁m L₀p L₁p : Set Target}
+  {L₀m L₁m L₀p L₁p : Set (CobordismFixedBoundaryAmbient (D → UnitSphere))}
   {Wm Wp : Type} [NormedAddCommGroup Wm] [NormedSpace ℝ Wm]
   [NormedAddCommGroup Wp] [NormedSpace ℝ Wp]
   {Cm : ∀ x : HamiltonianChord Pm L₀m L₁m, ChordFlowCoordinates Pm L₀m L₁m x.val Wm}
@@ -164,9 +171,14 @@ local notation "Lower" => (fun c : ChordInterval ↦
     (compactSupport edge (chordFinalLower P₀ G.vertexConstraint)))
 local notation "Upper" => (fun _ : ChordInterval ↦ BraneData.support (upperBrane edge hR s))
 
-variable {K : ContinuationData Form} {δ : ℝ} {Pm Pp : StripData Form}
-  {LB UB : ChordInterval → BraneData IM Target}
-  {L₀m L₁m L₀p L₁p : Set Target}
+variable {K : ContinuationData (NativeCylindricalEdgeFirst.edgeForm (RemainingDart edge))}
+  {δ : ℝ} {Pm Pp : StripData (NativeCylindricalEdgeFirst.edgeForm (RemainingDart edge))}
+  {LB UB : ChordInterval → BraneData
+    (ModelWithCorners.prod
+      (ModelWithCorners.prod Ic (ModelWithCorners.prod (𝓡 2) (𝓡 2)))
+      (sphereProductModel (RemainingDart edge)))
+    (CobordismFixedBoundaryAmbient (RemainingDart edge → UnitSphere))}
+  {L₀m L₁m L₀p L₁p : Set (CobordismFixedBoundaryAmbient (RemainingDart edge → UnitSphere))}
   {Wm Wp : Type} [NormedAddCommGroup Wm] [NormedSpace ℝ Wm]
   [NormedAddCommGroup Wp] [NormedSpace ℝ Wp]
   {Cm : ∀ x : HamiltonianChord Pm L₀m L₁m, ChordFlowCoordinates Pm L₀m L₁m x.val Wm}

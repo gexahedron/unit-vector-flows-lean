@@ -138,10 +138,10 @@ theorem compactSmoothRecovery_of_nondegenerateEnd
     (T : RetainedCompactBreakingFrames K (fun _ ↦ L₀) (fun _ ↦ L₁)
       (fun _ ↦ frame.low) (fun _ ↦ frame.high) δ Pm Pp L₀ L₁ L₀ L₁ Cm Cp)
     (hδ : 0 ≤ δ) : CompactSmoothRecovery T := by
-  letI : frame.low.model.Boundaryless := frame.low_boundaryless
-  letI : frame.high.model.Boundaryless := frame.high_boundaryless
-  letI : IsManifold frame.low.model ∞ frame.low.carrier := frame.low_manifold
-  letI : IsManifold frame.high.model ∞ frame.high.carrier := frame.high_manifold
+  have : frame.low.model.Boundaryless := frame.low_boundaryless
+  have : frame.high.model.Boundaryless := frame.high_boundaryless
+  have : IsManifold frame.low.model ∞ frame.low.carrier := frame.low_manifold
+  have : IsManifold frame.high.model ∞ frame.high.carrier := frame.high_manifold
   let j₀ := SmoothEmbedding.ofIsSmoothEmbedding frame.low.embedding
     frame.nondegenerate.1.isSmoothEmbedding
   let j₁ := SmoothEmbedding.ofIsSmoothEmbedding frame.high.embedding
