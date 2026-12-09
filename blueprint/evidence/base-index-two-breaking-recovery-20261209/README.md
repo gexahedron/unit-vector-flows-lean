@@ -1,0 +1,11 @@
+# Original retained base-stage breaking recovery
+
+The original proof is recovered from PR #101, source `de5089ee81553babc17553653851f0e280eb4d7b`, without changes to its seven Lean files. Successful original run [47977004173](https://github.com/gexahedron/unit-vector-flows-lean/actions/runs/47977004173), attempt 1, job `147176742675`, used helper `fbbf32c1d43697557d080f4bb86dd741a955aad2`; its raw namespace and compiler evidence require independent qualification before reuse. Exact provenance and source hashes are in [source-recovery.json](source-recovery.json).
+
+The original consumer already states the required conclusion for the supplied concentration-free filled profiles, original subsequence and translation centres. It retains their literal maps and full native derivative indices, the original energy and integral class, and native quotient isolation for both index-one levels. Source nonstationarity is derived from required index two. No packet, chart, datum, weight or profile family is reselected.
+
+The additive `CompleteAudit.lean` preserves the old five-origin audit and extends exhaustive actual-origin checking to all six implementation origins, including Consumer, all private/generated declarations and thirteen required public heads. The new one-action manifest requests six implementation roots and both audits.
+
+The original successful seven-root Linux run does not certify the new supplemental audit. Private native copy-on-write compilation is diagnostic only and uses an unqualified inherited namespace. The original executable evidence, new audit, independent original-contract review and current source compatibility remain separate acceptance gates. The blueprint action remains Open.
+
+All eight owned roots and the two missing dependencies passed private native warning-as-error diagnostics with stable source/import hashes. The complete audit observed 71 declarations, including 42 private declarations, in six origins with thirteen required public heads and only the standard three recursive axioms. The raw logs, exact commands and input/output hash receipts are preserved in [native-diagnostic/inventory.json](native-diagnostic/inventory.json). These are iteration checks with an unqualified inherited namespace; authoritative executable acceptance remains pending.
