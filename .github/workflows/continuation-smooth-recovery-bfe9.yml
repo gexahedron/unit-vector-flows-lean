@@ -1,0 +1,246 @@
+name: Continuation smooth recovery scoped verification bfe9
+
+on:
+  push:
+    branches: [codex/continuation-smooth-recovery-check-20261209-bfe9]
+    paths:
+      - '.github/workflows/continuation-smooth-recovery-bfe9.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: continuation-smooth-recovery-bfe9-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  # Publish the proof checkpoint first, then replace this with its exact SHA.
+  JAIN_PROOF_SHA: c13a629160f053f0d8c9f3c11ddf2555cf5b884a
+  JAIN_CONTRIBUTION: ci/lean/contributions/continuation-smooth-recovery-20261209-bfe9.json
+
+jobs:
+  scoped-verification:
+    if: github.repository == 'gexahedron/unit-vector-flows-lean' && github.event_name != 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 330
+    steps:
+      - name: Check out the exact proof commit
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ env.JAIN_PROOF_SHA }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Bind all source inputs and the explicit contribution scope
+        shell: bash
+        run: |
+          test "$(git rev-parse HEAD)" = "$JAIN_PROOF_SHA"
+          python3 - <<'PY'
+          import hashlib, json, os, pathlib, re, shutil, subprocess
+          out = pathlib.Path('.lean-ci/verification-provenance')
+          out.mkdir(parents=True, exist_ok=True)
+          spec_path = pathlib.Path(os.environ['JAIN_CONTRIBUTION'])
+          spec = json.loads(spec_path.read_text())
+          assert spec['action'] == 'continuation-maps--breaking-smooth-recovery'
+          assert isinstance(spec['roots'], list) and spec['roots']
+          assert isinstance(spec['audits'], list) and spec['audits']
+          owned = spec['roots'] + spec['audits']
+          assert len(owned) == len(set(owned)), 'Duplicate implementation/audit scope'
+          for module in owned:
+              assert re.fullmatch(r'JainFirst\.Unconditional\.ContinuationSmoothRecovery\.[A-Za-z_][A-Za-z_0-9]*', module)
+          prefix = pathlib.Path('JainFirst/Unconditional/ContinuationSmoothRecovery')
+          actual_owned = sorted('.'.join(p.with_suffix('').parts) for p in prefix.rglob('*.lean'))
+          assert actual_owned == sorted(owned), 'Manifest must cover every source in the owned namespace'
+          tracked = subprocess.check_output(['git', 'ls-files', '-z']).decode().split('\0')
+          paths = sorted(p for p in tracked if p)
+          def digest(path):
+              h = hashlib.sha256()
+              with pathlib.Path(path).open('rb') as f:
+                  for block in iter(lambda: f.read(1024 * 1024), b''):
+                      h.update(block)
+              return h.hexdigest()
+          hashes = {p: digest(p) for p in paths}
+          owned_paths = [pathlib.Path(*m.split('.')).with_suffix('.lean') for m in owned]
+          bound_paths = owned_paths + [spec_path] + [pathlib.Path(p) for p in [
+              'lean-toolchain', 'lakefile.toml', 'lake-manifest.json',
+              'tools/lean/ci.py', 'tools/lean/lean_gate.py',
+              'tools/lean/continuation_smooth_recovery_evidence_bfe9.py']]
+          for source in bound_paths:
+              assert str(source) in hashes, f'Untracked bound source: {source}'
+              destination = out / 'bound-sources' / source
+              destination.parent.mkdir(parents=True, exist_ok=True)
+              shutil.copy2(source, destination)
+          record = {
+              'schema': 'jain-bfe9-primary-contribution-verification-v1',
+              'acceptance': 'compiler evidence only; independent contract and exhaustive audit review required',
+              'proof_commit': os.environ['JAIN_PROOF_SHA'],
+              'proof_tree': subprocess.check_output(['git', 'rev-parse', 'HEAD^{tree}'], text=True).strip(),
+              'controller_commit': os.environ['GITHUB_SHA'],
+              'producer_run_id': os.environ['GITHUB_RUN_ID'],
+              'producer_attempt': os.environ['GITHUB_RUN_ATTEMPT'],
+              'contribution_path': str(spec_path),
+              'action': spec['action'], 'implementation_roots': spec['roots'],
+              'audit_roots': spec['audits'], 'owned_roots': sorted(owned),
+              'source_sha256_before': hashes,
+          }
+          (out / 'source.json').write_text(json.dumps(record, indent=2, sort_keys=True) + '\n')
+          print(f"Bound {len(paths)} tracked files, {len(spec['roots'])} implementation roots and {len(spec['audits'])} audit roots")
+          PY
+      - name: Install the pinned Lean toolchain
+        run: |
+          curl --proto '=https' --tlsv1.2 -sSf \
+            https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh \
+            -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/elan" toolchain install "$(cat lean-toolchain)"
+      - name: Compute compatible cache key
+        id: cache-key
+        run: echo "key=$(python3 tools/lean/ci.py key)" >> "$GITHUB_OUTPUT"
+      - name: Plan every explicit implementation and exhaustive audit root
+        run: |
+          python3 tools/lean/ci.py plan --base "$JAIN_PROOF_SHA" \
+            --contribution "$JAIN_CONTRIBUTION"
+          python3 - <<'PY'
+          import json, pathlib
+          binding = json.loads(pathlib.Path('.lean-ci/verification-provenance/source.json').read_text())
+          plan = json.loads(pathlib.Path('.lean-ci/plan.json').read_text())
+          assert plan['source_commit'] == binding['proof_commit']
+          assert plan['action'] == binding['action']
+          assert plan['whole_project'] is False
+          assert plan['roots'] == binding['owned_roots'], 'Scope differs from the explicit primary manifest'
+          assert plan['audits'] == binding['audit_roots']
+          for module, value in plan['source_sha256'].items():
+              path = str(pathlib.Path(*module.split('.')).with_suffix('.lean'))
+              assert value == binding['source_sha256_before'][path]
+          PY
+      - name: Restore compatible incremental artifacts
+        id: cache
+        uses: actions/cache/restore@v4
+        with:
+          path: .lean-ci/cache
+          key: lean-v1-${{ steps.cache-key.outputs.key }}-${{ env.JAIN_PROOF_SHA }}-bfe9-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            lean-v1-${{ steps.cache-key.outputs.key }}-
+      - name: Restore the pinned successful main checkpoint on a cache miss
+        if: steps.cache.outputs.cache-matched-key == ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 tools/lean/ci.py fetch --run 48169698680 --attempt 1
+          python3 - <<'PY'
+          import json, pathlib
+          pathlib.Path('.lean-ci/verification-provenance/checkpoint-producer.json').write_text(json.dumps({
+              'repository': 'gexahedron/unit-vector-flows-lean',
+              'run_id': 48169698680, 'attempt': 1,
+              'source_commit': '8dff0128950400292d98f16e584be93e058ac31e',
+              'workflow': '.github/workflows/lean-ci.yml',
+              'branch': 'main', 'event': 'push',
+              'acceptance': 'compatible dependency progress only; no proof acceptance',
+          }, indent=2) + '\n')
+          PY
+      - name: Restore locked package sources and official mathlib cache
+        run: |
+          lake --keep-toolchain env true
+          lake exe cache get
+          git diff --exit-code -- lean-toolchain lakefile.toml lake-manifest.json
+          lean --version > .lean-ci/verification-provenance/lean-version.txt
+          lake --version > .lean-ci/verification-provenance/lake-version.txt
+          python3 - <<'PY'
+          import hashlib, json, pathlib, subprocess
+          lock = json.loads(pathlib.Path('lake-manifest.json').read_text())
+          packages = {}
+          for package in lock['packages']:
+              assert package['type'] == 'git'
+              path = pathlib.Path(lock['packagesDir']) / package['name']
+              actual = subprocess.check_output(['git', '-C', str(path), 'rev-parse', 'HEAD'], text=True).strip()
+              assert actual == package['rev'], f"Package revision mismatch: {package['name']}"
+              subprocess.run(['git', '-C', str(path), 'diff', '--exit-code', 'HEAD', '--'], check=True)
+              packages[package['name']] = {'source_revision': actual, 'url': package['url']}
+          prefix = pathlib.Path(subprocess.check_output(['lean', '--print-prefix'], text=True).strip())
+          compiler = prefix / 'bin' / 'lean'
+          record = {'packages': packages, 'compiler_sha256': hashlib.sha256(compiler.read_bytes()).hexdigest()}
+          pathlib.Path('.lean-ci/verification-provenance/toolchain-and-packages.json').write_text(json.dumps(record, indent=2) + '\n')
+          PY
+      - name: Build exact dependencies and freshly elaborate the entire contribution
+        timeout-minutes: 270
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import pathlib
+          mem = {}
+          for line in pathlib.Path('/proc/meminfo').read_text().splitlines():
+              key, value = line.split(':', 1)
+              mem[key] = int(value.strip().split()[0])
+          # One compiler; use at most 8 GiB and reserve 2 GiB for the runner.
+          memory_mib = min(8192, max(1024, mem['MemAvailable'] // 1024 - 2048))
+          pathlib.Path('.lean-ci/verification-provenance/memory-mib.txt').write_text(str(memory_mib) + '\n')
+          pathlib.Path('.lean-ci/verification-provenance/meminfo.txt').write_text(pathlib.Path('/proc/meminfo').read_text())
+          PY
+          memory_mib="$(cat .lean-ci/verification-provenance/memory-mib.txt)"
+          python3 tools/lean/ci.py build --plan .lean-ci/plan.json \
+            --jobs 1 --memory-mib "$memory_mib" --fresh
+      - name: Verify unchanged proof inputs
+        if: always()
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, os, pathlib, subprocess
+          source = pathlib.Path('.lean-ci/verification-provenance/source.json')
+          if not source.exists():
+              raise SystemExit('Source binding did not complete')
+          record = json.loads(source.read_text())
+          def digest(path):
+              h = hashlib.sha256()
+              with pathlib.Path(path).open('rb') as f:
+                  for block in iter(lambda: f.read(1024 * 1024), b''):
+                      h.update(block)
+              return h.hexdigest()
+          record['source_sha256_after'] = {p: digest(p) for p in record['source_sha256_before']}
+          record['inputs_unchanged'] = record['source_sha256_before'] == record['source_sha256_after']
+          source.write_text(json.dumps(record, indent=2, sort_keys=True) + '\n')
+          assert subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip() == os.environ['JAIN_PROOF_SHA']
+          subprocess.run(['git', 'diff', '--exit-code', os.environ['JAIN_PROOF_SHA'], '--'], check=True)
+          if not record['inputs_unchanged']:
+              raise SystemExit('Proof sources or pinned inputs changed during verification')
+          PY
+      - name: Preserve compatible dependency progress
+        if: always() && steps.cache-key.outcome == 'success'
+        uses: actions/cache/save@v4
+        with:
+          path: .lean-ci/cache
+          key: lean-v1-${{ steps.cache-key.outputs.key }}-${{ env.JAIN_PROOF_SHA }}-bfe9-${{ github.run_id }}-${{ github.run_attempt }}
+      - name: Upload source-bound diagnostics and fresh outputs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: continuation-smooth-recovery-bfe9-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            .lean-ci/verification-provenance/**
+            .lean-ci/plan.json
+            .lean-ci/latest.json
+            .lean-ci/runs/**
+          include-hidden-files: true
+          retention-days: 30
+          if-no-files-found: error
+      - name: Package compatible dependency progress
+        if: success() && steps.cache-key.outcome == 'success'
+        run: |
+          python3 tools/lean/ci.py pack .lean-ci/checkpoint.tar.gz
+          cd .lean-ci
+          sha256sum checkpoint.tar.gz > checkpoint.sha256
+      - name: Upload portable dependency checkpoint
+        if: success() && steps.cache-key.outcome == 'success'
+        uses: actions/upload-artifact@v4
+        with:
+          name: lean-checkpoint-${{ github.run_attempt }}
+          path: |
+            .lean-ci/checkpoint.tar.gz
+            .lean-ci/checkpoint.sha256
+          compression-level: 0
+          retention-days: 14
+          if-no-files-found: error
+
