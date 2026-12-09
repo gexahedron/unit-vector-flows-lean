@@ -132,8 +132,8 @@ theorem exists_frequently_bounded_end_centres
       Tendsto (fun n ↦ |c i n - c j n|) atTop atTop := by
     cases i <;> cases j
     · exact (hij rfl).elim
-    · simpa only [c, Bool.false_eq_true, if_false, if_true, abs_sub_comm] using hApart
-    · simpa only [c, Bool.false_eq_true, if_false, if_true] using hApart
+    · simpa only [c, Bool.false_eq_true, ite_false, ite_true, abs_sub_comm] using hApart
+    · simpa only [c, Bool.false_eq_true, ite_false, ite_true] using hApart
     · exact (hij rfl).elim
   have hEscape (i : Bool) : Tendsto (fun n ↦ |c i n|) atTop atTop := by
     cases i
@@ -149,7 +149,7 @@ theorem exists_frequently_bounded_end_centres
     integral_closedStrip_eq_openStrip _
   have hMassB : (∫ q in closedStrip, stripDensity B v.map q) = v.energy :=
     integral_closedStrip_eq_openStrip _
-  simp only [Fintype.sum_bool, e, Bool.false_eq_true, if_false, if_true,
+  simp only [Fintype.sum_bool, e, Bool.false_eq_true, ite_false, ite_true,
     hMassA, hMassB] at hBudget
   have hPositive := v.energy_pos_of_nonstationary_hamiltonian hv
   linarith
@@ -183,8 +183,11 @@ theorem not_frequently_bounded_of_opposite_centres
   intro hBound
   obtain ⟨R,hR⟩ := hBound
   have hDifference : Tendsto (fun n ↦ b n - a n) atTop atTop := by
-    simpa only [sub_eq_add_neg] using
-      tendsto_atTop_add_atTop hb (tendsto_neg_atBot_atTop.comp ha)
+    apply Filter.tendsto_atTop.2
+    intro r
+    filter_upwards [hb.eventually (eventually_ge_atTop r),
+      ha.eventually (eventually_le_atBot (0 : ℝ))] with n hnB hnA
+    linarith
   have hAbs : Tendsto (fun n ↦ |b n - a n|) atTop atTop :=
     tendsto_atTop_mono (fun n ↦ le_abs_self (b n - a n)) hDifference
   obtain ⟨n,hSmall,hLarge⟩ := (hR.and_eventually

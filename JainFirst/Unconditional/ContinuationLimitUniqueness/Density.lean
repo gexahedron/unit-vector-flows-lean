@@ -41,12 +41,14 @@ variable {E H M : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {form : SmoothTwoForm I M} {D : ContinuationData form}
   {lower upper : ChordInterval → Set M} {input output : C(ChordInterval, M)}
 
+omit [FiniteDimensional ℝ E] in
 private theorem limitDensity_map (K : ContinuationData form)
     (m : C(ChordInterval × ChordInterval, M)) (q : Point) :
     continuationLimitDensity K (stripMap m) q = continuationDensity K m q := by
   rw [continuationLimitDensity_eq_native]
   rfl
 
+omit [FiniteDimensional ℝ E] in
 private theorem limitDensity_ofStripData (A : StripData form)
     (m : C(ChordInterval × ChordInterval, M)) (q : Point) :
     continuationLimitDensity (ContinuationData.ofStripData A) (stripMap m) q =
@@ -143,8 +145,12 @@ theorem end_densityReading (hω : form.IsNondegenerate)
   have hValues : Tendsto
       (fun n ↦ stripMap (compactStripShift (a n) (w n).map) q) atTop
       (𝓝 (stripMap u.map q)) := by
-    simpa only [stripMap_compactStripShift, stripMap, Prod.fst_add, Prod.snd_add, add_zero]
-      using h.values.tendsto_at (Ioo_subset_Icc_self hq)
+    refine (h.values.tendsto_at (Ioo_subset_Icc_self hq)).congr'
+      (Eventually.of_forall fun n ↦ ?_)
+    change stripMap (w n).map (q + (a n,0)) =
+      stripMap (compactStripShift (a n) (w n).map) q
+    rw [stripMap_compactStripShift]
+    exact congrArg (stripMap (w n).map) (Prod.ext rfl (add_zero q.2))
   have hDensity := intrinsic_density_tendsto_of_first_jets hω
     (ContinuationData.ofStripData A)
     (Eventually.of_forall fun n ↦
