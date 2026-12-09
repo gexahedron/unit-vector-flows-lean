@@ -534,3 +534,71 @@ Std3 check. The nine origins and 44 required public heads remain fixed; actual
 private and aggregate counts must come from the new successful packet rather
 than a guessed previous total. This review approves mathematical fidelity of
 the exact structural change, not compiler or publication acceptance.
+
+This structural review is bound to the immutable published source
+`110418097b1ddaf2d1a04920b1e3937b56622037`, tree
+`11b822ad35f98b87a65e3add8122a0a811bf9e4a`, whose sole parent is
+`abec82463fffa4b750ec135396129314d3928383`. I independently read those
+objects and verified the exact reviewed TrineLiteral digest. The public
+proposition and declaration list are unchanged from the parent, and every
+other implementation, configuration and control file agrees byte-for-byte.
+The [source preflight](source-preflight-11041809.json) records all eighteen
+hashes, matching reviewed pins, and the complete unchanged original action.
+The source and its private helper remain subject to their own successful fresh
+compiler and exhaustive actual-origin packet; no earlier failed run supplies
+that acceptance.
+
+## Abstract model and readback comparison after run 11
+
+Run `48195977147` logged entry into the concrete private helper and successful
+construction of both equation readbacks before exhausting its finite 3,200,000
+allowance. This locates progress beyond those constructions, while the `by`
+position still does not identify a unique later tactic or proof-comparison
+phase. The public wrapper's missing-helper error is secondary to that failure.
+The unchanged evidence validator rejected the actual packet; the result is in
+[independent-failed-run11-rejection.json](independent-failed-run11-rejection.json).
+
+I independently reviewed the next TrineLiteral source, SHA-256
+`0a1b7daa6feb1c92536b9a4c0184f77c52306f4dbe8689fb3817e1c7d3ec68cd`,
+against exact source `110418097b1ddaf2d1a04920b1e3937b56622037`.
+The complete public equation statement and public declaration list remain
+byte-identical. Every option, including the finite heartbeat allowances, is
+unchanged. All seventeen other implementation, configuration and control files
+and reviewed pins also remain unchanged.
+
+The new private `equation_eq_restored_of_readbacks` is declared before the
+graph and retained-`W` variables. Its spaces `X₁`, `Z₁` and `V₁` are abstract;
+its parameters are a model parameter `p`, a state `u`, an actual L4 element `e`,
+the two coefficient maps, and arbitrary literal background, value, three jet
+functions and offset. It requires the existing model-domain condition, the
+literal almost-everywhere residual formula, exact background/value identities
+on the closed strip, equality of the offset L4 elements, and the ordered
+s/t/zeroth reader identities almost everywhere.
+
+I checked those hypotheses against the underlying model definition. Its
+parameter projections select the original background, bounded value reader,
+s reader, t reader, zeroth reader and offset in precisely that order. The
+bridge obtains the model's almost-everywhere formula from the existing
+`NativeTrineRestoredEquation.equation_ae`, then applies `Lp.ext`. The
+pointwise substitution uses only the supplied identities and the fact that
+almost every strip point lies in the open, hence closed, strip. All model
+comparison, extensionality, filtering and rewriting now occurs with abstract
+normed spaces and coefficient maps.
+
+The concrete helper supplies exactly the old retained objects: `p` is
+`trineRestoredParameter`; `e` is the actual `flatEquation`; the literal
+background, physical readValue, encoded raw jets and nonzero offset come from
+the same measured section and selected frame. Its equation premise is
+`trineFlatEquation_ae`, its background and offset premises are the unchanged
+`hY` and `hO`, and its reader premises are the existing `valueReader_eq` and
+`readers_ae`. No concrete model readback, Lp extensionality or pointwise rewrite
+remains in that helper. The public wrapper still discharges coefficient
+regularity from the same existing theorem and cylinder inclusion.
+
+Consequently no abstract bridge hypothesis becomes an additional public
+assumption, and no source, target, gauge, residual, centre value or domain is
+replaced. The four information messages only locate progress through the
+native readback, bridge specialization and wrapper. Both private helpers and
+any generated declarations remain within the unchanged exhaustive TrineLiteral
+origin audit. This is a review of the exact mathematical factoring; actual
+successful fresh compilation and complete evidence acceptance remain pending.
