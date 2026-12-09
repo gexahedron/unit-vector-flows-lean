@@ -106,7 +106,10 @@ theorem nonempty_negativeMovingPhase (hu : u.Nonstationary) :
         intro z hz
         simpa only [negativeEndPoint_eq_sub] using hcentre R₀ le_rfl z hz
       normalized := by
-        simpa only [negativeEndPoint_eq_sub] using hJone
+        have hshift : (fun z : Point ↦ z - (R₀, 0)) = negativeEndPoint R₀ :=
+          funext (negativeEndPoint_eq_sub R₀)
+        rw [← hshift] at hJone
+        exact hJone
       physical_covector_smooth := by
         simpa only [negativeEndPoint_eq_sub] using hJsmooth }
   exact ⟨{ neck := R₀, start_le := hR₀, phase := p, window_neck := hlarge }⟩
@@ -247,7 +250,10 @@ theorem nonempty_positiveMovingPhase (hu : u.Nonstationary) :
         intro z hz
         simpa only [positiveEndPoint_eq_sub] using hcentre R₀ le_rfl z hz
       normalized := by
-        simpa only [positiveEndPoint_eq_sub] using hJone
+        have hshift : (fun z : Point ↦ z - (-R₀, 0)) = positiveEndPoint R₀ :=
+          funext (positiveEndPoint_eq_sub R₀)
+        rw [← hshift] at hJone
+        exact hJone
       physical_covector_smooth := by
         simpa only [positiveEndPoint_eq_sub] using hJsmooth }
   exact ⟨{ neck := R₀, start_le := hR₀, phase := p, window_neck := hlarge }⟩
