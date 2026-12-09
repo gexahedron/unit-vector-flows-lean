@@ -1,0 +1,45 @@
+name: Continuation finite-energy original evidence receiver 4210
+
+# REVIEW PROPOSAL ONLY: this file is stored as .yml.txt until approved.
+# Activate only on the separate receiver branch after the pinned producer
+# succeeds. If proof/run identities change, review a revised receiver spec.
+on:
+  push:
+    branches: [codex/continuation-finite-energy-receiver-20261209-4210]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: continuation-finite-energy-receiver-4210-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  receive:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check receiver syntax without loading checkpoint content
+        run: python3 -m py_compile tools/lean/continuation_finite_energy_receive_4210.py
+      - name: Review the original successful common-checker checkpoint
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          python3 tools/lean/continuation_finite_energy_receive_4210.py \
+            --spec docs/validation/continuation-finite-energy-4210/receiver-spec.json \
+            --work /tmp/continuation-finite-energy-receiver-4210 \
+            --output .lean-ci/finite-energy-original-evidence-4210
+      - name: Upload checked raw evidence or rejection diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: continuation-finite-energy-original-evidence-4210-${{ github.run_attempt }}
+          path: .lean-ci/finite-energy-original-evidence-4210
+          compression-level: 9
+          retention-days: 30
+          if-no-files-found: error
