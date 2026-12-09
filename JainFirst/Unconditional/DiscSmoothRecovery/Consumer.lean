@@ -43,7 +43,7 @@ local notation "SCh" => HamiltonianChord (F.data aL) TrineAmbient.globalTrine Tr
 smooth throughout its original positive scale range. Node assignments and
 the entire family of states are fixed before the scale is specialized. -/
 theorem original_ordinary_correction_maps_smooth
-    (W : RetainedJointOriginalDiscW P δ) (hw : StageWeight G φ P δ)
+    (W : RetainedJointOriginalDiscW P δ) (hw : SelectedWeight.StageWeight G φ P δ)
     (nodes : ∀ s : Finset E, RetainedOrdinaryDiscCarrier P s → ℝ)
     (εC : ℝ)
     (states : ∀ (s : Finset E) (c : RetainedOrdinaryDiscCarrier P s)
@@ -89,7 +89,7 @@ theorem original_trine_correction_maps_smooth
 /-- Explicit base-stage instance: no nonempty-stage premise is hidden
 in the original ordinary theorem or its region and equation hypotheses. -/
 theorem original_empty_stage_zero_smooth
-    (W : RetainedJointOriginalDiscW P δ) (hw : StageWeight G φ P δ)
+    (W : RetainedJointOriginalDiscW P δ) (hw : SelectedWeight.StageWeight G φ P δ)
     (c : RetainedOrdinaryDiscCarrier P ∅) (node ε : ℝ) (hε : 0 < ε)
     (d : FaceConformalW1p c.2.1 node ε δ
       (W.ordinaryMeasured ∅ c node ε hε).native.chart.planes)
