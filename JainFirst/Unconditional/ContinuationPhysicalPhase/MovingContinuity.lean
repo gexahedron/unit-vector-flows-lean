@@ -89,8 +89,7 @@ theorem continuous_negativeMovingEndComparison
     (hN₀ : z₀.1 - N ≤ -(N / 2) - 1)
     (hS₀ : z₀.1 - S ≤ -(S / 2) - 1) :
     Continuous (fun R : Ici N ↦
-      (negativeMovingEndComparison T R S (hN.trans R.property) hS z₀).
-        toContinuousLinearEquiv.toContinuousLinearMap) := by
+      (negativeMovingEndComparison T R S (hN.trans R.property) hS z₀).toContinuousLinearEquiv.toContinuousLinearMap) := by
   let f := fun R : Ici N ↦ (T.frames R (hN.trans R.property)).features
     (negativeEndSquare R z₀)
   let f₀ := (T.frames S hS).features (negativeEndSquare S z₀)
@@ -98,8 +97,7 @@ theorem continuous_negativeMovingEndComparison
   have hFam : Continuous (fun R : Ici N ↦ (T.frames R (hN.trans R.property)).features) :=
     hFeatures.comp (continuous_neckRayInclusion hN)
   have hPoint : Continuous (fun R : Ici N ↦ negativeEndSquare R z₀) :=
-    (Floer.continuous_stripParameter.comp (continuous_const.sub continuous_subtype_val)).
-      prodMk continuous_const
+    (Floer.continuous_stripParameter.comp (continuous_const.sub continuous_subtype_val)).prodMk continuous_const
   have hf : Continuous f := continuous_eval.comp (hFam.prodMk hPoint)
   have hi : Injective (fiberDerivative T.coefficients.readout (f₀, 0)) :=
     T.coefficients.readout_injective f₀ ((T.frames S hS).features_mem _)
@@ -145,8 +143,7 @@ theorem continuous_positiveMovingEndComparison
     (hN₀ : N / 2 + 1 ≤ z₀.1 + N)
     (hS₀ : S / 2 + 1 ≤ z₀.1 + S) :
     Continuous (fun R : Ici N ↦
-      (positiveMovingEndComparison T R S (hN.trans R.property) hS z₀).
-        toContinuousLinearEquiv.toContinuousLinearMap) := by
+      (positiveMovingEndComparison T R S (hN.trans R.property) hS z₀).toContinuousLinearEquiv.toContinuousLinearMap) := by
   let f := fun R : Ici N ↦ (T.frames R (hN.trans R.property)).features
     (positiveEndSquare R z₀)
   let f₀ := (T.frames S hS).features (positiveEndSquare S z₀)
@@ -154,8 +151,7 @@ theorem continuous_positiveMovingEndComparison
   have hFam : Continuous (fun R : Ici N ↦ (T.frames R (hN.trans R.property)).features) :=
     hFeatures.comp (continuous_neckRayInclusion hN)
   have hPoint : Continuous (fun R : Ici N ↦ positiveEndSquare R z₀) :=
-    (Floer.continuous_stripParameter.comp (continuous_const.add continuous_subtype_val)).
-      prodMk continuous_const
+    (Floer.continuous_stripParameter.comp (continuous_const.add continuous_subtype_val)).prodMk continuous_const
   have hf : Continuous f := continuous_eval.comp (hFam.prodMk hPoint)
   have hi : Injective (fiberDerivative T.coefficients.readout (f₀, 0)) :=
     T.coefficients.readout_injective f₀ ((T.frames S hS).features_mem _)
@@ -184,4 +180,5 @@ theorem continuous_positiveMovingEndComparison
 end Positive
 
 end JainFirst.Unconditional.ContinuationPhysicalPhase
+
 
