@@ -90,17 +90,16 @@ private theorem norm_strip_core_angular_le
 
 variable [CompleteSpace E]
 
-/-- On the physical curved core the angular endpoint cost is bounded
-by a constant independent of R times the native bulk jet integral. -/
-theorem discNeckOriginalCore_angularTrace_norm_le
+/-- The literal original physical angular endpoints on each longitudinal
+slice, before any choice of longitudinal measure. -/
+theorem discNeckOriginalCore_angularTrace_slice_norm_le
     (ξ : Point → E) (hξ : ContDiffOn ℝ 1 ξ Floer.closedStrip)
     (side : Bool) (node : ℝ) {δ R : ℝ} (hδ : 0 ≤ δ) (hR : 0 < R)
-    (hHead : Real.exp (-R) < 1/8) :
+    (hHead : Real.exp (-R) < 1/8) {s : ℝ} (hs : s ∈ Icc (0 : ℝ) 1) :
     let p := discNeckLogPolar side node R
     let ε := Real.exp (-3 * R)
     let M := fun q : Point ↦ ‖originalDiscNeckCoreJets side node ε δ ξ (p q)‖
-    (∫ s in Ioo (0 : ℝ) 1, ‖ξ (p (s,0))‖ + ‖ξ (p (s,Real.pi))‖) ≤
-      (2 / Real.pi + 4) * ∫ q in discNeckLogRectangle, M q := by
+    ‖ξ (p (s,0))‖ + ‖ξ (p (s,Real.pi))‖ ≤ (2 / Real.pi + 4) * ∫ t in 0..Real.pi, M (s,t) := by
   let p := discNeckLogPolar side node R
   let ε := Real.exp (-3 * R)
   let f := ξ ∘ p
@@ -115,38 +114,60 @@ theorem discNeckOriginalCore_angularTrace_norm_le
     ((continuousOn_originalDiscNeckCoreJets side node hε δ ξ hξ).comp
       (contDiff_discNeckLogPolar side node R).continuous.continuousOn
       (discNeckLogPolar_mapsTo_closedStrip side node hR)).norm
-  have hEach (s : ℝ) (hs : s ∈ Icc (0 : ℝ) 1) :
-      ‖f (s,0)‖ + ‖f (s,Real.pi)‖ ≤ (2 / Real.pi + 4) * ∫ t in 0..Real.pi, M (s,t) := by
-    have hq : MapsTo (fun t : ℝ ↦ (s,t)) (Icc 0 Real.pi) K :=
-      fun _ ht ↦ ⟨hs,ht⟩
-    have hC : Continuous (fun t : ℝ ↦ (s,t)) := continuous_const.prodMk continuous_id
-    have hh := longNeck_angular_trace_le (fun t ↦ f (s,t)) (fun t ↦ d (s,t))
-      Real.pi_pos.le (hf.continuousOn.comp hC.continuousOn hq)
-      (hd.comp hC.continuousOn hq)
-      (fun _ ht ↦ discNeckLogRectangle_hasDerivWithinAt_angular f hf hs ht)
-    have hU := (hf.continuousOn.comp hC.continuousOn hq).norm
-    have hD := (hd.comp hC.continuousOn hq).norm
-    have hMs := hM.comp hC.continuousOn hq
-    have h₁ : (∫ t in 0..Real.pi, ‖f (s,t)‖) ≤ ∫ t in 0..Real.pi, M (s,t) :=
-      intervalIntegral.integral_mono_on Real.pi_pos.le
-        (hU.intervalIntegrable_of_Icc Real.pi_pos.le)
-        (hMs.intervalIntegrable_of_Icc Real.pi_pos.le)
-        (fun t _ ↦ norm_strip_core_value_le ξ side node ε δ hδ (p (s,t)))
-    have h₂ : (∫ t in 0..Real.pi, ‖d (s,t)‖) ≤ ∫ t in 0..Real.pi, 4 * M (s,t) :=
-      intervalIntegral.integral_mono_on Real.pi_pos.le
-        (hD.intervalIntegrable_of_Icc Real.pi_pos.le)
-        ((continuousOn_const.mul hMs).intervalIntegrable_of_Icc Real.pi_pos.le)
-        (fun t ht ↦ norm_strip_core_angular_le ξ hξ side node hδ hR hHead ⟨hs,ht⟩)
-    rw [intervalIntegral.integral_const_mul] at h₂
-    have h : ‖f (s,0)‖ + ‖f (s,Real.pi)‖ ≤
-        (2 * (∫ t in 0..Real.pi, M (s,t)) +
-          Real.pi * (4 * ∫ t in 0..Real.pi, M (s,t))) / Real.pi :=
-      (le_div_iff₀ Real.pi_pos).2 (by
-        nlinarith only [hh,h₁,mul_le_mul_of_nonneg_left h₂ Real.pi_pos.le])
-    calc
-      _ ≤ (2 * (∫ t in 0..Real.pi, M (s,t)) +
-          Real.pi * (4 * ∫ t in 0..Real.pi, M (s,t))) / Real.pi := h
-      _ = _ := by field_simp [Real.pi_ne_zero]
+  have hq : MapsTo (fun t : ℝ ↦ (s,t)) (Icc 0 Real.pi) K :=
+    fun _ ht ↦ ⟨hs,ht⟩
+  have hC : Continuous (fun t : ℝ ↦ (s,t)) := continuous_const.prodMk continuous_id
+  have hh := longNeck_angular_trace_le (fun t ↦ f (s,t)) (fun t ↦ d (s,t))
+    Real.pi_pos.le (hf.continuousOn.comp hC.continuousOn hq)
+    (hd.comp hC.continuousOn hq)
+    (fun _ ht ↦ discNeckLogRectangle_hasDerivWithinAt_angular f hf hs ht)
+  have hU := (hf.continuousOn.comp hC.continuousOn hq).norm
+  have hD := (hd.comp hC.continuousOn hq).norm
+  have hMs := hM.comp hC.continuousOn hq
+  have h₁ : (∫ t in 0..Real.pi, ‖f (s,t)‖) ≤ ∫ t in 0..Real.pi, M (s,t) :=
+    intervalIntegral.integral_mono_on Real.pi_pos.le
+      (hU.intervalIntegrable_of_Icc Real.pi_pos.le)
+      (hMs.intervalIntegrable_of_Icc Real.pi_pos.le)
+      (fun t _ ↦ norm_strip_core_value_le ξ side node ε δ hδ (p (s,t)))
+  have h₂ : (∫ t in 0..Real.pi, ‖d (s,t)‖) ≤ ∫ t in 0..Real.pi, 4 * M (s,t) :=
+    intervalIntegral.integral_mono_on Real.pi_pos.le
+      (hD.intervalIntegrable_of_Icc Real.pi_pos.le)
+      ((continuousOn_const.mul hMs).intervalIntegrable_of_Icc Real.pi_pos.le)
+      (fun t ht ↦ norm_strip_core_angular_le ξ hξ side node hδ hR hHead ⟨hs,ht⟩)
+  rw [intervalIntegral.integral_const_mul] at h₂
+  have h : ‖f (s,0)‖ + ‖f (s,Real.pi)‖ ≤
+      (2 * (∫ t in 0..Real.pi, M (s,t)) +
+        Real.pi * (4 * ∫ t in 0..Real.pi, M (s,t))) / Real.pi :=
+    (le_div_iff₀ Real.pi_pos).2 (by
+      nlinarith only [hh,h₁,mul_le_mul_of_nonneg_left h₂ Real.pi_pos.le])
+  change ‖f (s,0)‖ + ‖f (s,Real.pi)‖ ≤
+    (2 / Real.pi + 4) * ∫ t in 0..Real.pi, M (s,t)
+  calc
+    _ ≤ (2 * (∫ t in 0..Real.pi, M (s,t)) +
+        Real.pi * (4 * ∫ t in 0..Real.pi, M (s,t))) / Real.pi := h
+    _ = _ := by field_simp [Real.pi_ne_zero]
+
+/-- On the physical curved core the angular endpoint cost is bounded
+by a constant independent of R times the native bulk jet integral. -/
+theorem discNeckOriginalCore_angularTrace_norm_le
+    (ξ : Point → E) (hξ : ContDiffOn ℝ 1 ξ Floer.closedStrip)
+    (side : Bool) (node : ℝ) {δ R : ℝ} (hδ : 0 ≤ δ) (hR : 0 < R)
+    (hHead : Real.exp (-R) < 1/8) :
+    let p := discNeckLogPolar side node R
+    let ε := Real.exp (-3 * R)
+    let M := fun q : Point ↦ ‖originalDiscNeckCoreJets side node ε δ ξ (p q)‖
+    (∫ s in Ioo (0 : ℝ) 1, ‖ξ (p (s,0))‖ + ‖ξ (p (s,Real.pi))‖) ≤
+      (2 / Real.pi + 4) * ∫ q in discNeckLogRectangle, M q := by
+  let p := discNeckLogPolar side node R
+  let ε := Real.exp (-3 * R)
+  let f := ξ ∘ p
+  let M : Point → ℝ := fun q ↦ ‖originalDiscNeckCoreJets side node ε δ ξ (p q)‖
+  have hε : 0 < ε := Real.exp_pos _
+  have hf := discNeckLogPolar_pullback_contDiffOn ξ hξ side node hR
+  have hM : ContinuousOn M K :=
+    ((continuousOn_originalDiscNeckCoreJets side node hε δ ξ hξ).comp
+      (contDiff_discNeckLogPolar side node R).continuous.continuousOn
+      (discNeckLogPolar_mapsTo_closedStrip side node hR)).norm
   let I := Ioo (0 : ℝ) 1
   let m := (volume : Measure ℝ).restrict I
   let n := (volume : Measure ℝ).restrict (Ioo 0 Real.pi)
@@ -175,10 +196,14 @@ theorem discNeckOriginalCore_angularTrace_norm_le
     dsimp only [n]
     rw [intervalIntegral.integral_of_le Real.pi_pos.le, Measure.restrict_congr_set Ioo_ae_eq_Ioc]
   rw [hInner]
-  exact hEach s (Ioo_subset_Icc_self hs)
+  exact discNeckOriginalCore_angularTrace_slice_norm_le ξ hξ side node hδ hR hHead (Ioo_subset_Icc_self hs)
 
 end JainFirst.Unconditional.DiscNonlinear.DiscSpliceCutoff
 
 /-- info: 'JainFirst.Unconditional.DiscNonlinear.DiscSpliceCutoff.discNeckOriginalCore_angularTrace_norm_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms JainFirst.Unconditional.DiscNonlinear.DiscSpliceCutoff.discNeckOriginalCore_angularTrace_norm_le
+
+/-- info: 'JainFirst.Unconditional.DiscNonlinear.DiscSpliceCutoff.discNeckOriginalCore_angularTrace_slice_norm_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms JainFirst.Unconditional.DiscNonlinear.DiscSpliceCutoff.discNeckOriginalCore_angularTrace_slice_norm_le
