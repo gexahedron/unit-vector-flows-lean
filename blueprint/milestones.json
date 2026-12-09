@@ -2591,7 +2591,7 @@
       "assumptions": "Use the W already fixed by nonlinear-estimates--disc-face-sections and controlled by nonlinear-estimates--disc-uniform-frames. This constructs local trivializations of that family, not a second choice of sections. No uniform equivalence as epsilon tends to zero is inferred from local equivalence at a positive base scale."
     },
     {
-      "status": "open",
+      "status": "proved",
       "legacyId": "face-pregluing",
       "group": "Nonlinear gluing",
       "paper": "foundations",
@@ -2604,9 +2604,12 @@
         "nonlinear-estimates--disc-physical-coefficients"
       ],
       "files": [
-        "JainFirst/Pairwise/NativeOrdinaryTwistedEquationContinuity.lean"
+        "JainFirst/Unconditional/DiscEquationContinuity/Main.lean",
+        "JainFirst/Unconditional/DiscEquationContinuity/Readers.lean",
+        "JainFirst/Unconditional/DiscEquationContinuity/Generic.lean",
+        "JainFirst/Unconditional/DiscEquationContinuity/Audit.lean"
       ],
-      "evidence": "Open. exists_uniformC1_allStagePulledRestoredEquation in JainFirst/Pairwise/NativeOrdinaryTwistedEquationContinuity.lean is the analogous broken-strip result. The corresponding statement for W's actual equations and retained local identifications is missing.",
+      "evidence": "Proved for the exact original retained W equations and the already named source and target maps. original_disc_equation_continuity covers every original ordinary stage (including the empty stage), ordinary and local-S carrier, fixed attaching node and positive base scale. On one fixed positive closed source ball inside the actual regions, the state equation is smooth and its values and actual Frechet derivatives vary continuously in scale uniformly over the ball in the original target norm; the nonzero centre residual is retained. The existing selected retained-W producer supplies the physical domains. All 10 owned roots passed fresh strict checks at source 0fd6fcdf8cf404ab1b45fd589e537448ea84df43 in run 48199369452/1. The exhaustive nine-origin audit covers 322 declarations, 158 private declarations and 44 required public heads with only Quot.sound, Classical.choice and propext. Independent original-contract and original-artifact reviews accepted that exact source. Merge 2463501c08a95b1ba2d8067b14a89b9724250902 preserves the accepted source; evidence commit e454d936940a58ede719c27e2918c3e54f6b5c7d and this metadata publication are not new Lean executions. See evidence/disc-equation-continuity-31c2/acceptance.json and evidence/disc-equation-continuity-31c2/publication/README.md.",
       "assumptions": "Use exactly W and the local identifications of face-pregluing--disc-scale-continuous-frames. The equation is the original residual, including its nonzero centre value. This is local continuity at positive scales; it does not assert convergence of equations on a fixed Banach space at epsilon = 0."
     },
     {
@@ -19818,7 +19821,7 @@
       "assumptions": "Retain the selected problem and allowed breaking b specified in continuation-maps--breaking-preglue, the original δ, and the same preglue, frames, phase and correction family; only thresholds may increase. Local convergence on the components is insufficient: this statement includes the complete joining neck and both outer tails, using the energy-convergence clause of strip-level convergence."
     },
     {
-      "status": "open",
+      "status": "proved",
       "legacyId": "continuation-regularity",
       "group": "Ordinary strips and minimal discs",
       "paper": "s3",
@@ -19827,13 +19830,26 @@
       "title": "Identify the boundary traces in continuation preglue tubes",
       "statement": "For each retained breaking tube, after a uniform radius restriction and an eventual neck threshold, a point in either boundary tube slice lies on the actual K boundary brane at that source position if and only if its inverse tube coordinate belongs to the retained trace plane.",
       "needs": [
-        "continuation-maps--breaking-uniform-frames"
+        "continuation-maps--breaking-uniform-frames",
+        "continuation-maps--breaking-preglue",
+        "continuation-maps--central-level-chord-ends",
+        "mixed-regularity--base-completed-sections",
+        "continuation-analysis--sections",
+        "cylindrical-test-curves--actual-brane-attachment",
+        "cylindrical-test-curves"
       ],
       "files": [
-        "JainFirst/Pairwise/NativeSelectedContinuationRegularityData.lean"
+        "JainFirst/Unconditional/ContinuationBreakingTraces/Core.lean",
+        "JainFirst/Unconditional/ContinuationBreakingTraces/Interfaces.lean",
+        "JainFirst/Unconditional/ContinuationBreakingTraces/Fixed.lean",
+        "JainFirst/Unconditional/ContinuationBreakingTraces/Compact.lean",
+        "JainFirst/Unconditional/ContinuationBreakingTraces/Moving.lean",
+        "JainFirst/Unconditional/ContinuationBreakingTraces/Paper.lean",
+        "JainFirst/Unconditional/ContinuationBreakingTraces/Audit.lean",
+        "JainFirst/Unconditional/ContinuationBreakingTraces/AuditScan.lean"
       ],
-      "evidence": "Open. RetainedNativeChart.full_sides and the tangent clauses describe the original solution charts. They do not prove this converse trace property for continuation preglue tubes.",
-      "assumptions": "Retain the selected problem and allowed breaking b specified in continuation-maps--breaking-preglue, the original δ, and the same preglue, frames, phase and correction family; only thresholds may increase. The radius is independent of the neck. Use the same moving tracks and the same tubes; the reverse implication is not assumed from the forward boundary condition."
+      "evidence": "Formalized on 8 Dec 2026 in JainFirst/Unconditional/ContinuationBreakingTraces/ (8 modules); published on 9 Dec 2026. paperBoundaryTraces (Paper.lean:445) proves PaperBoundaryTraces (Paper.lean:419) for the retained family retainedPaperFrames of continuation-maps--breaking-uniform-frames, for every δ ≥ 0 and all nine PaperContinuation constructors, every member, both sides and every matched pair, with no hypothesis beyond the parameters of PaperContinuation. BreakingBoundaryTraces (Interfaces.lean:63): a radius 0 < r ≤ the fixed tube radius, independent of the neck length, and a threshold start ≥ the family's start such that for every R ≥ start, every s and every v with ‖v‖ < r, tube((s,0),v) lies on K's lower track at stripParameter s, the actual lower brane there (lower_iff_brane (Interfaces.lean:120)), iff v lies in the retained plane planes false s (lower_iff), and likewise on the upper slice (upper_iff, upper_iff_brane (Interfaces.lean:130)); consumer forms lower_mem_planes (Interfaces.lean:141) and upper_mem_planes (Interfaces.lean:148). The forward implication is the frames field lower_fibre / upper_fibre; the converse is proved in Core.lean (exists_readout_bounds (Core.lean:53), exists_uniform_join (Core.lean:133), subset_image_plane_of_isPreconnected (Core.lean:181), exists_uniform_traceRadius (Core.lean:231): the fixed readout over the fixed compact feature set, uniform local connectedness of the embedded brane near a compact set of boundary positions, relative openness of the boundary fibre image, dimension from the tangent clause at the centre). Compact boundary positions come from the preglue clause of the frames (Compact.lean); the moving class is reduced through the planar gauge to the fixed branes with closed ranges (Moving.lean, movingBoundaryTracesOf_of_embeddings (Paper.lean:357); compact classes: compactBoundaryTracesOf_of_branes (Paper.lean:186)). The retained choice is retainedPaperBoundaryTraces (Paper.lean:508), with the named theorems negative/positive_lower/upper_iff. Consumers activate the local instances of the frames lane (compactFramesJetProper … movingFramesTraceManifold). Results used: continuation-maps--breaking-uniform-frames, continuation-maps--breaking-preglue, continuation-maps--central-level-chord-ends, continuation-analysis--sections, cylindrical-test-curves--actual-brane-attachment, cylindrical-test-curves (the shear identity) and one generic norm-bound lemma of mixed-regularity--base-completed-sections. Builds: leanq receipts of 8 Dec 2026 for all eight modules, exit 0; check_receipts.py: all match. Audit.lean (106 guards, every public declaration) and AuditScan.lean (227 constants) find only propext, Classical.choice and Quot.sound. Independent statement review: referee cbtref with its own compiled check (the final theorem applied to five constructors, and the plain statement derived through the retained object for ordinary and selectedMoving): evidence/continuation-boundary-traces-referee.md.",
+      "assumptions": "Retain the selected problem and allowed breaking b specified in continuation-maps--breaking-preglue, the original δ, and the same preglue, frames, phase and correction family; only thresholds may increase. The radius is independent of the neck. Use the same moving tracks and the same tubes; the reverse implication is not assumed from the forward boundary condition. The theorem holds for every δ ≥ 0 at the index of the retained frames; consumers instantiate it at the original retained weight. One traces datum is retained per retained breaking family (retainedPaperBoundaryTraces, a Nonempty.some choice); its radius is a field fixed with the family, at most the fixed tube radius and independent of the neck length; only its threshold may be raised (mono). The forward implication is the frames field lower_fibre / upper_fibre; the reverse implication is proved."
     },
     {
       "status": "open",

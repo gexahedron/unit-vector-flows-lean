@@ -21820,17 +21820,83 @@
       ]
     },
     "face-pregluing--disc-equation-continuity": {
-      "nodeSha256": "9ee1187d14d0fd692179bcf287f9771870a8a5ae21726f1d791b37bec8f87491",
+      "nodeSha256": "bdce868d5420ed2215d90696f16ae71df352e5e9bb758d156ea6107cb47fe182",
       "reviewBasis": [
-        "blueprintSplit025"
+        "blueprintSplit025",
+        "discEquationContinuityAccepted31c2"
       ],
       "sourceChecks": [
         {
-          "path": "JainFirst/Pairwise/NativeOrdinaryTwistedEquationContinuity.lean",
-          "declaration": "exists_uniformC1_allStagePulledRestoredEquation",
-          "line": 257,
-          "materialHypotheses": "The analogous broken-pair statement: C¹ continuity of the pulled restored equation in the neck.",
-          "role": "statement"
+          "path": "JainFirst/Unconditional/DiscEquationContinuity/Main.lean",
+          "declaration": "JainFirst.Unconditional.DiscEquationContinuity.LocalC1Equation",
+          "line": 38,
+          "sourceSha256": "fd614567fa81117221a5c4a4c1ac06a6cb852e0ddd9e390893edcb3bbf857702",
+          "materialHypotheses": "For the exact DiscScaleFrameFamily: one positive fixed closed source ball inside the original regions, state smoothness, and uniform continuity of values and actual state Frechet derivatives on a positive-scale window.",
+          "role": "definition"
+        },
+        {
+          "path": "JainFirst/Unconditional/DiscEquationContinuity/Main.lean",
+          "declaration": "JainFirst.Unconditional.DiscEquationContinuity.pulledEquation_zero",
+          "line": 50,
+          "sourceSha256": "fd614567fa81117221a5c4a4c1ac06a6cb852e0ddd9e390893edcb3bbf857702",
+          "materialHypotheses": "The same frame family and original equation; reads back its actual value at the zero source vector and does not assume or assert a zero residual.",
+          "role": "original residual readback"
+        },
+        {
+          "path": "JainFirst/Unconditional/DiscEquationContinuity/Main.lean",
+          "declaration": "JainFirst.Unconditional.DiscEquationContinuity.original_disc_equation_continuity",
+          "line": 87,
+          "sourceSha256": "fd614567fa81117221a5c4a4c1ac06a6cb852e0ddd9e390893edcb3bbf857702",
+          "materialHypotheses": "The same retained W, original StageWeight, 0 < epsilonL < pi and W.PhysicalDomains supplied by the selected retained-W producer; all ordinary stages including empty, full ordinary and local-S carriers, each fixed node and every positive base scale.",
+          "role": "full original action"
+        },
+        {
+          "path": "JainFirst/Unconditional/DiscEquationContinuity/Readers.lean",
+          "declaration": "JainFirst.Unconditional.DiscEquationContinuity.pulledEquation",
+          "line": 90,
+          "sourceSha256": "b1cced06d66b12c4abd869e1418fc009bc34c346b6105e0f7c449d1dae29b452",
+          "materialHypotheses": "The original completed source and original base-scale conformal L4 target of the given retained frame family, using its named source and target maps.",
+          "role": "exact transported equation"
+        },
+        {
+          "path": "JainFirst/Unconditional/DiscEquationContinuity/Readers.lean",
+          "declaration": "JainFirst.Unconditional.DiscEquationContinuity.readers_ae",
+          "line": 63,
+          "sourceSha256": "b1cced06d66b12c4abd869e1418fc009bc34c346b6105e0f7c449d1dae29b452",
+          "materialHypotheses": "The same frame family, positive scale and completed source vector; the three actual jet readers agree almost everywhere with the retained jets.",
+          "role": "actual derivative readback"
+        },
+        {
+          "path": "JainFirst/Unconditional/DiscEquationContinuity/Readers.lean",
+          "declaration": "JainFirst.Unconditional.DiscEquationContinuity.valueReader_eq",
+          "line": 76,
+          "sourceSha256": "b1cced06d66b12c4abd869e1418fc009bc34c346b6105e0f7c449d1dae29b452",
+          "materialHypotheses": "The same frame family, scale and source vector; the bounded value reader is the original physical value at each point of the closed strip.",
+          "role": "actual value readback"
+        },
+        {
+          "path": "JainFirst/Unconditional/DiscEquationContinuity/Generic.lean",
+          "declaration": "JainFirst.Unconditional.DiscEquationContinuity.UniformStateC1On",
+          "line": 26,
+          "sourceSha256": "b5f25e8959089e9d51d739cdf4a45c5d265775c51d6aa8351017b6b992f4bc6a",
+          "materialHypotheses": "Continuity in the parameter, uniformly over the fixed source ball, of the equation values and its actual state Frechet derivative in operator norm.",
+          "role": "uniform C1 definition"
+        },
+        {
+          "path": "JainFirst/Unconditional/DiscEquationContinuity/Generic.lean",
+          "declaration": "JainFirst.Unconditional.DiscEquationContinuity.UniformStateC1On.postcomp_isometry",
+          "line": 46,
+          "sourceSha256": "b5f25e8959089e9d51d739cdf4a45c5d265775c51d6aa8351017b6b992f4bc6a",
+          "materialHypotheses": "The existing uniform C1 control and state differentiability, transported through the fixed linear isometry to the original measured target.",
+          "role": "target transfer"
+        },
+        {
+          "path": "JainFirst/Unconditional/DiscEquationContinuity/Generic.lean",
+          "declaration": "JainFirst.Unconditional.DiscEquationContinuity.exists_uniformC1_of_restoredModel",
+          "line": 82,
+          "sourceSha256": "b5f25e8959089e9d51d739cdf4a45c5d265775c51d6aa8351017b6b992f4bc6a",
+          "materialHypotheses": "Smooth physical coefficients on their open domain, continuous actual background/readers/nonzero offset parameters, the base-domain condition and the literal equation/model identity; no continuity of the desired original equation is assumed.",
+          "role": "generic analytic attachment"
         }
       ]
     },
@@ -27648,9 +27714,10 @@
       ]
     },
     "continuation-maps--breaking-boundary-traces": {
-      "nodeSha256": "27b8dd844d043960985df34f9e84884ff6c93a308685988a828aa3a2e56ef5b8",
+      "nodeSha256": "6e9cbe8bb1cdef4265dbb8b2dc66da4e7522dc6946e01912a417a790aef6d7aa",
       "reviewBasis": [
-        "blueprintSplit025"
+        "blueprintSplit025",
+        "continuationBoundaryTraces"
       ],
       "sourceChecks": [
         {
@@ -27659,6 +27726,27 @@
           "line": 47,
           "materialHypotheses": "Solution-chart boundary data; the preglue converse trace assertion remains Open.",
           "role": "statement"
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationBreakingTraces/Paper.lean",
+          "declaration": "paperBoundaryTraces",
+          "line": 445,
+          "materialHypotheses": "A PaperContinuation problem (any of the nine constructors) and a weight δ ≥ 0.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationBreakingTraces/Paper.lean",
+          "declaration": "retainedPaperBoundaryTraces",
+          "line": 508,
+          "materialHypotheses": "The same; one retained traces datum per breaking family.",
+          "role": "proof"
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationBreakingTraces/Core.lean",
+          "declaration": "exists_uniform_traceRadius",
+          "line": 231,
+          "materialHypotheses": "An embedded boundaryless brane, a fixed smooth readout over a compact feature set and a compact set of boundary positions.",
+          "role": "proof"
         }
       ]
     },
@@ -29256,7 +29344,7 @@
       ]
     }
   },
-  "activeEdgeCount": 2332,
+  "activeEdgeCount": 2338,
   "activeNodeCount": 791,
   "actualContinuationEndpointAttachments19401": {
     "date": "2026-12-07",
@@ -61058,7 +61146,25 @@
     "JainFirst/Unconditional/ContinuationCollaredMaslov/SelectedApplication.lean": "f29636f65c2699f358d6808264814b16f437371058947a89a31cbb20c0a295a6",
     "JainFirst/Unconditional/ContinuationCollaredMaslov/SelectedRelativeApplication.lean": "ada6004e16bec49e85868f25aacccbebee2ad702bcc9a6b542737d1a37685008",
     "JainFirst/Unconditional/ContinuationCollaredMaslov/Consumer.lean": "1c626fb2ac53b8e5bf23c92efef0d63d29f4623c7b45f1e78f853dfab653f64f",
-    "JainFirst/Unconditional/ContinuationCollaredMaslov/Audit.lean": "9a54043380d92d9a8fc96e2a5f556af2acdbe9096476a9709c5001deea76e718"
+    "JainFirst/Unconditional/ContinuationCollaredMaslov/Audit.lean": "9a54043380d92d9a8fc96e2a5f556af2acdbe9096476a9709c5001deea76e718",
+    "JainFirst/Unconditional/ContinuationBreakingTraces/Core.lean": "eff7a4e63c3eccf5064101374de76592159a729184f8d982f2a3800c6abe5da2",
+    "JainFirst/Unconditional/ContinuationBreakingTraces/Interfaces.lean": "4bb468e98a8faa9edfff82b50067e0376729d2969233442a7fea06a3b8dc94cd",
+    "JainFirst/Unconditional/ContinuationBreakingTraces/Fixed.lean": "20bb527117dcf8c9d46f4592a289766feb18a9bcc7eb7bef9398b79278646e5b",
+    "JainFirst/Unconditional/ContinuationBreakingTraces/Compact.lean": "0277920e992ed4e36297f33bb9481e098fd2545910337697b3ac5d1f7e8fc869",
+    "JainFirst/Unconditional/ContinuationBreakingTraces/Moving.lean": "a7428bd1e72a93ce08cbf42f25b6f3c34d8581e3a5735fa901afd3cc6dc66a57",
+    "JainFirst/Unconditional/ContinuationBreakingTraces/Paper.lean": "662342c601d308bf229f28b383a9a3e5158b545389aa7bdadd0e96bb6eb415a4",
+    "JainFirst/Unconditional/ContinuationBreakingTraces/Audit.lean": "bf8cb2a6f3d648f3e712806679eaca0d423ed2b814b1e72249b8b8d3020b2226",
+    "JainFirst/Unconditional/ContinuationBreakingTraces/AuditScan.lean": "86a869d70d5e6f814738198ee4cebd0f0e29adad2d63852debda87f74fcae13f",
+    "JainFirst/Unconditional/DiscEquationContinuity/Audit.lean": "ba352be574a5f342f90d217defb20b6a5e936fdca7637392c7f65417aa77ca7d",
+    "JainFirst/Unconditional/DiscEquationContinuity/Generic.lean": "b5f25e8959089e9d51d739cdf4a45c5d265775c51d6aa8351017b6b992f4bc6a",
+    "JainFirst/Unconditional/DiscEquationContinuity/Main.lean": "fd614567fa81117221a5c4a4c1ac06a6cb852e0ddd9e390893edcb3bbf857702",
+    "JainFirst/Unconditional/DiscEquationContinuity/Ordinary.lean": "51a304b580f1084c83e2ff281c30ca2734feb7a17db92f113ae4fc1cdc10751f",
+    "JainFirst/Unconditional/DiscEquationContinuity/OrdinaryBackground.lean": "6a8d7f1ed13f5b97a7f27916f541f2115b321def0a369e7753afdeff6186802d",
+    "JainFirst/Unconditional/DiscEquationContinuity/OrdinaryModel.lean": "bcbeb06df5de2f9a1bd46c978863f40cc910b8fb42b2a6218bfacd5b144870bb",
+    "JainFirst/Unconditional/DiscEquationContinuity/Readers.lean": "b1cced06d66b12c4abd869e1418fc009bc34c346b6105e0f7c449d1dae29b452",
+    "JainFirst/Unconditional/DiscEquationContinuity/Trine.lean": "9a279f82ec729f8e46ba11f6d304bfd27ae7c3c611db23e68f193533cf4e690a",
+    "JainFirst/Unconditional/DiscEquationContinuity/TrineData.lean": "4f543a33df77554492a36adb04d8223f3868cfd1fac6ae44cf381926ea2d5a25",
+    "JainFirst/Unconditional/DiscEquationContinuity/TrineLiteral.lean": "04936ce6e42f6664db4cfd7a7f330cbbffd5d84722c87f4d9c7cdc67ef10a70f"
   },
   "stageCoherentCorrections": {
     "date": "2026-12-06",
@@ -61275,8 +61381,8 @@
     "previousRecords": "atomic/history/stationary-index-zero-before.json"
   },
   "statusCounts": {
-    "proved": 599,
-    "open": 187,
+    "proved": 601,
+    "open": 185,
     "conditional": 5
   },
   "trineCoherentCorrections": {
@@ -62126,5 +62232,123 @@
       }
     ],
     "originalTitleStatementNeedsAndFrozenPositionsPreserved": true
+  },
+  "continuationBoundaryTraces": {
+    "date": "2026-12-09",
+    "request": "Owner, 9 Dec 2026, asked whether the refereed boundary-traces action should be published or left unpublished: \"Publish\". The existing Open action continuation-maps--breaking-boundary-traces is closed as it is recorded; no action is added and none is split. Arrows follow the proof (owner, 7 Dec 2026: \"blueprint should correspond to paper, to the proof, you must know need we arrow or not\").",
+    "actions": [
+      "continuation-maps--breaking-boundary-traces"
+    ],
+    "addedActions": [],
+    "retiredActions": [],
+    "change": "continuation-maps--breaking-boundary-traces is Formalized: for the retained frames of every selected continuation problem, member, side and matched pair there are a radius, at most the fixed tube radius and independent of the neck, and a neck threshold such that, beyond the threshold, a point of either boundary tube slice within that radius lies on the actual K boundary brane at its source position if and only if its tube coordinate lies in the retained trace plane. Inputs completed to the proof: added continuation-maps--breaking-preglue, continuation-maps--central-level-chord-ends, mixed-regularity--base-completed-sections, continuation-analysis--sections, cylindrical-test-curves--actual-brane-attachment, cylindrical-test-curves.",
+    "arrowsAdded": 6,
+    "statusCountsBefore": {
+      "proved": 599,
+      "open": 187,
+      "conditional": 5
+    },
+    "reviewBasis": "Independent statement referee cbtref with its own compiled check (research/agents/weight_actions/boundarytraces/REFEREE-RECORD.md, tracked copy blueprint/evidence/continuation-boundary-traces-referee.md).",
+    "verification": "Strict local Lean builds (leanq, warnings as errors) with matching receipts for the eight new modules under JainFirst/Unconditional/ContinuationBreakingTraces/ (check_receipts.py: all match); no sorry, axiom, native_decide or unsafe; enforced axiom guards for every public declaration (Audit: 106 guards) and an exhaustive scan (AuditScan: 227 constants); only propext, Classical.choice and Quot.sound occur. The referee's compiled check passed.",
+    "newLocalKernelVerification": true,
+    "previousRecords": "atomic/history/continuation-boundary-traces-before.json"
+  },
+  "discEquationContinuityAccepted31c2": {
+    "action": "face-pregluing--disc-equation-continuity",
+    "statusChange": "open -> proved",
+    "proofSourceCommit": "0fd6fcdf8cf404ab1b45fd589e537448ea84df43",
+    "originalCIIntegration": "8120a2aab65eb74d79555573b972817d1ce5447e",
+    "actualCheckedBase": "91b15b1071cda809af2291ec25274899fa6ec472",
+    "run": 48199369452,
+    "attempt": 1,
+    "artifact": 16236870084,
+    "subsequentSourcePreservingMerge": "2463501c08a95b1ba2d8067b14a89b9724250902",
+    "evidenceCommit": "e454d936940a58ede719c27e2918c3e54f6b5c7d",
+    "acceptance": "evidence/disc-equation-continuity-31c2/acceptance.json",
+    "acceptanceSha256": "c3ad8ab861728bf23ee9bddb0142105e03bb80f1d443b880288c617b547153b3",
+    "independentReviews": {
+      "independent_compiler_evidence": {
+        "path": "independent-acceptance-run13.json",
+        "bytes": 7174,
+        "sha256": "747d7ffb3bba3dc13beef137740c54eeaf3abace46c2421fd96d72dac284b390"
+      },
+      "compiler_evidence_explanation": {
+        "path": "independent-acceptance-run13.md",
+        "bytes": 8029,
+        "sha256": "6c759b49213376ac4070f21fc2ea2c8a70aceb8fba8e6455dcd02ab0b3c94538"
+      },
+      "independent_ordinary_and_joint_contract": {
+        "path": "final-ordinary-contract-0fd6fcdf.md",
+        "bytes": 8771,
+        "sha256": "d7058840e41ce6f61228d05a6754ccaedb65bce653cfbc03e7b9dddc448be40b"
+      },
+      "independent_shared_trine_and_joint_contract": {
+        "path": "review-shared-trine.md",
+        "bytes": 40696,
+        "sha256": "ce03f5e19f238e8b8e1c97d2efaa124d0c3f64950e3d28e31cf0a773fe9c39de"
+      },
+      "independent_original_contract_preflight": {
+        "path": "declaration-contract-preflight-0fd6fcdf.json",
+        "bytes": 8679,
+        "sha256": "487383aa50f1f98b63f67399997d2884b0535c41bd80ee79b5979bf28c880d73"
+      },
+      "independent_source_preflight": {
+        "path": "source-preflight-0fd6fcdf.json",
+        "bytes": 3327,
+        "sha256": "aa3a784084fd5f56768f24ad3e1467599043c4810de2865d93a2e58b52cdb7c6"
+      },
+      "independent_reconstruction_replay": {
+        "path": "independent-reconstruction-acceptance-run13.json",
+        "bytes": 7174,
+        "sha256": "622a7245e80fe6136365afb4888d9b8c6545103f89875bbacbcac9ca82db208b"
+      },
+      "unchanged_validator": {
+        "path": "checkers/validate_evidence.py",
+        "bytes": 35033,
+        "sha256": "11eb7a3ff69358952d86595ac035ae3ac80cf70608b6136f82cf712567be915a"
+      },
+      "review_separation": "The ordinary author reviewed the shared/trine proofs; the trine author reviewed the ordinary/shared/joint contract. The artifact validator was separately reviewed. Each mathematical portion has review independent of its author.",
+      "independent_multipart_membership": {
+        "path": "multipart-reconstruction-review.json",
+        "bytes": 22504,
+        "sha256": "70851a82e7a97b96b633e8a0d2b47c5adcedc2e70240e5ce388ff0415015369c"
+      },
+      "independent_multipart_explanation": {
+        "path": "multipart-reconstruction-review.md",
+        "bytes": 6397,
+        "sha256": "55352bc9fea33e83656aad4564e1821b1a416b9b6ac7ae98e1e23cc50b806951"
+      }
+    },
+    "sourceSha256": {
+      "JainFirst/Unconditional/DiscEquationContinuity/Audit.lean": "ba352be574a5f342f90d217defb20b6a5e936fdca7637392c7f65417aa77ca7d",
+      "JainFirst/Unconditional/DiscEquationContinuity/Generic.lean": "b5f25e8959089e9d51d739cdf4a45c5d265775c51d6aa8351017b6b992f4bc6a",
+      "JainFirst/Unconditional/DiscEquationContinuity/Main.lean": "fd614567fa81117221a5c4a4c1ac06a6cb852e0ddd9e390893edcb3bbf857702",
+      "JainFirst/Unconditional/DiscEquationContinuity/Ordinary.lean": "51a304b580f1084c83e2ff281c30ca2734feb7a17db92f113ae4fc1cdc10751f",
+      "JainFirst/Unconditional/DiscEquationContinuity/OrdinaryBackground.lean": "6a8d7f1ed13f5b97a7f27916f541f2115b321def0a369e7753afdeff6186802d",
+      "JainFirst/Unconditional/DiscEquationContinuity/OrdinaryModel.lean": "bcbeb06df5de2f9a1bd46c978863f40cc910b8fb42b2a6218bfacd5b144870bb",
+      "JainFirst/Unconditional/DiscEquationContinuity/Readers.lean": "b1cced06d66b12c4abd869e1418fc009bc34c346b6105e0f7c449d1dae29b452",
+      "JainFirst/Unconditional/DiscEquationContinuity/Trine.lean": "9a279f82ec729f8e46ba11f6d304bfd27ae7c3c611db23e68f193533cf4e690a",
+      "JainFirst/Unconditional/DiscEquationContinuity/TrineData.lean": "4f543a33df77554492a36adb04d8223f3868cfd1fac6ae44cf381926ea2d5a25",
+      "JainFirst/Unconditional/DiscEquationContinuity/TrineLiteral.lean": "04936ce6e42f6664db4cfd7a7f330cbbffd5d84722c87f4d9c7cdc67ef10a70f"
+    },
+    "freshOwnedRoots": 10,
+    "auditSummary": {
+      "declarations": 322,
+      "distinct_axioms": [
+        "Quot.sound",
+        "Classical.choice",
+        "propext"
+      ],
+      "origins": 9,
+      "private": 158,
+      "required_public": 44
+    },
+    "originalContractUnchanged": true,
+    "scope": "Publish the already independently accepted complete original same-W positive-scale disc-equation continuity action. The source-preserving merge and this metadata delivery are subsequent publication steps; no new mathematical source or Lean execution.",
+    "newLeanRunClaimed": false,
+    "nodesAdded": 0,
+    "nodesRemoved": 0,
+    "arrowsAdded": 0,
+    "arrowsRemoved": 0
   }
 }

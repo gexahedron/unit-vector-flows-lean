@@ -4096,7 +4096,7 @@
       "assumptions": "Use the W already fixed by nonlinear-estimates--disc-face-sections and controlled by nonlinear-estimates--disc-uniform-frames. This constructs local trivializations of that family, not a second choice of sections. No uniform equivalence as epsilon tends to zero is inferred from local equivalence at a positive base scale."
     },
     {
-      "status": "open",
+      "status": "proved",
       "legacyId": "face-pregluing",
       "group": "Nonlinear gluing",
       "paper": "foundations",
@@ -4109,9 +4109,12 @@
         "nonlinear-estimates--disc-physical-coefficients"
       ],
       "files": [
-        "JainFirst/Pairwise/NativeOrdinaryTwistedEquationContinuity.lean"
+        "JainFirst/Unconditional/DiscEquationContinuity/Main.lean",
+        "JainFirst/Unconditional/DiscEquationContinuity/Readers.lean",
+        "JainFirst/Unconditional/DiscEquationContinuity/Generic.lean",
+        "JainFirst/Unconditional/DiscEquationContinuity/Audit.lean"
       ],
-      "evidence": "Open. exists_uniformC1_allStagePulledRestoredEquation in JainFirst/Pairwise/NativeOrdinaryTwistedEquationContinuity.lean is the analogous broken-strip result. The corresponding statement for W's actual equations and retained local identifications is missing.",
+      "evidence": "Proved for the exact original retained W equations and the already named source and target maps. original_disc_equation_continuity covers every original ordinary stage (including the empty stage), ordinary and local-S carrier, fixed attaching node and positive base scale. On one fixed positive closed source ball inside the actual regions, the state equation is smooth and its values and actual Frechet derivatives vary continuously in scale uniformly over the ball in the original target norm; the nonzero centre residual is retained. The existing selected retained-W producer supplies the physical domains. All 10 owned roots passed fresh strict checks at source 0fd6fcdf8cf404ab1b45fd589e537448ea84df43 in run 48199369452/1. The exhaustive nine-origin audit covers 322 declarations, 158 private declarations and 44 required public heads with only Quot.sound, Classical.choice and propext. Independent original-contract and original-artifact reviews accepted that exact source. Merge 2463501c08a95b1ba2d8067b14a89b9724250902 preserves the accepted source; evidence commit e454d936940a58ede719c27e2918c3e54f6b5c7d and this metadata publication are not new Lean executions. See evidence/disc-equation-continuity-31c2/acceptance.json and evidence/disc-equation-continuity-31c2/publication/README.md.",
       "assumptions": "Use exactly W and the local identifications of face-pregluing--disc-scale-continuous-frames. The equation is the original residual, including its nonzero centre value. This is local continuity at positive scales; it does not assert convergence of equations on a fixed Banach space at epsilon = 0."
     },
     {
@@ -28183,7 +28186,7 @@
       "assumptions": "Retain the selected problem and allowed breaking b specified in continuation-maps--breaking-preglue, the original δ, and the same preglue, frames, phase and correction family; only thresholds may increase. Local convergence on the components is insufficient: this statement includes the complete joining neck and both outer tails, using the energy-convergence clause of strip-level convergence."
     },
     {
-      "status": "open",
+      "status": "proved",
       "legacyId": "continuation-regularity",
       "group": "Ordinary strips and minimal discs",
       "paper": "s3",
@@ -28192,13 +28195,26 @@
       "title": "Identify the boundary traces in continuation preglue tubes",
       "statement": "For each retained breaking tube, after a uniform radius restriction and an eventual neck threshold, a point in either boundary tube slice lies on the actual K boundary brane at that source position if and only if its inverse tube coordinate belongs to the retained trace plane.",
       "needs": [
-        "continuation-maps--breaking-uniform-frames"
+        "continuation-maps--breaking-uniform-frames",
+        "continuation-maps--breaking-preglue",
+        "continuation-maps--central-level-chord-ends",
+        "mixed-regularity--base-completed-sections",
+        "continuation-analysis--sections",
+        "cylindrical-test-curves--actual-brane-attachment",
+        "cylindrical-test-curves"
       ],
       "files": [
-        "JainFirst/Pairwise/NativeSelectedContinuationRegularityData.lean"
+        "JainFirst/Unconditional/ContinuationBreakingTraces/Core.lean",
+        "JainFirst/Unconditional/ContinuationBreakingTraces/Interfaces.lean",
+        "JainFirst/Unconditional/ContinuationBreakingTraces/Fixed.lean",
+        "JainFirst/Unconditional/ContinuationBreakingTraces/Compact.lean",
+        "JainFirst/Unconditional/ContinuationBreakingTraces/Moving.lean",
+        "JainFirst/Unconditional/ContinuationBreakingTraces/Paper.lean",
+        "JainFirst/Unconditional/ContinuationBreakingTraces/Audit.lean",
+        "JainFirst/Unconditional/ContinuationBreakingTraces/AuditScan.lean"
       ],
-      "evidence": "Open. RetainedNativeChart.full_sides and the tangent clauses describe the original solution charts. They do not prove this converse trace property for continuation preglue tubes.",
-      "assumptions": "Retain the selected problem and allowed breaking b specified in continuation-maps--breaking-preglue, the original δ, and the same preglue, frames, phase and correction family; only thresholds may increase. The radius is independent of the neck. Use the same moving tracks and the same tubes; the reverse implication is not assumed from the forward boundary condition."
+      "evidence": "Formalized on 8 Dec 2026 in JainFirst/Unconditional/ContinuationBreakingTraces/ (8 modules); published on 9 Dec 2026. paperBoundaryTraces (Paper.lean:445) proves PaperBoundaryTraces (Paper.lean:419) for the retained family retainedPaperFrames of continuation-maps--breaking-uniform-frames, for every δ ≥ 0 and all nine PaperContinuation constructors, every member, both sides and every matched pair, with no hypothesis beyond the parameters of PaperContinuation. BreakingBoundaryTraces (Interfaces.lean:63): a radius 0 < r ≤ the fixed tube radius, independent of the neck length, and a threshold start ≥ the family's start such that for every R ≥ start, every s and every v with ‖v‖ < r, tube((s,0),v) lies on K's lower track at stripParameter s, the actual lower brane there (lower_iff_brane (Interfaces.lean:120)), iff v lies in the retained plane planes false s (lower_iff), and likewise on the upper slice (upper_iff, upper_iff_brane (Interfaces.lean:130)); consumer forms lower_mem_planes (Interfaces.lean:141) and upper_mem_planes (Interfaces.lean:148). The forward implication is the frames field lower_fibre / upper_fibre; the converse is proved in Core.lean (exists_readout_bounds (Core.lean:53), exists_uniform_join (Core.lean:133), subset_image_plane_of_isPreconnected (Core.lean:181), exists_uniform_traceRadius (Core.lean:231): the fixed readout over the fixed compact feature set, uniform local connectedness of the embedded brane near a compact set of boundary positions, relative openness of the boundary fibre image, dimension from the tangent clause at the centre). Compact boundary positions come from the preglue clause of the frames (Compact.lean); the moving class is reduced through the planar gauge to the fixed branes with closed ranges (Moving.lean, movingBoundaryTracesOf_of_embeddings (Paper.lean:357); compact classes: compactBoundaryTracesOf_of_branes (Paper.lean:186)). The retained choice is retainedPaperBoundaryTraces (Paper.lean:508), with the named theorems negative/positive_lower/upper_iff. Consumers activate the local instances of the frames lane (compactFramesJetProper … movingFramesTraceManifold). Results used: continuation-maps--breaking-uniform-frames, continuation-maps--breaking-preglue, continuation-maps--central-level-chord-ends, continuation-analysis--sections, cylindrical-test-curves--actual-brane-attachment, cylindrical-test-curves (the shear identity) and one generic norm-bound lemma of mixed-regularity--base-completed-sections. Builds: leanq receipts of 8 Dec 2026 for all eight modules, exit 0; check_receipts.py: all match. Audit.lean (106 guards, every public declaration) and AuditScan.lean (227 constants) find only propext, Classical.choice and Quot.sound. Independent statement review: referee cbtref with its own compiled check (the final theorem applied to five constructors, and the plain statement derived through the retained object for ordinary and selectedMoving): evidence/continuation-boundary-traces-referee.md.",
+      "assumptions": "Retain the selected problem and allowed breaking b specified in continuation-maps--breaking-preglue, the original δ, and the same preglue, frames, phase and correction family; only thresholds may increase. The radius is independent of the neck. Use the same moving tracks and the same tubes; the reverse implication is not assumed from the forward boundary condition. The theorem holds for every δ ≥ 0 at the index of the retained frames; consumers instantiate it at the original retained weight. One traces datum is retained per retained breaking family (retainedPaperBoundaryTraces, a Nonempty.some choice); its radius is a field fixed with the family, at most the fixed tube radius and independent of the neck length; only its threshold may be raised (mono). The forward implication is the frames field lower_fibre / upper_fibre; the reverse implication is proved."
     },
     {
       "status": "open",
@@ -42203,6 +42219,90 @@
           "sourceSha256": "cfdb2dd3e0c9e7a8dfc5cc04313d9e2b90fbd36caae641a7c23b4c4f737c0eca",
           "activeSupport": [
             "face-pregluing--disc-scale-continuous-frames"
+          ]
+        }
+      ]
+    },
+    "discEquationContinuityAccepted31c2": {
+      "current": true,
+      "proofSourceCommit": "0fd6fcdf8cf404ab1b45fd589e537448ea84df43",
+      "originalCIIntegration": "8120a2aab65eb74d79555573b972817d1ce5447e",
+      "actualCheckedBase": "91b15b1071cda809af2291ec25274899fa6ec472",
+      "subsequentSourcePreservingMerge": "2463501c08a95b1ba2d8067b14a89b9724250902",
+      "evidenceCommit": "e454d936940a58ede719c27e2918c3e54f6b5c7d",
+      "run": 48199369452,
+      "attempt": 1,
+      "acceptance": "evidence/disc-equation-continuity-31c2/acceptance.json",
+      "acceptanceSha256": "c3ad8ab861728bf23ee9bddb0142105e03bb80f1d443b880288c617b547153b3",
+      "records": [
+        {
+          "path": "JainFirst/Unconditional/DiscEquationContinuity/Audit.lean",
+          "sourceSha256": "ba352be574a5f342f90d217defb20b6a5e936fdca7637392c7f65417aa77ca7d",
+          "activeSupport": [
+            "face-pregluing--disc-equation-continuity"
+          ]
+        },
+        {
+          "path": "JainFirst/Unconditional/DiscEquationContinuity/Generic.lean",
+          "sourceSha256": "b5f25e8959089e9d51d739cdf4a45c5d265775c51d6aa8351017b6b992f4bc6a",
+          "activeSupport": [
+            "face-pregluing--disc-equation-continuity"
+          ]
+        },
+        {
+          "path": "JainFirst/Unconditional/DiscEquationContinuity/Main.lean",
+          "sourceSha256": "fd614567fa81117221a5c4a4c1ac06a6cb852e0ddd9e390893edcb3bbf857702",
+          "activeSupport": [
+            "face-pregluing--disc-equation-continuity"
+          ]
+        },
+        {
+          "path": "JainFirst/Unconditional/DiscEquationContinuity/Ordinary.lean",
+          "sourceSha256": "51a304b580f1084c83e2ff281c30ca2734feb7a17db92f113ae4fc1cdc10751f",
+          "activeSupport": [
+            "face-pregluing--disc-equation-continuity"
+          ]
+        },
+        {
+          "path": "JainFirst/Unconditional/DiscEquationContinuity/OrdinaryBackground.lean",
+          "sourceSha256": "6a8d7f1ed13f5b97a7f27916f541f2115b321def0a369e7753afdeff6186802d",
+          "activeSupport": [
+            "face-pregluing--disc-equation-continuity"
+          ]
+        },
+        {
+          "path": "JainFirst/Unconditional/DiscEquationContinuity/OrdinaryModel.lean",
+          "sourceSha256": "bcbeb06df5de2f9a1bd46c978863f40cc910b8fb42b2a6218bfacd5b144870bb",
+          "activeSupport": [
+            "face-pregluing--disc-equation-continuity"
+          ]
+        },
+        {
+          "path": "JainFirst/Unconditional/DiscEquationContinuity/Readers.lean",
+          "sourceSha256": "b1cced06d66b12c4abd869e1418fc009bc34c346b6105e0f7c449d1dae29b452",
+          "activeSupport": [
+            "face-pregluing--disc-equation-continuity"
+          ]
+        },
+        {
+          "path": "JainFirst/Unconditional/DiscEquationContinuity/Trine.lean",
+          "sourceSha256": "9a279f82ec729f8e46ba11f6d304bfd27ae7c3c611db23e68f193533cf4e690a",
+          "activeSupport": [
+            "face-pregluing--disc-equation-continuity"
+          ]
+        },
+        {
+          "path": "JainFirst/Unconditional/DiscEquationContinuity/TrineData.lean",
+          "sourceSha256": "4f543a33df77554492a36adb04d8223f3868cfd1fac6ae44cf381926ea2d5a25",
+          "activeSupport": [
+            "face-pregluing--disc-equation-continuity"
+          ]
+        },
+        {
+          "path": "JainFirst/Unconditional/DiscEquationContinuity/TrineLiteral.lean",
+          "sourceSha256": "04936ce6e42f6664db4cfd7a7f330cbbffd5d84722c87f4d9c7cdc67ef10a70f",
+          "activeSupport": [
+            "face-pregluing--disc-equation-continuity"
           ]
         }
       ]
