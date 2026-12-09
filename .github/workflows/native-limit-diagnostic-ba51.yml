@@ -1,0 +1,147 @@
+name: Native limit uniqueness diagnostic ba51
+
+on:
+  push:
+    branches: [codex/native-limit-verify-20261209-ba51]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: native-limit-diagnostic-ba51-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  # Root replaces this once, after publishing the exact proof checkpoint.
+  JAIN_PROOF_SHA: 1dab59f670b5356245f9d8e4affab632813cc1bc
+
+jobs:
+  scoped-diagnostic:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 330
+    steps:
+      - name: Check out the exact proof commit
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ env.JAIN_PROOF_SHA }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Bind source and scope
+        shell: bash
+        run: |
+          test "$(git rev-parse HEAD)" = "$JAIN_PROOF_SHA"
+          mkdir -p .lean-ci/diagnostic-provenance
+          python3 - <<'PY'
+          import hashlib, json, os, pathlib, subprocess
+          roots = [
+              'JainFirst.Unconditional.NativeLimitUniqueness.StripUniqueness',
+              'JainFirst.Unconditional.NativeLimitUniqueness.DiscOverlap',
+          ]
+          paths = [pathlib.Path(*m.split('.')).with_suffix('.lean') for m in roots]
+          paths += [pathlib.Path(p) for p in ['lean-toolchain', 'lakefile.toml', 'lake-manifest.json', 'tools/lean/ci.py']]
+          hashes = {str(p): hashlib.sha256(p.read_bytes()).hexdigest() for p in paths}
+          record = {
+              'schema': 'jain-ba51-scoped-diagnostic-v1',
+              'acceptance': 'none; exact-source compiler diagnostic only',
+              'proof_commit': os.environ['JAIN_PROOF_SHA'],
+              'controller_commit': os.environ['GITHUB_SHA'],
+              'producer_run_id': os.environ['GITHUB_RUN_ID'],
+              'producer_attempt': os.environ['GITHUB_RUN_ATTEMPT'],
+              'roots': roots, 'source_sha256_before': hashes,
+          }
+          pathlib.Path('.lean-ci/diagnostic-provenance/source.json').write_text(json.dumps(record, indent=2) + '\n')
+          PY
+      - name: Install the pinned Lean toolchain
+        run: |
+          curl --proto '=https' --tlsv1.2 -sSf \
+            https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh \
+            -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/elan" toolchain install "$(cat lean-toolchain)"
+      - name: Compute compatible cache key
+        id: cache-key
+        run: echo "key=$(python3 tools/lean/ci.py key)" >> "$GITHUB_OUTPUT"
+      - name: Plan only the two diagnostic roots
+        run: |
+          python3 tools/lean/ci.py plan --base "$JAIN_PROOF_SHA" \
+            --module JainFirst.Unconditional.NativeLimitUniqueness.StripUniqueness \
+            --module JainFirst.Unconditional.NativeLimitUniqueness.DiscOverlap
+      - name: Restore compatible incremental artifacts
+        uses: actions/cache/restore@v4
+        with:
+          path: .lean-ci/cache
+          key: lean-v1-${{ steps.cache-key.outputs.key }}-${{ env.JAIN_PROOF_SHA }}-ba51-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            lean-v1-${{ steps.cache-key.outputs.key }}-
+      - name: Restore locked package sources and official mathlib cache
+        run: |
+          lake --keep-toolchain env true
+          lake exe cache get
+          git diff --exit-code -- lean-toolchain lakefile.toml lake-manifest.json
+          lean --version > .lean-ci/diagnostic-provenance/lean-version.txt
+          lake --version > .lean-ci/diagnostic-provenance/lake-version.txt
+      - name: Build exact dependencies and freshly elaborate both roots
+        timeout-minutes: 270
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import pathlib
+          mem = {}
+          for line in pathlib.Path('/proc/meminfo').read_text().splitlines():
+              key, value = line.split(':', 1)
+              mem[key] = int(value.strip().split()[0])
+          # One compiler; use at most 8 GiB and reserve 2 GiB for the runner.
+          memory_mib = min(8192, max(1024, mem['MemAvailable'] // 1024 - 2048))
+          pathlib.Path('.lean-ci/diagnostic-provenance/memory-mib.txt').write_text(str(memory_mib) + '\n')
+          pathlib.Path('.lean-ci/diagnostic-provenance/meminfo.txt').write_text(pathlib.Path('/proc/meminfo').read_text())
+          PY
+          memory_mib="$(cat .lean-ci/diagnostic-provenance/memory-mib.txt)"
+          python3 tools/lean/ci.py build --plan .lean-ci/plan.json \
+            --jobs 1 --memory-mib "$memory_mib" --fresh
+      - name: Verify unchanged proof inputs
+        if: always()
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, pathlib
+          source = pathlib.Path('.lean-ci/diagnostic-provenance/source.json')
+          if not source.exists():
+              raise SystemExit('Source binding did not complete')
+          record = json.loads(source.read_text())
+          record['source_sha256_after'] = {
+              p: hashlib.sha256(pathlib.Path(p).read_bytes()).hexdigest()
+              for p in record['source_sha256_before']
+          }
+          record['inputs_unchanged'] = record['source_sha256_before'] == record['source_sha256_after']
+          source.write_text(json.dumps(record, indent=2) + '\n')
+          if not record['inputs_unchanged']:
+              raise SystemExit('Proof sources or pinned inputs changed during diagnostic')
+          PY
+      - name: Preserve compatible dependency progress
+        if: always() && steps.cache-key.outcome == 'success'
+        uses: actions/cache/save@v4
+        with:
+          path: .lean-ci/cache
+          key: lean-v1-${{ steps.cache-key.outputs.key }}-${{ env.JAIN_PROOF_SHA }}-ba51-${{ github.run_id }}-${{ github.run_attempt }}
+      - name: Upload source-bound diagnostics and fresh outputs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: native-limit-diagnostic-ba51-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            .lean-ci/diagnostic-provenance/**
+            .lean-ci/plan.json
+            .lean-ci/runs/**
+            JainFirst/Unconditional/NativeLimitUniqueness/StripUniqueness.lean
+            JainFirst/Unconditional/NativeLimitUniqueness/DiscOverlap.lean
+            lean-toolchain
+            lakefile.toml
+            lake-manifest.json
+          include-hidden-files: true
+          retention-days: 30
+          if-no-files-found: error
