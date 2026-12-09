@@ -50,8 +50,8 @@ local notation "IM" => (ModelWithCorners.prod
   (ModelWithCorners.prod 𝓘(ℝ, ℂ) (ModelWithCorners.prod (𝓡 2) (𝓡 2)))
     (sphereProductModel D))
 local notation "Fibre" => ((ℂ × (Plane × Plane)) × (D → Plane))
-local notation "I₀" => IP.prod 𝓘(ℝ, Fibre)
-local notation "I₁" => IP.prod IM
+local notation "I₀" => (IP).prod 𝓘(ℝ, Fibre)
+local notation "I₁" => (IP).prod IM
 
 variable {rW : ℝ} {hrW : 0 < rW} {W : NativeCylindricalTestWindow hrW}
   {forward : Bool}
@@ -97,7 +97,7 @@ theorem exists_negative_moving_physical_reference (hu : u.Nonstationary) :
           (∫ z, J.cutoff z * J.covector
             ((T.frames R₀ hR₀).tube.frame 0 (negativeEndPoint R₀ z)
               (mfderiv IP IM (stripMap u.map) z (1, 0)))) = 1 ∧
-          ContMDiffOn IP (IM.prod 𝓘(ℝ, Fibre →L[ℝ] ℝ)) ∞
+          ContMDiffOn IP ((IM).prod 𝓘(ℝ, Fibre →L[ℝ] ℝ)) ∞
             (fun z ↦ (⟨stripMap u.map z,
               referencePhaseCovector (T.frames R₀ hR₀).tube (negativeEndPoint R₀) J z⟩ :
                 CotangentBundle IM Target)) openStrip ∧
@@ -166,7 +166,7 @@ theorem exists_positive_moving_physical_reference (hu : u.Nonstationary) :
           (∫ z, J.cutoff z * J.covector
             ((T.frames R₀ hR₀).tube.frame 0 (positiveEndPoint R₀ z)
               (mfderiv IP IM (stripMap u.map) z (1, 0)))) = 1 ∧
-          ContMDiffOn IP (IM.prod 𝓘(ℝ, Fibre →L[ℝ] ℝ)) ∞
+          ContMDiffOn IP ((IM).prod 𝓘(ℝ, Fibre →L[ℝ] ℝ)) ∞
             (fun z ↦ (⟨stripMap u.map z,
               referencePhaseCovector (T.frames R₀ hR₀).tube (positiveEndPoint R₀) J z⟩ :
                 CotangentBundle IM Target)) openStrip ∧

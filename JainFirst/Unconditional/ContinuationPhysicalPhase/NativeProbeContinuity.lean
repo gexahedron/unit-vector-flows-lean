@@ -89,7 +89,7 @@ The chart is fixed and its original full-radius source is preserved. -/
 theorem continuousOn_aligned_source_probe_of_native
     {planes₀ : Bool → ℝ → Submodule ℝ E}
     (S : SpatialStripTube I (M := M) δ planes₀)
-    (C : PartialDiffeomorph (IP.prod 𝓘(ℝ, E)) (IP.prod I)
+    (C : PartialDiffeomorph ((IP).prod 𝓘(ℝ, E)) ((IP).prod I)
       (Point × E) (Point × M) ∞)
     (hsource : C.source = openStrip ×ˢ ball (0 : E) S.radius)
     (hgraph : (C : Point × E → Point × M) =
@@ -172,7 +172,7 @@ contract or change the selected family. -/
 theorem continuousAt_alignment_of_local_native
     {planes₀ : Bool → ℝ → Submodule ℝ E}
     (S : SpatialStripTube I (M := M) δ planes₀)
-    (C : PartialDiffeomorph (IP.prod 𝓘(ℝ, E)) (IP.prod I)
+    (C : PartialDiffeomorph ((IP).prod 𝓘(ℝ, E)) ((IP).prod I)
       (Point × E) (Point × M) ∞)
     (hsource : C.source = openStrip ×ˢ ball (0 : E) S.radius)
     (hgraph : (C : Point × E → Point × M) =
@@ -232,7 +232,7 @@ point and does not assume continuity of any retained feature family. -/
 theorem continuousOn_alignment_of_native
     {planes₀ : Bool → ℝ → Submodule ℝ E}
     (S : SpatialStripTube I (M := M) δ planes₀)
-    (C : PartialDiffeomorph (IP.prod 𝓘(ℝ, E)) (IP.prod I)
+    (C : PartialDiffeomorph ((IP).prod 𝓘(ℝ, E)) ((IP).prod I)
       (Point × E) (Point × M) ∞)
     (hsource : C.source = openStrip ×ˢ ball (0 : E) S.radius)
     (hgraph : (C : Point × E → Point × M) =
