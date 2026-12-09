@@ -103,7 +103,7 @@ theorem referenceTubeAmbientVertical_apply {z : Point} (hz : z ∈ openStrip) (v
       if ha : a ∈ ball 0 S.radius then S.tube_frame z a ha else ContinuousLinearEquiv.refl ℝ E
     have hF (a : E) (ha : a ∈ ball 0 S.radius) :
         F a = (S.tube_frame z a ha : E ≃L[ℝ] E) := by
-      simp only [F, dif_pos ha]
+      simp only [F, dite_eq_left ha]
     calc
       (S.frame 0 z : E ≃L[ℝ] E) = F (S.value 0 ⟨z, reference_openStrip_subset_closedStrip hz⟩) :=
         h.trans (hF _ (S.value_ball S.zero_mem_region _)).symm
