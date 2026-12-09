@@ -176,8 +176,8 @@ physical covector, independently of any tangent trivialization. -/
 theorem hasCompactSupport_cutoff_reference_covector
     (q : Point → Point) (η : Point → E →L[ℝ] ℝ)
     (β : Point → ℝ) (hβ : HasCompactSupport β) :
-    HasCompactSupport (fun z : Point ↦ β z •
-      (η z).comp (S.frame 0 (q z) : E ≃L[ℝ] E).toContinuousLinearMap) :=
+    HasCompactSupport (show Point → E →L[ℝ] ℝ from fun z ↦
+      β z • (η z).comp (S.frame 0 (q z)).toContinuousLinearMap) :=
   hβ.smul_right
 
 end JainFirst.Unconditional.ContinuationPhysicalPhase
