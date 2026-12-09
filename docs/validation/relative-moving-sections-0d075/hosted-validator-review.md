@@ -33,3 +33,7 @@ It then verifies the common plan matches the exact eleven-root contribution and 
 A complete hosted run must still pass every executable gate. Independent review must reconcile the full audit log with the fifty required public heads, thirteen expanded bodies, actual-origin census, and recursive axiom inventory; compiler results alone do not provide this reconciliation. The original action remains Open because the relative completed-zero smooth/native local atlas has not yet been proved. The completed weak-zero equation is accurately narrower.
 
 The exact reviewed helper hashes, coverage-report hash, input counts and pending acceptance boundary are recorded in `hosted-validator-review.json`. A later change to those helper bytes requires reviewing the change; no successful compiler or audit result is asserted here.
+
+## Second scoped run: exact source-pin change
+
+The next helper revision `f1570ae19e8aa55511aea57a648b1ae64dfd7532` changes only the default `PROOF_SOURCE_SHA` from `7111b973ca114feec5f479d374e32fcfe90ae160` to the independently reviewed repair checkpoint `8557e54401d9f591244da5bdba4681010a1d7056`. Reversing that one replacement reproduces the exact previously reviewed workflow SHA256. The validator, permissions, triggers, and common checkout/validation variable are unchanged. The new workflow SHA256 is `84c236ada8002a285e1dba204751f84bff380feddddb2aba5ec1227d5f7620f8`. Fresh results for run `48408102041` remain pending.

@@ -34,8 +34,14 @@ theorem contMDiffOn_normalizeSphere :
     ContMDiffOn 𝓘(ℝ, Vec3) (𝓡 2) ∞ normalizeSphere {x | x ≠ 0} := by
   have hc : ContDiff ℝ ∞ (fun x : Vec3 ↦ (fun _ : Unit ↦ x)) :=
     contDiff_pi.2 (fun _ ↦ contDiff_id)
-  have h := (contMDiffOn_sphereProductNormalize Unit).comp hc.contMDiff.contMDiffOn
-    (fun x hx ↦ show (fun _ : Unit ↦ x) ∈ sphereProductAmbientOpen Unit from fun _ ↦ hx)
+  have hMap : MapsTo (fun x : Vec3 ↦ (fun _ : Unit ↦ x))
+      {x : Vec3 | x ≠ 0} (sphereProductAmbientOpen Unit) := by
+    intro x hx _
+    exact hx
+  have h : ContMDiffOn 𝓘(ℝ, Vec3) (sphereProductModel Unit) ∞
+      (fun x : Vec3 ↦ sphereProductNormalize Unit (fun _ : Unit ↦ x))
+      {x : Vec3 | x ≠ 0} :=
+    (contMDiffOn_sphereProductNormalize Unit).comp hc.contMDiff.contMDiffOn hMap
   exact (contMDiffOn_pi_iff.1 h) ()
 
 @[simp] theorem normalizeSphere_inclusion (x : UnitSphere) :

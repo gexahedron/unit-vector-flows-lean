@@ -58,6 +58,14 @@ instance referenceFeatureFinite (D : Type) [Fintype D] :
 
 instance referenceJetProper (D : Type) [Fintype D] :
     ProperSpace (ReferenceJet D) := by
+  let _ : NormedSpace ℝ (ReferenceFeature D) := by
+    unfold ReferenceFeature CobordismFixedBoundaryFeatures
+    infer_instance
+  let _ : SMulCommClass ℝ ℝ (ReferenceFeature D) :=
+    smulCommClass_self ℝ (ReferenceFeature D)
+  let _ : NormedSpace ℝ (Point →L[ℝ] ReferenceFeature D) :=
+    ContinuousLinearMap.toNormedSpace
+  let _ : NormedSpace ℝ (ReferenceJet D) := Prod.normedSpace
   let _ : FiniteDimensional ℝ (Point →L[ℝ] ReferenceFeature D) :=
     ContinuousLinearMap.finiteDimensional
   exact FiniteDimensional.proper ℝ (ReferenceJet D)

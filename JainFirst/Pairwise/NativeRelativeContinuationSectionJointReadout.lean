@@ -74,6 +74,7 @@ theorem horizontal_atParameter (q : P × (X × E) → A)
   rw [horizontal, featureValue, hf]
   rfl
 
+omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ A] in
 theorem mem_jointDomain_iff (q : P × (X × E) → A)
     (hq : ContDiff ℝ ∞ q) (O : Set A) (a : P) (p : Jet(X) × E) :
     (a, p) ∈ jointDomain q O ↔
