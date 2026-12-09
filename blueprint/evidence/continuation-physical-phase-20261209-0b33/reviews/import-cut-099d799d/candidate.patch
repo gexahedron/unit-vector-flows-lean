@@ -1,0 +1,292 @@
+--- a/JainFirst/Unconditional/ContinuationPhysicalPhase/ComponentTest.lean
++++ b/JainFirst/Unconditional/ContinuationPhysicalPhase/ComponentTest.lean
+@@ -1,7 +1,10 @@
+ module
+ 
+ public import JainFirst.Unconditional.ContinuationPhysicalPhase.ComponentDerivative
+-public import JainFirst.Pairwise.NativeOrdinaryPhysicalPhaseSlicesTest
++public import JainFirst.Pairwise.NativeTrinePhysicalPhaseSlicesAmbient
++import Mathlib.Analysis.Normed.Module.HahnBanach
++import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
++import TauCeti.Analysis.Calculus.BumpFunction.Cutoff
+ 
+ /-!
+ # Physical tests of the original continuation end component
+@@ -35,6 +38,49 @@
+ 
+ local notation "Point" => (ℝ × ℝ)
+ local notation "IP" => 𝓘(ℝ, Point)
++
++/-- A nonzero smooth field admits one normalized compact interior test in
++the original upstream `InteriorPhaseTest` type. This is the generic
++normalization proof from `NativeOrdinaryPhysicalPhaseSlicesTest`, with its
++statement and proof unchanged; no ordinary-stage splice assembly is needed. -/
++theorem exists_normalized_componentPhaseTest
++    {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
++    {f : Point → E} {U : Set Point} (hU : IsOpen U) (hUi : U ⊆ Floer.openStrip)
++    (hf : ContDiffOn ℝ ∞ f U) {z : Point} (hz : z ∈ U) (hn : f z ≠ 0) :
++    ∃ K : InteriorPhaseTest E, tsupport K.cutoff ⊆ U ∧
++      (∀ w, 0 ≤ K.cutoff w) ∧ (∫ w, K.cutoff w * K.covector (f w)) = 1 := by
++  obtain ⟨ℓ,_,hℓ⟩ := exists_dual_vector ℝ (f z) (norm_ne_zero_iff.mpr hn)
++  let g : Point → ℝ := fun w ↦ ℓ (f w)
++  have hg : ContDiffOn ℝ ∞ g U := ℓ.contDiff.comp_contDiffOn hf
++  let O := U ∩ {w | 0 < g w}
++  have hO : IsOpen O := hg.continuousOn.isOpen_inter_preimage hU isOpen_Ioi
++  have hzO : z ∈ O := by
++    refine ⟨hz,?_⟩
++    change 0 < ℓ (f z)
++    rw [hℓ]
++    exact norm_pos_iff.mpr hn
++  obtain ⟨β,hβO,hβc,hβ,hβrange,hβz⟩ := exists_contDiff_tsupport_subset (n := ⊤) (hO.mem_nhds hzO)
++  have hβnn (w : Point) : 0 ≤ β w := (hβrange (mem_range_self w)).1
++  have hprod : ContDiff ℝ ∞ (fun w ↦ β w * g w) :=
++    hg.contDiff_smul_of_tsupport_subset hU hβ.contDiffOn (hβO.trans inter_subset_left)
++  let m : ℝ := ∫ w, β w * g w
++  have hm : 0 < m := by
++    refine hprod.continuous.integral_pos_of_hasCompactSupport_nonneg_ne_zero
++      (hβc.of_isClosed_subset isClosed_closure tsupport_mul_subset_left) (x := z) ?_ ?_
++    · intro w
++      by_cases hw : w ∈ tsupport β
++      · exact mul_nonneg (hβnn w) (hβO hw).2.le
++      · change 0 ≤ β w * g w
++        rw [image_eq_zero_of_notMem_tsupport hw,zero_mul]
++    · change β z * ℓ (f z) ≠ 0
++      rw [hβz,hℓ,one_mul]
++      exact norm_ne_zero_iff.mpr hn
++  refine ⟨⟨β,hβ,hβc,(hβO.trans inter_subset_left).trans hUi,m⁻¹ • ℓ⟩,
++    hβO.trans inter_subset_left,hβnn,?_⟩
++  simp only [smul_apply, smul_eq_mul]
++  simp_rw [mul_left_comm (β _) (m⁻¹)]
++  rw [integral_const_mul]
++  exact inv_mul_cancel₀ hm.ne'
+ 
+ section Native
+ 
+@@ -70,7 +116,7 @@
+     refine ⟨?_, hz⟩
+     constructor <;> dsimp [B] <;> linarith [le_abs_self z.1, neg_le_abs z.1]
+   obtain ⟨K, hKU, hKnonneg, hKone⟩ :=
+-    JainFirst.Pairwise.NativeOrdinaryPhysicalPhaseSlices.exists_normalized_componentPhaseTest
++    exists_normalized_componentPhaseTest
+       hU hUi (hframe.mono hUi) hzU hne
+   exact ⟨B, hB, K, hKU, hKnonneg, hKone⟩
+ 
+--- a/JainFirst/Unconditional/ContinuationPhysicalPhase/ReferenceComponentTest.lean
++++ b/JainFirst/Unconditional/ContinuationPhysicalPhase/ReferenceComponentTest.lean
+@@ -101,7 +101,7 @@
+     intro he
+     exact hn ((S.frame 0 (z.1 + r, z.2)).injective
+       (he.trans (map_zero (S.frame 0 (z.1 + r, z.2))).symm))
+-  exact JainFirst.Pairwise.NativeOrdinaryPhysicalPhaseSlices.exists_normalized_componentPhaseTest
++  exact exists_normalized_componentPhaseTest
+     hU hUi hf hz hne
+ 
+ 
+--- a/JainFirst/Unconditional/ContinuationPhysicalPhase/DualContinuity.lean
++++ b/JainFirst/Unconditional/ContinuationPhysicalPhase/DualContinuity.lean
+@@ -1,6 +1,6 @@
+ module
+ 
+-public import JainFirst.Pairwise.NativeOrdinaryPhysicalPhaseSlicesAmbient
++public import JainFirst.Pairwise.NativeTrinePhysicalPhaseSlicesIndependence
+ public import Mathlib.MeasureTheory.Function.LpSpace.Basic
+ 
+ /-!
+@@ -13,9 +13,10 @@
+ norm of continuous linear functionals, rather than only pointwise
+ continuity on individual states.
+ 
+-Pullback uses the supplied original weighted source gauges and the literal
+-`InteriorPhaseTest.sourceFunctional` or `literalPhaseFunctional`. The
+-continuity of the geometric alignment is an explicit hypothesis of this
++Pullback uses the supplied original weighted source gauges and the original
++`InteriorPhaseTest.sourceFunctional`. The literal-twist corollary writes the
++exact defining expression of `literalPhaseFunctional`; no functional is
++redefined or replaced. The continuity of the geometric alignment is an explicit hypothesis of this
+ analytic helper; a geometric consumer must prove it for its actual retained
+ family.
+ -/
+@@ -31,7 +32,6 @@
+ open JainFirst.Unconditional.Gluing
+ open JainFirst.Pairwise.TrineAmbient.PhysicalPhaseSlices
+ open JainFirst.Pairwise.TrineAmbient.GluingProjectionGauge
+-open JainFirst.Pairwise.NativeOrdinaryPhysicalPhaseSlices
+ 
+ set_option autoImplicit false
+ set_option backward.isDefEq.respectTransparency false
+@@ -130,7 +130,8 @@
+     (hΘ : Continuous (fun a ↦
+       (Θ a).symm.toContinuousLinearEquiv.toContinuousLinearMap)) :
+     Continuous (fun a : G.neighborhood ↦
+-      (literalPhaseFunctional (planes := planes a.val) K hδ (shift a) (Θ a)).comp
++      (K.sourceFunctional (planes := planes a.val) hδ (shift a)
++        (Θ a).symm.toContinuousLinearEquiv).comp
+         ((G.gauge a).sourceEquiv δ hδ 4).toContinuousLinearMap) :=
+   continuous_pulled_sourceFunctional_variableFrame G K δ hδ shift hshift
+     (fun a ↦ (Θ a).symm.toContinuousLinearEquiv) hΘ
+--- a/JainFirst/Unconditional/ContinuationPhysicalPhase/LinearSlice.lean
++++ b/JainFirst/Unconditional/ContinuationPhysicalPhase/LinearSlice.lean
+@@ -1,6 +1,6 @@
+ module
+ 
+-public import JainFirst.Pairwise.NativeOrdinaryPhysicalPhaseSlicesAmbient
++public import JainFirst.Pairwise.NativeTrinePhysicalPhaseSlicesIndependence
+ import all JainFirst.Pairwise.NativeTrinePhysicalPhaseSlicesIndependence
+ 
+ /-!
+@@ -17,9 +17,10 @@
+ It gives no inverse, kernel dimension or transversality statement about a
+ Floer derivative. No bound uniform in the neck is asserted here.
+ 
+-The literal-twist corollaries use exactly `literalPhaseFunctional`. The
+-physical pullback and continuity under the retained equation gauges are
+-separate obligations.
++The literal-twist corollaries write the exact defining expression of
++`literalPhaseFunctional`, namely the same upstream source functional with
++the inverse twist. No functional is redefined. Physical pullback and
++continuity under the retained equation gauges are separate obligations.
+ -/
+ 
+ @[expose] public noncomputable section
+@@ -31,7 +32,6 @@
+ 
+ open JainFirst.Floer JainFirst.NativeInterface.V2 JainFirst.Native.StripAnalysis
+ open JainFirst.Pairwise.TrineAmbient.PhysicalPhaseSlices
+-open JainFirst.Pairwise.NativeOrdinaryPhysicalPhaseSlices
+ 
+ set_option autoImplicit false
+ set_option backward.isDefEq.respectTransparency false
+@@ -130,8 +130,8 @@
+     (K : InteriorPhaseTest E) (hδ : 0 ≤ δ) (a : ℝ) (Θ : E ≃ₗᵢ[ℝ] E)
+     {f : Point → E}
+     (hnorm : (∫ z, K.cutoff z * K.covector (f z)) = 1) :
+-    literalPhaseFunctional (planes := planes) K hδ a Θ ≠ 0 ∧
+-      Surjective (literalPhaseFunctional (planes := planes) K hδ a Θ) :=
++    K.sourceFunctional (planes := planes) hδ a Θ.symm.toContinuousLinearEquiv ≠ 0 ∧
++      Surjective (K.sourceFunctional (planes := planes) hδ a Θ.symm.toContinuousLinearEquiv) :=
+   ⟨sourceFunctional_ne_zero K hδ a Θ.symm.toContinuousLinearEquiv hnorm,
+     sourceFunctional_surjective K hδ a Θ.symm.toContinuousLinearEquiv hnorm⟩
+ 
+@@ -141,7 +141,7 @@
+     {f : Point → E}
+     (hnorm : (∫ z, K.cutoff z * K.covector (f z)) = 1) :
+     ∃ Q : ℝ →L[ℝ] StripW1p δ planes 4,
+-      (literalPhaseFunctional K hδ a Θ).comp Q = ContinuousLinearMap.id ℝ ℝ :=
++      (K.sourceFunctional hδ a Θ.symm.toContinuousLinearEquiv).comp Q = ContinuousLinearMap.id ℝ ℝ :=
+   exists_sourceFunctional_rightInverse K hδ a Θ.symm.toContinuousLinearEquiv hnorm
+ 
+ /-- The retained twist preserves the exact closed codimension-one slice,
+@@ -150,7 +150,7 @@
+     (K : InteriorPhaseTest E) (hδ : 0 ≤ δ) (a : ℝ) (Θ : E ≃ₗᵢ[ℝ] E)
+     {f : Point → E}
+     (hnorm : (∫ z, K.cutoff z * K.covector (f z)) = 1) :
+-    let L := literalPhaseFunctional (planes := planes) K hδ a Θ
++    let L := K.sourceFunctional (planes := planes) hδ a Θ.symm.toContinuousLinearEquiv
+     IsClosed (L.ker : Set (StripW1p δ planes 4)) ∧
+       Module.finrank ℝ (StripW1p δ planes 4 ⧸ L.ker) = 1 :=
+   sourceFunctional_closed_codim_one K hδ a Θ.symm.toContinuousLinearEquiv hnorm
+--- a/JainFirst/Unconditional/ContinuationPhysicalPhase/PhysicalPullback.lean
++++ b/JainFirst/Unconditional/ContinuationPhysicalPhase/PhysicalPullback.lean
+@@ -1,6 +1,6 @@
+ module
+ 
+-public import JainFirst.Pairwise.NativeOrdinaryPhysicalPhaseSlicesPhysical
++public import JainFirst.Pairwise.NativeTrinePhysicalPhaseSlicesPhysical
+ public import JainFirst.Unconditional.ContinuationPhysicalPhase.LinearSlice
+ 
+ /-!
+@@ -20,7 +20,6 @@
+ 
+ open JainFirst.Floer JainFirst.Floer.V4 JainFirst.NativeInterface.V2 JainFirst.Pairwise
+ open JainFirst.Pairwise.TrineAmbient.PhysicalPhaseSlices
+-open JainFirst.Pairwise.NativeOrdinaryPhysicalPhaseSlices
+ 
+ set_option autoImplicit false
+ set_option backward.isDefEq.respectTransparency false
+@@ -28,6 +27,7 @@
+ 
+ local notation "Point" => (ℝ × ℝ)
+ local notation "IP" => 𝓘(ℝ, Point)
++local notation "ν" => (volume.restrict Floer.openStrip : Measure Point)
+ local instance : Fact ((1 : ℝ≥0∞) ≤ 4) := ⟨by norm_num⟩
+ 
+ variable {E H M : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
+@@ -113,25 +113,59 @@
+       physicalPhase K C a₀ (ContinuousLinearEquiv.refl ℝ E)
+         (shiftedPhysicalMap a (T.map x)) =
+         K.sourceFunctional hδ a e.toContinuousLinearEquiv x := by
+-  refine physicalPhase_pullback_of_twisted_plateau K C a₀
+-    (LinearIsometryEquiv.refl ℝ E) e.symm hδ T a ?_ x hx
+-  intro w hw v hv
+-  have hw' : w - (a₀, 0) ∈ Floer.openStrip := by
+-    change (w - (a₀, 0)).2 ∈ Ioo (0 : ℝ) 1
+-    simpa only [Prod.snd_sub, sub_zero] using K.interior hw
+-  have hvS : v ∈ ball (0 : E) S.radius := by simpa only [hradius] using hv
+-  have hev : e.symm v ∈ ball (0 : E) T.radius := by
+-    simpa only [mem_ball, dist_zero_right, e.symm.norm_map] using hv
+-  refine ⟨?_, ?_⟩
+-  · change (w - (a₀, 0), v) ∈ C.source
+-    rw [hsource]
+-    exact ⟨hw', hvS⟩
+-  · rw [hgraph]
+-    change (w - (a₀, 0), S.tube (w - (a₀, 0), v)) =
+-      (w - (a₀, 0), T.tube (w - (a, 0), e.symm v))
+-    have ht := hplateau w hw (e.symm v) hev
+-    rw [e.apply_symm_apply] at ht
+-    exact congrArg (fun y : M ↦ (w - (a₀, 0), y)) ht
++  let m := shiftedPhysicalMap a (T.map x)
++  let model (w : Point) := e (T.fullBoundedValue x (w - (a, 0)))
++  have heval (w : Point) (hw : w ∈ tsupport K.cutoff) :
++      (w - (a₀, 0), m w) ∈ C.target ∧
++      (C.symm (w - (a₀, 0), m w)).2 = model w := by
++    have hwOpen : w - (a₀, 0) ∈ Floer.openStrip := by
++      change (w - (a₀, 0)).2 ∈ Ioo (0 : ℝ) 1
++      simpa only [Prod.snd_sub, sub_zero] using K.interior hw
++    have hwClosed : w - (a, 0) ∈ Floer.closedStrip := by
++      change (w - (a, 0)).2 ∈ Icc (0 : ℝ) 1
++      rw [Prod.snd_sub, sub_zero]
++      exact Ioo_subset_Icc_self (K.interior hw)
++    have hball : T.fullBoundedValue x (w - (a, 0)) ∈ ball (0 : E) T.radius := by
++      rw [T.fullBoundedValue_apply]
++      exact T.value_ball hx _
++    have hmodel : model w ∈ ball (0 : E) S.radius := by
++      simpa only [model, mem_ball, dist_zero_right, e.norm_map, hradius] using hball
++    have hsrc : (w - (a₀, 0), model w) ∈ C.source := by
++      rw [hsource]
++      exact ⟨hwOpen, hmodel⟩
++    have hm : m w = T.tube (w - (a, 0), T.fullBoundedValue x (w - (a, 0))) :=
++      T.stripMap_eq_tube_fullBoundedValue hx hwClosed
++    have hpt : C (w - (a₀, 0), model w) = (w - (a₀, 0), m w) := by
++      rw [hgraph]
++      change (w - (a₀, 0), S.tube (w - (a₀, 0),
++        e (T.fullBoundedValue x (w - (a, 0))))) = (w - (a₀, 0), m w)
++      rw [hplateau w hw _ hball]
++      exact congrArg (fun y : M ↦ (w - (a₀, 0), y)) hm.symm
++    refine ⟨hpt ▸ C.map_source hsrc, ?_⟩
++    have hinv : C.symm (w - (a₀, 0), m w) = (w - (a₀, 0), model w) :=
++      (congrArg (fun y : Point × M ↦ C.symm y) hpt).symm.trans (C.left_inv hsrc)
++    exact congrArg (fun z : Point × E ↦ z.2) hinv
++  refine ⟨fun w hw ↦ (heval w hw).1, ?_⟩
++  change physicalPhase K C a₀ (ContinuousLinearEquiv.refl ℝ E) m =
++    K.ambientFunctional δ hδ a e.toContinuousLinearEquiv x.val
++  rw [K.ambientFunctional_apply_tube hδ T x a e.toContinuousLinearEquiv]
++  let g : Point → ℝ := fun w ↦ K.cutoff w * K.covector (model w)
++  have hshift : (∫ z, K.cutoff (z + (a, 0)) *
++      K.covector (e (T.fullBoundedValue x z)) ∂ν) = ∫ w, g w ∂ν := by
++    have hmshift : MeasurableEmbedding (fun z : Point ↦ z + (a, 0)) :=
++      (Homeomorph.addRight ((a, 0) : Point)).measurableEmbedding
++    simpa only [g, model, add_sub_cancel_right] using
++      (JainFirst.Native.StripAnalysis.measurePreserving_nativeStripShift a).integral_comp hmshift g
++  change physicalPhase K C a₀ (ContinuousLinearEquiv.refl ℝ E) m =
++    (∫ z, K.cutoff (z + (a, 0)) * K.covector (e (T.fullBoundedValue x z)) ∂ν)
++  rw [hshift]
++  have hoff (w : Point) (hw : w ∉ tsupport K.cutoff) : g w = 0 := by
++    simp [g, image_eq_zero_of_notMem_tsupport hw]
++  refine Eq.trans ?_ (setIntegral_eq_integral_of_forall_compl_eq_zero hoff)
++  apply setIntegral_congr_fun (isClosed_tsupport K.cutoff).measurableSet
++  intro w hw
++  change K.cutoff w * K.covector (C.symm (w - (a₀, 0), m w)).2 = g w
++  rw [(heval w hw).2]
+ 
+ end JainFirst.Unconditional.ContinuationPhysicalPhase
+ 
