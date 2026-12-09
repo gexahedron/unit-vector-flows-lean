@@ -143,10 +143,14 @@ theorem compactFiniteEnergy
     (hp : PositiveExactCollar K lower upper Pp L₀p L₁p) :
     CompactFiniteEnergy T := by
   constructor
-  · intro input x y w u R hR b hb hSmooth hEquation
+  · intro input x y w u R hR
+    dsimp only
+    intro b hb hSmooth hEquation
     exact negativeCompact_finiteEnergy (T.negative input x y w u) hδ hRates hLevels hm hp
       R hR b hb hSmooth hEquation
-  · intro output x y w u R hR b hb hSmooth hEquation
+  · intro output x y w u R hR
+    dsimp only
+    intro b hb hSmooth hEquation
     exact positiveCompact_finiteEnergy (T.positive output x y w u) hδ hRates hLevels hm hp
       R hR b hb hSmooth hEquation
 

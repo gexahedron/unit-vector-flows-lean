@@ -60,9 +60,20 @@ local instance movingEnergyJetProper : ProperSpace Jet := by
   exact FiniteDimensional.proper ℝ Jet
 
 variable {rW : ℝ} {hrW : 0 < rW} {W : NativeCylindricalTestWindow hrW} {forward : Bool}
-  {form : SmoothTwoForm IM Target} {K : ContinuationData form}
-  {lower upper : ChordInterval → Set Target} {lowerBrane upperBrane : ChordInterval → BraneData IM Target}
-  {δ : ℝ} {Pm Pp : StripData form} {L₀m L₁m L₀p L₁p : Set Target}
+  {form : SmoothTwoForm
+    (ModelWithCorners.prod
+      (ModelWithCorners.prod 𝓘(ℝ, ℂ) (ModelWithCorners.prod (𝓡 2) (𝓡 2)))
+      (sphereProductModel D))
+    (CobordismFixedBoundaryAmbient (D → UnitSphere))}
+  {K : ContinuationData form}
+  {lower upper : ChordInterval → Set (CobordismFixedBoundaryAmbient (D → UnitSphere))}
+  {lowerBrane upperBrane : ChordInterval → BraneData
+    (ModelWithCorners.prod
+      (ModelWithCorners.prod 𝓘(ℝ, ℂ) (ModelWithCorners.prod (𝓡 2) (𝓡 2)))
+      (sphereProductModel D))
+    (CobordismFixedBoundaryAmbient (D → UnitSphere))}
+  {δ : ℝ} {Pm Pp : StripData form}
+  {L₀m L₁m L₀p L₁p : Set (CobordismFixedBoundaryAmbient (D → UnitSphere))}
   {V : Type} [NormedAddCommGroup V] [NormedSpace ℝ V]
 
 /-- Every smooth physical solution in the original negative moving frame
@@ -157,10 +168,14 @@ theorem movingFiniteEnergy
     (hp : PositiveExactCollar K lower upper Pp L₀p L₁p) :
     MovingFiniteEnergy T := by
   constructor
-  · intro input x y w u R hR b hb hSmooth hEquation
+  · intro input x y w u R hR
+    dsimp only
+    intro b hb hSmooth hEquation
     exact negativeMoving_finiteEnergy (T.negative input x y w u) hδ hRates hLevels hm hp
       R hR b hb hSmooth hEquation
-  · intro output x y w u R hR b hb hSmooth hEquation
+  · intro output x y w u R hR
+    dsimp only
+    intro b hb hSmooth hEquation
     exact positiveMoving_finiteEnergy (T.positive output x y w u) hδ hRates hLevels hm hp
       R hR b hb hSmooth hEquation
 

@@ -32,9 +32,9 @@ DONOR_RECEIPT = "finite-energy-4210-donor.json"
 # are identified by their current hashes below and their saved review records.
 PINNED = {
     "JainFirst/Unconditional/ContinuationFiniteEnergy/Audit.lean": "b24bb57dde9a77f8f915be8e80ca18f7b011903943c8ec461e65be1389088d79",
-    "JainFirst/Unconditional/ContinuationFiniteEnergy/Compact.lean": "845d5bb6b35b0eff9f11d87451222a93483ca2976e49c0a95bdeb3da599e4ab4",
+    "JainFirst/Unconditional/ContinuationFiniteEnergy/Compact.lean": "2d44b4330bbd8e37fd7972d57c77d300b8d62e653f1f2a921114d9a7cb4189fa",
     "JainFirst/Unconditional/ContinuationFiniteEnergy/FramedEnergy.lean": "334778ff209113dd6d306f4b5a15df666db894a7d616b75f2aa04494e978a4e2",
-    "JainFirst/Unconditional/ContinuationFiniteEnergy/Moving.lean": "b33efff4c0a7b7c68272ce538d4259abf84589abaf6821a2d46af083e4bd730f",
+    "JainFirst/Unconditional/ContinuationFiniteEnergy/Moving.lean": "4201a64293f6a958095d80bb407d95c1a3e3ada085cf6ea14dd1af1c5cde805f",
     "JainFirst/Unconditional/ContinuationFiniteEnergy/Paper.lean": "695807494c2e6006923b63d31ae59aab023561c6feaecf1aec3711496666ad71",
     "JainFirst/Unconditional/ContinuationFiniteEnergy/PreglueComponents.lean": "ddaf47bdc4c058bac26b15c406b035fe35d3eb950967baf7c664811613558774",
     "JainFirst/Unconditional/ContinuationFiniteEnergy/PreglueLp.lean": "76e8fc9b30d574361fb1e4ed0c919831bc0f296b4493ac48fda8ea07ec7edf6e",
