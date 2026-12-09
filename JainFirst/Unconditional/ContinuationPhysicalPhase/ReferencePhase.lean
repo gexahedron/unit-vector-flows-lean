@@ -88,23 +88,27 @@ theorem phase_continuous : ContinuousOn D.phase D.domain :=
 original physical strip. -/
 theorem centre_tube {z : Point} (hz : z ∈ componentPhaseWindow D.width) :
     S.tube (z - (a₀, 0), 0) = stripMap u.map z := by
-  have hc : stripMap (S.map 0) (z - (a₀, 0)) = S.tube (z - (a₀, 0), 0) :=
-    (S.map_zero (stripParameter (z - (a₀, 0)).1,
-      chordParameter (z - (a₀, 0)).2)).trans (S.compactTube_pullback (z - (a₀, 0)) 0)
+  have hc : stripMap (S.map 0) (z - (a₀, 0)) = S.tube (z - (a₀, 0), 0) := by
+    change (S.map 0) (stripParameter ((z - (a₀, 0)).1),
+      chordParameter ((z - (a₀, 0)).2)) = S.tube (z - (a₀, 0), 0)
+    exact (S.map_zero (stripParameter ((z - (a₀, 0)).1),
+      chordParameter ((z - (a₀, 0)).2))).trans (S.compactTube_pullback (z - (a₀, 0)) 0)
   exact hc.symm.trans (D.centre z hz)
 
 theorem centre_mem : shiftedPhysicalMap 0 u.map ∈ D.domain := by
   apply reference_centre_in_phaseDomain D.test S D.chart
     D.chart_source D.chart_graph a₀
   intro z hz
-  simpa only [shiftedPhysicalMap, sub_zero, show ((0 : ℝ), (0 : ℝ)) = (0 : Point) from rfl]
+  simpa only [shiftedPhysicalMap, ContinuousMap.coe_mk, sub_zero,
+    show ((0 : ℝ), (0 : ℝ)) = (0 : Point) from rfl]
     using D.centre_tube (D.test_support hz)
 
 theorem phase_zero : D.phase (shiftedPhysicalMap 0 u.map) = 0 := by
   apply reference_physicalPhase_at_centre D.test S D.chart
     D.chart_source D.chart_graph a₀
   intro z hz
-  simpa only [shiftedPhysicalMap, sub_zero, show ((0 : ℝ), (0 : ℝ)) = (0 : Point) from rfl]
+  simpa only [shiftedPhysicalMap, ContinuousMap.coe_mk, sub_zero,
+    show ((0 : ℝ), (0 : ℝ)) = (0 : Point) from rfl]
     using D.centre_tube (D.test_support hz)
 
 /-- The actual smooth covector has compact support in the open strip. -/
