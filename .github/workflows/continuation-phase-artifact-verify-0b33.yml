@@ -1,0 +1,55 @@
+name: Verify original continuation phase integration artifact 0b33
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [codex/continuation-phase-artifact-verify-0b33]
+    paths:
+      - 'tools/lean/continuation_phase_artifact_verify_0b33.py'
+      - '.github/workflows/continuation-phase-artifact-verify-0b33.yml'
+      - 'blueprint/evidence/continuation-physical-phase-20261209-0b33/artifact-verification/**'
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: continuation-phase-original-artifact-verify-0b33
+  cancel-in-progress: false
+
+jobs:
+  verify-original-artifact:
+    if: >-
+      github.repository == 'gexahedron/unit-vector-flows-lean' &&
+      github.ref == 'refs/heads/codex/continuation-phase-artifact-verify-0b33'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - name: Read only the reviewed verifier and explicit producer pins
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/lean/continuation_phase_artifact_verify_0b33.py
+            /.github/workflows/continuation-phase-artifact-verify-0b33.yml
+            /blueprint/evidence/continuation-physical-phase-20261209-0b33/artifact-verification/
+      - name: Verify actual checkout and explicit pins
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test -z "$(git status --porcelain --untracked-files=no)"
+          test -f blueprint/evidence/continuation-physical-phase-20261209-0b33/artifact-verification/pins.json
+          python3 -I -m py_compile tools/lean/continuation_phase_artifact_verify_0b33.py
+      - name: Verify original bytes and expose complete bound transcripts and source graph
+        timeout-minutes: 30
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          timeout --signal=TERM --kill-after=20s 25m \
+            python3 -I tools/lean/continuation_phase_artifact_verify_0b33.py \
+              --pins blueprint/evidence/continuation-physical-phase-20261209-0b33/artifact-verification/pins.json
