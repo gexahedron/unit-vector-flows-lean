@@ -45,7 +45,7 @@ local instance : Fact ((1 : ℝ≥0∞) ≤ 4) := ⟨by norm_num⟩
 local instance : Fact ((1 : ℝ≥0∞) ≤ qDual) := ⟨by
   rw [← ENNReal.ofReal_one]
   exact ENNReal.ofReal_le_ofReal (by norm_num)⟩
-local instance : qDual.HolderConjugate 4 := by
+local instance : (qDual).HolderConjugate 4 := by
   rw [ENNReal.holderConjugate_iff,
     show (4 : ℝ≥0∞) = ENNReal.ofReal 4 by norm_num,
     ← ENNReal.ofReal_inv_of_pos (by norm_num : (0 : ℝ) < 4 / 3),
