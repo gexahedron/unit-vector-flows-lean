@@ -24,7 +24,7 @@ open scoped ContDiff ENNReal Manifold Topology
 
 namespace JainFirst.Unconditional.ContinuationClassLocalConstancy
 
-open Floer Floer.V4 JainFirst.Analysis
+open Floer Floer.V4 NativeInterface.V2 JainFirst.Analysis
 open JainFirst.Unconditional.ContinuationData
 open JainFirst.Pairwise.NativeSelectedContinuationRegularity
 open JainFirst.Unconditional.ContinuationNativeClassLocalConstancy
@@ -46,6 +46,7 @@ variable {E H M : Type}
 
 /-- The native topology is induced by the literal original compactified
 map; the equation, boundary tracks and full chord paths remain fixed. -/
+@[instance_reducible]
 def nativeTopology : TopologicalSpace (ContinuationStrip D lower upper input output) :=
   TopologicalSpace.induced (fun u : ContinuationStrip D lower upper input output ↦ u.map)
     inferInstance
@@ -67,7 +68,7 @@ theorem nativeClassLocallyConstant_of_neighborhoods {A : Type}
       ∀ v : ContinuationStrip D lower upper input output,
         v.map ∈ U → cl u = cl v) :
     NativeClassLocallyConstant cl := by
-  letI := nativeTopology D lower upper input output
+  let _ := nativeTopology D lower upper input output
   change IsLocallyConstant cl
   apply (IsLocallyConstant.iff_exists_open cl).2
   intro u
@@ -86,7 +87,7 @@ theorem locallyConstant_of_continuous_native_readout {A Y : Type}
     (read : Y → ContinuationStrip D lower upper input output)
     (hMap : Continuous fun y ↦ (read y).map) :
     IsLocallyConstant fun y ↦ cl (read y) := by
-  letI := nativeTopology D lower upper input output
+  let _ := nativeTopology D lower upper input output
   have hRead : Continuous read := continuous_induced_rng.2 hMap
   have hLoc : IsLocallyConstant cl := h
   exact hLoc.comp_continuous hRead
@@ -100,7 +101,7 @@ theorem nativeClassLocallyConstant_restrict {A : Type}
     letI := nativeTopology D lower upper input output
     IsLocallyConstant fun u : {u : ContinuationStrip D lower upper input output // P u} ↦
       cl u.val := by
-  letI := nativeTopology D lower upper input output
+  let _ := nativeTopology D lower upper input output
   have hLoc : IsLocallyConstant cl := h
   exact hLoc.comp_continuous continuous_subtype_val
 

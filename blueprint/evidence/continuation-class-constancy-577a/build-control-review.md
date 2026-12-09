@@ -93,3 +93,21 @@ Reviewed warm-run control fingerprints:
 - `tools/lean/continuation_class_constancy_577a_bootstrap.py`: `61ada857860fa5d8c14c7b26aa274b4a0bd31b059b35792636da8c1f677ea579`
 - `tools/lean/continuation_class_constancy_577a_evidence.py`: `434f282e6c0204097e2fa9bed0e126c5a80d00bf2f8953fdee4119e640aa52a3`
 - `tools/lean/continuation_class_constancy_577a_bootstrap_test.py`: `478e0ee7eda112f795684174f8a320905b6cf4d03d540e4a6065fb767790b694`
+
+## Retry after actual compiler feedback
+
+Run `48210042921` authenticated and restored the pinned baseline successfully,
+then failed at the new Topology module before any fresh-root audit was run.
+The exact diagnostic was the unresolved existing `BraneData` namespace plus
+Lean 4.36 reducibility/local-instance warnings. The separate mathematical review
+records the narrow repair; this failed run supplies no theorem acceptance.
+
+The retry tries the exact cache saved by source
+`9e874c92bfd40f0614241dcffc3ab97f6e5df4b6` before the general compatible ABI
+prefix. This prevents the later cancellation checkpoint of the superseded cold
+run from taking precedence over the already restored full warm baseline. The
+ordinary current-source cache key, ABI prefix fallback, pinned portable fallback
+on a real miss, unchanged common build, ten fresh roots and independent review
+remain intact. A failed proof producer supplies dependency progress only.
+
+Retry workflow SHA-256: `714b0846fca5e54a6837b4e659ea9d55bec778ebfff99b5c5c65eafeead31fae`.

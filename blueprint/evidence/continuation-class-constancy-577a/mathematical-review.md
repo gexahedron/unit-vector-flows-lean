@@ -96,7 +96,7 @@ The following hashes bind the nine implementation origins actually reviewed: six
 | `JainFirst/Unconditional/ContinuationNativeClassLocalConstancy/RegularWitnessClass.lean` | `ea666fdaa3ee5e37f118dbbcc82e4d563fe502e4fedf4c302a276b5ebdbe11f2` |
 | `JainFirst/Unconditional/ContinuationNativeClassLocalConstancy/RegularWitnessReadback.lean` | `b33764cad59b44e1c1b505ea15cb4257fed7625490d2b6f32445120e3cea8c21` |
 | `JainFirst/Unconditional/ContinuationNativeClassLocalConstancy/RegularWitnessMoving.lean` | `d843d4e38202734dc2772924972568bc5ecb5770c9ef3b84238ace41394bf0a4` |
-| `JainFirst/Unconditional/ContinuationClassLocalConstancy/Topology.lean` | `0b12dfd7358ac21320f4cadb89bc4aa733dedb065549b470ecd58309cb8c40b1` |
+| `JainFirst/Unconditional/ContinuationClassLocalConstancy/Topology.lean` | `d7ffb30303cb86f6a3d23032cf5d06279f88de49b428d63ea45e6ee7c54276ce` |
 | `JainFirst/Unconditional/ContinuationClassLocalConstancy/Main.lean` | `2ea113d702b4bc4a0703dae1647da316ffb5809e6ae9cb8e6d52fc195aa716a8` |
 | `JainFirst/Unconditional/ContinuationClassLocalConstancy/Consumer.lean` | `8703eb6c95ae1c080795218ae402717024ab949b2cc2b9fc243eb041457eb630` |
 
@@ -105,6 +105,12 @@ The following hashes bind the nine implementation origins actually reviewed: six
 The audit source directly imports all nine implementation origins both publicly and with `import all`, then enumerates declarations by the environment's actual module origin. It checks every originating declaration, including private and generated declarations, with recursive `collectAxioms`; the only permitted axioms are `propext`, `Classical.choice`, and `Quot.sound`. Its required public inventory is exactly 23 heads: 19 theorems and four definitions. For each required head it checks actual origin, exported visibility, declaration kind and closure of the elaborated type, and emits both complete printed types and raw expression trees. Module and total summaries are emitted for independent recomputation from the individual rows. These checks are substantive source properties of the audit; no successful compiler execution or particular resulting declaration count is inferred from reading them.
 
 Audit-source SHA-256: `9e80eed21c8e9142db00b5a5e9aec4fa66dbc9918c2f1cac5e58b03052530e14`.
+
+## Hosted compiler feedback and reviewed repair
+
+Hosted run `48210042921`, source `9e874c92bfd40f0614241dcffc3ab97f6e5df4b6`, failed during the incremental build of `Topology.lean`. It reported an unresolved `BraneData` name, the class-definition reducibility warning for `nativeTopology`, and three proof-local `letI` style warnings. The compiler's accompanying `declaration uses sorry` message belongs to failed elaboration recovery; it is not an accepted proof or an admitted source declaration. No fresh owned-root receipts or successful exhaustive audit were produced by this run, and it supplies no theorem acceptance.
+
+The independently reviewed repair opens the original `NativeInterface.V2` namespace containing `BraneData`, marks the same `nativeTopology` definition `@[instance_reducible]`, and changes only the three proof-local `letI` declarations to `let _`. Every public statement, original predicate, map, parameter, class and hypothesis remains unchanged, including the two statement-level topology `letI` bindings. No warning gate is disabled. The updated Topology fingerprint above binds this repair; all other reviewed implementation and audit sources are unchanged. Fresh compilation and artifact acceptance for the repaired source remain pending.
 
 ## Review conclusion
 
