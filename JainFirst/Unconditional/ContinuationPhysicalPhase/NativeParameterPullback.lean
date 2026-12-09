@@ -2,6 +2,7 @@ module
 
 public import JainFirst.Pairwise.NativeCylindricalIndexTwoBoundaryForwardGaugePullback
 public import JainFirst.Floer.V4.PairExistence.SpatialStripTube
+public import JainFirst.Unconditional.ContinuationPhysicalPhase.NativeContract
 import all JainFirst.Pairwise.NativeCylindricalIndexTwoBoundaryForwardGaugePullback
 
 /-!
@@ -125,10 +126,25 @@ theorem nativeParameterPullback_continuousOn
   refine h.congr ?_
   intro p _hp
   change (T (f p.1.val)).map
-      ((G.gauge (nativeGaugeParameterInclusion f hf b G p.1)).sourceEquiv δ hδ 4 p.2) =
+      (((G.pullbackParameters f hf b).gauge p.1).sourceEquiv δ hδ 4 p.2) =
     (T (f p.1.val)).map
-      (((G.pullbackParameters f hf b).gauge p.1).sourceEquiv δ hδ 4 p.2)
+      ((G.gauge (nativeGaugeParameterInclusion f hf b G p.1)).sourceEquiv δ hδ 4 p.2)
   rw [nativeGaugeParameterInclusion_gauge f hf b G p.1]
+
+/-- The native C0 projection of the original local equation contract
+pulls back with exactly its existing positive radius and the preimage
+of its existing open neighborhood. The source gauge is the literal
+`G.pullbackParameters`, not another gauge supplied by existence. -/
+theorem HasLocalGaugeNativeC0.pullbackParameters
+    (h : HasLocalGaugeNativeC0 T G hδ) :
+    HasLocalGaugeNativeC0 (fun q : β ↦ T (f q))
+      (G.pullbackParameters f hf b) hδ := by
+  obtain ⟨ρ, hρ, N, hN, hb, hregion, hnative⟩ := h
+  exact ⟨ρ, hρ, (nativeGaugeParameterInclusion f hf b G) ⁻¹' N,
+    isOpen_nativeParameterNeighborhood f hf b G N hN,
+    base_mem_nativeParameterNeighborhood f hf b G N hb,
+    nativeParameterPullback_region f hf b G T hδ N ρ hregion,
+    nativeParameterPullback_continuousOn f hf b G T hδ N ρ hnative⟩
 
 end Tubes
 
