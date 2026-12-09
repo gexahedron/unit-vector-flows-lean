@@ -327,4 +327,158 @@ def PositiveMovingPhase.toOriginalPhysicalPhaseSlice
 
 end SignedMoving
 
+section RetainedCompact
+
+variable {D : Type} [Fintype D]
+
+variable {form : SmoothTwoForm (sphereProductModel D) (D → UnitSphere)}
+  {K : ContinuationData form} {lower upper : ChordInterval → Set (D → UnitSphere)}
+  {lowerBrane upperBrane : ChordInterval → BraneData (sphereProductModel D) (D → UnitSphere)}
+  {δ : ℝ} {Pm Pp : StripData form}
+  {L₀m L₁m L₀p L₁p : Set (D → UnitSphere)}
+  {Wm Wp : Type} [NormedAddCommGroup Wm] [NormedSpace ℝ Wm]
+  [NormedAddCommGroup Wp] [NormedSpace ℝ Wp]
+  {Cm : ∀ x : HamiltonianChord Pm L₀m L₁m, ChordFlowCoordinates Pm L₀m L₁m x.val Wm}
+  {Cp : ∀ x : HamiltonianChord Pp L₀p L₁p, ChordFlowCoordinates Pp L₀p L₁p x.val Wp}
+
+/-- Only the equation predecessor's actual full-fibre readout law and
+native C0 gauge availability, for the supplied original compact
+families. Naturality is outside the base/gauge quantifiers. -/
+def RetainedCompactPhasePredecessor
+    (T : RetainedCompactBreakingFrames K lower upper lowerBrane upperBrane δ Pm Pp
+      L₀m L₁m L₀p L₁p Cm Cp) (hδ : 0 ≤ δ) : Prop :=
+  (∀ (input : C(ChordInterval, D → UnitSphere))
+    (x y : HamiltonianChord Pm L₀m L₁m)
+    (w : ContinuationStrip K lower upper input x.val) (u : Strip Pm x y),
+    let S := T.negative input x y w u
+    ClockIndependentDisplacementReadout S.coefficients.readout ∧
+    HasOriginalNativeGauges (fun R : Ici S.start ↦ (S.frames R R.property).tube) hδ) ∧
+  (∀ (output : C(ChordInterval, D → UnitSphere))
+    (x y : HamiltonianChord Pp L₀p L₁p)
+    (w : ContinuationStrip K lower upper x.val output) (u : Strip Pp y x),
+    let S := T.positive output x y w u
+    ClockIndependentDisplacementReadout S.coefficients.readout ∧
+    HasOriginalNativeGauges (fun R : Ici S.start ↦ (S.frames R R.property).tube) hδ)
+
+/-- The complete phase-slice output for every originally matched
+compact breaking with a nonstationary autonomous component. -/
+structure RetainedCompactPhaseContract
+    (T : RetainedCompactBreakingFrames K lower upper lowerBrane upperBrane δ Pm Pp
+      L₀m L₁m L₀p L₁p Cm Cp) (hδ : 0 ≤ δ) where
+  negative : ∀ (input : C(ChordInterval, D → UnitSphere))
+    (x y : HamiltonianChord Pm L₀m L₁m)
+    (w : ContinuationStrip K lower upper input x.val) (u : Strip Pm x y),
+    u.Nonstationary →
+    let S := T.negative input x y w u
+    OriginalPhysicalPhaseSlice u
+      (fun R : Ici S.start ↦ (S.frames R R.property).tube) id hδ
+  positive : ∀ (output : C(ChordInterval, D → UnitSphere))
+    (x y : HamiltonianChord Pp L₀p L₁p)
+    (w : ContinuationStrip K lower upper x.val output) (u : Strip Pp y x),
+    u.Nonstationary →
+    let S := T.positive output x y w u
+    OriginalPhysicalPhaseSlice u
+      (fun R : Ici S.start ↦ (S.frames R R.property).tube) (fun R : ℝ ↦ -R) hδ
+
+/-- Complete the supplied physical references using only predecessor
+certificates about those same retained families. -/
+def retainedCompactPhaseContract
+    (T : RetainedCompactBreakingFrames K lower upper lowerBrane upperBrane δ Pm Pp
+      L₀m L₁m L₀p L₁p Cm Cp) (hδ : 0 ≤ δ)
+    (refs : RetainedCompactPhysicalReferences T)
+    (h : RetainedCompactPhasePredecessor T hδ) :
+    RetainedCompactPhaseContract T hδ where
+  negative input x y w u hu :=
+    (refs.negative input x y w u hu).toOriginalPhysicalPhaseSlice hδ
+      (h.1 input x y w u).1 (h.1 input x y w u).2
+  positive output x y w u hu :=
+    (refs.positive output x y w u hu).toOriginalPhysicalPhaseSlice hδ
+      (h.2 output x y w u).1 (h.2 output x y w u).2
+
+end RetainedCompact
+
+section RetainedMoving
+
+variable {D : Type} [Fintype D]
+local notation "Plane" => EuclideanSpace ℝ (Fin 2)
+local notation "Target" => CobordismFixedBoundaryAmbient (D → UnitSphere)
+local notation "IM" => (ModelWithCorners.prod
+  (ModelWithCorners.prod 𝓘(ℝ, ℂ) (ModelWithCorners.prod (𝓡 2) (𝓡 2)))
+    (sphereProductModel D))
+local notation "Fibre" => ((ℂ × (Plane × Plane)) × (D → Plane))
+local notation "Amb" => ((ℂ × (Vec3 × Vec3)) × (D → Vec3))
+local notation "Base" => CobordismFixedBoundaryFeatures Fibre Amb
+variable {rW : ℝ} {hrW : 0 < rW} {W : NativeCylindricalTestWindow hrW}
+  {forward : Bool}
+
+variable {form : SmoothTwoForm (IM) (Target)}
+  {K : ContinuationData form} {lower upper : ChordInterval → Set (Target)}
+  {lowerBrane upperBrane : ChordInterval → BraneData (IM) (Target)}
+  {δ : ℝ} {Pm Pp : StripData form}
+  {L₀m L₁m L₀p L₁p : Set (Target)}
+  {Wm Wp : Type} [NormedAddCommGroup Wm] [NormedSpace ℝ Wm]
+  [NormedAddCommGroup Wp] [NormedSpace ℝ Wp]
+  {Cm : ∀ x : HamiltonianChord Pm L₀m L₁m, ChordFlowCoordinates Pm L₀m L₁m x.val Wm}
+  {Cp : ∀ x : HamiltonianChord Pp L₀p L₁p, ChordFlowCoordinates Pp L₀p L₁p x.val Wp}
+
+/-- Only the equation predecessor's actual full-fibre readout law and
+native C0 gauge availability, for the supplied original moving
+families. Naturality is outside the base/gauge quantifiers. -/
+def RetainedMovingPhasePredecessor
+    (T : RetainedMovingBreakingFrames W forward K lower upper lowerBrane upperBrane δ Pm Pp
+      L₀m L₁m L₀p L₁p Cm Cp) (hδ : 0 ≤ δ) : Prop :=
+  (∀ (input : C(ChordInterval, Target))
+    (x y : HamiltonianChord Pm L₀m L₁m)
+    (w : ContinuationStrip K lower upper input x.val) (u : Strip Pm x y),
+    let S := T.negative input x y w u
+    (∀ (f g : Base) (v w : Fibre),
+      f.1 = g.1 → f.2.1 = g.2.1 → f.2.2 v = g.2.2 w →
+        S.baseReadout (f, v) = S.baseReadout (g, w)) ∧
+    HasOriginalNativeGauges (fun R : Ici S.start ↦ (S.frames R R.property).tube) hδ) ∧
+  (∀ (output : C(ChordInterval, Target))
+    (x y : HamiltonianChord Pp L₀p L₁p)
+    (w : ContinuationStrip K lower upper x.val output) (u : Strip Pp y x),
+    let S := T.positive output x y w u
+    (∀ (f g : Base) (v w : Fibre),
+      f.1 = g.1 → f.2.1 = g.2.1 → f.2.2 v = g.2.2 w →
+        S.baseReadout (f, v) = S.baseReadout (g, w)) ∧
+    HasOriginalNativeGauges (fun R : Ici S.start ↦ (S.frames R R.property).tube) hδ)
+
+/-- The complete phase-slice output for every originally matched
+moving breaking with a nonstationary autonomous component. -/
+structure RetainedMovingPhaseContract
+    (T : RetainedMovingBreakingFrames W forward K lower upper lowerBrane upperBrane δ Pm Pp
+      L₀m L₁m L₀p L₁p Cm Cp) (hδ : 0 ≤ δ) where
+  negative : ∀ (input : C(ChordInterval, Target))
+    (x y : HamiltonianChord Pm L₀m L₁m)
+    (w : ContinuationStrip K lower upper input x.val) (u : Strip Pm x y),
+    u.Nonstationary →
+    let S := T.negative input x y w u
+    OriginalPhysicalPhaseSlice u
+      (fun R : Ici S.start ↦ (S.frames R R.property).tube) id hδ
+  positive : ∀ (output : C(ChordInterval, Target))
+    (x y : HamiltonianChord Pp L₀p L₁p)
+    (w : ContinuationStrip K lower upper x.val output) (u : Strip Pp y x),
+    u.Nonstationary →
+    let S := T.positive output x y w u
+    OriginalPhysicalPhaseSlice u
+      (fun R : Ici S.start ↦ (S.frames R R.property).tube) (fun R : ℝ ↦ -R) hδ
+
+/-- Complete the supplied physical references using only predecessor
+certificates about those same retained families. -/
+def retainedMovingPhaseContract
+    (T : RetainedMovingBreakingFrames W forward K lower upper lowerBrane upperBrane δ Pm Pp
+      L₀m L₁m L₀p L₁p Cm Cp) (hδ : 0 ≤ δ)
+    (refs : RetainedMovingPhysicalReferences T)
+    (h : RetainedMovingPhasePredecessor T hδ) :
+    RetainedMovingPhaseContract T hδ where
+  negative input x y w u hu :=
+    (refs.negative input x y w u hu).toOriginalPhysicalPhaseSlice hδ
+      (h.1 input x y w u).1 (h.1 input x y w u).2
+  positive output x y w u hu :=
+    (refs.positive output x y w u hu).toOriginalPhysicalPhaseSlice hδ
+      (h.2 output x y w u).1 (h.2 output x y w u).2
+
+end RetainedMoving
+
 end JainFirst.Unconditional.ContinuationPhysicalPhase
