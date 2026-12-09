@@ -1,6 +1,7 @@
 module
 
 public import JainFirst.Unconditional.ContinuationPhysicalPhase.SourceProbes
+public import JainFirst.Unconditional.ContinuationPhysicalPhase.FiniteProbeContinuity
 public import JainFirst.Unconditional.ContinuationPhysicalPhase.PhysicalPullback
 public import JainFirst.Unconditional.DiscNonlinear.CompletedFaceActualGaugePhysicalValue
 public import JainFirst.Pairwise.TrineSpatialGluingGaugeFamilyOperators
@@ -145,5 +146,68 @@ theorem continuousOn_aligned_source_probe_of_native
   have hleft := C.left_inv (hsrc q)
   rw [hcoordinates q] at hleft
   exact congrArg Prod.snd hleft
+
+/-- The same original native-map C0 contract forces norm-continuity of
+the supplied actual alignment at its base parameter. Compact interior
+probes lie inside the very same positive source ball. Their base values
+are recovered by the identity of the original source gauge, and the
+fixed physical inverse determines their aligned values.
+
+Only the native C0 and region clauses are needed here. Consequently this
+theorem applies to any original local native C1 contract by forgetting
+its additional derivative conclusions; it does not strengthen that
+contract or change the selected family. -/
+theorem continuousAt_alignment_of_local_native
+    {planes₀ : Bool → ℝ → Submodule ℝ E}
+    (S : SpatialStripTube I (M := M) δ planes₀)
+    (C : PartialDiffeomorph (IP.prod 𝓘(ℝ, E)) (IP.prod I)
+      (Point × E) (Point × M) ∞)
+    (hsource : C.source = openStrip ×ˢ ball (0 : E) S.radius)
+    (hgraph : (C : Point × E → Point × M) = augmentedTube S)
+    (z₀ : Point) (hz₀ : z₀ ∈ openStrip)
+    (z : Q → Point) (hz : Continuous z)
+    (hclosed : ∀ q, z q ∈ closedStrip)
+    (hzbase : z a ∈ openStrip)
+    (e : Q → E ≃ₗᵢ[ℝ] E)
+    (hradius : ∀ q, (T q).radius = S.radius)
+    (htube : ∀ q v, v ∈ ball (0 : E) (T q).radius →
+      S.tube (z₀, e q v) = (T q).tube (z q, v))
+    (N : Set G.neighborhood) (hN : IsOpen N)
+    (haN : (⟨a, G.base_mem⟩ : G.neighborhood) ∈ N)
+    (ρ : ℝ) (hρ : 0 < ρ)
+    (hregion : ∀ q ∈ N, MapsTo ((G.gauge q).sourceEquiv δ hδ 4)
+      (closedBall (0 : StripW1p δ (planes a) 4) ρ) (T q.val).region)
+    (hnative : ContinuousOn
+      (fun p : G.neighborhood × StripW1p δ (planes a) 4 ↦
+        (T p.1.val).map ((G.gauge p.1).sourceEquiv δ hδ 4 p.2))
+      (N ×ˢ closedBall (0 : StripW1p δ (planes a) 4) ρ)) :
+    ContinuousAt (fun q ↦ (e q).toContinuousLinearEquiv.toContinuousLinearMap) a := by
+  let b := Module.finBasis ℝ E
+  obtain ⟨ε, hε, x, hx, hvalue⟩ :=
+    exists_small_interior_source_probes (T a) hzbase b hρ
+  let v (j : Fin (Module.finrank ℝ E)) (q : G.neighborhood) : E :=
+    (T q.val).fullBoundedValue ((G.gauge q).sourceEquiv δ hδ 4 (x j)) (z q.val)
+  have hv (j : Fin (Module.finrank ℝ E)) :
+      ContinuousAt (v j) (⟨a, G.base_mem⟩ : G.neighborhood) :=
+    (continuous_gauged_source_probe T G hδ z hz hclosed (x j)).continuousAt
+  have himage (j : Fin (Module.finrank ℝ E)) :
+      ContinuousAt (fun q : G.neighborhood ↦ e q.val (v j q))
+        (⟨a, G.base_mem⟩ : G.neighborhood) :=
+    (continuousOn_aligned_source_probe_of_native T G hδ S C hsource hgraph
+      z₀ hz₀ z hz hclosed e hradius htube N ρ hregion hnative (x j) (hx j)).continuousAt
+      (hN.mem_nhds haN)
+  have hbase (j : Fin (Module.finrank ℝ E)) :
+      v j (⟨a, G.base_mem⟩ : G.neighborhood) = ε • b j := by
+    change (T a).fullBoundedValue
+      ((G.gauge ⟨a, G.base_mem⟩).sourceEquiv δ hδ 4 (x j)) (z a) = _
+    rw [G.sourceEquiv_base δ hδ 4]
+    exact hvalue j
+  have hlocal := continuousAt_isometry_of_moving_basis_probes b
+    (fun q : G.neighborhood ↦ e q.val) (⟨a, G.base_mem⟩ : G.neighborhood)
+    v ε hε.ne' hv himage hbase
+  have hwithin : ContinuousWithinAt
+      (fun q ↦ (e q).toContinuousLinearEquiv.toContinuousLinearMap) G.neighborhood a :=
+    (continuousWithinAt_iff_continuousAt_domRestrict _ G.base_mem).2 hlocal
+  exact hwithin.continuousAt (G.isOpen_neighborhood.mem_nhds G.base_mem)
 
 end JainFirst.Unconditional.ContinuationPhysicalPhase
