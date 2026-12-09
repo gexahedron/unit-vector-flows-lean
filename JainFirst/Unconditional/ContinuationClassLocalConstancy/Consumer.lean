@@ -134,7 +134,7 @@ theorem exists_original_regular_parameter_with_class_constancy
 
 local notation "Target" => JainFirst.Pairwise.NativeCylindricalBroken.Characters.CylindricalTarget edge
 local notation "RD" => RemainingDart edge
-local notation "I" => (ModelWithCorners.prod
+local notation "MovingModel" => (ModelWithCorners.prod
   (ModelWithCorners.prod 𝓘(ℝ, ℂ) (ModelWithCorners.prod (𝓡 2) (𝓡 2))) (sphereProductModel RD))
 local notation "Point" => ℝ × ℝ
 local notation "R²" => EuclideanSpace ℝ (Fin 2)
@@ -164,7 +164,10 @@ local instance consumerMovingJetProper : ProperSpace MovingJet := by
   exact FiniteDimensional.proper ℝ MovingJet
 
 variable (s : Finset E) (he : edge ∉ s) (p b : Λ) {forward : Bool}
-  (K : NativeCylindricalSelectedComparison.Family G φ edge hRef Up hUp hR WB s a
+  (K : NativeCylindricalSelectedComparison.Family G φ edge
+    (Native.Slice.Block.productStructure_compatible (Dart E))
+    (manuscriptUpper hR edge) (manuscriptUpper_compatible hR edge) hR
+    (NativeCylindricalAdmissible.bufferedWindow W) s a
     (retainedData hQ W p s b) forward)
   {δ : ℝ} {c : Λ}
 
@@ -183,7 +186,7 @@ theorem original_selected_moving_indexOne_fibre
     (output : HamiltonianChord (retainedData hQ W p s b) (Low chordStart) High) :
     letI : TopologicalSpace
       (ContinuationStrip (K.family.data c) Low (fun _ ↦ High) input.val output.val) :=
-      nativeTopology (I := I) (M := Target)
+      nativeTopology (I := MovingModel) (M := Target)
         (K.family.data c) Low (fun _ ↦ High) input.val output.val
     IsLocallyConstant fun u :
       {u : ContinuationStrip (K.family.data c) Low (fun _ ↦ High) input.val output.val //

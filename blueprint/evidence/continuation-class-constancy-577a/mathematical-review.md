@@ -98,7 +98,7 @@ The following hashes bind the nine implementation origins actually reviewed: six
 | `JainFirst/Unconditional/ContinuationNativeClassLocalConstancy/RegularWitnessMoving.lean` | `d843d4e38202734dc2772924972568bc5ecb5770c9ef3b84238ace41394bf0a4` |
 | `JainFirst/Unconditional/ContinuationClassLocalConstancy/Topology.lean` | `d7ffb30303cb86f6a3d23032cf5d06279f88de49b428d63ea45e6ee7c54276ce` |
 | `JainFirst/Unconditional/ContinuationClassLocalConstancy/Main.lean` | `39ada836de54d8469c543ff7af668e629c22298814a809424bfc704fc2483e71` |
-| `JainFirst/Unconditional/ContinuationClassLocalConstancy/Consumer.lean` | `9094a33c7668fafabbadd4abd91970a75c94b3883a4f28cc27aebe310ab4e5f4` |
+| `JainFirst/Unconditional/ContinuationClassLocalConstancy/Consumer.lean` | `50bb5ac4ccb4570918a81152b3410f99643ab5996b754db99f3db44e218652e2` |
 
 ## Independent audit-source review
 
@@ -126,6 +126,10 @@ The next hosted check compiled the renamed `Main.lean` and then failed in `Consu
 ## Subsequent explicit-elaboration repair
 
 The next Consumer check reported an unresolved type for the moving theorem's statement-level `letI` and insufficient expected-type information for its final angle-bracket proof. The independently reviewed repair supplies `TopologicalSpace` of the identical original `ContinuationStrip` carrier and explicitly passes the original model `I` and target to `nativeTopology`. It preserves the whole index-one statement, including the original represented derivative and branes. The full-readback theorem keeps its statement verbatim and now proves it with the existing `retainedK_coefficientView_map`, explicitly named `And.intro` constructors, the coefficient view's own full input/output endpoint projections, and `congrArg` applied to the same original continuation-density function. An exact source comparison verifies that only this topology annotation and proof term change; no hypothesis, native carrier, parameter, class, map, endpoint, density or mathematical result is replaced. The Consumer fingerprint above binds reviewed candidate Git blob `638ffa6b52347bcc1a590f1b75d0ab9e3595873c`. Fresh successful checks and independent artifact acceptance remain required; this source review does not grant them.
+
+## Subsequent notation and section-dependency repair
+
+Hosted run `48219336180` checked source `6e324eaf00b1d5967168fb0cb80a59e8bad568a5` and again failed in Consumer elaboration. The official job log reports the local notation `I` colliding with the named argument key in `nativeTopology (I := I)`, followed by an unresolved `hMap` type. Its failed proof context already contains elaboration-recovery placeholders in the comparison family's upper brane and buffered window; these are diagnostic recovery terms, not accepted source admissions. The independently reviewed candidate Git blob `f13e9b08c059080cb008d6d8632e643c1731b7cd` makes exactly two kinds of change: it renames the local model alias to `MovingModel`, and it spells out the existing product-structure compatibility, original manuscript upper brane and compatibility proof, and `bufferedWindow W` in the section variable's comparison-family type. These are precisely the original alias expansions. An exact whole-file comparison confirms no other change, including no change to either theorem's mathematical proposition or proof body. The same retained family, window, original datum, parameter, derivative-index predicate, full ends and coefficient readback remain required. The Consumer fingerprint above binds this candidate. The failed run supplies no fresh theorem acceptance; successful ten-root checks, exhaustive audit and independent artifact acceptance remain pending.
 
 ## Review conclusion
 
