@@ -4181,7 +4181,7 @@
       "assumptions": "Use exactly W and C of face-pregluing--disc-coherent-corrections, with their original datum, positive weight, face representative and literal tube maps g. Do not assume g is already a native Strip. Boundary and full-end values are supplied by the face-section construction; smoothness, the pointwise equation and finite energy are separate conclusions."
     },
     {
-      "status": "open",
+      "status": "conditional",
       "legacyId": "face-pregluing",
       "group": "Nonlinear gluing",
       "paper": "foundations",
@@ -4196,13 +4196,30 @@
       ],
       "files": [
         "JainFirst/NativeInterface/V2/Strips.lean",
-        "JainFirst/Floer/StripCore.lean"
+        "JainFirst/Floer/StripCore.lean",
+        "JainFirst/Unconditional/DiscNonlinear/CompletedTrineFaceWMeasuredZeroRegularity.lean",
+        "JainFirst/Unconditional/DiscPhysicalEquation/Audit.lean",
+        "JainFirst/Unconditional/DiscPhysicalEquation/Consumer.lean",
+        "JainFirst/Unconditional/DiscPhysicalEquation/Ordinary.lean",
+        "JainFirst/Unconditional/DiscPhysicalEquation/OrdinaryGeometry.lean",
+        "JainFirst/Unconditional/DiscPhysicalEquation/OrdinaryNative.lean",
+        "JainFirst/Unconditional/DiscPhysicalEquation/Trine.lean"
       ],
-      "evidence": "Open. Formed with the native residual stripResidual (JainFirst/NativeInterface/V2/Strips.lean) and the equation field of Strip (JainFirst/Floer/StripCore.lean). Available: the zeros of the face sections, once their coefficient representation (nonlinear-estimates--disc-physical-coefficients) and smoothness are proved. Missing: those inputs and the passage from the almost-everywhere identity to the pointwise equation.",
-      "assumptions": "Use the literal tube maps of the same C and W, now smooth by face-pregluing--disc-coherent-smooth-recovery. The residual realization is that of nonlinear-estimates--disc-face-sections for the original datum and Hamiltonian. Native Strip membership is not a premise; no map, weight, frame or representative is reselected."
+      "evidence": "Conditional on the unchanged coherent correction-family and closed-strip smooth-recovery inputs. Freshly checked original ordinary and local-S consumers prove the original pointwise Hamiltonian-perturbed Cauchy–Riemann equation for every face, every 0 < ε ≤ ε_C, and every stage including the empty stage, using the same supplied measured zeros and literal tube maps. The ordinary proof recovers coordinate smoothness from the actual physical map and uses the full coefficient residual including the preglue centre term. The local-S case reuses the credited existing regularity theorem. Seven fresh roots, six actual origins, eleven complete exported theorem types and the exhaustive recursive standard-three axiom audit were independently checked against the original artifact and original action. Original evidence: blueprint/evidence/disc-physical-equation-1da18/verification.json; independent original-contract acceptance: blueprint/evidence/disc-physical-equation-1da18/contract-acceptance.json.",
+      "assumptions": "Use the literal tube maps of the same C and W, now smooth by face-pregluing--disc-coherent-smooth-recovery. The residual realization is that of nonlinear-estimates--disc-face-sections for the original datum and Hamiltonian. Native Strip membership is not a premise; no map, weight, frame or representative is reselected.",
+      "conditionalOn": [
+        {
+          "node": "face-pregluing--disc-coherent-corrections",
+          "hypothesis": "One fixed coherent correction family C for the original W and datum Q, with its original common positive scale bound, fixed attaching nodes and regional measured zeros on every face of the complete original carrier. Every conclusion uses those same states and literal tube maps; no zero, representative, weight or frame is reselected."
+        },
+        {
+          "node": "face-pregluing--disc-coherent-smooth-recovery",
+          "hypothesis": "For every member of that same C and every 0 < ε ≤ ε_C, its literal original W tube map is smooth on the closed strip, including both boundary lines, retaining the original datum, positive weight, face representative and full chord paths."
+        }
+      ]
     },
     {
-      "status": "open",
+      "status": "conditional",
       "legacyId": "face-pregluing",
       "group": "Nonlinear gluing",
       "paper": "foundations",
@@ -4216,10 +4233,31 @@
         "face-pregluing--disc-coherent-physical-equation"
       ],
       "files": [
-        "JainFirst/Floer/StripCore.lean"
+        "JainFirst/Floer/StripCore.lean",
+        "JainFirst/Unconditional/DiscFiniteEnergy/OrdinaryCentre.lean",
+        "JainFirst/Unconditional/DiscFiniteEnergy/OrdinaryGeometry.lean",
+        "JainFirst/Unconditional/DiscFiniteEnergy/OrdinaryEnergy.lean",
+        "JainFirst/Unconditional/DiscFiniteEnergy/Family.lean",
+        "JainFirst/Unconditional/DiscFiniteEnergy/Consumer.lean",
+        "JainFirst/Unconditional/DiscNonlinear/CompletedTrineFaceWMeasuredZeroFiniteEnergy.lean",
+        "JainFirst/Unconditional/DiscFiniteEnergy/Audit.lean"
       ],
-      "evidence": "Open. Formed with stripDensity and Strip.energy (JainFirst/Floer/StripCore.lean). Available: the analogous statement for broken-pair correction families (strip-gluing--stage-coherent-finite-energy). Missing: integrability for the disc recoveries, from the weighted W^{1,4} bound of the zero, the equation and the decay of the preglue to the chord.",
-      "assumptions": "Use the same literal tube maps of C, with the smoothness and original physical equation supplied by the two recovery children, the original positive end-weight rate and both full chord paths. Integrability is for the original stripDensity. Native Strip membership, finite energy and a different completion are not additional premises."
+      "evidence": "For each face and every 0 < ε ≤ ε_C of the same supplied correction family, ordinaryFamily_finiteEnergy and trineFamily_finiteEnergy give integrability of the original stripDensity of its literal W tube map. All ordinary stages, including the empty stage, are covered. The new ordinary proof derives longitudinal L2 from the unchanged positive-weight W1,4 state, the actual preglue tails and original tube readout, then applies the supplied original equation. The local-S case reuses the unchanged existing measured-zero theorem. Each datum retains its own original scale and fixed attaching nodes. Native Strip membership, coordinate smoothness, finite energy and a different completion are not additional premises. Application remains Conditional on the three unchanged original inputs below. Original-contract and source review: docs/validation/disc-finite-energy-400c/source-review.md. Exact compiler, original-artifact and complete elaborated-contract acceptance: evidence/disc-finite-energy-400c/verification.json.",
+      "assumptions": "Use the same literal tube maps of C, with the smoothness and original physical equation supplied by the two recovery children, the original positive end-weight rate and both full chord paths. Integrability is for the original stripDensity. Native Strip membership, finite energy and a different completion are not additional premises.",
+      "conditionalOn": [
+        {
+          "node": "face-pregluing--disc-coherent-corrections",
+          "hypothesis": "One fixed retained coherent correction family C for the original W and datum Q, with its original common positive scale bound, fixed attaching-node assignment and regional zeros in the same measured sources on every face of the complete original carrier. Every conclusion uses those same states and literal tube maps; restrictions of the scale retain C."
+        },
+        {
+          "node": "face-pregluing--disc-coherent-smooth-recovery",
+          "hypothesis": "For every member of that same C and every 0 < ε ≤ ε_C, its literal original W tube map is smooth on the closed strip, including both boundary lines, with the original datum, positive weight, face representative and full chord paths retained."
+        },
+        {
+          "node": "face-pregluing--disc-coherent-physical-equation",
+          "hypothesis": "For every member of that same C and every 0 < ε ≤ ε_C, its literal tube map satisfies the original Hamiltonian-perturbed Cauchy–Riemann equation pointwise on the open strip for the datum of Q, with no change of map, weight, frame or representative."
+        }
+      ]
     },
     {
       "id": "face-pregluing--disc-corrections",
@@ -7099,7 +7137,7 @@
       "assumptions": "Q is S at its original local packet, or P(s) of the selected member at the retained weight, every stage s, ∅ included. In the native geometry of Q this is the finiteness of Floer.V2.StableEnds D_Q J μ ![l₀, l₁] (unaryInputs x) y, that is of Floer.V2.PositiveBroken (isolated points of D_Q.Moduli, read through unaryConfigurationModuliHomeomorph) and of Floer.V2.StationaryBubbles. Nothing is claimed about which faces are limits."
     },
     {
-      "status": "open",
+      "status": "proved",
       "legacyId": "ordinary-low-dimensional-compactification",
       "group": "Ordinary strips and minimal discs",
       "paper": "s3",
@@ -7109,17 +7147,24 @@
       "statement": "For every required pair Q with its native geometry D_Q (ordinary-low-dimensional-compactification--native-geometry), all chords x, y of Q and every sequence (u_m) of unary configurations of D_Q from x to y: if (u_m) FullConverges to the full building assigned to a point c and to the full building assigned to a point c′ of the compactified index-two set of Q from x to y — to an index-two quotient point its one-level strip-chain building, to a rigid broken pair its positive face building (positiveFaceBuilding), to a minimal-disc face its building of ordinary-low-dimensional-compactification--disc-face-buildings — then c = c′.",
       "needs": [
         "ordinary-low-dimensional-compactification--native-geometry",
-        "ordinary-low-dimensional-compactification--disc-face-buildings"
+        "ordinary-low-dimensional-compactification--disc-face-buildings",
+        "collar-coverage--disc-native-convergence",
+        "collar-coverage--stage-slice-closeness",
+        "collar-coverage--trine-slice-closeness"
       ],
       "files": [
+        "JainFirst/Unconditional/NativeLimitUniqueness/Main.lean",
+        "JainFirst/Unconditional/NativeLimitUniqueness/FamilyConsumers.lean",
+        "JainFirst/Unconditional/NativeLimitUniqueness/Assembly.lean",
+        "JainFirst/Unconditional/NativeLimitUniqueness/Consumer.lean",
+        "JainFirst/Unconditional/NativeLimitUniqueness/Audit.lean",
         "JainFirst/NativeInterface/V2/Boundary.lean",
         "JainFirst/Unconditional/Extraction/StripChain.lean",
         "JainFirst/Unconditional/Extraction/PositiveFaceBuildings.lean",
         "JainFirst/Unconditional/Gluing/CollarAcceptance.lean",
-        "JainFirst/Unconditional/Gluing/CollarAssembly.lean",
-        "JainFirst/Pairwise/NativeCylindricalIndexTwoBoundaryGlobalCompactification.lean"
+        "JainFirst/Unconditional/Gluing/CollarAssembly.lean"
       ],
-      "evidence": "Open. Formed with FullConverges (JainFirst/NativeInterface/V2/Boundary.lean), stripChainBuilding (JainFirst/Unconditional/Extraction/StripChain.lean), positiveFaceBuilding (JainFirst/Unconditional/Extraction/PositiveFaceBuildings.lean) and the minimal-disc face buildings. It is the uniqueness conjunct of FibreConvergence (JainFirst/Unconditional/Gluing/CollarAcceptance.lean), an open hypothesis of the collar route there, and the hypothesis on unique limits of FaceCollars.exists_compactification (JainFirst/Unconditional/Gluing/CollarAssembly.lean). The cylindrical analog is the triple of uniqueness theorems used by exists_actual_selected_cylindrical_indexTwo_compactification (JainFirst/Pairwise/NativeCylindricalIndexTwoBoundaryGlobalCompactification.lean): unbroken limits, broken against unbroken, and broken limits, in strip-level form. Missing: the whole statement for FullConverges.",
+      "evidence": "Formalized for every retained ordinary stage, including the empty stage, and the original local-trine family. Main.stage_limit_uniqueness, base_limit_uniqueness and trine_limit_uniqueness prove the full designated FullConverges statement; their direct corollaries retain the original configurations, complete chords, integral class and published assembled assignments. Consumer.nativeConv_unique and FamilyConsumers.stage_nativeConv_uniqueness, base_nativeConv_uniqueness and trine_nativeConv_uniqueness also compare the different configuration lifts allowed by the actual nativeConv consumer through original physical source translations. The six geometric comparisons cover all nine ordered cases, and the closed contracts construct carrier nonemptiness from the first source point. Exact proof 48d2cf79ff4e0394e1ade73797eb36e80d83b733 passed all 29 fresh strict roots and the exhaustive 28-origin audit (114 required public heads; 183 declarations, including 61 private declarations; only propext, Classical.choice and Quot.sound). The separate hosted evidence review and independent original-contract review accepted this exact proof. Evidence and source bindings: evidence/native-limit-uniqueness-ba51/acceptance.json. This establishes the uniqueness conjunct; extraction, existence of limits and the remaining compactification obligations retain their own statuses.",
       "assumptions": "Q is S or P(s), every stage s, ∅ included, with the retained data; the assignment of buildings is the one of the parent (the published positive face buildings, the stationary ones of --disc-face-buildings). The statement is the uniqueness hypothesis of FaceCollars.exists_compactification on the points of the compactified set: it contains the uniqueness of native limits and the injectivity of the assignment on buildings that are limits of some sequence, but not the injectivity on buildings that are no limit (a separate clause of CompactificationFibreAcceptance). No existence of limits is claimed."
     },
     {
@@ -42645,6 +42690,284 @@
       "remainingBoundary": "Original inherited geometric/problem parameters, EndMembers, test window and packet weight remain the prerequisites. No global selection of all prerequisite data, gluing solution, inverse, neck continuity, regularity, orientation or count identity is established by this residual action.",
       "failedAttemptsAreNotAcceptance": true,
       "mathematicalStructureAndFrozenLayoutUnchanged": true
+    },
+    "nativeLimitUniquenessBa51": {
+      "action": "ordinary-low-dimensional-compactification--limit-uniqueness",
+      "status": "proved",
+      "current": true,
+      "sourcePullRequest": 136,
+      "proofSource": "48d2cf79ff4e0394e1ade73797eb36e80d83b733",
+      "proofTree": "7b4ba263b3477a6b1f098ba7d4bd63df01865c9e",
+      "acceptance": "accepted-original-designated-limit-action-and-nativeConv-consumer",
+      "evidence": "blueprint/evidence/native-limit-uniqueness-ba51/acceptance.json",
+      "records": [
+        {
+          "path": "JainFirst/Unconditional/NativeLimitUniqueness/Accounting.lean",
+          "module": "JainFirst.Unconditional.NativeLimitUniqueness.Accounting",
+          "sourceSha256": "c263dd75a4e95413ab1095a9e48f2bbcf167b5dd53e03f07aab78ee3a99800bd",
+          "activeSupport": [
+            "ordinary-low-dimensional-compactification--limit-uniqueness"
+          ]
+        },
+        {
+          "path": "JainFirst/Unconditional/NativeLimitUniqueness/Assembly.lean",
+          "module": "JainFirst.Unconditional.NativeLimitUniqueness.Assembly",
+          "sourceSha256": "2eb3e81f6163bcef2da8aa6649f0f141749e29ba03e4dfe83bd0e1597a77c09a",
+          "activeSupport": [
+            "ordinary-low-dimensional-compactification--limit-uniqueness"
+          ]
+        },
+        {
+          "path": "JainFirst/Unconditional/NativeLimitUniqueness/Consumer.lean",
+          "module": "JainFirst.Unconditional.NativeLimitUniqueness.Consumer",
+          "sourceSha256": "057453aa639b35457ce5247c880b591a695a2f1d69325ef8f525f7c471b24ba3",
+          "activeSupport": [
+            "ordinary-low-dimensional-compactification--limit-uniqueness"
+          ]
+        },
+        {
+          "path": "JainFirst/Unconditional/NativeLimitUniqueness/Density.lean",
+          "module": "JainFirst.Unconditional.NativeLimitUniqueness.Density",
+          "sourceSha256": "bd52ffa5fc839822621a9ea88ec5c9372a7a89e932930d553050681b29b24d1a",
+          "activeSupport": [
+            "ordinary-low-dimensional-compactification--limit-uniqueness"
+          ]
+        },
+        {
+          "path": "JainFirst/Unconditional/NativeLimitUniqueness/DiscArea.lean",
+          "module": "JainFirst.Unconditional.NativeLimitUniqueness.DiscArea",
+          "sourceSha256": "f632411200a99f80dcdded5fe573d81f2ee3b7f1fc19a2791668d814b91ded7e",
+          "activeSupport": [
+            "ordinary-low-dimensional-compactification--limit-uniqueness"
+          ]
+        },
+        {
+          "path": "JainFirst/Unconditional/NativeLimitUniqueness/DiscAreaCore.lean",
+          "module": "JainFirst.Unconditional.NativeLimitUniqueness.DiscAreaCore",
+          "sourceSha256": "f78f548888943c50a771804a750e5e98773a00e72135fd592b91f0ae3eef42de",
+          "activeSupport": [
+            "ordinary-low-dimensional-compactification--limit-uniqueness"
+          ]
+        },
+        {
+          "path": "JainFirst/Unconditional/NativeLimitUniqueness/DiscCompactConvergence.lean",
+          "module": "JainFirst.Unconditional.NativeLimitUniqueness.DiscCompactConvergence",
+          "sourceSha256": "a77e31f953d727fbd671ea36100b86237e79d0624560c5a20903b548e8e84a10",
+          "activeSupport": [
+            "ordinary-low-dimensional-compactification--limit-uniqueness"
+          ]
+        },
+        {
+          "path": "JainFirst/Unconditional/NativeLimitUniqueness/DiscCompare.lean",
+          "module": "JainFirst.Unconditional.NativeLimitUniqueness.DiscCompare",
+          "sourceSha256": "757d1e8e01707bac3010395d9f242cd511958e5e6c11eb9ae771fc791b9b0988",
+          "activeSupport": [
+            "ordinary-low-dimensional-compactification--limit-uniqueness"
+          ]
+        },
+        {
+          "path": "JainFirst/Unconditional/NativeLimitUniqueness/DiscCompareCore.lean",
+          "module": "JainFirst.Unconditional.NativeLimitUniqueness.DiscCompareCore",
+          "sourceSha256": "1a0b4823ae0d4db8b7ba13ccc4d8bc3b515ffb8d9523cc70f074d3063bbc02f2",
+          "activeSupport": [
+            "ordinary-low-dimensional-compactification--limit-uniqueness"
+          ]
+        },
+        {
+          "path": "JainFirst/Unconditional/NativeLimitUniqueness/DiscEnergy.lean",
+          "module": "JainFirst.Unconditional.NativeLimitUniqueness.DiscEnergy",
+          "sourceSha256": "520d1daf851baa71aaa607df3db26e804222d6065b0d475acb49ba926c1b7519",
+          "activeSupport": [
+            "ordinary-low-dimensional-compactification--limit-uniqueness"
+          ]
+        },
+        {
+          "path": "JainFirst/Unconditional/NativeLimitUniqueness/DiscEnergyCore.lean",
+          "module": "JainFirst.Unconditional.NativeLimitUniqueness.DiscEnergyCore",
+          "sourceSha256": "21b50e438584a9e7d8db36bdaf19404ab81ade5834dbc910f5c10219d35e8e42",
+          "activeSupport": [
+            "ordinary-low-dimensional-compactification--limit-uniqueness"
+          ]
+        },
+        {
+          "path": "JainFirst/Unconditional/NativeLimitUniqueness/DiscFaces.lean",
+          "module": "JainFirst.Unconditional.NativeLimitUniqueness.DiscFaces",
+          "sourceSha256": "d2c74c5839f15317a042b3952409e9bdc78c97613a3b76626f8e8b547170f70a",
+          "activeSupport": [
+            "ordinary-low-dimensional-compactification--limit-uniqueness"
+          ]
+        },
+        {
+          "path": "JainFirst/Unconditional/NativeLimitUniqueness/DiscNative.lean",
+          "module": "JainFirst.Unconditional.NativeLimitUniqueness.DiscNative",
+          "sourceSha256": "c478814f59d660ee0c9be093914ace20a00ad68489a1c5ad1edffd773e4ac4d6",
+          "activeSupport": [
+            "ordinary-low-dimensional-compactification--limit-uniqueness"
+          ]
+        },
+        {
+          "path": "JainFirst/Unconditional/NativeLimitUniqueness/DiscNativeLifts.lean",
+          "module": "JainFirst.Unconditional.NativeLimitUniqueness.DiscNativeLifts",
+          "sourceSha256": "43dc193f7e0eecaafd7884b7061d2ede1373824badaac6543f5db3ea89e1a010",
+          "activeSupport": [
+            "ordinary-low-dimensional-compactification--limit-uniqueness"
+          ]
+        },
+        {
+          "path": "JainFirst/Unconditional/NativeLimitUniqueness/DiscOverlap.lean",
+          "module": "JainFirst.Unconditional.NativeLimitUniqueness.DiscOverlap",
+          "sourceSha256": "ca76e18468e4648ff7e11879c1d9b687e67457ba5a1c9d9839470c13b04b25dc",
+          "activeSupport": [
+            "ordinary-low-dimensional-compactification--limit-uniqueness"
+          ]
+        },
+        {
+          "path": "JainFirst/Unconditional/NativeLimitUniqueness/DiscSourceTranslation.lean",
+          "module": "JainFirst.Unconditional.NativeLimitUniqueness.DiscSourceTranslation",
+          "sourceSha256": "9006186621a9c146f199ed25ad0a60c6f0370a902f4ce2db51fd96e7b8354a8f",
+          "activeSupport": [
+            "ordinary-low-dimensional-compactification--limit-uniqueness"
+          ]
+        },
+        {
+          "path": "JainFirst/Unconditional/NativeLimitUniqueness/DiscStrip.lean",
+          "module": "JainFirst.Unconditional.NativeLimitUniqueness.DiscStrip",
+          "sourceSha256": "8d84fa421b174de87f07f0bceaa34e7806d8af3cc13e422c285d547e4d5f465a",
+          "activeSupport": [
+            "ordinary-low-dimensional-compactification--limit-uniqueness"
+          ]
+        },
+        {
+          "path": "JainFirst/Unconditional/NativeLimitUniqueness/DiscStripExclusion.lean",
+          "module": "JainFirst.Unconditional.NativeLimitUniqueness.DiscStripExclusion",
+          "sourceSha256": "f2dad60053bf0d270e4f5c8e32fb6606b628df6eedaa0fdb3dddf3c2ff30da5a",
+          "activeSupport": [
+            "ordinary-low-dimensional-compactification--limit-uniqueness"
+          ]
+        },
+        {
+          "path": "JainFirst/Unconditional/NativeLimitUniqueness/FamilyConsumers.lean",
+          "module": "JainFirst.Unconditional.NativeLimitUniqueness.FamilyConsumers",
+          "sourceSha256": "99f3afc055b9c0cea704e0f3758e208c1128c31a42669ae05247e5cd1d4386e1",
+          "activeSupport": [
+            "ordinary-low-dimensional-compactification--limit-uniqueness"
+          ]
+        },
+        {
+          "path": "JainFirst/Unconditional/NativeLimitUniqueness/Main.lean",
+          "module": "JainFirst.Unconditional.NativeLimitUniqueness.Main",
+          "sourceSha256": "9d5f59ff7abf48a0f983afde2bfd331412facc84fb6534d052aa352c2b741bb2",
+          "activeSupport": [
+            "ordinary-low-dimensional-compactification--limit-uniqueness"
+          ]
+        },
+        {
+          "path": "JainFirst/Unconditional/NativeLimitUniqueness/MixedNative.lean",
+          "module": "JainFirst.Unconditional.NativeLimitUniqueness.MixedNative",
+          "sourceSha256": "c56360cf28dd1f7da380c247de520af2b26d0760697572926d10475a2eddaf27",
+          "activeSupport": [
+            "ordinary-low-dimensional-compactification--limit-uniqueness"
+          ]
+        },
+        {
+          "path": "JainFirst/Unconditional/NativeLimitUniqueness/MixedNativeLifts.lean",
+          "module": "JainFirst.Unconditional.NativeLimitUniqueness.MixedNativeLifts",
+          "sourceSha256": "32f521223aa76a6bea1287734229cbac91150f53d9a047dcf1370d3c70b5ab6c",
+          "activeSupport": [
+            "ordinary-low-dimensional-compactification--limit-uniqueness"
+          ]
+        },
+        {
+          "path": "JainFirst/Unconditional/NativeLimitUniqueness/Reading.lean",
+          "module": "JainFirst.Unconditional.NativeLimitUniqueness.Reading",
+          "sourceSha256": "fd522908afc500238ea6870f91e73b76c1a6a61782de7259143e400ec52f3116",
+          "activeSupport": [
+            "ordinary-low-dimensional-compactification--limit-uniqueness"
+          ]
+        },
+        {
+          "path": "JainFirst/Unconditional/NativeLimitUniqueness/SourceTranslationCore.lean",
+          "module": "JainFirst.Unconditional.NativeLimitUniqueness.SourceTranslationCore",
+          "sourceSha256": "fb7b63b4e41e6c8276b7c3583008f9c9b161831d56dfb897f59157dae27a2619",
+          "activeSupport": [
+            "ordinary-low-dimensional-compactification--limit-uniqueness"
+          ]
+        },
+        {
+          "path": "JainFirst/Unconditional/NativeLimitUniqueness/SourceTranslations.lean",
+          "module": "JainFirst.Unconditional.NativeLimitUniqueness.SourceTranslations",
+          "sourceSha256": "dd793a3e34fe29f002a407303f053dcaccdcf53be03557229aefcf710289736f",
+          "activeSupport": [
+            "ordinary-low-dimensional-compactification--limit-uniqueness"
+          ]
+        },
+        {
+          "path": "JainFirst/Unconditional/NativeLimitUniqueness/StripNative.lean",
+          "module": "JainFirst.Unconditional.NativeLimitUniqueness.StripNative",
+          "sourceSha256": "22dcdf3a5aa453c15a87419402b10dc9e6d95d6d62ed5859688e6aba8440b5d1",
+          "activeSupport": [
+            "ordinary-low-dimensional-compactification--limit-uniqueness"
+          ]
+        },
+        {
+          "path": "JainFirst/Unconditional/NativeLimitUniqueness/StripNativeLifts.lean",
+          "module": "JainFirst.Unconditional.NativeLimitUniqueness.StripNativeLifts",
+          "sourceSha256": "f01c15c7057d131c80ffd28a7e3d51cda710b2115b60ce551ca0d50f4e8070b8",
+          "activeSupport": [
+            "ordinary-low-dimensional-compactification--limit-uniqueness"
+          ]
+        },
+        {
+          "path": "JainFirst/Unconditional/NativeLimitUniqueness/StripUniqueness.lean",
+          "module": "JainFirst.Unconditional.NativeLimitUniqueness.StripUniqueness",
+          "sourceSha256": "70363708839e41b2eea19823c973a76cb7847e0e7c6680b0bf16523f8e3b5522",
+          "activeSupport": [
+            "ordinary-low-dimensional-compactification--limit-uniqueness"
+          ]
+        },
+        {
+          "path": "JainFirst/Unconditional/NativeLimitUniqueness/Audit.lean",
+          "module": "JainFirst.Unconditional.NativeLimitUniqueness.Audit",
+          "sourceSha256": "619bbc78a08d013f4d4d921d297b292fec79af518f336f59e3dd613c93c9dae4",
+          "activeSupport": [
+            "ordinary-low-dimensional-compactification--limit-uniqueness"
+          ]
+        }
+      ],
+      "sourceInventory": "blueprint/evidence/native-limit-uniqueness-ba51/compiled-source-sha256.json",
+      "sourceInventorySha256": "6f186aa557e30e57b4ff59fdec5425ab9e3dd077fc85d8f72220c7f514d2733c",
+      "compiledSourceCount": 2519,
+      "freshRoots": 29,
+      "implementationOrigins": 28,
+      "requiredPublicHeads": 114,
+      "allOriginDeclarations": 183,
+      "privateDeclarations": 61,
+      "ownedOutputFacets": 174,
+      "distinctAxioms": [
+        "Quot.sound",
+        "Classical.choice",
+        "propext"
+      ],
+      "primaryRun": 48268937741,
+      "primaryAttempt": 1,
+      "primaryJob": 148181437046,
+      "independentReviewRun": 48271042840,
+      "independentReviewJob": 148188701184,
+      "mathematicalReview": {
+        "path": "docs/validation/native-limit-uniqueness-20261209-ba51/reviews/final-original-contract-review-ba51.md",
+        "sha256": "a39fdbf74d15173876e8c064892b9d8b51ce75e778e7ee1706df0469490bbcc0",
+        "bytes": 19637,
+        "gitBlob": "9266b7d472e925f39fbfbbe02bbdabf9c229a229"
+      },
+      "prerequisitesAdded": [
+        "collar-coverage--disc-native-convergence",
+        "collar-coverage--stage-slice-closeness",
+        "collar-coverage--trine-slice-closeness"
+      ],
+      "originalContractVerbatim": true,
+      "originalProviderArtifact": 16267725597,
+      "rawArchiveGitPublication": "pending user confirmation after automatic approval review rejected the binary publication",
+      "completeRawArchivePublishedInGit": false
     }
   }
 }

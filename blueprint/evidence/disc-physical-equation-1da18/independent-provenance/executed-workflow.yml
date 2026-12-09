@@ -1,0 +1,238 @@
+name: Disc physical equation warm check 1da18
+
+on:
+  pull_request:
+    branches: [codex/disc-finite-energy-check-20261209-400c]
+    paths: ['.github/workflows/disc-physical-equation-check-1da18.yml']
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: disc-physical-equation-1da18-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  check:
+    if: github.head_ref == 'codex/disc-physical-equation-check-20261209-1da18'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    env:
+      PROOF_SHA: '5f1978d14fd9caef9506e1492b15a154604e0185'
+      CONTRIBUTION: ci/lean/contributions/disc-physical-equation-20261209-1da18.json
+      EXPECTED_ABI: 46bc52e7df9951794fac271d46a5013a
+      CONTROL_SHA: ${{ github.event.pull_request.head.sha }}
+      WORKFLOW_SHA: ${{ github.workflow_sha }}
+      WORKFLOW_REF: ${{ github.workflow_ref }}
+    steps:
+      - name: Check out the immutable reviewed proof
+        uses: actions/checkout@v4
+        with:
+          ref: '5f1978d14fd9caef9506e1492b15a154604e0185'
+          path: proof
+          fetch-depth: 1
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install the pinned Lean toolchain
+        run: |
+          curl --proto '=https' --tlsv1.2 -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init-1da18.sh
+          sh /tmp/elan-init-1da18.sh -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/elan" toolchain install "$(cat proof/lean-toolchain)"
+      - name: Bind source, compiler and cache ABI
+        id: identity
+        working-directory: proof
+        run: |
+          test "$(git rev-parse HEAD)" = "$PROOF_SHA"
+          test "$(python3 tools/lean/ci.py key)" = "$EXPECTED_ABI"
+          mkdir -p .lean-ci/control
+          python3 - <<'PY'
+          import hashlib, json, os, pathlib, subprocess
+          root = pathlib.Path('.')
+          files = ['lean-toolchain', 'lakefile.toml', 'lake-manifest.json', 'tools/lean/ci.py', 'tools/lean/lean_gate.py']
+          binding = {k: os.environ.get(k) for k in ['PROOF_SHA', 'CONTROL_SHA', 'WORKFLOW_SHA', 'WORKFLOW_REF', 'GITHUB_REPOSITORY', 'GITHUB_RUN_ID', 'GITHUB_RUN_ATTEMPT', 'GITHUB_SHA', 'GITHUB_REF']}
+          binding['checked_out_sha'] = subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip()
+          binding['source_sha256'] = {p: hashlib.sha256((root / p).read_bytes()).hexdigest() for p in files}
+          pathlib.Path('.lean-ci/control/execution.json').write_text(json.dumps(binding, indent=2) + '\n')
+          PY
+      - name: Restore the exact reviewed dependency cache
+        id: dependency_cache
+        uses: actions/cache/restore@v4
+        with:
+          path: proof/.lean-ci/cache
+          key: lean-v1-46bc52e7df9951794fac271d46a5013a-disc-physical-equation-1da18-354e1ce550177cf4c8ebb018832386a115fd31a4-1
+          fail-on-cache-miss: false
+      - name: Restore the original reviewed checkpoint when the cache was evicted
+        if: steps.dependency_cache.outputs.cache-hit != 'true'
+        working-directory: proof
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p .lean-ci/restore-original
+          gh api repos/gexahedron/unit-vector-flows-lean/actions/artifacts/16269423817/zip > .lean-ci/restore-original/checkpoint.zip
+          python3 - <<'PY'
+          import hashlib, pathlib, shutil, zipfile
+          root = pathlib.Path('.lean-ci/restore-original')
+          archive = root / 'checkpoint.zip'
+          with archive.open('rb') as stream:
+              digest = hashlib.file_digest(stream, 'sha256').hexdigest()
+          if archive.stat().st_size != 3601734889 or digest != '0c41de08cdbaf75bae17ad47faedecf6d9221433c89f0f7bb63a565543caa77a':
+              raise ValueError('Original dependency checkpoint ZIP differs')
+          with zipfile.ZipFile(archive) as source:
+              if sorted(source.namelist()) != ['checkpoint.sha256', 'checkpoint.tar.gz']:
+                  raise ValueError('Original dependency checkpoint members differ')
+              with source.open('checkpoint.tar.gz') as body, (root / 'checkpoint.tar.gz').open('wb') as out:
+                  shutil.copyfileobj(body, out)
+          checkpoint = root / 'checkpoint.tar.gz'
+          with checkpoint.open('rb') as stream:
+              digest = hashlib.file_digest(stream, 'sha256').hexdigest()
+          if checkpoint.stat().st_size != 3601734531 or digest != 'aeb6b80ebcbc9378f7f4ecb0827a83c107572e69f5ec482e9d6ccdf19930d6ff':
+              raise ValueError('Original dependency checkpoint tar differs')
+          PY
+          python3 tools/lean/ci.py restore .lean-ci/restore-original/checkpoint.tar.gz
+          rm -- .lean-ci/restore-original/checkpoint.zip .lean-ci/restore-original/checkpoint.tar.gz
+      - name: Restore locked packages and the official mathlib cache
+        working-directory: proof
+        run: |
+          lake --keep-toolchain env true
+          lake exe cache get
+          git diff --exit-code -- lean-toolchain lakefile.toml lake-manifest.json
+      - name: Plan the single original action
+        working-directory: proof
+        run: python3 tools/lean/ci.py plan --contribution "$CONTRIBUTION"
+      - name: Run the unchanged common build and every fresh root
+        working-directory: proof
+        run: python3 tools/lean/ci.py build --plan .lean-ci/plan.json --jobs 1 --memory-mib 7000 --fresh
+      - name: Recheck immutable tracked source after compilation
+        if: always() && steps.identity.outcome == 'success'
+        working-directory: proof
+        run: git diff --exit-code -- JainFirst lean-toolchain lakefile.toml lake-manifest.json tools/lean/ci.py tools/lean/lean_gate.py ci/lean/contributions/disc-physical-equation-20261209-1da18.json
+      - name: Preserve the original fresh evidence and exact source
+        if: always() && steps.identity.outcome == 'success'
+        working-directory: proof
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, os, pathlib, shutil
+          root = pathlib.Path('.')
+          out = root / '.lean-ci' / 'proof-evidence'
+          out.mkdir(parents=True, exist_ok=True)
+          for name in ['latest.json', 'plan.json', 'control']:
+              src = root / '.lean-ci' / name
+              if src.is_dir(): shutil.copytree(src, out / name)
+              elif src.is_file(): shutil.copy2(src, out / name)
+          latest = root / '.lean-ci' / 'latest.json'
+          if latest.is_file():
+              run = pathlib.Path(json.loads(latest.read_text())['run'])
+              strict = run / 'strict-results.json'
+              if strict.is_file():
+                  records = json.loads(strict.read_text())['records']
+                  inherited = json.loads((run / 'strict-inherited.json').read_text())['borrowed']
+                  imports = {}
+                  for record in records:
+                      for name, digest in record.get('imports_sha256', {}).items():
+                          if name in imports and imports[name] != digest:
+                              raise ValueError('Conflicting original imported-body hashes: ' + name)
+                          imports[name] = digest
+                  bodies = {}
+                  bodydir = run / 'input-bodies'
+                  bodydir.mkdir(exist_ok=True)
+                  for name, digest in sorted(imports.items()):
+                      original = pathlib.Path(name)
+                      if not original.is_file():
+                          original = pathlib.Path(inherited[name]['source'])
+                      with original.open('rb') as stream:
+                          observed = hashlib.file_digest(stream, 'sha256').hexdigest()
+                      if observed != digest:
+                          raise ValueError('Original imported body changed: ' + name)
+                      destination = bodydir / digest
+                      if digest not in bodies:
+                          shutil.copy2(original, destination)
+                          with destination.open('rb') as stream:
+                              if hashlib.file_digest(stream, 'sha256').hexdigest() != digest:
+                                  raise ValueError('Copied imported body differs: ' + name)
+                          bodies[digest] = {'file': 'input-bodies/' + digest, 'bytes': destination.stat().st_size}
+                  index = {'schema': 'disc-physical-equation-original-input-bodies-1da18/v1',
+                           'source_commit': os.environ['PROOF_SHA'], 'imports_sha256': imports,
+                           'bodies': bodies}
+                  (run / 'input-bodies.json').write_text(json.dumps(index, indent=2) + '\n')
+              shutil.copytree(run, out / 'run')
+          manifest = json.loads((root / 'ci/lean/contributions/disc-physical-equation-20261209-1da18.json').read_text())
+          paths = [m.replace('.', '/') + '.lean' for m in manifest['roots'] + manifest['audits']]
+          paths += ['lean-toolchain', 'lakefile.toml', 'lake-manifest.json', 'tools/lean/ci.py', 'tools/lean/lean_gate.py', 'ci/lean/contributions/disc-physical-equation-20261209-1da18.json']
+          for name in paths:
+              dest = out / 'source' / name
+              dest.parent.mkdir(parents=True, exist_ok=True)
+              shutil.copy2(root / name, dest)
+          import hashlib, json, pathlib, shutil
+          export_root = pathlib.Path('.')
+          export_out = export_root / '.lean-ci' / 'proof-evidence' / 'dependency-namespace'
+          export_out.mkdir(parents=True, exist_ok=True)
+          expected_modules = {'JainFirst.Pairwise.MixedStageCompatibleCoreTranslationDecay': 'e6381de542dfc1b94813c1f177c7fa8cb5014c5c648f7b800d4bf1b2f089c988', 'JainFirst.Pairwise.MixedStageCompatibleCoreTranslationKernel': 'f92b100a957ebc13a46c143dac1d7bea9cf127090b64a69d4f60c6fac56424ee', 'JainFirst.Pairwise.MixedStageCompatibleCoreTranslationOrbit': '906d6ae796d1931e38fcffda5f8adaf5583fa03497b94540a82dd6df60b607c5', 'JainFirst.Pairwise.NativeRestoredStageGeometry': '7883d1f459560a7bfcd79a4b4de5ed9fbe5c182f077e904e61f37d90f844f739', 'JainFirst.Pairwise.NativeRestoredTrineGeometry': '2c28af59584f5d313461cddd2bd736ff251cdad765b8c7bcfb4995b02e957579', 'JainFirst.Pairwise.NativeSelectedStageZeroGeometry': 'f64be54dc30cc6f7d3f383d94c248eb77c97708de733fc31ed9812772ffbd544', 'JainFirst.Unconditional.DiscNonlinear.CompletedFacePhysicalPacketTrace': '7997d55da7ee2131b448168606b91e96295fa23ec47de1f64aaa7564ce1b405f', 'JainFirst.Unconditional.DiscNonlinear.CompletedFaceSuppliedRetainedSection': 'ba1b4d3022a20ddbe0ba2762d4a555cc2505e73a94c428090a77dc94cd335a13', 'JainFirst.Unconditional.DiscNonlinear.CompletedFaceSuppliedSpatialOffset': '91c91ebc0b87d7c8e41eded6502fb4e84e79c6f1aa40e2d609ecdf0896812c62', 'JainFirst.Unconditional.DiscNonlinear.CompletedFaceWeakRegionReadback': '9c749e5febac3a67c217879b454fd2e79a93e61f03218bdd70bc934a63ea56d6', 'JainFirst.Unconditional.DiscNonlinear.CompletedTrineFaceBackground': '44b02bba5021e6bc1f28f692b167008a6e0f5017fe393649ace77d091d62cbbe', 'JainFirst.Unconditional.DiscNonlinear.CompletedTrineFaceCompactifiedCoordinate': 'c51262bf3533405c133667a1de4794e0a0d68c6bf9eec52d8053a6312230ad76', 'JainFirst.Unconditional.DiscNonlinear.CompletedTrineFaceConformalBounds': '2935203a916edc49e8d7cf00386d34d5f518b3a7845b099f9037ce0edbbc45c1', 'JainFirst.Unconditional.DiscNonlinear.CompletedTrineFaceConformalDiagonal': '184e8c21f0fc730542837c0593d73348e4eeb62a4eb54337e38e3ac840a99ca1', 'JainFirst.Unconditional.DiscNonlinear.CompletedTrineFaceConformalMeasuredJets': '7634ccbefd8e0ff1c6721df38b35111859370fe98ad3ef6d9ff030a3c510071f', 'JainFirst.Unconditional.DiscNonlinear.CompletedTrineFaceConformalSource': '76d7193c7f98e170665dda24047d6729ba762470b8a23034aeda38928b9ef9a5', 'JainFirst.Unconditional.DiscNonlinear.CompletedTrineFaceConformalTarget': '6e763881ac60991361506267c1461be3671d8ee3fae0f07d1acfb0231dec4b5a', 'JainFirst.Unconditional.DiscNonlinear.CompletedTrineFaceControlledActualTransport': '00665f375420c46f815c4a45e150fe0af7409968071256bd87bf1974cfbbe097', 'JainFirst.Unconditional.DiscNonlinear.CompletedTrineFaceControlledActualTransportCore': '6464b9f6a8bd682ea52dd44a816ff6588926397fba199753240684a7ccfbec25', 'JainFirst.Unconditional.DiscNonlinear.CompletedTrineFaceControlledInsertionMatrix': '63043e1a4ac34e8b7e9004a1d78e04ff7d3b762f6d475734d1b55b098434f3b1', 'JainFirst.Unconditional.DiscNonlinear.CompletedTrineFaceCore': '2739ba8d9e44ab9816cc40faa6a33b55c666f53a10a0e61f29ef98a9e5958af7', 'JainFirst.Unconditional.DiscNonlinear.CompletedTrineFaceFixedMarkedFrame': '066147153c2da54cc04e76a627d545b33c378563bf73f8918367e9e71e25ec16', 'JainFirst.Unconditional.DiscNonlinear.CompletedTrineFaceIdentification': '63b32ea7049eff6b965d2ca1f3ea398f003a79b1fb88aed60fc81299602287f7', 'JainFirst.Unconditional.DiscNonlinear.CompletedTrineFaceIdentityTailTransport': '1586a63611003a0ada4e7605ffba5dc2488e4ee91a0d2aba7e3e5091a793aa81', 'JainFirst.Unconditional.DiscNonlinear.CompletedTrineFaceLiteralFlowMatrix': 'bdc74a0b08336425995f58b4bf19f00f36338d2721d39d6f39724a46431d93fe', 'JainFirst.Unconditional.DiscNonlinear.CompletedTrineFaceMarkedConvexTransport': '229c4faaa8056d84d167daaf3a7d6368ed44c64afb63d0fd283fa9bc9cddfa61', 'JainFirst.Unconditional.DiscNonlinear.CompletedTrineFaceMeasuredScaledFiniteEquation': 'e6fe35532482db99d55c2532b3f47e0f479e3d85be794d0400b63ca22a50bf0f', 'JainFirst.Unconditional.DiscNonlinear.CompletedTrineFaceNativeZeroGeometry': '57eef39b2c3127f6f23dbf55673efc2355ac67669a680f43fd80153d2c30f00f', 'JainFirst.Unconditional.DiscNonlinear.CompletedTrineFaceNativeZeroRecovery': 'b25438938c9897064f9a0e56615e3f1cfbb1a54d415485ca3751a88da445075b', 'JainFirst.Unconditional.DiscNonlinear.CompletedTrineFacePhysicalPacket': '4b3910c13267b5d182e9adbe928ec009b08507a618bf08ebb4061942b6abcd9d', 'JainFirst.Unconditional.DiscNonlinear.CompletedTrineFaceScaledCoefficients': '678a6ef9961891a73cc0e00af3e95dd7d211a4e5f806939592d8b63813120f2a', 'JainFirst.Unconditional.DiscNonlinear.CompletedTrineFaceTube': 'c4aa0be2f87b7c31440bc388b20b4ecc7ed4598ec52ad8f3f49ba4919150f198', 'JainFirst.Unconditional.DiscNonlinear.CompletedTrineFaceWMeasuredZeroRegularity': 'd10e52b075c55867dddc870ccc67db2579749e8337ebaf17624c6a1bd7991e77', 'JainFirst.Unconditional.DiscNonlinear.OrdinaryDiscIdentityTransport': 'b9a7e5aab8fe09b0191e1aa6d51b74f7e13193df2d0a5a80d3508fc5f454ef56', 'JainFirst.Unconditional.DiscNonlinear.OrdinaryDiscUniformActualTransport': 'be77726f27ac7db2055656242fa75589e5c5d7dc0a67dc93b325c4473a3485e8', 'JainFirst.Unconditional.DiscNonlinear.OrdinaryDiscUnwoundGeometry': 'd5790103944e55dfcabb6e48b82a7672f54890e5813654dd106e719b00dc66a2', 'JainFirst.Unconditional.DiscNonlinear.OrdinaryDiscUnwoundScaledTransport': '15fe5a5ed5408674c29a382213b4778dd1c5e67d64677b05791fdf6aa0a83f81', 'JainFirst.Unconditional.DiscNonlinear.RetainedJointOriginalDiscW': '9661fb963b9cb6d40928119431a75609f7162780ab4ab46ee6874723eaf02885', 'JainFirst.Unconditional.DiscNonlinear.RetainedNativeDiscCoefficientDomainLift': '8da6393da686b597b7c3c131bb5286faf78ff5668a615a45c2465c20c51f2f19', 'JainFirst.Unconditional.DiscNonlinear.RetainedNativeDiscExactRadiusTube': '161edf1d3b7b4ac8ff1a0338d5ca4867cd26640d31dbb03b5c228b2244929e0c', 'JainFirst.Unconditional.DiscNonlinear.RetainedNativeDiscFiniteCarrier': '271dfc5b4f1f8066135d6cade52bd864b92f3304938557d123d87181603a6c27', 'JainFirst.Unconditional.DiscNonlinear.RetainedNativeDiscFiniteMin': '0ad8af599be381dae329efbe6fdb44ddd02ce8467f346dfd80cbd9074593d5f5', 'JainFirst.Unconditional.DiscNonlinear.RetainedNativeDiscMeasuredData': 'b4e13a8f420986dd3d8707431da3d77a31e24016f6793e54d65597bc0e6309c9', 'JainFirst.Unconditional.DiscNonlinear.RetainedNativeDiscMeasuredEquation': '1d4aa1b9b7a297e13f5dc28bebdc058d4ac3916683d7d0006095e5e762527a91', 'JainFirst.Unconditional.DiscNonlinear.RetainedNativeDiscMeasuredOperator': '43f370397171ba43b1953cb0adb6c58ad129181876935bb5458cb8828683f3a5', 'JainFirst.Unconditional.DiscNonlinear.RetainedNativeDiscOrdinaryActualTransportChoice': 'ee331eb87feb230c09fd960c5e218a74dbd607220acee0465555e23e1408319a', 'JainFirst.Unconditional.DiscNonlinear.RetainedNativeDiscOrdinaryExactBackground': '9bea8080078e0ea6f9a869317bf394a51c24d86fb3cacbb59eec790e85cd61ce', 'JainFirst.Unconditional.DiscNonlinear.RetainedNativeDiscOrdinaryGivenTube': '5b2781105d96cb28ea9f70dfb5ca015a9efb9ec876bdb207cf338815c205a7b1', 'JainFirst.Unconditional.DiscNonlinear.RetainedNativeDiscOrdinaryStageRows': '1f90ea5f7d725ea93a5013ef5fd213bcf2c4b8f6986b4c44ccdd492ad5c96d96', 'JainFirst.Unconditional.DiscNonlinear.RetainedNativeDiscOrdinarySuppliedEnds': '54c507a5aabea8941982baf4aa7dbbdc8b8831c0127e6223e704dd20f8c86508', 'JainFirst.Unconditional.DiscNonlinear.RetainedNativeDiscSectionOrdinaryPrescribed': '48c3daef61d61ba8a1fe88c3410ceac909c094082a39087afdf9b45407d08142', 'JainFirst.Unconditional.DiscNonlinear.RetainedNativeDiscSectionOrdinaryUniformRadius': '2c4bd90bb5a34d19719daa57ad31a8f2c9799ea8e366713601f4c2528406b2cf', 'JainFirst.Unconditional.DiscNonlinear.RetainedNativeDiscSectionTrine': '142e2a3703e62f3072b65ecd34d7bfcb62300e9685ff7616528bdfe4811cf508', 'JainFirst.Unconditional.DiscNonlinear.RetainedNativeDiscSuppliedNativeTrace': '1e75f3b4958c472bbb29fc03001adf8c46be7cac666217f814e84260528c514d', 'JainFirst.Unconditional.DiscNonlinear.RetainedNativeDiscSuppliedPairReadback': '6729bab958c968d194e8398dd082a9d8d98dffde051803ea18d554a0ee90d9ab', 'JainFirst.Unconditional.DiscNonlinear.RetainedNativeDiscTrineActualTransport': '76ace3aa66d502fb6375ecd26cc5217aa1af5253b497096f02eabc8cc2c21ab7', 'JainFirst.Unconditional.DiscNonlinear.RetainedNativeDiscUniformMidpointCoeffDomain': 'bdea731bca1932efcd808964873f01fd0d365128227d7630997a589b474a55df', 'JainFirst.Unconditional.DiscNonlinear.RetainedNativeDiscUniformMidpointFeatures': 'af4c27fc1719ed4c0a4e214fd77642101d94a49b7f0e4777f6e62f530482943d', 'JainFirst.Unconditional.DiscNonlinear.RetainedNativeDiscUniformMidpointFibre': '7ee27eeff5f85d37d73ac753fa5cd0a5e792d94e3e4704234360d8059828cffd', 'JainFirst.Unconditional.DiscNonlinear.RetainedNativeDiscUniformMidpointSpatialTube': '0f5403c6424e8db871515206313e83f4a199ab55a5e22242e21e55edce3db7a7', 'JainFirst.Unconditional.DiscNonlinear.Scale': '627bf27ecc232023130c54df5c68ae6d1016a866bcdd7caffbd5f9c764ed6903', 'JainFirst.Unconditional.SelectedSection.ConsumerFit': '2debf81d74c907559c55ced4211f1dc6869d9e6888c65e2e4925a877faf0bef1', 'JainFirst.WeightLpEquiv': '25a4ef6588debf4b5941d563febd53eb32764930183c30fe1186a91f7348d549'}
+          required_parts = ['.olean', '.olean.private', '.olean.server', '.ilean', '.ir', '.ir.sig']
+          exported = {}
+          for module, expected_source in sorted(expected_modules.items()):
+              relative = module.replace('.', '/')
+              source = export_root / (relative + '.lean')
+              source_sha = hashlib.sha256(source.read_bytes()).hexdigest()
+              if source_sha != expected_source:
+                  raise ValueError('Dependency source differs from reviewed closure: ' + module)
+              stem = export_root / '.lake' / 'build' / 'lib' / 'lean' / relative
+              required = [pathlib.Path(str(stem) + suffix) for suffix in required_parts]
+              if any(not body.is_file() for body in required):
+                  raise ValueError('Incomplete requested dependency namespace: ' + module)
+              outputs = {}
+              for body in sorted(stem.parent.glob(stem.name + '.*')):
+                  if not body.is_file():
+                      continue
+                  suffix = body.name[len(stem.name):]
+                  dest = export_out / (relative + suffix)
+                  dest.parent.mkdir(parents=True, exist_ok=True)
+                  before = hashlib.sha256(body.read_bytes()).hexdigest()
+                  shutil.copy2(body, dest)
+                  after = hashlib.sha256(body.read_bytes()).hexdigest()
+                  copied = hashlib.sha256(dest.read_bytes()).hexdigest()
+                  if before != after or copied != before:
+                      raise ValueError('Dependency body changed during export: ' + str(body))
+                  outputs[str(dest.relative_to(export_out))] = before
+              if hashlib.sha256(source.read_bytes()).hexdigest() != source_sha:
+                  raise ValueError('Dependency source changed during export: ' + module)
+              exported[module] = {'source_sha256': source_sha, 'outputs_sha256': outputs}
+          (export_out / 'index.json').write_text(json.dumps({
+              'schema': 'disc-physical-equation-diagnostic-namespace-1da18/v1',
+              'acceptance': 'diagnostic dependency reuse only; no proof acceptance',
+              'abi': '46bc52e7df9951794fac271d46a5013a',
+              'modules': exported}, indent=2) + '\n')
+          print(json.dumps({'diagnostic_dependency_modules': len(exported), 'bytes': sum(p.stat().st_size for p in export_out.rglob('*') if p.is_file())}))
+          inventory = {str(p.relative_to(out)): hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(out.rglob('*')) if p.is_file()}
+          (out / 'inventory.json').write_text(json.dumps(inventory, indent=2) + '\n')
+          PY
+      - name: Upload the original fresh proof evidence
+        if: always() && steps.identity.outcome == 'success'
+        uses: actions/upload-artifact@v4
+        with:
+          name: disc-physical-equation-proof-1da18-${{ github.run_id }}-${{ github.run_attempt }}
+          path: proof/.lean-ci/proof-evidence
+          compression-level: 0
+          retention-days: 30
+          if-no-files-found: error
+      - name: Package the original common checkpoint
+        if: always() && steps.identity.outcome == 'success'
+        working-directory: proof
+        run: |
+          python3 tools/lean/ci.py pack .lean-ci/checkpoint.tar.gz
+          cd .lean-ci
+          sha256sum checkpoint.tar.gz > checkpoint.sha256
+      - name: Upload the original complete checkpoint
+        if: always() && steps.identity.outcome == 'success'
+        uses: actions/upload-artifact@v4
+        with:
+          name: disc-physical-equation-checkpoint-1da18-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            proof/.lean-ci/checkpoint.tar.gz
+            proof/.lean-ci/checkpoint.sha256
+          compression-level: 0
+          retention-days: 14
+          if-no-files-found: error

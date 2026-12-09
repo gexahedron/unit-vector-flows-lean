@@ -2676,7 +2676,7 @@
       "assumptions": "Use exactly W and C of face-pregluing--disc-coherent-corrections, with their original datum, positive weight, face representative and literal tube maps g. Do not assume g is already a native Strip. Boundary and full-end values are supplied by the face-section construction; smoothness, the pointwise equation and finite energy are separate conclusions."
     },
     {
-      "status": "open",
+      "status": "conditional",
       "legacyId": "face-pregluing",
       "group": "Nonlinear gluing",
       "paper": "foundations",
@@ -2691,13 +2691,30 @@
       ],
       "files": [
         "JainFirst/NativeInterface/V2/Strips.lean",
-        "JainFirst/Floer/StripCore.lean"
+        "JainFirst/Floer/StripCore.lean",
+        "JainFirst/Unconditional/DiscNonlinear/CompletedTrineFaceWMeasuredZeroRegularity.lean",
+        "JainFirst/Unconditional/DiscPhysicalEquation/Audit.lean",
+        "JainFirst/Unconditional/DiscPhysicalEquation/Consumer.lean",
+        "JainFirst/Unconditional/DiscPhysicalEquation/Ordinary.lean",
+        "JainFirst/Unconditional/DiscPhysicalEquation/OrdinaryGeometry.lean",
+        "JainFirst/Unconditional/DiscPhysicalEquation/OrdinaryNative.lean",
+        "JainFirst/Unconditional/DiscPhysicalEquation/Trine.lean"
       ],
-      "evidence": "Open. Formed with the native residual stripResidual (JainFirst/NativeInterface/V2/Strips.lean) and the equation field of Strip (JainFirst/Floer/StripCore.lean). Available: the zeros of the face sections, once their coefficient representation (nonlinear-estimates--disc-physical-coefficients) and smoothness are proved. Missing: those inputs and the passage from the almost-everywhere identity to the pointwise equation.",
-      "assumptions": "Use the literal tube maps of the same C and W, now smooth by face-pregluing--disc-coherent-smooth-recovery. The residual realization is that of nonlinear-estimates--disc-face-sections for the original datum and Hamiltonian. Native Strip membership is not a premise; no map, weight, frame or representative is reselected."
+      "evidence": "Conditional on the unchanged coherent correction-family and closed-strip smooth-recovery inputs. Freshly checked original ordinary and local-S consumers prove the original pointwise Hamiltonian-perturbed Cauchy–Riemann equation for every face, every 0 < ε ≤ ε_C, and every stage including the empty stage, using the same supplied measured zeros and literal tube maps. The ordinary proof recovers coordinate smoothness from the actual physical map and uses the full coefficient residual including the preglue centre term. The local-S case reuses the credited existing regularity theorem. Seven fresh roots, six actual origins, eleven complete exported theorem types and the exhaustive recursive standard-three axiom audit were independently checked against the original artifact and original action. Original evidence: blueprint/evidence/disc-physical-equation-1da18/verification.json; independent original-contract acceptance: blueprint/evidence/disc-physical-equation-1da18/contract-acceptance.json.",
+      "assumptions": "Use the literal tube maps of the same C and W, now smooth by face-pregluing--disc-coherent-smooth-recovery. The residual realization is that of nonlinear-estimates--disc-face-sections for the original datum and Hamiltonian. Native Strip membership is not a premise; no map, weight, frame or representative is reselected.",
+      "conditionalOn": [
+        {
+          "node": "face-pregluing--disc-coherent-corrections",
+          "hypothesis": "One fixed coherent correction family C for the original W and datum Q, with its original common positive scale bound, fixed attaching nodes and regional measured zeros on every face of the complete original carrier. Every conclusion uses those same states and literal tube maps; no zero, representative, weight or frame is reselected."
+        },
+        {
+          "node": "face-pregluing--disc-coherent-smooth-recovery",
+          "hypothesis": "For every member of that same C and every 0 < ε ≤ ε_C, its literal original W tube map is smooth on the closed strip, including both boundary lines, retaining the original datum, positive weight, face representative and full chord paths."
+        }
+      ]
     },
     {
-      "status": "open",
+      "status": "conditional",
       "legacyId": "face-pregluing",
       "group": "Nonlinear gluing",
       "paper": "foundations",
@@ -2711,10 +2728,31 @@
         "face-pregluing--disc-coherent-physical-equation"
       ],
       "files": [
-        "JainFirst/Floer/StripCore.lean"
+        "JainFirst/Floer/StripCore.lean",
+        "JainFirst/Unconditional/DiscFiniteEnergy/OrdinaryCentre.lean",
+        "JainFirst/Unconditional/DiscFiniteEnergy/OrdinaryGeometry.lean",
+        "JainFirst/Unconditional/DiscFiniteEnergy/OrdinaryEnergy.lean",
+        "JainFirst/Unconditional/DiscFiniteEnergy/Family.lean",
+        "JainFirst/Unconditional/DiscFiniteEnergy/Consumer.lean",
+        "JainFirst/Unconditional/DiscNonlinear/CompletedTrineFaceWMeasuredZeroFiniteEnergy.lean",
+        "JainFirst/Unconditional/DiscFiniteEnergy/Audit.lean"
       ],
-      "evidence": "Open. Formed with stripDensity and Strip.energy (JainFirst/Floer/StripCore.lean). Available: the analogous statement for broken-pair correction families (strip-gluing--stage-coherent-finite-energy). Missing: integrability for the disc recoveries, from the weighted W^{1,4} bound of the zero, the equation and the decay of the preglue to the chord.",
-      "assumptions": "Use the same literal tube maps of C, with the smoothness and original physical equation supplied by the two recovery children, the original positive end-weight rate and both full chord paths. Integrability is for the original stripDensity. Native Strip membership, finite energy and a different completion are not additional premises."
+      "evidence": "For each face and every 0 < ε ≤ ε_C of the same supplied correction family, ordinaryFamily_finiteEnergy and trineFamily_finiteEnergy give integrability of the original stripDensity of its literal W tube map. All ordinary stages, including the empty stage, are covered. The new ordinary proof derives longitudinal L2 from the unchanged positive-weight W1,4 state, the actual preglue tails and original tube readout, then applies the supplied original equation. The local-S case reuses the unchanged existing measured-zero theorem. Each datum retains its own original scale and fixed attaching nodes. Native Strip membership, coordinate smoothness, finite energy and a different completion are not additional premises. Application remains Conditional on the three unchanged original inputs below. Original-contract and source review: docs/validation/disc-finite-energy-400c/source-review.md. Exact compiler, original-artifact and complete elaborated-contract acceptance: evidence/disc-finite-energy-400c/verification.json.",
+      "assumptions": "Use the same literal tube maps of C, with the smoothness and original physical equation supplied by the two recovery children, the original positive end-weight rate and both full chord paths. Integrability is for the original stripDensity. Native Strip membership, finite energy and a different completion are not additional premises.",
+      "conditionalOn": [
+        {
+          "node": "face-pregluing--disc-coherent-corrections",
+          "hypothesis": "One fixed retained coherent correction family C for the original W and datum Q, with its original common positive scale bound, fixed attaching-node assignment and regional zeros in the same measured sources on every face of the complete original carrier. Every conclusion uses those same states and literal tube maps; restrictions of the scale retain C."
+        },
+        {
+          "node": "face-pregluing--disc-coherent-smooth-recovery",
+          "hypothesis": "For every member of that same C and every 0 < ε ≤ ε_C, its literal original W tube map is smooth on the closed strip, including both boundary lines, with the original datum, positive weight, face representative and full chord paths retained."
+        },
+        {
+          "node": "face-pregluing--disc-coherent-physical-equation",
+          "hypothesis": "For every member of that same C and every 0 < ε ≤ ε_C, its literal tube map satisfies the original Hamiltonian-perturbed Cauchy–Riemann equation pointwise on the open strip for the datum of Q, with no change of map, weight, frame or representative."
+        }
+      ]
     },
     {
       "id": "face-pregluing--disc-corrections",
@@ -4982,7 +5020,7 @@
       "assumptions": "Q is S at its original local packet, or P(s) of the selected member at the retained weight, every stage s, ∅ included. In the native geometry of Q this is the finiteness of Floer.V2.StableEnds D_Q J μ ![l₀, l₁] (unaryInputs x) y, that is of Floer.V2.PositiveBroken (isolated points of D_Q.Moduli, read through unaryConfigurationModuliHomeomorph) and of Floer.V2.StationaryBubbles. Nothing is claimed about which faces are limits."
     },
     {
-      "status": "open",
+      "status": "proved",
       "legacyId": "ordinary-low-dimensional-compactification",
       "group": "Ordinary strips and minimal discs",
       "paper": "s3",
@@ -4992,17 +5030,24 @@
       "statement": "For every required pair Q with its native geometry D_Q (ordinary-low-dimensional-compactification--native-geometry), all chords x, y of Q and every sequence (u_m) of unary configurations of D_Q from x to y: if (u_m) FullConverges to the full building assigned to a point c and to the full building assigned to a point c′ of the compactified index-two set of Q from x to y — to an index-two quotient point its one-level strip-chain building, to a rigid broken pair its positive face building (positiveFaceBuilding), to a minimal-disc face its building of ordinary-low-dimensional-compactification--disc-face-buildings — then c = c′.",
       "needs": [
         "ordinary-low-dimensional-compactification--native-geometry",
-        "ordinary-low-dimensional-compactification--disc-face-buildings"
+        "ordinary-low-dimensional-compactification--disc-face-buildings",
+        "collar-coverage--disc-native-convergence",
+        "collar-coverage--stage-slice-closeness",
+        "collar-coverage--trine-slice-closeness"
       ],
       "files": [
+        "JainFirst/Unconditional/NativeLimitUniqueness/Main.lean",
+        "JainFirst/Unconditional/NativeLimitUniqueness/FamilyConsumers.lean",
+        "JainFirst/Unconditional/NativeLimitUniqueness/Assembly.lean",
+        "JainFirst/Unconditional/NativeLimitUniqueness/Consumer.lean",
+        "JainFirst/Unconditional/NativeLimitUniqueness/Audit.lean",
         "JainFirst/NativeInterface/V2/Boundary.lean",
         "JainFirst/Unconditional/Extraction/StripChain.lean",
         "JainFirst/Unconditional/Extraction/PositiveFaceBuildings.lean",
         "JainFirst/Unconditional/Gluing/CollarAcceptance.lean",
-        "JainFirst/Unconditional/Gluing/CollarAssembly.lean",
-        "JainFirst/Pairwise/NativeCylindricalIndexTwoBoundaryGlobalCompactification.lean"
+        "JainFirst/Unconditional/Gluing/CollarAssembly.lean"
       ],
-      "evidence": "Open. Formed with FullConverges (JainFirst/NativeInterface/V2/Boundary.lean), stripChainBuilding (JainFirst/Unconditional/Extraction/StripChain.lean), positiveFaceBuilding (JainFirst/Unconditional/Extraction/PositiveFaceBuildings.lean) and the minimal-disc face buildings. It is the uniqueness conjunct of FibreConvergence (JainFirst/Unconditional/Gluing/CollarAcceptance.lean), an open hypothesis of the collar route there, and the hypothesis on unique limits of FaceCollars.exists_compactification (JainFirst/Unconditional/Gluing/CollarAssembly.lean). The cylindrical analog is the triple of uniqueness theorems used by exists_actual_selected_cylindrical_indexTwo_compactification (JainFirst/Pairwise/NativeCylindricalIndexTwoBoundaryGlobalCompactification.lean): unbroken limits, broken against unbroken, and broken limits, in strip-level form. Missing: the whole statement for FullConverges.",
+      "evidence": "Formalized for every retained ordinary stage, including the empty stage, and the original local-trine family. Main.stage_limit_uniqueness, base_limit_uniqueness and trine_limit_uniqueness prove the full designated FullConverges statement; their direct corollaries retain the original configurations, complete chords, integral class and published assembled assignments. Consumer.nativeConv_unique and FamilyConsumers.stage_nativeConv_uniqueness, base_nativeConv_uniqueness and trine_nativeConv_uniqueness also compare the different configuration lifts allowed by the actual nativeConv consumer through original physical source translations. The six geometric comparisons cover all nine ordered cases, and the closed contracts construct carrier nonemptiness from the first source point. Exact proof 48d2cf79ff4e0394e1ade73797eb36e80d83b733 passed all 29 fresh strict roots and the exhaustive 28-origin audit (114 required public heads; 183 declarations, including 61 private declarations; only propext, Classical.choice and Quot.sound). The separate hosted evidence review and independent original-contract review accepted this exact proof. Evidence and source bindings: evidence/native-limit-uniqueness-ba51/acceptance.json. This establishes the uniqueness conjunct; extraction, existence of limits and the remaining compactification obligations retain their own statuses.",
       "assumptions": "Q is S or P(s), every stage s, ∅ included, with the retained data; the assignment of buildings is the one of the parent (the published positive face buildings, the stationary ones of --disc-face-buildings). The statement is the uniqueness hypothesis of FaceCollars.exists_compactification on the points of the compactified set: it contains the uniqueness of native limits and the injectivity of the assignment on buildings that are limits of some sequence, but not the injectivity on buildings that are no limit (a separate clause of CompactificationFibreAcceptance). No existence of limits is claimed."
     },
     {
