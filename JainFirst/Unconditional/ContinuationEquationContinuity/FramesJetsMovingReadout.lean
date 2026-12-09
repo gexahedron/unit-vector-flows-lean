@@ -127,17 +127,13 @@ theorem exists_featureJet_prodMk_bound
   obtain ⟨Bf,hBf⟩ := hBf
   obtain ⟨Bg,hBg⟩ := hBg
   refine ⟨max Bf Bg, fun z hz ↦ ?_⟩
-  have hD := (((hf.differentiableOn (by simp)) z hz).hasFDerivWithinAt.prodMk
-    (((hg.differentiableOn (by simp)) z hz).hasFDerivWithinAt)).fderivWithin
-      (uniqueDiffOn_closedStrip_sections z hz)
   have hf' := norm_prod_le_iff.1 (hBf z hz)
   have hg' := norm_prod_le_iff.1 (hBg z hz)
   apply norm_prod_le_iff.2
   constructor
   · exact norm_prod_le_iff.2 ⟨hf'.1.trans (le_max_left _ _), hg'.1.trans (le_max_right _ _)⟩
   · change ‖fderivWithin ℝ (stripMap (f.prodMk g)) Floer.closedStrip z‖ ≤ _
-    rw [hD, ContinuousLinearMap.opNorm_prod, Prod.norm_def]
-    exact max_le_max hf'.2 hg'.2
+    exact norm_fderivWithin_stripMap_prodMk_le f g hf hg hz hf'.2 hg'.2
 
 /-- A fixed exterior alignment and a bounded actual input jet have bounded
 full readout jet by compactness, without requiring global derivative bounds

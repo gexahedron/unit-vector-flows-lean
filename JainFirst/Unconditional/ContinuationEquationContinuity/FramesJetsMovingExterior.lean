@@ -113,7 +113,7 @@ theorem negativeMovingCore_beyond (R : Ici T.start) {z : Point} (hz : z ∈ Floe
       apply Prod.ext
       · simp only [Prod.fst_add]
       · simp only [Prod.snd_add, add_zero]
-    exact congrArg incl (by simpa only [hshift] using h)
+    exact congrArg incl (by simpa only [hshift, stripMap] using h)
   · funext i
     change stripMap (T.field R R.property).matrixMap z i =
       stripMap (⟨T.Tu⟩ : StripProductTransport (sphereCoordsC u.map)).matrixMap
@@ -235,7 +235,7 @@ theorem positiveMovingCore_beyond (R : Ici T.start) {z : Point} (hz : z ∈ Floe
       apply Prod.ext
       · simp only [Prod.fst_sub]
       · simp only [Prod.snd_sub, sub_zero]
-    exact congrArg incl (by simpa only [hshift] using h)
+    exact congrArg incl (by simpa only [hshift, stripMap] using h)
   · funext i
     change stripMap (T.field R R.property).matrixMap z i =
       stripMap (⟨T.Tu⟩ : StripProductTransport (sphereCoordsC u.map)).matrixMap
@@ -291,7 +291,8 @@ theorem tendstoUniformlyOn_positiveMovingBeyondJet
   have h := tendstoUniformlyOn_readoutFirstJet_translated movingExteriorReadout
     contDiff_movingExteriorReadout _ (continuous_positiveMovingAlignments T hT).2
     (fun R : Ici T.start ↦ -(R : ℝ)) continuous_subtype_val.neg _ hB hJu a
-  simpa only [← sub_eq_add_neg, positiveMovingBeyondJet] using h
+  unfold positiveMovingBeyondJet
+  simpa only [sub_eq_add_neg] using h
 
 end Positive
 

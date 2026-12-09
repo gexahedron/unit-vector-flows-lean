@@ -42,6 +42,8 @@ set_option linter.unusedSectionVars false
 local notation "Point" => (ℝ × ℝ)
 local notation "Λ" => HilbertParameters
 
+attribute [local instance] JainFirst.Unconditional.ContinuationBreakingFrames.assemblyJetProper
+
 section Definition
 
 variable {D : Type} [Fintype D]
@@ -140,7 +142,7 @@ theorem exists_negativeContinuousCompactFrames_ofSets
         (fun R : Ici T.start ↦ (T.frames R R.property).planes) a,
         HasLocalGaugeNativeC1 (fun R : Ici T.start ↦ T.frames R R.property) G hδ := by
   subst h₀ h₁
-  obtain ⟨T,hT,hNatural,hTrace⟩ := exists_negativeCanonicalCompactFrames j₀ j₁ hσ.isNondegenerate
+  obtain ⟨T,hT,hNatural,hTrace⟩ := exists_negativeCanonicalCompactFrames j₀ j₁ (hσ).isNondegenerate
     family b hcol C w u F (exists_endpointStrip_firstJet_bound endD u) hBw hδ
   exact ⟨T,hNatural,fun a ↦ negative_compact_hasLocalNativeC1 j₀ j₁ T hT hTrace endD hBw hδ a⟩
 
@@ -167,7 +169,7 @@ theorem exists_positiveContinuousCompactFrames_ofSets
         (fun R : Ici T.start ↦ (T.frames R R.property).planes) a,
         HasLocalGaugeNativeC1 (fun R : Ici T.start ↦ T.frames R R.property) G hδ := by
   subst h₀ h₁
-  obtain ⟨T,hT,hNatural,hTrace⟩ := exists_positiveCanonicalCompactFrames j₀ j₁ hσ.isNondegenerate
+  obtain ⟨T,hT,hNatural,hTrace⟩ := exists_positiveCanonicalCompactFrames j₀ j₁ (hσ).isNondegenerate
     family b hcol C w u F (exists_endpointStrip_firstJet_bound endD u) hBw hδ
   exact ⟨T,hNatural,fun a ↦ positive_compact_hasLocalNativeC1 j₀ j₁ T hT hTrace endD hBw hδ a⟩
 
@@ -182,8 +184,8 @@ theorem exists_negativeContinuousCompactFrames_branes
     (low high : BraneData IM M)
     [low.model.Boundaryless] [high.model.Boundaryless]
     [IsManifold low.model ∞ low.carrier] [IsManifold high.model ∞ high.carrier]
-    (hLow : hσ.isNondegenerate.IsLagrangianEmbedding low.model low.embedding)
-    (hHigh : hσ.isNondegenerate.IsLagrangianEmbedding high.model high.embedding)
+    (hLow : (hσ).isNondegenerate.IsLagrangianEmbedding low.model low.embedding)
+    (hHigh : (hσ).isNondegenerate.IsLagrangianEmbedding high.model high.embedding)
     {L₀ L₁ : Set M} (hl : low.support = L₀) (hh : high.support = L₁)
     {D₀ : ContinuationData σ} {Pm Pp : StripData σ} {O K' : Set M}
     (family : AdmissibleContinuationFamily D₀ Pm Pp O K') (b : Λ) {P : StripData σ}
@@ -222,8 +224,8 @@ theorem exists_positiveContinuousCompactFrames_branes
     (low high : BraneData IM M)
     [low.model.Boundaryless] [high.model.Boundaryless]
     [IsManifold low.model ∞ low.carrier] [IsManifold high.model ∞ high.carrier]
-    (hLow : hσ.isNondegenerate.IsLagrangianEmbedding low.model low.embedding)
-    (hHigh : hσ.isNondegenerate.IsLagrangianEmbedding high.model high.embedding)
+    (hLow : (hσ).isNondegenerate.IsLagrangianEmbedding low.model low.embedding)
+    (hHigh : (hσ).isNondegenerate.IsLagrangianEmbedding high.model high.embedding)
     {L₀ L₁ : Set M} (hl : low.support = L₀) (hh : high.support = L₁)
     {D₀ : ContinuationData σ} {Pm Pp : StripData σ} {O K' : Set M}
     (family : AdmissibleContinuationFamily D₀ Pm Pp O K') (b : Λ) {P : StripData σ}

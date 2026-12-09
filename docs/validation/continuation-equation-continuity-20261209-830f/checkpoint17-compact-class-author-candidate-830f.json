@@ -1,0 +1,394 @@
+{
+  "schema": "diagnosed-compact-class-instance-notation-candidate-830f/v1",
+  "author": "equation_transport",
+  "status": "scratch candidate; not applied or compiled",
+  "source": "JainFirst/Unconditional/ContinuationEquationContinuity/CompactClass.lean",
+  "frozen_commit": "6afe4668c9a802aa0e28a7c72cac3462828fc101",
+  "before_sha256": "7cc7fbf5709a3291539b5b8fb41179e024df4caea18848225ef63a2543468fd0",
+  "candidate_path": "/home/agent/jain-830f/review/candidates/checkpoint17-compact-class/CompactClass.lean",
+  "candidate_sha256": "1c4289a2888cd57e7cf9ff596febe7094e38afedfb0cb0dadb0e4a3e13925be7",
+  "patch": {
+    "path": "/home/agent/jain-830f/review/candidates/checkpoint17-compact-class/compact-class-instance-notation.patch",
+    "sha256": "d1e4a824387a0a55e32b738d1deb5052a780133667afc4e5f0fa91b5745bb04b",
+    "exact_diff": "--- a/JainFirst/Unconditional/ContinuationEquationContinuity/CompactClass.lean\n+++ b/JainFirst/Unconditional/ContinuationEquationContinuity/CompactClass.lean\n@@ -41,6 +41,8 @@\n \n local notation \"Point\" => (ℝ × ℝ)\n local notation \"Λ\" => HilbertParameters\n+\n+attribute [local instance] JainFirst.Unconditional.ContinuationBreakingFrames.assemblyJetProper\n \n section Definition\n \n@@ -140,7 +142,7 @@\n         (fun R : Ici T.start ↦ (T.frames R R.property).planes) a,\n         HasLocalGaugeNativeC1 (fun R : Ici T.start ↦ T.frames R R.property) G hδ := by\n   subst h₀ h₁\n-  obtain ⟨T,hT,hNatural,hTrace⟩ := exists_negativeCanonicalCompactFrames j₀ j₁ hσ.isNondegenerate\n+  obtain ⟨T,hT,hNatural,hTrace⟩ := exists_negativeCanonicalCompactFrames j₀ j₁ (hσ).isNondegenerate\n     family b hcol C w u F (exists_endpointStrip_firstJet_bound endD u) hBw hδ\n   exact ⟨T,hNatural,fun a ↦ negative_compact_hasLocalNativeC1 j₀ j₁ T hT hTrace endD hBw hδ a⟩\n \n@@ -167,7 +169,7 @@\n         (fun R : Ici T.start ↦ (T.frames R R.property).planes) a,\n         HasLocalGaugeNativeC1 (fun R : Ici T.start ↦ T.frames R R.property) G hδ := by\n   subst h₀ h₁\n-  obtain ⟨T,hT,hNatural,hTrace⟩ := exists_positiveCanonicalCompactFrames j₀ j₁ hσ.isNondegenerate\n+  obtain ⟨T,hT,hNatural,hTrace⟩ := exists_positiveCanonicalCompactFrames j₀ j₁ (hσ).isNondegenerate\n     family b hcol C w u F (exists_endpointStrip_firstJet_bound endD u) hBw hδ\n   exact ⟨T,hNatural,fun a ↦ positive_compact_hasLocalNativeC1 j₀ j₁ T hT hTrace endD hBw hδ a⟩\n \n@@ -182,8 +184,8 @@\n     (low high : BraneData IM M)\n     [low.model.Boundaryless] [high.model.Boundaryless]\n     [IsManifold low.model ∞ low.carrier] [IsManifold high.model ∞ high.carrier]\n-    (hLow : hσ.isNondegenerate.IsLagrangianEmbedding low.model low.embedding)\n-    (hHigh : hσ.isNondegenerate.IsLagrangianEmbedding high.model high.embedding)\n+    (hLow : (hσ).isNondegenerate.IsLagrangianEmbedding low.model low.embedding)\n+    (hHigh : (hσ).isNondegenerate.IsLagrangianEmbedding high.model high.embedding)\n     {L₀ L₁ : Set M} (hl : low.support = L₀) (hh : high.support = L₁)\n     {D₀ : ContinuationData σ} {Pm Pp : StripData σ} {O K' : Set M}\n     (family : AdmissibleContinuationFamily D₀ Pm Pp O K') (b : Λ) {P : StripData σ}\n@@ -222,8 +224,8 @@\n     (low high : BraneData IM M)\n     [low.model.Boundaryless] [high.model.Boundaryless]\n     [IsManifold low.model ∞ low.carrier] [IsManifold high.model ∞ high.carrier]\n-    (hLow : hσ.isNondegenerate.IsLagrangianEmbedding low.model low.embedding)\n-    (hHigh : hσ.isNondegenerate.IsLagrangianEmbedding high.model high.embedding)\n+    (hLow : (hσ).isNondegenerate.IsLagrangianEmbedding low.model low.embedding)\n+    (hHigh : (hσ).isNondegenerate.IsLagrangianEmbedding high.model high.embedding)\n     {L₀ L₁ : Set M} (hl : low.support = L₀) (hh : high.support = L₁)\n     {D₀ : ContinuationData σ} {Pm Pp : StripData σ} {O K' : Set M}\n     (family : AdmissibleContinuationFamily D₀ Pm Pp O K') (b : Λ) {P : StripData σ}\n"
+  },
+  "trigger": {
+    "run_id": 48285794507,
+    "original_log_path": "/home/agent/jain-830f/hosted/run-48285794507/unpacked/run/logs/incremental.log",
+    "original_log_sha256": "0b2e3c36c4b4f39198349320daedfdd164428ee0ca3f57d9d3b6e1d33a63e2a2",
+    "artifact_source_equals_frozen_source": true,
+    "diagnostics": [
+      {
+        "line": 66,
+        "column": 28,
+        "message": "failed to synthesize instance of type class"
+      },
+      {
+        "line": 67,
+        "column": 16,
+        "message": "failed to synthesize instance of type class"
+      },
+      {
+        "line": 68,
+        "column": 21,
+        "message": "failed to synthesize instance of type class"
+      },
+      {
+        "line": 69,
+        "column": 57,
+        "message": "failed to synthesize instance of type class"
+      },
+      {
+        "line": 69,
+        "column": 67,
+        "message": "failed to synthesize instance of type class"
+      },
+      {
+        "line": 69,
+        "column": 22,
+        "message": "failed to synthesize instance of type class"
+      },
+      {
+        "line": 73,
+        "column": 28,
+        "message": "failed to synthesize instance of type class"
+      },
+      {
+        "line": 74,
+        "column": 16,
+        "message": "failed to synthesize instance of type class"
+      },
+      {
+        "line": 75,
+        "column": 21,
+        "message": "failed to synthesize instance of type class"
+      },
+      {
+        "line": 76,
+        "column": 57,
+        "message": "failed to synthesize instance of type class"
+      },
+      {
+        "line": 76,
+        "column": 67,
+        "message": "failed to synthesize instance of type class"
+      },
+      {
+        "line": 76,
+        "column": 22,
+        "message": "failed to synthesize instance of type class"
+      },
+      {
+        "line": 68,
+        "column": 32,
+        "message": "failed to synthesize instance of type class"
+      },
+      {
+        "line": 75,
+        "column": 32,
+        "message": "failed to synthesize instance of type class"
+      },
+      {
+        "line": 94,
+        "column": 11,
+        "message": "Tactic `rcases` failed: `x✝ : ?m.152` is not an inductive datatype"
+      },
+      {
+        "line": 96,
+        "column": 11,
+        "message": "Tactic `rcases` failed: `x✝ : ?m.156` is not an inductive datatype"
+      },
+      {
+        "line": 138,
+        "column": 28,
+        "message": "failed to synthesize instance of type class"
+      },
+      {
+        "line": 139,
+        "column": 16,
+        "message": "failed to synthesize instance of type class"
+      },
+      {
+        "line": 140,
+        "column": 21,
+        "message": "failed to synthesize instance of type class"
+      },
+      {
+        "line": 141,
+        "column": 43,
+        "message": "failed to synthesize instance of type class"
+      },
+      {
+        "line": 141,
+        "column": 53,
+        "message": "failed to synthesize instance of type class"
+      },
+      {
+        "line": 141,
+        "column": 8,
+        "message": "failed to synthesize instance of type class"
+      },
+      {
+        "line": 140,
+        "column": 32,
+        "message": "failed to synthesize instance of type class"
+      },
+      {
+        "line": 165,
+        "column": 28,
+        "message": "failed to synthesize instance of type class"
+      },
+      {
+        "line": 166,
+        "column": 16,
+        "message": "failed to synthesize instance of type class"
+      },
+      {
+        "line": 167,
+        "column": 21,
+        "message": "failed to synthesize instance of type class"
+      },
+      {
+        "line": 168,
+        "column": 43,
+        "message": "failed to synthesize instance of type class"
+      },
+      {
+        "line": 168,
+        "column": 53,
+        "message": "failed to synthesize instance of type class"
+      },
+      {
+        "line": 168,
+        "column": 8,
+        "message": "failed to synthesize instance of type class"
+      },
+      {
+        "line": 167,
+        "column": 32,
+        "message": "failed to synthesize instance of type class"
+      },
+      {
+        "line": 185,
+        "column": 12,
+        "message": "Unknown identifier `«hσ».isNondegenerate.IsLagrangianEmbedding`"
+      },
+      {
+        "line": 186,
+        "column": 13,
+        "message": "Unknown identifier `«hσ».isNondegenerate.IsLagrangianEmbedding`"
+      },
+      {
+        "line": 200,
+        "column": 28,
+        "message": "failed to synthesize instance of type class"
+      },
+      {
+        "line": 201,
+        "column": 16,
+        "message": "failed to synthesize instance of type class"
+      },
+      {
+        "line": 202,
+        "column": 21,
+        "message": "failed to synthesize instance of type class"
+      },
+      {
+        "line": 203,
+        "column": 43,
+        "message": "failed to synthesize instance of type class"
+      },
+      {
+        "line": 203,
+        "column": 53,
+        "message": "failed to synthesize instance of type class"
+      },
+      {
+        "line": 203,
+        "column": 8,
+        "message": "failed to synthesize instance of type class"
+      },
+      {
+        "line": 202,
+        "column": 32,
+        "message": "failed to synthesize instance of type class"
+      },
+      {
+        "line": 225,
+        "column": 12,
+        "message": "Unknown identifier `«hσ».isNondegenerate.IsLagrangianEmbedding`"
+      },
+      {
+        "line": 226,
+        "column": 13,
+        "message": "Unknown identifier `«hσ».isNondegenerate.IsLagrangianEmbedding`"
+      },
+      {
+        "line": 240,
+        "column": 28,
+        "message": "failed to synthesize instance of type class"
+      },
+      {
+        "line": 241,
+        "column": 16,
+        "message": "failed to synthesize instance of type class"
+      },
+      {
+        "line": 242,
+        "column": 21,
+        "message": "failed to synthesize instance of type class"
+      },
+      {
+        "line": 243,
+        "column": 43,
+        "message": "failed to synthesize instance of type class"
+      },
+      {
+        "line": 243,
+        "column": 53,
+        "message": "failed to synthesize instance of type class"
+      },
+      {
+        "line": 243,
+        "column": 8,
+        "message": "failed to synthesize instance of type class"
+      },
+      {
+        "line": 242,
+        "column": 32,
+        "message": "failed to synthesize instance of type class"
+      },
+      {
+        "line": 284,
+        "column": 2,
+        "message": "No goals to be solved"
+      }
+    ]
+  },
+  "changes": [
+    {
+      "change": "Activate the original fully qualified assemblyJetProper as a local instance before section Definition, keeping it in scope for the later Dart E specialization.",
+      "reason": "The first diagnosed failure is missing ProperSpace of exactly the compact original full-jet product used in Assembly.lean. Imported local instances are not automatically registered for this file.",
+      "original_instance": "JainFirst.Unconditional.ContinuationBreakingFrames.assemblyJetProper",
+      "source_location": "Assembly.lean:425-441",
+      "mathematical_effect": "No new properness premise, norm, metric, vector-space structure or theorem. The existing original finite-dimensional properness proof is reused for arbitrary finite D, then for Dart E."
+    },
+    {
+      "change": "Parenthesize hσ as the receiver at all six occurrences of hσ.isNondegenerate.",
+      "reason": "Four theorem-hypothesis occurrences are diagnosed as unknown identifier «hσ».isNondegenerate.IsLagrangianEmbedding. The same file has two exact single-receiver recurrences in the Sets proof supplier calls, currently behind failed statement elaboration. Parenthesizing makes the existing local notation a term before field lookup.",
+      "diagnosed_occurrences": [
+        185,
+        186,
+        225,
+        226
+      ],
+      "exact_recurrences": [
+        143,
+        170
+      ],
+      "normalization": "(hσ).isNondegenerate expands to (sphereProductForm_isSymplectic (Dart E)).isNondegenerate under the unchanged local notations. The Lagrangian-embedding propositions and supplied symplectic proof are unchanged.",
+      "source_precedents": [
+        "ClassGeneric.lean:295,379",
+        "CylindricalEndData/ImageEnd/Embeddings.lean:69,98"
+      ]
+    }
+  ],
+  "headers": [
+    {
+      "name": "CompactContinuousFramesOf",
+      "written_header_identical": true,
+      "only_change": null
+    },
+    {
+      "name": "CompactContinuousFramesOf.toAdmissible",
+      "written_header_identical": true,
+      "only_change": null
+    },
+    {
+      "name": "exists_negativeContinuousCompactFrames_ofSets",
+      "written_header_identical": true,
+      "only_change": null
+    },
+    {
+      "name": "exists_positiveContinuousCompactFrames_ofSets",
+      "written_header_identical": true,
+      "only_change": null
+    },
+    {
+      "name": "exists_negativeContinuousCompactFrames_branes",
+      "written_header_identical": false,
+      "only_change": "parenthesized original hσ receiver in two Lagrangian hypothesis types"
+    },
+    {
+      "name": "exists_positiveContinuousCompactFrames_branes",
+      "written_header_identical": false,
+      "only_change": "parenthesized original hσ receiver in two Lagrangian hypothesis types"
+    },
+    {
+      "name": "compactFamilyContinuousFrames",
+      "written_header_identical": true,
+      "only_change": null
+    }
+  ],
+  "unchanged": {
+    "all7_public_declaration_names": true,
+    "all_hypotheses_conclusions_modulo_receiver_parentheses": true,
+    "predicate_bodies_and_joint_naturality_quantifiers": true,
+    "all_imports_and_options": true,
+    "all_other_source_bytes": true,
+    "original_selected_T_and_family_data": true,
+    "same_original_geometric_suppliers": true,
+    "all_common_compiler_audit_resource_gates": true
+  },
+  "cascades": {
+    "rcases_94_96": "Left unchanged. These depend on the failed CompactContinuousFramesOf definition.",
+    "no_goals_284": "Left unchanged. It follows refinement of a target using that failed definition; a cascade is plausible but not independently established without the next compiler result. No proof step was removed to silence it.",
+    "unprintable_later_instance_failures": "Addressed through the original same-type instance activation; no weakening or added premise."
+  },
+  "support_sources": [
+    {
+      "path": "JainFirst/Unconditional/ContinuationBreakingFrames/Assembly.lean",
+      "sha256": "fa5dbcd6e1a93374f5f7664812c373a58fa21cab3411d5c410490e56580496e5"
+    },
+    {
+      "path": "JainFirst/Unconditional/ContinuationBreakingFrames/Branes.lean",
+      "sha256": "46170878896131002ade1510779b98c1853d96c5234257b67f8acf95fa77126a"
+    },
+    {
+      "path": "JainFirst/Unconditional/ContinuationBreakingFrames/ClassGeneric.lean",
+      "sha256": "d427279b65cba5139f5262541d382adf62bd2f492a47ac21beac261c0c50c3a6"
+    },
+    {
+      "path": "JainFirst/Unconditional/ContinuationEquationContinuity/CompactContinuity.lean",
+      "sha256": "f24bae8ffcc5ee3547fcfcbf32315666f63f4894af143e66dc1cefe8517e89bc"
+    },
+    {
+      "path": "JainFirst/Unconditional/CylindricalEndData/ImageEnd/Embeddings.lean",
+      "sha256": "22199889dd93ee39685d4e30b4151c1c16e362967cd029f8159e9514b234eeb7"
+    },
+    {
+      "path": "JainFirst/Unconditional/ContinuationEquationContinuity/Audit.lean",
+      "sha256": "9dc9d817602cca07b8a4bacd074d35c608a9f149685855aa5708e8052d8e0ca5"
+    },
+    {
+      "path": "JainFirst/Unconditional/ContinuationEquationContinuity/original-action.json",
+      "sha256": "596ef6ffcc1cc9c77b72c3e91129651fa7dedb81b4dcab45ea4526223d4fc287"
+    },
+    {
+      "path": "tools/lean/ci.py",
+      "sha256": "8acf5bb0d143e712ac10061b4020c562c4ace0e749f4c41df753af29580335be"
+    },
+    {
+      "path": "tools/lean/lean_gate.py",
+      "sha256": "83bc9b2addcfe870bc211e0727cc0b376c7d6cdfa4e7a26ea908e1b41579bd3e"
+    }
+  ],
+  "acceptance": {
+    "lean_executed": false,
+    "candidate_compiles": false,
+    "repo_source_modified": false,
+    "mathematical_acceptance_claimed": false,
+    "resource_increase": false,
+    "fresh_or_axiom_acceptance_claimed": false
+  }
+}
