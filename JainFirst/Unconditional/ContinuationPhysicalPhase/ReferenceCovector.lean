@@ -9,7 +9,7 @@ public import TauCeti.Geometry.Manifold.VectorBundle.Cotangent.Basic
 These are intrinsic cotangent-bundle statements. The ambient left
 inverse proves smoothness of the exact supplied spatial frame reading.
 A scalar cutoff supported in the physical reference window extends this
-covector smoothly over the whole open strip and preserves compact support.
+covector smoothly over the whole closed strip and preserves compact support.
 -/
 
 @[expose] public noncomputable section
@@ -28,6 +28,7 @@ set_option maxHeartbeats 4200000
 
 local notation "Point" => (ℝ × ℝ)
 local notation "IP" => 𝓘(ℝ, Point)
+local instance : Fact ((1 : ℝ≥0∞) ≤ 4) := ⟨by norm_num⟩
 
 variable {E H M A : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -133,7 +134,7 @@ theorem contMDiffOn_reference_covector
 
 include i in
 /-- Cutting off in the interior reference window gives a smooth physical
-covector on the whole open strip. Away from the cutoff support it is the
+covector on the whole closed strip. Away from the cutoff support it is the
 zero covector along the original strip, so no frame identification is
 needed outside the retained component window. -/
 theorem contMDiffOn_cutoff_reference_covector
@@ -145,7 +146,7 @@ theorem contMDiffOn_cutoff_reference_covector
     ContMDiffOn IP (I.prod 𝓘(ℝ, E →L[ℝ] ℝ)) ∞
       (fun z ↦ (⟨stripMap u.map z,
         β z • (η z).comp (S.frame 0 (q z)).toContinuousLinearMap⟩ : CotangentBundle I M))
-      openStrip := by
+      closedStrip := by
   let R (z : Point) := cobordismFixedBoundary_smoothLeftInverse
     (referenceTubeAmbientVertical S i (q z))
   have hR : ContDiffOn ℝ ∞ R U :=
@@ -155,8 +156,7 @@ theorem contMDiffOn_cutoff_reference_covector
   have hL : ContDiffOn ℝ ∞ (fun z ↦ (η z).comp (R z)) U := hη.clm_comp hR
   have hβL : ContDiff ℝ ∞ (fun z ↦ β z • (η z).comp (R z)) :=
     hL.contDiff_smul_of_tsupport_subset hU hβ.contDiffOn hβU
-  have hu : ContMDiffOn IP I ∞ (stripMap u.map) openStrip :=
-    u.smooth.mono (fun _ hz ↦ Ioo_subset_Icc_self hz)
+  have hu : ContMDiffOn IP I ∞ (stripMap u.map) closedStrip := u.smooth
   refine ((contMDiff_referencePullbackCotangent i).comp_contMDiffOn
     (hu.prodMk hβL.contDiffOn.contMDiffOn)).congr ?_
   intro z hz
