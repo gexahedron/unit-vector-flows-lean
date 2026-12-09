@@ -224,7 +224,10 @@ jobs:
         timeout-minutes: 260
         run: |
           set -o pipefail
-          python3 tools/lean/ci.py build --plan .lean-ci/plan.json \
+          # Stop before Actions' hard step limit so common SIGTERM cleanup
+          # can reap compiler groups, write latest.json and release its lock.
+          timeout --signal=TERM --kill-after=30s 245m \
+            python3 tools/lean/ci.py build --plan .lean-ci/plan.json \
             --fresh --jobs 1 --memory-mib 10000 \
             2>&1 | tee .lean-ci/hosted-console.log
       - name: Package owned sources and small executable evidence
