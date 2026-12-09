@@ -146,6 +146,7 @@ run_cmd do
       (`JainFirst.Unconditional.ContinuationActualIndexAttachment.exists_finiteH_roundFrameReadback, "theorem")]),
     (`JainFirst.Unconditional.ContinuationActualIndexAttachment.FiniteHSelectedLocalChart, #[
       (`JainFirst.Unconditional.ContinuationActualIndexAttachment.finiteHTaperedClock, "definition"),
+      (`JainFirst.Unconditional.ContinuationActualIndexAttachment.finiteHTaperedClock_apply, "theorem"),
       (`JainFirst.Pairwise.NativeCylindricalSelectedComparison.exists_finiteH_originalPacket_localStateChart, "theorem")]),
     (`JainFirst.Unconditional.ContinuationActualIndexAttachment.FiniteHStateIndex, #[
       (`JainFirst.Unconditional.ContinuationActualIndexAttachment.finiteH_stateIndex_of_originalGeometry, "theorem")]),
@@ -303,8 +304,8 @@ run_cmd do
       ("private", toJson originPrivate),
       ("required_public", toJson required.size)]
     logInfo m!"CONTINUATION_ACTUAL_INDEX_ATTACHMENT_ORIGIN {originSummary.compress}"
-  unless checkedPublic.size == 68 do
-    throwError "Continuation actual index attachment must audit exactly 68 required public heads"
+  unless checkedPublic.size == 69 do
+    throwError "Continuation actual index attachment must audit exactly 69 required public heads"
   let summary := Json.mkObj [
     ("origins", toJson checkedOwners.size),
     ("declarations", toJson declarationCount),

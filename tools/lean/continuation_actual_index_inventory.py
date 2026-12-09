@@ -46,7 +46,13 @@ def main() -> None:
             if match:
                 assert match[1].startswith("JainFirst."), (module, line)
                 namespace = match[1]
-            match = re.match(r"^(?:noncomputable )?(theorem|lemma|def|structure) ([\w.']+)", line)
+            # An inline attribute is part of the declaration header, as in
+            # ``@[simp] theorem finiteHTaperedClock_apply``.  Keep that public
+            # head in the required-type inventory; private headers still do
+            # not match this contribution's public-head pattern.
+            match = re.match(
+                r"^(?:@\[[^\]\n]*\]\s*)*(?:noncomputable\s+)?"
+                r"(theorem|lemma|def|structure)\s+([\w.']+)", line)
             if match:
                 assert namespace, (module, line)
                 kind = {"def": "definition", "structure": "inductive"}.get(match[1], "theorem")
