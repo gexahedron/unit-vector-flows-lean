@@ -271,7 +271,7 @@ theorem retainedH_originalReadback
         (HView T c u).map
           (chordFinish, t) = i t) ∧
       (∀ q, (HView T c u).map
-          (q, chordStart) ∈ HTrack T q ∧
+          (q, chordStart) ∈ (HTrack T) q ∧
         (HView T c u).map
           (q, chordFinish) ∈ High) ∧
       continuationDensity (HData T c)
