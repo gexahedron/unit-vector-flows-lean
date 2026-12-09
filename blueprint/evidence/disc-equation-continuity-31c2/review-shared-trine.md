@@ -383,3 +383,73 @@ It is the sole proof change from that parent. Audit, the contribution manifest,
 workflow, exporter, common gates and compiler configuration remain unchanged.
 The separately checked prerequisite frame packet supplies no substitute for
 this action's own pending fresh compiler and exhaustive declaration evidence.
+
+## Exact binding after the reviewed cache fallback
+
+This source review now also applies to the actual published source
+`9f6196950a344f1f999cefb3bd05256a9c1e780d`, tree
+`93224581bea7071c83447bd90f763a685dc6e899`, whose sole parent is
+`0d4a9043bdf9d80f03633203c182c5278475a565`. I independently read the
+immutable Git objects and verified all ten owned Lean files, including Audit,
+are byte-identical to that parent. Every previously reviewed mathematical
+statement, proof delta, original carrier, source/target identification and
+derivative contract is consequently unchanged.
+
+The scoped workflow alone changes among the eighteen implementation,
+configuration and build-control files. Its exact SHA-256 is
+`316272209d501b129f9340dfea2357032a735438f05b7149708efc10121f125c`;
+its independently reviewed cache fallback and narrowly updated validator pin
+are documented in
+[workflow-pin-update-review.md](checkers/workflow-pin-update-review.md).
+The actual source contains validator SHA-256
+`11eb7a3ff69358952d86595ac035ae3ac80cf70608b6136f82cf712567be915a`.
+All other control, configuration and audit pins, all 44 required public heads,
+and the original action's complete fields remain unchanged. The machine
+[source preflight](source-preflight-9f619695.json) records the exact eighteen
+file hashes and original immutable claim comparison.
+
+Run `48191967214` is the pending execution of this source. The cancelled
+earlier run and the fallback checkpoint's failed producer confer no compiler
+acceptance. The original complete hosted packet, actual integration and
+checked base, fresh compilation of all ten roots, private output/input
+stability, and exhaustive recursive axiom audit must still pass independently
+before this action can be accepted.
+
+## Finite local elaboration allowance after run 9
+
+I independently reviewed the exact TrineLiteral change after source
+`9f6196950a344f1f999cefb3bd05256a9c1e780d`. Its new SHA-256 is
+`121ca1d89dda218a9728439933f9815629177b005c0fb6fe59fd9e8bbbc6eeea`.
+The change inserts exactly one line:
+
+```lean
+set_option maxHeartbeats 12800000 in
+```
+
+It appears immediately before the existing theorem-local diagnostics command
+for `trineEquation_eq_banach`. The nested `in` commands restrict the finite
+12,800,000 allowance to that theorem; the file's 3,200,000 setting still governs
+the other declarations. This is a fourfold local bound, not an unlimited
+setting. I mechanically removed that single line and recovered the immutable
+source's complete TrineLiteral bytes exactly. The theorem statement and proof,
+every original assumption, full residual and nonzero offset, reader and
+derivative contract, and every public declaration are therefore unchanged.
+
+This adjustment follows the actual run `48191967214` failure at line 122,
+column 86: the final theorem-header parameter reached the 3,200,000 heartbeat
+limit during weak-head normalization. The official incremental log reports
+53 seconds and repeated unfolding of the concrete retained objects, including
+147 `trineRestoredParameter`, 148 `trineFrames`, 318 `trineMeasured` and 416
+`FaceConformalW1p` reductions, alongside 21,415 product-second projections.
+The source diagnostic contains no new parser or unknown-identifier error. Those
+observations justify trying a bounded local allowance; they do not establish
+that the proof succeeds or make the failed build acceptable.
+
+I also compared all other seventeen owned source, control and configuration
+files against the exact run-9 source and verified every pinned digest. All are
+unchanged. No native compiler flag, warning gate, memory limit, common build
+control, workflow, Audit, required head, axiom criterion or original action
+field is weakened. The new source still requires its own actual successful
+fresh compilation and complete independent evidence review. The run-9 packet
+remains rejected, as recorded separately in
+[independent-failed-run9-rejection.json](independent-failed-run9-rejection.json).

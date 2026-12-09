@@ -91,6 +91,7 @@ theorem continuous_trineRestoredParameter
     (hValue.prodMk ((hDs.prodMk (hDt.prodMk hD0)).prodMk
       (hO.comp continuous_subtype_val)))
 
+set_option maxHeartbeats 12800000 in
 set_option diagnostics true in
 /-- On the original retained region the smooth Banach model is exactly
  the full original measured residual, in the fixed flat target. -/
