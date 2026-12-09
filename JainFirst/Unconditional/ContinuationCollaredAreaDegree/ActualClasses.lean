@@ -74,19 +74,24 @@ local notation "area" => (pairArea RD
 
 section Original
 
-variable {K K' : ContinuationData (NativeCylindricalEdgeFirst.edgeForm RD)}
-  {lower upper lower' upper' : ChordInterval → Set Target}
-  {input output : C(ChordInterval, Target)}
+variable {K K' : ContinuationData
+    (NativeCylindricalEdgeFirst.edgeForm (RemainingDart edge))}
+  {lower upper lower' upper' : ChordInterval → Set
+    (CobordismFixedBoundaryAmbient ((RemainingDart edge) → UnitSphere))}
+  {input output : C(ChordInterval,
+    CobordismFixedBoundaryAmbient ((RemainingDart edge) → UnitSphere))}
   {clock clock' : ChordInterval → ℝ}
   (hclock : Continuous clock) (hclock' : Continuous clock')
   (u : ContinuationStrip K lower upper input output)
   (v : ContinuationStrip K' lower' upper' input output)
   (hLower : ∀ c, lower c = cobordismFixedBoundaryLower
-    (PlanarGraphContinuation.height W.outgoingProfile W.incomingProfile (clock c)) LowerFibre)
-  (hUpper : ∀ c, upper c = Upper)
+    (PlanarGraphContinuation.height W.outgoingProfile W.incomingProfile (clock c))
+      (compactSupport edge (chordFinalLower P G.vertexConstraint)))
+  (hUpper : ∀ c, upper c = cobordismFixedBoundaryUpper hR (remainingStage edge s))
   (hLower' : ∀ c, lower' c = cobordismFixedBoundaryLower
-    (PlanarGraphContinuation.height W.outgoingProfile W.incomingProfile (clock' c)) LowerFibre)
-  (hUpper' : ∀ c, upper' c = Upper)
+    (PlanarGraphContinuation.height W.outgoingProfile W.incomingProfile (clock' c))
+      (compactSupport edge (chordFinalLower P G.vertexConstraint)))
+  (hUpper' : ∀ c, upper' c = cobordismFixedBoundaryUpper hR (remainingStage edge s))
 
 /-- The area-degree identity holds for the actual unflattened collared
 class difference of two original same-end continuations. Only endpoint
@@ -136,13 +141,21 @@ end Original
 section OrdinaryCaps
 
 variable {forward : Bool}
-  {K K' : ContinuationData (NativeCylindricalEdgeFirst.edgeForm RD)}
-  {lower upper : ChordInterval → Set Target}
-  {input output : C(ChordInterval, Target)}
+  {K K' : ContinuationData
+    (NativeCylindricalEdgeFirst.edgeForm (RemainingDart edge))}
+  {lower upper : ChordInterval → Set
+    (CobordismFixedBoundaryAmbient ((RemainingDart edge) → UnitSphere))}
+  {input output : C(ChordInterval,
+    CobordismFixedBoundaryAmbient ((RemainingDart edge) → UnitSphere))}
   {u : ContinuationStrip K lower upper input output}
   {v : ContinuationStrip K' lower upper input output}
-  {n : ℕ} {ψminus ψplus : PartialDiffeomorph IA 𝓘(ℝ, BoundaryCoordinates n)
-    Target (BoundaryCoordinates n) ∞}
+  {n : ℕ} {ψminus ψplus : PartialDiffeomorph
+    (ModelWithCorners.prod
+      (ModelWithCorners.prod 𝓘(ℝ, ℂ) (ModelWithCorners.prod (𝓡 2) (𝓡 2)))
+      (sphereProductModel (RemainingDart edge)))
+    𝓘(ℝ, BoundaryCoordinates n)
+    (CobordismFixedBoundaryAmbient ((RemainingDart edge) → UnitSphere))
+    (BoundaryCoordinates n) ∞}
 
 /-- Every pair of sufficiently late independent cuts of the two retained
 ordinary cap records has physical area `2π` times its original graph degree.
@@ -179,15 +192,23 @@ end OrdinaryCaps
 section RelativeCaps
 
 variable {forward : Bool}
-  {K K' : ContinuationData (NativeCylindricalEdgeFirst.edgeForm RD)}
-  {lower upper lower' upper' : ChordInterval → Set Target}
-  {input output : C(ChordInterval, Target)}
+  {K K' : ContinuationData
+    (NativeCylindricalEdgeFirst.edgeForm (RemainingDart edge))}
+  {lower upper lower' upper' : ChordInterval → Set
+    (CobordismFixedBoundaryAmbient ((RemainingDart edge) → UnitSphere))}
+  {input output : C(ChordInterval,
+    CobordismFixedBoundaryAmbient ((RemainingDart edge) → UnitSphere))}
   {u : ContinuationStrip K lower upper input output}
   {v : ContinuationStrip K' lower' upper' input output}
   {clock clock' : ChordInterval → ℝ}
   {cutMinus cutPlus cutMinus' cutPlus' : ℝ}
-  {n : ℕ} {ψminus ψplus : PartialDiffeomorph IA 𝓘(ℝ, BoundaryCoordinates n)
-    Target (BoundaryCoordinates n) ∞}
+  {n : ℕ} {ψminus ψplus : PartialDiffeomorph
+    (ModelWithCorners.prod
+      (ModelWithCorners.prod 𝓘(ℝ, ℂ) (ModelWithCorners.prod (𝓡 2) (𝓡 2)))
+      (sphereProductModel (RemainingDart edge)))
+    𝓘(ℝ, BoundaryCoordinates n)
+    (CobordismFixedBoundaryAmbient ((RemainingDart edge) → UnitSphere))
+    (BoundaryCoordinates n) ∞}
 
 /-- The original relative round-trip problem has the same physical
 calibration for its two exact retained cap records, independently of

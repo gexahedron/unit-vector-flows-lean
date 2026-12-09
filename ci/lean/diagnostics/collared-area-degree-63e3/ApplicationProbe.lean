@@ -118,19 +118,19 @@ run_cmd Lean.logInfo "PROBE_STAGE_1_END: typed original functions and abstract c
 
 /- Stage 2: fix the original class's own implicit ambient/form/data before application. -/
 
-variable {K K' : ContinuationData (NativeCylindricalEdgeFirst.edgeForm RD)}
-  {lower upper lower' upper' : ChordInterval → Set Target}
-  {input output : C(ChordInterval, Target)}
+variable {K K' : ContinuationData (NativeCylindricalEdgeFirst.edgeForm (RemainingDart edge))}
+  {lower upper lower' upper' : ChordInterval → Set (CobordismFixedBoundaryAmbient ((RemainingDart edge) → UnitSphere))}
+  {input output : C(ChordInterval, (CobordismFixedBoundaryAmbient ((RemainingDart edge) → UnitSphere)))}
   {clock clock' : ChordInterval → ℝ}
   (hclock : Continuous clock) (hclock' : Continuous clock')
   (u : ContinuationStrip K lower upper input output)
   (v : ContinuationStrip K' lower' upper' input output)
   (hLower : ∀ c, lower c = cobordismFixedBoundaryLower
-    (PlanarGraphContinuation.height W.outgoingProfile W.incomingProfile (clock c)) LowerFibre)
-  (hUpper : ∀ c, upper c = Upper)
+    (PlanarGraphContinuation.height W.outgoingProfile W.incomingProfile (clock c)) (compactSupport edge (chordFinalLower P G.vertexConstraint)))
+  (hUpper : ∀ c, upper c = (cobordismFixedBoundaryUpper hR (remainingStage edge s)))
   (hLower' : ∀ c, lower' c = cobordismFixedBoundaryLower
-    (PlanarGraphContinuation.height W.outgoingProfile W.incomingProfile (clock' c)) LowerFibre)
-  (hUpper' : ∀ c, upper' c = Upper)
+    (PlanarGraphContinuation.height W.outgoingProfile W.incomingProfile (clock' c)) (compactSupport edge (chordFinalLower P G.vertexConstraint)))
+  (hUpper' : ∀ c, upper' c = (cobordismFixedBoundaryUpper hR (remainingStage edge s)))
 
 
 
@@ -297,5 +297,13 @@ run_cmd do
           Lean.logInfo m!"SORRY_ARGUMENT declaration={name} part={tag} index={i} parameter={parameter} info={binderInfo} head={headName arg} has_sorry={arg.hasSorry}"
           if arg.hasSorry || parameter == "ι" || parameter == "form" || parameter == "D" || isInstance then
             Lean.logInfo m!"SORRY_ARGUMENT_VALUE declaration={name} part={tag} index={i}: {← render arg}"
+
+/- Final diagnostic: the literal unannotated production area application. -/
+private def probeRawOriginalArea : ℝ :=
+  area (actualCollaredClass W hclock u LowerFibre Upper hLower hUpper -
+    actualCollaredClass W hclock' v LowerFibre Upper hLower' hUpper')
+
+#print axioms probeRawOriginalArea
+run_cmd Lean.logInfo "PROBE_RAW_AREA_END: completion marker only; inspect errors and axioms"
 
 end JainFirst.Unconditional.ContinuationCollaredAreaDegree.DiagnosticProbe
