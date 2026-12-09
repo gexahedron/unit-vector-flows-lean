@@ -3,6 +3,8 @@ module
 public import JainFirst.Unconditional.ContinuationEquationContinuity.FramesJetsReadout
 public import JainFirst.Unconditional.ContinuationEquationContinuity.MovingContinuity
 public import JainFirst.Unconditional.ContinuationEquationContinuity.MovingJetsBound
+import all JainFirst.Floer.V4.PairExistence.StripProductTransport
+import all JainFirst.Floer.StripDomain
 
 /-!
 # Exact exterior first jets of the moving continuation frames
@@ -113,15 +115,25 @@ theorem negativeMovingCore_beyond (R : Ici T.start) {z : Point} (hz : z ∈ Floe
       · simp only [Prod.snd_add, add_zero]
     exact congrArg incl (by simpa only [hshift] using h)
   · funext i
-    exact T.frame_beyond R R.property i z hz hfar
+    change stripMap (T.field R R.property).matrixMap z i =
+      stripMap (⟨T.Tu⟩ : StripProductTransport (sphereCoordsC u.map)).matrixMap
+        (z.1 + (R : ℝ), z.2) i * T.leftAlign R R.property i
+    simpa only [stripMap, RotationField.matrixMap, StripProductTransport.matrixMap,
+      ContinuousMap.coe_mk] using T.frame_beyond R R.property i z hz hfar
 
 theorem negativeMovingCore_central (R : Ici T.start) {z : Point} (hz : z ∈ Floer.closedStrip)
     (hfar : -((R : ℝ) / 2) + 1 ≤ z.1) :
     stripMap (negativeMovingCoreFeatures T R) z =
       movingExteriorReadout (T.rightAlign R R.property, z.2,
         stripMap (movingTransportFeatures w.map ⟨T.Tw⟩) z) := by
-  exact Prod.ext (congrArg incl ((T.preglue_at.at_length R R.property).central z hz hfar))
-    (funext fun i ↦ T.frame_central R R.property i z hz hfar)
+  apply Prod.ext
+  · exact congrArg incl ((T.preglue_at.at_length R R.property).central z hz hfar)
+  · funext i
+    change stripMap (T.field R R.property).matrixMap z i =
+      stripMap (⟨T.Tw⟩ : StripProductTransport (sphereCoordsC w.map)).matrixMap z i *
+        T.rightAlign R R.property i
+    simpa only [stripMap, RotationField.matrixMap, StripProductTransport.matrixMap,
+      ContinuousMap.coe_mk] using T.frame_central R R.property i z hz hfar
 
 /-- Equality of entire first jets on the genuine open left exterior. -/
 theorem negativeMovingCoreJet_beyond (R : Ici T.start) {z : Point} (hz : z ∈ Floer.closedStrip)
@@ -203,8 +215,14 @@ theorem positiveMovingCore_central (R : Ici T.start) {z : Point} (hz : z ∈ Flo
     stripMap (positiveMovingCoreFeatures T R) z =
       movingExteriorReadout (T.leftAlign R R.property, z.2,
         stripMap (movingTransportFeatures w.map ⟨T.Tw⟩) z) := by
-  exact Prod.ext (congrArg incl ((T.preglue_at.at_length R R.property).central z hz hfar))
-    (funext fun i ↦ T.frame_central R R.property i z hz hfar)
+  apply Prod.ext
+  · exact congrArg incl ((T.preglue_at.at_length R R.property).central z hz hfar)
+  · funext i
+    change stripMap (T.field R R.property).matrixMap z i =
+      stripMap (⟨T.Tw⟩ : StripProductTransport (sphereCoordsC w.map)).matrixMap z i *
+        T.leftAlign R R.property i
+    simpa only [stripMap, RotationField.matrixMap, StripProductTransport.matrixMap,
+      ContinuousMap.coe_mk] using T.frame_central R R.property i z hz hfar
 
 theorem positiveMovingCore_beyond (R : Ici T.start) {z : Point} (hz : z ∈ Floer.closedStrip)
     (hfar : (R : ℝ) / 2 + 1 ≤ z.1) :
@@ -219,7 +237,11 @@ theorem positiveMovingCore_beyond (R : Ici T.start) {z : Point} (hz : z ∈ Floe
       · simp only [Prod.snd_sub, sub_zero]
     exact congrArg incl (by simpa only [hshift] using h)
   · funext i
-    exact T.frame_beyond R R.property i z hz hfar
+    change stripMap (T.field R R.property).matrixMap z i =
+      stripMap (⟨T.Tu⟩ : StripProductTransport (sphereCoordsC u.map)).matrixMap
+        (z.1 - (R : ℝ), z.2) i * T.rightAlign R R.property i
+    simpa only [stripMap, RotationField.matrixMap, StripProductTransport.matrixMap,
+      ContinuousMap.coe_mk] using T.frame_beyond R R.property i z hz hfar
 
 theorem positiveMovingCoreJet_central (R : Ici T.start) {z : Point} (hz : z ∈ Floer.closedStrip)
     (hfar : z.1 < (R : ℝ) / 2 - 1) :

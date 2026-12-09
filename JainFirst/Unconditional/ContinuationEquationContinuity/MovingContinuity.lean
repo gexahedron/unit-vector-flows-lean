@@ -149,14 +149,20 @@ private theorem negativeMovingFeatures_apply (R : ℝ) (hR : T.start ≤ R) (q :
           (negativeBreakingPreglue C w u R) q),
           movingAssemble (sphereCoords (w.map (mid, mid))) ((T.field R hR).matrixMap q)))) := by
   have he := DFunLike.congr_fun (T.features_eq R hR) q
+  have hClock := congrArg Prod.fst he
+  have hTaper := congrArg (fun v ↦ v.2.1) he
+  have hTime := congrArg (fun v ↦ v.2.2.1) he
+  have hPosition := congrArg (fun v ↦ v.2.2.2.1) he
   apply Prod.ext
-  · exact congrArg Prod.fst he
+  · simpa only [compactContinuationPhysicalFeature, ContinuousMap.coe_mk] using hClock
   apply Prod.ext
-  · exact congrArg (fun v ↦ v.2.1) he
+  · simpa only [compactContinuationPhysicalFeature, ContinuousMap.coe_mk] using hTaper
   apply Prod.ext
-  · exact congrArg (fun v ↦ v.2.2.1) he
+  · simpa only [compactContinuationPhysicalFeature, cobordismFixedBoundaryFeature,
+      ContinuousMap.coe_mk] using hTime
   apply Prod.ext
-  · exact congrArg (fun v ↦ v.2.2.2.1) he
+  · simpa only [compactContinuationPhysicalFeature, cobordismFixedBoundaryFeature,
+      ContinuousMap.coe_mk] using hPosition
   exact T.features_frame R hR q
 
 include hFormula
@@ -217,14 +223,20 @@ private theorem positiveMovingFeatures_apply (R : ℝ) (hR : T.start ≤ R) (q :
           (positiveBreakingPreglue C w u R) q),
           movingAssemble (sphereCoords (w.map (mid, mid))) ((T.field R hR).matrixMap q)))) := by
   have he := DFunLike.congr_fun (T.features_eq R hR) q
+  have hClock := congrArg Prod.fst he
+  have hTaper := congrArg (fun v ↦ v.2.1) he
+  have hTime := congrArg (fun v ↦ v.2.2.1) he
+  have hPosition := congrArg (fun v ↦ v.2.2.2.1) he
   apply Prod.ext
-  · exact congrArg Prod.fst he
+  · simpa only [compactContinuationPhysicalFeature, ContinuousMap.coe_mk] using hClock
   apply Prod.ext
-  · exact congrArg (fun v ↦ v.2.1) he
+  · simpa only [compactContinuationPhysicalFeature, ContinuousMap.coe_mk] using hTaper
   apply Prod.ext
-  · exact congrArg (fun v ↦ v.2.2.1) he
+  · simpa only [compactContinuationPhysicalFeature, cobordismFixedBoundaryFeature,
+      ContinuousMap.coe_mk] using hTime
   apply Prod.ext
-  · exact congrArg (fun v ↦ v.2.2.2.1) he
+  · simpa only [compactContinuationPhysicalFeature, cobordismFixedBoundaryFeature,
+      ContinuousMap.coe_mk] using hPosition
   exact T.features_frame R hR q
 
 include hFormula

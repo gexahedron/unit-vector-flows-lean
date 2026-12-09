@@ -1,0 +1,47 @@
+{
+  "after_sha256": "4913701f73da33aa0bf65890700ef26daef93a199b821caf5a6dea46b4b6c311",
+  "before_sha256": "fd7cea0bdd88ee0e36fbf94605151370c55153ace6e8cdcf130f1f03331d5af5",
+  "changed_proof_bodies": [
+    "negativeMovingCore_beyond",
+    "negativeMovingCore_central",
+    "positiveMovingCore_central",
+    "positiveMovingCore_beyond"
+  ],
+  "changes": [
+    "Expose the original stripMap and StripProductTransport.matrixMap defining bodies through direct import-all of their existing modules.",
+    "For each of four core exterior/central identities, state the actual bundled matrixMap comparison explicitly, then normalize stripMap, RotationField.matrixMap, StripProductTransport.matrixMap, and public ContinuousMap.coe_mk before applying the same original T.frame_beyond/central certificate.",
+    "The two central product equalities are written as separate position/matrix goals; their position certificates remain exactly the original congrArg incl of the preglue central identity."
+  ],
+  "checked_head": "6739f28c5aee07235e460cfea0b3ad13e0669916",
+  "diagnostic_status": "These moving sites have not yet been reached by the compiler. This repair is authorized from the exact bundled-matrix opaque-body/evaluation recurrence demonstrated in the compact exterior diagnostics of run48267813059.",
+  "diff": "--- before\n+++ after\n@@ -3,6 +3,8 @@\n public import JainFirst.Unconditional.ContinuationEquationContinuity.FramesJetsReadout\n public import JainFirst.Unconditional.ContinuationEquationContinuity.MovingContinuity\n public import JainFirst.Unconditional.ContinuationEquationContinuity.MovingJetsBound\n+import all JainFirst.Floer.V4.PairExistence.StripProductTransport\n+import all JainFirst.Floer.StripDomain\n \n /-!\n # Exact exterior first jets of the moving continuation frames\n@@ -113,15 +115,25 @@\n       \u00b7 simp only [Prod.snd_add, add_zero]\n     exact congrArg incl (by simpa only [hshift] using h)\n   \u00b7 funext i\n-    exact T.frame_beyond R R.property i z hz hfar\n+    change stripMap (T.field R R.property).matrixMap z i =\n+      stripMap (\u27e8T.Tu\u27e9 : StripProductTransport (sphereCoordsC u.map)).matrixMap\n+        (z.1 + (R : \u211d), z.2) i * T.leftAlign R R.property i\n+    simpa only [stripMap, RotationField.matrixMap, StripProductTransport.matrixMap,\n+      ContinuousMap.coe_mk] using T.frame_beyond R R.property i z hz hfar\n \n theorem negativeMovingCore_central (R : Ici T.start) {z : Point} (hz : z \u2208 Floer.closedStrip)\n     (hfar : -((R : \u211d) / 2) + 1 \u2264 z.1) :\n     stripMap (negativeMovingCoreFeatures T R) z =\n       movingExteriorReadout (T.rightAlign R R.property, z.2,\n         stripMap (movingTransportFeatures w.map \u27e8T.Tw\u27e9) z) := by\n-  exact Prod.ext (congrArg incl ((T.preglue_at.at_length R R.property).central z hz hfar))\n-    (funext fun i \u21a6 T.frame_central R R.property i z hz hfar)\n+  apply Prod.ext\n+  \u00b7 exact congrArg incl ((T.preglue_at.at_length R R.property).central z hz hfar)\n+  \u00b7 funext i\n+    change stripMap (T.field R R.property).matrixMap z i =\n+      stripMap (\u27e8T.Tw\u27e9 : StripProductTransport (sphereCoordsC w.map)).matrixMap z i *\n+        T.rightAlign R R.property i\n+    simpa only [stripMap, RotationField.matrixMap, StripProductTransport.matrixMap,\n+      ContinuousMap.coe_mk] using T.frame_central R R.property i z hz hfar\n \n /-- Equality of entire first jets on the genuine open left exterior. -/\n theorem negativeMovingCoreJet_beyond (R : Ici T.start) {z : Point} (hz : z \u2208 Floer.closedStrip)\n@@ -203,8 +215,14 @@\n     stripMap (positiveMovingCoreFeatures T R) z =\n       movingExteriorReadout (T.leftAlign R R.property, z.2,\n         stripMap (movingTransportFeatures w.map \u27e8T.Tw\u27e9) z) := by\n-  exact Prod.ext (congrArg incl ((T.preglue_at.at_length R R.property).central z hz hfar))\n-    (funext fun i \u21a6 T.frame_central R R.property i z hz hfar)\n+  apply Prod.ext\n+  \u00b7 exact congrArg incl ((T.preglue_at.at_length R R.property).central z hz hfar)\n+  \u00b7 funext i\n+    change stripMap (T.field R R.property).matrixMap z i =\n+      stripMap (\u27e8T.Tw\u27e9 : StripProductTransport (sphereCoordsC w.map)).matrixMap z i *\n+        T.leftAlign R R.property i\n+    simpa only [stripMap, RotationField.matrixMap, StripProductTransport.matrixMap,\n+      ContinuousMap.coe_mk] using T.frame_central R R.property i z hz hfar\n \n theorem positiveMovingCore_beyond (R : Ici T.start) {z : Point} (hz : z \u2208 Floer.closedStrip)\n     (hfar : (R : \u211d) / 2 + 1 \u2264 z.1) :\n@@ -219,7 +237,11 @@\n       \u00b7 simp only [Prod.snd_sub, sub_zero]\n     exact congrArg incl (by simpa only [hshift] using h)\n   \u00b7 funext i\n-    exact T.frame_beyond R R.property i z hz hfar\n+    change stripMap (T.field R R.property).matrixMap z i =\n+      stripMap (\u27e8T.Tu\u27e9 : StripProductTransport (sphereCoordsC u.map)).matrixMap\n+        (z.1 - (R : \u211d), z.2) i * T.rightAlign R R.property i\n+    simpa only [stripMap, RotationField.matrixMap, StripProductTransport.matrixMap,\n+      ContinuousMap.coe_mk] using T.frame_beyond R R.property i z hz hfar\n \n theorem positiveMovingCoreJet_central (R : Ici T.start) {z : Point} (hz : z \u2208 Floer.closedStrip)\n     (hfar : z.1 < (R : \u211d) / 2 - 1) :\n",
+  "fresh_acceptance": false,
+  "imports_already_in_closure": "Both new direct imports already occur in existing public dependency MovingJetsBound. No new transitive module is introduced.",
+  "lean_executed": false,
+  "mathematical_statement_change": false,
+  "new_direct_defining_imports": [
+    "JainFirst.Floer.V4.PairExistence.StripProductTransport",
+    "JainFirst.Floer.StripDomain"
+  ],
+  "preserved": [
+    "all20 headers",
+    "all7 data definitions",
+    "all original positions and planar coordinates",
+    "both signs and exterior shifts",
+    "original alignments and certified transport witnesses",
+    "original source planes and weight",
+    "all first-jet claims and derivative norms",
+    "all options and resource settings"
+  ],
+  "schema": "checkpoint14-moving-exterior-source-recurrence-repair-830f/v1",
+  "source_path": "JainFirst/Unconditional/ContinuationEquationContinuity/FramesJetsMovingExterior.lean",
+  "support_sources": {
+    "JainFirst/Floer/StripDomain.lean": "838141116f23eb85b7ba97d6c3c346008fd9a7091818b65c5b822a1e88d22b93",
+    "JainFirst/Floer/V4/PairExistence/StripProductTransport.lean": "60b6ed3d0a3e5e763d8d4ff57406ff5473b412a930582012530ff092901a3b21",
+    "JainFirst/Unconditional/ContinuationBreakingFrames/MovingAssembly.lean": "68a8885d2726744befe7db0db59f7c10a370baebad0a80fe772429f53034dc59",
+    "JainFirst/Unconditional/ContinuationBreakingFrames/RotationFrame.lean": "cc9647c3887ba5f718a99120e1684353a88a28db633da6cf7782da306cedcc1d",
+    "JainFirst/Unconditional/ContinuationEquationContinuity/MovingJetsBound.lean": "4a25307d7987f6eca93ca5f3aa7f4066d600cecaaf2ea1feb2c4833533366148"
+  },
+  "unchanged_data_definitions": 7,
+  "unchanged_declaration_headers": 20
+}

@@ -95,7 +95,7 @@ theorem negativeBaseFeatures_beyond (R : Ici T.start) {z : Point}
       (T.preglue_at.at_length R R.property).beyond z hz hfar
   · have h := T.features_frame_beyond R R.property z hz hfar
     rw [T.features_eq R R.property] at h
-    simpa only [stripMap, StripProductTransport.matrixMap, ContinuousMap.prod_eval,
+    simpa only [stripMap, StripProductTransport.matrixMap, ContinuousMap.prod_eval, ContinuousMap.coe_mk,
       cobordismFixedBoundaryFeature] using h
 
 theorem negativeBaseFeatures_central (R : Ici T.start) {z : Point}
@@ -113,7 +113,7 @@ theorem negativeBaseFeatures_central (R : Ici T.start) {z : Point}
   · exact (T.preglue_at.at_length R R.property).central z hz hfar
   · have h := T.features_frame_central R R.property z hz hfar
     rw [T.features_eq R R.property] at h
-    simpa only [stripMap, StripProductTransport.matrixMap, ContinuousMap.prod_eval,
+    simpa only [stripMap, StripProductTransport.matrixMap, ContinuousMap.prod_eval, ContinuousMap.coe_mk,
       cobordismFixedBoundaryFeature] using h
 
 /-- The actual full jet agrees with the beyond formula on the open exterior. -/
@@ -226,7 +226,7 @@ theorem positiveBaseFeatures_central (R : Ici T.start) {z : Point}
   · exact (T.preglue_at.at_length R R.property).central z hz hfar
   · have h := T.features_frame_central R R.property z hz hfar
     rw [T.features_eq R R.property] at h
-    simpa only [stripMap, StripProductTransport.matrixMap, ContinuousMap.prod_eval,
+    simpa only [stripMap, StripProductTransport.matrixMap, ContinuousMap.prod_eval, ContinuousMap.coe_mk,
       cobordismFixedBoundaryFeature] using h
 
 theorem positiveBaseFeatures_beyond (R : Ici T.start) {z : Point}
@@ -239,13 +239,13 @@ theorem positiveBaseFeatures_beyond (R : Ici T.start) {z : Point}
     ⟨T.spliced.Tu⟩ _ _ _ (-(R : ℝ)) hz
   · have hshift : z - ((R : ℝ), 0) = (z.1 + -(R : ℝ), z.2) := by
       apply Prod.ext
-      · simp only [Prod.fst_sub, sub_eq_add_neg]
+      · rw [Prod.fst_sub, sub_eq_add_neg]
       · simp only [Prod.snd_sub, sub_zero]
     simpa only [hshift] using
       (T.preglue_at.at_length R R.property).beyond z hz hfar
   · have h := T.features_frame_beyond R R.property z hz hfar
     rw [T.features_eq R R.property] at h
-    simpa only [stripMap, StripProductTransport.matrixMap, ContinuousMap.prod_eval,
+    simpa only [stripMap, StripProductTransport.matrixMap, ContinuousMap.prod_eval, ContinuousMap.coe_mk,
       cobordismFixedBoundaryFeature, sub_eq_add_neg] using h
 
 theorem positiveFeatureJet_central (R : Ici T.start) {z : Point}
