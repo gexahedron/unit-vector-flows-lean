@@ -2,8 +2,7 @@
 
 This source contribution addresses exactly
 `ordinary-low-dimensional-compactification--trine-index-two-breaking`.
-The original action remains **Open** pending fresh Linux execution and
-independent compiler, inherited-input and artifact acceptance. The independent
+The original action remains **Open** pending the separate initial relative-chain-law prerequisite and precise graph integration. Six fresh Linux roots and the independent actual artifact, namespace, axiom and conditional mathematics reviews have passed; see [owned-proof acceptance](owned-proof-acceptance.json). The independent
 source/original-contract review is recorded separately in
 [independent-source-review.json](independent-source-review.json).
 
@@ -44,6 +43,8 @@ The inherited native dependency basis is unqualified; compiled companions are
 hashed in the diagnostic summary but are not transported in this packet.
 These diagnostics supply iteration progress, not mathematical acceptance.
 
+## Historical pre-launch plan (preserved)
+
 A separate six-root Linux build must use a reviewed compatible checkpoint.
 The active [selection run48328445114](https://github.com/gexahedron/unit-vector-flows-lean/actions/runs/48328445114)
 exports only small owned evidence. The queued
@@ -61,3 +62,9 @@ The current six-hash snapshot additionally includes the kernel projection bridge
 The draft-PR documentation head uses `[skip ci]` to defer automatic Linux work
 until the reviewed portable checkpoint is available. The final acceptance build
 must be deliberately launched with its own six-root manifest and fresh checks.
+
+## Actual qualified Linux proof packet
+
+[Run 48401085557](https://github.com/gexahedron/unit-vector-flows-lean/actions/runs/48401085557), attempt 1, job 148650668775, succeeded at source `1446add9bc0c4ef7c1ef123d4e1aa8cea727f53d`; its actual executed workflow is `488a38e7bfe5fbed47827c0c4536af4e9d84fd3b`. Six fresh strict roots, 36 output companions, 60 fresh import links, and the complete five-origin/121-declaration/16-private/19-public-head Std3 audit passed. Independent artifact/current-namespace, exhaustive axiom and actual-context mathematics reviews are preserved with the original provider ZIP, API records, compiler receipts and unchanged source bytes in [the accepted packet](accepted/run-48401085557-attempt1/). All 3332 inherited project modules are requalified with 8292 external source modules and 40 exact source certificates; no old overlay or exceptional recipe is used. This is qualified dependency reuse, not a fresh whole-project replay.
+
+The active blueprint remains unchanged. [PR185](https://github.com/gexahedron/unit-vector-flows-lean/pull/185) records the separately required initial relative-law attachment. Its two fresh Linux roots, complete actual audit and explicit graph prerequisite remain acceptance gates before this action is promoted. The original source-only/native diagnostic and pre-launch records above retain their historical scope.
