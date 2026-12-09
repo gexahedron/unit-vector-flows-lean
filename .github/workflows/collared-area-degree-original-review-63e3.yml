@@ -24,9 +24,11 @@ jobs:
     timeout-minutes: 35
     env:
       REVIEW_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
-      REVIEW_OUTPUT: ${{ runner.temp }}/collared-area-degree-original-review-63e3
-      OFFICIAL_LEAN_ARCHIVE: ${{ runner.temp }}/lean-4.36.0-linux-review-63e3.tar.zst
     steps:
+      - name: Set review paths from the runner environment
+        run: |
+          printf 'REVIEW_OUTPUT=%s/collared-area-degree-original-review-63e3\n' "$RUNNER_TEMP" >> "$GITHUB_ENV"
+          printf 'OFFICIAL_LEAN_ARCHIVE=%s/lean-4.36.0-linux-review-63e3.tar.zst\n' "$RUNNER_TEMP" >> "$GITHUB_ENV"
       - name: Read the exact separate review commit
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
