@@ -170,4 +170,94 @@ theorem retainedMovingIsContinuous_phasePredecessor
 
 end Moving
 
+section Paper
+
+open JainFirst.Unconditional.ContinuationData JainFirst.Unconditional.OrdinaryStage
+  JainFirst.Pairwise.NativeCylindricalOriginalEnds JainFirst.Pairwise.CylindricalGraphBraneAttachment
+  JainFirst.Pairwise.NativeSelectedContinuationRegularity
+  JainFirst.Unconditional.CylindricalEndData JainFirst.Unconditional.CylindricalEndData.Boundary
+  JainFirst.Unconditional.CylindricalAlignedMembers JainFirst.Pairwise.NativeCylindricalEdgeFirst
+  JainFirst.Pairwise.GraphTrace JainFirst.Pairwise.NativeCylindricalReindex
+  JainFirst.Pairwise.NativeCylindricalGraph JainFirst.Pairwise.CylindricalGraphFredholm
+
+variable {V E : Type} [Fintype V] [Fintype E] [DecidableEq E]
+  {G : Graph V E} {φ : ∀ v, Fin 3 ≃ G.Incident v} {edge : E}
+  {R : ℝ} {hR : 0 < R} [Fact (R < 1 / 8)]
+  {a : Dart E → Vec3} {U : Set (Dart E → UnitSphere)}
+  {Q : EndFamily (Native.Slice.Block.productStructure_compatible (Dart E))
+    (manuscriptUpper hR edge) (manuscriptUpper_compatible hR edge) a U}
+  (hQ : EndMembers G φ edge (Native.Slice.Block.productStructure_compatible (Dart E))
+    (manuscriptUpper hR edge) (manuscriptUpper_compatible hR edge) hR a U Q)
+  (W : NativeCylindricalTestWindow hR)
+
+local notation "Λ" => JainFirst.Analysis.HilbertParameters
+
+attribute [local instance] compactFramesJetProper movingFramesFeatureBaseNormedGroup
+  movingFramesFeatureBaseNormedSpace movingFramesFeatureNormedSpace
+  movingFramesFeatureDerivativeNormedSpace movingFramesJetNormedSpace movingFramesJetProper
+  movingFramesTraceAtlas movingFramesTraceManifold
+
+
+/-- The actual nine-case retained continuity certificate yields the
+complete phase predecessor on that same original retained value.
+The branch proof transfers certificates pointwise and does not
+construct or replace the retained value. -/
+theorem paperRetainedIsContinuous_phasePredecessor
+    (ordinaryAxes : Dart E → Vec3) {ε : ℝ}
+    (F : TrineAmbient.TrineKleinHilbertHeightFamily ε) (aL : Λ)
+    (δ : ℝ) (hδ : 0 ≤ δ)
+    (problem : PaperContinuation hQ W ordinaryAxes F aL)
+    (T : RetainedPaperFrames hQ W ordinaryAxes F aL δ problem)
+    (h : PaperRetainedIsContinuous hQ W ordinaryAxes F aL δ problem T) :
+    PaperPhasePredecessor hQ W ordinaryAxes F aL δ hδ problem T := by
+  cases problem with
+  | ordinary Pm Pp s Kf =>
+      exact fun b ↦ retainedCompactIsContinuous_phasePredecessor (T b) hδ (h b)
+  | compactPhysical i Kf =>
+      exact fun b ↦ retainedCompactIsContinuous_phasePredecessor (T b) hδ (h b)
+  | compactFinal i Kf =>
+      exact fun b ↦ retainedCompactIsContinuous_phasePredecessor (T b) hδ (h b)
+  | ordinaryToIncoming Pord s Kf =>
+      exact fun b ↦ retainedCompactIsContinuous_phasePredecessor (T b) hδ (h b)
+  | incomingToOrdinary Pord s Kf =>
+      exact fun b ↦ retainedCompactIsContinuous_phasePredecessor (T b) hδ (h b)
+  | selectedCompact pminus pplus i Kf =>
+      exact fun b ↦ retainedCompactIsContinuous_phasePredecessor (T b) hδ (h b)
+  | ordinaryToSelectedIncoming Pord s p Kf =>
+      exact fun b ↦ retainedCompactIsContinuous_phasePredecessor (T b) hδ (h b)
+  | selectedIncomingToOrdinary Pord s p Kf =>
+      exact fun b ↦ retainedCompactIsContinuous_phasePredecessor (T b) hδ (h b)
+  | selectedMoving s he p bCyl forward Kf =>
+      exact fun b ↦ retainedMovingIsContinuous_phasePredecessor (T b) hδ (h b)
+
+/-- Complete physical phase slices on the exact original retained
+family already certified by the equation-continuity predecessor.
+All nine paper cases use that same family at the same original weight. -/
+def equationRetainedPaperPhaseContract
+    (ordinaryAxes : Dart E → Vec3) {ε : ℝ}
+    (F : TrineAmbient.TrineKleinHilbertHeightFamily ε) (aL : Λ)
+    {δ : ℝ} (hδ : 0 ≤ δ)
+    (problem : PaperContinuation hQ W ordinaryAxes F aL) :
+    PaperPhaseContract hQ W ordinaryAxes F aL δ hδ problem
+      (continuousRetainedPaperFrames hQ W ordinaryAxes F aL hδ problem) := by
+  let T := continuousRetainedPaperFrames hQ W ordinaryAxes F aL hδ problem
+  have hT : PaperRetainedIsContinuous hQ W ordinaryAxes F aL δ problem T :=
+    continuousRetainedPaperFrames_continuous hQ W ordinaryAxes F aL hδ problem
+  exact paperPhaseContract hQ W ordinaryAxes F aL δ hδ problem T
+    (paperRetainedIsContinuous_phasePredecessor hQ W ordinaryAxes F aL δ hδ problem T hT)
+
+/-- The actual published predecessor supplies the complete phase-slice
+output on its certified retained original paper family, without any
+additional phase or feature-continuity hypothesis. -/
+theorem nonempty_equationRetainedPaperPhaseContract
+    (ordinaryAxes : Dart E → Vec3) {ε : ℝ}
+    (F : TrineAmbient.TrineKleinHilbertHeightFamily ε) (aL : Λ)
+    {δ : ℝ} (hδ : 0 ≤ δ)
+    (problem : PaperContinuation hQ W ordinaryAxes F aL) :
+    Nonempty (PaperPhaseContract hQ W ordinaryAxes F aL δ hδ problem
+      (continuousRetainedPaperFrames hQ W ordinaryAxes F aL hδ problem)) :=
+  ⟨equationRetainedPaperPhaseContract hQ W ordinaryAxes F aL hδ problem⟩
+
+end Paper
+
 end JainFirst.Unconditional.ContinuationPhysicalPhase
