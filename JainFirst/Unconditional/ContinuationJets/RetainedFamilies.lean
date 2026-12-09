@@ -2,6 +2,7 @@ module
 
 public import JainFirst.Unconditional.ContinuationJets.CoherentFamilies
 public import JainFirst.Unconditional.ContinuationBreakingFrames.Paper
+public import JainFirst.Unconditional.CrossBlock.Compactness.Cylinder
 
 /-!
 # Both signs of the same retained continuation frames
@@ -118,7 +119,7 @@ theorem movingPhysicalJets_of_upgrades
     (hNegative : NegativeJetUpgrade K lower upper)
     (hPositive : PositiveJetUpgrade K lower upper) : MovingPhysicalJets T := by
   have hi : Isometry (cobordismFixedBoundary_fullAmbientInclusion D) :=
-    CrossBlock.Confined.cobordismFixedBoundary_fullAmbientInclusion_isometry D
+    JainFirst.Unconditional.CrossBlock.Confined.cobordismFixedBoundary_fullAmbientInclusion_isometry D
   exact ⟨fun input x y w u ↦ negativeFamilyPhysicalJets
       (T.negative input x y w u).toNegativeBreakingFrames hδ hi hCentral hNegative,
     fun output x y w u ↦ positiveFamilyPhysicalJets
