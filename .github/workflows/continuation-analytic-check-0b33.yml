@@ -1,0 +1,170 @@
+name: Continuation five-owner analytic strict diagnostics 0b33
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [codex/continuation-phase-analytic-validation-0b33]
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: continuation-analytic-five-0b33-${{ github.ref }}-v1
+  cancel-in-progress: false
+
+jobs:
+  fresh-five-owner-diagnostic:
+    if: github.repository == 'gexahedron/unit-vector-flows-lean' && github.ref == 'refs/heads/codex/continuation-phase-analytic-validation-0b33'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 330
+    env:
+      CONTRIBUTION: ci/lean/diagnostics/continuation-physical-phase-analytic-0b33.json
+      NATIVE_CONTRIBUTION: ci/lean/diagnostics/continuation-physical-phase-native-core-0b33.json
+      EVIDENCE_STATE: .phase-analytic-state-0b33
+    steps:
+      - uses: actions/checkout@v4
+        id: checkout
+        timeout-minutes: 5
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Bind exact event source before any setup or build
+        id: initialize
+        timeout-minutes: 2
+        run: |
+          set -euo pipefail
+          mkdir -p "$EVIDENCE_STATE/logs"
+          python3 tools/lean/continuation_analytic_evidence_0b33.py init \
+            2>&1 | tee "$EVIDENCE_STATE/logs/initialize.log"
+      - uses: actions/setup-python@v5
+        timeout-minutes: 5
+        with:
+          python-version: '3.12'
+      - name: Reserve swap for the serialized proof worker
+        timeout-minutes: 2
+        run: |
+          set -euo pipefail
+          {
+            test ! -e /mnt/jain-analytic-five-swap-0b33
+            sudo fallocate -l 8G /mnt/jain-analytic-five-swap-0b33
+            sudo chmod 600 /mnt/jain-analytic-five-swap-0b33
+            sudo mkswap /mnt/jain-analytic-five-swap-0b33
+            sudo swapon /mnt/jain-analytic-five-swap-0b33
+          } 2>&1 | tee "$EVIDENCE_STATE/logs/swap.log"
+      - name: Install the pinned Lean toolchain
+        timeout-minutes: 15
+        run: |
+          set -euo pipefail
+          {
+            curl --proto '=https' --tlsv1.2 -sSf \
+              https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh \
+              -o /tmp/jain-analytic-five-elan-init-0b33.sh
+            sh /tmp/jain-analytic-five-elan-init-0b33.sh -y --default-toolchain none
+            echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+            "$HOME/.elan/bin/elan" toolchain install "$(cat lean-toolchain)"
+          } 2>&1 | tee "$EVIDENCE_STATE/logs/toolchain.log"
+      - name: Compute compatible cache identity
+        id: cache-key
+        timeout-minutes: 2
+        run: |
+          set -euo pipefail
+          python3 tools/lean/ci.py key | tee "$EVIDENCE_STATE/cache-key.txt"
+          echo "key=$(cat "$EVIDENCE_STATE/cache-key.txt")" >> "$GITHUB_OUTPUT"
+      - name: Plan the five exact owners and their genuine exhaustive audit
+        id: plan
+        timeout-minutes: 3
+        run: |
+          set -euo pipefail
+          {
+            python3 tools/lean/ci.py plan --contribution "$CONTRIBUTION"
+            python3 tools/lean/continuation_analytic_evidence_0b33.py scope
+          } 2>&1 | tee "$EVIDENCE_STATE/logs/initial-plan.log"
+      - name: Restore compatible incremental artifacts
+        id: cache
+        timeout-minutes: 12
+        uses: actions/cache/restore@v4
+        with:
+          path: .lean-ci/cache
+          key: phase-0b33-${{ steps.cache-key.outputs.key }}-analytic-five-${{ github.sha }}-${{ github.run_attempt }}
+          restore-keys: |
+            phase-0b33-${{ steps.cache-key.outputs.key }}-analytic-five-
+            phase-0b33-${{ steps.cache-key.outputs.key }}-native-core-
+            phase-0b33-${{ steps.cache-key.outputs.key }}-
+            lean-v1-46bc52e7df9951794fac271d46a5013a-8dff0128950400292d98f16e584be93e058ac31e-1
+            lean-v1-${{ steps.cache-key.outputs.key }}-
+      - name: Bootstrap an actual cache miss through the unchanged pinned producer
+        id: bootstrap
+        if: steps.cache.outcome == 'success' && steps.cache.outputs.cache-matched-key == ''
+        timeout-minutes: 35
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RESTORED_ACTIONS_CACHE_KEY: ${{ steps.cache.outputs.cache-matched-key }}
+        run: |
+          set -euo pipefail
+          {
+            python3 tools/lean/ci.py plan --contribution "$NATIVE_CONTRIBUTION"
+            cp .lean-ci/plan.json "$EVIDENCE_STATE/bootstrap-plan.json"
+            python3 tools/lean/continuation_native_core_evidence_0b33.py scope
+            timeout --signal=TERM --kill-after=90s 30m \
+              python3 tools/lean/continuation_native_core_evidence_0b33.py bootstrap
+          } 2>&1 | tee "$EVIDENCE_STATE/logs/bootstrap.log"
+      - name: Restore locked packages and official mathlib cache
+        id: packages
+        timeout-minutes: 15
+        run: |
+          set -euo pipefail
+          {
+            lake --keep-toolchain env true
+            lake exe cache get
+            git diff --exit-code -- lean-toolchain lakefile.toml lake-manifest.json
+          } 2>&1 | tee "$EVIDENCE_STATE/logs/packages.log"
+      - name: Regenerate and bind the actual focused plan after any bootstrap
+        timeout-minutes: 3
+        run: |
+          set -euo pipefail
+          {
+            python3 tools/lean/ci.py plan --contribution "$CONTRIBUTION"
+            python3 tools/lean/continuation_analytic_evidence_0b33.py scope
+          } 2>&1 | tee "$EVIDENCE_STATE/logs/focused-plan.log"
+      - name: Incremental dependencies then unchanged fresh five-owner and audit checks
+        id: build
+        timeout-minutes: 190
+        run: |
+          set -euo pipefail
+          timeout --signal=TERM --kill-after=90s 170m \
+            python3 tools/lean/ci.py build --plan .lean-ci/plan.json \
+              --jobs 1 --memory-mib 10000 --fresh \
+            2>&1 | tee "$EVIDENCE_STATE/logs/build.log"
+      - name: Package exact source and bounded actual progress even before a build exists
+        id: evidence
+        if: always() && steps.checkout.outcome == 'success' && hashFiles('.phase-analytic-state-0b33/initial.json') != ''
+        timeout-minutes: 10
+        env:
+          RESTORED_ACTIONS_CACHE_KEY: ${{ steps.cache.outputs.cache-matched-key }}
+          INITIALIZE_OUTCOME: ${{ steps.initialize.outcome }}
+          PLAN_OUTCOME: ${{ steps.plan.outcome }}
+          BOOTSTRAP_OUTCOME: ${{ steps.bootstrap.outcome }}
+          PACKAGES_OUTCOME: ${{ steps.packages.outcome }}
+          BUILD_OUTCOME: ${{ steps.build.outcome }}
+        run: python3 tools/lean/continuation_analytic_evidence_0b33.py pack
+      - name: Preserve compatible dependency progress after the worker has terminated
+        if: always() && steps.build.outcome != 'skipped' && steps.cache-key.outcome == 'success'
+        timeout-minutes: 10
+        uses: actions/cache/save@v4
+        with:
+          path: .lean-ci/cache
+          key: phase-0b33-${{ steps.cache-key.outputs.key }}-analytic-five-${{ github.sha }}-${{ github.run_attempt }}
+      - name: Upload the bounded packet including honest failures
+        if: always() && hashFiles('.phase-analytic-evidence-0b33/evidence.sha256') != ''
+        timeout-minutes: 10
+        uses: actions/upload-artifact@v4
+        with:
+          name: continuation-analytic-five-0b33-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            .phase-analytic-evidence-0b33/evidence.tar.gz
+            .phase-analytic-evidence-0b33/evidence.sha256
+            .phase-analytic-evidence-0b33/manifest.json
+          compression-level: 0
+          retention-days: 30
+          if-no-files-found: error
