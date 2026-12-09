@@ -2,6 +2,7 @@ module
 
 public import JainFirst.Unconditional.ContinuationBreakingFrames.Restored
 public import JainFirst.Floer.V4.PairExistence.SpatialStripOffsetEquation
+import all JainFirst.Floer.V4.PairExistence.SpatialStripOffsetEquation
 
 /-!
 # The weak equation of every restored continuation zero
