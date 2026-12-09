@@ -7,6 +7,8 @@ public import JainFirst.Floer.V4.PairExistence.StripProductTransportTailC1
 public import JainFirst.Native.StripAnalysis.TailChartReadout
 public import JainFirst.Pairwise.CobordismFixedBoundaryFrameMatrixProfile
 import all JainFirst.Floer.V4.PairExistence.StripProductTransport
+import all JainFirst.Floer.StripDomain
+import all Mathlib.Geometry.Manifold.IsManifold.Basic
 
 /-!
 # Actual fixed-strip first jets used by compact continuation splices
@@ -170,7 +172,7 @@ theorem exists_straightenedEndpoint_rawProfile
     eventually_prod_principal_iff.mp
       ((tendsto_stripMap_of_constant_endFace vMap out hvFace).eventually
         (W.ψ.open_source.mem_nhds (hp ▸ W.hx)))
-  have hS : ((univ : Set ℝ) ×ˢ Width) = Floer.closedStrip := by
+  have hS : Set.prod (univ : Set ℝ) Width = Floer.closedStrip := by
     ext z
     simp [Floer.closedStrip]
   obtain ⟨B₀, hB₀, h₀⟩ := hJets 0
@@ -200,31 +202,44 @@ theorem exists_straightenedEndpoint_rawProfile
     cases out <;> simpa using h
   refine ⟨W.rate, W.rate_pos, fun d ↦ ?_⟩
   let χ (v : (Dart E → UnitSphere)) := ofLp (chordFlow P 1 0 v d : Vec3)
+  have hFlow : ContMDiff (sphereProductModel (Dart E)) (sphereProductModel (Dart E)) ∞
+      (fun v : Dart E → UnitSphere ↦ chordFlow P 1 0 v) :=
+    (chordFlow_contMDiff P (sphereProductForm_isSymplectic (Dart E)).isNondegenerate).comp
+      ((contMDiff_const (c := ((1 : ℝ), (0 : ℝ)))).prodMk contMDiff_id)
   have hχ : ContMDiff (sphereProductModel (Dart E)) 𝓘(ℝ, Fin 3 → ℝ) ∞ χ :=
-    contMDiff_unitSphere_raw.comp ((contMDiff_apply (i := d)).comp
-      ((chordFlow_contMDiff P (sphereProductForm_isSymplectic (Dart E)).isNondegenerate).comp
-        (contMDiff_const.prodMk contMDiff_id)))
+    contMDiff_unitSphere_raw.comp
+      ((contMDiff_apply (i := d) : ContMDiff (sphereProductModel (Dart E)) (𝓡 2) ∞
+        (fun v : Dart E → UnitSphere ↦ v d)).comp hFlow)
   have hχg : χ (g.val chordFinish) = ofLp (g.val chordStart d : Vec3) := by
-    dsimp [χ]
-    rw [← chord_eq_flow P (sphereProductForm_isSymplectic (Dart E)).isNondegenerate g chordFinish,
-      chordFlow_trans P (sphereProductForm_isSymplectic (Dart E)).isNondegenerate, chordFlow_self]
+    have hg : chordFlow P 1 0 (g.val chordFinish) = g.val chordStart := by
+      calc
+        chordFlow P 1 0 (g.val chordFinish) = C.back chordFinish.val (g.val chordFinish) :=
+          (back_eq_chordFlow C chordFinish.property _).symm
+        _ = g.val chordStart := straightC_chord C g chordFinish
+    exact congrArg (fun v : Dart E → UnitSphere ↦ ofLp (v d : Vec3)) hg
   have hχu : (χ ∘ stripMap vMap) =
       (fun z : Point ↦ ofLp (stripMap (C.straightC u.map) z d : Vec3)) := by
     funext z
     exact congrArg (fun v : (Dart E → UnitSphere) ↦ ofLp (v d : Vec3))
       (straightC_eq_finalFrame C u.map (stripParameter z.1, chordParameter z.2)).symm
+  have hχu_apply (z : Point) : χ (stripMap vMap z) =
+      ofLp (stripMap (C.straightC u.map) z d : Vec3) := congrFun hχu z
   obtain ⟨B', hB', h⟩ := exists_closedStrip_tail_C1_smoothReadout W.ψ
     (hp ▸ W.hx) (hp ▸ W.hcenter) χ hχ hv hρ hB hProfile
   refine ⟨B', hB', ?_⟩
-  simpa only [hχu, hχg, g] using h
+  simpa only [hχu, hχu_apply, hχg, g] using h
 
 /-- The raw point and the actual certified matrix, in a single finite feature map. -/
 def fixedStraightFeatures {x y : HamiltonianChord P L₀ L₁} (u : Strip P x y)
     (T : StripProductTransport (C.straightC u.map)) : C(Square, (Dart E → Fin 3 → ℝ) × (Dart E → M₃)) :=
-  ⟨fun q ↦ ((fun d ↦ ofLp (C.straightC u.map q d : Vec3)), T.matrixMap q),
-    (continuous_pi fun d ↦ (PiLp.continuous_ofLp 2 (fun _ : Fin 3 ↦ ℝ)).comp
-      (continuous_subtype_val.comp ((continuous_apply d).comp (C.straightC u.map).continuous))).prodMk
-      T.matrixMap.continuous⟩
+  ⟨fun q ↦ ((fun d ↦ ofLp (C.straightC u.map q d : Vec3)), T.matrixMap q), by
+    apply Continuous.prodMk
+    · apply continuous_pi
+      intro d
+      have hd : Continuous (fun q : Square ↦ (C.straightC u.map q d : Vec3)) :=
+        continuous_subtype_val.comp ((continuous_apply d).comp (C.straightC u.map).continuous)
+      exact (PiLp.continuous_ofLp 2 (fun _ : Fin 3 ↦ ℝ)).comp hd
+    · exact T.matrixMap.continuous⟩
 
 theorem contDiffOn_fixedStraightFeatures {x y : HamiltonianChord P L₀ L₁} (u : Strip P x y)
     (T : StripProductTransport (C.straightC u.map)) :

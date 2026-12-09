@@ -119,6 +119,7 @@ theorem jointSplicedMatrix_eq (ρ : RotationFamily D) {R : ℝ}
         hq₀, jointSpliceInput_eq Y κ Tu Tv c hN d z]
       rfl
 
+omit [Fintype D] in
 /-- Joint smoothness of the actual finite input from the jointly smooth
 raw preglue and the fixed smooth component transports. -/
 theorem contDiffOn_jointSpliceInput {N : ℝ} (hκ : ContDiff ℝ ∞ κ)
@@ -165,8 +166,9 @@ theorem contDiffOn_jointSplicedMatrix {N : ℝ} (hκ : ContDiff ℝ ∞ κ)
   have hMid := hFrame.comp (hm.contDiffOn (s := Ici N ×ˢ Floer.closedStrip))
     (fun p hp ↦ ⟨hp.1,(mid : ChordInterval).property⟩)
   have hTranspose : ContDiff ℝ ∞ (fun A : M₃ ↦ Aᵀ) := by
-    change ContDiff ℝ ∞ (fun A : M₃ ↦ fun i j ↦ A j i)
-    fun_prop
+    convert (transposeCLM.contDiff (n := ∞)) using 1
+    funext A
+    simp only [transposeCLM_apply]
   exact (((ρ.smooth d).comp (contDiff_snd.comp contDiff_snd)).contDiffOn.mul
     (hFrame.mul (hTranspose.comp_contDiffOn hMid))).mul contDiffOn_const
 

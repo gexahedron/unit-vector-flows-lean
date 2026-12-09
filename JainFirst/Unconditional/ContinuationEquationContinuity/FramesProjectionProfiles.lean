@@ -68,9 +68,9 @@ def boundedEdgeJetReadout (f : C(Square, X))
       (continuous_id.prodMk continuous_const) (fun _ ↦ t.property)
   have hCompact : IsCompact (K ×ˢ closedBall (0 : Point →L[ℝ] X) B) :=
     hK.prod (isCompact_closedBall _ _)
-  obtain ⟨C, hC⟩ := hCompact.exists_bound_of_continuousOn (f := H) hH.continuousOn
-  exact BoundedContinuousFunction.ofNormedAddCommGroup (H ∘ J) (hH.comp hJ) C
-    (fun s ↦ hC (J s) (edgeFeatureJet_mem f hVal hB t s))
+  have hBound := hCompact.exists_bound_of_continuousOn (f := H) hH.continuousOn
+  exact BoundedContinuousFunction.ofNormedAddCommGroup (H ∘ J) (hH.comp hJ) hBound.choose
+    (fun s ↦ hBound.choose_spec (J s) (edgeFeatureJet_mem f hVal hB t s))
 
 @[simp] theorem boundedEdgeJetReadout_apply (f : C(Square, X))
     (hf : ContDiffOn ℝ ∞ (stripMap f) Floer.closedStrip)

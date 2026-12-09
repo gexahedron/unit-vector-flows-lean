@@ -55,6 +55,7 @@ section Family
 variable
   (W : ∀ q : Q, FramedSectionAt K δ lower upper lowerBrane upperBrane input output A (centre q))
 
+omit [TopologicalSpace Q] in
 /-- The original compact feature maps, including the two complete chord
 faces, are controlled by their actual canonical physical jet backgrounds. -/
 theorem dist_features_le_dist_equationJetBackground (q r : Q) :
@@ -118,7 +119,7 @@ theorem continuousOn_gaugeNativeMap (hδ : 0 ≤ δ)
     (continuous_features_of_equationJetBackground W hBackground).comp continuous_subtype_val
   have hValue : Continuous (equationValueReader W' g) :=
     continuous_actualSourceGaugeValues G (W q₀).tube hδ (fun q ↦ (W q.val).tube)
-  rw [continuousOn_iff_continuous_restrict]
+  rw [continuousOn_iff_continuous_domRestrict]
   exact continuous_familyNativeMap W' g hFeatures hValue
     (fun p : N ×ˢ closedBall (0 : StripW1p δ (W q₀).planes 4) ρ ↦ p.val.1)
     (continuous_fst.comp continuous_subtype_val)

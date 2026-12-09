@@ -14,7 +14,7 @@ no replacement map, subsequence, stronger regularity or positive index is used.
 
 @[expose] public noncomputable section
 
-open Filter Function Manifold Set Topology
+open Filter Function Manifold Set TauCeti Topology
 open scoped ContDiff Manifold
 
 namespace JainFirst.Unconditional.ContinuationEquationContinuity
@@ -49,6 +49,8 @@ variable {input : C(ChordInterval, M)} {x y : HamiltonianChord P L₀ L₁}
   (C : ChordFlowCoordinates P L₀ L₁ x.val V)
   (w : ContinuationStrip K lower upper input x.val) (u : Strip P x y)
   {N : ℝ} (B : NegativeBreakingPreglueAt C w u N)
+
+include B
 
 /-- Joint continuity of the physical negative preglue formula, including both
 boundary lines and both seams of the moving splice window. -/
@@ -121,6 +123,8 @@ variable {output : C(ChordInterval, M)} {x y : HamiltonianChord P L₀ L₁}
   (C : ChordFlowCoordinates P L₀ L₁ x.val V)
   (w : ContinuationStrip K lower upper x.val output) (u : Strip P y x)
   {N : ℝ} (B : PositiveBreakingPreglueAt C w u N)
+
+include B
 
 /-- Joint continuity of the physical positive preglue formula across the
 whole closed strip, including its two moving seams. -/

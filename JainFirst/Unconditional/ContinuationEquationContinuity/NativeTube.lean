@@ -85,6 +85,7 @@ section CompactValues
 
 variable {P₀ P₁ : Bool → ℝ → Submodule ℝ E}
 
+omit [ProperSpace E] [IsManifold I ∞ M] in
 /-- The actual compactified value difference is controlled by the original
 bounded value reader, even across different genuine boundary trace spaces. -/
 theorem dist_compactValues_le_dist_fullValues

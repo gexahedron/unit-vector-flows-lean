@@ -2,6 +2,7 @@ module
 
 public import JainFirst.Unconditional.ContinuationEquationContinuity.PreglueJointSmooth
 public import JainFirst.Unconditional.ContinuationBreakingPreglue.Main
+import all JainFirst.Floer.StripDomain
 
 /-!
 # Joint smoothness of the actual continuation preglues
@@ -43,6 +44,8 @@ variable {input : C(ChordInterval, M)} {x y : HamiltonianChord P L₀ L₁}
   (w : ContinuationStrip K lower upper input x.val) (u : Strip P x y)
   {N : ℝ} (B : NegativeBreakingPreglueAt C w u N)
 
+include B
+
 /-- Joint smoothness on the entire original negative neck ray and closed
 physical strip, for the literal negative preglue formula. -/
 theorem contMDiffOn_negativeFormula_joint :
@@ -57,7 +60,8 @@ theorem contMDiffOn_negativeFormula_joint :
       (fun p ↦ C.straight u.map (z p + (r p, 0))) (Ici N ×ˢ Floer.closedStrip) :=
     (C.straight_smooth u.map u.smooth).comp
       (hz.add (hr.prodMk contDiff_const)).contMDiff.contMDiffOn
-      (fun p hp ↦ ⟨mem_univ _, by simpa only [z, Prod.snd_add, add_zero] using hp.2⟩)
+      (fun p hp ↦ ⟨mem_univ _, by
+        simpa only [z, Prod.snd_add, add_zero] using hp.2⟩)
   have hw : ContMDiffOn 𝓘(ℝ, ℝ × Point) I ∞
       (fun p ↦ C.straight w.map (z p - (r p, 0))) (Ici N ×ˢ Floer.closedStrip) :=
     (C.straight_smooth w.map w.smooth).comp
@@ -103,6 +107,8 @@ variable {output : C(ChordInterval, M)} {x y : HamiltonianChord P L₀ L₁}
   (w : ContinuationStrip K lower upper x.val output) (u : Strip P y x)
   {N : ℝ} (B : PositiveBreakingPreglueAt C w u N)
 
+include B
+
 /-- Joint smoothness on the entire original positive neck ray and closed
 physical strip, for the literal positive preglue formula. -/
 theorem contMDiffOn_positiveFormula_joint :
@@ -123,7 +129,8 @@ theorem contMDiffOn_positiveFormula_joint :
       (fun p ↦ C.straight u.map (z p - (r p, 0))) (Ici N ×ˢ Floer.closedStrip) :=
     (C.straight_smooth u.map u.smooth).comp
       (hz.sub (hr.prodMk contDiff_const)).contMDiff.contMDiffOn
-      (fun p hp ↦ ⟨mem_univ _, by simpa only [z, Prod.snd_sub, sub_zero] using hp.2⟩)
+      (fun p hp ↦ ⟨mem_univ _, by
+        simpa only [z, Prod.snd_sub, sub_zero] using hp.2⟩)
   have hneck : ∀ p : ℝ × Point, p ∈ Ici N ×ˢ Floer.closedStrip → |(z p).1| ≤ 2 →
       C.straight w.map (z p + (r p, 0)) ∈ C.chart.source ∧
       C.straight u.map (z p - (r p, 0)) ∈ C.chart.source ∧

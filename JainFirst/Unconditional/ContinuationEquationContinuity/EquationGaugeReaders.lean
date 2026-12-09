@@ -70,6 +70,7 @@ def sourceGaugeValueReader (q : G.neighborhood) :
     StripW1p δ (planes q₀) 4 →L[ℝ] (Point →ᵇ E) :=
   (BoundedContinuousFunction.applyCLM (sourceGaugeValueField G q)).comp T₀.fullBoundedValue
 
+omit [CompleteSpace E] in
 theorem continuous_sourceGaugeValueReader : Continuous (sourceGaugeValueReader G T₀) :=
   (BoundedContinuousFunction.applyCLM.continuous.comp
     (continuous_sourceGaugeValueField G)).clm_comp continuous_const
