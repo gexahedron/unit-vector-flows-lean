@@ -1,0 +1,7 @@
+# Longitudinal cutoff and completed operator defect
+
+This uncompiled two-theorem source removes the fixed three-piece cutoff restriction from the existing product-rule estimate. It accepts the actual supplied smooth scalar cutoff with its genuine support, value and derivative bounds. On the comparison region it reuses the production full-symbol product rule; outside the closed support, the localized field and both frame derivatives are zero. The coefficient fields may already include the original smooth/directional weight corrections.
+
+The second theorem turns that full raw-symbol error into a norm bound for the completed operator commutator at the same supplied weight and the same boundary spaces. It uses the original three-slot raw source norm and the existing actual fibre transport formula. No weighted-translation isometry, discarded frame derivative, completed inverse or whole-operator Fredholm hypothesis is used.
+
+These are required adapters for the already proved exact-central cutoffs and the original coefficient realizations. They do not supply a local geometric comparison as an assumption for closing the action: the actual local comparisons remain the separately recorded central and whole ordinary half-strip theorems. The action `continuation-maps--breaking-sliced-inverse` remains Open. Compilation, exhaustive actual-origin audit and independent rendered-contract review are pending.
