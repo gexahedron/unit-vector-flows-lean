@@ -1,0 +1,140 @@
+name: Homotopy end-breaking preglue checks 158e49
+
+on:
+  push:
+    branches: [codex/homotopy-end-breaking-preglue-20261210-158e49]
+    paths:
+      - 'JainFirst/Unconditional/HomotopyEndBreakingPreglue/**'
+      - 'ci/lean/contributions/homotopy-end-breaking-preglue-20261210-158e49.json'
+      - 'tools/lean/homotopy_end_preglue_evidence_158e49.py'
+      - '.github/workflows/homotopy-end-preglue-check-158e49.yml'
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: homotopy-end-preglue-158e49-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  original-three-roots:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 330
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install the exact official Lean runtime
+        shell: bash
+        run: |
+          set -euo pipefail
+          JAIN_ARCHIVE="$RUNNER_TEMP/lean-homotopy-158e49.tar.zst"
+          JAIN_RUNTIME="$RUNNER_TEMP/lean-homotopy-158e49"
+          mkdir -p "$JAIN_RUNTIME"
+          curl --proto '=https' --tlsv1.2 --fail --location --retry 3 https://github.com/leanprover/lean4/releases/download/v4.36.0/lean-4.36.0-linux.tar.zst -o "$JAIN_ARCHIVE"
+          python3 - "$JAIN_ARCHIVE" <<'PY'
+          import hashlib, sys
+          from pathlib import Path
+          p = Path(sys.argv[1])
+          with p.open('rb') as f:
+              digest = hashlib.file_digest(f, 'sha256').hexdigest()
+          if p.stat().st_size != 607649028 or digest != '2b7ab1ed8b92d2e6abfaf41344823b510064dbc9c0260cac73eb496ab2dea6eb':
+              raise SystemExit('Official runtime archive mismatch')
+          PY
+          tar --zstd -xf "$JAIN_ARCHIVE" --strip-components=1 -C "$JAIN_RUNTIME"
+          echo "$JAIN_RUNTIME/bin" >> "$GITHUB_PATH"
+          rm "$JAIN_ARCHIVE"
+      - name: Bind the original proof and unchanged common controllers
+        run: |
+          python3 -m py_compile tools/lean/homotopy_end_preglue_evidence_158e49.py
+          python3 tools/lean/homotopy_end_preglue_evidence_158e49.py scope
+      - name: Check disk headroom before restoring the complete donor
+        run: |
+          python3 - <<'PY'
+          import json, shutil
+          from pathlib import Path
+          free = shutil.disk_usage('.').free
+          record = {'available_bytes': free, 'minimum_free_bytes': 20 * 1024**3,
+                    'purpose': 'Capacity guard before the pinned donor download and staged common restore'}
+          Path('.lean-ci/pre-restore-resources.json').write_text(json.dumps(record, indent=2) + '\n')
+          if free < record['minimum_free_bytes']:
+              raise SystemExit('Insufficient disk reserve for the complete pinned donor; no restore started')
+          PY
+      - name: Authenticate and restore the complete pinned main checkpoint
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RESTORED_ACTIONS_CACHE_KEY: ''
+        run: python3 tools/lean/continuation_class_constancy_577a_bootstrap.py
+      - name: Restore additional progress from this contribution
+        id: scoped-cache
+        uses: actions/cache/restore@v4
+        with:
+          path: .lean-ci/cache
+          key: homotopy-end-preglue-158e49-46bc52e7df9951794fac271d46a5013a-${{ github.sha }}-${{ github.run_attempt }}
+          restore-keys: |
+            homotopy-end-preglue-158e49-46bc52e7df9951794fac271d46a5013a-
+      - name: Restore locked package sources and official mathlib cache
+        run: |
+          lake --keep-toolchain env true
+          lake exe cache get
+          git diff --exit-code -- lean-toolchain lakefile.toml lake-manifest.json
+      - name: Reserve bounded disposable swap for the serialized proof worker
+        run: |
+          python3 - <<'PY'
+          import json, os, shutil, subprocess
+          from pathlib import Path
+          directory = Path(os.environ['RUNNER_TEMP'])
+          gib = 1024**3
+          available = shutil.disk_usage(directory).free
+          amount = min(4, max(0, available // gib - 8))
+          record = {'available_bytes': available, 'swap_gib': amount, 'reserved_for_build_gib': 8,
+                    'meminfo_before': Path('/proc/meminfo').read_text()}
+          if amount:
+              swap = directory / 'jain-homotopy-preglue-158e49.swap'
+              if swap.exists():
+                  raise SystemExit('Refusing to overwrite an existing swap file')
+              for command in (['sudo', 'fallocate', '-l', str(amount * gib), str(swap)],
+                              ['sudo', 'chmod', '600', str(swap)], ['sudo', 'mkswap', str(swap)],
+                              ['sudo', 'swapon', str(swap)]):
+                  subprocess.run(command, check=True)
+          Path('.lean-ci/runner-resources.json').write_text(json.dumps(record, indent=2) + '\n')
+          PY
+      - name: Check Generic first for early compiler diagnostics
+        id: generic
+        timeout-minutes: 80
+        run: |
+          python3 tools/lean/ci.py plan --module JainFirst.Unconditional.HomotopyEndBreakingPreglue.Generic --output .lean-ci/generic-plan.json
+          timeout --signal=TERM --kill-after=30s 75m python3 tools/lean/ci.py build --plan .lean-ci/generic-plan.json --jobs 1 --memory-mib 10000
+      - name: Build and freshly check all original implementation and audit roots
+        id: build
+        timeout-minutes: 215
+        run: timeout --signal=TERM --kill-after=30s 210m python3 tools/lean/ci.py build --plan .lean-ci/homotopy-original-plan.json --jobs 1 --memory-mib 10000 --fresh
+      - name: Package exact source and complete scoped compiler evidence
+        id: evidence
+        if: always()
+        env:
+          SCOPED_CACHE_KEY: ${{ steps.scoped-cache.outputs.cache-matched-key }}
+        run: python3 tools/lean/homotopy_end_preglue_evidence_158e49.py pack
+      - name: Upload source, outputs, receipts and full logs
+        if: always() && steps.evidence.outcome == 'success'
+        uses: actions/upload-artifact@v4
+        with:
+          name: homotopy-end-preglue-158e49-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            .homotopy-end-preglue-evidence-158e49/evidence.tar.gz
+            .homotopy-end-preglue-evidence-158e49/evidence.sha256
+            .homotopy-end-preglue-evidence-158e49/manifest.json
+          compression-level: 0
+          retention-days: 30
+          if-no-files-found: error
+      - name: Preserve compatible dependency progress
+        if: always() && steps.generic.outcome != 'skipped'
+        uses: actions/cache/save@v4
+        with:
+          path: .lean-ci/cache
+          key: homotopy-end-preglue-158e49-46bc52e7df9951794fac271d46a5013a-${{ github.sha }}-${{ github.run_attempt }}
