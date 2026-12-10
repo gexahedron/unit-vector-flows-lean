@@ -96,13 +96,29 @@ class AuditFormats(unittest.TestCase):
             path.write_bytes(raw if raw is not None else fixture(short))
             return R.check_audit(path, fmt, EXPECTED[fmt["module"]], maximum)
 
-    def test_all_six_layouts_and_69_checks(self):
+    def test_all_six_layouts_and_70_checks(self):
         results = [self.check_fixture(short) for short in FORMATS]
         self.assertEqual(sum(r["origin_count"] for r in results), 38)
         contracts = [c for result in results for c in result["contracts"]]
-        self.assertEqual(len(contracts), 69)
-        self.assertEqual(len({c["head"] for c in contracts}), 66)
+        self.assertEqual(len(contracts), 70)
+        self.assertEqual(len({c["head"] for c in contracts}), 67)
         self.assertTrue(all(result["private_count"] > 0 for result in results))
+
+    def test_positive_packet_head_keeps_full_type_and_owned_origin(self):
+        value = self.check_fixture("MovingAudit")
+        name = "JainFirst.Unconditional.RelativeContinuationFredholm.exists_retainedMovingCoefficientPacket_native_fredholm_onto"
+        contract = next(row for row in value["contracts"] if row["head"] == name)
+        self.assertEqual(contract["actual_origin"], R.PREFIX + "MovingAttachment")
+        self.assertEqual(contract["expected_kind"], "theorem")
+        self.assertEqual(contract["complete_type"], "Expr.const Name[" + name + "] []")
+        self.assertEqual(len(value["contracts"]), 30)
+
+    def test_missing_positive_packet_head_fails_with_recomputed_counts(self):
+        name = "JainFirst.Unconditional.RelativeContinuationFredholm.exists_retainedMovingCoefficientPacket_native_fredholm_onto"
+        def change(rows):
+            rows[:] = [row for row in rows if row["name"] != name]
+        with self.assertRaisesRegex(R.VerificationError, "Missing expected required head"):
+            self.check_fixture("MovingAudit", fixture("MovingAudit", change))
 
     def test_indexed_identity_head_keeps_full_type_and_actual_origin(self):
         value = self.check_fixture("MovingRegularAttachmentAudit")
@@ -301,6 +317,14 @@ class DisabledExecution(unittest.TestCase):
         request["expected_scope"]["sorted_plan_roots"].remove(peer)
         del request["unchanged_sources"]["git_blobs"][R.root_stem(peer) + ".lean"]
         with self.assertRaisesRegex(R.VerificationError, "Wrong exact43 contribution scope"):
+            R.validate_request(request, INVENTORY_RAW)
+
+    def test_old_69_check_scope_cannot_drop_positive_packet_head(self):
+        request = copy.deepcopy(REQUEST)
+        request["enabled"] = True
+        request["expected_scope"]["required_checks"] = 69
+        request["expected_scope"]["distinct_required_heads"] = 66
+        with self.assertRaisesRegex(R.VerificationError, "Expected-head totals differ"):
             R.validate_request(request, INVENTORY_RAW)
 
     def test_changed_controller_is_rejected(self):

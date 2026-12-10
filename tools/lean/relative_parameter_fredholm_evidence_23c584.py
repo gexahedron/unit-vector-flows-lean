@@ -26,7 +26,7 @@ REPO_ID = 1477884363
 ACTION = "continuation-analysis--parameter-fredholm"
 SCHEMA = "jain-lean-checkpoint-v1"
 STD3 = {"propext", "Classical.choice", "Quot.sound"}
-INVENTORY_SHA = "075cb4a38ae9b0ec838a2c014970ac158b5d75b1db7307aec05dc047c962d7e7"
+INVENTORY_SHA = "4cfcfe8c1c25377a83cb562b06fc1bb400ed5ae5bbee568077b6261491d83f13"
 CONTROLLERS = {
     "tools/lean/ci.py": "e54aab6a61d786c96d0ea94301f92240e4296ae5",
     "tools/lean/lean_gate.py": "6ca3bf0ddf9629f721a4c1c494534d33da641d4b",
@@ -37,7 +37,7 @@ PREFIX = "JainFirst.Unconditional.RelativeContinuationFredholm."
 AUDIT_COUNTS = {
     PREFIX + "RawSectionAudit": (1, 12),
     PREFIX + "CompactAudit": (16, 1),
-    PREFIX + "MovingAudit": (15, 29),
+    PREFIX + "MovingAudit": (15, 30),
     PREFIX + "CompactSelectedAudit": (1, 5),
     PREFIX + "CompactCylindricalAudit": (1, 3),
     PREFIX + "MovingRegularAttachmentAudit": (4, 19),
@@ -177,7 +177,7 @@ def validate_request(request, inventory_raw):
     require(scope["sorted_plan_roots"] == roots and scope["base"] is None
             and scope["comparison_base"] is None and scope["whole_project"] is False
             and scope["changed_paths"] == [], "Unexpected plan route")
-    require(scope["required_checks"] == 69 and scope["distinct_required_heads"] == 66,
+    require(scope["required_checks"] == 70 and scope["distinct_required_heads"] == 67,
             "Expected-head totals differ")
     pins = request["unchanged_sources"]["git_blobs"]
     expected_paths = {root_stem(m) + ".lean" for m in roots} | set(CONFIGS) \
@@ -211,9 +211,9 @@ def validate_request(request, inventory_raw):
         origins += fmt["expected_origins"]
     require(len(origins) == 38 and set(origins) == set(implementations),
             "Incomplete actual-origin coverage")
-    require(len(total_heads) == 69 and len(set(total_heads)) == 66
+    require(len(total_heads) == 70 and len(set(total_heads)) == 67
             and set(total_heads) == set(inventory["distinct_heads"]),
-            "Wrong69/66 expected-head inventory")
+            "Wrong70/67 expected-head inventory")
     require(set(request["audit_inventory"]["recursive_axioms_allowed"]) == STD3,
             "Axiom allowance changed")
     compiler = request["expected_compiler"]
@@ -951,7 +951,7 @@ def verify_audits(request, inventory, store):
     by_head = collections.defaultdict(list)
     for record in all_contracts:
         by_head[record["head"]].append(record)
-    require(len(all_contracts) == 69 and len(by_head) == 66
+    require(len(all_contracts) == 70 and len(by_head) == 67
             and origins == set(request["expected_scope"]["implementation_roots"]),
             "Incomplete final required-head/origin evidence")
     for name, rows in by_head.items():
