@@ -1,0 +1,73 @@
+name: Publish reviewed compact-path arc metadata (e964)
+
+# The payload commit and request digest are filled only after root accepts the
+# complete local metadata comparison. This workflow stays on the tools branch.
+on:
+  push:
+    branches: [codex/compact-path-arcs-metadata-publisher-e964]
+    paths:
+      - '.github/workflows/compact-path-arcs-metadata-publisher-e964.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: compact-path-arcs-metadata-publisher-e964
+  cancel-in-progress: false
+
+jobs:
+  publish-new-metadata-branch:
+    if: github.repository == 'gexahedron/unit-vector-flows-lean' && github.ref == 'refs/heads/codex/compact-path-arcs-metadata-publisher-e964' && github.event_name == 'push' && !github.event.deleted
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      ARC_TOOLS_COMMIT: '__REVIEWED_PAYLOAD_COMMIT__'
+      ARC_REQUEST_SHA256: '__REVIEWED_REQUEST_SHA256__'
+    steps:
+      - name: Check out the exact reviewed publisher payload
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          repository: gexahedron/unit-vector-flows-lean
+          ref: '__REVIEWED_PAYLOAD_COMMIT__'
+          path: publisher-tools
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /tools/publication/compact-path-arcs-e964/
+      - name: Check out the immutable merged proof base
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          repository: gexahedron/unit-vector-flows-lean
+          ref: 95d1e5e249c084461e946c0e86252306ee8b9422
+          path: candidate
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /AGENTS.md
+      - name: Assemble and compare exact metadata without credentials
+        run: >-
+          python3 -B publisher-tools/tools/publication/compact-path-arcs-e964/publish.py prepare
+          --tools "$GITHUB_WORKSPACE/publisher-tools"
+          --repo "$GITHUB_WORKSPACE/candidate"
+          --state "$RUNNER_TEMP/arc-metadata-e964-${{ github.run_id }}-${{ github.run_attempt }}"
+      - name: Recheck sealed bytes and normally push a new branch only
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: >-
+          python3 -B publisher-tools/tools/publication/compact-path-arcs-e964/publish.py publish
+          --tools "$GITHUB_WORKSPACE/publisher-tools"
+          --repo "$GITHUB_WORKSPACE/candidate"
+          --state "$RUNNER_TEMP/arc-metadata-e964-${{ github.run_id }}-${{ github.run_attempt }}"
+      - name: Preserve bounded preparation diagnostics in the run log
+        if: always()
+        run: |
+          python3 -B - <<'PY'
+          import os
+          from pathlib import Path
+          state = Path(os.environ['RUNNER_TEMP']) / ('arc-metadata-e964-' + os.environ['GITHUB_RUN_ID'] + '-' + os.environ['GITHUB_RUN_ATTEMPT'])
+          for name in ('publisher-dry-run.stderr', 'publisher-apply.stderr', 'builder.stdout', 'builder.stderr', 'independent-comparison.stderr'):
+              path = state / name
+              if path.is_file():
+                  print(name + ':')
+                  print(path.read_bytes()[:16384].decode('utf-8', errors='replace'))
+          PY
