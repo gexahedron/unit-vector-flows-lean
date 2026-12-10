@@ -1,4 +1,4 @@
-name: Read bounded parameter Fredholm diagnostics 23c584
+name: Read exact final42 failed diagnostics 23c584
 
 on:
   push:
@@ -18,26 +18,30 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
-      - name: Verify the completed fixed attempt and stream bounded diagnostics
+      - name: Verify the fixed diagnostic ZIP and recover complete current compiler output
         env:
           GH_TOKEN: ${{ github.token }}
           GH_HOST: github.com
         run: |
           python3 - <<'PY'
-          import hashlib, json, os, re, subprocess
+          import hashlib, json, os, re, stat, subprocess, tempfile, zipfile
           from collections import deque
           from pathlib import Path
           
           REPOSITORY = "gexahedron/unit-vector-flows-lean"
           REPOSITORY_ID = 1477884363
-          RUN_ID = 48557256208
+          RUN_ID = 48578169098
           ATTEMPT = 1
-          JOB_ID = 149189729371
-          SOURCE = "591bed0c07797b6c55d79e1bf1d9e8f533b12568"
-          PROOF_PARENT = "78dfa66c2bf91e9db112424c25dafc7cb39e5c79"
+          JOB_ID = 149264229927
+          SOURCE = "677a9aed8b042da1d80f723ba222b1a40999d3b9"
+          PROOF_PARENT = "5b631bfd1b41d27576d5ade59a52defca1bcaf21"
           WORKFLOW = ".github/workflows/relative-parameter-fredholm-validation-23c584.yml"
-          WORKFLOW_BLOB = "e7a79add056b97ee94f989224aa81adbf6284018"
+          WORKFLOW_BLOB = "7be7cc54e75b0c053bdf5423e906aa2361ed9017"
           WORKFLOW_ID = 448439328
+          ARTIFACT_ID = 16423219545
+          ARTIFACT_BYTES = 15592
+          ARTIFACT_SHA256 = "4f16a8581994c8c81b27725b31cc4c6b2f3e0bd8d3bfd0b1f5171485900020ee"
+          MAX_INCREMENTAL = 128 * 1024**2
           MAX_STREAM = 256 * 1024**2
           MAX_CAPTURE = 1024**2
           MAX_LINE_PREFIX = 16384
@@ -49,6 +53,7 @@ jobs:
           SEVERITY = re.compile(r"^(?:warning|error)(?:\[[^\]\r\n]{0,128}\])?\s*:", re.I)
           LEAN_LOCATION = re.compile(r"^.*?\.lean:\d+(?::\d+)*:\s*(warning|error)\s*:", re.I)
           EXCEPTION = re.compile(r"^[A-Za-z_][A-Za-z0-9_.]*(?:Error|Exception):")
+          TIMESTAMP_BYTES = re.compile(rb"^\d{4}-\d{2}-\d{2}T[0-9:.]+Z ")
           
           def api(path):
               command = ["gh", "api", "--method", "GET", f"repos/{REPOSITORY}/{path}"]
@@ -75,7 +80,76 @@ jobs:
                   return "error"
               return None
           
-          def scan_log(stream):
+          
+          def read_diagnostic_packet():
+              meta = api(f"actions/artifacts/{ARTIFACT_ID}")
+              assert meta["id"] == ARTIFACT_ID and meta["size_in_bytes"] == ARTIFACT_BYTES
+              assert meta["name"] == "relative-parameter-fredholm-current-diagnostics-23c584-1"
+              assert meta["digest"] == "sha256:" + ARTIFACT_SHA256 and not meta["expired"]
+              assert meta["workflow_run"]["id"] == RUN_ID
+              assert meta["workflow_run"]["head_sha"] == SOURCE
+              output = Path("relative-fredholm-current-readback")
+              output.mkdir(exist_ok=False)
+              allowed = {"diagnostics.json", "requested-plan.json", "source-identity.json",
+                         "plan.json", "summary.json", "strict-results.json", "strict-inherited.json"}
+              bodies = {}
+              with tempfile.TemporaryDirectory(prefix="fredholm-tiny-diagnostic-") as directory:
+                  archive_path = Path(directory) / "diagnostics.zip"
+                  with archive_path.open("xb") as destination:
+                      subprocess.run(["gh", "api", "--method", "GET",
+                          f"repos/{REPOSITORY}/actions/artifacts/{ARTIFACT_ID}/zip"],
+                          stdout=destination, stderr=subprocess.DEVNULL, check=True, timeout=60)
+                  assert archive_path.stat().st_size == ARTIFACT_BYTES
+                  assert hashlib.sha256(archive_path.read_bytes()).hexdigest() == ARTIFACT_SHA256
+                  with zipfile.ZipFile(archive_path) as archive:
+                      entries = archive.infolist()
+                      assert 5 <= len(entries) <= len(allowed)
+                      assert len({entry.filename for entry in entries}) == len(entries)
+                      assert sum(entry.file_size for entry in entries) <= 34 * 1024**2
+                      for entry in entries:
+                          assert entry.filename in allowed and not entry.is_dir()
+                          assert not stat.S_ISLNK(entry.external_attr >> 16) and not entry.flag_bits & 1
+                          assert entry.file_size <= 16 * 1024**2
+                          bodies[entry.filename] = archive.read(entry)
+                          (output / entry.filename).write_bytes(bodies[entry.filename])
+              report = json.loads(bodies["diagnostics.json"])
+              assert report["schema"] == "jain-current-diagnostics-23c584-v1"
+              assert report["source_commit"] == SOURCE
+              assert report["github_run_id"] == str(RUN_ID) and report["github_run_attempt"] == str(ATTEMPT)
+              assert report["build_step_outcome"] == "failure"
+              assert isinstance(report["current_run"], str) and report["current_run"].isdigit()
+              assert set(report["files_sha256"]) == set(bodies) - {"diagnostics.json"}
+              for name, binding in report["files_sha256"].items():
+                  assert len(bodies[name]) == binding["bytes"]
+                  assert hashlib.sha256(bodies[name]).hexdigest() == binding["sha256"]
+              # These are the complete independently reviewed early packet bytes, not
+              # newly inferred scope or source identity.
+              assert hashlib.sha256(bodies["requested-plan.json"]).hexdigest() == (
+                  "01904117d0e361581d8e8e8328b88c6147038de36550e764951dd3418298ce44")
+              assert hashlib.sha256(bodies["source-identity.json"]).hexdigest() == (
+                  "d9cb82fe2a5f120311994719dcd0255d0b64dd3ce2dcf2932c70ec0541860eda")
+              plan = json.loads(bodies["requested-plan.json"])
+              assert json.loads(bodies["plan.json"]) == plan
+              identity = json.loads(bodies["source-identity.json"])
+              assert identity["source_commit"] == SOURCE and identity["proof_commit"] == PROOF_PARENT
+              assert len(identity["files"]) == 49
+              assert plan["action"] == "continuation-analysis--parameter-fredholm"
+              assert plan["source_commit"] == SOURCE and len(plan["roots"]) == 42 and len(plan["audits"]) == 6
+              assert plan["base"] is None and plan["comparison_base"] is None
+              assert plan["changed_paths"] == [] and plan["whole_project"] is False
+              summary = json.loads(bodies["summary.json"])
+              assert summary["plan"] == plan and summary["status"] == "failed"
+              assert summary["acceptance"] == "none" and summary["exit_code"] != 0
+              logs = [entry for entry in report["logs"] if entry["path"] == "incremental.log"]
+              assert len(logs) == 1
+              receipt = logs[0]
+              assert isinstance(receipt["bytes"], int) and 0 < receipt["bytes"] <= MAX_INCREMENTAL
+              assert re.fullmatch(r"[0-9a-f]{64}", receipt["sha256"])
+              command = "+ lake --no-ansi --wfail build " + " ".join(
+                  "+" + module + ":olean" for module in plan["roots"])
+              return meta, output, report, receipt, command
+          
+          def scan_log(stream, receipt, expected_command, incremental_path):
               digest = hashlib.sha256()
               scanned = 0
               logical_line = 0
@@ -92,6 +166,14 @@ jobs:
               prefix_truncations = 0
               overflow = False
               stream_complete = False
+              incremental_output = incremental_path.open("xb")
+              incremental_hash = hashlib.sha256()
+              incremental_bytes = 0
+              command_matches = 0
+              capture_incremental = False
+              line_payload = bytearray()
+              normalized_crlf = 0
+              pack_receipts = []
           
               def append(row):
                   nonlocal context_bytes, overflow, prefix_truncations
@@ -111,10 +193,39 @@ jobs:
           
               def finish_line():
                   nonlocal logical_line, following, line_offset, line_size
+                  nonlocal incremental_bytes, command_matches, capture_incremental, normalized_crlf
                   logical_line += 1
                   # The digest above always sees untouched bytes; ANSI removal is only
                   # for matching and JSON context. No full raw log is written to disk.
                   text = ANSI.sub("", bytes(line_prefix).decode("utf-8", errors="replace")).rstrip("\r\n")
+                  body = TIMESTAMP.sub("", text, count=1)
+                  if capture_incremental and incremental_bytes < receipt["bytes"]:
+                      payload, prefixes = TIMESTAMP_BYTES.subn(b"", bytes(line_payload), count=1)
+                      assert prefixes == 1, "Missing exact GitHub timestamp on incremental output"
+                      if payload.endswith(b"\r\n"):
+                          payload = payload[:-2] + b"\n"
+                          normalized_crlf += 1
+                      remaining = receipt["bytes"] - incremental_bytes
+                      part = payload[:remaining]
+                      incremental_output.write(part)
+                      incremental_hash.update(part)
+                      incremental_bytes += len(part)
+                  if body == expected_command:
+                      command_matches += 1
+                      assert command_matches == 1, "Ambiguous exact incremental command"
+                      capture_incremental = True
+                  if body.startswith("{") and len(body.encode("utf-8")) <= 16384:
+                      try:
+                          value = json.loads(body)
+                      except ValueError:
+                          value = None
+                      if isinstance(value, dict) and set(value) == {"archive", "sha256", "bytes", "files"}:
+                          assert str(value["archive"]).endswith("checkpoint.tar.gz")
+                          assert re.fullmatch(r"[0-9a-f]{64}", value["sha256"])
+                          assert isinstance(value["bytes"], int) and 0 < value["bytes"] < 16 * 1024**3
+                          assert isinstance(value["files"], int) and 0 < value["files"] < 1000000
+                          pack_receipts.append({"job_log_line": logical_line, "receipt": value})
+                  line_payload.clear()
                   kind = severity(text)
                   row = {"line": logical_line, "byte_offset": line_offset,
                          "raw_line_bytes": line_size,
@@ -144,6 +255,9 @@ jobs:
                       scanned += len(raw)
                       digest.update(raw)
                       line_size += len(raw)
+                      if capture_incremental and incremental_bytes < receipt["bytes"]:
+                          line_payload.extend(raw)
+                          assert len(line_payload) <= MAX_INCREMENTAL + 1024
                       needed = MAX_LINE_PREFIX - len(line_prefix)
                       if needed > 0:
                           line_prefix.extend(raw[:needed])
@@ -156,8 +270,15 @@ jobs:
               except Exception as exc:
                   error = f"Log scan failed: {type(exc).__name__}"
           
+              incremental_output.close()
+              incremental_verified = (command_matches == 1 and incremental_bytes == receipt["bytes"]
+                  and incremental_hash.hexdigest() == receipt["sha256"])
               all_headers = captured_heads == detected
               return {
+                  "incremental_recovery": {"expected": receipt, "bytes": incremental_bytes,
+                      "sha256": incremental_hash.hexdigest(), "verified": incremental_verified,
+                      "exact_command_matches": command_matches, "normalized_github_crlf_lines": normalized_crlf},
+                  "pack_receipts": pack_receipts,
                   "raw_log_bytes_scanned": scanned,
                   "raw_log_sha256": digest.hexdigest() if stream_complete else None,
                   "scanned_prefix_sha256": None if stream_complete else digest.hexdigest(),
@@ -173,6 +294,33 @@ jobs:
                   "contexts": contexts,
               }
           
+          
+          def complete_compiler_bodies(path):
+              records, current, total = [], None, 2
+              def finish():
+                  nonlocal current, total
+                  if current is None:
+                      return
+                  cost = len(json.dumps(current, ensure_ascii=False).encode("utf-8"))
+                  total += cost
+                  assert cost <= 256 * 1024 and total <= MAX_CAPTURE, "Complete diagnostic bodies exceed bound"
+                  records.append(current)
+                  current = None
+              with path.open(encoding="utf-8") as source:
+                  for number, line in enumerate(source, 1):
+                      match = re.search(r"(?:^|\s)(error|warning):", line)
+                      if match:
+                          finish()
+                          current = {"line": number, "severity": match.group(1), "body": line}
+                      elif current is not None:
+                          if line.startswith(("trace:", "info:", "✔", "✖", "⚠", "RELATIVE_")):
+                              finish()
+                          else:
+                              current["body"] += line
+                              assert len(current["body"].encode("utf-8")) <= 256 * 1024
+              finish()
+              return records
+          
           assert os.environ["GITHUB_REPOSITORY"] == REPOSITORY
           run = api(f"actions/runs/{RUN_ID}/attempts/{ATTEMPT}")
           job = api(f"actions/jobs/{JOB_ID}")
@@ -186,7 +334,7 @@ jobs:
           assert run["head_sha"] == SOURCE and run["path"] == WORKFLOW
           assert run["workflow_id"] == WORKFLOW_ID
           assert run["event"] == "push"
-          assert run["head_branch"] == "codex/23c584-parameter-fredholm-validation"
+          assert run["head_branch"] == "codex/23c584-parameter-fredholm-final-validation"
           assert run["status"] == "completed" and run["conclusion"] is not None
           assert job["id"] == JOB_ID and job["run_id"] == RUN_ID and job["name"] == "lean"
           assert job["status"] == "completed" and job["conclusion"] is not None
@@ -201,13 +349,24 @@ jobs:
           assert commit["sha"] == SOURCE
           assert [p["sha"] for p in commit["parents"]] == [PROOF_PARENT]
           assert workflow_source["path"] == WORKFLOW and workflow_source["sha"] == WORKFLOW_BLOB
+          assert run["conclusion"] == job["conclusion"] == "failure"
+          steps = {step["name"]: step["conclusion"] for step in job["steps"]}
+          assert steps["Incremental build and scoped fresh checks"] == "failure"
+          for name in ["Verify the exact proof parent and owned source blobs",
+                       "Plan exactly the owned contribution", "Restore authenticated failed-build dependency progress",
+                       "Collect bounded current receipts, errors, and warnings",
+                       "Upload current diagnostic receipts before checkpoint packaging",
+                       "Package a portable checkpoint and complete logs", "Upload checkpoint"]:
+              assert steps[name] == "success"
+          artifact_meta, output_directory, diagnostic_report, incremental_receipt, expected_command = read_diagnostic_packet()
           
           command = ["gh", "api", "--allow-escape-sequences", "--method", "GET",
                      f"repos/{REPOSITORY}/actions/jobs/{JOB_ID}/logs"]
           with subprocess.Popen(command, stdout=subprocess.PIPE,
                                 stderr=subprocess.DEVNULL) as process:
               assert process.stdout is not None
-              result = scan_log(process.stdout)
+              result = scan_log(process.stdout, incremental_receipt, expected_command,
+                  output_directory / "incremental.log")
               if not result["full_log_hashed"]:
                   process.kill()
               returncode = process.wait(timeout=30)
@@ -222,7 +381,12 @@ jobs:
               return {key: data.get(key) for key in keys}
           
           report = {
-              "schema": "relative-parameter-fredholm-job-diagnostics-v1",
+              "schema": "relative-parameter-fredholm-job-diagnostics-v2",
+              "diagnostic_artifact": artifact_meta,
+              "diagnostic_zip_bytes_and_sha256_verified": True,
+              "exact_early_plan_and_49_source_bindings_verified": True,
+              "current_run": diagnostic_report["current_run"],
+              "collector_diagnostics_seen": diagnostic_report["diagnostics_seen"],
               "acceptance": "diagnostics only; no proof acceptance",
               "repository": REPOSITORY,
               "repository_id": REPOSITORY_ID,
@@ -252,10 +416,15 @@ jobs:
           report["context_json_sha256"] = hashlib.sha256(encoded_contexts).hexdigest()
           report["complete"] = (result["full_log_hashed"] and result["all_detected_headers_captured"]
                                 and not result["capture_overflow"] and result["stream_error"] is None
-                                and returncode == 0)
-          destination = Path("relative-parameter-fredholm-job-diagnostics.json")
+                                and returncode == 0 and result["incremental_recovery"]["verified"]
+                              and len(result["pack_receipts"]) == 1)
+          assert report["complete"], "Fixed log recovery incomplete; no diagnostic byte acceptance"
+          report["complete_compiler_bodies"] = complete_compiler_bodies(output_directory / "incremental.log")
+          report["compiler_header_count_matches_collector"] = (
+              len(report["complete_compiler_bodies"]) == diagnostic_report["diagnostics_seen"])
+          destination = output_directory / "reader-report.json"
           destination.write_text(json.dumps(report, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
-          assert destination.stat().st_size <= 2 * 1024**2
+          assert destination.stat().st_size <= 3 * 1024**2
           print("FREDHOLM_JOB_DIAGNOSTICS " + json.dumps({
               "producer_run": RUN_ID, "producer_attempt": ATTEMPT, "producer_job": JOB_ID,
               "source": SOURCE, "complete": report["complete"],
@@ -264,16 +433,26 @@ jobs:
               "headers": result["diagnostic_headers_detected"],
               "context_json_bytes": result["context_json_bytes"],
               "artifact_file_bytes": destination.stat().st_size,
+              "incremental_recovery": result["incremental_recovery"],
+              "pack_receipts": result["pack_receipts"],
+              "compiler_bodies": len(report["complete_compiler_bodies"]),
           }, sort_keys=True))
-          if not report["complete"]:
-              raise SystemExit("Diagnostic capture is incomplete; inspect the bounded JSON and do not infer acceptance")
+          print("FINAL42_CURRENT_DIAGNOSTICS_VERIFIED " + json.dumps({
+              "source": SOURCE, "proof_parent": PROOF_PARENT, "run": RUN_ID, "attempt": ATTEMPT,
+              "job": JOB_ID, "artifact": ARTIFACT_ID, "artifact_sha256": ARTIFACT_SHA256,
+              "current_run": diagnostic_report["current_run"], "acceptance": "none",
+              "incremental": result["incremental_recovery"], "pack_receipts": result["pack_receipts"]},
+              sort_keys=True))
+          for record in report["complete_compiler_bodies"]:
+              print("FINAL42_COMPILER_DIAGNOSTIC " + json.dumps(record, sort_keys=True))
+          print("FINAL42_STANDARD_PACK_RECEIPT " + json.dumps(result["pack_receipts"][0], sort_keys=True))
           
           PY
-      - name: Upload the bounded diagnostic JSON
+      - name: Upload authenticated current receipts and compiler diagnostics
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: relative-parameter-fredholm-job-diagnostics-23c584-${{ github.run_attempt }}
-          path: relative-parameter-fredholm-job-diagnostics.json
+          path: relative-fredholm-current-readback/
           retention-days: 14
           if-no-files-found: error
