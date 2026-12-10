@@ -13,7 +13,7 @@ and real-neck derivative all use its literal coefficients and completion. -/
 
 @[expose] public noncomputable section
 
-open Function Manifold MeasureTheory Set TauCeti
+open Function Manifold MeasureTheory Metric Set TauCeti
 open scoped BoundedContinuousFunction ContDiff ENNReal Manifold Topology
 
 namespace JainFirst.Unconditional.RelativeContinuationFredholm
