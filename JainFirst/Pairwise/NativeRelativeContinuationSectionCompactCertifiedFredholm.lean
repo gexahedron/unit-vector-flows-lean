@@ -111,8 +111,8 @@ theorem exists_retainedCompactSectionConstruction_fredholm
     (output : HamiltonianChord A (range j₀) (range j₁))
     (u : ContinuationStrip (selectedCompactRelativeData Qf Qr bf br p₀.1 p₀.2)
       (fun _ ↦ range j₀) (fun _ ↦ range j₁) input.val output.val)
-    (hWeightPlus : AdmissibleWeight δ gapPlus)
-    (hWeightMinus : AdmissibleWeight δ gapMinus)
+    (hWeightPlus : JainFirst.NativeInterface.AdmissibleWeight δ gapPlus)
+    (hWeightMinus : JainFirst.NativeInterface.AdmissibleWeight δ gapMinus)
     (hSpecPlus : EndSpectralRealization A (cobordismFixedBoundary_embeddingBrane j₀)
       (cobordismFixedBoundary_embeddingBrane j₁) (chordFlow A 0) input gapPlus)
     (hSpecMinus : EndSpectralRealization A (cobordismFixedBoundary_embeddingBrane j₀)
@@ -123,7 +123,8 @@ theorem exists_retainedCompactSectionConstruction_fredholm
         P.reference =
           C.toRetainedFixedSphereProductReadout.toFixedSphereProductReadout ∧
         Nonempty (FixedSphereProductReadoutGeometry P.reference) ∧
-        P.linearization.IsFredholm ∧ IsClosed (P.linearization.range : Set _) ∧
+        P.linearization.IsFredholm ∧
+          IsClosed (SetLike.coe P.linearization.range : Set (StripLp (E := Fibre) 4)) ∧
         FiniteDimensional ℝ P.linearization.ker := by
   classical
   obtain ⟨C, P, hP, hGeometry⟩ :=
