@@ -2,6 +2,7 @@ module
 
 public import JainFirst.Unconditional.ContinuationUnbrokenConvergence.Paper
 public import JainFirst.Unconditional.ContinuationUnbrokenConvergence.NativeIndex
+public import JainFirst.Unconditional.ContinuationUnbrokenConvergence.Fibre
 import all JainFirst.Unconditional.ContinuationUnbrokenConvergence.Generic
 import all JainFirst.Unconditional.ContinuationUnbrokenConvergence.Tails
 import all JainFirst.Unconditional.ContinuationUnbrokenConvergence.Main
@@ -9,6 +10,7 @@ import all JainFirst.Unconditional.ContinuationUnbrokenConvergence.Compact
 import all JainFirst.Unconditional.ContinuationUnbrokenConvergence.Cylindrical
 import all JainFirst.Unconditional.ContinuationUnbrokenConvergence.Paper
 import all JainFirst.Unconditional.ContinuationUnbrokenConvergence.NativeIndex
+import all JainFirst.Unconditional.ContinuationUnbrokenConvergence.Fibre
 import Lean
 
 /-!
@@ -34,7 +36,8 @@ run_cmd do
     `JainFirst.Unconditional.ContinuationUnbrokenConvergence.Compact,
     `JainFirst.Unconditional.ContinuationUnbrokenConvergence.Cylindrical,
     `JainFirst.Unconditional.ContinuationUnbrokenConvergence.Paper,
-    `JainFirst.Unconditional.ContinuationUnbrokenConvergence.NativeIndex]
+    `JainFirst.Unconditional.ContinuationUnbrokenConvergence.NativeIndex,
+    `JainFirst.Unconditional.ContinuationUnbrokenConvergence.Fibre]
   let mut names : Array Name := #[]
   for m in mods do
     match fullEnv.getModuleIdx? m with
@@ -54,3 +57,14 @@ run_cmd do
     | some ci => logInfo m!"DECLARATION {name}\nTYPE {ci.type}\nAXIOMS {axes}"
     | none => throwError m!"origin declaration missing: {name}"
   logInfo m!"EXHAUSTIVE_ORIGIN_COUNT {names.size}"
+
+/-! Complete bodies of the public mathematical carrier/contract definitions. -/
+#print JainFirst.Unconditional.ContinuationUnbrokenConvergence.sameEndStrip
+#print JainFirst.Unconditional.ContinuationUnbrokenConvergence.CompactUnbrokenConverges
+#print JainFirst.Unconditional.ContinuationUnbrokenConvergence.CylindricalUnbrokenConverges
+#print JainFirst.Unconditional.ContinuationUnbrokenConvergence.PaperUnbrokenConverges
+#print JainFirst.Unconditional.ContinuationUnbrokenConvergence.RetainedNativeState
+#print JainFirst.Unconditional.ContinuationUnbrokenConvergence.RetainedNativeState.stateOperator
+#print JainFirst.Unconditional.ContinuationUnbrokenConvergence.fixedPairClosedDifference
+#print JainFirst.Unconditional.ContinuationUnbrokenConvergence.RetainedIndexFibre
+#print JainFirst.Unconditional.ContinuationUnbrokenConvergence.retainedIndexFibreTopology
