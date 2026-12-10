@@ -1,0 +1,154 @@
+# Composition preglue: independent original-contract review
+
+## Scope and status
+
+Reviewer: the session's `paper_audit` subagent, independently of the authors of
+the generic splice and native moving-boundary adapter.
+
+Original action: `continuation-homotopies--composition-preglue`, inspected at
+main `9be8d8d1fdd271c2bebccd57bb9890de8c01b5ec`.
+
+This document records a **source-level mathematical review only** of
+`JainFirst/Unconditional/HomotopyCompositionPreglue/Generic.lean`.
+A local SHA256 observation before the workspace disconnected was
+`0b2fd89a036cd630419c3c107a6d1acfe2807dbad1ee585c3fc036ddc656c5fb`.
+The reviewed construction was mathematically acceptable for its generic
+contract. Compiler execution, expanded declaration types, an axiom audit,
+the full native adapter, and completion of the blueprint action have not
+been certified by this review.
+
+### Workspace interruption and preservation
+
+The workspace went offline before this review was committed. This version
+is reconstructed from the reviewer's own successful write-tool history,
+with this interruption statement added. It does not assert byte equality
+with any inaccessible current filesystem file. Generic and Tracks sources
+are being separately reconstructed for a GitHub checkpoint. Their published
+bytes must be read and reviewed at an immutable commit before this note
+can be treated as review of that checkpoint. The local checksum above is
+an historical observation, not an attestation of the reconstructed source.
+No completed compiler result or proof acceptance is inferred from the
+interrupted diagnostic.
+
+## Original mathematical requirement
+
+For the same selected moving comparison members, a composition pair consists
+of two actual continuation solutions with one common complete chord. Their
+positions are fixed by the two windows of the retained homotopy. The preglue
+must be a continuous compactified-square map, smooth on the physical closed
+strip, preserve both complete outer chord paths and both boundary conditions,
+and equal the original component maps at the prescribed shifts on the entire
+left and right windows. One sufficiently large threshold must work for the
+complete finite composition carrier, before a pair is chosen.
+
+In the repository's orientation, `ContinuationStrip K input output` has
+`output` at negative infinity and `input` at positive infinity. Consequently
+the left component has endpoints `z, x`, the right component has endpoints
+`y, z`, and the composed outer endpoints are `y, x`. This convention must not
+be reversed by interpreting the constructor argument order as geometric
+left-to-right order.
+
+## Generic source findings
+
+The source defines the physical map by the existing chart preglue applied
+to the two original maps moved back by the Hamiltonian chord flow, then
+flows it forward at the same time. Its common chart is fixed at the common
+chord before the neck varies. The retained complete chord-flow coordinate
+record avoids any assumption that a single ordinary chart contains the
+entire time-dependent chord.
+
+The left formula is exactly `left(s + tau, t)` for `s <= -1`; the right
+formula is exactly `right(s - tau, t)` for `s >= 1`. There is no independent
+longitudinal phase, representative selection, or correction map. These
+shifts are the prescribed placement of the two components, not an added
+translation quotient.
+
+The existence theorem derives the chart-domain and smoothness conditions
+from the original full chord faces and component smoothness. It does not
+assume those conclusions. The buffered chart region is `[-2,2] x [0,1]`,
+which contains both seams of the actual splice `[-1,1] x [0,1]`. The original
+chart's two boundary planes establish the lower and upper boundary clauses.
+
+The compactification uses the same translated component maps at its ends.
+Its complete outer faces are preserved, including all four corner values.
+Smoothness is asserted on the physical closed strip; no smooth structure at
+the compactified longitudinal ends is assumed or required by this action.
+
+The total `compositionPreglue` definition has a fallback when its raw formula
+is not continuous. The eventual theorem proves `continuous_raw` for every
+neck in the admitted ray, so the fallback is never used in the asserted
+construction. Above the threshold, the map is literally the displayed raw
+formula.
+
+The generic boundary contract consists solely of equalities between the
+original component tracks and the original homotopy track. It contains no
+assertion about the target preglue. The native adapter must prove these
+equalities; merely supplying this record as an additional geometric input
+would not finish the original action.
+
+## Native adapter acceptance requirements
+
+1. Retain the identical `retainedData`, selected comparison families,
+   parameters, full chord paths, and fixed upper brane. Include every proper
+   stage, including the empty stage, and both moving directions.
+2. Derive the track identities from `lowerTrack_left`, `lowerTrack_right`,
+   `lowerTrack_middle`, and the actual endpoint identities. With a fixed
+   splice `[-1,1]`, a common threshold at least two places the splice in
+   `[1-tau,tau]` and preserves the entire transition windows
+   `[-tau,1-tau]` and `[tau,tau+1]`.
+3. Construct the chord coordinates from the published original endpoint
+   transversality. Do not assume a replacement chart, changed Hamiltonian
+   datum, shrunken weight, or newly selected cylindrical member.
+4. Prove a single threshold for the complete index-zero composition carrier.
+   A pointwise threshold alone does not establish this clause. Universal
+   construction for all matched native pairs is stronger than needed; its
+   uniform application may use the complete zero locus of the two original
+   retained index functions and the original finite-counts premise.
+5. Where complete pair finiteness is assembled from individual fibres, use
+   the original retained chord finiteness and the two finite index-zero
+   fibres. A finite list chosen without a coverage proof is insufficient.
+6. The map is independent of the retained relative parameter. The relative
+   Hamiltonian addition belongs to its residual. Do not assert that this
+   preglue solves the relative equation, has zero residual, or already
+   supplies the later correction/inverse/gluing actions.
+
+The proposed minimal native interface is faithful: a `MatchedPair` stores
+the full middle chord and both actual native solutions. Pointwise pregluing
+may quantify over every such pair, which is stronger than the index-zero
+restriction. A uniform theorem may quantify over arbitrary dependent index
+functions and the COMPLETE subtype where both indices equal zero; this
+specializes to the original retained state indices without computing or
+replacing them. A finite-subtype assumption here is exactly the original
+finite-counts prerequisite, not a new analytic premise.
+
+Existing
+`CylindricalAlignedMembers.retainedData_outgoing_chords_finite` and
+`retainedData_incoming_chords_finite` provide the full intermediate chord
+finiteness for both directions. The latter requires only `edge notin s`,
+which includes the empty stage. Together with finite left and right
+index-zero fibres, they yield the complete pair finiteness by the dependent
+sum over middle chords of the product of those two fibres.
+
+## Manuscript correspondence
+
+The construction is the concrete composition splice required by the
+breaking-and-gluing argument in the final continuation paragraphs of
+`paper/v2_simplified_main/s2_flows_bridgeless_graphs.tex`, section 3.1.
+The paper retains the two selected parameters and adds vanishing relative
+perturbations on their translated supports. Building the preglue from the
+original selected solutions is consistent with that choice: the relative
+addition is part of the error to be corrected.
+
+No manuscript amendment is justified by the generic construction audited
+here. The remaining analytic correction, energy, index, collar, coverage,
+and compactification conclusions are separate actions and are not proved by
+this preglue.
+
+## Pending acceptance evidence
+
+- Immutable reconstructed-source review, including the literal Tracks bytes.
+- Native moving-boundary and complete-carrier source review.
+- Fresh checks of every owned implementation and audit root.
+- Complete expanded public declaration types, actual-origin inventory, and
+  recursive axiom audit including private/generated declarations.
+- Independent executable-evidence review and exact final source pin.
