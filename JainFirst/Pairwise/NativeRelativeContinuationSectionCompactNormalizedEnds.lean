@@ -141,7 +141,9 @@ theorem normalizedEndAttachment_of_physicalReadout
       infer_instance
   have hLimit (t : ℝ) (ht : t ∈ Width) :
       Tendsto (fun s : ℝ ↦ C.background (s, t)) (tail out) (𝓝 (β t)) := by
-    rw [tendsto_iff_norm_sub_tendsto_zero]
+    refine (tendsto_iff_norm_sub_tendsto_zero
+      (E := Jet) (f := fun s : ℝ ↦ C.background (s, t))
+      (a := tail out) (b := β t)).2 ?_
     have hBr := hR.const_mul B
     rw [mul_zero] at hBr
     exact squeeze_zero' (Eventually.of_forall (fun _ ↦ norm_nonneg _))
