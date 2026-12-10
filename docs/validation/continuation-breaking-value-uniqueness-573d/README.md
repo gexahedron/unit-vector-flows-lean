@@ -2,7 +2,7 @@
 
 ## Accepted result and scope
 
-The native compiler evidence and independent original-contract review are accepted for the exact action `continuation-maps--breaking-value-uniqueness`, claimed in [#198](https://github.com/gexahedron/unit-vector-flows-lean/issues/198) and implemented in [PR #199](https://github.com/gexahedron/unit-vector-flows-lean/pull/199). The reviewed blueprint status is Conditional, retaining the original statement, assumptions and all five original prerequisites. Publication is tracked in the PR; a later metadata/evidence commit is not represented as a new compiler run.
+The native compiler evidence and independent original-contract review are accepted for the exact action `continuation-maps--breaking-value-uniqueness`, claimed in [#198](https://github.com/gexahedron/unit-vector-flows-lean/issues/198) and implemented in [PR #199](https://github.com/gexahedron/unit-vector-flows-lean/pull/199). The reviewed blueprint status is Conditional, retaining the original statement, assumptions and all five original prerequisites. The exact reviewed metadata was published in commit `0375f3dafc92d352bde700e9a3e87e816bc603a8`; a later metadata/evidence commit is not represented as a new compiler run.
 
 The theorem `JainFirst.Unconditional.ContinuationBreakingValueUniqueness.paperValueUniqueness` covers all nine original selected continuation constructors, both breaking signs and both moving directions. It retains exactly the supplied original weight, completed source, section, frames, phase, sliced inverse and selected correction. The unknown zero is assumed small only in its continuous coordinate values and lies in the original coordinate region and phase slice.
 
@@ -39,6 +39,16 @@ python3 docs/validation/continuation-breaking-value-uniqueness-573d/independent_
 ```
 
 The package verifier and the independently retained mathematical contract review serve separate purposes. The historical string-format verifier remains unchanged.
+
+## Completed blueprint publication
+
+[Publication run 48465458177, attempt 1](https://github.com/gexahedron/unit-vector-flows-lean/actions/runs/48465458177) succeeded on the isolated activation `b40c1db342ef53e7514d3a933808939212c28efe`. It produced metadata commit `0375f3dafc92d352bde700e9a3e87e816bc603a8`, whose complete tree `d9821be5e53db160bed3eef50ffa3b7957c14242` matches the independent calculation from every source-seed tree entry plus exactly the six reviewed blueprint replacements.
+
+Only the claimed action changes from Open to Conditional. The original statement, assumptions and ordered five prerequisites remain exact; all 790 peer active actions, prior source fingerprints and frozen geometry remain unchanged. The normal builder passed with 791 active nodes, 2,340 arrows and 235 archived nodes. Active counts are 608 Proved, 14 Conditional and 169 Open.
+
+`publication-transport/` contains the complete successful normal-build receipt, independent six-file candidate review, exact manifest and bounded payload. `publication-final/` preserves the publisher controls review, independent expected tree identities, provider run/artifact records, exact 4,480-byte receipt ZIP and decoded actual publication receipt, and the independent remote commit readback. The ZIP SHA-256 is `5b781732f4b01959dd8666538a78a91a3b19fb6b015468ddace2dfaa847993ed`; the decoded receipt SHA-256 is `5e554a09593311e8735398355d7712f5a371d7fb5f074f9bff4d5ae09d1ed666`.
+
+This job transported already reviewed metadata on the contribution branch. It did not compile Lean or alter the mathematical acceptance recorded for run 48456081570.
 
 ## Historical checkpoints
 
