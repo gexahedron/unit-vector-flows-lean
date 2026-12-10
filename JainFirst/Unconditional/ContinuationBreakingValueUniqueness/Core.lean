@@ -69,7 +69,7 @@ theorem norm_inverse_centre_le_of_known_zero
   rw [inverse_centre_eq_of_known_zero f D Q hDQ hx hx0]
   exact (norm_sub_le _ _).trans (by
     rw [norm_neg]
-    exact add_le_add_left (Q.le_of_opNorm_le hQ _) _)
+    exact add_le_add le_rfl (Q.le_of_opNorm_le hQ _))
 
 /-- A quadratic remainder turns the smallness of the supplied zero into
 smallness of the projected centre residual. -/
@@ -87,7 +87,7 @@ theorem norm_inverse_centre_le_of_quadratic
     ‖Q (f 0)‖ ≤ ‖x‖ + A * ‖remainder f D x‖ :=
       norm_inverse_centre_le_of_known_zero f D Q hDQ hQ hx hx0
     _ ≤ ‖x‖ + A * (C * ‖x‖ ^ 2) :=
-      add_le_add_left (mul_le_mul_of_nonneg_left hrem hA) _
+      add_le_add le_rfl (mul_le_mul_of_nonneg_left hrem hA)
     _ = ‖x‖ + A * C * ‖x‖ ^ 2 := by ring
 
 /-- Value-form absorption with the projected defect.  The zero itself
@@ -110,9 +110,9 @@ theorem norm_le_two_inverse_centre_of_value_remainder
       _ ≤ ‖Q (f 0)‖ + ‖Q (remainder f D y)‖ := by
         simpa only [norm_neg] using norm_sub_le (-Q (f 0)) (Q (remainder f D y))
       _ ≤ ‖Q (f 0)‖ + A * ‖remainder f D y‖ :=
-        add_le_add_left (Q.le_of_opNorm_le hQ _) _
+        add_le_add le_rfl (Q.le_of_opNorm_le hQ _)
       _ ≤ ‖Q (f 0)‖ + A * (κ * ν * ‖y‖) :=
-        add_le_add_left (mul_le_mul_of_nonneg_left hrem hA) _
+        add_le_add le_rfl (mul_le_mul_of_nonneg_left hrem hA)
   have hsmallNorm := mul_le_mul_of_nonneg_right hsmall (norm_nonneg y)
   nlinarith
 
