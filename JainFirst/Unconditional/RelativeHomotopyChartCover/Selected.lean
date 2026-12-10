@@ -27,7 +27,7 @@ open scoped ContDiff ENNReal Manifold
 
 namespace JainFirst.Unconditional.RelativeHomotopyChartCover
 
-open Floer Floer.V4 Analysis NativeInterface.V2 Pairwise
+open Floer Floer.V4 Analysis NativeInterface.V2 JainFirst.Pairwise
   Unconditional.ContinuationData
 
 set_option autoImplicit false
