@@ -1,0 +1,81 @@
+name: Build and export reviewed identity-face metadata (969b)
+
+# This helper branch is never merged. Root attaches only reviewed returned blobs.
+# Preparation and unchanged blueprint rendering run without token variables.
+on:
+  push:
+    branches: [codex/identity-face-blueprint-export-20261210-969b]
+    paths:
+      - '.github/workflows/identity-face-blueprint-export-969b.yml'
+      - '.github/scripts/identity-face-blueprint-export-969b.py'
+      - 'ci/lean/identity-face-blueprint-export-969b.json'
+      - 'ci/lean/identity-face-blueprint-export-969b/**'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: identity-face-blueprint-export-969b-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  prepare-and-export-immutable-blobs:
+    if: github.repository == 'gexahedron/unit-vector-flows-lean' && github.ref == 'refs/heads/codex/identity-face-blueprint-export-20261210-969b' && github.event_name == 'push'
+    permissions:
+      contents: write
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - name: Check out only the exact reviewed helper files
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          path: helper
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/workflows/identity-face-blueprint-export-969b.yml
+            /.github/scripts/identity-face-blueprint-export-969b.py
+            /ci/lean/identity-face-blueprint-export-969b.json
+            /ci/lean/identity-face-blueprint-export-969b/
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Bind the immutable reviewed source without a token
+        id: bind
+        run: |
+          env -u GH_TOKEN -u GITHUB_TOKEN -u GH_ENTERPRISE_TOKEN -u GITHUB_ENTERPRISE_TOKEN \
+            python3 -B helper/.github/scripts/identity-face-blueprint-export-969b.py --bind
+      - name: Check out the exact qualified proof and current blueprint
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ steps.bind.outputs.source_commit }}
+          path: source
+          fetch-depth: 1
+          persist-credentials: false
+      - name: Apply the pinned migration and run the unchanged normal builder without a token
+        id: prepare
+        run: |
+          env -u GH_TOKEN -u GITHUB_TOKEN -u GH_ENTERPRISE_TOKEN -u GITHUB_ENTERPRISE_TOKEN \
+            python3 -B helper/.github/scripts/identity-face-blueprint-export-969b.py --prepare --source source
+      - name: Recheck sealed complete bytes and create only immutable Git blobs
+        id: export
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          env -u GITHUB_TOKEN -u GH_ENTERPRISE_TOKEN -u GITHUB_ENTERPRISE_TOKEN \
+            python3 -B helper/.github/scripts/identity-face-blueprint-export-969b.py --export --source source
+      - name: Preserve complete output files, logs, inventories and blob receipts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: identity-face-blueprint-export-969b-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/identity-face-blueprint-export-969b-${{ github.run_id }}-${{ github.run_attempt }}/
+          include-hidden-files: true
+          compression-level: 6
+          retention-days: 30
+          if-no-files-found: warn
+
