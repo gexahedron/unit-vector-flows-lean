@@ -1,0 +1,21 @@
+module
+
+-- Source-only definitional-correspondence witness. This file is evidence, not
+-- a production import. It deliberately imports the original ordinary owner;
+-- it has not been run by the candidate author.
+import JainFirst.Pairwise.NativeOrdinaryPhysicalPhaseSlicesAmbient
+
+noncomputable section
+
+open scoped ENNReal
+open JainFirst.Floer JainFirst.NativeInterface.V2 JainFirst.Native.StripAnalysis
+open JainFirst.Pairwise.TrineAmbient.PhysicalPhaseSlices
+
+local instance : Fact ((1 : ℝ≥0∞) ≤ 4) := ⟨by norm_num⟩
+
+example {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
+    {δ : ℝ} {planes : Bool → ℝ → Submodule ℝ E}
+    (K : InteriorPhaseTest E) (hδ : 0 ≤ δ) (a : ℝ) (Θ : E ≃ₗᵢ[ℝ] E) :
+    JainFirst.Pairwise.NativeOrdinaryPhysicalPhaseSlices.literalPhaseFunctional
+      (planes := planes) K hδ a Θ =
+    K.sourceFunctional (planes := planes) hδ a Θ.symm.toContinuousLinearEquiv := rfl
