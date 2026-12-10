@@ -54,6 +54,7 @@ def ambientChordError (i : M → A) (γ : C(ChordInterval, M))
     (m : C(Square, M)) (z : Point) : A :=
   i (stripMap m z) - i (γ (chordParameter z.2))
 
+omit [IsManifold I ∞ M] [FiniteDimensional ℝ A] in
 /-- Actual smooth maps and the full smooth chord give the local
 differentiability needed for the physical difference and its derivative. -/
 theorem ambientChordError_differentiableAt

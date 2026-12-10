@@ -17,7 +17,7 @@ literal retained ordinary section. Matched endpoint jets derive ambient
 value and first-jet smallness; no such estimate is added as a hypothesis.
 One recovery map and one bound precede every admissible neck.
 
-The result concerns the original width-two splice window in openStrip.
+The result concerns the original width-two splice window in Floer.openStrip.
 It is not a global completed coordinate change or a trace-plane theorem.
 -/
 
@@ -60,12 +60,15 @@ local notation "ι" => sphereProductInclusion D
 local notation "incl" => cobordismFixedBoundary_sphereProductInclusion D
 local notation "core" u:max => MixedStageCompatibleCoreMap.ofStrip G u
 
-variable {P : StripData σ} {stage : Finset E}
-  {i o : mixedStageChord G P stage} (u : Strip P i o) {δ : ℝ}
+variable {P : Floer.StripData (I := Iₛ) (M := Pt) σ} {stage : Finset E}
+  {i o : mixedStageChord G P stage} (u : Floer.Strip P i o) {δ : ℝ}
 
 /-- Evaluate one finite recovery in the original ordinary features,
 at the literal translated ordinary source and actual ambient difference. -/
-def ordinaryRecoveryCoordinates (C : CompletedPhysicalSection G φ axes u δ)
+def ordinaryRecoveryCoordinates
+    {P : Floer.StripData (I := Iₛ) (M := Pt) σ} {stage : Finset E}
+    {i o : mixedStageChord G P stage} (u : Floer.Strip P i o)
+    (C : CompletedPhysicalSection G φ axes u δ)
     (Q : Features × Ambient → Fibre) (shift : ℝ) (e : Point → Ambient) (z : Point) : Fibre :=
   Q (mixedStageCompatibleCoreSpatialFeatureMap G axes (core u) C.frame (z + (shift, 0)), e z)
 
@@ -73,10 +76,12 @@ def ordinaryRecoveryCoordinates (C : CompletedPhysicalSection G φ axes u δ)
 with a regional first-jet bound and exact physical readback. The allowed
 fibre ball is the whole original C.tube.radius. -/
 theorem exists_originalOrdinary_regionalRecovery
+    {P : Floer.StripData (I := Iₛ) (M := Pt) σ} {stage : Finset E}
+    {i o : mixedStageChord G P stage} (u : Floer.Strip P i o)
     (C : CompletedPhysicalSection G φ axes u δ) :
     ∃ ρ > (0 : ℝ), ∃ Q : Features × Ambient → Fibre, ∃ B > (0 : ℝ),
       ∀ (shift : ℝ) (e : Point → Ambient) (z : Point),
-        z ∈ openStrip → ContDiffAt ℝ ∞ e z → ‖e z‖ ≤ ρ / 2 →
+        z ∈ Floer.openStrip → ContDiffAt ℝ ∞ e z → ‖e z‖ ≤ ρ / 2 →
         let ξ := ordinaryRecoveryCoordinates G φ axes u C Q shift e
         ContDiffAt ℝ ∞ ξ z ∧
           (‖ξ z‖ + ‖fderiv ℝ ξ z‖ ≤ B * (‖e z‖ + ‖fderiv ℝ e z‖)) ∧
@@ -93,13 +98,13 @@ theorem exists_originalOrdinary_regionalRecovery
     (half_pos hρ).le (half_lt_self hρ) (by positivity)
   refine ⟨ρ, hρ, Q, B, hB, fun shift e z hz he hsmall ↦ ?_⟩
   let a : Point → Features := fun q ↦ χ (q + (shift, 0))
-  have hShift (q : Point) (hq : q ∈ closedStrip) : q + (shift, 0) ∈ closedStrip := by
+  have hShift (q : Point) (hq : q ∈ Floer.closedStrip) : q + (shift, 0) ∈ Floer.closedStrip := by
     change (q + (shift, 0)).2 ∈ Icc (0 : ℝ) 1
     simpa only [Prod.snd_add, add_zero] using hq
-  have hzShift : z + (shift, 0) ∈ openStrip := by
+  have hzShift : z + (shift, 0) ∈ Floer.openStrip := by
     change (z + (shift, 0)).2 ∈ Ioo (0 : ℝ) 1
     simpa only [Prod.snd_add, add_zero] using hz
-  have haOn : ContDiffOn ℝ ∞ a closedStrip :=
+  have haOn : ContDiffOn ℝ ∞ a Floer.closedStrip :=
     (contDiffOn_mixedStageCompatibleCoreSpatialFeatureMap G axes (core u) C.frame).comp
       (contDiff_id.add contDiff_const).contDiffOn hShift
   have ha : ContDiffAt ℝ ∞ a z := haOn.contDiffAt (stripClosed_mem_nhds hz)
@@ -139,21 +144,23 @@ theorem exists_originalOrdinary_regionalRecovery
     C.tube.tube (z + (shift, 0), Q (κ q, e z)) = y
   rw [hPhysical]
   refine ⟨hRec.1, ?_⟩
-  rw [← C.tube.compactTube_pullback, C.compactTube_eq]
-  exact hRec.2
+  have hPull := C.tube.compactTube_pullback (z + (shift, 0))
+    (Q (κ q, ι y - ι ((core u).map q)))
+  rw [C.compactTube_eq] at hPull
+  exact hPull.symm.trans hRec.2
 
 private theorem ambient_translatedDifference_contDiffAt
     (m n : C(Square, Pt))
-    (hm : ContMDiffOn 𝓘(ℝ, Point) Iₛ ∞ (stripMap m) closedStrip)
-    (hn : ContMDiffOn 𝓘(ℝ, Point) Iₛ ∞ (stripMap n) closedStrip)
-    (shift : ℝ) {z : Point} (hz : z ∈ openStrip) :
+    (hm : ContMDiffOn 𝓘(ℝ, Point) Iₛ ∞ (stripMap m) Floer.closedStrip)
+    (hn : ContMDiffOn 𝓘(ℝ, Point) Iₛ ∞ (stripMap n) Floer.closedStrip)
+    (shift : ℝ) {z : Point} (hz : z ∈ Floer.openStrip) :
     ContDiffAt ℝ ∞
       (fun q : Point ↦ ι (stripMap m q) - ι (stripMap n (q + (shift, 0)))) z := by
-  have hmA : ContDiffOn ℝ ∞ (ι ∘ stripMap m) closedStrip :=
+  have hmA : ContDiffOn ℝ ∞ (ι ∘ stripMap m) Floer.closedStrip :=
     ((sphereProductInclusion_contMDiff D).comp_contMDiffOn hm).contDiffOn
-  have hnA : ContDiffOn ℝ ∞ (ι ∘ stripMap n) closedStrip :=
+  have hnA : ContDiffOn ℝ ∞ (ι ∘ stripMap n) Floer.closedStrip :=
     ((sphereProductInclusion_contMDiff D).comp_contMDiffOn hn).contDiffOn
-  have hShift (q : Point) (hq : q ∈ closedStrip) : q + (shift, 0) ∈ closedStrip := by
+  have hShift (q : Point) (hq : q ∈ Floer.closedStrip) : q + (shift, 0) ∈ Floer.closedStrip := by
     change (q + (shift, 0)).2 ∈ Icc (0 : ℝ) 1
     simpa only [Prod.snd_add, add_zero] using hq
   exact (hmA.sub (hnA.comp (contDiff_id.add contDiff_const).contDiffOn hShift)).contDiffAt
@@ -164,8 +171,9 @@ section Breakings
 variable {F X : Type} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
   [NormedAddCommGroup X] [NormedSpace ℝ X] [FiniteDimensional ℝ X]
   {middle outer : mixedStageChord G P stage}
-  {coordinates : ChordFlowCoordinates P G.vertexConstraint (edgeStage stage) middle.val X}
-  {K : ContinuationData σ}
+  {coordinates : ChordFlowCoordinates (I := Iₛ) (M := Pt) (form := σ)
+    P G.vertexConstraint (edgeStage stage) middle.val X}
+  {K : Floer.ContinuationData (I := Iₛ) (M := Pt) σ}
   {lower upper : ChordInterval → Set Pt}
   {lowerBrane upperBrane : ChordInterval → BraneData Iₛ Pt}
 
@@ -178,13 +186,13 @@ off-centre coordinate of the original ordinary tube, with its whole
 original radius, literal preglue centre and original weight. -/
 theorem exists_negative_actualOrdinary_spliceRecovery
     {input : C(ChordInterval, Pt)}
-    {w : ContinuationStrip K lower upper input middle.val} {u : Strip P middle outer}
+    {w : Floer.ContinuationStrip K lower upper input middle.val} {u : Floer.Strip P middle outer}
     (T : NegativeBreakingFrames incl F lowerBrane upperBrane δ coordinates w u)
     (C : CompletedPhysicalSection G φ axes u δ)
     (hRate : EndpointRateSupplier P G.vertexConstraint (edgeStage stage) δ)
     (hcol : NegativeExactCollar K lower upper P G.vertexConstraint (edgeStage stage)) :
     ∃ Q : Features × Ambient → Fibre, ∃ rate > (0 : ℝ), δ < rate ∧ ∃ B > (0 : ℝ),
-      ∀ᶠ R in atTop, ∀ hR : T.start ≤ R, ∀ z ∈ openStrip, |z.1 + R / 2| ≤ 1 →
+      ∀ᶠ R in atTop, ∀ hR : T.start ≤ R, ∀ z ∈ Floer.openStrip, |z.1 + R / 2| ≤ 1 →
         let ξ := ordinaryRecoveryCoordinates G φ axes u C Q R
           (negativeOrdinaryAmbientDifference coordinates w u ι R)
         ξ z ∈ ball (0 : Fibre) C.tube.radius ∧
@@ -200,7 +208,7 @@ theorem exists_negative_actualOrdinary_spliceRecovery
   obtain ⟨rate, hrate, hgap, Bambient, hBambient, hAmbient⟩ :=
     exists_negative_ordinaryAmbientDifference_exp_of_original_weight coordinates w u incl
       T.preglue_at hRate hcol
-  have hAmbient' : ∀ᶠ R in atTop, ∀ z ∈ openStrip, |z.1 + R / 2| ≤ 1 →
+  have hAmbient' : ∀ᶠ R in atTop, ∀ z ∈ Floer.openStrip, |z.1 + R / 2| ≤ 1 →
       ‖negativeOrdinaryAmbientDifference coordinates w u ι R z‖ +
         ‖fderiv ℝ (negativeOrdinaryAmbientDifference coordinates w u ι R) z‖ ≤
           Bambient * Real.exp (-(rate * (R / 2))) := by
@@ -258,13 +266,13 @@ theorem exists_negative_actualOrdinary_spliceRecovery
 same original ordinary tube, with the production -R shift and rate >δ. -/
 theorem exists_positive_actualOrdinary_spliceRecovery
     {output : C(ChordInterval, Pt)}
-    {w : ContinuationStrip K lower upper middle.val output} {u : Strip P outer middle}
+    {w : Floer.ContinuationStrip K lower upper middle.val output} {u : Floer.Strip P outer middle}
     (T : PositiveBreakingFrames incl F lowerBrane upperBrane δ coordinates w u)
     (C : CompletedPhysicalSection G φ axes u δ)
     (hRate : EndpointRateSupplier P G.vertexConstraint (edgeStage stage) δ)
     (hcol : PositiveExactCollar K lower upper P G.vertexConstraint (edgeStage stage)) :
     ∃ Q : Features × Ambient → Fibre, ∃ rate > (0 : ℝ), δ < rate ∧ ∃ B > (0 : ℝ),
-      ∀ᶠ R in atTop, ∀ hR : T.start ≤ R, ∀ z ∈ openStrip, |z.1 - R / 2| ≤ 1 →
+      ∀ᶠ R in atTop, ∀ hR : T.start ≤ R, ∀ z ∈ Floer.openStrip, |z.1 - R / 2| ≤ 1 →
         let ξ := ordinaryRecoveryCoordinates G φ axes u C Q (-R)
           (positiveOrdinaryAmbientDifference coordinates w u ι R)
         ξ z ∈ ball (0 : Fibre) C.tube.radius ∧
@@ -280,7 +288,7 @@ theorem exists_positive_actualOrdinary_spliceRecovery
   obtain ⟨rate, hrate, hgap, Bambient, hBambient, hAmbient⟩ :=
     exists_positive_ordinaryAmbientDifference_exp_of_original_weight coordinates w u incl
       T.preglue_at hRate hcol
-  have hAmbient' : ∀ᶠ R in atTop, ∀ z ∈ openStrip, |z.1 - R / 2| ≤ 1 →
+  have hAmbient' : ∀ᶠ R in atTop, ∀ z ∈ Floer.openStrip, |z.1 - R / 2| ≤ 1 →
       ‖positiveOrdinaryAmbientDifference coordinates w u ι R z‖ +
         ‖fderiv ℝ (positiveOrdinaryAmbientDifference coordinates w u ι R) z‖ ≤
           Bambient * Real.exp (-(rate * (R / 2))) := by

@@ -1,0 +1,474 @@
+0m
+2026-12-10T15:40:02.9084681Z [36;1m    for name in records:[0m
+2026-12-10T15:40:02.9084937Z [36;1m        path = run / name[0m
+2026-12-10T15:40:02.9085192Z [36;1m        if not path.exists():[0m
+2026-12-10T15:40:02.9085451Z [36;1m            continue[0m
+2026-12-10T15:40:02.9085695Z [36;1m        relative = "run/" + name[0m
+2026-12-10T15:40:02.9085992Z [36;1m        contents = copy_text(path, relative)[0m
+2026-12-10T15:40:02.9086287Z [36;1m        if name in displayed:[0m
+2026-12-10T15:40:02.9086735Z [36;1m            print("ORDINARY_SPLICE_READABLE_FILE_BEGIN " + relative + " " + inventory[relative]["sha256"])[0m
+2026-12-10T15:40:02.9087328Z [36;1m            print(contents.decode("utf-8"), end="" if contents.endswith(b"\n") else "\n")[0m
+2026-12-10T15:40:02.9087800Z [36;1m            print("ORDINARY_SPLICE_READABLE_FILE_END " + relative)[0m
+2026-12-10T15:40:02.9088123Z [36;1mindex = {[0m
+2026-12-10T15:40:02.9088515Z [36;1m    "kind": "derived file inventory; copied source files and compiler records remain unmodified",[0m
+2026-12-10T15:40:02.9088965Z [36;1m    "source_commit": source,[0m
+2026-12-10T15:40:02.9089520Z [36;1m    "producer": {key: os.environ.get(key) for key in ["GITHUB_REPOSITORY", "GITHUB_RUN_ID",[0m
+2026-12-10T15:40:02.9090083Z [36;1m                 "GITHUB_RUN_ATTEMPT", "GITHUB_SHA", "GITHUB_WORKFLOW_SHA", "GITHUB_EVENT_NAME"]},[0m
+2026-12-10T15:40:02.9090574Z [36;1m    "new_consumer_runs": [str(path) for path in selected],[0m
+2026-12-10T15:40:02.9091071Z [36;1m    "records": "original bytes from this hosted consumer only; restored producer runs excluded",[0m
+2026-12-10T15:40:02.9091639Z [36;1m    "status": "new-consumer-records" if selected else "no-new-consumer-run",[0m
+2026-12-10T15:40:02.9092216Z [36;1m    "acceptance": "none; compiler receipts and mathematical contracts require independent review",[0m
+2026-12-10T15:40:02.9092669Z [36;1m    "files": inventory,[0m
+2026-12-10T15:40:02.9092906Z [36;1m}[0m
+2026-12-10T15:40:02.9093172Z [36;1mtext = json.dumps(index, indent=2, sort_keys=True) + "\n"[0m
+2026-12-10T15:40:02.9093547Z [36;1m(destination / "index.json").write_text(text)[0m
+2026-12-10T15:40:02.9093989Z [36;1mprint("ORDINARY_SPLICE_READABLE_INDEX_BEGIN")[0m
+2026-12-10T15:40:02.9094294Z [36;1mprint(text, end="")[0m
+2026-12-10T15:40:02.9094575Z [36;1mprint("ORDINARY_SPLICE_READABLE_INDEX_END")[0m
+2026-12-10T15:40:02.9094864Z [36;1mPYRECORDS[0m
+2026-12-10T15:40:02.9123142Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-10T15:40:02.9123480Z env:
+2026-12-10T15:40:02.9123718Z   BASE_SHA: 8d7032bccce47558ddc5b85416777ad322d7ed07
+2026-12-10T15:40:02.9124011Z   INPUT_MODULES: 
+2026-12-10T15:40:02.9124406Z   INPUT_CONTRIBUTION: ci/lean/contributions/continuation-ordinary-splice-20261210-6e96.json
+2026-12-10T15:40:02.9124918Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-10T15:40:02.9125323Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-10T15:40:02.9125729Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-10T15:40:02.9126099Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-10T15:40:02.9126478Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-10T15:40:02.9126845Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-10T15:40:02.9127270Z ##[endgroup]
+2026-12-10T15:40:02.9493373Z ORDINARY_SPLICE_READABLE_FILE_BEGIN run/plan.json 6db52ce5c11c4dc06955e347e67e58323ac7c5b291243f654d95bb525c7234d0
+2026-12-10T15:40:02.9494131Z {
+2026-12-10T15:40:02.9494561Z   "action": "continuation-maps--breaking-sliced-inverse",
+2026-12-10T15:40:02.9495089Z   "audits": [
+2026-12-10T15:40:02.9495653Z     "JainFirst.Pairwise.NativeContinuationPreglueOrdinarySpliceAudit"
+2026-12-10T15:40:02.9496349Z   ],
+2026-12-10T15:40:02.9496747Z   "base": "8d7032bccce47558ddc5b85416777ad322d7ed07",
+2026-12-10T15:40:02.9497268Z   "changed_paths": [
+2026-12-10T15:40:02.9497695Z     "JainFirst/Analysis/RegionalFiberDifferenceFirstJet.lean",
+2026-12-10T15:40:02.9498136Z     "JainFirst/Analysis/SpatialCoefficientFirstJetFiberBound.lean",
+2026-12-10T15:40:02.9498669Z     "JainFirst/Pairwise/NativeContinuationPreglueOrdinarySpliceCoefficients.lean",
+2026-12-10T15:40:02.9513387Z     "docs/validation/continuation-ordinary-splice-6e96/failed-run-48572501734-attempt1/README.md",
+2026-12-10T15:40:02.9514516Z     "docs/validation/continuation-ordinary-splice-6e96/failed-run-48572501734-attempt1/REPAIR.json",
+2026-12-10T15:40:02.9515646Z     "docs/validation/continuation-ordinary-splice-6e96/failed-run-48572501734-attempt1/artifact-api.json",
+2026-12-10T15:40:02.9516446Z     "docs/validation/continuation-ordinary-splice-6e96/failed-run-48572501734-attempt1/artifacts-api-readable-complete.json",
+2026-12-10T15:40:02.9517288Z     "docs/validation/continuation-ordinary-splice-6e96/failed-run-48572501734-attempt1/independent-repair-review.md",
+2026-12-10T15:40:02.9518038Z     "docs/validation/continuation-ordinary-splice-6e96/failed-run-48572501734-attempt1/readable/index.json",
+2026-12-10T15:40:02.9518801Z     "docs/validation/continuation-ordinary-splice-6e96/failed-run-48572501734-attempt1/readable/pins/lake-manifest.json",
+2026-12-10T15:40:02.9519857Z     "docs/validation/continuation-ordinary-splice-6e96/failed-run-48572501734-attempt1/readable/pins/lakefile.toml",
+2026-12-10T15:40:02.9520636Z     "docs/validation/continuation-ordinary-splice-6e96/failed-run-48572501734-attempt1/readable/pins/lean-toolchain",
+2026-12-10T15:40:02.9521456Z     "docs/validation/continuation-ordinary-splice-6e96/failed-run-48572501734-attempt1/readable/run/logs/incremental.log",
+2026-12-10T15:40:02.9522239Z     "docs/validation/continuation-ordinary-splice-6e96/failed-run-48572501734-attempt1/readable/run/plan.json",
+2026-12-10T15:40:02.9522965Z     "docs/validation/continuation-ordinary-splice-6e96/failed-run-48572501734-attempt1/readable/run/summary.json",
+2026-12-10T15:40:02.9523873Z     "docs/validation/continuation-ordinary-splice-6e96/failed-run-48572501734-attempt1/readable/source/JainFirst/Analysis/RegionalFiberDifferenceFirstJet.lean",
+2026-12-10T15:40:02.9525198Z     "docs/validation/continuation-ordinary-splice-6e96/failed-run-48572501734-attempt1/readable/source/JainFirst/Analysis/SpatialCoefficientFirstJetFiberBound.lean",
+2026-12-10T15:40:02.9526387Z     "docs/validation/continuation-ordinary-splice-6e96/failed-run-48572501734-attempt1/readable/source/JainFirst/Pairwise/NativeContinuationPreglueOrdinarySpliceAudit.lean",
+2026-12-10T15:40:02.9527637Z     "docs/validation/continuation-ordinary-splice-6e96/failed-run-48572501734-attempt1/readable/source/JainFirst/Pairwise/NativeContinuationPreglueOrdinarySpliceCoefficients.lean",
+2026-12-10T15:40:02.9528894Z     "docs/validation/continuation-ordinary-splice-6e96/failed-run-48572501734-attempt1/readable/source/JainFirst/Pairwise/NativeContinuationPreglueOrdinarySpliceRecovery.lean",
+2026-12-10T15:40:02.9530340Z     "docs/validation/continuation-ordinary-splice-6e96/failed-run-48572501734-attempt1/readable/source/JainFirst/Unconditional/ContinuationPreglueResidual/AmbientFirstJet.lean",
+2026-12-10T15:40:02.9531589Z     "docs/validation/continuation-ordinary-splice-6e96/failed-run-48572501734-attempt1/readable/source/JainFirst/Unconditional/ContinuationPreglueResidual/AmbientOrdinaryDifference.lean",
+2026-12-10T15:40:02.9532928Z     "docs/validation/continuation-ordinary-splice-6e96/failed-run-48572501734-attempt1/readable/source/ci/lean/contributions/continuation-ordinary-splice-20261210-6e96.json",
+2026-12-10T15:40:02.9533852Z     "docs/validation/continuation-ordinary-splice-6e96/failed-run-48572501734-attempt1/run-api.json",
+2026-12-10T15:40:02.9534517Z     "docs/validation/continuation-ordinary-splice-6e96/failed-run-48572501734-attempt1/workflow.yml"
+2026-12-10T15:40:02.9534963Z   ],
+2026-12-10T15:40:02.9535234Z   "comparison_base": "8d7032bccce47558ddc5b85416777ad322d7ed07",
+2026-12-10T15:40:02.9535565Z   "roots": [
+2026-12-10T15:40:02.9535854Z     "JainFirst.Analysis.RegionalFiberDifferenceFirstJet",
+2026-12-10T15:40:02.9536290Z     "JainFirst.Analysis.SpatialCoefficientFirstJetFiberBound",
+2026-12-10T15:40:02.9536777Z     "JainFirst.Pairwise.NativeContinuationPreglueOrdinarySpliceAudit",
+2026-12-10T15:40:02.9537339Z     "JainFirst.Pairwise.NativeContinuationPreglueOrdinarySpliceCoefficients",
+2026-12-10T15:40:02.9537911Z     "JainFirst.Pairwise.NativeContinuationPreglueOrdinarySpliceRecovery",
+2026-12-10T15:40:02.9538470Z     "JainFirst.Unconditional.ContinuationPreglueResidual.AmbientFirstJet",
+2026-12-10T15:40:02.9539070Z     "JainFirst.Unconditional.ContinuationPreglueResidual.AmbientOrdinaryDifference"
+2026-12-10T15:40:02.9539695Z   ],
+2026-12-10T15:40:02.9539907Z   "schema": "jain-lean-checkpoint-v1",
+2026-12-10T15:40:02.9540245Z   "source_commit": "dde28a00db906c357a8713808c7c3f64e65b216e",
+2026-12-10T15:40:02.9540572Z   "source_sha256": {
+2026-12-10T15:40:02.9541098Z     "JainFirst.Analysis.RegionalFiberDifferenceFirstJet": "d88e91b404ed82958e8c72fd915095d4afc4273cff6d5661ff37fbfad89aca49",
+2026-12-10T15:40:02.9541975Z     "JainFirst.Analysis.SpatialCoefficientFirstJetFiberBound": "1e0751ea78578ab1c8b206486b8a015432f3769fc0051fba6d7256151edf79bf",
+2026-12-10T15:40:02.9542945Z     "JainFirst.Pairwise.NativeContinuationPreglueOrdinarySpliceAudit": "5e92bea3b5f2ea2ae6be40508074ecdfc3d0ad6a260ed335e75d5974ae7d17aa",
+2026-12-10T15:40:02.9543981Z     "JainFirst.Pairwise.NativeContinuationPreglueOrdinarySpliceCoefficients": "668372fadb10f7ecd166868dd0e88eff79c709dd5e10200f2f19d4fcc0ccf60f",
+2026-12-10T15:40:02.9545011Z     "JainFirst.Pairwise.NativeContinuationPreglueOrdinarySpliceRecovery": "233a761a353377ab711e88e16339cf1a770fe1ef7fcaeff1779926426c7954c0",
+2026-12-10T15:40:02.9546009Z     "JainFirst.Unconditional.ContinuationPreglueResidual.AmbientFirstJet": "db88272ed411038b0704c032de5cf6d57509db15b651cfb508886b887f9e536c",
+2026-12-10T15:40:02.9547057Z     "JainFirst.Unconditional.ContinuationPreglueResidual.AmbientOrdinaryDifference": "e90f2505ec3295c1a55277b0c2ce8909daba8970bdb235c63f4dc8e33041efa4"
+2026-12-10T15:40:02.9548107Z   },
+2026-12-10T15:40:02.9548438Z   "whole_project": false
+2026-12-10T15:40:02.9548838Z }
+2026-12-10T15:40:02.9549200Z ORDINARY_SPLICE_READABLE_FILE_END run/plan.json
+2026-12-10T15:40:02.9550596Z ORDINARY_SPLICE_READABLE_FILE_BEGIN run/summary.json a98e8e0dd0ce74abe39d2ebe8d5b5f0c8ec06baaf981676a718c75d05a9d17f1
+2026-12-10T15:40:02.9551397Z {
+2026-12-10T15:40:02.9551593Z   "acceptance": "none",
+2026-12-10T15:40:02.9551838Z   "elapsed_seconds": 40.24351239204407,
+2026-12-10T15:40:02.9552094Z   "exit_code": 1,
+2026-12-10T15:40:02.9552315Z   "finished_unix": 1796917202.8911636,
+2026-12-10T15:40:02.9552563Z   "identity": {
+2026-12-10T15:40:02.9552788Z     "architecture": "x86_64",
+2026-12-10T15:40:02.9553183Z     "compiler_sha256": "db7f559d05795e7af52e42bc966c90240a39dcb9712161c54c97afa546e20c00",
+2026-12-10T15:40:02.9553877Z     "compiler_version": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+2026-12-10T15:40:02.9554414Z     "configuration": {
+2026-12-10T15:40:02.9554810Z       "lake-manifest.json": "540f08fed61b6db85a958104186d3ca2b97060c3ce2d23cad248225e81e60c10",
+2026-12-10T15:40:02.9555401Z       "lakefile.toml": "112ee4e83d9cdc8449ab3b20da586d1cb88d2836e49e399a5b8eb448a65ed19d",
+2026-12-10T15:40:02.9555952Z       "lean-toolchain": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a"
+2026-12-10T15:40:02.9556441Z     },
+2026-12-10T15:40:02.9556734Z     "lake_version": "Lake version 5.0.0-src+611c117 (Lean version 4.36.0)",
+2026-12-10T15:40:02.9557091Z     "platform": "Linux",
+2026-12-10T15:40:02.9557350Z     "schema": "jain-lean-checkpoint-v1"
+2026-12-10T15:40:02.9557612Z   },
+2026-12-10T15:40:02.9557795Z   "plan": {
+2026-12-10T15:40:02.9558074Z     "action": "continuation-maps--breaking-sliced-inverse",
+2026-12-10T15:40:02.9558393Z     "audits": [
+2026-12-10T15:40:02.9558738Z       "JainFirst.Pairwise.NativeContinuationPreglueOrdinarySpliceAudit"
+2026-12-10T15:40:02.9559124Z     ],
+2026-12-10T15:40:02.9559779Z     "base": "8d7032bccce47558ddc5b85416777ad322d7ed07",
+2026-12-10T15:40:02.9560148Z     "changed_paths": [
+2026-12-10T15:40:02.9560462Z       "JainFirst/Analysis/RegionalFiberDifferenceFirstJet.lean",
+2026-12-10T15:40:02.9560916Z       "JainFirst/Analysis/SpatialCoefficientFirstJetFiberBound.lean",
+2026-12-10T15:40:02.9561461Z       "JainFirst/Pairwise/NativeContinuationPreglueOrdinarySpliceCoefficients.lean",
+2026-12-10T15:40:02.9562102Z       "docs/validation/continuation-ordinary-splice-6e96/failed-run-48572501734-attempt1/README.md",
+2026-12-10T15:40:02.9562773Z       "docs/validation/continuation-ordinary-splice-6e96/failed-run-48572501734-attempt1/REPAIR.json",
+2026-12-10T15:40:02.9563466Z       "docs/validation/continuation-ordinary-splice-6e96/failed-run-48572501734-attempt1/artifact-api.json",
+2026-12-10T15:40:02.9564248Z       "docs/validation/continuation-ordinary-splice-6e96/failed-run-48572501734-attempt1/artifacts-api-readable-complete.json",
+2026-12-10T15:40:02.9565100Z       "docs/validation/continuation-ordinary-splice-6e96/failed-run-48572501734-attempt1/independent-repair-review.md",
+2026-12-10T15:40:02.9565855Z       "docs/validation/continuation-ordinary-splice-6e96/failed-run-48572501734-attempt1/readable/index.json",
+2026-12-10T15:40:02.9566614Z       "docs/validation/continuation-ordinary-splice-6e96/failed-run-48572501734-attempt1/readable/pins/lake-manifest.json",
+2026-12-10T15:40:02.9567402Z       "docs/validation/continuation-ordinary-splice-6e96/failed-run-48572501734-attempt1/readable/pins/lakefile.toml",
+2026-12-10T15:40:02.9568165Z       "docs/validation/continuation-ordinary-splice-6e96/failed-run-48572501734-attempt1/readable/pins/lean-toolchain",
+2026-12-10T15:40:02.9568957Z       "docs/validation/continuation-ordinary-splice-6e96/failed-run-48572501734-attempt1/readable/run/logs/incremental.log",
+2026-12-10T15:40:02.9569930Z       "docs/validation/continuation-ordinary-splice-6e96/failed-run-48572501734-attempt1/readable/run/plan.json",
+2026-12-10T15:40:02.9570674Z       "docs/validation/continuation-ordinary-splice-6e96/failed-run-48572501734-attempt1/readable/run/summary.json",
+2026-12-10T15:40:02.9571773Z       "docs/validation/continuation-ordinary-splice-6e96/failed-run-48572501734-attempt1/readable/source/JainFirst/Analysis/RegionalFiberDifferenceFirstJet.lean",
+2026-12-10T15:40:02.9572928Z       "docs/validation/continuation-ordinary-splice-6e96/failed-run-48572501734-attempt1/readable/source/JainFirst/Analysis/SpatialCoefficientFirstJetFiberBound.lean",
+2026-12-10T15:40:02.9574111Z       "docs/validation/continuation-ordinary-splice-6e96/failed-run-48572501734-attempt1/readable/source/JainFirst/Pairwise/NativeContinuationPreglueOrdinarySpliceAudit.lean",
+2026-12-10T15:40:02.9575368Z       "docs/validation/continuation-ordinary-splice-6e96/failed-run-48572501734-attempt1/readable/source/JainFirst/Pairwise/NativeContinuationPreglueOrdinarySpliceCoefficients.lean",
+2026-12-10T15:40:02.9576642Z       "docs/validation/continuation-ordinary-splice-6e96/failed-run-48572501734-attempt1/readable/source/JainFirst/Pairwise/NativeContinuationPreglueOrdinarySpliceRecovery.lean",
+2026-12-10T15:40:02.9577870Z       "docs/validation/continuation-ordinary-splice-6e96/failed-run-48572501734-attempt1/readable/source/JainFirst/Unconditional/ContinuationPreglueResidual/AmbientFirstJet.lean",
+2026-12-10T15:40:02.9579188Z       "docs/validation/continuation-ordinary-splice-6e96/failed-run-48572501734-attempt1/readable/source/JainFirst/Unconditional/ContinuationPreglueResidual/AmbientOrdinaryDifference.lean",
+2026-12-10T15:40:02.9580564Z       "docs/validation/continuation-ordinary-splice-6e96/failed-run-48572501734-attempt1/readable/source/ci/lean/contributions/continuation-ordinary-splice-20261210-6e96.json",
+2026-12-10T15:40:02.9581513Z       "docs/validation/continuation-ordinary-splice-6e96/failed-run-48572501734-attempt1/run-api.json",
+2026-12-10T15:40:02.9582189Z       "docs/validation/continuation-ordinary-splice-6e96/failed-run-48572501734-attempt1/workflow.yml"
+2026-12-10T15:40:02.9582654Z     ],
+2026-12-10T15:40:02.9582933Z     "comparison_base": "8d7032bccce47558ddc5b85416777ad322d7ed07",
+2026-12-10T15:40:02.9583268Z     "roots": [
+2026-12-10T15:40:02.9583561Z       "JainFirst.Analysis.RegionalFiberDifferenceFirstJet",
+2026-12-10T15:40:02.9584008Z       "JainFirst.Analysis.SpatialCoefficientFirstJetFiberBound",
+2026-12-10T15:40:02.9584505Z       "JainFirst.Pairwise.NativeContinuationPreglueOrdinarySpliceAudit",
+2026-12-10T15:40:02.9585065Z       "JainFirst.Pairwise.NativeContinuationPreglueOrdinarySpliceCoefficients",
+2026-12-10T15:40:02.9585659Z       "JainFirst.Pairwise.NativeContinuationPreglueOrdinarySpliceRecovery",
+2026-12-10T15:40:02.9586218Z       "JainFirst.Unconditional.ContinuationPreglueResidual.AmbientFirstJet",
+2026-12-10T15:40:02.9586821Z       "JainFirst.Unconditional.ContinuationPreglueResidual.AmbientOrdinaryDifference"
+2026-12-10T15:40:02.9587261Z     ],
+2026-12-10T15:40:02.9587475Z     "schema": "jain-lean-checkpoint-v1",
+2026-12-10T15:40:02.9587813Z     "source_commit": "dde28a00db906c357a8713808c7c3f64e65b216e",
+2026-12-10T15:40:02.9588139Z     "source_sha256": {
+2026-12-10T15:40:02.9588664Z       "JainFirst.Analysis.RegionalFiberDifferenceFirstJet": "d88e91b404ed82958e8c72fd915095d4afc4273cff6d5661ff37fbfad89aca49",
+2026-12-10T15:40:02.9589653Z       "JainFirst.Analysis.SpatialCoefficientFirstJetFiberBound": "1e0751ea78578ab1c8b206486b8a015432f3769fc0051fba6d7256151edf79bf",
+2026-12-10T15:40:02.9590616Z       "JainFirst.Pairwise.NativeContinuationPreglueOrdinarySpliceAudit": "5e92bea3b5f2ea2ae6be40508074ecdfc3d0ad6a260ed335e75d5974ae7d17aa",
+2026-12-10T15:40:02.9591641Z       "JainFirst.Pairwise.NativeContinuationPreglueOrdinarySpliceCoefficients": "668372fadb10f7ecd166868dd0e88eff79c709dd5e10200f2f19d4fcc0ccf60f",
+2026-12-10T15:40:02.9592761Z       "JainFirst.Pairwise.NativeContinuationPreglueOrdinarySpliceRecovery": "233a761a353377ab711e88e16339cf1a770fe1ef7fcaeff1779926426c7954c0",
+2026-12-10T15:40:02.9593764Z       "JainFirst.Unconditional.ContinuationPreglueResidual.AmbientFirstJet": "db88272ed411038b0704c032de5cf6d57509db15b651cfb508886b887f9e536c",
+2026-12-10T15:40:02.9594891Z       "JainFirst.Unconditional.ContinuationPreglueResidual.AmbientOrdinaryDifference": "e90f2505ec3295c1a55277b0c2ce8909daba8970bdb235c63f4dc8e33041efa4"
+2026-12-10T15:40:02.9595571Z     },
+2026-12-10T15:40:02.9595775Z     "whole_project": false
+2026-12-10T15:40:02.9595997Z   },
+2026-12-10T15:40:02.9596205Z   "schema": "jain-lean-checkpoint-v1",
+2026-12-10T15:40:02.9596484Z   "started_unix": 1796917162.6476517,
+2026-12-10T15:40:02.9596740Z   "status": "failed"
+2026-12-10T15:40:02.9596958Z }
+2026-12-10T15:40:02.9597228Z ORDINARY_SPLICE_READABLE_FILE_END run/summary.json
+2026-12-10T15:40:02.9597544Z ORDINARY_SPLICE_READABLE_INDEX_BEGIN
+2026-12-10T15:40:02.9597791Z {
+2026-12-10T15:40:02.9598142Z   "acceptance": "none; compiler receipts and mathematical contracts require independent review",
+2026-12-10T15:40:02.9598567Z   "files": {
+2026-12-10T15:40:02.9598781Z     "pins/lake-manifest.json": {
+2026-12-10T15:40:02.9599029Z       "bytes": 3474,
+2026-12-10T15:40:02.9599439Z       "sha256": "540f08fed61b6db85a958104186d3ca2b97060c3ce2d23cad248225e81e60c10"
+2026-12-10T15:40:02.9599810Z     },
+2026-12-10T15:40:02.9600004Z     "pins/lakefile.toml": {
+2026-12-10T15:40:02.9600237Z       "bytes": 342,
+2026-12-10T15:40:02.9600657Z       "sha256": "112ee4e83d9cdc8449ab3b20da586d1cb88d2836e49e399a5b8eb448a65ed19d"
+2026-12-10T15:40:02.9601026Z     },
+2026-12-10T15:40:02.9601221Z     "pins/lean-toolchain": {
+2026-12-10T15:40:02.9601458Z       "bytes": 25,
+2026-12-10T15:40:02.9601772Z       "sha256": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a"
+2026-12-10T15:40:02.9602127Z     },
+2026-12-10T15:40:02.9602325Z     "run/logs/incremental.log": {
+2026-12-10T15:40:02.9602571Z       "bytes": 22312,
+2026-12-10T15:40:02.9602909Z       "sha256": "89d56a1706eb1dfc7ee8c05616c006eea68449f7e63e34c313991c0d95c6c765"
+2026-12-10T15:40:02.9603276Z     },
+2026-12-10T15:40:02.9603495Z     "run/plan.json": {
+2026-12-10T15:40:02.9603710Z       "bytes": 5133,
+2026-12-10T15:40:02.9604027Z       "sha256": "6db52ce5c11c4dc06955e347e67e58323ac7c5b291243f654d95bb525c7234d0"
+2026-12-10T15:40:02.9604385Z     },
+2026-12-10T15:40:02.9604573Z     "run/summary.json": {
+2026-12-10T15:40:02.9604792Z       "bytes": 6201,
+2026-12-10T15:40:02.9605123Z       "sha256": "a98e8e0dd0ce74abe39d2ebe8d5b5f0c8ec06baaf981676a718c75d05a9d17f1"
+2026-12-10T15:40:02.9605494Z     },
+2026-12-10T15:40:02.9605792Z     "source/JainFirst/Analysis/RegionalFiberDifferenceFirstJet.lean": {
+2026-12-10T15:40:02.9606147Z       "bytes": 4244,
+2026-12-10T15:40:02.9606465Z       "sha256": "d88e91b404ed82958e8c72fd915095d4afc4273cff6d5661ff37fbfad89aca49"
+2026-12-10T15:40:02.9606823Z     },
+2026-12-10T15:40:02.9607136Z     "source/JainFirst/Analysis/SpatialCoefficientFirstJetFiberBound.lean": {
+2026-12-10T15:40:02.9607506Z       "bytes": 6159,
+2026-12-10T15:40:02.9607822Z       "sha256": "1e0751ea78578ab1c8b206486b8a015432f3769fc0051fba6d7256151edf79bf"
+2026-12-10T15:40:02.9608174Z     },
+2026-12-10T15:40:02.9608523Z     "source/JainFirst/Pairwise/NativeContinuationPreglueOrdinarySpliceAudit.lean": {
+2026-12-10T15:40:02.9608941Z       "bytes": 21300,
+2026-12-10T15:40:02.9609437Z       "sha256": "5e92bea3b5f2ea2ae6be40508074ecdfc3d0ad6a260ed335e75d5974ae7d17aa"
+2026-12-10T15:40:02.9609823Z     },
+2026-12-10T15:40:02.9610212Z     "source/JainFirst/Pairwise/NativeContinuationPreglueOrdinarySpliceCoefficients.lean": {
+2026-12-10T15:40:02.9610661Z       "bytes": 14325,
+2026-12-10T15:40:02.9610991Z       "sha256": "668372fadb10f7ecd166868dd0e88eff79c709dd5e10200f2f19d4fcc0ccf60f"
+2026-12-10T15:40:02.9611363Z     },
+2026-12-10T15:40:02.9611724Z     "source/JainFirst/Pairwise/NativeContinuationPreglueOrdinarySpliceRecovery.lean": {
+2026-12-10T15:40:02.9612156Z       "bytes": 19552,
+2026-12-10T15:40:02.9612479Z       "sha256": "233a761a353377ab711e88e16339cf1a770fe1ef7fcaeff1779926426c7954c0"
+2026-12-10T15:40:02.9612850Z     },
+2026-12-10T15:40:02.9613192Z     "source/JainFirst/Unconditional/ContinuationPreglueResidual/AmbientFirstJet.lean": {
+2026-12-10T15:40:02.9613607Z       "bytes": 12844,
+2026-12-10T15:40:02.9613927Z       "sha256": "db88272ed411038b0704c032de5cf6d57509db15b651cfb508886b887f9e536c"
+2026-12-10T15:40:02.9614385Z     },
+2026-12-10T15:40:02.9614780Z     "source/JainFirst/Unconditional/ContinuationPreglueResidual/AmbientOrdinaryDifference.lean": {
+2026-12-10T15:40:02.9615241Z       "bytes": 15004,
+2026-12-10T15:40:02.9615575Z       "sha256": "e90f2505ec3295c1a55277b0c2ce8909daba8970bdb235c63f4dc8e33041efa4"
+2026-12-10T15:40:02.9615949Z     },
+2026-12-10T15:40:02.9616311Z     "source/ci/lean/contributions/continuation-ordinary-splice-20261210-6e96.json": {
+2026-12-10T15:40:02.9616719Z       "bytes": 600,
+2026-12-10T15:40:02.9617051Z       "sha256": "99721f7b3eb538c9dc7ea92818f51f209cbad24ca58da9de8ee7850aa19e3662"
+2026-12-10T15:40:02.9617417Z     }
+2026-12-10T15:40:02.9617691Z   },
+2026-12-10T15:40:02.9618164Z   "kind": "derived file inventory; copied source files and compiler records remain unmodified",
+2026-12-10T15:40:02.9618590Z   "new_consumer_runs": [
+2026-12-10T15:40:02.9618829Z     ".lean-ci/runs/1796917162605218367"
+2026-12-10T15:40:02.9619066Z   ],
+2026-12-10T15:40:02.9619243Z   "producer": {
+2026-12-10T15:40:02.9619687Z     "GITHUB_EVENT_NAME": "push",
+2026-12-10T15:40:02.9620106Z     "GITHUB_REPOSITORY": "gexahedron/unit-vector-flows-lean",
+2026-12-10T15:40:02.9620431Z     "GITHUB_RUN_ATTEMPT": "1",
+2026-12-10T15:40:02.9620684Z     "GITHUB_RUN_ID": "48581737955",
+2026-12-10T15:40:02.9620985Z     "GITHUB_SHA": "548c8ec57b449604b9b6c548fe37761ffa7bcf8e",
+2026-12-10T15:40:02.9621395Z     "GITHUB_WORKFLOW_SHA": "548c8ec57b449604b9b6c548fe37761ffa7bcf8e"
+2026-12-10T15:40:02.9621718Z   },
+2026-12-10T15:40:02.9622055Z   "records": "original bytes from this hosted consumer only; restored producer runs excluded",
+2026-12-10T15:40:02.9622530Z   "source_commit": "dde28a00db906c357a8713808c7c3f64e65b216e",
+2026-12-10T15:40:02.9622872Z   "status": "new-consumer-records"
+2026-12-10T15:40:02.9623113Z }
+2026-12-10T15:40:02.9623305Z ORDINARY_SPLICE_READABLE_INDEX_END
+2026-12-10T15:40:02.9683174Z ##[group]Run actions/upload-artifact@v4
+2026-12-10T15:40:02.9683453Z with:
+2026-12-10T15:40:02.9683665Z   name: ordinary-splice-readable-1
+2026-12-10T15:40:02.9683939Z   path: .lean-ci/ordinary-splice-readable
+2026-12-10T15:40:02.9684238Z   include-hidden-files: true
+2026-12-10T15:40:02.9684478Z   compression-level: 6
+2026-12-10T15:40:02.9684691Z   retention-days: 14
+2026-12-10T15:40:02.9684903Z   if-no-files-found: error
+2026-12-10T15:40:02.9685125Z   overwrite: false
+2026-12-10T15:40:02.9685324Z env:
+2026-12-10T15:40:02.9685545Z   BASE_SHA: 8d7032bccce47558ddc5b85416777ad322d7ed07
+2026-12-10T15:40:02.9685832Z   INPUT_MODULES: 
+2026-12-10T15:40:02.9686211Z   INPUT_CONTRIBUTION: ci/lean/contributions/continuation-ordinary-splice-20261210-6e96.json
+2026-12-10T15:40:02.9686714Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-10T15:40:02.9687133Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-10T15:40:02.9687582Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-10T15:40:02.9687951Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-10T15:40:02.9688305Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-10T15:40:02.9688678Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-10T15:40:02.9688985Z ##[endgroup]
+2026-12-10T15:40:03.1335431Z (node:5055) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-10T15:40:03.1336603Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-10T15:40:03.1470137Z With the provided path, there will be 15 files uploaded
+2026-12-10T15:40:03.1471054Z Artifact name is valid!
+2026-12-10T15:40:03.1471505Z Root directory input is valid!
+2026-12-10T15:40:03.5043869Z Beginning upload of artifact content to blob storage
+2026-12-10T15:40:03.5433528Z (node:5055) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-10T15:40:03.8310074Z Uploaded bytes 35473
+2026-12-10T15:40:03.8939656Z Finished uploading artifact content to blob storage!
+2026-12-10T15:40:03.8940848Z SHA256 digest of uploaded artifact zip is 914e5a2f716c0e5ebbaf8bb45c845cfaf4844da0506020e3004b4c2e47e61316
+2026-12-10T15:40:03.8942619Z Finalizing artifact upload
+2026-12-10T15:40:04.2684790Z Artifact ordinary-splice-readable-1.zip successfully finalized. Artifact ID 16422856964
+2026-12-10T15:40:04.2686402Z Artifact ordinary-splice-readable-1 has been successfully uploaded! Final size is 35473 bytes. Artifact ID is 16422856964
+2026-12-10T15:40:04.2693230Z Artifact download URL: https://github.com/gexahedron/unit-vector-flows-lean/actions/runs/48581737955/artifacts/16422856964
+2026-12-10T15:40:04.2836115Z ##[group]Run actions/cache/save@v4
+2026-12-10T15:40:04.2836383Z with:
+2026-12-10T15:40:04.2836580Z   path: .lean-ci/cache
+2026-12-10T15:40:04.2836988Z   key: lean-v1-46bc52e7df9951794fac271d46a5013a-548c8ec57b449604b9b6c548fe37761ffa7bcf8e-1
+2026-12-10T15:40:04.2837442Z   enableCrossOsArchive: false
+2026-12-10T15:40:04.2837678Z env:
+2026-12-10T15:40:04.2837902Z   BASE_SHA: 8d7032bccce47558ddc5b85416777ad322d7ed07
+2026-12-10T15:40:04.2838371Z   INPUT_MODULES: 
+2026-12-10T15:40:04.2838776Z   INPUT_CONTRIBUTION: ci/lean/contributions/continuation-ordinary-splice-20261210-6e96.json
+2026-12-10T15:40:04.2839827Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-10T15:40:04.2840258Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-10T15:40:04.2840673Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-10T15:40:04.2841061Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-10T15:40:04.2841474Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-10T15:40:04.2841857Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-10T15:40:04.2842174Z ##[endgroup]
+2026-12-10T15:40:04.3871353Z (node:5069) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-10T15:40:04.3872732Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-10T15:40:04.4065134Z [command]/usr/bin/tar --posix -cf cache.tzst --exclude cache.tzst -P -C /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean --files-from manifest.txt --use-compress-program zstdmt
+2026-12-10T15:40:39.7796816Z (node:5069) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-10T15:40:40.7640558Z Sent 0 of 2799757132 (0.0%), 0.0 MBs/sec
+2026-12-10T15:40:41.7671023Z Sent 536870912 of 2799757132 (19.2%), 255.7 MBs/sec
+2026-12-10T15:40:42.7646399Z Sent 1006632960 of 2799757132 (36.0%), 319.8 MBs/sec
+2026-12-10T15:40:43.7675164Z Sent 1476395008 of 2799757132 (52.7%), 351.7 MBs/sec
+2026-12-10T15:40:44.7654964Z Sent 1946157056 of 2799757132 (69.5%), 371.0 MBs/sec
+2026-12-10T15:40:45.7680887Z Sent 2348810240 of 2799757132 (83.9%), 373.1 MBs/sec
+2026-12-10T15:40:46.7660317Z Sent 2732648268 of 2799757132 (97.6%), 372.1 MBs/sec
+2026-12-10T15:40:47.7662432Z Sent 2732648268 of 2799757132 (97.6%), 325.6 MBs/sec
+2026-12-10T15:40:48.4062445Z Sent 2799757132 of 2799757132 (100.0%), 308.9 MBs/sec
+2026-12-10T15:40:48.7803404Z Cache saved with key: lean-v1-46bc52e7df9951794fac271d46a5013a-548c8ec57b449604b9b6c548fe37761ffa7bcf8e-1
+2026-12-10T15:40:48.7921566Z ##[group]Run python3 tools/lean/ci.py pack .lean-ci/checkpoint.tar.gz
+2026-12-10T15:40:48.7922175Z [36;1mpython3 tools/lean/ci.py pack .lean-ci/checkpoint.tar.gz[0m
+2026-12-10T15:40:48.7922605Z [36;1mcd .lean-ci[0m
+2026-12-10T15:40:48.7922967Z [36;1msha256sum checkpoint.tar.gz > checkpoint.sha256[0m
+2026-12-10T15:40:48.8313429Z shell: /usr/bin/bash -e {0}
+2026-12-10T15:40:48.8313736Z env:
+2026-12-10T15:40:48.8313996Z   BASE_SHA: 8d7032bccce47558ddc5b85416777ad322d7ed07
+2026-12-10T15:40:48.8314319Z   INPUT_MODULES: 
+2026-12-10T15:40:48.8314732Z   INPUT_CONTRIBUTION: ci/lean/contributions/continuation-ordinary-splice-20261210-6e96.json
+2026-12-10T15:40:48.8315276Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-10T15:40:48.8315709Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-10T15:40:48.8316129Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-10T15:40:48.8316557Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-10T15:40:48.8316937Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-10T15:40:48.8317326Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-10T15:40:48.8317648Z ##[endgroup]
+2026-12-10T15:43:40.3116941Z {"archive": "/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lean-ci/checkpoint.tar.gz", "sha256": "a53d70a5ece35bca77b96732db89534b4cba254e7bca5ecb98a1d8d652075ffc", "bytes": 3280011836, "files": 92164}
+2026-12-10T15:43:43.2736319Z ##[group]Run actions/upload-artifact@v4
+2026-12-10T15:43:43.2736609Z with:
+2026-12-10T15:43:43.2736823Z   name: lean-checkpoint-1
+2026-12-10T15:43:43.2737297Z   path: .lean-ci/checkpoint.tar.gz
+.lean-ci/checkpoint.sha256
+
+2026-12-10T15:43:43.2737646Z   compression-level: 0
+2026-12-10T15:43:43.2737868Z   retention-days: 14
+2026-12-10T15:43:43.2738105Z   if-no-files-found: error
+2026-12-10T15:43:43.2738342Z   overwrite: false
+2026-12-10T15:43:43.2738565Z   include-hidden-files: false
+2026-12-10T15:43:43.2738800Z env:
+2026-12-10T15:43:43.2739029Z   BASE_SHA: 8d7032bccce47558ddc5b85416777ad322d7ed07
+2026-12-10T15:43:43.2739555Z   INPUT_MODULES: 
+2026-12-10T15:43:43.2740033Z   INPUT_CONTRIBUTION: ci/lean/contributions/continuation-ordinary-splice-20261210-6e96.json
+2026-12-10T15:43:43.2740558Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-10T15:43:43.2740982Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-10T15:43:43.2741439Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-10T15:43:43.2741813Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-10T15:43:43.2742199Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-10T15:43:43.2742590Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-10T15:43:43.2742907Z ##[endgroup]
+2026-12-10T15:43:43.4430885Z (node:5160) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-10T15:43:43.4431569Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-10T15:43:43.4512029Z Multiple search paths detected. Calculating the least common ancestor of all paths
+2026-12-10T15:43:43.4520602Z The least common ancestor is /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lean-ci. This will be the root directory of the artifact
+2026-12-10T15:43:43.4522087Z With the provided path, there will be 2 files uploaded
+2026-12-10T15:43:43.4523357Z Artifact name is valid!
+2026-12-10T15:43:43.4523946Z Root directory input is valid!
+2026-12-10T15:43:43.8102309Z Beginning upload of artifact content to blob storage
+2026-12-10T15:43:43.8648508Z (node:5160) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-10T15:43:44.6582362Z Uploaded bytes 8388608
+2026-12-10T15:43:44.7492805Z Uploaded bytes 16777216
+2026-12-10T15:43:44.7688946Z Uploaded bytes 25165824
+2026-12-10T15:43:44.8277256Z Uploaded bytes 33554432
+2026-12-10T15:43:44.9075291Z Uploaded bytes 41943040
+2026-12-10T15:43:45.0760131Z Uploaded bytes 50331648
+2026-12-10T15:43:45.0991214Z Uploaded bytes 58720256
+2026-12-10T15:43:45.1740437Z Uploaded bytes 67108864
+2026-12-10T15:43:45.2697898Z Uploaded bytes 75497472
+2026-12-10T15:43:45.3488328Z Uploaded bytes 83886080
+2026-12-10T15:43:45.3589733Z Uploaded bytes 92274688
+2026-12-10T15:43:45.4066826Z Uploaded bytes 100663296
+2026-12-10T15:43:45.5278887Z Uploaded bytes 109051904
+2026-12-10T15:43:45.5927538Z Uploaded bytes 117440512
+2026-12-10T15:43:45.7153969Z Uploaded bytes 125829120
+2026-12-10T15:43:45.7398904Z Uploaded bytes 134217728
+2026-12-10T15:43:45.8319937Z Uploaded bytes 142606336
+2026-12-10T15:43:45.8520573Z Uploaded bytes 150994944
+2026-12-10T15:43:45.9912181Z Uploaded bytes 159383552
+2026-12-10T15:43:46.0705745Z Uploaded bytes 167772160
+2026-12-10T15:43:46.1295094Z Uploaded bytes 176160768
+2026-12-10T15:43:46.1741172Z Uploaded bytes 184549376
+2026-12-10T15:43:46.2491816Z Uploaded bytes 192937984
+2026-12-10T15:43:46.3338276Z Uploaded bytes 201326592
+2026-12-10T15:43:46.4338056Z Uploaded bytes 209715200
+2026-12-10T15:43:46.4849046Z Uploaded bytes 218103808
+2026-12-10T15:43:46.5634645Z Uploaded bytes 226492416
+2026-12-10T15:43:46.6007467Z Uploaded bytes 234881024
+2026-12-10T15:43:46.7211494Z Uploaded bytes 243269632
+2026-12-10T15:43:46.7765291Z Uploaded bytes 251658240
+2026-12-10T15:43:46.8154328Z Uploaded bytes 260046848
+2026-12-10T15:43:46.9768790Z Uploaded bytes 268435456
+2026-12-10T15:43:46.9968863Z Uploaded bytes 276824064
+2026-12-10T15:43:47.0201696Z Uploaded bytes 285212672
+2026-12-10T15:43:47.0603072Z Uploaded bytes 293601280
+2026-12-10T15:43:47.2907667Z Uploaded bytes 301989888
+2026-12-10T15:43:47.3110683Z Uploaded bytes 310378496
+2026-12-10T15:43:47.3493088Z Uploaded bytes 318767104
+2026-12-10T15:43:47.3824404Z Uploaded bytes 327155712
+2026-12-10T15:43:47.5786771Z Uploaded bytes 335544320
+2026-12-10T15:43:47.5997688Z Uploaded bytes 343932928
+2026-12-10T15:43:47.6627185Z Uploaded bytes 352321536
+2026-12-10T15:43:47.6933838Z Uploaded bytes 360710144
+2026-12-10T15:43:47.8303681Z Uploaded bytes 369098752
+2026-12-10T15:43:47.9090542Z Uploaded bytes 377487360
+2026-12-10T15:43:47.9583552Z Uploaded bytes 385875968
+2026-12-10T15:43:48.0723587Z Uploaded bytes 394264576
+2026-12-10T15:43:48.0825292Z Uploaded bytes 402653184
+2026-12-10T15:43:48.2541354Z Uploaded bytes 411041792
+2026-12-10T15:43:48.3032932Z Uploaded bytes 419430400
+2026-12-10T15:43:48.3256747Z Uploaded bytes 427819008
+2026-12-10T15:43:48.3669966Z Uploaded bytes 436207616
+2026-12-10T15:43:48.5291124Z Uploaded bytes 444596224
+2026-12-10T15:43:48.6132376Z Uploaded bytes 452984832
+2026-12-10T15:43:48.6418151Z Uploaded bytes 461373440
+2026-12-10T15:43:48.6511833Z Uploaded bytes 469762048
+2026-12-10T15:43:48.7840378Z Uploaded bytes 478150656
+2026-12-10T15:43:48.9307738Z Uploaded bytes 486539264
+2026-12-10T15:43:48.9417459Z Uploaded bytes 494927872
+2026-12-10T15:43:48.9507858Z Uploaded bytes 503316480
+2026-12-10T15:43:49.0813760Z Uploaded bytes 511705088
+2026-12-10T15:43:49.1831016Z Uploaded bytes 520093696
+2026-12-10T15:43:49.2061163Z Uploaded bytes 528482304
+2026-12-10T15:43:49.2251071Z Uploaded bytes 536870912
+2026-12-10T15:43:49.3839496Z Uploaded bytes 545259520
+2026-12-10T15:43:49.4290709Z Uploaded bytes 553648128
+2026-12-10T15:43:49.5019012Z Uploaded bytes 562036736
+2026-12-10T15:43:49.5117170Z Uploaded bytes 570425344
+2026-12-10T15:43:49.6518888Z Uploaded bytes 578813952
+2026-12-10T15:43:49.6740660Z Uploaded bytes 587202560
+2026-12-10T15:43:49.8006423Z Uploaded bytes 595591168
+2026-12-10T15:43:49.8102250Z Uploaded bytes 603979776
+2026-12-10T15:43:49.9080304Z Uploaded bytes 612368384
+2026-12-10T15:43:49.9474655Z Uploaded bytes 620756992
+2026-12-10T15:43:50.0399681Z Uploaded bytes 629145600
+2026-12-10T15:43:50.0843117Z Uploaded bytes 637534208
+2026-12-10T15:43:50.1666897Z Uploaded bytes 645922816
+2026-12-10T15:43:50.1879912Z Uploaded bytes 654311424
+2026-12-10T15:43:50.3178554Z Uploaded bytes 662700032
+2026-12-10T15:43:50.3340571Z Uploaded bytes 671088640
+2026-12-10T15:43:50.4241035Z Uploaded bytes 679477248
+2026-12-10T15:43:50.4450927Z Uploaded bytes 687865856
+2026-12-10T15:43:50.5706979Z Uploaded bytes 696254464
+2026-12-10T15:43:50.5860319Z Uploaded bytes 704643072
+2026-12-10T15:43:50.6891218Z Uploaded bytes 713031680
+2026-12-10T15:43:50.6987615Z Uploaded bytes 721420288
+2026-12-10T15:43:50.8750376Z Uploaded bytes 729808896
+2026-12-10T15:43:50.9058265Z Uploaded bytes 738197504
+2026-12-10T15:43:50.9855574Z Uploaded bytes 746586112
+2026-12-10T15:43:50.9986762Z Uploaded bytes 754974720
+2026-12-10T15:43:51.1608164Z Uploaded bytes 763363328
+2026-12-10T15:43:51.1755583Z Uploaded bytes 771751936
+2026-12-10T15:43:51.2754066Z Uploaded bytes 780140544
+2026-12-10T15:43:51.3081094Z Uploaded bytes 788529152
+2026-12-10T15:43:51.4007283Z Uploaded bytes 796917760
+2026-12-10T15:43:51.5541779Z Uploaded bytes 805306368
+2026-12-10T15:43:51.5645744Z Uploaded bytes 813694976
+2026-12-10T15:43:51.6281424Z Uploaded bytes 822083584
+2026-12-10T15:43:51.6745669Z Uploaded bytes 830472192
+2026-12-10T15:43:51.8138838Z Uploaded bytes 838860800
+2026-12-10T15:43:51.8911517Z Uploaded bytes 847249408
+2026-12-10T15:43:51.9089809Z Uploaded bytes 855638016
+2026-12-10T15:43:51.9392091Z Uploaded bytes 864026624
+2026-12-10T15:43:52.0965205Z Uploaded bytes 872415232
+2026-12-10T15:43:52.1541972Z Uploaded bytes 880803840
+2026-12-10T15:4

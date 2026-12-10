@@ -54,17 +54,20 @@ local notation "Features" => RoundGraphSpatialFeature E
 local notation "Jets" => RoundGraphSpatialJetFeatures E
 local notation "σ" => sphereProductForm D
 local notation "Point" => (ℝ × ℝ)
-local notation "μ" => (volume.restrict openStrip : Measure Point)
+local notation "μ" => (volume.restrict Floer.openStrip : Measure Point)
 local notation "ι" => sphereProductInclusion D
 local notation "incl" => cobordismFixedBoundary_sphereProductInclusion D
 local notation "core" u:max => MixedStageCompatibleCoreMap.ofStrip G u
 
-variable {P : StripData σ} {stage : Finset E}
-  {i o : mixedStageChord G P stage} (u : Strip P i o) {δ : ℝ}
+variable {P : Floer.StripData (I := Iₛ) (M := Pt) σ} {stage : Finset E}
+  {i o : mixedStageChord G P stage} (u : Floer.Strip P i o) {δ : ℝ}
 
 /-- The literal four-term finite first jet of the original retained
 ordinary section, at its original background and arbitrary fibre state. -/
-def ordinaryFiniteFirstJet (C : CompletedPhysicalSection G φ axes u δ)
+def ordinaryFiniteFirstJet
+    {P : Floer.StripData (I := Iₛ) (M := Pt) σ} {stage : Finset E}
+    {i o : mixedStageChord G P stage} (u : Floer.Strip P i o)
+    (C : CompletedPhysicalSection G φ axes u δ)
     (z : Point) (x tx : Fibre) (j : Fibre × Fibre × Fibre) : Fibre :=
   spatialCoefficientFirstJet
     (mixedStageCompatibleCoreSpatialPrincipal G φ axes (core u) P.complexStructure)
@@ -73,7 +76,10 @@ def ordinaryFiniteFirstJet (C : CompletedPhysicalSection G φ axes u δ)
 
 /-- At the centre this is the coefficient of the original completed
 ordinary linearization, on the same original weight and source carriers. -/
-theorem ordinaryFiniteFirstJet_center_ae (C : CompletedPhysicalSection G φ axes u δ) :
+theorem ordinaryFiniteFirstJet_center_ae
+    {P : Floer.StripData (I := Iₛ) (M := Pt) σ} {stage : Finset E}
+    {i o : mixedStageChord G P stage} (u : Floer.Strip P i o)
+    (C : CompletedPhysicalSection G φ axes u δ) :
     ∀ᵐ z ∂μ, ∀ j : Fibre × Fibre × Fibre,
       ordinaryFiniteFirstJet G φ axes u C z 0 0 j = sectionCoefficient C z j := by
   let g := mixedStageCompatibleCoreSpatialPrincipal G φ axes (core u) P.complexStructure
@@ -88,6 +94,8 @@ derive one constant before every source point (and therefore every
 translation). The half-radius is only a compact estimation set inside
 the unchanged original tube; no chart or radius is replaced. -/
 theorem exists_originalOrdinary_finiteFirstJet_bound
+    {P : Floer.StripData (I := Iₛ) (M := Pt) σ} {stage : Finset E}
+    {i o : mixedStageChord G P stage} (u : Floer.Strip P i o)
     (C : CompletedPhysicalSection G φ axes u δ) :
     ∃ B > (0 : ℝ), ∀ z : Point, ∀ x tx : Fibre, ‖x‖ ≤ C.tube.radius / 2 →
       ∀ j : Fibre × Fibre × Fibre,
@@ -109,8 +117,9 @@ section Breakings
 variable {F X : Type} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
   [NormedAddCommGroup X] [NormedSpace ℝ X] [FiniteDimensional ℝ X]
   {middle outer : mixedStageChord G P stage}
-  {coordinates : ChordFlowCoordinates P G.vertexConstraint (edgeStage stage) middle.val X}
-  {K : ContinuationData σ}
+  {coordinates : ChordFlowCoordinates (I := Iₛ) (M := Pt) (form := σ)
+    P G.vertexConstraint (edgeStage stage) middle.val X}
+  {K : Floer.ContinuationData (I := Iₛ) (M := Pt) σ}
   {lower upper : ChordInterval → Set Pt}
   {lowerBrane upperBrane : ChordInterval → BraneData Iₛ Pt}
 
@@ -120,7 +129,7 @@ translated centre operator. Constants precede every admissible neck.
 The exact physical recovery and its local source germ are retained. -/
 theorem exists_negative_actualOrdinary_spliceCoefficient_bound
     {input : C(ChordInterval, Pt)}
-    {w : ContinuationStrip K lower upper input middle.val} {u : Strip P middle outer}
+    {w : Floer.ContinuationStrip K lower upper input middle.val} {u : Floer.Strip P middle outer}
     (T : NegativeBreakingFrames incl F lowerBrane upperBrane δ coordinates w u)
     (C : CompletedPhysicalSection G φ axes u δ)
     (hRate : EndpointRateSupplier P G.vertexConstraint (edgeStage stage) δ)
@@ -185,7 +194,7 @@ ordinary shift and the same original component, coefficient maps,
 weight and completed centre operator. -/
 theorem exists_positive_actualOrdinary_spliceCoefficient_bound
     {output : C(ChordInterval, Pt)}
-    {w : ContinuationStrip K lower upper middle.val output} {u : Strip P outer middle}
+    {w : Floer.ContinuationStrip K lower upper middle.val output} {u : Floer.Strip P outer middle}
     (T : PositiveBreakingFrames incl F lowerBrane upperBrane δ coordinates w u)
     (C : CompletedPhysicalSection G φ axes u δ)
     (hRate : EndpointRateSupplier P G.vertexConstraint (edgeStage stage) δ)

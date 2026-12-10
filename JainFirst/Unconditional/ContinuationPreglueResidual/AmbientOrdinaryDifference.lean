@@ -44,6 +44,7 @@ variable {E H M V A : Type}
   [NormedAddCommGroup A] [NormedSpace ℝ A] [FiniteDimensional ℝ A]
   {form : SmoothTwoForm I M} {P : StripData form} {L₀ L₁ : Set M}
 
+omit [I.Boundaryless] in
 /-- The original full-chord end jets control the actual ambient
 difference function and its full derivative at open-strip tail points. -/
 theorem ambientChordError_tail_of_endJets
@@ -77,6 +78,7 @@ theorem ambientChordError_tail_of_endJets
   simpa only [ambientChordError, fderivWithin_of_mem_nhds hN] using
     hs t (Ioo_subset_Icc_self ht)
 
+omit [FiniteDimensional ℝ A] in
 private theorem firstJet_sub_le (f g : Point → A) (z : Point)
     (hf : DifferentiableAt ℝ f z) (hg : DifferentiableAt ℝ g z) :
     ‖(f - g) z‖ + ‖fderiv ℝ (f - g) z‖ ≤
