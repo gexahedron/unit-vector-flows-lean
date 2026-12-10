@@ -119,6 +119,8 @@ variable {B₀ B₁ H₀ H₁ N₀ N₁ : Type}
     (fun _ ↦ range j₀) (fun _ ↦ range j₁) input output}
   {δ : ℝ}
 
+omit [I₀.Boundaryless] [I₁.Boundaryless]
+  [IsManifold I₀ ∞ N₀] [IsManifold I₁ ∞ N₁] in
 /-- Start with the richer original C, then construct the section from its
 inherited readout.  The reference equality is the one supplied by the
 given-reference constructor, whose proof is reflexivity. -/

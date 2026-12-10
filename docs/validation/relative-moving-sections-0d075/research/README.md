@@ -1,8 +1,141 @@
+# Current compact research checkpoint
+
+The effective inventory is [source-inventory-revision9.json](source-inventory-revision9.json),
+containing 32 implementation drafts. The accepted moving eleven-root contribution
+has merged at `d053b6bc5f4c52ee5e78bf4da752a9b1a8f34231`; these research
+sources have not received complete compiler/audit acceptance.
+
+The five-root run `48459225058` reported four passes and one failure. Its only
+remaining Lean diagnostic is four unused section instances in GeometryAttachment.
+Revision3 uses a scoped `omit` to remove those unused implicit parameters before
+the one declaration. Proof bodies, imports and the strict linter are unchanged.
+A fresh run remains required for the revised source.
+
+Three new drafts advance the exact original packet attachment.
+CertifiedEnds derives frame/feature/background end estimates, common decay and
+the actual H/J slices at `±(|T|+3)`. FrozenEndAttachment extracts the known
+frozen-gauge construction for one supplied ContinuationData and an arbitrary cap.
+LimitReadout identifies the literal packet's principal coefficient and zeroth
+fibre derivative at an actual finite-background limit by equality of germs.
+These sources are uncompiled; they do not yet prove Fredholmness of the retained
+linearization. Their exact original inputs and remaining hypotheses are recorded
+in the accompanying author reports.
+
+The thirteen-origin audit candidate and its 55 required heads cover the earlier
+compact correspondence/conditional-atlas chain and generic Homeomorph theorem.
+They exclude all five newer cap/reference/end/limit modules. The complete import
+frontier is being checked, including RelativeFactor and PhysicalReadout; no cache
+family is admitted merely because its name occurs in an old inventory.
+
+The original parameter-sections action remains Open, with all three prerequisite
+links unchanged. Peer Fredholm/index ownership is retained. The text below is
+historical commentary and carries the statuses of its earlier checkpoints.
+
+---
+
+# Current research checkpoint
+
+The effective inventory is [source-inventory-revision8.json](source-inventory-revision8.json),
+containing 29 implementation drafts outside the accepted moving eleven-root contribution.
+The complete research chain is not yet compiler- and audit-accepted.
+
+Run `48456220732` passed FixedZero, CompactConstruction revision3 and
+CompactReferenceRetain. EndJets and GeometryAttachment failed elaboration.
+Their two minimal revision2 repairs passed independent source and candidate
+review and are published at source `6457574ddedc5520df575e203eaf93de2b3f0b60`,
+helper `c358ad7ff9607267b2b31236980c56e03cac1cf7`. Run `48459225058`
+was last observed queued. The three passing roots, all mathematical hypotheses
+and common strict gates are unchanged.
+
+CompactCapEndJets generalizes the existing end-feature estimate to an arbitrary
+nonnegative cap. CompactCertifiedReference retains the certified strip transport
+and literal frame/cap identities at the original reference construction. Both
+sources are uncompiled. They do not identify an arbitrary previously chosen
+reference with a certified one and do not supply a Fredholm conclusion.
+The reduction plan records the remaining interface mismatch: the older operator
+supplier uses a whole admissible family and fixed cap1, while this packet has the
+actual continuation datum and cap `|T₀| + 2`.
+
+A thirteen-origin audit candidate extends the earlier ten-origin design with
+PresentedCorrespondence, the generic MovingHomeomorph theorem and PresentedAtlas.
+It requires 55 public heads and all six definition bodies, while enumerating every
+private and generated declaration by actual module origin. It is uncompiled and
+excludes the two new cap/reference sources. The atlas still keeps closed range
+and finite kernel of its literal linearization as explicit hypotheses.
+
+The original parameter-sections action remains Open, with all three prerequisite links unchanged.
+The text below is preserved historical commentary, with statuses as of its own
+checkpoints.
+
+---
+
+# Latest research checkpoint
+
+The current effective research implementation inventory is
+`source-inventory-revision7.json`: twenty-seven sources, all outside the active
+eleven-root contribution. Three original-presentation sources are now saved:
+
+- PresentedRecovery uses the existing ordinary/cylindrical physical/final
+  certificates to recover completed zeros as native finite-energy strips on
+  the same C/P and physical map. Its conditional source contract has independent
+  review.
+- PresentedCorrespondence retains that same witness and adds native coverage
+  in a joint neighborhood selected before each candidate and its decay rate.
+- PresentedAtlas retains the correspondence and gives a parameter-preserving
+  local homeomorphism conditionally on closed range and finite-dimensional
+  kernel of that exact P.linearization.
+
+These three sources are uncompiled. Independent review of the latter two is
+pending. The conditional Atlas does not prove its two remaining operator
+premises, the manuscript's uniform energy allowance, or the original action.
+
+The current compact Construction revision is revision 3, containing only the
+two scoped unused-instance omissions identified by run 48454127946. Its five-root
+rerun is published at source `ea2520dd8871845822e8a78dd536d86761a18085`,
+helper `37bdf5bcddf100e7da50004ce767313703aa1039`, run `48456220732`.
+No linter or validation gate was relaxed.
+
+An exhaustive ten-origin compact recovery audit design and its independent
+source review are preserved. It has not compiled and excludes the two later
+Correspondence/Atlas sources, so it cannot grant their acceptance.
+
+The separate active moving-section contribution has completed a successful
+eleven-root and exhaustive-audit hosted run at source
+`e2c54be5686547fbd816d3a88702142db7348b9c`, run `48454697679`.
+Its original-record and full mathematical-contract acceptance review remains
+in progress. The action stays Open.
+
+Earlier checkpoint text below is retained as historical documentation.
+
+# Current research checkpoint
+
+The current effective source inventory is `source-inventory-revision6.json`.
+There are twenty-four effective research modules. In hosted run 48449911444,
+FixedZero and CompactReferenceRetain passed fresh strict compilation.
+CompactConstruction failed at three captured type-name binders; its reviewed
+literal-type expansion is preserved as revision 2 and published at diagnostic
+source `a6bf71ba55f4a422153edef8cabe6e7eb7adb966`, helper
+`92476475f3125ee407780a1b3e9bf279244feb2a`. Its rerun result is pending.
+
+The repaired Homeomorph run `48448988207` completed successfully. Its full job
+log reports a fresh strict invocation with stable inputs and exit zero. Exact
+provider, import and output reconciliation remains pending; this is not an
+exhaustive-origin or action acceptance result.
+
+The earlier nine-module frozen inventory and all original sources remain
+unchanged historical evidence. No research module has completed exhaustive
+actual-origin acceptance here. The original parameter-sections action remains
+Open. The same-S normalization and common-radius source plan is now preserved
+in `same-s-normalization-common-radius-source-plan.json`; its remaining
+geometric transport and exact-L attachments are not claimed as proved.
+
+The remaining text records earlier checkpoints and their then-current status.
+
 # Further native-atlas adapters
 
-Nineteen effective research modules have reviewable source in this directory.
-The current inventory includes the moving-family adapters, four compact-family
-modules and the revised moving-coverage proof. All remain uncompiled and outside
+Twenty-four effective research modules have reviewable source in this directory.
+The current inventory includes the moving-family adapters, a frozen nine-module
+compact-family chain and the revised moving-coverage proof. All remain uncompiled and outside
 the active eleven-module implementation manifest. The original action remains
 Open with its original three prerequisite links.
 
@@ -27,6 +160,11 @@ Open with its original three prerequisite links.
 | CompactConstruction | One retained compact-family reference and coefficient pair with the full relative parameter |
 | CompactReferenceRetain | Preserve the actual compact feature, frame, tube and plane equality during construction |
 | CompactEndJets | Original ordinary/cylindrical rates for the physical and final-time compact-family endpoints |
+| CompactGeometryAttachment | Choose the richer C first and retain geometry for exactly P.reference |
+| CompactNativeCoverage | Choose one joint neighborhood before the native candidate and its rate |
+| CompactRegularity | Recover interior and closed-strip smoothness of the same completed zero |
+| CompactEnergy | Use the actual neck-dependent J-only cap to derive per-strip finite energy |
+| CompactNativeRecovery | Recover the same core coordinate and actual finite-energy native strip |
 
 Coverage controls the full bounded value; it does not assume a small weighted
 Sobolev norm for the candidate. The generic homeomorphism derives inverse
@@ -37,7 +175,7 @@ the older existential statement.
 The two revision-2 files are new source, not exact recovery of the earlier
 Producer and PacketAtlas drafts. The old hashes remain recorded, and the
 unavailable old files must be preserved if the workspace returns. The current
-complete source inventory is `source-inventory-revision4.json`; all prior
+complete source inventory is `source-inventory-revision5.json`; all prior
 inventories and all prior sources remain preserved. The original MovingCoverage
 file is retained; its effective revision changes only the explicit unfolding of
 originalMovedLower in the endpoint-support proof. The earlier twelve-root
@@ -85,14 +223,47 @@ and coverage reviews are recorded in `compact-end-jets-independent-review.json`
 and `moving-coverage-revision2-independent-review.json`. Uniform curvature and
 energy allowances in the manuscript remain separate obligations.
 
-Homeomorph, NativeAtlas and ValueReadout were recovered byte for byte. The
-local Homeomorph diagnostic never started. The separate hosted diagnostic is
-bound to source `696d111d8d872a9f7840d74b9c3d9a9328a39c32`, helper
-`314611f958a74f6d5ce64bda89499adee1e43200`, run `48443402545`. It stopped
-before the owned compiler invocation because a required original evidence member
-was missing. Repairing that admission failure remains necessary.
+The five later compact drafts retain a richer reference chosen before G/F and
+the literal reference equality. Native coverage chooses its neighborhood before
+the candidate strip and its returned decay rate, then recovers the same state,
+core representative, physical map and section zero. The state estimate concerns
+the bounded-value sup norm.
 
-The fifteen-root dependency-frontier review is preserved as a historical source
-inventory. It does not qualify the current nineteen-module graph or any physical
-binary cache. No diagnostic alone accepts the research chain, the active
-eleven-origin contribution or the original action.
+The reverse direction starts from an arbitrary completed zero in that same
+packet. It derives the actual weak equation and interior smoothness; closed-strip
+smoothness uses the original Lagrangian boundary proofs explicitly. The energy
+draft generalizes the J-only cap to the actual common cutoff |T| + 2, without
+reparametrizing the map or adding a Hamiltonian tail assumption. The native
+recovery draft then returns a finite-energy ContinuationStrip with exactly the
+same physical map and a core coordinate.
+
+These later five sources have frozen author and independent source reviews.
+All nine compact modules passed review within their explicit conditional
+contracts. They remain uncompiled and require a complete actual-origin audit;
+source review alone does not establish Lean acceptance. The complete chain is
+frozen for the focused original-presentation attachment audit. Original
+ordinary/cylindrical embedding identities, Lagrangian proofs, positive weight
+and endpoint certificates still need their specialized same-packet assembly.
+Per-strip finite energy does not prove the manuscript's uniform global energy
+allowance. The same-L analytic and compact local-homeomorphism attachments also
+remain open.
+
+Homeomorph, NativeAtlas and ValueReadout were recovered byte for byte. The local
+Homeomorph diagnostic never started. Its first hosted diagnostic stopped before
+the owned compiler because one prerequisite receipt was requested from the wrong
+original archive. The reviewed origin-map repair is published at helper
+`a2a0a64d9f58c0832aa9fb0c270684a51e8c5c92`, bound to original source
+`696d111d8d872a9f7840d74b9c3d9a9328a39c32`; run `48448988207` was last
+observed queued. No cache, compiler or original-input gate was relaxed.
+
+An isolated three-root compact diagnostic is published at source
+`1bf100c30373194350a9e15c2f7fa6ab30b86b23`, helper
+`3702aa3981146e63e1ed7293a756fb508860a7de`. It covers FixedZero,
+CompactConstruction and CompactReferenceRetain only, using the unchanged common
+strict checker and physically authenticated inherited artifacts. Run `48449911444` was last observed queued; no owned
+compiler result is claimed at this checkpoint.
+
+The fifteen-root dependency-frontier review remains a historical inventory. It
+does not qualify the current twenty-four-module graph or any physical binary
+cache. No diagnostic alone accepts the research chain, active eleven-origin
+contribution or original action.
