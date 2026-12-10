@@ -2,6 +2,7 @@ module
 
 public import JainFirst.Unconditional.DiscRawFullConvergence.Assembly
 public import JainFirst.Unconditional.DiscRawFullConvergence.Configuration
+import all JainFirst.StripCompactnessRescaling
 
 /-!
 # Physical jets of the same recovered strips imply native full convergence
@@ -34,6 +35,7 @@ variable {E H M O : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {J : O → SmoothAlmostComplexStructure I M} {μ : ∀ a, DiscClass (L a) → ℤ}
   {a b : O} {z : D.Generators a b}
 
+omit [IsManifold I ∞ M] in
 /-- On a punctured strip, equal physical maps have equal within derivatives,
 including at the boundary. This transports a supplied physical jet limit. -/
 theorem stripJetConvergesOff_of_eqOn {Z : Finset ℂ}
