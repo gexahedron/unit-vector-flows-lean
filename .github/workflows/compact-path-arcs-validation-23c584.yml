@@ -1,0 +1,139 @@
+name: Validate contained compact path arcs 23c584
+
+on:
+  push:
+    branches: [codex/23c584-compact-path-arcs-validation]
+    paths:
+      - '.github/workflows/compact-path-arcs-validation-23c584.yml'
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: compact-path-arcs-validation-23c584
+  cancel-in-progress: false
+
+jobs:
+  lean:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Verify the exact proof parent and owned source blobs
+        run: |
+          python3 - <<'PY'
+          import hashlib, os, subprocess
+          from pathlib import Path
+          proof = "efb8e94ad47db8947d85379fc9899895dc0dabc5"
+          expected = {
+              "JainFirst/Unconditional/Gluing/CompactPathArcs.lean": "b1e072e9cb5b4fcfd5640a50f91f43d40caae7a5",
+              "JainFirst/Unconditional/Gluing/CompactPathArcsAudit.lean": "84a9abfdac633496aaf219552c9c1cb866636618",
+              "ci/lean/contributions/generic-compact-path-arcs-23c584.json": "26671de738c3b34d9170ab18fb983c13205ee437",
+              "tools/lean/ci.py": "e54aab6a61d786c96d0ea94301f92240e4296ae5",
+              "tools/lean/lean_gate.py": "6ca3bf0ddf9629f721a4c1c494534d33da641d4b",
+              ".github/workflows/lean-ci.yml": "d752b461f36e8ae883fd45f6b03cb2c743ed498a",
+          }
+          def git(*args):
+              return subprocess.check_output(["git", *args], text=True).strip()
+          assert git("rev-parse", "HEAD") == os.environ["GITHUB_SHA"]
+          assert git("rev-parse", "HEAD^") == proof
+          assert git("diff", "--name-only", proof, "HEAD").splitlines() == [
+              ".github/workflows/compact-path-arcs-validation-23c584.yml"]
+          for path, digest in expected.items():
+              raw = Path(path).read_bytes()
+              actual = hashlib.sha1(b"blob " + str(len(raw)).encode() + b"\0" + raw).hexdigest()
+              assert actual == digest, (path, actual, digest)
+          print("Exact proof parent, owned source, manifest, and unchanged controllers verified.")
+          PY
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install the pinned Lean toolchain
+        run: |
+          curl --proto '=https' --tlsv1.2 -sSf \
+            https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh \
+            -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/elan" toolchain install "$(cat lean-toolchain)"
+      - name: Test build infrastructure
+        run: python3 -m unittest discover -s tools/lean -p 'test_*.py' -v
+      - name: Compute compatible cache key
+        id: cache-key
+        run: echo "key=$(python3 tools/lean/ci.py key)" >> "$GITHUB_OUTPUT"
+      - name: Plan exactly the owned contribution
+        id: plan
+        shell: bash
+        run: |
+          python3 tools/lean/ci.py plan --contribution ci/lean/contributions/generic-compact-path-arcs-23c584.json
+          python3 - <<'PY'
+          import hashlib, json, os
+          from pathlib import Path
+          origin = "JainFirst.Unconditional.Gluing.CompactPathArcs"
+          roots = [origin, origin + "Audit"]
+          plan = json.loads(Path(".lean-ci/plan.json").read_text())
+          assert plan["source_commit"] == os.environ["GITHUB_SHA"]
+          assert plan["roots"] == roots and plan["audits"] == [origin + "Audit"]
+          assert plan["action"] == "generic-topology--compact-path-arcs"
+          assert plan["whole_project"] is False
+          assert plan["source_sha256"] == {
+              module: hashlib.sha256(Path(module.replace(".", "/") + ".lean").read_bytes()).hexdigest()
+              for module in roots}
+          print("EXACT_ARC_PLAN_VERIFIED " + json.dumps(plan, sort_keys=True))
+          PY
+          echo 'has-roots=true' >> "$GITHUB_OUTPUT"
+      - name: Upload the bounded verified plan immediately
+        uses: actions/upload-artifact@v4
+        with:
+          name: compact-path-arcs-plan-23c584-${{ github.run_attempt }}
+          path: .lean-ci/plan.json
+          compression-level: 6
+          retention-days: 14
+          if-no-files-found: error
+      - name: Restore compatible incremental artifacts
+        if: steps.plan.outputs.has-roots == 'true'
+        uses: actions/cache/restore@v4
+        with:
+          path: .lean-ci/cache
+          # Same-ABI dependency cache from the first isolated arc attempt.
+          key: lean-v1-46bc52e7df9951794fac271d46a5013a-802597d294c59af30a5b2b4b10b8eb452420356c-1
+          restore-keys: |
+            lean-v1-${{ steps.cache-key.outputs.key }}-
+      - name: Restore locked package sources and official mathlib cache
+        if: steps.plan.outputs.has-roots == 'true'
+        run: |
+          lake --keep-toolchain env true
+          lake exe cache get
+          git diff --exit-code -- lean-toolchain lakefile.toml lake-manifest.json
+      - name: Incremental build and scoped fresh checks
+        timeout-minutes: 30
+        run: |
+          python3 tools/lean/ci.py build --plan .lean-ci/plan.json --fresh --jobs 1 --memory-mib 10000
+      - name: Preserve incremental progress, including failed builds
+        if: always() && steps.cache-key.outcome == 'success' && steps.plan.outputs.has-roots == 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: .lean-ci/cache
+          key: lean-v1-${{ steps.cache-key.outputs.key }}-${{ github.sha }}-${{ github.run_attempt }}
+      - name: Package a portable checkpoint and complete logs
+        if: always() && steps.cache-key.outcome == 'success' && steps.plan.outputs.has-roots == 'true'
+        run: |
+          python3 tools/lean/ci.py pack .lean-ci/checkpoint.tar.gz
+          cd .lean-ci
+          sha256sum checkpoint.tar.gz > checkpoint.sha256
+      - name: Upload checkpoint
+        if: always() && steps.cache-key.outcome == 'success' && steps.plan.outputs.has-roots == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: lean-checkpoint-${{ github.run_attempt }}
+          path: |
+            .lean-ci/checkpoint.tar.gz
+            .lean-ci/checkpoint.sha256
+          compression-level: 0
+          retention-days: 14
+          if-no-files-found: error
