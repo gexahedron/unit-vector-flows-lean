@@ -150,7 +150,17 @@ theorem moving_section_surjective_of_fredholm
       S₀.frame 0 z (continuationHamiltonianDirection
         (translatedData Kplus Kminus bplus bminus p₀.1 p₀.2) u.map
         (effectiveTranslatedPerturbation Kplus Kminus p₀.1 dc) z)
-    simpa only [← hMap₀] using hz
+    calc
+      _ = Real.exp (δ * |z.1|) •
+          S₀.frame 0 z (continuationHamiltonianDirection
+            (translatedData Kplus Kminus bplus bminus p₀.1 p₀.2) (S₀.map 0)
+            (effectiveTranslatedPerturbation Kplus Kminus p₀.1 dc) z) := hz
+      _ = _ := congrArg
+        (fun v : C(ChordInterval × ChordInterval, TargetOf(Index)) ↦
+          Real.exp (δ * |z.1|) •
+            S₀.frame 0 z (continuationHamiltonianDirection
+              (translatedData Kplus Kminus bplus bminus p₀.1 p₀.2) v
+              (effectiveTranslatedPerturbation Kplus Kminus p₀.1 dc) z)) hMap₀
   have hOnto : Surjective (L.coprod B) :=
     surjective_relativeContinuation_derivative
       (cobordismFixedBoundary_fullAmbientInclusion Index) hω Kplus Kminus

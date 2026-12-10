@@ -86,3 +86,11 @@ After restoration of the primary checkout, I independently inspected the three i
 
 No new axiom, local assumption, family selection, completion, target or weight enters these repairs. `git diff --check` passes. **This is exact-byte source review only:** none of these repaired bytes has compiler/Audit acceptance from this reviewer. The next successful fresh run must cover all six implementation origins and Audit, and its full types must confirm the single intended public-type change above.
 
+## Exact Section repair review after candidate 75215455
+
+The next scoped run at `75215455505683decdd1b7db760ccf46581c9068` reaches Section. Its recorded strict results report passes for the three repaired modules above, then a Section error at the final map readout transport. Actual, GeometricFredholm and Audit remain blocked. These are partial compiler results, not acceptance of the complete contribution.
+
+I read the raw Section diagnostic and independently reviewed the only subsequent implementation diff against that candidate. The repaired `Section.lean` has SHA-256 `cc4f4da15c0924bd0fe6a891dbb75bc6a01f52c0121af542ed55abecfe4eaee5`. Its failed `simpa only [← hMap₀] using hz` is replaced by a two-step calculation: first name the same gauge's readout with `S₀.map 0`, then apply `congrArg` to the entire weighted, framed Hamiltonian direction using the existing equality `hMap₀ : S₀.map 0 = u.map`. The same `S₀.frame`, exponential weight, translated datum and effective perturbation occur on both sides.
+
+This repair changes no public statement, import, hypothesis, operator or retained witness. It addresses equality transport through the whole expression without rewriting only part of a dependent tangent-fibre expression. There is no source-level objection to publishing these bytes for fresh validation. **Compiler acceptance remains pending**, including the three still unexecuted implementation/Audit roots and exhaustive emitted declarations/types.
+
