@@ -8,14 +8,14 @@ the generic splice and native moving-boundary adapter.
 Original action: `continuation-homotopies--composition-preglue`, inspected at
 main `9be8d8d1fdd271c2bebccd57bb9890de8c01b5ec`.
 
-This document records a **source-level mathematical review only** of
-`JainFirst/Unconditional/HomotopyCompositionPreglue/Generic.lean`.
+This document records a **source-level mathematical review only** of the
+Generic, Tracks, and Selected modules listed below.
 A local SHA256 observation before the workspace disconnected was
 `0b2fd89a036cd630419c3c107a6d1acfe2807dbad1ee585c3fc036ddc656c5fb`.
 The reviewed construction was mathematically acceptable for its generic
 contract. Compiler execution, expanded declaration types, an axiom audit,
-the full native adapter, and completion of the blueprint action have not
-been certified by this review.
+the complete-carrier uniform construction, and completion of the blueprint
+action have not been certified by this review.
 
 ### Workspace interruption and preservation
 
@@ -23,12 +23,28 @@ The workspace went offline before this review was committed. This version
 is reconstructed from the reviewer's own successful write-tool history,
 with this interruption statement added. It does not assert byte equality
 with any inaccessible current filesystem file. Generic and Tracks sources
-are being separately reconstructed for a GitHub checkpoint. Their published
-bytes must be read and reviewed at an immutable commit before this note
-can be treated as review of that checkpoint. The local checksum above is
-an historical observation, not an attestation of the reconstructed source.
+are being separately reconstructed for a GitHub checkpoint. The exact published
+blobs below have since been fetched and reviewed directly through GitHub.
+This review applies to those immutable blob bytes. It does not assert their
+equality to inaccessible workspace files. The local checksum above remains
+an historical observation, not an attestation of reconstructed-source
+byte equality.
 No completed compiler result or proof acceptance is inferred from the
 interrupted diagnostic.
+
+## Immutable source review
+
+The following exact GitHub blob contents were independently retrieved and
+read in full after reconstruction:
+
+| Module | Git blob SHA | Source-level finding |
+| --- | --- | --- |
+| `Generic.lean` | `0f39ec88113450d4bb8c850d68e0d62434c2cf8d` | Accepted for the generic physical-map contract. |
+| `Tracks.lean` | `c23d261017cb609453cc64f03f8764da2a04f17c` | Accepted: all seven original track identities are proved. |
+| `Selected.lean` | `87b038561010d0a273fdcc1aba8aa6a0267328c0` | Accepted: actual selected native pair construction and all-stage moving adapter. |
+
+These are mathematical source reviews, not Lean compilation receipts.
+The reviewer did not author these three implementation modules.
 
 ## Original mathematical requirement
 
@@ -85,6 +101,40 @@ original component tracks and the original homotopy track. It contains no
 assertion about the target preglue. The native adapter must prove these
 equalities; merely supplying this record as an additional geometric input
 would not finish the original action.
+
+## Native source findings
+
+`Tracks.movingCompositionTracks` proves all seven generic track clauses
+from the actual round-trip and comparison clocks. Both directions are
+quantified. The shared middle brane is the original left comparison's
+positive-end brane and the original reverse comparison's negative-end
+brane. Both outer compactified endpoint identities are proved. The
+threshold requirement is exactly `2 <= tau`, which also places the fixed
+splice inside the autonomous middle region.
+
+`Selected.MatchedPair` stores the complete intermediate Hamiltonian chord
+of the literal retained datum and the two native solutions of the original
+supplied comparison members. It does not substitute a quotient
+representative, fixed-index label, or abstract map for a native solution.
+
+`selectedCoordinates` discharges coordinate existence using the same
+`hQ` endpoint nondegeneracy certificate, the original zero-Hamiltonian
+identity of `retainedData`, and the published moving collar coordinate
+constructor. It chooses the chart once for the same complete chord.
+There is no new chart-existence premise. The only proper-stage restriction
+is `edge notin s`, so the empty stage is included.
+
+`selectedPreglueAt_of_generic` derives the full actual round-trip lower
+boundary, fixed original upper brane, complete outer endpoint chord paths,
+and exact original component formulas on both complete transition windows.
+The stronger exterior formulas remain available through its `generic`
+field. `exists_selectedPreglueAt` proves this for each original native
+matched pair for every sufficiently large neck.
+
+The native pointwise theorem is therefore mathematically faithful to its
+stated scope. The complete finite-carrier theorem with a common threshold
+remains to be reviewed; the pointwise theorem alone does not close the
+original action. No original fixed-state index is computed or inferred.
 
 ## Native adapter acceptance requirements
 
@@ -146,8 +196,8 @@ this preglue.
 
 ## Pending acceptance evidence
 
-- Immutable reconstructed-source review, including the literal Tracks bytes.
-- Native moving-boundary and complete-carrier source review.
+- Complete-carrier uniform-threshold source review (Main module).
+- A final immutable commit tying all reviewed source blobs together.
 - Fresh checks of every owned implementation and audit root.
 - Complete expanded public declaration types, actual-origin inventory, and
   recursive axiom audit including private/generated declarations.
