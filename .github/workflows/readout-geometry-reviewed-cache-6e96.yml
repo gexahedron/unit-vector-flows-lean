@@ -1,7 +1,7 @@
 name: Retained readout geometry validation from reviewed checkpoint 6e96
 
 # The workflow commit is the orchestration producer. Checkout/plan and fresh
-# proof evidence identify the immutable bafbb704 source explicitly.
+# proof evidence identify the immutable d80edaa source explicitly.
 # Only a pre-existing GitHub repository checkpoint is restored. All pinned
 # proof controllers are unchanged; cached progress is not proof acceptance.
 on:
@@ -21,20 +21,20 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 330
     env:
-      BASE_SHA: '2eef71941f43a71bb70310dc7609e95ff9e8cac7'
+      BASE_SHA: 'bafbb7041cf621f8706aff4da529167d7fa29ca5'
       INPUT_MODULES: ''
       INPUT_CONTRIBUTION: 'ci/lean/contributions/continuation-readout-geometry-20261210-6e96.json'
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 'bafbb7041cf621f8706aff4da529167d7fa29ca5'
+          ref: 'd80edaa713e4a0dbf202603a4e45513301485960'
           fetch-depth: 2
           persist-credentials: false
       - name: Verify the immutable proof checkout
         shell: bash
         run: |
-          test "$(git rev-parse HEAD)" = 'bafbb7041cf621f8706aff4da529167d7fa29ca5'
-          test "$(git rev-parse HEAD^)" = '2eef71941f43a71bb70310dc7609e95ff9e8cac7'
+          test "$(git rev-parse HEAD)" = 'd80edaa713e4a0dbf202603a4e45513301485960'
+          test "$(git rev-parse HEAD^)" = 'bafbb7041cf621f8706aff4da529167d7fa29ca5'
           git diff --exit-code
       - uses: actions/setup-python@v5
         with:
@@ -137,7 +137,7 @@ jobs:
           producers = [json.loads(p.read_text())["source_commit"] for p in Path(".lean-ci/runs").glob("*/plan.json")]
           assert producers and set(producers) == {"b3c2fb08af0ea3f07de0d14779a44e7555f9b8d2"}
           plan = json.loads(Path(".lean-ci/plan.json").read_text())
-          assert plan["source_commit"] == "bafbb7041cf621f8706aff4da529167d7fa29ca5"
+          assert plan["source_commit"] == "d80edaa713e4a0dbf202603a4e45513301485960"
           assert plan["roots"] == ["JainFirst.Pairwise.NativeSelectedContinuationReadoutCompletedEquiv","JainFirst.Pairwise.NativeSelectedContinuationReadoutDerivativeConjugacy","JainFirst.Pairwise.NativeSelectedContinuationReadoutFrameChange","JainFirst.Pairwise.NativeSelectedContinuationReadoutGeometricJet","JainFirst.Pairwise.NativeSelectedContinuationReadoutGeometry","JainFirst.Pairwise.NativeSelectedContinuationReadoutMovingInjective","JainFirst.Pairwise.NativeSelectedContinuationReadoutPackageAudit","JainFirst.Pairwise.NativeSelectedContinuationRegularityChartProperty","JainFirst.Pairwise.NativeSelectedContinuationRegularityReadoutCompact","JainFirst.Pairwise.NativeSelectedContinuationRegularityReadoutMoving","JainFirst.Pairwise.NativeSelectedContinuationRelativeStateDerivative"]
           assert plan["audits"] == ["JainFirst.Pairwise.NativeSelectedContinuationReadoutPackageAudit"]
           print("Restored producer identity and exact eleven-root consumer plan verified.")
@@ -226,11 +226,11 @@ jobs:
           python3 - <<'PYRECORDS'
           import hashlib, json, os, subprocess
           from pathlib import Path
-          source = "bafbb7041cf621f8706aff4da529167d7fa29ca5"
+          source = "d80edaa713e4a0dbf202603a4e45513301485960"
           audit = "JainFirst.Pairwise.NativeSelectedContinuationReadoutPackageAudit"
           expected = {
-              "JainFirst.Pairwise.NativeSelectedContinuationReadoutCompletedEquiv": "2beee02c51716fee43b3ffc6b979a55e33b81540fdfd8d8d3441184cbe910fac",
-              "JainFirst.Pairwise.NativeSelectedContinuationReadoutDerivativeConjugacy": "4b4cb1cdd2229e6252b72fe69797f5d3544b7aba10604db8faefb6b4eb35457a",
+              "JainFirst.Pairwise.NativeSelectedContinuationReadoutCompletedEquiv": "aad157d5e9988e6cbbff2036f45146069b855f554743e7e374f210849772a4ce",
+              "JainFirst.Pairwise.NativeSelectedContinuationReadoutDerivativeConjugacy": "33b53522b6740dcaa2a73e0f0f9fde13b7a0c5d69ec6d210e18a4b38965691f3",
               "JainFirst.Pairwise.NativeSelectedContinuationReadoutFrameChange": "ba615d1ee8b0663dbb54e1e698315d29001c0c893a28178395daba93e3092b7a",
               "JainFirst.Pairwise.NativeSelectedContinuationReadoutGeometricJet": "2e9dc74db2595da2526075b1a1a668ffca832d64eb6f97b7a6b841c6bb4ac9bf",
               "JainFirst.Pairwise.NativeSelectedContinuationReadoutGeometry": "280197d5b382295321fe57fe906a7d13a0d4f3d34e08c3c9565f74704e9b87dc",
