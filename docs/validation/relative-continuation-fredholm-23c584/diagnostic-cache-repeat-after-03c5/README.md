@@ -1,0 +1,15 @@
+# Repeat of the authenticated b048 diagnostic transfer
+
+This is a **repeat transport of the existing export**, performed after an environment reset removed the transient overlay and consumer directories. It starts no export workflow, proof producer or compiler. The complete current failed build is preserved separately at `ad5f0cb926cb10515b954f0ab8cace234b19ef35`.
+
+The fixed original export is run **48632211632**, attempt **1**, job **149458876089**, source `3492e7b0b9ccb7d186274463e78b9e428a693102`. The exact original source review, provider pins, transport programs and first transfer evidence remain in `e9e1e458573b2ee4a7cc5fe19199f06672ff00da`. All three local receiver programs were restored byte-for-byte from that commit and executed unchanged.
+
+All 34 current provider artifact identities and digests still match the original fixed export. The completed export job text reproduces its original decoded-text hash. Part00's eight complete metadata files were downloaded and rehashed again; the unchanged metadata verifier reproduced the original review hash exactly. All 33 data parts were then downloaded and received serially. Every one of the **14,268 compiler companion bodies** was hashed from its actual archive stream, and the entire assembled overlay was independently rehashed afterward. Every per-part receipt is byte-identical to the first transfer.
+
+The original exact storage split was reproduced: **9,372 persistent donor links**, representing 1,205,408,468 bytes, and **4,896 new regular files**, representing 857,624,363 bytes. Each actual archive member and each donor body was verified before a link was created. No archive body verification was skipped, and no donor byte or permission was changed. New overlay files and directories are read-only.
+
+The released overlay is `/tmp/23c584-b048-diagnostic-dependencies/overlay`. Its new complete receipt has SHA-256 `03e494749c074506fc488c65711451013e8df7699af5db518908287270de96ad`. Relative to the original receipt, only the two donor-mapping provenance hashes change: the old transient map was unavailable, so the builder recomputed and froze a new normalized map with the same file-level identities. Both new mapping fields honestly record SHA-256 `75e61b604d5f79f50c3d39577d8d6e2de83c96449fb3c7391823f6e18b402ef2`. All other final receipt fields match exactly.
+
+The retained external package scope is separate. The original donor summary was restored byte-identically, and the persistent receipt chain, compiler and configuration files were freshly checked. This repeat does not claim a new complete body audit of every retained external package. The builder owns current actual-import verification and the bounded phase probe after release.
+
+No whole multi-gigabyte upstream checkpoint was replayed locally. The original hosted exporter authenticated that checkpoint with the unchanged controller; this repeat independently verified every returned metadata and selected companion byte. These cached imports provide **diagnostic evidence only**, with no fresh theorem, type, axiom, action or blueprint acceptance.
