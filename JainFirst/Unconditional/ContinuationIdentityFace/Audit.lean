@@ -8,6 +8,10 @@ public import JainFirst.Unconditional.ContinuationIdentityFace.Selected
 public import JainFirst.Unconditional.ContinuationIdentityFace.FrameGauge
 public import JainFirst.Unconditional.ContinuationIdentityFace.ExactConjugacy
 public import JainFirst.Unconditional.ContinuationIdentityFace.PrescribedNormalizer
+public import JainFirst.Unconditional.ContinuationIdentityFace.SameCompactTube
+public import JainFirst.Unconditional.ContinuationIdentityFace.RetainedComparison
+public import JainFirst.Unconditional.ContinuationIdentityFace.NativeWeight
+public import JainFirst.Unconditional.ContinuationIdentityFace.NativeCount
 import all JainFirst.Unconditional.ContinuationIdentityFace.Index
 import all JainFirst.Unconditional.ContinuationIdentityFace.Stationary
 import all JainFirst.Unconditional.ContinuationIdentityFace.Weights
@@ -16,6 +20,10 @@ import all JainFirst.Unconditional.ContinuationIdentityFace.Selected
 import all JainFirst.Unconditional.ContinuationIdentityFace.FrameGauge
 import all JainFirst.Unconditional.ContinuationIdentityFace.ExactConjugacy
 import all JainFirst.Unconditional.ContinuationIdentityFace.PrescribedNormalizer
+import all JainFirst.Unconditional.ContinuationIdentityFace.SameCompactTube
+import all JainFirst.Unconditional.ContinuationIdentityFace.RetainedComparison
+import all JainFirst.Unconditional.ContinuationIdentityFace.NativeWeight
+import all JainFirst.Unconditional.ContinuationIdentityFace.NativeCount
 import Lean
 
 /-! Exhaustive actual-origin and original-public-type audit for the identity-face contribution. Private and generated declarations are included, and recursive axioms are restricted to the standard three. -/
@@ -34,7 +42,11 @@ run_cmd do
     `JainFirst.Unconditional.ContinuationIdentityFace.Selected,
     `JainFirst.Unconditional.ContinuationIdentityFace.FrameGauge,
     `JainFirst.Unconditional.ContinuationIdentityFace.ExactConjugacy,
-    `JainFirst.Unconditional.ContinuationIdentityFace.PrescribedNormalizer]
+    `JainFirst.Unconditional.ContinuationIdentityFace.PrescribedNormalizer,
+    `JainFirst.Unconditional.ContinuationIdentityFace.SameCompactTube,
+    `JainFirst.Unconditional.ContinuationIdentityFace.RetainedComparison,
+    `JainFirst.Unconditional.ContinuationIdentityFace.NativeWeight,
+    `JainFirst.Unconditional.ContinuationIdentityFace.NativeCount]
   let required : Array (Name × Name × String) := #[
     (`JainFirst.Unconditional.ContinuationIdentityFace.stateIndex_eq_levelIndex, `JainFirst.Unconditional.ContinuationIdentityFace.Index, "theorem"),
     (`JainFirst.Unconditional.ContinuationIdentityFace.stateOperator_isFredholm, `JainFirst.Unconditional.ContinuationIdentityFace.Index, "theorem"),
@@ -73,10 +85,38 @@ run_cmd do
     (`JainFirst.Unconditional.ContinuationIdentityFace.sectionFrame_firstJetBound, `JainFirst.Unconditional.ContinuationIdentityFace.ExactConjugacy, "theorem"),
     (`JainFirst.Unconditional.ContinuationIdentityFace.centreSymbols_intertwine_ambientFrameGauge, `JainFirst.Unconditional.ContinuationIdentityFace.ExactConjugacy, "theorem"),
     (`JainFirst.Unconditional.ContinuationIdentityFace.linearizations_fredholm_index_eq_of_same_normalization, `JainFirst.Unconditional.ContinuationIdentityFace.ExactConjugacy, "theorem"),
-    (`JainFirst.Unconditional.ContinuationIdentityFace.exists_actualSpatialSection_with_normalizer, `JainFirst.Unconditional.ContinuationIdentityFace.PrescribedNormalizer, "theorem")]
-  unless owners.size == 8 && required.size == 38 do
+    (`JainFirst.Unconditional.ContinuationIdentityFace.linearizations_fredholm_index_eq_of_same_normalization_planes, `JainFirst.Unconditional.ContinuationIdentityFace.ExactConjugacy, "theorem"),
+    (`JainFirst.Unconditional.ContinuationIdentityFace.exists_actualSpatialSection_with_normalizer, `JainFirst.Unconditional.ContinuationIdentityFace.PrescribedNormalizer, "theorem"),
+    (`JainFirst.Unconditional.ContinuationIdentityFace.spatialTube_value_eq, `JainFirst.Unconditional.ContinuationIdentityFace.SameCompactTube, "theorem"),
+    (`JainFirst.Unconditional.ContinuationIdentityFace.spatialTubes_shrink_eq_of_compactTube_eq, `JainFirst.Unconditional.ContinuationIdentityFace.SameCompactTube, "theorem"),
+    (`JainFirst.Unconditional.ContinuationIdentityFace.identity_fderiv_eq_certifiedLinearization_of_same_compactTube, `JainFirst.Unconditional.ContinuationIdentityFace.SameCompactTube, "theorem"),
+    (`JainFirst.Unconditional.ContinuationIdentityFace.identity_fderiv_eq_certifiedLinearization_of_same_compactTube_planes, `JainFirst.Unconditional.ContinuationIdentityFace.SameCompactTube, "theorem"),
+    (`JainFirst.Unconditional.ContinuationIdentityFace.retainedNativeSection_fredholm_index, `JainFirst.Unconditional.ContinuationIdentityFace.RetainedComparison, "theorem"),
+    (`JainFirst.Unconditional.ContinuationIdentityFace.retainedNativeSection_index_pos_of_nonstationary, `JainFirst.Unconditional.ContinuationIdentityFace.RetainedComparison, "theorem"),
+    (`JainFirst.Unconditional.ContinuationIdentityFace.retainedNativeSection_not_nonstationary_of_index_zero, `JainFirst.Unconditional.ContinuationIdentityFace.RetainedComparison, "theorem"),
+    (`JainFirst.Unconditional.ContinuationIdentityFace.nativeZero_installedClass_eq_autonomousClass, `JainFirst.Unconditional.ContinuationIdentityFace.NativeWeight, "theorem"),
+    (`JainFirst.Unconditional.ContinuationIdentityFace.nativeZero_stationary_installedClass_eq_zero, `JainFirst.Unconditional.ContinuationIdentityFace.NativeWeight, "theorem"),
+    (`JainFirst.Unconditional.ContinuationIdentityFace.nativeZero_stationary_installedWeight_eq_one, `JainFirst.Unconditional.ContinuationIdentityFace.NativeWeight, "theorem"),
+    (`JainFirst.Unconditional.ContinuationIdentityFace.zeroNeckNativeStrip, `JainFirst.Unconditional.ContinuationIdentityFace.NativeCount, "definition"),
+    (`JainFirst.Unconditional.ContinuationIdentityFace.zeroNeckNativeStrip_ordinaryStrip, `JainFirst.Unconditional.ContinuationIdentityFace.NativeCount, "theorem"),
+    (`JainFirst.Unconditional.ContinuationIdentityFace.zeroNeckOrdinaryStrip_nativeStrip, `JainFirst.Unconditional.ContinuationIdentityFace.NativeCount, "theorem"),
+    (`JainFirst.Unconditional.ContinuationIdentityFace.zeroNeckStripEquiv, `JainFirst.Unconditional.ContinuationIdentityFace.NativeCount, "definition"),
+    (`JainFirst.Unconditional.ContinuationIdentityFace.zeroNeckNativeStationary, `JainFirst.Unconditional.ContinuationIdentityFace.NativeCount, "definition"),
+    (`JainFirst.Unconditional.ContinuationIdentityFace.zeroNeckNativeStationary_map, `JainFirst.Unconditional.ContinuationIdentityFace.NativeCount, "theorem"),
+    (`JainFirst.Unconditional.ContinuationIdentityFace.zeroNeckNativeStationary_stationary, `JainFirst.Unconditional.ContinuationIdentityFace.NativeCount, "theorem"),
+    (`JainFirst.Unconditional.ContinuationIdentityFace.zeroNeckStationary_endpoints, `JainFirst.Unconditional.ContinuationIdentityFace.NativeCount, "theorem"),
+    (`JainFirst.Unconditional.ContinuationIdentityFace.zeroNeckStationary_unique, `JainFirst.Unconditional.ContinuationIdentityFace.NativeCount, "theorem"),
+    (`JainFirst.Unconditional.ContinuationIdentityFace.nativeStarting_stationary_levelIndex_zero, `JainFirst.Unconditional.ContinuationIdentityFace.NativeCount, "theorem"),
+    (`JainFirst.Unconditional.ContinuationIdentityFace.retainedNativeSection_index_zero_iff_stationary, `JainFirst.Unconditional.ContinuationIdentityFace.NativeCount, "theorem"),
+    (`JainFirst.Unconditional.ContinuationIdentityFace.nativeIndexZero_fibre_subsingleton, `JainFirst.Unconditional.ContinuationIdentityFace.NativeCount, "theorem"),
+    (`JainFirst.Unconditional.ContinuationIdentityFace.nativeIndexZero_fibre_isEmpty_of_ne, `JainFirst.Unconditional.ContinuationIdentityFace.NativeCount, "theorem"),
+    (`JainFirst.Unconditional.ContinuationIdentityFace.nativeIndexZero_existsUnique_with_weight, `JainFirst.Unconditional.ContinuationIdentityFace.NativeCount, "theorem"),
+    (`JainFirst.Unconditional.ContinuationIdentityFace.retainedNativeIndexZero_fibre_subsingleton, `JainFirst.Unconditional.ContinuationIdentityFace.NativeCount, "theorem"),
+    (`JainFirst.Unconditional.ContinuationIdentityFace.retainedNativeIndexZero_fibre_isEmpty_of_ne, `JainFirst.Unconditional.ContinuationIdentityFace.NativeCount, "theorem"),
+    (`JainFirst.Unconditional.ContinuationIdentityFace.retainedNativeIndexZero_existsUnique_with_weight, `JainFirst.Unconditional.ContinuationIdentityFace.NativeCount, "theorem")]
+  unless owners.size == 12 && required.size == 66 do
     throwError "Identity-face source/public-head inventory changed"
-  let contractDefinitions : Array Name := #[`JainFirst.Unconditional.ContinuationIdentityFace.ambientFrameGauge, `JainFirst.Unconditional.ContinuationIdentityFace.ambientFrameFibreMap, `JainFirst.Unconditional.ContinuationIdentityFace.ambientFrames_sourceEquiv]
+  let contractDefinitions : Array Name := #[`JainFirst.Unconditional.ContinuationIdentityFace.ambientFrameGauge, `JainFirst.Unconditional.ContinuationIdentityFace.ambientFrameFibreMap, `JainFirst.Unconditional.ContinuationIdentityFace.ambientFrames_sourceEquiv, `JainFirst.Unconditional.ContinuationIdentityFace.zeroNeckNativeStrip, `JainFirst.Unconditional.ContinuationIdentityFace.zeroNeckStripEquiv, `JainFirst.Unconditional.ContinuationIdentityFace.zeroNeckNativeStationary]
   let kindOf : ConstantInfo → String := fun info ↦ match info with
     | .axiomInfo _ => "axiom"
     | .defnInfo _ => "definition"

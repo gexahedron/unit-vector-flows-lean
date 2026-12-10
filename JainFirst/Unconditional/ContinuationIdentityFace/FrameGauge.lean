@@ -49,7 +49,8 @@ variable {E W H M : Type}
   {i : SmoothEmbedding I 𝓘(ℝ, W) ∞ M W} {u : C(Square, M)}
   (F G : CobordismFixedBoundaryAmbientFrame i u)
 
-private theorem ambientFrame_matrix_injective (q : Square) :
+/-- A physical ambient frame is injective at every original point. -/
+theorem ambientFrame_matrix_injective (q : Square) :
     Injective (F.matrix q) := by
   intro v w h
   rw [F.matrix_eq, F.matrix_eq] at h

@@ -270,6 +270,20 @@ theorem linearizations_fredholm_index_eq_of_same_normalization
     C.centreSymbol C'.centreSymbol
     (centreSymbols_intertwine_ambientFrameGauge u hZero T T' C C' hNormalize) hFred
 
+/-- Keep an independently retained target plane field and its completed
+operator literal.  The geometric equality of planes is used only to
+apply the proved frame-conjugacy theorem. -/
+theorem linearizations_fredholm_index_eq_of_same_normalization_planes
+    {P' : Bool → ℝ → Submodule ℝ E} (hPlanes : P' = PG)
+    (C : CobordismFixedBoundarySpatialSectionData A T δ PF)
+    (C' : CobordismFixedBoundarySpatialSectionData A T' δ P')
+    (hNormalize : C'.normalize = C.normalize) (hδ : 0 ≤ δ)
+    (hFred : C.linearization.IsFredholm) :
+    C'.linearization.IsFredholm ∧ C'.linearization.index = C.linearization.index := by
+  subst P'
+  exact linearizations_fredholm_index_eq_of_same_normalization
+    u hZero T T' h₀ h₁ C C' hNormalize hδ hFred
+
 end PhysicalTubes
 
 end JainFirst.Unconditional.ContinuationIdentityFace
