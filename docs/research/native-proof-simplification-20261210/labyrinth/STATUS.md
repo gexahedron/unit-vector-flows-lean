@@ -1,6 +1,6 @@
 # Labyrinth status
 
-Generated 2026-12-10T06:49:14Z by `labyrinth/lab.py build`. Do not edit by hand.
+Generated 2026-12-10T07:37:36Z by `labyrinth/lab.py build`. Do not edit by hand.
 
 ## The frontier
 
@@ -9,6 +9,7 @@ Generated 2026-12-10T06:49:14Z by `labyrinth/lab.py build`. Do not edit by hand.
 | Starting ledger | 156 | 1 | 0 | 0 | 0 | 155 | 0.6% | lower_proved 0, upper 155, upper_kind baseline action count |
 | Reviewed eight-cut pass; not proof-completion percentage | 156 | 2 | 0 | 0 | 0 | 154 | 1.3% | lower_proved 8, upper 155, upper_kind baseline Open-action count |
 | Second eight-cut pass; not proof-completion percentage | 147 | 2 | 0 | 0 | 0 | 145 | 1.4% | lower_proved 8, upper 146, upper_kind this pass baseline Open-action count |
+| Initial-choice pass;2 Open and1 Conditional removed; not proof-completion percentage | 137 | 2 | 0 | 0 | 0 | 135 | 1.5% | lower_proved 2, upper 136, upper_kind this pass baseline Open-action count |
 
 ## Conjectures (0)
 
@@ -32,10 +33,8 @@ Generated 2026-12-10T06:49:14Z by `labyrinth/lab.py build`. Do not edit by hand.
 - **Old one-sided-retract replacement still adds three geometric gaps** [`d.global-route`, no demonstrated net decrease] Current accepted progress does not supply the actual outgoing native attachment, counted endpoint regularity and independent weighted retract. Removing three old Open actions still adds three obligations before further source gaps.
 - **Nonuniform Newton alone does not give uniform coverage uniqueness** [`d.nonuniform-coverage`, refuted as a general implication] For epsilon=t^8, f_t(x)=t*x-x^2-t^4 has inverse-centre norm1/t, uniform quadratic remainder and M^2*sqrt(epsilon)=t^2→0, yet two positive roots in(0,t). Both roots tend to0. Thus these estimates alone cannot give one fixed value tolerance selecting the Newton branch.
 
-## Recent events (24 total)
+## Recent events (27 total)
 
-- 2026-12-10T04:48 · proposed · Start next mathematical simplification pass from155Open; no Astra consultations; preserve full proof and account for every adapter.
-- 2026-12-10T05:07 · reviewed · Independent source/contract referee accepts four native consequence/assembly cuts; broader moving-label promotion held for owned-origin qualification.
 - 2026-12-10T05:07 · reviewed · Independent algebra referee accepts four same-datum finite-count corollary cuts; exact hSquare stays Conditional on Open curvature.
 - 2026-12-10T05:07 · modified · Applied eight reviewed removals:155→147Open, zero new actions;771nodes/2122arrows. Original builder passes; all prior surviving prerequisites retained.
 - 2026-12-10T05:07 · answered · Old replacement route still has no demonstrated net decrease after all three native attachment gaps.
@@ -58,3 +57,6 @@ Generated 2026-12-10T06:49:14Z by `labyrinth/lab.py build`. Do not edit by hand.
 - 2026-12-10T06:45 · modified · Preserve PR230 quantitative same-collar-scale coverage and manuscript while applying eight separately reviewed retirements: 762 nodes, 2040 arrows,616 Formalized/136 Open/10 Conditional. Original builder and independent shared-contract checks pass; final merged-file provenance review pending.
 - 2026-12-10T06:48 · modified · Independent referee caught two aliased peer-review before-history entries; restored exact immutable originals and corrected writer deepcopy discipline. All29 separate originals were already exact; mathematics/layout/render unchanged.
 - 2026-12-10T06:49 · reviewed · Final PR230 integration PASS22/22: both source-review lineages exact, all73683 surviving ancestor relations checked, peer source/manuscript preserved,762 frozen nodes and2020 old arrows exact. Result616/136/10 with762 nodes/2040 arrows; eight own retirements.
+- 2026-12-10T07:13 · reviewed · PR185 merged26c3ec3e after32 independent original-contract/actual-Linux checks; complete original artifacts durable. Same initial tuple and source/configuration preserved; no active blueprint promotion yet.
+- 2026-12-10T07:30 · reviewed · PR162 accepted15groups and merged d855 after initial law26c. Final-mode source-gated reduction original builder passes761nodes2038arrows618/134/9:two fewerOpen,one fewerConditional,no newaction. Criticalcap retained before sameinitialcall; final preservation underway.
+- 2026-12-10T07:37 · reviewed · Final initial-choice reduction PASS26/26:761nodes2038arrows618/134/9,3157sourcepins/11317protectedfiles,exactfrozen geometry and oldancestorrelations; no newaction/unpaidadapter. Two fewerOpen,one fewerConditional after separate proof acceptances.
