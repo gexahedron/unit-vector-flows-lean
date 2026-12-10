@@ -1,0 +1,309 @@
+name: B376 pinned proof verification with explicit checkpoint
+
+# This temporary branch verifies the already published proof source. It is not
+# intended for main and does not replace the PR's required checks.
+"on":
+  push:
+    branches: [codex/jain-b376-explicit-cache-check]
+    paths: [.github/workflows/lean-b376-explicit-cache-check.yml]
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: lean-b376-explicit-cache-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  pinned-proof:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 330
+    env:
+      PROOF_SHA: 863f809080d7226119f55e3000227c1b39029333
+      BASE_SHA: 14389c1bebb71335e2ad8bbecb51409c475c9fc8
+      CONTRIBUTION: ci/lean/contributions/continuation-moving-labels-b376.json
+    steps:
+      - name: Check out the pinned proof
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ env.PROOF_SHA }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Check out the actual event controller with only bootstrap inputs
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          path: .b376-bootstrap-controller
+          fetch-depth: 2
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/lean/ci.py
+            /tools/lean/continuation_class_constancy_577a_bootstrap.py
+            /lean-toolchain
+            /lakefile.toml
+            /lake-manifest.json
+            /.github/workflows/lean-b376-explicit-cache-check.yml
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install the pinned Lean toolchain
+        run: |
+          curl --proto '=https' --tlsv1.2 -sSf \
+            https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh \
+            -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/elan" toolchain install "$(cat lean-toolchain)"
+      - name: Bind public source and compiler identity
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import hashlib, json, os, subprocess
+          def digest(path):
+              h = hashlib.sha256()
+              with Path(path).open("rb") as stream:
+                  for block in iter(lambda: stream.read(1024 * 1024), b""):
+                      h.update(block)
+              return h.hexdigest()
+          pins = json.loads(r'''{"JainFirst/Unconditional/ContinuationMovingCoefficientLabels/Geometry.lean":"8019ed199f8f5f49b4eb74437c059a7916db884a4e8fe40f57f7c04bc18efc57","JainFirst/Unconditional/ContinuationMovingCoefficientLabels/NativeView.lean":"f2ab5454e3ba4d4613b1cb67be76ff3cab2abcc18cad9a5065b885c62708c672","JainFirst/Unconditional/ContinuationMovingCoefficientLabels/OriginalContract.lean":"8b9248244b0c6eb111b0139de2d8b69837e560ea7779d0a8ced96509fd867b09","JainFirst/Unconditional/ContinuationMovingCoefficientLabels/Audit.lean":"9be5b32cb5012c37be4a45549dc8821e8ffa99da02300d5deeee9d3c9c4e324a","ci/lean/contributions/continuation-moving-labels-b376.json":"c1f0245b394e12ad5b5dffeceb23af6f592da6e91288577ea22cc4908eaa6892","tools/lean/ci.py":"8acf5bb0d143e712ac10061b4020c562c4ace0e749f4c41df753af29580335be","tools/lean/lean_gate.py":"83bc9b2addcfe870bc211e0727cc0b376c7d6cdfa4e7a26ea908e1b41579bd3e","lean-toolchain":"582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a","lakefile.toml":"112ee4e83d9cdc8449ab3b20da586d1cb88d2836e49e399a5b8eb448a65ed19d","lake-manifest.json":"540f08fed61b6db85a958104186d3ca2b97060c3ce2d23cad248225e81e60c10"}''')
+          proof = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
+          assert proof == os.environ["PROOF_SHA"]
+          for path, expected in pins.items():
+              assert digest(path) == expected, path
+          prefix = Path(subprocess.check_output(["lean", "--print-prefix"], text=True).strip())
+          compiler_sha256 = digest(prefix / "bin/lean")
+          assert compiler_sha256 == "db7f559d05795e7af52e42bc966c90240a39dcb9712161c54c97afa546e20c00"
+          context = {
+              "schema": "jain-b376-pinned-hosted-context/v1",
+              "proof_commit": proof,
+              "proof_tree": subprocess.check_output(["git", "rev-parse", "HEAD^{tree}"], text=True).strip(),
+              "public_file_sha256": pins,
+              "compiler_sha256": compiler_sha256,
+              "compiler_version": subprocess.check_output(["lean", "--version"], text=True).strip(),
+              "repository": os.environ["GITHUB_REPOSITORY"],
+              "workflow_commit": os.environ["GITHUB_SHA"],
+              "workflow_ref": os.environ["GITHUB_WORKFLOW_REF"],
+              "workflow_definition_commit": os.environ["GITHUB_WORKFLOW_SHA"],
+              "run_id": int(os.environ["GITHUB_RUN_ID"]),
+              "run_attempt": int(os.environ["GITHUB_RUN_ATTEMPT"]),
+              "acceptance": "Compiler evidence only; independent contract and exhaustive audit review required",
+          }
+          Path(".lean-ci").mkdir(exist_ok=True)
+          Path(".lean-ci/verification-context.json").write_text(json.dumps(context, indent=2, sort_keys=True) + "\n")
+          PY
+      - name: Test the unchanged build infrastructure
+        run: python3 -m unittest discover -s tools/lean -p 'test_*.py' -v
+      - name: Restore the pinned explicit checkpoint into isolated seed state
+        id: portable
+        timeout-minutes: 30
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RESTORED_ACTIONS_CACHE_KEY: ''
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import hashlib, json, os, subprocess, sys
+          
+          def digest(path):
+              h = hashlib.sha256()
+              with Path(path).open("rb") as stream:
+                  for block in iter(lambda: stream.read(1024 * 1024), b""):
+                      h.update(block)
+              return h.hexdigest()
+          
+          def git(repo, *args):
+              return subprocess.check_output(["git", "-C", str(repo), *args], text=True).strip()
+          
+          def absent(path):
+              return not path.exists() and not path.is_symlink()
+          
+          proof = Path.cwd().resolve()
+          controller = proof / ".b376-bootstrap-controller"
+          seed = proof / ".b376-bootstrap-state"
+          state = proof / ".lean-ci"
+          workflow = ".github/workflows/lean-b376-explicit-cache-check.yml"
+          helper = "tools/lean/continuation_class_constancy_577a_bootstrap.py"
+          helper_sha256 = "61ada857860fa5d8c14c7b26aa274b4a0bd31b059b35792636da8c1f677ea579"
+          abi = "46bc52e7df9951794fac271d46a5013a"
+          assert "JAIN_LEAN_CACHE" not in os.environ, "Unexpected external cache redirect"
+          assert os.environ["RESTORED_ACTIONS_CACHE_KEY"] == ""
+          assert os.environ["GITHUB_EVENT_NAME"] == "push"
+          assert os.environ["GITHUB_REPOSITORY"] == "gexahedron/unit-vector-flows-lean"
+          assert os.environ["GITHUB_REF"] == "refs/heads/codex/jain-b376-explicit-cache-check"
+          assert controller.is_dir() and not controller.is_symlink()
+          controller_commit = git(controller, "rev-parse", "HEAD")
+          assert controller_commit == os.environ["GITHUB_SHA"] == os.environ["GITHUB_WORKFLOW_SHA"]
+          assert git(proof, "rev-parse", "HEAD") == os.environ["PROOF_SHA"]
+          assert git(controller, "rev-parse", "HEAD^") == os.environ["PROOF_SHA"]
+          assert git(controller, "diff", "--name-status", "--no-renames",
+                     os.environ["PROOF_SHA"], "HEAD") == "A\t" + workflow
+          assert state.is_dir() and not state.is_symlink()
+          assert absent(seed) and absent(state / "cache") and absent(state / "runs")
+          context = json.loads((state / "verification-context.json").read_text())
+          assert context["proof_commit"] == os.environ["PROOF_SHA"]
+          assert context["workflow_commit"] == controller_commit
+          checks = {
+              name: context["public_file_sha256"][name]
+              for name in ("tools/lean/ci.py", "lean-toolchain", "lakefile.toml", "lake-manifest.json")
+          }
+          checks[helper] = helper_sha256
+          for name, expected in checks.items():
+              assert digest(controller / name) == digest(proof / name) == expected, name
+          
+          # The unchanged helper checks the real event-SHA checkout and validates the
+          # entire fixed provider checkpoint through the unchanged common restore.
+          result = subprocess.run(
+              [sys.executable, str(controller / helper), "--repo", str(controller),
+               "--state", str(seed)],
+              cwd=controller, stdout=subprocess.PIPE, text=True, check=True,
+          )
+          helper_status = json.loads(result.stdout)
+          assert helper_status["status"] == "restored"
+          provenance = seed / "portable-bootstrap-577a"
+          receipt = json.loads((provenance / "receipt.json").read_text())
+          expected = {
+              "status": "restored",
+              "repository": "gexahedron/unit-vector-flows-lean",
+              "run_id": 48169698680,
+              "run_attempt": 1,
+              "source_commit": "8dff0128950400292d98f16e584be93e058ac31e",
+              "workflow_path": ".github/workflows/lean-ci.yml",
+              "artifact_id": 16223281123,
+              "artifact_name": "lean-checkpoint-1",
+              "artifact_digest": "sha256:c2d351c71d4fe6482ae076447b46f9e58688d7022c5d13c359dcbd321bcb581f",
+              "artifact_bytes": 3599096777,
+              "archive_sha256": "3d6f3eb2457059362a4cea43697333472e2b4df61c75aff7db2b14aab979b051",
+              "archive_bytes": 3599096419,
+              "checkpoint_files": 101476,
+              "abi_key": abi,
+              "consumer_source_commit": controller_commit,
+              "actions_cache_matched_key": "",
+              "download_exit_code": 0,
+              "restore_exit_code": 0,
+          }
+          assert all(receipt.get(key) == value for key, value in expected.items())
+          marker_bytes = (provenance / "checkpoint.json").read_bytes()
+          assert hashlib.sha256(marker_bytes).hexdigest() == receipt["checkpoint_sha256"]
+          marker = json.loads(marker_bytes)
+          assert marker["source_commit"] == expected["source_commit"]
+          assert marker["identity"] == receipt["identity"]
+          inventory = marker["files_sha256"]
+          assert len(inventory) == expected["checkpoint_files"]
+          cache_inventory = {name: value for name, value in inventory.items() if name.startswith("cache/")}
+          assert cache_inventory and all(name.startswith("cache/" + abi + "/") for name in cache_inventory)
+          assert all(name.startswith("runs/") for name in inventory if name not in cache_inventory)
+          cache_inventory_bytes = json.dumps(cache_inventory, sort_keys=True, separators=(",", ":")).encode("utf-8")
+          
+          # Restore has already checked every member and hash. With no other writer,
+          # an absent-destination rename preserves the validated cache exactly. Leave
+          # all historical runs, downloads and raw provenance in the separate seed.
+          source_cache = seed / "cache"
+          destination_cache = state / "cache"
+          assert source_cache.is_dir() and not source_cache.is_symlink()
+          assert {path.name for path in source_cache.iterdir()} == {abi}
+          assert (source_cache / abi).is_dir() and not (source_cache / abi).is_symlink()
+          assert absent(destination_cache) and absent(state / "runs")
+          before = source_cache.stat()
+          assert before.st_dev == state.stat().st_dev
+          source_cache.rename(destination_cache)
+          after = destination_cache.stat()
+          assert (before.st_dev, before.st_ino) == (after.st_dev, after.st_ino)
+          assert absent(source_cache) and absent(state / "runs")
+          assert git(proof, "rev-parse", "HEAD") == os.environ["PROOF_SHA"]
+          for name, expected_hash in checks.items():
+              assert digest(controller / name) == digest(proof / name) == expected_hash, name
+          public_receipt = {
+              "schema": "jain-b376-explicit-cache-relocation/v1",
+              "acceptance": "dependency-cache-only-all-four-owned-roots-still-require-fresh-checks",
+              "proof_commit": os.environ["PROOF_SHA"],
+              "controller_commit": controller_commit,
+              "controller_workflow_path": workflow,
+              "controller_workflow_sha256": digest(controller / workflow),
+              "helper_path": helper,
+              "helper_sha256": helper_sha256,
+              "common_ci_sha256": checks["tools/lean/ci.py"],
+              "baseline": {
+                  key: receipt[key] for key in (
+                      "repository", "run_id", "run_attempt", "source_commit", "workflow_path",
+                      "artifact_id", "artifact_name", "artifact_digest", "artifact_bytes",
+                      "archive_sha256", "archive_bytes", "checkpoint_sha256", "checkpoint_files", "abi_key"
+                  )
+              },
+              "moved_cache_files": len(cache_inventory),
+              "moved_cache_inventory_sha256": hashlib.sha256(cache_inventory_bytes).hexdigest(),
+              "cache_inventory_encoding": "UTF-8 JSON; sorted keys; compact separators; no final newline",
+              "seed_historical_files_excluded": len(inventory) - len(cache_inventory),
+              "same_filesystem_directory_rename": True,
+              "current_runs_absent_after_relocation": True,
+              "generic_actions_restore_used": False,
+          }
+          # Do not alter the original thirteen-field artifact context or publish raw
+          # helper provenance. This bounded public record is only a step-log binding.
+          print("B376_EXPLICIT_CACHE_RELOCATION_JSON=" + json.dumps(public_receipt, sort_keys=True))
+          PY
+      - name: Compute the standard compatible cache key
+        id: cache-key
+        run: echo "key=$(python3 tools/lean/ci.py key)" >> "$GITHUB_OUTPUT"
+      - name: Plan exactly the reviewed contribution
+        id: plan
+        run: |
+          python3 tools/lean/ci.py plan --base "$BASE_SHA" \
+            --contribution "$CONTRIBUTION" --output .lean-ci/plan.json
+          python3 - <<'PY'
+          from pathlib import Path
+          import json, os
+          context = json.loads(Path(".lean-ci/verification-context.json").read_text())
+          expected = {
+              path.removesuffix(".lean").replace("/", "."): digest
+              for path, digest in context["public_file_sha256"].items()
+              if path.startswith("JainFirst/")
+          }
+          plan = json.loads(Path(".lean-ci/plan.json").read_text())
+          assert plan["schema"] == "jain-lean-checkpoint-v1"
+          assert plan["action"] == "capped-weights--continuation-moving-track-labels"
+          assert plan["source_commit"] == context["proof_commit"] == os.environ["PROOF_SHA"]
+          assert plan["comparison_base"] == os.environ["BASE_SHA"]
+          assert plan["whole_project"] is False
+          assert plan["roots"] == sorted(expected) and len(expected) == 4
+          assert plan["source_sha256"] == expected
+          assert plan["audits"] == ["JainFirst.Unconditional.ContinuationMovingCoefficientLabels.Audit"]
+          PY
+          echo 'has-roots=true' >> "$GITHUB_OUTPUT"
+      - name: Restore locked package sources and official mathlib cache
+        if: steps.plan.outputs.has-roots == 'true'
+        run: |
+          lake --keep-toolchain env true
+          lake exe cache get
+          git diff --exit-code -- lean-toolchain lakefile.toml lake-manifest.json
+      - name: Incremental build and all four scoped fresh checks
+        if: steps.plan.outputs.has-roots == 'true'
+        timeout-minutes: 270
+        run: |
+          python3 tools/lean/ci.py build --plan .lean-ci/plan.json \
+            --jobs 1 --memory-mib 10000 --fresh
+      - name: Preserve incremental progress, including failed builds
+        if: always() && steps.cache-key.outcome == 'success' && steps.plan.outputs.has-roots == 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: .lean-ci/cache
+          key: lean-v1-${{ steps.cache-key.outputs.key }}-${{ github.sha }}-${{ github.run_attempt }}
+      - name: Package a standard portable checkpoint and complete logs
+        if: always() && steps.cache-key.outcome == 'success' && steps.plan.outputs.has-roots == 'true'
+        run: |
+          python3 tools/lean/ci.py pack .lean-ci/checkpoint.tar.gz
+          cd .lean-ci
+          sha256sum checkpoint.tar.gz > checkpoint.sha256
+      - name: Upload checkpoint and public source binding
+        if: always() && steps.cache-key.outcome == 'success' && steps.plan.outputs.has-roots == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: lean-checkpoint-${{ github.run_attempt }}
+          path: |
+            .lean-ci/checkpoint.tar.gz
+            .lean-ci/checkpoint.sha256
+            .lean-ci/verification-context.json
+          compression-level: 0
+          retention-days: 14
+          if-no-files-found: error
