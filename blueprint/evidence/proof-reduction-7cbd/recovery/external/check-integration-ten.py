@@ -19,10 +19,11 @@ BASE = sys.argv[3]
 assert len(BASE)==40 and all(c in "0123456789abcdef" for c in BASE)
 assert BASE != ORIGINAL, "The ten-action review requires the accepted new topology source baseline"
 RECEIPT_PATH = "blueprint/evidence/proof-reduction-7cbd/continuation-topology-independent-receipt-review.md"
-RECEIPT_SHA256 = "PENDING_INDEPENDENT_ACCEPTANCE"
+RECEIPT_SHA256 = "667d8980892253886457a44994622f0f4aa453e679344463eed140963badb5c2"
 NEW_SOURCE = "JainFirst/Unconditional/ContinuationIndexOneTopology/Openness.lean"
 NEW_AUDIT = "JainFirst/Unconditional/ContinuationIndexOneTopology/Audit.lean"
 EXPECTED_SOURCE_SHA256 = "2088b28e9a27307008297a48d878634ad71c930960c11c901524823f12d9ebaa"
+EXPECTED_AUDIT_SHA256 = "6f4b1b1ef86d8b5aba329e96bb876358c0a12a4c0b0a3f684e0cc849de6e5318"
 EXPECTED = {
  "continuation-maps--breaking-coherent-corrections",
  "continuation-maps--breaking-phase-slice",
@@ -66,7 +67,7 @@ assert new[peer_id]==historical[peer_id], "Peer closure was changed by simplific
 assert RECEIPT_SHA256 != "PENDING_INDEPENDENT_ACCEPTANCE", "Fresh artifact acceptance has not yet been bound"
 assert sha((REPO/RECEIPT_PATH).read_bytes()) == RECEIPT_SHA256
 assert sha((REPO/NEW_SOURCE).read_bytes()) == EXPECTED_SOURCE_SHA256
-assert (REPO/NEW_AUDIT).is_file()
+assert sha((REPO/NEW_AUDIT).read_bytes()) == EXPECTED_AUDIT_SHA256
 source_delta=subprocess.check_output(["git","diff","--name-only",ORIGINAL,BASE,"--","JainFirst","JainFirst.lean","lean-toolchain","lake-manifest.json","lakefile.toml"],cwd=REPO,text=True).splitlines()
 assert set(source_delta)=={NEW_SOURCE,NEW_AUDIT}, ("Unaccepted source/pin difference in merged baseline",source_delta)
 spec=current("blueprint/evidence/proof-reduction-7cbd/spec.json")
@@ -226,6 +227,7 @@ report={
  "originalActionContractsUnchangedByAcceptedSourceMerge":True,
  "acceptedNewSourceFiles":source_delta,
  "acceptedTopologySourceSha256":EXPECTED_SOURCE_SHA256,
+ "acceptedTopologyAuditSha256":EXPECTED_AUDIT_SHA256,
  "independentTopologyReceiptReview":{"path":RECEIPT_PATH,"sha256":RECEIPT_SHA256},
  "recovery":"Fresh independent check on reconstructed checkout; historical scratch PASS is not used as a substitute.",
  "reviewedCheckoutHead":subprocess.check_output(["git","rev-parse","HEAD"],cwd=REPO,text=True).strip(),

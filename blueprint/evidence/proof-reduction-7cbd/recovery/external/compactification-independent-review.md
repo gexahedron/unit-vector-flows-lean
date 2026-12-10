@@ -1,6 +1,6 @@
 # Independent review of the tenth reduction: original continuation compactification
 
-Mathematical decision: **PASS, conditional on completed independent acceptance of the new PR282 source receipt.** This note does not credit the retirement before that gate.
+Mathematical decision: **PASS. The separate fresh PR282 receipt gate is now accepted**, as recorded below. No unconditional completion of the remaining geometric suppliers is asserted.
 Original reviewed mathematical baseline: 57721fb0fd8483fda57451baae12a994f5db7b20.
 Current peer-approved graph baseline: 80916e15e17f9cc73a478479c25a09e7954d1329; its separate PR235 closure must be preserved exactly.
 Candidate source: 5ec8e231f83b2a0805b6d8531187bd7ed7b39cff, workflow 48640393013/1.
@@ -54,4 +54,12 @@ Expected total relative to the current peer-approved graph: 678 actions = 606 Pr
 
 Use an accepted merged source baseline that includes PR282. Check that the original 688 action records are unchanged from 809. Independently enumerate the sole peer delta from 577: end-breaking-preglue changes only files, needs, evidence and status (Open to Proved), and preserve that exact record. Do not attribute this additional peer closure to our simplification. Relative to that accepted source baseline, no further Lean or pin change is allowed. Independently fingerprint the new source and Audit against the accepted receipt; do not make a blanket allowance for source changes.
 
-The prepared ten-action verifier is deliberately locked until the exact independent receipt-review digest and accepted merge baseline are supplied. A passed implementation step alone does not unlock it. The entire original record must remain archived, and every surviving ancestor set must be the old one minus exactly the ten retired IDs.
+The ten-action verifier was deliberately locked until the exact independent receipt-review digest and accepted merge baseline were supplied. It is now bound to the accepted review digest below. A passed implementation step alone did not unlock it. The entire original record must remain archived, and every surviving ancestor set must be the old one minus exactly the ten retired IDs.
+
+## Completed receipt and current-source compatibility gate
+
+The gluing reviewer accepted the original run 48640393013/1, artifact 16455585011, source 5ec8e231f83b2a0805b6d8531187bd7ed7b39cff and actual tested merge cbc16c22bf901587c5d80a5a005db05cdb2eaf25 (first parent 577). The complete independent source/contract/receipt note has SHA-256 667d8980892253886457a44994622f0f4aa453e679344463eed140963badb5c2. The exact owned implementation SHA-256 is 2088b28e9a27307008297a48d878634ad71c930960c11c901524823f12d9ebaa; Audit is 6f4b1b1ef86d8b5aba329e96bb876358c0a12a4c0b0a3f684e0cc849de6e5318.
+
+The accepted original receipt has two fresh roots, three public theorem types and nine actual-origin declarations, including five private declarations. Its recursive axioms are only propext, Classical.choice and Quot.sound. Both fresh public/private implementation artifacts are the inputs used by the fresh Audit. All 13,650 borrowed artifacts are stable. These are the independent receipt reviewer's completed checks, not a relabelling of a successful workflow status.
+
+I separately verified the authenticated 577-to-809 source delta: exactly the three newly added HomotopyEndBreakingPreglue files, with no modification of existing Lean source or pins. None occurs in the original strict-inherited receipt. Therefore these peer additions change no tested topology import dependency. The old compiler run remains labelled with its actual tested merge; no claim is made that it ran on 809 or on the final merge 76e374a15c5f48b3ddddbbd948bd1372dea028dd. The final verifier must check exact implementation/Audit bytes and allow no unreviewed source differences relative to that accepted merged baseline.
