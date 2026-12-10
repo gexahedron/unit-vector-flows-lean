@@ -77,7 +77,7 @@ theorem continuousAt_carriedState_of_phaseNeighbourhood
       (carriedState (neckRayInclusion (F.start_le.trans hPhaseNeck)) G hδ state)
       ⟨a, G.base_mem⟩ := by
   let j (q : GaugeDomain (neckRayInclusion (F.start_le.trans hPhaseNeck)) G) :
-      (physicalPhaseGauge F G).neighborhood :=
+      (physicalPhaseGauge F (a := neckRayInclusion hPhaseNeck a) G).neighborhood :=
     ⟨neckRayInclusion hPhaseNeck q.val, q.property⟩
   have hj : Continuous j :=
     ((continuous_neckRayInclusion hPhaseNeck).comp continuous_subtype_val).subtype_mk _
@@ -99,7 +99,9 @@ theorem continuousAt_carriedState_of_phaseNeighbourhood
       carriedState (neckRayInclusion (F.start_le.trans hPhaseNeck)) G hδ state q.val)
       ⟨⟨a, G.base_mem⟩, hBase⟩ :=
     hLocal.continuousAt
-  exact hU.isOpenEmbedding_subtypeVal.continuousAt_iff.mp hAt
+  exact (hU.isOpenEmbedding_subtypeVal.continuousAt_iff
+    (g := carriedState (neckRayInclusion (F.start_le.trans hPhaseNeck)) G hδ state)
+    (x := (⟨⟨a, G.base_mem⟩, hBase⟩ : U))).mp hAt
 
 end PhaseNeighbourhood
 
@@ -200,11 +202,16 @@ theorem continuous_nativeMap_of_coherentCorrections
     regionalReadoutContinuous_of_background W G hδ hOriginal.1
   let D := GaugeDomain parameter G
   let x (q : D) := carriedState parameter G hδ state q
+  have hCancel (q : D) :
+      ((G.gauge ⟨parameter q.val, q.property⟩).sourceEquiv δ hδ 4) (x q) =
+        state q.val :=
+    ((G.gauge ⟨parameter q.val, q.property⟩).sourceEquiv δ hδ 4).apply_symm_apply
+      (state q.val)
   have hRegion (q : D) :
       ((G.gauge ⟨parameter q.val, q.property⟩).sourceEquiv δ hδ 4) (x q) ∈
         (W (parameter q.val)).tube.region := by
-    simpa only [x, carriedState, ContinuousLinearEquiv.apply_symm_apply]
-      using hRegional q.val
+    rw [hCancel q]
+    exact hRegional q.val
   let lift (q : D) : GaugeRegion (fun R ↦ (W R).tube) G hδ :=
     ⟨(⟨parameter q.val, q.property⟩, x q), hRegion q⟩
   have hGauge : Continuous (fun q : D ↦
@@ -216,9 +223,14 @@ theorem continuous_nativeMap_of_coherentCorrections
       (fun q : D ↦ (W (parameter q.val)).tube.map (state q.val))
       ⟨a, G.base_mem⟩ := by
     have h := hReadout.continuousAt.comp hLift
-    simpa only [Function.comp_def, lift, regionalReadout, x, carriedState,
-      ContinuousLinearEquiv.apply_symm_apply] using h
-  exact (G.isOpen_neighborhood.preimage hParameter).isOpenEmbedding_subtypeVal.continuousAt_iff.mp hLocal
+    change ContinuousAt
+      (fun q : D ↦ (W (parameter q.val)).tube.map
+        (((G.gauge ⟨parameter q.val, q.property⟩).sourceEquiv δ hδ 4) (x q)))
+      ⟨a, G.base_mem⟩ at h
+    simpa only [hCancel] using h
+  exact ((G.isOpen_neighborhood.preimage hParameter).isOpenEmbedding_subtypeVal.continuousAt_iff
+    (g := fun R : Ici N ↦ (W (parameter R)).tube.map (state R))
+    (x := (⟨a, G.base_mem⟩ : D))).mp hLocal
 
 end SameFiniteFamily
 
