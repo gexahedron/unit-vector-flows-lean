@@ -1,0 +1,134 @@
+module
+
+public import JainFirst.Unconditional.RelativeHomotopyRegularity.Aggregate
+public import JainFirst.Unconditional.RelativeHomotopyChartCover.Carriers
+
+/-!
+# Follow-on: the exact finite retained moving problem index
+
+UNCOMPILED FOLLOW-ON DRAFT. This file is outside the watched proof cohort.
+
+Fix the graph, retained member pstar, stage-member parameters bstar,
+opposite comparison families K and their selected parameters beta first.
+The index below then consists only of a proper stage, a direction, and
+an ordered pair of complete chords on that direction's same starting graph.
+It includes the empty stage and both directions. The existing full-chord
+finiteness theorem proves this precise index finite, hence countable.
+
+The map to OriginalMovingProblem retains every supplied field literally.
+It does not enumerate arbitrary comparison families or Hilbert parameters,
+supply geometric charts, or assert a new global coverage predicate.
+-/
+
+@[expose] public noncomputable section
+
+open Function Manifold Set TauCeti
+open scoped ContDiff Manifold
+
+namespace JainFirst.Unconditional.RelativeHomotopyRegularity
+
+open JainFirst.Floer JainFirst.Floer.V4 JainFirst.Analysis
+  JainFirst.NativeInterface.V2
+  JainFirst.Pairwise
+  JainFirst.Pairwise.NativeCylindricalGraph
+  JainFirst.Pairwise.NativeCylindricalOriginalEnds
+  JainFirst.Pairwise.NativeCylindricalReindex
+  JainFirst.Pairwise.NativeCylindricalSelectedComparison
+  JainFirst.Pairwise.CylindricalGraphBraneAttachment
+  JainFirst.Unconditional.CylindricalEndData
+  JainFirst.Unconditional.CylindricalEndData.Boundary
+  JainFirst.Unconditional.CylindricalAlignedMembers
+
+set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option synthInstance.maxHeartbeats 160000
+set_option maxHeartbeats 2400000
+
+variable {V Edge : Type} [Fintype V] [Fintype Edge] [DecidableEq Edge]
+  {G : Graph V Edge} {φ : ∀ v, Fin 3 ≃ G.Incident v} {edge : Edge}
+  {R : ℝ} {hR : 0 < R} [Fact (R < 1 / 8)]
+  {a : Dart Edge → Vec3} {Uend : Set (Dart Edge → UnitSphere)}
+  {Q : EndFamily (Native.Slice.Block.productStructure_compatible (Dart Edge))
+    (manuscriptUpper hR edge) (manuscriptUpper_compatible hR edge) a Uend}
+  (hQ : EndMembers G φ edge
+    (Native.Slice.Block.productStructure_compatible (Dart Edge))
+    (manuscriptUpper hR edge) (manuscriptUpper_compatible hR edge)
+    hR a Uend Q)
+  (W : NativeCylindricalTestWindow hR) (pstar : HilbertParameters)
+  (bstar : Finset Edge → HilbertParameters)
+
+/-- Every full ordered endpoint pair at every proper stage and in both
+directions, at the already fixed retained cylindrical members. -/
+abbrev RetainedMovingProblemIndex :=
+  Σ s : {s : Finset Edge // edge ∉ s}, Σ d : Bool,
+    HamiltonianChord (retainedData hQ W pstar s.val (bstar s.val))
+      (movingLowerTrack G edge
+        (Native.Slice.Block.productStructure_compatible (Dart Edge))
+        (manuscriptUpper hR edge) (manuscriptUpper_compatible hR edge)
+        (NativeCylindricalAdmissible.bufferedWindow W) a d chordStart)
+      (BraneData.support (upperBrane edge hR s.val)) ×
+    HamiltonianChord (retainedData hQ W pstar s.val (bstar s.val))
+      (movingLowerTrack G edge
+        (Native.Slice.Block.productStructure_compatible (Dart Edge))
+        (manuscriptUpper hR edge) (manuscriptUpper_compatible hR edge)
+        (NativeCylindricalAdmissible.bufferedWindow W) a d chordStart)
+      (BraneData.support (upperBrane edge hR s.val))
+
+/-- Finiteness is the previously proved actual full-chord carrier result,
+with no countability assumption on comparison families or native strips. -/
+theorem retainedMovingProblemIndex_finite :
+    Finite (RetainedMovingProblemIndex hQ W pstar bstar) :=
+  JainFirst.Unconditional.RelativeHomotopyChartCover.movingRoundTrip_fullPairs_finite
+    hQ W pstar bstar
+
+/-- The current selector's problem-index Countable input is discharged
+for exactly these retained members and complete endpoint pairs. -/
+theorem retainedMovingProblemIndex_countable :
+    Countable (RetainedMovingProblemIndex hQ W pstar bstar) := by
+  let : Finite (RetainedMovingProblemIndex hQ W pstar bstar) :=
+    retainedMovingProblemIndex_finite hQ W pstar bstar
+  infer_instance
+
+variable
+  (K : ∀ s : {s : Finset Edge // edge ∉ s}, ∀ d : Bool,
+    Family G φ edge
+      (Native.Slice.Block.productStructure_compatible (Dart Edge))
+      (manuscriptUpper hR edge) (manuscriptUpper_compatible hR edge)
+      hR (NativeCylindricalAdmissible.bufferedWindow W) s.val a
+      (retainedData hQ W pstar s.val (bstar s.val)) d)
+  (beta : {s : Finset Edge // edge ∉ s} → Bool → HilbertParameters)
+
+/-- Instantiate the existing selection problem from its original finite
+tag. The opposite member and both fixed comparison parameters are retained. -/
+def retainedMovingProblemOfIndex
+    (k : RetainedMovingProblemIndex hQ W pstar bstar) :
+    OriginalMovingProblem hQ W (p := pstar) where
+  stage := k.1.val
+  member := bstar k.1.val
+  forward := k.2.1
+  first := K k.1 k.2.1
+  second := K k.1 (!k.2.1)
+  firstParameter := beta k.1 k.2.1
+  secondParameter := beta k.1 (!k.2.1)
+  input := k.2.2.1
+  output := k.2.2.2
+
+/-- Every field consumed by the selector is the literal supplied value.
+In particular, both full endpoint paths still lie on the same starting
+graph and no family or parameter has been chosen anew. -/
+theorem retainedMovingProblemOfIndex_readback
+    (k : RetainedMovingProblemIndex hQ W pstar bstar) :
+    (retainedMovingProblemOfIndex hQ W pstar bstar K beta k).stage = k.1.val ∧
+    (retainedMovingProblemOfIndex hQ W pstar bstar K beta k).member = bstar k.1.val ∧
+    (retainedMovingProblemOfIndex hQ W pstar bstar K beta k).forward = k.2.1 ∧
+    (retainedMovingProblemOfIndex hQ W pstar bstar K beta k).first = K k.1 k.2.1 ∧
+    (retainedMovingProblemOfIndex hQ W pstar bstar K beta k).second = K k.1 (!k.2.1) ∧
+    (retainedMovingProblemOfIndex hQ W pstar bstar K beta k).firstParameter =
+      beta k.1 k.2.1 ∧
+    (retainedMovingProblemOfIndex hQ W pstar bstar K beta k).secondParameter =
+      beta k.1 (!k.2.1) ∧
+    (retainedMovingProblemOfIndex hQ W pstar bstar K beta k).input = k.2.2.1 ∧
+    (retainedMovingProblemOfIndex hQ W pstar bstar K beta k).output = k.2.2.2 := by
+  exact ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
+
+end JainFirst.Unconditional.RelativeHomotopyRegularity
