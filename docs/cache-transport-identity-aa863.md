@@ -1,83 +1,36 @@
-# Identity bounded compiler helper: v7
+# Verification-only identity helper
 
-This verification-only helper belongs to draft PR #206 and must never be merged.
-The exact proof source is `926aef7c6c9e6d21f839f3ea452992e6cf49e163`.
-Its consolidated contribution contains fifteen implementation origins, 89 public
-heads and 13 expanded definitions, plus the exhaustive Audit root. Source
-publication and cache restoration do not accept the blueprint action.
+This isolated helper PR must **never be merged**. It validates proof source `2e643d5d167c11de370b4cca5cc3dbfd63384245` for the identity-face regularity work in PR #205. The blueprint action remains Open until exact current fresh compilation, exhaustive Audit reconciliation and independent mathematical review pass.
 
-## Two authenticated dependency donors
+## Exact proof scope
 
-The receiver first admits dependency progress from v6 helper run
-[48464064591](https://github.com/gexahedron/unit-vector-flows-lean/actions/runs/48464064591),
-attempt 1, helper commit `676a443ffa956315c089ea9ee7aa2ce52ee5dba7`,
-proof source `193c60d08219743fc2ba860c5f354a3ea880b15f`. That diagnostic job
-concluded **failure**. Its failed theorem checks are not relabeled as accepted.
+The current contribution contains **15 implementation origins, 81 public heads and 11 expanded definitions**. The full fresh scope is those fifteen implementations plus Audit. The helper pins all 80 allowed Lean source blobs and direct import lists, the contribution, five configuration/controller hashes and four verification inputs. The source-pinned runtime verifier checks the same reviewed 15/81/11 inventory.
 
-- Artifact: `16364940064`, 3,607,579,943 ZIP bytes.
-- ZIP SHA256: `ad3eb1cb812755e7649541979d64c5239bae600a32b7092849ccebedd3ee7bb3`.
-- Inner checkpoint: 3,607,579,585 bytes.
-- Inner SHA256: `1a76ea1f1d73b6a5bfbc4da70dd49f69fe4c9ba6a0c5ed038fe8c7bd3aff0251`.
+## Combined authenticated dependency donor
 
-It then admits the standard main checkpoint from successful run
-[48461501755](https://github.com/gexahedron/unit-vector-flows-lean/actions/runs/48461501755),
-attempt 1, source `d053b6bc5f4c52ee5e78bf4da752a9b1a8f34231`.
+The helper uses the common native checkpoint from [run 48471044711, attempt 1](https://github.com/gexahedron/unit-vector-flows-lean/actions/runs/48471044711), helper `1bafec5712a6074fa3ae9e6a49c12112fb463d0b`, proof source `926aef7c6c9e6d21f839f3ea452992e6cf49e163`. That run failed on owned compiler diagnostics after both earlier authenticated restores and all 44 bounded dependency checks succeeded. It performed no full fresh check or Audit.
 
-- Artifact: `16364568147`, 2,990,459,294 ZIP bytes.
-- ZIP SHA256: `13cc76862c53c0d40a496fa538ef4d797175e30855e54d64f3aa1d1675723d16`.
-- Inner checkpoint: 2,990,458,936 bytes.
-- Inner SHA256: `4711ab7d43ebb82bf406e270dee6729a45a6c09bb47c69f66840088556a28951`.
+| Layer | Bytes | SHA256 |
+| --- | ---: | --- |
+| Artifact `16368332923` ZIP | 3,622,348,019 | `89e2c6db73e6d6a2eb94c8d87b36591112abe5ed9c551f90b3660edbbf3a9268` |
+| Inner `checkpoint.tar.gz` | 3,622,347,661 | `db449b684b2f3fde1ddda2f12c3f8c6231edd6036504d092748a976d9f02209d` |
 
-Each donor independently passes exact repository, run, workflow, branch, attempt,
-conclusion, artifact, outer and inner digest, marker source and producer checks.
-The official pinned Lean binary, platform, configuration and ABI must agree.
-Both restores call the unchanged common controller sequentially into the same
-native content-addressed cache. The controller authenticates the complete member
-inventory and rejects unequal existing destinations before cache mutation.
-Separate `donor` and `main-donor` markers and receipts retain both provenance
-chains. The second successful donor also supplies dependency progress only.
+The complete small status ZIP `16368133413` was independently authenticated and records 101,889 checkpoint files. The complete diagnostic ZIP `16368740960` was also authenticated and preserves both upstream donor markers and restore receipts. Their exact metadata and hashes are retained in the control and the proof checkpoint's [v7 feedback packet](https://github.com/gexahedron/unit-vector-flows-lean/tree/2e643d5d167c11de370b4cca5cc3dbfd63384245/docs/validation/relative-identity-aa86/v7-feedback).
+
+The runner must check repository, producer run/attempt/workflow/branch/conclusion, artifact size/digest, complete outer and inner bytes, exact checkpoint membership, marker source/producer and compiler/platform/configuration identity before using the unchanged common restore. That restorer checks member hashes and rejects unequal existing native cache entries before mutation. Recorded metadata alone does not admit a cache. This single combined checkpoint preserves dependency progress; it grants no current proof acceptance.
 
 ## Bounded compilation
 
-The control pins sixty exact source blobs and direct import lists: 44 explicitly
-allowed dependency roots, fifteen owned implementation roots, and Audit.
-The first dependency stages contain 5, 16 and 8 modules. Six independent parents
-then receive separate one-root stages before the nine-module accepted moving
-section supplier stage:
+The first ten stages retain the previously reviewed 44 targets: groups of five, sixteen and eight; six separately guarded single parents; and nine adopted moving-section suppliers.
 
-- `SpatialStripClassicalEquation`
-- `SpatialRelativeWeakEquation`
-- `NativeRelativeContinuationSectionCompactReadout`
-- `NativeSelectedContinuationSectionMovingFrame`
-- `NativeSelectedContinuationSectionSelectedEndJets`
-- `NativeSelectedContinuationSectionTangents`
+The final stage permits exactly twenty existing project modules: the acyclic affected descendants of five actual no-build misses under selected all-strip regularity. All thirty-six direct parents outside that cohort must pass native `--no-build` first. Independent source review verified that these outside roots cover the other 2,843 project modules in the target's 2,863-module source closure. A missing outside parent blocks this stage. No further project or nonproject cold target is added.
 
-Every dependency stage requires a successful native `--no-build` check for
-**all** imports outside its exact allowlist. Every owned root requires its full
-direct import boundary to pass before its explicit one-root common plan/build.
-A failed boundary skips that stage/root; it never adds an outside dependency to
-the cold-build allowance. Independent later checks may continue after ordinary
-compiler failures. No base or whole-project selection is used.
+Every owned module independently requires its complete direct import guard before an explicit one-root common-controller build. Failure of one root does not suppress independent later diagnostics. Only all fifteen successful owned incremental checks and a successful complete non-owned boundary permit the unchanged common `--fresh` check on precisely the fifteen implementations plus Audit.
 
-Only a complete non-owned boundary and fifteen successful owned incremental
-checks allow the unchanged common `--fresh` run for exactly sixteen roots.
-After fresh success, the source-pinned read-only
-`verify_identity_evidence.py` runs immediately while original compiler, import
-and output paths still exist. The verifier checks the actual receipts and audit
-transcript. Its consistency report does not replace independent provenance,
-exhaustive audit, or original mathematical contract review.
+After full fresh success, the pinned read-only evidence verifier runs while the original compiler/import/output paths still exist. Its consistency result does not replace independent evidence and mathematical review. Source, configuration and compiler identities are checked before and after operations. Timeout cleanup still sends SIGINT first, allowing the unchanged common driver to clean its separate Lake process group before the fallback termination.
 
-## Evidence and acceptance boundary
+## Evidence and acceptance
 
-The helper uses narrow JSON/log and exact owned strict-output patterns. It
-excludes the common toolchain overlay and borrowed dependency output families.
-It preserves raw audit logs, all common receipts, strict owned output facets,
-runtime-verifier output, both full donor markers and restore provenance.
-The unchanged common checkpoint writer separately preserves native progress if
-sufficient disk remains.
+Diagnostic uploads use explicit paths for raw logs, plans, receipts, strict owned outputs if produced, runtime-verifier output and complete donor provenance. Toolchain overlays and borrowed strict dependency families are excluded. Native progress is packed separately through the unchanged common checkpoint writer when disk permits.
 
-Repository and Actions permissions remain read-only. The historical v6 feedback
-is a distinct nineteen-origin diagnostic scope. The current fifteen-origin
-action remains Open until its current fresh compiler evidence and independent
-reviews pass. No cache hit, helper job color, or runtime verifier changes that
-status by itself.
+Historical v7 results remain bound to source `926aef7`. The current repairs and reduced active declaration inventory require their own actual compiler result. Source review, cache admission, compilation, exhaustive audit reconciliation and mathematical contract acceptance remain distinct gates.

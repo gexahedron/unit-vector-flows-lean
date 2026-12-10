@@ -78,7 +78,7 @@ def context():
             os.environ.get("GITHUB_REF") == "refs/heads/" + BRANCH, "Wrong helper repository/branch")
     workspace = Path(os.environ["GITHUB_WORKSPACE"])
     control = json.loads((workspace / "helper" / CONTROL).read_text())
-    require(control["schema"] == "identity-bounded-compiler-control-aa863/v7", "Wrong control schema")
+    require(control["schema"] == "identity-bounded-compiler-control-aa863/v8", "Wrong control schema")
     source = workspace / "source"
     require(subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=source, text=True).strip()
             == control["source_commit"], "Source commit differs")
@@ -101,7 +101,7 @@ def context():
     records = control["modules"]
     owned = set(expected["roots"] + expected["audits"])
     stages = control["warmup_stages"]
-    require([len(s["modules"]) for s in stages] == [5, 16, 8, 1, 1, 1, 1, 1, 1, 9], "Bounded stages changed")
+    require([len(s["modules"]) for s in stages] == [5, 16, 8, 1, 1, 1, 1, 1, 1, 9, 20], "Bounded stages changed")
     require(set(records) == owned | {m for s in stages for m in s["modules"]},
             "Module inventory differs")
     require(all(m.startswith("JainFirst.") and MODULE.fullmatch(m) for m in records),
@@ -150,7 +150,7 @@ def main():
     state = output / "state"
     driver = [sys.executable, "tools/lean/local_ci.py", "--cache-dir", str(cache), "--state", str(state)]
     report = {
-        "schema": "identity-bounded-compiler-evidence-aa863/v7",
+        "schema": "identity-bounded-compiler-evidence-aa863/v8",
         "source_commit": control["source_commit"], "identity": identity,
         "source_sha256": hashes, "source_git_blobs": {m: r["git_blob"] for m, r in records.items()},
         "verification_files": control["verification_files"],

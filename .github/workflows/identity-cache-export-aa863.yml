@@ -35,7 +35,7 @@ jobs:
       - name: Check out the exact proof source
         uses: actions/checkout@v4
         with:
-          ref: 926aef7c6c9e6d21f839f3ea452992e6cf49e163
+          ref: 2e643d5d167c11de370b4cca5cc3dbfd63384245
           path: source
           persist-credentials: false
           sparse-checkout: |
@@ -57,7 +57,7 @@ jobs:
           tar --zstd -xf "$compiler_root/lean.tar.zst" -C "$compiler_root"
           rm "$compiler_root/lean.tar.zst"
           echo "$compiler_root/lean-4.36.0-linux/bin" >> "$GITHUB_PATH"
-      - name: Authenticate and restore both known native checkpoints
+      - name: Authenticate and restore the combined v7 native checkpoint
         id: restore
         env:
           GH_TOKEN: ${{ github.token }}
@@ -104,8 +104,6 @@ jobs:
             identity-cache-aa863/proof-evidence/state/runs/*/strict/JainFirst/Unconditional/RelativeIdentityRegularity/SelectedIdentityAdoption.*
             identity-cache-aa863/donor.json
             identity-cache-aa863/donor-checkpoint.json
-            identity-cache-aa863/main-donor.json
-            identity-cache-aa863/main-donor-checkpoint.json
             identity-cache-aa863/restore-ready.json
             identity-cache-aa863/failure.json
           retention-days: 14

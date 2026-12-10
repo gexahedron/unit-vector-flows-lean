@@ -18,15 +18,15 @@ import zipfile
 
 REPOSITORY = "gexahedron/unit-vector-flows-lean"
 BRANCH = "codex/identity-cache-transport-20261210-aa863"
-SOURCE = "926aef7c6c9e6d21f839f3ea452992e6cf49e163"
-DONOR_RUN = 48464064591
-DONOR_ARTIFACT = 16364940064
-DONOR_SOURCE = "193c60d08219743fc2ba860c5f354a3ea880b15f"
-DONOR_HELPER = "676a443ffa956315c089ea9ee7aa2ce52ee5dba7"
-DONOR_INNER_SHA = "1a76ea1f1d73b6a5bfbc4da70dd49f69fe4c9ba6a0c5ed038fe8c7bd3aff0251"
-DONOR_INNER_BYTES = 3607579585
-DONOR_BYTES = 3607579943
-DONOR_SHA = "ad3eb1cb812755e7649541979d64c5239bae600a32b7092849ccebedd3ee7bb3"
+SOURCE = "2e643d5d167c11de370b4cca5cc3dbfd63384245"
+DONOR_RUN = 48471044711
+DONOR_ARTIFACT = 16368332923
+DONOR_SOURCE = "926aef7c6c9e6d21f839f3ea452992e6cf49e163"
+DONOR_HELPER = "1bafec5712a6074fa3ae9e6a49c12112fb463d0b"
+DONOR_INNER_SHA = "db449b684b2f3fde1ddda2f12c3f8c6231edd6036504d092748a976d9f02209d"
+DONOR_INNER_BYTES = 3622347661
+DONOR_BYTES = 3622348019
+DONOR_SHA = "89e2c6db73e6d6a2eb94c8d87b36591112abe5ed9c551f90b3660edbbf3a9268"
 COMPILER = "db7f559d05795e7af52e42bc966c90240a39dcb9712161c54c97afa546e20c00"
 ABI = "46bc52e7df9951794fac271d46a5013a"
 CONFIG = {
@@ -119,28 +119,18 @@ def artifact_names(value):
     return set()
 
 
-def prepare_donor(source, work, output, secondary=False):
-    # Two fixed, independently authenticated producers. Both supply dependency
-    # progress only; neither replaces fresh owned-root or audit acceptance.
-    donor = ({
-        "run": 48461501755, "artifact": 16364568147,
-        "source": "d053b6bc5f4c52ee5e78bf4da752a9b1a8f34231",
-        "head": "d053b6bc5f4c52ee5e78bf4da752a9b1a8f34231",
-        "branch": "main", "workflow": ".github/workflows/lean-ci.yml",
-        "conclusion": "success", "name": "lean-checkpoint-1",
-        "bytes": 2990459294,
-        "sha256": "13cc76862c53c0d40a496fa538ef4d797175e30855e54d64f3aa1d1675723d16",
-        "inner_bytes": 2990458936,
-        "inner_sha256": "4711ab7d43ebb82bf406e270dee6729a45a6c09bb47c69f66840088556a28951",
-    } if secondary else {
+def prepare_donor(source, work, output):
+    # The combined v7 checkpoint preserves both authenticated upstream restores
+    # and bounded native progress. Its failed proof diagnostics grant no acceptance.
+    donor = {
         "run": DONOR_RUN, "artifact": DONOR_ARTIFACT, "source": DONOR_SOURCE,
         "head": DONOR_HELPER, "branch": BRANCH,
         "workflow": ".github/workflows/identity-cache-export-aa863.yml",
-        "conclusion": "failure", "name": "identity-cache-aa863-native-checkpoint-48464064591-1",
+        "conclusion": "failure", "name": "identity-cache-aa863-native-checkpoint-48471044711-1",
         "bytes": DONOR_BYTES, "sha256": DONOR_SHA,
         "inner_bytes": DONOR_INNER_BYTES, "inner_sha256": DONOR_INNER_SHA,
-    })
-    label = "main-donor" if secondary else "donor"
+    }
+    label = "donor"
     endpoint = "repos/" + REPOSITORY
     run = api(f"{endpoint}/actions/runs/{donor['run']}/attempts/1")
     expected_run = {"id": donor["run"], "run_attempt": 1, "event": "push", "status": "completed",
@@ -345,17 +335,12 @@ def main():
     work.mkdir(exist_ok=False)
     try:
         marker, cache = prepare_donor(source, work, output)
-        main_marker, main_cache = prepare_donor(source, work, output, secondary=True)
-        require(main_cache == cache and main_marker["identity"] == marker["identity"],
-                "Sequential donors do not share the exact cache ABI")
         subprocess.run(["lake", "--keep-toolchain", "env", "true"], cwd=source, check=True, timeout=1200)
         require(all(sha(source / name) == digest for name, digest in CONFIG.items()), "Dependency setup modified pins")
         if sys.argv[1:] == ["--restore-only"]:
             write(output / "restore-ready.json", {"source_commit": SOURCE, "abi_key": ABI,
                   "identity": marker["identity"], "donor_run": DONOR_RUN,
                   "donor_artifact": DONOR_ARTIFACT,
-                  "additional_donor": {"run": 48461501755, "artifact": 16364568147,
-                      "source": "d053b6bc5f4c52ee5e78bf4da752a9b1a8f34231"},
                   "acceptance": "authenticated cache restore only; no proof acceptance"})
             return
         require(not sys.argv[1:], "Unexpected exporter arguments")
