@@ -79,7 +79,7 @@ variable {B₀ B₁ H₀ H₁ N₀ N₁ : Type}
     (ContinuationData.ofStripData A) A A O K)
   (bplus bminus : HilbertParameters)
   (C : CobordismFixedBoundarySpatialSectionData A T δ planes)
-  (Q : CertifiedReferenceReadout C (|(0 : ℝ)| + 2) (ambientSphereOpen (D := D)))
+  (Q : CertifiedReferenceReadout C 2 (ambientSphereOpen (D := D)))
 
 /-- Both actual finite coefficients are constructed on the prescribed
 identity reference.  Their full native readback is an output, not a premise. -/
@@ -143,7 +143,11 @@ theorem exists_identityMovingCoefficients (hω : form.IsNondegenerate) :
     refine ⟨mem_univ _, ?_⟩
     apply (neckArgument_mem_domain_iff moving hMoving
       (ambientSphereOpen (D := D)) p.1 p.2.1 p.2.2).2
-    exact certifiedReference_movingCoefficientDomain W forward C Q p.1.1 hp.2
+    change (p.2.1, p.2.2) ∈ domain
+      (fun a : Feature × Fibre ↦ relativePhysicalReadout W forward 0 clock q (p.1.1, a))
+      (ambientSphereOpen (D := D))
+    rw [domain_relativePhysicalReadout_eq W forward 0 hclock hq]
+    exact Q.restrictedTube_coefficientDomain hp.2
   have hGs : ContDiffOn ℝ ∞ G
       (univ ×ˢ (Q.backgroundDomain ×ˢ ball (0 : Fibre) Q.restrictedTube.radius)) :=
     hG.comp contDiff_neckArgument.contDiffOn hDomain
@@ -164,14 +168,16 @@ theorem exists_identityMovingCoefficients (hω : form.IsNondegenerate) :
     have hχp : ContDiffOn ℝ ∞ χp closedStrip :=
       contDiffOn_const.prodMk Q.feature_smooth
     have hClock : ∀ w ∈ closedStrip,
-        liftedClock (χp w) = (continuationBoundedLength (|(0 : ℝ)| + 2) w.1, w.2) :=
+        liftedClock (χp w) = (continuationBoundedLength 2 w.1, w.2) :=
       Q.clock_eq
     have hRead : ∀ w ∈ closedStrip,
         ∀ v ∈ ball (0 : Fibre) Q.restrictedTube.radius,
         lifted (χp w, v) =
           incl ((relativeMovingTube W forward Q.restrictedTube 0 p.1).tube (w, v)) := by
       intro w hw v hv
-      exact certifiedReference_movingReadout_eq_restrictedTube W forward C Q hp hw hv
+      exact relativePhysicalReadout_eq_tube W forward 0 hp Q.restrictedTube
+        clock q χ (by simpa only [abs_zero, zero_add] using Q.clock_eq)
+        Q.restrictedTube_readout_eq hw hv
     have hzC : z ∈ closedStrip := Ioo_subset_Icc_self hz
     have hBgz : Q.background z ∈ Q.backgroundDomain :=
       Q.background_mem (subset_closure (mem_range_self z))
@@ -180,14 +186,15 @@ theorem exists_identityMovingCoefficients (hω : form.IsNondegenerate) :
       have h := hDom.1
       change Injective (vertical lifted ((p.1, (Q.background z).1), x)) at h
       simpa only [Q.background_jet z hzC] using h
-    have hTail : (family p).ExactOnStripData A (sourceTails (|(0 : ℝ)| + 2)) :=
-      moving_exact_local_tails Kplus Kminus bplus bminus 0 hp p.2
+    have hTail : (family p).ExactOnStripData A (sourceTails 2) := by
+      simpa only [abs_zero, zero_add] using
+        moving_exact_local_tails Kplus Kminus bplus bminus 0 hp p.2
     have hCap (w : Point) (y : Target) :
         (family p).hamiltonian
-            ((continuationBoundedLength (|(0 : ℝ)| + 2) w.1, w.2), y) =
+            ((continuationBoundedLength 2 w.1, w.2), y) =
             (family p).hamiltonian (w, y) ∧
           (family p).complexStructure.tangentEndomorphism
-            ((continuationBoundedLength (|(0 : ℝ)| + 2) w.1, w.2), y) =
+            ((continuationBoundedLength 2 w.1, w.2), y) =
             (family p).complexStructure.tangentEndomorphism (w, y) :=
       (family p).coefficients_at_boundedLength
         (P := A) (Q := A) (R := |(0 : ℝ)| + 2) (by positivity)
@@ -200,7 +207,7 @@ theorem exists_identityMovingCoefficients (hω : form.IsNondegenerate) :
       incl ambientNormalize isOpen_ambientSphereOpen incl.contMDiff
       contMDiffOn_ambientNormalize
       (fun y _ ↦ inclusion_mem_ambientSphereOpen y) ambientNormalize_leftInverse
-      family χp hχp hLifted (|(0 : ℝ)| + 2) hClock hRead p hCap hz hx hI
+      family χp hχp hLifted 2 hClock hRead p hCap hz hx hI
     change parameterPrincipal lifted liftedClock J
         (p, neckJet p.1 (Q.background z), x) = _ ∧
       parameterZeroth lifted liftedClock J XH
