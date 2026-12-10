@@ -385,8 +385,9 @@ Lagrangian submanifolds of a product of two-spheres. The vertex
 constraints are equilateral-triangle Lagrangians, and the edge
 constraints are antidiagonal spheres. A nowhere-zero circulation
 over a rational function field of characteristic two determines
-weights for Floer complexes of pairs. Monotonicity and the relative
-index formula make the required strip counts finite.
+multiplicative weights for counts of rigid pseudoholomorphic strips.
+The relative area--index relation, compactness and regularity make
+these counts finite.
 Two commuting geometric involutions, together with automorphisms
 of the coefficient field, give nonvanishing against the product
 of equators.
@@ -779,26 +780,29 @@ The formal development uses $\iota_{X_K}\omega=dK$ with $K=-H$,
 which preserves the vector field and the Floer equation. Its endpoint
 names \texttt{input} and \texttt{output} denote the positive and negative
 ends, respectively.
-The complex $\CF_\chi(P,Q)$ is the $K$-vector space generated
+The Floer cochain space $\CF_\chi(P,Q)$ is the $K$-vector space generated
 by the intersection points after a transverse Hamiltonian perturbation.
-Its differential $D$ counts all rigid strips with weights $w(u)$.
+Its strip-counting operator $D$ counts all rigid strips with weights $w(u)$.
 Here a rigid strip is a nonstationary strip of Fredholm index one,
 taken modulo longitudinal translation. The energy bounds below make
 these counts finite. We write $x\to y$ for a strip with limit $x$ at
 $s=-\infty$ and $y$ at $s=+\infty$, and place its weight in row $y$,
-column $x$. The boundary of a one-dimensional strip moduli
-space gives
+column $x$. For fixed ends and relative class, compactify the
+one-dimensional strip moduli space by adjoining broken strips and
+stationary strips carrying a Maslov-two disc on either boundary.
+The gluing collars extend the original moduli-space topology to a
+compact one-dimensional topological manifold with boundary. Its boundary has an
+even number of points. Since weights multiply under gluing, this gives
 \begin{equation}\label{eq:pair-square}
  D^2=\bigl(m_0(P)+m_0(Q)\bigr)\,\id.
-\end{equation}
-Indeed, its ends are broken strips and Maslov-two discs on either
-boundary; gluing multiplies their weights. Sphere bubbling cannot
+\end{equation} Sphere bubbling cannot
 occur in these dimensions, since the ambient minimal Chern number is
 two. This is a finite boundary calculation. It uses only addition
 and multiplication of weights, so it also holds over a commutative
 ring of characteristic two with unit-valued weights.
-Thus equal potentials define $\HF_\chi(P,Q)$. Ordinary
-continuation gives chain homotopy equivalences between regular data
+If $m_0(P)=m_0(Q)$, then $D^2=0$; we denote the resulting
+cohomology by $\HF_\chi(P,Q)$. Ordinary continuation gives
+chain homotopy equivalences between regular data
 satisfying \eqref{eq:fixed-boundary-structures}. In the chain-map
 and inverse-homotopy identities, a Maslov-two bubble would leave a
 principal continuation component of negative expected dimension,
@@ -830,8 +834,19 @@ an ordinary finite sum:
 \begin{equation}\label{eq:finite-strip-count}
  [y]Dx=\sum_{[u]:x\to y\ \mathrm{rigid}}w(u).
 \end{equation}
-The index-two compactifications likewise have a common energy bound,
-so their full boundaries give \eqref{eq:pair-square}.
+At a Maslov-two disc end, let $u_\varepsilon:z\to z$ be the
+recovered strip. The stationary strip at $z$ has full Fredholm
+index and energy zero. Once the labelled class of $u_\varepsilon$
+is the class of the attached disc, \eqref{eq:relative-index-area}
+gives $\operatorname{ind}D_{u_\varepsilon}=2$, and
+\eqref{eq:fixed-index-energy} gives $E(u_\varepsilon)=2\pi$.
+Both conclusions hold on the same interval of gluing parameters
+as the class identity. Finiteness of the required face set allows
+one common restriction of these intervals for all faces.
+
+The compactifications of index-two strips modulo translation
+likewise have a common energy bound, so their full boundaries
+give \eqref{eq:pair-square}.
 For nondegenerate ends we use the asymptotic estimates of Robbin
 and Salamon \bothcite{RS01}.
 
@@ -884,7 +899,7 @@ below, an explicit planar collar bounds the geometric area uniformly
 in the neck length. The permitted auxiliary Hamiltonians contribute
 the separate uniform curvature allowance described there.
 
-\paragraph{Minimal discs and point constraints.}
+\paragraph{Maslov-two discs and point constraints.}
 A Maslov-two disc has area $2\pi$ and is simple. Its moduli space
 with one boundary marked point has dimension $\dim L$.
 For the prescribed structures, boundary evaluation is a
@@ -1384,9 +1399,9 @@ The relative moving comparison uses
 \end{aligned}
 \]
 The selected members $b_\pm$ remain fixed throughout. At $T=0$
-this Hamiltonian is zero; as $T\to\infty$, the relative additions
-vanish and the two translated limits recover those same selected
-comparisons.
+this Hamiltonian is zero for every $c$. For each fixed relative
+parameter $c$, the two translated limits as $T\to\infty$ are
+exactly the selected comparisons $P^\pm_{b_\pm}$.
 
 When computing $\partial_sH_{T,c}$, the neck parameter is fixed,
 so neither $g'(T)$ nor $\alpha'(T)$ occurs. For any corresponding

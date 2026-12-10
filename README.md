@@ -6,7 +6,13 @@ Licensed under the [Apache License, Version 2.0](LICENSE).
 
 Lean formalization of *S²-flows on bridgeless graphs*.
 
-The [further native-proof simplification](blueprint/evidence/native-proof-simplification-20261210/mathematics.md) removes eight more Open obligations, with none added. The active blueprint now has **771 actions: 615 Formalized, 146 Open and 10 Conditional**. Direct same-witness deductions replace separate nonstationarity, index and finite-algebra work items; the actual native geometric producers remain explicit. Every surviving frozen position is preserved. The [preceding reconstruction](blueprint/evidence/open-obligation-reduction-20261210/mathematical-reconstruction.md) removed fourteen Open obligations. Earlier contribution notes below retain their historical checkpoints.
+The active blueprint has **733 actions and 1875 arrows: 613 Formalized, 109 Open and 11 Conditional**. The [uniform cylindrical continuation energy bound](docs/validation/cylindrical-continuation-energy-f3f9/README.md) is now Formalized with its original statement and all five prerequisites.
+
+The [fifteen-obligation reduction](blueprint/evidence/proof-reduction-abd9/reconciled-summary.md) removes **15 additional Open obligations: 127 → 112**, while preserving parallel progress. It adds no action and retains the surviving mathematical contracts and selected witnesses, including all four generic/raw actions from PR247.
+
+The [compact-escape implication](blueprint/evidence/compact-escape-20261210/mathematics.md) is now Formalized with its original first-countability and same-map subsequence-exclusion hypotheses. The accepted hosted proof adds no Open adapter; native exclusion, arc/ray constructions and collars retain their own obligations. The latest energy-convergence Conditional result and frozen geometry are preserved.
+
+The full theorem remains Open. [Earlier count summaries](blueprint/evidence/initial-choice-simplification-20261210/prior-readme-summaries.md) and the contribution notes below retain their historical scope; action counts do not measure mathematical completion.
 
 <!-- BEGIN disc-finite-energy-400c -->
 The original disc-face corrections have finite energy for every ordinary stage,
