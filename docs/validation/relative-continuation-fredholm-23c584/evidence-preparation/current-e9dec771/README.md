@@ -1,0 +1,15 @@
+# Disabled evidence preparation for proof 9f7639f5 and producer e9dec771
+
+The frozen proof is `9f7639f55d98c13d410104d2132a4d393e0f3f4e`. Its sole-child validation recipe is `e9dec771d6acf97f574ebec4a2a78c6bb63fc59e`, workflow blob `29e8374f2653f74ac4f219995be97326493355f7`, SHA256 `15eea7f5b85040eaca259e35a6a3748a5dbb5b110ce70e990804f050ea8af8ff`. The actual single producer is [run 48666128367, attempt 1](https://github.com/gexahedron/unit-vector-flows-lean/actions/runs/48666128367), job `149579635487`; provider metadata was observed in progress during preparation.
+
+**The request stays disabled.** Successful artifact, checkpoint, runtime-tag and producer-path identities remain null. If e9 fails, this request must not be activated or silently rebound to a later producer.
+
+The exact source-review bundle is `f8a76c730dd66077d39bebcb5dc64d58c1a511e1`, a documentation-only child of proof 9f: 159 original document blobs totaling 1,883,749 bytes. It preserves be1's 119 files and 1,122,713 bytes exactly, then appends precisely 40 files / 761,036 bytes from the eight approved review groups. No old setup packet is duplicated. The complete 159-file comparison is added-only, and every original blob is retained. All 40 appended source bodies were independently downloaded and rehashed before assembly.
+
+The full source/contract review is `9fd6b625b83677508befa461b58d918973acb6bf`; the exact recipe preflight is `858f0ba96f48e89939c72d09bf5927ec60b2cac7`. The request changes only the two repaired source pins from proof 763, current source/recipe/provider identities, the review bundle and explanatory text. Scope remains 50 guards, 37 implementations plus six audits, 70 checks over 67 heads, 38 origin observations over 37 origins, and three complete selector-definition bodies. Compiler, bounds, requirements and pending results are unchanged.
+
+Use the reviewed receiver from `167cfb150c7b2ee850d2767a4b2e33024b0be360`, also retained byte for byte at `e3c0ede29926536f6877f9772e105eac30f3607d`: blob `296a88514e75f6fb9f6e761670251d20deaf5326`, SHA256 `b63157098aa3380827d7c03102174cc6edbe7f90a3fe888c1166a2507ec23d44`. The inventory is exactly blob `9c7d399e9be52d2474ff08e1ec016197f7dee0f3`, SHA256 `4cfcfe8c1c25377a83cb562b06fc1bb400ed5ae5bbee568077b6261491d83f13`. No receiver, publisher or blueprint-control code changes.
+
+The current positive-neck contract remains the exact same locally adopted coefficient packet, same sectionMap and fixed-Hilbert state/real-neck hGeo passed to its own consumer. All original nine cases, weights, moving tracks, full chords and the active zero-neck selector remain retained. Numerical index and global native atlas construction are separate obligations.
+
+Before activation, authenticate the completed exact producer and complete checkpoint, then independently review all 43 fresh receipts, exhaustive actual-origin/Std3 evidence, all 70 complete required type records and three definition bodies. Historical failed builds and bounded probes remain context, not accepted compiler evidence. This checkpoint runs no receiver, changes no active blueprint and advances no PR or validation branch.
