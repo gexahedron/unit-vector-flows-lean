@@ -1,0 +1,7 @@
+# Actual successful phase publication candidate
+
+Run 48463801118, attempt 1, job 148870554094 completed successfully at exact reviewed controller 3ab619ea4452772dd2714f75f1ae57aff4caaea5. The actual unchanged blueprint builder and complete candidate guards passed. The ordinary nonforce feature push produced db5e51cd27035be84cdbc7e396844c31b938d180, tree c3f009b2a4f7b6f2e2725c8b76d5e25906c5c714, with sole parent d053b6bc5f4c52ee5e78bf4da752a9b1a8f34231. Main was not updated by that run.
+
+This directory preserves the complete terminal log, original API run/job snapshots, artifact metadata, the single actual candidate marker, and root's independent complete-tree/source-scope cross-check. The log retains its initial BOM and exact decoded UTF-8 bytes. The full mathematical acceptance remains the immutable packet at evidence79def; publication neither reran Lean nor changed the original machine or mathematical acceptance.
+
+The artifact metadata is preserved as metadata. Its ZIP body was not independently read, and no claim about contained log or diff contents is inferred from its digest. The successful step and reviewed exact source establish execution of the actual builder and guards; the resulting Git commit is inspected directly. Separate final non-author reports review complete graft/ancestry preservation, all metadata and rendered semantics, and terminal-result bindings before merge. Those additive final reports supersede the candidate marker's intentionally pending-review qualification without rewriting it.
