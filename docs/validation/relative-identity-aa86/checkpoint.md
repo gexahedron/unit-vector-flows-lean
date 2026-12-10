@@ -5,6 +5,31 @@ Base source: `30dfdad5fc88cc08436c3f1e4a98f24134aad287`.
 Branch: `codex/identity-face-regularity-20261210-aa86`.
 
 
+## Current V9 diagnostic repair checkpoint
+
+Run [48487997383](https://github.com/gexahedron/unit-vector-flows-lean/actions/runs/48487997383)
+completed against 9e6cc3f1 with failure. All 64 dependency roots and the complete
+external boundary passed. Nine owned roots passed, two failed and four were
+blocked. No fresh sixteen-root check, Audit or runtime acceptance ran.
+
+This checkpoint adds the three independently reviewed repairs described in
+v9-diagnostic-repairs.md and JSON: six omission/doc-comment ordering moves,
+one explicit congruence proof for the whole weighted readout, and the two
+exact unused-instance omissions reported in ReferenceGeometry. Every explicit
+statement and original mathematical input is preserved. The previous
+ReferenceAdoption record-label repair remains unchanged.
+
+The authenticated v9-feedback packet and independent evidence review bind
+the actual failed run, all 80 source records, 159 required text bodies and
+the producer metadata for the new native checkpoint. That checkpoint supplies
+cache progress only and must pass the unchanged complete restorer admission.
+
+The active inventory remains 15 origins, 81 public heads, eleven expanded
+definition bodies and sixteen fresh roots including Audit. Audit, verifier,
+contribution, common controllers, compiler configuration and limits remain
+unchanged. The original action remains Open pending a complete fresh build,
+actual exhaustive Audit and independent original-contract review.
+
 ## Current record-label parser repair
 
 The preceding source is 9e6cc3f1308d2f65b5cab1ff145ea2fce3636e9b.

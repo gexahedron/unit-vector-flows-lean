@@ -146,6 +146,8 @@ variable (C : CobordismFixedBoundarySpatialSectionData (F := Fr) A T δ
     (cobordismFixedBoundaryTracePlanes j₀ j₁ u₀ Fr.frame h₀ h₁))
   {R : ℝ} {O : Set W} (Q : CertifiedReferenceReadout (F := Fr) C R O)
 
+omit [FiniteDimensional ℝ B₀] [FiniteDimensional ℝ B₁]
+    [I₀.Boundaryless] [I₁.Boundaryless] [IsManifold I₀ ∞ N₀] [IsManifold I₁ ∞ N₁] in
 /-- Restriction fixes both full endpoint paths, for every completed state. -/
 theorem certifiedReference_ends (b : StripW1p δ planes 4) (t : ChordInterval) :
     SpatialStripTube.map (δ := δ) («planes» := planes) (CertifiedReferenceReadout.restrictedTube (F := Fr) (C := C) («planes» := planes) Q)
@@ -158,6 +160,8 @@ theorem certifiedReference_ends (b : StripW1p δ planes 4) (t : ChordInterval) :
   · rw [Q.restrictedTube.map_at_finish, Q.restrictedTube_compactTube, C.compactTube_eq]
     exact T.center_eq _
 
+omit [FiniteDimensional ℝ B₀] [FiniteDimensional ℝ B₁]
+    [I₀.Boundaryless] [I₁.Boundaryless] [IsManifold I₀ ∞ N₀] [IsManifold I₁ ∞ N₁] in
 /-- The same restricted original chart satisfies its exact lower and upper
 supports on the whole coordinate region, not only on its smooth core. -/
 theorem certifiedReference_sides (hδ : 0 ≤ δ)
