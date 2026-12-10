@@ -117,8 +117,6 @@ local notation "HomotopyTrack" => lowerTrack G edge hRef Up hUp WB a
 variable (s : Finset E) (p b : Λ) (forward : Bool)
 
 local notation "A" => retainedData hQ W p s b
-set_option quotPrecheck false in
-local notation "L₁" => (upperBrane edge hρ s).support
 
 variable
   (Kplus : NativeCylindricalSelectedComparison.Family G φ edge hRef Up hUp hρ WB s a A forward)
@@ -127,8 +125,9 @@ variable
 /-- Coordinates are chosen once from the original end datum and matched chord.
 They do not depend on either strip or either neck parameter. -/
 def coordinates (he : edge ∉ s)
-    (x : HamiltonianChord A (Track forward chordStart) L₁) :
-    ChordFlowCoordinates A (Track forward chordStart) L₁ x.val MovingModel :=
+    (x : HamiltonianChord A (Track forward chordStart) (upperBrane edge hρ s).support) :
+    ChordFlowCoordinates A (Track forward chordStart)
+      (upperBrane edge hρ s).support x.val MovingModel :=
   movingCollarCoordinates G φ edge hρ hRef Up hUp WB a (paperEnd hQ) A
     (retainedData_hamiltonian_zero hQ W s p b) s he forward chordStart (!forward)
     (track_start_eq G φ edge hρ hRef Up hUp WB a forward Kplus.lower_negative_collar) x
@@ -137,9 +136,11 @@ def coordinates (he : edge ∉ s)
 theorem negativeExactTail (bplus bminus : Λ) {T : ℝ} (hT : 0 ≤ T) (c : Λ × Λ) :
     NegativeExactTail
       (translatedData Kplus.family Kminus.family bplus bminus T c)
-      (HomotopyTrack forward T) (fun _ ↦ L₁) A (Track forward chordStart) L₁ T := by
+      (HomotopyTrack forward T) (fun _ ↦ (upperBrane edge hρ s).support) A
+      (Track forward chordStart) (upperBrane edge hρ s).support T := by
   refine ⟨?_, ?_, fun _ _ ↦ rfl⟩
   · exact exactOnStripData_mono
+      (A := Iic (-T) ∪ Ici (T + 1)) (B := Iic (-T))
       (translatedData_exact_tails Kplus.family Kminus.family bplus bminus hT c)
       (fun _ hs ↦ Or.inl hs)
   · exact lowerTrack_negative_tail G edge hRef Up hUp WB a forward hT
@@ -148,9 +149,11 @@ theorem negativeExactTail (bplus bminus : Λ) {T : ℝ} (hT : 0 ≤ T) (c : Λ �
 theorem positiveExactTail (bplus bminus : Λ) {T : ℝ} (hT : 0 ≤ T) (c : Λ × Λ) :
     PositiveExactTail
       (translatedData Kplus.family Kminus.family bplus bminus T c)
-      (HomotopyTrack forward T) (fun _ ↦ L₁) A (Track forward chordStart) L₁ T := by
+      (HomotopyTrack forward T) (fun _ ↦ (upperBrane edge hρ s).support) A
+      (Track forward chordStart) (upperBrane edge hρ s).support T := by
   refine ⟨?_, ?_, fun _ _ ↦ rfl⟩
   · exact exactOnStripData_mono
+      (A := Iic (-T) ∪ Ici (T + 1)) (B := Ici (T + 1))
       (translatedData_exact_tails Kplus.family Kminus.family bplus bminus hT c)
       (fun _ hs ↦ Or.inr hs)
   · exact lowerTrack_positive_tail G edge hRef Up hUp WB a forward hT
@@ -160,10 +163,11 @@ fixed original neck and relative parameter. The certificates are the full
 existing physical preglue certificates, with their literal maps and shifts. -/
 def PaperHomotopyEndBreakingPreglues (he : edge ∉ s)
     (bplus bminus : Λ) (T : ℝ) (c : Λ × Λ) : Prop :=
-  BreakingPreglues
+  BreakingPreglues (Wm := MovingModel) (Wp := MovingModel)
     (translatedData Kplus.family Kminus.family bplus bminus T c)
-    (HomotopyTrack forward T) (fun _ ↦ L₁) A A
-    (Track forward chordStart) L₁ (Track forward chordStart) L₁
+    (HomotopyTrack forward T) (fun _ ↦ (upperBrane edge hρ s).support) A A
+    (Track forward chordStart) (upperBrane edge hρ s).support
+    (Track forward chordStart) (upperBrane edge hρ s).support
     (coordinates hQ W s p b forward Kplus he)
     (coordinates hQ W s p b forward Kplus he)
 
