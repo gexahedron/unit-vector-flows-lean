@@ -135,8 +135,6 @@ structure OriginalMovingSelectionInputs where
     δ problem.input problem.output Z charts c u
 
 variable [Countable I]
-  [∀ i, SecondCountableTopology
-    ((StripW1p δ (charts (selectedChart i)).planes 4 × ℝ) × RelativeParameter)]
 
 /-- The original input packet implies the actual native residual
 regularity statement; residuality is a conclusion, not an input. -/
@@ -165,8 +163,6 @@ variable {B : Type} [Countable B]
     (problems β).firstParameter (problems β).secondParameter
     δ (problems β).input (problems β).output (Z β j))
   (selectedChart : ∀ β, I β → J β)
-  [∀ β, ∀ i, SecondCountableTopology
-    ((StripW1p δ (charts β (selectedChart β i)).planes 4 × ℝ) × RelativeParameter)]
   (inputs : ∀ β, OriginalMovingSelectionInputs hQ W (problems β)
     δ (Z β) (charts β) (selectedChart β))
 

@@ -5,6 +5,8 @@ public import JainFirst.Unconditional.RelativeHomotopyRegularity.Reassociate
 public import JainFirst.Unconditional.RelativeHomotopyRegularity.Index
 public import JainFirst.Pairwise.NativeRelativeContinuationSectionMoving
 public import JainFirst.Pairwise.NativeRelativeContinuationMovingSelected
+import JainFirst.Pairwise.CobordismFixedBoundaryFiniteJointSeparable
+import JainFirst.Analysis.SeparableHilbertParameters
 import all JainFirst.Native.SpatialRelativeSection
 import all JainFirst.Floer.ContinuationCore
 
@@ -26,6 +28,8 @@ zeros nor surjectivity away from native solutions. The section's
 smoothness and its zero equation are derived from the existing physical
 coefficient realization. Only the original Fredholm and universal-onto
 inputs remain. Identity charts need not form a countable subfamily.
+Second countability follows from the actual weighted-jet topology and the
+original Hilbert parameter; it is not an additional chart assumption.
 
 Regularity retains an exact original chart and its smooth-core state,
 following NativeSelectedContinuationRegularity.NativeRegularAt. No
@@ -121,6 +125,17 @@ private local instance originalStateComplete
     (planes : Bool → ℝ → Submodule ℝ Fibre) :
     CompleteSpace (StripW1p δ planes 4) :=
   Submodule.topologicalClosure.completeSpace _
+
+private local instance originalStateSecondCountable
+    (planes : Bool → ℝ → Submodule ℝ Fibre) :
+    SecondCountableTopology (StripW1p δ planes 4) := by
+  let : Fact ((4 : ℝ≥0∞) ≠ ⊤) := ⟨by norm_num⟩
+  exact JainFirst.Pairwise.cobordismFixedBoundary_finiteJointStripW1p_secondCountable
+    δ planes 4
+
+private local instance originalHilbertSecondCountable :
+    SecondCountableTopology HilbertParameters :=
+  JainFirst.Analysis.secondCountableTopology_hilbertParameters
 
 /-- An original physical chart supplied by the section construction. The
 feature space may vary across charts; no completed equation or operator
@@ -306,8 +321,6 @@ variable {J I : Type} [Countable I]
   [∀ j, NormedAddCommGroup (Z j)] [∀ j, NormedSpace ℝ (Z j)]
   [∀ j, ProperSpace (Z j)]
   (charts : ∀ j, Chart (Z j)) (selectedChart : I → J)
-  [∀ i, SecondCountableTopology
-    ((StripW1p δ (charts (selectedChart i)).planes 4 × ℝ) × RelativeParameter)]
   (hFredholm : ∀ i τ c (x : StripW1p δ (charts (selectedChart i)).planes 4),
     x ∈ (charts (selectedChart i)).tube.core →
     (τ, c) ∈ movingNeckNeighborhood (charts (selectedChart i)).centreParameter.1 →
