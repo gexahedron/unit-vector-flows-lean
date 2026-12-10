@@ -934,6 +934,35 @@
         "canonicalApplySupported": false
       },
       "freshCompilationClaimed": false
+    },
+    "boundaryWeightSimplification20261210": {
+      "baseline": "58abe02da7f225570adffc57046f083269e20a33",
+      "referee": "docs/research/boundary-weight-simplification-20261210/agents/weight-cuts-referee/verification.json",
+      "refereeSha256": "071bff261b274404eabe11694427b8e6a95b7ec7fd1cac9a2457a525ef153bc4",
+      "history": "blueprint/atomic/history/boundary-weight-simplification-20261210-before.json",
+      "retiredOpen": [
+        "pair-square--boundary-weight-identity",
+        "pair-square--disc-boundary-weight"
+      ],
+      "retiredProved": [
+        "capped-weights--finite-profile-weights",
+        "class-stabilization--critical-native-weight",
+        "strip-gluing--stage-class-addition",
+        "strip-gluing--stage-finite-energy",
+        "strip-gluing--stage-physical-equation",
+        "strip-gluing--stage-smooth-recovery",
+        "strip-gluing--trine-class-addition",
+        "strip-gluing--trine-native-weight-product"
+      ],
+      "changedSurvivingNodes": [
+        "pair-square--curved-identity",
+        "pair-square--local-height-curvature"
+      ],
+      "newActions": [],
+      "statusPromotions": [],
+      "taggedBoundaryCorrespondenceAndDiscClassAdditionRemainOpen": true,
+      "freshCompilationOrNewTheoremAcceptanceClaimed": false,
+      "canonicalApplySupported": false
     }
   },
   "nodes": [
@@ -2357,24 +2386,6 @@
       "paper": "foundations",
       "paperLabel": "Analytic foundations",
       "assumptions": "Fix the same literal first-height Hamiltonian D with 0<ε<π and the same critical profile, first-disc witness w, actual disc d, physical centres/scales and subsequence. The original unshifted sources are u(P.subsequence(w.sub n)); no new extraction is taken."
-    },
-    {
-      "id": "class-stabilization--critical-native-weight",
-      "title": "Conserve critical native coefficients",
-      "statement": "Prove every original native coefficient eventually equals that of the same critical disc on the original selected subsequence.",
-      "status": "proved",
-      "needs": [
-        "class-stabilization--critical-source-class"
-      ],
-      "files": [
-        "JainFirst/Pairwise/TrineHeightCriticalClassConservation.lean"
-      ],
-      "evidence": "physicalFirstDisc_source_nativeWeight; no independently selected character or gauge.",
-      "legacyId": "class-stabilization",
-      "group": "Stable extraction",
-      "paper": "foundations",
-      "paperLabel": "Analytic foundations",
-      "assumptions": "Fix the same literal first-height Hamiltonian D with 0<ε<π and the same critical profile, first-disc witness w, actual disc d, physical centres/scales and subsequence. For each fixed field and character λ:Fin3→K×, retain that character through the eventual identity."
     },
     {
       "status": "proved",
@@ -5946,28 +5957,6 @@
       "assumptions": "Use the same native geometries, full endpoints, chosen recovered collars and original labelled class. Identify the actual finite tagged ends with the boundary carrier of the retained compactification by a class-preserving equivalence, retaining multiplicities. Native collar transport uses ClassFibreCollar.ofStrip on those exact maps and class identities. No polygon Sobolev realization or arbitrary-building exhaustion is an input."
     },
     {
-      "id": "strip-gluing--trine-class-addition",
-      "title": "Add the actual trine correction classes",
-      "statement": "The integral class of each actual sufficiently long-neck trine completed correction is the sum of its original two component classes.",
-      "status": "proved",
-      "needs": [],
-      "files": [
-        "JainFirst/Pairwise/TrineSpatialGluingClassClocks.lean",
-        "JainFirst/Pairwise/TrineSpatialGluingClass.lean",
-        "JainFirst/Pairwise/TrineHeightGluingClass.lean",
-        "JainFirst/Pairwise/TrineHeightGluingClassNative.lean",
-        "JainFirst/Pairwise/TrineHeightGluingClassQuotient.lean",
-        "JainFirst/Pairwise/NativeTrineCorrectionInvariants.lean",
-        "JainFirst/Pairwise/NativeTrineCorrectionFinite.lean"
-      ],
-      "assumptions": "Original isolated pair, unchanged physical correction and full exterior chords.",
-      "evidence": "The original class identity now holds for the constructed nativeStrip of every retained local-S correction. Its literal map is C.physicalMap, so the existing original-map class theorem applies without a supplied native-recovery premise. The same accepted finite family retains its original class equality and correction packets. The exact source checks, exhaustive axiom inventories and original-object reviews are recorded in evidence/native-recovery-index.json and evidence/native-recovery-index.md.",
-      "legacyId": "strip-gluing",
-      "group": "Ordinary strips and minimal discs",
-      "paper": "s3",
-      "paperLabel": "§3"
-    },
-    {
       "id": "strip-gluing--trine-coherent-class-addition",
       "title": "Add the classes of the coherent local-S corrections",
       "statement": "Let C be the coherent local-S correction family of strip-gluing--trine-coherent-corrections: one choice, made once, of common constants, a neck threshold N and, for every member b of the complete finite carrier of matching isolated pairs of the local trine datum S and every neck ℓ ≥ N, of a right inverse with range in the two-phase slice and a zero x_{b,ℓ} of the original completed offset section of the splice of b at ℓ, with the correction clause. There is a neck N′ ≥ N, common to the complete finite carrier, such that for every member b and every ℓ ≥ N′ the integral class of the native recovery of x_{b,ℓ} is the sum of the original classes of the two components of b.",
@@ -6013,26 +6002,6 @@
       "assumptions": "Same fixed selected local trine datum S = F.data a with its original positive weight δ and rate, the original before-datum cap κ with the proof δ < κ from the one original selection (retained, not replaced by a newly assumed bound or a second datum selector), the original fixed inverse family I, splice, chart, moving planes and alignments, and the complete finite carrier of matching isolated pairs, with the source identifications of gluing-smoothness--trine-spliced-source-identifications (fixed ambient readers; the local-S planes use fixed charts and need no twist). The packets are those of the one coherent family C of strip-gluing--trine-coherent-corrections, selected once; a later neck restricts this same family. The conclusion is obtained by applying the local all-packet result to the packets of C; the field native_recovery of an earlier finite family is not inherited."
     },
     {
-      "id": "strip-gluing--trine-native-weight-product",
-      "title": "Multiply the original native coefficients",
-      "statement": "The native polygon weight of each sufficiently long retained trine completed physical map equals the product of its original two quotient weights.",
-      "status": "proved",
-      "needs": [
-        "strip-gluing--trine-class-addition"
-      ],
-      "files": [
-        "JainFirst/Pairwise/TrineHeightGluingClassNative.lean",
-        "JainFirst/Pairwise/NativeTrineCorrectionInvariants.lean",
-        "JainFirst/Pairwise/NativeTrineCorrectionFinite.lean"
-      ],
-      "evidence": "The original native coefficient identity is instantiated on the constructed literal nativeStrip and on the entire same finite family. Character multiplication follows from the unchanged integral-class addition, retaining original datum, ordered ends, characters, weight and correction packets; no independently supplied native recovery is needed. The exact source checks, exhaustive axiom inventories and original-object reviews are recorded in evidence/native-recovery-index.json and evidence/native-recovery-index.md.",
-      "legacyId": "strip-gluing",
-      "group": "Ordinary strips and minimal discs",
-      "paper": "s3",
-      "paperLabel": "§3",
-      "assumptions": "Same matching isolated L,R, splice S, inverse family I and correction C, original nonnegative δ, and fixed rate,K,ρ; quantify over every correction at an eventual common neck. Use the same field and unit character λ. This is the signed native polygon class of C.physicalMap, without presupposing a genuine native Strip recovery."
-    },
-    {
       "id": "strip-gluing--trine-coherent-finite-energy",
       "title": "Prove finite energy of the coherent local-S corrections",
       "statement": "Let C be the coherent local-S correction family of strip-gluing--trine-coherent-corrections: one choice, made once, of common constants, a neck threshold N and, for every member b of the complete finite carrier of matching isolated pairs of the local trine datum S and every neck ℓ ≥ N, of a right inverse with range in the two-phase slice and a zero x_{b,ℓ} of the original completed offset section of the splice of b at ℓ, with the correction clause. For every member b and every ℓ ≥ N, the original energy density of S of the literal physical map of x_{b,ℓ} is integrable on the open strip: the recovered correction has finite original energy.",
@@ -6055,42 +6024,20 @@
       "assumptions": "Same fixed selected local trine datum S = F.data a with its original positive weight δ and rate, the original before-datum cap κ with the proof δ < κ from the one original selection (retained, not replaced by a newly assumed bound or a second datum selector), the original fixed inverse family I, splice, chart, moving planes and alignments, and the complete finite carrier of matching isolated pairs, with the source identifications of gluing-smoothness--trine-spliced-source-identifications (fixed ambient readers; the local-S planes use fixed charts and need no twist). The packets are those of the one coherent family C of strip-gluing--trine-coherent-corrections, selected once; a later neck restricts this same family. The conclusion is obtained by applying the local all-packet result to the packets of C; the field native_recovery of an earlier finite family is not inherited. The entire original tube radius and the generally nonzero offset are retained; no smaller radius or later neck is assumed."
     },
     {
-      "id": "pair-square--boundary-weight-identity",
-      "title": "Identify broken-strip boundary weights",
-      "statement": "At every actual broken-strip boundary of the required Q moduli, the original native weight equals the product of the original two component weights.",
-      "status": "open",
-      "needs": [
-        "strip-gluing--trine-native-weight-product",
-        "strip-gluing--stage-class-addition",
-        "capped-weights--finite-profile-weights"
-      ],
-      "files": [
-        "JainFirst/Pairwise/GraphEndpoint.lean"
-      ],
-      "evidence": "Open actual boundary identification. The completed local-S map weight product is established, while actual boundary recovery and same-P class/weight attachment remain required. Disc-boundary weights are a separate action.",
-      "legacyId": "pair-square",
-      "group": "Ordinary strips and minimal discs",
-      "paper": "s3",
-      "paperLabel": "§3",
-      "assumptions": "Q is the fixed local trine datum S or an ordinary stage P(s), with its original datum, positive weight, full carriers and chosen corrections."
-    },
-    {
       "id": "pair-square--curved-identity",
       "title": "Prove the curved boundary identity",
       "statement": "For each selected ordinary datum P(s), its original finite native strip matrix satisfies Dₛ²=(m₀(Lvertex)+m₀(Lstage(s)))id over the chosen characteristic-two coefficient field.",
       "status": "open",
       "needs": [
         "strip-gluing",
-        "canonical-stage-count",
-        "pair-square--boundary-weight-identity",
-        "pair-square--disc-boundary-weight"
+        "canonical-stage-count"
       ],
       "files": [
         "JainFirst/Pairwise/GraphEndpoint.lean",
         "JainFirst/Pairwise/FiniteStageCountEndpoint.lean",
         "JainFirst/PSSClassCounts.lean"
       ],
-      "evidence": "This precise attachment remains unmet; interface or uncompiled source text is not proof. Apply PSS.boundaryEven_of_compactification and classCount_zero_of_boundaryEven to the same required fixed-endpoint/class fibres, using their actual class-preserving tagged-end identification. No all-arity or stronger native Sobolev acceptance is assumed. See blueprint/evidence/open-obligation-reduction-20261210/mathematical-reconstruction.md.",
+      "evidence": "This precise attachment remains unmet; interface or uncompiled source text is not proof. Apply PSS.boundaryEven_of_compactification and classCount_zero_of_boundaryEven to the same required fixed-endpoint/class fibres, using their actual class-preserving tagged-end identification. No all-arity or stronger native Sobolev acceptance is assumed. See blueprint/evidence/open-obligation-reduction-20261210/mathematical-reconstruction.md. On each original fixed-class fibre, apply the existing original character to the unchanged class-preserving tagged boundary equivalence from strip-gluing. The positive tag has the signed sum of its exact ordered component classes; the disc tag has stationary principal class zero plus its same full disc insertion. Existing character additivity and exact physical boundary-brane evaluation give the coefficient identities. No new boundary classification, replacement correction, coefficient gauge or multiplicity quotient is supplied; both actual curvature constructions remain Open.",
       "legacyId": "pair-square",
       "group": "Ordinary strips and minimal discs",
       "paper": "s3",
@@ -8503,29 +8450,6 @@
       "group": "Antidiagonal Hamiltonian strips",
       "paper": "s4",
       "paperLabel": "§4"
-    },
-    {
-      "id": "capped-weights--finite-profile-weights",
-      "title": "Multiply the weights of a selected finite break",
-      "statement": "For the same nonempty bubble-free selected prescribed-height trine sequence, the eventual original native trine weight equals the product of the weights of all selected profiles.",
-      "status": "proved",
-      "needs": [
-        "class-stabilization--selected-class-sum",
-        "labelled-evaluation"
-      ],
-      "files": [
-        "JainFirst/Pairwise/TrineHeightSelectedConservation.lean",
-        "JainFirst/Pairwise/TrineGlobalCoefficients.lean",
-        "JainFirst/Pairwise/TrineLowEnergyWeights.lean",
-        "JainFirst/Pairwise/NativeCoefficientAssembly.lean",
-        "JainFirst/Pairwise/NativeCoefficientStrips.lean"
-      ],
-      "assumptions": "Use the same original S, complete native end chords, selected subsequence and entire profile list as the class-sum theorem, the same native trine/torus labels and the same three coefficient units. This is the local three-factor weight; a graph-stage specialization is not being inferred from a Dart E carrier.",
-      "evidence": "prescribedHeight_selected_finite_endpoints_energy_class gives the actual local integral class sum; globalTrine_eq_nativeLabels and globalEquators_eq_nativeLabels identify the labels without changing the map; nativeLabelStrip retains the map and nativePolygonWeight_add sends that same finite sum to the product. NativeGraphFiniteSelectedBreakWeights instead concerns actual graph-stage/Dart E carriers and is not the local-S source.",
-      "legacyId": "capped-weights",
-      "group": "Disc weights",
-      "paper": "s3",
-      "paperLabel": "§3"
     },
     {
       "id": "capped-weights--proper-stage-controls",
@@ -15514,9 +15438,7 @@
       "statement": "The complete four-chord matrix of the same selected symmetric height datum S satisfies the native curved boundary identity.",
       "status": "open",
       "needs": [
-        "strip-gluing",
-        "pair-square--boundary-weight-identity",
-        "pair-square--disc-boundary-weight"
+        "strip-gluing"
       ],
       "files": [
         "JainFirst/Pairwise/GraphEndpoint.lean",
@@ -15524,7 +15446,7 @@
         "JainFirst/PSSClassCounts.lean"
       ],
       "assumptions": "Q explicitly contains this same fixed S as well as the global stages P(s); apply its geometric boundary theorem at S with the original full carriers and coefficients.",
-      "evidence": "Explicit remaining attachment; no completion is inferred from the supporting abstract or restricted theorems. Apply PSS.boundaryEven_of_compactification and classCount_zero_of_boundaryEven to the same required fixed-endpoint/class fibres, using their actual class-preserving tagged-end identification. No all-arity or stronger native Sobolev acceptance is assumed. See blueprint/evidence/open-obligation-reduction-20261210/mathematical-reconstruction.md.",
+      "evidence": "Explicit remaining attachment; no completion is inferred from the supporting abstract or restricted theorems. Apply PSS.boundaryEven_of_compactification and classCount_zero_of_boundaryEven to the same required fixed-endpoint/class fibres, using their actual class-preserving tagged-end identification. No all-arity or stronger native Sobolev acceptance is assumed. See blueprint/evidence/open-obligation-reduction-20261210/mathematical-reconstruction.md. On each original fixed-class fibre, apply the existing original character to the unchanged class-preserving tagged boundary equivalence from strip-gluing. The positive tag has the signed sum of its exact ordered component classes; the disc tag has stationary principal class zero plus its same full disc insertion. Existing character additivity and exact physical boundary-brane evaluation give the coefficient identities. No new boundary classification, replacement correction, coefficient gauge or multiplicity quotient is supplied; both actual curvature constructions remain Open.",
       "legacyId": "pair-square",
       "group": "Ordinary strips and minimal discs",
       "paper": "s3",
@@ -15707,32 +15629,6 @@
       "assumptions": "Same member P of the class of ordinary-stage-data at every stage, same positive weight δ (StageWeight) and the hypotheses of strip-gluing--stage-completed-correction; full ordered chords; the complete finite carrier of broken configurations of P (every stage, the base stage ∅ included, every chord triple and every pair of isolated quotient points, each represented by one fixed nonstationary strip), not restricted to the pairs the boundary-parity argument requires. For each member of the carrier the retained framed family is the one selected family retainedFrames of strip-gluing--stage-uniform-frames, re-chosen once from the neck-continuous existence theorem (strip-gluing--stage-neck-continuous-frames); no second frame family is used and no equality of the earlier and the re-chosen selection is asserted. The twists and gauges of gluing-smoothness--proper-stage-spliced-source-identifications. C is selected once, before any of its properties is proved; a later threshold restricts this same family. C is not an all-stage correction family of strip-gluing--stage-completed-correction: it does not carry the retained per-neck corrections of strip-gluing--stage-pair-correction at s ≠ ∅, no equality with them is asserted or needed, and the published pointwise family stays as it is. Every coherent application, the injectivity and the local fullness of the gluing and the broken-strip collars use this same C, its exact zeros x_{b,R}, their literal physical maps g_{b,R} (the maps of the restored charts at x_{b,R}) and restrictions of its threshold; no property is obtained by re-selecting it, and no continuity is inferred from the per-neck choices of another family. The continuity argument concerns the slice inverses and their zeros in the twisted coordinates (the slice inverse read as U_R⁻¹Q_{b,R}V_R and carried by the gauges of gluing-smoothness--proper-stage-spliced-source-identifications); the continuity of the slice inverses is a step of the proof, not a separate conclusion, and the consumers use only that of the zeros. In the Lean the common source threshold S (AllStageTwistedSourceThreshold) and the two-phase slices C (AllStagePhysicalPhaseSlices) are parameters of the family, because their published existence theorems give them only as Nonempty; every consumer must use the same S and C as the family it consumes. The hypotheses are those of the published input theorems at the same P and weight: the original local packet, the regularity of the retained sections, and the base model weight cap with δ below it."
     },
     {
-      "id": "strip-gluing--stage-smooth-recovery",
-      "title": "Recover a smooth selected-stage correction",
-      "statement": "Under the hypotheses of strip-gluing--stage-completed-correction (the original local packet at δ, a base model cap above δ, and a member P of which δ is a weight with regular retained sections), let A be the retained all-stage correction family of that action: one choice, made once, of common constants and a threshold R₀ satisfying that action's conclusion and, for every member of its complete finite carrier (every stage s, ∅ included) and every neck length R ≥ R₀, of one right inverse and one zero of the original restored-offset completed equation of the retained uniformly framed restored preglue of the member's two representatives at R, with the action's correction clause — at s ≠ ∅ the retained right inverse and correction of strip-gluing--stage-pair-correction, at ∅ a choice made separately for each R. For every member of the carrier and every R ≥ R₀, the zero of A at R has a smooth physical representative: a native strip of P(s) between the input and output chords of the member whose map is exactly the literal restored-offset map of the zero, and that map is smooth on the closed strip.",
-      "status": "proved",
-      "needs": [
-        "strip-gluing--stage-completed-correction"
-      ],
-      "files": [
-        "JainFirst/Pairwise/NativeRestoredStageGeometry.lean",
-        "JainFirst/Pairwise/NativeRestoredStageRecovery.lean",
-        "JainFirst/Pairwise/NativeRestoredStageAudit.lean",
-        "JainFirst/Pairwise/NativeRestoredStageNative.lean",
-        "JainFirst/Unconditional/StageGluing/Recovery/Family.lean",
-        "JainFirst/Unconditional/StageGluing/Recovery/Interfaces.lean",
-        "JainFirst/Unconditional/StageGluing/Recovery/Pointwise.lean",
-        "JainFirst/Unconditional/StageGluing/Recovery/Main.lean",
-        "JainFirst/Unconditional/StageGluing/Recovery/MainAudit.lean"
-      ],
-      "assumptions": "Same member P at every stage, same positive weight δ, full ordered chords and the complete finite carrier of strip-gluing--stage-completed-correction (every stage, the empty stage included); the hypotheses are exactly those of that action. The zeros are those of the retained family allStageCorrectionFamily, chosen once from the conclusion of strip-gluing--stage-completed-correction: at s ≠ ∅ the retained corrections of strip-gluing--stage-pair-correction; at ∅ a choice made separately for each neck length, with no continuity in R and no canonical choice. The property holds for every right inverse and zero with a correction clause of every retained restored preglue, at every stage and every neck length past the start of its retained framed family, whatever the constants (isCorrection_smooth, isCorrection_nativeStrip), in particular for every one that strip-gluing--stage-completed-correction provides at its own constants (pointwise_at_action_zeros), so the choice made at ∅ does not matter. The supplied-zero theorem applied is stated for every retained framed family W of every matching pair at any stage, every R ≥ its start and every zero b of W.restored R in its coordinate region; here W is the retained framed family of the member's representatives, R ≥ R₀ and b the zero of A at R, whose region membership and equation come from the correction clause. Retain the same P.data stage, positive δ, W, B, generally nonzero B.offset, moving planes, transport, tube radius, native carriers and literal B.nativeChart.map b throughout. All stages, including the empty stage, are covered. The retained wrapper derives weight positivity and the original auxiliary-axis Hamiltonian identity from hw and W; no new family, later neck, smaller radius, replacement zero, unknown smoothness, energy, represented-core or native-Strip premise is supplied for b. Not claimed: continuity or smoothness in the neck length, a coherent neck selection, uniformity over the carrier beyond the common threshold, uniqueness modulo reparametrization, or collars.",
-      "evidence": "The original supplied-zero proof is now assembled into an actual native Strip with the identical full compactified map. This constructor covers every stage for the same original RetainedFrames, which supplies the Hamiltonian alignment at the protected base. The retained family is allStageCorrectionFamily (Family.lean:167): one choice of a structure AllStageCorrectionFamily (Family.lean:95), which exists by nonempty_allStageCorrectionFamily (Family.lean:138) from the conclusion of stageCompletedCorrection (JainFirst/Unconditional/StageGluing/BaseCorrection/Main.lean:54) alone — its constants, its threshold R₀ and, for every member of the carrier and every R ≥ R₀, a right inverse and a zero with its correction clause; its constants and threshold witness that conclusion (allStageCorrectionFamily_commonCorrection at Main.lean:137), and at s ≠ ∅ its zeros are literally the retained corrections of strip-gluing--stage-pair-correction (allStageCorrectionFamily_correction_eq at Main.lean:149). stageSmoothRecovery (JainFirst/Unconditional/StageGluing/Recovery/Main.lean:78) proves StageSmoothRecovery (Interfaces.lean:172) with no hypothesis beyond those of strip-gluing--stage-completed-correction: for every member of the carrier and every R ≥ R₀ the supplied-zero theorems retainedFrames_zero_smooth (JainFirst/Pairwise/NativeRestoredStageRecovery.lean:198) and retainedFrames_nativeStrip (JainFirst/Pairwise/NativeRestoredStageNative.lean:133) apply literally to the zero of the family, with its region membership and its equation from the correction clause (AllStageCorrectionFamily.smoothRecoveryAt at Pointwise.lean:200); the recovery is AllStageCorrectionFamily.nativeStrip (Family.lean:219), whose map is literally the restored-offset map. For every right inverse and zero with a correction clause, whatever the constants: isCorrection_smooth (Pointwise.lean:58), isCorrection_nativeStrip (Pointwise.lean:108); at the constants of strip-gluing--stage-completed-correction, for every member and every R ≥ R₀: pointwise_at_action_zeros (Pointwise.lean:130), the referee's bcref_consumers_at_action_zeros. Base-stage zeros come from strip-gluing--stage-completed-correction. The earlier Newton construction of the Codex lane (exists_retainedStage_corrections at JainFirst/Pairwise/NativeRestoredStageCorrection.lean:87, with its correction packets RestoredStageCorrectionData at JainFirst/Pairwise/NativeRestoredStageCorrection.lean:66, and its finite-carrier assembly RetainedStageCorrectionFiniteData at JainFirst/Pairwise/NativeRestoredStageCorrectionFinite.lean:172) has its own correction packets and is not the correction of strip-gluing--stage-completed-correction; it is not used here. No continuity or smoothness in the neck length and no coherent neck selection is asserted. The exact source checks, exhaustive axiom inventories and original-object reviews are recorded in evidence/native-recovery-index.json and evidence/native-recovery-index.md. Update, 5 Dec (recovery applied). Dependencies: no class, energy-addition or nonstationarity lemma is used beyond what strip-gluing--stage-completed-correction itself uses; through its carrier finiteness (strip-compactness) that action reaches 15 constants of the ordered-levels files and the area identity finalFrame_nativeClass_area (NativeRestoredStageEnergyAdd.lean), library lemmas whose actions' statements are not used (checked at constant level: research/agents/stage_gluing/base_correction/referee/bcref2_Deps.lean). Independent compiled check by the referee of strip-gluing--stage-completed-correction: bcref_consumers_at_action_zeros (research/agents/stage_gluing/base_correction/referee/bcref_Consumers.lean) — under the hypotheses of that action, for every member of the carrier, every neck length past its threshold and every right inverse and zero with its correction clause, the recovered map is smooth on the closed strip, solves the original equation on the open strip, has integrable original energy density and is the map of an actual strip between the outer chords. Strict local builds with receipts for the 7 modules of JainFirst/Unconditional/StageGluing/Recovery; 75 enforced three-axiom guards and 10 no-hypothesis examples in MainAudit.lean; independent statement referee: blueprint/evidence/stage-recovery-applications-referee.md. The selected retainedFrames is now chosen from the neck-continuous existence theorem. This statement and its proof are unchanged and have been rechecked against that choice; continuity of the selected frames is recorded separately in strip-gluing--stage-neck-continuous-frames. No continuity of the pointwise selected right inverses or corrections is asserted. Its retained corrections (retainedCorrection / allStageCorrectionFamily) are accordingly the choices for the new family and are not claimed equal to the earlier ones.",
-      "legacyId": "strip-gluing",
-      "group": "Ordinary strips and minimal discs",
-      "paper": "s3",
-      "paperLabel": "§3"
-    },
-    {
       "id": "strip-gluing--stage-coherent-smooth-recovery",
       "title": "Recover smooth coherent ordinary-stage corrections",
       "statement": "Let C be the coherent correction family of strip-gluing--stage-coherent-corrections: one choice, made once, of common constants, a neck threshold N and, for every member b of the complete finite carrier of broken configurations of P (every stage, the base stage ∅ included) and every R ≥ N, of a right inverse with range in the two-phase slice and a zero x_{b,R} of the restored-offset completed equation of the retained framed restored preglue of the two representatives of b at R, with the correction clause. For every member b and every R ≥ N, the zero x_{b,R} has a smooth physical representative: a native strip of P(s) between the input and output chords of b whose map is exactly the literal restored-offset map g_{b,R} of x_{b,R}, and that map is smooth on the closed strip.",
@@ -15752,36 +15648,6 @@
       "paper": "s3",
       "paperLabel": "§3",
       "assumptions": "Same member P of the class of ordinary-stage-data at every stage, same positive weight δ (StageWeight) and the hypotheses of strip-gluing--stage-completed-correction; full ordered chords; the complete finite carrier of broken configurations of P (every stage, the base stage ∅ included, every chord triple and every pair of isolated quotient points, each represented by one fixed nonstationary strip), not restricted to the pairs the boundary-parity argument requires. For each member of the carrier the retained framed family is the one selected family retainedFrames of strip-gluing--stage-uniform-frames, re-chosen once from the neck-continuous existence theorem (strip-gluing--stage-neck-continuous-frames); no second frame family is used and no equality of the earlier and the re-chosen selection is asserted. The zeros are those of the one coherent family C of strip-gluing--stage-coherent-corrections, selected once before any of its properties is proved; a later neck restricts this same family. The conclusion concerns the exact zeros of C and their literal maps and is obtained by applying the recovery results to them; nothing is inherited from the published pointwise family allStageCorrectionFamily, whose statements and proofs stay as they are."
-    },
-    {
-      "id": "strip-gluing--stage-finite-energy",
-      "title": "Prove selected-stage correction finite energy",
-      "statement": "Under the hypotheses of strip-gluing--stage-completed-correction (the original local packet at δ, a base model cap above δ, and a member P of which δ is a weight with regular retained sections), let A be the retained all-stage correction family of that action: one choice, made once, of common constants and a threshold R₀ satisfying that action's conclusion and, for every member of its complete finite carrier (every stage s, ∅ included) and every neck length R ≥ R₀, of one right inverse and one zero of the original restored-offset completed equation of the retained uniformly framed restored preglue of the member's two representatives at R, with the action's correction clause — at s ≠ ∅ the retained right inverse and correction of strip-gluing--stage-pair-correction, at ∅ a choice made separately for each R. For every member of the carrier and every R ≥ R₀, the original energy density of P(s) of the literal restored-offset map of the zero of A at R is integrable on the open strip: the recovered correction has finite original energy.",
-      "status": "proved",
-      "needs": [
-        "strip-gluing--stage-smooth-recovery",
-        "strip-gluing--stage-completed-correction",
-        "strip-gluing--stage-physical-equation"
-      ],
-      "files": [
-        "JainFirst/Pairwise/NativeRestoredStageGeometry.lean",
-        "JainFirst/Pairwise/NativeRestoredStageRecovery.lean",
-        "JainFirst/Pairwise/NativeRestoredStageAudit.lean",
-        "JainFirst/Pairwise/NativeRestoredStageNative.lean",
-        "JainFirst/Pairwise/NativeRestoredStageEquation.lean",
-        "JainFirst/Pairwise/NativeRestoredStageEnergy.lean",
-        "JainFirst/Unconditional/StageGluing/Recovery/Family.lean",
-        "JainFirst/Unconditional/StageGluing/Recovery/Interfaces.lean",
-        "JainFirst/Unconditional/StageGluing/Recovery/Pointwise.lean",
-        "JainFirst/Unconditional/StageGluing/Recovery/Main.lean",
-        "JainFirst/Unconditional/StageGluing/Recovery/MainAudit.lean"
-      ],
-      "assumptions": "Same member P at every stage, same positive weight δ, full ordered chords and the complete finite carrier of strip-gluing--stage-completed-correction (every stage, the empty stage included); the hypotheses are exactly those of that action. The zeros are those of the retained family allStageCorrectionFamily, chosen once from the conclusion of strip-gluing--stage-completed-correction: at s ≠ ∅ the retained corrections of strip-gluing--stage-pair-correction; at ∅ a choice made separately for each neck length, with no continuity in R and no canonical choice. The property holds for every right inverse and zero with a correction clause of every retained restored preglue, at every stage and every neck length past the start of its retained framed family, whatever the constants (isCorrection_finiteEnergy), in particular for every one that strip-gluing--stage-completed-correction provides at its own constants (pointwise_at_action_zeros), so the choice made at ∅ does not matter. The supplied-zero theorem applied is stated for every retained framed family W of every matching pair at any stage, every R ≥ its start and every zero b of W.restored R in its coordinate region; here W is the retained framed family of the member's representatives, R ≥ R₀ and b the zero of A at R, whose region membership and equation come from the correction clause. Retain the same P.data stage, positive δ, W, B, generally nonzero B.offset, moving planes, transport, tube radius, native carriers and literal B.nativeChart.map b throughout. All stages, including the empty stage, are covered. The retained wrapper derives weight positivity and the original auxiliary-axis Hamiltonian identity from hw and W; no new family, later neck, smaller radius, replacement zero, unknown smoothness, energy, represented-core or native-Strip premise is supplied for b. Not claimed: continuity or smoothness in the neck length, a coherent neck selection, uniformity over the carrier beyond the common threshold, uniqueness modulo reparametrization, or collars.",
-      "evidence": "The unchanged original-density regional-zero integrability proof now fills the energy field of an actual native Strip with the identical original physical map, for every stage of the supplied retained family. The retained family is allStageCorrectionFamily (Family.lean:167): one choice of a structure AllStageCorrectionFamily (Family.lean:95), which exists by nonempty_allStageCorrectionFamily (Family.lean:138) from the conclusion of stageCompletedCorrection (JainFirst/Unconditional/StageGluing/BaseCorrection/Main.lean:54) alone — its constants, its threshold R₀ and, for every member of the carrier and every R ≥ R₀, a right inverse and a zero with its correction clause; its constants and threshold witness that conclusion (allStageCorrectionFamily_commonCorrection at Main.lean:137), and at s ≠ ∅ its zeros are literally the retained corrections of strip-gluing--stage-pair-correction (allStageCorrectionFamily_correction_eq at Main.lean:149). stageFiniteEnergy (JainFirst/Unconditional/StageGluing/Recovery/Main.lean:90) proves StageFiniteEnergy (Interfaces.lean:196) with no hypothesis beyond those of strip-gluing--stage-completed-correction: for every member of the carrier and every R ≥ R₀ the supplied-zero theorem retainedFrames_zero_finiteEnergy (JainFirst/Pairwise/NativeRestoredStageEnergy.lean:189) applies literally to the zero of the family, retaining the original positive weight and full ends (AllStageCorrectionFamily.finiteEnergyAt at Pointwise.lean:216). For every right inverse and zero with a correction clause: isCorrection_finiteEnergy (Pointwise.lean:91; whatever the constants); at the constants of strip-gluing--stage-completed-correction: pointwise_at_action_zeros (Pointwise.lean:130). The finiteness of the carrier and the base-stage zeros come from strip-gluing--stage-completed-correction. The earlier Newton construction of the Codex lane (exists_retainedStage_corrections at JainFirst/Pairwise/NativeRestoredStageCorrection.lean:87, with its correction packets RestoredStageCorrectionData at JainFirst/Pairwise/NativeRestoredStageCorrection.lean:66, and its finite-carrier assembly RetainedStageCorrectionFiniteData at JainFirst/Pairwise/NativeRestoredStageCorrectionFinite.lean:172) has its own correction packets and is not the correction of strip-gluing--stage-completed-correction; it is not used here. The exact source checks, exhaustive axiom inventories and original-object reviews are recorded in evidence/native-recovery-index.json and evidence/native-recovery-index.md. Update, 5 Dec (recovery applied). Dependencies: no class, energy-addition or nonstationarity lemma is used beyond what strip-gluing--stage-completed-correction itself uses; through its carrier finiteness (strip-compactness) that action reaches 15 constants of the ordered-levels files and the area identity finalFrame_nativeClass_area (NativeRestoredStageEnergyAdd.lean), library lemmas whose actions' statements are not used (checked at constant level: research/agents/stage_gluing/base_correction/referee/bcref2_Deps.lean). Independent compiled check by the referee of strip-gluing--stage-completed-correction: bcref_consumers_at_action_zeros (research/agents/stage_gluing/base_correction/referee/bcref_Consumers.lean) — under the hypotheses of that action, for every member of the carrier, every neck length past its threshold and every right inverse and zero with its correction clause, the recovered map is smooth on the closed strip, solves the original equation on the open strip, has integrable original energy density and is the map of an actual strip between the outer chords. Strict local builds with receipts for the 7 modules of JainFirst/Unconditional/StageGluing/Recovery; 75 enforced three-axiom guards and 10 no-hypothesis examples in MainAudit.lean; independent statement referee: blueprint/evidence/stage-recovery-applications-referee.md. The selected retainedFrames is now chosen from the neck-continuous existence theorem. This statement and its proof are unchanged and have been rechecked against that choice; continuity of the selected frames is recorded separately in strip-gluing--stage-neck-continuous-frames. No continuity of the pointwise selected right inverses or corrections is asserted. Its retained corrections (retainedCorrection / allStageCorrectionFamily) are accordingly the choices for the new family and are not claimed equal to the earlier ones.",
-      "legacyId": "strip-gluing",
-      "group": "Ordinary strips and minimal discs",
-      "paper": "s3",
-      "paperLabel": "§3"
     },
     {
       "id": "strip-gluing--stage-coherent-finite-energy",
@@ -15805,39 +15671,6 @@
       "paper": "s3",
       "paperLabel": "§3",
       "assumptions": "Same member P of the class of ordinary-stage-data at every stage, same positive weight δ (StageWeight) and the hypotheses of strip-gluing--stage-completed-correction; full ordered chords; the complete finite carrier of broken configurations of P (every stage, the base stage ∅ included, every chord triple and every pair of isolated quotient points, each represented by one fixed nonstationary strip), not restricted to the pairs the boundary-parity argument requires. For each member of the carrier the retained framed family is the one selected family retainedFrames of strip-gluing--stage-uniform-frames, re-chosen once from the neck-continuous existence theorem (strip-gluing--stage-neck-continuous-frames); no second frame family is used and no equality of the earlier and the re-chosen selection is asserted. The zeros are those of the one coherent family C of strip-gluing--stage-coherent-corrections, selected once before any of its properties is proved; a later neck restricts this same family. The conclusion concerns the exact zeros of C and their literal maps and is obtained by applying the recovery results to them; nothing is inherited from the published pointwise family allStageCorrectionFamily, whose statements and proofs stay as they are."
-    },
-    {
-      "id": "strip-gluing--stage-class-addition",
-      "title": "Add the selected-stage correction classes",
-      "statement": "Under the hypotheses of strip-gluing--stage-completed-correction (the original local packet at δ, a base model cap above δ, and a member P of which δ is a weight with regular retained sections), let A be the retained all-stage correction family of that action: one choice, made once, of common constants and a threshold R₀ satisfying that action's conclusion and, for every member of its complete finite carrier (every stage s, ∅ included) and every neck length R ≥ R₀, of one right inverse and one zero of the original restored-offset completed equation of the retained uniformly framed restored preglue of the member's two representatives at R, with the action's correction clause — at s ≠ ∅ the retained right inverse and correction of strip-gluing--stage-pair-correction, at ∅ a choice made separately for each R. There is a neck N ≥ R₀, common to the whole carrier, such that for every member of the carrier and every R ≥ N the original integral class of the native recovery of the zero of A at R equals the sum of the original classes of the member's two components (its representatives, from the middle chord to the output and from the input to the middle chord).",
-      "status": "proved",
-      "needs": [
-        "strip-gluing--stage-smooth-recovery",
-        "strip-gluing--stage-finite-energy",
-        "signed-classes",
-        "native-labelled-square",
-        "strip-gluing--stage-physical-equation",
-        "strip-gluing--stage-completed-correction"
-      ],
-      "files": [
-        "JainFirst/Pairwise/GraphEndpoint.lean",
-        "JainFirst/Floer/StripQuotientClass.lean",
-        "JainFirst/Pairwise/NativeRestoredStageClass.lean",
-        "JainFirst/Pairwise/NativeBaseStagePreglueClocks.lean",
-        "JainFirst/Pairwise/NativeBaseStagePreglueClass.lean",
-        "JainFirst/Pairwise/NativeBaseStagePreglueAudit.lean",
-        "JainFirst/Unconditional/StageGluing/Recovery/Family.lean",
-        "JainFirst/Unconditional/StageGluing/Recovery/Interfaces.lean",
-        "JainFirst/Unconditional/StageGluing/Recovery/Invariants.lean",
-        "JainFirst/Unconditional/StageGluing/Recovery/Main.lean",
-        "JainFirst/Unconditional/StageGluing/Recovery/MainAudit.lean"
-      ],
-      "assumptions": "Use the same selected P(s), original positive weight, full ordered ends and entire native carriers. The zeros are those of the retained family allStageCorrectionFamily, chosen once from the conclusion of strip-gluing--stage-completed-correction: at s ≠ ∅ the retained corrections of strip-gluing--stage-pair-correction; at ∅ a choice made separately for each neck length, with no continuity in R and no canonical choice. The later neck N is stated existentially: it comes from the finiteness of the carrier and the eventual all-stage nonstationarity, class-addition and energy-addition theorems at each member; it is at least R₀, may be larger and is common to the whole carrier; no uniformity beyond it is claimed. The identity holds for every all-stage correction family whose carrier is finite (classAdditionAt), so the choice made at ∅ does not matter. The component classes are those of the carrier's fixed representatives, equal to the classes of the two original quotient points of the member. Not claimed: continuity or smoothness in the neck length, a coherent neck selection, uniformity over the carrier beyond the common threshold, uniqueness modulo reparametrization, or collars.",
-      "evidence": "For every original stage, including the empty stage, the literal geometric preglue has the sewn original integral class after one eventual neck threshold. At the empty stage the actual local vertex charts give a whole-graph neck estimate and one end-fixing longitudinal clock; actual graph-brane retractions give a homotopy to the sewn square fixing both full exterior chord paths. Radial contraction in the same retained tube transfers this class to every state in its original region. Past that threshold every native recovery of a regional zero therefore has exactly the sum of the two original classes, with the original P, StageWeight, frames, offset, moving planes and zero retained. No class-conservation or physical-convergence premise is supplied. The selected all-stage correction family is now constructed. The retained family is allStageCorrectionFamily (Family.lean:167): one choice of a structure AllStageCorrectionFamily (Family.lean:95), which exists by nonempty_allStageCorrectionFamily (Family.lean:138) from the conclusion of stageCompletedCorrection (JainFirst/Unconditional/StageGluing/BaseCorrection/Main.lean:54) alone — its constants, its threshold R₀ and, for every member of the carrier and every R ≥ R₀, a right inverse and a zero with its correction clause; its constants and threshold witness that conclusion (allStageCorrectionFamily_commonCorrection at Main.lean:137), and at s ≠ ∅ its zeros are literally the retained corrections of strip-gluing--stage-pair-correction (allStageCorrectionFamily_correction_eq at Main.lean:149). stageClassAddition (JainFirst/Unconditional/StageGluing/Recovery/Main.lean:96) proves StageClassAddition (Interfaces.lean:212) with no hypothesis beyond those of strip-gluing--stage-completed-correction: the later neck N comes from the finiteness of the carrier and the eventual threshold of eventually_retainedFrames_nativeStrip_class_add_allStage (JainFirst/Pairwise/NativeBaseStagePreglueClass.lean:211) at each member (AllStageCorrectionFamily.exists_invariantNeck at Invariants.lean:123, giving AllStageCorrectionFamily.classAdditionAt at Invariants.lean:159; quotient form AllStageCorrectionFamily.exists_quotientNeck at Invariants.lean:252). Input strip-gluing--stage-completed-correction: the object of this statement, the retained family, is built directly from its conclusion. The earlier Newton construction of the Codex lane (exists_retainedStage_corrections at JainFirst/Pairwise/NativeRestoredStageCorrection.lean:87, with its correction packets RestoredStageCorrectionData at JainFirst/Pairwise/NativeRestoredStageCorrection.lean:66, and its finite-carrier assembly RetainedStageCorrectionFiniteData at JainFirst/Pairwise/NativeRestoredStageCorrectionFinite.lean:172) has its own correction packets and is not the correction of strip-gluing--stage-completed-correction; it is not used here. Exact source checks, exhaustive actual-origin/export/kind/recursive-axiom audits and independent reviews: evidence/native-stage-profile-gluing.json and evidence/native-stage-profile-gluing.md. Update, 5 Dec (recovery applied). Dependencies beyond strip-gluing--stage-completed-correction: the base-stage class and energy lemmas (NativeBaseStagePreglueClass.lean, NativeBaseStagePreglueEnergy.lean, NativeBaseStagePreglueClocks.lean), through the eventual all-stage supplied-zero theorems. Strict local builds with receipts for the 7 modules of JainFirst/Unconditional/StageGluing/Recovery; 75 enforced three-axiom guards and 10 no-hypothesis examples in MainAudit.lean; independent statement referee: blueprint/evidence/stage-recovery-applications-referee.md. The selected retainedFrames is now chosen from the neck-continuous existence theorem. This statement and its proof are unchanged and have been rechecked against that choice; continuity of the selected frames is recorded separately in strip-gluing--stage-neck-continuous-frames. No continuity of the pointwise selected right inverses or corrections is asserted. Its retained corrections (retainedCorrection / allStageCorrectionFamily) are accordingly the choices for the new family and are not claimed equal to the earlier ones.",
-      "legacyId": "strip-gluing",
-      "group": "Ordinary strips and minimal discs",
-      "paper": "s3",
-      "paperLabel": "§3"
     },
     {
       "id": "strip-gluing--stage-coherent-class-addition",
@@ -16384,34 +16217,6 @@
       "status": "proved"
     },
     {
-      "legacyId": "strip-gluing",
-      "group": "Ordinary strips and minimal discs",
-      "paper": "s3",
-      "paperLabel": "§3",
-      "id": "strip-gluing--stage-physical-equation",
-      "title": "Prove the selected-stage physical equation",
-      "statement": "Under the hypotheses of strip-gluing--stage-completed-correction (the original local packet at δ, a base model cap above δ, and a member P of which δ is a weight with regular retained sections), let A be the retained all-stage correction family of that action: one choice, made once, of common constants and a threshold R₀ satisfying that action's conclusion and, for every member of its complete finite carrier (every stage s, ∅ included) and every neck length R ≥ R₀, of one right inverse and one zero of the original restored-offset completed equation of the retained uniformly framed restored preglue of the member's two representatives at R, with the action's correction clause — at s ≠ ∅ the retained right inverse and correction of strip-gluing--stage-pair-correction, at ∅ a choice made separately for each R. For every member of the carrier and every R ≥ R₀, the literal restored-offset map of the zero of A at R satisfies the original Hamiltonian-perturbed Cauchy–Riemann equation of P(s) at every point of the open strip.",
-      "needs": [
-        "strip-gluing--stage-completed-correction",
-        "strip-gluing--stage-smooth-recovery"
-      ],
-      "assumptions": "Retain exactly the selected P(s), original positive δ, restored nonzero physical offset, full original end paths, moving trace planes and literal physical map of the zero of the retained family. Do not select a different native solution. Same member P at every stage, same positive weight δ, full ordered chords and the complete finite carrier of strip-gluing--stage-completed-correction (every stage, the empty stage included); the hypotheses are exactly those of that action. The zeros are those of the retained family allStageCorrectionFamily, chosen once from the conclusion of strip-gluing--stage-completed-correction: at s ≠ ∅ the retained corrections of strip-gluing--stage-pair-correction; at ∅ a choice made separately for each neck length, with no continuity in R and no canonical choice. The property holds for every right inverse and zero with a correction clause of every retained restored preglue, at every stage and every neck length past the start of its retained framed family, whatever the constants (isCorrection_physicalEquation), in particular for every one that strip-gluing--stage-completed-correction provides at its own constants (pointwise_at_action_zeros), so the choice made at ∅ does not matter. The supplied-zero theorem applied is stated for every retained framed family W of every matching pair at any stage, every R ≥ its start and every zero b of W.restored R in its coordinate region; here W is the retained framed family of the member's representatives, R ≥ R₀ and b the zero of A at R, whose region membership and equation come from the correction clause. Retain the same P.data stage, positive δ, W, B, generally nonzero B.offset, moving planes, transport, tube radius, native carriers and literal B.nativeChart.map b throughout. All stages, including the empty stage, are covered. The retained wrapper derives weight positivity and the original auxiliary-axis Hamiltonian identity from hw and W; no new family, later neck, smaller radius, replacement zero, unknown smoothness, energy, represented-core or native-Strip premise is supplied for b. Not claimed: continuity or smoothness in the neck length, a coherent neck selection, uniformity over the carrier beyond the common threshold, uniqueness modulo reparametrization, or collars.",
-      "evidence": "The unchanged literal regional-zero recovery is assembled into an actual native Strip whose equation field is the original Hamiltonian-perturbed physical equation. The retained family is allStageCorrectionFamily (Family.lean:167): one choice of a structure AllStageCorrectionFamily (Family.lean:95), which exists by nonempty_allStageCorrectionFamily (Family.lean:138) from the conclusion of stageCompletedCorrection (JainFirst/Unconditional/StageGluing/BaseCorrection/Main.lean:54) alone — its constants, its threshold R₀ and, for every member of the carrier and every R ≥ R₀, a right inverse and a zero with its correction clause; its constants and threshold witness that conclusion (allStageCorrectionFamily_commonCorrection at Main.lean:137), and at s ≠ ∅ its zeros are literally the retained corrections of strip-gluing--stage-pair-correction (allStageCorrectionFamily_correction_eq at Main.lean:149). stagePhysicalEquation (JainFirst/Unconditional/StageGluing/Recovery/Main.lean:84) proves StagePhysicalEquation (Interfaces.lean:184) with no hypothesis beyond those of strip-gluing--stage-completed-correction: for every member of the carrier and every R ≥ R₀ the supplied-zero theorem retainedFrames_zero_physical_equation (JainFirst/Pairwise/NativeRestoredStageEquation.lean:72) applies literally to the zero of the family, without changing P, weight, frame, tube, offset, full chords or physical map (AllStageCorrectionFamily.physicalEquationAt at Pointwise.lean:208). For every right inverse and zero with a correction clause, whatever the constants: isCorrection_physicalEquation (Pointwise.lean:75); at the constants of strip-gluing--stage-completed-correction: pointwise_at_action_zeros (Pointwise.lean:130). Base-stage zeros come from strip-gluing--stage-completed-correction. The earlier Newton construction of the Codex lane (exists_retainedStage_corrections at JainFirst/Pairwise/NativeRestoredStageCorrection.lean:87, with its correction packets RestoredStageCorrectionData at JainFirst/Pairwise/NativeRestoredStageCorrection.lean:66, and its finite-carrier assembly RetainedStageCorrectionFiniteData at JainFirst/Pairwise/NativeRestoredStageCorrectionFinite.lean:172) has its own correction packets and is not the correction of strip-gluing--stage-completed-correction; it is not used here. The exact source checks, exhaustive axiom inventories and original-object reviews are recorded in evidence/native-recovery-index.json and evidence/native-recovery-index.md. Update, 5 Dec (recovery applied). Dependencies: no class, energy-addition or nonstationarity lemma is used beyond what strip-gluing--stage-completed-correction itself uses; through its carrier finiteness (strip-compactness) that action reaches 15 constants of the ordered-levels files and the area identity finalFrame_nativeClass_area (NativeRestoredStageEnergyAdd.lean), library lemmas whose actions' statements are not used (checked at constant level: research/agents/stage_gluing/base_correction/referee/bcref2_Deps.lean). Independent compiled check by the referee of strip-gluing--stage-completed-correction: bcref_consumers_at_action_zeros (research/agents/stage_gluing/base_correction/referee/bcref_Consumers.lean) — under the hypotheses of that action, for every member of the carrier, every neck length past its threshold and every right inverse and zero with its correction clause, the recovered map is smooth on the closed strip, solves the original equation on the open strip, has integrable original energy density and is the map of an actual strip between the outer chords. Strict local builds with receipts for the 7 modules of JainFirst/Unconditional/StageGluing/Recovery; 75 enforced three-axiom guards and 10 no-hypothesis examples in MainAudit.lean; independent statement referee: blueprint/evidence/stage-recovery-applications-referee.md. The selected retainedFrames is now chosen from the neck-continuous existence theorem. This statement and its proof are unchanged and have been rechecked against that choice; continuity of the selected frames is recorded separately in strip-gluing--stage-neck-continuous-frames. No continuity of the pointwise selected right inverses or corrections is asserted. Its retained corrections (retainedCorrection / allStageCorrectionFamily) are accordingly the choices for the new family and are not claimed equal to the earlier ones.",
-      "files": [
-        "JainFirst/Pairwise/NativeRestoredStageGeometry.lean",
-        "JainFirst/Pairwise/NativeRestoredStageRecovery.lean",
-        "JainFirst/Pairwise/NativeRestoredStageAudit.lean",
-        "JainFirst/Pairwise/NativeRestoredStageNative.lean",
-        "JainFirst/Pairwise/NativeRestoredStageEquation.lean",
-        "JainFirst/Unconditional/StageGluing/Recovery/Family.lean",
-        "JainFirst/Unconditional/StageGluing/Recovery/Interfaces.lean",
-        "JainFirst/Unconditional/StageGluing/Recovery/Pointwise.lean",
-        "JainFirst/Unconditional/StageGluing/Recovery/Main.lean",
-        "JainFirst/Unconditional/StageGluing/Recovery/MainAudit.lean"
-      ],
-      "status": "proved"
-    },
-    {
       "id": "strip-gluing--stage-coherent-physical-equation",
       "title": "Prove the physical equation of the coherent ordinary-stage corrections",
       "statement": "Let C be the coherent correction family of strip-gluing--stage-coherent-corrections: one choice, made once, of common constants, a neck threshold N and, for every member b of the complete finite carrier of broken configurations of P (every stage, the base stage ∅ included) and every R ≥ N, of a right inverse with range in the two-phase slice and a zero x_{b,R} of the restored-offset completed equation of the retained framed restored preglue of the two representatives of b at R, with the correction clause. For every member b and every R ≥ N, the literal restored-offset map of x_{b,R} satisfies the original Hamiltonian-perturbed Cauchy–Riemann equation of P(s) at every point of the open strip.",
@@ -16594,30 +16399,6 @@
         "JainFirst/Pairwise/NativeBrokenCollarParameterLimit.lean"
       ],
       "status": "open"
-    },
-    {
-      "id": "pair-square--disc-boundary-weight",
-      "title": "Identify disc-boundary weights",
-      "statement": "At every actual disc-bubble boundary of the required Q moduli, the original native weight equals the principal-component weight multiplied by the character of that same attached disc class.",
-      "status": "open",
-      "needs": [
-        "round-minimal-disc-charts",
-        "ordinary-stage-data--round-boundary-data",
-        "ordinary-stage-data--transported-boundary-data",
-        "varying-vertex-data--round-time-boundary",
-        "class-stabilization--critical-native-weight",
-        "capped-weights--proper-stage-controls",
-        "labelled-evaluation"
-      ],
-      "files": [
-        "JainFirst/Pairwise/GraphEndpoint.lean"
-      ],
-      "evidence": "Open actual disc-boundary class/weight attachment. Retain the same chosen principal component, disc and node; the boundary-label and potential formulas must apply to the original Q data. The graph endpoint square field does not prove this identity.",
-      "legacyId": "pair-square",
-      "group": "Ordinary strips and minimal discs",
-      "paper": "s3",
-      "paperLabel": "§3",
-      "assumptions": "Q is the fixed local trine datum S or an ordinary stage P(s), with its original datum, positive weight, full carriers and chosen corrections."
     },
     {
       "status": "proved",
@@ -19219,7 +19000,7 @@
       "assumptions": "Retain the selected problem and allowed breaking b specified in continuation-maps--breaking-preglue, the original δ, and the same preglue, frames, phase and correction family; only thresholds may increase."
     },
     {
-      "status": "open",
+      "status": "conditional",
       "legacyId": "continuation-regularity",
       "group": "Ordinary strips and minimal discs",
       "paper": "s3",
@@ -19236,10 +19017,32 @@
       ],
       "files": [
         "JainFirst/Analysis/NativeCurveLocalFullness.lean",
-        "JainFirst/Pairwise/NativeSelectedContinuationZeroChartsSelectedHomeomorph.lean"
+        "JainFirst/Pairwise/NativeSelectedContinuationZeroChartsSelectedHomeomorph.lean",
+        "JainFirst/Unconditional/ContinuationLocalFullness/FixedParameter.lean",
+        "JainFirst/Unconditional/ContinuationLocalFullness/RealCoordinate.lean",
+        "JainFirst/Unconditional/ContinuationLocalFullness/NativeTopology.lean",
+        "JainFirst/Unconditional/ContinuationLocalFullness/Curve.lean",
+        "JainFirst/Unconditional/ContinuationLocalFullness/Recovery.lean",
+        "JainFirst/Unconditional/ContinuationLocalFullness/NativeRecovery.lean",
+        "JainFirst/Unconditional/ContinuationLocalFullness/Paper.lean",
+        "JainFirst/Unconditional/ContinuationLocalFullness/Audit.lean"
       ],
-      "evidence": "Open. Generic tool: isOpenEmbedding_of_realCoordinates (JainFirst/Analysis/NativeCurveLocalFullness.lean). Template: gluing-uniqueness--local-fullness. Missing: the application to the continuation recoveries.",
-      "assumptions": "Retain the selected problem and allowed breaking b specified in continuation-maps--breaking-preglue, the original δ, and the same preglue, frames, phase and correction family; only thresholds may increase."
+      "evidence": "Conditional application. ContinuationLocalFullness.retainedCorrections_localFullness proves that the literal tube maps of the same retained correction states over every open neck interval containing a neck on a sufficiently late ray contain a neighbourhood of that recovery in the original retained index-one fibre. nativeStripRay_openInterval gives the identical conclusion for the actual native strips with the original compactified-map induced topology. The proof constructs a real coordinate on the full fixed-parameter native fibre from the original retained zero chart and the same represented state derivative's Fredholmness, index one and surjectivity, then applies the continuous injective real-curve theorem. The compiled paper_localFullness eliminator covers all nine original PaperContinuation constructors at the caller's unchanged parameter, weight, full endpoint paths and boundary tracks. The three original Open prerequisites still supply injectivity, continuity and the same recoveries' original retained index-one attachments. The continuation component is neither translated nor quotiented. Accepted evidence: docs/validation/continuation-local-fullness-4f58/verification-82ac107a.json.",
+      "assumptions": "Retain the selected problem and allowed breaking b specified in continuation-maps--breaking-preglue, the original δ, and the same preglue, frames, phase and correction family; only thresholds may increase.",
+      "conditionalOn": [
+        {
+          "node": "continuation-maps--breaking-injectivity",
+          "hypothesis": "For each original allowed breaking b, on one later ray (N_b, infinity), the literal compactified maps g_{b,R} of the native recoveries of the same selected correction states x_{b,R} are injective in R. Retain the same required K, selected member and parameter, original positive delta, full endpoint paths, preglue, frames, phase and coherent correction family; only the neck threshold may increase."
+        },
+        {
+          "node": "continuation-maps--breaking-native-continuity",
+          "hypothesis": "On that same later ray, R maps to the literal compactified map g_{b,R} of the same native recovery continuously in the original continuous-map space C(Square, M). Equivalently, use the original native topology induced by the full compactified-map readout, as identified by nativeStripMapHomeomorph. The datum, parameter, positive weight, full boundary tracks and endpoint paths, frames, phase and correction states are unchanged."
+        },
+        {
+          "node": "continuation-maps--breaking-recovered-index-one",
+          "hypothesis": "Each of those same recoveries on the same later ray has the original native index-one fibre's retained regularity witness: one RetainedNativeChart C and one represented state z with (z, a) in C.stateDomain and z in C.tube.core, with C.tube.map z equal to that literal recovery and C.sectionMap (z, a) = 0. For the SAME actual derivative fderiv (fun y => C.sectionMap (y, a)) z, the witness retains Fredholmness, equality of its index with C.stateLinearization.index, surjectivity, and index equal to one. The index-attachment prerequisite supplies index one for this same derivative; the already proved continuation-regularity action supplies the regularity side of the original contract. These are precisely the expanded HasRetainedIndexOneWitness clauses recorded by HasRetainedIndexOneMap, with the original family, member, positive weight and full chords unchanged. No unrelated chart, replacement index function or independent membership certificate is substituted."
+        }
+      ]
     },
     {
       "status": "open",

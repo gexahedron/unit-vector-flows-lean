@@ -1,0 +1,139 @@
+SITORY","GITHUB_RUN_ID","GITHUB_RUN_ATTEMPT","GITHUB_SHA"];
+  requireEvidence(Object.keys(expected.consumer).length===4&&keys.every(k=>typeof expected.consumer[k]==="string")&&/^[0-9]+$/.test(expected.consumer.GITHUB_RUN_ID)&&/^[0-9]+$/.test(expected.consumer.GITHUB_RUN_ATTEMPT)&&/^[0-9a-f]{40}$/.test(expected.consumer.GITHUB_SHA),"Invalid expected consumer identity");
+  const parts=new Map(),ready=[],jobIds=new Set(); let common=null;
+  for(const item of logs) {
+    requireEvidence(item && typeof item.content==="string" && item.content.length<=4*1024*1024,"Oversized/missing job log");
+    requireEvidence(Number.isInteger(item.job_id)&&!jobIds.has(item.job_id),"Missing/duplicate independently selected job");jobIds.add(item.job_id);
+    let begin=null,end=null,inside=false,body=[];
+    for(let line of item.content.split("\n")) {
+      if(line.endsWith("\r"))line=line.slice(0,-1);
+      line=line.replace(/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:\.\d+)?Z /,"");
+      if(line.startsWith("JAINB80F_TRANSPORT_READY ")) {
+        requireEvidence(!inside,"Ready marker inside payload");ready.push({job_id:item.job_id,value:JSON.parse(line.slice("JAINB80F_TRANSPORT_READY ".length))});
+      } else if(line.startsWith("JAINB80F_EXPORT_BEGIN ")) {
+        requireEvidence(!begin&&!end&&!inside,"Duplicate start frame");
+        begin=JSON.parse(line.slice("JAINB80F_EXPORT_BEGIN ".length));inside=true;
+      } else if(line.startsWith("JAINB80F_EXPORT_END ")) {
+        requireEvidence(inside&&begin&&!end,"Unexpected end frame");
+        end=JSON.parse(line.slice("JAINB80F_EXPORT_END ".length));inside=false;
+      } else if(inside) {
+        requireEvidence(line.startsWith("JAINB80F_")&&!line.includes("\r"),"Unexpected data inside frame");
+        body.push(line+"\n");
+      }
+    }
+    requireEvidence(begin&&end&&!inside&&JSON.stringify(begin)===JSON.stringify(end),"Incomplete/changed export frame");
+    const {part,...c}=begin;
+    requireEvidence(part&&Number.isInteger(part.index)&&part.index>=0&&part.index<c.part_count&&c.part_count<=32,"Invalid part index");
+    requireEvidence(part.path==="part-"+String(part.index).padStart(3,"0")+".txt"&&!parts.has(part.index),"Duplicate/foreign part");
+    const text=body.join("");const bytes=utf8Bytes(text);
+    requireEvidence(bytes.length===part.bytes&&body.length===part.lines&&part.weighted_log_bytes===bytes.length+64*body.length&&part.weighted_log_bytes<=2490000,"Part size/line/weight mismatch");
+    requireEvidence(sha256Bytes(bytes)===part.sha256,"Part digest mismatch");
+    requireEvidence(common===null||JSON.stringify(common)===JSON.stringify(c),"Different payload/consumer frames");
+    common=c;parts.set(part.index,{text,job_id:item.job_id,descriptor:part});
+  }
+  requireEvidence(parts.size===common.part_count,"Missing transport part");
+  requireEvidence(common.consumer&&Object.keys(common.consumer).length===4&&keys.every(k=>common.consumer[k]===expected.consumer[k]),"Consumer differs from independently pinned run/integration");
+  requireEvidence(parts.get(0)?.job_id===expected.receive_job_id&&ready.length===1&&ready[0].job_id===expected.receive_job_id,"Part0/ready marker is not from the pinned receiving job");
+  const anchor=ready[0].value;
+  requireEvidence(["archive_bytes","archive_sha256","payload_bytes","payload_sha256","part_count"].every(k=>anchor[k]===common[k])&&anchor.actual_gate_roots===11&&anchor.owned_roots===11,"Receiving-job transport anchor differs");
+  const ordered=Array.from({length:common.part_count},(_,i)=>{requireEvidence(parts.has(i),"Missing part sequence");return parts.get(i);});
+  const raw=ordered.map(x=>x.text).join(""); const rawBytes=utf8Bytes(raw);
+  requireEvidence(rawBytes.length===common.payload_bytes&&sha256Bytes(rawBytes)===common.payload_sha256,"Complete payload digest mismatch");
+  const files=Object.create(null);let stage="payload",current=null,archiveInfo=null,b64=[],b64Count=0;
+  const infoEqual=(a,b)=>a.archive_bytes===b.archive_bytes&&a.archive_sha256===b.archive_sha256;
+  const safePath=s=>typeof s==="string"&&s.length>0&&!s.startsWith("/")&&!s.includes("\\")&&!/[\u0000-\u001f\u007f]/.test(s)&&s.split("/").every(x=>x!==""&&x!=="."&&x!=="..");
+  for(const line of raw.slice(0,-1).split("\n")) {
+    const sep=line.indexOf(" ");requireEvidence(sep>0,"Missing record separator");
+    const kind=line.slice(0,sep),data=line.slice(sep+1);
+    if(kind==="JAINB80F_PAYLOAD") {
+      const v=JSON.parse(data);requireEvidence(stage==="payload"&&v.schema==="jain-b80f-lossless-log-payload/v1"&&infoEqual(v,common),"Wrong payload start");stage="texts";
+    } else if(kind==="JAINB80F_TEXT_BEGIN") {
+      const v=JSON.parse(data);
+      requireEvidence(stage==="texts"&&!current&&safePath(v.path)&&!Object.hasOwn(files,v.path)&&Number.isInteger(v.bytes)&&v.bytes>=0&&v.bytes<=64*1024*1024&&/^[0-9a-f]{64}$/.test(v.sha256),"Invalid/duplicate text file");
+      current={info:v,chunks:[],count:0};
+    } else if(kind==="JAINB80F_TEXT") {
+      requireEvidence(stage==="texts"&&current,"Text outside file");
+      const p=data.indexOf(" "),index=Number(data.slice(0,p)),v=JSON.parse(data.slice(p+1));
+      requireEvidence(p>0&&Number.isInteger(index)&&index===current.count&&typeof v==="string","Text segment sequence differs");
+      current.chunks.push(v);current.count++;
+    } else if(kind==="JAINB80F_TEXT_END") {
+      requireEvidence(stage==="texts"&&current,"Unexpected text end");
+      const v=JSON.parse(data),{segments,...info}=v;
+      requireEvidence(JSON.stringify(info)===JSON.stringify(current.info)&&segments===current.count,"Text ending differs");
+      const text=current.chunks.join(""),bytes=utf8Bytes(text);
+      requireEvidence(bytes.length===info.bytes&&sha256Bytes(bytes)===info.sha256,"Original text bytes differ");
+      files[info.path]={text,bytes:info.bytes,sha256:info.sha256};current=null;
+    } else if(kind==="JAINB80F_ARCHIVE_BEGIN") {
+      const v=JSON.parse(data);requireEvidence(stage==="texts"&&!current&&v.encoding==="base64"&&v.line_characters===1024&&infoEqual(v,common),"Invalid archive beginning");
+      archiveInfo=v;stage="archive";
+    } else if(kind==="JAINB80F_B64") {
+      requireEvidence(stage==="archive","Archive segment outside archive");
+      const p=data.indexOf(" "),index=Number(data.slice(0,p)),v=data.slice(p+1);
+      requireEvidence(p>0&&index===b64Count&&v.length>0&&v.length<=1024&&/^[A-Za-z0-9+/]+={0,2}$/.test(v),"Archive segment sequence/encoding differs");
+      b64.push(v);b64Count++;
+    } else if(kind==="JAINB80F_ARCHIVE_END") {
+      const v=JSON.parse(data);requireEvidence(stage==="archive"&&v.segments===b64Count&&infoEqual(v,archiveInfo),"Archive ending differs");stage="complete";
+    } else throw new Error("Unexpected transport record: "+kind);
+  }
+  requireEvidence(stage==="complete"&&!current,"Incomplete transport payload");
+  const base64=b64.join(""),bytes=decodeBase64(base64);
+  requireEvidence(bytes.length===common.archive_bytes&&bytes.length<=16*1024*1024&&sha256Bytes(bytes)===common.archive_sha256,"Owned archive digest/size mismatch");
+  return {schema:"jain-b80f-cloud-received-log-transport/v1",transport_verification:"all-parts-full-text-and-archive-digests-verified",proof_acceptance:"independent-review-required",consumer:common.consumer,
+    archive_bytes:bytes.length,archive_sha256:common.archive_sha256,archive_base64:base64,payload_sha256:common.payload_sha256,payload_bytes:common.payload_bytes,
+    parts:ordered.map(x=>({job_id:x.job_id,...x.descriptor})),files};
+}
+
+
+function selftestHostedEvidenceParser() {
+  const compact=v=>JSON.stringify(v,Object.keys(v).sort()).replace(/[\u007f-\uffff]/g,c=>"\\u"+c.charCodeAt(0).toString(16).padStart(4,"0"));
+  const jsonString=v=>JSON.stringify(v).replace(/[\u007f-\uffff]/g,c=>"\\u"+c.charCodeAt(0).toString(16).padStart(4,"0"));
+  const original='âˆ€ Î± â†’ Î² ðŸ˜€\r\nquotes" slash\\\t\n';
+  const info={path:"runs/1/logs/Audit.log",bytes:utf8Bytes(original).length,sha256:sha256Bytes(utf8Bytes(original))};
+  const archive=utf8Bytes("transport-only fixture");
+  const alphabet="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
+  let b64="";for(let i=0;i<archive.length;i+=3){const a=archive[i],b=archive[i+1]||0,c=archive[i+2]||0,v=(a<<16)|(b<<8)|c;b64+=alphabet[(v>>>18)&63]+alphabet[(v>>>12)&63]+(i+1<archive.length?alphabet[(v>>>6)&63]:"=")+(i+2<archive.length?alphabet[v&63]:"=");}
+  const ainfo={archive_bytes:archive.length,archive_sha256:sha256Bytes(archive)};
+  const lines=[
+    "JAINB80F_PAYLOAD "+compact({schema:"jain-b80f-lossless-log-payload/v1",...ainfo}),
+    "JAINB80F_TEXT_BEGIN "+compact(info),
+    "JAINB80F_TEXT 0 "+jsonString(original.slice(0,5)),
+    "JAINB80F_TEXT 1 "+jsonString(original.slice(5)),
+    "JAINB80F_TEXT_END "+compact({...info,segments:2}),
+    "JAINB80F_ARCHIVE_BEGIN "+compact({...ainfo,encoding:"base64",line_characters:1024}),
+    "JAINB80F_B64 0 "+b64,
+    "JAINB80F_ARCHIVE_END "+compact({...ainfo,segments:1})];
+  const payload=lines.join("\n")+"\n";
+  const consumer={GITHUB_REPOSITORY:"gexahedron/unit-vector-flows-lean",GITHUB_RUN_ID:"123",GITHUB_RUN_ATTEMPT:"1",GITHUB_SHA:"0".repeat(40)};
+  const expected={consumer,receive_job_id:1000};
+  const common={consumer,...ainfo,payload_bytes:utf8Bytes(payload).length,payload_sha256:sha256Bytes(utf8Bytes(payload)),part_count:2};
+  const groups=[lines.slice(0,3),lines.slice(3)];
+  const logs=groups.map((rows,index)=>{
+    const text=rows.join("\n")+"\n", bytes=utf8Bytes(text);
+    const part={index,path:"part-"+String(index).padStart(3,"0")+".txt",bytes:bytes.length,lines:rows.length,weighted_log_bytes:bytes.length+64*rows.length,sha256:sha256Bytes(bytes)};
+    const frame=JSON.stringify({...common,part});
+    const ready={...ainfo,payload_bytes:common.payload_bytes,payload_sha256:common.payload_sha256,part_count:2,actual_gate_roots:11,owned_roots:11};
+    const log=["ordinary log",...(index===0?["JAINB80F_TRANSPORT_READY "+JSON.stringify(ready)]:[]),"JAINB80F_EXPORT_BEGIN "+frame,...rows,"JAINB80F_EXPORT_END "+frame,"post job"];
+    return {job_id:1000+index,content:log.map(s=>"2026-12-10T00:00:00.1234567Z "+s).join("\r\n")+"\r\n"};
+  });
+  const result=parseHostedEvidenceLogs(logs,expected);
+  requireEvidence(result.files[info.path].text===original && result.archive_base64===b64&&result.parts.length===2,"Complete fixture roundtrip failed");
+  const negative=[
+    logs.slice(0,1),
+    [logs[0],logs[0]],
+    [logs[0],{...logs[1],content:logs[1].content.replace("JAINB80F_TEXT 1","JAINB80F_TEXT 9")}],
+    [logs[0],{...logs[1],content:logs[1].content.replace("JAINB80F_EXPORT_END ","JAINB80F_MISSING_END ")}],
+    [logs[0],{...logs[1],content:logs[1].content.replace(b64,b64.slice(0,-4)+"AAAA")}]
+  ];
+  for(const bad of negative) { let rejected=false;try{parseHostedEvidenceLogs(bad,expected);}catch{rejected=true;} requireEvidence(rejected,"Malformed/missing/tampered fixture accepted"); }
+  for(const badExpected of [{...expected,receive_job_id:999},{...expected,consumer:{...consumer,GITHUB_RUN_ID:"124"}}]){let rejected=false;try{parseHostedEvidenceLogs(logs,badExpected);}catch{rejected=true;}requireEvidence(rejected,"Foreign consumer/receiving job accepted");}
+  requireEvidence(bytesHex(decodeBase64("AAEC/w=="))==="000102ff","Base64 vector mismatch");
+  for(const bad of ["A===","AB==","AAB=","AAEC/w","AAEC_w=="]){let rejected=false;try{decodeBase64(bad);}catch{rejected=true;}requireEvidence(rejected,"Malformed base64 accepted");}
+  requireEvidence(sha256Bytes(utf8Bytes(""))==="e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855","SHA empty vector mismatch");
+  requireEvidence(sha256Bytes(utf8Bytes("abc"))==="ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad","SHA abc vector mismatch");
+  requireEvidence(sha256Bytes(utf8Bytes("abcdbcdecdefdefgefghfghighijhijkijkljklmklmnlmnomnopnopq"))==="248d6a61d20638b8e5c026930c3e6039a33ce45964ff2167f6ecedd419db06c1","SHA multiblock vector mismatch");
+  requireEvidence(bytesHex(utf8Bytes("âˆ€Î±â†’Î²ðŸ˜€"))==="e28880ceb1e28692ceb2f09f9880","UTF8 vector mismatch");
+  return {complete_unicode_text_and_binary_fixture:"passed",split_parts:2,malformed_transport_cases:5,foreign_consumer_cases:2,malformed_base64_cases:5,sha256_standard_vectors:3,utf8_vector:"passed",actual_producer_evidence:"not-received"};
+}
+if (typeof module !== "undefined" && module.exports) module.exports={parseHostedEvidenceLogs,selftestHostedEvidenceParser};
+if (typeof process !== "undefined" && process.argv.includes("--selftest")) console.log(JSON.stringify(selftestHostedEvidenceParser()));
+PKõ& `C  `C  PK-    ÜAŠ]<Ö:² ²            ¤    owned-evidence.tar.gzPK-    ÜAŠ]³áÌÍ„  Í„             ¤õ receive-hosted-checkpoint.pyPK-    ÜAŠ]û,Ë*€  €             ¤Œ transport.jsonPK-    ÜAŠ]’….Ÿ€D  €D             ¤È¨ hosted-log-transport.pyPK-    ÜAŠ]õ& `C  `C             ¤í parse-hosted-log-transport.jsPK      Y  81Ž   

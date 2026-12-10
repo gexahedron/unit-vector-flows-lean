@@ -1,0 +1,36 @@
+{
+  "schema": "jain-relative-homotopy-chart-cover-local-diagnostic-v1",
+  "action": "continuation-analysis--parameter-chart-cover",
+  "acceptance": "none; failed preliminary local compilation, not a fresh audit or proof-acceptance receipt",
+  "source_commit_before_untracked_roots": "884906e006a4742ad880dfed0c63f86c1cd5e7ee",
+  "compiler": {
+    "version": "Lean 4.36.0",
+    "platform": "x86_64-unknown-linux-gnu",
+    "commit": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+    "sha256": "db7f559d05795e7af52e42bc966c90240a39dcb9712161c54c97afa546e20c00"
+  },
+  "dependency_preparation": {
+    "locked_configuration_unchanged": true,
+    "official_mathlib_cache_files_downloaded_and_decompressed": 3495,
+    "project_prerequisites_for_charts_and_weighted": 5,
+    "no_tau_ceti_project_tail_started": true
+  },
+  "command": "python3 tools/lean/local_ci.py --state .lean-ci/initial-b80f build --plan .lean-ci/initial-b80f/plan.json --jobs 1 --memory-mib 4000",
+  "fresh": false,
+  "run_directory": ".lean-ci/initial-b80f/runs/1796866046530815043",
+  "roots": {
+    "JainFirst.Unconditional.RelativeHomotopyChartCover.Charts": {
+      "source_sha256": "2a7c252ab5e88e98e012a346a603f2b1634f0791b4852aa91f8b7fd9a3b195d9",
+      "observed_status": "compiler error",
+      "diagnostic": "line 114: rewrite did not find q.val.1.2 in goal q.val ∈ {q | 0 < q.1.2}; the associated unsolved goal starts at line 97"
+    },
+    "JainFirst.Unconditional.RelativeHomotopyChartCover.Weighted": {
+      "source_sha256": "2ff6bc340d1d7093a81c982fc947bf1cf187c6802c5bb03d38f5604ccec1f34c",
+      "observed_status": "no compiler result observed before interruption"
+    }
+  },
+  "process_exit_code": 247,
+  "interruption": "Executor became reconnecting, then offline. Reading the final local summary failed with exec-server transport disconnected and recovery timeout after 45 seconds. The cause of exit 247 was not verified.",
+  "correction": "Charts was subsequently corrected as Git blob ae88b3ae27346d94b67f0e8ecf0547947ae5229f by making the positivity goal explicit before rewriting. That corrected blob was not locally recompiled.",
+  "next_required": "Validate the complete final source cohort using the contribution manifest and the unchanged fresh implementation/audit checker. No blueprint status follows from this diagnostic."
+}

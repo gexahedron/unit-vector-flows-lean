@@ -649,32 +649,6 @@
         }
       ]
     },
-    "capped-weights--finite-profile-weights": {
-      "nodeSha256": "dec31406d18bd51980385d8410df68020dac35d6ae1f3273a5bdfa17d7cd8e57",
-      "reviewBasis": [
-        "integration-overrides/90-final-disc-pruning.json"
-      ],
-      "sourceChecks": [
-        {
-          "path": "JainFirst/Pairwise/TrineHeightSelectedConservation.lean",
-          "declaration": "prescribedHeight_selected_finite_endpoints_energy_class",
-          "line": 57,
-          "materialHypotheses": "Same fixed first-height datum0<epsilon<pi, bounded fixed-ended sequence, nonempty finite profiles, ordered separated shifts, small off-profile mass and no concentration; conclusion actual local polygon class sum."
-        },
-        {
-          "path": "JainFirst/Pairwise/TrineLowEnergyWeights.lean",
-          "declaration": "nativeLabelStrip",
-          "line": 36,
-          "materialHypotheses": "Changes only support labels, retaining the exact original native map, full chords, equation and energy."
-        },
-        {
-          "path": "JainFirst/Pairwise/NativeCoefficientAssembly.lean",
-          "declaration": "nativePolygonWeight_add",
-          "line": 181,
-          "materialHypotheses": "Same original field units and native trine/torus labelled class; finite iteration sends sum to product."
-        }
-      ]
-    },
     "capped-weights--proper-stage-body": {
       "nodeSha256": "4fc27ec733a58172a626fc3dd1d1e19186ddc6bd345e152186f46e88f910e35a",
       "reviewBasis": [
@@ -1235,21 +1209,6 @@
           "declaration": "JainFirst.Pairwise.NativeBaseStageLimiting.selectedWeightOrder_with_originalPacket_limitingIndex",
           "materialHypotheses": "SAME original selected P and required native index1/2 configurations; all ordinary stages including empty base; original packet, weight, full chords, actual selected profiles and same constructed energy/class witness. Full original statement accepted independently.",
           "role": "proof"
-        }
-      ]
-    },
-    "class-stabilization--critical-native-weight": {
-      "nodeSha256": "5cf7871f7bbf37b5756974ca69dc1e17915da7930f3e2a688150258fd0c1f0fe",
-      "reviewBasis": [
-        "compactness_gluing"
-      ],
-      "sourceChecks": [
-        {
-          "path": "JainFirst/Pairwise/TrineHeightCriticalClassConservation.lean",
-          "declaration": "physicalFirstDisc_source_nativeWeight",
-          "line": 111,
-          "materialHypotheses": "Same first-height hypotheses, critical P,w,d and component equality; arbitrary field K and fixed lambda:Fin3→K×; eventual exact nativeStripWeight=trineNativeBoundaryWeight.",
-          "sourceSha256": "9c213fbdcdc53a2f26fde87c86696fea4387dd123264cef06379b83a2d399f35"
         }
       ]
     },
@@ -14945,27 +14904,15 @@
         }
       ]
     },
-    "pair-square--boundary-weight-identity": {
-      "nodeSha256": "ac8b365ad84913a0af6829ba76d408159734eb609f50560bd07eef233570293d",
-      "reviewBasis": [
-        "integration-overrides/90-final-disc-pruning.json",
-        "ordinary_a"
-      ],
-      "sourceChecks": [
-        {
-          "path": "JainFirst/Pairwise/GraphEndpoint.lean",
-          "declaration": "GraphStripWitness",
-          "line": 145,
-          "materialHypotheses": "No geometric boundary-weight theorem in GraphEndpoint. Trine completed-map weight product is narrow support; actual P broken boundaries and disc ends still require original class/weight attachments.",
-          "role": "consumer contract; square and coherent stage data are supplied fields, not proved here"
-        }
-      ]
-    },
     "pair-square--curved-identity": {
-      "nodeSha256": "bb58cde41fd382395e16b018f86d17163c1b4776f63b7821219fb313df3fe9ff",
+      "nodeSha256": "86ba4e72c807ab045da5bc1192e65fb6274791d61f87448cad84ab3c16f4ac66",
       "reviewBasis": [
         "blueprint/evidence/open-obligation-reduction-20261210/mathematical-reconstruction.md",
-        "blueprint/atomic/history/open-obligation-reduction-20261210-before.json"
+        "blueprint/atomic/history/open-obligation-reduction-20261210-before.json",
+        "docs/research/boundary-weight-simplification-20261210/agents/weight-cuts-referee/verification.json",
+        "docs/research/boundary-weight-simplification-20261210/agents/weight-cuts-referee/report.md",
+        "blueprint/atomic/history/boundary-weight-simplification-20261210-before.json",
+        "docs/research/boundary-weight-simplification-20261210/agents/weight-migration/report.md"
       ],
       "sourceChecks": [
         {
@@ -14979,31 +14926,75 @@
           "declaration": "classCount_zero_of_boundaryEven",
           "line": 73,
           "materialHypotheses": "Finite tagged end carrier and its classwise even boundary; no all-arity compactification or Sobolev acceptance."
-        }
-      ],
-      "previousReview": "blueprint/atomic/history/open-obligation-reduction-20261210-before.json#/originalSourceReviews/pair-square--curved-identity"
-    },
-    "pair-square--disc-boundary-weight": {
-      "nodeSha256": "ce4c9cc39da9aeed4c0171d5b46531fb91bb239f1a4abc639e4ca0e72f473e84",
-      "reviewBasis": [
-        "integration-overrides/90-final-disc-pruning.json",
-        "ordinary_a"
-      ],
-      "sourceChecks": [
+        },
         {
-          "path": "JainFirst/Pairwise/GraphEndpoint.lean",
-          "declaration": "GraphStripWitness",
-          "line": 145,
-          "materialHypotheses": "No geometric boundary-weight theorem in GraphEndpoint. Trine completed-map weight product is narrow support; actual P broken boundaries and disc ends still require original class/weight attachments.",
-          "role": "consumer contract; square and coherent stage data are supplied fields, not proved here"
+          "path": "JainFirst/Unconditional/DiscFaceBuildings/Face.lean",
+          "declaration": "discFaceBuilding_class",
+          "line": 357,
+          "materialHypotheses": "The exact given disc-face class is its stationary principal class zero plus its same full physical disc insertion; actual selected-family collar class attachment remains Open.",
+          "qualificationBoundary": "Existing accepted/source-reviewed API readout only; no new Lean, helper or curvature acceptance is granted."
+        },
+        {
+          "path": "JainFirst/Unconditional/BrokenEndAcceptance/Stage.lean",
+          "declaration": "stripClassWithLabels_stageCollarStrip",
+          "line": 112,
+          "materialHypotheses": "Readback of the same chosen coherent ordinary collar, full chords and labelled class; no older pointwise correction family is substituted.",
+          "qualificationBoundary": "Existing accepted/source-reviewed API readout only; no new Lean, helper or curvature acceptance is granted."
+        },
+        {
+          "path": "JainFirst/Unconditional/NativeRetainedUnaryGeometry/Stage.lean",
+          "declaration": "class_transport",
+          "line": 108,
+          "materialHypotheses": "Original Dart E ambient, Option(Finset E) labels and same full class, including the empty stage.",
+          "qualificationBoundary": "Existing accepted/source-reviewed API readout only; no new Lean, helper or curvature acceptance is granted."
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeGraphModuli.lean",
+          "declaration": "canonicalStageCounts_matrix",
+          "line": 104,
+          "materialHypotheses": "Original complete finite native carrier and original coefficient matrix; tags and multiplicity remain unchanged.",
+          "qualificationBoundary": "Existing accepted/source-reviewed API readout only; no new Lean, helper or curvature acceptance is granted."
+        },
+        {
+          "path": "JainFirst/Pairwise/GraphVertexRoundWeights.lean",
+          "declaration": "stageExponent_vertexDisc",
+          "line": 42,
+          "materialHypotheses": "Original inverse-exponent character on every full vertex-boundary disc class, including the empty-stage product.",
+          "qualificationBoundary": "Existing accepted/source-reviewed API readout only; no new Lean, helper or curvature acceptance is granted."
+        },
+        {
+          "path": "JainFirst/Pairwise/GraphStageDiscDegrees.lean",
+          "declaration": "stageExponent_stageDisc",
+          "line": 157,
+          "materialHypotheses": "Original inverse-exponent character on every full stage-boundary disc class.",
+          "qualificationBoundary": "Existing accepted/source-reviewed API readout only; no new Lean, helper or curvature acceptance is granted."
+        },
+        {
+          "path": "JainFirst/Pairwise/GraphVertexRoundDiscPotential.lean",
+          "declaration": "unitBranes_evaluate",
+          "line": 87,
+          "materialHypotheses": "Existing all-class physical boundary-brane evaluation for the original graph character.",
+          "qualificationBoundary": "Existing accepted/source-reviewed API readout only; no new Lean, helper or curvature acceptance is granted."
+        },
+        {
+          "path": "JainFirst/Pairwise/GraphStageRoundPotential.lean",
+          "declaration": "unitBranes_stage_weight",
+          "line": 44,
+          "materialHypotheses": "Same original upper-boundary potential units and full stage disc class; no replacement coefficient gauge.",
+          "qualificationBoundary": "Existing accepted/source-reviewed API readout only; no new Lean, helper or curvature acceptance is granted."
         }
-      ]
+      ],
+      "previousReview": "blueprint/atomic/history/boundary-weight-simplification-20261210-before.json#/originalSourceReviews/pair-square--curved-identity"
     },
     "pair-square--local-height-curvature": {
-      "nodeSha256": "26fbcd7c73345b715431ee9fc6fb81ecbe9eca7e0787eea29265efa0b704f66e",
+      "nodeSha256": "13b155106c068bb7e88647d67c13a234864a36540892fca43b0c0ffeca2c83f5",
       "reviewBasis": [
         "blueprint/evidence/open-obligation-reduction-20261210/mathematical-reconstruction.md",
-        "blueprint/atomic/history/open-obligation-reduction-20261210-before.json"
+        "blueprint/atomic/history/open-obligation-reduction-20261210-before.json",
+        "docs/research/boundary-weight-simplification-20261210/agents/weight-cuts-referee/verification.json",
+        "docs/research/boundary-weight-simplification-20261210/agents/weight-cuts-referee/report.md",
+        "blueprint/atomic/history/boundary-weight-simplification-20261210-before.json",
+        "docs/research/boundary-weight-simplification-20261210/agents/weight-migration/report.md"
       ],
       "sourceChecks": [
         {
@@ -15017,9 +15008,58 @@
           "declaration": "classCount_zero_of_boundaryEven",
           "line": 73,
           "materialHypotheses": "Finite tagged end carrier and its classwise even boundary; no all-arity compactification or Sobolev acceptance."
+        },
+        {
+          "path": "JainFirst/Unconditional/DiscFaceBuildings/Face.lean",
+          "declaration": "discFaceBuilding_class",
+          "line": 357,
+          "materialHypotheses": "The exact given disc-face class is its stationary principal class zero plus its same full physical disc insertion; actual selected-family collar class attachment remains Open.",
+          "qualificationBoundary": "Existing accepted/source-reviewed API readout only; no new Lean, helper or curvature acceptance is granted."
+        },
+        {
+          "path": "JainFirst/Unconditional/BrokenEndAcceptance/Trine.lean",
+          "declaration": "stripClassWithLabels_trineCollarStrip",
+          "line": 120,
+          "materialHypotheses": "Same selected local S and coherent recovery; ordered input/output classes retain their original labelled full classes.",
+          "qualificationBoundary": "Existing accepted/source-reviewed API readout only; no new Lean, helper or curvature acceptance is granted."
+        },
+        {
+          "path": "JainFirst/Pairwise/TrineLowEnergyWeights.lean",
+          "declaration": "trineModuliWeight_mk",
+          "line": 57,
+          "materialHypotheses": "Original local Fin 3 coefficient units and native quotient weight, separately from graph Dart E coefficients.",
+          "qualificationBoundary": "Existing accepted/source-reviewed API readout only; no new Lean, helper or curvature acceptance is granted."
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeCoefficientAssembly.lean",
+          "declaration": "nativePolygonWeight_add",
+          "line": 181,
+          "materialHypotheses": "Original character applied to the signed sum of the same ordered component classes; no quotient of tags by equal weights.",
+          "qualificationBoundary": "Existing accepted/source-reviewed API readout only; no new Lean, helper or curvature acceptance is granted."
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeCoefficientAssembly.lean",
+          "declaration": "nativePolygonWeight_attach_disc",
+          "line": 187,
+          "materialHypotheses": "Original local character of the same full disc insertion and stationary principal unit coefficient.",
+          "qualificationBoundary": "Existing accepted/source-reviewed API readout only; no new Lean, helper or curvature acceptance is granted."
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeHeightTrineBoundaryPotentials.lean",
+          "declaration": "boundaryBackground_eq_original",
+          "line": 69,
+          "materialHypotheses": "Accepted exact original ambient background for the selected local datum.",
+          "qualificationBoundary": "Existing accepted/source-reviewed API readout only; no new Lean, helper or curvature acceptance is granted."
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeHeightTrineBoundaryPotentials.lean",
+          "declaration": "boundaryBranes_evaluate",
+          "line": 77,
+          "materialHypotheses": "Accepted universal physical readback on both boundary sides and every full original relative disc class, at the same local Fin 3 units.",
+          "qualificationBoundary": "Existing accepted/source-reviewed API readout only; no new Lean, helper or curvature acceptance is granted."
         }
       ],
-      "previousReview": "blueprint/atomic/history/open-obligation-reduction-20261210-before.json#/originalSourceReviews/pair-square--local-height-curvature"
+      "previousReview": "blueprint/atomic/history/boundary-weight-simplification-20261210-before.json#/originalSourceReviews/pair-square--local-height-curvature"
     },
     "pair-square--same-family-potential-cancellation": {
       "nodeSha256": "28db668cd5f467b32fdcda00040c558bae7d0f6cee2f14b5bf039b39c00dcd8e",
@@ -18366,33 +18406,6 @@
         }
       ]
     },
-    "strip-gluing--stage-class-addition": {
-      "nodeSha256": "6c0c916e4a60e56cbf278da5cdfcc4bb258fd8e1e34e7a83f7b86562cd516fb9",
-      "reviewBasis": [
-        "compactness_gluing",
-        "ordinary_b",
-        "nativeRecoveryIndex",
-        "nativeStageProfileGluing",
-        "stageRecoveryApplications",
-        "neckContinuousFrames"
-      ],
-      "sourceChecks": [
-        {
-          "path": "JainFirst/Unconditional/StageGluing/Recovery/Interfaces.lean",
-          "declaration": "StageClassAddition",
-          "line": 212,
-          "materialHypotheses": "The hypotheses of StageCompletedCorrection; the per-family predicate ClassAdditionAt of allStageCorrectionFamily.",
-          "role": "proof"
-        },
-        {
-          "path": "JainFirst/Unconditional/StageGluing/Recovery/Main.lean",
-          "declaration": "stageClassAddition",
-          "line": 96,
-          "materialHypotheses": "None.",
-          "role": "proof"
-        }
-      ]
-    },
     "strip-gluing--stage-coherent-class-addition": {
       "nodeSha256": "89fd7b3805be8e9dcb631fa4e859e2c318fba0767bb05bed442ea32936b934e2",
       "reviewBasis": [
@@ -18698,32 +18711,6 @@
         }
       ]
     },
-    "strip-gluing--stage-finite-energy": {
-      "nodeSha256": "e8f7e16ee40fb95eee0f5ca77f1e5b0b108c6ac997cc061aeb6e37bc628777de",
-      "reviewBasis": [
-        "evidence/restored-stage-recovery.json",
-        "evidence/restored-stage-recovery.referee.md",
-        "nativeRecoveryIndex",
-        "stageRecoveryApplications",
-        "neckContinuousFrames"
-      ],
-      "sourceChecks": [
-        {
-          "path": "JainFirst/Unconditional/StageGluing/Recovery/Interfaces.lean",
-          "declaration": "StageFiniteEnergy",
-          "line": 196,
-          "materialHypotheses": "The hypotheses of StageCompletedCorrection; the per-family predicate FiniteEnergyAt of allStageCorrectionFamily.",
-          "role": "proof"
-        },
-        {
-          "path": "JainFirst/Unconditional/StageGluing/Recovery/Main.lean",
-          "declaration": "stageFiniteEnergy",
-          "line": 90,
-          "materialHypotheses": "None.",
-          "role": "proof"
-        }
-      ]
-    },
     "strip-gluing--stage-neck-continuous-frames": {
       "nodeSha256": "99c136f98fb64355d4788e661f9b59567867030c248e26ec8b6267c28476bcf3",
       "reviewBasis": [
@@ -18904,32 +18891,6 @@
         }
       ]
     },
-    "strip-gluing--stage-physical-equation": {
-      "nodeSha256": "a93d5bb72432960344c622a83d0929ff6218074b28ec793fc040b06020eab6ce",
-      "reviewBasis": [
-        "evidence/restored-stage-recovery.json",
-        "evidence/restored-stage-recovery.referee.md",
-        "nativeRecoveryIndex",
-        "stageRecoveryApplications",
-        "neckContinuousFrames"
-      ],
-      "sourceChecks": [
-        {
-          "path": "JainFirst/Unconditional/StageGluing/Recovery/Interfaces.lean",
-          "declaration": "StagePhysicalEquation",
-          "line": 184,
-          "materialHypotheses": "The hypotheses of StageCompletedCorrection; the per-family predicate PhysicalEquationAt of allStageCorrectionFamily.",
-          "role": "proof"
-        },
-        {
-          "path": "JainFirst/Unconditional/StageGluing/Recovery/Main.lean",
-          "declaration": "stagePhysicalEquation",
-          "line": 84,
-          "materialHypotheses": "None.",
-          "role": "proof"
-        }
-      ]
-    },
     "strip-gluing--stage-preglue": {
       "nodeSha256": "f0f70add996cece5cc23d583bb1336a57dc99b7088e6044d9255df9a7daecffa",
       "reviewBasis": [
@@ -18954,32 +18915,6 @@
           "declaration": "exists_weightedPhysicalPreglue",
           "line": 62,
           "materialHypotheses": "Supporting estimate only: original StageWeight and round ends, constants before R, decay rate above the same positive weight. No restored completed-section identity asserted."
-        }
-      ]
-    },
-    "strip-gluing--stage-smooth-recovery": {
-      "nodeSha256": "d3af9f919f56b8af158205d13697db41760256eab1641da937d5ba5384038c8f",
-      "reviewBasis": [
-        "evidence/restored-stage-recovery.json",
-        "evidence/restored-stage-recovery.referee.md",
-        "nativeRecoveryIndex",
-        "stageRecoveryApplications",
-        "neckContinuousFrames"
-      ],
-      "sourceChecks": [
-        {
-          "path": "JainFirst/Unconditional/StageGluing/Recovery/Interfaces.lean",
-          "declaration": "StageSmoothRecovery",
-          "line": 172,
-          "materialHypotheses": "The hypotheses of StageCompletedCorrection; the per-family predicate SmoothRecoveryAt of allStageCorrectionFamily.",
-          "role": "proof"
-        },
-        {
-          "path": "JainFirst/Unconditional/StageGluing/Recovery/Main.lean",
-          "declaration": "stageSmoothRecovery",
-          "line": 78,
-          "materialHypotheses": "None.",
-          "role": "proof"
         }
       ]
     },
@@ -19175,36 +19110,6 @@
         }
       ]
     },
-    "strip-gluing--trine-class-addition": {
-      "nodeSha256": "728439c18c89d1bdc27a95a2e94063d8fd88bb0ee5f7f80e21822c664eaf010e",
-      "reviewBasis": [
-        "ordinary_a",
-        "nativeRecoveryIndex"
-      ],
-      "sourceChecks": [
-        {
-          "path": "JainFirst/Pairwise/TrineHeightGluingClass.lean",
-          "declaration": "TrineHeightIsolatedPairSplice.eventually_physicalClass_eq_add",
-          "line": 67,
-          "materialHypotheses": "Same original isolated L,R,S,I; delta>=0; rate,K,rho; eventually forall actual C, physical signedSquareClass equals original class sum. Native g existence is unnecessary.",
-          "role": "proof"
-        },
-        {
-          "path": "JainFirst/Pairwise/NativeTrineCorrectionInvariants.lean",
-          "declaration": "eventually_nativeStrip_class_eq_add",
-          "line": 58,
-          "sourceSha256": "f16d793c275c55f47630b891e06cdab5cd9c9dd6ae6185991d59bd0c4156ea2a",
-          "materialHypotheses": "The original class identity now holds for the constructed nativeStrip of every retained local-S correction. Its literal map is C.physicalMap, so the existing original-map class theorem applies without a supplied native-recovery premise. The same accepted finite family retains its original class equality and correction packets."
-        },
-        {
-          "path": "JainFirst/Pairwise/NativeTrineCorrectionFinite.lean",
-          "declaration": "recoveredStrip_class",
-          "line": 52,
-          "sourceSha256": "3fe4fc203d6543285680fa6ed42ee3732d53060c638a619fdd64032a683fb3bd",
-          "materialHypotheses": "The original class identity now holds for the constructed nativeStrip of every retained local-S correction. Its literal map is C.physicalMap, so the existing original-map class theorem applies without a supplied native-recovery premise. The same accepted finite family retains its original class equality and correction packets."
-        }
-      ]
-    },
     "strip-gluing--trine-coherent-class-addition": {
       "nodeSha256": "ae749a0c9d9e235ccd558b0c9d959f7096c7aae5c9831c5a0fe8aca29eb8a3d5",
       "reviewBasis": [
@@ -19321,36 +19226,6 @@
           "declarationKind": "theorem",
           "materialHypotheses": "Same once-selected coherent family C, original packet hPacket, original positive weight and rate, original inverse/splice/offset/alignments, complete finite carrier and literal native maps; no new family or old-inverse-bound comparison. The same corrected map is smooth and is exactly the complete-square native recovery, preserving full chords and brane edges.",
           "reading": "Same once-selected coherent family C, original packet hPacket, original positive weight and rate, original inverse/splice/offset/alignments, complete finite carrier and literal native maps; no new family or old-inverse-bound comparison. The same corrected map is smooth and is exactly the complete-square native recovery, preserving full chords and brane edges."
-        }
-      ]
-    },
-    "strip-gluing--trine-native-weight-product": {
-      "nodeSha256": "c97f7a264fc04cbca84d121d14adaa88c6ca2785013886db2f488c43208aa3e3",
-      "reviewBasis": [
-        "ordinary_a",
-        "nativeRecoveryIndex"
-      ],
-      "sourceChecks": [
-        {
-          "path": "JainFirst/Pairwise/TrineHeightGluingClassNative.lean",
-          "declaration": "TrineHeightIsolatedPairSplice.eventually_nativeWeight_eq_mul",
-          "line": 96,
-          "materialHypotheses": "Same S,I,L,R; nonnegative original delta; arbitrary coefficient field and unit lambda. Weight is nativePolygonWeight of literal C.physicalMap signed square; does NOT assert C gives actual Strip or quotient point.",
-          "role": "proof"
-        },
-        {
-          "path": "JainFirst/Pairwise/NativeTrineCorrectionInvariants.lean",
-          "declaration": "eventually_nativeStrip_weight_eq_mul",
-          "line": 71,
-          "sourceSha256": "f16d793c275c55f47630b891e06cdab5cd9c9dd6ae6185991d59bd0c4156ea2a",
-          "materialHypotheses": "The original native coefficient identity is instantiated on the constructed literal nativeStrip and on the entire same finite family. Character multiplication follows from the unchanged integral-class addition, retaining original datum, ordered ends, characters, weight and correction packets; no independently supplied native recovery is needed."
-        },
-        {
-          "path": "JainFirst/Pairwise/NativeTrineCorrectionFinite.lean",
-          "declaration": "recoveredStrip_weight",
-          "line": 63,
-          "sourceSha256": "3fe4fc203d6543285680fa6ed42ee3732d53060c638a619fdd64032a683fb3bd",
-          "materialHypotheses": "The original native coefficient identity is instantiated on the constructed literal nativeStrip and on the entire same finite family. Character multiplication follows from the unchanged integral-class addition, retaining original datum, ordered ends, characters, weight and correction packets; no independently supplied native recovery is needed."
         }
       ]
     },
@@ -29470,24 +29345,186 @@
       ]
     },
     "continuation-maps--breaking-local-fullness": {
-      "nodeSha256": "1453640bb49ed19f677c4f3fa4721a417e448b472e19b5f7947b453f4812d800",
+      "nodeSha256": "b39c4805e01172435ce99efbadd492e6f0b6624301c4a351425cb54f0645c4b6",
       "reviewBasis": [
-        "blueprintSplit025"
+        "blueprintSplit025",
+        "continuationLocalFullness4f58"
       ],
       "sourceChecks": [
         {
-          "path": "JainFirst/Analysis/NativeCurveLocalFullness.lean",
-          "declaration": "isOpenEmbedding_of_realCoordinates",
-          "line": 119,
-          "materialHypotheses": "An input: open embedding of an injective continuous curve into a space with real coordinates.",
-          "role": "statement"
+          "path": "JainFirst/Unconditional/ContinuationLocalFullness/FixedParameter.lean",
+          "declaration": "JainFirst.Unconditional.ContinuationLocalFullness.NativeFibre",
+          "line": 44,
+          "role": "statement",
+          "materialHypotheses": "Full native continuation maps of the same fixed family member, boundary tracks and complete endpoint paths, with the original continuous-map subspace topology.",
+          "kind": "definition"
         },
         {
-          "path": "JainFirst/Pairwise/NativeSelectedContinuationZeroChartsSelectedHomeomorph.lean",
-          "declaration": "exists_continuation_nativeZero_homeomorph_of_sameChart",
-          "line": 56,
-          "materialHypotheses": "An input: the native zero charts giving the real coordinate of the fibre.",
-          "role": "statement"
+          "path": "JainFirst/Unconditional/ContinuationLocalFullness/FixedParameter.lean",
+          "declaration": "JainFirst.Unconditional.ContinuationLocalFullness.fixedParameterZeroHomeomorph",
+          "line": 71,
+          "role": "statement",
+          "materialHypotheses": "Restriction of the original joint retained zero homeomorphism to exactly the caller's fixed parameter; no parameter reselection or translation quotient.",
+          "kind": "definition"
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationLocalFullness/FixedParameter.lean",
+          "declaration": "JainFirst.Unconditional.ContinuationLocalFullness.fixedParameterZeroHomeomorph_readout",
+          "line": 148,
+          "role": "statement",
+          "materialHypotheses": "The fixed-parameter chart reads out exactly C.tube.map of the same state.",
+          "kind": "theorem"
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationLocalFullness/FixedParameter.lean",
+          "declaration": "JainFirst.Unconditional.ContinuationLocalFullness.fixedRegionalZeros_isOpen",
+          "line": 152,
+          "role": "statement",
+          "materialHypotheses": "The retained state-domain slice {x | (x, a) is in C.stateDomain} is open in the actual fixed-parameter zero carrier.",
+          "kind": "theorem"
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationLocalFullness/FixedParameter.lean",
+          "declaration": "JainFirst.Unconditional.ContinuationLocalFullness.fixedRegionalNative_isOpen",
+          "line": 157,
+          "role": "statement",
+          "materialHypotheses": "The retained native-domain slice {m | (a, m.val) is in C.nativeDomain} is open in the full native map carrier.",
+          "kind": "theorem"
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationLocalFullness/RealCoordinate.lean",
+          "declaration": "JainFirst.Unconditional.ContinuationLocalFullness.exists_native_realCoordinate",
+          "line": 50,
+          "role": "statement",
+          "materialHypotheses": "One actual C and represented state x with (x, a) in C.stateDomain, x in C.tube.region, C.sectionMap (x, a) = 0 and C.tube.map x = m.val; the SAME actual fderiv of C.sectionMap at x is Fredholm, index one and onto. The real native coordinate is derived by the complemented-kernel implicit theorem, not assumed.",
+          "kind": "theorem"
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationLocalFullness/NativeTopology.lean",
+          "declaration": "JainFirst.Unconditional.ContinuationLocalFullness.nativeStripTopology",
+          "line": 37,
+          "role": "statement",
+          "materialHypotheses": "Exactly the original topology induced by the full compactified map of an actual ContinuationStrip.",
+          "kind": "definition"
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationLocalFullness/NativeTopology.lean",
+          "declaration": "JainFirst.Unconditional.ContinuationLocalFullness.nativeStripMapHomeomorph",
+          "line": 65,
+          "role": "statement",
+          "materialHypotheses": "Actual native strips and NativeFibre are homeomorphic by their literal map readout; proof fields contribute no altered topology.",
+          "kind": "definition"
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationLocalFullness/NativeTopology.lean",
+          "declaration": "JainFirst.Unconditional.ContinuationLocalFullness.nativeStripSubfibreHomeomorph",
+          "line": 93,
+          "role": "statement",
+          "materialHypotheses": "Restriction of the same readout homeomorphism to the same predicate on native maps, including the original retained index-one conjunction.",
+          "kind": "definition"
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationLocalFullness/Curve.lean",
+          "declaration": "JainFirst.Unconditional.ContinuationLocalFullness.HasRetainedIndexOneMap",
+          "line": 59,
+          "role": "statement",
+          "materialHypotheses": "The eight original HasRetainedIndexOneWitness clauses on one C,x: state-domain membership, core membership, literal map, zero equation, actual derivative Fredholmness, equality to that centre index, surjectivity and actual index one. No independent chart or replacement index.",
+          "kind": "definition"
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationLocalFullness/Curve.lean",
+          "declaration": "JainFirst.Unconditional.ContinuationLocalFullness.IndexOneFibre",
+          "line": 76,
+          "role": "statement",
+          "materialHypotheses": "Original retained index-one predicate on the same full native map carrier, equipped with its subspace topology.",
+          "kind": "definition"
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationLocalFullness/Curve.lean",
+          "declaration": "JainFirst.Unconditional.ContinuationLocalFullness.exists_realCoordinate_of_retainedIndexOne",
+          "line": 86,
+          "role": "statement",
+          "materialHypotheses": "Unpacks the same retained chart/state witness to derive a coordinate in the full native fibre before restriction.",
+          "kind": "theorem"
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationLocalFullness/Curve.lean",
+          "declaration": "JainFirst.Unconditional.ContinuationLocalFullness.nativeRay_isOpenEmbedding",
+          "line": 99,
+          "role": "statement",
+          "materialHypotheses": "Continuity and injectivity of the SAME literal recovery maps on a real ray, and the same recoveries' retained index-one witnesses, imply an open embedding in the full native fibre.",
+          "kind": "theorem"
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationLocalFullness/Curve.lean",
+          "declaration": "JainFirst.Unconditional.ContinuationLocalFullness.indexOneRay_isOpenEmbedding",
+          "line": 125,
+          "role": "statement",
+          "materialHypotheses": "The same ray restricts to the original index-one carrier using its actual range membership; no global local constancy of an unrelated index is assumed.",
+          "kind": "theorem"
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationLocalFullness/Curve.lean",
+          "declaration": "JainFirst.Unconditional.ContinuationLocalFullness.indexOneRay_openInterval",
+          "line": 153,
+          "role": "statement",
+          "materialHypotheses": "For every open interval J around a given neck, the same ray's image of J is a neighbourhood of its recovery in the original index-one fibre.",
+          "kind": "theorem"
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationLocalFullness/Recovery.lean",
+          "declaration": "JainFirst.Unconditional.ContinuationLocalFullness.retainedRecoveryRay_readout",
+          "line": 60,
+          "role": "statement",
+          "materialHypotheses": "Increasing the threshold restricts the already selected recovery without changing any literal physical map.",
+          "kind": "theorem"
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationLocalFullness/Recovery.lean",
+          "declaration": "JainFirst.Unconditional.ContinuationLocalFullness.retainedCorrections_localFullness",
+          "line": 76,
+          "role": "statement",
+          "materialHypotheses": "Uses the same BreakingFrameFamily, original states x, native recoveries u, literal tube-map identity and common later ray. The exact original local-fullness neighbourhood is filled by those same tube maps.",
+          "kind": "theorem"
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationLocalFullness/NativeRecovery.lean",
+          "declaration": "JainFirst.Unconditional.ContinuationLocalFullness.nativeStripRay_openInterval",
+          "line": 67,
+          "role": "statement",
+          "materialHypotheses": "Transfers the same interval-neighbourhood conclusion to actual native ContinuationStrip values in their original induced topology and retained index-one subspace.",
+          "kind": "theorem"
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationLocalFullness/Paper.lean",
+          "declaration": "JainFirst.Unconditional.ContinuationLocalFullness.FixedFibreLocalFullness",
+          "line": 61,
+          "role": "statement",
+          "materialHypotheses": "Universal conditional deduction for every supplied ray in one unchanged original full-endpoint fibre.",
+          "kind": "definition"
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationLocalFullness/Paper.lean",
+          "declaration": "JainFirst.Unconditional.ContinuationLocalFullness.PaperLocalFullness",
+          "line": 160,
+          "role": "statement",
+          "materialHypotheses": "All nine stored PaperContinuation constructors retain their original families, full endpoints, tracks, positive weight and caller's parameter.",
+          "kind": "definition"
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationLocalFullness/Paper.lean",
+          "declaration": "JainFirst.Unconditional.ContinuationLocalFullness.paper_localFullness",
+          "line": 230,
+          "role": "statement",
+          "materialHypotheses": "Compiled eliminator applies the same fixed-fibre theorem to all nine original constructors without selecting a new family, parameter, weight, correction or index.",
+          "kind": "theorem"
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationLocalFullness/Audit.lean",
+          "declaration": "run_cmd: exhaustive actual-origin/public-head/contract-body/recursive-axiom audit",
+          "line": 37,
+          "role": "verification",
+          "materialHypotheses": "Every actual-origin declaration of all seven implementation modules, including private/generated declarations; all 34 required exported heads with actual owner and kernel kind, all 16 definition bodies and complete public types. Acceptance depends on the completed strict run and independently reviewed recursive-axiom output."
         }
       ]
     },
@@ -31735,8 +31772,8 @@
       ]
     }
   },
-  "activeEdgeCount": 2038,
-  "activeNodeCount": 761,
+  "activeEdgeCount": 2008,
+  "activeNodeCount": 751,
   "actualContinuationEndpointAttachments19401": {
     "date": "2026-12-07",
     "actions": [
@@ -60450,7 +60487,13 @@
     "evidence/continuation-class-constancy-577a/accepted/independent-acceptance.json": "90cd158e1547092b68fc000a1ea87e3bf6eb56f76cf07bd37d6445609283826a",
     "evidence/continuation-class-constancy-577a/accepted/producer-manifest.json": "d716e43e2451f50d32f6b0d50c19214bc81de1e661e1711887ca67e708269e5b",
     "evidence/continuation-class-constancy-577a/mathematical-review.md": "c8cc2bbd7c9e8d93b3ba50507b96d12778a7ea46b69d5acee01e223de0ca9964",
-    "evidence/native-interior-charts-d032/acceptance.json": "e594ec81dfaae9a8d9b3c246220bfabf12ef4536334b1768d0259a802aea1974"
+    "evidence/native-interior-charts-d032/acceptance.json": "e594ec81dfaae9a8d9b3c246220bfabf12ef4536334b1768d0259a802aea1974",
+    "../docs/validation/continuation-local-fullness-4f58/verification-82ac107a.json": "3f7bb9ef744381d6a9cce45368dc633e7526196a727c6be6514e7c7c19c02589",
+    "../docs/validation/continuation-local-fullness-4f58/strict-acceptance.json": "da44b3e86669061f5222f2b69b972c306aa1cc70007d966ce1cadcf0ec8684cc",
+    "../docs/validation/continuation-local-fullness-4f58/actual-audit-acceptance.json": "c5732f45939905aa448e095c5f88829275c39ec7c4bdb3fdbcc32dca7db5b3b6",
+    "../docs/validation/continuation-local-fullness-4f58/actual-contract-acceptance.json": "4d0607478596fa42785c646a0afec4d8d422ab4b4391764a6257409ca913a704",
+    "../docs/validation/continuation-local-fullness-4f58/independent-evidence-acceptance.json": "51610e800f7e21342abf456579f79ac8bf398e1bb826cf734c5ed4f5dc24cc20",
+    "../docs/validation/continuation-local-fullness-4f58/source-integration-82ac107a-current-main-review.json": "ae2843f0ac7a8e4265ccbe8deedc772bd6c5e722aa28eabd80f6315aaccb915b"
   },
   "schema": "jain-first.complete-blueprint-source-audit.v1",
   "scope": "Complete source/hypothesis/dependency/status/atomicity/witness/relevance audit of every original active action, followed by independent repair review. No fresh whole-project Lean replay.",
@@ -63849,7 +63892,15 @@
     "JainFirst/Unconditional/NativeTrineIndexTwoBreaking/Breaking.lean": "0c5039c8c490706569a94c2050110edf81a7110b1ef54b35d8e981a39e38aa68",
     "JainFirst/Unconditional/NativeTrineIndexTwoBreaking/Check.lean": "3a9ecaadffdedb31704d875acffc7e837e6a4679bd11604d5c6f1df480045d9d",
     "JainFirst/Unconditional/NativeTrineIndexTwoBreaking/Audit.lean": "0e7f0f6724a53c7e21e8deb6fa7b75810217f6aed5e4488ddeea93efdf851842",
-    "JainFirst/Unconditional/InitialRelativeChainLaw/Audit.lean": "7da299554862c061fd166df3085c3b4558ac69503a8470b0f1ac3e6b2db76052"
+    "JainFirst/Unconditional/InitialRelativeChainLaw/Audit.lean": "7da299554862c061fd166df3085c3b4558ac69503a8470b0f1ac3e6b2db76052",
+    "JainFirst/Unconditional/ContinuationLocalFullness/Audit.lean": "a1787ddd16fe995083e83762814030a0dfece8e6c060cb8538bd0882a4cfb84f",
+    "JainFirst/Unconditional/ContinuationLocalFullness/Curve.lean": "bf2ddb15f86b7ce9076c168bbd8697b2dee78618ce515cb21a6872bf69f26954",
+    "JainFirst/Unconditional/ContinuationLocalFullness/FixedParameter.lean": "a7c6fd1ed4f4bbe94f51eb858fd4baa2a96dfcf7b5341eaf2b8980c42b818a82",
+    "JainFirst/Unconditional/ContinuationLocalFullness/NativeRecovery.lean": "965e2c5d8916abc39642cc69f4249c8b6b599e6cc7ad2f71b4d70fca98a3f443",
+    "JainFirst/Unconditional/ContinuationLocalFullness/NativeTopology.lean": "e99baa5bd122d666538329ea2845158da98c1b8f29b09d2cab9507577fae0b6a",
+    "JainFirst/Unconditional/ContinuationLocalFullness/Paper.lean": "6655e5d4f1323b91497e3fa8c3e3f30e6473c4f861cd4ec10744c55b4a67a252",
+    "JainFirst/Unconditional/ContinuationLocalFullness/RealCoordinate.lean": "16e0785c8b4ecfd0d7a832becb377bb8430a4499ff333bc0ab6f3f30b7ba4a32",
+    "JainFirst/Unconditional/ContinuationLocalFullness/Recovery.lean": "a29f45064aa48ebbe38f537e06f83571434b3404b91f3d80b4c5071dfdd83fa4"
   },
   "stageCoherentCorrections": {
     "date": "2026-12-06",
@@ -64066,9 +64117,9 @@
     "previousRecords": "atomic/history/stationary-index-zero-before.json"
   },
   "statusCounts": {
-    "proved": 618,
-    "open": 134,
-    "conditional": 9
+    "proved": 610,
+    "open": 131,
+    "conditional": 10
   },
   "trineCoherentCorrections": {
     "date": "2026-12-06",
@@ -67060,5 +67111,120 @@
       "canonicalApplySupported": false
     },
     "freshCompilationClaimed": false
+  },
+  "boundaryWeightSimplification20261210": {
+    "baseline": "58abe02da7f225570adffc57046f083269e20a33",
+    "referee": "docs/research/boundary-weight-simplification-20261210/agents/weight-cuts-referee/verification.json",
+    "refereeSha256": "071bff261b274404eabe11694427b8e6a95b7ec7fd1cac9a2457a525ef153bc4",
+    "history": "blueprint/atomic/history/boundary-weight-simplification-20261210-before.json",
+    "retiredOpen": [
+      "pair-square--boundary-weight-identity",
+      "pair-square--disc-boundary-weight"
+    ],
+    "retiredProved": [
+      "capped-weights--finite-profile-weights",
+      "class-stabilization--critical-native-weight",
+      "strip-gluing--stage-class-addition",
+      "strip-gluing--stage-finite-energy",
+      "strip-gluing--stage-physical-equation",
+      "strip-gluing--stage-smooth-recovery",
+      "strip-gluing--trine-class-addition",
+      "strip-gluing--trine-native-weight-product"
+    ],
+    "changedSurvivingNodes": [
+      "pair-square--curved-identity",
+      "pair-square--local-height-curvature"
+    ],
+    "newActions": [],
+    "statusPromotions": [],
+    "taggedBoundaryCorrespondenceAndDiscClassAdditionRemainOpen": true,
+    "freshCompilationOrNewTheoremAcceptanceClaimed": false,
+    "canonicalApplySupported": false
+  },
+  "continuationLocalFullness4f58": {
+    "action": "continuation-maps--breaking-local-fullness",
+    "status": "conditional",
+    "acceptance": "docs/validation/continuation-local-fullness-4f58/verification-82ac107a.json",
+    "proofSourceCommit": "8aae6fe5829cafb925b5882268572ce5dbfa2054",
+    "publicationBaseCommit": "82ac107abaf37ef4eb8740863f12d5bd90cf1bfd",
+    "originalActionHistory": "blueprint/atomic/history/continuation-local-fullness-4f58-before.json",
+    "originalPrerequisites": [
+      "continuation-maps--breaking-injectivity",
+      "continuation-maps--breaking-native-continuity",
+      "continuation-maps--breaking-recovered-index-one",
+      "continuation-analysis--native-local-zeros",
+      "continuation-regularity"
+    ],
+    "conditionalOn": [
+      {
+        "node": "continuation-maps--breaking-injectivity",
+        "hypothesis": "For each original allowed breaking b, on one later ray (N_b, infinity), the literal compactified maps g_{b,R} of the native recoveries of the same selected correction states x_{b,R} are injective in R. Retain the same required K, selected member and parameter, original positive delta, full endpoint paths, preglue, frames, phase and coherent correction family; only the neck threshold may increase."
+      },
+      {
+        "node": "continuation-maps--breaking-native-continuity",
+        "hypothesis": "On that same later ray, R maps to the literal compactified map g_{b,R} of the same native recovery continuously in the original continuous-map space C(Square, M). Equivalently, use the original native topology induced by the full compactified-map readout, as identified by nativeStripMapHomeomorph. The datum, parameter, positive weight, full boundary tracks and endpoint paths, frames, phase and correction states are unchanged."
+      },
+      {
+        "node": "continuation-maps--breaking-recovered-index-one",
+        "hypothesis": "Each of those same recoveries on the same later ray has the original native index-one fibre's retained regularity witness: one RetainedNativeChart C and one represented state z with (z, a) in C.stateDomain and z in C.tube.core, with C.tube.map z equal to that literal recovery and C.sectionMap (z, a) = 0. For the SAME actual derivative fderiv (fun y => C.sectionMap (y, a)) z, the witness retains Fredholmness, equality of its index with C.stateLinearization.index, surjectivity, and index equal to one. The index-attachment prerequisite supplies index one for this same derivative; the already proved continuation-regularity action supplies the regularity side of the original contract. These are precisely the expanded HasRetainedIndexOneWitness clauses recorded by HasRetainedIndexOneMap, with the original family, member, positive weight and full chords unchanged. No unrelated chart, replacement index function or independent membership certificate is substituted."
+      }
+    ],
+    "nodeSha256": "b39c4805e01172435ce99efbadd492e6f0b6624301c4a351425cb54f0645c4b6",
+    "statusCountsBefore": {
+      "proved": 610,
+      "open": 132,
+      "conditional": 9
+    },
+    "statusCountsAfter": {
+      "proved": 610,
+      "open": 131,
+      "conditional": 10
+    },
+    "remainingBoundary": "Construction of the coherent correction family, injectivity, native continuity and attachment of its original index-one witnesses remain their separate original obligations. This conditional application does not construct gluing zeros, prove a cross-chart index comparison, produce boundary convergence or coverage, assemble compactifications, or close the Jain conjecture.",
+    "originalStatementAssumptionsAndNeedsPreserved": true,
+    "allOtherActionsPreserved": true,
+    "frozenStructureAndGeometryPreserved": true,
+    "sourceSha256": {
+      "JainFirst/Unconditional/ContinuationLocalFullness/Audit.lean": "a1787ddd16fe995083e83762814030a0dfece8e6c060cb8538bd0882a4cfb84f",
+      "JainFirst/Unconditional/ContinuationLocalFullness/Curve.lean": "bf2ddb15f86b7ce9076c168bbd8697b2dee78618ce515cb21a6872bf69f26954",
+      "JainFirst/Unconditional/ContinuationLocalFullness/FixedParameter.lean": "a7c6fd1ed4f4bbe94f51eb858fd4baa2a96dfcf7b5341eaf2b8980c42b818a82",
+      "JainFirst/Unconditional/ContinuationLocalFullness/NativeRecovery.lean": "965e2c5d8916abc39642cc69f4249c8b6b599e6cc7ad2f71b4d70fca98a3f443",
+      "JainFirst/Unconditional/ContinuationLocalFullness/NativeTopology.lean": "e99baa5bd122d666538329ea2845158da98c1b8f29b09d2cab9507577fae0b6a",
+      "JainFirst/Unconditional/ContinuationLocalFullness/Paper.lean": "6655e5d4f1323b91497e3fa8c3e3f30e6473c4f861cd4ec10744c55b4a67a252",
+      "JainFirst/Unconditional/ContinuationLocalFullness/RealCoordinate.lean": "16e0785c8b4ecfd0d7a832becb377bb8430a4499ff333bc0ab6f3f30b7ba4a32",
+      "JainFirst/Unconditional/ContinuationLocalFullness/Recovery.lean": "a29f45064aa48ebbe38f537e06f83571434b3404b91f3d80b4c5071dfdd83fa4"
+    },
+    "acceptedEvidence": {
+      "verification": {
+        "path": "docs/validation/continuation-local-fullness-4f58/verification-82ac107a.json",
+        "sha256": "3f7bb9ef744381d6a9cce45368dc633e7526196a727c6be6514e7c7c19c02589",
+        "result": "accepted"
+      },
+      "strictGate": {
+        "path": "docs/validation/continuation-local-fullness-4f58/strict-acceptance.json",
+        "sha256": "da44b3e86669061f5222f2b69b972c306aa1cc70007d966ce1cadcf0ec8684cc",
+        "result": "accepted"
+      },
+      "audit": {
+        "path": "docs/validation/continuation-local-fullness-4f58/actual-audit-acceptance.json",
+        "sha256": "c5732f45939905aa448e095c5f88829275c39ec7c4bdb3fdbcc32dca7db5b3b6",
+        "result": "accepted"
+      },
+      "contractReview": {
+        "path": "docs/validation/continuation-local-fullness-4f58/actual-contract-acceptance.json",
+        "sha256": "4d0607478596fa42785c646a0afec4d8d422ab4b4391764a6257409ca913a704",
+        "result": "accepted"
+      },
+      "evidenceReview": {
+        "path": "docs/validation/continuation-local-fullness-4f58/independent-evidence-acceptance.json",
+        "sha256": "51610e800f7e21342abf456579f79ac8bf398e1bb826cf734c5ed4f5dc24cc20",
+        "result": "accepted"
+      },
+      "integrationReview": {
+        "path": "docs/validation/continuation-local-fullness-4f58/source-integration-82ac107a-current-main-review.json",
+        "sha256": "ae2843f0ac7a8e4265ccbe8deedc772bd6c5e722aa28eabd80f6315aaccb915b",
+        "result": "accepted"
+      }
+    }
   }
 }
