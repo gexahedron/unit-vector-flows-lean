@@ -200,8 +200,8 @@ theorem section_onto_of_geometricFredholm (hT : 0 < p₀.1)
     Kplus Kminus bplus bminus P.reference.tube p₀ u P.reference.map_zero
     P.reference.background P.reference.backgroundDomain P.reference.backgroundDomain_open
     P.principal P.zeroth P.principal_smooth P.zeroth_smooth
-    P.reference.background_mem P.principal_native P.zeroth_native hT hGeo
-  exact hOnto
+    P.reference.background_mem P.principal_native P.zeroth_native hT
+  exact hOnto hGeo
 
 end RetainedMovingCoefficientPacket
 
