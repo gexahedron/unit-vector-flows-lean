@@ -144,6 +144,7 @@ theorem OriginalMovingRootOrderedTelescope.boundary_nearest_probe_limit_of_endpo
           dist (probe n) (P.center inner (sel (ψ n))) ≤ dist (probe n) (P.center j (sel (ψ n)))) →
         Tendsto (fun n ↦ stripMap (u (P.subsequence (sel (ψ n)))).map (L (probe n)))
           atTop (𝓝 x) := by
+  classical
   dsimp only
   intro Rmark hMarks ψ hψ probe hStrip hPositive hLow hHigh hClosest
   let B := C.bands
@@ -268,6 +269,7 @@ theorem OriginalMovingRootOrderedTelescope.boundary_nearest_probe_limit_of_endpo
           root_signed_probe_mem_halfplane top one_pos he hn
       have hcR : (c (κ n)).im = 0 := compactSignedNeckCenter_real top q _
       change 0 ≤ (c (κ n)+1 • ξ n).im
+      change 0 ≤ (ξ n).im at hξ
       simpa only [one_smul,Complex.add_im,hcR,zero_add] using hξ
     have hNorm (n : ℕ) : ‖z n-c (κ n)‖ = d n := by
       change ‖(c (κ n)+1 • compactBoundaryPhysicalOffset top
