@@ -229,29 +229,45 @@ theorem nativeStarting_stationary_levelIndex_zero
       (upperEmbedding_range edge hR s) selection ordinary[u] = 0 := by
   apply retainedData_stationary_levelIndex_zero_of_profile hQ W s p b
     (profile_smooth WB forward 0 chordStart) ?_ selection ordinary[u] hu
-  intro x y hxy
+  let ambientModel := (ModelWithCorners.prod
+    (ModelWithCorners.prod 𝓘(ℝ, ℂ) (ModelWithCorners.prod (𝓡 2) (𝓡 2)))
+      (sphereProductModel RD))
+  let transverse (q : {f : ℝ → ℝ // ContDiff ℝ ∞ f}) : Prop :=
+    ∀ (x : ℝ × (V → TrineLevel))
+      (y : cylindricalTrace hR × NativeStageCarrier (remainingActive edge s)),
+      lowerEmbedding G φ edge P₀ q.property x = upperEmbedding edge hR s y →
+      IsCompl (mfderiv (𝓘(ℝ).prod (nativeVertexModel V)) ambientModel
+        (lowerEmbedding G φ edge P₀ q.property) x).range
+        (mfderiv ((IT).prod (nativeStageModel (remainingActive edge s))) ambientModel
+          (upperEmbedding edge hR s) y).range
+  change transverse ⟨profile WB forward 0 chordStart, profile_smooth WB forward 0 chordStart⟩
   cases forward
   · have hp : profile WB false 0 chordStart =
         cylindricalTestProfile (WB).H (-(WB).C - 2) := by
       funext t
       simp [profile, compactClock_zero, PlanarGraphContinuation.height,
         NativeCylindricalTestWindow.incomingProfile, cylindricalTestIncomingProfile]
-    have hxy' : lowerEmbedding G φ edge P₀
-        (contDiff_cylindricalTestProfile (WB).H (-(WB).C - 2)) x =
-          upperEmbedding edge hR s y := by simpa only [hp] using hxy
-    simpa only [TangentSpace, hp] using retained_incoming_tangent_isCompl
-      G φ edge hR WB hRef Up hUp a (retained_seed_endpoints hQ)
-        s (hIncoming rfl) x y hxy'
+    have hProfile :
+        (⟨profile WB false 0 chordStart, profile_smooth WB false 0 chordStart⟩ :
+          {f : ℝ → ℝ // ContDiff ℝ ∞ f}) =
+        ⟨cylindricalTestProfile (WB).H (-(WB).C - 2),
+          contDiff_cylindricalTestProfile (WB).H (-(WB).C - 2)⟩ := Subtype.ext hp
+    rw [hProfile]
+    exact fun x y hxy ↦ retained_incoming_tangent_isCompl
+      G φ edge hR WB hRef Up hUp a (retained_seed_endpoints hQ) s (hIncoming rfl) x y hxy
   · have hp : profile WB true 0 chordStart =
         cylindricalTestProfile (WB).H ((WB).C + 1) := by
       funext t
       simp [profile, compactClock_zero, PlanarGraphContinuation.height,
         NativeCylindricalTestWindow.outgoingProfile, cylindricalTestOutgoingProfile]
-    have hxy' : lowerEmbedding G φ edge P₀
-        (contDiff_cylindricalTestProfile (WB).H ((WB).C + 1)) x =
-          upperEmbedding edge hR s y := by simpa only [hp] using hxy
-    simpa only [TangentSpace, hp] using retained_outgoing_tangent_isCompl
-      G φ edge hR WB hRef Up hUp a (retained_seed_endpoints hQ) s x y hxy'
+    have hProfile :
+        (⟨profile WB true 0 chordStart, profile_smooth WB true 0 chordStart⟩ :
+          {f : ℝ → ℝ // ContDiff ℝ ∞ f}) =
+        ⟨cylindricalTestProfile (WB).H ((WB).C + 1),
+          contDiff_cylindricalTestProfile (WB).H ((WB).C + 1)⟩ := Subtype.ext hp
+    rw [hProfile]
+    exact fun x y hxy ↦ retained_outgoing_tangent_isCompl
+      G φ edge hR WB hRef Up hUp a (retained_seed_endpoints hQ) s x y hxy
 
 /-- The actual derivative of every originally supplied native packet has
 index zero precisely on stationary solutions. All physical data and that
