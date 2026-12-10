@@ -1,3 +1,39 @@
+# Current research checkpoint
+
+The effective inventory is [source-inventory-revision8.json](source-inventory-revision8.json),
+containing 29 implementation drafts outside the accepted moving eleven-root contribution.
+The complete research chain is not yet compiler- and audit-accepted.
+
+Run `48456220732` passed FixedZero, CompactConstruction revision3 and
+CompactReferenceRetain. EndJets and GeometryAttachment failed elaboration.
+Their two minimal revision2 repairs passed independent source and candidate
+review and are published at source `6457574ddedc5520df575e203eaf93de2b3f0b60`,
+helper `c358ad7ff9607267b2b31236980c56e03cac1cf7`. Run `48459225058`
+was last observed queued. The three passing roots, all mathematical hypotheses
+and common strict gates are unchanged.
+
+CompactCapEndJets generalizes the existing end-feature estimate to an arbitrary
+nonnegative cap. CompactCertifiedReference retains the certified strip transport
+and literal frame/cap identities at the original reference construction. Both
+sources are uncompiled. They do not identify an arbitrary previously chosen
+reference with a certified one and do not supply a Fredholm conclusion.
+The reduction plan records the remaining interface mismatch: the older operator
+supplier uses a whole admissible family and fixed cap1, while this packet has the
+actual continuation datum and cap `|T₀| + 2`.
+
+A thirteen-origin audit candidate extends the earlier ten-origin design with
+PresentedCorrespondence, the generic MovingHomeomorph theorem and PresentedAtlas.
+It requires 55 public heads and all six definition bodies, while enumerating every
+private and generated declaration by actual module origin. It is uncompiled and
+excludes the two new cap/reference sources. The atlas still keeps closed range
+and finite kernel of its literal linearization as explicit hypotheses.
+
+The original parameter-sections action remains Open, with all three prerequisite links unchanged.
+The text below is preserved historical commentary, with statuses as of its own
+checkpoints.
+
+---
+
 # Latest research checkpoint
 
 The current effective research implementation inventory is

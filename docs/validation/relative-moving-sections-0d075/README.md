@@ -1,91 +1,110 @@
 # Actual moving relative continuation sections
 
-Action: `continuation-analysis--parameter-sections`.
+Action: `continuation-analysis--parameter-sections` — **Open**.
+Coordination: [issue #170](https://github.com/gexahedron/unit-vector-flows-lean/issues/170).
+Contribution: [PR #173](https://github.com/gexahedron/unit-vector-flows-lean/pull/173).
 
-Coordination: issue #170, session `0d075`, 9 December 2026.
-Starting main: `14389c1bebb71335e2ad8bbecb51409c475c9fc8`.
+## Accepted implementation contribution
 
-## Original contract
+The eleven implementation roots at source
+`e2c54be5686547fbd816d3a88702142db7348b9c` passed fresh strict compilation,
+the exhaustive actual-origin audit and independent full contract/evidence review.
+The original broad blueprint action remains Open.
 
-Construct the jointly smooth full native residual for the original relative
-family, retaining the state completion, weight, full chords, moving boundary
-tracks, tube and radius.  The geometric parameter derivative includes the
-physical map and inverse frame.  Preserve native zero correspondence and
-relative boundary charts.  The family-data prerequisite remains separately
-owned and is not constructed in this contribution.
+The capstone is
+`JainFirst.Pairwise.NativeRelativeContinuationMoving.Reference.exists_retainedMovingRelative_nativeContinuationSection`
+in `NativeRelativeContinuationSectionMovingSelectedAttachment.lean`.
+From the original selected cylindrical datum, native centre strip, common
+nonnegative weight and outgoing/incoming spectral-rate certificates, it
+constructs a reference tube, a section `Ψ`, a state derivative `L` and the
+full parameter derivative `Bparam`. Its parameter is the original real neck
+and both Hilbert directions `(T, cplus, cminus)`.
 
-## Work in progress
+The construction retains the full chords, original boundary tracks and
+embeddings, completed weighted state space, actual translated datum, physical
+map, frame, radius and coefficient pair. The parameter derivative includes
+both the moving physical map and frame. Joint smoothness, the central zero,
+the exact state and parameter derivative formulas, native core-zero
+equivalence and the completed weak equation are conclusions. Reference
+readout and coefficient smoothness/realization are constructed rather than
+assumed. The ambient smooth extension is distinct from the exact native
+residual identities, which retain their stated neck neighborhood.
 
-This research checkpoint contains the joint-readout coefficient calculus,
-full cylindrical normalization, actual two-direction moving coefficient
-attachment, original reference chart/readout and its boundary transport,
-moving zero recognition, and the constructed completed-section theorem.
-Compilation is in progress; these sources are not yet acceptance evidence.
-The independent mathematical review is saved alongside them.
+Independent review found no mismatch between this contribution and its
+original manuscript contract. The separately owned family-data prerequisite
+remains explicit; this is not an unconditional proof of the conjecture.
 
-The actual target is `translatedData` with the two original Hilbert
-directions, not the older one-direction `selectedData` family. The generic reference chart is constructed from the original solution with
-an explicit full-end-jet hypothesis at the original weight. The actual
-retained-family consumer derives those jets from the original selected
-spectral-rate witnesses and supplies the original boundary embeddings. Smooth-core zero recognition and completed
-weak zero recognition are included. Smooth recovery and local native-chart
-coverage for arbitrary completed zeros remain separate obligations.
+## Compiler and audit evidence
 
-The original blueprint action remains **Open**.  No blueprint statement,
-witness, dependency, status or frozen layout is changed by this checkpoint.
+| Item | Exact identity or result |
+| --- | --- |
+| Implementation source | `e2c54be5686547fbd816d3a88702142db7348b9c` |
+| Validation helper | `1231af88af9e6701e12318d0e5efe9b51bbd86e4` |
+| Hosted run / job | `48454697679` / `148839565988` |
+| Fresh roots | 11 implementations and 1 exhaustive audit, all passed |
+| Compiler | Lean 4.36.0, `db7f559d05795e7af52e42bc966c90240a39dcb9712161c54c97afa546e20c00` |
+| Strict invocation | Warnings as errors, one worker, unchanged common checker |
+| Audit | 435 actual-origin declarations, including 256 private declarations |
+| Required public statements | 50 heads; 13 expanded bodies (11 definitions, 2 approved instance proofs) |
+| Recursive axioms | `propext`, `Classical.choice`, `Quot.sound` |
+| Fresh physical outputs | 72 parts; all original inputs stable |
+| Provider artifact | `16359476913`, 19,562,876 bytes |
+| Provider ZIP SHA256 | `f54686da74cfc64117d5887532ead03948fb8a8e7f01166d367f06eb526c4c86` |
+| Inner TAR SHA256 | `de214b6a55fe7d4527fe83b0ac902358ca989213131306baef8a76c089e24cbc` |
 
-## Build provenance
+The declaration count includes private and generated constants and is not a
+count of new mathematical lemmas. Public/exported and private classifications
+can overlap and must not be summed as disjoint categories.
 
-Lean 4.36.0, release commit `611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9`.
-Dependencies are to be verified against the locked manifest and current
-source before reuse.  Fresh owned roots, exhaustive origin/axiom audits,
-and independent original-contract/evidence review will be recorded here.
+[Independent acceptance review](hosted-run-48454697679-independent-acceptance-review.json)
+binds every public type and expanded body to the complete compiler records,
+original dependency cohort and physically rehashed artifact. The unchanged
+[audit-log reconciler result](hosted-run-48454697679-audit-log-reconciliation.json)
+was actually executed. The [raw job log](hosted-run-48454697679.log),
+[author reconciliation](hosted-run-48454697679-record-reconciliation.json)
+and [independent physical verifier/report](independent-run10/report.json)
+are preserved alongside it. The installed official Init and Lean core families
+were independently rehashed; the already-reclaimed original release archive is
+not claimed to have been replayed.
 
-## First hosted compiler result
+The successful provider archive has been authenticated. Its durable chunked
+publication is queued in run `48458720233` at reviewed helper
+`bdeafb2b5f5e9eb6691a3cb47293888489abaf26`. No completed durable publication
+is claimed at this checkpoint. The final archive adoption and latest-main
+merge preservation gate remain required.
 
-Run `48400404474` authenticated the exact inherited cohort and invoked the
-unchanged common strict checker on source commit
-`7111b973ca114feec5f479d374e32fcfe90ae160`.
-`NativeRelativeContinuationSectionMovingZero` passed with stable inputs and
-all six output parts. Four other roots reported elaboration or strict-linter
-errors; seven roots, including the audit, were blocked by those failures.
-The source repairs are being checked in a new fresh run. The contribution
-has not yet received executable or mathematical acceptance.
+## Remaining original contract
 
-The first hosted provider archive, raw receipts, complete logs and output
-hashes are recorded in the accompanying hosted-run review. The earlier local diagnostic archive recorded local failures and interruptions
-with zero local accepted passes. A later environment reset erased its local
-copy before its partial upload was attached to a branch. The incomplete
-recoverable parts and exact loss state are recorded in
-`local-diagnostics-incomplete-recovery.json`; a complete durable local archive
-is not claimed. Hosted attempt artifacts remain independently recoverable.
+The original action still requires completed-zero smooth finite-energy
+recovery and native coverage for the same constructed moving witness,
+native relative boundary/topology charts including the nonnegative-neck
+and identity faces, and the original compact fixed-boundary assembly.
+Any required closed-range, finite-kernel or Fredholm information must apply
+to the literal same constructed linearization, frame and tube.
 
-The independently reviewed `moving-native-atlas-handoff.md` gives the exact
-remaining relative-atlas adapters, their existing theorem suppliers, and
-their unreduced hypotheses. In particular, the existing finite-energy
-theorem's fixed collars cannot be filled directly by the translated family's
-neck-dependent tails. The correction is retained in the current roadmap. The old local diagnostic
-transport index was lost during the environment reset.
+The [research inventory](research/source-inventory-revision8.json) preserves
+29 effective implementation drafts outside the accepted manifest. Some
+individual diagnostics have passed; the complete research chain has not
+received compiler/audit acceptance. The conditional compact atlas explicitly
+retains the exact operator hypotheses. Its newer retained certified-reference
+and variable-cap drafts address the implementation gap between the older
+fixed-cap supplier and the original `|T₀| + 2` cutoff.
 
-## Current compiler checkpoint
+Per-strip finite energy does not establish the manuscript's separate uniform
+family energy allowance. Relative-topology homeomorphisms do not establish a
+manifold-with-corners theorem by themselves.
 
-The fifth scoped run `48423866594` checked proof
-`57808ea6249d7581486070b237968735ababe1b1`. Six implementation roots passed;
-MovingCoefficients and MovingReferenceTransport failed; the three remaining
-implementation consumers and exhaustive audit were blocked. All twelve frozen
-sources, complete logs, original receipts and thirty-six successful output
-parts were recovered and independently rehashed. Full per-attempt outcomes
-and job logs are preserved here.
+The original three prerequisites, manuscript, blueprint statement/status and
+frozen layout are unchanged. The accepted source closure was independently
+compared with main `57f24704ded209067fedc2274e8fd002353759b1`: no common
+Lean source changed, and all 27 peer-only Lean additions were preserved in
+the provisional integration tree. A final current-main check follows the
+archive adoption.
 
-The current coefficient repair explicitly retains the already-declared
-form.IsNondegenerate section parameter needed by the Hamiltonian smoothness
-supplier. Existing generic callers already supply it, and the selected caller
-proves it from the original symplectic product. It also specifies the actual
-(background z, x) pair for the domain lemma. Transport removes unused source
-instances and unfolds the literal moving-tube definition in its tangent proofs.
-The same geometric maps, frames, domains and conclusions are retained.
-Fresh compilation and the exhaustive audit remain required; the action is Open.
+## Preserved history
 
-The original fourth-run provider archive is being attached in exact chunks.
-Its transfer-state.json records the precise incomplete/complete state; a
-complete archive is not claimed until every recorded part is attached.
+Earlier failed compiler attempts, exact source revisions, original receipts,
+logs and archive transfers remain in this directory. The previous README is
+preserved verbatim in
+[history/README-before-accepted-moving-contribution.md](history/README-before-accepted-moving-contribution.md).
+Its older work-in-progress statuses are historical.
