@@ -57,6 +57,7 @@ def OriginalPhysicalJets (maps : ℕ → ℂ → M) (limit : ℂ → M) : Prop :
     (iteratedFDerivWithin ℝ k (extChartAt I y ∘ limit) boundaryHalfPlane) atTop
     (boundaryHalfPlane ∩ limit ⁻¹' (extChartAt I y).source)
 
+omit [IsManifold I ∞ M] in
 /-- Every field of the implementation record is exactly an original
 physical-jet field; there is no extra convergence premise in the record. -/
 theorem originalPhysicalJets_iff (maps : ℕ → ℂ → M) (limit : ℂ → M) :
