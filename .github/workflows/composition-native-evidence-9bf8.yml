@@ -1,0 +1,43 @@
+name: Composition native selected evidence 9bf8
+
+on:
+  push:
+    branches: [codex/composition-native-evidence-9bf8]
+    paths:
+      - '.github/workflows/composition-native-evidence-9bf8.yml'
+      - 'tools/lean/composition_native_evidence_9bf8/**'
+      - 'ci/lean/evidence/composition-native-9bf8-target.json'
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: composition-native-evidence-9bf8
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 330
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Check the bounded extraction helper
+        run: python3 tools/lean/composition_native_evidence_9bf8/test_extract_hosted_evidence.py
+      - name: Collect only the pinned standard run's selected evidence
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          python3 tools/lean/composition_native_evidence_9bf8/collect.py \
+            --config ci/lean/evidence/composition-native-9bf8-target.json \
+            --state .composition-native-evidence-9bf8
+      - name: Publish the small transport-only packet
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: composition-native-evidence-9bf8-${{ github.run_attempt }}
+          path: .composition-native-evidence-9bf8/upload/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 14

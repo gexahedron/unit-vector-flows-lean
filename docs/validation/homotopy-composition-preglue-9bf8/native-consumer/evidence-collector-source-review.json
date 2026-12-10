@@ -1,0 +1,379 @@
+{
+  "schema": "composition-native-evidence-collector-independent-source-review-v1",
+  "reviewer": "gap_audit",
+  "classification": "read-only-transport-template-source-review; no archive downloaded or proof acceptance",
+  "source_files": {
+    "collect.py": {
+      "git_blob": "cc27079ae2ed46aa386d10e3ffea29bc457e469d",
+      "sha256": "e952b2cb654c6c44abbe5e640575f0f6ebddeab89563b95211700cd84f317bf8"
+    },
+    "extract_hosted_evidence.py": {
+      "git_blob": "937e7c697856850f5a6c905f340fa009a25c119b",
+      "sha256": "343ace05c0d29013e98e7963daaaebced35df74f03e4fda0f809155e7de7312a"
+    },
+    "standard_workflow": {
+      "git_blob": "c0e852ae1a71069a6c155e4d12d738b53f794c46",
+      "sha256": "e817066c26d33cc1b2df39b4b272bc6204a308e2b07b083d2ece618ac002ccda"
+    },
+    "target.json": {
+      "git_blob": "5c3bf8e497fd92c7f669139aa58c2c30540b519f",
+      "sha256": "309eb32bd364b32380294d4d231e7c09538e376ccf871099462f37668d3691c1"
+    },
+    "test_extract_hosted_evidence.py": {
+      "git_blob": "7687f1f4d716b51542b81b53f9df53fb7903f011",
+      "sha256": "c067b3330579a88f6faa59fcd89c063aa93afb6b23880ecc05d28eae6dea30c1"
+    },
+    "workflow.yml": {
+      "git_blob": "91770e84056672e9801038bfa6fdd0bef6748a09",
+      "sha256": "013abdb47f1044e52b70d4dbaf28beee809e1f725ad7bb132cae0186c341b9e6"
+    }
+  },
+  "base_reviewed_sources": {
+    "collector_blob": "4507185214f0bff0f537d3f13fe59caeb4cad696",
+    "extractor_blob": "2d7cdddc386ad5b942d95576f7136b588dba82ea",
+    "tests_blob": "04ed6e2631a841f250fcc13fd64a8998ab432c1b",
+    "workflow_blob": "906d85ccbfe677fd9e2a13fe929afe64cb8b4a78"
+  },
+  "exact_changes": {
+    "collect": [
+      {
+        "old_line": 22,
+        "new_line": 22,
+        "removed": [
+          "OPERATIONAL_BRANCH = \"codex/composition-evidence-9bf8\"",
+          "WORKFLOW = \".github/workflows/composition-preglue-evidence-9bf8.yml\""
+        ],
+        "added": [
+          "OPERATIONAL_BRANCH = \"codex/composition-native-evidence-9bf8\"",
+          "WORKFLOW = \".github/workflows/composition-native-evidence-9bf8.yml\""
+        ]
+      },
+      {
+        "old_line": 132,
+        "new_line": 132,
+        "removed": [
+          "                    target[\"head_branch\"] == extract.BRANCH and target[\"attempt\"] == 2 and"
+        ],
+        "added": [
+          "                    target[\"head_branch\"] == extract.BRANCH and target[\"attempt\"] == 1 and"
+        ]
+      },
+      {
+        "old_line": 155,
+        "new_line": 155,
+        "removed": [
+          "                        run[\"path\"] == target[\"workflow_path\"] and run[\"event\"] == \"pull_request\","
+        ],
+        "added": [
+          "                        run[\"path\"] == target[\"workflow_path\"] and run[\"event\"] == \"push\","
+        ]
+      },
+      {
+        "old_line": 177,
+        "new_line": 177,
+        "removed": [
+          "    extract.require(commit[\"sha\"] == integration and len(commit[\"parents\"]) == 2 and",
+          "                    commit[\"parents\"][1][\"sha\"] == target[\"head_sha\"],",
+          "                    \"Original checkout is not the pinned PR integration\")"
+        ],
+        "added": [
+          "    extract.require(commit[\"sha\"] == integration == target[\"head_sha\"] and len(commit[\"parents\"]) == 1,",
+          "                    \"Original checkout is not the pinned pushed source\")"
+        ]
+      }
+    ],
+    "extract": [
+      {
+        "old_line": 30,
+        "new_line": 30,
+        "removed": [
+          "BRANCH = \"codex/continuation-composition-preglue-20261210-9bf8\""
+        ],
+        "added": [
+          "BRANCH = \"codex/composition-native-acceptance-9bf8\""
+        ]
+      },
+      {
+        "old_line": 32,
+        "new_line": 32,
+        "removed": [
+          "MODULES = [PREFIX + x for x in (\"Generic\", \"Tracks\", \"Selected\", \"Main\", \"Audit\")]"
+        ],
+        "added": [
+          "MODULES = [PREFIX + x for x in (\"Generic\", \"Tracks\", \"Selected\", \"Main\", \"NativeFiniteness\", \"SelectedLimits\", \"Application\", \"Audit\")]"
+        ]
+      },
+      {
+        "old_line": 264,
+        "new_line": 264,
+        "removed": [
+          "            run[\"path\"] == \".github/workflows/lean-ci.yml\" and run[\"event\"] == \"pull_request\" and"
+        ],
+        "added": [
+          "            run[\"path\"] == \".github/workflows/lean-ci.yml\" and run[\"event\"] == \"push\" and"
+        ]
+      },
+      {
+        "old_line": 267,
+        "new_line": 267,
+        "removed": [
+          "    require(commit[\"sha\"] == source and len(commit[\"parents\"]) == 2 and",
+          "            commit[\"parents\"][1][\"sha\"] == args.expected_head,",
+          "            \"Checkout is not the expected two-parent PR integration\")"
+        ],
+        "added": [
+          "    require(commit[\"sha\"] == source == args.expected_head and len(commit[\"parents\"]) == 1,",
+          "            \"Checkout is not the expected single-parent pushed source\")"
+        ]
+      },
+      {
+        "old_line": 330,
+        "new_line": 329,
+        "removed": [
+          "                        producer[\"GITHUB_EVENT_NAME\"] == \"pull_request\","
+        ],
+        "added": [
+          "                        producer[\"GITHUB_EVENT_NAME\"] == \"push\","
+        ]
+      }
+    ],
+    "tests": [
+      {
+        "old_line": 59,
+        "new_line": 59,
+        "removed": [
+          "    def fixture(self, root, bad_member=False, bad_digest=False, attempt=2):",
+          "        head, merge = \"b\" * 40, \"c\" * 40"
+        ],
+        "added": [
+          "    def fixture(self, root, bad_member=False, bad_digest=False, attempt=1):",
+          "        head = merge = \"b\" * 40"
+        ]
+      },
+      {
+        "old_line": 87,
+        "new_line": 87,
+        "removed": [
+          "                         \"GITHUB_EVENT_NAME\": \"pull_request\"}}"
+        ],
+        "added": [
+          "                         \"GITHUB_EVENT_NAME\": \"push\"}}"
+        ]
+      },
+      {
+        "old_line": 105,
+        "new_line": 105,
+        "removed": [
+          "               \"path\": \".github/workflows/lean-ci.yml\", \"event\": \"pull_request\","
+        ],
+        "added": [
+          "               \"path\": \".github/workflows/lean-ci.yml\", \"event\": \"push\","
+        ]
+      },
+      {
+        "old_line": 110,
+        "new_line": 110,
+        "removed": [
+          "        commit = {\"sha\": merge, \"parents\": [{\"sha\": \"a\" * 40}, {\"sha\": head}]}"
+        ],
+        "added": [
+          "        commit = {\"sha\": merge, \"parents\": [{\"sha\": \"a\" * 40}]}"
+        ]
+      }
+    ],
+    "config": [
+      {
+        "old_line": 2,
+        "new_line": 2,
+        "removed": [
+          "  \"schema\": \"composition-preglue-hosted-evidence-target-9bf8/v1\","
+        ],
+        "added": [
+          "  \"schema\": \"composition-native-hosted-evidence-target-9bf8/v1\","
+        ]
+      },
+      {
+        "old_line": 8,
+        "new_line": 8,
+        "removed": [
+          "    \"run_id\": 48531261156,",
+          "    \"attempt\": 2,",
+          "    \"head_branch\": \"codex/continuation-composition-preglue-20261210-9bf8\",",
+          "    \"head_sha\": \"63059797f4d0c3bce619ba41c3ae927948f96889\",",
+          "    \"job_id\": 149123618310"
+        ],
+        "added": [
+          "    \"run_id\": 48557621369,",
+          "    \"attempt\": 1,",
+          "    \"head_branch\": \"codex/composition-native-acceptance-9bf8\",",
+          "    \"head_sha\": \"5c6448be6e528c5aadd9f099aaeb2374a744a813\",",
+          "    \"job_id\": 149191027716"
+        ]
+      },
+      {
+        "old_line": 15,
+        "new_line": 15,
+        "removed": [
+          "    \"tools/lean/composition_preglue_evidence_9bf8/extract_hosted_evidence.py\": \"5d7fb68951cdb8365b648b72e600d367b6bfd65ffb64c615e0364c6a25f3379e\",",
+          "    \"tools/lean/composition_preglue_evidence_9bf8/test_extract_hosted_evidence.py\": \"98851320028d10fe9c4fe286686d7a4c736007a6bcbdb9e05fc469dea2e70999\",",
+          "    \"tools/lean/composition_preglue_evidence_9bf8/collect.py\": \"1b2bf85fb417d7ab9cbabcd373eb390c6c351e8537e00d6a3f2c3dd40d972179\",",
+          "    \".github/workflows/composition-preglue-evidence-9bf8.yml\": \"8585a8e3d932211477aee121864fb6cd620a27c3f831dcec369d8cb31650d0d6\""
+        ],
+        "added": [
+          "    \"tools/lean/composition_native_evidence_9bf8/extract_hosted_evidence.py\": \"343ace05c0d29013e98e7963daaaebced35df74f03e4fda0f809155e7de7312a\",",
+          "    \"tools/lean/composition_native_evidence_9bf8/test_extract_hosted_evidence.py\": \"c067b3330579a88f6faa59fcd89c063aa93afb6b23880ecc05d28eae6dea30c1\",",
+          "    \"tools/lean/composition_native_evidence_9bf8/collect.py\": \"e952b2cb654c6c44abbe5e640575f0f6ebddeab89563b95211700cd84f317bf8\",",
+          "    \".github/workflows/composition-native-evidence-9bf8.yml\": \"013abdb47f1044e52b70d4dbaf28beee809e1f725ad7bb132cae0186c341b9e6\""
+        ]
+      },
+      {
+        "old_line": 23,
+        "new_line": 23,
+        "removed": [
+          "    \".github/workflows/lean-ci.yml\": \"1542a6e5d6c66604f68164a226d06d3a0d37bf5fd19b044fd85ef8c7edf7f27d\""
+        ],
+        "added": [
+          "    \".github/workflows/lean-ci.yml\": \"e817066c26d33cc1b2df39b4b272bc6204a308e2b07b083d2ece618ac002ccda\""
+        ]
+      }
+    ]
+  },
+  "exact_workflow_changes": [
+    {
+      "old_line": 1,
+      "new_line": 1,
+      "removed": [
+        "name: Composition preglue selected evidence 9bf8"
+      ],
+      "added": [
+        "name: Composition native selected evidence 9bf8"
+      ]
+    },
+    {
+      "old_line": 5,
+      "new_line": 5,
+      "removed": [
+        "    branches: [codex/composition-evidence-9bf8]"
+      ],
+      "added": [
+        "    branches: [codex/composition-native-evidence-9bf8]"
+      ]
+    },
+    {
+      "old_line": 7,
+      "new_line": 7,
+      "removed": [
+        "      - '.github/workflows/composition-preglue-evidence-9bf8.yml'",
+        "      - 'tools/lean/composition_preglue_evidence_9bf8/**'",
+        "      - 'ci/lean/evidence/composition-preglue-9bf8-target.json'"
+      ],
+      "added": [
+        "      - '.github/workflows/composition-native-evidence-9bf8.yml'",
+        "      - 'tools/lean/composition_native_evidence_9bf8/**'",
+        "      - 'ci/lean/evidence/composition-native-9bf8-target.json'"
+      ]
+    },
+    {
+      "old_line": 16,
+      "new_line": 16,
+      "removed": [
+        "  group: composition-preglue-evidence-9bf8"
+      ],
+      "added": [
+        "  group: composition-native-evidence-9bf8"
+      ]
+    },
+    {
+      "old_line": 28,
+      "new_line": 28,
+      "removed": [
+        "        run: python3 tools/lean/composition_preglue_evidence_9bf8/test_extract_hosted_evidence.py"
+      ],
+      "added": [
+        "        run: python3 tools/lean/composition_native_evidence_9bf8/test_extract_hosted_evidence.py"
+      ]
+    },
+    {
+      "old_line": 33,
+      "new_line": 33,
+      "removed": [
+        "          python3 tools/lean/composition_preglue_evidence_9bf8/collect.py \\",
+        "            --config ci/lean/evidence/composition-preglue-9bf8-target.json \\",
+        "            --state .composition-evidence-9bf8"
+      ],
+      "added": [
+        "          python3 tools/lean/composition_native_evidence_9bf8/collect.py \\",
+        "            --config ci/lean/evidence/composition-native-9bf8-target.json \\",
+        "            --state .composition-native-evidence-9bf8"
+      ]
+    },
+    {
+      "old_line": 39,
+      "new_line": 39,
+      "removed": [
+        "          name: composition-preglue-evidence-9bf8-${{ github.run_attempt }}",
+        "          path: .composition-evidence-9bf8/upload/"
+      ],
+      "added": [
+        "          name: composition-native-evidence-9bf8-${{ github.run_attempt }}",
+        "          path: .composition-native-evidence-9bf8/upload/"
+      ]
+    }
+  ],
+  "configured_target": {
+    "repository": "gexahedron/unit-vector-flows-lean",
+    "workflow_path": ".github/workflows/lean-ci.yml",
+    "run_id": 48557621369,
+    "attempt": 1,
+    "head_branch": "codex/composition-native-acceptance-9bf8",
+    "head_sha": "5c6448be6e528c5aadd9f099aaeb2374a744a813",
+    "job_id": 149191027716
+  },
+  "independently_observed_provider": {
+    "run": {
+      "id": 48557621369,
+      "path": ".github/workflows/lean-ci.yml",
+      "repository": "gexahedron/unit-vector-flows-lean",
+      "head_repository": "gexahedron/unit-vector-flows-lean",
+      "head_sha": "5c6448be6e528c5aadd9f099aaeb2374a744a813",
+      "head_branch": "codex/composition-native-acceptance-9bf8",
+      "event": "push",
+      "attempt": 1,
+      "status": "in_progress",
+      "conclusion": null
+    },
+    "jobs": [
+      {
+        "id": 149191027716,
+        "name": "lean",
+        "run_id": 48557621369,
+        "attempt": 1,
+        "head_sha": "5c6448be6e528c5aadd9f099aaeb2374a744a813",
+        "status": "in_progress"
+      }
+    ]
+  },
+  "findings": [
+    "The complete line diffs contain only the advertised operational names/paths, exact native source target and attempt, eight-root list, and push/single-parent checkout bindings.",
+    "All five local source/config files independently reproduce their stated Git blob identities and SHA256 hashes; each self pin and the exact standard c0e workflow digest matches the configuration.",
+    "The official run and job metadata independently match the exact repository, standard workflow path, owned source branch,5c source commit,push event,attempt1,run48557621369 and job149191027716.",
+    "Both collector and extractor require the authenticated source checkout to equal the pinned pushed head and to have one parent. Existing historical JSON field names containing integration do not change this equality.",
+    "The scoped read-only operational workflow, pinned checkout/upload actions,persist-credentials:false,source/control/config byte checks and exact run/attempt/job/artifact binding remain intact.",
+    "Authenticated GitHub redirects are still obtained without following the request carrying Authorization. Storage/range/job-log requests carry no GitHub token; temporary signed URLs are removed and redacted from errors.",
+    "Complete inner checkpoint hash/size, authenticated checksum, complete archive inventory, retained member hashes, canonical ordinary-file paths,exclusive destinations,INCOMPLETE marker and measured bounded saving remain unchanged.",
+    "The extractor requires the exact eight sorted source roots and sole Audit in the actual controller plan and retains full receipts/logs plus compressed owned outputs only. It exports no borrowed cache bodies.",
+    "Unchanged standard pack selects only the latest standard run directory, so full dependency-checkpoint restoration does not require loosening the extractor's one-plan guard.",
+    "Final packet quotas and all transport-only/no-acceptance labels remain unchanged. Actual compiler/source/fresh/audit/contract acceptance is separate."
+  ],
+  "tests": {
+    "root_report": "Four targeted transport integrity tests passed again.",
+    "independent_action": "Read complete changed tests and exact deltas; verified their bytes/pins without duplicate execution.",
+    "no_actual_transport_run": true
+  },
+  "launch_conditions": [
+    "Keep the operational collector unlaunched until the exact standard source run's build/fresh step succeeds, as planned by root.",
+    "Collector waits for completion and checks exact attempt/job; rerunning the source requires an explicit reviewed retargeting.",
+    "After collection, independently bind successful standard/fresh receipts,complete exact Audit output and original mathematical contracts. Transport success alone cannot promote the blueprint."
+  ],
+  "decision": "Accepted as the narrowly scoped read-only native evidence transport template. No source/control change requested; no launch or acceptance performed by reviewer."
+}
