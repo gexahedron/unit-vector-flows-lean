@@ -41,3 +41,21 @@ The concrete local source-germ covariance adapter and uniform bound for its
 combined two-reader correction are still being assembled. This checkpoint
 does not claim those unfinished conclusions. Every source remains
 UNCOMPILED, and independent review is pending.
+
+
+## Third working checkpoint: actual local full covariance
+
+NativeContinuationPreglueOrdinaryResidualCovariance now derives the full
+literal coefficient identity at the unchanged recovered coordinate field.
+Its physical-map premise is only the local source germ already returned by
+splice recovery. Local smoothness of both actual finite frame fields,
+the two ambient variation identities, equal vertical ranges and the
+arbitrary raw-jet formula are proved from the original data.
+
+The exact identity retains both fibre-reader derivatives:
+pre symbol = M(ordinary symbol on jet(N)) + pre correction
+             - M(ordinary correction on N applied to the value slot).
+
+This is not yet the final frozen package. The compact bound for the combined
+reader correction and its production exponential-decay attachment are still
+in progress. Every file is UNCOMPILED and independent review is pending.
