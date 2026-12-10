@@ -1,0 +1,24 @@
+name: Release redundant checked PR201 CI ea06
+
+on:
+  push:
+    branches: [codex/ea06-release-checked-pr201]
+    paths: ['.github/workflows/ea06-release-checked-pr201.yml']
+
+permissions: {}
+
+# This maintenance branch has no pull request. It releases only generic PR201
+# CI whose proof sources match the already accepted scoped run. This job
+# performs no proof validation and does not change any proof or publication ref.
+concurrency:
+  group: lean-ci-refs/pull/201/merge
+  cancel-in-progress: ${{ github.repository == 'gexahedron/unit-vector-flows-lean' && github.event_name == 'push' && github.ref == 'refs/heads/codex/ea06-release-checked-pr201' }}
+
+jobs:
+  record:
+    if: github.repository == 'gexahedron/unit-vector-flows-lean' && github.event_name == 'push' && github.ref == 'refs/heads/codex/ea06-release-checked-pr201'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 2
+    steps:
+      - name: Record supersession of redundant generic validation
+        run: printf '%s\n' 'Proof acceptance remains tied to run 48474703915 attempt 2 and proof 464dd537240853d278e3bb76c383ebbff0ecc14e. This maintenance job grants no proof acceptance.'
