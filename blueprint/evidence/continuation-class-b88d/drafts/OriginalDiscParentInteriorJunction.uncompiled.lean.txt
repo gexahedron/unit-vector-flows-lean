@@ -191,7 +191,10 @@ theorem cylindrical_actual_disc_parent_interior_junction_from_growing_cuts
     have hh := hRatios.2.2.div_const (zParent.im/4)
     rw [zero_div] at hh
     rw [hWLast']
-    simpa only [Function.comp_apply,div_div,mul_comm (zParent.im/4)] using hh
+    change Tendsto (fun n ↦
+      dist (probe n) (P.center inner (orig (τ n))) /
+        ((zParent.im/4)*|P.scale outer (orig (τ n))|)) atTop (𝓝 0)
+    simpa only [div_div,mul_comm (zParent.im/4)] using hh
   have hOuterCap : ∃ U : ℝ, ∀ᶠ n in atTop,w (Fin.last m) n ≤ U*|P.scale outer (orig n)| := by
     refine ⟨zParent.im/4,Eventually.of_forall fun n ↦ ?_⟩
     rw [hWLast']
