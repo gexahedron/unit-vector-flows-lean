@@ -89,6 +89,26 @@ comparison application both retained endpoint Hamiltonians are zero;
 proves this for the full endpoint paths. Consequently the convention
 translation introduces no additional analytic assumption.
 
+The dictionary also matches the actual constructions, beyond the abstract
+equation. `JainFirst/Floer/PlanarGraphContinuation.lean`, theorem
+`hamiltonian_directional_derivative`, identifies the literal vertical
+shear with the formal Hamiltonian `-primitive`; the paper uses the same
+shear with Hamiltonian `F = primitive`. In
+`JainFirst/Pairwise/HamiltonianImageContinuationVariation.lean`,
+`ContinuationData.perturbHamiltonian` subtracts the perturbation from
+the retained Hamiltonian. Accordingly,
+`NativeRelativeContinuationMoving.member_hamiltonian` and
+`NativeRelativeContinuationMoving.data_hamiltonian` in
+`NativeRelativeContinuationMovingData.lean` give the negative of the
+paper's auxiliary family and of its gated translated sum when the
+retained endpoint Hamiltonian is zero. `translatedData` in
+`NativeRelativeContinuationMovingRelative.lean` makes precisely the
+same two shifted-parameter substitutions. The sign dictionary thus
+preserves the original selected parameters, neck gate, relative scale
+and moving-boundary maps. The collar computation uses the literal
+`dx ∧ dy` and its primitive directly; no additional convention for
+`d^c` enters this argument.
+
 The manuscript has no formalization appendix at the reviewed revision.
 A suitable two-sentence insertion immediately after its displayed
 Hamiltonian convention is:
