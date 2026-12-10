@@ -1,0 +1,76 @@
+{
+  "candidate_commit": "b80a6578a4986a109c76c0869688c60faa1c0a99",
+  "candidate_source_sha256": "4055ba21906d211a76436ddf7995ace957fb74a784f4972c0d08a4f90cf7e83c",
+  "findings": [
+    {
+      "detail": "The exact parent declares private hasDerivAt_shifted_neckCutoff (r sign c s : R) in JainFirst.StripGluing, with derivative deriv (neckCutoff r) (sign*s+c)*sign. The candidate directly imports all that owner and opens this actual namespace. Instantiating sign=1 and simplifying one_mul/mul_one gives the stated derivative. The global abs_deriv_neckCutoff_le is public in the parent's public StripGluingSplice import.",
+      "item": "private shifted-cutoff helper visibility and arguments"
+    },
+    {
+      "detail": "The smoothness composition duplicates the pinned parent's ContDiff pregluingCutoff/div_const construction, then composes the affine shift. No nonzero-radius premise is needed for smoothness or the inherited absolute derivative bound. HasDerivAt.sub and HasDerivAt.comp have the required order; the complement derivative is -deriv f s and reflection evaluates -deriv f (-s).",
+      "item": "smooth shifted cutoff, complement and reflection"
+    },
+    {
+      "detail": "EventuallyEq.deriv_eq has orientation deriv f1 x = deriv f x for f1 = eventually f. The two local plateau germs therefore give deriv f s = deriv (constant) s = 0 using deriv_const x c. Closure of the resulting support subset lies in the closed interval. No global differentiability premise is needed for this helper.",
+      "item": "derivative support"
+    },
+    {
+      "detail": "With R>0, s<=-15R/32 implies the two one-plateau thresholds -7R/16 and -5R/16. The central zero clause is the supplied threshold itself. The applications retain the same R and s.",
+      "item": "negative plateau helper"
+    },
+    {
+      "detail": "The exact chain-rule derivative is (fderiv R f z.1).comp (ContinuousLinearMap.fst R R R). The pinned opNorm_comp_le and norm_fst_le provide the product bound, and norm_deriv_eq_norm_fderiv is available unconditionally with norm(deriv f x)=norm(fderiv R f x). Its reverse rewrite followed by Real.norm_eq_abs has the required orientation. The candidate uses the existing product norm and does not insert a new norm or scaling.",
+      "item": "full longitudinal derivative norm"
+    }
+  ],
+  "kind": "bounded independent source/API review; no compiler",
+  "mathlib_api_files": [
+    {
+      "path": "Mathlib/Analysis/Calculus/Deriv/Basic.lean",
+      "sha256": "ffa1eabfb2d831ad7544488a73ba317a63fb869cddd4519f6eac96393b17b22e"
+    },
+    {
+      "path": "Mathlib/Analysis/Calculus/Deriv/Add.lean",
+      "sha256": "e496df633cadeba1318b1c3df4061d4dae2badd73fe9f4a3b4cb26a47a461ac2"
+    },
+    {
+      "path": "Mathlib/Analysis/Calculus/Deriv/Comp.lean",
+      "sha256": "4e9fe6ea155c453158432d02e291ece4458b4fd331bdac00c3030e7537ab1e28"
+    },
+    {
+      "path": "Mathlib/Analysis/Calculus/FDeriv/Comp.lean",
+      "sha256": "d1df1038e5f1198c906625224428cd7ce318ddf7be751759e7cd23dca91fc11a"
+    },
+    {
+      "path": "Mathlib/Analysis/Normed/Operator/Basic.lean",
+      "sha256": "04aa2e67d3eaf133fe2b1048d719c079dbfc431ed38ec3ae6514abe1bdefe190"
+    },
+    {
+      "path": "Mathlib/Analysis/Normed/Operator/Prod.lean",
+      "sha256": "ee2b24b9d9fb4882358e3baa6f49b52731ccc775ed309708ebfe0d6df3b0b0b6"
+    }
+  ],
+  "mathlib_commit": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+  "project_api_files": [
+    {
+      "path": "JainFirst/Native/StripAnalysis/StripThreePieceCutoffs.lean",
+      "sha256": "1765a9ef0414f964bb825d4259dcf20291e6c374a549150f09822735d1c704f8"
+    },
+    {
+      "path": "JainFirst/StripGluingSplice.lean",
+      "sha256": "486bbba8a73b32ad132a726c701873d9e25fa6e0ac468551bfbe331e06c9100a"
+    }
+  ],
+  "project_commit": "823065e09d10b0251c770b0f399ce9424fd15f50",
+  "qualification": "This bounded check found no concrete missing name, wrong namespace, argument-order, derivative-sign, or norm-identity mismatch. It does not certify Lean elaboration, all 576 source lines, native trace maps, frame identities, or operator estimates; the candidate remains uncompiled.",
+  "scope": [
+    "contDiff_shifted_neck",
+    "abs_deriv_shifted_neck_le",
+    "deriv_complement",
+    "deriv_reflection",
+    "tsupport_deriv_subset_of_plateaus",
+    "negative_plateau_of_le",
+    "norm_fderiv_longitudinal_le"
+  ],
+  "status": "PASS-source-API-review-no-concrete-blocker-found"
+}
