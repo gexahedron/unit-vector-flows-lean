@@ -1,0 +1,46 @@
+name: Verify exact retained Fredholm evidence 23c584 (DISABLED TEMPLATE)
+
+# Kept outside .github/workflows. Do not copy/enable before receiver and exact
+# successful provider/request review. All provider identifiers remain unbound.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  verify:
+    if: ${{ false }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: REPLACE_WITH_REVIEWED_RECEIVER_COMMIT
+          persist-credentials: false
+          fetch-depth: 1
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            tools/lean/relative_parameter_fredholm_evidence_23c584.py
+            tools/lean/test_relative_parameter_fredholm_evidence_23c584.py
+            docs/validation/relative-continuation-fredholm-23c584/evidence-preparation/
+      - name: Check focused parser and provenance rejection cases
+        run: python3 -m unittest discover -s tools/lean -p 'test_relative_parameter_fredholm_evidence_23c584.py' -v
+      - name: Verify the reviewed exact successful artifact (disabled request)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: >-
+          python3 tools/lean/relative_parameter_fredholm_evidence_23c584.py
+          --request docs/validation/relative-continuation-fredholm-23c584/evidence-preparation/verification-request.template.json
+          --output "${{ runner.temp }}/relative-parameter-fredholm-evidence"
+      - name: Preserve complete records and bounded diagnostics separately
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: relative-parameter-fredholm-evidence-23c584-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/relative-parameter-fredholm-evidence
+          compression-level: 6
+          retention-days: 14
+          if-no-files-found: error
