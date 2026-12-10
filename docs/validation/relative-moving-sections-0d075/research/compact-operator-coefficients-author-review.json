@@ -1,0 +1,118 @@
+{
+  "schema": "jain-source-only-author-review-v1",
+  "status": "frozen uncompiled research; independent review and strict acceptance pending",
+  "module": "JainFirst.Pairwise.NativeRelativeContinuationSectionCompactOperatorCoefficients",
+  "path": "docs/validation/relative-moving-sections-0d075/research/NativeRelativeContinuationSectionCompactOperatorCoefficients.lean",
+  "source": {
+    "git_blob": "2b28b84a52ac539f626ccef1eb8c5cc3294e7916",
+    "sha256": "f29761fd2ba3fe63b31a64d85f6fe59e3ba5847a99f4abf6672280317d27e14c",
+    "utf8_bytes": 11288,
+    "lines": 190
+  },
+  "public_heads": [
+    "JainFirst.Pairwise.NativeRelativeContinuationSection.RetainedCompactSectionConstruction.background_smooth",
+    "JainFirst.Pairwise.NativeRelativeContinuationSection.RetainedCompactSectionConstruction.statePrincipal",
+    "JainFirst.Pairwise.NativeRelativeContinuationSection.RetainedCompactSectionConstruction.statePotential",
+    "JainFirst.Pairwise.NativeRelativeContinuationSection.RetainedCompactSectionConstruction.statePrincipal_smooth",
+    "JainFirst.Pairwise.NativeRelativeContinuationSection.RetainedCompactSectionConstruction.statePotential_readout",
+    "JainFirst.Pairwise.NativeRelativeContinuationSection.RetainedCompactSectionConstruction.statePotential_smooth",
+    "JainFirst.Pairwise.NativeRelativeContinuationSection.RetainedCompactSectionConstruction.exists_stateCoefficient_bound",
+    "JainFirst.Pairwise.NativeRelativeContinuationSection.RetainedCompactSectionConstruction.stateLinearization_ae",
+    "JainFirst.Pairwise.NativeRelativeContinuationSection.RetainedCompactSectionConstruction.exists_exactStateOperator"
+  ],
+  "input_contract": "Only the actual retained compact packet P. No new smoothness, boundedness, tail, operator equality, spectral, Fredholm or surjectivity premise. Its original p₀, delta, planes, tube, G/F and completed state norm are unchanged.",
+  "proved_contract": [
+    "The packet's bounded background is smooth on the closed strip because it is the exact whole first jet of its smooth retained feature there.",
+    "statePrincipal is P.principal(p₀,P.reference.background z,0). statePotential is fderiv(x ↦ P.zeroth(p₀,P.reference.background z,x))0.",
+    "Both coefficients are smooth on the closed strip and bounded on the whole source. The potential uses the actual fibre derivative of the same zeroth coefficient, by an ordinary chain rule within the retained open coefficient domain.",
+    "The actual P.linearization satisfies the same coordinate coefficient formula almost everywhere on the original open-strip measure, directly from SpatialStripTube.spatialLinearization_ae and its definition.",
+    "There exists an L-infinity generic jet coefficient M₀ with exactly these coefficient values and stripJetOperator delta P.reference.planes 4 M₀ = P.linearization. The equality is proved on every completed state via almost-everywhere evaluation, not assumed."
+  ],
+  "mechanical_proof_reuse": [
+    {
+      "supplier": "JainFirst.Pairwise.NativeSelectedContinuationFredholmChartData",
+      "git_blob": "bf098ef285d0fa72d0b9c82ef3635f3facbc82fb",
+      "sha256": "f122b2bf17040c47972693cb082cfd610c189967053097c26772369e68bfe8c5",
+      "declarations": "statePrincipal, statePotential, statePrincipal_smooth, statePotential_readout, statePotential_smooth, exists_stateCoefficient_bound",
+      "original_block_bytes": 3400,
+      "original_block_sha256": "00b8bd95b2934fc45b87d254352d93a6c283ae8ac257484736847c05820c5ba3",
+      "reverse_equality": true,
+      "changes": "C→P; C.background/domain/domain_open/background_mem→the exact P.reference fields; original a₀→full p₀; generic E/Z→actual Fibre/Jet; S.radius→same P.reference.tube.radius. Scoped omitted unused original brane instances only."
+    },
+    {
+      "supplier": "JainFirst.Pairwise.NativeSelectedContinuationFredholmLiteralOperator",
+      "git_blob": "39f9be5481299633945de3eb6858a9322cd75a56",
+      "sha256": "d6276743882588bfb63b3b8de8a7890fd503e869a55a95b81fc2fa65a72f9db5",
+      "declaration": "ContinuationSectionCoefficients.exists_exactStateOperator",
+      "original_proof_bytes": 653,
+      "original_proof_sha256": "b1bec05d2b2d31cfe210abe1e9505c640a432b63feeac8410c104ce1e2042332",
+      "reverse_equality": true,
+      "changes": "Same literal source substitutions plus original planes→P.reference.planes. Original proof body is unchanged after reversal."
+    }
+  ],
+  "other_proofs": [
+    {
+      "head": "background_smooth",
+      "source": "The existing nativeContinuationJetBackground first-jet smoothness pattern, using the already public uniqueDiffOn_closedStrip and P.reference.background_jet."
+    },
+    {
+      "head": "stateLinearization_ae",
+      "source": "Direct application of the existing spatialLinearization_ae to P's literal G/F. P.linearization is defined as that operator, so no separate linearization_eq input is necessary."
+    }
+  ],
+  "canonical_instances": "One private local state NormedSpace instance is the existing canonical Submodule.normedSpace, matching the compiled CompactConstruction dictionary. No norm or scalar action is altered.",
+  "direct_imports": [
+    {
+      "kind": "public import",
+      "module": "JainFirst.Pairwise.NativeRelativeContinuationSectionCompactConstruction",
+      "git_blob": "786547bf9bd4a995ddaaf622278ca8b5a86de532",
+      "sha256": "75f68604ca279de08b9910631542905a2a813de984183e1b0d69fbeb5b2348e8",
+      "utf8_bytes": 14611,
+      "qualification": "exact source passed in compact-five run48456220732; unchanged"
+    },
+    {
+      "kind": "public import",
+      "module": "JainFirst.Native.StripAnalysis.CRCoefficientCore",
+      "git_blob": "cf02931d9a7ed9ffe3af8a1da895f67c6d63a8bb",
+      "sha256": "3439a3f184a90eb5c4076cd1f3cc25c5a221fa8c3cc551ccee655886ac248001",
+      "utf8_bytes": 3554,
+      "qualification": "exact source fetched/rehashed; physical import cohort not newly qualified here"
+    },
+    {
+      "kind": "public import",
+      "module": "JainFirst.Native.StripAnalysis.JetOperatorCore",
+      "git_blob": "efaf04945317910bdadfb78151cfd0ce5d07a4a0",
+      "sha256": "17a6223e6b7860e66b4a048c8692394fbef2eb94b62949bc6b39e2cc18ab8bed",
+      "utf8_bytes": 1734,
+      "qualification": "exact source fetched/rehashed; physical import cohort not newly qualified here"
+    },
+    {
+      "kind": "import all",
+      "module": "JainFirst.Native.BlockF2TraceBound",
+      "git_blob": "e49d858da0a6c60326e95a2a73824db96467e4d8",
+      "sha256": "b1a3fa15ce3a067247b460d5958815b426bcef0f378c5e0711a2c8657f0616a1",
+      "utf8_bytes": 8549,
+      "qualification": "exact source fetched/rehashed; physical import cohort not newly qualified here"
+    }
+  ],
+  "remaining_obligations": [
+    "Actual background exponential tails must be propagated to these same principal/potential profiles, using the compact-range readout estimate.",
+    "Instantiate original normalized end models and trace projections on the same certified C and construction-produced P.",
+    "Assemble signed end frames and the compatible compact core using the generic engine; only then infer Fredholmness of P.linearization.",
+    "No index, regularity/surjectivity, atlas closure or whole paper action closure follows from this module."
+  ],
+  "static_checks": {
+    "reused_block_reversal": true,
+    "literal_operator_proof_reversal": true,
+    "source_contains_admit_or_sorry": false,
+    "new_axiom_declarations": false,
+    "existing_source_mutation": false,
+    "peer_engine_mutation": false,
+    "strict_compilation": false,
+    "axiom_audit": false
+  },
+  "durability": {
+    "source_uploaded": true,
+    "source_readback_exact": true
+  }
+}

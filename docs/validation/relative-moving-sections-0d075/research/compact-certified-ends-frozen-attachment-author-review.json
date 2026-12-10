@@ -1,0 +1,385 @@
+{
+  "schema": "jain-source-adapter-review/v1",
+  "status": "author source review; both new modules are uncompiled and excluded from accepted implementation manifest",
+  "path": "docs/validation/relative-moving-sections-0d075/research/compact-certified-ends-frozen-attachment-author-review.json",
+  "coordination": {
+    "peer_pr": 168,
+    "peer_head": "62078c2465040950d86876bb9da27bb90f6c407e",
+    "latest_read_comment": 7572979046,
+    "peer_files_changed": false,
+    "refs_changed": false,
+    "active_moving_roots_changed": false,
+    "passing_compact_trio_changed": false,
+    "frozen_compact_repairs_changed": false,
+    "original_action": "Open"
+  },
+  "sources": [
+    {
+      "module": "JainFirst.Pairwise.NativeRelativeContinuationSectionCompactCertifiedEnds",
+      "path": "docs/validation/relative-moving-sections-0d075/research/NativeRelativeContinuationSectionCompactCertifiedEnds.lean",
+      "git_sha": "09613926636190ceee3ba80e21ee6c158cbe07e0",
+      "sha256": "8379e2f2aae89a02276a4b1f95af3ea6f487cb895adb28d4abc2a8d57e063cae",
+      "bytes": 11504,
+      "public_heads": [
+        "frame_endJet",
+        "feature_endJet",
+        "background_endRate",
+        "end_width_smooth",
+        "exists_common_backgroundEnds",
+        "compactRelative_frozen_cap_slices"
+      ],
+      "earlier_partial_draft": {
+        "git_sha": "fac696d8d1fa71dc07c015840404bf85ec1a37a1",
+        "sha256": "6def8d55b7862d120da2d087ffafe83c089b655a91a4a0137e9e24f9cc84fd3e",
+        "bytes": 6584
+      }
+    },
+    {
+      "module": "JainFirst.Pairwise.NativeRelativeContinuationSectionCompactFrozenEndAttachment",
+      "path": "docs/validation/relative-moving-sections-0d075/research/NativeRelativeContinuationSectionCompactFrozenEndAttachment.lean",
+      "git_sha": "f34e5a847c7fd8b2f517a3d9d8ab47cbff692cb4",
+      "sha256": "613559b378446a48d3ff19fa0c3390680e8efc9f31509aef517f5f79417ad6c4",
+      "bytes": 20724,
+      "public_heads": [
+        "compactFrozenReadoutGeometry_at",
+        "exists_exactCompactFlowFrameGauge_at",
+        "exists_actualCompactFrozenGauge_cancellation_at",
+        "exists_compactEndAttachment_of_actualFrozenReadout_at"
+      ]
+    }
+  ],
+  "certified_reference_inputs": {
+    "frame": "frame_endJet rewrites only C.frame_eq_transport and applies compactRetainedFrameJet_of_nativeEnd with that C.transport and C.transport_certified. The full original chord supplies its smoothness.",
+    "feature": "feature_endJet substitutes the retained feature_eq_stripMap and compactFeature_eq, using that C.compactLength and C.compactLength_eq at the actual R.",
+    "background": "background_endRate uses the original C.background_jet and FullChordJet.background_closed_eventually_norm_le on the complete closed width.",
+    "closed_width": "end_width_smooth restricts the source-smooth frozen feature/frame along t ↦ (0,t), and derives smoothness of the complete closedFrozenFeatureJet.",
+    "two_ends": "exists_common_backgroundEnds uses the existing continuationCommonDecayRate_of_fullEndJets minimum of the original two rates. It retains r>0 and δ<r and both original HamiltonianChord paths.",
+    "actual_cap_slices": "compactRelative_frozen_cap_slices derives both original Hamiltonian and structure equalities at ±(|T|+3) from compact_exact_common_tails with R=|T|+2, for every finite real T and original full Hilbert parameter.",
+    "no_extra_decay_or_energy_premise": true
+  },
+  "normalized_end_extraction": {
+    "geometry": "compactFrozenReadoutGeometry_at is the original geometric proof with only the frozen-feature cap parameter changed. The physical readout ignores the extra scalar clock coordinate.",
+    "flow_gauge": "exists_exactCompactFlowFrameGauge_at obtains the original same-frame G once, then identifies both cap readouts and their vertical derivatives with the same physical centre/frame. It does not identify any Hamiltonian, complex structure, section or operator at the two cap values.",
+    "cancellation": "The original variational proof now takes one ContinuationData. Its constant parameter slot is only the existing coefficient API's Hilbert slot; the actual Hamiltonian vector field and complex structure are retained. The Hamiltonian smoothness proof comes from contDiffOn_continuationSpatialAmbientHamiltonian for that datum. No admissible family is constructed.",
+    "normalized_attachment": "The original spectral/brane proof receives the actual source-clock J equality and the same Hamiltonian variational gauge. It constructs NormalizedEndAttachment at the retained δ and retained original spectral gap.",
+    "exact_cancellation_proof_substitutions": [
+      {
+        "before": "theorem exists_actualCompactFrozenGauge_cancellation\n",
+        "after": "theorem exists_actualCompactFrozenGauge_cancellation_at (R : ℝ)\n",
+        "count": 1
+      },
+      {
+        "before": "    {D₀ : ContinuationData form} {Pminus Pplus : StripData form} {O K : Set M}\n    (family : AdmissibleContinuationFamily D₀ Pminus Pplus O K) (a₀ : HilbertParameters)\n",
+        "after": "    (data : ContinuationData form) (a₀ : HilbertParameters)\n",
+        "count": 1
+      },
+      {
+        "before": "compactContinuationFrozenFeature i",
+        "after": "compactContinuationFrozenFeatureAt R i",
+        "count": 3
+      },
+      {
+        "before": "(family.data a₀).hamiltonian",
+        "after": "data.hamiltonian",
+        "count": 2
+      },
+      {
+        "before": "((if out = true then (-2 : ℝ) else 2)",
+        "after": "((if out = true then -(R + 1) else R + 1)",
+        "count": 4
+      },
+      {
+        "before": "D₀.complexStructure",
+        "after": "data.complexStructure",
+        "count": 3
+      },
+      {
+        "before": "  let H := selectedContinuationAmbientHamiltonian i normalize family",
+        "after": "  let H (p : (HilbertParameters × Point) × A) :=\n    continuationSpatialAmbientHamiltonian i normalize data.hamiltonian (p.1.2, p.2)",
+        "count": 2
+      },
+      {
+        "before": "compactFrozenReadoutGeometry i j₀ j₁ u F T out",
+        "after": "compactFrozenReadoutGeometry_at R i j₀ j₁ u F T out",
+        "count": 1
+      },
+      {
+        "before": "exists_exactCompactFlowFrameGauge P hω g",
+        "after": "exists_exactCompactFlowFrameGauge_at R P hω g",
+        "count": 1
+      },
+      {
+        "before": "  have hH : ContDiffOn ℝ ∞ H (univ ×ˢ U) :=\n    contDiffOn_selectedContinuationAmbientHamiltonian i normalize family hω i.contMDiff hN\n",
+        "after": "  have hH : ContDiffOn ℝ ∞\n      (continuationSpatialAmbientHamiltonian i normalize data.hamiltonian) (univ ×ˢ U) :=\n    contDiffOn_continuationSpatialAmbientHamiltonian i normalize hω i.contMDiff hN data.hamiltonian\n",
+        "count": 1
+      },
+      {
+        "before": "⟨mem_univ (a₀,clock (χ t)),hy⟩",
+        "after": "⟨mem_univ (clock (χ t)),hy⟩",
+        "count": 1
+      },
+      {
+        "before": "    change chartBaseFDeriv Y t x 1 = selectedContinuationAmbientHamiltonian i normalize family ((a₀,clock (χ t)),i y)\n    rw [hc, selectedContinuationAmbientHamiltonian_apply_inclusion _ _ _ hleft]\n",
+        "after": "    change chartBaseFDeriv Y t x 1 =\n      continuationSpatialAmbientHamiltonian i normalize data.hamiltonian (clock (χ t), i y)\n    rw [hc, continuationSpatialAmbientHamiltonian_apply_inclusion _ _ _ hleft]\n",
+        "count": 1
+      }
+    ],
+    "exact_normalized_proof_substitutions": [
+      {
+        "before": "theorem exists_compactEndAttachment_of_actualFrozenReadout\n",
+        "after": "theorem exists_compactEndAttachment_of_actualFrozenReadout_at (R : ℝ)\n",
+        "count": 1
+      },
+      {
+        "before": "    {D₀ : ContinuationData form} {Pminus Pplus : StripData form} {O K : Set M}\n    (family : AdmissibleContinuationFamily D₀ Pminus Pplus O K) (a₀ : HilbertParameters)\n",
+        "after": "    (data : ContinuationData form) (a₀ : HilbertParameters)\n",
+        "count": 1
+      },
+      {
+        "before": "compactContinuationFrozenFeature i",
+        "after": "compactContinuationFrozenFeatureAt R i",
+        "count": 3
+      },
+      {
+        "before": "(family.data a₀).hamiltonian",
+        "after": "data.hamiltonian",
+        "count": 1
+      },
+      {
+        "before": "D₀.complexStructure",
+        "after": "data.complexStructure",
+        "count": 3
+      },
+      {
+        "before": "sclock out",
+        "after": "(if out = true then -(R + 1) else R + 1)",
+        "count": 5
+      },
+      {
+        "before": "    let H := selectedContinuationAmbientHamiltonian i normalize family",
+        "after": "    let H (p : (HilbertParameters × Point) × A) :=\n      continuationSpatialAmbientHamiltonian i normalize data.hamiltonian (p.1.2, p.2)",
+        "count": 1
+      },
+      {
+        "before": "  let H := selectedContinuationAmbientHamiltonian i normalize family",
+        "after": "  let H (p : (HilbertParameters × Point) × A) :=\n    continuationSpatialAmbientHamiltonian i normalize data.hamiltonian (p.1.2, p.2)",
+        "count": 1
+      },
+      {
+        "before": "exists_actualCompactFrozenGauge_cancellation P hω.isNondegenerate g\n    family a₀",
+        "after": "exists_actualCompactFrozenGauge_cancellation_at R P hω.isNondegenerate g\n    data a₀",
+        "count": 1
+      },
+      {
+        "before": "compactFrozenReadoutGeometry i j₀ j₁ u F T out",
+        "after": "compactFrozenReadoutGeometry_at R i j₀ j₁ u F T out",
+        "count": 1
+      },
+      {
+        "before": "hU hN hiU hleft D₀ ",
+        "after": "hU hN hiU hleft data ",
+        "count": 1
+      }
+    ],
+    "explicit_form_annotations": 8,
+    "proof_reuse": [
+      {
+        "name": "geometry",
+        "exact_after_scoped_reversal": true,
+        "original_bytes": 2016,
+        "original_sha256": "ef70be9af04994f59db9e9a7a3cdf3b46260e709d729192bca00c6414ee668ac"
+      },
+      {
+        "name": "cancellation",
+        "exact_after_scoped_reversal": true,
+        "original_bytes": 6382,
+        "original_sha256": "8c868d2e9927986d9c2f51bbc9a298960b761e7d94685907d90f158a6e45afcf",
+        "reversal_note": "The Hamiltonian domain-map correction is reversed only inside hHt; its new text also occurs independently in the unchanged hJt block."
+      },
+      {
+        "name": "normalized_end",
+        "exact_after_scoped_reversal": true,
+        "original_bytes": 6968,
+        "original_sha256": "cb16a6f7e589c3822063c3a9cd53d70e5a07ca682240ca6049414313badb3b8d"
+      }
+    ]
+  },
+  "residual_premises": {
+    "generic_certified_end_methods": [
+      "The supplied C is the richer construction-time certified reference, not an arbitrary earlier erased reference.",
+      "The cap R is nonnegative for the full feature jet theorem.",
+      "The displayed original chord end-jet certificate is retained; the two-end consumer takes the original full end jets."
+    ],
+    "generic_normalized_end": [
+      "The original full Hamiltonian chord and its spectral EndSpectralRealization and retained inequality δ<gap.",
+      "Actual Lagrangian branes with the displayed two chord endpoint memberships.",
+      "The same compact tube, physical frame, exact full chord face, and exact trace-plane characterizations.",
+      "The existing smooth normalization and local chord chart.",
+      "Exact H/J equalities at the actual frozen source clock; for the original compact relative datum these are proved by compactRelative_frozen_cap_slices."
+    ],
+    "remaining_same_packet": [
+      "Instantiate the generic normalized-end supplier from the exact certified C at R=|p₀.1|+2, keeping its geometry and original spectral suppliers.",
+      "Identify the limiting symbols of arbitrary retained P.principal/P.zeroth with this physical normalized readout by the nonlinear finite-background limit argument.",
+      "Feed those exact symbols and actual trace projections into the existing signed-end/compact-core Fredholm engine on P.linearization, without using the old cap-one family interface.",
+      "Derive IsClosed(P.linearization.range) and finite-dimensional kernel only after that exact-L theorem; neither is asserted here."
+    ]
+  },
+  "supplier_consumer_mismatch": {
+    "old_consumer": "actualCompactRetainedChart_isFredholm",
+    "old_fixed_inputs": [
+      "AdmissibleContinuationFamily",
+      "Hilbert-only parameter domain",
+      "ContinuationSectionCoefficients tied to that family",
+      "continuationBoundedLength 1",
+      "frozen source values ±2"
+    ],
+    "actual_inputs": [
+      "One original selectedCompactRelativeData at p₀",
+      "Full joint parameter ℝ × HilbertParameters",
+      "The literal retained P.principal, P.zeroth and P.linearization",
+      "continuationBoundedLength (|p₀.1|+2)",
+      "frozen source values ±(|p₀.1|+3)"
+    ],
+    "conclusion": "The old wrapper is not applied by asserting missing family or operator equalities. The new sources expose genuine lower-level end inputs while preserving that final same-L obligation."
+  },
+  "direct_imports": [
+    {
+      "module": "JainFirst.Pairwise.NativeRelativeContinuationSectionCompactCertifiedReference",
+      "git_sha": "d4f83789ad8a6fa645520bb1ab5f2faf985ec513",
+      "sha256": "dea76456994b5180b7b265d69614e7de2fe8bd7b5f09eb716bbe9d30acd7ecea",
+      "bytes": 15182,
+      "research_only": true
+    },
+    {
+      "module": "JainFirst.Pairwise.NativeRelativeContinuationSectionCompactCapEndJets",
+      "git_sha": "eb4eb60f58288f2a5b4cd260365ca3e5061dd906",
+      "sha256": "5a20a18c10dc821e1928f2dc239d6f2206039d38126da0490055b6ef1b472d34",
+      "bytes": 7941,
+      "research_only": true
+    },
+    {
+      "module": "JainFirst.Pairwise.NativeSelectedContinuationFredholmCompactOneEndFeature",
+      "git_sha": "b150d43ed0a9eb99a7449eb61d0c26efd9422e47",
+      "sha256": "943c3d416537f96fe205bbdf8498f2061ff29b97d2ec7b4439e31d69a25fdd89",
+      "bytes": 8746,
+      "research_only": false
+    },
+    {
+      "module": "JainFirst.Pairwise.NativeSelectedContinuationFredholmCommonDecayRate",
+      "git_sha": "6953e35e36d88f0b2aacf55b6ff117d350d6390c",
+      "sha256": "31218b11dc43bbea81fd7d4c126bad105fdf9e1e09d19e72738fb4987833c157",
+      "bytes": 2358,
+      "research_only": false
+    },
+    {
+      "module": "JainFirst.Pairwise.NativeSelectedContinuationFredholmFrozenFeatureJetSmooth",
+      "git_sha": "654e6503d845dcccfa317ed9fe3df3e4329f099b",
+      "sha256": "d4ce19dbc2a7a87db4e8d7658f3de8919947a858a8a34c4233d97eba7314a0f0",
+      "bytes": 1600,
+      "research_only": false
+    },
+    {
+      "module": "JainFirst.Pairwise.NativeRelativeContinuationSectionTails",
+      "git_sha": "c828bfadec02a7b3c2d519b475223367aa728800",
+      "sha256": "8b3e9051c32d9e3beec665b654ebb6819fd5a6d5223b552f888885a11d1213d1",
+      "bytes": 10514,
+      "research_only": false
+    },
+    {
+      "module": "JainFirst.Pairwise.NativeSelectedContinuationFredholmCompactEndAttachment",
+      "git_sha": "5d1a4a43566c41be9b08487d5a3538ebb81641d0",
+      "sha256": "5097cd33d4465aa22edb20611097c56751a461ebeeea8daab992dcae0050b36e",
+      "bytes": 9129,
+      "research_only": false
+    },
+    {
+      "module": "JainFirst.Pairwise.NativeSelectedContinuationSectionCoefficients",
+      "git_sha": "a514e6d7f0a94d34ce2722ad795bbdde9c8cc751",
+      "sha256": "3721632355ad97d85af365833a7f89c29d5fae15cda96126ebced0402632b9f3",
+      "bytes": 16335,
+      "research_only": false
+    },
+    {
+      "module": "JainFirst.Pairwise.CobordismFixedBoundaryCompactTube",
+      "git_sha": "54193925e345a60b54122ea39ce56f6ecdeb7bc8",
+      "sha256": "6438265d1755a602ac7f780df94a2575e668a8b64bafae84e68bca863fd20d56",
+      "bytes": 16853,
+      "research_only": false
+    },
+    {
+      "module": "JainFirst.Floer.V4.PairExistence.CompactFiberDerivative",
+      "git_sha": "6d8ea24eef4b77515581e48c875278e8e5e57630",
+      "sha256": "09e11a45ae413acee780d969f027db5c453f8df8c6baac5bd8a7e30f4de0b31b",
+      "bytes": 6001,
+      "research_only": false
+    },
+    {
+      "module": "JainFirst.Pairwise.HamiltonianImageContinuationWeightedChain",
+      "git_sha": "6579c2958923fbb91f2eed615989034a91712f98",
+      "sha256": "6f58e41c850f25cca87c1a2728677019f9015126aeb0b75ccedeb8e7e598d7df",
+      "bytes": 7185,
+      "research_only": false
+    }
+  ],
+  "import_declarations": {
+    "certified_ends": [
+      "public import JainFirst.Pairwise.NativeRelativeContinuationSectionCompactCertifiedReference",
+      "public import JainFirst.Pairwise.NativeRelativeContinuationSectionCompactCapEndJets",
+      "public import JainFirst.Pairwise.NativeSelectedContinuationFredholmCompactOneEndFeature",
+      "public import JainFirst.Pairwise.NativeSelectedContinuationFredholmCommonDecayRate",
+      "public import JainFirst.Pairwise.NativeSelectedContinuationFredholmFrozenFeatureJetSmooth",
+      "public import JainFirst.Pairwise.NativeRelativeContinuationSectionTails"
+    ],
+    "frozen_end": [
+      "public import JainFirst.Pairwise.NativeRelativeContinuationSectionCompactCapEndJets",
+      "public import JainFirst.Pairwise.NativeSelectedContinuationFredholmCompactEndAttachment",
+      "import all JainFirst.Pairwise.NativeSelectedContinuationSectionCoefficients",
+      "import all JainFirst.Pairwise.CobordismFixedBoundaryCompactTube",
+      "import all JainFirst.Floer.V4.PairExistence.CompactFiberDerivative",
+      "import all JainFirst.Pairwise.HamiltonianImageContinuationWeightedChain"
+    ]
+  },
+  "primary_donors": [
+    {
+      "declaration": "compactFrozenReadoutGeometry / exists_exactCompactFlowFrameGauge",
+      "git_sha": "0dcbdcbe5119a04f5cc817857fd3c3a3b77424ea",
+      "sha256": "bdb9bf84478fe10cec1986c3ea141773357f91d1b5d0bcb37939ef508d5c6d18",
+      "bytes": 8522
+    },
+    {
+      "declaration": "exists_actualCompactFrozenGauge_cancellation",
+      "git_sha": "697b8c0f825aac510b5d26b45a7c31680311fb03",
+      "sha256": "d1bdf7e8242e00f8e67ef491acd254b1ae6418fc93e46e54535e157756431154",
+      "bytes": 8647
+    },
+    {
+      "declaration": "exists_compactEndAttachment_of_actualFrozenReadout",
+      "git_sha": "5d1a4a43566c41be9b08487d5a3538ebb81641d0",
+      "sha256": "5097cd33d4465aa22edb20611097c56751a461ebeeea8daab992dcae0050b36e",
+      "bytes": 9129
+    },
+    {
+      "declaration": "contDiffOn_continuationSpatialAmbientHamiltonian",
+      "git_sha": "43afdeeb35a3a111a2d72f7848230e41717cc0ad",
+      "sha256": "143e8642701d0127ea1d8e02de770f2679c64466dfdb46743ec7eb008644fc85",
+      "bytes": 8202
+    },
+    {
+      "declaration": "compactFrozenReadout_principal_intertwine",
+      "git_sha": "767efa20480225c3650f0e3728361a9dfdfff099",
+      "sha256": "0732d534becf41d41242cc661a60e3356c5528075d0ae0bc924755118f16fe52",
+      "bytes": 6137
+    }
+  ],
+  "validation": {
+    "source_and_blob_hashes_checked": true,
+    "fetch_readback_exact": true,
+    "new_sorry_admit_axiom_tokens": false,
+    "independent_review": "pending",
+    "compiler": "not invoked",
+    "audit": "not invoked",
+    "actual_origin_inventory": "not computed without compiler",
+    "dependency_cache": "Direct sources pinned; full import closure and physical artifact qualification remain build-scout gates. No cold build requested.",
+    "manuscript_mismatch": "No mathematical mismatch found by author source review; the cap-one/full-family reuse limitation is explicitly preserved."
+  }
+}

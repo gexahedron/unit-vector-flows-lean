@@ -1,3 +1,68 @@
+# Current compact research checkpoint
+
+The current inventory is [source-inventory-revision11.json](source-inventory-revision11.json), with 35 research implementation snapshots. The latest five-root strict diagnostic succeeded in run `48463908617` (job `148870912726`, source `63c1cc1882e06dd64e0ed695a8526b888dc01300`). Complete original-record reconciliation and the full thirteen-origin implementation/audit validation remain separate.
+
+The seventeen-family read-only transfer has passed its author's complete physical subset and original-record reconciliation: 169 regular members, 136 selected original bodies, 102 compiler parts, 17 receipt/log pairs and 489 normalized original inputs. The two-family Homeomorph transport is now preserved here as all seven exact binary parts and its manifest. Neither transport grants consumer cache admission or theorem acceptance.
+
+The current full thirteen-origin source graph needs 22 additional project families, not merely the earlier seventeen-family set. The build reviewer is preparing the exact current consumer qualification. All13 implementation roots and the exhaustive audit will be fresh; the audit covers55 public heads and all6 declared definition bodies.
+
+Three new uncompiled source adapters are now saved: NormalizedEnds transfers the actual normalized end model to the retained packet's own coefficient functions; OperatorCoefficients derives equality of the generic jet operator and that exact packet's linearization; CoefficientTail propagates the original decay to its coefficient fields and constructs their limiting symbols. The later full Fredholm attachment remains unfinished. These eight newer cap/reference/end/limit/operator drafts are excluded from the thirteen-origin audit.
+
+The cap/reference and exact-end source contracts have independent mathematical reviews, but those reviews are not compiler acceptance. The accepted moving-section contribution remains merged at `d053b6bc5f4c52ee5e78bf4da752a9b1a8f34231`. The original parameter-sections action remains Open and all three prerequisite links are unchanged.
+
+## Historical checkpoint text
+
+The text below is retained with the statuses of its earlier checkpoints.
+
+---
+
+# Current compact research checkpoint
+
+The isolated revision3 diagnostic is run `48463908617` at source
+`63c1cc1882e06dd64e0ed695a8526b888dc01300`; its latest observed status is
+`completed`, with no complete research acceptance implied.
+Both the source repair and exact helper delta have independent review.
+
+The original seventeen-family extraction succeeded in run `48464499389`.
+Its read-only helper has two independent source/design reviews. Verification of
+the produced subset and the full thirteen-origin consumer dependency closure
+remain separate requirements. The older nine-source frozen inventory is
+historical; current revisions are stated explicitly in the latest inventory.
+
+
+The effective inventory is [source-inventory-revision10.json](source-inventory-revision10.json),
+containing 32 implementation drafts. The accepted moving eleven-root contribution
+has merged at `d053b6bc5f4c52ee5e78bf4da752a9b1a8f34231`; these research
+sources have not received complete compiler/audit acceptance.
+
+The five-root run `48459225058` reported four passes and one failure. Its only
+remaining Lean diagnostic is four unused section instances in GeometryAttachment.
+Revision3 uses a scoped `omit` to remove those unused implicit parameters before
+the one declaration. Proof bodies, imports and the strict linter are unchanged.
+A fresh run remains required for the revised source.
+
+Three new drafts advance the exact original packet attachment.
+CertifiedEnds derives frame/feature/background end estimates, common decay and
+the actual H/J slices at `±(|T|+3)`. FrozenEndAttachment extracts the known
+frozen-gauge construction for one supplied ContinuationData and an arbitrary cap.
+LimitReadout identifies the literal packet's principal coefficient and zeroth
+fibre derivative at an actual finite-background limit by equality of germs.
+These sources are uncompiled; they do not yet prove Fredholmness of the retained
+linearization. Their exact original inputs and remaining hypotheses are recorded
+in the accompanying author reports.
+
+The thirteen-origin audit candidate and its 55 required heads cover the earlier
+compact correspondence/conditional-atlas chain and generic Homeomorph theorem.
+They exclude all five newer cap/reference/end/limit modules. The complete import
+frontier is being checked, including RelativeFactor and PhysicalReadout; no cache
+family is admitted merely because its name occurs in an old inventory.
+
+The original parameter-sections action remains Open, with all three prerequisite
+links unchanged. Peer Fredholm/index ownership is retained. The text below is
+historical commentary and carries the statuses of its earlier checkpoints.
+
+---
+
 # Current research checkpoint
 
 The effective inventory is [source-inventory-revision8.json](source-inventory-revision8.json),
