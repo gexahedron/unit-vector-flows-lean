@@ -41,6 +41,9 @@ jobs:
           ARTIFACT_ID = 16423219545
           ARTIFACT_BYTES = 15592
           ARTIFACT_SHA256 = "4f16a8581994c8c81b27725b31cc4c6b2f3e0bd8d3bfd0b1f5171485900020ee"
+          EXPECTED_PACK = {"archive": "/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lean-ci/checkpoint.tar.gz",
+              "sha256": "19a8ab5d32919b2168de85a34295fc3695c151e11d6d34312081c368c427c7ee",
+              "bytes": 3903830046, "files": 107295}
           MAX_INCREMENTAL = 128 * 1024**2
           MAX_STREAM = 256 * 1024**2
           MAX_CAPTURE = 1024**2
@@ -49,11 +52,11 @@ jobs:
           AFTER = 12
           
           ANSI = re.compile(r"\x1b(?:\[[0-?]*[ -/]*[@-~]|\][^\x07\x1b]*(?:\x07|\x1b\\)|[@-_])")
-          TIMESTAMP = re.compile(r"^\d{4}-\d{2}-\d{2}T[0-9:.]+Z\s*")
+          TIMESTAMP = re.compile(r"^\ufeff?\d{4}-\d{2}-\d{2}T[0-9:.]+Z\s*")
           SEVERITY = re.compile(r"^(?:warning|error)(?:\[[^\]\r\n]{0,128}\])?\s*:", re.I)
           LEAN_LOCATION = re.compile(r"^.*?\.lean:\d+(?::\d+)*:\s*(warning|error)\s*:", re.I)
           EXCEPTION = re.compile(r"^[A-Za-z_][A-Za-z0-9_.]*(?:Error|Exception):")
-          TIMESTAMP_BYTES = re.compile(rb"^\d{4}-\d{2}-\d{2}T[0-9:.]+Z ")
+          TIMESTAMP_BYTES = re.compile(rb"^(?:\xef\xbb\xbf)?\d{4}-\d{2}-\d{2}T[0-9:.]+Z ")
           
           def api(path):
               command = ["gh", "api", "--method", "GET", f"repos/{REPOSITORY}/{path}"]
@@ -173,6 +176,7 @@ jobs:
               capture_incremental = False
               line_payload = bytearray()
               normalized_crlf = 0
+              normalized_bom_prefixes = 0
               pack_receipts = []
           
               def append(row):
@@ -194,14 +198,20 @@ jobs:
               def finish_line():
                   nonlocal logical_line, following, line_offset, line_size
                   nonlocal incremental_bytes, command_matches, capture_incremental, normalized_crlf
+                  nonlocal normalized_bom_prefixes
                   logical_line += 1
                   # The digest above always sees untouched bytes; ANSI removal is only
                   # for matching and JSON context. No full raw log is written to disk.
                   text = ANSI.sub("", bytes(line_prefix).decode("utf-8", errors="replace")).rstrip("\r\n")
                   body = TIMESTAMP.sub("", text, count=1)
                   if capture_incremental and incremental_bytes < receipt["bytes"]:
+                      # GitHub concatenates log segments with a UTF-8 BOM before some
+                      # timestamps. Remove only that exact transport prefix; the raw
+                      # stream hash stays untouched, and reconstructed bytes must still
+                      # match the original compiler log receipt exactly.
                       payload, prefixes = TIMESTAMP_BYTES.subn(b"", bytes(line_payload), count=1)
                       assert prefixes == 1, "Missing exact GitHub timestamp on incremental output"
+                      normalized_bom_prefixes += line_payload.startswith(b"\xef\xbb\xbf")
                       if payload.endswith(b"\r\n"):
                           payload = payload[:-2] + b"\n"
                           normalized_crlf += 1
@@ -219,11 +229,11 @@ jobs:
                           value = json.loads(body)
                       except ValueError:
                           value = None
-                      if isinstance(value, dict) and set(value) == {"archive", "sha256", "bytes", "files"}:
-                          assert str(value["archive"]).endswith("checkpoint.tar.gz")
-                          assert re.fullmatch(r"[0-9a-f]{64}", value["sha256"])
-                          assert isinstance(value["bytes"], int) and 0 < value["bytes"] < 16 * 1024**3
-                          assert isinstance(value["files"], int) and 0 < value["files"] < 1000000
+                      if (isinstance(value, dict)
+                          and value.get("archive") == EXPECTED_PACK["archive"]):
+                          # Infrastructure tests also print /tmp pack receipts. Only
+                          # the exact final repository checkpoint can corroborate pins.
+                          assert value == EXPECTED_PACK, "Final standard pack receipt changed"
                           pack_receipts.append({"job_log_line": logical_line, "receipt": value})
                   line_payload.clear()
                   kind = severity(text)
@@ -268,7 +278,7 @@ jobs:
                   if line_size:
                       finish_line()
               except Exception as exc:
-                  error = f"Log scan failed: {type(exc).__name__}"
+                  error = f"Log scan failed: {type(exc).__name__}: {str(exc)[:500]}"
           
               incremental_output.close()
               incremental_verified = (command_matches == 1 and incremental_bytes == receipt["bytes"]
@@ -277,7 +287,8 @@ jobs:
               return {
                   "incremental_recovery": {"expected": receipt, "bytes": incremental_bytes,
                       "sha256": incremental_hash.hexdigest(), "verified": incremental_verified,
-                      "exact_command_matches": command_matches, "normalized_github_crlf_lines": normalized_crlf},
+                      "exact_command_matches": command_matches, "normalized_github_crlf_lines": normalized_crlf,
+                      "normalized_github_bom_prefixes": normalized_bom_prefixes},
                   "pack_receipts": pack_receipts,
                   "raw_log_bytes_scanned": scanned,
                   "raw_log_sha256": digest.hexdigest() if stream_complete else None,
@@ -375,7 +386,9 @@ jobs:
               result["scanned_prefix_sha256"] = result["raw_log_sha256"] or result["scanned_prefix_sha256"]
               result["raw_log_sha256"] = None
               result["full_log_hashed"] = False
-              result["stream_error"] = "The fixed GitHub job-log request failed"
+              result["log_request_error"] = "The fixed GitHub job-log request failed or was stopped after a scanner failure"
+              if result["stream_error"] is None:
+                  result["stream_error"] = result["log_request_error"]
           
           def subset(data, keys):
               return {key: data.get(key) for key in keys}
