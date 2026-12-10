@@ -1,30 +1,26 @@
-name: Moving relative sections scoped validation 0d075
+name: Compact relative sections research diagnostic 0d075
 
 on:
   push:
-    branches: [codex/moving-sections-validation-0d075]
+    branches: [codex/compact-sections-validation-0d075]
   workflow_dispatch:
-    inputs:
-      proof_sha:
-        description: Exact reviewed proof commit in this repository
-        required: true
-        type: string
 
 permissions:
   contents: read
   actions: read
 
 concurrency:
-  group: moving-relative-sections-0d075-${{ github.ref }}
+  group: compact-relative-sections-diagnostic-0d075-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
   strict:
+    if: github.repository == 'gexahedron/unit-vector-flows-lean' && github.ref == 'refs/heads/codex/compact-sections-validation-0d075'
     runs-on: ubuntu-24.04
     timeout-minutes: 90
     env:
       MATHLIB_NO_CACHE_ON_UPDATE: '1'
-      PROOF_SOURCE_SHA: ${{ inputs.proof_sha || 'cdce14e4c799e9612f29cf095e6f989f68a40e2d' }}
+      PROOF_SOURCE_SHA: 1bf100c30373194350a9e15c2f7fa6ab30b86b23
     steps:
       - uses: actions/checkout@v4
         with:
@@ -61,32 +57,32 @@ jobs:
         run: |
           lake --keep-toolchain env true
           git diff --exit-code -- lean-toolchain lakefile.toml lake-manifest.json
-      - name: Authenticate original cohort and run common fresh strict checks
+      - name: Authenticate original cohort and run three fresh research diagnostics
         working-directory: proof
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -o pipefail
-          mkdir -p .lean-ci/moving-0d075/evidence
-          lake env python3 ../validator/tools/lean/moving-sections-0d075/validate.py \
+          mkdir -p .lean-ci/compact-0d075/evidence
+          lake env python3 ../validator/tools/lean/moving-sections-0d075/validate_compact.py \
             --repo "$PWD" --proof-sha "$PROOF_SOURCE_SHA" \
             --requirements ../validator/tools/lean/moving-sections-0d075/requirements.json.gz \
-            2>&1 | tee .lean-ci/moving-0d075/evidence/execution.log
+            2>&1 | tee .lean-ci/compact-0d075/evidence/execution.log
       - name: Preserve exact diagnostics and fresh outputs
         if: always()
         working-directory: proof
         run: |
-          if [[ -d .lean-ci/moving-0d075/evidence ]]; then
-            tar -C .lean-ci/moving-0d075 -czf .lean-ci/moving-0d075/evidence.tar.gz evidence
-            sha256sum .lean-ci/moving-0d075/evidence.tar.gz > .lean-ci/moving-0d075/evidence.sha256
+          if [[ -d .lean-ci/compact-0d075/evidence ]]; then
+            tar -C .lean-ci/compact-0d075 -czf .lean-ci/compact-0d075/evidence.tar.gz evidence
+            sha256sum .lean-ci/compact-0d075/evidence.tar.gz > .lean-ci/compact-0d075/evidence.sha256
           fi
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: moving-relative-sections-0d075-${{ github.run_id }}-${{ github.run_attempt }}
+          name: compact-relative-sections-diagnostic-0d075-${{ github.run_id }}-${{ github.run_attempt }}
           path: |
-            proof/.lean-ci/moving-0d075/evidence.tar.gz
-            proof/.lean-ci/moving-0d075/evidence.sha256
+            proof/.lean-ci/compact-0d075/evidence.tar.gz
+            proof/.lean-ci/compact-0d075/evidence.sha256
           compression-level: 0
           retention-days: 14
           if-no-files-found: warn
