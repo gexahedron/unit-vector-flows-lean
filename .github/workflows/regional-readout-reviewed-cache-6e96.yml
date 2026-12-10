@@ -158,7 +158,7 @@ jobs:
           args=()
           if [[ "$FRESH" == true ]]; then args+=(--fresh); fi
           python3 tools/lean/ci.py build --plan .lean-ci/plan.json \
-            --jobs 1 --memory-mib 2600 "${args[@]}"
+            --jobs 1 --memory-mib 5200 "${args[@]}"
       - name: Collect this hosted run's readable regional evidence
         id: readable-evidence
         if: always() && steps.restored-checkpoint.outcome == 'success'
