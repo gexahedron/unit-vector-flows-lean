@@ -1,0 +1,73 @@
+name: Recover exact checked ea06 publication
+
+on:
+  push:
+    branches: [codex/ea06-recover-checked-publication]
+    paths:
+      - '.github/workflows/ea06-recover-checked-publication.yml'
+      - 'tools/lean/continuation_injectivity_ea06_recover_publication.py'
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: continuation-injectivity-ea06-reviewed-publication
+  cancel-in-progress: false
+
+jobs:
+  recover:
+    if: github.repository == 'gexahedron/unit-vector-flows-lean' && github.event_name == 'push' && github.ref == 'refs/heads/codex/ea06-recover-checked-publication'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - name: Check out immutable maintenance controller
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: controller
+          fetch-depth: 1
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/workflows/ea06-recover-checked-publication.yml
+            /tools/lean/continuation_injectivity_ea06_recover_publication.py
+          persist-credentials: false
+      - name: Check out unchanged publication parent and exact reviewed sources
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 3d12a63107e0584132d506dd1966787cb02f42ab
+          path: source
+          fetch-depth: 1
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /AGENTS.md
+            /tools/lean/continuation_injectivity_ea06_publish_reviewed.py
+            /tools/lean/continuation_injectivity_ea06_recover_evidence.py
+            /tools/lean/continuation_injectivity_ea06_materialize_final.py
+            /docs/validation/continuation-injectivity-ea06/final-publication-control/approved-metadata-delta.json
+            /docs/validation/continuation-injectivity-ea06/final-publication-control/compare_final_target_delta_main9be.py
+            /docs/validation/continuation-injectivity-ea06/hosted-48474703915-attempt-2/original-contract-acceptance.md
+          persist-credentials: true
+      - name: Verify the exact artifact and transfer its existing candidate commit
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          python3 controller/tools/lean/continuation_injectivity_ea06_recover_publication.py \
+            --controller "$GITHUB_WORKSPACE/controller" \
+            --repository "$GITHUB_WORKSPACE/source" \
+            --output "$RUNNER_TEMP/ea06-checked-publication-recovery"
+      - name: Preserve actual recovery outcome and the complete original recovery artifact
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: ea06-checked-publication-recovery-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/ea06-checked-publication-recovery/recovery-result.json
+            ${{ runner.temp }}/ea06-checked-publication-recovery/checked-candidate-files.json
+            ${{ runner.temp }}/ea06-checked-publication-recovery/artifact-member-inventory.json
+            ${{ runner.temp }}/ea06-checked-publication-recovery/source-run-api.json
+            ${{ runner.temp }}/ea06-checked-publication-recovery/source-artifact-api.json
+            ${{ runner.temp }}/ea06-checked-publication-recovery/recovery.zip
+          compression-level: 6
+          retention-days: 30
+          if-no-files-found: warn
