@@ -154,6 +154,7 @@ theorem exists_originalOrdinary_regionalRecovery
   rw [C.compactTube_eq] at hPull
   exact hPull.symm.trans hRec.2
 
+omit [DecidableEq E] in
 private theorem ambient_translatedDifference_contDiffAt
     (m n : C(Square, Pt))
     (hm : ContMDiffOn 𝓘(ℝ, Point) Iₛ ∞ (stripMap m) Floer.closedStrip)
@@ -311,7 +312,7 @@ theorem exists_positive_actualOrdinary_spliceRecovery
   intro hR z hz hwindow
   let e := positiveOrdinaryAmbientDifference coordinates w u ι R
   have he : ContDiffAt ℝ ∞ e z := by
-    simpa only [sub_eq_add_neg, Prod.neg_mk, neg_zero] using
+    simpa only [e, positiveOrdinaryAmbientDifference, sub_eq_add_neg, Prod.neg_mk, neg_zero] using
       ambient_translatedDifference_contDiffAt (E := E)
         (positiveBreakingPreglue coordinates w u R) u.map
         (T.preglue_at.at_length R hR).smooth u.smooth (-R) hz
@@ -336,7 +337,7 @@ theorem exists_positive_actualOrdinary_spliceRecovery
     filter_upwards [hNearSmall, (isOpen_Ioo.preimage continuous_snd).mem_nhds hz]
       with q hqSmall hqOpen
     have heq : ContDiffAt ℝ ∞ e q := by
-      simpa only [sub_eq_add_neg, Prod.neg_mk, neg_zero] using
+      simpa only [e, positiveOrdinaryAmbientDifference, sub_eq_add_neg, Prod.neg_mk, neg_zero] using
         ambient_translatedDifference_contDiffAt (E := E)
           (positiveBreakingPreglue coordinates w u R) u.map
           (T.preglue_at.at_length R hR).smooth u.smooth (-R) hqOpen
