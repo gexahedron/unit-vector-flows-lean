@@ -1,0 +1,39 @@
+{
+  "schema": "b80f-owned-evidence-chunk-transport-review-input/v1",
+  "date": "2026-12-10",
+  "source_git_blob": "294b4dce576a46ef0961014c8bd8d9ac228a97bc",
+  "source_sha256": "a18254f63ad2ed5603d4f77613f3b8982e3198e4cc78cbb40dbac28c4c058ad5",
+  "purpose": "Lossless small Git-blob transport for an already prepared and separately reviewed owned evidence archive",
+  "bounds": {
+    "archive_bytes_max": 16777216,
+    "raw_chunk_bytes": 32768,
+    "max_chunks_per_manifest_page": 64,
+    "max_manifest_bytes": 65536,
+    "base64_bytes_per_full_chunk": 43692
+  },
+  "properties": [
+    "Opaque archive bytes; no archive extraction or proof acceptance",
+    "Per-chunk and whole-archive SHA256 plus exact Git blob SHA1",
+    "Canonical ordered chunk index/offset/length, complete page/chunk inventories",
+    "Bounded regular-file reads with no symlinks and stable file identity",
+    "Duplicate JSON key rejection",
+    "Exclusive final publication without replacing an existing output"
+  ],
+  "actual_offline_test": {
+    "chunk_id": "fce653",
+    "wall_time_seconds": 0.132405054,
+    "exit_code": 0,
+    "original_token_count": 105,
+    "output": "{\"actual_producer_evidence\": \"not-received\", \"chunks\": 65, \"corruption_or_noncanonical_cases_rejected\": 5, \"empty_git_blob_vector\": \"passed\", \"existing_output_preserved\": true, \"manifest_pages\": 2, \"proof_acceptance\": \"not-performed-independent-review-required\", \"round_trip_bytes\": 2097167, \"synthetic_transport\": \"passed\", \"whole_archive_sha256\": \"f0feeb381d4af292a300392e3864eb3af78a925df5b20bf7c19dd483fd3f1e8a\"}\n"
+  },
+  "test_source": "from pathlib import Path\nimport tempfile, importlib.util, hashlib, json, shutil\nspec=importlib.util.spec_from_file_location(\"chunk_transport\", \"/tmp/b80f-chunk-owned-evidence.py\")\nm=importlib.util.module_from_spec(spec);spec.loader.exec_module(m)\nassert m.git_blob(b\"\")==\"e69de29bb2d1d6434b8b29ae775ad8c2e48c5391\"\ndef reject(folder,out):\n try:m.join_archive(folder,out)\n except (ValueError,OSError):pass\n else:raise AssertionError(\"Malformed transport accepted\")\n assert not out.exists()\n assert not list(out.parent.glob(\".b80f-reassemble-*\"))\nwith tempfile.TemporaryDirectory(prefix=\"b80f-chunk-test-\") as temp:\n root=Path(temp)\n payload=b\"\".join(i.to_bytes(4,\"big\")+bytes((x+i)%256 for x in range(m.CHUNK_BYTES-4)) for i in range(64))+b\"\\0utf8:\\xe2\\x88\\x80\\xf0\\x9f\\x98\\x80\\xff\\n\"\n original=root/\"original.bin\";original.write_bytes(payload)\n split=m.split_archive(original,root/\"chunks\")\n assert split[\"chunks\"]==65 and split[\"pages\"]==2\n joined=m.join_archive(root/\"chunks\",root/\"joined.bin\")\n assert (root/\"joined.bin\").read_bytes()==payload\n before=(root/\"joined.bin\").stat().st_ino\n try:m.join_archive(root/\"chunks\",root/\"joined.bin\")\n except ValueError:pass\n else:raise AssertionError(\"Existing output replaced\")\n assert (root/\"joined.bin\").stat().st_ino==before and (root/\"joined.bin\").read_bytes()==payload\n cases=[\"tampered-chunk\",\"missing-chunk\",\"reordered-descriptor\",\"wrong-whole-digest\",\"unsafe-descriptor\"]\n for case in cases:\n  folder=root/case;shutil.copytree(root/\"chunks\",folder)\n  if case==\"tampered-chunk\":\n   p=folder/\"chunks/00000.bin\";raw=p.read_bytes();p.write_bytes(bytes([raw[0]^1])+raw[1:])\n  elif case==\"missing-chunk\":\n   (folder/\"chunks/00063.bin\").unlink()\n  elif case==\"wrong-whole-digest\":\n   top=json.loads((folder/\"manifest.json\").read_text());top[\"archive_sha256\"]=\"0\"*64\n   (folder/\"manifest.json\").write_bytes(m.encoded(top))\n  else:\n   path=folder/\"manifest-000.json\";page=json.loads(path.read_text())\n   if case==\"reordered-descriptor\":page[\"chunks\"][0],page[\"chunks\"][1]=page[\"chunks\"][1],page[\"chunks\"][0]\n   else:page[\"chunks\"][0][\"path\"]=\"../escape\"\n   raw=m.encoded(page);path.write_bytes(raw)\n   top=json.loads((folder/\"manifest.json\").read_text());top[\"pages\"][0]=m.row(path.name,raw,page=0)\n   (folder/\"manifest.json\").write_bytes(m.encoded(top))\n  reject(folder,root/(case+\".joined\"))\n print(json.dumps({\"synthetic_transport\":\"passed\",\"round_trip_bytes\":len(payload),\"chunks\":65,\"manifest_pages\":2,\"corruption_or_noncanonical_cases_rejected\":len(cases),\"existing_output_preserved\":True,\"whole_archive_sha256\":hashlib.sha256(payload).hexdigest(),\"empty_git_blob_vector\":\"passed\",\"actual_producer_evidence\":\"not-received\",\"proof_acceptance\":\"not-performed-independent-review-required\"},sort_keys=True))\n",
+  "publishing_procedure": [
+    "Prepare the complete owned evidence archive from the genuine successful exact-source standard gate; independently review scope and original receipt provenance.",
+    "Run split on that archive in a new private directory. Keep the archive and manifest identities.",
+    "Create each raw chunk as an individual Git blob using base64 transport; assert the returned Git SHA1 equals the precomputed manifest identity. Each request contains only32KiB raw data.",
+    "Publish the small page manifests, top manifest and verifier; anchor them in an evidence commit only after every blob is verified.",
+    "Fetch the committed chunk tree and run join. Verify the complete archive SHA256 before ordinary source/semantic audit review."
+  ],
+  "actual_producer_evidence": "not-received",
+  "proof_acceptance": "not-performed-independent-review-required"
+}

@@ -1,0 +1,63 @@
+{
+  "schema": "b80f-push-receiver-offline-checks/v1",
+  "date": "2026-12-10",
+  "scope": "New strict push provenance consumer only; synthetic transport tests, no Lean or actual producer reception",
+  "original_pr_core_blob": "69f53429a4566460d51195269b87d76c4330d004",
+  "sources": {
+    "receive-hosted-checkpoint.py": "623a821284968697c659925ed54a48586e3e3e36",
+    "test_receive_hosted_checkpoint.py": "254193db5bba6c54d2723318211d635053684175",
+    "hosted-log-transport.py": "1089cef2d57b40f524d3a992437001087139e8a1",
+    "parse-hosted-log-transport.js": "7b37e9630f8549483e25d4c1a82f63cc71455c9b"
+  },
+  "source_sha256": {
+    "receive-hosted-checkpoint.py": "69ab0c2a32e874475a3d0a84e899a9363548c5e09ac0d373caa8c94bbe1b0f11",
+    "test_receive_hosted_checkpoint.py": "6c57801b0e0952af26f438117ac0d61a6d30befe6d5be67dc2e73576cfa17740",
+    "hosted-log-transport.py": "7dc473531b40a34f575945c879f5c0723a6b7b4a19129f0cc4d894dd91ef5b95",
+    "parse-hosted-log-transport.js": "23e11eb8c4248de77d7388ac594fd5f2cdc79d54e12cb7bd329dd73cbd4460e0"
+  },
+  "changes": [
+    "Distinct strict push pin/report schemas",
+    "Only the owned push event, path and branch",
+    "Provider head equals actual compiled commit and workflow SHA",
+    "Provider head_commit ID/tree equal expected actual compiled source/tree",
+    "Existing legacy integration_commit field explicitly means actual producer checkout in this new push schema",
+    "Additional descriptive compiled-source and producer report fields",
+    "Helper changes only its pinned core SHA256",
+    "Valid synthetic fixture updated and eight adverse push provenance cases added"
+  ],
+  "preserved": "Complete ZIP/gzip/tar verification, all omitted cache-body hashes, no-replace publication, all resource limits and exact eleven-root compiler receipt checks unchanged",
+  "tests": [
+    {
+      "name": "receiver ten-test suite and actual helper selftest",
+      "command": "python -B -m unittest discover -s /tmp/b80f-push-receiver-96b4 -p test_receive_hosted_checkpoint.py -v; python -B /tmp/b80f-push-receiver-96b4/hosted-log-transport.py selftest",
+      "result": {
+        "chunk_id": "2c103b",
+        "wall_time_seconds": 0.486705089,
+        "exit_code": 0,
+        "output": "test_range_transport_failures_and_changed_object (test_receive_hosted_checkpoint.RangeTests.test_range_transport_failures_and_changed_object) ... ok\ntest_signed_url_never_in_error (test_receive_hosted_checkpoint.RangeTests.test_signed_url_never_in_error) ... ok\ntest_whole_digest_and_nonsequential_ranges (test_receive_hosted_checkpoint.RangeTests.test_whole_digest_and_nonsequential_ranges) ... ok\ntest_existing_empty_output_is_not_replaced (test_receive_hosted_checkpoint.ReceiverTests.test_existing_empty_output_is_not_replaced) ... ok\ntest_json_duplicate_and_unsafe_names (test_receive_hosted_checkpoint.ReceiverTests.test_json_duplicate_and_unsafe_names) ... ok\ntest_malformed_inputs_leave_no_output (test_receive_hosted_checkpoint.ReceiverTests.test_malformed_inputs_leave_no_output) ... ok\ntest_progress_never_becomes_final_acceptance (test_receive_hosted_checkpoint.ReceiverTests.test_progress_never_becomes_final_acceptance) ... ok\ntest_safe_subset_preserves_complete11_records (test_receive_hosted_checkpoint.ReceiverTests.test_safe_subset_preserves_complete11_records) ... ok\ntest_strict_push_producer_provenance (test_receive_hosted_checkpoint.ReceiverTests.test_strict_push_producer_provenance) ... ok\ntest_zip64_end_records (test_receive_hosted_checkpoint.ReceiverTests.test_zip64_end_records) ... ok\n\n----------------------------------------------------------------------\nRan 10 tests in 0.371s\n\nOK\nJAINB80F_SELFTEST passed; actual generator/emitter, Unicode/CRLF, binary read boundary, hashes; no network or Lean\n"
+      }
+    },
+    {
+      "name": "complete synthetic push Fixture through actual helper.prepare",
+      "result": {
+        "chunk_id": "fc5a2c",
+        "wall_time_seconds": 0.16994605,
+        "exit_code": 0,
+        "original_token_count": 97,
+        "output": "{\"actual_gate_roots\": 11, \"actual_producer_evidence\": \"not-received\", \"archive_bytes\": 15466, \"complete_text_files\": 20, \"every_generated_part_checked\": true, \"network_or_Lean\": \"not-used\", \"owned_facets\": 66, \"owned_logs\": 11, \"owned_roots\": 11, \"part_count\": 1, \"payload_bytes\": 108077, \"proof_acceptance\": \"independent-review-required\", \"synthetic_push_complete_prepare\": \"passed\"}\n"
+      }
+    }
+  ],
+  "actual_producer_evidence": "not-received",
+  "proof_acceptance": "not-performed-independent-review-required",
+  "candidate_producer": {
+    "run_id": 48471370688,
+    "workflow_commit": "96b4b62402ef846c6da85a7142ef784790483baf",
+    "compiled_commit": "96b4b62402ef846c6da85a7142ef784790483baf",
+    "compiled_tree": "5ce25c1bde89a2dc70ef7f382ab58f1654a30837",
+    "reviewed_proof_base": "203ca2dd67cac4e8751d1c4220a35699099dd5a7",
+    "reviewed_base_tree": "425baabdeff0368f54168542fd7a697883fabbdc",
+    "independent_publication_review_blob": "8cbce4780942d18478318de18ec90fb826c0fb9f",
+    "status": "No real artifact pins yet; not a runnable receiver pin set"
+  }
+}
