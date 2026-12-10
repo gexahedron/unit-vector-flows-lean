@@ -27,6 +27,15 @@ axioms are permitted; in particular, `sorryAx` cannot pass this audit.
 
 open Lean Elab Command
 
+/-- Flush each complete record directly instead of retaining all large kernel
+types in the command's message log. The payloads and acceptance checks are
+unchanged; phase records identify a resource failure without granting acceptance. -/
+private def relativeUniversalAuditEmit (tag : String) (payload : Json) : CommandElabM Unit := do
+  liftIO do
+    let out ← IO.getStderr
+    out.putStrLn ("RELATIVE_CONTINUATION_UNIVERSAL_" ++ tag ++ " " ++ payload.compress)
+    out.flush
+
 /-- Retain every representation fragment without pretty-printer indentation. -/
 private def relativeUniversalAuditEraseIndent : Std.Format → Std.Format
   | .nil => .nil
@@ -38,6 +47,11 @@ private def relativeUniversalAuditEraseIndent : Std.Format → Std.Format
       .append (relativeUniversalAuditEraseIndent f) (relativeUniversalAuditEraseIndent g)
   | .group f behavior => .group (relativeUniversalAuditEraseIndent f) behavior
   | .tag n f => .tag n (relativeUniversalAuditEraseIndent f)
+
+-- This preceding command changes the runner's incoming capture option. Standard
+-- output is always buffered per command; uncaptured standard error reaches the
+-- unchanged strict checker's combined output log immediately.
+set_option stderrAsMessages false
 
 run_cmd do
   let env ← getEnv
@@ -85,6 +99,7 @@ run_cmd do
   let allowed : Array Name := #[`propext, `Classical.choice, `Quot.sound]
   let owners := scopes.map Prod.fst
   let ownerSet : Std.HashSet Name := owners.foldl (fun acc owner ↦ acc.insert owner) {}
+  relativeUniversalAuditEmit "PHASE" (Json.mkObj [("phase", toJson "inventory")])
   let namesByOrigin : Std.HashMap Name (Array Name) :=
     fullEnv.constants.fold (init := {}) fun buckets name _ ↦
       match fullEnv.getModuleIdxFor? name with
@@ -94,6 +109,7 @@ run_cmd do
         if ownerSet.contains owner then
           buckets.insert owner ((buckets.getD owner #[]).push name)
         else buckets
+  relativeUniversalAuditEmit "PHASE" (Json.mkObj [("phase", toJson "inventory_complete")])
   for imp in env.imports do
     if imp.module.toString.startsWith "JainFirst.Unconditional.RelativeContinuationUniversal." then
       unless owners.contains imp.module do
@@ -136,12 +152,21 @@ run_cmd do
     for name in names do
       let some info := fullEnv.find? name
         | throwError m!"Missing originating relative continuation universal declaration info: {name}"
+      relativeUniversalAuditEmit "PHASE" (Json.mkObj [
+        ("phase", toJson "axioms"),
+        ("module", toJson owner.toString),
+        ("name", toJson name.toString)])
       let axioms ← collectAxioms name
       for axiomName in axioms do
         unless allowed.contains axiomName do
           throwError m!"Unexpected recursive relative continuation universal axiom in {name}: {axiomName}"
         unless observedAxioms.contains axiomName do
           observedAxioms := observedAxioms.push axiomName
+      if requiredNames.contains name then
+        relativeUniversalAuditEmit "PHASE" (Json.mkObj [
+          ("phase", toJson "kernel_type"),
+          ("module", toJson owner.toString),
+          ("name", toJson name.toString)])
       let row := Json.mkObj [
         ("name", toJson name.toString),
         ("module", toJson owner.toString),
@@ -151,7 +176,7 @@ run_cmd do
         ("required_type", if requiredNames.contains name then
           toJson ((relativeUniversalAuditEraseIndent (repr info.type)).pretty) else Json.null),
         ("axioms", toJson (axioms.map Name.toString))]
-      logInfo m!"RELATIVE_CONTINUATION_UNIVERSAL_AXIOMS {row.compress}"
+      relativeUniversalAuditEmit "AXIOMS" row
     let originPrivate := (names.filter isPrivateName).size
     declarationCount := declarationCount + names.size
     privateCount := privateCount + originPrivate
@@ -160,7 +185,7 @@ run_cmd do
       ("declarations", toJson names.size),
       ("private", toJson originPrivate),
       ("required_public", toJson required.size)]
-    logInfo m!"RELATIVE_CONTINUATION_UNIVERSAL_ORIGIN {originSummary.compress}"
+    relativeUniversalAuditEmit "ORIGIN" originSummary
   unless checkedPublic.size == 20 do
     throwError "Relative continuation universal audit must cover exactly 20 required public heads"
   let summary := Json.mkObj [
@@ -169,5 +194,5 @@ run_cmd do
     ("private", toJson privateCount),
     ("required_public", toJson checkedPublic.size),
     ("distinct_axioms", toJson ((observedAxioms.qsort Name.quickLt).map Name.toString))]
-  logInfo m!"RELATIVE_CONTINUATION_UNIVERSAL_SUMMARY {summary.compress}"
+  relativeUniversalAuditEmit "SUMMARY" summary
 
