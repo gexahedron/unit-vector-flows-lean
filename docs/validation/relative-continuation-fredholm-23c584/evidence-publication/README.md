@@ -21,18 +21,18 @@ The native controller request lives on a separate control branch. It pins the al
 
 ## Complete evidence is retained unchanged
 
-The publisher authenticates the exact successful receiver attempt and its only job, required verification/upload steps and artifact digest. API access reuses the already-reviewed fixed-repository GET transport from receiver9d0d. The API token is never forwarded to the signed artifact URL.
+The publisher authenticates the exact successful receiver attempt and its only job, required verification/upload steps and artifact digest. API access reuses the already-reviewed fixed-repository GET transport from receiver 9d0d. The API token is never forwarded to the signed artifact URL.
 
 Every regular ZIP member is hashed in full, including its Git blob digest, before publication. Links, encrypted/duplicate paths, aliases, unlisted files and budget overflow fail. The exact archive file set must be `evidence-files.json.complete_retained_files` plus `verification.json` and `evidence-files.json`; every inventory size/hash and the terminal verification hash must agree with the separately approved file allowlist.
 
 The actual report field is `evidence_complete: true`, together with `checkpoint_complete` and `provider_authenticated`. The required counts are 42 fresh roots, 6 audits, 37 origin observations, 36 distinct implementation origins, 68 required-head checks and 65 distinct heads. The full original 42 strict logs, four receipts, source snapshots, source reviews and audit/type/body records must all be present. The complete six-format parser is reused through a read-only sink: it compares its results with the existing records and never rewrites them. All three active-selector definition bodies remain in their original full records.
 
-The exact current receiver emission is 129 complete files:
+The complete receiver inventory has **125 + R files**, where R is the number of source-review documents in the actual filled verification request. The original four-review fixture has 129 files. The disabled final 42-root request with eight review documents has 133 files. The executable derives every path from that actual request; it does not hardcode either total.
 
 | Group | Files |
 | --- | ---: |
 | Proof sources and actual producer workflow | 50 |
-| Immutable source-review documents | 4 |
+| Immutable source-review documents | R (8 in the current pending final 42-root request) |
 | Original provider/workflow/checkpoint metadata | 8 |
 | Complete native strict logs | 42 |
 | Original plan, summary, strict and inherited receipts | 4 |
@@ -67,12 +67,14 @@ The workflow only stores the evidence branch and a publication receipt. The pare
 
 ## Focused verification
 
-The focused test file is `tools/lean/test_relative_parameter_fredholm_evidence_publish_23c584.py`. Its 35 tests use only synthetic packets, temporary local Git repositories and a fake Git endpoint; they perform no GitHub request, Lean execution, actual evidence approval or real push. They exercise the complete 129-file bundle through the actual six-format parser, retain all three bodies, reject truncated/missing/corrupt records and pending or mismatched acceptance reviews, preserve peer tree/index/worktree bytes, enforce advertised old IDs and main checks, verify HTTPS authentication matching, and recover the exact pre-push candidate after a simulated transport failure.
+The focused test file is `tools/lean/test_relative_parameter_fredholm_evidence_publish_23c584.py`. Its 35 tests use only synthetic packets, temporary local Git repositories and a fake Git endpoint; they perform no GitHub request, Lean execution, actual evidence approval or real push. They exercise the original four-review, 129-file bundle through the actual six-format parser, retain all three bodies, reject truncated/missing/corrupt records and pending or mismatched acceptance reviews, preserve peer tree/index/worktree bytes, enforce advertised old IDs and main checks, verify HTTPS authentication matching, and recover the exact pre-push candidate after a simulated transport failure.
+
+The expanded disabled request with SHA256 `3fdd618c165bb49f54f6e07f4028e2ecaf351403a8fe4451866fb1080e9ef213` was separately checked using unchanged publisher at 26f and receiver at 9d. Its 133-file synthetic ZIP passed the complete parser and retained all eight review documents. Removing a new review was rejected even after rebinding the synthetic file inventory and digest. This compatibility check changed no implementation or live request and asserts no actual evidence acceptance.
 
 ## Bounds and review boundary
 
-The ZIP is bounded by 1GiB, all expanded complete files by 512MiB, and each Git file by 90MiB. A larger required file fails; it is never truncated or silently replaced by an excerpt. Any future lossless split transport would require its own review. Metadata reads are bounded by32MiB. These limits are upper ceilings and may be lowered in the exact request.
+The ZIP is bounded by 1GiB, all expanded complete files by 512MiB, and each Git file by 90MiB. A larger required file fails; it is never truncated or silently replaced by an excerpt. Any future lossless split transport would require its own review. Metadata reads are bounded by 32 MiB. These limits are upper ceilings and may be lowered in the exact request.
 
-This implementation reuses the native exact-tree and advertised-old-ID pattern of `continuation_finite_energy_metadata_publish_4210.py` (blob5be6848e1c0584db0899d0d2df014213801fa78c), with the evidence-recovery separation of `continuation_limit_uniqueness_publish_268b.py` (blob7b2ce9eaa96b8f97adc03229ea7a3c00ff877add). It does not reuse either action's acceptance or file scope.
+This implementation reuses the native exact-tree and advertised-old-ID pattern of `continuation_finite_energy_metadata_publish_4210.py` (blob 5be6848e1c0584db0899d0d2df014213801fa78c), with the evidence-recovery separation of `continuation_limit_uniqueness_publish_268b.py` (blob 7b2ce9eaa96b8f97adc03229ea7a3c00ff877add). It does not reuse either action's acceptance or file scope.
 
 No enabled request, receiver execution, evidence push or proof-acceptance claim accompanies this preparation.
