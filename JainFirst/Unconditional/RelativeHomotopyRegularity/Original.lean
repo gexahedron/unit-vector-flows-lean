@@ -215,12 +215,18 @@ def physicalMap (τ : ℝ) (x : StripW1p δ C.planes 4) :=
 than required as a second independent property of an abstract equation. -/
 theorem section_contDiffAt {x : StripW1p δ C.planes 4} (hx : x ∈ C.tube.region)
     (q : Parameter) : ContDiffAt ℝ ∞ C.sectionMap (x, q) := by
-  have h := C.tube.spatialRelativeSection_contDiffOn C.background
-    C.coefficientDomain C.coefficientDomain_open C.centreParameter
-    C.principal C.zeroth C.principal_smooth C.zeroth_smooth
-    (|C.centreParameter.1| + 3) C.background_mem
-  exact h.contDiffAt
-    ((C.tube.region_isOpen.prod isOpen_univ).mem_nhds ⟨hx, mem_univ _⟩)
+  change ContDiffAt ℝ ∞
+    (C.tube.spatialRelativeSection C.background C.coefficientDomain
+      C.coefficientDomain_open C.centreParameter C.principal C.zeroth
+      C.principal_smooth C.zeroth_smooth (|C.centreParameter.1| + 3)) (x, q)
+  apply ContDiffOn.contDiffAt
+    (s := C.tube.region ×ˢ (univ : Set Parameter))
+  · exact C.tube.spatialRelativeSection_contDiffOn C.background
+      C.coefficientDomain C.coefficientDomain_open C.centreParameter
+      C.principal C.zeroth C.principal_smooth C.zeroth_smooth
+      (|C.centreParameter.1| + 3) C.background_mem
+  · exact (C.tube.region_isOpen.prod isOpen_univ).mem_nhds
+      ⟨hx, mem_univ q⟩
 
 /-- The section reads the original full moving-family residual at every
 represented smooth-core state in its original finite-neck neighborhood. -/
