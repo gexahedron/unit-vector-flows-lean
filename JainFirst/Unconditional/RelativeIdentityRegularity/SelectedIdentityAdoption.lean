@@ -209,6 +209,7 @@ theorem genericChosen {δ : ℝ} (hδ : 0 ≤ δ)
     (incoming : EdgeMemberSpectralRateWeight hQ W s
       (contDiff_cylindricalTestProfile (WB).H (-(WB).C - 2)) δ) :
     Nonempty (NativeSectionChosen hQ W s p b Kplus Kminus bplus bminus p₀ u δ) := by
+  clear hδ
   obtain ⟨C,Gcoef,Fcoef,hG,hF,hGn,hFn,_,_,_,hFred,_⟩ :=
     JainFirst.Unconditional.RelativeContinuationFredholm.exists_retainedMovingRelativeSection_fredholm
       hQ W s p b Kplus Kminus bplus bminus p₀ u outgoing incoming

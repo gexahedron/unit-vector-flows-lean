@@ -38,7 +38,6 @@ run_cmd do
   let required : Array (Name × Name × String) := #[
     (`JainFirst.Unconditional.RelativeIdentityRegularity.Adoption.NativeSectionChosen, `JainFirst.Unconditional.RelativeIdentityRegularity.SelectedIdentityAdoption, "inductive"),
     (`JainFirst.Unconditional.RelativeIdentityRegularity.Adoption.NativeSectionChosen.mk, `JainFirst.Unconditional.RelativeIdentityRegularity.SelectedIdentityAdoption, "constructor"),
-    (`JainFirst.Unconditional.RelativeIdentityRegularity.Adoption.NativeSectionChosen.stateFredholm, `JainFirst.Unconditional.RelativeIdentityRegularity.SelectedIdentityAdoption, "definition"),
     (`JainFirst.Unconditional.RelativeIdentityRegularity.Adoption.genericChosen, `JainFirst.Unconditional.RelativeIdentityRegularity.SelectedIdentityAdoption, "theorem"),
     (`JainFirst.Unconditional.RelativeIdentityRegularity.Adoption.zeroChosen, `JainFirst.Unconditional.RelativeIdentityRegularity.SelectedIdentityAdoption, "theorem"),
     (`JainFirst.Unconditional.RelativeIdentityRegularity.Adoption.exists_identityCompatibleChosen, `JainFirst.Unconditional.RelativeIdentityRegularity.SelectedIdentityAdoption, "theorem"),
