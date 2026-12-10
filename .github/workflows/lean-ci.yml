@@ -112,9 +112,9 @@ jobs:
         uses: actions/cache/restore@v4
         with:
           path: .lean-ci/cache
-          key: lean-v1-${{ steps.cache-key.outputs.key }}-continuation-native-440d-progress-48459027523-1-${{ github.sha }}-${{ github.run_attempt }}
+          key: lean-v1-${{ steps.cache-key.outputs.key }}-continuation-native-440d-progress-48466934332-1-${{ github.sha }}-${{ github.run_attempt }}
           restore-keys: |
-            lean-v1-${{ steps.cache-key.outputs.key }}-continuation-native-440d-progress-48459027523-1-
+            lean-v1-${{ steps.cache-key.outputs.key }}-continuation-native-440d-progress-48466934332-1-
       - name: Restore pinned full checkpoint after an owned-cache miss
         if: steps.plan.outputs.has-roots == 'true' && steps.incremental-cache.outputs.cache-matched-key == ''
         env:
@@ -129,16 +129,16 @@ jobs:
           import zipfile
           from pathlib import Path
           # Authenticated owned failed-build progress, Lean CI
-          # 48459027523/1 at integration 33b9368eb6b3f1cc8ac778eb505d2833f55a8ed9.
+          # 48466934332/1 at integration b195c5433b12b057ee4b87d827afe6875f69314c.
           # Cache restoration confers no proof acceptance for owned sources.
-          artifact = "repos/gexahedron/unit-vector-flows-lean/actions/artifacts/16362188600/zip"
-          zip_sha = "2c1dfb147524c5a905bb65510fa149a342447777fb1a58861807624cded96195"
+          artifact = "repos/gexahedron/unit-vector-flows-lean/actions/artifacts/16364624066/zip"
+          zip_sha = "36fee0b8886188982ca92a95faffb4b0da022b947a90f8c7754c2129117496c7"
           with tempfile.TemporaryDirectory(prefix="full-baseline-440d-", dir=".lean-ci") as directory:
               outer = Path(directory) / "artifact.zip"
               checkpoint = Path(directory) / "checkpoint.tar.gz"
               with outer.open("xb") as output:
                   subprocess.run(["gh", "api", "--method", "GET", artifact], stdout=output, check=True)
-              if outer.stat().st_size != 3633377173:
+              if outer.stat().st_size != 3659887345:
                   raise SystemExit("Pinned checkpoint ZIP size differs")
               with outer.open("rb") as source:
                   if hashlib.file_digest(source, "sha256").hexdigest() != zip_sha:
@@ -187,7 +187,7 @@ jobs:
         uses: actions/cache/save@v4
         with:
           path: .lean-ci/cache
-          key: lean-v1-${{ steps.cache-key.outputs.key }}-continuation-native-440d-progress-48459027523-1-${{ github.sha }}-${{ github.run_attempt }}
+          key: lean-v1-${{ steps.cache-key.outputs.key }}-continuation-native-440d-progress-48466934332-1-${{ github.sha }}-${{ github.run_attempt }}
       - name: Package a portable checkpoint and complete logs
         if: always() && steps.cache-key.outcome == 'success' && steps.plan.outputs.has-roots == 'true'
         run: |

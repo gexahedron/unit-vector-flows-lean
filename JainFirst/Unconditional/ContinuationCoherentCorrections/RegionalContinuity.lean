@@ -85,7 +85,9 @@ theorem continuousAt_pulledSection_withBackground
       ((isOpen_restoredParameterDomain A.domain_open A.radius).mem_nhds hDomain₀)
   have hParam : Continuous (fun q : Q × B ↦ (p q.1, q.2)) :=
     (hp.comp continuous_fst).prodMk continuous_snd
-  have hComposite := hModel.comp hParam.continuousAt
+  have hComposite := ContinuousAt.comp
+    (f := fun q : Q × B ↦ (p q.1, q.2)) (x := (q₀, x₀))
+    hModel hParam.continuousAt
   have hValues : Continuous (fun q : Q × B ↦ equationValueReader W g q.1 q.2) :=
     (hValue.comp continuous_fst).clm_apply continuous_snd
   have hValue₀ : ‖equationValueReader W g q₀ x₀‖ < A.radius := by
