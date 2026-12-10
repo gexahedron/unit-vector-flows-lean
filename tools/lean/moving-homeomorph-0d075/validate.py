@@ -24,6 +24,11 @@ OWNED_SHA = "e285e84b38f58643b401cfdfe430faedf35135a7ebe75562ea42f499fed8b53e"
 DEPS = ("JainFirst.Analysis.FredholmValueEstimate",
         "JainFirst.Pairwise.NativeSelectedContinuationZeroChartsRelativeTopology")
 PARTS = (".olean", ".olean.private", ".olean.server", ".ir", ".ilean", ".ir.sig")
+# Each duplicate receipt is authenticated by its explicit original producer archive.
+RECEIPT_ORIGINS = {
+    "JainFirst.Analysis.FredholmValueEstimate": "PR77",
+    "JainFirst.Pairwise.NativeSelectedContinuationZeroChartsRelativeTopology": "endpoint",
+}
 CONFIGS = ("lean-toolchain", "lakefile.toml", "lake-manifest.json")
 COMPILER = transport.COMPILER
 COMMON = transport.COMMON
@@ -257,14 +262,15 @@ def qualify(repo, prefix, nodes, external, originals, inventory, subset, evidenc
         receipt_name = inventory["accepted_modules"][module]["receipt"]
         historical = json.loads(subset[receipt_name])
         outputs = receipt(historical,module)
-        pr77_raw = originals["PR77"].read("receipts/"+module+".json")
-        pr77 = json.loads(pr77_raw)
-        require(receipt(pr77,module) == outputs, "PR77 and historical output families differ")
-        require(historical["source_and_imports_before"] == pr77["source_and_imports_before"] and
-                historical["command"] == pr77["command"], "Original prerequisite recipes differ")
-        for label,row in (("checkpoint",historical),("PR77",pr77)):
+        origin = RECEIPT_ORIGINS[module]
+        original_raw = originals[origin].read("receipts/"+module+".json")
+        original = json.loads(original_raw)
+        require(receipt(original,module) == outputs, "Original evidence and historical output families differ")
+        require(historical["source_and_imports_before"] == original["source_and_imports_before"] and
+                historical["command"] == original["command"], "Original prerequisite recipes differ")
+        for label,row in (("checkpoint",historical),(origin,original)):
             log = subset["build/logs/"+module+".log"] if label == "checkpoint" else \
-                  originals["PR77"].read("logs/"+module+".log")
+                  originals[origin].read("logs/"+module+".log")
             require(transport.sha256(log) == row["log_sha256"], "Original prerequisite log differs")
         for suffix, checksum in outputs.items():
             relative = "unit-vector-flows-lean/.lake/build/lib/lean/"+module.replace(".","/")+suffix

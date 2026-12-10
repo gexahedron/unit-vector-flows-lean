@@ -1,0 +1,89 @@
+{
+  "schema": "jain-homeomorph-explicit-receipt-origin-independent-source-review-v1",
+  "reviewer": "claims_scout",
+  "repository": "gexahedron/unit-vector-flows-lean",
+  "status": "PASS for narrow source-only admission repair; actual cache requalification and owned compiler execution still pending",
+  "original": {
+    "git_blob": "07632e683ec2baa2f5609a85e3325d0f3515ec7f",
+    "sha256": "c9a0a3bdfaffea4b150bba5fc6684ebf4d1e848cefe726ed8935497963fce7af",
+    "bytes": 27792
+  },
+  "candidate": {
+    "git_blob": "de24a28a8555bbf5b41dc3342fbfab59a98f93e5",
+    "sha256": "ca4bb7df0eaec054f33404f316ac505aab3144ac39b4730d7cdd7c26c2a54842",
+    "bytes": 28128
+  },
+  "prior_source_review": "d4eab0239e2b0cd98e84940de37fa38f02a22240",
+  "factual_author_report": {
+    "git_blob": "b6732b8063d64649514de37cf8b0f1d5f4ef823a",
+    "sha256": "83216ae63166cc4d5299bb054762804aa4c4bfcf7808f8e6e34913ad4cea42a5",
+    "reported_relative_topology_receipt_sha256": "55e38a6cd166335bb88d40afb72b52e05d5ad2d34239ad25d6b3c4f960983dfd",
+    "reported_receipt_bytes": 10873,
+    "reported_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "physical_verification_boundary": "Build scout reports authenticating the provider ZIP/TAR/member inventory and exact endpoint/checkpoint receipt equality. This source reviewer did not independently reopen those local archive members; a targeted read-only executor request failed before process creation. No claim of fresh independent physical authentication is made here."
+  },
+  "exact_diff_hunks": [
+    {
+      "oldLine": 27,
+      "newLine": 27,
+      "old": [],
+      "new": [
+        "# Each duplicate receipt is authenticated by its explicit original producer archive.",
+        "RECEIPT_ORIGINS = {",
+        "    \"JainFirst.Analysis.FredholmValueEstimate\": \"PR77\",",
+        "    \"JainFirst.Pairwise.NativeSelectedContinuationZeroChartsRelativeTopology\": \"endpoint\",",
+        "}"
+      ]
+    },
+    {
+      "oldLine": 260,
+      "newLine": 265,
+      "old": [
+        "        pr77_raw = originals[\"PR77\"].read(\"receipts/\"+module+\".json\")",
+        "        pr77 = json.loads(pr77_raw)",
+        "        require(receipt(pr77,module) == outputs, \"PR77 and historical output families differ\")",
+        "        require(historical[\"source_and_imports_before\"] == pr77[\"source_and_imports_before\"] and",
+        "                historical[\"command\"] == pr77[\"command\"], \"Original prerequisite recipes differ\")",
+        "        for label,row in ((\"checkpoint\",historical),(\"PR77\",pr77)):",
+        "            log = subset[\"build/logs/\"+module+\".log\"] if label == \"checkpoint\" else \\",
+        "                  originals[\"PR77\"].read(\"logs/\"+module+\".log\")"
+      ],
+      "new": [
+        "        origin = RECEIPT_ORIGINS[module]",
+        "        original_raw = originals[origin].read(\"receipts/\"+module+\".json\")",
+        "        original = json.loads(original_raw)",
+        "        require(receipt(original,module) == outputs, \"Original evidence and historical output families differ\")",
+        "        require(historical[\"source_and_imports_before\"] == original[\"source_and_imports_before\"] and",
+        "                historical[\"command\"] == original[\"command\"], \"Original prerequisite recipes differ\")",
+        "        for label,row in ((\"checkpoint\",historical),(origin,original)):",
+        "            log = subset[\"build/logs/\"+module+\".log\"] if label == \"checkpoint\" else \\",
+        "                  originals[origin].read(\"logs/\"+module+\".log\")"
+      ]
+    }
+  ],
+  "origin_selection": {
+    "JainFirst.Analysis.FredholmValueEstimate": "PR77 artifact16085747221, unchanged",
+    "JainFirst.Pairwise.NativeSelectedContinuationZeroChartsRelativeTopology": "endpoint artifact16063079146, pinned original producer run47827148250/source3f8e92f3e27edf3357334fc02b6495330cfaf463"
+  },
+  "gates_preserved": {
+    "original_endpoint_archive_pin": "f8a80062f13b929021a910f91897cf85af5b16954428e514ee984695500e6492",
+    "same_historical_checkpoint": true,
+    "same_two_project_families_and_twelve_parts": true,
+    "same_owned_Homeomorph_source_e285": true,
+    "same_2438_external_closure": true,
+    "original_manifest_member_size_and_sha256": true,
+    "successful_stable_original_receipts_and_compiler": true,
+    "same_six_output_hashes_between_original_and_checkpoint": true,
+    "same_original_source_import_map_and_command": true,
+    "both_original_and_checkpoint_logs": true,
+    "all_actual_current_source_config_import_and_output_checks": true,
+    "fresh_normal_common_strict_recipe_and_before_after_stability": true,
+    "no_missing_evidence_fallback": true,
+    "no_new_receipt_or_cache_waiver": true,
+    "workflow77ac03a46e82e9c92b8b7bc338c2ece75ede56aa_unchanged": true
+  },
+  "scope": "The two known dependencies route to their explicitly pinned original evidence archives. The repair does not infer availability from arbitrary surviving binaries, use a cold-build fallback, change a proof, or claim an owned compile success. Concrete helper tree preservation and runtime requalification remain mandatory.",
+  "no_Lean_invoked_by_reviewer": true,
+  "no_implementation_or_ref_mutation_by_reviewer": true,
+  "original_action_status": "Open"
+}
