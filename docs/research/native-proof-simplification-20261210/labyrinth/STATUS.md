@@ -1,6 +1,6 @@
 # Labyrinth status
 
-Generated 2026-12-10T09:24:30Z by `labyrinth/lab.py build`. Do not edit by hand.
+Generated 2026-12-10T09:47:18Z by `labyrinth/lab.py build`. Do not edit by hand.
 
 ## The frontier
 
@@ -11,7 +11,7 @@ Generated 2026-12-10T09:24:30Z by `labyrinth/lab.py build`. Do not edit by hand.
 | Second eight-cut pass; not proof-completion percentage | 147 | 2 | 0 | 0 | 0 | 145 | 1.4% | lower_proved 8, upper 146, upper_kind this pass baseline Open-action count |
 | Initial-choice pass;2 Open and1 Conditional removed; not proof-completion percentage | 137 | 2 | 0 | 0 | 0 | 135 | 1.5% | lower_proved 2, upper 136, upper_kind this pass baseline Open-action count |
 | Same-class weight pass; not proof-completion percentage | 135 | 2 | 0 | 0 | 0 | 133 | 1.5% | lower_proved 2, upper 134, upper_kind this pass baseline Open-action count |
-| Cofinal native-ray pass; not proof-completion percentage | 133 | 2 | 0 | 0 | 0 | 131 | 1.5% | lower_proved 3, upper 132, upper_kind this pass baseline Open-action count |
+| Cofinal native-ray pass;2Open+1Conditional removed; not proof-completion percentage | 132 | 2 | 0 | 0 | 0 | 130 | 1.5% | lower_proved 2, upper 131, upper_kind latest-main baseline Open-action count; Conditional saving recorded separately |
 
 ## Conjectures (0)
 
@@ -36,10 +36,8 @@ Generated 2026-12-10T09:24:30Z by `labyrinth/lab.py build`. Do not edit by hand.
 - **Old one-sided-retract replacement still adds three geometric gaps** [`d.global-route`, no demonstrated net decrease] Current accepted progress does not supply the actual outgoing native attachment, counted endpoint regularity and independent weighted retract. Removing three old Open actions still adds three obligations before further source gaps.
 - **Nonuniform Newton alone does not give uniform coverage uniqueness** [`d.nonuniform-coverage`, refuted as a general implication] For epsilon=t^8, f_t(x)=t*x-x^2-t^4 has inverse-centre norm1/t, uniform quadratic remainder and M^2*sqrt(epsilon)=t^2→0, yet two positive roots in(0,t). Both roots tend to0. Thus these estimates alone cannot give one fixed value tolerance selecting the Newton branch.
 
-## Recent events (35 total)
+## Recent events (37 total)
 
-- 2026-12-10T05:53 · reviewed · Independent inverse-scope review accepts removal of the unused stronger all-node intermediate; actual normalized inverse and its norm obstruction stay Open.
-- 2026-12-10T05:53 · reviewed · Independent compactness/chart-cover review accepts two contract-level corollaries while preserving original metrizable topology, actual joint homeomorphism gate and all extraction/energy obligations.
 - 2026-12-10T05:53 · reviewed · Composition recovery energy follows by required compactness, exact index0, retained extraction and canonical fixed-window jet identification; end-breaking capture remains unpaid.
 - 2026-12-10T05:53 · reviewed · Three native disc deductions use existing Strip record fields, arbitrary-region map continuity and accepted uniform forward tube bounds; actual correction/inverse/smooth recovery stay Open.
 - 2026-12-10T05:53 · question · H fixed-index energy is a direct degree/index consequence under the exact shared cap-reference attachment; broader eight compact-K cases still need their full-chord corrected-area bridge.
@@ -63,3 +61,5 @@ Generated 2026-12-10T09:24:30Z by `labyrinth/lab.py build`. Do not edit by hand.
 - 2026-12-10T09:12 · documented · Saved uncompiled generic compact-escape Lean draft:two external imports,2693 textual external source closure,0Jain/TauCeti. No parser/type/audit/acceptance claimed; future separate contribution,zero blueprint credit. No cache provisioning, copy, compile or remote job started.
 - 2026-12-10T09:15 · reviewed · Final cofinal-native-ray reduction PASS46/46:748/6101299/2022,net3Open after7retired/4new.70409oldpairs+only123approvedgains,3157oldpins+oneapprovedexistingfilepin,protectedproduction/evidence andfrozengeometryexact;actualHTML/SVG/readinesspass. Freshformalizationcredit0.
 - 2026-12-10T09:24 · monitor · Accepted peerPR208 merged additive main57900090:376newproof/evidence entries,zeroexistingfile oractiveblueprint changes. Independent all-index overlay/source/layout check preserved every peer entry and the exact46-PASS cofinal-ray graph. Retired chart-cover action remains absent; zero additional status/count credit.
+- 2026-12-10T09:44 · monitor · ConcurrentPR240 changes only retiredKlocalfullness Open→Conditional onmain9be, with unchangedstatement/assumptions/needs and acceptedsource/evidence. Fullpaidcofinalroute remains same748records, now6Open+1Conditional retire/4Open enter =>2Open+1Conditional fewer. PreserveallacceptedConditionalguards andsourcebeforehistory; no newstatuscredit. LatestbuilderPASS, separate finalpreservationrunning; earlier46pass remains historical82 review.
+- 2026-12-10T09:47 · reviewed · Latest9be cofinal-ray integration PASS53/53:748/6101299/2022,net2Open+1Conditional fewer after4newOpen counted; all70409oldpairs+123approvedgains,3165latestpins+CG,acceptedConditionalguards/evidence/sourceSupport and45newpeerfiles preserved. Earlier46pass untouched; freshformalizationcredit0.

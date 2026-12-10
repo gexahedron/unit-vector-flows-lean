@@ -6,7 +6,7 @@ Each active node states one self-contained mathematical action, with its own sta
 
 Formalized means the full stated theorem has its recorded proof evidence, including any explicitly stated generic hypotheses. Open means the construction or selected-data application has not been established. Conditional means a checked deduction still needs the geometric inputs linked by its `conditionalOn` arrows. Those inputs and their statuses appear in the node details; a conditional action cannot have no inputs or only formalized premise inputs.
 
-The active blueprint has **748 actions and 2022 arrows: 610 Formalized, 129 Open and 9 Conditional**. The [cofinal-collar reduction](evidence/proper-ray-native-simplification-20261210/mathematics.md) removes **three Open obligations after counting all four new Open actions**. The chosen proof uses proper rays in the same native recovery images rather than requiring injectivity of the original physical parameter. The native collar constructions, analytic corrections and every-tail coverage remain Open; all surviving node positions are unchanged. The [complete source audit](evidence/complete-source-audit.json) binds the current contracts, source hashes and final-proof dependencies.
+The active blueprint has **748 actions and 2022 arrows: 610 Formalized, 129 Open and 9 Conditional**. The [cofinal-collar reduction](evidence/proper-ray-native-simplification-20261210/mathematics.md) removes **three unfinished obligations: two Open and one Conditional, after counting all four new Open actions**. The chosen proof uses proper rays in the same native recovery images rather than requiring injectivity of the original physical parameter. The native collar constructions, analytic corrections and every-tail coverage remain Open; all surviving node positions are unchanged. The [complete source audit](evidence/complete-source-audit.json) binds the current contracts, source hashes and final-proof dependencies.
 
 The full theorem remains Open. [Earlier count summaries](evidence/initial-choice-simplification-20261210/prior-readme-summaries.md) and the contribution notes below retain their historical scope; action counts do not measure mathematical completion.
 
@@ -315,3 +315,10 @@ Accepted complete evidence: blueprint/evidence/continuation-physical-phase-20261
 OriginalPacketCylindricalWeight remains a separate premise of paperNearbyCoordinates_of_retained; it is neither a phase premise nor discharged here. The accepted integration covers the exact primary implementation subset; no separate fresh primary Audit receipt is asserted.
 
 Immutable integration-only references: https://github.com/gexahedron/unit-vector-flows-lean/blob/e781f88e356706c1aa09a6e30b2601e0ef811de2/JainFirst/Unconditional/ContinuationPhysicalPhase/EquationPredecessor.lean ; https://github.com/gexahedron/unit-vector-flows-lean/blob/ce64be11f681e2d7f4a14d503af8c8fc723df174/JainFirst/Unconditional/ContinuationEquationContinuity/Retained.lean
+
+
+<!-- BEGIN continuation-local-fullness-4f58 -->
+## Accepted native local-fullness theorem
+
+The [accepted continuation local-fullness theorem](../docs/validation/continuation-local-fullness-4f58/verification-82ac107a.json) proves the original native conclusion under its injectivity, continuity and same-derivative index-one witnesses. Its exact Conditional action, guards, sources and accepted evidence are preserved in the [cofinal-route before-history](atomic/history/proper-ray-native-simplification-20261210-before.json). This chosen route archives the stronger physical-parameter action. The correction, actual index attachment, native continuity and coverage constructions retain their separate obligations; the accepted theorem and all nine original continuation cases remain available as source formalizations.
+<!-- END continuation-local-fullness-4f58 -->

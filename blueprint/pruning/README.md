@@ -1,6 +1,6 @@
 # Current cofinal-collar pruning
 
-The active graph has 748 actions and 2022 arrows: 610 Formalized, 129 Open, 9 Conditional. Seven old Open records retire; four new Open actions enter, including the explicitly charged raw disc convergence producer. The net decrease is three Open obligations. All original records/proofs remain preserved and every surviving position is unchanged. [Mathematics and ledger](../evidence/proper-ray-native-simplification-20261210/mathematics.md).
+The active graph has 748 actions and 2022 arrows: 610 Formalized, 129 Open, 9 Conditional. Six Open records and one accepted Conditional record retire; four new Open actions enter, including the explicitly charged raw disc convergence producer. The net decrease is two Open and one Conditional obligation. All original records/proofs remain preserved and every surviving position is unchanged. [Mathematics and ledger](../evidence/proper-ray-native-simplification-20261210/mathematics.md).
 
 The earlier pruning accounts below retain their original scope.
 

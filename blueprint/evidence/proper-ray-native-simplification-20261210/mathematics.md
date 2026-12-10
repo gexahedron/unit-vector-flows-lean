@@ -1,8 +1,8 @@
 # Cofinal native collars instead of physical-parameter injectivity
 
-Baseline: `82ac107abaf37ef4eb8740863f12d5bd90cf1bfd`:751 actions,610 Formalized,132 Open,9 Conditional,2008 arrows.
+Publication baseline: `9be8d8d1fdd271c2bebccd57bb9890de8c01b5ec`: 751 actions, 610 Formalized, 131 Open, 10 Conditional, 2008 arrows. The mathematical route was first reviewed on82ac107a; the subsequent accepted Conditional local-fullness delta changes only a record retired by this route, and is preserved exactly in before-history.
 
-The independently reviewed mathematical route replaces six stronger physical-injectivity/local-fullness requirements with three shared generic topological formalization tasks. It also explicitly replaces the old post-collar disc convergence action with one raw-recovery convergence action, charged one-for-one. Thus seven old Open records retire and four new Open records enter: **748 actions,610 Formalized,129 Open,9 Conditional,2022 arrows**. No status is promoted. The full theorem, all three native collar constructions and the analytic/coverage producers remain Open. No new Lean execution or acceptance is claimed.
+The independently reviewed mathematical route replaces six stronger physical-injectivity/local-fullness requirements with three shared generic topological formalization tasks. It also explicitly replaces the old post-collar disc convergence action with one raw-recovery convergence action, charged one-for-one. Thus six Open records and one accepted Conditional record retire, and four new Open records enter. The net saving is two Open and one Conditional obligation: **748 actions,610 Formalized,129 Open,9 Conditional,2022 arrows**. No status is promoted. The full theorem, all three native collar constructions and the analytic/coverage producers remain Open. No new Lean execution or acceptance is claimed.
 
 ## Exact paid prerequisites
 
@@ -24,7 +24,7 @@ For each later old tail, remove the compact finite raw prefix from a boundary co
 
 The exact proposal is SHA256 `f24de774827ff4a8c4404e811ebe9b2d7bb1ae576adc4a375243e77d138cacaa`; independent integration verdict SHA256 `db6a0afce117234c1d09462c7c66c6198569c993ef518ecbf36406c5b4e17718`. The review independently binds108 baseline project sources and49 proposal provenance rows. It reconstructs all748 candidate records and preserves all70409 previous surviving ancestor pairs, with123 explicitly reviewed added pairs. All six downstream consumer statements and assumptions remain exact. The new generic/source records remain Open; source hashes do not confer theorem acceptance.
 
-The only extra source-audit pin required by the new Open citations is the unchanged CollarGluing.lean file; all3157 old entries stay exact. The old seven records and eight original changed records, source references, reviews and decisions are preserved in before-history. Lean, manuscript, pinned controllers and prior accepted proof records remain unchanged. The proposal does not claim injectivity of the old physical gluing parameter or continuous/smooth old-time selection.
+The only extra source-audit pin required by the new Open citations is the unchanged CollarGluing.lean file; all3165 old entries stay exact. The old seven records and eight original changed records, source references, reviews and decisions are preserved in before-history. Lean, manuscript, pinned controllers and prior accepted proof records remain unchanged. The proposal does not claim injectivity of the old physical gluing parameter or continuous/smooth old-time selection.
 
 ## Exact proper-ray tails
 
@@ -49,6 +49,8 @@ The open ray lies in the original fixed-class/full-index-two stratum. ClassFibre
 
 For the parameter convergence criterion, the forward implication is r_m→infinity ⇒theta(r_m)→infinity ⇒epsilon_m→0 ⇒the new raw FullConverges assertion. Conversely, for each integer n, original quantitative coverage eventually puts the sequence in the old strict tail beyond t_n. Exact strict-tail image equality and injectivity of NEW gamma force its NEW parameters r_m>n. Equality or injectivity of old physical scales is not used.
 
-The original blueprint builder and all 46 independent final preservation groups pass. The final report and exact application verification are in docs/research/proper-ray-native-simplification-20261210/agents/final-preservation/. This includes the actual HTML/SVG, original source/evidence bytes, every surviving frozen object and exact approved new slots/edges.
+The original blueprint builder and all53 independent latest-base preservation groups pass on9be. The earlier46-group pass stays preserved verbatim under agents/final-preservation; the current exact application, peer Conditional acceptance and source inventory are checked under agents/peer240-final-preservation.
 
 Publication integrates additive main `57900090806fc390bb84298dbe5ea437a659ea89` (accepted PR208): all376 new peer files and every old main entry outside this approved metadata change are preserved. No existing source, configuration, active blueprint or manuscript changed in that peer integration; its retired chart-cover action stays retired. The independent peer-integration report verifies that all frozen mathematical/layout outputs and source pins remain the exact46-PASS bytes.
+
+Latest PR240 integration is approved by peer240-contract-review/report.md (SHA3c31b43126d9afa6e7cebad04fed191bf66e2f6043375a2951abb7a57f690a4e). Its52 paths comprise seven modifications and45 additions (44 evidence documents and one separate before-history). The latest Conditional node, complete guards and source review, all eight current source-support records, eight added source pins, six reviewFiles, accepted topkey and manifest entry are preserved. No status credit is claimed for this peer update. The original source/frame/index duties remain unchanged, and all748 reviewed final node records and70409 surviving ancestor pairs remain exact.
