@@ -215,11 +215,10 @@ def physicalMap (τ : ℝ) (x : StripW1p δ C.planes 4) :=
 than required as a second independent property of an abstract equation. -/
 theorem section_contDiffAt {x : StripW1p δ C.planes 4} (hx : x ∈ C.tube.region)
     (q : Parameter) : ContDiffAt ℝ ∞ C.sectionMap (x, q) := by
-  have h := (moving_section_realizes Window forward Kfirst.family Ksecond.family
-    bfirst bsecond C.tube C.centreParameter C.centre C.centre_map C.background
-    C.coefficientDomain C.coefficientDomain_open C.principal C.zeroth
-    C.principal_smooth C.zeroth_smooth C.background_mem
-    C.principal_native C.zeroth_native).1
+  have h := C.tube.spatialRelativeSection_contDiffOn C.background
+    C.coefficientDomain C.coefficientDomain_open C.centreParameter
+    C.principal C.zeroth C.principal_smooth C.zeroth_smooth
+    (|C.centreParameter.1| + 3) C.background_mem
   exact h.contDiffAt
     ((C.tube.region_isOpen.prod isOpen_univ).mem_nhds ⟨hx, mem_univ _⟩)
 

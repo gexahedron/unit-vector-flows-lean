@@ -1,0 +1,59 @@
+{
+  "schema": "relative-homotopy-regularity-smoothness-proof-repair-v1",
+  "status": "source-reviewed candidate; compilation pending",
+  "parent_proof": "f233a1490a9eefc45adf3ca71c357a145e6c05a3",
+  "parent_checkpoint": "7083aee084707757f6bf6c8c6f140a114fb701d6",
+  "diagnosis": {
+    "run": 48513299533,
+    "producer": "54bba6a55f4c2f957590fbbe0652893cea2f2dc0",
+    "artifact": 16390410976,
+    "artifact_sha256": "61d4904d6a17502a85fe7ede6621ab50eb173cf295d9ccadb43450ce7151e5af",
+    "inner_zip_sha256": "18c0563f3b5f1ec7180202b2103cc0b5fba720564060bb93d354e4adbb4d8204",
+    "actual": "10000 MiB direct diagnostic timed out after300.376 seconds, controller124; M00–M17 appeared consecutively, last after Original.physicalMap line212; M18 after section_contDiffAt did not appear. No compiler error or memory exception, no completed strict-results/output files. Individual declaration timing was not recorded.",
+    "qualification": "Diagnostic only; no proof acceptance or successful inherited-input stability assertion after interruption."
+  },
+  "changes": {
+    "original": {
+      "oldBlob": "e5ac7de7e57c6105c36741e9fcd7e7520a1431f5",
+      "newBlob": "04e68c8663fd281a89e0385938ae5dba409153b0",
+      "newSha256": "d74cdfa869cdd9cf037dc4dee169cbd40ad96011109a8cc67e4bda45303ebde0",
+      "exactSingleReplacement": true
+    },
+    "compact": {
+      "oldBlob": "27908a3da07d70ba86876a5ec992c8fc335e2d9c",
+      "newBlob": "c79fd6d1eca5e4dd562e3ea780caede2a50e5a68",
+      "newSha256": "7085d37630072a083a4e5a61d66c92827768de5721d1e3a1544a60aab62ed551",
+      "changedStart": 187,
+      "before": [
+        "  have h := (compact_section_realizes Qfirst Qsecond",
+        "    bfirst bsecond C.tube C.centreParameter C.centre C.centre_map C.background",
+        "    C.coefficientDomain C.coefficientDomain_open C.principal C.zeroth",
+        "    C.principal_smooth C.zeroth_smooth C.background_mem",
+        "    C.principal_native C.zeroth_native).1"
+      ],
+      "after": [
+        "  have h := C.tube.spatialRelativeSection_contDiffOn C.background",
+        "    C.coefficientDomain C.coefficientDomain_open C.centreParameter",
+        "    C.principal C.zeroth C.principal_smooth C.zeroth_smooth",
+        "    (|C.centreParameter.1| + 2) C.background_mem"
+      ]
+    }
+  },
+  "primary_supplier": {
+    "path": "JainFirst/Native/SpatialRelativeSection.lean",
+    "blob": "eaab4787e185ed86f0835af35bd1b20f4cf1f507",
+    "declaration": "SpatialStripTube.spatialRelativeSection_contDiffOn",
+    "reason": "Its output is precisely ContDiffOn of the same spatialRelativeSection on the same tube.region × univ. The existing original coefficients, background, domain, centre and finite cutoff are supplied literally."
+  },
+  "root_review": {
+    "original": "Programmatic equality to exactly one proof-body replacement of moving_section_realizes(...).1; theorem signature, imports, sectionMap, domain and final ContDiffAt step unchanged. Moving cutoff remains |centreParameter.1|+3.",
+    "compact": "Programmatic common prefix/suffix check shows exactly the same single proof-body contraction of compact_section_realizes(...).1. Compact cutoff remains |centreParameter.1|+2. This is a source-derived analogue, not an observed Compact timeout.",
+    "scope": "No new hypotheses, public heads, files, imports or controller/manifest changes. No earlier captured-notation binder was changed; the observed markers traversed those Original binders.",
+    "acceptance": "Runtime benefit and elaboration are unverified until the full current-source cohort succeeds."
+  },
+  "independent_reviews": {
+    "original_blob": "31300ff501e0f8f7d13f374d4a1bd82bfb5aa140",
+    "compact_blob": "eb59e8f5462052f5cf390e1988337189c16044c3"
+  },
+  "required_final_gate": "All12 fresh roots;94public heads,15expanded definitions,11actual origins and exhaustive private/generated recursive axioms; independent compiled original-contract review. Parent action remains Open."
+}
