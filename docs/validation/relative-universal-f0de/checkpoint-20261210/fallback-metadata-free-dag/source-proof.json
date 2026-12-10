@@ -1,0 +1,79 @@
+{
+  "schema": "relative-universal-dag-source-preservation-v1",
+  "status": "mechanical source-only checks; not compiler or mathematical acceptance",
+  "base_audit_sha256": "9746a546954c4337877f5d029c5c2ad803b147cde1fecf239d8d55f186663a31",
+  "candidate_sha256": "5168729ebc21dc6e8fc8e8ce9909b48a363814b5ce200902985a341c91d7054f",
+  "candidate_bytes": 38394,
+  "candidate_git_blob_sha": "a6d6131dc3a202e48b08ffbe59781f7e6468e320",
+  "inverse_exact": true,
+  "edits": [
+    {
+      "index": 0,
+      "old_chars": 547,
+      "new_chars": 26011,
+      "description": "Replace only the raw-repr indentation helper with the metadata-free DAG encoder/decoder helpers"
+    },
+    {
+      "index": 1,
+      "old_chars": 26,
+      "new_chars": 65,
+      "description": "Add the completed required-type payload counter"
+    },
+    {
+      "index": 2,
+      "old_chars": 30,
+      "new_chars": 349,
+      "description": "Serialize the actual required type before constructing its existing AXIOMS row"
+    },
+    {
+      "index": 3,
+      "old_chars": 157,
+      "new_chars": 40,
+      "description": "Replace only required_type's raw-repr string construction with the completed descriptor"
+    },
+    {
+      "index": 4,
+      "old_chars": 30,
+      "new_chars": 302,
+      "description": "Add payload coverage check and two version/count summary fields"
+    },
+    {
+      "index": 5,
+      "old_chars": 71,
+      "new_chars": 232,
+      "description": "Label this copied file as an inactive fallback"
+    }
+  ],
+  "unchanged_checks": [
+    "actual fullEnv.constants.fold inventory",
+    "all six scopes and all twenty heads/kinds",
+    "direct public-import and import-all checks",
+    "private/generated inclusion",
+    "required declaration actual-owner/name/public/kind checks",
+    "recursive collectAxioms call for every originating declaration",
+    "three allowed axioms and unexpected-axiom rejection",
+    "duplicate/missing/empty-origin checks",
+    "exact six-origin and twenty-head guards",
+    "original origin counters and summary fields",
+    "standalone stderrAsMessages false and existing uncaptured stderr emitter"
+  ],
+  "required_payload_source": "info.type and info.levelParams from the same fullEnv.find? name result used by the original AXIOMS record",
+  "metadata_precondition": "No mdata is permitted. Preflight entries are inserted only after successful child traversal; metadata check precedes lookup. Encoder and decoder repeat rejection.",
+  "independent_decoder": "DecodeName/DecodeLevel/DecodeExpr/DecodeNode/DecodeRoot consume only parsed Json and previously decoded arrays. They do not consult the encoder's original-expression maps or environment.",
+  "exact_roundtrip": "The wrapper checks decoded owner, declaration, ordered levelParams, and Expr.equal decoded.expr original before emitting DAG_ROOT.",
+  "source_verification_only": [
+    "UTF-8 byte identity and Git blob readback",
+    "six inverse replacements recover the entire base source byte-for-byte",
+    "all twelve Expr constructor matches, metadata rejection, three Name constructors, six Level constructors, four BinderInfo cases, two Literal variants",
+    "no consumeMData/removeMData/eraseMData/level-normalization/raw-repr helpers in candidate"
+  ],
+  "pending": [
+    "independent exact-source/schema review",
+    "strict Lean elaboration/linter check if activation is subsequently authorized",
+    "successful actual twenty-payload metadata checks and structural roundtrips",
+    "version-aware independent artifact reconstruction/readback",
+    "complete successful six-origin Audit and all original acceptance gates",
+    "observed resource behavior at the chosen unchanged-or-separately-reviewed budget"
+  ],
+  "revision_note": "V1 moves the successful completed-payload counter assignment into the surrounding loop after the monadic RHS; payload data and all guards are unchanged from earlyV0."
+}

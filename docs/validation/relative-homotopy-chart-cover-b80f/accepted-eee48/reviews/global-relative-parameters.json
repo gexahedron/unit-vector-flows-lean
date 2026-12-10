@@ -1,0 +1,152 @@
+{
+  "schema": "b80f-independent-global-relative-parameter-scope-review/v1",
+  "repository": "gexahedron/unit-vector-flows-lean",
+  "reviewedMathematicalSource": "e2aa5116b973d1f738b6ee5436b115fa6c8226d9",
+  "actualHostedProducer": "2eae0694f4c4171e1af091880543070f00950495",
+  "mainAncestor": "b8a70fa9593ce6608692b0c32701b776537c02a9",
+  "actualSourceEquivalenceReview": "beeb1b4ca6fdbe643c7a9189c988201df69f8be5",
+  "method": "Read exact local source excerpts and whole declaration signatures, then independently compare every supporting file byte with git show at the immutable mathematical source. All thirteen file checks matched; working tree was tracked-clean. The known producer differs only in the owned validation workflow. No source edit, compiler invocation, artifact acceptance or metadata update.",
+  "mathematicalFindings": [
+    {
+      "point": "The original relative Hamiltonian parameter domain is global.",
+      "evidence": "HilbertParameters is the full lp (fun _ : Nat => Real) 2 (SmoothHilbertParameterBall.lean:27). ScalarHilbert.scalarHilbertMap is a continuous linear map on all HilbertParameters. AdmissibleContinuationFamily (PerturbationCore.lean:129-163) supplies perturbation and data on all Lambda, joint smoothness on the whole product, same complex structure and fixed endpoint equalities for every parameter, and an affine curvature bound for every parameter. Its record has no ball membership field."
+    },
+    {
+      "point": "Both literal retained homotopy constructors use those full original domains.",
+      "evidence": "selectedCompactRelativeData (NativeRelativeContinuationCompactRelative.lean:40-43) takes c : Lambda with no bound and has global joint-smoothness theorems. translatedData (NativeRelativeContinuationMovingRelative.lean:89-91) takes c : Lambda x Lambda; shiftedParameter is b + relativeScale T * c, for every c, and the global joint-smoothness theorem is at line164. The two fixed selected comparison members are retained."
+    },
+    {
+      "point": "The recent actual section interfaces independently confirm the global-domain reading.",
+      "evidence": "NativeRelativeContinuationSectionCompact.lean:83-93 uses Parameter = Real x Lambda and compactNeckNeighborhood T0 = Prod.fst preimage Ioo (T0-1) (T0+1). NativeRelativeContinuationSectionMoving.lean:45-56 uses Parameter = Real x (Lambda x Lambda) with the same neck-only restriction. Thus the local neck neighborhoods retain every c. exists_compactRelative_nativeContinuationSection is at arbitrary p0 : Parameter and its smooth section domain uses univ in Parameter. RetainedMovingNativeSectionAt is also at arbitrary p0 and uses univ in Parameter; exact native readbacks use the neck-only neighborhood. The balls in these coefficient/tube constructions concern finite-dimensional state/tube coordinates, not a restriction on c."
+    },
+    {
+      "point": "The paper's norm bounds serve the uniform curvature estimate.",
+      "evidence": "In paper/v2_simplified_main/s2_flows_bridgeless_graphs.tex:1338-1418, the auxiliary Hamiltonians retain the selected structure and endpoints. The relative moving family is displayed for the same affine directions c+ and c-. Its curvature estimate is affine in their norms; bounding those norms then gives one constant uniform in neck and strip. Matching Lean theorems first quantify over every c (NativeRelativeContinuationMovingCurvature.lean:135 and CompactCorrectionBound.lean:42), and subsequently restrict to a prescribed ball for a uniform constant (MovingCurvature.lean:177)."
+    },
+    {
+      "point": "The paper's separate small Cayley ball is a different parameter construction.",
+      "evidence": "The small-ball discussion at paper lines2785-2801 is for compatible almost-complex-structure variations in the vertex argument, with the Cayley inverse and norm constraint. It does not restrict the relative Hamiltonian variations in section3.1, which retain the selected complex structures."
+    },
+    {
+      "point": "The original prerequisite and target require the same permitted relative space.",
+      "evidence": "parameter-sections asks for the identical H_tau,c and actual parameter-dependent tracks in original state/geometric/relative parameter, with local native zero correspondence. parameter-chart-cover explicitly retains that same two-sided space, original weight, all required stage/chord carriers, and preserves literal c. The global spaces in Selected/Aggregate agree with the actual retained constructors and current section interfaces; no stronger hidden boundedness premise or extra analytic family has been substituted."
+    }
+  ],
+  "qualification": [
+    "The current parameter-sections node remains Open. Global smooth coefficient/section construction is not the whole completed-zero homeomorphism and native open-cover producer; those missing outputs remain explicit in charts and hLocal.",
+    "The chart-cover theorem explicitly requires local charts at every positive native solution, hence at every c in the chosen domain. A future producer restricted to one fixed open ball does not discharge that global hLocal. It would need a separately checked restriction/application on that ball or compatible local coverage over all parameters; no extension from one ball is inferred here.",
+    "On the currently retained global Hamiltonian families no new restriction theorem or paper correction is required. This is a source/contract scope conclusion only, not a successful full gate or mathematical acceptance."
+  ],
+  "prerequisiteStatus": [
+    {
+      "id": "cylindrical-test-curves--member-chords-finite",
+      "status": "proved"
+    },
+    {
+      "id": "continuation-analysis--parameter-data",
+      "status": "proved"
+    },
+    {
+      "id": "continuation-analysis--parameter-sections",
+      "status": "open"
+    }
+  ],
+  "preserveNeeds": [
+    "continuation-analysis--parameter-data",
+    "continuation-analysis--parameter-sections",
+    "cylindrical-test-curves--member-chords-finite"
+  ],
+  "checkedFileIdentities": [
+    {
+      "path": "JainFirst/Analysis/SmoothHilbertParameterBall.lean",
+      "git_blob": "aa0a5be011709e66d218d61906512b1a5477424a",
+      "sha256": "54f9ee311313189d5dbbae45e3e8c33949a54a60ea96370ff90e23c44a98ef11",
+      "bytes": 5204,
+      "exact_committed": true
+    },
+    {
+      "path": "JainFirst/Unconditional/ContinuationData/PerturbationCore.lean",
+      "git_blob": "183703acf65bc3d2c147076162b8f1c03fb6aa57",
+      "sha256": "e7f5a58a31cba75e14d560b46531cfbe4fe32df881076d8afbf1e17af60e23fe",
+      "bytes": 57101,
+      "exact_committed": true
+    },
+    {
+      "path": "JainFirst/Unconditional/ContinuationData/ScalarHilbert.lean",
+      "git_blob": "980f6fb642fa91096b3c734933a6a1f6874f8f51",
+      "sha256": "88eb88fed2629e83b35dcf067aae0a191a02b31a313c48f4d06ee163d05f867e",
+      "bytes": 11771,
+      "exact_committed": true
+    },
+    {
+      "path": "JainFirst/Pairwise/NativeRelativeContinuationCompactRelative.lean",
+      "git_blob": "04123cf1955db55d359fd53a737322dc64f75514",
+      "sha256": "d7fcefcadbb63e03d2986b5d0074a438e9d5fbe34e954dce6bb15a519927844b",
+      "bytes": 9715,
+      "exact_committed": true
+    },
+    {
+      "path": "JainFirst/Pairwise/NativeRelativeContinuationMovingRelative.lean",
+      "git_blob": "5d6f7e84ec282f4962b2522ff47738cb36ae4ab7",
+      "sha256": "4d5a1c0101b8fa5848c64ca3eb8174686c685a45600561273f96b72e18027f51",
+      "bytes": 15023,
+      "exact_committed": true
+    },
+    {
+      "path": "JainFirst/Pairwise/NativeRelativeContinuationMovingCurvature.lean",
+      "git_blob": "9a12b83181d619e600f350bacecbd989903e5cac",
+      "sha256": "a97a7456640b8d248fa1bc43fd163d8db61ee53493a202d19ff71bb9867e2f3a",
+      "bytes": 9719,
+      "exact_committed": true
+    },
+    {
+      "path": "JainFirst/Pairwise/NativeRelativeContinuationCompactCorrectionBound.lean",
+      "git_blob": "38555d18a6293a54458e99b409da7b601658e9d0",
+      "sha256": "d628c0b092d87222db910ff483006f81a4cdde55784189e6efa20303db7aa9c9",
+      "bytes": 7801,
+      "exact_committed": true
+    },
+    {
+      "path": "JainFirst/Pairwise/NativeRelativeContinuationSectionCompactAttachment.lean",
+      "git_blob": "efd2c373eeae8e3adc6ecb0c75e4141223fd391a",
+      "sha256": "22a71ce267e226263a57b8c8a189929e29bdd049e2694add7d60da284f37080b",
+      "bytes": 8799,
+      "exact_committed": true
+    },
+    {
+      "path": "JainFirst/Pairwise/NativeRelativeContinuationSectionMovingSelectedAttachment.lean",
+      "git_blob": "8cd59791d9e0cbe9bf058570efe23cba828a235b",
+      "sha256": "ae2116c71d8d8537e956fa12d74f37c479b1c2e87820883d1365c9648119f72b",
+      "bytes": 11428,
+      "exact_committed": true
+    },
+    {
+      "path": "JainFirst/Pairwise/NativeRelativeContinuationSectionCompact.lean",
+      "git_blob": "e997294bce1d811303b53ad629bd514dd371d32b",
+      "sha256": "26e903c981f60ff7d771be3c3db91e71b816763e196ceb6a54ada7ccb468a61f",
+      "bytes": 17452,
+      "exact_committed": true
+    },
+    {
+      "path": "JainFirst/Pairwise/NativeRelativeContinuationSectionMoving.lean",
+      "git_blob": "eedb393cb9953791699cb0e2708baa990114b11e",
+      "sha256": "e0a70767218dcf844f83b3ccb5a194511313cd0dca095a8f79c441e7fecf7c25",
+      "bytes": 19432,
+      "exact_committed": true
+    },
+    {
+      "path": "paper/v2_simplified_main/s2_flows_bridgeless_graphs.tex",
+      "git_blob": "4abf5fbc99229a6d8eac2d6201aad6423053d418",
+      "sha256": "f9470e810fc88096b03d4a6e4e86abea79eeea6d6ed021d31e6a8ecf64956e2e",
+      "bytes": 150909,
+      "exact_committed": true
+    },
+    {
+      "path": "blueprint/milestones.json",
+      "git_blob": "464900cd99c6585b64236c6092e949090e06478c",
+      "sha256": "3e7fe4a303bdb713cbdc3a92ef650da1b092fad1724142a0efee50dbdee877a3",
+      "bytes": 1975485,
+      "exact_committed": true
+    }
+  ]
+}

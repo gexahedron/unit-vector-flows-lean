@@ -1,0 +1,19 @@
+# Independent actual PR162 artifact acceptance
+
+PASS for the exact six-root compiler/artifact packet on its independently requalified inherited namespace. No owned root remains failing. This report does not promote the blueprint or replace the separate initial-law prerequisite and original mathematics review.
+
+Producer: run48401085557, attempt1, job148650668775, source `1446add9bc0c4ef7c1ef123d4e1aa8cea727f53d`. Artifact16336875753 contains9,759,681 provider bytes with SHA256 `e9497350dcd4d5e7c309369fbd8c7d30c6e9fff0bbcb3f6211f3b0f9f20e63b4`. The actual executed workflow is merge `488a38e7bfe5fbed47827c0c4536af4e9d84fd3b`, independently authenticated with parents14389c1b/1446add9 and exact reviewed workflow bytes; its role is distinct from the source head.
+
+The original ZIP, exact manifest and inner archive, official API records and unchanged extraction are preserved here. All90 payload files/64,681,930 bytes were rehashed. The manifest and six actual source blobs match the exact producer Git commit and original proof sources. Both runner-checkout and historical-path six-control bindings match committed source, including the reviewed helper/packer/workflow and unchanged common checker.
+
+Independent namespace reconstruction checks11,630 source-DAG nodes:3,332 inherited project dependencies plus6 fresh owners and8,292 locked external sources. All Git source blobs,27 package configurations,3 root configurations,3,332 original receipts/logs/commands and508 original retry-history files reconcile. All40 recursive source certificates equal original before/after, accepted base admission and current admission. The subset uses zero historical overlays and zero exceptional resource recipes. All69,744 required inherited compiler companions are bound to authenticated original raw/official inventories.
+
+The fresh private namespace borrows19,992 project companions and excludes every owned output. Exactly6 strict warning-as-error/j1/M10000 commands passed in dependency order; their36 owned companions and original logs match receipt hashes. All241 recorded direct-input entries/169 distinct artifacts are classified, including60 links to preceding fresh owned outputs. Seven additional cache-bookkeeping files are separately retained byte-for-byte with their underlying six official companions matched; no native-cache acceptance is inferred.
+
+All88,646 frozen records reconcile:88,643 independently matched reference hashes and exactly3 freshly generated prepare-time bytecode stability records from pinned original control sources. Those three bytes are not transported or independently asserted identical, have no source/recipe authority, and are not imported during fresh checking. Three historical provider API sets and the immutable base helper Git/API/archived-source bindings also reconcile. Original large archives were reused read-only, without another download or extraction.
+
+The separate actual audit review verifies121 declarations,16 private and105 exported, across5 actual implementation origins;19 required heads comprise15 theorems,1 definition and3 inductives. All recursive axioms are in Std3. Three public pretty-type views contain ellipses; this is not a lossless type dump. Exact source statements and actual source/compiler/audit bindings provide the contract.
+
+This is scoped qualified reuse, not a fresh whole-project/dependency replay or a Lake incremental acceptance. The independent original mathematics/context review and separate initial-local-relative-law authoritative acceptance still gate blueprint promotion. No active metadata/source edit, commit, push, merge or publication was performed.
+
+See [the machine-readable acceptance report](independent-artifact-acceptance.json), [complete frozen-role reconciliation](independent-frozen-input-reconciliation.json) and [actual exhaustive axiom review](independent-axiom-audit-review.json).

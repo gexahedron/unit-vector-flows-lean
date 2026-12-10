@@ -1,0 +1,60 @@
+name: Export reviewed relative universal blueprint blobs (f0de)
+
+# Disabled unless the committed request binds actual seven-origin acceptance.
+# This worker creates only immutable blobs; root reviews and attaches them.
+on:
+  push:
+    branches: [codex/relative-universal-blueprint-publication-f0de]
+    paths:
+      - '.github/workflows/relative-universal-blueprint-publication-f0de.yml'
+      - 'tools/lean/relative_universal_blueprint_export_f0de.py'
+      - 'ci/lean/relative-universal-blueprint-publication-f0de.json'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: relative-universal-blueprint-publication-f0de
+  cancel-in-progress: false
+
+jobs:
+  prepare-and-export-twelve-immutable-blobs:
+    if: github.repository == 'gexahedron/unit-vector-flows-lean' && github.ref == 'refs/heads/codex/relative-universal-blueprint-publication-f0de' && github.event_name == 'push'
+    permissions:
+      contents: write
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - name: Check out the exact reviewed source and history
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify accepted inputs and run the unchanged normal builder without a token
+        run: |
+          env -u GH_TOKEN -u GITHUB_TOKEN -u GH_ENTERPRISE_TOKEN -u GITHUB_ENTERPRISE_TOKEN \
+            python3 -B tools/lean/relative_universal_blueprint_export_f0de.py --prepare
+      - name: Recheck sealed bytes and create only twelve immutable Git blobs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          env -u GITHUB_TOKEN -u GH_ENTERPRISE_TOKEN -u GITHUB_ENTERPRISE_TOKEN \
+            python3 -B tools/lean/relative_universal_blueprint_export_f0de.py --export
+      - name: Preserve exact build diagnostics, sealed inventory and blob-only receipt
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: relative-universal-blueprint-export-f0de-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/relative-universal-blueprint-publication-f0de-${{ github.run_id }}-${{ github.run_attempt }}/*.json
+            ${{ runner.temp }}/relative-universal-blueprint-publication-f0de-${{ github.run_id }}-${{ github.run_attempt }}/publisher.stdout
+            ${{ runner.temp }}/relative-universal-blueprint-publication-f0de-${{ github.run_id }}-${{ github.run_attempt }}/publisher.stderr
+            ${{ runner.temp }}/relative-universal-blueprint-publication-f0de-${{ github.run_id }}-${{ github.run_attempt }}/build.stdout
+            ${{ runner.temp }}/relative-universal-blueprint-publication-f0de-${{ github.run_id }}-${{ github.run_attempt }}/build.stderr
+          compression-level: 0
+          retention-days: 30
+          if-no-files-found: warn
