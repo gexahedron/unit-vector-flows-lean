@@ -117,12 +117,10 @@ abbrev FullZeroIndexPairs :=
     {u : Left z x // leftIndex x z u = 0} ×
     {v : Right y z // rightIndex y z v = 0}
 
-local notation "AllPairs" =>
-  FullZeroIndexPairs hQ W s p b forward Kleft Kright cLeft cRight leftIndex rightIndex
 
 /-- Forgetting the two index proofs retains the identical middle chord
 and original native component maps. -/
-def fullZeroIndexPair (q : AllPairs) :
+def fullZeroIndexPair (q : (FullZeroIndexPairs hQ W s p b forward Kleft Kright cLeft cRight leftIndex rightIndex)) :
     MatchedPair hQ W s p b forward Kleft Kright cLeft cRight q.1 q.2.1 :=
   ⟨q.2.2.1, ⟨q.2.2.2.1.val, q.2.2.2.2.val⟩⟩
 
@@ -131,7 +129,7 @@ finiteness give finiteness of the entire composition-pair carrier. -/
 theorem fullZeroIndexPairs_finite (he : edge ∉ s)
     (hLeft : ∀ (x : OuterChord) (z : MiddleChord), Finite {u : Left z x // leftIndex x z u = 0})
     (hRight : ∀ (y : OuterChord) (z : MiddleChord), Finite {v : Right y z // rightIndex y z v = 0}) :
-    Finite AllPairs := by
+    Finite (FullZeroIndexPairs hQ W s p b forward Kleft Kright cLeft cRight leftIndex rightIndex) := by
   letI : Finite OuterChord := outerChords_finite hQ W s p b forward he
   letI : Finite MiddleChord := middleChords_finite hQ W s p b forward he
   letI : ∀ (x : OuterChord) (z : MiddleChord), Finite {u : Left z x // leftIndex x z u = 0} :=
@@ -147,12 +145,12 @@ included. No datum, component, full chord, index or parameter is reselected. -/
 theorem exists_uniformSelectedPreglues (he : edge ∉ s)
     (hLeft : ∀ (x : OuterChord) (z : MiddleChord), Finite {u : Left z x // leftIndex x z u = 0})
     (hRight : ∀ (y : OuterChord) (z : MiddleChord), Finite {v : Right y z // rightIndex y z v = 0}) :
-    ∃ τ₀ : ℝ, 2 ≤ τ₀ ∧ ∀ q : AllPairs, ∀ τ ≥ τ₀,
+    ∃ τ₀ : ℝ, 2 ≤ τ₀ ∧ ∀ q : (FullZeroIndexPairs hQ W s p b forward Kleft Kright cLeft cRight leftIndex rightIndex), ∀ τ ≥ τ₀,
       SelectedPreglueAt hQ W s p b forward Kleft Kright cLeft cRight he q.1 q.2.1
         (fullZeroIndexPair hQ W s p b forward Kleft Kright cLeft cRight leftIndex rightIndex q) τ := by
-  letI : Finite AllPairs := fullZeroIndexPairs_finite hQ W s p b forward
+  letI : Finite (FullZeroIndexPairs hQ W s p b forward Kleft Kright cLeft cRight leftIndex rightIndex) := fullZeroIndexPairs_finite hQ W s p b forward
     Kleft Kright cLeft cRight leftIndex rightIndex he hLeft hRight
-  have hPointwise (q : AllPairs) :
+  have hPointwise (q : (FullZeroIndexPairs hQ W s p b forward Kleft Kright cLeft cRight leftIndex rightIndex)) :
       ∃ N : ℝ, 2 ≤ N ∧ ∀ τ ≥ N,
         SelectedPreglueAt hQ W s p b forward Kleft Kright cLeft cRight he q.1 q.2.1
           (fullZeroIndexPair hQ W s p b forward Kleft Kright cLeft cRight leftIndex rightIndex q) τ :=

@@ -111,37 +111,33 @@ def selectedCoordinates (z : MiddleChord) :
 
 variable (x y : OuterChord)
 
-local notation "Pairs" => MatchedPair hQ W s p b forward Kleft Kright cLeft cRight x y
 
 /-- The literal native composition preglue. The same selected chart and
 the same two components are used at every neck. -/
-def selectedPreglue (q : Pairs) (τ : ℝ) : C(ChordInterval × ChordInterval, Amb) :=
+def selectedPreglue (q : MatchedPair hQ W s p b forward Kleft Kright cLeft cRight x y) (τ : ℝ) : C(ChordInterval × ChordInterval, Amb) :=
   compositionPreglue (selectedCoordinates hQ W s p b forward Kleft he q.1)
     q.2.1.map q.2.2.map τ
 
-local notation "Cq" q:max => selectedCoordinates hQ W s p b forward Kleft he (Sigma.fst q)
-local notation "Uq" =>
-  selectedPreglue hQ W s p b forward Kleft Kright cLeft cRight he x y
 
 /-- Full physical-map contract on the actual original moving round trip.
 Its two window identities use the original component coordinates r in [0,1]. -/
-structure SelectedPreglueAt (q : Pairs) (τ : ℝ) : Prop where
-  generic : CompositionPreglueAt (Cq q) q.2.1.map q.2.2.map τ
+structure SelectedPreglueAt (q : MatchedPair hQ W s p b forward Kleft Kright cLeft cRight x y) (τ : ℝ) : Prop where
+  generic : CompositionPreglueAt (selectedCoordinates hQ W s p b forward Kleft he q.1) q.2.1.map q.2.2.map τ
   atLower : ∀ r,
-    Uq q τ (r, chordStart) ∈
+    selectedPreglue hQ W s p b forward Kleft Kright cLeft cRight he x y q τ (r, chordStart) ∈
       NativeRelativeContinuationMoving.lowerTrack G edge hRef upper hUpper WB a forward τ r
-  atUpper : ∀ r, Uq q τ (r, chordFinish) ∈ Upper
-  atOutput : ∀ t, Uq q τ (chordStart, t) = x.val t
-  atInput : ∀ t, Uq q τ (chordFinish, t) = y.val t
+  atUpper : ∀ r, selectedPreglue hQ W s p b forward Kleft Kright cLeft cRight he x y q τ (r, chordFinish) ∈ Upper
+  atOutput : ∀ t, selectedPreglue hQ W s p b forward Kleft Kright cLeft cRight he x y q τ (chordStart, t) = x.val t
+  atInput : ∀ t, selectedPreglue hQ W s p b forward Kleft Kright cLeft cRight he x y q τ (chordFinish, t) = y.val t
   left_window : ∀ r ∈ Icc (0 : ℝ) 1, ∀ t ∈ Icc (0 : ℝ) 1,
-    stripMap (Uq q τ) (r - τ, t) = stripMap q.2.1.map (r, t)
+    stripMap (selectedPreglue hQ W s p b forward Kleft Kright cLeft cRight he x y q τ) (r - τ, t) = stripMap q.2.1.map (r, t)
   right_window : ∀ r ∈ Icc (0 : ℝ) 1, ∀ t ∈ Icc (0 : ℝ) 1,
-    stripMap (Uq q τ) (r + τ, t) = stripMap q.2.2.map (r, t)
+    stripMap (selectedPreglue hQ W s p b forward Kleft Kright cLeft cRight he x y q τ) (r + τ, t) = stripMap q.2.2.map (r, t)
 
 /-- The constructed generic map has the original full boundary, both
 outer ends and both complete comparison windows. -/
-theorem selectedPreglueAt_of_generic (q : Pairs) {τ : ℝ} (hτ : 2 ≤ τ)
-    (h : CompositionPreglueAt (Cq q) q.2.1.map q.2.2.map τ) :
+theorem selectedPreglueAt_of_generic (q : MatchedPair hQ W s p b forward Kleft Kright cLeft cRight x y) {τ : ℝ} (hτ : 2 ≤ τ)
+    (h : CompositionPreglueAt (selectedCoordinates hQ W s p b forward Kleft he q.1) q.2.1.map q.2.2.map τ) :
     SelectedPreglueAt hQ W s p b forward Kleft Kright cLeft cRight he x y q τ := by
   refine ⟨h, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · exact h.atLower (movingCompositionTracks G edge hRef upper hUpper WB a forward hτ)
@@ -156,7 +152,7 @@ theorem selectedPreglueAt_of_generic (q : Pairs) {τ : ℝ} (hτ : 2 ≤ τ)
     have hl : (r - τ, t).1 ≤ (-1 : ℝ) := by
       dsimp only
       linarith [hr.2]
-    change stripMap (compositionPreglue (Cq q) q.2.1.map q.2.2.map τ) (r - τ, t) = _
+    change stripMap (compositionPreglue (selectedCoordinates hQ W s p b forward Kleft he q.1) q.2.1.map q.2.2.map τ) (r - τ, t) = _
     rw [h.left_formula (r - τ, t) hz hl]
     congr 1
     exact Prod.ext (sub_add_cancel r τ) (add_zero t)
@@ -165,18 +161,18 @@ theorem selectedPreglueAt_of_generic (q : Pairs) {τ : ℝ} (hτ : 2 ≤ τ)
     have hr' : (1 : ℝ) ≤ (r + τ, t).1 := by
       dsimp only
       linarith [hr.1]
-    change stripMap (compositionPreglue (Cq q) q.2.1.map q.2.2.map τ) (r + τ, t) = _
+    change stripMap (compositionPreglue (selectedCoordinates hQ W s p b forward Kleft he q.1) q.2.1.map q.2.2.map τ) (r + τ, t) = _
     rw [h.right_formula (r + τ, t) hz hr']
     congr 1
     exact Prod.ext (add_sub_cancel_right r τ) (sub_zero t)
 
 /-- Every original matched pair has its literal preglue for all large
 necks, without selecting another component, endpoint or datum. -/
-theorem exists_selectedPreglueAt (q : Pairs) :
+theorem exists_selectedPreglueAt (q : MatchedPair hQ W s p b forward Kleft Kright cLeft cRight x y) :
     ∃ τ₀ : ℝ, 2 ≤ τ₀ ∧ ∀ τ ≥ τ₀,
       SelectedPreglueAt hQ W s p b forward Kleft Kright cLeft cRight he x y q τ := by
   obtain ⟨τ₀, hτ₀, h⟩ := exists_compositionPreglueAt
-    (Cq q) q.2.1.map q.2.2.map q.2.1.smooth q.2.2.smooth
+    (selectedCoordinates hQ W s p b forward Kleft he q.1) q.2.1.map q.2.2.map q.2.1.smooth q.2.2.smooth
     q.2.1.atInput q.2.2.atOutput
   exact ⟨τ₀, hτ₀, fun τ hτ ↦ selectedPreglueAt_of_generic
     hQ W s p b forward Kleft Kright cLeft cRight he x y q

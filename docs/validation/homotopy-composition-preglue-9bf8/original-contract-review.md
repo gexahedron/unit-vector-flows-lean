@@ -9,15 +9,17 @@ Original action: `continuation-homotopies--composition-preglue`, inspected at
 main `9be8d8d1fdd271c2bebccd57bb9890de8c01b5ec`.
 
 The exact implementation and Audit sources at commit
-`bff3517ae0c4da4be6740e51a354bf424f948c67` (PR #246) were independently
+`dee0dbc9708998f9728a98aa2e90cc3fdacd78ee` (PR #246) were independently
 retrieved and verified against the five immutable blobs listed below.
 Relative to the previously reviewed checkpoint
 `9d349d34b968fb686c280d30257ba7f893d9eefe`, Main adds only the explicit
 `selectedSplice_exact_middle` theorem; Audit adds that public theorem and
 updates the inventory to 34 heads. An exact text comparison verified both
-narrow changes. The other three implementation files are unchanged.
+narrow changes. A subsequent syntax-only repair to Selected and Main is
+described below. Generic, Tracks and Audit are unchanged from the reviewed
+`bff3517ae0c4da4be6740e51a354bf424f948c67` checkpoint.
 
-Generic and Selected remain byte-identical to their reviewed versions at
+Generic remains byte-identical to its reviewed version at
 `73f874885a10954436585eee52cbc5dc3c902550`. Tracks differs from that
 version solely by five `omit [Fintype V] in` lines: removing an unused
 vertex-finiteness binder strengthens these track lemmas without changing
@@ -56,8 +58,8 @@ read in full after reconstruction:
 | --- | --- | --- |
 | `Generic.lean` | `0f39ec88113450d4bb8c850d68e0d62434c2cf8d` | Accepted for the generic physical-map contract. |
 | `Tracks.lean` | `e458459303718dd7d1df54b309fe720cdb4c3e75` | Accepted: all seven original track identities are proved. |
-| `Selected.lean` | `c803f930dda196c16e3e99ba7775671ff84002ca` | Accepted: actual selected native pair construction and all-stage moving adapter. |
-| `Main.lean` | `bf20b620e91bbaddb4898c5ad3e403e0ddf4c0ed` | Accepted: complete finite-carrier uniform threshold and same-map relative residual. |
+| `Selected.lean` | `dfe071846e8035706d46881c7cc987469ff0de4b` | Accepted: actual selected native pair construction and all-stage moving adapter. |
+| `Main.lean` | `0ae21dfa360c79ad79d4fa54d101ab3fdfdd6509` | Accepted: complete finite-carrier uniform threshold and same-map relative residual. |
 | `Audit.lean` | `76c49c2d79b84642b062d91344f6bba11ace2f81` | Accepted as source for the required exhaustive audit; execution has not yet been reviewed. |
 
 These are mathematical source reviews, not Lean compilation receipts.
@@ -82,6 +84,22 @@ the left component has endpoints `z, x`, the right component has endpoints
 `y, z`, and the composed outer endpoints are `y, x`. This convention must not
 be reversed by interpreting the constructor argument order as geometric
 left-to-right order.
+
+## Elaboration repair scope
+
+After the first hosted incremental run reported notation and field-projection
+errors in Selected, the reviewed repair changes only local notation and
+projection syntax. Track and Uq become atomic notation for the identical
+original functions; Upper explicitly names
+`JainFirst.NativeInterface.V2.BraneData.support`; the common chord uses
+`Sigma.fst`; and the endpoint aliases use `Subtype.val`. Exact diffs
+show no theorem statement edit, new mathematical premise, changed boundary,
+new parameter, or reselected object.
+
+This is source-level equivalence of the intended terms. Because the earlier
+Selected source did not elaborate successfully, this review does not claim
+equality of two previously compiled types. Fresh elaboration and the complete
+actual-type Audit remain required to confirm the repaired implementation.
 
 ## Generic source findings
 
