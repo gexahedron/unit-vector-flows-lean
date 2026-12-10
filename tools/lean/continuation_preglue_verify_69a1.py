@@ -29,17 +29,17 @@ COMMIT = re.compile(r"[0-9a-f]{40}")
 MAX_PACKET = 512 * 1024**2
 MAX_AUDIT = 16 * 1024**2
 
-# These are the reviewed proof-only corrected sources published in 3379605.
+# These are the independently reviewed sources, including proof-only corrections.
 # A later repair requires a separately reviewed source hash change.
 SHORT_HASHES = {
     "EnergyExhaustion": "35b17c458894fa4d11199407641135925b6480d9f40a4f8ebc3fa4f5816996e4",
     "NativeResidual": "5824edfa9a457a653f6a5de7cda52da39f24a762e242a3c1450b928d16b01197",
     "Readings": "4fd7b251e0837a46f092b758c6f5279ff4d39c5ff5fa0d011ce442422608af6e",
     "TwoLevelControl": "3c41ecb6da663175fd606908ee397a54a583e557edfa0b79f969b83008bab9a2",
-    "NativeControl": "bb1bfa8f5e982455ac9e9be87c774cb441e02f0d87e863624e7fc6418c88858b",
+    "NativeControl": "c18c3244cda0d8a658df881ef80db9897ba4f0b51d8869fde3ae6194f4df111f",
     "NormalizedControl": "0d9641902dcb058821a9469d8b3b0c440144aa91a677c512e25ec2cd8fc33552",
     "PreglueValues": "85e340a863d9b8596113fd2e22b36997060e80719d0e9ea5976f0e6ed9e84c51",
-    "Windows": "6ea3882ef2ac6d69dfc25af47db4a3832a8fbeda1e256f2b2b0713c0b633351e",
+    "Windows": "d90989ccc30c8fddcf414e75b3307afaeaea1e330966555a39a7b84c834e3135",
     "NativeComparison": "490296ebde80751331974ae8216831fc2216e8499f14fb0b5af0e964d753fd16",
     "NativeConfinement": "32bb803e60962fec5a4950c69d8ed91f77d8022266f6d5221436743e26288eec",
     "CompactControl": "720547f926f19659792b5ec2cd17b7429128e218ecce15c1db58e6dedfda7a05",
