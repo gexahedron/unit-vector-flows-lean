@@ -68,9 +68,9 @@ local notation "IA" =>
   (ModelWithCorners.prod
     (ModelWithCorners.prod 𝓘(ℝ, ℂ) (ModelWithCorners.prod (𝓡 2) (𝓡 2)))
     (sphereProductModel (RemainingDart edge)))
-local notation "Track" d:max =>
-  NativeCylindricalSelectedComparison.movingLowerTrack G edge hRef upper hUpper WB a d
-local notation "Upper" => (upperBrane edge hR s).support
+local notation "Track" =>
+  NativeCylindricalSelectedComparison.movingLowerTrack G edge hRef upper hUpper WB a
+local notation "Upper" => JainFirst.NativeInterface.V2.BraneData.support (upperBrane edge hR s)
 local notation "MiddleChord" =>
   HamiltonianChord A (Track forward chordFinish) Upper
 local notation "OuterChord" =>
@@ -119,9 +119,9 @@ def selectedPreglue (q : Pairs) (τ : ℝ) : C(ChordInterval × ChordInterval, A
   compositionPreglue (selectedCoordinates hQ W s p b forward Kleft he q.1)
     q.2.1.map q.2.2.map τ
 
-local notation "Cq" q:max => selectedCoordinates hQ W s p b forward Kleft he q.1
-local notation "Uq" q:max τ:max =>
-  selectedPreglue hQ W s p b forward Kleft Kright cLeft cRight he x y q τ
+local notation "Cq" q:max => selectedCoordinates hQ W s p b forward Kleft he (Sigma.fst q)
+local notation "Uq" =>
+  selectedPreglue hQ W s p b forward Kleft Kright cLeft cRight he x y
 
 /-- Full physical-map contract on the actual original moving round trip.
 Its two window identities use the original component coordinates r in [0,1]. -/

@@ -8,15 +8,20 @@ the generic splice and native moving-boundary adapter.
 Original action: `continuation-homotopies--composition-preglue`, inspected at
 main `9be8d8d1fdd271c2bebccd57bb9890de8c01b5ec`.
 
-Reviewed implementation and audit commit:
-`9d349d34b968fb686c280d30257ba7f893d9eefe` (PR #246). All five
-source files at this commit were independently retrieved. Generic, Selected,
-and Main are byte-identical to their reviewed versions at
+The exact implementation and Audit sources at commit
+`bff3517ae0c4da4be6740e51a354bf424f948c67` (PR #246) were independently
+retrieved and verified against the five immutable blobs listed below.
+Relative to the previously reviewed checkpoint
+`9d349d34b968fb686c280d30257ba7f893d9eefe`, Main adds only the explicit
+`selectedSplice_exact_middle` theorem; Audit adds that public theorem and
+updates the inventory to 34 heads. An exact text comparison verified both
+narrow changes. The other three implementation files are unchanged.
+
+Generic and Selected remain byte-identical to their reviewed versions at
 `73f874885a10954436585eee52cbc5dc3c902550`. Tracks differs from that
 version solely by five `omit [Fintype V] in` lines: removing an unused
 vertex-finiteness binder strengthens these track lemmas without changing
 their formulas. Exact text comparisons verified those assertions.
-The Audit source is the exact immutable blob listed below.
 
 This document records a **source-level mathematical review only** of the
 Generic, Tracks, Selected, and Main modules and the Audit source listed below.
@@ -52,8 +57,8 @@ read in full after reconstruction:
 | `Generic.lean` | `0f39ec88113450d4bb8c850d68e0d62434c2cf8d` | Accepted for the generic physical-map contract. |
 | `Tracks.lean` | `e458459303718dd7d1df54b309fe720cdb4c3e75` | Accepted: all seven original track identities are proved. |
 | `Selected.lean` | `c803f930dda196c16e3e99ba7775671ff84002ca` | Accepted: actual selected native pair construction and all-stage moving adapter. |
-| `Main.lean` | `9edf6632b9e179f4c0dad4b031fcd2e334cfaca6` | Accepted: complete finite-carrier uniform threshold and same-map relative residual. |
-| `Audit.lean` | `c7a4e334cc9e7f16a7cbb909ccb18b13228b9c76` | Accepted as source for the required exhaustive audit; execution has not yet been reviewed. |
+| `Main.lean` | `bf20b620e91bbaddb4898c5ad3e403e0ddf4c0ed` | Accepted: complete finite-carrier uniform threshold and same-map relative residual. |
+| `Audit.lean` | `76c49c2d79b84642b062d91344f6bba11ace2f81` | Accepted as source for the required exhaustive audit; execution has not yet been reviewed. |
 
 These are mathematical source reviews, not Lean compilation receipts.
 The reviewer did not author these four implementation modules. The reviewer
@@ -176,6 +181,14 @@ state indices at their original weight without modifying that weight or
 claiming an index-identification theorem. The supplied finiteness premises
 must be instantiated for those actual indices; they are not proved here.
 
+`selectedSplice_exact_middle` states explicitly that the same
+`translatedData Kleft.family Kright.family cLeft cRight tau c` is exactly
+the original retained datum A on `[-1,1]` for every relative parameter c
+and every `2 <= tau`. Its only proof step restricts the existing exact
+middle region `[1-tau,tau]` to the fixed splice interval. Thus the original
+autonomous-middle clause is directly audit-visible, with no change of datum,
+relative parameter, chart, components, or threshold.
+
 `selectedPreglue_relative_residual` applies the existing literal
 `translatedData_residual` identity to the very same preglue. The relative
 addition changes only the equation's residual by the existing relative
@@ -254,8 +267,8 @@ this preglue.
 ## Exhaustive Audit source review
 
 The complete Audit source was independently read against the four reviewed
-implementation origins. Its explicit inventory contains exactly 33 public
-heads with their required owner and declaration kind: 19 theorems, eight
+implementation origins. Its explicit inventory contains exactly 34 public
+heads with their required owner and declaration kind: 20 theorems, eight
 definitions or abbreviations, three structures, and the three corresponding
 constructors. This inventory matches the actual source declarations. The
 Audit requires all four origins as direct public and import-all imports,
@@ -278,6 +291,8 @@ including generated definitions. It rejects the pretty-printer's finite
 budget omission marker. Projection declaration kinds are observed from the
 actual compiler environment. Per-origin and global summaries allow the
 logs to be cross-checked against the complete inventories.
+
+The recursive axiom API was also checked in exact Lean v4.36.0 primary source, src/Lean/Util/CollectAxioms.lean, blob e789f33849debe5cc1f1d9bc60aa3e54a56df0d9. collectAxioms explicitly switches to the private environment and reads checked kernel declarations; imported declarations use compiler-precomputed transitive dependency summaries. The Audit need not change its ambient exporting flag to preserve private dependencies. This API check does not replace compiler artifact provenance.
 
 No substantive omission was found in the Audit source. This does not certify
 that Audit elaborates, executes successfully, or emits the intended actual

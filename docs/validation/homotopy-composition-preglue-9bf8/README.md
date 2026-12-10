@@ -12,7 +12,7 @@ The four implementation modules construct the literal physical splice of the two
 
 ## Validation status at this source checkpoint
 
-The Generic and Tracks modules passed bounded fresh warning-as-error diagnostic Lean checks. Selected, Main, and Audit and the standard current Lake/fresh-check controller are still under validation. The Audit source enumerates all declarations originating in the four implementation modules, including generated and private declarations, and requires complete public types and only the standard three logical axioms.
+The Generic and Tracks modules passed bounded fresh warning-as-error diagnostic Lean checks. The first complete standard controller run (48518398269) also compiled Generic and Tracks, then reported parser/notation errors in Selected before the fresh-check phase. This checkpoint corrects the projection quotation and notation application syntax in Selected and Main. Main and Audit have not yet passed; the standard fresh-check controller and independent complete emitted-type/evidence review remain pending. The Audit source enumerates all declarations originating in the four implementation modules, including generated and private declarations, and requires complete public types and only the standard three logical axioms.
 
 Independent original-contract source review has found no paper mismatch. Compiler evidence, full emitted types, cache provenance, and final independent evidence acceptance remain separate requirements. The active blueprint action remains Open at this checkpoint.
 

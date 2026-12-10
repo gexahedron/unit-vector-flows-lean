@@ -59,9 +59,9 @@ variable {V E : Type} [Fintype V] [Fintype E] [DecidableEq E]
 local notation "Λ" => JainFirst.Analysis.HilbertParameters
 local notation "WB" => NativeCylindricalAdmissible.bufferedWindow W
 local notation "A" => retainedData hQ W p s b
-local notation "Track" d:max =>
-  NativeCylindricalSelectedComparison.movingLowerTrack G edge hRef upper hUpper WB a d
-local notation "Upper" => (upperBrane edge hR s).support
+local notation "Track" =>
+  NativeCylindricalSelectedComparison.movingLowerTrack G edge hRef upper hUpper WB a
+local notation "Upper" => JainFirst.NativeInterface.V2.BraneData.support (upperBrane edge hR s)
 local notation "MiddleChord" =>
   HamiltonianChord A (Track forward chordFinish) Upper
 local notation "OuterChord" =>
@@ -99,9 +99,11 @@ variable
   (cLeft cRight : Λ)
 
 local notation "Left" z:max x:max =>
-  ContinuationStrip (Kleft.family.data cLeft) (Track forward) (fun _ ↦ Upper) z.val x.val
+  ContinuationStrip (Kleft.family.data cLeft) (Track forward) (fun _ ↦ Upper)
+    (Subtype.val z) (Subtype.val x)
 local notation "Right" y:max z:max =>
-  ContinuationStrip (Kright.family.data cRight) (Track (!forward)) (fun _ ↦ Upper) y.val z.val
+  ContinuationStrip (Kright.family.data cRight) (Track (!forward)) (fun _ ↦ Upper)
+    (Subtype.val y) (Subtype.val z)
 
 variable
   (leftIndex : ∀ (x : OuterChord) (z : MiddleChord), Left z x → ℤ)
