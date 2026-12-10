@@ -61,18 +61,18 @@ All files below are under `JainFirst/Unconditional/ContinuationIdentityFace/`. T
 
 | File | Git blob | Required public heads |
 | --- | --- | ---: |
-| `Index.lean` | `696f6bc6558c034a7488dce026d6584da442d86b` | 8 |
+| `Index.lean` | `4c197d3d31eda418c729d39e0e6e9ba1853cf70d` | 8 |
 | `Stationary.lean` | `ff8d6f00cb097ecc04d9b12565b5a59468110325` | 3 |
 | `Weights.lean` | `c6b3a8a95cd83e4c941a5d961ec7efb04ff0dc36` | 3 |
-| `Count.lean` | `b7fe337494e4922ded946e25f28d77c43dbf9487` | 7 |
+| `Count.lean` | `3c11e8b22e9e3b5cd57e52dbb1baa12883ca4657` | 7 |
 | `Selected.lean` | `54e2109ce9aceb7494219047463b81a0c3f0c6c0` | 1 |
-| `FrameGauge.lean` | `69de950f510bd666b48eda74df67afd89aa4ed94` | 12 |
-| `ExactConjugacy.lean` | `cc66417fce7f075a86a31eeb361ce44581ae8742` | 4 |
+| `FrameGauge.lean` | `46fc0d2cd5a477605c8506bf7b3a7aa00278c1f7` | 12 |
+| `ExactConjugacy.lean` | `d61a4a59c5b0564bffa1c43326cbc333181c21dc` | 4 |
 | `PrescribedNormalizer.lean` | `61a58b9f8bf0902ebf1a8d49d694d79160873506` | 1 |
-| `SameCompactTube.lean` | `77d5336f285cd80bcd43afef0f14d89770d38555` | 4 |
-| `RetainedComparison.lean` | `cb7ccd7244b30dfc4fe608c680321d3a48f8c1cf` | 3 |
-| `NativeWeight.lean` | `cca80c25fe5fa414f85b7ab56ff84833f4ccb444` | 3 |
-| `NativeCount.lean` | `14142d052a48b7c572100796a52995dae3f6cc80` | 21 |
+| `SameCompactTube.lean` | `7e203d132a7cfd6489aa753e25ad6a4ef4a23a91` | 4 |
+| `RetainedComparison.lean` | `94a15c1e0bf4218a42ad42e6c4dc0e2134484f50` | 3 |
+| `NativeWeight.lean` | `255bbb208bf6985dac65d14f9bb068dc3a155d20` | 3 |
+| `NativeCount.lean` | `36d0f0234a73dd8b328a90ee0369ef7e543295d0` | 21 |
 | `Audit.lean` | `024fe3c1852e87885e00896a1ae5ae61d03ed17a` | audit |
 
 The manifest is `ci/lean/contributions/identity-face-count-20261210-969b.json`: 12 implementation roots and one audit, for exactly the claimed action. The checked source inventory is 70 distinct public heads: 64 theorems and six definitions. The four direct selector theorems are included.
@@ -83,6 +83,6 @@ Audit's source requires all 12 actual module origins, verifies every required ex
 
 Acceptance still requires a successful fresh build of every owned root and Audit from the exact published source, with source-qualified dependency reuse; review of all 70 elaborated public contracts and six expanded bodies; and an independent inspection of the exhaustive runtime origin/axiom records. A successful cache restore or dependency warmup is not acceptance. Any later change to a listed source blob requires a renewed binding and review of the affected contract.
 
-The first hosted run, [48540325453, attempt 1](https://github.com/gexahedron/unit-vector-flows-lean/actions/runs/48540325453), compiled an earlier eight-root source snapshot `a12d704ca6acfa7f1b806e1fa334b091135061a1` under workflow head `7448ac2067c0d9d643cdb03e47f7547d2418c246`. It returned real source diagnostics; it does not validate this expanded snapshot. The present blobs include source repairs, which remain unverified until the next run. The imported peer identity-section work was taken from immutable PR #205 head `59d68d1204d8a9b14ea2dfcc15f7a0ca7f667e74`; its source qualification and acceptance must also be preserved in the final evidence.
+The first hosted run, [48540325453, attempt 1](https://github.com/gexahedron/unit-vector-flows-lean/actions/runs/48540325453), compiled an earlier eight-root source snapshot `a12d704ca6acfa7f1b806e1fa334b091135061a1` under workflow head `7448ac2067c0d9d643cdb03e47f7547d2418c246`. It returned real source diagnostics; it does not validate this expanded snapshot. The full retry [48546364632, attempt 1](https://github.com/gexahedron/unit-vector-flows-lean/actions/runs/48546364632) checked source `78d6c0da9a4f4a11bbcf5ff76661c645565c99e7` and returned further elaboration diagnostics. The present blobs include subsequent repairs: explicit section-variable binder types, qualified domain/type names, and explicit nested operator-norm inference. These preserve the mathematical statements and assumptions, but remain unverified until the next complete run. The imported peer identity-section work was taken from immutable PR #205 head `59d68d1204d8a9b14ea2dfcc15f7a0ca7f667e74`; its source qualification and acceptance must also be preserved in the final evidence. The exact fourteen imported dependency sources and their matching V14 compiler-source blobs are recorded in `peer-dependency-map.json`.
 
 This review was performed by the frontier-audit collaborator separately from the final count/selector assembly. The reviewer authored `Index.lean`, `FrameGauge.lean`, `ExactConjugacy.lean`, and `SameCompactTube.lean`, so this document is not an independent review of those four implementations. Independent original-contract and runtime review remains required for the complete contribution. No paper correction was indicated by this source review; compiler errors or a later contract discrepancy must be reported before acceptance.

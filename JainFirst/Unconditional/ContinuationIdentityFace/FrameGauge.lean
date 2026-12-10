@@ -84,7 +84,7 @@ theorem ambientFrameGauge_inverse (z : Point) (v : E) :
     ContinuousLinearEquiv.apply_symm_apply, ContinuousLinearEquiv.symm_apply_apply]
 
 theorem ambientFrameGauge_smooth :
-    ContDiffOn ℝ ∞ (ambientFrameGauge F G) closedStrip := by
+    ContDiffOn ℝ ∞ (ambientFrameGauge F G) Floer.closedStrip := by
   exact (contDiffOn_cobordismFixedBoundary_smoothLeftInverse.comp
     G.matrix_smooth (fun z _ ↦ ambientFrame_matrix_injective G _)).clm_comp F.matrix_smooth
 
@@ -93,8 +93,8 @@ of the ambient matrix.  The two original first-jet bounds then bound the
 change of frame in the actual unbounded strip coordinates. -/
 theorem exists_ambientFrameGauge_firstJetBound
     {KF KG : ℝ} (hKF : 0 ≤ KF) (hKG : 0 ≤ KG)
-    (hF : ∀ z ∈ closedStrip, ‖fderivWithin ℝ (stripMap F.matrix) closedStrip z‖ ≤ KF)
-    (hG : ∀ z ∈ closedStrip, ‖fderivWithin ℝ (stripMap G.matrix) closedStrip z‖ ≤ KG) :
+    (hF : ∀ z ∈ Floer.closedStrip, ‖fderivWithin ℝ (stripMap F.matrix) Floer.closedStrip z‖ ≤ KF)
+    (hG : ∀ z ∈ Floer.closedStrip, ‖fderivWithin ℝ (stripMap G.matrix) Floer.closedStrip z‖ ≤ KG) :
     ∃ B ≥ (0 : ℝ), ∀ z ∈ openStrip,
       ‖ambientFrameGauge F G z‖ + ‖fderiv ℝ (ambientFrameGauge F G) z‖ ≤ B := by
   let Φ : (E →L[ℝ] W) × (E →L[ℝ] W) → E →L[ℝ] E :=
@@ -111,13 +111,20 @@ theorem exists_ambientFrameGauge_firstJetBound
   have hDerivative : Continuous ((fderiv ℝ Φ) ∘ a) :=
     (hΦ.continuousOn_fderiv_of_isOpen hU (by simp)).comp_continuous ha haU
   obtain ⟨C, hC⟩ := isCompact_univ.exists_bound_of_continuousOn hValue.continuousOn
-  obtain ⟨D, hD⟩ := isCompact_univ.exists_bound_of_continuousOn hDerivative.continuousOn
+  obtain ⟨D, hD⟩ : ∃ D : ℝ, ∀ q : Square, ‖fderiv ℝ Φ (a q)‖ ≤ D := by
+    obtain ⟨D, hD⟩ := (isCompact_univ : IsCompact (univ : Set Square)).exists_bound_of_continuousOn
+      (f := fun q : Square ↦
+        (fderiv ℝ Φ (a q) :
+          ((E →L[ℝ] W) × (E →L[ℝ] W)) →L[ℝ] (E →L[ℝ] E)))
+      hDerivative.continuousOn
+    exact ⟨D, fun q ↦ hD q (mem_univ q)⟩
   have hC0 : 0 ≤ C := (norm_nonneg (Φ (a (chordStart, chordStart)))).trans
     (hC _ (mem_univ _))
-  have hD0 : 0 ≤ D := (norm_nonneg (fderiv ℝ Φ (a (chordStart, chordStart)))).trans
-    (hD _ (mem_univ _))
+  have hD0 : 0 ≤ D :=
+    (ContinuousLinearMap.opNorm_nonneg (fderiv ℝ Φ (a (chordStart, chordStart)))).trans
+      (hD _)
   refine ⟨C + D * (KF + KG), by positivity, fun z hz ↦ ?_⟩
-  have hzC : z ∈ closedStrip := Ioo_subset_Icc_self hz
+  have hzC : z ∈ Floer.closedStrip := Ioo_subset_Icc_self hz
   have hn := stripClosed_mem_nhds hz
   let DF := fderiv ℝ (stripMap F.matrix) z
   let DG := fderiv ℝ (stripMap G.matrix) z
@@ -144,7 +151,7 @@ theorem exists_ambientFrameGauge_firstJetBound
   have hBound : ‖fderiv ℝ (ambientFrameGauge F G) z‖ ≤ D * (KF + KG) := by
     rw [hd]
     exact (ContinuousLinearMap.opNorm_comp_le _ _).trans
-      (mul_le_mul (hD q (mem_univ q)) hPair (norm_nonneg _) hD0)
+      (mul_le_mul (hD q) hPair (ContinuousLinearMap.opNorm_nonneg (DF.prod DG)) hD0)
   exact add_le_add (hC q (mem_univ q)) hBound
 
 section BoundaryPlanes
@@ -188,10 +195,10 @@ theorem ambientFrameGauge_mapsPlanes (s : ℝ) :
     exact hv
 
 variable
-  (hF : ∃ K ≥ (0 : ℝ), ∀ z ∈ closedStrip,
-    ‖fderivWithin ℝ (stripMap F.matrix) closedStrip z‖ ≤ K)
-  (hG : ∃ K ≥ (0 : ℝ), ∀ z ∈ closedStrip,
-    ‖fderivWithin ℝ (stripMap G.matrix) closedStrip z‖ ≤ K)
+  (hF : ∃ K ≥ (0 : ℝ), ∀ z ∈ Floer.closedStrip,
+    ‖fderivWithin ℝ (stripMap F.matrix) Floer.closedStrip z‖ ≤ K)
+  (hG : ∃ K ≥ (0 : ℝ), ∀ z ∈ Floer.closedStrip,
+    ‖fderivWithin ℝ (stripMap G.matrix) Floer.closedStrip z‖ ≤ K)
 
 /-- The change between the supplied physical frames acts on the exact
 completed weighted state spaces and their original boundary planes. -/
@@ -203,7 +210,7 @@ def ambientFrameFibreMap : StripFibreMap
   let B := hBounds.choose
   have hB := hBounds.choose_spec.2
   have hs := ambientFrameGauge_smooth F G
-  have hsub : (openStrip : Set Point) ⊆ closedStrip := fun z hz ↦ Ioo_subset_Icc_self hz
+  have hsub : (openStrip : Set Point) ⊆ Floer.closedStrip := fun z hz ↦ Ioo_subset_Icc_self hz
   exact {
     toFun := ambientFrameGauge F G
     smooth := hs
@@ -212,7 +219,9 @@ def ambientFrameFibreMap : StripFibreMap
       ((hs.continuousOn.mono hsub).aestronglyMeasurable
         (isOpen_Ioo.preimage continuous_snd).measurableSet) B (by
           filter_upwards [stripOpen_ae] with z hz
-          exact (le_add_of_nonneg_right (norm_nonneg _)).trans (hB z hz))
+          exact (le_add_of_nonneg_right
+            (ContinuousLinearMap.opNorm_nonneg (fderiv ℝ (ambientFrameGauge F G) z))).trans
+              (hB z hz))
     mapsPlanes := ambientFrameGauge_mapsPlanes F G j₀ j₁ h₀ h₁ }
 
 @[simp] theorem ambientFrameFibreMap_toFun :

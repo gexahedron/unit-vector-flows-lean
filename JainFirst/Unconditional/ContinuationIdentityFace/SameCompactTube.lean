@@ -133,7 +133,7 @@ theorem identity_fderiv_eq_certifiedLinearization_of_same_compactTube
       exact S.shrink_map r hr hrS hbRegion
     filter_upwards [hIdentity b hbS,
       ae_restrict_mem (isOpen_Ioo.preimage continuous_snd).measurableSet] with z hId hz
-    have hzC : z ∈ closedStrip := Ioo_subset_Icc_self hz
+    have hzC : z ∈ Floer.closedStrip := Ioo_subset_Icc_self hz
     have hFrame : ((C.S.shrink r hr hrC).frame b z : E ≃L[ℝ] E) = S.frame b z := by
       rw [hSame]
       exact S.shrink_frame r hr hrS hbRegion hzC

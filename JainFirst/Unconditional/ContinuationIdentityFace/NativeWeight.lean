@@ -57,7 +57,8 @@ variable {V E : Type} [Fintype V] [Fintype E] [DecidableEq E]
   {a : Dart E → Vec3} {U : Set (Dart E → UnitSphere)}
 
 local notation "Λ" => HilbertParameters
-local notation "Target" => CylindricalTarget edge
+local notation "Target" =>
+  JainFirst.Pairwise.NativeCylindricalBroken.Characters.CylindricalTarget edge
 local notation "hRef" => Native.Slice.Block.productStructure_compatible (Dart E)
 local notation "Up" => manuscriptUpper hR edge
 local notation "hUp" => manuscriptUpper_compatible hR edge

@@ -107,7 +107,12 @@ local notation "Native[" x "," y "]" => ContinuationStrip
 local notation "ordinary[" u "]" =>
   zeroNeckOrdinaryStrip hQ W s p b Kplus Kminus bplus bminus c u
 
-variable {input output : Chords}
+variable {input output : HamiltonianChord (retainedData hQ W p s b)
+    (NativeCylindricalSelectedComparison.movingLowerTrack G edge
+      (Native.Slice.Block.productStructure_compatible (Dart E))
+      (manuscriptUpper hR edge) (manuscriptUpper_compatible hR edge)
+      (NativeCylindricalAdmissible.bufferedWindow W) a forward chordStart)
+    (upperBrane edge hR s).support}
 
 /-- Read an ordinary strip back in the literal original relative datum
 and moving tracks at zero neck. Only proofs of equal presentations change. -/
@@ -358,9 +363,13 @@ variable {δ : ℝ} (S : RetainedSelectionWindows hQ W p δ)
   (hStage : SelectedStageParameterRegular hQ W S s b)
   (hIncoming : forward = false → edge ∉ s) (hδ : 0 ≤ δ)
   (outgoing : EdgeMemberSpectralRateWeight hQ W s
-    (contDiff_cylindricalTestProfile (WB).H ((WB).C + 1)) δ)
+    (contDiff_cylindricalTestProfile
+      (NativeCylindricalAdmissible.bufferedWindow W).H
+      ((NativeCylindricalAdmissible.bufferedWindow W).C + 1)) δ)
   (incoming : EdgeMemberSpectralRateWeight hQ W s
-    (contDiff_cylindricalTestProfile (WB).H (-(WB).C - 2)) δ)
+    (contDiff_cylindricalTestProfile
+      (NativeCylindricalAdmissible.bufferedWindow W).H
+      (-(NativeCylindricalAdmissible.bufferedWindow W).C - 2)) δ)
 
 local notation "chosen[" u "]" => select_retainedStageSection hQ W s p b Kplus Kminus
   bplus bminus (0,c) u S hStage hIncoming hδ outgoing incoming

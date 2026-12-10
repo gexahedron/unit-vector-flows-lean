@@ -68,7 +68,7 @@ not a substitute for the final native-fibre attachment.
 
 ## Validation and status
 
-The expanded snapshot awaits full compilation. The earlier eight-root
+The expanded snapshot has not passed the complete check. The earlier eight-root
 snapshot `a12d704ca6acfa7f1b806e1fa334b091135061a1` was checked by
 [run 48540325453](https://github.com/gexahedron/unit-vector-flows-lean/actions/runs/48540325453),
 attempt 1, helper `7448ac2067c0d9d643cdb03e47f7547d2418c246`.
@@ -79,6 +79,26 @@ did not run. The repairs address the reported namespaces, missing direct
 import, compact-bound inference and explicit trace-plane expressions.
 No warning or audit requirement is weakened. This diagnostic failure
 cannot validate the expanded twelve-root snapshot.
+
+The twelve-root retry checked source
+`78d6c0da9a4f4a11bbcf5ff76661c645565c99e7` in
+[run 48546364632](https://github.com/gexahedron/unit-vector-flows-lean/actions/runs/48546364632),
+attempt 1, helper `43dddb0157f139a0fe6289edbdf6a63b94365eea`.
+All 32 dependency warmups passed again. `PrescribedNormalizer`, `Stationary`
+and `Weights` passed incremental checks. `FrameGauge`, `Index`,
+`SameCompactTube` and `NativeWeight` failed; the other five implementation
+roots were blocked. The fresh implementation checks and Audit did not run.
+The exact diagnostic guard, transport record and seven attempted owned-root
+logs are retained in `retry-feedback/`.
+
+The retry archive is artifact `16408011566`, 9,868,180 bytes, SHA256
+`fa4099c246c6777f8b776506e4bdf48f3fdb7ce9f37cba8399af70298a56ef86`.
+Its source-bound guard SHA256 is
+`aa88346277c26bd0b26adce10e0983712db03783cf9f0b9d4aa355bfc92d60fb`.
+The next source repairs make section-dependent binder expressions explicit,
+qualify namespace-sensitive constants and resolve operator-norm inference.
+They retain the same public mathematical statements and all audit gates;
+they require a new actual compiler check before acceptance.
 
 The complete 59-member diagnostic archive is artifact `16405526229`,
 4,924,176 bytes, SHA256

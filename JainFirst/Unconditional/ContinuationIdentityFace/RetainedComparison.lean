@@ -171,19 +171,30 @@ local notation "Datum" => retainedData hQ W p s b
 local notation "P₀" => originalHeightData hRef Up hUp a (∅, false)
 
 variable {forward : Bool}
-  (Kplus : Family G φ edge hRef Up hUp hR WB s a Datum forward)
-  (Kminus : Family G φ edge hRef Up hUp hR WB s a Datum (!forward))
+  (Kplus : Family G φ edge (Native.Slice.Block.productStructure_compatible (Dart E))
+    (manuscriptUpper hR edge) (manuscriptUpper_compatible hR edge) hR
+    (NativeCylindricalAdmissible.bufferedWindow W) s a (retainedData hQ W p s b) forward)
+  (Kminus : Family G φ edge (Native.Slice.Block.productStructure_compatible (Dart E))
+    (manuscriptUpper hR edge) (manuscriptUpper_compatible hR edge) hR
+    (NativeCylindricalAdmissible.bufferedWindow W) s a (retainedData hQ W p s b) (!forward))
   (bplus bminus : HilbertParameters) (c : Λ × Λ)
-  {input output : HamiltonianChord Datum
-    (NativeCylindricalSelectedComparison.movingLowerTrack G edge hRef Up hUp WB a forward chordStart)
+  {input output : HamiltonianChord (retainedData hQ W p s b)
+    (NativeCylindricalSelectedComparison.movingLowerTrack G edge
+      (Native.Slice.Block.productStructure_compatible (Dart E))
+      (manuscriptUpper hR edge) (manuscriptUpper_compatible hR edge)
+      (NativeCylindricalAdmissible.bufferedWindow W) a forward chordStart)
     (upperBrane edge hR s).support}
   (u₀ : ContinuationStrip
     (translatedData Kplus.family Kminus.family bplus bminus 0 c)
-    (lowerTrack G edge hRef Up hUp WB a forward 0)
+    (lowerTrack G edge (Native.Slice.Block.productStructure_compatible (Dart E))
+      (manuscriptUpper hR edge) (manuscriptUpper_compatible hR edge)
+      (NativeCylindricalAdmissible.bufferedWindow W) a forward 0)
     (fun _ ↦ (upperBrane edge hR s).support) input.val output.val)
   {r η δ : ℝ}
-  (sel : RetainedMemberSelection hQ W (profile_smooth WB forward 0 chordStart) p s b r η)
-  (hReg : RetainedProfileRegular hQ W (profile_smooth WB forward 0 chordStart) p s b sel δ)
+  (sel : RetainedMemberSelection hQ W
+    (profile_smooth (NativeCylindricalAdmissible.bufferedWindow W) forward 0 chordStart) p s b r η)
+  (hReg : RetainedProfileRegular hQ W
+    (profile_smooth (NativeCylindricalAdmissible.bufferedWindow W) forward 0 chordStart) p s b sel δ)
   (P : NativeSectionChosen hQ W s p b Kplus Kminus bplus bminus (0,c) u₀ δ)
 
 local notation "v" => zeroNeckOrdinaryStrip hQ W s p b Kplus Kminus bplus bminus c u₀

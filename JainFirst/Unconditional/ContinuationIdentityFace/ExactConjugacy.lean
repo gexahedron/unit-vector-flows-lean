@@ -94,7 +94,7 @@ private theorem selectionTube_ambientResidual_zero
         mfderiv I 𝓘(ℝ, W) i x (A.complexStructure.tangentEndomorphism (t, x) v))
     {z : Point} (hz : z ∈ openStrip) :
     tubeAmbientResidual Jt (selectionTube T) z (0 : E × E × E) = 0 := by
-  have hzc : z ∈ closedStrip := Ioo_subset_Icc_self hz
+  have hzc : z ∈ Floer.closedStrip := Ioo_subset_Icc_self hz
   have hn := stripClosed_mem_nhds hz
   have hτ : DifferentiableAt ℝ (selectionTube T) (z, (0 : E)) :=
     ((contDiffOn_selectionTube T u.smooth).contDiffAt
@@ -127,16 +127,17 @@ variable {P Q : Bool → ℝ → Submodule ℝ E}
 derivative of its actual frame matrix.  This extracts an existing
 geometric bound, with no new asymptotic or regularity assumption. -/
 theorem sectionFrame_firstJetBound :
-    ∃ K ≥ (0 : ℝ), ∀ z ∈ closedStrip,
-      ‖fderivWithin ℝ (stripMap F.matrix) closedStrip z‖ ≤ K := by
+    ∃ K ≥ (0 : ℝ), ∀ z ∈ Floer.closedStrip,
+      ‖fderivWithin ℝ (stripMap F.matrix) Floer.closedStrip z‖ ≤ K := by
   let χ := cobordismFixedBoundary_physicalFeatures i u.map F.matrix
   let p : CobordismFixedBoundaryFeatures E W →L[ℝ] (E →L[ℝ] W) :=
     (ContinuousLinearMap.snd ℝ W (E →L[ℝ] W)).comp
       (ContinuousLinearMap.snd ℝ ℝ (W × (E →L[ℝ] W)))
   have hχ := contDiffOn_cobordismFixedBoundary_physicalFeatures i u.map F u.smooth
   have hp : p ∘ χ = stripMap F.matrix := rfl
-  refine ⟨‖p‖ * ‖C.background‖, mul_nonneg (norm_nonneg _) (norm_nonneg _), fun z hz ↦ ?_⟩
-  have hb : ‖fderivWithin ℝ χ closedStrip z‖ ≤ ‖C.background‖ := by
+  refine ⟨‖p‖ * ‖C.background‖,
+    mul_nonneg (ContinuousLinearMap.opNorm_nonneg p) (norm_nonneg C.background), fun z hz ↦ ?_⟩
+  have hb : ‖fderivWithin ℝ χ Floer.closedStrip z‖ ≤ ‖C.background‖ := by
     have h := (norm_snd_le (C.background z)).trans (C.background.norm_coe_le_norm z)
     rw [C.background_exact z hz] at h
     exact h
@@ -145,7 +146,7 @@ theorem sectionFrame_firstJetBound :
   rw [← hp, hd.fderivWithin
     (JainFirst.Unconditional.CylindricalRegularity.Conjugacy.uniqueDiffOn_closedStrip z hz)]
   exact (ContinuousLinearMap.opNorm_comp_le _ _).trans
-    (mul_le_mul_of_nonneg_left hb (norm_nonneg _))
+    (mul_le_mul_of_nonneg_left hb (ContinuousLinearMap.opNorm_nonneg p))
 
 /-- The original coefficient symbols satisfy the exact product-rule
 conjugacy when the two physical coefficient constructions use the same
@@ -173,7 +174,7 @@ theorem centreSymbols_intertwine_ambientFrameGauge
   rw [hNormalize] at hσ'
   filter_upwards [hσ, hσ', openStrip_ae] with z hDz hDz' hz
   intro v
-  have hzc : z ∈ closedStrip := Ioo_subset_Icc_self hz
+  have hzc : z ∈ Floer.closedStrip := Ioo_subset_Icc_self hz
   have hn := stripClosed_mem_nhds hz
   obtain ⟨η, hη, hηjet⟩ := exists_smooth_pointJet z v
   let ζ : Point → E := fun w ↦ ambientFrameGauge F G w (η w)

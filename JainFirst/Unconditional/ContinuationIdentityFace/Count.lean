@@ -41,12 +41,12 @@ set_option maxRecDepth 4096
 variable (D : Type) [Fintype D]
 
 local notation "R²" => EuclideanSpace ℝ (Fin 2)
-local notation "Fibre" => ((ℂ × (R² × R²)) × (D → R²))
-local notation "Ambient" => CobordismFixedBoundaryAmbient (D → UnitSphere)
-local notation "Model" => (ModelWithCorners.prod
+local notation "Fibre" D:max => ((ℂ × (R² × R²)) × (D → R²))
+local notation "Ambient" D:max => CobordismFixedBoundaryAmbient (D → UnitSphere)
+local notation "Model" D:max => (ModelWithCorners.prod
   (ModelWithCorners.prod 𝓘(ℝ, ℂ) (ModelWithCorners.prod (𝓡 2) (𝓡 2)))
     (sphereProductModel D))
-local notation "nativeForm" =>
+local notation "nativeForm" D:max =>
   (JainFirst.Pairwise.GraphTrace.nativeLiftedCollarForm.prod (JainFirst.Floer.sphereProductForm D))
 
 local instance : Fact ((1 : ℝ≥0∞) ≤ 4) := ⟨by norm_num⟩
@@ -58,10 +58,10 @@ variable {B₀ B₁ H₀ H₁ N₀ N₁ : Type}
   [TopologicalSpace H₁] {I₁ : ModelWithCorners ℝ B₁ H₁} [I₁.Boundaryless]
   [TopologicalSpace N₀] [ChartedSpace H₀ N₀] [IsManifold I₀ ∞ N₀]
   [TopologicalSpace N₁] [ChartedSpace H₁ N₁] [IsManifold I₁ ∞ N₁]
-  (j₀ : SmoothEmbedding I₀ Model ∞ N₀ Ambient)
-  (j₁ : SmoothEmbedding I₁ Model ∞ N₁ Ambient)
-  {L₀ L₁ : Set Ambient} (hRange₀ : range j₀ = L₀) (hRange₁ : range j₁ = L₁)
-  {A : StripData nativeForm} {r η : ℝ}
+  (j₀ : SmoothEmbedding I₀ (Model D) ∞ N₀ (Ambient D))
+  (j₁ : SmoothEmbedding I₁ (Model D) ∞ N₁ (Ambient D))
+  {L₀ L₁ : Set (Ambient D)} (hRange₀ : range j₀ = L₀) (hRange₁ : range j₁ = L₁)
+  {A : StripData (nativeForm D)} {r η : ℝ}
   (selection : MixedStageCobordismRelativeUniformFamilySelection
     D j₀ j₁ hRange₀ hRange₁ A r η)
 
@@ -104,21 +104,33 @@ theorem stationary_levelIndex_zero_of_chainEnergyIndex
     exact_mod_cast hz
   omega
 
-local notation "family[" u "]" => CrossBlock.family D j₀ j₁ hRange₀ hRange₁ selection u
-local notation "lo[" u "]" => CrossBlock.lower_mem_range D j₀ hRange₀ u
-local notation "hi[" u "]" => CrossBlock.upper_mem_range D j₁ hRange₁ u
-local notation "planes[" u "]" =>
-  cobordismFixedBoundaryTracePlanes j₀ j₁ u.map family[u].frame.frame lo[u] hi[u]
-local notation "Target" => StripLp (E := Fibre) 4
+local notation "family[" D "," u "]" => CrossBlock.family D j₀ j₁ hRange₀ hRange₁ selection u
+local notation "lo[" D "," u "]" => CrossBlock.lower_mem_range D j₀ hRange₀ u
+local notation "hi[" D "," u "]" => CrossBlock.upper_mem_range D j₁ hRange₁ u
+local notation "planes[" D "," u "]" =>
+  cobordismFixedBoundaryTracePlanes j₀ j₁ u.map family[D,u].frame.frame lo[D,u] hi[D,u]
+local notation "Target" D:max => StripLp (E := Fibre D) 4
 
 section OneSolution
 
 variable {input output : HamiltonianChord A L₀ L₁} (u : Strip A input output)
   {δ : ℝ}
-  (C : CobordismFixedBoundarySpatialSectionData A family[u].tube δ planes[u])
+  (C : CobordismFixedBoundarySpatialSectionData A
+    (CrossBlock.family D j₀ j₁ hRange₀ hRange₁ selection u).tube δ
+    (cobordismFixedBoundaryTracePlanes j₀ j₁ u.map
+      (CrossBlock.family D j₀ j₁ hRange₀ hRange₁ selection u).frame.frame
+      (CrossBlock.lower_mem_range D j₀ hRange₀ u)
+      (CrossBlock.upper_mem_range D j₁ hRange₁ u)))
   (hC : MixedStageCobordismRelativeUniformWeightCertificate D j₀ j₁ u
-    family[u].frame lo[u] hi[u] family[u].reference C)
-  (L : StripW1p δ planes[u] 4 →L[ℝ] Target)
+    (CrossBlock.family D j₀ j₁ hRange₀ hRange₁ selection u).frame
+    (CrossBlock.lower_mem_range D j₀ hRange₀ u)
+    (CrossBlock.upper_mem_range D j₁ hRange₁ u)
+    (CrossBlock.family D j₀ j₁ hRange₀ hRange₁ selection u).reference C)
+  (L : StripW1p δ
+    (cobordismFixedBoundaryTracePlanes j₀ j₁ u.map
+      (CrossBlock.family D j₀ j₁ hRange₀ hRange₁ selection u).frame.frame
+      (CrossBlock.lower_mem_range D j₀ hRange₀ u)
+      (CrossBlock.upper_mem_range D j₁ hRange₁ u)) 4 →L[ℝ] Target D)
   (hId : L = C.linearization) (hOnto : Surjective L)
 
 /-- Zero actual state index characterizes precisely the stationary
@@ -155,11 +167,23 @@ section EntireFibre
 
 variable {input output : HamiltonianChord A L₀ L₁} {δ : ℝ}
   (C : ∀ u : Strip A input output,
-    CobordismFixedBoundarySpatialSectionData A family[u].tube δ planes[u])
+    CobordismFixedBoundarySpatialSectionData A
+      (CrossBlock.family D j₀ j₁ hRange₀ hRange₁ selection u).tube δ
+      (cobordismFixedBoundaryTracePlanes j₀ j₁ u.map
+        (CrossBlock.family D j₀ j₁ hRange₀ hRange₁ selection u).frame.frame
+        (CrossBlock.lower_mem_range D j₀ hRange₀ u)
+        (CrossBlock.upper_mem_range D j₁ hRange₁ u)))
   (hC : ∀ u : Strip A input output,
     MixedStageCobordismRelativeUniformWeightCertificate D j₀ j₁ u
-      family[u].frame lo[u] hi[u] family[u].reference (C u))
-  (L : ∀ u : Strip A input output, StripW1p δ planes[u] 4 →L[ℝ] Target)
+      (CrossBlock.family D j₀ j₁ hRange₀ hRange₁ selection u).frame
+      (CrossBlock.lower_mem_range D j₀ hRange₀ u)
+      (CrossBlock.upper_mem_range D j₁ hRange₁ u)
+      (CrossBlock.family D j₀ j₁ hRange₀ hRange₁ selection u).reference (C u))
+  (L : ∀ u : Strip A input output, StripW1p δ
+    (cobordismFixedBoundaryTracePlanes j₀ j₁ u.map
+      (CrossBlock.family D j₀ j₁ hRange₀ hRange₁ selection u).frame.frame
+      (CrossBlock.lower_mem_range D j₀ hRange₀ u)
+      (CrossBlock.upper_mem_range D j₁ hRange₁ u)) 4 →L[ℝ] Target D)
   (hId : ∀ u, L u = (C u).linearization)
   (hOnto : ∀ u, Surjective (L u))
 
@@ -195,11 +219,11 @@ theorem existsUnique_actualIndexZero_stationary
     (hEI : RelativeChainEnergyIndex D j₀ j₁ hRange₀ hRange₁ selection)
     (x : HamiltonianChord A L₀ L₁) {δ : ℝ}
     (C : ∀ u : Strip A x x,
-      CobordismFixedBoundarySpatialSectionData A family[u].tube δ planes[u])
+      CobordismFixedBoundarySpatialSectionData A family[D,u].tube δ planes[D,u])
     (hC : ∀ u : Strip A x x,
       MixedStageCobordismRelativeUniformWeightCertificate D j₀ j₁ u
-        family[u].frame lo[u] hi[u] family[u].reference (C u))
-    (L : ∀ u : Strip A x x, StripW1p δ planes[u] 4 →L[ℝ] Target)
+        family[D,u].frame lo[D,u] hi[D,u] family[D,u].reference (C u))
+    (L : ∀ u : Strip A x x, StripW1p δ planes[D,u] 4 →L[ℝ] Target D)
     (hId : ∀ u, L u = (C u).linearization)
     (hOnto : ∀ u, Surjective (L u)) :
     ∃! u : Strip A x x, (L u).index = 0 := by
