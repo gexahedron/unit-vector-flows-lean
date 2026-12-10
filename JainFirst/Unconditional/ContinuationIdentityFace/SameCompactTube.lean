@@ -21,7 +21,7 @@ open scoped BoundedContinuousFunction ContDiff ENNReal Manifold ZeroAtInfty
 
 namespace JainFirst.Unconditional.ContinuationIdentityFace
 
-open Floer Pairwise NativeInterface.V2
+open Floer JainFirst.Pairwise NativeInterface.V2
 open JainFirst.Unconditional.RelativeIdentityRegularity
 open JainFirst.Unconditional.CylindricalRegularity.Conjugacy
 

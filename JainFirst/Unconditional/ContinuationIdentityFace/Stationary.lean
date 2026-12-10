@@ -2,6 +2,7 @@ module
 
 public import JainFirst.Unconditional.CrossBlock.Energy.PairReduction
 public import JainFirst.Unconditional.CylindricalAlignedMembers.FredholmStatements
+public import JainFirst.Unconditional.CylindricalAlignedMembers.Readback
 public import JainFirst.Pairwise.CylindricalGraphFredholmTransversality
 
 /-!

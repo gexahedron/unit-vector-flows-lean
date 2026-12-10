@@ -56,6 +56,11 @@ with the autonomous class of that same square, in the original labels.
 It proves zero full class and original installed coefficient one. This
 is included in the final equal-chord count theorem for the same edge units.
 
+The final `selectedNativeIdentity_*` corollaries specialize the result to
+exactly the existing `select_retainedStageSection`, with its original
+selection windows, selected stage regularity and end-rate witnesses.
+These exports contain no supplied packet-family or target-index premise.
+
 The earlier `Selected.lean` stronger-existence theorem remains a separate
 intermediate result. The final count does not use it or select a replacement
 packet. Likewise the generic supplied-operator results in `Count.lean` are
@@ -63,13 +68,27 @@ not a substitute for the final native-fibre attachment.
 
 ## Validation and status
 
-At this checkpoint the new roots are uncompiled. The earlier eight-root
-snapshot `a12d704ca6acfa7f1b806e1fa334b091135061a1` is being checked by
-[run 48540325453](https://github.com/gexahedron/unit-vector-flows-lean/actions/runs/48540325453).
-That run cannot validate the expanded twelve-root snapshot.
+The expanded snapshot awaits full compilation. The earlier eight-root
+snapshot `a12d704ca6acfa7f1b806e1fa334b091135061a1` was checked by
+[run 48540325453](https://github.com/gexahedron/unit-vector-flows-lean/actions/runs/48540325453),
+attempt 1, helper `7448ac2067c0d9d643cdb03e47f7547d2418c246`.
+All 32 dependency warmups passed. `PrescribedNormalizer` and `Weights`
+passed incremental checks. `FrameGauge`, `Index` and `Stationary` failed;
+the other owned roots were blocked by those imports and the fresh Audit
+did not run. The repairs address the reported namespaces, missing direct
+import, compact-bound inference and explicit trace-plane expressions.
+No warning or audit requirement is weakened. This diagnostic failure
+cannot validate the expanded twelve-root snapshot.
+
+The complete 59-member diagnostic archive is artifact `16405526229`,
+4,924,176 bytes, SHA256
+`dde1243eedb7e808d44570191cb7e8cbff078dbe7283272ee2cdff66c9b02559`.
+The failed run also published a source-qualified native progress checkpoint;
+successful dependency progress may be reused after qualification, while
+the final owned roots and Audit still require fresh checks.
 
 The contribution manifest and Audit now cover all twelve implementation
-origins, 66 public theorem/definition heads and six expanded definitions.
+origins, 70 public theorem/definition heads and six expanded definitions.
 The runtime audit dynamically includes all private and generated declarations
 from those actual origins and checks recursive axioms against the standard
 three. These are intended audit requirements, not claimed runtime results.

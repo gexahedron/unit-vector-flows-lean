@@ -14,6 +14,9 @@ uniqueness. Intermediate count lemmas isolate an explicit index bridge;
 the final theorems discharge it for every originally supplied native
 packet using exact operator conjugacy and the actual transverse test
 profiles. They do not choose an analytic section or a replacement index.
+The final exports specialize this result to the already installed
+`select_retainedStageSection`, with its original retained windows and
+spectral witnesses, so no supplied packet hypothesis remains there.
 -/
 
 @[expose] public noncomputable section
@@ -347,5 +350,67 @@ theorem retainedNativeIndexZero_existsUnique_with_weight
   intro u
   exact retainedNativeSection_index_zero_iff_stationary hQ W s p b
     Kplus Kminus bplus bminus c u selection hReg (P u) hIncoming
+
+section OriginalSelector
+
+variable {δ : ℝ} (S : RetainedSelectionWindows hQ W p δ)
+  (hStage : SelectedStageParameterRegular hQ W S s b)
+  (hIncoming : forward = false → edge ∉ s) (hδ : 0 ≤ δ)
+  (outgoing : EdgeMemberSpectralRateWeight hQ W s
+    (contDiff_cylindricalTestProfile (WB).H ((WB).C + 1)) δ)
+  (incoming : EdgeMemberSpectralRateWeight hQ W s
+    (contDiff_cylindricalTestProfile (WB).H (-(WB).C - 2)) δ)
+
+local notation "chosen[" u "]" => select_retainedStageSection hQ W s p b Kplus Kminus
+  bplus bminus (0,c) u S hStage hIncoming hδ outgoing incoming
+
+/-- The derivative of the existing retained selector has index zero
+exactly on stationary native solutions. The proof uses the original
+S.outSelect or S.inSelect through the existing profile transport. -/
+theorem selectedNativeIdentity_index_zero_iff_stationary (u : Native[input,output]) :
+    chosen[u].stateDerivative.index = 0 ↔ ¬ ordinary[u].Nonstationary := by
+  obtain ⟨r, η, selection, hReg⟩ :=
+    exists_startingProfileRegular hQ W s p b S hStage hIncoming
+  exact retainedNativeSection_index_zero_iff_stationary hQ W s p b
+    Kplus Kminus bplus bminus c u selection hReg chosen[u] hIncoming
+
+/-- The complete native index-zero fibre for the original installed
+selector is a subsingleton at its original weight and relative parameter. -/
+theorem selectedNativeIdentity_fibre_subsingleton :
+    Subsingleton {u : Native[input,output] // chosen[u].stateDerivative.index = 0} := by
+  apply nativeIndexZero_fibre_subsingleton hQ W s p b Kplus Kminus bplus bminus c
+    (fun u ↦ chosen[u].stateDerivative.index)
+  intro u hIndex
+  exact (selectedNativeIdentity_index_zero_iff_stationary hQ W s p b
+    Kplus Kminus bplus bminus c S hStage hIncoming hδ outgoing incoming u).1 hIndex
+
+/-- Distinct complete original chords have no index-zero solution for
+the existing retained joint-section selector itself. -/
+theorem selectedNativeIdentity_fibre_isEmpty_of_ne (hne : input ≠ output) :
+    IsEmpty {u : Native[input,output] // chosen[u].stateDerivative.index = 0} := by
+  apply nativeIndexZero_fibre_isEmpty_of_ne hQ W s p b Kplus Kminus bplus bminus c
+    (fun u ↦ chosen[u].stateDerivative.index) ?_ hne
+  intro u hIndex
+  exact (selectedNativeIdentity_index_zero_iff_stationary hQ W s p b
+    Kplus Kminus bplus bminus c S hStage hIncoming hδ outgoing incoming u).1 hIndex
+
+/-- The installed original selector counts precisely the stationary
+strip for every equal pair of full chords, with its exact original
+relative continuation character equal to one. No packet, frame,
+normalization, weight or endpoint is reselected. -/
+theorem selectedNativeIdentity_existsUnique_with_weight
+    {K : Type} [Field K] (f : E → Kˣ) (x : Chords) :
+    ∃ u : Native[x,x], chosen[u].stateDerivative.index = 0 ∧
+      (∀ v : Native[x,x], chosen[v].stateDerivative.index = 0 → v = u) ∧
+      (∀ z : ChordInterval × ChordInterval, u.map z = x.val z.2) ∧
+      installedContinuationWeight G φ edge hRef Up hUp hR s a f
+        (relativeStripCoefficientView G edge hRef Up hUp hR WB s a forward 0 u) = 1 := by
+  apply nativeIndexZero_existsUnique_with_weight hQ W s p b Kplus Kminus
+    bplus bminus c f x (fun u ↦ chosen[u].stateDerivative.index)
+  intro u
+  exact selectedNativeIdentity_index_zero_iff_stationary hQ W s p b
+    Kplus Kminus bplus bminus c S hStage hIncoming hδ outgoing incoming u
+
+end OriginalSelector
 
 end JainFirst.Unconditional.ContinuationIdentityFace

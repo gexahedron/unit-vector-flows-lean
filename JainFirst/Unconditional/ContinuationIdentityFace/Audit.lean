@@ -113,8 +113,12 @@ run_cmd do
     (`JainFirst.Unconditional.ContinuationIdentityFace.nativeIndexZero_existsUnique_with_weight, `JainFirst.Unconditional.ContinuationIdentityFace.NativeCount, "theorem"),
     (`JainFirst.Unconditional.ContinuationIdentityFace.retainedNativeIndexZero_fibre_subsingleton, `JainFirst.Unconditional.ContinuationIdentityFace.NativeCount, "theorem"),
     (`JainFirst.Unconditional.ContinuationIdentityFace.retainedNativeIndexZero_fibre_isEmpty_of_ne, `JainFirst.Unconditional.ContinuationIdentityFace.NativeCount, "theorem"),
-    (`JainFirst.Unconditional.ContinuationIdentityFace.retainedNativeIndexZero_existsUnique_with_weight, `JainFirst.Unconditional.ContinuationIdentityFace.NativeCount, "theorem")]
-  unless owners.size == 12 && required.size == 66 do
+    (`JainFirst.Unconditional.ContinuationIdentityFace.retainedNativeIndexZero_existsUnique_with_weight, `JainFirst.Unconditional.ContinuationIdentityFace.NativeCount, "theorem"),
+    (`JainFirst.Unconditional.ContinuationIdentityFace.selectedNativeIdentity_index_zero_iff_stationary, `JainFirst.Unconditional.ContinuationIdentityFace.NativeCount, "theorem"),
+    (`JainFirst.Unconditional.ContinuationIdentityFace.selectedNativeIdentity_fibre_subsingleton, `JainFirst.Unconditional.ContinuationIdentityFace.NativeCount, "theorem"),
+    (`JainFirst.Unconditional.ContinuationIdentityFace.selectedNativeIdentity_fibre_isEmpty_of_ne, `JainFirst.Unconditional.ContinuationIdentityFace.NativeCount, "theorem"),
+    (`JainFirst.Unconditional.ContinuationIdentityFace.selectedNativeIdentity_existsUnique_with_weight, `JainFirst.Unconditional.ContinuationIdentityFace.NativeCount, "theorem")]
+  unless owners.size == 12 && required.size == 70 do
     throwError "Identity-face source/public-head inventory changed"
   let contractDefinitions : Array Name := #[`JainFirst.Unconditional.ContinuationIdentityFace.ambientFrameGauge, `JainFirst.Unconditional.ContinuationIdentityFace.ambientFrameFibreMap, `JainFirst.Unconditional.ContinuationIdentityFace.ambientFrames_sourceEquiv, `JainFirst.Unconditional.ContinuationIdentityFace.zeroNeckNativeStrip, `JainFirst.Unconditional.ContinuationIdentityFace.zeroNeckStripEquiv, `JainFirst.Unconditional.ContinuationIdentityFace.zeroNeckNativeStationary]
   let kindOf : ConstantInfo → String := fun info ↦ match info with

@@ -27,7 +27,7 @@ open scoped ContDiff ENNReal Manifold
 
 namespace JainFirst.Unconditional.ContinuationIdentityFace
 
-open Floer Pairwise NativeInterface.V2
+open Floer JainFirst.Pairwise NativeInterface.V2
 open JainFirst.Native.StripAnalysis
 open JainFirst.Native.Slice.Block
 
@@ -49,6 +49,7 @@ variable {E W H M : Type}
   {i : SmoothEmbedding I 𝓘(ℝ, W) ∞ M W} {u : C(Square, M)}
   (F G : CobordismFixedBoundaryAmbientFrame i u)
 
+omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ W] in
 /-- A physical ambient frame is injective at every original point. -/
 theorem ambientFrame_matrix_injective (q : Square) :
     Injective (F.matrix q) := by
@@ -109,12 +110,12 @@ theorem exists_ambientFrameGauge_firstJetBound
   have hValue : Continuous (Φ ∘ a) := hΦ.continuousOn.comp_continuous ha haU
   have hDerivative : Continuous ((fderiv ℝ Φ) ∘ a) :=
     (hΦ.continuousOn_fderiv_of_isOpen hU (by simp)).comp_continuous ha haU
-  obtain ⟨C, hC⟩ := (isCompact_range hValue).isBounded.exists_norm_le
-  obtain ⟨D, hD⟩ := (isCompact_range hDerivative).isBounded.exists_norm_le
+  obtain ⟨C, hC⟩ := isCompact_univ.exists_bound_of_continuousOn hValue.continuousOn
+  obtain ⟨D, hD⟩ := isCompact_univ.exists_bound_of_continuousOn hDerivative.continuousOn
   have hC0 : 0 ≤ C := (norm_nonneg (Φ (a (chordStart, chordStart)))).trans
-    (hC _ (mem_range_self _))
+    (hC _ (mem_univ _))
   have hD0 : 0 ≤ D := (norm_nonneg (fderiv ℝ Φ (a (chordStart, chordStart)))).trans
-    (hD _ (mem_range_self _))
+    (hD _ (mem_univ _))
   refine ⟨C + D * (KF + KG), by positivity, fun z hz ↦ ?_⟩
   have hzC : z ∈ closedStrip := Ioo_subset_Icc_self hz
   have hn := stripClosed_mem_nhds hz
@@ -143,8 +144,8 @@ theorem exists_ambientFrameGauge_firstJetBound
   have hBound : ‖fderiv ℝ (ambientFrameGauge F G) z‖ ≤ D * (KF + KG) := by
     rw [hd]
     exact (ContinuousLinearMap.opNorm_comp_le _ _).trans
-      (mul_le_mul (hD _ (mem_range_self q)) hPair (norm_nonneg _) hD0)
-  exact add_le_add (hC _ (mem_range_self q)) hBound
+      (mul_le_mul (hD q (mem_univ q)) hPair (norm_nonneg _) hD0)
+  exact add_le_add (hC q (mem_univ q)) hBound
 
 section BoundaryPlanes
 
@@ -159,12 +160,13 @@ variable {B₀ B₁ H₀ H₁ N₀ N₁ : Type}
   (h₀ : ∀ s, u (s, chordStart) ∈ range j₀)
   (h₁ : ∀ s, u (s, chordFinish) ∈ range j₁)
 
-local notation "P" => cobordismFixedBoundaryTracePlanes j₀ j₁ u F.frame h₀ h₁
-local notation "Q" => cobordismFixedBoundaryTracePlanes j₀ j₁ u G.frame h₀ h₁
-
 theorem ambientFrameGauge_mapsPlanes (s : ℝ) :
-    MapsTo (ambientFrameGauge F G (s, 0)) (P false s) (Q false s) ∧
-      MapsTo (ambientFrameGauge F G (s, 1)) (P true s) (Q true s) := by
+    MapsTo (ambientFrameGauge F G (s, 0))
+        (cobordismFixedBoundaryTracePlanes j₀ j₁ u F.frame h₀ h₁ false s)
+        (cobordismFixedBoundaryTracePlanes j₀ j₁ u G.frame h₀ h₁ false s) ∧
+      MapsTo (ambientFrameGauge F G (s, 1))
+        (cobordismFixedBoundaryTracePlanes j₀ j₁ u F.frame h₀ h₁ true s)
+        (cobordismFixedBoundaryTracePlanes j₀ j₁ u G.frame h₀ h₁ true s) := by
   have hStart : chordParameter (0 : ℝ) = chordStart := Subtype.ext (by norm_num [projIcc])
   have hFinish : chordParameter (1 : ℝ) = chordFinish := Subtype.ext (by norm_num [projIcc])
   constructor
@@ -193,9 +195,9 @@ variable
 
 /-- The change between the supplied physical frames acts on the exact
 completed weighted state spaces and their original boundary planes. -/
-def ambientFrameFibreMap : StripFibreMap P Q := by
-  let KF := hF.choose
-  let KG := hG.choose
+def ambientFrameFibreMap : StripFibreMap
+    (cobordismFixedBoundaryTracePlanes j₀ j₁ u F.frame h₀ h₁)
+    (cobordismFixedBoundaryTracePlanes j₀ j₁ u G.frame h₀ h₁) := by
   have hBounds := exists_ambientFrameGauge_firstJetBound F G
     hF.choose_spec.1 hG.choose_spec.1 hF.choose_spec.2 hG.choose_spec.2
   let B := hBounds.choose
@@ -219,7 +221,9 @@ def ambientFrameFibreMap : StripFibreMap P Q := by
 /-- The exact continuous linear equivalence includes both derivative
 slots of the raw weighted Sobolev completion. -/
 def ambientFrames_sourceEquiv (δ : ℝ) (hδ : 0 ≤ δ)
-    (p : ℝ≥0∞) [Fact (1 ≤ p)] : StripW1p δ P p ≃L[ℝ] StripW1p δ Q p :=
+    (p : ℝ≥0∞) [Fact (1 ≤ p)] :
+    StripW1p δ (cobordismFixedBoundaryTracePlanes j₀ j₁ u F.frame h₀ h₁) p ≃L[ℝ]
+      StripW1p δ (cobordismFixedBoundaryTracePlanes j₀ j₁ u G.frame h₀ h₁) p :=
   (ambientFrameFibreMap F G j₀ j₁ h₀ h₁ hF hG).sourceEquiv
     (ambientFrameFibreMap G F j₀ j₁ h₀ h₁ hG hF)
     (Eventually.of_forall (by

@@ -1,0 +1,88 @@
+# Identity-face count: source and original-contract review
+
+Date: 2026-12-10. Claim: [#260](https://github.com/gexahedron/unit-vector-flows-lean/issues/260).
+Action: `continuation-homotopies--identity-face-count`, manuscript §3.1.
+
+**Status: source review only; the reviewed 12-root snapshot has not passed the complete Lean build or runtime audit.** This document does not authorize a blueprint status change or assert that the original action is accepted. It records the source-level contract, exact source identities, and requirements for acceptance.
+
+The checkout base was `09692e7ad331ea1e78cf343b74824940234fcf71`. The blobs below bind the reviewed later working-tree revisions without assuming the SHA of their forthcoming checkpoint. In particular, they include the four direct original-selector corollaries and the source repairs prompted by the first compiler diagnostics.
+
+## Original statement and final exports
+
+The original action asks for the native index-zero identity fibre for every ordered pair of complete original chords, at the retained common weight. Different chords have no such solution. An equal pair has exactly the stationary strip, whose actual native continuation weight is one. The review found no source-level weakening of that statement.
+
+All names in this table are in `JainFirst.Unconditional.ContinuationIdentityFace`.
+
+| Original obligation | Source-level result |
+| --- | --- |
+| Use the entire native zero-neck fibre, with its two full endpoint paths | `zeroNeckStripEquiv` supplies inverse conversions between native identity solutions and ordinary strips, preserving the map and endpoints. |
+| Read index from the actual original selected joint section | `retainedNativeSection_fredholm_index` compares an arbitrary compliant supplied packet's literal `stateDerivative` to the ordinary full index. The final four `selectedNativeIdentity_*` corollaries specialize it to the unchanged `select_retainedStageSection`. |
+| Exclude nonstationary index-zero solutions | `selectedNativeIdentity_index_zero_iff_stationary` derives classification from ordinary all-strip regularity and the actual derivative comparison. |
+| No index-zero solution between different complete chords | `selectedNativeIdentity_fibre_isEmpty_of_ne` concerns the full native fibre and complete `HamiltonianChord` equality. |
+| At most one index-zero solution for any fixed endpoint pair | `selectedNativeIdentity_fibre_subsingleton` supplies uniqueness as equality of native strips. |
+| One stationary solution for equal complete chords, with original coefficient one | `selectedNativeIdentity_existsUnique_with_weight` gives existence, index zero, uniqueness, the map `u.map z = x.val z.2`, and the literal `installedContinuationWeight` of the original `relativeStripCoefficientView` equal to one. |
+
+The direct selector corollaries take precisely the original retained selection windows `S`, the selected stage regularity `hStage`, the retained nonnegative weight, and the original outgoing/incoming spectral-rate witnesses. They introduce neither an arbitrary replacement packet nor a supplied index equality. They preserve the original `Kplus`, `Kminus`, their Hamiltonian parameters, the relative parameter `c`, the retained datum, and both endpoint paths. They hold for every `c`, hence for the retained choice required by the action.
+
+The condition `forward = false → edge ∉ s` is the domain of the existing incoming-profile selector. The action already concerns proper stages `edge ∉ s`, including the empty stage, so this is not an additional geometric restriction.
+
+## Actual derivative comparison and witness preservation
+
+The old zero-neck producer proved the identity derivative equality locally but exported only a packet and surjectivity. That existential did not retain the equality. The proof here does not try to recover discarded information from `Classical.choose`, and it does not replace the old selector by a new choice with a stronger specification.
+
+Instead, `RetainedComparison.lean` works for any supplied `NativeSectionChosen` with its existing physical readout properties. At neck zero, its reference map is the same ordinary strip. Its original frame, compact tube, trace planes, raw spatial tube, and physical first-jet bound are retained. `PrescribedNormalizer.lean` constructs an auxiliary ordinary section on that compact tube, using the original certified section's normalization. `SameCompactTube.lean` derives equality between the supplied packet's actual state derivative and this auxiliary linearization from the literal off-shell residual on the dense smooth core. The bare-plane wrappers avoid changing or recasting the selected operator in the public conclusion.
+
+`FrameGauge.lean` constructs inverse bounded changes of physical frame on the full weighted raw first jets. `ExactConjugacy.lean` proves the product-rule residual intertwining for the two actual linearizations; it uses the original zero-Hamiltonian strip equation and the same normalization. The auxiliary section is then Fredholm with the same index as the original ordinary certified section. No target Fredholmness, target index formula, or numerical index equality is assumed. The reference-frame bound is obtained from the supplied physical feature bound, and the ordinary-frame bound from its actual section background.
+
+Ordinary all-strip regularity and the established nonzero translation-kernel argument then exclude nonstationary index zero. The retained outgoing/incoming stationary-index results handle the converse. The coefficient computation identifies the original relative coefficient view with the autonomous class of the same map, proves that stationary class zero, and evaluates the installed original character at zero.
+
+The generic implications in `Count.lean`, and the strengthened alternative existence theorem in `Selected.lean`, are useful auxiliary results. They are not the evidence for closing the full original action. The final evidence must use the direct existing-selector exports in `NativeCount.lean` and their actual derivative/weight dependencies.
+
+## Chosen-proof prerequisites
+
+After complete source-qualified compilation and independent runtime review, the source-level proof supports marking this action **Formalized**, with its statement and assumptions kept verbatim and its active dependencies revised to the actual proof. No unconstructed geometric input was found for this count itself.
+
+| Established input | Exact role in the proof |
+| --- | --- |
+| `cylindrical-test-curves--all-strip-regularity` | Supplies the retained original selections and all-strip regularity at the selected stage parameters; includes stationary regularity transitively. |
+| `cylindrical-test-curves--selected-comparison-endpoints` | Supplies the two original opposite moving comparison families with the retained endpoint datum and supports. |
+| `continuation-analysis--parameter-data` | Supplies the original relative round-trip datum and its exact zero-neck identity. |
+| `continuation-analysis--common-weight` | Supplies the retained common weight and both-profile spectral/rate witnesses on the original proper stages. |
+| `capped-weights--continuation-moving-track-labels` | Supplies the actual relative coefficient view and common original moving labels. |
+| `cylindrical-comparison--autonomous-continuation-weights` | Identifies/evaluates the installed coefficient for the autonomous identity map. |
+
+These nodes are recorded as `proved` in the reviewed blueprint. The source chain was also checked: `movingRelativeContinuation_fullEndJets_of_retainedRates` consumes the two exact retained rate witnesses and the original comparison families; `exists_movingRelative_nativeContinuationSection` constructs the physical readout packet; and `SelectedIdentityAdoption.select_retainedStageSection` is the existing concrete selector consumed by the new corollaries.
+
+Thus the new count proof does not assume the open general parameter-Fredholm theorem, a finite continuation operator, or the remaining native open-neighborhood/homeomorphism realization in the larger parameter-sections action. The physical section construction needed here is already concrete. The old identity-face-regularity prerequisite is also unnecessary for this proof: the actual derivative comparison and ordinary regularity derive the needed index statements inside this contribution. This assessment concerns this one action, not an unconditional proof of the whole Jain conjecture.
+
+## Exact reviewed sources
+
+All files below are under `JainFirst/Unconditional/ContinuationIdentityFace/`. The public-head counts are the source inventory checked against the manifest and Audit; they are not yet runtime declaration counts.
+
+| File | Git blob | Required public heads |
+| --- | --- | ---: |
+| `Index.lean` | `696f6bc6558c034a7488dce026d6584da442d86b` | 8 |
+| `Stationary.lean` | `ff8d6f00cb097ecc04d9b12565b5a59468110325` | 3 |
+| `Weights.lean` | `c6b3a8a95cd83e4c941a5d961ec7efb04ff0dc36` | 3 |
+| `Count.lean` | `b7fe337494e4922ded946e25f28d77c43dbf9487` | 7 |
+| `Selected.lean` | `54e2109ce9aceb7494219047463b81a0c3f0c6c0` | 1 |
+| `FrameGauge.lean` | `285b492884ba7716d8e3fbc8aa710f69bd136d5e` | 12 |
+| `ExactConjugacy.lean` | `cc66417fce7f075a86a31eeb361ce44581ae8742` | 4 |
+| `PrescribedNormalizer.lean` | `61a58b9f8bf0902ebf1a8d49d694d79160873506` | 1 |
+| `SameCompactTube.lean` | `77d5336f285cd80bcd43afef0f14d89770d38555` | 4 |
+| `RetainedComparison.lean` | `cb7ccd7244b30dfc4fe608c680321d3a48f8c1cf` | 3 |
+| `NativeWeight.lean` | `cca80c25fe5fa414f85b7ab56ff84833f4ccb444` | 3 |
+| `NativeCount.lean` | `3927f2c424e8084e57d3eea2dd86c86d12dd4f12` | 21 |
+| `Audit.lean` | `024fe3c1852e87885e00896a1ae5ae61d03ed17a` | audit |
+
+The manifest is `ci/lean/contributions/identity-face-count-20261210-969b.json`: 12 implementation roots and one audit, for exactly the claimed action. The checked source inventory is 70 distinct public heads: 64 theorems and six definitions. The four direct selector theorems are included.
+
+## Runtime requirements and review limits
+
+Audit's source requires all 12 actual module origins, verifies every required exported head's declaration kind and actual owner, prints complete closed elaborated public types, and expands the bodies of all six contract definitions. It rejects omitted renderings. It dynamically enumerates every declaration owned by each implementation module, including private and generated declarations, and recursively collects axioms. The only permitted axioms are `propext`, `Classical.choice`, and `Quot.sound`.
+
+Acceptance still requires a successful fresh build of every owned root and Audit from the exact published source, with source-qualified dependency reuse; review of all 70 elaborated public contracts and six expanded bodies; and an independent inspection of the exhaustive runtime origin/axiom records. A successful cache restore or dependency warmup is not acceptance. Any later change to a listed source blob requires a renewed binding and review of the affected contract.
+
+The first hosted run, [48540325453, attempt 1](https://github.com/gexahedron/unit-vector-flows-lean/actions/runs/48540325453), compiled an earlier eight-root source snapshot `a12d704ca6acfa7f1b806e1fa334b091135061a1` under workflow head `7448ac2067c0d9d643cdb03e47f7547d2418c246`. It returned real source diagnostics; it does not validate this expanded snapshot. The present blobs include source repairs, which remain unverified until the next run. The imported peer identity-section work was taken from immutable PR #205 head `59d68d1204d8a9b14ea2dfcc15f7a0ca7f667e74`; its source qualification and acceptance must also be preserved in the final evidence.
+
+This review was performed by the frontier-audit collaborator separately from the final count/selector assembly. The reviewer authored `Index.lean`, `FrameGauge.lean`, `ExactConjugacy.lean`, and `SameCompactTube.lean`, so this document is not an independent review of those four implementations. Independent original-contract and runtime review remains required for the complete contribution. No paper correction was indicated by this source review; compiler errors or a later contract discrepancy must be reported before acceptance.

@@ -26,7 +26,8 @@ open scoped BigOperators ContDiff ENNReal Manifold
 
 namespace JainFirst.Unconditional.ContinuationIdentityFace
 
-open Floer Floer.V4 Analysis NativeInterface.V2 Pairwise
+open JainFirst.Floer JainFirst.Floer.V4 JainFirst.Analysis JainFirst.NativeInterface.V2
+  JainFirst.Pairwise JainFirst.Pairwise.GraphTrace
 open JainFirst.Native.StripAnalysis
 open JainFirst.Unconditional.CrossBlock
 
@@ -45,7 +46,8 @@ local notation "Ambient" => CobordismFixedBoundaryAmbient (D → UnitSphere)
 local notation "Model" => (ModelWithCorners.prod
   (ModelWithCorners.prod 𝓘(ℝ, ℂ) (ModelWithCorners.prod (𝓡 2) (𝓡 2)))
     (sphereProductModel D))
-local notation "nativeForm" => (nativeLiftedCollarForm.prod (sphereProductForm D))
+local notation "nativeForm" =>
+  (JainFirst.Pairwise.GraphTrace.nativeLiftedCollarForm.prod (JainFirst.Floer.sphereProductForm D))
 
 local instance : Fact ((1 : ℝ≥0∞) ≤ 4) := ⟨by norm_num⟩
 

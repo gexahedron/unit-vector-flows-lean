@@ -21,7 +21,7 @@ open scoped ContDiff ENNReal Manifold
 
 namespace JainFirst.Unconditional.ContinuationIdentityFace
 
-open Floer Floer.V4 Pairwise NativeInterface.V2
+open Floer Floer.V4 JainFirst.Pairwise NativeInterface.V2
 open JainFirst.Native.StripAnalysis
 open JainFirst.Native.Slice.Block
 open JainFirst.Unconditional.CylindricalRegularity.Conjugacy
@@ -142,7 +142,8 @@ theorem sectionFrame_firstJetBound :
     exact h
   have hd := p.hasFDerivAt.comp_hasFDerivWithinAt z
     ((hχ.differentiableOn (by simp) z hz).hasFDerivWithinAt)
-  rw [← hp, hd.fderivWithin (uniqueDiffOn_closedStrip z hz)]
+  rw [← hp, hd.fderivWithin
+    (JainFirst.Unconditional.CylindricalRegularity.Conjugacy.uniqueDiffOn_closedStrip z hz)]
   exact (ContinuousLinearMap.opNorm_comp_le _ _).trans
     (mul_le_mul_of_nonneg_left hb (norm_nonneg _))
 
