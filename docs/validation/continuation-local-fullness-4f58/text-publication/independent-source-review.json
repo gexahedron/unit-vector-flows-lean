@@ -1,0 +1,52 @@
+{
+  "schema": "continuation-local-fullness-three-text-publisher-independent-source-review/v1",
+  "result": "accepted-source-only",
+  "reviewer": "independent subagent /root/publisher_review",
+  "scriptSha256": "886619c51977907a2487a333a9eb8415390c0fa86c58232620f341ca7ada556f",
+  "workflowSha256": "66d2476e6c42759d7631ca0c5a60d50b4939563a775437a31bd5d3304ee8e35d",
+  "sourceEvidenceCommit": "560bf660f7ec4e7a8f758df4d0a210ac103a346c",
+  "publicTextManifestSha256": "f710f5eff1b34cc66792f7606ab3f75b25f72362e66a96b2db8286004084e03a",
+  "publicTextScopeReviewSha256": "d9f4f7f728546fce5f78502748cff72a0d825e4a11c6b8f23b036041c5caf1f7",
+  "selectedFiles": [
+    {
+      "repositoryPath": "blueprint/evidence/continuation-local-fullness-4f58/text/evidence/control/full-input-boundary.json",
+      "bytes": 1673926,
+      "sha256": "58fae89c475500a027d3b4ffc2603de04634539975ec15c89b2e631865c0acd2",
+      "gitBlobSha1": "fd03104c2d30523610bcf8b880311d1501840ae7"
+    },
+    {
+      "repositoryPath": "blueprint/evidence/continuation-local-fullness-4f58/text/evidence/control/runtime-after.json",
+      "bytes": 2176132,
+      "sha256": "e70b3f08c6d3b118eda208c1de7c2b9e071537bb102379f1d47edc5afecc40cb",
+      "gitBlobSha1": "a03736c30df08f72c68f01b84efcab5d437da514"
+    },
+    {
+      "repositoryPath": "blueprint/evidence/continuation-local-fullness-4f58/text/evidence/control/source-graph.json",
+      "bytes": 4693748,
+      "sha256": "815dafdda828e7be1d4242d0e86d19c896db1ab70e10d39cf7842340fb1577de",
+      "gitBlobSha1": "845384edef586c4ced0b5886dab6f0edfc15974c"
+    }
+  ],
+  "checks": [
+    "Full source and workflow read independently; exact published manifest and scope-review identities verified.",
+    "Three archive-selected texts independently matched manifest byte counts/SHA256, Git identities, and separately restored local files.",
+    "Payload mutation is rejected before constructing any network write.",
+    "Unexpected returned Git identity stops the operation after one request, with no retry.",
+    "A blob POST redirect fails after a single call; no token-bearing POST is redirected.",
+    "Local inspect completed with empty environment and a network-opener trap, recording three selected texts and zero uploads.",
+    "Original artifact ZIP and inner tar are private authenticated inputs only; neither is ever a publication payload. No archive extraction, executable archive content, compiled bytes, raw archive parts, or old raw-part identifiers enter a write request.",
+    "All three selected plain JSON objects are verified before the first POST, against fixed sizes, SHA256 and Git blob SHA1. The only write endpoint is the fixed repository /git/blobs endpoint with encoding utf-8.",
+    "The artifact download uses a no-redirect opener and explicitly removes Authorization for every HTTPS redirect request. The token is otherwise sent only to fixed api.github.com URLs.",
+    "The dedicated workflow is branch/path-scoped, pins the exact source twice, has no checkout or Lean build, and exposes its token only to the fixed publisher step. Only a small transport receipt is uploaded by the artifact step.",
+    "Each verified response is durably recorded before proceeding; errors or uncertain outcomes stop without automatic retry. Receipts and logs exclude text bodies, credentials, signed download URLs and opaque archive bytes.",
+    "No tree, commit, ref, status, PR, blueprint or mathematical acceptance is written by this controller."
+  ],
+  "priorOpaqueArchiveDecision": "The earlier automatic rejection of opaque raw archive disclosure remains respected. This review accepts only the materially narrower already reviewed three-file UTF-8 text selection; it does not authorize the rejected archive or any alternate raw archive transport.",
+  "executionBoundary": {
+    "realNetworkRequests": 0,
+    "realWrites": 0,
+    "authenticationTokensRead": 0,
+    "hostedExecutionObserved": false
+  },
+  "scope": "Independent source/selection and local failure-path review only. A successful hosted response must still be checked before referencing any blob. Mathematical, complete-evidence, final metadata, tree/ref and merge acceptance remain separate."
+}

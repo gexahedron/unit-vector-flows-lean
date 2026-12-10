@@ -1,0 +1,34 @@
+{
+  "schema": "continuation-three-text-publisher-author-offline-validation/v1",
+  "result": "passed",
+  "sourceSha256": "886619c51977907a2487a333a9eb8415390c0fa86c58232620f341ca7ada556f",
+  "workflowSha256": "66d2476e6c42759d7631ca0c5a60d50b4939563a775437a31bd5d3304ee8e35d",
+  "scope": "Author-run local byte selection and mocked transport checks only; no real network write, token read, CI execution, or mathematical acceptance",
+  "realNetworkRequests": 0,
+  "realAuthenticationTokensRead": 0,
+  "mockedBlobRequests": [
+    {
+      "name": "full-input-boundary.json",
+      "bytes": 1673926,
+      "sha256": "58fae89c475500a027d3b4ffc2603de04634539975ec15c89b2e631865c0acd2"
+    },
+    {
+      "name": "runtime-after.json",
+      "bytes": 2176132,
+      "sha256": "e70b3f08c6d3b118eda208c1de7c2b9e071537bb102379f1d47edc5afecc40cb"
+    },
+    {
+      "name": "source-graph.json",
+      "bytes": 4693748,
+      "sha256": "815dafdda828e7be1d4242d0e86d19c896db1ab70e10d39cf7842340fb1577de"
+    }
+  ],
+  "checks": [
+    "Exact original ZIP, inner tar and all three selected JSON members passed byte/hash/UTF8 checks",
+    "Mocked write requests were exactly three UTF8 JSON blobs to the single fixed endpoint; no binary/archive body",
+    "Mocked artifact redirect strips Authorization, follows HTTPS without credentials, and preserves exact bounded ZIP bytes",
+    "Changed original ZIP rejected before selected-member inspection",
+    "HTTP, embedded credentials, nondefault ports and URL fragments rejected in redirect validation",
+    "Workflow YAML and both inline Python blocks parse; exact source pin occurs twice; only the small receipt is uploaded"
+  ]
+}
