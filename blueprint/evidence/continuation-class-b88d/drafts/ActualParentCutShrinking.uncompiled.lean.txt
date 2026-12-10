@@ -69,8 +69,8 @@ variable {E H M ι J : Type}
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [MetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   {form : SmoothTwoForm I M} {D : ContinuationData form}
-  {lo hi : Set M} {input output : C(CI,M)}
-  {u : ℕ → ContinuationStrip D (fun _ ↦ lo) (fun _ ↦ hi) input output}
+  {lower upper : CI → Set M} {input output : C(CI,M)}
+  {u : ℕ → ContinuationStrip D lower upper input output}
   {η : ℝ} {N : ℕ} {P : PhysicalAffinePacking u η N}
   {roots : ι → NativeBubbleRootDatum form}
 

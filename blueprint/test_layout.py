@@ -8,9 +8,35 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 
 from arrow_geometry import STYLE, path_commands
+from build import normalize_paint_order
 from geometry import assert_geometry
 from organized_layout import render
 from route_layout import Router, intersects
+
+
+class PaintOrderTests(unittest.TestCase):
+    def test_leading_arrows_paint_above_backgrounds_and_below_nodes(self):
+        ns = '{http://www.w3.org/2000/svg}'
+        root = ET.Element(ns+'svg')
+        graph = ET.SubElement(root, ns+'g', {'class':'graph', 'transform':'translate(0 100)'})
+        def item(role, key, tag, attributes):
+            child = ET.SubElement(graph, ns+'g', {'class':role, 'id':key})
+            ET.SubElement(child, ns+tag, attributes)
+            return child
+        early = item('edge','new-arrow','path',{'d':'M10,20 L10,80'})
+        area = item('proof-area','area','rect',{'x':'0','y':'0','width':'100','height':'100','fill':'white'})
+        first = item('node','first','ellipse',{'cx':'10','cy':'20','rx':'5','ry':'5'})
+        panel = item('proof-panel','panel','rect',{'x':'2','y':'2','width':'96','height':'96','fill':'white'})
+        late = item('edge','old-arrow','path',{'d':'M30,20 L30,80'})
+        second = item('node','second','ellipse',{'cx':'10','cy':'80','rx':'5','ry':'5'})
+        original = {id(child):ET.tostring(child) for child in graph}
+        normalize_paint_order(root)
+        self.assertEqual(list(graph),[area,panel,early,late,first,second])
+        self.assertEqual({id(child):ET.tostring(child) for child in graph},original)
+        self.assertEqual(graph.get('transform'),'translate(0 100)')
+        once = ET.tostring(root)
+        normalize_paint_order(root)
+        self.assertEqual(ET.tostring(root),once)
 
 
 class ObstacleRoutingTests(unittest.TestCase):

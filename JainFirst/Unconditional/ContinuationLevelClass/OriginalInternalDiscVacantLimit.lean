@@ -130,7 +130,7 @@ theorem cylindrical_actual_packed_disc_vacant_probe_limit
     let sel := C.select ∘ τ
     let c (n : ℕ) := compactSignedNeckCenter top (p root)
       (P.center inner (sel n)-(shift (sel n):ℂ))
-    ∀ {zParent : ℂ} (Rmark : NativeSignedBoundaryOrderedMarkReadout (boundarySourceAffine top (p root))
+    ∀ {zParent : ℂ} (_Rmark : NativeSignedBoundaryOrderedMarkReadout (boundarySourceAffine top (p root))
       (selectedBubbleWindowMap u (P.subsequence ∘ sel) (shift ∘ sel)) c
       (fun i ↦ C.width i ∘ τ) (K' root)
       {v | (gauge.symm (p root,v)).2 ∈ range jₑ}
