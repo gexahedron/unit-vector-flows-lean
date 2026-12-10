@@ -60,7 +60,7 @@ local notation "ι" => sphereProductInclusion D
 local notation "incl" => cobordismFixedBoundary_sphereProductInclusion D
 local notation "core" u:max => MixedStageCompatibleCoreMap.ofStrip G u
 
-variable {P : Floer.StripData (I := Iₛ) (M := Pt) σ} {stage : Finset E}
+variable {P : Floer.StripData (I := (sphereProductModel (Dart E))) (M := (Dart E → UnitSphere)) (sphereProductForm (Dart E))} {stage : Finset E}
   {i o : mixedStageChord G P stage} (u : Floer.Strip P i o) {δ : ℝ}
 
 /-- Evaluate one finite recovery in the original ordinary features,
@@ -99,9 +99,11 @@ theorem exists_originalOrdinary_regionalRecovery
   refine ⟨ρ, hρ, Q, B, hB, fun shift e z hz he hsmall ↦ ?_⟩
   let a : Point → Features := fun q ↦ χ (q + (shift, 0))
   have hShift (q : Point) (hq : q ∈ Floer.closedStrip) : q + (shift, 0) ∈ Floer.closedStrip := by
+    change q.2 ∈ Icc (0 : ℝ) 1 at hq
     change (q + (shift, 0)).2 ∈ Icc (0 : ℝ) 1
     simpa only [Prod.snd_add, add_zero] using hq
   have hzShift : z + (shift, 0) ∈ Floer.openStrip := by
+    change z.2 ∈ Ioo (0 : ℝ) 1 at hz
     change (z + (shift, 0)).2 ∈ Ioo (0 : ℝ) 1
     simpa only [Prod.snd_add, add_zero] using hz
   have haOn : ContDiffOn ℝ ∞ a Floer.closedStrip :=
@@ -125,8 +127,11 @@ theorem exists_originalOrdinary_regionalRecovery
   have hEq : (fun q : Point ↦ Q (a q, e q) - Q (a q, 0)) =
       ordinaryRecoveryCoordinates G φ axes u C Q shift e := by
     funext q
-    have h0 : Q (a q, 0) = 0 :=
-      hZero (stripParameter (q + (shift, 0)).1, chordParameter (q + (shift, 0)).2)
+    have h0 : Q (a q, 0) = 0 := by
+      change Q (mixedStageCompatibleCoreSpatialFeatures G axes (core u) C.frame
+        (stripParameter (q + (shift, 0)).1, chordParameter (q + (shift, 0)).2), 0) = 0
+      exact hZero
+        (stripParameter (q + (shift, 0)).1, chordParameter (q + (shift, 0)).2)
     rw [h0, sub_zero]
     rfl
   change ‖(fun q : Point ↦ Q (a q, e q) - Q (a q, 0)) z‖ +
@@ -161,6 +166,7 @@ private theorem ambient_translatedDifference_contDiffAt
   have hnA : ContDiffOn ℝ ∞ (ι ∘ stripMap n) Floer.closedStrip :=
     ((sphereProductInclusion_contMDiff D).comp_contMDiffOn hn).contDiffOn
   have hShift (q : Point) (hq : q ∈ Floer.closedStrip) : q + (shift, 0) ∈ Floer.closedStrip := by
+    change q.2 ∈ Icc (0 : ℝ) 1 at hq
     change (q + (shift, 0)).2 ∈ Icc (0 : ℝ) 1
     simpa only [Prod.snd_add, add_zero] using hq
   exact (hmA.sub (hnA.comp (contDiff_id.add contDiff_const).contDiffOn hShift)).contDiffAt
@@ -171,11 +177,11 @@ section Breakings
 variable {F X : Type} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
   [NormedAddCommGroup X] [NormedSpace ℝ X] [FiniteDimensional ℝ X]
   {middle outer : mixedStageChord G P stage}
-  {coordinates : ChordFlowCoordinates (I := Iₛ) (M := Pt) (form := σ)
+  {coordinates : ChordFlowCoordinates (I := (sphereProductModel (Dart E))) (M := (Dart E → UnitSphere)) (form := (sphereProductForm (Dart E)))
     P G.vertexConstraint (edgeStage stage) middle.val X}
-  {K : Floer.ContinuationData (I := Iₛ) (M := Pt) σ}
-  {lower upper : ChordInterval → Set Pt}
-  {lowerBrane upperBrane : ChordInterval → BraneData Iₛ Pt}
+  {K : Floer.ContinuationData (I := (sphereProductModel (Dart E))) (M := (Dart E → UnitSphere)) (sphereProductForm (Dart E))}
+  {lower upper : ChordInterval → Set (Dart E → UnitSphere)}
+  {lowerBrane upperBrane : ChordInterval → BraneData (sphereProductModel (Dart E)) (Dart E → UnitSphere)}
 
 local instance ordinaryRecoveryJetProper : ProperSpace (F × (Point →L[ℝ] F)) := by
   let _ : FiniteDimensional ℝ (Point →L[ℝ] F) := ContinuousLinearMap.finiteDimensional

@@ -1,0 +1,9 @@
+# Original third ordinary failure and faithful next repair
+
+Run48587949791 attempt1 checked proof c33d48e5720591834eed25506f338d9d2223f68b under orchestration8cd1366a022ebbdb4dbcc6f8a1f44ba7ef0e9eb4. The original completed job is preserved in five literal parts, with a lossless reconstruction manifest. The complete original terminal API responses and exact immutable workflow are preserved too.
+
+The plan, summary and incremental compiler text were recovered from the original completed job by removing only GitHub timestamps. Their byte counts and SHA256 values exactly match the original printed readable index. The printed index payload is retained. The public-sources-and-pins directory contains exact immutable public Git blobs matching every indexed source/pin hash; it is deliberately identified separately from an extracted artifact. The host was offline, so neither the readable ZIP nor the large progress archive was independently downloaded or extracted. Original artifact metadata and the unique packing line are bound in RECOVERY.json.
+
+Both ambient owners repaired previously built without warnings. Recovery alone then failed at three domain-membership simplifications, one compact-feature zero identity, and ambient variable commands using captured model notations. REPAIR.json records the two-owner fix: literal names for the same original sphere-product objects in those variable commands; explicit original-domain hypotheses; and the exposed feature-map conversion before applying the same hZero. The coefficient sibling receives only the identical static variable-command expansion. The intended mathematical estimates, data, weight, radius, witness, imports, limits, seven-root manifest, audit and controls are unchanged.
+
+This is an uncompiled source-repair checkpoint with original failure evidence. Successful save, pack and upload preserve cache progress only. No fresh/audit acceptance or closure of the full sliced-inverse action is claimed.

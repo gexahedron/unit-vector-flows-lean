@@ -59,7 +59,7 @@ local notation "ι" => sphereProductInclusion D
 local notation "incl" => cobordismFixedBoundary_sphereProductInclusion D
 local notation "core" u:max => MixedStageCompatibleCoreMap.ofStrip G u
 
-variable {P : Floer.StripData (I := Iₛ) (M := Pt) σ} {stage : Finset E}
+variable {P : Floer.StripData (I := (sphereProductModel (Dart E))) (M := (Dart E → UnitSphere)) (sphereProductForm (Dart E))} {stage : Finset E}
   {i o : mixedStageChord G P stage} (u : Floer.Strip P i o) {δ : ℝ}
 
 /-- The literal four-term finite first jet of the original retained
@@ -117,11 +117,11 @@ section Breakings
 variable {F X : Type} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
   [NormedAddCommGroup X] [NormedSpace ℝ X] [FiniteDimensional ℝ X]
   {middle outer : mixedStageChord G P stage}
-  {coordinates : ChordFlowCoordinates (I := Iₛ) (M := Pt) (form := σ)
+  {coordinates : ChordFlowCoordinates (I := (sphereProductModel (Dart E))) (M := (Dart E → UnitSphere)) (form := (sphereProductForm (Dart E)))
     P G.vertexConstraint (edgeStage stage) middle.val X}
-  {K : Floer.ContinuationData (I := Iₛ) (M := Pt) σ}
-  {lower upper : ChordInterval → Set Pt}
-  {lowerBrane upperBrane : ChordInterval → BraneData Iₛ Pt}
+  {K : Floer.ContinuationData (I := (sphereProductModel (Dart E))) (M := (Dart E → UnitSphere)) (sphereProductForm (Dart E))}
+  {lower upper : ChordInterval → Set (Dart E → UnitSphere)}
+  {lowerBrane upperBrane : ChordInterval → BraneData (sphereProductModel (Dart E)) (Dart E → UnitSphere)}
 
 /-- On the actual negative splice, the original ordinary four-term
 symbol at its recovered state differs exponentially from the original
