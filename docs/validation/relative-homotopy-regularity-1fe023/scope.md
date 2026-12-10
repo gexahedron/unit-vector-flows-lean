@@ -100,3 +100,27 @@ nine critical definition bodies, and four structure types with their complete
 constructors (62 required public heads total), including explicit elaborated
 types and the corrected boundary/trace chart contract. Executable validation
 of the concrete attachment and expanded audit is pending.
+
+## Retained native chart construction
+
+Construct.lean now produces the corrected original moving chart from the
+existing RetainedMovingReferenceReadout, including its exact original trace
+planes, full boundary sides and ends, coefficient realization, tube and
+physical centre. Its second theorem obtains that readout from the original
+nonnegative-weight and outgoing/incoming spectral-rate certificates. It
+adds no Fredholm, onto, coverage or regularity premise.
+
+The final source inventory has seven implementation origins, 47 public
+theorem heads, nine critical definition bodies and four structures with
+their full constructors (64 required public API heads). The complete
+expanded audit and concrete attachment still require compilation.
+
+The saved core-evidence.zip is a narrow earlier acceptance record: five
+fresh owned roots (four implementations and their original audit), with
+61 actual-origin declarations and 34 public theorem heads. All fresh
+compilations passed with warnings treated as errors and stable inputs.
+The four repaired implementation source hashes match commit
+7666cac95a7484015fbc0554297cdb1e0d3ebb83. Its original four-origin audit is
+preserved inside the archive; this evidence does not accept the three
+concrete modules or the expanded audit. The archive SHA256 is
+fc1e1ba8d5f5071623ec7a81fa238b3db9e06e2782f3fd3358c45abe01563d6b.

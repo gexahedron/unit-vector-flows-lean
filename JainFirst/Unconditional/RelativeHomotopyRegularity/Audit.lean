@@ -6,19 +6,21 @@ public import JainFirst.Unconditional.RelativeHomotopyRegularity.Index
 public import JainFirst.Unconditional.RelativeHomotopyRegularity.Native
 public import JainFirst.Unconditional.RelativeHomotopyRegularity.Original
 public import JainFirst.Unconditional.RelativeHomotopyRegularity.Aggregate
+public import JainFirst.Unconditional.RelativeHomotopyRegularity.Construct
 import all JainFirst.Unconditional.RelativeHomotopyRegularity.Selection
 import all JainFirst.Unconditional.RelativeHomotopyRegularity.Reassociate
 import all JainFirst.Unconditional.RelativeHomotopyRegularity.Index
 import all JainFirst.Unconditional.RelativeHomotopyRegularity.Native
 import all JainFirst.Unconditional.RelativeHomotopyRegularity.Original
 import all JainFirst.Unconditional.RelativeHomotopyRegularity.Aggregate
+import all JainFirst.Unconditional.RelativeHomotopyRegularity.Construct
 import Lean
 
 /-!
 Exhaustive actual-origin, exported contract/type and recursive standard-three
 axiom audit. Every declaration in each implementation origin is included,
 including private and generated declarations. The required API inventory
-contains 45 theorem heads, nine contract definitions, and the four structure
+contains 47 theorem heads, nine contract definitions, and the four structure
 types with their full constructors. Every required head prints its fully
 elaborated type; every contract definition also prints its defining value.
 The printer exposes implicit arguments, universes and proof terms and rejects
@@ -40,7 +42,8 @@ run_cmd do
     `JainFirst.Unconditional.RelativeHomotopyRegularity.Index,
     `JainFirst.Unconditional.RelativeHomotopyRegularity.Native,
     `JainFirst.Unconditional.RelativeHomotopyRegularity.Original,
-    `JainFirst.Unconditional.RelativeHomotopyRegularity.Aggregate]
+    `JainFirst.Unconditional.RelativeHomotopyRegularity.Aggregate,
+    `JainFirst.Unconditional.RelativeHomotopyRegularity.Construct]
   let required : Array (Name × Name × String) := #[
     (`JainFirst.Unconditional.RelativeHomotopyRegularity.residual_positiveRegularParameters, `JainFirst.Unconditional.RelativeHomotopyRegularity.Selection, "theorem"),
     (`JainFirst.Unconditional.RelativeHomotopyRegularity.dense_positiveRegularParameters, `JainFirst.Unconditional.RelativeHomotopyRegularity.Selection, "theorem"),
@@ -103,9 +106,11 @@ run_cmd do
     (`JainFirst.Unconditional.RelativeHomotopyRegularity.OriginalMovingProblem, `JainFirst.Unconditional.RelativeHomotopyRegularity.Aggregate, "inductive"),
     (`JainFirst.Unconditional.RelativeHomotopyRegularity.OriginalMovingProblem.mk, `JainFirst.Unconditional.RelativeHomotopyRegularity.Aggregate, "constructor"),
     (`JainFirst.Unconditional.RelativeHomotopyRegularity.OriginalMovingSelectionInputs, `JainFirst.Unconditional.RelativeHomotopyRegularity.Aggregate, "inductive"),
-    (`JainFirst.Unconditional.RelativeHomotopyRegularity.OriginalMovingSelectionInputs.mk, `JainFirst.Unconditional.RelativeHomotopyRegularity.Aggregate, "constructor")]
-  unless owners.size == 6 && required.size == 62 &&
-      (required.filter (fun row ↦ row.2.2 == "theorem")).size == 45 do
+    (`JainFirst.Unconditional.RelativeHomotopyRegularity.OriginalMovingSelectionInputs.mk, `JainFirst.Unconditional.RelativeHomotopyRegularity.Aggregate, "constructor"),
+    (`JainFirst.Unconditional.RelativeHomotopyRegularity.exists_originalMovingChart_of_retainedReadout, `JainFirst.Unconditional.RelativeHomotopyRegularity.Construct, "theorem"),
+    (`JainFirst.Unconditional.RelativeHomotopyRegularity.exists_originalMovingChart_of_retainedRates, `JainFirst.Unconditional.RelativeHomotopyRegularity.Construct, "theorem")]
+  unless owners.size == 7 && required.size == 64 &&
+      (required.filter (fun row ↦ row.2.2 == "theorem")).size == 47 do
     throwError "Relative homotopy regularity implementation/public-head inventory changed"
   let contractDefinitions : Array Name := #[
     `JainFirst.Unconditional.RelativeHomotopyRegularity.PositiveRegularParameter,
