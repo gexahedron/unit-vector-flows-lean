@@ -1,5 +1,3 @@
-**Transfer checkpoint: 28 of 63 parts are attached. This directory is incomplete until transfer-state.json records all parts.**
-
 # Exact original hosted evidence ZIP
 
 This publication preserves run 48416602614 without recompression or omitted ZIP bytes. All frozen sources, reached compiler logs/receipts, failed and blocked statuses, inherited qualification, plans, helpers and fresh output families remain in the original artifact. Complete provider job text and available independent review are included as sidecars.
