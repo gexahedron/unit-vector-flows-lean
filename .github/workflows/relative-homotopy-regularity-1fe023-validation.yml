@@ -1,0 +1,491 @@
+name: Relative homotopy regularity pinned validation 1fe023
+
+on:
+  push:
+    branches: [codex/relative-homotopy-regularity-validation-1fe023]
+    paths: [.github/workflows/relative-homotopy-regularity-1fe023-validation.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: relative-homotopy-regularity-validation-1fe023-${{ github.ref }}
+  cancel-in-progress: false
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+      PROOF_SOURCE_SHA: 9c775a25ccba943473b52c35e9d7ef6cc0ed846a
+      DONOR_RUN: '48484382016'
+      DONOR_ARTIFACT: '16374131857'
+      DONOR_SOURCE_SHA: e30dfc526ca98fb56a8a9ca01e00b02477f752f6
+      DONOR_ZIP_SHA256: be3a58488360df6c50739b4bc8f4fa8a6f71b358a57a3c8e0b422a0060cd93da
+      DONOR_TAR_SHA256: 3f9cb20f6ce508eac075343f5232eaf978a0e12e4d74d54356adf57878711a99
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Bind exact proof source and unchanged controllers
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, os, subprocess
+          from pathlib import Path
+          p = Path('.lean-ci/validation-provenance'); p.mkdir(parents=True)
+          head = subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip()
+          assert head == os.environ['GITHUB_SHA']
+          assert os.environ['GITHUB_REPOSITORY'] == 'gexahedron/unit-vector-flows-lean'
+          changed = subprocess.check_output(['git', 'diff', '--name-only', os.environ['PROOF_SOURCE_SHA'], head, '--'], text=True).splitlines()
+          assert changed == ['.github/workflows/relative-homotopy-regularity-1fe023-validation.yml'], changed
+          expected = {
+              'tools/lean/ci.py': '8acf5bb0d143e712ac10061b4020c562c4ace0e749f4c41df753af29580335be',
+              'tools/lean/local_ci.py': '860f0aad1ddbd02554b12c5e6e2a49aa8452995cf1857aec63a7f77666a2ab28',
+              'tools/lean/lean_gate.py': '83bc9b2addcfe870bc211e0727cc0b376c7d6cdfa4e7a26ea908e1b41579bd3e',
+              'lean-toolchain': '582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a',
+              'lakefile.toml': '112ee4e83d9cdc8449ab3b20da586d1cb88d2836e49e399a5b8eb448a65ed19d',
+              'lake-manifest.json': '540f08fed61b6db85a958104186d3ca2b97060c3ce2d23cad248225e81e60c10',
+          }
+          for name, wanted in expected.items():
+              assert hashlib.sha256(Path(name).read_bytes()).hexdigest() == wanted, name
+          prefix = 'JainFirst.Unconditional.RelativeHomotopyRegularity.'
+          roots = [prefix + n for n in ('Selection', 'Reassociate', 'Index', 'Native', 'Original', 'Aggregate', 'Construct', 'Core', 'Compact', 'CompactConstruct', 'Combined')]
+          audit = prefix + 'Audit'
+          manifest = json.loads(Path('ci/lean/contributions/relative-homotopy-regularity-1fe023.json').read_text())
+          assert set(manifest['roots']) == set(roots) and len(manifest['roots']) == 11
+          assert manifest['audits'] == [audit]
+          assert manifest['action'] == 'continuation-analysis--parameter-regularity'
+          owned = sorted(roots + [audit])
+          source_hashes = {m: hashlib.sha256(Path(m.replace('.', '/') + '.lean').read_bytes()).hexdigest() for m in owned}
+          pinned_source_hashes = {m: hashlib.sha256(subprocess.check_output([
+              'git', 'show', os.environ['PROOF_SOURCE_SHA'] + ':' + m.replace('.', '/') + '.lean'])).hexdigest() for m in owned}
+          assert source_hashes == pinned_source_hashes
+          binding = {'proof_source_commit': os.environ['PROOF_SOURCE_SHA'], 'checkout_commit': head,
+              'workflow_only_diff': changed, 'owned_roots': owned, 'source_sha256': source_hashes,
+              'controller_configuration_sha256': expected,
+              'producer': {k: os.environ.get(k) for k in ('GITHUB_RUN_ID', 'GITHUB_RUN_ATTEMPT', 'GITHUB_SHA', 'GITHUB_WORKFLOW_SHA', 'GITHUB_WORKFLOW_REF', 'GITHUB_REPOSITORY')}}
+          (p / 'binding.json').write_text(json.dumps(binding, indent=2) + '\n')
+          PY
+      - name: Install pinned Lean toolchain
+        run: |
+          curl --proto '=https' --tlsv1.2 -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/elan" toolchain install "$(cat lean-toolchain)"
+      - name: Test unchanged build infrastructure
+        run: python3 -m unittest discover -s tools/lean -p 'test_*.py' -v
+      - name: Authenticate exact dependency-progress checkpoint and successful-main lineage
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$DONOR_RUN" > .lean-ci/validation-provenance/donor-run.json
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$DONOR_ARTIFACT" > .lean-ci/validation-provenance/donor-artifact.json
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$DONOR_RUN/jobs" > .lean-ci/validation-provenance/donor-jobs.json
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/48461501755" > .lean-ci/validation-provenance/upstream-successful-main-run.json
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16364568147" > .lean-ci/validation-provenance/upstream-successful-main-artifact.json
+          python3 - <<'PY'
+          import json, os, shutil
+          from pathlib import Path
+          p = Path('.lean-ci/validation-provenance')
+          r = json.loads((p / 'donor-run.json').read_text())
+          a = json.loads((p / 'donor-artifact.json').read_text())
+          assert r['id'] == int(os.environ['DONOR_RUN']) and r['run_attempt'] == 1
+          assert r['status'] == 'completed' and r['conclusion'] == 'failure'
+          assert r['event'] == 'push' and r['head_branch'] == 'codex/relative-homotopy-regularity-validation-1fe023'
+          assert r['head_sha'] == os.environ['DONOR_SOURCE_SHA']
+          assert r['head_repository']['full_name'] == os.environ['GITHUB_REPOSITORY']
+          assert r['path'] == '.github/workflows/relative-homotopy-regularity-1fe023-validation.yml'
+          assert a['id'] == int(os.environ['DONOR_ARTIFACT']) and a['name'] == 'relative-homotopy-regularity-1fe023-checkpoint-1'
+          assert not a['expired'] and a['size_in_bytes'] == 2980527908
+          assert a['digest'] == 'sha256:' + os.environ['DONOR_ZIP_SHA256']
+          assert a['workflow_run']['id'] == r['id'] and a['workflow_run']['head_sha'] == r['head_sha']
+          jobs = json.loads((p / 'donor-jobs.json').read_text())['jobs']
+          assert len(jobs) == 1 and jobs[0]['id'] == 148939531857
+          assert jobs[0]['status'] == 'completed' and jobs[0]['conclusion'] == 'failure'
+          donor_steps = {step['name']: step['conclusion'] for step in jobs[0]['steps']}
+          for name in ('Warm exactly the two admitted dependency roots',
+                       'Require complete external native admission after bounded warmup',
+                       'Preserve native checkpoint separately', 'Upload reusable checkpoint'):
+              assert donor_steps[name] == 'success', name
+          assert donor_steps['Fresh owned proofs and exhaustive axiom audit'] == 'failure'
+          upstream = json.loads((p / 'upstream-successful-main-run.json').read_text())
+          upstream_artifact = json.loads((p / 'upstream-successful-main-artifact.json').read_text())
+          assert upstream['id'] == 48461501755 and upstream['run_attempt'] == 1
+          assert upstream['status'] == 'completed' and upstream['conclusion'] == 'success'
+          assert upstream['event'] == 'push' and upstream['head_branch'] == 'main'
+          assert upstream['head_sha'] == 'd053b6bc5f4c52ee5e78bf4da752a9b1a8f34231'
+          assert upstream['head_repository']['full_name'] == os.environ['GITHUB_REPOSITORY']
+          assert upstream['path'] == '.github/workflows/lean-ci.yml'
+          assert upstream_artifact['id'] == 16364568147 and upstream_artifact['name'] == 'lean-checkpoint-1'
+          assert upstream_artifact['size_in_bytes'] == 2990459294
+          assert upstream_artifact['digest'] == 'sha256:13cc76862c53c0d40a496fa538ef4d797175e30855e54d64f3aa1d1675723d16'
+          assert upstream_artifact['workflow_run']['id'] == upstream['id']
+          assert upstream_artifact['workflow_run']['head_sha'] == upstream['head_sha']
+          (p / 'checkpoint-lineage.json').write_text(json.dumps({
+              'upstream_successful_main_run': upstream['id'], 'upstream_artifact': upstream_artifact['id'],
+              'upstream_tar_sha256': '4711ab7d43ebb82bf406e270dee6729a45a6c09bb47c69f66840088556a28951',
+              'dependency_progress_run': r['id'], 'dependency_progress_artifact': a['id'],
+              'donor_proof_source': 'd8941f8f66017af24b1d49c2d91ebff87106a8a6',
+              'donor_first_failed_owned_root': 'JainFirst.Unconditional.RelativeHomotopyRegularity.Original',
+              'donor_owned_proof_acceptance': False,
+              'acceptance': 'Authenticated source-compatible dependency progress only; all twelve owned roots require fresh compilation.'}, indent=2) + '\n')
+          assert shutil.disk_usage('.').free >= 20 * 1024**3, 'Insufficient space for authenticated restore'
+          PY
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$DONOR_ARTIFACT/zip" > .lean-ci/donor.zip
+      - name: Verify complete transport and restore with unchanged controller
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import hashlib, json, os, shutil, tarfile, zipfile
+          from pathlib import Path
+          p = Path('.lean-ci'); archive = p / 'donor.zip'
+          def digest(path):
+              with path.open('rb') as f: return hashlib.file_digest(f, 'sha256').hexdigest()
+          assert archive.stat().st_size == 2980527908
+          assert digest(archive) == os.environ['DONOR_ZIP_SHA256']
+          extracted = p / 'donor-transport'; extracted.mkdir()
+          with zipfile.ZipFile(archive) as z:
+              infos = z.infolist()
+              assert len(infos) == 2 and {i.filename for i in infos} == {'validation-checkpoint.tar.gz', 'validation-checkpoint.sha256'}
+              assert all(not i.is_dir() and not (i.flag_bits & 1) for i in infos)
+              assert z.getinfo('validation-checkpoint.tar.gz').file_size == 2980527486
+              assert z.getinfo('validation-checkpoint.sha256').file_size <= 256
+              for name in ('validation-checkpoint.tar.gz', 'validation-checkpoint.sha256'):
+                  with z.open(name) as src, (extracted / name).open('xb') as dst: shutil.copyfileobj(src, dst)
+          checkpoint = extracted / 'validation-checkpoint.tar.gz'
+          assert digest(checkpoint) == os.environ['DONOR_TAR_SHA256']
+          assert (extracted / 'validation-checkpoint.sha256').read_text().split()[0] == os.environ['DONOR_TAR_SHA256']
+          archive.unlink()
+          expanded = 0; names = set(); marker_bytes = None
+          with tarfile.open(checkpoint, 'r|gz') as tar:
+              for member in tar:
+                  assert member.isfile() and member.name not in names and member.size >= 0
+                  names.add(member.name); expanded += member.size
+                  if member.name == 'checkpoint.json': marker_bytes = tar.extractfile(member).read()
+          assert marker_bytes is not None
+          marker = json.loads(marker_bytes)
+          assert names == set(marker['files_sha256']) | {'checkpoint.json'}
+          assert marker['source_commit'] == os.environ['DONOR_SOURCE_SHA']
+          assert marker['producer']['GITHUB_RUN_ID'] == os.environ['DONOR_RUN']
+          assert marker['producer']['GITHUB_RUN_ATTEMPT'] == '1'
+          (p / 'validation-provenance/donor-checkpoint.json').write_bytes(marker_bytes)
+          free = shutil.disk_usage('.').free
+          assert free >= expanded + 2 * 1024**3, 'Insufficient space for full authenticated staging'
+          (p / 'validation-provenance/transport.json').write_text(json.dumps({
+              'zip_sha256': os.environ['DONOR_ZIP_SHA256'], 'checkpoint_sha256': os.environ['DONOR_TAR_SHA256'],
+              'zip_bytes': 2980527908, 'checkpoint_bytes': 2980527486, 'zip_inventory_exact': True,
+              'expanded_regular_file_bytes': expanded, 'tar_file_count': len(names), 'free_before_restore': free,
+              'checkpoint_marker_sha256': hashlib.sha256(marker_bytes).hexdigest(),
+              'zip_crc_verified': True, 'acceptance': 'Transport integrity only; common restore checks complete tar inventory and ABI.'}, indent=2) + '\n')
+          PY
+          python3 tools/lean/local_ci.py --repo . --state .lean-ci/donor-state --cache-dir .lean-ci/cache restore .lean-ci/donor-transport/validation-checkpoint.tar.gz --sha256 "$DONOR_TAR_SHA256" 2>&1 | tee .lean-ci/validation-provenance/restore.log
+          rm .lean-ci/donor-transport/validation-checkpoint.tar.gz
+      - name: Restore locked package sources and official mathlib cache
+        run: |
+          lake --keep-toolchain env true
+          lake exe cache get
+          git diff --exit-code -- lean-toolchain lakefile.toml lake-manifest.json
+      - name: Inspect all external imports and allow only the bounded Reconstruction branch
+        id: admission
+        run: |
+          python3 - <<'PY'
+          import json, shutil
+          from pathlib import Path
+          available = int(next(l for l in Path('/proc/meminfo').read_text().splitlines() if l.startswith('MemAvailable:')).split()[1]) * 1024
+          effective = available; groups = []
+          for limit, usage in (('/sys/fs/cgroup/memory.max', '/sys/fs/cgroup/memory.current'), ('/sys/fs/cgroup/memory/memory.limit_in_bytes', '/sys/fs/cgroup/memory/memory.usage_in_bytes')):
+              if Path(limit).is_file() and Path(usage).is_file() and Path(limit).read_text().strip() != 'max':
+                  headroom = max(0, int(Path(limit).read_text()) - int(Path(usage).read_text()))
+                  effective = min(effective, headroom); groups.append({'limit_file': limit, 'headroom_bytes': headroom})
+          result = {'mem_available_bytes': available, 'effective_memory_headroom_bytes': effective,
+              'cgroup_limits': groups, 'required_memory_bytes': 5500 * 1024**2, 'free_disk_bytes': shutil.disk_usage('.').free}
+          Path('.lean-ci/validation-provenance/admission-resources.json').write_text(json.dumps(result, indent=2) + '\n')
+          assert effective >= result['required_memory_bytes'], 'Insufficient memory for one 3500MiB worker plus controller margin'
+          PY
+          python3 - <<'PY'
+          import importlib.util, json, os, re, subprocess
+          from pathlib import Path
+          repo = Path.cwd()
+          def load(name, path):
+              spec = importlib.util.spec_from_file_location(name, path)
+              module = importlib.util.module_from_spec(spec); spec.loader.exec_module(module); return module
+          ci = load('unchanged_ci', repo / 'tools/lean/ci.py')
+          helper = load('unchanged_import_parser', repo / 'tools/lean/continuation_nearby_check_5f89.py')
+          binding = json.loads(Path('.lean-ci/validation-provenance/binding.json').read_text())
+          owned = set(binding['owned_roots'])
+          external = sorted({d for m in owned for d in helper.imports(repo / (m.replace('.', '/') + '.lean'))} - owned)
+          identity = ci.identity(repo); key = ci.abi_key(identity)
+          assert key == '46bc52e7df9951794fac271d46a5013a'
+          assert identity['compiler_sha256'] == 'db7f559d05795e7af52e42bc966c90240a39dcb9712161c54c97afa546e20c00'
+          # Lean is shipped by the pinned toolchain, not a workspace Lake target.
+          prefix = Path(subprocess.check_output(['lean', '--print-prefix'], text=True).strip())
+          builtin_expected = {
+              'Lean.ilean': '5b554f08100bc82ab76e8d7b126b5dba773f1ec59e875f416fa7d2c1eaf04ca0',
+              'Lean.ir': 'ccb45d8b0732f4e976348cb9e0c4eafd89ef22d3a230f034723713874752eb4f',
+              'Lean.ir.sig': '2c39c1e6202d380a40a3293370945ff1e97b09b33883138529154fa01bcb1ae9',
+              'Lean.olean': '43a7f55f4bec7d36995b192458dcec538d6cdb76dd915b3c39ebce74219dacf2',
+              'Lean.olean.private': '9e242bf053bfab6600ee3e1e01b73b72e71fc998109a1e91f8e008526a23e015',
+              'Lean.olean.server': '6ebefbb244288f42adc97ffc05ba1740aeb6084dc9614f99911cae033821e153',
+          }
+          builtin_actual = {name: ci.digest(prefix / 'lib/lean' / name) for name in builtin_expected}
+          assert builtin_actual == builtin_expected
+          assert 'Lean' in external
+          native = [m for m in external if m != 'Lean']
+          assert len(native) == 22 and 'Mathlib.Topology.Baire.BaireMeasurable' in native
+          env = os.environ.copy(); env.update(LAKE_ARTIFACT_CACHE='true', LAKE_RESTORE_ARTIFACTS='true', LAKE_CACHE_DIR=str(repo / '.lean-ci/cache' / key))
+          command = ['lake', '--no-ansi', '--no-build', 'build'] + ['+' + m + ':olean' for m in native]
+          with Path('.lean-ci/validation-provenance/import-admission.log').open('w') as log:
+              result = subprocess.run(command, env=env, stdout=log, stderr=subprocess.STDOUT)
+          Path('.lean-ci/validation-provenance/import-admission.json').write_text(json.dumps({
+              'identity': identity, 'external_imports': external, 'owned_excluded': sorted(owned),
+              'toolchain_builtin_companion_sha256': builtin_actual, 'native_external_imports': native,
+              'command': command, 'exit_code': result.returncode, 'acceptance': 'Native no-build cache admission only.'}, indent=2) + '\n')
+          admission_log = Path('.lean-ci/validation-provenance/import-admission.log').read_text()
+          print(admission_log)
+          warmup = result.returncode != 0
+          allowed = sorted([
+              'JainFirst.EmbeddedStripAreaBound',
+              'JainFirst.NativePairedCompletedZeroEnergyReadout',
+              'JainFirst.NativePairedCompletedZeroRegularity',
+              'JainFirst.NativeStripDensityBound',
+              'JainFirst.Pairwise.NativeSelectedContinuationSectionNativeZero',
+              'JainFirst.Pairwise.NativeSelectedContinuationZeroChartsAnchoredLongitudinal',
+              'JainFirst.Pairwise.NativeSelectedContinuationZeroChartsEnergy',
+              'JainFirst.Pairwise.NativeSelectedContinuationZeroChartsReconstruction',
+              'JainFirst.Unconditional.CrossBlock.Compactness.Basic',
+              'JainFirst.Unconditional.CrossBlock.Compactness.DensityBound',
+          ])
+          if warmup:
+              failed = set(re.findall(r'^- ([A-Za-z0-9_.]+)$', admission_log, re.M))
+              errors = [line for line in admission_log.splitlines() if line.startswith('error:')]
+              assert result.returncode == 3 and failed and failed <= set(allowed), 'Unexpected cold dependency frontier'
+              assert errors and all(line == 'error: target is out-of-date and needs to be rebuilt' for line in errors), 'Unexpected native admission failure'
+              expected = {m: __import__('hashlib').sha256(subprocess.check_output([
+                  'git', 'show', os.environ['PROOF_SOURCE_SHA'] + ':' + m.replace('.', '/') + '.lean'])).hexdigest() for m in allowed}
+              assert {m: ci.digest(repo / (m.replace('.', '/') + '.lean')) for m in allowed} == expected
+              Path('.lean-ci/validation-provenance/dependency-warmup-request.json').write_text(json.dumps({
+                  'roots': allowed, 'observed_missing': sorted(failed), 'source_sha256': expected,
+                  'proof_source_commit': os.environ['PROOF_SOURCE_SHA'],
+                  'acceptance': 'Precisely bounded dependency progress only.'}, indent=2) + '\n')
+          with Path(os.environ['GITHUB_OUTPUT']).open('a') as output:
+              output.write('warmup=' + str(warmup).lower() + '\n')
+          PY
+      - name: Warm only the ten source-pinned Reconstruction dependencies
+        if: steps.admission.outputs.warmup == 'true'
+        timeout-minutes: 10
+        run: |
+          python3 - <<'PY'
+          import json, os, re, subprocess
+          from pathlib import Path
+          repo = Path.cwd()
+          request = json.loads(Path('.lean-ci/validation-provenance/dependency-warmup-request.json').read_text())
+          allowed = sorted([
+              'JainFirst.EmbeddedStripAreaBound',
+              'JainFirst.NativePairedCompletedZeroEnergyReadout',
+              'JainFirst.NativePairedCompletedZeroRegularity',
+              'JainFirst.NativeStripDensityBound',
+              'JainFirst.Pairwise.NativeSelectedContinuationSectionNativeZero',
+              'JainFirst.Pairwise.NativeSelectedContinuationZeroChartsAnchoredLongitudinal',
+              'JainFirst.Pairwise.NativeSelectedContinuationZeroChartsEnergy',
+              'JainFirst.Pairwise.NativeSelectedContinuationZeroChartsReconstruction',
+              'JainFirst.Unconditional.CrossBlock.Compactness.Basic',
+              'JainFirst.Unconditional.CrossBlock.Compactness.DensityBound',
+          ])
+          assert request['roots'] == allowed
+          assert request['observed_missing'] and set(request['observed_missing']) <= set(allowed)
+          state = repo / '.lean-ci/dependency-state'
+          command = ['python3', 'tools/lean/local_ci.py', '--repo', str(repo),
+                     '--state', str(state), '--cache-dir', str(repo / '.lean-ci/cache')]
+          plan_command = command + ['plan', '--output', str(state / 'plan.json')]
+          for module in allowed: plan_command += ['--module', module]
+          log_path = Path('.lean-ci/validation-provenance/dependency-warmup.log')
+          with log_path.open('w') as log:
+              subprocess.run(plan_command, stdout=log, stderr=subprocess.STDOUT, check=True)
+              plan = json.loads((state / 'plan.json').read_text())
+              assert plan['roots'] == allowed and not plan['audits'] and not plan['whole_project']
+              assert plan['base'] is None and not plan['changed_paths']
+              assert plan['source_commit'] == os.environ['GITHUB_SHA']
+              assert plan['source_sha256'] == request['source_sha256']
+              build_command = command + ['build', '--plan', str(state / 'plan.json'),
+                                          '--jobs', '1', '--memory-mib', '3500']
+              process = subprocess.Popen(build_command, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, bufsize=1)
+              built = []; violation = None
+              try:
+                  for line in process.stdout:
+                      log.write(line); log.flush(); print(line, end='', flush=True)
+                      match = re.search(r'\b(?:Built|Building)\s+([A-Za-z0-9_.]+)', line)
+                      if match:
+                          module = match.group(1); built.append(module)
+                          if module not in allowed:
+                              violation = module; process.terminate(); break
+                  code = process.wait(timeout=30) if violation else process.wait()
+              finally:
+                  if process.poll() is None: process.terminate(); process.wait(timeout=30)
+              Path('.lean-ci/validation-provenance/dependency-warmup-result.json').write_text(json.dumps({
+                  'roots': allowed, 'source_sha256': plan['source_sha256'], 'command': build_command,
+                  'reported_built_modules': built, 'unexpected_module': violation, 'exit_code': code,
+                  'acceptance': 'Dependency progress only; owned fresh proof and audit gate remain separate.'}, indent=2) + '\n')
+              assert code == 0 and violation is None, 'Bounded dependency warmup failed'
+          PY
+      - name: Require complete external native admission after bounded warmup
+        run: |
+          python3 - <<'PY'
+          import json, os, subprocess
+          from pathlib import Path
+          before = json.loads(Path('.lean-ci/validation-provenance/import-admission.json').read_text())
+          key = '46bc52e7df9951794fac271d46a5013a'
+          env = os.environ.copy(); env.update(LAKE_ARTIFACT_CACHE='true', LAKE_RESTORE_ARTIFACTS='true', LAKE_CACHE_DIR=str(Path('.lean-ci/cache', key).resolve()))
+          command = before['command']
+          with Path('.lean-ci/validation-provenance/final-import-admission.log').open('w') as log:
+              result = subprocess.run(command, env=env, stdout=log, stderr=subprocess.STDOUT)
+          Path('.lean-ci/validation-provenance/final-import-admission.json').write_text(json.dumps({
+              'command': command, 'external_imports': before['external_imports'], 'exit_code': result.returncode,
+              'acceptance': 'Every external package/project import must be current before owned compilation.'}, indent=2) + '\n')
+          print(Path('.lean-ci/validation-provenance/final-import-admission.log').read_text())
+          raise SystemExit(result.returncode)
+          PY
+      - name: Plan exactly eleven implementations plus exhaustive audit
+        run: |
+          python3 tools/lean/local_ci.py --repo . --state .lean-ci/current-state --cache-dir .lean-ci/cache plan --contribution ci/lean/contributions/relative-homotopy-regularity-1fe023.json --output .lean-ci/current-state/plan.json
+          python3 - <<'PY'
+          import json, os
+          from pathlib import Path
+          plan = json.loads(Path('.lean-ci/current-state/plan.json').read_text())
+          binding = json.loads(Path('.lean-ci/validation-provenance/binding.json').read_text())
+          assert plan['source_commit'] == os.environ['GITHUB_SHA']
+          assert plan['roots'] == binding['owned_roots'] and len(plan['roots']) == 12
+          assert not plan['whole_project'] and plan['base'] is None and not plan['changed_paths']
+          assert plan['source_sha256'] == binding['source_sha256']
+          PY
+      - name: Fresh owned proofs and exhaustive axiom audit
+        id: fresh
+        timeout-minutes: 25
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json, shutil
+          from pathlib import Path
+          available = int(next(l for l in Path('/proc/meminfo').read_text().splitlines() if l.startswith('MemAvailable:')).split()[1]) * 1024
+          effective = available; groups = []
+          for limit, usage in (('/sys/fs/cgroup/memory.max', '/sys/fs/cgroup/memory.current'), ('/sys/fs/cgroup/memory/memory.limit_in_bytes', '/sys/fs/cgroup/memory/memory.usage_in_bytes')):
+              if Path(limit).is_file() and Path(usage).is_file() and Path(limit).read_text().strip() != 'max':
+                  headroom = max(0, int(Path(limit).read_text()) - int(Path(usage).read_text()))
+                  effective = min(effective, headroom); groups.append({'limit_file': limit, 'headroom_bytes': headroom})
+          result = {'mem_available_bytes': available, 'effective_memory_headroom_bytes': effective,
+              'cgroup_limits': groups, 'required_memory_bytes': 5500 * 1024**2, 'free_disk_bytes': shutil.disk_usage('.').free}
+          Path('.lean-ci/validation-provenance/build-resources.json').write_text(json.dumps(result, indent=2) + '\n')
+          assert effective >= result['required_memory_bytes'], 'Insufficient memory for one 3500MiB worker plus controller margin'
+          assert result['free_disk_bytes'] >= 4 * 1024**3, 'Insufficient build/checkpoint headroom'
+          PY
+          python3 tools/lean/local_ci.py --repo . --state .lean-ci/current-state --cache-dir .lean-ci/cache build --plan .lean-ci/current-state/plan.json --fresh --jobs 1 --memory-mib 3500 2>&1 | tee .lean-ci/validation-provenance/build.log
+      - name: Verify tracked proof worktree remains unchanged
+        if: always()
+        run: git diff --exit-code HEAD --
+      - name: Collect compact current-run evidence
+        if: always()
+        env:
+          FRESH_OUTCOME: ${{ steps.fresh.outcome }}
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, os, shutil, zipfile
+          from pathlib import Path
+          repo = Path.cwd(); root = repo / '.lean-ci'; packet = root / 'compact-evidence'; packet.mkdir()
+          provenance = root / 'validation-provenance'
+          if provenance.exists(): shutil.copytree(provenance, packet / 'provenance')
+          binding_path = provenance / 'binding.json'; binding_verified = binding_path.exists()
+          binding = json.loads(binding_path.read_text()) if binding_verified else {
+              'proof_source_commit': os.environ['PROOF_SOURCE_SHA'],
+              'owned_roots': sorted('JainFirst.Unconditional.RelativeHomotopyRegularity.' + n for n in ('Selection', 'Reassociate', 'Index', 'Native', 'Original', 'Aggregate', 'Construct', 'Core', 'Compact', 'CompactConstruct', 'Combined', 'Audit'))}
+          owned = binding['owned_roots']
+          files = [m.replace('.', '/') + '.lean' for m in owned] + [
+              'lean-toolchain', 'lakefile.toml', 'lake-manifest.json', 'tools/lean/ci.py',
+              'tools/lean/local_ci.py', 'tools/lean/lean_gate.py', 'tools/lean/provision.py',
+              'tools/lean/continuation_nearby_check_5f89.py',
+              'ci/lean/contributions/relative-homotopy-regularity-1fe023.json',
+              '.github/workflows/relative-homotopy-regularity-1fe023-validation.yml']
+          missing_sources = []
+          for name in files:
+              if not (repo / name).is_file(): missing_sources.append(name); continue
+              dst = packet / 'proof-source' / name; dst.parent.mkdir(parents=True, exist_ok=True); shutil.copy2(repo / name, dst)
+          state = root / 'current-state'; latest = state / 'latest.json'; summary = None; run = None; interrupted = False
+          if (state / 'plan.json').exists(): shutil.copy2(state / 'plan.json', packet / 'plan.json')
+          if latest.exists():
+              shutil.copy2(latest, packet / 'latest.json')
+              run = Path(json.loads(latest.read_text())['run']).resolve()
+          elif (state / 'runs').is_dir():
+              candidates = [p for p in (state / 'runs').iterdir() if p.is_dir() and (p / 'plan.json').is_file()]
+              assert len(candidates) <= 1, 'Ambiguous current-run fallback'
+              if candidates: run = candidates[0].resolve(); interrupted = True
+          if run is not None:
+              assert run.parent == (state / 'runs').resolve()
+              plan = json.loads((run / 'plan.json').read_text())
+              assert plan['source_commit'] == os.environ['GITHUB_SHA'] and plan['roots'] == owned
+              summary = json.loads((run / 'summary.json').read_text()) if (run / 'summary.json').exists() else {'status': 'interrupted', 'acceptance': 'none'}
+              interrupted = interrupted or summary.get('status') in ('running', 'interrupted', 'interrupted-or-invalidated')
+              for source in run.glob('*.json'):
+                  dst = packet / 'run' / source.name; dst.parent.mkdir(parents=True, exist_ok=True); shutil.copy2(source, dst)
+              if (run / 'logs').exists(): shutil.copytree(run / 'logs', packet / 'run/logs')
+              for module in owned:
+                  stem = run / 'strict' / Path(*module.split('.'))
+                  for source in stem.parent.glob(stem.name + '.*'):
+                      assert source.is_file() and not source.is_symlink()
+                      dst = packet / 'run' / source.relative_to(run); dst.parent.mkdir(parents=True, exist_ok=True); shutil.copy2(source, dst)
+          dependency_state = root / 'dependency-state'
+          if dependency_state.exists():
+              for source in dependency_state.rglob('*'):
+                  if source.is_file() and source.suffix in ('.json', '.log') and 'toolchains' not in source.relative_to(dependency_state).parts:
+                      dst = packet / 'dependency-warmup' / source.relative_to(dependency_state)
+                      dst.parent.mkdir(parents=True, exist_ok=True); shutil.copy2(source, dst)
+          (packet / 'acceptance.json').write_text(json.dumps({'proof_source_commit': binding['proof_source_commit'],
+              'checkout_commit': os.environ['GITHUB_SHA'], 'current_run_summary': summary,
+              'binding_verified': binding_verified, 'missing_source_paths': missing_sources,
+              'interrupted': interrupted, 'fresh_step_outcome': os.environ.get('FRESH_OUTCOME'),
+              'borrowed_dependency_binaries_included': False,
+              'acceptance': 'Current-run compiler evidence only; full independent audit and mathematical review remain required.'}, indent=2) + '\n')
+          hashes = {str(p.relative_to(packet)): hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(packet.rglob('*')) if p.is_file()}
+          (packet / 'files-sha256.json').write_text(json.dumps(hashes, indent=2, sort_keys=True) + '\n')
+          archive = root / 'compact-evidence.zip'
+          with zipfile.ZipFile(archive, 'w', compression=zipfile.ZIP_DEFLATED) as z:
+              for p in sorted(packet.rglob('*')):
+                  if p.is_file(): z.write(p, p.relative_to(packet))
+          (root / 'compact-evidence.sha256').write_text(hashlib.sha256(archive.read_bytes()).hexdigest() + '  compact-evidence.zip\n')
+          PY
+      - name: Upload compact proof evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: relative-homotopy-regularity-1fe023-evidence-${{ github.run_attempt }}
+          path: |
+            .lean-ci/compact-evidence.zip
+            .lean-ci/compact-evidence.sha256
+          if-no-files-found: error
+          retention-days: 14
+          compression-level: 0
+      - name: Preserve native checkpoint separately
+        if: always()
+        run: |
+          python3 -c 'import shutil; assert shutil.disk_usage(".").free >= 4 * 1024**3, "Insufficient checkpoint space"'
+          python3 tools/lean/local_ci.py --repo . --state .lean-ci/current-state --cache-dir .lean-ci/cache pack .lean-ci/validation-checkpoint.tar.gz
+          sha256sum .lean-ci/validation-checkpoint.tar.gz > .lean-ci/validation-checkpoint.sha256
+      - name: Upload reusable checkpoint
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: relative-homotopy-regularity-1fe023-checkpoint-${{ github.run_attempt }}
+          path: |
+            .lean-ci/validation-checkpoint.tar.gz
+            .lean-ci/validation-checkpoint.sha256
+          if-no-files-found: error
+          retention-days: 14
+          compression-level: 0
