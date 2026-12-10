@@ -6327,7 +6327,7 @@
       "paperLabel": "Analytic foundations",
       "id": "collar-coverage--disc-local-fullness",
       "title": "Make the disc gluing locally full in the native quotient",
-      "statement": "For every required pair and face, after one common restriction below the correction, injectivity, nonstationarity and recovered-index thresholds, every open parameter interval J containing epsilon has recovered translation classes containing a neighbourhood of the class of g_epsilon in the original native quotient.",
+      "statement": "For every required pair and face, after one common restriction below the correction, injectivity and class-addition thresholds, every open parameter interval J containing epsilon has recovered translation classes containing a neighbourhood of the class of g_epsilon in the original native quotient.",
       "needs": [
         "collar-coverage--disc-injectivity",
         "collar-coverage--disc-native-continuity",
@@ -6341,7 +6341,7 @@
         "JainFirst/Unconditional/DiscFaceIndex/SmoothingBaseIndex.lean",
         "JainFirst/Unconditional/DiscFaceIndex/SmoothingTrineIndex.lean"
       ],
-      "evidence": "Open. Formed with the native translation quotient (stripTranslation, JainFirst/Floer/StripCore.lean). Available: the generic local-fullness engine isOpenEmbedding_of_realCoordinates (JainFirst/Analysis/NativeCurveLocalFullness.lean) used by the broken-strip lanes, and the native quotient charts of the three coverage actions. Missing: its inputs on the disc recoveries (injectivity, continuity, index two). The discarded separate index obligation is a pointwise consequence of the same disc-class-addition identity below its existing common threshold, with the original packet, delta, supplied base charts and relative law retained. No re-selection or additional scale restriction is used. See blueprint/evidence/open-obligation-reduction-20261210/mathematical-reconstruction.md.",
+      "evidence": "Open. Formed with the native translation quotient (stripTranslation, JainFirst/Floer/StripCore.lean). Available: the generic local-fullness engine isOpenEmbedding_of_realCoordinates (JainFirst/Analysis/NativeCurveLocalFullness.lean) used by the broken-strip lanes, and the native quotient charts of the three coverage actions. Missing: its inputs on the disc recoveries (injectivity, continuity, index two). The discarded separate index obligation is a pointwise consequence of the same disc-class-addition identity below its existing common threshold, with the original packet, delta, supplied base charts and relative law retained. No re-selection or additional scale restriction is used. See blueprint/evidence/open-obligation-reduction-20261210/mathematical-reconstruction.md. Energy2pi and nonstationarity also hold at that exact class-addition threshold, so there is no separate nonstationarity restriction.",
       "assumptions": "Use exactly the same recovered C and the original quotient charts: mixed-regularity--native-quotient-coverage for nonempty stages, mixed-regularity--base-native-quotient-coverage at the base, and varying-vertex-data--native-quotient-coverage for S. The scale restriction retains all witnesses. This is local openness at positive scales, not coverage of arbitrary disc-convergent sequences or convergence at the missing endpoint."
     },
     {
@@ -6362,7 +6362,7 @@
         "JainFirst/Unconditional/OrderedLevels/Nondegenerate.lean",
         "JainFirst/Floer/HamiltonianStationaryStripCore.lean"
       ],
-      "evidence": "Open actual coherent disc collar. Geometric coverage, compatibility with other collars, equivalence between parameter convergence and FullConverges, and the original Sobolev realization have separate actions on these same chosen maps. Identical original frames give the native norm-comparison clauses. The same recovered family gives the punctured native quotient collar by continuity, injectivity and local fullness after one common threshold restriction, with its proved class, energy, nonstationarity and recovered index; physical-jet convergence is a shared upstream input, while endpoint full convergence, coverage and Sobolev realization remain separate. The discarded separate index and energy obligation is a pointwise consequence of the same disc-class-addition identity below its existing common threshold, with the original packet, delta, supplied base charts and relative law retained. No re-selection or additional scale restriction is used. See blueprint/evidence/open-obligation-reduction-20261210/mathematical-reconstruction.md.",
+      "evidence": "Open construction of the same actual native disc curve as a homeomorphic collar in the original quotient. Its genuine continuity, quotient injectivity and local fullness remain the existing required inputs. The original disc class already gives full index two, energy2pi and nonstationarity at the same common class-addition threshold, retaining the original packet, admissible weight and supplied base charts. The exact conversion of the current local-fullness statement to an open embedding remains part of this action; no uncompiled topological adapter is counted as a completed reduction. The generic ClassFibreCollar.ofStrip transport is already available once that collar is supplied. Full physical native convergence, quantitative disc coverage and the class-preserving counted-end/multiplicity equivalence remain separate. No extra polygon SobolevRealization is required.",
       "legacyId": "collar-coverage",
       "group": "Nonlinear gluing",
       "paper": "foundations",
@@ -6584,23 +6584,22 @@
     {
       "id": "collar-coverage--disc-coverage",
       "title": "Cover strips near a disc face",
-      "statement": "For every required pair Q, each native strip sufficiently close to an actual minimal-disc face lies in its disc gluing collar.",
+      "statement": "For every required pair Q, each actual minimal-disc face and each positive bound on its retained gluing scale, every original native strip sequence FullConverging to that designated face is eventually represented by the same chosen disc gluing collar below that bound.",
       "status": "open",
       "needs": [
         "collar-coverage--disc-collar",
-        "collar-coverage--disc-native-convergence",
         "collar-coverage--disc-slice-closeness",
         "collar-coverage--disc-value-uniqueness"
       ],
       "files": [
         "JainFirst/NativeInterface/V2/Gluing.lean"
       ],
-      "evidence": "Unmet obligation in the original record; supporting references do not establish this claim. Native convergence, the assembled sliced-coordinate conclusion and value uniqueness identify every sufficiently close strip with the same correction family and hence its disc collar; normalization, global closeness, reverse traces and weighted membership are explicit upstream obligations.",
+      "evidence": "Unmet obligation in the original record; supporting references do not establish this claim. Native convergence, the assembled sliced-coordinate conclusion and value uniqueness identify every sufficiently close strip with the same correction family and hence its disc collar; normalization, global closeness, reverse traces and weighted membership are explicit upstream obligations. The arbitrary positive scale bound is the same quantitative clause formerly stated in the parameter-limit action, supplied by the existing retained normalized scales tending to zero and value-uniqueness. This action remains Open for those actual geometric producers; the abstract convergence of an injective collar parameter is an existing theorem.",
       "legacyId": "collar-coverage",
       "group": "Nonlinear gluing",
       "paper": "foundations",
       "paperLabel": "Analytic foundations",
-      "assumptions": "Q is the fixed local trine datum S or an ordinary stage P(s), with its original datum, positive weight, full carriers and chosen corrections."
+      "assumptions": "Q is the fixed local trine datum S or an ordinary stage P(s), with its original datum, positive weight, full carriers and chosen corrections. Retain the quantitative same-family clause already required by the original parameter-limit contract. The original slice-closeness input supplies literal zero coordinates at retained scales epsilon_m tending to zero, and value-uniqueness identifies those zeros with the same correction family. Use the original scale, or its already recorded reparametrization with an exact tending-to-zero equivalence. No new geometric producer or scale selection is added."
     },
     {
       "id": "collar-coverage--collar-coherence",
@@ -7288,7 +7287,8 @@
         "ordinary-low-dimensional-compactification--boundary-interior-charts",
         "collar-coverage--parameter-full-convergence",
         "face-list--breaking-limits",
-        "face-list--face-building-injectivity"
+        "face-list--face-building-injectivity",
+        "collar-coverage--disc-coverage"
       ],
       "files": [
         "JainFirst/NativeInterface/V2/Boundary.lean",
@@ -25364,22 +25364,18 @@
       "title": "Identify collar parameter convergence",
       "statement": "For every sequence in a same chosen native collar, its parameter tends to zero if and only if its original native configurations FullConverge to that designated face.",
       "needs": [
-        "collar-coverage--broken-collar",
-        "collar-coverage--disc-collar",
-        "gluing-convergence--trine-coherent-physical-jets",
-        "gluing-convergence--stage-coherent-physical-jets",
-        "gluing-convergence--trine-coherent-total-energy",
-        "gluing-convergence--stage-coherent-total-energy",
         "collar-coverage--broken-collar-full-convergence",
         "collar-coverage--broken-collar-parameter-limit",
         "collar-coverage--disc-collar-full-convergence",
-        "collar-coverage--disc-collar-parameter-limit"
+        "collar-coverage--disc-slice-closeness",
+        "collar-coverage--disc-value-uniqueness"
       ],
       "assumptions": "Use the same chosen broken-strip and disc collars, native correction maps, original Q=S or P(s), positive weight, full original end and boundary data. Retain the original internal weighted correction sources and frames; do not choose replacement maps or frames to obtain the conclusion. Internal source/frame data here are those used to construct the same native correction collars; no extra polygon SobolevRealization or discarded norm-transport acceptance is required.",
-      "evidence": "Open exact NativeEndGluingAcceptance equivalence (Gluing:61–63) for the full Boundary.FullConverges relation. The required same-map geometric/gauge/end/equation/class clauses must be discharged; TrineGluingCompactBroken.StripBrokenConverges is only a supporting narrower relation. Update, 6 Dec 2026 (decision of consult 024, Q3): the energy and jet inputs are the applications to the coherent correction families (gluing-convergence--stage-coherent-total-energy, gluing-convergence--stage-coherent-physical-jets, gluing-convergence--trine-coherent-total-energy, gluing-convergence--trine-coherent-physical-jets). This action is the conjunction of the forward and reverse convergence implications for the SAME chosen broken and disc collars. Forward broken convergence uses the shared native chain bridge. Forward disc convergence uses the separate corrected-disc jet theorem, original class and energy, and shared gauge/equation clauses. Both reverse implications use quantitative tail coverage and collar injectivity, without escape actions or far-end extension assumptions. The required comparison is native physical convergence to the designated face and the same collar parameter. The original internal weighted frames remain fixed; the discarded polygon Sobolev acceptance interface is not an input. See blueprint/evidence/open-obligation-reduction-20261210/mathematical-reconstruction.md.",
+      "evidence": "Open assembly of the original forward and reverse FullConverges implications for the same selected broken and disc collars. The original broken-strip inputs are retained. The disc forward implication remains Open in disc-collar-full-convergence, with its physical boundary-window and native gauge attachment. The disc converse follows from the original full-sequence native reading, retained normalized scales tending to zero, value-uniqueness in the same correction family, and original quotient injectivity. Apply the existing generic tendsto_parameter_zero_of_cofinal_neck: N=1/epsilon0 gives exactly the original positive scale interval, and the same small-scale representatives supply cofinal reciprocal-neck coverage. Equivalently, original injectivity gives eventual equality with those normalized scales. The three primitive quantitative producers are explicit inputs. This only concerns the designated face and does not restore arbitrary-building exhaustion. No endpoint extension, new correction family or additional analytic estimate is introduced.",
       "files": [
         "JainFirst/NativeInterface/V2/Gluing.lean",
-        "JainFirst/NativeInterface/V2/Boundary.lean"
+        "JainFirst/NativeInterface/V2/Boundary.lean",
+        "JainFirst/Pairwise/NativeBrokenCollarParameterLimit.lean"
       ],
       "status": "open"
     },
@@ -26854,9 +26850,7 @@
       "statement": "Construct the relative inverse homotopy H_{T,c} on every nonnegative neck, with the literal original identity datum at T=0 and the same two selected comparisons at the broken T→∞ end.",
       "status": "proved",
       "needs": [
-        "continuation-data",
-        "continuation-regularity",
-        "cylindrical-test-curves--selected-comparison-endpoints"
+        "continuation-regularity"
       ],
       "files": [
         "JainFirst/Pairwise/HamiltonianImageContinuationRoundTrip.lean",
@@ -26866,7 +26860,7 @@
         "JainFirst/Pairwise/NativeRelativeContinuationMovingTracks.lean",
         "JainFirst/Pairwise/NativeRelativeContinuationMovingJets.lean"
       ],
-      "assumptions": "For each fixed graph instance retain the exact required ordered endpoint data, full chord paths, original boundary labels or prescribed moving tracks, coefficient field and characters. K_b denotes one retained admissible family; K is its one selected regular member. Never replace an endpoint or reselect the datum independently in a downstream action. Let H_tau,c denote this retained candidate family, where tau is the geometric homotopy/neck parameter and c is the permitted relative perturbation parameter. The regularity action chooses one c* and thereafter H_tau means H_tau,c*. Include every required neck length. Its finite geometric boundary is the literal identity datum at T=0. Its infinite-neck limits are the ordered broken buildings of the same already selected forward and reverse comparison members. No additional finite comparison-map face is required. The relative perturbation vanishes at zero neck and in the broken limit; the original endpoint data and both selected comparison parameters remain fixed. Every candidate is relative to these faces and retains the same full endpoints, tracks and admissible family K_b; later selection of c* must not reselect the K map faces.",
+      "assumptions": "For each fixed graph instance retain the exact required ordered endpoint data, full chord paths, original boundary labels or prescribed moving tracks, coefficient field and characters. K_b denotes one retained admissible family; K is its one selected regular member. Never replace an endpoint or reselect the datum independently in a downstream action. Let H_tau,c denote this retained candidate family, where tau is the geometric homotopy/neck parameter and c is the permitted relative perturbation parameter. The regularity action chooses one c* and thereafter H_tau means H_tau,c*. Include every required neck length. Its finite geometric boundary is the literal identity datum at T=0. Its infinite-neck limits are the ordered broken buildings of the same already selected forward and reverse comparison members. No additional finite comparison-map face is required. The relative perturbation vanishes at zero neck and in the broken limit; the original endpoint data and both selected comparison parameters remain fixed. Every candidate is relative to these faces and retains the same full endpoints, tracks and admissible family K_b; later selection of c* must not reselect the original selected comparison limits.",
       "evidence": "The same supplied constructors and their existing accepted proofs apply after the explicit identity-face contract correction. See blueprint/evidence/open-obligation-reduction-20261210/mathematical-reconstruction.md and source-bindings.json. The original record and earlier qualification are preserved at blueprint/atomic/history/open-obligation-reduction-20261210-before.json. No new source, compiler receipt, regular selection, compactification or gluing acceptance is claimed.",
       "legacyId": "continuation-homotopies",
       "group": "Replacing one edge",
@@ -27042,10 +27036,7 @@
       "statement": "Select one c* in the retained relative family so that H_tau=H_tau,c* has surjective state-plus-homotopy-parameter derivative at every required zero.",
       "status": "open",
       "needs": [
-        "continuation-analysis--parameter-data",
-        "continuation-analysis--parameter-sections",
         "continuation-analysis--parameter-fredholm",
-        "continuation-analysis--universal-onto",
         "continuation-analysis--parameter-universal-onto",
         "continuation-analysis--parameter-chart-cover",
         "continuation-analysis--identity-face-regularity"
@@ -27055,7 +27046,7 @@
         "JainFirst/Pairwise/HamiltonianImageContinuationLocalRegularity.lean",
         "JainFirst/ParametricTransversality.lean"
       ],
-      "assumptions": "For each fixed graph instance retain the exact required ordered endpoint data, full chord paths, original boundary labels or prescribed moving tracks, coefficient field and characters. K_b denotes one retained admissible family; K is its one selected regular member. Never replace an endpoint or reselect the datum independently in a downstream action. Choose c* once inside H_tau,c, preserving its already fixed K boundary faces and all support restrictions. Prove a single global relative selection for all required fibres and use that identical H_tau=H_tau,c* in every later action. Fixed-member state regularity is not parameter-family regularity, and the homotopy parameter contributes to expected dimension. Choose the single retained regular relative parameter c* inside a preassigned open ball of positive radius about zero. Use the same radius for the closed-ball analytic allowance and retain that same c* thereafter. This local choice within an open ball is part of the existing relative genericity obligation, not a new selected family.",
+      "assumptions": "For each fixed graph instance retain the exact required ordered endpoint data, full chord paths, original boundary labels or prescribed moving tracks, coefficient field and characters. K_b denotes one retained admissible family; K is its one selected regular member. Never replace an endpoint or reselect the datum independently in a downstream action. Choose c* once inside H_tau,c, preserving its identity face at zero neck and its original selected comparison limits at infinite neck and all support restrictions. Prove a single global relative selection for all required fibres and use that identical H_tau=H_tau,c* in every later action. Fixed-member state regularity is not parameter-family regularity, and the homotopy parameter contributes to expected dimension. Choose the single retained regular relative parameter c* inside a preassigned open ball of positive radius about zero. Use the same radius for the closed-ball analytic allowance and retain that same c* thereafter. This local choice within an open ball is part of the existing relative genericity obligation, not a new selected family.",
       "evidence": "Open relative transversality. The local index-zero source theorem does not prove global regularity of an arbitrary one-parameter family or its faces. Reuse update, 6 Dec: JainFirst.residual_isRegularParameterOn_of_fredholm and JainFirst.dense_residual_forall in ParametricTransversality.lean already provide global residual selection for Banach parameters and countably many conditions, using literal parameter readback from the same universal zero chart. Apply them with state plus geometric homotopy parameter as the state block and c as the selection parameter, after proving the actual relative-family smoothness, Fredholm, total-onto and countability hypotheses. A new general Lyapunov-Schmidt or finite-dimensional Sard port is unnecessary for this chosen selection route. The remaining selection is the countable residual selection on positive-neck native charts, together with the separate identity-face regularity transfer, using the same relative family, original weight and one selected relative parameter throughout. The parameter must lie in the preassigned positive-radius ball used by the same-family all-neck curvature bound; the relative regularity action remains Open. See blueprint/evidence/open-obligation-reduction-20261210/mathematical-reconstruction.md.",
       "legacyId": "continuation-homotopies",
       "group": "Replacing one edge",
