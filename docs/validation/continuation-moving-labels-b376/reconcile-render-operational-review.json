@@ -1,0 +1,134 @@
+{
+  "schema": "jain-b376-combined-controller-operational-review-v1",
+  "review_status": "accepted-for-one-create-only-owned-result-publication",
+  "reviewed_at_utc": "2026-12-10 05:32:25 UTC",
+  "repository": "gexahedron/unit-vector-flows-lean",
+  "scope": "Narrow independent operational review of the combined controller's capture, isolation, token handling, newly appended publication code, and workflow/runtime binding. Mathematical authority continuity, target-only metadata and normal-builder/SVG semantics are covered by the separate integration review.",
+  "source": {
+    "bytes": 36665,
+    "sha256": "c5ad51c431586f2725699fb65ea3eac256008ddefeebff4609a511601e4ec8dd",
+    "computed_git_blob_sha1": "6f64ace6ed76fef19aaeeeaa278a5408ca0e50ea",
+    "local_path": "/tmp/jain-b376-preflight/reconcile-render.py"
+  },
+  "workflow": {
+    "path": ".github/workflows/reconcile-render-moving-label-b376.yml",
+    "bytes": 43951,
+    "sha256": "a30e0cb21dbe4a38818ff7800020150d0e46f040f5bcc5f5d475f4c46bd2353b",
+    "computed_git_blob_sha1": "d0e57e262f09bcd4fc9723eb752a9240ac5f316e",
+    "embedded_python_exactly_equals_reviewed_source": true
+  },
+  "authority_input": {
+    "path": "ci/lean/publications/continuation-moving-labels-b376/reconcile-render-authority.json",
+    "blob": "b7e04bcdd137793550c4ed8c74d3943d7d9705ee",
+    "bytes": 17485,
+    "sha256": "9b1ecafb4d614ed903959d79b7de7f9cbc7870ef8a4b4859730666227544d4d1",
+    "remote_blob_readback_verified": true
+  },
+  "fixed_controller_context": {
+    "branch": "codex/jain-b376-reconcile-render",
+    "event": "push",
+    "required_direct_parent": "dd8c92c3e6d6a8b14a86388fccb7340431d1eb52",
+    "parent_tree": "aa85aaecca59e92919c27123cc8baf861db6d7de",
+    "exact_controller_diff": "Only two additions: the reviewed workflow and exact historical authority input.",
+    "guards": [
+      "GITHUB_ACTIONS=true",
+      "fixed repository and branch",
+      "GITHUB_SHA equals GITHUB_WORKFLOW_SHA and checkout HEAD",
+      "fixed GITHUB_WORKFLOW_REF",
+      "one direct immutable authority parent",
+      "clean staged and unstaged controller worktree",
+      "exact authority input SHA256 and length"
+    ]
+  },
+  "workflow_permissions": {
+    "workflow_default_contents": "read",
+    "publication_job_contents": "write",
+    "runner": "ubuntu-24.04",
+    "timeout_minutes": 30,
+    "checkout": "actions/checkout@v4",
+    "checkout_fetch_depth": 2,
+    "checkout_persist_credentials": false,
+    "checkout_sparse_paths_bounded": true,
+    "token_scope": "GH_TOKEN is supplied only to the single publication step from github.token.",
+    "token_handling": "The program reads GH_TOKEN into memory and sends it only in the Authorization header to the fixed https://api.github.com/repos/gexahedron/unit-vector-flows-lean Git Database API. It does not print it, interpolate it into a shell command, or include it in source, receipt, tree, commit or branch payloads. HTTP errors expose only the numeric status.",
+    "shell": "bash set -euo pipefail with a literal quoted Python heredoc; all Git subprocess calls use argument arrays."
+  },
+  "immutable_capture_and_isolation": {
+    "main_ref_reads_exactly_one": true,
+    "captured_main_validated_as_commit": true,
+    "subsequent_git_reads_by_captured_sha": true,
+    "required_promotion_base_ancestor": "b8a70fa9593ce6608692b0c32701b776537c02a9",
+    "index": "Each tree is assembled with a fresh temporary GIT_INDEX_FILE seeded from the captured main commit.",
+    "render_worktree": "A detached temporary worktree is created from the locally verified reconstructed source tree; the controller worktree and its staged index are not used as the result tree.",
+    "local_source_commit": "An explicit local commit-tree object supplies the detached worktree; the receipt identifies the underlying source tree and does not claim this local commit as the published result.",
+    "result_tree_base": "The immutable captured current-main tree, with only the exact admitted paths overlaid.",
+    "operational_paths_absent_from_result": [
+      ".github/workflows/reconcile-render-moving-label-b376.yml",
+      "ci/lean/publications/continuation-moving-labels-b376/reconcile-render-authority.json"
+    ],
+    "result_change_scope": {
+      "total_paths": 25,
+      "immutable_authority_additions": 19,
+      "computed_metadata_modifications": 3,
+      "generated_output_modifications": 2,
+      "new_public_receipt": 1
+    },
+    "no_existing_source_or_peer_branch_mutation": true
+  },
+  "remote_mutations": {
+    "endpoint_base": "https://api.github.com/repos/gexahedron/unit-vector-flows-lean",
+    "allowed_post_suffixes": [
+      "/git/blobs",
+      "/git/trees",
+      "/git/commits",
+      "/git/refs"
+    ],
+    "new_blob_payloads_exactly": [
+      "blueprint/milestones.json",
+      "blueprint/atomic/catalogue.json",
+      "blueprint/evidence/complete-source-audit.json",
+      "blueprint/index.html",
+      "blueprint/dependency_graph.svg",
+      "blueprint/evidence/continuation-moving-labels-b376-review/reconciled-render.json"
+    ],
+    "blob_encoding": "Public UTF-8; returned Git blob identities must match locally calculated entries.",
+    "tree": "One Git tree POST using captured base_tree plus exactly the admitted entries; returned identity must equal the locally verified final tree.",
+    "commit": "One Git commit POST with the verified final tree and ordered parents [863f809080d7226119f55e3000227c1b39029333, captured_main]. Returned tree and parents are checked.",
+    "destination_ref": "refs/heads/codex/jain-b376-rendered-result",
+    "branch_write": "One POST /git/refs creates only the expected-absent exact destination. Absence is checked before work and immediately before atomic creation; a racing existing branch causes failure rather than update.",
+    "branch_readback": true,
+    "existing_ref_update": false,
+    "ref_delete": false,
+    "force_push": false,
+    "main_write": false,
+    "pull_request_write": false,
+    "branch_rule_change": false,
+    "partial_failure_effect": "Failures before final ref creation can leave only immutable unreferenced objects. No fallback updates an existing branch."
+  },
+  "receipt_context": {
+    "status": "rendered-for-final-review",
+    "records_actual_captured_main_commit_and_tree": true,
+    "records_actual_authority_commit_and_tree": true,
+    "records_actual_source_tree_and_rendered_tree_without_receipt": true,
+    "records_controller_commit_and_workflow_hash": true,
+    "records_provider_run_attempt_and_event": true,
+    "avoids_self_referential_future_commit_ids": true,
+    "runtime_result_marker": "B376_RECONCILED_RENDER_RESULT",
+    "marker_printed_after_successful_exact_ref_readback": true,
+    "final_integration_review": "pending",
+    "no_new_lean_build_claim": true,
+    "no_raw_artifact_publication_claim": true
+  },
+  "validation_performed": {
+    "source_and_workflow_lengths_hashes_recomputed": true,
+    "embedded_source_byte_identity_verified": true,
+    "python_ast_parse_passed": true,
+    "exact_authority_blob_readback_verified": true,
+    "source_runtime_execution": false,
+    "workflow_dispatched_by_reviewer": false,
+    "artifact_download": false,
+    "new_lean_build": false
+  },
+  "conclusion": "No concrete operational blocker remains for the exact reviewed controller and authority input. This is source/workflow acceptance, not a claim that the future hosted render or publication has succeeded. Actual run/job/receipt/result identities and final integration still require runtime evidence.",
+  "reviewer_writes": "Only this immutable review Git blob; no repository reference, pull request, workflow dispatch, rule, peer source or cache mutation."
+}
