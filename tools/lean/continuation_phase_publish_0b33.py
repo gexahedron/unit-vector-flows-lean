@@ -7,6 +7,7 @@ rewrite PR143, merge a PR, or import controller/integration/verifier ancestry.
 The guarded candidate publication design follows the accepted 268b publisher.
 """
 import argparse
+import base64
 from collections import Counter
 import copy
 import datetime
@@ -27,7 +28,7 @@ SCRIPT = "tools/lean/continuation_phase_publish_0b33.py"
 WORKFLOW = ".github/workflows/continuation-phase-publish-0b33.yml"
 CONFIG = "ci/lean/diagnostics/continuation-phase-publication-0b33.json"
 PROPOSAL = "ci/lean/diagnostics/continuation-phase-publication-proposal-0b33.json"
-PROPOSAL_SHA256 = "815efe65da1bff3d55e226ca1c79a6971fdd73b801e73b159009134e25f31bf7"
+PROPOSAL_SHA256 = "b7d35e0cf244c41c18d260437c009ea8ed660c41ac16ce5991f58ed0281768ec"
 ACTION = "continuation-maps--breaking-phase-slice"
 NEED = "continuation-maps--breaking-equation-continuity"
 KEY = "continuationPhysicalPhase0b33"
@@ -45,6 +46,10 @@ COORDINATION_PREFIXES = (
     "Active Codex continuation physical-phase lane (9 Dec, session `0b330a20fc20`",
     "Continuation physical-phase 0b33 progress (9 Dec):",
 )
+COORDINATION_RESULT_PREFIXES = (
+    "Completed Codex continuation physical-phase lane (10 Dec, session `0b330a20fc20`",
+    "Continuation physical-phase 0b33 progress (9 Dec):",
+)
 PRODUCER = {
     "run_id": 48425272066, "run_attempt": 1, "job_id": 148737072694,
     "source_commit": "e781f88e356706c1aa09a6e30b2601e0ef811de2",
@@ -52,6 +57,22 @@ PRODUCER = {
     "workflow_sha": "e781f88e356706c1aa09a6e30b2601e0ef811de2",
     "artifact_id": 16346667288, "artifact_zip_bytes": 20889345,
     "artifact_digest": "sha256:20150f2508ebca08f68731c8a05109036e35bf771d41cdf0675b245c592f544f",
+}
+# These two preserved original-log byte segments split a UTF-8 code point.
+# They are not archives; no other raw-byte exception is allowed.
+RAW_LOG_PARTS = {
+    DATED + "hosted-integration-48425272066/job.log.parts/0027.bin": {
+        "blob": "5f6f812b02d6ab2a1b9ca6aeb81df5e9f004702d", "bytes": 65536,
+        "sha256": "3a4932009cfab8d9500cb3d3f1dff0acc4d022a9a40fce2f1774fc810c9114a0",
+        "mirror": DATED + "hosted-integration-48425272066/job.log.parts-base64/0027.b64",
+        "mirror_blob": "6c0ba48533f4ecc52bbd164276de66e6238aae89",
+    },
+    DATED + "hosted-integration-48425272066/job.log.parts/0028.bin": {
+        "blob": "c15b959b5d724016a068989d5a6cc37b08321de8", "bytes": 65536,
+        "sha256": "839b0ac3a74169a06b2d4ce45902e9592c53ccc773a05f05a19d3560e81d2f73",
+        "mirror": DATED + "hosted-integration-48425272066/job.log.parts-base64/0028.b64",
+        "mirror_blob": "8118e3f9548cf6653181881c79254f180a12991a",
+    },
 }
 GRAFTS = (
     (PHASE.rstrip("/"), PHASE_TREE),
@@ -310,7 +331,8 @@ def coordination_overlay(root, cfg, proposal):
     require(git_blob(raw) == COORDINATION_BLOB, "coordination baseline changed; re-review the two owned paragraphs")
     spec = proposal["coordination"]
     require(spec["path"] == COORDINATION and spec["originalGitBlob"] == COORDINATION_BLOB
-            and tuple(r["prefix"] for r in spec["replacements"]) == COORDINATION_PREFIXES,
+            and tuple(r["prefix"] for r in spec["replacements"]) == COORDINATION_PREFIXES
+            and tuple(r["resultingPrefix"] for r in spec["replacements"]) == COORDINATION_RESULT_PREFIXES,
             "coordination edit scope differs")
     parts = raw.split(b"\n\n")
     original_parts = list(parts)
@@ -324,7 +346,7 @@ def coordination_overlay(root, cfg, proposal):
         require(parts[index] == record["before"].encode() and index not in selected,
                 "owned coordination paragraph differs from its exact reviewed text")
         after = record["after"]
-        require(after.startswith(record["prefix"]) and after.count("{ACCEPTED_EVIDENCE_URL}") == 1,
+        require(after.startswith(record["resultingPrefix"]) and after.count("{ACCEPTED_EVIDENCE_URL}") == 1,
                 "coordination replacement or evidence binding differs")
         replacement = after.replace("{ACCEPTED_EVIDENCE_URL}", evidence_url).encode()
         require(b"\n" not in replacement and b"\r" not in replacement and b"\0" not in replacement,
@@ -614,11 +636,24 @@ def main():
     require(accepted["sourceSha256"] == source_hashes
             and accepted["sourceGitBlobs"] == {p: row["blob"] for p, row in phase_entries.items()},
             "accepted exact primary source inventory differs")
+    require(set(RAW_LOG_PARTS) <= set(payload), "the two preserved original log segments are missing")
     for path, row in payload.items():
         require(row["type"] == "blob" and row["mode"] in ("100644", "100755"), "nonregular owned payload")
         body = read(root, path)
-        body.decode("utf-8")
-        require(b"\0" not in body and git_blob(body) == row["blob"], "binary or mismatched owned payload")
+        require(b"\0" not in body and git_blob(body) == row["blob"], "NUL or mismatched owned payload")
+        if path in RAW_LOG_PARTS:
+            part = RAW_LOG_PARTS[path]
+            require(row["mode"] == "100644" and row["blob"] == part["blob"]
+                    and len(body) == part["bytes"] and sha(body) == part["sha256"],
+                    "original raw log segment differs from its exact fixed pin")
+            mirror = read(root, part["mirror"])
+            mirror.decode("ascii")
+            require(git_blob(mirror) == part["mirror_blob"]
+                    and base64.b64decode(mirror, validate=True) == body
+                    and base64.b64encode(body) == mirror,
+                    "original log segment differs from its strict canonical ASCII base64 mirror")
+        else:
+            body.decode("utf-8")
     before_html, before_svg = read(root, "blueprint/index.html"), read(root, "blueprint/dependency_graph.svg")
     before, after, target, outputs = metadata_overlay(root, cfg, proposal, accepted, source_hashes)
     for path, body in outputs.items():
