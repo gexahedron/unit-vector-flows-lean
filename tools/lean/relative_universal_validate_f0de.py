@@ -212,6 +212,26 @@ def download(label, downloads, evidence):
     return target
 
 
+def external_frontier(repo, starts):
+    """Include Mathlib imports reached through the requested TauCeti modules.
+
+    The Mathlib cache client closes Mathlib dependencies itself. It cannot infer
+    Mathlib requirements hidden behind TauCeti imports, so traverse precisely
+    that locked source subgraph before asking for the official Mathlib cache.
+    """
+    tau_root = repo / ".lake/packages/TauCeti"
+    tau, mathlib, pending = {}, set(), list(starts)
+    while pending:
+        module = pending.pop()
+        if module.startswith("Mathlib.") or module == "Mathlib":
+            mathlib.add(module)
+        elif module.startswith("TauCeti.") and module not in tau:
+            source = tau_root / (module.replace(".", "/") + ".lean")
+            tau[module] = digest(source)
+            pending.extend(imports(source))
+    return {"mathlib_targets": sorted(mathlib), "tauceti_sources": tau}
+
+
 def restore_external(repo, state, evidence, prefix, classification, external):
     packages = repo / ".lake/packages"
     manifest = json.loads((repo / "lake-manifest.json").read_bytes())
@@ -227,7 +247,9 @@ def restore_external(repo, state, evidence, prefix, classification, external):
         raise ValueError("TauCeti revision differs from the accepted producer")
     boundary = {p[:-6].replace("/", ".") for p in external if p.endswith(".olean")}
     boundary.update(classification["external_imports"])
-    mathlib = sorted(m for m in boundary if m.startswith("Mathlib."))
+    frontier = external_frontier(repo, boundary)
+    write(evidence / "external-source-frontier.json", frontier)
+    mathlib = frontier["mathlib_targets"]
     tau = sorted(m for m in boundary if m.startswith("TauCeti."))
     if not mathlib or not tau:
         raise ValueError("Expected both accepted external foundations")
