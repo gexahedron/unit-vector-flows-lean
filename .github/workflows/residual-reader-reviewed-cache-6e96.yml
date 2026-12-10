@@ -3,7 +3,7 @@ name: Ordinary splice repair validation from authenticated portable progress 6e9
 # Prepared from the completed ordinary producer, whose build failed.
 # Activation remains a separate reviewed step.
 # The workflow commit is the orchestration producer. Checkout/plan and fresh
-# proof evidence identify the immutable 2a420b3 source explicitly.
+# proof evidence identify the immutable ffa077e source explicitly.
 # The exact ordinary portable producer is authenticated before unchanged restore.
 # Terminal conclusions and archive measurements are pinned to the original completed records.
 # Pinned proof controllers and fresh gates are unchanged; progress grants no acceptance.
@@ -24,20 +24,20 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 330
     env:
-      BASE_SHA: 'c33d48e5720591834eed25506f338d9d2223f68b'
+      BASE_SHA: '2a420b3236e02d3cab674b3a53b48970b82c8aea'
       INPUT_MODULES: ''
       INPUT_CONTRIBUTION: 'ci/lean/contributions/continuation-ordinary-splice-20261210-6e96.json'
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: '2a420b3236e02d3cab674b3a53b48970b82c8aea'
+          ref: 'ffa077e603dbd4ffe7b4b7f7c1b2534bd697c8a7'
           fetch-depth: 2
           persist-credentials: false
       - name: Verify the immutable proof checkout
         shell: bash
         run: |
-          test "$(git rev-parse HEAD)" = '2a420b3236e02d3cab674b3a53b48970b82c8aea'
-          test "$(git rev-parse HEAD^)" = 'c33d48e5720591834eed25506f338d9d2223f68b'
+          test "$(git rev-parse HEAD)" = 'ffa077e603dbd4ffe7b4b7f7c1b2534bd697c8a7'
+          test "$(git rev-parse HEAD^)" = '2a420b3236e02d3cab674b3a53b48970b82c8aea'
           git diff --exit-code
       - uses: actions/setup-python@v5
         with:
@@ -274,7 +274,7 @@ jobs:
           producers = [json.loads(p.read_text())["source_commit"] for p in Path(".lean-ci/runs").glob("*/plan.json")]
           assert producers and set(producers) == {"c33d48e5720591834eed25506f338d9d2223f68b"}
           plan = json.loads(Path(".lean-ci/plan.json").read_text())
-          assert plan["source_commit"] == "2a420b3236e02d3cab674b3a53b48970b82c8aea"
+          assert plan["source_commit"] == "ffa077e603dbd4ffe7b4b7f7c1b2534bd697c8a7"
           assert plan["roots"] == ["JainFirst.Analysis.RegionalFiberDifferenceFirstJet","JainFirst.Analysis.SpatialCoefficientFirstJetFiberBound","JainFirst.Pairwise.NativeContinuationPreglueOrdinarySpliceAudit","JainFirst.Pairwise.NativeContinuationPreglueOrdinarySpliceCoefficients","JainFirst.Pairwise.NativeContinuationPreglueOrdinarySpliceRecovery","JainFirst.Unconditional.ContinuationPreglueResidual.AmbientFirstJet","JainFirst.Unconditional.ContinuationPreglueResidual.AmbientOrdinaryDifference"]
           assert plan["audits"] == ["JainFirst.Pairwise.NativeContinuationPreglueOrdinarySpliceAudit"]
           print("Restored exact portable producer and seven-root consumer plan verified.")
@@ -310,14 +310,14 @@ jobs:
           python3 - <<'PYRECORDS'
           import hashlib, json, os, subprocess
           from pathlib import Path
-          source = "2a420b3236e02d3cab674b3a53b48970b82c8aea"
+          source = "ffa077e603dbd4ffe7b4b7f7c1b2534bd697c8a7"
           audit = "JainFirst.Pairwise.NativeContinuationPreglueOrdinarySpliceAudit"
           expected = {
               "JainFirst.Analysis.RegionalFiberDifferenceFirstJet": "d88e91b404ed82958e8c72fd915095d4afc4273cff6d5661ff37fbfad89aca49",
               "JainFirst.Analysis.SpatialCoefficientFirstJetFiberBound": "1e0751ea78578ab1c8b206486b8a015432f3769fc0051fba6d7256151edf79bf",
               "JainFirst.Pairwise.NativeContinuationPreglueOrdinarySpliceAudit": "5e92bea3b5f2ea2ae6be40508074ecdfc3d0ad6a260ed335e75d5974ae7d17aa",
               "JainFirst.Pairwise.NativeContinuationPreglueOrdinarySpliceCoefficients": "5910d28a21a534e10a919d3e158e282779fa5b8c0dc57920109ab0c99015315e",
-              "JainFirst.Pairwise.NativeContinuationPreglueOrdinarySpliceRecovery": "cf4cc518e2f63f6b2aa4a32a83c8e86c6b13252223ad299bf49311bc94049cdf",
+              "JainFirst.Pairwise.NativeContinuationPreglueOrdinarySpliceRecovery": "59bd86945dda19cc8a5d3d9954079433af71f887cc721e04a74cab090cc067c7",
               "JainFirst.Unconditional.ContinuationPreglueResidual.AmbientFirstJet": "c9dba617d139058856c4098c5b18495859ee1018754d0db8eb569c3b84479cfb",
               "JainFirst.Unconditional.ContinuationPreglueResidual.AmbientOrdinaryDifference": "269a460507e79d3824b495f7c6957f32de9dea91f5a92dc0b6537cb13cbb826b"
           }
