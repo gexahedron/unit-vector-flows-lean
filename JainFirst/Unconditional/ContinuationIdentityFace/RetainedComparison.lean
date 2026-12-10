@@ -215,7 +215,8 @@ theorem retainedNativeSection_fredholm_index :
   let lo := CrossBlock.lower_mem_range RD jLo hRangeLo v
   let hi := CrossBlock.upper_mem_range RD jHi hRangeHi v
   obtain ⟨C, hCertificate, _⟩ := hReg.2.2 v
-  have hBase : sectionGaugePhysicalMap WB forward 0 0 u₀.map = v.map :=
+  have hBase : sectionGaugePhysicalMap WB forward 0 0 u₀.map =
+      (zeroNeckOrdinaryStrip hQ W s p b Kplus Kminus bplus bminus c u₀).map :=
     sectionGaugePhysicalMap_reference WB forward 0 u₀.map
   have hTube : P.reference.tube = P.reference.rawTube :=
     P.reference.tube_eq_relative_raw.trans
@@ -243,7 +244,9 @@ theorem retainedNativeSection_fredholm_index :
 /-- Translation gives strictly positive index to every nonstationary
 zero-neck solution, measured in the originally supplied native packet. -/
 theorem retainedNativeSection_index_pos_of_nonstationary
-    (hNonstationary : v.Nonstationary) : 0 < P.stateDerivative.index := by
+    (hNonstationary :
+      (zeroNeckOrdinaryStrip hQ W s p b Kplus Kminus bplus bminus c u₀).Nonstationary) :
+    0 < P.stateDerivative.index := by
   rw [(retainedNativeSection_fredholm_index hQ W s p b Kplus Kminus bplus bminus
     c u₀ sel hReg P).2]
   exact CrossBlock.levelIndex_pos_of_regular_nonstationary RD jLo jHi hRangeLo hRangeHi
@@ -252,7 +255,8 @@ theorem retainedNativeSection_index_pos_of_nonstationary
 /-- Zero actual state index excludes nonstationarity for this original
 packet, on every native solution and every retained relative parameter. -/
 theorem retainedNativeSection_not_nonstationary_of_index_zero
-    (hIndex : P.stateDerivative.index = 0) : ¬ v.Nonstationary := by
+    (hIndex : P.stateDerivative.index = 0) :
+    ¬ (zeroNeckOrdinaryStrip hQ W s p b Kplus Kminus bplus bminus c u₀).Nonstationary := by
   intro hNonstationary
   have hPositive := retainedNativeSection_index_pos_of_nonstationary hQ W s p b
     Kplus Kminus bplus bminus c u₀ sel hReg P hNonstationary

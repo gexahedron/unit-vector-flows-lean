@@ -184,6 +184,23 @@ canonical local-instance binding syntax requested by the style linter.
 All four public conjugacy contracts and the strict warning policy remain
 unchanged. This remains a source repair, not full runtime acceptance.
 
+A separate check supplied useful diagnostics for the identical
+`RetainedComparison` source blob `f095c103baa00dc50320d76249f90a1dab034b9d`.
+Its round-two source was `3e28ae2682eea44da09b49ae79a5f8bef5114c64`,
+artifact `16417311030`, SHA256
+`24424055a5a62acd995a847fc9f3f88ed961a94a6e802a111c0a47127e45aeb2`.
+That check used a different `ExactConjugacy` file and its multi-round
+controller has not been accepted as this contribution's compiler evidence.
+The immutable matching-file comparison, actual three identifier errors,
+and complete diagnostic limitations are recorded in
+`peer-batch-round2-feedback/`.
+
+The following RetainedComparison repair expands its existing ordinary-strip
+notation literally at the three field projections. It retains the same
+native solution, all original parameters and all intended hypotheses and
+conclusions. This diagnostic reuse supplies no fresh-build or Audit
+acceptance; the repaired source still requires the owner's exact check.
+
 The upstream owner merged PR #205 at main commit
 `188fe6093c418124f56034e20da6e59f71b024e6`. All fourteen imported source
 blobs were rechecked against that main and match V14 exactly. Integration
