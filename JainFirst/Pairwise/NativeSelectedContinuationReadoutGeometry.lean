@@ -100,6 +100,7 @@ structure RetainedReadoutAt
 
 variable {incl : SmoothEmbedding I 𝓘(ℝ, A) ∞ M A}
 
+omit [FiniteDimensional ℝ A] in
 /-- The retained coefficient background already proves feature smoothness,
 so it is deliberately not an extra certificate field. -/
 theorem ChartReadoutGeometry.feature_smooth {C : Chart} (g : ChartReadoutGeometry (X := X) incl C) :
@@ -152,6 +153,7 @@ theorem RetainedReadoutAt.strictMargin
   rw [C.tube.region_eq_fullBoundedValue_preimage] at hx
   exact mem_ball_zero_iff.1 hx
 
+omit [FiniteDimensional ℝ A] in
 theorem RetainedReadoutAt.coordinate_smooth
     {C : Chart} {x : StripW1p δ C.planes 4} (g : RetainedReadoutAt
       (E := E) (A := A) (X := X) (H := H) (M := M) (I := I)
@@ -164,6 +166,7 @@ theorem RetainedReadoutAt.coordinate_smooth
   obtain ⟨ξ, hξ, hJet⟩ := C.tube.core_realized g.core
   exact hξ.congr fun _ hz ↦ C.tube.fullBoundedValue_smooth ξ x hξ hJet hz
 
+omit [FiniteDimensional ℝ A] in
 /-- The existing bounded coefficient background already bounds its true
 feature derivative; no separate feature-derivative choice is required. -/
 theorem ChartReadoutGeometry.feature_firstJet_bound {C : Chart} (g : ChartReadoutGeometry (X := X) incl C) :
@@ -180,6 +183,7 @@ theorem ChartReadoutGeometry.feature_firstJet_bound {C : Chart} (g : ChartReadou
     (stripMap g.feature z, fderivWithin ℝ (stripMap g.feature) Floer.closedStrip z) at hjet
   simpa only [hjet] using h
 
+omit [FiniteDimensional ℝ A] in
 /-- The strict state margin yields a compact injective domain without
 shrinking C.tube.radius or using any unretained coefficient-domain inclusion. -/
 theorem RetainedReadoutAt.exists_compact_domain
@@ -203,6 +207,7 @@ theorem RetainedReadoutAt.exists_compact_domain
     rw [mem_closedBall, dist_zero_right]
     exact BoundedContinuousFunction.norm_coe_le_norm (C.tube.fullBoundedValue x) z
 
+omit [FiniteDimensional ℝ A] in
 /-- Read the actual off-centre physical map, with the original full bounded
 coordinate and the original tube. -/
 theorem RetainedReadoutAt.readout_of_state
@@ -228,6 +233,7 @@ theorem RetainedReadoutAt.readout_of_state
   rw [C.tube.stripMap_eq_tube hr hz, ← hValue]
   exact g.readout_eq_tube z hz _ hBall
 
+omit [FiniteDimensional ℝ A] in
 /-- The physical bound supplies exactly the readout-function derivative
 bound required by RegionalReadoutJets, even at the closed-strip boundary. -/
 theorem RetainedReadoutAt.readout_firstJet_bound

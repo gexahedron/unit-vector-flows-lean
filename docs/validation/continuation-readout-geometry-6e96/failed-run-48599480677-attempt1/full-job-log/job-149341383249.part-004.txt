@@ -1,0 +1,375 @@
+2026-12-10T17:10:52.2756715Z - JainFirst.Pairwise.NativeSelectedContinuationReadoutFrameChange
+2026-12-10T17:10:52.2757259Z error: build failed
+2026-12-10T17:10:52.5799936Z ##[error]Process completed with exit code 1.
+2026-12-10T17:10:52.5860611Z ##[group]Run python3 - <<'PYRECORDS'
+2026-12-10T17:10:52.5861046Z [36;1mpython3 - <<'PYRECORDS'[0m
+2026-12-10T17:10:52.5861346Z [36;1mimport hashlib, json, os, subprocess[0m
+2026-12-10T17:10:52.5861651Z [36;1mfrom pathlib import Path[0m
+2026-12-10T17:10:52.5861978Z [36;1msource = "c38d73c2da31348b3e3bc2646d3972d9ec6c4ca7"[0m
+2026-12-10T17:10:52.5862497Z [36;1maudit = "JainFirst.Pairwise.NativeSelectedContinuationReadoutPackageAudit"[0m
+2026-12-10T17:10:52.5863283Z [36;1mexpected = {[0m
+2026-12-10T17:10:52.5863941Z [36;1m    "JainFirst.Pairwise.NativeSelectedContinuationReadoutCompletedEquiv": "aad157d5e9988e6cbbff2036f45146069b855f554743e7e374f210849772a4ce",[0m
+2026-12-10T17:10:52.5865104Z [36;1m    "JainFirst.Pairwise.NativeSelectedContinuationReadoutDerivativeConjugacy": "33b53522b6740dcaa2a73e0f0f9fde13b7a0c5d69ec6d210e18a4b38965691f3",[0m
+2026-12-10T17:10:52.5866294Z [36;1m    "JainFirst.Pairwise.NativeSelectedContinuationReadoutFrameChange": "ba615d1ee8b0663dbb54e1e698315d29001c0c893a28178395daba93e3092b7a",[0m
+2026-12-10T17:10:52.5867383Z [36;1m    "JainFirst.Pairwise.NativeSelectedContinuationReadoutGeometricJet": "2e9dc74db2595da2526075b1a1a668ffca832d64eb6f97b7a6b841c6bb4ac9bf",[0m
+2026-12-10T17:10:52.5868460Z [36;1m    "JainFirst.Pairwise.NativeSelectedContinuationReadoutGeometry": "f9471fdcf91c5c3cc5116c732dca4df3e1b61719484155ddf286c291c1907fa1",[0m
+2026-12-10T17:10:52.5869549Z [36;1m    "JainFirst.Pairwise.NativeSelectedContinuationReadoutMovingInjective": "f8bd4cff3262f1edace33075634e478fc1f1eb434c7663f4551f1761ab34f9cd",[0m
+2026-12-10T17:10:52.5870700Z [36;1m    "JainFirst.Pairwise.NativeSelectedContinuationRegularityChartProperty": "b3d080a90137f217a65d20aa3653fd7323d0886a7748267071166ef59d199b55",[0m
+2026-12-10T17:10:52.5871838Z [36;1m    "JainFirst.Pairwise.NativeSelectedContinuationRegularityReadoutCompact": "a548f373dc90208b3f71d56d8b736dc2a13b56cb4133fe523c4b2d1846c1ea78",[0m
+2026-12-10T17:10:52.5873218Z [36;1m    "JainFirst.Pairwise.NativeSelectedContinuationRegularityReadoutMoving": "2583babada392381f144c0bb7a90a92a6c1fca52c7938b45e6da31bfb01c2a76",[0m
+2026-12-10T17:10:52.5874368Z [36;1m    "JainFirst.Pairwise.NativeSelectedContinuationRelativeStateDerivative": "ff41d2a26e84f29a30545726dc4e09b95391fee0f2c515bbcba0e7d632af5cba",[0m
+2026-12-10T17:10:52.5875478Z [36;1m    "JainFirst.Pairwise.NativeSelectedContinuationReadoutPackageAudit": "3764d98bc551d3dba63a073df44fb0b3c3b02f0e0feabc3602143e22a85dad7a"[0m
+2026-12-10T17:10:52.5876158Z [36;1m}[0m
+2026-12-10T17:10:52.5876540Z [36;1mmanifest = "ci/lean/contributions/continuation-readout-geometry-20261210-6e96.json"[0m
+2026-12-10T17:10:52.5877183Z [36;1massert subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip() == source[0m
+2026-12-10T17:10:52.5877820Z [36;1mselected = [][0m
+2026-12-10T17:10:52.5878137Z [36;1mfor path in sorted(Path(".lean-ci/runs").glob("*/plan.json")):[0m
+2026-12-10T17:10:52.5878530Z [36;1m    plan = json.loads(path.read_text())[0m
+2026-12-10T17:10:52.5878864Z [36;1m    if plan["source_commit"] != source:[0m
+2026-12-10T17:10:52.5879145Z [36;1m        continue[0m
+2026-12-10T17:10:52.5879494Z [36;1m    assert plan["roots"] == sorted(expected) and plan["audits"] == [audit][0m
+2026-12-10T17:10:52.5880014Z [36;1m    assert plan["source_sha256"] == expected and plan["whole_project"] is False[0m
+2026-12-10T17:10:52.5880441Z [36;1m    selected.append(path.parent)[0m
+2026-12-10T17:10:52.5880846Z [36;1massert len(selected) <= 1, "More than one new consumer run; review required"[0m
+2026-12-10T17:10:52.5881346Z [36;1mdestination = Path(".lean-ci/readout-geometry-readable")[0m
+2026-12-10T17:10:52.5881728Z [36;1mdestination.mkdir(exist_ok=False)[0m
+2026-12-10T17:10:52.5881999Z [36;1minventory = {}[0m
+2026-12-10T17:10:52.5882240Z [36;1mdef copy_text(path, relative):[0m
+2026-12-10T17:10:52.5882567Z [36;1m    assert path.is_file() and not path.is_symlink()[0m
+2026-12-10T17:10:52.5883080Z [36;1m    contents = path.read_bytes()[0m
+2026-12-10T17:10:52.5883539Z [36;1m    contents.decode("utf-8")[0m
+2026-12-10T17:10:52.5883826Z [36;1m    target = destination / relative[0m
+2026-12-10T17:10:52.5884166Z [36;1m    target.parent.mkdir(parents=True, exist_ok=True)[0m
+2026-12-10T17:10:52.5884512Z [36;1m    with target.open("xb") as stream:[0m
+2026-12-10T17:10:52.5884798Z [36;1m        stream.write(contents)[0m
+2026-12-10T17:10:52.5885106Z [36;1m    digest = hashlib.sha256(contents).hexdigest()[0m
+2026-12-10T17:10:52.5885651Z [36;1m    assert hashlib.sha256(path.read_bytes()).hexdigest() == digest[0m
+2026-12-10T17:10:52.5886181Z [36;1m    inventory[relative] = {"sha256": digest, "bytes": len(contents)}[0m
+2026-12-10T17:10:52.5886554Z [36;1m    return contents[0m
+2026-12-10T17:10:52.5886824Z [36;1mfor module, digest in expected.items():[0m
+2026-12-10T17:10:52.5887191Z [36;1m    path = Path(*module.split(".")).with_suffix(".lean")[0m
+2026-12-10T17:10:52.5887612Z [36;1m    contents = copy_text(path, "source/" + path.as_posix())[0m
+2026-12-10T17:10:52.5888028Z [36;1m    assert hashlib.sha256(contents).hexdigest() == digest[0m
+2026-12-10T17:10:52.5888471Z [36;1mcontents = copy_text(Path(manifest), "source/" + manifest)[0m
+2026-12-10T17:10:52.5889088Z [36;1massert hashlib.sha256(contents).hexdigest() == "072918be75aa85eb0088d0dd75d988eb25bc2225fe521d87e878b87cba829de1"[0m
+2026-12-10T17:10:52.5889624Z [36;1mpins = {[0m
+2026-12-10T17:10:52.5890003Z [36;1m    "lean-toolchain": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a",[0m
+2026-12-10T17:10:52.5890629Z [36;1m    "lakefile.toml": "112ee4e83d9cdc8449ab3b20da586d1cb88d2836e49e399a5b8eb448a65ed19d",[0m
+2026-12-10T17:10:52.5891282Z [36;1m    "lake-manifest.json": "540f08fed61b6db85a958104186d3ca2b97060c3ce2d23cad248225e81e60c10",[0m
+2026-12-10T17:10:52.5891752Z [36;1m}[0m
+2026-12-10T17:10:52.5891962Z [36;1mfor name, digest in pins.items():[0m
+2026-12-10T17:10:52.5892399Z [36;1m    assert hashlib.sha256(copy_text(Path(name), "pins/" + name)).hexdigest() == digest[0m
+2026-12-10T17:10:52.5893237Z [36;1mrecords = ["plan.json", "summary.json", "strict-results.json", "strict-inherited.json",[0m
+2026-12-10T17:10:52.5893999Z [36;1m           "logs/incremental.log", "logs/fresh-driver.log"] + [[0m
+2026-12-10T17:10:52.5894507Z [36;1m           "logs/" + module + ".log" for module in expected][0m
+2026-12-10T17:10:52.5895084Z [36;1mdisplayed = {"plan.json", "summary.json", "strict-results.json", "logs/" + audit + ".log"}[0m
+2026-12-10T17:10:52.5895687Z [36;1mfor run in selected:[0m
+2026-12-10T17:10:52.5909146Z [36;1m    for name in records:[0m
+2026-12-10T17:10:52.5909443Z [36;1m        path = run / name[0m
+2026-12-10T17:10:52.5909737Z [36;1m        if not path.exists():[0m
+2026-12-10T17:10:52.5910024Z [36;1m            continue[0m
+2026-12-10T17:10:52.5910466Z [36;1m        relative = "run/" + name[0m
+2026-12-10T17:10:52.5910768Z [36;1m        contents = copy_text(path, relative)[0m
+2026-12-10T17:10:52.5911079Z [36;1m        if name in displayed:[0m
+2026-12-10T17:10:52.5911557Z [36;1m            print("READOUT_GEOMETRY_READABLE_FILE_BEGIN " + relative + " " + inventory[relative]["sha256"])[0m
+2026-12-10T17:10:52.5912203Z [36;1m            print(contents.decode("utf-8"), end="" if contents.endswith(b"\n") else "\n")[0m
+2026-12-10T17:10:52.5912711Z [36;1m            print("READOUT_GEOMETRY_READABLE_FILE_END " + relative)[0m
+2026-12-10T17:10:52.5913415Z [36;1mindex = {[0m
+2026-12-10T17:10:52.5913831Z [36;1m    "kind": "derived file inventory; copied source files and compiler records remain unmodified",[0m
+2026-12-10T17:10:52.5914304Z [36;1m    "source_commit": source,[0m
+2026-12-10T17:10:52.5914737Z [36;1m    "producer": {key: os.environ.get(key) for key in ["GITHUB_REPOSITORY", "GITHUB_RUN_ID",[0m
+2026-12-10T17:10:52.5915346Z [36;1m                 "GITHUB_RUN_ATTEMPT", "GITHUB_SHA", "GITHUB_WORKFLOW_SHA", "GITHUB_EVENT_NAME"]},[0m
+2026-12-10T17:10:52.5915856Z [36;1m    "new_consumer_runs": [str(path) for path in selected],[0m
+2026-12-10T17:10:52.5916537Z [36;1m    "records": "original bytes from this hosted consumer only; restored producer runs excluded",[0m
+2026-12-10T17:10:52.5917156Z [36;1m    "status": "new-consumer-records" if selected else "no-new-consumer-run",[0m
+2026-12-10T17:10:52.5917764Z [36;1m    "acceptance": "none; compiler receipts and mathematical contracts require independent review",[0m
+2026-12-10T17:10:52.5918238Z [36;1m    "files": inventory,[0m
+2026-12-10T17:10:52.5918468Z [36;1m}[0m
+2026-12-10T17:10:52.5918732Z [36;1mtext = json.dumps(index, indent=2, sort_keys=True) + "\n"[0m
+2026-12-10T17:10:52.5919113Z [36;1m(destination / "index.json").write_text(text)[0m
+2026-12-10T17:10:52.5919460Z [36;1mprint("READOUT_GEOMETRY_READABLE_INDEX_BEGIN")[0m
+2026-12-10T17:10:52.5919781Z [36;1mprint(text, end="")[0m
+2026-12-10T17:10:52.5920058Z [36;1mprint("READOUT_GEOMETRY_READABLE_INDEX_END")[0m
+2026-12-10T17:10:52.5920345Z [36;1mPYRECORDS[0m
+2026-12-10T17:10:52.5968036Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-10T17:10:52.5968377Z env:
+2026-12-10T17:10:52.5968610Z   BASE_SHA: 3bf67a013e757b0e94a258af69754d7bcb50d30b
+2026-12-10T17:10:52.5968904Z   INPUT_MODULES: 
+2026-12-10T17:10:52.5969313Z   INPUT_CONTRIBUTION: ci/lean/contributions/continuation-readout-geometry-20261210-6e96.json
+2026-12-10T17:10:52.5969852Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-10T17:10:52.5970294Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-10T17:10:52.5970717Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-10T17:10:52.5971093Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-10T17:10:52.5971475Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-10T17:10:52.5971862Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-10T17:10:52.5972179Z ##[endgroup]
+2026-12-10T17:10:52.6412084Z READOUT_GEOMETRY_READABLE_FILE_BEGIN run/plan.json b35a4fde5e952968b7dd5bd311463da46270ae40e89ca308126868ab2f233086
+2026-12-10T17:10:52.6413295Z {
+2026-12-10T17:10:52.6413779Z   "action": "continuation-maps--breaking-sliced-inverse",
+2026-12-10T17:10:52.6414367Z   "audits": [
+2026-12-10T17:10:52.6414979Z     "JainFirst.Pairwise.NativeSelectedContinuationReadoutPackageAudit"
+2026-12-10T17:10:52.6415702Z   ],
+2026-12-10T17:10:52.6416142Z   "base": "3bf67a013e757b0e94a258af69754d7bcb50d30b",
+2026-12-10T17:10:52.6416645Z   "changed_paths": [
+2026-12-10T17:10:52.6417260Z     "JainFirst/Pairwise/NativeSelectedContinuationReadoutGeometry.lean",
+2026-12-10T17:10:52.6418358Z     "docs/validation/continuation-readout-geometry-6e96/failed-run-48593176833-attempt1/PUBLICATION.json",
+2026-12-10T17:10:52.6419151Z     "docs/validation/continuation-readout-geometry-6e96/failed-run-48593176833-attempt1/README.md",
+2026-12-10T17:10:52.6420154Z     "docs/validation/continuation-readout-geometry-6e96/failed-run-48593176833-attempt1/RECOVERY.json",
+2026-12-10T17:10:52.6421085Z     "docs/validation/continuation-readout-geometry-6e96/failed-run-48593176833-attempt1/THIRD-REPAIR.json",
+2026-12-10T17:10:52.6422457Z     "docs/validation/continuation-readout-geometry-6e96/failed-run-48593176833-attempt1/artifact-api.json",
+2026-12-10T17:10:52.6423573Z     "docs/validation/continuation-readout-geometry-6e96/failed-run-48593176833-attempt1/artifacts-api-terminal.json",
+2026-12-10T17:10:52.6424528Z     "docs/validation/continuation-readout-geometry-6e96/failed-run-48593176833-attempt1/full-job-log/job-149318465267.part-001.txt",
+2026-12-10T17:10:52.6425544Z     "docs/validation/continuation-readout-geometry-6e96/failed-run-48593176833-attempt1/full-job-log/job-149318465267.part-002.txt",
+2026-12-10T17:10:52.6426551Z     "docs/validation/continuation-readout-geometry-6e96/failed-run-48593176833-attempt1/full-job-log/job-149318465267.part-003.txt",
+2026-12-10T17:10:52.6427539Z     "docs/validation/continuation-readout-geometry-6e96/failed-run-48593176833-attempt1/full-job-log/job-149318465267.part-004.txt",
+2026-12-10T17:10:52.6428621Z     "docs/validation/continuation-readout-geometry-6e96/failed-run-48593176833-attempt1/full-job-log/job-149318465267.part-005.txt",
+2026-12-10T17:10:52.6429487Z     "docs/validation/continuation-readout-geometry-6e96/failed-run-48593176833-attempt1/full-job-log/manifest.json",
+2026-12-10T17:10:52.6430289Z     "docs/validation/continuation-readout-geometry-6e96/failed-run-48593176833-attempt1/jobs-api-terminal.json",
+2026-12-10T17:10:52.6431333Z     "docs/validation/continuation-readout-geometry-6e96/failed-run-48593176833-attempt1/public-source/JainFirst/Pairwise/NativeSelectedContinuationReadoutGeometry.lean",
+2026-12-10T17:10:52.6432340Z     "docs/validation/continuation-readout-geometry-6e96/failed-run-48593176833-attempt1/readable/index.json",
+2026-12-10T17:10:52.6433420Z     "docs/validation/continuation-readout-geometry-6e96/failed-run-48593176833-attempt1/readable/run/logs/incremental.log",
+2026-12-10T17:10:52.6434285Z     "docs/validation/continuation-readout-geometry-6e96/failed-run-48593176833-attempt1/readable/run/plan.json",
+2026-12-10T17:10:52.6435215Z     "docs/validation/continuation-readout-geometry-6e96/failed-run-48593176833-attempt1/readable/run/summary.json",
+2026-12-10T17:10:52.6436041Z     "docs/validation/continuation-readout-geometry-6e96/failed-run-48593176833-attempt1/run-api-terminal.json",
+2026-12-10T17:10:52.6436910Z     "docs/validation/continuation-readout-geometry-6e96/failed-run-48593176833-attempt1/third-domain-repair-independent-review.md",
+2026-12-10T17:10:52.6437733Z     "docs/validation/continuation-readout-geometry-6e96/failed-run-48593176833-attempt1/workflow.yml"
+2026-12-10T17:10:52.6438198Z   ],
+2026-12-10T17:10:52.6438454Z   "comparison_base": "3bf67a013e757b0e94a258af69754d7bcb50d30b",
+2026-12-10T17:10:52.6438778Z   "roots": [
+2026-12-10T17:10:52.6439134Z     "JainFirst.Pairwise.NativeSelectedContinuationReadoutCompletedEquiv",
+2026-12-10T17:10:52.6439761Z     "JainFirst.Pairwise.NativeSelectedContinuationReadoutDerivativeConjugacy",
+2026-12-10T17:10:52.6440349Z     "JainFirst.Pairwise.NativeSelectedContinuationReadoutFrameChange",
+2026-12-10T17:10:52.6440889Z     "JainFirst.Pairwise.NativeSelectedContinuationReadoutGeometricJet",
+2026-12-10T17:10:52.6441411Z     "JainFirst.Pairwise.NativeSelectedContinuationReadoutGeometry",
+2026-12-10T17:10:52.6441944Z     "JainFirst.Pairwise.NativeSelectedContinuationReadoutMovingInjective",
+2026-12-10T17:10:52.6442508Z     "JainFirst.Pairwise.NativeSelectedContinuationReadoutPackageAudit",
+2026-12-10T17:10:52.6443259Z     "JainFirst.Pairwise.NativeSelectedContinuationRegularityChartProperty",
+2026-12-10T17:10:52.6443845Z     "JainFirst.Pairwise.NativeSelectedContinuationRegularityReadoutCompact",
+2026-12-10T17:10:52.6444426Z     "JainFirst.Pairwise.NativeSelectedContinuationRegularityReadoutMoving",
+2026-12-10T17:10:52.6445148Z     "JainFirst.Pairwise.NativeSelectedContinuationRelativeStateDerivative"
+2026-12-10T17:10:52.6445549Z   ],
+2026-12-10T17:10:52.6445749Z   "schema": "jain-lean-checkpoint-v1",
+2026-12-10T17:10:52.6446085Z   "source_commit": "c38d73c2da31348b3e3bc2646d3972d9ec6c4ca7",
+2026-12-10T17:10:52.6446409Z   "source_sha256": {
+2026-12-10T17:10:52.6447023Z     "JainFirst.Pairwise.NativeSelectedContinuationReadoutCompletedEquiv": "aad157d5e9988e6cbbff2036f45146069b855f554743e7e374f210849772a4ce",
+2026-12-10T17:10:52.6448121Z     "JainFirst.Pairwise.NativeSelectedContinuationReadoutDerivativeConjugacy": "33b53522b6740dcaa2a73e0f0f9fde13b7a0c5d69ec6d210e18a4b38965691f3",
+2026-12-10T17:10:52.6449198Z     "JainFirst.Pairwise.NativeSelectedContinuationReadoutFrameChange": "ba615d1ee8b0663dbb54e1e698315d29001c0c893a28178395daba93e3092b7a",
+2026-12-10T17:10:52.6450240Z     "JainFirst.Pairwise.NativeSelectedContinuationReadoutGeometricJet": "2e9dc74db2595da2526075b1a1a668ffca832d64eb6f97b7a6b841c6bb4ac9bf",
+2026-12-10T17:10:52.6451266Z     "JainFirst.Pairwise.NativeSelectedContinuationReadoutGeometry": "f9471fdcf91c5c3cc5116c732dca4df3e1b61719484155ddf286c291c1907fa1",
+2026-12-10T17:10:52.6452434Z     "JainFirst.Pairwise.NativeSelectedContinuationReadoutMovingInjective": "f8bd4cff3262f1edace33075634e478fc1f1eb434c7663f4551f1761ab34f9cd",
+2026-12-10T17:10:52.6453850Z     "JainFirst.Pairwise.NativeSelectedContinuationReadoutPackageAudit": "3764d98bc551d3dba63a073df44fb0b3c3b02f0e0feabc3602143e22a85dad7a",
+2026-12-10T17:10:52.6454911Z     "JainFirst.Pairwise.NativeSelectedContinuationRegularityChartProperty": "b3d080a90137f217a65d20aa3653fd7323d0886a7748267071166ef59d199b55",
+2026-12-10T17:10:52.6455988Z     "JainFirst.Pairwise.NativeSelectedContinuationRegularityReadoutCompact": "a548f373dc90208b3f71d56d8b736dc2a13b56cb4133fe523c4b2d1846c1ea78",
+2026-12-10T17:10:52.6457069Z     "JainFirst.Pairwise.NativeSelectedContinuationRegularityReadoutMoving": "2583babada392381f144c0bb7a90a92a6c1fca52c7938b45e6da31bfb01c2a76",
+2026-12-10T17:10:52.6458148Z     "JainFirst.Pairwise.NativeSelectedContinuationRelativeStateDerivative": "ff41d2a26e84f29a30545726dc4e09b95391fee0f2c515bbcba0e7d632af5cba"
+2026-12-10T17:10:52.6458802Z   },
+2026-12-10T17:10:52.6458990Z   "whole_project": false
+2026-12-10T17:10:52.6459199Z }
+2026-12-10T17:10:52.6459411Z READOUT_GEOMETRY_READABLE_FILE_END run/plan.json
+2026-12-10T17:10:52.6459991Z READOUT_GEOMETRY_READABLE_FILE_BEGIN run/summary.json f71c7d1690cf1d41e1d6bddab7bb6db75f12b908bc722dad4d2c4d930e2bf028
+2026-12-10T17:10:52.6460516Z {
+2026-12-10T17:10:52.6460694Z   "acceptance": "none",
+2026-12-10T17:10:52.6460916Z   "elapsed_seconds": 213.68769025802612,
+2026-12-10T17:10:52.6461194Z   "exit_code": 1,
+2026-12-10T17:10:52.6461401Z   "finished_unix": 1796922652.5697675,
+2026-12-10T17:10:52.6461645Z   "identity": {
+2026-12-10T17:10:52.6461845Z     "architecture": "x86_64",
+2026-12-10T17:10:52.6462238Z     "compiler_sha256": "db7f559d05795e7af52e42bc966c90240a39dcb9712161c54c97afa546e20c00",
+2026-12-10T17:10:52.6463364Z     "compiler_version": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+2026-12-10T17:10:52.6463967Z     "configuration": {
+2026-12-10T17:10:52.6464383Z       "lake-manifest.json": "540f08fed61b6db85a958104186d3ca2b97060c3ce2d23cad248225e81e60c10",
+2026-12-10T17:10:52.6464984Z       "lakefile.toml": "112ee4e83d9cdc8449ab3b20da586d1cb88d2836e49e399a5b8eb448a65ed19d",
+2026-12-10T17:10:52.6465551Z       "lean-toolchain": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a"
+2026-12-10T17:10:52.6465947Z     },
+2026-12-10T17:10:52.6466223Z     "lake_version": "Lake version 5.0.0-src+611c117 (Lean version 4.36.0)",
+2026-12-10T17:10:52.6466582Z     "platform": "Linux",
+2026-12-10T17:10:52.6466826Z     "schema": "jain-lean-checkpoint-v1"
+2026-12-10T17:10:52.6467097Z   },
+2026-12-10T17:10:52.6467263Z   "plan": {
+2026-12-10T17:10:52.6467526Z     "action": "continuation-maps--breaking-sliced-inverse",
+2026-12-10T17:10:52.6468022Z     "audits": [
+2026-12-10T17:10:52.6468373Z       "JainFirst.Pairwise.NativeSelectedContinuationReadoutPackageAudit"
+2026-12-10T17:10:52.6468769Z     ],
+2026-12-10T17:10:52.6468991Z     "base": "3bf67a013e757b0e94a258af69754d7bcb50d30b",
+2026-12-10T17:10:52.6469283Z     "changed_paths": [
+2026-12-10T17:10:52.6469624Z       "JainFirst/Pairwise/NativeSelectedContinuationReadoutGeometry.lean",
+2026-12-10T17:10:52.6470265Z       "docs/validation/continuation-readout-geometry-6e96/failed-run-48593176833-attempt1/PUBLICATION.json",
+2026-12-10T17:10:52.6470988Z       "docs/validation/continuation-readout-geometry-6e96/failed-run-48593176833-attempt1/README.md",
+2026-12-10T17:10:52.6471686Z       "docs/validation/continuation-readout-geometry-6e96/failed-run-48593176833-attempt1/RECOVERY.json",
+2026-12-10T17:10:52.6472423Z       "docs/validation/continuation-readout-geometry-6e96/failed-run-48593176833-attempt1/THIRD-REPAIR.json",
+2026-12-10T17:10:52.6473460Z       "docs/validation/continuation-readout-geometry-6e96/failed-run-48593176833-attempt1/artifact-api.json",
+2026-12-10T17:10:52.6474897Z       "docs/validation/continuation-readout-geometry-6e96/failed-run-48593176833-attempt1/artifacts-api-terminal.json",
+2026-12-10T17:10:52.6476745Z       "docs/validation/continuation-readout-geometry-6e96/failed-run-48593176833-attempt1/full-job-log/job-149318465267.part-001.txt",
+2026-12-10T17:10:52.6478240Z       "docs/validation/continuation-readout-geometry-6e96/failed-run-48593176833-attempt1/full-job-log/job-149318465267.part-002.txt",
+2026-12-10T17:10:52.6479438Z       "docs/validation/continuation-readout-geometry-6e96/failed-run-48593176833-attempt1/full-job-log/job-149318465267.part-003.txt",
+2026-12-10T17:10:52.6480361Z       "docs/validation/continuation-readout-geometry-6e96/failed-run-48593176833-attempt1/full-job-log/job-149318465267.part-004.txt",
+2026-12-10T17:10:52.6481265Z       "docs/validation/continuation-readout-geometry-6e96/failed-run-48593176833-attempt1/full-job-log/job-149318465267.part-005.txt",
+2026-12-10T17:10:52.6482132Z       "docs/validation/continuation-readout-geometry-6e96/failed-run-48593176833-attempt1/full-job-log/manifest.json",
+2026-12-10T17:10:52.6483195Z       "docs/validation/continuation-readout-geometry-6e96/failed-run-48593176833-attempt1/jobs-api-terminal.json",
+2026-12-10T17:10:52.6484235Z       "docs/validation/continuation-readout-geometry-6e96/failed-run-48593176833-attempt1/public-source/JainFirst/Pairwise/NativeSelectedContinuationReadoutGeometry.lean",
+2026-12-10T17:10:52.6485247Z       "docs/validation/continuation-readout-geometry-6e96/failed-run-48593176833-attempt1/readable/index.json",
+2026-12-10T17:10:52.6486067Z       "docs/validation/continuation-readout-geometry-6e96/failed-run-48593176833-attempt1/readable/run/logs/incremental.log",
+2026-12-10T17:10:52.6486887Z       "docs/validation/continuation-readout-geometry-6e96/failed-run-48593176833-attempt1/readable/run/plan.json",
+2026-12-10T17:10:52.6487683Z       "docs/validation/continuation-readout-geometry-6e96/failed-run-48593176833-attempt1/readable/run/summary.json",
+2026-12-10T17:10:52.6488481Z       "docs/validation/continuation-readout-geometry-6e96/failed-run-48593176833-attempt1/run-api-terminal.json",
+2026-12-10T17:10:52.6489353Z       "docs/validation/continuation-readout-geometry-6e96/failed-run-48593176833-attempt1/third-domain-repair-independent-review.md",
+2026-12-10T17:10:52.6490181Z       "docs/validation/continuation-readout-geometry-6e96/failed-run-48593176833-attempt1/workflow.yml"
+2026-12-10T17:10:52.6490655Z     ],
+2026-12-10T17:10:52.6490922Z     "comparison_base": "3bf67a013e757b0e94a258af69754d7bcb50d30b",
+2026-12-10T17:10:52.6491249Z     "roots": [
+2026-12-10T17:10:52.6491599Z       "JainFirst.Pairwise.NativeSelectedContinuationReadoutCompletedEquiv",
+2026-12-10T17:10:52.6492203Z       "JainFirst.Pairwise.NativeSelectedContinuationReadoutDerivativeConjugacy",
+2026-12-10T17:10:52.6492971Z       "JainFirst.Pairwise.NativeSelectedContinuationReadoutFrameChange",
+2026-12-10T17:10:52.6493525Z       "JainFirst.Pairwise.NativeSelectedContinuationReadoutGeometricJet",
+2026-12-10T17:10:52.6494223Z       "JainFirst.Pairwise.NativeSelectedContinuationReadoutGeometry",
+2026-12-10T17:10:52.6494770Z       "JainFirst.Pairwise.NativeSelectedContinuationReadoutMovingInjective",
+2026-12-10T17:10:52.6495338Z       "JainFirst.Pairwise.NativeSelectedContinuationReadoutPackageAudit",
+2026-12-10T17:10:52.6495908Z       "JainFirst.Pairwise.NativeSelectedContinuationRegularityChartProperty",
+2026-12-10T17:10:52.6496504Z       "JainFirst.Pairwise.NativeSelectedContinuationRegularityReadoutCompact",
+2026-12-10T17:10:52.6497090Z       "JainFirst.Pairwise.NativeSelectedContinuationRegularityReadoutMoving",
+2026-12-10T17:10:52.6497665Z       "JainFirst.Pairwise.NativeSelectedContinuationRelativeStateDerivative"
+2026-12-10T17:10:52.6498068Z     ],
+2026-12-10T17:10:52.6498264Z     "schema": "jain-lean-checkpoint-v1",
+2026-12-10T17:10:52.6498599Z     "source_commit": "c38d73c2da31348b3e3bc2646d3972d9ec6c4ca7",
+2026-12-10T17:10:52.6498926Z     "source_sha256": {
+2026-12-10T17:10:52.6499547Z       "JainFirst.Pairwise.NativeSelectedContinuationReadoutCompletedEquiv": "aad157d5e9988e6cbbff2036f45146069b855f554743e7e374f210849772a4ce",
+2026-12-10T17:10:52.6500758Z       "JainFirst.Pairwise.NativeSelectedContinuationReadoutDerivativeConjugacy": "33b53522b6740dcaa2a73e0f0f9fde13b7a0c5d69ec6d210e18a4b38965691f3",
+2026-12-10T17:10:52.6501842Z       "JainFirst.Pairwise.NativeSelectedContinuationReadoutFrameChange": "ba615d1ee8b0663dbb54e1e698315d29001c0c893a28178395daba93e3092b7a",
+2026-12-10T17:10:52.6503066Z       "JainFirst.Pairwise.NativeSelectedContinuationReadoutGeometricJet": "2e9dc74db2595da2526075b1a1a668ffca832d64eb6f97b7a6b841c6bb4ac9bf",
+2026-12-10T17:10:52.6504093Z       "JainFirst.Pairwise.NativeSelectedContinuationReadoutGeometry": "f9471fdcf91c5c3cc5116c732dca4df3e1b61719484155ddf286c291c1907fa1",
+2026-12-10T17:10:52.6505129Z       "JainFirst.Pairwise.NativeSelectedContinuationReadoutMovingInjective": "f8bd4cff3262f1edace33075634e478fc1f1eb434c7663f4551f1761ab34f9cd",
+2026-12-10T17:10:52.6506193Z       "JainFirst.Pairwise.NativeSelectedContinuationReadoutPackageAudit": "3764d98bc551d3dba63a073df44fb0b3c3b02f0e0feabc3602143e22a85dad7a",
+2026-12-10T17:10:52.6507250Z       "JainFirst.Pairwise.NativeSelectedContinuationRegularityChartProperty": "b3d080a90137f217a65d20aa3653fd7323d0886a7748267071166ef59d199b55",
+2026-12-10T17:10:52.6508324Z       "JainFirst.Pairwise.NativeSelectedContinuationRegularityReadoutCompact": "a548f373dc90208b3f71d56d8b736dc2a13b56cb4133fe523c4b2d1846c1ea78",
+2026-12-10T17:10:52.6509406Z       "JainFirst.Pairwise.NativeSelectedContinuationRegularityReadoutMoving": "2583babada392381f144c0bb7a90a92a6c1fca52c7938b45e6da31bfb01c2a76",
+2026-12-10T17:10:52.6510477Z       "JainFirst.Pairwise.NativeSelectedContinuationRelativeStateDerivative": "ff41d2a26e84f29a30545726dc4e09b95391fee0f2c515bbcba0e7d632af5cba"
+2026-12-10T17:10:52.6511126Z     },
+2026-12-10T17:10:52.6511309Z     "whole_project": false
+2026-12-10T17:10:52.6511523Z   },
+2026-12-10T17:10:52.6511715Z   "schema": "jain-lean-checkpoint-v1",
+2026-12-10T17:10:52.6511979Z   "started_unix": 1796922438.8820775,
+2026-12-10T17:10:52.6512218Z   "status": "failed"
+2026-12-10T17:10:52.6512405Z }
+2026-12-10T17:10:52.6512621Z READOUT_GEOMETRY_READABLE_FILE_END run/summary.json
+2026-12-10T17:10:52.6513171Z READOUT_GEOMETRY_READABLE_INDEX_BEGIN
+2026-12-10T17:10:52.6513409Z {
+2026-12-10T17:10:52.6513761Z   "acceptance": "none; compiler receipts and mathematical contracts require independent review",
+2026-12-10T17:10:52.6514200Z   "files": {
+2026-12-10T17:10:52.6514409Z     "pins/lake-manifest.json": {
+2026-12-10T17:10:52.6514645Z       "bytes": 3474,
+2026-12-10T17:10:52.6514974Z       "sha256": "540f08fed61b6db85a958104186d3ca2b97060c3ce2d23cad248225e81e60c10"
+2026-12-10T17:10:52.6515348Z     },
+2026-12-10T17:10:52.6515533Z     "pins/lakefile.toml": {
+2026-12-10T17:10:52.6515756Z       "bytes": 342,
+2026-12-10T17:10:52.6516115Z       "sha256": "112ee4e83d9cdc8449ab3b20da586d1cb88d2836e49e399a5b8eb448a65ed19d"
+2026-12-10T17:10:52.6516631Z     },
+2026-12-10T17:10:52.6516814Z     "pins/lean-toolchain": {
+2026-12-10T17:10:52.6517036Z       "bytes": 25,
+2026-12-10T17:10:52.6517351Z       "sha256": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a"
+2026-12-10T17:10:52.6517714Z     },
+2026-12-10T17:10:52.6517901Z     "run/logs/incremental.log": {
+2026-12-10T17:10:52.6518138Z       "bytes": 13299,
+2026-12-10T17:10:52.6518453Z       "sha256": "675ac1c30c1f1ed1c334609206b67d7cda041c666ca2382b0e39839140a226c4"
+2026-12-10T17:10:52.6518816Z     },
+2026-12-10T17:10:52.6518984Z     "run/plan.json": {
+2026-12-10T17:10:52.6519182Z       "bytes": 5438,
+2026-12-10T17:10:52.6519496Z       "sha256": "b35a4fde5e952968b7dd5bd311463da46270ae40e89ca308126868ab2f233086"
+2026-12-10T17:10:52.6519863Z     },
+2026-12-10T17:10:52.6520039Z     "run/summary.json": {
+2026-12-10T17:10:52.6520247Z       "bytes": 6517,
+2026-12-10T17:10:52.6520565Z       "sha256": "f71c7d1690cf1d41e1d6bddab7bb6db75f12b908bc722dad4d2c4d930e2bf028"
+2026-12-10T17:10:52.6520941Z     },
+2026-12-10T17:10:52.6521307Z     "source/JainFirst/Pairwise/NativeSelectedContinuationReadoutCompletedEquiv.lean": {
+2026-12-10T17:10:52.6521753Z       "bytes": 12365,
+2026-12-10T17:10:52.6522187Z       "sha256": "aad157d5e9988e6cbbff2036f45146069b855f554743e7e374f210849772a4ce"
+2026-12-10T17:10:52.6522552Z     },
+2026-12-10T17:10:52.6523118Z     "source/JainFirst/Pairwise/NativeSelectedContinuationReadoutDerivativeConjugacy.lean": {
+2026-12-10T17:10:52.6523595Z       "bytes": 7495,
+2026-12-10T17:10:52.6523909Z       "sha256": "33b53522b6740dcaa2a73e0f0f9fde13b7a0c5d69ec6d210e18a4b38965691f3"
+2026-12-10T17:10:52.6524278Z     },
+2026-12-10T17:10:52.6524622Z     "source/JainFirst/Pairwise/NativeSelectedContinuationReadoutFrameChange.lean": {
+2026-12-10T17:10:52.6525050Z       "bytes": 10936,
+2026-12-10T17:10:52.6525369Z       "sha256": "ba615d1ee8b0663dbb54e1e698315d29001c0c893a28178395daba93e3092b7a"
+2026-12-10T17:10:52.6525736Z     },
+2026-12-10T17:10:52.6526090Z     "source/JainFirst/Pairwise/NativeSelectedContinuationReadoutGeometricJet.lean": {
+2026-12-10T17:10:52.6526520Z       "bytes": 17648,
+2026-12-10T17:10:52.6526851Z       "sha256": "2e9dc74db2595da2526075b1a1a668ffca832d64eb6f97b7a6b841c6bb4ac9bf"
+2026-12-10T17:10:52.6527223Z     },
+2026-12-10T17:10:52.6527555Z     "source/JainFirst/Pairwise/NativeSelectedContinuationReadoutGeometry.lean": {
+2026-12-10T17:10:52.6527963Z       "bytes": 13083,
+2026-12-10T17:10:52.6528291Z       "sha256": "f9471fdcf91c5c3cc5116c732dca4df3e1b61719484155ddf286c291c1907fa1"
+2026-12-10T17:10:52.6528657Z     },
+2026-12-10T17:10:52.6529033Z     "source/JainFirst/Pairwise/NativeSelectedContinuationReadoutMovingInjective.lean": {
+2026-12-10T17:10:52.6529489Z       "bytes": 3910,
+2026-12-10T17:10:52.6529812Z       "sha256": "f8bd4cff3262f1edace33075634e478fc1f1eb434c7663f4551f1761ab34f9cd"
+2026-12-10T17:10:52.6530182Z     },
+2026-12-10T17:10:52.6530542Z     "source/JainFirst/Pairwise/NativeSelectedContinuationReadoutPackageAudit.lean": {
+2026-12-10T17:10:52.6530974Z       "bytes": 34311,
+2026-12-10T17:10:52.6531299Z       "sha256": "3764d98bc551d3dba63a073df44fb0b3c3b02f0e0feabc3602143e22a85dad7a"
+2026-12-10T17:10:52.6531672Z     },
+2026-12-10T17:10:52.6532051Z     "source/JainFirst/Pairwise/NativeSelectedContinuationRegularityChartProperty.lean": {
+2026-12-10T17:10:52.6532508Z       "bytes": 10739,
+2026-12-10T17:10:52.6533024Z       "sha256": "b3d080a90137f217a65d20aa3653fd7323d0886a7748267071166ef59d199b55"
+2026-12-10T17:10:52.6533516Z     },
+2026-12-10T17:10:52.6533898Z     "source/JainFirst/Pairwise/NativeSelectedContinuationRegularityReadoutCompact.lean": {
+2026-12-10T17:10:52.6534364Z       "bytes": 11125,
+2026-12-10T17:10:52.6534688Z       "sha256": "a548f373dc90208b3f71d56d8b736dc2a13b56cb4133fe523c4b2d1846c1ea78"
+2026-12-10T17:10:52.6535056Z     },
+2026-12-10T17:10:52.6535425Z     "source/JainFirst/Pairwise/NativeSelectedContinuationRegularityReadoutMoving.lean": {
+2026-12-10T17:10:52.6535875Z       "bytes": 14796,
+2026-12-10T17:10:52.6536413Z       "sha256": "2583babada392381f144c0bb7a90a92a6c1fca52c7938b45e6da31bfb01c2a76"
+2026-12-10T17:10:52.6536779Z     },
+2026-12-10T17:10:52.6537149Z     "source/JainFirst/Pairwise/NativeSelectedContinuationRelativeStateDerivative.lean": {
+2026-12-10T17:10:52.6537598Z       "bytes": 9156,
+2026-12-10T17:10:52.6537923Z       "sha256": "ff41d2a26e84f29a30545726dc4e09b95391fee0f2c515bbcba0e7d632af5cba"
+2026-12-10T17:10:52.6538284Z     },
+2026-12-10T17:10:52.6538621Z     "source/ci/lean/contributions/continuation-readout-geometry-20261210-6e96.json": {
+2026-12-10T17:10:52.6539039Z       "bytes": 912,
+2026-12-10T17:10:52.6539352Z       "sha256": "072918be75aa85eb0088d0dd75d988eb25bc2225fe521d87e878b87cba829de1"
+2026-12-10T17:10:52.6539715Z     }
+2026-12-10T17:10:52.6539877Z   },
+2026-12-10T17:10:52.6540225Z   "kind": "derived file inventory; copied source files and compiler records remain unmodified",
+2026-12-10T17:10:52.6540664Z   "new_consumer_runs": [
+2026-12-10T17:10:52.6540893Z     ".lean-ci/runs/1796922438835993933"
+2026-12-10T17:10:52.6541137Z   ],
+2026-12-10T17:10:52.6541303Z   "producer": {
+2026-12-10T17:10:52.6541506Z     "GITHUB_EVENT_NAME": "push",
+2026-12-10T17:10:52.6541933Z     "GITHUB_REPOSITORY": "gexahedron/unit-vector-flows-lean",
+2026-12-10T17:10:52.6542275Z     "GITHUB_RUN_ATTEMPT": "1",
+2026-12-10T17:10:52.6542509Z     "GITHUB_RUN_ID": "48599480677",
+2026-12-10T17:10:52.6543017Z     "GITHUB_SHA": "728f319b6164411f895ce01a11cf1d2fb402cb87",
+2026-12-10T17:10:52.6543406Z     "GITHUB_WORKFLOW_SHA": "728f319b6164411f895ce01a11cf1d2fb402cb87"
+2026-12-10T17:10:52.6543728Z   },
+2026-12-10T17:10:52.6544068Z   "records": "original bytes from this hosted consumer only; restored producer runs excluded",
+2026-12-10T17:10:52.6544561Z   "source_commit": "c38d73c2da31348b3e3bc2646d3972d9ec6c4ca7",
+2026-12-10T17:10:52.6544915Z   "status": "new-consumer-records"
+2026-12-10T17:10:52.6545147Z }
+2026-12-10T17:10:52.6545330Z READOUT_GEOMETRY_READABLE_INDEX_END
+2026-12-10T17:10:52.6611410Z ##[group]Run actions/upload-artifact@v4
+2026-12-10T17:10:52.6611720Z with:
+2026-12-10T17:10:52.6611930Z   name: readout-geometry-readable-1
+2026-12-10T17:10:52.6612229Z   path: .lean-ci/readout-geometry-readable
+2026-12-10T17:10:52.6612522Z   include-hidden-files: true
+2026-12-10T17:10:52.6613011Z   compression-level: 6
+2026-12-10T17:10:52.6613237Z   retention-days: 14
+2026-12-10T17:10:52.6613446Z   if-no-files-found: error
+2026-12-10T17:10:52.6613666Z   overwrite: false
+2026-12-10T17:10:52.6613855Z env:
+2026-12-10T17:10:52.6614075Z   BASE_SHA: 3bf67a013e757b0e94a258af69754d7bcb50d30b
+2026-12-10T17:10:52.6614371Z   INPUT_MODULES: 
+2026-12-10T17:10:52.6614768Z   INPUT_CONTRIBUTION: ci/lean/contributions/continuation-readout-geometry-20261210-6e96.json
+2026-12-10T17:10:52.6615300Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-10T17:10:52.6615725Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-10T17:10:52.6616188Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-10T17:10:52.6616565Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-10T17:10:52.6616944Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-10T17:10:52.6617324Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-10T17:10:52.6617643Z ##[endgroup]
+2026-12-10T17:10:52.8440514Z (node:5206) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-10T17:10:52.8441859Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-10T17:10:52.8691974Z With the provided path, there will be 19 files uploaded
+2026-12-10T17:10:52.8692921Z Artifact name is valid!
+2026-12-10T17:10:52.8693493Z Root directory input is valid!
+2026-12-10T17:10:53.3000215Z Beginning upload of artifact content to blob storage
+2026-12-10T17:10:53.3433691Z (node:5206) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-10T17:10:53.7346875Z Uploaded bytes 50198

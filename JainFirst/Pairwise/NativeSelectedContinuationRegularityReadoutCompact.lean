@@ -201,7 +201,7 @@ theorem exists_actualCompactContinuation_regularChart_withReadoutGeometry
         (hReadSmooth.differentiable (by simp) (χ q, v))
       have hT := hasFDerivAt_fiberDerivative T.smoothReadout
         (T.readout_smooth.differentiable (by simp) (base q, v))
-      simpa only [fiberDerivative] using hQ.unique hT
+      exact hQ.unique hT
     exact hV.symm ▸ T.readout_deriv_injective q v (ball_subset_ball hRadius hv)
   exact ⟨chart,rfl,rfl,⟨hGeometry⟩⟩
 

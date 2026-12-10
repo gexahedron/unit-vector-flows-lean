@@ -75,7 +75,7 @@ variable
 The existing chain rule is local in the fibre and applies at both traces. -/
 theorem ChartReadoutGeometry.vertical_eq_tubeFrame
     (g : ChartReadoutGeometry incl C)
-    {z : Point} (hz : z ∈ closedStrip)
+    {z : Point} (hz : z ∈ Floer.closedStrip)
     {v : E} (hv : v ∈ ball 0 C.tube.radius) (a : E) :
     fiberDerivative g.readout (stripMap g.feature z, v) a =
       mfderiv I 𝓘(ℝ, A) incl (C.tube.tube (z, v))
@@ -88,7 +88,7 @@ theorem ChartReadoutGeometry.vertical_eq_tubeFrame
 physical tangent vector at the original displacement. -/
 theorem ChartReadoutGeometry.leftInverse_eq_tubeFrame
     (g : ChartReadoutGeometry incl C)
-    {z : Point} (hz : z ∈ closedStrip)
+    {z : Point} (hz : z ∈ Floer.closedStrip)
     {v : E} (hv : v ∈ ball 0 C.tube.radius)
     (a : TangentSpace I (C.tube.tube (z, v))) :
     cobordismFixedBoundary_smoothLeftInverse
@@ -118,7 +118,7 @@ theorem chartReadoutFrameChange_eq_frames
     (x : StripW1p δ C.planes 4) (y : StripW1p δ C'.planes 4)
     (hx : x ∈ C.tube.region) (hy : y ∈ C'.tube.region)
     (hMap : C.tube.map x = C'.tube.map y)
-    {z : Point} (hz : z ∈ closedStrip) :
+    {z : Point} (hz : z ∈ Floer.closedStrip) :
     chartReadoutFrameChange g g' x y z =
       (C'.tube.frame y z : E ≃L[ℝ] E).toContinuousLinearMap.comp
         (C.tube.frame x z : E ≃L[ℝ] E).symm.toContinuousLinearMap := by
@@ -159,7 +159,7 @@ theorem chartReadoutFrameChange_leftInverse
     (x : StripW1p δ C.planes 4) (y : StripW1p δ C'.planes 4)
     (hx : x ∈ C.tube.region) (hy : y ∈ C'.tube.region)
     (hMap : C.tube.map x = C'.tube.map y)
-    {z : Point} (hz : z ∈ closedStrip) (a : E) :
+    {z : Point} (hz : z ∈ Floer.closedStrip) (a : E) :
     chartReadoutFrameChange g' g y x z (chartReadoutFrameChange g g' x y z a) = a := by
   rw [chartReadoutFrameChange_eq_frames g g' x y hx hy hMap hz,
     chartReadoutFrameChange_eq_frames g' g y x hy hx hMap.symm hz]
@@ -177,7 +177,7 @@ theorem chartReadoutFrameChange_mem_lower_plane
     (hMap : C.tube.map x = C'.tube.map y) (s : ℝ) (a : E) :
     chartReadoutFrameChange g g' x y (s, 0) a ∈ C'.planes false s ↔
       a ∈ C.planes false s := by
-  have hz : (s, (0 : ℝ)) ∈ closedStrip := by
+  have hz : (s, (0 : ℝ)) ∈ Floer.closedStrip := by
     change (0 : ℝ) ∈ Icc 0 1
     constructor <;> norm_num
   rw [chartReadoutFrameChange_eq_frames g g' x y
@@ -198,7 +198,7 @@ theorem chartReadoutFrameChange_mem_upper_plane
     (hMap : C.tube.map x = C'.tube.map y) (s : ℝ) (a : E) :
     chartReadoutFrameChange g g' x y (s, 1) a ∈ C'.planes true s ↔
       a ∈ C.planes true s := by
-  have hz : (s, (1 : ℝ)) ∈ closedStrip := by
+  have hz : (s, (1 : ℝ)) ∈ Floer.closedStrip := by
     change (1 : ℝ) ∈ Icc 0 1
     constructor <;> norm_num
   rw [chartReadoutFrameChange_eq_frames g g' x y
