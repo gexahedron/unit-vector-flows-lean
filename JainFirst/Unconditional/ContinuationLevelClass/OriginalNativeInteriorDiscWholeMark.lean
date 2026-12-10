@@ -88,7 +88,7 @@ private theorem exists_small_area_interior_disc_oscillation
     rw [← dist_eq_norm]
     have hcy : dist c y < r/2 := by simpa only [dist_comm] using mem_ball.1 hy
     linarith [dist_triangle x c y,mem_ball.1 hx]
-  have hMul : (η/4)/(r/2)*r = η/2 := by field_simp [hr.ne']
+  have hMul : (η/4)/(r/2)*r = η/2 := by field_simp [hr.ne'] <;> norm_num
   have hNear := hNorm.trans (mul_le_mul_of_nonneg_left hDist
     (by positivity : 0 ≤ (η/4)/(r/2)))
   rw [hMul] at hNear
@@ -107,7 +107,7 @@ theorem exists_original_native_interior_disc_oscillation
     [NormedAddCommGroup W] [NormedSpace ℝ W]
     {form : SmoothTwoForm I M} (hf : form.IsSymplectic) (D : ContinuationData form)
     {e : R2 × M → W} (he : Isometry e)
-    (heS : ContMDiff (IR.prod I) 𝓘(ℝ,W) ∞ e)
+    (heS : ContMDiff (ModelWithCorners.prod IR I) 𝓘(ℝ,W) ∞ e)
     {A : Set R2} (hA : IsCompact A) {K : Set M} (hK : IsCompact K)
     {s : R2} (hs : s ∈ A) {p : M} (hp : p ∈ K) {η : ℝ} (hη : 0 < η) :
     ∃ θ > 0, ∀ {v : R2 → M} {V : Set R2}, IsOpen V → V ⊆ A →
@@ -123,13 +123,13 @@ theorem exists_original_native_interior_disc_oscillation
     (physicalGraph_horizontal hf.2 D) (physicalGraph_vertical_tame hf.2 D) (hA.prod hK)
   let base : U := ⟨(s,p),hKU ⟨hs,hp⟩⟩
   let Ω := (graphPlaneForm co hco.ne').prod form
-  let ΩU : SmoothTwoForm (IR.prod I) U :=
+  let ΩU : SmoothTwoForm (ModelWithCorners.prod IR I) U :=
     SmoothForm.mpullback (Subtype.val : U → R2 × M) contMDiff_subtype_val Ω
   let JU := restrictGraphStructure J U
   have hJU : ΩU.Tames JU := restrictGraphStructure_tame U (fun x hx a ha ↦ hTame x hx a ha)
   let eU : U → W := e ∘ Subtype.val
   have heU : IsEmbedding eU := he.isEmbedding.comp Topology.IsEmbedding.subtypeVal
-  have heUS : ContMDiff (IR.prod I) 𝓘(ℝ,W) ∞ eU := heS.comp contMDiff_subtype_val
+  have heUS : ContMDiff (ModelWithCorners.prod IR I) 𝓘(ℝ,W) ∞ eU := heS.comp contMDiff_subtype_val
   let KU : Set U := Subtype.val ⁻¹' KG
   have hKUeq : Subtype.val '' KU = KG := by
     ext z
@@ -147,10 +147,10 @@ theorem exists_original_native_interior_disc_oscillation
   let w := wR ∘ L
   have hO : IsOpen O := hV.preimage Complex.equivRealProdCLM.continuous
   have hvU : MapsTo (fixedPhysicalGraph v) V U := fun z hz ↦ hKU ⟨hVA hz,hvK hz⟩
-  have hWR : ContMDiffOn IR (IR.prod I) 3 wR V :=
+  have hWR : ContMDiffOn IR (ModelWithCorners.prod IR I) 3 wR V :=
     openGraphLift_smooth_on U base (contMDiff_id.contMDiffOn.prodMk hv) hvU
   have hL : ContMDiff IC IR 3 L := Complex.equivRealProdCLM.contDiff.contMDiff
-  have hw : ContMDiffOn IC (IR.prod I) 3 w O := hWR.comp hL.contMDiffOn (fun _ hz ↦ hz)
+  have hw : ContMDiffOn IC (ModelWithCorners.prod IR I) 3 w O := hWR.comp hL.contMDiffOn (fun _ hz ↦ hz)
   have hRec (z : ℂ) (hz : z ∈ O) : (w z : R2 × M) = (L z,v (L z)) :=
     openGraphLift_read U base (fixedPhysicalGraph v) (hvU hz)
   have hConf : MapsTo w O KU := by
@@ -160,12 +160,12 @@ theorem exists_original_native_interior_disc_oscillation
     exact ⟨hVA hz,hvK hz⟩
   have hVD (z : ℂ) (hz : z ∈ O) : MDifferentiableAt IR I v (L z) :=
     (hv.contMDiffAt (hV.mem_nhds hz)).mdifferentiableAt (by norm_num)
-  have hWD (z : ℂ) (hz : z ∈ O) : MDifferentiableAt IR (IR.prod I) wR (L z) :=
+  have hWD (z : ℂ) (hz : z ∈ O) : MDifferentiableAt IR (ModelWithCorners.prod IR I) wR (L z) :=
     (hWR.contMDiffAt (hV.mem_nhds hz)).mdifferentiableAt (by norm_num)
   have hMem (z : ℂ) (hz : z ∈ O) : ∀ᶠ x in 𝓝 (L z), fixedPhysicalGraph v x ∈ U :=
     Filter.mem_of_superset (hV.mem_nhds hz) (fun _ hx ↦ hvU hx)
-  have hCR (z : ℂ) (hz : z ∈ O) : mfderiv IC (IR.prod I) w z Complex.I =
-      JU (w z) (mfderiv IC (IR.prod I) w z (1:ℂ)) :=
+  have hCR (z : ℂ) (hz : z ∈ O) : mfderiv IC (ModelWithCorners.prod IR I) w z Complex.I =
+      JU (w z) (mfderiv IC (ModelWithCorners.prod IR I) w z (1:ℂ)) :=
     complexify_graph_CR (hWD z hz) (openGraphLift_preserves_graph_equation U base (hMem z hz)
       (local_physical_graph_equation hf.2 (hVD z hz) (hEq _ hz)))
   have hAreaEq (z : ℂ) (hz : z ∈ closedBall c r) :

@@ -1,0 +1,38 @@
+name: Identity evidence reader aa863
+
+on:
+  push:
+    branches: [codex/identity-evidence-reader-20261210-aa863]
+    paths:
+      - '.github/workflows/identity-evidence-read-aa863.yml'
+      - '.github/scripts/identity-evidence-read-aa863.py'
+      - 'ci/cache-transport/identity-evidence-read-aa863.json'
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: identity-evidence-reader-aa863
+  cancel-in-progress: false
+
+jobs:
+  read-evidence:
+    if: github.repository == 'gexahedron/unit-vector-flows-lean' && github.ref == 'refs/heads/codex/identity-evidence-reader-20261210-aa863'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Check out the exact evidence reader
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout: |
+            .github/scripts
+            .github/workflows
+            ci/cache-transport
+      - name: Authenticate and emit the bounded diagnostic evidence
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PYTHONDONTWRITEBYTECODE: '1'
+        run: python3 -u .github/scripts/identity-evidence-read-aa863.py

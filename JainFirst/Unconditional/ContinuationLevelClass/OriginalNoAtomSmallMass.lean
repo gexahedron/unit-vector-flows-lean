@@ -134,8 +134,13 @@ private theorem original_signed_parent_density_control
       ∀ z, 0 ≤ affineDensityPullback c r (continuationBubbleComplexDensity u) z := by
   constructor
   · by_cases hr : r = 0
-    · simpa [affineDensityPullback, hr] using
-        (integrable_zero ℂ ℝ volume : Integrable (fun _ : ℂ ↦ (0 : ℝ)))
+    · have hZero : affineDensityPullback c r (continuationBubbleComplexDensity u) =
+          (fun _ : ℂ ↦ (0 : ℝ)) := by
+        funext z
+        change r^2 * continuationBubbleComplexDensity u (c+r • z) = 0
+        simp only [hr,zero_pow (by decide : (2 : ℕ) ≠ 0),zero_mul]
+      rw [hZero]
+      exact integrable_zero ℂ ℝ volume
     · let T : ℂ ≃ₜ ℂ := Homeomorph.addLeft c
       have hT : MeasurePreserving T volume volume := measurePreserving_add_left volume c
       have hInt : Integrable (continuationBubbleComplexDensity u ∘ T) :=

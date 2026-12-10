@@ -259,7 +259,6 @@ local notation "CylFamily" => Family G φ edge hRef upper hUpper hR WB s a Aret 
 
 local notation "Ω" => NativeCylindricalEdgeFirst.edgeForm RD
 local notation "Ends" => (fun _ : Bool ↦ Aret)
-local notation "SignedLower" => (fun plus : Bool ↦ Lret (if plus then chordFinish else chordStart))
 local notation "Upper" => (fun _ : Bool ↦ Uret)
 local notation "Carrier" => (fun _ : Bool ↦ Bret)
 

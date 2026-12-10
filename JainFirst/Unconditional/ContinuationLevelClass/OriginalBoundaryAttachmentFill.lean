@@ -178,7 +178,7 @@ private theorem original_boundary_small_mass_whole_neighborhood
   have hVol : ∀ᶠ n in atTop, volume.real (Tn n) = (d n)^2*volume.real T := by
     filter_upwards [hd] with n hn
     have h := integral_affineFootprint hTc.measurableSet (c n) hn.ne' (fun _ ↦ (1:ℝ))
-    simpa only [Tn,planeRescale,StripCompactness.affineFootprint,mul_one,setIntegral_const,
+    simpa only [Tn,planeRescale,StripCompactness.affineFootprint,mul_one,one_mul,setIntegral_const,
       smul_eq_mul,mul_comm] using h
   have hVol₀ : Tendsto (fun n ↦ volume.real (Tn n)) atTop (𝓝 0) := by
     have h : Tendsto (fun n ↦ (d n)^2*volume.real T) atTop (𝓝 0) := by

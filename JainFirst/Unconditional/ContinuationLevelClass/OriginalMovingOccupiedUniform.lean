@@ -155,7 +155,7 @@ theorem cylindrical_selected_occupied_boundary_lens_locally_uniform
     exact hn hy
   have hVol (n : ℕ) : volume.real (Tn n) = (d n)^2*volume.real T := by
     have h := integral_affineFootprint hTc.measurableSet (c n) (hd n).ne' (fun _ ↦ (1:ℝ))
-    simpa only [Tn,planeRescale,StripCompactness.affineFootprint,mul_one,setIntegral_const,
+    simpa only [Tn,planeRescale,StripCompactness.affineFootprint,mul_one,one_mul,setIntegral_const,
       smul_eq_mul,mul_comm] using h
   have hVol₀ : Tendsto (fun n ↦ volume.real (Tn n)) atTop (𝓝 0) := by
     have h : Tendsto (fun n ↦ (d n)^2*volume.real T) atTop (𝓝 0) := by

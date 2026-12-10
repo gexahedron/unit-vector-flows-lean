@@ -286,7 +286,7 @@ theorem frozen_actual_interior_whole_mark_of_no_old_descendant
   have hVolEq : ∀ᶠ n in atTop, volume.real (Tn n) = (d n)^2*volume.real T := by
     filter_upwards [hd] with n hn
     have h := integral_affineFootprint hTc.measurableSet (c n) hn (fun _ ↦ (1:ℝ))
-    simpa only [Tn,planeRescale,StripCompactness.affineFootprint,mul_one,setIntegral_const,
+    simpa only [Tn,planeRescale,StripCompactness.affineFootprint,mul_one,one_mul,setIntegral_const,
       smul_eq_mul,mul_comm] using h
   have hVol₀ : Tendsto (fun n ↦ volume.real (Tn n)) atTop (𝓝 0) := by
     have h : Tendsto (fun n ↦ (d n)^2*volume.real T) atTop (𝓝 0) := by
