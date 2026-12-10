@@ -229,9 +229,16 @@ theorem exists_actualRelativeMovingSection_fredholm
   obtain ⟨hZeroSection,Bparam,hTotal,hParam⟩ :=
     moving_section_jointAtCenter W forward Kplus Kminus bplus bminus C.tube p₀ u C.map_zero
       C.background C.backgroundDomain C.backgroundDomain_open G F hG hF C.background_mem hGn hFn
-  have hGeom := moving_geometricDerivative_isFredholm W forward Kplus Kminus bplus bminus
+  let L : StripW1p δ C.planes 4 →L[ℝ] TargetLp :=
+    C.tube.spatialLinearization C.background C.backgroundDomain
+      C.backgroundDomain_open (fun x ↦ G (p₀,x)) (fun x ↦ F (p₀,x))
+      (contDiffOn_coeff_freeze p₀ hG) (contDiffOn_coeff_freeze p₀ hF)
+  have hOperator : Meta.stateOperator = L := rfl
+  have hFredLiteral : L.IsFredholm := hOperator ▸ hFred
+  have hGeom := moving_geometricDerivative_isFredholm (Z := Jet)
+    W forward Kplus Kminus bplus bminus
     C.tube p₀ u C.map_zero C.background C.backgroundDomain C.backgroundDomain_open
-    G F hG hF C.background_mem hGn hFn hFred
-  exact ⟨C,G,F,hG,hF,hGn,hFn,hSmooth,hZeroSection,hL,hFred,hGeom,Bparam,hTotal,hParam,hCore⟩
+    G F hG hF C.background_mem hGn hFn hFredLiteral
+  exact ⟨C,G,F,hG,hF,hGn,hFn,hSmooth,hZeroSection,hL,hFredLiteral,hGeom,Bparam,hTotal,hParam,hCore⟩
 
 end JainFirst.Unconditional.RelativeContinuationFredholm
