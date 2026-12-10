@@ -17,7 +17,7 @@ the second section.
 @[expose] public noncomputable section
 
 open Filter Function Manifold MeasureTheory Set TauCeti Topology
-open scoped ContDiff ENNReal Manifold
+open scoped BoundedContinuousFunction ContDiff ENNReal Manifold
 
 namespace JainFirst.Unconditional.ContinuationIdentityFace
 
@@ -36,6 +36,11 @@ local notation "μ" => (volume.restrict openStrip : Measure Point)
 
 local instance : Fact ((1 : ℝ≥0∞) ≤ 4) := ⟨by norm_num⟩
 
+private theorem stripClosed_mem_nhds {z : Point} (hz : z ∈ Floer.openStrip) :
+    Floer.closedStrip ∈ 𝓝 z :=
+  mem_of_superset ((isOpen_Ioo.preimage continuous_snd).mem_nhds hz)
+    (fun _ h ↦ Ioo_subset_Icc_self h)
+
 section PointJets
 
 variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -44,7 +49,7 @@ private theorem pointJet_fibreMap {a : Point → E →L[ℝ] E} {η : Point → 
     (ha : DifferentiableAt ℝ a z) (hη : DifferentiableAt ℝ η z) :
     pointJet (fun w ↦ a w (η w)) z = stripFibreJetField a z (pointJet η z) := by
   have hd := (ha.hasFDerivAt.clm_apply hη.hasFDerivAt).fderiv
-  simp only [pointJet, stripFibreJetField_apply, hd, ContinuousLinearMap.add_apply,
+  simp only [pointJet, stripFibreJetField_apply, hd, add_apply,
     ContinuousLinearMap.comp_apply, ContinuousLinearMap.flip_apply]
 
 private theorem exists_smooth_pointJet (z : Point) (v : E × E × E) :
@@ -57,7 +62,7 @@ private theorem exists_smooth_pointJet (z : Point) (v : E × E × E) :
     contDiff_const.add (L.contDiff.comp (contDiff_id.sub contDiff_const))
   have hd : HasFDerivAt η L z := by
     simpa only [η, ContinuousLinearMap.comp_id] using
-      ((L.hasFDerivAt (z - z)).comp z ((hasFDerivAt_id z).sub_const z)).const_add v.1
+      (L.hasFDerivAt.comp z ((hasFDerivAt_id z).sub_const z)).const_add v.1
   refine ⟨η, hη, ?_⟩
   rw [pointJet, hd.fderiv]
   simp [η, L]
@@ -243,7 +248,7 @@ theorem centreSymbols_intertwine_ambientFrameGauge
     hτ' hτ contDiffAt_const contDiffAt_const hζ (hη.contDiffAt.of_le (by simp))
     hJ hi' hi hRange hMap hVariation hzero hD' hD
   rw [hζjet, hηjet, vertical_selectionTube_zero, vertical_selectionTube_zero] at h
-  exact h
+  simpa only [ambientFrameGauge, ContinuousLinearMap.comp_apply] using h
 
 variable
   (h₀ : ∀ s, u.map (s, chordStart) ∈ range j₀)
