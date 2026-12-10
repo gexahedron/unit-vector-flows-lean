@@ -1,0 +1,38 @@
+name: Composition final blueprint render 9bf8
+
+on:
+  push:
+    branches:
+      - codex/composition-final-render-9bf8
+    paths:
+      - .github/workflows/composition-final-render-9bf8.yml
+      - tools/lean/composition_final_render_9bf8/**
+      - ci/lean/publication/composition-preglue-9bf8-render-target.json
+
+permissions:
+  contents: read
+
+concurrency:
+  group: composition-final-render-9bf8
+  cancel-in-progress: false
+
+jobs:
+  render:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: write
+      actions: read
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+      - name: Check renderer boundaries
+        run: python3 -m unittest discover -s tools/lean/composition_final_render_9bf8 -p 'test_*.py' -v
+      - name: Render accepted candidates and create immutable blobs
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 tools/lean/composition_final_render_9bf8/render.py
