@@ -114,7 +114,7 @@ theorem selectedContinuation_energy_le_actualSewnArea_on_ball
           (fun _ ↦ rfl) (fun _ ↦ hUpper)) + B := by
   obtain ⟨Bcollar, hBcollar, hCollar⟩ :=
     exists_uniform_selectedCollar_area_bound (G := G) (φ := φ)
-      (hRef := hRef) (upper := Up) (hUpper := hUp) WB s axes
+      («hRef» := hRef) (upper := Up) («hUpper» := hUp) WB s axes
   obtain ⟨Banalytic, hBanalytic, hAnalytic⟩ :=
     exists_selected_family_analytic_correction_bound_on_ball hQ W K hr
   obtain ⟨n, ψminus, ψplus, Gminus, Gplus, hCaps⟩ :=

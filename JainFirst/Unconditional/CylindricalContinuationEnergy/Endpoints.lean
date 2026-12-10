@@ -54,8 +54,7 @@ theorem retained_moving_start_chords_finite (he : edge ∉ s) (forward : Bool) :
     unfold movingProfile
     rw [movingBoundaryClock_chordStart]
     cases forward <;> funext x <;>
-      simp [PlanarGraphContinuation.height] <;>
-      ring
+      simp [PlanarGraphContinuation.height]
   unfold movingLowerTrack
   rw [hm, upperBrane_support]
   cases forward
@@ -72,8 +71,7 @@ theorem retained_moving_finish_chords_finite (he : edge ∉ s) (forward : Bool) 
     unfold movingProfile
     rw [movingBoundaryClock_chordFinish]
     cases forward <;> funext x <;>
-      simp [PlanarGraphContinuation.height] <;>
-      ring
+      simp [PlanarGraphContinuation.height]
   unfold movingLowerTrack
   rw [hm, upperBrane_support]
   cases forward
