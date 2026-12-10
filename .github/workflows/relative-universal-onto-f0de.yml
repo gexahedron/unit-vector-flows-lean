@@ -1,0 +1,83 @@
+name: Relative universal surjectivity scoped verification f0de
+
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened]
+    paths:
+      - 'JainFirst/Unconditional/RelativeContinuationUniversal/**'
+      - 'ci/lean/contributions/relative-universal-onto-20261210-f0de.json'
+      - 'tools/lean/relative_universal_validate_f0de.py'
+      - '.github/workflows/relative-universal-onto-f0de.yml'
+  workflow_dispatch:
+    inputs:
+      proof_sha:
+        description: Exact reviewed proof commit in this repository
+        required: true
+        type: string
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: relative-universal-f0de-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  strict:
+    if: github.event_name == 'workflow_dispatch' || github.event.pull_request.head.repo.full_name == 'gexahedron/unit-vector-flows-lean'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    env:
+      MATHLIB_NO_CACHE_ON_UPDATE: '1'
+      PROOF_SOURCE_SHA: ${{ inputs.proof_sha || github.event.pull_request.head.sha }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ env.PROOF_SOURCE_SHA }}
+          fetch-depth: 0
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/archive/
+            !/blueprint/evidence/
+            !/blueprint/atomic/history/
+            !/docs/validation/
+      - name: Install original pinned Lean release
+        run: |
+          curl --proto '=https' --tlsv1.2 -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/elan" toolchain install "$(cat lean-toolchain)"
+      - name: Restore locked package sources
+        run: |
+          lake --keep-toolchain env true
+          git diff --exit-code -- lean-toolchain lakefile.toml lake-manifest.json
+      - name: Authenticate original universal cohort and run common fresh checks
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -o pipefail
+          mkdir -p .lean-ci/relative-universal-f0de/evidence
+          lake env python3 tools/lean/relative_universal_validate_f0de.py \
+            --repo "$PWD" --proof-sha "$PROOF_SOURCE_SHA" \
+            2>&1 | tee .lean-ci/relative-universal-f0de/evidence/execution.log
+      - name: Preserve exact diagnostics and fresh outputs
+        if: always()
+        run: |
+          if [[ -d .lean-ci/relative-universal-f0de/evidence ]]; then
+            tar -C .lean-ci/relative-universal-f0de -czf .lean-ci/relative-universal-f0de/evidence.tar.gz evidence
+            sha256sum .lean-ci/relative-universal-f0de/evidence.tar.gz > .lean-ci/relative-universal-f0de/evidence.sha256
+          fi
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: relative-universal-f0de-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            .lean-ci/relative-universal-f0de/evidence.tar.gz
+            .lean-ci/relative-universal-f0de/evidence.sha256
+          compression-level: 0
+          retention-days: 14
+          if-no-files-found: warn
