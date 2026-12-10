@@ -1,0 +1,34 @@
+name: Release obsolete energy CI slot (f3f9)
+
+on:
+  push:
+    branches:
+      - astra/cancel-obsolete-energy-ci-f3f9
+    paths:
+      - .github/workflows/cancel-obsolete-energy-ci-f3f9.yml
+
+permissions: {}
+
+# This isolated, never-merged controller has no proof-validation role.
+# It releases only the standard Lean CI concurrency group for our PR 229.
+# The last reviewed live members were obsolete run 48480078933
+# (07d3ba1ec220978535e96ead74558b5f1132b2bd) and pending run 48482652186
+# (787332112a8a08113fd68845673e4fdc3e67353e); both precede the repairs.
+# Our current dedicated run 48485723771 at 9bb0df52805218ebd31d69b5eb59ad6628571394
+# uses cylindrical-continuation-energy-f3f9-refs/heads/astra/cylindrical-continuation-energy-20261210-f3f9.
+# Repository, ref, event, branch creation, and first attempt all must match.
+# False guards select a unique no-op group, so later pushes and reruns cannot
+# displace a standard PR 229 run before job-level conditions are evaluated.
+concurrency:
+  group: ${{ github.repository == 'gexahedron/unit-vector-flows-lean' && github.ref == 'refs/heads/astra/cancel-obsolete-energy-ci-f3f9' && github.event_name == 'push' && github.event.created == true && github.run_attempt == 1 && 'lean-ci-refs/pull/229/merge' || format('energy-cancel-noop-f3f9-{0}-{1}', github.run_id, github.run_attempt) }}
+  cancel-in-progress: ${{ github.repository == 'gexahedron/unit-vector-flows-lean' && github.ref == 'refs/heads/astra/cancel-obsolete-energy-ci-f3f9' && github.event_name == 'push' && github.event.created == true && github.run_attempt == 1 }}
+
+jobs:
+  release_obsolete_slot:
+    name: Release obsolete energy CI slot
+    if: ${{ github.repository == 'gexahedron/unit-vector-flows-lean' && github.ref == 'refs/heads/astra/cancel-obsolete-energy-ci-f3f9' && github.event_name == 'push' && github.event.created == true && github.run_attempt == 1 }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 2
+    steps:
+      - name: Record the obsolete-run cancellation reason
+        run: echo "Released the obsolete standard CI group for PR 229; its earlier sources failed and dependency progress is saved in dedicated run 48480073270."
