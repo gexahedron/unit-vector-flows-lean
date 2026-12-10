@@ -10,7 +10,7 @@ correction family. Its only geometric inputs are the original physical phase
 slice and the compact-window end convergence of the original sequence. The
 central continuation map is never translated.
 
-At a negative breaking, a continuous small phase return `q_n -> 0` changes the
+At a negative breaking, small phase-return shifts `q_n -> 0` change the
 original centre `a_n -> -infinity` to the neck `R_n = q_n - a_n`. At a positive
 breaking, `a_n -> +infinity` gives `R_n = a_n - q_n`. Thus `R_n -> +infinity`
 and `R_n - |a_n| -> 0`, and the retained phase is exactly zero on the signed

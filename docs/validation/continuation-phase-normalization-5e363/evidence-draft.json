@@ -1,0 +1,314 @@
+{
+  "schema_version": 1,
+  "publication_state": "draft",
+  "action": "continuation-maps--breaking-phase-normalization",
+  "title": "Normalize the autonomous phase near a continuation breaking",
+  "proposed_blueprint_status": "conditional",
+  "status_basis": "The intended publication is a checked deduction from the two original geometric inputs. This draft grants no proof or blueprint acceptance before its pending strict and independent compiled-contract checks pass.",
+  "claim": "https://github.com/gexahedron/unit-vector-flows-lean/issues/215",
+  "baseline_commit": "57f24704ded209067fedc2274e8fd002353759b1",
+  "source_commit": null,
+  "review_date": "2026-12-10",
+  "original_contract": "docs/validation/continuation-phase-normalization-5e363/original-contract.json",
+  "conditional_on": [
+    "continuation-maps--breaking-phase-slice",
+    "continuation-maps--index-one-broken-convergence"
+  ],
+  "dependency_edges_changed": false,
+  "clarified_statement": "For every native index-one sequence converging at strip level to an allowed breaking b with end centres a_n, there are necks R_n tending to positive infinity with R_n - |a_n| tending to zero such that, for all sufficiently large n, the retained physical phase of the same autonomous representative u vanishes on the end readback of v_n: v_n(s-R_n,t) for a negative breaking and v_n(s+R_n,t) for a positive breaking.",
+  "statement_clarification": {
+    "kind": "explicit_eventual_quantifier",
+    "original_ambiguity": "The original action omitted an explicit sufficiently-late-n quantifier for the phase-zero assertion.",
+    "change": "State phase membership and exact phase zero for all sufficiently large n.",
+    "reason": "The original convergence and local phase domain control only a tail. An arbitrary finite prefix is unconstrained and cannot be asserted to meet the retained phase slice.",
+    "preserves": [
+      "original sequence",
+      "original limiting autonomous representative",
+      "original physical phase",
+      "original continuation datum",
+      "original central continuation map",
+      "original weight",
+      "full endpoints and tracks",
+      "original chart, frame, offset and correction family"
+    ],
+    "manuscript_change_required": false
+  },
+  "implementation": [
+    {
+      "module": "JainFirst.Unconditional.ContinuationPhaseNormalization.Core",
+      "path": "JainFirst/Unconditional/ContinuationPhaseNormalization/Core.lean",
+      "source_sha256": null,
+      "public_heads": [
+        {
+          "name": "JainFirst.Unconditional.ContinuationPhaseNormalization.physicalTranslate",
+          "kind": "definition"
+        },
+        {
+          "name": "JainFirst.Unconditional.ContinuationPhaseNormalization.physicalTranslate_apply",
+          "kind": "theorem"
+        },
+        {
+          "name": "JainFirst.Unconditional.ContinuationPhaseNormalization.physicalTranslate_zero",
+          "kind": "theorem"
+        },
+        {
+          "name": "JainFirst.Unconditional.ContinuationPhaseNormalization.physicalTranslate_add",
+          "kind": "theorem"
+        },
+        {
+          "name": "JainFirst.Unconditional.ContinuationPhaseNormalization.continuous_physicalTranslate",
+          "kind": "theorem"
+        },
+        {
+          "name": "JainFirst.Unconditional.ContinuationPhaseNormalization.tendsto_physicalTranslate_of_small_shift",
+          "kind": "theorem"
+        },
+        {
+          "name": "JainFirst.Unconditional.ContinuationPhaseNormalization.HasContinuousPhaseReturn",
+          "kind": "definition"
+        },
+        {
+          "name": "JainFirst.Unconditional.ContinuationPhaseNormalization.exists_small_phase_returns",
+          "kind": "theorem"
+        },
+        {
+          "name": "JainFirst.Unconditional.ContinuationPhaseNormalization.exists_negative_normalized_necks_of_small_returns",
+          "kind": "theorem"
+        },
+        {
+          "name": "JainFirst.Unconditional.ContinuationPhaseNormalization.exists_positive_normalized_necks_of_small_returns",
+          "kind": "theorem"
+        },
+        {
+          "name": "JainFirst.Unconditional.ContinuationPhaseNormalization.exists_negative_normalized_necks",
+          "kind": "theorem"
+        },
+        {
+          "name": "JainFirst.Unconditional.ContinuationPhaseNormalization.exists_positive_normalized_necks",
+          "kind": "theorem"
+        }
+      ]
+    },
+    {
+      "module": "JainFirst.Unconditional.ContinuationPhaseNormalization.SequenceRoots",
+      "path": "JainFirst/Unconditional/ContinuationPhaseNormalization/SequenceRoots.lean",
+      "source_sha256": null,
+      "public_heads": [
+        {
+          "name": "JainFirst.Unconditional.ContinuationPhaseNormalization.exists_small_signed_radius",
+          "kind": "theorem"
+        },
+        {
+          "name": "JainFirst.Unconditional.ContinuationPhaseNormalization.exists_roots_tendsto_zero_of_local_continuity",
+          "kind": "theorem"
+        }
+      ]
+    },
+    {
+      "module": "JainFirst.Unconditional.ContinuationPhaseNormalization.PhaseReturn",
+      "path": "JainFirst/Unconditional/ContinuationPhaseNormalization/PhaseReturn.lean",
+      "source_sha256": null,
+      "public_heads": [
+        {
+          "name": "JainFirst.Unconditional.ContinuationPhaseNormalization.exists_small_returns_of_normalized_phase",
+          "kind": "theorem"
+        }
+      ]
+    },
+    {
+      "module": "JainFirst.Unconditional.ContinuationPhaseNormalization.Domain",
+      "path": "JainFirst/Unconditional/ContinuationPhaseNormalization/Domain.lean",
+      "source_sha256": null,
+      "public_heads": [
+        {
+          "name": "JainFirst.Unconditional.ContinuationPhaseNormalization.referenceDomain",
+          "kind": "definition"
+        },
+        {
+          "name": "JainFirst.Unconditional.ContinuationPhaseNormalization.referencePhase",
+          "kind": "definition"
+        },
+        {
+          "name": "JainFirst.Unconditional.ContinuationPhaseNormalization.referenceDomain_isOpen",
+          "kind": "theorem"
+        },
+        {
+          "name": "JainFirst.Unconditional.ContinuationPhaseNormalization.referencePhase_continuousOn",
+          "kind": "theorem"
+        },
+        {
+          "name": "JainFirst.Unconditional.ContinuationPhaseNormalization.physicalReadback",
+          "kind": "definition"
+        },
+        {
+          "name": "JainFirst.Unconditional.ContinuationPhaseNormalization.physicalProfile_tendsto_of_compact_windows",
+          "kind": "theorem"
+        }
+      ]
+    },
+    {
+      "module": "JainFirst.Unconditional.ContinuationPhaseNormalization.ReferenceDerivative",
+      "path": "JainFirst/Unconditional/ContinuationPhaseNormalization/ReferenceDerivative.lean",
+      "source_sha256": null,
+      "public_heads": [
+        {
+          "name": "JainFirst.Unconditional.ContinuationPhaseNormalization.reference_frame_zero",
+          "kind": "theorem"
+        },
+        {
+          "name": "JainFirst.Unconditional.ContinuationPhaseNormalization.reference_inverse_fibre_hasMFDerivAt",
+          "kind": "theorem"
+        },
+        {
+          "name": "JainFirst.Unconditional.ContinuationPhaseNormalization.reference_inverse_shift_hasDerivAt",
+          "kind": "theorem"
+        },
+        {
+          "name": "JainFirst.Unconditional.ContinuationPhaseNormalization.reference_phase_integrand_hasDerivAt",
+          "kind": "theorem"
+        }
+      ]
+    },
+    {
+      "module": "JainFirst.Unconditional.ContinuationPhaseNormalization.ReferenceIntegral",
+      "path": "JainFirst/Unconditional/ContinuationPhaseNormalization/ReferenceIntegral.lean",
+      "source_sha256": null,
+      "public_heads": [
+        {
+          "name": "JainFirst.Unconditional.ContinuationPhaseNormalization.reference_phase_centre",
+          "kind": "theorem"
+        },
+        {
+          "name": "JainFirst.Unconditional.ContinuationPhaseNormalization.reference_phase_hasDerivAt",
+          "kind": "theorem"
+        }
+      ]
+    },
+    {
+      "module": "JainFirst.Unconditional.ContinuationPhaseNormalization.Native",
+      "path": "JainFirst/Unconditional/ContinuationPhaseNormalization/Native.lean",
+      "source_sha256": null,
+      "public_heads": [
+        {
+          "name": "JainFirst.Unconditional.ContinuationPhaseNormalization.exists_reference_small_returns",
+          "kind": "theorem"
+        },
+        {
+          "name": "JainFirst.Unconditional.ContinuationPhaseNormalization.exists_reference_negative_necks",
+          "kind": "theorem"
+        },
+        {
+          "name": "JainFirst.Unconditional.ContinuationPhaseNormalization.exists_reference_positive_necks",
+          "kind": "theorem"
+        },
+        {
+          "name": "JainFirst.Unconditional.ContinuationPhaseNormalization.native_negative_phase_normalization",
+          "kind": "theorem"
+        },
+        {
+          "name": "JainFirst.Unconditional.ContinuationPhaseNormalization.native_positive_phase_normalization",
+          "kind": "theorem"
+        }
+      ]
+    }
+  ],
+  "audit_roots": [
+    {
+      "module": "JainFirst.Unconditional.ContinuationPhaseNormalization.Audit",
+      "path": "JainFirst/Unconditional/ContinuationPhaseNormalization/Audit.lean",
+      "source_sha256": null
+    },
+    {
+      "module": "JainFirst.Unconditional.ContinuationPhaseNormalization.AuditScan",
+      "path": "JainFirst/Unconditional/ContinuationPhaseNormalization/AuditScan.lean",
+      "source_sha256": null
+    }
+  ],
+  "required_exported_heads": 32,
+  "contract_definition_heads": [
+    "JainFirst.Unconditional.ContinuationPhaseNormalization.physicalTranslate",
+    "JainFirst.Unconditional.ContinuationPhaseNormalization.HasContinuousPhaseReturn",
+    "JainFirst.Unconditional.ContinuationPhaseNormalization.referenceDomain",
+    "JainFirst.Unconditional.ContinuationPhaseNormalization.referencePhase",
+    "JainFirst.Unconditional.ContinuationPhaseNormalization.physicalReadback"
+  ],
+  "entrypoints": [
+    "JainFirst.Unconditional.ContinuationPhaseNormalization.native_negative_phase_normalization",
+    "JainFirst.Unconditional.ContinuationPhaseNormalization.native_positive_phase_normalization"
+  ],
+  "proof_route": [
+    "Differentiate the same augmented inverse chart in the physical target direction; identify its derivative with the retained original tube frame.",
+    "Integrate the original compactly supported covector to derive the normalized phase slope at the original autonomous representative.",
+    "Use local continuity and the single normalized derivative to obtain small roots on the supplied sequence by the intermediate value theorem and minimum absolute-value root selection on a fixed compact interval.",
+    "Set R_n=q_n-a_n for a negative breaking and R_n=a_n-q_n for a positive breaking; prove divergent positive necks, vanishing asymptotic error and exact eventual original phase zero.",
+    "Apply to the actual continuation maps, retaining the central reading at centre zero and the same compact-open end limit."
+  ],
+  "upstream_reference": {
+    "pull_request": 143,
+    "mathematical_candidate": "22ae26adfe77c13985f3ca9af270aec517201d19",
+    "selected_equation_integration_candidate": "e781f88e356706c1aa09a6e30b2601e0ef811de2",
+    "record": "JainFirst.Unconditional.ContinuationPhysicalPhase.OriginalReferencePhase",
+    "note": "Source-contract comparison only. The new native consumers use the original mathematical fields explicitly; this does not assert that the separate upstream construction is merged or accepted."
+  },
+  "reviews": [
+    {
+      "reviewer": "claims_audit",
+      "independent_of_authors": true,
+      "scope": [
+        "Core",
+        "SequenceRoots",
+        "PhaseReturn"
+      ],
+      "source_contract_result": "pass",
+      "exact_compiled_contract_result": "pending",
+      "document": "docs/validation/continuation-phase-normalization-5e363/upstream-reference-review.md"
+    },
+    {
+      "reviewer": "paper_audit",
+      "independent_of_authors": true,
+      "scope": [
+        "Domain",
+        "ReferenceDerivative",
+        "ReferenceIntegral",
+        "Native"
+      ],
+      "source_contract_result": "pass_with_explicit_eventual_quantifier",
+      "exact_compiled_contract_result": "pending",
+      "document": "docs/validation/continuation-phase-normalization-5e363/paper-contract-review.md"
+    }
+  ],
+  "verification": {
+    "state": "pending",
+    "incremental_checks_observed": [
+      "Core",
+      "SequenceRoots",
+      "PhaseReturn"
+    ],
+    "native_incremental_result": "unknown_after_executor_disconnect",
+    "fresh_strict_owned_root_checks": "pending",
+    "exhaustive_actual_origin_audit": "pending",
+    "complete_exported_type_and_contract_body_review": "pending",
+    "independent_executable_evidence_review": "pending",
+    "allowed_recursive_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "observed_recursive_axioms": null,
+    "actual_origin_declarations": null,
+    "receipts": [],
+    "warning": "No final acceptance can be inferred from this draft or from cache availability."
+  },
+  "not_claimed": [
+    "new physical phase-slice construction",
+    "new index-one broken convergence extraction",
+    "continuous or unique return on all nearby maps",
+    "phase zero for arbitrary finite prefixes",
+    "whole-strip preglue closeness",
+    "weighted coordinate membership or weighted norm smallness",
+    "all adjusted-centre chart jets",
+    "collar coverage",
+    "continuation compactification",
+    "the full Jain conjecture"
+  ]
+}

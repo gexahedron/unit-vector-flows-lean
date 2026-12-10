@@ -76,6 +76,7 @@ theorem reference_inverse_fibre_hasMFDerivAt
     {z : Point} (hz : z ∈ openStrip) :
     HasMFDerivAt I IE (fun y : M ↦ (C.symm (z, y)).2)
       (S.tube (z, 0)) (S.frame 0 z).toContinuousLinearMap := by
+  letI : T2Space E := inferInstance
   let τ : E → M := fun x ↦ S.tube (z, x)
   let Q : M → E := fun y ↦ (C.symm (z, y)).2
   have hball : (0 : E) ∈ ball 0 S.radius := mem_ball_self S.radius_pos
@@ -103,9 +104,14 @@ theorem reference_inverse_fibre_hasMFDerivAt
     exact congrArg Prod.snd
       ((congrArg (fun y : Point × M ↦ C.symm y) (hchart x)).symm.trans
         (C.left_inv hxsrc))
-  have hComp := (hQ.hasMFDerivAt.comp (0 : E) hτ.hasMFDerivAt).hasFDerivAt
-  have hIdentity := (hasFDerivAt_id (𝕜 := ℝ) (0 : E)).congr_of_eventuallyEq hInv
-  have hDerivatives := hComp.unique hIdentity
+  have hComp : HasFDerivAt (Q ∘ τ)
+      ((mfderiv I IE Q (τ 0)).comp (mfderiv IE I τ 0)) (0 : E) :=
+    (hQ.hasMFDerivAt.comp (0 : E) hτ.hasMFDerivAt).hasFDerivAt
+  have hIdentity : HasFDerivAt (Q ∘ τ) (ContinuousLinearMap.id ℝ E) (0 : E) :=
+    (hasFDerivAt_id (𝕜 := ℝ) (0 : E)).congr_of_eventuallyEq hInv
+  have hDerivatives :
+      (mfderiv I IE Q (τ 0)).comp (mfderiv IE I τ 0) = ContinuousLinearMap.id ℝ E :=
+    hComp.unique hIdentity
   have hFrame : (S.frame 0 z : E ≃L[ℝ] E) = S.tube_frame z 0 hball :=
     reference_frame_zero S (Ioo_subset_Icc_self hz)
   apply hQ.hasMFDerivAt.congr_mfderiv
