@@ -1,0 +1,88 @@
+{
+  "schema": "b88d-boundary-cut-and-child-absorption-independent-source-review-v1",
+  "verdict": "PASS_SOURCE_CONTRACT_AND_GEOMETRIC_PROOF_REVIEW_ONLY",
+  "active_parent24_source": "483a7aae3751bad7677478d25c27ea33727b5776",
+  "active_scope_modified": false,
+  "boundary_support": {
+    "candidate_blob": "dfc3a13c804e604adb506b5128ada9318d19f48a",
+    "baseline_blob": "97da79475e182950b6129d18b75fa47928fcbc9e",
+    "public_theorem_count": 4,
+    "old_private_helper_and_two_theorem_bodies_byte_identical": true,
+    "old_axiom_guards_retained": true,
+    "new_heads": [
+      "JainFirst.Unconditional.ContinuationLevelClass.native_lower_ball_mem_cut",
+      "JainFirst.Unconditional.ContinuationLevelClass.native_upper_ball_mem_cut"
+    ],
+    "primary_definitions": [
+      {
+        "blob": "62cb92abf9466078052440dff701bfe872ce5452",
+        "path": "JainFirst/Floer/StripDomain.lean",
+        "use": "chordParameter is the abbreviation projIcc0 1; the closed-strip vertical coordinate is exactly Icc0 1."
+      },
+      {
+        "blob": "770c135374c368da3e083e253de6cb78110927c3",
+        "path": "JainFirst/Unconditional/ContinuationBreakingPreglue/Coordinates.lean",
+        "use": "The public stripParameter_strictMono supplies both horizontal monotonicity and the inverse order equivalence used by the existing radius bounds. Its own readback proof uses the same projIcc_of_mem Subtype.val identity."
+      }
+    ],
+    "mathematics": {
+      "radius": "Write w=a*R. The explicit hCut premise gives0≤w≤1, including the degenerate w=0 case; no separate sign assumption on a or R is hidden.",
+      "lower_ball_to_rectangle": "dist(z,s)≤w bounds both |Re(z)-s| and |Im(z)| by w. The horizontal bounds pass through strict monotonicity of stripParameter; the vertical bound gives Im(z)≤w. Both Im(z) and w lie in[0,1], so the two clamp values are exactly their original coordinates.",
+      "upper_ball_to_rectangle": "dist(z,s+i)≤w bounds |Re(z)-s| and |Im(z)-1| by w. Thus Im(z)≥1-w. The proof derives1-w∈[0,1] from hCut and uses the exact clamped upper rectangle Ici(chordParameter(1-w)); the horizontal interval remains s±w.",
+      "existing_reverse_bounds": "The unchanged two prior heads bound the full lower/upper closed rectangles inside the physical ball of radius2w, using the complex L1 bound. Together the old/new statements provide correctly oriented inner-ball/outer-ball comparisons, preserving seams and square clamps."
+    },
+    "scope": "These are exact physical ball/rectangle containments. They do not assert disjointness, parent attachment convergence, a homotopy or a class equation."
+  },
+  "child_absorption": {
+    "candidate_blob": "406e436c0f05b4bfa3c1baf60c34b5bf16190c67",
+    "public_theorem_count": 2,
+    "heads": [
+      "JainFirst.Unconditional.ContinuationLevelClass.finite_shrinking_cuts_eventually_in_fixed_ball",
+      "JainFirst.Unconditional.ContinuationLevelClass.original_parent_child_cuts_eventually_in_fixed_ball"
+    ],
+    "dependencies": [
+      {
+        "blob": "4df86ca81bf0fed74d2bb00b1572cd5c8506e811",
+        "path": "blueprint/evidence/continuation-class-b88d/drafts/ActualParentCutShrinking.uncompiled.lean.txt",
+        "use": "The exact actual_affine_child_support_shrinks_to_attachment statement accepts eventual signed-scale nonzero, normalized-center convergence and relative support-width convergence."
+      },
+      {
+        "blob": "9a8b7a17e366134e20c08d76b31102fb5086eb8a",
+        "path": "JainFirst/Unconditional/ContinuationBubbles/MatchedPhysicalForest.lean",
+        "use": "parent_site has attachment/domain/root equality followed by the actual signed normalized-center limit, hence projection .2.2.2.1 is correct."
+      },
+      {
+        "repository": "leanprover-community/mathlib4",
+        "revision": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+        "blob": "1b9c4d92d70c45f7e8ead7f968e0544dbdbb07a2",
+        "path": "Mathlib/Analysis/Normed/Group/Bounded.lean",
+        "use": "The to_additive generated exists_pos_norm_le gives a positive bound B on every point of the finite attachment range."
+      },
+      {
+        "repository": "leanprover-community/mathlib4",
+        "revision": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+        "blob": "082a3c0286ce09cae3fddfa7fd3404a44c1bcdb1",
+        "path": "Mathlib/Order/Filter/Finite.lean",
+        "use": "eventually_all requires only FiniteJ and turns the finitely many eventual radius-one shrink estimates into one simultaneous event."
+      }
+    ],
+    "mathematics": {
+      "finite_core": "ChooseB>0 bounding all norm(q j), then Rmin=B+2. Simultaneously for every child, shrinking withδ=1 givesdist(z,q j)<1. The triangle inequality givesnorm(z)<B+1<R for everyR≥B+2. No injectivity, nonempty child set or Fintype choice is required; the empty family is covered.",
+      "actual_rows": "For every childj, the actual parent_site normalized-center convergence is composed with exactly the supplied strictσ. P.scale_nonzero(parent) is pulled back on the sameσ. The support-width function is exactlyradius(j,n)*abs(P.scale(childj,σn))/abs(P.scale(parent,σn)), so the generic shrinking lemma applies without changing centers, scales, maps or attachment coordinates.",
+      "filter_order": "The support-bound event for childj is intersected with the corresponding shrinking event, then the finite helper synchronizes allj. No new subsequence, forest or attachment selector is introduced.",
+      "sign_posture": "The signed parent scale remains in the affine coordinate limit; its absolute value appears only in support-width normalization. No positivity of the parent scale or the supplied radius sequence is silently assumed."
+    },
+    "scope_qualification": "The literal conclusion is containment in a fixed norm ball of the normalized complex parent coordinate. Membership in the native parent domain or in the chosen clamped parent cut is not included in these two conclusions; those are supplied separately by the reviewed actual inverse-domain and ball-to-cut geometry when the physical strip/support hypotheses hold. This is consistent with the intended assembly and must remain explicit."
+  },
+  "source_posture": {
+    "new_axioms_or_sorry": false,
+    "explicit_std3_guards_for_all_six_heads": true,
+    "no_pde_energy_or_class_equation_premise": true,
+    "no_active_manifest_or_branch_mutation": true
+  },
+  "limitations": [
+    "Both candidate files remain uncompiled isolated drafts. Lean elaboration, warning cleanliness, fresh execution and actual-origin acceptance are still required upon any later promotion.",
+    "The absorption helper depends on an uncompiled source draft, ActualParentCutShrinking4df86. This source review does not represent that dependency as already accepted.",
+    "No finite forest surgery, continuous sewing, level-to-root junction or global class conservation is proved by these source reviews."
+  ]
+}
