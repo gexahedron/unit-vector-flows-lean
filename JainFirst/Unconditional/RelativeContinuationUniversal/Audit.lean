@@ -3,9 +3,13 @@ module
 public import JainFirst.Unconditional.RelativeContinuationUniversal.TranslatedDirections
 public import JainFirst.Unconditional.RelativeContinuationUniversal.ParameterDerivative
 public import JainFirst.Unconditional.RelativeContinuationUniversal.Surjectivity
+public import JainFirst.Unconditional.RelativeContinuationUniversal.Section
+public import JainFirst.Unconditional.RelativeContinuationUniversal.Actual
 import all JainFirst.Unconditional.RelativeContinuationUniversal.TranslatedDirections
 import all JainFirst.Unconditional.RelativeContinuationUniversal.ParameterDerivative
 import all JainFirst.Unconditional.RelativeContinuationUniversal.Surjectivity
+import all JainFirst.Unconditional.RelativeContinuationUniversal.Section
+import all JainFirst.Unconditional.RelativeContinuationUniversal.Actual
 import Lean
 
 /-!
@@ -56,9 +60,13 @@ run_cmd do
     (`JainFirst.Unconditional.RelativeContinuationUniversal.Surjectivity, #[
       (`JainFirst.Pairwise.NativeRelativeContinuationUniversal.surjective_relativeContinuation_derivative, "theorem"),
       (`JainFirst.Pairwise.NativeRelativeContinuationUniversal.surjective_joint_of_relative, "theorem"),
-      (`JainFirst.Pairwise.NativeRelativeContinuationUniversal.surjective_joint_fderiv_of_relative, "theorem")])]
-  unless scopes.size == 3 do
-    throwError "Relative continuation universal audit must cover exactly 3 implementation origins"
+      (`JainFirst.Pairwise.NativeRelativeContinuationUniversal.surjective_joint_fderiv_of_relative, "theorem")]),
+    (`JainFirst.Unconditional.RelativeContinuationUniversal.Section, #[
+      (`JainFirst.Pairwise.NativeRelativeContinuationUniversal.moving_section_surjective_of_fredholm, "theorem")]),
+    (`JainFirst.Unconditional.RelativeContinuationUniversal.Actual, #[
+      (`JainFirst.Pairwise.NativeRelativeContinuationUniversal.retained_moving_section_surjective_of_fredholm, "theorem")])]
+  unless scopes.size == 5 do
+    throwError "Relative continuation universal audit must cover exactly 5 implementation origins"
   let kindOf : ConstantInfo → String := fun info ↦
     match info with
     | .axiomInfo _ => "axiom"
@@ -148,8 +156,8 @@ run_cmd do
       ("private", toJson originPrivate),
       ("required_public", toJson required.size)]
     logInfo m!"RELATIVE_CONTINUATION_UNIVERSAL_ORIGIN {originSummary.compress}"
-  unless checkedPublic.size == 16 do
-    throwError "Relative continuation universal audit must cover exactly 16 required public heads"
+  unless checkedPublic.size == 18 do
+    throwError "Relative continuation universal audit must cover exactly 18 required public heads"
   let summary := Json.mkObj [
     ("origins", toJson checkedOwners.size),
     ("declarations", toJson declarationCount),
