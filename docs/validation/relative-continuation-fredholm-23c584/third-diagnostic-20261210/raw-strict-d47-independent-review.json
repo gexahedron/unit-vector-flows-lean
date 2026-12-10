@@ -1,0 +1,68 @@
+{
+  "schema": "fredholm-raw-strict-warning-source-review-23c584/v1",
+  "commit": "d47fa5cf06b6384a15da81ac7b01eb14d7d80888",
+  "parent": "56a34c6ab1c99bc229bbcf3b3cd879966e283712",
+  "previous_verified_proof": "5b631bfd1b41d27576d5ade59a52defca1bcaf21",
+  "parent_delta_verified": "5b631bfd to56a34c6 modifies only CompactLimitReadout and two provenance documents; all three reviewed raw modules match5b before these omissions",
+  "scope": "Exactly three existing Lean files, four omit directives; all proof bodies, displayed theorem statements, imports, options and other source bytes unchanged",
+  "files": [
+    {
+      "path": "JainFirst/Unconditional/RelativeContinuationFredholm/RawSection.lean",
+      "git_blob": "7080d5d067373a653894081c12b884ef64374bee",
+      "bytes": 11255,
+      "sha256": "e72e6e17f52afc3df3a585996f6acabb5d0c0c8b3784beb570408ad316f9d6b7",
+      "previous_git_blob": "3fb3c9571cd4f4fc9e3c1c40552faa284f6e025e",
+      "complete_source_recovers_previous_after_only_listed_omit_changes": true,
+      "removed_section_instances": [
+        "FiniteDimensional ℝ E: exists_exactStateOperator"
+      ]
+    },
+    {
+      "path": "JainFirst/Unconditional/RelativeContinuationFredholm/RawEnds.lean",
+      "git_blob": "6336e1a06f506cd9f98295360f55493a0cb4f67c",
+      "bytes": 17734,
+      "sha256": "4d87e0a8d8c2a89369ee6ff2eafe27e64e65fd1f820c7e7cd77b885579423af2",
+      "previous_git_blob": "4e8bfeea97968413647866c8abacf12b42934775",
+      "complete_source_recovers_previous_after_only_listed_omit_changes": true,
+      "removed_section_instances": [
+        "FiniteDimensional ℝ E and ProperSpace E: exactTimeReference"
+      ]
+    },
+    {
+      "path": "JainFirst/Unconditional/RelativeContinuationFredholm/RawGeometry.lean",
+      "git_blob": "ce030ea40137f827ad80c45b017e7dd38f8491e4",
+      "bytes": 10902,
+      "sha256": "bd39fed84b67cd10fae6ab39058b073e774d011f23855ecbd106486fb066029c",
+      "previous_git_blob": "b3b9143d074c7975399726b0cc484a9dfe0edb00",
+      "complete_source_recovers_previous_after_only_listed_omit_changes": true,
+      "removed_section_instances": [
+        "ProperSpace E and ProperSpace Z: both native closed-strip principal equalities"
+      ]
+    }
+  ],
+  "affected_required_audit_checks": [
+    {
+      "audit": "JainFirst.Unconditional.RelativeContinuationFredholm.RawSectionAudit",
+      "required_heads": [
+        "JainFirst.Unconditional.RelativeContinuationFredholm.SpatialCoefficients.exists_exactStateOperator"
+      ]
+    },
+    {
+      "audit": "JainFirst.Unconditional.RelativeContinuationFredholm.MovingAudit",
+      "required_heads": [
+        "JainFirst.Unconditional.RelativeContinuationFredholm.SpatialCoefficients.exists_exactStateOperator",
+        "JainFirst.Unconditional.RelativeContinuationFredholm.SpatialCoefficients.exactTimeReference",
+        "JainFirst.Unconditional.RelativeContinuationFredholm.SpatialCoefficients.statePrincipal_eq_native_on_closedStrip",
+        "JainFirst.Unconditional.RelativeContinuationFredholm.SpatialCoefficients.statePrincipal_eq_native_on_closedStrip_of_readoutTube"
+      ]
+    }
+  ],
+  "distinct_affected_required_heads": 4,
+  "affected_required_checks": 5,
+  "mathematical_assessment": "The repair removes only compiler-reported unused section typeclasses. It introduces no analytic premise, changed operator, witness choice, new theorem body, linter suppression or budget increase.",
+  "diagnostic_provenance": "Four strict warnings reported live by root at15:52UTC in run48578169098/attempt1 on5b631bfd through677a9aed. The immutable complete diagnostic receipt and log remain pending; this source review does not certify the live observation independently.",
+  "source_level_verdict": "accept narrow omission-only repair",
+  "fresh_compiler_acceptance": false,
+  "action_acceptance": "none",
+  "remaining_gate": "Exact repaired-source fresh42-root gate and all six audits; actual full types and axioms must be inspected after compilation."
+}
