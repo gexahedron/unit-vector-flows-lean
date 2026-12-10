@@ -1,0 +1,192 @@
+{
+  "schema": 1,
+  "reviewer": "claims_audit",
+  "status": "accepted_visibility_only_source_repair_and_reduced_probe_evidence",
+  "proof_acceptance": false,
+  "action_status": "Open",
+  "repair": {
+    "commit": "615c86b54991da6b558ad657e43c6a9b416674cc",
+    "parent": "8c8a78f26e9adc3cc91d7c298b3e38b60a0731c8",
+    "changed_files": [
+      {
+        "path": "JainFirst/Pairwise/NativeRelativeContinuationSectionCompactCoefficientTail.lean",
+        "git_blob": "aa7a76a38fcadfde335d1ef6bbc29af39665b405",
+        "sha256": "5c08d4d5e05bda269418a451d561b78134cf29d57db2438e5ba822c21184cf73",
+        "bytes": 15203,
+        "visibility_substitutions": 6,
+        "reverse_exact_f257": true
+      },
+      {
+        "path": "JainFirst/Pairwise/NativeRelativeContinuationSectionCompactOperatorCoefficients.lean",
+        "git_blob": "797ed3cd14e919e88bf3ef3e32f313fa023e1906",
+        "sha256": "14b5a36ae06ffb9ba32fc6aa5f4c159c4e317225b768b1d9babc8f31f0301e0d",
+        "bytes": 13826,
+        "visibility_substitutions": 7,
+        "reverse_exact_f257": true
+      }
+    ],
+    "exact_visibility_substitutions": 13,
+    "all_reverse_to_complete_f257_bytes": true,
+    "instance_bodies_unchanged": true,
+    "all_existing_math_statements_and_proofs_unchanged": true,
+    "imports_budgets_and_hypotheses_unchanged": true,
+    "instance_attribute_scope_remains_local": true
+  },
+  "probes": [
+    {
+      "label": "private-aliases",
+      "receipt": {
+        "schema": 1,
+        "scope": "isolated exact-algebra named-public/AddCommGroup diagnostic only",
+        "command": [
+          "/workspace/library-files/jain-6e96-recovery/runtime/lean-4.36.0-linux/bin/lean",
+          "-j1",
+          "-M2200",
+          "-DwarningAsError=true",
+          "/home/agent/23c584-operator-addgroup-probe/ExplicitAddGroup.lean"
+        ],
+        "exit_code": 1,
+        "seconds": 50.39260387420654,
+        "input_sha256": "faf9847bf97071569ba9bfe831ff8a22c63fd44341d5dbbce4ff5488024ebcb6",
+        "log_sha256": "4dd44bb204b741e46f40c8aa66c4323a72b0ff4d791e85b53e8ad142c249edd0",
+        "actual_imported_operator_tested": false
+      },
+      "source_sha256": "faf9847bf97071569ba9bfe831ff8a22c63fd44341d5dbbce4ff5488024ebcb6",
+      "log_sha256": "4dd44bb204b741e46f40c8aa66c4323a72b0ff4d791e85b53e8ad142c249edd0"
+    },
+    {
+      "label": "public-local-aliases",
+      "receipt": {
+        "schema": 1,
+        "scope": "isolated same-algebra named-public declarations with public local canonical instances only",
+        "command": [
+          "/workspace/library-files/jain-6e96-recovery/runtime/lean-4.36.0-linux/bin/lean",
+          "-j1",
+          "-M2200",
+          "-DwarningAsError=true",
+          "/home/agent/23c584-operator-public-instance-probe/PublicAliases.lean"
+        ],
+        "exit_code": 0,
+        "seconds": 37.439772844314575,
+        "input_sha256": "5fd354ce42838943416ed23d5f7465c2d74b836809d90a704f8249288e617623",
+        "log_sha256": "4f4faf79434c755d70ea73e55ff57eba12f83d5dc8595b41ab7a2095ade71355",
+        "actual_imported_operator_tested": false
+      },
+      "source_sha256": "5fd354ce42838943416ed23d5f7465c2d74b836809d90a704f8249288e617623",
+      "log_sha256": "4f4faf79434c755d70ea73e55ff57eba12f83d5dc8595b41ab7a2095ade71355"
+    },
+    {
+      "label": "bare-local-aliases",
+      "receipt": {
+        "schema": 1,
+        "scope": "isolated same-algebra named-public declarations with bare local aliases under public section only",
+        "command": [
+          "/workspace/library-files/jain-6e96-recovery/runtime/lean-4.36.0-linux/bin/lean",
+          "-j1",
+          "-M2200",
+          "-DwarningAsError=true",
+          "/home/agent/23c584-operator-bare-local-probe/BareLocalAliases.lean"
+        ],
+        "exit_code": 0,
+        "seconds": 48.30675911903381,
+        "input_sha256": "fb8311cfb2caa5e34d8067553824d3beab8b17b941a8009cf666a475cf0020d9",
+        "log_sha256": "4f4faf79434c755d70ea73e55ff57eba12f83d5dc8595b41ab7a2095ade71355",
+        "actual_imported_operator_tested": false
+      },
+      "source_sha256": "fb8311cfb2caa5e34d8067553824d3beab8b17b941a8009cf666a475cf0020d9",
+      "log_sha256": "4f4faf79434c755d70ea73e55ff57eba12f83d5dc8595b41ab7a2095ade71355"
+    }
+  ],
+  "pairwise_source_check": "Both positive sources reverse exactly to the complete negative source by changing only the six instance visibility prefixes. Explicit public local→private local and bare local→private local recover identical complete files. All declarations, anonymous examples, named public def/theorem, compiler options and algebraic structures otherwise agree.",
+  "observations": [
+    "The negative full log has successful #synth outputs and reports failures only at the two named public declarations (definition and theorem). The anonymous examples in the same file produce no error.",
+    "The explicit-public and bare-local positive logs contain the same five successful synthesis results and no warning or error; both receipts have exit_code0 with -DwarningAsError=true, -j1 and -M2200.",
+    "The enclosing @[expose] public noncomputable section is identical in all three sources. The bare-local positive therefore directly tests the declaration style used by the Moving wrappers.",
+    "The production repair changes visibility of seven Operator and six Tail aliases only. Each alias retains its canonical product/submodule/continuous-linear-map structure; no different norm, completion, scalar action, boundary condition, weight, section or operator is introduced."
+  ],
+  "audit": {
+    "compact_audit_git_blob": "96c9d2a66f0aece67490d591d5e557d6adcd7f68",
+    "both_origins_import_all": true,
+    "all_origin_declarations_folded_dynamically": true,
+    "public_and_private_declarations_covered": true,
+    "original_required_head_inventory_unchanged": true,
+    "recursive_axiom_allowlist": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "actual_failure_binding": {
+    "complete_negative_evidence_commit": "56aa432ca5cdf6f2df991dd785bc52ed6f8b493c",
+    "run": 48608833395,
+    "job": 149375237318,
+    "incremental_sha256": "14a66026987c9ef252512bbdd7674e9f3682ecb3de1119da0cce2d3675617398",
+    "same_remaining_raw_module_target_as_previous_producer": true
+  },
+  "files": [
+    {
+      "path": "docs/validation/relative-continuation-fredholm-23c584/compact43-public-instance-probes/private-aliases/ExplicitAddGroup.lean.txt",
+      "original_local_file": "/home/agent/23c584-operator-addgroup-probe/ExplicitAddGroup.lean",
+      "bytes": 5265,
+      "sha256": "faf9847bf97071569ba9bfe831ff8a22c63fd44341d5dbbce4ff5488024ebcb6",
+      "git_blob": "f888bf881c784be4653ae7f61a498eacb0c7ede0"
+    },
+    {
+      "path": "docs/validation/relative-continuation-fredholm-23c584/compact43-public-instance-probes/private-aliases/receipt.json",
+      "original_local_file": "/home/agent/23c584-operator-addgroup-probe/receipt.json",
+      "bytes": 592,
+      "sha256": "3e05033b0f916b6d5302c6c149b7cb7d6b015c0b5c6ff9631c1475561b7e930c",
+      "git_blob": "cf924ffbaf2d9f9e727ff04ac62c11cdfa66d78b"
+    },
+    {
+      "path": "docs/validation/relative-continuation-fredholm-23c584/compact43-public-instance-probes/private-aliases/probe.log",
+      "original_local_file": "/home/agent/23c584-operator-addgroup-probe/probe.log",
+      "bytes": 957,
+      "sha256": "4dd44bb204b741e46f40c8aa66c4323a72b0ff4d791e85b53e8ad142c249edd0",
+      "git_blob": "7ebc0a3fda51c3b3ee4047b396ea40bfa578af74"
+    },
+    {
+      "path": "docs/validation/relative-continuation-fredholm-23c584/compact43-public-instance-probes/public-local-aliases/PublicAliases.lean.txt",
+      "original_local_file": "/home/agent/23c584-operator-public-instance-probe/PublicAliases.lean",
+      "bytes": 5259,
+      "sha256": "5fd354ce42838943416ed23d5f7465c2d74b836809d90a704f8249288e617623",
+      "git_blob": "5187e79f4e79d5d6f05aa8621a57d18fb6abfc87"
+    },
+    {
+      "path": "docs/validation/relative-continuation-fredholm-23c584/compact43-public-instance-probes/public-local-aliases/receipt.json",
+      "original_local_file": "/home/agent/23c584-operator-public-instance-probe/receipt.json",
+      "bytes": 623,
+      "sha256": "bbd23cffd2c92f2acac03d0d446e1310e1f891b165f65f053c4b9ec127d8eb6d",
+      "git_blob": "00998bfc7f050cce263b8e456d7e4232f0af3427"
+    },
+    {
+      "path": "docs/validation/relative-continuation-fredholm-23c584/compact43-public-instance-probes/public-local-aliases/probe.log",
+      "original_local_file": "/home/agent/23c584-operator-public-instance-probe/probe.log",
+      "bytes": 215,
+      "sha256": "4f4faf79434c755d70ea73e55ff57eba12f83d5dc8595b41ab7a2095ade71355",
+      "git_blob": "935b4f9d109f6a36107eb8bde12c56d77a6ec60e"
+    },
+    {
+      "path": "docs/validation/relative-continuation-fredholm-23c584/compact43-public-instance-probes/bare-local-aliases/BareLocalAliases.lean.txt",
+      "original_local_file": "/home/agent/23c584-operator-bare-local-probe/BareLocalAliases.lean",
+      "bytes": 5217,
+      "sha256": "fb8311cfb2caa5e34d8067553824d3beab8b17b941a8009cf666a475cf0020d9",
+      "git_blob": "0a6be1ed63f7fe8071bd437783352a1607ae6455"
+    },
+    {
+      "path": "docs/validation/relative-continuation-fredholm-23c584/compact43-public-instance-probes/bare-local-aliases/probe.log",
+      "original_local_file": "/home/agent/23c584-operator-bare-local-probe/probe.log",
+      "bytes": 215,
+      "sha256": "4f4faf79434c755d70ea73e55ff57eba12f83d5dc8595b41ab7a2095ade71355",
+      "git_blob": "935b4f9d109f6a36107eb8bde12c56d77a6ec60e"
+    },
+    {
+      "path": "docs/validation/relative-continuation-fredholm-23c584/compact43-public-instance-probes/bare-local-aliases/receipt.json",
+      "original_local_file": "/home/agent/23c584-operator-bare-local-probe/receipt.json",
+      "bytes": 627,
+      "sha256": "ebbb41d017784d536f982aff201ff76064a2bf3b5dc7654cc2362e885dab1bcd",
+      "git_blob": "231c210095d2072534446151858fd0f41987db4c"
+    }
+  ],
+  "verification_boundary": "This reviewer independently read and rehashed all nine complete local probe artifacts and matched each input/log to its execution receipt; the probes were run by root, not rerun here. They are isolated Mathlib algebra and deliberately report actual_imported_operator_tested=false. The named-public contrast resolves a concrete discrepancy in the earlier reduced probes, but it does not count as compilation of either production module or as acceptance of the action. The next unchanged complete43-root/6-audit gate must still pass."
+}
