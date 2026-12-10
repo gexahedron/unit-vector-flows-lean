@@ -305,7 +305,7 @@ theorem frozen_actual_interior_whole_mark_of_no_old_descendant
         (localContinuationDensity (D' (Q.root parent)) (w n) ∘ L) (Tn n) := by
       intro z hz
       exact (hNative z ⟨(hSrc hz).1,ball_subset_closedBall (hSrc hz).2⟩).2
-    have hEqAE := ae_restrict_of_forall_mem (hTnc n).measurableSet hEq
+    have hEqAE := ae_restrict_of_forall_mem (μ := volume) (hTnc n).measurableSet hEq
     refine ⟨((selected_shifted_bubble_density_control u P.subsequence shift n).1.integrableOn).congr hEqAE,?_⟩
     have hIntegral :
         (∫ z in Tn n, localContinuationDensity (D' (Q.root parent)) (w n) (L z)) =

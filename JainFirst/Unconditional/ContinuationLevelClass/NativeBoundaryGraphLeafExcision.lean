@@ -2,6 +2,7 @@ module
 
 public import JainFirst.Unconditional.ContinuationLevelClass.NativeBoundaryDiscLeaf
 public import JainFirst.Unconditional.ContinuationLevelClass.OriginalBoundaryAttachmentFill
+import all JainFirst.Floer.NativeStripBoundaryScaleRectangularSeam
 
 /-! Exact fixed-pair excision for actual graph leaves.
 The full-domain original value convergence is derived from maximality and
