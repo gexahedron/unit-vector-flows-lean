@@ -42,7 +42,7 @@ variable {V E : Type} [Fintype V] [Fintype E] [DecidableEq E]
 
 local notation "WB" => NativeCylindricalAdmissible.bufferedWindow W
 local notation "A" => retainedData hQ W p s b
-local notation "Upper" => (upperBrane edge hR s).support
+local notation "Upper" => NativeInterface.V2.BraneData.support (upperBrane edge hR s)
 
 /-- The negative-end full chord carrier is finite in either original
 moving direction at a proper stage. -/

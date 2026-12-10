@@ -30,7 +30,7 @@ import sys
 
 REPOSITORY = "gexahedron/unit-vector-flows-lean"
 BRANCH = "astra/cylindrical-continuation-energy-20261210-f3f9"
-BASE = "84fe85a96c4bd38ac53fa432f9518a33a140c968"
+BASE = "bb6957099011e07b7776e223e38c2c3403485c2c"
 ACTION = "cylindrical-continuation-energy"
 PREFIX = "JainFirst.Unconditional.CylindricalContinuationEnergy"
 PAIRWISE = "JainFirst.Pairwise.NativeCylindricalSelectedComparison"

@@ -36,9 +36,12 @@ theorem physicalAreaLimit_le_of_capped_windows
     (hCollar : ∀ n, -B ≤ collar n) :
     L ≤ A + B := by
   have hTogether : Tendsto (fun n ↦ physical n + collar n) atTop (𝓝 A) := by
-    convert hCapped.sub hCorrection using 1 <;> simp only [sub_zero]
-    funext n
-    ring
+    have hSum : (fun n ↦ physical n + collar n) =
+        (fun n ↦ capped n - (capped n - (physical n + collar n))) := by
+      funext n
+      ring
+    rw [hSum]
+    simpa only [sub_zero] using hCapped.sub hCorrection
   apply le_of_tendsto_of_tendsto' hPhysical (hTogether.add_const B)
   intro n
   linarith [hCollar n]
