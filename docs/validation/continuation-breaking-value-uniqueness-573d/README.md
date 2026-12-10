@@ -15,3 +15,7 @@ The selected continuation problem, full endpoint paths, original weight, complet
 ## Checkpoint status
 
 Four implementation modules are written: Core, Family, Classes and Paper. They include the analytic absorption proof, same-family uniqueness, finite-carrier uniformity, and the nine original paper constructors. All four implementation roots have passed current-source Lean 4.36 diagnostic compilation with warnings treated as errors. The required common fresh pass for all four roots and the exhaustive audit is now in progress; this checkpoint is not mathematical acceptance. The blueprint action remains Open. Acceptance requires fresh checks of every owned root, exhaustive recursive axiom audits and independent comparison with the original statement. No manuscript edit is currently indicated.
+
+## Executor replacement and recovery
+
+The full local executor was replaced during the fifth audit attempt. The four mathematical modules remain durable in GitHub and unchanged; the final independently reviewed audit transport change has been reconstructed byte-for-byte. No exhaustive audit run has been accepted. The vanished raw local receipts and archives are not replaced with synthetic evidence. `executor-reset-checkpoint.json` records observed outcomes, exact source hashes and the remaining Audit root. The action stays Open and PR #199 remains draft pending a complete accepted validation run.

@@ -20,6 +20,8 @@ complete type printed; every originating definition has its complete body
 printed. The supplied-correction constructor and all fifteen projections are
 required, so the complete hypothesis contract is visible. Recursive axioms
 are restricted to propext, Classical.choice and Quot.sound.
+Complete JSON rows use one operating-system stdout handle in append mode,
+bypassing Lean's isolated-stream buffer. Every full row is flushed immediately.
 
 This audit does not construct the upstream coherent family or its inverse.
 -/
@@ -157,6 +159,11 @@ run_cmd do
     unless scopes.any (fun row ↦ row.2.any (fun head ↦
         head.1 == name && head.2 == "definition")) do
       throwError m!"Contract definition missing from required public inventory: {name}"
+  let auditOutput ← liftIO (IO.FS.Handle.mk "/dev/stdout" .append)
+  let emit (marker : String) (row : Json) : CommandElabM Unit := do
+    liftIO do
+      auditOutput.putStrLn (marker ++ " " ++ row.compress)
+      auditOutput.flush
   let render (e : Expr) : CommandElabM String := do
     liftTermElabM do
       withOptions (fun opts =>
@@ -230,7 +237,7 @@ run_cmd do
         ("required_public", toJson (requiredNames.contains name)),
         ("type_fingerprint", toJson ((hash info.type).toNat)),
         ("axioms", toJson ((axioms.qsort Name.quickLt).map Name.toString))]
-      logInfo m!"CONTINUATION_VALUE_UNIQUENESS_AXIOMS {row.compress}"
+      emit "CONTINUATION_VALUE_UNIQUENESS_AXIOMS" row
       if publicEnv.contains name then
         let renderedType ← render info.type
         if renderedType.contains '⋯' then
@@ -246,7 +253,7 @@ run_cmd do
           ("type_fingerprint", toJson ((hash info.type).toNat)),
           ("type", toJson renderedType),
           ("type_expr", toJson (raw info.type))]
-        logInfo m!"CONTINUATION_VALUE_UNIQUENESS_PUBLIC {typeRow.compress}"
+        emit "CONTINUATION_VALUE_UNIQUENESS_PUBLIC" typeRow
       match info with
       | .defnInfo declaration =>
         if declaration.value.hasMVar || declaration.value.hasFVar ||
@@ -265,7 +272,7 @@ run_cmd do
           ("body_fingerprint", toJson ((hash declaration.value).toNat)),
           ("body", toJson renderedBody),
           ("body_expr", toJson (raw declaration.value))]
-        logInfo m!"CONTINUATION_VALUE_UNIQUENESS_DEFINITION {bodyRow.compress}"
+        emit "CONTINUATION_VALUE_UNIQUENESS_DEFINITION" bodyRow
       | .thmInfo declaration =>
         if proofFields.contains name then
           if declaration.value.hasMVar || declaration.value.hasFVar ||
@@ -282,7 +289,7 @@ run_cmd do
             ("body_fingerprint", toJson ((hash declaration.value).toNat)),
             ("body", toJson renderedBody),
             ("body_expr", toJson (raw declaration.value))]
-          logInfo m!"CONTINUATION_VALUE_UNIQUENESS_PROJECTION_PROOF {bodyRow.compress}"
+          emit "CONTINUATION_VALUE_UNIQUENESS_PROJECTION_PROOF" bodyRow
       | _ => pure ()
     let summary := Json.mkObj [
       ("module", toJson owner.toString),
@@ -291,7 +298,7 @@ run_cmd do
       ("exported", toJson ((names.filter publicEnv.contains).size)),
       ("required_public", toJson required.size),
       ("distinct_axioms", toJson ((originAxioms.qsort Name.quickLt).map Name.toString))]
-    logInfo m!"CONTINUATION_VALUE_UNIQUENESS_ORIGIN {summary.compress}"
+    emit "CONTINUATION_VALUE_UNIQUENESS_ORIGIN" summary
   for name in checkedPublic do
     unless printedPublic.contains name do
       throwError m!"Required value-uniqueness public type was not printed: {name}"
@@ -318,4 +325,4 @@ run_cmd do
     ("required_proof_fields", toJson proofFields.size),
     ("allowed_axioms", toJson (allowed.map Name.toString)),
     ("distinct_axioms", toJson ((observedAxioms.qsort Name.quickLt).map Name.toString))]
-  logInfo m!"CONTINUATION_VALUE_UNIQUENESS_TOTAL {summary.compress}"
+  emit "CONTINUATION_VALUE_UNIQUENESS_TOTAL" summary
