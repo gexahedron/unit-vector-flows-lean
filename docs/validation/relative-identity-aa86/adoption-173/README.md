@@ -37,7 +37,7 @@ The selected local chart need not vary smoothly with its center choice. Each cho
 
 ## What exists, and what remains
 
-No active `homotopySection` or global native-homotopy-atlas selector exists in the inspected main/root source or PR173's eleven active roots. The peer's active endpoint is the existential local nine-property statement.
+No active `homotopySection` or global native-homotopy-atlas selector exists in inspected main `57f24704ded209067fedc2274e8fd002353759b1`, the root source, or PR173's eleven active roots. The peer's active endpoint is the existential local nine-property statement.
 
 The current peer research directory does contain `RetainedMovingSectionConstruction` and its existential producer in `NativeRelativeContinuationSectionMovingProducer.rev2.lean` (blob `036ea1a7f0916f1261ba1b06026b46a5aec152c1`), the supplied-reference packet producer in `NativeRelativeContinuationSectionMovingProducerOfReference.lean` (blob `da24377381650fa62a875ba405a917b78b8f6be4`), and a per-packet `nativeAtlas` theorem in `NativeRelativeContinuationSectionMovingPacketAtlas.rev2.lean` (blob `dd2dcf1e882be7775cf3cc9ad4bde8c81c238724`). These are outside the active manifest. The atlas theorem additionally takes closed-range and finite-kernel hypotheses on its displayed operator. This identity patch neither assumes those hypotheses nor claims that research atlas accepted.
 
