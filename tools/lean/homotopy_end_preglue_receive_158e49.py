@@ -23,8 +23,8 @@ import zipfile
 
 REPO = "gexahedron/unit-vector-flows-lean"
 BRANCH = "codex/homotopy-end-breaking-preglue-20261210-158e49"
-PROOF_REFERENCE = "a463ca9cc653f9ae813a5419e4720fe1513f848f"
-BASE = "12c328d9fde7d002071c04dbacc8672493899ad8"
+PROOF_REFERENCE = "90e364f43d938edcbd035589af703c1e8cdfa237"
+BASE = "d855dd8be64e623de20c7cb925f95946f21bb452"
 ACTION = "continuation-homotopies--end-breaking-preglue"
 PREFIX = "JainFirst.Unconditional.HomotopyEndBreakingPreglue."
 OLD_PREFIX = "JainFirst.Unconditional.ContinuationBreakingPreglue."
@@ -43,7 +43,7 @@ PARTS = (".olean", ".olean.private", ".olean.server", ".ilean", ".ir", ".ir.sig"
 AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
 SOURCE_SHA256 = {
     PREFIX + "Generic": "3b6f2cd423bb551f543dcefa8145dcb538c8ae8c79f7838fe08af3d11dc3e488",
-    PREFIX + "Main": "7fc3603fcca49067d630dffaca253cbf3baeafa97f32a0f13370b7175e01a356",
+    PREFIX + "Main": "4ec011e6be44a8e67c1cdcd329fe98f2b464e768d60627fe80bfea063b15e786",
     AUDIT: "08aa196b4773ca8446a79ef8f7597dfd25e0c5d4470835e62192039425d44909",
 }
 BOOTSTRAP = "tools/lean/continuation_class_constancy_577a_bootstrap.py"
@@ -53,7 +53,7 @@ COMMON_BLOBS = {
     BOOTSTRAP: "492d86785840247bb4f86c2d68754046f03de27d",
 }
 CONTROL_SHA256 = {
-    PRODUCER_HELPER: "f5fc17ba51a70c22acdcb815d3b4e89d5ef1b7ba5875bae3cd4b76d25f641002",
+    PRODUCER_HELPER: "a9192e948e8717658d38e3a699a63552635e1afa7cdfa6bb2258f78aabed168d",
     PRODUCER_WORKFLOW: "7fe7ff9c568b6fc24c8ca6cab0f82a489e4558ba583755231daf89db52915c55",
 }
 CONFIGURATION = {
