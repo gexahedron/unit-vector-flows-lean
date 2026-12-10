@@ -104,6 +104,8 @@ theorem countableNativeJointZeroCover_of_localCharts
   have hCover : ∀ z, 0 < nativeTime family lower upper input output z →
       ∃ j, z ∈ (joint j).nativeDomain := by
     rintro ⟨⟨p, m⟩, u, hu⟩ hp
+    change ContinuationStrip (family p) (lower p) (upper p) input output at u
+    change u.map = m at hu
     subst m
     exact hLocal p u hp
   obtain ⟨J, hJ, hAll⟩ := exists_countable_positiveChart_zero_cover

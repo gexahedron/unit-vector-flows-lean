@@ -135,8 +135,10 @@ local notation "Model" => (ModelWithCorners.prod
   (ModelWithCorners.prod 𝓘(ℝ, ℂ) (ModelWithCorners.prod (𝓡 2) (𝓡 2)))
     (sphereProductModel RD))
 
-variable {Q : EndFamily hRef Up hUp a U}
-  (hQ : EndMembers G φ edge hRef Up hUp hR a U Q)
+variable {Q : EndFamily (Native.Slice.Block.productStructure_compatible (Dart D))
+    (manuscriptUpper hR edge) (manuscriptUpper_compatible hR edge) a U}
+  (hQ : EndMembers G φ edge (Native.Slice.Block.productStructure_compatible (Dart D))
+    (manuscriptUpper hR edge) (manuscriptUpper_compatible hR edge) hR a U Q)
   (W : NativeCylindricalTestWindow hR) (pstar : Λ) (bstar : Finset D → Λ)
 
 local notation "WB" => NativeCylindricalAdmissible.bufferedWindow W

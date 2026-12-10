@@ -1,0 +1,455 @@
+﻿2026-12-10T02:04:14.3332300Z Current runner version: '2.338.2'
+2026-12-10T02:04:14.3350308Z ##[group]Runner Image Provisioner
+2026-12-10T02:04:14.3350928Z Hosted Compute Agent
+2026-12-10T02:04:14.3351312Z Version: 20261111.635
+2026-12-10T02:04:14.3351712Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-10T02:04:14.3352582Z Build Date: 2026-11-11T01:49:01Z
+2026-12-10T02:04:14.3353005Z Worker ID: {b17d329d-1e80-4871-bfb1-204eff150b53}
+2026-12-10T02:04:14.3353468Z Region: southcentralus
+2026-12-10T02:04:14.3353848Z Cloud: Azure
+2026-12-10T02:04:14.3354189Z ##[endgroup]
+2026-12-10T02:04:14.3355222Z ##[group]Operating System
+2026-12-10T02:04:14.3355602Z Ubuntu
+2026-12-10T02:04:14.3355920Z 24.04.5
+2026-12-10T02:04:14.3356560Z LTS
+2026-12-10T02:04:14.3356888Z ##[endgroup]
+2026-12-10T02:04:14.3357335Z ##[group]Runner Image
+2026-12-10T02:04:14.3357715Z Image: ubuntu-24.04
+2026-12-10T02:04:14.3358059Z Version: 20261129.29.1
+2026-12-10T02:04:14.3358888Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-10T02:04:14.3359847Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2026-12-10T02:04:14.3360422Z ##[endgroup]
+2026-12-10T02:04:14.3361151Z ##[group]GITHUB_TOKEN Permissions
+2026-12-10T02:04:14.3362597Z Actions: read
+2026-12-10T02:04:14.3362984Z Contents: read
+2026-12-10T02:04:14.3363405Z Metadata: read
+2026-12-10T02:04:14.3363761Z ##[endgroup]
+2026-12-10T02:04:14.3365197Z Secret source: Actions
+2026-12-10T02:04:14.3365795Z Cache mode: write
+2026-12-10T02:04:14.3366467Z Prepare workflow directory
+2026-12-10T02:04:14.3618835Z Prepare all required actions
+2026-12-10T02:04:14.3670159Z Getting action download info
+2026-12-10T02:04:14.7219884Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-10T02:04:14.8627354Z Download action repository 'actions/setup-python@v5' (SHA:a26af69be951a213d495a4c3e4e4022e16d87065)
+2026-12-10T02:04:14.9555865Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-10T02:04:15.1534489Z Complete job name: diagnostic
+2026-12-10T02:04:15.2074256Z ##[group]Run actions/checkout@v4
+2026-12-10T02:04:15.2074670Z with:
+2026-12-10T02:04:15.2074902Z   path: validator
+2026-12-10T02:04:15.2075147Z   fetch-depth: 1
+2026-12-10T02:04:15.2075397Z   persist-credentials: false
+2026-12-10T02:04:15.2075723Z   sparse-checkout: tools/lean/moving-homeomorph-0d075
+
+2026-12-10T02:04:15.2076239Z   repository: gexahedron/unit-vector-flows-lean
+2026-12-10T02:04:15.2078253Z   token: ***
+2026-12-10T02:04:15.2078489Z   ssh-strict: true
+2026-12-10T02:04:15.2078725Z   ssh-user: git
+2026-12-10T02:04:15.2078957Z   clean: true
+2026-12-10T02:04:15.2079201Z   sparse-checkout-cone-mode: true
+2026-12-10T02:04:15.2079486Z   fetch-tags: false
+2026-12-10T02:04:15.2079732Z   show-progress: true
+2026-12-10T02:04:15.2079976Z   lfs: false
+2026-12-10T02:04:15.2080202Z   submodules: false
+2026-12-10T02:04:15.2080452Z   set-safe-directory: true
+2026-12-10T02:04:15.2080747Z   allow-unsafe-pr-checkout: false
+2026-12-10T02:04:15.2081110Z env:
+2026-12-10T02:04:15.2081359Z   MATHLIB_NO_CACHE_ON_UPDATE: 1
+2026-12-10T02:04:15.2081630Z ##[endgroup]
+2026-12-10T02:04:15.4000827Z Syncing repository: gexahedron/unit-vector-flows-lean
+2026-12-10T02:04:15.4002212Z ##[group]Getting Git version info
+2026-12-10T02:04:15.4002970Z Working directory is '/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/validator'
+2026-12-10T02:04:15.4003647Z [command]/usr/bin/git version
+2026-12-10T02:04:15.4097068Z git version 2.56.1
+2026-12-10T02:04:15.4119688Z ##[endgroup]
+2026-12-10T02:04:15.4127381Z Temporarily overriding HOME='/home/runner/work/_temp/f59b0096-13f8-4d6a-a94b-b9dd476949c6' before making global git config changes
+2026-12-10T02:04:15.4128133Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-10T02:04:15.4131886Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/validator
+2026-12-10T02:04:15.4179947Z ##[group]Initializing the repository
+2026-12-10T02:04:15.4183809Z [command]/usr/bin/git init /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/validator
+2026-12-10T02:04:15.4307795Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-10T02:04:15.4309192Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-10T02:04:15.4310340Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-10T02:04:15.4311108Z hint: call:
+2026-12-10T02:04:15.4311564Z hint:
+2026-12-10T02:04:15.4312118Z hint: 	git config --global init.defaultBranch <name>
+2026-12-10T02:04:15.4312754Z hint:
+2026-12-10T02:04:15.4313354Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-10T02:04:15.4314365Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-10T02:04:15.4315132Z hint:
+2026-12-10T02:04:15.4315560Z hint: 	git branch -m <name>
+2026-12-10T02:04:15.4316279Z hint:
+2026-12-10T02:04:15.4317003Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-10T02:04:15.4318434Z Initialized empty Git repository in /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/validator/.git/
+2026-12-10T02:04:15.4320541Z [command]/usr/bin/git remote add origin https://github.com/gexahedron/unit-vector-flows-lean
+2026-12-10T02:04:15.4371690Z ##[endgroup]
+2026-12-10T02:04:15.4372376Z ##[group]Disabling automatic garbage collection
+2026-12-10T02:04:15.4375257Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-10T02:04:15.4411259Z ##[endgroup]
+2026-12-10T02:04:15.4411919Z ##[group]Setting up auth
+2026-12-10T02:04:15.4417328Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-10T02:04:15.4457888Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-10T02:04:15.4767371Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-10T02:04:15.4807930Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-10T02:04:15.5009839Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-10T02:04:15.5048224Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-10T02:04:15.5255565Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-10T02:04:15.5358027Z ##[endgroup]
+2026-12-10T02:04:15.5366153Z ##[group]Fetching the repository
+2026-12-10T02:04:15.5367928Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --filter=blob:none --depth=1 origin +a2a0a64d9f58c0832aa9fb0c270684a51e8c5c92:refs/remotes/origin/codex/moving-homeomorph-validation-0d075
+2026-12-10T02:04:16.0675875Z From https://github.com/gexahedron/unit-vector-flows-lean
+2026-12-10T02:04:16.0677455Z  * [new ref]         a2a0a64d9f58c0832aa9fb0c270684a51e8c5c92 -> origin/codex/moving-homeomorph-validation-0d075
+2026-12-10T02:04:16.0683757Z ##[endgroup]
+2026-12-10T02:04:16.0684462Z ##[group]Determining the checkout info
+2026-12-10T02:04:16.0685262Z ##[endgroup]
+2026-12-10T02:04:16.0685958Z ##[group]Setting up sparse checkout
+2026-12-10T02:04:16.0687666Z [command]/usr/bin/git sparse-checkout set tools/lean/moving-homeomorph-0d075
+2026-12-10T02:04:16.0746651Z ##[endgroup]
+2026-12-10T02:04:16.0747435Z ##[group]Checking out the ref
+2026-12-10T02:04:16.0753182Z [command]/usr/bin/git checkout --progress --force -B codex/moving-homeomorph-validation-0d075 refs/remotes/origin/codex/moving-homeomorph-validation-0d075
+2026-12-10T02:04:16.5465560Z Switched to a new branch 'codex/moving-homeomorph-validation-0d075'
+2026-12-10T02:04:16.5467630Z branch 'codex/moving-homeomorph-validation-0d075' set up to track 'origin/codex/moving-homeomorph-validation-0d075'.
+2026-12-10T02:04:16.5476117Z ##[endgroup]
+2026-12-10T02:04:16.5526480Z [command]/usr/bin/git log -1 --format=%H
+2026-12-10T02:04:16.5562732Z a2a0a64d9f58c0832aa9fb0c270684a51e8c5c92
+2026-12-10T02:04:16.5571271Z ##[group]Removing auth
+2026-12-10T02:04:16.5573968Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-10T02:04:16.5681678Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-10T02:04:16.5847908Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-10T02:04:16.5880688Z http.https://github.com/.extraheader
+2026-12-10T02:04:16.5887266Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-10T02:04:16.5924993Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-10T02:04:16.6142731Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-10T02:04:16.6181192Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-10T02:04:16.6402080Z ##[endgroup]
+2026-12-10T02:04:16.6581566Z ##[group]Run python3 -m compileall -q validator/tools/lean/moving-homeomorph-0d075
+2026-12-10T02:04:16.6582120Z [36;1mpython3 -m compileall -q validator/tools/lean/moving-homeomorph-0d075[0m
+2026-12-10T02:04:16.6620914Z shell: /usr/bin/bash -e {0}
+2026-12-10T02:04:16.6621145Z env:
+2026-12-10T02:04:16.6621358Z   MATHLIB_NO_CACHE_ON_UPDATE: 1
+2026-12-10T02:04:16.6621603Z ##[endgroup]
+2026-12-10T02:04:16.7176121Z ##[group]Run actions/checkout@v4
+2026-12-10T02:04:16.7176362Z with:
+2026-12-10T02:04:16.7176553Z   ref: 696d111d8d872a9f7840d74b9c3d9a9328a39c32
+2026-12-10T02:04:16.7176777Z   path: proof
+2026-12-10T02:04:16.7176950Z   fetch-depth: 1
+2026-12-10T02:04:16.7177137Z   persist-credentials: false
+2026-12-10T02:04:16.7177351Z   sparse-checkout-cone-mode: false
+2026-12-10T02:04:16.7178232Z   sparse-checkout: /lean-toolchain
+/lakefile.toml
+/lake-manifest.json
+/AGENTS.md
+/tools/lean/ci.py
+/tools/lean/lean_gate.py
+/JainFirst/Analysis/FredholmValueEstimate.lean
+/JainFirst/Pairwise/NativeSelectedContinuationZeroChartsRelativeTopology.lean
+/JainFirst/Pairwise/NativeRelativeContinuationSectionMovingHomeomorph.lean
+
+2026-12-10T02:04:16.7179118Z   repository: gexahedron/unit-vector-flows-lean
+2026-12-10T02:04:16.7180609Z   token: ***
+2026-12-10T02:04:16.7180779Z   ssh-strict: true
+2026-12-10T02:04:16.7180961Z   ssh-user: git
+2026-12-10T02:04:16.7181154Z   clean: true
+2026-12-10T02:04:16.7181380Z   fetch-tags: false
+2026-12-10T02:04:16.7181603Z   show-progress: true
+2026-12-10T02:04:16.7181814Z   lfs: false
+2026-12-10T02:04:16.7182012Z   submodules: false
+2026-12-10T02:04:16.7182226Z   set-safe-directory: true
+2026-12-10T02:04:16.7182464Z   allow-unsafe-pr-checkout: false
+2026-12-10T02:04:16.7182694Z env:
+2026-12-10T02:04:16.7182898Z   MATHLIB_NO_CACHE_ON_UPDATE: 1
+2026-12-10T02:04:16.7183122Z ##[endgroup]
+2026-12-10T02:04:16.7790797Z Syncing repository: gexahedron/unit-vector-flows-lean
+2026-12-10T02:04:16.7801851Z ##[group]Getting Git version info
+2026-12-10T02:04:16.7802514Z Working directory is '/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/proof'
+2026-12-10T02:04:16.7828585Z [command]/usr/bin/git version
+2026-12-10T02:04:16.7866833Z git version 2.56.1
+2026-12-10T02:04:16.7881417Z ##[endgroup]
+2026-12-10T02:04:16.7892276Z Temporarily overriding HOME='/home/runner/work/_temp/ca6fe0c3-f979-4ded-a7e7-3a1c41a1f99b' before making global git config changes
+2026-12-10T02:04:16.7893170Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-10T02:04:16.7895955Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/proof
+2026-12-10T02:04:16.7933628Z ##[group]Initializing the repository
+2026-12-10T02:04:16.7937749Z [command]/usr/bin/git init /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/proof
+2026-12-10T02:04:16.7992029Z Initialized empty Git repository in /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/proof/.git/
+2026-12-10T02:04:16.7992926Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-10T02:04:16.7993545Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-10T02:04:16.7994149Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-10T02:04:16.7994630Z hint: call:
+2026-12-10T02:04:16.7994937Z hint:
+2026-12-10T02:04:16.7995310Z hint: 	git config --global init.defaultBranch <name>
+2026-12-10T02:04:16.7995617Z hint:
+2026-12-10T02:04:16.7996121Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-10T02:04:16.7996725Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-10T02:04:16.7997200Z hint:
+2026-12-10T02:04:16.7997453Z hint: 	git branch -m <name>
+2026-12-10T02:04:16.7997741Z hint:
+2026-12-10T02:04:16.7998038Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-10T02:04:16.8001914Z [command]/usr/bin/git remote add origin https://github.com/gexahedron/unit-vector-flows-lean
+2026-12-10T02:04:16.8035811Z ##[endgroup]
+2026-12-10T02:04:16.8036410Z ##[group]Disabling automatic garbage collection
+2026-12-10T02:04:16.8039909Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-10T02:04:16.8072344Z ##[endgroup]
+2026-12-10T02:04:16.8072726Z ##[group]Setting up auth
+2026-12-10T02:04:16.8079196Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-10T02:04:16.8112294Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-10T02:04:16.8351637Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-10T02:04:16.8394226Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-10T02:04:16.8627135Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-10T02:04:16.8670207Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-10T02:04:16.8878395Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-10T02:04:16.8924748Z ##[endgroup]
+2026-12-10T02:04:16.8925393Z ##[group]Fetching the repository
+2026-12-10T02:04:16.8932460Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --filter=blob:none --depth=1 origin 696d111d8d872a9f7840d74b9c3d9a9328a39c32
+2026-12-10T02:04:17.3445194Z From https://github.com/gexahedron/unit-vector-flows-lean
+2026-12-10T02:04:17.3445617Z  * branch            696d111d8d872a9f7840d74b9c3d9a9328a39c32 -> FETCH_HEAD
+2026-12-10T02:04:17.3449338Z ##[endgroup]
+2026-12-10T02:04:17.3449559Z ##[group]Determining the checkout info
+2026-12-10T02:04:17.3451085Z ##[endgroup]
+2026-12-10T02:04:17.3451410Z ##[group]Setting up sparse checkout
+2026-12-10T02:04:17.3455691Z [command]/usr/bin/git config core.sparseCheckout true
+2026-12-10T02:04:17.3498434Z [command]/usr/bin/git rev-parse --git-path info/sparse-checkout
+2026-12-10T02:04:17.3529058Z .git/info/sparse-checkout
+2026-12-10T02:04:17.3535487Z ##[endgroup]
+2026-12-10T02:04:17.3535807Z ##[group]Checking out the ref
+2026-12-10T02:04:17.3538750Z [command]/usr/bin/git checkout --progress --force 696d111d8d872a9f7840d74b9c3d9a9328a39c32
+2026-12-10T02:04:17.6804831Z Note: switching to '696d111d8d872a9f7840d74b9c3d9a9328a39c32'.
+2026-12-10T02:04:17.6805211Z 
+2026-12-10T02:04:17.6805413Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-10T02:04:17.6816598Z changes and commit them, and you can discard any commits you make in this
+2026-12-10T02:04:17.6817081Z state without impacting any branches by switching back to a branch.
+2026-12-10T02:04:17.6817332Z 
+2026-12-10T02:04:17.6817503Z If you want to create a new branch to retain commits you create, you may
+2026-12-10T02:04:17.6817886Z do so (now or later) by using -c with the switch command. Example:
+2026-12-10T02:04:17.6818129Z 
+2026-12-10T02:04:17.6818226Z   git switch -c <new-branch-name>
+2026-12-10T02:04:17.6818413Z 
+2026-12-10T02:04:17.6818531Z Or undo this operation with:
+2026-12-10T02:04:17.6818792Z 
+2026-12-10T02:04:17.6818954Z   git switch -
+2026-12-10T02:04:17.6819080Z 
+2026-12-10T02:04:17.6819282Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-10T02:04:17.6819558Z 
+2026-12-10T02:04:17.6819838Z HEAD is now at 696d111 research: stage exact generic native-zero homeomorphism for diagnostic
+2026-12-10T02:04:17.6820888Z ##[endgroup]
+2026-12-10T02:04:17.6862174Z [command]/usr/bin/git log -1 --format=%H
+2026-12-10T02:04:17.6894292Z 696d111d8d872a9f7840d74b9c3d9a9328a39c32
+2026-12-10T02:04:17.6905248Z ##[group]Removing auth
+2026-12-10T02:04:17.6906505Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-10T02:04:17.6946605Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-10T02:04:17.7182210Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-10T02:04:17.7214227Z http.https://github.com/.extraheader
+2026-12-10T02:04:17.7236187Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-10T02:04:17.7265492Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-10T02:04:17.7517114Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-10T02:04:17.7533973Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-10T02:04:17.7765862Z ##[endgroup]
+2026-12-10T02:04:17.7927362Z ##[group]Run actions/setup-python@v5
+2026-12-10T02:04:17.7927530Z with:
+2026-12-10T02:04:17.7927659Z   python-version: 3.12
+2026-12-10T02:04:17.7927793Z   check-latest: false
+2026-12-10T02:04:17.7929156Z   token: ***
+2026-12-10T02:04:17.7929280Z   update-environment: true
+2026-12-10T02:04:17.7929442Z   allow-prereleases: false
+2026-12-10T02:04:17.7929575Z   freethreaded: false
+2026-12-10T02:04:17.7929694Z env:
+2026-12-10T02:04:17.7929812Z   MATHLIB_NO_CACHE_ON_UPDATE: 1
+2026-12-10T02:04:17.7929954Z ##[endgroup]
+2026-12-10T02:04:17.8886263Z ##[group]Installed versions
+2026-12-10T02:04:17.8944559Z (node:2401) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-10T02:04:17.8945200Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-10T02:04:17.8945570Z Successfully set up CPython (3.12.16)
+2026-12-10T02:04:17.8945958Z ##[endgroup]
+2026-12-10T02:04:17.9081404Z ##[group]Run mkdir "$RUNNER_TEMP/jain-homeomorph-runtime"
+2026-12-10T02:04:17.9081681Z [36;1mmkdir "$RUNNER_TEMP/jain-homeomorph-runtime"[0m
+2026-12-10T02:04:17.9081935Z [36;1mcurl --proto '=https' --tlsv1.2 --fail --silent --show-error --location \[0m
+2026-12-10T02:04:17.9082220Z [36;1m  --retry 3 --retry-max-time 120 \[0m
+2026-12-10T02:04:17.9082651Z [36;1m  https://github.com/leanprover/lean4/releases/download/v4.36.0/lean-4.36.0-linux.tar.zst \[0m
+2026-12-10T02:04:17.9082969Z [36;1m  --output "$RUNNER_TEMP/jain-homeomorph-runtime/lean.tar.zst"[0m
+2026-12-10T02:04:17.9083177Z [36;1mpython3 - <<'PY'[0m
+2026-12-10T02:04:17.9083314Z [36;1mimport hashlib, os[0m
+2026-12-10T02:04:17.9083459Z [36;1mfrom pathlib import Path[0m
+2026-12-10T02:04:17.9083688Z [36;1mpath = Path(os.environ["RUNNER_TEMP"]) / "jain-homeomorph-runtime/lean.tar.zst"[0m
+2026-12-10T02:04:17.9083933Z [36;1mif path.stat().st_size != 607649028:[0m
+2026-12-10T02:04:17.9084159Z [36;1m    raise SystemExit("Original Lean archive size differs")[0m
+2026-12-10T02:04:17.9084353Z [36;1mh = hashlib.sha256()[0m
+2026-12-10T02:04:17.9084501Z [36;1mwith path.open("rb") as source:[0m
+2026-12-10T02:04:17.9084686Z [36;1m    for data in iter(lambda: source.read(1024*1024), b""):[0m
+2026-12-10T02:04:17.9084873Z [36;1m        h.update(data)[0m
+2026-12-10T02:04:17.9085112Z [36;1mif h.hexdigest() != "2b7ab1ed8b92d2e6abfaf41344823b510064dbc9c0260cac73eb496ab2dea6eb":[0m
+2026-12-10T02:04:17.9085412Z [36;1m    raise SystemExit("Original Lean archive digest differs")[0m
+2026-12-10T02:04:17.9085597Z [36;1mPY[0m
+2026-12-10T02:04:17.9085777Z [36;1mtar --zstd -xf "$RUNNER_TEMP/jain-homeomorph-runtime/lean.tar.zst" \[0m
+2026-12-10T02:04:17.9086209Z [36;1m  -C "$RUNNER_TEMP/jain-homeomorph-runtime"[0m
+2026-12-10T02:04:17.9086498Z [36;1mecho "$RUNNER_TEMP/jain-homeomorph-runtime/lean-4.36.0-linux/bin" >> "$GITHUB_PATH"[0m
+2026-12-10T02:04:17.9140518Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-10T02:04:17.9140874Z env:
+2026-12-10T02:04:17.9141071Z   MATHLIB_NO_CACHE_ON_UPDATE: 1
+2026-12-10T02:04:17.9141313Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-10T02:04:17.9141581Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-10T02:04:17.9141823Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-10T02:04:17.9142058Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-10T02:04:17.9142276Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-10T02:04:17.9142659Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-10T02:04:17.9142951Z ##[endgroup]
+2026-12-10T02:04:32.7551624Z ##[group]Run lake --keep-toolchain env true
+2026-12-10T02:04:32.7551943Z [36;1mlake --keep-toolchain env true[0m
+2026-12-10T02:04:32.7552286Z [36;1mgit diff --exit-code -- lean-toolchain lakefile.toml lake-manifest.json[0m
+2026-12-10T02:04:32.7589353Z shell: /usr/bin/bash -e {0}
+2026-12-10T02:04:32.7589500Z env:
+2026-12-10T02:04:32.7589621Z   MATHLIB_NO_CACHE_ON_UPDATE: 1
+2026-12-10T02:04:32.7589803Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-10T02:04:32.7590044Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-10T02:04:32.7590277Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-10T02:04:32.7590490Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-10T02:04:32.7590720Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-10T02:04:32.7590936Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-10T02:04:32.7591118Z ##[endgroup]
+2026-12-10T02:04:32.7992282Z info: TauCeti: materializing new dependency
+2026-12-10T02:04:32.9057210Z info: TauCeti: fetching revision 'aa3cfad1274c06cff25f2b58848498b3c3f68d0f' from https://github.com/TauCetiProject/TauCeti.git
+2026-12-10T02:04:37.5771849Z info: TauCeti: checking out revision 'aa3cfad1274c06cff25f2b58848498b3c3f68d0f'
+2026-12-10T02:05:07.9198850Z info: mathlib: materializing new dependency
+2026-12-10T02:05:07.9258860Z info: mathlib: fetching revision 'fc4f59e577feb1a4956671bc04ac18aaaf8cd842' from https://github.com/leanprover-community/mathlib4.git
+2026-12-10T02:05:09.4019072Z info: mathlib: checking out revision 'fc4f59e577feb1a4956671bc04ac18aaaf8cd842'
+2026-12-10T02:05:20.0796340Z info: plausible: materializing new dependency
+2026-12-10T02:05:20.0983668Z info: plausible: fetching revision '054b228ce0ac61d767c6e71ba73a24728f191b72' from https://github.com/leanprover-community/plausible
+2026-12-10T02:05:20.4972853Z info: plausible: checking out revision '054b228ce0ac61d767c6e71ba73a24728f191b72'
+2026-12-10T02:05:21.2758575Z info: LeanSearchClient: materializing new dependency
+2026-12-10T02:05:21.2921925Z info: LeanSearchClient: fetching revision '4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9' from https://github.com/leanprover-community/LeanSearchClient
+2026-12-10T02:05:21.6512796Z info: LeanSearchClient: checking out revision '4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9'
+2026-12-10T02:05:22.3603578Z info: importGraph: materializing new dependency
+2026-12-10T02:05:22.3791585Z info: importGraph: fetching revision '8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0' from https://github.com/leanprover-community/import-graph
+2026-12-10T02:05:22.7940777Z info: importGraph: checking out revision '8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0'
+2026-12-10T02:05:23.6621544Z info: proofwidgets: materializing new dependency
+2026-12-10T02:05:23.6779607Z info: proofwidgets: fetching revision '2f0f3520daeac2d9310ff25b7a877a0e5cdaa203' from https://github.com/leanprover-community/ProofWidgets4
+2026-12-10T02:05:24.1054588Z info: proofwidgets: checking out revision '2f0f3520daeac2d9310ff25b7a877a0e5cdaa203'
+2026-12-10T02:05:25.4845509Z info: aesop: materializing new dependency
+2026-12-10T02:05:25.5045389Z info: aesop: fetching revision '66ff77cf0c4c898799e4b94d14db55f7a02d0c5a' from https://github.com/leanprover-community/aesop
+2026-12-10T02:05:25.9710055Z info: aesop: checking out revision '66ff77cf0c4c898799e4b94d14db55f7a02d0c5a'
+2026-12-10T02:05:26.8715282Z info: Qq: materializing new dependency
+2026-12-10T02:05:26.8920915Z info: Qq: fetching revision 'ff055a2fcc835935e0ae607339b455a5f5896b4b' from https://github.com/leanprover-community/quote4
+2026-12-10T02:05:27.3047329Z info: Qq: checking out revision 'ff055a2fcc835935e0ae607339b455a5f5896b4b'
+2026-12-10T02:05:28.0420329Z info: batteries: materializing new dependency
+2026-12-10T02:05:28.0579382Z info: batteries: fetching revision 'b4b25a3886a16daacaf6615c2eea7170a6e8f458' from https://github.com/leanprover-community/batteries
+2026-12-10T02:05:28.8578487Z info: batteries: checking out revision 'b4b25a3886a16daacaf6615c2eea7170a6e8f458'
+2026-12-10T02:05:29.9201743Z info: Cli: materializing new dependency
+2026-12-10T02:05:29.9375614Z info: Cli: fetching revision '50810f72af7618bee62fe9800dc26e806c188703' from https://github.com/leanprover/lean4-cli
+2026-12-10T02:05:30.3211170Z info: Cli: checking out revision '50810f72af7618bee62fe9800dc26e806c188703'
+2026-12-10T02:05:31.1622041Z ##[group]Run set -o pipefail
+2026-12-10T02:05:31.1622231Z [36;1mset -o pipefail[0m
+2026-12-10T02:05:31.1622393Z [36;1mmkdir -p .lean-ci/homeomorph-0d075/evidence[0m
+2026-12-10T02:05:31.1622656Z [36;1mlake env python3 ../validator/tools/lean/moving-homeomorph-0d075/validate.py \[0m
+2026-12-10T02:05:31.1622960Z [36;1m  --repo "$PWD" 2>&1 | tee .lean-ci/homeomorph-0d075/evidence/execution.log[0m
+2026-12-10T02:05:31.1660219Z shell: /usr/bin/bash -e {0}
+2026-12-10T02:05:31.1660358Z env:
+2026-12-10T02:05:31.1660472Z   MATHLIB_NO_CACHE_ON_UPDATE: 1
+2026-12-10T02:05:31.1660653Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-10T02:05:31.1660893Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-10T02:05:31.1661129Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-10T02:05:31.1661345Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-10T02:05:31.1661575Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-10T02:05:31.1661792Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-10T02:05:31.1663207Z   GH_TOKEN: ***
+2026-12-10T02:05:31.1663329Z ##[endgroup]
+2026-12-10T02:05:33.2507426Z Authenticate original checkpoint provider
+2026-12-10T02:05:50.5660233Z Authenticate original endpoint provider
+2026-12-10T02:05:52.0853863Z Authenticate original PR77 provider
+2026-12-10T02:06:23.5900081Z Restore pinned TauCeti cache, phase 0
+2026-12-10T02:06:32.1721206Z Restore pinned TauCeti cache, phase 1
+2026-12-10T02:06:36.6529623Z {
+2026-12-10T02:06:36.6529926Z   "schema": "jain-lean-checkpoint-v1",
+2026-12-10T02:06:36.6530135Z   "action": null,
+2026-12-10T02:06:36.6530262Z   "base": null,
+2026-12-10T02:06:36.6530388Z   "comparison_base": null,
+2026-12-10T02:06:36.6530574Z   "source_commit": "696d111d8d872a9f7840d74b9c3d9a9328a39c32",
+2026-12-10T02:06:36.6530766Z   "roots": [
+2026-12-10T02:06:36.6530975Z     "JainFirst.Pairwise.NativeRelativeContinuationSectionMovingHomeomorph"
+2026-12-10T02:06:36.6531242Z   ],
+2026-12-10T02:06:36.6531345Z   "audits": [],
+2026-12-10T02:06:36.6531466Z   "whole_project": false,
+2026-12-10T02:06:36.6531601Z   "source_sha256": {
+2026-12-10T02:06:36.6531961Z     "JainFirst.Pairwise.NativeRelativeContinuationSectionMovingHomeomorph": "e285e84b38f58643b401cfdfe430faedf35135a7ebe75562ea42f499fed8b53e"
+2026-12-10T02:06:36.6532332Z   },
+2026-12-10T02:06:36.6532436Z   "changed_paths": []
+2026-12-10T02:06:36.6532559Z }
+2026-12-10T02:06:39.3473223Z 
+2026-12-10T02:06:39.3474605Z {"status": "diagnostic-passed-review-required", "owned_compiler_invoked": true, "source_commit": "696d111d8d872a9f7840d74b9c3d9a9328a39c32", "owned_root": "JainFirst.Pairwise.NativeRelativeContinuationSectionMovingHomeomorph", "audit_executed": false, "acceptance": "Research diagnostic only; no action or exhaustive audit acceptance.", "exit_code": 0, "inputs_stable": true, "elapsed_seconds": 2.6882593631744385}
+2026-12-10T02:06:39.4225063Z ##[group]Run if [[ -d .lean-ci/homeomorph-0d075/evidence ]]; then
+2026-12-10T02:06:39.4225376Z [36;1mif [[ -d .lean-ci/homeomorph-0d075/evidence ]]; then[0m
+2026-12-10T02:06:39.4225673Z [36;1m  tar -C .lean-ci/homeomorph-0d075 -czf .lean-ci/homeomorph-0d075/evidence.tar.gz evidence[0m
+2026-12-10T02:06:39.4226210Z [36;1m  sha256sum .lean-ci/homeomorph-0d075/evidence.tar.gz > .lean-ci/homeomorph-0d075/evidence.sha256[0m
+2026-12-10T02:06:39.4226490Z [36;1mfi[0m
+2026-12-10T02:06:39.4262191Z shell: /usr/bin/bash -e {0}
+2026-12-10T02:06:39.4262341Z env:
+2026-12-10T02:06:39.4262459Z   MATHLIB_NO_CACHE_ON_UPDATE: 1
+2026-12-10T02:06:39.4262643Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-10T02:06:39.4262888Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-10T02:06:39.4263125Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-10T02:06:39.4263336Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-10T02:06:39.4263580Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-10T02:06:39.4263793Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-10T02:06:39.4263982Z ##[endgroup]
+2026-12-10T02:06:40.4399344Z ##[group]Run actions/upload-artifact@v4
+2026-12-10T02:06:40.4399517Z with:
+2026-12-10T02:06:40.4399676Z   name: moving-homeomorph-diagnostic-0d075-48448988207-1
+2026-12-10T02:06:40.4399995Z   path: proof/.lean-ci/homeomorph-0d075/evidence.tar.gz
+proof/.lean-ci/homeomorph-0d075/evidence.sha256
+
+2026-12-10T02:06:40.4400289Z   compression-level: 0
+2026-12-10T02:06:40.4400416Z   retention-days: 14
+2026-12-10T02:06:40.4400543Z   if-no-files-found: warn
+2026-12-10T02:06:40.4400676Z   overwrite: false
+2026-12-10T02:06:40.4400804Z   include-hidden-files: false
+2026-12-10T02:06:40.4400938Z env:
+2026-12-10T02:06:40.4401052Z   MATHLIB_NO_CACHE_ON_UPDATE: 1
+2026-12-10T02:06:40.4401231Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-10T02:06:40.4401475Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-10T02:06:40.4401715Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-10T02:06:40.4401951Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-10T02:06:40.4402170Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-10T02:06:40.4402387Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-10T02:06:40.4402567Z ##[endgroup]
+2026-12-10T02:06:40.5537281Z (node:4944) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-10T02:06:40.5537689Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-10T02:06:40.5598300Z Multiple search paths detected. Calculating the least common ancestor of all paths
+2026-12-10T02:06:40.5600938Z The least common ancestor is /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/proof/.lean-ci/homeomorph-0d075. This will be the root directory of the artifact
+2026-12-10T02:06:40.5605299Z With the provided path, there will be 2 files uploaded
+2026-12-10T02:06:40.5606368Z Artifact name is valid!
+2026-12-10T02:06:40.5606724Z Root directory input is valid!
+2026-12-10T02:06:40.8634320Z Beginning upload of artifact content to blob storage
+2026-12-10T02:06:40.9126848Z (node:4944) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-10T02:06:41.4849054Z Uploaded bytes 8388608
+2026-12-10T02:06:41.6628377Z Uploaded bytes 15814829
+2026-12-10T02:06:41.7017541Z Finished uploading artifact content to blob storage!
+2026-12-10T02:06:41.7018316Z SHA256 digest of uploaded artifact zip is 9bfa8d4d14041ed5dafe6e9221002ab1d15383a662628f437588e5b5ed5a7c99
+2026-12-10T02:06:41.7019861Z Finalizing artifact upload
+2026-12-10T02:06:42.0825195Z Artifact moving-homeomorph-diagnostic-0d075-48448988207-1.zip successfully finalized. Artifact ID 16358043153
+2026-12-10T02:06:42.0826220Z Artifact moving-homeomorph-diagnostic-0d075-48448988207-1 has been successfully uploaded! Final size is 15814829 bytes. Artifact ID is 16358043153
+2026-12-10T02:06:42.0831655Z Artifact download URL: https://github.com/gexahedron/unit-vector-flows-lean/actions/runs/48448988207/artifacts/16358043153
+2026-12-10T02:06:42.1013815Z Post job cleanup.
+2026-12-10T02:06:42.1825639Z (node:4957) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-10T02:06:42.1826682Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-10T02:06:42.1972892Z Post job cleanup.
+2026-12-10T02:06:42.2570640Z [command]/usr/bin/git version
+2026-12-10T02:06:42.2635655Z git version 2.56.1
+2026-12-10T02:06:42.2662053Z Temporarily overriding HOME='/home/runner/work/_temp/77cffcbc-da27-47ff-8ca6-c396864a4990' before making global git config changes
+2026-12-10T02:06:42.2662583Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-10T02:06:42.2665733Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/proof
+2026-12-10T02:06:42.2700015Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-10T02:06:42.2731047Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-10T02:06:42.2979226Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-10T02:06:42.3040525Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-10T02:06:42.3273995Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-10T02:06:42.3321431Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-10T02:06:42.3667891Z Post job cleanup.
+2026-12-10T02:06:42.4346822Z [command]/usr/bin/git version
+2026-12-10T02:06:42.4377132Z git version 2.56.1
+2026-12-10T02:06:42.4403046Z Temporarily overriding HOME='/home/runner/work/_temp/768f310b-70ba-439b-a2c3-609a0aa7c730' before making global git config changes
+2026-12-10T02:06:42.4404195Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-10T02:06:42.4405073Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/validator
+2026-12-10T02:06:42.4406646Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-10T02:06:42.4454743Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-10T02:06:42.4798486Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-10T02:06:42.4845728Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-10T02:06:42.5130349Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-10T02:06:42.5171488Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-10T02:06:42.5527363Z Cleaning up orphan processes
+2026-12-10T02:06:42.5779868Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-python@v5, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

@@ -97,6 +97,9 @@ theorem countableNativeJointZeroCover_allProblems
         ∃ j, z ∈ (joint k j).nativeDomain := by
     intro k
     rintro ⟨⟨p, m⟩, u, hu⟩ hp
+    change ContinuationStrip (family k p) (lower k p) (upper k p)
+      (input k) (output k) at u
+    change u.map = m at hu
     subst m
     exact hLocal k p u hp
   obtain ⟨J, hJ, hAll⟩ := exists_countable_requiredProblem_zero_cover

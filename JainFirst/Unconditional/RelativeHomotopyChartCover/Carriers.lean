@@ -2,6 +2,7 @@ module
 
 public import JainFirst.Unconditional.OrdinaryStage.ChordFiniteness
 public import JainFirst.Unconditional.CylindricalAlignedMembers.Chords
+public import JainFirst.Unconditional.CylindricalEndData.Boundary.Structures
 public import JainFirst.Pairwise.NativeCylindricalSelectedComparisonGeometry
 public import JainFirst.Pairwise.HamiltonianImageStripData
 public import JainFirst.Unconditional.RelativeHomotopyChartCover.Families
@@ -27,7 +28,7 @@ open scoped ContDiff Manifold
 
 namespace JainFirst.Unconditional.RelativeHomotopyChartCover
 
-open Floer Floer.V4 Analysis Pairwise NativeInterface.V2
+open Floer Floer.V4 Analysis JainFirst.Pairwise NativeInterface.V2
   Unconditional.OrdinaryStage Unconditional.CylindricalEndData
   NativeCylindricalOriginalEnds NativeCylindricalGraph NativeCylindricalReindex
   CylindricalGraphBraneAttachment
@@ -95,6 +96,7 @@ variable {V E : Type} [Fintype V] [Fintype E] [DecidableEq E]
   {Q : EndFamily hRef Up hUp a U}
   (hQ : EndMembers G φ edge hRef Up hUp hR a U Q) (p : Λ)
 
+include hQ in
 /-- Full physical isolated-end chord pairs at one retained member, over
 all original end indices, are finite by that member's own certificate. -/
 theorem retainedEnd_fullPairs_finite :
@@ -104,6 +106,7 @@ theorem retainedEnd_fullPairs_finite :
     fun i ↦ (hQ p i).2.2.2.2.2.2.1
   infer_instance
 
+include hQ in
 /-- The final-frame counterparts keep the actual original end brane and
 are finite by the same full chord-flow equivalence. -/
 theorem retainedEnd_finalFrame_fullPairs_finite :
@@ -142,8 +145,10 @@ local notation "hRef" => Native.Slice.Block.productStructure_compatible (Dart E)
 local notation "Up" => manuscriptUpper hR edge
 local notation "hUp" => manuscriptUpper_compatible hR edge
 
-variable {Q : EndFamily hRef Up hUp a U}
-  (hQ : EndMembers G φ edge hRef Up hUp hR a U Q)
+variable {Q : EndFamily (Native.Slice.Block.productStructure_compatible (Dart E))
+    (manuscriptUpper hR edge) (manuscriptUpper_compatible hR edge) a U}
+  (hQ : EndMembers G φ edge (Native.Slice.Block.productStructure_compatible (Dart E))
+    (manuscriptUpper hR edge) (manuscriptUpper_compatible hR edge) hR a U Q)
   (W : NativeCylindricalTestWindow hR) (p : Λ) (b : Finset E → Λ)
 
 local notation "WB" => NativeCylindricalAdmissible.bufferedWindow W
