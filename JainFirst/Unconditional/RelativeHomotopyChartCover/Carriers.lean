@@ -1,7 +1,8 @@
 module
 
 public import JainFirst.Unconditional.OrdinaryStage.ChordFiniteness
-public import JainFirst.Pairwise.NativeSelectedContinuationRegularityMovingSelected
+public import JainFirst.Unconditional.CylindricalAlignedMembers.Chords
+public import JainFirst.Pairwise.NativeCylindricalSelectedComparisonGeometry
 public import JainFirst.Pairwise.HamiltonianImageStripData
 public import JainFirst.Unconditional.RelativeHomotopyChartCover.Families
 
@@ -129,9 +130,8 @@ end Ends
 
 section Moving
 
-open GraphCoefficients.NativeVertexSupport NativeCylindricalMemberCapAssembly
-  NativeCylindricalCommonWeightPicker Unconditional.CylindricalEndData.Boundary
-  Unconditional.CylindricalAlignedMembers NativeSelectedContinuationRegularity
+open Unconditional.CylindricalEndData.Boundary
+  Unconditional.CylindricalAlignedMembers
 
 variable {V E : Type} [Fintype V] [Fintype E] [DecidableEq E]
   {G : Graph V E} {φ : ∀ v, Fin 3 ≃ G.Incident v} {edge : E}
@@ -163,7 +163,22 @@ theorem movingRoundTrip_fullPairs_finite :
       Finite (HamiltonianChord (retainedData hQ W p s.val (b s.val))
         (NativeCylindricalSelectedComparison.movingLowerTrack
           G edge hRef Up hUp WB a d chordStart) (upperBrane edge hR s.val).support) :=
-    fun s d ↦ selectedMoving_output_chords_finite hQ W s.val p (b s.val) s.property d
+    fun s d ↦ by
+      have hProfile : NativeCylindricalSelectedComparison.movingProfile WB d chordStart =
+          if d then (WB).outgoingProfile else (WB).incomingProfile := by
+        rw [NativeCylindricalSelectedComparison.movingProfile,
+          NativeCylindricalSelectedComparison.movingBoundaryClock_chordStart]
+        cases d <;> funext x <;> simp [PlanarGraphContinuation.height]
+      rw [upperBrane_support edge hR s.val]
+      change Finite (HamiltonianChord (retainedData hQ W p s.val (b s.val))
+        (cobordismFixedBoundaryLower
+          (NativeCylindricalSelectedComparison.movingProfile WB d chordStart)
+          (compactSupport edge (originalMovedLower G hRef Up hUp a)))
+        (cobordismFixedBoundaryUpper hR (remainingStage edge s.val)))
+      rw [hProfile]
+      cases d
+      · exact retainedData_incoming_chords_finite hQ W s.val p (b s.val) s.property
+      · exact retainedData_outgoing_chords_finite hQ W s.val p (b s.val)
   infer_instance
 
 end Moving
