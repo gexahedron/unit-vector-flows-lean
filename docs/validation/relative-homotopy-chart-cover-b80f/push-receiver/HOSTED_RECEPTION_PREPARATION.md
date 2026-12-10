@@ -4,9 +4,11 @@ This is preparation, not a successful reception or mathematical acceptance. The 
 
 ## Observed source identity
 
-The dedicated producer is `2eae0694f4c4171e1af091880543070f00950495`, tree `53f4d5c1ca7993723fa8b2313fb0c44bd1555ec3`, on the one existing validation branch. It differs from primary source `e2aa5116b973d1f738b6ee5436b115fa6c8226d9`, tree `7961041eb3aec0e02ce63722a213be10ad71a30e`, only by the approved owned validation workflow. The observed queued validation run is 48478475065; this note makes no statement about its final outcome.
+The dedicated producer is `8e09a2017d32ce5eee3be01acf4755045c5a68b1`, tree `5bafcded62654854f12d4282579c14d9e8d07240`, on the one existing validation branch. It differs from primary source `5f01ae445ab24e96562325a2c7311424f2773dad`, tree `86703bf65335ed3340a31891ffac2a5ef19dc732`, only by the approved owned validation workflow. The observed queued validation run is 48484429645; this note makes no statement about its final outcome.
 
 All eleven proof-source bodies were read directly from the actual immutable producer commit and hashed. The disabled pin candidate retains these exact hashes and the actual producer/compiled/tree identity. Actual attempt, successful final provider metadata, artifact ID, original ZIP size/digest and expected compiler identity remain unset. Never substitute the primary source commit for the true compiled producer commit.
+
+The prior 2eae producer completed with failure and is retained only as dependency progress and diagnostic history. This new draft has enabled=false and draftOnly=true. The template explicitly rejects final pins unless enabled=true and draftOnly=false; those flags may change only with the actual complete successful producer pin review. No acceptance is inferred from either the queued hosted run or an unrelated local diagnostic.
 
 ## Existing consumer architecture
 

@@ -47,6 +47,7 @@ jobs:
           test "$GITHUB_EVENT_NAME" = push
           python3 - <<'PYCODE'
           import hashlib
+          import json
           import os
           import subprocess
           from pathlib import Path
@@ -60,6 +61,9 @@ jobs:
               path = directory / name
               if path.is_symlink() or hashlib.sha256(path.read_bytes()).hexdigest() != digest:
                   raise ValueError("Reviewed consumer source differs: " + name)
+          pins = json.loads((directory / "hosted-reception" / "pins.json").read_text())
+          if pins.get("enabled") is not True or pins.get("draftOnly") is not False:
+              raise ValueError("Final independently reviewed producer pins are not enabled")
           subprocess.run(["python3", str(directory / "hosted-transport-helper.py"), "selftest"], check=True)
           PYCODE
       - name: Read the immutable completed producer artifact
