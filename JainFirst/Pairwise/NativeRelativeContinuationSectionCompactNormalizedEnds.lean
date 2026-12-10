@@ -41,6 +41,26 @@ local notation "R²" => EuclideanSpace ℝ (Fin 2)
 local notation "Width" => Icc (0 : ℝ) 1
 local notation "tail" out => ite (out = true) (atBot : Filter ℝ) atTop
 
+-- Bind the canonical product and continuous-linear-map structures of the
+-- existing finite first jet. No additional structure or analytic input is assumed.
+private local instance compactNormalizedJetNormedSpace
+    (index : Type) [Fintype index] : NormedSpace ℝ (CompactReadoutJet index) := by
+  let _ : NormedSpace ℝ (CompactReadoutFeature index) := by
+    unfold CompactReadoutFeature CobordismFixedBoundaryFeatures
+    infer_instance
+  let _ : SMulCommClass ℝ ℝ (CompactReadoutFeature index) :=
+    smulCommClass_self ℝ (CompactReadoutFeature index)
+  let _ : Module ℝ (Point →L[ℝ] CompactReadoutFeature index) :=
+    ContinuousLinearMap.module
+  let _ : NormedSpace ℝ (Point →L[ℝ] CompactReadoutFeature index) :=
+    ContinuousLinearMap.toNormedSpace
+  exact Prod.normedSpace
+
+private local instance compactNormalizedJetFibreNormedSpace
+    (index : Type) [Fintype index] :
+    NormedSpace ℝ (CompactReadoutJet index × (index → R²)) :=
+  Prod.normedSpace
+
 variable {Edge : Type} [Fintype Edge]
   {B₀ B₁ H₀ H₁ N₀ N₁ : Type}
   [NormedAddCommGroup B₀] [NormedSpace ℝ B₀] [FiniteDimensional ℝ B₀]
@@ -76,7 +96,7 @@ theorem normalizedEndAttachment_of_physicalReadout
     (P : RetainedCompactSectionConstruction Qf Qr bf br p₀ j₀ j₁ u δ)
     (out : Bool) {r : ℝ} (hr : 0 < r)
     (χInf : ℝ → CompactReadoutFeature (Dart Edge))
-    (hχInf : ContDiffOn ℝ ∞ (fun z : Point ↦ χInf z.2) closedStrip)
+    (hχInf : ContDiffOn ℝ ∞ (fun z : Point ↦ χInf z.2) Floer.closedStrip)
     (hTail : ∃ B ≥ (0 : ℝ), ∀ᶠ s in tail out, ∀ t ∈ Width,
       ‖P.reference.background (s, t) - closedFrozenFeatureJet χInf t‖ ≤
         B * Real.exp (-r * |s|))
@@ -144,7 +164,7 @@ theorem normalizedEndAttachment_of_physicalReadout
     P.limit_eq_physicalReadout ht (β t) (hLimit t (Ioo_subset_Icc_self ht))
   have hSmoothInf : ContDiffOn ℝ ∞ χInf Width :=
     hχInf.comp (contDiffOn_const.prodMk contDiffOn_id)
-      (fun t ht ↦ (show (0, t) ∈ closedStrip from ht))
+      (fun t ht ↦ (show (0, t) ∈ Floer.closedStrip from ht))
   have hI (t : ℝ) (ht : t ∈ Ioo (0 : ℝ) 1) : β t = frozenFeatureJet χInf t :=
     closedFrozenFeatureJet_eq_interior χInf ht
       (((hSmoothInf.differentiableOn (by simp)) t (Ioo_subset_Icc_self ht)).differentiableAt
