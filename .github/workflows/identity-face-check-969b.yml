@@ -70,7 +70,7 @@ jobs:
           tar --zstd -xf "$identity_compiler_root/lean.tar.zst" -C "$identity_compiler_root"
           rm "$identity_compiler_root/lean.tar.zst"
           echo "$identity_compiler_root/lean-4.36.0-linux/bin" >> "$GITHUB_PATH"
-      - name: Authenticate and restore the successful V14 native donor
+      - name: Authenticate and restore the V2 dependency checkpoint
         id: restore
         env:
           GH_TOKEN: ${{ github.token }}
@@ -100,6 +100,9 @@ jobs:
             identity-face-969b/proof-evidence/state/runs/*/logs/*.log
             identity-face-969b/proof-evidence/state/runs/*/strict/JainFirst/Unconditional/ContinuationIdentityFace/*
             identity-face-969b/donor.json
+            identity-face-969b/donor-progress-validation.json
+            identity-face-969b/donor-progress-evidence.zip
+            identity-face-969b/donor-progress-status.zip
             identity-face-969b/donor-checkpoint.json
             identity-face-969b/restore-ready.json
             identity-face-969b/failure.json

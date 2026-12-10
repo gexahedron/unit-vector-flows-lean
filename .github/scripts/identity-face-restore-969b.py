@@ -18,14 +18,14 @@ import zipfile
 
 REPOSITORY = "gexahedron/unit-vector-flows-lean"
 BRANCH = "codex/identity-face-check-20261210-969b"
-DONOR_RUN = 48525338043
-DONOR_ARTIFACT = 16398279125
-DONOR_SOURCE = "2a2f3e7872c69b925ab55e7051879c1602fb64f5"
-DONOR_HELPER = "7b01294632671a39873a09c6ac104b09c17b907c"
-DONOR_INNER_SHA = "7aef0dfeea692f923f0db5e7cf57e2f33d47f684bdf73f86fbf28e5e687db1b9"
-DONOR_INNER_BYTES = 3661353417
-DONOR_BYTES = 3661353775
-DONOR_SHA = "e778d9397ffa53aef1548a8eb43edf4ee2a98d0ce7faeb250f56d911105900cc"
+DONOR_RUN = 48540325453
+DONOR_ARTIFACT = 16405536736
+DONOR_SOURCE = "a12d704ca6acfa7f1b806e1fa334b091135061a1"
+DONOR_HELPER = "7448ac2067c0d9d643cdb03e47f7547d2418c246"
+DONOR_INNER_SHA = "0323d745703e4f98d91a2eed5f9aad613c179fdc2cf2aa601bb06afcc6be9fdd"
+DONOR_INNER_BYTES = 3655747283
+DONOR_BYTES = 3655747641
+DONOR_SHA = "fc270efe24dd4f17c3c1e0a7b936ca6b5ba5d38d42321385009b20102b358ac6"
 COMPILER = "db7f559d05795e7af52e42bc966c90240a39dcb9712161c54c97afa546e20c00"
 ABI = "46bc52e7df9951794fac271d46a5013a"
 CONFIG = {
@@ -60,14 +60,136 @@ def api(endpoint):
     return json.loads(subprocess.check_output(["gh", "api", "--method", "GET", endpoint]))
 
 
+def progress_artifact(output, artifact_id, name, size, digest, filename):
+    endpoint = "repos/" + REPOSITORY
+    metadata = api(f"{endpoint}/actions/artifacts/{artifact_id}")
+    expected = {"id": artifact_id, "name": name, "expired": False,
+                "size_in_bytes": size, "digest": "sha256:" + digest}
+    require(all(metadata.get(k) == v for k, v in expected.items()),
+            "Pinned progress-evidence artifact identity differs")
+    require(metadata.get("workflow_run", {}).get("id") == DONOR_RUN and
+            metadata.get("workflow_run", {}).get("head_sha") == DONOR_HELPER,
+            "Progress-evidence producer differs")
+    path = output / filename
+    with path.open("xb") as stream:
+        subprocess.run(["gh", "api", "--method", "GET",
+                        f"{endpoint}/actions/artifacts/{artifact_id}/zip"],
+                       stdout=stream, check=True, timeout=300)
+    require(path.stat().st_size == size and sha(path) == digest,
+            "Pinned progress-evidence ZIP hash differs")
+    return path
+
+
+def inspect_failed_progress(evidence, status):
+    """Accept only the exact original V2 diagnostic and successful pack report.
+
+    These checks qualify reusable cache progress, never a proof result. The
+    current source must still pass native import qualification and fresh Audit.
+    """
+    require(sha(evidence) == "dde1243eedb7e808d44570191cb7e8cbff078dbe7283272ee2cdff66c9b02559",
+            "Original V2 evidence hash differs")
+    require(sha(status) == "f3a248a29cf16c2331cf81aac53130ddcee9ecee70d22570a08e5e4b4d2f0ed6",
+            "Original V2 checkpoint-status hash differs")
+    prefix = "identity-face-969b/proof-evidence/"
+    with zipfile.ZipFile(evidence) as archive:
+        infos = archive.infolist()
+        require(len(infos) == 59 and len({i.filename for i in infos}) == 59 and
+                sum(i.file_size for i in infos) == 15406607,
+                "Original V2 diagnostic inventory differs")
+        for info in infos:
+            name = PurePosixPath(info.filename)
+            require(not name.is_absolute() and ".." not in name.parts and
+                    name.as_posix() == info.filename and "\\" not in info.filename and
+                    not info.flag_bits & 1 and not stat.S_ISLNK(info.external_attr >> 16),
+                    "Invalid original diagnostic member")
+        require(archive.testzip() is None, "Original diagnostic CRC failed")
+        guard_bytes = archive.read(prefix + "guard.json")
+        control_bytes = archive.read("helper/ci/cache-transport/identity-face-969b.json")
+        require(hashlib.sha256(guard_bytes).hexdigest() ==
+                "3082dc830aae0475235473f73e0aaf0d821306af11140fec40e852414f8e7a07",
+                "Original diagnostic guard differs")
+        require(hashlib.sha256(control_bytes).hexdigest() ==
+                "14e7d0b3e5261ca3e4e2c3e3f34f25b6666b862fb17cfd79145d97415576f1fd",
+                "Original diagnostic source control differs")
+        guard, control = json.loads(guard_bytes), json.loads(control_bytes)
+        require(guard["source_commit"] == control["source_commit"] == DONOR_SOURCE and
+                guard["status"] == "compiler-failed" and guard["exit_code"] == 1 and
+                guard["inputs_stable"] is True and guard["full_fresh"]["status"] == "not-run" and
+                guard["acceptance"] == "incremental-feedback-only-full-action-unchecked",
+                "Original failed-run acceptance boundary differs")
+        require(guard["source_sha256"] == {m: r["sha256"] for m, r in control["modules"].items()} and
+                guard["source_git_blobs"] == {m: r["git_blob"] for m, r in control["modules"].items()},
+                "Original source binding differs")
+        require(guard["identity"]["compiler_sha256"] == COMPILER,
+                "Original compiler differs")
+        stages = control["warmup_stages"]
+        require([len(s["modules"]) for s in stages] == [17, 15] and len(guard["warmups"]) == 2,
+                "Original bounded dependency frontier differs")
+        probes = {p["name"]: p for p in guard["probes"]}
+        accepted = []
+        for stage, result in zip(stages, guard["warmups"]):
+            label = "stage-" + stage["name"]
+            require(result["name"] == label and result["roots"] == sorted(stage["modules"]) and
+                    result["status"] == "passed" and result["exit_code"] == 0 and not result["fresh"],
+                    "Original dependency stage did not pass")
+            require(probes[label]["exit_code"] == 0 and
+                    hashlib.sha256(archive.read(prefix + "probes/" + label + ".log")).hexdigest()
+                    == probes[label]["log_sha256"], "Original native boundary probe differs")
+            plan_bytes = archive.read(prefix + "plans/" + label + ".json")
+            require(hashlib.sha256(plan_bytes).hexdigest() == result["plan_sha256"] and
+                    hashlib.sha256(archive.read(prefix + "logs/" + label + "-build.log")).hexdigest()
+                    == result["log_sha256"], "Original common-controller evidence differs")
+            plan = json.loads(plan_bytes)
+            require(plan["source_commit"] == DONOR_SOURCE and plan["roots"] == result["roots"] and
+                    plan["source_sha256"] == {m: guard["source_sha256"][m] for m in result["roots"]},
+                    "Original planned dependency inputs differ")
+            run = PurePosixPath(result["common_latest"]["run"]).name
+            require(re.fullmatch(r"[0-9]+", run) is not None, "Invalid original run identifier")
+            summary = json.loads(archive.read(prefix + "state/runs/" + run + "/summary.json"))
+            require(summary["status"] == "incremental-build-passed" and summary["exit_code"] == 0 and
+                    summary["plan"] == plan, "Original native stage summary differs")
+            accepted.extend(result["roots"])
+        owned = {r["module"] for r in guard["owned_results"] if r["status"] == "passed"}
+        require(owned == {"JainFirst.Unconditional.ContinuationIdentityFace.PrescribedNormalizer",
+                          "JainFirst.Unconditional.ContinuationIdentityFace.Weights"},
+                "Original incremental owned results differ")
+    with zipfile.ZipFile(status) as archive:
+        require(set(archive.namelist()) == {"checkpoint-pack.json", "checkpoint-pack.log", "guard.json"} and
+                archive.testzip() is None, "Original checkpoint-status inventory differs")
+        pack = json.loads(archive.read("checkpoint-pack.json"))
+        require(archive.read("guard.json") == guard_bytes and pack["source_commit"] == DONOR_SOURCE and
+                pack["status"] == "packed" and pack["exit_code"] == 0 and
+                pack["archive_bytes"] == DONOR_INNER_BYTES and pack["archive_sha256"] == DONOR_INNER_SHA,
+                "Original checkpoint pack evidence differs")
+    return {"schema": "identity-face-pinned-failed-donor-progress/v1",
+            "source_commit": DONOR_SOURCE, "run": DONOR_RUN, "attempt": 1,
+            "helper_commit": DONOR_HELPER, "qualified_dependency_roots": sorted(accepted),
+            "incremental_owned_roots": sorted(owned), "original_guard": guard,
+            "original_control": control, "original_checkpoint_pack": pack,
+            "acceptance": "authenticated native dependency progress only; no inherited fresh Audit"}
+
+
+def verify_failed_progress(work, output):
+    evidence = progress_artifact(output, 16405526229,
+        "identity-face-969b-evidence-48540325453-1", 4924176,
+        "dde1243eedb7e808d44570191cb7e8cbff078dbe7283272ee2cdff66c9b02559",
+        "donor-progress-evidence.zip")
+    status = progress_artifact(output, 16405442001,
+        "identity-face-969b-status-48540325453-1", 9540,
+        "f3a248a29cf16c2331cf81aac53130ddcee9ecee70d22570a08e5e4b4d2f0ed6",
+        "donor-progress-status.zip")
+    write(output / "donor-progress-validation.json", inspect_failed_progress(evidence, status))
+
+
 def prepare_donor(source, work, output):
-    # V14 completed exact 15-root-plus-Audit checks on its own source.
-    # The native donor is acceleration only for this distinct contribution.
+    # This one pinned failed producer qualified all32 dependency roots and
+    # two incremental owned roots. Its original evidence is checked below;
+    # no fresh Audit passed and no mathematical acceptance is inherited.
     donor = {
         "run": DONOR_RUN, "artifact": DONOR_ARTIFACT, "source": DONOR_SOURCE,
-        "head": DONOR_HELPER, "branch": "codex/identity-cache-transport-20261210-aa863",
-        "workflow": ".github/workflows/identity-cache-export-aa863.yml",
-        "conclusion": "success", "name": "identity-cache-aa863-native-checkpoint-48525338043-1",
+        "head": DONOR_HELPER, "branch": BRANCH,
+        "workflow": ".github/workflows/identity-face-check-969b.yml",
+        "conclusion": "failure", "name": "identity-face-969b-checkpoint-48540325453-1",
         "bytes": DONOR_BYTES, "sha256": DONOR_SHA,
         "inner_bytes": DONOR_INNER_BYTES, "inner_sha256": DONOR_INNER_SHA,
     }
@@ -86,6 +208,7 @@ def prepare_donor(source, work, output):
     require(all(artifact.get(k) == v for k, v in expected_artifact.items()), "Donor artifact metadata changed")
     require(artifact.get("workflow_run", {}).get("id") == donor["run"] and
             artifact.get("workflow_run", {}).get("head_sha") == donor["head"], "Donor producer differs")
+    verify_failed_progress(work, output)
     require(shutil.disk_usage(work).free >= 2 * donor["bytes"] + 13 * GIB,
             "Insufficient disposable runner disk for the authenticated donor")
     outer = work / (label + ".zip")
