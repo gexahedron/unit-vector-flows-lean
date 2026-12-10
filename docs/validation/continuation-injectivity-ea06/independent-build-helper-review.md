@@ -158,3 +158,24 @@ baseline binary bodies are excluded. Existing packets are not overwritten.
 Actual final run, emitted audit and archive reconciliation remain pending.
 The packer's compiler-only label does not grant mathematical action
 acceptance, and its exact bytes must remain frozen or be reviewed again.
+
+## Executor reset and lost fourth diagnostic packet
+
+Before the reset the reviewer independently observed the fourth diagnostic
+packet at 19,887,963 bytes and SHA256
+`f0e37feee786d4cc1f0a70525a9ae208667be5fff786642d3a800845cd05e541`.
+The read manifest had SHA256
+`ebbb4cfc3a4a6da0f354a4dbef17cd66e50e91ae5c1f24d1bbfc9ed2fab54538`,
+`common_fresh = null`, ten passed owned roots, seven packaged prerequisite
+passes, a failed `RetainedFamilies`, and blocked `Paper` and `Audit` entries.
+The packet's full member-by-member verification had not completed. The
+archive was neither uploaded nor buffered before the private workspace
+was lost. It therefore remains a historical size/hash observation, not an
+independently accepted packet or a reproducible final build certificate.
+
+The earlier checkpoint-2 review is preserved by its immutable published
+source record. The cleared helper source hashes remain source-review
+results; they do not establish that a later executable run or missing
+artifact passed. Fresh owned-root and exhaustive-audit results must be
+produced again and their actual archived bytes reconciled before any
+mathematical action acceptance.

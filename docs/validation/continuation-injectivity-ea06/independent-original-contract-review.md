@@ -170,13 +170,36 @@ All Lean paths in this table are under
 | `PhysicalMaps.lean` | `da27456867d135c455ee289cc36234e637c61fb303e5488f734b137bdf737fd2` |
 | `Injectivity.lean` | `4849ee3f85b33bb68613632cda8f180786a7232d3776a09da81c1b278526d933` |
 | `ManifoldShiftIntegral.lean` | `38a72f3d8cf7b0658addfa1af2befa6bfb59b954d9ac36a3b8ce34010adc24b8` |
-| `PhaseKernel.lean` | `dd806293b0e49b122cb26788e18c207ff09304f25a64136d792571ac37ced6fc` |
-| `ReferenceDerivative.lean` | `6547d2f15be5be558aed25c83a4956a486c0b1dd8975a0f74b2d549e8c168fcc` |
+| `PhaseKernel.lean` | `7e9be697692cc50c417ba56de535cb049b56ec2a0fc748840e282c3af43f0ebe` |
+| `ReferenceDerivative.lean` | `b0362bcef2c7cfde5cc8003863ee0af826a10ef6ed6d7d15a068f5e1575ef6e1` |
 | `KernelPhase.lean` | `0d7b2f314b689e7c44796aa79e639fef2799f63a98497e6bff4de44ee8e9f5fb` |
-| `SameReference.lean` | `c30ddec1f8e41d951f185caf9e4d1972b6ededa488826725efe1167644ffd98c` |
+| `SameReference.lean` | `7d8b8c30ceaa5a49eaba537abfb29f8a96a55448238583e9edcf44c8e9ae0a5e` |
 | `RetainedInjectivity.lean` | `50aaf84bb4798b0590a03653eed4395994954a18e0f52e9ef8ada46b0a924186` |
-| `RetainedFamilies.lean` | `6471640497f5da1d3c21014de8044efec3b40bb484910737b67cca48478ea794` |
-| `Paper.lean` | `155fc1864c86a44b1a0797d62e0c6514716b1e950700c793a04be17e23859eb1` |
+| `RetainedFamilies.lean` | `96edf03684c5728e7172c61bb9cd1b6526aa8c9481eba7ef53df703f215afeb2` |
+| `Paper.lean` | `11823fc90d85d7f14b3fa43d5895917c13181f101c8eefe879787b377d82fe75` |
+
+### Reviewed elaboration repairs
+
+The source table includes the independently reviewed elaboration repairs:
+explicit product-model notation and namespace qualification; explicit strip
+interior and derivative-composition arguments; a local `T2Space` instance
+derived from the existing normed additive group; removal of an unused
+manifold assumption from the zero-diagonal derivative lemma; and a
+right-hand-side-only normalization rewrite that preserves the tangent
+vector `(1,0)`. The paper consumer also removes an unused-variable linter
+suppression. None of these repairs adds a mathematical premise or changes
+the original state, phase, sign, or conclusion.
+
+The final `RetainedFamilies` repair moves the already required
+`ProperSpace X` instance into the initial generic variable block, before
+`BreakingFrameFamily` is mentioned, and removes its later duplicate.
+The original frame-family type already requires that instance. The exact
+repaired source hash above was independently recomputed after recovery;
+its structure fields and theorem statements are otherwise unchanged.
+
+The exhaustive audit source remains frozen at SHA256
+`4d5293df3690dceea2fb50740698407f7fffd64c0e9f6307c57edefd38a3fd70`.
+Its eventual emitted types and definition bodies still require review.
 
 ### Exterior comparison and neck alignment
 
@@ -314,6 +337,34 @@ exterior neck alignment and uniqueness for the same normalized physical
 phase. No manuscript correction is indicated. The producer's existence,
 the original four blueprint prerequisites, and complete theorem/build
 acceptance remain separate obligations.
+
+## Current-main and recovery boundary
+
+The independent pre-reset input comparison against main
+`11cef0cf46c9ea1b5b8c2ec100265d55b6ea611f` covered all 3,089 transitive
+project sources outside the owned thirteen roots and seven original
+configuration, instruction and common-controller files. All 3,096 local
+SHA256 values and Git blobs matched independently fetched, untruncated
+remote trees. The exact input inventory SHA256 was
+`fa89430f2a98272338d9cb14cbad50138d3ecfe74e4205afa6e231621df8cb83`.
+This is a source-compatibility result; it does not authenticate a new runtime
+or establish compilation of the new owned modules.
+
+The entire `paper` tree is identical at baseline `3743428` and reviewed main
+`11cef0`: `85edb565b6aaf3b0ab24785e317ec7f807007a30`. The reviewed simplified
+manuscript has Git blob `4abf5fbc99229a6d8eac2d6201aad6423053d418`.
+Both root-tree entries and the untruncated six-entry paper tree were fetched
+again after the executor reset, confirming that the manuscript did not drift.
+No paper amendment is indicated for this injectivity deduction. This is not
+a validation of every still unfinished analytic construction in the paper.
+
+The executor reset destroyed the private compiler workspace. These review
+notes were restored from immutable source checkpoint
+`245043b7a7cc7283afcb0c0de755dade0d609230`, and the known reviewed source and
+manuscript updates were reapplied explicitly. The reset did not produce an
+audit or common-fresh result. The lost fourth diagnostic packet is not
+available for complete byte reconciliation. New fresh compiler and exhaustive
+audit evidence must be produced and independently checked before acceptance.
 
 ## Remaining review gates
 
