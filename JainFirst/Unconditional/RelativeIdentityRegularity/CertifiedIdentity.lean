@@ -70,6 +70,8 @@ local notation "Range" => StripLp (E := E) 4
 /-- Any fixed identity slice on the exact supplied weighted tube has the
 literal certified derivative.  Only continuity and the physical readout of
 that slice on its own open neighborhood are required. -/
+omit [FiniteDimensional ℝ B₀] [FiniteDimensional ℝ B₁]
+    [I₀.Boundaryless] [I₁.Boundaryless] [IsManifold I₀ ∞ N₀] [IsManifold I₁ ∞ N₁] in
 theorem identitySlice_fderiv_eq_certifiedLinearization
     (hZero : ∀ t x, A.hamiltonian (t,x) = 0)
     (C : CobordismFixedBoundarySpatialSectionData A T δ planes)
@@ -106,6 +108,8 @@ theorem identitySlice_fderiv_eq_certifiedLinearization
 
 /-- The certified ordinary regularity supplies surjectivity of the actual
 identity state slice, with no regularity assumption on the target. -/
+omit [FiniteDimensional ℝ B₀] [FiniteDimensional ℝ B₁]
+    [I₀.Boundaryless] [I₁.Boundaryless] [IsManifold I₀ ∞ N₀] [IsManifold I₁ ∞ N₁] in
 theorem identitySlice_surjective_of_certifiedLinearization
     (hZero : ∀ t x, A.hamiltonian (t,x) = 0)
     (C : CobordismFixedBoundarySpatialSectionData A T δ planes)
@@ -123,6 +127,8 @@ theorem identitySlice_surjective_of_certifiedLinearization
 /-- Restricting the local radius for the continuation coefficient
 construction keeps the original completed state space. Its explicit map
 and frame equalities recover the same certified derivative at zero. -/
+omit [FiniteDimensional ℝ B₀] [FiniteDimensional ℝ B₁]
+    [I₀.Boundaryless] [I₁.Boundaryless] [IsManifold I₀ ∞ N₀] [IsManifold I₁ ∞ N₁] in
 theorem identitySlice_fderiv_eq_certifiedLinearization_on_shrink
     (hZero : ∀ t x, A.hamiltonian (t,x) = 0)
     (C : CobordismFixedBoundarySpatialSectionData A T δ planes)
@@ -142,7 +148,15 @@ theorem identitySlice_fderiv_eq_certifiedLinearization_on_shrink
   filter_upwards [hIdentity b hCore,
     ae_restrict_mem (isOpen_Ioo.preimage continuous_snd).measurableSet] with z hId hz
   have hClosed : z ∈ closedStrip := ⟨hz.1.le,hz.2.le⟩
-  simpa only [C.S.shrink_map ρ hρ hρS hb.2,
+  have hMap : (C.S.shrink ρ hρ hρS).map b = C.S.map b :=
+    C.S.shrink_map ρ hρ hρS hb.2
+  have hResidual :
+      (continuationNativeResidual (ContinuationData.ofStripData A)
+        ((C.S.shrink ρ hρ hρS).map b) z : E) =
+      continuationNativeResidual (ContinuationData.ofStripData A) (C.S.map b) z :=
+    congrArg (fun v : C(ChordInterval × ChordInterval, M) ↦
+      (continuationNativeResidual (ContinuationData.ofStripData A) v z : E)) hMap
+  simpa only [hResidual,
     C.S.shrink_frame ρ hρ hρS hb.2 hClosed] using hId
 
 /-- The universal transfer conclusion for one retained original section:
@@ -160,6 +174,8 @@ def CertifiedIdentitySliceRegular
 
 /-- Construct the identity-slice transfer from the original ordinary
 operator and its known surjectivity. -/
+omit [FiniteDimensional ℝ B₀] [FiniteDimensional ℝ B₁]
+    [I₀.Boundaryless] [I₁.Boundaryless] [IsManifold I₀ ∞ N₀] [IsManifold I₁ ∞ N₁] in
 theorem certifiedIdentitySliceRegular_of_surjective
     (hZero : ∀ t x, A.hamiltonian (t,x) = 0)
     (C : CobordismFixedBoundarySpatialSectionData A T δ planes)

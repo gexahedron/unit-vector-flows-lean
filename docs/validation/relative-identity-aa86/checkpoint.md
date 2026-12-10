@@ -5,6 +5,31 @@ Base source: `30dfdad5fc88cc08436c3f1e4a98f24134aad287`.
 Branch: `codex/identity-face-regularity-20261210-aa86`.
 
 
+## Current v8 diagnostic repair checkpoint
+
+Run [48483109978](https://github.com/gexahedron/unit-vector-flows-lean/actions/runs/48483109978)
+finished against source 2e643d5d. All 64 bounded dependency roots and the full
+non-owned import boundary passed. Nine owned roots passed incrementally,
+two failed and four were blocked. The full fresh run and Audit did not run.
+The action remains Open. The authenticated v8-feedback packet and independent
+evidence review preserve those exact results; they do not accept this revision.
+
+The three independently reviewed source repairs now apply the existing tube-map
+equality explicitly to the homogeneous physical residual, remove six genuinely
+unused boundary instances from the first theorem and its direct signature
+cascade, and escape eleven named argument labels shadowed by local notation.
+The explicit mathematical statements, imports, limits and full original scope
+are retained. The active inventory remains 15 origins, 81 public heads, eleven
+expanded definition bodies and sixteen fresh roots including Audit. Only three
+implementation hashes change; the Audit and runtime verifier are byte-identical.
+See v8-diagnostic-repairs.md and JSON for exact sources and repair boundaries.
+
+The next run can reuse the v8 native checkpoint only through the same full
+archive, compiler, source and import admission. It adds no dependency scope.
+The repaired sources still require the complete fresh check and independent
+actual-transcript contract/evidence review. Earlier checkpoints below retain
+their historical pins and are superseded only where this section says so.
+
 ## Current v7 diagnostic repair checkpoint
 
 Run [48471044711](https://github.com/gexahedron/unit-vector-flows-lean/actions/runs/48471044711)

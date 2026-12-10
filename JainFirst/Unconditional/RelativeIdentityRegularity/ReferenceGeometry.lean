@@ -148,9 +148,9 @@ variable (C : CobordismFixedBoundarySpatialSectionData (F := Fr) A T δ
 
 /-- Restriction fixes both full endpoint paths, for every completed state. -/
 theorem certifiedReference_ends (b : StripW1p δ planes 4) (t : ChordInterval) :
-    SpatialStripTube.map (δ := δ) (planes := planes) (CertifiedReferenceReadout.restrictedTube (F := Fr) (C := C) (planes := planes) Q)
+    SpatialStripTube.map (δ := δ) («planes» := planes) (CertifiedReferenceReadout.restrictedTube (F := Fr) (C := C) («planes» := planes) Q)
         b (chordStart,t) = u₀ (chordStart,t) ∧
-      SpatialStripTube.map (δ := δ) (planes := planes) (CertifiedReferenceReadout.restrictedTube (F := Fr) (C := C) (planes := planes) Q)
+      SpatialStripTube.map (δ := δ) («planes» := planes) (CertifiedReferenceReadout.restrictedTube (F := Fr) (C := C) («planes» := planes) Q)
         b (chordFinish,t) = u₀ (chordFinish,t) := by
   constructor
   · rw [Q.restrictedTube.map_at_start, Q.restrictedTube_compactTube, C.compactTube_eq]
@@ -162,12 +162,12 @@ theorem certifiedReference_ends (b : StripW1p δ planes 4) (t : ChordInterval) :
 supports on the whole coordinate region, not only on its smooth core. -/
 theorem certifiedReference_sides (hδ : 0 ≤ δ)
     (b : StripW1p δ planes 4)
-    (hb : b ∈ SpatialStripTube.region (δ := δ) (planes := planes) (CertifiedReferenceReadout.restrictedTube (F := Fr) (C := C) (planes := planes) Q)) (s : ℝ) :
-    SpatialStripTube.map (δ := δ) (planes := planes) (CertifiedReferenceReadout.restrictedTube (F := Fr) (C := C) (planes := planes) Q)
+    (hb : b ∈ SpatialStripTube.region (δ := δ) («planes» := planes) (CertifiedReferenceReadout.restrictedTube (F := Fr) (C := C) («planes» := planes) Q)) (s : ℝ) :
+    SpatialStripTube.map (δ := δ) («planes» := planes) (CertifiedReferenceReadout.restrictedTube (F := Fr) (C := C) («planes» := planes) Q)
         b (stripParameter s,chordStart) ∈ range j₀ ∧
-      SpatialStripTube.map (δ := δ) (planes := planes) (CertifiedReferenceReadout.restrictedTube (F := Fr) (C := C) (planes := planes) Q)
+      SpatialStripTube.map (δ := δ) («planes» := planes) (CertifiedReferenceReadout.restrictedTube (F := Fr) (C := C) («planes» := planes) Q)
         b (stripParameter s,chordFinish) ∈ range j₁ := by
-  let S : SpatialStripTube I (M := M) δ planes := (CertifiedReferenceReadout.restrictedTube (F := Fr) (C := C) (planes := planes) Q)
+  let S : SpatialStripTube I (M := M) δ planes := (CertifiedReferenceReadout.restrictedTube (F := Fr) (C := C) («planes» := planes) Q)
   have hTube (z : Point) (v : E) :
       S.tube (z,v) = T.tube ((stripParameter z.1,chordParameter z.2),v) := by
     rw [← S.compactTube_pullback, Q.restrictedTube_compactTube, C.compactTube_eq]
