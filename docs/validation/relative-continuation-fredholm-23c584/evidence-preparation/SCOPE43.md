@@ -3,10 +3,14 @@
 This checkpoint adapts the already reviewed evidence receiver to the exact
 contribution and active audit at `03fc84347c80a231df976a1facc6b9eb23b0ff08`.
 The disabled request pins proof candidate
-`2f751fa5f75d315371247d351ab3a42b77b2ca91`. Its complete 50-path source inventory
+`f66bbe0ce2429ab27d00c86a27c86a46d8e9bf97`. Its complete 50-path source inventory
 is derived from the independently checked 6721 inventory, the single moving-cap
-repair, the exact 03fc scope extension, and the two 2f751 source repairs.
-A subsequent source repair requires an explicit new source binding.
+repair, the exact 03fc scope extension, the two 2f751 source repairs, and the final three RawEnds/Operator/Tail repairs.
+The complete 2f751-to-f66 comparison contains precisely those three Lean files
+and two provenance documents. The other 47 source/configuration/manifest pins
+remain identical. All three changed source bodies were fetched directly and
+their Git blob and SHA256 hashes independently recomputed. A subsequent source
+repair requires an explicit new source binding.
 
 The added implementation is
 `JainFirst.Unconditional.ContinuationIdentityFace.Selected`. The active audit
