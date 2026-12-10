@@ -107,6 +107,7 @@ theorem original_plane_probe_endpoint_ratios_from_growing_cuts
     have h := hAt.sub hCenter
     rw [sub_self] at h
     refine h.congr fun n ↦ ?_
+    dsimp only [Function.comp_apply]
     rw [← sub_div]
     congr 1
     abel
