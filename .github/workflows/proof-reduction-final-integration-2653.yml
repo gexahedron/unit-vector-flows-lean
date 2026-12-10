@@ -1,0 +1,33 @@
+name: Publish reviewed final proof integration 2653
+
+on:
+  push:
+    branches: [codex/proof-reduction-integration-20261210-2653]
+    paths:
+      - '.github/workflows/proof-reduction-final-integration-2653.yml'
+      - 'blueprint/evidence/proof-reduction-2653/final-integration-plan.json'
+
+permissions: {}
+
+concurrency:
+  group: proof-reduction-final-integration-2653
+  cancel-in-progress: false
+
+jobs:
+  generate-reviewed-files:
+    if: github.repository == 'gexahedron/unit-vector-flows-lean' && github.ref == 'refs/heads/codex/proof-reduction-integration-20261210-2653'
+    permissions:
+      contents: write
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+      PUBLICATION_PLAN_SHA256: 74e4f8b9b4bccb2d98f643d96fe7d20b2e4f072dfc3ea729f603444d5f967aea
+    steps:
+      - name: Check out the exact triggering commit
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+          persist-credentials: true
+      - name: Integrate the accepted peer status and publish exact reviewed outputs
+        run: python3 blueprint/evidence/proof-reduction-2653/publish_final_integration.py

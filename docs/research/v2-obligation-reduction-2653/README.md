@@ -1,6 +1,6 @@
-# Twenty-eight fewer unfinished obligations on the active proof route
+# Twenty-nine fewer unfinished obligations on the integrated proof route
 
-The active graph now has **770 actions: 615 Proved, 145 Open and 10 Conditional**. Its 2110 dependency arrows retain every remaining prerequisite of the same graph-theoretic target. Relative to the start of this audit, unfinished actions decrease from 183 to 155.
+The integrated graph now has **770 actions: 616 Proved, 144 Open and 10 Conditional**. Its 2110 dependency arrows retain every remaining prerequisite of the same graph-theoretic target. Relative to the start of this audit, unfinished actions decrease from 183 to 154. The mathematical simplifications account for 28 of those reductions; the accepted moving-track label proof in PR #182 accounts for the additional one.
 
 ## Accounting
 
@@ -10,12 +10,15 @@ The active graph now has **770 actions: 615 Proved, 145 Open and 10 Conditional*
 | Reconstructed reduction merged in PR #225 | 615 | 155 | 9 | 779 | 164 |
 | Parallel simplification and peer evidence, bb695709 | 615 | 146 | 10 | 771 | 156 |
 | This additional collar-parameter reduction | 615 | 145 | 10 | 770 | 155 |
+| Integrated peer proof, PR #182 at 7dc2df90 | 616 | 144 | 10 | 770 | 154 |
 
 PR #225 removed fourteen Open obligations and discharged five Conditional obligations. The [parallel simplification](../../../blueprint/evidence/native-proof-simplification-20261210/mathematics.md) subsequently retired eight more Open actions, including the positive-energy nonstationarity consequence reviewed here. That overlap is counted once. This final change adds the remaining collar-parameter retirement and the revised paper.
 
-The numerical Open count falls by 24, from 169 to 145. Of that change, **23 former Open obligations are eliminated or discharged**; one further action, `continuation-maps--breaking-value-uniqueness`, moved from Open to Conditional in the peer evidence update and remains unfinished. Together with the five discharged Conditional obligations, the genuine reduction in unfinished work is **28**. The final patch introduces no new Open action, unproved adapter or Lean source.
+The mathematical simplifications eliminate or discharge **23 former Open obligations and five former Conditional obligations**, giving 28 fewer unfinished actions. The separately accepted [PR #182](https://github.com/gexahedron/unit-vector-flows-lean/pull/182) proves `capped-weights--continuation-moving-track-labels`; its proof credit is preserved in the integration rather than attributed to this simplification. Thus **24 former Open obligations and five former Conditional obligations** have left the unfinished set, for a total reduction of **29**.
 
-The interrupted historical report used 172 Open / 11 Conditional. Three earlier Open-to-Conditional changes were already present in this audit's starting snapshot; they are preserved and are not credited as simplifications. The later Open-to-Conditional change in the table is likewise excluded from the 28-obligation reduction.
+The numerical Open count falls by 25, from 169 to 144. One further action, `continuation-maps--breaking-value-uniqueness`, moved from Open to Conditional in the peer evidence update and remains unfinished; that status transfer receives no completion credit. This integration preserves the accepted peer sources and evidence and introduces no additional Open action or unproved adapter.
+
+The interrupted historical report used 172 Open / 11 Conditional. Three earlier Open-to-Conditional changes were already present in this audit's starting snapshot; they are preserved and are not credited as simplifications. The later Open-to-Conditional change in the table is likewise excluded from both the 28-obligation simplification total and the 29-obligation integrated total.
 
 ## Two checked consequences, counted once
 
@@ -47,6 +50,6 @@ A possible further retirement of the disc-collar construction was also reviewed.
 
 The unchanged `blueprint/build.py` validates source fingerprints, exact active action contracts, final-proof reachability, DAG, mathematical references and frozen structure/layout, and regenerates the actual active HTML and SVG. Every surviving node position and existing surviving edge route, panel frame and viewport is preserved. Original retired records and all Lean sources remain available.
 
-This revision changes no Lean source, compiler configuration or validator. It reuses existing accepted strict proofs and their source identities; it does not claim a fresh whole-project kernel build or completion of the full Jain theorem.
+The simplification changes no Lean source, compiler configuration or validator. The integration preserves PR #182’s already accepted proof sources and evidence unchanged. It reuses existing accepted strict proofs and their source identities; it does not claim a fresh whole-project kernel build or completion of the full Jain theorem.
 
 Exact review and migration records are under `blueprint/evidence/proof-reduction-2653/`, with the generated migration receipt at `blueprint/evidence/v2-obligation-reduction-2653-migration.json`.
