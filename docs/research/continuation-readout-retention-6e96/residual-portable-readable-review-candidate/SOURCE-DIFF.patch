@@ -1,0 +1,38 @@
+--- reviewed/verify-hosted-residual-reader-readable-2a7ff96.py
++++ candidate/verify-hosted-residual-reader-readable-2321bd20-48545012182.py
+@@ -19,13 +19,13 @@
+ 
+ HERE = Path(__file__).resolve().parent
+ AUDIT_PARSER_SHA = 'd23ed60d7f0ca02d5b6d852864486f33f78fc869b0e415938dff23b0dc179d25'
+-PRODUCER = '3571ea2d62fa0b1fb2a0f9850890101c785cc851'
+-WORKFLOW_SHA = 'f3a3364103111793a0fa116e537fc399a6feb4a285a7fd91a2d80f93ee93ba2c'
+-RUN = 48524213011
++PRODUCER = 'eecf37fa07d6aae7489bfe2a2cd9237cc741f62c'
++WORKFLOW_SHA = '61ef3c3f1779e46863cce19ee97d2e60d89035b011d17bda3a116610e780c8d6'
++RUN = 48545012182
+ ABI = '46bc52e7df9951794fac271d46a5013a'
+ SOURCES = {
+     "JainFirst.Analysis.SpatialChartHamiltonianResidualCorrection": "9bf722dba2a4f24aaa0a551b9a096692b1f29944ae1a29b03b3f7182c980ba66",
+-    "JainFirst.Pairwise.NativeContinuationPreglueReadoutResidualBound": "34e4a9478a728c04354b123b8cdf80eebd41cc19627e949a0be40c52c428ae4e",
++    "JainFirst.Pairwise.NativeContinuationPreglueReadoutResidualBound": "28543e7d943377a45b724f55a79eddfca549304b4055f72e95e3c82b469303bb",
+     "JainFirst.Pairwise.NativeContinuationPreglueResidualReaderAudit": "76ca01da57db2f814cf4115df6df80b5995d517cabcb8e9c368b038ddf05c038"
+ }
+ CONTROLS = {
+@@ -70,7 +70,7 @@
+     packet, readable = args.packet, args.packet / 'readable'
+     require(sha(args.audit_parser.read_bytes()) == AUDIT_PARSER_SHA, 'Reviewed audit-record parser changed')
+     v = SimpleNamespace(
+-        REVIEWED_SOURCE_COMMIT='2a7ff96c61da7a23836c93b6dba507154f5fedbf',
++        REVIEWED_SOURCE_COMMIT='2321bd20c5d10aebd82d392cdb5025e122598e4d',
+         COMPILER='db7f559d05795e7af52e42bc966c90240a39dcb9712161c54c97afa546e20c00',
+         DRIVERS={p: h for p, h in CONTROLS.items() if p.startswith('tools/') or p.startswith('.github/')},
+         CONFIG={p: h for p, h in CONTROLS.items() if p in ('lean-toolchain', 'lakefile.toml', 'lake-manifest.json')},
+@@ -124,7 +124,7 @@
+     require(summary['plan'] == plan and plan['source_commit'] == v.REVIEWED_SOURCE_COMMIT and
+         plan['roots'] == sorted(expected_sources) and plan['audits'] == [audit] and plan['source_sha256'] == expected_sources and
+         plan['action'] == manifest['action'] and plan['whole_project'] is False, 'Plan/source scope differs')
+-    require(plan['base'] == plan['comparison_base'] == '823065e09d10b0251c770b0f399ce9424fd15f50', 'Reviewed comparison base differs')
++    require(plan['base'] == plan['comparison_base'] == '2a7ff96c61da7a23836c93b6dba507154f5fedbf', 'Reviewed comparison base differs')
+     require(summary['status'] == 'strict-roots-passed-review-required' and summary['exit_code'] == 0, 'Fresh gate did not pass')
+     require(summary['identity']['compiler_sha256'] == v.COMPILER and summary['identity']['configuration'] == v.CONFIG and
+         summary['identity']['platform'] == 'Linux' and summary['identity']['architecture'] == 'x86_64', 'Compiler/config identity differs')
