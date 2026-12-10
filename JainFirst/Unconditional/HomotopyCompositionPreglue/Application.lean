@@ -106,6 +106,14 @@ variable {V E Z : Type} [Fintype V] [Fintype E] [DecidableEq E]
   (W : NativeCylindricalTestWindow hR) (s : Finset E)
   (p b : HilbertParameters) (forward : Bool)
 
+-- Use the same native trace atlas as the accepted regularity producer.
+local instance compositionApplicationTraceAtlas :
+    ChartedSpace ((ℝ × ℝ) × ℝ) (cylindricalTrace hR) :=
+  cylindricalTraceSmoothAtlas hR (Fact.out (p := R < 1 / 8))
+local instance compositionApplicationTraceManifold :
+    IsManifold 𝓘(ℝ, (ℝ × ℝ) × ℝ) ∞ (cylindricalTrace hR) :=
+  cylindricalTraceSmoothAtlas_isManifold hR (Fact.out (p := R < 1 / 8))
+
 local notation "WB" => NativeCylindricalAdmissible.bufferedWindow W
 local notation "A" => retainedData hQ W p s b
 local notation "Track" =>
@@ -233,10 +241,12 @@ theorem exists_uniformSelectedPreglues_of_original_limits
   apply exists_uniformSelectedPreglues hQ W s p b forward Kleft Kright cLeft cRight
     leftGeometricIndex rightGeometricIndex he
   · intro x z
-    exact OriginalSelectedFibreInputs.finite hQ W s p b forward Kleft cLeft he δ
-      (leftGeometricIndex x z) (hLeft x z)
+    exact OriginalSelectedFibreInputs.finite (Z := Z) hQ W s p b forward Kleft cLeft he δ
+      (i := z) (o := x) (leftGeometricIndex x z) (hLeft x z)
   · intro y z
-    exact OriginalSelectedFibreInputs.finite hQ W s p b (!forward) Kright cRight he δ
+    exact OriginalSelectedFibreInputs.finite (Z := Z) hQ W s p b (!forward) Kright cRight he δ
+      (i := oppositeCompositionInput hQ W s p b forward y)
+      (o := oppositeCompositionOutput hQ W s p b forward z)
       (rightGeometricIndex y z) (hRight y z)
 
 end Selected

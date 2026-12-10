@@ -1,0 +1,85 @@
+{
+  "schema": "composition-application-canonical-atlas-finite-call-independent-review-v1",
+  "reviewer": "gap_audit",
+  "status": "Exact source patch and endpoint typing accepted; actual clean compiler/Audit execution remains pending.",
+  "base": {
+    "blob": "cce77658fae7cc8abd4d701748f769ea6e9f896b",
+    "sha256": "f820f29df8648ab9db15cf73990732bc9ec3130aff6f40e33bfbfcc374e39576"
+  },
+  "candidate": {
+    "bytes": 13459,
+    "sha256": "8d9e573818d09acd3257194f21c1cc1b026bf955e7f14b1e796fcb6213632591",
+    "git_blob": "315bd721b9e4b92b3f66d30fbf291e7b3b50df4c"
+  },
+  "source_lines": 254,
+  "exact_reconstruction": true,
+  "exact_diff": [
+    {
+      "old_line": 109,
+      "new_line": 109,
+      "removed": [],
+      "added": [
+        "-- Use the same native trace atlas as the accepted regularity producer.",
+        "local instance compositionApplicationTraceAtlas :",
+        "    ChartedSpace ((ℝ × ℝ) × ℝ) (cylindricalTrace hR) :=",
+        "  cylindricalTraceSmoothAtlas hR (Fact.out (p := R < 1 / 8))",
+        "local instance compositionApplicationTraceManifold :",
+        "    IsManifold 𝓘(ℝ, (ℝ × ℝ) × ℝ) ∞ (cylindricalTrace hR) :=",
+        "  cylindricalTraceSmoothAtlas_isManifold hR (Fact.out (p := R < 1 / 8))",
+        ""
+      ]
+    },
+    {
+      "old_line": 236,
+      "new_line": 244,
+      "removed": [
+        "    exact OriginalSelectedFibreInputs.finite hQ W s p b forward Kleft cLeft he δ",
+        "      (leftGeometricIndex x z) (hLeft x z)"
+      ],
+      "added": [
+        "    exact OriginalSelectedFibreInputs.finite (Z := Z) hQ W s p b forward Kleft cLeft he δ",
+        "      (i := z) (o := x) (leftGeometricIndex x z) (hLeft x z)"
+      ]
+    },
+    {
+      "old_line": 239,
+      "new_line": 247,
+      "removed": [
+        "    exact OriginalSelectedFibreInputs.finite hQ W s p b (!forward) Kright cRight he δ"
+      ],
+      "added": [
+        "    exact OriginalSelectedFibreInputs.finite (Z := Z) hQ W s p b (!forward) Kright cRight he δ",
+        "      (i := oppositeCompositionInput hQ W s p b forward y)",
+        "      (o := oppositeCompositionOutput hQ W s p b forward z)"
+      ]
+    }
+  ],
+  "typing_review": [
+    "The new local trace atlas and IsManifold instances use the existing cylindricalTraceSmoothAtlas and cylindricalTraceSmoothAtlas_isManifold at precisely hR and Fact.out (R < 1/8), within the original Selected scope. No new section variable or mathematical hypothesis is introduced. Their exact correspondence to the accepted original regularity producer is independently reviewed by paper_audit.",
+    "OriginalSelectedFibreInputs.finite has the existing implicit Z, i and o parameters. Passing Z explicitly retains the same original Banach parameter space already used by hLeft/hRight.",
+    "On the left, (i := z) and (o := x) are exactly the endpoints appearing in hLeft x z and the Left z x continuation carrier.",
+    "On the right, the explicitly supplied oppositeCompositionInput y and oppositeCompositionOutput z are exactly the terms already fixed in hRight y z. Their definitions are Subtype constructors with first components y.val and z.val respectively; hence the Native endpoints reduce definitionally to those of Right y z. No equality cast, replacement chord, chart, phase, index choice or extra condition is introduced.",
+    "Both leftGeometricIndex x z and rightGeometricIndex y z, their entire zero loci, and all hLeft/hRight arguments are unchanged. Public theorem/structure/field statement text is unchanged; the existing missing instance/inference is supplied from original data rather than assumed.",
+    "These two local instances may add actual-origin private/generated declarations. The existing exhaustive Audit and checker discover and verify them dynamically, so they require full body/axiom coverage but do not change the required 54-head public inventory."
+  ],
+  "source_anchor_updates": {
+    "OriginalSelectedFibreInputs": 183,
+    "exists_uniformSelectedPreglues_of_original_limits": 225
+  },
+  "unchanged": [
+    "Imports, quotPrecheck and all other compiler options.",
+    "All original families, selected members, parameters, weights, full chord paths, original upper/lower branes and geometric index functions.",
+    "All four existing Open supplier statements and the uniform full-carrier conclusion.",
+    "The number and identity of the 54 explicitly required public heads; exhaustive private/generated coverage remains mandatory."
+  ],
+  "evidence_boundary": {
+    "failed_hosted_source_head": "84e6e9a7c3827fd0b679ad7747b17f3314639f56",
+    "failed_log_blob": "955f105de5c323a2dd8682246e2416a3d4686f50",
+    "failed_diagnosis_blob": "eb8aa510b36a7eccb26af71cd74826e39316ae0f",
+    "Lean_processes_started_by_reviewer": 0,
+    "tests_started_by_reviewer": 0,
+    "proof_source_edits": false,
+    "repository_ref_edits": false,
+    "proof_acceptance": false
+  }
+}
