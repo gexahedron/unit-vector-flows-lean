@@ -199,7 +199,11 @@ theorem cylindrical_packed_mixed_wide_vacant_probe_limit
     change ‖(c n+1 • compactBoundaryPhysicalOffset top (x n-proj n))-c n‖ =
       dist (x n) (proj n)
     rw [add_sub_cancel_left,one_smul]
-    cases top <;> simp only [compactBoundaryPhysicalOffset,ite_false,ite_true,norm_neg,dist_eq_norm]
+    cases top
+    · change ‖x n-proj n‖ = dist (x n) (proj n)
+      exact (dist_eq_norm _ _).symm
+    · change ‖-(x n-proj n)‖ = dist (x n) (proj n)
+      rw [norm_neg,dist_eq_norm]
   have hLimit : Tendsto (fun n ↦ selectedBubbleWindowMap u (P.subsequence ∘ sel) (s ∘ sel) n
       (boundarySourceAffine top q (z n))) atTop (𝓝 (P.map parent zParent)) := by
     refine tendsto_def.2 ?_

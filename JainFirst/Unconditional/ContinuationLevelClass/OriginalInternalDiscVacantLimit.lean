@@ -197,7 +197,11 @@ theorem cylindrical_actual_packed_disc_vacant_probe_limit
     change ‖(c n+1 • compactBoundaryPhysicalOffset top
       (x n-P.center inner (sel n)))-c n‖ = dist (x n) (P.center inner (sel n))
     rw [add_sub_cancel_left,one_smul]
-    cases top <;> simp only [compactBoundaryPhysicalOffset,ite_false,ite_true,norm_neg,dist_eq_norm]
+    cases top
+    · change ‖x n - P.center inner (sel n)‖ = dist (x n) (P.center inner (sel n))
+      exact (dist_eq_norm _ _).symm
+    · change ‖-(x n - P.center inner (sel n))‖ = dist (x n) (P.center inner (sel n))
+      rw [norm_neg, dist_eq_norm]
   have hLimit : Tendsto (fun n ↦ selectedBubbleWindowMap u (P.subsequence ∘ sel) (shift ∘ sel) n
       (boundarySourceAffine top (p root) (z n))) atTop (𝓝 (P.map outer zParent)) := by
     refine tendsto_def.2 ?_
