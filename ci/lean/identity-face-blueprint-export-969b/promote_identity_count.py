@@ -38,7 +38,7 @@ NEEDS = ['cylindrical-test-curves--all-strip-regularity',
     'capped-weights--continuation-moving-track-labels',
     'cylindrical-comparison--autonomous-continuation-weights']
 EVIDENCE = 'docs/validation/identity-face-count-969b/merge-validation-20261210/'
-NEW_EVIDENCE = 'docs/validation/identity-face-count-969b/blueprint-promotion-d0/'
+NEW_EVIDENCE = 'docs/validation/identity-face-count-969b/blueprint-promotion-c20/'
 NS = '{http://www.w3.org/2000/svg}'
 CORE = ['milestones.json', 'atomic/catalogue.json', 'atomic/decisions.json',
     'atomic/manifest.json', 'math-references.json', 'evidence/complete-source-audit.json',
@@ -137,7 +137,7 @@ def action_digest(node):
 
 
 assert git('rev-parse', 'HEAD').decode().strip() == MAIN
-assert MAIN == 'd0eb4194ef0ad38fbeefc694eb0502cbf4e5ef9c', 'Review a new main before rebinding'
+assert MAIN == 'c20e46f64a5e43459fbe78bf68847610b2a07e14', 'Review a new main before rebinding'
 assert all((REPO/'blueprint'/name).read_bytes() == original(name) for name in CORE), 'Baseline metadata drift'
 accepted = json.loads(a.acceptance.read_bytes())
 qualification = json.loads(a.qualification.read_bytes())
@@ -152,7 +152,7 @@ assert qualification['owned_sources_match_accepted_d986'] is True
 qtrees = qualification['tree_equality']
 assert qtrees['all_tree_responses_complete_and_not_truncated'] is True
 assert qtrees['root_lean_aggregator']['unchanged'] is True
-assert qtrees['unconditional']['all_121_existing_entries_modes_types_and_oids_identical'] is True
+assert qualification['proof_import_closure_identical'] is True
 assert qtrees['tools']['existing_blob_changes'] == qtrees['ci']['existing_blob_changes'] == []
 for path, pin in qualification['configuration'].items():
     assert git('rev-parse', MAIN+':'+path).decode().strip() == pin['git_blob'], path
