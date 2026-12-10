@@ -1,0 +1,105 @@
+{
+  "schema": "jain-independent-main-contract-preservation-review-v1",
+  "reviewer": "/root/final_review",
+  "scope": "Read-only target-contract and active-node preservation review; this does not establish Lean compilation, artifact authenticity, or mathematical acceptance.",
+  "upstream_commit": "d855dd8be64e623de20c7cb925f95946f21bb452",
+  "candidate_commit": "ab2d84cb3a3ded22d2d05b51c398ae139c0de334",
+  "original_contract_commit": "84fe85a96c4bd38ac53fa432f9518a33a140c968",
+  "inputs": {
+    "blueprint/milestones.json": {
+      "bytes": 1953844,
+      "sha256": "3edbcc8c0b9252545ed759b32d11d7c57b13908e037a885e157fffb2fa109258"
+    },
+    "blueprint/math-references.json": {
+      "bytes": 308543,
+      "sha256": "0449736d9cf0eebf8397037f4c4abcb89e3eaa3be03e3e1099ac4ad4da77cbe8"
+    },
+    "paper/v2_simplified_main/s2_flows_bridgeless_graphs.tex": {
+      "bytes": 151859,
+      "sha256": "63c5fdce4fa3d0c79533dab36b26072ad22fa229257c98acdb7dcdda53d7ab66"
+    }
+  },
+  "target": {
+    "id": "cylindrical-continuation-energy",
+    "status": "open",
+    "entire_original_node_structurally_identical": true,
+    "changed_original_fields": [],
+    "statement": "Every required actual cylindrical continuation strip of degree ℓ satisfies E ≤ 2πℓ + C with one constant independent of the round-trip neck length.",
+    "assumptions": "Use the same full actual strip, degree, endpoint caps, collared class and continuation datum throughout. The geometric collar bound and the analytic end/curvature correction must both be uniform for every required neck length.",
+    "needs": [
+      "cylindrical-continuation-energy--equal-end-area-degree",
+      "cylindrical-continuation-energy--endpoint-area-bound",
+      "long-neck-collar-bound",
+      "continuation-energy-identity",
+      "cylindrical-continuation-energy--analytic-correction-bound"
+    ]
+  },
+  "prerequisites": [
+    {
+      "id": "cylindrical-continuation-energy--equal-end-area-degree",
+      "status": "proved",
+      "changed_contract_fields": []
+    },
+    {
+      "id": "cylindrical-continuation-energy--endpoint-area-bound",
+      "status": "proved",
+      "changed_contract_fields": []
+    },
+    {
+      "id": "long-neck-collar-bound",
+      "status": "proved",
+      "changed_contract_fields": []
+    },
+    {
+      "id": "continuation-energy-identity",
+      "status": "proved",
+      "changed_contract_fields": []
+    },
+    {
+      "id": "cylindrical-continuation-energy--analytic-correction-bound",
+      "status": "proved",
+      "changed_contract_fields": []
+    }
+  ],
+  "active_graph_delta_from_candidate": {
+    "local_count": 771,
+    "remote_count": 762,
+    "removed": [
+      "face-pregluing--disc-corrections",
+      "uniform-right-inverse",
+      "collar-coverage--disc-recovery-smoothing",
+      "collar-coverage--disc-native-continuity",
+      "continuation-homotopies--parameter-fixed-index-energy",
+      "continuation-homotopies--parameter-compactification",
+      "collar-coverage--disc-collar-parameter-limit",
+      "continuation-analysis--parameter-chart-cover",
+      "continuation-homotopies--composition-total-energy"
+    ],
+    "added": []
+  },
+  "paper_integration": {
+    "main_manuscript": {
+      "author": "AI-Slop (communicated by Nikolay Ulyanov)",
+      "title": "Graph Puzzles II.2-preview: S²-flows on bridgeless graphs (unfurled edition)",
+      "edition": "Manuscript revision 46, including the designated boundary count, common disc-class threshold and relative homotopy clarifications of 10 December 2026",
+      "path": "paper/v2_simplified_main/s2_flows_bridgeless_graphs.pdf",
+      "pages": 54,
+      "sha256": "bf128505b1c860bb034d65a3a11ada7b6ab01a3467cea9053d56a99da4579a0f",
+      "tex": "paper/v2_simplified_main/s2_flows_bridgeless_graphs.tex",
+      "texSha256": "63c5fdce4fa3d0c79533dab36b26072ad22fa229257c98acdb7dcdda53d7ab66",
+      "linkType": "none"
+    },
+    "main_preserves_formal_sign_dictionary": false,
+    "finding": "The upstream Hamiltonian convention remains iota_XH omega = -dH, and the next sentence has been revised to 'The Floer cochain space'. The four-line formal-development dictionary added on this candidate is absent upstream.",
+    "required_resolution": "Preserve all upstream revision-46 text and insert the candidate dictionary immediately after the Hamiltonian/Floer-equation display: formal iota_XK omega = dK, K = -H, with formal input at the positive end and output at the negative end. Rebuild the resulting PDF and revalidate reference searches before updating source hashes.",
+    "prior_reference_review_applies_to_pdf_sha256": "4d47f98f42866d023c5257a9f643c175faea0c9d89d72be70e590d7fd5964a1f",
+    "prior_reference_review_applies_to_new_upstream_pdf": false
+  },
+  "integration_constraints": [
+    "Preserve all latest-main active-node removals; do not reintroduce the nine removed IDs listed in this report.",
+    "Preserve all five original prerequisite edges and original hypotheses; only promote the target after successful fresh owned-root and complete actual-type/body acceptance.",
+    "Do not infer the complete source delta from the GitHub comparison endpoint, whose response reached its 300-file limit.",
+    "This report does not certify unchanged dependency inputs: an independent complete tree or targeted-input comparison is still required."
+  ],
+  "verdict": "PASS for original target/prerequisite contract preservation; manuscript merge and final evidence acceptance remain pending."
+}

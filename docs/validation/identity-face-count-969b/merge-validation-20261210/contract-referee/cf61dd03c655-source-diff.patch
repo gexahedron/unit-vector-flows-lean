@@ -1,0 +1,72 @@
+diff --git a/JainFirst/Unconditional/ContinuationIdentityFace/ExactConjugacy.lean b/JainFirst/Unconditional/ContinuationIdentityFace/ExactConjugacy.lean
+index ebf0a14f0..326cae959 100644
+--- a/JainFirst/Unconditional/ContinuationIdentityFace/ExactConjugacy.lean
++++ b/JainFirst/Unconditional/ContinuationIdentityFace/ExactConjugacy.lean
+@@ -2,6 +2,9 @@ module
+ 
+ public import JainFirst.Unconditional.ContinuationIdentityFace.FrameGauge
+ public import JainFirst.Unconditional.CylindricalRegularity.Conjugacy.SelectionTube
++import all Mathlib.Basic.Real.Basic
++import all Mathlib.Geometry.Manifold.IsManifold.Basic
++import all JainFirst.Pairwise.CobordismFixedBoundaryRetraction
+ 
+ /-!
+ # Exact first-jet conjugacy of two physical zero-neck charts
+@@ -61,7 +64,7 @@ private theorem exists_smooth_pointJet (z : Point) (v : E × E × E) :
+   have hη : ContDiff ℝ ∞ η :=
+     contDiff_const.add (L.contDiff.comp (contDiff_id.sub contDiff_const))
+   have hd : HasFDerivAt η L z := by
+-    simpa only [η, ContinuousLinearMap.comp_id] using
++    simpa only [η, Function.comp_apply, id_eq, ContinuousLinearMap.comp_id] using
+       (L.hasFDerivAt.comp z ((hasFDerivAt_id z).sub_const z)).const_add v.1
+   refine ⟨η, hη, ?_⟩
+   rw [pointJet, hd.fderiv]
+@@ -113,17 +116,19 @@ private theorem selectionTube_ambientResidual_zero
+     have hd := fderiv_tube_section_apply (τ := selectionTube T)
+       (y := fun _ : Point ↦ (0 : E)) hτ (differentiableAt_const _) v
+     rw [hmap] at hd
+-    simp only [fderiv_const, ContinuousLinearMap.zero_apply, map_zero, add_zero] at hd
+-    have hp := mfderiv_comp_apply z (i.contMDiff.mdifferentiableAt (by simp))
+-      (((u.smooth z hzc).contMDiffAt hn).mdifferentiableAt (by simp)) v
++    simp only [fderiv_const, zero_apply, map_zero, add_zero] at hd
++    have hp := mfderiv_comp z (i.contMDiff.mdifferentiableAt (by simp))
++      (((u.smooth z hzc).contMDiffAt hn).mdifferentiableAt (by simp))
+     rw [mfderiv_eq_fderiv] at hp
+-    exact hd.symm.trans hp
++    exact hd.symm.trans (DFunLike.congr_fun hp v)
+   have hEq := u.equation z hz
+   rw [stripTimeDerivative,
+     show (fun x ↦ A.hamiltonian (z.2, x)) = fun _ ↦ 0 from funext (hZero z.2),
+     SmoothTwoForm.hamiltonianVectorField_const, Pi.zero_apply, sub_zero] at hEq
+   simp only [tubeAmbientResidual, Prod.fst_zero, Prod.snd_zero, map_zero, add_zero]
+-  rw [selectionTube_zero, hD, hD, hJt, ← map_add, hEq, map_zero]
++  rw [selectionTube_zero, hD, hD, hJt]
++  simpa only [map_add, map_zero] using
++    congrArg (mfderiv I 𝓘(ℝ, W) i (stripMap u.map z)) hEq
+ 
+ variable {P Q : Bool → ℝ → Submodule ℝ E}
+   (C : CobordismFixedBoundarySpatialSectionData A T δ P)
+@@ -212,10 +217,12 @@ theorem centreSymbols_intertwine_ambientFrameGauge
+     simp only [LinearMap.mem_range, ContinuousLinearMap.coe_coe]
+     constructor
+     · rintro ⟨a, rfl⟩
+-      refine ⟨(F.frame _).symm (G.frame _ a), ?_⟩
++      refine ⟨(F.frame (stripParameter z.1, chordParameter z.2)).symm
++        (G.frame (stripParameter z.1, chordParameter z.2) a), ?_⟩
+       rw [F.matrix_eq, ContinuousLinearEquiv.apply_symm_apply, G.matrix_eq]
+     · rintro ⟨a, rfl⟩
+-      refine ⟨(G.frame _).symm (F.frame _ a), ?_⟩
++      refine ⟨(G.frame (stripParameter z.1, chordParameter z.2)).symm
++        (F.frame (stripParameter z.1, chordParameter z.2) a), ?_⟩
+       rw [G.matrix_eq, ContinuousLinearEquiv.apply_symm_apply, F.matrix_eq]
+   have hMap : (fun w : Point ↦ selectionTube T' (w, (0 : E))) =ᶠ[𝓝 z]
+       fun w ↦ selectionTube T (w, (0 : E)) :=
+@@ -224,6 +231,8 @@ theorem centreSymbols_intertwine_ambientFrameGauge
+       fun w ↦ vertical (selectionTube T) w 0 (η w) := by
+     apply Eventually.of_forall
+     intro w
++    change vertical (selectionTube T') w 0 (ζ w) =
++      vertical (selectionTube T) w 0 (η w)
+     rw [vertical_selectionTube_zero, vertical_selectionTube_zero]
+     simp only [ζ, ambientFrameGauge_apply, G.matrix_eq,
+       ContinuousLinearEquiv.apply_symm_apply, F.matrix_eq]

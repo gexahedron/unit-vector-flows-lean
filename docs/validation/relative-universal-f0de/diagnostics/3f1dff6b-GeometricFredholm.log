@@ -1,0 +1,128 @@
+/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/JainFirst/Unconditional/RelativeContinuationUniversal/GeometricFredholm.lean:182:4: error: Tactic `apply` failed: could not unify the conclusion of `isFredholm_of_coprod_finiteDimensional ?m.1126
+  (Bparam ∘SL ContinuousLinearMap.inl ℝ ℝ (↥Λ × ↥Λ))`
+  ContinuousLinearMap.IsFredholm ?m.1126
+with the goal
+  L.IsFredholm
+
+Note: The full type of `isFredholm_of_coprod_finiteDimensional ?m.1126
+  (Bparam ∘SL ContinuousLinearMap.inl ℝ ℝ (↥Λ × ↥Λ))` is
+  (ContinuousLinearMap.coprod ?m.1126 (Bparam ∘SL ContinuousLinearMap.inl ℝ ℝ (↥Λ × ↥Λ))).IsFredholm →
+    ContinuousLinearMap.IsFredholm ?m.1126
+
+V E : Type
+inst✝⁶ : Fintype V
+inst✝⁵ : Fintype E
+inst✝⁴ : DecidableEq E
+G : Graph V E
+φ : (v : V) → Fin 3 ≃ G.Incident v
+edge : E
+Jref : SmoothAlmostComplexStructure (sphereProductModel (Dart E)) (Dart E → ↑UnitSphere)
+hRef : (sphereProductForm (Dart E)).Compatible Jref
+upper : Finset E × Bool → SmoothAlmostComplexStructure (sphereProductModel (Dart E)) (Dart E → ↑UnitSphere)
+hUpper : ∀ (i : Finset E × Bool), (sphereProductForm (Dart E)).Compatible (upper i)
+R : ℝ
+hR : 0 < R
+inst✝³ : Fact (R < 1 / 8)
+a : Dart E → Vec3
+U : Set (Dart E → ↑UnitSphere)
+Q : EndFamily hRef upper hUpper a U
+hQ : EndMembers G φ edge hRef upper hUpper hR a U Q
+W : NativeCylindricalTestWindow hR
+s : Finset E
+p b : ↥Λ
+forward : Bool
+Kfirst : Family G φ edge hRef upper hUpper hR WB s a Datum forward
+Ksecond : Family G φ edge hRef upper hUpper hR WB s a Datum !forward
+bfirst bsecond : ↥Λ
+δ : ℝ
+planes : Bool → ℝ → Submodule ℝ ((ℂ × R² × R²) × (RD → R²))
+S : SpatialStripTube Iedge δ planes
+p₀ : ℝ × ↥Λ × ↥Λ
+input output :
+  HamiltonianChord Datum
+    (NativeCylindricalSelectedComparison.movingLowerTrack G edge hRef upper hUpper WB a forward chordStart)
+    (upperBrane edge hR s).support
+u :
+  ContinuationStrip (translatedData Kfirst.family Ksecond.family bfirst bsecond p₀.1 p₀.2)
+    (lowerTrack G edge hRef upper hUpper WB a forward p₀.1) (fun x => (upperBrane edge hR s).support) ↑input ↑output
+hMap : S.map 0 = u.map
+Z : Type
+inst✝² : NormedAddCommGroup Z
+inst✝¹ : NormedSpace ℝ Z
+inst✝ : ProperSpace Z
+background : ℝ × ℝ →ᵇ Z
+CoeffDomain : Set Z
+hDomain : IsOpen[PseudoMetricSpace.toUniformSpace.toTopologicalSpace] CoeffDomain
+Gcoef : (ℝ × ↥Λ × ↥Λ) × Z × (ℂ × R² × R²) × (RD → R²) → (ℂ × R² × R²) × (RD → R²) →L[ℝ] (ℂ × R² × R²) × (RD → R²)
+Fcoef : (ℝ × ↥Λ × ↥Λ) × Z × (ℂ × R² × R²) × (RD → R²) → (ℂ × R² × R²) × (RD → R²)
+hGcoef : ContDiffOn ℝ ∞ Gcoef (univ ×ˢ CoeffDomain ×ˢ ball 0 S.radius)
+hFcoef : ContDiffOn ℝ ∞ Fcoef (univ ×ˢ CoeffDomain ×ˢ ball 0 S.radius)
+hBg : background ∈ boundedCompositionDomain CoeffDomain
+hGnative :
+  ∀ q ∈ movingNeckNeighborhood p₀.1,
+    ∀ z ∈ openStrip,
+      ∀ x ∈ ball 0 S.radius,
+        Gcoef (q, background z, x) =
+          (relativeMovingTube WB forward S p₀.1 q.1).continuationPrincipalInFrame
+            (translatedData Kfirst.family Ksecond.family bfirst bsecond q.1 q.2) z x
+hFnative :
+  ∀ q ∈ movingNeckNeighborhood p₀.1,
+    ∀ z ∈ openStrip,
+      ∀ x ∈ ball 0 S.radius,
+        Fcoef (q, background z, x) =
+          (relativeMovingTube WB forward S p₀.1 q.1).continuationZerothResidualInFrame
+            (translatedData Kfirst.family Ksecond.family bfirst bsecond q.1 q.2) z x
+hT : 0 < p₀.1
+hGeo :
+  let Ψ := S.spatialRelativeSection background CoeffDomain hDomain p₀ Gcoef Fcoef hGcoef hFcoef (|p₀.1| + 3);
+  (fderiv ℝ (fun q => Ψ (q.1, q.2, p₀.2)) (0, p₀.1)).IsFredholm
+L : ↥(StripW1p δ planes 4) →L[ℝ] ↥(StripLp 4) :=
+  S.spatialLinearization background CoeffDomain hDomain (fun x => Gcoef (p₀, x)) (fun x => Fcoef (p₀, x)) ⋯ ⋯
+Bparam : ℝ × ↥Λ × ↥Λ →L[ℝ] ↥(StripLp 4)
+_hTotal :
+  HasFDerivAt (S.spatialRelativeSection background CoeffDomain hDomain p₀ Gcoef Fcoef hGcoef hFcoef (|p₀.1| + 3))
+    ((S.spatialLinearization background CoeffDomain hDomain (fun x => Gcoef (p₀, x)) (fun x => Fcoef (p₀, x)) ⋯
+          ⋯).coprod
+      Bparam)
+    (0, p₀)
+hGeometric :
+  HasFDerivAt
+    (fun q =>
+      S.spatialRelativeSection background CoeffDomain hDomain p₀ Gcoef Fcoef hGcoef hFcoef (|p₀.1| + 3)
+        (q.1, q.2, p₀.2))
+    ((S.spatialLinearization background CoeffDomain hDomain (fun x => Gcoef (p₀, x)) (fun x => Fcoef (p₀, x)) ⋯
+          ⋯).coprod
+      (Bparam ∘SL ContinuousLinearMap.inl ℝ ℝ (↥Λ × ↥Λ)))
+    (0, p₀.1)
+_hNeckReadout :
+  ∀ (r : ℝ),
+    ↑↑(Bparam (r, 0)) =ᵐ[volume.restrict openStrip] fun z =>
+      Real.exp (δ * |z.1|) •
+        (fderiv ℝ
+            (fun q =>
+              ((relativeMovingTube WB forward S p₀.1 q.1).frame 0 z)
+                (continuationNativeResidual (translatedData Kfirst.family Ksecond.family bfirst bsecond q.1 q.2)
+                  ((relativeMovingTube WB forward S p₀.1 q.1).map 0) z))
+            p₀)
+          (r, 0)
+⊢ L.IsFredholm
+/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/JainFirst/Unconditional/RelativeContinuationUniversal/GeometricFredholm.lean:182:49: error: Application type mismatch: The argument
+  L
+has type
+  @ContinuousLinearMap ℝ ℝ Real.semiring Real.semiring (RingHom.id ℝ) (↥(StripW1p δ planes 4))
+    instTopologicalSpaceSubtype (StripW1p δ planes 4).addCommMonoid (↥(StripLp 4))
+    PseudoMetricSpace.toUniformSpace.toTopologicalSpace (AddSubmonoidClass.toAddCommMonoid (StripLp 4))
+    (StripW1p δ planes 4).module Lp.instModule
+but is expected to have type
+  @ContinuousLinearMap ℝ ℝ Real.semiring Real.semiring (RingHom.id ℝ) ?m.1116
+    PseudoMetricSpace.toUniformSpace.toTopologicalSpace NormedAddCommGroup.toAddCommGroup.toAddCommMonoid (↥(StripLp 4))
+    PseudoMetricSpace.toUniformSpace.toTopologicalSpace Lp.instNormedAddCommGroup.toAddCommMonoid NormedSpace.toModule
+    Lp.instNormedSpace.toModule
+in the application
+  isFredholm_of_coprod_finiteDimensional L
+
+Note: The following definitions were not unfolded because their definition is not exposed:
+  Complex.mulAux ↦ 12
+  Real.instOne ↦ 1
+  Real.instAdd ↦ 21
+  Real.instZero ↦ 16
