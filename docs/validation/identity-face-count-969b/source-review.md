@@ -72,7 +72,7 @@ All files below are under `JainFirst/Unconditional/ContinuationIdentityFace/`. T
 | `SameCompactTube.lean` | `77d5336f285cd80bcd43afef0f14d89770d38555` | 4 |
 | `RetainedComparison.lean` | `cb7ccd7244b30dfc4fe608c680321d3a48f8c1cf` | 3 |
 | `NativeWeight.lean` | `cca80c25fe5fa414f85b7ab56ff84833f4ccb444` | 3 |
-| `NativeCount.lean` | `3927f2c424e8084e57d3eea2dd86c86d12dd4f12` | 21 |
+| `NativeCount.lean` | `14142d052a48b7c572100796a52995dae3f6cc80` | 21 |
 | `Audit.lean` | `024fe3c1852e87885e00896a1ae5ae61d03ed17a` | audit |
 
 The manifest is `ci/lean/contributions/identity-face-count-20261210-969b.json`: 12 implementation roots and one audit, for exactly the claimed action. The checked source inventory is 70 distinct public heads: 64 theorems and six definitions. The four direct selector theorems are included.

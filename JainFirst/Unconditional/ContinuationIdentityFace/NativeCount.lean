@@ -34,6 +34,7 @@ open JainFirst.Pairwise.GraphCoefficients.NativeVertexSupport
 open JainFirst.Pairwise.CylindricalGraphBraneAttachment
 open JainFirst.Pairwise.CylindricalGraphFredholm
 open JainFirst.Pairwise.NativeCylindricalSelectedComparison
+open JainFirst.Pairwise.NativeCylindricalMemberCapAssembly
 open JainFirst.Pairwise.NativeRelativeContinuationMoving
 open JainFirst.Unconditional.CylindricalEndData
 open JainFirst.Unconditional.CylindricalEndData.Boundary
