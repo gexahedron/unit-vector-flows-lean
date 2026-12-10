@@ -216,8 +216,12 @@ theorem exists_original_native_interior_neck_whole_mark_control
   have hBound := (hArea hV hv (fun z hz ↦ ⟨hWide hz,hVA (hWide hz)⟩)
     (fun _ hz ↦ hvK (hWide hz)) (fun _ hz ↦ hEq _ (hWide hz)) hInt).2
   have hSmall : (∫ z in T, boundaryAreaDensity ΩU w univ z) < δ := by
-    rw [setIntegral_congr_fun (isCompact_setOf_le_norm_sub_le _ _ _).measurableSet hAreaEq]
-    exact hBound.trans_lt (by simpa only [mul_comm C] using (lt_div_iff₀ hC).1 hMass)
+    have hIntegral : (∫ z in T, boundaryAreaDensity ΩU w univ z) =
+        ∫ z in T, boundaryAreaDensity Ω (fixedPhysicalGraph v ∘ L) univ z :=
+      setIntegral_congr_fun
+        (show MeasurableSet T from (isCompact_setOf_le_norm_sub_le _ _ _).measurableSet) hAreaEq
+    exact hIntegral.trans_lt
+      (hBound.trans_lt (by simpa only [mul_comm C] using (lt_div_iff₀ hC).1 hMass))
   have hAnchorSite : c+(b:ℂ) ∈ S := by
     change a ≤ ‖c+(b:ℂ)-c‖ ∧ ‖c+(b:ℂ)-c‖ ≤ b
     simp only [add_sub_cancel_left,norm_real,Real.norm_eq_abs,abs_of_pos (ha.trans_le hab)]

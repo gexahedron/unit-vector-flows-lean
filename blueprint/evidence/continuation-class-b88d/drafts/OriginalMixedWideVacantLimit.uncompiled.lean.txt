@@ -21,7 +21,7 @@ open scoped ContDiff Manifold Topology
 
 namespace JainFirst.Unconditional.ContinuationBubbles
 
-open Floer ContinuationRemovable StableExtraction StripCompactness
+open Floer ContinuationRemovable StableExtraction StripCompactness ContinuationCentralSmallEnergy
 
 set_option autoImplicit false
 set_option quotPrecheck false
@@ -164,11 +164,13 @@ theorem cylindrical_packed_mixed_wide_vacant_probe_limit
       Complex.ofReal_zero,mul_zero] using hh
   have hDeltaRate : Tendsto (fun n ↦ dist (proj n) (P.center inner (sel n))/r n)
       atTop (𝓝 0) := by
+    have hAbs (n : ℕ) : |r n| = r n := abs_of_nonneg dist_nonneg
     simpa only [norm_zero,norm_div,Complex.norm_real,Real.norm_eq_abs,
-      r,abs_of_nonneg dist_nonneg,dist_eq_norm] using hDrift.norm
+      hAbs,dist_eq_norm] using hDrift.norm
   have hDelta : ∀ᶠ n in atTop,dist (proj n) (P.center inner (sel n)) < r n/2 := by
     filter_upwards [hPos,hDeltaRate.eventually (Iio_mem_nhds (by norm_num : (0:ℝ) < 1/2))]
       with n hn hRate
+    change 0 < r n at hn
     have hh := (div_lt_iff₀ hn).1 hRate
     nlinarith
   have hBounds : ∀ᶠ n in atTop,
@@ -191,9 +193,9 @@ theorem cylindrical_packed_mixed_wide_vacant_probe_limit
     cases top
     · change 0 ≤ (c n+1 • (x n-proj n)).im
       simpa only [one_smul,Complex.add_im,hcR,Complex.sub_im,
-        hProjEdge,sub_zero,zero_add] using hxI.1
+        hProjEdge,Bool.false_eq_true,ite_false,sub_zero,zero_add] using hxI.1
     · change 0 ≤ (c n+1 • (-(x n-proj n))).im
-      simp only [one_smul,Complex.add_im,hcR,Complex.neg_im,Complex.sub_im,hProjEdge,zero_add]
+      simp only [one_smul,Complex.add_im,hcR,Complex.neg_im,Complex.sub_im,hProjEdge,ite_true,zero_add]
       linarith [hxI.2]
   have hNorm (n : ℕ) : ‖z n-c n‖ = dist (x n) (proj n) := by
     change ‖(c n+1 • compactBoundaryPhysicalOffset top (x n-proj n))-c n‖ =
@@ -215,15 +217,16 @@ theorem cylindrical_packed_mixed_wide_vacant_probe_limit
     have hBelow : ∀ᶠ n in atTop,B.width k.castSucc (τ n)*A ≤ r n/2 := by
       have h0 : Tendsto (fun n ↦ (B.width k.castSucc (τ n)/r n)*(2*A))
           atTop (𝓝 0) := by
-        simpa only [zero_mul] using hLow.mul_const (2*A)
+        simpa only [zero_mul,r,sel,Function.comp_apply] using hLow.mul_const (2*A)
       filter_upwards [hPos,h0.eventually (Iio_mem_nhds zero_lt_one)] with n hn hRate
+      change 0 < r n at hn
       rw [show (B.width k.castSucc (τ n)/r n)*(2*A) =
         (2*(B.width k.castSucc (τ n)*A))/r n by ring] at hRate
       have hh := (div_lt_iff₀ hn).1 hRate
       nlinarith
     have hAbove : ∀ᶠ n in atTop,(3/2)*r n ≤ B.width k.succ (τ n)*b := by
       have h0 : Tendsto (fun n ↦ (3/2)*(r n/B.width k.succ (τ n))) atTop (𝓝 0) := by
-        simpa only [mul_zero] using hHigh.const_mul (3/2)
+        simpa only [mul_zero,r,sel,Function.comp_apply] using hHigh.const_mul (3/2)
       filter_upwards [h0.eventually (Iio_mem_nhds hb)] with n hn
       rw [show (3/2)*(r n/B.width k.succ (τ n)) =
         ((3/2)*r n)/B.width k.succ (τ n) by ring] at hn

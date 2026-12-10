@@ -64,8 +64,8 @@ theorem NativePhysicalChartShape.eventually_affine_moving_probe_mem_strip
     have hLo : B*|r n| ≤ (c n).im := (le_div_iff₀ hr).1 hLower
     have hHi : B*|r n| ≤ 1-(c n).im := (le_div_iff₀ hr).1 hUpper
     have hProduct : |r n*(z n).im| ≤ B*|r n| := calc
-      |r n*(z n).im| = |r n|*|(z n).im| := abs_mul _ _
-      _ ≤ |r n|*B := mul_le_mul_of_nonneg_left hz (abs_nonneg _)
+      |r n*(z n).im| = |r n| *|(z n).im| := abs_mul _ _
+      _ ≤ |r n| *B := mul_le_mul_of_nonneg_left hz (abs_nonneg _)
       _ = B*|r n| := mul_comm _ _
     change (planeRescale (c n) (r n) (z n)).im ∈ Icc (0:ℝ) 1
     rw [hCoord]

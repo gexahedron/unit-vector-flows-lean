@@ -147,23 +147,23 @@ theorem cylindrical_actual_disc_parent_zero_junction_from_growing_cuts
     · exact hψ.tendsto_atTop.eventually hPos
     · exact Eventually.of_forall fun n ↦ Z.clearance_pos (sel (τ (ψ n)))
   obtain ⟨ν,hν,hAll⟩ := exists_common_finite_radial_subsequence family hFamily
-  let λ := ψ ∘ ν
-  have hλ : StrictMono λ := hψ.comp hν
-  have hCase : RadialTrichotomy (distance ∘ λ) (clearance ∘ λ) := hAll false true
+  let ξ := ψ ∘ ν
+  have hξ : StrictMono ξ := hψ.comp hν
+  have hCase : RadialTrichotomy (distance ∘ ξ) (clearance ∘ ξ) := hAll false true
   rcases hCase with hBelow | hComp | hAbove
   · obtain ⟨χ,hχ,hLimit⟩ :=
       cylindrical_actual_mixed_narrow_nearest_probe_subsequence
         g Q R hMax actual inner parent hPlane hEdge hz hRoot Z F hSigned κ hκ hm hUniform
         A hB he hei heg hegi hClamp forest hNearest hParent
-        (τ ∘ λ) (hτ.comp hλ) (probe ∘ λ)
-        (hλ.tendsto_atTop.eventually hPos) (hRatios.2.1.comp hλ.tendsto_atTop) hBelow
-        (fun j hj ↦ hλ.tendsto_atTop.eventually (hClosest j hj))
+        (τ ∘ ξ) (hτ.comp hξ) (probe ∘ ξ)
+        (hξ.tendsto_atTop.eventually hPos) (hRatios.2.1.comp hξ.tendsto_atTop) hBelow
+        (fun j hj ↦ hξ.tendsto_atTop.eventually (hClosest j hj))
     exact ⟨ν ∘ χ,hν.comp hχ,hLimit⟩
   · obtain ⟨χ,hχ,v,hv,hProbe⟩ := exists_strict_occupied_complex_probe_limit
-      (probe ∘ λ) (P.center inner ∘ (sel ∘ (τ ∘ λ))) (clearance ∘ λ)
-      (Eventually.of_forall fun n ↦ Z.clearance_pos (sel (τ (λ n)))) hComp
-    let refineProbe := λ ∘ χ
-    have hRefine : StrictMono refineProbe := hλ.comp hχ
+      (probe ∘ ξ) (P.center inner ∘ (sel ∘ (τ ∘ ξ))) (clearance ∘ ξ)
+      (Eventually.of_forall fun n ↦ Z.clearance_pos (sel (τ (ξ n)))) hComp
+    let refineProbe := ξ ∘ χ
+    have hRefine : StrictMono refineProbe := hξ.comp hχ
     have hLimit := hComparable (τ ∘ refineProbe) (hτ.comp hRefine) hv
       (hRefine.tendsto_atTop.eventually hStrip) hProbe
       (fun j hj ↦ hRefine.tendsto_atTop.eventually (hClosest j hj))
@@ -172,10 +172,10 @@ theorem cylindrical_actual_disc_parent_zero_junction_from_growing_cuts
       cylindrical_actual_mixed_wide_nearest_probe_subsequence
         g Q R hMax actual inner parent hPlane hEdge hz hRoot Z F hSigned κ hκ hm hUniform
         A hB he hei heg hegi hClamp forest hNearest hParent
-        (τ ∘ λ) (hτ.comp hλ) (probe ∘ λ)
-        (hλ.tendsto_atTop.eventually hStrip) (hλ.tendsto_atTop.eventually hPos)
-        hAbove (hRatios.2.2.comp hλ.tendsto_atTop)
-        (fun j hj ↦ hλ.tendsto_atTop.eventually (hClosest j hj))
+        (τ ∘ ξ) (hτ.comp hξ) (probe ∘ ξ)
+        (hξ.tendsto_atTop.eventually hStrip) (hξ.tendsto_atTop.eventually hPos)
+        hAbove (hRatios.2.2.comp hξ.tendsto_atTop)
+        (fun j hj ↦ hξ.tendsto_atTop.eventually (hClosest j hj))
     exact ⟨ν ∘ χ,hν.comp hχ,hLimit⟩
 
 end JainFirst.Unconditional.ContinuationBubbles

@@ -180,7 +180,7 @@ theorem cylindrical_actual_packed_disc_nearest_probe_limit_from_growing_cuts
     let sel := C.select ∘ τ
     let c (n : ℕ) := compactSignedNeckCenter top (p root)
       (P.center inner (sel n)-(shift (sel n):ℂ))
-    ∀ (Rmark : NativeSignedBoundaryOrderedMarkReadout (boundarySourceAffine top (p root))
+    ∀ (_Rmark : NativeSignedBoundaryOrderedMarkReadout (boundarySourceAffine top (p root))
       (selectedBubbleWindowMap u (P.subsequence ∘ sel) (shift ∘ sel)) c
       (fun i ↦ C.width i ∘ τ) (K' root)
       {v | (gauge.symm (p root,v)).2 ∈ range jₑ}
@@ -229,8 +229,8 @@ theorem cylindrical_actual_packed_disc_nearest_probe_limit_from_growing_cuts
     obtain ⟨χ,hχ,v,hv,hProbe⟩ := exists_strict_occupied_complex_probe_limit
       (x ∘ σ) (P.center inner ∘ (C.select ∘ (τ ∘ σ))) (C.width j ∘ (τ ∘ σ))
       (Eventually.of_forall fun n ↦ C.width_pos j (τ (σ n))) hComparable
-    let λ := σ ∘ χ
-    have hλ : StrictMono λ := hσ.comp hχ
+    let ξ := σ ∘ χ
+    have hξ : StrictMono ξ := hσ.comp hχ
     have hContinuous : Continuous (compactBoundaryPhysicalOffset top) := by
       cases top
       · exact continuous_id
@@ -241,26 +241,26 @@ theorem cylindrical_actual_packed_disc_nearest_probe_limit_from_growing_cuts
       intro heq
       exact hv (compact_boundary_physical_offset_injective top (heq.trans hZero.symm))
     have hSigned : Tendsto (fun n ↦ compactBoundaryPhysicalOffset top
-        ((x (λ n)-P.center inner (C.select (τ (λ n))))/(C.width j (τ (λ n)):ℂ)))
+        ((x (ξ n)-P.center inner (C.select (τ (ξ n))))/(C.width j (τ (ξ n)):ℂ)))
         atTop (𝓝 (compactBoundaryPhysicalOffset top v)) :=
       (hContinuous.tendsto v).comp hProbe
     have hLimit := cylindrical_actual_packed_disc_nearest_occupied_probe_limit
       gap Q R hMax oldActual inner outer top hEdge hK hConf hData hB
       he₀ he₀' he he' hReadS hLag₀ hLag₁ hClosed₀ hClosed₁
       hClamp hFirst hHoriz hVert hLagₑ hClosedₑ hLabelₑ hTraceₑ hRead hTrace hFinish
-      C (τ ∘ λ) (hτ.comp hλ) Forest hNearest hParent points hSources hF
-      (refine_signed_readout Rmark hλ) ⟨j,hj0,hjm⟩ hvSigned
-      (hλ.tendsto_atTop.eventually hStrip) hSigned
-      (fun k hk ↦ hλ.tendsto_atTop.eventually (hClosest k hk))
+      C (τ ∘ ξ) (hτ.comp hξ) Forest hNearest hParent points hSources hF
+      (refine_signed_readout Rmark hξ) ⟨j,hj0,hjm⟩ hvSigned
+      (hξ.tendsto_atTop.eventually hStrip) hSigned
+      (fun k hk ↦ hξ.tendsto_atTop.eventually (hClosest k hk))
     exact ⟨ν ∘ χ,hν.comp hχ,hLimit⟩
-  · let λ := ψ ∘ ν
-    have hλ : StrictMono λ := hψ.comp hν
+  · let ξ := ψ ∘ ν
+    have hξ : StrictMono ξ := hψ.comp hν
     have hLimit := cylindrical_actual_packed_disc_vacant_probe_limit
       gap Q R hMax oldActual inner outer top hEdge hK hConf hData hB
       he₀ he₀' he he' hReadS hLag₀ hLag₁ hClosed₀ hClosed₁
       hClamp hFirst hHoriz hVert hLagₑ hClosedₑ hLabelₑ hTraceₑ hRead hTrace hFinish
-      C (τ ∘ λ) (hτ.comp hλ) (refine_signed_readout Rmark hλ) j
-      (hλ.tendsto_atTop.eventually hStrip) (hλ.tendsto_atTop.eventually hPositive)
+      C (τ ∘ ξ) (hτ.comp hξ) (refine_signed_readout Rmark hξ) j
+      (hξ.tendsto_atTop.eventually hStrip) (hξ.tendsto_atTop.eventually hPositive)
       hSmall hLarge
     exact ⟨ν,hν,hLimit⟩
 

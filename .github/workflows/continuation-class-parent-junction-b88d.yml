@@ -168,15 +168,15 @@ jobs:
           import tempfile
           import zipfile
           from pathlib import Path
-          # Successful fresh accepted-28 producer; the new 15 roots still run fresh.
+          # Successful accepted-15/31 producer; the current 24/33 scope still runs fresh.
           repository = "repos/gexahedron/unit-vector-flows-lean"
-          producer_run = 48577258015
-          producer_head = "710923956d1daf71755b34d132931872e7fbaf4d"
-          artifact_id = 16420379706
-          zip_bytes = 3871617192
-          zip_sha = "40d922a43cdedc5685b3636d7ec606633d1d11d27a95e62e1812620e7d0da6fd"
-          checkpoint_bytes = 3871616834
-          checkpoint_sha = "c22d11a6aa2c08079cbff7f8776bf89b2adc55a7f9ef5403e0a17bf5f54b91b4"
+          producer_run = 48626726831
+          producer_head = "da516d9b12f07add38fc0b40fcd60908fddf5b1a"
+          artifact_id = 16448350220
+          zip_bytes = 3920952525
+          zip_sha = "26cbf68b32dfd9dd896f4cde609e4fbb9a02d360ed0029386678ea21bcc7ccfd"
+          checkpoint_bytes = 3920952167
+          checkpoint_sha = "36c8fed21dd49bd553fb7e0794bdc21dd4431bd4d9fd67fc4d4a7a9de48ac274"
           def api(path):
               return json.loads(subprocess.check_output(
                   ["gh", "api", "--method", "GET", f"{repository}/{path}"], text=True))
@@ -184,8 +184,8 @@ jobs:
           if (producer["id"] != producer_run or producer["run_attempt"] != 1
               or producer["head_sha"] != producer_head
               or producer["head_branch"] != "codex/continuation-level-class-b88d"
-              or producer["event"] != "workflow_dispatch"
-              or producer["path"] != ".github/workflows/lean-ci.yml"
+              or producer["event"] != "push"
+              or producer["path"] != ".github/workflows/continuation-class-junction-b88d.yml"
               or producer["status"] != "completed" or producer["conclusion"] != "success"):
               raise SystemExit("Pinned checkpoint producer identity differs")
           metadata = api(f"actions/artifacts/{artifact_id}")

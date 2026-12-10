@@ -17,7 +17,7 @@ open scoped ContDiff Manifold Topology
 
 namespace JainFirst.Unconditional.ContinuationBubbles
 
-open Floer ContinuationRemovable StableExtraction StripCompactness
+open Floer ContinuationRemovable StableExtraction StripCompactness ContinuationCentralSmallEnergy
 
 set_option autoImplicit false
 set_option quotPrecheck false
@@ -165,23 +165,23 @@ theorem cylindrical_packed_mixed_wide_nearest_probe_limit_of_endpoint_ratios
     obtain ⟨χ,hχ,v,hv,hProbe⟩ := exists_strict_occupied_complex_probe_limit
       (x ∘ σ) (P.center inner ∘ (B.select ∘ (τ ∘ σ))) (B.width j ∘ (τ ∘ σ))
       (Eventually.of_forall fun n ↦ B.width_pos j (τ (σ n))) hComparable
-    let λ := σ ∘ χ
-    have hλ : StrictMono λ := hσ.comp hχ
+    let ξ := σ ∘ χ
+    have hξ : StrictMono ξ := hσ.comp hχ
     have hLimit := cylindrical_packed_mixed_wide_nearest_occupied_probe_limit
       P inner s top hSide hHierarchy hd hClear hSmall hc D' gauge hFirst hHoriz hVert
       hLag hClosed hK hConf hData hTrace hMass B points hSources hF
-      (τ ∘ λ) (hτ.comp hλ) forest hNearest hParent
-      (refine_signed_readout Rmark hλ) ⟨j,hj0,hjm⟩ hv
-      (hλ.tendsto_atTop.eventually hStrip) hProbe
-      (fun k hk ↦ hλ.tendsto_atTop.eventually (hClosest k hk))
+      (τ ∘ ξ) (hτ.comp hξ) forest hNearest hParent
+      (refine_signed_readout Rmark hξ) ⟨j,hj0,hjm⟩ hv
+      (hξ.tendsto_atTop.eventually hStrip) hProbe
+      (fun k hk ↦ hξ.tendsto_atTop.eventually (hClosest k hk))
     exact ⟨ν ∘ χ,hν.comp hχ,hLimit⟩
-  · let λ := ψ ∘ ν
-    have hλ : StrictMono λ := hψ.comp hν
+  · let ξ := ψ ∘ ν
+    have hξ : StrictMono ξ := hψ.comp hν
     have hLimit := cylindrical_packed_mixed_wide_vacant_probe_limit
       P inner s top hSide hHierarchy hd hClear hSmall hc D' gauge hFirst hHoriz hVert
       hLag hClosed hK hConf hData hTrace hMass B
-      (τ ∘ λ) (hτ.comp hλ) (refine_signed_readout Rmark hλ) j (x ∘ λ)
-      (hλ.tendsto_atTop.eventually hStrip) (hλ.tendsto_atTop.eventually hPos)
+      (τ ∘ ξ) (hτ.comp hξ) (refine_signed_readout Rmark hξ) j (x ∘ ξ)
+      (hξ.tendsto_atTop.eventually hStrip) (hξ.tendsto_atTop.eventually hPos)
       hBelow hAbove
     exact ⟨ν,hν,hLimit⟩
 

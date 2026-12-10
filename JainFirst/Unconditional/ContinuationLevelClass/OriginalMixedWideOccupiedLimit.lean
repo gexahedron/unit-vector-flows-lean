@@ -25,7 +25,7 @@ open scoped ContDiff Manifold Topology
 
 namespace JainFirst.Unconditional.ContinuationBubbles
 
-open Floer ContinuationRemovable StableExtraction StripCompactness
+open Floer ContinuationRemovable StableExtraction StripCompactness ContinuationCentralSmallEnergy
 
 set_option autoImplicit false
 set_option quotPrecheck false
@@ -263,11 +263,12 @@ theorem cylindrical_packed_mixed_wide_nearest_occupied_probe_limit
     change 0 ≤ (compactBoundaryPhysicalOffset top ((x n-proj n)/(Dk n:ℂ))).im
     cases top
     · change 0 ≤ ((x n-proj n)/(Dk n:ℂ)).im
-      rw [Complex.div_ofReal_im,Complex.sub_im,hProjEdge,sub_zero]
+      simp only [Complex.div_ofReal_im,Complex.sub_im,hProjEdge,
+        Bool.false_eq_true,ite_false,sub_zero]
       exact div_nonneg hxI.1 (hDk n).le
     · change 0 ≤ (-((x n-proj n)/(Dk n:ℂ))).im
-      rw [Complex.neg_im,Complex.div_ofReal_im,Complex.sub_im,hProjEdge,
-        ← neg_div,neg_sub]
+      simp only [Complex.neg_im,Complex.div_ofReal_im,Complex.sub_im,hProjEdge,
+        ite_true,← neg_div,neg_sub]
       exact div_nonneg (sub_nonneg.2 hxI.2) (hDk n).le
   have hzHP : z ∈ HP :=
     (isClosed_le continuous_const Complex.continuous_im).mem_of_tendsto hξ hξHP
