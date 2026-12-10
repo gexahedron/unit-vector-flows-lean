@@ -28628,13 +28628,17 @@
       "id": "generic-topology--compact-path-arcs",
       "title": "Extract endpoint arcs from compact paths",
       "statement": "For Hausdorff Y locally homeomorphic to open real subsets, any continuous h:[a,b]->Y with a<b and distinct endpoint values has a continuous injective alpha:[0,1]->Y joining those endpoint values whose image is contained in h([a,b]).",
-      "status": "open",
+      "status": "proved",
       "needs": [],
       "files": [
-        "JainFirst/Unconditional/Gluing/CollarGluing.lean"
+        "JainFirst/Unconditional/Gluing/CollarGluing.lean",
+        "JainFirst/Topology/CompactPathArcsBasic.lean",
+        "JainFirst/Topology/CompactPathArcsLocal.lean",
+        "JainFirst/Topology/CompactPathArcs.lean",
+        "JainFirst/Topology/CompactPathArcsAudit.lean"
       ],
       "assumptions": "Only contained arc image, not equality with the full old image. Coincident endpoints are a degenerate point case. No classification of one-manifolds is assumed.",
-      "evidence": "Open independent theorem: local IVT, last intersections of compact arcs, simple concatenation and interval connectedness give the reviewed argument. No exact accepted arbitrary-path extraction head was identified.",
+      "evidence": "Formalized by JainFirst.Topology.CompactPathArcs.exists_continuous_injective_arc_Icc_of_locallyReal, with image-local chart and ContinuousOn forms. For the original Hausdorff topology, the existing open-neighbourhood/open-embedding local-real hypothesis, and any continuous h:[a,b]->Y with a<b and distinct endpoint values, the theorem constructs a continuous injective alpha:[0,1]->Y with the same ordered endpoints and image contained in h([a,b]). The proof uses real-chart IVT, finite chart subdivision, and last-intersection concatenation. No one-manifold classification, pre-existing arc extraction, full-image equality or old-time readback is assumed. The three exact implementation roots and exhaustive audit passed the unchanged standard local_ci.py --fresh gate at source commit da17d1ab922da4ea7aeef3fd003013a43df8fc7b, actual local run 1796901497855466864, with warnings treated as errors, one worker and 2048 MiB. The complete actual-origin audit covers 21 declarations (1 private, 20 exported), requires 16 public heads (14 kernel theorems and 2 definitions), prints both contract definitions and complete public types, and admits only propext, Classical.choice and Quot.sound recursively. Exact source and compiler identities, fresh owned-import/output linkage, independently verified imported-artifact provenance, and the reviewed executable evidence are recorded in blueprint/evidence/compact-path-arcs-e964/verification.json. Complete original-contract and mathematical source reviews are recorded in docs/validation/compact-path-arcs-e964/independent-root-source-review.md and source-review-claim-audit.md, with the final independent acceptance decision in docs/validation/compact-path-arcs-e964/final-acceptance.md. This acceptance uses the local standard fresh gate; imported prerequisites retain their recorded verification boundary and no fresh whole-project replay is claimed. Proper rays, exact cofinal tails and actual native collar applications remain separate actions.",
       "legacyId": "collar-coverage",
       "group": "Ordinary strips and minimal discs",
       "paper": "s3",

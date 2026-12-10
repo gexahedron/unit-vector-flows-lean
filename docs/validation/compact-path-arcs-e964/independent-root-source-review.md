@@ -1,7 +1,16 @@
 # Independent original-contract and source review
 
-Reviewer: primary/root agent e964, independent of all three implementation authors.
-Review scope: the original action at `61607d9d81dc6be81a988d753e797a2e6d5eaa59`, the complete Basic and Local sources at `9b3c1b46519717e004d8aead38b3084d03406f8c`, and the complete Main source including the existing-local-real adapter at `bb79491bdddcd9e2fd992f7cfdfa9b0571b89500`. These are immutable Git source bindings, not a compiler acceptance claim.
+Reviewer: primary/root agent e964, independent of the implementation and audit authors.
+Review scope: the original action at `61607d9d81dc6be81a988d753e797a2e6d5eaa59` and the complete final Basic, Local, Main and Audit sources at `e726fc385c0c24426f346e257aae10098350458e`, unchanged at the frozen contribution head `da17d1ab922da4ea7aeef3fd003013a43df8fc7b`. The earlier Basic/Local review at `9b3c1b46519717e004d8aead38b3084d03406f8c` and Main review at `bb79491bdddcd9e2fd992f7cfdfa9b0571b89500` are retained by Git history. These are immutable source bindings; compiler and artifact acceptance are recorded separately.
+
+| Source | Final SHA-256 |
+| --- | --- |
+| `CompactPathArcsBasic.lean` | `d6abd08cc350bcde05ca40e6005d976c1989b0ecb05baf29448c0eaba46b9741` |
+| `CompactPathArcsLocal.lean` | `e37d9b394622892614387c57e1784740a1c73fcd6f29cd1760c0d1ac1e2b6499` |
+| `CompactPathArcs.lean` | `77e9184b0056cb517e7d6577ff19fa0f12b166140379d86a4950a39b5ede09ff` |
+| `CompactPathArcsAudit.lean` | `7d399c7f6489259983930f7bdd5c6f5a355bc765ad60380022e10828ab406330` |
+
+The final Main repair changes `letI : Nonempty W` to `let : Nonempty W`, preserving the same witness derived from the given point. The final declaration and proof have been inspected directly. No hypothesis, selected neighbourhood, endpoint, image conclusion, or mathematical step changed. The audit requires all sixteen public heads, including the native local-real adapter.
 
 ## Contract comparison
 
