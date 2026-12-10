@@ -38,4 +38,7 @@
 - Keep those borders visible at Fit zoom with a restrained adaptive width; do not use either a thick fixed-width ring or an outline that disappears in the overview.
 - Use softly tinted pill buttons for the header's proof-area navigation.
 - Inside every visual panel, place prerequisites above their results. Do not switch individual panels to a left-to-right layout for compactness.
+- Every dependency arrow must exit below its source node and enter its target node from above, including links between panels.
+- Use one shared snark-atlas quadratic bend geometry for every arrow, with the same SVG path consumed by Canvas; do not mix Graphviz splines with sharp orthogonal links.
+- Keep opposing arrow travel in separate routing lanes; shared segments may bundle arrows only when they travel in the same direction. For arrow-only changes, use `--relayout ... --routes-only` to preserve every node, panel and area position.
 - Use `blueprint/build.py --relayout` for an explicitly requested visual reorganization; it must reject changes to the mathematical structure.
