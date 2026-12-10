@@ -321,10 +321,16 @@ run_cmd do
     (`JainFirst.Unconditional.ContinuationBreakingPreglue.positiveRaw, "definition"),
     (`JainFirst.Unconditional.ContinuationBreakingPreglue.positiveBreakingPreglue, "definition"),
     (`JainFirst.Unconditional.ContinuationBreakingPreglue.PositiveBreakingPreglueAtLength.mk, "constructor"),
-    (`JainFirst.Unconditional.ContinuationBreakingPreglue.PositiveBreakingPreglueAt.mk, "constructor")]
-  let inheritedOwner := `JainFirst.Unconditional.ContinuationBreakingPreglue.Main
+    (`JainFirst.Unconditional.ContinuationBreakingPreglue.PositiveBreakingPreglueAt.mk, "constructor"),
+    (`JainFirst.Unconditional.ContinuationBreakingPreglue.BreakingPreglues, "definition")]
+  unless inherited.size == 9 do
+    throwError "End-breaking preglue inherited contract inventory changed"
   let mut inheritedBodies := 0
   for (name, expectedKind) in inherited do
+    let inheritedOwner :=
+      if name == `JainFirst.Unconditional.ContinuationBreakingPreglue.BreakingPreglues then
+        `JainFirst.Unconditional.ContinuationBreakingPreglue.ClassesMoving
+      else `JainFirst.Unconditional.ContinuationBreakingPreglue.Main
     unless publicEnv.contains name do
       throwError m!"Missing original preglue contract head: {name}"
     let some moduleIdx := fullEnv.getModuleIdxFor? name
