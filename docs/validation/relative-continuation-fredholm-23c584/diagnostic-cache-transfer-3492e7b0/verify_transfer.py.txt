@@ -1,0 +1,42 @@
+from pathlib import Path
+import hashlib,json,os,time
+R=Path('/tmp/23c584-b048-diagnostic-dependencies')
+def sha(p):
+ with p.open('rb') as f:return hashlib.file_digest(f,'sha256').hexdigest()
+def read(n):return json.loads((R/n).read_text())
+report=read('metadata/export-report.json');index=read('part-index.json');mapping=read('donor-storage-map.json');metadata=read('independent-metadata-review.json')
+assert sha(R/'metadata/export-report.json')==metadata['report_sha256']==mapping['export_report_sha256']
+assert metadata['status']=='metadata-and-all-declared-relationships-verified'
+seen={};receipts=[];linked_bytes=stored_bytes=linked_count=stored_count=0
+for number in range(1,34):
+ p=R/'part-receipts'/f'part{number:02d}.json';r=json.loads(p.read_text());part=index['parts'][number]
+ assert r['part']==part['file'] and r['inner_sha256']==part['sha256'] and r['inner_bytes']==part['bytes'] and r['all_archive_members_read_and_hashed'] is True
+ assert r['proof_acceptance'] is False and r['export_report_sha256']==metadata['report_sha256']
+ pin=metadata['parts'][number]
+ assert (r['artifact_id'],r['outer_sha256'],r['outer_bytes'])==(pin['artifact_id'],pin['outer_sha256'],pin['outer_bytes'])
+ assert sorted(r['files'])==part['members']
+ for name,item in r['files'].items():
+  expected=report['files'][name];assert name not in seen and expected['part']==part['file']
+  assert (item['bytes'],item['sha256'],item['checkpoint_member'])==(expected['bytes'],expected['sha256'],expected['checkpoint_member'])
+  path=R/name;assert path.is_file() and path.stat().st_size==item['bytes'] and sha(path)==item['sha256']
+  if name in mapping['files']:
+   donor=mapping['files'][name];assert path.is_symlink() and str(path.resolve(strict=True))==donor['path']==item['storage']['target']
+   assert item['storage']['kind']=='exact-byte-persistent-donor-symlink'
+   linked_count+=1;linked_bytes+=item['bytes']
+  else:
+   assert not path.is_symlink() and path.stat().st_mode&0o777==0o444 and item['storage']['kind']=='new-regular-file'
+   stored_count+=1;stored_bytes+=item['bytes']
+  seen[name]=item
+ receipts.append({**pin,'receipt_sha256':sha(p),'linked_files':r['linked_files'],'stored_files':r['stored_files']})
+assert set(seen)==set(report['files']) and len(seen)==14268
+actual={p.relative_to(R).as_posix() for p in (R/'overlay').rglob('*') if p.is_file() or p.is_symlink()}
+assert actual==set(seen)
+assert linked_count==9372 and stored_count==4896 and linked_bytes==1205408468 and stored_bytes==857624363
+assert not list(R.glob('.part*.zip')) and not list(R.glob('.part*.tar.gz'))
+for d,dirs,files in os.walk(R/'overlay',topdown=False):Path(d).chmod(0o555)
+donor_summary=Path('/home/agent/23c584-moving-production-timeout/donor-provenance-summary.json')
+summary={'schema':'fredholm-b048-independent-diagnostic-transfer/v1','acceptance':'exact-import-bytes-for-local-diagnosis-only','proof_acceptance':False,'status':'complete-all-parts-all-companions-verified','exporter':report['exporter'],'export_run_id':48632211632,'export_run_attempt':1,'export_job_id':149458876089,'export_workflow_id':448874860,'provider':report['fixed_provider'],'compiler_sha256':report['compiler_sha256'],'abi_key':report['abi_key'],'source_commit':report['source_commit'],'proof_commit':report['proof_commit'],'overlay_root':str(R/'overlay'),'selected_project_modules':2334,'selected_package_modules':44,'all_selected_modules':2378,'companions':14268,'all_six_companions_per_module':True,'parts_including_metadata':34,'provider_zip_bytes_verified':sum(p['outer_bytes'] for p in metadata['parts']),'data_archive_members_bytes_verified':linked_bytes+stored_bytes,'data_archive_member_sha256_verified':14268,'complete_final_overlay_sha256_recheck':True,'new_regular_files':stored_count,'new_regular_bytes':stored_bytes,'exact_persistent_donor_links':linked_count,'exact_persistent_donor_bytes':linked_bytes,'deduplication_does_not_skip_archive_download_or_member_hash':True,'donor_permissions_unchanged':True,'new_files_and_overlay_directories_read_only':True,'report_sha256':metadata['report_sha256'],'part_index_sha256':sha(R/'part-index.json'),'metadata_review_sha256':sha(R/'independent-metadata-review.json'),'source_request_sha256':sha(R/'metadata/request.json'),'current_export_dedup_original_sha256':sha(R/'donor-storage-map-original.json'),'local_storage_map_sha256':sha(R/'donor-storage-map.json'),'retained_external_donor_review_sha256':sha(donor_summary),'retained_external_donor_scope':'7926 package modules plus13 runtime roots, separately authenticated by builder;44 supplements belong to this exact transfer','original_whole_checkpoint_replayed_locally':False,'original_whole_checkpoint_authentication':'Reviewed hosted3492 helper called unchanged pinned ci.py restore and rehashed the complete native cache before/after; local readback verifies all exported bytes against its authenticated original checkpoint inventory','configuration_loading_separate_from_mathematical_build':True,'mathematical_source_compiled_by_export':False,'production_module_in_overlay':False,'data_part_receipts':receipts,'local_verifier_sha256':{n:sha(R/n) for n in ['verify_metadata.py','receive_part.py','verify_transfer.py']},'limitations':['Diagnostic transport only; no fresh root, original-contract, axiom or type audit acceptance.','Tool-returned completed job text was hashed as decoded UTF-8; no independent raw HTTP log replay.','Retained external donor packages and runtime use their separately recorded source/receipt chain; no compiler distribution reinstall claim.']}
+assert 'JainFirst/Unconditional/RelativeContinuationFredholm/MovingProduction' not in report['modules']
+(R/'verified-transfer.json').write_text(json.dumps(summary,indent=2,sort_keys=True)+'\n')
+print(json.dumps({k:v for k,v in summary.items() if k!='data_part_receipts'},indent=2));print('verified_transfer_sha256',sha(R/'verified-transfer.json'))
+print('\n'.join(line for line in Path('/proc/meminfo').read_text().splitlines() if line.startswith(('MemAvailable:','MemFree:'))))

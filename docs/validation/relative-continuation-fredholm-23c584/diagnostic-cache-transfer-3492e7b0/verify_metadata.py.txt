@@ -1,0 +1,80 @@
+from pathlib import Path
+import hashlib,json,re,importlib.util
+R=Path('/tmp/23c584-b048-diagnostic-dependencies')
+H=Path('/home/agent/23c584-diagnostic-cache-descendant/tools/lean/relative_fredholm_diagnostic_cache_23c584.py')
+def sha(p):
+ with p.open('rb') as f:return hashlib.file_digest(f,'sha256').hexdigest()
+def read(n):return json.loads((R/n).read_text())
+assert sha(H)=='35d55ed012ac2845916665c69186c4530fa077fe26bff097a15520b67d0542eb'
+spec=importlib.util.spec_from_file_location('fixed_export',H);h=importlib.util.module_from_spec(spec);spec.loader.exec_module(h)
+report=read('metadata/export-report.json');index=read('part-index.json');marker=read('metadata/checkpoint.json');request=read('metadata/request.json');arts=read('provider-artifacts.json');attempt=read('provider-attempt.json');job=read('provider-job.json');manifest=read('source-lake-manifest.json')
+assert attempt['id']==48632211632 and attempt['run_attempt']==1 and attempt['status']=='completed' and attempt['conclusion']=='success'
+assert attempt['head_sha']=='3492e7b0b9ccb7d186274463e78b9e428a693102' and attempt['head_branch']==h.TRIGGER_BRANCH and attempt['event']=='push' and attempt['workflow_id']==448874860
+assert attempt['path']=='.github/workflows/relative-fredholm-diagnostic-cache-23c584.yml'
+assert job['id']==149458876089 and job['run_id']==48632211632 and job['conclusion']=='success'
+assert all(s['conclusion']=='success' for s in job['steps'] if s['number']<=7)
+assert sum(s['name'].startswith('Upload') and s['conclusion']=='success' for s in job['steps'])==34
+assert report['status']=='complete-authenticated-dependency-export' and report['acceptance']=='diagnostic-transport-only' and report['proof_acceptance'] is False
+assert report['exporter']=={'branch':h.TRIGGER_BRANCH,'run_attempt':'1','run_id':'48632211632','source_commit':attempt['head_sha']}
+assert report['fixed_provider']==request['provider']==h.PROVIDER
+assert report['source_commit']==h.SOURCE and report['proof_commit']==h.PROOF and report['compiler_sha256']==h.COMPILER and report['abi_key']==h.ABI
+assert sha(R/'metadata/request.json')=='7c390f0c01018482a4a5673b9313f42bb5f8dcf61001b0eb12dc6c6efa1e8da1'
+expected_request=Path('/home/agent/23c584-diagnostic-cache-descendant/ci/lean/diagnostic-cache-export-23c584/request.json').read_bytes()
+assert (R/'metadata/request.json').read_bytes()==expected_request
+assert marker['source_commit']==h.SOURCE and marker['identity']['compiler_sha256']==h.COMPILER and marker['acceptance']=='cache-and-progress-only'
+assert len(marker['files_sha256'])==107399 and marker['producer']['GITHUB_RUN_ID']=='48616803581' and marker['producer']['GITHUB_RUN_ATTEMPT']=='1'
+assert marker['producer']['GITHUB_SHA']==marker['producer']['GITHUB_WORKFLOW_SHA']==h.SOURCE
+assert sha(R/'metadata/export-report.json')==index['report_sha256']=='982c012c3de56ef7703a5f8d2444ee902ec1fea6c364edbf021496481f20924c'
+assert report['selected_project_modules']==2334 and report['selected_package_modules']==44 and report['selected_modules']==2378
+assert index['module_count']==2378 and index['companion_count']==report['selected_companions']==14268
+assert report['total_parts_including_metadata']==len(index['parts'])==len(arts)==34
+assert index['parts'][1:]==report['data_parts']
+assert index['parts'][0]['file']=='part00.tar.gz' and index['parts'][0]['bytes']==(R/'part00.tar.gz').stat().st_size and index['parts'][0]['sha256']==sha(R/'part00.tar.gz')
+assert index['parts'][0]['members']==sorted('metadata/'+p.name for p in (R/'metadata').iterdir())
+assert report['mathematical_source_build'] is False and report['source_and_package_configurations_unchanged'] is True
+assert report['entire_checkpoint_files_authenticated_by_unchanged_controller']==107399
+assert report['original_cache_file_count_unchanged']==sum(n.startswith('cache/'+h.ABI+'/') for n in marker['files_sha256'])
+selected=[]
+for name,(count,nbytes,digest) in h.INVENTORIES.items():
+ p=R/'metadata'/name;assert p.stat().st_size==nbytes and sha(p)==digest
+ rows=p.read_text().splitlines();assert len(rows)==count and rows==sorted(set(rows));selected+=rows
+assert set(report['modules'])==set(report['source_snapshot']['sources'])==set(selected)
+assert len(selected)==len(set(selected))==2378
+revisions={'jain_first':h.SOURCE,**{p['name']:p['rev'] for p in manifest['packages']}}
+assert report['source_snapshot']['package_revisions']==revisions
+assert hashlib.sha1(b'blob '+str((R/'source-lake-manifest.json').stat().st_size).encode()+b'\0'+(R/'source-lake-manifest.json').read_bytes()).hexdigest()=='91cb985e775b02a98ea5f72c4c696893702c6e03'
+native=report['native_restoration'];assert native['exit_code']==0 and native['mathematical_build_fallback'] is False
+assert native['LAKE_ARTIFACT_CACHE']=='unset' and native['LAKE_RESTORE_ARTIFACTS']=='true'
+assert native['command']==['lake','--no-ansi','--no-build','build']+['+'+m.replace('/','.')+':irArts' for m in selected]
+assert native['log_sha256']==sha(R/'metadata/native-no-build.log')
+files={};source_hashes={}
+for prefix,record in report['modules'].items():
+ source=record['source'];assert source==report['source_snapshot']['sources'][prefix]
+ package='jain_first' if prefix.startswith('JainFirst/') else 'TauCeti' if prefix.startswith('TauCeti/') else 'mathlib'
+ assert source['package']==package and source['revision']==revisions[package] and source['bytes']>0
+ assert re.fullmatch('[0-9a-f]{40}',source['git_blob']) and re.fullmatch('[0-9a-f]{64}',source['sha256'])
+ trace=record['trace'];recipe=record['recipe'];assert trace['synthetic'] is True and trace['outputs']==recipe['data'] and recipe['schemaVersion']=='2026-02-25'
+ expected_recipe=f"cache/{h.ABI}/outputs/{package}/{trace['depHash']}.json"
+ assert record['recipe_member']==expected_recipe and marker['files_sha256'][expected_recipe]==record['recipe_sha256']
+ descriptors=h.output_descriptors(recipe['data']);assert set(descriptors)==set(h.SUFFIXES)==set(record['outputs']) and record['not_supplied_companions']==[]
+ for suffix,item in record['outputs'].items():
+  path=('overlay/project/' if package=='jain_first' else f'overlay/packages/{package}/')+prefix+suffix
+  assert path==item['path'] and h.canonical(path) and item['module']==prefix and item['suffix']==suffix
+  member=f"cache/{h.ABI}/artifacts/{descriptors[suffix]}"
+  assert item['checkpoint_member']==member and marker['files_sha256'][member]==item['sha256']
+  assert path not in files;files[path]={k:v for k,v in item.items() if k!='path'}
+assert files==report['files'] and len(files)==14268
+by_name={a['name']:a for a in arts};seen=set();part_receipts=[]
+for number,p in enumerate(index['parts']):
+ assert p['file']==f'part{number:02d}.tar.gz' and p['bytes']<=63*1024**2
+ a=by_name[f'fredholm-b048-diagnostic-part{number:02d}-1'];w=a['workflow_run']
+ assert w['id']==48632211632 and w['head_sha']==attempt['head_sha'] and w['head_branch']==h.TRIGGER_BRANCH and w['repository_id']==h.REPOSITORY_ID and not a['expired']
+ assert a['size_in_bytes']<=64*1024**2 and re.fullmatch('sha256:[0-9a-f]{64}',a['digest'])
+ if number:
+  expected=sorted(n for n,v in files.items() if v['part']==p['file']);assert expected==p['members']
+  assert not seen.intersection(expected);seen.update(expected)
+ part_receipts.append({'part':p['file'],'artifact_id':a['id'],'outer_bytes':a['size_in_bytes'],'outer_sha256':a['digest'].split(':')[1],'inner_bytes':p['bytes'],'inner_sha256':p['sha256'],'member_count':len(p['members'])})
+assert seen==set(files)
+review={'acceptance':'diagnostic-transport-metadata-only','proof_acceptance':False,'status':'metadata-and-all-declared-relationships-verified','exporter':report['exporter'],'provider':h.PROVIDER,'report_sha256':sha(R/'metadata/export-report.json'),'part_index_sha256':sha(R/'part-index.json'),'job_tool_text_sha256':sha(R/'complete-job-tool-text.log'),'module_count':2378,'companions':14268,'part_count':34,'data_raw_bytes':sum(v['bytes'] for v in files.values()),'data_bytes_verified_locally':0,'data_transfer':'not started','entire_original_checkpoint_replayed_locally':False,'original_checkpoint_authentication':'unchanged pinned controller in successful reviewed hosted exporter','source_and_native_recipe_binding':'hosted original hashes, independently checked complete report relationships','parts':part_receipts}
+(R/'independent-metadata-review.json').write_text(json.dumps(review,indent=2,sort_keys=True)+'\n')
+print(json.dumps({k:v for k,v in review.items() if k!='parts'},indent=2));print('review_sha256',sha(R/'independent-metadata-review.json'))

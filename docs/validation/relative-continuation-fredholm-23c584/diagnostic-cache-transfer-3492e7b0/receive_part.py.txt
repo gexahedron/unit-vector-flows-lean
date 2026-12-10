@@ -1,0 +1,71 @@
+"""Verify one fixed3492 diagnostic-export part; never execute compiler/cache code."""
+from pathlib import Path
+import hashlib,json,sys,urllib.request,zipfile,tarfile,shutil,os
+R=Path('/tmp/23c584-b048-diagnostic-dependencies')
+REPORT_SHA='982c012c3de56ef7703a5f8d2444ee902ec1fea6c364edbf021496481f20924c'
+def sha(path):
+ with path.open('rb') as f:return hashlib.file_digest(f,'sha256').hexdigest()
+def safe(name):
+ p=Path(name);return bool(name) and not p.is_absolute() and '..' not in p.parts and p.as_posix()==name and '\\' not in name
+number=int(sys.argv[1]);assert 1<=number<=33
+url=sys.stdin.read().strip();assert url.startswith('https://') and '\n' not in url
+assert sha(R/'metadata/export-report.json')==REPORT_SHA
+report=json.loads((R/'metadata/export-report.json').read_text());index=json.loads((R/'part-index.json').read_text())
+part=index['parts'][number];assert part['file']==f'part{number:02d}.tar.gz'
+artifacts=json.loads((R/'provider-artifacts.json').read_text())
+artifact=next(a for a in artifacts if a['name']==f'fredholm-b048-diagnostic-part{number:02d}-1')
+assert artifact['workflow_run']['head_sha']=='3492e7b0b9ccb7d186274463e78b9e428a693102' and artifact['workflow_run']['id']==48632211632
+mapping=json.loads((R/'donor-storage-map.json').read_text())
+assert mapping['export_report_sha256']==REPORT_SHA
+expected={n:report['files'][n] for n in part['members']};assert len(expected)==len(part['members'])
+assert all(safe(n) and v['part']==part['file'] for n,v in expected.items())
+receipt=R/'part-receipts'/f'part{number:02d}.json';assert not receipt.exists()
+zip_path=R/f'.part{number:02d}.zip';inner_path=R/f'.part{number:02d}.tar.gz'
+assert not zip_path.exists() and not inner_path.exists()
+with urllib.request.urlopen(url,timeout=120) as response,zip_path.open('xb') as out:
+ total=0
+ while chunk:=response.read(1024*1024):
+  total+=len(chunk);assert total<=64*1024**2;out.write(chunk)
+assert total==artifact['size_in_bytes'] and sha(zip_path)==artifact['digest'].split(':')[1]
+with zipfile.ZipFile(zip_path) as z:
+ entries=z.infolist();assert len(entries)==1
+ entry=entries[0];assert entry.filename==part['file'] and entry.file_size==part['bytes'] and entry.file_size<=63*1024**2
+ assert not entry.flag_bits&1 and (entry.external_attr>>16)&0o170000 in (0,0o100000)
+ with z.open(entry) as src,inner_path.open('xb') as out:shutil.copyfileobj(src,out,1024*1024)
+assert inner_path.stat().st_size==part['bytes'] and sha(inner_path)==part['sha256']
+seen={};linked=stored=0;linked_bytes=stored_bytes=0
+with tarfile.open(inner_path,'r|gz') as archive:
+ for item in archive:
+  name=item.name
+  assert item.isfile() and name in expected and name not in seen and item.mode==0o444 and item.uid==item.gid==item.mtime==0
+  pin=expected[name];assert item.size==pin['bytes']
+  target=R/name;assert not target.exists() and not target.is_symlink()
+  target.parent.mkdir(parents=True,exist_ok=True)
+  donor=mapping['files'].get(name)
+  if donor:
+   source=Path(donor['path']);assert source.is_absolute() and str(source.resolve(strict=True))==str(source)
+   assert source.is_file() and not source.is_symlink() and source.stat().st_size==pin['bytes']==donor['bytes']
+   assert sha(source)==pin['sha256']==donor['sha256']
+   out=None
+  else:out=target.open('xb')
+  digest=hashlib.sha256();size=0
+  try:
+   with archive.extractfile(item) as src:
+    while chunk:=src.read(1024*1024):
+     size+=len(chunk);digest.update(chunk)
+     if out is not None:out.write(chunk)
+  finally:
+   if out is not None:out.close()
+  assert size==pin['bytes'] and digest.hexdigest()==pin['sha256']
+  if donor:
+   target.symlink_to(source);linked+=1;linked_bytes+=size;storage={'kind':'exact-byte-persistent-donor-symlink','target':str(source)}
+  else:
+   target.chmod(0o444);stored+=1;stored_bytes+=size;storage={'kind':'new-regular-file'}
+  if pin['suffix']=='.ilean':
+   ilean=json.loads(target.read_bytes());assert ilean['module']==pin['module'].replace('/','.') and ilean['version']==5
+  seen[name]={'bytes':size,'sha256':digest.hexdigest(),'checkpoint_member':pin['checkpoint_member'],'storage':storage}
+assert set(seen)==set(expected)
+result={'acceptance':'diagnostic-bytes-only','proof_acceptance':False,'part':part['file'],'artifact_id':artifact['id'],'outer_bytes':artifact['size_in_bytes'],'outer_sha256':artifact['digest'].split(':')[1],'inner_bytes':part['bytes'],'inner_sha256':part['sha256'],'export_report_sha256':REPORT_SHA,'all_archive_members_read_and_hashed':True,'files':seen,'linked_files':linked,'linked_bytes':linked_bytes,'stored_files':stored,'stored_bytes':stored_bytes}
+receipt.parent.mkdir(exist_ok=True);receipt.write_text(json.dumps(result,indent=2,sort_keys=True)+'\n')
+zip_path.unlink();inner_path.unlink()
+print(json.dumps({'part':part['file'],'artifact_id':artifact['id'],'member_count':len(seen),'linked_files':linked,'linked_bytes':linked_bytes,'stored_files':stored,'stored_bytes':stored_bytes,'receipt_sha256':sha(receipt)},sort_keys=True))
