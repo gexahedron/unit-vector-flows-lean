@@ -1,6 +1,6 @@
-# Temporary PR276 launcher; remove before merging this contribution.
+# Temporary parent-junction launcher; remove before merging this contribution.
 # Protected lean-ci.yml and the common controllers remain unchanged.
-name: Continuation class junction b88d
+name: Continuation original parent junction b88d
 
 on:
   push:
@@ -13,7 +13,7 @@ on:
       - 'lake-manifest.json'
       - 'tools/lean/**'
       - 'ci/lean/**'
-      - '.github/workflows/continuation-class-junction-b88d.yml'
+      - '.github/workflows/continuation-class-parent-junction-b88d.yml'
 
 permissions:
   contents: read
@@ -33,7 +33,7 @@ jobs:
     env:
       BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
       INPUT_MODULES: ''
-      INPUT_CONTRIBUTION: ci/lean/contributions/continuation-class-junction-b88d.json
+      INPUT_CONTRIBUTION: ci/lean/contributions/continuation-class-parent-junction-b88d.json
     steps:
       - uses: actions/checkout@v4
         with:
@@ -155,7 +155,7 @@ jobs:
           print("Restored pinned full dependency progress; fresh owned-root checks remain mandatory.")
           PY
       - name: Restore accepted b88d checkpoint only when native cache is absent
-        if: github.event_name == 'push' && github.ref == 'refs/heads/codex/continuation-level-class-b88d' && env.INPUT_CONTRIBUTION == 'ci/lean/contributions/continuation-class-junction-b88d.json' && steps.plan.outputs.has-roots == 'true' && steps.incremental-cache.outputs.cache-matched-key == ''
+        if: github.event_name == 'push' && github.ref == 'refs/heads/codex/continuation-level-class-b88d' && env.INPUT_CONTRIBUTION == 'ci/lean/contributions/continuation-class-parent-junction-b88d.json' && steps.plan.outputs.has-roots == 'true' && steps.incremental-cache.outputs.cache-matched-key == ''
         env:
           GH_TOKEN: ${{ github.token }}
         run: |

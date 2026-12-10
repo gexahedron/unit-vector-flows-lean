@@ -125,6 +125,69 @@ theorem insert_node_frontier
       · exact hNotChild hParent
       · exact hi.2 parent hParent hMem
 
+
+/-- Every direct child of a ready unprocessed original node is on the
+current processed frontier. The literal parent function makes this
+statement independent of any chosen enumeration of the forest. -/
+theorem ready_child_mem_processed_frontier
+    (done : Finset (Fin N)) (node : Fin N) (hNode : node ∉ done)
+    (hReady : ∀ child,F.IsParent node child → child ∈ done)
+    {child : Fin N} (hChild : F.IsParent node child) :
+    child ∈ done ∧ ∀ parent,F.IsParent parent child → parent ∉ done := by
+  refine ⟨hReady child hChild,?_⟩
+  intro parent hParent
+  obtain ⟨q,hq⟩ := hChild
+  obtain ⟨p,hp⟩ := hParent
+  have hEq : parent = node := congrArg Prod.fst (Option.some.inj (hp.symm.trans hq))
+  simpa only [hEq] using hNode
+
+/-- At the next ready node, every currently exposed original cut is
+either one of its direct-child cuts or belongs to a path-incomparable
+branch. This supplies the classification needed by local parent
+readback outside all frontier supports. -/
+theorem processed_frontier_at_ready_node_cases
+    (done : Finset (Fin N)) (node : Fin N) (hNode : node ∉ done)
+    (hClosed : ∀ i ∈ done,∀ child,F.IsParent i child → child ∈ done)
+    (hReady : ∀ child,F.IsParent node child → child ∈ done)
+    {j : Fin N}
+    (hj : j ∈ done ∧ ∀ parent,F.IsParent parent j → parent ∉ done) :
+    (∃ q,F.parent j = some (node,q)) ∨
+      (j ≠ node ∧
+        ¬ Relation.ReflTransGen (Function.swap F.IsParent) j node ∧
+        ¬ Relation.ReflTransGen (Function.swap F.IsParent) node j) := by
+  have hDown {a b : Fin N}
+      (hp : Relation.ReflTransGen (Function.swap F.IsParent) a b) :
+      b ∈ done → a ∈ done := by
+    induction hp with
+    | refl => exact fun h ↦ h
+    | @tail b c hp hEdge ih =>
+      intro hc
+      exact ih (hClosed c hc b hEdge)
+  have hFrontPathEq {b : Fin N}
+      (hp : Relation.ReflTransGen (Function.swap F.IsParent) j b) :
+      b ∈ done → j = b := by
+    induction hp with
+    | refl => exact fun _ ↦ rfl
+    | @tail b c hp hEdge ih =>
+      intro hc
+      have hb : b ∈ done := hClosed c hc b hEdge
+      have hjb : j = b := ih hb
+      subst b
+      exact (hj.2 c hEdge hc).elim
+  have hNe : j ≠ node := fun h ↦ hNode (h ▸ hj.1)
+  by_cases hChild : F.IsParent node j
+  · exact Or.inl hChild
+  · refine Or.inr ⟨hNe,?_,?_⟩
+    · intro hp
+      cases hp with
+      | refl => exact hNe rfl
+      | @tail middle last hPath hEdge =>
+        have hjMiddle : j = middle := hFrontPathEq hPath (hReady middle hEdge)
+        apply hChild
+        simpa only [hjMiddle] using hEdge
+    · intro hp
+      exact hNode (hDown hp hj.1)
+
 end MatchedNativeBubbleForest
 end JainFirst.Unconditional.ContinuationBubbles
 
@@ -147,3 +210,11 @@ end JainFirst.Unconditional.ContinuationBubbles
 /-- info: 'JainFirst.Unconditional.ContinuationBubbles.MatchedNativeBubbleForest.insert_node_frontier' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms JainFirst.Unconditional.ContinuationBubbles.MatchedNativeBubbleForest.insert_node_frontier
+
+/-- info: 'JainFirst.Unconditional.ContinuationBubbles.MatchedNativeBubbleForest.ready_child_mem_processed_frontier' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms JainFirst.Unconditional.ContinuationBubbles.MatchedNativeBubbleForest.ready_child_mem_processed_frontier
+
+/-- info: 'JainFirst.Unconditional.ContinuationBubbles.MatchedNativeBubbleForest.processed_frontier_at_ready_node_cases' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms JainFirst.Unconditional.ContinuationBubbles.MatchedNativeBubbleForest.processed_frontier_at_ready_node_cases

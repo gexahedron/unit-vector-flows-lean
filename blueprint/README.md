@@ -2,6 +2,8 @@
 
 [Open the current blueprint](index.html) · [Paper](../paper/v2_simplified_main/s2_flows_bridgeless_graphs.pdf).
 
+Supplementary [independent identity-face review and input-replay documentation](evidence/identity-face-count-969b/README.md) records the unchanged original accepted proof inputs and preserves the earlier integration packets. It leaves the active proof graph and its geometry unchanged.
+
 The current active blueprint has **688 actions and 1697 arrows: 605 Formalized,
 79 Open and 4 Conditional**. The [nine-obligation continuation reduction](evidence/proof-reduction-920f/README.md)
 removes **2 Open and 7 Conditional actions**, taking the fresh main integration
