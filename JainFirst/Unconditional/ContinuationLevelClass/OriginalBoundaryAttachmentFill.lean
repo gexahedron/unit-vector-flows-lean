@@ -11,6 +11,7 @@ public import JainFirst.Unconditional.ContinuationBubbles.BoundaryNeckComparable
 import Mathlib.Analysis.InnerProductSpace.EuclideanDist
 import Mathlib.Order.Interval.Set.Infinite
 import all JainFirst.StripBubble2Separation
+import all JainFirst.StripCompactnessRescaling
 
 /-! Fill unrepresented finite attachments of actual original boundary charts.
 The original native no-atom estimate and one fixed good sample control
@@ -152,7 +153,7 @@ private theorem original_boundary_small_mass_whole_neighborhood
       have h := hFirst n (LInv x)
       change (G.symm (L (LInv x),w n (L (LInv x)))).1 = L (LInv x) at h
       simpa only [Complex.equivRealProdCLM.apply_symm_apply] using h
-    exact ⟨by simpa only [Set.mem_setOf_eq,hF] using hxe,hxj⟩
+    exact ⟨by simpa only [Set.mem_ofPred_eq,hF] using hxe,hxj⟩
   obtain ⟨margin,hmargin,θ,hθ,hControl⟩ :=
     ContinuationLevelClass.exists_original_native_signed_half_disc_whole_mark_control
       hf.isNondegenerate D' G hΩg U htame hLG hCG he heS
@@ -395,7 +396,7 @@ theorem frozen_actual_boundary_whole_neighborhood_of_no_old_descendant
   have hqTop : q.2 = if top then 1 else 0 := tendsto_nhds_unique hIm hConst
   have hRe : Tendsto (fun n ↦ (P.center parent n).re-shift n) atTop (𝓝 q.1) := by
     have h := (Complex.continuous_re.tendsto (LInv q)).comp hAnchor.1
-    simpa only [Function.comp_def,Complex.sub_re,Complex.ofReal_re,
+    simpa only [shift,Function.comp_def,Complex.sub_re,Complex.ofReal_re,
       Complex.equivRealProdCLM_symm_apply_re] using h
   have hc : Tendsto c atTop (𝓝 0) := by
     cases top
@@ -457,7 +458,9 @@ theorem frozen_actual_boundary_whole_neighborhood_of_no_old_descendant
       stripMap (u (P.subsequence n)).map (L (planeRescale (P.center parent n) (P.scale parent n) y))
     apply congrArg (stripMap (u (P.subsequence n)).map)
     have h := congrArg L (hn y)
-    simpa only [map_add,Complex.equivRealProdCLM.apply_symm_apply] using h
+    have hReal : L (shift n : ℂ) = (shift n,0) := by
+      simp only [Complex.equivRealProdCLM_apply,Complex.ofReal_re,Complex.ofReal_im]
+    simpa only [map_add,Complex.equivRealProdCLM.apply_symm_apply,hReal] using h
   have hVal : ∀ y ∈ HP \ (P.attachment parent : Set ℂ),
       Tendsto (fun n ↦ w n (B (planeRescale (c n) (d n) y))) atTop (𝓝 (P.map parent y)) := by
     intro y hy
@@ -494,7 +497,7 @@ theorem frozen_actual_boundary_whole_neighborhood_of_no_old_descendant
     have hzS : LInv x ∈ complexStrip ∩ L ⁻¹' ball q 1 := by
       refine ⟨?_,?_⟩
       · have hxI : x.2 ∈ Icc (0 : ℝ) 1 := hxS
-        simpa only [complexStrip,Set.mem_setOf_eq,Complex.equivRealProdCLM_symm_apply_im] using hxI
+        simpa only [complexStrip,Set.mem_ofPred_eq,Complex.equivRealProdCLM_symm_apply_im] using hxI
       · change L (LInv x) ∈ ball q 1
         rwa [Complex.equivRealProdCLM.apply_symm_apply]
     have hh := hn (LInv x) hzS

@@ -58,13 +58,13 @@ private theorem signed_affine_closed_ball (c : ℂ) {d : ℝ} (hd : d ≠ 0) (q 
     refine ⟨y,?_,hRead⟩
     have h := mem_closedBall.1 hz
     rw [← hRead,signed_affine_dist] at h
-    exact mem_closedBall.2 ((mul_le_mul_left hD).1 h)
+    exact mem_closedBall.2 ((mul_le_mul_iff_right₀ hD).1 h)
 
 private theorem native_shape_interior_ball_source
     {c : ℕ → ℂ} {d : ℕ → ℝ} {S : Set ℂ}
     (hShape : NativePhysicalChartShape c d S) (shift : ℕ → ℝ)
     (hd : ∀ᶠ n in atTop, d n ≠ 0) (hd₀ : Tendsto d atTop (𝓝 0))
-    {q : ℂ} {r : ℝ} (hr : 0 < r) (hBall : closedBall q r ⊆ interior S) :
+    {q : ℂ} {r : ℝ} (_hr : 0 < r) (hBall : closedBall q r ⊆ interior S) :
     ∀ᶠ n in atTop, MapsTo (planeRescale (c n-(shift n:ℂ)) (d n)) (closedBall q r) SO := by
   let B := ‖q‖+r+1
   have hBound (z : ℂ) (hz : z ∈ closedBall q r) : |z.im| < B := by
@@ -238,8 +238,11 @@ theorem frozen_actual_interior_whole_mark_of_no_old_descendant
       (L (planeRescale (c n) (d n) z)+(shift n,0)) =
       stripMap (u (P.subsequence n)).map (L (planeRescale (P.center parent n) (d n) z))
     congr 1
-    ext <;> simp only [c,planeRescale,Prod.add_def,Complex.add_re,Complex.add_im,
-      Complex.sub_re,Complex.sub_im,Complex.ofReal_re,Complex.ofReal_im] <;> ring
+    rw [← show L (shift n : ℂ) = (shift n,0) from by
+      simp [Complex.equivRealProdCLM_apply], ← map_add]
+    congr 1
+    dsimp only [c,planeRescale]
+    abel
   intro Vmark hMark
   obtain ⟨ε,hε,hεU⟩ := Metric.mem_nhds_iff.1 hMark
   obtain ⟨θ,hθ,hOsc⟩ := ContinuationLevelClass.exists_original_native_interior_disc_oscillation
@@ -339,7 +342,8 @@ theorem frozen_actual_interior_whole_mark_of_no_old_descendant
     have hAt' : LInv z ∈ SO ∩ L ⁻¹' A := by
       refine ⟨?_,?_⟩
       · change (L (LInv z)).2 ∈ Ioo (0:ℝ) 1
-        simpa only [Complex.equivRealProdCLM.apply_symm_apply] using hz.1
+        simpa only [Complex.equivRealProdCLM.apply_symm_apply] using
+          (show z.2 ∈ Ioo (0 : ℝ) 1 from hz.1)
       · change L (LInv z) ∈ A
         simpa only [Complex.equivRealProdCLM.apply_symm_apply] using hVA hz
     simpa only [Complex.equivRealProdCLM.apply_symm_apply] using (hNative _ hAt').1

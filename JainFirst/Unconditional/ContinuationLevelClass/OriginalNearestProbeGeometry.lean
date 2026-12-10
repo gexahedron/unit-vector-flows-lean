@@ -115,7 +115,6 @@ theorem nearest_original_probe_excludes_intrusive_lens_point
         rw [zero_mul] at h
         refine h.congr' ?_
         filter_upwards [hr j] with n hn
-        change (r inner n/d n)*(d n/r j n) = r inner n/r j n
         field_simp [(hd n).ne',hn]
       exact hNoAncestor j hj ⟨q,hq,hPoint,hBelow⟩
 
