@@ -1,6 +1,7 @@
 module
 
 public import JainFirst.Unconditional.DiscNonlinear.Scale
+public import JainFirst.Unconditional.DiscNonlinear.CompletedTrineFaceConformalDiagonal
 import Mathlib.Tactic
 
 /-! A scale-independent bound only on the actual original transition or exterior. -/
@@ -65,3 +66,55 @@ end JainFirst.Unconditional.DiscNonlinear.DiscSpliceCutoff
 /-- info: 'JainFirst.Unconditional.DiscNonlinear.DiscSpliceCutoff.conformalDensity_le_eightyOne_off_core' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms JainFirst.Unconditional.DiscNonlinear.DiscSpliceCutoff.conformalDensity_le_eightyOne_off_core
+
+namespace JainFirst.Unconditional.DiscNonlinear.DiscSpliceCutoff
+
+open JainFirst.NativeDiscFacePreglue
+open JainFirst.Unconditional.DiscNonlinear
+open JainFirst.Unconditional.DiscNonlinear.TrineFace
+
+set_option autoImplicit false
+
+variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
+
+/-- The actual conformal jet encoder has a uniform pointwise bound on the
+original off-core transition and exterior; no bound at the node is asserted. -/
+theorem faceJetDiagonal_sqrt_scaleFactor_norm_le_off_core
+    (upper : Bool) (node ε : ℝ) (z : ℝ × ℝ)
+    (hζ : (1 : ℝ) / 8 ≤ ‖sideCoordinate upper node z‖) :
+    ‖(faceJetDiagonal (Real.sqrt (scaleFactor ε (sideCoordinate upper node z))) :
+      E × E × E →L[ℝ] E × E × E)‖ ≤ 3 := by
+  let k := Real.sqrt (scaleFactor ε (sideCoordinate upper node z))
+  have hlo : (1 : ℝ) / 9 ≤ scaleFactor ε (sideCoordinate upper node z) :=
+    scaleFactor_lower_off_core ε hζ
+  have hhi : scaleFactor ε (sideCoordinate upper node z) ≤ 1 :=
+    scaleFactor_le_one ε (sideCoordinate upper node z)
+  have hthird : Real.sqrt ((1 : ℝ) / 9) = (1 : ℝ) / 3 := by
+    calc
+      Real.sqrt ((1 : ℝ) / 9) = Real.sqrt (((1 : ℝ) / 3) ^ 2) :=
+        congrArg Real.sqrt (by norm_num)
+      _ = (1 : ℝ) / 3 := Real.sqrt_sq (by norm_num)
+  have hklo : (1 : ℝ) / 3 ≤ k := by
+    calc
+      (1 : ℝ) / 3 = Real.sqrt ((1 : ℝ) / 9) := hthird.symm
+      _ ≤ k := Real.sqrt_le_sqrt hlo
+  have hkhi : k ≤ 1 := by
+    calc
+      k ≤ Real.sqrt 1 := Real.sqrt_le_sqrt hhi
+      _ = 1 := Real.sqrt_one
+  have hthird_pos : (0 : ℝ) < 1 / 3 := by norm_num
+  have hkp : 0 < k := hthird_pos.trans_le hklo
+  have hkinv : k⁻¹ ≤ 3 := by
+    calc
+      k⁻¹ ≤ ((1 : ℝ) / 3)⁻¹ := ((inv_le_inv₀ hkp hthird_pos).2 hklo)
+      _ = 3 := by norm_num
+  have hmax : max |k| |k⁻¹| ≤ (3 : ℝ) := by
+    rw [abs_of_pos hkp, abs_of_pos (inv_pos.mpr hkp)]
+    exact max_le (hkhi.trans (by norm_num)) hkinv
+  exact (faceJetDiagonal_norm_le (E := E) k).trans hmax
+
+end JainFirst.Unconditional.DiscNonlinear.DiscSpliceCutoff
+
+/-- info: 'JainFirst.Unconditional.DiscNonlinear.DiscSpliceCutoff.faceJetDiagonal_sqrt_scaleFactor_norm_le_off_core' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms JainFirst.Unconditional.DiscNonlinear.DiscSpliceCutoff.faceJetDiagonal_sqrt_scaleFactor_norm_le_off_core
