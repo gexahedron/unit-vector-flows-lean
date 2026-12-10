@@ -28044,24 +28044,234 @@
       ]
     },
     "continuation-maps--breaking-limit-uniqueness": {
-      "nodeSha256": "82236a2408365c8996c31be8dcfe13537df9666303994142533dc3f2164af2d5",
+      "nodeSha256": "003ed63b0da3c672c7cfd578899ef868f8ea722b9ee331411ac271b82760089b",
       "reviewBasis": [
-        "blueprintSplit025"
+        "blueprintSplit025",
+        "continuationLimitUniqueness268b"
       ],
       "sourceChecks": [
         {
-          "path": "JainFirst/Unconditional/Gluing/StripBrokenConvergence.lean",
-          "declaration": "StripBrokenConverges",
-          "line": 57,
-          "materialHypotheses": "Autonomous convergence template; continuation uniqueness remains Open.",
-          "role": "statement"
+          "path": "JainFirst/Unconditional/ContinuationLimitUniqueness/Convergence.lean",
+          "declaration": "JainFirst.Unconditional.ContinuationLimitUniqueness.SmoothReading",
+          "line": 59,
+          "role": "statement",
+          "materialHypotheses": "Closed-strip compact C-infinity readings of the original compactified source maps; first-jet convergence is derived from these same readings.",
+          "kind": "inductive"
         },
         {
-          "path": "JainFirst/Unconditional/Gluing/CollarAssembly.lean",
-          "declaration": "t2Space",
-          "line": 370,
-          "materialHypotheses": "Requires uniqueness of the specified convergence limits to prove Hausdorffness.",
-          "role": "statement"
+          "path": "JainFirst/Unconditional/ContinuationLimitUniqueness/Convergence.lean",
+          "declaration": "JainFirst.Unconditional.ContinuationLimitUniqueness.SmoothReading.firstJetReading",
+          "line": 79,
+          "role": "statement",
+          "materialHypotheses": "Uses the same maps, centres and limit; no replacement sequence or chart derivative premise is added.",
+          "kind": "theorem"
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationLimitUniqueness/Central.lean",
+          "declaration": "JainFirst.Unconditional.ContinuationLimitUniqueness.central_full_ends_eq",
+          "line": 52,
+          "role": "statement",
+          "materialHypotheses": "Identifies the complete endpoint chord paths from equality of the original untranslated central maps.",
+          "kind": "theorem"
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationLimitUniqueness/Central.lean",
+          "declaration": "JainFirst.Unconditional.ContinuationLimitUniqueness.not_interior_and_negative_reading",
+          "line": 82,
+          "role": "statement",
+          "materialHypotheses": "Whole compactified-map convergence and an escaping negative reading contradict nonstationarity of the autonomous end; no interior energy premise.",
+          "kind": "theorem"
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationLimitUniqueness/Central.lean",
+          "declaration": "JainFirst.Unconditional.ContinuationLimitUniqueness.not_interior_and_positive_reading",
+          "line": 105,
+          "role": "statement",
+          "materialHypotheses": "The corresponding positive-end exclusion retains the original full compactified topology and requires no interior energy premise.",
+          "kind": "theorem"
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationLimitUniqueness/EndAccounting.lean",
+          "declaration": "JainFirst.Unconditional.ContinuationLimitUniqueness.central_and_escaping_energy_le_limit",
+          "line": 73,
+          "role": "statement",
+          "materialHypotheses": "Bounds original central plus separated end masses using actual total-energy convergence and existing finite-window Fatou accounting.",
+          "kind": "theorem"
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationLimitUniqueness/EndAccounting.lean",
+          "declaration": "JainFirst.Unconditional.ContinuationLimitUniqueness.exists_frequently_bounded_native_end_centres",
+          "line": 159,
+          "role": "statement",
+          "materialHypotheses": "Nonstationary autonomous positivity forces frequently bounded relative end centres; the actual central continuation strip may be stationary or have zero energy.",
+          "kind": "theorem"
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationLimitUniqueness/EndComparison.lean",
+          "declaration": "JainFirst.Unconditional.ContinuationLimitUniqueness.full_chords_eq_of_map_eq_shift",
+          "line": 121,
+          "role": "statement",
+          "materialHypotheses": "A longitudinal translate of an autonomous strip has the same complete chord paths, not just endpoint evaluations.",
+          "kind": "theorem"
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationLimitUniqueness/EndComparison.lean",
+          "declaration": "JainFirst.Unconditional.ContinuationLimitUniqueness.stripPoint_eq_of_frequently_bounded_centres",
+          "line": 145,
+          "role": "statement",
+          "materialHypotheses": "Arbitrary original compactified source maps and the supplied centres determine equality in the existing autonomous translation quotient.",
+          "kind": "theorem"
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationLimitUniqueness/Density.lean",
+          "declaration": "JainFirst.Unconditional.ContinuationLimitUniqueness.central_densityReading",
+          "line": 105,
+          "role": "statement",
+          "materialHypotheses": "Derives actual physical central density convergence from the supplied first jets, with the original continuation datum.",
+          "kind": "theorem"
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationLimitUniqueness/Density.lean",
+          "declaration": "JainFirst.Unconditional.ContinuationLimitUniqueness.negative_end_densityReading",
+          "line": 169,
+          "role": "statement",
+          "materialHypotheses": "Derives original shifted continuation density convergence at the supplied negative escaping centres using that datum's exact negative collar.",
+          "kind": "theorem"
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationLimitUniqueness/Density.lean",
+          "declaration": "JainFirst.Unconditional.ContinuationLimitUniqueness.positive_end_densityReading",
+          "line": 185,
+          "role": "statement",
+          "materialHypotheses": "Derives the corresponding original positive-end density convergence; translated continuation maps are not declared global autonomous strips.",
+          "kind": "theorem"
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationLimitUniqueness/Native.lean",
+          "declaration": "JainFirst.Unconditional.ContinuationLimitUniqueness.NegativeBoundary",
+          "line": 41,
+          "role": "statement",
+          "materialHypotheses": "Retains the full middle chord and literal continuation strip; only the actual nonstationary autonomous StripModuli factor is quotiented.",
+          "kind": "definition"
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationLimitUniqueness/Native.lean",
+          "declaration": "JainFirst.Unconditional.ContinuationLimitUniqueness.PositiveBoundary",
+          "line": 49,
+          "role": "statement",
+          "materialHypotheses": "Retains the original positive endpoint datum and supports, middle chord and literal central continuation strip.",
+          "kind": "definition"
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationLimitUniqueness/Native.lean",
+          "declaration": "JainFirst.Unconditional.ContinuationLimitUniqueness.NativeLimit",
+          "line": 56,
+          "role": "statement",
+          "materialHypotheses": "Disjoint union of the original native continuation fibre and both original nonstationary end carriers, allowing arbitrary central index as a stronger ambient uniqueness statement.",
+          "kind": "definition"
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationLimitUniqueness/Native.lean",
+          "declaration": "JainFirst.Unconditional.ContinuationLimitUniqueness.NativeConverges",
+          "line": 92,
+          "role": "statement",
+          "materialHypotheses": "Interior convergence is exactly compactified-map convergence; broken readings contain original closed-strip smooth convergence, correct centre escape and original total-energy convergence.",
+          "kind": "definition"
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationLimitUniqueness/Native.lean",
+          "declaration": "JainFirst.Unconditional.ContinuationLimitUniqueness.negative_limit_unique",
+          "line": 104,
+          "role": "statement",
+          "materialHypotheses": "Same-end comparison preserves complete middle chord, literal central component and original autonomous quotient point.",
+          "kind": "theorem"
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationLimitUniqueness/Native.lean",
+          "declaration": "JainFirst.Unconditional.ContinuationLimitUniqueness.positive_limit_unique",
+          "line": 134,
+          "role": "statement",
+          "materialHypotheses": "Positive same-end comparison has the same full equality contract.",
+          "kind": "theorem"
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationLimitUniqueness/Native.lean",
+          "declaration": "JainFirst.Unconditional.ContinuationLimitUniqueness.not_negative_and_positive_limits",
+          "line": 165,
+          "role": "statement",
+          "materialHypotheses": "Actual central-plus-two-end energy accounting excludes simultaneous opposite-sign limits without requiring positive central energy.",
+          "kind": "theorem"
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationLimitUniqueness/Native.lean",
+          "declaration": "JainFirst.Unconditional.ContinuationLimitUniqueness.native_limit_unique",
+          "line": 187,
+          "role": "statement",
+          "materialHypotheses": "Finite-dimensional manifold, nondegenerate form, original exact negative and positive collars, actual same-datum sequence and two supplied NativeConverges readings imply equality; no uniqueness or compactness premise.",
+          "kind": "theorem"
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationLimitUniqueness/Native.lean",
+          "declaration": "JainFirst.Unconditional.ContinuationLimitUniqueness.native_indexOne_limit_unique",
+          "line": 214,
+          "role": "statement",
+          "materialHypotheses": "Direct restriction to the caller's unchanged index-one subtype and full index function; no index classification is proved or assumed beyond the subtype.",
+          "kind": "theorem"
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationLimitUniqueness/Paper.lean",
+          "declaration": "JainFirst.Unconditional.ContinuationLimitUniqueness.negativeBoundaryOfRepresentatives",
+          "line": 41,
+          "role": "statement",
+          "materialHypotheses": "The literal supplied matched central/autonomous pair is sent to its existing quotient boundary point, retaining its full middle chord.",
+          "kind": "definition"
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationLimitUniqueness/Paper.lean",
+          "declaration": "JainFirst.Unconditional.ContinuationLimitUniqueness.positiveBoundaryOfRepresentatives",
+          "line": 49,
+          "role": "statement",
+          "materialHypotheses": "The positive matched-pair constructor preserves original supports and datum.",
+          "kind": "definition"
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationLimitUniqueness/Paper.lean",
+          "declaration": "JainFirst.Unconditional.ContinuationLimitUniqueness.negativeBoundary_has_representative",
+          "line": 58,
+          "role": "statement",
+          "materialHypotheses": "Every existing negative quotient boundary point has an actual original representative; the middle chord and centre are retained literally.",
+          "kind": "theorem"
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationLimitUniqueness/Paper.lean",
+          "declaration": "JainFirst.Unconditional.ContinuationLimitUniqueness.positiveBoundary_has_representative",
+          "line": 71,
+          "role": "statement",
+          "materialHypotheses": "The corresponding original positive quotient carrier is covered by its actual representatives.",
+          "kind": "theorem"
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationLimitUniqueness/Paper.lean",
+          "declaration": "JainFirst.Unconditional.ContinuationLimitUniqueness.admissibleFamily_native_limit_unique",
+          "line": 89,
+          "role": "statement",
+          "materialHypotheses": "Uses exactly the caller's F, parameter and F.data parameter, with F.exact_negative parameter and F.exact_positive parameter. Universal over actual admissible families; source review maps all nine paper constructors to their stored K.family, without claiming a separately compiled constructor eliminator.",
+          "kind": "theorem"
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationLimitUniqueness/Paper.lean",
+          "declaration": "JainFirst.Unconditional.ContinuationLimitUniqueness.admissibleFamily_indexOne_limit_unique",
+          "line": 101,
+          "role": "statement",
+          "materialHypotheses": "Same supplied family/member, supports, full chord paths and retained index function; uniqueness on its original index-one subtype.",
+          "kind": "theorem"
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationLimitUniqueness/Audit.lean",
+          "declaration": "run_cmd: exhaustive actual-origin/public-head/contract-body/recursive-axiom audit",
+          "line": 33,
+          "role": "verification",
+          "materialHypotheses": "Exhaustive actual-origin inspection of all seven implementation modules including private/generated declarations; all 44 required public heads and ten contract bodies. Acceptance requires the completed strict audit and its actual recursive-axiom result."
         }
       ]
     },
@@ -63229,7 +63439,15 @@
     "docs/validation/native-interior-charts-d032/actual-original-contract-acceptance-d032.md": "3650a055ffde577502cada9122a8a8b5450b591125fc4034cc24b9bb3c8d43c0",
     "docs/validation/native-interior-charts-d032/pr151-selected-packet-interface-review-d032.md": "f2d56525e12ba1bbb90b0eb17189862026101f7722eb480eb95005a194fa6400",
     "docs/validation/native-interior-charts-d032/disc-norm-applicability-d032.md": "669102543a1c5d882f021d52d7bd0b8434a747b76f04c5c635b68b6a42114b30",
-    "docs/validation/native-interior-charts-d032/base-chain-disc-norm-applicability-d032.md": "829776a979257ccf89af01db740dd24d8d8a292bc6fc9d0be6fecd67b96b46d8"
+    "docs/validation/native-interior-charts-d032/base-chain-disc-norm-applicability-d032.md": "829776a979257ccf89af01db740dd24d8d8a292bc6fc9d0be6fecd67b96b46d8",
+    "JainFirst/Unconditional/ContinuationLimitUniqueness/Convergence.lean": "8c90be42404737d19b57bbcef45f503d846301a8ae89a5c2165fd25f6c9ddbe8",
+    "JainFirst/Unconditional/ContinuationLimitUniqueness/Central.lean": "83b20b3b48dfb236a264a9cecc0cf054f10516a3b7d2265546c600980a9dae71",
+    "JainFirst/Unconditional/ContinuationLimitUniqueness/EndAccounting.lean": "caf89904cc642495793d3741bdf73a51779729c55615456aef5fd7b4afc9255b",
+    "JainFirst/Unconditional/ContinuationLimitUniqueness/EndComparison.lean": "6e72e548f818ca313cd25a289e9b9167d13dfc0f0943b453fd9a67c174b51734",
+    "JainFirst/Unconditional/ContinuationLimitUniqueness/Density.lean": "a4eb1ef8801d6aef15cdb14b5928042a517d8604c3bfed0842b98b1879c009f5",
+    "JainFirst/Unconditional/ContinuationLimitUniqueness/Native.lean": "5d5b4deac4bbd6ab3d5c19f516047935da09562c0cb408b2214bad2047d948b4",
+    "JainFirst/Unconditional/ContinuationLimitUniqueness/Paper.lean": "a60e43b58b62ff47e13e40f60445812a9b7fb5d4b64bcb2c370afb652e1fa2bb",
+    "JainFirst/Unconditional/ContinuationLimitUniqueness/Audit.lean": "91a72a647744554eac1bf43211bbc47dd2691ff22a17b438fae89243d12dc035"
   },
   "stageCoherentCorrections": {
     "date": "2026-12-06",
@@ -63447,8 +63665,8 @@
   },
   "statusCounts": {
     "proved": 608,
-    "open": 171,
-    "conditional": 12
+    "open": 170,
+    "conditional": 13
   },
   "trineCoherentCorrections": {
     "date": "2026-12-06",
@@ -66170,5 +66388,21 @@
       "Borrowed/external binary bodies are absent from the scoped packet; their stable input records and authenticated unchanged Lake phase remain the stated dependency evidence, without an independent physical replay claim.",
       "Final transport review 8dfb7a82 supersedes the interim transport wording; its independently checked materialization 71c08c3a and both provider captures are bound here."
     ]
+  },
+  "continuationLimitUniqueness268b": {
+    "action": "continuation-maps--breaking-limit-uniqueness",
+    "status": "conditional",
+    "acceptance": "docs/validation/continuation-limit-uniqueness-268b/recovery-20261209/independent-acceptance-new.json",
+    "proofSourceCommit": "2cd931f3f5cf256e56f3fa093a56f978fc2cfd40",
+    "publicationSourceCommit": "a060539ab04050e76395a6c8328c694bc4099e29",
+    "originalActionHistory": "blueprint/atomic/history/continuation-limit-uniqueness-268b-before.json",
+    "originalPrerequisites": [
+      "continuation-maps--index-one-broken-convergence",
+      "continuation-maps--unbroken-limit-convergence"
+    ],
+    "remainingBoundary": "The two original convergence producers remain separate Open actions: construction of allowed broken limits with all closed-strip jets and total-energy exhaustion; and compactified-map convergence to an unbroken native limit with its original index. This contribution does not establish compactness/extraction, allowed-face classification, collar construction or coherence, Hausdorff compactification, orientations, finite counts, continuation chain maps or the final Jain conjecture.",
+    "originalStatementAssumptionsAndNeedsPreserved": true,
+    "allOtherActionsPreserved": true,
+    "frozenStructureAndGeometryPreserved": true
   }
 }

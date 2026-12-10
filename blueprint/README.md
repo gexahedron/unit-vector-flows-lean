@@ -295,3 +295,7 @@ For the required retained fixed problems, one subsequence has its original centr
 ## Removable continuation punctures
 
 The actual retained limit maps extend over their finite interior and boundary punctures. Both native boundary tracks, the original equation, and the limiting map’s physical energy are preserved. The selected family is not re-extracted. [Strict verification](evidence/native-continuation-removable-punctures.json).
+
+## Unique limits in the original continuation fibre
+
+The [accepted continuation limit-uniqueness proof](../docs/validation/continuation-limit-uniqueness-268b/hosted-48425471339-recovered-readable-v1/mechanical-acceptance.json) identifies limits of the same original native continuation sequence, retaining the supplied family member, full chords and literal central component. Only the original nonstationary autonomous factor is quotiented by translation. The proof covers same-end, opposite-end and interior/broken comparisons; the central component may have zero energy. The universal actual-family theorem applies directly to the nine stored paper families; no separately compiled nine-constructor eliminator is claimed. This one action is **Conditional** on its two unchanged original convergence producers. Existence, extraction, index preservation and compactification retain their separate obligations. The original statement, assumptions, arrows and frozen geometry are preserved.

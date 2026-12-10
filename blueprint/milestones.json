@@ -19383,7 +19383,7 @@
       "assumptions": "Use the required selected comparison problems and retained data specified in continuation-analysis--end-window-passage."
     },
     {
-      "status": "open",
+      "status": "conditional",
       "legacyId": "continuation-regularity",
       "group": "Ordinary strips and minimal discs",
       "paper": "s3",
@@ -19397,10 +19397,28 @@
       ],
       "files": [
         "JainFirst/Unconditional/Gluing/StripBrokenConvergence.lean",
-        "JainFirst/Unconditional/Gluing/CollarAssembly.lean"
+        "JainFirst/Unconditional/Gluing/CollarAssembly.lean",
+        "JainFirst/Unconditional/ContinuationLimitUniqueness/Convergence.lean",
+        "JainFirst/Unconditional/ContinuationLimitUniqueness/Central.lean",
+        "JainFirst/Unconditional/ContinuationLimitUniqueness/EndAccounting.lean",
+        "JainFirst/Unconditional/ContinuationLimitUniqueness/EndComparison.lean",
+        "JainFirst/Unconditional/ContinuationLimitUniqueness/Density.lean",
+        "JainFirst/Unconditional/ContinuationLimitUniqueness/Native.lean",
+        "JainFirst/Unconditional/ContinuationLimitUniqueness/Paper.lean",
+        "JainFirst/Unconditional/ContinuationLimitUniqueness/Audit.lean"
       ],
-      "evidence": "Open. StripBrokenConverges is the autonomous template. FaceCollars.t2Space requires uniqueness of the specified convergence limits; continuation extraction and a list of formal faces do not supply this hypothesis.",
-      "assumptions": "Use the required selected comparison problems and retained data specified in continuation-analysis--end-window-passage. The K component is never quotiented or translated. Use the same full middle chord and suppress stationary redundant end levels. This includes exclusion of simultaneous native-interior and broken limits."
+      "evidence": "Conditional application. ContinuationLimitUniqueness.admissibleFamily_native_limit_unique proves unique limits in the original native interior/negative/positive carrier for every sequence of actual strips of the supplied AdmissibleContinuationFamily member F.data parameter; admissibleFamily_indexOne_limit_unique retains any supplied full index function and restricts that theorem to its original index-one fibre. The complete central strip and full middle chord are identified literally; only the existing nonstationary autonomous component is quotiented by translation. The proof covers same-end, opposite-end and interior/broken comparisons using the original convergence and physical energies, without a uniqueness assumption or a positive-energy hypothesis on the central component. The original two Open prerequisites still supply existence/extraction of those convergence readings. The universal supplied-family theorem applies to each of the nine stored paper families; no separately compiled nine-constructor eliminator is claimed. Accepted evidence: docs/validation/continuation-limit-uniqueness-268b/hosted-48425471339-recovered-readable-v1/mechanical-acceptance.json.",
+      "assumptions": "Use the required selected comparison problems and retained data specified in continuation-analysis--end-window-passage. The K component is never quotiented or translated. Use the same full middle chord and suppress stationary redundant end levels. This includes exclusion of simultaneous native-interior and broken limits.",
+      "conditionalOn": [
+        {
+          "node": "continuation-maps--index-one-broken-convergence",
+          "hypothesis": "For the same required K, retained member, full outer chords and native index-one sequence, produce an allowed nonstationary end breaking with its unchanged full middle chord, literal untranslated K component and original autonomous translation-quotient point, together with all closed-strip chart derivatives on compact sets at zero and the supplied escaping end centres and convergence of the original total energies to the sum of those two components. The checked uniqueness theorem consumes these original readings; it does not construct this subsequence or its no-neck-energy conclusion."
+        },
+        {
+          "node": "continuation-maps--unbroken-limit-convergence",
+          "hypothesis": "For the same required K, retained member, full outer chords and native sequence whose ordered levels contain only its central level without concentration, produce the original native limit of the same index with uniform convergence on the entire compactified square. The checked uniqueness theorem consumes precisely that compactified-map convergence, without adding energy or derivative assumptions at interior limits; it does not prove extraction, uniform tails or preservation of the index."
+        }
+      ]
     },
     {
       "id": "continuation-maps--one-dimensional-compactification",
