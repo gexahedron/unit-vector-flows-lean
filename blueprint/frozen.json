@@ -713,17 +713,6 @@
       ]
     },
     {
-      "id": "face-pregluing--disc-coherent-corrections",
-      "title": "Select one scale-continuous family of disc-face corrections",
-      "group": "Nonlinear gluing",
-      "needs": [
-        "face-pregluing--disc-centre-residual",
-        "face-pregluing--disc-equation-continuity",
-        "face-pregluing--disc-slice-inverse",
-        "nonlinear-estimates"
-      ]
-    },
-    {
       "id": "uniform-right-inverse--disc-nodal-inverse",
       "title": "Invert the nodal limit operators of the minimal-disc faces",
       "group": "Nonlinear gluing",
@@ -1174,7 +1163,10 @@
       "title": "Converge the physical jets of the disc recoveries",
       "group": "Nonlinear gluing",
       "needs": [
-        "face-pregluing--disc-coherent-corrections"
+        "face-pregluing--disc-centre-residual",
+        "face-pregluing--disc-equation-continuity",
+        "face-pregluing--disc-slice-inverse",
+        "nonlinear-estimates"
       ]
     },
     {
@@ -2807,22 +2799,6 @@
       ]
     },
     {
-      "id": "vertex-zero",
-      "title": "Cancel the selected finite native count",
-      "group": "The four vertex generators",
-      "needs": [
-        "vertex-shape",
-        "vertex-factor-swap-transport",
-        "pair-square--local-height-curvature",
-        "trine-potential",
-        "torus-potential",
-        "weights--characteristic-two",
-        "weights--cubic-sum",
-        "native-hemisphere-weight-calibration",
-        "semilinear-vertex-cancellation--scalar-pair"
-      ]
-    },
-    {
       "id": "isolated-product",
       "title": "Classify the full isolated product carrier",
       "group": "The four vertex generators",
@@ -4028,7 +4004,7 @@
       "title": "Construct the independent-data weighted comparison map",
       "group": "Replacing one edge",
       "needs": [
-        "continuation-maps--one-dimensional-compactification",
+        "continuation-maps--breaking-coverage",
         "transverse-test-image--continuation-sewing-weight",
         "transverse-test-image--continuation-class-local-constancy",
         "cylindrical-comparison--autonomous-continuation-weights",
@@ -4074,15 +4050,6 @@
       ]
     },
     {
-      "id": "cylindrical-comparison",
-      "title": "Retract the triangular strip operator to its sphere end",
-      "group": "Replacing one edge",
-      "needs": [
-        "cylindrical-comparison--identify-end-complexes",
-        "cylindrical-comparison--identify-triangular-complex"
-      ]
-    },
-    {
       "id": "cylindrical-comparison--actual-index-attachment",
       "title": "Attach the actual cylindrical moving-boundary index",
       "group": "Replacing one edge",
@@ -4121,21 +4088,11 @@
       "title": "Prove the moving comparison maps are chain maps",
       "group": "Replacing one edge",
       "needs": [
-        "continuation-maps--one-dimensional-compactification",
+        "continuation-maps--breaking-coverage",
         "transverse-test-image--continuation-class-local-constancy",
         "transverse-test-image--continuation-sewing-weight",
         "cylindrical-comparison--autonomous-continuation-weights",
         "end-blocks--triangular-order"
-      ]
-    },
-    {
-      "id": "cylindrical-comparison--identify-triangular-complex",
-      "title": "Identify actual continuation maps with the triangular complex",
-      "group": "Replacing one edge",
-      "needs": [
-        "continuation-homotopies",
-        "cross-block-equation",
-        "cylindrical-comparison--comparison-chain-maps"
       ]
     },
     {
@@ -4614,9 +4571,7 @@
         "continuation-homotopies--parameter-equation-passage",
         "cylindrical-continuation-energy",
         "cylindrical-comparison--actual-index-attachment",
-        "continuation-analysis--parameter-fredholm",
-        "continuation-analysis--parameter-universal-onto",
-        "continuation-analysis--identity-face-regularity"
+        "continuation-analysis--parameter-fredholm"
       ]
     },
     {
@@ -4637,9 +4592,7 @@
         "continuation-homotopies--parameter-small-energy",
         "cylindrical-continuation-energy",
         "cylindrical-comparison--actual-index-attachment",
-        "continuation-analysis--parameter-fredholm",
-        "continuation-analysis--parameter-universal-onto",
-        "continuation-analysis--identity-face-regularity"
+        "continuation-analysis--parameter-fredholm"
       ]
     },
     {
@@ -4694,8 +4647,7 @@
         "continuation-homotopies--parameter-unbroken-convergence",
         "continuation-homotopies--parameter-limit-energy",
         "continuation-analysis--endpoint-compactness",
-        "continuation-maps--index-zero-single-level",
-        "continuation-maps--unbroken-limit-convergence"
+        "continuation-maps--index-zero-single-level"
       ]
     },
     {
@@ -5334,7 +5286,8 @@
       "title": "Compare each pair of adjacent selected stages",
       "group": "The graph theorem",
       "needs": [
-        "cylindrical-comparison"
+        "cylindrical-comparison--identify-end-complexes",
+        "cylindrical-comparison--comparison-chain-maps"
       ]
     },
     {
@@ -5345,7 +5298,13 @@
         "final-route",
         "joint--base-nonempty",
         "product-model--local-zero-transfer",
-        "vertex-zero",
+        "vertex-shape",
+        "vertex-factor-swap-transport",
+        "pair-square--local-height-curvature",
+        "trine-potential",
+        "torus-potential",
+        "native-hemisphere-weight-calibration",
+        "semilinear-vertex-cancellation--scalar-pair",
         "weights--fixed-first",
         "weights--swap-other-two",
         "joint--base-complex-structure",
@@ -5818,23 +5777,7 @@
         "continuation-maps--chain-index-identity",
         "continuation-maps--fixed-index-energy",
         "continuation-homotopies--bubble-negative-index",
-        "continuation-analysis--parameter-universal-onto",
-        "continuation-analysis--identity-face-regularity",
         "mixed-regularity--translation-jet-nonzero"
-      ]
-    },
-    {
-      "id": "continuation-maps--unbroken-limit-convergence",
-      "title": "Converge unbroken continuation limits in the fibre",
-      "group": "Ordinary strips and minimal discs",
-      "needs": [
-        "continuation-maps--ordered-levels",
-        "continuation-maps--level-chord-matching",
-        "continuation-maps--level-class-conservation",
-        "continuation-maps--chain-index-identity",
-        "continuation-maps--central-level-chord-ends",
-        "continuation-analysis--native-local-zeros",
-        "continuation-analysis--end-jets"
       ]
     },
     {
@@ -5896,7 +5839,9 @@
       "title": "Add the classes of the coherent continuation recoveries",
       "group": "Disc weights",
       "needs": [
-        "continuation-maps--breaking-coherent-corrections"
+        "continuation-maps--breaking-preglue-error",
+        "continuation-maps--breaking-nonlinear-remainder",
+        "continuation-maps--breaking-sliced-inverse"
       ]
     },
     {
@@ -6055,9 +6000,7 @@
       "title": "Realize the parameterized continuation section",
       "group": "Replacing one edge",
       "needs": [
-        "continuation-analysis--parameter-data",
-        "continuation-analysis--sections",
-        "continuation-analysis--native-local-zeros"
+        "continuation-analysis--parameter-data"
       ]
     },
     {
@@ -6065,31 +6008,7 @@
       "title": "Prove the full parameter derivative Fredholm",
       "group": "Replacing one edge",
       "needs": [
-        "continuation-analysis--parameter-sections",
-        "continuation-analysis--fredholm"
-      ]
-    },
-    {
-      "id": "continuation-analysis--identity-face-regularity",
-      "title": "Make the identity face of the homotopy family regular",
-      "group": "Replacing one edge",
-      "needs": [
-        "cylindrical-test-curves--all-strip-regularity",
-        "continuation-analysis--parameter-data",
-        "continuation-analysis--parameter-sections",
-        "continuation-analysis--common-weight",
-        "cylindrical-test-curves--selected-comparison-endpoints"
-      ]
-    },
-    {
-      "id": "continuation-analysis--parameter-universal-onto",
-      "title": "Realize the relative directions of the homotopy family",
-      "group": "Replacing one edge",
-      "needs": [
-        "continuation-analysis--parameter-data",
-        "continuation-analysis--parameter-sections",
-        "continuation-analysis--universal-onto",
-        "continuation-analysis--parameter-fredholm"
+        "continuation-analysis--parameter-sections"
       ]
     },
     {
@@ -6098,8 +6017,7 @@
       "group": "Replacing one edge",
       "needs": [
         "continuation-analysis--endpoint-compactness",
-        "continuation-maps--index-zero-single-level",
-        "continuation-maps--unbroken-limit-convergence"
+        "continuation-maps--index-zero-single-level"
       ]
     },
     {
@@ -6236,8 +6154,6 @@
         "continuation-maps--chain-index-identity",
         "continuation-maps--fixed-index-energy",
         "continuation-homotopies--bubble-negative-index",
-        "continuation-analysis--parameter-universal-onto",
-        "continuation-analysis--identity-face-regularity",
         "strip-compactness--regular-quotient-isolation",
         "strip-compactness--isolated-index-one"
       ]
@@ -6252,14 +6168,6 @@
         "continuation-maps--level-chord-matching",
         "continuation-maps--central-level-chord-ends",
         "continuation-analysis--end-jets"
-      ]
-    },
-    {
-      "id": "continuation-maps--one-dimensional-compactification",
-      "title": "Compactify the actual continuation chain-map fibres",
-      "group": "Ordinary strips and minimal discs",
-      "needs": [
-        "continuation-maps--breaking-coverage"
       ]
     },
     {
@@ -6311,10 +6219,7 @@
       "title": "Make the retained continuation sections continuous in the neck",
       "group": "Ordinary strips and minimal discs",
       "needs": [
-        "continuation-maps--breaking-uniform-frames",
-        "continuation-maps--breaking-preglue",
-        "continuation-analysis--sections",
-        "continuation-analysis--end-jets"
+        "continuation-maps--breaking-uniform-frames"
       ]
     },
     {
@@ -6329,34 +6234,15 @@
       ]
     },
     {
-      "id": "continuation-maps--breaking-phase-slice",
-      "title": "Construct the one-phase slice of a continuation breaking",
-      "group": "Ordinary strips and minimal discs",
-      "needs": [
-        "continuation-maps--breaking-equation-continuity"
-      ]
-    },
-    {
       "id": "continuation-maps--breaking-sliced-inverse",
       "title": "Invert the continuation preglue derivative on the one-phase slice",
       "group": "Ordinary strips and minimal discs",
       "needs": [
-        "continuation-maps--breaking-phase-slice",
+        "continuation-maps--breaking-equation-continuity",
         "continuation-analysis--endpoint-compactness",
         "continuation-maps--index-zero-single-level",
-        "continuation-maps--unbroken-limit-convergence",
         "strip-compactness--isolated-index-one",
         "mixed-regularity--hamiltonian-chart-transfer"
-      ]
-    },
-    {
-      "id": "continuation-maps--breaking-coherent-corrections",
-      "title": "Select one neck-continuous family of continuation corrections",
-      "group": "Ordinary strips and minimal discs",
-      "needs": [
-        "continuation-maps--breaking-preglue-error",
-        "continuation-maps--breaking-nonlinear-remainder",
-        "continuation-maps--breaking-sliced-inverse"
       ]
     },
     {
@@ -6364,7 +6250,9 @@
       "title": "Compute the index of the coherent continuation recoveries",
       "group": "Ordinary strips and minimal discs",
       "needs": [
-        "continuation-maps--breaking-coherent-corrections"
+        "continuation-maps--breaking-preglue-error",
+        "continuation-maps--breaking-nonlinear-remainder",
+        "continuation-maps--breaking-sliced-inverse"
       ]
     },
     {
@@ -6378,7 +6266,7 @@
       "title": "Normalize the autonomous phase near a continuation breaking",
       "group": "Ordinary strips and minimal discs",
       "needs": [
-        "continuation-maps--breaking-phase-slice",
+        "continuation-maps--breaking-equation-continuity",
         "continuation-maps--index-one-broken-convergence"
       ]
     },
