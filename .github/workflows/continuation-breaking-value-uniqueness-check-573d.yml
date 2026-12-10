@@ -1,0 +1,268 @@
+name: Continuation breaking value uniqueness scoped check (573d)
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+    paths:
+      - 'JainFirst/Unconditional/ContinuationBreakingValueUniqueness/**'
+      - 'ci/lean/contributions/continuation-breaking-value-uniqueness-573d.json'
+      - 'tools/lean/continuation_breaking_value_uniqueness_evidence_573d.py'
+      - '.github/workflows/continuation-breaking-value-uniqueness-check-573d.yml'
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: continuation-breaking-value-uniqueness-check-573d
+  cancel-in-progress: false
+
+jobs:
+  check:
+    if: github.event.pull_request.head.ref == 'astra-573d-paper-gap' && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-24.04
+    timeout-minutes: 330
+    env:
+      PR_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+      PR_NUMBER: ${{ github.event.pull_request.number }}
+      PR_HEAD_REF: ${{ github.event.pull_request.head.ref }}
+      BASE_SHA: ${{ github.event.pull_request.base.sha }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install the pinned Lean toolchain
+        id: toolchain
+        run: |
+          curl --proto '=https' --tlsv1.2 -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/elan" toolchain install "$(cat lean-toolchain)"
+      - name: Verify exact proof, controls, compiler and checked PR integration
+        id: checked-base
+        run: python3 tools/lean/continuation_breaking_value_uniqueness_evidence_573d.py --verify-source
+      - name: Verify the unchanged common build gates
+        run: python3 -m unittest discover -s tools/lean -p 'test_*.py' -v
+      - name: Compute the compatible native cache key
+        id: key
+        run: echo "key=$(python3 tools/lean/ci.py key)" >> "$GITHUB_OUTPUT"
+      - name: Plan the exact owned implementation and exhaustive audit roots
+        id: plan
+        run: python3 tools/lean/ci.py plan --base "$CHECKED_BASE_SHA" --contribution ci/lean/contributions/continuation-breaking-value-uniqueness-573d.json
+      - name: Restore compatible incremental artifacts
+        id: incremental-cache
+        uses: actions/cache/restore@v4
+        with:
+          path: .lean-ci/cache
+          key: lean-v1-${{ steps.key.outputs.key }}-breaking-value-uniqueness-573d-full-48169698680-1-${{ github.sha }}-${{ github.run_attempt }}
+          restore-keys: |
+            lean-v1-${{ steps.key.outputs.key }}-breaking-value-uniqueness-573d-full-48169698680-1-
+      - name: Restore pinned full checkpoint after an owned-cache miss
+        if: steps.incremental-cache.outputs.cache-matched-key == ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PY'
+          import hashlib
+          import json
+          import shutil
+          import stat
+          import subprocess
+          import tarfile
+          import tempfile
+          import zipfile
+          from pathlib import Path
+          repository = "gexahedron/unit-vector-flows-lean"
+          donor_sha = "8dff0128950400292d98f16e584be93e058ac31e"
+          run_id, attempt, artifact_id = 48169698680, 1, 16223281123
+          zip_sha = "c2d351c71d4fe6482ae076447b46f9e58688d7022c5d13c359dcbd321bcb581f"
+          zip_bytes = 3599096777
+          api = "repos/" + repository
+          def get_json(path):
+              return json.loads(subprocess.check_output(["gh", "api", "--method", "GET", path]))
+          run = get_json(f"{api}/actions/runs/{run_id}/attempts/{attempt}")
+          expected_run = {"id": run_id, "run_attempt": attempt, "event": "push",
+                          "status": "completed", "conclusion": "success", "head_sha": donor_sha,
+                          "head_branch": "main", "path": ".github/workflows/lean-ci.yml"}
+          if any(run.get(key) != value for key, value in expected_run.items()):
+              raise SystemExit("Pinned donor run identity or successful status differs")
+          if any(run.get(key, {}).get("full_name") != repository for key in ("repository", "head_repository")):
+              raise SystemExit("Pinned donor repository differs")
+          artifact = get_json(f"{api}/actions/artifacts/{artifact_id}")
+          expected_artifact = {"id": artifact_id, "name": "lean-checkpoint-1", "expired": False,
+                               "size_in_bytes": zip_bytes, "digest": "sha256:" + zip_sha}
+          if any(artifact.get(key) != value for key, value in expected_artifact.items()):
+              raise SystemExit("Pinned donor artifact identity or integrity metadata differs")
+          if (artifact.get("workflow_run", {}).get("id") != run_id
+                  or artifact.get("workflow_run", {}).get("head_sha") != donor_sha):
+              raise SystemExit("Donor artifact is attached to a different producer")
+          with tempfile.TemporaryDirectory(prefix="full-baseline-573d-", dir=".lean-ci") as directory:
+              outer = Path(directory) / "artifact.zip"
+              checkpoint = Path(directory) / "checkpoint.tar.gz"
+              with outer.open("xb") as output:
+                  subprocess.run(["gh", "api", "--method", "GET",
+                                  f"{api}/actions/artifacts/{artifact_id}/zip"], stdout=output, check=True)
+              def digest(path):
+                  with path.open("rb") as source:
+                      return hashlib.file_digest(source, "sha256").hexdigest()
+              if outer.stat().st_size != zip_bytes or digest(outer) != zip_sha:
+                  raise SystemExit("Pinned checkpoint ZIP size or digest differs")
+              with zipfile.ZipFile(outer) as archive:
+                  entries = archive.infolist()
+                  if len(entries) != 2 or {entry.filename for entry in entries} != {"checkpoint.tar.gz", "checkpoint.sha256"}:
+                      raise SystemExit("Unexpected checkpoint ZIP inventory")
+                  if any(entry.is_dir() or stat.S_IFMT(entry.external_attr >> 16) not in (0, stat.S_IFREG)
+                         or entry.flag_bits & 1 for entry in entries):
+                      raise SystemExit("Nonregular, directory or encrypted checkpoint ZIP member")
+                  if (archive.getinfo("checkpoint.sha256").file_size > 256
+                          or archive.getinfo("checkpoint.tar.gz").file_size > 8 * 1024**3):
+                      raise SystemExit("Checkpoint ZIP member exceeds its bound")
+                  fields = archive.read("checkpoint.sha256").decode("ascii").split()
+                  if (len(fields) != 2 or fields[1] != "checkpoint.tar.gz" or len(fields[0]) != 64
+                          or any(c not in "0123456789abcdef" for c in fields[0])):
+                      raise SystemExit("Malformed authenticated checkpoint checksum")
+                  checkpoint_sha = fields[0]
+                  with archive.open("checkpoint.tar.gz") as source, checkpoint.open("xb") as output:
+                      shutil.copyfileobj(source, output, length=1024 * 1024)
+              outer.unlink()
+              if digest(checkpoint) != checkpoint_sha:
+                  raise SystemExit("Authenticated inner checkpoint digest differs")
+              # Inspect only the bounded initial data marker. The unchanged
+              # common restorer then authenticates every member before reuse.
+              with tarfile.open(checkpoint, "r|gz") as archive:
+                  first = archive.next()
+                  if (first is None or first.name != "checkpoint.json" or not first.isfile()
+                          or first.size > 64 * 1024**2):
+                      raise SystemExit("Unexpected initial checkpoint marker")
+                  with archive.extractfile(first) as source:
+                      marker = json.load(source)
+              expected_producer = {"GITHUB_REPOSITORY": repository, "GITHUB_RUN_ID": str(run_id),
+                                   "GITHUB_RUN_ATTEMPT": str(attempt), "GITHUB_EVENT_NAME": "push",
+                                   "GITHUB_SHA": donor_sha, "GITHUB_WORKFLOW_SHA": donor_sha}
+              if (marker.get("schema") != "jain-lean-checkpoint-v1"
+                      or marker.get("source_commit") != donor_sha
+                      or marker.get("producer") != expected_producer
+                      or marker.get("acceptance") != "cache-and-progress-only"):
+                  raise SystemExit("Authenticated checkpoint producer differs")
+              marker_abi = hashlib.sha256(json.dumps(marker["identity"], sort_keys=True).encode()).hexdigest()[:32]
+              if marker_abi != "46bc52e7df9951794fac271d46a5013a":
+                  raise SystemExit("Donor compiler/configuration identity differs")
+              subprocess.run(["python3", "tools/lean/ci.py",
+                              "--state", ".lean-ci/donor-48169698680",
+                              "--cache-dir", ".lean-ci/cache",
+                              "restore", str(checkpoint), "--sha256", checkpoint_sha], check=True)
+              receipt = {"schema": "breaking-value-uniqueness-573d-donor-receipt/v1",
+                         "run": expected_run, "artifact": expected_artifact,
+                         "checkpoint_sha256": checkpoint_sha,
+                         "source_commit": marker["source_commit"], "producer": marker["producer"],
+                         "identity": marker["identity"], "abi_key": marker_abi,
+                         "donor_state": ".lean-ci/donor-48169698680", "cache": ".lean-ci/cache",
+                         "acceptance": "dependency-cache-only-fresh-owned-root-checks-required"}
+              Path(".lean-ci/breaking-value-uniqueness-573d-donor.json").write_text(json.dumps(receipt, indent=2) + "\n")
+          print("Authenticated donor restored as cache only; all five owned roots still require fresh checks.")
+          PY
+      - name: Restore locked package sources and official mathlib cache
+        run: |
+          lake --keep-toolchain env true
+          lake exe cache get
+          git diff --exit-code -- lean-toolchain lakefile.toml lake-manifest.json
+      - name: Run existing incremental and fresh owned-root checks
+        id: build
+        timeout-minutes: 270
+        run: python3 tools/lean/ci.py build --plan .lean-ci/plan.json --fresh --jobs 1 --memory-mib 10000
+      - name: Package complete scoped compiler evidence
+        id: evidence
+        if: always() && steps.build.outcome != 'skipped'
+        env:
+          JAIN_BOOTSTRAP_CACHE_KEY: ${{ steps.incremental-cache.outputs.cache-matched-key }}
+        run: python3 tools/lean/continuation_breaking_value_uniqueness_evidence_573d.py --output .continuation-breaking-value-uniqueness-evidence-573d
+      - name: Publish small logs, receipts, hashes, and owned fresh outputs
+        if: always() && steps.evidence.outcome == 'success'
+        uses: actions/upload-artifact@v4
+        with:
+          name: continuation-breaking-value-uniqueness-check-573d-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            .continuation-breaking-value-uniqueness-evidence-573d/evidence.tar.gz
+            .continuation-breaking-value-uniqueness-evidence-573d/evidence.sha256
+            .continuation-breaking-value-uniqueness-evidence-573d/manifest.json
+          compression-level: 0
+          retention-days: 30
+          if-no-files-found: error
+      - name: Identify unaccepted raw evidence after a packager failure
+        if: always() && steps.build.outcome != 'skipped' && steps.evidence.outcome != 'success'
+        env:
+          BUILD_OUTCOME: ${{ steps.build.outcome }}
+          PACKAGER_OUTCOME: ${{ steps.evidence.outcome }}
+        run: |
+          python3 - <<'PYCODE'
+          import hashlib
+          import json
+          import os
+          import subprocess
+          from pathlib import Path
+          sources = list(Path("JainFirst/Unconditional/ContinuationBreakingValueUniqueness").glob("*.lean"))
+          sources += [Path(name) for name in (
+              "ci/lean/contributions/continuation-breaking-value-uniqueness-573d.json",
+              "tools/lean/ci.py", "tools/lean/local_ci.py", "tools/lean/lean_gate.py",
+              "tools/lean/continuation_breaking_value_uniqueness_evidence_573d.py",
+              ".github/workflows/continuation-breaking-value-uniqueness-check-573d.yml",
+              "lean-toolchain", "lakefile.toml", "lake-manifest.json")]
+          identities = {}
+          for source in sources:
+              if source.is_file() and not source.is_symlink():
+                  with source.open("rb") as stream:
+                      identities[source.as_posix()] = hashlib.file_digest(stream, "sha256").hexdigest()
+          notice = {
+              "schema": "continuation-breaking-value-uniqueness-raw-fallback-573d/v1",
+              "acceptance": "none; incomplete unreviewed raw producer evidence only",
+              "reason": "The normal bounded evidence packager did not succeed; actual raw files are retained without truncation.",
+              "producer": {key: os.environ.get(key) for key in (
+                  "GITHUB_REPOSITORY", "GITHUB_RUN_ID", "GITHUB_RUN_ATTEMPT",
+                  "GITHUB_WORKFLOW_SHA", "GITHUB_EVENT_NAME", "GITHUB_SHA",
+                  "PR_HEAD_SHA", "PR_NUMBER", "PR_HEAD_REF", "BASE_SHA",
+                  "BUILD_OUTCOME", "PACKAGER_OUTCOME")},
+              "checked_commit": subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip(),
+              "actual_source_control_sha256": identities,
+              "inherited_dependency_binaries_included": False,
+          }
+          path = Path(".lean-ci/breaking-value-uniqueness-573d-fallback.json")
+          path.parent.mkdir(parents=True, exist_ok=True)
+          path.write_text(json.dumps(notice, indent=2, sort_keys=True) + "\n")
+          PYCODE
+      - name: Preserve complete raw failure output and exact source identity
+        if: always() && steps.build.outcome != 'skipped' && steps.evidence.outcome != 'success'
+        uses: actions/upload-artifact@v4
+        with:
+          name: continuation-breaking-value-uniqueness-573d-raw-fallback-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            .lean-ci/latest.json
+            .lean-ci/plan.json
+            .lean-ci/breaking-value-uniqueness-573d-donor.json
+            .lean-ci/breaking-value-uniqueness-573d-fallback.json
+            .lean-ci/runs/**/*.json
+            .lean-ci/runs/**/logs/**
+            .lean-ci/runs/**/strict/JainFirst/Unconditional/ContinuationBreakingValueUniqueness/**
+            JainFirst/Unconditional/ContinuationBreakingValueUniqueness/*.lean
+            ci/lean/contributions/continuation-breaking-value-uniqueness-573d.json
+            tools/lean/ci.py
+            tools/lean/local_ci.py
+            tools/lean/lean_gate.py
+            tools/lean/continuation_breaking_value_uniqueness_evidence_573d.py
+            .github/workflows/continuation-breaking-value-uniqueness-check-573d.yml
+            lean-toolchain
+            lakefile.toml
+            lake-manifest.json
+          include-hidden-files: true
+          compression-level: 6
+          retention-days: 30
+          if-no-files-found: error
+      - name: Preserve incremental progress after publishing the small evidence
+        if: always() && steps.key.outcome == 'success' && steps.build.outcome != 'skipped'
+        uses: actions/cache/save@v4
+        with:
+          path: .lean-ci/cache
+          key: lean-v1-${{ steps.key.outputs.key }}-breaking-value-uniqueness-573d-full-48169698680-1-${{ github.sha }}-${{ github.run_attempt }}
