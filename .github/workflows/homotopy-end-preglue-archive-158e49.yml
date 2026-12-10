@@ -1,0 +1,50 @@
+name: Preserve exact homotopy preglue evidence 158e49
+
+on:
+  push:
+    branches: [codex/homotopy-end-breaking-preglue-20261210-158e49]
+    paths:
+      - 'tools/lean/homotopy_end_preglue_archive_158e49.py'
+      - '.github/workflows/homotopy-end-preglue-archive-158e49.yml'
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: homotopy-end-preglue-archive-158e49-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  preserve-exact-packet:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            tools/lean/homotopy_end_preglue_archive_158e49.py
+            .github/workflows/homotopy-end-preglue-archive-158e49.yml
+            docs/validation/homotopy-end-breaking-preglue-158e/
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Check archive helper syntax
+        env:
+          PYTHONPYCACHEPREFIX: ${{ runner.temp }}/homotopy-archive-pycache-158e49
+        run: python3 -m py_compile tools/lean/homotopy_end_preglue_archive_158e49.py
+      - name: Preserve the exact accepted receiver packet on this unchanged branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 tools/lean/homotopy_end_preglue_archive_158e49.py
+      - name: Preserve the actual publication receipt
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: homotopy-archive-publication-158e49-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/homotopy-archive-158e49.json
+          if-no-files-found: warn
+          retention-days: 30
