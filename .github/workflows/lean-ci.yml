@@ -119,7 +119,7 @@ jobs:
           restore-keys: |
             lean-v1-${{ steps.cache-key.outputs.key }}-
       - name: Restore pinned full dependency checkpoint for owned native validation
-        if: github.event_name == 'pull_request' && github.head_ref == 'codex/paper-gap-20261209-440d' && steps.plan.outputs.has-roots == 'true'
+        if: github.event_name == 'pull_request' && (github.head_ref == 'codex/paper-gap-20261209-440d' || github.head_ref == 'codex/continuation-index-one-topology-7cbd') && steps.plan.outputs.has-roots == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
