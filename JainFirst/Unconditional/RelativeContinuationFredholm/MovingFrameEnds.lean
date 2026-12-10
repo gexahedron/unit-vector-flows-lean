@@ -20,6 +20,8 @@ namespace JainFirst.Pairwise.NativeSelectedContinuationFredholm
 open Floer Floer.V4 Analysis Unconditional.ContinuationData Unconditional.ContinuationEndJets
 open JainFirst.Pairwise.NativeCylindricalSelectedComparison
 
+open JainFirst.Pairwise.NativeRelativeContinuationMoving
+
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 8900000
