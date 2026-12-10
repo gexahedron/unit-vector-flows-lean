@@ -1,0 +1,46 @@
+name: Continuation injectivity detached raw exporter ea06
+
+on:
+  push:
+    branches: [codex/continuation-injectivity-ea06]
+    paths:
+      - '.github/workflows/continuation-injectivity-ea06-export.yml'
+      - 'tools/lean/continuation_injectivity_ea06_export.py'
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: continuation-injectivity-ea06-detached-export
+  cancel-in-progress: false
+
+jobs:
+  export:
+    if: github.repository == 'gexahedron/unit-vector-flows-lean' && github.ref == 'refs/heads/codex/continuation-injectivity-ea06'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          path: controller
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Authenticate raw evidence and create detached blobs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 controller/tools/lean/continuation_injectivity_ea06_export.py --output export
+      - name: Preserve exporter identity and failure diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: continuation-injectivity-ea06-export-index-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            export/*.json
+            export/*.log
+          compression-level: 0
+          retention-days: 30
+          if-no-files-found: warn
