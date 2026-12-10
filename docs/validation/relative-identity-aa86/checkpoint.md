@@ -24,17 +24,25 @@ native property predicate are preserved. The original common positive weight,
 full ordered chords, selected member and both required profiles are retained,
 including stationary solutions and the empty proper stage.
 
-Three semantic implementation modules and two modified existing origins extend
-the manifest to 24 implementation roots plus Audit, with 132 public heads and
-29 expanded definitions. The actual-origin enumeration and three-axiom policy
-are unchanged. Source hashing, the exact inventory and import acyclicity have
-been reviewed; the new integration has not yet been compiled. The four earlier
-incremental successes remain the only completed owned compiler scope.
+The active route now reuses the accepted moving-section coefficient producer.
+Its exact import closure retains 15 implementation origins plus Audit, with
+89 public heads and 13 expanded definition bodies. Nine earlier draft modules
+for the parallel coefficient construction and superseded retained wrappers are
+preserved byte-identically under docs/research/relative-identity-aa86/uncompiled/.
+They are outside the actual selected-packet route and its active build scope.
+The original selected member, both required profiles, every complete chord pair,
+every native solution and the empty proper stage remain in the actual capstone.
+
+The actual-origin enumeration, full public types, expanded bodies and recursive
+three-axiom policy are unchanged. Independent source reviews confirmed the
+15-origin closure and absence of quantifier loss. The consolidated integration
+has not yet been compiled; historical diagnostic records below retain their
+original source pins and scopes.
 
 The current hosted diagnostic run is pinned independently to 193c60d and its
 original nineteen-root manifest. It may provide reusable compiler feedback,
-but it does not accept this expanded integration. The expanded contribution
-requires its own fresh 25-root check and independent evidence review. The
+but it does not accept this consolidated integration. The active contribution
+requires its own fresh 16-root check and independent evidence review. The
 original blueprint action remains Open. Its five predecessor links are
 unchanged; the original parameter-sections native-recovery and boundary-chart
 obligations remain with that prerequisite. See local-section-contract-review.md

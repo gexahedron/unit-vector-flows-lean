@@ -3,21 +3,12 @@ module
 public import JainFirst.Unconditional.RelativeIdentityRegularity.CertifiedIdentity
 public import JainFirst.Unconditional.RelativeIdentityRegularity.CertifiedMovingIdentity
 public import JainFirst.Unconditional.RelativeIdentityRegularity.CertifiedTransfer
-public import JainFirst.Unconditional.RelativeIdentityRegularity.ConstructedIdentity
-public import JainFirst.Unconditional.RelativeIdentityRegularity.IdentityCoefficientFeatures
-public import JainFirst.Unconditional.RelativeIdentityRegularity.IdentityCoefficients
-public import JainFirst.Unconditional.RelativeIdentityRegularity.IdentityConstruction
 public import JainFirst.Unconditional.RelativeIdentityRegularity.IdentityNative
-public import JainFirst.Unconditional.RelativeIdentityRegularity.IdentityNormalization
-public import JainFirst.Unconditional.RelativeIdentityRegularity.LevelConstructedIdentity
 public import JainFirst.Unconditional.RelativeIdentityRegularity.MovingIdentity
 public import JainFirst.Unconditional.RelativeIdentityRegularity.ReferenceGauge
 public import JainFirst.Unconditional.RelativeIdentityRegularity.ReferenceMoving
 public import JainFirst.Unconditional.RelativeIdentityRegularity.ReferenceRadius
 public import JainFirst.Unconditional.RelativeIdentityRegularity.ReferenceReadout
-public import JainFirst.Unconditional.RelativeIdentityRegularity.RetainedConstructedIdentity
-public import JainFirst.Unconditional.RelativeIdentityRegularity.RetainedIdentity
-public import JainFirst.Unconditional.RelativeIdentityRegularity.RetainedSelection
 public import JainFirst.Unconditional.RelativeIdentityRegularity.SameTube
 public import JainFirst.Unconditional.RelativeIdentityRegularity.ReferenceGeometry
 public import JainFirst.Unconditional.RelativeIdentityRegularity.ReferenceAdoption
@@ -27,21 +18,12 @@ public import JainFirst.Pairwise.NativeRelativeContinuationSectionMovingSelected
 import all JainFirst.Unconditional.RelativeIdentityRegularity.CertifiedIdentity
 import all JainFirst.Unconditional.RelativeIdentityRegularity.CertifiedMovingIdentity
 import all JainFirst.Unconditional.RelativeIdentityRegularity.CertifiedTransfer
-import all JainFirst.Unconditional.RelativeIdentityRegularity.ConstructedIdentity
-import all JainFirst.Unconditional.RelativeIdentityRegularity.IdentityCoefficientFeatures
-import all JainFirst.Unconditional.RelativeIdentityRegularity.IdentityCoefficients
-import all JainFirst.Unconditional.RelativeIdentityRegularity.IdentityConstruction
 import all JainFirst.Unconditional.RelativeIdentityRegularity.IdentityNative
-import all JainFirst.Unconditional.RelativeIdentityRegularity.IdentityNormalization
-import all JainFirst.Unconditional.RelativeIdentityRegularity.LevelConstructedIdentity
 import all JainFirst.Unconditional.RelativeIdentityRegularity.MovingIdentity
 import all JainFirst.Unconditional.RelativeIdentityRegularity.ReferenceGauge
 import all JainFirst.Unconditional.RelativeIdentityRegularity.ReferenceMoving
 import all JainFirst.Unconditional.RelativeIdentityRegularity.ReferenceRadius
 import all JainFirst.Unconditional.RelativeIdentityRegularity.ReferenceReadout
-import all JainFirst.Unconditional.RelativeIdentityRegularity.RetainedConstructedIdentity
-import all JainFirst.Unconditional.RelativeIdentityRegularity.RetainedIdentity
-import all JainFirst.Unconditional.RelativeIdentityRegularity.RetainedSelection
 import all JainFirst.Unconditional.RelativeIdentityRegularity.SameTube
 import all JainFirst.Unconditional.RelativeIdentityRegularity.ReferenceGeometry
 import all JainFirst.Unconditional.RelativeIdentityRegularity.ReferenceAdoption
@@ -65,21 +47,12 @@ run_cmd do
     `JainFirst.Unconditional.RelativeIdentityRegularity.CertifiedIdentity,
     `JainFirst.Unconditional.RelativeIdentityRegularity.CertifiedMovingIdentity,
     `JainFirst.Unconditional.RelativeIdentityRegularity.CertifiedTransfer,
-    `JainFirst.Unconditional.RelativeIdentityRegularity.ConstructedIdentity,
-    `JainFirst.Unconditional.RelativeIdentityRegularity.IdentityCoefficientFeatures,
-    `JainFirst.Unconditional.RelativeIdentityRegularity.IdentityCoefficients,
-    `JainFirst.Unconditional.RelativeIdentityRegularity.IdentityConstruction,
     `JainFirst.Unconditional.RelativeIdentityRegularity.IdentityNative,
-    `JainFirst.Unconditional.RelativeIdentityRegularity.IdentityNormalization,
-    `JainFirst.Unconditional.RelativeIdentityRegularity.LevelConstructedIdentity,
     `JainFirst.Unconditional.RelativeIdentityRegularity.MovingIdentity,
     `JainFirst.Unconditional.RelativeIdentityRegularity.ReferenceGauge,
     `JainFirst.Unconditional.RelativeIdentityRegularity.ReferenceMoving,
     `JainFirst.Unconditional.RelativeIdentityRegularity.ReferenceRadius,
     `JainFirst.Unconditional.RelativeIdentityRegularity.ReferenceReadout,
-    `JainFirst.Unconditional.RelativeIdentityRegularity.RetainedConstructedIdentity,
-    `JainFirst.Unconditional.RelativeIdentityRegularity.RetainedIdentity,
-    `JainFirst.Unconditional.RelativeIdentityRegularity.RetainedSelection,
     `JainFirst.Unconditional.RelativeIdentityRegularity.SameTube,
     `JainFirst.Unconditional.RelativeIdentityRegularity.ReferenceGeometry,
     `JainFirst.Unconditional.RelativeIdentityRegularity.ReferenceAdoption,
@@ -144,54 +117,11 @@ run_cmd do
     (`JainFirst.Unconditional.RelativeIdentityRegularity.CertifiedReferenceReadout, `JainFirst.Unconditional.RelativeIdentityRegularity.ReferenceReadout, "inductive"),
     (`JainFirst.Unconditional.RelativeIdentityRegularity.CertifiedReferenceReadout.mk, `JainFirst.Unconditional.RelativeIdentityRegularity.ReferenceReadout, "constructor"),
     (`JainFirst.Unconditional.RelativeIdentityRegularity.exists_certifiedReferenceReadout, `JainFirst.Unconditional.RelativeIdentityRegularity.ReferenceReadout, "theorem"),
-    (`JainFirst.Unconditional.RelativeIdentityRegularity.RetainedProfileIdentitySlices, `JainFirst.Unconditional.RelativeIdentityRegularity.RetainedIdentity, "definition"),
-    (`JainFirst.Unconditional.RelativeIdentityRegularity.retainedProfileIdentitySlices, `JainFirst.Unconditional.RelativeIdentityRegularity.RetainedIdentity, "theorem"),
-    (`JainFirst.Unconditional.RelativeIdentityRegularity.SelectedStageIdentitySlices, `JainFirst.Unconditional.RelativeIdentityRegularity.RetainedIdentity, "definition"),
-    (`JainFirst.Unconditional.RelativeIdentityRegularity.selectedStageIdentitySlices, `JainFirst.Unconditional.RelativeIdentityRegularity.RetainedIdentity, "theorem"),
-    (`JainFirst.Unconditional.RelativeIdentityRegularity.select_originalPacket_regularCylindricalMembers_identitySlices, `JainFirst.Unconditional.RelativeIdentityRegularity.RetainedIdentity, "theorem"),
-    (`JainFirst.Unconditional.RelativeIdentityRegularity.RetainedProfileRegularInOriginalCharts, `JainFirst.Unconditional.RelativeIdentityRegularity.RetainedSelection, "definition"),
-    (`JainFirst.Unconditional.RelativeIdentityRegularity.retainedProfileRegularInOriginalCharts, `JainFirst.Unconditional.RelativeIdentityRegularity.RetainedSelection, "theorem"),
-    (`JainFirst.Unconditional.RelativeIdentityRegularity.SelectedStageRegularInOriginalCharts, `JainFirst.Unconditional.RelativeIdentityRegularity.RetainedSelection, "definition"),
-    (`JainFirst.Unconditional.RelativeIdentityRegularity.selectedStageRegularInOriginalCharts, `JainFirst.Unconditional.RelativeIdentityRegularity.RetainedSelection, "theorem"),
-    (`JainFirst.Unconditional.RelativeIdentityRegularity.select_originalPacket_regularCylindricalMembers_originalCharts, `JainFirst.Unconditional.RelativeIdentityRegularity.RetainedSelection, "theorem"),
     (`JainFirst.Unconditional.RelativeIdentityRegularity.sections_eqOn_of_identity_readout, `JainFirst.Unconditional.RelativeIdentityRegularity.SameTube, "theorem"),
     (`JainFirst.Unconditional.RelativeIdentityRegularity.fderiv_eq_of_identity_readout, `JainFirst.Unconditional.RelativeIdentityRegularity.SameTube, "theorem"),
     (`JainFirst.Unconditional.RelativeIdentityRegularity.identity_derivative_surjective_on_same_tube, `JainFirst.Unconditional.RelativeIdentityRegularity.SameTube, "theorem"),
     (`JainFirst.Unconditional.RelativeIdentityRegularity.certifiedMovingIdentity_stateDerivative, `JainFirst.Unconditional.RelativeIdentityRegularity.CertifiedMovingIdentity, "theorem"),
     (`JainFirst.Unconditional.RelativeIdentityRegularity.certifiedMovingIdentity_stateDerivative_surjective, `JainFirst.Unconditional.RelativeIdentityRegularity.CertifiedMovingIdentity, "theorem"),
-    (`JainFirst.Unconditional.RelativeIdentityRegularity.RegularIdentityMovingSection, `JainFirst.Unconditional.RelativeIdentityRegularity.ConstructedIdentity, "inductive"),
-    (`JainFirst.Unconditional.RelativeIdentityRegularity.RegularIdentityMovingSection.mk, `JainFirst.Unconditional.RelativeIdentityRegularity.ConstructedIdentity, "constructor"),
-    (`JainFirst.Unconditional.RelativeIdentityRegularity.exists_regularIdentityMovingSection, `JainFirst.Unconditional.RelativeIdentityRegularity.ConstructedIdentity, "theorem"),
-    (`JainFirst.Unconditional.RelativeIdentityRegularity.ConstructedIdentityFaceRegularity, `JainFirst.Unconditional.RelativeIdentityRegularity.ConstructedIdentity, "definition"),
-    (`JainFirst.Unconditional.RelativeIdentityRegularity.constructedIdentityFaceRegularity_of_surjective, `JainFirst.Unconditional.RelativeIdentityRegularity.ConstructedIdentity, "theorem"),
-    (`JainFirst.Unconditional.RelativeIdentityRegularity.LevelConstructedIdentityFaceRegularity, `JainFirst.Unconditional.RelativeIdentityRegularity.LevelConstructedIdentity, "definition"),
-    (`JainFirst.Unconditional.RelativeIdentityRegularity.levelConstructedIdentityFaceRegularity_of_levelRegular, `JainFirst.Unconditional.RelativeIdentityRegularity.LevelConstructedIdentity, "theorem"),
-    (`JainFirst.Unconditional.RelativeIdentityRegularity.RetainedProfileConstructedIdentity, `JainFirst.Unconditional.RelativeIdentityRegularity.RetainedConstructedIdentity, "definition"),
-    (`JainFirst.Unconditional.RelativeIdentityRegularity.retainedProfileConstructedIdentity, `JainFirst.Unconditional.RelativeIdentityRegularity.RetainedConstructedIdentity, "theorem"),
-    (`JainFirst.Unconditional.RelativeIdentityRegularity.SelectedStageConstructedIdentity, `JainFirst.Unconditional.RelativeIdentityRegularity.RetainedConstructedIdentity, "definition"),
-    (`JainFirst.Unconditional.RelativeIdentityRegularity.selectedStageConstructedIdentity, `JainFirst.Unconditional.RelativeIdentityRegularity.RetainedConstructedIdentity, "theorem"),
-    (`JainFirst.Unconditional.RelativeIdentityRegularity.select_originalPacket_regularCylindricalMembers_constructedIdentity, `JainFirst.Unconditional.RelativeIdentityRegularity.RetainedConstructedIdentity, "theorem"),
-    (`JainFirst.Unconditional.RelativeIdentityRegularity.IdentityCoefficients.neckReadout, `JainFirst.Unconditional.RelativeIdentityRegularity.IdentityCoefficientFeatures, "definition"),
-    (`JainFirst.Unconditional.RelativeIdentityRegularity.IdentityCoefficients.contDiff_neckReadout, `JainFirst.Unconditional.RelativeIdentityRegularity.IdentityCoefficientFeatures, "theorem"),
-    (`JainFirst.Unconditional.RelativeIdentityRegularity.IdentityCoefficients.neckClock, `JainFirst.Unconditional.RelativeIdentityRegularity.IdentityCoefficientFeatures, "definition"),
-    (`JainFirst.Unconditional.RelativeIdentityRegularity.IdentityCoefficients.contDiff_neckClock, `JainFirst.Unconditional.RelativeIdentityRegularity.IdentityCoefficientFeatures, "theorem"),
-    (`JainFirst.Unconditional.RelativeIdentityRegularity.IdentityCoefficients.neckJet, `JainFirst.Unconditional.RelativeIdentityRegularity.IdentityCoefficientFeatures, "definition"),
-    (`JainFirst.Unconditional.RelativeIdentityRegularity.IdentityCoefficients.contDiff_neckJet, `JainFirst.Unconditional.RelativeIdentityRegularity.IdentityCoefficientFeatures, "theorem"),
-    (`JainFirst.Unconditional.RelativeIdentityRegularity.IdentityCoefficients.neckArgument, `JainFirst.Unconditional.RelativeIdentityRegularity.IdentityCoefficientFeatures, "definition"),
-    (`JainFirst.Unconditional.RelativeIdentityRegularity.IdentityCoefficients.contDiff_neckArgument, `JainFirst.Unconditional.RelativeIdentityRegularity.IdentityCoefficientFeatures, "theorem"),
-    (`JainFirst.Unconditional.RelativeIdentityRegularity.IdentityCoefficients.neckJet_eq_actual, `JainFirst.Unconditional.RelativeIdentityRegularity.IdentityCoefficientFeatures, "theorem"),
-    (`JainFirst.Unconditional.RelativeIdentityRegularity.IdentityCoefficients.vertical_neckReadout, `JainFirst.Unconditional.RelativeIdentityRegularity.IdentityCoefficientFeatures, "theorem"),
-    (`JainFirst.Unconditional.RelativeIdentityRegularity.IdentityCoefficients.neckArgument_mem_domain_iff, `JainFirst.Unconditional.RelativeIdentityRegularity.IdentityCoefficientFeatures, "theorem"),
-    (`JainFirst.Unconditional.RelativeIdentityRegularity.IdentityCoefficients.sphereSlots, `JainFirst.Unconditional.RelativeIdentityRegularity.IdentityNormalization, "definition"),
-    (`JainFirst.Unconditional.RelativeIdentityRegularity.IdentityCoefficients.contDiff_sphereSlots, `JainFirst.Unconditional.RelativeIdentityRegularity.IdentityNormalization, "theorem"),
-    (`JainFirst.Unconditional.RelativeIdentityRegularity.IdentityCoefficients.spherePoints, `JainFirst.Unconditional.RelativeIdentityRegularity.IdentityNormalization, "definition"),
-    (`JainFirst.Unconditional.RelativeIdentityRegularity.IdentityCoefficients.sphereSlots_inclusion, `JainFirst.Unconditional.RelativeIdentityRegularity.IdentityNormalization, "theorem"),
-    (`JainFirst.Unconditional.RelativeIdentityRegularity.IdentityCoefficients.ambientNormalize, `JainFirst.Unconditional.RelativeIdentityRegularity.IdentityNormalization, "definition"),
-    (`JainFirst.Unconditional.RelativeIdentityRegularity.IdentityCoefficients.contMDiffOn_ambientNormalize, `JainFirst.Unconditional.RelativeIdentityRegularity.IdentityNormalization, "theorem"),
-    (`JainFirst.Unconditional.RelativeIdentityRegularity.IdentityCoefficients.ambientNormalize_leftInverse, `JainFirst.Unconditional.RelativeIdentityRegularity.IdentityNormalization, "theorem"),
-    (`JainFirst.Unconditional.RelativeIdentityRegularity.exists_identityMovingCoefficients, `JainFirst.Unconditional.RelativeIdentityRegularity.IdentityCoefficients, "theorem"),
-    (`JainFirst.Unconditional.RelativeIdentityRegularity.identitySolution_at_relativeParameter, `JainFirst.Unconditional.RelativeIdentityRegularity.IdentityConstruction, "definition"),
-    (`JainFirst.Unconditional.RelativeIdentityRegularity.exists_identityMovingSection, `JainFirst.Unconditional.RelativeIdentityRegularity.IdentityConstruction, "theorem"),
     (`JainFirst.Unconditional.RelativeIdentityRegularity.spatialTube_eq_of_coordinates, `JainFirst.Unconditional.RelativeIdentityRegularity.ReferenceGeometry, "theorem"),
     (`JainFirst.Unconditional.RelativeIdentityRegularity.spatialTube_value_mem_plane, `JainFirst.Unconditional.RelativeIdentityRegularity.ReferenceGeometry, "theorem"),
     (`JainFirst.Unconditional.RelativeIdentityRegularity.relativeMovingTube_eq_reference, `JainFirst.Unconditional.RelativeIdentityRegularity.ReferenceGeometry, "theorem"),
@@ -219,8 +149,8 @@ run_cmd do
     (`JainFirst.Pairwise.NativeRelativeContinuationMoving.Reference.retainedMovingSection_at_regularMember, `JainFirst.Pairwise.NativeRelativeContinuationSectionMovingSelectedAttachment, "definition"),
     (`JainFirst.Pairwise.NativeRelativeContinuationMoving.Reference.retainedMovingSection_at_regularMember_native, `JainFirst.Pairwise.NativeRelativeContinuationSectionMovingSelectedAttachment, "theorem"),
     (`JainFirst.Pairwise.NativeRelativeContinuationMoving.Reference.retainedMovingSection_at_regularMember_identity_regular, `JainFirst.Pairwise.NativeRelativeContinuationSectionMovingSelectedAttachment, "theorem")]
-  unless owners.size == 24 && required.size == 132 do
-    throwError "Relative identity implementation/public-head inventory changed (expected 24 origins and 132 public heads)"
+  unless owners.size == 15 && required.size == 89 do
+    throwError "Relative identity implementation/public-head inventory changed (expected 15 origins and 89 public heads)"
   let contractDefinitions : Array Name := #[
     `JainFirst.Unconditional.RelativeIdentityRegularity.CertifiedIdentitySliceRegular,
     `JainFirst.Unconditional.RelativeIdentityRegularity.LevelIdentitySliceRegular,
@@ -229,30 +159,14 @@ run_cmd do
     `JainFirst.Unconditional.RelativeIdentityRegularity.CertifiedReferenceReadout.restrictedTube,
     `JainFirst.Unconditional.RelativeIdentityRegularity.certifiedReferenceFiniteReadout,
     `JainFirst.Unconditional.RelativeIdentityRegularity.certifiedReferenceSourceClock,
-    `JainFirst.Unconditional.RelativeIdentityRegularity.RetainedProfileIdentitySlices,
-    `JainFirst.Unconditional.RelativeIdentityRegularity.SelectedStageIdentitySlices,
-    `JainFirst.Unconditional.RelativeIdentityRegularity.RetainedProfileRegularInOriginalCharts,
-    `JainFirst.Unconditional.RelativeIdentityRegularity.SelectedStageRegularInOriginalCharts,
-    `JainFirst.Unconditional.RelativeIdentityRegularity.ConstructedIdentityFaceRegularity,
-    `JainFirst.Unconditional.RelativeIdentityRegularity.LevelConstructedIdentityFaceRegularity,
-    `JainFirst.Unconditional.RelativeIdentityRegularity.RetainedProfileConstructedIdentity,
-    `JainFirst.Unconditional.RelativeIdentityRegularity.SelectedStageConstructedIdentity,
-    `JainFirst.Unconditional.RelativeIdentityRegularity.IdentityCoefficients.neckReadout,
-    `JainFirst.Unconditional.RelativeIdentityRegularity.IdentityCoefficients.neckClock,
-    `JainFirst.Unconditional.RelativeIdentityRegularity.IdentityCoefficients.neckJet,
-    `JainFirst.Unconditional.RelativeIdentityRegularity.IdentityCoefficients.neckArgument,
-    `JainFirst.Unconditional.RelativeIdentityRegularity.IdentityCoefficients.sphereSlots,
-    `JainFirst.Unconditional.RelativeIdentityRegularity.IdentityCoefficients.spherePoints,
-    `JainFirst.Unconditional.RelativeIdentityRegularity.IdentityCoefficients.ambientNormalize,
-    `JainFirst.Unconditional.RelativeIdentityRegularity.identitySolution_at_relativeParameter,
     `JainFirst.Unconditional.RelativeIdentityRegularity.certifiedReference_as_movingReference,
     `JainFirst.Unconditional.RelativeIdentityRegularity.Adoption.zeroNeckChord,
     `JainFirst.Unconditional.RelativeIdentityRegularity.Adoption.zeroNeckOrdinaryStrip,
     `JainFirst.Unconditional.RelativeIdentityRegularity.Adoption.select_retainedStageSection,
     `JainFirst.Pairwise.NativeRelativeContinuationMoving.Reference.RetainedMovingNativeSectionAt,
     `JainFirst.Pairwise.NativeRelativeContinuationMoving.Reference.retainedMovingSection_at_regularMember]
-  unless contractDefinitions.size == 29 do
-    throwError "Relative identity expanded-definition inventory changed (expected 29 definitions)"
+  unless contractDefinitions.size == 13 do
+    throwError "Relative identity expanded-definition inventory changed (expected 13 definitions)"
   for contractName in contractDefinitions do
     unless required.any (fun row ↦ row.1 == contractName && row.2.2 == "definition") do
       throwError m!"Relative identity contract definition is absent from required inventory: {contractName}"
