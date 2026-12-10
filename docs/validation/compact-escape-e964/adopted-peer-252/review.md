@@ -51,7 +51,7 @@ Its fully elaborated hosted type has precisely these binders and conclusion:
 
 - An arbitrary type `X`, its given `TopologicalSpace X`, and `FirstCountableTopology X`.
 - An arbitrary map `c : NNReal -> X`.
-- Exclusion for **every** `t : Nat -> NNReal` tending to `atTop), every strictly increasing `phi : Nat -> Nat`, and every `x : X`, of convergence of `n |-> c (t (phi n))` to `nhds x`.
+- Exclusion for **every** `t : Nat -> NNReal` tending to `atTop`, every strictly increasing `phi : Nat -> Nat`, and every `x : X`, of convergence of `n |-> c (t (phi n))` to `nhds x`.
 - For **every** compact `K : Set X`, eventual avoidance `c t notin K` along the original nonnegative-real `atTop` filter.
 
 There is no continuity, Hausdorffness, curve injectivity, monotonicity of the selected time sequence, replacement curve, or replacement topology among the theorem's assumptions. The ordinary filter conclusion is the original eventual-escape statement; an explicit threshold follows immediately from mathlib's `eventually_atTop` equivalence.
