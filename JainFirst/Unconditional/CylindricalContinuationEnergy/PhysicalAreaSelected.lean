@@ -161,7 +161,7 @@ theorem selectedContinuation_energy_le_actualSewnArea_on_ball
     (SmoothTwoForm.IsSymplectic.prod cylindricalTraceAmbientForm_isSymplectic
       (sphereProductForm_isSymplectic RD)).isNondegenerate
   have h := energy_le_of_capped_windows hω u (K.family.cylindricalEnds c)
-    (Datum.hamiltonian.contMDiff.continuous) (Datum.hamiltonian.contMDiff.continuous)
+    ((Datum).hamiltonian.contMDiff.continuous) ((Datum).hamiltonian.contMDiff.continuous)
     caps.negative_tendsto caps.positive_tendsto hCapped hError hBand
     (hAnalytic c hc u)
   exact h.trans_eq (by ring)

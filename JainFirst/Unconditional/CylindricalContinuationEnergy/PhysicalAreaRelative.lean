@@ -203,14 +203,17 @@ theorem selectedRelativeContinuation_energy_le_actualSewnArea_on_ball
         orientedRoundTrip forward Real.smoothTransition T := by
       funext q
       exact compactClock_stripParameter forward T q
-    rw [heq]
-    exact (abs_le.mp h).1
+    exact (abs_le.mp h).1.trans_eq
+      (congrArg (fun clock : ℝ → ℝ ↦
+        fullArea (sphereProductForm RD) (WB).outgoingProfile (WB).incomingProfile
+          clock (fun q ↦ stripMap u.map (q, 0))
+          (caps.negativeCut k) (caps.positiveCut k)) heq.symm)
   have hω : (σ).IsNondegenerate :=
     (SmoothTwoForm.IsSymplectic.prod cylindricalTraceAmbientForm_isSymplectic
       (sphereProductForm_isSymplectic RD)).isNondegenerate
   have h := energy_le_of_capped_windows hω u
     (translatedData_cylindricalEnds Kfirst.family Ksecond.family bfirst bsecond hT c)
-    (Datum.hamiltonian.contMDiff.continuous) (Datum.hamiltonian.contMDiff.continuous)
+    ((Datum).hamiltonian.contMDiff.continuous) ((Datum).hamiltonian.contMDiff.continuous)
     caps.negative_tendsto caps.positive_tendsto hCapped hError hBand
     (hAnalytic T hT c hc u)
   exact h.trans_eq (by ring)

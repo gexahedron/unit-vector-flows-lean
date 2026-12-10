@@ -51,8 +51,10 @@ theorem retained_moving_start_chords_finite (he : edge ∉ s) (forward : Bool) :
       (movingLowerTrack G edge hRef upper hUpper WB a forward chordStart) Upper) := by
   have hm : movingProfile WB forward chordStart =
       if forward then (WB).outgoingProfile else (WB).incomingProfile := by
+    unfold movingProfile
+    rw [movingBoundaryClock_chordStart]
     cases forward <;> funext x <;>
-      simp [movingProfile, movingBoundaryClock_chordStart, PlanarGraphContinuation.height] <;>
+      simp [PlanarGraphContinuation.height] <;>
       ring
   unfold movingLowerTrack
   rw [hm, upperBrane_support]
@@ -67,8 +69,10 @@ theorem retained_moving_finish_chords_finite (he : edge ∉ s) (forward : Bool) 
       (movingLowerTrack G edge hRef upper hUpper WB a forward chordFinish) Upper) := by
   have hm : movingProfile WB forward chordFinish =
       if forward then (WB).incomingProfile else (WB).outgoingProfile := by
+    unfold movingProfile
+    rw [movingBoundaryClock_chordFinish]
     cases forward <;> funext x <;>
-      simp [movingProfile, movingBoundaryClock_chordFinish, PlanarGraphContinuation.height] <;>
+      simp [PlanarGraphContinuation.height] <;>
       ring
   unfold movingLowerTrack
   rw [hm, upperBrane_support]
