@@ -230,7 +230,7 @@ theorem exactRelativeMovingOneEnd
     rw [hTailEq]
     exact hTail
   have hJc := (C.exactTimeReference (!out) β hβ
-    (cobordismFixedBoundary_exponentialMatrixRate_tendsto hr (!out)) hB.le hTail').1.continuousOn
+    (JainFirst.Pairwise.cobordismFixedBoundary_exponentialMatrixRate_tendsto hr (!out)) hB.le hTail').1.continuousOn
   have hReference : (fun p : Feature × Fibre ↦ joint (p₀,p)) = q :=
     funext fun p ↦ relativePhysicalReadout_reference W forward p₀.1 clock q p
   have hBeta (t : ℝ) (ht : t ∈ Ioo (0 : ℝ) 1) : β t = frozenFeatureJet χInf t :=

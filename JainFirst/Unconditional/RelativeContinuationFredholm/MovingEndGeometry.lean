@@ -58,7 +58,7 @@ variable {B₀ B₁ H₀ H₁ N₀ N₁ : Type}
 /-- The actual cap lies strictly beyond both transition windows. -/
 theorem relativeReference_cap_mem_sourceTails (Tref : ℝ) (out : Bool) :
     (if out = true then -((|Tref| + 2) + 1) else (|Tref| + 2) + 1) ∈
-      sourceTails (|Tref| + 2) := by
+      JainFirst.Pairwise.NativeRelativeContinuationSection.sourceTails (|Tref| + 2) := by
   cases out
   · exact Or.inr (by dsimp; linarith)
   · exact Or.inl (by dsimp; linarith)
