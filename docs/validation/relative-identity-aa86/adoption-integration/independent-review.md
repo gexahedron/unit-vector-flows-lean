@@ -1,6 +1,14 @@
 # Independent source review: adopted identity charts
 
-**Verdict: suitable for source integration; not compiler acceptance.** The candidate supplies one actual selected local section packet at every native centre, and proves identity-face surjectivity for the state derivative of that same packet. I found no missing mathematical hypothesis in the five adoption implementation files. The original action remains Open until the integrated source and exhaustive audit pass the repository's acceptance process. This review neither runs Lean nor changes a blueprint status.
+**Verdict: the adopted source is mathematically faithful; not compiler acceptance.** The candidate supplies one actual selected local section packet at every native centre, and proves identity-face surjectivity for the state derivative of that same packet. I found no missing mathematical hypothesis in the five adoption implementation files. The original action remains Open until the integrated source and exhaustive audit pass the repository's acceptance process. This review neither runs Lean nor changes a blueprint status.
+
+## Active proof-branch binding
+
+The adopted source is now published at [proof commit 576335567cfbab6c7ae0edb553759626f8b4b704](https://github.com/gexahedron/unit-vector-flows-lean/commit/576335567cfbab6c7ae0edb553759626f8b4b704). I independently fetched all nine changed patch files at that immutable commit. Each Git blob equals the reviewed candidate's blob, including the five implementation files, Audit, contribution manifest, public inventory and evidence verifier.
+
+I also fetched all nineteen original identity implementation files at576335 and compared both their exact content and Git blob identities with the previously reviewed193c sources; all nineteen match. Thus the24-origin/132-head/29-definition source review binds to the actual active proof branch, not merely to a staged patch. No source delta requiring another mathematical review was found in this integration.
+
+This is source binding only. The existing hosted diagnostic run remains pinned to the earlier193c nineteen-module contribution; it does not validate the adopted24-origin source. No fresh compiler acceptance or blueprint promotion follows from these byte comparisons.
 
 ## Exact reviewed source
 
