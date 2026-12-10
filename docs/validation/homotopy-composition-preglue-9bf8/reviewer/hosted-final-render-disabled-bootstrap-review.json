@@ -1,0 +1,128 @@
+{
+  "schema": "composition-disabled-render-bootstrap-review/v1",
+  "repository": "gexahedron/unit-vector-flows-lean",
+  "reviewer": "paper_audit",
+  "scope": "Run only the seven offline boundary tests and the intentionally disabled entry point on the isolated operational branch. This does not authorize enabled rendering or candidate publication.",
+  "baseMain": "a5952af033c52fe3c1ee22340d8687e33e4eea23",
+  "baseRootTree": "ea5433a1caf8f866790eb20f5806acf5f8c87d22",
+  "branch": "codex/composition-final-render-9bf8",
+  "sourceFiles": [
+    {
+      "path": "tools/lean/composition_final_render_9bf8/render.py",
+      "gitBlob": "1eda8dd7569a9ed5094dc0fb11914a8c48cd8ba5",
+      "sha256": "765094abc124718078993c171d32c695f899368d9908cedddf9a8b93f4304cbc",
+      "bytes": 54787
+    },
+    {
+      "path": ".github/workflows/composition-final-render-9bf8.yml",
+      "gitBlob": "b04b244324b7fac7badfb362616e525d73a47bf2",
+      "sha256": "660b525d569dcbd93f9d08c21b1cf51ce3f9436051b04e8fb1b9957f8d6aa4b2",
+      "bytes": 1094
+    },
+    {
+      "path": "tools/lean/composition_final_render_9bf8/test_render.py",
+      "gitBlob": "d89aaca166974e51196731a1cf7ea4a36f973891",
+      "sha256": "47157f223ae61c49c124fe388d742401feb9992858c2b07d7789dabf4652c426",
+      "bytes": 5108
+    },
+    {
+      "path": "ci/lean/publication/composition-preglue-9bf8-render-target.json",
+      "gitBlob": "97e0edf20c871b1ff35f11fd6d31f35ec73c70e7",
+      "sha256": "0801c6d0c6ad77ff2ecc40f262ebd0fbd1865e312e651c5fb8b85cbfd157220e",
+      "bytes": 6520
+    }
+  ],
+  "priorFullSourceReview": {
+    "blob": "276a005836e68cb1bbe04c82e312475cd03895fa",
+    "sha256": "163ce93e92bce438e1be1d4db9594479a4f752fe2ae4d29461abce11a840a9cd"
+  },
+  "verification": {
+    "configDisabled": true,
+    "acceptanceNull": true,
+    "proposalStillPending": true,
+    "mainReadsLocalBeforeGate": true,
+    "verifySelfFirstCallIsGate": true,
+    "enabledGateRaisesBeforeAcceptance": true,
+    "testCount": 7,
+    "offlineAPITestUsesMock": true,
+    "workflowTestThenEntry": true
+  },
+  "orderedEntryTrace": [
+    {
+      "step": 1,
+      "code": "committed_bytes(CONFIG, git rev-parse HEAD, MAX_INPUT)",
+      "effect": "Local read-only Git/config-byte check only."
+    },
+    {
+      "step": 2,
+      "code": "parse_json and validate_configuration",
+      "effect": "Pure local parsing, duplicate-key/non-finite/shape/identity-format checks."
+    },
+    {
+      "step": 3,
+      "code": "verify_self → enabled_gate",
+      "effect": "Raises ValueError('Final renderer is disabled') because config97e enabled=false."
+    },
+    {
+      "step": 4,
+      "code": "Top-level exception handler",
+      "effect": "Prints only the exception kind/message to stderr and exits1."
+    }
+  ],
+  "unreachableWithThisConfiguration": [
+    "GitHub token validation/API client construction",
+    "Any GitHub API GET or POST",
+    "Live-main/accepted-run reads",
+    "Remote proposal/proof/review input retrieval",
+    "Private Git archive materialization",
+    "Any blueprint mutation or normal builder invocation",
+    "Any candidate/report/manifest Git-blob publication"
+  ],
+  "offlineTestReview": {
+    "count": 7,
+    "details": [
+      "Pure enabled_gate failure cases",
+      "Pure duplicate-key/non-finite JSON rejection",
+      "Pure exact output-path allowlist",
+      "GitHub.request closed-route rejection; opener.open mocked and assert_not_called",
+      "Pure target-geometry normalization/comparison",
+      "Pure header normalization/comparison",
+      "Pure frozen-arrow append and exact inverse"
+    ],
+    "moduleImport": "render.py __main__ block does not execute on import. Imports/constant/path initialization do not launch subprocesses or network requests.",
+    "testExecutionAlreadyPerformed": false
+  },
+  "expectedEvidence": {
+    "testStep": "Seven unittest cases complete successfully; a Python parse/import/test failure is a real bootstrap failure to diagnose.",
+    "disabledEntry": "Stderr includes exactly ValueError: Final renderer is disabled and the renderer process exits1.",
+    "workflowConclusion": "A failed renderer step/job is expected solely because the deliberately disabled entry exits1. This is not a successful enabled-render or mathematical proof result.",
+    "mustNotAppear": [
+      "Validated exact base, accepted proposal, proof-source review and successful standard run.",
+      "COMPOSITION_RENDER_BLOB",
+      "COMPOSITION_RENDER_COMPLETE_BEGIN"
+    ]
+  },
+  "operationalBoundary": {
+    "rootMayCreateOrUpdateOnlyTheIsolatedOperationalBranchForThisBootstrap": true,
+    "exactOperationalTree": "Authenticated a595 base plus exactly the four reviewed operational files; preserve config97e enabled=false and acceptance=null.",
+    "reviewDocuments": "Keep source/bootstrap review docs on the evidence/recovery branch or as immutable blobs, so the operational-tree rule remains valid.",
+    "readBackBeforeLaunch": "Bind all four exact file blobs, especially config97e and render1eda8, in the published operational commit.",
+    "noProofWorkflowOrSourceChange": true,
+    "noBlueprintStatusChange": true,
+    "noUserPermissionNeededForThisAuthorizedReversibleValidation": true
+  },
+  "decision": {
+    "bootstrapOnlyApproved": true,
+    "enabledRenderApproved": false,
+    "proofAccepted": false,
+    "finalPublicationApproved": false,
+    "allLaterAcceptanceGatesRemainRequired": true
+  },
+  "executionPerformedByReviewer": {
+    "localCommands": false,
+    "python": false,
+    "workflowLaunch": false,
+    "render": false,
+    "remoteRefs": false
+  }
+}

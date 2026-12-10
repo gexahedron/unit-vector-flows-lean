@@ -1,0 +1,80 @@
+{
+  "schema": "composition-9bf8-audit-pipe-draining-primary-source-review-v1",
+  "classification": "READ-ONLY EXACT LEAN4.36 SOURCE REVIEW. No Lean process, source/control change, cancellation or claim about the current runtime bottleneck.",
+  "toolchain": "leanprover/lean4:v4.36.0",
+  "Audit": "10a15b9186c9e6a6badefbe9bbbbc7772e7f5d3d",
+  "hypothesis_checked": "Could IO.Process.output block on stdout.readToEnd before draining the large stderr Audit output, deadlocking the child on a full stderr pipe?",
+  "conclusion": "NO: this specific sequential-drain mechanism is excluded by the exact source. stdout.readToEnd runs in a dedicated asynchronous task while the caller concurrently drains stderr; child wait and stdout join follow stderr completion.",
+  "sources": [
+    {
+      "path": "Init/System/IO.lean",
+      "git_blob": "0ba291b145184c80beb3e20d1a5548dc134d175f",
+      "sha256": "409886ee25dd6ee5455dbb83269edbef98012dd22c5b6c45198b47514aeaca25",
+      "fetched_repository": "leanprover/lean4",
+      "matches_previously_hashed_installed_Lean4_36_source": true,
+      "lines": [
+        1544,
+        1557
+      ],
+      "exact_excerpt": "def output (args : SpawnArgs) (input? : Option String := none) : IO Output := do\n  let child ←\n    if let some input := input? then\n      let (stdin, child) ← (← spawn { args with stdout := .piped, stderr := .piped, stdin := .piped }).takeStdin\n      stdin.putStr input\n      stdin.flush\n      pure child\n    else\n      spawn { args with stdout := .piped, stderr := .piped, stdin := .null }\n  let stdout ← IO.asTask child.stdout.readToEnd Task.Priority.dedicated\n  let stderr ← child.stderr.readToEnd\n  let exitCode ← child.wait\n  let stdout ← IO.ofExcept stdout.get\n  pure { exitCode := exitCode, stdout := stdout, stderr := stderr }"
+    },
+    {
+      "path": "lake/Lake/Util/Proc.lean",
+      "git_blob": "9ec2cba3546f9067f6121c1b9f6c2bd7122293ba",
+      "sha256": "ac766e6c3ffd82923781cb302deee636d1d80018e72366f0cbcf6ad589f95097",
+      "fetched_repository": "leanprover/lean4",
+      "matches_previously_hashed_installed_Lean4_36_source": true,
+      "lines": [
+        29,
+        36
+      ],
+      "exact_excerpt": "@[inline] public def rawProc\n  (args : IO.Process.SpawnArgs) (quiet := false) (input? : Option String := none)\n: LogIO IO.Process.Output := do\n  withLogErrorPos do\n  unless quiet do logVerbose (mkCmdLog args)\n  match (← IO.Process.output args input? |>.toBaseIO) with\n  | .ok out => return out\n  | .error err => error s!\"failed to execute '{args.cmd}': {err}\""
+    },
+    {
+      "path": "lake/Lake/Build/Actions.lean",
+      "git_blob": "9fe2e99cfb41def3c5a62223f5f582dae63b3e6f",
+      "sha256": "8a58ef487257e2f709567a544867ee16503a95b41e560f865a5d373897f24b98",
+      "fetched_repository": "leanprover/lean4",
+      "matches_previously_hashed_installed_Lean4_36_source": true,
+      "lines": [
+        69,
+        95
+      ],
+      "exact_excerpt": "  args := args.push \"--json\"\n  withLogErrorPos do\n  let out ← rawProc {\n    args\n    cmd := lean.toString\n    env := #[\n      (\"LEAN_PATH\", leanPath.toString)\n    ]\n  }\n  let outLogPos ← getLogPos\n  unless out.stdout.isEmpty do\n    let txt ← out.stdout.split '\\n' |>.foldM (init := \"\") fun (txt : String) ln => do\n      let ln := ln.copy\n      if let .ok (msg : SerialMessage) := Json.parse ln >>= fromJson? then\n        unless txt.isEmpty do\n          logInfo s!\"stdout:\\n{txt}\"\n        let msg := {msg with fileName := mkRelPathString relLeanFile}\n        logSerialMessage msg\n        return txt\n      else if txt.isEmpty && ln.isEmpty then\n        return txt\n      else\n        return txt ++ ln ++ \"\\n\"\n    unless txt.isEmpty do\n      logInfo s!\"stdout:\\n{txt}\"\n  unless out.stderr.isEmpty do\n    logInfo s!\"stderr:\\n{out.stderr.trimAscii}\""
+    }
+  ],
+  "call_path": [
+    {
+      "at": "Init/System/IO.lean1547,1552",
+      "fact": "Both child stdout and stderr are separately piped."
+    },
+    {
+      "at": "Init/System/IO.lean1553",
+      "fact": "IO.asTask child.stdout.readToEnd Task.Priority.dedicated starts stdout draining independently."
+    },
+    {
+      "at": "Init/System/IO.lean1554",
+      "fact": "The caller immediately drains child.stderr.readToEnd, without first joining stdout."
+    },
+    {
+      "at": "Init/System/IO.lean1555-1556",
+      "fact": "Only after stderr reaches EOF does it wait for the child and join the stdout task."
+    },
+    {
+      "at": "lake/Lake/Util/Proc.lean34",
+      "fact": "Lake rawProc calls this exact IO.Process.output."
+    },
+    {
+      "at": "lake/Lake/Build/Actions.lean71-77,94-95",
+      "fact": "The Lean invocation passes no merging override and logs stderr only after rawProc returns. The invocation does pass --json at69, but that does not alter pipe draining."
+    }
+  ],
+  "limits": [
+    "Both streams are still accumulated into complete Strings before Lake emits them; buffering can hide progress and consume memory.",
+    "This inspection does not prove which operation the current Audit is executing, how much memory it uses, or why it has not completed.",
+    "The cancelled old630 attempt2 was observed rebuilding baseline dependencies and is not evidence that Audit ran or stalled.",
+    "No fix, option change, test or alternative serializer is justified by the disproven sequential-drain hypothesis."
+  ],
+  "prior_read_only_assessment": "81dad1dcf3557714178d990488f5f20f80b096b6",
+  "proof_acceptance": false
+}
