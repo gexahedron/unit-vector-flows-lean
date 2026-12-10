@@ -69,8 +69,7 @@ local notation "Endo" => Fibre →L[ℝ] Fibre
 
 namespace RetainedCompactSectionConstruction
 
-omit [FiniteDimensional ℝ B₀] [FiniteDimensional ℝ B₁]
-  [I₀.Boundaryless] [I₁.Boundaryless] [IsManifold I₀ ∞ N₀] [IsManifold I₁ ∞ N₁] in
+omit [I₀.Boundaryless] [I₁.Boundaryless] [IsManifold I₀ ∞ N₀] [IsManifold I₁ ∞ N₁] in
 /-- The normalized original end proves signed-model invertibility at the
 same delta. The existing frame constructor then gives both full
 covariant defects for this packet's actual state coefficients. -/

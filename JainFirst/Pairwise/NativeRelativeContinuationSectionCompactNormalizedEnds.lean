@@ -67,8 +67,7 @@ local notation "incl" => cobordismFixedBoundary_sphereProductInclusion (Dart Edg
 
 namespace RetainedCompactSectionConstruction
 
-omit [FiniteDimensional ℝ B₀] [FiniteDimensional ℝ B₁]
-  [I₀.Boundaryless] [I₁.Boundaryless] [IsManifold I₀ ∞ N₀] [IsManifold I₁ ∞ N₁] in
+omit [I₀.Boundaryless] [I₁.Boundaryless] [IsManifold I₀ ∞ N₀] [IsManifold I₁ ∞ N₁] in
 /-- A physical frozen model transfers to this packet's exact coefficients.
 No domain, vertical-injectivity or coefficient-equality assumption is
 added at the limit: those follow from the retained packet and its actual
