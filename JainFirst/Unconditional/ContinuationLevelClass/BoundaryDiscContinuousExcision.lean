@@ -60,7 +60,7 @@ theorem signed_square_lower_rect_seam_controlled
     (u : ℕ → C(Square,M))
     (hu₀ : ∀ n x, u n (x,0) ∈ L₀) (hu₁ : ∀ n x, u n (x,1) ∈ L₁)
     (d : HolomorphicDisc IM L₀ J)
-    (s a : ℕ → ℝ) (ha : ∀ n, 0 < a n) (ha₀ : Tendsto a atTop (𝓝 0))
+    (s a : ℕ → ℝ) (ha : ∀ᶠ n in atTop, 0 < a n) (ha₀ : Tendsto a atTop (𝓝 0))
     (hConv : TendstoLocallyUniformlyOn
       (fun n z ↦ u n (lowerSeamSquareRead (s n) (a n) z))
       (fun z ↦ d.val ((z - Complex.I) / (z + Complex.I))) atTop boundaryHalfPlane)
@@ -115,7 +115,7 @@ theorem signed_square_lower_rect_seam_controlled
       simpa only [zero_mul] using ha₀.mul_const (2*R)
     exact H.eventually (gt_mem_nhds zero_lt_one)
   refine ⟨r, hr, hRmin, R, hrR, ?_⟩
-  filter_upwards [Metric.tendstoUniformlyOn_iff.1 hUniform (δ/2) (half_pos hδ), hA] with n hn hsn
+  filter_upwards [Metric.tendstoUniformlyOn_iff.1 hUniform (δ/2) (half_pos hδ), hA, ha] with n hn hsn han
   let F := (u n)
   let γ := lowerSeamSquareRead (s n) (a n)
   let seam := γ '' S
@@ -141,7 +141,7 @@ theorem signed_square_lower_rect_seam_controlled
   have hRead (z : ℂ) : γ z = (stripParameter (s n + a n * z.re), chordParameter (a n * z.im)) :=
     lowerSeamSquareRead_pair (s n) (a n) z.re z.im
   have hTime (z : ℂ) (hz : z ∈ K) : a n*z.im ∈ Icc (0 : ℝ) 1 := by
-    have H := boundaryAffine_mem_strip false (s n) (ha n).le hsn.le hz
+    have H := boundaryAffine_mem_strip false (s n) han.le hsn.le hz
     simpa only [complexStrip, mem_ofPred_eq, boundaryAffine, Bool.false_eq_true, ite_false,
       Complex.add_im, Complex.ofReal_im, Complex.mul_im, Complex.ofReal_re, zero_mul,
       zero_add, add_zero] using H
@@ -157,12 +157,12 @@ theorem signed_square_lower_rect_seam_controlled
       show (chordParameter (a n*w.im)).val = a n*w.im from
         congrArg Subtype.val (projIcc_of_mem zero_le_one (hTime w hw))] at him
     have hx : a n*z.re = a n*w.re := by linarith only [hre]
-    exact Complex.ext (mul_left_cancel₀ (ha n).ne' hx) (mul_left_cancel₀ (ha n).ne' him)
+    exact Complex.ext (mul_left_cancel₀ han.ne' hx) (mul_left_cancel₀ han.ne' him)
   have hUse : seam ⊆ lowerPatchChartRegion F q δ ∩ Zᶜ := by
     rintro _ ⟨z, hz, rfl⟩
     refine ⟨?_, ?_⟩
     · have hp : a n*z.im < 1 := (mul_le_mul_of_nonneg_left
-          (hz.2.1.2.trans (by linarith only [hR])) (ha n).le).trans_lt hsn
+          (hz.2.1.2.trans (by linarith only [hR])) han.le).trans_lt hsn
       rw [show γ z = (stripParameter (s n + a n * z.re), chordParameter (a n*z.im)) from hRead z]
       refine ⟨(stripParameter_val_mem_Ioo _).1, (stripParameter_val_mem_Ioo _).2, ?_, ?_⟩
       · change (chordParameter (a n*z.im)).val < 1
@@ -183,7 +183,7 @@ theorem signed_square_lower_rect_seam_controlled
     change dist (g z) (F z) < ε
     exact h.trans (by dsimp [η] at hδη ⊢; linarith only [hδη, hε])
   have hRtwo : R ≤ 2*R := by linarith only [hR]
-  have haR : a n*R ≤ 1 := ((mul_le_mul_of_nonneg_left hRtwo (ha n).le).trans_lt hsn).le
+  have haR : a n*R ≤ 1 := ((mul_le_mul_of_nonneg_left hRtwo han.le).trans_lt hsn).le
   have hKeep (z : ℂ) (hz : z ∈ boundaryHalfPlane) (hzr : ‖z‖ ≤ r) : g (γ z) = F (γ z) := by
     apply hOutside
     exact fun H ↦ H.2 (mem_image_of_mem _ ⟨hz, mem_closedBall_zero_iff.2 hzr⟩)
@@ -235,7 +235,7 @@ theorem signed_square_lower_disc_class_excision [CompactSpace M]
     (u : ℕ → C(Square,M))
     (hu₀ : ∀ n x, u n (x,0) ∈ L₀) (hu₁ : ∀ n x, u n (x,1) ∈ L₁)
     (d : HolomorphicDisc IM L₀ J)
-    (s a : ℕ → ℝ) (ha : ∀ n, 0 < a n) (ha₀ : Tendsto a atTop (𝓝 0))
+    (s a : ℕ → ℝ) (ha : ∀ᶠ n in atTop, 0 < a n) (ha₀ : Tendsto a atTop (𝓝 0))
     (hConv : TendstoLocallyUniformlyOn
       (fun n z ↦ u n (lowerSeamSquareRead (s n) (a n) z))
       (fun z ↦ d.val ((z - Complex.I) / (z + Complex.I))) atTop boundaryHalfPlane)
@@ -263,17 +263,17 @@ theorem signed_square_lower_disc_class_excision [CompactSpace M]
   have hq : d.val 1 ∈ L₀ := d.val.boundary (by simp)
   let L := stripLabels L₀ L₁
   refine ⟨r,hr,hRmin,R,hrR,?_⟩
-  filter_upwards [hS] with n hn
+  filter_upwards [hS, ha] with n hn han
   obtain ⟨ht,g,hg₀,hg₁,hSeam,hEnds,hOpposite,hCore,hClose,hClass,hPerturb⟩ := hn
   let l := stripParameter (s n-a n*R)
   let b := stripParameter (s n+a n*R)
   let m := chordParameter (a n*R)
-  have hlb : l ≤ b := (physical_strip_cut_lt (s n) (ha n) hR).le
+  have hlb : l ≤ b := (physical_strip_cut_lt (s n) han hR).le
   have hSide (t : CI) (h : t ≤ m) : g (l,t) = d.val 1 ∧ g (b,t) = d.val 1 := by
-    obtain ⟨z₀,z₁,hz₀,hz₁,h₀,h₁⟩ := lowerRectSeam_left_right_read (s n) hR (ha n) ht t h
+    obtain ⟨z₀,z₁,hz₀,hz₁,h₀,h₁⟩ := lowerRectSeam_left_right_read (s n) hR han ht t h
     exact ⟨(congrArg g h₀).symm.trans (hSeam z₀ hz₀), (congrArg g h₁).symm.trans (hSeam z₁ hz₁)⟩
   have hTop (x : CI) (hx : x ∈ Icc l b) : g (x,m) = d.val 1 := by
-    obtain ⟨z,hz,hz'⟩ := lowerRectSeam_top_read (s n) hR (ha n) x hx
+    obtain ⟨z,hz,hz'⟩ := lowerRectSeam_top_read (s n) hR han x hx
     exact (congrArg g hz').symm.trans (hSeam z hz)
   obtain ⟨k,hkIn,hkOut,hk₀,hk₁,hkEnds⟩ := exists_lowerRectangle_complement
     g hg₀ hg₁ hq l b m (fun t h ↦ (hSide t h).1) (fun t h ↦ (hSide t h).2) hTop
@@ -315,7 +315,7 @@ theorem signed_square_lower_disc_class_excision [CompactSpace M]
       (hFixed 0 fun t ↦ (hGL t).trans (hDends t).1.symm)
       (hFixed 1 fun t ↦ (hGR t).trans (hDends t).2.symm)
   have hPhysical := patchRectangleClass_eq_lowerPhysicalRectangle L false false g (s n)
-    (ha n) hR ht hlb hp₀ hp₁ hG₀ hG₁
+    han hR ht hlb hp₀ hp₁ hG₀ hG₁
   have hCap : signedSquareClass L false false D hD₀ hD₁ =
       lowerNativeDiscLabelClass L₀ L₁ (d.val.relClass : DiscClass L₀) := by
     exact d.val.boundaryRectangleCap_signedClass L false hr.le hrR hD₀ hD₁
