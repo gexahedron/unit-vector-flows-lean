@@ -15,11 +15,11 @@ import time
 
 REPO = "gexahedron/unit-vector-flows-lean"
 BRANCH = "codex/homotopy-end-breaking-preglue-20261210-158e49"
-BASE = "d855dd8be64e623de20c7cb925f95946f21bb452"
-PROOF_REFERENCE = "90e364f43d938edcbd035589af703c1e8cdfa237"
+BASE = "58abe02da7f225570adffc57046f083269e20a33"
+PROOF_REFERENCE = "d1aebfd2db382bcb6695469650d5be658d6c6176"
 SOURCE_SHA256 = {
     "Generic": "3b6f2cd423bb551f543dcefa8145dcb538c8ae8c79f7838fe08af3d11dc3e488",
-    "Main": "4ec011e6be44a8e67c1cdcd329fe98f2b464e768d60627fe80bfea063b15e786",
+    "Main": "d2dd8cac77722bcacf18410fa61a39e7625db276f67b657073fb5ee8d37ac79e",
     "Audit": "08aa196b4773ca8446a79ef8f7597dfd25e0c5d4470835e62192039425d44909",
 }
 ACTION = "continuation-homotopies--end-breaking-preglue"
