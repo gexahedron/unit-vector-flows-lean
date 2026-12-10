@@ -21454,7 +21454,7 @@
       "assumptions": "Finite graph G with incidence enumeration φ, the fixed edge and the trace radius ϱ ∈ (0, 1/8); every proper stage s (edge ∉ s, the base stage ∅ included — one statement covers all of them, the published objects being the same retainedData hQ W p s b at every such stage, so there is no separate base-stage child); the retained cylindrical witnesses of cylindrical-test-curves--all-strip-regularity (height a, end paths Q(p*), families F(p*, s), member selections) and the selected member A = A*_s = F(p*, s)(b*_s) with its complete chord carriers over both test curves; the two selected moving comparison members K₁ and K₂ at A of continuation-regularity (members of the two opposite comparison families of cylindrical-test-curves--selected-comparison-endpoints, occupying the left and right windows of the round trip); the relative homotopy family H_{τ,c} of continuation-analysis--parameter-data (τ ≥ 0 the neck, c the relative parameter; H_{0,c} = ofStripData A for every c, and for τ ≥ 1 the two windows carry K₁ and K₂ at their selected parameters shifted by relativeScale(τ)·c), with its round-trip lower track and the fixed upper brane; the retained continuation weight δ of continuation-analysis--common-weight. The one relative parameter c* of continuation-analysis--parameter-regularity is used throughout, H_τ = H_{τ,c*}; the round trip is the one based at the test curve whose complex is the triangular complex (the homotopy of continuation-homotopies). An end-breaking configuration e = (v, w, τ₀) consists of τ₀ ∈ (0, ∞), a native solution w of H_{τ₀} of fixed-τ index −1 at the weight δ — isolated in the parametric moduli, its state-plus-τ derivative being onto (continuation-analysis--parameter-regularity) and of index zero, hence invertible — and a nonstationary autonomous strip v of A of index one (one fixed representative of its translation class), attached at the output end or at the input end of w along their common complete chord of A; one statement covers both ends. The set of end-breaking configurations is finite (continuation-homotopies--homotopy-count-finiteness and the finite index-one translation quotients of A, end-blocks). The unknowns are the state and the homotopy parameter τ near τ₀ (τ is not fixed by the configuration); the translation of v is the neck R, normalized by one physical phase of v (a one-phase slice); w carries no phase. C is the coherent end-breaking correction family of continuation-homotopies--end-breaking-coherent-corrections (one choice, made once, of common constants, a threshold N and, for every configuration e and every R ≥ N, the inverse and the zero (x_{e,R}, σ_{e,R})); τ_{e,R} = τ₀ + σ_{e,R} and g_{e,R} is the restored map of x_{e,R}. Nothing is reselected: no endpoint, chord path, member, comparison family, relative parameter, weight or coefficient. "
     },
     {
-      "status": "open",
+      "status": "proved",
       "legacyId": "continuation-homotopies",
       "group": "Replacing one edge",
       "paper": "s31",
@@ -21463,17 +21463,32 @@
       "title": "Identify the identity face of the homotopy family",
       "statement": "For every ordered pair (x, y) of complete chords of A, the native solutions of H_0 = ofStripData A from x to y of fixed-τ index zero at the weight δ are none if x ≠ y, and exactly the stationary strip at x, whose native continuation weight is one, if x = y.",
       "needs": [
-        "continuation-analysis--endpoint-compactness",
-        "continuation-maps--index-zero-single-level",
-        "continuation-maps--unbroken-limit-convergence",
-        "transverse-test-image--continuation-weight"
+        "cylindrical-test-curves--all-strip-regularity",
+        "cylindrical-test-curves--selected-comparison-endpoints",
+        "continuation-analysis--parameter-data",
+        "continuation-analysis--common-weight",
+        "capped-weights--continuation-moving-track-labels",
+        "cylindrical-comparison--autonomous-continuation-weights"
       ],
       "files": [
         "JainFirst/Floer/ContinuationCore.lean",
         "JainFirst/Pairwise/NativeRelativeContinuationMovingRelative.lean",
-        "JainFirst/Pairwise/HamiltonianImageContinuationWeights.lean"
+        "JainFirst/Pairwise/HamiltonianImageContinuationWeights.lean",
+        "JainFirst/Unconditional/ContinuationIdentityFace/Index.lean",
+        "JainFirst/Unconditional/ContinuationIdentityFace/Stationary.lean",
+        "JainFirst/Unconditional/ContinuationIdentityFace/Weights.lean",
+        "JainFirst/Unconditional/ContinuationIdentityFace/Count.lean",
+        "JainFirst/Unconditional/ContinuationIdentityFace/Selected.lean",
+        "JainFirst/Unconditional/ContinuationIdentityFace/FrameGauge.lean",
+        "JainFirst/Unconditional/ContinuationIdentityFace/ExactConjugacy.lean",
+        "JainFirst/Unconditional/ContinuationIdentityFace/PrescribedNormalizer.lean",
+        "JainFirst/Unconditional/ContinuationIdentityFace/SameCompactTube.lean",
+        "JainFirst/Unconditional/ContinuationIdentityFace/RetainedComparison.lean",
+        "JainFirst/Unconditional/ContinuationIdentityFace/NativeWeight.lean",
+        "JainFirst/Unconditional/ContinuationIdentityFace/NativeCount.lean",
+        "JainFirst/Unconditional/ContinuationIdentityFace/Audit.lean"
       ],
-      "evidence": "Open. Formed with ContinuationStrip (JainFirst/Floer/ContinuationCore.lean) of ofStripData A (translatedData_zero, JainFirst/Pairwise/NativeRelativeContinuationMovingRelative.lean) and the native continuation weight of continuation-maps (compact model: stageContinuationWeight, JainFirst/Pairwise/HamiltonianImageContinuationWeights.lean). Available: regularity of stationary cylindrical strips (cylindrical-test-curves--stationary-regularity). Missing: the index computation in the continuation chart and the weight of a stationary strip. The reconciled direct deduction preserves every current same-data prerequisite and every surviving contract, including PR233's checked-application interfaces. See evidence/proof-reduction-abd9/reconciled-summary.md.",
+      "evidence": "Formalized with the original statement and assumptions. In NativeCount.lean, selectedNativeIdentity_index_zero_iff_stationary, selectedNativeIdentity_fibre_subsingleton, selectedNativeIdentity_fibre_isEmpty_of_ne and selectedNativeIdentity_existsUnique_with_weight use the literal existing select_retainedStageSection at the original common weight for every complete chord pair, every proper stage including the empty stage, both retained profiles/comparison members and every relative parameter. RetainedComparison derives the Fredholm property and index of the originally supplied packet stateDerivative from its actual physical readout and ordinary certificate. The bounded full first-jet frame gauge, prescribed normalizer and same-compact-tube derivative comparison add no target index/Fredholm premise or replacement selector. Ordinary all-strip regularity excludes nonstationary index zero; retained stationary strips have index zero, and NativeWeight evaluates the original installed coefficient on their zero class to one. The chosen proof uses the six displayed Formalized inputs and does not need construction of a finite continuation operator or general parameter-Fredholm realization. Exact merged source d986ec3fb394e3b036dbe4626cebcf8cc6808ec0 passed run 48574458136, attempt 1, round 3: all 12 implementation roots and all 13 fresh strict roots including Audit; 473 actual-origin declarations (331 private, 142 exported), 70 full public types and six expanded bodies, with only propext, Classical.choice, Quot.sound. Original-contract and complete evidence reviews are in docs/validation/identity-face-count-969b/merge-validation-20261210/acceptance.json. The current-main source/configuration equivalence and target-only metadata migration are recorded in docs/validation/identity-face-count-969b/blueprint-promotion-c20/accepted-migration.json.",
       "assumptions": "Finite graph G with incidence enumeration φ, the fixed edge and the trace radius ϱ ∈ (0, 1/8); every proper stage s (edge ∉ s, the base stage ∅ included — one statement covers all of them, the published objects being the same retainedData hQ W p s b at every such stage, so there is no separate base-stage child); the retained cylindrical witnesses of cylindrical-test-curves--all-strip-regularity (height a, end paths Q(p*), families F(p*, s), member selections) and the selected member A = A*_s = F(p*, s)(b*_s) with its complete chord carriers over both test curves; the two selected moving comparison members K₁ and K₂ at A of continuation-regularity (members of the two opposite comparison families of cylindrical-test-curves--selected-comparison-endpoints, occupying the left and right windows of the round trip); the relative homotopy family H_{τ,c} of continuation-analysis--parameter-data (τ ≥ 0 the neck, c the relative parameter; H_{0,c} = ofStripData A for every c, and for τ ≥ 1 the two windows carry K₁ and K₂ at their selected parameters shifted by relativeScale(τ)·c), with its round-trip lower track and the fixed upper brane; the retained continuation weight δ of continuation-analysis--common-weight. The one relative parameter c* of continuation-analysis--parameter-regularity is used throughout, H_τ = H_{τ,c*}; the round trip is the one based at the test curve whose complex is the triangular complex (the homotopy of continuation-homotopies). A nonstationary solution has the translation vector ∂_s u in its kernel, so by onto-ness (continuation-analysis--identity-face-regularity) its index is at least one; the stationary strip at a nondegenerate chord has index zero at a weight below the end gap. The weight is that of continuation-maps; its value one comes from the zero class of a constant strip. This is the identity term of the boundary formula. Nothing is reselected: no endpoint, chord path, member, comparison family, relative parameter, weight or coefficient. "
     },
     {
@@ -44685,6 +44700,142 @@
           "sourceSha256": "c42c90e4498122d769c84ab38cac3124f3b6664275a0aea0a78130e01f49c42e",
           "activeSupport": [
             "cylindrical-continuation-energy"
+          ]
+        }
+      ]
+    },
+    "identityFaceCount969b": {
+      "runtimeAcceptance": "accepted-source-and-original-contract",
+      "baseline": "c20e46f64a5e43459fbe78bf68847610b2a07e14",
+      "sourceCommit": "d986ec3fb394e3b036dbe4626cebcf8cc6808ec0",
+      "action": "continuation-homotopies--identity-face-count",
+      "originalStatementAndAssumptionsUnchanged": true,
+      "peerStatusAndEvidencePreserved": true,
+      "beforeCounts": {
+        "proved": 604,
+        "open": 82,
+        "conditional": 11
+      },
+      "afterCounts": {
+        "proved": 605,
+        "open": 81,
+        "conditional": 11
+      },
+      "nodes": 697,
+      "beforeEdges": 1740,
+      "afterEdges": 1742,
+      "run": 48574458136,
+      "attempt": 1,
+      "successfulRound": 3,
+      "artifact": 16421193508,
+      "artifactSha256": "56e8d9f77ebe953970b700a667cf0b9bd1848168f78e67df7415fdc29129cf84",
+      "rawAuditSha256": "69a89ccb287bf8d8cd40b6ca9bd6bd85ab92c0c43d020b03f9dc3340c7ea914b",
+      "inputQualificationSha256": "266b6ea3b43982a523b119beb9a3b0785e599ab8ce850520dd48cb3ea470e547",
+      "acceptanceRecord": "docs/validation/identity-face-count-969b/merge-validation-20261210/acceptance.json",
+      "current": true,
+      "records": [
+        {
+          "path": "JainFirst/Unconditional/ContinuationIdentityFace/Index.lean",
+          "gitBlob": "cf10584b17c516e574742c65b5fee820ece16788",
+          "sourceSha256": "6bb1f95e483193e3d2576365ebd89002a99ad22ab5cb5bb9332a6356fd818709",
+          "activeSupport": [
+            "continuation-homotopies--identity-face-count"
+          ]
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationIdentityFace/Stationary.lean",
+          "gitBlob": "ff8d6f00cb097ecc04d9b12565b5a59468110325",
+          "sourceSha256": "3172b2bc7e68122195747fe2961cdeb38b8e1b834c472f338056bd25391c9835",
+          "activeSupport": [
+            "continuation-homotopies--identity-face-count"
+          ]
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationIdentityFace/Weights.lean",
+          "gitBlob": "c6b3a8a95cd83e4c941a5d961ec7efb04ff0dc36",
+          "sourceSha256": "d01df1243ec6f32de282b6550bbe8e8e2436bf6ac02f8b44b867c267c6de3ee5",
+          "activeSupport": [
+            "continuation-homotopies--identity-face-count"
+          ]
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationIdentityFace/Count.lean",
+          "gitBlob": "00c18301fc793b5ce089625c33d121737d481beb",
+          "sourceSha256": "828520f4d721c8e61e4e4c61a2bf68256c8527fd822ff4c92f11c06fc92d6cf5",
+          "activeSupport": [
+            "continuation-homotopies--identity-face-count"
+          ]
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationIdentityFace/Selected.lean",
+          "gitBlob": "54e2109ce9aceb7494219047463b81a0c3f0c6c0",
+          "sourceSha256": "ea1f54051983514f81944aa9a63aec5c9205ca4bad1771aaee0143f5010302aa",
+          "activeSupport": [
+            "continuation-homotopies--identity-face-count"
+          ]
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationIdentityFace/FrameGauge.lean",
+          "gitBlob": "a407300fb3721d3bd2252318cc2c980e4f3e1d27",
+          "sourceSha256": "ce0466aab0a52ce6d08c8d339b5829ee78090c853251332a58c80828a06f8a3c",
+          "activeSupport": [
+            "continuation-homotopies--identity-face-count"
+          ]
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationIdentityFace/ExactConjugacy.lean",
+          "gitBlob": "fdbd4c8dec65f9d2983c79a817f188cf7aaa5e8f",
+          "sourceSha256": "dea242ae02ec8834537416474757553d0d96eb5f682cfdc8c26130c7d3dda1bf",
+          "activeSupport": [
+            "continuation-homotopies--identity-face-count"
+          ]
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationIdentityFace/PrescribedNormalizer.lean",
+          "gitBlob": "61a58b9f8bf0902ebf1a8d49d694d79160873506",
+          "sourceSha256": "5000e5a4b5d54c63b7e4627ff05e0bb57d39f39eb365b4c28c11d50550432d7a",
+          "activeSupport": [
+            "continuation-homotopies--identity-face-count"
+          ]
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationIdentityFace/SameCompactTube.lean",
+          "gitBlob": "7e203d132a7cfd6489aa753e25ad6a4ef4a23a91",
+          "sourceSha256": "8f9573b1ca14703069f8016b934cf23e433cc9be308cf70e688d61e77a954f4e",
+          "activeSupport": [
+            "continuation-homotopies--identity-face-count"
+          ]
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationIdentityFace/RetainedComparison.lean",
+          "gitBlob": "bd812d7745280aef2e7ee9122aaca8419ef55c24",
+          "sourceSha256": "bc7bd47907c2d1a128f13c96aed585aa2adf7b554088fa0f7089ad641a700f9d",
+          "activeSupport": [
+            "continuation-homotopies--identity-face-count"
+          ]
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationIdentityFace/NativeWeight.lean",
+          "gitBlob": "255bbb208bf6985dac65d14f9bb068dc3a155d20",
+          "sourceSha256": "6a5a95e3849f52694d3533bc55d6de9ceef5785e188f848b9ac0fada3126f0ad",
+          "activeSupport": [
+            "continuation-homotopies--identity-face-count"
+          ]
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationIdentityFace/NativeCount.lean",
+          "gitBlob": "4833580ed1ddf75f10af2ba5dce4be8ef7ee38ab",
+          "sourceSha256": "836027aa932a3eebe561b0e1a394b9025820b6aa1b41bc48364421e1b5068b07",
+          "activeSupport": [
+            "continuation-homotopies--identity-face-count"
+          ]
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationIdentityFace/Audit.lean",
+          "gitBlob": "024fe3c1852e87885e00896a1ae5ae61d03ed17a",
+          "sourceSha256": "546253f386c0fbea6311b9fe5f975b3184836fd71a9e0c10463e0709f312aad3",
+          "activeSupport": [
+            "continuation-homotopies--identity-face-count"
           ]
         }
       ]
