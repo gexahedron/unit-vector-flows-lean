@@ -21,27 +21,29 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          fetch-depth: 2
+          fetch-depth: 3
           ref: ${{ github.sha }}
           persist-credentials: false
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Verify the fixed diagnostic controls and sole b048 parent
+      - name: Verify the fixed diagnostic controls and exact cc5c to b048 ancestry
         run: |
           python3 - <<'PY'
           import hashlib, json, os, subprocess
           from pathlib import Path
-          expected = {"ci/lean/diagnostic-cache-export-23c584/missing-package-import-modules.txt": "f17f287b3e33a9291dbadf1d082ea952ead4e2d4e604a6a58493e36e0da4bde9", "ci/lean/diagnostic-cache-export-23c584/project-import-modules.txt": "bf4780ba2e9ad3ef297a53d3a0e26f554f0087507aec12e2fe4a130d8d941b45", "ci/lean/diagnostic-cache-export-23c584/request.json": "e1280955331ce6fcd230bb4ef5c120d834bd8459d51e884e362a7ab246f3c588", "tools/lean/relative_fredholm_diagnostic_cache_23c584.py": "1bb02018ba4a33a35bbf6a0cf6f83957ba8c855081b8697c5c6e5a232bb80537"}
+          expected = {"ci/lean/diagnostic-cache-export-23c584/missing-package-import-modules.txt": "f17f287b3e33a9291dbadf1d082ea952ead4e2d4e604a6a58493e36e0da4bde9", "ci/lean/diagnostic-cache-export-23c584/project-import-modules.txt": "bf4780ba2e9ad3ef297a53d3a0e26f554f0087507aec12e2fe4a130d8d941b45", "ci/lean/diagnostic-cache-export-23c584/request.json": "7c390f0c01018482a4a5673b9313f42bb5f8dcf61001b0eb12dc6c6efa1e8da1", "tools/lean/relative_fredholm_diagnostic_cache_23c584.py": "35d55ed012ac2845916665c69186c4530fa077fe26bff097a15520b67d0542eb"}
           for path, digest in expected.items():
               raw = Path(path).read_bytes()
               assert hashlib.sha256(raw).hexdigest() == digest, path
           head = subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip()
           assert head == os.environ['GITHUB_SHA']
           assert subprocess.check_output(['git', 'rev-list', '--parents', '-n', '1', head], text=True).split() == [
-              head, 'b04852ffd796549a1ed70b2445fc0f5987f8464c']
+              head, 'cc5c3524879ece74f830523f1fec31c4ef5c6c71']
+          assert subprocess.check_output(['git', 'rev-list', '--parents', '-n', '1', 'cc5c3524879ece74f830523f1fec31c4ef5c6c71'], text=True).split() == [
+              'cc5c3524879ece74f830523f1fec31c4ef5c6c71', 'b04852ffd796549a1ed70b2445fc0f5987f8464c']
           request = json.loads(Path('ci/lean/diagnostic-cache-export-23c584/request.json').read_text())
-          actual = subprocess.check_output(['git', 'diff', '--name-status', head + '^', head], text=True).splitlines()
+          actual = subprocess.check_output(['git', 'diff', '--name-status', 'b04852ffd796549a1ed70b2445fc0f5987f8464c', head], text=True).splitlines()
           assert sorted(actual) == sorted('A\t' + p for p in request['allowed_added_paths'])
           assert request['acceptance'] == 'diagnostic-transport-only'
           print('Fixed diagnostic-only controls and original proof sources verified.')

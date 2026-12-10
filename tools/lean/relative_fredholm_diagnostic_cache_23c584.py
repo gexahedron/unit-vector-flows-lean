@@ -27,6 +27,7 @@ import zipfile
 REPOSITORY = "gexahedron/unit-vector-flows-lean"
 REPOSITORY_ID = 1477884363
 SOURCE = "b04852ffd796549a1ed70b2445fc0f5987f8464c"
+REVIEWED_EXPORT = "cc5c3524879ece74f830523f1fec31c4ef5c6c71"
 PROOF = "3407bd78eb57402ce7494bef59ce6c4c443e9353"
 WORKFLOW_BLOB = "7e81aef1116a9f1b981ebf039586227ca393db9a"
 WORKFLOW_PATH = ".github/workflows/relative-parameter-fredholm-validation-23c584.yml"
@@ -120,8 +121,10 @@ def load_control(repo, request_path):
             and os.environ.get("GITHUB_REF_NAME") == TRIGGER_BRANCH
             and os.environ.get("GITHUB_RUN_ATTEMPT") == "1", "Not the one reviewed branch execution")
     head = git(repo, "rev-parse", "HEAD")
-    require(head == os.environ["GITHUB_SHA"] and git(repo, "rev-list", "--parents", "-n", "1", head).split() == [head, SOURCE],
-            "Exporter is not the exact sole child of b048")
+    require(head == os.environ["GITHUB_SHA"]
+            and git(repo, "rev-list", "--parents", "-n", "1", head).split() == [head, REVIEWED_EXPORT]
+            and git(repo, "rev-list", "--parents", "-n", "1", REVIEWED_EXPORT).split() == [REVIEWED_EXPORT, SOURCE],
+            "Exporter is not the exact sole child of reviewed cc5c, whose sole parent is b048")
     changes = git(repo, "diff", "--name-status", SOURCE, head).splitlines()
     require(sorted(changes) == sorted("A\t" + p for p in control["allowed_added_paths"]), "Unexpected exporter tree delta")
     require(sha(Path(__file__).resolve()) == control["helper_sha256"], "Helper source hash differs")

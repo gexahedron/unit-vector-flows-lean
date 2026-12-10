@@ -2,7 +2,7 @@
 
 This is a bounded transport for diagnosing the observed MovingProduction elaboration timeout. It is not a proof producer, fresh gate, or action-acceptance mechanism.
 
-The helper is an additive sole child of b04852ffd796549a1ed70b2445fc0f5987f8464c. The initial preparation branch does not match the workflow push selector. Only the separately reviewed trigger branch codex/23c584-fredholm-diagnostic-cache can run it, and the helper requires attempt 1. There is no workflow_dispatch entry, repository write permission, cache-save step, source build fallback, main/PR mutation, or automatic publication.
+The initial reviewed helper cc5c3524879ece74f830523f1fec31c4ef5c6c71 is an additive sole child of b04852ffd796549a1ed70b2445fc0f5987f8464c. Its push-only trigger branch was created at that commit, but fresh run and check discovery remained empty. This narrowly reviewed successor pins both ancestry edges (HEAD to cc5c to b048), checks the same six additions against b048, and is intended for one normal fast-forward of the existing trigger branch. The initial preparation branch does not match the workflow push selector. Only the separately reviewed trigger branch codex/23c584-fredholm-diagnostic-cache can run it, and the helper requires attempt 1. There is no workflow_dispatch entry, repository write permission, cache-save step, source build fallback, main/PR mutation, or automatic publication.
 
 ## Exact inputs
 
