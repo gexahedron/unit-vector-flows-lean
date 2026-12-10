@@ -250,6 +250,7 @@ def verify(evidence, source):
     run_meta, jobs, artifact = read(provider / "run.json"), read(provider / "jobs.json"), read(provider / "artifact.json")
     require(run_meta["id"] == pin["run_id"] and run_meta["run_attempt"] == pin["attempt"]
             and run_meta["head_sha"] == pin["head_sha"] and run_meta["event"] == pin["event"]
+            and run_meta["path"] == ".github/workflows/lean-ci.yml"
             and run_meta["status"] == "completed" and run_meta["conclusion"] == "success", "Original provider run failed or differs")
     require(artifact["id"] == manifest["artifact_id"] and artifact["digest"] == manifest["artifact_digest"]
             and artifact["expired"] is False and artifact["workflow_run"]["id"] == pin["run_id"]
@@ -257,6 +258,7 @@ def verify(evidence, source):
     require(jobs["total_count"] == len(jobs["jobs"]) and jobs["jobs"], "Incomplete original job metadata")
     for job in jobs["jobs"]:
         require(job["run_id"] == pin["run_id"] and job["head_sha"] == pin["head_sha"]
+                and job["run_attempt"] == pin["attempt"]
                 and job["status"] == "completed" and job["conclusion"] in ("success", "skipped"), "Original job failed or differs")
     require((provider / "checkpoint.sha256").read_text().split()[0] == manifest["checkpoint_sha256"], "Original tar checksum differs")
     require(safe(manifest["selected_run"]) and re.fullmatch(r"runs/[0-9]+", manifest["selected_run"]), "Invalid selected original run")
