@@ -6,7 +6,9 @@ Licensed under the [Apache License, Version 2.0](LICENSE).
 
 Lean formalization of *S²-flows on bridgeless graphs*.
 
-The active blueprint has **751 actions and 2008 arrows: 610 Formalized, 132 Open and 9 Conditional**. The [boundary-weight reduction](blueprint/evidence/boundary-weight-simplification-20261210/mathematics.md) removes **two Open obligations** by applying the existing characters to the same full boundary classes. Eight newly unused completed records are archived with all their proofs and evidence. The actual tagged boundary correspondence and disc-class-addition threshold remain Open; no action is added, no status is promoted, and all surviving frozen positions are unchanged.
+The [fifteen-obligation reduction](blueprint/evidence/proof-reduction-abd9/reconciled-summary.md) removes **15 additional Open obligations: 127 → 112**, while preserving current parallel progress. The active blueprint has **733 actions and 1875 arrows: 611 Formalized, 112 Open and 10 Conditional**. Total unfinished work decreases **137 → 122**. No action is added or promoted. All surviving mathematical contracts and selected witnesses are retained, including all four generic/raw actions from PR247 and their current peer statuses. The prepared manuscript revision is awaiting separate publication approval.
+
+The [compact-escape implication](blueprint/evidence/compact-escape-20261210/mathematics.md) is now Formalized with its original first-countability and same-map subsequence-exclusion hypotheses. The accepted hosted proof adds no Open adapter; native exclusion, arc/ray constructions and collars retain their own obligations. The latest energy-convergence Conditional result and frozen geometry are preserved.
 
 The full theorem remains Open. [Earlier count summaries](blueprint/evidence/initial-choice-simplification-20261210/prior-readme-summaries.md) and the contribution notes below retain their historical scope; action counts do not measure mathematical completion.
 

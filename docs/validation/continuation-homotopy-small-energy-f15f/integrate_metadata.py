@@ -50,7 +50,7 @@ def digest(node):
 def line(path, declaration):
     matches = [i for i, text in enumerate(read(path).decode().splitlines(), 1)
                if re.match(r"\s*(?:(?:noncomputable|private|protected)\s+)*(?:theorem|lemma|def)\s+" +
-                           re.escape(declaration) + r"(?:\s|:|\{|\()", text)]
+                           re.escape(declaration) + r"(?:\s|:|\{|\(|$)", text)]
     require(len(matches) == 1, "Declaration is not unique: " + declaration)
     return matches[0]
 
@@ -75,10 +75,24 @@ def main():
             "Wrong final compiled type")
     records = accepted["source_files"]
     require(len(records) == len({r["path"] for r in records}) == 31, "Incomplete source inventory")
+    require(sum("verification_path" in r for r in records) == 1,
+            "Exactly the historical producer workflow must have a verification path")
     for record in records:
-        raw = read(record["path"])
+        verification_path = record.get("verification_path", record["path"])
+        if "verification_path" in record:
+            require(record["path"] == ".github/workflows/lean-ci.yml" and
+                    verification_path == PACKET + "/producer/lean-ci.yml",
+                    "Unexpected historical source relocation")
+        raw = read(verification_path)
         require(len(raw) == record["bytes"] and sha(raw) == record["sha256"] and
                 blob(raw) == record["git_blob_sha1"], "Accepted source changed: " + record["path"])
+    controls = accepted["publication_control_files"]
+    require(len(controls) == 1 and controls[0]["path"] == ".github/workflows/lean-ci.yml",
+            "Unexpected publication workflow binding")
+    control = controls[0]
+    current_workflow = read(control["path"])
+    require(len(current_workflow) == control["bytes"] and sha(current_workflow) == control["sha256"]
+            and blob(current_workflow) == control["git_blob_sha1"], "Publication workflow changed")
     for review in accepted["reviews"]:
         require(sha(read(review["path"])) == review["sha256"], "Review changed: " + review["path"])
     before = {name: read(name) for name in FILES}
@@ -221,7 +235,16 @@ def main():
         "Another target or derivative norm adds its fixed norm-equivalence factor. "
         "This conversion is not a separate compiled theorem.\n"
     )
-    after[FILES[4]] = before[FILES[4]] + appendix.encode()
+    readme = before[FILES[4]].decode()
+    headline = (f"The active blueprint has **{len(nodes)} actions and "
+                f"{sum(len(n['needs']) for n in nodes)} arrows: ")
+    old_counts = (f"{before_counts['proved']} Formalized, {before_counts['open']} Open "
+                  f"and {before_counts['conditional']} Conditional**.")
+    updated_counts = (f"{new_counts['proved']} Formalized, {new_counts['open']} Open "
+                      f"and {new_counts['conditional']} Conditional**.")
+    require(readme.count(headline + old_counts) == 1, "Current README count headline differs")
+    readme = readme.replace(headline + old_counts, headline + updated_counts, 1)
+    after[FILES[4]] = (readme + appendix).encode()
     review = {
         "schema": "continuation-homotopy-small-energy-metadata-review-f15f/v1",
         "status": "prepared", "action": ACTION, "proof_source_commit": SOURCE,

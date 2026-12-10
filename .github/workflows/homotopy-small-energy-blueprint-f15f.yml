@@ -1,4 +1,4 @@
-name: Render accepted homotopy small-energy blueprint
+name: Apply and render accepted homotopy small-energy blueprint
 
 on:
   push:
@@ -30,7 +30,7 @@ jobs:
           python-version: '3.12'
       - name: Check renderer syntax
         run: python3 -m py_compile docs/validation/continuation-homotopy-small-energy-f15f/render_blueprint.py
-      - name: Run unchanged normal builder and preserve full generated output
+      - name: Apply reviewed metadata and run the unchanged normal builder
         id: render
         run: python3 docs/validation/continuation-homotopy-small-energy-f15f/render_blueprint.py
       - name: Preserve complete render packet
@@ -43,3 +43,41 @@ jobs:
           compression-level: 0
           retention-days: 30
           if-no-files-found: error
+
+  upload-rendered-output:
+    needs: normal-frozen-render
+    if: github.repository == 'gexahedron/unit-vector-flows-lean' && needs.normal-frozen-render.result == 'success'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: homotopy-small-energy-blueprint-f15f-${{ github.run_id }}-${{ github.run_attempt }}
+          path: .homotopy-render-upload
+      - name: Transfer checked metadata and normal render to unreferenced blobs only
+        id: upload
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 docs/validation/continuation-homotopy-small-energy-f15f/publish_unreferenced_blobs_f15f.py render .homotopy-render-upload .homotopy-render-blobs
+      - name: Preserve the complete generated-output Git blob map
+        if: steps.upload.outcome == 'success'
+        uses: actions/upload-artifact@v4
+        with:
+          name: homotopy-rendered-blob-map-f15f-${{ github.run_id }}-${{ github.run_attempt }}
+          path: .homotopy-render-blobs/
+          include-hidden-files: true
+          compression-level: 0
+          retention-days: 30
+          if-no-files-found: error
+
