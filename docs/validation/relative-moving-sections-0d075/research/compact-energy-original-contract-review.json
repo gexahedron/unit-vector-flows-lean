@@ -1,0 +1,96 @@
+{
+  "schema": "jain-compact-energy-source-review-v1",
+  "status": "author source review only; uncompiled research",
+  "source": {
+    "path": "docs/validation/relative-moving-sections-0d075/research/NativeRelativeContinuationSectionCompactEnergy.lean",
+    "canonical_module": "JainFirst.Pairwise.NativeRelativeContinuationSectionCompactEnergy",
+    "git_blob_sha1": "bc746848cffa8fcd5591a340464480ddc79a3270",
+    "sha256": "e637267caf3e8e701615855cee47cf1d65aced650da25bbc58a1e08369336bd3",
+    "bytes": 11143
+  },
+  "imports": [
+    "public import JainFirst.Pairwise.NativeSelectedContinuationZeroChartsEnergy",
+    "public import JainFirst.Pairwise.NativeRelativeContinuationSectionTails"
+  ],
+  "public_heads": [
+    "JainFirst.Floer.ConfinedContinuationEnergy.exists_continuationDensity_bound_on_compact_of_structure_cap_at",
+    "JainFirst.Floer.ConfinedContinuationEnergy.continuationFiniteEnergy_of_longitudinal_memLp_of_structure_cap_at",
+    "JainFirst.Pairwise.NativeRelativeContinuationSection.compactRelative_structure_at_boundedLength",
+    "JainFirst.Pairwise.NativeRelativeContinuationSection.compactRelative_finiteEnergy_of_longitudinal_memLp"
+  ],
+  "original_contract": {
+    "reason": "The selected compact complex structure is stationary on neck-dependent tails, so the moving branch's cutoff-1 J cap cannot be used without a new proof.",
+    "generic_change": "Replace only fixed cutoff 1 with an explicit R >= 0 in the existing J-only cap density bound and its finite-energy corollary.",
+    "actual_compact_supplier": "Existing compact_exact_common_tails with R = |T| + 2 supplies the exact original A structure on both tails, for every real T and full Hilbert parameter c.",
+    "clock_proof": "Left tail: the bounded clock remains <= -R and both J values equal original A. Middle: bounded clock is exactly the original longitude. Right tail: bounded clock remains >= R and both values equal original A.",
+    "retained_objects": [
+      "original selected Qf/Qr",
+      "bf/br",
+      "T and full relative c",
+      "same map v",
+      "same native continuation equation",
+      "same Hamiltonian",
+      "same continuationTimeDerivative",
+      "same continuationDensity",
+      "same ambient derivative fderiv(i o stripMap v)(1,0)"
+    ],
+    "physical_reparametrization_performed": false,
+    "finite_energy_inputs": [
+      "original closed-strip physical smoothness",
+      "the actual selected compact PDE",
+      "L2 of that same map's ambient longitudinal derivative",
+      "actual ambient embedding and its smooth local retraction"
+    ],
+    "additional_hamiltonian_tail_assumption": false,
+    "no_new_weight_or_chord": true
+  },
+  "proof_reuse": {
+    "generic_origin_git_blob_sha1": "89f145569c4295acdcc5bb26aca4a79fb615dea9",
+    "generic_origin_sha256": "1d62efdc781a8417050cba43a6dfce7146c4934a55f9f71a70003a38295a9300",
+    "origin_is_source_reviewed_research_not_compiler_acceptance": true,
+    "mechanically_inverting_listed_changes_recovers_whole_generic_section": true,
+    "changes": [
+      "Add R : R and hR : 0 <= R binders.",
+      "Use continuationBoundedLength R instead of cutoff 1.",
+      "Pass hR to the same compactification theorem.",
+      "Retain hR in theorem telescope.",
+      "Rename both generic public heads with _at suffix.",
+      "Pass R/hR to the same density-bound call."
+    ],
+    "original_generic_section_sha256": "e7dc2b1384ccf3a84fc28807b80c24a3e7c97661d2e9c43120fbb562da5fd6bd",
+    "new_generic_section_sha256": "8f8d9bc5124d66c90f2f0c74853b2e97eede6c60b6d45dac0204da53d1287e4c",
+    "no_other_generic_body_change": true
+  },
+  "exact_suppliers": [
+    {
+      "path": "JainFirst/Pairwise/NativeRelativeContinuationSectionTails.lean",
+      "git_blob_sha1": "c828bfadec02a7b3c2d519b475223367aa728800",
+      "sha256": "8b3e9051c32d9e3beec665b654ebb6819fd5a6d5223b552f888885a11d1213d1"
+    },
+    {
+      "path": "JainFirst/Pairwise/HamiltonianImageContinuationWeightedClock.lean",
+      "git_blob_sha1": "19e61e6da8532b6cb61a165b904adcbb2a335ba4",
+      "sha256": "7442a3e15d28ab4f32155cc22a0bc43a1753fff1aaa6e8563329f04947ebf8d1"
+    },
+    {
+      "path": "JainFirst/Pairwise/NativeSelectedContinuationZeroChartsEnergy.lean",
+      "git_blob_sha1": "134a047bb7efc81064c9452eb71c682d4c718061",
+      "sha256": "bfeb73c5567e2ac4e99620082aeb646c89616eacaa0e14664649de90f6d290b9"
+    }
+  ],
+  "limits": [
+    "The resulting integrability is for each actual strip at its own parameter.",
+    "The bounding constant may depend on the chosen datum, parameter and compact image.",
+    "No uniform global compact-branch energy allowance, finite comparison maximum or Gromov compactness theorem is supplied.",
+    "No smoothness or L2 premise is silently assumed for an arbitrary completed zero; those are separate same-P regularity and anchored-recovery obligations.",
+    "This file has not been elaborated, strictly compiled or accepted by an exhaustive declaration audit.",
+    "Actual import/cache qualification is still needed; no active eleven-root scope has been expanded."
+  ],
+  "hygiene": {
+    "explicit_sorry_or_axiom_added": false,
+    "new_lint_suppression": false,
+    "active_manifest_changed": false,
+    "local_compiler_invoked": false,
+    "refs_or_blueprint_changed": false
+  }
+}

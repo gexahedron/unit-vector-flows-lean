@@ -1,0 +1,50 @@
+name: Native interior hosted evidence review d032
+
+on:
+  push:
+    branches: [codex/paper-frontier-20261209-d032]
+    paths:
+      - '.github/workflows/native-interior-hosted-review-d032.yml'
+      - 'tools/lean/native_interior_hosted_receive_d032.py'
+      - 'tools/lean/native_interior_hosted_review_d032.py'
+      - 'ci/lean/native-interior-hosted-review-d032.json'
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: native-interior-hosted-review-d032-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  evidence-review:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Check receiver and independent checker syntax
+        run: python3 -m py_compile tools/lean/native_interior_hosted_receive_d032.py tools/lean/native_interior_hosted_review_d032.py
+      - name: Verify the exact existing packet and create only unreferenced blobs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 tools/lean/native_interior_hosted_receive_d032.py
+      - name: Preserve provider data, checked readable evidence and publication receipts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: native-interior-hosted-review-d032-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            .native-interior-hosted-review-d032/*.json
+            .native-interior-hosted-review-d032/original-artifact.zip
+            .native-interior-hosted-review-d032/readable/
+          include-hidden-files: true
+          compression-level: 0
+          if-no-files-found: warn
+          retention-days: 30
