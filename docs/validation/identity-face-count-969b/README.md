@@ -201,6 +201,55 @@ native solution, all original parameters and all intended hypotheses and
 conclusions. This diagnostic reuse supplies no fresh-build or Audit
 acceptance; the repaired source still requires the owner's exact check.
 
+The owner's [run 48569903439](https://github.com/gexahedron/unit-vector-flows-lean/actions/runs/48569903439),
+attempt 1, helper `bebb1bfd412a27e0ca61fce9e216e038d81a35a8`, then checked
+the unchanged source `e3587bdf66c6e903ea6a0eee55de32e0f2fbb2e0`. All 32
+dependency warmups and ten owned incremental roots passed, including
+`ExactConjugacy` under the strict warning gate. `RetainedComparison`
+reported exactly the same three projections already repaired in
+`ca7a7e930b42391daf79fd7d9987f4921ec5a34c`; `NativeCount` was blocked.
+Full fresh checks and Audit did not run. The complete compact record is
+in `retry6-feedback/`, artifact `16417108785`, 9,877,548 bytes, SHA256
+`488453506b212681bc4399603256c606d21b126c81d2357cf15c2f3198a6c1fa`.
+Its guard SHA256 is
+`5de7113945a4630faff60bda1e2b6adcc7b9b9fd560f005821d5fd7c2d7f14c5`.
+The helper's one-line branch-specific concurrency change was independently
+reviewed; its compiler, controller, cache and proof gates were unchanged.
+
+The external check's third round reached the identical `NativeCount` blob
+`36d0f0234a73dd8b328a90ee0369ef7e543295d0`, at proof source
+`6a8d202edc79aafcee1747f189e2fcb58385b55f`. The complete diagnostic-only
+record is in `peer-batch-round3-feedback/`, artifact `16415464962`, SHA256
+`359dfb8c5b35c4f26192dbe2cecfc4e73bd3ed8509d32604db3b78bddb38cb11`.
+That source has two differing imports and supplies no acceptance for ours.
+The following NativeCount source fixes the endpoint notation substitution,
+uses the existing exact continuation-map projection for finite energy,
+and restores the canonical numerical and completed-space instances used
+by the original selector. These are local proved definitions, not new
+mathematical assumptions. The 21 public NativeCount heads and original
+selected solution, index and weight remain the intended contracts.
+
+The fourth external round, source
+`c5ba40bce6b3f93b05260a40cb236c13dc41cff9`, supplied further diagnostics
+for unchanged endpoint and profile proof blocks in a differing NativeCount
+file. Its artifact is `16416664620`, SHA256
+`7ba80584714e4d4713b359cf1381c00911493ac51477f9ee3949513ef2d3be1c`;
+the record is in `peer-batch-round4-feedback/`. The combined repair derives
+the underlying chord equality before applying subtype extensionality, and
+uses the proved equality of the complete original lower embeddings before
+the existing incoming/outgoing transversality theorem. It adds no target
+conclusion as a hypothesis. The independently reviewed source is NativeCount
+blob `e3dfbdabc7f082c146467b8bd36092f1bd40c380`.
+
+The fixed external batch code, immutable round bindings and differing
+sources were independently reviewed in `external-batch-review/`. All four
+rounds failed before the complete fresh checks and Audit. They therefore
+provide diagnostic provenance only, with no acceptance transferred to this
+contribution. The owner's superseded checks `48572020441` and
+`48569203277` were cancelled so the combined source can be checked; the
+first was interrupted during donor restoration before its owned compiler
+step. Neither cancellation is a source failure or proof result.
+
 The upstream owner merged PR #205 at main commit
 `188fe6093c418124f56034e20da6e59f71b024e6`. All fourteen imported source
 blobs were rechecked against that main and match V14 exactly. Integration

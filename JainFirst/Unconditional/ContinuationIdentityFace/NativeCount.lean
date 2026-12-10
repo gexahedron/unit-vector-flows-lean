@@ -55,6 +55,25 @@ set_option maxHeartbeats 3200000
 set_option synthInstance.maxHeartbeats 180000
 set_option maxRecDepth 4096
 
+local instance : Fact ((1 : ℝ≥0∞) ≤ 4) := ⟨by norm_num⟩
+
+local notation "R²" => EuclideanSpace ℝ (Fin 2)
+
+-- Retain the same restricted and product norms as the original selector.
+-- Its private local instance bindings do not propagate to consumers.
+private local instance nativeCountStateNormedSpace
+    (index : Type) [Fintype index] (weight : ℝ)
+    (boundaryPlanes : Bool → ℝ → Submodule ℝ ((ℂ × (R² × R²)) × (index → R²))) :
+    NormedSpace ℝ (StripW1p weight boundaryPlanes 4) :=
+  Submodule.normedSpace (𝕜 := ℝ) (R := ℝ) (StripW1p weight boundaryPlanes 4)
+
+private local instance nativeCountStateParameterNormedSpace
+    (index : Type) [Fintype index] (weight : ℝ)
+    (boundaryPlanes : Bool → ℝ → Submodule ℝ ((ℂ × (R² × R²)) × (index → R²))) :
+    NormedSpace ℝ ((StripW1p weight boundaryPlanes 4) ×
+      (ℝ × (HilbertParameters × HilbertParameters))) :=
+  Prod.normedSpace
+
 local instance : Fact (Module.finrank ℝ Vec3 = 2 + 1) := ⟨by simp [Vec3]⟩
 local instance : IsManifold (𝓡 2) ω UnitSphere :=
   EuclideanSpace.instIsManifoldSphere (n := 2) (E := Vec3)
@@ -103,7 +122,7 @@ local notation "Chords" => HamiltonianChord Datum
 local notation "Native[" x "," y "]" => ContinuationStrip
   (translatedData Kplus.family Kminus.family bplus bminus 0 c)
   (lowerTrack G edge hRef Up hUp WB a forward 0)
-  (fun _ ↦ (upperBrane edge hR s).support) x.val y.val
+  (fun _ ↦ (upperBrane edge hR s).support) (x).val (y).val
 local notation "ordinary[" u "]" =>
   zeroNeckOrdinaryStrip hQ W s p b Kplus Kminus bplus bminus c u
 
@@ -135,7 +154,8 @@ def zeroNeckNativeStrip
     rw [translatedData_zero, identity_residual]
     exact v.equation z hz
   finiteEnergy := by
-    simpa only [translatedData_zero] using v.toContinuation.finiteEnergy
+    simpa only [translatedData_zero, JainFirst.Floer.Strip.toContinuation_map]
+      using v.toContinuation.finiteEnergy
 
 /-- The native-to-ordinary round trip is exact on the full solution. -/
 theorem zeroNeckNativeStrip_ordinaryStrip (u : Native[input,output]) :
@@ -184,8 +204,9 @@ theorem zeroNeckStationary_endpoints (u : Native[input,output])
     (hu : ¬ ordinary[u].Nonstationary) : input = output := by
   have h := SplitProduct.stationaryStrip_endpoints Datum ordinary[u]
     (stationaryStrip_of_not_nonstationary Datum ordinary[u] hu)
+  have hMaps := congrArg Subtype.val h.symm
   apply Subtype.ext
-  exact congrArg Subtype.val h.symm
+  exact hMaps
 
 /-- Every stationary native solution with the same original full paths
 is equal as a continuation solution, including all its native fields. -/
@@ -211,6 +232,11 @@ theorem nativeStarting_stationary_levelIndex_zero
       (upperEmbedding_range edge hR s) selection ordinary[u] = 0 := by
   apply retainedData_stationary_levelIndex_zero_of_profile hQ W s p b
     (profile_smooth WB forward 0 chordStart) ?_ selection ordinary[u] hu
+  have hEmbedding (f g : ℝ → ℝ)
+      (hf : ContDiff ℝ ∞ f) (hg : ContDiff ℝ ∞ g) (hfg : f = g) :
+      lowerEmbedding G φ edge P₀ hf = lowerEmbedding G φ edge P₀ hg := by
+    subst g
+    rfl
   intro x y hxy
   cases forward
   · have hp : profile WB false 0 chordStart =
@@ -218,22 +244,22 @@ theorem nativeStarting_stationary_levelIndex_zero
       funext t
       simp [profile, compactClock_zero, PlanarGraphContinuation.height,
         NativeCylindricalTestWindow.incomingProfile, cylindricalTestIncomingProfile]
-    have hxy' : lowerEmbedding G φ edge P₀
-        (contDiff_cylindricalTestProfile (WB).H (-(WB).C - 2)) x =
-          upperEmbedding edge hR s y := by simpa only [hp] using hxy
-    simpa only [hp] using retained_incoming_tangent_isCompl
+    have hLo := hEmbedding _ _ (profile_smooth WB false 0 chordStart)
+      (contDiff_cylindricalTestProfile (WB).H (-(WB).C - 2)) hp
+    rw [hLo] at hxy ⊢
+    exact retained_incoming_tangent_isCompl
       G φ edge hR WB hRef Up hUp a (retained_seed_endpoints hQ)
-        s (hIncoming rfl) x y hxy'
+        s (hIncoming rfl) x y hxy
   · have hp : profile WB true 0 chordStart =
         cylindricalTestProfile (WB).H ((WB).C + 1) := by
       funext t
       simp [profile, compactClock_zero, PlanarGraphContinuation.height,
         NativeCylindricalTestWindow.outgoingProfile, cylindricalTestOutgoingProfile]
-    have hxy' : lowerEmbedding G φ edge P₀
-        (contDiff_cylindricalTestProfile (WB).H ((WB).C + 1)) x =
-          upperEmbedding edge hR s y := by simpa only [hp] using hxy
-    simpa only [hp] using retained_outgoing_tangent_isCompl
-      G φ edge hR WB hRef Up hUp a (retained_seed_endpoints hQ) s x y hxy'
+    have hLo := hEmbedding _ _ (profile_smooth WB true 0 chordStart)
+      (contDiff_cylindricalTestProfile (WB).H ((WB).C + 1)) hp
+    rw [hLo] at hxy ⊢
+    exact retained_outgoing_tangent_isCompl
+      G φ edge hR WB hRef Up hUp a (retained_seed_endpoints hQ) s x y hxy
 
 /-- The actual derivative of every originally supplied native packet has
 index zero precisely on stationary solutions. All physical data and that
