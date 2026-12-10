@@ -28,7 +28,7 @@ jobs:
           persist-credentials: false
       - uses: actions/checkout@v4
         with:
-          ref: b16e565dcfd96800a8d0958e3277662a0ba11c66
+          ref: b4965d405646f04e27fff1b9be6f888a798c36d5
           path: proof
           fetch-depth: 1
           persist-credentials: false
@@ -121,9 +121,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          for prerequisiteIndex in {1..12}; do
-            python3 controller/tools/lean/disc_raw_full_convergence_ea06_staged.py --repo proof --output export prerequisite --index "$prerequisiteIndex"
-          done
+          python3 controller/tools/lean/disc_raw_full_convergence_ea06_staged.py --repo proof --output export prerequisite-batch --index 1
           python3 controller/tools/lean/disc_raw_full_convergence_ea06_staged.py --repo proof --output export checkpoint --label prerequisite-12
       - name: Preserve prerequisite-12 raw packet
         uses: actions/upload-artifact@v4
@@ -135,9 +133,7 @@ jobs:
           if-no-files-found: error
       - name: Requalify cached prerequisites 13 through 24 of 84
         run: |
-          for prerequisiteIndex in {13..24}; do
-            python3 controller/tools/lean/disc_raw_full_convergence_ea06_staged.py --repo proof --output export prerequisite --index "$prerequisiteIndex"
-          done
+          python3 controller/tools/lean/disc_raw_full_convergence_ea06_staged.py --repo proof --output export prerequisite-batch --index 13
           python3 controller/tools/lean/disc_raw_full_convergence_ea06_staged.py --repo proof --output export checkpoint --label prerequisite-24
       - name: Preserve prerequisite-24 raw packet
         uses: actions/upload-artifact@v4
@@ -149,9 +145,7 @@ jobs:
           if-no-files-found: error
       - name: Requalify cached prerequisites 25 through 36 of 84
         run: |
-          for prerequisiteIndex in {25..36}; do
-            python3 controller/tools/lean/disc_raw_full_convergence_ea06_staged.py --repo proof --output export prerequisite --index "$prerequisiteIndex"
-          done
+          python3 controller/tools/lean/disc_raw_full_convergence_ea06_staged.py --repo proof --output export prerequisite-batch --index 25
           python3 controller/tools/lean/disc_raw_full_convergence_ea06_staged.py --repo proof --output export checkpoint --label prerequisite-36
       - name: Preserve prerequisite-36 raw packet
         uses: actions/upload-artifact@v4
@@ -163,9 +157,7 @@ jobs:
           if-no-files-found: error
       - name: Requalify cached prerequisites 37 through 48 of 84
         run: |
-          for prerequisiteIndex in {37..48}; do
-            python3 controller/tools/lean/disc_raw_full_convergence_ea06_staged.py --repo proof --output export prerequisite --index "$prerequisiteIndex"
-          done
+          python3 controller/tools/lean/disc_raw_full_convergence_ea06_staged.py --repo proof --output export prerequisite-batch --index 37
           python3 controller/tools/lean/disc_raw_full_convergence_ea06_staged.py --repo proof --output export checkpoint --label prerequisite-48
       - name: Preserve prerequisite-48 raw packet
         uses: actions/upload-artifact@v4
@@ -177,9 +169,7 @@ jobs:
           if-no-files-found: error
       - name: Requalify cached prerequisites 49 through 60 of 84
         run: |
-          for prerequisiteIndex in {49..60}; do
-            python3 controller/tools/lean/disc_raw_full_convergence_ea06_staged.py --repo proof --output export prerequisite --index "$prerequisiteIndex"
-          done
+          python3 controller/tools/lean/disc_raw_full_convergence_ea06_staged.py --repo proof --output export prerequisite-batch --index 49
           python3 controller/tools/lean/disc_raw_full_convergence_ea06_staged.py --repo proof --output export checkpoint --label prerequisite-60
       - name: Preserve prerequisite-60 raw packet
         uses: actions/upload-artifact@v4
@@ -191,9 +181,7 @@ jobs:
           if-no-files-found: error
       - name: Requalify cached prerequisites 61 through 72 of 84
         run: |
-          for prerequisiteIndex in {61..72}; do
-            python3 controller/tools/lean/disc_raw_full_convergence_ea06_staged.py --repo proof --output export prerequisite --index "$prerequisiteIndex"
-          done
+          python3 controller/tools/lean/disc_raw_full_convergence_ea06_staged.py --repo proof --output export prerequisite-batch --index 61
           python3 controller/tools/lean/disc_raw_full_convergence_ea06_staged.py --repo proof --output export checkpoint --label prerequisite-72
       - name: Preserve prerequisite-72 raw packet
         uses: actions/upload-artifact@v4
@@ -205,9 +193,7 @@ jobs:
           if-no-files-found: error
       - name: Requalify cached prerequisites 73 through 84 of 84
         run: |
-          for prerequisiteIndex in {73..84}; do
-            python3 controller/tools/lean/disc_raw_full_convergence_ea06_staged.py --repo proof --output export prerequisite --index "$prerequisiteIndex"
-          done
+          python3 controller/tools/lean/disc_raw_full_convergence_ea06_staged.py --repo proof --output export prerequisite-batch --index 73
           python3 controller/tools/lean/disc_raw_full_convergence_ea06_staged.py --repo proof --output export checkpoint --label prerequisite-84
       - name: Preserve prerequisite-84 raw packet
         uses: actions/upload-artifact@v4

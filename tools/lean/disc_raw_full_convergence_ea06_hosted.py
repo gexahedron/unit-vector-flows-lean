@@ -26,7 +26,7 @@ import zipfile
 
 REPOSITORY = "gexahedron/unit-vector-flows-lean"
 BRANCH = 'codex/disc-raw-full-convergence-ea06'
-PROOF = 'b16e565dcfd96800a8d0958e3277662a0ba11c66'
+PROOF = 'b4965d405646f04e27fff1b9be6f888a798c36d5'
 ACTION = 'collar-coverage--disc-raw-full-convergence'
 PREFIX = 'JainFirst.Unconditional.DiscRawFullConvergence.'
 MANIFEST = 'ci/lean/contributions/disc-raw-full-convergence-ea06.json'
