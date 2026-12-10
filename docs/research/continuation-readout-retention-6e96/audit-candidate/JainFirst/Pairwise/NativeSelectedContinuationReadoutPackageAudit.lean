@@ -343,11 +343,11 @@ run_cmd do
     seenPrivateUsers := seenPrivateUsers.push userName
     unless owners.contains owner do
       throwError m!"Readout-package private contract has an unknown owner: {userName}"
-    let matches := (namesByOrigin.getD owner #[]).filter
+    let helperMatches := (namesByOrigin.getD owner #[]).filter
       (fun name ↦ privateToUserName? name == some userName)
-    unless matches.size == 1 do
+    unless helperMatches.size == 1 do
       throwError m!"Missing or ambiguous readout-package private contract at its own origin: {userName}"
-    let name := matches[0]!
+    let name := helperMatches[0]!
     let info ← checkedInfo name owner expectedKind false
     unless isPrivateName name do
       throwError m!"Readout-package private contract is not private: {name}"

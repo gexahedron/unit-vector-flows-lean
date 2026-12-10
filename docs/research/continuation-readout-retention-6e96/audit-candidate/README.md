@@ -17,6 +17,17 @@ values rechecked, and their explicit source declarations recounted. The first
 published audit also corrects two reserved-word local identifiers caught during
 source-only review of the unsaved draft. No proof source was changed.
 
+## Concrete parser correction
+
+The first unexecuted audit source (SHA-256 `338737aaf0b7768162388f06b75c6bccff0cdf1c65fd931c70d36c51cc692520`) used
+`matches` as a local binder. Subsequent [hosted regional-audit diagnostics](https://github.com/gexahedron/unit-vector-flows-lean/actions/runs/48491677499)
+identified that token as reserved in the pinned import environment. The current
+candidate renames only that binder and its two references to `helperMatches`.
+All ownership, private-contract, body, structure, axiom and reconciliation
+controls remain unchanged. This correction supersedes the earlier source-only
+no-blocker observation for that binder; the corrected candidate is still
+uncompiled and unexecuted.
+
 ## Files and scope
 
 - `JainFirst/Pairwise/NativeSelectedContinuationReadoutPackageAudit.lean` is the prospective audit root.
@@ -143,6 +154,6 @@ close the continuation sliced-inverse action or claim neck-uniform estimates.
 
 | File | SHA-256 |
 |---|---|
-| Audit source | `338737aaf0b7768162388f06b75c6bccff0cdf1c65fd931c70d36c51cc692520` |
+| Audit source | `3764d98bc551d3dba63a073df44fb0b3c3b02f0e0feabc3602143e22a85dad7a` |
 | Prospective manifest | `072918be75aa85eb0088d0dd75d988eb25bc2225fe521d87e878b87cba829de1` |
-| Source inventory | `0c1fef222603f079ac9ec626a6fc4f086016e4853f68f3a62e67f2ff637de75f` |
+| Source inventory | `d3b7fef572512502a7acbc2b4d04fe15801582a5bef131f8f4355364843d6413` |
