@@ -1,0 +1,124 @@
+{
+  "schema": "jain-440d-v2-offline-transport-checks/v1",
+  "status": "all-requested-offline-checks-passed",
+  "scope": {
+    "actual_producer_evidence": "not-received",
+    "expected_gate_roots": 110,
+    "owned_roots": 9,
+    "owned_facets": 54,
+    "added_dependencies": 44,
+    "upstream_equation_roots": 57
+  },
+  "runtime": {
+    "python": "3.12.16",
+    "node": "24.22.3",
+    "shell": "/bin/bash",
+    "login": false,
+    "working_directory": "/tmp/jain-440d-evidence-v2-transport"
+  },
+  "sources": {
+    "receive-hosted-checkpoint-v2.py": {
+      "bytes": 36799,
+      "sha256": "963eac162777b8fa7af381b612fde3d1546cfce7edc5b3bbdd6b546059420162",
+      "git_blob_sha": "a5ed2e83cc814538c9e3d9228a87deb4ff95a7ff"
+    },
+    "hosted-log-transport-v2.py": {
+      "bytes": 17556,
+      "sha256": "167d53db8c35e07b992ba280fab8c05b9a28d4339fc12c9ee9ceba89a8fdece4",
+      "git_blob_sha": "d7a86d40fabea51106eb5e2a2e258185df880391"
+    },
+    "hosted-log-parser-v2.js": {
+      "bytes": 17457,
+      "sha256": "b511360f1225fb26c35661449a01e284e5da4f1b0b96f30a11a9caccf7f9c95b",
+      "git_blob_sha": "31897e8907f833f8f077dff9335036132b2f1adb"
+    },
+    "hosted-v2-source-fixture.json": {
+      "bytes": 45504,
+      "sha256": "d5ae339f31938071d171cf26f6853239e345aa37cc47ccf6d3a6f51b03e1e6fe",
+      "git_blob_sha": "3b91e6daae2908a117176f78eeba26d644587a91"
+    },
+    "test_receive_hosted_checkpoint_v2.py": {
+      "bytes": 17604,
+      "sha256": "874b295203b6871a462662174023309ed7932b0e765489d9c0f529e500957cba",
+      "git_blob_sha": "68b9f7e42dca49480f3085f426589818674ecc37"
+    },
+    "test_hosted_v2_transport.py": {
+      "bytes": 4415,
+      "sha256": "e7623880df7663a1b8c39b01df1d45591e9e6a589c5092995e705d44880c2ed1",
+      "git_blob_sha": "8a24f947894f93ee71ae0b8fcfe30607a04387c2"
+    },
+    "lean-ci-receive-440d-v2.yml": {
+      "bytes": 5058,
+      "sha256": "f8f29a5588636b94bc46a02e0ac42cc60f4f193813b66f5e98a0e3a9965f0940",
+      "git_blob_sha": "058e5cecd2e5a0debef4f179aa8475d1b69a39bd"
+    }
+  },
+  "exact_diff": {
+    "bytes": 28992,
+    "sha256": "cb449cd64517b8e842d2071779d6a4d6fb8a2e3dcba950740a5f1de7aa950027",
+    "git_blob_sha": "aa761b306528072aaf22aca66d8c1bb3e4f25801"
+  },
+  "tests": [
+    {
+      "name": "receiver-unit",
+      "command": "python3 -m unittest -v test_receive_hosted_checkpoint_v2.py",
+      "log_filename": "receiver-v2-tests.log",
+      "exit_code": 0,
+      "stdout_and_stderr": "test_range_transport_failures_and_changed_object (test_receive_hosted_checkpoint_v2.RangeTests.test_range_transport_failures_and_changed_object) ... ok\ntest_signed_url_never_in_error (test_receive_hosted_checkpoint_v2.RangeTests.test_signed_url_never_in_error) ... ok\ntest_whole_digest_and_nonsequential_ranges (test_receive_hosted_checkpoint_v2.RangeTests.test_whole_digest_and_nonsequential_ranges) ... ok\ntest_existing_empty_output_is_not_replaced (test_receive_hosted_checkpoint_v2.ReceiverTests.test_existing_empty_output_is_not_replaced) ... ok\ntest_json_duplicate_and_unsafe_names (test_receive_hosted_checkpoint_v2.ReceiverTests.test_json_duplicate_and_unsafe_names) ... ok\ntest_malformed_inputs_leave_no_output (test_receive_hosted_checkpoint_v2.ReceiverTests.test_malformed_inputs_leave_no_output) ... ok\ntest_progress_never_becomes_final_acceptance (test_receive_hosted_checkpoint_v2.ReceiverTests.test_progress_never_becomes_final_acceptance) ... ok\ntest_safe_subset_preserves_complete110_records (test_receive_hosted_checkpoint_v2.ReceiverTests.test_safe_subset_preserves_complete110_records) ... ok\ntest_zip64_end_records (test_receive_hosted_checkpoint_v2.ReceiverTests.test_zip64_end_records) ... ok\n\n----------------------------------------------------------------------\nRan 9 tests in 2.209s\n\nOK\n",
+      "log_bytes": 1314,
+      "log_sha256": "1425c68be4d52c4fe9e1d343e5372b40ccdc8df6391038ff95194a7094fd1b0d"
+    },
+    {
+      "name": "helper-selftest",
+      "command": "python3 hosted-log-transport-v2.py selftest",
+      "log_filename": "helper-v2-selftest.log",
+      "exit_code": 0,
+      "stdout_and_stderr": "JAIN440D_SELFTEST passed; actual generator/emitter, Unicode/CRLF, binary read boundary, hashes; no network or Lean\n",
+      "log_bytes": 115,
+      "log_sha256": "1dc8007ab638870368e1219cf884c33319aacbf1a874ec755bf4d14e26613864"
+    },
+    {
+      "name": "parser-selftest",
+      "command": "node hosted-log-parser-v2.js --selftest",
+      "log_filename": "parser-v2-selftest.log",
+      "exit_code": 0,
+      "stdout_and_stderr": "{\"complete_unicode_text_and_binary_fixture\":\"passed\",\"split_parts\":2,\"malformed_transport_cases\":7,\"foreign_consumer_cases\":2,\"malformed_base64_cases\":5,\"sha256_standard_vectors\":3,\"utf8_vector\":\"passed\",\"actual_producer_evidence\":\"not-received\"}\n",
+      "log_bytes": 247,
+      "log_sha256": "5ab1933869a45e3e6bd493d63619d4e1bbd9bac781abb4eb5eeefec2d03a3aa1"
+    },
+    {
+      "name": "helper-parser-roundtrip",
+      "command": "python3 test_hosted_v2_transport.py",
+      "log_filename": "transport-v2-roundtrip.log",
+      "exit_code": 0,
+      "stdout_and_stderr": "{\"actual_helper_prepare_emit_parser_roundtrip\": \"passed\", \"actual_producer_evidence\": \"not-received\", \"archive_bytes\": 105017, \"archive_sha256\": \"e7c3e453ede52e9c31c29d71f27258681931ad85edff3fcb9e51f3c31e548e06\", \"original_metadata_bytes\": \"preserved\", \"owned_facets\": 54, \"owned_logs\": 9, \"part_count\": 1, \"scope\": 110}\n",
+      "log_bytes": 321,
+      "log_sha256": "c36610eb60105697fc508b3fc2962ba00e12775d355544ed08ebb2d28adc317d"
+    }
+  ],
+  "coverage": {
+    "receiver_suite_methods": 9,
+    "malformed_archive_cases": 17,
+    "scope_rejections": [
+      "plan reduced to owned9",
+      "old65 pinned source scope",
+      "110-source map replacing one exact added module with an unreviewed same-namespace name"
+    ],
+    "helper": "actual selftest generator/emitter, Unicode/CRLF, binary read boundary, hashes",
+    "parser": {
+      "split_parts": 2,
+      "malformed_transport_cases": 7,
+      "foreign_consumer_cases": 2,
+      "malformed_base64_cases": 5,
+      "sha256_standard_vectors": 3,
+      "utf8_vector": "passed"
+    },
+    "roundtrip": "Actual receiver + helper prepare and emit + Node parser: 110 original receipts, nine owned log bodies, 54 owned facets, archive equality and original four metadata bodies preserved"
+  },
+  "preparation_note": "An initial combined file-write command was rejected before process creation because its argument exceeded the OS bound; no tests ran in that command. Three bounded writes succeeded. All recorded tests then executed and passed.",
+  "limitations": [
+    "Synthetic archives and compiler receipts are offline test inputs, not Lean compilation or actual producer evidence.",
+    "Actual completed successful producer metadata, artifact digest/size, source and workflow identities, exact plan, all fresh compiler receipts, and independent mathematical/audit review are still required.",
+    "No real archive download, Lean build, active workflow, or branch/ref mutation was performed."
+  ]
+}

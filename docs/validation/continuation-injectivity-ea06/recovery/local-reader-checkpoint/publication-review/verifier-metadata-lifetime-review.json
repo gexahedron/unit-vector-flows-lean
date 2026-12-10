@@ -1,0 +1,351 @@
+{
+  "acceptance": "none",
+  "archive_sha256": "e7c0a678bec6ab3fa7a1ea51d2d039d7077196b0b5f3d2c4fda9e247ad4bbf2a",
+  "evidence": "Exact source/AST read and already authenticated small manifest; no repeated raw-archive scan or metadata expansion",
+  "manifest_raw_json_members": {
+    "control/dependency-graph-queries.json": {
+      "bytes": 1274409,
+      "sha256": "362613e48be3368e348872dbda9f678cf81f5447381e4ef0363dc2a6a8fe222f"
+    },
+    "control/donor-checkpoint.json": {
+      "bytes": 15108652,
+      "sha256": "9754541b82c661de2f9d0bf3d7665b5acdf11cb5e78d0b3fd16b78209cd7687b"
+    },
+    "control/external-library-artifacts.json": {
+      "bytes": 32368914,
+      "sha256": "90bee9d0f99d3f2db8d0b272271ac5701c234acdae07bbcbe55a1bf64a782fe6"
+    },
+    "control/inherited-artifacts.json": {
+      "bytes": 4282979,
+      "sha256": "b6ab1f109e3e36c83813e2722bcb8d3ad2441d88ce1cb068afa90c5cfe521524"
+    },
+    "control/runtime-qualification.json": {
+      "bytes": 3362403,
+      "sha256": "b9e8df97928a0dfdffe0bf21eb53be48e155510cd6446c4d0e9ccefadc66db86"
+    },
+    "control/source-graph.json": {
+      "bytes": 5345169,
+      "sha256": "881cd76690d8622a0785d8ce1f06013bc3d1f3b437d28cfc95ba56a69e944ddd"
+    },
+    "run/strict-inherited.json": {
+      "bytes": 19531990,
+      "sha256": "7066c699bf302df92f2b296672f19629fff284f2f1190f071a2c2eb7acea8168"
+    }
+  },
+  "manifest_sha256": "6682cd10f277d5d222469770aaa0628192c1dc749e1d5e93e8f31e616ce85a7a",
+  "must_retain": [
+    "metadata_borrowed",
+    "git",
+    "files",
+    "required later small report fields"
+  ],
+  "preservation": "Apply releases only after their existing requires; retain every predicate and report value. All count changes are aliases of previously computed len values. No verifier edits were made by this reviewer.",
+  "proposed_release_points": [
+    {
+      "after_original_line": 637,
+      "anchor": "after donor restoration require completes",
+      "delete": [
+        "donor_marker",
+        "donor_run",
+        "donor_artifact",
+        "restore"
+      ],
+      "reason": "Donor checkpoint and authority checks are complete; donor_marker has no further use after line633."
+    },
+    {
+      "after_original_line": 689,
+      "anchor": "after exact progress_rows == queries reconciliation",
+      "delete": [
+        "progress_rows",
+        "queries",
+        "query_record",
+        "source_nodes"
+      ],
+      "reason": "Both parsed query lists and aliases are otherwise kept through Audit; only final observation count remains needed.",
+      "report_replacement": {
+        "source_query_observations": "replace len(queries) at line1065 with saved count"
+      },
+      "save_counts": {
+        "source_query_observations": "len(queries)"
+      }
+    },
+    {
+      "after_original_line": 888,
+      "anchor": "after complete inherited-artifact known.update loop, before packages read",
+      "delete": [
+        "inherited_artifacts",
+        "artifacts"
+      ],
+      "reason": "Every six-facet predicate has executed; independent identities remain in known."
+    },
+    {
+      "after_original_line": 896,
+      "anchor": "after complete package known[] population loop, before runtime entry loop",
+      "delete": [
+        "packages"
+      ],
+      "reason": "Exact package paths and hashes have been validated and copied into known; only report count remains.",
+      "report_replacement": {
+        "external_library_entries": "replace len(packages) at line1074 with saved count"
+      },
+      "save_counts": {
+        "external_library_entries": "len(packages)"
+      }
+    },
+    {
+      "after_original_line": 924,
+      "anchor": "after full borrowed classification loop",
+      "delete": [
+        "inherited",
+        "borrowed"
+      ],
+      "reason": "Borrowed identity checks completed. metadata_borrowed intentionally retains precisely its report subset; known retains import authority hashes."
+    },
+    {
+      "after_original_line": 990,
+      "anchor": "after complete import reconciliation require, before audit_source at line992",
+      "delete": [
+        "known",
+        "runtime",
+        "entries",
+        "graph",
+        "nodes",
+        "baseline",
+        "strict_result",
+        "strict",
+        "prerequisites",
+        "first",
+        "rows",
+        "row",
+        "imports",
+        "output_map"
+      ],
+      "reason": "All compiler/source/import predicates have completed. Remove graph/nodes and runtime/entries alias pairs, plus rows/first/row/imports aliases of strict records. source_nodes must already have been released at the earlier query boundary.",
+      "report_replacement": {
+        "inherited_project_modules": "replace len(baseline) at line1073",
+        "project_source_graph_modules": "replace len(nodes) at line1072",
+        "runtime_entries": "replace len(entries) at line1071"
+      },
+      "save_counts": {
+        "inherited_project_modules": "len(baseline)",
+        "project_source_graph_modules": "len(nodes)",
+        "runtime_entries": "len(entries)"
+      }
+    }
+  ],
+  "raw_archive_scans": 0,
+  "schema": "jain-ea06-verifier-metadata-lifetime-source-review/v1",
+  "scope": "Source lifetime proposal only; actual bounded reader must be independently reviewed and executed",
+  "sigkill_cause": "Not established. Raw JSON sizes are not measurements of retained Python heap or resident memory. These avoidable references do not identify the actual termination cause.",
+  "source": "verify_hosted_packet_v5.py",
+  "source_ast_load_lines": {
+    "borrowed": [
+      903
+    ],
+    "donor_marker": [
+      625,
+      626,
+      627,
+      632,
+      633
+    ],
+    "entries": [
+      564,
+      572,
+      573,
+      576,
+      577,
+      897,
+      943,
+      1071
+    ],
+    "first": [
+      724,
+      726
+    ],
+    "graph": [
+      640,
+      641,
+      642
+    ],
+    "imports": [
+      929,
+      934,
+      935,
+      949,
+      952,
+      968,
+      969,
+      971
+    ],
+    "inherited": [
+      855,
+      900
+    ],
+    "inherited_artifacts": [
+      883,
+      885
+    ],
+    "known": [
+      888,
+      896,
+      899,
+      912,
+      913,
+      915,
+      916,
+      920,
+      921,
+      934,
+      935,
+      951,
+      968,
+      969,
+      985
+    ],
+    "metadata_borrowed": [
+      922,
+      1080
+    ],
+    "nodes": [
+      644,
+      645,
+      647,
+      650,
+      662,
+      665,
+      668,
+      675,
+      676,
+      677,
+      693,
+      712,
+      787,
+      832,
+      867,
+      917,
+      923,
+      931,
+      954,
+      956,
+      979,
+      1072
+    ],
+    "output_map": [
+      878,
+      884
+    ],
+    "packages": [
+      890,
+      1074
+    ],
+    "prerequisites": [
+      721,
+      722,
+      796,
+      799,
+      858,
+      927
+    ],
+    "progress_rows": [
+      689
+    ],
+    "queries": [
+      675,
+      678,
+      680,
+      689,
+      1065
+    ],
+    "query_record": [
+      671,
+      672,
+      673,
+      674
+    ],
+    "row": [
+      496,
+      527,
+      528,
+      530,
+      531,
+      568,
+      569,
+      570,
+      578,
+      579,
+      580,
+      648,
+      649,
+      650,
+      651,
+      655,
+      676,
+      678,
+      681,
+      682,
+      683,
+      684,
+      685,
+      796,
+      800,
+      801,
+      833,
+      849,
+      850,
+      860,
+      863,
+      866,
+      867,
+      868,
+      869,
+      871,
+      873,
+      896,
+      898,
+      899,
+      910,
+      912,
+      913,
+      915,
+      916,
+      920,
+      921,
+      922,
+      928,
+      930,
+      931,
+      939,
+      954,
+      956,
+      987
+    ],
+    "rows": [
+      859
+    ],
+    "runtime": [
+      558,
+      559,
+      561,
+      563
+    ],
+    "source_nodes": [
+      677,
+      678,
+      681
+    ],
+    "strict": [
+      720,
+      723,
+      858,
+      926,
+      927
+    ],
+    "strict_result": [
+      717,
+      718
+    ]
+  },
+  "source_sha256": "eb420a69de1e3ba73f1036ff075f1b28fceb450715806ea099bb90a3b807cb7c",
+  "verifier_edits": 0
+}
