@@ -15,7 +15,7 @@ R = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(R)
 PREP = HERE.parent.parent / "docs/validation/relative-continuation-fredholm-23c584/evidence-preparation"
 REQUEST = R.decode_json((PREP / "verification-request.template.json").read_bytes())
-INVENTORY_RAW = (PREP / "expected-42-root-audit-heads.json").read_bytes()
+INVENTORY_RAW = (PREP / "expected-43-root-audit-heads.json").read_bytes()
 INVENTORY = R.decode_json(INVENTORY_RAW)
 FORMATS = {row["module"].rsplit(".", 1)[1]: row for row in REQUEST["audit_inventory"]["formats"]}
 EXPECTED = {row["module"]: row for row in INVENTORY["audits"]}
@@ -96,13 +96,30 @@ class AuditFormats(unittest.TestCase):
             path.write_bytes(raw if raw is not None else fixture(short))
             return R.check_audit(path, fmt, EXPECTED[fmt["module"]], maximum)
 
-    def test_all_six_layouts_and_68_checks(self):
+    def test_all_six_layouts_and_69_checks(self):
         results = [self.check_fixture(short) for short in FORMATS]
-        self.assertEqual(sum(r["origin_count"] for r in results), 37)
+        self.assertEqual(sum(r["origin_count"] for r in results), 38)
         contracts = [c for result in results for c in result["contracts"]]
-        self.assertEqual(len(contracts), 68)
-        self.assertEqual(len({c["head"] for c in contracts}), 65)
+        self.assertEqual(len(contracts), 69)
+        self.assertEqual(len({c["head"] for c in contracts}), 66)
         self.assertTrue(all(result["private_count"] > 0 for result in results))
+
+    def test_indexed_identity_head_keeps_full_type_and_actual_origin(self):
+        value = self.check_fixture("MovingRegularAttachmentAudit")
+        name = "JainFirst.Unconditional.ContinuationIdentityFace.Selected.exists_indexedZeroSection"
+        contract = next(row for row in value["contracts"] if row["head"] == name)
+        self.assertEqual(contract["actual_origin"], name.rsplit(".", 1)[0])
+        self.assertEqual(contract["expected_kind"], "theorem")
+        self.assertEqual(contract["complete_type"], "∀ (x : Nat), x = x")
+        self.assertEqual(value["origin_count"], 4)
+
+    def test_missing_indexed_identity_head_fails_with_recomputed_counts(self):
+        name = "JainFirst.Unconditional.ContinuationIdentityFace.Selected.exists_indexedZeroSection"
+        def change(rows):
+            rows[:] = [row for row in rows if row["name"] != name]
+        with self.assertRaisesRegex(R.VerificationError, "Missing expected required head"):
+            self.check_fixture("MovingRegularAttachmentAudit",
+                               fixture("MovingRegularAttachmentAudit", change))
 
     def test_actual_native_bare_information_messages(self):
         for short in FORMATS:
@@ -243,6 +260,15 @@ class FreshProvenance(unittest.TestCase):
         with self.assertRaisesRegex(R.VerificationError, "Owned output family"):
             R.verify_borrowed(inherited, self.roots, self.fresh, self.workspace)
 
+    def test_indexed_identity_private_companion_cannot_be_borrowed(self):
+        roots = REQUEST["expected_scope"]["sorted_plan_roots"]
+        relative = R.root_stem("JainFirst.Unconditional.ContinuationIdentityFace.Selected") + ".olean.private"
+        inherited = {"owned_roots": roots, "inputs_stable": True, "acceptance": "dependency-progress-only",
+                     "borrowed": {self.fresh + "/" + relative: {
+                         "source": self.workspace + "/.lake/build/lib/lean/" + relative, "sha256": DIGEST}}}
+        with self.assertRaisesRegex(R.VerificationError, "Owned output family"):
+            R.verify_borrowed(inherited, roots, self.fresh, self.workspace)
+
     def test_unrecorded_unowned_fresh_import_fails(self):
         path = self.fresh + "/JainFirst/Other.olean"
         with self.assertRaisesRegex(R.VerificationError, "Unrecorded borrowed"):
@@ -265,6 +291,16 @@ class DisabledExecution(unittest.TestCase):
         request = copy.deepcopy(REQUEST)
         request["enabled"] = True
         with self.assertRaisesRegex(R.VerificationError, "Missing positive provider"):
+            R.validate_request(request, INVENTORY_RAW)
+
+    def test_old_42_root_scope_cannot_drop_the_peer_constructor(self):
+        request = copy.deepcopy(REQUEST)
+        request["enabled"] = True
+        peer = "JainFirst.Unconditional.ContinuationIdentityFace.Selected"
+        request["expected_scope"]["implementation_roots"].remove(peer)
+        request["expected_scope"]["sorted_plan_roots"].remove(peer)
+        del request["unchanged_sources"]["git_blobs"][R.root_stem(peer) + ".lean"]
+        with self.assertRaisesRegex(R.VerificationError, "Wrong exact43 contribution scope"):
             R.validate_request(request, INVENTORY_RAW)
 
     def test_changed_controller_is_rejected(self):
@@ -334,9 +370,9 @@ class CheckpointIntegrity(unittest.TestCase):
             store = R.EvidenceStore(Path(directory) / "evidence", 8 * 1024**2)
             result = R.inspect_checkpoint(archive, request, store)
             self.assertEqual(result["verified_file_count"], count)
-            self.assertEqual(count, 47)
+            self.assertEqual(count, 48)
             self.assertFalse(any(name.startswith("cache/") for name in store.files))
-            self.assertEqual(len([name for name in store.files if name.startswith("progress/logs/")]), 42)
+            self.assertEqual(len([name for name in store.files if name.startswith("progress/logs/")]), 43)
 
     def test_corrupted_unselected_cache_member_is_rejected(self):
         with tempfile.TemporaryDirectory() as directory:

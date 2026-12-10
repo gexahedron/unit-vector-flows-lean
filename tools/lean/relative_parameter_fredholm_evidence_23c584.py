@@ -26,7 +26,7 @@ REPO_ID = 1477884363
 ACTION = "continuation-analysis--parameter-fredholm"
 SCHEMA = "jain-lean-checkpoint-v1"
 STD3 = {"propext", "Classical.choice", "Quot.sound"}
-INVENTORY_SHA = "beb2ebab69e54e4fadafb865bbb578f73ffacb5eed845f342bfa78b8d72dc8e1"
+INVENTORY_SHA = "075cb4a38ae9b0ec838a2c014970ac158b5d75b1db7307aec05dc047c962d7e7"
 CONTROLLERS = {
     "tools/lean/ci.py": "e54aab6a61d786c96d0ea94301f92240e4296ae5",
     "tools/lean/lean_gate.py": "6ca3bf0ddf9629f721a4c1c494534d33da641d4b",
@@ -40,7 +40,7 @@ AUDIT_COUNTS = {
     PREFIX + "MovingAudit": (15, 29),
     PREFIX + "CompactSelectedAudit": (1, 5),
     PREFIX + "CompactCylindricalAudit": (1, 3),
-    PREFIX + "MovingRegularAttachmentAudit": (3, 18),
+    PREFIX + "MovingRegularAttachmentAudit": (4, 19),
 }
 HEX40 = re.compile(r"[0-9a-f]{40}\Z")
 HEX64 = re.compile(r"[0-9a-f]{64}\Z")
@@ -171,18 +171,18 @@ def validate_request(request, inventory_raw):
     scope = request["expected_scope"]
     implementations, audits = scope["implementation_roots"], scope["audits"]
     roots = sorted(implementations + audits)
-    require(len(implementations) == 36 and len(audits) == 6 and len(roots) == 42
-            and len(set(roots)) == 42, "Wrong exact42 contribution scope")
+    require(len(implementations) == 37 and len(audits) == 6 and len(roots) == 43
+            and len(set(roots)) == 43, "Wrong exact43 contribution scope")
     require(set(audits) == set(AUDIT_COUNTS), "Wrong six audit modules")
     require(scope["sorted_plan_roots"] == roots and scope["base"] is None
             and scope["comparison_base"] is None and scope["whole_project"] is False
             and scope["changed_paths"] == [], "Unexpected plan route")
-    require(scope["required_checks"] == 68 and scope["distinct_required_heads"] == 65,
+    require(scope["required_checks"] == 69 and scope["distinct_required_heads"] == 66,
             "Expected-head totals differ")
     pins = request["unchanged_sources"]["git_blobs"]
     expected_paths = {root_stem(m) + ".lean" for m in roots} | set(CONFIGS) \
         | set(CONTROLLERS) | {".github/workflows/lean-ci.yml", MANIFEST}
-    require(set(pins) == expected_paths and len(pins) == 49, "Wrong49 source pin set")
+    require(set(pins) == expected_paths and len(pins) == 50, "Wrong50 source pin set")
     require(all(HEX40.fullmatch(value) for value in pins.values()), "Malformed source blob")
     require(all(pins[path] == value for path, value in CONTROLLERS.items()),
             "Controller/gate differs from reviewed schema")
@@ -209,11 +209,11 @@ def validate_request(request, inventory_raw):
                 "Required-head owner map differs")
         total_heads += [h["name"] for h in heads]
         origins += fmt["expected_origins"]
-    require(len(origins) == 37 and set(origins) == set(implementations),
+    require(len(origins) == 38 and set(origins) == set(implementations),
             "Incomplete actual-origin coverage")
-    require(len(total_heads) == 68 and len(set(total_heads)) == 65
+    require(len(total_heads) == 69 and len(set(total_heads)) == 66
             and set(total_heads) == set(inventory["distinct_heads"]),
-            "Wrong68/65 expected-head inventory")
+            "Wrong69/66 expected-head inventory")
     require(set(request["audit_inventory"]["recursive_axioms_allowed"]) == STD3,
             "Axiom allowance changed")
     compiler = request["expected_compiler"]
@@ -872,7 +872,7 @@ def verify_receipts(request, bindings, packet, store):
             and strict.get("acceptance") == "compiler-results-only-independent-audit-review-required",
             "Strict audit scope/receipt label differs")
     records = strict.get("records")
-    require(isinstance(records, list) and len(records) == 42
+    require(isinstance(records, list) and len(records) == 43
             and {r.get("module") for r in records} == set(roots), "Missing/duplicate strict roots")
     borrowed = verify_borrowed(inherited, roots, fresh, workspace)
     all_outputs, import_coverage = {}, {}
@@ -951,7 +951,7 @@ def verify_audits(request, inventory, store):
     by_head = collections.defaultdict(list)
     for record in all_contracts:
         by_head[record["head"]].append(record)
-    require(len(all_contracts) == 68 and len(by_head) == 65
+    require(len(all_contracts) == 69 and len(by_head) == 66
             and origins == set(request["expected_scope"]["implementation_roots"]),
             "Incomplete final required-head/origin evidence")
     for name, rows in by_head.items():
@@ -981,7 +981,7 @@ def main(argv=None):
     request = decode_json(request_raw)
     require(request.get("enabled") is True, "Execution disabled: template has no successful bound producer")
     inventory_path = args.request.parent / request["audit_inventory"]["path"]
-    require(canonical_relative(request["audit_inventory"]["path"]).name == "expected-42-root-audit-heads.json",
+    require(canonical_relative(request["audit_inventory"]["path"]).name == "expected-43-root-audit-heads.json",
             "Unexpected independent inventory path")
     inventory_raw = read_bounded(inventory_path, MAX_CONTROL)
     inventory = validate_request(request, inventory_raw)
@@ -1002,7 +1002,7 @@ def main(argv=None):
     try:
         require(not archive.exists(), "Temporary provider path already exists")
         store.put("verification-request.json", request_raw)
-        store.put("expected-42-root-audit-heads.json", inventory_raw)
+        store.put("expected-43-root-audit-heads.json", inventory_raw)
         api = GitHub(os.environ.get("GH_TOKEN"), request["bounds"]["individual_metadata_json_bytes"])
         authenticate_provider(api, request, store)
         status["provider_authenticated"] = True

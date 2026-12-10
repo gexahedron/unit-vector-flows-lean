@@ -1,0 +1,59 @@
+# Disabled 43-root evidence controls
+
+This checkpoint adapts the already reviewed evidence receiver to the exact
+contribution and active audit at `03fc84347c80a231df976a1facc6b9eb23b0ff08`.
+The disabled request pins proof candidate
+`2f751fa5f75d315371247d351ab3a42b77b2ca91`. Its complete 50-path source inventory
+is derived from the independently checked 6721 inventory, the single moving-cap
+repair, the exact 03fc scope extension, and the two 2f751 source repairs.
+A subsequent source repair requires an explicit new source binding.
+
+The added implementation is
+`JainFirst.Unconditional.ContinuationIdentityFace.Selected`. The active audit
+requires `exists_indexedZeroSection` from that exact origin and exhaustively
+enumerates all declarations from that module. Its existing constructor now
+retains the original certificate's Fredholm proof in the same selected packet.
+The new required head is a theorem; the three existing required definition
+bodies remain unchanged.
+
+| Exact check | Required count |
+| --- | ---: |
+| Implementation roots | 37 |
+| Fresh audit roots | 6 |
+| All fresh roots | 43 |
+| Pinned source, configuration, controller and manifest files | 50 |
+| Origin observations | 38 |
+| Distinct implementation origins | 37 |
+| Required head checks | 69 |
+| Distinct required heads | 66 |
+| Complete required definition bodies | 3 |
+
+The original five audit formats are unchanged. The active audit grows from
+three origins and eighteen required heads to four origins and nineteen heads.
+The independent inventory is `expected-43-root-audit-heads.json`; its SHA256 is
+`075cb4a38ae9b0ec838a2c014970ac158b5d75b1db7307aec05dc047c962d7e7`. The former 42-root inventory and historical
+filled requests remain available as earlier evidence and cannot authorize this
+expanded scope.
+
+The receiver change only updates the fixed counts, exact audit blob/head
+inventory and inventory filename. Its transport, complete multiline type
+parser, private/generated declaration coverage, repeated-origin/type equality,
+Std3 check, full checkpoint byte authentication, fresh output and import
+provenance checks, missing/oversized record rejection and read-only behavior
+remain unchanged. The evidence publisher must bind this exact revised receiver
+before it can accept any resulting packet. Its corresponding source binding is
+prepared in a subsequent commit on this preparation branch.
+
+All execution controls remain disabled. No successful provider identity,
+checkpoint digest, mathematical acceptance or publication lease is asserted.
+The four historical review files in the request are retained with an explicit
+note that a final 43-root source review must be bound before activation.
+The original 33 receiver tests passed for the prior scope; this checkpoint adds
+four focused checks for the indexed identity head, its missing-head rejection,
+legacy scope rejection and borrowed private companion rejection. The adapted
+37-test suite is saved but has not been run while the host is offline.
+
+No Lean source, standard controller, gate, global workflow or blueprint is
+changed by this preparation. A complete fresh 43-root build, all six audits,
+independent full-record/source review and separately bound publication request
+remain required.
