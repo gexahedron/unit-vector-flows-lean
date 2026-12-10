@@ -1,0 +1,17 @@
+--- 713ab/original-CompactPhaseColumn
++++ explicit-model-point-binders/CompactPhaseColumn
+@@ -82,9 +82,11 @@
+     Q (mixedStageCompatibleCoreSpatialFeatures G axes (core u) C.frame q, 0) = 0)
+   (hH : (P.data stage).hamiltonian = (mixedStageRoundData axes).hamiltonian)
+   (hu : u.Nonstationary) (hδ : 0 ≤ δ)
+-  {K : ContinuationData (I := Iₛ) (M := Pt) (sphereProductForm (Dart E))}
+-  {lower upper : ChordInterval → Set Pt}
+-  {lowerBrane upperBrane : ChordInterval → BraneData Iₛ Pt}
++  {K : ContinuationData (I := sphereProductModel (Dart E))
++    (M := Dart E → UnitSphere) (sphereProductForm (Dart E))}
++  {lower upper : ChordInterval → Set (Dart E → UnitSphere)}
++  {lowerBrane upperBrane :
++    ChordInterval → BraneData (sphereProductModel (Dart E)) (Dart E → UnitSphere)}
+   {X : Type} [NormedAddCommGroup X] [NormedSpace ℝ X]
+ 
+ include hw hPacket hZero hH hu hδ in
