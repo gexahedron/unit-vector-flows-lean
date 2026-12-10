@@ -21,7 +21,7 @@ Fredholmness and total surjectivity remain explicit predecessor inputs.
 No residual regularity or desired fixed-parameter surjectivity is assumed.
 -/
 
-public noncomputable section
+@[expose] public noncomputable section
 
 open Filter Function Set TauCeti TopologicalSpace Topology
 open scoped ContDiff
