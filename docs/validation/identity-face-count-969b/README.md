@@ -124,6 +124,52 @@ unchanged upstream dependency files is recorded in `peer-v14-review/`.
 That review is limited to the exact tested dependency slice and does not
 accept this still-unchecked count or change the peer action's ownership.
 
+Run [48555161614](https://github.com/gexahedron/unit-vector-flows-lean/actions/runs/48555161614),
+attempt 1, helper `6ab83bfa2e0b92bad4ba5002a22695adb16e6c72`, checked
+source `fd29d01c2f44941901e83f1fdf1ac4c22f588936`. All 32 dependency
+warmups and eight owned incremental roots passed, including `FrameGauge`,
+`Index` and `Selected`. `Count` and `ExactConjugacy` failed;
+`RetainedComparison` and `NativeCount` remained blocked. Fresh checks and
+Audit did not run. The complete compact diagnostic record is preserved in
+`retry3-feedback/`.
+
+The diagnostic artifact is `16410942126`, 9,878,751 bytes, SHA256
+`9865cc0fcc6a4c83f668b8c93122b25315817bb4d886ddda82d32bd49f092d1a`;
+its guard SHA256 is
+`18a47f6ab3d4ade3aba1351a841b4dd7e220f0b0911731dd8bccd966c3d7eeec`.
+The next Count repair substitutes the output chord while retaining the
+input chord used by its stationary calculation. ExactConjugacy uses the
+existing public closed-strip neighborhood theorem, the canonical bounded
+continuous function norm scope, an explicitly typed linear derivative,
+and the current nondeprecated addition simplification lemma. These edits
+preserve the intended hypotheses and exact operators; a new compiler run
+is still required.
+
+Run [48560638416](https://github.com/gexahedron/unit-vector-flows-lean/actions/runs/48560638416),
+attempt 1, helper `f9f21552341cc16db60ce96acb91c5a822686cad`, checked
+source `6bff486b22bde939aaaf6317c919349f6a4798db`. All 32 dependency
+warmups and nine owned incremental roots passed, including the repaired
+`Count`. Only `ExactConjugacy` failed; `RetainedComparison` and `NativeCount`
+remained blocked. Fresh checks and Audit did not run. The complete compact
+diagnostic record is preserved in `retry4-feedback/`.
+
+The diagnostic artifact is `16412484141`, 9,879,604 bytes, SHA256
+`af1b2a944af65384c61b0149078e9019e14dba1afdd0a0ef159283425111a456`;
+its guard SHA256 is
+`154263b571a16d42d284845fda2424b5af20a6ea57f10bebd5bf46cd4a9a3275`.
+The following conjugacy repairs explicitly identify the translation
+function in the affine-jet chain rule, use the literal zero-section map
+to differentiate the horizontal residual, make the tangent-space linear
+maps explicit, install the canonical spatial-jet norm instances, and
+retain the exact compactified point in frame-range witnesses. They
+preserve the public mathematical statements and require a new full check.
+
+The upstream owner merged PR #205 at main commit
+`188fe6093c418124f56034e20da6e59f71b024e6`. All fourteen imported source
+blobs were rechecked against that main and match V14 exactly. Integration
+therefore needs no separate dependency overlay. Its own action is retained
+with the upstream owner's Conditional status and original prerequisites.
+
 The complete 59-member diagnostic archive is artifact `16405526229`,
 4,924,176 bytes, SHA256
 `dde1243eedb7e808d44570191cb7e8cbff078dbe7283272ee2cdff66c9b02559`.
