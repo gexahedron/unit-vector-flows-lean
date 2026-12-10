@@ -1,0 +1,146 @@
+{
+  "schema": "jain-paper-compact-native-coverage-source-review-v1",
+  "status": "author source review only; all new modules uncompiled and outside active eleven-root contribution manifest",
+  "repository": "gexahedron/unit-vector-flows-lean",
+  "current_proof_commit": "a796cade9c6f6efdae8a34d2ba80c9919e9cee0f",
+  "supplier_source_commit": "49ab0de87f1a644e132a9e6dedb37ce2897f1921",
+  "purpose": "Construct native-to-weighted local coverage on the same compact relative section packet by retaining original raw geometry when that packet is constructed.",
+  "sources": [
+    {
+      "path": "docs/validation/relative-moving-sections-0d075/research/NativeRelativeContinuationSectionCompactGeometryAttachment.lean",
+      "canonical_module": "JainFirst.Pairwise.NativeRelativeContinuationSectionCompactGeometryAttachment",
+      "git_blob_sha1": "4cbcf09cec42a62109c13d674f49cf5d82819bc7",
+      "sha256": "9904bc98addaeb0559474978d7be2830118c368239d26f8ef54547b57bff61ee",
+      "bytes": 7580,
+      "imports": [
+        "public import JainFirst.Pairwise.NativeRelativeContinuationSectionCompactConstruction",
+        "public import JainFirst.Pairwise.NativeRelativeContinuationSectionCompactReferenceRetain"
+      ]
+    },
+    {
+      "path": "docs/validation/relative-moving-sections-0d075/research/NativeRelativeContinuationSectionCompactNativeCoverage.lean",
+      "canonical_module": "JainFirst.Pairwise.NativeRelativeContinuationSectionCompactNativeCoverage",
+      "git_blob_sha1": "7c954e117afddc7cb3b514317ab738740390f765",
+      "sha256": "20c229e5b1e64efa186fc33c8b8a2ace664c39fe9e9f18377571e463518412bf",
+      "bytes": 13238,
+      "imports": [
+        "public import JainFirst.Pairwise.NativeRelativeContinuationSectionCompactGeometryAttachment",
+        "public import JainFirst.Pairwise.NativeSelectedContinuationZeroChartsNativeRecovery",
+        "public import Mathlib.Topology.ContinuousMap.Compact",
+        "import all JainFirst.Floer.V4.PairExistence.StationaryStripTube"
+      ]
+    }
+  ],
+  "public_heads": {
+    "JainFirst.Pairwise.NativeRelativeContinuationSectionCompactGeometryAttachment": [
+      "JainFirst.Pairwise.NativeRelativeContinuationSection.FixedSphereProductReadoutGeometry",
+      "JainFirst.Pairwise.NativeRelativeContinuationSection.RetainedFixedSphereProductReadout.retainedGeometry",
+      "JainFirst.Pairwise.NativeRelativeContinuationSection.exists_retainedCompactSectionConstruction_at_geometry",
+      "JainFirst.Pairwise.NativeRelativeContinuationSection.exists_retainedCompactSectionConstruction_with_geometry"
+    ],
+    "JainFirst.Pairwise.NativeRelativeContinuationSectionCompactNativeCoverage": [
+      "JainFirst.Pairwise.CobordismFixedBoundaryCompactTube.exists_nativeWeightedRecovery_fixed_tracePlanes",
+      "JainFirst.Pairwise.NativeRelativeContinuationSection.exists_compactReference_joint_neighborhood",
+      "JainFirst.Pairwise.NativeRelativeContinuationSection.RetainedCompactSectionConstruction.exists_joint_native_coverage"
+    ]
+  },
+  "geometry_retention": {
+    "chosen_order": "First choose RetainedFixedSphereProductReadout C. Then pass C.toFixedSphereProductReadout to the already preserved given-reference G/F constructor. Retain its equality P.reference = C.toFixedSphereProductReadout.",
+    "transport": "hP.symm transports C.retainedGeometry to geometry for exactly P.reference. The given-reference producer proves hP by rfl; it does not choose a second tube.",
+    "fields": [
+      "compactFeature",
+      "feature_eq_stripMap",
+      "ambientFrame",
+      "physicalCompactTube",
+      "planes_eq_original",
+      "physicalFeature_firstJetBound",
+      "tube_compact_eq",
+      "tube_radius_le_compact",
+      "tube_frame_zero"
+    ],
+    "extra_existence_inputs": [
+      "0 <= original delta",
+      "ContinuationStripFullEndJets of the same original u"
+    ],
+    "original_packet_not_modified": true,
+    "does_not_extract_geometry_from_arbitrary_old_packet": true
+  },
+  "coverage_contract": {
+    "parameter": "The entire R x HilbertParameters parameter space is retained. No finite-dimensionality premise on the Hilbert parameter is added.",
+    "fixed_objects": "The original selected Qf/Qr, bf/br, reference p0, both original fixed boundary embeddings, full input/output paths, u, delta and P.reference remain literal.",
+    "remaining_inputs": [
+      "A constructed P and its exact FixedSphereProductReadoutGeometry H.",
+      "Closed-width smoothness of both full original endpoint paths.",
+      "For every actual native candidate in the selected family, its original ContinuationStripFullEndJets at the same delta. The separately preserved CompactEndJets module derives this from original ordinary/cylindrical endpoint certificates in all four original presentations."
+    ],
+    "neighborhood": "For every r > 0, choose eta using the original variable-rate inverse, then one open O in Parameter x C(Square, Target), containing (p0,u.map), with neck in compactNeckNeighborhood p0.1 and ambient sup difference < eta.",
+    "quantifier_order": "O is selected before the candidate v and before its individually returned rate. There is no uniform candidate decay rate or new weighted-state neighborhood premise.",
+    "candidate": "An existing ContinuationStrip supplies its actual smooth map, actual boundary values and actual native equation. No gauged or fictitious native strip is constructed.",
+    "output": [
+      "x in P.reference.tube.region",
+      "x in P.reference.tube.core",
+      "norm(P.reference.tube.fullBoundedValue x) < r",
+      "P.reference.tube.map x = v.map",
+      "P.sectionMap (x,q) = 0"
+    ],
+    "norm_scope": "The r-bound is the bounded-value supremum norm, not the weighted W1,4 state norm.",
+    "proof_steps": [
+      "Use H.planes_eq_original to transport the original variable-rate raw inverse to the exact original weighted completion.",
+      "Use compact-domain ContinuousMap postcomposition by the original ambient inclusion to build the joint open neighborhood.",
+      "Cancel the same two full chord paths by exists_sameChordContinuation_ambient_firstJetDecay. The candidate rate is chosen after O.",
+      "Recover the same weighted state and smooth representative from the original inverse.",
+      "Use the representative to exhibit membership of P.reference.tube.core without identifying an independently chosen completion.",
+      "Read the bounded-value norm through the same smooth representative.",
+      "Use P.nativeSection's core-zero equivalence and the candidate's literal PDE to conclude the same P.sectionMap vanishes."
+    ]
+  },
+  "exact_reuse": {
+    "trace_plane_bridge": {
+      "origin_git_blob_sha1": "2f0acaaacc3303725713cb95e54dde8dfdd04ffe",
+      "origin_sha256": "efd5d4dfa43bd29f7d03816c3f618f91d487ff8bf059a1f5cc305b0f1228f66e",
+      "theorem_name_only_changed": true,
+      "proof": "subst planes; exact T.exists_nativeWeightedRecovery_variableRate ...",
+      "old_declaration_sha256": "6dc73371a17ed67646ef00c25cc12854ad726b44889533c1e3499770b23fc62c",
+      "new_declaration_sha256": "1ddee25ad86e30aef42b9a1d56090c1202937a82e0938c0bb0cfa00c26515610"
+    },
+    "native_inverse": {
+      "git_blob_sha1": "7c6ae7cc865c5442f3f5ea6fa7b14b16906815de",
+      "sha256": "d3d871258f1e58d1cf669bb4ba05f11ceb1c49dac1d607739d16819b93073555"
+    },
+    "compact_construction": {
+      "git_blob_sha1": "3e406d03fca24f41c81938d4d53dbada1b32e0b3",
+      "sha256": "d0816bce6231fd88eb63cb4b291ac7b53bbfc7114e88d11f1ed077ee0e871d21"
+    },
+    "richer_reference": {
+      "git_blob_sha1": "9877bcc2ef7a485525c0c6c37f42217032716c62",
+      "sha256": "4e5f75b5860b1e083e4303a6484307cfb04474793230d68db09ec4d5bdf7f260"
+    },
+    "endpoint_supplier": {
+      "git_blob_sha1": "912bed3dec577d1396d92e0d1bef202e21a319db",
+      "sha256": "5df0dbbc658fcbf5d696a4b716fd95c81ca288512087c5e49719bca0d01fcdb2"
+    }
+  },
+  "import_boundary": {
+    "new_project_dependencies": "GeometryAttachment depends on the already preserved research CompactConstruction and CompactReferenceRetain. NativeCoverage depends on GeometryAttachment and the existing NativeSelectedContinuationZeroChartsNativeRecovery.",
+    "explicit_mathlib_boundary": "Mathlib.Topology.ContinuousMap.Compact",
+    "private_supplier_boundary": "import all JainFirst.Floer.V4.PairExistence.StationaryStripTube, matching the earlier variable-rate coverage usage",
+    "compilation_or_cache_qualification_claimed": false,
+    "actual_closure_requalification_required_before_any_build": true,
+    "no_active_manifest_or_proof_source_mutation": true
+  },
+  "limits": [
+    "No completed-zero boundary regularity follows from arbitrary smooth embeddings. Reverse recovery must retain the actual ordinary/cylindrical Lagrangian or totally-real boundary data.",
+    "No completed-zero finite-energy recovery is asserted here.",
+    "No inverse continuity, native homeomorphism or native atlas is asserted here.",
+    "No exact-L closed-range, finite-kernel, Fredholm or index certificate is constructed; peer PR168 ownership is preserved.",
+    "This pair does not claim the paper's global compact-branch energy allowances, finite comparison maximum, or closure of the original parameter-sections action.",
+    "These source statements have not been elaborated or strictly compiled. Source review is not a Lean acceptance receipt."
+  ],
+  "source_hygiene": {
+    "explicit_sorry_or_axiom_added": false,
+    "new_lint_suppression": false,
+    "independent_review_requested": true,
+    "local_compiler_run": false,
+    "permission_scope": "Git blobs only; parent owns refs, commits, manifests and publication."
+  }
+}
