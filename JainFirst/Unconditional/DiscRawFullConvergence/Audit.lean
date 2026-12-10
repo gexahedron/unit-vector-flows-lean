@@ -8,6 +8,7 @@ public import JainFirst.Unconditional.DiscRawFullConvergence.EnergyClass
 public import JainFirst.Unconditional.DiscRawFullConvergence.SameMap
 public import JainFirst.Unconditional.DiscRawFullConvergence.Faces
 public import JainFirst.Unconditional.DiscRawFullConvergence.Paper
+public import JainFirst.Unconditional.DiscRawFullConvergence.ContractAudit
 import all JainFirst.Unconditional.DiscRawFullConvergence.PhysicalDiscJets
 import all JainFirst.Unconditional.DiscRawFullConvergence.Assembly
 import all JainFirst.Unconditional.DiscRawFullConvergence.NativeRecovery
@@ -16,12 +17,14 @@ import all JainFirst.Unconditional.DiscRawFullConvergence.EnergyClass
 import all JainFirst.Unconditional.DiscRawFullConvergence.SameMap
 import all JainFirst.Unconditional.DiscRawFullConvergence.Faces
 import all JainFirst.Unconditional.DiscRawFullConvergence.Paper
+import all JainFirst.Unconditional.DiscRawFullConvergence.ContractAudit
 import Lean
 
 /-!
 # Exhaustive finite audit of raw disc full convergence
 
-Every actual declaration from the eight implementation origins is checked,
+Every actual declaration from the eight implementation origins and the
+independent ContractAudit origin is checked,
 including private and compiler-generated declarations. Required public heads
 must have their recorded owner, kind and export visibility. Owned axioms,
 unsafe/partial declarations and sorry expressions are rejected; recursive
@@ -118,9 +121,16 @@ run_cmd do
       (`JainFirst.Unconditional.DiscRawFullConvergence.trineRawStripSequence, "definition"),
       (`JainFirst.Unconditional.DiscRawFullConvergence.trineRawStripSequence_map, "theorem"),
       (`JainFirst.Unconditional.DiscRawFullConvergence.trineRawConfigurations, "definition"),
-      (`JainFirst.Unconditional.DiscRawFullConvergence.trineRawSequence_fullConverges, "theorem")])]
-  unless scopes.size == 8 do
-    throwError "Raw disc full convergence must audit exactly eight implementation origins"
+      (`JainFirst.Unconditional.DiscRawFullConvergence.trineRawSequence_fullConverges, "theorem")]),
+    (`JainFirst.Unconditional.DiscRawFullConvergence.ContractAudit, #[
+      (`JainFirst.Unconditional.DiscRawFullConvergence.ContractAudit.OriginalPhysicalJets, "definition"),
+      (`JainFirst.Unconditional.DiscRawFullConvergence.ContractAudit.originalPhysicalJets_iff, "theorem"),
+      (`JainFirst.Unconditional.DiscRawFullConvergence.ContractAudit.OriginalEquationsAtPhysicalWindows, "definition"),
+      (`JainFirst.Unconditional.DiscRawFullConvergence.ContractAudit.originalEquationsAtPhysicalWindows_iff, "theorem"),
+      (`JainFirst.Unconditional.DiscRawFullConvergence.ContractAudit.ordinaryOriginalContract, "theorem"),
+      (`JainFirst.Unconditional.DiscRawFullConvergence.ContractAudit.trineOriginalContract, "theorem")])]
+  unless scopes.size == 9 do
+    throwError "Raw disc full convergence must audit exactly nine owned origins"
   let kindOf : ConstantInfo → String := fun info ↦
     match info with
     | .axiomInfo _ => "axiom"
@@ -243,10 +253,37 @@ run_cmd do
       ("required_public", toJson required.size),
       ("definition_bodies", toJson originBodies)]
     logInfo m!"DISC_RAW_FULL_CONVERGENCE_ORIGIN {originSummary.compress}"
-  unless checkedPublic.size == 67 do
-    throwError "Raw disc full convergence must audit exactly 67 required public heads"
+  unless checkedPublic.size == 73 do
+    throwError "Raw disc full convergence must audit exactly 73 required public heads"
+  let contracts : Array (Name × Name × String) := #[
+    (`JainFirst.Unconditional.DiscRawFullConvergence.PhysicalDiscJets,
+      `JainFirst.Unconditional.DiscRawFullConvergence.ContractAudit.originalPhysicalJets_iff,
+      "original-physical-jet-input"),
+    (`JainFirst.Unconditional.DiscRawFullConvergence.OriginalFaceEquationClauses,
+      `JainFirst.Unconditional.DiscRawFullConvergence.ContractAudit.originalEquationsAtPhysicalWindows_iff,
+      "original-physical-window-equations"),
+    (`JainFirst.Unconditional.DiscRawFullConvergence.ordinaryRawSequence_fullConverges,
+      `JainFirst.Unconditional.DiscRawFullConvergence.ContractAudit.ordinaryOriginalContract,
+      "original-ordinary-raw-family"),
+    (`JainFirst.Unconditional.DiscRawFullConvergence.trineRawSequence_fullConverges,
+      `JainFirst.Unconditional.DiscRawFullConvergence.ContractAudit.trineOriginalContract,
+      "original-trine-raw-family")]
+  for (declaration, certificate, contractId) in contracts do
+    unless checkedPublic.contains declaration && checkedPublic.contains certificate do
+      throwError m!"Contract row refers to a head outside the audited public inventory: {declaration}"
+    let some info := fullEnv.find? certificate
+      | throwError m!"Missing original-contract certificate: {certificate}"
+    unless kindOf info == "theorem" do
+      throwError m!"Original-contract certificate must be a theorem: {certificate}"
+    let row := Json.mkObj [
+      ("declaration", toJson declaration.toString),
+      ("contract_declaration", toJson certificate.toString),
+      ("contract_id", toJson contractId),
+      ("checked", toJson true)]
+    logInfo m!"DISC_RAW_FULL_CONVERGENCE_CONTRACT {row.compress}"
   let summary := Json.mkObj [
     ("origins", toJson checkedOwners.size),
+    ("contracts", toJson contracts.size),
     ("declarations", toJson declarationCount),
     ("private", toJson privateCount),
     ("public", toJson publicCount),
