@@ -8,15 +8,18 @@ the generic splice and native moving-boundary adapter.
 Original action: `continuation-homotopies--composition-preglue`, inspected at
 main `9be8d8d1fdd271c2bebccd57bb9890de8c01b5ec`.
 
-Reviewed implementation commit: `73f874885a10954436585eee52cbc5dc3c902550`
-(PR #246). All four implementation files at this commit were independently
-retrieved. Generic and Tracks are unchanged; Selected and Main differ from
-the previously reviewed blobs only by explicit qualification of
-`JainFirst.Analysis.HilbertParameters` and removal of an unused `omit` line.
-An exact text comparison verified those changes.
+Reviewed implementation and audit commit:
+`9d349d34b968fb686c280d30257ba7f893d9eefe` (PR #246). All five
+source files at this commit were independently retrieved. Generic, Selected,
+and Main are byte-identical to their reviewed versions at
+`73f874885a10954436585eee52cbc5dc3c902550`. Tracks differs from that
+version solely by five `omit [Fintype V] in` lines: removing an unused
+vertex-finiteness binder strengthens these track lemmas without changing
+their formulas. Exact text comparisons verified those assertions.
+The Audit source is the exact immutable blob listed below.
 
 This document records a **source-level mathematical review only** of the
-Generic, Tracks, Selected, and Main modules listed below.
+Generic, Tracks, Selected, and Main modules and the Audit source listed below.
 A local SHA256 observation before the workspace disconnected was
 `0b2fd89a036cd630419c3c107a6d1acfe2807dbad1ee585c3fc036ddc656c5fb`.
 The reviewed construction was mathematically acceptable for its generic
@@ -47,9 +50,10 @@ read in full after reconstruction:
 | Module | Git blob SHA | Source-level finding |
 | --- | --- | --- |
 | `Generic.lean` | `0f39ec88113450d4bb8c850d68e0d62434c2cf8d` | Accepted for the generic physical-map contract. |
-| `Tracks.lean` | `c23d261017cb609453cc64f03f8764da2a04f17c` | Accepted: all seven original track identities are proved. |
+| `Tracks.lean` | `e458459303718dd7d1df54b309fe720cdb4c3e75` | Accepted: all seven original track identities are proved. |
 | `Selected.lean` | `c803f930dda196c16e3e99ba7775671ff84002ca` | Accepted: actual selected native pair construction and all-stage moving adapter. |
 | `Main.lean` | `9edf6632b9e179f4c0dad4b031fcd2e334cfaca6` | Accepted: complete finite-carrier uniform threshold and same-map relative residual. |
+| `Audit.lean` | `c7a4e334cc9e7f16a7cbb909ccb18b13228b9c76` | Accepted as source for the required exhaustive audit; execution has not yet been reviewed. |
 
 These are mathematical source reviews, not Lean compilation receipts.
 The reviewer did not author these four implementation modules. The reviewer
@@ -246,6 +250,40 @@ No manuscript amendment is justified by the generic construction audited
 here. The remaining analytic correction, energy, index, collar, coverage,
 and compactification conclusions are separate actions and are not proved by
 this preglue.
+
+## Exhaustive Audit source review
+
+The complete Audit source was independently read against the four reviewed
+implementation origins. Its explicit inventory contains exactly 33 public
+heads with their required owner and declaration kind: 19 theorems, eight
+definitions or abbreviations, three structures, and the three corresponding
+constructors. This inventory matches the actual source declarations. The
+Audit requires all four origins as direct public and import-all imports,
+and fails on duplicates, missing owners, missing or non-exported required
+heads, changed declaration kinds, or owned-prefix imports absent from the
+inventory.
+
+The separate exhaustive scan groups every environment constant by the
+compiler's recorded module origin. It therefore includes private and
+generated declarations instead of relying on the public namespace list.
+Every such declaration must be total and safe, have a closed elaborated
+type, and introduce no axiom. Recursive axiom dependencies are restricted
+to `propext`, `Classical.choice`, and `Quot.sound`; `sorryAx` and any
+other admitted axiom are rejected.
+
+The audit prints readable complete public and actual-origin types together
+with raw expression trees and fingerprints. It prints bodies for all eight
+explicit contract definitions and every other actual-origin definition,
+including generated definitions. It rejects the pretty-printer's finite
+budget omission marker. Projection declaration kinds are observed from the
+actual compiler environment. Per-origin and global summaries allow the
+logs to be cross-checked against the complete inventories.
+
+No substantive omission was found in the Audit source. This does not certify
+that Audit elaborates, executes successfully, or emits the intended actual
+contracts. A fresh complete run, examination of its actual public types and
+definition bodies, recursive axiom rows, exact source pins, and build exits
+remain separate acceptance gates.
 
 ## Pending acceptance evidence
 

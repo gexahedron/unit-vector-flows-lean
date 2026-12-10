@@ -1,19 +1,19 @@
-# Original homotopy composition preglue
+# Composition preglue: construction and validation
 
-Claim: [#243](https://github.com/gexahedron/unit-vector-flows-lean/issues/243).
-Original inspected main: `9be8d8d1fdd271c2bebccd57bb9890de8c01b5ec`.
 Action: `continuation-homotopies--composition-preglue`.
+Claim: https://github.com/gexahedron/unit-vector-flows-lean/issues/243
+Contribution: https://github.com/gexahedron/unit-vector-flows-lean/pull/246
 
-## Source checkpoint
+## Mathematical scope
 
-The generic construction splices the two actual continuation maps at the same full shared chord in one chord-flow chart. Its left formula is `u1(s+tau,t)` and its right formula is `u2(s-tau,t)`. The fixed splice lies in `[-1,1]`. Closed-strip smoothness, complete outer chords and boundary preservation are derived from the existing splice and exact component-track data. The geometric threshold is at least two, so the complete two comparison windows remain outside the splice. No additional phase or translation parameter is introduced.
+The four implementation modules construct the literal physical splice of the two original moving continuation solutions. They retain the same selected cylindrical datum, opposite comparison families and member parameters, complete common and outer chord paths, and prescribed windows. The construction covers both directions and every proper stage, including the empty stage. It introduces no phase or independently translated continuation component.
 
-`Tracks.lean` proves the exact original moving-track identities for both directions and every neck at least two. The actual selected coordinate attachment, complete finite index-zero pair carrier and exhaustive origin/type/axiom audit are being completed in this contribution. The original action remains Open with all four prerequisites preserved.
+`exists_uniformSelectedPreglues` chooses one neck threshold before every member of the full native index-zero composition carrier. Its remaining geometric input is finiteness of the two complete index-zero fibres, exactly the original `continuation-maps--finite-counts` prerequisite. Full middle and outer chord finiteness is derived from the existing retained-data results. `selectedSplice_exact_middle` identifies the same homotopy coefficients with the retained autonomous datum on the fixed splice interval for every relative parameter; `selectedPreglue_relative_residual` records where that parameter enters. No zero-residual or solution claim is made.
 
-## Execution and validation
+## Validation status at this source checkpoint
 
-The local source checkpoint commit was `c5930619`, but direct git push failed because the shell had no GitHub credentials. The executor then disconnected during the first private Generic diagnostic. No final compiler outcome was recovered. These two source files were reconstructed from their successful tool-write history and saved through the connected GitHub account. They are uncompiled candidates; local filesystem equality is not asserted from unavailable bytes.
+The Generic and Tracks modules passed bounded fresh warning-as-error diagnostic Lean checks. Selected, Main, and Audit and the standard current Lake/fresh-check controller are still under validation. The Audit source enumerates all declarations originating in the four implementation modules, including generated and private declarations, and requires complete public types and only the standard three logical axioms.
 
-The pinned Lean 4.36 runtime and compatible existing native artifact cache were identified. The Generic diagnostic preflight qualified 361 project dependency sources and exact locked package revisions, but preflight is not a passed compile. Standard hosted CI must freshly check every final implementation and audit root, followed by exhaustive actual-origin/public-type/definition-body/recursive-axiom audit and independent original-contract/evidence review.
+Independent original-contract source review has found no paper mismatch. Compiler evidence, full emitted types, cache provenance, and final independent evidence acceptance remain separate requirements. The active blueprint action remains Open at this checkpoint.
 
-The neighboring end-breaking preglue (#234/#235), all parameter-family and regularity producers, compactness, inverse, correction, energy and homotopy counting actions retain their owners. No paper correction is indicated by the initial source review.
+This checkpoint includes main commit `61607d9d81dc6be81a988d753e797a2e6d5eaa59`. Its intervening cofinal-collar simplification changed metadata only; the original action, its four prerequisite arrows, all project Lean sources, locked toolchain, and build controllers were unchanged from the construction baseline.

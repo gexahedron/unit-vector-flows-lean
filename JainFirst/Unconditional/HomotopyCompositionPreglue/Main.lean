@@ -162,6 +162,18 @@ theorem exists_uniformSelectedPreglues (he : edge ∉ s)
   intro q τ hτ
   exact hGood q τ ((hB (Set.mem_range_self q)).trans ((le_max_right _ _).trans hτ))
 
+/-- The literal fixed splice interval lies in the autonomous middle of
+the same original homotopy, for every relative parameter. The perturbation
+therefore remains on the two prescribed comparison windows. -/
+theorem selectedSplice_exact_middle {τ : ℝ} (hτ : 2 ≤ τ) (c : Λ × Λ) :
+    (NativeRelativeContinuationMoving.translatedData
+      Kleft.family Kright.family cLeft cRight τ c).ExactOnStripData A (Icc (-1 : ℝ) 1) := by
+  apply JainFirst.Unconditional.ContinuationBreakingPreglue.exactOnStripData_mono
+    (NativeRelativeContinuationMoving.translatedData_exact_middle
+      Kleft.family Kright.family cLeft cRight τ c)
+  intro r hr
+  exact ⟨by linarith [hr.1], by linarith [hr.2]⟩
+
 /-- The relative homotopy acts on the native residual of this identical
 preglue. It does not replace the two selected components by perturbed
 solutions, or add another gluing parameter. -/

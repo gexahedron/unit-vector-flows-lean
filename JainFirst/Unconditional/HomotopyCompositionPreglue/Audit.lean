@@ -12,8 +12,8 @@ import Lean
 
 /-! Exhaustive actual-origin, complete-public-type, contract-definition and
 recursive Std3 audit of the four original composition-preglue modules.
-Every private/generated originating declaration is inspected. All 33 explicit
-public heads are required at their exact owner and declared kind: 19 theorems,
+Every private/generated originating declaration is inspected. All 34 explicit
+public heads are required at their exact owner and declared kind: 20 theorems,
 eight definitions or abbreviations, and three structures with their constructors.
 Projection kinds are observed from the actual environment, never guessed.
 Readable complete types and raw expression trees are retained. The complete
@@ -79,8 +79,9 @@ run_cmd do
     (`JainFirst.Unconditional.HomotopyCompositionPreglue.fullZeroIndexPair, `JainFirst.Unconditional.HomotopyCompositionPreglue.Main, "definition"),
     (`JainFirst.Unconditional.HomotopyCompositionPreglue.fullZeroIndexPairs_finite, `JainFirst.Unconditional.HomotopyCompositionPreglue.Main, "theorem"),
     (`JainFirst.Unconditional.HomotopyCompositionPreglue.exists_uniformSelectedPreglues, `JainFirst.Unconditional.HomotopyCompositionPreglue.Main, "theorem"),
+    (`JainFirst.Unconditional.HomotopyCompositionPreglue.selectedSplice_exact_middle, `JainFirst.Unconditional.HomotopyCompositionPreglue.Main, "theorem"),
     (`JainFirst.Unconditional.HomotopyCompositionPreglue.selectedPreglue_relative_residual, `JainFirst.Unconditional.HomotopyCompositionPreglue.Main, "theorem")]
-  unless owners.size == 4 && required.size == 33 do
+  unless owners.size == 4 && required.size == 34 do
     throwError "Homotopy composition-preglue implementation/public-head inventory changed"
   let contractDefinitions : Array Name := #[
     `JainFirst.Unconditional.HomotopyCompositionPreglue.compositionFormula,
