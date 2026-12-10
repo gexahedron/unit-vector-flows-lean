@@ -1,5 +1,25 @@
 # Current compact research checkpoint
 
+The effective inventory is [source-inventory-revision15.json](source-inventory-revision15.json), retaining the same 39 implementation snapshots. No new mathematics or theorem acceptance is claimed by this checkpoint.
+
+The final same-packet atlas draft and the 25-origin audit now have completed independent source/design reviews. The inventory has 91 required public heads, nine expanded definition bodies and zero theorem-body exceptions. Its revision 2 changes only the inherited phrase “24 exact sources” to “25 exact sources”; every source, import and audit entry remains unchanged.
+
+The current PR #220 still contains the separate 13 implementations and their exhaustive audit at dc0622104da5c7c87f05c5b869f4b43d0650fbe2. Both independent controller reviews passed for the draft that deliberately rejects its pending three-family provider. The namespace inventory correction now matches the unchanged common checker's inclusion of top-level JainFirst umbrella artifacts. No checker, compiler warning rule, proof or audit gate was weakened.
+
+The five-root diagnostic has complete original-record and output reconciliation. The remaining three-family extraction, run 48468451656, was still queued without a runner at this checkpoint. The final provider must be physically checked and pinned before the fresh 14-root run. All earlier strict failures remain preserved.
+
+The later 25-origin source graph needs 60 additional inherited project modules and four additional external families beyond the current cohort. Their whole-source/header graph is saved; original receipts and physical cache admission are still required. The current 14-root build cannot establish acceptance for this larger scope.
+
+The temporary executor recovered, but its previous scratch files were absent. Sources, reviews and transport pieces remain saved in Git. New proof drafting is paused while compilation and evidence checks are completed. The parameter-sections action remains Open, and the original prerequisite links are unchanged.
+
+## Historical checkpoint text
+
+Earlier statuses follow unchanged.
+
+---
+
+# Current compact research checkpoint
+
 The effective inventory is [source-inventory-revision14.json](source-inventory-revision14.json), with39 implementation snapshots. The final new mathematical source is CompactCertifiedAtlas: it selects certified C/P once, uses the derived Fredholm properties of that P, proves native recovery and joint coverage on it, and constructs an actual parameter-preserving local homeomorphism using that same physical map.
 
 All original Lagrangian, chord, weight, spectral-realization and candidate-wide full-end-jet inputs remain explicit. The existing four ordinary/cylindrical physical/final end-jet suppliers are documented precisely in its author report. No arbitrary older existential packet is identified with the new packet. The final theorem has passed an independent original-contract source review. It remains uncompiled and is not an action-closure claim.
