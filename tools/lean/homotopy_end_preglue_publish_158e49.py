@@ -32,6 +32,7 @@ PUBLICATION_MAIN = "57721fb0fd8483fda57451baae12a994f5db7b20"
 PUBLICATION_MAIN_TREE = "51ca66801e63b09e44e87cd326f98b4bbb79eade"
 BASELINE = "2f85c29a094b0df8f9be089a619ea48edd1866dc"
 BASELINE_TREE = "74f5a305bd340537a59aa10a74da3d89dc742c8e"
+ACTIVATION_PARENT = "1b07f4f2b876f0cfc8ae1eb6a32af1f4415b96f6"
 DOC = "docs/validation/homotopy-end-breaking-preglue-158e"
 SELF = "tools/lean/homotopy_end_preglue_publish_158e49.py"
 WORKFLOW = ".github/workflows/homotopy-end-preglue-publish-158e49.yml"
@@ -155,6 +156,26 @@ def changed_paths(root):
     changed |= set(git(root, "ls-files", "--others", "--exclude-standard", "-z")
                    .decode().split("\0"))
     return changed - {""}
+
+
+def publication_delta(root, evidence_prefix, expected):
+    """List owned untracked files, including ignored files, only in one run directory."""
+    require(re.fullmatch(re.escape(DOC) + r"/publication-\d+-\d+/", evidence_prefix),
+            "Owned untracked scan must name one run-specific evidence directory")
+    normal = changed_paths(root)
+    # Git's ignored-only listing can omit a sparse ignored parent entirely.
+    # Enumerate all untracked names only in this exact owned prefix instead.
+    owned_untracked = set(git(root, "ls-files", "--others", "-z", "--", evidence_prefix)
+                          .decode().split("\0")) - {""}
+    require(all(name.startswith(evidence_prefix) for name in owned_untracked),
+            "Owned untracked scan escaped its evidence directory")
+    absent_from_ordinary = owned_untracked - normal
+    actual = normal | owned_untracked
+    return {"expected_paths": sorted(expected), "tracked_or_unignored_paths": sorted(normal),
+            "owned_untracked_paths": sorted(owned_untracked),
+            "owned_paths_missing_from_ordinary_scan": sorted(absent_from_ordinary),
+            "actual_paths": sorted(actual),
+            "missing_paths": sorted(expected - actual), "extra_paths": sorted(actual - expected)}
 
 
 def git_bytes(root, revision_name, name):
@@ -402,8 +423,13 @@ def main():
     baseline = request["native_baseline"]
     require(baseline == BASELINE and request["native_baseline_tree"] == BASELINE_TREE,
             "Native baseline is not the exact reviewed integration commit")
-    require(git(root, "show", "-s", "--format=%P", head).decode().strip() == baseline,
-            "Activation must be a direct single-parent child of the native baseline")
+    require(request["activation_parent"] == ACTIVATION_PARENT,
+            "Retry request must retain the actual failed activation in its history")
+    require(git(root, "show", "-s", "--format=%P", head).decode().strip() == ACTIVATION_PARENT,
+            "Retry activation must be a direct single-parent child of the failed activation")
+    require(git(root, "show", "-s", "--format=%P", ACTIVATION_PARENT).decode().strip() == baseline,
+            "Failed activation no longer has the exact native baseline as its parent")
+    git(root, "merge-base", "--is-ancestor", baseline, head)
     require(revision(root, baseline + "^{tree}") == request["native_baseline_tree"],
             "Native baseline tree changed")
     git(root, "merge-base", "--is-ancestor", MAIN, baseline)
@@ -535,6 +561,7 @@ def main():
         "schema": "homotopy-end-preglue-native-output-publication-receipt-158e49/v1",
         "status": "exact-native-outputs-replayed-and-staged-for-ordinary-pr-branch-push",
         "repository": REPOSITORY, "branch": BRANCH, "publication_parent": head,
+        "activation_parent": ACTIVATION_PARENT,
         "native_baseline": baseline, "native_baseline_tree": request["native_baseline_tree"],
         "main_baseline": MAIN, "publication_main": PUBLICATION_MAIN,
         "publication_main_review": advance_binding, "verified_main_advance": main_advance,
@@ -548,6 +575,14 @@ def main():
         "boundary": "The actual pinned promoter and common blueprint builder ran at the exact native baseline. Only the replayed page's generated-time string was replaced by the genuine accepted native timestamp; every resulting byte of all fourteen files matches the independent native acceptance. No Lean command ran. The original proof/compiler acceptance remains as previously recorded. This pre-commit receipt does not claim publication; the later Git commit and provider log bind the successful ordinary branch push. No main update is performed.",
     }
     (output_dir / "receipt.json").write_bytes(dump(receipt))
+    expected_evidence_names = {
+        "promoter.stdout", "promoter.stderr", "builder.stdout", "builder.stderr",
+        "commands.json", "request.json", "raw-replay-index.html.gz",
+        "reviewed-output-packet.tar.gz", "output-manifest.json",
+        "timestamp-normalization.json", "receipt.json",
+    }
+    require({path.name for path in output_dir.iterdir()} == expected_evidence_names,
+            "Unexpected file in the owned runtime evidence directory")
     require(not changed_paths(root), "Publication checkout changed during replay")
     for name, raw in generated.items():
         destination = root / name
@@ -560,13 +595,44 @@ def main():
         destination.write_bytes(path.read_bytes())
     evidence_paths = {evidence_prefix + p.name for p in output_dir.iterdir()}
     allowed_changes = OUTPUTS | evidence_paths
-    require(changed_paths(root) == allowed_changes, "Unexpected publication checkout delta")
+    delta = publication_delta(root, evidence_prefix, allowed_changes)
+    diagnostic = {"schema": "homotopy-end-preglue-publication-delta-158e49/v1",
+                  "publication_head": head, "activation_parent": ACTIVATION_PARENT,
+                  "evidence_prefix": evidence_prefix, "run_id": int(run_id),
+                  "run_attempt": int(attempt), **delta}
+    (work / "publication-delta-diagnostic.json").write_bytes(dump(diagnostic))
+    print(json.dumps({"phase": "before-staging", "expected_paths": len(allowed_changes),
+                      "tracked_or_unignored_paths": len(delta["tracked_or_unignored_paths"]),
+                      "owned_untracked_paths_including_ignored": len(delta["owned_untracked_paths"]),
+                      "owned_paths_missing_from_ordinary_scan": len(delta["owned_paths_missing_from_ordinary_scan"]),
+                      "missing_paths": delta["missing_paths"], "extra_paths": delta["extra_paths"]}),
+          flush=True)
+    require(not delta["missing_paths"] and not delta["extra_paths"],
+            "Unexpected publication checkout delta; exact missing/extra diagnostics preserved")
+    receipt["publication_delta_diagnostic"] = diagnostic
+    receipt["owned_untracked_evidence_handling"] = (
+        "The tracked repository ignore rule excludes new docs/validation evidence. "
+        "Untracked files, including ignored files, were enumerated only under this exact new owned run directory; "
+        "their union with ordinary changes equals the fourteen outputs and eleven "
+        "explicit evidence paths. Only those exact byte-verified evidence paths are force-added.")
+    (output_dir / "receipt.json").write_bytes(dump(receipt))
+    (root / evidence_prefix / "receipt.json").write_bytes(dump(receipt))
+    evidence_bytes = {evidence_prefix + name: checked_file(output_dir, name)
+                      for name in sorted(expected_evidence_names)}
+    for name, raw in evidence_bytes.items():
+        checked_file(root, name, metadata(raw))
+    final_delta = publication_delta(root, evidence_prefix, allowed_changes)
+    require(not final_delta["missing_paths"] and not final_delta["extra_paths"],
+            "Publication paths changed after evidence sealing")
     remote_leases(root, head, "before-local-commit")
-    git(root, "add", "--", *sorted(allowed_changes))
+    git(root, "add", "--", *sorted(OUTPUTS))
+    git(root, "add", "--force", "--", *sorted(evidence_paths))
     staged_paths = set(git(root, "diff", "--cached", "--name-only", "-z").decode().split("\0")) - {""}
     require(staged_paths == allowed_changes, "Unexpected staged publication delta")
     for name, raw in generated.items():
         require(git(root, "show", ":" + name) == raw, "Staged native output changed")
+    for name, raw in evidence_bytes.items():
+        require(git(root, "show", ":" + name) == raw, "Staged owned evidence changed")
     git(root, "-c", "user.name=github-actions[bot]", "-c",
         "user.email=41898282+github-actions[bot]@users.noreply.github.com", "commit", "-m",
         "Publish independently reviewed homotopy end-preglue blueprint (158e49)")
@@ -579,6 +645,9 @@ def main():
     for name, expected in expected_outputs.items():
         require(metadata(git_bytes(root, published, name)) == expected,
                 "Committed output differs from native acceptance")
+    for name, raw in evidence_bytes.items():
+        require(metadata(git_bytes(root, published, name)) == metadata(raw),
+                "Committed owned evidence differs from the sealed runtime bytes")
     last_lease = remote_leases(root, head, "immediately-before-push")
     push = subprocess.run(["git", "-c", "core.hooksPath=/dev/null", "push", "--porcelain",
                            "origin", "HEAD:" + REF], cwd=root, capture_output=True)
