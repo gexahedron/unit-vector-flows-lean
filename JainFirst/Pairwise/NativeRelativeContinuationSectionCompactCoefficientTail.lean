@@ -41,6 +41,37 @@ local notation "Width" => Icc (0 : ℝ) 1
 local notation "tail" positive => ite (positive = true) (atTop : Filter ℝ) atBot
 local notation "ν" => (volume.restrict openStrip : Measure Point)
 
+-- Bind the canonical product and continuous-linear-map structures of the
+-- existing finite first jet. No additional structure or analytic input is assumed.
+private local instance compactTailJetNormedSpace
+    (index : Type) [Fintype index] : NormedSpace ℝ (CompactReadoutJet index) := by
+  let _ : NormedSpace ℝ (CompactReadoutFeature index) := by
+    unfold CompactReadoutFeature CobordismFixedBoundaryFeatures
+    infer_instance
+  let _ : SMulCommClass ℝ ℝ (CompactReadoutFeature index) :=
+    smulCommClass_self ℝ (CompactReadoutFeature index)
+  let _ : Module ℝ (Point →L[ℝ] CompactReadoutFeature index) :=
+    ContinuousLinearMap.module
+  let _ : NormedSpace ℝ (Point →L[ℝ] CompactReadoutFeature index) :=
+    ContinuousLinearMap.toNormedSpace
+  exact Prod.normedSpace
+
+-- Expose the very same scalar structures directly for continuous-linear-map
+-- constructors, which synthesize Module before using NormedSpace.
+private local instance compactTailJetModule
+    (index : Type) [Fintype index] : Module ℝ (CompactReadoutJet index) :=
+  (compactTailJetNormedSpace index).toModule
+
+private local instance compactTailJetFibreNormedSpace
+    (index : Type) [Fintype index] :
+    NormedSpace ℝ (CompactReadoutJet index × (index → R²)) :=
+  Prod.normedSpace
+
+private local instance compactTailJetFibreModule
+    (index : Type) [Fintype index] :
+    Module ℝ (CompactReadoutJet index × (index → R²)) :=
+  (compactTailJetFibreNormedSpace index).toModule
+
 variable {Edge : Type} [Fintype Edge]
   {B₀ B₁ H₀ H₁ N₀ N₁ : Type}
   [NormedAddCommGroup B₀] [NormedSpace ℝ B₀] [FiniteDimensional ℝ B₀]

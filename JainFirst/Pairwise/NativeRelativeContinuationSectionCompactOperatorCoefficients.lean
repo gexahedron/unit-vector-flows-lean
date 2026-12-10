@@ -62,10 +62,21 @@ private local instance compactOperatorJetNormedSpace
     ContinuousLinearMap.toNormedSpace
   exact Prod.normedSpace
 
+-- Expose the very same scalar structures directly for continuous-linear-map
+-- constructors, which synthesize Module before using NormedSpace.
+private local instance compactOperatorJetModule
+    (index : Type) [Fintype index] : Module ℝ (CompactReadoutJet index) :=
+  (compactOperatorJetNormedSpace index).toModule
+
 private local instance compactOperatorJetFibreNormedSpace
     (index : Type) [Fintype index] :
     NormedSpace ℝ (CompactReadoutJet index × (index → R²)) :=
   Prod.normedSpace
+
+private local instance compactOperatorJetFibreModule
+    (index : Type) [Fintype index] :
+    Module ℝ (CompactReadoutJet index × (index → R²)) :=
+  (compactOperatorJetFibreNormedSpace index).toModule
 
 variable {Edge : Type} [Fintype Edge]
   {B₀ B₁ H₀ H₁ N₀ N₁ : Type}
@@ -169,11 +180,12 @@ almost everywhere on the original open-strip measure. -/
 theorem stateLinearization_ae (b : StripW1p δ P.reference.planes 4) :
     P.linearization b =ᵐ[ν] fun z ↦
       (b.val z).2.1 + P.statePrincipal z (b.val z).2.2 + P.statePotential z (b.val z).1 := by
-  exact P.reference.tube.spatialLinearization_ae
-    P.reference.background P.reference.backgroundDomain P.reference.backgroundDomain_open
-    (fun x ↦ P.principal (p₀, x)) (fun x ↦ P.zeroth (p₀, x))
-    (contDiffOn_coeff_freeze p₀ P.principal_smooth)
-    (contDiffOn_coeff_freeze p₀ P.zeroth_smooth) P.reference.background_mem b
+  simpa only [linearization, statePrincipal, statePotential] using
+    P.reference.tube.spatialLinearization_ae
+      P.reference.background P.reference.backgroundDomain P.reference.backgroundDomain_open
+      (fun x ↦ P.principal (p₀, x)) (fun x ↦ P.zeroth (p₀, x))
+      (contDiffOn_coeff_freeze p₀ P.principal_smooth)
+      (contDiffOn_coeff_freeze p₀ P.zeroth_smooth) P.reference.background_mem b
 
 omit [I₀.Boundaryless] [I₁.Boundaryless] [IsManifold I₀ ∞ N₀] [IsManifold I₁ ∞ N₁] in
 /-- The coefficient realization is the same completed operator, proved

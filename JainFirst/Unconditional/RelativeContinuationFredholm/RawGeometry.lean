@@ -39,7 +39,7 @@ variable {E H M Z X A : Type}
 local instance : Fact ((1 : ℝ≥0∞) ≤ 4) := ⟨by norm_num⟩
 local notation "Point" => (ℝ × ℝ)
 
-omit [FiniteDimensional ℝ X] in
+omit [FiniteDimensional ℝ X] [ProperSpace E] [ProperSpace Z] in
 theorem SpatialCoefficients.statePrincipal_eq_native_on_closedStrip
     (S : SpatialStripTube I (M := M) δ planes) (D : ContinuationData form)
     (C : SpatialCoefficients (Z := Z) S)
@@ -113,7 +113,7 @@ theorem SpatialCoefficients.statePrincipal_eq_native_on_closedStrip
   exact fun z hz ↦ (hClosed hz).trans (hEqual z hz)
 
 
-omit [FiniteDimensional ℝ X] in
+omit [FiniteDimensional ℝ X] [ProperSpace E] [ProperSpace Z] in
 theorem SpatialCoefficients.statePrincipal_eq_native_on_closedStrip_of_readoutTube
     (S T : SpatialStripTube I (M := M) δ planes) (D : ContinuationData form)
     (C : SpatialCoefficients (Z := Z) S)

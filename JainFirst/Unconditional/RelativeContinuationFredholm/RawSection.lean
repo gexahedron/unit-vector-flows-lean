@@ -150,6 +150,7 @@ theorem stateOperator_ae (b : StripW1p δ planes 4) :
   S.spatialLinearization_ae C.background C.domain C.domain_open
     C.principal C.zeroth C.principal_smooth C.zeroth_smooth C.background_mem b
 
+omit [FiniteDimensional ℝ E] in
 /-- The actual completed derivative, with its precise state completion,
 is exactly the jet operator of these same coefficient fields. -/
 theorem exists_exactStateOperator :
