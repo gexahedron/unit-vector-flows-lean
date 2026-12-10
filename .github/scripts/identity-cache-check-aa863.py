@@ -78,7 +78,7 @@ def context():
             os.environ.get("GITHUB_REF") == "refs/heads/" + BRANCH, "Wrong helper repository/branch")
     workspace = Path(os.environ["GITHUB_WORKSPACE"])
     control = json.loads((workspace / "helper" / CONTROL).read_text())
-    require(control["schema"] == "identity-bounded-compiler-control-aa863/v6", "Wrong control schema")
+    require(control["schema"] == "identity-bounded-compiler-control-aa863/v7", "Wrong control schema")
     source = workspace / "source"
     require(subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=source, text=True).strip()
             == control["source_commit"], "Source commit differs")
@@ -89,12 +89,19 @@ def context():
             == control["proof"]["contribution_git_blob_sha"], "Contribution blob changed")
     require(json.loads(spec.read_text()) == control["proof"]["expected"], "Contribution scope changed")
     expected = control["proof"]["expected"]
-    require(len(expected["roots"]) == 19 and len(expected["audits"]) == 1,
-            "Reviewed owned inventory is not 19 roots plus one Audit")
+    require(len(expected["roots"]) == 15 and len(expected["audits"]) == 1,
+            "Reviewed owned inventory is not 15 roots plus one Audit")
+    verification = control["verification_files"]
+    require(control["proof"]["runtime_verifier"] in verification, "Verifier source is not pinned")
+    for name, record in verification.items():
+        path = source / name
+        require(sha(path) == record["sha256"] and
+                subprocess.check_output(["git", "hash-object", str(path)], cwd=source, text=True).strip()
+                == record["git_blob"], "Verification input changed: " + name)
     records = control["modules"]
     owned = set(expected["roots"] + expected["audits"])
     stages = control["warmup_stages"]
-    require([len(s["modules"]) for s in stages] == [5, 16, 8], "Bounded stages changed")
+    require([len(s["modules"]) for s in stages] == [5, 16, 8, 1, 1, 1, 1, 1, 1, 9], "Bounded stages changed")
     require(set(records) == owned | {m for s in stages for m in s["modules"]},
             "Module inventory differs")
     require(all(m.startswith("JainFirst.") and MODULE.fullmatch(m) for m in records),
@@ -129,6 +136,9 @@ def stable(control, source, hashes, identity, ci):
             == control["source_commit"], "Source HEAD changed")
     require(all(sha(source / name) == digest for name, digest in control["configuration_sha256"].items()),
             "Pinned configuration/controller changed")
+    require(all(sha(source / name) == record["sha256"]
+                for name, record in control["verification_files"].items()),
+            "Pinned runtime-verification input changed")
     require(all(sha(source.joinpath(*module.split(".")).with_suffix(".lean")) == digest
                 for module, digest in hashes.items()), "Reviewed source input changed")
     require(ci.identity(source) == identity, "Compiler/platform/configuration changed")
@@ -140,9 +150,10 @@ def main():
     state = output / "state"
     driver = [sys.executable, "tools/lean/local_ci.py", "--cache-dir", str(cache), "--state", str(state)]
     report = {
-        "schema": "identity-bounded-compiler-evidence-aa863/v6",
+        "schema": "identity-bounded-compiler-evidence-aa863/v7",
         "source_commit": control["source_commit"], "identity": identity,
         "source_sha256": hashes, "source_git_blobs": {m: r["git_blob"] for m, r in records.items()},
+        "verification_files": control["verification_files"],
         "requested_roots": expected["roots"], "requested_audits": expected["audits"],
         "status": "preflight", "acceptance": "none", "probes": [], "warmups": [],
         "owned_results": [], "started_unix": time.time()
@@ -246,9 +257,28 @@ def main():
             report["full_fresh"] = result
             had_failure |= result["exit_code"] != 0
             if result["exit_code"] == 0:
-                report["acceptance"] = "compiler-results-only-independent-audit-and-mathematical-review-required"
+                # This checks original runtime paths before the runner is torn down.
+                # It does not replace independent transcript or contract review.
+                run = Path(result["common_latest"]["run"])
+                require(run.parent == state / "runs" and run.is_dir(), "Unexpected fresh-run path")
+                verifier = source / control["proof"]["runtime_verifier"]
+                verification_output = output / "runtime-verifier.json"
+                verification_log = output / "runtime-verifier.log"
+                command = [sys.executable, str(verifier), "--repo", str(source),
+                           "--run", str(run), "--source-commit", control["source_commit"],
+                           "--output", str(verification_output)]
+                verify_code = logged(command, source, env, verification_log, 600)
+                stable(control, source, hashes, identity, ci)
+                report["runtime_verifier"] = {"command": command, "exit_code": verify_code,
+                    "log_sha256": sha(verification_log),
+                    "output_sha256": sha(verification_output) if verification_output.is_file() else None,
+                    "independent_acceptance": False}
+                had_failure |= verify_code != 0
+                report["acceptance"] = (
+                    "fresh-compiler-and-runtime-consistency-results; independent-audit-and-mathematical-review-required"
+                    if verify_code == 0 else "fresh-compiler-results-only; runtime-verification-failed")
         else:
-            report["full_fresh"] = {"status": "not-run", "reason": "Complete parent boundary and all 19 incremental owned roots are required"}
+            report["full_fresh"] = {"status": "not-run", "reason": "Complete parent boundary and all 15 incremental owned roots are required"}
             report["acceptance"] = "incremental-feedback-only-full-action-unchecked"
         report.update(status="compiler-failed" if had_failure else "guarded-checks-complete",
                       inputs_stable=True, exit_code=1 if had_failure else 0)

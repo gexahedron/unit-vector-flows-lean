@@ -18,12 +18,15 @@ import zipfile
 
 REPOSITORY = "gexahedron/unit-vector-flows-lean"
 BRANCH = "codex/identity-cache-transport-20261210-aa863"
-SOURCE = "193c60d08219743fc2ba860c5f354a3ea880b15f"
-DONOR_RUN = 48169698680
-DONOR_ARTIFACT = 16223281123
-DONOR_SOURCE = "8dff0128950400292d98f16e584be93e058ac31e"
-DONOR_BYTES = 3599096777
-DONOR_SHA = "c2d351c71d4fe6482ae076447b46f9e58688d7022c5d13c359dcbd321bcb581f"
+SOURCE = "926aef7c6c9e6d21f839f3ea452992e6cf49e163"
+DONOR_RUN = 48464064591
+DONOR_ARTIFACT = 16364940064
+DONOR_SOURCE = "193c60d08219743fc2ba860c5f354a3ea880b15f"
+DONOR_HELPER = "676a443ffa956315c089ea9ee7aa2ce52ee5dba7"
+DONOR_INNER_SHA = "1a76ea1f1d73b6a5bfbc4da70dd49f69fe4c9ba6a0c5ed038fe8c7bd3aff0251"
+DONOR_INNER_BYTES = 3607579585
+DONOR_BYTES = 3607579943
+DONOR_SHA = "ad3eb1cb812755e7649541979d64c5239bae600a32b7092849ccebedd3ee7bb3"
 COMPILER = "db7f559d05795e7af52e42bc966c90240a39dcb9712161c54c97afa546e20c00"
 ABI = "46bc52e7df9951794fac271d46a5013a"
 CONFIG = {
@@ -116,29 +119,51 @@ def artifact_names(value):
     return set()
 
 
-def prepare_donor(source, work, output):
+def prepare_donor(source, work, output, secondary=False):
+    # Two fixed, independently authenticated producers. Both supply dependency
+    # progress only; neither replaces fresh owned-root or audit acceptance.
+    donor = ({
+        "run": 48461501755, "artifact": 16364568147,
+        "source": "d053b6bc5f4c52ee5e78bf4da752a9b1a8f34231",
+        "head": "d053b6bc5f4c52ee5e78bf4da752a9b1a8f34231",
+        "branch": "main", "workflow": ".github/workflows/lean-ci.yml",
+        "conclusion": "success", "name": "lean-checkpoint-1",
+        "bytes": 2990459294,
+        "sha256": "13cc76862c53c0d40a496fa538ef4d797175e30855e54d64f3aa1d1675723d16",
+        "inner_bytes": 2990458936,
+        "inner_sha256": "4711ab7d43ebb82bf406e270dee6729a45a6c09bb47c69f66840088556a28951",
+    } if secondary else {
+        "run": DONOR_RUN, "artifact": DONOR_ARTIFACT, "source": DONOR_SOURCE,
+        "head": DONOR_HELPER, "branch": BRANCH,
+        "workflow": ".github/workflows/identity-cache-export-aa863.yml",
+        "conclusion": "failure", "name": "identity-cache-aa863-native-checkpoint-48464064591-1",
+        "bytes": DONOR_BYTES, "sha256": DONOR_SHA,
+        "inner_bytes": DONOR_INNER_BYTES, "inner_sha256": DONOR_INNER_SHA,
+    })
+    label = "main-donor" if secondary else "donor"
     endpoint = "repos/" + REPOSITORY
-    run = api(f"{endpoint}/actions/runs/{DONOR_RUN}/attempts/1")
-    expected_run = {"id": DONOR_RUN, "run_attempt": 1, "event": "push", "status": "completed",
-                    "conclusion": "success", "head_sha": DONOR_SOURCE, "head_branch": "main",
-                    "path": ".github/workflows/lean-ci.yml"}
+    run = api(f"{endpoint}/actions/runs/{donor['run']}/attempts/1")
+    expected_run = {"id": donor["run"], "run_attempt": 1, "event": "push", "status": "completed",
+                    "conclusion": donor["conclusion"], "head_sha": donor["head"],
+                    "head_branch": donor["branch"], "path": donor["workflow"]}
     require(all(run.get(k) == v for k, v in expected_run.items()), "Donor run identity/status changed")
     require(all(run.get(k, {}).get("full_name") == REPOSITORY for k in ("repository", "head_repository")),
             "Donor repository changed")
-    artifact = api(f"{endpoint}/actions/artifacts/{DONOR_ARTIFACT}")
-    expected_artifact = {"id": DONOR_ARTIFACT, "name": "lean-checkpoint-1", "expired": False,
-                         "size_in_bytes": DONOR_BYTES, "digest": "sha256:" + DONOR_SHA}
+    artifact = api(f"{endpoint}/actions/artifacts/{donor['artifact']}")
+    expected_artifact = {"id": donor["artifact"], "name": donor["name"], "expired": False,
+                         "size_in_bytes": donor["bytes"], "digest": "sha256:" + donor["sha256"]}
     require(all(artifact.get(k) == v for k, v in expected_artifact.items()), "Donor artifact metadata changed")
-    require(artifact.get("workflow_run", {}).get("id") == DONOR_RUN and
-            artifact.get("workflow_run", {}).get("head_sha") == DONOR_SOURCE, "Donor producer differs")
-    require(shutil.disk_usage(work).free >= 2 * DONOR_BYTES + 13 * GIB,
+    require(artifact.get("workflow_run", {}).get("id") == donor["run"] and
+            artifact.get("workflow_run", {}).get("head_sha") == donor["head"], "Donor producer differs")
+    require(shutil.disk_usage(work).free >= 2 * donor["bytes"] + 13 * GIB,
             "Insufficient disposable runner disk for the authenticated donor")
-    outer = work / "donor.zip"
+    outer = work / (label + ".zip")
     with outer.open("xb") as stream:
-        subprocess.run(["gh", "api", "--method", "GET", f"{endpoint}/actions/artifacts/{DONOR_ARTIFACT}/zip"],
+        subprocess.run(["gh", "api", "--method", "GET", f"{endpoint}/actions/artifacts/{donor['artifact']}/zip"],
                        stdout=stream, check=True, timeout=900)
-    require(outer.stat().st_size == DONOR_BYTES and sha(outer) == DONOR_SHA, "Donor ZIP integrity differs")
-    checkpoint = work / "checkpoint.tar.gz"
+    require(outer.stat().st_size == donor["bytes"] and sha(outer) == donor["sha256"],
+            "Donor ZIP integrity differs")
+    checkpoint = work / (label + "-checkpoint.tar.gz")
     with zipfile.ZipFile(outer) as archive:
         infos = archive.infolist()
         require(len(infos) == 2 and {i.filename for i in infos} == {"checkpoint.tar.gz", "checkpoint.sha256"},
@@ -147,14 +172,16 @@ def prepare_donor(source, work, output):
                     stat.S_IFMT(i.external_attr >> 16) in (0, stat.S_IFREG) for i in infos),
                 "Unexpected donor ZIP member type")
         require(archive.getinfo("checkpoint.sha256").file_size < 256 and
-                archive.getinfo("checkpoint.tar.gz").file_size < 8 * GIB, "Oversized donor member")
+                archive.getinfo("checkpoint.tar.gz").file_size == donor["inner_bytes"], "Wrong donor member size")
         fields = archive.read("checkpoint.sha256").decode("ascii").split()
         require(len(fields) == 2 and fields[1] == "checkpoint.tar.gz" and
                 re.fullmatch(r"[0-9a-f]{64}", fields[0]) is not None, "Invalid checkpoint checksum")
         with archive.open("checkpoint.tar.gz") as stream, checkpoint.open("xb") as target:
             shutil.copyfileobj(stream, target, 1024 * 1024)
     outer.unlink()
-    require(sha(checkpoint) == fields[0], "Checkpoint digest differs")
+    require(checkpoint.stat().st_size == donor["inner_bytes"] and
+            fields[0] == donor["inner_sha256"] and sha(checkpoint) == donor["inner_sha256"],
+            "Checkpoint size/digest differs from the authenticated producer")
     with tarfile.open(checkpoint, "r|gz") as archive:
         first = archive.next()
         require(first is not None and first.name == "checkpoint.json" and first.isfile() and
@@ -162,20 +189,25 @@ def prepare_donor(source, work, output):
         marker_bytes = archive.extractfile(first).read()
         marker = json.loads(marker_bytes)
     require(marker.get("schema") == "jain-lean-checkpoint-v1" and
-            marker.get("source_commit") == DONOR_SOURCE and marker.get("acceptance") == "cache-and-progress-only",
+            marker.get("source_commit") == donor["source"] and marker.get("acceptance") == "cache-and-progress-only",
             "Donor marker contract differs")
-    require(marker["producer"] == {"GITHUB_REPOSITORY": REPOSITORY, "GITHUB_RUN_ID": str(DONOR_RUN),
-            "GITHUB_RUN_ATTEMPT": "1", "GITHUB_EVENT_NAME": "push", "GITHUB_SHA": DONOR_SOURCE,
-            "GITHUB_WORKFLOW_SHA": DONOR_SOURCE}, "Donor marker producer differs")
+    require(marker["producer"] == {"GITHUB_REPOSITORY": REPOSITORY, "GITHUB_RUN_ID": str(donor["run"]),
+            "GITHUB_RUN_ATTEMPT": "1", "GITHUB_EVENT_NAME": "push", "GITHUB_SHA": donor["head"],
+            "GITHUB_WORKFLOW_SHA": donor["head"]}, "Donor marker producer differs")
     sys.path.insert(0, str(source / "tools/lean"))
     import ci
     identity = ci.identity(source)
     require(marker["identity"] == identity and identity["compiler_sha256"] == COMPILER and
             ci.abi_key(identity) == ABI, "Compiler/platform/configuration identity differs")
-    (output / "donor-checkpoint.json").write_bytes(marker_bytes)
-    write(output / "donor.json", {"run": expected_run, "artifact": expected_artifact,
-          "checkpoint_sha256": fields[0], "marker_sha256": hashlib.sha256(marker_bytes).hexdigest()})
+    (output / (label + "-checkpoint.json")).write_bytes(marker_bytes)
+    write(output / (label + ".json"), {"run": expected_run, "artifact": expected_artifact,
+          "checkpoint_sha256": fields[0], "checkpoint_bytes": checkpoint.stat().st_size,
+          "source_commit": donor["source"], "dependency_progress_only": True,
+          "prior_job_conclusion": donor["conclusion"],
+          "marker_sha256": hashlib.sha256(marker_bytes).hexdigest()})
     cache = work / "cache"
+    # The unchanged common restorer checks all member hashes and rejects any
+    # conflicting pre-existing destination before it modifies the cache.
     subprocess.run([sys.executable, "tools/lean/local_ci.py", "--cache-dir", str(cache),
                     "--state", str(work / "state"), "restore", str(checkpoint), "--sha256", fields[0]],
                    cwd=source, check=True, timeout=1200)
@@ -313,12 +345,17 @@ def main():
     work.mkdir(exist_ok=False)
     try:
         marker, cache = prepare_donor(source, work, output)
+        main_marker, main_cache = prepare_donor(source, work, output, secondary=True)
+        require(main_cache == cache and main_marker["identity"] == marker["identity"],
+                "Sequential donors do not share the exact cache ABI")
         subprocess.run(["lake", "--keep-toolchain", "env", "true"], cwd=source, check=True, timeout=1200)
         require(all(sha(source / name) == digest for name, digest in CONFIG.items()), "Dependency setup modified pins")
         if sys.argv[1:] == ["--restore-only"]:
             write(output / "restore-ready.json", {"source_commit": SOURCE, "abi_key": ABI,
                   "identity": marker["identity"], "donor_run": DONOR_RUN,
                   "donor_artifact": DONOR_ARTIFACT,
+                  "additional_donor": {"run": 48461501755, "artifact": 16364568147,
+                      "source": "d053b6bc5f4c52ee5e78bf4da752a9b1a8f34231"},
                   "acceptance": "authenticated cache restore only; no proof acceptance"})
             return
         require(not sys.argv[1:], "Unexpected exporter arguments")

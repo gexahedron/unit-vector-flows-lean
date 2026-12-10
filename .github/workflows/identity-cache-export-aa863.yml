@@ -35,13 +35,14 @@ jobs:
       - name: Check out the exact proof source
         uses: actions/checkout@v4
         with:
-          ref: 193c60d08219743fc2ba860c5f354a3ea880b15f
+          ref: 926aef7c6c9e6d21f839f3ea452992e6cf49e163
           path: source
           persist-credentials: false
           sparse-checkout: |
             JainFirst
             tools/lean
             ci/lean/contributions
+            docs/validation/relative-identity-aa86
       - name: Install and verify the official pinned compiler
         shell: bash
         run: |
@@ -56,7 +57,7 @@ jobs:
           tar --zstd -xf "$compiler_root/lean.tar.zst" -C "$compiler_root"
           rm "$compiler_root/lean.tar.zst"
           echo "$compiler_root/lean-4.36.0-linux/bin" >> "$GITHUB_PATH"
-      - name: Authenticate and restore the known native checkpoint
+      - name: Authenticate and restore both known native checkpoints
         id: restore
         env:
           GH_TOKEN: ${{ github.token }}
@@ -77,8 +78,34 @@ jobs:
         with:
           name: identity-cache-aa863-bounded-evidence-${{ github.run_id }}-${{ github.run_attempt }}
           path: |
-            identity-cache-aa863/proof-evidence/
+            identity-cache-aa863/proof-evidence/*.json
+            identity-cache-aa863/proof-evidence/*.log
+            identity-cache-aa863/proof-evidence/plans/*.json
+            identity-cache-aa863/proof-evidence/probes/*.log
+            identity-cache-aa863/proof-evidence/logs/*.log
+            identity-cache-aa863/proof-evidence/state/*.json
+            identity-cache-aa863/proof-evidence/state/runs/*/*.json
+            identity-cache-aa863/proof-evidence/state/runs/*/logs/*.log
+            identity-cache-aa863/proof-evidence/state/runs/*/strict/JainFirst/Pairwise/NativeRelativeContinuationSectionMovingAttachment.*
+            identity-cache-aa863/proof-evidence/state/runs/*/strict/JainFirst/Pairwise/NativeRelativeContinuationSectionMovingSelectedAttachment.*
+            identity-cache-aa863/proof-evidence/state/runs/*/strict/JainFirst/Unconditional/RelativeIdentityRegularity/Audit.*
+            identity-cache-aa863/proof-evidence/state/runs/*/strict/JainFirst/Unconditional/RelativeIdentityRegularity/CertifiedIdentity.*
+            identity-cache-aa863/proof-evidence/state/runs/*/strict/JainFirst/Unconditional/RelativeIdentityRegularity/CertifiedMovingIdentity.*
+            identity-cache-aa863/proof-evidence/state/runs/*/strict/JainFirst/Unconditional/RelativeIdentityRegularity/CertifiedTransfer.*
+            identity-cache-aa863/proof-evidence/state/runs/*/strict/JainFirst/Unconditional/RelativeIdentityRegularity/IdentityNative.*
+            identity-cache-aa863/proof-evidence/state/runs/*/strict/JainFirst/Unconditional/RelativeIdentityRegularity/MovingIdentity.*
+            identity-cache-aa863/proof-evidence/state/runs/*/strict/JainFirst/Unconditional/RelativeIdentityRegularity/ReferenceAdoption.*
+            identity-cache-aa863/proof-evidence/state/runs/*/strict/JainFirst/Unconditional/RelativeIdentityRegularity/ReferenceGauge.*
+            identity-cache-aa863/proof-evidence/state/runs/*/strict/JainFirst/Unconditional/RelativeIdentityRegularity/ReferenceGeometry.*
+            identity-cache-aa863/proof-evidence/state/runs/*/strict/JainFirst/Unconditional/RelativeIdentityRegularity/ReferenceMoving.*
+            identity-cache-aa863/proof-evidence/state/runs/*/strict/JainFirst/Unconditional/RelativeIdentityRegularity/ReferenceRadius.*
+            identity-cache-aa863/proof-evidence/state/runs/*/strict/JainFirst/Unconditional/RelativeIdentityRegularity/ReferenceReadout.*
+            identity-cache-aa863/proof-evidence/state/runs/*/strict/JainFirst/Unconditional/RelativeIdentityRegularity/SameTube.*
+            identity-cache-aa863/proof-evidence/state/runs/*/strict/JainFirst/Unconditional/RelativeIdentityRegularity/SelectedIdentityAdoption.*
             identity-cache-aa863/donor.json
+            identity-cache-aa863/donor-checkpoint.json
+            identity-cache-aa863/main-donor.json
+            identity-cache-aa863/main-donor-checkpoint.json
             identity-cache-aa863/restore-ready.json
             identity-cache-aa863/failure.json
           retention-days: 14

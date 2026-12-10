@@ -1,33 +1,83 @@
-# Identity-face bounded compiler helper
+# Identity bounded compiler helper: v7
 
-This helper belongs to verification-only PR #206. **Do not merge it.** It changes only its own workflow, scripts and control record; it does not modify mathematical sources or the common build controller.
+This verification-only helper belongs to draft PR #206 and must never be merged.
+The exact proof source is `926aef7c6c9e6d21f839f3ea452992e6cf49e163`.
+Its consolidated contribution contains fifteen implementation origins, 89 public
+heads and 13 expanded definitions, plus the exhaustive Audit root. Source
+publication and cache restoration do not accept the blueprint action.
 
-## Exact inputs
+## Two authenticated dependency donors
 
-The proof checkout is pinned to `193c60d08219743fc2ba860c5f354a3ea880b15f`. The contribution contains 19 implementation roots, one Audit, 105 public heads and 23 expanded contract definitions. The control record pins all 49 owned/dependency source blobs and their direct imports.
+The receiver first admits dependency progress from v6 helper run
+[48464064591](https://github.com/gexahedron/unit-vector-flows-lean/actions/runs/48464064591),
+attempt 1, helper commit `676a443ffa956315c089ea9ee7aa2ce52ee5dba7`,
+proof source `193c60d08219743fc2ba860c5f354a3ea880b15f`. That diagnostic job
+concluded **failure**. Its failed theorem checks are not relabeled as accepted.
 
-The authenticated baseline remains run 48169698680, artifact 16223281123, source 8dff0128950400292d98f16e584be93e058ac31e. Its ZIP SHA-256 is `c2d351c71d4fe6482ae076447b46f9e58688d7022c5d13c359dcbd321bcb581f`. The existing donor restorer checks the producer, full ZIP/inner hashes, compiler/platform/configuration identity and the complete standard checkpoint inventory before invoking the unchanged common restorer. A newer main run is not assumed compatible merely because its source configuration matches.
+- Artifact: `16364940064`, 3,607,579,943 ZIP bytes.
+- ZIP SHA256: `ad3eb1cb812755e7649541979d64c5239bae600a32b7092849ccebedd3ee7bb3`.
+- Inner checkpoint: 3,607,579,585 bytes.
+- Inner SHA256: `1a76ea1f1d73b6a5bfbc4da70dd49f69fe4c9ba6a0c5ed038fe8c7bd3aff0251`.
+
+It then admits the standard main checkpoint from successful run
+[48461501755](https://github.com/gexahedron/unit-vector-flows-lean/actions/runs/48461501755),
+attempt 1, source `d053b6bc5f4c52ee5e78bf4da752a9b1a8f34231`.
+
+- Artifact: `16364568147`, 2,990,459,294 ZIP bytes.
+- ZIP SHA256: `13cc76862c53c0d40a496fa538ef4d797175e30855e54d64f3aa1d1675723d16`.
+- Inner checkpoint: 2,990,458,936 bytes.
+- Inner SHA256: `4711ab7d43ebb82bf406e270dee6729a45a6c09bb47c69f66840088556a28951`.
+
+Each donor independently passes exact repository, run, workflow, branch, attempt,
+conclusion, artifact, outer and inner digest, marker source and producer checks.
+The official pinned Lean binary, platform, configuration and ABI must agree.
+Both restores call the unchanged common controller sequentially into the same
+native content-addressed cache. The controller authenticates the complete member
+inventory and rejects unequal existing destinations before cache mutation.
+Separate `donor` and `main-donor` markers and receipts retain both provenance
+chains. The second successful donor also supplies dependency progress only.
 
 ## Bounded compilation
 
-The helper first verifies each complete external import boundary with native Lake `--wfail --no-build`, using the ABI-specific cache directory. Only a passing boundary permits its explicit warmup stage:
+The control pins sixty exact source blobs and direct import lists: 44 explicitly
+allowed dependency roots, fifteen owned implementation roots, and Audit.
+The first dependency stages contain 5, 16 and 8 modules. Six independent parents
+then receive separate one-root stages before the nine-module accepted moving
+section supplier stage:
 
-| Stage | Allowed project modules |
-|---|---:|
-| Readout/radius parents | 5 |
-| Moving readout and gauge | 16 |
-| Relative section, including CompactCoefficients | 8 |
+- `SpatialStripClassicalEquation`
+- `SpatialRelativeWeakEquation`
+- `NativeRelativeContinuationSectionCompactReadout`
+- `NativeSelectedContinuationSectionMovingFrame`
+- `NativeSelectedContinuationSectionSelectedEndJets`
+- `NativeSelectedContinuationSectionTangents`
 
-The exact names and source blobs appear in `ci/cache-transport/identity-aa863.json`. No stage exceeds 20 modules. Every stage is planned with explicit `--module` arguments, without `--base` or `--all`, and built using unchanged `tools/lean/local_ci.py`, one worker and 6000 MiB per worker. Source/configuration checks surround every command. Failed or missing external boundaries skip that stage; compiler failures remain recorded while other independent checks continue.
+Every dependency stage requires a successful native `--no-build` check for
+**all** imports outside its exact allowlist. Every owned root requires its full
+direct import boundary to pass before its explicit one-root common plan/build.
+A failed boundary skips that stage/root; it never adds an outside dependency to
+the cold-build allowance. Independent later checks may continue after ordinary
+compiler failures. No base or whole-project selection is used.
 
-The 19 owned modules are then considered in dependency order. Each direct-import boundary must pass its own native no-build check before the common driver may compile that one module. This produces useful exact-source diagnostics when higher analytic parents remain unavailable. It does not assert that all owned roots or the action passed.
+Only a complete non-owned boundary and fifteen successful owned incremental
+checks allow the unchanged common `--fresh` run for exactly sixteen roots.
+After fresh success, the source-pinned read-only
+`verify_identity_evidence.py` runs immediately while original compiler, import
+and output paths still exist. The verifier checks the actual receipts and audit
+transcript. Its consistency report does not replace independent provenance,
+exhaustive audit, or original mathematical contract review.
 
-The full contribution fresh check runs only after all non-owned imports are qualified and all 19 incremental owned modules passed. It includes the original contribution’s Audit and unchanged exhaustive contract checks. Compiler evidence still requires independent mathematical and original-contract review before any action-status change.
+## Evidence and acceptance boundary
 
-## Evidence and cache preservation
+The helper uses narrow JSON/log and exact owned strict-output patterns. It
+excludes the common toolchain overlay and borrowed dependency output families.
+It preserves raw audit logs, all common receipts, strict owned output facets,
+runtime-verifier output, both full donor markers and restore provenance.
+The unchanged common checkpoint writer separately preserves native progress if
+sufficient disk remains.
 
-The workflow immediately uploads per-stage and per-root plans, source hashes, native probes, raw compiler logs and common-driver summaries after checking. It also uses the unchanged common checkpoint writer when free runner disk exceeds the native cache’s logical size by 1 GiB. That checkpoint is cache/progress only; its marker distinguishes the proof source commit from the helper workflow producer. Packing failure or insufficient space is reported separately.
-
-The old 143 transport chunks are not exported again. No local cache surviving an executor reset is assumed. Partial diagnostics and cache hits do not constitute full proof acceptance.
-
-Timeout handling sends SIGINT first so the unchanged common controller can run its cleanup for the separate Lake process group. A 30-second grace period precedes the final SIGKILL fallback. The helper itself changes no common controller code.
+Repository and Actions permissions remain read-only. The historical v6 feedback
+is a distinct nineteen-origin diagnostic scope. The current fifteen-origin
+action remains Open until its current fresh compiler evidence and independent
+reviews pass. No cache hit, helper job color, or runtime verifier changes that
+status by itself.
