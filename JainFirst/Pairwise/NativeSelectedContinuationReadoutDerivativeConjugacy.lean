@@ -27,6 +27,7 @@ open scoped BoundedContinuousFunction ContDiff ENNReal Manifold
 namespace JainFirst.Pairwise.NativeSelectedContinuationReadoutDraft
 
 open JainFirst.Floer JainFirst.Floer.V4 JainFirst.NativeInterface.V2
+open JainFirst.Analysis (HilbertParameters)
 open JainFirst.Unconditional.ContinuationData
 open JainFirst.Unconditional.ContinuationEndJets
 open JainFirst.Pairwise.NativeSelectedContinuationRegularity
