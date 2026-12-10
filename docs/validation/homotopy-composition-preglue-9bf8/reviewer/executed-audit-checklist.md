@@ -87,3 +87,6 @@ Review the complete emitted statements and contract bodies for the following rel
 A structurally valid Audit can still expose a wrong mathematical statement. Any such mismatch blocks acceptance and must be reported before a status change.
 
 The Application df127960 candidate additionally expands the literal original movingEndBrane body and imports its existing public continuationGaugeImage constructor. Its theorem statements and the 54-head inventory are unchanged; new current-recipe/fresh execution remains required. Source review: 4224e083f0fbe1b72d3d9e9928517ace0510bdbe. The checker code changes only its exact expectation-file pin for this revision; all 16 synthetic-test results and the fail-closed guard review remain applicable to the unchanged logic.
+
+
+The subsequent candidate bc60230c113b2c88cc644b4ee37a4ec546089d7f changes only the spelling of the original-height constant to its exact fully qualified NativeCylindricalOriginalEnds name. The same definition is present byte-for-byte at the accepted original regularity proof and at a328. Source review: ec6c643ae5425d3e590c1f2611232115cbc583ec. All source contracts, inventory and checker logic remain unchanged; this is a candidate pin refresh, not an execution or acceptance result.
