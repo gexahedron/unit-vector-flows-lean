@@ -1,6 +1,6 @@
 # Labyrinth status
 
-Generated 2026-12-10T07:37:36Z by `labyrinth/lab.py build`. Do not edit by hand.
+Generated 2026-12-10T08:28:56Z by `labyrinth/lab.py build`. Do not edit by hand.
 
 ## The frontier
 
@@ -10,11 +10,12 @@ Generated 2026-12-10T07:37:36Z by `labyrinth/lab.py build`. Do not edit by hand.
 | Reviewed eight-cut pass; not proof-completion percentage | 156 | 2 | 0 | 0 | 0 | 154 | 1.3% | lower_proved 8, upper 155, upper_kind baseline Open-action count |
 | Second eight-cut pass; not proof-completion percentage | 147 | 2 | 0 | 0 | 0 | 145 | 1.4% | lower_proved 8, upper 146, upper_kind this pass baseline Open-action count |
 | Initial-choice pass;2 Open and1 Conditional removed; not proof-completion percentage | 137 | 2 | 0 | 0 | 0 | 135 | 1.5% | lower_proved 2, upper 136, upper_kind this pass baseline Open-action count |
+| Same-class weight pass; not proof-completion percentage | 135 | 2 | 0 | 0 | 0 | 133 | 1.5% | lower_proved 2, upper 134, upper_kind this pass baseline Open-action count |
 
 ## Conjectures (0)
 
 
-## Open doors (questions) (8)
+## Open doors (questions) (9)
 
 - **Same-threshold disc consequences** [`q.disc-consequences`, open] Can the supplied class identity and existing native APIs eliminate further index, energy, stationarity or inverse intermediates without changing the same physical family?
 - **Exact homotopy topology and index** [`q.parameter-topology`, open] Can existing same-H derivative, native collar and classwise parity APIs eliminate duplicated homotopy constructions while retaining state Fredholmness, all-sequence convergence and tagged ends?
@@ -24,6 +25,7 @@ Generated 2026-12-10T07:37:36Z by `labyrinth/lab.py build`. Do not edit by hand.
 - **Exhaustive qualification of the broader moving-label origins** [`q.coefficient-qualification`, resolved by independently accepted PR182 on main] The old Geometry/NativeView-only evidence was insufficient. PR182 at main 7dc2df90 adds the original-family contract and exhaustive owned audit, and the original moving-track-label action is now Formalized. This source/acceptance is preserved exactly; no replay or promotion on the older incomplete evidence is claimed.
 - **Prune the stronger uniform-node inverse only with unchanged normalization coverage** [`q.fixed-node-inverse`, open] The correction route fixes node assignments, but pruning the stronger inverse requires coverage into that same assignment and preserving the original norm/representative/source identification. A normalized inverse in the prohibited unsubtracted norm row still implies its forbidden full inverse.
 - **Countable chart cover after explicit joint native openness** [`q.chart-neighborhoods`, open] The original carrier is second countable and Lindelof. The remaining gate is that the same joint charts own open neighborhoods in its native subtype topology, rather than a setwise zero correspondence.
+- **Proper-ray replacement with exact native attachments** [`q.proper-ray-native`, open; zero active-graph credit] The independently reviewed topological construction gives a proper injective ray with exact tail images and cofinal pointwise readout. Can it replace the three physical-injectivity requirements after paying raw disc convergence ordering, ordinary quotient/exclusion and joint-H native chart/readback adapters? Prospective saving is at most two Open actions minus additional adapters. Original physical-parameter injectivity is not proved.
 
 ## Hunches (speculation, not claims) (0)
 
@@ -33,11 +35,8 @@ Generated 2026-12-10T07:37:36Z by `labyrinth/lab.py build`. Do not edit by hand.
 - **Old one-sided-retract replacement still adds three geometric gaps** [`d.global-route`, no demonstrated net decrease] Current accepted progress does not supply the actual outgoing native attachment, counted endpoint regularity and independent weighted retract. Removing three old Open actions still adds three obligations before further source gaps.
 - **Nonuniform Newton alone does not give uniform coverage uniqueness** [`d.nonuniform-coverage`, refuted as a general implication] For epsilon=t^8, f_t(x)=t*x-x^2-t^4 has inverse-centre norm1/t, uniform quadratic remainder and M^2*sqrt(epsilon)=t^2→0, yet two positive roots in(0,t). Both roots tend to0. Thus these estimates alone cannot give one fixed value tolerance selecting the Newton branch.
 
-## Recent events (27 total)
+## Recent events (30 total)
 
-- 2026-12-10T05:07 · reviewed · Independent algebra referee accepts four same-datum finite-count corollary cuts; exact hSquare stays Conditional on Open curvature.
-- 2026-12-10T05:07 · modified · Applied eight reviewed removals:155→147Open, zero new actions;771nodes/2122arrows. Original builder passes; all prior surviving prerequisites retained.
-- 2026-12-10T05:07 · answered · Old replacement route still has no demonstrated net decrease after all three native attachment gaps.
 - 2026-12-10T05:07 · question · Class-to-energy route has an actual invariant/physical area bridge but still owes matched-chain energy-defect, endpoint-clock telescoping and DCT adapters.
 - 2026-12-10T05:07 · monitor · PR185 actual successful artifact reconciled; independent acceptance remains pending and is excluded from this simplification batch.
 - 2026-12-10T05:14 · reviewed · Independent preservation PASS for the eight-cut snapshot: all 771 surviving node trees / 2105 shared edge trees and 11,166 protected files retained. Current-main PR199 integrated separately with exact native proof record; combined 615/146/10.
@@ -60,3 +59,6 @@ Generated 2026-12-10T07:37:36Z by `labyrinth/lab.py build`. Do not edit by hand.
 - 2026-12-10T07:13 · reviewed · PR185 merged26c3ec3e after32 independent original-contract/actual-Linux checks; complete original artifacts durable. Same initial tuple and source/configuration preserved; no active blueprint promotion yet.
 - 2026-12-10T07:30 · reviewed · PR162 accepted15groups and merged d855 after initial law26c. Final-mode source-gated reduction original builder passes761nodes2038arrows618/134/9:two fewerOpen,one fewerConditional,no newaction. Criticalcap retained before sameinitialcall; final preservation underway.
 - 2026-12-10T07:37 · reviewed · Final initial-choice reduction PASS26/26:761nodes2038arrows618/134/9,3157sourcepins/11317protectedfiles,exactfrozen geometry and oldancestorrelations; no newaction/unpaidadapter. Two fewerOpen,one fewerConditional after separate proof acceptances.
+- 2026-12-10T08:28 · reviewed · Sole user-authorized Astra consultation completed;33 source hashes verified. Independent source referee establishes exact two boundary-weight cuts. No further consultation authorized.
+- 2026-12-10T08:28 · modified · Boundary-weight reduction PASS27/27:751nodes2008arrows610/132/9. Two duplicate Open and eight unused completed records retire; no new action/status promotion;3157 source pins,11237 protected production/proof-record files and exact frozen objects preserved.
+- 2026-12-10T08:28 · question · Proper-ray mathematics independently reviewed, but exact native ordering/readback adapters remain unpaid. Base-breaking and weighted-parity wrappers remain uncompiled; small-energy still needs moving-boundary half-chart control. Zero cut credit for all four prospective routes.
