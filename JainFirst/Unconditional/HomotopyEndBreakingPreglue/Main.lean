@@ -65,9 +65,12 @@ theorem lowerTrack_negative_tail (forward : Bool) {T : ℝ} (hT : 0 ≤ T)
       movingLowerTrack G edge hRef upper hUpper W a forward chordStart := by
   rcases hc with rfl | ⟨r, hr, rfl⟩
   · exact lowerTrack_chordStart G edge hRef upper hUpper W a forward T
-  · unfold lowerTrack movingLowerTrack profile movingProfile
-    rw [compactClock_stripParameter, clock_negative_tail hT hr,
-      movingBoundaryClock_chordStart]
+  · have hclock :
+        JainFirst.Unconditional.ContinuationData.movingBoundaryClock forward chordStart =
+          (if forward then 0 else 1) :=
+      JainFirst.Pairwise.NativeCylindricalSelectedComparison.movingBoundaryClock_chordStart forward
+    unfold lowerTrack movingLowerTrack profile movingProfile
+    rw [compactClock_stripParameter, clock_negative_tail hT hr, hclock]
     cases forward <;> simp
 
 omit [Fintype V] in
@@ -79,9 +82,12 @@ theorem lowerTrack_positive_tail (forward : Bool) {T : ℝ} (hT : 0 ≤ T)
       movingLowerTrack G edge hRef upper hUpper W a forward chordStart := by
   rcases hc with rfl | ⟨r, hr, rfl⟩
   · exact lowerTrack_chordFinish G edge hRef upper hUpper W a forward T
-  · unfold lowerTrack movingLowerTrack profile movingProfile
-    rw [compactClock_stripParameter, clock_positive_tail hT hr,
-      movingBoundaryClock_chordStart]
+  · have hclock :
+        JainFirst.Unconditional.ContinuationData.movingBoundaryClock forward chordStart =
+          (if forward then 0 else 1) :=
+      JainFirst.Pairwise.NativeCylindricalSelectedComparison.movingBoundaryClock_chordStart forward
+    unfold lowerTrack movingLowerTrack profile movingProfile
+    rw [compactClock_stripParameter, clock_positive_tail hT hr, hclock]
     cases forward <;> simp
 
 end Tracks
@@ -111,6 +117,7 @@ local notation "HomotopyTrack" => lowerTrack G edge hRef Up hUp WB a
 variable (s : Finset E) (p b : Λ) (forward : Bool)
 
 local notation "A" => retainedData hQ W p s b
+set_option quotPrecheck false in
 local notation "L₁" => (upperBrane edge hρ s).support
 
 variable
