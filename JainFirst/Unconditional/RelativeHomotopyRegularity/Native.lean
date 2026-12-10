@@ -58,6 +58,7 @@ structure NativeRepresentation (n : N) where
 
 variable {X Y E T F U physicalMap nativeNeck nativeParameter nativeMap nativeOperator}
 
+omit [NormedAddCommGroup P] [NormedSpace ℝ P] in
 /-- Every exact representation transfers the selected chart derivative
 to the same native operator. No new chart or regularity predicate is chosen. -/
 theorem NativeRepresentation.surjective_of_positiveRegularParameter

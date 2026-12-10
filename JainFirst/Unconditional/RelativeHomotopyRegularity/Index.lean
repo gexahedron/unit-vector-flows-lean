@@ -48,8 +48,8 @@ direction is removed and no independence of the new column is assumed. -/
 theorem geometricExtension_index (A : X →L[ℝ] Y) (B : G →L[ℝ] Y)
     (hA : A.IsFredholm) :
     (A.coprod B).index = A.index + (finrank ℝ G : ℤ) := by
-  letI : FiniteDimensional ℝ A.ker := hA.finite_ker
-  letI : FiniteDimensional ℝ (Y ⧸ A.range) := hA.finite_coker
+  let : FiniteDimensional ℝ A.ker := hA.finite_ker
+  let : FiniteDimensional ℝ (Y ⧸ A.range) := hA.finite_coker
   exact A.index_coprod B
 
 /-- Surjectivity of the actual geometric extension bounds the original
@@ -153,7 +153,7 @@ theorem differentiableAt_fixedRelativeParameter
     (hF : DifferentiableAt ℝ F (q.1, (q.2, c))) :
     DifferentiableAt ℝ (fun z : X × ℝ ↦ F (z.1, (z.2, c))) q :=
   hF.comp q (differentiableAt_fst.prodMk
-    (differentiableAt_snd.prodMk differentiableAt_const))
+    (differentiableAt_snd.prodMk (differentiableAt_const c)))
 
 /-- At the same relative parameter, the actual state-plus-neck derivative
 is Fredholm whenever its original state block is Fredholm. -/

@@ -68,3 +68,35 @@ remain necessary before acceptance or merge.
 
 No blueprint status, dependency, manuscript text, pinned compiler/controller,
 or existing mathematical source was changed.
+
+## Concrete moving-family attachment added after the initial checkpoint
+
+Original.lean now fixes the actual graph/end selection, original retained
+cylindrical member, two opposite comparison families and their fixed selected
+members, original weight, literal moving lower track, fixed upper brane, and
+both full Hamiltonian chord paths. Its section is defined by the original
+spatialRelativeSection and its physical map by relativeMovingTube.
+
+The original chart record includes full ends, full sides, and exact lower/upper
+tangent-plane equivalences. These clauses are essential: tube/PDE coefficient
+readback by itself would permit an unphysical trace source. The corrected
+record follows the original native-chart convention. Smoothness and the
+completed zero equation are derived from the existing physical realization.
+
+Aggregate.lean derives residual regularity for each supplied original moving
+problem and then intersects those residual sets before choosing ONE common
+pair of Hilbert parameters. Problems may vary over stages, directions and
+full ordered chord pairs while the graph, cylindrical selection and weight
+are retained. The final theorem does not assume residuality as an input.
+
+The concrete input packets still require native Fredholmness, universal
+surjectivity, a countable positive-neck cover, and identity state regularity.
+Completeness of the supplied required-problem family remains geometric input.
+Compact fixed-boundary comparisons are outside this moving-family adapter.
+The full original blueprint action remains Open.
+
+The expanded audit covers six implementation origins, 45 theorem heads,
+nine critical definition bodies, and four structure types with their complete
+constructors (62 required public heads total), including explicit elaborated
+types and the corrected boundary/trace chart contract. Executable validation
+of the concrete attachment and expanded audit is pending.

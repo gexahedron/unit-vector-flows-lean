@@ -74,6 +74,8 @@ variable {ι : Type*} [Countable ι] {X Y : ι → Type*} {P : Type*}
   (hTotalOnto : ∀ j z, z ∈ U j → 0 < z.1.2 → F j z = 0 →
     Surjective (fderiv ℝ (F j) z))
 
+include hSmooth hFredholm hTotalOnto
+
 /-- The parameters regular at all positive-neck zeros of all the
 original sections form a residual set. The analytic hypotheses are
 required only at positive-neck zeros, and allow arbitrary Fredholm index. -/
@@ -108,8 +110,7 @@ theorem exists_positiveRegularParameter_mem_open
     {V : Set P} (hV : IsOpen V) (hne : V.Nonempty) :
     ∃ c ∈ V, PositiveRegularParameter F U c := by
   obtain ⟨c, hc, hcV⟩ :=
-    (dense_positiveRegularParameters F U hSmooth hFredholm hTotalOnto).
-      exists_mem_open hV hne
+    (dense_positiveRegularParameters F U hSmooth hFredholm hTotalOnto).exists_mem_open hV hne
   exact ⟨c, hcV, hc⟩
 
 /-- The one common parameter can be selected in an arbitrarily small
@@ -206,6 +207,8 @@ variable {ι : Type*} [Countable ι] {X Y : ι → Type*} {P : Type*}
   (hIdentityOnto : ∀ j (x : X j) c, ((x, 0), c) ∈ U j →
     F j ((x, 0), c) = 0 →
     Surjective (fderiv ℝ (fun y : X j ↦ F j ((y, 0), c)) x))
+
+include hSmooth hFredholm hTotalOnto hIdentitySmooth hIdentityOnto
 
 /-- The same selection is residual for every original nonnegative-neck
 zero. Identity-face state regularity replaces the vanishing relative
