@@ -79,7 +79,24 @@ Partial diagnostics, cache restoration, a green helper job or a successful runti
 
 ## First-run metadata
 
-The cache owner is monitoring initial Actions indexing. At the time this document is first published, this reviewer has not yet verified a run ID for helper `1bafec5712a6074fa3ae9e6a49c12112fb463d0b`. A separate update will bind the first actual run and attempt once available; no successful execution is asserted here.
+The reviewer independently queried the exact run-attempt endpoint and its attempt-specific job list:
+
+| Field | Verified value |
+| --- | --- |
+| Run | [48471044711](https://github.com/gexahedron/unit-vector-flows-lean/actions/runs/48471044711) |
+| Attempt / run number | `1 / 7` |
+| Event | `push` |
+| Helper head | `1bafec5712a6074fa3ae9e6a49c12112fb463d0b` |
+| Branch | `codex/identity-cache-transport-20261210-aa863` |
+| Workflow | `.github/workflows/identity-cache-export-aa863.yml` |
+| Repository and head repository | `gexahedron/unit-vector-flows-lean` |
+| Job | [148895032918 — bounded-check](https://github.com/gexahedron/unit-vector-flows-lean/actions/runs/48471044711/job/148895032918) |
+| Run created | `2026-12-10T04:19:08Z` |
+| Job started | `2026-12-10T04:20:42Z` |
+
+At this metadata observation, the run and job were `in_progress`, their conclusions were null, and the job was authenticating/restoring the two native checkpoints. The exact helper checkout, proof-source checkout and pinned-compiler setup steps had completed successfully. The job list contained exactly this one attempt-1 job, bound to the same helper head. No owned compiler result, fresh result, audit transcript or acceptance is asserted by this initial run binding.
+
+Endpoints: `/actions/runs/48471044711/attempts/1` and `/actions/runs/48471044711/attempts/1/jobs`. The proof source remains fixed by the independently verified workflow and control, rather than inferred from the helper's own head SHA.
 
 ## Review boundary
 
