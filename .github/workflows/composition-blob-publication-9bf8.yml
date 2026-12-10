@@ -1,0 +1,41 @@
+name: Composition artifact blobs 9bf8
+
+on:
+  push:
+    branches: [codex/composition-publication-9bf8]
+    paths:
+      - '.github/workflows/composition-blob-publication-9bf8.yml'
+      - 'tools/lean/composition_blob_publication_9bf8/**'
+      - 'ci/lean/publication/composition-preglue-9bf8-target.json'
+      - 'ci/lean/publication/composition-preglue-9bf8-manifest.json'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: composition-publication-9bf8
+  cancel-in-progress: false
+
+jobs:
+  blobs:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Check bounded blob transport integrity
+        run: python3 tools/lean/composition_blob_publication_9bf8/test_publish.py
+      - name: Create only reviewed unreferenced Git blobs
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 tools/lean/composition_blob_publication_9bf8/publish.py
+      - name: Preserve the small transport-only receipt
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: composition-publication-blobs-9bf8-${{ github.run_attempt }}
+          path: .composition-publication-9bf8/receipt/
+          if-no-files-found: warn
+          compression-level: 6
+          retention-days: 14

@@ -1,0 +1,42 @@
+{
+  "schema": "composition-blob-publication-independent-source-review/v1",
+  "scope": "Disabled transport-template source, documentation and offline-test-receipt review only; no launch, real-payload approval or proof/publication acceptance",
+  "reviewed_blobs": {
+    "publisher": "77b33367a173a747eef8296c1c6f177d4bfa8528",
+    "tests": "567c8bb8a7d4a30fd3a5f09c92d4cbbc9197e00e",
+    "readme": "2fe1a84718946a1602ca1b053b55230cc1163355",
+    "workflow": "9c04b946c8190d8aaf4ca846b8008457b0a951da",
+    "disabled_configuration": "98a23f40b78092d00ed45868001911c9911ce31e",
+    "empty_manifest": "495527c5d8acfd1715df6dffeb4f3bb3c0783acb",
+    "offline_test_log": "91513a61ea2adaef2dffc1f08c068aadd40f55ca",
+    "offline_test_receipt": "e15464c636cf4acda48865d2c0f74b203a5b182a"
+  },
+  "own_pins_independently_recomputed": {
+    "tools/lean/composition_blob_publication_9bf8/publish.py": "e73726074f915ce55f7c94a1c186a9d8f3acf61d8265f7afef07eabe6037d879",
+    "tools/lean/composition_blob_publication_9bf8/test_publish.py": "f71237de13c61ef3aa76ace5a1f0fb215e57a66bc3091283a67a7d44462065ad",
+    ".github/workflows/composition-blob-publication-9bf8.yml": "b765a39465ef5f64652f4c9728146077f68767b7d04ffe1f72f62f6ee6ffe627"
+  },
+  "manifest_sha256_independently_recomputed": "2b1e5e9d559e4f7916781d3f5ee31693ee8240d3f34c8640177850a18dc24b18",
+  "protected_controls_unchanged": {
+    "tools/lean/ci.py": "8acf5bb0d143e712ac10061b4020c562c4ace0e749f4c41df753af29580335be",
+    "tools/lean/lean_gate.py": "83bc9b2addcfe870bc211e0727cc0b376c7d6cdfa4e7a26ea908e1b41579bd3e",
+    ".github/workflows/lean-ci.yml": "1542a6e5d6c66604f68164a226d06d3a0d37bf5fd19b044fd85ef8c7edf7f27d"
+  },
+  "findings": [
+    "Configuration is disabled and the empty manifest cannot pass payload validation.",
+    "The dedicated push branch, exact repository/workflow/checkout, committed controls and complete manifest identity are checked before transport.",
+    "Only fixed same-repository Git-blob GET/POST endpoints exist; redirects and ref/tree/commit operations are rejected.",
+    "All chunks, the complete gzip bundle and every exact regular-file payload pass bounded size/hash/type/membership validation before the first POST.",
+    "Six exact blueprint/history paths plus the owned documentation prefix are allowed; canonical paths only, no .lean suffix, no functional tools/workflow paths, and no extraction to archive-supplied paths.",
+    "Each staged file is rehashed before its POST; partial creation can leave only already verified unreferenced blobs with an incomplete progress receipt.",
+    "No Lean compiler, cache, source ref, tree or commit operation is present. contents:write is used solely for blob creation within the user's authorized repository operation."
+  ],
+  "test_review": {
+    "reported_count": 8,
+    "reported_exit": 0,
+    "source_and_log_read": true,
+    "independently_rerun": false,
+    "assessment": "Eight focused offline tests cover the concrete success/corruption/path/type/duplicate/archive/staging/disabled/API-scope boundaries without external network calls."
+  },
+  "finding": "No material integrity or scope defect found in the disabled template. The real exact chunk/file manifest and payload remain subject to independent review and the coordinator's final proof/evidence acceptance before launch; active metadata publication is still a separate root-controlled action."
+}
