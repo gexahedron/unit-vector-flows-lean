@@ -22,7 +22,7 @@ import sys
 ROOT = Path(__file__).resolve().parents[3]
 ACTION = "continuation-homotopies--parameter-small-energy"
 PROOF_SOURCE = "0993efcbd2c0ee1918477c676b6c6db4fd7bb5b6"
-BRANCH = "codex/homotopy-small-energy-20261210-f15f"
+BRANCH = "codex/homotopy-small-energy-render-20261210-f15f"
 PACKET = "docs/validation/continuation-homotopy-small-energy-f15f/accepted-s2"
 REVIEW_KEY = "continuationHomotopySmallEnergyF15f"
 BUILDER_BLOB = "ab5c36853cf263b5d3e3b8d00fbec0909bb3b6f7"
@@ -32,7 +32,8 @@ GENERATED = ("blueprint/index.html", "blueprint/dependency_graph.svg",
 PROTECTED = ("blueprint/build.py", "blueprint/organized_layout.py",
              "blueprint/template.html", "blueprint/archive_template.html",
              "blueprint/frozen.json", "blueprint/frozen_layout.json",
-             "blueprint/frozen.lock.json", "blueprint/layout_areas.json")
+             "blueprint/frozen.lock.json", "blueprint/layout_areas.json",
+             ".github/workflows/lean-ci.yml")
 
 
 def require(condition, message):
@@ -102,10 +103,24 @@ def main():
     records = accepted["source_files"]
     require(len(records) == 31 and len({r["path"] for r in records}) == 31,
             "Incomplete accepted source/control inventory")
+    require(sum("verification_path" in r for r in records) == 1,
+            "Exactly the historical producer workflow must have a verification path")
     for record in records:
-        raw = read(record["path"])
+        verification_path = record.get("verification_path", record["path"])
+        if "verification_path" in record:
+            require(record["path"] == ".github/workflows/lean-ci.yml" and
+                    verification_path == PACKET + "/producer/lean-ci.yml",
+                    "Unexpected historical source relocation")
+        raw = read(verification_path)
         require(len(raw) == record["bytes"] and sha(raw) == record["sha256"] and
                 blob(raw) == record["git_blob_sha1"], "Accepted input changed: " + record["path"])
+    controls = accepted["publication_control_files"]
+    require(len(controls) == 1 and controls[0]["path"] == ".github/workflows/lean-ci.yml",
+            "Unexpected publication workflow binding")
+    control = controls[0]
+    current_workflow = read(control["path"])
+    require(len(current_workflow) == control["bytes"] and sha(current_workflow) == control["sha256"]
+            and blob(current_workflow) == control["git_blob_sha1"], "Publication workflow changed")
     for review in accepted["reviews"]:
         require(sha(read(review["path"])) == review["sha256"],
                 "Independent review changed: " + review["path"])
@@ -156,7 +171,7 @@ def main():
     restored_references = json.loads(json.dumps(references))
     restored_references["nodes"][ACTION] = old_references["nodes"][ACTION]
     require(restored_references == old_references, "Peer mathematical references changed")
-    input_hashes = {r["path"]: r["sha256"] for r in records}
+    input_hashes = {r.get("verification_path", r["path"]): r["sha256"] for r in records}
     input_hashes.update(protected)
     for name in (acceptance_path, "blueprint/milestones.json", "blueprint/atomic/catalogue.json",
                  source_audit_path, references_path, "blueprint/atomic/manifest.json"):

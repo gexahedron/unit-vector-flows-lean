@@ -1,0 +1,85 @@
+name: Preserve accepted homotopy objects without ref writes
+
+on:
+  push:
+    branches: [codex/homotopy-small-energy-evidence-upload-20261210-f15f]
+    paths:
+      - '.github/workflows/homotopy-small-energy-object-upload-f15f.yml'
+      - 'docs/validation/continuation-homotopy-small-energy-f15f/prepare_exact_objects_f15f.py'
+      - 'docs/validation/continuation-homotopy-small-energy-f15f/publish_unreferenced_blobs_f15f.py'
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: homotopy-small-energy-object-upload-f15f-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  prepare-approved-objects:
+    if: github.repository == 'gexahedron/unit-vector-flows-lean'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Check reviewed helper syntax
+        run: |
+          python3 -m py_compile docs/validation/continuation-homotopy-small-energy-f15f/prepare_exact_objects_f15f.py
+          python3 -m py_compile docs/validation/continuation-homotopy-small-energy-f15f/publish_unreferenced_blobs_f15f.py
+      - name: Recover immutable evidence and reproduce exact accepted metadata
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 docs/validation/continuation-homotopy-small-energy-f15f/prepare_exact_objects_f15f.py
+      - name: Preserve the seven hash-pinned object inputs
+        uses: actions/upload-artifact@v4
+        with:
+          name: homotopy-approved-object-inputs-f15f-${{ github.run_id }}-${{ github.run_attempt }}
+          path: .homotopy-approved-objects/
+          include-hidden-files: true
+          compression-level: 0
+          retention-days: 30
+          if-no-files-found: error
+
+  upload-unreferenced-blobs:
+    needs: prepare-approved-objects
+    if: github.repository == 'gexahedron/unit-vector-flows-lean' && needs.prepare-approved-objects.result == 'success'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: homotopy-approved-object-inputs-f15f-${{ github.run_id }}-${{ github.run_attempt }}
+          path: .homotopy-upload-inputs
+      - name: Transfer exact approved bytes to unreferenced blobs only
+        id: upload
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 docs/validation/continuation-homotopy-small-energy-f15f/publish_unreferenced_blobs_f15f.py evidence .homotopy-upload-inputs .homotopy-blob-transport
+      - name: Preserve the complete byte-bound Git blob map
+        if: steps.upload.outcome == 'success'
+        uses: actions/upload-artifact@v4
+        with:
+          name: homotopy-unreferenced-blob-map-f15f-${{ github.run_id }}-${{ github.run_attempt }}
+          path: .homotopy-blob-transport/
+          include-hidden-files: true
+          compression-level: 0
+          retention-days: 30
+          if-no-files-found: error
