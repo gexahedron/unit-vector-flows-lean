@@ -1,0 +1,61 @@
+name: Verify exact ee4 retained Fredholm evidence 23c584 (DISABLED TEMPLATE)
+
+# Kept outside .github/workflows. Do not copy/enable before receiver and exact
+# successful provider/request review. Run/source identity is fixed; final artifact
+# and checkpoint identifiers remain unbound and the request stays enabled=false.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  verify:
+    if: ${{ false }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 71d1fd1908b7bf43f1a62e7490214b4e7a751be0
+          persist-credentials: false
+          fetch-depth: 1
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            tools/lean/relative_parameter_fredholm_evidence_23c584.py
+            tools/lean/test_relative_parameter_fredholm_evidence_23c584.py
+            docs/validation/relative-continuation-fredholm-23c584/evidence-preparation/
+      - name: Verify the exact disabled request and reviewed receiver bytes
+        run: |
+          python3 - <<'PY'
+          import hashlib
+          from pathlib import Path
+          expected = {
+              "tools/lean/relative_parameter_fredholm_evidence_23c584.py": "2ab38b8fd89c7607b6220e8f668043d2735bd52d8f39296e2412c798afb519d2",
+              "tools/lean/test_relative_parameter_fredholm_evidence_23c584.py": "15023744abb81365b4a49b1e2403aa83ccb349ddc30867b6ca99b36c612e2230",
+              "docs/validation/relative-continuation-fredholm-23c584/evidence-preparation/current-ee4da968/expected-43-root-audit-heads.json": "075cb4a38ae9b0ec838a2c014970ac158b5d75b1db7307aec05dc047c962d7e7",
+              "docs/validation/relative-continuation-fredholm-23c584/evidence-preparation/current-ee4da968/verification-request.pending.json": "5e814804640316ea110ac1b87408c773ba16ba58df1d415979d04191ee389942"
+          }
+          for path, digest in expected.items():
+              assert hashlib.sha256(Path(path).read_bytes()).hexdigest() == digest, path
+          PY
+      - name: Check focused parser and provenance rejection cases
+        run: python3 -m unittest discover -s tools/lean -p 'test_relative_parameter_fredholm_evidence_23c584.py' -v
+      - name: Verify the reviewed exact successful artifact (disabled request)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: >-
+          python3 tools/lean/relative_parameter_fredholm_evidence_23c584.py
+          --request docs/validation/relative-continuation-fredholm-23c584/evidence-preparation/current-ee4da968/verification-request.pending.json
+          --output "${{ runner.temp }}/relative-parameter-fredholm-evidence"
+      - name: Preserve complete records and bounded diagnostics separately
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: relative-parameter-fredholm-evidence-23c584-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/relative-parameter-fredholm-evidence
+          compression-level: 6
+          retention-days: 14
+          if-no-files-found: error
