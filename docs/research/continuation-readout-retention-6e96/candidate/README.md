@@ -182,3 +182,17 @@ The two early constructor status comments use ordinary block comments so
 that the remaining imports stay inside Lean’s import header. This correction
 changes no theorem statement or proof. The provenance file records the updated
 source hashes. The full sliced-inverse action remains Open.
+
+## Completed-equivalence extension (still uncompiled)
+
+The candidate now also contains `NativeSelectedContinuationReadoutCompletedEquiv.lean`.
+It constructs both bounded fibre maps and the actual completed source and target
+equivalences from the same two retained readouts, original states, physical solution,
+and original end jets. It derives all value and first-jet bounds, preserves both
+trace planes, and retains the complete three-slot weighted source action.
+
+The extension compares two charts of one whole continuation component. It does
+not prove derivative conjugacy, a collar-only preglue comparison, a neck-uniform
+bound, or the sliced inverse. The six-file base and this extension have separate
+independent source reviews in this directory. They remain uncompiled research;
+no compiler acceptance or blueprint-status change is implied.
