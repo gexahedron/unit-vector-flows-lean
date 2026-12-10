@@ -1,16 +1,16 @@
-# Remaining whole-mark attachment after child excision
+# Whole-mark attachment for the recursive convergence route
 
-Source audit by paper_audit, 2026-12-10. This note identifies a remaining proof bridge; it introduces no Lean assumptions and claims no completed whole-forest conservation theorem.
+Source audit by paper_audit, 2026-12-10, supplemented by a bounded direct-cutting review. This note identifies a remaining bridge for the current recursive-convergence strategy and records an alternative strategy. It introduces no Lean assumptions or blueprint obligations and claims no completed whole-forest conservation theorem.
 
-## Exact missing conclusion
+## Sufficient geometric input for the current route
 
-Let i be an actual parent chart, q an actual parent attachment, and j range over the finitely many child branches attached there. After choosing expanding child cut radii R_j(n), the needed original-map statement has the following form:
+Let i be an actual parent chart, q an actual parent attachment, and j range over the finitely many child branches attached there. After choosing expanding child cut radii R_j(n), the original-map statement used by our current recursive-convergence route has the following form:
 
 For every target tolerance epsilon > 0, there is a parent radius rho > 0 such that, eventually, every native parent-coordinate point z with dist(z,q) < rho and lying outside every selected child core has original value within epsilon of P.map i q. The original source point is P.center i n + P.scale i n * z, and the original map is u(P.subsequence n).
 
 The radius diagonal must retain the exact child cut certificates, tend to infinity in child units where requested, and make R_j(n)*|P.scale j n|/|P.scale i n| tend to zero. ActualForestSlowRadiusDiagonal supplies the numerical common selection once each fixed cut certificate is eventually available. It does not prove the uniform target-value conclusion above.
 
-Once this original exterior conclusion and controlled child fillings are proved, OriginalWholeMarkConvergence can restore parent locally uniform convergence through the mark. The class induction can then excise the actual parent payload.
+Once this original exterior conclusion and controlled child fillings are proved, OriginalWholeMarkConvergence can restore parent locally uniform convergence through the mark. The class induction can then excise the actual parent payload. This is a sufficient route to the next recursive step. Whole-mark uniform convergence is not logically necessary for exact class conservation: a direct relative-chain cutting argument could replace that step, as explained below.
 
 ## What is already available
 
@@ -21,7 +21,7 @@ Once this original exterior conclusion and controlled child fillings are proved,
 - BoundaryNeckBypassConstant and the ordered radial chain machinery prove common limiting values and matching through occupied intermediate scales.
 - OriginalWholeMarkConvergence.original_whole_mark_neighbourhoods_restore_unpunctured_locally_uniform is the exact topological consumer for neighborhood image control. It does not prove that control.
 
-## Why the present statements cannot simply be composed
+## Why the present statements do not yet complete this route
 
 A parent half-disc can contain positive-energy child cores. Its total original density is therefore not small, even after all genuine children have been identified. Subtracting their area numerically does not establish a small-area hypothesis for the unchanged original map on the whole half-disc.
 
@@ -29,9 +29,9 @@ The surgically patched map has only continuity and exact boundary constraints. I
 
 The existing clean mass and radial-chain statements concern fixed compact tests, selected rays, or equality of endpoint marks. They do not yet provide a single uniform cover of every point in a shrinking parent neighborhood outside the removed cores. Off-puncture local uniform convergence and equality of marked limiting values alone do not imply this conclusion: continuous shrinking spikes give a topological obstruction to such an inference.
 
-## Concrete remaining geometric bridge
+## Geometric bridge for the recursive-convergence route
 
-A same-sequence finite source classification must place every candidate offending point in one of:
+To obtain the whole-mark input by this route, a same-sequence finite source classification would place every candidate offending point in one of:
 
 1. A fixed regular region of an already represented component, where the original readback controls it.
 2. A clean intermediate annulus between actual represented scales, where localization plus the actual maximality/probe argument controls it.
@@ -41,6 +41,20 @@ The construction must retain signed upper/lower source geometry, the actual inve
 
 Boundary cut supports are rectangular. A rectangle of horizontal half-width R and height R is contained in the physical ball of radius sqrt(2)*R*|scale|. The circular exclusion used in the approximate parent-readback consumer should therefore use 2*R or sqrt(2)*R, not R, when derived from the rectangle-exterior estimate. The slow-radius diagonal is unchanged by this fixed enlargement.
 
+## Alternative: capped components and residual neck classes
+
+Direct cutting can avoid restoring convergence of the patched parent through its punctures. Choose fixed disjoint seams around the finitely many punctures and an outer cut. Existing locally uniform convergence controls these compact regular subsets. Continuity of the filled parent at each mark then puts sufficiently small seams in contractible target neighbourhoods. Original-map convergence allows compatible small caps, preserving the actual boundary support where necessary. Compact-reference homotopy can identify the class of each capped component with its actual completed component or frozen payload.
+
+Exact chain additivity would express the original labelled class as the sum of those capped component classes plus classes of the remaining neck and junction regions. Each artificial cap must appear with precisely the opposite orientation in the neighbouring piece. Fixed-seam closeness alone does not make the residual classes zero: a continuous map with constant seam values can still carry a sphere class in its interior.
+
+A weaker possible geometric input is uniform small oscillation of every transverse neck circle or half-circle. Compact-reference retractions can then contract the angular direction to a radial reference path. That path need not remain close to one fixed mark. An interior residual sphere factors through a path; a boundary residual disc contracts into its actual boundary support. For the boundary argument, the two sides of the local half-annulus must carry the SAME actual boundary label. Two separately decorated copies of an equal support do not automatically cancel their labelled chains. The induced seam caps must also be compared with the caps chosen for the component pieces.
+
+The existing interior and boundary shell-gradient/oscillation estimates are relevant to this weaker input. The universal intermediate-scale clean-ring hypotheses in the clean-gap machinery suggest a contradiction proof for a genuinely empty adjacent gap: a bad cross-section is either comparable to an end, where regular convergence applies, or lies at a strict intermediate scale, where a charged clean probe is excluded. The exported mark-readout and fixed-clean-test theorems do not yet provide this full contraction statement. Occupied intermediate scales, multiple children, signed boundary geometry, and junction regions still require actual same-sequence source classification and compatible finite cutting.
+
+No complete integral-invariant injectivity theorem for the actual labelled pair was identified in this bounded review. Area, Maslov index, and the selected weight character cannot be substituted for exact PolygonClass equality. The inspected Kronecker injectivity statements identify cohomology classes from agreement on all homology classes; they do not prove that the selected character detects every labelled homology class. Vanishing ambient first homology likewise does not remove degree-two neck classes.
+
+This alternative has not been implemented or accepted as a proof. It records that the remaining class-conservation argument may be pursued through coherent neck contractions instead of whole-mark convergence; neither route is asserted to follow from fixed seams and bookkeeping alone.
+
 ## Consequence for action status
 
-The current contribution genuinely advances compact confinement, coefficient-label geometry, exact unpunctured leaf classes, approximate parent readback and strict quantitative selection. It does not close whole-mark filling, finite forest class induction or actual moving frozen-label/collar transport. The full continuation class-conservation action remains Open.
+The current contribution genuinely advances compact confinement, coefficient-label geometry, exact unpunctured leaf classes, approximate parent readback and strict quantitative selection. It does not complete the recursive whole-mark route or the alternative direct-cutting route, nor the finite forest class assembly and actual moving frozen-label/collar transport. The full continuation class-conservation action remains Open. This clarification changes no source assumptions or blueprint obligations.

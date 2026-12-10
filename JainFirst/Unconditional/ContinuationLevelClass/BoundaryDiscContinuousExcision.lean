@@ -54,6 +54,7 @@ variable {E H M F H' N : Type}
   [TopologicalSpace N] [ChartedSpace H' N] [IsManifold IN ∞ N]
   {L₀ L₁ : Set M}
 
+omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] [IsManifold IN ∞ N] in
 /-- Construct the protected seam on arbitrary continuous labelled squares.
 In particular, no equation is imposed on a square obtained by earlier surgery. -/
 theorem signed_square_lower_rect_seam_controlled
@@ -255,7 +256,7 @@ theorem signed_square_lower_disc_class_excision
           lowerNativeDiscLabelClass L₀ L₁ (d.relClass : DiscClass L₀) ∧
         (∀ z : Square, dist (g z) ((u n) z) < κ) ∧
         (∀ z ∈ lowerRectangleExterior l b m, dist (k z) ((u n) z) < κ) := by
-  letI : LocallyCompactSpace M := Manifold.locallyCompact_of_finiteDimensional IM
+  let : LocallyCompactSpace M := Manifold.locallyCompact_of_finiteDimensional IM
   obtain ⟨ε,hε,hCompare⟩ := (lowerRectangleRetracts ret).exists_pos_fixed_end_homotopy_near_compact
     (isCompact_range d.closedMap.continuous) hClosed hClosed
   have hMin : 0 < min ε κ := lt_min hε hκ
