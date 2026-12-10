@@ -1,0 +1,331 @@
+name: Composition native cache candidates 9bf8
+
+on:
+  push:
+    branches: [codex/composition-native-cache-9bf8]
+    paths:
+      - '.github/workflows/composition-native-cache-9bf8.yml'
+      - 'tools/lean/composition_native_cache_9bf8/**'
+      - 'ci/lean/evidence/composition-native-cache-9bf8/**'
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: composition-native-cache-9bf8
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Check collector integrity guards
+        run: python3 tools/lean/composition_native_cache_9bf8/test_collect.py
+      - name: Collect only explicit native cache candidates
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          python3 tools/lean/composition_native_cache_9bf8/collect.py \
+            --config ci/lean/evidence/composition-native-cache-9bf8/config.json \
+            --state .composition-native-cache-9bf8
+      - name: Publish transport manifest
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: composition-native-cache-9bf8-manifest-${{ github.run_attempt }}
+          path: .composition-native-cache-9bf8/upload/manifest.json
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 14
+      - name: Publish bounded transfer part-000
+        if: hashFiles('.composition-native-cache-9bf8/upload/part-000') != ''
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: composition-native-cache-9bf8-part-000-${{ github.run_attempt }}
+          path: .composition-native-cache-9bf8/upload/part-000
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 14
+      - name: Publish bounded transfer part-001
+        if: hashFiles('.composition-native-cache-9bf8/upload/part-001') != ''
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: composition-native-cache-9bf8-part-001-${{ github.run_attempt }}
+          path: .composition-native-cache-9bf8/upload/part-001
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 14
+      - name: Publish bounded transfer part-002
+        if: hashFiles('.composition-native-cache-9bf8/upload/part-002') != ''
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: composition-native-cache-9bf8-part-002-${{ github.run_attempt }}
+          path: .composition-native-cache-9bf8/upload/part-002
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 14
+      - name: Publish bounded transfer part-003
+        if: hashFiles('.composition-native-cache-9bf8/upload/part-003') != ''
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: composition-native-cache-9bf8-part-003-${{ github.run_attempt }}
+          path: .composition-native-cache-9bf8/upload/part-003
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 14
+      - name: Publish bounded transfer part-004
+        if: hashFiles('.composition-native-cache-9bf8/upload/part-004') != ''
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: composition-native-cache-9bf8-part-004-${{ github.run_attempt }}
+          path: .composition-native-cache-9bf8/upload/part-004
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 14
+      - name: Publish bounded transfer part-005
+        if: hashFiles('.composition-native-cache-9bf8/upload/part-005') != ''
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: composition-native-cache-9bf8-part-005-${{ github.run_attempt }}
+          path: .composition-native-cache-9bf8/upload/part-005
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 14
+      - name: Publish bounded transfer part-006
+        if: hashFiles('.composition-native-cache-9bf8/upload/part-006') != ''
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: composition-native-cache-9bf8-part-006-${{ github.run_attempt }}
+          path: .composition-native-cache-9bf8/upload/part-006
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 14
+      - name: Publish bounded transfer part-007
+        if: hashFiles('.composition-native-cache-9bf8/upload/part-007') != ''
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: composition-native-cache-9bf8-part-007-${{ github.run_attempt }}
+          path: .composition-native-cache-9bf8/upload/part-007
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 14
+      - name: Publish bounded transfer part-008
+        if: hashFiles('.composition-native-cache-9bf8/upload/part-008') != ''
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: composition-native-cache-9bf8-part-008-${{ github.run_attempt }}
+          path: .composition-native-cache-9bf8/upload/part-008
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 14
+      - name: Publish bounded transfer part-009
+        if: hashFiles('.composition-native-cache-9bf8/upload/part-009') != ''
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: composition-native-cache-9bf8-part-009-${{ github.run_attempt }}
+          path: .composition-native-cache-9bf8/upload/part-009
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 14
+      - name: Publish bounded transfer part-010
+        if: hashFiles('.composition-native-cache-9bf8/upload/part-010') != ''
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: composition-native-cache-9bf8-part-010-${{ github.run_attempt }}
+          path: .composition-native-cache-9bf8/upload/part-010
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 14
+      - name: Publish bounded transfer part-011
+        if: hashFiles('.composition-native-cache-9bf8/upload/part-011') != ''
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: composition-native-cache-9bf8-part-011-${{ github.run_attempt }}
+          path: .composition-native-cache-9bf8/upload/part-011
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 14
+      - name: Publish bounded transfer part-012
+        if: hashFiles('.composition-native-cache-9bf8/upload/part-012') != ''
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: composition-native-cache-9bf8-part-012-${{ github.run_attempt }}
+          path: .composition-native-cache-9bf8/upload/part-012
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 14
+      - name: Publish bounded transfer part-013
+        if: hashFiles('.composition-native-cache-9bf8/upload/part-013') != ''
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: composition-native-cache-9bf8-part-013-${{ github.run_attempt }}
+          path: .composition-native-cache-9bf8/upload/part-013
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 14
+      - name: Publish bounded transfer part-014
+        if: hashFiles('.composition-native-cache-9bf8/upload/part-014') != ''
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: composition-native-cache-9bf8-part-014-${{ github.run_attempt }}
+          path: .composition-native-cache-9bf8/upload/part-014
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 14
+      - name: Publish bounded transfer part-015
+        if: hashFiles('.composition-native-cache-9bf8/upload/part-015') != ''
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: composition-native-cache-9bf8-part-015-${{ github.run_attempt }}
+          path: .composition-native-cache-9bf8/upload/part-015
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 14
+      - name: Publish bounded transfer part-016
+        if: hashFiles('.composition-native-cache-9bf8/upload/part-016') != ''
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: composition-native-cache-9bf8-part-016-${{ github.run_attempt }}
+          path: .composition-native-cache-9bf8/upload/part-016
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 14
+      - name: Publish bounded transfer part-017
+        if: hashFiles('.composition-native-cache-9bf8/upload/part-017') != ''
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: composition-native-cache-9bf8-part-017-${{ github.run_attempt }}
+          path: .composition-native-cache-9bf8/upload/part-017
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 14
+      - name: Publish bounded transfer part-018
+        if: hashFiles('.composition-native-cache-9bf8/upload/part-018') != ''
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: composition-native-cache-9bf8-part-018-${{ github.run_attempt }}
+          path: .composition-native-cache-9bf8/upload/part-018
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 14
+      - name: Publish bounded transfer part-019
+        if: hashFiles('.composition-native-cache-9bf8/upload/part-019') != ''
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: composition-native-cache-9bf8-part-019-${{ github.run_attempt }}
+          path: .composition-native-cache-9bf8/upload/part-019
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 14
+      - name: Publish bounded transfer part-020
+        if: hashFiles('.composition-native-cache-9bf8/upload/part-020') != ''
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: composition-native-cache-9bf8-part-020-${{ github.run_attempt }}
+          path: .composition-native-cache-9bf8/upload/part-020
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 14
+      - name: Publish bounded transfer part-021
+        if: hashFiles('.composition-native-cache-9bf8/upload/part-021') != ''
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: composition-native-cache-9bf8-part-021-${{ github.run_attempt }}
+          path: .composition-native-cache-9bf8/upload/part-021
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 14
+      - name: Publish bounded transfer part-022
+        if: hashFiles('.composition-native-cache-9bf8/upload/part-022') != ''
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: composition-native-cache-9bf8-part-022-${{ github.run_attempt }}
+          path: .composition-native-cache-9bf8/upload/part-022
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 14
+      - name: Publish bounded transfer part-023
+        if: hashFiles('.composition-native-cache-9bf8/upload/part-023') != ''
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: composition-native-cache-9bf8-part-023-${{ github.run_attempt }}
+          path: .composition-native-cache-9bf8/upload/part-023
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 14
+      - name: Publish bounded transfer part-024
+        if: hashFiles('.composition-native-cache-9bf8/upload/part-024') != ''
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: composition-native-cache-9bf8-part-024-${{ github.run_attempt }}
+          path: .composition-native-cache-9bf8/upload/part-024
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 14
+      - name: Publish bounded transfer part-025
+        if: hashFiles('.composition-native-cache-9bf8/upload/part-025') != ''
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: composition-native-cache-9bf8-part-025-${{ github.run_attempt }}
+          path: .composition-native-cache-9bf8/upload/part-025
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 14
+      - name: Publish bounded transfer part-026
+        if: hashFiles('.composition-native-cache-9bf8/upload/part-026') != ''
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: composition-native-cache-9bf8-part-026-${{ github.run_attempt }}
+          path: .composition-native-cache-9bf8/upload/part-026
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 14
+      - name: Publish bounded transfer part-027
+        if: hashFiles('.composition-native-cache-9bf8/upload/part-027') != ''
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: composition-native-cache-9bf8-part-027-${{ github.run_attempt }}
+          path: .composition-native-cache-9bf8/upload/part-027
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 14
+      - name: Publish bounded transfer part-028
+        if: hashFiles('.composition-native-cache-9bf8/upload/part-028') != ''
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: composition-native-cache-9bf8-part-028-${{ github.run_attempt }}
+          path: .composition-native-cache-9bf8/upload/part-028
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 14
+      - name: Publish bounded transfer part-029
+        if: hashFiles('.composition-native-cache-9bf8/upload/part-029') != ''
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: composition-native-cache-9bf8-part-029-${{ github.run_attempt }}
+          path: .composition-native-cache-9bf8/upload/part-029
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 14
+      - name: Publish bounded transfer part-030
+        if: hashFiles('.composition-native-cache-9bf8/upload/part-030') != ''
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: composition-native-cache-9bf8-part-030-${{ github.run_attempt }}
+          path: .composition-native-cache-9bf8/upload/part-030
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 14
+      - name: Publish bounded transfer part-031
+        if: hashFiles('.composition-native-cache-9bf8/upload/part-031') != ''
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: composition-native-cache-9bf8-part-031-${{ github.run_attempt }}
+          path: .composition-native-cache-9bf8/upload/part-031
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 14
