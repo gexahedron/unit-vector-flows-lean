@@ -1,0 +1,117 @@
+name: Relay original homotopy small-energy evidence
+
+on:
+  push:
+    branches: [codex/homotopy-small-energy-relay-20261210-f15f]
+    paths:
+      - '.github/workflows/homotopy-small-energy-evidence-relay-f15f.yml'
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: homotopy-small-energy-evidence-relay-f15f-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  relay-original-log:
+    if: github.repository == 'gexahedron/unit-vector-flows-lean'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Preserve the fixed successful source job and provider metadata
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, os, pathlib, subprocess
+          
+          repository = "gexahedron/unit-vector-flows-lean"
+          source_run = 48515535073
+          source_job = 149048595514
+          source_attempt = 1
+          source_head = "0993efcbd2c0ee1918477c676b6c6db4fd7bb5b6"
+          source_branch = "codex/homotopy-small-energy-20261210-f15f"
+          relay_branch = "codex/homotopy-small-energy-relay-20261210-f15f"
+          
+          def require(condition, message):
+              if not condition:
+                  raise ValueError(message)
+          
+          def get(path):
+              return subprocess.check_output(["gh", "api", "--method", "GET", path])
+          
+          require(os.environ["GITHUB_REPOSITORY"] == repository, "Wrong relay repository")
+          require(os.environ["GITHUB_EVENT_NAME"] == "push" and
+                  os.environ["GITHUB_REF"] == "refs/heads/" + relay_branch,
+                  "Wrong relay branch or event")
+          require(os.environ["GITHUB_SHA"] == os.environ["GITHUB_WORKFLOW_SHA"],
+                  "Relay workflow is not the event source")
+          
+          run_raw = get(f"repos/{repository}/actions/runs/{source_run}")
+          run = json.loads(run_raw)
+          expected = {"id": source_run, "head_sha": source_head, "head_branch": source_branch,
+                      "event": "pull_request", "path": ".github/workflows/lean-ci.yml",
+                      "status": "completed", "conclusion": "success", "run_attempt": source_attempt}
+          require(all(run.get(key) == value for key, value in expected.items()),
+                  "Original successful source-run identity differs")
+          require(run["repository"]["full_name"] == repository and
+                  run["head_repository"]["full_name"] == repository, "Original repository differs")
+          
+          jobs_raw = get(f"repos/{repository}/actions/runs/{source_run}/attempts/{source_attempt}/jobs?per_page=100")
+          jobs = json.loads(jobs_raw)
+          members = [job for job in jobs["jobs"] if job["id"] == source_job]
+          require(len(members) == 1, "Original job is not uniquely in the pinned run attempt")
+          job_raw = get(f"repos/{repository}/actions/jobs/{source_job}")
+          job = json.loads(job_raw)
+          for current in (members[0], job):
+              require(current["id"] == source_job and current["run_id"] == source_run and
+                      current["run_attempt"] == source_attempt and
+                      current["status"] == "completed" and current["conclusion"] == "success",
+                      "Original successful job identity differs")
+          
+          artifacts_raw = get(f"repos/{repository}/actions/runs/{source_run}/artifacts?per_page=100")
+          artifacts = json.loads(artifacts_raw)
+          checkpoints = [item for item in artifacts["artifacts"] if item["name"] == "lean-checkpoint-1"]
+          require(len(checkpoints) == 1 and not checkpoints[0]["expired"],
+                  "Original full checkpoint is missing or ambiguous")
+          log = subprocess.check_output(["gh", "api", "--method", "GET", "--allow-escape-sequences", f"repos/{repository}/actions/jobs/{source_job}/logs"])
+          require(1000 <= len(log) <= 128 * 1024**2, "Unexpected original job-log size")
+          
+          out = pathlib.Path(".homotopy-source-evidence-f15f")
+          out.mkdir(exist_ok=False)
+          files = {}
+          for name, data in [("provider-run.json", run_raw), ("provider-jobs-attempt-1.json", jobs_raw),
+                             ("provider-job.json", job_raw), ("provider-artifacts.json", artifacts_raw),
+                             ("original-job-149048595514.log", log)]:
+              (out / name).write_bytes(data)
+              files[name] = {"bytes": len(data), "sha256": hashlib.sha256(data).hexdigest(),
+                            "git_blob_sha1": hashlib.sha1(b"blob " + str(len(data)).encode() + b"\0" + data).hexdigest()}
+          receipt = {"schema": "homotopy-small-energy-original-log-relay-f15f/v1",
+                     "source_repository": repository, "source_run": source_run,
+                     "source_job": source_job, "source_attempt": source_attempt, "source_head": source_head,
+                     "source_run_expected": expected, "files": files,
+                     "original_checkpoint": checkpoints[0],
+                     "relay": {key: os.environ[key] for key in ["GITHUB_REPOSITORY", "GITHUB_RUN_ID",
+                               "GITHUB_RUN_ATTEMPT", "GITHUB_SHA", "GITHUB_WORKFLOW_SHA", "GITHUB_REF"]},
+                     "scope": "GET-only original evidence transport; no Lean execution or Git mutation",
+                     "acceptance": "none; complete original receipts and audit require independent review"}
+          raw = (json.dumps(receipt, sort_keys=True, indent=2) + "\n").encode()
+          (out / "relay-receipt.json").write_bytes(raw)
+          print("HOMOTOPY_F15F_RELAY_RECEIPT " + json.dumps(receipt, sort_keys=True))
+          print("HOMOTOPY_F15F_RELAY_RECEIPT_SHA256 " + hashlib.sha256(raw).hexdigest())
+          PY
+      - name: Upload complete original evidence for independent review
+        uses: actions/upload-artifact@v4
+        with:
+          name: homotopy-small-energy-original-evidence-f15f-${{ github.run_id }}-${{ github.run_attempt }}
+          path: .homotopy-source-evidence-f15f/
+          include-hidden-files: true
+          compression-level: 9
+          retention-days: 30
+          if-no-files-found: error
+

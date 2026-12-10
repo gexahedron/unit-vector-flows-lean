@@ -1,0 +1,210 @@
+name: Cylindrical continuation energy (f3f9)
+
+on:
+  push:
+    branches: [astra/cylindrical-continuation-energy-20261210-f3f9]
+    paths:
+      - 'JainFirst/Unconditional/CylindricalContinuationEnergy/**'
+      - 'ci/lean/contributions/cylindrical-continuation-energy-20261210-f3f9.json'
+      - '.github/workflows/cylindrical-continuation-energy-f3f9.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: cylindrical-continuation-energy-f3f9-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  check:
+    if: github.repository == 'gexahedron/unit-vector-flows-lean'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 330
+    env:
+      SOURCE_SHA: ${{ github.sha }}
+      BASE_SHA: bb6957099011e07b7776e223e38c2c3403485c2c
+      CONTRIBUTION: ci/lean/contributions/cylindrical-continuation-energy-20261210-f3f9.json
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify the exact source and unchanged common controllers
+        run: |
+          python3 - <<'PY'
+          import hashlib, os, subprocess
+          from pathlib import Path
+          assert subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip() == os.environ['SOURCE_SHA']
+          expected = {
+              'tools/lean/ci.py': '8acf5bb0d143e712ac10061b4020c562c4ace0e749f4c41df753af29580335be',
+              'tools/lean/local_ci.py': '860f0aad1ddbd02554b12c5e6e2a49aa8452995cf1857aec63a7f77666a2ab28',
+              'tools/lean/lean_gate.py': '83bc9b2addcfe870bc211e0727cc0b376c7d6cdfa4e7a26ea908e1b41579bd3e',
+              'lean-toolchain': '582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a',
+              'lakefile.toml': '112ee4e83d9cdc8449ab3b20da586d1cb88d2836e49e399a5b8eb448a65ed19d',
+              'lake-manifest.json': '540f08fed61b6db85a958104186d3ca2b97060c3ce2d23cad248225e81e60c10',
+          }
+          for name, digest in expected.items():
+              assert hashlib.sha256(Path(name).read_bytes()).hexdigest() == digest, name
+          PY
+      - name: Install the pinned Lean toolchain
+        run: |
+          curl --proto '=https' --tlsv1.2 -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/elan" toolchain install "$(cat lean-toolchain)"
+      - name: Compute the compatible native cache key
+        id: key
+        run: |
+          python3 - <<'PY'
+          import os, subprocess
+          from pathlib import Path
+          key = subprocess.check_output(['python3', 'tools/lean/ci.py', 'key'], text=True).strip()
+          assert key == '46bc52e7df9951794fac271d46a5013a', key
+          with Path(os.environ['GITHUB_OUTPUT']).open('a') as out:
+              out.write('key=' + key + '\n')
+          PY
+      - name: Plan all changed sources and the explicit exhaustive audit
+        id: plan
+        run: python3 tools/lean/ci.py plan --base "$BASE_SHA" --contribution "$CONTRIBUTION"
+      - name: Restore compatible branch or main progress
+        id: cache
+        uses: actions/cache/restore@v4
+        with:
+          path: .lean-ci/cache
+          key: lean-v1-${{ steps.key.outputs.key }}-${{ github.sha }}-energy-f3f9-${{ github.run_attempt }}
+          restore-keys: |
+            lean-v1-${{ steps.key.outputs.key }}-
+      - name: Supplement from the reviewed collared-class checkpoint
+        id: donor
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api repos/gexahedron/unit-vector-flows-lean/actions/runs/48140773657 > .lean-ci/donor-run.json
+          gh api repos/gexahedron/unit-vector-flows-lean/actions/artifacts/16206578058 > .lean-ci/donor-artifact.json
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          run = json.loads(Path('.lean-ci/donor-run.json').read_text())
+          artifact = json.loads(Path('.lean-ci/donor-artifact.json').read_text())
+          expected_sha = 'b14a17d1d2d8d0c93267080b0a2d1d783ad6c969'
+          assert run['id'] == 48140773657 and run['head_sha'] == expected_sha
+          assert run['head_repository']['full_name'] == 'gexahedron/unit-vector-flows-lean'
+          assert run['path'] == '.github/workflows/lean-ci.yml'
+          assert run['status'] == 'completed' and run['conclusion'] == 'success'
+          assert artifact['id'] == 16206578058 and artifact['name'] == 'lean-checkpoint-1'
+          assert not artifact['expired'] and artifact['workflow_run']['id'] == run['id']
+          assert artifact['workflow_run']['head_sha'] == expected_sha
+          assert artifact['digest'] == 'sha256:c4f5c6be8facc7b1edd67d45f6d8d816cbedfe9690ecff89a7bb388cf370e802'
+          PY
+          python3 tools/lean/ci.py fetch --repository gexahedron/unit-vector-flows-lean --run 48140773657 --attempt 1 --allow-pr
+      - name: Restore the locked package sources and official mathlib cache
+        run: |
+          lake --keep-toolchain env true
+          lake exe cache get
+          git diff --exit-code -- lean-toolchain lakefile.toml lake-manifest.json
+      - name: Require a complete dependency cache if the donor was unavailable
+        if: steps.donor.outcome == 'failure'
+        env:
+          LAKE_ARTIFACT_CACHE: 'true'
+          LAKE_RESTORE_ARTIFACTS: 'true'
+          LAKE_CACHE_DIR: ${{ github.workspace }}/.lean-ci/cache/${{ steps.key.outputs.key }}
+        run: |
+          lake --no-build --no-ansi build \
+            +JainFirst.Pairwise.HamiltonianImageContinuationClassArea:olean \
+            +JainFirst.Unconditional.ContinuationCollaredAreaDegree.SelectedApplication:olean \
+            +JainFirst.Unconditional.ContinuationCollaredAreaDegree.SelectedRelativeApplication:olean \
+            +JainFirst.Unconditional.ContinuationCollaredClass.SelectedClassApplication:olean \
+            +JainFirst.Pairwise.NativeContinuationBoundaryCollarSelectedArea:olean \
+            +JainFirst.Pairwise.NativeContinuationEndpointInvariantAreaBranes:olean \
+            +JainFirst.Pairwise.NativeContinuationEndpointActualAreaApplication:olean \
+            +JainFirst.Pairwise.NativeContinuationBoundaryCollarActualArea:olean \
+            +JainFirst.Pairwise.NativeRelativeContinuationMovingCorrectionBound:olean \
+            +JainFirst.Pairwise.ContinuationChartCaps:olean \
+            +JainFirst.Unconditional.CylindricalAlignedMembers.Chords:olean \
+            +JainFirst.Pairwise.NativeCylindricalSelectedComparisonGeometry:olean
+      - name: Run the unchanged incremental and fresh owned-root checker
+        id: build
+        timeout-minutes: 270
+        run: python3 tools/lean/ci.py build --plan .lean-ci/plan.json --fresh --jobs 1 --memory-mib 10000
+      - name: Preserve source-bound logs, receipts, and fresh owned outputs
+        id: evidence
+        if: always() && steps.plan.outcome == 'success'
+        env:
+          BUILD_OUTCOME: ${{ steps.build.outcome }}
+          DONOR_OUTCOME: ${{ steps.donor.outcome }}
+          CACHE_KEY: ${{ steps.cache.outputs.cache-matched-key }}
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, os, shutil, subprocess
+          from pathlib import Path
+          state = Path('.lean-ci')
+          out = Path('.energy-evidence-f3f9')
+          out.mkdir()
+          plan = json.loads((state / 'plan.json').read_text())
+          head = subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip()
+          assert head == plan['source_commit'] == os.environ['SOURCE_SHA']
+          subprocess.run(['git', 'diff', '--exit-code', 'HEAD', '--'], check=True)
+          def copy(source, destination):
+              if not source.is_file():
+                  return
+              assert not source.is_symlink(), source
+              destination.parent.mkdir(parents=True, exist_ok=True)
+              shutil.copyfile(source, destination)
+          sources = [Path(m.replace('.', '/') + '.lean') for m in plan['roots']]
+          sources += [Path(p) for p in [os.environ['CONTRIBUTION'], 'lean-toolchain', 'lakefile.toml',
+              'lake-manifest.json', 'tools/lean/ci.py', 'tools/lean/local_ci.py', 'tools/lean/lean_gate.py',
+              '.github/workflows/cylindrical-continuation-energy-f3f9.yml']]
+          for source in sources:
+              assert source.is_file(), source
+              copy(source, out / 'source' / source)
+          for name in ['plan.json', 'latest.json', 'donor-run.json', 'donor-artifact.json']:
+              copy(state / name, out / name)
+          latest = state / 'latest.json'
+          if latest.exists():
+              run = Path(json.loads(latest.read_text())['run']).resolve()
+              assert run.parent == (state / 'runs').resolve()
+              for source in run.rglob('*'):
+                  relative = source.relative_to(run)
+                  if relative.parts[0] == 'strict':
+                      continue
+                  copy(source, out / 'run' / relative)
+              for module in plan['roots']:
+                  stem = Path(*module.split('.'))
+                  for source in (run / 'strict' / stem.parent).glob(stem.name + '.*'):
+                      copy(source, out / 'run' / source.relative_to(run))
+          context = {'schema': 'cylindrical-continuation-energy-evidence-f3f9/v1',
+              'source_commit': head, 'base_commit': os.environ['BASE_SHA'], 'plan': plan,
+              'run_id': os.environ['GITHUB_RUN_ID'], 'run_attempt': os.environ['GITHUB_RUN_ATTEMPT'],
+              'workflow_sha': os.environ['GITHUB_WORKFLOW_SHA'], 'workflow_ref': os.environ['GITHUB_WORKFLOW_REF'],
+              'build_outcome': os.environ['BUILD_OUTCOME'], 'donor_outcome': os.environ['DONOR_OUTCOME'],
+              'restored_cache_key': os.environ['CACHE_KEY'],
+              'acceptance': 'Compiler evidence only; exhaustive audit and original-contract review remain separate.'}
+          (out / 'context.json').write_text(json.dumps(context, indent=2) + '\n')
+          inventory = {str(p.relative_to(out)): {'sha256': hashlib.sha256(p.read_bytes()).hexdigest(),
+              'bytes': p.stat().st_size} for p in sorted(out.rglob('*')) if p.is_file()}
+          (out / 'inventory.json').write_text(json.dumps(inventory, indent=2) + '\n')
+          print(f'Preserved {len(inventory)} files for {head}; build outcome: {context["build_outcome"]}')
+          PY
+      - name: Publish the original scoped evidence
+        if: always() && steps.evidence.outcome == 'success'
+        uses: actions/upload-artifact@v4
+        with:
+          name: cylindrical-continuation-energy-f3f9-${{ github.run_id }}-${{ github.run_attempt }}
+          path: .energy-evidence-f3f9/
+          include-hidden-files: true
+          compression-level: 6
+          retention-days: 30
+          if-no-files-found: error
+      - name: Preserve compatible incremental progress after any build result
+        if: always() && steps.key.outcome == 'success' && steps.plan.outcome == 'success'
+        uses: actions/cache/save@v4
+        with:
+          path: .lean-ci/cache
+          key: lean-v1-${{ steps.key.outputs.key }}-${{ github.sha }}-energy-f3f9-${{ github.run_attempt }}

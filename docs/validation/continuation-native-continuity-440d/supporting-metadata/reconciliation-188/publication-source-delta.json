@@ -1,0 +1,53 @@
+{
+  "schema": "jain-440d-materializer-v2-constant-review/v1",
+  "result": "source-review-pass",
+  "baselineCommit": "96b97f6a5c30c6e2bd5e6ccd6bd4f036f0d3683f",
+  "baselineHelper": {
+    "bytes": 8436,
+    "sha256": "f515b392302d0e673a57c3febae74cd30c184c8884d9d157817f62f388c62f7b",
+    "gitBlob": "9eac0cea1cfb137a35692b5f83e64a5b53c8e65c"
+  },
+  "baselineWorkflow": {
+    "bytes": 2373,
+    "sha256": "79b489dacaf75563a2d64b258b15da51249aeabedb30f22d24769cb47075c124",
+    "gitBlob": "b1478a56650f5c3ee052b782df32e00367f6610a"
+  },
+  "candidateHelper": {
+    "bytes": 8436,
+    "sha256": "e3defbc7ee61606bc4b3cfecb0ac447e2de462077fa9dc6a1befe33b3ecba776",
+    "gitBlob": "74c7fb5fc01113364680f24a7822250454c1dd01"
+  },
+  "candidateWorkflow": {
+    "bytes": 2373,
+    "sha256": "689ff87f83143f8202d5d59c8c0a7943310ad3369a490a4d12ed8400e02af7b7",
+    "gitBlob": "05781d0e47d65f7f47dd862fcc610df2c5bebdd3"
+  },
+  "packet": {
+    "bytes": 74431,
+    "sha256": "c88dc2249ee8066cc0ec0e3e63d1925b0f93d376e232bba0a72dcb604cbcc650",
+    "gitBlob": "6f61e948121e7a12e3d84de2c1d59c15229b8d23"
+  },
+  "packetBase": "188fe6093c418124f56034e20da6e59f71b024e6",
+  "packetOutputs": [
+    {
+      "path": "blueprint/atomic/catalogue.json",
+      "beforeGitBlob": "f083e5c4416123a328c999e53ca5b41455f49f16",
+      "gitBlob": "7b00344fe637dfd9b0f62f80a06ce81f248010fd",
+      "bytes": 3269263,
+      "sha256": "4a3d3387e24cd8ab1dfe5cd4943ca6e70432bae10bca9bf8bdbc71d0f1d595c3"
+    },
+    {
+      "path": "blueprint/evidence/complete-source-audit.json",
+      "beforeGitBlob": "12630a71bc7396124ae3632b76f5d2d39f94ead4",
+      "gitBlob": "9c7c45c8354e79df7dd27545705bfd92f835786e",
+      "bytes": 4436070,
+      "sha256": "e3042ac3a27923bd2d708ec2c857def1d122e7c79cc84b1fa1de8cec8cf836d9"
+    }
+  ],
+  "exactForwardAndReverseByteComparison": true,
+  "helperChangedLines": 3,
+  "workflowChangedLines": 2,
+  "helperDiff": "--- v1-helper.py\n+++ v2-helper.py\n@@ -11,12 +11,12 @@\n import subprocess\n \n REPOSITORY = \"gexahedron/unit-vector-flows-lean\"\n-BRANCH = \"codex/native-blueprint-materialize-440d-v1\"\n+BRANCH = \"codex/native-blueprint-materialize-440d-v2\"\n PACKET_PATH = \"docs/validation/continuation-native-continuity-440d/blueprint-materialization/packet.json\"\n HELPER_PATH = \"docs/validation/continuation-native-continuity-440d/blueprint-materialization/materialize.py\"\n WORKFLOW_PATH = \".github/workflows/native-blueprint-materialize-440d.yml\"\n-PACKET_GIT_BLOB = \"25be454bdda413a52bbd3050f0a92fc3177087b5\"\n-PACKET_SHA256 = \"9c17b67dc7ec2ba92671b83c6ed6bf949501e17abc52f9d35f60a159695bb944\"\n+PACKET_GIT_BLOB = \"6f61e948121e7a12e3d84de2c1d59c15229b8d23\"\n+PACKET_SHA256 = \"c88dc2249ee8066cc0ec0e3e63d1925b0f93d376e232bba0a72dcb604cbcc650\"\n EXPECTED_PATHS = frozenset({\n     \"blueprint/atomic/catalogue.json\",\n     \"blueprint/evidence/complete-source-audit.json\",\n",
+  "workflowDiff": "--- v1-workflow.yml\n+++ v2-workflow.yml\n@@ -16,7 +16,7 @@\n     if: >-\n       github.repository == 'gexahedron/unit-vector-flows-lean' &&\n       github.event.pull_request.head.repo.full_name == 'gexahedron/unit-vector-flows-lean' &&\n-      github.event.pull_request.head.ref == 'codex/native-blueprint-materialize-440d-v1' &&\n+      github.event.pull_request.head.ref == 'codex/native-blueprint-materialize-440d-v2' &&\n       github.event.pull_request.base.ref == 'main'\n     runs-on: ubuntu-24.04\n     timeout-minutes: 10\n@@ -41,7 +41,7 @@\n           JAIN_BP_EVENT_HEAD: ${{ github.event.pull_request.head.sha }}\n           JAIN_BP_HEAD_REPOSITORY: ${{ github.event.pull_request.head.repo.full_name }}\n           JAIN_BP_HEAD_BRANCH: ${{ github.event.pull_request.head.ref }}\n-          JAIN_BP_HELPER_SHA256: f515b392302d0e673a57c3febae74cd30c184c8884d9d157817f62f388c62f7b\n+          JAIN_BP_HELPER_SHA256: e3defbc7ee61606bc4b3cfecb0ac447e2de462077fa9dc6a1befe33b3ecba776\n         run: |\n           python3 - <<'PY'\n           import hashlib, os\n",
+  "scope": "Constant-only static comparison. No new mechanism test, workflow run, branch activation, or publication success claimed."
+}
