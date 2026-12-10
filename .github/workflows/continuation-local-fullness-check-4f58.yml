@@ -1,0 +1,109 @@
+name: Original continuation local fullness fresh check 4f58
+
+on:
+  push:
+    branches: [work/continuation-local-fullness-validation-4f58]
+    paths:
+      - '.github/workflows/continuation-local-fullness-check-4f58.yml'
+      - 'tools/lean/continuation_local_fullness_hosted_4f58.py'
+      - 'tools/lean/continuation_local_fullness_cache_4f58.py'
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: continuation-local-fullness-validation-4f58
+  cancel-in-progress: false
+
+jobs:
+  strict:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: controller
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 8aae6fe5829cafb925b5882268572ce5dbfa2054
+          path: proof
+          fetch-depth: 1
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Authenticate and install the exact complete Lean runtime
+        shell: bash
+        run: |
+          set -euo pipefail
+          JAIN_ARCHIVE="$RUNNER_TEMP/lean-4.36.0-linux.tar.zst"
+          JAIN_RUNTIME="$RUNNER_TEMP/lean-4f58"
+          mkdir -p "$JAIN_RUNTIME" export
+          curl --proto '=https' --tlsv1.2 --fail --location --retry 3 https://github.com/leanprover/lean4/releases/download/v4.36.0/lean-4.36.0-linux.tar.zst -o "$JAIN_ARCHIVE"
+          python3 - "$JAIN_ARCHIVE" <<'PYCODE'
+          import hashlib, json, sys
+          from pathlib import Path
+          archive = Path(sys.argv[1])
+          with archive.open('rb') as stream:
+              digest = hashlib.file_digest(stream, 'sha256').hexdigest()
+          expected = '2b7ab1ed8b92d2e6abfaf41344823b510064dbc9c0260cac73eb496ab2dea6eb'
+          if digest != expected or archive.stat().st_size != 607649028:
+              raise SystemExit('Official complete compiler archive identity mismatch')
+          Path('export/runtime-archive.json').write_text(json.dumps({
+              'bytes': archive.stat().st_size, 'sha256': digest, 'verified': True}, indent=2) + '\n')
+          PYCODE
+          tar --zstd -xf "$JAIN_ARCHIVE" --strip-components=1 -C "$JAIN_RUNTIME"
+          echo "$JAIN_RUNTIME/bin" >> "$GITHUB_PATH"
+          rm "$JAIN_ARCHIVE"
+      - name: Authenticate and restore the exact successful full checkpoint
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 controller/tools/lean/continuation_local_fullness_hosted_4f58.py --repo proof --output export fetch
+      - name: Restore locked package sources and official mathlib cache
+        working-directory: proof
+        run: |
+          lake --keep-toolchain env true
+          lake exe cache get
+          git diff --exit-code -- lean-toolchain lakefile.toml lake-manifest.json
+      - name: Record resources and provision bounded disposable swap
+        run: |
+          python3 - <<'PYCODE'
+          import json, os, shutil, subprocess
+          from pathlib import Path
+          directory = Path(os.environ['RUNNER_TEMP'])
+          gib = 1024**3
+          available = shutil.disk_usage(directory).free
+          amount = min(4, max(0, available // gib - 6))
+          record = {'available_bytes': available, 'swap_gib': amount,
+                    'reserved_for_build_gib': 6, 'meminfo_before': Path('/proc/meminfo').read_text()}
+          if amount:
+              swap = directory / 'continuation-local-fullness-4f58.swap'
+              if swap.exists():
+                  raise SystemExit('Refusing to overwrite an existing swap file')
+              for command in (['sudo', 'fallocate', '-l', str(amount * gib), str(swap)],
+                              ['sudo', 'chmod', '600', str(swap)],
+                              ['sudo', 'mkswap', str(swap)], ['sudo', 'swapon', str(swap)]):
+                  subprocess.run(command, check=True)
+          Path('export/runner-resources.json').write_text(json.dumps(record, indent=2) + '\n')
+          PYCODE
+      - name: Require qualified native cache and run unchanged common fresh gates
+        id: check
+        timeout-minutes: 120
+        run: python3 controller/tools/lean/continuation_local_fullness_hosted_4f58.py --repo proof --output export check
+      - name: Preserve complete raw proof and prerequisite evidence on every outcome
+        if: always()
+        run: python3 controller/tools/lean/continuation_local_fullness_hosted_4f58.py --repo proof --output export pack
+      - name: Upload complete scoped evidence before any optional cache work
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: continuation-local-fullness-raw-4f58-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            export/*.json
+            export/*.log
+            export/packet/*
+          compression-level: 6
+          retention-days: 30
+          if-no-files-found: warn

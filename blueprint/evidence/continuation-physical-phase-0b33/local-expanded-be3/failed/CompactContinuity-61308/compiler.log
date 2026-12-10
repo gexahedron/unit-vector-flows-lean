@@ -1,0 +1,102 @@
+/workspace/library-files/jain-0b33-runtime-wwot0pf9/validation-expanded/source/JainFirst/Unconditional/ContinuationPhysicalPhase/CompactContinuity.lean:77:4: error: linarith failed to find a contradiction
+D : Type
+inst✝² : Fintype D
+form : SmoothTwoForm (sphereProductModel D) (D → ↑UnitSphere)
+K : ContinuationData form
+lower upper : ChordInterval → Set (D → ↑UnitSphere)
+lowerBrane upperBrane : ChordInterval → BraneData (sphereProductModel D) (D → ↑UnitSphere)
+δ : ℝ
+P : StripData form
+L₀ L₁ : Set (D → ↑UnitSphere)
+V : Type
+inst✝¹ : NormedAddCommGroup V
+inst✝ : NormedSpace ℝ V
+x y : HamiltonianChord P L₀ L₁
+C : ChordFlowCoordinates P L₀ L₁ (↑x) V
+input : C(ChordInterval, D → ↑UnitSphere)
+w : ContinuationStrip K lower upper input ↑x
+u : Strip P x y
+T : NegativeCompactFrames lowerBrane upperBrane δ C w u
+hNatural : ClockIndependentDisplacementReadout T.coefficients.readout
+hFeatures : Continuous fun R => (T.frames ↑R ⋯).features
+N : ℝ
+hN : T.start ≤ N
+S : ℝ
+hS : T.start ≤ S
+z₀ : ℝ × ℝ
+hz₀ : z₀ ∈ Floer.closedStrip
+hN₀ : z₀.1 - N ≤ -(N / 2) - 1
+hS₀ : z₀.1 - S ≤ -(S / 2) - 1
+f : ↑(Ici N) → ℝ × CobordismFixedBoundaryFeatures (D → EuclideanSpace ℝ (Fin 2)) (D → Vec3) :=
+  fun R => (T.frames ↑R ⋯).features (negativeEndSquare (↑R) z₀)
+f₀ : ℝ × CobordismFixedBoundaryFeatures (D → EuclideanSpace ℝ (Fin 2)) (D → Vec3) :=
+  (T.frames S hS).features (negativeEndSquare S z₀)
+e : ↑(Ici N) → (D → EuclideanSpace ℝ (Fin 2)) ≃ₗᵢ[ℝ] D → EuclideanSpace ℝ (Fin 2) :=
+  fun R => negativeEndComparison T (↑R) S ⋯ hS z₀
+hFam : Continuous fun R => (T.frames ↑R ⋯).features
+hPoint : Continuous fun R => negativeEndSquare (↑R) z₀
+hf : Continuous f
+hi : Injective ⇑(fiberDerivative T.coefficients.readout (f₀, 0))
+R : ↑(Ici N)
+v : D → EuclideanSpace ℝ (Fin 2)
+hv : v ∈ ball 0 T.coefficients.radius
+hRN : ↑R ∈ Ici N
+a✝ : -(↑R / 2) - 1 < z₀.1 - ↑R
+⊢ False
+failed
+/workspace/library-files/jain-0b33-runtime-wwot0pf9/validation-expanded/source/JainFirst/Unconditional/ContinuationPhysicalPhase/CompactContinuity.lean:50:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+/workspace/library-files/jain-0b33-runtime-wwot0pf9/validation-expanded/source/JainFirst/Unconditional/ContinuationPhysicalPhase/CompactContinuity.lean:129:4: error: linarith failed to find a contradiction
+D : Type
+inst✝² : Fintype D
+form : SmoothTwoForm (sphereProductModel D) (D → ↑UnitSphere)
+K : ContinuationData form
+lower upper : ChordInterval → Set (D → ↑UnitSphere)
+lowerBrane upperBrane : ChordInterval → BraneData (sphereProductModel D) (D → ↑UnitSphere)
+δ : ℝ
+P : StripData form
+L₀ L₁ : Set (D → ↑UnitSphere)
+V : Type
+inst✝¹ : NormedAddCommGroup V
+inst✝ : NormedSpace ℝ V
+x y : HamiltonianChord P L₀ L₁
+C : ChordFlowCoordinates P L₀ L₁ (↑x) V
+output : C(ChordInterval, D → ↑UnitSphere)
+w : ContinuationStrip K lower upper (↑x) output
+u : Strip P y x
+T : PositiveCompactFrames lowerBrane upperBrane δ C w u
+hNatural : ClockIndependentDisplacementReadout T.coefficients.readout
+hFeatures : Continuous fun R => (T.frames ↑R ⋯).features
+N : ℝ
+hN : T.start ≤ N
+S : ℝ
+hS : T.start ≤ S
+z₀ : ℝ × ℝ
+hz₀ : z₀ ∈ Floer.closedStrip
+hN₀ : N / 2 + 1 ≤ z₀.1 + N
+hS₀ : S / 2 + 1 ≤ z₀.1 + S
+f : ↑(Ici N) → ℝ × CobordismFixedBoundaryFeatures (D → EuclideanSpace ℝ (Fin 2)) (D → Vec3) :=
+  fun R => (T.frames ↑R ⋯).features (positiveEndSquare (↑R) z₀)
+f₀ : ℝ × CobordismFixedBoundaryFeatures (D → EuclideanSpace ℝ (Fin 2)) (D → Vec3) :=
+  (T.frames S hS).features (positiveEndSquare S z₀)
+e : ↑(Ici N) → (D → EuclideanSpace ℝ (Fin 2)) ≃ₗᵢ[ℝ] D → EuclideanSpace ℝ (Fin 2) :=
+  fun R => positiveEndComparison T (↑R) S ⋯ hS z₀
+hFam : Continuous fun R => (T.frames ↑R ⋯).features
+hPoint : Continuous fun R => positiveEndSquare (↑R) z₀
+hf : Continuous f
+hi : Injective ⇑(fiberDerivative T.coefficients.readout (f₀, 0))
+R : ↑(Ici N)
+v : D → EuclideanSpace ℝ (Fin 2)
+hv : v ∈ ball 0 T.coefficients.radius
+hRN : ↑R ∈ Ici N
+a✝ : z₀.1 + ↑R < ↑R / 2 + 1
+⊢ False
+failed
+/workspace/library-files/jain-0b33-runtime-wwot0pf9/validation-expanded/source/JainFirst/Unconditional/ContinuationPhysicalPhase/CompactContinuity.lean:102:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
