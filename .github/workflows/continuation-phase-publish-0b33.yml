@@ -1,0 +1,48 @@
+name: Prepare accepted primary-only continuation phase landing 0b33
+
+on:
+  push:
+    branches: [codex/publish-continuation-physical-phase-0b33]
+    paths:
+      - 'tools/lean/continuation_phase_publish_0b33.py'
+      - '.github/workflows/continuation-phase-publish-0b33.yml'
+      - 'ci/lean/diagnostics/continuation-phase-publication-0b33.json'
+      - 'ci/lean/diagnostics/continuation-phase-publication-proposal-0b33.json'
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: continuation-phase-primary-publication-0b33
+  cancel-in-progress: false
+
+jobs:
+  prepare-reviewed-landing:
+    if: >-
+      github.repository == 'gexahedron/unit-vector-flows-lean' &&
+      github.ref == 'refs/heads/codex/publish-continuation-physical-phase-0b33'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          persist-credentials: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validate accepted pins, render actual blueprint and prepare target-only feature commit
+        run: >-
+          python3 -I -B tools/lean/continuation_phase_publish_0b33.py
+          --work-dir "$RUNNER_TEMP/continuation-phase-primary-publication-0b33"
+      - name: Preserve actual builder and candidate diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: continuation-phase-primary-publication-0b33-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/continuation-phase-primary-publication-0b33/review
+          if-no-files-found: warn
+          retention-days: 30
