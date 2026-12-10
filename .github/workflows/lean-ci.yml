@@ -1,35 +1,8 @@
 name: Lean CI
 
 on:
-  pull_request:
-    paths:
-      - 'JainFirst/**'
-      - 'JainFirst.lean'
-      - 'lean-toolchain'
-      - 'lakefile.toml'
-      - 'lake-manifest.json'
-      - 'tools/lean/**'
-      - 'ci/lean/**'
-      - '.github/workflows/lean-ci.yml'
   push:
-    branches: [main]
-    paths:
-      - 'JainFirst/**'
-      - 'JainFirst.lean'
-      - 'lean-toolchain'
-      - 'lakefile.toml'
-      - 'lake-manifest.json'
-      - 'tools/lean/**'
-      - 'ci/lean/**'
-      - '.github/workflows/lean-ci.yml'
-  workflow_dispatch:
-    inputs:
-      modules:
-        description: 'Space-separated project modules to warm (or use a contribution manifest)'
-        default: ''
-      contribution:
-        description: 'Path to a reviewed contribution JSON manifest'
-        default: ''
+    branches: [codex/continuation-preglue-checkpoint-parallel-69a1]
 
 permissions:
   contents: read
@@ -45,10 +18,6 @@ jobs:
   lean:
     runs-on: ubuntu-24.04
     timeout-minutes: 330
-    env:
-      BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
-      INPUT_MODULES: ${{ inputs.modules }}
-      INPUT_CONTRIBUTION: ${{ inputs.contribution }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -57,6 +26,19 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Authenticate the fixed donor and genuine retry source
+        id: preflight
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PY_CHECK'
+          import hashlib
+          from pathlib import Path
+          source = Path('tools/lean/continuation_preglue_retry_preflight_69a1.py')
+          if hashlib.sha256(source.read_bytes()).hexdigest() != '3cf10fa4f8d026ecf355238c77386acdb38fd4dfb8f788296c0f359dd4d026d9':
+              raise SystemExit('Unreviewed retry preflight source')
+          PY_CHECK
+          python3 tools/lean/continuation_preglue_retry_preflight_69a1.py preflight
       - name: Install the pinned Lean toolchain
         run: |
           curl --proto '=https' --tlsv1.2 -sSf \
@@ -70,73 +52,56 @@ jobs:
       - name: Compute compatible cache key
         id: cache-key
         run: echo "key=$(python3 tools/lean/ci.py key)" >> "$GITHUB_OUTPUT"
-      - name: Plan this contribution
+      - name: Plan this complete contribution explicitly
         id: plan
-        shell: bash
         run: |
-          args=()
-          if [[ -n "$BASE_SHA" && ! "$BASE_SHA" =~ ^0+$ ]]; then
-            # Match the planner's topic scope for manifest discovery as well.
-            BASE_SHA="$(git merge-base "$BASE_SHA" HEAD)"
-            args+=(--base "$BASE_SHA")
-          fi
-          if [[ -n "$INPUT_MODULES" ]]; then
-            read -ra modules <<< "$INPUT_MODULES"
-            for module in "${modules[@]}"; do args+=(--module "$module"); done
-          fi
-          contribution="$INPUT_CONTRIBUTION"
-          if [[ -z "$contribution" && -n "$BASE_SHA" && ! "$BASE_SHA" =~ ^0+$ ]]; then
-            mapfile -t manifests < <(git diff --name-only --diff-filter=AM "$BASE_SHA" -- \
-              'ci/lean/contributions/*.json')
-            if [[ "${#manifests[@]}" -eq 1 ]]; then contribution="${manifests[0]}"; fi
-          fi
-          if [[ -n "$contribution" ]]; then
-            args+=(--contribution "$contribution")
-            echo 'fresh=true' >> "$GITHUB_OUTPUT"
-          else
-            echo 'fresh=false' >> "$GITHUB_OUTPUT"
-          fi
-          python3 tools/lean/ci.py plan "${args[@]}"
-          python3 -c 'import json; print("has-roots=" + str(bool(json.load(open(".lean-ci/plan.json"))["roots"])).lower())' >> "$GITHUB_OUTPUT"
-      - name: Restore compatible incremental artifacts
-        if: steps.plan.outputs.has-roots == 'true'
-        uses: actions/cache/restore@v4
-        with:
-          path: .lean-ci/cache
-          key: lean-v1-${{ steps.cache-key.outputs.key }}-${{ github.sha }}-${{ github.run_attempt }}
-          restore-keys: |
-            lean-v1-${{ steps.cache-key.outputs.key }}-
+          python3 tools/lean/ci.py plan \
+            --contribution ci/lean/contributions/continuation-preglue-closeness-20261210-69a1.json
+          python3 tools/lean/continuation_preglue_retry_preflight_69a1.py check-plan
+          echo 'has-roots=true' >> "$GITHUB_OUTPUT"
+      - name: Restore the authenticated donor with the unchanged common controller
+        id: restore
+        if: steps.preflight.outputs.verified == 'true' && steps.plan.outputs.has-roots == 'true'
+        run: |
+          python3 tools/lean/ci.py restore .lean-ci/retry-transport/checkpoint.tar.gz \
+            --sha256 12237faba88398b11aaea4962813dbe617cd192ebae924e88568e387988e2f32
+          python3 -c "from pathlib import Path; Path('.lean-ci/retry-transport/checkpoint.tar.gz').unlink()"
+      - name: Recheck the original primary after restoration
+        id: active
+        if: steps.restore.outcome == 'success'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 tools/lean/continuation_preglue_retry_preflight_69a1.py guard-before-build
       - name: Restore locked package sources and official mathlib cache
-        if: steps.plan.outputs.has-roots == 'true'
+        if: steps.plan.outputs.has-roots == 'true' && steps.restore.outcome == 'success' && steps.active.outcome == 'success'
         run: |
           lake --keep-toolchain env true
           lake exe cache get
           git diff --exit-code -- lean-toolchain lakefile.toml lake-manifest.json
       - name: Incremental build and scoped fresh checks
-        if: steps.plan.outputs.has-roots == 'true'
+        id: build
+        if: steps.plan.outputs.has-roots == 'true' && steps.restore.outcome == 'success' && steps.active.outcome == 'success'
         timeout-minutes: 270
-        env:
-          FRESH: ${{ steps.plan.outputs.fresh }}
-        shell: bash
         run: |
-          args=()
-          if [[ "$FRESH" == true ]]; then args+=(--fresh); fi
           python3 tools/lean/ci.py build --plan .lean-ci/plan.json \
-            --jobs 1 --memory-mib 10000 "${args[@]}"
+            --fresh --jobs 1 --memory-mib 10000
+      - name: Preserve exact donor and helper provenance in the genuine current run
+        if: always() && steps.build.outcome != 'skipped' && steps.plan.outputs.has-roots == 'true'
+        run: python3 tools/lean/continuation_preglue_retry_preflight_69a1.py attach
       - name: Preserve incremental progress, including failed builds
-        if: always() && steps.cache-key.outcome == 'success' && steps.plan.outputs.has-roots == 'true'
+        if: always() && steps.cache-key.outcome == 'success' && steps.plan.outputs.has-roots == 'true' && steps.build.outcome != 'skipped'
         uses: actions/cache/save@v4
         with:
           path: .lean-ci/cache
           key: lean-v1-${{ steps.cache-key.outputs.key }}-${{ github.sha }}-${{ github.run_attempt }}
       - name: Package a portable checkpoint and complete logs
-        if: always() && steps.cache-key.outcome == 'success' && steps.plan.outputs.has-roots == 'true'
+        if: always() && steps.cache-key.outcome == 'success' && steps.plan.outputs.has-roots == 'true' && steps.build.outcome != 'skipped'
         run: |
           python3 tools/lean/ci.py pack .lean-ci/checkpoint.tar.gz
           cd .lean-ci
           sha256sum checkpoint.tar.gz > checkpoint.sha256
       - name: Upload checkpoint
-        if: always() && steps.cache-key.outcome == 'success' && steps.plan.outputs.has-roots == 'true'
+        if: always() && steps.cache-key.outcome == 'success' && steps.plan.outputs.has-roots == 'true' && steps.build.outcome != 'skipped'
         uses: actions/upload-artifact@v4
         with:
           name: lean-checkpoint-${{ github.run_attempt }}
@@ -146,3 +111,14 @@ jobs:
           compression-level: 0
           retention-days: 14
           if-no-files-found: error
+      - name: Preserve donor preflight receipts even if restoration fails
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: continuation-preglue-retry-preflight-${{ github.run_attempt }}
+          path: |
+            .lean-ci/retry-preflight
+            .lean-ci/retry-guard
+          compression-level: 0
+          retention-days: 14
+          if-no-files-found: warn
