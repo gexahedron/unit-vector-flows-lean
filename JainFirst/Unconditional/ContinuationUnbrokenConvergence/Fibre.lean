@@ -4,13 +4,18 @@ public import JainFirst.Unconditional.ContinuationUnbrokenConvergence.NativeInde
 public import Mathlib.Topology.Order
 
 /-!
-# Convergence in the original retained native index fibre
+# Convergence in a retained regular-witness index fibre
 
 The carrier is the original native continuation-strip carrier at its fixed
 parameter, full input/output paths and boundary tracks. Membership in its
 index-`k` subtype is witnessed by an actual `RetainedNativeState` whose
 literal state derivative has Fredholm index `k`. It is not defined by an
 independently assigned integer-valued function.
+
+This is the retained regular-witness fibre. Identifying its index predicate
+with a caller's pre-existing native index function requires the explicit
+same-operator readback recorded below; no chart-independent index
+classification is asserted here.
 
 The topology is induced by the same compactified native map. The final
 fixed-pair and moving-pair consumers combine whole-square convergence with
@@ -51,8 +56,9 @@ variable {E H M Z : Type}
   {form : SmoothTwoForm I M} {D₀ : ContinuationData form}
   {Pminus Pplus : StripData form} {O K : Set M}
 
-/-- The original index fibre: its points are native strips, and membership
-requires an actual retained chart/state derivative of the specified index. -/
+/-- The retained regular-witness index fibre: its points are original native
+strips, and membership requires an actual regular retained chart/state
+whose derivative has the specified index. -/
 def RetainedIndexFibre
     (family : AdmissibleContinuationFamily D₀ Pminus Pplus O K) (δ : ℝ)
     (lowerBrane upperBrane : CI → BraneData I M)
@@ -95,8 +101,29 @@ theorem nonempty_retainedNativeState_iff_nativeRegularAt
   · rintro ⟨C, x, hDomain, hCore, hMap, hZero, hFredholm, hIndex, hSurjective⟩
     exact ⟨⟨C, x, hDomain, hCore, hMap, hZero, hFredholm, hIndex, hSurjective⟩⟩
 
-/-- View the given native strip in its index fibre using the supplied
-original retained state and its actual derivative index. -/
+/-- Identification with a caller's pre-existing native index requires
+readback to the literal state derivative for every retained witness of this
+same strip. Native regularity supplies such a witness. This theorem records
+that exact obligation; it does not prove the readback or change the weight,
+chart, state, parameter, full endpoints or boundary tracks. -/
+theorem retainedIndex_iff_index_of_nativeRegularAt_and_readback
+    (index : ContinuationStrip (family.data a) lower upper input output → ℤ)
+    (u : ContinuationStrip (family.data a) lower upper input output)
+    (hRegular : NativeRegularAt (Z := Z) family δ lower upper lowerBrane upperBrane
+      input output (a, u.map))
+    (hRead : ∀ w : RetainedNativeState (Z := Z) family δ lowerBrane upperBrane u,
+      w.stateOperator.index = index u) :
+    (∃ w : RetainedNativeState (Z := Z) family δ lowerBrane upperBrane u,
+      w.stateOperator.index = k) ↔ index u = k := by
+  constructor
+  · rintro ⟨w, hw⟩
+    exact (hRead w).symm.trans hw
+  · intro hk
+    obtain ⟨w⟩ := (nonempty_retainedNativeState_iff_nativeRegularAt u).2 hRegular
+    exact ⟨w, (hRead w).trans hk⟩
+
+/-- View the given native strip in its retained regular-witness index fibre
+using the supplied original retained state and its actual derivative index. -/
 def retainedIndexPoint
     (u : ContinuationStrip (family.data a) lower upper input output)
     (w : RetainedNativeState (Z := Z) family δ lowerBrane upperBrane u)
@@ -111,8 +138,9 @@ def retainedIndexPoint
     (hIndex : w.stateOperator.index = k) :
     (retainedIndexPoint u w hIndex).val = u := rfl
 
-/-- Convergence in the native index fibre is exactly convergence of the
-same compactified maps. Index membership does not alter the topology. -/
+/-- Convergence in the retained regular-witness index fibre is exactly
+convergence of the same compactified maps. Index membership does not alter
+the topology. -/
 theorem tendsto_retainedIndexFibre_iff_maps
     (u : ℕ → RetainedIndexFibre (Z := Z) family δ lowerBrane upperBrane a
       lower upper input output k)
@@ -127,8 +155,9 @@ theorem tendsto_retainedIndexFibre_iff_maps
           lower upper input output k ↦ q.val.map) inferInstance) v) ↔ _
   rw [nhds_induced, tendsto_comap_iff] <;> rfl
 
-/-- Whole-square convergence lifts to the same native index fibre once the
-supplied original source and limit derivatives have index `k`. -/
+/-- Whole-square convergence lifts to the same retained regular-witness
+index fibre once the supplied original source and limit derivatives have
+index `k`. -/
 theorem tendsto_retainedIndexFibre_of_maps
     (u : ℕ → ContinuationStrip (family.data a) lower upper input output)
     (v : ContinuationStrip (family.data a) lower upper input output)
@@ -161,9 +190,9 @@ variable {E H M Z : Type}
   {lowerBrane upperBrane : CI → BraneData I M}
   {input output : C(CI, M)}
 
-/-- The fixed-pair limit lies in the same original native index fibre and
-the original sequence converges to it there. The index is proved using the
-literal closed class difference and original relative-index law. -/
+/-- The fixed-pair limit lies in the same retained regular-witness index
+fibre and the original sequence converges to it there. The index is proved
+using the literal closed class difference and original relative-index law. -/
 theorem fixedPair_retainedIndexFibre_converges_of_original_relative_law
     (u : ℕ → ContinuationStrip (family.data a) (fun _ ↦ low) (fun _ ↦ high)
       input output)
@@ -225,10 +254,11 @@ variable {Z : Type} [NormedAddCommGroup Z] [NormedSpace ℝ Z] [ProperSpace Z]
 
 local notation "Labels" => stripLabels (cobordismFixedBoundaryLower W.outgoingProfile L) U
 
-/-- The actual moving native limit lies in its original index fibre and the
-given whole-square convergent sequence converges there. The original collared
-class may stabilize after one refinement, used only for the scalar index
-comparison; the convergence conclusion keeps the original sequence. -/
+/-- The actual moving native limit lies in its retained regular-witness
+index fibre and the given whole-square convergent sequence converges there.
+The original collared class may stabilize after one refinement, used only
+for the scalar index comparison; the convergence conclusion keeps the
+original sequence. -/
 theorem collared_retainedIndexFibre_converges_of_original_class_refinement
     (u : ℕ → ContinuationStrip (family.data a) lower upper input output)
     (v : ContinuationStrip (family.data a) lower upper input output)
