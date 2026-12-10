@@ -75,12 +75,12 @@ variable {P : StripData σ} {stage : Finset E}
 
 /-- The original ordinary centre vertical derivative read in the
 actual preglue frame. It becomes a frame comparison on physical collars. -/
-def ordinaryToPreglueReadout
+def _root_.JainFirst.Pairwise.NativeSelectedContinuationReadoutDraft.ordinaryToPreglueReadout
     (A : FixedCoefficients incl F) (C : CompletedPhysicalSection G φ axes u δ)
     {centre : C(Square, Pt)}
     (W : FramedSectionAt K δ lower upper lowerBrane upperBrane input output A centre)
-    (shift : ℝ) (z : Point) : Fibre →L[ℝ] Fibre :=
-  (cobordismFixedBoundary_smoothLeftInverse
+    (shift : ℝ) (z : Point) : Fibre →L[ℝ] Fibre := by
+  exact (cobordismFixedBoundary_smoothLeftInverse
     (fiberDerivative A.readout (stripMap W.features z, 0))).comp
       (fiberDerivative (mixedStageCompatibleCoreSpatialAmbient G φ axes (core u))
         (mixedStageCompatibleCoreSpatialFeatureMap G axes (core u) C.frame
@@ -88,12 +88,12 @@ def ordinaryToPreglueReadout
 
 /-- The reversed finite field uses the original ordinary stage Gram
 reader; it does not replace that reader by a newly chosen chart. -/
-def preglueToOrdinaryReadout
+def _root_.JainFirst.Pairwise.NativeSelectedContinuationReadoutDraft.preglueToOrdinaryReadout
     (A : FixedCoefficients incl F) (C : CompletedPhysicalSection G φ axes u δ)
     {centre : C(Square, Pt)}
     (W : FramedSectionAt K δ lower upper lowerBrane upperBrane input output A centre)
-    (shift : ℝ) (z : Point) : Fibre →L[ℝ] Fibre :=
-  (mixedStageCompatibleCoreSpatialRead G φ axes (core u)
+    (shift : ℝ) (z : Point) : Fibre →L[ℝ] Fibre := by
+  exact (mixedStageCompatibleCoreSpatialRead G φ axes (core u)
     (mixedStageCompatibleCoreSpatialFeatureMap G axes (core u) C.frame
       (z + (shift, 0)), 0)).comp
         (fiberDerivative A.readout (stripMap W.features z, 0))
@@ -107,15 +107,15 @@ theorem exists_uniform_preglue_ordinary_readout_bounds
     ∃ B ≥ (0 : ℝ), ∀ (centre : C(Square, Pt))
       (W : FramedSectionAt K δ lower upper lowerBrane upperBrane input output A centre)
       (shift : ℝ),
-      ContDiffOn ℝ ∞ (ordinaryToPreglueReadout G φ axes u A C W shift) closedStrip ∧
-      ContDiffOn ℝ ∞ (preglueToOrdinaryReadout G φ axes u A C W shift) closedStrip ∧
-      ∀ z ∈ closedStrip,
+      ContDiffOn ℝ ∞ (ordinaryToPreglueReadout G φ axes u A C W shift) Floer.closedStrip ∧
+      ContDiffOn ℝ ∞ (preglueToOrdinaryReadout G φ axes u A C W shift) Floer.closedStrip ∧
+      ∀ z ∈ Floer.closedStrip,
         ‖ordinaryToPreglueReadout G φ axes u A C W shift z‖ ≤ B ∧
         ‖fderivWithin ℝ (ordinaryToPreglueReadout G φ axes u A C W shift)
-          closedStrip z‖ ≤ B ∧
+          Floer.closedStrip z‖ ≤ B ∧
         ‖preglueToOrdinaryReadout G φ axes u A C W shift z‖ ≤ B ∧
         ‖fderivWithin ℝ (preglueToOrdinaryReadout G φ axes u A C W shift)
-          closedStrip z‖ ≤ B := by
+          Floer.closedStrip z‖ ≤ B := by
   let χ := mixedStageCompatibleCoreSpatialFeatureMap G axes (core u) C.frame
   let L := range (mixedStageCompatibleCoreSpatialFeatures G axes (core u) C.frame)
   let dom := mixedStageCompatibleCoreSpatialCoefficientDomain G φ axes (core u)
@@ -174,27 +174,27 @@ theorem exists_uniform_preglue_ordinary_readout_bounds
     hCompact (hU₀.prod hU₁) hDomain hΦ₁ Dbound
   refine ⟨max B₀ B₁, hB₀.trans (le_max_left _ _), fun centre W shift ↦ ?_⟩
   let q (z : Point) := (stripMap W.features z, χ (z + (shift, 0)))
-  have hShift (z : Point) (hz : z ∈ closedStrip) : z + (shift, 0) ∈ closedStrip := by
+  have hShift (z : Point) (hz : z ∈ Floer.closedStrip) : z + (shift, 0) ∈ Floer.closedStrip := by
     change (z + (shift, 0)).2 ∈ Icc (0 : ℝ) 1
     rw [Prod.snd_add, add_zero]
     exact hz
-  have hχ : ContDiffOn ℝ ∞ χ closedStrip :=
+  have hχ : ContDiffOn ℝ ∞ χ Floer.closedStrip :=
     contDiffOn_mixedStageCompatibleCoreSpatialFeatureMap G axes (core u) C.frame
-  have hχShift : ContDiffOn ℝ ∞ (fun z ↦ χ (z + (shift, 0))) closedStrip :=
+  have hχShift : ContDiffOn ℝ ∞ (fun z ↦ χ (z + (shift, 0))) Floer.closedStrip :=
     hχ.comp (contDiff_id.add contDiff_const).contDiffOn hShift
-  have hq : ContDiffOn ℝ ∞ q closedStrip := W.features_smooth.prodMk hχShift
-  have hRange : MapsTo q closedStrip (A.featureSet ×ˢ L) := fun z _ ↦
+  have hq : ContDiffOn ℝ ∞ q Floer.closedStrip := W.features_smooth.prodMk hχShift
+  have hRange : MapsTo q Floer.closedStrip (A.featureSet ×ˢ L) := fun z _ ↦
     ⟨W.features_mem (stripParameter z.1, chordParameter z.2),
       mem_range_self (stripParameter (z + (shift, 0)).1, chordParameter (z + (shift, 0)).2)⟩
-  have hDq (z : Point) (hz : z ∈ closedStrip) :
-      ‖fderivWithin ℝ q closedStrip z‖ ≤ Dbound := by
-    have hShiftD : fderivWithin ℝ (fun w ↦ χ (w + (shift, 0))) closedStrip z =
-        fderivWithin ℝ χ closedStrip (z + (shift, 0)) := by
+  have hDq (z : Point) (hz : z ∈ Floer.closedStrip) :
+      ‖fderivWithin ℝ q Floer.closedStrip z‖ ≤ Dbound := by
+    have hShiftD : fderivWithin ℝ (fun w ↦ χ (w + (shift, 0))) Floer.closedStrip z =
+        fderivWithin ℝ χ Floer.closedStrip (z + (shift, 0)) := by
       rw [fderivWithin_comp_add_right, JainFirst.Native.StripAnalysis.closedStrip_vadd]
     have hPreD := (W.features_smooth.differentiableOn (by simp) z hz).hasFDerivWithinAt
     have hOrdD := (hχShift.differentiableOn (by simp) z hz).hasFDerivWithinAt
     have hqD := (hPreD.prodMk hOrdD).fderivWithin (uniqueDiffOn_closedStrip z hz)
-    change fderivWithin ℝ q closedStrip z = _ at hqD
+    change fderivWithin ℝ q Floer.closedStrip z = _ at hqD
     rw [hqD, ContinuousLinearMap.opNorm_prod, hShiftD]
     exact max_le_max (W.features_deriv_le hz)
       (norm_fderivWithin_mixedStageCompatibleCoreSpatialFeatureMap_le G axes (core u) C.frame

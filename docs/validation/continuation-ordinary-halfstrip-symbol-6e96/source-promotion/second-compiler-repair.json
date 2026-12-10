@@ -1,0 +1,123 @@
+{
+  "failed_source": "63b8180deca2f74a6e68ffc090e8b7808d532ac6",
+  "run": 48662948691,
+  "attempt": 1,
+  "job": 149568442925,
+  "original_incremental_log_sha256": "3bce18092362db57420697f457f0dc751a9d39ac3eeeef28d0844aa85a91f88c",
+  "source_changes": [
+    {
+      "path": "JainFirst/Floer/V4/PairExistence/SpatialTubeAmbientPairJet.lean",
+      "old_bytes": 11140,
+      "old_sha256": "31e5a9dbdd7e2d43c0a9fbee16127b83da5302d3e9c5ab076785784f2ac32fd0",
+      "bytes": 11182,
+      "sha256": "b59ec06bd96512a69637b4442e49470f0103a27e31965dc5a0add39f25fdc488",
+      "git_blob": "e6106f6851cbb55c941684a24d65668bc80af360",
+      "changes": [
+        {
+          "old": "    simpa only [Prod.snd_add, add_zero] using hz",
+          "new": "    change z.2 ∈ Ioo (0 : ℝ) 1 at hz\n    simpa only [Prod.snd_add, add_zero] using hz",
+          "count": 3,
+          "reason": "Unfold the actual input strip membership before simplifying the translated coordinate."
+        },
+        {
+          "old": "    fderiv_comp_add_right (shift, 0)",
+          "new": "    fderiv_comp_add_right ((shift, 0) : Point)",
+          "count": 1,
+          "reason": "Keep both source coordinates real before typeclass inference."
+        },
+        {
+          "old": "  let B := T.tube_frame w x hx",
+          "new": "  let B : E ≃L[ℝ] E := T.tube_frame w x hx",
+          "count": 1,
+          "reason": "Use the original frame with its model-space type explicitly visible."
+        },
+        {
+          "old": "  let a := mfderiv",
+          "new": "  let a : E := mfderiv",
+          "count": 1,
+          "reason": "Fix the original longitudinal tangent derivative to its definitionally equal model space."
+        },
+        {
+          "old": "  let b := mfderiv",
+          "new": "  let b : E := mfderiv",
+          "count": 1,
+          "reason": "Fix the original transverse tangent derivative to its definitionally equal model space."
+        },
+        {
+          "old": "  let H₀ := chordVectorField A z.2 y",
+          "new": "  let H₀ : E := chordVectorField A z.2 y",
+          "count": 1,
+          "reason": "Expose the existing tangent-space model type for residual algebra."
+        },
+        {
+          "old": "  let J := A.complexStructure.tangentEndomorphism (z.2, y)",
+          "new": "  let J : E →L[ℝ] E := A.complexStructure.tangentEndomorphism (z.2, y)",
+          "count": 1,
+          "reason": "Expose the original complex-structure endomorphism model type."
+        },
+        {
+          "old": "    rw [hX, ← map_add L b (B.symm xt), ← map_sub L (b + B.symm xt) H₀,",
+          "new": "    have hXat : X (z.2, i y) = L H₀ := hX z.2 y\n    rw [hXat, ← map_add L b (B.symm xt), ← map_sub L (b + B.symm xt) H₀,",
+          "count": 1,
+          "reason": "Use the exact compatibility equation in the already fixed original model types."
+        },
+        {
+          "old": "  dsimp only\n  simp only [add_zero]\n  change B",
+          "new": "  change B",
+          "count": 1,
+          "reason": "Remove the no-progress diagnostic step; the existing change states the normalized original residual directly."
+        },
+        {
+          "old": "  simp only [spatialCoefficientFirstJet, p, add_apply, ContinuousLinearMap.comp_apply,\n    ContinuousLinearMap.prod_apply, ContinuousLinearMap.fst_apply,\n    ContinuousLinearMap.snd_apply, ContinuousLinearMap.id_apply,\n    ContinuousLinearMap.zero_apply, ContinuousLinearMap.flip_apply, add_assoc, add_comm, add_left_comm]",
+          "new": "  change j.2.1 + (G (q, x) j.2.2 + (fderiv ℝ G (q, x) (0, j.1)) xt) +\n      fderiv ℝ (fun y : E ↦ F (q, y)) x j.1 = _\n  simp only [spatialCoefficientFirstJet]\n  abel",
+          "count": 1,
+          "reason": "Normalize the literal product derivative by definitional equality, then additive algebra; avoids nonexistent/deprecated projection simp names."
+        }
+      ]
+    },
+    {
+      "path": "JainFirst/Pairwise/NativeContinuationPreglueOrdinaryReadoutUniform.lean",
+      "old_bytes": 11811,
+      "old_sha256": "eab05a1e282b48d7461d460c0cc2f9a2480f9050112cbe5b0dc953c20ebeb072",
+      "bytes": 12055,
+      "sha256": "03c1f3a8564ea5713e8ad053c0fca394786d201d108348d67e40beaba9969b7e",
+      "git_blob": "dd05278e4a1864ea73ccc106e5f2667d032cfbce",
+      "changes": [
+        {
+          "old": "def ordinaryToPreglueReadout\n",
+          "new": "def _root_.JainFirst.Pairwise.NativeSelectedContinuationReadoutDraft.ordinaryToPreglueReadout\n",
+          "count": 1,
+          "reason": "Make the required declaration namespace explicit after unknown-name diagnostics."
+        },
+        {
+          "old": "def preglueToOrdinaryReadout\n",
+          "new": "def _root_.JainFirst.Pairwise.NativeSelectedContinuationReadoutDraft.preglueToOrdinaryReadout\n",
+          "count": 1,
+          "reason": "Make the required declaration namespace explicit after unknown-name diagnostics."
+        },
+        {
+          "old": " :=\n  (cobordismFixedBoundary_smoothLeftInverse\n    (fiberDerivative A.readout (stripMap W.features z, 0))).comp\n      (fiberDerivative (mixedStageCompatibleCoreSpatialAmbient G φ axes (core u))\n        (mixedStageCompatibleCoreSpatialFeatureMap G axes (core u) C.frame\n          (z + (shift, 0)), 0))",
+          "new": " := by\n  exact (cobordismFixedBoundary_smoothLeftInverse\n    (fiberDerivative A.readout (stripMap W.features z, 0))).comp\n      (fiberDerivative (mixedStageCompatibleCoreSpatialAmbient G φ axes (core u))\n        (mixedStageCompatibleCoreSpatialFeatureMap G axes (core u) C.frame\n          (z + (shift, 0)), 0))",
+          "count": 1,
+          "reason": "Elaborate the unchanged finite-map body explicitly as a term proof so parameter uses are retained in declaration information."
+        },
+        {
+          "old": " :=\n  (mixedStageCompatibleCoreSpatialRead G φ axes (core u)\n    (mixedStageCompatibleCoreSpatialFeatureMap G axes (core u) C.frame\n      (z + (shift, 0)), 0)).comp\n        (fiberDerivative A.readout (stripMap W.features z, 0))",
+          "new": " := by\n  exact (mixedStageCompatibleCoreSpatialRead G φ axes (core u)\n    (mixedStageCompatibleCoreSpatialFeatureMap G axes (core u) C.frame\n      (z + (shift, 0)), 0)).comp\n        (fiberDerivative A.readout (stripMap W.features z, 0))",
+          "count": 1,
+          "reason": "Elaborate the unchanged finite-map body explicitly as a term proof so parameter uses are retained in declaration information."
+        },
+        {
+          "kind": "exact-token-qualification",
+          "token": "closedStrip",
+          "new": "Floer.closedStrip",
+          "count": 16,
+          "reason": "Select the same intended Floer closed strip as the freshly built UniformJets dependency; no domain shrinkage."
+        }
+      ]
+    }
+  ],
+  "fresh_gate_unchanged": true,
+  "compiler_acceptance": false,
+  "qualification": "Bounded response to the original second failed build. The original definitions, frame, tube, shifts, planes, weight and nonzero residual are retained. Explicit ordinary definition names/term elaboration respond to the original missing-name diagnostics; their precise compiler cause is not asserted. Closed-strip qualification selects the same intended Floer domain as the newly built UniformJets dependency. All twelve original fresh roots, the exhaustive audit, parser and build controls remain unchanged. No compiler or mathematical acceptance is asserted."
+}

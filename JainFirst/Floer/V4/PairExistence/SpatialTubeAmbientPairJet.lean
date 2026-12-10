@@ -56,6 +56,7 @@ theorem contDiffAt_ambientShift
     ContDiffAt ℝ ∞ (T.ambientShift i shift) (z, x) := by
   have hz' : z + (shift, 0) ∈ Floer.openStrip := by
     change (z + (shift, 0)).2 ∈ Ioo (0 : ℝ) 1
+    change z.2 ∈ Ioo (0 : ℝ) 1 at hz
     simpa only [Prod.snd_add, add_zero] using hz
   have hArg : ContMDiffAt 𝓘(ℝ, Point × E) 𝓘(ℝ, Point × E) ∞
       (fun p : Point × E ↦ (p.1 + (shift, 0), p.2)) (z, x) :=
@@ -72,6 +73,7 @@ theorem vertical_ambientShift
         ((T.tube_frame (z + (shift, 0)) x hx).symm v) := by
   have hz' : z + (shift, 0) ∈ Floer.openStrip := by
     change (z + (shift, 0)).2 ∈ Ioo (0 : ℝ) 1
+    change z.2 ∈ Ioo (0 : ℝ) 1 at hz
     simpa only [Prod.snd_add, add_zero] using hz
   have hArgSmooth : ContDiff ℝ ∞ (fun y : E ↦ (z + (shift, 0), y)) :=
     contDiff_const.prodMk contDiff_id
@@ -95,6 +97,7 @@ theorem horizontal_ambientShift
           (z + (shift, 0)) v) := by
   have hz' : z + (shift, 0) ∈ Floer.openStrip := by
     change (z + (shift, 0)).2 ∈ Ioo (0 : ℝ) 1
+    change z.2 ∈ Ioo (0 : ℝ) 1 at hz
     simpa only [Prod.snd_add, add_zero] using hz
   have hArgSmooth : ContDiff ℝ ∞ (fun q : Point ↦ (q, x)) :=
     contDiff_id.prodMk contDiff_const
@@ -109,7 +112,7 @@ theorem horizontal_ambientShift
   rw [mfderiv_eq_fderiv] at h
   have hShift : fderiv ℝ (fun q : Point ↦ i (T.tube (q + (shift, 0), x))) z =
       fderiv ℝ (fun q : Point ↦ i (T.tube (q, x))) (z + (shift, 0)) :=
-    fderiv_comp_add_right (shift, 0)
+    fderiv_comp_add_right ((shift, 0) : Point)
   change fderiv ℝ (fun q : Point ↦ i (T.tube (q + (shift, 0), x))) z v = _
   rw [hShift]
   exact h
@@ -154,12 +157,12 @@ theorem tubeResidualH_ambientShift_eq_pair
         T.pairZerothResidualInFrame A (z + (shift, 0)) x := by
   let w := z + (shift, 0)
   let y := T.tube (w, x)
-  let B := T.tube_frame w x hx
+  let B : E ≃L[ℝ] E := T.tube_frame w x hx
   let L : E →L[ℝ] W := mfderiv I 𝓘(ℝ, W) i y
-  let a := mfderiv 𝓘(ℝ, Point) I (fun q : Point ↦ T.tube (q, x)) w (1, 0)
-  let b := mfderiv 𝓘(ℝ, Point) I (fun q : Point ↦ T.tube (q, x)) w (0, 1)
-  let H₀ := chordVectorField A z.2 y
-  let J := A.complexStructure.tangentEndomorphism (z.2, y)
+  let a : E := mfderiv 𝓘(ℝ, Point) I (fun q : Point ↦ T.tube (q, x)) w (1, 0)
+  let b : E := mfderiv 𝓘(ℝ, Point) I (fun q : Point ↦ T.tube (q, x)) w (0, 1)
+  let H₀ : E := chordVectorField A z.2 y
+  let J : E →L[ℝ] E := A.complexStructure.tangentEndomorphism (z.2, y)
   have hRead (v : E) :
       cobordismFixedBoundary_smoothLeftInverse (vertical (T.ambientShift i shift) z x)
         (L v) = B v := T.ambientShift_reader_frame i hi hiInj shift hz hx v
@@ -174,14 +177,13 @@ theorem tubeResidualH_ambientShift_eq_pair
     change L a + L (B.symm xs) +
       Jt (z.2, i y) (L b + L (B.symm xt) - X (z.2, i y)) = _
     have hCompat (v : E) : Jt (z.2, i y) (L v) = L (J v) := hJ z.2 y v
-    rw [hX, ← map_add L b (B.symm xt), ← map_sub L (b + B.symm xt) H₀,
+    have hXat : X (z.2, i y) = L H₀ := hX z.2 y
+    rw [hXat, ← map_add L b (B.symm xt), ← map_sub L (b + B.symm xt) H₀,
       hCompat, ← map_add L a (B.symm xs),
       ← map_add L (a + B.symm xs) (J (b + B.symm xt - H₀))]
   rw [tubeResidualH, hAmbient, hRead]
   simp only [pairPrincipalInFrame, pairZerothResidualInFrame, dite_eq_left hx,
     ContinuousLinearMap.comp_apply, Prod.snd_add, add_zero]
-  dsimp only
-  simp only [add_zero]
   change B (a + B.symm xs + J (b + B.symm xt - H₀)) =
     xs + B (J (B.symm xt)) + B (a + J (b - H₀))
   simp only [map_add, map_sub, ContinuousLinearEquiv.apply_symm_apply]
@@ -222,9 +224,9 @@ theorem fderiv_coefficientJetResidual
     (hG'.clm_apply hSecond.snd)).add hF'
   change HasFDerivAt (coefficientJetResidual G F q) _ p at hD
   rw [hD.fderiv]
-  simp only [spatialCoefficientFirstJet, p, add_apply, ContinuousLinearMap.comp_apply,
-    ContinuousLinearMap.prod_apply, ContinuousLinearMap.fst_apply,
-    ContinuousLinearMap.snd_apply, ContinuousLinearMap.id_apply,
-    ContinuousLinearMap.zero_apply, ContinuousLinearMap.flip_apply, add_assoc, add_comm, add_left_comm]
+  change j.2.1 + (G (q, x) j.2.2 + (fderiv ℝ G (q, x) (0, j.1)) xt) +
+      fderiv ℝ (fun y : E ↦ F (q, y)) x j.1 = _
+  simp only [spatialCoefficientFirstJet]
+  abel
 
 end JainFirst.Analysis
