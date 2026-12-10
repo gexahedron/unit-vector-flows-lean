@@ -4,7 +4,7 @@
 
 This packet prepares a read-only check of **one complete execution of the seven-origin, 54-public-head Audit**. It is not executed Lean evidence. The checker always leaves final acceptance pending: a zero checker exit code means only that the supplied log is structurally complete and internally consistent with the pinned inventory.
 
-The immutable expected sources are Generic 0f39ec88, Tracks e4584593, Selected 8b18948e, Main 3d65019b, NativeFiniteness 2ad8e173, SelectedLimits 5a23f67d, Application 96278397, and Audit 10a15b91. Full Git and SHA256 identities appear in executed-audit-expectations.json. Contribution manifest 927b3a54 contains exactly the seven implementation roots and one Audit root for continuation-homotopies--composition-preglue.
+The immutable expected sources are Generic 0f39ec88, Tracks e4584593, Selected 8b18948e, Main 3d65019b, NativeFiniteness 2ad8e173, SelectedLimits 5a23f67d, Application df127960, and Audit 10a15b91. Full Git and SHA256 identities appear in executed-audit-expectations.json. Contribution manifest 927b3a54 contains exactly the seven implementation roots and one Audit root for continuation-homotopies--composition-preglue.
 
 The old four-origin source630/standby0ec diagnostic does not satisfy this inventory. The current checker must reject such a log as incomplete for this scope.
 
@@ -85,3 +85,5 @@ Review the complete emitted statements and contract bodies for the following rel
 - The remaining suppliers are the existing actual-index-attachment, fixed-index-energy, index-zero-single-level and unbroken-limit-convergence obligations. Preserve the three surviving direct blueprint needs and do not restore the retired finite-counts ID.
 
 A structurally valid Audit can still expose a wrong mathematical statement. Any such mismatch blocks acceptance and must be reported before a status change.
+
+The Application df127960 candidate additionally expands the literal original movingEndBrane body and imports its existing public continuationGaugeImage constructor. Its theorem statements and the 54-head inventory are unchanged; new current-recipe/fresh execution remains required. Source review: 4224e083f0fbe1b72d3d9e9928517ace0510bdbe. The checker code changes only its exact expectation-file pin for this revision; all 16 synthetic-test results and the fail-closed guard review remain applicable to the unchanged logic.
