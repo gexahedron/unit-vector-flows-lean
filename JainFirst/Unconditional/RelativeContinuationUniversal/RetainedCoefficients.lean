@@ -184,6 +184,7 @@ def sectionMap : StripW1p δ P.reference.planes 4 × Parameter → TargetLp :=
     P.reference.background P.reference.backgroundDomain P.reference.backgroundDomain_open
     p₀ P.principal P.zeroth P.principal_smooth P.zeroth_smooth (|p₀.1| + 3)
 
+set_option diagnostics true in
 /-- Consume the exact state-plus-neck Fredholm premise for this packet's
 literal section. Both original Hilbert coordinates are fixed in the premise. -/
 theorem section_onto_of_geometricFredholm (hT : 0 < p₀.1)
@@ -192,11 +193,13 @@ theorem section_onto_of_geometricFredholm (hT : 0 < p₀.1)
         P.sectionMap (q.1, (q.2, p₀.2)))
       ((0 : StripW1p δ P.reference.planes 4), p₀.1)).IsFredholm) :
     Surjective (fderiv ℝ P.sectionMap ((0 : StripW1p δ P.reference.planes 4), p₀)) := by
-  exact retained_moving_section_surjective_of_geometricFredholm hQ W
+  dsimp only [RetainedMovingCoefficientPacket.sectionMap] at hGeo ⊢
+  have hOnto := retained_moving_section_surjective_of_geometricFredholm hQ W
     Kplus Kminus bplus bminus P.reference.tube p₀ u P.reference.map_zero
     P.reference.background P.reference.backgroundDomain P.reference.backgroundDomain_open
     P.principal P.zeroth P.principal_smooth P.zeroth_smooth
     P.reference.background_mem P.principal_native P.zeroth_native hT hGeo
+  exact hOnto
 
 end RetainedMovingCoefficientPacket
 
