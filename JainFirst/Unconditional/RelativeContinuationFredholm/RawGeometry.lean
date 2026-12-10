@@ -1,6 +1,8 @@
 module
 
 public import JainFirst.Unconditional.RelativeContinuationFredholm.RawSection
+public import JainFirst.Floer.ContinuationCore
+public import JainFirst.Pairwise.HamiltonianImageContinuationWeightedChain
 import all JainFirst.Pairwise.NativeSelectedContinuationSectionCoefficients
 import all JainFirst.Pairwise.HamiltonianImageContinuationWeightedChain
 

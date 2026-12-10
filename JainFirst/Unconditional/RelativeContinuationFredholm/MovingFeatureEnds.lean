@@ -22,6 +22,7 @@ open Floer Floer.V4 Analysis Unconditional.ContinuationData Unconditional.Contin
 open JainFirst.Pairwise.NativeCylindricalSelectedComparison
 open JainFirst.Pairwise.NativeRelativeContinuationMoving
 open JainFirst.Pairwise.NativeRelativeContinuationMoving.Reference
+open JainFirst.Pairwise.NativeRelativeContinuationSection
 
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
@@ -100,8 +101,10 @@ theorem relativeReference_rawCentre_fullChordJet
     filter_upwards [mem_nhdsWithin_of_mem_nhds
       (hU.mem_nhds (show (s,t) ∈ U from hs))] with z hz
     exact hEq z hz
-  · rw [he]
-    exact Eventually.of_forall fun _ _ _ ↦ ⟨rfl, EventuallyEq.rfl⟩
+  · exact Eventually.of_forall fun s t _ ↦
+      ⟨(congrArg incl (hFaceV (chordParameter t))).symm,
+        Eventually.of_forall fun z ↦
+          (congrArg incl (hFaceV (chordParameter z.2))).symm⟩
 
 end ReferenceCentre
 
@@ -121,6 +124,7 @@ def relativeReferenceFrozenFeature
   ((if out = true then -(cap + 1) else cap + 1),
     cobordismFixedBoundaryFeature i u F (side out, chordParameter t))
 
+omit [FiniteDimensional ℝ A] [IsManifold I ∞ M] in
 theorem relativeReference_fullFeatureJet
     (u : C(Square, M))
     (i : SmoothEmbedding I 𝓘(ℝ, A) ∞ M A)
@@ -174,6 +178,6 @@ theorem relativeReference_fullFeatureJet
   exact ⟨hC.prodMk hb, hCInf.prodMk hbInf, hin⟩
 
 
-end Feature
+end «Feature»
 
 end JainFirst.Pairwise.NativeSelectedContinuationFredholm
