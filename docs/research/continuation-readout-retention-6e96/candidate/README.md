@@ -231,6 +231,7 @@ collar agreement with whole-map equality.
 
 `first-jet-author-review.md` explains the proof and every premise;
 `first-jet-source-manifest.json` is a clearly derived public source manifest.
-The three new files are frozen for independent source review. No compiler has
-run on them, no production or blueprint status changes, and no acceptance
-claim follow from this research checkpoint.
+The three new files passed independent source/API/mathematical review at the
+frozen hashes. The complete report is `first-jet-independent-source-review.md`.
+No compiler has run on them; production and blueprint statuses remain unchanged.
+This source review does not grant kernel or full-action acceptance.
