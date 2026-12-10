@@ -27,12 +27,12 @@ HELPER = 'tools/lean/disc_raw_full_convergence_ea06_staged.py'
 WORKFLOW = '.github/workflows/disc-raw-full-convergence-ea06.yml'
 BASE_HELPER = 'tools/lean/disc_raw_full_convergence_ea06_hosted.py'
 BASE_WORKFLOW = '.github/workflows/disc-raw-full-convergence-ea06.yml'
-BASE_SHA = 'a5ed3f22ff05511bbc4ebe0befc914306a89d176b94848b2880ce77f76a861dc'
-BASE_WORKFLOW_SHA = 'e38ea27e2d9b07cdc8ee0c03f54cb89f8e4fb3a09ce069f458e12f1ba12e3f0c'
+BASE_SHA = '8def5609d054254ab3343083ad561b9e2c622bf70a220ffcce40236abb5ea8bd'
+BASE_WORKFLOW_SHA = '9f0c4f752f954afd928ca2efe36362df3ff826c9cde717e78db7a58e12f485c8'
 MEMORY_MIB = 10000
 JOBS = 1
 PHASES = ("admit", "hydrate", "prerequisite", "strict")
-LABELS = ("setup", "admitted", "hydrated", *("prerequisite-" + str(i) for i in range(1, 6)), "final")
+LABELS = ("setup", "admitted", "hydrated", *("prerequisite-" + str(i) for i in range(1, 85)), "final")
 
 
 def sha(path: Path) -> str:
@@ -91,7 +91,7 @@ def controller_files(base):
     if os.environ.get("GITHUB_WORKFLOW_REF") != expected_ref:
         raise ValueError("Unexpected staged workflow identity")
     result = {}
-    for name in sorted({BASE_HELPER, BASE_WORKFLOW, HELPER, WORKFLOW}):
+    for name in sorted({BASE_HELPER, BASE_WORKFLOW, HELPER, WORKFLOW, base.NATIVE_RETRY_SCOPE}):
         path = controller / name
         if path.is_symlink() or not path.is_file():
             raise ValueError("Missing regular controller file: " + name)
@@ -197,6 +197,7 @@ def check_binding(base, repo, out):
             or binding["runtime_qualification_sha256"] != sha(out / "runtime-qualification.json")
             or binding["source_graph_sha256"] != sha(out / "source-graph.json")
             or binding["donor_source_equality_sha256"] != sha(out / "donor-source-equality.json")
+            or binding["native_retry_scope_sha256"] != sha(out / "native-retry-scope.json")
             or binding["plan_sha256"] != sha(run_path(base, repo) / "plan.json")):
         raise ValueError("Staged admission binding changed")
     base.source_pin(repo)
@@ -330,6 +331,7 @@ def admit(base, repo, out, ci):
         raise ValueError("Native package probe scope differs")
     if any(required[n] != baseline[n] for n in baseline):
         raise ValueError("Baseline direct source graph differs")
+    base.validate_native_retry_scope(repo, out, required, baseline)
     donor_source_identity(base, repo, out, baseline)
     for package in read(repo / "lake-manifest.json")["packages"]:
         path = repo / ".lake/packages" / package["name"]
@@ -350,6 +352,7 @@ def admit(base, repo, out, ci):
         "runtime_qualification_sha256": sha(out / "runtime-qualification.json"),
         "source_graph_sha256": sha(out / "source-graph.json"),
         "donor_source_equality_sha256": sha(out / "donor-source-equality.json"),
+        "native_retry_scope_sha256": sha(out / "native-retry-scope.json"),
         "plan_sha256": sha(run / "plan.json"), "acceptance": "admission-progress-only"})
 
 
@@ -418,7 +421,7 @@ def prerequisite(base, repo, out, ci, index):
     check_hydration(base, repo, out)
     ordered = prerequisite_order(base, graph["modules"])
     rows = prerequisite_records(base, out)
-    if index not in range(1, 6) or len(rows) != index - 1 or any(r["status"] != "passed" for r in rows):
+    if index not in range(1, 85) or len(rows) != index - 1 or any(r["status"] != "passed" for r in rows):
         raise ValueError("Prerequisite stages must run exactly once in admitted order")
     for row in rows:
         if any(not Path(p).is_file() or sha(Path(p)) != h for p, h in row["outputs_sha256"].items()):
@@ -433,8 +436,8 @@ def prerequisite(base, repo, out, ci, index):
     command = [os.environ["LEAN"], "-DwarningAsError=true", "-j1", "-M" + str(MEMORY_MIB),
         "-o", str(stem) + ".olean", "-i", str(stem) + ".ilean", str(source)]
     started, log = time.time(), out / "prerequisite-logs" / (module + ".log")
-    notice("prerequisite " + str(index) + "/5 starting: " + module)
-    code = captured(command, repo, os.environ.copy(), log, "prerequisite " + str(index) + "/5")
+    notice("prerequisite " + str(index) + "/84 starting: " + module)
+    code = captured(command, repo, os.environ.copy(), log, "prerequisite " + str(index) + "/84")
     outputs = {str(Path(str(stem) + suffix)): sha(Path(str(stem) + suffix)) for suffix in base.PARTS
                if Path(str(stem) + suffix).is_file()}
     stable = ci.dependency_artifacts(repo, deps) == inputs and sha(source) == graph["modules"][module]["source_sha256"]
@@ -446,7 +449,7 @@ def prerequisite(base, repo, out, ci, index):
     once(out / "prerequisite-receipts" / (module + ".json"), row)
     update(out / "prerequisite-results.json", {"records": [*rows, row],
         "exact_allowlist": base.EXTRA, "acceptance": "dependency-progress-only"})
-    notice("prerequisite " + str(index) + "/5 recorded " + row["status"] + ": " + module)
+    notice("prerequisite " + str(index) + "/84 recorded " + row["status"] + ": " + module)
     if row["status"] != "passed":
         raise ValueError("Named prerequisite failed; owned proofs remain blocked")
     check_binding(base, repo, out)
@@ -531,8 +534,8 @@ def strict(base, repo, out, ci):
     graph = check_binding(base, repo, out)
     check_hydration(base, repo, out, rehash_bodies=True)
     rows = prerequisite_records(base, out)
-    if len(rows) != 5 or any(row["status"] != "passed" for row in rows):
-        raise ValueError("All exact five prerequisites must have passed")
+    if len(rows) != 84 or any(row["status"] != "passed" for row in rows):
+        raise ValueError("All exact 84 prerequisites must have passed")
     for row in rows:
         if len(row["outputs_sha256"]) != len(base.PARTS) or any(
                 not Path(p).is_file() or sha(Path(p)) != h for p, h in row["outputs_sha256"].items()):
@@ -729,10 +732,10 @@ def checkpoint(base, repo, out, label):
         raise ValueError("Unexpected checkpoint label")
     destination = out.parent / "export-progress" / label
     destination.mkdir(parents=True, exist_ok=False)
-    stages = ("admit", "hydrate", "strict", *("prerequisite-" + str(i) for i in range(1, 6)))
+    stages = ("admit", "hydrate", "strict", *("prerequisite-" + str(i) for i in range(1, 85)))
     names = {"runtime-qualification.json", "runner-provenance.json", "identity.json",
         "donor-run.json", "donor-artifact.json", "donor-checkpoint.json", "resource-plan.json",
-        "donor-restore.json", "donor-restore.log", "donor-source-equality.json", "runner-resources.json", "active-run.json",
+        "donor-restore.json", "donor-restore.log", "donor-source-equality.json", "native-retry-scope.json", "runner-resources.json", "active-run.json",
         "source-graph.json", "dependency-graph-queries.json", "dependency-graph-progress.log",
         "inherited-artifacts.json", "external-library-artifacts.json", "native-hydration.json",
         "native-hydration.log", "staged-binding.json", "staged-hydration-binding.json",
@@ -766,7 +769,7 @@ def checkpoint(base, repo, out, label):
             raise ValueError("Raw checkpoint input changed during copying")
     controller = Path(__file__).resolve().parents[2]
     controller_sources = {}
-    for name in (HELPER, WORKFLOW):
+    for name in (HELPER, WORKFLOW, base.NATIVE_RETRY_SCOPE):
         path = controller / name
         if path.is_symlink() or not path.is_file():
             raise ValueError("Missing regular staged controller source")
@@ -802,8 +805,8 @@ def main():
     args = parser.parse_args()
     phase = args.phase if args.command == "_phase" else args.command
     if phase == "prerequisite":
-        if args.index not in range(1, 6):
-            parser.error("Prerequisite index must be one of the exact five stages")
+        if args.index not in range(1, 85):
+            parser.error("Prerequisite index must be one of the exact 84 stages")
     elif args.index is not None:
         parser.error("Only a prerequisite stage accepts an index")
     repo, out = args.repo.resolve(), args.output.resolve()

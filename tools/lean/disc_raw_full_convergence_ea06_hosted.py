@@ -2,9 +2,9 @@
 """Pinned raw-disc validation runtime and donor admission.
 
 Native --no-build --rehash must qualify every inherited dependency. Only
-five explicitly named prerequisites may compile before the unchanged common
+84 explicitly named prerequisites may compile before the unchanged common
 fresh gate checks eight implementation roots and two independent audit roots.
-This draft cannot activate until its final proof commit is bound.
+The unchanged proof is retried after an authenticated incomplete-cache diagnostic.
 """
 from __future__ import annotations
 import argparse
@@ -33,12 +33,12 @@ MANIFEST = 'ci/lean/contributions/disc-raw-full-convergence-ea06.json'
 HELPER = 'tools/lean/disc_raw_full_convergence_ea06_hosted.py'
 WORKFLOW = '.github/workflows/disc-raw-full-convergence-ea06.yml'
 OWNED = ['JainFirst.Unconditional.DiscRawFullConvergence.Assembly', 'JainFirst.Unconditional.DiscRawFullConvergence.Audit', 'JainFirst.Unconditional.DiscRawFullConvergence.Configuration', 'JainFirst.Unconditional.DiscRawFullConvergence.ContractAudit', 'JainFirst.Unconditional.DiscRawFullConvergence.EnergyClass', 'JainFirst.Unconditional.DiscRawFullConvergence.Faces', 'JainFirst.Unconditional.DiscRawFullConvergence.NativeRecovery', 'JainFirst.Unconditional.DiscRawFullConvergence.Paper', 'JainFirst.Unconditional.DiscRawFullConvergence.PhysicalDiscJets', 'JainFirst.Unconditional.DiscRawFullConvergence.SameMap']
-EXTRA = ['JainFirst.Unconditional.DiscFiniteEnergy.Consumer', 'JainFirst.Unconditional.DiscFiniteEnergy.Family', 'JainFirst.Unconditional.DiscFiniteEnergy.OrdinaryCentre', 'JainFirst.Unconditional.DiscFiniteEnergy.OrdinaryEnergy', 'JainFirst.Unconditional.DiscFiniteEnergy.OrdinaryGeometry']
-BASELINE_ROOTS = ['JainFirst.Analysis.DirectionalDerivativeLpEqOn', 'JainFirst.Floer.HamiltonianStationaryStripCore', 'JainFirst.Floer.SplitProductIsolatedFactors', 'JainFirst.Floer.StripCore', 'JainFirst.Floer.V4.PairExistence.CompactFiberDerivative', 'JainFirst.Floer.V4.PairExistence.RoundGraphSpatialBoundaryWeakChart', 'JainFirst.Floer.V4.PairExistence.RoundGraphSpatialTubeValueSmooth', 'JainFirst.Floer.V4.PairExistence.RoundGraphUntwistedFrameRaw', 'JainFirst.Floer.V4.PairExistence.SphereProductStripFiniteEnergy', 'JainFirst.Floer.V4.PairExistence.SphereProductStripLongitudinalL2', 'JainFirst.Native.BlockF2ClosedCore', 'JainFirst.Native.BlockF2TraceBound', 'JainFirst.Native.NativeDiscFacePreglueFibre', 'JainFirst.Native.NativeDiscFacePreglueOrdinary', 'JainFirst.Native.SliceStationaryStrips', 'JainFirst.NativeInterface.V2.Strips', 'JainFirst.NativeInterface.V2.UnaryConfigurationFill', 'JainFirst.NativeInterface.V2.UnaryConfigurationStripTopology', 'JainFirst.NativePairedCompletedZeroEnergyReadout', 'JainFirst.Pairwise.GraphStageNativeMaslov', 'JainFirst.Pairwise.GraphVertexNativeEnergy', 'JainFirst.Pairwise.MixedStageCompatibleCoreSpatialCoefficientDomain', 'JainFirst.Pairwise.MixedStageCompatibleCoreSpatialCoefficientIdentification', 'JainFirst.Pairwise.MixedStageSelectedEnergyDegree', 'JainFirst.Pairwise.NativeSelectedStageEnergyDegree', 'JainFirst.Pairwise.TrineHeightCriticalDiscIndex', 'JainFirst.Unconditional.DiscFaceBuildings.ConsumerFit', 'JainFirst.Unconditional.DiscFaceBuildings.Face', 'JainFirst.Unconditional.DiscFaceIndex.ClassIndexTwo', 'JainFirst.Unconditional.DiscFaceIndex.SmoothingTrineIndex', 'JainFirst.Unconditional.DiscGaugeClauses.ConsumerFit', 'JainFirst.Unconditional.DiscNonlinear.CompletedFaceCore', 'JainFirst.Unconditional.DiscNonlinear.CompletedTrineFaceWMeasuredZeroFiniteEnergy', 'JainFirst.Unconditional.DiscNonlinear.CompletedTrineFaceWMeasuredZeroStrip', 'JainFirst.Unconditional.DiscNonlinear.RetainedJointOriginalDiscW', 'JainFirst.Unconditional.DiscNonlinear.RetainedNativeDiscOrdinaryExactBackground', 'JainFirst.Unconditional.DiscVertexMapClauses.Main', 'JainFirst.Unconditional.NativeRetainedUnaryGeometry.Stage', 'JainFirst.Unconditional.NativeRetainedUnaryGeometry.Trine', 'JainFirst.Unconditional.OrderedLevels.Nondegenerate', 'JainFirst.Unconditional.PuncturedLevels.MapClause']
+EXTRA = ['JainFirst.Analysis.DirectionalDerivativeLpEqOn', 'JainFirst.Floer.GraphStageSphereArea', 'JainFirst.Floer.V4.PairExistence.RoundGraphUntwistedFrameRaw', 'JainFirst.Floer.V4.PairExistence.StripProductCommonComplexFrames', 'JainFirst.Native.NativeDiscFacePreglueTrineFibre', 'JainFirst.Native.StripAnalysis.StripInvertibleWeightNeighborhood', 'JainFirst.Native.StripAnalysis.StripPlaneProjectionTransport', 'JainFirst.Native.StripAnalysis.StripProjectorTailC1', 'JainFirst.Pairwise.GraphVertexEndReadEquiv', 'JainFirst.Pairwise.GraphVertexNativeEnergy', 'JainFirst.Pairwise.MixedStageRelativeClosedClassIndex', 'JainFirst.Pairwise.MixedStageRelativeCompatibleCoreProjectorTail', 'JainFirst.Pairwise.MixedStageRelativeEndpointPlanes', 'JainFirst.Pairwise.MixedStageRelativeEuclideanReadout', 'JainFirst.Pairwise.MixedStageRelativeNativeFrame', 'JainFirst.Pairwise.MixedStageRelativeNativeMaslovLoop', 'JainFirst.Pairwise.NativeBaseStageLocalRegularity', 'JainFirst.Pairwise.NativeBaseStagePacketEndInverse', 'JainFirst.Pairwise.NativeBaseStagePacketLocalFredholm', 'JainFirst.Pairwise.NativeBaseStageProductDerivative', 'JainFirst.Pairwise.NativeBaseStageRelativeEnergyMaslov', 'JainFirst.Pairwise.NativeBaseStageRelativeStationaryIndex', 'JainFirst.Pairwise.NativeSelectedStageBubbleClasses', 'JainFirst.Pairwise.NativeSelectedStageChainClass', 'JainFirst.Pairwise.NativeSelectedStageChainEnergy', 'JainFirst.Pairwise.NativeSelectedStageChainMaslov', 'JainFirst.Pairwise.NativeSelectedStageEnergyDegree', 'JainFirst.Pairwise.NativeSelectedStageFixedIndexEnergy', 'JainFirst.Pairwise.NativeSelectedStageFixedIndexEnergyEuclidean', 'JainFirst.Pairwise.NativeSelectedStageRelativeIndex', 'JainFirst.Pairwise.OrdinaryStageBaseStripCarriers', 'JainFirst.Pairwise.OrdinaryStageBaseStripProductSection', 'JainFirst.Pairwise.TrineHeightCriticalClassBody', 'JainFirst.Pairwise.TrineHeightCriticalClassSource', 'JainFirst.Pairwise.TrineHeightCriticalDiscClasses', 'JainFirst.Pairwise.TrineHeightCriticalDiscSelection', 'JainFirst.Pairwise.TrineHeightCriticalNeckMass', 'JainFirst.Pairwise.TrineSpatialSectionFromDecay', 'JainFirst.Pairwise.TrineSpatialSectionHeight', 'JainFirst.PaperFaithful.Pearl2.JointSmoothConvergence', 'JainFirst.Unconditional.DiscFaceBuildings.ConsumerFit', 'JainFirst.Unconditional.DiscFaceBuildings.Data', 'JainFirst.Unconditional.DiscFaceBuildings.DiscStabilizer', 'JainFirst.Unconditional.DiscFaceBuildings.Face', 'JainFirst.Unconditional.DiscFaceBuildings.Independence', 'JainFirst.Unconditional.DiscFaceBuildings.Main', 'JainFirst.Unconditional.DiscFaceBuildings.Normalize', 'JainFirst.Unconditional.DiscFaceIndex.ClassIndexTwo', 'JainFirst.Unconditional.DiscFaceIndex.Interfaces', 'JainFirst.Unconditional.DiscFaceIndex.SmoothingTrineIndex', 'JainFirst.Unconditional.DiscFaceIndex.StationaryIndexZero', 'JainFirst.Unconditional.DiscFiniteEnergy.Consumer', 'JainFirst.Unconditional.DiscFiniteEnergy.Family', 'JainFirst.Unconditional.DiscFiniteEnergy.OrdinaryCentre', 'JainFirst.Unconditional.DiscFiniteEnergy.OrdinaryEnergy', 'JainFirst.Unconditional.DiscFiniteEnergy.OrdinaryGeometry', 'JainFirst.Unconditional.DiscGaugeClauses.Collapse', 'JainFirst.Unconditional.DiscGaugeClauses.ConsumerFit', 'JainFirst.Unconditional.DiscGaugeClauses.Interfaces', 'JainFirst.Unconditional.DiscGaugeClauses.Main', 'JainFirst.Unconditional.DiscNonlinear.CompletedFaceWeightedWeakCR', 'JainFirst.Unconditional.DiscNonlinear.CompletedTrineFaceCentreLongitudinalEnergy', 'JainFirst.Unconditional.DiscNonlinear.CompletedTrineFaceNativeZeroEnergy', 'JainFirst.Unconditional.DiscNonlinear.CompletedTrineFaceNativeZeroGeometry', 'JainFirst.Unconditional.DiscNonlinear.CompletedTrineFaceNativeZeroRecovery', 'JainFirst.Unconditional.DiscNonlinear.CompletedTrineFaceWMeasuredZeroFiniteEnergy', 'JainFirst.Unconditional.DiscNonlinear.CompletedTrineFaceWMeasuredZeroRegularity', 'JainFirst.Unconditional.DiscNonlinear.CompletedTrineFaceWMeasuredZeroStrip', 'JainFirst.Unconditional.DiscVertexMapClauses.Analytic', 'JainFirst.Unconditional.DiscVertexMapClauses.Core', 'JainFirst.Unconditional.DiscVertexMapClauses.Identify', 'JainFirst.Unconditional.DiscVertexMapClauses.Main', 'JainFirst.Unconditional.DiscWindowData.BoundaryWindows', 'JainFirst.Unconditional.DiscWindowData.ConsumerFit', 'JainFirst.Unconditional.DiscWindowData.General', 'JainFirst.Unconditional.DiscWindowData.Interfaces', 'JainFirst.Unconditional.DiscWindowData.Members', 'JainFirst.Unconditional.EquationData.Interfaces', 'JainFirst.Unconditional.EquationData.Translation', 'JainFirst.Unconditional.NativeRetainedUnaryGeometry.Stage', 'JainFirst.Unconditional.OrdinaryStage.BaseStage', 'JainFirst.Unconditional.PuncturedLevels.Interfaces', 'JainFirst.Unconditional.PuncturedLevels.Jets', 'JainFirst.Unconditional.PuncturedLevels.MapClause']
+BASELINE_ROOTS = ['JainFirst.Floer.V4.PairExistence.StripTransportConstantEnd', 'JainFirst.Pairwise.NativeRestoredStageEnergyAdd', 'JainFirst.Pairwise.NativeRestoredTrineGeometry', 'JainFirst.Pairwise.OrdinaryStageBaseEndApplication', 'JainFirst.Unconditional.DiscNonlinear.CompletedTrineFaceLiteralAmbientTube', 'JainFirst.Unconditional.DiscNonlinear.CompletedTrineFaceMeasuredScaledFiniteEquation', 'JainFirst.Unconditional.DiscNonlinear.RetainedJointOriginalDiscW', 'JainFirst.Unconditional.DiscWindowData.Jets', 'JainFirst.Unconditional.EquationPassage.Interfaces', 'JainFirst.Unconditional.Extraction.LevelChartConvergence', 'JainFirst.Unconditional.NativeRetainedUnaryGeometry.Trine', 'JainFirst.Unconditional.OrderedLevels.Nondegenerate', 'JainFirst.Unconditional.StageRegularity.Stationary.Main']
 AUDITS = ['JainFirst.Unconditional.DiscRawFullConvergence.ContractAudit', 'JainFirst.Unconditional.DiscRawFullConvergence.Audit']
-BASELINE_COUNT = 2930
+BASELINE_COUNT = 2851
 # Exactly the package roots directly introduced by OWNED and EXTRA.
-EXTERNAL_ROOTS = ['Mathlib.MeasureTheory.Function.LpSeminorm.Indicator']
+EXTERNAL_ROOTS = ['Mathlib.Analysis.Calculus.ContDiff.Bounds', 'Mathlib.Analysis.Calculus.ContDiff.Operations', 'Mathlib.Analysis.Calculus.DSlope', 'Mathlib.Analysis.Calculus.Deriv.Basic', 'Mathlib.Analysis.Calculus.TangentCone.Prod', 'Mathlib.Analysis.Complex.CauchyIntegral', 'Mathlib.Analysis.Complex.RemovableSingularity', 'Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional', 'Mathlib.Analysis.Normed.Module.FiniteDimension', 'Mathlib.Analysis.Normed.Operator.Basic', 'Mathlib.Analysis.SpecialFunctions.Complex.Analytic', 'Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv', 'Mathlib.MeasureTheory.Function.LpSeminorm.Indicator', 'Mathlib.MeasureTheory.Integral.Bochner.Set', 'Mathlib.Tactic.Group', 'Mathlib.Topology.UniformSpace.LocallyUniformConvergence', 'TauCeti.Analysis.Calculus.TangentCone.Basic', 'TauCeti.Analysis.Complex.UpperHalfPlane.Cayley', 'TauCeti.Geometry.Manifold.SmoothEmbedding.Diffeomorph']
 PARTS = (".olean", ".olean.private", ".olean.server", ".ilean", ".ir", ".ir.sig")
 RUN, ATTEMPT, ARTIFACT = 48169698680, 1, 16223281123
 DONOR = "8dff0128950400292d98f16e584be93e058ac31e"
@@ -61,6 +61,8 @@ CONTROLS = {
     "tools/lean/local_ci.py": "860f0aad1ddbd02554b12c5e6e2a49aa8452995cf1857aec63a7f77666a2ab28",
 }
 HEADROOM = 6 * 1024**3
+NATIVE_RETRY_SCOPE = 'tools/lean/disc_raw_full_convergence_ea06_native_retry.json'
+NATIVE_RETRY_SCOPE_SHA256 = 'abf426b6f81015d500ec1903ed4a3569984c41916638eef23f3b993f46d2b9b5'
 
 
 def sha(path):
@@ -89,6 +91,48 @@ def validate_scope(spec):
     if (spec.get("action") != ACTION or spec.get("audits") != AUDITS
             or sorted(spec.get("roots", [])) != sorted(set(OWNED) - set(AUDITS))):
         raise ValueError("The exact eight implementation roots and both independent audits are required")
+
+
+
+def validate_native_retry_scope(repo, out, required, baseline):
+    """Recompute the exact finite repair from the authenticated observed misses."""
+    controller = Path(__file__).resolve().parents[2]
+    path = controller / NATIVE_RETRY_SCOPE
+    if path.is_symlink() or not path.is_file() or sha(path) != NATIVE_RETRY_SCOPE_SHA256:
+        raise ValueError("Reviewed native retry scope differs")
+    raw = path.read_bytes()
+    scope = json.loads(raw)
+    if (scope["schema"] != "ea06-disc-raw-native-retry-scope/v1" or scope["proof_commit"] != PROOF
+            or scope["owned_roots"] != OWNED or scope["prerequisites"] != EXTRA
+            or scope["baseline_roots"] != BASELINE_ROOTS or scope["external_roots"] != EXTERNAL_ROOTS
+            or scope["original_baseline_count"] != 2930 or scope["unaffected_baseline_count"] != BASELINE_COUNT
+            or len(EXTRA) != 84 or len(BASELINE_ROOTS) != 13 or len(EXTERNAL_ROOTS) != 19):
+        raise ValueError("Native retry scope is not the exact reviewed partition")
+    original_extra = set(scope["original_prerequisites"])
+    original = set(required) - set(OWNED) - original_extra
+    observed = scope["observed_missing_modules"]
+    if (len(original_extra) != 5 or len(original) != 2930 or observed != sorted(set(observed))
+            or len(observed) != 27 or not set(observed) <= original):
+        raise ValueError("Original source partition or observed miss inventory differs")
+    affected = set(observed)
+    while True:
+        extended = affected | {m for m in original if set(required[m]["project_imports"]) & affected}
+        if extended == affected:
+            break
+        affected = extended
+    unaffected = original - affected
+    maximal = sorted(unaffected - {d for m in unaffected for d in required[m]["project_imports"]})
+    if (len(affected) != 79 or sorted(affected) != scope["affected_inherited_modules"]
+            or scope["affected_source_sha256"] != {m: required[m]["source_sha256"] for m in sorted(affected)}
+            or set(baseline) != unaffected or len(unaffected) != 2851
+            or any(set(required[m]["project_imports"]) - unaffected for m in unaffected)
+            or maximal != BASELINE_ROOTS or sorted(original_extra | affected) != EXTRA):
+        raise ValueError("Observed native misses do not derive the exact closed retry scope")
+    destination = out / "native-retry-scope.json"
+    with destination.open("xb") as stream:
+        stream.write(raw)
+    if sha(path) != NATIVE_RETRY_SCOPE_SHA256 or sha(destination) != NATIVE_RETRY_SCOPE_SHA256:
+        raise ValueError("Native retry scope changed during admission")
 
 
 def source_pin(repo):
