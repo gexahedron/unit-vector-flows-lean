@@ -68,17 +68,27 @@ theorem exists_originalOrdinary_directional_rightInverse
       (stripJetOperator 0 C.planes 4 (stripDirectionalSymbol (sectionCoefficient C) a')).comp I =
         ContinuousLinearMap.id ℝ _ := by
   have hFred := isFredholm_originalOrdinary_directional G φ P hw hs u axes hH C a' ha'
-  have hEq : C.linearization = stripJetOperator δ C.planes 4 (sectionCoefficient C) :=
-    C.tube.spatialLinearization_eq_centreJetOperator C.background C.domain C.domain_open _ _
-      C.principal_smooth C.residual_smooth
+  let m := MixedStageCompatibleCoreMap.ofStrip G u
+  let g := mixedStageCompatibleCoreSpatialPrincipal G φ axes m (P.data stage).complexStructure
+  let f := mixedStageCompatibleCoreSpatialZerothResidual G φ axes m (P.data stage).complexStructure
+  have hEq : C.linearization = stripJetOperator δ C.planes 4 (sectionCoefficient C) := by
+    change C.tube.spatialLinearization C.background C.domain C.domain_open g f
+      C.principal_smooth C.residual_smooth =
+      stripJetOperator δ C.planes 4 (C.tube.spatialCentreJetCoefficient C.background C.domain
+        C.domain_open g f C.principal_smooth C.residual_smooth)
+    exact C.tube.spatialLinearization_eq_centreJetOperator C.background C.domain C.domain_open
+      g f C.principal_smooth C.residual_smooth
   have hOnto' : Surjective (stripJetOperator δ C.planes 4 (sectionCoefficient C)) := by
     rw [← hEq]
     exact hOnto
   have hA : ∀ᵐ z ∂(volume.restrict Floer.openStrip), ∀ w : Dart E → EuclideanSpace ℝ (Fin 2),
       sectionCoefficient C z (0, w, 0) = w := by
-    filter_upwards [C.tube.spatialCentreJetCoefficient_ae C.background C.domain C.domain_open _ _
+    change ∀ᵐ z ∂(volume.restrict Floer.openStrip), ∀ w : Dart E → EuclideanSpace ℝ (Fin 2),
+      C.tube.spatialCentreJetCoefficient C.background C.domain C.domain_open g f
+        C.principal_smooth C.residual_smooth z (0, w, 0) = w
+    filter_upwards [C.tube.spatialCentreJetCoefficient_ae C.background C.domain C.domain_open g f
       C.principal_smooth C.residual_smooth C.background_mem] with z hz w
-    exact (hz (0, w, 0)).trans (by simp)
+    simpa only [map_zero, add_zero] using hz (0, w, 0)
   exact exists_stripDirectional_rightInverse δ a' ha' C.planes 4 (by norm_num)
     (sectionCoefficient C) hA hFred hOnto'
 
