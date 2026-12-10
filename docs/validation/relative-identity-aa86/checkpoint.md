@@ -5,6 +5,26 @@ Base source: `30dfdad5fc88cc08436c3f1e4a98f24134aad287`.
 Branch: `codex/identity-face-regularity-20261210-aa86`.
 
 
+## Current V10 reference-constructor repair checkpoint
+
+Run [48499944792](https://github.com/gexahedron/unit-vector-flows-lean/actions/runs/48499944792)
+completed at source 8b58ed06 with 64 dependency passes and a complete external
+boundary. Twelve owned roots passed; ReferenceAdoption failed and two roots
+were blocked. No full fresh run, Audit or runtime acceptance ran.
+
+The one-source repair keeps the original frame/matrix and compact tube data
+literal in their local records and transports only proof fields across the
+known identity-map equality. It also supplies the readout theorem's implicit
+T argument by name and restores the already-used canonical SpatialJets norm
+instance locally in the bound proof. Public statements and all three rfl
+projection theorems are unchanged. See v10-diagnostic-repairs.md and the exact
+v10-reference-adoption-repair packet for the source-only review boundary.
+
+All existing 15/81/11/16 acceptance requirements, compiler controls and the
+original action contract remain unchanged. This source still needs its own
+compiler feedback. The original identity action and its parameter-sections
+input remain Open; no blueprint or manuscript change is made here.
+
 ## Current V9 diagnostic repair checkpoint
 
 Run [48487997383](https://github.com/gexahedron/unit-vector-flows-lean/actions/runs/48487997383)
