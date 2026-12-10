@@ -1,0 +1,50 @@
+name: Validate and render reviewed proof reduction (963e)
+
+on:
+  push:
+    branches: [codex/proof-reduction-recovery-963e]
+    paths:
+      - '.github/workflows/proof-reduction-recovery-963e.yml'
+      - 'blueprint/evidence/proof-reduction-963e/**'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: proof-reduction-recovery-963e
+  cancel-in-progress: false
+
+jobs:
+  validate-render:
+    if: github.repository == 'gexahedron/unit-vector-flows-lean'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: write
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          filter: blob:none
+          persist-credentials: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validate exact sources, apply bounded migration and run unchanged builder
+        run: python3 blueprint/evidence/proof-reduction-963e/validate_and_publish.py
+      - name: Preserve generated graph, source evidence and validation receipt
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: proof-reduction-963e-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            blueprint/evidence/proof-reduction-963e/
+            blueprint/atomic/history/proof-reduction-963e-before.json
+            blueprint/milestones.json
+            blueprint/math-references.json
+            blueprint/index.html
+            blueprint/dependency_graph.svg
+          if-no-files-found: warn
+          retention-days: 30

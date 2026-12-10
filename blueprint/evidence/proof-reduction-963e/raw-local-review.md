@@ -8,7 +8,7 @@ The graph endpoint needs the inclusion ker(d) ⊆ range(d), and its failure, for
 
 For D(u,w) = (dU(u) + a(w), dW(w)), retain the original cross identity dU a + a dW = 0. If every dU-cycle and every D-cycle has a primitive, then every dW-cycle has a primitive: for dW(w)=0, write a(w)=dU(u), lift (-u,w) to a D-primitive, and project its lower coordinate. The other two implications follow by the same correction using the cross identity. None uses either diagonal square identity.
 
-The checked RawStripExactness.lean proves all three implications and EdgeComparison.torus_acyclic_of_cross. EdgeReplacement.lean's original ChainRetract already transfers this inclusion using its intertwining equations and id = i p + d h + h d. On a d-cycle the final h d term vanishes; intertwining transports a primitive. This proof also requires no square identity.
+The checked RawStripExactness.lean proves all three implications and EdgeComparison.torus_acyclic_of_cross. EdgeReplacement.lean's original ChainRetract already transfers this inclusion using its intertwining equations and id = p i + d h + h d. On a d-cycle the final h d term vanishes; intertwining transports a primitive. This proof also requires no square identity.
 
 RawFiniteCountWitness in RawFiniteStageCountEndpoint.lean retains exactly these original fields:
 
