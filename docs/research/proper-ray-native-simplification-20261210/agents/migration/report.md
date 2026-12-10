@@ -1,0 +1,9 @@
+Migration packet only, baseline 82ac107abaf37ef4eb8740863f12d5bd90cf1bfd, branch reported by root codex/proper-ray-native-simplification-20261210. Exact proposal f24de774827ff4a8c4404e811ebe9b2d7bb1ae576adc4a375243e77d138cacaa and independent source-only review db6a0afce117234c1d09462c7c66c6198569c993ef518ecbf36406c5b4e17718 gate emission. No canonical apply mode or Git/Lean/build/network/cache operation.
+
+748 nodes: 610 Formalized / 129 Open / 9 Conditional; 2022 arrows. Seven old Open preserve-only, four new Open, eight exact changed survivors. All 70,409 surviving ancestor pairs checked, no cycles/orphans, full target closure. No theorem/status promotion.
+
+744 surviving node objects and all retained edge objects are exact. Four new nodes reuse approved boundaries/coordinates and all text attributes at normal 13.00 font size. 46 bounded edge objects use the established frozen-endpoint helper. All decorations/viewBox exact; memberships only retire or replace approved IDs. No empty panel or same-panel direction violation.
+
+All 15 original records/catalogue/decisions/references/reviews, original aliases and changed support records are deep-copied to before-history. All 3157 old source fingerprints remain exact; only required existing CollarGluing.lean fingerprint is added, without theorem qualification. All 736 unaffected source reviews and audit key order exact. No old proof JSON/source/controller/template/paper file is output.
+
+All new and revised native work remains Open. Direct ClassFibreCollar assembly is in the actual stratum, without ambient StripModuli openness. The physical selector is pointwise/prefix-bounded/cofinal, not continuous. H compact-prefix deletion begins strictly above the old open continuity threshold; an allowed tail trim, not new action. Root reviews/copies verified outputs; original builder runs only after that separate canonical application.

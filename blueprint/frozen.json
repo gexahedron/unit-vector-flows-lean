@@ -617,14 +617,6 @@
       ]
     },
     {
-      "id": "class-stabilization--critical-native-weight",
-      "title": "Conserve critical native coefficients",
-      "group": "Stable extraction",
-      "needs": [
-        "class-stabilization--critical-source-class"
-      ]
-    },
-    {
       "id": "face-list--breaking-limits",
       "title": "Identify the bubble-free boundary limits with broken pairs",
       "group": "Stable extraction",
@@ -643,23 +635,6 @@
       ]
     },
     {
-      "id": "face-list--disc-limits",
-      "title": "Identify the bubbled boundary limits with minimal-disc faces",
-      "group": "Stable extraction",
-      "needs": [
-        "ordinary-index-two-bubble-control",
-        "ordinary-index-two-bubble-control--critical-shape",
-        "ordinary-low-dimensional-compactification--disc-face-buildings",
-        "ordinary-low-dimensional-compactification--native-geometry",
-        "capped-weights--proper-stage-node",
-        "no-neck--critical-marked-node",
-        "energy-equality",
-        "class-stabilization",
-        "ordinary-index-two-bubble-control--critical-disc-witness",
-        "ordinary-index-two-bubble-control--critical-disc-witness--disc-area"
-      ]
-    },
-    {
       "id": "face-list--face-building-injectivity",
       "title": "Distinguish the full buildings of distinct faces",
       "group": "Stable extraction",
@@ -668,22 +643,6 @@
         "ordinary-low-dimensional-compactification--disc-face-buildings",
         "collar-coverage--native-strip-convergence",
         "equation-convergence--punctured-level-clauses"
-      ]
-    },
-    {
-      "id": "face-list",
-      "title": "Classify ordinary strip boundary faces",
-      "group": "Stable extraction",
-      "needs": [
-        "mixed-index",
-        "ordinary-low-dimensional-compactification",
-        "ordinary-index-two-bubble-control",
-        "face-list--breaking-limits",
-        "face-list--disc-limits",
-        "face-list--face-building-injectivity",
-        "ordinary-low-dimensional-compactification--disc-face-buildings",
-        "energy-equality",
-        "class-stabilization"
       ]
     },
     {
@@ -779,7 +738,8 @@
       "group": "Nonlinear gluing",
       "needs": [
         "face-pregluing--disc-scale-continuous-frames",
-        "uniform-right-inverse"
+        "uniform-right-inverse--base-disc-nodal-inverse",
+        "uniform-right-inverse--trine-disc-nodal-inverse"
       ]
     },
     {
@@ -820,33 +780,6 @@
         "face-pregluing--disc-coherent-corrections",
         "face-pregluing--disc-coherent-smooth-recovery",
         "face-pregluing--disc-coherent-physical-equation"
-      ]
-    },
-    {
-      "id": "face-pregluing--disc-corrections",
-      "title": "Correct minimal-disc face pregluings",
-      "group": "Nonlinear gluing",
-      "needs": [
-        "face-pregluing",
-        "uniform-right-inverse",
-        "nonlinear-estimates",
-        "face-pregluing--disc-residual",
-        "face-pregluing--disc-coherent-corrections",
-        "face-pregluing--disc-coherent-smooth-recovery",
-        "face-pregluing--disc-coherent-physical-equation",
-        "face-pregluing--disc-coherent-finite-energy"
-      ]
-    },
-    {
-      "id": "uniform-right-inverse",
-      "title": "Invert minimal-disc face operators",
-      "group": "Nonlinear gluing",
-      "needs": [
-        "face-pregluing",
-        "mixed-regularity",
-        "uniform-right-inverse--disc-nodal-inverse",
-        "uniform-right-inverse--base-disc-nodal-inverse",
-        "uniform-right-inverse--trine-disc-nodal-inverse"
       ]
     },
     {
@@ -1308,60 +1241,11 @@
       ]
     },
     {
-      "id": "collar-coverage--disc-recovery-smoothing",
-      "title": "Make the disc recoveries genuine smoothings of their faces",
-      "group": "Nonlinear gluing",
-      "needs": [
-        "face-pregluing--disc-corrections",
-        "face-pregluing--disc-coherent-corrections",
-        "nonlinear-estimates--disc-value-control"
-      ]
-    },
-    {
       "id": "collar-coverage--disc-class-addition",
       "title": "Add the disc class to the class of the disc recoveries",
       "group": "Nonlinear gluing",
       "needs": [
-        "collar-coverage--disc-recovery-smoothing",
-        "local-index-gluing--disc-face-index"
-      ]
-    },
-    {
-      "id": "collar-coverage--disc-total-energy",
-      "title": "Compute the energy of the disc recoveries",
-      "group": "Nonlinear gluing",
-      "needs": [
-        "collar-coverage--disc-class-addition",
-        "face-pregluing--disc-corrections"
-      ]
-    },
-    {
-      "id": "collar-coverage--disc-nonstationarity",
-      "title": "Make the disc recoveries nonstationary",
-      "group": "Nonlinear gluing",
-      "needs": [
-        "collar-coverage--disc-total-energy",
-        "face-pregluing--disc-corrections"
-      ]
-    },
-    {
-      "id": "collar-coverage--disc-recovered-index-two",
-      "title": "Compute the index of the disc recoveries",
-      "group": "Nonlinear gluing",
-      "needs": [
-        "collar-coverage--disc-recovery-smoothing",
-        "local-index-gluing--disc-face-index"
-      ]
-    },
-    {
-      "id": "collar-coverage--disc-native-continuity",
-      "title": "Prove continuity of the disc recoveries in the scale",
-      "group": "Nonlinear gluing",
-      "needs": [
-        "face-pregluing--disc-coherent-corrections",
-        "face-pregluing--disc-scale-continuous-frames",
-        "face-pregluing--disc-corrections",
-        "nonlinear-estimates--disc-value-control"
+        "face-pregluing--disc-coherent-smooth-recovery"
       ]
     },
     {
@@ -1369,52 +1253,49 @@
       "title": "Converge the physical jets of the disc recoveries",
       "group": "Nonlinear gluing",
       "needs": [
-        "collar-coverage--disc-recovery-smoothing",
-        "face-pregluing--disc-coherent-physical-equation",
-        "face-pregluing--disc-coherent-corrections",
-        "face-pregluing--disc-coherent-smooth-recovery",
-        "nonlinear-estimates--disc-physical-coefficients"
+        "face-pregluing--disc-coherent-physical-equation"
       ]
     },
     {
-      "id": "collar-coverage--disc-injectivity",
-      "title": "Prove injectivity of the disc gluing in the scale",
+      "id": "collar-coverage--disc-raw-full-convergence",
+      "title": "Converge raw disc recoveries",
       "group": "Nonlinear gluing",
       "needs": [
-        "face-pregluing--disc-coherent-corrections",
-        "face-pregluing--disc-slice-inverse",
-        "collar-coverage--disc-nonstationarity",
+        "ordinary-low-dimensional-compactification--disc-face-buildings",
+        "ordinary-low-dimensional-compactification--disc-gauge-clauses",
+        "ordinary-low-dimensional-compactification--disc-vertex-map-clauses",
+        "equation-convergence--punctured-level-clauses",
         "collar-coverage--disc-physical-jets",
-        "face-pregluing--disc-corrections"
+        "collar-coverage--disc-class-addition",
+        "face-pregluing--disc-coherent-finite-energy"
       ]
     },
     {
-      "id": "collar-coverage--disc-local-fullness",
-      "title": "Make the disc gluing locally full in the native quotient",
-      "group": "Nonlinear gluing",
+      "id": "generic-topology--proper-ray",
+      "title": "Extract a proper native ray with exact cofinal tails",
+      "group": "Ordinary strips and minimal discs",
       "needs": [
-        "collar-coverage--disc-injectivity",
-        "collar-coverage--disc-native-continuity",
-        "collar-coverage--disc-recovered-index-two",
-        "mixed-regularity--native-quotient-coverage",
-        "mixed-regularity--base-native-quotient-coverage",
-        "varying-vertex-data--native-quotient-coverage"
+        "generic-topology--compact-path-arcs"
       ]
     },
     {
       "id": "collar-coverage--disc-collar",
-      "title": "Construct minimal-disc quotient collars",
+      "title": "Construct cofinal native minimal-disc class-fibre collars",
       "group": "Nonlinear gluing",
       "needs": [
-        "face-pregluing--disc-corrections",
-        "local-index-gluing--disc-face-index",
         "collar-coverage--disc-class-addition",
-        "collar-coverage--disc-total-energy",
-        "collar-coverage--disc-nonstationarity",
-        "collar-coverage--disc-recovered-index-two",
-        "collar-coverage--disc-native-continuity",
-        "collar-coverage--disc-injectivity",
-        "collar-coverage--disc-local-fullness"
+        "collar-coverage--disc-physical-jets",
+        "face-pregluing--disc-coherent-finite-energy",
+        "mixed-regularity--native-quotient-coverage",
+        "mixed-regularity--base-native-quotient-coverage",
+        "varying-vertex-data--native-quotient-coverage",
+        "collar-coverage--disc-raw-full-convergence",
+        "ordinary-low-dimensional-compactification--boundary-interior-identity",
+        "ordinary-low-dimensional-compactification--boundary-interior-charts",
+        "ordinary-low-dimensional-compactification--limit-uniqueness",
+        "face-pregluing--disc-scale-continuous-frames",
+        "generic-topology--proper-ray",
+        "generic-topology--escape-from-unique-limits"
       ]
     },
     {
@@ -1497,21 +1378,8 @@
       "group": "Nonlinear gluing",
       "needs": [
         "collar-coverage--disc-collar",
-        "collar-coverage--disc-native-convergence",
         "collar-coverage--disc-slice-closeness",
         "collar-coverage--disc-value-uniqueness"
-      ]
-    },
-    {
-      "id": "collar-coverage--collar-coherence",
-      "title": "Make boundary collars coherent",
-      "group": "Nonlinear gluing",
-      "needs": [
-        "collar-coverage--broken-collar",
-        "collar-coverage--disc-collar",
-        "mixed-regularity--native-quotient-coverage",
-        "mixed-regularity--base-native-quotient-coverage",
-        "varying-vertex-data--native-quotient-coverage"
       ]
     },
     {
@@ -1634,16 +1502,6 @@
       ]
     },
     {
-      "id": "ordinary-low-dimensional-compactification--trine-compactness-selection",
-      "title": "Retain a common local weight for ordinary compactness",
-      "group": "Ordinary strips and minimal discs",
-      "needs": [
-        "varying-vertex-data",
-        "mixed-regularity--selected-weight",
-        "local-index-gluing--base-stage"
-      ]
-    },
-    {
       "id": "ordinary-low-dimensional-compactification--trine-index-two-breaking",
       "title": "Break concentration-free local-S index-two sequences",
       "group": "Ordinary strips and minimal discs",
@@ -1653,7 +1511,9 @@
         "class-stabilization--selected-class-sum",
         "varying-vertex-data--same-weight-all-strip-onto",
         "native-isolated-index-one--index-one-isolation",
-        "ordinary-low-dimensional-compactification--trine-compactness-selection"
+        "varying-vertex-data",
+        "mixed-regularity--selected-weight",
+        "local-index-gluing--base-stage"
       ]
     },
     {
@@ -1705,49 +1565,18 @@
       "title": "Construct ordinary compactified moduli spaces",
       "group": "Ordinary strips and minimal discs",
       "needs": [
-        "ordered-levels",
-        "equation-convergence",
-        "energy-equality",
-        "class-stabilization",
-        "ordinary-index-two-bubble-control",
-        "collar-coverage",
-        "mixed-regularity--native-quotient-coverage",
-        "equation-convergence--disc-window-data",
-        "equation-convergence--punctured-level-clauses",
-        "mixed-regularity--base-native-quotient-coverage",
-        "ordinary-low-dimensional-compactification--native-geometry",
-        "ordinary-low-dimensional-compactification--chain-native-convergence",
-        "ordinary-low-dimensional-compactification--disc-face-buildings",
-        "ordinary-low-dimensional-compactification--disc-vertex-map-clauses",
-        "ordinary-low-dimensional-compactification--disc-gauge-clauses",
-        "ordinary-low-dimensional-compactification--trine-equation-passage",
         "ordinary-low-dimensional-compactification--stage-index-two-breaking",
         "ordinary-low-dimensional-compactification--trine-index-two-breaking",
         "ordinary-low-dimensional-compactification--base-index-two-breaking",
         "ordinary-low-dimensional-compactification--finite-faces",
         "ordinary-low-dimensional-compactification--limit-uniqueness",
-        "equation-convergence--physical-data",
-        "ordinary-stage-data--round-boundary-data",
-        "varying-vertex-data--round-time-boundary",
-        "capped-weights--proper-stage-disc-profile",
-        "capped-weights--proper-stage-body",
-        "capped-weights--proper-stage-node",
-        "capped-weights--proper-stage-controls",
-        "ordinary-index-two-bubble-control--critical-shape",
-        "ordinary-index-two-bubble-control--critical-source-energy",
-        "ordinary-index-two-bubble-control--critical-disc-witness",
-        "no-neck--critical-marked-node",
         "class-stabilization--critical-source-class",
-        "ordinary-low-dimensional-compactification--trine-compactness-selection",
         "ordinary-low-dimensional-compactification--boundary-interior-identity",
         "ordinary-low-dimensional-compactification--boundary-interior-charts",
-        "collar-coverage--broken-collar",
-        "collar-coverage--disc-collar",
-        "collar-coverage--disc-coverage",
         "collar-coverage--parameter-full-convergence",
-        "ordinary-index-two-bubble-control--critical-disc-witness--disc-area",
-        "ordinary-index-two-bubble-control--critical-disc-witness--full-footprint-mass",
-        "no-neck--critical-exterior-mass"
+        "face-list--breaking-limits",
+        "face-list--face-building-injectivity",
+        "collar-coverage--disc-coverage"
       ]
     },
     {
@@ -1774,36 +1603,7 @@
         "mixed-regularity--base-native-quotient-coverage",
         "varying-vertex-data--native-quotient-coverage",
         "local-index-gluing--proper-stage",
-        "local-index-gluing--base-stage",
-        "ordinary-low-dimensional-compactification--trine-compactness-selection"
-      ]
-    },
-    {
-      "id": "ordinary-low-dimensional-compactification--boundary-topology",
-      "title": "Construct compactified boundary topology",
-      "group": "Ordinary strips and minimal discs",
-      "needs": [
-        "ordinary-low-dimensional-compactification",
-        "collar-coverage--collar-coherence",
-        "mixed-regularity--native-quotient-coverage",
-        "mixed-regularity--base-native-quotient-coverage",
-        "ordinary-low-dimensional-compactification--boundary-interior-identity",
-        "ordinary-low-dimensional-compactification--boundary-interior-charts",
-        "collar-coverage",
-        "collar-coverage--broken-collar",
-        "collar-coverage--disc-collar",
-        "collar-coverage--disc-coverage",
-        "collar-coverage--parameter-full-convergence"
-      ]
-    },
-    {
-      "id": "ordinary-low-dimensional-compactification--boundary-parity",
-      "title": "Derive the compactified boundary parity",
-      "group": "Ordinary strips and minimal discs",
-      "needs": [
-        "ordinary-low-dimensional-compactification--boundary-topology",
-        "collar-coverage",
-        "collar-coverage--disc-coverage"
+        "local-index-gluing--base-stage"
       ]
     },
     {
@@ -2120,39 +1920,13 @@
       ]
     },
     {
-      "id": "strip-gluing--disc-end-acceptance",
-      "title": "Realize the disc collars in their native class fibres",
-      "group": "Ordinary strips and minimal discs",
-      "needs": [
-        "collar-coverage--disc-collar",
-        "ordinary-low-dimensional-compactification--native-geometry",
-        "ordinary-low-dimensional-compactification--disc-face-buildings",
-        "collar-coverage--disc-class-addition"
-      ]
-    },
-    {
       "id": "strip-gluing",
       "title": "Identify ordinary compactified boundary ends",
       "group": "Ordinary strips and minimal discs",
       "needs": [
-        "face-list",
-        "collar-coverage",
-        "collar-coverage--broken-collar",
-        "collar-coverage--disc-collar",
-        "collar-coverage--disc-coverage",
-        "collar-coverage--parameter-full-convergence",
-        "collar-coverage--sobolev-frame-realizations",
-        "strip-gluing--broken-end-acceptance",
-        "strip-gluing--disc-end-acceptance",
-        "ordinary-low-dimensional-compactification--finite-faces",
-        "ordinary-low-dimensional-compactification--boundary-topology"
+        "ordinary-low-dimensional-compactification",
+        "strip-gluing--broken-end-acceptance"
       ]
-    },
-    {
-      "id": "strip-gluing--trine-class-addition",
-      "title": "Add the actual trine correction classes",
-      "group": "Ordinary strips and minimal discs",
-      "needs": []
     },
     {
       "id": "strip-gluing--trine-coherent-class-addition",
@@ -2173,14 +1947,6 @@
       ]
     },
     {
-      "id": "strip-gluing--trine-native-weight-product",
-      "title": "Multiply the original native coefficients",
-      "group": "Ordinary strips and minimal discs",
-      "needs": [
-        "strip-gluing--trine-class-addition"
-      ]
-    },
-    {
       "id": "strip-gluing--trine-coherent-finite-energy",
       "title": "Prove finite energy of the coherent local-S corrections",
       "group": "Ordinary strips and minimal discs",
@@ -2190,37 +1956,12 @@
       ]
     },
     {
-      "id": "pair-square",
-      "title": "Prove the actual stage differential square zero",
-      "group": "Ordinary strips and minimal discs",
-      "needs": [
-        "pair-square--curved-identity",
-        "pair-square--same-family-potential-cancellation"
-      ]
-    },
-    {
-      "id": "pair-square--boundary-weight-identity",
-      "title": "Identify broken-strip boundary weights",
-      "group": "Ordinary strips and minimal discs",
-      "needs": [
-        "strip-gluing--trine-native-weight-product",
-        "strip-gluing--stage-class-addition",
-        "capped-weights--finite-profile-weights"
-      ]
-    },
-    {
       "id": "pair-square--curved-identity",
       "title": "Prove the curved boundary identity",
       "group": "Ordinary strips and minimal discs",
       "needs": [
         "strip-gluing",
-        "strip-compactness",
-        "mixed-regularity",
-        "round-minimal-disc-charts",
-        "canonical-stage-count",
-        "ordinary-low-dimensional-compactification--boundary-parity",
-        "pair-square--boundary-weight-identity",
-        "pair-square--disc-boundary-weight"
+        "canonical-stage-count"
       ]
     },
     {
@@ -3036,15 +2777,6 @@
       ]
     },
     {
-      "id": "capped-weights--finite-profile-weights",
-      "title": "Multiply the weights of a selected finite break",
-      "group": "Disc weights",
-      "needs": [
-        "class-stabilization--selected-class-sum",
-        "labelled-evaluation"
-      ]
-    },
-    {
       "id": "capped-weights--proper-stage-controls",
       "title": "Conserve the proper-stage first-disc class",
       "group": "Disc weights",
@@ -3311,22 +3043,13 @@
       "needs": [
         "vertex-shape",
         "vertex-factor-swap-transport",
-        "varying-vertex-data--selected-whole-fibres",
-        "pair-square--local-height-zero",
-        "semilinear-vertex-cancellation--scalar-pair"
-      ]
-    },
-    {
-      "id": "vertex-model",
-      "title": "Vanishing of the actual four-generator matrix",
-      "group": "The four vertex generators",
-      "needs": [
-        "varying-vertex-data",
-        "vertex-zero",
+        "pair-square--local-height-curvature",
+        "trine-potential",
+        "torus-potential",
         "weights--characteristic-two",
-        "weights--local-involution",
-        "weights--fixed-first",
-        "weights--swap-other-two"
+        "weights--cubic-sum",
+        "native-hemisphere-weight-calibration",
+        "semilinear-vertex-cancellation--scalar-pair"
       ]
     },
     {
@@ -4600,11 +4323,9 @@
       "title": "Retract the actual triangular complex to its sphere end",
       "group": "Replacing one edge",
       "needs": [
-        "end-blocks",
-        "cross-block-equation",
-        "continuation-homotopies",
         "cylindrical-comparison--identify-end-complexes",
-        "pair-square",
+        "pair-square--curved-identity",
+        "pair-square--same-family-potential-cancellation",
         "cylindrical-comparison--identify-triangular-complex"
       ]
     },
@@ -5105,9 +4826,6 @@
       "title": "Prove the required total-complex homotopy",
       "group": "Replacing one edge",
       "needs": [
-        "continuation-maps",
-        "continuation-homotopies--parameter-compactification",
-        "continuation-homotopies--negative-bubble-remainder",
         "continuation-homotopies--weighted-boundary"
       ]
     },
@@ -5143,24 +4861,14 @@
       ]
     },
     {
-      "id": "continuation-homotopies--parameter-fixed-index-energy",
-      "title": "Bound homotopy energy on fixed-index fibres",
-      "group": "Replacing one edge",
-      "needs": [
-        "cylindrical-continuation-energy",
-        "cylindrical-comparison--actual-index-attachment",
-        "continuation-analysis--parameter-regularity"
-      ]
-    },
-    {
       "id": "continuation-homotopies--parameter-ordered-levels",
       "title": "Order the levels of bounded-energy homotopy sequences",
       "group": "Replacing one edge",
       "needs": [
-        "continuation-homotopies--parameter-small-energy",
         "continuation-homotopies--parameter-equation-passage",
-        "continuation-homotopies--parameter-confinement",
-        "continuation-homotopies--parameter-fixed-index-energy"
+        "cylindrical-continuation-energy",
+        "cylindrical-comparison--actual-index-attachment",
+        "continuation-analysis--parameter-regularity"
       ]
     },
     {
@@ -5179,8 +4887,9 @@
       "group": "Replacing one edge",
       "needs": [
         "continuation-homotopies--parameter-small-energy",
-        "continuation-homotopies--parameter-confinement",
-        "continuation-homotopies--parameter-fixed-index-energy"
+        "cylindrical-continuation-energy",
+        "cylindrical-comparison--actual-index-attachment",
+        "continuation-analysis--parameter-regularity"
       ]
     },
     {
@@ -5210,17 +4919,9 @@
       "title": "Exclude breaking and bubbling of index −1 homotopy sequences",
       "group": "Replacing one edge",
       "needs": [
-        "continuation-homotopies--parameter-ordered-levels",
-        "continuation-homotopies--parameter-level-chord-matching",
-        "continuation-homotopies--parameter-bubble-extraction",
         "continuation-homotopies--parameter-limit-classes",
         "continuation-homotopies--parameter-chain-index-identity",
-        "continuation-homotopies--negative-bubble-remainder",
-        "continuation-regularity",
-        "continuation-analysis--parameter-regularity",
-        "continuation-analysis--identity-face-regularity",
-        "cylindrical-test-curves--all-strip-regularity",
-        "continuation-analysis--parameter-index"
+        "continuation-homotopies--negative-bubble-remainder"
       ]
     },
     {
@@ -5241,11 +4942,7 @@
       "group": "Replacing one edge",
       "needs": [
         "continuation-homotopies--index-minus-one-single-level",
-        "continuation-homotopies--parameter-unbroken-convergence",
-        "continuation-homotopies--parameter-ordered-levels",
-        "continuation-analysis--parameter-regularity",
-        "continuation-analysis--parameter-sections",
-        "continuation-analysis--parameter-index"
+        "continuation-homotopies--parameter-unbroken-convergence"
       ]
     },
     {
@@ -5253,17 +4950,9 @@
       "title": "Classify the limits of the index-zero homotopy fibres",
       "group": "Replacing one edge",
       "needs": [
-        "continuation-homotopies--parameter-ordered-levels",
-        "continuation-homotopies--parameter-level-chord-matching",
-        "continuation-homotopies--parameter-bubble-extraction",
         "continuation-homotopies--parameter-limit-classes",
         "continuation-homotopies--parameter-chain-index-identity",
-        "continuation-homotopies--negative-bubble-remainder",
-        "continuation-regularity",
-        "continuation-analysis--parameter-regularity",
-        "continuation-analysis--identity-face-regularity",
-        "cylindrical-test-curves--all-strip-regularity",
-        "continuation-analysis--parameter-index"
+        "continuation-homotopies--negative-bubble-remainder"
       ]
     },
     {
@@ -5291,37 +4980,6 @@
         "continuation-maps--finite-counts",
         "end-blocks",
         "continuation-analysis--parameter-sections"
-      ]
-    },
-    {
-      "id": "continuation-homotopies--parameter-compactification",
-      "title": "Compactify the cylindrical continuation parameter family",
-      "group": "Replacing one edge",
-      "needs": [
-        "continuation-maps",
-        "continuation-analysis--parameter-data",
-        "continuation-analysis--parameter-fredholm",
-        "continuation-analysis--parameter-regularity",
-        "continuation-analysis--endpoint-compactness",
-        "cylindrical-window",
-        "cylindrical-continuation-energy",
-        "continuation-homotopies--parameter-fixed-index-energy",
-        "continuation-homotopies--parameter-confinement",
-        "continuation-homotopies--parameter-small-energy",
-        "continuation-homotopies--parameter-bubble-extraction",
-        "continuation-homotopies--parameter-equation-passage",
-        "continuation-homotopies--parameter-ordered-levels",
-        "continuation-homotopies--parameter-level-chord-matching",
-        "continuation-homotopies--parameter-limit-classes",
-        "continuation-homotopies--parameter-chain-index-identity",
-        "continuation-homotopies--index-minus-one-single-level",
-        "continuation-homotopies--parameter-unbroken-convergence",
-        "continuation-homotopies--index-zero-boundary-classification",
-        "continuation-homotopies--homotopy-count-finiteness",
-        "continuation-maps--central-removable-singularities",
-        "continuation-maps--central-level-chord-ends",
-        "continuation-homotopies--parameter-limit-energy",
-        "continuation-homotopies--parameter-convergence-topology"
       ]
     },
     {
@@ -5492,9 +5150,7 @@
       "group": "Replacing one edge",
       "needs": [
         "continuation-maps",
-        "continuation-analysis--parameter-data",
-        "continuation-homotopies--parameter-compactification",
-        "capped-weights--continuation-moving-track-labels"
+        "continuation-homotopies--parameter-convergence-topology"
       ]
     },
     {
@@ -5521,53 +5177,30 @@
       ]
     },
     {
-      "id": "continuation-homotopies--end-breaking-injectivity",
-      "title": "Prove injectivity of the end-breaking gluing in the neck",
-      "group": "Replacing one edge",
-      "needs": [
-        "continuation-homotopies--end-breaking-coherent-corrections",
-        "continuation-homotopies--end-breaking-phase-slice",
-        "continuation-homotopies--end-breaking-smooth-recovery",
-        "continuation-homotopies--end-breaking-physical-jets"
-      ]
-    },
-    {
-      "id": "continuation-homotopies--end-breaking-recovered-index",
-      "title": "Compute the index of the end-breaking recoveries",
-      "group": "Replacing one edge",
-      "needs": [
-        "continuation-homotopies--end-breaking-coherent-corrections",
-        "continuation-homotopies--end-breaking-uniform-inverse",
-        "continuation-homotopies--end-breaking-smooth-recovery",
-        "continuation-analysis--parameter-index",
-        "continuation-analysis--fredholm"
-      ]
-    },
-    {
-      "id": "continuation-homotopies--end-breaking-local-fullness",
-      "title": "Make the end-breaking arcs locally full",
-      "group": "Replacing one edge",
-      "needs": [
-        "continuation-homotopies--end-breaking-injectivity",
-        "continuation-homotopies--end-breaking-native-continuity",
-        "continuation-homotopies--end-breaking-recovered-index",
-        "continuation-analysis--parameter-regularity",
-        "continuation-analysis--parameter-sections",
-        "continuation-analysis--parameter-index"
-      ]
+      "id": "generic-topology--escape-from-unique-limits",
+      "title": "Escape compacts from excluded native sequential limits",
+      "group": "Ordinary strips and minimal discs",
+      "needs": []
     },
     {
       "id": "continuation-homotopies--end-breaking-collar",
       "title": "Construct the end-breaking collars",
       "group": "Replacing one edge",
       "needs": [
-        "continuation-homotopies--end-breaking-native-continuity",
-        "continuation-homotopies--end-breaking-physical-jets",
         "continuation-homotopies--end-breaking-total-energy",
-        "continuation-homotopies--end-breaking-injectivity",
-        "continuation-homotopies--end-breaking-local-fullness",
-        "continuation-homotopies--end-breaking-finite-energy",
-        "continuation-homotopies--parameter-compactification"
+        "continuation-homotopies--end-breaking-coherent-corrections",
+        "continuation-homotopies--end-breaking-phase-slice",
+        "continuation-homotopies--end-breaking-smooth-recovery",
+        "continuation-homotopies--end-breaking-physical-jets",
+        "continuation-homotopies--end-breaking-native-continuity",
+        "capped-weights--continuation-parameter-class-addition",
+        "continuation-maps",
+        "continuation-homotopies--parameter-convergence-topology",
+        "continuation-homotopies--parameter-chain-index-identity",
+        "continuation-analysis--parameter-sections",
+        "continuation-analysis--parameter-fredholm",
+        "continuation-analysis--parameter-regularity",
+        "generic-topology--proper-ray"
       ]
     },
     {
@@ -5576,7 +5209,8 @@
       "group": "Replacing one edge",
       "needs": [
         "continuation-homotopies--end-breaking-phase-slice",
-        "continuation-homotopies--parameter-compactification"
+        "continuation-maps",
+        "continuation-homotopies--parameter-convergence-topology"
       ]
     },
     {
@@ -5584,9 +5218,7 @@
       "title": "Compare normalized end limits with their retained tubes",
       "group": "Replacing one edge",
       "needs": [
-        "continuation-homotopies--end-breaking-slice-closeness",
-        "continuation-homotopies--end-breaking-uniform-frames",
-        "continuation-homotopies--parameter-compactification"
+        "continuation-homotopies--end-breaking-slice-closeness"
       ]
     },
     {
@@ -5625,12 +5257,10 @@
       "group": "Replacing one edge",
       "needs": [
         "continuation-homotopies--end-breaking-collar",
-        "continuation-homotopies--end-breaking-slice-closeness",
         "continuation-homotopies--end-breaking-preglue-closeness",
         "continuation-homotopies--end-breaking-coordinates",
         "continuation-homotopies--end-breaking-converse-equation",
-        "continuation-homotopies--end-breaking-value-uniqueness",
-        "continuation-homotopies--parameter-compactification"
+        "continuation-homotopies--end-breaking-value-uniqueness"
       ]
     },
     {
@@ -5638,13 +5268,8 @@
       "title": "Make the compactified homotopy fibres one-manifolds with boundary",
       "group": "Replacing one edge",
       "needs": [
-        "continuation-homotopies--parameter-gluing",
-        "continuation-homotopies--end-breaking-collar",
-        "continuation-homotopies--end-breaking-coverage",
-        "continuation-homotopies--index-zero-boundary-classification",
-        "continuation-analysis--parameter-regularity",
-        "continuation-analysis--parameter-index",
-        "continuation-analysis--parameter-sections"
+        "continuation-homotopies--composition-coverage",
+        "continuation-homotopies--end-breaking-coverage"
       ]
     },
     {
@@ -5661,20 +5286,11 @@
       "title": "The continuation homotopy boundary has the required weights",
       "group": "Replacing one edge",
       "needs": [
-        "continuation-homotopies--parameter-compactification",
-        "continuation-homotopies--negative-bubble-remainder",
-        "continuation-homotopies--parameter-gluing",
         "transverse-test-image--continuation-sewing-weight",
         "capped-weights--continuation-broken-class",
         "continuation-homotopies--identity-face-count",
-        "continuation-homotopies--parameter-weight-constancy",
-        "continuation-homotopies--parameter-boundary-topology",
         "continuation-homotopies--parameter-boundary-parity",
-        "continuation-maps",
-        "continuation-homotopies--homotopy-count-finiteness",
-        "cylindrical-comparison--autonomous-continuation-weights",
-        "continuation-homotopies--end-breaking-collar",
-        "continuation-homotopies--end-breaking-coverage"
+        "cylindrical-comparison--autonomous-continuation-weights"
       ]
     },
     {
@@ -5682,7 +5298,7 @@
       "title": "The actual homotopy bubble remainder has negative index",
       "group": "Replacing one edge",
       "needs": [
-        "continuation-analysis--parameter-index",
+        "continuation-analysis--parameter-fredholm",
         "cylindrical-comparison--actual-index-attachment",
         "trace-maslov",
         "trace-maslov--image-even-integers",
@@ -6110,24 +5726,6 @@
       ]
     },
     {
-      "id": "joint--base-zero",
-      "title": "Prove the selected base matrix vanishes",
-      "group": "The graph theorem",
-      "needs": [
-        "ordinary-stage-data",
-        "canonical-stage-count",
-        "product-model--local-zero-transfer",
-        "vertex-model",
-        "joint--base-hamiltonian",
-        "joint--base-complex-structure",
-        "weights--characteristic-two",
-        "weights--cubic-sum",
-        "weights--local-involution",
-        "weights--fixed-first",
-        "weights--swap-other-two"
-      ]
-    },
-    {
       "id": "joint--final-hamiltonian",
       "title": "Read off the zero final Hamiltonian",
       "group": "The graph theorem",
@@ -6153,13 +5751,12 @@
       "group": "The graph theorem",
       "needs": [
         "final-route",
-        "ordinary-stage-data",
-        "ordinary-stage-data--chord-finiteness",
-        "strip-compactness",
-        "canonical-stage-count",
-        "pair-square",
         "joint--base-nonempty",
-        "joint--base-zero",
+        "product-model--local-zero-transfer",
+        "vertex-zero",
+        "weights--fixed-first",
+        "weights--swap-other-two",
+        "joint--base-complex-structure",
         "joint--edge-comparison",
         "joint--final-hamiltonian"
       ]
@@ -6169,26 +5766,7 @@
       "title": "Prove the local height curvature identity",
       "group": "Ordinary strips and minimal discs",
       "needs": [
-        "ordinary-low-dimensional-compactification--boundary-parity",
-        "strip-gluing",
-        "pair-square--boundary-weight-identity",
-        "varying-vertex-data--selected-whole-fibres",
-        "pair-square--disc-boundary-weight"
-      ]
-    },
-    {
-      "id": "pair-square--local-height-zero",
-      "title": "Prove the local height matrix squares to zero",
-      "group": "Ordinary strips and minimal discs",
-      "needs": [
-        "pair-square--local-height-curvature",
-        "varying-vertex-data--round-time-boundary",
-        "trine-potential",
-        "torus-potential",
-        "weights--characteristic-two",
-        "weights--cubic-sum",
-        "native-hemisphere-weight-calibration",
-        "round-disc-counts--native-height-torus-transport"
+        "strip-gluing"
       ]
     },
     {
@@ -6247,29 +5825,11 @@
       ]
     },
     {
-      "id": "strip-gluing--stage-smooth-recovery",
-      "title": "Recover a smooth selected-stage correction",
-      "group": "Ordinary strips and minimal discs",
-      "needs": [
-        "strip-gluing--stage-completed-correction"
-      ]
-    },
-    {
       "id": "strip-gluing--stage-coherent-smooth-recovery",
       "title": "Recover smooth coherent ordinary-stage corrections",
       "group": "Ordinary strips and minimal discs",
       "needs": [
         "strip-gluing--stage-coherent-corrections"
-      ]
-    },
-    {
-      "id": "strip-gluing--stage-finite-energy",
-      "title": "Prove selected-stage correction finite energy",
-      "group": "Ordinary strips and minimal discs",
-      "needs": [
-        "strip-gluing--stage-smooth-recovery",
-        "strip-gluing--stage-completed-correction",
-        "strip-gluing--stage-physical-equation"
       ]
     },
     {
@@ -6280,19 +5840,6 @@
         "strip-gluing--stage-coherent-smooth-recovery",
         "strip-gluing--stage-coherent-corrections",
         "strip-gluing--stage-coherent-physical-equation"
-      ]
-    },
-    {
-      "id": "strip-gluing--stage-class-addition",
-      "title": "Add the selected-stage correction classes",
-      "group": "Ordinary strips and minimal discs",
-      "needs": [
-        "strip-gluing--stage-smooth-recovery",
-        "strip-gluing--stage-finite-energy",
-        "signed-classes",
-        "native-labelled-square",
-        "strip-gluing--stage-physical-equation",
-        "strip-gluing--stage-completed-correction"
       ]
     },
     {
@@ -6497,15 +6044,6 @@
       ]
     },
     {
-      "id": "strip-gluing--stage-physical-equation",
-      "title": "Prove the selected-stage physical equation",
-      "group": "Ordinary strips and minimal discs",
-      "needs": [
-        "strip-gluing--stage-completed-correction",
-        "strip-gluing--stage-smooth-recovery"
-      ]
-    },
-    {
       "id": "strip-gluing--stage-coherent-physical-equation",
       "title": "Prove the physical equation of the coherent ordinary-stage corrections",
       "group": "Ordinary strips and minimal discs",
@@ -6558,113 +6096,16 @@
       ]
     },
     {
-      "id": "collar-coverage--disc-collar-full-convergence",
-      "title": "Converge disc-collar configurations to the stationary-bubble building",
-      "group": "Nonlinear gluing",
-      "needs": [
-        "collar-coverage--disc-collar",
-        "ordinary-low-dimensional-compactification--native-geometry",
-        "ordinary-low-dimensional-compactification--disc-face-buildings",
-        "collar-coverage--disc-physical-jets",
-        "collar-coverage--disc-class-addition",
-        "collar-coverage--disc-total-energy",
-        "ordinary-low-dimensional-compactification--disc-gauge-clauses",
-        "equation-convergence--physical-data",
-        "equation-convergence--disc-window-data",
-        "ordinary-low-dimensional-compactification--disc-vertex-map-clauses",
-        "equation-convergence--punctured-level-clauses"
-      ]
-    },
-    {
-      "id": "collar-coverage--disc-collar-parameter-limit",
-      "title": "Force the disc-collar parameter to zero under full convergence",
-      "group": "Nonlinear gluing",
-      "needs": [
-        "collar-coverage--disc-collar",
-        "collar-coverage--disc-coverage"
-      ]
-    },
-    {
       "id": "collar-coverage--parameter-full-convergence",
       "title": "Identify collar parameter convergence",
       "group": "Nonlinear gluing",
       "needs": [
-        "collar-coverage--broken-collar",
-        "collar-coverage--disc-collar",
-        "gluing-convergence--trine-coherent-physical-jets",
-        "gluing-convergence--stage-coherent-physical-jets",
-        "gluing-convergence--trine-coherent-total-energy",
-        "gluing-convergence--stage-coherent-total-energy",
         "collar-coverage--broken-collar-full-convergence",
         "collar-coverage--broken-collar-parameter-limit",
-        "collar-coverage--disc-collar-full-convergence",
-        "collar-coverage--disc-collar-parameter-limit"
-      ]
-    },
-    {
-      "id": "collar-coverage--stage-collar-sobolev-realization",
-      "title": "Realize the ordinary-stage collar maps in their retained Sobolev frames",
-      "group": "Nonlinear gluing",
-      "needs": [
-        "collar-coverage--broken-collar",
-        "gluing-smoothness--proper-stage-spliced-source-identifications",
-        "mixed-regularity--selected-physical-section",
-        "mixed-regularity--selected-weight",
-        "mixed-regularity--base-stage",
-        "strip-gluing--stage-uniform-frames",
-        "ordinary-low-dimensional-compactification--native-geometry"
-      ]
-    },
-    {
-      "id": "collar-coverage--trine-collar-sobolev-realization",
-      "title": "Realize the local-S collar maps in their original Sobolev frames",
-      "group": "Nonlinear gluing",
-      "needs": [
-        "collar-coverage--broken-collar",
-        "gluing-smoothness--trine-spliced-source-identifications",
-        "strip-pregluing--fixed-nonlinear-family",
-        "height-orientation-grading--uniform-interval",
-        "ordinary-low-dimensional-compactification--native-geometry"
-      ]
-    },
-    {
-      "id": "collar-coverage--disc-collar-sobolev-realization",
-      "title": "Realize the disc-collar maps in their original Sobolev frames",
-      "group": "Nonlinear gluing",
-      "needs": [
+        "collar-coverage--disc-raw-full-convergence",
         "collar-coverage--disc-collar",
-        "face-pregluing--disc-corrections",
-        "nonlinear-estimates--disc-face-sections",
-        "ordinary-low-dimensional-compactification--native-geometry"
-      ]
-    },
-    {
-      "id": "collar-coverage--sobolev-frame-realizations",
-      "title": "Realize the original collar Sobolev norm",
-      "group": "Nonlinear gluing",
-      "needs": [
-        "collar-coverage--broken-collar",
-        "collar-coverage--disc-collar",
-        "gluing-smoothness--trine-spliced-source-identifications",
-        "gluing-smoothness--proper-stage-spliced-source-identifications",
-        "mixed-regularity--selected-physical-section",
-        "collar-coverage--stage-collar-sobolev-realization",
-        "collar-coverage--trine-collar-sobolev-realization",
-        "collar-coverage--disc-collar-sobolev-realization"
-      ]
-    },
-    {
-      "id": "pair-square--disc-boundary-weight",
-      "title": "Identify disc-boundary weights",
-      "group": "Ordinary strips and minimal discs",
-      "needs": [
-        "round-minimal-disc-charts",
-        "ordinary-stage-data--round-boundary-data",
-        "ordinary-stage-data--transported-boundary-data",
-        "varying-vertex-data--round-time-boundary",
-        "class-stabilization--critical-native-weight",
-        "capped-weights--proper-stage-controls",
-        "labelled-evaluation"
+        "collar-coverage--disc-slice-closeness",
+        "collar-coverage--disc-value-uniqueness"
       ]
     },
     {
@@ -7065,9 +6506,7 @@
       "title": "Construct the relative continuation homotopies",
       "group": "Replacing one edge",
       "needs": [
-        "continuation-data",
-        "continuation-regularity",
-        "cylindrical-test-curves--selected-comparison-endpoints"
+        "continuation-regularity"
       ]
     },
     {
@@ -7087,15 +6526,6 @@
       "needs": [
         "continuation-analysis--parameter-sections",
         "continuation-analysis--fredholm"
-      ]
-    },
-    {
-      "id": "continuation-analysis--parameter-index",
-      "title": "Identify the continuation parameter index",
-      "group": "Replacing one edge",
-      "needs": [
-        "continuation-analysis--parameter-fredholm",
-        "cylindrical-comparison--actual-index-attachment"
       ]
     },
     {
@@ -7121,26 +6551,12 @@
       ]
     },
     {
-      "id": "continuation-analysis--parameter-chart-cover",
-      "title": "Cover the relative homotopy zeros by countably many charts",
-      "group": "Replacing one edge",
-      "needs": [
-        "continuation-analysis--parameter-data",
-        "continuation-analysis--parameter-sections",
-        "cylindrical-test-curves--member-chords-finite"
-      ]
-    },
-    {
       "id": "continuation-analysis--parameter-regularity",
       "title": "Make the same homotopy family regular",
       "group": "Replacing one edge",
       "needs": [
-        "continuation-analysis--parameter-data",
-        "continuation-analysis--parameter-sections",
         "continuation-analysis--parameter-fredholm",
-        "continuation-analysis--universal-onto",
         "continuation-analysis--parameter-universal-onto",
-        "continuation-analysis--parameter-chart-cover",
         "continuation-analysis--identity-face-regularity"
       ]
     },
@@ -7306,30 +6722,15 @@
       ]
     },
     {
-      "id": "continuation-homotopies--composition-total-energy",
-      "title": "Converge the energies of the composition maps",
-      "group": "Replacing one edge",
-      "needs": [
-        "continuation-homotopies--composition-smooth-recovery",
-        "continuation-homotopies--composition-physical-equation",
-        "continuation-homotopies--composition-finite-energy",
-        "continuation-homotopies--composition-physical-jets",
-        "continuation-homotopies--composition-coherent-corrections"
-      ]
-    },
-    {
       "id": "continuation-homotopies--composition-collar",
       "title": "Construct the composition collars",
       "group": "Replacing one edge",
       "needs": [
         "continuation-homotopies--composition-native-continuity",
         "continuation-homotopies--composition-physical-jets",
-        "continuation-homotopies--composition-total-energy",
         "continuation-homotopies--composition-recovered-index",
-        "continuation-homotopies--composition-finite-energy",
-        "continuation-analysis--parameter-sections",
-        "continuation-analysis--parameter-index",
-        "continuation-homotopies--parameter-compactification"
+        "continuation-maps",
+        "continuation-homotopies--parameter-convergence-topology"
       ]
     },
     {
@@ -7338,8 +6739,8 @@
       "group": "Replacing one edge",
       "needs": [
         "continuation-homotopies--composition-uniform-frames",
-        "continuation-homotopies--composition-preglue",
-        "continuation-homotopies--parameter-compactification"
+        "continuation-maps",
+        "continuation-homotopies--parameter-convergence-topology"
       ]
     },
     {
@@ -7380,22 +6781,7 @@
         "continuation-homotopies--composition-closeness",
         "continuation-homotopies--composition-coordinates",
         "continuation-homotopies--composition-converse-equation",
-        "continuation-homotopies--composition-value-uniqueness",
-        "continuation-homotopies--parameter-compactification"
-      ]
-    },
-    {
-      "id": "continuation-homotopies--parameter-gluing",
-      "title": "Construct the actual continuation homotopy collars",
-      "group": "Replacing one edge",
-      "needs": [
-        "continuation-homotopies--parameter-compactification",
-        "continuation-homotopies--negative-bubble-remainder",
-        "continuation-analysis--parameter-regularity",
-        "continuation-analysis--end-jets",
-        "continuation-homotopies--identity-collar",
-        "continuation-homotopies--composition-collar",
-        "continuation-homotopies--composition-coverage"
+        "continuation-homotopies--composition-value-uniqueness"
       ]
     },
     {
@@ -7638,11 +7024,8 @@
       "title": "Converge the energies of the coherent continuation recoveries",
       "group": "Ordinary strips and minimal discs",
       "needs": [
-        "continuation-maps--breaking-finite-energy",
-        "continuation-maps--breaking-physical-jets",
-        "capped-weights--continuation-coherent-class-addition",
-        "continuation-energy-identity",
-        "continuation-energy-identity--end-limits"
+        "continuation-maps--breaking-coherent-corrections",
+        "continuation-maps--breaking-physical-equation"
       ]
     },
     {
@@ -7661,36 +7044,30 @@
       ]
     },
     {
-      "id": "continuation-maps--breaking-injectivity",
-      "title": "Prove injectivity of the coherent continuation gluing in the neck length",
+      "id": "generic-topology--compact-path-arcs",
+      "title": "Extract endpoint arcs from compact paths",
       "group": "Ordinary strips and minimal discs",
-      "needs": [
-        "continuation-maps--breaking-coherent-corrections",
-        "continuation-maps--breaking-phase-slice",
-        "continuation-maps--breaking-smooth-recovery",
-        "continuation-maps--breaking-physical-jets"
-      ]
-    },
-    {
-      "id": "continuation-maps--breaking-local-fullness",
-      "title": "Make the coherent continuation gluing locally full in the fibre",
-      "group": "Ordinary strips and minimal discs",
-      "needs": [
-        "continuation-maps--breaking-injectivity",
-        "continuation-maps--breaking-native-continuity",
-        "continuation-maps--breaking-recovered-index-one",
-        "continuation-analysis--native-local-zeros",
-        "continuation-regularity"
-      ]
+      "needs": []
     },
     {
       "id": "continuation-maps--breaking-collar",
       "title": "Construct the continuation breaking collars",
       "group": "Ordinary strips and minimal discs",
       "needs": [
-        "continuation-maps--breaking-local-fullness",
+        "continuation-maps--breaking-coherent-corrections",
+        "continuation-maps--breaking-phase-slice",
+        "continuation-maps--breaking-smooth-recovery",
+        "continuation-maps--breaking-physical-jets",
         "continuation-maps--breaking-native-continuity",
-        "continuation-maps--breaking-carrier-finite"
+        "continuation-maps--breaking-recovered-index-one",
+        "continuation-analysis--native-local-zeros",
+        "continuation-regularity",
+        "continuation-maps--breaking-carrier-finite",
+        "continuation-maps--breaking-limit-uniqueness",
+        "continuation-maps--breaking-energy-convergence",
+        "capped-weights--continuation-coherent-class-addition",
+        "generic-topology--proper-ray",
+        "generic-topology--escape-from-unique-limits"
       ]
     },
     {
