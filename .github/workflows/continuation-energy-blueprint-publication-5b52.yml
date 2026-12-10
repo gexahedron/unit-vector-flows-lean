@@ -1,0 +1,58 @@
+name: Export reviewed continuation energy blueprint publication (5b52)
+
+# This worker is inactive without a complete independently reviewed enabled request.
+# It never creates commits, trees, refs, pull requests or acceptance statuses.
+on:
+  push:
+    branches: [codex/continuation-energy-blueprint-publication-20261210-5b52]
+    paths:
+      - '.github/workflows/continuation-energy-blueprint-publication-5b52.yml'
+      - 'tools/lean/continuation_energy_convergence_publication_export_5b52.py'
+      - 'ci/lean/continuation-energy-convergence-publication-5b52.json'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: continuation-energy-blueprint-publication-5b52
+  cancel-in-progress: false
+
+jobs:
+  prepare-and-export-twelve-immutable-blobs:
+    if: github.repository == 'gexahedron/unit-vector-flows-lean' && github.ref == 'refs/heads/codex/continuation-energy-blueprint-publication-20261210-5b52' && github.event_name == 'push'
+    permissions:
+      contents: write
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - name: Check out the complete exact fresh publication source and history
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify accepted inputs and run the exact reviewed publisher without a token
+        run: |
+          env -u GH_TOKEN -u GITHUB_TOKEN -u GH_ENTERPRISE_TOKEN -u GITHUB_ENTERPRISE_TOKEN \
+            python3 -B tools/lean/continuation_energy_convergence_publication_export_5b52.py --prepare
+      - name: Recheck all sealed bytes and create only twelve immutable Git blobs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          env -u GITHUB_TOKEN -u GH_ENTERPRISE_TOKEN -u GITHUB_ENTERPRISE_TOKEN \
+            python3 -B tools/lean/continuation_energy_convergence_publication_export_5b52.py --export
+      - name: Preserve the exact publisher report, sealed inventory and blob-only receipt
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: continuation-energy-publication-export-5b52-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/continuation-energy-publication-5b52-${{ github.run_id }}-${{ github.run_attempt }}/*.json
+            ${{ runner.temp }}/continuation-energy-publication-5b52-${{ github.run_id }}-${{ github.run_attempt }}/publisher.stdout
+            ${{ runner.temp }}/continuation-energy-publication-5b52-${{ github.run_id }}-${{ github.run_attempt }}/publisher.stderr
+          compression-level: 0
+          retention-days: 30
+          if-no-files-found: warn

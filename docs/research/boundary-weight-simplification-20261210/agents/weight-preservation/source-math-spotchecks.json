@@ -1,0 +1,69 @@
+{
+  "schema": "independent-source-mathematical-spotchecks/v1",
+  "kind": "Manual read-only source review; not a new Lean acceptance or compilation",
+  "baseCommit": "58abe02da7f225570adffc57046f083269e20a33",
+  "reviewPacketSha256": "071bff261b274404eabe11694427b8e6a95b7ec7fd1cac9a2457a525ef153bc4",
+  "findings": {
+    "GenericStageGraph": {
+      "sources": [
+        "JainFirst/Pairwise/NativeGraphBackground.lean",
+        "JainFirst/Pairwise/NativeGraphStrips.lean",
+        "JainFirst/Pairwise/GraphVertexRoundWeights.lean",
+        "JainFirst/Pairwise/GraphVertexRoundDiscPotential.lean",
+        "JainFirst/Pairwise/GraphStageDiscDegrees.lean",
+        "JainFirst/Pairwise/GraphStageRoundPotential.lean"
+      ],
+      "manualFinding": "The common graph labels keep the vertex and every stage separate. stageClassMap is the ambient identity with the original stage label map. polygonExponent is linear; polygonWeight_add/zero supply multiplicative character and stationary coefficient one. unitBranes_vertex_weight and unitBranes_stage_weight evaluate the original full disc classes using the same fixed edge units. This is the generic graph route, not a transfer from Fin 3.",
+      "sourceSha256": {
+        "JainFirst/Pairwise/NativeGraphBackground.lean": "425010f4d4a857e5c93fbfde73bb48e4762518f1436119e22ad14bb8a309b926",
+        "JainFirst/Pairwise/NativeGraphStrips.lean": "1273f8e1641f827d8d9aad6b990f8f08c00e567ae4e81682a234ee2e75a0bfb1",
+        "JainFirst/Pairwise/GraphVertexRoundWeights.lean": "438afa2ce9345a6f4616b0d4452ee5d41151a6e497c74708bd0f754ba52c5e1a",
+        "JainFirst/Pairwise/GraphVertexRoundDiscPotential.lean": "23837f94dd7e7f40d74a8d80b367fe822de2cc546fccfaf18f7d79c1656d8941",
+        "JainFirst/Pairwise/GraphStageDiscDegrees.lean": "fd9b29e9880d1f280310e41f12eb02e6707db39c280310c465ae0b53827d850b",
+        "JainFirst/Pairwise/GraphStageRoundPotential.lean": "dba7abc44630a09ec2e5d86eb4f548d3ec90b54f26d9b8d8b7f497fdbd50830f"
+      }
+    },
+    "LocalS": {
+      "sources": [
+        "JainFirst/Pairwise/NativeCoefficientAssembly.lean",
+        "JainFirst/Pairwise/NativeCoefficientStrips.lean",
+        "JainFirst/Pairwise/TrineHeightCriticalWeight.lean",
+        "JainFirst/Pairwise/NativeHeightTrineBoundaryPotentials.lean",
+        "JainFirst/Pairwise/NativeHeightTorusCounts.lean"
+      ],
+      "manualFinding": "nativePolygonEvaluation is the constructed integral linear character; nativePolygonWeight_add and attach_disc apply it to the same full labelled classes. The trine physical-to-native adapters use the ambient identity and actual labels. boundaryBranes_evaluate and torus boundaryBrane_evaluate quantify over every full physical DiscClass, not only a selected hemisphere. The new LocalS consumer explicitly retains that same selected S and full original carriers.",
+      "sourceSha256": {
+        "JainFirst/Pairwise/NativeCoefficientAssembly.lean": "821858f15e4c738b14a6353577b8908c3c8c11d0a3aa1102081c65fd8581b18f",
+        "JainFirst/Pairwise/NativeCoefficientStrips.lean": "3ffa656377d88829a2e948cd5f5e3ae0ac8b3a90f8fb40288444350bd7d9b904",
+        "JainFirst/Pairwise/TrineHeightCriticalWeight.lean": "f00ad50ff0ec8a14422bc3ed97a82e0c1e53f5454338fe1ccca0647af520d43d",
+        "JainFirst/Pairwise/NativeHeightTrineBoundaryPotentials.lean": "46e284208e2c03e83986d49176cf1e5592f4061a86f17f25d3c8a5b40054867b",
+        "JainFirst/Pairwise/NativeHeightTorusCounts.lean": "80a517f0c1a83ed5742f22f14ec53f0216729f1785c230dbccc8a7631c88794a"
+      }
+    },
+    "TypedNaturality": {
+      "sources": [
+        "JainFirst/Floer/SignedSquareClassCore.lean",
+        "JainFirst/Native/BlockC2ClassNaturality.lean"
+      ],
+      "manualFinding": "signedSquareClass_map pushes the actual square and its actual labelled sides. polygonClass_map_disc quantifies over arbitrary integral relative homology classes. The typed bridge preserves the original classes; no new Fin-3-to-Dart-E identification is asserted.",
+      "sourceSha256": {
+        "JainFirst/Floer/SignedSquareClassCore.lean": "3beb4c9f04aae093bf058f80d84ca004690617a4a804e768c3ce94f20b5799ff",
+        "JainFirst/Native/BlockC2ClassNaturality.lean": "18498bccc26306ead858d65e5604a96aae638dfe23a0fdb12e7e8c8dc9a6fb39"
+      }
+    },
+    "ParityAndMultiplicity": {
+      "sources": [
+        "JainFirst/PSSClassCounts.lean",
+        "JainFirst/Unconditional/BrokenEndAcceptance/Stage.lean",
+        "JainFirst/Unconditional/BrokenEndAcceptance/Trine.lean"
+      ],
+      "manualFinding": "ClassPreservingGluing is an actual equivalence preserving full labels. BoundaryCompactification retains the supplied interior topology and exact tagged boundary fibre. boundaryEven_of_compactification and classCount_zero_of_boundaryEven provide mod-two cancellation class by class; coefficient specialization preserves this equality. The unchanged Open strip-gluing record still requires the actual finite tagged equivalence with multiplicities, coverage/extraction/uniqueness. No quotient by geometric image or weight and no replacement of those Open constructions is accepted.",
+      "sourceSha256": {
+        "JainFirst/PSSClassCounts.lean": "2c16f1939844a75ea40ab724dcad43a05fb3da2d5e0f404d871d37d54c502bdb",
+        "JainFirst/Unconditional/BrokenEndAcceptance/Stage.lean": "9d110e7c49ad5626a23a4ed7b88509f32ea177d6a0d0304948f7e256b4ad1776",
+        "JainFirst/Unconditional/BrokenEndAcceptance/Trine.lean": "d450f1bfca0b15c14213d31f2367e2ccccb9ee70990f7b61700c0aa281b6c0d0"
+      }
+    }
+  },
+  "limits": "The two remaining curvature constructions, exact compactification/boundary correspondence, coherent class/source geometry and potential calibration/cancellation obligations keep their existing honest statuses. Proper-ray/base/weighted drafts are prospective and uncompiled; they supply no acceptance or active binding."
+}

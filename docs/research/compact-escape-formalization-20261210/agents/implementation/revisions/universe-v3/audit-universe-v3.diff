@@ -1,0 +1,51 @@
+--- a/JainFirst/Analysis/CompactEscapeAudit.lean
++++ b/JainFirst/Analysis/CompactEscapeAudit.lean
+@@ -21,8 +21,6 @@
+ 
+ open Lean Elab Command
+ open Filter Function Set TopologicalSpace Topology
+-
+-universe u
+ 
+ run_cmd do
+   let env ← getEnv
+@@ -72,8 +70,12 @@
+       let opts := opts.setBool `pp.funBinderTypes true
+       opts.setBool `pp.letVarTypes true) do
+       return (← Meta.ppExpr e).pretty (width := 1000000)
++  -- Quote a known parameter explicitly instead of a hygienically scoped
++  -- literal `u`; both expected types and actual theorem types use this name.
++  let auditUniverseName : Name := `compactEscapeAuditU
++  let auditUniverse : Syntax.Level := quote (Level.param auditUniverseName)
+   let primaryContract ← `(term|
+-    ∀ {X : Type u} [TopologicalSpace X] [FirstCountableTopology X]
++    ∀ {X : Type $auditUniverse} [TopologicalSpace X] [FirstCountableTopology X]
+       (c : Ici (0 : ℝ) → X),
+       (∀ s : ℕ → Ici (0 : ℝ),
+         Tendsto (fun n => (s n : ℝ)) atTop atTop →
+@@ -82,7 +84,7 @@
+       ∀ (K : Set X), IsCompact K →
+         ∀ᶠ t : Ici (0 : ℝ) in atTop, c t ∉ K)
+   let boundContract ← `(term|
+-    ∀ {X : Type u} [TopologicalSpace X] [FirstCountableTopology X]
++    ∀ {X : Type $auditUniverse} [TopologicalSpace X] [FirstCountableTopology X]
+       (c : Ici (0 : ℝ) → X),
+       (∀ s : ℕ → Ici (0 : ℝ),
+         Tendsto (fun n => (s n : ℝ)) atTop atTop →
+@@ -105,14 +107,14 @@
+       throwError m!"Unexpected compact escape universe parameters: {name}"
+     if info.type.hasMVar || info.type.hasFVar || info.type.hasLooseBVars || info.type.hasSorry then
+       throwError m!"Open or sorry-containing compact escape public type: {name}"
+-    liftTermElabM do
++    liftTermElabM <| Term.withLevelNames [auditUniverseName] do
+       let expectedType ← Term.elabType contracts[i]!
+       Term.synthesizeSyntheticMVarsNoPostponing
+       let expectedType ← instantiateMVars expectedType
+       if expectedType.hasMVar || expectedType.hasFVar || expectedType.hasLooseBVars ||
+           expectedType.hasSorry then
+         throwError m!"Expected compact escape contract did not elaborate closed: {name}"
+-      let actualType := info.type.instantiateLevelParams info.levelParams [Level.param `u]
++      let actualType := info.type.instantiateLevelParams info.levelParams [Level.param auditUniverseName]
+       unless (← Meta.isDefEq actualType expectedType) do
+         throwError m!"Compact escape theorem has the wrong complete original contract: {name}"
+     let renderedType ← render info.type

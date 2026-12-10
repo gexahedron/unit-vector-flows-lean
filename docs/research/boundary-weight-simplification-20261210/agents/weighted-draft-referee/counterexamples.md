@@ -1,0 +1,9 @@
+# Counterexamples to hypothesis or carrier shortcuts
+
+These refute omitted hypotheses or altered consumers, not the draft's stated theorems.
+
+1. **Even total boundary is insufficient for weighted parity.** Let X=[0,1] and let K=F₄=F₂[ω]/(ω²+ω+1). Both 1 and ω are units. Give native points near 0 weight 1 and points near 1 weight ω, with a jump at 1/2. Then the two boundary collar weights sum to 1+ω≠0, although the boundary has even cardinality. The native weight is not locally constant at the jump. This is why the actual joint native local-constancy premise cannot be replaced by unweighted parity alone.
+
+2. **Taking an image set loses multiplicity.** On X=[0,1], let every native and boundary weight be 1 in characteristic two. The actual tagged boundary has two points and weighted sum 1+1=0. Its image under the constant weight map is a singleton with sum 1≠0. The same issue arises if distinct boundary tags happen to have the same building image. Reindexing requires an equivalence of the full counted carriers, not a map to their image.
+
+3. **A generic convergent positive curve need not provide an end neighborhood.** Let X=[−1,1], remove the single tag 0, and let the native weight be 1 on negative points and ω on positive points. This native weight is locally constant. The curve γ(t)=t on [0,1) is continuous, starts at the tag, and every positive point is native; its positive weight is constant. But its image [0,1) is not a neighborhood of 0 in X. Assigning the tag value ω does not make the extension locally constant, because every neighborhood meets the negative branch. All the generic extension hypotheses except `range_mem_nhds` hold. In the intended manifold application the added points are boundary points and actual collar coverage supplies the required neighborhood property; the example is not a Floer counterexample.
