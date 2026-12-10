@@ -6,6 +6,7 @@ public import JainFirst.Pairwise.NativeRelativeContinuationSectionMovingReferenc
 import all Mathlib.Basic.Real.Basic
 import all Mathlib.Basic.Complex.Basic
 import all JainFirst.Native.SpatialRelativeSection
+import all JainFirst.Analysis.RelativeJetSection
 import all JainFirst.Floer.V4.PairExistence.SpatialStripNonlinearSection
 
 /-!
@@ -77,24 +78,6 @@ private local instance retainedConsumerStateParameterNormedSpace
     NormedSpace ℝ ((StripW1p weight boundaryPlanes 4) × Parameter) :=
   Prod.normedSpace
 
-private local instance retainedConsumerReferenceJetNormedSpace
-    (index : Type) [Fintype index] : NormedSpace ℝ (ReferenceJet index) := by
-  let _ : NormedSpace ℝ (ReferenceFeature index) := by
-    unfold ReferenceFeature CobordismFixedBoundaryFeatures
-    infer_instance
-  let _ : SMulCommClass ℝ ℝ (ReferenceFeature index) :=
-    smulCommClass_self ℝ (ReferenceFeature index)
-  let _ : Module ℝ (Point →L[ℝ] ReferenceFeature index) :=
-    ContinuousLinearMap.module
-  let _ : NormedSpace ℝ (Point →L[ℝ] ReferenceFeature index) :=
-    ContinuousLinearMap.toNormedSpace
-  exact Prod.normedSpace
-
-private local instance retainedConsumerReferenceJetFibreNormedSpace
-    (index : Type) [Fintype index] :
-    NormedSpace ℝ (ReferenceJet index × ((ℂ × (R² × R²)) × (index → R²))) :=
-  Prod.normedSpace
-
 variable {V E : Type} [Fintype V] [Fintype E] [DecidableEq E]
   {G : Graph V E} {φ : ∀ v, Fin 3 ≃ G.Incident v} {edge : E}
   {R : ℝ} {hR : 0 < R} [Fact (R < 1 / 8)]
@@ -107,6 +90,29 @@ local notation "Model" => (ModelWithCorners.prod
     (sphereProductModel RD))
 local notation "Fibre" => ((ℂ × (R² × R²)) × (RD → R²))
 local notation "TargetLp" => StripLp (E := Fibre) 4
+
+-- Specialize the supplier's canonical finite-jet structures to the retained
+-- dart type before the coefficient packet elaborates its concrete product.
+private local instance retainedConsumerReferenceJetNormedSpace :
+    NormedSpace ℝ (ReferenceJet (RemainingDart edge)) := by
+  let _ : NormedSpace ℝ (ReferenceFeature (RemainingDart edge)) := by
+    unfold ReferenceFeature CobordismFixedBoundaryFeatures
+    infer_instance
+  let _ : SMulCommClass ℝ ℝ (ReferenceFeature (RemainingDart edge)) :=
+    smulCommClass_self ℝ (ReferenceFeature (RemainingDart edge))
+  let _ : Module ℝ (Point →L[ℝ] ReferenceFeature (RemainingDart edge)) :=
+    ContinuousLinearMap.module
+  let _ : NormedSpace ℝ (Point →L[ℝ] ReferenceFeature (RemainingDart edge)) :=
+    ContinuousLinearMap.toNormedSpace
+  exact Prod.normedSpace
+
+private local instance retainedConsumerReferenceJetFibreNormedSpace :
+    NormedSpace ℝ (ReferenceJet (RemainingDart edge) × Fibre) :=
+  Prod.normedSpace
+
+private local instance retainedConsumerCoefficientDomainNormedSpace :
+    NormedSpace ℝ (Parameter × (ReferenceJet (RemainingDart edge) × Fibre)) :=
+  Prod.normedSpace
 
 local instance retainedConsumerTraceAtlas : ChartedSpace ((ℝ × ℝ) × ℝ) (cylindricalTrace hR) :=
   cylindricalTraceSmoothAtlas hR (Fact.out (p := R < 1 / 8))
