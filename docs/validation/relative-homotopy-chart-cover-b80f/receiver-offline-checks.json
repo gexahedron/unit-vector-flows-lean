@@ -1,0 +1,61 @@
+{
+  "schema": "relative-homotopy-chart-cover-receiver-offline-checks/v2",
+  "date": "2026-12-10",
+  "record_type": "actual reconstructed revision tests, copied verbatim from independently published reviewer record",
+  "source_review_blob": "d9d48b159bf2f6594a44079f491e55f3aa4c5ea4",
+  "sources_sha256": {
+    "receive-hosted-checkpoint.py": "3625be1823499cfcf4c859a3a00aa5627e820c16136117cefb7345e860e2b5af",
+    "hosted-log-transport.py": "5efe028790abfcd42ba5b0da1f69178dfa21d30871725056bc9a6547b4909e8f",
+    "parse-hosted-log-transport.js": "23e11eb8c4248de77d7388ac594fd5f2cdc79d54e12cb7bd329dd73cbd4460e0",
+    "test_receive_hosted_checkpoint.py": "9fd3ad845282db9f9d834c4c559f849a322502484950ef0dca4331c9ef239839"
+  },
+  "tests": [
+    {
+      "name": "receiver unittest suite",
+      "command": "python -B -m unittest discover -s /tmp/b80f-independent-recovery -p test_receive_hosted_checkpoint.py -v",
+      "result": {
+        "chunk_id": "3e0144",
+        "wall_time_seconds": 0.336333297,
+        "exit_code": 0,
+        "original_token_count": 322,
+        "output": "test_range_transport_failures_and_changed_object (test_receive_hosted_checkpoint.RangeTests.test_range_transport_failures_and_changed_object) ... ok\ntest_signed_url_never_in_error (test_receive_hosted_checkpoint.RangeTests.test_signed_url_never_in_error) ... ok\ntest_whole_digest_and_nonsequential_ranges (test_receive_hosted_checkpoint.RangeTests.test_whole_digest_and_nonsequential_ranges) ... ok\ntest_existing_empty_output_is_not_replaced (test_receive_hosted_checkpoint.ReceiverTests.test_existing_empty_output_is_not_replaced) ... ok\ntest_json_duplicate_and_unsafe_names (test_receive_hosted_checkpoint.ReceiverTests.test_json_duplicate_and_unsafe_names) ... ok\ntest_malformed_inputs_leave_no_output (test_receive_hosted_checkpoint.ReceiverTests.test_malformed_inputs_leave_no_output) ... ok\ntest_progress_never_becomes_final_acceptance (test_receive_hosted_checkpoint.ReceiverTests.test_progress_never_becomes_final_acceptance) ... ok\ntest_safe_subset_preserves_complete11_records (test_receive_hosted_checkpoint.ReceiverTests.test_safe_subset_preserves_complete11_records) ... ok\ntest_zip64_end_records (test_receive_hosted_checkpoint.ReceiverTests.test_zip64_end_records) ... ok\n\n----------------------------------------------------------------------\nRan 9 tests in 0.299s\n\nOK\n"
+      }
+    },
+    {
+      "name": "actual helper generator/emitter selftest",
+      "command": "python -B /tmp/b80f-independent-recovery/hosted-log-transport.py selftest",
+      "result": {
+        "chunk_id": "c15878",
+        "wall_time_seconds": 0.000036904,
+        "exit_code": 0,
+        "original_token_count": 29,
+        "output": "JAINB80F_SELFTEST passed; actual generator/emitter, Unicode/CRLF, binary read boundary, hashes; no network or Lean\n"
+      }
+    },
+    {
+      "name": "parser selftest",
+      "command": "node /tmp/b80f-independent-recovery/parse-hosted-log-transport.js --selftest",
+      "result": {
+        "chunk_id": "4725ec",
+        "wall_time_seconds": 0.028421788,
+        "exit_code": 0,
+        "original_token_count": 62,
+        "output": "{\"complete_unicode_text_and_binary_fixture\":\"passed\",\"split_parts\":2,\"malformed_transport_cases\":5,\"foreign_consumer_cases\":2,\"malformed_base64_cases\":5,\"sha256_standard_vectors\":3,\"utf8_vector\":\"passed\",\"actual_producer_evidence\":\"not-received\"}\n"
+      }
+    },
+    {
+      "name": "complete synthetic prepare exercise",
+      "description": "Existing synthetic Fixture through current helper.prepare: preserved exact11 roots,66 facets,11 logs,20 complete text files; checked all generated parts; original ZIP removed only after verification; independent-review-required acceptance preserved. Temporary fixture removed. No network or Lean.",
+      "result": {
+        "chunk_id": "b05a74",
+        "wall_time_seconds": 0.150334871,
+        "exit_code": 0,
+        "original_token_count": 86,
+        "output": "{\"actual_gate_roots\": 11, \"actual_producer_evidence\": \"not-received\", \"archive_bytes\": 15361, \"complete_text_files\": 20, \"network_or_Lean\": \"not-used\", \"owned_facets\": 66, \"owned_logs\": 11, \"owned_roots\": 11, \"part_count\": 1, \"payload_bytes\": 107160, \"proof_acceptance\": \"independent-review-required\", \"synthetic_complete_prepare\": \"passed\"}\n"
+      }
+    }
+  ],
+  "actual_producer_evidence": "not-received",
+  "mathematical_acceptance": "not-performed",
+  "old_receipts": "pre-reset diagnostic outputs lost; not substituted by current synthetic tests"
+}
