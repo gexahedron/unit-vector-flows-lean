@@ -1,0 +1,631 @@
+name: Reconcile and render the proved moving-label action B376
+on:
+  push:
+    branches: [codex/jain-b376-reconcile-render]
+    paths:
+      - '.github/workflows/reconcile-render-moving-label-b376.yml'
+      - 'ci/lean/publications/continuation-moving-labels-b376/reconcile-render-authority.json'
+permissions:
+  contents: read
+concurrency:
+  group: jain-b376-reconcile-render
+  cancel-in-progress: false
+jobs:
+  reconcile-render:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/workflows/reconcile-render-moving-label-b376.yml
+            /ci/lean/publications/continuation-moving-labels-b376/reconcile-render-authority.json
+            /ci/lean/contributions/continuation-moving-labels-b376.json
+            /docs/validation/continuation-moving-labels-b376/
+            /blueprint/evidence/continuation-moving-labels-b376-review/
+      - name: Reconcile the exact mathematical inputs, run the normal builder, and create the owned result branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import collections
+          import hashlib
+          import importlib.util
+          import json
+          import os
+          from pathlib import Path, PurePosixPath
+          import re
+          import stat
+          import subprocess
+          import tempfile
+          import urllib.error
+          import urllib.request
+          import xml.etree.ElementTree as ET
+          
+          REPOSITORY = "gexahedron/unit-vector-flows-lean"
+          PROMOTION_BASE = "b8a70fa9593ce6608692b0c32701b776537c02a9"
+          PROMOTION_TREE = "b176447d4c08425643b9b61127b3097b5ed42cf7"
+          AUTHORITY_COMMIT = "dd8c92c3e6d6a8b14a86388fccb7340431d1eb52"
+          AUTHORITY_TREE = "aa85aaecca59e92919c27123cc8baf861db6d7de"
+          PROOF = "863f809080d7226119f55e3000227c1b39029333"
+          PROOF_TREE = "d08bf340cd781cc349c67dfc94599eddb42b4925"
+          PROOF_INVENTORY_SHA256 = "34f00555cb76a224b5b95cfb8d722d40c365acc9e5f9edd538a1f632b207112b"
+          BUILDER_SHA256 = "fc093a10268a451ec0e5d98912535f4ea27e91b7c8b273bc45603151d57d8eb3"
+          CONTROLLER_BRANCH = "codex/jain-b376-reconcile-render"
+          DESTINATION_BRANCH = "codex/jain-b376-rendered-result"
+          WORKFLOW = ".github/workflows/reconcile-render-moving-label-b376.yml"
+          INPUT = "ci/lean/publications/continuation-moving-labels-b376/reconcile-render-authority.json"
+          INPUT_SHA256 = "9b1ecafb4d614ed903959d79b7de7f9cbc7870ef8a4b4859730666227544d4d1"
+          ACTION = "capped-weights--continuation-moving-track-labels"
+          METADATA = ("blueprint/milestones.json", "blueprint/atomic/catalogue.json", "blueprint/evidence/complete-source-audit.json")
+          OUTPUTS = ("blueprint/index.html", "blueprint/dependency_graph.svg", "blueprint/archived.html", "blueprint/bundled.html")
+          RECEIPT = "blueprint/evidence/continuation-moving-labels-b376-review/reconciled-render.json"
+          POLICY = ("AGENTS.md", "blueprint/build.py", "lean-toolchain", "lakefile.toml", "lake-manifest.json", "tools/lean/ci.py", "tools/lean/lean_gate.py")
+          EXPECTED_READINESS = {ACTION: [True, False], "continuation-maps--level-class-conservation": [False, True]}
+          ADDED = (
+              "JainFirst/Unconditional/ContinuationMovingCoefficientLabels/Audit.lean",
+              "JainFirst/Unconditional/ContinuationMovingCoefficientLabels/OriginalContract.lean",
+              "ci/lean/contributions/continuation-moving-labels-b376.json",
+              "docs/validation/continuation-moving-labels-b376/README.md",
+              "docs/validation/continuation-moving-labels-b376/audit-expected-heads.json",
+              "docs/validation/continuation-moving-labels-b376/original-action.json",
+              "docs/validation/continuation-moving-labels-b376/original-contract-family-application-review.md",
+              "docs/validation/continuation-moving-labels-b376/original-contract-notation-fix-review.md",
+              "docs/validation/continuation-moving-labels-b376/original-contract-review.md",
+              "docs/validation/continuation-moving-labels-b376/local-render-check.py",
+              "blueprint/evidence/continuation-moving-labels-b376-review/native-hosted-report.json",
+              "blueprint/evidence/continuation-moving-labels-b376-review/mathematical-review.json",
+              "blueprint/evidence/continuation-moving-labels-b376-review/artifact-review.json",
+              "blueprint/evidence/continuation-moving-labels-b376-review/publication-acceptance.json",
+              "blueprint/evidence/continuation-moving-labels-b376-review/source-compatibility-review.json",
+              "blueprint/evidence/continuation-moving-labels-b376-review/local-render-source-review.json",
+              "blueprint/evidence/continuation-moving-labels-b376-review/dependency-application-review.json",
+              "blueprint/evidence/continuation-moving-labels-b376-review/conditional-publication-acceptance.json",
+              "blueprint/evidence/continuation-moving-labels-b376-review/latest-main-b8a70-compatibility-review.json",
+          )
+          OWNED = dict(zip(("JainFirst/Unconditional/ContinuationMovingCoefficientLabels/" + name + ".lean"
+              for name in ("Geometry", "NativeView", "OriginalContract", "Audit")), (
+              "8019ed199f8f5f49b4eb74437c059a7916db884a4e8fe40f57f7c04bc18efc57",
+              "f2ab5454e3ba4d4613b1cb67be76ff3cab2abcc18cad9a5065b885c62708c672",
+              "8b9248244b0c6eb111b0139de2d8b69837e560ea7779d0a8ced96509fd867b09",
+              "9be5b32cb5012c37be4a45549dc8821e8ffa99da02300d5deeee9d3c9c4e324a",
+          )))
+          NEEDS = ["continuation-data", "continuation-analysis--parameter-data", "lower-cylinder-weight",
+              "cylindrical-test-curves--selected-comparison-endpoints"]
+          SCOPE = {"action": ACTION, "resulting_status": "proved", "needs": NEEDS,
+              "conditionalOn": [], "constructs_relative_family": False, "whole_conjecture_proved": False}
+          
+          control = Path.cwd().resolve()
+          def require(ok, message):
+              if not ok:
+                  raise ValueError(message)
+          
+          def git(*args, repo=control, data=None, env=None):
+              return subprocess.check_output(["git", *args], cwd=repo, input=data, env=env)
+          
+          def sha(raw):
+              return hashlib.sha256(raw).hexdigest()
+          
+          def blob(raw):
+              return hashlib.sha1(b"blob " + str(len(raw)).encode() + b"\0" + raw).hexdigest()
+          
+          def decode(raw):
+              def unique(pairs):
+                  result = {}
+                  for key, value in pairs:
+                      require(key not in result, "Duplicate JSON key")
+                      result[key] = value
+                  return result
+              def reject(value):
+                  raise ValueError("Non-finite JSON value")
+              return json.loads(raw, object_pairs_hook=unique, parse_constant=reject)
+          
+          def encoded(value):
+              return (json.dumps(value, ensure_ascii=False, indent=2) + "\n").encode()
+          
+          def sorted_encoded(value):
+              return (json.dumps(value, ensure_ascii=False, sort_keys=True, indent=2) + "\n").encode()
+          
+          def digest_node(node):
+              generated = {"sources", "mathReferences", "mathContext", "mathReferenceNote"}
+              return sha(json.dumps({k:v for k,v in node.items() if k not in generated},
+                  ensure_ascii=False, sort_keys=True).encode())
+          
+          def path_ok(path):
+              require(isinstance(path, str) and path and "\n" not in path and "\0" not in path,
+                  "Invalid repository path")
+              p = PurePosixPath(path)
+              require(not p.is_absolute() and ".." not in p.parts and p.as_posix() == path,
+                  "Noncanonical repository path")
+          
+          def read_tree(commit, path):
+              path_ok(path)
+              return git("show", commit + ":" + path)
+          
+          def row(commit, path):
+              path_ok(path)
+              lines = git("ls-tree", "-z", commit, "--", path).split(b"\0")
+              records = [line for line in lines if line]
+              require(len(records) == 1, "Missing or ambiguous tracked input: " + path)
+              header, name = records[0].split(b"\t", 1)
+              mode, kind, oid = header.decode().split()
+              require(name.decode() == path and kind == "blob", "Expected source blob: " + path)
+              return {"mode": mode, "git_blob_sha1": oid}
+          
+          def absent(commit, path):
+              path_ok(path)
+              return not git("ls-tree", "-z", commit, "--", path)
+          
+          def changes(base, head):
+              result = []
+              for line in git("diff", "--no-renames", "--name-status", base, head).decode().splitlines():
+                  status, path = line.split("\t")
+                  require(status in {"A", "M"}, "Unexpected deletion, rename or mode change")
+                  result.append((status, path))
+              return result
+          
+          def node_map(document):
+              nodes = document["nodes"]
+              result = {n["id"]: n for n in nodes}
+              require(len(result) == len(nodes), "Duplicate action ID")
+              return result
+          
+          def ready(node, nodes):
+              return node["status"] == "open" and all(nodes[k]["status"] == "proved" for k in node["needs"])
+          
+          def proof_inputs(commit):
+              controls = {"lean-toolchain", "lakefile.toml", "lake-manifest.json", "tools/lean/ci.py", "tools/lean/lean_gate.py"}
+              result = {}
+              for line in git("ls-tree", "-r", "-z", commit).split(b"\0"):
+                  if not line:
+                      continue
+                  header, path_raw = line.split(b"\t", 1)
+                  mode, kind, oid = header.decode().split()
+                  path = path_raw.decode()
+                  if (path.endswith(".lean") and (path.startswith("JainFirst/") or path == "JainFirst.lean")) or path in controls:
+                      require(kind == "blob", "Unexpected proof source entry")
+                      result[path] = {"git_blob_sha1": oid, "mode": mode}
+              require(controls <= result.keys() and set(OWNED) <= result.keys(), "Incomplete proof source inventory")
+              return result
+          
+          def tree_from(base, entries):
+              with tempfile.TemporaryDirectory(prefix="jain-b376-index-") as tmp:
+                  env = dict(os.environ, GIT_INDEX_FILE=str(Path(tmp) / "index"))
+                  git("read-tree", base, env=env)
+                  for path, record in sorted(entries.items()):
+                      path_ok(path)
+                      require(record["mode"] == "100644" and record["type"] == "blob"
+                          and re.fullmatch(r"[0-9a-f]{40}", record["sha"] or ""), "Invalid fixed tree entry")
+                      git("update-index", "--add", "--cacheinfo", "100644," + record["sha"] + "," + path, env=env)
+                  return git("write-tree", env=env).decode().strip()
+          
+          head = os.environ["GITHUB_SHA"]
+          def guard():
+              expected = {"GITHUB_ACTIONS": "true", "GITHUB_REPOSITORY": REPOSITORY,
+                  "GITHUB_EVENT_NAME": "push", "GITHUB_REF": "refs/heads/" + CONTROLLER_BRANCH,
+                  "GITHUB_SHA": head, "GITHUB_WORKFLOW_SHA": head,
+                  "GITHUB_WORKFLOW_REF": REPOSITORY + "/" + WORKFLOW + "@refs/heads/" + CONTROLLER_BRANCH}
+              require(all(os.environ.get(k) == v for k,v in expected.items()), "Wrong fixed reconciliation context")
+              require(git("rev-parse", "HEAD").decode().strip() == head, "Controller HEAD moved")
+              subprocess.run(["git", "diff", "--quiet", "HEAD"], cwd=control, check=True)
+              subprocess.run(["git", "diff", "--cached", "--quiet", "HEAD"], cwd=control, check=True)
+          
+          guard()
+          require(git("rev-list", "--parents", "-n", "1", head).decode().split() == [head, AUTHORITY_COMMIT],
+              "Controller is not a single direct child of the actual published candidate")
+          require(git("rev-parse", AUTHORITY_COMMIT + "^{tree}").decode().strip() == AUTHORITY_TREE,
+              "Published authority tree changed")
+          require(sorted(changes(AUTHORITY_COMMIT, head)) == sorted([("A", WORKFLOW), ("A", INPUT)]),
+              "Controller added anything beyond its two reviewed controls")
+          authority_raw = read_tree(head, INPUT)
+          require(len(authority_raw) == 17485 and sha(authority_raw) == INPUT_SHA256,
+              "Immutable publication authority input changed")
+          authority = decode(authority_raw)
+          require(set(authority) == {"schema", "repository", "base_commit", "base_tree", "proof_commit",
+              "destination_branch", "entries", "patch"}
+              and authority["schema"] == "continuation-moving-labels-b376-candidate-input/v2"
+              and authority["repository"] == REPOSITORY and authority["base_commit"] == PROMOTION_BASE
+              and authority["base_tree"] == PROMOTION_TREE and authority["proof_commit"] == PROOF
+              and authority["destination_branch"] == "codex/jain-b376-published-candidate",
+              "Wrong historical promotion authority")
+          entries = {}
+          for entry in authority["entries"]:
+              require(set(entry) == {"path", "mode", "type", "sha", "status"}
+                  and entry["path"] in ADDED and entry["path"] not in entries
+                  and entry["mode"] == "100644" and entry["type"] == "blob" and entry["status"] == "A",
+                  "Invalid immutable addition")
+              require(row(AUTHORITY_COMMIT, entry["path"]) == {"mode": "100644", "git_blob_sha1": entry["sha"]},
+                  "Published authority addition differs from reviewed bytes")
+              entries[entry["path"]] = dict(entry)
+          require(set(entries) == set(ADDED) and len(entries) == 19, "Wrong immutable addition scope")
+          
+          API = "https://api.github.com/repos/" + REPOSITORY
+          token = os.environ["GH_TOKEN"]
+          require(bool(token), "Missing repository-scoped publication token")
+          allowed_get = {"/git/ref/heads/main", "/git/ref/heads/" + DESTINATION_BRANCH}
+          main_reads = 0
+          def api(suffix, payload=None, absent_ok=False):
+              global main_reads
+              require((payload is None and suffix in allowed_get)
+                  or (payload is not None and suffix in {"/git/blobs", "/git/trees", "/git/commits", "/git/refs"}),
+                  "Unexpected fixed API endpoint")
+              if suffix == "/git/ref/heads/main":
+                  main_reads += 1
+                  require(main_reads == 1, "Live main may be captured only once")
+              data = None if payload is None else json.dumps(payload, ensure_ascii=False).encode()
+              request = urllib.request.Request(API + suffix, data=data, headers={
+                  "Accept": "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28",
+                  "Authorization": "Bearer " + token, "Content-Type": "application/json"},
+                  method="GET" if payload is None else "POST")
+              try:
+                  with urllib.request.urlopen(request, timeout=55) as response:
+                      require(response.status == (200 if payload is None else 201), "Unexpected Git Database response")
+                      return decode(response.read())
+              except urllib.error.HTTPError as exc:
+                  if absent_ok and exc.code == 404:
+                      return None
+                  raise RuntimeError("Fixed Git Database request failed with HTTP " + str(exc.code)) from None
+          
+          destination_endpoint = "/git/ref/heads/" + DESTINATION_BRANCH
+          require(api(destination_endpoint, absent_ok=True) is None, "Owned result branch already exists; do not update it")
+          main_ref = api("/git/ref/heads/main")
+          require(main_ref["ref"] == "refs/heads/main" and main_ref["object"]["type"] == "commit",
+              "Invalid main reference")
+          base = main_ref["object"]["sha"]
+          require(re.fullmatch(r"[0-9a-f]{40}", base or ""), "Invalid captured main commit")
+          git("fetch", "--no-tags", "--filter=blob:none", "https://github.com/" + REPOSITORY + ".git",
+              PROMOTION_BASE, PROOF, base)
+          base_tree = git("rev-parse", base + "^{tree}").decode().strip()
+          require(git("rev-parse", PROMOTION_BASE + "^{tree}").decode().strip() == PROMOTION_TREE
+              and git("rev-parse", PROOF + "^{tree}").decode().strip() == PROOF_TREE, "Immutable mathematical source moved")
+          subprocess.run(["git", "merge-base", "--is-ancestor", PROMOTION_BASE, base], cwd=control, check=True)
+          for path in POLICY:
+              require(row(base, path) == row(PROMOTION_BASE, path), "Builder, policy or common control changed: " + path)
+          require(sha(read_tree(base, "blueprint/build.py")) == BUILDER_SHA256, "The normal builder changed")
+          for path in (*ADDED, RECEIPT, WORKFLOW, INPUT):
+              require(absent(base, path), "Captured main already contains an owned or operational path: " + path)
+          for path in (*METADATA, *OUTPUTS):
+              require(row(base, path)["mode"] == "100644", "Writable captured input mode changed: " + path)
+          
+          promotion_documents = {p: decode(read_tree(PROMOTION_BASE, p)) for p in METADATA}
+          documents = {p: decode(read_tree(base, p)) for p in METADATA}
+          five = [ACTION, *NEEDS]
+          for path in METADATA[:2]:
+              old_nodes, captured_nodes = node_map(promotion_documents[path]), node_map(documents[path])
+              for key in five:
+                  require(key in captured_nodes and captured_nodes[key] == old_nodes[key],
+                      "A pinned action or prerequisite changed: " + key)
+          for key in five:
+              require(documents[METADATA[2]]["activeContracts"][key]
+                  == promotion_documents[METADATA[2]]["activeContracts"][key],
+                  "A pinned mathematical source-review entry changed: " + key)
+          before_nodes = node_map(documents[METADATA[0]])
+          require(digest_node(before_nodes[ACTION]) == "55ae0052dc6f4d3ac6ecc6fd12f738481df5185d069663f10dd35d4506afdde9"
+              and before_nodes[ACTION]["status"] == "open" and before_nodes[ACTION]["needs"] == NEEDS,
+              "Original target contract changed")
+          require(all(before_nodes[k]["status"] == "proved" for k in NEEDS), "An original prerequisite is no longer proved")
+          before_counts = dict(collections.Counter(n["status"] for n in before_nodes.values()))
+          require(documents[METADATA[2]]["statusCounts"] == before_counts, "Captured source-audit counts are inconsistent")
+          patch = authority["patch"]
+          node = patch["node"]
+          require(digest_node(node) == "e32c44a6f02b079c5fc02fdf6fdbd37bd5763f262823cf0fb0dc33edc1442641"
+              and node["status"] == "proved" and "conditionalOn" not in node and node["needs"] == NEEDS,
+              "Accepted proposed action changed")
+          for path in METADATA[:2]:
+              positions = [i for i,n in enumerate(documents[path]["nodes"]) if n["id"] == ACTION]
+              require(len(positions) == 1, "Wrong target multiplicity")
+              old = documents[path]["nodes"][positions[0]]
+              fields = {"status", "files", "evidence"}
+              require({k:v for k,v in old.items() if k not in fields} == {k:v for k,v in node.items() if k not in fields}
+                  and node["files"] == old["files"] + list(OWNED), "Original statement, assumptions or file scope changed")
+              documents[path]["nodes"][positions[0]] = node
+          after_nodes = node_map(documents[METADATA[0]])
+          after_counts = dict(collections.Counter(n["status"] for n in after_nodes.values()))
+          expected_counts = dict(before_counts)
+          expected_counts["proved"] = expected_counts.get("proved", 0) + 1
+          expected_counts["open"] -= 1
+          require(after_counts == {k:v for k,v in expected_counts.items() if v}, "Unexpected status count effect")
+          readiness = {key: [ready(before_nodes[key], before_nodes), ready(after_nodes[key], after_nodes)]
+              for key in after_nodes if ready(before_nodes[key], before_nodes) != ready(after_nodes[key], after_nodes)}
+          require(readiness == EXPECTED_READINESS, "Unreviewed readiness change: " + json.dumps(readiness, sort_keys=True))
+          audit = documents[METADATA[2]]
+          old_review, new_review = audit["activeContracts"][ACTION], patch["target_review"]
+          require(set(old_review) == set(new_review) and new_review["nodeSha256"] == digest_node(node),
+              "Target source-review shape or digest changed")
+          for key, value in old_review.items():
+              if key in {"reviewBasis", "sourceChecks"}:
+                  require(new_review[key][:len(value)] == value and len(new_review[key]) > len(value),
+                      "Target review history was not preserved and extended")
+              elif key != "nodeSha256":
+                  require(new_review[key] == value, "Unrelated target review field changed")
+          audit["activeContracts"][ACTION] = new_review
+          require(patch["owned_source_sha256"] == OWNED, "Wrong owned source fingerprints")
+          for path, digest in OWNED.items():
+              require(path not in audit["sourceSha256"] or audit["sourceSha256"][path] == digest,
+                  "Existing source fingerprint changed")
+              audit["sourceSha256"][path] = digest
+          audit["statusCounts"] = after_counts
+          require("continuationMovingLabelsB376" not in audit, "Owned acceptance extension already exists")
+          acceptance_path = "blueprint/evidence/continuation-moving-labels-b376-review/publication-acceptance.json"
+          acceptance_raw = read_tree(AUTHORITY_COMMIT, acceptance_path)
+          require(sha(acceptance_raw) == "88e4d9bf98efa97d67b6dbff9ea80b7f07ba26107e0eaa49b8c0e109c80a9fe9",
+              "Accepted promotion record changed")
+          acceptance = decode(acceptance_raw)
+          require(acceptance["schema"] == "continuation-moving-labels-b376-publication-acceptance/v2"
+              and acceptance["acceptance"] is True and acceptance["scope"] == SCOPE
+              and acceptance["integration_base_commit"] == PROMOTION_BASE, "Wrong immutable promotion scope")
+          require(patch["extension"] == {"acceptance_record": {"path": acceptance_path, "sha256": sha(acceptance_raw)},
+              "proof_source_commit": PROOF, "scope": SCOPE}, "Wrong scoped acceptance extension")
+          audit["continuationMovingLabelsB376"] = patch["extension"]
+          new_raw = {path: encoded(documents[path]) for path in METADATA}
+          metadata_pins = {}
+          for path, raw in new_raw.items():
+              oid = git("hash-object", "-w", "--stdin", data=raw).decode().strip()
+              require(oid == blob(raw), "Metadata Git identity mismatch")
+              entries[path] = {"path": path, "mode": "100644", "type": "blob", "sha": oid, "status": "M"}
+              metadata_pins[path] = {"git_blob_sha1": oid, "sha256": sha(raw), "bytes": len(raw)}
+          source_tree = tree_from(base, entries)
+          require(sorted(changes(base, source_tree)) == sorted((e["status"],p) for p,e in entries.items())
+              and len(entries) == 22, "Source reconciliation changed an unreviewed path")
+          original_inputs, candidate_inputs = proof_inputs(PROOF), proof_inputs(source_tree)
+          require(len(original_inputs) == 10713 and sha(sorted_encoded(original_inputs)) == PROOF_INVENTORY_SHA256,
+              "Original proof inventory differs from accepted evidence")
+          require(all(candidate_inputs.get(path) == record for path,record in original_inputs.items()),
+              "An original proof source or locked control changed")
+          application_pin = acceptance["dependency_application_review"]
+          application_raw = read_tree(source_tree, application_pin["path"])
+          require(application_pin["sha256"] == "3ee638b57d978709df3a601fd19d78e7db16aa22f526bb4184b6a79446be9d3c"
+              and sha(application_raw) == application_pin["sha256"], "Accepted application review changed")
+          application = decode(application_raw)
+          require(application["schema"] == "continuation-moving-labels-b376-dependency-application-review/v1"
+              and application["accepted"] is True and application["verdict"] == "accept-proved-on-reviewed-base"
+              and application["reviewed_base"]["commit"] == PROMOTION_BASE
+              and application["proposed_action"]["reviewed_action_digest"] == digest_node(node), "Wrong accepted application")
+          producer_pins = {}
+          for path, pin in application["independently_verified_fingerprints"].items():
+              if path.endswith(".lean"):
+                  raw = read_tree(source_tree, path)
+                  require(row(source_tree, path)["git_blob_sha1"] == pin["git_blob"]
+                      and sha(raw) == pin["sha256"] and len(raw) == pin["bytes"], "Reviewed producer source changed: " + path)
+                  producer_pins[path] = pin
+          require(git("rev-parse", base + ":paper").decode().strip()
+              == application["peer_contract"]["whole_paper_subtree"], "Reviewed paper subtree changed")
+          guard()
+          
+          def regular(repo, path):
+              path_ok(path)
+              p = repo / path
+              require(not p.is_symlink() and p.resolve().is_relative_to(repo) and p.is_file(),
+                  "Expected regular repository input: " + path)
+              return p
+          
+          def file_record(repo, path, mode="100644"):
+              path_ok(path)
+              p = repo / path
+              info = p.lstat()
+              if mode == "120000":
+                  require(stat.S_ISLNK(info.st_mode), "Tracked symlink mode changed")
+                  raw = os.fsencode(os.readlink(p))
+              else:
+                  require(mode in {"100644", "100755"} and stat.S_ISREG(info.st_mode)
+                      and ("100755" if info.st_mode & 0o111 else "100644") == mode,
+                      "Tracked file mode changed: " + path)
+                  raw = p.read_bytes()
+              return {"bytes": len(raw), "sha256": sha(raw), "git_blob_sha1": blob(raw), "mode": mode}
+          
+          def inventory(repo):
+              skipped = {r[2:].decode() for r in git("ls-files", "-v", "-z", repo=repo).split(b"\0") if r[:1] == b"S"}
+              result = {}
+              for line in git("ls-files", "--stage", "-z", repo=repo).split(b"\0"):
+                  if not line:
+                      continue
+                  header, raw_path = line.split(b"\t", 1)
+                  mode, oid, stage = header.decode().split()
+                  path = raw_path.decode()
+                  require(stage == "0", "Unmerged input")
+                  path_ok(path)
+                  if path in OUTPUTS:
+                      continue
+                  p = repo / path
+                  if path in skipped and not p.exists() and not p.is_symlink():
+                      result[path] = {"sparse_omitted": True, "git_blob_sha1": oid, "mode": mode}
+                  else:
+                      record = file_record(repo, path, mode)
+                      require(record["git_blob_sha1"] == oid, "Tracked input differs from its source tree: " + path)
+                      result[path] = record
+              return result
+          
+          def verify_svg(new_raw, old_raw, builder):
+              current_svg, previous_svg = ET.fromstring(new_raw), ET.fromstring(old_raw)
+              ns, title_attr = "http://www.w3.org/2000/svg", "{http://www.w3.org/1999/xlink}title"
+              for document, nodes in ((current_svg, after_nodes), (previous_svg, before_nodes)):
+                  groups = [e for e in document.iter() if e.get("class") == "node"]
+                  svg_nodes = {e.get("id"): e for e in groups}
+                  require(len(svg_nodes) == len(groups) and set(svg_nodes) == {"node-" + key for key in nodes},
+                      "Captured SVG node inventory changed")
+                  for key in EXPECTED_READINESS:
+                      group, action = svg_nodes["node-" + key], nodes[key]
+                      flag = ready(action, nodes)
+                      require(group.get("data-inputs-formalized") == str(flag).lower(), "Wrong actual readiness flag")
+                      fill, stroke = builder.COLORS[action["status"]]
+                      expected_stroke = "#263341" if flag else stroke
+                      expected_width = "3" if flag else "2" if key == "target" else "1"
+                      for tag in ("ellipse", "polygon", "path"):
+                          for shape in group.iter("{" + ns + "}" + tag):
+                              require(shape.get("fill") == fill and shape.get("stroke") == expected_stroke
+                                  and shape.get("stroke-width") == expected_width, "Wrong actual readiness or status style")
+                              if key == ACTION:
+                                  shape.attrib.pop("fill", None)
+                              shape.attrib.pop("stroke", None)
+                              shape.attrib.pop("stroke-width", None)
+                      tooltip = action["title"] + " — " + builder.STATUS_NAMES[action["status"]] + " · " + action["paperLabel"]
+                      if flag:
+                          tooltip += " · All inputs Formalized"
+                      for link in group.iter("{" + ns + "}a"):
+                          require(link.get(title_attr) == tooltip, "Wrong actual readiness or status tooltip")
+                          link.attrib.pop(title_attr, None)
+                      group.attrib.pop("data-inputs-formalized", None)
+              require(ET.tostring(current_svg) == ET.tostring(previous_svg),
+                  "Geometry or unrelated SVG content changed beyond the two reviewed presentations")
+              return sha(ET.tostring(current_svg))
+          
+          # This local-only commit supplies an isolated detached worktree. It is not a published result identity.
+          source_commit = git("-c", "user.name=github-actions[bot]",
+              "-c", "user.email=41898282+github-actions[bot]@users.noreply.github.com",
+              "commit-tree", source_tree, "-p", PROOF, "-p", base,
+              data=b"Prepare isolated B376 blueprint-render input\n").decode().strip()
+          require(git("rev-parse", source_commit + "^{tree}").decode().strip() == source_tree,
+              "Isolated source commit does not name the actual reconstructed source tree")
+          git("config", "extensions.worktreeConfig", "true")
+          with tempfile.TemporaryDirectory(prefix="jain-b376-render-") as tmp:
+              render = Path(tmp) / "repo"
+              git("worktree", "add", "--detach", "--no-checkout", str(render), source_commit)
+              required = set(audit["sourceSha256"])
+              required.update(record["path"] for packet in documents[METADATA[1]].get("sourceEvidence", {}).values()
+                  for record in packet.get("records", []))
+              atomic = decode(read_tree(source_tree, "blueprint/atomic/manifest.json"))
+              required.update("blueprint/" + path for path in atomic["preserved"])
+              for path in ("blueprint/milestones.json", "blueprint/atomic/catalogue.json", "blueprint/atomic/before-milestones.json",
+                      "blueprint/archived.json", "blueprint/pruning/catalogue.json"):
+                  required.update(p for n in decode(read_tree(source_tree, path))["nodes"] for p in n["files"])
+              required.update(ADDED)
+              patterns = ["/*", "!/blueprint/evidence/", "/blueprint/evidence/complete-source-audit.json",
+                  "/blueprint/evidence/continuation-moving-labels-b376-review/"]
+              for path in sorted(required):
+                  path_ok(path)
+                  if path.startswith("blueprint/evidence/"):
+                      require(not any(c in path for c in "*?[]\\!"), "Unsafe sparse literal")
+                      row(source_tree, path)
+                      patterns.append("/" + path)
+              git("sparse-checkout", "set", "--no-cone", "--stdin", repo=render,
+                  data=("\n".join(patterns) + "\n").encode())
+              git("checkout", "--detach", source_commit, repo=render)
+              require(git("rev-parse", "HEAD", repo=render).decode().strip() == source_commit,
+                  "Isolated renderer is not on its exact input commit")
+              for path in required:
+                  regular(render, path)
+              require(not (render / RECEIPT).exists(), "Render receipt already exists")
+              require(sha(regular(render, "blueprint/build.py").read_bytes()) == BUILDER_SHA256,
+                  "Unchanged normal builder was not materialized")
+              subprocess.run(["git", "diff", "--quiet", "HEAD"], cwd=render, check=True)
+              subprocess.run(["git", "diff", "--cached", "--quiet", "HEAD"], cwd=render, check=True)
+              before_inventory = inventory(render)
+              before_digest = sha(sorted_encoded(before_inventory))
+              before_outputs = {p: file_record(render, p) for p in OUTPUTS}
+              require(all(r["bytes"] <= 16 * 1024**2 for r in before_outputs.values())
+                  and sum(r["bytes"] for r in before_outputs.values()) <= 24 * 1024**2,
+                  "Captured generated outputs exceed the reviewed size budget")
+              layout_paths = ("blueprint/frozen.json", "blueprint/frozen.lock.json", "blueprint/frozen_layout.json",
+                  "blueprint/layout_areas.json", "blueprint/template.html", "blueprint/math-references.json", "blueprint/atomic/manifest.json")
+              captured_layout = {p: file_record(render, p) for p in layout_paths}
+              require(all(captured_layout[p]["git_blob_sha1"] == row(base, p)["git_blob_sha1"] for p in layout_paths),
+                  "Rendering input restored an older peer layout or reference file")
+              command = ["python3", "blueprint/build.py"]
+              result = subprocess.run(command, cwd=render, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+              require(result.returncode == 0 and not result.stderr, "The unchanged normal builder failed")
+              summary = result.stdout.decode()
+              require(len(result.stdout) <= 16384 and summary.startswith("Built the single frozen blueprint:")
+                  and summary.count("\n") == 1, "Unexpected normal-builder summary")
+              after_inventory = inventory(render)
+              require(before_inventory == after_inventory, "A non-output tracked source or peer input changed during rendering")
+              require(all(file_record(render, p) == record for p,record in captured_layout.items()),
+                  "Captured peer geometry, layout or reference input changed")
+              changed_outputs = set(git("diff", "--name-only", "HEAD", repo=render).decode().splitlines())
+              require(changed_outputs == set(OUTPUTS[:2]), "Normal builder changed an unexpected tracked output")
+              require(all(file_record(render, p) == before_outputs[p] for p in OUTPUTS[2:]),
+                  "Historical archive or bundled output changed")
+              builder_spec = importlib.util.spec_from_file_location("b376_unchanged_builder", render / "blueprint/build.py")
+              builder = importlib.util.module_from_spec(builder_spec)
+              builder_spec.loader.exec_module(builder)
+              normalized_svg_sha = verify_svg(regular(render, OUTPUTS[1]).read_bytes(), read_tree(base, OUTPUTS[1]), builder)
+              outputs = {p: file_record(render, p) for p in OUTPUTS}
+              require(all(r["bytes"] <= 16 * 1024**2 for r in outputs.values())
+                  and sum(r["bytes"] for r in outputs.values()) <= 24 * 1024**2,
+                  "Generated public outputs exceed the reviewed size budget")
+              for path in sorted(changed_outputs):
+                  raw = regular(render, path).read_bytes()
+                  oid = git("hash-object", "-w", "--stdin", data=raw).decode().strip()
+                  require(oid == outputs[path]["git_blob_sha1"], "Generated output identity mismatch")
+                  new_raw[path] = raw
+                  entries[path] = {"path": path, "mode": "100644", "type": "blob", "sha": oid, "status": "M"}
+              rendered_tree = tree_from(base, entries)
+              require(sorted(changes(base, rendered_tree)) == sorted((e["status"],p) for p,e in entries.items())
+                  and len(entries) == 24, "Rendered tree contains an unreviewed path")
+              receipt = {
+                  "schema": "continuation-moving-labels-b376-reconciled-render/v1", "status": "rendered-for-final-review",
+                  "repository": REPOSITORY, "proof_source_commit": PROOF,
+                  "promotion_base_commit": PROMOTION_BASE, "promotion_base_tree": PROMOTION_TREE,
+                  "authority_commit": AUTHORITY_COMMIT, "authority_tree": AUTHORITY_TREE,
+                  "authority_input_sha256": INPUT_SHA256,
+                  "integration_base_commit": base, "integration_base_tree": base_tree,
+                  "source_tree": source_tree, "rendered_tree_without_receipt": rendered_tree,
+                  "controller_commit": head, "workflow_sha256": sha(read_tree(head, WORKFLOW)),
+                  "provider": {"run_id": int(os.environ["GITHUB_RUN_ID"]), "attempt": int(os.environ["GITHUB_RUN_ATTEMPT"]), "event": "push"},
+                  "acceptance_record": patch["extension"]["acceptance_record"],
+                  "acceptance_record_base_meaning": "The immutable v2 acceptance integration_base_commit names its reviewed promotion base, not this later compatible integration snapshot.",
+                  "dependency_application_review": application_pin, "scope": SCOPE,
+                  "five_original_records_and_source_reviews_unchanged": True,
+                  "original_proof_inputs_unchanged": True, "proof_input_count": len(original_inputs),
+                  "proof_input_inventory_sha256": PROOF_INVENTORY_SHA256, "producer_source_pins": producer_pins,
+                  "policy_inputs": {p: row(base, p) for p in POLICY},
+                  "paper_tree": application["peer_contract"]["whole_paper_subtree"],
+                  "counts_before": before_counts, "counts_after": after_counts,
+                  "nodes": len(after_nodes), "edges": sum(len(n["needs"]) for n in after_nodes.values()),
+                  "readiness_changes": readiness, "metadata": metadata_pins,
+                  "command": command, "build_exit_code": 0, "builder_sha256": BUILDER_SHA256, "builder_summary": summary.strip(),
+                  "source_inventory_sha256_before": before_digest, "source_inventory_sha256_after": sha(sorted_encoded(after_inventory)),
+                  "non_output_tracked_inputs_unchanged": True, "captured_layout_inputs": captured_layout,
+                  "captured_layout_unchanged": True, "unrelated_svg_unchanged": True, "normalized_svg_sha256": normalized_svg_sha,
+                  "outputs_before": before_outputs, "outputs_after": outputs, "changed_generated_paths": sorted(changed_outputs),
+                  "new_lean_run": False, "raw_artifacts_published": False, "final_integration_review": "pending",
+                  "remote_write_scope": "immutable objects and atomic creation of one absent dedicated result branch; no existing ref update"}
+              receipt_raw = sorted_encoded(receipt)
+              require(len(receipt_raw) <= 65536, "Public reconciliation receipt exceeds its bound")
+              receipt_oid = git("hash-object", "-w", "--stdin", data=receipt_raw).decode().strip()
+              require(receipt_oid == blob(receipt_raw), "Receipt Git identity mismatch")
+              new_raw[RECEIPT] = receipt_raw
+              entries[RECEIPT] = {"path": RECEIPT, "mode": "100644", "type": "blob", "sha": receipt_oid, "status": "A"}
+              final_tree = tree_from(base, entries)
+              require(sorted(changes(base, final_tree)) == sorted((e["status"],p) for p,e in entries.items())
+                  and len(entries) == 25 and absent(final_tree, WORKFLOW) and absent(final_tree, INPUT),
+                  "Final tree includes an unreviewed or operational controller path")
+              require(git("rev-parse", "HEAD", repo=render).decode().strip() == source_commit,
+                  "Isolated render HEAD moved")
+              guard()
+          
+          # Only these newly computed public UTF-8 files need remote object creation. All nineteen authority blobs already exist.
+          require(set(new_raw) == set(METADATA) | set(OUTPUTS[:2]) | {RECEIPT}, "Unexpected publication payload")
+          for path, raw in sorted(new_raw.items()):
+              record = api("/git/blobs", {"content": raw.decode("utf-8"), "encoding": "utf-8"})
+              require(record["sha"] == entries[path]["sha"], "Published public blob identity mismatch")
+          remote_tree = api("/git/trees", {"base_tree": base_tree,
+              "tree": [{k:e[k] for k in ("path", "mode", "type", "sha")} for _,e in sorted(entries.items())]})
+          require(remote_tree["sha"] == final_tree, "Remote result tree differs from checked local output")
+          commit = api("/git/commits", {"message": "Reconcile and render the proved moving-label action for final review",
+              "tree": final_tree, "parents": [PROOF, base]})
+          require(re.fullmatch(r"[0-9a-f]{40}", commit["sha"] or "") and commit["tree"]["sha"] == final_tree
+              and [p["sha"] for p in commit["parents"]] == [PROOF, base], "Published result commit identity mismatch")
+          guard()
+          require(api(destination_endpoint, absent_ok=True) is None, "Owned result branch appeared before atomic creation")
+          created = api("/git/refs", {"ref": "refs/heads/" + DESTINATION_BRANCH, "sha": commit["sha"]})
+          require(created["ref"] == "refs/heads/" + DESTINATION_BRANCH and created["object"]["sha"] == commit["sha"],
+              "Created result branch identity mismatch")
+          readback = api(destination_endpoint)
+          require(readback["ref"] == "refs/heads/" + DESTINATION_BRANCH and readback["object"]["sha"] == commit["sha"],
+              "Published result did not read back")
+          print("B376_RECONCILED_RENDER_RESULT " + json.dumps({"commit": commit["sha"], "tree": final_tree,
+              "parents": [PROOF, base], "branch": DESTINATION_BRANCH, "source_tree": source_tree,
+              "promotion_base": PROMOTION_BASE, "integration_base": base,
+              "receipt": {"path": RECEIPT, "sha256": sha(receipt_raw), "git_blob_sha1": receipt_oid},
+              "metadata": metadata_pins, "outputs": outputs, "counts": after_counts,
+              "nodes": len(after_nodes), "edges": sum(len(n["needs"]) for n in after_nodes.values()),
+              "final_integration_review": "pending"}, sort_keys=True, separators=(",", ":")), flush=True)
+          
+          PY
