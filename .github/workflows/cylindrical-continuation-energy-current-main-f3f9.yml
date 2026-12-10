@@ -1,0 +1,83 @@
+# Inactive source branch: astra/energy-current-main-source-f3f9.
+# Configure the six pins only after independent complete source review.
+# This job creates an unreferenced candidate; it cannot move branches or merge.
+name: Prepare reviewed energy integration candidate (f3f9)
+
+on:
+  push:
+    branches:
+      - astra/energy-current-main-prepare-f3f9
+
+permissions: {}
+
+concurrency:
+  group: energy-current-main-integration-f3f9
+  cancel-in-progress: false
+
+jobs:
+  prepare-unreferenced-integration:
+    if: >-
+      github.repository == 'gexahedron/unit-vector-flows-lean' &&
+      github.ref == 'refs/heads/astra/energy-current-main-prepare-f3f9' &&
+      github.event_name == 'push' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: write
+    steps:
+      - name: Prepare a pinned current-main candidate without moving any ref
+        shell: bash
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 -I - <<'PY'
+          import base64, hashlib, json, os, pathlib, re, subprocess, sys, tempfile
+          import urllib.request
+
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self, req, fp, code, msg, headers, newurl):
+                  return None
+
+          helper_blob = "e3d4042f3b7cc1ca1b0637c4e8f60b19e57cbf11"
+          helper_sha256 = "309461afcdf2be48b32493aeefc1943baff028da3b0dcf292954573e0aff19c3"
+          helper_bytes = 55239
+          seed_blob = "3161a7d0f5e2b9d891fbe36b14295fc9ff6b5bbf"
+          seed_sha256 = "4bff59bc651e75f7b6491125c5f7d813052b0f8c633ee8a4ec86f583d4dae593"
+          seed_bytes = 4270
+          if not (re.fullmatch(r'[0-9a-f]{40}', helper_blob) and
+                  re.fullmatch(r'[0-9a-f]{64}', helper_sha256) and
+                  re.fullmatch(r'[0-9a-f]{40}', seed_blob) and
+                  re.fullmatch(r'[0-9a-f]{64}', seed_sha256) and
+                  0 < helper_bytes <= 131072 and 0 < seed_bytes <= 262144):
+              raise SystemExit("Unconfigured or invalid immutable input pins")
+          url = "https://api.github.com/repos/gexahedron/unit-vector-flows-lean/git/blobs/" + helper_blob
+          request = urllib.request.Request(url, headers={
+              "Authorization": "Bearer " + os.environ["GITHUB_TOKEN"],
+              "Accept": "application/vnd.github+json",
+              "X-GitHub-Api-Version": "2022-11-28",
+              "User-Agent": "energy-current-main-integration-bootstrap-f3f9",
+          })
+          opener = urllib.request.build_opener(urllib.request.ProxyHandler({}), NoRedirect())
+          with opener.open(request, timeout=60) as response:
+              if response.status != 200:
+                  raise SystemExit("Pinned preparer HTTP status mismatch")
+              raw = response.read(278529)
+          if len(raw) > 278528:
+              raise SystemExit("Pinned preparer response exceeds bound")
+          data = json.loads(raw)
+          if data.get("sha") != helper_blob or data.get("encoding") != "base64":
+              raise SystemExit("Pinned preparer Git identity mismatch")
+          content = base64.b64decode("".join(data["content"].split()), validate=True)
+          header = b"blob " + str(len(content)).encode("ascii") + b"\0"
+          if (len(content) != helper_bytes or data.get("size") != helper_bytes or
+              hashlib.sha256(content).hexdigest() != helper_sha256 or
+              hashlib.sha1(header + content).hexdigest() != helper_blob):
+              raise SystemExit("Pinned preparer bytes mismatch")
+          with tempfile.TemporaryDirectory(prefix="energy-current-main-helper-", dir="/tmp") as directory:
+              path = pathlib.Path(directory) / "prepare_current_main_integration.py"
+              path.write_bytes(content)
+              subprocess.run([sys.executable, "-I", str(path),
+                              "--seed-blob", seed_blob, "--seed-sha256", seed_sha256,
+                              "--seed-bytes", str(seed_bytes)], check=True)
+          PY
