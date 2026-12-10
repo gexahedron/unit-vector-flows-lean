@@ -1,0 +1,337 @@
+name: Validate retained relative parameter Fredholm 23c584
+
+on:
+  push:
+    branches: [codex/23c584-parameter-fredholm-validation]
+    paths:
+      - '.github/workflows/relative-parameter-fredholm-validation-23c584.yml'
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: relative-parameter-fredholm-validation-23c584
+  cancel-in-progress: false
+
+jobs:
+  lean:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 330
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Verify the exact proof parent and owned source blobs
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, os, subprocess
+          from pathlib import Path
+          proof = "78dfa66c2bf91e9db112424c25dafc7cb39e5c79"
+          expected = {
+              "JainFirst/Pairwise/NativeRelativeContinuationSectionCompactCertifiedFredholm.lean": "c458a0ca1ca4619b9ebd255f42f190bdaf4b948a",
+              "JainFirst/Pairwise/NativeRelativeContinuationSectionCompactCertifiedEnds.lean": "09613926636190ceee3ba80e21ee6c158cbe07e0",
+              "JainFirst/Pairwise/NativeRelativeContinuationSectionCompactFrozenEndAttachment.lean": "f34e5a847c7fd8b2f517a3d9d8ab47cbff692cb4",
+              "JainFirst/Pairwise/NativeRelativeContinuationSectionCompactNormalizedEnds.lean": "b2eea934359d272c9cedbfa2be7c5084b5c91a89",
+              "JainFirst/Pairwise/NativeRelativeContinuationSectionCompactCompletedFredholm.lean": "6dd80c24ccc1cd33c9f611b215571df70d8e90fa",
+              "JainFirst/Pairwise/NativeRelativeContinuationSectionCompactCertifiedReference.lean": "d4f83789ad8a6fa645520bb1ab5f2faf985ec513",
+              "JainFirst/Pairwise/NativeRelativeContinuationSectionCompactCapEndJets.lean": "eb4eb60f58288f2a5b4cd260365ca3e5061dd906",
+              "JainFirst/Pairwise/NativeRelativeContinuationSectionCompactLimitReadout.lean": "91ab59932fca4e9786188bc4fc1a4f67ccbbaba3",
+              "JainFirst/Pairwise/NativeRelativeContinuationSectionCompactSignedFrame.lean": "19e3ad6c33bcbba3fa08607e97d3c500c2070c87",
+              "JainFirst/Pairwise/NativeRelativeContinuationSectionCompactReferenceRetain.lean": "9877bcc2ef7a485525c0c6c37f42217032716c62",
+              "JainFirst/Pairwise/NativeRelativeContinuationSectionCompactGeometryAttachment.lean": "c9c6a99748abd52a4d998de4aa0937ef2f610521",
+              "JainFirst/Pairwise/NativeRelativeContinuationSectionCompactConstruction.lean": "786547bf9bd4a995ddaaf622278ca8b5a86de532",
+              "JainFirst/Pairwise/NativeRelativeContinuationSectionCompactCoefficientTail.lean": "d2fc6b187cb2ba22980554846a8f5d6bbf206520",
+              "JainFirst/Pairwise/NativeRelativeContinuationSectionFixedZero.lean": "f2a22f5b75368a149b3e996792562742c5e3d8a1",
+              "JainFirst/Pairwise/NativeRelativeContinuationSectionCompactOperatorCoefficients.lean": "f2632f67435f75a5d5baa23523a82cede904463b",
+              "JainFirst/Unconditional/RelativeContinuationFredholm/RawSection.lean": "14abdd31a12df15a660e1487f65dc79364596ab8",
+              "JainFirst/Unconditional/RelativeContinuationFredholm/RawEnds.lean": "6c4b910aafe97cf837259433e5b4c2bdaa26eff2",
+              "JainFirst/Unconditional/RelativeContinuationFredholm/RawGeometry.lean": "1bc9ed271354c1e4b335bee559a13ce07f9f267c",
+              "JainFirst/Unconditional/RelativeContinuationFredholm/MovingFrame.lean": "96e6b9e5c4eb2b3ba224fda6aa7dd26403d3d4ae",
+              "JainFirst/Unconditional/RelativeContinuationFredholm/MovingReference.lean": "5ae9c8653b0b40213088c61a9176fa33c909e6fe",
+              "JainFirst/Unconditional/RelativeContinuationFredholm/MovingFrameEnds.lean": "704dc3432c389982a2f98c9c955475c1c50b8de1",
+              "JainFirst/Unconditional/RelativeContinuationFredholm/MovingCoefficients.lean": "c22d33e39ef02581e680e402c3c5991955599adb",
+              "JainFirst/Unconditional/RelativeContinuationFredholm/MovingFeatureEnds.lean": "8770e17ea89cb72b3d32083c037006f664bf8ec4",
+              "JainFirst/Unconditional/RelativeContinuationFredholm/MovingEndGeometry.lean": "bfde1338e21a1c50a23b70e64d42393a314a4232",
+              "JainFirst/Unconditional/RelativeContinuationFredholm/Compact.lean": "b004c7a7289a23b9c5ebad88c73c24104bec20a1",
+              "JainFirst/Unconditional/RelativeContinuationFredholm/JointFreeze.lean": "397f5d67b8d4e399cd6894d6a41bd74a627c8704",
+              "JainFirst/Unconditional/RelativeContinuationFredholm/MovingOneEnd.lean": "c32b46c6695e118c1392bcdc4a09319cf89b21a8",
+              "JainFirst/Unconditional/RelativeContinuationFredholm/Moving.lean": "c567f7ce8b4ed9d61a63e87e0947ce41599c46ce",
+              "JainFirst/Unconditional/RelativeContinuationFredholm/MovingProduction.lean": "7943513a2ff232d17d45387318d4cf726e9816f2",
+              "JainFirst/Unconditional/RelativeContinuationFredholm/MovingSelected.lean": "92a9f6eb532ac60c8ad706cb8aeb226849aa5511",
+              "JainFirst/Unconditional/RelativeContinuationFredholm/MovingAttachment.lean": "8ad7472d746a2390bc99c8d5058311091b316ace",
+              "JainFirst/Unconditional/RelativeContinuationFredholm/CompactSelected.lean": "5919dc765682fc2980180de6399e6713d2fcfccf",
+              "JainFirst/Unconditional/RelativeContinuationFredholm/CompactCylindrical.lean": "657b8fa2ba1bbba9658122f4db5d158dd5223594",
+              "JainFirst/Unconditional/RelativeContinuationFredholm/RawSectionAudit.lean": "7c93f77ae3308a53ab95cf86af8312520a2f45e4",
+              "JainFirst/Unconditional/RelativeContinuationFredholm/CompactAudit.lean": "96c9d2a66f0aece67490d591d5e557d6adcd7f68",
+              "JainFirst/Unconditional/RelativeContinuationFredholm/MovingAudit.lean": "6292ca53b6194e1f56ade62f43c40d12f41fc99a",
+              "JainFirst/Unconditional/RelativeContinuationFredholm/CompactSelectedAudit.lean": "de93742944e82f3d13350cb0e98d678840d0d332",
+              "JainFirst/Unconditional/RelativeContinuationFredholm/CompactCylindricalAudit.lean": "714305c1e55e91b066d198b62ddc618ccd9eb78e",
+              "lean-toolchain": "00f848359b1cdaf7c12cd6b7acc5b4364752e154",
+              "lakefile.toml": "8ca984471b85e5b56644f7aa12d55f988beb7f58",
+              "lake-manifest.json": "91cb985e775b02a98ea5f72c4c696893702c6e03",
+              "tools/lean/ci.py": "e54aab6a61d786c96d0ea94301f92240e4296ae5",
+              "tools/lean/lean_gate.py": "6ca3bf0ddf9629f721a4c1c494534d33da641d4b",
+              ".github/workflows/lean-ci.yml": "d752b461f36e8ae883fd45f6b03cb2c743ed498a",
+              "ci/lean/contributions/relative-parameter-fredholm-23c584.json": "0002c0620f2fad495630e9bc9e0ba9e7241b4065"
+          }
+          def git(*args):
+              return subprocess.check_output(["git", *args], text=True).strip()
+          assert git("rev-parse", "HEAD") == os.environ["GITHUB_SHA"]
+          assert git("rev-parse", "HEAD^") == proof
+          assert git("diff", "--name-only", proof, "HEAD").splitlines() == [
+              ".github/workflows/relative-parameter-fredholm-validation-23c584.yml"]
+          for path, digest in expected.items():
+              raw = Path(path).read_bytes()
+              actual = hashlib.sha1(b"blob " + str(len(raw)).encode() + b"\0" + raw).hexdigest()
+              assert actual == digest, (path, actual, digest)
+          identity = {"proof_commit": proof, "source_commit": git("rev-parse", "HEAD"),
+              "files": {path: {"git_blob": blob, "sha256": hashlib.sha256(Path(path).read_bytes()).hexdigest()}
+                  for path, blob in expected.items()}}
+          Path(".lean-ci").mkdir(exist_ok=True)
+          Path(".lean-ci/source-identity.json").write_text(json.dumps(identity, indent=2) + "\n")
+          print("Exact proof parent, all 38 owned roots, manifest, configuration, and unchanged controllers verified.")
+          PY
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install the pinned Lean toolchain
+        run: |
+          curl --proto '=https' --tlsv1.2 -sSf \
+            https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh \
+            -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/elan" toolchain install "$(cat lean-toolchain)"
+      - name: Test build infrastructure
+        run: python3 -m unittest discover -s tools/lean -p 'test_*.py' -v
+      - name: Compute compatible cache key
+        id: cache-key
+        run: echo "key=$(python3 tools/lean/ci.py key)" >> "$GITHUB_OUTPUT"
+      - name: Verify the pinned compiler and cache ABI
+        run: |
+          python3 - <<'PY'
+          import hashlib, subprocess
+          from pathlib import Path
+          key = subprocess.check_output(["python3", "tools/lean/ci.py", "key"], text=True).strip()
+          assert key == "46bc52e7df9951794fac271d46a5013a", key
+          prefix = Path(subprocess.check_output(["lean", "--print-prefix"], text=True).strip())
+          actual = hashlib.sha256((prefix / "bin" / "lean").read_bytes()).hexdigest()
+          assert actual == "db7f559d05795e7af52e42bc966c90240a39dcb9712161c54c97afa546e20c00", actual
+          print("Pinned Lean compiler and compatible cache ABI verified.")
+          PY
+      - name: Plan exactly the owned contribution
+        id: plan
+        shell: bash
+        run: |
+          python3 tools/lean/ci.py plan --contribution ci/lean/contributions/relative-parameter-fredholm-23c584.json
+          python3 - <<'PY'
+          import hashlib, json, os
+          from pathlib import Path
+          implementation = [
+              "JainFirst.Pairwise.NativeRelativeContinuationSectionCompactCertifiedFredholm",
+              "JainFirst.Pairwise.NativeRelativeContinuationSectionCompactCertifiedEnds",
+              "JainFirst.Pairwise.NativeRelativeContinuationSectionCompactFrozenEndAttachment",
+              "JainFirst.Pairwise.NativeRelativeContinuationSectionCompactNormalizedEnds",
+              "JainFirst.Pairwise.NativeRelativeContinuationSectionCompactCompletedFredholm",
+              "JainFirst.Pairwise.NativeRelativeContinuationSectionCompactCertifiedReference",
+              "JainFirst.Pairwise.NativeRelativeContinuationSectionCompactCapEndJets",
+              "JainFirst.Pairwise.NativeRelativeContinuationSectionCompactLimitReadout",
+              "JainFirst.Pairwise.NativeRelativeContinuationSectionCompactSignedFrame",
+              "JainFirst.Pairwise.NativeRelativeContinuationSectionCompactReferenceRetain",
+              "JainFirst.Pairwise.NativeRelativeContinuationSectionCompactGeometryAttachment",
+              "JainFirst.Pairwise.NativeRelativeContinuationSectionCompactConstruction",
+              "JainFirst.Pairwise.NativeRelativeContinuationSectionCompactCoefficientTail",
+              "JainFirst.Pairwise.NativeRelativeContinuationSectionFixedZero",
+              "JainFirst.Pairwise.NativeRelativeContinuationSectionCompactOperatorCoefficients",
+              "JainFirst.Unconditional.RelativeContinuationFredholm.RawSection",
+              "JainFirst.Unconditional.RelativeContinuationFredholm.RawEnds",
+              "JainFirst.Unconditional.RelativeContinuationFredholm.RawGeometry",
+              "JainFirst.Unconditional.RelativeContinuationFredholm.MovingFrame",
+              "JainFirst.Unconditional.RelativeContinuationFredholm.MovingReference",
+              "JainFirst.Unconditional.RelativeContinuationFredholm.MovingFrameEnds",
+              "JainFirst.Unconditional.RelativeContinuationFredholm.MovingCoefficients",
+              "JainFirst.Unconditional.RelativeContinuationFredholm.MovingFeatureEnds",
+              "JainFirst.Unconditional.RelativeContinuationFredholm.MovingEndGeometry",
+              "JainFirst.Unconditional.RelativeContinuationFredholm.Compact",
+              "JainFirst.Unconditional.RelativeContinuationFredholm.JointFreeze",
+              "JainFirst.Unconditional.RelativeContinuationFredholm.MovingOneEnd",
+              "JainFirst.Unconditional.RelativeContinuationFredholm.Moving",
+              "JainFirst.Unconditional.RelativeContinuationFredholm.MovingProduction",
+              "JainFirst.Unconditional.RelativeContinuationFredholm.MovingSelected",
+              "JainFirst.Unconditional.RelativeContinuationFredholm.MovingAttachment",
+              "JainFirst.Unconditional.RelativeContinuationFredholm.CompactSelected",
+              "JainFirst.Unconditional.RelativeContinuationFredholm.CompactCylindrical"
+          ]
+          audits = [
+              "JainFirst.Unconditional.RelativeContinuationFredholm.RawSectionAudit",
+              "JainFirst.Unconditional.RelativeContinuationFredholm.CompactAudit",
+              "JainFirst.Unconditional.RelativeContinuationFredholm.MovingAudit",
+              "JainFirst.Unconditional.RelativeContinuationFredholm.CompactSelectedAudit",
+              "JainFirst.Unconditional.RelativeContinuationFredholm.CompactCylindricalAudit"
+          ]
+          roots = sorted(implementation + audits)
+          assert len(implementation) == len(set(implementation)) == 33
+          assert len(audits) == len(set(audits)) == 5
+          assert len(roots) == len(set(roots)) == 38
+          spec = json.loads(Path("ci/lean/contributions/relative-parameter-fredholm-23c584.json").read_text())
+          assert spec["roots"] == implementation and spec["audits"] == audits
+          plan = json.loads(Path(".lean-ci/plan.json").read_text())
+          assert plan["source_commit"] == os.environ["GITHUB_SHA"]
+          assert plan["roots"] == roots and plan["audits"] == audits
+          assert plan["action"] == spec["action"] == "continuation-analysis--parameter-fredholm"
+          assert plan["whole_project"] is False
+          assert plan["base"] is None and plan["comparison_base"] is None and plan["changed_paths"] == []
+          assert plan["source_sha256"] == {
+              module: hashlib.sha256(Path(module.replace(".", "/") + ".lean").read_bytes()).hexdigest()
+              for module in roots}
+          print("EXACT_PARAMETER_FREDHOLM_PLAN_VERIFIED " + json.dumps(plan, sort_keys=True))
+          PY
+          echo 'has-roots=true' >> "$GITHUB_OUTPUT"
+      - name: Upload the bounded verified plan immediately
+        uses: actions/upload-artifact@v4
+        with:
+          name: relative-parameter-fredholm-plan-23c584-${{ github.run_attempt }}
+          path: |
+            .lean-ci/plan.json
+            .lean-ci/source-identity.json
+          compression-level: 6
+          retention-days: 14
+          if-no-files-found: error
+      - name: Restore authenticated failed-build dependency progress
+        id: baseline
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, shutil, stat, subprocess, tarfile, tempfile, zipfile
+          from pathlib import Path
+          # Restore one authenticated progress packet into an empty cache. Merging
+          # an unrelated Actions cache first could conflict with recipe metadata.
+          cache = Path('.lean-ci/cache')
+          assert not cache.exists() or not any(cache.iterdir())
+          artifact_id = 16404085489
+          api = f"repos/gexahedron/unit-vector-flows-lean/actions/artifacts/{artifact_id}"
+          zip_sha = "a483c37d88d60e50821370e56309f6842d9f12c8bf019c3a1ccd4848296eae7e"
+          meta = json.loads(subprocess.check_output(["gh", "api", api], text=True))
+          assert meta["id"] == artifact_id and meta["size_in_bytes"] == 2901801062
+          assert meta["digest"] == "sha256:" + zip_sha and not meta["expired"]
+          assert meta["workflow_run"]["id"] == 48524570322
+          assert meta["workflow_run"]["head_sha"] == "5b093bf7f68a6ae78bb9f7f9f625662951a70d8b"
+          with tempfile.TemporaryDirectory(prefix="fredholm-progress-23c584-", dir=".lean-ci") as directory:
+              outer = Path(directory) / "artifact.zip"
+              checkpoint = Path(directory) / "checkpoint.tar.gz"
+              with outer.open("xb") as output:
+                  subprocess.run(["gh", "api", "--method", "GET", api + "/zip"], stdout=output, check=True)
+              assert outer.stat().st_size == 2901801062
+              with outer.open("rb") as source:
+                  assert hashlib.file_digest(source, "sha256").hexdigest() == zip_sha
+              with zipfile.ZipFile(outer) as archive:
+                  entries = archive.infolist()
+                  assert len(entries) == 2 and {e.filename for e in entries} == {"checkpoint.tar.gz", "checkpoint.sha256"}
+                  assert not any(e.is_dir() or stat.S_ISLNK(e.external_attr >> 16) or e.flag_bits & 1 for e in entries)
+                  fields = archive.read("checkpoint.sha256").decode("ascii").split()
+                  assert len(fields) == 2 and fields[1] == "checkpoint.tar.gz"
+                  checkpoint_sha = fields[0]
+                  assert len(checkpoint_sha) == 64 and all(c in "0123456789abcdef" for c in checkpoint_sha)
+                  with archive.open("checkpoint.tar.gz") as source, checkpoint.open("xb") as output:
+                      shutil.copyfileobj(source, output, length=1024 * 1024)
+              outer.unlink()
+              with checkpoint.open("rb") as source:
+                  assert hashlib.file_digest(source, "sha256").hexdigest() == checkpoint_sha
+              with tarfile.open(checkpoint, "r|gz") as archive:
+                  entry = archive.next()
+                  assert entry is not None and entry.name == "checkpoint.json" and entry.isfile()
+                  assert entry.size <= 64 * 1024**2
+                  marker = json.load(archive.extractfile(entry))
+              assert marker["producer"]["GITHUB_REPOSITORY"] == "gexahedron/unit-vector-flows-lean"
+              assert marker["producer"]["GITHUB_RUN_ID"] == "48524570322"
+              assert marker["producer"]["GITHUB_RUN_ATTEMPT"] == "1"
+              assert marker["producer"]["GITHUB_SHA"] == marker["source_commit"]
+              # The unchanged controller authenticates every file body and identity
+              # before admitting any dependency-cache or progress file.
+              subprocess.run(["python3", "tools/lean/ci.py", "restore", str(checkpoint),
+                              "--sha256", checkpoint_sha], check=True)
+          output = Path(".lean-ci/previous-attempt-readable")
+          output.mkdir(exist_ok=True)
+          binding = {"artifact": meta, "checkpoint_sha256": checkpoint_sha,
+                     "source_commit": marker["source_commit"], "producer": marker["producer"],
+                     "identity": marker["identity"], "files_verified_by_standard_restore": len(marker["files_sha256"]),
+                     "acceptance": "failed build progress only; no theorem acceptance"}
+          (output / "binding.json").write_text(json.dumps(binding, indent=2) + "\n")
+          run_tags = {name.split("/")[1] for name in marker["files_sha256"] if name.startswith("runs/")}
+          assert len(run_tags) == 1
+          previous = Path(".lean-ci/runs") / next(iter(run_tags))
+          for name in ["plan.json", "summary.json", "strict-results.json", "strict-inherited.json"]:
+              path = previous / name
+              if path.is_file():
+                  assert path.stat().st_size <= 2 * 1024**2
+                  shutil.copyfile(path, output / name)
+          log = previous / "logs" / "incremental.log"
+          if log.is_file():
+              with log.open("rb") as source:
+                  source.seek(max(0, log.stat().st_size - 128 * 1024))
+                  (output / "incremental-tail.log").write_bytes(source.read(128 * 1024))
+              snippets, used, following = [], 0, 0
+              with log.open(errors="replace") as source:
+                  while used < 256 * 1024:
+                      line = source.readline(16384)
+                      if not line:
+                          break
+                      matched = any(word in line for word in ["error:", "error ", "failed", "Failed", "FAILED"])
+                      if matched:
+                          following = 6
+                      if following:
+                          piece = line[:4096]
+                          snippets.append(piece)
+                          used += len(piece.encode())
+                          following -= 1
+              (output / "incremental-errors.log").write_text("".join(snippets))
+          print("Authenticated prior dependency progress restored. Owned roots still require the new fresh gate.")
+          print("PRIOR_ATTEMPT_SCOPE " + (output / "plan.json").read_text())
+          PY
+      - name: Upload bounded previous-attempt diagnostics
+        if: always() && steps.baseline.outcome == 'success'
+        uses: actions/upload-artifact@v4
+        with:
+          name: relative-parameter-fredholm-prior-progress-23c584-${{ github.run_attempt }}
+          path: .lean-ci/previous-attempt-readable/
+          compression-level: 6
+          retention-days: 14
+          if-no-files-found: error
+      - name: Restore locked package sources and official mathlib cache
+        if: steps.plan.outputs.has-roots == 'true'
+        run: |
+          lake --keep-toolchain env true
+          lake exe cache get
+          git diff --exit-code -- lean-toolchain lakefile.toml lake-manifest.json
+      - name: Incremental build and scoped fresh checks
+        timeout-minutes: 270
+        run: |
+          python3 tools/lean/ci.py build --plan .lean-ci/plan.json --fresh --jobs 1 --memory-mib 10000
+      - name: Preserve incremental progress, including failed builds
+        if: always() && steps.cache-key.outcome == 'success' && steps.plan.outputs.has-roots == 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: .lean-ci/cache
+          key: lean-v1-${{ steps.cache-key.outputs.key }}-${{ github.sha }}-${{ github.run_attempt }}
+      - name: Package a portable checkpoint and complete logs
+        if: always() && steps.cache-key.outcome == 'success' && steps.plan.outputs.has-roots == 'true'
+        run: |
+          python3 tools/lean/ci.py pack .lean-ci/checkpoint.tar.gz
+          cd .lean-ci
+          sha256sum checkpoint.tar.gz > checkpoint.sha256
+      - name: Upload checkpoint
+        if: always() && steps.cache-key.outcome == 'success' && steps.plan.outputs.has-roots == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: lean-checkpoint-${{ github.run_attempt }}
+          path: |
+            .lean-ci/checkpoint.tar.gz
+            .lean-ci/checkpoint.sha256
+          compression-level: 0
+          retention-days: 14
+          if-no-files-found: error
+
