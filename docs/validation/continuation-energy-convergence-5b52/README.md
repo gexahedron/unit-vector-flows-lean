@@ -7,25 +7,31 @@ Branch: `codex/continuation-energy-convergence-20261209-5b52`.
 
 ## Current checkpoint
 
-The latest completed scoped check is the failed `1280a7ff` run
-`48477720586`, attempt 1. After an owned-cache miss, the authenticated full
-checkpoint and locked package caches restored successfully. Nineteen owned
-implementation modules have clean new Lake build results, including Family,
-RetainedFamilies and Paper. These are incremental compiler results, not strict
-fresh-root acceptance. Consumer is the sole failed root: two `closedStrip`
-references in theorem-header smoothness domains are ambiguous. The authentic
-log also records four subsequent warning headers, two concerning error-recovery
-`sorry` declarations and two concerning `hFinite` references. The strict
-fresh-root checks and exhaustive Audit were not reached.
+The latest completed scoped check is the failed `89876191` run
+`48484131668`, attempt 1. After an owned-cache miss, the authenticated full
+checkpoint and locked package caches restored successfully. All twenty owned
+implementation modules compiled. Nineteen have clean new Lake build results;
+Consumer has two unused-section-instance warnings, so the unchanged warning
+gate rejects the build. The previous ambiguous-domain errors and all four
+downstream warnings have disappeared. There are no hard Lean source errors.
 
-The complete original failed-run packet is preserved under `hosted-1280/`,
-including binary archives, full journal, provider records, authenticated donor
-receipt and both source-tree bindings. The repair explicitly qualifies the two
-header-domain names as `JainFirst.Floer.closedStrip`, matching the existing smooth
-recovery and finite-energy interfaces. Every other binder, definition and proof
-body is unchanged; only the corresponding Consumer pin changes in the producer.
-The exact source review is recorded in `hosted-1280-repairs.md`. The next full
-compiler check must confirm the repair and disappearance of all warnings.
+Audit compiled during the incremental build and emitted all 91 required public
+types, all 18 definition bodies, 20 implementation origins and a census of 378
+declarations whose recursive axioms lie in the standard three. This is useful
+incremental diagnostic output. The mandatory strict fresh-root stage was not
+reached, and no compiler or action acceptance is claimed.
+
+The complete original failed-run packet is preserved under `hosted-8987/`,
+including binary archives, full journal and incremental Audit output, provider
+records, authenticated donor receipt and both source-tree bindings. The repair
+removes the unused `[FiniteDimensional ℝ X]` instance from the generic Families
+section. It was automatically included in two helper theorems but is absent
+from both predicate definitions. All definition bodies, proof bodies and
+explicit theorem headers remain unchanged. This does remove an unnecessary
+implicit hypothesis from those two generic helpers; the paper application and
+original same-state contract are unchanged. The warning check stays enabled,
+and only the matching Consumer source pin changes in the producer. The exact
+review is recorded in `hosted-8987-repairs.md`.
 
 The required inventory remains **20 implementation roots plus Audit**, **91
 public heads** and **18 complete definition bodies**. The original action stays

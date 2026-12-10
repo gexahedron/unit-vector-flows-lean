@@ -30,7 +30,7 @@ DONOR_RECEIPT = "energy-convergence-5b52-donor.json"
 # Publication requires independent review of these controls; these hashes do not
 # establish mathematical acceptance. PROOF_HEAD is the durable original ancestry anchor.
 PINNED = {
-    "JainFirst/Unconditional/ContinuationEnergyConvergence/Consumer.lean": "6369596ed97e13c57a88ec20a538eb007d56f15ea4a80ffa6ae578f74d1c8534",
+    "JainFirst/Unconditional/ContinuationEnergyConvergence/Consumer.lean": "ac9c4aaee60f51d8df40a802eafb7bc5c1325e02f36c126880469a6d5cf0a045",
     "JainFirst/Unconditional/ContinuationEnergyConvergence/CoefficientCompact.lean": "8a0d9fea4786d77296a75dded04bcf8dc80099162ce8c6f5a524252ef608a92d",
     "JainFirst/Unconditional/ContinuationEnergyConvergence/CompactImage.lean": "e2c439a7ec7ec0b411f450a491cfdb572f812079cdb04ae3677137d28ef8663d",
     "JainFirst/Unconditional/ContinuationEnergyConvergence/Curvature.lean": "14fd674e48fa3af098350cf2f7f707005b4a10c19da2208bc5c9b992324e48d6",

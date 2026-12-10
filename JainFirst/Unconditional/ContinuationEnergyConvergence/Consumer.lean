@@ -47,7 +47,7 @@ variable {X H M : Type}
   [NormedAddCommGroup X] [NormedSpace ℝ X]
   [TopologicalSpace H] {I : ModelWithCorners ℝ X H}
   [MetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-  [FiniteDimensional ℝ X] [ProperSpace X]
+  [ProperSpace X]
   {Amb F V : Type}
   [NormedAddCommGroup Amb] [NormedSpace ℝ Amb]
   [NormedAddCommGroup F] [NormedSpace ℝ F]
