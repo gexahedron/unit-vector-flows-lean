@@ -1,0 +1,52 @@
+{
+  "schema": "b80f-original-import-inventory-semantics-independent-clarification/v1",
+  "decision": "source-verified terminology and integration-review clarification; no evidence acceptance",
+  "action": "continuation-analysis--parameter-chart-cover",
+  "actualPendingProducer": "eee48a87cfaa0058eb363337e95fc68340d22c84",
+  "supersededInterpretation": "Do not interpret Lean --deps, strict-results.imports_sha256, or strict-inherited.borrowed as a complete transitive project+package+runtime import closure.",
+  "independentSourceChecks": [
+    {
+      "url": "https://raw.githubusercontent.com/leanprover/lean4/v4.36.0/src/Lean/Shell.lean",
+      "sha256": "eb1def57643edbbd2340e12db3174a80b1ff5ea014a948b0c0a5860423d694b4",
+      "relevantLines": "510–512",
+      "finding": "The --deps path directly calls Elab.printImports on the current input."
+    },
+    {
+      "url": "https://raw.githubusercontent.com/leanprover/lean4/v4.36.0/src/Lean/Elab/Import.lean",
+      "sha256": "5d46fc36944ed3cbb9b862cb954fdd8ea2d2036f135e4b48adc368b69dc8b8fc",
+      "relevantLines": "187–197",
+      "finding": "parseImports parses the current source header. printImports loops those direct header imports, resolves each with findOLean, and prints its path. It does not recurse through imported modules."
+    },
+    {
+      "url": "https://raw.githubusercontent.com/gexahedron/unit-vector-flows-lean/eee48a87cfaa0058eb363337e95fc68340d22c84/tools/lean/ci.py",
+      "sha256": "8acf5bb0d143e712ac10061b4020c562c4ace0e749f4c41df753af29580335be",
+      "relevantLines": "174–218,221–247,251–317",
+      "finding": "The unchanged common controller hashes resolved direct import files and companion facets; independently it borrows the entire materialized project namespace except every owned basename.* output, hashes/stability-checks those files, and freshly compiles all owned roots in dependency order."
+    }
+  ],
+  "correctReceiptMeaning": {
+    "strictResultsImportsSha256": "For each fresh root: its resolved DIRECT header-import artifact paths plus actual basename.* companion files found alongside those .olean files, hashed before compilation and checked again after. Preserve the complete original map exactly, without calling it a transitive closure.",
+    "strictInheritedBorrowed": "The complete MATERIALIZED PROJECT NAMESPACE from .lake/build/lib/lean/JainFirst/** plus JainFirst.* available to fresh Lean, excluding all eleven owned outputs. This can be a conservative superset of actual transitive project imports. It does not inventory every package/runtime transitive import.",
+    "strictInheritedStability": "Each inherited source file and fresh namespace link/copy is hashed before/after all strict roots. This is dependency-progress provenance and not mathematical acceptance.",
+    "freshOwnedOutputs": "The exact11 owned roots are excluded from inherited cached outputs and rebuilt in the private namespace. Their original66facet/11log receipts must be checked separately.",
+    "old1503Count": "The prior5f review's1503module count was explicitly a static PROJECT-source import traversal with954direct external names; it never recursively resolved all package/runtime imports. Current Aggregate's direct Interfaces import needs the current actual records."
+  },
+  "concreteIntegrationMethod": {
+    "mainReview": "50d8962d927e6520d6e9924104f8bacf2b7be035",
+    "planClarified": "b9e8fc5e1e69c11b3ef14b4ab82019b84d2485cd",
+    "existingInputs": "Independently compare all pre-existing project source, common controllers, configuration, pinned package identities and relevant runtime/compiler identity with the accepted producer; preserve actual direct maps and full materialized project namespace inventory.",
+    "newModule": "Check JainFirst.Unconditional.InitialRelativeChainLaw.Audit is absent from the actual project namespace/direct imports and that the exact added source path introduces no collision with a pre-existing module under the unchanged source/search-path/configuration. This is combined source-identity/namespace analysis, not a claim that --deps alone supplies a transitive package closure.",
+    "otherFourAdditions": "The new peer contribution, two dedicated replay/pack tools and workflow must remain outside the unchanged explicit owned contribution/build command. They cannot change existing controller/config bytes.",
+    "identityBoundary": "Any integration remains separately qualified source-preserving integration. Its HEAD is not relabeled as the actual compiled producer. Current graph/catalogue/paper remain unchanged from latest main."
+  },
+  "execution": {
+    "remoteOriginalSourceReads": true,
+    "leanInvoked": false,
+    "packageOrCacheChanged": false,
+    "originalReceiptEdited": false,
+    "controllerEdited": false,
+    "testsAdded": false,
+    "mathematicalAcceptance": false
+  },
+  "requiredNext": "Receive and review the genuine original strict-results, strict-inherited, summary, plan, logs and fresh facets. Record direct-import and materialized-namespace counts separately and do not overstate their coverage."
+}

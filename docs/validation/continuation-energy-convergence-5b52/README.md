@@ -1,4 +1,35 @@
-# Continuation recovery energy convergence
+# Continuation breaking-energy convergence
+
+The original same-state energy-convergence argument is accepted conditionally on two existing geometric suppliers:
+
+1. `continuation-maps--breaking-coherent-corrections`: the original coherent correction family, with its common real neck threshold, original weight, fixed regional states and exponential correction bound.
+2. `continuation-maps--breaking-physical-equation`: the physical continuation equation for those same literal restored maps.
+
+The stronger consumer `JainFirst.Unconditional.ContinuationEnergyConvergence.paperEnergyConvergence_from_equation` constructs smooth recovery and finite-energy proof witnesses internally. It preserves the supplied retained family, all real neck lengths, phase, full chord paths and boundary tracks. Its paper wrapper covers all nine constructors, both breaking signs and both moving directions. No corrected-energy limit or replacement family is assumed.
+
+## Mathematical route
+
+The original positive weighted W1,4 estimate gives whole-strip L2 control of the correction and longitudinal velocity error. The literal translated tails and fixed-width splice give convergence of the preglue tame energy to the component-energy sum. Compact coefficient control and a quadratic integral comparison transfer this limit to the same corrected map. Its supplied physical equation identifies tame and physical continuation energy. This direct argument does not use the narrower fixed-label class-area interface.
+
+## Accepted source and evidence
+
+- Proof head: `d1fe506bfab5f195849987cef2b88b88aee80ea9`.
+- Exact checked integration: `d2d66370e0f2778514cec525ecb9e25c7c89cdd3`, with ordered parents `58abe02da7f225570adffc57046f083269e20a33` and the proof head.
+- [Successful scoped run 48505169778, attempt 1](https://github.com/gexahedron/unit-vector-flows-lean/actions/runs/48505169778), job `149009112617`.
+- 21 fresh roots, 126 output companions, 91 public heads (73 theorems and 18 definitions), 18 expanded definition bodies, 20 implementation origins and 378 actual-origin declarations.
+- Fresh compilation used warnings as errors. Recursive axioms are restricted to `propext`, `Classical.choice` and `Quot.sound`.
+- [Successful hosted receiver 48510660273, attempt 1](https://github.com/gexahedron/unit-vector-flows-lean/actions/runs/48510660273) independently verifies and preserves the complete 184-payload original packet as 25 selected original/readable files. An independent local check also qualified the original archive and source bindings.
+- [Verification report](../../../blueprint/evidence/continuation-energy-convergence-5b52/accepted-d1fe/packet/evidence-review.json), [receiver receipt](../../../blueprint/evidence/continuation-energy-convergence-5b52/accepted-d1fe/receiver-receipt.json), and [complete durable manifest](../../../blueprint/evidence/continuation-energy-convergence-5b52/accepted-d1fe/durable-evidence.json).
+- [Independent original-contract review](../../../blueprint/evidence/continuation-energy-convergence-5b52/accepted-d1fe/independent-review.md), [all actual expression hashes](../../../blueprint/evidence/continuation-energy-convergence-5b52/accepted-d1fe/independent-expression-hashes.json), and [mathematical acceptance](../../../blueprint/evidence/continuation-energy-convergence-5b52/accepted-d1fe/acceptance.json).
+
+The unchanged publication helper applies the action's Conditional status and replaces five direct prerequisites with the two above, preserving the original statement and assumptions, all peer records and frozen geometry. The former prerequisites retain their other consumers. No new action is introduced and no unconditional proof of the whole conjecture is asserted.
+
+Later main changes are bound separately by the [source-compatibility and integration review](../../../blueprint/evidence/continuation-energy-convergence-5b52/accepted-d1fe/main-overlay-review.json); they are not represented as part of the earlier checked integration. The complete original source/control and import bindings remain visible in the evidence. Absent borrowed dependency binaries are not claimed to have been independently replayed during packet review.
+
+## Historical implementation and validation checkpoints
+
+The earlier record below is retained as history. Its pending and failure statements refer to the explicitly named earlier checkpoints.
+
 
 Claim: [#194](https://github.com/gexahedron/unit-vector-flows-lean/issues/194).
 Action: `continuation-maps--breaking-energy-convergence`.
