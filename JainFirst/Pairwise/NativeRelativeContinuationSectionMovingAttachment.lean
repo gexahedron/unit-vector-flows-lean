@@ -32,6 +32,7 @@ open Floer Floer.V4 Analysis NativeInterface.V2 Unconditional.ContinuationData
 
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
+set_option synthInstance.maxHeartbeats 240000
 set_option maxHeartbeats 9000000
 
 local instance : Fact ((1 : ℝ≥0∞) ≤ 4) := ⟨by norm_num⟩

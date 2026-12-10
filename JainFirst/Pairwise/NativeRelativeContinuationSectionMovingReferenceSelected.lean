@@ -72,7 +72,7 @@ theorem retainedReferenceLowerGauge_eq_actualLower
       (lowerEmbedding G φ edge P₀ (profile_smooth WB forward 0 chordStart))).continuationGaugeImage
         ((relativeContinuationTubeGauge WB forward 0 T).action (c, chordStart)) =
       lowerBrane G φ edge P₀ (profile_smooth WB forward T c) := by
-  let d := (relativeContinuationTubeGauge WB forward 0 T).action (c, chordStart)
+  let d := (relativeContinuationTubeGauge (D := RemainingDart edge) WB forward 0 T).action (c, chordStart)
   let h₀ := profile_smooth WB forward 0 chordStart
   let h := profile_smooth WB forward T c
   let B := lowerBrane G φ edge P₀ h₀
@@ -102,7 +102,7 @@ theorem retainedReferenceUpperGauge_eq_actualUpper
     (cobordismFixedBoundary_embeddingBrane (upperEmbedding edge hR s)).continuationGaugeImage
         ((relativeContinuationTubeGauge WB forward 0 T).action (c, chordFinish)) =
       upperBrane edge hR s := by
-  let d := (relativeContinuationTubeGauge WB forward 0 T).action (c, chordFinish)
+  let d := (relativeContinuationTubeGauge (D := RemainingDart edge) WB forward 0 T).action (c, chordFinish)
   let B := upperBrane edge hR s
   change { B with embedding := d ∘ upperEmbedding edge hR s } = B
   have he : d ∘ upperEmbedding edge hR s = B.embedding := by
@@ -111,23 +111,64 @@ theorem retainedReferenceUpperGauge_eq_actualUpper
   rw [he]
 
 variable {forward : Bool}
-  (Kplus : Family G φ edge hRef Up hUp hR WB s a Datum forward)
-  (Kminus : Family G φ edge hRef Up hUp hR WB s a Datum (!forward))
-  (bplus bminus : Λ) (p₀ : Parameter)
-  {input output : HamiltonianChord Datum
-    (NativeCylindricalSelectedComparison.movingLowerTrack G edge hRef Up hUp WB a forward chordStart)
+  (Kplus : Family G φ edge (Native.Slice.Block.productStructure_compatible (Dart E))
+    (manuscriptUpper hR edge) (manuscriptUpper_compatible hR edge) hR
+    (NativeCylindricalAdmissible.bufferedWindow W) s a (retainedData hQ W p s b) forward)
+  (Kminus : Family G φ edge (Native.Slice.Block.productStructure_compatible (Dart E))
+    (manuscriptUpper hR edge) (manuscriptUpper_compatible hR edge) hR
+    (NativeCylindricalAdmissible.bufferedWindow W) s a (retainedData hQ W p s b) (!forward))
+  (bplus bminus : HilbertParameters) (p₀ : ℝ × (HilbertParameters × HilbertParameters))
+  {input output : HamiltonianChord (retainedData hQ W p s b)
+    (NativeCylindricalSelectedComparison.movingLowerTrack G edge
+      (Native.Slice.Block.productStructure_compatible (Dart E))
+      (manuscriptUpper hR edge) (manuscriptUpper_compatible hR edge)
+      (NativeCylindricalAdmissible.bufferedWindow W) a forward chordStart)
     (upperBrane edge hR s).support}
   (u : ContinuationStrip
     (translatedData Kplus.family Kminus.family bplus bminus p₀.1 p₀.2)
-    (lowerTrack G edge hRef Up hUp WB a forward p₀.1)
+    (lowerTrack G edge (Native.Slice.Block.productStructure_compatible (Dart E))
+      (manuscriptUpper hR edge) (manuscriptUpper_compatible hR edge)
+      (NativeCylindricalAdmissible.bufferedWindow W) a forward p₀.1)
     (fun _ ↦ (upperBrane edge hR s).support) input.val output.val)
 
 /-- The literal reference chart type, specialized to the original buffered
 member, its actual original embeddings, and the same full native strip. -/
-abbrev RetainedMovingReferenceReadout (δ : ℝ) :=
-  MovingReferenceReadout WB forward
-    (lowerEmbedding G φ edge P₀ (profile_smooth WB forward 0 chordStart))
-    (upperEmbedding edge hR s) K₀ p₀.1 u δ
+abbrev RetainedMovingReferenceReadout
+    (hQ : EndMembers G φ edge (Native.Slice.Block.productStructure_compatible (Dart E))
+      (manuscriptUpper hR edge) (manuscriptUpper_compatible hR edge) hR a U Q)
+    (W : NativeCylindricalTestWindow hR) (s : Finset E) (p b : HilbertParameters)
+    {forward : Bool}
+    (Kplus : Family G φ edge (Native.Slice.Block.productStructure_compatible (Dart E))
+      (manuscriptUpper hR edge) (manuscriptUpper_compatible hR edge) hR
+      (NativeCylindricalAdmissible.bufferedWindow W) s a (retainedData hQ W p s b) forward)
+    (Kminus : Family G φ edge (Native.Slice.Block.productStructure_compatible (Dart E))
+      (manuscriptUpper hR edge) (manuscriptUpper_compatible hR edge) hR
+      (NativeCylindricalAdmissible.bufferedWindow W) s a (retainedData hQ W p s b) (!forward))
+    (bplus bminus : HilbertParameters) (p₀ : ℝ × (HilbertParameters × HilbertParameters))
+    {input output : HamiltonianChord (retainedData hQ W p s b)
+      (NativeCylindricalSelectedComparison.movingLowerTrack G edge
+        (Native.Slice.Block.productStructure_compatible (Dart E))
+        (manuscriptUpper hR edge) (manuscriptUpper_compatible hR edge)
+        (NativeCylindricalAdmissible.bufferedWindow W) a forward chordStart)
+      (upperBrane edge hR s).support}
+    (u : ContinuationStrip
+      (translatedData Kplus.family Kminus.family bplus bminus p₀.1 p₀.2)
+      (lowerTrack G edge (Native.Slice.Block.productStructure_compatible (Dart E))
+        (manuscriptUpper hR edge) (manuscriptUpper_compatible hR edge)
+        (NativeCylindricalAdmissible.bufferedWindow W) a forward p₀.1)
+      (fun _ ↦ (upperBrane edge hR s).support) input.val output.val)
+    (δ : ℝ) :=
+  MovingReferenceReadout (D := RemainingDart edge)
+    (NativeCylindricalAdmissible.bufferedWindow W) forward
+    (lowerEmbedding G φ edge
+      (originalHeightData (Native.Slice.Block.productStructure_compatible (Dart E))
+        (manuscriptUpper hR edge) (manuscriptUpper_compatible hR edge) a (∅, false))
+      (profile_smooth (NativeCylindricalAdmissible.bufferedWindow W) forward 0 chordStart))
+    (upperEmbedding edge hR s)
+    (compactSupport edge (originalMovedLower G
+      (Native.Slice.Block.productStructure_compatible (Dart E))
+      (manuscriptUpper hR edge) (manuscriptUpper_compatible hR edge) a))
+    p₀.1 u δ
 
 local instance : Fact ((1 : ℝ≥0∞) ≤ 4) := ⟨by norm_num⟩
 
