@@ -20,8 +20,8 @@ import urllib.request
 
 REPOSITORY = "gexahedron/unit-vector-flows-lean"
 BRANCH = "refs/heads/codex/ea06-disc-render-baseline"
-BASELINE = "f983ea012673ad8cb7857c61e0e7ad12d7efe39e"
-BUILDER_SHA = "fc093a10268a451ec0e5d98912535f4ea27e91b7c8b273bc45603151d57d8eb3"
+BASELINE = "c20e46f64a5e43459fbe78bf68847610b2a07e14"
+BUILDER_SHA = "1c63b6186cec1839127b77a60b1dcc733f2db9164975c8f35efab80e139e5c22"
 TARGET = "collar-coverage--disc-raw-full-convergence"
 TARGET_DIGEST = "193b0b0a3eedc72fdcaf1d5ef16a78ad71bb46889eb688ce009be4f6f59c12df"
 NEEDS = [
@@ -36,6 +36,7 @@ WORKFLOW = ".github/workflows/disc-raw-full-convergence-ea06-baseline.yml"
 OUTPUTS = [
     "blueprint/index.html", "blueprint/dependency_graph.svg",
     "blueprint/archived.html", "blueprint/bundled.html",
+    "blueprint/layout-audit.json",
 ]
 EXPORT_FILES = [
     *("outputs/" + name for name in OUTPUTS),
@@ -204,6 +205,7 @@ def input_names(repo):
         "AGENTS.md", "lean-toolchain", "lakefile.toml", "lake-manifest.json",
         "tools/lean/ci.py", "tools/lean/local_ci.py", "tools/lean/lean_gate.py",
         "blueprint/build.py", "blueprint/organized_layout.py",
+        "blueprint/geometry.py", "blueprint/route_layout.py", "blueprint/arrow_geometry.py",
         "blueprint/milestones.json", "blueprint/atomic/manifest.json",
         "blueprint/atomic/before-milestones.json", "blueprint/atomic/catalogue.json",
         "blueprint/atomic/coverage.json", "blueprint/atomic/decisions.json",
@@ -419,8 +421,8 @@ def build(args):
             "# Complete baseline renderer evidence\n\n"
             "This run rebuilt the actual pinned baseline page with the unchanged renderer. "
             "The complete payload and HTML agree with committed output except for the actual generated timestamp; "
-            "the SVG, archived page and bundled page are byte-exact. All required input bytes and modes remained unchanged.\n\n"
-            "The raw-disc action remains Open with all five current needs. Peer compact-path acceptance is preserved. "
+            "the SVG, archived page, bundled page and layout audit are byte-exact. All required input bytes and modes remained unchanged.\n\n"
+            "The raw-disc action remains Open with all five current needs. Peer proofs and current frozen arrow routes are preserved. "
             "This is baseline source/render evidence only: no Lean execution, candidate promotion, proof acceptance, or Git ref mutation.\n"
         )
         invocation.update({"finished": utc(), "result": "pass"})
