@@ -1,0 +1,41 @@
+name: Publish reviewed continuation limit uniqueness 268b
+
+on:
+  push:
+    branches: [codex/publish-continuation-limit-uniqueness-268b]
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: continuation-limit-uniqueness-publication-268b
+  cancel-in-progress: false
+
+jobs:
+  publish-reviewed-candidate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+          persist-credentials: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Recover original evidence and verify the target-only candidate
+        run: >-
+          python3 tools/lean/continuation_limit_uniqueness_publish_268b.py
+          --work-dir "$RUNNER_TEMP/continuation-limit-uniqueness-publication-268b"
+      - name: Preserve actual publication diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: continuation-limit-uniqueness-publication-268b-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/continuation-limit-uniqueness-publication-268b/review
+          if-no-files-found: warn
+          retention-days: 30
