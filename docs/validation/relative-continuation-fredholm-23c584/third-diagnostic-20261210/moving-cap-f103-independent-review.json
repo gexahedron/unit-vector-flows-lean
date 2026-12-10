@@ -1,0 +1,55 @@
+{
+  "schema": "fredholm-moving-cap-f103-independent-review-23c584/v1",
+  "source_commit": "f103b02fb061cdf2e5d59316a14e5708d5745750",
+  "exact_parent": "6721f0eb9af8ccec08d06a3fc4d14b1db4769fe5",
+  "path": "JainFirst/Unconditional/RelativeContinuationFredholm/MovingEndGeometry.lean",
+  "git_blob": "206318211b5f8ae8c3e3f5844d97386375f95be8",
+  "bytes": 7935,
+  "sha256": "3ca6a21860b8397a77be817af21c654fec4df81ed324ceb011a6a0d3b2558d5a",
+  "original_git_blob": "c4527e4ab5a4428c11699ddea16a79c6ed778a5e",
+  "exact_delta": "Only the two failed dsimp/linarith branches in relativeReference_cap_mem_sourceTails are replaced by an explicit Boolean split and elementary inequalities. Reversing precisely that proof replacement recovers every byte of the previous module.",
+  "unchanged": [
+    "The complete public theorem signature and all quantifiers.",
+    "The exact cap ±((|Tref|+2)+1) and tail radius |Tref|+2.",
+    "All other theorem statements, proof bodies, imports, options, instances and heartbeat limits.",
+    "The retained native section, state/parameter operators and original end data."
+  ],
+  "supplier": {
+    "path": "JainFirst/Pairwise/NativeRelativeContinuationSectionTails.lean",
+    "ref": "6721f0eb9af8ccec08d06a3fc4d14b1db4769fe5",
+    "git_blob": "c828bfadec02a7b3c2d519b475223367aa728800",
+    "definition": "sourceTails R = Iic (-R) ∪ Ici R"
+  },
+  "mathematical_check": {
+    "positive_boolean_branch": "out=true selects the negative cap. From R≤R+1, neg_le_neg proves -(R+1)≤-R, giving membership in Iic(-R) through Or.inl.",
+    "negative_boolean_branch": "out≠true selects the positive cap. R≤R+1 follows from zero≤1 and le_add_of_nonneg_right, giving membership in Ici(R) through Or.inr.",
+    "extra_assumptions": [],
+    "witness_reselection": false,
+    "source_or_cap_redefined": false
+  },
+  "audit": {
+    "required_by": [
+      "JainFirst.Unconditional.RelativeContinuationFredholm.MovingAudit"
+    ],
+    "origin": "JainFirst.Unconditional.RelativeContinuationFredholm.MovingEndGeometry",
+    "new_declarations": 0,
+    "expected_scope_unchanged": "42 roots /6 audits /37 origin checks /36 distinct origins /68 required checks /65 distinct required heads"
+  },
+  "diagnostic": {
+    "producer_run": 48578169098,
+    "attempt": 1,
+    "job": 149264229927,
+    "source": "677a9aed8b042da1d80f723ba222b1a40999d3b9",
+    "complete_reader_run": 48593682425,
+    "reader_source": "45ffd470ea661f52b85d767086a6353275097e54",
+    "compiler_bodies_sha256": "1f9a0a2758c79aa06b571e4eaf2c0ffc8e900cfefecf1dbfaf16b3d3684292e0",
+    "exact_complete_messages": [
+      "error: JainFirst/Unconditional/RelativeContinuationFredholm/MovingEndGeometry.lean:63:28: linarith failed to find a contradiction\nTref : ℝ\n⊢ False\nfailed\n",
+      "error: JainFirst/Unconditional/RelativeContinuationFredholm/MovingEndGeometry.lean:64:28: linarith failed to find a contradiction\nTref : ℝ\n⊢ False\nfailed\n"
+    ]
+  },
+  "verdict": "accept exact same-contract proof repair at source level",
+  "kernel_acceptance": false,
+  "action_acceptance": "none",
+  "remaining_gate": "The repaired source must be included in a subsequent exact fresh build and existing exhaustive audits. The currently running833 build does not contain this repair."
+}
