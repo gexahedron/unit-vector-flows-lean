@@ -1,0 +1,39 @@
+{
+  "schema": "b376-lossless-frame-reader-independent-source-review/v1",
+  "status": "source-cleared",
+  "source": {
+    "git_blob_sha1": "40c6cc8ea85c57caef10238bd6b515e4b6410cb4",
+    "sha256": "d003fb589acee3521c97329cd855b5056762878d450d1cfaf55daaf7df596994",
+    "bytes": 8509
+  },
+  "bound_report_receiver_sha256": "1ff5810b8c3e2e7c682bc7b56d6f9daa48b8ac48dbb97fd1cf8ffaa40a8487b2",
+  "producer": {
+    "run_id": 48429366222,
+    "proof_commit": "863f809080d7226119f55e3000227c1b39029333",
+    "workflow_commit": "7139dd04e388897cac694b6640a7899404e10d1f"
+  },
+  "review_performed": "Every source line was independently read from the exact public Git blob. UTF-8 byte count and SHA256 were independently recomputed and matched.",
+  "checked": [
+    "Pure functions only; no filesystem, network or transported-code execution.",
+    "SHA256, strict canonical base64 and UTF-8 conversion are coherent with the Python emitter.",
+    "Canonical JSON uses Unicode code-point key order, ASCII escapes and lossless numeric lexemes supplied by JSON.parse reviver context.source.",
+    "Unsafe wide integers remain exact tagged lexemes in the parsed review view. Reserved-key collisions, duplicates and noncanonical JSON are rejected.",
+    "Exact header/footer equality, source identities, positive bounded payload size and expected frame count are required.",
+    "Every frame must have exact keys, sequential number and offset, expected length, canonical base64, matching individual SHA256 and aggregate payload binding.",
+    "The complete payload hash is checked before JSON interpretation. Missing, reordered, changed or extra report frames and any explicit refusal prevent acceptance.",
+    "The exact decoded canonical ASCII JSON string is returned as raw; parsed report objects are convenience views only."
+  ],
+  "publication_rule": "Preserve and publish raw verbatim. Never publish JSON.stringify(report), because ordinary JavaScript numbers can round Lean type/body fingerprints above the safe-integer range.",
+  "testing_scope": "Root reported standard SHA256 vectors, Unicode round trips, the known OriginalContract source hash and synthetic frame rejection/large-integer tests. This independent review did not rerun those tests. No synthetic test is compiler evidence.",
+  "remaining_gates": [
+    "Authenticate the actual receiver provider run/job, workflow and source commit independently.",
+    "Check the actual original artifact identity and completed producer before using any report.",
+    "Verify the complete actual frames and preserve the exact decoded payload bytes.",
+    "Review all actual types, definition bodies, recursive axioms and the original mathematical contract.",
+    "Review the final integration diff and blueprint state separately."
+  ],
+  "transport_execution_against_actual_report": false,
+  "artifact_acceptance": false,
+  "mathematical_acceptance": false,
+  "blueprint_promotion": false
+}
