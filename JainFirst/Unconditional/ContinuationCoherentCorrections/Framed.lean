@@ -109,7 +109,7 @@ theorem exists_framed_slice_zeros
   let f (R : Ici A.neck) := (T.frames R.val (A.start_le.trans R.property)).sectionMap
   let D (R : Ici A.neck) := fderiv ℝ (f R) 0
   let region (R : Ici A.neck) := (T.frames R.val (A.start_le.trans R.property)).tube.region
-  letI : ∀ R : Ici A.neck, CompleteSpace (Src R) := fun R ↦
+  let : ∀ R : Ici A.neck, CompleteSpace (Src R) := fun R ↦
     Submodule.topologicalClosure.completeSpace _
   have hregion (R : Ici A.neck) : closedBall (0 : Src R) B.radius ⊆ region R :=
     (B.estimate R.val (A.start_le.trans R.property)).1
@@ -118,8 +118,10 @@ theorem exists_framed_slice_zeros
       ‖f R 0‖ ≤ C₀ * Real.exp (-(κ * R.val)) :=
     hErr R.val ((le_max_right _ _).trans hR) (A.start_le.trans R.property)
   obtain ⟨r, hr, _, _, N, hN, x, hx⟩ :=
-    exists_uniform_exponential_slice_zeros (E := Src) (F := fun _ ↦ StripLp (E := X) 4)
-      Subtype.val f D A.inverse region B.radius_pos A.bound_pos B.constant_nonneg hκ hC₀
+    exists_uniform_exponential_slice_zeros (P := Ici A.neck)
+      (E := Src) (F := fun _ ↦ StripLp (E := X) 4) (start := max A.neck N₀)
+      (fun R : Ici A.neck ↦ R.val) f D A.inverse region
+      B.radius_pos A.bound_pos B.constant_nonneg hκ hC₀
       hregion A.right_inverse A.norm_le hquad hres
   refine ⟨κ, hκ, 2 * A.bound * C₀, by positivity, r, hr, N,
     (le_max_left _ _).trans hN, x, fun R hR ↦ ?_⟩

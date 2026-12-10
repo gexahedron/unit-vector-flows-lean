@@ -111,6 +111,7 @@ def later
     correction := fun p hp ↦ S.correction p (hN.trans hp)
     correction_spec := fun p hp ↦ S.correction_spec p (hN.trans hp) }
 
+omit [∀ p, CompleteSpace (E p)] in
 /-- The later family has the same selected zero, not a second choice. -/
 theorem later_correction
     (S : FiniteSliceCorrections member length f D Q region memberRadius memberRate memberStart)
@@ -128,8 +129,8 @@ theorem nonempty_finiteSliceCorrections [Finite ι]
     (f : ∀ p, E p → F p) (D : ∀ p, E p →L[ℝ] F p)
     (Q : ∀ p, F p →L[ℝ] E p) (region : ∀ p, Set (E p))
     (ρ B C κ A start : ι → ℝ)
-    (hρ : ∀ i, 0 < ρ i) (hB : ∀ i, 0 < B i)
-    (hC : ∀ i, 0 ≤ C i) (hκ : ∀ i, 0 < κ i) (hA : ∀ i, 0 ≤ A i)
+    (hρ : ∀ i, 0 < ρ i) (_hB : ∀ i, 0 < B i)
+    (_hC : ∀ i, 0 ≤ C i) (hκ : ∀ i, 0 < κ i) (_hA : ∀ i, 0 ≤ A i)
     (hregion : ∀ p, closedBall (0 : E p) (ρ (member p)) ⊆ region p)
     (hDQ : ∀ p, (D p).comp (Q p) = ContinuousLinearMap.id ℝ (F p))
     (hQ : ∀ p, ‖Q p‖ ≤ B (member p))
