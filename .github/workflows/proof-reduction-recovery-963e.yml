@@ -6,6 +6,7 @@ on:
     paths:
       - '.github/workflows/proof-reduction-recovery-963e.yml'
       - 'blueprint/evidence/proof-reduction-963e/**'
+      - 'paper/v2_simplified_main/s2_flows_bridgeless_graphs.tex'
 
 permissions:
   contents: read
@@ -18,7 +19,7 @@ jobs:
   validate-render:
     if: github.repository == 'gexahedron/unit-vector-flows-lean'
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: 35
     permissions:
       contents: write
     env:
@@ -32,6 +33,23 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Detect a revised manuscript
+        id: manuscript
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, os
+          from pathlib import Path
+          source=json.loads(Path("blueprint/math-references.json").read_text())["sources"]["manuscript"]
+          changed=hashlib.sha256(Path(source["tex"]).read_bytes()).hexdigest()!=source["texSha256"]
+          with open(os.environ["GITHUB_OUTPUT"], "a") as out:
+              out.write("paper="+str(changed).lower()+"\n")
+          PY
+      - name: Install manuscript typesetting and PDF inspection tools
+        if: steps.manuscript.outputs.paper == 'true'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends texlive-latex-extra texlive-fonts-extra texlive-science
+          python3 -m pip install pymupdf
       - name: Validate exact sources, apply bounded migration and run unchanged builder
         run: python3 blueprint/evidence/proof-reduction-963e/validate_and_publish.py
       - name: Preserve generated graph, source evidence and validation receipt
@@ -46,5 +64,7 @@ jobs:
             blueprint/math-references.json
             blueprint/index.html
             blueprint/dependency_graph.svg
+            paper/v2_simplified_main/s2_flows_bridgeless_graphs.pdf
+            paper/v2_simplified_main/s2_flows_bridgeless_graphs.tex
           if-no-files-found: warn
           retention-days: 30

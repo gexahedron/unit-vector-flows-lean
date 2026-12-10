@@ -1,0 +1,196 @@
+#!/usr/bin/env python3
+"""Build the revised manuscript and recheck all active mathematical references."""
+import hashlib
+import json
+import os
+from pathlib import Path
+import re
+import shutil
+import subprocess
+import tempfile
+import unicodedata
+import fitz
+
+ROOT = Path(__file__).resolve().parents[3]
+D = ROOT / "blueprint/evidence/proof-reduction-963e"
+OUT = D / "paper"
+BASE = "74df9e63a064544001f77276fa7ed9d31d4d10c4"
+TEX = ROOT / "paper/v2_simplified_main/s2_flows_bridgeless_graphs.tex"
+PDF = TEX.with_suffix(".pdf")
+REF = ROOT / "blueprint/math-references.json"
+
+def sha(raw):
+    return hashlib.sha256(raw).hexdigest()
+
+def norm(text):
+    return "".join(c for c in unicodedata.normalize("NFKD", text).casefold() if c.isalnum())
+
+def dump(path, data):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n")
+
+def base_bytes(path):
+    return subprocess.check_output(["git", "show", BASE + ":" + path], cwd=ROOT)
+
+def labels(path):
+    pattern = r"\\newlabel\{([^{}]+)\}\{\{([^{}]*)\}\{(\d+)\}"
+    return {name: {"number": number, "page": int(page)}
+            for name, number, page in re.findall(pattern, path.read_text())
+            if not name.endswith("@cref")}
+
+def compile_tex(tex, directory):
+    directory.mkdir(parents=True, exist_ok=True)
+    command = ["pdflatex", "-interaction=nonstopmode", "-halt-on-error",
+               "-file-line-error", "-output-directory=" + str(directory), str(tex)]
+    outputs = []
+    for attempt in range(3):
+        result = subprocess.run(command, cwd=tex.parent, text=True, capture_output=True)
+        outputs.append(result.stdout)
+        if result.returncode:
+            print(result.stdout[-18000:])
+            print(result.stderr)
+            raise RuntimeError(f"pdflatex failed on pass {attempt + 1}")
+    log = (directory / (tex.stem + ".log")).read_text(errors="replace")
+    forbidden = ["There were undefined references", "There were undefined citations",
+                 "multiply defined", "LaTeX Error:", "Emergency stop"]
+    assert not any(token in log for token in forbidden), "Unresolved final TeX errors/references"
+    return directory / (tex.stem + ".pdf"), directory / (tex.stem + ".aux"), log
+
+def extract(path):
+    with fitz.open(path) as doc:
+        pages = [page.get_text() for page in doc]
+    normalized, bodies = [norm(p) for p in pages], []
+    for number, page in enumerate(pages, 1):
+        lines = page.splitlines()
+        while lines and norm(lines[0]) in {str(number), "aislop", "graphpuzzlesii2"+str(number)}:
+            lines.pop(0)
+        bodies.append(norm("\n".join(lines)))
+    return pages, normalized, bodies
+
+def matches(needle, normalized, bodies):
+    found = [{"page": i, "endPage": i} for i, page in enumerate(normalized, 1) if needle in page]
+    if found:
+        return found
+    return [{"page": i+1, "endPage": i+2} for i in range(len(bodies)-1)
+            if needle in bodies[i]+bodies[i+1]]
+
+def choose(found, expected, identifier):
+    assert found, f"PDF search did not match: {identifier}"
+    ranked = sorted(found, key=lambda x: (abs(x["page"]-expected), x["page"]))
+    if len(ranked)>1:
+        assert abs(ranked[0]["page"]-expected) != abs(ranked[1]["page"]-expected), \
+            f"Ambiguous PDF phrase location: {identifier}: {found}"
+    return ranked[0]
+
+OUT.mkdir(parents=True, exist_ok=True)
+source = json.loads(REF.read_text())
+baseline = json.loads(base_bytes("blueprint/math-references.json"))
+patches = json.loads((D / "paper-reference-patches.json").read_text())
+active_ids = {n["id"] for n in json.loads((ROOT / "blueprint/milestones.json").read_text())["nodes"]}
+assert set(source["nodes"]) == active_ids
+assert set(source["references"]) == set(baseline["references"])
+original_tex = base_bytes("paper/v2_simplified_main/s2_flows_bridgeless_graphs.tex")
+original_pdf = base_bytes("paper/v2_simplified_main/s2_flows_bridgeless_graphs.pdf")
+assert sha(original_tex) == baseline["sources"]["manuscript"]["texSha256"]
+assert sha(original_pdf) == baseline["sources"]["manuscript"]["sha256"]
+assert set(re.findall(rb"\\bibitem(?:\[[^\]]*\])?\{([^}]+)\}", original_tex)) == \
+       set(re.findall(rb"\\bibitem(?:\[[^\]]*\])?\{([^}]+)\}", TEX.read_bytes()))
+for key, patch in patches.get("references", {}).items():
+    assert key in source["references"] and source["references"][key]["source"] == "manuscript"
+    assert set(patch) <= {"search", "location", "note", "texLabel"}
+    source["references"][key].update(patch)
+for key, patch in patches.get("nodes", {}).items():
+    assert key in active_ids and set(patch) <= {"context", "note"}
+    source["nodes"][key].update(patch)
+
+with tempfile.TemporaryDirectory(prefix="proof-paper-963e-") as tmpname:
+    tmp = Path(tmpname)
+    oldtex = tmp / TEX.name
+    oldtex.write_bytes(original_tex)
+    oldpdf = tmp / "original.pdf"
+    oldpdf.write_bytes(original_pdf)
+    _, oldaux, oldlog = compile_tex(oldtex, tmp / "old-build")
+    newpdf, newaux, newlog = compile_tex(TEX, tmp / "new-build")
+    old_labels, new_labels = labels(oldaux), labels(newaux)
+    assert old_labels.keys() <= new_labels.keys(), "An existing manuscript label was removed"
+    old_pages, old_normal, old_bodies = extract(oldpdf)
+    pages, normalized, bodies = extract(newpdf)
+    locations = []
+    for identifier, record in source["references"].items():
+        if record["source"] != "manuscript":
+            assert record == baseline["references"][identifier]
+            continue
+        old = baseline["references"][identifier]
+        label = record.get("texLabel")
+        assert label in new_labels and old.get("texLabel") in old_labels, (identifier, label)
+        old_match = choose(matches(norm(old["search"]), old_normal, old_bodies),
+                           (old["page"]+old["endPage"])/2, identifier+" (old)")
+        assert old["page"] <= old_match["page"] <= old_match["endPage"] <= old["endPage"], identifier
+        expected = old_match["page"] + new_labels[label]["page"] - old_labels[old["texLabel"]]["page"]
+        found = matches(norm(record["search"]), normalized, bodies)
+        match = choose(found, expected, identifier+" (new)")
+        shift = match["page"]-old_match["page"]
+        record["page"] = max(1, old["page"]+shift)
+        record["endPage"] = min(len(pages), max(old["endPage"]+shift, match["endPage"]))
+        assert record["page"] <= match["page"] <= match["endPage"] <= record["endPage"]
+        locations.append({"id": identifier, "search": record["search"], "texLabel": label,
+            "oldLabel": old_labels[old["texLabel"]], "newLabel": new_labels[label],
+            "oldMatch": old_match, "newMatches": found, "selectedMatch": match,
+            "page": record["page"], "endPage": record["endPage"]})
+    assert len(locations) == 88, "Every manuscript reading location must be rechecked"
+    shutil.copyfile(newpdf, PDF)
+    source["sources"]["manuscript"].update({
+        "edition": "Manuscript revised 10 December 2026: raw strip-count operators, local vertex compactification, exact continuation comparisons and same-map recovery deductions",
+        "pages": len(pages), "sha256": sha(PDF.read_bytes()), "texSha256": sha(TEX.read_bytes()),
+    })
+    for name, src in source["sources"].items():
+        if name != "manuscript":
+            assert src == baseline["sources"][name]
+    assert set(source["nodes"]) == active_ids
+    dump(REF, source)
+    preview_labels = [None, "eq:kernel-image", "prop:cone", "eq:test-curve-retract", "thm:intersection", "cor:gauge"]
+    previews = []
+    with fitz.open(PDF) as doc:
+        for index, label in enumerate(preview_labels, 1):
+            page = 1 if label is None else new_labels[label]["page"]
+            name = f"preview-{index:02}.png"
+            doc[page-1].get_pixmap(matrix=fitz.Matrix(1.25, 1.25), alpha=False).save(OUT / name)
+            previews.append({"path": "blueprint/evidence/proof-reduction-963e/paper/"+name,
+                             "page": page, "texLabel": label})
+        long_spans = []
+        for number, page in enumerate(doc, 1):
+            for block in page.get_text("dict")["blocks"]:
+                for line in block.get("lines", []):
+                    for span in line.get("spans", []):
+                        x0,y0,x1,y1=span["bbox"]
+                        if x0 < -1 or y0 < -1 or x1 > page.rect.width+1 or y1 > page.rect.height+1:
+                            long_spans.append({"page": number, "text": span["text"], "bbox": span["bbox"]})
+    def overfull(log):
+        return [float(x) for x in re.findall(r"Overfull \\hbox \(([\d.]+)pt too wide\)", log)]
+    receipt = {
+        "schema": 1, "date": "2026-12-10", "baseline": BASE,
+        "eventCommit": os.environ.get("GITHUB_SHA"), "runId": os.environ.get("GITHUB_RUN_ID"),
+        "exitCode": 0, "engine": "pdflatex", "passesPerEdition": 3,
+        "texSha256": sha(TEX.read_bytes()), "pdfSha256": sha(PDF.read_bytes()),
+        "oldTexSha256": sha(original_tex), "oldPdfSha256": sha(original_pdf),
+        "oldPages": len(old_pages), "pages": len(pages),
+        "oldLabelCount": len(old_labels), "newLabelCount": len(new_labels),
+        "allOldLabelsPreserved": True,
+        "newLabels": sorted(new_labels.keys()-old_labels.keys()),
+        "numberingChanges": {key: {"old": old_labels[key]["number"], "new": new_labels[key]["number"]}
+                            for key in old_labels if old_labels[key]["number"] != new_labels[key]["number"]},
+        "referenceCount": len(source["references"]), "manuscriptSearchCount": len(locations),
+        "allManuscriptSearchesMatched": True, "activeBindings": len(active_ids),
+        "externalSourcesAndReferencesUnchanged": True,
+        "referencePatchSha256": sha((D / "paper-reference-patches.json").read_bytes()),
+        "finalReferencesSha256": sha(REF.read_bytes()),
+        "baselineOverfullBoxesPt": overfull(oldlog), "revisedOverfullBoxesPt": overfull(newlog),
+        "spansOutsidePage": long_spans, "previewPages": previews,
+        "scope": "TeX build, citations/labels, PDF searches and page geometry; mathematical review is separate.",
+    }
+    dump(OUT / "build-provenance.json", receipt)
+    dump(OUT / "reference-reindex-review.json", {"locations": locations, "previewPages": previews})
+    dump(OUT / "extracted-pages.json", pages)
+    (OUT / "final-build.log").write_text(newlog)
+    dump(OUT / "compiled-labels.json", new_labels)
+    print(json.dumps({key: receipt[key] for key in ["exitCode","pages","oldPages","newLabelCount","manuscriptSearchCount","activeBindings","baselineOverfullBoxesPt","revisedOverfullBoxesPt","spansOutsidePage"]}, ensure_ascii=False))

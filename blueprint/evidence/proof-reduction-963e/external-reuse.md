@@ -50,3 +50,17 @@ Use standard terms: finite energy, compactification, broken strip, gluing map, c
 The energy argument is square integrability of the longitudinal derivative plus a quadratic density bound on the compact image. Numerical index identities alone do not prove compactness or finiteness; extraction, no-bubble arguments and convergence remain visible. A comparison from hypothetical Morse spaces to these Floer spaces is extra geometry, so classical Morse proofs guide exposition without removing those obligations.
 
 No external dependency or toolchain upgrade is introduced by this change. External refresh itself contributes zero new retirements. Only the separately reviewed exact deductions and active-graph migration receive reduction credit.
+
+## Further redesign tested: a common ordinary and cylindrical choice
+
+A source audit of the actual OrdinaryStageFamily, EndFamily, false/image end constructions and nativeCylindricalFinalFrame_common_lower rejected a direct identification P(s)=Q(p*)(s,false).
+
+First, the protected ordinary base is the literal vertex product of the selected local datum, and the disjoint final stage has zero Hamiltonian. EndFamily.sameHamiltonian instead fixes every end to one common generic sphere-height Hamiltonian. Being small does not identify these distinct Hamiltonians. False ends at intermediate height stages have useful partial compatibility, but retaining the protected branches leaves the base comparison required.
+
+Second, global transport by the actual sphere-end map also moves the lower vertex brane. The true-end problem fixes that lower brane and moves only the upper brane. A time-dependent transport with those boundary values adds a Hamiltonian term, violating the current EndFamily.sameHamiltonian constraint. The common flow is used downstream to identify lower structures; it is not dispensable bookkeeping.
+
+Third, the prescribed coefficient dictionary has dense range, not a theorem that every independently prescribed stage datum lies exactly in its image. The end regularity theorem intersects residual sets in the existing common Hilbert parameter; it does not force that residual set to meet an additionally constrained diagonal family. A replacement family needs its own original universal-direction realization, permitted support, frozen chord/collar, and weight-order proof. It also still needs the same chosen ordinary versus realized end-chart derivative, index and quotient identification.
+
+The prospective cost is a new coupled-family construction, protected-base/common-flow compatibility or a replacement initial nontriviality argument, and original chart/index/count transport. These overlap existing hard obligations; no entire Open action was shown to disappear. The ordinary and cylindrical choices therefore remain unchanged.
+
+Primary source snapshot: https://github.com/gexahedron/unit-vector-flows-lean/tree/74df9e63a064544001f77276fa7ed9d31d4d10c4 . Exact sources include JainFirst/Unconditional/OrdinaryStage/Interfaces.lean, JainFirst/Unconditional/CylindricalEndData/Interfaces.lean, Construction.lean and Members.lean, and JainFirst/Pairwise/NativeCylindricalEndReferenceData.lean. The earlier blueprint/evidence/cylindrical-end-regularity-decision.md independently records the protected-base and outgoing-brane distinctions.

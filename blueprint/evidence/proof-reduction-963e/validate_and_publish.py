@@ -89,6 +89,10 @@ assert report["allSurvivingNodePositionsAndSizesUnchanged"]
 assert report["panelAreaFramesAndViewportUnchanged"]
 assert not report["promoted"]
 assert report["conditionalHypothesisTextsUnchanged"]
+paper_refs = json.loads((ROOT / "blueprint/math-references.json").read_text())
+paper_tex = ROOT / paper_refs["sources"]["manuscript"]["tex"]
+if sha(paper_tex.read_bytes()) != paper_refs["sources"]["manuscript"]["texSha256"]:
+    run([sys.executable, str(DIR / "build_paper.py")])
 builder_output = run([sys.executable, "blueprint/build.py"])
 graph = json.loads((ROOT / "blueprint/milestones.json").read_text())
 counts = {"nodes": len(graph["nodes"]), **dict(Counter(n["status"] for n in graph["nodes"]))}
@@ -118,6 +122,10 @@ allowed = {
     "blueprint/index.html", "blueprint/dependency_graph.svg",
     "blueprint/archived.html", "blueprint/bundled.html", HISTORY, REPORT, RECEIPT,
 }
+allowed.add("paper/v2_simplified_main/s2_flows_bridgeless_graphs.pdf")
+allowed.update("blueprint/evidence/proof-reduction-963e/paper/" + name for name in
+    ["build-provenance.json", "reference-reindex-review.json", "extracted-pages.json",
+     "final-build.log", "compiled-labels.json"] + [f"preview-{i:02}.png" for i in range(1,7)])
 changed = set(run(["git", "diff", "--name-only"]).splitlines())
 untracked = set(run(["git", "ls-files", "--others", "--exclude-standard"]).splitlines())
 assert (changed | untracked) <= allowed, f"Unexpected paths: {(changed | untracked) - allowed}"
@@ -130,6 +138,6 @@ remote = run(["git", "ls-remote", "--heads", "origin", "refs/heads/" + BRANCH]).
 assert remote == event_sha, "Feature branch moved; preserve artifact without overwriting"
 run(["git", "config", "user.name", "github-actions[bot]"])
 run(["git", "config", "user.email", "41898282+github-actions[bot]@users.noreply.github.com"])
-run(["git", "commit", "-m", "Apply reviewed reduction: 96 to 83 Open, 12 to 10 Conditional"])
+run(["git", "commit", "-m", "Render verified proof reduction and manuscript with checked references"])
 run(["git", "push", "origin", "HEAD:refs/heads/" + BRANCH])
 print(json.dumps({"publishedFeatureCommit": run(["git", "rev-parse", "HEAD"]), "counts": counts}))
