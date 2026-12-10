@@ -14,7 +14,7 @@ open scoped ContDiff ENNReal Manifold Topology
 
 namespace JainFirst.Unconditional.ContinuationPreglueCloseness
 
-open Floer Floer.V4 NativeInterface.V2 Analysis Pairwise
+open Floer Floer.V4 NativeInterface.V2 Analysis _root_.JainFirst.Pairwise
   JainFirst.Pairwise.GraphTrace JainFirst.Pairwise.CylindricalGraphBraneAttachment
   JainFirst.Pairwise.NativeCylindricalGraph JainFirst.Pairwise.NativeCylindricalSelectedComparison
   JainFirst.Unconditional.CylindricalEndData JainFirst.Unconditional.CylindricalAlignedMembers
@@ -71,7 +71,7 @@ theorem movingBreakingConfinement (K : CylFamily) (c : HilbertParameters) (he : 
     MovingBreakingConfinement hQ W s p b K c := by
   have hf : (NativeCylindricalEdgeFirst.edgeForm RD).IsNondegenerate :=
     (cylindricalTraceAmbientForm_isSymplectic.prod (sphereProductForm_isSymplectic RD)).isNondegenerate
-  apply nativeBreakingConfinement_of_originalEnds hf (fun _ ↦ Aret)
+  refine nativeBreakingConfinement_of_originalEnds hf (fun _ ↦ Aret)
     (fun positive ↦ Lret (if positive then chordFinish else chordStart)) (fun _ ↦ Uret)
     (fun _ ↦ Bret) hLLE
     (fun _ ↦ NativeCylindricalSelectedComparison.isCompact_cylindricalCompactPerturbationRegion edge WB)

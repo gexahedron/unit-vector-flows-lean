@@ -40,15 +40,15 @@ full hashes below. All paths are under
 | `TwoLevelControl.lean` | `3c41ecb6da663175fd606908ee397a54a583e557edfa0b79f969b83008bab9a2` |
 | `NativeControl.lean` | `c18c3244cda0d8a658df881ef80db9897ba4f0b51d8869fde3ae6194f4df111f` |
 | `NativeConfinement.lean` | `32bb803e60962fec5a4950c69d8ed91f77d8022266f6d5221436743e26288eec` |
-| `CompactControl.lean` | `720547f926f19659792b5ec2cd17b7429128e218ecce15c1db58e6dedfda7a05` |
-| `MovingControl.lean` | `79285c320a2452e2adfd6fe59da65c63778ab0a68cb04d5bc2cfc3830b0db75c` |
-| `PaperControl.lean` | `577b3a447fa7d5879f29f787839a3453ae77a5d43e58000809548ac749565200` |
+| `CompactControl.lean` | `715103f9d1c956f41b5512a01639ef1d2476a57feeb66d29fb2a85881b313ca2` |
+| `MovingControl.lean` | `b6e806b36284d9a823fd0aa57c9c4caebd3929a04e1f079c8dfd1ea5840f090c` |
+| `PaperControl.lean` | `ddc3dc21b7a3492c3b1895c75775c7609f2c5ae8a37ece788de1d44cf82d340a` |
 | `Windows.lean` | `d90989ccc30c8fddcf414e75b3307afaeaea1e330966555a39a7b84c834e3135` |
 | `PreglueValues.lean` | `85e340a863d9b8596113fd2e22b36997060e80719d0e9ea5976f0e6ed9e84c51` |
 | `NativeComparison.lean` | `490296ebde80751331974ae8216831fc2216e8499f14fb0b5af0e964d753fd16` |
 | `NativeProperty.lean` | `fda9543b25d4ef8d1d59a96279722ddd4d1f16d27cb3855d43d519bf2ea65575` |
-| `Paper.lean` | `7dbcb0c933355b83b5604b8d6211a6075344ccf7cdb77503899c1ef654ae5b89` |
-| `OriginalConvergence.lean` | `5886245a0594eaec89ef8701549dd16643cb5187d91aa26f60f1967df92b111b` |
+| `Paper.lean` | `72cadf8c51dbb435a735bb4af2aab1010e0697954c4dac8088981660a93f2574` |
+| `OriginalConvergence.lean` | `d4a548cb825de34eaf129108646be851a10e693cee6e8bba0b0d41cc6c168926` |
 | `Audit.lean` | `60ec822e96fa67e74639d8fb65302599a27a819df5c06b368cdd4ac617c43b0d` |
 
 After the original inspection, real compiler diagnostics on source
@@ -73,6 +73,28 @@ All native and paper target binders already have `M : Type`; no original
 paper target, selected witness, analytic hypothesis or conclusion changes.
 The table binds both corrected sources. Successful final compiler and
 evidence checks remain pending.
+
+The completed standard run `48488734682/1`, job `148956565714`,
+compiled source `a1a9ec2aa5315e53bcf4d04d9edf26096369bdf2` from topic
+head `6ebf65e5d6761524f9e7d0ca18dfdc70911cae73`. I independently fetched
+its original job log and reviewed the five narrow source repairs that
+followed. In `CompactControl` and `MovingControl`, changing the leading
+`apply nativeBreakingConfinement_of_originalEnds` to `refine` preserves
+the written order and local binder contexts of the same supplied proof
+holes. All arguments and following proof bullets remain byte-identical.
+The ambiguous `Pairwise` opening is qualified as
+`_root_.JainFirst.Pairwise` in `MovingControl`, `PaperControl` and
+`Paper`; no linter is disabled. Both `OriginalConvergence` quotient
+expressions now explicitly name `JainFirst.NativeInterface.V2.stripPoint`.
+I checked its original definition in `StripTopologyCore.lean` and the
+unchanged `NegativeConverges`/`PositiveConverges` clauses: this is exactly
+the original quotient map with the same datum, full chords and supplied
+nonstationary representative. The original `hu` witness is retained.
+All five candidate hashes were independently recomputed from immutable
+pre-repair bytes plus these exact replacements. Their line counts,
+mathematical hypotheses, selected witnesses and intended conclusions are
+unchanged. The table binds the repaired source; fresh current-source
+compiler and final evidence acceptance remain pending.
 
 ## Original contract and exact assumptions
 

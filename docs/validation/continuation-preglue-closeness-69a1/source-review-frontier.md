@@ -196,6 +196,27 @@ separate retained-phase and native-zero readback inputs still supply the
 slice condition and equation-zero condition. No consumer interface mismatch
 was found, and no downstream action or implementation was claimed or changed.
 
+## Compiler-directed name and assembly corrections
+
+The completed current-source compiler run identified a name-resolution error
+in the two `OriginalConvergence` quotient clauses. Explicitly naming
+`JainFirst.NativeInterface.V2.stripPoint` selects the canonical native
+translation-quotient map used by the original signed convergence predicates.
+The original definition in `Floer/StripTopologyCore.lean` and both original
+convergence clauses were independently re-read. This qualification changes no
+representative, hypothesis, conclusion or proof term; it repairs the intended
+name's resolution. The source binding below includes both explicit qualifications;
+all other source bytes are unchanged.
+
+The companion `Paper.lean` edit only qualifies the ambiguous `Pairwise` open
+as `_root_.JainFirst.Pairwise`. Its source SHA-256 is
+`72cadf8c51dbb435a735bb4af2aab1010e0697954c4dac8088981660a93f2574`.
+This is a supplementary binding for a self-authored wrapper, not an independent
+review of that wrapper's proof. The other reviewer separately covers this
+namespace edit and the two `apply`-to-`refine` assembly corrections in the
+compact/moving producers, whose constituent proofs and original data are unchanged.
+All such corrections still require the complete fresh executable gate.
+
 ## Remaining acceptance work
 
 Fresh strict compilation, exhaustive originating-declaration and recursive
@@ -215,4 +236,4 @@ source review must be updated before acceptance.
 | `Windows.lean` | `d90989ccc30c8fddcf414e75b3307afaeaea1e330966555a39a7b84c834e3135` |
 | `PreglueValues.lean` | `85e340a863d9b8596113fd2e22b36997060e80719d0e9ea5976f0e6ed9e84c51` |
 | `NativeComparison.lean` | `490296ebde80751331974ae8216831fc2216e8499f14fb0b5af0e964d753fd16` |
-| `OriginalConvergence.lean` | `5886245a0594eaec89ef8701549dd16643cb5187d91aa26f60f1967df92b111b` |
+| `OriginalConvergence.lean` | `d4a548cb825de34eaf129108646be851a10e693cee6e8bba0b0d41cc6c168926` |

@@ -20,7 +20,7 @@ open scoped ContDiff Manifold Topology
 
 namespace JainFirst.Unconditional.ContinuationPreglueCloseness
 
-open Floer Floer.V4 NativeInterface.V2 Analysis Pairwise
+open Floer Floer.V4 NativeInterface.V2 Analysis _root_.JainFirst.Pairwise
   JainFirst.Unconditional.ContinuationData JainFirst.Unconditional.OrdinaryStage
   JainFirst.Pairwise.NativeCylindricalOriginalEnds JainFirst.Pairwise.CylindricalGraphBraneAttachment
   JainFirst.Pairwise.NativeSelectedContinuationRegularity

@@ -42,7 +42,7 @@ theorem negativeConverges_preglue_closeness
     (b : NegativeBoundary D lower upper input.val output)
     (hb : NegativeConverges w b) :
     ∃ (u : {s : Strip (ends false) b.1 output // s.Nonstationary}) (a : ℕ → ℝ),
-      stripPoint (ends false) b.1 output u = b.2.2 ∧
+      JainFirst.NativeInterface.V2.stripPoint (ends false) b.1 output u = b.2.2 ∧
       Tendsto a atTop atBot ∧
       SmoothReading (I := I) (fun n ↦ (w n).map) (fun _ ↦ 0) b.2.1.map ∧
       SmoothReading (I := I) (fun n ↦ (w n).map) a u.val.map ∧
@@ -68,7 +68,7 @@ theorem positiveConverges_preglue_closeness
     (b : PositiveBoundary D lower upper input output.val)
     (hb : PositiveConverges w b) :
     ∃ (u : {s : Strip (ends true) input b.1 // s.Nonstationary}) (a : ℕ → ℝ),
-      stripPoint (ends true) input b.1 u = b.2.2 ∧
+      JainFirst.NativeInterface.V2.stripPoint (ends true) input b.1 u = b.2.2 ∧
       Tendsto a atTop atTop ∧
       SmoothReading (I := I) (fun n ↦ (w n).map) (fun _ ↦ 0) b.2.1.map ∧
       SmoothReading (I := I) (fun n ↦ (w n).map) a u.val.map ∧

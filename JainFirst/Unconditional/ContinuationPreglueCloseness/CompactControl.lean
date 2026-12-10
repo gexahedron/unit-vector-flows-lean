@@ -67,7 +67,7 @@ theorem compactBreakingConfinement {Pneg Ppos : StripData Ω}
   have hc₁ : IsClosed L₁ := by
     rw [← hru]
     exact (isCompact_range hLagu.isImmersion.contMDiff.continuous).isClosed
-  apply nativeBreakingConfinement_of_originalEnds
+  refine nativeBreakingConfinement_of_originalEnds
     (sphereProductForm_isSymplectic (Dart E)).isNondegenerate
     (fun positive : Bool ↦ if positive then Ppos else Pneg)
     (fun _ ↦ L₀) (fun _ ↦ L₁) (fun _ ↦ (univ : Set X))
