@@ -1,0 +1,95 @@
+--- reviewed-165e-wrapper.py
++++ verify-hosted-ordinary-directional-readable-46732ece-48610611141.py
+@@ -18,19 +18,17 @@
+ import zipfile
+ 
+ HERE = Path(__file__).resolve().parent
+-AUDIT_PARSER_SHA = '534e80a695780434ef6fd9a095f25e2a103279e0db51d73294468a3a2a947680'
+-PRODUCER = 'f1a3ae02f6e4dcfb305caafd8073ac256ea12dfe'
+-WORKFLOW_SHA = '37b5ad2bb4dcab31bec758fcc48c1adf08ae34201af68466e604a68923be8149'
+-RUN = 48608078933  # Fail closed until the actual activated run is independently bound.
++AUDIT_PARSER_SHA = 'ed5aa9032b9c924b269c75df59512f96f7dea8dc329afe75d42c3b5b2e034df5'
++PRODUCER = '9cc0b8fdc336ef2f1fb9dfcfda75a444b07fcf88'
++WORKFLOW_SHA = 'e239be720b29682939079df15c421223186e1d83f3d21cd7a61b6ed2b07a57d5'
++RUN = 48610611141  # Fail closed until the actual activated run is independently bound.
+ ABI = '46bc52e7df9951794fac271d46a5013a'
+ SOURCES = {
+-    "JainFirst.Analysis.RegionalFiberDifferenceFirstJet": "d88e91b404ed82958e8c72fd915095d4afc4273cff6d5661ff37fbfad89aca49",
+-    "JainFirst.Analysis.SpatialCoefficientFirstJetFiberBound": "1e0751ea78578ab1c8b206486b8a015432f3769fc0051fba6d7256151edf79bf",
+-    "JainFirst.Unconditional.ContinuationPreglueResidual.AmbientFirstJet": "c9dba617d139058856c4098c5b18495859ee1018754d0db8eb569c3b84479cfb",
+-    "JainFirst.Unconditional.ContinuationPreglueResidual.AmbientOrdinaryDifference": "269a460507e79d3824b495f7c6957f32de9dea91f5a92dc0b6537cb13cbb826b",
+-    "JainFirst.Pairwise.NativeContinuationPreglueOrdinarySpliceRecovery": "b831b36b0e2e2cf5f5f7a1fd91cf19b297efcd06666b08d3065cf1b1fa98e19a",
+-    "JainFirst.Pairwise.NativeContinuationPreglueOrdinarySpliceCoefficients": "5910d28a21a534e10a919d3e158e282779fa5b8c0dc57920109ab0c99015315e",
+-    "JainFirst.Pairwise.NativeContinuationPreglueOrdinarySpliceAudit": "5e92bea3b5f2ea2ae6be40508074ecdfc3d0ad6a260ed335e75d5974ae7d17aa"
++    "JainFirst.Pairwise.NativeOrdinaryCertifiedReference": "806a31f8c64e4854051ea71d76270bc993c9af9a5fcc11ab144fae2ec58c05d6",
++    "JainFirst.Pairwise.NativeOrdinaryCentredFrameMaps": "3c0434009abc0f53f727557e2ad3ccfbadaafa3212e5eb5c251bbb27e83224fe",
++    "JainFirst.Pairwise.NativeOrdinaryCentredDirectionalConjugacy": "199a82de1cc74b92d7908f143ab996e8387057861eb2785fd6b020a8e68b42b3",
++    "JainFirst.Pairwise.NativeOrdinaryOriginalDirectional": "e8fdd9587e75b9cde62253e4a660b82d248ba8ea7417b7a2354739752ee3a83d",
++    "JainFirst.Pairwise.NativeOrdinaryDirectionalAudit": "019bdd188afd5fcb21d355d5f268d203d49224de4b1bd9885b7f2725ecd84087"
+ }
+ CONTROLS = {
+     "tools/lean/ci.py": "8acf5bb0d143e712ac10061b4020c562c4ace0e749f4c41df753af29580335be",
+@@ -72,27 +70,27 @@
+     parser = argparse.ArgumentParser(description=__doc__)
+     parser.add_argument('--packet', type=Path, default=HERE / f'hosted-run-{RUN}-attempt1')
+     parser.add_argument('--git-repo', type=Path, default=HERE.parent / 'regional-readout-source')
+-    parser.add_argument('--audit-parser', type=Path, default=HERE / 'verify_ordinary_splice_audit_records.py')
++    parser.add_argument('--audit-parser', type=Path, default=HERE / 'verify_ordinary_directional_audit_records.py')
+     args = parser.parse_args()
+     packet, readable = args.packet, args.packet / 'readable'
+     require(sha(args.audit_parser.read_bytes()) == AUDIT_PARSER_SHA, 'Reviewed audit-record parser changed')
+     v = SimpleNamespace(
+-        REVIEWED_SOURCE_COMMIT='9b8af9a39eb3d20359573ffb1cba3d1c86d5a17d',
++        REVIEWED_SOURCE_COMMIT='46732eceae402a6364cb09c32ba4ed234785f704',
+         COMPILER='db7f559d05795e7af52e42bc966c90240a39dcb9712161c54c97afa546e20c00',
+         DRIVERS={p: h for p, h in CONTROLS.items() if p.startswith('tools/') or p.startswith('.github/')},
+         CONFIG={p: h for p, h in CONTROLS.items() if p in ('lean-toolchain', 'lakefile.toml', 'lake-manifest.json')},
+-        MANIFEST='ci/lean/contributions/continuation-ordinary-splice-20261210-6e96.json',
+-        MANIFEST_SHA='99721f7b3eb538c9dc7ea92818f51f209cbad24ca58da9de8ee7850aa19e3662',
+-        OWNER='JainFirst.Analysis.RegionalFiberDifferenceFirstJet',
+-        AUDIT='JainFirst.Pairwise.NativeContinuationPreglueOrdinarySpliceAudit')
++        MANIFEST='ci/lean/contributions/continuation-ordinary-directional-20261210-6e96.json',
++        MANIFEST_SHA='7cbd669513f09ae7a14ce46b5b5dc0d5df94974902d7a3ad722a294a3e79ac39',
++        OWNER='JainFirst.Pairwise.NativeOrdinaryCertifiedReference',
++        AUDIT='JainFirst.Pairwise.NativeOrdinaryDirectionalAudit')
+ 
+     meta = json.loads((packet / 'artifact-api.json').read_bytes())
+-    archive = (packet / f'ordinary-splice-readable-{RUN}-1.zip').read_bytes()
++    archive = (packet / f'ordinary-directional-readable-{RUN}-1.zip').read_bytes()
+     require(len(archive) == meta['size_in_bytes'] and sha(archive) == meta['digest'].removeprefix('sha256:'), 'Original ZIP identity differs')
+-    require(meta['name'] == 'ordinary-splice-readable-1' and meta['workflow_run']['id'] == RUN and meta['workflow_run']['head_sha'] == PRODUCER, 'Wrong artifact producer')
++    require(meta['name'] == 'ordinary-directional-readable-1' and meta['workflow_run']['id'] == RUN and meta['workflow_run']['head_sha'] == PRODUCER, 'Wrong artifact producer')
+     require(meta['workflow_run']['repository_id'] == meta['workflow_run']['head_repository_id'] == 1477884363, 'Wrong artifact repository')
+     index = json.loads((readable / 'index.json').read_bytes())
+-    with zipfile.ZipFile(packet / f'ordinary-splice-readable-{RUN}-1.zip') as z:
++    with zipfile.ZipFile(packet / f'ordinary-directional-readable-{RUN}-1.zip') as z:
+         names = z.namelist()
+         require(len(names) == len(set(names)) and set(names) == set(index['files']) | {'index.json'}, 'ZIP member inventory differs')
+         for item in z.infolist():
+@@ -112,7 +110,7 @@
+     original_api = json.loads((packet / 'run-api.json').read_bytes())
+     runs = [original_api] if original_api.get('id') == RUN else []
+     require(len(runs) == 1 and runs[0]['head_sha'] == PRODUCER and runs[0]['run_attempt'] == 1 and runs[0]['event'] == 'push', 'Original API producer disagrees')
+-    require(runs[0]['path'] == '.github/workflows/residual-reader-reviewed-cache-6e96.yml' and runs[0]['head_branch'] == 'validation/continuation-ordinary-recovery5-6e96', 'Wrong workflow or branch')
++    require(runs[0]['path'] == '.github/workflows/original-ordinary-directional-reviewed-cache-6e96.yml' and runs[0]['head_branch'] == 'validation/continuation-original-directional-6e96', 'Wrong workflow or branch')
+     expected_sources = SOURCES
+     audit = v.AUDIT
+     pins = {**v.DRIVERS, **v.CONFIG, v.MANIFEST: v.MANIFEST_SHA,
+@@ -131,7 +129,7 @@
+     require(summary['plan'] == plan and plan['source_commit'] == v.REVIEWED_SOURCE_COMMIT and
+         plan['roots'] == sorted(expected_sources) and plan['audits'] == [audit] and plan['source_sha256'] == expected_sources and
+         plan['action'] == manifest['action'] and plan['whole_project'] is False, 'Plan/source scope differs')
+-    require(plan['base'] == plan['comparison_base'] == 'ffa077e603dbd4ffe7b4b7f7c1b2534bd697c8a7', 'Reviewed comparison base differs')
++    require(plan['base'] == plan['comparison_base'] == '823065e09d10b0251c770b0f399ce9424fd15f50', 'Reviewed comparison base differs')
+     require(summary['status'] == 'strict-roots-passed-review-required' and summary['exit_code'] == 0, 'Fresh gate did not pass')
+     require(summary['identity']['compiler_sha256'] == v.COMPILER and summary['identity']['configuration'] == v.CONFIG and
+         summary['identity']['platform'] == 'Linux' and summary['identity']['architecture'] == 'x86_64', 'Compiler/config identity differs')
+@@ -194,7 +192,7 @@
+         '--audit-source', str(audit_source), '--log', str(audit_log)],
+         env={**os.environ, 'PYTHONDONTWRITEBYTECODE': '1'}))
+     require(actual['status'] == 'PASS-audit-record-consistency', 'Audit record parser did not pass')
+-    print(json.dumps({'schema': 'ordinary-splice-hosted-readable-review/v1',
++    print(json.dumps({'schema': 'ordinary-directional-hosted-readable-review/v1',
+         'status': 'PASS-readable-receipt-and-audit-record-consistency-mathematical-review-required',
+         'producer_commit': PRODUCER, 'run_id': RUN, 'attempt': 1, 'source_commit': v.REVIEWED_SOURCE_COMMIT,
+         'source_sha256': expected_sources, 'artifact_id': meta['id'], 'artifact_zip_sha256': sha(archive),
