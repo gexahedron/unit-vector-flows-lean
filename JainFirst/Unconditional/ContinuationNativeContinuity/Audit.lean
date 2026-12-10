@@ -7,6 +7,7 @@ public import JainFirst.Unconditional.ContinuationNativeContinuity.Paper
 public import JainFirst.Unconditional.ContinuationNativeContinuity.EquationAdapter
 public import JainFirst.Unconditional.ContinuationNativeContinuity.RetainedAdapter
 public import JainFirst.Unconditional.ContinuationNativeContinuity.PaperAdapter
+public import JainFirst.Unconditional.ContinuationNativeContinuity.CoherentAdapter
 import all JainFirst.Unconditional.ContinuationNativeContinuity.Core
 import all JainFirst.Unconditional.ContinuationNativeContinuity.Interfaces
 import all JainFirst.Unconditional.ContinuationNativeContinuity.Families
@@ -14,6 +15,7 @@ import all JainFirst.Unconditional.ContinuationNativeContinuity.Paper
 import all JainFirst.Unconditional.ContinuationNativeContinuity.EquationAdapter
 import all JainFirst.Unconditional.ContinuationNativeContinuity.RetainedAdapter
 import all JainFirst.Unconditional.ContinuationNativeContinuity.PaperAdapter
+import all JainFirst.Unconditional.ContinuationNativeContinuity.CoherentAdapter
 import Lean
 
 /-! Exhaustive actual-origin, complete-public-type, contract-definition and
@@ -35,7 +37,8 @@ run_cmd do
     `JainFirst.Unconditional.ContinuationNativeContinuity.Paper,
     `JainFirst.Unconditional.ContinuationNativeContinuity.EquationAdapter,
     `JainFirst.Unconditional.ContinuationNativeContinuity.RetainedAdapter,
-    `JainFirst.Unconditional.ContinuationNativeContinuity.PaperAdapter]
+    `JainFirst.Unconditional.ContinuationNativeContinuity.PaperAdapter,
+    `JainFirst.Unconditional.ContinuationNativeContinuity.CoherentAdapter]
   let required : Array (Name × Name × String) := #[
     (`JainFirst.Unconditional.ContinuationNativeContinuity.continuous_of_local_regional_coordinates, `JainFirst.Unconditional.ContinuationNativeContinuity.Core, "theorem"),
     (`JainFirst.Unconditional.ContinuationNativeContinuity.GaugeRegion, `JainFirst.Unconditional.ContinuationNativeContinuity.Interfaces, "definition"),
@@ -59,8 +62,11 @@ run_cmd do
     (`JainFirst.Unconditional.ContinuationNativeContinuity.compactRecoveryContinuity, `JainFirst.Unconditional.ContinuationNativeContinuity.RetainedAdapter, "theorem"),
     (`JainFirst.Unconditional.ContinuationNativeContinuity.movingRecoveryContinuity, `JainFirst.Unconditional.ContinuationNativeContinuity.RetainedAdapter, "theorem"),
     (`JainFirst.Unconditional.ContinuationNativeContinuity.paperRecoveryContinuity, `JainFirst.Unconditional.ContinuationNativeContinuity.PaperAdapter, "theorem"),
-    (`JainFirst.Unconditional.ContinuationNativeContinuity.continuousRetainedPaperRecoveryContinuity, `JainFirst.Unconditional.ContinuationNativeContinuity.PaperAdapter, "theorem")]
-  unless owners.size == 7 && required.size == 23 do
+    (`JainFirst.Unconditional.ContinuationNativeContinuity.continuousRetainedPaperRecoveryContinuity, `JainFirst.Unconditional.ContinuationNativeContinuity.PaperAdapter, "theorem"),
+    (`JainFirst.Unconditional.ContinuationNativeContinuity.continuousAt_carriedState_of_phaseNeighbourhood, `JainFirst.Unconditional.ContinuationNativeContinuity.CoherentAdapter, "theorem"),
+    (`JainFirst.Unconditional.ContinuationNativeContinuity.correctionAt_mem_original_region, `JainFirst.Unconditional.ContinuationNativeContinuity.CoherentAdapter, "theorem"),
+    (`JainFirst.Unconditional.ContinuationNativeContinuity.continuous_nativeMap_of_coherentCorrections, `JainFirst.Unconditional.ContinuationNativeContinuity.CoherentAdapter, "theorem")]
+  unless owners.size == 8 && required.size == 26 do
     throwError "Continuation native-continuity implementation/public-head inventory changed"
   let contractDefinitions : Array Name := #[
     `JainFirst.Unconditional.ContinuationNativeContinuity.GaugeRegion,
