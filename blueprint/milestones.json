@@ -568,6 +568,14 @@
       "gluing-convergence--physical-jets": [
         "gluing-convergence--trine-coherent-physical-jets",
         "gluing-convergence--stage-coherent-physical-jets"
+      ],
+      "proper-ray-topology": [
+        "generic-topology--compact-path-arcs",
+        "generic-topology--escape-from-unique-limits",
+        "generic-topology--proper-ray"
+      ],
+      "raw-disc-forward-convergence": [
+        "collar-coverage--disc-raw-full-convergence"
       ]
     },
     "proofRoot": "target",
@@ -962,6 +970,58 @@
       "statusPromotions": [],
       "taggedBoundaryCorrespondenceAndDiscClassAdditionRemainOpen": true,
       "freshCompilationOrNewTheoremAcceptanceClaimed": false,
+      "canonicalApplySupported": false
+    },
+    "properRayNativeSimplification20261210": {
+      "baseline": "82ac107abaf37ef4eb8740863f12d5bd90cf1bfd",
+      "branchReportedByRoot": "codex/proper-ray-native-simplification-20261210",
+      "proposalSha256": "f24de774827ff4a8c4404e811ebe9b2d7bb1ae576adc4a375243e77d138cacaa",
+      "independentReviewSha256": "db6a0afce117234c1d09462c7c66c6198569c993ef518ecbf36406c5b4e17718",
+      "history": "blueprint/atomic/history/proper-ray-native-simplification-20261210-before.json",
+      "retiredOpen": [
+        "collar-coverage--disc-collar-full-convergence",
+        "collar-coverage--disc-injectivity",
+        "collar-coverage--disc-local-fullness",
+        "continuation-homotopies--end-breaking-injectivity",
+        "continuation-homotopies--end-breaking-local-fullness",
+        "continuation-maps--breaking-injectivity",
+        "continuation-maps--breaking-local-fullness"
+      ],
+      "newOpen": [
+        "generic-topology--compact-path-arcs",
+        "generic-topology--escape-from-unique-limits",
+        "generic-topology--proper-ray",
+        "collar-coverage--disc-raw-full-convergence"
+      ],
+      "changedSurvivingNodes": [
+        "capped-weights--continuation-parameter-class-addition",
+        "collar-coverage--disc-collar",
+        "collar-coverage--disc-coverage",
+        "collar-coverage--parameter-full-convergence",
+        "continuation-homotopies--end-breaking-collar",
+        "continuation-homotopies--end-breaking-coverage",
+        "continuation-maps--breaking-collar",
+        "continuation-maps--breaking-coverage"
+      ],
+      "newLegacyChildren": {
+        "collar-coverage": [
+          "generic-topology--compact-path-arcs",
+          "generic-topology--escape-from-unique-limits",
+          "generic-topology--proper-ray",
+          "collar-coverage--disc-raw-full-convergence"
+        ]
+      },
+      "newAliases": {
+        "proper-ray-topology": [
+          "generic-topology--compact-path-arcs",
+          "generic-topology--escape-from-unique-limits",
+          "generic-topology--proper-ray"
+        ],
+        "raw-disc-forward-convergence": [
+          "collar-coverage--disc-raw-full-convergence"
+        ]
+      },
+      "newTheoremOrCompilerAcceptance": false,
       "canonicalApplySupported": false
     }
   },
@@ -4179,60 +4239,70 @@
       "group": "Nonlinear gluing",
       "paper": "foundations",
       "paperLabel": "Analytic foundations",
-      "id": "collar-coverage--disc-injectivity",
-      "title": "Prove injectivity of the disc gluing in the scale",
-      "statement": "For every required pair Q and every face of its complete face carrier there is a scale ε_inj > 0, below the threshold of C and of collar-coverage--disc-class-addition, such that for all 0 < ε, ε' < ε_inj, if the native recoveries g_ε and g_ε' have the same class in the native translation quotient of nonstationary strips of Q from z to z, then ε = ε'.",
+      "id": "collar-coverage--disc-raw-full-convergence",
+      "title": "Converge raw disc recoveries",
+      "statement": "For every required Q and each face f of its SAME complete minimal-disc carrier, retain the original chosen coherent correction C, node, marked disc representative and original physical scale epsilon. For every sequence epsilon_m>0 tending to zero within the existing common correction/class-addition range, the native configurations of the literal raw recoveries g_f,epsilon_m FullConverge to the assigned full stationary-bubble building of that SAME face: its stationary strip at x with its original disc attached at x(0) or x(1) according to its original boundary label. This is a raw-family assertion before constructing any quotient collar; no collar parameter or positive-scale embedding is assumed.",
       "needs": [
-        "collar-coverage--disc-class-addition",
+        "ordinary-low-dimensional-compactification--disc-face-buildings",
+        "ordinary-low-dimensional-compactification--disc-gauge-clauses",
+        "ordinary-low-dimensional-compactification--disc-vertex-map-clauses",
+        "equation-convergence--punctured-level-clauses",
         "collar-coverage--disc-physical-jets",
+        "collar-coverage--disc-class-addition",
         "face-pregluing--disc-coherent-finite-energy"
       ],
       "files": [
-        "JainFirst/Floer/StripCore.lean",
-        "JainFirst/Pairwise/NativeOrdinaryCoherentCollar.lean",
-        "JainFirst/Unconditional/ContinuationCentralEquationPassage/ChargedEndpointExtraction.lean",
+        "JainFirst/Native/NativeDiscFacePreglueOrdinary.lean",
+        "JainFirst/Native/NativeDiscFacePreglueConvergence.lean",
+        "JainFirst/NativeInterface/V2/Boundary.lean",
         "JainFirst/Pairwise/MixedStageSelectedEnergyDegree.lean",
         "JainFirst/Pairwise/NativeSelectedStageEnergyDegree.lean",
         "JainFirst/Unconditional/DiscFaceIndex/ClassIndexTwo.lean",
         "JainFirst/Unconditional/DiscFaceIndex/SmoothingTrineIndex.lean",
-        "JainFirst/Unconditional/DiscFiniteEnergy/Consumer.lean"
+        "JainFirst/Unconditional/OrderedLevels/Nondegenerate.lean",
+        "JainFirst/Floer/HamiltonianStationaryStripCore.lean"
       ],
-      "evidence": "Open. stripTranslation in JainFirst/Floer/StripCore.lean is the actual equivalence relation. The broken-strip hypothesis hInjective used by exists_collarFamily in JainFirst/Pairwise/NativeOrdinaryCoherentCollar.lean illustrates the distinct required conclusion. Neither C0 smoothing nor Newton uniqueness proves scale injectivity; the disc argument on the retained maps remains required. Direct corollary substitutions retain the same witnesses and all unfinished native producers; see blueprint/evidence/native-proof-simplification-20261210/mathematics.md. Native StripModuli membership uses the unchanged same-family finite-energy action; class-addition and local jet conclusions use the same maps.",
-      "assumptions": "Use the same C, W and retained physical normalization of face-pregluing--disc-slice-inverse. Compare the original translation classes of the actual recovered strips. Prove that equality of those classes forces equality of the gluing scales; do not identify this with uniqueness in one fixed source slice. No particular dilation readout or scale-independent covector formula is prescribed. Form the original nonstationary subtype by the pointwise energy 2*pi consequence of that same class identity and native_tail_nonstationary_of_energy_pos; this introduces no smaller common scale."
+      "evidence": "Open same-C full-building assembly on ORIGINAL physical epsilon-sequences. Assemble the unchanged corrected-map physical jets, shared domain/landing/node/end gauges, root/disc-window equation clauses, exact total energy and eventual original class into ParametrizedConverges, hence FullConverges. Preglue C0 convergence alone is insufficient. The physical-jet and class/energy producers remain explicit; no new geometry, selector or source acceptance is claimed. This is a NEW one-for-one replacement action for the archived postcollar producer, with a different raw input contract. The old postcollar conclusion follows downstream by the cofinal readback, not by using that conclusion to construct this raw limit.",
+      "assumptions": "Same initial retained data, native geometry, correction C, scales, full chords, stationary principal, physical disc, node assignment and source/domain gauges as original disc smoothing. All fixed source/gauge/punctured equation clauses, raw corrected-map jets, exact energy and original class are inputs. Do not select any replacement disc/map/family/parameterization. No native quotient coverage, collar/open-embedding construction or compactification is a premise."
     },
     {
+      "id": "generic-topology--proper-ray",
+      "title": "Extract a proper native ray with exact cofinal tails",
+      "statement": "For continuous c:[0,infinity)->Y, Y Hausdorff and locally homeomorphic to open real subsets, assume c eventually leaves every compact. Construct a continuous injective proper gamma:[0,infinity)->Y and old times t_n with t_(n+1)>=t_n+1 such that gamma((n,infinity))=c((t_n,infinity)) for every integer n>=0; its positive ray is an open embedding. One may choose pointwise theta with gamma(r)=c(theta(r)), theta(n)=t_n and theta(r) in [t_n,t_n+1] when n<r<n+1. Hence theta is bounded on bounded new prefixes, tends to infinity at infinity, and for arbitrary sequences r_j, r_j tends to infinity iff theta(r_j) does.",
       "status": "open",
-      "legacyId": "collar-coverage",
-      "group": "Nonlinear gluing",
-      "paper": "foundations",
-      "paperLabel": "Analytic foundations",
-      "id": "collar-coverage--disc-local-fullness",
-      "title": "Make the disc gluing locally full in the native quotient",
-      "statement": "For every required pair and face, after one common restriction below the correction, injectivity and class-addition thresholds, every open parameter interval J containing epsilon has recovered translation classes containing a neighbourhood of the class of g_epsilon in the original native quotient.",
       "needs": [
-        "collar-coverage--disc-injectivity",
-        "mixed-regularity--native-quotient-coverage",
-        "mixed-regularity--base-native-quotient-coverage",
-        "varying-vertex-data--native-quotient-coverage"
+        "generic-topology--compact-path-arcs"
       ],
       "files": [
-        "JainFirst/Analysis/NativeCurveLocalFullness.lean",
-        "JainFirst/Floer/StripCore.lean",
-        "JainFirst/Unconditional/DiscFaceIndex/SmoothingBaseIndex.lean",
-        "JainFirst/Unconditional/DiscFaceIndex/SmoothingTrineIndex.lean",
-        "JainFirst/Unconditional/DiscScaleFrames/LocalChart.lean",
-        "JainFirst/Unconditional/DiscScaleFrames/Main.lean"
+        "JainFirst/Unconditional/Gluing/CollarGluing.lean",
+        "JainFirst/Analysis/NativeCurveLocalFullness.lean"
       ],
-      "evidence": "Open. Formed with the native translation quotient (stripTranslation, JainFirst/Floer/StripCore.lean). Available: the generic local-fullness engine isOpenEmbedding_of_realCoordinates (JainFirst/Analysis/NativeCurveLocalFullness.lean) used by the broken-strip lanes, and the native quotient charts of the three coverage actions. The selected-family local-fullness application and its actual native real-coordinate readback remain Open, retaining scale injectivity. The discarded separate index obligation is a pointwise consequence of the same disc-class-addition identity below its existing common threshold, with the original packet, delta, supplied base charts and relative law retained. No re-selection or additional scale restriction is used. See blueprint/evidence/open-obligation-reduction-20261210/mathematical-reconstruction.md. Energy2pi and nonstationarity also hold at that exact class-addition threshold, so there is no separate nonstationarity restriction. The native-map continuity of this same C is the direct accepted DiscScaleFrameFamily.map_continuous readback on its regional zeros in the retained local source identifications, with the original compactified maps and full ends. The theorem uses actual region membership, not an auxiliary common source-ball premise. No new W, frame, correction state, node assignment, parameterization or datum is selected. See blueprint/evidence/native-proof-simplification-round2-20261210/mathematics.md.",
-      "assumptions": "Use exactly the same recovered C and the original quotient charts: mixed-regularity--native-quotient-coverage for nonempty stages, mixed-regularity--base-native-quotient-coverage at the base, and varying-vertex-data--native-quotient-coverage for S. The scale restriction retains all witnesses. This is local openness at positive scales, not coverage of arbitrary disc-convergent sequences or convergence at the missing endpoint."
+      "assumptions": "All compactness/closed-image arguments are in the stated Hausdorff locally-real target (or its corresponding open native locus), before any desired collar compactification. Theta need not be continuous/smooth. No eventual injection of the old c, physical inverse, decay rate in the new parameter, class addition or coverage is concluded.",
+      "evidence": "Open exact-tail construction from compact path arcs, last old visits, locally-real arc barriers and locally finite concatenation. Properness, exact tails and pointwise readback describe the SAME ray construction. All THREE generic actions remain separately charged Open.",
+      "legacyId": "collar-coverage",
+      "group": "Ordinary strips and minimal discs",
+      "paper": "s3",
+      "paperLabel": "§3"
     },
     {
       "id": "collar-coverage--disc-collar",
-      "title": "Construct minimal-disc quotient collars",
-      "statement": "Construct a homeomorphic collar in the original native quotient for each required marked minimal-disc face, using the same chosen native disc correction maps.",
+      "title": "Construct cofinal native minimal-disc class-fibre collars",
+      "statement": "For every required ordinary stage, including the empty stage, and the same retained local datum S, and every face f of its complete tagged minimal-disc carrier, construct an actual BrokenEndAcceptance.ClassFibreCollar in the original D_Q.OneDimensionalPolygons class-B stratum, whose chart is an open embedded cofinal ray inside the image of the SAME raw corrections g_f,epsilon below the existing common class-addition and correction threshold. Write epsilon=epsilon0/(t+1), t>=0. For the new ray gamma_f(r), choose a pointwise old time theta_f(r) with gamma_f(r)=[g_f,epsilon0/(theta_f(r)+1)] in the ORIGINAL strip-translation quotient; choose that literal correction as its representative, retaining its original node, marked disc, source normalization, full chords, equation, energy, class and weight. Every sufficiently small old physical-scale tail contains a new ray tail and every new ray tail contains a further old small-scale tail. The reciprocal is taken in the NEW ray coordinate; epsilon remains the original physical scale. The readback is a pointwise old-time selector theta(r), bounded above on every bounded new-ray prefix and tending to infinity with r. For arbitrary sequences r_j, r_j tends to infinity if and only if theta(r_j) does. No continuity of theta or smoothness of the physical representatives in r is asserted. Physical derivatives and quantitative estimates are evaluated only in original source variables and at the original physical parameter theta(r).",
       "status": "open",
       "needs": [
-        "collar-coverage--disc-local-fullness"
+        "collar-coverage--disc-class-addition",
+        "collar-coverage--disc-physical-jets",
+        "face-pregluing--disc-coherent-finite-energy",
+        "mixed-regularity--native-quotient-coverage",
+        "mixed-regularity--base-native-quotient-coverage",
+        "varying-vertex-data--native-quotient-coverage",
+        "collar-coverage--disc-raw-full-convergence",
+        "ordinary-low-dimensional-compactification--boundary-interior-identity",
+        "ordinary-low-dimensional-compactification--boundary-interior-charts",
+        "ordinary-low-dimensional-compactification--limit-uniqueness",
+        "face-pregluing--disc-scale-continuous-frames",
+        "generic-topology--proper-ray",
+        "generic-topology--escape-from-unique-limits"
       ],
       "files": [
         "JainFirst/NativeInterface/V2/Gluing.lean",
@@ -4242,14 +4312,16 @@
         "JainFirst/Pairwise/NativeSelectedStageEnergyDegree.lean",
         "JainFirst/Unconditional/DiscFaceIndex/ClassIndexTwo.lean",
         "JainFirst/Unconditional/OrderedLevels/Nondegenerate.lean",
-        "JainFirst/Floer/HamiltonianStationaryStripCore.lean"
+        "JainFirst/Floer/HamiltonianStationaryStripCore.lean",
+        "JainFirst/Unconditional/BrokenEndAcceptance/FibreCollar.lean",
+        "JainFirst/Unconditional/NativeInteriorCharts/ConsumerD032.lean"
       ],
-      "evidence": "Open construction of the same actual native disc curve as a homeomorphic collar in the original quotient. Its genuine continuity, quotient injectivity and local fullness remain the existing required inputs. The original disc class already gives full index two, energy2pi and nonstationarity at the same common class-addition threshold, retaining the original packet, admissible weight and supplied base charts. The exact conversion of the current local-fullness statement to an open embedding remains part of this action; no uncompiled topological adapter is counted as a completed reduction. The generic ClassFibreCollar.ofStrip transport is already available once that collar is supplied. Full physical native convergence, quantitative disc coverage and the class-preserving counted-end/multiplicity equivalence remain separate. No extra polygon SobolevRealization is required.",
+      "evidence": "Open native application, not an accepted proper-ray implementation. Original disc class gives full index two, energy2pi and nonstationarity at the same class-addition threshold. Accepted same-C DiscScaleFrameFamily.map_continuous on regional zeros/source identifications already gives positive-scale continuity; no new continuity action is needed. Original proper/base/local-S native charts give local real coordinates. Accepted one-level interior identity and nativeConv uniqueness give sequential uniqueness, hence T2 in this first-countable stratum, and exclude simultaneous native interior and raw designated disc limits. The raw face limit remains the NEW separately charged Open action collar-coverage--disc-raw-full-convergence. All quantitative coverage, raw physical jets, weights/classes and multiplicity-sensitive tagged ends remain their existing obligations. Directly assemble the existing ClassFibreCollar record on its actual OneDimensionalPolygons B stratum: transport the ray chart through accepted ConsumerD032/boundary-interior-charts, choose the literal old strips/configurations pointwise, and supply native_strip by unary readback and native_moduliPoint/chart_transport by the same-point quotient identities. Do not invoke ofStrip automatically: it asks for an open embedding into FULL StripModuli, while this ray is open only in the fixed-class/full-index-two stratum. No ambient openness, physical-scale inverse, new correction family or continuous representative choice is claimed.",
       "legacyId": "collar-coverage",
       "group": "Nonlinear gluing",
       "paper": "foundations",
       "paperLabel": "Analytic foundations",
-      "assumptions": "Q is the fixed local trine datum S or an ordinary stage P(s), with its original datum, positive weight, full carriers and chosen corrections."
+      "assumptions": "Keep the same Q=P(s), every stage and empty stage included, or the same selected S; one initial F/aL/rate/delta/P/S/shared Qbase and original packet; the same coherent C, scale frames, chosen nodes, physical representatives and full finite tagged carrier. Only the original common threshold may decrease. Work in the exact class-B nonstationary full-index-two stratum and its original subspace topology using the accepted interior identification. No openness in the FULL StripModuli is assumed. T2 is derived there from first countability plus accepted same-native-sequence uniqueness; no blanket ambient quotient Hausdorffness is assumed."
     },
     {
       "status": "proved",
@@ -4476,7 +4548,7 @@
       "files": [
         "JainFirst/NativeInterface/V2/Gluing.lean"
       ],
-      "evidence": "Unmet obligation in the original record; supporting references do not establish this claim. Native convergence, the assembled sliced-coordinate conclusion and value uniqueness identify every sufficiently close strip with the same correction family and hence its disc collar; normalization, global closeness, reverse traces and weighted membership are explicit upstream obligations. The arbitrary positive scale bound is the same quantitative clause formerly stated in the parameter-limit action, supplied by the existing retained normalized scales tending to zero and value-uniqueness. This action remains Open for those actual geometric producers; the abstract convergence of an injective collar parameter is an existing theorem.",
+      "evidence": "Unmet obligation in the original record; supporting references do not establish this claim. Native convergence, the assembled sliced-coordinate conclusion and value uniqueness identify every sufficiently close strip with the same correction family and hence its disc collar; normalization, global closeness, reverse traces and weighted membership are explicit upstream obligations. The arbitrary positive scale bound is the same quantitative clause formerly stated in the parameter-limit action, supplied by the existing retained normalized scales tending to zero and value-uniqueness. This action remains Open for those actual geometric producers; the abstract convergence of an injective collar parameter is an existing theorem. The arbitrary positive bound remains a bound on ORIGINAL physical epsilon, with the original normalized source coordinates and literal C. Pointwise prefix-bounded/cofinal theta gives the exact equivalence between approaching the NEW collar endpoint and physical epsilon tending to zero. Quantitative same-family coordinates and value uniqueness still supply every approaching sequence below every scale bound; one image inclusion is insufficient.",
       "legacyId": "collar-coverage",
       "group": "Nonlinear gluing",
       "paper": "foundations",
@@ -14069,47 +14141,20 @@
       "assumptions": "Finite graph G with incidence enumeration φ, the fixed edge and the trace radius ϱ ∈ (0, 1/8); every proper stage s (edge ∉ s, the base stage ∅ included — one statement covers all of them, the published objects being the same retainedData hQ W p s b at every such stage, so there is no separate base-stage child); the retained cylindrical witnesses of cylindrical-test-curves--all-strip-regularity (height a, end paths Q(p*), families F(p*, s), member selections) and the selected member A = A*_s = F(p*, s)(b*_s) with its complete chord carriers over both test curves; the two selected moving comparison members K₁ and K₂ at A of continuation-regularity (members of the two opposite comparison families of cylindrical-test-curves--selected-comparison-endpoints, occupying the left and right windows of the round trip); the relative homotopy family H_{τ,c} of continuation-analysis--parameter-data (τ ≥ 0 the neck, c the relative parameter; H_{0,c} = ofStripData A for every c, and for τ ≥ 1 the two windows carry K₁ and K₂ at their selected parameters shifted by relativeScale(τ)·c), with its round-trip lower track and the fixed upper brane; the retained continuation weight δ of continuation-analysis--common-weight. The one relative parameter c* of continuation-analysis--parameter-regularity is used throughout, H_τ = H_{τ,c*}; the round trip is the one based at the test curve whose complex is the triangular complex (the homotopy of continuation-homotopies). An end-breaking configuration e = (v, w, τ₀) consists of τ₀ ∈ (0, ∞), a native solution w of H_{τ₀} of fixed-τ index −1 at the weight δ — isolated in the parametric moduli, its state-plus-τ derivative being onto (continuation-analysis--parameter-regularity) and of index zero, hence invertible — and a nonstationary autonomous strip v of A of index one (one fixed representative of its translation class), attached at the output end or at the input end of w along their common complete chord of A; one statement covers both ends. The set of end-breaking configurations is finite (continuation-homotopies--homotopy-count-finiteness and the finite index-one translation quotients of A, end-blocks). The unknowns are the state and the homotopy parameter τ near τ₀ (τ is not fixed by the configuration); the translation of v is the neck R, normalized by one physical phase of v (a one-phase slice); w carries no phase. C is the coherent end-breaking correction family of continuation-homotopies--end-breaking-coherent-corrections (one choice, made once, of common constants, a threshold N and, for every configuration e and every R ≥ N, the inverse and the zero (x_{e,R}, σ_{e,R})); τ_{e,R} = τ₀ + σ_{e,R} and g_{e,R} is the restored map of x_{e,R}. Only convergence is asserted. Nothing is reselected: no endpoint, chord path, member, comparison family, relative parameter, weight or coefficient. "
     },
     {
+      "id": "generic-topology--escape-from-unique-limits",
+      "title": "Escape compacts from excluded native sequential limits",
+      "statement": "For a first-countable X and any c:[0,infinity)->X, if for every sequence t_n tending to infinity no subsequence c(t_(phi(n))) with strictly increasing phi:Nat->Nat converges to any x in X in its given topology, then c eventually leaves every compact subset of X.",
       "status": "open",
-      "legacyId": "continuation-homotopies",
-      "group": "Replacing one edge",
-      "paper": "s31",
-      "paperLabel": "§3.1",
-      "id": "continuation-homotopies--end-breaking-injectivity",
-      "title": "Prove injectivity of the end-breaking gluing in the neck",
-      "statement": "For every end-breaking configuration e there is N_e ≥ N such that for R, R′ ≥ N_e, if (τ_{e,R}, g_{e,R}) = (τ_{e,R′}, g_{e,R′}) then R = R′.",
-      "needs": [
-        "continuation-homotopies--end-breaking-coherent-corrections",
-        "continuation-homotopies--end-breaking-phase-slice",
-        "continuation-homotopies--end-breaking-smooth-recovery",
-        "continuation-homotopies--end-breaking-physical-jets"
-      ],
+      "needs": [],
       "files": [
-        "JainFirst/Floer/ContinuationCore.lean"
+        "JainFirst/Unconditional/Gluing/CollarAssembly.lean"
       ],
-      "evidence": "Open. The family H_{τ,c} is the Open action continuation-analysis--parameter-data (held by another session); its published candidate is NativeRelativeContinuationMoving.translatedData (JainFirst/Pairwise/NativeRelativeContinuationMovingRelative.lean) with the track lowerTrack (JainFirst/Pairwise/NativeRelativeContinuationMovingTracks.lean). The ordinary-stage version is gluing-uniqueness.",
-      "assumptions": "Finite graph G with incidence enumeration φ, the fixed edge and the trace radius ϱ ∈ (0, 1/8); every proper stage s (edge ∉ s, the base stage ∅ included — one statement covers all of them, the published objects being the same retainedData hQ W p s b at every such stage, so there is no separate base-stage child); the retained cylindrical witnesses of cylindrical-test-curves--all-strip-regularity (height a, end paths Q(p*), families F(p*, s), member selections) and the selected member A = A*_s = F(p*, s)(b*_s) with its complete chord carriers over both test curves; the two selected moving comparison members K₁ and K₂ at A of continuation-regularity (members of the two opposite comparison families of cylindrical-test-curves--selected-comparison-endpoints, occupying the left and right windows of the round trip); the relative homotopy family H_{τ,c} of continuation-analysis--parameter-data (τ ≥ 0 the neck, c the relative parameter; H_{0,c} = ofStripData A for every c, and for τ ≥ 1 the two windows carry K₁ and K₂ at their selected parameters shifted by relativeScale(τ)·c), with its round-trip lower track and the fixed upper brane; the retained continuation weight δ of continuation-analysis--common-weight. The one relative parameter c* of continuation-analysis--parameter-regularity is used throughout, H_τ = H_{τ,c*}; the round trip is the one based at the test curve whose complex is the triangular complex (the homotopy of continuation-homotopies). An end-breaking configuration e = (v, w, τ₀) consists of τ₀ ∈ (0, ∞), a native solution w of H_{τ₀} of fixed-τ index −1 at the weight δ — isolated in the parametric moduli, its state-plus-τ derivative being onto (continuation-analysis--parameter-regularity) and of index zero, hence invertible — and a nonstationary autonomous strip v of A of index one (one fixed representative of its translation class), attached at the output end or at the input end of w along their common complete chord of A; one statement covers both ends. The set of end-breaking configurations is finite (continuation-homotopies--homotopy-count-finiteness and the finite index-one translation quotients of A, end-blocks). The unknowns are the state and the homotopy parameter τ near τ₀ (τ is not fixed by the configuration); the translation of v is the neck R, normalized by one physical phase of v (a one-phase slice); w carries no phase. C is the coherent end-breaking correction family of continuation-homotopies--end-breaking-coherent-corrections (one choice, made once, of common constants, a threshold N and, for every configuration e and every R ≥ N, the inverse and the zero (x_{e,R}, σ_{e,R})); τ_{e,R} = τ₀ + σ_{e,R} and g_{e,R} is the restored map of x_{e,R}. The parametric moduli has no translation quotient; the neck is detected by the phase of the autonomous component. Nothing is reselected: no endpoint, chord path, member, comparison family, relative parameter, weight or coefficient. "
-    },
-    {
-      "status": "open",
-      "legacyId": "continuation-homotopies",
-      "group": "Replacing one edge",
-      "paper": "s31",
-      "paperLabel": "§3.1",
-      "id": "continuation-homotopies--end-breaking-local-fullness",
-      "title": "Make the end-breaking arcs locally full",
-      "statement": "For every end-breaking configuration e, every R > N_e and every open interval J ∋ R in (N_e, ∞), the points (τ_{e,r}, g_{e,r}), r ∈ J, contain a neighbourhood of (τ_{e,R}, g_{e,R}) in the native parametric moduli of index-zero solutions of H.",
-      "needs": [
-        "continuation-homotopies--end-breaking-injectivity",
-        "continuation-homotopies--end-breaking-native-continuity",
-        "capped-weights--continuation-parameter-class-addition"
-      ],
-      "files": [
-        "JainFirst/Analysis/NativeCurveLocalFullness.lean",
-        "JainFirst/Pairwise/NativeRelativeContinuationSectionCompact.lean",
-        "JainFirst/Pairwise/NativeRelativeContinuationSectionMoving.lean"
-      ],
-      "evidence": "Open. The family H_{τ,c} is the Open action continuation-analysis--parameter-data (held by another session); its published candidate is NativeRelativeContinuationMoving.translatedData (JainFirst/Pairwise/NativeRelativeContinuationMovingRelative.lean) with the track lowerTrack (JainFirst/Pairwise/NativeRelativeContinuationMovingTracks.lean). Available: isOpenEmbedding_of_realCoordinates (JainFirst/Analysis/NativeCurveLocalFullness.lean). Direct corollary substitutions retain the same witnesses and all unfinished native producers; see blueprint/evidence/native-proof-simplification-20261210/mathematics.md.",
-      "assumptions": "Finite graph G with incidence enumeration φ, the fixed edge and the trace radius ϱ ∈ (0, 1/8); every proper stage s (edge ∉ s, the base stage ∅ included — one statement covers all of them, the published objects being the same retainedData hQ W p s b at every such stage, so there is no separate base-stage child); the retained cylindrical witnesses of cylindrical-test-curves--all-strip-regularity (height a, end paths Q(p*), families F(p*, s), member selections) and the selected member A = A*_s = F(p*, s)(b*_s) with its complete chord carriers over both test curves; the two selected moving comparison members K₁ and K₂ at A of continuation-regularity (members of the two opposite comparison families of cylindrical-test-curves--selected-comparison-endpoints, occupying the left and right windows of the round trip); the relative homotopy family H_{τ,c} of continuation-analysis--parameter-data (τ ≥ 0 the neck, c the relative parameter; H_{0,c} = ofStripData A for every c, and for τ ≥ 1 the two windows carry K₁ and K₂ at their selected parameters shifted by relativeScale(τ)·c), with its round-trip lower track and the fixed upper brane; the retained continuation weight δ of continuation-analysis--common-weight. The one relative parameter c* of continuation-analysis--parameter-regularity is used throughout, H_τ = H_{τ,c*}; the round trip is the one based at the test curve whose complex is the triangular complex (the homotopy of continuation-homotopies). An end-breaking configuration e = (v, w, τ₀) consists of τ₀ ∈ (0, ∞), a native solution w of H_{τ₀} of fixed-τ index −1 at the weight δ — isolated in the parametric moduli, its state-plus-τ derivative being onto (continuation-analysis--parameter-regularity) and of index zero, hence invertible — and a nonstationary autonomous strip v of A of index one (one fixed representative of its translation class), attached at the output end or at the input end of w along their common complete chord of A; one statement covers both ends. The set of end-breaking configurations is finite (continuation-homotopies--homotopy-count-finiteness and the finite index-one translation quotients of A, end-blocks). The unknowns are the state and the homotopy parameter τ near τ₀ (τ is not fixed by the configuration); the translation of v is the neck R, normalized by one physical phase of v (a one-phase slice); w carries no phase. C is the coherent end-breaking correction family of continuation-homotopies--end-breaking-coherent-corrections (one choice, made once, of common constants, a threshold N and, for every configuration e and every R ≥ N, the inverse and the zero (x_{e,R}, σ_{e,R})); τ_{e,R} = τ₀ + σ_{e,R} and g_{e,R} is the restored map of x_{e,R}. Nothing is reselected: no endpoint, chord path, member, comparison family, relative parameter, weight or coefficient. "
+      "assumptions": "Native applications must prove exclusion for THIS same sequence and actual interior topology, using raw face convergence plus the actual interior reading and distinct-tag uniqueness. Continuity or ambient-quotient Hausdorffness is not silently assumed.",
+      "evidence": "Open shared compact-subsequence lemma. Failure of escape selects t_n>=n in one compact; first-countable compact subsequence extraction contradicts exclusion. Existing IsCompact.tendsto_subseq is an ingredient, not an accepted head with the complete application signature.",
+      "legacyId": "collar-coverage",
+      "group": "Ordinary strips and minimal discs",
+      "paper": "s3",
+      "paperLabel": "§3"
     },
     {
       "status": "open",
@@ -14119,17 +14164,27 @@
       "paperLabel": "§3.1",
       "id": "continuation-homotopies--end-breaking-collar",
       "title": "Construct the end-breaking collars",
-      "statement": "For every retained end-breaking configuration e, after increasing its threshold to N_e, the map R ↦ (τ_{e,R},g_{e,R}) on R > N_e is an open embedding into the native index-zero parametric moduli and extends, with ∞ mapped to e, to an embedding of (N_e,∞] into the retained compactification. Coverage at e is continuation-homotopies--end-breaking-coverage.",
+      "statement": "For each retained end-breaking configuration e with tau0>0, construct a native collar whose punctured curve is an open embedded cofinal subcurve of the SAME original recovery image R ↦ (tau_e,R,g_e,R) in the positive-tau index-zero parametric moduli. Its new ray coordinate r has a pointwise physical-neck readback rho_e(r), bounded on bounded new parameter sets and tending to infinity with r, and the collar point is literally (tau_e,rho_e(r),g_e,rho_e(r)); every sufficiently late old raw tail and every new collar tail contain a further tail of the other. Using the reciprocal of the new ray coordinate, its extension by the same tagged e is an embedding into the unchanged metrizable topology of parameter-convergence-topology. Actual physical necks, curves, phases, class identities and the same selected relative parameter remain attached pointwise. Coverage of every tail remains the separate end-breaking-coverage action. The readback is a pointwise old-time selector theta(r), bounded above on every bounded new-ray prefix and tending to infinity with r. For arbitrary sequences r_j, r_j tends to infinity if and only if theta(r_j) does. No continuity of theta or smoothness of the physical representatives in r is asserted. Physical derivatives and quantitative estimates are evaluated only in original source variables and at the original physical parameter theta(r).",
       "needs": [
         "continuation-homotopies--end-breaking-total-energy",
-        "continuation-homotopies--end-breaking-local-fullness",
+        "continuation-homotopies--end-breaking-coherent-corrections",
+        "continuation-homotopies--end-breaking-phase-slice",
+        "continuation-homotopies--end-breaking-smooth-recovery",
+        "continuation-homotopies--end-breaking-physical-jets",
+        "continuation-homotopies--end-breaking-native-continuity",
+        "capped-weights--continuation-parameter-class-addition",
         "continuation-maps",
-        "continuation-homotopies--parameter-convergence-topology"
+        "continuation-homotopies--parameter-convergence-topology",
+        "continuation-homotopies--parameter-chain-index-identity",
+        "continuation-analysis--parameter-sections",
+        "continuation-analysis--parameter-fredholm",
+        "continuation-analysis--parameter-regularity",
+        "generic-topology--proper-ray"
       ],
       "files": [
         "JainFirst/Pairwise/NativeCoherentBrokenCollar.lean"
       ],
-      "evidence": "Open. The family H_{τ,c} is the Open action continuation-analysis--parameter-data (held by another session); its published candidate is NativeRelativeContinuationMoving.translatedData (JainFirst/Pairwise/NativeRelativeContinuationMovingRelative.lean) with the track lowerTrack (JainFirst/Pairwise/NativeRelativeContinuationMovingTracks.lean). Available: collarOfOpenEmbedding (JainFirst/Pairwise/NativeCoherentBrokenCollar.lean). Same-witness direct deductions and unchanged unfinished producers: blueprint/evidence/native-proof-simplification-round2-20261210/mathematics.md.",
+      "evidence": "Open native application of the shared proper-ray theorem. The original physical correction family remains unchanged; only a cofinal injective parameterization of its actual native tail image is constructed. Fixed-family native zero homeomorphisms / the original joint H parameter-section native homeomorphism gate, actual Fredholm/regularity/index readbacks, raw native continuity, raw limit readings and the original topology remain explicit prerequisites. No original physical-neck injectivity or continuous physical-neck right inverse is asserted. See docs/research/proper-ray-native-simplification-20261210/agents/continuation-native/report.md.",
       "assumptions": "Finite graph G with incidence enumeration φ, the fixed edge and the trace radius ϱ ∈ (0, 1/8); every proper stage s (edge ∉ s, the base stage ∅ included — one statement covers all of them, the published objects being the same retainedData hQ W p s b at every such stage, so there is no separate base-stage child); the retained cylindrical witnesses of cylindrical-test-curves--all-strip-regularity (height a, end paths Q(p*), families F(p*, s), member selections) and the selected member A = A*_s = F(p*, s)(b*_s) with its complete chord carriers over both test curves; the two selected moving comparison members K₁ and K₂ at A of continuation-regularity (members of the two opposite comparison families of cylindrical-test-curves--selected-comparison-endpoints, occupying the left and right windows of the round trip); the relative homotopy family H_{τ,c} of continuation-analysis--parameter-data (τ ≥ 0 the neck, c the relative parameter; H_{0,c} = ofStripData A for every c, and for τ ≥ 1 the two windows carry K₁ and K₂ at their selected parameters shifted by relativeScale(τ)·c), with its round-trip lower track and the fixed upper brane; the retained continuation weight δ of continuation-analysis--common-weight. The one relative parameter c* of continuation-analysis--parameter-regularity is used throughout, H_τ = H_{τ,c*}; the round trip is the one based at the test curve whose complex is the triangular complex (the homotopy of continuation-homotopies). An end-breaking configuration e = (v, w, τ₀) consists of τ₀ ∈ (0, ∞), a native solution w of H_{τ₀} of fixed-τ index −1 at the weight δ — isolated in the parametric moduli, its state-plus-τ derivative being onto (continuation-analysis--parameter-regularity) and of index zero, hence invertible — and a nonstationary autonomous strip v of A of index one (one fixed representative of its translation class), attached at the output end or at the input end of w along their common complete chord of A; one statement covers both ends. The set of end-breaking configurations is finite (continuation-homotopies--homotopy-count-finiteness and the finite index-one translation quotients of A, end-blocks). The unknowns are the state and the homotopy parameter τ near τ₀ (τ is not fixed by the configuration); the translation of v is the neck R, normalized by one physical phase of v (a one-phase slice); w carries no phase. C is the coherent end-breaking correction family of continuation-homotopies--end-breaking-coherent-corrections (one choice, made once, of common constants, a threshold N and, for every configuration e and every R ≥ N, the inverse and the zero (x_{e,R}, σ_{e,R})); τ_{e,R} = τ₀ + σ_{e,R} and g_{e,R} is the restored map of x_{e,R}. Coverage of a neighbourhood of e is the separate action continuation-homotopies--end-breaking-coverage. Nothing is reselected: no endpoint, chord path, member, comparison family, relative parameter, weight or coefficient.  Use the SAME metrizable topology of parameter-convergence-topology. Compactness is the retained-extraction/finite-tagged-face deduction in blueprint/evidence/native-proof-simplification-round2-20261210/mathematics.md. Early density or a boundary atlas is not assumed; the required actual endpoint collars and parameter-boundary-topology supply those later. No topology or extraction producer is enlarged."
     },
     {
@@ -14251,7 +14306,7 @@
       "files": [
         "JainFirst/Pairwise/NativeCoherentBrokenCollar.lean"
       ],
-      "evidence": "Open. The family H_{τ,c} is the Open action continuation-analysis--parameter-data (held by another session); its published candidate is NativeRelativeContinuationMoving.translatedData (JainFirst/Pairwise/NativeRelativeContinuationMovingRelative.lean) with the track lowerTrack (JainFirst/Pairwise/NativeRelativeContinuationMovingTracks.lean). Missing: the inputs and their assembly. Same-witness direct deductions and unchanged unfinished producers: blueprint/evidence/native-proof-simplification-round2-20261210/mathematics.md.",
+      "evidence": "Open. The family H_{τ,c} is the Open action continuation-analysis--parameter-data (held by another session); its published candidate is NativeRelativeContinuationMoving.translatedData (JainFirst/Pairwise/NativeRelativeContinuationMovingRelative.lean) with the track lowerTrack (JainFirst/Pairwise/NativeRelativeContinuationMovingTracks.lean). Missing: the inputs and their assembly. Same-witness direct deductions and unchanged unfinished producers: blueprint/evidence/native-proof-simplification-round2-20261210/mathematics.md. Preserve this original native-neighborhood conclusion. For EVERY old physical bound M, delete the compact finite raw prefix c([N,M]) from its covering neighborhood in the SAME retained Hausdorff metric topology. Raw continuity makes that prefix compact/closed and it misses the tagged boundary e. The resulting neighborhood is covered at R>M; raw forward convergence gives the converse, and ray cofinality transfers to every new tail. Properness alone proves no coverage; original quantitative coordinate/converse-equation/value-uniqueness obligations remain.",
       "assumptions": "Finite graph G with incidence enumeration φ, the fixed edge and the trace radius ϱ ∈ (0, 1/8); every proper stage s (edge ∉ s, the base stage ∅ included — one statement covers all of them, the published objects being the same retainedData hQ W p s b at every such stage, so there is no separate base-stage child); the retained cylindrical witnesses of cylindrical-test-curves--all-strip-regularity (height a, end paths Q(p*), families F(p*, s), member selections) and the selected member A = A*_s = F(p*, s)(b*_s) with its complete chord carriers over both test curves; the two selected moving comparison members K₁ and K₂ at A of continuation-regularity (members of the two opposite comparison families of cylindrical-test-curves--selected-comparison-endpoints, occupying the left and right windows of the round trip); the relative homotopy family H_{τ,c} of continuation-analysis--parameter-data (τ ≥ 0 the neck, c the relative parameter; H_{0,c} = ofStripData A for every c, and for τ ≥ 1 the two windows carry K₁ and K₂ at their selected parameters shifted by relativeScale(τ)·c), with its round-trip lower track and the fixed upper brane; the retained continuation weight δ of continuation-analysis--common-weight. The one relative parameter c* of continuation-analysis--parameter-regularity is used throughout, H_τ = H_{τ,c*}; the round trip is the one based at the test curve whose complex is the triangular complex (the homotopy of continuation-homotopies). An end-breaking configuration e = (v, w, τ₀) consists of τ₀ ∈ (0, ∞), a native solution w of H_{τ₀} of fixed-τ index −1 at the weight δ — isolated in the parametric moduli, its state-plus-τ derivative being onto (continuation-analysis--parameter-regularity) and of index zero, hence invertible — and a nonstationary autonomous strip v of A of index one (one fixed representative of its translation class), attached at the output end or at the input end of w along their common complete chord of A; one statement covers both ends. The set of end-breaking configurations is finite (continuation-homotopies--homotopy-count-finiteness and the finite index-one translation quotients of A, end-blocks). The unknowns are the state and the homotopy parameter τ near τ₀ (τ is not fixed by the configuration); the translation of v is the neck R, normalized by one physical phase of v (a one-phase slice); w carries no phase. C is the coherent end-breaking correction family of continuation-homotopies--end-breaking-coherent-corrections (one choice, made once, of common constants, a threshold N and, for every configuration e and every R ≥ N, the inverse and the zero (x_{e,R}, σ_{e,R})); τ_{e,R} = τ₀ + σ_{e,R} and g_{e,R} is the restored map of x_{e,R}. Nothing is reselected: no endpoint, chord path, member, comparison family, relative parameter, weight or coefficient.  Use the SAME metrizable topology of parameter-convergence-topology. Compactness is the retained-extraction/finite-tagged-face deduction in blueprint/evidence/native-proof-simplification-round2-20261210/mathematics.md. Early density or a boundary atlas is not assumed; the required actual endpoint collars and parameter-boundary-topology supply those later. No topology or extraction producer is enlarged."
     },
     {
@@ -16347,36 +16402,6 @@
       "assumptions": "Use the SAME chosen broken collar and its reciprocal-neck parameter t = 1/R. Coverage is the quantitative coverage obtained from SliceCloseness: for every prescribed lower neck bound, a sequence converging to this face is eventually represented by the same coherent gluing family beyond that bound. The collar is injective on its parameter interval. No extension to the excluded far endpoint is assumed."
     },
     {
-      "status": "open",
-      "legacyId": "collar-coverage",
-      "group": "Nonlinear gluing",
-      "paper": "foundations",
-      "paperLabel": "Analytic foundations",
-      "id": "collar-coverage--disc-collar-full-convergence",
-      "title": "Converge disc-collar configurations to the stationary-bubble building",
-      "statement": "For every required pair Q, every minimal-disc face of Q — a stationary strip at a chord x with a Maslov-two disc of the evaluation fibre at x(0) on the first boundary label or at x(1) on the second — and every sequence of parameters t_m → 0 of its disc collar (collar-coverage--disc-collar), the native configurations of the collar points FullConverge to the full building of that face, the stationary strip at x with that disc attached at the chord endpoint.",
-      "needs": [
-        "collar-coverage--disc-collar",
-        "ordinary-low-dimensional-compactification--disc-face-buildings",
-        "ordinary-low-dimensional-compactification--disc-gauge-clauses",
-        "ordinary-low-dimensional-compactification--disc-vertex-map-clauses",
-        "equation-convergence--punctured-level-clauses"
-      ],
-      "files": [
-        "JainFirst/Native/NativeDiscFacePreglueOrdinary.lean",
-        "JainFirst/Native/NativeDiscFacePreglueConvergence.lean",
-        "JainFirst/NativeInterface/V2/Boundary.lean",
-        "JainFirst/Pairwise/MixedStageSelectedEnergyDegree.lean",
-        "JainFirst/Pairwise/NativeSelectedStageEnergyDegree.lean",
-        "JainFirst/Unconditional/DiscFaceIndex/ClassIndexTwo.lean",
-        "JainFirst/Unconditional/DiscFaceIndex/SmoothingTrineIndex.lean",
-        "JainFirst/Unconditional/OrderedLevels/Nondegenerate.lean",
-        "JainFirst/Floer/HamiltonianStationaryStripCore.lean"
-      ],
-      "evidence": "Open. Assemble the corrected-map physical jets, the shared domain/landing/node/end gauge clauses, the original root and disc-window equation clauses, the exact total energy and the eventual original class into ParametrizedConverges, hence FullConverges. NativeDiscFacePreglueConvergence.lean supplies C0 convergence of preglues, not this assertion about all derivatives of corrected maps. No correction norm controlling every derivative is assumed; the missing derivative convergence is the separate collar-coverage--disc-physical-jets action. The discarded separate energy obligation is a pointwise consequence of the same disc-class-addition identity below its existing common threshold, with the original packet, delta, supplied base charts and relative law retained. No re-selection or additional scale restriction is used. See blueprint/evidence/open-obligation-reduction-20261210/mathematical-reconstruction.md.",
-      "assumptions": "Q is the originally selected S or P(s), including the base stage, with the native geometry of ordinary-low-dimensional-compactification--native-geometry. Use the SAME corrected maps, face, retained node and marked-disc representative as the disc collar. Its target is the common building of ordinary-low-dimensional-compactification--disc-face-buildings, with the actual disc mark or its explicitly normalized representative. No new representative, norm or limiting subsequence is selected. The passage from the physical insertion coordinates of collar-coverage--disc-physical-jets to the root level gauge and the boundary-window gauges of the building (AllChartMapConverges) is part of this action; it uses the shared disc-vertex map clauses and is not assumed to be a coordinate equality."
-    },
-    {
       "legacyId": "collar-coverage",
       "group": "Nonlinear gluing",
       "paper": "foundations",
@@ -16387,12 +16412,13 @@
       "needs": [
         "collar-coverage--broken-collar-full-convergence",
         "collar-coverage--broken-collar-parameter-limit",
-        "collar-coverage--disc-collar-full-convergence",
+        "collar-coverage--disc-raw-full-convergence",
+        "collar-coverage--disc-collar",
         "collar-coverage--disc-slice-closeness",
         "collar-coverage--disc-value-uniqueness"
       ],
       "assumptions": "Use the same chosen broken-strip and disc collars, native correction maps, original Q=S or P(s), positive weight, full original end and boundary data. Retain the original internal weighted correction sources and frames; do not choose replacement maps or frames to obtain the conclusion. Internal source/frame data here are those used to construct the same native correction collars; no extra polygon SobolevRealization or discarded norm-transport acceptance is required.",
-      "evidence": "Open assembly of the original forward and reverse FullConverges implications for the same selected broken and disc collars. The original broken-strip inputs are retained. The disc forward implication remains Open in disc-collar-full-convergence, with its physical boundary-window and native gauge attachment. The disc converse follows from the original full-sequence native reading, retained normalized scales tending to zero, value-uniqueness in the same correction family, and original quotient injectivity. Apply the existing generic tendsto_parameter_zero_of_cofinal_neck: N=1/epsilon0 gives exactly the original positive scale interval, and the same small-scale representatives supply cofinal reciprocal-neck coverage. Equivalently, original injectivity gives eventual equality with those normalized scales. The three primitive quantitative producers are explicit inputs. This only concerns the designated face and does not restore arbitrary-building exhaustion. No endpoint extension, new correction family or additional analytic estimate is introduced.",
+      "evidence": "Open assembly for the same selected broken and disc collars; the original broken-strip forward and reverse inputs remain unchanged. In the disc sector use the NEW native ray gamma and its reciprocal NEW ray coordinate. Forward: a sequence r_m tending to infinity has pointwise old-time readback theta(r_m) tending to infinity, so its ORIGINAL physical scales epsilon0/(theta(r_m)+1) tend to zero; the NEW same-C raw disc-full-convergence producer gives FullConverges to that same designated face. Backward: for ANY integer n>=0, the original full-sequence native reading, quantitative normalized scales tending to zero and same-C value uniqueness eventually represent the given collar points at old physical times greater than t_n. Exact strict-tail image equality c((t_n,infinity))=gamma((n,infinity)) then places them in the NEW gamma-tail; injectivity of NEW gamma forces r_m>n. Thus r_m tends to infinity and its reciprocal NEW collar parameter tends to zero. This uses no injectivity of original physical epsilon, no equality of selected physical scales and no identification of the new collar interval with an old physical-scale interval. The same source normalization, coordinates and value-uniqueness inputs remain; only the designated face is addressed, without arbitrary-building exhaustion, new endpoint extension, correction family or analytic estimate.",
       "files": [
         "JainFirst/NativeInterface/V2/Gluing.lean",
         "JainFirst/NativeInterface/V2/Boundary.lean",
@@ -17107,7 +17133,7 @@
       "paperLabel": "§3",
       "id": "capped-weights--continuation-parameter-class-addition",
       "title": "Add the classes on the relative homotopy collars",
-      "statement": "For every required selected H_tau and each of its actual recovery collars, sufficiently near that collar's boundary face the original labelled class of the recovered strip equals the sum of its matched component classes. At the identity face this is the class of its stationary identity solution; at the infinite-neck face it is the sum of the two fixed selected K classes; at an interior end breaking it is the sum of the H_tau0 component and the autonomous endpoint component.",
+      "statement": "For every required selected H_tau and each of its SAME retained native recovery families at the identity, composition or interior end-breaking face, the original labelled class of each sufficiently late recovered strip equals the sum of its matched component classes. At the identity face this is the class of its stationary identity solution; at infinite neck it is the sum of the two fixed selected K classes; at an interior end breaking it is the sum of the H_tau0 component and the autonomous endpoint component. This is a pointwise statement on the original raw recoveries and their physical parameters, before any open-embedding or collar-topology conclusion.",
       "needs": [
         "continuation-homotopies--identity-collar",
         "continuation-homotopies--composition-smooth-recovery",
@@ -17128,7 +17154,7 @@
         "JainFirst/Pairwise/HamiltonianImageContinuationWeights.lean",
         "JainFirst/Pairwise/ContinuationNativeLabelledClass.lean"
       ],
-      "evidence": "Open. sewClass_eq_add in JainFirst/Pairwise/HamiltonianImageContinuationWeights.lean handles literal concatenations. One must identify the classes of the actual retained recovery maps at all three kinds of homotopy face; the identity face is a local class-preservation statement, not a long-neck splice.",
+      "evidence": "Open. sewClass_eq_add in JainFirst/Pairwise/HamiltonianImageContinuationWeights.lean handles literal concatenations. One must identify the classes of the actual retained recovery maps at all three kinds of homotopy face; the identity face is a local class-preservation statement, not a long-neck splice. The recovery-family wording refers to SAME raw maps before any open-embedding conclusion, without changing original components or inputs. Existing parameter-chain-index-identity then gives state index0 from (-1)+1; adjoining actual tau gives joint index1 in the ORIGINAL jointly open native homeomorphism gate. No new recovered-index action is charged.",
       "assumptions": "Use the required selected comparison problems and retained data specified in continuation-analysis--end-window-passage. Use the same selected relative family, coefficient-label transport, full matched paths and recovery maps. Near the identity means tau↓0; near composition means tau→∞; near an interior end breaking means gluing length R→∞ with tau_R→tau0. No new collar or component is chosen."
     },
     {
@@ -18978,49 +19004,20 @@
       "assumptions": "Retain the selected problem and allowed breaking b specified in continuation-maps--breaking-preglue, the original δ, and the same preglue, frames, phase and correction family; only thresholds may increase. Prove the full preglue derivative has index one from its codimension-one slice isomorphism, continue that Fredholm index to the small corrected zero, and identify it with the original retained continuation index at the literal recovered map. This identification is part of this action; onto-only chart transfer does not prove it."
     },
     {
+      "id": "generic-topology--compact-path-arcs",
+      "title": "Extract endpoint arcs from compact paths",
+      "statement": "For Hausdorff Y locally homeomorphic to open real subsets, any continuous h:[a,b]->Y with a<b and distinct endpoint values has a continuous injective alpha:[0,1]->Y joining those endpoint values whose image is contained in h([a,b]).",
       "status": "open",
-      "legacyId": "continuation-regularity",
+      "needs": [],
+      "files": [
+        "JainFirst/Unconditional/Gluing/CollarGluing.lean"
+      ],
+      "assumptions": "Only contained arc image, not equality with the full old image. Coincident endpoints are a degenerate point case. No classification of one-manifolds is assumed.",
+      "evidence": "Open independent theorem: local IVT, last intersections of compact arcs, simple concatenation and interval connectedness give the reviewed argument. No exact accepted arbitrary-path extraction head was identified.",
+      "legacyId": "collar-coverage",
       "group": "Ordinary strips and minimal discs",
       "paper": "s3",
-      "paperLabel": "§3",
-      "id": "continuation-maps--breaking-injectivity",
-      "title": "Prove injectivity of the coherent continuation gluing in the neck length",
-      "statement": "Let C be the coherent continuation correction family of continuation-maps--breaking-coherent-corrections: one choice, made once, of common constants, a neck threshold N and, for every allowed breaking b of the finite carrier and every R ≥ N, of the right inverse with range in the one-phase slice and a zero x_{b,R} of the retained restored completed continuation equation of the preglue of b at R, with the correction clause; g_{b,R} is the literal restored map of x_{b,R}. For every allowed breaking b there is a neck N_b ≥ N such that for all R, R′ ≥ N_b, if the native recoveries of x_{b,R} and x_{b,R′} have the same map, then R = R′.",
-      "needs": [
-        "continuation-maps--breaking-coherent-corrections",
-        "continuation-maps--breaking-phase-slice",
-        "continuation-maps--breaking-smooth-recovery",
-        "continuation-maps--breaking-physical-jets"
-      ],
-      "files": [
-        "JainFirst/Pairwise/NativeOrdinaryCoherentInjectivityApplication.lean",
-        "JainFirst/Pairwise/NativeOrdinaryPhysicalPhaseSlices.lean"
-      ],
-      "evidence": "Open. Template: exists_recoveredQuotient_neck_injective (JainFirst/Pairwise/NativeOrdinaryCoherentInjectivityApplication.lean, action gluing-uniqueness). Missing: the neck readout for the continuation recoveries.",
-      "assumptions": "Retain the selected problem and allowed breaking b specified in continuation-maps--breaking-preglue, the original δ, and the same preglue, frames, phase and correction family; only thresholds may increase."
-    },
-    {
-      "status": "open",
-      "legacyId": "continuation-regularity",
-      "group": "Ordinary strips and minimal discs",
-      "paper": "s3",
-      "paperLabel": "§3",
-      "id": "continuation-maps--breaking-local-fullness",
-      "title": "Make the coherent continuation gluing locally full in the fibre",
-      "statement": "Let C be the coherent continuation correction family of continuation-maps--breaking-coherent-corrections: one choice, made once, of common constants, a neck threshold N and, for every allowed breaking b of the finite carrier and every R ≥ N, of the right inverse with range in the one-phase slice and a zero x_{b,R} of the retained restored completed continuation equation of the preglue of b at R, with the correction clause; g_{b,R} is the literal restored map of x_{b,R}. For every allowed breaking b, with N_b of continuation-maps--breaking-injectivity: for every R > N_b and every open interval J ⊂ (N_b, ∞) containing R, the native recoveries of x_{b,r}, r ∈ J, contain a neighbourhood of the recovery at R in the index-one fibre of K from x to y with its native topology.",
-      "needs": [
-        "continuation-maps--breaking-injectivity",
-        "continuation-maps--breaking-native-continuity",
-        "continuation-maps--breaking-recovered-index-one",
-        "continuation-analysis--native-local-zeros",
-        "continuation-regularity"
-      ],
-      "files": [
-        "JainFirst/Analysis/NativeCurveLocalFullness.lean",
-        "JainFirst/Pairwise/NativeSelectedContinuationZeroChartsSelectedHomeomorph.lean"
-      ],
-      "evidence": "Open. Generic tool: isOpenEmbedding_of_realCoordinates (JainFirst/Analysis/NativeCurveLocalFullness.lean). Template: gluing-uniqueness--local-fullness. Missing: the application to the continuation recoveries.",
-      "assumptions": "Retain the selected problem and allowed breaking b specified in continuation-maps--breaking-preglue, the original δ, and the same preglue, frames, phase and correction family; only thresholds may increase."
+      "paperLabel": "§3"
     },
     {
       "status": "open",
@@ -19030,17 +19027,28 @@
       "paperLabel": "§3",
       "id": "continuation-maps--breaking-collar",
       "title": "Construct the continuation breaking collars",
-      "statement": "For each required selected K and full outer chord pair, the retained recovery maps R↦g_b,R, after increasing their thresholds and using a reciprocal-neck parameter, define FaceCollars for the native index-one fibre and its finite allowed breaking carrier. Thus each punctured collar is an open embedding, and its extension by its own breaking is the canonical half-interval collar in this same FaceCollars.Space.",
+      "statement": "For each required selected K and full outer chord pair, construct FaceCollars for the original native index-one fibre and its unchanged finite tagged breaking carrier, with each punctured collar an open embedded cofinal subcurve of the SAME raw recovery image R ↦ g_b,R. Its new ray coordinate r has a pointwise physical-neck readback rho_b(r), bounded on bounded new parameter sets and tending to infinity with r, such that the collar point is literally g_b,rho_b(r); every sufficiently late old raw tail and every new collar tail contain a further tail of the other. The reciprocal is taken in the new ray coordinate. The extension sends its endpoint to that same breaking in the same FaceCollars.Space. Original recovered maps, phases, weights, full endpoints and pointwise class identities are retained; physical-neck injectivity is not asserted. The readback is a pointwise old-time selector theta(r), bounded above on every bounded new-ray prefix and tending to infinity with r. For arbitrary sequences r_j, r_j tends to infinity if and only if theta(r_j) does. No continuity of theta or smoothness of the physical representatives in r is asserted. Physical derivatives and quantitative estimates are evaluated only in original source variables and at the original physical parameter theta(r).",
       "needs": [
-        "continuation-maps--breaking-local-fullness",
+        "continuation-maps--breaking-coherent-corrections",
+        "continuation-maps--breaking-phase-slice",
+        "continuation-maps--breaking-smooth-recovery",
+        "continuation-maps--breaking-physical-jets",
         "continuation-maps--breaking-native-continuity",
-        "continuation-maps--breaking-carrier-finite"
+        "continuation-maps--breaking-recovered-index-one",
+        "continuation-analysis--native-local-zeros",
+        "continuation-regularity",
+        "continuation-maps--breaking-carrier-finite",
+        "continuation-maps--breaking-limit-uniqueness",
+        "continuation-maps--breaking-energy-convergence",
+        "capped-weights--continuation-coherent-class-addition",
+        "generic-topology--proper-ray",
+        "generic-topology--escape-from-unique-limits"
       ],
       "files": [
         "JainFirst/Pairwise/NativeCoherentBrokenCollar.lean",
         "JainFirst/Analysis/NativeCurveLocalFullness.lean"
       ],
-      "evidence": "Open. FaceCollars and FaceCollars.closedCollar in JainFirst/Unconditional/Gluing/CollarAssembly.lean construct the collar space from actual open interval parametrizations. The continuation punctured collars must first be established from the same recovered maps.",
+      "evidence": "Open native application of the shared proper-ray theorem. The original physical correction family remains unchanged; only a cofinal injective parameterization of its actual native tail image is constructed. Fixed-family native zero homeomorphisms / the original joint H parameter-section native homeomorphism gate, actual Fredholm/regularity/index readbacks, raw native continuity, raw limit readings and the original topology remain explicit prerequisites. No original physical-neck injectivity or continuous physical-neck right inverse is asserted. See docs/research/proper-ray-native-simplification-20261210/agents/continuation-native/report.md.",
       "assumptions": "Retain the selected problem and allowed breaking b specified in continuation-maps--breaking-preglue, the original δ, and the same preglue, frames, phase and correction family; only thresholds may increase. FaceCollars.Space is formed from these actual open collars; this action does not assume the compactification parent. Identification with strip-level convergence is breaking-coverage and global compactness is the compactification parent's assembly."
     },
     {
@@ -19262,7 +19270,7 @@
         "JainFirst/Unconditional/Gluing/SliceCoverage.lean",
         "JainFirst/Unconditional/Gluing/StripBrokenConvergence.lean"
       ],
-      "evidence": "Open. Template consumer: stripCover_of_sliceCloseness (JainFirst/Unconditional/Gluing/SliceCoverage.lean) for autonomous strips. Missing: the coverage of the continuation collars.",
+      "evidence": "Open. Template consumer: stripCover_of_sliceCloseness (JainFirst/Unconditional/Gluing/SliceCoverage.lean) for autonomous strips. Missing: the coverage of the continuation collars. The exact existing EVERY-old-physical-tail criterion is preserved. Strict tail equalities/cofinality transfer it to EVERY new native collar tail; the new reciprocal ray coordinate is not R. Original phase, coordinates, slice-closeness and value uniqueness remain.",
       "assumptions": "Retain the selected problem and allowed breaking b specified in continuation-maps--breaking-preglue, the original δ, and the same preglue, frames, phase and correction family; only thresholds may increase. This is the boundary convergence identity for the same collar space. It is proved before compactness and must hold for every collar tail, not merely one neighbourhood."
     },
     {

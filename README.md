@@ -6,7 +6,7 @@ Licensed under the [Apache License, Version 2.0](LICENSE).
 
 Lean formalization of *S²-flows on bridgeless graphs*.
 
-The active blueprint has **751 actions and 2008 arrows: 610 Formalized, 132 Open and 9 Conditional**. The [boundary-weight reduction](blueprint/evidence/boundary-weight-simplification-20261210/mathematics.md) removes **two Open obligations** by applying the existing characters to the same full boundary classes. Eight newly unused completed records are archived with all their proofs and evidence. The actual tagged boundary correspondence and disc-class-addition threshold remain Open; no action is added, no status is promoted, and all surviving frozen positions are unchanged.
+The active blueprint has **748 actions and 2022 arrows: 610 Formalized, 129 Open and 9 Conditional**. The [cofinal-collar reduction](blueprint/evidence/proper-ray-native-simplification-20261210/mathematics.md) removes **three Open obligations after counting all four new Open actions**. The chosen proof uses proper rays in the same native recovery images rather than requiring injectivity of the original physical parameter. The native collar constructions, analytic corrections and every-tail coverage remain Open; all surviving node positions are unchanged.
 
 The full theorem remains Open. [Earlier count summaries](blueprint/evidence/initial-choice-simplification-20261210/prior-readme-summaries.md) and the contribution notes below retain their historical scope; action counts do not measure mathematical completion.
 
