@@ -29,8 +29,29 @@ METADATA = ("blueprint/milestones.json", "blueprint/atomic/catalogue.json",
             "blueprint/evidence/complete-source-audit.json", "blueprint/math-references.json",
             "blueprint/README.md")
 APPLICATION_REVIEW = PREFIX + "metadata-review.json"
-PUBLISHED = METADATA + GENERATED + (APPLICATION_REVIEW,)
-METADATA_HELPER_SHA256 = "dc70fe14283d73f186a4cdf8b38f8bd21de979eaa07f175eafe88e1eb7c1b756"
+ACCEPTANCE = PREFIX + "acceptance.json"
+PREVIOUS_ACCEPTANCE = PREFIX + "acceptance-before-live-publication.json"
+QUALIFICATION = PREFIX + "publication-live-main-review.json"
+PUBLICATION_INPUTS = (ACCEPTANCE, PREVIOUS_ACCEPTANCE, QUALIFICATION)
+PUBLISHED = METADATA + GENERATED + (APPLICATION_REVIEW, "README.md") + PUBLICATION_INPUTS
+SEED_ACCEPTANCE_SHA256 = "bd82a8656e396b16cd61802b2bbb4fe2b1972f737dc0405008f0dc377e200552"
+QUALIFICATION_BASELINE = "f2f858fc694796e90d930def19daf7d940044472"
+ORIGINAL_NODE_SHA256 = "3a8ea8802aa4c46d78a832e05e522607f9186e1206b15f7a6b7436d16132a2bc"
+FROZEN = ("blueprint/frozen.json", "blueprint/frozen_layout.json",
+          "blueprint/frozen.lock.json", "blueprint/layout_areas.json")
+BUILDER_INPUTS = ("blueprint/build.py", "blueprint/organized_layout.py",
+                  "blueprint/template.html", "blueprint/archive_template.html")
+QUALIFIED_INPUTS = METADATA + GENERATED + FROZEN + BUILDER_INPUTS + (
+    "README.md", ".github/workflows/lean-ci.yml", "blueprint/atomic/manifest.json")
+METADATA_HELPER_SHA256 = "33ee3624c9cecd667fc14c854c8486ffad1d267aff579c3abb3fb1300886685b"
+CLOSURE_REVIEW = PREFIX + "publication-import-closure-review.json.gz"
+DISJOINT_LEAN_CHANGES = {
+    "JainFirst/Pairwise/NativeRelativeContinuationSectionMovingAttachment.lean": (
+        "ef80048bcd57012e9fc7eff55fb47b3eced98017", "ae95ac4149ed370a9b7e77589761ff67eb75a1ee"),
+    "JainFirst/Pairwise/NativeRelativeContinuationSectionMovingSelectedAttachment.lean": (
+        "8cd59791d9e0cbe9bf058570efe23cba828a235b", "8cacd7bfdd2845d6564cc0552735e85ae3fd0f54"),
+}
+
 EVIDENCE = {
     "blueprint/milestones.json": [
         1916799,
@@ -120,6 +141,214 @@ def prepare_evidence(directory):
     return files
 
 
+
+def record(path, raw):
+    return {"path": path, **fingerprint(raw)}
+
+
+def overlay_inventory(rows):
+    require(isinstance(rows, list) and rows, "Missing owned overlay inventory")
+    result = {}
+    for item in rows:
+        require(set(item) == {"path", "bytes", "sha256", "git_blob_sha1", "mode"},
+                "Unexpected overlay record shape")
+        path = item["path"]
+        p = Path(path)
+        require(not p.is_absolute() and ".." not in p.parts and p.as_posix() == path
+                and not any(c in path for c in "\n\r\t") and path not in result,
+                "Invalid or duplicate overlay path")
+        require(type(item["bytes"]) is int and item["bytes"] >= 0
+                and re.fullmatch(r"[a-f0-9]{64}", item["sha256"])
+                and re.fullmatch(r"[a-f0-9]{40}", item["git_blob_sha1"])
+                and item["mode"] in ("100644", "100755"), "Invalid overlay fingerprint")
+        result[path] = item
+    return result
+
+
+def validate_closure_review(qualification, provider_overlay, final_overlay):
+    review = qualification["accepted_project_import_closure_review"]
+    require(set(review) == {"path", "bytes", "sha256", "git_blob_sha1"}
+            and review["path"] == CLOSURE_REVIEW
+            and type(review["bytes"]) is int and review["bytes"] > 0
+            and re.fullmatch(r"[a-f0-9]{64}", review["sha256"])
+            and re.fullmatch(r"[a-f0-9]{40}", review["git_blob_sha1"]),
+            "Accepted project import-closure review has another identity")
+    count = qualification["accepted_project_import_closure_files_verified"]
+    require(type(count) is int and count > 0,
+            "Accepted project import closure has no positively verified file inventory")
+    changes = qualification["reviewed_disjoint_existing_lean_changes"]
+    require(isinstance(changes, list) and len(changes) == len(DISJOINT_LEAN_CHANGES),
+            "Existing Lean change exception inventory differs")
+    seen = set()
+    for change in changes:
+        require(set(change) == {"path", "before_git_blob_sha1", "after_git_blob_sha1",
+                                "outside_accepted_project_import_closure"}
+                and change["path"] in DISJOINT_LEAN_CHANGES
+                and change["path"] not in seen
+                and change["outside_accepted_project_import_closure"] is True,
+                "Unreviewed or in-closure existing Lean change")
+        seen.add(change["path"])
+        require((change["before_git_blob_sha1"], change["after_git_blob_sha1"]) ==
+                    DISJOINT_LEAN_CHANGES[change["path"]],
+                "Disjoint existing Lean change is outside the exact reviewed before/after pins")
+    require(seen == set(DISJOINT_LEAN_CHANGES)
+            and provider_overlay.get(CLOSURE_REVIEW) == {**review, "mode": "100644"}
+            and final_overlay.get(CLOSURE_REVIEW) == provider_overlay[CLOSURE_REVIEW],
+            "Closure-review fingerprint differs from the preserved provider/workspace source")
+
+def validate_live_publication(result, receipt, producer_head):
+    prep = receipt["live_preparation"]
+    prep_raw = (json.dumps(prep, ensure_ascii=False, sort_keys=True, indent=2) + "\n").encode()
+    require(fingerprint(prep_raw)["sha256"] == receipt["live_preparation_sha256"]
+            and prep["schema"] == "continuation-homotopy-small-energy-live-preparation-f15f/v1",
+            "Canonical live-preparation binding differs")
+    live = prep["live_main_commit"]
+    require(all(re.fullmatch(r"[a-f0-9]{40}", prep[k]) for k in
+                ("live_main_commit", "workspace_commit", "workspace_tree"))
+            and prep["provider_source_commit"] == producer_head
+            and receipt["workspace_commit"] == prep["workspace_commit"]
+            and receipt["workspace_tree"] == prep["workspace_tree"]
+            and receipt["metadata_base_commit"] == live
+            and prep["workspace_parents"] == [live]
+            and prep["workspace_commit_is_local_only"] is True
+            and prep["qualification_baseline_commit"] == QUALIFICATION_BASELINE
+            and prep["original_seed_acceptance_sha256"] == SEED_ACCEPTANCE_SHA256
+            and prep["original_thirty_seven_reviews_preserved"] is True
+            and prep["all_thirty_one_original_source_bindings_verified"] is True
+            and prep["independent_final_publication_review_required"] is True,
+            "Live/provider/local-workspace identities or preservation gates differ")
+    require(prep["acceptance_before_live_path"] == PREVIOUS_ACCEPTANCE
+            and prep["qualification_path"] == QUALIFICATION
+            and prep["new_acceptance_path"] == ACCEPTANCE,
+            "Live preparation names an unexpected publication path")
+    hashes = {name: fingerprint(result[name])["sha256"] for name in PUBLICATION_INPUTS}
+    require(receipt["publication_input_sha256"] == hashes
+            and hashes[PREVIOUS_ACCEPTANCE] == receipt["seed_acceptance_sha256"] == SEED_ACCEPTANCE_SHA256
+            and hashes[ACCEPTANCE] == prep["new_acceptance_sha256"] == receipt["acceptance_sha256"]
+            and hashes[QUALIFICATION] == prep["qualification_sha256"],
+            "Actual publication input bytes differ from preparation/renderer")
+    seed = decode(result[PREVIOUS_ACCEPTANCE])
+    accepted = decode(result[ACCEPTANCE])
+    qualification = decode(result[QUALIFICATION])
+    mutable = {"metadata_base_commit", "metadata_base_files", "publication_control_files",
+               "reviews", "publication_update"}
+    require(set(seed) == set(accepted)
+            and {k: v for k, v in seed.items() if k not in mutable} ==
+                {k: v for k, v in accepted.items() if k not in mutable}
+            and seed["status"] == "accepted" and seed["proof_source_commit"] == SOURCE
+            and len(seed["source_files"]) == 31 and len(seed["reviews"]) == 37
+            and accepted["metadata_base_commit"] == live,
+            "Original accepted mathematics/source/provider/validation scope changed")
+    new_reviews = [record(PREVIOUS_ACCEPTANCE, result[PREVIOUS_ACCEPTANCE]),
+                   record(QUALIFICATION, result[QUALIFICATION])]
+    require(accepted["reviews"] == seed["reviews"] + new_reviews,
+            "Original 37 reviews or the exact two live-publication additions changed")
+    update = accepted["publication_update"]
+    require(update["original_proof_acceptance"] == seed["publication_update"]["original_proof_acceptance"]
+            and update["previous_publication_acceptance"] == new_reviews[0]
+            and update["base_review"] == new_reviews[1]
+            and update["previous_metadata_base_commit"] == seed["metadata_base_commit"]
+            and update["metadata_base_commit"] == live
+            and all(update[k] is True for k in (
+                "proof_source_provider_validation_scope_and_evidence_boundary_unchanged",
+                "previous_thirty_seven_review_records_preserved",
+                "current_peer_blueprint_layout_and_workflow_preserved",
+                "independent_final_publication_review_required")),
+            "Successor acceptance has another publication-only scope")
+    require(qualification["schema"] == "continuation-homotopy-small-energy-live-main-qualification-f15f/v1"
+            and qualification["action"] == "continuation-homotopies--parameter-small-energy"
+            and qualification["provider_source_commit"] == producer_head
+            and qualification["live_main_commit"] == live
+            and qualification["qualification_baseline_commit"] == QUALIFICATION_BASELINE
+            and qualification["original_seed_acceptance_sha256"] == SEED_ACCEPTANCE_SHA256
+            and qualification["original_node_sha256"] == ORIGINAL_NODE_SHA256
+            and qualification["mathematical_acceptance_changed"] is False
+            and all(qualification[k] is True for k in (
+                "original_action_and_three_proved_prerequisites_unchanged",
+                "accepted_project_import_closure_compiler_config_paper_and_builder_inputs_unchanged",
+                "peer_metadata_and_frozen_data_preserved_as_current_main_authority",
+                "independent_final_publication_review_required")),
+            "Included live qualification differs from the accepted compatibility scope")
+    qualified = prep["qualified_publication_input_hashes"]
+    require(qualified == qualification["qualified_publication_input_hashes"]
+            and set(qualified) == set(QUALIFIED_INPUTS)
+            and all(re.fullmatch(r"[a-f0-9]{64}", h) for h in qualified.values()),
+            "Qualified current-main input hash inventory differs")
+    require(len(accepted["metadata_base_files"]) == len(METADATA)
+            and {r["path"] for r in accepted["metadata_base_files"]} == set(METADATA)
+            and all(r["sha256"] == qualified[r["path"]] for r in accepted["metadata_base_files"]),
+            "Successor acceptance has another metadata base")
+    controls = accepted["publication_control_files"]
+    require(len(controls) == 1 and controls[0]["path"] == ".github/workflows/lean-ci.yml"
+            and controls[0]["source_commit"] == live
+            and controls[0]["sha256"] == qualified[".github/workflows/lean-ci.yml"],
+            "Current main workflow binding differs")
+    provider_overlay = overlay_inventory(qualification["owned_overlay_inventory"])
+    final_overlay = overlay_inventory(prep["owned_overlay_inventory"])
+    validate_closure_review(qualification, provider_overlay, final_overlay)
+    require(set(final_overlay) == set(provider_overlay) | {PREVIOUS_ACCEPTANCE, QUALIFICATION}
+            and APPLICATION_REVIEW not in final_overlay,
+            "Prepared workspace overlay has an unexpected path")
+    for path, item in provider_overlay.items():
+        if path != ACCEPTANCE:
+            require(final_overlay[path] == item, "Provider overlay bytes changed: " + path)
+    for path in PUBLICATION_INPUTS:
+        require(final_overlay[path] == {**record(path, result[path]), "mode": "100644"},
+                "Prepared publication input differs from actual packet: " + path)
+    application = receipt["metadata_application"]
+    require(qualification["status_counts_before"] == application["status_counts_before"]
+            and qualification["node_count"] == receipt["node_count"]
+            and qualification["edge_count"] == receipt["edge_count"]
+            and application["original_node_sha256"] == ORIGINAL_NODE_SHA256
+            and receipt["peer_actions_unchanged"] == receipt["node_count"] - 1,
+            "Qualified graph and actual single-action application differ")
+    for name in METADATA:
+        require(qualified[name] == receipt["metadata_before_sha256"][name],
+                "Applied metadata started from another live base: " + name)
+    require(set(receipt["before_generated_sha256"]) == set(GENERATED)
+            and all(qualified[name] == receipt["before_generated_sha256"][name] for name in GENERATED),
+            "Generated outputs started from another live base")
+    for name in set(QUALIFIED_INPUTS) - set(METADATA + GENERATED + ("README.md",)):
+        require(receipt["input_sha256"][name] == qualified[name],
+                "Protected live-main input changed: " + name)
+    for name in PUBLICATION_INPUTS:
+        require(receipt["input_sha256"][name] == hashes[name],
+                "Publication input changed during rendering: " + name)
+    readme = receipt["root_readme_count_update"]
+    before = application["status_counts_before"]
+    after = application["status_counts_after"]
+    displayed = readme["displayed_before_counts"]
+    labels = ("proved", "open", "conditional")
+    require(set(displayed) == set(labels)
+            and all(type(displayed[k]) is int and displayed[k] >= 0 for k in labels)
+            and sum(displayed.values()) == receipt["node_count"]
+            and readme["actual_before_counts"] == before
+            and readme["displayed_counts_were_current"] is
+                all(displayed[k] == before.get(k, 0) for k in labels),
+            "Displayed and actual root README counts are not precisely distinguished")
+    def headline(counts):
+        return (f"The active blueprint has **{receipt['node_count']} actions and {receipt['edge_count']} arrows: "
+                f"{counts.get('proved', 0)} Formalized, {counts.get('open', 0)} Open and "
+                f"{counts.get('conditional', 0)} Conditional**.")
+    require(readme["path"] == "README.md" and readme["metadata_base_commit"] == live
+            and readme["all_other_bytes_unchanged"] is True
+            and readme["historical_peer_prose_untouched"] is True
+            and readme["before_headline"] == headline(displayed)
+            and readme["after_headline"] == headline(after),
+            "Root README update has another scope or count sentence")
+    old, new = readme["before_headline"].encode(), readme["after_headline"].encode()
+    actual = result["README.md"]
+    require(actual.count(new) == 1, "Missing or ambiguous updated root headline")
+    reconstructed = actual.replace(new, old, 1)
+    require(reconstructed.count(old) == 1 and reconstructed.replace(old, new, 1) == actual
+            and readme["changed"] is (actual != reconstructed)
+            and fingerprint(actual) == readme["after"]
+            and fingerprint(reconstructed) == readme["before"]
+            and readme["before"]["sha256"] == qualified["README.md"]
+            and receipt["input_sha256"]["README.md"] == readme["after"]["sha256"],
+            "Root README changed outside the unique reviewed count sentence")
+
+
 def prepare_render(directory, producer_head):
     names = ("render-packet.json.gz", "render-receipt.json", "render-index.json")
     files = read_inventory(directory, names)
@@ -134,10 +363,10 @@ def prepare_render(directory, producer_head):
     require(len(raw) == index["json_bytes"] and fingerprint(raw)["sha256"] == index["json_sha256"],
             "Render packet JSON hash differs")
     packet = decode(raw)
-    require(packet["schema"] == index["schema"] == "continuation-homotopy-small-energy-render-packet-f15f/v2",
+    require(packet["schema"] == index["schema"] == "continuation-homotopy-small-energy-render-packet-f15f/v3",
             "Unexpected combined render packet schema")
     require(packet["receipt"] == receipt and receipt["schema"] ==
-            "continuation-homotopy-small-energy-frozen-render-f15f/v2", "Render receipt copies differ")
+            "continuation-homotopy-small-energy-frozen-render-f15f/v3", "Render receipt copies differ")
     require(receipt["proof_source_commit"] == SOURCE and receipt["input_commit"] == index["input_commit"] == producer_head,
             "Render producer/source identity differs")
     if os.environ.get("GITHUB_RUN_ID"):
@@ -205,9 +434,13 @@ def prepare_render(directory, producer_head):
     require(set(receipt["changed_metadata_paths"]) == set(METADATA)
             and set(receipt["changed_generated_paths"]) <= set(GENERATED)
             and "blueprint/index.html" in receipt["changed_generated_paths"]
+            and receipt["changed_documentation_paths"] ==
+                (["README.md"] if receipt["root_readme_count_update"]["changed"] else [])
             and set(receipt["changed_tracked_paths"]) ==
-                set(receipt["changed_metadata_paths"]) | set(receipt["changed_generated_paths"]),
+                set(receipt["changed_metadata_paths"]) | set(receipt["changed_generated_paths"]) |\
+                set(receipt["changed_documentation_paths"]),
             "Unexpected producer worktree change inventory")
+    validate_live_publication(result, receipt, producer_head)
     result.update({PREFIX + "render/" + name: data for name, data in files.items()})
     return result
 

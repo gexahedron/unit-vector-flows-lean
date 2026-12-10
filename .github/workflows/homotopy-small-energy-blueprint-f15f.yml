@@ -1,11 +1,13 @@
-name: Apply and render accepted homotopy small-energy blueprint
+name: Publish reviewed homotopy output from qualified live main
 
 on:
   push:
     branches: [codex/homotopy-small-energy-render-20261210-f15f]
     paths:
       - '.github/workflows/homotopy-small-energy-blueprint-f15f.yml'
+      - 'docs/validation/continuation-homotopy-small-energy-f15f/prepare_live_publication_f15f.py'
       - 'docs/validation/continuation-homotopy-small-energy-f15f/render_blueprint.py'
+      - 'docs/validation/continuation-homotopy-small-energy-f15f/publish_unreferenced_blobs_f15f.py'
       - 'docs/validation/continuation-homotopy-small-energy-f15f/accepted-s2/acceptance.json'
 
 permissions:
@@ -16,68 +18,48 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  normal-frozen-render:
+  qualify-render-and-stage-objects:
     if: github.repository == 'gexahedron/unit-vector-flows-lean'
     runs-on: ubuntu-24.04
-    timeout-minutes: 25
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          fetch-depth: 1
-          persist-credentials: false
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-      - name: Check renderer syntax
-        run: python3 -m py_compile docs/validation/continuation-homotopy-small-energy-f15f/render_blueprint.py
-      - name: Apply reviewed metadata and run the unchanged normal builder
-        id: render
-        run: python3 docs/validation/continuation-homotopy-small-energy-f15f/render_blueprint.py
-      - name: Preserve complete render packet
-        if: always() && steps.render.outcome != 'skipped'
-        uses: actions/upload-artifact@v4
-        with:
-          name: homotopy-small-energy-blueprint-f15f-${{ github.run_id }}-${{ github.run_attempt }}
-          path: .homotopy-blueprint-f15f/
-          include-hidden-files: true
-          compression-level: 0
-          retention-days: 30
-          if-no-files-found: error
-
-  upload-rendered-output:
-    needs: normal-frozen-render
-    if: github.repository == 'gexahedron/unit-vector-flows-lean' && needs.normal-frozen-render.result == 'success'
-    runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: 30
     permissions:
       contents: write
-      actions: read
     steps:
       - uses: actions/checkout@v4
         with:
-          fetch-depth: 1
+          fetch-depth: 0
+          filter: blob:none
           persist-credentials: false
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - uses: actions/download-artifact@v4
-        with:
-          name: homotopy-small-energy-blueprint-f15f-${{ github.run_id }}-${{ github.run_attempt }}
-          path: .homotopy-render-upload
-      - name: Transfer checked metadata and normal render to unreferenced blobs only
+      - name: Check publication helper syntax
+        run: |
+          python3 -m py_compile docs/validation/continuation-homotopy-small-energy-f15f/prepare_live_publication_f15f.py
+          python3 -m py_compile docs/validation/continuation-homotopy-small-energy-f15f/render_blueprint.py
+          python3 -m py_compile docs/validation/continuation-homotopy-small-energy-f15f/publish_unreferenced_blobs_f15f.py
+      - name: Conservatively qualify live main and prepare a local workspace
+        id: prepare
+        run: |
+          python3 docs/validation/continuation-homotopy-small-energy-f15f/prepare_live_publication_f15f.py --output-worktree "$RUNNER_TEMP/f15f-live-workspace"
+      - name: Apply one accepted action and run the unchanged normal builder
+        id: render
+        run: python3 docs/validation/continuation-homotopy-small-energy-f15f/render_blueprint.py
+      - name: Validate and stage exact output blobs without changing GitHub refs
         id: upload
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          python3 docs/validation/continuation-homotopy-small-energy-f15f/publish_unreferenced_blobs_f15f.py render .homotopy-render-upload .homotopy-render-blobs
-      - name: Preserve the complete generated-output Git blob map
-        if: steps.upload.outcome == 'success'
+          python3 docs/validation/continuation-homotopy-small-energy-f15f/publish_unreferenced_blobs_f15f.py render .homotopy-blueprint-f15f .homotopy-render-blobs
+      - name: Preserve complete output and immutable object receipts
+        if: always() && steps.prepare.outcome == 'success'
         uses: actions/upload-artifact@v4
         with:
-          name: homotopy-rendered-blob-map-f15f-${{ github.run_id }}-${{ github.run_attempt }}
-          path: .homotopy-render-blobs/
+          name: homotopy-small-energy-live-publication-f15f-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            .homotopy-blueprint-f15f/
+            .homotopy-render-blobs/
           include-hidden-files: true
           compression-level: 0
           retention-days: 30
           if-no-files-found: error
-

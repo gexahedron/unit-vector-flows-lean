@@ -242,8 +242,17 @@ def main():
                   f"and {before_counts['conditional']} Conditional**.")
     updated_counts = (f"{new_counts['proved']} Formalized, {new_counts['open']} Open "
                       f"and {new_counts['conditional']} Conditional**.")
-    require(readme.count(headline + old_counts) == 1, "Current README count headline differs")
-    readme = readme.replace(headline + old_counts, headline + updated_counts, 1)
+    headline_matches = list(re.finditer(re.escape(headline) +
+        r"(\d+) Formalized, (\d+) Open and (\d+) Conditional\*\*\.", readme))
+    require(len(headline_matches) == 1, "Current README headline is missing or ambiguous")
+    displayed_match = headline_matches[0]
+    displayed_counts = dict(zip(("proved", "open", "conditional"),
+                                map(int, displayed_match.groups())))
+    require(sum(displayed_counts.values()) == len(nodes),
+            "Displayed README counts do not sum to the unchanged action total")
+    displayed_headline = displayed_match.group(0)
+    updated_headline = headline + updated_counts
+    readme = readme[:displayed_match.start()] + updated_headline + readme[displayed_match.end():]
     after[FILES[4]] = (readme + appendix).encode()
     review = {
         "schema": "continuation-homotopy-small-energy-metadata-review-f15f/v1",
@@ -259,6 +268,12 @@ def main():
         "files": {name: {"before_sha256": sha(before[name]), "after_sha256": sha(raw),
                          "after_git_blob_sha1": blob(raw), "after_bytes": len(raw)}
                   for name, raw in after.items()},
+        "readme_count_reconciliation": {
+            "path": FILES[4], "displayed_before_counts": displayed_counts,
+            "actual_before_counts": before_counts, "actual_after_counts": new_counts,
+            "before_headline": displayed_headline, "after_headline": updated_headline,
+            "only_headline_and_reviewed_appendix_changed": True
+        },
         "application": "Use --apply only after independent proof evidence acceptance"
     }
     if args.apply:
