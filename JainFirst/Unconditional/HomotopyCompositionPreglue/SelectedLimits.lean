@@ -132,7 +132,7 @@ structure SelectedOrderedPacket (u : ℕ → Native) (B : ℝ) where
   budget : OrderedNativeLevelEnergyBudget (fun _ ↦ A)
     (fun positive ↦ Track forward (if positive then chordFinish else chordStart))
     (fun _ ↦ Upper) (fun _ ↦ BoundedTarget) u refinement T.endThreshold B T.charge centralMap
-  residual : ∀ D : Set (ℝ × ℝ), IsCompact D → D ⊆ closedStrip →
+  residual : ∀ D : Set (ℝ × ℝ), IsCompact D → D ⊆ JainFirst.Floer.closedStrip →
     ∀ q : ℕ → ℝ,
       (∀ j, Tendsto (fun n ↦ |q n - refinement.centre j n|) atTop atTop) →
       Tendsto (fun n ↦ continuationNativeWindowMass u D (refinement.subsequence n) (q n))

@@ -48,7 +48,7 @@ jobs:
     env:
       BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
       INPUT_MODULES: ${{ inputs.modules }}
-      INPUT_CONTRIBUTION: ${{ inputs.contribution }}
+      INPUT_CONTRIBUTION: ${{ inputs.contribution || (github.ref == 'refs/heads/codex/composition-native-acceptance-9bf8' && 'ci/lean/contributions/homotopy-composition-preglue-20261210-9bf8.json') || '' }}
     steps:
       - uses: actions/checkout@v4
         with:

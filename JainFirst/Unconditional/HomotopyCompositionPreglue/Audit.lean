@@ -198,7 +198,9 @@ run_cmd do
           let opts := opts.setBool `pp.funBinderTypes true
           opts.setBool `pp.letVarTypes true) do
           return (← Meta.ppExpr info.type).pretty (width := 1000000)
-      if renderedType.contains '⋯' then
+      if renderedType.contains '⋯' ||
+          renderedType.startsWith "failed to pretty print expression" ||
+          renderedType.startsWith "[Error pretty printing expression:" then
         throwError m!"Incomplete homotopy-composition-preglue public type rendering: {name}"
       let row := Json.mkObj [
         ("name", toJson name.toString),
@@ -223,7 +225,9 @@ run_cmd do
               let opts := opts.setBool `pp.funBinderTypes true
               opts.setBool `pp.letVarTypes true) do
             return (← Meta.ppExpr declaration.value).pretty (width := 1000000)
-        if renderedBody.contains '⋯' then
+        if renderedBody.contains '⋯' ||
+            renderedBody.startsWith "failed to pretty print expression" ||
+            renderedBody.startsWith "[Error pretty printing expression:" then
           throwError m!"Incomplete homotopy-composition-preglue contract body rendering: {name}"
         let contractRow := Json.mkObj [
           ("name", toJson name.toString),
@@ -279,7 +283,9 @@ run_cmd do
           let opts := opts.setBool `pp.funBinderTypes true
           opts.setBool `pp.letVarTypes true) do
           return (← Meta.ppExpr info.type).pretty (width := 1000000)
-      if renderedActualType.contains '⋯' then
+      if renderedActualType.contains '⋯' ||
+          renderedActualType.startsWith "failed to pretty print expression" ||
+          renderedActualType.startsWith "[Error pretty printing expression:" then
         throwError m!"Incomplete actual-origin homotopy-composition-preglue type: {name}"
       if !contractDefinitions.contains name then
         match info with
@@ -295,7 +301,9 @@ run_cmd do
               let opts := opts.setBool `pp.funBinderTypes true
               opts.setBool `pp.letVarTypes true) do
               return (← Meta.ppExpr declaration.value).pretty (width := 1000000)
-          if renderedBody.contains '⋯' then
+          if renderedBody.contains '⋯' ||
+              renderedBody.startsWith "failed to pretty print expression" ||
+              renderedBody.startsWith "[Error pretty printing expression:" then
             throwError m!"Incomplete generated homotopy-composition-preglue body: {name}"
           let bodyRow := Json.mkObj [
             ("name", toJson name.toString),

@@ -176,7 +176,8 @@ The complete zero-index fibre is the unchanged supplied index's full subtype. -/
 theorem OriginalSelectedFibreInputs.finite (index : Native → ℤ)
     (h : OriginalSelectedFibreInputs (Z := Z) hQ W s p b forward K c he δ index) :
     Finite {u : Native // index u = 0} := by
-  apply finite_native_indexZero_fibre index
+  apply finite_native_indexZero_fibre (Z := Z) (δ := δ)
+    (lowerBrane := LowerBrane forward) (upperBrane := UpperBrane forward) index
   · intro u _
     exact retainedNativeIndexAt_of_original_index (h.regularity u) (h.index_agreement u)
   · exact selected_indexZero_subsequence hQ W s p b forward K c

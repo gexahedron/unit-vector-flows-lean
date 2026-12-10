@@ -1,0 +1,177 @@
+{
+  "schema": "composition-audit-fail-closed-printer-guard-v1",
+  "reviewer_author": "gap_audit",
+  "classification": "narrow completeness-guard strengthening; no implementation or mathematical change",
+  "old_audit": {
+    "blob": "7dc23643ce3f5e6b421de162aec33d153a2e703e",
+    "sha256": "ae2302f6efaa8ff6341888a18e48fc23200d7254f9f25f043295cda04c8af1cf",
+    "lines": 350
+  },
+  "candidate_audit": {
+    "blob": "10a15b9186c9e6a6badefbe9bbbbc7772e7f5d3d",
+    "sha256": "0601a0d8b483def1b506c7a69da524936ae65717fc4c92c9d568906836a46bda",
+    "utf8_bytes": 26943,
+    "lines": 358,
+    "local_path": "/tmp/jain-9bf8-audit-guard-candidate/JainFirst/Unconditional/HomotopyCompositionPreglue/Audit.lean"
+  },
+  "exact_line_diff": [
+    {
+      "old_line": 201,
+      "new_line": 201,
+      "removed": [
+        "      if renderedType.contains '⋯' then"
+      ],
+      "added": [
+        "      if renderedType.contains '⋯' ||",
+        "          renderedType.startsWith \"failed to pretty print expression\" ||",
+        "          renderedType.startsWith \"[Error pretty printing expression:\" then"
+      ]
+    },
+    {
+      "old_line": 226,
+      "new_line": 228,
+      "removed": [
+        "        if renderedBody.contains '⋯' then"
+      ],
+      "added": [
+        "        if renderedBody.contains '⋯' ||",
+        "            renderedBody.startsWith \"failed to pretty print expression\" ||",
+        "            renderedBody.startsWith \"[Error pretty printing expression:\" then"
+      ]
+    },
+    {
+      "old_line": 282,
+      "new_line": 286,
+      "removed": [
+        "      if renderedActualType.contains '⋯' then"
+      ],
+      "added": [
+        "      if renderedActualType.contains '⋯' ||",
+        "          renderedActualType.startsWith \"failed to pretty print expression\" ||",
+        "          renderedActualType.startsWith \"[Error pretty printing expression:\" then"
+      ]
+    },
+    {
+      "old_line": 298,
+      "new_line": 304,
+      "removed": [
+        "          if renderedBody.contains '⋯' then"
+      ],
+      "added": [
+        "          if renderedBody.contains '⋯' ||",
+        "              renderedBody.startsWith \"failed to pretty print expression\" ||",
+        "              renderedBody.startsWith \"[Error pretty printing expression:\" then"
+      ]
+    }
+  ],
+  "exact_substitutions": [
+    {
+      "old": "      if renderedType.contains '⋯' then",
+      "new": "      if renderedType.contains '⋯' ||\n          renderedType.startsWith \"failed to pretty print expression\" ||\n          renderedType.startsWith \"[Error pretty printing expression:\" then"
+    },
+    {
+      "old": "        if renderedBody.contains '⋯' then",
+      "new": "        if renderedBody.contains '⋯' ||\n            renderedBody.startsWith \"failed to pretty print expression\" ||\n            renderedBody.startsWith \"[Error pretty printing expression:\" then"
+    },
+    {
+      "old": "      if renderedActualType.contains '⋯' then",
+      "new": "      if renderedActualType.contains '⋯' ||\n          renderedActualType.startsWith \"failed to pretty print expression\" ||\n          renderedActualType.startsWith \"[Error pretty printing expression:\" then"
+    },
+    {
+      "old": "          if renderedBody.contains '⋯' then",
+      "new": "          if renderedBody.contains '⋯' ||\n              renderedBody.startsWith \"failed to pretty print expression\" ||\n              renderedBody.startsWith \"[Error pretty printing expression:\" then"
+    }
+  ],
+  "reversal_verified": true,
+  "rejected_prefixes": [
+    "failed to pretty print expression",
+    "[Error pretty printing expression:"
+  ],
+  "primary_evidence": {
+    "runtime_source_root": "/workspace/library-files/jain-6e96-recovery/runtime/lean-4.36.0-linux/src/lean",
+    "lean_version": "4.36.0",
+    "files": [
+      {
+        "path": "Lean/Util/PPExt.lean",
+        "git_blob": "bf18da9fdfb1156bb3c29a81d50f5afa316a32bf",
+        "sha256": "75829f9aa1819a52c37e4c8d6e3d3ef6532dd32a099cc44f9836eeb5ee7fbf18",
+        "lines": "78–90",
+        "fact": "Lean.ppExprWithInfos catches printer exceptions; with rawOnError=false it returns the first diagnostic prefix and with rawOnError=true the second. Both lack the omission glyph."
+      },
+      {
+        "path": "Lean/Meta/Basic.lean",
+        "git_blob": "11a50bf8ac4ac8714ec41c0c055b9ce72958962c",
+        "sha256": "10a230e7945738c1fda91acf52fc938778e2a8277fb82fcb97e65c6d0e782d63",
+        "lines": "2451–2462,3008–3015",
+        "fact": "Meta.ppExpr calls Meta.ppExprWithInfos, which invokes Lean.ppExprWithInfos in a captured printer context."
+      },
+      {
+        "path": "Lean/Util/CollectAxioms.lean",
+        "git_blob": "e789f33849debe5cc1f1d9bc60aa3e54a56df0d9",
+        "sha256": "b39bd22253a76816ee6d24284e69674d0b491be343fd71f9ee9376833d1485f6",
+        "lines": "23–24,37–74,101–118,148–154",
+        "fact": "collectAxioms uses imported precomputed entries where present, falling back to checked-kernel dependency traversal with a per-call cache."
+      },
+      {
+        "path": "Lean/PrettyPrinter/Delaborator/Basic.lean",
+        "git_blob": "e87733225cc617102091038a60873514f8df2a02",
+        "sha256": "92e19f6a1359fbad4685f5b33457e25b07a344786e4aaa1c7d9360adbffc316a",
+        "lines": "55–63,440–445,506–542",
+        "fact": "Each rendering constructs a fresh delaborator state and syntax/info result; maxSteps exhaustion produces the existing omission glyph."
+      },
+      {
+        "path": "Lean/Data/Json/Printer.lean",
+        "git_blob": "d70bc85224d5672b43bb4fabc32b2d84c2ff8800",
+        "sha256": "9402526c6c73e54dfcfdb7c00b956fab8e13b5dabd201a1ede5341c7b4c9f2e3",
+        "lines": "167–231",
+        "fact": "Json.compress builds a complete String before emission."
+      },
+      {
+        "path": "Lean/Expr.lean",
+        "git_blob": "fed5307e77dafbc437a79f6c9a5803495764c64a",
+        "sha256": "c2483cdc2c5d7444b27b2e4018444b271f1d32571d6740a05946b8d7fe07222b",
+        "lines": "298–514",
+        "fact": "Expr has derived raw Repr; the audit separately constructs its full Format and String."
+      }
+    ]
+  },
+  "guard_finding": "The old four guards rejected only⋯. A printer exception could therefore be emitted as an ordinary readable type/body field and evade that completeness guard and the original checker. The repair rejects both exact diagnostic prefixes at every required-public type,explicit contract body,actual-origin type and generated definition body site. Raw expressions and recursive Std3 checking were unaffected by this gap.",
+  "preserved": [
+    "All seven owners,54 required heads,16 explicit definitions and exhaustive private/generated actual-origin enumeration.",
+    "All PUBLIC/CONTRACT/AXIOMS/ORIGIN/TOTAL fields,complete readable/raw type and body printing,source options and stderr flushing.",
+    "Every declaration safety/kind/closed-expression/public-owner guard and recursive propext/Classical.choice/Quot.sound check.",
+    "All implementation modules and contribution manifest; no added hypothesis,source theorem or changed mathematical statement."
+  ],
+  "bounded_performance_findings": [
+    {
+      "status": "demonstrable duplication; not changed",
+      "finding": "Each of the54 required public types is independently pretty-printed and raw-rendered in both PUBLIC and AXIOMS loops under identical options. Reusing the same current-declaration render could preserve both complete rows, but no cache/deduplication was implemented. A persistent54-string cache could increase retained memory."
+    },
+    {
+      "status": "source-established limitation; not a measured cause",
+      "finding": "The stderr emitter flushes only after the complete pretty/raw fields and compressed JSON row have been built. It avoids retaining logInfo rows but does not stream field construction or bound the peak memory of one row."
+    },
+    {
+      "status": "no justified axiom-collector rewrite",
+      "finding": "The installed stock collector already has precomputed imported-axiom lookup and checked-kernel fallback. Its fresh per-call cache is visible, but no timing evidence identifies private fallback traversal as a bottleneck."
+    },
+    {
+      "status": "already appropriate enumeration",
+      "finding": "Audit7dc groups the full environment once by compiler-origin. Namespace filtering would lose required private/generated coverage; no scope reduction is justified."
+    }
+  ],
+  "execution_boundary": {
+    "Lean_process_started": false,
+    "concurrent_compiler_started": false,
+    "implementation_sources_edited": false,
+    "Audit_applied_to_running_or_published_source": false,
+    "branch_or_ref_changed": false,
+    "performance_profile_obtained": false,
+    "old_delay_or_SIGKILL_cause_established": false,
+    "candidate_compilation": "pending coordinated validation",
+    "independent_review": "requested from paper_audit",
+    "checker_guard_repair": "owned by paper_audit; must reject the same two prefixes and update the exact Audit pin",
+    "acceptance": "not established"
+  },
+  "conclusion": "The fail-closed guard repair is justified by exact primary source. No further performance source change is justified without concrete timing or declaration-level failure evidence. The report does not attribute the earlier >90-minute step or SIGKILL to any identified operation."
+}

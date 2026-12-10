@@ -1,0 +1,53 @@
+{
+  "schema": "composition-native-standard-wrapper-followup-review-v1",
+  "reviewer": "gap_audit",
+  "classification": "one-line validation-scope preservation; no source or acceptance change",
+  "old_workflow_blob": "c0e852ae1a71069a6c155e4d12d738b53f794c46",
+  "new_workflow_blob": "eab13d433cc7b966cb5a2ced6991e8353e26c8ba",
+  "delta_blob": "a2fcb2a82b89e52912daf3164d3620e1a3ccab2c",
+  "hash_verification": {
+    "bytes": 13632,
+    "sha256": "95adecedaf1d20b34f4f46e9c3a591c79817976939d0745c01ae42bdb3b8bf70",
+    "git_blob": "eab13d433cc7b966cb5a2ced6991e8353e26c8ba"
+  },
+  "exact_reversal": {
+    "one_changed_line": true,
+    "reversal_reproduces_c0_byte_for_byte": true,
+    "changes": [
+      {
+        "old_line": 51,
+        "new_line": 51,
+        "removed": [
+          "      INPUT_CONTRIBUTION: ${{ inputs.contribution }}"
+        ],
+        "added": [
+          "      INPUT_CONTRIBUTION: ${{ inputs.contribution || (github.ref == 'refs/heads/codex/composition-native-acceptance-9bf8' && 'ci/lean/contributions/homotopy-composition-preglue-20261210-9bf8.json') || '' }}"
+        ]
+      }
+    ]
+  },
+  "manifest": {
+    "path": "ci/lean/contributions/homotopy-composition-preglue-20261210-9bf8.json",
+    "blob": "927b3a545366e87a9fb8bb0f71a8971c4c9d12d0",
+    "implementation_roots": 7,
+    "audit_roots": 1
+  },
+  "expression_review": [
+    {
+      "input": "Nonempty inputs.contribution on any branch",
+      "result": "The original explicit input is retained unchanged."
+    },
+    {
+      "input": "Missing or empty contribution on refs/heads/codex/composition-native-acceptance-9bf8",
+      "result": "The exact unchanged seven-implementation/one-Audit manifest path is supplied."
+    },
+    {
+      "input": "Missing or empty contribution on every other branch or PR merge ref",
+      "result": "The value remains empty, preserving existing manifest-discovery behavior."
+    }
+  ],
+  "standard_effect": "The existing plan step receives a nonempty contribution on the owned acceptance branch even for source-only repairs, so its unchanged code requests --contribution and fresh=true. No planner, compiler, cache, fresh, audit, warning or admission command changes.",
+  "preservation": "Every other workflow byte, including both restore steps, events, permissions,concurrency,checkout,build,pack and upload commands, exactly matches c0. Source modules,manifest,ci.py andlean_gate.py are untouched.",
+  "handoff": "Any future collector retargeting to a new source using this workflow must also pin the reviewed95adeced workflow SHA256, rather than the older c0 digest. The earlier5c run and its c0-targeted collector remain historically exact.",
+  "decision": "Accepted source-only. No branch/ref change, source edit, compile, launch or proof/blueprint acceptance performed by reviewer."
+}
