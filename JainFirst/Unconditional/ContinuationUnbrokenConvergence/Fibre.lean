@@ -125,7 +125,7 @@ theorem tendsto_retainedIndexFibre_iff_maps
       (@nhds _ (TopologicalSpace.induced
         (fun q : RetainedIndexFibre (Z := Z) family δ lowerBrane upperBrane a
           lower upper input output k ↦ q.val.map) inferInstance) v) ↔ _
-  rw [nhds_induced, tendsto_comap_iff]; rfl
+  rw [nhds_induced, tendsto_comap_iff] <;> rfl
 
 /-- Whole-square convergence lifts to the same native index fibre once the
 supplied original source and limit derivatives have index `k`. -/
