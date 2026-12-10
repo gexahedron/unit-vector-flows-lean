@@ -191,7 +191,8 @@ def correct_root_readme(before_counts, after_counts, nodes, edges, base):
     text = raw.decode("utf-8")
     pattern = (r"The active blueprint has \*\*(\d+) actions and (\d+) arrows: "
                r"(\d+) Formalized, (\d+) Open and (\d+) Conditional\*\*\.")
-    matches = list(re.finditer(pattern, text))
+    matches = [match for match in re.finditer(pattern, text)
+               if int(match.group(1)) == nodes and int(match.group(2)) == edges]
     require(len(matches) == 1, "Missing or ambiguous active README headline")
     match = matches[0]
     displayed = dict(zip(("proved", "open", "conditional"), map(int, match.groups()[2:])))
