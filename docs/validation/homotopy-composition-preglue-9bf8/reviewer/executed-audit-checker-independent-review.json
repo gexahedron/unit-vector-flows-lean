@@ -1,0 +1,63 @@
+{
+  "schema": "composition-emitted-audit-checker-independent-source-review-v1",
+  "reviewer": "gap_audit",
+  "classification": "source-schema-and-coverage-review-only; no actual Audit acceptance",
+  "sources": {
+    "expectations": {
+      "blob": "c6cdbba3b605ac5818349ffa9247460e0338d635",
+      "sha256": "8d555aff6d1d1b240da609b32a2bfd48a6fc691ef3b00894e91873a006b80a20"
+    },
+    "checker": {
+      "blob": "ae901051bc3067106f507a01da7d315c528729ca",
+      "sha256": "9df5d7502ac79af891d41e01880162046d7debcb51a8274d5475649601a388b1"
+    },
+    "synthetic_tests": {
+      "blob": "caa24f603b307606b9537dd2d88b7ee509fc233b",
+      "sha256": "c104fb37493f5698ac4b90aa51f9a6c0575046630292853e91da31b0ae9f8abe"
+    },
+    "audit": {
+      "blob": "7dc23643ce3f5e6b421de162aec33d153a2e703e"
+    },
+    "contribution_manifest": {
+      "blob": "927b3a545366e87a9fb8bb0f71a8971c4c9d12d0"
+    }
+  },
+  "independent_inventory_comparison": {
+    "required_exact": true,
+    "required_count": 54,
+    "definition_inventory_exact": true,
+    "definitions": 16,
+    "owners_exact": true,
+    "owners": 7,
+    "counts": {
+      "definition": 16,
+      "theorem": 26,
+      "inductive": 6,
+      "constructor": 6
+    }
+  },
+  "source_schema_findings": [
+    "All emitted PUBLIC, both CONTRACT variants, AXIOMS, ORIGIN and TOTAL fields exactly match the reviewed7dc source.",
+    "UInt64 fingerprints are represented as natural JSON numbers, matching the checker's integer/bounds tests.",
+    "Required public declarations are checked against exact names, source owners and kinds, and matched to actual-origin type fingerprints plus full readable/raw type hashes.",
+    "CONTRACT rows must cover exactly every actual-origin definition; explicit definitions lack a generated marker and all other definitions must carry explicit_contract=false.",
+    "All actual-origin rows, including private/generated declarations, are accumulated without namespace-based exclusion; unknown owners, duplicate declarations, unsafe/partial/new-axiom kinds and unexpected recursive axioms are rejected.",
+    "Per-origin summaries and the unique final TOTAL are recomputed from all rows. Missing or extra rows that make inventory summaries inconsistent fail.",
+    "Input JSON duplicate keys, unknown fields, nonstandard numeric constants, malformed tag prefixes, incomplete rows, omission markers and compiler/provider diagnostics fail closed.",
+    "The reader processes plain or gzip UTF8 logs with bounded total and row sizes, and compares whole-file digests before/after review.",
+    "The CLI loads the exact pinned expectations bytes before parsing the log; all compiler/source/run/fresh/manual-contract/final-acceptance fields remain pending in the output."
+  ],
+  "tests": {
+    "author_report": "14 synthetic integrity tests passed, exit0,0.040s.",
+    "independent_action": "Read all synthetic test source and independently read/hash the exact local checker/expectations/test files; did not rerun tests.",
+    "local_hash_directory": "/tmp/paper-audit-9bf8-checker",
+    "actual_Lean_execution_inferred": false
+  },
+  "usage_requirements": [
+    "Use the CLI entry point or load_expectations, preserving its exact digest check.",
+    "Supply one complete exact fresh Audit module log. A combined standard job log can contain incremental and fresh Audit executions and is intentionally rejected as a mixed execution.",
+    "Bind the supplied log to the actual exact source head, standard plan, fresh output and successful compiler receipt independently.",
+    "Review complete retained readable/raw mathematical types and definition bodies in the authenticated log; a structural report or matching hashes alone cannot establish the paper contract."
+  ],
+  "decision": "Accepted as a read-only structural evidence checker for the pinned7dc/54-head inventory. No source change requested. Actual generated output, compiler success, provenance and mathematical acceptance remain pending."
+}
