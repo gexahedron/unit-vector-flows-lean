@@ -19,11 +19,29 @@ audit still require executable validation and elaborated-contract review.
 Independent source reviews are not substitutes for compiler acceptance.
 
 The current proof snapshot is
-`f233a1490a9eefc45adf3ca71c357a145e6c05a3`. It is submitted to full
-twelve-root validation in run 48496766199, producer
-`d91a66891b6d7e21a414aa3e6fa9880f4eee7322`. At this documentation
-checkpoint, executable acceptance remains pending. The producer differs
-from the proof snapshot only by the isolated validation workflow.
+`f233a1490a9eefc45adf3ca71c357a145e6c05a3`. Run 48496766199 reached
+its 25-minute incremental-build limit without retaining a Lean diagnostic.
+Its verified 45-member compact packet contains no strict fresh results or
+expanded audit. A repeated memory exception or specific source failure has
+not been established from that interrupted run.
+
+The next bounded diagnostic/validation run is 48508624565, submitted at
+2026-12-10 08:51 UTC with producer
+`fb9097f7f4a7bd3c17ecd82513f8f20c670b692b`. It first runs a private
+five-minute declaration-marked copy of the exact Original source through
+the unchanged direct checker. The diagnostic command avoids repeated
+section-binder elaboration and streams raw flushed boundary markers.
+Removing its precisely recorded additions restores the original bytes.
+Markers never establish asynchronous proof completion or acceptance.
+
+After uploading that diagnostic packet, the same runner may accept up to
+three separately pinned source repairs from the owned extension branch.
+A genuine owned-source change is required before the first full build;
+documentation-only checkpoints cannot trigger one. Every actual attempt
+must preserve the fixed controllers, manifest and dependency closure and
+pass all twelve fresh roots and the exhaustive audit. Full acceptance and
+independent elaborated-contract review are still pending. The producer
+differs from the proof snapshot only by this isolated validation workflow.
 
 The preceding full-cohort run 48490302449 passed complete native dependency
 admission but failed before the strict fresh phase. Original exhausted

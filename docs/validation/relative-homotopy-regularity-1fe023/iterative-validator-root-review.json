@@ -1,0 +1,63 @@
+{
+  "schema": "relative-homotopy-probe-iteration-root-review/v2",
+  "reviewer": "/root",
+  "purpose": "Executable-workflow review only; no proof compilation or mathematical acceptance is claimed.",
+  "reviewed_draft_sha256": "872ff2f882496109c2bc9b992bf1d59d3b997cb26e4e05b067c41311b86de626",
+  "activated_workflow_blob": "7e8586e1681058aeccaf2d188c70f8fdd16247bf",
+  "activated_workflow_sha256": "3829fc9acac572e9f6f61d5ea9bc6347e52c55b1d9df8eee30a8bf0c4fbf9647",
+  "activated_workflow_bytes": 103953,
+  "activation_delta": [
+    "Replace the three inert-draft header comments.",
+    "Delete exactly the false job guard; all embedded scripts and other parsed YAML values are identical."
+  ],
+  "initial_proof_source": "f233a1490a9eefc45adf3ca71c357a145e6c05a3",
+  "diagnostic_source_blob": "4f8783507d902fb9727ac1cf817c133e10b74e97",
+  "diagnostic_source_sha256": "26f34ef7bc700a55ad5bb4416c5da7c7d46f24be16486b430613433a510c9f9e",
+  "diagnostic_plan_blob": "65554cfa409cb88b2a9d8f85de598d5aaad4affc",
+  "diagnostic_plan_sha256": "9c00946633205307d2cec83a10fdd14b176b1aef6b89333ebb56fcae4fc51510",
+  "probe_helper_sha256": "ff1b11f6d12a0679053871a64bcf60097566f285a51d67281994508adb4528ea",
+  "iteration_controller_sha256": "3449e1d0c927adff8047f69b57f289edb8697f7d5faa752d1e52a1dc5a60d727",
+  "source_review": [
+    "Removing precisely the added Lean import, diagnostic option/custom command and 32 marker invocations reconstructs Original blob e5ac7de7e57c6105c36741e9fcd7e7520a1431f5 byte for byte (SHA256 e4c6e41dc9afea15314978b7f8bf85137f4cb492418ab43be9b50368286e07b9).",
+    "Pinned Lean4.36 Command.runTermElabM and stderr capture code were read directly. The replacement command is registered before section binders, calls Command.liftIO directly, and uses stderrAsMessages=false. A boundary marker is not proof acceptance.",
+    "The diagnostic uses the unchanged ci.py _strict/run_logged implementation with an explicit state lock, exclusive diagnostic source/output paths, nine admitted native imports plus pinned Lean companions, one gated 3500MiB worker, and a 300-second timeout.",
+    "The diagnostic receipt distinguishes the outer checker/timeout result from an observed actual compiler invocation and an available strict compiler result. Infrastructure-only failures cannot trigger the source-repair wait.",
+    "Only the exact watched extension branch is read. Each candidate must descend from the fixed proof and previous iteration; differences are restricted to the 12 owned Lean roots and explicit documentation paths. Manifest, configurations, controllers, 2479 dependency source blobs and external import frontier remain fixed.",
+    "Every candidate is checked out at an immutable SHA, planned separately, and rechecked after execution. Actual HEAD and source bytes must match the per-iteration plan.",
+    "The initial full build requires an actual owned-source change after the uploaded diagnostic. Documentation-only 9c1b does not qualify. No blind unchanged f233 full retry is admitted.",
+    "Each actual attempt uses unchanged local_ci build --fresh with all 12 roots and Audit, jobs=1, memory=4500MiB, guarded by at least7000MiB effective memory headroom.",
+    "Artifacts are uploaded with unique attempt/source names before bounded repair waits. Diagnostic outputs are excluded from accepted proof output and reusable owned checkpoints.",
+    "Final success requires all 12 stable strict results, exact 94 public heads, 15 definition bodies, 11 actual origins, and exhaustive recursive axiom records with only propext, Classical.choice, Quot.sound. Independent elaborated-contract and mathematical review is still required.",
+    "Stop-on-success, three-attempt cap, bounded 600-second source waits, fixed time/memory scopes and a non-continuable final verdict prevent false success after all failures."
+  ],
+  "static_verification": {
+    "bash_blocks_parsed": 32,
+    "inline_python_blocks_parsed": 8,
+    "reconstructed_python_helpers_parsed": 2,
+    "actual_fixed_audit_inventory": {
+      "owners": 11,
+      "public_heads": 94,
+      "contract_definitions": 15
+    },
+    "materializer_shells_executed_only_in_temporary_scratch_directory": true,
+    "reconstructed_scripts_exact": true,
+    "compiler_or_controller_executed": false
+  },
+  "inherited_baseline": {
+    "workflow_blob": "11ea483eeebb19a29ea1f7df3b8931122e19e3d0",
+    "sha256": "dd135e296a1f9903743714e987c503e0cbc4ff0b7eae2eff0488437ef9a3120d",
+    "unchanged_common_steps": 7,
+    "one_reviewed_adjustment": "Warmup's immutable plan source is PROOF_SOURCE_SHA after the explicit detached checkout; the workflow producer remains separately bound."
+  },
+  "conclusion": "No blocking executable-source defect found. Approved for bounded diagnostic/validation execution after the independent whole-workflow review. This is not acceptance of the new Lean cohort or closure of the parent action.",
+  "supersedes": "aa3e69de85fee27a49652be0eec0197d954fb8f2",
+  "reviewed_split_draft_sha256": "908174d32e0ee349c4083a604dbba4f4dda03d24f328228a03264e5f2baff075",
+  "platform_correction": {
+    "reason": "The unsplit materialization run blocks exceeded GitHub's documented 21000-character limit. That unpublished producer e47e6056105ac22f5b14d3d520c96874e2502623 must not be launched.",
+    "primary_source": "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax#jobsjob_idstepsrun",
+    "correction": "Only the two script materializers were split into sequential cat-write/cat-append pairs with final digest checks. All other steps, configurations and reconstructed script bytes are unchanged.",
+    "largest_run_characters": 17998,
+    "largest_run_bytes": 17998
+  },
+  "audit_review_boundary": "Any owned Audit source edit still requires independent review of its logic; unchanged inventory alone cannot establish unchanged audit machinery."
+}

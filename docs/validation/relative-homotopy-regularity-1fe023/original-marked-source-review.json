@@ -1,0 +1,60 @@
+{
+  "status": "SOURCE_REVIEW_PASS_NOT_COMPILED",
+  "marked_source_sha256": "26f34ef7bc700a55ad5bb4416c5da7c7d46f24be16486b430613433a510c9f9e",
+  "marked_source_blob": "4f8783507d902fb9727ac1cf817c133e10b74e97",
+  "marker_plan_sha256": "9c00946633205307d2cec83a10fdd14b176b1aef6b89333ebb56fcae4fc51510",
+  "marker_plan_blob": "65554cfa409cb88b2a9d8f85de598d5aaad4affc",
+  "restored_source_sha256": "e4c6e41dc9afea15314978b7f8bf85137f4cb492418ab43be9b50368286e07b9",
+  "restored_source_blob": "e5ac7de7e57c6105c36741e9fcd7e7520a1431f5",
+  "verified_markers": 32,
+  "all_exact_offsets_and_labels": true,
+  "unchanged_mathematical_bytes": true,
+  "proof_acceptance": false,
+  "reviewer": "/root/claims_audit",
+  "author_of_marked_source": "/root/paper_audit",
+  "proof_source_commit": "f233a1490a9eefc45adf3ca71c357a145e6c05a3",
+  "pinned_runtime": "lean-4.36.0-linux",
+  "primary_source_checks": [
+    {
+      "path": "/workspace/library-files/jain-6e96-recovery/runtime/lean-4.36.0-linux/src/lean/Lean/Elab/BuiltinEvalCommand.lean",
+      "git_blob": "2ec9947250df88e78330210acb37f9e960cb8d45",
+      "matches_plan_blob": true,
+      "sha256": "2f6bdac9d72d21a4354a9821b69e4cc7a0658abb7639ba56e4b3db78b8bae0d6",
+      "finding": "elabRunCmd calls elabEvalCore; the latter calls runTermElabM and wraps output in withIsolatedStreams."
+    },
+    {
+      "path": "/workspace/library-files/jain-6e96-recovery/runtime/lean-4.36.0-linux/src/lean/Lean/Elab/Command.lean",
+      "git_blob": "b9e0e1752b68961d03e2c12ce95d4640bcf797e3",
+      "matches_plan_blob": true,
+      "sha256": "66c5f6e25fa3b9da8e1633665ad0bc9e1215f0c24cede6a0434a1ebd17925c7d",
+      "finding": "runTermElabM elaborates scope.varDecls; Command.liftIO directly lifts IO into CommandElabM."
+    },
+    {
+      "path": "/workspace/library-files/jain-6e96-recovery/runtime/lean-4.36.0-linux/src/lean/Lean/CoreM.lean",
+      "git_blob": "bd521cb0b878d111a0a7c5c29d0a01fdc3772aea",
+      "matches_plan_blob": true,
+      "sha256": "d73fb229b840ac4311a740f971dfb68de90e27a200aa04d9bd8c3b39daf3d480",
+      "finding": "stderrAsMessages defaults to true."
+    },
+    {
+      "path": "/workspace/library-files/jain-6e96-recovery/runtime/lean-4.36.0-linux/src/lean/Lean/Language/Lean.lean",
+      "git_blob": "85743c0766d90a69b2c25310648091dd600c997f",
+      "matches_plan_blob": true,
+      "sha256": "bba6c18e26f5aec20dfebf8d7a5095be3b52e1d3f6e8464befd9d81498241dec",
+      "finding": "The outer command processor isolates stderr according to the current scope's stderrAsMessages option."
+    },
+    {
+      "path": "/workspace/library-files/jain-6e96-recovery/runtime/lean-4.36.0-linux/src/lean/Init/System/IO.lean",
+      "git_blob": "0ba291b145184c80beb3e20d1a5548dc134d175f",
+      "matches_plan_blob": true,
+      "sha256": "409886ee25dd6ee5455dbb83269edbef98012dd22c5b6c45198b47514aeaca25",
+      "finding": "Stream.putStrLn and Stream.flush provide the direct output operations."
+    }
+  ],
+  "source_conclusion": "Direct CommandElab callback calls only Command.liftIO; registration occurs before original variables; diagnostic stderrAsMessages=false and explicit flush support direct-runner streaming.",
+  "limits": [
+    "Not compiled or executed.",
+    "Markers establish reached source boundaries, not asynchronous proof completion.",
+    "The 5-minute diagnostic is excluded from proof/audit acceptance."
+  ]
+}
