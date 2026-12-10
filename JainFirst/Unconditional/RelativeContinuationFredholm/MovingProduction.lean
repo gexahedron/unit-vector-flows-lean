@@ -40,6 +40,7 @@ set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 17000000
 set_option synthInstance.maxHeartbeats 240000
+set_option diagnostics true
 
 variable {Index : Type} [Fintype Index]
 local notation "R²" => EuclideanSpace ℝ (Fin 2)
@@ -79,6 +80,26 @@ local instance relativeProductionJetFinite : FiniteDimensional ℝ Jet := by
   let _ : FiniteDimensional ℝ (Point →L[ℝ] Feature) := ContinuousLinearMap.finiteDimensional
   exact Module.Finite.prod
 local instance : Fact ((1 : ℝ≥0∞) ≤ 4) := ⟨by norm_num⟩
+
+-- Bind the original restricted and product norms throughout the public
+-- contract, as in the native moving-section supplier.
+local instance relativeProductionStateNormedSpace
+    (index : Type) [Fintype index] (weight : ℝ)
+    (boundaryPlanes : Bool → ℝ → Submodule ℝ ((ℂ × (R² × R²)) × (index → R²))) :
+    NormedSpace ℝ (StripW1p weight boundaryPlanes 4) :=
+  Submodule.normedSpace (𝕜 := ℝ) (R := ℝ) (StripW1p weight boundaryPlanes 4)
+
+local instance relativeProductionStateParameterNormedSpace
+    (index : Type) [Fintype index] (weight : ℝ)
+    (boundaryPlanes : Bool → ℝ → Submodule ℝ ((ℂ × (R² × R²)) × (index → R²))) :
+    NormedSpace ℝ (StripW1p weight boundaryPlanes 4 × Parameter) :=
+  Prod.normedSpace
+
+local instance relativeProductionStateNeckNormedSpace
+    (index : Type) [Fintype index] (weight : ℝ)
+    (boundaryPlanes : Bool → ℝ → Submodule ℝ ((ℂ × (R² × R²)) × (index → R²))) :
+    NormedSpace ℝ (StripW1p weight boundaryPlanes 4 × ℝ) :=
+  Prod.normedSpace
 
 variable {R : ℝ} {hR : 0 < R} (W : NativeCylindricalTestWindow hR) (forward : Bool)
 variable {B₀ B₁ H₀ H₁ N₀ N₁ : Type}
