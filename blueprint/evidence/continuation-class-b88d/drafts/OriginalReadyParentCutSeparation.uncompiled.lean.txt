@@ -66,7 +66,7 @@ theorem distant_fixed_growing_closed_balls_disjoint
     have h := (lt_div_iff₀ hm).1 hFar
     simpa only [zero_mul] using h
   have hNumer : |R| *m n+|S n| *m n < d n :=
-    (div_lt_iff₀ hd).1 (by simpa only [add_div,mul_div_assoc] using hSmall)
+    (div_lt_one hd).1 (by simpa only [add_div,mul_div_assoc] using hSmall)
   have hFirst : R*|r n| ≤ |R| *m n :=
     (mul_le_mul_of_nonneg_right (le_abs_self R) (abs_nonneg (r n))).trans
       (mul_le_mul_of_nonneg_left (le_max_left _ _) (abs_nonneg R))

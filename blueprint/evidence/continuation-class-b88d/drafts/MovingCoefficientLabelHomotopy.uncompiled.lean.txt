@@ -112,7 +112,8 @@ private theorem exists_graph_label_homotopyEquiv
         change ((verticalPlanarHomotopy prof 1 z.val.1.1, z.val.1.2), z.val.2) = z.val
         simp [verticalPlanarHomotopy] }
   refine ⟨⟨inc, ret, ?_, ⟨H⟩⟩, rfl, hRet, fun _ ↦ rfl⟩
-  rw [hRet]
+  simpa only [hRet] using
+    ContinuousMap.Homotopic.refl (ContinuousMap.id (cobordismFixedBoundaryLower prof P))
 
 section ActualCoefficientLabels
 

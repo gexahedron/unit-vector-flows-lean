@@ -68,7 +68,7 @@ private theorem distant_growing_support_avoids_fixed_affine_test
     have h := (lt_div_iff₀ hm).1 hFar
     simpa only [zero_mul] using h
   have hNumer : B*m n+|R n| *m n < d n :=
-    (div_lt_iff₀ hd).1 (by simpa only [add_div,mul_div_assoc] using hSmall)
+    (div_lt_one hd).1 (by simpa only [add_div,mul_div_assoc] using hSmall)
   have hDisp : dist (c n) (StableExtraction.planeRescale (c n) (r n) z) ≤ B*m n := by
     have hEq : dist (c n) (StableExtraction.planeRescale (c n) (r n) z) =
         |r n| *‖z‖ := by
