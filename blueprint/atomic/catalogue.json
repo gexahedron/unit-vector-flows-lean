@@ -28258,7 +28258,7 @@
       "assumptions": "Retain the selected problem and allowed breaking b specified in continuation-maps--breaking-preglue, the original δ, and the same preglue, frames, phase and correction family; only thresholds may increase."
     },
     {
-      "status": "open",
+      "status": "conditional",
       "legacyId": "continuation-regularity",
       "group": "Ordinary strips and minimal discs",
       "paper": "s3",
@@ -28275,10 +28275,32 @@
       ],
       "files": [
         "JainFirst/Analysis/NativeCurveLocalFullness.lean",
-        "JainFirst/Pairwise/NativeSelectedContinuationZeroChartsSelectedHomeomorph.lean"
+        "JainFirst/Pairwise/NativeSelectedContinuationZeroChartsSelectedHomeomorph.lean",
+        "JainFirst/Unconditional/ContinuationLocalFullness/FixedParameter.lean",
+        "JainFirst/Unconditional/ContinuationLocalFullness/RealCoordinate.lean",
+        "JainFirst/Unconditional/ContinuationLocalFullness/NativeTopology.lean",
+        "JainFirst/Unconditional/ContinuationLocalFullness/Curve.lean",
+        "JainFirst/Unconditional/ContinuationLocalFullness/Recovery.lean",
+        "JainFirst/Unconditional/ContinuationLocalFullness/NativeRecovery.lean",
+        "JainFirst/Unconditional/ContinuationLocalFullness/Paper.lean",
+        "JainFirst/Unconditional/ContinuationLocalFullness/Audit.lean"
       ],
-      "evidence": "Open. Generic tool: isOpenEmbedding_of_realCoordinates (JainFirst/Analysis/NativeCurveLocalFullness.lean). Template: gluing-uniqueness--local-fullness. Missing: the application to the continuation recoveries.",
-      "assumptions": "Retain the selected problem and allowed breaking b specified in continuation-maps--breaking-preglue, the original δ, and the same preglue, frames, phase and correction family; only thresholds may increase."
+      "evidence": "Conditional application. ContinuationLocalFullness.retainedCorrections_localFullness proves that the literal tube maps of the same retained correction states over every open neck interval containing a neck on a sufficiently late ray contain a neighbourhood of that recovery in the original retained index-one fibre. nativeStripRay_openInterval gives the identical conclusion for the actual native strips with the original compactified-map induced topology. The proof constructs a real coordinate on the full fixed-parameter native fibre from the original retained zero chart and the same represented state derivative's Fredholmness, index one and surjectivity, then applies the continuous injective real-curve theorem. The compiled paper_localFullness eliminator covers all nine original PaperContinuation constructors at the caller's unchanged parameter, weight, full endpoint paths and boundary tracks. The three original Open prerequisites still supply injectivity, continuity and the same recoveries' original retained index-one attachments. The continuation component is neither translated nor quotiented. Accepted evidence: docs/validation/continuation-local-fullness-4f58/verification-82ac107a.json.",
+      "assumptions": "Retain the selected problem and allowed breaking b specified in continuation-maps--breaking-preglue, the original δ, and the same preglue, frames, phase and correction family; only thresholds may increase.",
+      "conditionalOn": [
+        {
+          "node": "continuation-maps--breaking-injectivity",
+          "hypothesis": "For each original allowed breaking b, on one later ray (N_b, infinity), the literal compactified maps g_{b,R} of the native recoveries of the same selected correction states x_{b,R} are injective in R. Retain the same required K, selected member and parameter, original positive delta, full endpoint paths, preglue, frames, phase and coherent correction family; only the neck threshold may increase."
+        },
+        {
+          "node": "continuation-maps--breaking-native-continuity",
+          "hypothesis": "On that same later ray, R maps to the literal compactified map g_{b,R} of the same native recovery continuously in the original continuous-map space C(Square, M). Equivalently, use the original native topology induced by the full compactified-map readout, as identified by nativeStripMapHomeomorph. The datum, parameter, positive weight, full boundary tracks and endpoint paths, frames, phase and correction states are unchanged."
+        },
+        {
+          "node": "continuation-maps--breaking-recovered-index-one",
+          "hypothesis": "Each of those same recoveries on the same later ray has the original native index-one fibre's retained regularity witness: one RetainedNativeChart C and one represented state z with (z, a) in C.stateDomain and z in C.tube.core, with C.tube.map z equal to that literal recovery and C.sectionMap (z, a) = 0. For the SAME actual derivative fderiv (fun y => C.sectionMap (y, a)) z, the witness retains Fredholmness, equality of its index with C.stateLinearization.index, surjectivity, and index equal to one. The index-attachment prerequisite supplies index one for this same derivative; the already proved continuation-regularity action supplies the regularity side of the original contract. These are precisely the expanded HasRetainedIndexOneWitness clauses recorded by HasRetainedIndexOneMap, with the original family, member, positive weight and full chords unchanged. No unrelated chart, replacement index function or independent membership certificate is substituted."
+        }
+      ]
     },
     {
       "status": "open",
@@ -43613,6 +43635,152 @@
           "sourceSha256": "7372dfc907e17955111b878f5da4072af17edfc075cc757ac3c0b7cb05efcc9a",
           "activeSupport": [
             "continuation-maps--breaking-phase-slice"
+          ]
+        }
+      ]
+    },
+    "continuationLocalFullness4f58": {
+      "action": "continuation-maps--breaking-local-fullness",
+      "status": "conditional",
+      "acceptance": "docs/validation/continuation-local-fullness-4f58/verification-82ac107a.json",
+      "proofSourceCommit": "8aae6fe5829cafb925b5882268572ce5dbfa2054",
+      "publicationBaseCommit": "82ac107abaf37ef4eb8740863f12d5bd90cf1bfd",
+      "originalActionHistory": "blueprint/atomic/history/continuation-local-fullness-4f58-before.json",
+      "originalPrerequisites": [
+        "continuation-maps--breaking-injectivity",
+        "continuation-maps--breaking-native-continuity",
+        "continuation-maps--breaking-recovered-index-one",
+        "continuation-analysis--native-local-zeros",
+        "continuation-regularity"
+      ],
+      "conditionalOn": [
+        {
+          "node": "continuation-maps--breaking-injectivity",
+          "hypothesis": "For each original allowed breaking b, on one later ray (N_b, infinity), the literal compactified maps g_{b,R} of the native recoveries of the same selected correction states x_{b,R} are injective in R. Retain the same required K, selected member and parameter, original positive delta, full endpoint paths, preglue, frames, phase and coherent correction family; only the neck threshold may increase."
+        },
+        {
+          "node": "continuation-maps--breaking-native-continuity",
+          "hypothesis": "On that same later ray, R maps to the literal compactified map g_{b,R} of the same native recovery continuously in the original continuous-map space C(Square, M). Equivalently, use the original native topology induced by the full compactified-map readout, as identified by nativeStripMapHomeomorph. The datum, parameter, positive weight, full boundary tracks and endpoint paths, frames, phase and correction states are unchanged."
+        },
+        {
+          "node": "continuation-maps--breaking-recovered-index-one",
+          "hypothesis": "Each of those same recoveries on the same later ray has the original native index-one fibre's retained regularity witness: one RetainedNativeChart C and one represented state z with (z, a) in C.stateDomain and z in C.tube.core, with C.tube.map z equal to that literal recovery and C.sectionMap (z, a) = 0. For the SAME actual derivative fderiv (fun y => C.sectionMap (y, a)) z, the witness retains Fredholmness, equality of its index with C.stateLinearization.index, surjectivity, and index equal to one. The index-attachment prerequisite supplies index one for this same derivative; the already proved continuation-regularity action supplies the regularity side of the original contract. These are precisely the expanded HasRetainedIndexOneWitness clauses recorded by HasRetainedIndexOneMap, with the original family, member, positive weight and full chords unchanged. No unrelated chart, replacement index function or independent membership certificate is substituted."
+        }
+      ],
+      "nodeSha256": "b39c4805e01172435ce99efbadd492e6f0b6624301c4a351425cb54f0645c4b6",
+      "statusCountsBefore": {
+        "proved": 610,
+        "open": 132,
+        "conditional": 9
+      },
+      "statusCountsAfter": {
+        "proved": 610,
+        "open": 131,
+        "conditional": 10
+      },
+      "remainingBoundary": "Construction of the coherent correction family, injectivity, native continuity and attachment of its original index-one witnesses remain their separate original obligations. This conditional application does not construct gluing zeros, prove a cross-chart index comparison, produce boundary convergence or coverage, assemble compactifications, or close the Jain conjecture.",
+      "originalStatementAssumptionsAndNeedsPreserved": true,
+      "allOtherActionsPreserved": true,
+      "frozenStructureAndGeometryPreserved": true,
+      "sourceSha256": {
+        "JainFirst/Unconditional/ContinuationLocalFullness/Audit.lean": "a1787ddd16fe995083e83762814030a0dfece8e6c060cb8538bd0882a4cfb84f",
+        "JainFirst/Unconditional/ContinuationLocalFullness/Curve.lean": "bf2ddb15f86b7ce9076c168bbd8697b2dee78618ce515cb21a6872bf69f26954",
+        "JainFirst/Unconditional/ContinuationLocalFullness/FixedParameter.lean": "a7c6fd1ed4f4bbe94f51eb858fd4baa2a96dfcf7b5341eaf2b8980c42b818a82",
+        "JainFirst/Unconditional/ContinuationLocalFullness/NativeRecovery.lean": "965e2c5d8916abc39642cc69f4249c8b6b599e6cc7ad2f71b4d70fca98a3f443",
+        "JainFirst/Unconditional/ContinuationLocalFullness/NativeTopology.lean": "e99baa5bd122d666538329ea2845158da98c1b8f29b09d2cab9507577fae0b6a",
+        "JainFirst/Unconditional/ContinuationLocalFullness/Paper.lean": "6655e5d4f1323b91497e3fa8c3e3f30e6473c4f861cd4ec10744c55b4a67a252",
+        "JainFirst/Unconditional/ContinuationLocalFullness/RealCoordinate.lean": "16e0785c8b4ecfd0d7a832becb377bb8430a4499ff333bc0ab6f3f30b7ba4a32",
+        "JainFirst/Unconditional/ContinuationLocalFullness/Recovery.lean": "a29f45064aa48ebbe38f537e06f83571434b3404b91f3d80b4c5071dfdd83fa4"
+      },
+      "acceptedEvidence": {
+        "verification": {
+          "path": "docs/validation/continuation-local-fullness-4f58/verification-82ac107a.json",
+          "sha256": "3f7bb9ef744381d6a9cce45368dc633e7526196a727c6be6514e7c7c19c02589",
+          "result": "accepted"
+        },
+        "strictGate": {
+          "path": "docs/validation/continuation-local-fullness-4f58/strict-acceptance.json",
+          "sha256": "da44b3e86669061f5222f2b69b972c306aa1cc70007d966ce1cadcf0ec8684cc",
+          "result": "accepted"
+        },
+        "audit": {
+          "path": "docs/validation/continuation-local-fullness-4f58/actual-audit-acceptance.json",
+          "sha256": "c5732f45939905aa448e095c5f88829275c39ec7c4bdb3fdbcc32dca7db5b3b6",
+          "result": "accepted"
+        },
+        "contractReview": {
+          "path": "docs/validation/continuation-local-fullness-4f58/actual-contract-acceptance.json",
+          "sha256": "4d0607478596fa42785c646a0afec4d8d422ab4b4391764a6257409ca913a704",
+          "result": "accepted"
+        },
+        "evidenceReview": {
+          "path": "docs/validation/continuation-local-fullness-4f58/independent-evidence-acceptance.json",
+          "sha256": "51610e800f7e21342abf456579f79ac8bf398e1bb826cf734c5ed4f5dc24cc20",
+          "result": "accepted"
+        },
+        "integrationReview": {
+          "path": "docs/validation/continuation-local-fullness-4f58/source-integration-82ac107a-current-main-review.json",
+          "sha256": "ae2843f0ac7a8e4265ccbe8deedc772bd6c5e722aa28eabd80f6315aaccb915b",
+          "result": "accepted"
+        }
+      },
+      "current": true,
+      "scope": "Conditional application. ContinuationLocalFullness.retainedCorrections_localFullness proves that the literal tube maps of the same retained correction states over every open neck interval containing a neck on a sufficiently late ray contain a neighbourhood of that recovery in the original retained index-one fibre. nativeStripRay_openInterval gives the identical conclusion for the actual native strips with the original compactified-map induced topology. The proof constructs a real coordinate on the full fixed-parameter native fibre from the original retained zero chart and the same represented state derivative's Fredholmness, index one and surjectivity, then applies the continuous injective real-curve theorem. The compiled paper_localFullness eliminator covers all nine original PaperContinuation constructors at the caller's unchanged parameter, weight, full endpoint paths and boundary tracks. The three original Open prerequisites still supply injectivity, continuity and the same recoveries' original retained index-one attachments. The continuation component is neither translated nor quotiented.",
+      "records": [
+        {
+          "path": "JainFirst/Unconditional/ContinuationLocalFullness/FixedParameter.lean",
+          "sourceSha256": "a7c6fd1ed4f4bbe94f51eb858fd4baa2a96dfcf7b5341eaf2b8980c42b818a82",
+          "activeSupport": [
+            "continuation-maps--breaking-local-fullness"
+          ]
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationLocalFullness/RealCoordinate.lean",
+          "sourceSha256": "16e0785c8b4ecfd0d7a832becb377bb8430a4499ff333bc0ab6f3f30b7ba4a32",
+          "activeSupport": [
+            "continuation-maps--breaking-local-fullness"
+          ]
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationLocalFullness/NativeTopology.lean",
+          "sourceSha256": "e99baa5bd122d666538329ea2845158da98c1b8f29b09d2cab9507577fae0b6a",
+          "activeSupport": [
+            "continuation-maps--breaking-local-fullness"
+          ]
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationLocalFullness/Curve.lean",
+          "sourceSha256": "bf2ddb15f86b7ce9076c168bbd8697b2dee78618ce515cb21a6872bf69f26954",
+          "activeSupport": [
+            "continuation-maps--breaking-local-fullness"
+          ]
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationLocalFullness/Recovery.lean",
+          "sourceSha256": "a29f45064aa48ebbe38f537e06f83571434b3404b91f3d80b4c5071dfdd83fa4",
+          "activeSupport": [
+            "continuation-maps--breaking-local-fullness"
+          ]
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationLocalFullness/NativeRecovery.lean",
+          "sourceSha256": "965e2c5d8916abc39642cc69f4249c8b6b599e6cc7ad2f71b4d70fca98a3f443",
+          "activeSupport": [
+            "continuation-maps--breaking-local-fullness"
+          ]
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationLocalFullness/Paper.lean",
+          "sourceSha256": "6655e5d4f1323b91497e3fa8c3e3f30e6473c4f861cd4ec10744c55b4a67a252",
+          "activeSupport": [
+            "continuation-maps--breaking-local-fullness"
+          ]
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationLocalFullness/Audit.lean",
+          "sourceSha256": "a1787ddd16fe995083e83762814030a0dfece8e6c060cb8538bd0882a4cfb84f",
+          "activeSupport": [
+            "continuation-maps--breaking-local-fullness"
           ]
         }
       ]
