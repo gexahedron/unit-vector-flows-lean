@@ -25,3 +25,21 @@ reference equality.
 
 Source-only independent review:
 `../research/compact-construction-independent-review.json`.
+
+## First diagnostic and focused revision
+
+Run 48449911444 reached all three roots: FixedZero and CompactReferenceRetain
+passed, while CompactConstruction failed at its three post-structure binders
+with captured Edge type-name errors. The exhaustive audit was not part of this
+diagnostic.
+
+The current CompactConstruction revision expands only those Model/Target
+aliases to the original literal sphere-product types. The exact source repair
+has independent source review, but its fresh compiler result is pending.
+The other two sources and all common planner, strict compiler and inherited
+artifact admission requirements are unchanged. The original parameter-sections
+action remains Open.
+
+The full first-run log and author-side original-record reconciliation are
+preserved here. They establish the reported diagnostic outcome, not whole-action
+or exhaustive-origin acceptance.
