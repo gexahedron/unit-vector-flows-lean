@@ -1,0 +1,377 @@
+    strict_result = read("run/strict-results.json")
+    require(strict_result["audits"] == AUDITS, "Common strict audit scope differs")
+    strict = strict_result["records"]
+    prerequisites = read("control/prerequisite-results.json")
+    require(len(strict) == 10 and {r["module"] for r in strict} == set(OWNED), "Fresh root result inventory differs")
+    require(prerequisites["exact_allowlist"] == EXTRA and len(prerequisites["records"]) == 84
+            and {r["module"] for r in prerequisites["records"]} == set(EXTRA), "Prerequisite result inventory differs")
+    first = strict[0]
+    actual_source = PurePosixPath(first["compiler_command"][-1])
+    proof_repo = actual_source
+    for _ in PurePosixPath(source_path(first["module"])).parts:
+        proof_repo = proof_repo.parent
+    require(proof_repo.is_absolute() and proof_repo.name == "proof", "Unexpected proof checkout path")
+    run_path = proof_repo / ".lean-ci/runs" / ("disc-raw-full-convergence-ea06-" + PROOF)
+    gate = proof_repo / ".lean-ci/toolchains" / ABI / "bin/lean"
+    compiler = runtime_root / "bin/lean"
+    require(read("control/active-run.json") == {"run": str(run_path), "proof_commit": PROOF}, "Active run path binding differs")
+
+    admission = read("control/staged-binding.json")
+    require(admission["schema"] == "ea06-staged-admission/v1"
+            and admission["proof_commit"] == PROOF
+            and admission["controller_files"] == ALL_CONTROLLER_HASHES
+            and admission["run_id"] == str(RUN) and admission["run_attempt"] == str(ATTEMPT)
+            and admission["repo"] == str(proof_repo)
+            and admission["output"] == str(proof_repo.parent / "export")
+            and admission["jobs"] == 1 and admission["memory_mib"] == 10000
+            and admission["owned_roots"] == OWNED and admission["prerequisites"] == EXTRA
+            and admission["runtime_qualification_sha256"] == files.sha("control/runtime-qualification.json")
+            and admission["source_graph_sha256"] == files.sha("control/source-graph.json")
+            and admission["donor_source_equality_sha256"] == files.sha("control/donor-source-equality.json")
+            and admission["native_retry_scope_sha256"] == files.sha("control/native-retry-scope.json")
+            and admission["plan_sha256"] == files.sha("run/plan.json")
+            and admission["acceptance"] == "admission-progress-only",
+            "Staged admission identity or immutable input binding differs")
+    environment = admission["stage_environment"]
+    require(set(environment) == {
+        "LAKE_ARTIFACT_CACHE", "LAKE_RESTORE_ARTIFACTS", "LAKE_CACHE_DIR",
+        "LEAN", "LEAN_SYSROOT", "LEAN_PATH", "LAKE_OVERRIDE_LEAN", "JAIN_REAL_LEAN",
+        "JAIN_LEAN_SLOTS", "JAIN_LEAN_JOBS", "JAIN_LEAN_MEMORY_MIB",
+        "JAIN_RAWDISC_RUNTIME_ROOT", "JAIN_RAWDISC_RUNTIME_QUAL_SHA256"},
+        "Staged compiler/cache environment scope differs")
+    fixed_environment = {
+        "LAKE_ARTIFACT_CACHE": "true", "LAKE_RESTORE_ARTIFACTS": "true",
+        "LAKE_OVERRIDE_LEAN": "true", "LEAN": str(gate),
+        "LEAN_SYSROOT": str(gate.parent.parent), "JAIN_REAL_LEAN": str(compiler),
+        "JAIN_LEAN_JOBS": "1", "JAIN_LEAN_MEMORY_MIB": "10000",
+        "JAIN_RAWDISC_RUNTIME_ROOT": str(runtime_root),
+        "JAIN_RAWDISC_RUNTIME_QUAL_SHA256": files.sha("control/runtime-qualification.json")}
+    require(all(environment[k] == v for k, v in fixed_environment.items()),
+            "Staged execution environment differs from authenticated compiler/recipe")
+    cache_root = PurePosixPath(environment["LAKE_CACHE_DIR"])
+    require(cache_root.is_absolute() and cache_root.name == ABI
+            and cache_root.as_posix() == environment["LAKE_CACHE_DIR"] and ".." not in cache_root.parts
+            and environment["JAIN_LEAN_SLOTS"] == str(cache_root / "worker-slots")
+            and isinstance(environment["LEAN_PATH"], str) and bool(environment["LEAN_PATH"]),
+            "Staged cache/worker/import environment binding is incomplete")
+
+    hydration_binding = read("control/staged-hydration-binding.json")
+    require(hydration_binding["acceptance"] == "qualified-dependency-progress-only",
+            "Unexpected native hydration binding disposition")
+    for key, member in (("admission_sha256", "control/staged-binding.json"),
+                        ("native_hydration_sha256", "control/native-hydration.json"),
+                        ("inherited_sha256", "control/inherited-artifacts.json"),
+                        ("external_sha256", "control/external-library-artifacts.json")):
+        require(hydration_binding[key] == files.sha(member),
+                "Staged hydration input identity chain differs: " + member)
+
+    prerequisite_order, visiting = [], set()
+    def visit_prerequisite(module):
+        require(module not in visiting, "Cyclic admitted prerequisite order")
+        if module in prerequisite_order:
+            return
+        visiting.add(module)
+        for dependency in nodes[module]["project_imports"]:
+            require(dependency not in OWNED, "Prerequisite depends on an owned proof")
+            if dependency in EXTRA:
+                visit_prerequisite(dependency)
+        visiting.remove(module)
+        prerequisite_order.append(module)
+    for module in EXTRA:
+        visit_prerequisite(module)
+    require(admission["prerequisite_order"] == prerequisite_order
+            and [row["module"] for row in prerequisites["records"]] == prerequisite_order,
+            "Actual prerequisite receipts differ from the admitted topological order")
+    individual_receipts = set()
+    for row in prerequisites["records"]:
+        member = "control/prerequisite-receipts/" + row["module"] + ".json"
+        require(read(member) == row, "Individual prerequisite receipt differs from aggregate")
+        individual_receipts.add(member)
+    require({name for name in files if name.startswith("control/prerequisite-receipts/")} == individual_receipts,
+            "Unexpected prerequisite receipt scope")
+
+    prerequisite_cache = reconcile_prerequisite_reuse(files, graph, prerequisites, prerequisite_order)
+
+    prerequisite_batches = reconcile_prerequisite_batches(files, prerequisite_order, environment)
+
+    stages = ["admit", "hydrate", *["prerequisite-" + str(i) for i in range(1, 85)],
+              *["prerequisite-batch-" + str(i) for i in range(1, 85, 12)], "strict"]
+    stage_members = {"control/staged-" + kind + "/" + stage + ".json"
+                     for kind in ("starts", "finishes") for stage in stages}
+    require({name for name in files if name.startswith(("control/staged-starts/", "control/staged-finishes/"))}
+            == stage_members, "Incomplete or unexpected recorded stage sequence")
+    for stage in stages:
+        started = read("control/staged-starts/" + stage + ".json")
+        finished = read("control/staged-finishes/" + stage + ".json")
+        require(started["stage"] == stage and started["acceptance"] == "observation-only"
+                and isinstance(started["started_unix"], (int, float))
+                and math.isfinite(started["started_unix"])
+                and finished["stage"] == stage and finished["exit_code"] == 0
+                and finished["acceptance"] == "recorded-stage-result-only"
+                and isinstance(finished["elapsed_seconds"], (int, float))
+                and math.isfinite(finished["elapsed_seconds"]) and finished["elapsed_seconds"] >= 0,
+                "Required staged invocation did not finish successfully: " + stage)
+        for resource in (started["resources"], finished["resources"]):
+            require(resource["lean_jobs"] == 1 and resource["lean_memory_mib"] == 10000,
+                    "Stage resource declaration differs from exact compiler recipe")
+    swap = read("control/runner-resources.json")
+    require(isinstance(swap["available_bytes"], int) and swap["available_bytes"] >= 0
+            and swap["reserved_for_build_gib"] == 6
+            and swap["swap_gib"] == min(4, max(0, swap["available_bytes"] // 1024**3 - 6))
+            and isinstance(swap["meminfo_before"], str),
+            "Bounded disposable swap resource observation differs from frozen workflow")
+
+    for module, row in nodes.items():
+        for input_path, input_sha in row["source_inputs"].items():
+            path = PurePosixPath(input_path)
+            require(path.is_absolute() and path.as_posix() == input_path and ".." not in path.parts,
+                    "Noncanonical compiler source input path")
+            if path.is_relative_to(proof_repo):
+                relative = path.relative_to(proof_repo)
+                if relative.parts[0] == "JainFirst" or relative.as_posix() == "JainFirst.lean":
+                    require(relative.as_posix() in git
+                            and input_sha == git[relative.as_posix()]["sha256"],
+                            "Direct project source input differs from pinned Git bytes")
+                elif relative.parts[:2] == (".lake", "packages"):
+                    require(len(relative.parts) >= 4 and relative.parts[2] in locked_names,
+                            "Direct package source input is outside the pinned package names")
+            elif path.is_relative_to(runtime_root):
+                require(input_sha == runtime_digest(path.relative_to(runtime_root).as_posix()),
+                        "Direct stock source input differs from authenticated runtime bytes")
+        for dependency in row["project_imports"]:
+            require(row["source_inputs"].get(str(proof_repo / source_path(dependency)))
+                    == git[source_path(dependency)]["sha256"],
+                    "Direct project source input inventory is incomplete")
+
+    inherited = read("run/strict-inherited.json")
+    require(inherited["owned_roots"] == OWNED and inherited["inputs_stable"] is True, "Borrowed fresh inputs unstable")
+    expected_outputs = set()
+    output_map = {}
+    for rows, fresh in ((prerequisites["records"], False), (strict, True)):
+        for row in rows:
+            m = row["module"]
+            stem = (run_path / "strict" if fresh else proof_repo / ".lake/build/lib/lean") / m.replace(".", "/")
+            full_outputs = {str(stem) + s for s in PARTS}
+            recorded_outputs = {str(run_path / p): h for p, h in row["outputs_sha256"].items()} if fresh else row["outputs_sha256"]
+            recipe = [str(compiler), "-DwarningAsError=true", "-j1", "-M10000", "-o", str(stem) + ".olean",
+                      "-i", str(stem) + ".ilean", str(proof_repo / source_path(m))]
+            require(row["status"] == "passed" and row["exit_code"] == 0 and row["inputs_stable"] is True
+                    and row["source_sha256"] == nodes[m]["source_sha256"]
+                    and row["compiler_sha256"] == COMPILER and set(recorded_outputs) == full_outputs
+                    and row["command"] == [str(gate), *recipe[1:]], "Strict recipe/source/facet binding differs: " + m)
+            if fresh:
+                require(row["compiler_command"] == recipe, "Actual fresh compiler differs")
+            log = ("run/logs/" if fresh else "control/prerequisite-logs/") + m + ".log"
+            require(files.sha(log) == row["log_sha256"], "Compiler log binding differs")
+            for suffix in PARTS:
+                name = ("run/strict/" if fresh else "prerequisites/") + m.replace(".", "/") + suffix
+                require(files.sha(name) == recorded_outputs[str(stem) + suffix], "Exact compiled facet bytes differ")
+                expected_outputs.add(name)
+                output_map[str(stem) + suffix] = recorded_outputs[str(stem) + suffix]
+    require({p for p in files if p.startswith(("run/strict/", "prerequisites/"))} == expected_outputs,
+            "Unexpected borrowed bodies or missing private output facets")
+
+    inherited_artifacts = read("control/inherited-artifacts.json")
+    require(set(inherited_artifacts) == baseline, "Inherited project inventory differs")
+    known = dict(output_map)
+    for m, artifacts in inherited_artifacts.items():
+        stem = proof_repo / ".lake/build/lib/lean" / m.replace(".", "/")
+        require(set(artifacts) == {str(stem) + s for s in PARTS}, "Inherited six-facet scope differs")
+        known.update(artifacts)
+    del inherited_artifacts, artifacts
+    packages = read("control/external-library-artifacts.json")
+    for relative, row in packages.items():
+        path = PurePosixPath(relative)
+        require(not path.is_absolute() and ".." not in path.parts and path.as_posix() == relative
+                and len(path.parts) >= 7 and path.parts[:2] == (".lake", "packages")
+                and path.parts[2] in locked_names and path.parts[3:6] == (".lake", "build", "lib"),
+                "External library path escapes the pinned package library directories")
+        known[str(proof_repo / path)] = row["sha256"]
+    external_library_entries = len(packages)
+    del packages
+    for relative, row in entries.items():
+        if row["kind"] == "file":
+            known[str(runtime_root / relative)] = row["sha256"]
+    borrowed = inherited["borrowed"]
+    metadata_facets = {".trace", *[suffix + ".hash" for suffix in PARTS]}
+    metadata_borrowed = {}
+    for destination, row in borrowed.items():
+        absolute = PurePosixPath(destination)
+        require(absolute.is_absolute() and absolute.as_posix() == destination and ".." not in absolute.parts,
+                "Noncanonical borrowed destination")
+        relative = absolute.relative_to(run_path / "strict")
+        owner = ".".join((*relative.parts[:-1], relative.name.split(".", 1)[0]))
+        require(owner not in OWNED, "Owned root artifact was borrowed")
+        require(row["source"] == str(proof_repo / ".lake/build/lib/lean" / relative),
+                "Borrowed source and destination namespace mapping differs")
+        if row["source"] in known:
+            require(known[row["source"]] == row["sha256"], "Borrowed original artifact digest differs")
+        facet = relative.name[len(relative.name.split(".", 1)[0]):]
+        if row["source"] in known:
+            known[destination] = row["sha256"]
+        elif owner in nodes and facet in metadata_facets:
+            # Explicit native metadata only; never invent a semantic proof-facet
+            # identity from the borrowed receipt itself.
+            known[row["source"]] = row["sha256"]
+            known[destination] = row["sha256"]
+            metadata_borrowed[destination] = row
+        elif owner in nodes and facet in PARTS:
+            raise ValueError("Borrowed semantic facet lacks independent qualified identity")
+    del inherited, borrowed
+    unresolved = []
+    fresh_modules = {r["module"] for r in strict}
+    for row in prerequisites["records"] + strict:
+        imports = row["imports_sha256"]
+        require(bool(imports), "Compiler receipt has an empty dependency artifact map")
+        project_namespace = run_path / "strict" if row["module"] in fresh_modules else proof_repo / ".lake/build/lib/lean"
+        for dependency in nodes[row["module"]]["project_imports"]:
+            for suffix in PARTS:
+                required_path = str(project_namespace / (dependency.replace(".", "/") + suffix))
+                require(required_path in imports and required_path in known
+                        and imports[required_path] == known[required_path],
+                        "Complete direct project dependency facets are missing")
+        overlay = proof_repo / ".lean-ci/toolchains" / ABI
+        runtime_direct = {"Init"} | {
+            m for m in git[source_path(row["module"])]["literal_imports"]
+            if m.split(".")[0] in {"Init", "Lean", "Std", "Lake"}}
+        for dependency in runtime_direct:
+            stem = PurePosixPath("lib/lean") / dependency.replace(".", "/")
+            companions = [name for name in entries if PurePosixPath(name).parent == stem.parent
+                          and PurePosixPath(name).name.startswith(stem.name + ".")]
+            require(str(stem) + ".olean" in companions, "Authenticated direct runtime module is absent")
+            for relative in companions:
+                runtime_path = str(runtime_root / relative)
+                overlay_path = str(overlay / relative)
+                present = [p for p in (runtime_path, overlay_path) if p in imports]
+                expected_runtime_sha = runtime_digest(relative)
+                known[runtime_path] = expected_runtime_sha
+                require(present and all(imports[p] == expected_runtime_sha for p in present),
+                        "Direct runtime module or authenticated companion is missing from compiler imports")
+        for dependency in nodes[row["module"]]["package_imports"]:
+            candidates = []
+            for input_path in nodes[row["module"]]["source_inputs"]:
+                source = PurePosixPath(input_path)
+                package_base = proof_repo / ".lake/packages"
+                if source.is_relative_to(package_base):
+                    relative = source.relative_to(package_base)
+                    require(len(relative.parts) >= 2 and relative.parts[0] in locked_names,
+                            "Direct package module uses an unpinned package name")
+                    if PurePosixPath(*relative.parts[1:]).as_posix() == dependency.replace(".", "/") + ".lean":
+                        candidates.append(package_base / relative.parts[0] / ".lake/build/lib/lean" / dependency.replace(".", "/"))
+            require(len(candidates) == 1, "Direct package source identity is missing or ambiguous")
+            for suffix in PARTS:
+                required_path = str(candidates[0]) + suffix
+                require(required_path in imports and required_path in known
+                        and imports[required_path] == known[required_path],
+                        "Complete direct package dependency facets are missing")
+        for path, expected in imports.items():
+            canonical = PurePosixPath(path)
+            require(canonical.is_absolute() and canonical.as_posix() == path and ".." not in canonical.parts,
+                    "Noncanonical compiler import artifact path")
+            for project_root in (proof_repo / ".lake/build/lib/lean", run_path / "strict"):
+                if PurePosixPath(path).is_relative_to(project_root):
+                    relative = PurePosixPath(path).relative_to(project_root)
+                    owner = ".".join((*relative.parts[:-1], relative.name.split(".", 1)[0]))
+                    require(owner in nodes, "Imported project artifact lies outside the qualified source graph")
+            candidates = [path]
+            # The common toolchain overlay points back to the authenticated runtime.
+            overlay = proof_repo / ".lean-ci/toolchains" / ABI
+            if PurePosixPath(path).is_relative_to(overlay):
+                candidates.append(str(runtime_root / PurePosixPath(path).relative_to(overlay)))
+            matches = [known[p] for p in candidates if p in known]
+            if not matches:
+                unresolved.append({"module": row["module"], "path": path, "sha256": expected})
+            else:
+                require(all(h == expected for h in matches), "Imported artifact digest conflicts with authority map")
+    require(not unresolved, "Unresolved compiler import artifact identities: " + json.dumps(unresolved[:8]))
+
+    runtime_entries = len(entries)
+    project_source_graph_modules = len(nodes)
+    inherited_project_modules = len(baseline)
+    del known, runtime, entries, graph, nodes, baseline, strict_result, strict, prerequisites, first, rows, row, imports, output_map
+
+    ledger, ledger_path = finite_ledger(files, args.ledger_reader, args.criteria)
+    audit = ledger["summary"]
+    required_heads = {row["name"]: {"module": row["module"], "kind": row["kind"]}
+                      for row in ledger["declarations"] if row["required_public"]}
+
+    member_index = {
+        "schema": "ea06-lossless-streamed-member-index/v1",
+        "archive_sha256": archive_sha, "manifest_sha256": files.sha("manifest.json"),
+        "members": files.records,
+        "finite_ledger_report": ledger_path.name,
+        "finite_ledger_report_sha256": file_digest(ledger_path),
+        "compressed_local_bytes": files.compressed_bytes,
+        "scope": "Every authenticated raw member and every actual Audit declaration retained losslessly",
+        "acceptance": "raw-byte-index-only"}
+    index_path = files.root / "index.json"
+    index_path.write_text(json.dumps(member_index, indent=2, sort_keys=True) + "\n")
+    report = {
+        "schema": "jain-disc-raw-ea06-independent-packet-reconciliation/v1",
+        "streamed_member_index_sha256": file_digest(index_path),
+        "finite_actual_declarations": len(ledger["declarations"]),
+        "finite_ledger_report_sha256": file_digest(ledger_path),
+        "finite_ledger_reader_sha256": LEDGER_READER_SHA256,
+        "finite_ledger_criteria_sha256": CRITERIA_SHA256,
+        "exact_contract_certificate_rows": ledger["contracts"],
+        "transport_limits": {"raw_excluding_manifest": MAX_RAW_BYTES,
+                             "manifest": MAX_MANIFEST_BYTES,
+                             "compressed_archive": MAX_ARCHIVE_BYTES,
+                             "outer_zip": MAX_OUTER_BYTES},
+        "finite_source_bound_audit_ledger_checked": True,
+        "disposition": "Compiler and provenance reconciliation only; independent semantic review remains required and no mathematical acceptance is granted",
+        "external_authority_sha256": digest(authority_bytes),
+        "external_authority_assumption": "Live run/artifact API snapshots separately acquired through authenticated GitHub connector",
+        "outer_zip_sha256": outer_sha,
+        "github_artifact_id": live_artifact["id"],
+        "github_run_conclusion": live_run["conclusion"],
+        "archive_sha256": archive_sha,
+        "archive_bytes": args.archive.stat().st_size,
+        "manifest_sha256": files.sha("manifest.json"),
+        "member_count": len(files),
+        "uncompressed_member_bytes": total,
+        "proof_commit": PROOF,
+        "controller_commit": CONTROLLER,
+        "controller_files": ALL_CONTROLLER_HASHES,
+        "staged_final_checkpoint": checkpoint,
+        "complete_stages": stages,
+        "source_query_observations": source_query_observations,
+        "source_query_text_hashes_are_observations_only": True,
+        "staged_admission_sha256": files.sha("control/staged-binding.json"),
+        "native_retry_scope_sha256": files.sha("control/native-retry-scope.json"),
+        "observed_prior_native_failure": retry_failure,
+        "staged_hydration_binding_sha256": files.sha("control/staged-hydration-binding.json"),
+        "hosted_run": RUN,
+        "attempt": ATTEMPT,
+        "runtime_entries": runtime_entries,
+        "project_source_graph_modules": project_source_graph_modules,
+        "inherited_project_modules": inherited_project_modules,
+        "external_library_entries": external_library_entries,
+        "eighty_four_prerequisites_passed": True,
+        "prerequisite_cache_reconciliation": prerequisite_cache,
+        "prerequisite_batch_reconciliation": prerequisite_batches,
+        "ten_owned_fresh_roots_passed": True,
+        "exact_output_facets": len(expected_outputs),
+        "all_compiler_import_artifacts_reconciled": True,
+        "complete_direct_project_package_and_stock_runtime_companions_checked": True,
+        "borrowed_metadata_companions": metadata_borrowed,
+        "exact_pinned_audit_required_heads": required_heads,
+        "audit_summary": audit,
+        "pinned_git_sources": git,
+        "review_script_sha256": immutable_inputs[str(Path(__file__).resolve())],
+        "immutable_input_files_sha256": immutable_inputs,
+        "acceptance": "none; independent original-contract and final integration reviews remain required"}
+    require(all(file_digest(Path(path)) == expected for path, expected in immutable_inputs.items()),
+            "Acquisition, packet, criteria or verifier inputs changed during reconciliation")
+    report["input_boundary_stable"] = True
+    args.output.parent.mkdir(parents=True, exist_ok=True)
+    require(not args.output.exists(), "Use a new immutable report destination")
+    args.output.write_text(json.dumps(report, indent=2, sort_keys=True) + "\n")
+    print(json.dumps({key: report[key] for key in ("schema", "proof_commit", "hosted_run",
+        "attempt", "member_count", "inherited_project_modules", "project_source_graph_modules",
+        "eighty_four_prerequisites_passed", "ten_owned_fresh_roots_passed", "finite_actual_declarations",
+        "audit_summary", "input_boundary_stable", "acceptance")}, indent=2))
+
+
+if __name__ == "__main__":
+    main()
