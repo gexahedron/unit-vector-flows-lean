@@ -1,0 +1,9 @@
+# Actual central full coefficient covariance
+
+UNCOMPILED research candidate. Two signed theorems derive both exact first-jet identities between the original continuation chart at its actual represented state x and the literal T.frames preglue centre on the strict original central collar.
+
+The proof uses the existing point-frozen continuation coefficient calculation and the locally generalized Hamiltonian frame theorem saved at48bbd002. The private preglue bridge proves that its literal fixed coefficients have that same full fibre germ. Original component end jets give actual smooth readout frames; actual source-germ coincidence identifies them with the opposite tube frames. The full derivative of each frame remains in stripFibreJetField. The component equation and the original off-splice theorem supply the two residual zeros only at the central point. No whole preglue solution is assumed.
+
+Both signed theorems retain C, x, a, the original numerical δ, both tube radii, the exact T member and the unshifted central source. The original four-term current coefficient expression is evaluated at C.tube.fullBoundedValue x, with its actual transverse derivative. It is not replaced by the state-zero coefficient. The same source point's H and J are frozen only for the finite fibre calculation, as in the existing geometric-jet proof; no global datum is replaced.
+
+The source has two public theorems and two private helpers. It does not yet identify these pointwise formulae with completed directional/smooth-weight operators, add cutoffs to the commutator, or prove the final inverse. Its research dependencies are frozen but uncompiled and require the disclosed domain/binder repairs established in their actual validation lanes. Independent source review and full fresh compilation are pending. The full action remains Open.
