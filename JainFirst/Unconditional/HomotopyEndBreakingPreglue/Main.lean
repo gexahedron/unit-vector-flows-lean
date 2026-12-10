@@ -114,14 +114,6 @@ local notation "MovingModel" => BoundaryCoordinates (Module.finrank ℝ (ℝ × 
 local notation "Track" => movingLowerTrack G edge hRef Up hUp WB a
 local notation "HomotopyTrack" => lowerTrack G edge hRef Up hUp WB a
 
-variable (s : Finset E) (p b : Λ) (forward : Bool)
-
-local notation "A" => retainedData hQ W p s b
-
-variable
-  (Kplus : NativeCylindricalSelectedComparison.Family G φ edge hRef Up hUp hρ WB s a A forward)
-  (Kminus : NativeCylindricalSelectedComparison.Family G φ edge hRef Up hUp hρ WB s a A (!forward))
-
 /-- Coordinates are chosen once from the original end datum and matched chord.
 They do not depend on either strip or either neck parameter. -/
 def coordinates (s : Finset E) (p b : Λ) (forward : Bool)
@@ -139,10 +131,16 @@ def coordinates (s : Finset E) (p b : Λ) (forward : Bool)
 #print axioms coordinates
 
 /-- Actual coefficients and both original tracks on the negative tail of `H_{T,c}`. -/
-theorem negativeExactTail (bplus bminus : Λ) {T : ℝ} (hT : 0 ≤ T) (c : Λ × Λ) :
+theorem negativeExactTail (s : Finset E) (p b : Λ) (forward : Bool)
+    (Kplus : NativeCylindricalSelectedComparison.Family G φ edge hRef Up hUp hρ WB s a
+      (retainedData hQ W p s b) forward)
+    (Kminus : NativeCylindricalSelectedComparison.Family G φ edge hRef Up hUp hρ WB s a
+      (retainedData hQ W p s b) (!forward))
+    (bplus bminus : Λ) {T : ℝ} (hT : 0 ≤ T) (c : Λ × Λ) :
     NegativeExactTail
       (translatedData Kplus.family Kminus.family bplus bminus T c)
-      (HomotopyTrack forward T) (fun _ ↦ (upperBrane edge hρ s).support) A
+      (HomotopyTrack forward T) (fun _ ↦ (upperBrane edge hρ s).support)
+      (retainedData hQ W p s b)
       (Track forward chordStart) (upperBrane edge hρ s).support T := by
   refine ⟨?_, ?_, fun _ _ ↦ rfl⟩
   · exact exactOnStripData_mono
@@ -152,10 +150,16 @@ theorem negativeExactTail (bplus bminus : Λ) {T : ℝ} (hT : 0 ≤ T) (c : Λ �
   · exact lowerTrack_negative_tail G edge hRef Up hUp WB a forward hT
 
 /-- The positive tail has the same original autonomous datum and starting brane. -/
-theorem positiveExactTail (bplus bminus : Λ) {T : ℝ} (hT : 0 ≤ T) (c : Λ × Λ) :
+theorem positiveExactTail (s : Finset E) (p b : Λ) (forward : Bool)
+    (Kplus : NativeCylindricalSelectedComparison.Family G φ edge hRef Up hUp hρ WB s a
+      (retainedData hQ W p s b) forward)
+    (Kminus : NativeCylindricalSelectedComparison.Family G φ edge hRef Up hUp hρ WB s a
+      (retainedData hQ W p s b) (!forward))
+    (bplus bminus : Λ) {T : ℝ} (hT : 0 ≤ T) (c : Λ × Λ) :
     PositiveExactTail
       (translatedData Kplus.family Kminus.family bplus bminus T c)
-      (HomotopyTrack forward T) (fun _ ↦ (upperBrane edge hρ s).support) A
+      (HomotopyTrack forward T) (fun _ ↦ (upperBrane edge hρ s).support)
+      (retainedData hQ W p s b)
       (Track forward chordStart) (upperBrane edge hρ s).support T := by
   refine ⟨?_, ?_, fun _ _ ↦ rfl⟩
   · exact exactOnStripData_mono
@@ -167,11 +171,17 @@ theorem positiveExactTail (bplus bminus : Λ) {T : ℝ} (hT : 0 ≤ T) (c : Λ �
 /-- Both original end-breaking preglues, for every native matched pair at the
 fixed original neck and relative parameter. The certificates are the full
 existing physical preglue certificates, with their literal maps and shifts. -/
-def PaperHomotopyEndBreakingPreglues (he : edge ∉ s)
+def PaperHomotopyEndBreakingPreglues (s : Finset E) (p b : Λ) (forward : Bool)
+    (Kplus : NativeCylindricalSelectedComparison.Family G φ edge hRef Up hUp hρ WB s a
+      (retainedData hQ W p s b) forward)
+    (Kminus : NativeCylindricalSelectedComparison.Family G φ edge hRef Up hUp hρ WB s a
+      (retainedData hQ W p s b) (!forward))
+    (he : edge ∉ s)
     (bplus bminus : Λ) (T : ℝ) (c : Λ × Λ) : Prop :=
   BreakingPreglues (Wm := MovingModel) (Wp := MovingModel)
     (translatedData Kplus.family Kminus.family bplus bminus T c)
-    (HomotopyTrack forward T) (fun _ ↦ (upperBrane edge hρ s).support) A A
+    (HomotopyTrack forward T) (fun _ ↦ (upperBrane edge hρ s).support)
+    (retainedData hQ W p s b) (retainedData hQ W p s b)
     (Track forward chordStart) (upperBrane edge hρ s).support
     (Track forward chordStart) (upperBrane edge hρ s).support
     (coordinates hQ W s p b forward Kplus he)
@@ -182,7 +192,12 @@ Every fixed retained homotopy member has the literal negative and positive
 end-breaking preglues. This includes all proper stages, the empty stage,
 both original directions, and in particular the same selected relative
 parameter and the index `-1`/`1` configurations of the paper. -/
-theorem paperHomotopyEndBreakingPreglues (he : edge ∉ s)
+theorem paperHomotopyEndBreakingPreglues (s : Finset E) (p b : Λ) (forward : Bool)
+    (Kplus : NativeCylindricalSelectedComparison.Family G φ edge hRef Up hUp hρ WB s a
+      (retainedData hQ W p s b) forward)
+    (Kminus : NativeCylindricalSelectedComparison.Family G φ edge hRef Up hUp hρ WB s a
+      (retainedData hQ W p s b) (!forward))
+    (he : edge ∉ s)
     (bplus bminus : Λ) {T : ℝ} (hT : 0 ≤ T) (c : Λ × Λ) :
     PaperHomotopyEndBreakingPreglues hQ W s p b forward Kplus Kminus he bplus bminus T c := by
   constructor
