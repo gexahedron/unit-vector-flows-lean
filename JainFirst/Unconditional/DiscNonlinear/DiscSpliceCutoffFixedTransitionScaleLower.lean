@@ -37,3 +37,31 @@ end JainFirst.Unconditional.DiscNonlinear.DiscSpliceCutoff
 /-- info: 'JainFirst.Unconditional.DiscNonlinear.DiscSpliceCutoff.scaleFactor_lower_off_core' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms JainFirst.Unconditional.DiscNonlinear.DiscSpliceCutoff.scaleFactor_lower_off_core
+
+namespace JainFirst.Unconditional.DiscNonlinear.DiscSpliceCutoff
+
+open JainFirst.Unconditional.DiscNonlinear
+
+/-- On the original fixed transition or exterior, the literal density
+of the original conformal measure is at most eighty-one. The scale and
+end weight are not changed, and no global source-equivalence estimate
+at the marked node is asserted. -/
+theorem conformalDensity_le_eightyOne_off_core (ε : ℝ) {ζ : ℂ}
+    (hζ : (1 : ℝ) / 8 ≤ ‖ζ‖) :
+    conformalDensity ε ζ ≤ 81 := by
+  have ha : (1 : ℝ) / 9 ≤ scaleFactor ε ζ :=
+    scaleFactor_lower_off_core ε hζ
+  have hpos : 0 < scaleFactor ε ζ := by linarith
+  have hinv : (scaleFactor ε ζ)⁻¹ ≤ 9 :=
+    (inv_le_comm₀ hpos (by norm_num : (0 : ℝ) < 9)).2
+      (by simpa only [one_div] using ha)
+  have hnonneg : 0 ≤ (scaleFactor ε ζ)⁻¹ := inv_nonneg.mpr hpos.le
+  change (scaleFactor ε ζ)⁻¹ ^ 2 ≤ 81
+  nlinarith
+
+
+end JainFirst.Unconditional.DiscNonlinear.DiscSpliceCutoff
+
+/-- info: 'JainFirst.Unconditional.DiscNonlinear.DiscSpliceCutoff.conformalDensity_le_eightyOne_off_core' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms JainFirst.Unconditional.DiscNonlinear.DiscSpliceCutoff.conformalDensity_le_eightyOne_off_core
