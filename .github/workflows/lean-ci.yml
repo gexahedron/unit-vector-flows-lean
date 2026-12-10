@@ -135,6 +135,119 @@ jobs:
           python3 tools/lean/ci.py pack .lean-ci/checkpoint.tar.gz
           cd .lean-ci
           sha256sum checkpoint.tar.gz > checkpoint.sha256
+      - name: Export homotopy small-energy review evidence
+        if: always() && steps.plan.outcome == 'success'
+        env:
+          REVIEW_HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          python3 - <<'PY'
+          import base64, gzip, hashlib, json, os, pathlib, subprocess
+          action = "continuation-homotopies--parameter-small-energy"
+          repo = pathlib.Path.cwd().resolve()
+          state = repo / ".lean-ci"
+          plan = json.loads((state / "plan.json").read_text())
+          if plan.get("action") != action:
+              raise SystemExit(0)
+          latest_path = state / "latest.json"
+          if not latest_path.is_file():
+              print("JAIN_F15F_EVIDENCE_UNAVAILABLE no completed controller receipt")
+              raise SystemExit(0)
+          latest = json.loads(latest_path.read_text())
+          run = pathlib.Path(latest["run"]).resolve()
+          relative_run = run.relative_to(state / "runs")
+          if len(relative_run.parts) != 1 or not relative_run.name.isdigit():
+              raise ValueError("Unexpected controller run path")
+          run_plan = json.loads((run / "plan.json").read_text())
+          head = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
+          if run_plan != plan or plan.get("source_commit") != head:
+              raise ValueError("Evidence does not belong to the current plan and checkout")
+          summary = json.loads((run / "summary.json").read_text())
+          if summary.get("plan") != plan:
+              raise ValueError("Controller summary belongs to another plan")
+          records_path = run / "strict-results.json"
+          strict = json.loads(records_path.read_text()) if records_path.is_file() else {}
+          inherited_path = run / "strict-inherited.json"
+          inherited = json.loads(inherited_path.read_text()) if inherited_path.is_file() else {}
+          files = {}
+          def add(path):
+              path = pathlib.Path(path)
+              if not path.is_file() or path.is_symlink():
+                  raise ValueError("Missing or linked evidence file: " + str(path))
+              name = path.relative_to(repo).as_posix()
+              raw = path.read_bytes()
+              files[name] = {
+                  "sha256": hashlib.sha256(raw).hexdigest(),
+                  "git_blob_sha1": hashlib.sha1(b"blob " + str(len(raw)).encode() + b"\0" + raw).hexdigest(),
+                  "base64": base64.b64encode(raw).decode("ascii"),
+              }
+          paths = [state / "plan.json", latest_path, *sorted(run.glob("*.json")),
+                   *sorted((run / "logs").glob("*.log"))]
+          fixed = ["lean-toolchain", "lakefile.toml", "lake-manifest.json",
+                   "tools/lean/ci.py", "tools/lean/lean_gate.py", "tools/lean/local_ci.py",
+                   ".github/workflows/lean-ci.yml",
+                   "ci/lean/contributions/continuation-homotopy-small-energy-20261210-f15f.json"]
+          paths += [repo / name for name in fixed]
+          for module, expected in plan["source_sha256"].items():
+              path = repo.joinpath(*module.split(".")).with_suffix(".lean")
+              if hashlib.sha256(path.read_bytes()).hexdigest() != expected:
+                  raise ValueError("Planned source changed: " + module)
+              paths.append(path)
+          for path in paths:
+              add(path)
+          checkpoint = state / "checkpoint.sha256"
+          checkpoint_sha256 = checkpoint.read_text().split()[0] if checkpoint.is_file() else None
+          if checkpoint.is_file():
+              add(checkpoint)
+          producer = {key: os.environ.get(key) for key in
+                      ["GITHUB_REPOSITORY", "GITHUB_RUN_ID", "GITHUB_RUN_ATTEMPT",
+                       "GITHUB_WORKFLOW_SHA", "GITHUB_EVENT_NAME", "GITHUB_SHA", "REVIEW_HEAD_SHA"]}
+          projected = []
+          for record in strict.get("records", []):
+              entry = {key: record.get(key) for key in
+                       ["module", "status", "exit_code", "command", "compiler_command",
+                        "source_sha256", "compiler_sha256", "inputs_stable",
+                        "log_sha256", "outputs_sha256"]}
+              imports = record.get("imports_sha256", {})
+              entry["imports_count"] = len(imports)
+              entry["imports_manifest_sha256"] = hashlib.sha256(
+                  json.dumps(imports, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
+              projected.append(entry)
+          input_files = {name: {key: item[key] for key in ["sha256", "git_blob_sha1"]}
+                         for name, item in files.items() if not name.startswith(".lean-ci/")}
+          receipt = {
+              "action": action, "source_commit": head, "run": relative_run.as_posix(),
+              "status": summary.get("status"), "exit_code": summary.get("exit_code"),
+              "identity": summary.get("identity"),
+              "roots": plan["roots"], "audits": plan["audits"],
+              "plan_source_sha256": plan["source_sha256"], "input_files": input_files,
+              "strict_records": projected, "strict_audits": strict.get("audits", []),
+              "strict_acceptance": strict.get("acceptance"),
+              "inherited_owned_roots": inherited.get("owned_roots", []),
+              "inherited_inputs_stable": inherited.get("inputs_stable"),
+              "inherited_files": len(inherited.get("borrowed", {})),
+              "checkpoint_sha256": checkpoint_sha256, "producer": producer,
+              "acceptance": "transport-only-independent-review-required",
+          }
+          compact = {key: value for key, value in receipt.items() if key != "strict_records"}
+          compact["strict_record_count"] = len(projected)
+          print("JAIN_F15F_EVIDENCE_RECEIPT " + json.dumps(compact, sort_keys=True))
+          for record in projected:
+              print("JAIN_F15F_EVIDENCE_ROOT " + json.dumps(record, sort_keys=True))
+          packet = {"schema": "jain-homotopy-small-energy-evidence-v1",
+                    "receipt": receipt, "files": files}
+          raw = json.dumps(packet, sort_keys=True, separators=(",", ":")).encode("utf-8")
+          packed = gzip.compress(raw, compresslevel=9, mtime=0)
+          encoded = base64.b64encode(packed).decode("ascii")
+          chunks = [encoded[i:i+6000] for i in range(0, len(encoded), 6000)]
+          meta = {"encoding": "base64+gzip", "chunks": len(chunks), "files": len(files),
+                  "json_bytes": len(raw), "gzip_bytes": len(packed),
+                  "json_sha256": hashlib.sha256(raw).hexdigest(),
+                  "gzip_sha256": hashlib.sha256(packed).hexdigest()}
+          print("JAIN_F15F_EVIDENCE_META " + json.dumps(meta, sort_keys=True))
+          for i, chunk in enumerate(chunks, 1):
+              print(f"JAIN_F15F_EVIDENCE_CHUNK {i}/{len(chunks)} {chunk}")
+          print("JAIN_F15F_EVIDENCE_END " + meta["gzip_sha256"])
+          PY
       - name: Upload checkpoint
         if: always() && steps.cache-key.outcome == 'success' && steps.plan.outputs.has-roots == 'true'
         uses: actions/upload-artifact@v4

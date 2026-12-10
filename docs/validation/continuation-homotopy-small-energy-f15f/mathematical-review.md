@@ -87,8 +87,12 @@ almost everywhere on the closed strip, so its local mass satisfies
 
 The same smallness threshold therefore applies. Since `r² = 2ρ²`, the
 max-source-norm derivative estimate yields the Euclidean-disc estimate
-with constant `2C`. The Euclidean operator norm of the derivative is no
+with constant `2C`, keeping the fixed ambient target norm. With that same
+target norm, the Euclidean-source operator norm of the derivative is no
 larger than its max-source-norm operator norm, because the Euclidean unit
-ball lies inside the max-norm unit ball. Thus no geometric claim changes.
-This elementary norm conversion is explained here rather than asserted
-as an additional compiled theorem in the current patch.
+ball lies inside the max-norm unit ball. If the manuscript also uses a
+different norm on the finite-dimensional ambient target or derivative
+space, its additional fixed norm-equivalence factor can be absorbed into
+`C`. Thus no new geometric or analytic hypothesis is required. This
+elementary norm conversion is explained here rather than asserted as an
+additional compiled theorem in the current patch.

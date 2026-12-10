@@ -44,7 +44,7 @@ theorem frozenFamilyStructure_tame_iff (form : SmoothTwoForm I M)
     have hn : ((0 : R2), v) ≠ 0 := fun h ↦ hv (congrArg Prod.snd h)
     have h := hp (0, v) hn
     rw [frozenFamilyStructure_apply, graphProductForm_eval] at h
-    simpa only [Prod.fst_zero, Prod.snd_zero, neg_zero, zero_mul,
+    simpa only [Prod.fst_zero, Prod.snd_zero, neg_zero,
       sub_zero, mul_zero, zero_add] using h
   · exact frozenFamilyStructure_tame_at form J p
 
@@ -87,7 +87,7 @@ theorem exists_uniform_graph_taming
   have hOo (p : K) : IsOpen (O p) := graphTameLocus_isOpen _ _
   obtain ⟨T, hT⟩ := hK.elim_finite_subcover O hOo
     (fun p hp ↦ mem_iUnion.2 ⟨⟨p, hp⟩, hpt ⟨p, hp⟩⟩)
-  obtain ⟨L, hL, hbound⟩ := exists_nonneg_ge_of_finset T C
+  obtain ⟨L, hL, hbound⟩ := Extraction.SmallEnergy.exists_nonneg_ge_of_finset T C
   have hL1 : 0 < L + 1 := by linarith
   refine ⟨L + 1, hL1, ?_⟩
   intro p hp v hv
