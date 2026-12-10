@@ -1,0 +1,99 @@
+{
+  "schema": "continuation-class-junction-b88d/temporary-launcher-source-assessment/v1",
+  "status": "Source-reviewed candidate; not yet run; no proof acceptance from cache",
+  "repository": "gexahedron/unit-vector-flows-lean",
+  "source_head": "a7db35b6989b0748792766dcfa1eb024d303a132",
+  "path": ".github/workflows/continuation-class-junction-b88d.yml",
+  "candidate_blob": "fefdbb53ce2b93d3ba1263bb367a7302fbe01cdd",
+  "purpose": "Temporary separate push launcher for the frozen15 contribution while the browser workflow-dispatch control is unavailable and local gh is unauthenticated. The owned branch ref can access its earlier manual cache; a pinned accepted710 artifact supplies a guarded fallback if that cache is absent.",
+  "lifecycle": "Root owns branch publication and workflow cancellation. Remove this temporary launcher before merging PR276. This candidate does not change .github/workflows/lean-ci.yml, tools/lean/ci.py, or tools/lean/lean_gate.py.",
+  "scope": {
+    "event": "push",
+    "repository": "gexahedron/unit-vector-flows-lean",
+    "ref": "refs/heads/codex/continuation-level-class-b88d",
+    "modules": "",
+    "contribution": "ci/lean/contributions/continuation-class-junction-b88d.json",
+    "manifest_blob": "e057aa581cc71e7452146b925d94c9a0b31a1b8e",
+    "implementation_roots": 15,
+    "audit_roots": 1,
+    "permissions": {
+      "contents": "read",
+      "actions": "read"
+    },
+    "checkout_persist_credentials": false,
+    "concurrency": "Protected standard branch-ref group retained; cancel-in-progress remains false."
+  },
+  "preservation_checks": {
+    "protectedWorkflowBaseline": "e0b977163e7c0807ed16a601cce58e8fb57b4c06",
+    "original440dStepByteIdentical": true,
+    "planBlockByteIdentical": true,
+    "packageBuildFreshSavePackUploadTailByteIdentical": true,
+    "readOnlyPermissions": true,
+    "producerHeadMatches": true,
+    "producerSuccess": true,
+    "artifactUnexpired": true
+  },
+  "candidate_changes": [
+    "Name, temporary-removal comment, push-only exact branch/path filter, and exact repository/event/ref job guard.",
+    "INPUT_MODULES is the empty literal; INPUT_CONTRIBUTION is the reviewed frozen15 manifest literal. Existing planner therefore emits fresh=true.",
+    "Add id incremental-cache to the otherwise unchanged actions/cache/restore step.",
+    "Keep the original440d pinned restore step byte-identical and inactive on this push event.",
+    "Add the710 fallback only for exact branch and literal contribution with roots and an empty native cache-matched-key.",
+    "Everything from package restoration through standard incremental/fresh build, native cache save, common checkpoint pack, and upload is byte-identical."
+  ],
+  "native_cache_output_contract": {
+    "primary_source_repository": "actions/cache",
+    "path": "restore/action.yml",
+    "ref": "v4",
+    "blob": "3c5e5aeae0bba2d2e1b58b05768cf7e023dc835f",
+    "reason": "cache-hit is false for a prefix hit, whereas cache-matched-key names any actually restored key. The fallback tests only whether cache-matched-key is empty."
+  },
+  "checkpoint": {
+    "artifact": {
+      "id": 16420379706,
+      "name": "lean-checkpoint-1",
+      "size_in_bytes": 3871617192,
+      "url": "https://api.github.com/repos/gexahedron/unit-vector-flows-lean/actions/artifacts/16420379706",
+      "archive_download_url": "https://api.github.com/repos/gexahedron/unit-vector-flows-lean/actions/artifacts/16420379706/zip",
+      "expired": false,
+      "created_at": "2026-12-10T15:27:37Z",
+      "expires_at": "2026-12-24T15:26:40Z",
+      "updated_at": "2026-12-10T15:27:37Z",
+      "digest": "sha256:40d922a43cdedc5685b3636d7ec606633d1d11d27a95e62e1812620e7d0da6fd",
+      "workflow_run": {
+        "id": 48577258015,
+        "repository_id": 1477884363,
+        "head_repository_id": 1477884363,
+        "head_branch": "codex/continuation-level-class-b88d",
+        "head_sha": "710923956d1daf71755b34d132931872e7fbaf4d"
+      }
+    },
+    "producer": {
+      "id": 48577258015,
+      "run_attempt": 1,
+      "event": "workflow_dispatch",
+      "path": ".github/workflows/lean-ci.yml",
+      "head_sha": "710923956d1daf71755b34d132931872e7fbaf4d",
+      "head_branch": "codex/continuation-level-class-b88d",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    "inner": {
+      "bytes": 3871616834,
+      "sha256": "c22d11a6aa2c08079cbff7f8776bf89b2adc55a7f9ef5403e0a17bf5f54b91b4",
+      "file_count": 106869
+    },
+    "producer_log_reconstruction_manifest": "c7433450f5a88e5c9202948d1cb67111822bb449",
+    "producer_raw_sha256": "85a3f2d2d7c9cb7f9c38e48d03ead52d12bd906af53b11096ee8d5090a2a09a2",
+    "producer_success_receipt": "d06982c499d894678a4326df3b36864e5ed0b17b",
+    "transport_and_admission": "Before download, read-only gh api validates the pinned successful producer and artifact identity. Downloaded ZIP size and SHA256 are verified, then its exact two-member inventory and member kinds are checked. The authenticated checksum and tar member/extracted sizes must equal the pinned inner values. Delete the outer ZIP before calling the unchanged ci.py restore with the pinned inner SHA256. Common restore verifies inner bytes, ABI/source/cache identities and collisions; the common fresh compiler/audit gates remain mandatory."
+  },
+  "validation": {
+    "yaml_parse": "passed with PyYAML BaseLoader",
+    "fallback_python_ast": "passed with ast.parse",
+    "workflow_step_count": 14,
+    "runtime_execution": "not yet performed",
+    "archive_byte_review": "No ZIP or checkpoint bytes were downloaded or independently rehashed here; transport metadata and the accepted producer log were independently observed."
+  },
+  "exact_diff_from_protected_workflow": "--- protected/.github/workflows/lean-ci.yml\n+++ temporary/.github/workflows/continuation-class-junction-b88d.yml\n@@ -1,7 +1,10 @@\n-name: Lean CI\n+# Temporary PR276 launcher; remove before merging this contribution.\n+# Protected lean-ci.yml and the common controllers remain unchanged.\n+name: Continuation class junction b88d\n \n on:\n-  pull_request:\n+  push:\n+    branches: [codex/continuation-level-class-b88d]\n     paths:\n       - 'JainFirst/**'\n       - 'JainFirst.lean'\n@@ -10,26 +13,7 @@\n       - 'lake-manifest.json'\n       - 'tools/lean/**'\n       - 'ci/lean/**'\n-      - '.github/workflows/lean-ci.yml'\n-  push:\n-    branches: [main]\n-    paths:\n-      - 'JainFirst/**'\n-      - 'JainFirst.lean'\n-      - 'lean-toolchain'\n-      - 'lakefile.toml'\n-      - 'lake-manifest.json'\n-      - 'tools/lean/**'\n-      - 'ci/lean/**'\n-      - '.github/workflows/lean-ci.yml'\n-  workflow_dispatch:\n-    inputs:\n-      modules:\n-        description: 'Space-separated project modules to warm (or use a contribution manifest)'\n-        default: ''\n-      contribution:\n-        description: 'Path to a reviewed contribution JSON manifest'\n-        default: ''\n+      - '.github/workflows/continuation-class-junction-b88d.yml'\n \n permissions:\n   contents: read\n@@ -43,12 +27,13 @@\n \n jobs:\n   lean:\n+    if: github.repository == 'gexahedron/unit-vector-flows-lean' && github.event_name == 'push' && github.ref == 'refs/heads/codex/continuation-level-class-b88d'\n     runs-on: ubuntu-24.04\n     timeout-minutes: 330\n     env:\n       BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}\n-      INPUT_MODULES: ${{ inputs.modules }}\n-      INPUT_CONTRIBUTION: ${{ inputs.contribution }}\n+      INPUT_MODULES: ''\n+      INPUT_CONTRIBUTION: ci/lean/contributions/continuation-class-junction-b88d.json\n     steps:\n       - uses: actions/checkout@v4\n         with:\n@@ -111,6 +96,7 @@\n           python3 tools/lean/ci.py plan \"${args[@]}\"\n           python3 -c 'import json; print(\"has-roots=\" + str(bool(json.load(open(\".lean-ci/plan.json\"))[\"roots\"])).lower())' >> \"$GITHUB_OUTPUT\"\n       - name: Restore compatible incremental artifacts\n+        id: incremental-cache\n         if: steps.plan.outputs.has-roots == 'true'\n         uses: actions/cache/restore@v4\n         with:\n@@ -168,6 +154,83 @@\n                               \"--sha256\", checkpoint_sha], check=True)\n           print(\"Restored pinned full dependency progress; fresh owned-root checks remain mandatory.\")\n           PY\n+      - name: Restore accepted b88d checkpoint only when native cache is absent\n+        if: github.event_name == 'push' && github.ref == 'refs/heads/codex/continuation-level-class-b88d' && env.INPUT_CONTRIBUTION == 'ci/lean/contributions/continuation-class-junction-b88d.json' && steps.plan.outputs.has-roots == 'true' && steps.incremental-cache.outputs.cache-matched-key == ''\n+        env:\n+          GH_TOKEN: ${{ github.token }}\n+        run: |\n+          python3 - <<'PY'\n+          import hashlib\n+          import json\n+          import shutil\n+          import stat\n+          import subprocess\n+          import tempfile\n+          import zipfile\n+          from pathlib import Path\n+          # Successful fresh accepted-28 producer; the new 15 roots still run fresh.\n+          repository = \"repos/gexahedron/unit-vector-flows-lean\"\n+          producer_run = 48577258015\n+          producer_head = \"710923956d1daf71755b34d132931872e7fbaf4d\"\n+          artifact_id = 16420379706\n+          zip_bytes = 3871617192\n+          zip_sha = \"40d922a43cdedc5685b3636d7ec606633d1d11d27a95e62e1812620e7d0da6fd\"\n+          checkpoint_bytes = 3871616834\n+          checkpoint_sha = \"c22d11a6aa2c08079cbff7f8776bf89b2adc55a7f9ef5403e0a17bf5f54b91b4\"\n+          def api(path):\n+              return json.loads(subprocess.check_output(\n+                  [\"gh\", \"api\", \"--method\", \"GET\", f\"{repository}/{path}\"], text=True))\n+          producer = api(f\"actions/runs/{producer_run}\")\n+          if (producer[\"id\"] != producer_run or producer[\"run_attempt\"] != 1\n+              or producer[\"head_sha\"] != producer_head\n+              or producer[\"head_branch\"] != \"codex/continuation-level-class-b88d\"\n+              or producer[\"event\"] != \"workflow_dispatch\"\n+              or producer[\"path\"] != \".github/workflows/lean-ci.yml\"\n+              or producer[\"status\"] != \"completed\" or producer[\"conclusion\"] != \"success\"):\n+              raise SystemExit(\"Pinned checkpoint producer identity differs\")\n+          metadata = api(f\"actions/artifacts/{artifact_id}\")\n+          origin = metadata[\"workflow_run\"]\n+          if (metadata[\"id\"] != artifact_id or metadata[\"name\"] != \"lean-checkpoint-1\"\n+              or metadata[\"expired\"] or metadata[\"size_in_bytes\"] != zip_bytes\n+              or metadata[\"digest\"] != f\"sha256:{zip_sha}\"\n+              or origin[\"id\"] != producer_run or origin[\"head_sha\"] != producer_head\n+              or origin[\"head_branch\"] != \"codex/continuation-level-class-b88d\"\n+              or origin[\"repository_id\"] != 1477884363\n+              or origin[\"head_repository_id\"] != 1477884363):\n+              raise SystemExit(\"Pinned checkpoint artifact identity differs\")\n+          with tempfile.TemporaryDirectory(prefix=\"accepted-baseline-b88d-\", dir=\".lean-ci\") as directory:\n+              outer = Path(directory) / \"artifact.zip\"\n+              checkpoint = Path(directory) / \"checkpoint.tar.gz\"\n+              with outer.open(\"xb\") as output:\n+                  subprocess.run([\"gh\", \"api\", \"--method\", \"GET\",\n+                                  f\"{repository}/actions/artifacts/{artifact_id}/zip\"],\n+                                 stdout=output, check=True)\n+              if outer.stat().st_size != zip_bytes:\n+                  raise SystemExit(\"Pinned checkpoint ZIP size differs\")\n+              with outer.open(\"rb\") as source:\n+                  if hashlib.file_digest(source, \"sha256\").hexdigest() != zip_sha:\n+                      raise SystemExit(\"Pinned checkpoint ZIP digest differs\")\n+              with zipfile.ZipFile(outer) as archive:\n+                  entries = archive.infolist()\n+                  if len(entries) != 2 or {entry.filename for entry in entries} != {\"checkpoint.tar.gz\", \"checkpoint.sha256\"}:\n+                      raise SystemExit(\"Unexpected checkpoint ZIP inventory\")\n+                  if any(entry.is_dir() or stat.S_ISLNK(entry.external_attr >> 16) or entry.flag_bits & 1 for entry in entries):\n+                      raise SystemExit(\"Linked, directory or encrypted checkpoint ZIP member\")\n+                  fields = archive.read(\"checkpoint.sha256\").decode(\"ascii\").split()\n+                  if fields != [checkpoint_sha, \"checkpoint.tar.gz\"]:\n+                      raise SystemExit(\"Pinned authenticated checkpoint checksum differs\")\n+                  if archive.getinfo(\"checkpoint.tar.gz\").file_size != checkpoint_bytes:\n+                      raise SystemExit(\"Pinned checkpoint member size differs\")\n+                  with archive.open(\"checkpoint.tar.gz\") as source, checkpoint.open(\"xb\") as output:\n+                      shutil.copyfileobj(source, output, length=1024 * 1024)\n+              if checkpoint.stat().st_size != checkpoint_bytes:\n+                  raise SystemExit(\"Pinned extracted checkpoint size differs\")\n+              # Release the outer ZIP before the common restorer stages cache files.\n+              outer.unlink()\n+              subprocess.run([\"python3\", \"tools/lean/ci.py\", \"restore\", str(checkpoint),\n+                              \"--sha256\", checkpoint_sha], check=True)\n+          print(\"Restored accepted dependency progress; fresh owned-root checks remain mandatory.\")\n+          PY\n       - name: Restore locked package sources and official mathlib cache\n         if: steps.plan.outputs.has-roots == 'true'\n         run: |\n"
+}
