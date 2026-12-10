@@ -1,3 +1,9 @@
+# Current boundary-weight pruning
+
+The active graph has 751 actions and 2008 arrows: 610 Formalized, 132 Open, 9 Conditional. The two duplicate weight obligations and eight unused completed records leave the active proof; their exact original records and proofs remain preserved. [Mathematics and ledger](../evidence/boundary-weight-simplification-20261210/mathematics.md). All surviving frozen objects are unchanged.
+
+The historical pruning accounts below retain their original scope.
+
 # Current blueprint preservation
 
 Formalization49 retains exactly208 active full-proof prerequisites and440 arrows. All235 archive records and443 catalogue IDs remain. The R45 manuscript, references, layout locks and previous history are unchanged. New proofs enrich existing cards; they add no helper nodes. Corrected gluing, coherent collars/square and proper-stage continuation remain open. Source/evidence review and producer verification are recorded separately from pending local replay of newer additions.
