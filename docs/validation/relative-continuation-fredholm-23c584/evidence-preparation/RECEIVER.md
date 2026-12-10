@@ -6,10 +6,11 @@ It performs authenticated read-only GitHub GETs and streams the provider archive
 it invokes no subprocess, Lean compiler, cache restore, or repository write.
 
 Execution remains disabled. The checked-in request has `enabled: false`, and
-all final producer identifiers remain null. The workflow file
+the final checkpoint/artifact identities remain null. An identified in-flight
+producer does not establish successful compilation or evidence acceptance. The workflow file
 `receiver.workflow.yml.template` is outside `.github/workflows`, has an
 unconditional false job guard, and has no usable checkout pin. No workflow was
-triggered. Enabling it requires a separately reviewed immutable receiver,
+triggered by these controls. Enabling it requires a separately reviewed immutable receiver,
 completed exact-source producer, fully bound request, and workflow checkpoint.
 
 The receiver checks all 50 source/configuration/controller pins at the proof and

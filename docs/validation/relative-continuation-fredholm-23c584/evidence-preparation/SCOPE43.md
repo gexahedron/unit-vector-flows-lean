@@ -62,6 +62,12 @@ source change from the first 43-root receiver is only this branch literal, and
 the publisher is rebound to the resulting exact receiver bytes. Actual
 successful producer, checkpoint and evidence identities remain pending.
 
+The identified proof producer is run `48601700300`, attempt 1, job
+`149349825266`, workflow `448439328`, at the exact b840 commit above. These
+metadata were independently read while the run was queued. The request keeps
+`enabled: false`; final artifact/checkpoint digests and acceptance remain
+unbound. The old 71d candidate never ran.
+
 All execution controls remain disabled. No successful provider identity,
 checkpoint digest, mathematical acceptance or publication lease is asserted.
 The four historical review files in the request are retained with an explicit
