@@ -1,0 +1,45 @@
+name: Render accepted homotopy small-energy blueprint
+
+on:
+  push:
+    branches: [codex/homotopy-small-energy-20261210-f15f]
+    paths:
+      - '.github/workflows/homotopy-small-energy-blueprint-f15f.yml'
+      - 'docs/validation/continuation-homotopy-small-energy-f15f/render_blueprint.py'
+      - 'docs/validation/continuation-homotopy-small-energy-f15f/accepted-s2/acceptance.json'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: homotopy-small-energy-blueprint-f15f-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  normal-frozen-render:
+    if: github.repository == 'gexahedron/unit-vector-flows-lean'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Check renderer syntax
+        run: python3 -m py_compile docs/validation/continuation-homotopy-small-energy-f15f/render_blueprint.py
+      - name: Run unchanged normal builder and preserve full generated output
+        id: render
+        run: python3 docs/validation/continuation-homotopy-small-energy-f15f/render_blueprint.py
+      - name: Preserve complete render packet
+        if: always() && steps.render.outcome != 'skipped'
+        uses: actions/upload-artifact@v4
+        with:
+          name: homotopy-small-energy-blueprint-f15f-${{ github.run_id }}-${{ github.run_attempt }}
+          path: .homotopy-blueprint-f15f/
+          include-hidden-files: true
+          compression-level: 0
+          retention-days: 30
+          if-no-files-found: error
