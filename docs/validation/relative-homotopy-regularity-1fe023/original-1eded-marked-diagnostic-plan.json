@@ -1,0 +1,306 @@
+{
+  "schema": "relative-homotopy-original-direct-marker-plan/v2",
+  "status": "PREPARED_NOT_COMPILED_NOT_RUN",
+  "supersedes": {
+    "marked_source_sha256": "26f34ef7bc700a55ad5bb4416c5da7c7d46f24be16486b430613433a510c9f9e",
+    "marked_plan_sha256": "9c00946633205307d2cec83a10fdd14b176b1aef6b89333ebb56fcae4fc51510",
+    "reason": "Refresh the same validated direct-command diagnostic to exact1eded/04e68 after the proof-only smoothness contraction. The previous f233 diagnostic validly reached M17; it does not localize the repaired source."
+  },
+  "base_source_commit": "1eded78620c5ebe3a629fd503539764214b20e44",
+  "base_source_path": "JainFirst/Unconditional/RelativeHomotopyRegularity/Original.lean",
+  "base_source_blob": "04e68c8663fd281a89e0385938ae5dba409153b0",
+  "base_source_sha256": "d74cdfa869cdd9cf037dc4dee169cbd40ad96011109a8cc67e4bda45303ebde0",
+  "diagnostic_source_sha256": "81215a72d64ef3bbfdc4a84de9cdbee72e29b07d1639eb3ba11c8768b958deb0",
+  "diagnostic_local_path": "/workspace/scratch/1fe0232393e7/repo/.lean-ci/diagnostics/OriginalMarkedDirect1eded.lean",
+  "intended_separate_module": "JainFirst.Unconditional.RelativeHomotopyRegularity.OriginalMarked",
+  "additions": [
+    "Exactly one diagnostic-only import Lean.",
+    "Before any section variables: set_option stderrAsMessages false, followed by one diagnostic command elaborator.",
+    "Exactly32 invocations of that registered command at the same previously reviewed complete source-command boundaries."
+  ],
+  "exact_reconstruction": "Removing those exact additions restores the original source byte for byte. No theorem, definition, hypothesis, proof, original option or original import is changed.",
+  "streaming_and_cost": {
+    "command_registration": "The elab declaration runs once before the original section variables. Each #rh_original_diag invocation is a direct CommandElab callback that only lifts IO; it does not call runTermElabM, elabTerm, #eval or run_cmd.",
+    "raw_stderr": "The diagnostic-only stderrAsMessages=false disables the outer Lean command processor's stderr isolation. The callback obtains the raw Lean stderr stream, writes one literal line and flushes it.",
+    "parent_runner": "The outer runner must still stream the compiler directly through the reviewed unchanged ci.py _strict/run_logged path; ordinary Lake buffering can discard retained child text on an outer timeout.",
+    "acceptance": "Only source-command boundaries reached are reported. Markers do not establish asynchronous proof completion, successful compilation, axiom acceptance or mathematical action closure."
+  },
+  "primary_source_bindings": [
+    {
+      "repository": "leanprover/lean4",
+      "path": "src/Lean/Elab/BuiltinEvalCommand.lean",
+      "blob": "2ec9947250df88e78330210acb37f9e960cb8d45",
+      "finding": "elabRunCmd calls elabEvalCore; the latter calls runTermElabM and wraps output in withIsolatedStreams."
+    },
+    {
+      "repository": "leanprover/lean4",
+      "path": "src/Lean/Elab/Command.lean",
+      "blob": "b9e0e1752b68961d03e2c12ce95d4640bcf797e3",
+      "finding": "runTermElabM elaborates scope.varDecls; Command.liftIO directly lifts IO into CommandElabM."
+    },
+    {
+      "repository": "leanprover/lean4",
+      "path": "src/Lean/CoreM.lean",
+      "blob": "bd521cb0b878d111a0a7c5c29d0a01fdc3772aea",
+      "finding": "stderrAsMessages defaults to true."
+    },
+    {
+      "repository": "leanprover/lean4",
+      "path": "src/Lean/Language/Lean.lean",
+      "blob": "85743c0766d90a69b2c25310648091dd600c997f",
+      "finding": "The outer command processor isolates stderr according to the current scope's stderrAsMessages option."
+    },
+    {
+      "repository": "leanprover/lean4",
+      "path": "src/Init/System/IO.lean",
+      "blob": "0ba291b145184c80beb3e20d1a5548dc134d175f",
+      "finding": "Stream.putStrLn and Stream.flush provide the direct output operations."
+    }
+  ],
+  "markers": [
+    {
+      "marker": "M00",
+      "after_base_line": 38,
+      "label": "imports_and_module_doc",
+      "last_base_line_text": "-/",
+      "next_boundary_base_line": 62
+    },
+    {
+      "marker": "M01",
+      "after_base_line": 62,
+      "label": "namespace_opens_and_options",
+      "last_base_line_text": "set_option maxHeartbeats 6000000",
+      "next_boundary_base_line": 64
+    },
+    {
+      "marker": "M02",
+      "after_base_line": 64,
+      "label": "p4_fact_instance",
+      "last_base_line_text": "local instance : Fact ((1 : ℝ≥0∞) ≤ 4) := ⟨by norm_num⟩",
+      "next_boundary_base_line": 65
+    },
+    {
+      "marker": "M03",
+      "after_base_line": 65,
+      "label": "vec3_dimension_instance",
+      "last_base_line_text": "local instance : Fact (Module.finrank ℝ Vec3 = 2 + 1) := ⟨by simp [Vec3]⟩",
+      "next_boundary_base_line": 67
+    },
+    {
+      "marker": "M04",
+      "after_base_line": 67,
+      "label": "sphere_analytic_manifold_instance",
+      "last_base_line_text": "  EuclideanSpace.instIsManifoldSphere (n := 2) (E := Vec3)",
+      "next_boundary_base_line": 69
+    },
+    {
+      "marker": "M05",
+      "after_base_line": 69,
+      "label": "sphere_smooth_manifold_instance",
+      "last_base_line_text": "  IsManifold.of_le (I := 𝓡 2) (M := UnitSphere) (m := ∞) (n := ω) le_top",
+      "next_boundary_base_line": 83
+    },
+    {
+      "marker": "M06",
+      "after_base_line": 83,
+      "label": "original_graph_context",
+      "last_base_line_text": "  (W : NativeCylindricalTestWindow hR) {s : Finset Edge} {p b : HilbertParameters}",
+      "next_boundary_base_line": 96
+    },
+    {
+      "marker": "M07",
+      "after_base_line": 96,
+      "label": "local_type_and_window_notations",
+      "last_base_line_text": "local notation \"ν\" => (volume.restrict Floer.openStrip : Measure Point)",
+      "next_boundary_base_line": 107
+    },
+    {
+      "marker": "M08",
+      "after_base_line": 107,
+      "label": "selected_family_and_full_chord_context",
+      "last_base_line_text": "    (upperBrane edge hR s).support)",
+      "next_boundary_base_line": 112
+    },
+    {
+      "marker": "M09",
+      "after_base_line": 112,
+      "label": "originalStateNormedSpace",
+      "last_base_line_text": "  Submodule.normedSpace (𝕜 := ℝ) (R := ℝ) (StripW1p δ planes 4)",
+      "next_boundary_base_line": 117
+    },
+    {
+      "marker": "M10",
+      "after_base_line": 117,
+      "label": "originalStateParameterNormedSpace",
+      "last_base_line_text": "  Prod.normedSpace",
+      "next_boundary_base_line": 122
+    },
+    {
+      "marker": "M11",
+      "after_base_line": 122,
+      "label": "originalStateComplete",
+      "last_base_line_text": "  Submodule.topologicalClosure.completeSpace _",
+      "next_boundary_base_line": 129
+    },
+    {
+      "marker": "M12",
+      "after_base_line": 129,
+      "label": "originalStateSecondCountable",
+      "last_base_line_text": "    δ planes 4",
+      "next_boundary_base_line": 133
+    },
+    {
+      "marker": "M13",
+      "after_base_line": 133,
+      "label": "originalHilbertSecondCountable",
+      "last_base_line_text": "  JainFirst.Analysis.secondCountableTopology_hilbertParameters",
+      "next_boundary_base_line": 193
+    },
+    {
+      "marker": "M14",
+      "after_base_line": 193,
+      "label": "OriginalMovingChart",
+      "last_base_line_text": "            (translatedData Kfirst.family Ksecond.family bfirst bsecond q.1 q.2) z x",
+      "next_boundary_base_line": 202
+    },
+    {
+      "marker": "M15",
+      "after_base_line": 202,
+      "label": "chart_namespace_context",
+      "last_base_line_text": "  (C : Chart Z)",
+      "next_boundary_base_line": 208
+    },
+    {
+      "marker": "M16",
+      "after_base_line": 208,
+      "label": "OriginalMovingChart.sectionMap",
+      "last_base_line_text": "    C.principal_smooth C.zeroth_smooth (|C.centreParameter.1| + 3)",
+      "next_boundary_base_line": 212
+    },
+    {
+      "marker": "M17",
+      "after_base_line": 212,
+      "label": "OriginalMovingChart.physicalMap",
+      "last_base_line_text": "  (relativeMovingTube Window forward C.tube C.centreParameter.1 τ).map x",
+      "next_boundary_base_line": 223
+    },
+    {
+      "marker": "M18",
+      "after_base_line": 223,
+      "label": "OriginalMovingChart.section_contDiffAt",
+      "last_base_line_text": "    ((C.tube.region_isOpen.prod isOpen_univ).mem_nhds ⟨hx, mem_univ _⟩)",
+      "next_boundary_base_line": 240
+    },
+    {
+      "marker": "M19",
+      "after_base_line": 240,
+      "label": "OriginalMovingChart.physical_residual",
+      "last_base_line_text": "  exact (hCore x hx q hq).2",
+      "next_boundary_base_line": 257
+    },
+    {
+      "marker": "M20",
+      "after_base_line": 257,
+      "label": "OriginalMovingChart.zero_of_native",
+      "last_base_line_text": "  rw [hFormula, hZero, hMap, u.equation z hz, _root_.map_zero, smul_zero]",
+      "next_boundary_base_line": 269
+    },
+    {
+      "marker": "M21",
+      "after_base_line": 269,
+      "label": "OriginalMovingChart.nativeDomain",
+      "last_base_line_text": "        (Subtype.val input) (Subtype.val output)), C.physicalMap z.1.2 z.1.1 = u.map}",
+      "next_boundary_base_line": 278
+    },
+    {
+      "marker": "M22",
+      "after_base_line": 278,
+      "label": "native_family_chart_context",
+      "last_base_line_text": "  (charts : ∀ j, Chart (Z j))",
+      "next_boundary_base_line": 295
+    },
+    {
+      "marker": "M23",
+      "after_base_line": 295,
+      "label": "OriginalMovingNativeRegularAt",
+      "last_base_line_text": "      (charts j).sectionMap (q.1, (q.2, c))) (x, τ))",
+      "next_boundary_base_line": 310
+    },
+    {
+      "marker": "M24",
+      "after_base_line": 310,
+      "label": "OriginalMovingIdentityStateRegular",
+      "last_base_line_text": "      (fun y : StripW1p δ (charts j).planes 4 ↦ (charts j).sectionMap (y, (0, c))) x)",
+      "next_boundary_base_line": 331
+    },
+    {
+      "marker": "M25",
+      "after_base_line": 331,
+      "label": "originalMoving_identity_regular",
+      "last_base_line_text": "    (reassociateSection (charts j).sectionMap) x c hJoint hState",
+      "next_boundary_base_line": 371
+    },
+    {
+      "marker": "M26",
+      "after_base_line": 371,
+      "label": "positive_selection_geometric_input_context",
+      "last_base_line_text": "      (charts (selectedChart i)).physicalMap τ x = u.map)",
+      "next_boundary_base_line": 416
+    },
+    {
+      "marker": "M27",
+      "after_base_line": 416,
+      "label": "originalMoving_residual_positive_regular",
+      "last_base_line_text": "  exact hc i (x, τ) ⟨hx, hp, u, hm⟩ hzero hτ",
+      "next_boundary_base_line": 424
+    },
+    {
+      "marker": "M28",
+      "after_base_line": 424,
+      "label": "identity_input_context",
+      "last_base_line_text": "    hQ W Kfirst Ksecond bfirst bsecond δ input output Z charts c u)",
+      "next_boundary_base_line": 445
+    },
+    {
+      "marker": "M29",
+      "after_base_line": 445,
+      "label": "originalMoving_residual_regular",
+      "last_base_line_text": "  · exact hc τ ht u",
+      "next_boundary_base_line": 466
+    },
+    {
+      "marker": "M30",
+      "after_base_line": 466,
+      "label": "originalMoving_exists_regularParameter_mem_ball",
+      "last_base_line_text": "  exact ⟨c, hball, hc⟩",
+      "next_boundary_base_line": 470
+    },
+    {
+      "marker": "M31",
+      "after_base_line": 470,
+      "label": "module_namespace_end",
+      "last_base_line_text": "end JainFirst.Unconditional.RelativeHomotopyRegularity",
+      "next_boundary_base_line": null
+    }
+  ],
+  "operational_boundary": "Inert diagnostic source only. Do not overwrite accepted Original.lean, add to its12-root contribution, publish a workflow/ref or run without root direction. Any outputs, even a successful compiler result, remain diagnostic-only and separate from the full fresh proof/audit gate.",
+  "earlier_invalid_run_cmd": {
+    "marked_source_sha256": "618cb218787ad82f396c8e4090c9b560b879103f9c2b0971cac0f185ab64f6fc",
+    "marked_plan_sha256": "dc4153ca429103f6f4391e41e6b0b65b7a51a56d55400b0f9972e2a2a83f9264",
+    "reason": "run_cmd re-elaborates all section binders via runTermElabM and isolates stderr by default. Direct getStderr+flush inside it alone is insufficient for the intended cheap raw-streaming diagnostic. The old copy must not be executed."
+  },
+  "execution_constraints": {
+    "lean_memory_mib": 10000,
+    "effective_headroom_min_mib": 12000,
+    "compiler_workers": 1,
+    "acceptance": false,
+    "execution_authorization": "Preparation only. No new worker, full rerun, source/ref/manifest mutation or execution is authorized by this plan."
+  },
+  "reconstruction_checks": {
+    "same32marker_ids_and_labels": true,
+    "original_line_count": 471,
+    "all_last_base_line_text_verified": true,
+    "exact_original_bytes_restored": true,
+    "only_shift": "M00–M17 positions unchanged; M18–M31 and their subsequent boundaries shift by −1 after the one-line proof contraction."
+  }
+}

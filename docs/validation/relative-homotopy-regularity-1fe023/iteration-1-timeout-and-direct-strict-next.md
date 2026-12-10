@@ -1,0 +1,11 @@
+# Empty-log full-build timeout and next validation route
+
+Run48513299533, iteration1, tested the immutable twelve-root proof source `1eded78620c5ebe3a629fd503539764214b20e44`. The outer command reached Lake's incremental build and timed out at1500seconds with wrapper124. Its only retained leaf log is a zero-byte incremental.log; no completed owned root, strict result, fresh Audit or owned fresh output is established. The earlier marked f233 M17 boundary does not localize this repaired full attempt. No additional mathematical source edit is inferred from it.
+
+The exact packet, source/controller bindings and resource receipt are preserved beside this note. The source-level process audit finds no demonstrated deadlock, orphan, memory exhaustion or theorem-local failure. Lake buffers child output until a leaf process returns; that creates an observability limitation, not a proved explanation of this particular timeout.
+
+Two independent source reviews support invoking the unchanged `local_ci.py _strict` checker directly after authenticated admission of the complete external native import closure. This preserves the same private fresh namespace, dependency ordering, warning-as-error compiler, source/import/output checks and full Audit. The new caller must explicitly retain the outer source/identity/configuration/resource/state-lock/lifecycle/cleanup gates normally provided by `build --fresh`, and label its receipts as direct strict validation. It must not report an incremental pass or claim that `build --fresh` ran.
+
+The exact new wrapper remains under construction and independent review at this checkpoint. No new producer has been published. The fixed budget stays10000MiB with one compiler and a12000MiB headroom gate. Acceptance still requires all12 current-source roots,94public heads,15expanded definitions,11actual origins and every private/generated recursive-axiom check, followed by independent compiled original-contract review.
+
+A separately saved32-boundary marked copy of current Original04e68 is available as an inert fallback. It is not executed by this checkpoint and cannot establish proof acceptance. The actual proof sources, manifest, common controllers, manuscript and blueprint remain unchanged; the parent action stays Open.

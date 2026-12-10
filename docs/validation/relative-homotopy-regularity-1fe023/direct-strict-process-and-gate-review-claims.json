@@ -1,0 +1,135 @@
+{
+  "schema": "relative-homotopy-process-and-direct-strict-source-audit/v1",
+  "reviewer": "claims_audit",
+  "status": "SOURCE_AUDIT_COMPLETE_NO_RUNTIME_CAUSE_ESTABLISHED",
+  "proof_source_commit": "1eded78620c5ebe3a629fd503539764214b20e44",
+  "evidence_run": 48513299533,
+  "evidence_iteration": 1,
+  "authored_exclusions": [
+    "The reviewer authored the iteration orchestration helper; inspection of that helper here is not independent acceptance of the reviewer's own code. The pinned repository controllers and the probe helper were authored elsewhere."
+  ],
+  "source_bindings": {
+    "tools/lean/local_ci.py": "860f0aad1ddbd02554b12c5e6e2a49aa8452995cf1857aec63a7f77666a2ab28",
+    "tools/lean/ci.py": "8acf5bb0d143e712ac10061b4020c562c4ace0e749f4c41df753af29580335be",
+    "tools/lean/lean_gate.py": "83bc9b2addcfe870bc211e0727cc0b376c7d6cdfa4e7a26ea908e1b41579bd3e",
+    "Lean/Shell.lean": "eb1def57643edbbd2340e12db3174a80b1ff5ea014a948b0c0a5860423d694b4",
+    "Lean/Elab/Import.lean": "5d46fc36944ed3cbb9b862cb954fdd8ea2d2036f135e4b48adc368b69dc8b8fc",
+    "Lake/Build/Module.lean": "5bdf258922fb5b630e7342f0b67add3093219a8ab7b42f1b52d971a0ecfa25fc",
+    "Lake/Build/Actions.lean": "8a58ef487257e2f709567a544867ee16503a95b41e560f865a5d373897f24b98",
+    "Lake/Util/Proc.lean": "ac766e6c3ffd82923781cb302deee636d1d80018e72366f0cbcf6ad589f95097",
+    "stock_probe_helper": "01a53e4b1e3c84a78f0e0c289137ba63c55466b6d9867f475dd468faecf2b5a4",
+    "stock_iteration_helper": "90b19d85021d92aad9bde5589dd44c2b810bf8ad430957d8311c821952a592d1"
+  },
+  "source_provenance": "Read exact local repository controller bytes and verified pinned SHA256s. Lean/Lake primary source files were read from the installed Lean4.36 toolchain source tree. The received hosted packet facts below are attributed to cache_build's authenticated packet inspection, not an independent download by this reviewer.",
+  "observations_from_packet_owner": [
+    "Iteration1 wrapper timed out at1500s with124 and controller summary interrupted-or-invalidated.",
+    "The build.log contains the local_ci cache line and '+ lake --no-ansi --wfail build' with the twelve targets; incremental.log is empty.",
+    "No leaf diagnostic, strict-results, fresh Audit or owned fresh output is retained.",
+    "Post-probe memory headroom15567671296bytes and free disk65771819008bytes were recorded; no process or worker-slot-owner receipt was captured."
+  ],
+  "source_findings": [
+    {
+      "finding": "The observed printed build command and summary place execution after state-lock acquisition, source/identity checks, and overlay setup.",
+      "references": [
+        "local_ci.py45-60",
+        "ci.py321-368",
+        "ci.py561-574"
+      ],
+      "limit": "This does not establish whether Lake launched a particular compiler."
+    },
+    {
+      "finding": "local_ci replaces itself with ci.py using execv, preserving its PID and signal path.",
+      "references": [
+        "local_ci.py54-60"
+      ]
+    },
+    {
+      "finding": "lean_gate bypasses its slot loop for --deps, --src-deps and version probes.",
+      "references": [
+        "lean_gate.py14-18"
+      ]
+    },
+    {
+      "finding": "Elaboration slot locks are held in live Python gate processes. A stale on-disk slot file is not itself a held flock. The gate does not pass the slot fd to its compiler, using ordinary Python subprocess descriptor defaults.",
+      "references": [
+        "lean_gate.py25-36"
+      ],
+      "limit": "No hosted fd/process inspection proves whether a gate survived; a surviving gate could hold a slot, while a raw orphan compiler would not ordinarily retain this lock fd."
+    },
+    {
+      "finding": "The probe and full build use the same cache/ABI worker-slot directory, but the probe's environment changes are local child-process dictionaries; no persistent GITHUB_ENV change injects its overlay into later steps.",
+      "references": [
+        "probe helper187-245",
+        "ci.py336-354",
+        "reviewed stock workflow"
+      ],
+      "limit": "Sharing the slot path is intentional serialization and is not evidence of blockage."
+    },
+    {
+      "finding": "Lake's regular module import discovery parses source headers internally and awaits dependency jobs; it is not ci._strict's --src-deps loop.",
+      "references": [
+        "Lake/Build/Module.lean49-83",
+        "Lake/Build/Module.lean615-693"
+      ]
+    },
+    {
+      "finding": "Lake compileLeanModule waits for rawProc/IO.Process.output before publishing child stdout/stderr. A still-running leaf can therefore leave the incremental log empty.",
+      "references": [
+        "Lake/Build/Actions.lean70-105",
+        "Lake/Util/Proc.lean29-36"
+      ],
+      "limit": "This explains an observability gap, not the actual runtime cause."
+    },
+    {
+      "finding": "ci.run_logged streams its immediate child, creates a separate child process group, and on interruption sends TERM then, if its immediate child does not exit within5seconds, KILL.",
+      "references": [
+        "ci.py150-171",
+        "ci.py586-594"
+      ],
+      "limit": "Its wait tracks the group leader; cleanup is not an explicit final census proving that every descendant vanished."
+    },
+    {
+      "finding": "Lean --deps and --src-deps return before runFrontend; printImports/printImportSrcs only parse the header and resolve artifact/source paths.",
+      "references": [
+        "Lean/Shell.lean505-515",
+        "Lean/Elab/Import.lean193-204"
+      ]
+    }
+  ],
+  "direct_strict_route": {
+    "assessment": "Conditionally sound use of the existing acceptance checker; exact new implementation remains to be reviewed.",
+    "omitted_work": "Only the preliminary Lake incremental build, after all22 direct external project/package imports and builtin Lean companions have been admitted from the immutable baseline.",
+    "unchanged_checker": "tools/lean/local_ci.py _strict -> ci.strict_check -> ci._strict_check_seeded",
+    "why_no_owned_incremental_required": [
+      "The initial --src-deps pass resolves source files, not owned compiled artifacts.",
+      "The existing checker constructs the owned dependency graph from exact resolved source paths, rejects cycles, and processes imports before consumers.",
+      "The existing fresh namespace borrows only nonowned project artifacts and excludes every basename.* of all twelve owned roots.",
+      "For each owned root, --deps is evaluated after its owned predecessors have passed and produced fresh outputs.",
+      "The same warningAsError=true/-j1/-M10000 compiler and all actual Audit checks remain mandatory."
+    ],
+    "outer_gates_to_preserve": [
+      "Exact immutable candidate HEAD, owned source SHA256s, fixed2479 dependency blobs/import closure, fixed manifest and94-head inventory.",
+      "Pinned compiler/toolchain/Lake/config/controller identities before and after execution; _strict alone does not reproduce build's final identity equality.",
+      "The same official-toolchain symlink overlay with exact copied gate, JAIN_REAL_LEAN, LEAN_SYSROOT, LEAN_PATH/lake env and fixed one-worker10000MiB budget.",
+      "Exclusive private parent state lock because the _strict subcommand intentionally skips acquiring that lock.",
+      "Native --no-build admission of all22 external roots and exact builtin Lean companions before the new checker execution.",
+      "Fresh separate run directory with the exact plan and no inherited owned output; real controller/timeout exit record and interrupted-run evidence.",
+      "Complete twelve strict result records with zero exit, stable source/import hashes, logs and all expected owned outputs, plus strict-inherited.inputs_stable=true.",
+      "The exact94 public declarations,15 definition bodies,11 origins and exhaustive actual-origin recursive axiom records, followed by independent author-excluded contract review.",
+      "Honest receipt labeling as direct existing strict validation. _strict does not generate build's summary/latest; do not fabricate an incremental-build success."
+    ],
+    "pending": [
+      "Review exact proposed runner/collector bytes",
+      "Run the checker",
+      "Authenticate complete artifact",
+      "Review actual elaborated contracts"
+    ],
+    "accepts_current_proof": false
+  },
+  "conclusions": [
+    "No gate deadlock, orphan, dependency-discovery stall, memory exhaustion, or theorem-local elaboration failure is established for the empty-log full iteration.",
+    "The previous f233 marked M17 observation does not localize the repaired1eded full iteration.",
+    "No proof-source edit is justified by the empty log.",
+    "The original mathematical action remains Open."
+  ]
+}

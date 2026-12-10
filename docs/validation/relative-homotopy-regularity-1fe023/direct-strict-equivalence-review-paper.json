@@ -1,0 +1,33 @@
+{
+  "schema": "jain.relative-homotopy-regularity.direct-strict-equivalence-review.v1",
+  "reviewer": "/root/paper_audit",
+  "status": "READ_ONLY_CONDITIONAL_INTERFACE_REVIEW_NO_EXECUTION",
+  "proof_pin": "1eded78620c5ebe3a629fd503539764214b20e44",
+  "controllers": {
+    "tools/lean/ci.py": "8acf5bb0d143e712ac10061b4020c562c4ace0e749f4c41df753af29580335be",
+    "tools/lean/local_ci.py": "860f0aad1ddbd02554b12c5e6e2a49aa8452995cf1857aec63a7f77666a2ab28",
+    "tools/lean/lean_gate.py": "83bc9b2addcfe870bc211e0727cc0b376c7d6cdfa4e7a26ea908e1b41579bd3e"
+  },
+  "finding": "The unchanged local_ci.py _strict entry calls precisely ci.strict_check, the same fresh checker invoked by build --fresh after the incremental Lake step. Under explicit admission and outer gates, direct execution preserves the fresh mathematical kernel/Audit check while avoiding that buffered preliminary stage. This is not a claim that the build --fresh command itself ran.",
+  "preserved_checker_guarantees": [
+    "check_sources validates every planned source hash before and after the strict batch.",
+    "fresh_project_namespace creates a new private namespace, excludes all cached owned basename.* outputs, and links/copies only inherited project artifacts.",
+    "--src-deps builds an owned-root dependency graph, rejects cycles, and topologically orders the roots; a failed owned import blocks its dependents.",
+    "Each leaf invokes the configured unchanged gate with -DwarningAsError=true, -j1 and the declared memory budget, writing new owned outputs.",
+    "Per-leaf records bind compiler hash, source, dependency companion files, log and output hashes, plus source/import stability.",
+    "strict-inherited.json checks borrowed sources and private links/copies are byte-stable after the batch.",
+    "A full Audit root is freshly elaborated against the newly compiled owned imports when present in the exact contribution plan."
+  ],
+  "caller_requirements": [
+    "Authenticate the complete external native import closure and exact current project/dependency/configuration sources before the direct call. No inherited stale owned outputs may be substituted.",
+    "Regenerate and enforce the exact explicit contribution plan: 11 implementations plus Audit, no --base/whole-project/changed-path expansion, current94-head/11-origin/15-body audit inventory and unchanged manifest. Direct _strict does not itself enforce build's nonempty-audits guard.",
+    "Set up the authentic gate/sysroot and Lake environment; bind JAIN_REAL_LEAN to the pinned compiler, LEAN to the unchanged gate, and the namespace/search paths to the admitted outputs.",
+    "Hold the exclusive private attempt state lock externally: ci.main deliberately skips that lock for _strict because build normally owns it.",
+    "Validate fixed10000MiB/one compiler and at least12000MiB effective headroom; no adaptive budget or checker-option weakening.",
+    "Compute compiler/configuration/controller identity before and after execution. _strict's per-leaf compiler hash and source/import checks do not replace build's outer identity comparison.",
+    "Create distinct run/plan/summary/latest and interruption receipts, preserve partial logs/results, and apply bounded signal/process-group cleanup. Do not forge a successful build wrapper receipt.",
+    "Require successful actual driver exit, exactly12 unique passed records, stable imports/sources/inherited artifacts, all required owned outputs, and complete fresh Audit records; then perform the independent elaborated-type and mathematical-contract reviews."
+  ],
+  "audit_boundary": "Inventory checks are necessary but not sufficient. Audit machinery changes require independent source and actual emitted-evidence review. The same conditional geometric supplier/attachment scope remains; strict success is not parent-action closure.",
+  "inspection_scope": "Inspected current ci.py strict_check/_strict_check_seeded/fresh_project_namespace/build/main, local_ci.py forwarding and lean_gate.py. No controller, proof, workflow, manifest or ref was edited; no compiler or helper was executed."
+}
