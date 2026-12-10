@@ -24,9 +24,10 @@ jobs:
           import ast, hashlib
           from pathlib import Path
           expected = {
-            "reconcile-graph-only.py": "0838a74f2049b40986f0af4ab48430ecbf03bc72e5aee750e6fbea3e0db90708",
-            "carrier-routes.py": "f0e855d71daba57ac4a1a12634c6ca5677eaaf5f02f9a189356896f30286a813",
-            "peer247-mathematical-review.md": "c2ce732f4390854a8b14f121516e2c5581afb4297803627d02d636e7af3f4284",
+            "reconcile-graph-fifteen.py": "1df944c0ddcde623777b0174fe1107d33b126392bf3d493647d8fd2a1aa2c12f",
+            "fifteen-mathematical-review.md": "7706242b93f515c56324d938e915bf623de051d79992d808e8cc6ac5da5c9214",
+            "additional-breaking-finiteness-review.md": "4cda9a70121db15e3aaf1bcce8be74525584498244910df8331c1bd0803dd469",
+            "additional-disc-uniqueness-review.md": "48403053bd20e8ccd6f6d39787f397dbb8149387b7fb55d92a6b1cc31a34ba26",
           }
           root = Path("docs/validation/proof-reduction-transport-abd9")
           for name, fingerprint in expected.items():
@@ -35,5 +36,5 @@ jobs:
               if name.endswith('.py'):
                   ast.parse(data, filename=name)
           PY
-      - name: Publish thirteen blueprint deductions; preserve the public manuscript
-        run: python3 docs/validation/proof-reduction-transport-abd9/reconcile-graph-only.py
+      - name: Publish fifteen blueprint deductions; preserve the public manuscript
+        run: python3 docs/validation/proof-reduction-transport-abd9/reconcile-graph-fifteen.py
