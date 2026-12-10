@@ -958,7 +958,6 @@
         "generic-topology--escape-from-unique-limits"
       ],
       "continuation-homotopies--parameter-boundary-parity": [
-        "continuation-homotopies--parameter-boundary-topology",
         "continuation-homotopies--parameter-weight-constancy"
       ]
     },
@@ -5062,28 +5061,6 @@
       "assumptions": "Use the same W, inverse tube coordinates and exact boundary traces, the original full ends and positive weight delta below the retained end-decay rates. Prove completed-source membership using the actual first jets and end decay; small source norm is not a premise or conclusion. At S use the retained original local packet's end estimates, and at every stage use the corresponding original weighted end estimates."
     },
     {
-      "status": "open",
-      "legacyId": "collar-coverage",
-      "group": "Nonlinear gluing",
-      "paper": "foundations",
-      "paperLabel": "Analytic foundations",
-      "id": "collar-coverage--disc-slice-closeness",
-      "title": "Place strips near a disc face in the retained slice",
-      "statement": "Every native strip sequence converging to a face in the precise strip-level sense of collar-coverage--disc-native-convergence is eventually, after the retained normalization of node and scale, the literal tube map of a state y_m in the coordinate region and normalization subspace K_{epsilon_m} of the same W, with epsilon_m tending to zero, F_{epsilon_m}(y_m) = 0 and supremum norm of the continuous values of y_m tending to zero.",
-      "needs": [
-        "collar-coverage--disc-slice-normalization",
-        "collar-coverage--disc-slice-preglue-closeness",
-        "collar-coverage--disc-slice-coordinates",
-        "nonlinear-estimates--disc-face-sections"
-      ],
-      "files": [
-        "JainFirst/Unconditional/Gluing/StripBrokenConvergence.lean",
-        "JainFirst/Unconditional/Gluing/SliceCoverage.lean"
-      ],
-      "evidence": "Open. SliceCloseness in JainFirst/Unconditional/Gluing/StripBrokenConvergence.lean is the analogous broken-strip conclusion. For disc faces, normalization, whole-map closeness and actual weighted coordinate recovery are separate missing inputs. With those inputs, this action assembles the sliced zero using the exact physical residual identity.",
-      "assumptions": "Use the one W and the normalizations of face-pregluing--disc-slice-inverse. Use the same normalized positions and scales in preglue closeness and coordinate recovery. Source-norm smallness is not assumed. The converse equation follows from the exact residual realization in nonlinear-estimates--disc-face-sections and the original equation of the native strip."
-    },
-    {
       "id": "collar-coverage--disc-coverage",
       "title": "Cover strips near a disc face",
       "statement": "For every required pair Q, each actual minimal-disc face and each positive bound on its retained gluing scale, every original native strip sequence FullConverging to that designated face is eventually represented by the same chosen disc gluing collar below that bound.",
@@ -5095,7 +5072,9 @@
         "ordinary-low-dimensional-compactification--limit-uniqueness",
         "generic-topology--proper-ray",
         "generic-topology--escape-from-unique-limits",
-        "collar-coverage--disc-slice-closeness"
+        "collar-coverage--disc-slice-normalization",
+        "collar-coverage--disc-slice-preglue-closeness",
+        "collar-coverage--disc-slice-coordinates"
       ],
       "files": [
         "JainFirst/NativeInterface/V2/Gluing.lean"
@@ -6558,29 +6537,6 @@
       "assumptions": "Use the original native geometry of Q and the SAME collar, parameter, coherent recovery and full chords. The class is positiveFace_class of the designated broken face. Any restriction of the collar past a class-addition threshold is made once in the chosen collar construction and shared by every consumer. Proved for every collar of the two coherent collar types, in particular the fields .ordinary and .trine of the chosen CommonCollarFamily, for every mark d and structures J. The native configuration at parameter t is the collar strip filled at d (unaryConfigurationOfStrip), literally the configuration stageCollarConfiguration / trineCollarConfiguration of collar-coverage--broken-collar-full-convergence. The class addition enters only through the collar's retained field class_add; no further threshold is taken."
     },
     {
-      "id": "strip-gluing",
-      "title": "Identify ordinary compactified boundary ends",
-      "statement": "For every required pair Q, identify the actual compactified index-two boundary points with its broken-strip and minimal-disc configurations, with the required multiplicities.",
-      "status": "open",
-      "needs": [
-        "ordinary-low-dimensional-compactification",
-        "strip-gluing--broken-end-acceptance"
-      ],
-      "files": [
-        "JainFirst/StripGluingPreglue.lean",
-        "JainFirst/StripGluingNewton.lean",
-        "JainFirst/Unconditional/BrokenEndAcceptance/FibreCollar.lean",
-        "JainFirst/Unconditional/NativeClassFibreBrokenAcceptance/PositiveFaceMultiplicityCore.lean",
-        "JainFirst/PSSClassCounts.lean"
-      ],
-      "evidence": "Still Open for the actual labelled boundary/count correspondence. The native collar-to-class-fibre transport is the existing ClassFibreCollar.ofStrip with its literal radius, strip, native and passage readbacks; positive-face multiplicities use the existing isolatedOrbitTriplePositiveFaceEquiv. The parent compactification must supply all designated extraction, uniqueness and arbitrary-sequence collar-tail hypotheses. The heavier NativeEndGluingAcceptance and its Sobolev clauses are preserved outside this route. See blueprint/evidence/open-obligation-reduction-20261210/mathematical-reconstruction.md.",
-      "legacyId": "strip-gluing",
-      "group": "Ordinary strips and minimal discs",
-      "paper": "s3",
-      "paperLabel": "§3",
-      "assumptions": "Use the same native geometries, full endpoints, chosen recovered collars and original labelled class. Identify the actual finite tagged ends with the boundary carrier of the retained compactification by a class-preserving equivalence, retaining multiplicities. Native collar transport uses ClassFibreCollar.ofStrip on those exact maps and class identities. No polygon Sobolev realization or arbitrary-building exhaustion is an input."
-    },
-    {
       "id": "strip-gluing--trine-coherent-class-addition",
       "title": "Add the classes of the coherent local-S corrections",
       "statement": "Let C be the coherent local-S correction family of strip-gluing--trine-coherent-corrections: one choice, made once, of common constants, a neck threshold N and, for every member b of the complete finite carrier of matching isolated pairs of the local trine datum S and every neck ℓ ≥ N, of a right inverse with range in the two-phase slice and a zero x_{b,ℓ} of the original completed offset section of the splice of b at ℓ, with the correction clause. There is a neck N′ ≥ N, common to the complete finite carrier, such that for every member b and every ℓ ≥ N′ the integral class of the native recovery of x_{b,ℓ} is the sum of the original classes of the two components of b.",
@@ -6653,7 +6609,8 @@
       "statement": "For each selected ordinary datum P(s), its original finite native strip matrix satisfies Dₛ²=(m₀(Lvertex)+m₀(Lstage(s)))id over the chosen characteristic-two coefficient field.",
       "status": "open",
       "needs": [
-        "strip-gluing",
+        "ordinary-low-dimensional-compactification",
+        "strip-gluing--broken-end-acceptance",
         "canonical-stage-count"
       ],
       "files": [
@@ -14269,14 +14226,14 @@
       "paperLabel": "§3.1",
       "id": "continuation-homotopies--end-breaking-source-identifications",
       "title": "Identify the end-breaking sources across necks",
-      "statement": "There is a neck N such that for every end-breaking configuration e and every base neck a ≥ N there are a neighbourhood J of a and, for R ∈ J, weighted source gauges from the source of F_{e,a} onto that of F_{e,R} — bounded smooth fibre isomorphisms inducing isomorphisms of the weight-δ sources, the identity at R = a, with coefficient fields and first derivatives continuous in R.",
+      "statement": "There is a neck N such that for every end-breaking configuration e and every base neck a ≥ N there are a neighbourhood J of a and, for R ∈ J, weighted source gauges from the source of F_{e,a} onto that of F_{e,R} — bounded smooth fibre isomorphisms inducing isomorphisms of the weight-δ sources, the identity at R = a, with the forward and inverse coefficient fields and their longitudinal and transverse first derivatives continuous in R in the bounded-function norm, as in ContinuousWeightedSourceGaugeFamily. The induced original weighted raw-jet norm readers are therefore continuous in operator norm and the inverse source gauges are locally bounded.",
       "needs": [
         "continuation-homotopies--end-breaking-neck-continuous-frames"
       ],
       "files": [
         "JainFirst/Pairwise/NativeRelativeContinuationMovingRelative.lean"
       ],
-      "evidence": "Open. The family H_{τ,c} is the Open action continuation-analysis--parameter-data (held by another session); its published candidate is NativeRelativeContinuationMoving.translatedData (JainFirst/Pairwise/NativeRelativeContinuationMovingRelative.lean) with the track lowerTrack (JainFirst/Pairwise/NativeRelativeContinuationMovingTracks.lean). The ordinary-stage version is gluing-smoothness--proper-stage-spliced-source-identifications.",
+      "evidence": "Open. Construct the SAME local source gauges with the original weighted trace planes and all six coefficient profiles continuous in bounded-function norm. This specifies the topology already needed for strong-source continuity; pointwise coefficient continuity is insufficient. Existing TrineSpatialGluingGaugeFamilyOperators and ContinuationCoherentCorrections/GaugeContinuity derive raw-jet norm readers and locally bounded inverse norms from this exact gauge package. No source gauge or native readout is supplied by the present proof-route reduction.",
       "assumptions": "Finite graph G with incidence enumeration φ, the fixed edge and the trace radius ϱ ∈ (0, 1/8); every proper stage s (edge ∉ s, the base stage ∅ included — one statement covers all of them, the published objects being the same retainedData hQ W p s b at every such stage, so there is no separate base-stage child); the retained cylindrical witnesses of cylindrical-test-curves--all-strip-regularity (height a, end paths Q(p*), families F(p*, s), member selections) and the selected member A = A*_s = F(p*, s)(b*_s) with its complete chord carriers over both test curves; the two selected moving comparison members K₁ and K₂ at A of continuation-regularity (members of the two opposite comparison families of cylindrical-test-curves--selected-comparison-endpoints, occupying the left and right windows of the round trip); the relative homotopy family H_{τ,c} of continuation-analysis--parameter-data (τ ≥ 0 the neck, c the relative parameter; H_{0,c} = ofStripData A for every c, and for τ ≥ 1 the two windows carry K₁ and K₂ at their selected parameters shifted by relativeScale(τ)·c), with its round-trip lower track and the fixed upper brane; the retained continuation weight δ of continuation-analysis--common-weight. The one relative parameter c* of continuation-analysis--parameter-regularity is used throughout, H_τ = H_{τ,c*}; the round trip is the one based at the test curve whose complex is the triangular complex (the homotopy of continuation-homotopies). An end-breaking configuration e = (v, w, τ₀) consists of τ₀ ∈ (0, ∞), a native solution w of H_{τ₀} of fixed-τ index −1 at the weight δ — isolated in the parametric moduli, its state-plus-τ derivative being onto (continuation-analysis--parameter-regularity) and of index zero, hence invertible — and a nonstationary autonomous strip v of A of index one (one fixed representative of its translation class), attached at the output end or at the input end of w along their common complete chord of A; one statement covers both ends. The set of end-breaking configurations is finite (continuation-homotopies--homotopy-count-finiteness and the finite index-one translation quotients of A, end-blocks). The unknowns are the state and the homotopy parameter τ near τ₀ (τ is not fixed by the configuration); the translation of v is the neck R, normalized by one physical phase of v (a one-phase slice); w carries no phase. The same gauges are used by every later action of the end-breaking series. Nothing is reselected: no endpoint, chord path, member, comparison family, relative parameter, weight or coefficient. "
     },
     {
@@ -14344,7 +14301,7 @@
       "paperLabel": "§3.1",
       "id": "continuation-homotopies--end-breaking-equation-continuity",
       "title": "Prove neck continuity of the end-breaking equation",
-      "statement": "For each retained e and base neck a sufficiently large, there are a neighbourhood J of a and ρ > 0 such that, after the source gauges of continuation-homotopies--end-breaking-source-identifications extended by the identity on σ, the maps F_{e,R} and their full derivatives in (x,σ) vary continuously with R in J, uniformly on the closed ρ-ball in X_{e,a} × ℝ.",
+      "statement": "For the SAME retained finite family of end-breaking configurations, original equations, weight and source gauges, there are a threshold N and a radius rho > 0, chosen before e and base neck a, such that for every e and a >= N the following holds. After restricting the original state gauge g_(e,a,R) to a neighbourhood J of a in the admitted neck ray, the map (R,(y,sigma)) -> F_(e,R)(g_(e,a,R)y,sigma) is jointly continuous on J times the closed rho-ball of the original product source (X_(e,a) × ℝ), namely ||(y,sigma)|| ≤ rho, with values in the retained original L4 target realization and norm. Every image pair belongs to the original joint coordinate region and original sigma interval; the gauge is the identity on sigma and is the identity at R=a. The common radius can be decreased before selecting Newton zeros; choose the later Newton radius strictly smaller. This is continuity of the joint equation values; state differentiability and the joint state/sigma quadratic remainder stay with their original producers.",
       "needs": [
         "continuation-homotopies--end-breaking-neck-continuous-frames",
         "continuation-homotopies--end-breaking-source-identifications"
@@ -14352,29 +14309,7 @@
       "files": [
         "JainFirst/Pairwise/NativeRelativeContinuationMovingRelative.lean"
       ],
-      "evidence": "Open. The family H_{τ,c} is the Open action continuation-analysis--parameter-data (held by another session); its published candidate is NativeRelativeContinuationMoving.translatedData (JainFirst/Pairwise/NativeRelativeContinuationMovingRelative.lean) with the track lowerTrack (JainFirst/Pairwise/NativeRelativeContinuationMovingTracks.lean). The ordinary-stage version is gluing-smoothness--stage-twisted-equation-continuity.",
-      "assumptions": "Finite graph G with incidence enumeration φ, the fixed edge and the trace radius ϱ ∈ (0, 1/8); every proper stage s (edge ∉ s, the base stage ∅ included — one statement covers all of them, the published objects being the same retainedData hQ W p s b at every such stage, so there is no separate base-stage child); the retained cylindrical witnesses of cylindrical-test-curves--all-strip-regularity (height a, end paths Q(p*), families F(p*, s), member selections) and the selected member A = A*_s = F(p*, s)(b*_s) with its complete chord carriers over both test curves; the two selected moving comparison members K₁ and K₂ at A of continuation-regularity (members of the two opposite comparison families of cylindrical-test-curves--selected-comparison-endpoints, occupying the left and right windows of the round trip); the relative homotopy family H_{τ,c} of continuation-analysis--parameter-data (τ ≥ 0 the neck, c the relative parameter; H_{0,c} = ofStripData A for every c, and for τ ≥ 1 the two windows carry K₁ and K₂ at their selected parameters shifted by relativeScale(τ)·c), with its round-trip lower track and the fixed upper brane; the retained continuation weight δ of continuation-analysis--common-weight. The one relative parameter c* of continuation-analysis--parameter-regularity is used throughout, H_τ = H_{τ,c*}; the round trip is the one based at the test curve whose complex is the triangular complex (the homotopy of continuation-homotopies). An end-breaking configuration e = (v, w, τ₀) consists of τ₀ ∈ (0, ∞), a native solution w of H_{τ₀} of fixed-τ index −1 at the weight δ — isolated in the parametric moduli, its state-plus-τ derivative being onto (continuation-analysis--parameter-regularity) and of index zero, hence invertible — and a nonstationary autonomous strip v of A of index one (one fixed representative of its translation class), attached at the output end or at the input end of w along their common complete chord of A; one statement covers both ends. The set of end-breaking configurations is finite (continuation-homotopies--homotopy-count-finiteness and the finite index-one translation quotients of A, end-blocks). The unknowns are the state and the homotopy parameter τ near τ₀ (τ is not fixed by the configuration); the translation of v is the neck R, normalized by one physical phase of v (a one-phase slice); w carries no phase. Nothing is reselected: no endpoint, chord path, member, comparison family, relative parameter, weight or coefficient. "
-    },
-    {
-      "status": "open",
-      "legacyId": "continuation-homotopies",
-      "group": "Replacing one edge",
-      "paper": "s31",
-      "paperLabel": "§3.1",
-      "id": "continuation-homotopies--end-breaking-coherent-corrections",
-      "title": "Select one neck-continuous family of end-breaking corrections",
-      "statement": "There is one choice, made once, of κ > 0, M > 0, C₀ ≥ 0, r > 0 and a threshold N, common to all end-breaking configurations, and, for every configuration e and every R ≥ N, of the inverse of continuation-homotopies--end-breaking-uniform-inverse and a zero (x_{e,R}, σ_{e,R}) of F_{e,R} in the closed r-ball of K_R × ℝ with ‖(x_{e,R}, σ_{e,R})‖ ≤ C₀e^{−κR}, the only zero of F_{e,R} in that ball and slice; and the gauged zeros depend continuously on R.",
-      "needs": [
-        "continuation-homotopies--end-breaking-uniform-inverse",
-        "continuation-homotopies--end-breaking-nonlinear-remainder",
-        "continuation-homotopies--end-breaking-equation-continuity",
-        "continuation-homotopies--end-breaking-preglue-error"
-      ],
-      "files": [
-        "JainFirst/StripGluingNewton.lean",
-        "JainFirst/Unconditional/StageCoherentCorrections/Interfaces.lean"
-      ],
-      "evidence": "Open. The family H_{τ,c} is the Open action continuation-analysis--parameter-data (held by another session); its published candidate is NativeRelativeContinuationMoving.translatedData (JainFirst/Pairwise/NativeRelativeContinuationMovingRelative.lean) with the track lowerTrack (JainFirst/Pairwise/NativeRelativeContinuationMovingTracks.lean). Available: exists_unique_zero_in_slice (JainFirst/StripGluingNewton.lean); StageCoherentCorrectionFamily (JainFirst/Unconditional/StageCoherentCorrections/Interfaces.lean).",
+      "evidence": "Open. Prove joint C0 continuity of the SAME original state-plus-sigma equation on one common pulled product ball containing the subsequently selected Newton zero. The earlier base-dependent C1 wording left this domain requirement unstated. Existing moving-source Newton continuity, original inverse/remainder bounds, retained real phase and source-gauge norm readers then give the SAME selected correction family. No neck continuity of derivatives or chosen inverses is needed. Native physical-map continuity remains a separate Open action. See blueprint/evidence/further-proof-reduction-7257/external-newton-review.md.",
       "assumptions": "Finite graph G with incidence enumeration φ, the fixed edge and the trace radius ϱ ∈ (0, 1/8); every proper stage s (edge ∉ s, the base stage ∅ included — one statement covers all of them, the published objects being the same retainedData hQ W p s b at every such stage, so there is no separate base-stage child); the retained cylindrical witnesses of cylindrical-test-curves--all-strip-regularity (height a, end paths Q(p*), families F(p*, s), member selections) and the selected member A = A*_s = F(p*, s)(b*_s) with its complete chord carriers over both test curves; the two selected moving comparison members K₁ and K₂ at A of continuation-regularity (members of the two opposite comparison families of cylindrical-test-curves--selected-comparison-endpoints, occupying the left and right windows of the round trip); the relative homotopy family H_{τ,c} of continuation-analysis--parameter-data (τ ≥ 0 the neck, c the relative parameter; H_{0,c} = ofStripData A for every c, and for τ ≥ 1 the two windows carry K₁ and K₂ at their selected parameters shifted by relativeScale(τ)·c), with its round-trip lower track and the fixed upper brane; the retained continuation weight δ of continuation-analysis--common-weight. The one relative parameter c* of continuation-analysis--parameter-regularity is used throughout, H_τ = H_{τ,c*}; the round trip is the one based at the test curve whose complex is the triangular complex (the homotopy of continuation-homotopies). An end-breaking configuration e = (v, w, τ₀) consists of τ₀ ∈ (0, ∞), a native solution w of H_{τ₀} of fixed-τ index −1 at the weight δ — isolated in the parametric moduli, its state-plus-τ derivative being onto (continuation-analysis--parameter-regularity) and of index zero, hence invertible — and a nonstationary autonomous strip v of A of index one (one fixed representative of its translation class), attached at the output end or at the input end of w along their common complete chord of A; one statement covers both ends. The set of end-breaking configurations is finite (continuation-homotopies--homotopy-count-finiteness and the finite index-one translation quotients of A, end-blocks). The unknowns are the state and the homotopy parameter τ near τ₀ (τ is not fixed by the configuration); the translation of v is the neck R, normalized by one physical phase of v (a one-phase slice); w carries no phase. Nothing is reselected: no endpoint, chord path, member, comparison family, relative parameter, weight or coefficient. "
     },
     {
@@ -14387,7 +14322,9 @@
       "title": "Recover smooth end-breaking corrections",
       "statement": "For every end-breaking configuration e and every R ≥ N, the map g_{e,R} is smooth on the closed strip, satisfies the boundary conditions of H_{τ_{e,R}} and has the outer complete chords of e as ends.",
       "needs": [
-        "continuation-homotopies--end-breaking-coherent-corrections"
+        "continuation-homotopies--end-breaking-uniform-inverse",
+        "continuation-homotopies--end-breaking-nonlinear-remainder",
+        "continuation-homotopies--end-breaking-equation-continuity"
       ],
       "files": [
         "JainFirst/Floer/ContinuationCore.lean",
@@ -14406,7 +14343,6 @@
       "title": "Prove the physical equation of the end-breaking corrections",
       "statement": "For every end-breaking configuration e and every R ≥ N, the map g_{e,R} satisfies the Floer equation of H_{τ_{e,R}} at every point of the open strip.",
       "needs": [
-        "continuation-homotopies--end-breaking-coherent-corrections",
         "continuation-homotopies--end-breaking-smooth-recovery"
       ],
       "files": [
@@ -14426,9 +14362,7 @@
       "title": "Prove finite energy of the end-breaking corrections",
       "statement": "For every end-breaking configuration e and every R ≥ N, the energy density of H_{τ_{e,R}} along g_{e,R} is integrable on the open strip; hence g_{e,R} is a native continuation strip of H_{τ_{e,R}}.",
       "needs": [
-        "continuation-homotopies--end-breaking-smooth-recovery",
-        "continuation-homotopies--end-breaking-physical-equation",
-        "continuation-homotopies--end-breaking-coherent-corrections"
+        "continuation-homotopies--end-breaking-physical-equation"
       ],
       "files": [
         "JainFirst/Floer/ContinuationCore.lean"
@@ -14446,10 +14380,7 @@
       "title": "Converge the end-breaking maps to the configuration",
       "statement": "For every end-breaking configuration e, as R → ∞, τ_{e,R} → τ₀, the translate of g_{e,R} by the neck converges to v and g_{e,R} converges to w, in every physical chart derivative, uniformly on compact subsets of the closed strip mapped into the chart domain.",
       "needs": [
-        "continuation-homotopies--end-breaking-smooth-recovery",
-        "continuation-homotopies--end-breaking-physical-equation",
-        "continuation-homotopies--end-breaking-finite-energy",
-        "continuation-homotopies--end-breaking-coherent-corrections"
+        "continuation-homotopies--end-breaking-finite-energy"
       ],
       "files": [
         "JainFirst/Floer/ContinuationCore.lean"
@@ -14511,9 +14442,6 @@
       "title": "Prove continuity of the end-breaking maps in the neck",
       "statement": "For every end-breaking configuration e, the pairs (τ_{e,R}, g_{e,R}) depend continuously on R ≥ N, the maps uniformly on the compactified square.",
       "needs": [
-        "continuation-homotopies--end-breaking-coherent-corrections",
-        "continuation-homotopies--end-breaking-neck-continuous-frames",
-        "continuation-homotopies--end-breaking-source-identifications",
         "continuation-homotopies--end-breaking-smooth-recovery"
       ],
       "files": [
@@ -14521,28 +14449,6 @@
       ],
       "evidence": "Open. The family H_{τ,c} is the Open action continuation-analysis--parameter-data (held by another session); its published candidate is NativeRelativeContinuationMoving.translatedData (JainFirst/Pairwise/NativeRelativeContinuationMovingRelative.lean) with the track lowerTrack (JainFirst/Pairwise/NativeRelativeContinuationMovingTracks.lean). The ordinary-stage version is gluing-smoothness--stage-coherent-native-continuity.",
       "assumptions": "Finite graph G with incidence enumeration φ, the fixed edge and the trace radius ϱ ∈ (0, 1/8); every proper stage s (edge ∉ s, the base stage ∅ included — one statement covers all of them, the published objects being the same retainedData hQ W p s b at every such stage, so there is no separate base-stage child); the retained cylindrical witnesses of cylindrical-test-curves--all-strip-regularity (height a, end paths Q(p*), families F(p*, s), member selections) and the selected member A = A*_s = F(p*, s)(b*_s) with its complete chord carriers over both test curves; the two selected moving comparison members K₁ and K₂ at A of continuation-regularity (members of the two opposite comparison families of cylindrical-test-curves--selected-comparison-endpoints, occupying the left and right windows of the round trip); the relative homotopy family H_{τ,c} of continuation-analysis--parameter-data (τ ≥ 0 the neck, c the relative parameter; H_{0,c} = ofStripData A for every c, and for τ ≥ 1 the two windows carry K₁ and K₂ at their selected parameters shifted by relativeScale(τ)·c), with its round-trip lower track and the fixed upper brane; the retained continuation weight δ of continuation-analysis--common-weight. The one relative parameter c* of continuation-analysis--parameter-regularity is used throughout, H_τ = H_{τ,c*}; the round trip is the one based at the test curve whose complex is the triangular complex (the homotopy of continuation-homotopies). An end-breaking configuration e = (v, w, τ₀) consists of τ₀ ∈ (0, ∞), a native solution w of H_{τ₀} of fixed-τ index −1 at the weight δ — isolated in the parametric moduli, its state-plus-τ derivative being onto (continuation-analysis--parameter-regularity) and of index zero, hence invertible — and a nonstationary autonomous strip v of A of index one (one fixed representative of its translation class), attached at the output end or at the input end of w along their common complete chord of A; one statement covers both ends. The set of end-breaking configurations is finite (continuation-homotopies--homotopy-count-finiteness and the finite index-one translation quotients of A, end-blocks). The unknowns are the state and the homotopy parameter τ near τ₀ (τ is not fixed by the configuration); the translation of v is the neck R, normalized by one physical phase of v (a one-phase slice); w carries no phase. C is the coherent end-breaking correction family of continuation-homotopies--end-breaking-coherent-corrections (one choice, made once, of common constants, a threshold N and, for every configuration e and every R ≥ N, the inverse and the zero (x_{e,R}, σ_{e,R})); τ_{e,R} = τ₀ + σ_{e,R} and g_{e,R} is the restored map of x_{e,R}. Nothing is reselected: no endpoint, chord path, member, comparison family, relative parameter, weight or coefficient. "
-    },
-    {
-      "status": "open",
-      "legacyId": "continuation-homotopies",
-      "group": "Replacing one edge",
-      "paper": "s31",
-      "paperLabel": "§3.1",
-      "id": "continuation-homotopies--end-breaking-total-energy",
-      "title": "Converge the energies of the end-breaking maps",
-      "statement": "For every end-breaking configuration e, the H_{τ_{e,R}}-energies of g_{e,R} converge to E(v) + E(w) as R → ∞.",
-      "needs": [
-        "continuation-homotopies--end-breaking-smooth-recovery",
-        "continuation-homotopies--end-breaking-physical-equation",
-        "continuation-homotopies--end-breaking-finite-energy",
-        "continuation-homotopies--end-breaking-physical-jets",
-        "continuation-homotopies--end-breaking-coherent-corrections"
-      ],
-      "files": [
-        "JainFirst/Floer/ContinuationCore.lean"
-      ],
-      "evidence": "Open. The family H_{τ,c} is the Open action continuation-analysis--parameter-data (held by another session); its published candidate is NativeRelativeContinuationMoving.translatedData (JainFirst/Pairwise/NativeRelativeContinuationMovingRelative.lean) with the track lowerTrack (JainFirst/Pairwise/NativeRelativeContinuationMovingTracks.lean). The ordinary-stage version is gluing-convergence--stage-coherent-total-energy.",
-      "assumptions": "Finite graph G with incidence enumeration φ, the fixed edge and the trace radius ϱ ∈ (0, 1/8); every proper stage s (edge ∉ s, the base stage ∅ included — one statement covers all of them, the published objects being the same retainedData hQ W p s b at every such stage, so there is no separate base-stage child); the retained cylindrical witnesses of cylindrical-test-curves--all-strip-regularity (height a, end paths Q(p*), families F(p*, s), member selections) and the selected member A = A*_s = F(p*, s)(b*_s) with its complete chord carriers over both test curves; the two selected moving comparison members K₁ and K₂ at A of continuation-regularity (members of the two opposite comparison families of cylindrical-test-curves--selected-comparison-endpoints, occupying the left and right windows of the round trip); the relative homotopy family H_{τ,c} of continuation-analysis--parameter-data (τ ≥ 0 the neck, c the relative parameter; H_{0,c} = ofStripData A for every c, and for τ ≥ 1 the two windows carry K₁ and K₂ at their selected parameters shifted by relativeScale(τ)·c), with its round-trip lower track and the fixed upper brane; the retained continuation weight δ of continuation-analysis--common-weight. The one relative parameter c* of continuation-analysis--parameter-regularity is used throughout, H_τ = H_{τ,c*}; the round trip is the one based at the test curve whose complex is the triangular complex (the homotopy of continuation-homotopies). An end-breaking configuration e = (v, w, τ₀) consists of τ₀ ∈ (0, ∞), a native solution w of H_{τ₀} of fixed-τ index −1 at the weight δ — isolated in the parametric moduli, its state-plus-τ derivative being onto (continuation-analysis--parameter-regularity) and of index zero, hence invertible — and a nonstationary autonomous strip v of A of index one (one fixed representative of its translation class), attached at the output end or at the input end of w along their common complete chord of A; one statement covers both ends. The set of end-breaking configurations is finite (continuation-homotopies--homotopy-count-finiteness and the finite index-one translation quotients of A, end-blocks). The unknowns are the state and the homotopy parameter τ near τ₀ (τ is not fixed by the configuration); the translation of v is the neck R, normalized by one physical phase of v (a one-phase slice); w carries no phase. C is the coherent end-breaking correction family of continuation-homotopies--end-breaking-coherent-corrections (one choice, made once, of common constants, a threshold N and, for every configuration e and every R ≥ N, the inverse and the zero (x_{e,R}, σ_{e,R})); τ_{e,R} = τ₀ + σ_{e,R} and g_{e,R} is the restored map of x_{e,R}. Only convergence is asserted. Nothing is reselected: no endpoint, chord path, member, comparison family, relative parameter, weight or coefficient. "
     },
     {
       "id": "generic-topology--escape-from-unique-limits",
@@ -14560,29 +14466,6 @@
       "group": "Ordinary strips and minimal discs",
       "paper": "s3",
       "paperLabel": "§3"
-    },
-    {
-      "status": "open",
-      "legacyId": "continuation-homotopies",
-      "group": "Replacing one edge",
-      "paper": "s31",
-      "paperLabel": "§3.1",
-      "id": "continuation-homotopies--end-breaking-collar",
-      "title": "Construct the end-breaking collars",
-      "statement": "For each retained end-breaking configuration e with tau0>0, construct a native collar whose punctured curve is an open embedded cofinal subcurve of the SAME original recovery image R ↦ (tau_e,R,g_e,R) in the positive-tau index-zero parametric moduli. Its new ray coordinate r has a pointwise physical-neck readback rho_e(r), bounded on bounded new parameter sets and tending to infinity with r, and the collar point is literally (tau_e,rho_e(r),g_e,rho_e(r)); every sufficiently late old raw tail and every new collar tail contain a further tail of the other. Using the reciprocal of the new ray coordinate, its extension by the same tagged e is an embedding into the unchanged metrizable topology of parameter-convergence-topology. Actual physical necks, curves, phases, class identities and the same selected relative parameter remain attached pointwise. Coverage of every tail remains the separate end-breaking-coverage action. The readback is a pointwise old-time selector theta(r), bounded above on every bounded new-ray prefix and tending to infinity with r. For arbitrary sequences r_j, r_j tends to infinity if and only if theta(r_j) does. No continuity of theta or smoothness of the physical representatives in r is asserted. Physical derivatives and quantitative estimates are evaluated only in original source variables and at the original physical parameter theta(r).",
-      "needs": [
-        "continuation-homotopies--end-breaking-total-energy",
-        "continuation-homotopies--end-breaking-native-continuity",
-        "capped-weights--continuation-parameter-class-addition",
-        "transverse-test-image--continuation-weight",
-        "continuation-homotopies--parameter-convergence-topology",
-        "generic-topology--proper-ray"
-      ],
-      "files": [
-        "JainFirst/Pairwise/NativeCoherentBrokenCollar.lean"
-      ],
-      "evidence": "Open native application of the shared proper-ray theorem. The original physical correction family remains unchanged; only a cofinal injective parameterization of its actual native tail image is constructed. Fixed-family native zero homeomorphisms / the original joint H parameter-section native homeomorphism gate, actual Fredholm/regularity/index readbacks, raw native continuity, raw limit readings and the original topology remain explicit prerequisites. No original physical-neck injectivity or continuous physical-neck right inverse is asserted. See docs/research/proper-ray-native-simplification-20261210/agents/continuation-native/report.md. The reconciled direct deduction preserves every current same-data prerequisite and every surviving contract, including PR233's checked-application interfaces. See evidence/proof-reduction-abd9/reconciled-summary.md.",
-      "assumptions": "Finite graph G with incidence enumeration φ, the fixed edge and the trace radius ϱ ∈ (0, 1/8); every proper stage s (edge ∉ s, the base stage ∅ included — one statement covers all of them, the published objects being the same retainedData hQ W p s b at every such stage, so there is no separate base-stage child); the retained cylindrical witnesses of cylindrical-test-curves--all-strip-regularity (height a, end paths Q(p*), families F(p*, s), member selections) and the selected member A = A*_s = F(p*, s)(b*_s) with its complete chord carriers over both test curves; the two selected moving comparison members K₁ and K₂ at A of continuation-regularity (members of the two opposite comparison families of cylindrical-test-curves--selected-comparison-endpoints, occupying the left and right windows of the round trip); the relative homotopy family H_{τ,c} of continuation-analysis--parameter-data (τ ≥ 0 the neck, c the relative parameter; H_{0,c} = ofStripData A for every c, and for τ ≥ 1 the two windows carry K₁ and K₂ at their selected parameters shifted by relativeScale(τ)·c), with its round-trip lower track and the fixed upper brane; the retained continuation weight δ of continuation-analysis--common-weight. The one relative parameter c* of continuation-analysis--parameter-regularity is used throughout, H_τ = H_{τ,c*}; the round trip is the one based at the test curve whose complex is the triangular complex (the homotopy of continuation-homotopies). An end-breaking configuration e = (v, w, τ₀) consists of τ₀ ∈ (0, ∞), a native solution w of H_{τ₀} of fixed-τ index −1 at the weight δ — isolated in the parametric moduli, its state-plus-τ derivative being onto (continuation-analysis--parameter-regularity) and of index zero, hence invertible — and a nonstationary autonomous strip v of A of index one (one fixed representative of its translation class), attached at the output end or at the input end of w along their common complete chord of A; one statement covers both ends. The set of end-breaking configurations is finite (continuation-homotopies--homotopy-count-finiteness and the finite index-one translation quotients of A, end-blocks). The unknowns are the state and the homotopy parameter τ near τ₀ (τ is not fixed by the configuration); the translation of v is the neck R, normalized by one physical phase of v (a one-phase slice); w carries no phase. C is the coherent end-breaking correction family of continuation-homotopies--end-breaking-coherent-corrections (one choice, made once, of common constants, a threshold N and, for every configuration e and every R ≥ N, the inverse and the zero (x_{e,R}, σ_{e,R})); τ_{e,R} = τ₀ + σ_{e,R} and g_{e,R} is the restored map of x_{e,R}. Coverage of a neighbourhood of e is the separate action continuation-homotopies--end-breaking-coverage. Nothing is reselected: no endpoint, chord path, member, comparison family, relative parameter, weight or coefficient.  Use the SAME metrizable topology of parameter-convergence-topology. Compactness is the retained-extraction/finite-tagged-face deduction in blueprint/evidence/native-proof-simplification-round2-20261210/mathematics.md. Early density or a boundary atlas is not assumed; the required actual endpoint collars and parameter-boundary-topology supply those later. No topology or extraction producer is enlarged."
     },
     {
       "status": "open",
@@ -14672,10 +14555,8 @@
       "title": "Identify small-valued end-breaking zeros with the corrections",
       "statement": "For every retained e there are ν₀ > 0 and N₁ ≥ N such that, for R ≥ N₁, every zero (y,σ) of F_{e,R} in its coordinate region and in ker λ_R × ℝ satisfying both ‖value(y)‖∞ ≤ ν₀ and |σ| ≤ ν₀ equals the retained correction (x_{e,R},σ_{e,R}).",
       "needs": [
-        "continuation-homotopies--end-breaking-coherent-corrections",
+        "continuation-homotopies--end-breaking-uniform-inverse",
         "continuation-homotopies--end-breaking-nonlinear-remainder",
-        "continuation-homotopies--end-breaking-uniform-frames",
-        "continuation-homotopies--end-breaking-phase-slice",
         "continuation-homotopies--end-breaking-equation-continuity"
       ],
       "files": [
@@ -14694,7 +14575,9 @@
       "title": "Cover homotopy strips near an end breaking",
       "statement": "For every end-breaking configuration e, every point of the native parametric moduli of index-zero solutions of H sufficiently close to e in the compactification lies on the collar of e.",
       "needs": [
-        "continuation-homotopies--end-breaking-collar",
+        "continuation-homotopies--end-breaking-native-continuity",
+        "capped-weights--continuation-parameter-class-addition",
+        "generic-topology--proper-ray",
         "continuation-homotopies--end-breaking-preglue-closeness",
         "continuation-homotopies--end-breaking-coordinates",
         "continuation-homotopies--end-breaking-converse-equation",
@@ -14707,28 +14590,6 @@
       "assumptions": "Finite graph G with incidence enumeration φ, the fixed edge and the trace radius ϱ ∈ (0, 1/8); every proper stage s (edge ∉ s, the base stage ∅ included — one statement covers all of them, the published objects being the same retainedData hQ W p s b at every such stage, so there is no separate base-stage child); the retained cylindrical witnesses of cylindrical-test-curves--all-strip-regularity (height a, end paths Q(p*), families F(p*, s), member selections) and the selected member A = A*_s = F(p*, s)(b*_s) with its complete chord carriers over both test curves; the two selected moving comparison members K₁ and K₂ at A of continuation-regularity (members of the two opposite comparison families of cylindrical-test-curves--selected-comparison-endpoints, occupying the left and right windows of the round trip); the relative homotopy family H_{τ,c} of continuation-analysis--parameter-data (τ ≥ 0 the neck, c the relative parameter; H_{0,c} = ofStripData A for every c, and for τ ≥ 1 the two windows carry K₁ and K₂ at their selected parameters shifted by relativeScale(τ)·c), with its round-trip lower track and the fixed upper brane; the retained continuation weight δ of continuation-analysis--common-weight. The one relative parameter c* of continuation-analysis--parameter-regularity is used throughout, H_τ = H_{τ,c*}; the round trip is the one based at the test curve whose complex is the triangular complex (the homotopy of continuation-homotopies). An end-breaking configuration e = (v, w, τ₀) consists of τ₀ ∈ (0, ∞), a native solution w of H_{τ₀} of fixed-τ index −1 at the weight δ — isolated in the parametric moduli, its state-plus-τ derivative being onto (continuation-analysis--parameter-regularity) and of index zero, hence invertible — and a nonstationary autonomous strip v of A of index one (one fixed representative of its translation class), attached at the output end or at the input end of w along their common complete chord of A; one statement covers both ends. The set of end-breaking configurations is finite (continuation-homotopies--homotopy-count-finiteness and the finite index-one translation quotients of A, end-blocks). The unknowns are the state and the homotopy parameter τ near τ₀ (τ is not fixed by the configuration); the translation of v is the neck R, normalized by one physical phase of v (a one-phase slice); w carries no phase. C is the coherent end-breaking correction family of continuation-homotopies--end-breaking-coherent-corrections (one choice, made once, of common constants, a threshold N and, for every configuration e and every R ≥ N, the inverse and the zero (x_{e,R}, σ_{e,R})); τ_{e,R} = τ₀ + σ_{e,R} and g_{e,R} is the restored map of x_{e,R}. Nothing is reselected: no endpoint, chord path, member, comparison family, relative parameter, weight or coefficient.  Use the SAME metrizable topology of parameter-convergence-topology. Compactness is the retained-extraction/finite-tagged-face deduction in blueprint/evidence/native-proof-simplification-round2-20261210/mathematics.md. Early density or a boundary atlas is not assumed; the required actual endpoint collars and parameter-boundary-topology supply those later. No topology or extraction producer is enlarged."
     },
     {
-      "status": "open",
-      "legacyId": "continuation-homotopies",
-      "group": "Replacing one edge",
-      "paper": "s31",
-      "paperLabel": "§3.1",
-      "id": "continuation-homotopies--parameter-boundary-topology",
-      "title": "Make the compactified homotopy fibres one-manifolds with boundary",
-      "statement": "For fixed complete endpoints, the retained compactification of the index-zero parametric moduli is a compact one-manifold with boundary exactly the identity-face solutions, composition pairs and interior end-breaking configurations. Its charts at the first two kinds are the collars of the retained identity and composition collars with composition coverage, and its charts at the third kind are the collars with coverage of continuation-homotopies--end-breaking-collar and continuation-homotopies--end-breaking-coverage.",
-      "needs": [
-        "continuation-homotopies--composition-coverage",
-        "continuation-homotopies--end-breaking-coverage"
-      ],
-      "files": [
-        "JainFirst/Floer/ContinuationCore.lean",
-        "JainFirst/Pairwise/NativeCoherentBrokenCollar.lean",
-        "JainFirst/Pairwise/NativeRelativeContinuationSectionCompact.lean",
-        "JainFirst/Pairwise/NativeRelativeContinuationSectionMoving.lean"
-      ],
-      "evidence": "Open. Formed with ContinuationStrip (JainFirst/Floer/ContinuationCore.lean) of H_τ. The family H_{τ,c} is the Open action continuation-analysis--parameter-data (held by another session); its published candidate is NativeRelativeContinuationMoving.translatedData (JainFirst/Pairwise/NativeRelativeContinuationMovingRelative.lean) with the track lowerTrack (JainFirst/Pairwise/NativeRelativeContinuationMovingTracks.lean). The ordinary analogue ordinary-low-dimensional-compactification--boundary-topology is Open. Missing: the inputs and the gluing of interior charts and collars. Direct corollary substitutions retain the same witnesses and all unfinished native producers; see blueprint/evidence/native-proof-simplification-20261210/mathematics.md.",
-      "assumptions": "Finite graph G with incidence enumeration φ, the fixed edge and the trace radius ϱ ∈ (0, 1/8); every proper stage s (edge ∉ s, the base stage ∅ included — one statement covers all of them, the published objects being the same retainedData hQ W p s b at every such stage, so there is no separate base-stage child); the retained cylindrical witnesses of cylindrical-test-curves--all-strip-regularity (height a, end paths Q(p*), families F(p*, s), member selections) and the selected member A = A*_s = F(p*, s)(b*_s) with its complete chord carriers over both test curves; the two selected moving comparison members K₁ and K₂ at A of continuation-regularity (members of the two opposite comparison families of cylindrical-test-curves--selected-comparison-endpoints, occupying the left and right windows of the round trip); the relative homotopy family H_{τ,c} of continuation-analysis--parameter-data (τ ≥ 0 the neck, c the relative parameter; H_{0,c} = ofStripData A for every c, and for τ ≥ 1 the two windows carry K₁ and K₂ at their selected parameters shifted by relativeScale(τ)·c), with its round-trip lower track and the fixed upper brane; the retained continuation weight δ of continuation-analysis--common-weight. The one relative parameter c* of continuation-analysis--parameter-regularity is used throughout, H_τ = H_{τ,c*}; the round trip is the one based at the test curve whose complex is the triangular complex (the homotopy of continuation-homotopies). Interior points are one-manifold points by continuation-analysis--parameter-regularity and the same-section state-plus-neck index formula (state index 0 plus one parameter) through the native charts of continuation-analysis--parameter-sections. No weight is asserted. Nothing is reselected: no endpoint, chord path, member, comparison family, relative parameter, weight or coefficient. "
-    },
-    {
       "id": "continuation-homotopies--weighted-boundary",
       "title": "The continuation homotopy boundary has the required weights",
       "statement": "The actual compactified continuation parameter boundary has the weighted composition and identity terms required for the chain homotopy equation.",
@@ -14737,7 +14598,8 @@
         "transverse-test-image--continuation-sewing-weight",
         "capped-weights--continuation-coherent-class-addition",
         "continuation-homotopies--identity-face-count",
-        "continuation-homotopies--parameter-boundary-topology",
+        "continuation-homotopies--composition-coverage",
+        "continuation-homotopies--end-breaking-coverage",
         "continuation-homotopies--parameter-weight-constancy",
         "cylindrical-comparison--autonomous-continuation-weights"
       ],
@@ -15880,7 +15742,8 @@
       "statement": "The complete four-chord matrix of the same selected symmetric height datum S satisfies the native curved boundary identity.",
       "status": "open",
       "needs": [
-        "strip-gluing"
+        "ordinary-low-dimensional-compactification",
+        "strip-gluing--broken-end-acceptance"
       ],
       "files": [
         "JainFirst/Pairwise/GraphEndpoint.lean",
@@ -16805,7 +16668,9 @@
         "ordinary-low-dimensional-compactification--limit-uniqueness",
         "generic-topology--proper-ray",
         "generic-topology--escape-from-unique-limits",
-        "collar-coverage--disc-slice-closeness"
+        "collar-coverage--disc-slice-normalization",
+        "collar-coverage--disc-slice-preglue-closeness",
+        "collar-coverage--disc-slice-coordinates"
       ],
       "assumptions": "Use the same chosen broken-strip and disc collars, native correction maps, original Q=S or P(s), positive weight, full original end and boundary data. Retain the original internal weighted correction sources and frames; do not choose replacement maps or frames to obtain the conclusion. Internal source/frame data here are those used to construct the same native correction collars; no extra polygon SobolevRealization or discarded norm-transport acceptance is required.",
       "evidence": "Open assembly for the same selected broken and disc collars; the original broken-strip forward and reverse inputs remain unchanged. In the disc sector use the NEW native ray gamma and its reciprocal NEW ray coordinate. Forward: a sequence r_m tending to infinity has pointwise old-time readback theta(r_m) tending to infinity, so its ORIGINAL physical scales epsilon0/(theta(r_m)+1) tend to zero; the NEW same-C raw disc-full-convergence producer gives FullConverges to that same designated face. Backward: for ANY integer n>=0, the original full-sequence native reading, quantitative normalized scales tending to zero and same-C value uniqueness eventually represent the given collar points at old physical times greater than t_n. Exact strict-tail image equality c((t_n,infinity))=gamma((n,infinity)) then places them in the NEW gamma-tail; injectivity of NEW gamma forces r_m>n. Thus r_m tends to infinity and its reciprocal NEW collar parameter tends to zero. This uses no injectivity of original physical epsilon, no equality of selected physical scales and no identification of the new collar interval with an old physical-scale interval. The same source normalization, coordinates and value-uniqueness inputs remain; only the designated face is addressed, without arbitrary-building exhaustion, new endpoint extension, correction family or analytic estimate. The reconciled direct deduction preserves every current same-data prerequisite and every surviving contract, including PR233's checked-application interfaces. See evidence/proof-reduction-abd9/reconciled-summary.md.",
@@ -17477,20 +17342,8 @@
       "title": "Add the classes on the relative homotopy collars",
       "statement": "For every required selected H_tau and each of its SAME retained native recovery families at the identity, composition or interior end-breaking face, the original labelled class of each sufficiently late recovered strip equals the sum of its matched component classes. At the identity face this is the class of its stationary identity solution; at infinite neck it is the sum of the two fixed selected K classes; at an interior end breaking it is the sum of the H_tau0 component and the autonomous endpoint component. This is a pointwise statement on the original raw recoveries and their physical parameters, before any open-embedding or collar-topology conclusion.",
       "needs": [
-        "continuation-homotopies--identity-collar",
-        "continuation-homotopies--composition-smooth-recovery",
-        "continuation-homotopies--composition-physical-equation",
-        "continuation-homotopies--composition-finite-energy",
         "continuation-homotopies--composition-physical-jets",
-        "continuation-homotopies--end-breaking-smooth-recovery",
-        "continuation-homotopies--end-breaking-physical-equation",
-        "continuation-homotopies--end-breaking-finite-energy",
-        "continuation-homotopies--end-breaking-physical-jets",
-        "capped-weights--continuation-moving-track-labels",
-        "signed-classes",
-        "native-labelled-square",
-        "continuation-homotopies--composition-coherent-corrections",
-        "continuation-homotopies--end-breaking-coherent-corrections"
+        "continuation-homotopies--end-breaking-physical-jets"
       ],
       "files": [
         "JainFirst/Pairwise/HamiltonianImageContinuationWeights.lean",
@@ -18193,28 +18046,6 @@
       "group": "Replacing one edge",
       "paper": "s31",
       "paperLabel": "§3.1",
-      "id": "continuation-homotopies--identity-collar",
-      "title": "Collar the identity face of the homotopy family",
-      "statement": "For every ordered pair of complete chords of A and every native solution u₀ of H_0 = ofStripData A of fixed-τ index zero there are ε > 0 and a continuous map τ ↦ u_τ, τ ∈ [0, ε), of native index-zero solutions of H_τ with the same ends and u at τ = 0 equal to u₀, such that τ ↦ (τ, u_τ) is a homeomorphism of [0, ε) onto a neighbourhood of (0, u₀) in the parametric moduli of index-zero solutions.",
-      "needs": [
-        "continuation-analysis--identity-face-regularity",
-        "continuation-analysis--parameter-sections",
-        "continuation-analysis--parameter-fredholm"
-      ],
-      "files": [
-        "JainFirst/Floer/ContinuationCore.lean",
-        "JainFirst/Pairwise/NativeRelativeContinuationMovingRelative.lean",
-        "JainFirst/Pairwise/NativeRelativeContinuationScale.lean"
-      ],
-      "evidence": "Open. Formed with ContinuationStrip (JainFirst/Floer/ContinuationCore.lean) of H_τ near τ = 0. The family H_{τ,c} is the Open action continuation-analysis--parameter-data (held by another session); its published candidate is NativeRelativeContinuationMoving.translatedData (JainFirst/Pairwise/NativeRelativeContinuationMovingRelative.lean) with the track lowerTrack (JainFirst/Pairwise/NativeRelativeContinuationMovingTracks.lean). translatedData_zero (JainFirst/Pairwise/NativeRelativeContinuationMovingRelative.lean) gives H_{0,c} = ofStripData A; relativeScale (JainFirst/Pairwise/NativeRelativeContinuationScale.lean) and the gate vanish at τ = 0. Missing: the joint section up to τ = 0 (Open input), its invertible state derivative at u₀ and the identification of the local zero arc with the native solutions.",
-      "assumptions": "Finite graph G with incidence enumeration φ, the fixed edge and the trace radius ϱ ∈ (0, 1/8); every proper stage s (edge ∉ s, the base stage ∅ included — one statement covers all of them, the published objects being the same retainedData hQ W p s b at every such stage, so there is no separate base-stage child); the retained cylindrical witnesses of cylindrical-test-curves--all-strip-regularity (height a, end paths Q(p*), families F(p*, s), member selections) and the selected member A = A*_s = F(p*, s)(b*_s) with its complete chord carriers over both test curves; the two selected moving comparison members K₁ and K₂ at A of continuation-regularity (members of the two opposite comparison families of cylindrical-test-curves--selected-comparison-endpoints, occupying the left and right windows of the round trip); the relative homotopy family H_{τ,c} of continuation-analysis--parameter-data (τ ≥ 0 the neck, c the relative parameter; H_{0,c} = ofStripData A for every c, and for τ ≥ 1 the two windows carry K₁ and K₂ at their selected parameters shifted by relativeScale(τ)·c), with its round-trip lower track and the fixed upper brane; the retained continuation weight δ of continuation-analysis--common-weight. The one relative parameter c* of continuation-analysis--parameter-regularity is used throughout, H_τ = H_{τ,c*}; the round trip is the one based at the test curve whose complex is the triangular complex (the homotopy of continuation-homotopies). The parameter domain [0, ∞) has boundary at τ = 0; the collar is the half-interval chart of the implicit function theorem for the joint section of continuation-analysis--parameter-sections at τ = 0, whose state derivative at u₀ is onto (continuation-analysis--identity-face-regularity) and of index zero, hence invertible. No identification of u₀ (stationary or not) and no weight is asserted: those are continuation-homotopies--identity-face-count. Nothing is reselected: no endpoint, chord path, member, comparison family, relative parameter, weight or coefficient. "
-    },
-    {
-      "status": "open",
-      "legacyId": "continuation-homotopies",
-      "group": "Replacing one edge",
-      "paper": "s31",
-      "paperLabel": "§3.1",
       "id": "continuation-homotopies--composition-preglue",
       "title": "Construct the composition preglue",
       "statement": "For every composition pair b = (u₁, u₂) and every neck τ ≥ τ₀ (τ₀ ≥ 1 fixed before b), construct the literal physical preglue U_{b,τ}: a smooth map of the closed strip with the outer complete chords of b as ends, satisfying the boundary conditions of H_τ (round-trip lower track at neck τ, fixed upper brane), equal to the translate of u₁ on the left window and of u₂ on the right window of H_τ, and spliced in the autonomous middle region through a chart centred on the common chord z.",
@@ -18358,7 +18189,7 @@
       "paperLabel": "§3.1",
       "id": "continuation-homotopies--composition-equation-continuity",
       "title": "Prove parameter continuity of the composition equation",
-      "statement": "For every composition pair b and every base neck a ≥ N there are ρ > 0 and a neighbourhood J of a such that for τ ∈ J the equation F_{b,τ} composed with the gauges of continuation-homotopies--composition-source-identifications is defined on the ρ-ball of the fixed source at a, and it and its derivative depend continuously on τ ∈ J, uniformly on that ball.",
+      "statement": "For the SAME retained finite family of composition pairs, original equations, weight and source gauges, there are a threshold N and a radius rho > 0, chosen before the pair b and base neck a, such that for every b and a >= N the following holds. After restricting the original gauge g_(b,a,tau) to a neighbourhood J of a in the admitted neck ray, the map (tau,y) -> F_(b,tau)(g_(b,a,tau)y) is jointly continuous on J times the closed rho-ball in the original fixed source at a, with values in the retained original L4 target realization and norm. Every image state belongs to the original coordinate region, and g_(b,a,a) is the identity. The common radius can be decreased before selecting Newton zeros; choose the later Newton radius strictly smaller. This is continuity of the equation values; differentiability in the state and the uniform quadratic remainder stay with their original producers.",
       "needs": [
         "continuation-homotopies--composition-neck-continuous-frames",
         "continuation-homotopies--composition-source-identifications"
@@ -18366,30 +18197,8 @@
       "files": [
         "JainFirst/Pairwise/NativeRelativeContinuationMovingRelative.lean"
       ],
-      "evidence": "Open. The family H_{τ,c} is the Open action continuation-analysis--parameter-data (held by another session); its published candidate is NativeRelativeContinuationMoving.translatedData (JainFirst/Pairwise/NativeRelativeContinuationMovingRelative.lean) with the track lowerTrack (JainFirst/Pairwise/NativeRelativeContinuationMovingTracks.lean). The ordinary-stage version is gluing-smoothness--stage-twisted-equation-continuity. Missing: the statement for the round trip.",
+      "evidence": "Open. The actual original homotopy equation still needs joint C0 continuity on one common pulled source ball. The previous base-dependent-radius C1 wording did not ensure continuity at the selected Newton zero. The existing abstract continuousAt_symm_sliceZero supplies continuity of that SAME chosen family from the corrected C0 input, original inverse/remainder bounds, source-gauge norm readers and retained finite-dimensional phase; no neck continuity of state derivatives or right inverses is required. Native physical-map continuity remains a separate Open action. See blueprint/evidence/further-proof-reduction-7257/external-newton-review.md.",
       "assumptions": "Finite graph G with incidence enumeration φ, the fixed edge and the trace radius ϱ ∈ (0, 1/8); every proper stage s (edge ∉ s, the base stage ∅ included — one statement covers all of them, the published objects being the same retainedData hQ W p s b at every such stage, so there is no separate base-stage child); the retained cylindrical witnesses of cylindrical-test-curves--all-strip-regularity (height a, end paths Q(p*), families F(p*, s), member selections) and the selected member A = A*_s = F(p*, s)(b*_s) with its complete chord carriers over both test curves; the two selected moving comparison members K₁ and K₂ at A of continuation-regularity (members of the two opposite comparison families of cylindrical-test-curves--selected-comparison-endpoints, occupying the left and right windows of the round trip); the relative homotopy family H_{τ,c} of continuation-analysis--parameter-data (τ ≥ 0 the neck, c the relative parameter; H_{0,c} = ofStripData A for every c, and for τ ≥ 1 the two windows carry K₁ and K₂ at their selected parameters shifted by relativeScale(τ)·c), with its round-trip lower track and the fixed upper brane; the retained continuation weight δ of continuation-analysis--common-weight. The one relative parameter c* of continuation-analysis--parameter-regularity is used throughout, H_τ = H_{τ,c*}; the round trip is the one based at the test curve whose complex is the triangular complex (the homotopy of continuation-homotopies). A composition pair b = (u₁, u₂) consists of a native solution u₁ of K₁ and a native solution u₂ of K₂, each of fixed index zero at the weight δ, whose common end is one complete chord z of the intermediate datum (A over the other test curve) and whose outer ends are the ends x, y of the fibre; the set of composition pairs is finite (continuation-maps--finite-counts). The components are continuation strips without translation symmetry: their positions are fixed by the two windows of H_τ, so the neck τ — the homotopy parameter itself — is the only gluing parameter; no phase slice and no translation are used. The τ-dependence of the data H_τ (Hamiltonian, relative addition, moving track) is included. Nothing is reselected: no endpoint, chord path, member, comparison family, relative parameter, weight or coefficient. "
-    },
-    {
-      "status": "open",
-      "legacyId": "continuation-homotopies",
-      "group": "Replacing one edge",
-      "paper": "s31",
-      "paperLabel": "§3.1",
-      "id": "continuation-homotopies--composition-coherent-corrections",
-      "title": "Select one neck-continuous family of composition corrections",
-      "statement": "There is one choice, made once, of κ > 0, M > 0, C₀ ≥ 0, r > 0 and a threshold N, common to all composition pairs, and, for every composition pair b and every τ ≥ N, of the inverse of continuation-homotopies--composition-uniform-inverse and a zero x_{b,τ} of F_{b,τ} in the closed r-ball (inside the coordinate region) with ‖x_{b,τ}‖ ≤ C₀e^{−κτ}, the only zero of F_{b,τ} in that ball; and the gauged points x_{b,τ} in the fixed source at every base neck depend continuously on τ.",
-      "needs": [
-        "continuation-homotopies--composition-uniform-inverse",
-        "continuation-homotopies--composition-nonlinear-remainder",
-        "continuation-homotopies--composition-equation-continuity",
-        "continuation-homotopies--composition-preglue-error"
-      ],
-      "files": [
-        "JainFirst/StripGluingNewton.lean",
-        "JainFirst/Unconditional/StageCoherentCorrections/Interfaces.lean"
-      ],
-      "evidence": "Open. The family H_{τ,c} is the Open action continuation-analysis--parameter-data (held by another session); its published candidate is NativeRelativeContinuationMoving.translatedData (JainFirst/Pairwise/NativeRelativeContinuationMovingRelative.lean) with the track lowerTrack (JainFirst/Pairwise/NativeRelativeContinuationMovingTracks.lean). Available: the Newton–Picard step (exists_unique_zero_in_slice, JainFirst/StripGluingNewton.lean) and the ordinary coherent family structure (StageCoherentCorrectionFamily, JainFirst/Unconditional/StageCoherentCorrections/Interfaces.lean). Missing: the inputs and their assembly for the homotopy family.",
-      "assumptions": "Finite graph G with incidence enumeration φ, the fixed edge and the trace radius ϱ ∈ (0, 1/8); every proper stage s (edge ∉ s, the base stage ∅ included — one statement covers all of them, the published objects being the same retainedData hQ W p s b at every such stage, so there is no separate base-stage child); the retained cylindrical witnesses of cylindrical-test-curves--all-strip-regularity (height a, end paths Q(p*), families F(p*, s), member selections) and the selected member A = A*_s = F(p*, s)(b*_s) with its complete chord carriers over both test curves; the two selected moving comparison members K₁ and K₂ at A of continuation-regularity (members of the two opposite comparison families of cylindrical-test-curves--selected-comparison-endpoints, occupying the left and right windows of the round trip); the relative homotopy family H_{τ,c} of continuation-analysis--parameter-data (τ ≥ 0 the neck, c the relative parameter; H_{0,c} = ofStripData A for every c, and for τ ≥ 1 the two windows carry K₁ and K₂ at their selected parameters shifted by relativeScale(τ)·c), with its round-trip lower track and the fixed upper brane; the retained continuation weight δ of continuation-analysis--common-weight. The one relative parameter c* of continuation-analysis--parameter-regularity is used throughout, H_τ = H_{τ,c*}; the round trip is the one based at the test curve whose complex is the triangular complex (the homotopy of continuation-homotopies). A composition pair b = (u₁, u₂) consists of a native solution u₁ of K₁ and a native solution u₂ of K₂, each of fixed index zero at the weight δ, whose common end is one complete chord z of the intermediate datum (A over the other test curve) and whose outer ends are the ends x, y of the fibre; the set of composition pairs is finite (continuation-maps--finite-counts). The components are continuation strips without translation symmetry: their positions are fixed by the two windows of H_τ, so the neck τ — the homotopy parameter itself — is the only gluing parameter; no phase slice and no translation are used. No slice and no translation: uniqueness holds in the whole ball. Nothing is reselected: no endpoint, chord path, member, comparison family, relative parameter, weight or coefficient. "
     },
     {
       "status": "open",
@@ -18401,7 +18210,9 @@
       "title": "Recover smooth composition corrections",
       "statement": "For every composition pair b and every τ ≥ N, the restored map g_{b,τ} of x_{b,τ} is smooth on the closed strip, satisfies the boundary conditions of H_τ and has the outer complete chords of b as ends.",
       "needs": [
-        "continuation-homotopies--composition-coherent-corrections"
+        "continuation-homotopies--composition-uniform-inverse",
+        "continuation-homotopies--composition-nonlinear-remainder",
+        "continuation-homotopies--composition-equation-continuity"
       ],
       "files": [
         "JainFirst/Floer/ContinuationCore.lean",
@@ -18421,7 +18232,6 @@
       "title": "Prove the physical equation of the composition corrections",
       "statement": "For every composition pair b and every τ ≥ N, the map g_{b,τ} satisfies the Floer equation of H_τ at every point of the open strip.",
       "needs": [
-        "continuation-homotopies--composition-coherent-corrections",
         "continuation-homotopies--composition-smooth-recovery"
       ],
       "files": [
@@ -18441,9 +18251,7 @@
       "title": "Prove finite energy of the composition corrections",
       "statement": "For every composition pair b and every τ ≥ N, the energy density of H_τ along g_{b,τ} is integrable on the open strip; hence g_{b,τ} is a native continuation strip of H_τ between the outer chords of b.",
       "needs": [
-        "continuation-homotopies--composition-smooth-recovery",
-        "continuation-homotopies--composition-physical-equation",
-        "continuation-homotopies--composition-coherent-corrections"
+        "continuation-homotopies--composition-physical-equation"
       ],
       "files": [
         "JainFirst/Floer/ContinuationCore.lean"
@@ -18461,10 +18269,7 @@
       "title": "Converge the jets of the composition maps to the components",
       "statement": "For every composition pair b, as τ → ∞ the translates of g_{b,τ} centred in the left and right windows of H_τ converge to u₁ and to u₂ in every physical chart derivative, uniformly on every compact subset of the closed strip mapped into the chart domain.",
       "needs": [
-        "continuation-homotopies--composition-smooth-recovery",
-        "continuation-homotopies--composition-physical-equation",
-        "continuation-homotopies--composition-finite-energy",
-        "continuation-homotopies--composition-coherent-corrections"
+        "continuation-homotopies--composition-finite-energy"
       ],
       "files": [
         "JainFirst/Pairwise/NativeRelativeContinuationMovingJets.lean",
@@ -18483,11 +18288,7 @@
       "title": "Make the composition recoveries invertible of index zero",
       "statement": "There is N′ ≥ N such that for every composition pair b and every τ ≥ N′ the fixed-τ state derivative at g_{b,τ} of the original continuation section of H_τ, at the weight δ, is invertible (Fredholm of index zero and surjective).",
       "needs": [
-        "continuation-homotopies--composition-coherent-corrections",
-        "continuation-homotopies--composition-uniform-inverse",
-        "continuation-homotopies--composition-smooth-recovery",
-        "continuation-analysis--sections",
-        "continuation-analysis--fredholm"
+        "continuation-homotopies--composition-smooth-recovery"
       ],
       "files": [
         "JainFirst/Floer/ContinuationCore.lean",
@@ -18506,9 +18307,6 @@
       "title": "Prove continuity of the composition maps in the neck",
       "statement": "For every composition pair b, the maps g_{b,τ} depend continuously on τ ≥ N as maps of the compactified square, uniformly on it.",
       "needs": [
-        "continuation-homotopies--composition-coherent-corrections",
-        "continuation-homotopies--composition-neck-continuous-frames",
-        "continuation-homotopies--composition-source-identifications",
         "continuation-homotopies--composition-smooth-recovery"
       ],
       "files": [
@@ -18516,31 +18314,6 @@
       ],
       "evidence": "Open. The family H_{τ,c} is the Open action continuation-analysis--parameter-data (held by another session); its published candidate is NativeRelativeContinuationMoving.translatedData (JainFirst/Pairwise/NativeRelativeContinuationMovingRelative.lean) with the track lowerTrack (JainFirst/Pairwise/NativeRelativeContinuationMovingTracks.lean). The ordinary-stage version is gluing-smoothness--stage-coherent-native-continuity. Missing: the statement for the round trip.",
       "assumptions": "Finite graph G with incidence enumeration φ, the fixed edge and the trace radius ϱ ∈ (0, 1/8); every proper stage s (edge ∉ s, the base stage ∅ included — one statement covers all of them, the published objects being the same retainedData hQ W p s b at every such stage, so there is no separate base-stage child); the retained cylindrical witnesses of cylindrical-test-curves--all-strip-regularity (height a, end paths Q(p*), families F(p*, s), member selections) and the selected member A = A*_s = F(p*, s)(b*_s) with its complete chord carriers over both test curves; the two selected moving comparison members K₁ and K₂ at A of continuation-regularity (members of the two opposite comparison families of cylindrical-test-curves--selected-comparison-endpoints, occupying the left and right windows of the round trip); the relative homotopy family H_{τ,c} of continuation-analysis--parameter-data (τ ≥ 0 the neck, c the relative parameter; H_{0,c} = ofStripData A for every c, and for τ ≥ 1 the two windows carry K₁ and K₂ at their selected parameters shifted by relativeScale(τ)·c), with its round-trip lower track and the fixed upper brane; the retained continuation weight δ of continuation-analysis--common-weight. The one relative parameter c* of continuation-analysis--parameter-regularity is used throughout, H_τ = H_{τ,c*}; the round trip is the one based at the test curve whose complex is the triangular complex (the homotopy of continuation-homotopies). A composition pair b = (u₁, u₂) consists of a native solution u₁ of K₁ and a native solution u₂ of K₂, each of fixed index zero at the weight δ, whose common end is one complete chord z of the intermediate datum (A over the other test curve) and whose outer ends are the ends x, y of the fibre; the set of composition pairs is finite (continuation-maps--finite-counts). The components are continuation strips without translation symmetry: their positions are fixed by the two windows of H_τ, so the neck τ — the homotopy parameter itself — is the only gluing parameter; no phase slice and no translation are used. C is the coherent composition correction family of continuation-homotopies--composition-coherent-corrections (one choice, made once, of common constants, a threshold N and, for every composition pair b and every τ ≥ N, the inverse and the zero x_{b,τ}); g_{b,τ} is the restored map of x_{b,τ}. Nothing is reselected: no endpoint, chord path, member, comparison family, relative parameter, weight or coefficient. "
-    },
-    {
-      "status": "open",
-      "legacyId": "continuation-homotopies",
-      "group": "Replacing one edge",
-      "paper": "s31",
-      "paperLabel": "§3.1",
-      "id": "continuation-homotopies--composition-collar",
-      "title": "Construct the composition collars",
-      "statement": "For every composition pair b, after increasing the retained threshold to N′, the map τ ↦ (τ,g_{b,τ}) on the open ray τ > N′ is an open embedding into the native index-zero parametric moduli. With ∞ mapped to b it extends to an embedding of (N′,∞] into the same compactification. Coverage of a neighbourhood of b is continuation-homotopies--composition-coverage.",
-      "needs": [
-        "continuation-homotopies--composition-native-continuity",
-        "continuation-homotopies--composition-physical-jets",
-        "continuation-homotopies--composition-recovered-index",
-        "transverse-test-image--continuation-weight",
-        "continuation-homotopies--parameter-convergence-topology"
-      ],
-      "files": [
-        "JainFirst/Pairwise/NativeCoherentBrokenCollar.lean",
-        "JainFirst/Pairwise/NativeRelativeContinuationSectionCompact.lean",
-        "JainFirst/Pairwise/NativeRelativeContinuationSectionMoving.lean",
-        "JainFirst/Unconditional/ContinuationLimitUniqueness/Central.lean"
-      ],
-      "evidence": "Open. The family H_{τ,c} is the Open action continuation-analysis--parameter-data (held by another session); its published candidate is NativeRelativeContinuationMoving.translatedData (JainFirst/Pairwise/NativeRelativeContinuationMovingRelative.lean) with the track lowerTrack (JainFirst/Pairwise/NativeRelativeContinuationMovingTracks.lean). Available: the collar construction from an open embedding of a ray (collarOfOpenEmbedding, JainFirst/Pairwise/NativeCoherentBrokenCollar.lean). Missing: the inputs. Direct corollary substitutions retain the same witnesses and all unfinished native producers; see blueprint/evidence/native-proof-simplification-20261210/mathematics.md. Same-witness direct deductions and unchanged unfinished producers: blueprint/evidence/native-proof-simplification-round2-20261210/mathematics.md. The reconciled direct deduction preserves every current same-data prerequisite and every surviving contract, including PR233's checked-application interfaces. See evidence/proof-reduction-abd9/reconciled-summary.md.",
-      "assumptions": "Finite graph G with incidence enumeration φ, the fixed edge and the trace radius ϱ ∈ (0, 1/8); every proper stage s (edge ∉ s, the base stage ∅ included — one statement covers all of them, the published objects being the same retainedData hQ W p s b at every such stage, so there is no separate base-stage child); the retained cylindrical witnesses of cylindrical-test-curves--all-strip-regularity (height a, end paths Q(p*), families F(p*, s), member selections) and the selected member A = A*_s = F(p*, s)(b*_s) with its complete chord carriers over both test curves; the two selected moving comparison members K₁ and K₂ at A of continuation-regularity (members of the two opposite comparison families of cylindrical-test-curves--selected-comparison-endpoints, occupying the left and right windows of the round trip); the relative homotopy family H_{τ,c} of continuation-analysis--parameter-data (τ ≥ 0 the neck, c the relative parameter; H_{0,c} = ofStripData A for every c, and for τ ≥ 1 the two windows carry K₁ and K₂ at their selected parameters shifted by relativeScale(τ)·c), with its round-trip lower track and the fixed upper brane; the retained continuation weight δ of continuation-analysis--common-weight. The one relative parameter c* of continuation-analysis--parameter-regularity is used throughout, H_τ = H_{τ,c*}; the round trip is the one based at the test curve whose complex is the triangular complex (the homotopy of continuation-homotopies). A composition pair b = (u₁, u₂) consists of a native solution u₁ of K₁ and a native solution u₂ of K₂, each of fixed index zero at the weight δ, whose common end is one complete chord z of the intermediate datum (A over the other test curve) and whose outer ends are the ends x, y of the fibre; the set of composition pairs is finite (continuation-maps--finite-counts). The components are continuation strips without translation symmetry: their positions are fixed by the two windows of H_τ, so the neck τ — the homotopy parameter itself — is the only gluing parameter; no phase slice and no translation are used. C is the coherent composition correction family of continuation-homotopies--composition-coherent-corrections (one choice, made once, of common constants, a threshold N and, for every composition pair b and every τ ≥ N, the inverse and the zero x_{b,τ}); g_{b,τ} is the restored map of x_{b,τ}. Convergence to b at ∞ is strip-level convergence (jets and energies). The arc leaves every compact subset of the moduli because τ is continuous on the moduli and tends to ∞ along it, so no compact-escape action is needed. Coverage of a neighbourhood of b is the separate action continuation-homotopies--composition-coverage. Nothing is reselected: no endpoint, chord path, member, comparison family, relative parameter, weight or coefficient.  Use the SAME metrizable topology of parameter-convergence-topology. Compactness is the retained-extraction/finite-tagged-face deduction in blueprint/evidence/native-proof-simplification-round2-20261210/mathematics.md. Early density or a boundary atlas is not assumed; the required actual endpoint collars and parameter-boundary-topology supply those later. No topology or extraction producer is enlarged."
     },
     {
       "status": "open",
@@ -18573,9 +18346,8 @@
       "title": "Identify small-valued composition zeros with the corrections",
       "statement": "For every composition pair b there are ν₀ > 0 and a neck N₁ ≥ N such that at every τ ≥ N₁ every zero y of F_{b,τ} in its coordinate region whose continuous values have sup norm at most ν₀ satisfies ‖y‖ ≤ 2M‖F_{b,τ}(0)‖ and equals x_{b,τ}.",
       "needs": [
-        "continuation-homotopies--composition-coherent-corrections",
+        "continuation-homotopies--composition-uniform-inverse",
         "continuation-homotopies--composition-nonlinear-remainder",
-        "continuation-homotopies--composition-uniform-frames",
         "continuation-homotopies--composition-equation-continuity"
       ],
       "files": [
@@ -18633,7 +18405,9 @@
       "title": "Cover homotopy strips near a composition pair",
       "statement": "For every composition pair b, every point of the native parametric moduli of index-zero solutions of H sufficiently close to b in the compactification lies on the collar of b.",
       "needs": [
-        "continuation-homotopies--composition-collar",
+        "continuation-homotopies--composition-native-continuity",
+        "continuation-homotopies--composition-physical-jets",
+        "continuation-homotopies--composition-recovered-index",
         "continuation-homotopies--composition-closeness",
         "continuation-homotopies--composition-coordinates",
         "continuation-homotopies--composition-converse-equation",
@@ -18738,7 +18512,7 @@
       "statement": "Every required index-one fibre of the selected K has a native compactification whose boundary consists exactly of the two allowed ordinary/continuation breakings.",
       "status": "open",
       "needs": [
-        "continuation-maps--boundary-gluing"
+        "continuation-maps--breaking-coverage"
       ],
       "files": [
         "JainFirst/Floer/ContinuationCore.lean",
@@ -19469,29 +19243,6 @@
       "group": "Ordinary strips and minimal discs",
       "paper": "s3",
       "paperLabel": "§3",
-      "id": "continuation-maps--breaking-slice-closeness",
-      "title": "Place continuation strips near a breaking in the one-phase slice",
-      "statement": "For every required continuation problem and every allowed breaking b, every sequence of native K-strips of the index-one fibre from x to y that converges to b at strip level (continuation-maps--index-one-broken-convergence) is, for every tolerance ε > 0 and every neck bound R₁, eventually the tube map of a state of the source of the retained restored completed continuation equation of b at some neck R > R₁ that lies in the tube region and in the one-phase slice, solves that equation and has continuous values of sup norm at most ε.",
-      "needs": [
-        "continuation-maps--breaking-phase-normalization",
-        "continuation-maps--breaking-preglue-closeness",
-        "continuation-maps--breaking-nearby-coordinates",
-        "continuation-maps--breaking-native-zero-readback",
-        "continuation-maps--breaking-phase-slice"
-      ],
-      "files": [
-        "JainFirst/Unconditional/Gluing/StripBrokenConvergence.lean",
-        "JainFirst/Native/StripAnalysis/CoordinateJetControl.lean"
-      ],
-      "evidence": "Open. Template form: SliceCloseness (JainFirst/Unconditional/Gluing/StripBrokenConvergence.lean) for autonomous strips; available: exists_stripW1p_of_coordinateJet_bound (JainFirst/Native/StripAnalysis/CoordinateJetControl.lean) builds weighted states from coordinate fields with a jet bound. Missing: the continuation form and its proof.",
-      "assumptions": "Retain the selected problem and allowed breaking b specified in continuation-maps--breaking-preglue, the original δ, and the same preglue, frames, phase and correction family; only thresholds may increase. Assemble the same phase-normalized necks, whole-strip closeness, weighted coordinate readback and reverse equation supplied by the named inputs; no new tube or correction is selected."
-    },
-    {
-      "status": "open",
-      "legacyId": "continuation-regularity",
-      "group": "Ordinary strips and minimal discs",
-      "paper": "s3",
-      "paperLabel": "§3",
       "id": "continuation-maps--breaking-coverage",
       "title": "Cover continuation strips near a breaking by its collar",
       "statement": "For each allowed breaking b and every sequence v_n in the native index-one K fibre, v_n converges to b at strip level if and only if, for every R₁ larger than the collar threshold, v_n eventually lies in {g_b,R : R>R₁}. Here strip-level convergence means C^∞ local convergence to the unshifted K-component and the translated autonomous component, together with convergence of total energy to their sum.",
@@ -19503,7 +19254,9 @@
         "generic-topology--proper-ray",
         "generic-topology--escape-from-unique-limits",
         "continuation-maps--breaking-value-uniqueness",
-        "continuation-maps--breaking-slice-closeness"
+        "continuation-maps--breaking-preglue-closeness",
+        "continuation-maps--breaking-nearby-coordinates",
+        "continuation-maps--breaking-native-zero-readback"
       ],
       "files": [
         "JainFirst/Unconditional/Gluing/SliceCoverage.lean",
@@ -19511,33 +19264,6 @@
       ],
       "evidence": "Open. Template consumer: stripCover_of_sliceCloseness (JainFirst/Unconditional/Gluing/SliceCoverage.lean) for autonomous strips. Missing: the coverage of the continuation collars. The exact existing EVERY-old-physical-tail criterion is preserved. Strict tail equalities/cofinality transfer it to EVERY new native collar tail; the new reciprocal ray coordinate is not R. Original phase, coordinates, slice-closeness and value uniqueness remain. The reconciled direct deduction preserves every current same-data prerequisite and every surviving contract, including PR233's checked-application interfaces. See evidence/proof-reduction-abd9/reconciled-summary.md.",
       "assumptions": "Retain the selected problem and allowed breaking b specified in continuation-maps--breaking-preglue, the original δ, and the same preglue, frames, phase and correction family; only thresholds may increase. This is the boundary convergence identity for the same collar space. It is proved before compactness and must hold for every collar tail, not merely one neighbourhood."
-    },
-    {
-      "id": "continuation-maps--boundary-gluing",
-      "title": "Recover the actual continuation breakings",
-      "statement": "Each allowed broken boundary of an index-one K fibre has a native recovery collar in that same continuation compactification.",
-      "status": "open",
-      "needs": [
-        "continuation-maps--breaking-coverage"
-      ],
-      "files": [
-        "JainFirst/NativeInterface/V2/Gluing.lean",
-        "JainFirst/Floer/ContinuationCore.lean"
-      ],
-      "assumptions": "For each fixed graph instance retain the exact required ordered endpoint data, full chord paths, original boundary labels or prescribed moving tracks, coefficient field and characters. K_b denotes one retained admissible family; K is its one selected regular member. Never replace an endpoint or reselect the datum independently in a downstream action. Keep the actual continuation component, ordinary end component, matching chord and coefficients. Prove recovery and uniqueness/coverage for the full K operator; do not replace the continuation component by an autonomous strip.",
-      "evidence": "Open continuation-specific gluing. The existing ordinary strip gluing theorem does not supply this collar. Update, 4–5 Dec (base stage): mixed-regularity is Formalized for the stages s ≠ ∅ only. Native regularity of the base stage P(∅) — where it is a regular endpoint of this action — is the action mixed-regularity--base-stage (Formalized since) (product nondegeneracy, product end gap above the retained weight, a product section chart with onto derivative), now an input here. Construct the same punctured recovery collars and their strip-level tail-convergence identity first, using their canonical FaceCollars.Space; the compactification action then supplies global compactness and Hausdorffness from these collars and unique limits. The reconciled direct deduction preserves every current same-data prerequisite and every surviving contract, including PR233's checked-application interfaces. See evidence/proof-reduction-abd9/reconciled-summary.md.",
-      "legacyId": "continuation-regularity",
-      "group": "Ordinary strips and minimal discs",
-      "paper": "s3",
-      "paperLabel": "§3",
-      "witnesses": {
-        "continuationData": "continuation-data",
-        "continuationWeight": "continuation-analysis--common-weight",
-        "continuationSection": "continuation-analysis--sections",
-        "continuationMember": "continuation-regularity",
-        "homotopyData": "continuation-analysis--parameter-data",
-        "homotopySection": "continuation-analysis--parameter-sections"
-      }
     },
     {
       "id": "cross-block-equation--rigid-finiteness",
