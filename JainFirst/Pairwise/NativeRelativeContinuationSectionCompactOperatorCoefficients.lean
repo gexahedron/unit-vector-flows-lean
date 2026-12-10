@@ -87,6 +87,16 @@ private local instance compactOperatorInrNormedAddCommGroup
     (𝕜 := ℝ) (𝕜₂ := ℝ) (E := index → R²)
     (F := CompactReadoutJet index × (index → R²)) (σ₁₂ := RingHom.id ℝ)
 
+private local instance compactOperatorInrNormedSpace
+    (index : Type) [Fintype index] :
+    NormedSpace ℝ
+      ((index → R²) →L[ℝ] (CompactReadoutJet index × (index → R²))) := by
+  let _ : SMulCommClass ℝ ℝ (CompactReadoutJet index × (index → R²)) :=
+    smulCommClass_self ℝ (CompactReadoutJet index × (index → R²))
+  exact ContinuousLinearMap.toNormedSpace
+    (𝕜 := ℝ) (𝕜₂ := ℝ) (𝕜' := ℝ) (E := index → R²)
+    (F := CompactReadoutJet index × (index → R²)) (σ₁₂ := RingHom.id ℝ)
+
 variable {Edge : Type} [Fintype Edge]
   {B₀ B₁ H₀ H₁ N₀ N₁ : Type}
   [NormedAddCommGroup B₀] [NormedSpace ℝ B₀] [FiniteDimensional ℝ B₀]
@@ -150,9 +160,14 @@ theorem statePotential_readout (z : Point) :
   have hF : ContDiffOn ℝ ∞ F U := contDiffOn_coeff_freeze p₀ P.zeroth_smooth
   have hd := ((hF.differentiableOn (by simp) _ hx).differentiableAt (hU.mem_nhds hx)).hasFDerivAt
   have hg : HasFDerivAt (fun x : Fibre ↦ (P.reference.background z, x))
-      (ContinuousLinearMap.inr ℝ Jet Fibre) (0 : Fibre) :=
-    (hasFDerivAt_const (𝕜 := ℝ) (P.reference.background z) (0 : Fibre)).prodMk
-      (hasFDerivAt_id (𝕜 := ℝ) (0 : Fibre))
+      (ContinuousLinearMap.inr ℝ Jet Fibre) (0 : Fibre) := by
+    let ι : Fibre →L[ℝ] Jet × Fibre := ContinuousLinearMap.inr ℝ Jet Fibre
+    have h : HasFDerivAt
+        (fun x : Fibre ↦ ι x + (P.reference.background z, (0 : Fibre))) ι (0 : Fibre) :=
+      (hasFDerivAt_add_const_iff (𝕜 := ℝ) (f := fun x : Fibre ↦ ι x)
+        (f' := ι) (x := (0 : Fibre)) (P.reference.background z, (0 : Fibre))).2
+        (ι.hasFDerivAt (x := (0 : Fibre)))
+    simpa [ι] using h
   exact (hd.comp (0 : Fibre) hg).fderiv
 
 omit [I₀.Boundaryless] [I₁.Boundaryless] [IsManifold I₀ ∞ N₀] [IsManifold I₁ ∞ N₁] in

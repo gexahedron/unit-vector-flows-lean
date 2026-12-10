@@ -83,6 +83,16 @@ private local instance compactTailInrNormedAddCommGroup
     (F := CompactReadoutJet index × (index → R²))
     (σ₁₂ := RingHom.id ℝ)
 
+private local instance compactTailInrNormedSpace
+    (index : Type) [Fintype index] :
+    NormedSpace ℝ
+      ((index → R²) →L[ℝ] (CompactReadoutJet index × (index → R²))) := by
+  let _ : SMulCommClass ℝ ℝ (CompactReadoutJet index × (index → R²)) :=
+    smulCommClass_self ℝ (CompactReadoutJet index × (index → R²))
+  exact ContinuousLinearMap.toNormedSpace
+    (𝕜 := ℝ) (𝕜₂ := ℝ) (𝕜' := ℝ) (E := index → R²)
+    (F := CompactReadoutJet index × (index → R²)) (σ₁₂ := RingHom.id ℝ)
+
 variable {Edge : Type} [Fintype Edge]
   {B₀ B₁ H₀ H₁ N₀ N₁ : Type}
   [NormedAddCommGroup B₀] [NormedSpace ℝ B₀] [FiniteDimensional ℝ B₀]
@@ -177,9 +187,14 @@ theorem stateCoefficient_limit_of_fullBackground
     have hx : (a t,(0 : Fibre)) ∈ U := ⟨P.reference.background_mem hq, mem_ball_self P.reference.tube.radius_pos⟩
     have hd := ((hH.differentiableOn (by simp) _ hx).differentiableAt (hU.mem_nhds hx)).hasFDerivAt
     have hf : HasFDerivAt (fun x : Fibre ↦ (a t,x))
-        (ContinuousLinearMap.inr ℝ Jet Fibre) (0 : Fibre) :=
-      (hasFDerivAt_const (𝕜 := ℝ) (a t) (0 : Fibre)).prodMk
-        (hasFDerivAt_id (𝕜 := ℝ) (0 : Fibre))
+        (ContinuousLinearMap.inr ℝ Jet Fibre) (0 : Fibre) := by
+      let ι : Fibre →L[ℝ] Jet × Fibre := ContinuousLinearMap.inr ℝ Jet Fibre
+      have h : HasFDerivAt
+          (fun x : Fibre ↦ ι x + (a t, (0 : Fibre))) ι (0 : Fibre) :=
+        (hasFDerivAt_add_const_iff (𝕜 := ℝ) (f := fun x : Fibre ↦ ι x)
+          (f' := ι) (x := (0 : Fibre)) (a t, (0 : Fibre))).2
+          (ι.hasFDerivAt (x := (0 : Fibre)))
+      simpa [ι] using h
     exact (hd.comp (0 : Fibre) hf).fderiv
   rw [P.statePotential_readout, hRef]
   change ‖(c p).1 - (c (a t)).1‖ + ‖(c p).2 - (c (a t)).2‖ ≤ _
@@ -220,9 +235,14 @@ theorem exactTimeReference
     have hD := ((hH.differentiableOn (by simp) _ (hInto ht)).differentiableAt
       (hU.mem_nhds (hInto ht))).hasFDerivAt
     have hx : HasFDerivAt (fun x : Fibre ↦ (a t,x))
-        (ContinuousLinearMap.inr ℝ Jet Fibre) (0 : Fibre) :=
-      (hasFDerivAt_const (𝕜 := ℝ) (a t) (0 : Fibre)).prodMk
-        (hasFDerivAt_id (𝕜 := ℝ) (0 : Fibre))
+        (ContinuousLinearMap.inr ℝ Jet Fibre) (0 : Fibre) := by
+      let ι : Fibre →L[ℝ] Jet × Fibre := ContinuousLinearMap.inr ℝ Jet Fibre
+      have h : HasFDerivAt
+          (fun x : Fibre ↦ ι x + (a t, (0 : Fibre))) ι (0 : Fibre) :=
+        (hasFDerivAt_add_const_iff (𝕜 := ℝ) (f := fun x : Fibre ↦ ι x)
+          (f' := ι) (x := (0 : Fibre)) (a t, (0 : Fibre))).2
+          (ι.hasFDerivAt (x := (0 : Fibre)))
+      simpa [ι] using h
     exact (hD.comp (0 : Fibre) hx).fderiv
   have hZ : ContDiffOn ℝ ∞ Z₀ Width := (((hH.fderiv_of_isOpen (m := ∞) hU (by simp)).comp
     hf hInto).clm_comp
