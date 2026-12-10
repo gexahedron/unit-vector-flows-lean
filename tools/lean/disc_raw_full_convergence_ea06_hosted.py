@@ -25,7 +25,7 @@ import traceback
 import zipfile
 
 REPOSITORY = "gexahedron/unit-vector-flows-lean"
-BRANCH = 'codex/disc-raw-full-convergence-ea06'
+BRANCH = 'codex/ea06-disc-paper-validation'
 PROOF = 'c10424e64241b8da8ca90f7a1cf159f84deca391'
 ACTION = 'collar-coverage--disc-raw-full-convergence'
 PREFIX = 'JainFirst.Unconditional.DiscRawFullConvergence.'
