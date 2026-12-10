@@ -149,7 +149,7 @@ No native-map continuity or additional recovery premise is assumed. -/
 theorem continuous_nativeMap_of_coherentCorrections
     {ordinary : ∀ i, StripData (form i)} {L₀ L₁ : ∀ i, Set (M i)}
     {x y : ∀ i, HamiltonianChord (ordinary i) (L₀ i) (L₁ i)}
-    {u : ∀ i, Strip (ordinary i) (x i) (y i)} {shift : ∀ i, ℝ → ℝ}
+    {u : ∀ i, Strip (ordinary i) (x i) (y i)} {shift : ∀ _i, ℝ → ℝ}
     (F : ∀ i, OriginalPhysicalPhaseSlice (u i)
       (fun R : Ici (T i).start ↦ ((T i).frames R.val R.property).tube) (shift i) hδ)
     {physicalInverse : ∀ i, FramedSliceInverse (T i) (physicalPhaseExtension (F i))}
