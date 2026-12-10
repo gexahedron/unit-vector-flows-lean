@@ -17,7 +17,8 @@ import time
 import zipfile
 
 REPOSITORY = "gexahedron/unit-vector-flows-lean"
-BRANCH = "codex/identity-face-check-20261210-969b"
+BRANCH = "codex/pr262-bounded-check-20261210-codex"
+DONOR_BRANCH = "codex/identity-face-check-20261210-969b"
 DONOR_RUN = 48540325453
 DONOR_ARTIFACT = 16405536736
 DONOR_SOURCE = "a12d704ca6acfa7f1b806e1fa334b091135061a1"
@@ -187,7 +188,7 @@ def prepare_donor(source, work, output):
     # no fresh Audit passed and no mathematical acceptance is inherited.
     donor = {
         "run": DONOR_RUN, "artifact": DONOR_ARTIFACT, "source": DONOR_SOURCE,
-        "head": DONOR_HELPER, "branch": BRANCH,
+        "head": DONOR_HELPER, "branch": DONOR_BRANCH,
         "workflow": ".github/workflows/identity-face-check-969b.yml",
         "conclusion": "failure", "name": "identity-face-969b-checkpoint-48540325453-1",
         "bytes": DONOR_BYTES, "sha256": DONOR_SHA,

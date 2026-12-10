@@ -18,7 +18,7 @@ import sys
 import time
 
 REPOSITORY = "gexahedron/unit-vector-flows-lean"
-BRANCH = "codex/identity-face-check-20261210-969b"
+BRANCH = "codex/pr262-bounded-check-20261210-codex"
 CONTROL = "ci/cache-transport/identity-face-969b.json"
 MODULE = re.compile(r"[A-Za-z0-9_'.]+")
 GIB = 1024**3
