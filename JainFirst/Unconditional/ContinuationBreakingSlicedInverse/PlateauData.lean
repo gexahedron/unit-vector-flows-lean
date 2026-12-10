@@ -35,6 +35,7 @@ set_option linter.unusedSectionVars false
 private theorem negative_splice_windows_cover {start s : ℝ}
     (hs : s ∈ Iic (-(start / 2) + 1)) :
     ∃ R : ℝ, start ≤ R ∧ s ∈ Icc (-(R / 2) - 1) (-(R / 2) + 1) := by
+  change s ≤ -(start / 2) + 1 at hs
   let R := max start (-2 * s)
   have hStart : start ≤ R := le_max_left _ _
   have hLower : -2 * s ≤ R := le_max_right _ _
@@ -44,6 +45,7 @@ private theorem negative_splice_windows_cover {start s : ℝ}
 private theorem positive_splice_windows_cover {start s : ℝ}
     (hs : s ∈ Ici (start / 2 - 1)) :
     ∃ R : ℝ, start ≤ R ∧ s ∈ Icc (R / 2 - 1) (R / 2 + 1) := by
+  change start / 2 - 1 ≤ s at hs
   let R := max start (2 * s)
   have hStart : start ≤ R := le_max_left _ _
   have hLower : 2 * s ≤ R := le_max_right _ _

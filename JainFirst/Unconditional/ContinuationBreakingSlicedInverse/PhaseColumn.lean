@@ -74,7 +74,7 @@ theorem norm_physicalPatchedColumn_le (v : StripW1p δ P 4)
       ‖b.sourceMap 0 4‖ * ((1 + |α|) * ‖v‖) :=
     ((nativeFibrePatch 4 a b).le_opNorm d).trans
       (mul_le_mul (norm_nativeFibrePatch_le 4 a b) hd
-        (norm_nonneg _) (norm_nonneg _))
+        (norm_nonneg _) (ContinuousLinearMap.opNorm_nonneg (b.sourceMap 0 4)))
   have hG : ‖G.toContinuousLinearMap‖ ≤ Real.exp |δ| * (1 + |δ|) := by
     simpa only [zero_sub, abs_neg] using norm_stripWeightGauge_le 0 δ Q 4
   exact (G.toContinuousLinearMap.le_opNorm _).trans

@@ -90,7 +90,7 @@ theorem sourceFunctional_apply_shifted_tube
 every point of its fixed compact support. The hypothesis compares the
 actual tubes on their full original displacement ball. -/
 theorem reference_inverse_readback_of_full_ball
-    (C : PartialDiffeomorph (IP.prod 𝓘(ℝ, E)) (IP.prod I)
+    (C : PartialDiffeomorph (ModelWithCorners.prod IP 𝓘(ℝ, E)) (ModelWithCorners.prod IP I)
       (Point × E) (Point × M) ∞)
     (a₀ : ℝ) (T : SpatialStripTube I (M := M) δ planes)
     (a : ℝ) (e : E ≃L[ℝ] E)
@@ -122,7 +122,7 @@ functional. No equality of independently selected phase records, source
 norms or reference charts is assumed. The only chart comparison is the
 explicit full-ball geometric identity. -/
 theorem physicalFunctional_eq_sourceFunctional_of_full_ball
-    (C : PartialDiffeomorph (IP.prod 𝓘(ℝ, E)) (IP.prod I)
+    (C : PartialDiffeomorph (ModelWithCorners.prod IP 𝓘(ℝ, E)) (ModelWithCorners.prod IP I)
       (Point × E) (Point × M) ∞)
     (a₀ : ℝ) (hδ : 0 ≤ δ) (T : SpatialStripTube I (M := M) δ planes)
     (a : ℝ) (e : E ≃L[ℝ] E)
@@ -149,7 +149,7 @@ the only comparison is equality of the physical tubes on that full ball. -/
 theorem physicalFunctional_eq_sourceFunctional_of_reference_tube
     {planes₀ : Bool → ℝ → Submodule ℝ E}
     (S : SpatialStripTube I (M := M) δ planes₀)
-    (C : PartialDiffeomorph (IP.prod 𝓘(ℝ, E)) (IP.prod I)
+    (C : PartialDiffeomorph (ModelWithCorners.prod IP 𝓘(ℝ, E)) (ModelWithCorners.prod IP I)
       (Point × E) (Point × M) ∞)
     (hsource : C.source = Floer.openStrip ×ˢ ball (0 : E) S.radius)
     (hgraph : (C : Point × E → Point × M) = augmentedTube S)
@@ -186,7 +186,7 @@ variable {E H M : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [MetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   {δ : ℝ} (K : InteriorPhaseTest E)
-  (C : PartialDiffeomorph (IP.prod 𝓘(ℝ, E)) (IP.prod I)
+  (C : PartialDiffeomorph (ModelWithCorners.prod IP 𝓘(ℝ, E)) (ModelWithCorners.prod IP I)
     (Point × E) (Point × M) ∞) (a₀ : ℝ) (hδ : 0 ≤ δ)
   {Q : Type} {planes : Q → Bool → ℝ → Submodule ℝ E}
   (T : ∀ q : Q, SpatialStripTube I (M := M) δ (planes q))
