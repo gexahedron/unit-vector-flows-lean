@@ -1,0 +1,205 @@
+✔ [19433/19449] Built JainFirst.Pairwise.NativeOrdinaryCentredFrameMaps (30s)
+✔ [19435/19449] Built JainFirst.Unconditional.StageGluing.RightInverse.Retained.Exterior.Geometry (37s)
+✖ [19437/19449] Building JainFirst.Pairwise.NativeOrdinaryCentredDirectionalConjugacy (112s)
+trace: .> LEAN_PATH=/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/Cli/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/batteries/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/Qq/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/aesop/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/importGraph/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/plausible/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/mathlib/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/TauCeti/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/build/lib/lean /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lean-ci/toolchains/46bc52e7df9951794fac271d46a5013a/bin/lean /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/JainFirst/Pairwise/NativeOrdinaryCentredDirectionalConjugacy.lean -o /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/build/lib/lean/JainFirst/Pairwise/NativeOrdinaryCentredDirectionalConjugacy.olean -i /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/build/lib/lean/JainFirst/Pairwise/NativeOrdinaryCentredDirectionalConjugacy.ilean -c /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/build/ir/JainFirst/Pairwise/NativeOrdinaryCentredDirectionalConjugacy.c --setup /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/build/ir/JainFirst/Pairwise/NativeOrdinaryCentredDirectionalConjugacy.setup.json --json
+error: JainFirst/Pairwise/NativeOrdinaryCentredDirectionalConjugacy.lean:130:65: Unknown identifier `hH`
+error: JainFirst/Pairwise/NativeOrdinaryCentredDirectionalConjugacy.lean:75:72: unsolved goals
+V E : Type
+inst✝² : Fintype V
+inst✝¹ : Fintype E
+inst✝ : DecidableEq E
+G : Graph V E
+φ : (v : V) → Fin 3 ≃ G.Incident v
+axes : Dart E → Vec3
+A : StripData (sphereProductForm (Dart E))
+stage : Finset E
+i o : mixedStageChord G A stage
+u : Strip A i o
+δ : ℝ
+C₀ C₁ : CompletedPhysicalSection G φ axes u δ
+z : ℝ × ℝ
+hz : z ∈ openStrip
+j : (Dart E → EuclideanSpace ℝ (Fin 2)) × (Dart E → EuclideanSpace ℝ (Fin 2)) × (Dart E → EuclideanSpace ℝ (Fin 2))
+hzC : z ∈ Floer.closedStrip
+hDom₀ :
+  ∀ z ∈ Floer.closedStrip,
+    (mixedStageCompatibleCoreSpatialFeatureMap G axes (core u) C₀.frame z, (C₀.tube.fullBoundedValue 0) z) ∈
+      mixedStageCompatibleCoreSpatialCoefficientDomain G φ axes (core u)
+hDom₁ :
+  ∀ z ∈ Floer.closedStrip,
+    (mixedStageCompatibleCoreSpatialFeatureMap G axes (core u) C₁.frame z, (C₁.tube.fullBoundedValue 0) z) ∈
+      mixedStageCompatibleCoreSpatialCoefficientDomain G φ axes (core u)
+right✝¹ :
+  ContDiffOn ℝ ∞
+      (mixedStageCompatibleCoreSpatialFrameChange G φ axes (core u) (core u) C₁.frame C₀.frame
+        ⇑(C₁.tube.fullBoundedValue 0) ⇑(C₀.tube.fullBoundedValue 0))
+      Floer.closedStrip ∧
+    MemLp
+        (mixedStageCompatibleCoreSpatialFrameChange G φ axes (core u) (core u) C₁.frame C₀.frame
+          ⇑(C₁.tube.fullBoundedValue 0) ⇑(C₀.tube.fullBoundedValue 0))
+        ∞ (volume.restrict openStrip) ∧
+      MemLp
+        (stripFibreJetField
+          (mixedStageCompatibleCoreSpatialFrameChange G φ axes (core u) (core u) C₁.frame C₀.frame
+            ⇑(C₁.tube.fullBoundedValue 0) ⇑(C₀.tube.fullBoundedValue 0)))
+        ∞ (volume.restrict openStrip)
+hSmooth :
+  ContDiffOn ℝ ∞
+    (mixedStageCompatibleCoreSpatialFrameChange G φ axes (core u) (core u) C₀.frame C₁.frame
+      ⇑(C₀.tube.fullBoundedValue 0) ⇑(C₁.tube.fullBoundedValue 0))
+    Floer.closedStrip
+left✝ :
+  MemLp
+    (mixedStageCompatibleCoreSpatialFrameChange G φ axes (core u) (core u) C₀.frame C₁.frame
+      ⇑(C₀.tube.fullBoundedValue 0) ⇑(C₁.tube.fullBoundedValue 0))
+    ∞ (volume.restrict openStrip)
+right✝ :
+  MemLp
+    (stripFibreJetField
+      (mixedStageCompatibleCoreSpatialFrameChange G φ axes (core u) (core u) C₀.frame C₁.frame
+        ⇑(C₀.tube.fullBoundedValue 0) ⇑(C₁.tube.fullBoundedValue 0)))
+    ∞ (volume.restrict openStrip)
+hξ₀zero : C₀.tube.fullBoundedValue 0 = 0
+hξ₁zero : C₁.tube.fullBoundedValue 0 = 0
+hξ₀ : ContDiffOn ℝ ∞ (⇑(C₀.tube.fullBoundedValue 0)) Floer.closedStrip
+hξ₁ : ContDiffOn ℝ ∞ (⇑(C₁.tube.fullBoundedValue 0)) Floer.closedStrip
+hR₀ : 0 ∈ C₀.tube.region
+hR₁ : 0 ∈ C₁.tube.region
+hBall₀ : ∀ w ∈ Floer.closedStrip, (C₀.tube.fullBoundedValue 0) w ∈ ball 0 C₀.tube.radius
+hBall₁ : ∀ w ∈ Floer.closedStrip, (C₁.tube.fullBoundedValue 0) w ∈ ball 0 C₁.tube.radius
+hMap : C₀.tube.map 0 = C₁.tube.map 0
+hPhysical :
+  ∀ w ∈ Floer.closedStrip,
+    C₀.tube.tube (w, (C₀.tube.fullBoundedValue 0) w) = C₁.tube.tube (w, (C₁.tube.fullBoundedValue 0) w)
+hFrames :
+  ∀ (w : ℝ × ℝ) (hw : w ∈ Floer.closedStrip),
+    mixedStageCompatibleCoreSpatialFrameChange G φ axes (core u) (core u) C₀.frame C₁.frame
+        (⇑(C₀.tube.fullBoundedValue 0)) (⇑(C₁.tube.fullBoundedValue 0)) w =
+      ↑(C₁.tube.tube_frame w ((C₁.tube.fullBoundedValue 0) w) ⋯) ∘SL
+        ↑(C₀.tube.tube_frame w ((C₀.tube.fullBoundedValue 0) w) ⋯).symm
+hResidual₀ : stripResidual A (C₀.tube.map 0) z = 0
+hResidual₁ : stripResidual A (C₁.tube.map 0) z = 0
+hZero₀ : C₀.tube.shiftedPairResidual (⇑(C₀.tube.fullBoundedValue 0)) A z 0 = 0
+hZero₁ : C₁.tube.shiftedPairResidual (⇑(C₁.tube.fullBoundedValue 0)) A z 0 = 0
+hSmoothAt :
+  DifferentiableAt ℝ
+    (mixedStageCompatibleCoreSpatialFrameChange G φ axes (core u) (core u) C₀.frame C₁.frame
+      ⇑(C₀.tube.fullBoundedValue 0) ⇑(C₁.tube.fullBoundedValue 0))
+    z
+hInter :
+  C₁.tube.shiftedPairFirstJet A (⇑(C₁.tube.fullBoundedValue 0)) z
+      ((stripFibreJetField
+          (mixedStageCompatibleCoreSpatialFrameChange G φ axes (core u) (core u) C₀.frame C₁.frame
+            ⇑(C₀.tube.fullBoundedValue 0) ⇑(C₁.tube.fullBoundedValue 0))
+          z)
+        j) =
+    (mixedStageCompatibleCoreSpatialFrameChange G φ axes (core u) (core u) C₀.frame C₁.frame
+        (⇑(C₀.tube.fullBoundedValue 0)) (⇑(C₁.tube.fullBoundedValue 0)) z)
+      (C₀.tube.shiftedPairFirstJet A (⇑(C₀.tube.fullBoundedValue 0)) z j)
+⊢ spatialCoefficientFirstJet (mixedStageCompatibleCoreSpatialPrincipal G φ axes (core u) A.complexStructure)
+      (mixedStageCompatibleCoreSpatialZerothResidual G φ axes (core u) A.complexStructure) (C₁.background z) 0 0
+      ((stripFibreJetField
+          (mixedStageCompatibleCoreSpatialFrameChange G φ axes (core u) (core u) C₀.frame C₁.frame
+            ⇑(C₀.tube.fullBoundedValue 0) ⇑(C₁.tube.fullBoundedValue 0))
+          z)
+        j) =
+    (mixedStageCompatibleCoreSpatialFrameChange G φ axes (core u) (core u) C₀.frame C₁.frame
+        (⇑(C₀.tube.fullBoundedValue 0)) (⇑(C₁.tube.fullBoundedValue 0)) z)
+      (spatialCoefficientFirstJet (mixedStageCompatibleCoreSpatialPrincipal G φ axes (core u) A.complexStructure)
+        (mixedStageCompatibleCoreSpatialZerothResidual G φ axes (core u) A.complexStructure) (C₀.background z) 0 0 j)
+error: JainFirst/Pairwise/NativeOrdinaryCentredDirectionalConjugacy.lean:166:61: Unknown identifier `hH`
+error: JainFirst/Pairwise/NativeOrdinaryCentredDirectionalConjugacy.lean:146:73: unsolved goals
+V E : Type
+inst✝² : Fintype V
+inst✝¹ : Fintype E
+inst✝ : DecidableEq E
+G : Graph V E
+φ : (v : V) → Fin 3 ≃ G.Incident v
+axes : Dart E → Vec3
+A : StripData (sphereProductForm (Dart E))
+stage : Finset E
+i o : mixedStageChord G A stage
+u : Strip A i o
+δ : ℝ
+C₀ C₁ : CompletedPhysicalSection G φ axes u δ
+a' : ℝ
+hCoeff₀ :
+  ∀ᵐ (z : ℝ × ℝ) ∂volume.restrict openStrip,
+    ∀
+      (j :
+        (Dart E → EuclideanSpace ℝ (Fin 2)) ×
+          (Dart E → EuclideanSpace ℝ (Fin 2)) × (Dart E → EuclideanSpace ℝ (Fin 2))),
+      (↑↑(sectionCoefficient C₀) z) j =
+        spatialCoefficientFirstJet (mixedStageCompatibleCoreSpatialPrincipal G φ axes (core u) A.complexStructure)
+          (mixedStageCompatibleCoreSpatialZerothResidual G φ axes (core u) A.complexStructure) (C₀.background z) 0 0 j
+hCoeff₁ :
+  ∀ᵐ (z : ℝ × ℝ) ∂volume.restrict openStrip,
+    ∀
+      (j :
+        (Dart E → EuclideanSpace ℝ (Fin 2)) ×
+          (Dart E → EuclideanSpace ℝ (Fin 2)) × (Dart E → EuclideanSpace ℝ (Fin 2))),
+      (↑↑(sectionCoefficient C₁) z) j =
+        spatialCoefficientFirstJet (mixedStageCompatibleCoreSpatialPrincipal G φ axes (core u) A.complexStructure)
+          (mixedStageCompatibleCoreSpatialZerothResidual G φ axes (core u) A.complexStructure) (C₁.background z) 0 0 j
+z : ℝ × ℝ
+hC₀ :
+  ∀
+    (j :
+      (Dart E → EuclideanSpace ℝ (Fin 2)) × (Dart E → EuclideanSpace ℝ (Fin 2)) × (Dart E → EuclideanSpace ℝ (Fin 2))),
+    (↑↑(sectionCoefficient C₀) z) j =
+      spatialCoefficientFirstJet (mixedStageCompatibleCoreSpatialPrincipal G φ axes (core u) A.complexStructure)
+        (mixedStageCompatibleCoreSpatialZerothResidual G φ axes (core u) A.complexStructure) (C₀.background z) 0 0 j
+hC₁ :
+  ∀
+    (j :
+      (Dart E → EuclideanSpace ℝ (Fin 2)) × (Dart E → EuclideanSpace ℝ (Fin 2)) × (Dart E → EuclideanSpace ℝ (Fin 2))),
+    (↑↑(sectionCoefficient C₁) z) j =
+      spatialCoefficientFirstJet (mixedStageCompatibleCoreSpatialPrincipal G φ axes (core u) A.complexStructure)
+        (mixedStageCompatibleCoreSpatialZerothResidual G φ axes (core u) A.complexStructure) (C₁.background z) 0 0 j
+hD₀ :
+  ∀
+    (j :
+      (Dart E → EuclideanSpace ℝ (Fin 2)) × (Dart E → EuclideanSpace ℝ (Fin 2)) × (Dart E → EuclideanSpace ℝ (Fin 2))),
+    (↑↑(stripDirectionalSymbol (sectionCoefficient C₀) a') z) j = (↑↑(sectionCoefficient C₀) z) j - a' • j.1
+hD₁ :
+  ∀
+    (j :
+      (Dart E → EuclideanSpace ℝ (Fin 2)) × (Dart E → EuclideanSpace ℝ (Fin 2)) × (Dart E → EuclideanSpace ℝ (Fin 2))),
+    (↑↑(stripDirectionalSymbol (sectionCoefficient C₁) a') z) j = (↑↑(sectionCoefficient C₁) z) j - a' • j.1
+hz : z.2 ∈ Ioo 0 1
+j : (Dart E → EuclideanSpace ℝ (Fin 2)) × (Dart E → EuclideanSpace ℝ (Fin 2)) × (Dart E → EuclideanSpace ℝ (Fin 2))
+⊢ spatialCoefficientFirstJet (mixedStageCompatibleCoreSpatialPrincipal G φ axes (core u) A.complexStructure)
+        (mixedStageCompatibleCoreSpatialZerothResidual G φ axes (core u) A.complexStructure) (C₁.background z) 0 0
+        ((stripFibreJetField
+            (mixedStageCompatibleCoreSpatialFrameChange G φ axes (core u) (core u) C₀.frame C₁.frame
+              ⇑(C₀.tube.fullBoundedValue 0) ⇑(C₁.tube.fullBoundedValue 0))
+            z)
+          j) -
+      a' •
+        ((stripFibreJetField
+              (mixedStageCompatibleCoreSpatialFrameChange G φ axes (core u) (core u) C₀.frame C₁.frame
+                ⇑(C₀.tube.fullBoundedValue 0) ⇑(C₁.tube.fullBoundedValue 0))
+              z)
+            j).1 =
+    (mixedStageCompatibleCoreSpatialFrameChange G φ axes (core u) (core u) C₀.frame C₁.frame
+        (⇑(C₀.tube.fullBoundedValue 0)) (⇑(C₁.tube.fullBoundedValue 0)) z)
+      (spatialCoefficientFirstJet (mixedStageCompatibleCoreSpatialPrincipal G φ axes (core u) A.complexStructure)
+          (mixedStageCompatibleCoreSpatialZerothResidual G φ axes (core u) A.complexStructure) (C₀.background z) 0 0 j -
+        a' • j.1)
+error: JainFirst/Pairwise/NativeOrdinaryCentredDirectionalConjugacy.lean:196:73: Unknown identifier `hH`
+error: JainFirst/Pairwise/NativeOrdinaryCentredDirectionalConjugacy.lean:200:8: Function expected at
+  hz
+but this term has type
+  z ∈ ?m.703
+
+Note: Expected a function because this term is being applied to the argument
+  j
+error: JainFirst/Pairwise/NativeOrdinaryCentredDirectionalConjugacy.lean:211:79: Unknown identifier `hH`
+error: JainFirst/Pairwise/NativeOrdinaryCentredDirectionalConjugacy.lean:211:9: Tactic `rcases` failed: `x✝ : ?m.259` is not an inductive datatype
+✔ [19439/19449] Built JainFirst.Unconditional.StageGluing.RightInverse.Retained.Exterior.Models (107s)
+✔ [19441/19449] Built JainFirst.Pairwise.NativeOrdinaryCertifiedReference (110s)
+✔ [19443/19449] Built JainFirst.Unconditional.StageGluing.RightInverse.Retained.Exterior.Onto (8.1s)
+✔ [19445/19449] Built JainFirst.Unconditional.StageGluing.RightInverse.Retained.Exterior.Directional (9.2s)
+Some required targets logged failures:
+- JainFirst.Pairwise.NativeOrdinaryCentredDirectionalConjugacy
+error: build failed

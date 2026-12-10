@@ -1,0 +1,13 @@
+# Original failed original ordinary directional validation: 48610611141, attempt 1
+
+This documentation ledger preserves the completed hosted failure for proof `46732eceae402a6364cb09c32ba4ed234785f704` and orchestration `9cc0b8fdc336ef2f1fb9dfcfda75a444b07fcf88`. The incremental build failed after 176.972 seconds. No scoped fresh receipt or fresh audit was produced; the continuation sliced-inverse action remains Open.
+
+The original decoded full job log is preserved in ordered literal UTF-8 parts under `full-job-log/`. Concatenating the manifest's parts without separators reconstructs exactly 170,367 bytes with SHA256 `8021e42c5a738e46c25d1d188174b2e8a5e39f143952fb90a965a48f1a83806c`. Every part is below 40,000 bytes and follows original line boundaries.
+
+All 13 original text members from readable artifact 16437032123 are preserved under `readable/`. The original ZIP is 23,978 bytes with SHA256 `cb26109bab81ef127ee39b6c5b9ab92f491c121e80e8f33bfeffb01feb8eb4b5`. Its complete canonical member inventory, UTF-8 content, and all 12 original indexed byte/hash records were independently verified after download. The original printed index and three compiler records also match the separately recovered original job-log payloads byte-for-byte. All 9 input members match the full immutable public source/configuration/manifest files. The binary ZIP is retained in the local evidence workspace; it is not included in this text-only Git publication.
+
+Terminal run/job/artifact responses and the small-artifact object are original decoded GitHub API text. `workflow.yml` is the exact immutable public orchestration workflow. `RECOVERY.json`, `PUBLICATION.json`, `materialization-verification.json`, `public-input-binding.json`, and the log-part manifest are derived inspection/publication records, not producer receipts. No large progress archive or imported compiler binary was downloaded, independently rehashed or replayed for this review.
+
+The sole failed owner is `NativeOrdinaryCentredDirectionalConjugacy`. Its original diagnostics report unknown `hH` at lines 130, 166, 196 and 211, accompanied by the complete unsolved-goal and elaboration contexts. `NativeOrdinaryCentredFrameMaps` and `NativeOrdinaryCertifiedReference` compiled incrementally, along with four Exterior dependency modules. This ledger records the actual failure and does not prescribe or certify a source repair.
+
+This commit changes documentation only. It alters no production proof, workflow, control, source manifest, compiler option or 5-root fresh validation scope and does not count incremental progress as acceptance.

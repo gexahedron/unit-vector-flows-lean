@@ -66,6 +66,8 @@ local notation "ξ₁" => C₁.tube.fullBoundedValue 0
 local notation "M₀₁" => mixedStageCompatibleCoreSpatialFrameChange G φ axes (core u) (core u)
   C₀.frame C₁.frame ξ₀ ξ₁
 
+include hH
+
 /-- Exact covariance of all raw derivative slots at the two original
 centres. Both residual-zero facts follow from the original strip equation. -/
 theorem centredOrdinary_coefficientFirstJet_intertwines

@@ -49,6 +49,8 @@ variable {V E : Type} [Fintype V] [Fintype E] [DecidableEq E]
   (hH : (P.data stage).hamiltonian = (mixedStageRoundData axes).hamiltonian)
   (C : CompletedPhysicalSection G φ axes u δ)
 
+include hw hs hH
+
 /-- Every allowed directional operator of the literal original section
 is Fredholm. No tail certificate of its already selected frame is needed. -/
 theorem isFredholm_originalOrdinary_directional (a' : ℝ) (ha' : |a'| ≤ δ) :
