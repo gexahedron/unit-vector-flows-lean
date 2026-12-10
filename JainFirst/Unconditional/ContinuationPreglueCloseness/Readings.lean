@@ -30,6 +30,30 @@ local notation "Square" => (ChordInterval × ChordInterval)
 
 variable {M : Type} [MetricSpace M]
 
+/-- The original physical normalization controls the signed negative
+centre without changing the selected neck sequence. -/
+theorem negative_neck_error_of_abs_length_error
+    (a R : ℕ → ℝ) (ha : Tendsto a atTop atBot)
+    (hNormalized : Tendsto (fun n ↦ R n - |a n|) atTop (𝓝 0)) :
+    Tendsto (fun n ↦ a n + R n) atTop (𝓝 0) := by
+  refine hNormalized.congr' ?_
+  filter_upwards [ha.eventually (eventually_le_atBot (0 : ℝ))] with n hn
+  rw [abs_of_nonpos hn]
+  ring
+
+/-- The same original physical normalization controls the signed
+positive centre, with precisely the upstream `R - |a|` error. -/
+theorem positive_neck_error_of_abs_length_error
+    (a R : ℕ → ℝ) (ha : Tendsto a atTop atTop)
+    (hNormalized : Tendsto (fun n ↦ R n - |a n|) atTop (𝓝 0)) :
+    Tendsto (fun n ↦ a n - R n) atTop (𝓝 0) := by
+  have hNeg : Tendsto (fun n ↦ -(R n - |a n|)) atTop (𝓝 0) := by
+    simpa only [neg_zero] using hNormalized.neg
+  refine hNeg.congr' ?_
+  filter_upwards [ha.eventually (eventually_ge_atTop (0 : ℝ))] with n hn
+  rw [abs_of_nonneg hn]
+  ring
+
 /-- Compact readings are stable under a change of centre tending to zero.
 The original compactified source maps and the full limiting map are kept. -/
 theorem compactReading_of_centres_sub_tendsto_zero

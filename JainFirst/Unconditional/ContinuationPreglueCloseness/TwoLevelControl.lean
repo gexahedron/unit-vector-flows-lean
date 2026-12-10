@@ -61,7 +61,8 @@ theorem negative_complementary_control
   have hmono : ∀ n, Monotone (fun i ↦ c i n) := by
     intro n i j hij
     by_cases h : i = j
-    · simpa only [h]
+    · subst j
+      exact le_rfl
     have hi : i = 0 := by omega
     have hj : j = 1 := by omega
     subst i
@@ -150,7 +151,8 @@ theorem positive_complementary_control
   have hmono : ∀ n, Monotone (fun i ↦ c i n) := by
     intro n i j hij
     by_cases h : i = j
-    · simpa only [h]
+    · subst j
+      exact le_rfl
     have hi : i = 0 := by omega
     have hj : j = 1 := by omega
     subst i

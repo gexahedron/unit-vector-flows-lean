@@ -13,6 +13,9 @@ public import JainFirst.Unconditional.ContinuationPreglueCloseness.NativeConfine
 public import JainFirst.Unconditional.ContinuationPreglueCloseness.CompactControl
 public import JainFirst.Unconditional.ContinuationPreglueCloseness.MovingControl
 public import JainFirst.Unconditional.ContinuationPreglueCloseness.PaperControl
+public import JainFirst.Unconditional.ContinuationPreglueCloseness.NativeProperty
+public import JainFirst.Unconditional.ContinuationPreglueCloseness.Paper
+public import JainFirst.Unconditional.ContinuationPreglueCloseness.OriginalConvergence
 import all JainFirst.Unconditional.ContinuationPreglueCloseness.EnergyExhaustion
 import all JainFirst.Unconditional.ContinuationPreglueCloseness.NativeResidual
 import all JainFirst.Unconditional.ContinuationPreglueCloseness.Readings
@@ -26,12 +29,15 @@ import all JainFirst.Unconditional.ContinuationPreglueCloseness.NativeConfinemen
 import all JainFirst.Unconditional.ContinuationPreglueCloseness.CompactControl
 import all JainFirst.Unconditional.ContinuationPreglueCloseness.MovingControl
 import all JainFirst.Unconditional.ContinuationPreglueCloseness.PaperControl
+import all JainFirst.Unconditional.ContinuationPreglueCloseness.NativeProperty
+import all JainFirst.Unconditional.ContinuationPreglueCloseness.Paper
+import all JainFirst.Unconditional.ContinuationPreglueCloseness.OriginalConvergence
 import Lean
 
 /-! Exhaustive actual-origin, complete-public-type, contract-definition and
 recursive Std3 audit. Every implementation origin, including private and
 generated declarations, is inspected. All required public heads retain their
-complete elaborated types; all four contract definitions have their full bodies
+complete elaborated types; all eight contract definitions have their full bodies
 printed. Independent original-contract and executable-evidence acceptance remain
 necessary. -/
 
@@ -54,7 +60,10 @@ run_cmd do
     `JainFirst.Unconditional.ContinuationPreglueCloseness.NativeConfinement,
     `JainFirst.Unconditional.ContinuationPreglueCloseness.CompactControl,
     `JainFirst.Unconditional.ContinuationPreglueCloseness.MovingControl,
-    `JainFirst.Unconditional.ContinuationPreglueCloseness.PaperControl]
+    `JainFirst.Unconditional.ContinuationPreglueCloseness.PaperControl,
+    `JainFirst.Unconditional.ContinuationPreglueCloseness.NativeProperty,
+    `JainFirst.Unconditional.ContinuationPreglueCloseness.Paper,
+    `JainFirst.Unconditional.ContinuationPreglueCloseness.OriginalConvergence]
   let required : Array (Name × Name × String) := #[
     (`JainFirst.Unconditional.ContinuationPreglueCloseness.densityExhaustion_residualWindowMass, `JainFirst.Unconditional.ContinuationPreglueCloseness.EnergyExhaustion, "theorem"),
     (`JainFirst.Unconditional.ContinuationPreglueCloseness.native_densityExhaustion_residualWindowMass, `JainFirst.Unconditional.ContinuationPreglueCloseness.NativeResidual, "theorem"),
@@ -63,6 +72,8 @@ run_cmd do
     (`JainFirst.Unconditional.ContinuationPreglueCloseness.compactReading_of_centres_sub_tendsto_zero, `JainFirst.Unconditional.ContinuationPreglueCloseness.Readings, "theorem"),
     (`JainFirst.Unconditional.ContinuationPreglueCloseness.compactReading_negative_neck, `JainFirst.Unconditional.ContinuationPreglueCloseness.Readings, "theorem"),
     (`JainFirst.Unconditional.ContinuationPreglueCloseness.compactReading_positive_neck, `JainFirst.Unconditional.ContinuationPreglueCloseness.Readings, "theorem"),
+    (`JainFirst.Unconditional.ContinuationPreglueCloseness.negative_neck_error_of_abs_length_error, `JainFirst.Unconditional.ContinuationPreglueCloseness.Readings, "theorem"),
+    (`JainFirst.Unconditional.ContinuationPreglueCloseness.positive_neck_error_of_abs_length_error, `JainFirst.Unconditional.ContinuationPreglueCloseness.Readings, "theorem"),
     (`JainFirst.Unconditional.ContinuationPreglueCloseness.negative_complementary_control, `JainFirst.Unconditional.ContinuationPreglueCloseness.TwoLevelControl, "theorem"),
     (`JainFirst.Unconditional.ContinuationPreglueCloseness.positive_complementary_control, `JainFirst.Unconditional.ContinuationPreglueCloseness.TwoLevelControl, "theorem"),
     (`JainFirst.Unconditional.ContinuationPreglueCloseness.compactReading_tendsto_slice, `JainFirst.Unconditional.ContinuationPreglueCloseness.NativeControl, "theorem"),
@@ -87,14 +98,26 @@ run_cmd do
     (`JainFirst.Unconditional.ContinuationPreglueCloseness.MovingBreakingConfinement, `JainFirst.Unconditional.ContinuationPreglueCloseness.MovingControl, "definition"),
     (`JainFirst.Unconditional.ContinuationPreglueCloseness.movingBreakingConfinement, `JainFirst.Unconditional.ContinuationPreglueCloseness.MovingControl, "theorem"),
     (`JainFirst.Unconditional.ContinuationPreglueCloseness.PaperBreakingConfinement, `JainFirst.Unconditional.ContinuationPreglueCloseness.PaperControl, "definition"),
-    (`JainFirst.Unconditional.ContinuationPreglueCloseness.paperBreakingConfinement, `JainFirst.Unconditional.ContinuationPreglueCloseness.PaperControl, "theorem")]
-  unless owners.size == 13 && required.size == 32 do
+    (`JainFirst.Unconditional.ContinuationPreglueCloseness.paperBreakingConfinement, `JainFirst.Unconditional.ContinuationPreglueCloseness.PaperControl, "theorem"),
+    (`JainFirst.Unconditional.ContinuationPreglueCloseness.NativeBreakingPreglueCloseness, `JainFirst.Unconditional.ContinuationPreglueCloseness.NativeProperty, "definition"),
+    (`JainFirst.Unconditional.ContinuationPreglueCloseness.nativeBreakingPreglueCloseness_of_confinement, `JainFirst.Unconditional.ContinuationPreglueCloseness.NativeProperty, "theorem"),
+    (`JainFirst.Unconditional.ContinuationPreglueCloseness.CompactBreakingPreglueCloseness, `JainFirst.Unconditional.ContinuationPreglueCloseness.Paper, "definition"),
+    (`JainFirst.Unconditional.ContinuationPreglueCloseness.MovingBreakingPreglueCloseness, `JainFirst.Unconditional.ContinuationPreglueCloseness.Paper, "definition"),
+    (`JainFirst.Unconditional.ContinuationPreglueCloseness.PaperBreakingPreglueCloseness, `JainFirst.Unconditional.ContinuationPreglueCloseness.Paper, "definition"),
+    (`JainFirst.Unconditional.ContinuationPreglueCloseness.paperBreakingPreglueCloseness, `JainFirst.Unconditional.ContinuationPreglueCloseness.Paper, "theorem"),
+    (`JainFirst.Unconditional.ContinuationPreglueCloseness.negativeConverges_preglue_closeness, `JainFirst.Unconditional.ContinuationPreglueCloseness.OriginalConvergence, "theorem"),
+    (`JainFirst.Unconditional.ContinuationPreglueCloseness.positiveConverges_preglue_closeness, `JainFirst.Unconditional.ContinuationPreglueCloseness.OriginalConvergence, "theorem")]
+  unless owners.size == 16 && required.size == 42 do
     throwError "Continuation preglue-closeness implementation/public-head inventory changed"
   let contractDefinitions : Array Name := #[
     `JainFirst.Unconditional.ContinuationPreglueCloseness.NativeBreakingConfinement,
     `JainFirst.Unconditional.ContinuationPreglueCloseness.CompactBreakingConfinement,
     `JainFirst.Unconditional.ContinuationPreglueCloseness.MovingBreakingConfinement,
-    `JainFirst.Unconditional.ContinuationPreglueCloseness.PaperBreakingConfinement]
+    `JainFirst.Unconditional.ContinuationPreglueCloseness.PaperBreakingConfinement,
+    `JainFirst.Unconditional.ContinuationPreglueCloseness.NativeBreakingPreglueCloseness,
+    `JainFirst.Unconditional.ContinuationPreglueCloseness.CompactBreakingPreglueCloseness,
+    `JainFirst.Unconditional.ContinuationPreglueCloseness.MovingBreakingPreglueCloseness,
+    `JainFirst.Unconditional.ContinuationPreglueCloseness.PaperBreakingPreglueCloseness]
   for contractName in contractDefinitions do
     unless required.any (fun row ↦ row.1 == contractName && row.2.2 == "definition") do
       throwError m!"Continuation preglue-closeness contract definition is absent from required inventory: {contractName}"
