@@ -23,6 +23,8 @@ namespace JainFirst.Pairwise.NativeCylindricalSelectedComparison
 
 open Floer Floer.V4 NativeInterface.V2 Unconditional.ContinuationEndJets
 
+open JainFirst.Pairwise.NativeRelativeContinuationMoving
+
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 3200000
