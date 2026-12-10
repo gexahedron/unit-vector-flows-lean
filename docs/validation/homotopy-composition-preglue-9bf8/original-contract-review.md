@@ -8,14 +8,21 @@ the generic splice and native moving-boundary adapter.
 Original action: `continuation-homotopies--composition-preglue`, inspected at
 main `9be8d8d1fdd271c2bebccd57bb9890de8c01b5ec`.
 
+Reviewed implementation commit: `73f874885a10954436585eee52cbc5dc3c902550`
+(PR #246). All four implementation files at this commit were independently
+retrieved. Generic and Tracks are unchanged; Selected and Main differ from
+the previously reviewed blobs only by explicit qualification of
+`JainFirst.Analysis.HilbertParameters` and removal of an unused `omit` line.
+An exact text comparison verified those changes.
+
 This document records a **source-level mathematical review only** of the
-Generic, Tracks, and Selected modules listed below.
+Generic, Tracks, Selected, and Main modules listed below.
 A local SHA256 observation before the workspace disconnected was
 `0b2fd89a036cd630419c3c107a6d1acfe2807dbad1ee585c3fc036ddc656c5fb`.
 The reviewed construction was mathematically acceptable for its generic
-contract. Compiler execution, expanded declaration types, an axiom audit,
-the complete-carrier uniform construction, and completion of the blueprint
-action have not been certified by this review.
+contract. Fresh exact-source compiler execution, expanded declaration types,
+exhaustive origin/axiom acceptance, and completion of the blueprint action
+have not been certified by this review.
 
 ### Workspace interruption and preservation
 
@@ -41,10 +48,13 @@ read in full after reconstruction:
 | --- | --- | --- |
 | `Generic.lean` | `0f39ec88113450d4bb8c850d68e0d62434c2cf8d` | Accepted for the generic physical-map contract. |
 | `Tracks.lean` | `c23d261017cb609453cc64f03f8764da2a04f17c` | Accepted: all seven original track identities are proved. |
-| `Selected.lean` | `87b038561010d0a273fdcc1aba8aa6a0267328c0` | Accepted: actual selected native pair construction and all-stage moving adapter. |
+| `Selected.lean` | `c803f930dda196c16e3e99ba7775671ff84002ca` | Accepted: actual selected native pair construction and all-stage moving adapter. |
+| `Main.lean` | `9edf6632b9e179f4c0dad4b031fcd2e334cfaca6` | Accepted: complete finite-carrier uniform threshold and same-map relative residual. |
 
 These are mathematical source reviews, not Lean compilation receipts.
-The reviewer did not author these three implementation modules.
+The reviewer did not author these four implementation modules. The reviewer
+suggested the elementary endpoint simplification used to apply the existing
+chord-finiteness theorems; it introduces no new analytic theorem.
 
 ## Original mathematical requirement
 
@@ -131,10 +141,53 @@ The stronger exterior formulas remain available through its `generic`
 field. `exists_selectedPreglueAt` proves this for each original native
 matched pair for every sufficiently large neck.
 
-The native pointwise theorem is therefore mathematically faithful to its
-stated scope. The complete finite-carrier theorem with a common threshold
-remains to be reviewed; the pointwise theorem alone does not close the
-original action. No original fixed-state index is computed or inferred.
+The native pointwise theorem is mathematically faithful to its stated scope.
+No original fixed-state index is computed or inferred.
+
+## Complete-carrier and uniform-threshold findings
+
+The reviewed Main source defines `FullZeroIndexPairs` as the dependent sum
+over every full outer chord `x`, every full outer chord `y`, every full
+middle chord `z`, and the product of the complete two native zero-index
+fibres. It is not a finite sample. `fullZeroIndexPair` forgets only the two
+index-equality proofs and retains the identical chord and component maps.
+
+`middleChords_finite` and `outerChords_finite` derive the two complete
+chord finiteness statements from the original retained-data theorems,
+using only the exact endpoint profile and fixed upper-brane support
+identities. Both directions and the empty proper stage are included.
+There is no new chord-finiteness hypothesis.
+
+`fullZeroIndexPairs_finite` assumes only the finiteness of the two complete
+zero-index continuation fibres, exactly the original finite-counts input,
+and assembles the finite dependent sum and product. `exists_uniformSelectedPreglues`
+takes an upper bound of the finite range of pointwise thresholds and then
+its maximum with two. Thus one threshold precedes every pair in the
+complete carrier and every admitted neck. It even works simultaneously
+over all full outer endpoint pairs for the displayed selected problem.
+
+The index functions are universally quantified and are not inspected by
+the construction. Consequently the theorem applies to the actual retained
+state indices at their original weight without modifying that weight or
+claiming an index-identification theorem. The supplied finiteness premises
+must be instantiated for those actual indices; they are not proved here.
+
+`selectedPreglue_relative_residual` applies the existing literal
+`translatedData_residual` identity to the very same preglue. The relative
+addition changes only the equation's residual by the existing relative
+Hamiltonian direction term. The theorem does not replace the two selected
+components or assert that the preglue has zero residual.
+
+### Mathematical source conclusion
+
+The four reviewed source modules establish a faithful candidate for the
+entire original composition-preglue action, conditional on its original
+finite-counts input. No missing target property is hidden as an additional
+hypothesis, no component or datum is reselected, and no manuscript
+amendment is indicated. This conclusion is **source-level acceptance**.
+The blueprint action must not be promoted solely on this report; compiler,
+expanded-type, exhaustive-origin/axiom, and executable-evidence acceptance
+remain required.
 
 ## Native adapter acceptance requirements
 
@@ -196,8 +249,6 @@ this preglue.
 
 ## Pending acceptance evidence
 
-- Complete-carrier uniform-threshold source review (Main module).
-- A final immutable commit tying all reviewed source blobs together.
 - Fresh checks of every owned implementation and audit root.
 - Complete expanded public declaration types, actual-origin inventory, and
   recursive axiom audit including private/generated declarations.

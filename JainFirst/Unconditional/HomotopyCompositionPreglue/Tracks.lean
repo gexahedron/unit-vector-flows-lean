@@ -42,18 +42,21 @@ local notation "Track" => movingLowerTrack G edge hRef upper hUpper W a
 local notation "RoundTrack" =>
   NativeRelativeContinuationMoving.lowerTrack G edge hRef upper hUpper W a
 
+omit [Fintype V] in
 /-- The literal original comparison track is constant on its negative collar. -/
 theorem movingTrack_nonpos (forward : Bool) {s : ℝ} (hs : s ≤ 0) :
     Track forward (stripParameter s) = Track forward chordStart := by
   unfold movingLowerTrack movingProfile
   rw [movingBoundaryClock_nonpos forward hs, movingBoundaryClock_chordStart]
 
+omit [Fintype V] in
 /-- The literal original comparison track is constant on its positive collar. -/
 theorem movingTrack_one_le (forward : Bool) {s : ℝ} (hs : 1 ≤ s) :
     Track forward (stripParameter s) = Track forward chordFinish := by
   unfold movingLowerTrack movingProfile
   rw [movingBoundaryClock_one_le forward hs, movingBoundaryClock_chordFinish]
 
+omit [Fintype V] in
 /-- The two comparison tracks meet at the same original middle brane. -/
 theorem movingTrack_opposite_start (forward : Bool) :
     Track (!forward) chordStart = Track forward chordFinish := by
@@ -61,6 +64,7 @@ theorem movingTrack_opposite_start (forward : Bool) :
   rw [movingBoundaryClock_chordStart, movingBoundaryClock_chordFinish]
   cases forward <;> rfl
 
+omit [Fintype V] in
 /-- Reversing the comparison returns to the original outer lower brane. -/
 theorem movingTrack_opposite_finish (forward : Bool) :
     Track (!forward) chordFinish = Track forward chordStart := by
@@ -68,6 +72,7 @@ theorem movingTrack_opposite_finish (forward : Bool) :
   rw [movingBoundaryClock_chordFinish, movingBoundaryClock_chordStart]
   cases forward <;> rfl
 
+omit [Fintype V] in
 /-- Every exact track clause needed by the literal composition splice is
 proved for the original round trip, in both comparison directions. -/
 theorem movingCompositionTracks (forward : Bool) {τ : ℝ} (hτ : 2 ≤ τ) :
