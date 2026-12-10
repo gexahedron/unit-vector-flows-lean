@@ -5,9 +5,12 @@ on:
     branches: [codex/pr262-bounded-check-20261210-codex]
     paths:
       - '.github/workflows/identity-face-check-969b.yml'
+      - '.github/scripts/identity-face-batch.py'
+      - '.github/scripts/identity-face-batch-rules.py'
       - '.github/scripts/identity-face-check-969b.py'
       - '.github/scripts/identity-face-restore-969b.py'
-      - 'ci/cache-transport/identity-face-969b.json'
+      - 'ci/cache-transport/identity-face-batch-policy.json'
+      # Deliberately omit identity-face-969b.json: control-only pushes feed this job.
   workflow_dispatch:
 
 permissions:
@@ -23,8 +26,11 @@ jobs:
     if: github.repository == 'gexahedron/unit-vector-flows-lean' && github.ref == 'refs/heads/codex/pr262-bounded-check-20261210-codex'
     runs-on: ubuntu-24.04
     timeout-minutes: 150
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PYTHONDONTWRITEBYTECODE: '1'
     steps:
-      - name: Check out the exact helper
+      - name: Check out the exact initial helper
         uses: actions/checkout@v4
         with:
           ref: ${{ github.sha }}
@@ -32,24 +38,15 @@ jobs:
           persist-credentials: false
           sparse-checkout: |
             .github/scripts
+            .github/workflows
             ci/cache-transport
-      - name: Resolve the immutable proof snapshot
-        id: source
-        run: |
-          python3 - <<'PY'
-          import json, os, re
-          from pathlib import Path
-          control = json.loads(Path('helper/ci/cache-transport/identity-face-969b.json').read_text())
-          sha = control['source_commit']
-          if not re.fullmatch(r'[0-9a-f]{40}', sha):
-              raise SystemExit('Exact full proof SHA required')
-          with open(os.environ['GITHUB_OUTPUT'], 'a') as output:
-              output.write('sha=' + sha + '\n')
-          PY
-      - name: Check out the exact proof source
+      - name: Bind initial code and immutable proof
+        id: initial
+        run: python3 -u helper/.github/scripts/identity-face-batch.py init
+      - name: Check out the initial immutable proof
         uses: actions/checkout@v4
         with:
-          ref: ${{ steps.source.outputs.sha }}
+          ref: ${{ steps.initial.outputs.source }}
           path: source
           persist-credentials: false
           sparse-checkout: |
@@ -70,76 +67,131 @@ jobs:
           tar --zstd -xf "$identity_compiler_root/lean.tar.zst" -C "$identity_compiler_root"
           rm "$identity_compiler_root/lean.tar.zst"
           echo "$identity_compiler_root/lean-4.36.0-linux/bin" >> "$GITHUB_PATH"
-      - name: Authenticate and restore the V2 dependency checkpoint
-        id: restore
-        env:
-          GH_TOKEN: ${{ github.token }}
-          PYTHONDONTWRITEBYTECODE: '1'
-        run: python3 -u helper/.github/scripts/identity-face-restore-969b.py
-      - name: Qualify import boundaries and check the owned proof
-        id: proof
-        if: steps.restore.outcome == 'success'
+      - name: Restore authenticated V2 donor exactly once
+        id: bootstrap
         continue-on-error: true
-        env:
-          PYTHONDONTWRITEBYTECODE: '1'
-        run: python3 -u helper/.github/scripts/identity-face-check-969b.py
-      - name: Preserve complete compiler evidence immediately
+        run: python3 -u helper/.github/scripts/identity-face-batch.py bootstrap
+      - name: Preserve bootstrap provenance immediately
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: identity-face-969b-evidence-${{ github.run_id }}-${{ github.run_attempt }}
+          name: identity-face-batch-bootstrap-${{ github.run_id }}-${{ github.run_attempt }}
           path: |
-            helper/ci/cache-transport/identity-face-969b.json
-            identity-face-969b/proof-evidence/*.json
-            identity-face-969b/proof-evidence/*.log
-            identity-face-969b/proof-evidence/plans/*.json
-            identity-face-969b/proof-evidence/probes/*.log
-            identity-face-969b/proof-evidence/logs/*.log
-            identity-face-969b/proof-evidence/state/*.json
-            identity-face-969b/proof-evidence/state/runs/*/*.json
-            identity-face-969b/proof-evidence/state/runs/*/logs/*.log
-            identity-face-969b/proof-evidence/state/runs/*/strict/JainFirst/Unconditional/ContinuationIdentityFace/*
-            identity-face-969b/donor.json
-            identity-face-969b/donor-progress-validation.json
-            identity-face-969b/donor-progress-evidence.zip
-            identity-face-969b/donor-progress-status.zip
-            identity-face-969b/donor-checkpoint.json
-            identity-face-969b/restore-ready.json
-            identity-face-969b/failure.json
+            batch-evidence/bootstrap/
+            batch-evidence/initial-binding.json
+            batch-evidence/batch-state.json
           retention-days: 14
-          compression-level: 6
           if-no-files-found: warn
-      - name: Preserve native progress with the unchanged common writer
-        id: checkpoint
-        if: ${{ always() && steps.restore.outcome == 'success' }}
+      - name: Run unchanged proof checks in round 1
+        id: round1
+        if: ${{ always() && steps.bootstrap.outputs.prepared == 'true' }}
         continue-on-error: true
-        env:
-          PYTHONDONTWRITEBYTECODE: '1'
-        run: python3 -u helper/.github/scripts/identity-face-check-969b.py --pack-only
-      - name: Upload the common checkpoint
-        if: ${{ always() && hashFiles('identity-face-969b/checkpoint/checkpoint.sha256') != '' }}
+        run: python3 -u helper/.github/scripts/identity-face-batch.py round --number 1
+      - name: Publish complete compact round 1 diagnostics immediately
+        if: ${{ always() && steps.bootstrap.outputs.prepared == 'true' }}
         uses: actions/upload-artifact@v4
         with:
-          name: identity-face-969b-checkpoint-${{ github.run_id }}-${{ github.run_attempt }}
+          name: identity-face-batch-${{ github.run_id }}-${{ github.run_attempt }}-round-01
+          path: batch-evidence/round-01/
+          retention-days: 14
+          compression-level: 6
+          if-no-files-found: error
+      - name: Wait for bounded round 2 data update
+        id: prepare2
+        if: ${{ always() && steps.bootstrap.outputs.ready == 'true' }}
+        continue-on-error: true
+        run: python3 -u helper/.github/scripts/identity-face-batch.py next --number 2
+      - name: Run unchanged proof checks in round 2
+        id: round2
+        if: ${{ always() && steps.prepare2.outputs.prepared == 'true' }}
+        continue-on-error: true
+        run: python3 -u helper/.github/scripts/identity-face-batch.py round --number 2
+      - name: Publish complete compact round 2 diagnostics immediately
+        if: ${{ always() && steps.prepare2.outputs.prepared == 'true' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: identity-face-batch-${{ github.run_id }}-${{ github.run_attempt }}-round-02
+          path: batch-evidence/round-02/
+          retention-days: 14
+          compression-level: 6
+          if-no-files-found: error
+      - name: Wait for bounded round 3 data update
+        id: prepare3
+        if: ${{ always() && steps.bootstrap.outputs.ready == 'true' }}
+        continue-on-error: true
+        run: python3 -u helper/.github/scripts/identity-face-batch.py next --number 3
+      - name: Run unchanged proof checks in round 3
+        id: round3
+        if: ${{ always() && steps.prepare3.outputs.prepared == 'true' }}
+        continue-on-error: true
+        run: python3 -u helper/.github/scripts/identity-face-batch.py round --number 3
+      - name: Publish complete compact round 3 diagnostics immediately
+        if: ${{ always() && steps.prepare3.outputs.prepared == 'true' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: identity-face-batch-${{ github.run_id }}-${{ github.run_attempt }}-round-03
+          path: batch-evidence/round-03/
+          retention-days: 14
+          compression-level: 6
+          if-no-files-found: error
+      - name: Wait for bounded round 4 data update
+        id: prepare4
+        if: ${{ always() && steps.bootstrap.outputs.ready == 'true' }}
+        continue-on-error: true
+        run: python3 -u helper/.github/scripts/identity-face-batch.py next --number 4
+      - name: Run unchanged proof checks in round 4
+        id: round4
+        if: ${{ always() && steps.prepare4.outputs.prepared == 'true' }}
+        continue-on-error: true
+        run: python3 -u helper/.github/scripts/identity-face-batch.py round --number 4
+      - name: Publish complete compact round 4 diagnostics immediately
+        if: ${{ always() && steps.prepare4.outputs.prepared == 'true' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: identity-face-batch-${{ github.run_id }}-${{ github.run_attempt }}-round-04
+          path: batch-evidence/round-04/
+          retention-days: 14
+          compression-level: 6
+          if-no-files-found: error
+      - name: Pack final native progress exactly once
+        id: finalpack
+        if: ${{ always() && steps.bootstrap.outputs.ready == 'true' }}
+        continue-on-error: true
+        run: python3 -u helper/.github/scripts/identity-face-batch.py pack
+      - name: Upload final common checkpoint
+        if: ${{ always() && steps.finalpack.outputs.packed == 'true' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: identity-face-batch-checkpoint-${{ github.run_id }}-${{ github.run_attempt }}
           path: |
-            identity-face-969b/checkpoint/checkpoint.tar.gz
-            identity-face-969b/checkpoint/checkpoint.sha256
+            ${{ steps.finalpack.outputs.checkpoint }}/checkpoint.tar.gz
+            ${{ steps.finalpack.outputs.checkpoint }}/checkpoint.sha256
           retention-days: 14
           compression-level: 0
           if-no-files-found: error
-      - name: Preserve final checkpoint status
+      - name: Record final compiler outcome
+        if: always()
+        continue-on-error: true
+        run: python3 -u helper/.github/scripts/identity-face-batch.py finish
+      - name: Preserve final batch coordination and pack status
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: identity-face-969b-status-${{ github.run_id }}-${{ github.run_attempt }}
+          name: identity-face-batch-status-${{ github.run_id }}-${{ github.run_attempt }}
           path: |
-            identity-face-969b/proof-evidence/checkpoint-pack.json
-            identity-face-969b/proof-evidence/checkpoint-pack.log
-            identity-face-969b/proof-evidence/guard.json
-            identity-face-969b/proof-evidence/pack-preflight-error.json
+            batch-evidence/batch-state.json
+            batch-evidence/wait-*.json
+            batch-evidence/final-*
           retention-days: 14
           compression-level: 6
           if-no-files-found: warn
-      - name: Expose failed or blocked proof checks
-        if: steps.proof.outcome != 'success'
-        run: exit 1
+      - name: Expose failed or expired compiler result
+        if: always()
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          state = json.loads(Path('batch-evidence/batch-state.json').read_text())
+          if state.get('compiler_success_round') is None:
+              raise SystemExit(1)
+          PY
