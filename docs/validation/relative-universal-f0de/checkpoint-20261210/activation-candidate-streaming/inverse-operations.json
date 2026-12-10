@@ -1,0 +1,73 @@
+{
+  "schema": "relative-universal.audit-streaming-transform.v1",
+  "frozen_source_sha256": "78364013c4252d58ee1ebee6b1ff4db77972d42e2848c60cfae57f3f1fc58e02",
+  "approved_active_source_sha256": "9746a546954c4337877f5d029c5c2ad803b147cde1fecf239d8d55f186663a31",
+  "candidate_source_sha256": "53b7a65e2c204778993f4db1cde0d6a30547d60e28a9f1968fd4febe8ef609e1",
+  "operations": [
+    {
+      "label": "approved stderr emitter",
+      "before": "open Lean Elab Command\n\n",
+      "after": "open Lean Elab Command\n\n/-- Flush each complete record directly instead of retaining all large kernel\ntypes in the command's message log. The payloads and acceptance checks are\nunchanged; phase records identify a resource failure without granting acceptance. -/\nprivate def relativeUniversalAuditEmit (tag : String) (payload : Json) : CommandElabM Unit := do\n  liftIO do\n    let out ← IO.getStderr\n    out.putStrLn (\"RELATIVE_CONTINUATION_UNIVERSAL_\" ++ tag ++ \" \" ++ payload.compress)\n    out.flush\n\n"
+    },
+    {
+      "label": "approved preceding standalone output option",
+      "before": "run_cmd do\n",
+      "after": "-- This preceding command changes the runner's incoming capture option. Standard\n-- output is always buffered per command; uncaptured standard error reaches the\n-- unchanged strict checker's combined output log immediately.\nset_option stderrAsMessages false\n\nrun_cmd do\n"
+    },
+    {
+      "label": "approved inventory start phase",
+      "before": "  let namesByOrigin : Std.HashMap Name (Array Name) :=\n",
+      "after": "  relativeUniversalAuditEmit \"PHASE\" (Json.mkObj [(\"phase\", toJson \"inventory\")])\n  let namesByOrigin : Std.HashMap Name (Array Name) :=\n"
+    },
+    {
+      "label": "approved inventory complete phase",
+      "before": "        else buckets\n  for imp in env.imports do\n",
+      "after": "        else buckets\n  relativeUniversalAuditEmit \"PHASE\" (Json.mkObj [(\"phase\", toJson \"inventory_complete\")])\n  for imp in env.imports do\n"
+    },
+    {
+      "label": "approved recursive axioms phase",
+      "before": "      let axioms ← collectAxioms name\n",
+      "after": "      relativeUniversalAuditEmit \"PHASE\" (Json.mkObj [\n        (\"phase\", toJson \"axioms\"),\n        (\"module\", toJson owner.toString),\n        (\"name\", toJson name.toString)])\n      let axioms ← collectAxioms name\n"
+    },
+    {
+      "label": "approved required kernel type phase",
+      "before": "      let row := Json.mkObj [\n",
+      "after": "      if requiredNames.contains name then\n        relativeUniversalAuditEmit \"PHASE\" (Json.mkObj [\n          (\"phase\", toJson \"kernel_type\"),\n          (\"module\", toJson owner.toString),\n          (\"name\", toJson name.toString)])\n      let row := Json.mkObj [\n"
+    },
+    {
+      "label": "supplemental constructor type phase",
+      "before": "      throwError m!\"Relative continuation universal supplemental type is open: {name}\"\n    let row := Json.mkObj [\n",
+      "after": "      throwError m!\"Relative continuation universal supplemental type is open: {name}\"\n    relativeUniversalAuditEmit \"PHASE\" (Json.mkObj [\n      (\"phase\", toJson \"supplemental_type\"),\n      (\"module\", toJson owner.toString),\n      (\"name\", toJson name.toString)])\n    let row := Json.mkObj [\n"
+    },
+    {
+      "label": "literal definition body phase",
+      "before": "      throwError m!\"Relative continuation universal definition body is open: {name}\"\n    let row := Json.mkObj [\n",
+      "after": "      throwError m!\"Relative continuation universal definition body is open: {name}\"\n    relativeUniversalAuditEmit \"PHASE\" (Json.mkObj [\n      (\"phase\", toJson \"definition_body\"),\n      (\"module\", toJson owner.toString),\n      (\"name\", toJson name.toString)])\n    let row := Json.mkObj [\n"
+    },
+    {
+      "label": "stream complete AXIOMS payload",
+      "before": "      logInfo m!\"RELATIVE_CONTINUATION_UNIVERSAL_AXIOMS {row.compress}\"",
+      "after": "      relativeUniversalAuditEmit \"AXIOMS\" row"
+    },
+    {
+      "label": "stream complete ORIGIN payload",
+      "before": "    logInfo m!\"RELATIVE_CONTINUATION_UNIVERSAL_ORIGIN {originSummary.compress}\"",
+      "after": "    relativeUniversalAuditEmit \"ORIGIN\" originSummary"
+    },
+    {
+      "label": "stream complete SUPPLEMENTAL_TYPE payload",
+      "before": "    logInfo m!\"RELATIVE_CONTINUATION_UNIVERSAL_SUPPLEMENTAL_TYPE {row.compress}\"",
+      "after": "    relativeUniversalAuditEmit \"SUPPLEMENTAL_TYPE\" row"
+    },
+    {
+      "label": "stream complete DEFINITION_BODY payload",
+      "before": "    logInfo m!\"RELATIVE_CONTINUATION_UNIVERSAL_DEFINITION_BODY {row.compress}\"",
+      "after": "    relativeUniversalAuditEmit \"DEFINITION_BODY\" row"
+    },
+    {
+      "label": "stream complete SUMMARY payload",
+      "before": "  logInfo m!\"RELATIVE_CONTINUATION_UNIVERSAL_SUMMARY {summary.compress}\"",
+      "after": "  relativeUniversalAuditEmit \"SUMMARY\" summary"
+    }
+  ]
+}

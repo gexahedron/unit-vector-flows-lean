@@ -35,7 +35,7 @@ def base_bytes(path):
 def labels(path):
     pattern = r"\\newlabel\{([^{}]+)\}\{\{([^{}]*)\}\{(\d+)\}"
     return {name: {"number": number, "page": int(page)}
-            for name, number, page in re.findall(pattern, path.read_text())
+            for name, number, page in re.findall(pattern, path.read_text(errors="replace"))
             if not name.endswith("@cref")}
 
 def compile_tex(tex, directory):
@@ -44,7 +44,7 @@ def compile_tex(tex, directory):
                "-file-line-error", "-output-directory=" + str(directory), str(tex)]
     outputs = []
     for attempt in range(3):
-        result = subprocess.run(command, cwd=tex.parent, text=True, capture_output=True)
+        result = subprocess.run(command, cwd=tex.parent, text=True, errors="replace", capture_output=True)
         outputs.append(result.stdout)
         if result.returncode:
             print(result.stdout[-18000:])

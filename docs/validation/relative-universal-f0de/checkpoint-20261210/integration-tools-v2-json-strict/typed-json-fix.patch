@@ -1,0 +1,38 @@
+--- superseded-a2f13dfe
++++ typed-json-336c7a6d
+@@ -117,6 +117,16 @@
+ def count(x):
+     require(type(x) is int and x >= 0, "Audit counter is not a natural JSON integer")
+     return x
++
++def same_json(a, b):
++    """Compare JSON constructors literally, including Boolean versus number."""
++    if type(a) is not type(b):
++        return False
++    if type(a) is dict:
++        return set(a) == set(b) and all(same_json(a[k], b[k]) for k in a)
++    if type(a) is list:
++        return len(a) == len(b) and all(same_json(x, y) for x, y in zip(a, b))
++    return a == b
+ 
+ @dataclass(frozen=True, slots=True, eq=False)
+ class LiteralNode:
+@@ -423,7 +433,8 @@
+                             "Required head origin/kind/export mismatch")
+                     require(pending is not None and pending.expected_role == "required_type" and
+                             pending.owner == owner and pending.declaration == name and
+-                            obj["required_type"] == pending.root, "Type payload is not bound to this AXIOMS record")
++                            same_json(obj["required_type"], pending.root),
++                            "Type payload is not bound to this AXIOMS record")
+                     n = pending.number
+                     out = {"schema": SCHEMA, "tables": pending.raw_tables, "root": pending.root}
+                     (a.output / f"payload-{n:02d}.json").write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")) + "\n")
+@@ -459,7 +470,7 @@
+                         original[0]["kind"] == obj["kind"] and original[0]["private"] is False and
+                         original[0]["required_public"] is (not is_type),
+                         "Supplemental payload lacks its matching exhaustive AXIOMS record")
+-                require(pending.owner == owner and pending.declaration == name and obj[field] == pending.root,
++                require(pending.owner == owner and pending.declaration == name and same_json(obj[field], pending.root),
+                         "Supplemental payload is not bound to its exact output field")
+                 require(type(obj["level_parameters"]) is list and
+                         all(type(x) is str for x in obj["level_parameters"]),

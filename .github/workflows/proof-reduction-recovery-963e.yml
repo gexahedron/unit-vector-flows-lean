@@ -51,7 +51,7 @@ jobs:
           sudo apt-get install -y --no-install-recommends texlive-latex-extra texlive-fonts-extra texlive-science texlive-plain-generic
           python3 -m pip install pymupdf
       - name: Validate exact sources, apply bounded migration and run unchanged builder
-        run: python3 blueprint/evidence/proof-reduction-963e/validate_and_publish.py
+        run: python3 blueprint/evidence/proof-reduction-963e/integrate_and_publish.py
       - name: Preserve generated graph, source evidence and validation receipt
         if: always()
         uses: actions/upload-artifact@v4
@@ -60,6 +60,7 @@ jobs:
           path: |
             blueprint/evidence/proof-reduction-963e/
             blueprint/atomic/history/proof-reduction-963e-before.json
+            blueprint/atomic/history/proof-reduction-963e-main-before.json
             blueprint/milestones.json
             blueprint/math-references.json
             blueprint/index.html
