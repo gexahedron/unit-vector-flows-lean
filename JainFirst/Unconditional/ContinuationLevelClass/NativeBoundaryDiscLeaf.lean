@@ -25,7 +25,7 @@ open scoped ContDiff Manifold Topology
 
 namespace JainFirst.Unconditional.ContinuationLevelClass
 
-open Floer Floer.V4 Floer.StripCompactness ContinuationBubbles StableExtraction
+open Floer Floer.V4 StripCompactness ContinuationBubbles StableExtraction
 
 set_option autoImplicit false
 set_option Elab.async false

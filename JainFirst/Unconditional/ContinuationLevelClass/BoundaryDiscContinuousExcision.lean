@@ -36,7 +36,7 @@ open scoped ContDiff Manifold Topology
 
 namespace JainFirst.Unconditional.ContinuationLevelClass
 
-open Floer Floer.V4 Floer.StripCompactness StripPrism
+open Floer Floer.V4 StripCompactness StripPrism
 
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
