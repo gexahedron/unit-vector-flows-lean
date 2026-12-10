@@ -163,9 +163,23 @@ class GitHub:
                      "User-Agent": "jain-phase-artifact-verifier-0b33"})
         try:
             return self.opener.open(request, timeout=60)
-        except (urllib.error.URLError, OSError):
-            # Do not include an exception URL: redirects can contain signed credentials.
-            raise VerificationError("GitHub request failed; no URL or credentials are logged") from None
+        except (urllib.error.URLError, OSError) as error:
+            # Emit only fixed stage labels, a class name and a numeric HTTP status.
+            # Never include URLs, exception text, headers, tokens or response bodies.
+            endpoint = "/".join(route.split("/")[1:3])
+            stage = {
+                "actions/runs": "producer_run",
+                "actions/jobs": "producer_job",
+                "actions/artifacts": "producer_artifact",
+                "git/commits": "source_commit",
+                "git/trees": "source_tree",
+            }.get(endpoint, "source_compare" if route.startswith("/compare/") else "other")
+            if stage == "producer_artifact" and route.endswith("/zip"):
+                stage = "artifact_download"
+            status = error.code if isinstance(error, urllib.error.HTTPError) else None
+            details = {"stage": stage, "exception_class": type(error).__name__,
+                       "http_status": status if type(status) is int else None}
+            raise VerificationError("GitHub request failed " + json.dumps(details, sort_keys=True)) from None
 
     def get(self, route):
         with self.request(route) as response:
