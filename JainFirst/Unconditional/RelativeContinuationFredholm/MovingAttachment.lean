@@ -4,6 +4,7 @@ public import JainFirst.Unconditional.RelativeContinuationFredholm.MovingSelecte
 public import JainFirst.Pairwise.NativeRelativeContinuationSectionMovingSelectedAttachment
 public import JainFirst.Pairwise.NativeRelativeContinuationSectionMovingAttachment
 public import JainFirst.Pairwise.NativeRelativeContinuationSectionMovingReferenceSelected
+public import JainFirst.Unconditional.RelativeContinuationUniversal.RetainedCoefficients
 import all JainFirst.Floer.V4.PairExistence.SpatialStripNonlinearSection
 
 /-! The exact section witness required by the merged parameter-section API
@@ -286,5 +287,53 @@ theorem retainedMovingNativeSection_of_fredholmConstruction
       (fun x ↦ Gcoef (p₀,x)) (fun x ↦ Fcoef (p₀,x))
       (contDiffOn_coeff_freeze p₀ hG) (contDiffOn_coeff_freeze p₀ hF),
     Bparam,hNative⟩
+
+/-- Adopt the native and Fredholm construction as the exact retained coefficient
+packet consumed by the positive-neck universal theorem. The reference, section,
+state derivative and parameter column are selected together. This makes no
+identification with an independently selected packet. -/
+theorem exists_retainedMovingCoefficientPacket_native_fredholm_onto
+    {δ : ℝ}
+    (outgoing : EdgeMemberSpectralRateWeight hQ W s
+      (contDiff_cylindricalTestProfile (WB).H ((WB).C + 1)) δ)
+    (incoming : EdgeMemberSpectralRateWeight hQ W s
+      (contDiff_cylindricalTestProfile (WB).H (-(WB).C - 2)) δ) :
+    ∃ P : JainFirst.Pairwise.NativeRelativeContinuationUniversal.RetainedMovingCoefficientPacket
+        hQ W s p b Kplus Kminus bplus bminus p₀ u δ,
+      let L := P.reference.tube.spatialLinearization
+        P.reference.background P.reference.backgroundDomain P.reference.backgroundDomain_open
+        (fun x ↦ P.principal (p₀,x)) (fun x ↦ P.zeroth (p₀,x))
+        (contDiffOn_coeff_freeze p₀ P.principal_smooth)
+        (contDiffOn_coeff_freeze p₀ P.zeroth_smooth)
+      ∃ Bparam : Parameter →L[ℝ] TargetLp,
+        RetainedMovingNativeSectionFor hQ W s p b
+          Kplus Kminus bplus bminus p₀ u P.reference P.sectionMap L Bparam ∧
+        L.IsFredholm ∧
+        (fderiv ℝ
+          (fun q : StripW1p δ P.reference.planes 4 × ℝ ↦
+            P.sectionMap (q.1,(q.2,p₀.2)))
+          ((0 : StripW1p δ P.reference.planes 4),p₀.1)).IsFredholm ∧
+        (0 < p₀.1 →
+          Surjective (fderiv ℝ P.sectionMap
+            ((0 : StripW1p δ P.reference.planes 4),p₀))) := by
+  obtain ⟨C,Gcoef,Fcoef,hG,hF,hGn,hFn,Bparam,hNative,hFred,hGeom⟩ :=
+    exists_retainedMovingNativeSection_fredholm hQ W s p b
+      Kplus Kminus bplus bminus p₀ u outgoing incoming
+  let P : JainFirst.Pairwise.NativeRelativeContinuationUniversal.RetainedMovingCoefficientPacket
+      hQ W s p b Kplus Kminus bplus bminus p₀ u δ :=
+    { reference := C
+      principal := Gcoef
+      zeroth := Fcoef
+      principal_smooth := hG
+      zeroth_smooth := hF
+      principal_native := hGn
+      zeroth_native := hFn }
+  have hGeoP : (fderiv ℝ
+      (fun q : StripW1p δ P.reference.planes 4 × ℝ ↦
+        P.sectionMap (q.1,(q.2,p₀.2)))
+      ((0 : StripW1p δ P.reference.planes 4),p₀.1)).IsFredholm := hGeom
+  refine ⟨P,Bparam,hNative,hFred,hGeoP,?_⟩
+  intro hT
+  exact P.section_onto_of_geometricFredholm hT hGeoP
 
 end JainFirst.Unconditional.RelativeContinuationFredholm

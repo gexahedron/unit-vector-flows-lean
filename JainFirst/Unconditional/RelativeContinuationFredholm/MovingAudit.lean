@@ -101,7 +101,8 @@ run_cmd do
       (`JainFirst.Unconditional.RelativeContinuationFredholm.RetainedMovingNativeSectionFor, "definition"),
       (`JainFirst.Unconditional.RelativeContinuationFredholm.RetainedMovingNativeFredholmSectionAt, "definition"),
       (`JainFirst.Unconditional.RelativeContinuationFredholm.exists_retainedMovingNativeSection_fredholm, "theorem"),
-      (`JainFirst.Unconditional.RelativeContinuationFredholm.retainedMovingNativeSection_of_fredholmConstruction, "theorem")])]
+      (`JainFirst.Unconditional.RelativeContinuationFredholm.retainedMovingNativeSection_of_fredholmConstruction, "theorem"),
+      (`JainFirst.Unconditional.RelativeContinuationFredholm.exists_retainedMovingCoefficientPacket_native_fredholm_onto, "theorem")])]
   unless scopes.size == 15 do
     throwError "Moving section must audit exactly 15 implementation origins"
   let kindOf : ConstantInfo → String := fun info ↦
