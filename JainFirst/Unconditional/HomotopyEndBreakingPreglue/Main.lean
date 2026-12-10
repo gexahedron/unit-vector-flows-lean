@@ -124,13 +124,19 @@ variable
 
 /-- Coordinates are chosen once from the original end datum and matched chord.
 They do not depend on either strip or either neck parameter. -/
-def coordinates (he : edge ∉ s)
-    (x : HamiltonianChord A (Track forward chordStart) (upperBrane edge hρ s).support) :
-    ChordFlowCoordinates A (Track forward chordStart)
+def coordinates (s : Finset E) (p b : Λ) (forward : Bool)
+    (Kplus : NativeCylindricalSelectedComparison.Family G φ edge hRef Up hUp hρ WB s a
+      (retainedData hQ W p s b) forward) (he : edge ∉ s)
+    (x : HamiltonianChord (retainedData hQ W p s b) (Track forward chordStart)
+      (upperBrane edge hρ s).support) :
+    ChordFlowCoordinates (retainedData hQ W p s b) (Track forward chordStart)
       (upperBrane edge hρ s).support x.val MovingModel :=
-  movingCollarCoordinates G φ edge hρ hRef Up hUp WB a (paperEnd hQ) A
+  movingCollarCoordinates G φ edge hρ hRef Up hUp WB a (paperEnd hQ)
+    (retainedData hQ W p s b)
     (retainedData_hamiltonian_zero hQ W s p b) s he forward chordStart (!forward)
     (track_start_eq G φ edge hρ hRef Up hUp WB a forward Kplus.lower_negative_collar) x
+
+#print axioms coordinates
 
 /-- Actual coefficients and both original tracks on the negative tail of `H_{T,c}`. -/
 theorem negativeExactTail (bplus bminus : Λ) {T : ℝ} (hT : 0 ≤ T) (c : Λ × Λ) :
@@ -140,7 +146,7 @@ theorem negativeExactTail (bplus bminus : Λ) {T : ℝ} (hT : 0 ≤ T) (c : Λ �
       (Track forward chordStart) (upperBrane edge hρ s).support T := by
   refine ⟨?_, ?_, fun _ _ ↦ rfl⟩
   · exact exactOnStripData_mono
-      (A := Iic (-T) ∪ Ici (T + 1)) (B := Iic (-T))
+      («A» := Iic (-T) ∪ Ici (T + 1)) (B := Iic (-T))
       (translatedData_exact_tails Kplus.family Kminus.family bplus bminus hT c)
       (fun _ hs ↦ Or.inl hs)
   · exact lowerTrack_negative_tail G edge hRef Up hUp WB a forward hT
@@ -153,7 +159,7 @@ theorem positiveExactTail (bplus bminus : Λ) {T : ℝ} (hT : 0 ≤ T) (c : Λ �
       (Track forward chordStart) (upperBrane edge hρ s).support T := by
   refine ⟨?_, ?_, fun _ _ ↦ rfl⟩
   · exact exactOnStripData_mono
-      (A := Iic (-T) ∪ Ici (T + 1)) (B := Ici (T + 1))
+      («A» := Iic (-T) ∪ Ici (T + 1)) (B := Ici (T + 1))
       (translatedData_exact_tails Kplus.family Kminus.family bplus bminus hT c)
       (fun _ hs ↦ Or.inr hs)
   · exact lowerTrack_positive_tail G edge hRef Up hUp WB a forward hT
