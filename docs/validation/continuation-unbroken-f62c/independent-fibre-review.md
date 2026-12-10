@@ -3,8 +3,9 @@
 Reviewer: `/root/claims_review`, session `f62cf42020ac`.
 Author of the reviewed file: `/root/gap_audit`.
 Reviewed file: `JainFirst/Unconditional/ContinuationUnbrokenConvergence/Fibre.lean`.
-Reviewed final source commit: `6990cc176ee5299bac8c8890b6b03ce406e04c32`.
-Reviewed final source blob: `a6db451fb5c39f02e2276d2230179d7748745d21`.
+Reviewed final source commit: `e7c54b6790575c1a2bfa66297c2870b82696335d`.
+Reviewed final source blob: `82bf9a636266300a3b08b90bdef302e61d5dbc69`.
+Intermediate tactic repair: commit `6990cc176ee5299bac8c8890b6b03ce406e04c32`, blob `a6db451fb5c39f02e2276d2230179d7748745d21`.
 Initial full review: commit `e4b502debccfc601a885943f6fccf48fb4d76278`, blob `e41dca46fe396844a801803aebf2932599a2eddc`.
 Imported `NativeIndex.lean` blob inspected: `4658edf91f12974b1f7d98af5b6b2d2104047f21`.
 
@@ -28,11 +29,23 @@ This is consequently a fibre of native strips with retained regular-state witnes
 
 An existential retained-index fibre also does not by itself prove a chart-independent classification of every native map by one integer. That identification remains with the original analytic index attachment. The convergence theorems work with the same explicitly submitted witnesses throughout and do not infer equality between independent charts from topology.
 
+## Existing index-one predicate and the caller-index interface
+
+I inspected `ContinuationClassLocalConstancy/Consumer.lean` on main `b8a70fa9593ce6608692b0c32701b776537c02a9`, blob `f13e9b08c059080cb008d6d8632e643c1731b7cd`. Its `HasRetainedIndexOneWitness` predicate has exactly the same chart, state, state-domain membership, core membership, full-map equality, zero, Fredholmness, same-chart centre index, surjectivity and derivative-index-one fields as the new fibre's membership at `k = 1`.
+
+Thus packing or unpacking those fields gives the logical equivalence with that already used retained-witness predicate. It adds no analytic hypothesis. This observation does not identify the predicate with an unrelated integer-valued index function.
+
+The final source adds `retainedIndex_iff_index_of_nativeRegularAt_and_readback`. For one identical native strip, it assumes that every retained witness's literal state derivative reads back to the caller's existing index value. Native regularity supplies a witness. Equality transitivity then proves equivalence between retained index membership and equality of the caller's index with `k`.
+
+That theorem is mathematically correct and keeps the necessary readback obligation explicit. It does not prove that obligation, replace the actual derivative by an assigned integer, or establish chart independence. The caller-index carriers in `NativeContinuationCountColumns` and `ContinuationLimitUniqueness/Native` still need this same-operator identification when used with the new fibre.
+
+Independent source comparison confirmed that, relative to the intermediate repaired source, the final file changes only this one theorem and explanatory docstrings. The existing conditional convergence proofs are unchanged.
+
 ## Topology
 
 `retainedIndexFibreTopology` is induced by the literal compactified map readout. No chart is selected to define the topology, and no quotient by translation is introduced.
 
-The induced topology is the mathematical restriction of the original native map topology to this subtype. The convergence equivalence follows from the neighbourhood formula for an induced topology and the filter comap characterization. Injectivity of a chart map and differential information are not needed for this topological implication.
+The induced topology is the mathematical restriction of the original native map topology to this subtype: the subtype topology first induces along `Subtype.val`, and the native topology then induces along `u ↦ u.map`. The induced-composition identity (`induced_compose`) identifies this with the displayed single induced topology along `q ↦ q.val.map`. At index one, transporting the logically equivalent membership predicate therefore also retains the already used native subspace topology. The convergence equivalence follows from the neighbourhood formula for an induced topology and the filter comap characterization. Injectivity of a chart map and differential information are not needed for this topological implication.
 
 The lift from map convergence only packages original source strips and the original limit into the fibre after their actual retained derivative indices have been established. The sequence and limit maps remain identical.
 
@@ -54,7 +67,7 @@ The initial source used a trailing sequential `rfl` after rewriting in `tendsto_
 rw [nhds_induced, tendsto_comap_iff] <;> rfl
 ```
 
-The author published exactly that one-line repair at the final source commit above. Independent readback confirmed the final source is byte-for-byte identical to the initially reviewed source apart from this requested repair. No statement changed, and this review includes that repaired source.
+The author published exactly that one-line repair at the intermediate source commit above. Independent readback confirmed that intermediate source was byte-for-byte identical to the initially reviewed source apart from the requested repair. The final source retains the repair and adds the explicit caller-index interface reviewed above. This review includes the final source.
 
 This was a source-level precaution, not observed compiler output. Actual elaboration and imports remain subject to the build.
 
