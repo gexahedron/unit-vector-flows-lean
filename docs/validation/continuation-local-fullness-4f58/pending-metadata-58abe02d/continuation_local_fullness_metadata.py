@@ -209,10 +209,10 @@ def apply(repo,out,accepted_path):
     readme=before_raw['blueprint/README.md'].decode()
     nodes=len(docs[JSON_PATHS[0]]['nodes'])
     edges=sum(len(n['needs']) for n in docs[JSON_PATHS[0]]['nodes'])
-    sentence=(f'The active graph contains **{nodes} actions and {edges} arrows: '
+    sentence=(f'The active blueprint has **{nodes} actions and {edges} arrows: '
               f'{after_counts["proved"]} Formalized, {after_counts["open"]} Open '
               f'and {after_counts["conditional"]} Conditional**.')
-    readme,n=re.subn(r'The active graph contains \*\*\d+ actions and \d+ arrows: \d+ Formalized, \d+ Open and \d+ Conditional\*\*\.',
+    readme,n=re.subn(r'The active blueprint has \*\*\d+ actions and \d+ arrows: \d+ Formalized, \d+ Open and \d+ Conditional\*\*\.',
                     sentence,readme,count=1)
     if n!=1 or '<!-- BEGIN continuation-local-fullness-4f58 -->' in readme:
         raise ValueError('README summary or publication block conflict')
