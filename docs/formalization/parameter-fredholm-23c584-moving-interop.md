@@ -30,7 +30,38 @@ reference from an unrelated earlier constructor is equal to this reference.
 Downstream reasoning must retain one selected packet and project both its
 native-section and Fredholm conclusions.
 
-## Exact compatibility with the parallel #209 consumer
+## The literal active regular-member factory
+
+Main `188fe6093c418124f56034e20da6e59f71b024e6` adds
+`retainedMovingSection_at_regularMember`, a concrete choice through
+`select_retainedStageSection`. Merely projecting an independent Fredholm
+existential would not prove Fredholmness for that particular section.
+
+The active-factory integration at
+`4fdd583e8d07444218f0eb6cfe0c181f5f332ba2` enriches the existing
+`NativeSectionChosen` by `stateFredholm`. All previous native fields,
+selectors and theorem names remain. The identity branch transports the
+original cylindrical certificate's Fredholm proof through the exact
+`L = C.linearization` already used for onto-ness. The generic branch
+uses the actual relative Fredholm reference, passes that same reference
+to the prescribed-reference section producer, and identifies the two
+state operators by their identical native formulas on the same completion.
+Both in-repository record constructors fill the field.
+
+The new theorem
+`retainedMovingSection_at_regularMember_fredholm_and_identity` states
+state Fredholmness, state-plus-real-neck Fredholmness, and identity-face
+surjectivity for the literal `P.sectionMap` of that existing active
+selector. Both Hilbert coordinates stay fixed in the neck derivative.
+The conclusion retains the full original factory inputs and adds no
+target Fredholm or compatibility premise.
+
+This resolves the active-factory attachment separately from the earlier
+existential projection. It still makes no equality claim about an arbitrary
+independently selected reference. The exhaustive three-module audit prints
+the enriched constructor and actual selector types and definition bodies.
+
+## Exact coefficient-packet compatibility with the parallel #209 consumer
 
 The immutable reviewed source is commit
 `2f1e516e6780b93d7bfc86dcec0208c4fb87624d` of PR #212,
@@ -48,7 +79,7 @@ Its `RetainedMovingCoefficientPacket` has exactly these fields:
   zeroth_native := hFn }
 ```
 
-All seven witnesses occur together in our constructed packet. The peer
+All seven witnesses occur together in our explicit `C/G/F` constructed packet. The peer
 `RetainedMovingCoefficientPacket.sectionMap` is the same literal
 `C.tube.spatialRelativeSection C.background C.backgroundDomain
 C.backgroundDomain_open p₀ G F hG hF (|p₀.1| + 3)`.
@@ -59,6 +90,13 @@ Consequently our state-plus-neck Fredholm conclusion has the exact type
 required by that packet's `section_onto_of_geometricFredholm hT`, after
 constructing the displayed record. This uses the already supplied positive
 neck hypothesis `hT : 0 < p₀.1`; it does not change the homotopy parameter.
+
+The displayed coefficient record is the explicit existential packet above;
+it is not an assertion that hidden coefficient presentations of the active
+factory are definitionally identical. The active factory now has its own
+literal geometric-Fredholm theorem, so a downstream consumer for that
+factory can retain its `P` or use the displayed same-reference derivative
+identities. No onto conclusion for positive neck is claimed here.
 
 The #209 eight-module closure has not been imported into this PR. This note
 records the exact downstream construction and definitional compatibility;

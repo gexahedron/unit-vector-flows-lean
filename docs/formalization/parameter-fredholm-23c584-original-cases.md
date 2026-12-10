@@ -4,10 +4,13 @@
 
 This review maps the nine original `PaperContinuation` constructors in
 `JainFirst/Pairwise/NativeSelectedContinuationRegularityPaper.lean`
-at main `d1cf2d300aa274b477404feb7015d54a418ae919` to the relative
-Fredholm producers. The explicit physical, literal-final and incoming
+to the relative Fredholm producers. The original constructor list is
+unchanged through main `188fe6093c418124f56034e20da6e59f71b024e6`;
+the active moving-section factory added there is included below. The explicit physical, literal-final and incoming
 presentation adapters are saved at source checkpoint
-`835d0baa06e78d5b7ab34ad6bfd55795d79cb812`.
+`835d0baa06e78d5b7ab34ad6bfd55795d79cb812`. The active-factory
+integration is saved at `4fdd583e8d07444218f0eb6cfe0c181f5f332ba2`
+on base `337d92aa9457aa3a2ab0fe539ae61d8f39ecfc80`.
 
 These are source-level correspondences. Kernel acceptance requires the
 complete explicit contribution manifest and its fresh actual-origin audits;
@@ -32,7 +35,7 @@ one-way datum is substituted for `selectedCompactRelativeData`.
 | `selectedCompact` | The unchanged `Q.data pminus i` or `Q.data pplus i` | `exists_selectedCompactRelative_geometricFredholm`, at that exact selected parameter |
 | `ordinaryToSelectedIncoming` | Ordinary member or unchanged `Q.data p (s,false)` | `exists_ordinaryIncomingRelative_geometricFredholm` or `exists_selectedCompactRelative_geometricFredholm` |
 | `selectedIncomingToOrdinary` | Unchanged `Q.data p (s,false)` or ordinary member | The same two preceding producers, at the actual outer endpoint |
-| `selectedMoving` | The same retained moving member, either Boolean direction | `exists_retainedMovingNativeSection_fredholm`, retaining both original families, both selected members and both relative Hilbert coordinates |
+| `selectedMoving` | The same retained moving member, either Boolean direction | `exists_retainedMovingNativeSection_fredholm`; on the active regular-member factory, `retainedMovingSection_at_regularMember_fredholm_and_identity` retains Fredholmness and identity onto for the literal same selected section |
 
 The formal incoming adapter uses
 `nativeTraceEndStageBrane_false_eq_nativeStageBrane`. It changes only
@@ -72,11 +75,32 @@ inside `OriginalCompactRelativeFredholmAt`, preserving the original native
 solution map, endpoint maps and weight. That same `P` exposes its
 `nativeSection` contract and owns the state and state-plus-neck derivatives.
 
-The moving result retains one `C/G/F` tuple and its literal
-`spatialRelativeSection`; the compiled adapter target is the merged
+The moving existential result retains one `C/G/F` tuple and its literal
+`spatialRelativeSection`; its adapter targets the merged
 `RetainedMovingNativeSectionAt` API. Its forgetful theorem returns the same
-reference, section, state derivative and parameter column. A separately
-chosen earlier existential reference is not asserted equal to this one.
+reference, section, state derivative and parameter column.
+
+Main188 also fixes the concrete `retainedMovingSection_at_regularMember`
+factory. That existing factory now retains `stateFredholm` in its
+`NativeSectionChosen` result. At zero neck the original weighted
+cylindrical certificate supplies both Fredholmness and onto-ness through
+the same operator equality. At nonzero neck the actual relative Fredholm
+construction supplies one reference, and the prescribed-reference producer's
+native formula identifies its state derivative with the Fredholm operator
+on that identical completion.
+
+`MovingRegularAttachment` proves state and real-neck Fredholmness for
+this literal active selector and combines them with its preserved identity
+regularity theorem. Its inputs are exactly the original active factory's
+selection, stage regularity, incoming condition and retained spectral-rate
+certificates. It does not choose another section for either conclusion.
+The complete active witness argument and constructor inventory are recorded
+in `parameter-fredholm-23c584-active-selection.md`.
+
+A separately chosen earlier existential reference is still not asserted equal
+to either constructed reference. That caveat does not leave the active factory
+unattached: its own retained state operator and section map are the subjects
+of the new Fredholm conclusions.
 
 The geometric derivative varies the state and original real neck while
 fixing the original relative Hilbert coordinates. All of those Hilbert
