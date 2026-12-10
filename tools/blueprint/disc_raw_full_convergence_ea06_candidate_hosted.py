@@ -2,8 +2,10 @@
 """Dormant admitted candidate renderer and fixed detached-blob exporter; no proof acceptance."""
 import argparse
 import base64
+import gzip
 import hashlib
 import importlib.util
+import io
 import json
 import os
 from pathlib import Path, PurePosixPath
@@ -368,7 +370,61 @@ def materialize(work, request, evidence):
         add(name, proof)
     for name in CONTROLLERS:
         add(name, producer)
-    require(len(selected) <= 6000 and not set(selected) & set(evidence),
+    admission_raw = bounded(work / "inputs" / "admission.json")
+    require(sha(admission_raw) == request["admission"]["sha256"], "Admission changed before source selection")
+    admission = parse(admission_raw)
+    report_identity = admission["records"]["full_packet_report"]
+    require(report_identity["path"] == REPORT
+            and sha(evidence[REPORT]) == report_identity["sha256"], "Admitted report bytes differ")
+    with gzip.GzipFile(fileobj=io.BytesIO(evidence[REPORT]), mode="rb") as compressed:
+        report_raw = compressed.read(MAX_BLOB + 1)
+        require(len(report_raw) <= MAX_BLOB and compressed.read(1) == b"", "Admitted report exceeds bound")
+    require(len(report_raw) == report_identity["uncompressed_bytes"]
+            and sha(report_raw) == report_identity["uncompressed_sha256"], "Admitted full report differs")
+    report = parse(report_raw)
+    require(report["proof_commit"] == PROOF
+            and report["controller_commit"] == request["producer"]["controller_commit"]
+            and report["hosted_run"] == request["producer"]["run_id"]
+            and report["attempt"] == request["producer"]["attempt"], "Proof source report authority differs")
+    pins = report["pinned_git_sources"]
+    controls = {"AGENTS.md", CONTRIBUTION, "lake-manifest.json", "lakefile.toml", "lean-toolchain",
+                "tools/lean/ci.py", "tools/lean/lean_gate.py", "tools/lean/local_ci.py"}
+    require(isinstance(pins, dict) and len(pins) == 2953 and controls <= set(pins),
+            "Wrong complete pinned proof inventory")
+    additional = []
+    for name, pin in sorted(pins.items()):
+        canonical(name)
+        fields = {"git_blob", "sha256"} if name in controls else {"git_blob", "sha256", "literal_imports"}
+        require(isinstance(pin, dict) and set(pin) == fields
+                and re.fullmatch(r"[0-9a-f]{40}", pin["git_blob"])
+                and re.fullmatch(r"[0-9a-f]{64}", pin["sha256"]), "Invalid pinned proof source")
+        if name not in controls:
+            require(name.startswith("JainFirst/") and name.endswith(".lean")
+                    and isinstance(pin["literal_imports"], list)
+                    and all(isinstance(item, str) for item in pin["literal_imports"]),
+                    "Invalid original literal-import metadata")
+        require(name in proof and proof[name]["type"] == "blob"
+                and proof[name]["mode"] in ("100644", "100755")
+                and proof[name]["git_blob"] == pin["git_blob"], "Proof tree/source pin differs")
+        if name not in selected:
+            require(name.startswith("JainFirst/") and name.endswith(".lean")
+                    and name in baseline and baseline[name]["type"] == "blob"
+                    and baseline[name]["git_blob"] == pin["git_blob"]
+                    and baseline[name]["mode"] == proof[name]["mode"], "Missing proof input changed on current main")
+            add(name, baseline)
+            additional.append(name)
+        require(selected[name]["mode"] == proof[name]["mode"], "Current/proof source mode differs")
+        if name == "AGENTS.md":
+            # Current baseline bytes stay exact; the unchanged sealed preparer
+            # checks the already reviewed three-bullet reconstruction.
+            require(selected[name]["git_blob"] == baseline[name]["git_blob"], "Current AGENTS tree differs")
+        else:
+            require(selected[name]["git_blob"] == pin["git_blob"], "Selected proof source identity differs")
+    require(len(additional) == 1634
+            and sha(("\n".join(additional) + "\n").encode())
+            == "481c742d1f1778b7500550a4e24d595a5c60ea622969681952a866b1dbb43a85",
+            "Wrong exact missing proof-source extension")
+    require(len(selected) == 7083 and not set(selected) & set(evidence),
             "Source/evidence collision or materialization scope overflow")
     ids = sorted({row["git_blob"] for row in selected.values()})
     # This exact blob fetch intentionally has no --depth option.
@@ -421,6 +477,9 @@ def materialize(work, request, evidence):
                        "bytes": size, "sha256": digest.hexdigest()}
                 if "sha256" in expected:
                     require(row == expected, "Authenticated baseline bytes or mode differ")
+                if name in pins and name != "AGENTS.md":
+                    require(row["sha256"] == pins[name]["sha256"]
+                            and row["git_blob"] == pins[name]["git_blob"], "Materialized proof body differs")
                 rows.append(row)
             process.stdin.close()
             require(process.stdout.read(1) == b"" and process.wait(timeout=30) == 0,
@@ -436,13 +495,15 @@ def materialize(work, request, evidence):
         write(candidate / name, data)
         (candidate / name).chmod(0o644)
         rows.append(identity(candidate / name, name))
-    require(len(rows) == len({r["path"] for r in rows}), "Duplicate private candidate path")
+    require(len(rows) == len({r["path"] for r in rows}) == 7089, "Wrong exact private candidate path inventory")
     write_json(work / "materialized-files.json", {
         "schema": "ea06-disc-raw-candidate-materialization/v1", "acceptance": "none",
         "baseline_commit": BASELINE, "proof_commit": PROOF,
         "producer_commit": request["producer"]["controller_commit"],
-        "baseline_input_count": 5430, "files": rows,
-        "scope": "exact source/data bytes only; mathematical admission is enforced by the sealed preparer"})
+        "baseline_input_count": 5430, "pinned_proof_input_count": len(pins),
+        "additional_pinned_lean_count": len(additional), "source_input_count": len(selected),
+        "evidence_file_count": len(evidence), "file_count": len(rows), "files": rows,
+        "scope": "exact renderer/proof source union and admitted evidence bytes only; mathematical admission is enforced by the unchanged sealed preparer"})
     return candidate
 
 

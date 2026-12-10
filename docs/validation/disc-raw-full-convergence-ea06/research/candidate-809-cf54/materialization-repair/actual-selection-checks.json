@@ -1,0 +1,73 @@
+{
+  "schema": "ea06-candidate-actual-input-materialization-selection-checks/v1",
+  "result": "all-seven-selection-checks-passed",
+  "source_sha256": "9a7ee110189fe30d8ecb3fde75dd0e1a3d26e08dec799d6cfc163a550881f4e7",
+  "actual_failed_source_sha256": "173c461c8d34c1117541444323101063c6447764cf710ddbb397f9e75c3ec320",
+  "harness_sha256": "8a5d7f063d19d5db4173528cee4635f7cbf65df923272654bd29928a99580139",
+  "input_authority": {
+    "candidate_run": 48645453870,
+    "candidate_controller": "a2cef951b3e599f12f465f28549a3fe482107c72",
+    "materialized_files_sha256": "b9d4ecff4bdf7119a20213c6c203f7513a3bf89b1f4d71db632ce3384aad8938",
+    "baseline_inputs_sha256": "c6e53f90ce63293f7c4f7f8b9464b5a159d26817fc2a36c91954396d8a48ebef",
+    "admission_sha256": "bd4b5af4953ba4147ab52fac841b1a8f7604eaa6b4dbf2a97c37c9f3fcc9ddc8",
+    "request_sha256": "fd91bbe7aa2ce6206ad30dd72df9f5f35ee7c94279d85db87bca6457ee4cd3df",
+    "accepted_report_sha256": "0d71333e7995fd0118b74430cb5151f179fa6119eaede3955805e8fca959760b",
+    "main_commit": "80916e15e17f9cc73a478479c25a09e7954d1329",
+    "proof_commit": "cf54ead3f85dcc25709e95a5079e4182fee5bf8a",
+    "main_metadata_json_sha256": "7c60ade7c69e4837dcbfbef7903d9d364d334d799bd144df0e73e92bd3ca1287",
+    "proof_metadata_json_sha256": "0064f1346e3d183f474805f953961ad4d4750c7cef2d492edbe17bbb94b5cd17",
+    "metadata_method": "Explicit immutable commit metadata-only Git fetch; complete ls-tree with lazy fetch disabled. Producer rows come from the authenticated actual materialization receipt."
+  },
+  "measurements": {
+    "baseline_rows": 5430,
+    "original_source_rows": 5449,
+    "missing_lean_rows": 1634,
+    "complete_source_rows": 7083,
+    "evidence_rows": 6,
+    "total_rows": 7089,
+    "missing_newline_list_sha256": "481c742d1f1778b7500550a4e24d595a5c60ea622969681952a866b1dbb43a85",
+    "actual_pin_schema_counts": {
+      "git_blob,sha256": 8,
+      "git_blob,literal_imports,sha256": 2945
+    }
+  },
+  "checks": [
+    {
+      "name": "actual_failed_source_reproduces_only5449_sources",
+      "passed": true
+    },
+    {
+      "name": "complete_actual_union_passes5430baseline2953pins7083sources7089total",
+      "passed": true
+    },
+    {
+      "name": "missing_current_path",
+      "passed": true,
+      "rejected": "Missing proof input changed on current main"
+    },
+    {
+      "name": "current_proof_mode_mismatch",
+      "passed": true,
+      "rejected": "Missing proof input changed on current main"
+    },
+    {
+      "name": "current_proof_oid_mismatch",
+      "passed": true,
+      "rejected": "Missing proof input changed on current main"
+    },
+    {
+      "name": "changed_admitted_report_bytes",
+      "passed": true,
+      "rejected": "Admitted report bytes differ"
+    },
+    {
+      "name": "bounded_report_decompression",
+      "passed": true,
+      "rejected": "Admitted report exceeds bound"
+    }
+  ],
+  "scope": "Executed the actual materialize selection code on all actual input sets. Replaced metadata/network plumbing with exact immutable metadata and stopped immediately before the body-fetch call. This is not a full materialization, body-hash pass, renderer, Lean invocation, candidate acceptance or ref mutation.",
+  "source_body_fetches": 0,
+  "candidate_file_writes": 0,
+  "renderer_runs": 0
+}
