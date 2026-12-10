@@ -1,0 +1,204 @@
+module
+
+public import JainFirst.Unconditional.RelativeHomotopyRegularity.Core
+public import JainFirst.Unconditional.RelativeHomotopyChartCover.Native
+import JainFirst.Analysis.SeparableHilbertParameters
+
+/-!
+# Follow-on: the original open chart cover supplies the selector's core cover
+
+UNCOMPILED FOLLOW-ON DRAFT. This file is outside the watched proof cohort.
+
+The only native chart assumption is the genuine local zero homeomorphism
+already required by parameter-sections, instantiated at the literal
+original section and physical readout. Its domain is the supplied local
+source neighborhood restricted to the original tube region and finite
+neck neighborhood. In particular, this is not the selector's nativeDomain:
+the latter need not be open.
+
+The retained readout certificates are exactly the centre-parameter,
+plane and dependent-tube identities supplied by Construct. Core derives
+smooth-core membership from the same regional native representative.
+The countable choice selects a subset of the existing chart indices.
+It chooses no new physical chart, state, member, weight or parameter.
+-/
+
+@[expose] public noncomputable section
+
+open Function Manifold Metric Set TauCeti
+open scoped ContDiff ENNReal Manifold Topology
+
+namespace JainFirst.Unconditional.RelativeHomotopyRegularity
+
+open JainFirst.Analysis JainFirst.Floer JainFirst.Floer.V4
+  JainFirst.NativeInterface.V2
+  JainFirst.Pairwise
+  JainFirst.Pairwise.GraphTrace
+  JainFirst.Pairwise.CylindricalGraphBraneAttachment
+  JainFirst.Pairwise.NativeCylindricalOriginalEnds
+  JainFirst.Pairwise.NativeCylindricalReindex
+  JainFirst.Pairwise.NativeCylindricalSelectedComparison
+  JainFirst.Pairwise.NativeRelativeContinuationMoving
+  JainFirst.Pairwise.NativeRelativeContinuationMoving.Reference
+  JainFirst.Pairwise.NativeRelativeContinuationSection
+  JainFirst.Unconditional.CylindricalEndData
+  JainFirst.Unconditional.CylindricalEndData.Boundary
+  JainFirst.Unconditional.CylindricalAlignedMembers
+  JainFirst.Unconditional.RelativeHomotopyChartCover
+
+set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option synthInstance.maxHeartbeats 240000
+set_option maxHeartbeats 4800000
+
+local instance : Fact ((1 : ℝ≥0∞) ≤ 4) := ⟨by norm_num⟩
+local instance : Fact (Module.finrank ℝ Vec3 = 2 + 1) := ⟨by simp [Vec3]⟩
+local instance : IsManifold (𝓡 2) ω UnitSphere :=
+  EuclideanSpace.instIsManifoldSphere (n := 2) (E := Vec3)
+local instance : IsManifold (𝓡 2) ∞ UnitSphere :=
+  IsManifold.of_le (I := 𝓡 2) (M := UnitSphere) (m := ∞) (n := ω) le_top
+
+variable {V Edge : Type} [Fintype V] [Fintype Edge] [DecidableEq Edge]
+  {G : Graph V Edge} {φ : ∀ v, Fin 3 ≃ G.Incident v} {edge : Edge}
+  {R : ℝ} {hR : 0 < R} [Fact (R < 1 / 8)]
+  {a : Dart Edge → Vec3} {Uend : Set (Dart Edge → UnitSphere)}
+  {Q : EndFamily (Native.Slice.Block.productStructure_compatible (Dart Edge))
+    (manuscriptUpper hR edge) (manuscriptUpper_compatible hR edge) a Uend}
+  (hQ : EndMembers G φ edge
+    (Native.Slice.Block.productStructure_compatible (Dart Edge))
+    (manuscriptUpper hR edge) (manuscriptUpper_compatible hR edge)
+    hR a Uend Q)
+  (W : NativeCylindricalTestWindow hR) (s : Finset Edge)
+  (p b : HilbertParameters)
+  {forward : Bool}
+  (Kfirst : Family G φ edge
+    (Native.Slice.Block.productStructure_compatible (Dart Edge))
+    (manuscriptUpper hR edge) (manuscriptUpper_compatible hR edge)
+    hR (JainFirst.Pairwise.NativeCylindricalAdmissible.bufferedWindow W) s a
+    (retainedData hQ W p s b) forward)
+  (Ksecond : Family G φ edge
+    (Native.Slice.Block.productStructure_compatible (Dart Edge))
+    (manuscriptUpper hR edge) (manuscriptUpper_compatible hR edge)
+    hR (JainFirst.Pairwise.NativeCylindricalAdmissible.bufferedWindow W) s a
+    (retainedData hQ W p s b) (!forward))
+  (bfirst bsecond : HilbertParameters) (δ : ℝ)
+  {input output : HamiltonianChord (retainedData hQ W p s b)
+    (movingLowerTrack G edge
+      (Native.Slice.Block.productStructure_compatible (Dart Edge))
+      (manuscriptUpper hR edge) (manuscriptUpper_compatible hR edge)
+      (JainFirst.Pairwise.NativeCylindricalAdmissible.bufferedWindow W)
+      a forward chordStart)
+    (upperBrane edge hR s).support}
+
+local notation "RD" => RemainingDart edge
+local notation "R²" => EuclideanSpace ℝ (Fin 2)
+local notation "Fibre" => ((ℂ × (R² × R²)) × (RD → R²))
+local notation "Λ" => HilbertParameters
+local notation "Parameter" => ℝ × (Λ × Λ)
+local notation "hRef" => Native.Slice.Block.productStructure_compatible (Dart Edge)
+local notation "Up" => manuscriptUpper hR edge
+local notation "hUp" => manuscriptUpper_compatible hR edge
+local notation "WB" => JainFirst.Pairwise.NativeCylindricalAdmissible.bufferedWindow W
+local notation "Hrel" => (fun q : Parameter ↦
+  translatedData (Family.family Kfirst) (Family.family Ksecond)
+    bfirst bsecond (Prod.fst q) (Prod.snd q))
+local notation "Lrel" => (fun q : Parameter ↦
+  lowerTrack G edge hRef Up hUp WB a forward (Prod.fst q))
+local notation "Urel" => (fun _ : Parameter ↦
+  fun _ : ChordInterval ↦ BraneData.support (upperBrane edge hR s))
+
+private local instance movingCoverTraceAtlas :
+    ChartedSpace ((ℝ × ℝ) × ℝ) (cylindricalTrace hR) :=
+  cylindricalTraceSmoothAtlas hR (Fact.out (p := R < 1 / 8))
+
+private local instance movingCoverTraceManifold :
+    IsManifold 𝓘(ℝ, (ℝ × ℝ) × ℝ) ∞ (cylindricalTrace hR) :=
+  cylindricalTraceSmoothAtlas_isManifold hR (Fact.out (p := R < 1 / 8))
+
+private local instance movingCoverStateNormedSpace
+    (planes : Bool → ℝ → Submodule ℝ Fibre) :
+    NormedSpace ℝ (StripW1p δ planes 4) :=
+  Submodule.normedSpace (𝕜 := ℝ) (R := ℝ) (StripW1p δ planes 4)
+
+/-- The actual local zero homeomorphisms give a countable subset of the
+same original moving charts, with the same regional state upgraded to
+the original smooth core. The supplied local neighborhoods may be genuine
+open shrinks; the local-chart input certifies openness of the displayed
+restricted domain. No core, Fredholm, onto or regular-parameter premise
+is assumed here.
+
+The returned subtype of indices is countable by `hSelected.to_subtype`
+and can be used directly as the selector's index type, with
+`selectedChart := Subtype.val`. -/
+theorem exists_countable_originalMoving_core_cover_of_localCharts
+    {J : Type} (Z : J → Type)
+    [∀ j, NormedAddCommGroup (Z j)] [∀ j, NormedSpace ℝ (Z j)]
+    [∀ j, ProperSpace (Z j)]
+    (charts : ∀ j, OriginalMovingChart hQ W Kfirst Ksecond
+      bfirst bsecond δ input output (Z j))
+    (p₀ : J → Parameter)
+    (u₀ : ∀ j, ContinuationStrip (Hrel (p₀ j)) (Lrel (p₀ j)) (Urel (p₀ j))
+      (Subtype.val input) (Subtype.val output))
+    (readouts : ∀ j, RetainedMovingReferenceReadout hQ W s p b
+      Kfirst Ksecond bfirst bsecond (p₀ j) (u₀ j) δ)
+    (hParameter : ∀ j, (charts j).centreParameter = p₀ j)
+    (hPlanes : ∀ j, (charts j).planes = (readouts j).planes)
+    (hTube : ∀ j, HEq (charts j).tube (readouts j).tube)
+    (sourceNeighborhoods : ∀ j,
+      Set (StripW1p δ (charts j).planes 4 × Parameter))
+    (zeroCharts : OriginalWeightedCharts
+      Hrel Lrel Urel (Subtype.val input) (Subtype.val output)
+      (fun _ : J ↦ Fibre) δ (fun j ↦ (charts j).planes)
+      (fun j ↦ (charts j).sectionMap)
+      (fun j q ↦ (charts j).physicalMap q.2.1 q.1)
+      (fun j ↦ {q | q ∈ sourceNeighborhoods j ∧
+        q.1 ∈ (charts j).tube.region ∧
+        q.2 ∈ movingNeckNeighborhood (charts j).centreParameter.1}))
+    (hLocal : LocalChartsAtPositiveSolutions
+      Hrel Lrel Urel (Subtype.val input) (Subtype.val output)
+      (fun _ : J ↦ Fibre) δ (fun j ↦ (charts j).planes)
+      (fun j ↦ (charts j).sectionMap)
+      (fun j q ↦ (charts j).physicalMap q.2.1 q.1)
+      (fun j ↦ {q | q ∈ sourceNeighborhoods j ∧
+        q.1 ∈ (charts j).tube.region ∧
+        q.2 ∈ movingNeckNeighborhood (charts j).centreParameter.1})
+      zeroCharts)
+    (hδ : 0 ≤ δ) :
+    ∃ selected : Set J, selected.Countable ∧
+      ∀ τ, 0 < τ → ∀ c
+        (u : ContinuationStrip (Hrel (τ, c)) (Lrel (τ, c)) (Urel (τ, c))
+          (Subtype.val input) (Subtype.val output)),
+        ∃ (i : selected) (x : StripW1p δ (charts i.val).planes 4),
+          x ∈ (charts i.val).tube.core ∧
+          (τ, c) ∈ movingNeckNeighborhood (charts i.val).centreParameter.1 ∧
+          (charts i.val).physicalMap τ x = u.map := by
+  classical
+  let : SecondCountableTopology HilbertParameters :=
+    JainFirst.Analysis.secondCountableTopology_hilbertParameters
+  obtain ⟨selected, hSelected, _, hNativeCover⟩ :=
+    countableNativeJointZeroCover_of_localCharts
+      Hrel Lrel Urel (Subtype.val input) (Subtype.val output)
+      (fun _ : J ↦ Fibre) δ (fun j ↦ (charts j).planes)
+      (fun j ↦ (charts j).sectionMap)
+      (fun j q ↦ (charts j).physicalMap q.2.1 q.1)
+      (fun j ↦ {q | q ∈ sourceNeighborhoods j ∧
+        q.1 ∈ (charts j).tube.region ∧
+        q.2 ∈ movingNeckNeighborhood (charts j).centreParameter.1})
+      zeroCharts hLocal
+  refine ⟨selected, hSelected, ?_⟩
+  apply originalMoving_cover_core_of_retainedReadouts hQ W s p b
+    Kfirst Ksecond bfirst bsecond δ Z charts p₀ u₀ readouts
+    hParameter hPlanes hTube (fun i : selected ↦ i.val) hδ
+  intro τ hτ c u
+  obtain ⟨j, hj, q, _, hTime, hParameterReadback, hDomain, _, hMap⟩ :=
+    hNativeCover (τ, c) u hτ
+  change (q.val.1.1, (q.val.1.2, q.val.2)) ∈
+    {q | q ∈ sourceNeighborhoods j ∧
+      q.1 ∈ (charts j).tube.region ∧
+      q.2 ∈ movingNeckNeighborhood (charts j).centreParameter.1} at hDomain
+  change (charts j).physicalMap q.val.1.2 q.val.1.1 = u.map at hMap
+  refine ⟨⟨j, hj⟩, q.val.1.1, hDomain.2.1, ?_, ?_⟩
+  · simpa only [hTime, hParameterReadback] using hDomain.2.2
+  · simpa only [hTime] using hMap
+
+end JainFirst.Unconditional.RelativeHomotopyRegularity
