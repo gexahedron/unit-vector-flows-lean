@@ -1,0 +1,41 @@
+name: Chart cover reviewed blueprint publication b80f
+
+on:
+  push:
+    branches: [codex/relative-homotopy-chart-cover-publish-b80f]
+    paths:
+      - '.github/workflows/relative-chart-cover-publication-b80f.yml'
+      - 'docs/validation/relative-homotopy-chart-cover-b80f/publication/**'
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: relative-chart-cover-publication-b80f-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  publish-reviewed-metadata:
+    if: github.repository == 'gexahedron/unit-vector-flows-lean' && github.ref == 'refs/heads/codex/relative-homotopy-chart-cover-publish-b80f'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Apply only independently accepted metadata and run the unchanged ordinary builder
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PYTHONDONTWRITEBYTECODE: '1'
+        run: |
+          python3 docs/validation/relative-homotopy-chart-cover-b80f/publication/publish.py \
+            --pins docs/validation/relative-homotopy-chart-cover-b80f/publication/pins.json --publish
