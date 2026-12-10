@@ -3,6 +3,7 @@ module
 public import JainFirst.Unconditional.RelativeIdentityRegularity.ReferenceMoving
 public import JainFirst.Unconditional.RelativeIdentityRegularity.IdentityCoefficientFeatures
 public import JainFirst.Unconditional.RelativeIdentityRegularity.IdentityNormalization
+public import JainFirst.Pairwise.NativeRelativeContinuationSectionCompactCoefficients
 public import JainFirst.Pairwise.NativeRelativeContinuationSectionMoving
 
 /-!
