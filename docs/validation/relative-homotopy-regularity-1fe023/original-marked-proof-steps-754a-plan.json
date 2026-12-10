@@ -1,0 +1,399 @@
+{
+  "schema": "relative-homotopy-original-direct-marker-plan/v4",
+  "status": "PREPARED_NOT_COMPILED_NOT_RUN",
+  "supersedes": {
+    "marked_source_blob": "42590cf6d976e128cfd02229ed256751d58b52ec",
+    "marked_source_sha256": "c12d0afa7da2262fd219a09f114f0e1308bb0cb018557c444f5acc9de6df96ec",
+    "marked_plan_blob": "0caef37ae3240b990b9cc1af5624b71b43cbcc19",
+    "marked_plan_sha256": "3679c98fd552ea15acd887cc217fe154753a787664c2b97dfde62146e2cb219b",
+    "reason": "Refresh to exact754a/037 after the goal-guided smoothness body contraction, with separate-prefix tactic markers. Prior3aa reached M17 but not M18; it did not distinguish statement from proof. Full attempt3 continues independently."
+  },
+  "base_source_commit": "754a7573d3d0c1988771ba77779a336c70aabced",
+  "base_source_path": "JainFirst/Unconditional/RelativeHomotopyRegularity/Original.lean",
+  "base_source_blob": "0370884e56f6064e3f40352c8d289c172f0e34ab",
+  "base_source_sha256": "972c52bceab35cca87688fe1a11dc0ca6fecae55b02adf8f5b4a70e3a9015f14",
+  "diagnostic_source_sha256": "5b0403a1185338f324c5ca7e30c1c9ed008e39588186445d55e84e14b420f45e",
+  "diagnostic_local_path": "/workspace/scratch/1fe0232393e7/repo/.lean-ci/diagnostics/OriginalMarkedProofSteps754a.lean",
+  "intended_separate_module": "JainFirst.Unconditional.RelativeHomotopyRegularity.OriginalMarked",
+  "additions": [
+    "Exactly one diagnostic-only import Lean.",
+    "Before any section variables: set_option stderrAsMessages false and the unchanged direct command elaborator.",
+    "Exactly32 command-marker invocations with unchanged IDs and labels at complete original command boundaries.",
+    "One direct tactic elaborator registered before original section variables.",
+    "Four separate-prefix goal-preserving tactic-marker lines inside section_contDiffAt; no original line is edited."
+  ],
+  "exact_reconstruction": "Removing the four exact proof-step lines,32 exact command additions, added tactic prologue, diagnostic import and command prologue restores037 byte for byte. No original theorem, definition, hypothesis, proof line, option or import is changed.",
+  "streaming_and_cost": {
+    "command_registration": "The elab declaration runs once before the original section variables. Each #rh_original_diag invocation is a direct CommandElab callback that only lifts IO; it does not call runTermElabM, elabTerm, #eval or run_cmd.",
+    "raw_stderr": "The diagnostic-only stderrAsMessages=false disables the outer Lean command processor's stderr isolation. The callback obtains the raw Lean stderr stream, writes one literal line and flushes it.",
+    "parent_runner": "The outer runner must still stream the compiler directly through the reviewed unchanged ci.py _strict/run_logged path; ordinary Lake buffering can discard retained child text on an outer timeout.",
+    "acceptance": "Only source-command boundaries reached are reported. Markers do not establish asynchronous proof completion, successful compilation, axiom acceptance or mathematical action closure.",
+    "tactic_registration": "Registered once before original section variables. The direct TacticM callback uses existing liftM IO-to-TacticM, obtains raw stderr, emits one literal line and flushes. It does not read/change goals or invoke run_tac, run_cmd, runTermElabM, elabTerm or nested tactic execution.",
+    "proof_step_placement": "P00 follows := by; P01 follows complete change; P02 follows complete apply before its first focused bullet; P03 follows complete first bullet and precedes second focused bullet. Original bullet/proof lines stay intact.",
+    "limitations": "The new tactic syntax has primary-source/API review only and has not been compiled. Missing markers locate only the last observed boundary; import/registration failures and asynchronous task behavior must be distinguished from a proof-step stall. No marker establishes proof acceptance."
+  },
+  "primary_source_bindings": [
+    {
+      "repository": "leanprover/lean4",
+      "path": "src/Lean/Elab/BuiltinEvalCommand.lean",
+      "blob": "2ec9947250df88e78330210acb37f9e960cb8d45",
+      "finding": "elabRunCmd calls elabEvalCore; the latter calls runTermElabM and wraps output in withIsolatedStreams."
+    },
+    {
+      "repository": "leanprover/lean4",
+      "path": "src/Lean/Elab/Command.lean",
+      "blob": "b9e0e1752b68961d03e2c12ce95d4640bcf797e3",
+      "finding": "runTermElabM elaborates scope.varDecls; Command.liftIO directly lifts IO into CommandElabM."
+    },
+    {
+      "repository": "leanprover/lean4",
+      "path": "src/Lean/CoreM.lean",
+      "blob": "bd521cb0b878d111a0a7c5c29d0a01fdc3772aea",
+      "finding": "stderrAsMessages defaults to true."
+    },
+    {
+      "repository": "leanprover/lean4",
+      "path": "src/Lean/Language/Lean.lean",
+      "blob": "85743c0766d90a69b2c25310648091dd600c997f",
+      "finding": "The outer command processor isolates stderr according to the current scope's stderrAsMessages option."
+    },
+    {
+      "repository": "leanprover/lean4",
+      "path": "src/Init/System/IO.lean",
+      "blob": "0ba291b145184c80beb3e20d1a5548dc134d175f",
+      "finding": "Stream.putStrLn and Stream.flush provide the direct output operations."
+    },
+    {
+      "repository": "leanprover/lean4",
+      "ref": "v4.36.0",
+      "path": "src/Init/Prelude.lean",
+      "blob": "93cc20f0a801552ea7ca6ecfca2238c13ea48c5d",
+      "finding": "MonadLiftT parameters are m/n; liftM abbreviates monadLift. The transitive lifting instance composes direct MonadLift steps."
+    },
+    {
+      "repository": "leanprover/lean4",
+      "ref": "v4.36.0",
+      "path": "src/Lean/CoreM.lean",
+      "blob": "bd521cb0b878d111a0a7c5c29d0a01fdc3772aea",
+      "finding": "Core.liftIOCore implements MonadLift IO CoreM."
+    },
+    {
+      "repository": "leanprover/lean4",
+      "ref": "v4.36.0",
+      "path": "src/Lean/Meta/Basic.lean",
+      "blob": "11a50bf8ac4ac8714ec41c0c055b9ce72958962c",
+      "finding": "MetaM is ReaderT over StateRefT over CoreM."
+    },
+    {
+      "repository": "leanprover/lean4",
+      "ref": "v4.36.0",
+      "path": "src/Lean/Elab/Term/TermElabM.lean",
+      "blob": "078679db07fa4b6b72b2fcb046ae9cef65eeef19",
+      "finding": "TermElabM is ReaderT over StateRefT over MetaM."
+    },
+    {
+      "repository": "leanprover/lean4",
+      "ref": "v4.36.0",
+      "path": "src/Lean/Elab/Tactic/Basic.lean",
+      "blob": "40532cb931784319289a24caf8ccbccdb791ce9d",
+      "finding": "TacticM is ReaderT over StateRefT over TermElabM; Tactic callbacks are Syntax→TacticM Unit. evalTactic dispatches registered elaborators directly. No invented Lean.Elab.Tactic.liftIO is used."
+    },
+    {
+      "repository": "leanprover/lean4",
+      "ref": "v4.36.0",
+      "path": "src/Init/Control/StateRef.lean",
+      "blob": "5150269359a0a65aeede44f84d2e8b24709af089",
+      "finding": "StateRefT' supplies MonadLift from its underlying monad; ReaderT lifting is in Prelude."
+    }
+  ],
+  "markers": [
+    {
+      "marker": "M00",
+      "after_base_line": 38,
+      "label": "imports_and_module_doc",
+      "last_base_line_text": "-/",
+      "next_boundary_base_line": 62
+    },
+    {
+      "marker": "M01",
+      "after_base_line": 62,
+      "label": "namespace_opens_and_options",
+      "last_base_line_text": "set_option maxHeartbeats 6000000",
+      "next_boundary_base_line": 64
+    },
+    {
+      "marker": "M02",
+      "after_base_line": 64,
+      "label": "p4_fact_instance",
+      "last_base_line_text": "local instance : Fact ((1 : ℝ≥0∞) ≤ 4) := ⟨by norm_num⟩",
+      "next_boundary_base_line": 65
+    },
+    {
+      "marker": "M03",
+      "after_base_line": 65,
+      "label": "vec3_dimension_instance",
+      "last_base_line_text": "local instance : Fact (Module.finrank ℝ Vec3 = 2 + 1) := ⟨by simp [Vec3]⟩",
+      "next_boundary_base_line": 67
+    },
+    {
+      "marker": "M04",
+      "after_base_line": 67,
+      "label": "sphere_analytic_manifold_instance",
+      "last_base_line_text": "  EuclideanSpace.instIsManifoldSphere (n := 2) (E := Vec3)",
+      "next_boundary_base_line": 69
+    },
+    {
+      "marker": "M05",
+      "after_base_line": 69,
+      "label": "sphere_smooth_manifold_instance",
+      "last_base_line_text": "  IsManifold.of_le (I := 𝓡 2) (M := UnitSphere) (m := ∞) (n := ω) le_top",
+      "next_boundary_base_line": 83
+    },
+    {
+      "marker": "M06",
+      "after_base_line": 83,
+      "label": "original_graph_context",
+      "last_base_line_text": "  (W : NativeCylindricalTestWindow hR) {s : Finset Edge} {p b : HilbertParameters}",
+      "next_boundary_base_line": 96
+    },
+    {
+      "marker": "M07",
+      "after_base_line": 96,
+      "label": "local_type_and_window_notations",
+      "last_base_line_text": "local notation \"ν\" => (volume.restrict Floer.openStrip : Measure Point)",
+      "next_boundary_base_line": 107
+    },
+    {
+      "marker": "M08",
+      "after_base_line": 107,
+      "label": "selected_family_and_full_chord_context",
+      "last_base_line_text": "    (upperBrane edge hR s).support)",
+      "next_boundary_base_line": 112
+    },
+    {
+      "marker": "M09",
+      "after_base_line": 112,
+      "label": "originalStateNormedSpace",
+      "last_base_line_text": "  Submodule.normedSpace (𝕜 := ℝ) (R := ℝ) (StripW1p δ planes 4)",
+      "next_boundary_base_line": 117
+    },
+    {
+      "marker": "M10",
+      "after_base_line": 117,
+      "label": "originalStateParameterNormedSpace",
+      "last_base_line_text": "  Prod.normedSpace",
+      "next_boundary_base_line": 122
+    },
+    {
+      "marker": "M11",
+      "after_base_line": 122,
+      "label": "originalStateComplete",
+      "last_base_line_text": "  Submodule.topologicalClosure.completeSpace _",
+      "next_boundary_base_line": 129
+    },
+    {
+      "marker": "M12",
+      "after_base_line": 129,
+      "label": "originalStateSecondCountable",
+      "last_base_line_text": "    δ planes 4",
+      "next_boundary_base_line": 133
+    },
+    {
+      "marker": "M13",
+      "after_base_line": 133,
+      "label": "originalHilbertSecondCountable",
+      "last_base_line_text": "  JainFirst.Analysis.secondCountableTopology_hilbertParameters",
+      "next_boundary_base_line": 193
+    },
+    {
+      "marker": "M14",
+      "after_base_line": 193,
+      "label": "OriginalMovingChart",
+      "last_base_line_text": "            (translatedData Kfirst.family Ksecond.family bfirst bsecond q.1 q.2) z x",
+      "next_boundary_base_line": 202
+    },
+    {
+      "marker": "M15",
+      "after_base_line": 202,
+      "label": "chart_namespace_context",
+      "last_base_line_text": "  (C : Chart Z)",
+      "next_boundary_base_line": 208
+    },
+    {
+      "marker": "M16",
+      "after_base_line": 208,
+      "label": "OriginalMovingChart.sectionMap",
+      "last_base_line_text": "    C.principal_smooth C.zeroth_smooth (|C.centreParameter.1| + 3)",
+      "next_boundary_base_line": 212
+    },
+    {
+      "marker": "M17",
+      "after_base_line": 212,
+      "label": "OriginalMovingChart.physicalMap",
+      "last_base_line_text": "  (relativeMovingTube Window forward C.tube C.centreParameter.1 τ).map x",
+      "next_boundary_base_line": 229
+    },
+    {
+      "marker": "M18",
+      "after_base_line": 229,
+      "label": "OriginalMovingChart.section_contDiffAt",
+      "last_base_line_text": "      ⟨hx, mem_univ q⟩",
+      "next_boundary_base_line": 301
+    },
+    {
+      "marker": "M19",
+      "after_base_line": 301,
+      "label": "OriginalMovingChart.physical_residual",
+      "last_base_line_text": "  exact hFormula.trans (congrArg (Real.exp (δ * |z.1|) • ·) hNative.symm)",
+      "next_boundary_base_line": 318
+    },
+    {
+      "marker": "M20",
+      "after_base_line": 318,
+      "label": "OriginalMovingChart.zero_of_native",
+      "last_base_line_text": "  rw [hFormula, hZero, hMap, u.equation z hz, _root_.map_zero, smul_zero]",
+      "next_boundary_base_line": 330
+    },
+    {
+      "marker": "M21",
+      "after_base_line": 330,
+      "label": "OriginalMovingChart.nativeDomain",
+      "last_base_line_text": "        (Subtype.val input) (Subtype.val output)), C.physicalMap z.1.2 z.1.1 = u.map}",
+      "next_boundary_base_line": 339
+    },
+    {
+      "marker": "M22",
+      "after_base_line": 339,
+      "label": "native_family_chart_context",
+      "last_base_line_text": "  (charts : ∀ j, Chart (Z j))",
+      "next_boundary_base_line": 356
+    },
+    {
+      "marker": "M23",
+      "after_base_line": 356,
+      "label": "OriginalMovingNativeRegularAt",
+      "last_base_line_text": "      (charts j).sectionMap (q.1, (q.2, c))) (x, τ))",
+      "next_boundary_base_line": 371
+    },
+    {
+      "marker": "M24",
+      "after_base_line": 371,
+      "label": "OriginalMovingIdentityStateRegular",
+      "last_base_line_text": "      (fun y : StripW1p δ (charts j).planes 4 ↦ (charts j).sectionMap (y, (0, c))) x)",
+      "next_boundary_base_line": 392
+    },
+    {
+      "marker": "M25",
+      "after_base_line": 392,
+      "label": "originalMoving_identity_regular",
+      "last_base_line_text": "    (reassociateSection (charts j).sectionMap) x c hJoint hState",
+      "next_boundary_base_line": 432
+    },
+    {
+      "marker": "M26",
+      "after_base_line": 432,
+      "label": "positive_selection_geometric_input_context",
+      "last_base_line_text": "      (charts (selectedChart i)).physicalMap τ x = u.map)",
+      "next_boundary_base_line": 477
+    },
+    {
+      "marker": "M27",
+      "after_base_line": 477,
+      "label": "originalMoving_residual_positive_regular",
+      "last_base_line_text": "  exact hc i (x, τ) ⟨hx, hp, u, hm⟩ hzero hτ",
+      "next_boundary_base_line": 485
+    },
+    {
+      "marker": "M28",
+      "after_base_line": 485,
+      "label": "identity_input_context",
+      "last_base_line_text": "    hQ W Kfirst Ksecond bfirst bsecond δ input output Z charts c u)",
+      "next_boundary_base_line": 506
+    },
+    {
+      "marker": "M29",
+      "after_base_line": 506,
+      "label": "originalMoving_residual_regular",
+      "last_base_line_text": "  · exact hc τ ht u",
+      "next_boundary_base_line": 527
+    },
+    {
+      "marker": "M30",
+      "after_base_line": 527,
+      "label": "originalMoving_exists_regularParameter_mem_ball",
+      "last_base_line_text": "  exact ⟨c, hball, hc⟩",
+      "next_boundary_base_line": 531
+    },
+    {
+      "marker": "M31",
+      "after_base_line": 531,
+      "label": "module_namespace_end",
+      "last_base_line_text": "end JainFirst.Unconditional.RelativeHomotopyRegularity",
+      "next_boundary_base_line": null
+    }
+  ],
+  "operational_boundary": "Inert diagnostic source only. Do not overwrite accepted Original.lean, add to its12-root contribution, publish a workflow/ref or run without root direction. Any outputs, even a successful compiler result, remain diagnostic-only and separate from the full fresh proof/audit gate.",
+  "earlier_invalid_run_cmd": {
+    "marked_source_sha256": "618cb218787ad82f396c8e4090c9b560b879103f9c2b0971cac0f185ab64f6fc",
+    "marked_plan_sha256": "dc4153ca429103f6f4391e41e6b0b65b7a51a56d55400b0f9972e2a2a83f9264",
+    "reason": "run_cmd re-elaborates all section binders via runTermElabM and isolates stderr by default. Direct getStderr+flush inside it alone is insufficient for the intended cheap raw-streaming diagnostic. The old copy must not be executed."
+  },
+  "execution_constraints": {
+    "lean_memory_mib": 10000,
+    "effective_headroom_min_mib": 12000,
+    "compiler_workers": 1,
+    "acceptance": false,
+    "execution_authorization": "Preparation and immutable diagnostic checkpoint only. No standalone worker, source/ref/manifest mutation, active-worker mutation, or execution is authorized by this plan."
+  },
+  "reconstruction_checks": {
+    "same32marker_ids_and_labels": true,
+    "ordinary_marker_count": 32,
+    "proof_step_marker_count": 4,
+    "original_line_count": 532,
+    "all_last_base_line_text_verified": true,
+    "exact_original_bytes_restored": true,
+    "only_shift": "M00–M17 base lines unchanged; M18–M31 exactly+6 from prior3aa because six-line smoothness body became twelve lines. Diagnostic lines do not count toward base-line positions."
+  },
+  "proof_steps": [
+    {
+      "marker": "P00",
+      "after_base_line": 217,
+      "label": "proof_entry_before_change",
+      "last_base_line_text": "    (q : Parameter) : ContDiffAt ℝ ∞ C.sectionMap (x, q) := by",
+      "next_base_line_text": "  change ContDiffAt ℝ ∞",
+      "declaration": "OriginalMovingChart.section_contDiffAt"
+    },
+    {
+      "marker": "P01",
+      "after_base_line": 221,
+      "label": "after_change_before_apply",
+      "last_base_line_text": "      C.principal_smooth C.zeroth_smooth (|C.centreParameter.1| + 3)) (x, q)",
+      "next_base_line_text": "  apply ContDiffOn.contDiffAt",
+      "declaration": "OriginalMovingChart.section_contDiffAt"
+    },
+    {
+      "marker": "P02",
+      "after_base_line": 223,
+      "label": "after_apply_before_smoothness_supplier",
+      "last_base_line_text": "    (s := C.tube.region ×ˢ (univ : Set Parameter))",
+      "next_base_line_text": "  · exact C.tube.spatialRelativeSection_contDiffOn C.background",
+      "declaration": "OriginalMovingChart.section_contDiffAt"
+    },
+    {
+      "marker": "P03",
+      "after_base_line": 227,
+      "label": "after_smoothness_supplier_before_neighborhood",
+      "last_base_line_text": "      (|C.centreParameter.1| + 3) C.background_mem",
+      "next_base_line_text": "  · exact (C.tube.region_isOpen.prod isOpen_univ).mem_nhds",
+      "declaration": "OriginalMovingChart.section_contDiffAt"
+    }
+  ],
+  "proof_step_prefix": "RH_ORIGINAL_PROOF_STEP",
+  "proof_step_interpretation": [
+    "M17→P00 includes statement elaboration and proof setup before the first tactic callback.",
+    "P00→P01 includes explicit change.",
+    "P01→P02 includes apply ContDiffOn.contDiffAt.",
+    "P02→P03 includes the existing smoothness supplier in the first bullet.",
+    "P03→M18 includes neighborhood proof and declaration finalization."
+  ]
+}

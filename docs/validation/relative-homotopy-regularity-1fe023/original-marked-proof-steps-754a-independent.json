@@ -1,0 +1,113 @@
+{
+  "schema": "jain.relative-homotopy.proof-step-locator-independent-review.v1",
+  "reviewer": "claims_audit",
+  "status": "SOURCE_MECHANISM_RECONSTRUCTION_PASS; INERT_UNCOMPILED",
+  "base": {
+    "commit": "754a7573d3d0c1988771ba77779a336c70aabced",
+    "blob": "0370884e56f6064e3f40352c8d289c172f0e34ab",
+    "sha256": "972c52bceab35cca87688fe1a11dc0ca6fecae55b02adf8f5b4a70e3a9015f14"
+  },
+  "artifacts": {
+    "marked_source": {
+      "blob": "93b3e6d3082f2755d45237936ac2afea131c0abf",
+      "sha256": "5b0403a1185338f324c5ca7e30c1c9ed008e39588186445d55e84e14b420f45e"
+    },
+    "plan": {
+      "blob": "f6457bbf4073da9223629dc62572b575dc42ffae",
+      "sha256": "1004909ccc79669057b121ac2c30561d0a569061ef9bdf086d34cce725221e39"
+    },
+    "removal_certificate": {
+      "blob": "fb8950152d0ebc1c39c73b0732d7f5256ab29532",
+      "sha256": "6ef801289039e63149f06df68430b2671a07489f6fe5d5c97963e364c3157fa0"
+    }
+  },
+  "independent_checks": {
+    "hashes": {
+      "source": "5b0403a1185338f324c5ca7e30c1c9ed008e39588186445d55e84e14b420f45e",
+      "plan": "1004909ccc79669057b121ac2c30561d0a569061ef9bdf086d34cce725221e39",
+      "cert": "6ef801289039e63149f06df68430b2671a07489f6fe5d5c97963e364c3157fa0",
+      "base": "972c52bceab35cca87688fe1a11dc0ca6fecae55b02adf8f5b4a70e3a9015f14"
+    },
+    "exactRestoration": true,
+    "ordinaryMarkers": 32,
+    "proofStepMarkers": 4,
+    "normalBoundaries": true,
+    "proofBoundaries": true,
+    "tacticBeforeVariables": true,
+    "separatePrefix": true,
+    "ordinaryCallbackUnchanged": true
+  },
+  "method": "Fetched all three immutable blobs, independently computed UTF8 SHA256s, removed each exact four proof-step lines/32 ordinary marker commands/tactic prologue/command prologue/Lean import exactly once, and compared the complete result to the separately reviewed037 source. Every marker boundary and proof-step previous/next source line was checked against that source.",
+  "mechanism_review": [
+    "Both callback registrations occur before original section variables. The ordinary direct CommandElab callback is byte-identical to the prior reviewed one.",
+    "The new tactic callback uses actual Prelude `liftM (m := IO) (n := Lean.Elab.Tactic.TacticM)` with named m/n parameters; no invented qualified Tactic.liftIO is used.",
+    "Independently read pinned Lean4.36 Prelude, StateRef, CoreM, Meta.Basic, TermElabM and Tactic.Basic. Prelude defines liftM as monadLift and composes MonadLift steps; ReaderT/StateRefT lift their underlying monad. CoreM supplies IO lifting; MetaM, TermElabM and TacticM are the documented transformer chain.",
+    "The callback performs only getStderr, putStrLn on the fixed literal and flush. It does not inspect, assign, close or reorder goals, invoke runTermElabM/run_cmd/run_tac, elaborate proof terms, or call tactics.",
+    "Tactic.Basic evalTactic dispatches registered elaborators through TacticM. Thus the markers between apply and the first bullet, and after the completed first bullet before the second, preserve the pending goals. There is no marker inserted inside or after an already closed bullet.",
+    "The separate RH_ORIGINAL_PROOF_STEP prefix leaves the stock helper's32 ordinary RH_ORIGINAL_DIAG marker inventory unchanged; raw controller logs retain the additional lines."
+  ],
+  "proof_step_interpretation": [
+    "M17→P00 includes statement elaboration and proof setup before the first tactic callback.",
+    "P00→P01 includes explicit change.",
+    "P01→P02 includes apply ContDiffOn.contDiffAt.",
+    "P02→P03 includes the existing smoothness supplier in the first bullet.",
+    "P03→M18 includes neighborhood proof and declaration finalization."
+  ],
+  "primary_sources_reviewed": [
+    {
+      "repository": "leanprover/lean4",
+      "path": "src/Lean/CoreM.lean",
+      "blob": "bd521cb0b878d111a0a7c5c29d0a01fdc3772aea",
+      "finding": "stderrAsMessages defaults to true."
+    },
+    {
+      "repository": "leanprover/lean4",
+      "ref": "v4.36.0",
+      "path": "src/Init/Prelude.lean",
+      "blob": "93cc20f0a801552ea7ca6ecfca2238c13ea48c5d",
+      "finding": "MonadLiftT parameters are m/n; liftM abbreviates monadLift. The transitive lifting instance composes direct MonadLift steps."
+    },
+    {
+      "repository": "leanprover/lean4",
+      "ref": "v4.36.0",
+      "path": "src/Lean/CoreM.lean",
+      "blob": "bd521cb0b878d111a0a7c5c29d0a01fdc3772aea",
+      "finding": "Core.liftIOCore implements MonadLift IO CoreM."
+    },
+    {
+      "repository": "leanprover/lean4",
+      "ref": "v4.36.0",
+      "path": "src/Lean/Meta/Basic.lean",
+      "blob": "11a50bf8ac4ac8714ec41c0c055b9ce72958962c",
+      "finding": "MetaM is ReaderT over StateRefT over CoreM."
+    },
+    {
+      "repository": "leanprover/lean4",
+      "ref": "v4.36.0",
+      "path": "src/Lean/Elab/Term/TermElabM.lean",
+      "blob": "078679db07fa4b6b72b2fcb046ae9cef65eeef19",
+      "finding": "TermElabM is ReaderT over StateRefT over MetaM."
+    },
+    {
+      "repository": "leanprover/lean4",
+      "ref": "v4.36.0",
+      "path": "src/Lean/Elab/Tactic/Basic.lean",
+      "blob": "40532cb931784319289a24caf8ccbccdb791ce9d",
+      "finding": "TacticM is ReaderT over StateRefT over TermElabM; Tactic callbacks are Syntax→TacticM Unit. evalTactic dispatches registered elaborators directly. No invented Lean.Elab.Tactic.liftIO is used."
+    },
+    {
+      "repository": "leanprover/lean4",
+      "ref": "v4.36.0",
+      "path": "src/Init/Control/StateRef.lean",
+      "blob": "5150269359a0a65aeede44f84d2e8b24709af089",
+      "finding": "StateRefT' supplies MonadLift from its underlying monad; ReaderT lifting is in Prelude."
+    }
+  ],
+  "scope_and_limits": [
+    "This approves only the inert diagnostic source/plan/certificate, not a new workflow or execution. A pin-only standalone helper/workflow refresh needs its own exact review.",
+    "The target remains separate OriginalMarked. The active twelve-root proof, contribution manifest and94-head inventory are untouched.",
+    "Reached callbacks localize frontend progress, not asynchronous proof verification, a demonstrated root cause or successful compilation.",
+    "Existing fixed10000MiB/12000MiB/300-second diagnostic limits and actual receipts must remain unchanged in any later worker.",
+    "No compiler/local command/branch mutation was performed by this reviewer. Even a successful diagnostic is excluded from owned proof and full Audit acceptance. Full attempt3 remains pending."
+  ]
+}
