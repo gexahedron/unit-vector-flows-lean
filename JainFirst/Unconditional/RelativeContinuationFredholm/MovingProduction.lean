@@ -42,6 +42,42 @@ set_option maxHeartbeats 17000000
 set_option synthInstance.maxHeartbeats 240000
 set_option diagnostics true
 
+/-- Freeze an arbitrary parameter factor of the already identified joint
+derivative. Only the real neck column is added to the Fredholm state map. -/
+private theorem relativeProduction_fixedParameter_isFredholm
+    {E Y P : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [NormedAddCommGroup Y] [NormedSpace ℝ Y]
+    [NormedAddCommGroup P] [NormedSpace ℝ P]
+    (Ψ : E × (ℝ × P) → Y) (L : E →L[ℝ] Y) (B : (ℝ × P) →L[ℝ] Y)
+    (T : ℝ) (p : P) (hΨ : HasFDerivAt Ψ (L.coprod B) ((0 : E), (T, p)))
+    (hL : L.IsFredholm) :
+    (fderiv ℝ (fun q : E × ℝ ↦ Ψ (q.1, (q.2, p))) ((0 : E), T)).IsFredholm := by
+  let ι : E × ℝ →L[ℝ] E × (ℝ × P) :=
+    (ContinuousLinearMap.fst ℝ E ℝ).prod
+      ((ContinuousLinearMap.inl ℝ ℝ P).comp (ContinuousLinearMap.snd ℝ E ℝ))
+  have hι₀ : HasFDerivAt
+      (fun q : E × ℝ ↦ ι q + ((0 : E), ((0 : ℝ), p))) ι ((0 : E), T) :=
+    (hasFDerivAt_add_const_iff (𝕜 := ℝ) (f := fun q : E × ℝ ↦ ι q)
+      (f' := ι) (x := ((0 : E), T)) ((0 : E), ((0 : ℝ), p))).2
+      (ι.hasFDerivAt (x := ((0 : E), T)))
+  have hι : HasFDerivAt (fun q : E × ℝ ↦ (q.1, (q.2, p))) ι ((0 : E), T) := by
+    simpa [ι] using hι₀
+  have he : (L.coprod B).comp ι =
+      L.coprod (B.comp (ContinuousLinearMap.inl ℝ ℝ P)) := by
+    apply ContinuousLinearMap.ext
+    intro q
+    simp [ι]
+  have h : HasFDerivAt (fun q : E × ℝ ↦ Ψ (q.1, (q.2, p)))
+      ((L.coprod B).comp ι) ((0 : E), T) :=
+    HasFDerivAt.comp (x := ((0 : E), T))
+      (f := fun q : E × ℝ ↦ (q.1, (q.2, p))) (f' := ι)
+      (g := Ψ) (g' := L.coprod B) hΨ hι
+  have hRestricted : HasFDerivAt (fun q : E × ℝ ↦ Ψ (q.1, (q.2, p)))
+      (L.coprod (B.comp (ContinuousLinearMap.inl ℝ ℝ P))) ((0 : E), T) :=
+    he ▸ h
+  rw [hRestricted.fderiv]
+  exact hL.coprod_of_finiteDimensional (B.comp (ContinuousLinearMap.inl ℝ ℝ P))
+
 variable {Index : Type} [Fintype Index]
 local notation "R²" => EuclideanSpace ℝ (Fin 2)
 local notation "Point" => ℝ × ℝ
@@ -229,16 +265,17 @@ theorem exists_actualRelativeMovingSection_fredholm
   obtain ⟨hZeroSection,Bparam,hTotal,hParam⟩ :=
     moving_section_jointAtCenter W forward Kplus Kminus bplus bminus C.tube p₀ u C.map_zero
       C.background C.backgroundDomain C.backgroundDomain_open G F hG hF C.background_mem hGn hFn
+  let Ψ : StripW1p δ C.planes 4 × Parameter → TargetLp :=
+    C.tube.spatialRelativeSection C.background C.backgroundDomain
+      C.backgroundDomain_open p₀ G F hG hF (|p₀.1| + 3)
   let L : StripW1p δ C.planes 4 →L[ℝ] TargetLp :=
     C.tube.spatialLinearization C.background C.backgroundDomain
       C.backgroundDomain_open (fun x ↦ G (p₀,x)) (fun x ↦ F (p₀,x))
       (contDiffOn_coeff_freeze p₀ hG) (contDiffOn_coeff_freeze p₀ hF)
   have hOperator : Meta.stateOperator = L := rfl
   have hFredLiteral : L.IsFredholm := hOperator ▸ hFred
-  have hGeom := moving_geometricDerivative_isFredholm (Z := Jet)
-    W forward Kplus Kminus bplus bminus
-    C.tube p₀ u C.map_zero C.background C.backgroundDomain C.backgroundDomain_open
-    G F hG hF C.background_mem hGn hFn hFredLiteral
+  have hGeom := relativeProduction_fixedParameter_isFredholm
+    Ψ L Bparam p₀.1 p₀.2 hTotal hFredLiteral
   exact ⟨C,G,F,hG,hF,hGn,hFn,hSmooth,hZeroSection,hL,hFredLiteral,hGeom,Bparam,hTotal,hParam,hCore⟩
 
 end JainFirst.Unconditional.RelativeContinuationFredholm
