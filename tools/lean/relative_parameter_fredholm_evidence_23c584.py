@@ -236,7 +236,7 @@ def validate_request(request, inventory_raw):
             "Dedicated workflow must compile its own exact checkout")
     require(provider["event"] == "push" and provider["workflow_id"] == 448439328
             and provider["workflow_path"] == ".github/workflows/relative-parameter-fredholm-validation-23c584.yml"
-            and provider["branch"] == "codex/23c584-parameter-fredholm-validation",
+            and provider["branch"] == "codex/23c584-parameter-fredholm-final-validation",
             "Wrong dedicated producer workflow")
     require(provider["artifact_name"] == "lean-checkpoint-" + str(provider["run_attempt"]),
             "Artifact does not name exact attempt")
