@@ -5,6 +5,25 @@ Base source: `30dfdad5fc88cc08436c3f1e4a98f24134aad287`.
 Branch: `codex/identity-face-regularity-20261210-aa86`.
 
 
+## Current V13 unused-tactic repair checkpoint
+
+Run [48519803543](https://github.com/gexahedron/unit-vector-flows-lean/actions/runs/48519803543)
+tested source 688b8046. All 64 dependency targets and the full non-owned
+boundary passed. Thirteen owned roots passed; SelectedIdentityAdoption
+was rejected by --wfail solely for unused `<;>` and unreachable `ring`,
+and its final consumer was blocked. The earlier density, profile and
+kernel errors are absent from the complete diagnostic log. No full fresh
+cohort, Audit or runtime acceptance ran.
+
+The candidate removes exactly the nine-byte suffix ` <;> ring` from the
+already successful incoming-profile simplification. Every other source
+byte is unchanged. See v13-diagnostic-repairs.md and the exact
+v13-selected-identity-repair packet. The original selected packet,
+weight, full endpoints and all public statements are retained; linters
+and all acceptance gates remain enabled. This source-only repair and
+the final consumer still require an actual compiler run. The identity
+action and its original parameter-sections prerequisite remain Open.
+
 ## Current V12 selected-section transport repair checkpoint
 
 Run [48512621902](https://github.com/gexahedron/unit-vector-flows-lean/actions/runs/48512621902)
