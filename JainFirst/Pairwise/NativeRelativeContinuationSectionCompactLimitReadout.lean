@@ -60,6 +60,30 @@ private local instance compactLimitJetFibreNormedSpace
     NormedSpace ℝ (CompactReadoutJet index × (index → R²)) :=
   Prod.normedSpace
 
+/-- Isolate the ordinary uniqueness-of-limits argument from the dependent
+retained packet. Both maps and both source neighborhoods are explicit. -/
+private theorem compactLimit_eq_of_continuousOn
+    {T X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y] [T2Space Y]
+    {l : Filter T} [l.NeBot] {f : T → X} {a : X}
+    {U V : Set X} {G H : X → Y}
+    (hG : ContinuousOn G U) (hH : ContinuousOn H V)
+    (haU : a ∈ U) (haV : a ∈ V)
+    (hf : Tendsto f l (𝓝 a))
+    (hfU : ∀ᶠ i in l, f i ∈ U) (hfV : ∀ᶠ i in l, f i ∈ V)
+    (hEq : (fun i ↦ G (f i)) =ᶠ[l] (fun i ↦ H (f i))) :
+    G a = H a := by
+  have hfWithinU : Tendsto f l (𝓝[U] a) :=
+    tendsto_nhdsWithin_iff.mpr ⟨hf, hfU⟩
+  have hfWithinV : Tendsto f l (𝓝[V] a) :=
+    tendsto_nhdsWithin_iff.mpr ⟨hf, hfV⟩
+  have hGU : Tendsto G (𝓝[U] a) (𝓝 (G a)) := hG a haU
+  have hHV : Tendsto H (𝓝[V] a) (𝓝 (H a)) := hH a haV
+  have hLeft : Tendsto (fun i ↦ G (f i)) l (𝓝 (G a)) :=
+    Filter.Tendsto.comp hGU hfWithinU
+  have hRight : Tendsto (fun i ↦ H (f i)) l (𝓝 (H a)) :=
+    Filter.Tendsto.comp hHV hfWithinV
+  exact tendsto_nhds_unique hLeft (hRight.congr' hEq.symm)
+
 variable {Edge : Type} [Fintype Edge]
   {B₀ B₁ H₀ H₁ N₀ N₁ : Type}
   [NormedAddCommGroup B₀] [NormedSpace ℝ B₀] [FiniteDimensional ℝ B₀]
@@ -130,8 +154,9 @@ theorem limit_eq_physicalReadout
   have hD := C.background_mem hCl
   have hOK : (β, (0 : Fibre)) ∈ domain C.readout C.ambientDomain :=
     C.coefficientDomain ⟨hD, mem_ball_self C.tube.radius_pos⟩
-  let G (x : Jet × Fibre) := (P.principal (p₀, x), P.zeroth (p₀, x))
-  let H (x : Jet × Fibre) :=
+  let G (x : Jet × Fibre) : (Fibre →L[ℝ] Fibre) × Fibre :=
+    (P.principal (p₀, x), P.zeroth (p₀, x))
+  let H (x : Jet × Fibre) : (Fibre →L[ℝ] Fibre) × Fibre :=
     (NativeSelectedContinuationSection.principal C.readout C.clock J (p₀.2, x),
       NativeSelectedContinuationSection.zeroth C.readout C.clock J V (p₀.2, x))
   have hG : ContinuousOn G
@@ -169,14 +194,13 @@ theorem limit_eq_physicalReadout
     filter_upwards [hne] with x hx
     have hβx : Tendsto (fun s ↦ (C.background (s, t), x)) l (𝓝 (β, x)) :=
       hβ.prodMk_nhds tendsto_const_nhds
-    have hLd : Tendsto (fun s ↦ G (C.background (s, t), x)) l (𝓝 (G (β, x))) :=
-      (hG _ ⟨hD, hx.1⟩).tendsto.comp
-        (tendsto_nhdsWithin_iff.mpr ⟨hβx, Eventually.of_forall fun s ↦
-          ⟨C.background_mem (subset_closure (mem_range_self (s, t))), hx.1⟩⟩)
-    have hEventually := hβx.eventually (hov.mem_nhds hx.2)
-    have hRd : Tendsto (fun s ↦ H (C.background (s, t), x)) l (𝓝 (H (β, x))) :=
-      (hH _ hx.2).tendsto.comp
-        (tendsto_nhdsWithin_iff.mpr ⟨hβx, hEventually⟩)
+    have hInDomain : ∀ᶠ s in l,
+        (C.background (s, t), x) ∈ C.backgroundDomain ×ˢ ball (0 : Fibre) C.tube.radius :=
+      Eventually.of_forall fun s ↦
+        ⟨C.background_mem (subset_closure (mem_range_self (s, t))), hx.1⟩
+    have hEventually : ∀ᶠ s in l,
+        (C.background (s, t), x) ∈ domain C.readout C.ambientDomain :=
+      hβx.eventually (hov.mem_nhds hx.2)
     have hEq : (fun s ↦ G (C.background (s, t), x)) =ᶠ[l]
         (fun s ↦ H (C.background (s, t), x)) := by
       filter_upwards [hEventually] with s hd
@@ -197,7 +221,9 @@ theorem limit_eq_physicalReadout
         exact hg.symm
       · rw [C.background_jet (s, t) hzC]
         exact hf.symm
-    exact tendsto_nhds_unique hLd (hRd.congr' hEq.symm)
+    exact compactLimit_eq_of_continuousOn
+      (G := G) (H := H) (a := (β, x)) (f := fun s ↦ (C.background (s, t), x))
+      hG hH ⟨hD, hx.1⟩ hx.2 hβx hInDomain hEventually hEq
   have hZ : (fun x : Fibre ↦ (G (β, x)).2) =ᶠ[𝓝 0]
       (fun x ↦ (H (β, x)).2) :=
     hPair.mono fun _ h ↦ congrArg Prod.snd h
