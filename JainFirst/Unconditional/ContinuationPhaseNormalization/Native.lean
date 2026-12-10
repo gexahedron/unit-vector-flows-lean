@@ -66,13 +66,14 @@ theorem exists_reference_small_returns
     (m : ℕ → C(Point, M)) (hm : Tendsto m atTop (𝓝 (physicalReadback u.map))) :
     ∃ q : ℕ → ℝ, Tendsto q atTop (𝓝 0) ∧
       ∀ᶠ n in atTop,
-        physicalTranslate (q n) (m n) ∈ referenceDomain β C a₀ ∧
-        referencePhase β ℓ C a₀ (physicalTranslate (q n) (m n)) = 0 := by
+        physicalTranslate (q n) (m n) ∈ referenceDomain (I := I) β C a₀ ∧
+        referencePhase (I := I) β ℓ C a₀ (physicalTranslate (q n) (m n)) = 0 := by
   obtain ⟨hu, hzero⟩ :=
     reference_phase_centre S β hInterior ℓ C hSource hGraph u a₀ hCentre
   exact exists_small_returns_of_normalized_phase
-    (referenceDomain β C a₀) (referenceDomain_isOpen β hCompact C a₀)
-    (referencePhase β ℓ C a₀) (referencePhase_continuousOn β hβ.continuous hCompact ℓ C a₀)
+    (referenceDomain (I := I) β C a₀) (referenceDomain_isOpen (I := I) β hCompact C a₀)
+    (referencePhase (I := I) β ℓ C a₀)
+    (referencePhase_continuousOn (I := I) β hβ.continuous hCompact ℓ C a₀)
     (physicalReadback u.map) hu hzero
     (reference_phase_hasDerivAt S β hβ hCompact hInterior ℓ C hSource hGraph
       u a₀ hCentre hNorm) m hm
@@ -86,8 +87,8 @@ theorem exists_reference_negative_necks
     ∃ R : ℕ → ℝ, Tendsto R atTop atTop ∧
       Tendsto (fun n ↦ R n - |a n|) atTop (𝓝 0) ∧
       (∀ᶠ n in atTop, 0 < R n ∧
-        physicalTranslate (R n) (physicalReadback (w n)) ∈ referenceDomain β C a₀ ∧
-        referencePhase β ℓ C a₀
+        physicalTranslate (R n) (physicalReadback (w n)) ∈ referenceDomain (I := I) β C a₀ ∧
+        referencePhase (I := I) β ℓ C a₀
           (physicalTranslate (R n) (physicalReadback (w n))) = 0) ∧
       Tendsto (fun n ↦ physicalTranslate (R n) (physicalReadback (w n))) atTop
         (𝓝 (physicalReadback u.map)) := by
@@ -106,8 +107,8 @@ theorem exists_reference_positive_necks
     ∃ R : ℕ → ℝ, Tendsto R atTop atTop ∧
       Tendsto (fun n ↦ R n - |a n|) atTop (𝓝 0) ∧
       (∀ᶠ n in atTop, 0 < R n ∧
-        physicalTranslate (-R n) (physicalReadback (w n)) ∈ referenceDomain β C a₀ ∧
-        referencePhase β ℓ C a₀
+        physicalTranslate (-R n) (physicalReadback (w n)) ∈ referenceDomain (I := I) β C a₀ ∧
+        referencePhase (I := I) β ℓ C a₀
           (physicalTranslate (-R n) (physicalReadback (w n))) = 0) ∧
       Tendsto (fun n ↦ physicalTranslate (-R n) (physicalReadback (w n))) atTop
         (𝓝 (physicalReadback u.map)) := by
@@ -132,8 +133,8 @@ theorem native_negative_phase_normalization
     ∃ R : ℕ → ℝ, Tendsto R atTop atTop ∧
       Tendsto (fun n ↦ R n - |a n|) atTop (𝓝 0) ∧
       (∀ᶠ n in atTop, 0 < R n ∧
-        physicalTranslate (R n) (physicalReadback ((w n).map)) ∈ referenceDomain β C a₀ ∧
-        referencePhase β ℓ C a₀
+        physicalTranslate (R n) (physicalReadback ((w n).map)) ∈ referenceDomain (I := I) β C a₀ ∧
+        referencePhase (I := I) β ℓ C a₀
           (physicalTranslate (R n) (physicalReadback ((w n).map))) = 0) ∧
       Tendsto (fun n ↦ physicalTranslate (R n) (physicalReadback ((w n).map))) atTop
         (𝓝 (physicalReadback u.map)) ∧
@@ -155,8 +156,8 @@ theorem native_positive_phase_normalization
     ∃ R : ℕ → ℝ, Tendsto R atTop atTop ∧
       Tendsto (fun n ↦ R n - |a n|) atTop (𝓝 0) ∧
       (∀ᶠ n in atTop, 0 < R n ∧
-        physicalTranslate (-R n) (physicalReadback ((w n).map)) ∈ referenceDomain β C a₀ ∧
-        referencePhase β ℓ C a₀
+        physicalTranslate (-R n) (physicalReadback ((w n).map)) ∈ referenceDomain (I := I) β C a₀ ∧
+        referencePhase (I := I) β ℓ C a₀
           (physicalTranslate (-R n) (physicalReadback ((w n).map))) = 0) ∧
       Tendsto (fun n ↦ physicalTranslate (-R n) (physicalReadback ((w n).map))) atTop
         (𝓝 (physicalReadback u.map)) ∧

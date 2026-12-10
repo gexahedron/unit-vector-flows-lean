@@ -1,10 +1,13 @@
 {
   "schema": "jain-first.continuation-phase-normalization.publication-proposal.v1",
   "publicationState": "inactive_proposal_not_acceptance",
-  "graphSnapshotCommit": "66fd24c6e772ed443a11acc99ccca074eee4425a",
-  "implementationSourceBaseCommit": "e8df0eac77f79647bb9b376f5103ef68c39f4dda",
-  "implementationSourceSnapshotCommit": "e8df0eac77f79647bb9b376f5103ef68c39f4dda",
-  "implementationSourcesMatchBaseCommit": true,
+  "graphSnapshotCommit": "e161c90c283986c398715aced85a2e2f69f77dda",
+  "implementationSourceBaseCommit": "e1da4b70249eb4a9234bccf5795a107a2ddbb47c",
+  "implementationSourceSnapshotCommit": null,
+  "implementationSourcesMatchBaseCommit": false,
+  "implementationSourcePathsDifferingFromBaseCommit": [
+    "JainFirst/Unconditional/ContinuationPhaseNormalization/Native.lean"
+  ],
   "prerequisiteSnapshot": {
     "continuation-maps--index-one-broken-convergence": {
       "status": "open",
@@ -15,11 +18,52 @@
       "nodeSha256": "e43d4e529b9c198db77eea02ef76b9fd5064b4313b565894ad962b89b20292be"
     }
   },
-  "mainReferenceAtReview": "origin/main",
+  "mainReferenceAtReview": "e161c90c283986c398715aced85a2e2f69f77dda",
   "requiresRefreshBeforeApplication": true,
   "action": "continuation-maps--breaking-phase-normalization",
   "oldActionSha256": "5a02782de6acf01bf1dd78680c861671b1073c12f6a3f2a1d57fff8e9d089b00",
   "sourceAuditPath": "blueprint/evidence/complete-source-audit.json",
+  "activeActionMirrorPaths": [
+    "blueprint/milestones.json",
+    "blueprint/atomic/catalogue.json"
+  ],
+  "proposedCatalogueAction": {
+    "status": "conditional",
+    "legacyId": "continuation-regularity",
+    "group": "Ordinary strips and minimal discs",
+    "paper": "s3",
+    "paperLabel": "§3",
+    "id": "continuation-maps--breaking-phase-normalization",
+    "title": "Normalize the autonomous phase near a continuation breaking",
+    "statement": "For every native index-one sequence converging at strip level to an allowed breaking b with end centres a_n, there are necks R_n→∞ with R_n-|a_n|→0 such that, for all sufficiently large n, the retained physical phase of u vanishes on the end readback of v_n, namely v_n(s-R_n,t) for a negative breaking and v_n(s+R_n,t) for a positive breaking.",
+    "needs": [
+      "continuation-maps--breaking-phase-slice",
+      "continuation-maps--index-one-broken-convergence"
+    ],
+    "files": [
+      "JainFirst/Unconditional/ContinuationPhaseNormalization/Core.lean",
+      "JainFirst/Unconditional/ContinuationPhaseNormalization/SequenceRoots.lean",
+      "JainFirst/Unconditional/ContinuationPhaseNormalization/PhaseReturn.lean",
+      "JainFirst/Unconditional/ContinuationPhaseNormalization/Domain.lean",
+      "JainFirst/Unconditional/ContinuationPhaseNormalization/ReferenceDerivative.lean",
+      "JainFirst/Unconditional/ContinuationPhaseNormalization/ReferenceIntegral.lean",
+      "JainFirst/Unconditional/ContinuationPhaseNormalization/Native.lean",
+      "JainFirst/Unconditional/ContinuationPhaseNormalization/Audit.lean",
+      "JainFirst/Unconditional/ContinuationPhaseNormalization/AuditScan.lean"
+    ],
+    "evidence": "The same retained tubular phase is normalized on the supplied continuation sequence. Its positive-translation derivative is proved to be one from the original inverse-chart frame law and normalized compact covector. Local continuity and the intermediate value theorem construct shifts tending to zero on the original sequence. The signed necks tend to positive infinity, differ from the original centre magnitudes by a quantity tending to zero, and give exact eventual phase zero with the same autonomous limit. The central continuation reading remains at zero. Conditional only on the two original phase-slice and broken-convergence inputs. See docs/validation/continuation-phase-normalization-5e363/independent-acceptance.json, docs/validation/continuation-phase-normalization-5e363/paper-contract-review.md, and docs/validation/continuation-phase-normalization-5e363/upstream-reference-review.md.",
+    "assumptions": "Retain the selected problem and allowed breaking b specified in continuation-maps--breaking-preglue, the original δ, and the same preglue, frames, phase and correction family; only thresholds may increase. The phase is the one fixed in breaking-phase-slice and the limiting autonomous representative is unchanged. The central continuation map is not translated.",
+    "conditionalOn": [
+      {
+        "node": "continuation-maps--breaking-phase-slice",
+        "hypothesis": "For the same allowed breaking and unchanged autonomous representative u, supply the original fixed physical phase slice: its retained tube and full-radius augmented inverse chart, original offset, smooth compact interior cutoff and covector, centre equality and normalization integral. These are exactly the fields of the supplied OriginalReferencePhase; no continuous-return function or phase derivative is assumed."
+      },
+      {
+        "node": "continuation-maps--index-one-broken-convergence",
+        "hypothesis": "For the same native index-one sequence and allowed breaking, supply the original end centres a_n tending to negative or positive infinity, the smooth compact-window reading converging to the same autonomous representative u, and the original central smooth reading at centre zero. The normalization consumes these readings without extracting another subsequence or translating the continuation component."
+      }
+    ]
+  },
   "proposedAction": {
     "status": "conditional",
     "legacyId": "continuation-regularity",
@@ -292,7 +336,7 @@
       {
         "path": "JainFirst/Unconditional/ContinuationPhaseNormalization/Native.lean",
         "declaration": "JainFirst.Unconditional.ContinuationPhaseNormalization.exists_reference_negative_necks",
-        "line": 83,
+        "line": 84,
         "role": "statement",
         "materialHypotheses": "Consumes the original compact-window reading with a_n tending to negative infinity; preserves the original phase, source sequence and autonomous limit.",
         "kind": "theorem"
@@ -300,7 +344,7 @@
       {
         "path": "JainFirst/Unconditional/ContinuationPhaseNormalization/Native.lean",
         "declaration": "JainFirst.Unconditional.ContinuationPhaseNormalization.exists_reference_positive_necks",
-        "line": 103,
+        "line": 104,
         "role": "statement",
         "materialHypotheses": "Consumes the original compact-window reading with a_n tending to positive infinity; preserves all supplied geometric data.",
         "kind": "theorem"
@@ -308,7 +352,7 @@
       {
         "path": "JainFirst/Unconditional/ContinuationPhaseNormalization/Native.lean",
         "declaration": "JainFirst.Unconditional.ContinuationPhaseNormalization.native_negative_phase_normalization",
-        "line": 126,
+        "line": 127,
         "role": "statement",
         "materialHypotheses": "Actual continuation strips for the same datum, tracks and full endpoints; original SmoothReading supplies values. The same u and central reading at zero are retained; phase zero and neck positivity are eventual.",
         "kind": "theorem"
@@ -316,7 +360,7 @@
       {
         "path": "JainFirst/Unconditional/ContinuationPhaseNormalization/Native.lean",
         "declaration": "JainFirst.Unconditional.ContinuationPhaseNormalization.native_positive_phase_normalization",
-        "line": 149,
+        "line": 150,
         "role": "statement",
         "materialHypotheses": "The corresponding native positive-end statement with literal v_n(s+R_n,t); no translation of the central continuation map or new subsequence.",
         "kind": "theorem"
@@ -366,7 +410,7 @@
     "JainFirst/Unconditional/ContinuationPhaseNormalization/Domain.lean": "2d520d7a521e34e3c3b7c5ea4ca9224aeb593a05c8dd844c9264de9381a3b007",
     "JainFirst/Unconditional/ContinuationPhaseNormalization/ReferenceDerivative.lean": "39679f5a5a0bb344c01f2d45d8ed9b1179439b12f0545d5c10692f4fd8651af6",
     "JainFirst/Unconditional/ContinuationPhaseNormalization/ReferenceIntegral.lean": "3af3724ec4e1c027ad45e129fbd36c2d2c0ca90cf424928eb6b65df6f877f90b",
-    "JainFirst/Unconditional/ContinuationPhaseNormalization/Native.lean": "b6b4bdb90c7b496b2203ddfa6ef2da4f5493c7a380fd9b29f18a5860bbfd1418",
+    "JainFirst/Unconditional/ContinuationPhaseNormalization/Native.lean": "87ece5055c45536cc95e690bd3b3370d1299f06e9ebdf18fe876ce369059d35d",
     "JainFirst/Unconditional/ContinuationPhaseNormalization/Audit.lean": "0a7c8197ab4eecab66743c6f17b5166426303125b1a819fb1f8c411a577c4fd9",
     "JainFirst/Unconditional/ContinuationPhaseNormalization/AuditScan.lean": "0294a4816385642aed5dd39a232d3cf0e54a9b648f3662f69f5902bec8985811"
   },
@@ -405,27 +449,27 @@
     "Complete all 9 fresh strict checks; recover a successful exhaustive actual-origin audit transcript.",
     "Independently review all 32 full exported types and 5 contract bodies with author separation: claims_audit reviews generic three modules; paper_audit reviews geometric four modules.",
     "Bind final source hashes, audit totals, allowed/observed recursive axioms, run/attempt/artifact IDs and review hashes in independent-acceptance.json.",
-    "Replace only target node and its activeContracts row; add the unique receipt entry and current 9 source hashes, preserving all other receipt entries.",
+    "Replace only the target node in milestones.json and its identical atomic/catalogue.json record, plus its activeContracts row; add the unique receipt entry and current 9 source hashes, preserving every peer action, catalogue entry and receipt field.",
     "Copy the exact previous target action to the named history file.",
     "Recompute statusCounts from the refreshed post-update graph; preserve activeNodeCount and activeEdgeCount.",
     "Rebuild blueprint/index.html through python3 blueprint/build.py without --freeze or --relayout; verify no node/edge/layout/header changes except the intended action content/status."
   ],
   "currentSnapshotCountsOnly": {
     "before": {
-      "proved": 608,
-      "open": 169,
-      "conditional": 14
+      "proved": 615,
+      "open": 155,
+      "conditional": 9
     },
     "afterIfNoPeerChanges": {
-      "proved": 608,
-      "open": 168,
-      "conditional": 15
+      "proved": 615,
+      "open": 154,
+      "conditional": 10
     },
-    "nodes": 791,
-    "edges": 2340
+    "nodes": 779,
+    "edges": 2207
   },
   "untouchedFilesAndFields": [
-    "All other action records and all other activeContracts rows",
+    "All other action and atomic/catalogue records, and all other activeContracts rows",
     "meta.sourceAudit pointer",
     "All frozen layout files and edge paths",
     "Blueprint header policy",

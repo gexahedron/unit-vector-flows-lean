@@ -245,7 +245,7 @@ or acceptance of the final exported compiler records.
 | `Domain.lean` | `2d520d7a521e34e3c3b7c5ea4ca9224aeb593a05c8dd844c9264de9381a3b007` |
 | `ReferenceDerivative.lean` | `39679f5a5a0bb344c01f2d45d8ed9b1179439b12f0545d5c10692f4fd8651af6` |
 | `ReferenceIntegral.lean` | `3af3724ec4e1c027ad45e129fbd36c2d2c0ca90cf424928eb6b65df6f877f90b` |
-| `Native.lean` | `b6b4bdb90c7b496b2203ddfa6ef2da4f5493c7a380fd9b29f18a5860bbfd1418` |
+| `Native.lean` | `87ece5055c45536cc95e690bd3b3370d1299f06e9ebdf18fe876ce369059d35d` |
 
 The derivative repair makes the ordinary `E → E` chain-rule derivatives and
 their equality explicit. Its local Hausdorff instance is inferred from the
@@ -267,3 +267,11 @@ physical readback identity, after the same measure-restriction simplification.
 This changes only proof elaboration: the derivative, phase, normalization,
 original offset, hypotheses and conclusions remain identical. The updated
 integral hash above records this independently reviewed candidate.
+
+The native elaboration repair supplies the already retained model explicitly
+as `(I := I)` to `referenceDomain`, `referencePhase`, and their openness and
+continuity theorems. This is the same model carried by the supplied tube,
+inverse chart, autonomous strip and continuation datum. It introduces no
+new model selection, geometric premise or conclusion, and changes no sign,
+readback, phase or central-reading clause. The Native hash above records the
+repaired candidate; its final compiled-type review remains pending.

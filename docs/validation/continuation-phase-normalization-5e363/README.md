@@ -4,18 +4,30 @@ Claim: [#215](https://github.com/gexahedron/unit-vector-flows-lean/issues/215).
 
 Action: `continuation-maps--breaking-phase-normalization`.
 
-This contribution retains the original continuation problem and autonomous end
-representative, the same fixed physical phase, weight, full endpoints, frames and
-correction family. Its only geometric inputs are the original physical phase
-slice and the compact-window end convergence of the original sequence. The
-central continuation map is never translated.
+**Status: Open; final validation is pending.** All seven implementation sources
+and both audit sources are written. No active blueprint promotion has been made.
 
-At a negative breaking, small phase-return shifts `q_n -> 0` change the
-original centre `a_n -> -infinity` to the neck `R_n = q_n - a_n`. At a positive
-breaking, `a_n -> +infinity` gives `R_n = a_n - q_n`. Thus `R_n -> +infinity`
-and `R_n - |a_n| -> 0`, and the retained phase is exactly zero on the signed
-end readback. The proof must use the compact-open topology on the physical strip;
-uniform convergence on the entire compactified square is not an allowed input.
+## Mathematical construction
+
+The construction consumes the original phase-slice fields and broken-convergence
+readings. It retains the same continuation problem, autonomous representative,
+fixed physical phase, weight, full endpoints, frames and correction family.
+The actual inverse-chart derivative and original covector normalization give
+phase derivative one along the limiting autonomous strip. Continuity and the
+intermediate value theorem then construct small phase-return shifts `q_n -> 0`
+on the supplied sequence. A continuous return function is not an input.
+
+For negative centres `a_n -> -infinity`, set `R_n = q_n - a_n`; the readback is
+`v_n(s-R_n,t)`. For positive centres `a_n -> +infinity`, set `R_n = a_n - q_n`;
+the readback is `v_n(s+R_n,t)`. In both cases `R_n -> +infinity` and
+`R_n - |a_n| -> 0`. Neck positivity, membership in the original phase domain
+and exact phase zero hold for all sufficiently large `n`. This eventual
+quantifier makes the local phase argument explicit.
+
+The normalized end reading still converges to the same autonomous map in the
+compact-open topology. The argument uses the original compact-window strip
+convergence and takes no further subsequence. The central continuation reading
+remains at centre zero, with the original sequence unchanged.
 
 ## Ownership
 
@@ -27,14 +39,17 @@ with their existing owners.
 
 ## Validation status
 
-The generic signed-neck core, local scalar root selection, and phase-return
-application have passed incremental Lean checks. They use the original sequence
-and need a normalized derivative only at its limiting map. The actual tubular
-derivative and native continuation application are in progress. Final fresh
-checks and acceptance remain pending; the original action remains Open. The exact original contract is saved beside
-this file. All implementation and audit roots must receive fresh strict checks,
-an exhaustive actual-origin/axiom/type audit, and independent original-contract
-and executable-evidence review before status publication.
+The generic signed-neck core, local scalar root selection and phase-return
+application have passed incremental Lean checks. The complete contribution
+awaits fresh strict checks of all nine roots, the exhaustive actual-origin,
+recursive-axiom and exported-type/body audit, and independent executable-evidence
+review. Source-contract review is complete; it does not replace these gates.
+
+See the [original action](original-contract.json), the
+[manuscript and geometric-source review](paper-contract-review.md), and the
+[original-phase and generic-source review](upstream-reference-review.md).
+The original phase-slice and index-one broken-convergence prerequisites are
+preserved. The manuscript needs no change for the explicit eventual quantifier.
 
 Starting main: `57f24704ded209067fedc2274e8fd002353759b1`.
 
