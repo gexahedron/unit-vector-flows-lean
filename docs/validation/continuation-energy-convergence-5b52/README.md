@@ -7,20 +7,21 @@ Branch: `codex/continuation-energy-convergence-20261209-5b52`.
 
 ## Current checkpoint
 
-The latest completed scoped check is the failed `cee136d9` run
-`48449489668`, attempt 1. Eleven owned implementation modules built cleanly:
+The latest completed scoped check is the failed `f44082ce` run
+`48457489148`, attempt 1. Eleven owned implementation modules built cleanly:
 EnergyQuadratic, NeckLimit, WeightedL2, DensityComparison, CompactImage,
 Readout, VelocityL2, SpliceIntegral, FamilyContract, Preglue and Curvature.
-The remaining reported failures are CoefficientCompact (one error) and
-PreglueEnergy (seventeen errors, including consequences of one namespace-open
-parse error). No Lean warnings were reported. The seven downstream implementation
+The remaining reported failures are CoefficientCompact (two explicit
+distance/norm conversions) and PreglueEnergy (two redundant `dsimp` calls).
+This reduces the preceding run's eighteen diagnostics to four. No Lean warnings
+were reported. The seven downstream implementation
 modules and the strict fresh-root/Audit stage were blocked.
 
 The original artifact ZIP, inner tar/checksum/manifest, full job journal and
-provider metadata are preserved in `hosted-cee/`. This attempt restored the
+provider metadata are preserved in `hosted-f440/`. This attempt restored the
 verified full donor after an incremental-cache miss and saved its own successful
 incremental progress before completing. Source repairs and their independent
-review are described in `hosted-cee-repairs.md`; those repaired bytes still need
+review are described in `hosted-f440-repairs.md`; those repaired bytes still need
 a new full compiler check.
 
 The current inventory is **20 implementation roots plus Audit**, **91 required

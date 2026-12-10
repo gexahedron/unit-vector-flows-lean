@@ -204,7 +204,7 @@ theorem negative_preglue_tame_energy_tendsto
     (fun R ↦ R) (fun _ ↦ 0) (fun R ↦ -(R / 2))
     (fun R ↦ B * (Real.exp (-(rate * (R / 2)))) ^ 2)
   · convert tendsto_atTop_add_const_right atTop (-1 : ℝ) hhalf using 1 <;>
-      ext R <;> dsimp <;> ring
+      ext R <;> ring
   · convert tendsto_atBot_add_const_right atTop (1 : ℝ)
       (tendsto_neg_atTop_atBot.comp hhalf) using 1 <;>
       ext R <;> dsimp <;> ring
@@ -324,7 +324,7 @@ theorem positive_preglue_tame_energy_tendsto
     (fun _ ↦ 0) (fun R ↦ -R) (fun R ↦ R / 2)
     (fun R ↦ B * (Real.exp (-(rate * (R / 2)))) ^ 2)
   · convert tendsto_atTop_add_const_right atTop (-1 : ℝ) hhalf using 1 <;>
-      ext R <;> dsimp <;> ring
+      ext R <;> ring
   · convert tendsto_atBot_add_const_right atTop (1 : ℝ)
       (tendsto_neg_atTop_atBot.comp hhalf) using 1 <;>
       ext R <;> dsimp <;> ring

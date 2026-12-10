@@ -103,10 +103,16 @@ theorem exists_ambientTameBilinear_controls [FiniteDimensional ℝ W]
       (hA.uniformContinuousOn_of_continuous
         (f := ambientTameBilinear D i normalize) hcont) ε hε
     refine ⟨d, hd, fun z hz x hx y hy hxy ↦ ?_⟩
+    have hdist : dist ((continuationBoundedLength 1 z.1, z.2), i x)
+        ((continuationBoundedLength 1 z.1, z.2), i y) = ‖i x - i y‖ :=
+      (dist_prod_same_left (x := (continuationBoundedLength 1 z.1, z.2))
+        (y₁ := i x) (y₂ := i y)).trans (dist_eq_norm (i x) (i y))
     have h := hmod _ (hmem z hz x hx) _ (hmem z hz y hy)
-      (by simpa only [dist_prod_same_left, dist_eq_norm] using hxy)
-    simpa only [ambientTameBilinear_eq_boundedLength D i normalize hNeg hPos,
-      dist_eq_norm] using h.le
+      (hdist.trans_lt hxy)
+    have hnorm := (dist_eq_norm
+      (ambientTameBilinear D i normalize ((continuationBoundedLength 1 z.1, z.2), i x))
+      (ambientTameBilinear D i normalize ((continuationBoundedLength 1 z.1, z.2), i y))).symm.trans_le h.le
+    simpa only [ambientTameBilinear_eq_boundedLength D i normalize hNeg hPos] using hnorm
 
 /-- The actual coefficient field along a compactified physical map is
 measurable on the original open strip. -/

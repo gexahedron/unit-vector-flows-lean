@@ -31,7 +31,7 @@ DONOR_RECEIPT = "energy-convergence-5b52-donor.json"
 # establish mathematical acceptance. PROOF_HEAD is the durable original ancestry anchor.
 PINNED = {
     "JainFirst/Unconditional/ContinuationEnergyConvergence/Consumer.lean": "fb38e75a773b46d44005d2947e2f2ecbe6c7503adfecbbf8e719e5773768af84",
-    "JainFirst/Unconditional/ContinuationEnergyConvergence/CoefficientCompact.lean": "fa44a2cdc2286db4499222c2ed8e1cf1692cad86cbece1160f44737d72d7b0e3",
+    "JainFirst/Unconditional/ContinuationEnergyConvergence/CoefficientCompact.lean": "8a0d9fea4786d77296a75dded04bcf8dc80099162ce8c6f5a524252ef608a92d",
     "JainFirst/Unconditional/ContinuationEnergyConvergence/CompactImage.lean": "e2c439a7ec7ec0b411f450a491cfdb572f812079cdb04ae3677137d28ef8663d",
     "JainFirst/Unconditional/ContinuationEnergyConvergence/Curvature.lean": "14fd674e48fa3af098350cf2f7f707005b4a10c19da2208bc5c9b992324e48d6",
     "JainFirst/Unconditional/ContinuationEnergyConvergence/DensityComparison.lean": "3cf7507c2856ad1b60b714dd30db3d580d457313c034a5fc90a70e96adda2d43",
@@ -44,7 +44,7 @@ PINNED = {
     "JainFirst/Unconditional/ContinuationEnergyConvergence/Paper.lean": "05bc58ad450b603390c4b614b7d421bceb5dff6ce2d5d4e17a66be2a82708d2b",
     "JainFirst/Unconditional/ContinuationEnergyConvergence/Preglue.lean": "7c988651e1fc470cd6b432acecf804d385a5e2444ec5f92cbff3a17c520822ab",
     "JainFirst/Unconditional/ContinuationEnergyConvergence/PreglueBound.lean": "5ca0cc0a7e68b9298b0d75b59ae5c9eca14347d753bc9d8ef35d3c8202074fe8",
-    "JainFirst/Unconditional/ContinuationEnergyConvergence/PreglueEnergy.lean": "c559304e6b5734441c65be56ca2303b58229647b89f604d76b26e2c912cbbb10",
+    "JainFirst/Unconditional/ContinuationEnergyConvergence/PreglueEnergy.lean": "105b2ae271f97c85506e5df05e6a6c06d7a32c68afc7265fbb2d41af32d3f695",
     "JainFirst/Unconditional/ContinuationEnergyConvergence/Readout.lean": "ce255ccbb6d2e5a73cb9fcc6aea08e106ff297531aa3583801f8b4fa33345848",
     "JainFirst/Unconditional/ContinuationEnergyConvergence/RetainedFamilies.lean": "8930ce81361abbd247f7bd4467cb7df3a8304f55d1d66be93dfc77e494ace441",
     "JainFirst/Unconditional/ContinuationEnergyConvergence/SpliceIntegral.lean": "c42a7ccb97cbcab1dcdc57addf4adf0667381d16be39bac7529a60e964031a92",
