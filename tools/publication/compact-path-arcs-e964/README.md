@@ -4,8 +4,8 @@ This tools-only packet recreates the already accepted target-only metadata
 publication from immutable inputs. It does not execute Lean, merge a branch,
 change proof sources or controllers, or substitute another acceptance gate.
 
-The immutable candidate base is the ordinary proof merge
-`95d1e5e249c084461e946c0e86252306ee8b9422`; owned evidence overlays come only
+The immutable candidate base is the reviewed publication base
+`5407699b889da9a8896fc87f6ba8559024d188ba`; owned evidence overlays come only
 from `ed18074cd2e3a05989641c40ef531eb3f5d6cae3`. The standard-archive parts
 are explicitly sealed owned Git blobs, so no unrelated repository archives
 need to be materialized. The optional larger donor packet is not republished:
@@ -13,7 +13,7 @@ automatic approval review rejected its opaque archive chunks. The complete
 standard-run archive, readable provenance and original donor source references
 remain available at the accepted immutable checkpoint. This publisher does not
 attempt another transfer of the rejected packet. The final candidate tree
-starts from the proof merge, never from this tools branch.
+starts from the reviewed publication base, never from this tools branch.
 
 ## Root preparation after local metadata acceptance
 
@@ -71,7 +71,7 @@ manuscript bytes, frozen graph geometry, template, controllers and counts.
 Publication rechecks the prepared bytes, then checks the complete proposed Git
 tree against the exact destination inventory. All changed entries must be
 ordinary `100644` blobs, with only additions or modifications. The sole parent
-must be the pinned proof merge. A temporary pre-push hook requires exactly one
+must be the reviewed publication base. A temporary pre-push hook requires exactly one
 ref update, the expected local commit, the exact new metadata branch, and an
 advertised remote old object ID of all zeroes. A normal push supplies that old
 ID to the server, so a concurrent branch creation is rejected atomically.
