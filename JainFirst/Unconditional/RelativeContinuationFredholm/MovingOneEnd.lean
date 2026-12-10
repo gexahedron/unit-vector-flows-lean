@@ -78,10 +78,13 @@ variable {R : ℝ} {hR : 0 < R} (W : NativeCylindricalTestWindow hR) (forward : 
 variable {B₀ B₁ H₀ H₁ N₀ N₁ : Type}
   [NormedAddCommGroup B₀] [NormedSpace ℝ B₀] [FiniteDimensional ℝ B₀]
   [NormedAddCommGroup B₁] [NormedSpace ℝ B₁] [FiniteDimensional ℝ B₁]
-  [TopologicalSpace H₀] {I₀ : ModelWithCorners ℝ B₀ H₀} [I₀.Boundaryless]
-  [TopologicalSpace H₁] {I₁ : ModelWithCorners ℝ B₁ H₁} [I₁.Boundaryless]
-  [TopologicalSpace N₀] [ChartedSpace H₀ N₀] [IsManifold I₀ ∞ N₀]
-  [TopologicalSpace N₁] [ChartedSpace H₁ N₁] [IsManifold I₁ ∞ N₁]
+  [TopologicalSpace H₀] {I₀ : ModelWithCorners ℝ B₀ H₀} [hBoundaryless₀ : I₀.Boundaryless]
+  [TopologicalSpace H₁] {I₁ : ModelWithCorners ℝ B₁ H₁} [hBoundaryless₁ : I₁.Boundaryless]
+  [TopologicalSpace N₀] [ChartedSpace H₀ N₀] [hManifold₀ : IsManifold I₀ ∞ N₀]
+  [TopologicalSpace N₁] [ChartedSpace H₁ N₁] [hManifold₁ : IsManifold I₁ ∞ N₁]
+
+-- Retain the original endpoint manifold premises deliberately in this public API.
+include hBoundaryless₀ hBoundaryless₁ hManifold₀ hManifold₁
 
 /-- One complete actual end certificate of the frozen state operator.
 The coefficient hypotheses identify explicit finite formulas of the same
