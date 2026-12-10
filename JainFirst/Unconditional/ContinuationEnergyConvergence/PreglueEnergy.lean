@@ -203,11 +203,11 @@ theorem negative_preglue_tame_energy_tendsto
   apply integral_tendsto_of_moving_splice u.toContinuation.finiteEnergy w.finiteEnergy
     (fun R ↦ R) (fun _ ↦ 0) (fun R ↦ -(R / 2))
     (fun R ↦ B * (Real.exp (-(rate * (R / 2)))) ^ 2)
-  · convert tendsto_atTop_add_const_right atTop (-1 : ℝ) hhalf using 1 <;>
-      ext R <;> ring
+  · convert tendsto_atTop_add_const_right atTop (-1 : ℝ) hhalf using 1 ;
+      ext R ; ring
   · convert tendsto_atBot_add_const_right atTop (1 : ℝ)
-      (tendsto_neg_atTop_atBot.comp hhalf) using 1 <;>
-      ext R <;> dsimp <;> ring
+      (tendsto_neg_atTop_atBot.comp hhalf) using 1 ;
+      ext R ; dsimp ; ring
   · exact exponential_square_tendsto_zero hrate B
   · filter_upwards [eventually_ge_atTop R₀] with R hR
     exact (tameDensity_continuousOn K _ (hgood.at_length R hR).smooth).aestronglyMeasurable
@@ -323,11 +323,11 @@ theorem positive_preglue_tame_energy_tendsto
   apply integral_tendsto_of_moving_splice w.finiteEnergy u.toContinuation.finiteEnergy
     (fun _ ↦ 0) (fun R ↦ -R) (fun R ↦ R / 2)
     (fun R ↦ B * (Real.exp (-(rate * (R / 2)))) ^ 2)
-  · convert tendsto_atTop_add_const_right atTop (-1 : ℝ) hhalf using 1 <;>
-      ext R <;> ring
+  · convert tendsto_atTop_add_const_right atTop (-1 : ℝ) hhalf using 1 ;
+      ext R ; ring
   · convert tendsto_atBot_add_const_right atTop (1 : ℝ)
-      (tendsto_neg_atTop_atBot.comp hhalf) using 1 <;>
-      ext R <;> dsimp <;> ring
+      (tendsto_neg_atTop_atBot.comp hhalf) using 1 ;
+      ext R ; dsimp ; ring
   · exact exponential_square_tendsto_zero hrate B
   · filter_upwards [eventually_ge_atTop R₀] with R hR
     exact (tameDensity_continuousOn K _ (hgood.at_length R hR).smooth).aestronglyMeasurable

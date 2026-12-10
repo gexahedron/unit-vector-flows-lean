@@ -7,22 +7,20 @@ Branch: `codex/continuation-energy-convergence-20261209-5b52`.
 
 ## Current checkpoint
 
-The latest completed scoped check is the failed `f44082ce` run
-`48457489148`, attempt 1. Eleven owned implementation modules built cleanly:
-EnergyQuadratic, NeckLimit, WeightedL2, DensityComparison, CompactImage,
-Readout, VelocityL2, SpliceIntegral, FamilyContract, Preglue and Curvature.
-The remaining reported failures are CoefficientCompact (two explicit
-distance/norm conversions) and PreglueEnergy (two redundant `dsimp` calls).
-This reduces the preceding run's eighteen diagnostics to four. No Lean warnings
-were reported. The seven downstream implementation
-modules and the strict fresh-root/Audit stage were blocked.
+The latest completed scoped check is the failed `c60881c1` run
+`48460936345`, attempt 1. It restored the exact owned f440 cache and built
+CoefficientCompact and PreglueBound cleanly. These are two newly successful
+Lake builds; the eleven earlier cache-reused modules are not presented as new
+fresh checks. EnergyComparison has one hard field-notation error. PreglueEnergy
+has no hard elaboration error, but twenty warning headers identify ten redundant
+tactic-sequencing sites; the unchanged warnings-as-errors gate rejects them.
+The strict fresh-root checks and exhaustive Audit were not reached.
 
-The original artifact ZIP, inner tar/checksum/manifest, full job journal and
-provider metadata are preserved in `hosted-f440/`. This attempt restored the
-verified full donor after an incremental-cache miss and saved its own successful
-incremental progress before completing. Source repairs and their independent
-review are described in `hosted-f440-repairs.md`; those repaired bytes still need
-a new full compiler check.
+The original artifact ZIP, inner tar/checksum/manifest, full journal, provider
+records and complete source-tree qualification are preserved in `hosted-c608/`.
+Both narrow proof-body repairs and only their two producer-pin changes have
+passed independent review, as recorded in `hosted-c608-repairs.md`. Those new
+bytes still require the complete compiler check.
 
 The current inventory is **20 implementation roots plus Audit**, **91 required
 public heads** and **18 complete definition bodies**. The original action remains

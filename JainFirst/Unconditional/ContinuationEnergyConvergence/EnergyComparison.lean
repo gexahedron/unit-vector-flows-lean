@@ -111,6 +111,6 @@ theorem tendsto_tameDensity_integral_difference
       exact ((hq.mono (fun _ hw ↦ Ioo_subset_Icc_self hw)).contMDiffAt
         ((isOpen_Ioo.preimage continuous_snd).mem_nhds hz)).mdifferentiableAt (by simp)
     rw [hquad (v n) hnv, hquad (w n) hnw]
-  exact ht.congr' heq.symm
+  exact ht.congr' (Filter.EventuallyEq.symm heq)
 
 end JainFirst.Unconditional.ContinuationEnergyConvergence
