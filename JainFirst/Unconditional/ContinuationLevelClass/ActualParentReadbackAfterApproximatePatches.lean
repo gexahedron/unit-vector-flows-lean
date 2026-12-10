@@ -78,6 +78,7 @@ theorem original_packed_parent_regular_reads_preserved_by_vanishing_child_change
     hε.eventually (Iio_mem_nhds (half_pos hδ))] with n hN hI hS hClose hError z hz
   have hPatch := hN _ (hI z hz) (fun j ↦ hS j z hz)
   have hLimit := hClose z hz
+  dsimp only [nativeOriginalPhysicalAffineMap] at hLimit
   have hTri := dist_triangle (P.map parent z)
     (stripMap (u (P.subsequence n)).map (L (aff (P.center parent n) (P.scale parent n) z)))
     (signedStripPhysicalMap (w n) (L (aff (P.center parent n) (P.scale parent n) z)))

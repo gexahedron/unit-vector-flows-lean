@@ -83,7 +83,8 @@ theorem coefficientLowerEmbedding_range
   constructor
   · rintro ⟨p, rfl⟩
     rw [coefficientLowerEmbedding_apply]
-    change movedLowerParam G φ edge P p.2 ∈ _
+    change movedLowerParam G φ edge P p.2 ∈
+      compactSupport edge (chordFinalLower P G.vertexConstraint)
     rw [← movedLowerParam_range G φ edge P]
     exact mem_range_self _
   · intro hz
@@ -124,6 +125,7 @@ local instance : ChartedSpace ((ℝ × ℝ) × ℝ) (cylindricalTrace hR) :=
 local instance : IsManifold IT ∞ (cylindricalTrace hR) :=
   cylindricalTraceSmoothAtlas_isManifold hR (Fact.out (p := R < 1 / 8))
 
+include φ in
 /-- The actual noncompact target and coefficient labels have tubular
 retractions in the original full ambient inclusion. The label witnesses
 may be taken from the two ends of the same original output chord. -/
@@ -141,15 +143,17 @@ theorem exists_movingCoefficientSquareNeighborhoodRetracts (s : Finset E)
   have hr₁ : range j₁ = (upperBrane edge hR s).support := by
     rw [upperBrane_support]
     exact upperEmbedding_range edge hR s
-  letI : Nonempty A := ⟨hlower.choose⟩
-  letI : Nonempty (ℂ × (V → TrineLevel)) :=
+  let : Nonempty A := ⟨hlower.choose⟩
+  let : Nonempty (ℂ × (V → TrineLevel)) :=
     range_nonempty_iff_nonempty.mp (hr₀.symm ▸ hlower)
-  letI : Nonempty (cylindricalTrace hR × NativeStageCarrier (remainingActive edge s)) :=
+  let : Nonempty (cylindricalTrace hR × NativeStageCarrier (remainingActive edge s)) :=
     range_nonempty_iff_nonempty.mp (hr₁.symm ▸ hupper)
   have hret := exists_squareNeighborhoodRetracts_of_ambientEmbedding
     (cobordismFixedBoundary_fullAmbientInclusion RD) j₀ j₁
-  simpa only [hr₀, hr₁] using hret
+  rw [← hr₀, ← hr₁]
+  exact hret
 
+include φ in
 /-- Retractions for precisely the fixed labels used by the moving
 coefficient view, with no compactness or retraction input left over. -/
 theorem nonempty_movingCoefficientSquareNeighborhoodRetracts (s : Finset E)

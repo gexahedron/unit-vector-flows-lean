@@ -106,7 +106,7 @@ theorem fixed_matched_forest_original_lower_disc_leaf_excision
     have hChart : planeRescale (P.center i n) (P.scale i n) z =
         boundaryAffine false (P.center i n).re (P.scale i n) z := by
       apply Complex.ext <;>
-        simp [planeRescale,Complex.real_smul,boundaryAffine,he] <;> ring
+        simp [planeRescale,Complex.real_smul,boundaryAffine,he]
     unfold nativeOriginalPhysicalAffineMap
     rw [hChart]
     rfl
@@ -183,7 +183,7 @@ theorem fixed_matched_forest_original_upper_disc_leaf_excision
     have hChart : planeRescale (P.center i n) (P.scale i n) z =
         boundaryAffine true (P.center i n).re (-P.scale i n) z := by
       apply Complex.ext <;>
-        simp [planeRescale,Complex.real_smul,boundaryAffine,he] <;> ring
+        simp [planeRescale,Complex.real_smul,boundaryAffine,he]
     unfold nativeOriginalPhysicalAffineMap
     rw [hChart]
     rfl

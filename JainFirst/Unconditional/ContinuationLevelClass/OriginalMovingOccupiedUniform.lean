@@ -32,6 +32,7 @@ open Floer StripCompactness ContinuationEndWindowPassage ContinuationCentralEqua
   JainFirst.Pairwise.NativeFloerConfinement JainFirst.Pairwise.GraphCoefficients.NativeVertexSupport
 
 set_option autoImplicit false
+set_option quotPrecheck false
 set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 set_option maxHeartbeats 14000000
@@ -173,7 +174,7 @@ theorem cylindrical_selected_occupied_boundary_lens_locally_uniform
     have hHalf : Tn n ⊆ HP := by
       rw [hTn n]
       exact inter_subset_left
-    have hStrip : MapsTo B (Tn n) closedStrip := fun z hz ↦
+    have hStrip : MapsTo B (Tn n) Floer.closedStrip := fun z hz ↦
       boundarySourceAffine_mem_strip top hq le_rfl ⟨hHalf hz,(hn hz).1⟩
     have hEqAE : f n =ᵐ[volume.restrict (Tn n)] (localContinuationDensity D' (w n) ∘ B) := by
       have hAe : ∀ᵐ z : ℂ, z.im ≠ 0 := by

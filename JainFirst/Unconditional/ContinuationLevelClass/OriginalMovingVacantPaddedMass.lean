@@ -30,6 +30,7 @@ open Floer StripCompactness ContinuationEndWindowPassage ContinuationCentralEqua
   JainFirst.Pairwise.NativeFloerConfinement JainFirst.Pairwise.GraphCoefficients.NativeVertexSupport
 
 set_option autoImplicit false
+set_option quotPrecheck false
 set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 set_option maxHeartbeats 14000000
@@ -88,7 +89,7 @@ private theorem cylindrical_selected_boundary_padded_mass_or_probe
           (∫ z in T, selectedShiftedBubbleDensity u σ shift n (LInv (B z))) < θ) ∨
       ∃ τ : ℕ → ℕ, StrictMono τ ∧ ∃ z : ℕ → ℂ,
         ∀ n, z n ∈ boundaryNeckHalfAnnulus (c (τ n)) (ε (τ n)*a/2) (2*(ρ (τ n)*b)) ∧
-          MapsTo B (boundaryNeckProbe (c (τ n)) (z n)) closedStrip ∧
+          MapsTo B (boundaryNeckProbe (c (τ n)) (z n)) Floer.closedStrip ∧
           δ ≤ ∫ v in boundaryNeckProbe (c (τ n)) (z n),
             selectedShiftedBubbleDensity u (σ ∘ τ) (shift ∘ τ) n (LInv (B v)) := by
   classical
@@ -214,7 +215,7 @@ private theorem cylindrical_selected_boundary_padded_mass_or_probe
     right
     refine ⟨τ,hτ,z,?_⟩
     intro n
-    have hCont : MapsTo B (boundaryNeckProbe (c (τ n)) (z n)) closedStrip := by
+    have hCont : MapsTo B (boundaryNeckProbe (c (τ n)) (z n)) Floer.closedStrip := by
       intro v hv
       exact boundarySourceAffine_mem_strip top hq le_rfl
         ⟨hv.1,((hz n).1 (boundaryNeckProbe_subset_wide (hz n).2.1 hv)).1⟩
@@ -249,7 +250,7 @@ private theorem cylindrical_selected_signed_padded_mass_or_strict_original_charg
     (∃ A > 0, ∃ B > 0, ∀ a ≥ A, ∀ b ∈ Ioo 0 B, ∀ᶠ n in atTop,
       let T := boundaryNeckHalfAnnulus (c n) (ε n*a/2) (2*(ρ n*b))
       let Q := originalNeckProbeFootprint (boundarySourceAffine upper p) (shift n) T
-      Q ⊆ closedStrip ∧ volume.real T + (∫ q in Q, continuationDensity D (u (σ n)).map q) < θ) ∨
+      Q ⊆ Floer.closedStrip ∧ volume.real T + (∫ q in Q, continuationDensity D (u (σ n)).map q) < θ) ∨
     ∃ δ > 0, ∃ (τ : ℕ → ℕ) (z : ℕ → ℂ) (d : ℕ → ℝ),
       StrictMono τ ∧ Tendsto z atTop (𝓝 0) ∧ (∀ n, d n = ‖z n-c (τ n)‖ ∧ 0 < d n ∧ z n ∈ HP) ∧
       Tendsto d atTop (𝓝 0) ∧ Tendsto (fun n ↦ ε (τ n)/d n) atTop (𝓝 0) ∧
@@ -257,7 +258,7 @@ private theorem cylindrical_selected_signed_padded_mass_or_strict_original_charg
       ∀ᶠ n in atTop,
         let Q := originalNeckProbeFootprint (boundarySourceAffine upper p) (shift (τ n))
           (boundaryNeckProbe (c (τ n)) (z n))
-        Q ⊆ closedStrip ∧ δ ≤ ∫ q in Q, continuationDensity D (u ((σ ∘ τ) n)).map q := by
+        Q ⊆ Floer.closedStrip ∧ δ ≤ ∫ q in Q, continuationDensity D (u ((σ ∘ τ) n)).map q := by
   classical
   let B := boundarySourceAffine upper p
   let e := fun y : R2 × Target ↦ cylindricalNeckEuclideanReadback (edge := edge) (g.symm y)
@@ -308,7 +309,7 @@ private theorem cylindrical_selected_signed_padded_mass_or_strict_original_charg
     filter_upwards [hT a ha b hb,hR.eventually (Iio_mem_nhds zero_lt_one)] with n hN hSize
     let T := boundaryNeckHalfAnnulus (c n) (ε n*a/2) (2*(ρ n*b))
     change ‖c n‖+2*(ρ n*b) < 1 at hSize
-    have hStrip : MapsTo B T closedStrip := by
+    have hStrip : MapsTo B T Floer.closedStrip := by
       intro z hz
       apply boundarySourceAffine_mem_strip upper hp le_rfl
       refine ⟨hz.1,mem_ball_zero_iff.2 ?_⟩
@@ -375,7 +376,7 @@ private theorem cylindrical_selected_signed_padded_mass_or_strict_original_charg
     exact h.eventually (Iio_mem_nhds zero_lt_one)
   filter_upwards [hWide] with n hn
   let S := boundaryNeckProbe (c (τ n)) (z n)
-  have hStrip : MapsTo B S closedStrip := by
+  have hStrip : MapsTo B S Floer.closedStrip := by
     intro q hq
     have hQ : ‖q‖ < 1 := by
       have hb : ‖q-z n‖ ≤ d n/2 := by simpa only [mem_closedBall,dist_eq_norm,d] using hq.2
@@ -425,13 +426,13 @@ theorem cylindrical_selected_vacant_padded_half_annuli_small_mass
       ∃ κ : ℕ → ℕ, StrictMono κ ∧
         let W (n : ℕ) := originalNeckProbeFootprint (boundarySourceAffine top q) (shift (τ (κ n)))
           (planeRescale (c (τ (κ n))) (d (κ n)) '' nativeBoundaryProbeRing)
-        (∀ᶠ n in atTop, W n ⊆ closedStrip) ∧ Tendsto (fun n ↦
+        (∀ᶠ n in atTop, W n ⊆ Floer.closedStrip) ∧ Tendsto (fun n ↦
           ∫ z in W n, continuationDensity D (u (σ (τ (κ n)))).map z) atTop (𝓝 0))
     {θ : ℝ} (hθ : 0 < θ) :
     ∃ A₀ > 0, ∃ b₀ > 0, ∀ A ≥ A₀, ∀ b ∈ Ioo 0 b₀, ∀ᶠ n in atTop,
       let T := boundaryNeckHalfAnnulus (c n) (ε n*A/2) (2*(ρ n*b))
       let W := originalNeckProbeFootprint (boundarySourceAffine top q) (shift n) T
-      W ⊆ closedStrip ∧ volume.real T +
+      W ⊆ Floer.closedStrip ∧ volume.real T +
         (∫ z in W, continuationDensity D (u (σ n)).map z) < θ := by
   rcases cylindrical_selected_signed_padded_mass_or_strict_original_charge
     u σ shift D' g hFirst hLag hClosed top hq hK hConf hData hTrace hx hxTr
@@ -465,7 +466,7 @@ theorem cylindrical_selected_vacant_padded_half_annuli_small_mass
       exact hPayN.2.trans (setIntegral_mono_set
         ((continuationDensity_integrable_closed (u ((σ ∘ τ ∘ κ) n))).mono_set hn) hNonneg
         hSub.eventuallySubset)
-    obtain ⟨n,hn,hn'⟩ := (hMass.and (hZero.eventually (Iio_mem_nhds hδ))).exists
+    obtain ⟨n,hn,hn'⟩ := (hMass.and (hZero.eventually (Iio_mem_nhds (show (0 : ℝ) < δ from hδ)))).exists
     exact (not_lt_of_ge hn) hn'
 
 /-- Keep the very same ordered mark readout and its original selected
@@ -507,7 +508,7 @@ theorem cylindrical_selected_boundary_ordered_readout_with_vacant_padded_mass
       ∃ κ : ℕ → ℕ, StrictMono κ ∧
         let W (n : ℕ) := originalNeckProbeFootprint B (shift (ψ (κ n)))
           (planeRescale (c (ψ (κ n))) (d (κ n)) '' nativeBoundaryProbeRing)
-        (∀ᶠ n in atTop, W n ⊆ closedStrip) ∧ Tendsto (fun n ↦
+        (∀ᶠ n in atTop, W n ⊆ Floer.closedStrip) ∧ Tendsto (fun n ↦
           ∫ z in W n, continuationDensity D (u (σ (ψ (κ n)))).map z) atTop (𝓝 0)) →
     ∀ {parent child : ℝ → Target}, MapsTo parent univ K → MapsTo child univ K →
       Tendsto parent (𝓝[>] (0:ℝ)) (𝓝 x) → Tendsto child atTop (𝓝 y) →
@@ -524,7 +525,7 @@ theorem cylindrical_selected_boundary_ordered_readout_with_vacant_padded_mass
             let T := boundaryNeckHalfAnnulus (c (τ n)) (width k.castSucc (τ n)*A/2)
               (2*(width k.succ (τ n)*b))
             let W := originalNeckProbeFootprint B (shift (τ n)) T
-            W ⊆ closedStrip ∧ volume.real T +
+            W ⊆ Floer.closedStrip ∧ volume.real T +
               (∫ z in W, continuationDensity D (u (σ (τ n))).map z) < θ := by
   classical
   dsimp only
