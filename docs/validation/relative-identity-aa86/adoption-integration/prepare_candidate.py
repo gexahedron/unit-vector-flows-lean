@@ -15,7 +15,7 @@ import subprocess
 
 ROOT = Path(__file__).resolve().parent
 REPO = Path("/workspace/scratch/aa863d75ef25/recovered-repo")
-BASE = "b1fe6397662462bec80d7a1c8bac1a2378285829"
+BASE = "193c60d08219743fc2ba860c5f354a3ea880b15f"
 PEER = "d053b6bc5f4c52ee5e78bf4da752a9b1a8f34231"
 PREFIX = "JainFirst.Unconditional.RelativeIdentityRegularity."
 SPEC = "ci/lean/contributions/relative-identity-regularity-20261210-aa86.json"
@@ -302,7 +302,7 @@ def visit(module):
 for module in graph:
     visit(module)
 
-# A combined patch applies to b1fe merged with d053; it is never applied here.
+# A combined patch applies to 193c merged with d053; it is never applied here.
 paths = sorted(p.relative_to(ROOT / "candidate").as_posix()
                for p in (ROOT / "candidate").rglob("*") if p.is_file())
 patch = []
