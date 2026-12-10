@@ -1,15 +1,15 @@
 name: Original retained-state coefficient validation from authenticated portable progress 6e96
 
-# Prepared from the completed retained-readout geometry producer, whose fresh checks succeeded.
+# Prepared from the completed failed retained-state coefficient producer; only progress is reused.
 # Activation remains a separate reviewed step.
 # The workflow commit is the orchestration producer. Checkout/plan and fresh
-# proof evidence identify the immutable e1cd853 source explicitly.
-# The exact geometry portable producer is authenticated before unchanged restore.
+# proof evidence identify the immutable 58660df source explicitly.
+# The exact failed-state portable producer is authenticated before unchanged restore.
 # Terminal conclusions and archive measurements are pinned to the original completed records.
 # Pinned proof controllers and fresh gates are unchanged; progress grants no acceptance.
 on:
   push:
-    branches: ['validation/continuation-original-state-coefficient-6e96']
+    branches: ['validation/continuation-original-state-coefficient-repair1-6e96']
 
 permissions:
   contents: read
@@ -30,14 +30,14 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 'e1cd853632ea8c1f6bd071a836ed0fecdf040af2'
-          fetch-depth: 2
+          ref: '58660df2188b0ef69a0ad485ddec3510d3102bff'
+          fetch-depth: 3
           persist-credentials: false
       - name: Verify the immutable proof checkout
         shell: bash
         run: |
-          test "$(git rev-parse HEAD)" = 'e1cd853632ea8c1f6bd071a836ed0fecdf040af2'
-          test "$(git rev-parse HEAD^)" = 'eef58a648dac0e91197484fffa725110bcd1be75'
+          test "$(git rev-parse HEAD)" = '58660df2188b0ef69a0ad485ddec3510d3102bff'
+          test "$(git rev-parse HEAD^)" = 'e1cd853632ea8c1f6bd071a836ed0fecdf040af2'
           git diff --exit-code
       - uses: actions/setup-python@v5
         with:
@@ -95,40 +95,40 @@ jobs:
           import base64, hashlib, json, subprocess
           from pathlib import Path
           repo = "gexahedron/unit-vector-flows-lean"
-          producer = "a88eee9c854d944cd2382e9111d32aaa9ed1da3d"
-          proof = "eef58a648dac0e91197484fffa725110bcd1be75"
+          producer = "ed82210e441c7dc3d65e2d268710b1c91755c565"
+          proof = "e1cd853632ea8c1f6bd071a836ed0fecdf040af2"
           def api(path):
               return json.loads(subprocess.check_output(["gh", "api", f"repos/{repo}/{path}"], text=True))
-          run = api("actions/runs/48634900614")
-          assert run["id"] == 48634900614
+          run = api("actions/runs/48645294023")
+          assert run["id"] == 48645294023
           assert run["repository"]["full_name"] == repo and run["repository"]["id"] == 1477884363
           assert run["head_repository"]["full_name"] == repo and run["head_repository"]["id"] == 1477884363
-          assert run["path"] == ".github/workflows/readout-geometry-reviewed-cache-6e96.yml"
+          assert run["path"] == ".github/workflows/original-state-coefficient-reviewed-cache-6e96.yml"
           assert run["event"] == "push"
           assert run["head_sha"] == producer
-          assert run["head_branch"] == "validation/continuation-geometry-repair8-6e96"
-          attempt = api("actions/runs/48634900614/attempts/1")
+          assert run["head_branch"] == "validation/continuation-original-state-coefficient-6e96"
+          attempt = api("actions/runs/48645294023/attempts/1")
           assert attempt["run_attempt"] == 1
-          assert attempt["status"] == "completed" and attempt["conclusion"] == "success"
+          assert attempt["status"] == "completed" and attempt["conclusion"] == "failure"
           assert attempt["head_sha"] == producer
-          jobs = api("actions/runs/48634900614/attempts/1/jobs?per_page=100")
+          jobs = api("actions/runs/48645294023/attempts/1/jobs?per_page=100")
           assert jobs["total_count"] == 1 and len(jobs["jobs"]) == 1
           job = jobs["jobs"][0]
-          assert job["id"] == 149468486042 and job["head_sha"] == producer
-          assert job["status"] == "completed" and job["conclusion"] == "success"
+          assert job["id"] == 149505621698 and job["head_sha"] == producer
+          assert job["status"] == "completed" and job["conclusion"] == "failure"
           def completed(name, conclusion):
               selected = [s for s in job["steps"] if s["name"] == name]
               assert len(selected) == 1 and selected[0]["status"] == "completed"
               assert selected[0]["conclusion"] == conclusion
           completed("Verify the immutable proof checkout", "success")
-          completed("Incremental build and scoped fresh checks", "success")
+          completed("Incremental build and scoped fresh checks", "failure")
           completed("Preserve incremental progress, including failed builds", "success")
           completed("Package a portable checkpoint and complete logs", "success")
           completed("Upload checkpoint", "success")
-          workflow = api(f"contents/.github/workflows/readout-geometry-reviewed-cache-6e96.yml?ref={producer}")
+          workflow = api(f"contents/.github/workflows/original-state-coefficient-reviewed-cache-6e96.yml?ref={producer}")
           assert workflow["encoding"] == "base64"
-          assert workflow["sha"] == "04637699f3ae1c1bfb78c362585ed62230872896"
-          assert hashlib.sha256(base64.b64decode(workflow["content"])).hexdigest() == "df59b95f7780a6b6f7fe1ec82e24a505851a2885cdd0b2e5e2868188cea63d8a"
+          assert workflow["sha"] == "82d2a73b1233ca275abf109f40211d3b28bdb2ea"
+          assert hashlib.sha256(base64.b64decode(workflow["content"])).hexdigest() == "cc9a81f40dd06f0d727c13f344ac55e39ff13a1718ef6356831c22dbd9f480a7"
           pins = {
               "tools/lean/ci.py": "8acf5bb0d143e712ac10061b4020c562c4ace0e749f4c41df753af29580335be",
               "tools/lean/local_ci.py": "860f0aad1ddbd02554b12c5e6e2a49aa8452995cf1857aec63a7f77666a2ab28",
@@ -143,17 +143,17 @@ jobs:
               assert payload["encoding"] == "base64"
               assert hashlib.sha256(base64.b64decode(payload["content"])).hexdigest() == expected
               assert hashlib.sha256(Path(path).read_bytes()).hexdigest() == expected
-          listing = api("actions/runs/48634900614/artifacts?per_page=100")
+          listing = api("actions/runs/48645294023/artifacts?per_page=100")
           assert listing["total_count"] < 100
           selected = [a for a in listing["artifacts"] if a["name"] == "lean-checkpoint-1"]
           assert len(selected) == 1
           artifact = selected[0]
-          assert artifact["id"] == 16452615543 and not artifact["expired"]
-          assert artifact["size_in_bytes"] == 3173656519
-          assert artifact["digest"] == "sha256:a3b519d6c1c061d98071f334a712f721b9f755d3786669da22842cc8d4aefb86"
+          assert artifact["id"] == 16457953244 and not artifact["expired"]
+          assert artifact["size_in_bytes"] == 3226830308
+          assert artifact["digest"] == "sha256:d89657e5166048828971c277c240ca6d0081582bf8d774f8e1e9e9f711bd34a2"
           binding = artifact["workflow_run"]
-          assert binding["id"] == 48634900614 and binding["head_sha"] == producer
-          assert binding["head_branch"] == "validation/continuation-geometry-repair8-6e96"
+          assert binding["id"] == 48645294023 and binding["head_sha"] == producer
+          assert binding["head_branch"] == "validation/continuation-original-state-coefficient-6e96"
           assert binding["repository_id"] == 1477884363 and binding["head_repository_id"] == 1477884363
           for path in [Path(".lean-ci/cache"), Path(".lean-ci/runs")]:
               assert not path.is_symlink()
@@ -161,12 +161,12 @@ jobs:
           destination = Path(".lean-ci/portable-input")
           destination.mkdir(exist_ok=False)
           record = {"kind": "derived exact portable-producer authentication",
-              "repository": repo, "run": 48634900614, "attempt": 1, "job": 149468486042,
+              "repository": repo, "run": 48645294023, "attempt": 1, "job": 149505621698,
               "producer_commit": producer, "proof_source": proof, "artifact": artifact,
-              "workflow_sha256": "df59b95f7780a6b6f7fe1ec82e24a505851a2885cdd0b2e5e2868188cea63d8a",
+              "workflow_sha256": "cc9a81f40dd06f0d727c13f344ac55e39ff13a1718ef6356831c22dbd9f480a7",
               "controls": pins, "acceptance": "cache-and-progress-only"}
           (destination / "producer-authentication.json").write_text(json.dumps(record, indent=2, sort_keys=True) + "\n")
-          print("Verified exact reviewed retained-readout geometry producer, proof/control pins and portable artifact metadata; no proof acceptance.")
+          print("Verified exact reviewed failed retained-state coefficient producer, proof/control pins and portable artifact metadata; no proof acceptance.")
           PYPRODUCER
       - name: Download and authenticate the portable checkpoint
         id: portable-authenticated
@@ -179,9 +179,9 @@ jobs:
           import hashlib, importlib.util, json, stat, subprocess, tarfile, zipfile
           from pathlib import Path
           destination = Path(".lean-ci/portable-input")
-          archive_zip = destination / "artifact-16452615543.zip"
+          archive_zip = destination / "artifact-16457953244.zip"
           with archive_zip.open("xb") as stream:
-              subprocess.run(["gh", "api", "repos/gexahedron/unit-vector-flows-lean/actions/artifacts/16452615543/zip"],
+              subprocess.run(["gh", "api", "repos/gexahedron/unit-vector-flows-lean/actions/artifacts/16457953244/zip"],
                              stdout=stream, check=True)
           def digest(path):
               result = hashlib.sha256()
@@ -189,8 +189,8 @@ jobs:
                   for block in iter(lambda: stream.read(1024 * 1024), b""):
                       result.update(block)
               return result.hexdigest()
-          assert archive_zip.stat().st_size == 3173656519
-          assert digest(archive_zip) == "a3b519d6c1c061d98071f334a712f721b9f755d3786669da22842cc8d4aefb86"
+          assert archive_zip.stat().st_size == 3226830308
+          assert digest(archive_zip) == "d89657e5166048828971c277c240ca6d0081582bf8d774f8e1e9e9f711bd34a2"
           with zipfile.ZipFile(archive_zip) as source:
               members = source.infolist()
               assert len(members) == 2 and {m.filename for m in members} == {"checkpoint.tar.gz", "checkpoint.sha256"}
@@ -198,15 +198,15 @@ jobs:
                   assert not member.is_dir() and not member.flag_bits & 1
                   mode = member.external_attr >> 16
                   assert stat.S_IFMT(mode) in (0, stat.S_IFREG)
-                  assert member.file_size == 3173656161 if member.filename == "checkpoint.tar.gz" else 0 < member.file_size <= 1024
+                  assert member.file_size == 3226829950 if member.filename == "checkpoint.tar.gz" else 0 < member.file_size <= 1024
                   target = destination / member.filename
                   with source.open(member) as incoming, target.open("xb") as outgoing:
                       while block := incoming.read(1024 * 1024):
                           outgoing.write(block)
                   assert target.stat().st_size == member.file_size
           archive = destination / "checkpoint.tar.gz"
-          expected_sha = "16367585fc90ed42791c8c93530b7398ce5c32773f6ffdd36765c5f8ef51c426"
-          assert archive.stat().st_size == 3173656161 and digest(archive) == expected_sha
+          expected_sha = "73ee0c896cccc724e01e6ebbc4e782715c681bffa635f57823ee168bd0427c11"
+          assert archive.stat().st_size == 3226829950 and digest(archive) == expected_sha
           checksum = (destination / "checkpoint.sha256").read_text(encoding="ascii").split()
           assert checksum == [expected_sha, "checkpoint.tar.gz"]
           # The packer places the marker first; unchanged restore checks every member and rejects duplicates.
@@ -220,15 +220,15 @@ jobs:
           metadata = json.loads(marker_bytes)
           assert metadata["schema"] == "jain-lean-checkpoint-v1"
           assert metadata["acceptance"] == "cache-and-progress-only"
-          assert metadata["source_commit"] == "eef58a648dac0e91197484fffa725110bcd1be75"
+          assert metadata["source_commit"] == "e1cd853632ea8c1f6bd071a836ed0fecdf040af2"
           expected_producer = {
               "GITHUB_REPOSITORY": "gexahedron/unit-vector-flows-lean",
-              "GITHUB_RUN_ID": "48634900614", "GITHUB_RUN_ATTEMPT": "1",
-              "GITHUB_SHA": "a88eee9c854d944cd2382e9111d32aaa9ed1da3d",
-              "GITHUB_WORKFLOW_SHA": "a88eee9c854d944cd2382e9111d32aaa9ed1da3d",
+              "GITHUB_RUN_ID": "48645294023", "GITHUB_RUN_ATTEMPT": "1",
+              "GITHUB_SHA": "ed82210e441c7dc3d65e2d268710b1c91755c565",
+              "GITHUB_WORKFLOW_SHA": "ed82210e441c7dc3d65e2d268710b1c91755c565",
               "GITHUB_EVENT_NAME": "push"}
           assert metadata["producer"] == expected_producer
-          assert isinstance(metadata["files_sha256"], dict) and len(metadata["files_sha256"]) == 90565
+          assert isinstance(metadata["files_sha256"], dict) and len(metadata["files_sha256"]) == 91173
           spec = importlib.util.spec_from_file_location("verified_checkpoint_driver", Path("tools/lean/ci.py"))
           driver = importlib.util.module_from_spec(spec)
           spec.loader.exec_module(driver)
@@ -237,9 +237,9 @@ jobs:
           assert driver.abi_key(current) == "46bc52e7df9951794fac271d46a5013a"
           receipt = {
               "kind": "derived portable-input authentication; full member authentication follows in unchanged restore",
-              "artifact_id": 16452615543, "zip_bytes": 3173656519,
-              "zip_sha256": "a3b519d6c1c061d98071f334a712f721b9f755d3786669da22842cc8d4aefb86",
-              "tar_bytes": 3173656161, "tar_sha256": expected_sha,
+              "artifact_id": 16457953244, "zip_bytes": 3226830308,
+              "zip_sha256": "d89657e5166048828971c277c240ca6d0081582bf8d774f8e1e9e9f711bd34a2",
+              "tar_bytes": 3226829950, "tar_sha256": expected_sha,
               "marker_bytes": len(marker_bytes), "marker_sha256": hashlib.sha256(marker_bytes).hexdigest(),
               "inventory_files": len(metadata["files_sha256"]), "source_commit": metadata["source_commit"],
               "producer": metadata["producer"], "identity": metadata["identity"],
@@ -255,7 +255,7 @@ jobs:
         shell: bash
         run: |
           python3 tools/lean/ci.py restore .lean-ci/portable-input/checkpoint.tar.gz \
-            --sha256 16367585fc90ed42791c8c93530b7398ce5c32773f6ffdd36765c5f8ef51c426
+            --sha256 73ee0c896cccc724e01e6ebbc4e782715c681bffa635f57823ee168bd0427c11
           python3 - <<'PYTRANSPORT'
           from pathlib import Path
           for name in ['checkpoint.tar.gz', 'checkpoint.sha256']:
@@ -272,16 +272,16 @@ jobs:
           import json
           from pathlib import Path
           producers = [json.loads(p.read_text())["source_commit"] for p in Path(".lean-ci/runs").glob("*/plan.json")]
-          assert producers and set(producers) == {"eef58a648dac0e91197484fffa725110bcd1be75"}
+          assert producers and set(producers) == {"e1cd853632ea8c1f6bd071a836ed0fecdf040af2"}
           plan = json.loads(Path(".lean-ci/plan.json").read_text())
-          assert plan["source_commit"] == "e1cd853632ea8c1f6bd071a836ed0fecdf040af2"
+          assert plan["source_commit"] == "58660df2188b0ef69a0ad485ddec3510d3102bff"
           assert plan["roots"] == ["JainFirst.Analysis.SpatialCoefficientFirstJetLp","JainFirst.Pairwise.NativeFramedSectionCentreCoefficient","JainFirst.Pairwise.NativeRetainedContinuationStateCoefficient","JainFirst.Pairwise.NativeStateCoefficientAudit"]
           assert plan["audits"] == ["JainFirst.Pairwise.NativeStateCoefficientAudit"]
           print("Restored exact portable producer and four-root consumer plan verified.")
           
           receipt = json.loads(Path(".lean-ci/portable-input/archive-authentication.json").read_text())
-          assert receipt["source_commit"] == "eef58a648dac0e91197484fffa725110bcd1be75"
-          assert receipt["tar_sha256"] == "16367585fc90ed42791c8c93530b7398ce5c32773f6ffdd36765c5f8ef51c426"
+          assert receipt["source_commit"] == "e1cd853632ea8c1f6bd071a836ed0fecdf040af2"
+          assert receipt["tar_sha256"] == "73ee0c896cccc724e01e6ebbc4e782715c681bffa635f57823ee168bd0427c11"
           print("Portable cache admission completed after unchanged full-inventory restore; no proof acceptance.")
           
           PYPLAN
@@ -310,10 +310,10 @@ jobs:
           python3 - <<'PYRECORDS'
           import hashlib, json, os, subprocess
           from pathlib import Path
-          source = "e1cd853632ea8c1f6bd071a836ed0fecdf040af2"
+          source = "58660df2188b0ef69a0ad485ddec3510d3102bff"
           audit = "JainFirst.Pairwise.NativeStateCoefficientAudit"
           expected = {
-              "JainFirst.Analysis.SpatialCoefficientFirstJetLp": "fa6ae2f065fe76ac08965adf260cca066c4aa72d625362b88ed39af3676d7970",
+              "JainFirst.Analysis.SpatialCoefficientFirstJetLp": "9a8f3532237e384992e33251650b3a9aebe173dbc4516cdb332c890f78044191",
               "JainFirst.Pairwise.NativeFramedSectionCentreCoefficient": "1d016ea0cfa1918ccfc1963231cdc807eaad0ed5fa5936f0c7a7c4bcc3fe4066",
               "JainFirst.Pairwise.NativeRetainedContinuationStateCoefficient": "14f252c5f04bb416c23784ea48166d57eb7f057232a4bca7c23c00378ae84e8e",
               "JainFirst.Pairwise.NativeStateCoefficientAudit": "1ccd6bb55a12edcc16bc844fc82ce4b35448a16f756e1c27a7d4cf148d3cb6eb"
