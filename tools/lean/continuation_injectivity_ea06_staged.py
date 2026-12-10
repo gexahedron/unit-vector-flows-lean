@@ -18,6 +18,7 @@ import shutil
 import signal
 import subprocess
 import sys
+import tarfile
 import threading
 import time
 import traceback
@@ -535,6 +536,164 @@ def strict(base, repo, out, ci):
         update(run / "summary.json", summary)
 
 
+
+RAW_TRANSPORT_LIMIT = 8 * 1024**3
+ARCHIVE_TRANSPORT_LIMIT = 2 * 1024**3
+MANIFEST_TRANSPORT_LIMIT = 16 * 1024**2
+
+
+class BoundedArchiveWriter:
+    """Bound compressed bytes before they reach the private archive file."""
+    def __init__(self, stream, limit):
+        self.stream, self.limit, self.written = stream, limit, 0
+        self.name = stream.name
+
+    def write(self, data):
+        if self.written + len(data) > self.limit:
+            raise ValueError("Compressed raw archive exceeds the 2 GiB bounded transport budget")
+        written = self.stream.write(data)
+        self.written += written
+        return written
+
+    def tell(self):
+        return self.written
+
+    def flush(self):
+        return self.stream.flush()
+
+
+def pack_large(base, repo, state, out):
+    """Exact frozen base.pack member scope with separately bounded raw transport."""
+    controller = Path(__file__).resolve().parents[2]
+    run = state / "runs" / ("continuation-injectivity-ea06-" + base.PROOF)
+    files = {}
+    for p in sorted(out.rglob("*")):
+        if p.is_file() and "packet" not in p.relative_to(out).parts and p.suffix in (".json", ".log"):
+            files["control/" + p.relative_to(out).as_posix()] = p
+    if run.is_dir():
+        for p in sorted(run.rglob("*")):
+            if not p.is_file():
+                continue
+            relative = p.relative_to(run)
+            if relative.parts[0] == "strict":
+                if not any(relative == Path("strict") / Path(*m.split(".")).with_suffix(s)
+                           for m in base.OWNED for s in base.PARTS):
+                    continue
+            elif relative.parts[0] != "logs" and not (len(relative.parts) == 1 and p.suffix == ".json"):
+                raise ValueError("Unexpected common run evidence")
+            files["run/" + relative.as_posix()] = p
+    for module in base.OWNED + base.EXTRA:
+        source = repo.joinpath(*module.split(".")).with_suffix(".lean")
+        if source.is_file():
+            files["source/" + source.relative_to(repo).as_posix()] = source
+        if module in base.EXTRA:
+            stem = repo / ".lake/build/lib/lean" / Path(*module.split("."))
+            for suffix in base.PARTS:
+                p = Path(str(stem) + suffix)
+                if p.is_file():
+                    files["prerequisites/" + Path(*module.split(".")).as_posix() + suffix] = p
+    for name in (*base.CONTROLS, base.MANIFEST):
+        if (repo / name).is_file():
+            files["source/" + name] = repo / name
+    for name in (base.HELPER, base.WORKFLOW):
+        files["controller/" + name] = controller / name
+    if any(p.is_symlink() for p in files.values()):
+        raise ValueError("Raw evidence may not contain symbolic links")
+    inventory = {name: {"sha256": sha(p), "bytes": p.stat().st_size} for name, p in files.items()}
+    diagnostics = out.parent / (out.name + "-transport")
+    diagnostics.mkdir(parents=True, exist_ok=False)
+    total = sum(row["bytes"] for row in inventory.values())
+    once(diagnostics / "inventory.json", {
+        "schema": "ea06-raw-transport-inventory/v1",
+        "proof_commit": base.PROOF,
+        "controller_commit": base.get(["git", "rev-parse", "HEAD"], controller),
+        "run_id": os.environ.get("GITHUB_RUN_ID"),
+        "run_attempt": os.environ.get("GITHUB_RUN_ATTEMPT"),
+        "checkpoint_label": out.name, "files": inventory,
+        "member_count": len(inventory), "uncompressed_bytes_excluding_manifest": total,
+        "scope": "unchanged frozen base.pack member selection",
+        "acceptance": "transport-inventory-only"})
+    summary = {
+        "schema": "ea06-raw-transport-summary/v1",
+        "inventory_sha256": sha(diagnostics / "inventory.json"),
+        "status": "inventory-recorded", "checkpoint_label": out.name,
+        "uncompressed_bytes_excluding_manifest": total,
+        "maximum_uncompressed_bytes_excluding_manifest": RAW_TRANSPORT_LIMIT,
+        "maximum_manifest_bytes": MANIFEST_TRANSPORT_LIMIT,
+        "maximum_compressed_archive_bytes": ARCHIVE_TRANSPORT_LIMIT,
+        "acceptance": "transport-only-no-proof-acceptance"}
+    once(diagnostics / "summary.json", summary)
+    try:
+        if total > RAW_TRANSPORT_LIMIT:
+            raise ValueError("Raw evidence exceeds the 8 GiB bounded transport budget")
+        snapshot = diagnostics / "independent-raw"
+        snapshot.mkdir()
+        for name, path in files.items():
+            target = snapshot / name
+            target.parent.mkdir(parents=True, exist_ok=True)
+            if sha(path) != inventory[name]["sha256"]:
+                raise ValueError("Evidence changed before raw snapshot linking")
+            os.link(path, target)
+            if sha(path) != inventory[name]["sha256"] or sha(target) != inventory[name]["sha256"]:
+                raise ValueError("Evidence changed during raw snapshot linking")
+        manifest = {"schema": "continuation-injectivity-hosted-raw-evidence-ea06/v1", "action": base.ACTION,
+            "proof_commit": base.PROOF, "controller_commit": base.get(["git", "rev-parse", "HEAD"], controller),
+            "owned_roots": base.OWNED, "audit_roots": [base.PREFIX + "Audit"], "allowed_prerequisites": base.EXTRA,
+            "files": inventory, "borrowed_dependency_bodies_included": False,
+            "acceptance": "raw-evidence-only-independent-axiom-and-original-contract-review-required"}
+        base.write(snapshot / "manifest.json", manifest)
+        manifest_path = snapshot / "manifest.json"
+        if manifest_path.stat().st_size > MANIFEST_TRANSPORT_LIMIT:
+            raise ValueError("Raw manifest exceeds the 16 MiB bounded transport budget")
+        manifest_sha = sha(manifest_path)
+        once(diagnostics / "snapshot-complete.json", {
+            "schema": "ea06-complete-raw-transport-snapshot/v1",
+            "inventory_sha256": sha(diagnostics / "inventory.json"),
+            "manifest_sha256": manifest_sha, "member_count": len(inventory) + 1,
+            "uncompressed_bytes_excluding_manifest": total,
+            "manifest_bytes": manifest_path.stat().st_size,
+            "scope": "all exact original evidence members; no caches or inherited bodies",
+            "acceptance": "raw-only-independent-reconciliation-required"})
+        summary.update(status="snapshot-complete", manifest_sha256=manifest_sha,
+                       manifest_bytes=manifest_path.stat().st_size)
+        update(diagnostics / "summary.json", summary)
+        packet = out / "packet"
+        pending = out / "packet-pending"
+        if packet.exists() or pending.exists():
+            raise ValueError("Refusing to overwrite an existing raw evidence packet")
+        pending.mkdir()
+        archive = pending / "evidence.tar.gz"
+        # Materialize every recorded member as regular data even when the
+        # independent snapshot deliberately shares an inode with its source.
+        with archive.open("xb") as raw_archive:
+            bounded = BoundedArchiveWriter(raw_archive, ARCHIVE_TRANSPORT_LIMIT)
+            with tarfile.open(fileobj=bounded, mode="w:gz", compresslevel=6, dereference=True) as tar:
+                tar.add(manifest_path, arcname="manifest.json", recursive=False)
+                for name, path in files.items():
+                    target = snapshot / name
+                    tar.add(target, arcname=name, recursive=False)
+                    if sha(path) != inventory[name]["sha256"] or sha(target) != inventory[name]["sha256"]:
+                        raise ValueError("Evidence changed during serialization")
+        if sha(manifest_path) != manifest_sha:
+            raise ValueError("Raw manifest changed during serialization")
+        if archive.stat().st_size > ARCHIVE_TRANSPORT_LIMIT:
+            raise ValueError("Compressed raw archive exceeds the 2 GiB bounded transport budget")
+        shutil.copyfile(manifest_path, pending / "manifest.json")
+        if sha(pending / "manifest.json") != manifest_sha:
+            raise ValueError("Published manifest copy differs")
+        archive_sha = sha(archive)
+        (pending / "evidence.sha256").write_text(archive_sha + "  evidence.tar.gz\n")
+        summary.update(status="complete", archive_sha256=archive_sha,
+                       compressed_archive_bytes=archive.stat().st_size)
+        pending.rename(packet)
+        update(diagnostics / "summary.json", summary)
+    except Exception as error:
+        summary.update(status="failed", error=str(error))
+        (diagnostics / "pack-error.log").write_text(traceback.format_exc())
+        update(diagnostics / "summary.json", summary)
+        raise
+
+
 def checkpoint(base, repo, out, label):
     if label not in LABELS:
         raise ValueError("Unexpected checkpoint label")
@@ -598,7 +757,7 @@ def checkpoint(base, repo, out, label):
         "run_id": os.environ.get("GITHUB_RUN_ID"), "run_attempt": os.environ.get("GITHUB_RUN_ATTEMPT"),
         "acceptance": "diagnostic-and-dependency-progress-only-no-action-acceptance",
         "final_gate": "unchanged common exact thirteen-root _strict plus exhaustive Audit and independent reviews"})
-    base.pack(repo, repo / ".lean-ci", destination)
+    pack_large(base, repo, repo / ".lean-ci", destination)
     print("ea06 immutable raw checkpoint " + str(destination), flush=True)
 
 
