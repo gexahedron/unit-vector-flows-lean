@@ -1,0 +1,31 @@
+{
+  "schema": "b88d-c14b-mixed-wide-actual-original-refinement-readback-repair-v1",
+  "status": "source_repair_pending_independent_review_and_compilation",
+  "author": "root",
+  "module": "JainFirst.Unconditional.ContinuationLevelClass.OriginalMixedWideActualProbeLimit",
+  "old_blob": "caecc0c496533f1b57cb081e27439f06a7e3c17f",
+  "new_blob": "0527fae883861fed92a9892520ea09d7f18207c8",
+  "source_commit": "c14b5cb88e66a8e716a5aa59026f47dcf411003c",
+  "run_id": 48645043693,
+  "job_id": 149504702842,
+  "diagnostic_packet_blob": "1175c33e24dbd0ca8ebf46e0391a39e07c17dac1",
+  "complete_raw_sha256": "3fb722c284a820716ed930e490aa63d343b46e9afbc59006c9ad253d526f8e85",
+  "reported_errors": [
+    "168:4: scale Tendsto retains Px.scale in expected type but proof uses P.scale composed with xi.",
+    "180:18 (both Boolean cases): clearance equality retains Px.center in expected type but proof uses P.center composed with xi."
+  ],
+  "repair": "Expose the existing definitional original-refinement field equalities in the two goals before reusing the same scale limit and clearance proof. No new subsequence, scale, center or hypothesis is introduced.",
+  "exact_changes": {
+    "from": "  have hρ₀ : Tendsto ρ atTop (𝓝 0) := by\n    simpa only [ρ,Function.comp_apply,abs_zero] using\n      (Z.parent_zero.comp hξ.tendsto_atTop).abs",
+    "to": "  have hρ₀ : Tendsto ρ atTop (𝓝 0) := by\n    change Tendsto (fun n ↦ |P.scale parent (ξ n)|) atTop (𝓝 0)\n    simpa only [Function.comp_apply,abs_zero] using\n      (Z.parent_zero.comp hξ.tendsto_atTop).abs",
+    "from2": "    filter_upwards [hClearX] with n hn\n    cases top <;> simpa [c,cylindricalSphereClearance,Complex.sub_im] using hn",
+    "to2": "    filter_upwards [hClearX] with n hn\n    change d n = cylindricalSphereClearance top (P.center inner (ξ n))\n    cases top <;> simpa [c,cylindricalSphereClearance,Complex.sub_im] using hn"
+  },
+  "reverse_exact": true,
+  "public_theorem_type_byte_identical": true,
+  "guard_byte_identical": true,
+  "imports_byte_identical": true,
+  "unaffected_source_byte_identical": true,
+  "guard_error_is_failed_elaboration_cascade": true,
+  "audit_or_guard_relaxation": false
+}

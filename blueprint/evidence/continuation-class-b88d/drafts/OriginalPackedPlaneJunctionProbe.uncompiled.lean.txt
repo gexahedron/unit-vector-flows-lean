@@ -81,7 +81,7 @@ theorem original_plane_probe_endpoint_ratios_from_growing_cuts
     filter_upwards [hσ.tendsto_atTop.eventually (P.scale_nonzero child)] with n hn
     exact abs_pos.2 hn
   have hRadPos : ∀ᶠ n in atTop,0 < rad n := hRad.eventually_gt_atTop 0
-  have hBound : ∀ᶠ n in atTop,|P.scale child (σ n)|*rad n ≤
+  have hBound : ∀ᶠ n in atTop,|P.scale child (σ n)| * rad n ≤
       dist (probe n) (P.center child (σ n)) := by
     filter_upwards [hOutside] with n hn
     simpa only [ContinuationLevelClass.interiorPhysicalRadius_eq_native_norm,
@@ -107,6 +107,7 @@ theorem original_plane_probe_endpoint_ratios_from_growing_cuts
     have h := hAt.sub hCenter
     rw [sub_self] at h
     refine h.congr fun n ↦ ?_
+    dsimp only [Function.comp_apply]
     rw [← sub_div]
     congr 1
     abel
@@ -199,20 +200,20 @@ theorem native_packed_plane_nearest_probe_limit_of_endpoint_ratios
     obtain ⟨χ,hχ,v,hv,hProbe⟩ := exists_strict_occupied_complex_probe_limit
       (probe ∘ σ) (P.center inner ∘ (sel ∘ (τ ∘ σ))) (w j ∘ (τ ∘ σ))
       (Eventually.of_forall fun n ↦ hw j (τ (σ n))) hComparable
-    let λ := σ ∘ χ
-    have hλ : StrictMono λ := hσ.comp hχ
+    let nextSel := σ ∘ χ
+    have hnextSel : StrictMono nextSel := hσ.comp hχ
     have hLimit := native_packed_plane_nearest_occupied_probe_limit
       hω D' P s inner parent forest hNearest hParent sel hSel hK hData hConf he heS hc
       w hw hw₀ hRadial points Z hSources hZ hInner hAncestor hSites hMass R hMarks
-      (τ ∘ λ) (hτ.comp hλ) ⟨j,hj0,hjm⟩ hv hProbe
-      (fun k hk ↦ hλ.tendsto_atTop.eventually (hClosest k hk))
+      (τ ∘ nextSel) (hτ.comp hnextSel) ⟨j,hj0,hjm⟩ hv hProbe
+      (fun k hk ↦ hnextSel.tendsto_atTop.eventually (hClosest k hk))
     exact ⟨ν ∘ χ,hν.comp hχ,hLimit⟩
-  · let λ := ψ ∘ ν
-    have hλ : StrictMono λ := hψ.comp hν
+  · let nextSel := ψ ∘ ν
+    have hnextSel : StrictMono nextSel := hψ.comp hν
     have hLimit := native_packed_plane_vacant_probe_limit
       hω D' P s inner parent hNear hClean sel hSel hK hData hConf heAux heAuxI hc
       w hw hw₀ hRadial hFirst hOuterCap hGap hSites R hMarks
-      (τ ∘ λ) (hτ.comp hλ) j (hλ.tendsto_atTop.eventually hPositive) hSmall hLarge
+      (τ ∘ nextSel) (hτ.comp hnextSel) j (hnextSel.tendsto_atTop.eventually hPositive) hSmall hLarge
     exact ⟨ν,hν,hLimit⟩
 
 

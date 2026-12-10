@@ -218,7 +218,7 @@ theorem exists_common_all_edge_junction_clock
         have hPair : (parent,q) = (parent',q') := Option.some.inj (hParent.symm.trans hParent')
         rcases Prod.mk.inj hPair with ⟨rfl,rfl⟩
         exact hLimit τ hτ probe rad hRad hAt
-          (by simpa only [hChild] using hOutside)
+          (by simpa only [hChild,PhysicalAffinePacking.refineOriginal,Function.comp_apply] using hOutside)
           (fun j hj ↦ hClosest j (by rw [← hParents]; exact hj))
       · obtain ⟨ν,hν,_hOrigin,hLimit⟩ :=
           cylindrical_actual_disc_parent_boundary_junction_from_slow_cuts
@@ -230,7 +230,7 @@ theorem exists_common_all_edge_junction_clock
         have hPair : (parent,q) = (parent',q') := Option.some.inj (hParent.symm.trans hParent')
         rcases Prod.mk.inj hPair with ⟨rfl,rfl⟩
         exact hLimit τ hτ probe rad hRad hSlow hAt hStrip
-          (by simpa only [hChild] using hOutside)
+          (by simpa only [hChild,PhysicalAffinePacking.refineOriginal,Function.comp_apply] using hOutside)
           (fun j hj ↦ hClosest j (by rw [← hParents]; exact hj))
       · obtain ⟨ν,hν,_hOrigin,hLimit⟩ :=
           cylindrical_actual_disc_parent_interior_junction_from_growing_cuts
@@ -246,7 +246,7 @@ theorem exists_common_all_edge_junction_clock
         have hPair : (parent,q) = (parent',q') := Option.some.inj (hParent.symm.trans hParent')
         rcases Prod.mk.inj hPair with ⟨rfl,rfl⟩
         exact hLimit τ hτ probe rad hRad hAt
-          (by simpa only [hChild] using hOutside)
+          (by simpa only [hChild,PhysicalAffinePacking.refineOriginal,Function.comp_apply] using hOutside)
           (fun j hj ↦ hClosest j (by rw [← hParents]; exact hj))
       · obtain ⟨ν,hν,_hOrigin,hLimit⟩ :=
           cylindrical_actual_disc_parent_zero_junction_from_growing_cuts
@@ -258,7 +258,7 @@ theorem exists_common_all_edge_junction_clock
         have hPair : (parent,q) = (parent',q') := Option.some.inj (hParent.symm.trans hParent')
         rcases Prod.mk.inj hPair with ⟨rfl,rfl⟩
         exact hLimit τ hτ probe rad hRad hAt
-          (by simpa only [hChild] using hOutside) hStrip
+          (by simpa only [hChild,PhysicalAffinePacking.refineOriginal,Function.comp_apply] using hOutside) hStrip
           (fun j hj ↦ hClosest j (by rw [← hParents]; exact hj))
     · refine ⟨id,strictMono_id,?_⟩
       intro parent q hParent

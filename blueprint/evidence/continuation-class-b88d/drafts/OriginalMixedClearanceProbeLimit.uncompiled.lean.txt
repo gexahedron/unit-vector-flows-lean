@@ -112,7 +112,7 @@ private theorem mixed_clearance_nearest_probe_limit
     rw [original_moving_root_projected_centre_eq_comparable top q Z.side,hCentre]
   have hDrift : Tendsto (fun n ↦ (proj n-P.center inner (sel n))/(d n:ℂ))
       atTop (𝓝 ell) := by
-    simpa only [proj,d,ell,hProj,Function.comp_apply] using
+    simpa only [proj,d,ell,hProj,Function.comp_def] using
       Z.projected_drift.comp hSel.tendsto_atTop
   have hPhysicalProbe : Tendsto (fun n ↦ (x n-proj n)/(d n:ℂ))
       atTop (𝓝 (v-ell)) := by
@@ -143,11 +143,12 @@ private theorem mixed_clearance_nearest_probe_limit
     change 0 ≤ (compactBoundaryPhysicalOffset top ((x n-proj n)/(d n:ℂ))).im
     cases top
     · change 0 ≤ ((x n-proj n)/(d n:ℂ)).im
-      rw [Complex.div_ofReal_im,Complex.sub_im,hProjEdge,sub_zero]
+      simp only [Complex.div_ofReal_im,Complex.sub_im,hProjEdge,
+        Bool.false_eq_true,ite_false,sub_zero]
       exact div_nonneg hxI.1 (hd n).le
     · change 0 ≤ (-((x n-proj n)/(d n:ℂ))).im
-      rw [Complex.neg_im,Complex.div_ofReal_im,Complex.sub_im,hProjEdge,
-        ← neg_div,neg_sub]
+      simp only [Complex.div_ofReal_im,Complex.sub_im,hProjEdge,
+        ite_true,← neg_div,neg_sub]
       exact div_nonneg (sub_nonneg.2 hxI.2) (hd n).le
   have hzHP : z ∈ HP :=
     (isClosed_le continuous_const Complex.continuous_im).mem_of_tendsto hξ hξHP
@@ -176,9 +177,14 @@ private theorem mixed_clearance_nearest_probe_limit
       stripMap (u (P.subsequence (sel n))).map (L (x n)) := by
     have hBase : (shift (sel n):ℂ)+LInv (boundarySourceAffine top q (c n)) = proj n :=
       add_comm _ _
-    have hSource := compact_boundary_comparable_signed_source top q (c n) (d n)
-      (shift (sel n)) (ξ n)
-    rw [hBase,compact_boundary_signed_offset_affine,hRecover n] at hSource
+    have hSource : L (planeRescale (proj n) (if top then -d n else d n) (ξ n)) =
+        boundarySourceAffine top q (planeRescale (c n) (d n) (ξ n))+(shift (sel n),0) := by
+      have h := compact_boundary_comparable_signed_source top q (c n) (d n)
+        (shift (sel n)) (ξ n)
+      have hBaseMap := congrArg
+        (fun b : ℂ ↦ L (planeRescale b (if top then -d n else d n) (ξ n))) hBase
+      exact hBaseMap.symm.trans h
+    rw [compact_boundary_signed_offset_affine,hRecover n] at hSource
     simpa only [selectedBubbleWindowMap_eq,Function.comp_apply] using
       congrArg (stripMap (u (P.subsequence (sel n))).map) hSource.symm
   exact hLimit.congr hValue

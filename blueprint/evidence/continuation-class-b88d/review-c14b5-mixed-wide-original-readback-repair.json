@@ -1,0 +1,54 @@
+{
+  "schema": "b88d-mixed-wide-actual-c14b-independent-readback-repair-v1",
+  "verdict": "PASS: exact two definitional target changes address the three observed type mismatches; recompilation pending",
+  "reviewer": "build_environment",
+  "repository": "gexahedron/unit-vector-flows-lean",
+  "module": "JainFirst.Unconditional.ContinuationLevelClass.OriginalMixedWideActualProbeLimit",
+  "old_git_blob": "caecc0c496533f1b57cb081e27439f06a7e3c17f",
+  "new_git_blob": "0527fae883861fed92a9892520ea09d7f18207c8",
+  "failed_source": "c14b5cb88e66a8e716a5aa59026f47dcf411003c",
+  "run_id": 48645043693,
+  "job_id": 149504702842,
+  "full_raw_manifest": "68e164a9c8730707e4c4106b86e0737aba5f8917",
+  "complete_diagnostics": "1175c33e24dbd0ca8ebf46e0391a39e07c17dac1",
+  "primary_refinement": {
+    "path": "JainFirst/Unconditional/ContinuationBubbles/FrozenPayloadGapRebaseAppend.lean",
+    "git_blob": "bd43cb50d777cd3708105cdd2a91c2da53c9069f",
+    "definition": "PhysicalAffinePacking.refineOriginal",
+    "definitional_fields": {
+      "subsequence": "P.subsequence ∘ ρ",
+      "center": "fun i ↦ P.center i ∘ ρ",
+      "scale": "fun i ↦ P.scale i ∘ ρ"
+    },
+    "visibility": "@[expose] public noncomputable section"
+  },
+  "checks": [
+    "Fetched the exact replacement source and compared complete bytes to the executedcaecc source; only the two shown proof blocks change.",
+    "Px is locally defined as P.refineOriginal ξ hξ, and ρ n is |Px.scale parent n|. The first change exposes the exact old-scale composition already present in Z.parent_zero.comp; abs_zero and Function.comp_apply supply the remaining syntactic normalization.",
+    "The clearance goal contains Px.center inner n. The second change unfolds precisely this retained original center. The existing two Bool branches then simplify c=P.center inner−real shift; the physical imaginary coordinate is unchanged by that real translation.",
+    "The changes retain the exact packing, source maps, original selector composition, marked value and all analytic premises. They add no alternative refinement or assumption.",
+    "The one public proposition, all imports/options, and the Std3 guard are byte-identical. The guard's sorryAx mismatch in the failed run is a downstream elaboration failure, and the repair does not modify or silence it."
+  ],
+  "exact_delta": [
+    {
+      "new_line": 168,
+      "add": "    change Tendsto (fun n ↦ |P.scale parent (ξ n)|) atTop (𝓝 0)"
+    },
+    {
+      "new_line": 169,
+      "add": "    simpa only [Function.comp_apply,abs_zero] using"
+    },
+    {
+      "old_line": 168,
+      "remove": "    simpa only [ρ,Function.comp_apply,abs_zero] using"
+    },
+    {
+      "new_line": 181,
+      "add": "    change d n = cylindricalSphereClearance top (P.center inner (ξ n))"
+    }
+  ],
+  "limits": [
+    "This is independent static/API review, not a new compiler result.",
+    "The next unchanged-scope hosted fresh run must validate the replacement."
+  ]
+}

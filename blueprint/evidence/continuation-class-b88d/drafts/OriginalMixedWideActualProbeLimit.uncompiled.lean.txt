@@ -165,7 +165,8 @@ theorem cylindrical_actual_mixed_wide_nearest_probe_subsequence
     hξ.tendsto_atTop.eventually hClear
   have hρ (n : ℕ) : 0 < ρ n := hParentAbs n
   have hρ₀ : Tendsto ρ atTop (𝓝 0) := by
-    simpa only [ρ,Function.comp_apply,abs_zero] using
+    change Tendsto (fun n ↦ |P.scale parent (ξ n)|) atTop (𝓝 0)
+    simpa only [Function.comp_apply,abs_zero] using
       (Z.parent_zero.comp hξ.tendsto_atTop).abs
   have hSmall : Tendsto (fun n ↦ Px.scale inner n/d n) atTop (𝓝 0) :=
     Z.sphere_lt_clearance.comp hξ.tendsto_atTop
@@ -177,6 +178,7 @@ theorem cylindrical_actual_mixed_wide_nearest_probe_subsequence
       rw [abs_div,abs_of_pos (hd n)]
   have hClearPhysical : ∀ᶠ n in atTop,d n = cylindricalSphereClearance top (Px.center inner n) := by
     filter_upwards [hClearX] with n hn
+    change d n = cylindricalSphereClearance top (P.center inner (ξ n))
     cases top <;> simpa [c,cylindricalSphereClearance,Complex.sub_im] using hn
   let Qx := Q.refineOriginal ξ hξ
   let Rx := R.refineOriginal ξ hξ

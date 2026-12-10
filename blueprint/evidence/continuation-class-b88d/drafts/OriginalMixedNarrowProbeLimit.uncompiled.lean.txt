@@ -211,6 +211,7 @@ theorem cylindrical_actual_mixed_narrow_nearest_probe_subsequence
   have hρ₀ : Tendsto ρ atTop (𝓝 0) := by
     simpa only [zero_div] using hd₀.div_const (4:ℝ)
   have hε₀ : Tendsto (fun n ↦ |Px.scale inner n|) atTop (𝓝 0) := by
+    change Tendsto (fun n ↦ |P.scale inner (ξ n)|) atTop (𝓝 0)
     simpa only [abs_zero,Function.comp_def] using
       ((actual.shapes.anchors.anchor inner).2.comp hξ.tendsto_atTop).abs
   have hSep : RadialBelow (fun n ↦ |Px.scale inner n|) ρ := by

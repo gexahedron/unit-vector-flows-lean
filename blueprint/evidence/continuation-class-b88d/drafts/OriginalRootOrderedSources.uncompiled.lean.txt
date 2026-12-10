@@ -99,6 +99,9 @@ theorem NativeSelectedBubbleWindows.exists_original_sphere_root_telescope_with_s
       (∀ i z, z ∈ B.bands.F i ↔ z = 0 ∨ ∃ j, points i j = some z) ∧
       (∀ n, 0 < hole n) ∧ Tendsto hole atTop (𝓝 0) ∧
       Tendsto (fun n ↦ hole n / B.bands.width (Fin.last B.bands.m) n) atTop (𝓝 0) ∧
+      Tendsto (fun n ↦ dist
+        (P.center inner (B.preselect (B.bands.select n))-(a (B.preselect (B.bands.select n)):ℂ))
+        (LInv q)/B.bands.width (Fin.last B.bands.m) n) atTop (𝓝 0) ∧
       ∀ (ν : ℕ → ℕ), StrictMono ν → ∀ (x : ℕ → ℂ),
         Tendsto x atTop (𝓝 (LInv q)) →
         (∀ᶠ n in atTop, x n ∈ StripCompactness.complexStrip) →
@@ -107,7 +110,7 @@ theorem NativeSelectedBubbleWindows.exists_original_sphere_root_telescope_with_s
           (u (P.subsequence (B.preselect (B.bands.select (ν n))))).map
           (L (x n) + (a (B.preselect (B.bands.select (ν n))),0))) atTop (𝓝 (w q)) := by
   dsimp only
-  obtain ⟨τ,ρ,hole,χ,hτ,_,hχ,hρ,hρ₀,hHole,hHole₀,hHoleRatio,hε,hε₀,hSep,_hCentre,hRays,hOuter⟩ :=
+  obtain ⟨τ,ρ,hole,χ,hτ,_,hχ,hρ,hρ₀,hHole,hHole₀,hHoleRatio,hε,hε₀,hSep,hCentreRaw,_hCentre,hRays,hOuter⟩ :=
     hW.exists_original_cylindrical_sphere_root_ray_pair_with_annulus fill hqZ hAnchor hShape
       (P.scale_nonzero inner) T hMap
   obtain ⟨V,points,hV,hVOuter,hSources,hF⟩ := original_moving_root_telescope_from_rays_with_sources
@@ -116,6 +119,15 @@ theorem NativeSelectedBubbleWindows.exists_original_sphere_root_telescope_with_s
   have hc : Tendsto ((fun n ↦ P.center inner n-(a n:ℂ)) ∘ V.preselect ∘ V.bands.select)
       atTop (𝓝 (LInv q)) :=
     hAnchor.1.comp (V.prestrict.comp V.bands.strict).tendsto_atTop
+  have hCentreRate : Tendsto (fun n ↦ dist
+      (P.center inner (V.preselect (V.bands.select n))-(a (V.preselect (V.bands.select n)):ℂ))
+      (LInv q)/V.bands.width (Fin.last V.bands.m) n) atTop (𝓝 0) := by
+    have hC0 : Tendsto (fun n ↦
+        dist (P.center inner (V.preselect n)-(a (V.preselect n):ℂ)) (LInv q)/V.outer n)
+        atTop (𝓝 0) := by
+      rw [hV,hVOuter]
+      exact hCentreRaw
+    simpa only [V.bands.last,Function.comp_apply] using hC0.comp V.bands.strict.tendsto_atTop
   have hRatio : Tendsto (fun n ↦ hole (V.bands.select n) /
       V.bands.width (Fin.last V.bands.m) n) atTop (𝓝 0) := by
     simpa only [V.bands.last,hVOuter,Function.comp_apply] using
@@ -123,7 +135,7 @@ theorem NativeSelectedBubbleWindows.exists_original_sphere_root_telescope_with_s
   refine ⟨χ,hχ,V,points,hole ∘ V.bands.select,hc,
     compact_original_shrinking_interior_ball_eventually_clear hqI hc
       (V.bands.width_zero (Fin.last V.bands.m)),hSources,hF,
-    (fun n ↦ hHole (V.bands.select n)),hHole₀.comp V.bands.strict.tendsto_atTop,hRatio,?_⟩
+    (fun n ↦ hHole (V.bands.select n)),hHole₀.comp V.bands.strict.tendsto_atTop,hRatio,hCentreRate,?_⟩
   intro ν hν x hx hxS hOutside
   have h := hOuter (V.bands.select ∘ ν) (V.bands.strict.comp hν) x hx hxS hOutside
   simpa only [hV,Function.comp_apply] using h
@@ -155,6 +167,9 @@ theorem NativeSelectedBubbleWindows.exists_original_disc_root_telescope_with_sou
       (∀ i z, z ∈ B.bands.F i ↔ z = 0 ∨ ∃ j, points i j = some z) ∧
       (∀ n, 0 < hole n) ∧ Tendsto hole atTop (𝓝 0) ∧
       Tendsto (fun n ↦ hole n / B.bands.width (Fin.last B.bands.m) n) atTop (𝓝 0) ∧
+      Tendsto (fun n ↦ dist
+        (P.center inner (B.preselect (B.bands.select n))-(a (B.preselect (B.bands.select n)):ℂ))
+        (LInv q)/B.bands.width (Fin.last B.bands.m) n) atTop (𝓝 0) ∧
       ∀ (ν : ℕ → ℕ), StrictMono ν → ∀ (x : ℕ → ℂ),
         Tendsto x atTop (𝓝 (LInv q)) →
         (∀ᶠ n in atTop, x n ∈ StripCompactness.complexStrip) →
@@ -163,7 +178,7 @@ theorem NativeSelectedBubbleWindows.exists_original_disc_root_telescope_with_sou
           (u (P.subsequence (B.preselect (B.bands.select (ν n))))).map
           (L (x n) + (a (B.preselect (B.bands.select (ν n))),0))) atTop (𝓝 (w q)) := by
   dsimp only
-  obtain ⟨τ,ρ,hole,hτ,_,hρ,hρ₀,hHole,hHole₀,hHoleRatio,hε,hε₀,hSep,hc,hReal,hRays,hOuter⟩ :=
+  obtain ⟨τ,ρ,hole,hτ,_,hρ,hρ₀,hHole,hHole₀,hHoleRatio,hε,hε₀,hSep,hCentreRaw,hc,hReal,hRays,hOuter⟩ :=
     hW.exists_original_cylindrical_disc_root_ray_pair_with_annulus fill hqZ top hAnchor hShape
       hEdge (P.scale_nonzero inner) T hMap
   obtain ⟨V,points,hV,hVOuter,hSources,hF⟩ := original_moving_root_telescope_from_rays_with_sources
@@ -173,13 +188,22 @@ theorem NativeSelectedBubbleWindows.exists_original_disc_root_telescope_with_sou
   let c (n : ℕ) := compactSignedNeckCenter top q (P.center inner n-(a n:ℂ))
   have hc' : Tendsto (c ∘ V.preselect) atTop (𝓝 0) := hV.symm ▸ hc
   have hr' : ∀ n, (c (V.preselect n)).im = 0 := hV.symm ▸ hReal
+  have hCentreRate : Tendsto (fun n ↦ dist
+      (P.center inner (V.preselect (V.bands.select n))-(a (V.preselect (V.bands.select n)):ℂ))
+      (LInv q)/V.bands.width (Fin.last V.bands.m) n) atTop (𝓝 0) := by
+    have hC0 : Tendsto (fun n ↦
+        dist (P.center inner (V.preselect n)-(a (V.preselect n):ℂ)) (LInv q)/V.outer n)
+        atTop (𝓝 0) := by
+      rw [hV,hVOuter]
+      exact hCentreRaw
+    simpa only [V.bands.last,Function.comp_apply] using hC0.comp V.bands.strict.tendsto_atTop
   have hRatio : Tendsto (fun n ↦ hole (V.bands.select n) /
       V.bands.width (Fin.last V.bands.m) n) atTop (𝓝 0) := by
     simpa only [V.bands.last,hVOuter,Function.comp_apply] using
       hHoleRatio.comp V.bands.strict.tendsto_atTop
   refine ⟨V,points,hole ∘ V.bands.select,hc'.comp V.bands.strict.tendsto_atTop,
     (fun n ↦ hr' (V.bands.select n)),hSources,hF,(fun n ↦ hHole (V.bands.select n)),
-    hHole₀.comp V.bands.strict.tendsto_atTop,hRatio,?_⟩
+    hHole₀.comp V.bands.strict.tendsto_atTop,hRatio,hCentreRate,?_⟩
   intro ν hν x hx hxS hOutside
   have h := hOuter (V.bands.select ∘ ν) (V.bands.strict.comp hν) x hx hxS hOutside
   simpa only [hV,Function.comp_apply] using h
