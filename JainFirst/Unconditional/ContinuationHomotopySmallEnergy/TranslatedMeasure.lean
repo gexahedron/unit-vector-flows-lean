@@ -39,13 +39,13 @@ theorem sourceShift_relativeBall_image (a : ℝ) (z : R2) (r : ℝ) :
   · rintro ⟨p,hp,rfl⟩
     refine ⟨?_,?_⟩
     · simpa only [mem_ball,dist_add_right] using hp.1
-    · simpa only [closedStrip,mem_setOf_eq,Prod.snd_add,add_zero] using hp.2
+    · simpa only [closedStrip,mem_ofPred_eq,Prod.snd_add,add_zero] using hp.2
   · intro hq
     refine ⟨q-(a,0),⟨?_,?_⟩,sub_add_cancel _ _⟩
     · have hd : dist (q-(a,0)) z = dist q (z+(a,0)) := by
         rw [← dist_add_right (q-(a,0)) z (a,0),sub_add_cancel]
       simpa only [mem_ball,hd] using hq.1
-    · simpa only [closedStrip,mem_setOf_eq,Prod.snd_sub,sub_zero] using hq.2
+    · simpa only [closedStrip,mem_ofPred_eq,Prod.snd_sub,sub_zero] using hq.2
 
 variable {E H M Y : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -100,7 +100,7 @@ theorem shifted_continuation_ambient_derivative
   have hpre : (fun q : R2 ↦ c+(1 : ℝ) • q) ⁻¹' closedStrip = closedStrip :=
     preimage_affine_closedStrip (Or.inl ⟨rfl,rfl⟩)
   have hzs : c+(1 : ℝ) • z ∈ closedStrip := by
-    simpa only [c,one_smul,closedStrip,mem_setOf_eq,Prod.snd_add,zero_add] using hz
+    simpa only [c,one_smul,closedStrip,mem_ofPred_eq,Prod.snd_add,zero_add] using hz
   have hg : DifferentiableWithinAt ℝ (i ∘ stripMap u.map) closedStrip
       (c+(1 : ℝ) • z) :=
     ((contMDiffOn_iff_contDiffOn.1
@@ -118,7 +118,8 @@ theorem shifted_continuation_ambient_derivative
     congr 2
     ext <;> simp [add_comm]
   rw [heq]
-  simpa only [hpre,one_smul,add_comm] using hf
+  rw [hpre] at hf
+  simpa only [c,one_smul,add_comm] using hf
 
 /-- Two fixed source patches cover every short-neck centre that is not
 already covered by an autonomous tail. Their offsets do not depend on T. -/

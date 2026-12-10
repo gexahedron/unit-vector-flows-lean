@@ -49,7 +49,7 @@ theorem SourceReading.closedStrip {D₀ D₁ : ContinuationData form}
     (h : SourceReading D₀ D₁ L₀ L₁ z₀ z₁ a r) (hz : z₀ ∈ closedStrip) :
     z₁ ∈ closedStrip := by
   rw [← h.centre] at hz
-  simpa only [closedStrip,mem_setOf_eq,Prod.snd_add,add_zero] using hz
+  simpa only [closedStrip,mem_ofPred_eq,Prod.snd_add,add_zero] using hz
 
 theorem SourceReading.refl (D : ContinuationData form) (L : ℝ → Set M)
     (z : R2) (r : ℝ) : SourceReading D D L L z z 0 r := by

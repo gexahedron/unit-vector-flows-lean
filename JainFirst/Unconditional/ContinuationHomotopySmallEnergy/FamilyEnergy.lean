@@ -20,7 +20,7 @@ open scoped ContDiff Manifold
 
 namespace JainFirst.Unconditional.ContinuationHomotopySmallEnergy
 
-open Floer Floer.V4 Pairwise Pairwise.GraphTrace
+open Floer Floer.V4 _root_.JainFirst.Pairwise Pairwise.GraphTrace
   Pairwise.NativeCylindricalSelectedComparison Pairwise.NativeRelativeContinuation
   ContinuationCentralSmallEnergy ContinuationChordEnds
 
@@ -33,14 +33,14 @@ section RawEnergy
 variable {E H N : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace H] {J : ModelWithCorners ℝ E H}
   [TopologicalSpace N] [ChartedSpace H N] [IsManifold J ∞ N]
-  {ω : SmoothTwoForm J N}
+  {nativeForm : SmoothTwoForm J N}
 
 /-- The local continuation equation identifies the original density with
 its positive native longitudinal quadratic form. -/
-theorem continuationRawDensity_eq_tame_pairing (D : ContinuationData ω)
+theorem continuationRawDensity_eq_tame_pairing (D : ContinuationData nativeForm)
     {w : (ℝ × ℝ) → N} {z : ℝ × ℝ} (he : ContinuationEquationAt D w z) :
     continuationRawDensity D w z =
-      ω.eval₂ (w z) (mfderiv 𝓘(ℝ, ℝ × ℝ) J w z (1,0))
+      nativeForm.eval₂ (w z) (mfderiv 𝓘(ℝ, ℝ × ℝ) J w z (1,0))
         (D.complexStructure.tangentEndomorphism (z,w z)
           (mfderiv 𝓘(ℝ, ℝ × ℝ) J w z (1,0))) := by
   rw [continuationRawDensity_eq]
@@ -49,13 +49,13 @@ theorem continuationRawDensity_eq_tame_pairing (D : ContinuationData ω)
   rw [map_add, ContMDiffAlmostComplexStructureFamily.tangentEndomorphism_apply_apply,
     map_zero] at hh
   have ht : mfderiv 𝓘(ℝ, ℝ × ℝ) J w z (0,1) -
-      ω.hamiltonianVectorField (fun x ↦ D.hamiltonian (z,x)) (w z) =
+      nativeForm.hamiltonianVectorField (fun x ↦ D.hamiltonian (z,x)) (w z) =
       D.complexStructure.tangentEndomorphism (z,w z)
         (mfderiv 𝓘(ℝ, ℝ × ℝ) J w z (1,0)) := by
     exact (sub_eq_zero.mp (by simpa only [sub_eq_add_neg] using hh)).symm
   rw [ht]
 
-theorem continuationRawDensity_nonneg (D : ContinuationData ω)
+theorem continuationRawDensity_nonneg (D : ContinuationData nativeForm)
     {w : (ℝ × ℝ) → N} {z : ℝ × ℝ} (he : ContinuationEquationAt D w z) :
     0 ≤ continuationRawDensity D w z := by
   rw [continuationRawDensity_eq_tame_pairing D he]
@@ -114,7 +114,7 @@ theorem parameterInverseReadout_mfderiv_vertical (a : R2) (p : R2 × M)
 
 /-- Uniform compact domination for the actual parameter-dependent
 pulled-back graph form, before a curve is chosen. -/
-theorem exists_uniform_family_graph_pairing (hf : form.IsNondegenerate)
+theorem exists_uniform_family_graph_pairing (hf : (form).IsNondegenerate)
     (D : SmoothFamily form) (Ω : SmoothTwoForm Ig (R2 × M))
     {A : Set ℝ} (hA : IsCompact A) {S : Set R2} (hS : IsCompact S)
     {K : Set M} (hK : IsCompact K) :
@@ -123,7 +123,7 @@ theorem exists_uniform_family_graph_pairing (hf : form.IsNondegenerate)
         (parameterGauge W κ hκ a).symm.contMDiff Ω).eval₂ p v
         (continuationPhysicalGraphACS hf (D.data a) p v) ≤
       C * ((v.1.1 ^ 2 + v.1.2 ^ 2) +
-        form.eval₂ p.2 v.2 ((D.data a).complexStructure.tangentEndomorphism p v.2)) := by
+        (form).eval₂ p.2 v.2 ((D.data a).complexStructure.tangentEndomorphism p v.2)) := by
   let Q := parameterInverseReadout (F := F) W κ hκ
   let Ωp : SmoothTwoForm If (R2 × (R2 × M)) :=
     SmoothForm.mpullback Q (parameterInverseReadout_smooth W κ hκ) Ω
@@ -152,7 +152,7 @@ theorem exists_uniform_family_graph_pairing (hf : form.IsNondegenerate)
 /-- The uniform graph-area bound for a raw local solution. The constants
 are chosen before the parameter and curve, and the density on the right is
 exactly that of the original member of the given smooth continuation family. -/
-theorem exists_uniform_family_graph_density_le (hf : form.IsNondegenerate)
+theorem exists_uniform_family_graph_density_le (hf : (form).IsNondegenerate)
     (D : SmoothFamily form) (Ω : SmoothTwoForm Ig (R2 × M))
     {A : Set ℝ} (hA : IsCompact A) {S : Set R2} (hS : IsCompact S)
     {K : Set M} (hK : IsCompact K) :
@@ -170,9 +170,9 @@ theorem exists_uniform_family_graph_density_le (hf : form.IsNondegenerate)
   let v : R2 → R2 × M := fun q ↦ (q,w q)
   let g := parameterStraightenedGraph W κ hκ a w
   have hv : MDifferentiableAt Ib Ig v z := mdifferentiableAt_id.prodMk hw
-  have hd : mfderiv Ib Ig g z =
-      (mfderiv Ig Ig G.symm (v z)).comp (mfderiv Ib Ig v z) :=
-    mfderiv_comp z (G.symm.contMDiff.mdifferentiableAt (by simp)) hv
+  have hd (b : R2) : mfderiv Ib Ig g z b =
+      mfderiv Ig Ig G.symm (v z) (mfderiv Ib Ig v z b) :=
+    mfderiv_comp_apply z (G.symm.contMDiff.mdifferentiableAt (by simp)) hv b
   have hdp (b : R2) : mfderiv Ib Ig v z b = (b,mfderiv Ib I w z b) := by
     change mfderiv Ib Ig (fun q ↦ (id q,w q)) z b = _
     erw [mfderiv_prodMk mdifferentiableAt_id hw, mfderiv_id]
@@ -183,7 +183,7 @@ theorem exists_uniform_family_graph_density_le (hf : form.IsNondegenerate)
     stdComplexLineReal_eq, stdComplexLineImag_eq] at hEq
   have hmb := hm a ha (v z) ⟨hzS,hwK⟩ (mfderiv Ib Ig v z (1,0))
   have hnative : continuationRawDensity (D.data a) w z =
-      form.eval₂ (w z) (mfderiv Ib I w z (1,0))
+      (form).eval₂ (w z) (mfderiv Ib I w z (1,0))
         ((D.data a).complexStructure.tangentEndomorphism (v z)
           (mfderiv Ib I w z (1,0))) :=
     continuationRawDensity_eq_tame_pairing (D.data a) he
@@ -191,8 +191,7 @@ theorem exists_uniform_family_graph_density_le (hf : form.IsNondegenerate)
   rw [SmoothTwoForm.floerEnergyDensity_zero, stdComplexLineReal_eq, stdComplexLineImag_eq]
   change Ω.eval₂ (G.symm (v z)) (mfderiv Ib Ig g z (1,0))
     (mfderiv Ib Ig g z (0,1)) ≤ _
-  erw [hd]
-  simp only [ContinuousLinearMap.comp_apply]
+  erw [hd (1,0),hd (0,1)]
   have hre :
       Ω.eval₂ (G.symm (v z))
         (mfderiv Ig Ig G.symm (v z) (mfderiv Ib Ig v z (1,0)))

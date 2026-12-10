@@ -20,7 +20,7 @@ open scoped ContDiff Manifold
 
 namespace JainFirst.Unconditional.ContinuationHomotopySmallEnergy
 
-open Floer Floer.V4 Pairwise Pairwise.GraphTrace
+open Floer Floer.V4 _root_.JainFirst.Pairwise Pairwise.GraphTrace
   Pairwise.NativeCylindricalSelectedComparison ContinuationCentralSmallEnergy
   Extraction.SmallEnergy
 
@@ -64,6 +64,7 @@ def parameterAmbientReadback (p : ℝ × (R2 × Y)) : Y :=
   ((cylindricalTestComplexShear W.C W.H (κ (p.1,p.2.1)) p.2.2.1.1,
     p.2.2.1.2), p.2.2.2)
 
+include hκ in
 theorem parameterAmbientReadback_smooth :
     ContDiff ℝ ∞ (parameterAmbientReadback (F := F) W κ) := by
   have hC : ContDiff ℝ ∞ (fun p : ℝ × (R2 × Y) ↦ κ (p.1,p.2.1)) :=
@@ -119,8 +120,8 @@ theorem exists_uniform_parameter_readback {A : Set ℝ} {S : Set R2} {K : Set M}
   rw [heq] at h
   have hdprod : fderivWithin ℝ (fun q ↦ (a,g q)) closedStrip z =
       (0 : R2 →L[ℝ] ℝ).prod (fderivWithin ℝ g closedStrip z) := by
-    rw [DifferentiableWithinAt.fderivWithin_prodMk differentiableWithinAt_const hd
-      (uniqueDiffOn_closedStrip z hz), fderivWithin_const]
+    rw [DifferentiableWithinAt.fderivWithin_prodMk (differentiableWithinAt_const a) hd
+      (uniqueDiffOn_closedStrip z hz), fderivWithin_const_apply]
   rw [hdprod, ContinuousLinearMap.opNorm_prod, Prod.norm_def, norm_zero,
     max_eq_right (norm_nonneg _)] at h
   exact h

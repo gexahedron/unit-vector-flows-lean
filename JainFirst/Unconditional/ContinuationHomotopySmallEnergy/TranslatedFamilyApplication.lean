@@ -19,7 +19,7 @@ open scoped ContDiff Manifold
 
 namespace JainFirst.Unconditional.ContinuationHomotopySmallEnergy
 
-open Floer Floer.V4 Pairwise Pairwise.GraphTrace
+open Floer Floer.V4 _root_.JainFirst.Pairwise Pairwise.GraphTrace
   Pairwise.NativeCylindricalSelectedComparison Pairwise.NativeRelativeContinuation
   ContinuationChordEnds Extraction.SmallEnergy
 
@@ -50,7 +50,7 @@ local notation "form" => (nativeLiftedCollarForm.prod (sphereProductForm F))
 original native strip. No analytic estimate is supplied as a premise. -/
 theorem exists_uniform_native_reading_gradient
     (κ : ℝ × R2 → ℝ) (hκ : ContDiff ℝ ∞ κ)
-    (hf : form.IsNondegenerate) (D : SmoothFamily form)
+    (hf : (form).IsNondegenerate) (D : SmoothFamily form)
     {j₀ : N₀ → M} {j₁ : N₁ → M}
     (hj₀ : hf.IsLagrangianEmbedding I₀ j₀) (hj₁ : hf.IsLagrangianEmbedding I₁ j₁)
     (hc₀ : IsClosed (range j₀)) (hc₁ : IsClosed (range j₁))
@@ -109,7 +109,7 @@ theorem exists_uniform_native_reading_gradient
       congr 1
       ext <;> simp]
     apply hConf
-    simpa only [closedStrip,mem_setOf_eq,Prod.snd_add,add_zero] using hq.2
+    simpa only [closedStrip,mem_ofPred_eq,Prod.snd_add,add_zero] using hq.2
   have hDensity : (fun q ↦ continuationRawDensity (D.data a) w q) =
       continuationDensity (D.data a) (compactStripShift shift u.map) :=
     funext fun q ↦ continuationRawDensity_native _ _ q

@@ -20,7 +20,7 @@ open scoped ContDiff Manifold
 
 namespace JainFirst.Unconditional.ContinuationHomotopySmallEnergy
 
-open Floer Floer.V4 Analysis Pairwise Pairwise.GraphTrace
+open Floer Floer.V4 Analysis _root_.JainFirst.Pairwise Pairwise.GraphTrace
   Pairwise.NativeRelativeContinuation Pairwise.NativeRelativeContinuationMoving
   Pairwise.NativeCylindricalSelectedComparison Unconditional.ContinuationData
   ContinuationCentralSmallEnergy
@@ -50,7 +50,7 @@ every closed-strip centre. The only geometric inputs are the original fixed
 Lagrangian embeddings and the compact confinement carrier. -/
 theorem exists_original_translated_gradient
     (P : Set ((UnitSphere × UnitSphere) × (F → UnitSphere))) (forward : Bool)
-    (hf : form.IsNondegenerate)
+    (hf : (form).IsNondegenerate)
     {A : StripData form} {O Kaux : Set M}
     (Kfirst Ksecond : AdmissibleContinuationFamily
       (ContinuationData.ofStripData A) A A O Kaux)

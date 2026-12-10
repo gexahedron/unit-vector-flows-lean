@@ -24,7 +24,7 @@ open scoped ContDiff Manifold
 
 namespace JainFirst.Unconditional.ContinuationHomotopySmallEnergy
 
-open Floer Floer.V4 Pairwise Pairwise.GraphTrace
+open Floer Floer.V4 _root_.JainFirst.Pairwise Pairwise.GraphTrace
   Pairwise.NativeCylindricalSelectedComparison Pairwise.NativeRelativeContinuation
   ContinuationCentralSmallEnergy
 
@@ -49,10 +49,12 @@ local notation "form" => (nativeLiftedCollarForm.prod (sphereProductForm F))
 
 variable (κ : ℝ × R2 → ℝ) (hκ : ContDiff ℝ ∞ κ)
 
+include hκ in
 theorem parameterClock_smooth : ContMDiff ((Ia).prod Ib) Ia ∞ κ := by
   rw [← modelWithCornersSelf_prod, chartedSpaceSelf_prod]
   exact hκ.contMDiff
 
+include hκ in
 theorem parameterFibreMap_smooth :
     ContMDiff ((Ia).prod Ig) I ∞
       (fun p : ℝ × (R2 × M) ↦ planarGaugeMotion W (κ (p.1, p.2.1)) p.2.2) :=
@@ -127,23 +129,27 @@ theorem parameterGauge_mfderiv_vertical (a : ℝ) (p : R2 × M)
   exact h.symm
 
 /-- Pull back the same physical graph structure by its actual clock. -/
-def parameterGaugedStructure (hf : form.IsNondegenerate)
+def parameterGaugedStructure (hf : (form).IsNondegenerate)
     (D : SmoothFamily form) (a : ℝ) : SmoothAlmostComplexStructure Ig (R2 × M) :=
   SmoothAlmostComplexStructure.pullback (parameterGauge W κ hκ a)
     (continuationPhysicalGraphACS hf (D.data a))
 
-theorem parameterGaugedStructure_jointSmooth (hf : form.IsNondegenerate)
+theorem parameterGaugedStructure_jointSmooth (hf : (form).IsNondegenerate)
     (D : SmoothFamily form) :
     ContMDiff ((Ia).prod Ig) ((Ig).prod 𝓘(ℝ, (R2 × Fibre) →L[ℝ] (R2 × Fibre))) ∞
       (fun p : ℝ × (R2 × M) ↦ TotalSpace.mk' ((R2 × Fibre) →L[ℝ] (R2 × Fibre))
         (E := fun q : R2 × M ↦ TangentSpace Ig q →L[ℝ] TangentSpace Ig q) p.2
         ((parameterGaugedStructure W κ hκ hf D p.1).toEndomorphism p.2)) := by
   exact SmoothAlmostComplexStructure.contMDiff_pullback_family_of_contMDiff
-    (parameterGauge_jointSmooth W κ hκ) (parameterGauge_inverse_jointSmooth W κ hκ)
+    (IQ := Ia) («I» := Ig) (I' := Ig)
+    (h := parameterGauge (F := F) W κ hκ)
+    (J := fun a : ℝ ↦ continuationPhysicalGraphACS hf (D.data a))
+    (parameterGauge_jointSmooth (F := F) W κ hκ)
+    (parameterGauge_inverse_jointSmooth (F := F) W κ hκ)
     (physicalFamily_jointSmooth hf D)
 
 /-- The source block is unchanged, with the original standard rotation. -/
-theorem parameterGaugedStructure_horizontal (hf : form.IsNondegenerate)
+theorem parameterGaugedStructure_horizontal (hf : (form).IsNondegenerate)
     (D : SmoothFamily form) (a : ℝ) (p : R2 × M) (v : TangentSpace Ig p) :
     (parameterGaugedStructure W κ hκ hf D a p v).1 = (-v.1.2, v.1.1) := by
   let G := parameterGauge (F := F) W κ hκ a
@@ -167,10 +173,10 @@ theorem parameterGaugedStructure_horizontal (hf : form.IsNondegenerate)
 
 /-- Positivity of the native vertical form is unchanged by the actual
 spatial derivative of the shear, for every real parameter. -/
-theorem parameterGaugedStructure_vertical_tame (hf : form.IsNondegenerate)
+theorem parameterGaugedStructure_vertical_tame (hf : (form).IsNondegenerate)
     (D : SmoothFamily form) (a : ℝ) (p : R2 × M)
     (v : TangentSpace I p.2) (hv : v ≠ 0) :
-    0 < form.eval₂ p.2 v (parameterGaugedStructure W κ hκ hf D a p (0,v)).2 := by
+    0 < (form).eval₂ p.2 v (parameterGaugedStructure W κ hκ hf D a p (0,v)).2 := by
   let G := parameterGauge (F := F) W κ hκ a
   let Jp := continuationPhysicalGraphACS hf (D.data a)
   let Jg := parameterGaugedStructure W κ hκ hf D a
@@ -202,7 +208,7 @@ theorem parameterGaugedStructure_vertical_tame (hf : form.IsNondegenerate)
     exact (g.mfderivToContinuousLinearEquiv (by simp) p.2).injective
   have hn : L v ≠ 0 := fun hz ↦ hv (hL (hz.trans (map_zero L).symm))
   have hp := (D.data a).tame (G p).1 (G p).2 (L v) hn
-  change 0 < form.eval₂ (G p).2 (L v)
+  change 0 < (form).eval₂ (G p).2 (L v)
     ((D.data a).complexStructure.tangentEndomorphism (G p) (L v)) at hp
   rw [← hV, hp1] at hp
   exact lt_of_lt_of_eq hp
@@ -210,7 +216,7 @@ theorem parameterGaugedStructure_vertical_tame (hf : form.IsNondegenerate)
 
 /-- The literal original gauged graph family in the compact-family
 interface; the imaginary auxiliary parameter is unused. -/
-def gaugedGraphFamily (hf : form.IsNondegenerate) (D : SmoothFamily form) :
+def gaugedGraphFamily (hf : (form).IsNondegenerate) (D : SmoothFamily form) :
     ContMDiffAlmostComplexStructureFamily Ig (R2 × M) Ib R2 ⊤ :=
   ContMDiffAlmostComplexStructureFamily.ofContMDiff
     (fun p ↦ (parameterGaugedStructure W κ hκ hf D p.1.1).toEndomorphism p.2)
@@ -218,9 +224,15 @@ def gaugedGraphFamily (hf : form.IsNondegenerate) (D : SmoothFamily form) :
       ((contDiff_fst.contMDiff.comp contMDiff_fst).prodMk contMDiff_snd))
     (by intro p v; exact (parameterGaugedStructure W κ hκ hf D p.1.1).apply_apply p.2 v)
 
-theorem gaugedGraphFamily_apply (hf : form.IsNondegenerate) (D : SmoothFamily form)
+theorem gaugedGraphFamily_apply (hf : (form).IsNondegenerate) (D : SmoothFamily form)
     (p : R2 × (R2 × M)) (v : TangentSpace Ig p.2) :
     (gaugedGraphFamily W κ hκ hf D).tangentEndomorphism p v =
-      parameterGaugedStructure W κ hκ hf D p.1.1 p.2 v := rfl
+      parameterGaugedStructure W κ hκ hf D p.1.1 p.2 v := by
+  rw [ContMDiffAlmostComplexStructureFamily.tangentEndomorphism_apply]
+  change ((gaugedGraphFamily W κ hκ hf D).toEndomorphism p) v = _
+  rw [show (gaugedGraphFamily W κ hκ hf D).toEndomorphism p =
+      (parameterGaugedStructure W κ hκ hf D p.1.1).toEndomorphism p.2 from
+    ContMDiffAlmostComplexStructureFamily.ofContMDiff_toEndomorphism_apply _ _ _ p]
+  rfl
 
 end JainFirst.Unconditional.ContinuationHomotopySmallEnergy

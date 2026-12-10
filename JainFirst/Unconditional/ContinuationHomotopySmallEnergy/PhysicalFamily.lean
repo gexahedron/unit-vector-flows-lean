@@ -3,6 +3,8 @@ module
 public import JainFirst.Pairwise.NativeRelativeContinuationCompactCore
 public import JainFirst.Unconditional.ContinuationCentralSmallEnergy.PhysicalGraphEquation
 import TauCeti.Geometry.Manifold.VectorBundle.Hom
+import TauCeti.Geometry.Manifold.VectorBundle.Scalar
+import TauCeti.Geometry.Manifold.VectorBundle.Translate
 
 import all TauCeti.Geometry.Symplectic.Manifold.AlmostComplex.Family
 import all TauCeti.Geometry.Symplectic.Manifold.AlmostComplex.ContMDiff
@@ -46,8 +48,16 @@ theorem physicalFamily_vectorField_smooth (hf : form.IsNondegenerate)
       (fun p : (ℝ × R2) × M ↦ TotalSpace.mk' E p.2
         (form.hamiltonianVectorField
           (fun x ↦ (F.data p.1.1).hamiltonian (p.1.2, x)) p.2)) := by
+  have hHam : ContMDiff (((Ia).prod Ib).prod I) 𝓘(ℝ) (∞ + 1)
+      (Function.uncurry (fun p : ℝ × R2 ↦ fun x : M ↦
+        (F.data p.1).hamiltonian (p.2, x))) := by
+    have h : ContMDiff (((Ia).prod Ib).prod I) 𝓘(ℝ) (∞ + 1)
+        (fun q : (ℝ × R2) × M ↦
+          (F.data q.1.1).hamiltonian (q.1.2, q.2)) :=
+      F.jointSmooth_hamiltonian.of_le (by simp)
+    exact h.congr (fun _ ↦ rfl)
   exact hf.contMDiff_hamiltonianVectorField_uncurry (J := (Ia).prod Ib) (n := ∞)
-    (by simp) F.hamiltonian.contMDiff
+    (by simp) hHam
 
 /-- The graph endomorphisms are jointly smooth in the real parameter and
 the entire original graph point, including the moving source coordinates. -/
@@ -103,7 +113,20 @@ theorem physicalFamily_jointSmooth (hf : form.IsNondegenerate)
       (physicalGraphEndomorphism Jb (F.data q.1).complexStructure
         (fun p ↦ form.hamiltonianVectorField
           (fun x ↦ (F.data q.1).hamiltonian (p.1, x)) p.2) q.2.1 q.2.2)
-  rw [physicalGraphEndomorphism_apply, neg_smul, ← sub_eq_add_neg]
+  have h := physicalGraphEndomorphism_apply Jb (F.data q.1).complexStructure
+    (fun p ↦ form.hamiltonianVectorField
+      (fun x ↦ (F.data q.1).hamiltonian (p.1, x)) p.2)
+    q.2.1 q.2.2.1 q.2.2.2
+  rw [show (physicalGraphEndomorphism Jb (F.data q.1).complexStructure
+      (fun p ↦ form.hamiltonianVectorField
+        (fun x ↦ (F.data q.1).hamiltonian (p.1, x)) p.2) q.2.1) q.2.2 =
+      (Jb q.2.1.1 q.2.2.1,
+        (F.data q.1).complexStructure.tangentEndomorphism q.2.1
+          (q.2.2.2 - q.2.2.1.2 • (show E from
+            form.hamiltonianVectorField (fun x ↦ (F.data q.1).hamiltonian (q.2.1.1, x)) q.2.1.2)) +
+        (Jb q.2.1.1 q.2.2.1).2 •
+          form.hamiltonianVectorField (fun x ↦ (F.data q.1).hamiltonian (q.2.1.1, x)) q.2.1.2)
+      from h, neg_smul, ← sub_eq_add_neg]
 
 /-- The original real family, extended constantly in an auxiliary imaginary
 parameter, in the exact interface consumed by the compact-family estimate. -/
@@ -120,6 +143,12 @@ def physicalGraphFamily (hf : form.IsNondegenerate) (F : SmoothFamily form) :
 theorem physicalGraphFamily_apply (hf : form.IsNondegenerate) (F : SmoothFamily form)
     (p : R2 × (R2 × M)) (v : TangentSpace Ig p.2) :
     (physicalGraphFamily hf F).tangentEndomorphism p v =
-      continuationPhysicalGraphACS hf (F.data p.1.1) p.2 v := rfl
+      continuationPhysicalGraphACS hf (F.data p.1.1) p.2 v := by
+  rw [ContMDiffAlmostComplexStructureFamily.tangentEndomorphism_apply]
+  change ((physicalGraphFamily hf F).toEndomorphism p) v = _
+  rw [show (physicalGraphFamily hf F).toEndomorphism p =
+      (continuationPhysicalGraphACS hf (F.data p.1.1)).toEndomorphism p.2 from
+    ContMDiffAlmostComplexStructureFamily.ofContMDiff_toEndomorphism_apply _ _ _ p]
+  rfl
 
 end JainFirst.Unconditional.ContinuationHomotopySmallEnergy

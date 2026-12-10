@@ -239,6 +239,10 @@ theorem exists_compact_family_holomorphic_gradient
       ‖fderivWithin ℝ (i ∘ u) closedStrip z‖ := by
     rw [hder, ContinuousLinearMap.opNorm_prod, Prod.norm_def]
     simp
-  simpa only [hnorm] using h
+  change r ^ 2 * ‖fderivWithin ℝ (ip ∘ up) closedStrip z‖ ^ 2 ≤
+    C * (r ^ 2 + ∫ q in ball z r ∩ closedStrip,
+      form.floerEnergyDensity (fun _ _ ↦ 0) (fun _ _ ↦ 0) u q) at h
+  rw [hnorm] at h
+  exact h
 
 end JainFirst.Unconditional.ContinuationHomotopySmallEnergy

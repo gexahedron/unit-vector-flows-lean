@@ -21,7 +21,7 @@ open scoped ContDiff Manifold
 
 namespace JainFirst.Unconditional.ContinuationHomotopySmallEnergy
 
-open Floer Floer.V4 Pairwise Pairwise.GraphTrace
+open Floer Floer.V4 _root_.JainFirst.Pairwise Pairwise.GraphTrace
   Pairwise.NativeCylindricalSelectedComparison Pairwise.NativeRelativeContinuation
   ContinuationCentralSmallEnergy ContinuationChordEnds
 
@@ -110,7 +110,7 @@ theorem parameterStraightenedGraph_recover (a : ℝ) (w : R2 → M) (z : R2) :
   (parameterGauge W κ hκ a).apply_symm_apply _
 
 /-- The full locally solved equation survives the actual inverse gauge. -/
-theorem parameterStraightenedGraph_equation (hf : form.IsNondegenerate)
+theorem parameterStraightenedGraph_equation (hf : (form).IsNondegenerate)
     (D : SmoothFamily form) (a : ℝ) {w : R2 → M} {z : R2}
     (hw : MDifferentiableAt Ib I w z)
     (he : ContinuationEquationAt (D.data a) w z) :

@@ -20,7 +20,7 @@ open scoped ContDiff Manifold
 
 namespace JainFirst.Unconditional.ContinuationHomotopySmallEnergy
 
-open Floer Floer.V4 Analysis Pairwise Pairwise.GraphTrace
+open Floer Floer.V4 Analysis _root_.JainFirst.Pairwise Pairwise.GraphTrace
   Pairwise.CylindricalGraphBraneAttachment Pairwise.NativeCylindricalGraph
   Pairwise.NativeCylindricalSelectedComparison Pairwise.NativeCylindricalOriginalEnds
   Pairwise.NativeCylindricalReindex Pairwise.NativeFloerConfinement

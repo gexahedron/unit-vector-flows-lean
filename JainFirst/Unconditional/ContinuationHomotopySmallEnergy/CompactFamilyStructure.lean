@@ -93,9 +93,12 @@ theorem frozenFamilyLift_holomorphic
     (frozenFamilyStructure_apply J ((a,0),u z) (0 : R2)
       (mfderiv Ib I u z stdComplexLineReal)).symm
   refine Prod.ext (Prod.ext (neg_zero).symm rfl) ?_
+  simp only [ContMDiffAlmostComplexStructureFamily.almostComplexStructureAt_toLinearMap,
+    ContinuousLinearMap.coe_coe] at he
   dsimp only [verticalTangentBundle, Bundle.Pullback, ContMDiffMap.snd] at he
-  simpa only [ContMDiffAlmostComplexStructureFamily.almostComplexStructureAt_toLinearMap,
-    ContMDiffAlmostComplexStructureFamily.tangentEndomorphism] using he
+  simp only [ContMDiffAlmostComplexStructureFamily.tangentEndomorphism,
+    ContMDiffMap.coeFn_mk, ContinuousLinearMap.coe_coe] at he ⊢
+  exact he
 
 omit [FiniteDimensional ℝ E] in
 /-- The auxiliary line contributes zero area to a frozen curve, pointwise.

@@ -55,7 +55,12 @@ theorem referencePhysicalGraphFamily_apply (hf : form.IsNondegenerate)
   change physicalGraphEndomorphism ((AlmostComplexStructure.product ℝ).constSmooth)
     (D.data p.1.1).complexStructure
     (fun q ↦ form.hamiltonianVectorField (fun _ ↦ 0) q.2) p.2 v = _
-  rw [physicalGraphEndomorphism_apply]
+  have h := physicalGraphEndomorphism_apply ((AlmostComplexStructure.product ℝ).constSmooth)
+    (D.data p.1.1).complexStructure
+    (fun q ↦ form.hamiltonianVectorField (fun _ ↦ 0) q.2) p.2 v.1 v.2
+  refine Eq.trans (show physicalGraphEndomorphism ((AlmostComplexStructure.product ℝ).constSmooth)
+    (D.data p.1.1).complexStructure
+    (fun q ↦ form.hamiltonianVectorField (fun _ ↦ 0) q.2) p.2 v = _ from h) ?_
   simp only [AlmostComplexStructure.constSmooth_apply, AlmostComplexStructure.product_apply,
     SmoothTwoForm.hamiltonianVectorField_const, Pi.zero_apply, smul_zero,
     sub_zero, add_zero]

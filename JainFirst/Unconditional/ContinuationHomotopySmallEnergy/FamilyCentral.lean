@@ -26,7 +26,7 @@ open scoped ContDiff Manifold
 
 namespace JainFirst.Unconditional.ContinuationHomotopySmallEnergy
 
-open Floer Floer.V4 Pairwise Pairwise.GraphTrace
+open Floer Floer.V4 _root_.JainFirst.Pairwise Pairwise.GraphTrace
   Pairwise.NativeCylindricalSelectedComparison Pairwise.NativeRelativeContinuation
   ContinuationCentralSmallEnergy ContinuationChordEnds Extraction.SmallEnergy
 
@@ -61,7 +61,7 @@ two physical labels, continuation density and ambient derivative. Every
 uniform analytic bound in the conclusion is constructed in the proof. -/
 theorem exists_uniform_family_central_gradient
     (κ : ℝ × R2 → ℝ) (hκ : ContDiff ℝ ∞ κ)
-    (hf : form.IsNondegenerate) (D : SmoothFamily form)
+    (hf : (form).IsNondegenerate) (D : SmoothFamily form)
     {j₀ : N₀ → M} {j₁ : N₁ → M}
     (hj₀ : hf.IsLagrangianEmbedding I₀ j₀) (hj₁ : hf.IsLagrangianEmbedding I₁ j₁)
     (hc₀ : IsClosed (range j₀)) (hc₁ : IsClosed (range j₁))
@@ -89,7 +89,7 @@ theorem exists_uniform_family_central_gradient
     parameterGaugedStructure_horizontal W κ hκ hf D p.1.1 p.2 v
   have hV (p : R2 × (R2 × M)) (_hp : p ∈ AP ×ˢ KG)
       (v : TangentSpace I p.2.2) (hv : v ≠ 0) :
-      0 < form.eval₂ p.2.2 v (J.tangentEndomorphism p (0,v)).2 :=
+      0 < (form).eval₂ p.2.2 v (J.tangentEndomorphism p (0,v)).2 :=
     parameterGaugedStructure_vertical_tame W κ hκ hf D p.1.1 p.2 v hv
   obtain ⟨Cbase,hCbase,hT⟩ := exists_uniform_graph_taming form J hH (hAP.prod hKG) hV
   let Ω := (graphPlaneForm Cbase hCbase.ne').prod form
