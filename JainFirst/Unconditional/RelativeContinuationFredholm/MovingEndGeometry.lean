@@ -59,9 +59,13 @@ variable {B₀ B₁ H₀ H₁ N₀ N₁ : Type}
 theorem relativeReference_cap_mem_sourceTails (Tref : ℝ) (out : Bool) :
     (if out = true then -((|Tref| + 2) + 1) else (|Tref| + 2) + 1) ∈
       JainFirst.Pairwise.NativeRelativeContinuationSection.sourceTails (|Tref| + 2) := by
-  cases out
-  · exact Or.inr (by dsimp; linarith)
-  · exact Or.inl (by dsimp; linarith)
+  by_cases hout : out = true
+  · rw [if_pos hout]
+    exact Or.inl (show -((|Tref| + 2) + 1) ≤ -(|Tref| + 2) from
+      neg_le_neg (le_add_of_nonneg_right zero_le_one))
+  · rw [if_neg hout]
+    exact Or.inr (show |Tref| + 2 ≤ (|Tref| + 2) + 1 from
+      le_add_of_nonneg_right zero_le_one)
 
 /-- At the frozen relative feature the actual finite readout has the
 same state derivative as its original compact tube. -/
