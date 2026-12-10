@@ -1,0 +1,77 @@
+--- f4f661f27bc9bddfb38da1f7203871e2a386b1d4/JainFirst/Unconditional/ContinuationPreglueResidual/AmbientOrdinaryGrowingOverlap.lean
++++ candidate/JainFirst/Unconditional/ContinuationPreglueResidual/AmbientOrdinaryGrowingOverlap.lean
+@@ -43,6 +43,7 @@
+   [NormedAddCommGroup A] [NormedSpace ℝ A] [FiniteDimensional ℝ A]
+   {form : SmoothTwoForm I M} {P : StripData form} {L₀ L₁ : Set M}
+ 
++omit [FiniteDimensional ℝ A] in
+ private theorem growing_firstJet_sub_le (f g : Point → A) (z : Point)
+     (hf : DifferentiableAt ℝ f z) (hg : DifferentiableAt ℝ g z) :
+     ‖(f - g) z‖ + ‖fderiv ℝ (f - g) z‖ ≤
+--- f4f661f27bc9bddfb38da1f7203871e2a386b1d4/JainFirst/Unconditional/ContinuationPreglueResidual/AmbientOrdinaryHalfStrip.lean
++++ candidate/JainFirst/Unconditional/ContinuationPreglueResidual/AmbientOrdinaryHalfStrip.lean
+@@ -47,6 +47,7 @@
+   m.continuous.comp ((continuous_stripParameter.comp continuous_fst).prodMk
+     (continuous_projIcc.comp continuous_snd))
+ 
++omit [NormedSpace ℝ A] [FiniteDimensional ℝ A] in
+ private theorem halfstrip_norm_bound_on_closedStrip
+     {e : Point → A} (he : Continuous e) {S : Set ℝ} {B : ℝ}
+     (hInterior : ∀ z ∈ openStrip, z.1 ∈ S → ‖e z‖ ≤ B) :
+@@ -123,8 +124,8 @@
+     halfstrip_stripMap_continuous _
+   have hOrd : Continuous (stripMap u.map) := halfstrip_stripMap_continuous _
+   have hDifference : Continuous (negativeOrdinaryAmbientDifference C w u i R) :=
+-    (i.continuous.comp hPre).sub
+-      ((i.continuous.comp hOrd).comp (continuous_id.add continuous_const))
++    (i.contMDiff.continuous.comp hPre).sub
++      ((i.contMDiff.continuous.comp hOrd).comp (continuous_id.add continuous_const))
+   apply halfstrip_norm_bound_on_closedStrip hDifference (S := {s : ℝ | s ≤ -(R / 4)})
+   intro z hz hSide
+   exact (le_add_of_nonneg_right (norm_nonneg _)).trans (hInterior z hz hSide)
+@@ -192,8 +193,8 @@
+     halfstrip_stripMap_continuous _
+   have hOrd : Continuous (stripMap u.map) := halfstrip_stripMap_continuous _
+   have hDifference : Continuous (positiveOrdinaryAmbientDifference C w u i R) :=
+-    (i.continuous.comp hPre).sub
+-      ((i.continuous.comp hOrd).comp (continuous_id.sub continuous_const))
++    (i.contMDiff.continuous.comp hPre).sub
++      ((i.contMDiff.continuous.comp hOrd).comp (continuous_id.sub continuous_const))
+   apply halfstrip_norm_bound_on_closedStrip hDifference (S := {s : ℝ | R / 4 ≤ s})
+   intro z hz hSide
+   exact (le_add_of_nonneg_right (norm_nonneg _)).trans (hInterior z hz hSide)
+--- f4f661f27bc9bddfb38da1f7203871e2a386b1d4/JainFirst/Unconditional/ContinuationBreakingSlicedInverse/ExactCentralCutoffs.lean
++++ candidate/JainFirst/Unconditional/ContinuationBreakingSlicedInverse/ExactCentralCutoffs.lean
+@@ -270,7 +270,7 @@
+     deriv (fun t ↦ 1 - f t) s = -deriv f s := by
+   have hd := (hasDerivAt_const s (1 : ℝ)).sub
+     ((hf.differentiable (by norm_num) s).hasDerivAt)
+-  simpa only [zero_sub] using hd.deriv
++  simpa only [Pi.sub_def, zero_sub] using hd.deriv
+ 
+ private theorem deriv_reflection (f : ℝ → ℝ) (hf : ContDiff ℝ ∞ f) (s : ℝ) :
+     deriv (fun t ↦ f (-t)) s = -deriv f (-s) := by
+@@ -288,12 +288,14 @@
+   have hw : |deriv (negativeWeight R) s| ≤ 16 * cutoffDerivativeBound / R := by
+     have h := abs_deriv_shifted_neck_le (R / 16) (3 * R / 8) s
+     rw [abs_of_pos (by positivity : 0 < R / 16)] at h
++    change |deriv (fun t : ℝ ↦ neckCutoff (R / 16) (t + 3 * R / 8)) s| ≤ _
+     convert h using 1
+     field_simp
+   have h₀ : |deriv (negativeOrdinaryGuard R) s| ≤
+       64 * cutoffDerivativeBound / R := by
+     have h := abs_deriv_shifted_neck_le (R / 64) (19 * R / 64) s
+     rw [abs_of_pos (by positivity : 0 < R / 64)] at h
++    change |deriv (fun t : ℝ ↦ neckCutoff (R / 64) (t + 19 * R / 64)) s| ≤ _
+     convert h using 1
+     field_simp
+   have h₁ : |deriv (fun t : ℝ ↦ neckCutoff (R / 64) (t + 29 * R / 64)) s| ≤
+@@ -409,7 +411,7 @@
+ /-- Lifting a scalar cutoff to the strip preserves its closed source support. -/
+ theorem tsupport_longitudinal_subset (f : ℝ → ℝ) :
+     tsupport (fun z : ℝ × ℝ ↦ f z.1) ⊆ Prod.fst ⁻¹' tsupport f := by
+-  refine closure_minimal ?_ (isClosed_tsupport.preimage continuous_fst)
++  refine closure_minimal ?_ ((isClosed_tsupport f).preimage continuous_fst)
+   intro z hz
+   change z.1 ∈ tsupport f
+   exact subset_closure hz
