@@ -25,7 +25,7 @@ OWNED = {
     "JainFirst.Pairwise.NativeRelativeContinuationSectionFixedZero":
         "b6263b96903d618ad57efefdd0f9b012caab5df0cbcf407a9f18a34c89e694d8",
     "JainFirst.Pairwise.NativeRelativeContinuationSectionCompactConstruction":
-        "d0816bce6231fd88eb63cb4b291ac7b53bbfc7114e88d11f1ed077ee0e871d21",
+        "66a4185c53582fa87b6a0c2492d0515762449283d2abadebd70f7624ccfd27f9",
     "JainFirst.Pairwise.NativeRelativeContinuationSectionCompactReferenceRetain":
         "4e5f75b5860b1e083e4303a6484307cfb04474793230d68db09ec4d5bdf7f260",
 }
