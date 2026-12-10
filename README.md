@@ -6,7 +6,9 @@ Licensed under the [Apache License, Version 2.0](LICENSE).
 
 Lean formalization of *S²-flows on bridgeless graphs*.
 
-The [further native-proof simplification](blueprint/evidence/native-proof-simplification-20261210/mathematics.md) removes eight more Open obligations, with none added. The active blueprint now has **771 actions: 615 Formalized, 146 Open and 10 Conditional**. Direct same-witness deductions replace separate nonstationarity, index and finite-algebra work items; the actual native geometric producers remain explicit. Every surviving frozen position is preserved. The [preceding reconstruction](blueprint/evidence/open-obligation-reduction-20261210/mathematical-reconstruction.md) removed fourteen Open obligations. Earlier contribution notes below retain their historical checkpoints.
+The active blueprint has **761 actions and 2038 arrows: 618 Formalized, 134 Open and 9 Conditional**. The [initial-choice reduction](blueprint/evidence/initial-choice-simplification-20261210/mathematics.md) removes an unused stronger selector and uses the checked same-profile breaking and native interior proofs: **two fewer Open and one fewer Conditional obligation**, with no new action. The same initial witnesses and required critical bound are retained; all surviving frozen positions are unchanged.
+
+The full theorem remains Open. [Earlier count summaries](blueprint/evidence/initial-choice-simplification-20261210/prior-readme-summaries.md) and the contribution notes below retain their historical scope; action counts do not measure mathematical completion.
 
 <!-- BEGIN disc-finite-energy-400c -->
 The original disc-face corrections have finite energy for every ordinary stage,
