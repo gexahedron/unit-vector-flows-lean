@@ -101,6 +101,7 @@ theorem exists_continuous_injective_arc_Icc_of_locallyReal {a b : ℝ} (hab : a 
   constructor
   · simpa only [eW, Topology.IsOpenEmbedding.toOpenPartialHomeomorph_target] using
       (show z ∈ range (Subtype.val : W → X) from ⟨⟨z, hzW⟩, rfl⟩)
-  · simp [eφ]
+  · simp only [eφ, Topology.IsOpenEmbedding.toOpenPartialHomeomorph_source,
+      Set.preimage_univ, Set.mem_univ]
 
 end JainFirst.Topology.CompactPathArcs
