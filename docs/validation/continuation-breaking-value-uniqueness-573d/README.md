@@ -14,4 +14,4 @@ The selected continuation problem, full endpoint paths, original weight, complet
 
 ## Checkpoint status
 
-Initial claim checkpoint only. Proof sources and compiler evidence are in progress. The blueprint action remains Open. Acceptance requires fresh checks of every owned root, exhaustive recursive axiom audits and independent comparison with the original statement. No manuscript edit is currently indicated.
+Four implementation modules are written: Core, Family, Classes and Paper. They include the analytic absorption proof, same-family uniqueness, finite-carrier uniformity, and the nine original paper constructors. These sources are not yet compiler-accepted; compatible dependency checks and the exhaustive audit are in progress. The blueprint action remains Open. Acceptance requires fresh checks of every owned root, exhaustive recursive axiom audits and independent comparison with the original statement. No manuscript edit is currently indicated.
