@@ -1,6 +1,6 @@
 # Remaining work on the manuscript proof
 
-The active blueprint has **761 actions and 2038 arrows: 618 Formalized, 134 Open and 9 Conditional**. The [initial-choice reduction](blueprint/evidence/initial-choice-simplification-20261210/mathematics.md) removes an unused stronger selector and uses the checked same-profile breaking and native interior proofs: **two fewer Open and one fewer Conditional obligation**, with no new action. The same initial witnesses and required critical bound are retained; all surviving frozen positions are unchanged.
+The active blueprint has **751 actions and 2008 arrows: 610 Formalized, 130 Open and 11 Conditional**. The [initial-choice reduction](blueprint/evidence/initial-choice-simplification-20261210/mathematics.md) removes an unused stronger selector and uses the checked same-profile breaking and native interior proofs: **two fewer Open and one fewer Conditional obligation**, with no new action. The same initial witnesses and required critical bound are retained; all surviving frozen positions are unchanged.
 
 The full theorem remains Open. [Earlier count summaries](blueprint/evidence/initial-choice-simplification-20261210/prior-readme-summaries.md) and the contribution notes below retain their historical scope; action counts do not measure mathematical completion.
 
