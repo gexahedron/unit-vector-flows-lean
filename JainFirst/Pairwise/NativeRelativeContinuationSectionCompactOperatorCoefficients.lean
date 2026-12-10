@@ -129,7 +129,8 @@ theorem statePrincipal_smooth : ContDiffOn ℝ ∞ P.statePrincipal Floer.closed
 
 omit [I₀.Boundaryless] [I₁.Boundaryless] [IsManifold I₀ ∞ N₀] [IsManifold I₁ ∞ N₁] in
 theorem statePotential_readout (z : Point) :
-    P.statePotential z = (fderiv ℝ (fun p : Jet × Fibre ↦ P.zeroth (p₀, p)) (P.reference.background z, 0)).comp
+    P.statePotential z = (fderiv ℝ (fun p : Jet × Fibre ↦ (P.zeroth (p₀, p) : Fibre))
+      (P.reference.background z, (0 : Fibre))).comp
       (ContinuousLinearMap.inr ℝ Jet Fibre) := by
   let U := P.reference.backgroundDomain ×ˢ ball (0 : Fibre) P.reference.tube.radius
   let F (p : Jet × Fibre) := P.zeroth (p₀, p)
@@ -138,9 +139,11 @@ theorem statePotential_readout (z : Point) :
     ⟨P.reference.background_mem (subset_closure (mem_range_self z)), mem_ball_self P.reference.tube.radius_pos⟩
   have hF : ContDiffOn ℝ ∞ F U := contDiffOn_coeff_freeze p₀ P.zeroth_smooth
   have hd := ((hF.differentiableOn (by simp) _ hx).differentiableAt (hU.mem_nhds hx)).hasFDerivAt
-  have hg : HasFDerivAt (fun x : Fibre ↦ (P.reference.background z, x)) (ContinuousLinearMap.inr ℝ Jet Fibre) 0 :=
-    (hasFDerivAt_const _ _).prodMk (hasFDerivAt_id 0)
-  exact (hd.comp 0 hg).fderiv
+  have hg : HasFDerivAt (fun x : Fibre ↦ (P.reference.background z, x))
+      (ContinuousLinearMap.inr ℝ Jet Fibre) (0 : Fibre) :=
+    (hasFDerivAt_const (𝕜 := ℝ) (P.reference.background z) (0 : Fibre)).prodMk
+      (hasFDerivAt_id (𝕜 := ℝ) (0 : Fibre))
+  exact (hd.comp (0 : Fibre) hg).fderiv
 
 omit [I₀.Boundaryless] [I₁.Boundaryless] [IsManifold I₀ ∞ N₀] [IsManifold I₁ ∞ N₁] in
 theorem statePotential_smooth : ContDiffOn ℝ ∞ P.statePotential Floer.closedStrip := by
