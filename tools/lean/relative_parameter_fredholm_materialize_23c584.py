@@ -128,7 +128,7 @@ def main():
     audit["activeContracts"][review.TARGET] = copy.deepcopy(approved["targetReview"])
     additions, updates = metadata["approved_new_source_fingerprints"], metadata["approved_existing_source_fingerprint_updates"]
     need(not (set(additions) & set(audit["sourceSha256"]))
-         and set(updates) <= {review.CHANGED_EXISTING_SOURCE}, "Unapproved fingerprint replacement")
+         and set(updates) <= review.CHANGED_EXISTING_SOURCES, "Unapproved fingerprint replacement")
     audit["sourceSha256"].update(additions)
     for name, row in updates.items():
         need(audit["sourceSha256"].get(name) == row["before"], "Existing source fingerprint preimage differs")

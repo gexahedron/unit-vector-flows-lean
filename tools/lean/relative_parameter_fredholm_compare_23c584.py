@@ -23,8 +23,10 @@ import xml.etree.ElementTree as ET
 TARGET = "continuation-analysis--parameter-fredholm"
 OWN_KEY = "relativeParameterFredholm23c584"
 EVIDENCE_PREFIX = "docs/validation/relative-continuation-fredholm-23c584/"
-CHANGED_EXISTING_SOURCE = (
-    "JainFirst/Unconditional/RelativeIdentityRegularity/SelectedIdentityAdoption.lean")
+CHANGED_EXISTING_SOURCES = frozenset({
+    "JainFirst/Unconditional/RelativeIdentityRegularity/SelectedIdentityAdoption.lean",
+    "JainFirst/Unconditional/ContinuationIdentityFace/Selected.lean",
+})
 MILESTONES = "blueprint/milestones.json"
 CATALOGUE = "blueprint/atomic/catalogue.json"
 AUDIT = "blueprint/evidence/complete-source-audit.json"
@@ -168,7 +170,7 @@ def admit_request(repo, request_path, request_sha):
          and artifact.get("producer_run_attempt") == accepted["workflow_run_attempt"],
          "Missing or inconsistent original artifact identity")
     need((accepted["expected_implementation_roots"], accepted["expected_audit_roots"],
-          accepted["expected_total_roots"]) == (36, 6, 42), "Wrong accepted root scope")
+          accepted["expected_total_roots"]) == (37, 6, 43), "Wrong accepted root scope")
     proof = accepted["proof_source_commit"]
     manifest_path = accepted["contribution_manifest_path"]
     need(manifest_path == "ci/lean/contributions/relative-parameter-fredholm-23c584.json",
@@ -177,9 +179,9 @@ def admit_request(repo, request_path, request_sha):
     need(blob(manifest_raw) == accepted["contribution_manifest_git_blob"]
          and manifest_raw == git(repo, "show", proof + ":" + manifest_path), "Manifest changed")
     manifest = parse(manifest_raw)
-    need(manifest["action"] == TARGET and len(manifest["roots"]) == 36
+    need(manifest["action"] == TARGET and len(manifest["roots"]) == 37
          and len(manifest["audits"]) == 6
-         and len(set(manifest["roots"] + manifest["audits"])) == 42, "Wrong contribution contents")
+         and len(set(manifest["roots"] + manifest["audits"])) == 43, "Wrong contribution contents")
     owned = {n.replace(".", "/") + ".lean" for n in manifest["roots"] + manifest["audits"]}
     inventory = parse(checked_reference(repo, accepted["proof_source_inventory"]))
     need(isinstance(inventory.get("files"), dict) and owned <= inventory["files"].keys(),
@@ -190,7 +192,7 @@ def admit_request(repo, request_path, request_sha):
              and body == git(repo, "show", proof + ":" + name), "Accepted source drift: " + name)
     plan = parse(checked_reference(repo, accepted["fresh_plan"]))
     need(plan["action"] == TARGET and set(plan["roots"]) == set(manifest["roots"] + manifest["audits"])
-         and len(plan["roots"]) == 42 and len(plan["audits"]) == 6
+         and len(plan["roots"]) == 43 and len(plan["audits"]) == 6
          and set(plan["audits"]) == set(manifest["audits"])
          and plan["source_commit"] == accepted["workflow_commit"] and plan["whole_project"] is False
          and plan.get("base") is None and plan.get("comparison_base") is None,
@@ -365,7 +367,7 @@ def compare(repo, request_path, request_sha):
     additions, updates = metadata["approved_new_source_fingerprints"], metadata["approved_existing_source_fingerprint_updates"]
     need(isinstance(additions, dict) and isinstance(updates, dict)
          and not (set(additions) & set(old_audit["sourceSha256"]))
-         and set(updates) <= {CHANGED_EXISTING_SOURCE}, "Unapproved existing source-hash change")
+         and set(updates) <= CHANGED_EXISTING_SOURCES, "Unapproved existing source-hash change")
     evidence = approved["evidenceFiles"]
     need(set(evidence) == set(metadata["expected_added_evidence_files"]), "Evidence path inventory differs")
     for name, expected in evidence.items():
