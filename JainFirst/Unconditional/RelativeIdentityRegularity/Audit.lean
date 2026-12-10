@@ -177,8 +177,8 @@ run_cmd do
     (`JainFirst.Unconditional.RelativeIdentityRegularity.exists_identityMovingCoefficients, `JainFirst.Unconditional.RelativeIdentityRegularity.IdentityCoefficients, "theorem"),
     (`JainFirst.Unconditional.RelativeIdentityRegularity.identitySolution_at_relativeParameter, `JainFirst.Unconditional.RelativeIdentityRegularity.IdentityConstruction, "definition"),
     (`JainFirst.Unconditional.RelativeIdentityRegularity.exists_identityMovingSection, `JainFirst.Unconditional.RelativeIdentityRegularity.IdentityConstruction, "theorem")]
-  unless owners.size == 11 && required.size == 69 do
-    throwError "Relative identity implementation/public-head inventory changed"
+  unless owners.size == 19 && required.size == 105 do
+    throwError "Relative identity implementation/public-head inventory changed (expected 19 origins and 105 public heads)"
   let contractDefinitions : Array Name := #[
     `JainFirst.Unconditional.RelativeIdentityRegularity.CertifiedIdentitySliceRegular,
     `JainFirst.Unconditional.RelativeIdentityRegularity.LevelIdentitySliceRegular,
@@ -203,6 +203,8 @@ run_cmd do
     `JainFirst.Unconditional.RelativeIdentityRegularity.IdentityCoefficients.spherePoints,
     `JainFirst.Unconditional.RelativeIdentityRegularity.IdentityCoefficients.ambientNormalize,
     `JainFirst.Unconditional.RelativeIdentityRegularity.identitySolution_at_relativeParameter]
+  unless contractDefinitions.size == 23 do
+    throwError "Relative identity expanded-definition inventory changed (expected 23 definitions)"
   for contractName in contractDefinitions do
     unless required.any (fun row ↦ row.1 == contractName && row.2.2 == "definition") do
       throwError m!"Relative identity contract definition is absent from required inventory: {contractName}"
