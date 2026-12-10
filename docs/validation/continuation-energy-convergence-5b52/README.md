@@ -156,3 +156,18 @@ The blueprint and its original five arrows are unchanged at this checkpoint.
 The authenticated earlier-revision run `48432758834` is preserved in
 `hosted-864/` as failed diagnostic evidence. Its source predates the six-root
 repair at `cb8cd8c8`; it is not a check of that repaired candidate.
+
+## Compiler repairs after the cb8 hosted check
+
+Run `48437714000` produced genuine compiler progress: DensityComparison,
+Curvature, WeightedL2, NeckLimit and FamilyContract built. Thirteen errors remain
+across EnergyQuadratic, CompactImage, SpliceIntegral and Readout, plus two
+deprecation warnings. The exact complete log and failed artifact identities are
+preserved in `hosted-cb8/`.
+
+The four modules are repaired in this checkpoint, with independent exact-source
+and pinned-API reviews recorded in `hosted-cb8-repairs.md`. The Readout completeness
+requirement is derived from its existing proper-product hypothesis; it is not a
+new assumption. Consumer and its expanded audit/manifest remain unchanged.
+All twenty implementation roots plus Audit still require the new exact-source
+check; the blueprint remains Open.

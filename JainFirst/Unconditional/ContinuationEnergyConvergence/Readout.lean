@@ -2,6 +2,7 @@ module
 
 public import JainFirst.Unconditional.ContinuationEnergyConvergence.WeightedL2
 public import JainFirst.Unconditional.ContinuationFiniteEnergy.FramedEnergy
+import Mathlib.Topology.UniformSpace.Cauchy
 
 /-!
 # Uniform longitudinal error of the original physical readout
@@ -25,6 +26,7 @@ open JainFirst.Floer JainFirst.NativeInterface.V2 JainFirst.Analysis
 
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
 set_option maxHeartbeats 2400000
 
 local instance : Fact ((1 : ℝ≥0∞) ≤ 4) := ⟨by norm_num⟩
@@ -113,6 +115,7 @@ theorem exists_framed_velocity_error_bound (A : FixedCoefficients incl F)
         ‖fderiv ℝ (incl ∘ stripMap (S.tube.map b)) z ds -
           fderiv ℝ (incl ∘ stripMap centre) z ds‖ ≤
             C * ‖Real.exp (-δ * |z.1|) • b.val z‖ := by
+  letI : CompleteSpace F := CompleteSpace.fst_of_prod (β := Point →L[ℝ] F)
   obtain ⟨L, hL, hDifferential⟩ := exists_readout_differential_bounds
     A.readout A.readout_smooth A.featureSet_compact A.radius_pos.le
   let B := max 0 A.jetBound
@@ -136,16 +139,18 @@ theorem exists_framed_velocity_error_bound (A : FixedCoefficients incl F)
     S.tube.coordinateWeakDerivative_ae_fderiv hδ b hξi,
     ae_restrict_mem hopen.measurableSet] with z hval hder hz
   have hzC := Ioo_subset_Icc_self hz
+  have hClosedN : Floer.closedStrip ∈ 𝓝 z :=
+    mem_of_superset (hopen.mem_nhds hz) (fun _ hw ↦ Ioo_subset_Icc_self hw)
   have hχd := (hχi.differentiableOn one_ne_zero).differentiableAt (hopen.mem_nhds hz)
   have hξd := (hξi.differentiableOn one_ne_zero).differentiableAt (hopen.mem_nhds hz)
   have hBg : ‖fderiv ℝ χ z ds‖ ≤ B := by
-    rw [← fderivWithin_of_mem_nhds (stripClosed_mem_nhds hz)]
+    rw [← fderivWithin_of_mem_nhds (hClosedN)]
     have h := (fderivWithin ℝ χ Floer.closedStrip z).le_opNorm ds
     simp only [Prod.norm_def, norm_one, norm_zero, max_eq_left zero_le_one, mul_one] at h
     exact h.trans ((S.features_deriv_le hzC).trans (le_max_right _ _))
   have hx : ξ z ∈ closedBall (0 : X) A.radius := by
     rw [mem_closedBall_zero_iff]
-    simpa only [mem_ball, dist_zero_right, S.tube_radius] using
+    simpa only [ξ, S.tube.fullBoundedValue_apply, S.tube_radius] using
       (mem_ball_zero_iff.mp (S.tube.value_ball hb (closedStripValuePoint z))).le
   obtain ⟨hD, hDiff⟩ := hDifferential (χ z)
     (S.features_mem (stripParameter z.1, chordParameter z.2)) (ξ z) hx
@@ -153,29 +158,33 @@ theorem exists_framed_velocity_error_bound (A : FixedCoefficients incl F)
     hχd hξd hL hB hD hDiff hBg
   have hcur : (fun w ↦ A.readout (χ w, ξ w)) =ᶠ[𝓝 z]
       (incl ∘ stripMap (S.tube.map b)) := by
-    filter_upwards [stripClosed_mem_nhds hz] with w hw
+    filter_upwards [hClosedN] with w hw
     have hwVal : ξ w ∈ ball (0 : X) A.radius := by
-      simpa only [ξ, S.tube_radius] using S.tube.value_ball hb (closedStripValuePoint w)
+      simpa only [ξ, S.tube.fullBoundedValue_apply, S.tube_radius] using
+        S.tube.value_ball hb (closedStripValuePoint w)
     exact (S.readout_tube w hw _ hwVal).trans
       (congrArg incl (S.tube.stripMap_eq_tube_fullBoundedValue hb hw)).symm
   have hctr : (fun w ↦ A.readout (χ w, 0)) =ᶠ[𝓝 z]
       (incl ∘ stripMap centre) := by
-    filter_upwards [stripClosed_mem_nhds hz] with w hw
+    filter_upwards [hClosedN] with w hw
     rw [S.readout_tube w hw 0 (mem_ball_self A.radius_pos)]
     have hmap := S.tube.stripMap_eq_tube_fullBoundedValue S.tube.zero_mem_region hw
-    rw [map_zero, BoundedContinuousFunction.zero_apply] at hmap
+    rw [map_zero, zero_apply] at hmap
     rw [← hmap, S.centre_map]
     rfl
   rw [hcur.fderiv_eq, hctr.fderiv_eq] at herror
   have hv : ‖ξ z‖ ≤ ‖Real.exp (-δ * |z.1|) • b.val z‖ := by
     rw [show ξ z = Real.exp (-δ * |z.1|) • (b.val z).1 from hval]
-    exact norm_fst_le _
+    simpa only [Prod.smul_fst] using
+      (norm_fst_le (Real.exp (-δ * |z.1|) • b.val z))
   have hds := (DFunLike.congr_fun hder ds).symm
   simp only [SpatialStripTube.coordinateWeakDerivative, smul_apply,
     JainFirst.StripGluing.Sobolev.jetDerivativeL_apply, one_smul, zero_smul, add_zero] at hds
   have hd : ‖fderiv ℝ ξ z ds‖ ≤ ‖Real.exp (-δ * |z.1|) • b.val z‖ := by
     rw [show fderiv ℝ ξ z ds = Real.exp (-δ * |z.1|) • (b.val z).2.1 from hds]
-    exact (norm_fst_le _).trans (norm_snd_le _)
+    simpa only [Prod.smul_snd, Prod.smul_fst] using
+      (norm_fst_le (Real.exp (-δ * |z.1|) • b.val z).2).trans
+        (norm_snd_le (Real.exp (-δ * |z.1|) • b.val z))
   apply herror.trans
   calc
     (L * B) * ‖ξ z‖ + L * ‖fderiv ℝ ξ z ds‖ ≤

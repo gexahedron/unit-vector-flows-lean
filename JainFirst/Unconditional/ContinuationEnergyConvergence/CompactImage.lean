@@ -70,14 +70,15 @@ theorem range_incl_tubeMap_subset_fixedReadoutImage (A : FixedCoefficients incl 
     (isCompact_fixedReadoutImage A).isClosed.preimage
       (incl.contMDiff.continuous.comp (S.tube.map b).continuous)
   rintro _ ⟨q, rfl⟩
-  apply he.induction_on q hClosed
+  refine he.induction_on q hClosed ?_
   rintro ⟨s, t⟩
   let z : Point := (s, (t : ℝ))
   have hz : z ∈ Floer.closedStrip := t.property
   have ht : chordParameter (t : ℝ) = t :=
     Subtype.ext (congrArg Subtype.val (projIcc_of_mem zero_le_one t.property))
   have hv : S.tube.fullBoundedValue b z ∈ ball (0 : X) A.radius := by
-    simpa only [S.tube_radius] using S.tube.value_ball hb (closedStripValuePoint z)
+    simpa only [S.tube.fullBoundedValue_apply, S.tube_radius] using
+      S.tube.value_ball hb (closedStripValuePoint z)
   have hval : incl (stripMap (S.tube.map b) z) ∈ fixedReadoutImage A := by
     refine ⟨(stripMap S.features z, S.tube.fullBoundedValue b z),
       ⟨S.features_mem _, ball_subset_closedBall hv⟩, ?_⟩

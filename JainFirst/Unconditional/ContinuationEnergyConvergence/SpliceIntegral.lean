@@ -95,9 +95,9 @@ private theorem splice_partition
       rightTruncation right (c + 1 + b) (z + (b, 0)) +
       (residualWindow c).indicator f z := by
   have hleft : z + (a, 0) ∈ {y : Point | y.1 < c - 1 + a} ↔ z.1 < c - 1 := by
-    simp only [mem_setOf_eq, Prod.fst_add, add_lt_add_iff_right]
+    simp only [mem_ofPred_eq, Prod.fst_add, add_lt_add_iff_right]
   have hright : z + (b, 0) ∈ {y : Point | c + 1 + b < y.1} ↔ c + 1 < z.1 := by
-    simp only [mem_setOf_eq, Prod.fst_add, add_lt_add_iff_right]
+    simp only [mem_ofPred_eq, Prod.fst_add, add_lt_add_iff_right]
   by_cases hLz : z.1 < c - 1
   · have hRz : ¬c + 1 < z.1 := by linarith
     have hW : z ∉ residualWindow c := by
@@ -186,11 +186,20 @@ theorem integral_tendsto_of_moving_splice
       filter_upwards [openStrip_ae] with z hz
       exact splice_partition hLn hRn z hz
     _ = _ := by
-      rw [integral_add (hli.add hri) hmi, integral_add hli hri,
+      rw [integral_add
+          (f := fun z : Point ↦ leftTruncation left (c n - 1 + a n) (z + (a n, 0)) +
+            rightTruncation right (c n + 1 + b n) (z + (b n, 0)))
+          (g := (residualWindow (c n)).indicator (f n)) (hli.add hri) hmi,
+        integral_add
+          (f := fun z : Point ↦ leftTruncation left (c n - 1 + a n) (z + (a n, 0)))
+          (g := fun z : Point ↦ rightTruncation right (c n + 1 + b n) (z + (b n, 0)))
+          hli hri,
         (measurePreserving_stripTranslate (a n)).integral_comp
-          (Homeomorph.addRight (a n, 0)).measurableEmbedding,
+          (Homeomorph.addRight (a n, 0)).measurableEmbedding
+          (leftTruncation left (c n - 1 + a n)),
         (measurePreserving_stripTranslate (b n)).integral_comp
-          (Homeomorph.addRight (b n, 0)).measurableEmbedding,
+          (Homeomorph.addRight (b n, 0)).measurableEmbedding
+          (rightTruncation right (c n + 1 + b n)),
         integral_indicator (measurableSet_residualWindow (c n))]
 
 end JainFirst.Unconditional.ContinuationEnergyConvergence

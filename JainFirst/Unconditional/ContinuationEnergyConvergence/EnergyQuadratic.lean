@@ -162,7 +162,7 @@ def ambientTameBilinear (q : Point × W) : W →L[ℝ] W →L[ℝ] ℝ :=
     ambientTameBilinear D i normalize q v w =
       mpullback 𝓘(ℝ, W) I normalize form.val q.2
         ![v, continuationSpatialAmbientStructure i normalize D.complexStructure q w] := by
-  exact twoFormBilinear_apply
+  exact twoFormBilinear_apply (W := W)
     (mpullback 𝓘(ℝ, W) I normalize form.val q.2) v
     (continuationSpatialAmbientStructure i normalize D.complexStructure q w)
 
