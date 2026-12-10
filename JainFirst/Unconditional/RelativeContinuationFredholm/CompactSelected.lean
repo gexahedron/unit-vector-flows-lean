@@ -28,6 +28,7 @@ open scoped ContDiff ENNReal Manifold Topology
 
 namespace JainFirst.Unconditional.RelativeContinuationFredholm
 
+open JainFirst.Pairwise
 open Floer Floer.V4 Analysis NativeInterface NativeInterface.V2
   Pairwise.NativeRelativeContinuation Pairwise.NativeRelativeContinuationSection
   Unconditional.ContinuationData Unconditional.ContinuationEndJets
