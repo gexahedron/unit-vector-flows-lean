@@ -18961,7 +18961,7 @@
       ]
     },
     {
-      "status": "open",
+      "status": "conditional",
       "legacyId": "continuation-regularity",
       "group": "Ordinary strips and minimal discs",
       "paper": "s3",
@@ -18970,19 +18970,48 @@
       "title": "Converge the energies of the coherent continuation recoveries",
       "statement": "Let C be the coherent continuation correction family of continuation-maps--breaking-coherent-corrections: one choice, made once, of common constants, a neck threshold N and, for every allowed breaking b of the finite carrier and every R ≥ N, of the right inverse with range in the one-phase slice and a zero x_{b,R} of the retained restored completed continuation equation of the preglue of b at R, with the correction clause; g_{b,R} is the literal restored map of x_{b,R}. For every allowed breaking b, the continuation energies of the native recoveries of x_{b,R} converge to E(w) + E(u) as R tends to infinity, E(u) the energy of the end level for its end datum.",
       "needs": [
-        "continuation-maps--breaking-finite-energy",
-        "continuation-maps--breaking-physical-jets",
-        "capped-weights--continuation-coherent-class-addition",
-        "continuation-energy-identity",
-        "continuation-energy-identity--end-limits"
+        "continuation-maps--breaking-coherent-corrections",
+        "continuation-maps--breaking-physical-equation"
       ],
       "files": [
-        "JainFirst/Floer/ContinuationEnds.lean",
-        "JainFirst/Pairwise/HamiltonianImageContinuationClassArea.lean",
+        "JainFirst/Unconditional/ContinuationEnergyConvergence/Audit.lean",
+        "JainFirst/Unconditional/ContinuationEnergyConvergence/CoefficientCompact.lean",
+        "JainFirst/Unconditional/ContinuationEnergyConvergence/CompactImage.lean",
+        "JainFirst/Unconditional/ContinuationEnergyConvergence/Consumer.lean",
+        "JainFirst/Unconditional/ContinuationEnergyConvergence/Curvature.lean",
+        "JainFirst/Unconditional/ContinuationEnergyConvergence/DensityComparison.lean",
+        "JainFirst/Unconditional/ContinuationEnergyConvergence/EnergyComparison.lean",
+        "JainFirst/Unconditional/ContinuationEnergyConvergence/EnergyQuadratic.lean",
+        "JainFirst/Unconditional/ContinuationEnergyConvergence/Family.lean",
+        "JainFirst/Unconditional/ContinuationEnergyConvergence/FamilyContract.lean",
+        "JainFirst/Unconditional/ContinuationEnergyConvergence/FramedEnergyComparison.lean",
+        "JainFirst/Unconditional/ContinuationEnergyConvergence/NeckLimit.lean",
+        "JainFirst/Unconditional/ContinuationEnergyConvergence/Paper.lean",
+        "JainFirst/Unconditional/ContinuationEnergyConvergence/Preglue.lean",
+        "JainFirst/Unconditional/ContinuationEnergyConvergence/PreglueBound.lean",
+        "JainFirst/Unconditional/ContinuationEnergyConvergence/PreglueEnergy.lean",
+        "JainFirst/Unconditional/ContinuationEnergyConvergence/Readout.lean",
+        "JainFirst/Unconditional/ContinuationEnergyConvergence/RetainedFamilies.lean",
+        "JainFirst/Unconditional/ContinuationEnergyConvergence/SpliceIntegral.lean",
+        "JainFirst/Unconditional/ContinuationEnergyConvergence/VelocityL2.lean",
+        "JainFirst/Unconditional/ContinuationEnergyConvergence/WeightedL2.lean",
+        "JainFirst/Unconditional/ContinuationSmoothRecovery/Consumer.lean",
+        "JainFirst/Unconditional/ContinuationSmoothRecovery/Paper.lean",
+        "JainFirst/Unconditional/ContinuationFiniteEnergy/Paper.lean",
         "JainFirst/Floer/ContinuationEnergy.lean"
       ],
-      "evidence": "Open. The energy identity is energy_eq_of_area_limit (JainFirst/Floer/ContinuationEnds.lean) and areaEvaluation_nativeClass_eq_energy_sub_hamiltonian_add_curvature (JainFirst/Pairwise/HamiltonianImageContinuationClassArea.lean). Missing: the convergence for the recoveries.",
-      "assumptions": "Retain the selected problem and allowed breaking b specified in continuation-maps--breaking-preglue, the original δ, and the same preglue, frames, phase and correction family; only thresholds may increase."
+      "evidence": "Conditional on the same original coherent correction family and its physical-equation supplier. The complete universal original-state application is proved for all nine paper constructors, both breaking signs and all real neck lengths tending to infinity. Literal translated exterior tails and exponential splice estimates give preglue tame-energy convergence; the original positive weighted correction bound yields the ambient L2 derivative error, and compact quadratic-density comparison transfers energy to the same restored map. Smooth recovery and finite energy are constructed internally for that map, without reselecting states, frames, phase, boundary tracks or endpoints. The old class-area/jet-limit route is unnecessary. The accepted original packet checks 21 fresh roots, 20 implementation origins, 378 actual-origin declarations, 91 actual public types and 18 expanded definition bodies with recursive axioms restricted to propext, Classical.choice and Quot.sound. Original evidence: blueprint/evidence/continuation-energy-convergence-5b52/accepted-d1fe/packet/evidence-review.json; independent full original-contract acceptance: blueprint/evidence/continuation-energy-convergence-5b52/accepted-d1fe/acceptance.json. No manuscript error is asserted.",
+      "assumptions": "Retain the selected problem and allowed breaking b specified in continuation-maps--breaking-preglue, the original δ, and the same preglue, frames, phase and correction family; only thresholds may increase.",
+      "conditionalOn": [
+        {
+          "node": "continuation-maps--breaking-coherent-corrections",
+          "hypothesis": "One fixed original coherent continuation correction family C, with its common neck threshold N, positive decay rate and original exponential correction bound, and the same regional zeros x_{b,R} for every allowed breaking b and every R >= N. Retain C's selected problems, original positive weight delta, literal preglues, retained frames, complete coordinate regions, one-phase slice, boundary tracks and full chord paths. No family, inverse, state or threshold is reselected."
+        },
+        {
+          "node": "continuation-maps--breaking-physical-equation",
+          "hypothesis": "For every original state x_{b,R} of that same C and every R >= N, its literal restored tube map satisfies the pointwise physical Floer equation of the original continuation datum K on the open strip, with the same Hamiltonian, almost-complex structure, weight, phase, frames, full endpoints and boundary tracks. Smooth recovery and finite energy of that same map are derived internally by the accepted original universal recovery theorems."
+        }
+      ]
     },
     {
       "status": "open",
