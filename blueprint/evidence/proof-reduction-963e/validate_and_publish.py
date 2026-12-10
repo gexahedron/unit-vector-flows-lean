@@ -125,7 +125,7 @@ allowed = {
 allowed.add("paper/v2_simplified_main/s2_flows_bridgeless_graphs.pdf")
 allowed.update("blueprint/evidence/proof-reduction-963e/paper/" + name for name in
     ["build-provenance.json", "reference-reindex-review.json", "extracted-pages.json",
-     "final-build.log", "compiled-labels.json"] + [f"preview-{i:02}.png" for i in range(1,7)])
+     "final-build.txt", "compiled-labels.json"] + [f"preview-{i:02}.png" for i in range(1,7)])
 changed = set(run(["git", "diff", "--name-only"]).splitlines())
 untracked = set(run(["git", "ls-files", "--others", "--exclude-standard"]).splitlines())
 assert (changed | untracked) <= allowed, f"Unexpected paths: {(changed | untracked) - allowed}"

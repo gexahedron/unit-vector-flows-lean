@@ -48,7 +48,7 @@ jobs:
         if: steps.manuscript.outputs.paper == 'true'
         run: |
           sudo apt-get update
-          sudo apt-get install -y --no-install-recommends texlive-latex-extra texlive-fonts-extra texlive-science
+          sudo apt-get install -y --no-install-recommends texlive-latex-extra texlive-fonts-extra texlive-science texlive-plain-generic
           python3 -m pip install pymupdf
       - name: Validate exact sources, apply bounded migration and run unchanged builder
         run: python3 blueprint/evidence/proof-reduction-963e/validate_and_publish.py

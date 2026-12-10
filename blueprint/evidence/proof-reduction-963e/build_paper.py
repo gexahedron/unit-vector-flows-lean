@@ -191,6 +191,6 @@ with tempfile.TemporaryDirectory(prefix="proof-paper-963e-") as tmpname:
     dump(OUT / "build-provenance.json", receipt)
     dump(OUT / "reference-reindex-review.json", {"locations": locations, "previewPages": previews})
     dump(OUT / "extracted-pages.json", pages)
-    (OUT / "final-build.log").write_text(newlog)
+    (OUT / "final-build.txt").write_text(newlog)
     dump(OUT / "compiled-labels.json", new_labels)
     print(json.dumps({key: receipt[key] for key in ["exitCode","pages","oldPages","newLabelCount","manuscriptSearchCount","activeBindings","baselineOverfullBoxesPt","revisedOverfullBoxesPt","spansOutsidePage"]}, ensure_ascii=False))
