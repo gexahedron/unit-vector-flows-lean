@@ -106,6 +106,56 @@ jobs:
           key: lean-v1-${{ steps.cache-key.outputs.key }}-${{ github.sha }}-${{ github.run_attempt }}
           restore-keys: |
             lean-v1-${{ steps.cache-key.outputs.key }}-
+      - name: Restore pinned full dependency checkpoint for owned native validation
+        if: github.event_name == 'pull_request' && github.head_ref == 'codex/paper-gap-20261209-440d' && steps.plan.outputs.has-roots == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PY'
+          import hashlib
+          import shutil
+          import stat
+          import subprocess
+          import tempfile
+          import zipfile
+          from pathlib import Path
+          # Authenticated successful owned native producer, Lean CI
+          # 48491437790/1 at head 206143bd1b3f29489196de7ed6fd1befb40ff8f9.
+          # Cache restoration confers no proof acceptance for owned sources.
+          artifact = "repos/gexahedron/unit-vector-flows-lean/actions/artifacts/16380563896/zip"
+          zip_sha = "3a9f7166e4b743a9730fd8912fd6a44dcd27e3d8cbead19d486675e2578bda70"
+          with tempfile.TemporaryDirectory(prefix="full-baseline-440d-", dir=".lean-ci") as directory:
+              outer = Path(directory) / "artifact.zip"
+              checkpoint = Path(directory) / "checkpoint.tar.gz"
+              with outer.open("xb") as output:
+                  subprocess.run(["gh", "api", "--method", "GET", artifact], stdout=output, check=True)
+              if outer.stat().st_size != 3730918717:
+                  raise SystemExit("Pinned checkpoint ZIP size differs")
+              with outer.open("rb") as source:
+                  if hashlib.file_digest(source, "sha256").hexdigest() != zip_sha:
+                      raise SystemExit("Pinned checkpoint ZIP digest differs")
+              with zipfile.ZipFile(outer) as archive:
+                  entries = archive.infolist()
+                  if len(entries) != 2 or {entry.filename for entry in entries} != {"checkpoint.tar.gz", "checkpoint.sha256"}:
+                      raise SystemExit("Unexpected checkpoint ZIP inventory")
+                  if any(entry.is_dir() or stat.S_ISLNK(entry.external_attr >> 16) or entry.flag_bits & 1 for entry in entries):
+                      raise SystemExit("Linked, directory or encrypted checkpoint ZIP member")
+                  # This checksum file is authenticated by the pinned outer ZIP.
+                  checksum = archive.read("checkpoint.sha256").decode("ascii")
+                  fields = checksum.split()
+                  if len(fields) != 2 or fields[1] != "checkpoint.tar.gz" or len(fields[0]) != 64:
+                      raise SystemExit("Unexpected authenticated checkpoint checksum")
+                  if any(c not in "0123456789abcdef" for c in fields[0]):
+                      raise SystemExit("Malformed authenticated checkpoint digest")
+                  checkpoint_sha = fields[0]
+                  with archive.open("checkpoint.tar.gz") as source, checkpoint.open("xb") as output:
+                      shutil.copyfileobj(source, output, length=1024 * 1024)
+              # Release the outer ZIP before the common restorer stages cache files.
+              outer.unlink()
+              subprocess.run(["python3", "tools/lean/ci.py", "restore", str(checkpoint),
+                              "--sha256", checkpoint_sha], check=True)
+          print("Restored pinned full dependency progress; fresh owned-root checks remain mandatory.")
+          PY
       - name: Restore locked package sources and official mathlib cache
         if: steps.plan.outputs.has-roots == 'true'
         run: |

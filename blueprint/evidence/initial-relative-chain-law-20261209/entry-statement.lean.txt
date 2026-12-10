@@ -1,0 +1,38 @@
+theorem selectedWeightOrder_with_originalPacket_retainedIndex
+    (axes : Dart E → Vec3) (ha : GenericHeightAxes G φ axes) :
+    ∃ cap : ℝ, HeightWeightCap G φ axes cap ∧
+      ∀ {εL : ℝ} (hε : 0 < εL) (hπ : εL < Real.pi) (β : ℝ), 0 < β →
+        ∃ rate > (0 : ℝ), ∃ δ > (0 : ℝ), δ < cap ∧ δ < β ∧
+          ∃ (F : TrineKleinHilbertHeightFamily εL) (aL : JainFirst.Analysis.HilbertParameters),
+            OriginalLocalPacket εL hε hπ rate δ F aL ∧
+            ∃ S : LocalIndexSystem (F.data aL) δ,
+              LocalRelativeChainEnergyIndexAt (F.data aL) δ ∧
+              (∃ baseCap, BaseModelWeightCap G φ εL baseCap ∧ δ < baseCap) ∧
+              (∀ P : OrdinaryStageFamily G φ axes F aL, StageWeight G φ P δ) ∧
+              (∀ P : OrdinaryStageFamily G φ axes F aL,
+                NondegeneratePair
+                  (I₀ := ModelWithCorners.pi fun _ : V ↦ 𝓘(ℝ, Fin 3 → ℝ))
+                  (I₁ := nativeStageModel (∅ : Finset E)) (P.data ∅)
+                  (sphereProductForm_isSymplectic (Dart E)).isNondegenerate
+                  (Floer.V4.vertexBraneParam G φ) (nativeStageParam ∅)
+                  (chordFlow (P.data ∅) 0)) ∧
+              BaseStageNativeAdmissible G φ axes F aL δ ∧
+              (∀ (P : OrdinaryStageFamily G φ axes F aL)
+                (i o : mixedStageChord G (P.data ∅) ∅) (u : Strip (P.data ∅) i o),
+                ∃ C : StripSectionChart (P.data ∅) i o 4 δ,
+                  C.SectionRealized (P.data ∅) i o (graphBranes G φ Floer.V2.Label.vertex)
+                    (nativeStageBrane ∅) ∧
+                  ∃ b ∈ C.core, C.map b = u.map ∧ C.sectionMap b = 0 ∧
+                    HasFDerivAt C.sectionMap (fderiv ℝ C.sectionMap b) b ∧
+                    Surjective (fderiv ℝ C.sectionMap b)) ∧
+              ∃ (gap : HamiltonianChord (F.data aL) globalTrine globalEquators → ℝ)
+                (hAcc : PairRegularityAcceptance (F.data aL) ambientForm_nondegenerate
+                  (trineArcBrane false) (trineArcBrane true) 4 δ (chordFlow (F.data aL) 0) gap)
+                (hOff : ∀ (input output : HamiltonianChord (F.data aL) globalTrine globalEquators)
+                  (u : Strip (F.data aL) input output),
+                  u.Nonstationary → Nonempty (TrineSpatialOffCenterRegularity u δ)),
+                ∀ (P : OrdinaryStageFamily G φ axes F aL)
+                  (i o : mixedStageChord G (P.data ∅) ∅) (u : Strip (P.data ∅) i o),
+                  baseIndex G φ P S u =
+                    let Q := retainedBaseProductChoice G φ F aL P hAcc hOff i o u
+                    (fderiv ℝ Q.chart.sectionMap Q.center).index :=

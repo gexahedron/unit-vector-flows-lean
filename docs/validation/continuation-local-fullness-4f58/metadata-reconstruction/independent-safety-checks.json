@@ -1,0 +1,70 @@
+{
+  "schema": "continuation-independent-local-publication-safety-checks/v1",
+  "result": "accepted-mocked-safety-checks-only",
+  "reconstructionSourceSha256": "51fdd174714aca0d02cc671db30365e2799951fa1707135daba565279ef3acf5",
+  "publisherSourceSha256": "75d4c46ca22a934b29f66769c485dc03f25b94b475f256bf5c185ab5ba64b27c",
+  "generatedDiffReviewSha256": "3ae2f67e8a02fd10e624bd86ff8629a07891e87c0da0ca46498b00246d5c80a2",
+  "checkScriptSha256": "8123c6c669a353a75a8a14d2edb8d2896d0639b516ac454bb5e2d5f0cc38ae32",
+  "checks": [
+    {
+      "name": "only-recorded-payload-time-restored",
+      "result": "passed",
+      "fullHtmlReturnsToActualReviewedBytes": true,
+      "wrongSourceDigestRejected": true
+    },
+    {
+      "name": "authenticated-redirect-disabled",
+      "result": "passed"
+    },
+    {
+      "name": "all-eight-before-token-and-post",
+      "result": "passed",
+      "exitCode": 0,
+      "mockTokenReads": 1,
+      "mockPostCalls": 8,
+      "mockConfirmedResponses": 8
+    },
+    {
+      "name": "tampered-eighth-file-before-token",
+      "result": "passed",
+      "exitCode": 1,
+      "mockTokenReads": 0,
+      "mockPostCalls": 0,
+      "mockConfirmedResponses": 0
+    },
+    {
+      "name": "wrong-evidence-binding-before-token",
+      "result": "passed",
+      "exitCode": 1,
+      "mockTokenReads": 0,
+      "mockPostCalls": 0,
+      "mockConfirmedResponses": 0
+    },
+    {
+      "name": "uncertain-third-post-stops-without-retry",
+      "result": "passed",
+      "exitCode": 1,
+      "mockTokenReads": 1,
+      "mockPostCalls": 3,
+      "mockConfirmedResponses": 2
+    },
+    {
+      "name": "wrong-third-returned-id-stops-without-retry",
+      "result": "passed",
+      "exitCode": 1,
+      "mockTokenReads": 1,
+      "mockPostCalls": 3,
+      "mockConfirmedResponses": 2
+    },
+    {
+      "name": "receipt-printed-before-disk-failure",
+      "result": "passed"
+    }
+  ],
+  "realNetworkCalls": 0,
+  "realTokensUsed": 0,
+  "actualReconstructionExecuted": false,
+  "actualPublicationExecuted": false,
+  "actualReviewedFileBytesUnmodified": true,
+  "boundary": "Synthetic receipt and API responses are confined to local mocks; no new hosted run or proof acceptance is claimed."
+}

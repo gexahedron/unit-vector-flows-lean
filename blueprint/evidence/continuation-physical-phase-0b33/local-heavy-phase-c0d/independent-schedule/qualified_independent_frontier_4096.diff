@@ -1,0 +1,72 @@
+--- qualified_diagnostic_full_4096.py
++++ qualified_independent_frontier_4096.py
+@@ -1,4 +1,4 @@
+-"""Fresh diagnostics in the independently qualified expanded-cache profile.
++"""Partial original-dependency diagnostics excluding one failed frontier and its descendants.
+ 
+ This task-owned driver never changes a peer namespace or the repository gates.
+ It is a diagnostic runner, not full contribution or blueprint acceptance.
+@@ -27,6 +27,12 @@
+ EXPECTATIONS = {}
+ QUALIFIED_OBJECTS = {}
+ PREPARE_ONLY = False
++FRONTIER_SOURCE_COMMIT = 'c0d11667c07b310c17fec24e0b65c2e0e3784730'
++BLOCKED_FRONTIER = {
++    'JainFirst.Unconditional.StageGluing.RightInverse.Retained.Readback.Main':
++        '41a12ccaf97a4b4fc7c6cd97e2b45eb134e89f1ff399e71551542bf3c84c01e5',
++}
++OWNED_PREFIX = 'JainFirst.Unconditional.ContinuationPhysicalPhase.'
+ 
+ 
+ def sha(path):
+@@ -163,7 +169,18 @@
+     for module in roots:
+         visit(module)
+     inherited = [m for m in order if m in known]
+-    fresh = [m for m in order if m not in known]
++    full_fresh = [m for m in order if m not in known]
++    assert subprocess.check_output(
++        ['git', '-C', str(REPO), 'rev-parse', 'HEAD'], text=True).strip() == FRONTIER_SOURCE_COMMIT
++    for module, digest in BLOCKED_FRONTIER.items():
++        assert module in full_fresh and sha(source(module)) == digest
++    excluded = set()
++    for module in order:
++        if module in BLOCKED_FRONTIER or any(dep in excluded for dep in imports(source(module))):
++            excluded.add(module)
++    fresh = [m for m in full_fresh if m not in excluded and not m.startswith(OWNED_PREFIX)]
++    assert all(not m.startswith(OWNED_PREFIX) for m in fresh)
++    assert all(not any(dep in excluded for dep in imports(source(m))) for m in fresh)
+     assert len(fresh) <= 400, ('full owned action exceeds bounded 400-module fresh diagnostic', len(fresh))
+     run = STATE / 'diagnostics' / str(time.time_ns())
+     run.mkdir(parents=True)
+@@ -172,7 +189,12 @@
+         'compiler_sha256': EXPECTED, 'roots': roots, 'qualified': qualified,
+         'original_qualification_sha256': sha(original), 'expected_files_sha256': EXPECTATIONS,
+         'fresh_order': fresh,
+-        'acceptance': 'diagnostic-dependencies-only-original-hosted-fresh-and-audit-still-required'})
++        'full_fresh_order': full_fresh,
++        'frontier_source_commit': FRONTIER_SOURCE_COMMIT,
++        'blocked_frontier': BLOCKED_FRONTIER,
++        'excluded_descendants': sorted(excluded),
++        'owned_sources_not_attempted': [m for m in full_fresh if m.startswith(OWNED_PREFIX)],
++        'acceptance': 'partial-independent-original-dependencies-only; owned-roots-not-attempted; original-hosted-fresh-and-audit-still-required'})
+     print('Qualified', len(inherited), 'project modules;', len(EXPECTATIONS),
+           'actual original input/output files; fresh modules:', fresh, flush=True)
+     for module in order:
+@@ -271,14 +293,14 @@
+                   'inputs_before': {str(p): h for p, h in inputs.items()},
+                   'inputs_stable': stable, 'exit_code': result.returncode, 'outputs': outputs,
+                   'log_sha256': sha(log), 'elapsed_seconds': time.time() - started,
+-                  'acceptance': 'local-diagnostics-only-hosted-common-fresh-and-audit-still-required'}
++                  'acceptance': 'partial-independent-original-dependency-diagnostic-only; owned-roots-not-attempted; hosted-common-fresh-and-audit-still-required'}
+         write(run / (module + '.json'), record)
+         print(log.read_text(), end='', flush=True)
+         print('Result', module, result.returncode, 'inputs stable', stable, 'receipt', run, flush=True)
+         if result.returncode or not stable or len(outputs) != 6:
+             return 1
+     assert all(sha(Path(p)) == h for p, h in EXPECTATIONS.items())
+-    print('All requested diagnostic sources passed; shared inputs remain byte-identical.', flush=True)
++    print('All selected independent original dependencies passed; requested owned roots were not attempted; full action remains open. Shared inputs remain byte-identical.', flush=True)
+     return 0
+ 
+ 
