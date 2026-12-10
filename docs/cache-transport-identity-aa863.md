@@ -1,23 +1,33 @@
-# Identity native cache recovery — verification helper only
+# Identity-face bounded compiler helper
 
-This branch belongs to the identity-face regularity work in claim #204 and proof PR #205. Never merge helper PR #206. The helper changes no mathematical source and does not close an action.
+This helper belongs to verification-only PR #206. **Do not merge it.** It changes only its own workflow, scripts and control record; it does not modify mathematical sources or the common build controller.
 
-## Current source and scope
+## Exact inputs
 
-Revision 5 pins proof commit `05a9f6cc5567cedc657d198e3fe5fbe8c3b1aaee`, with nineteen implementation modules, Audit, 105 required public heads and 23 expanded contract definitions. Every owned source Git blob and the contribution manifest are checked. The guarded boundary comprises 33 non-owned parents, including the explicit TauCeti Family import used by the identity complex-structure formula.
+The proof checkout is pinned to `193c60d08219743fc2ba860c5f354a3ea880b15f`. The contribution contains 19 implementation roots, one Audit, 105 public heads and 23 expanded contract definitions. The control record pins all 49 owned/dependency source blobs and their direct imports.
 
-## Larger authenticated donor
+The authenticated baseline remains run 48169698680, artifact 16223281123, source 8dff0128950400292d98f16e584be93e058ac31e. Its ZIP SHA-256 is `c2d351c71d4fe6482ae076447b46f9e58688d7022c5d13c359dcbd321bcb581f`. The existing donor restorer checks the producer, full ZIP/inner hashes, compiler/platform/configuration identity and the complete standard checkpoint inventory before invoking the unchanged common restorer. A newer main run is not assumed compatible merely because its source configuration matches.
 
-The helper pins successful main push run `48169698680`, source `8dff0128950400292d98f16e584be93e058ac31e`, checkpoint artifact `16223281123`. The exact outer ZIP is 3,599,096,777 bytes with SHA-256 `c2d351c71d4fe6482ae076447b46f9e58688d7022c5d13c359dcbd321bcb581f`. It authenticates the run, artifact, outer ZIP, inner checkpoint, marker producer, compiler/platform/configuration, complete native output mappings and selected file hashes before export. The unchanged common restorer admits the donor as cache/progress only.
+## Bounded compilation
 
-Native Lake probes all 33 parent targets with `--no-build`. The exporter includes complete current native output tuples identified by exact Lake trace input hashes and matching donor mappings. Current source hashes and omitted entries are recorded. The export is bounded to 6.5 GiB and at most 144 chunks, each under 50 MiB. Project and TauCeti mappings have priority within the cap. A missing target or omitted mapping is not a successful full baseline.
+The helper first verifies each complete external import boundary with native Lake `--wfail --no-build`, using the ABI-specific cache directory. Only a passing boundary permits its explicit warmup stage:
 
-## Compiler gate
+| Stage | Allowed project modules |
+|---|---:|
+| Readout/radius parents | 5 |
+| Moving readout and gauge | 16 |
+| Relative section, including CompactCoefficients | 8 |
 
-A complete successful native no-build parent probe permits the unchanged `tools/lean/local_ci.py` contribution build with `--fresh` for all twenty owned modules. If the full boundary is incomplete, a separately successful probe of IdentityNative's four parents permits only incremental IdentityNative feedback. If neither succeeds, no theorem source compiles. The helper never starts a cold project dependency build.
+The exact names and source blobs appear in `ci/cache-transport/identity-aa863.json`. No stage exceeds 20 modules. Every stage is planned with explicit `--module` arguments, without `--base` or `--all`, and built using unchanged `tools/lean/local_ci.py`, one worker and 6000 MiB per worker. Source/configuration checks surround every command. Failed or missing external boundaries skip that stage; compiler failures remain recorded while other independent checks continue.
 
-Compiler evidence and cache transport are separate artifacts. Failed compiler diagnostics are preserved before the workflow exposes the failure. No partial result grants full-action acceptance; complete fresh results still require independent axiom-audit and mathematical review.
+The 19 owned modules are then considered in dependency order. Each direct-import boundary must pass its own native no-build check before the common driver may compile that one module. This produces useful exact-source diagnostics when higher analytic parents remain unavailable. It does not assert that all owned roots or the action passed.
 
-## Recovery progress
+The full contribution fresh check runs only after all non-owned imports are qualified and all 19 incremental owned modules passed. It includes the original contribution’s Audit and unchanged exhaustive contract checks. Compiler evidence still requires independent mathematical and original-contract review before any action-status change.
 
-The local executor recovered and a separate isolated worktree admitted the authenticated PR205 checkpoint from run `48446874863` (artifact `16356026302`, outer SHA-256 `34d34b709b67ec9efbc80fc9cba1b0c72be300307438dafd87c67a4f917e553d`). Native no-build checks qualified IdentityNative and SameTube. Root then compiled both with warnings treated as errors and saved the two exact compiler receipts in proof PR205. The full 33-parent boundary remained incomplete. The larger public donor transport subsequently encountered HTTP500 service errors, motivating this authenticated hosted fallback. These observations do not claim a complete fresh audit or action closure.
+## Evidence and cache preservation
+
+The workflow immediately uploads per-stage and per-root plans, source hashes, native probes, raw compiler logs and common-driver summaries after checking. It also uses the unchanged common checkpoint writer when free runner disk exceeds the native cache’s logical size by 1 GiB. That checkpoint is cache/progress only; its marker distinguishes the proof source commit from the helper workflow producer. Packing failure or insufficient space is reported separately.
+
+The old 143 transport chunks are not exported again. No local cache surviving an executor reset is assumed. Partial diagnostics and cache hits do not constitute full proof acceptance.
+
+Timeout handling sends SIGINT first so the unchanged common controller can run its cleanup for the separate Lake process group. A 30-second grace period precedes the final SIGKILL fallback. The helper itself changes no common controller code.

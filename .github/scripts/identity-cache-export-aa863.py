@@ -18,7 +18,7 @@ import zipfile
 
 REPOSITORY = "gexahedron/unit-vector-flows-lean"
 BRANCH = "codex/identity-cache-transport-20261210-aa863"
-SOURCE = "05a9f6cc5567cedc657d198e3fe5fbe8c3b1aaee"
+SOURCE = "193c60d08219743fc2ba860c5f354a3ea880b15f"
 DONOR_RUN = 48169698680
 DONOR_ARTIFACT = 16223281123
 DONOR_SOURCE = "8dff0128950400292d98f16e584be93e058ac31e"
@@ -315,6 +315,13 @@ def main():
         marker, cache = prepare_donor(source, work, output)
         subprocess.run(["lake", "--keep-toolchain", "env", "true"], cwd=source, check=True, timeout=1200)
         require(all(sha(source / name) == digest for name, digest in CONFIG.items()), "Dependency setup modified pins")
+        if sys.argv[1:] == ["--restore-only"]:
+            write(output / "restore-ready.json", {"source_commit": SOURCE, "abi_key": ABI,
+                  "identity": marker["identity"], "donor_run": DONOR_RUN,
+                  "donor_artifact": DONOR_ARTIFACT,
+                  "acceptance": "authenticated cache restore only; no proof acceptance"})
+            return
+        require(not sys.argv[1:], "Unexpected exporter arguments")
         report = collect(source, marker, cache, output)
         package(report, cache, output)
     except Exception as error:
