@@ -60,11 +60,13 @@ theorem frozenFamilyStructure_apply
 def frozenFamilyLift (a : ℝ) (u : R2 → M) : R2 → R2 × M :=
   fun z ↦ ((a,0),u z)
 
+omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
 theorem frozenFamilyLift_smooth_on {u : R2 → M} {S : Set R2} {n : ℕ∞ω}
     (hu : ContMDiffOn Ib I n u S) (a : ℝ) :
     ContMDiffOn Ib Ip n (frozenFamilyLift a u) S :=
   contMDiffOn_const.prodMk hu
 
+omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
 theorem frozenFamilyLift_mfderiv {u : R2 → M} {z : R2}
     (hu : MDifferentiableAt Ib I u z) (a : ℝ) (v : R2) :
     mfderiv Ib Ip (frozenFamilyLift a u) z v = (0,mfderiv Ib I u z v) := by
@@ -85,14 +87,17 @@ theorem frozenFamilyLift_holomorphic
   rw [isComplexLinearMap_stdComplexLine_iff] at he ⊢
   simp only [ContinuousLinearMap.coe_coe,
     SmoothAlmostComplexStructure.almostComplexStructureAt_apply] at he ⊢
-  rw [frozenFamilyLift_mfderiv hu, frozenFamilyLift_mfderiv hu,
-    frozenFamilyStructure_apply]
+  erw [frozenFamilyLift_mfderiv hu, frozenFamilyLift_mfderiv hu]
+  refine Eq.trans ?_
+    (frozenFamilyStructure_apply J ((a,0),u z) (0 : R2)
+      (mfderiv Ib I u z stdComplexLineReal)).symm
   refine Prod.ext (by simp) ?_
   simpa only [ContMDiffAlmostComplexStructureFamily.almostComplexStructureAt_toLinearMap,
     ContMDiffAlmostComplexStructureFamily.tangentEndomorphism] using he
 
 /-- The auxiliary line contributes zero area to a frozen curve, pointwise.
 Consequently the physical energy measure is retained exactly. -/
+omit [FiniteDimensional ℝ E] in
 theorem frozenFamilyLift_density (form : SmoothTwoForm I M)
     {u : R2 → M} {z : R2} (hu : MDifferentiableAt Ib I u z) (a : ℝ) :
     ((graphPlaneForm 1 one_ne_zero).prod form).floerEnergyDensity
@@ -100,7 +105,7 @@ theorem frozenFamilyLift_density (form : SmoothTwoForm I M)
       form.floerEnergyDensity (fun _ _ ↦ 0) (fun _ _ ↦ 0) u z := by
   rw [SmoothTwoForm.floerEnergyDensity_zero, SmoothTwoForm.floerEnergyDensity_zero,
     frozenFamilyLift_mfderiv hu, frozenFamilyLift_mfderiv hu, graphProductForm_eval]
-  simp only [Prod.fst_zero, Prod.snd_zero, zero_mul, sub_zero, mul_zero, zero_add]
+  simp only [Prod.fst_zero, Prod.snd_zero, sub_zero, mul_zero, zero_add]
   rfl
 
 /-- Pointwise tameness on the actual compact carrier is sufficient. No
@@ -112,7 +117,10 @@ theorem frozenFamilyStructure_tame_at (form : SmoothTwoForm I M)
     p ∈ graphTameLocus ((graphPlaneForm 1 one_ne_zero).prod form)
       (frozenFamilyStructure J) := by
   intro v hv
-  rw [frozenFamilyStructure_apply, graphProductForm_eval]
+  have hJ : frozenFamilyStructure J p v =
+      ((-v.1.2,v.1.1),J.tangentEndomorphism p v.2) :=
+    frozenFamilyStructure_apply J p v.1 v.2
+  rw [hJ, graphProductForm_eval]
   have hp : 0 ≤ v.1.1 * v.1.1 - v.1.2 * -v.1.2 := by
     nlinarith [sq_nonneg v.1.1, sq_nonneg v.1.2]
   by_cases h : v.2 = 0

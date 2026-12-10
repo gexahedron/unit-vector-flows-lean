@@ -23,6 +23,7 @@ open scoped ContDiff Manifold
 namespace JainFirst.Unconditional.ContinuationHomotopySmallEnergy
 
 open JainFirst.Analysis JainFirst.Floer
+  JainFirst.Pairwise
   JainFirst.Unconditional.ContinuationData
   JainFirst.Pairwise.NativeRelativeContinuation
   JainFirst.Pairwise.NativeRelativeContinuationMoving
