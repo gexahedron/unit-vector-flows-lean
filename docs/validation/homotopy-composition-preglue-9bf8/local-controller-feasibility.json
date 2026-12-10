@@ -1,0 +1,126 @@
+{
+  "schema": "homotopy-composition-preglue-local-controller-feasibility/v1",
+  "classification": "Read-only feasibility snapshot; not a current-recipe qualification or proof-acceptance receipt",
+  "source_head": "63059797f4d0c3bce619ba41c3ae927948f96889",
+  "observed_utc_window": [
+    "2026-12-10T11:22:00Z",
+    "2026-12-10T11:26:14Z"
+  ],
+  "conclusion": "The unchanged local standard controller is supported in principle, but the available same-filesystem disk space and RAM do not support a practical isolated run now. Continue the existing hosted run.",
+  "memory": {
+    "mem_total_kib": 10206444,
+    "mem_available_kib": 3401044,
+    "swap_total_kib": 0,
+    "shmem_kib": 3670748,
+    "cgroup_membership": "0::/",
+    "cgroup_memory_max_available": false,
+    "cgroup_memory_current_available": false,
+    "cgroup_memory_events_available": false,
+    "limitation": "The separate container limit and reason for the earlier Audit SIGKILL were not observed."
+  },
+  "filesystems": [
+    {
+      "path": "/workspace/library-files/jain-6e96-recovery/cache",
+      "device": 65056,
+      "block_bytes": 4096,
+      "available_bytes": 124968960
+    },
+    {
+      "path": "/workspace/scratch/9bf865d280bd",
+      "device": 65040,
+      "block_bytes": 4096,
+      "available_bytes": 42409984
+    },
+    {
+      "path": "/tmp",
+      "device": 39,
+      "block_bytes": 4096,
+      "available_bytes": 1615077376,
+      "kind": "tmpfs"
+    }
+  ],
+  "controller": {
+    "entrypoint": "tools/lean/local_ci.py",
+    "selection": "--cache-dir, then JAIN_LEAN_CACHE, then Git common-directory default",
+    "cache": "/workspace/library-files/jain-6e96-recovery/cache",
+    "abi": "46bc52e7df9951794fac271d46a5013a",
+    "unchanged_build_environment": {
+      "LAKE_ARTIFACT_CACHE": "true",
+      "LAKE_RESTORE_ARTIFACTS": "true",
+      "LAKE_CACHE_DIR": "<cache>/<ABI>"
+    },
+    "fresh_required": true,
+    "source_references": [
+      "tools/lean/ci.py:321-386",
+      "tools/lean/ci.py:175-218",
+      "tools/lean/local_ci.py",
+      "docs/build-cache.md",
+      "AGENTS.md"
+    ],
+    "layout_requirement": "Use a private checkout, private mutable package/project build directories, and a private nonsymlink state directory. To avoid copying native dependencies, build directories and strict state must be on the native-cache filesystem.",
+    "no_bypass": "No lake --old, no manual admission of diagnostic outputs, no shared mutable .lake/build, and no controller changes."
+  },
+  "native_cache_inventory": {
+    "project_recipe_mapping_files": 2813,
+    "artifact_files": 77840,
+    "baseline_project_modules": 1455,
+    "historical_trace_recipe_and_members_present": 1443,
+    "selected_input_trace_absent": 12,
+    "descriptor_mismatches": 0,
+    "synthetic_historical_traces": 1440,
+    "nonsynthetic_historical_traces": 3,
+    "missing_frontier": [
+      "JainFirst.Pairwise.CylindricalGraphFredholmEnds",
+      "JainFirst.Pairwise.CylindricalGraphFredholmTangents",
+      "JainFirst.Pairwise.CylindricalGraphFredholmTransversality",
+      "JainFirst.Pairwise.NativeCylindricalAdmissibleWindow",
+      "JainFirst.Pairwise.NativeCylindricalAdmissibleWindowFamily",
+      "JainFirst.Pairwise.NativeCylindricalAdmissibleWindowGeometry",
+      "JainFirst.Pairwise.NativeCylindricalAlignedWindow",
+      "JainFirst.Pairwise.NativeCylindricalSelectedComparisonInterfaces",
+      "JainFirst.Unconditional.ContinuationBreakingPreglue.ClassesMoving",
+      "JainFirst.Unconditional.ContinuationBreakingPreglue.EndCoordinates",
+      "JainFirst.Unconditional.ContinuationWeight.ZeroHEndRates",
+      "JainFirst.Unconditional.CylindricalAlignedMembers.Readback"
+    ],
+    "method": "Read each selected baseline input's existing trace; compare its output descriptor with the resident cache/outputs/jain_first/<depHash>.json data; check that each listed artifact exists. No compilation or artifact byte sweep.",
+    "limitation": "Historical recipe presence does not establish that Lake's current recipe equals that historical hash. The current Lake dependency walk was not executed.",
+    "possible_precheck": "Pinned Lake supports --no-build. It may still restore files and write hashes/traces; it was not run during this read-only assessment."
+  },
+  "storage_cost_estimate": {
+    "baseline_project_modules": 1455,
+    "package_modules": 8180,
+    "nonowned_modules": 9635,
+    "six_facet_hash_files": 57810,
+    "estimated_hash_file_allocated_bytes": 236789760,
+    "estimated_trace_file_allocated_bytes": 39464960,
+    "total_hash_and_trace_estimate_bytes": 276254720,
+    "excluded": "Private package/project source files, directory entries, logs, fresh output facets, and additional cached C or archive facets.",
+    "basis": "Pinned Lake restoreArtifact writes facet hash files after restoration. Sample16-byte .hash and373-byte .trace each occupy4096 bytes on the native-cache filesystem.",
+    "scope": "Estimate for a newly materialized private closure; not a measured future allocation."
+  },
+  "linking": {
+    "lake_implementation": "Lean4.36 Lake/Build/Common.lean:661-679 tries a hardlink and copies on failure.",
+    "strict_implementation": "tools/lean/ci.py:203-208 tries a hardlink and copies on EXDEV.",
+    "sample_same_inode": true,
+    "sample_native_and_cache_link_count": 4,
+    "sample_native_path": "/workspace/library-files/jain-f3f9-build/lake/build/lib/lean/JainFirst/Pairwise/NativeRelativeContinuationMovingTracks.olean",
+    "sample_cache_path": "/workspace/library-files/jain-6e96-recovery/cache/46bc52e7df9951794fac271d46a5013a/artifacts/34dccb2874b4232d.olean",
+    "implication": "Scratch and tmpfs are different filesystems from the native cache. An ordinary private build there would copy imported native artifacts."
+  },
+  "operations": {
+    "compile_started": false,
+    "restore_started": false,
+    "source_or_controller_changed": false,
+    "peer_files_modified": false,
+    "cleanup_performed": false,
+    "current_recipe_recomputed": false
+  },
+  "hosted": {
+    "run_id": 48531261156,
+    "job_id": 149098968587,
+    "status": "queued",
+    "observed_utc": "2026-12-10T11:26:14Z",
+    "own_active_predecessor": false
+  }
+}

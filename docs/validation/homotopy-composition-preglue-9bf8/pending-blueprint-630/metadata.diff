@@ -1,0 +1,303 @@
+--- a/blueprint/milestones.json
++++ b/blueprint/milestones.json
+@@ -17926,7 +17926,7 @@
+       "assumptions": "Finite graph G with incidence enumeration φ, the fixed edge and the trace radius ϱ ∈ (0, 1/8); every proper stage s (edge ∉ s, the base stage ∅ included — one statement covers all of them, the published objects being the same retainedData hQ W p s b at every such stage, so there is no separate base-stage child); the retained cylindrical witnesses of cylindrical-test-curves--all-strip-regularity (height a, end paths Q(p*), families F(p*, s), member selections) and the selected member A = A*_s = F(p*, s)(b*_s) with its complete chord carriers over both test curves; the two selected moving comparison members K₁ and K₂ at A of continuation-regularity (members of the two opposite comparison families of cylindrical-test-curves--selected-comparison-endpoints, occupying the left and right windows of the round trip); the relative homotopy family H_{τ,c} of continuation-analysis--parameter-data (τ ≥ 0 the neck, c the relative parameter; H_{0,c} = ofStripData A for every c, and for τ ≥ 1 the two windows carry K₁ and K₂ at their selected parameters shifted by relativeScale(τ)·c), with its round-trip lower track and the fixed upper brane; the retained continuation weight δ of continuation-analysis--common-weight. The one relative parameter c* of continuation-analysis--parameter-regularity is used throughout, H_τ = H_{τ,c*}; the round trip is the one based at the test curve whose complex is the triangular complex (the homotopy of continuation-homotopies). The parameter domain [0, ∞) has boundary at τ = 0; the collar is the half-interval chart of the implicit function theorem for the joint section of continuation-analysis--parameter-sections at τ = 0, whose state derivative at u₀ is onto (continuation-analysis--identity-face-regularity) and of index zero, hence invertible. No identification of u₀ (stationary or not) and no weight is asserted: those are continuation-homotopies--identity-face-count. Nothing is reselected: no endpoint, chord path, member, comparison family, relative parameter, weight or coefficient. "
+     },
+     {
+-      "status": "open",
++      "status": "conditional",
+       "legacyId": "continuation-homotopies",
+       "group": "Replacing one edge",
+       "paper": "s31",
+@@ -17943,10 +17943,21 @@
+       "files": [
+         "JainFirst/StripGluingPreglue.lean",
+         "JainFirst/Pairwise/NativeRelativeContinuationMovingRelative.lean",
+-        "JainFirst/Pairwise/NativeRelativeContinuationMovingTracks.lean"
+-      ],
+-      "evidence": "Open. The family H_{τ,c} is the Open action continuation-analysis--parameter-data (held by another session); its published candidate is NativeRelativeContinuationMoving.translatedData (JainFirst/Pairwise/NativeRelativeContinuationMovingRelative.lean) with the track lowerTrack (JainFirst/Pairwise/NativeRelativeContinuationMovingTracks.lean). Available: the generic chart splice and its boundary membership (chartPreglue_boundary, JainFirst/StripGluingPreglue.lean); exact autonomous middle and tails of the candidate (translatedData_exact_middle, translatedData_exact_tails, JainFirst/Pairwise/NativeRelativeContinuationMovingRelative.lean). Missing: the splice of two continuation solutions at the round-trip windows on the moving track.",
+-      "assumptions": "Finite graph G with incidence enumeration φ, the fixed edge and the trace radius ϱ ∈ (0, 1/8); every proper stage s (edge ∉ s, the base stage ∅ included — one statement covers all of them, the published objects being the same retainedData hQ W p s b at every such stage, so there is no separate base-stage child); the retained cylindrical witnesses of cylindrical-test-curves--all-strip-regularity (height a, end paths Q(p*), families F(p*, s), member selections) and the selected member A = A*_s = F(p*, s)(b*_s) with its complete chord carriers over both test curves; the two selected moving comparison members K₁ and K₂ at A of continuation-regularity (members of the two opposite comparison families of cylindrical-test-curves--selected-comparison-endpoints, occupying the left and right windows of the round trip); the relative homotopy family H_{τ,c} of continuation-analysis--parameter-data (τ ≥ 0 the neck, c the relative parameter; H_{0,c} = ofStripData A for every c, and for τ ≥ 1 the two windows carry K₁ and K₂ at their selected parameters shifted by relativeScale(τ)·c), with its round-trip lower track and the fixed upper brane; the retained continuation weight δ of continuation-analysis--common-weight. The one relative parameter c* of continuation-analysis--parameter-regularity is used throughout, H_τ = H_{τ,c*}; the round trip is the one based at the test curve whose complex is the triangular complex (the homotopy of continuation-homotopies). A composition pair b = (u₁, u₂) consists of a native solution u₁ of K₁ and a native solution u₂ of K₂, each of fixed index zero at the weight δ, whose common end is one complete chord z of the intermediate datum (A over the other test curve) and whose outer ends are the ends x, y of the fibre; the set of composition pairs is finite (continuation-maps--finite-counts). The components are continuation strips without translation symmetry: their positions are fixed by the two windows of H_τ, so the neck τ — the homotopy parameter itself — is the only gluing parameter; no phase slice and no translation are used. The preglue is built from the selected members' solutions; the relative addition relativeScale(τ)c* enters only its residual. It is not a solution. Nothing is reselected: no endpoint, chord path, member, comparison family, relative parameter, weight or coefficient. "
++        "JainFirst/Pairwise/NativeRelativeContinuationMovingTracks.lean",
++        "JainFirst/Unconditional/HomotopyCompositionPreglue/Generic.lean",
++        "JainFirst/Unconditional/HomotopyCompositionPreglue/Tracks.lean",
++        "JainFirst/Unconditional/HomotopyCompositionPreglue/Selected.lean",
++        "JainFirst/Unconditional/HomotopyCompositionPreglue/Main.lean",
++        "JainFirst/Unconditional/HomotopyCompositionPreglue/Audit.lean"
++      ],
++      "evidence": "Conditional. exists_uniformSelectedPreglues constructs the literal original physical composition splice for every member of the full native index-zero pair carrier, with one common neck threshold chosen before all pairs and outer chords. It preserves the same retained cylindrical datum, opposite comparison families, component solutions, full common and outer chord paths and prescribed comparison windows, for both directions and every proper stage including the empty stage. SelectedPreglueAt supplies smoothness, the exact round-trip lower track, the fixed upper brane, complete outer ends and the full window equalities. selectedSplice_exact_middle proves the same relative homotopy is literally autonomous on the fixed splice interval for every relative parameter; selectedPreglue_relative_residual records that parameter in the residual of the same preglue. Beyond the unchanged retained original-data hypotheses, the remaining input from the still-open continuation-maps--finite-counts action is finiteness of both complete index-zero fibres; full chord finiteness is derived. Final compiler and independent evidence acceptance must be attached before this proposed metadata is published.",
++      "assumptions": "Finite graph G with incidence enumeration φ, the fixed edge and the trace radius ϱ ∈ (0, 1/8); every proper stage s (edge ∉ s, the base stage ∅ included — one statement covers all of them, the published objects being the same retainedData hQ W p s b at every such stage, so there is no separate base-stage child); the retained cylindrical witnesses of cylindrical-test-curves--all-strip-regularity (height a, end paths Q(p*), families F(p*, s), member selections) and the selected member A = A*_s = F(p*, s)(b*_s) with its complete chord carriers over both test curves; the two selected moving comparison members K₁ and K₂ at A of continuation-regularity (members of the two opposite comparison families of cylindrical-test-curves--selected-comparison-endpoints, occupying the left and right windows of the round trip); the relative homotopy family H_{τ,c} of continuation-analysis--parameter-data (τ ≥ 0 the neck, c the relative parameter; H_{0,c} = ofStripData A for every c, and for τ ≥ 1 the two windows carry K₁ and K₂ at their selected parameters shifted by relativeScale(τ)·c), with its round-trip lower track and the fixed upper brane; the retained continuation weight δ of continuation-analysis--common-weight. The one relative parameter c* of continuation-analysis--parameter-regularity is used throughout, H_τ = H_{τ,c*}; the round trip is the one based at the test curve whose complex is the triangular complex (the homotopy of continuation-homotopies). A composition pair b = (u₁, u₂) consists of a native solution u₁ of K₁ and a native solution u₂ of K₂, each of fixed index zero at the weight δ, whose common end is one complete chord z of the intermediate datum (A over the other test curve) and whose outer ends are the ends x, y of the fibre; the set of composition pairs is finite (continuation-maps--finite-counts). The components are continuation strips without translation symmetry: their positions are fixed by the two windows of H_τ, so the neck τ — the homotopy parameter itself — is the only gluing parameter; no phase slice and no translation are used. The preglue is built from the selected members' solutions; the relative addition relativeScale(τ)c* enters only its residual. It is not a solution. Nothing is reselected: no endpoint, chord path, member, comparison family, relative parameter, weight or coefficient. ",
++      "conditionalOn": [
++        {
++          "node": "continuation-maps--finite-counts",
++          "hypothesis": "For the same retained selected cylindrical datum, the two selected opposite comparison members at their unchanged Hilbert parameters, and the original fixed index functions at the retained continuation weight, each complete native index-zero fibre between the original full chord paths is finite. These are the hLeft and hRight inputs to exists_uniformSelectedPreglues. The theorem derives middle and outer chord finiteness and finiteness of the entire dependent composition-pair carrier; no finite sample, new weight, replacement chord, extra phase, or reselected member is supplied."
++        }
++      ]
+     },
+     {
+       "status": "open",
+--- a/blueprint/atomic/catalogue.json
++++ b/blueprint/atomic/catalogue.json
+@@ -27121,7 +27121,7 @@
+       "assumptions": "Finite graph G with incidence enumeration φ, the fixed edge and the trace radius ϱ ∈ (0, 1/8); every proper stage s (edge ∉ s, the base stage ∅ included — one statement covers all of them, the published objects being the same retainedData hQ W p s b at every such stage, so there is no separate base-stage child); the retained cylindrical witnesses of cylindrical-test-curves--all-strip-regularity (height a, end paths Q(p*), families F(p*, s), member selections) and the selected member A = A*_s = F(p*, s)(b*_s) with its complete chord carriers over both test curves; the two selected moving comparison members K₁ and K₂ at A of continuation-regularity (members of the two opposite comparison families of cylindrical-test-curves--selected-comparison-endpoints, occupying the left and right windows of the round trip); the relative homotopy family H_{τ,c} of continuation-analysis--parameter-data (τ ≥ 0 the neck, c the relative parameter; H_{0,c} = ofStripData A for every c, and for τ ≥ 1 the two windows carry K₁ and K₂ at their selected parameters shifted by relativeScale(τ)·c), with its round-trip lower track and the fixed upper brane; the retained continuation weight δ of continuation-analysis--common-weight. The one relative parameter c* of continuation-analysis--parameter-regularity is used throughout, H_τ = H_{τ,c*}; the round trip is the one based at the test curve whose complex is the triangular complex (the homotopy of continuation-homotopies). The parameter domain [0, ∞) has boundary at τ = 0; the collar is the half-interval chart of the implicit function theorem for the joint section of continuation-analysis--parameter-sections at τ = 0, whose state derivative at u₀ is onto (continuation-analysis--identity-face-regularity) and of index zero, hence invertible. No identification of u₀ (stationary or not) and no weight is asserted: those are continuation-homotopies--identity-face-count. Nothing is reselected: no endpoint, chord path, member, comparison family, relative parameter, weight or coefficient. "
+     },
+     {
+-      "status": "open",
++      "status": "conditional",
+       "legacyId": "continuation-homotopies",
+       "group": "Replacing one edge",
+       "paper": "s31",
+@@ -27138,10 +27138,21 @@
+       "files": [
+         "JainFirst/StripGluingPreglue.lean",
+         "JainFirst/Pairwise/NativeRelativeContinuationMovingRelative.lean",
+-        "JainFirst/Pairwise/NativeRelativeContinuationMovingTracks.lean"
+-      ],
+-      "evidence": "Open. The family H_{τ,c} is the Open action continuation-analysis--parameter-data (held by another session); its published candidate is NativeRelativeContinuationMoving.translatedData (JainFirst/Pairwise/NativeRelativeContinuationMovingRelative.lean) with the track lowerTrack (JainFirst/Pairwise/NativeRelativeContinuationMovingTracks.lean). Available: the generic chart splice and its boundary membership (chartPreglue_boundary, JainFirst/StripGluingPreglue.lean); exact autonomous middle and tails of the candidate (translatedData_exact_middle, translatedData_exact_tails, JainFirst/Pairwise/NativeRelativeContinuationMovingRelative.lean). Missing: the splice of two continuation solutions at the round-trip windows on the moving track.",
+-      "assumptions": "Finite graph G with incidence enumeration φ, the fixed edge and the trace radius ϱ ∈ (0, 1/8); every proper stage s (edge ∉ s, the base stage ∅ included — one statement covers all of them, the published objects being the same retainedData hQ W p s b at every such stage, so there is no separate base-stage child); the retained cylindrical witnesses of cylindrical-test-curves--all-strip-regularity (height a, end paths Q(p*), families F(p*, s), member selections) and the selected member A = A*_s = F(p*, s)(b*_s) with its complete chord carriers over both test curves; the two selected moving comparison members K₁ and K₂ at A of continuation-regularity (members of the two opposite comparison families of cylindrical-test-curves--selected-comparison-endpoints, occupying the left and right windows of the round trip); the relative homotopy family H_{τ,c} of continuation-analysis--parameter-data (τ ≥ 0 the neck, c the relative parameter; H_{0,c} = ofStripData A for every c, and for τ ≥ 1 the two windows carry K₁ and K₂ at their selected parameters shifted by relativeScale(τ)·c), with its round-trip lower track and the fixed upper brane; the retained continuation weight δ of continuation-analysis--common-weight. The one relative parameter c* of continuation-analysis--parameter-regularity is used throughout, H_τ = H_{τ,c*}; the round trip is the one based at the test curve whose complex is the triangular complex (the homotopy of continuation-homotopies). A composition pair b = (u₁, u₂) consists of a native solution u₁ of K₁ and a native solution u₂ of K₂, each of fixed index zero at the weight δ, whose common end is one complete chord z of the intermediate datum (A over the other test curve) and whose outer ends are the ends x, y of the fibre; the set of composition pairs is finite (continuation-maps--finite-counts). The components are continuation strips without translation symmetry: their positions are fixed by the two windows of H_τ, so the neck τ — the homotopy parameter itself — is the only gluing parameter; no phase slice and no translation are used. The preglue is built from the selected members' solutions; the relative addition relativeScale(τ)c* enters only its residual. It is not a solution. Nothing is reselected: no endpoint, chord path, member, comparison family, relative parameter, weight or coefficient. "
++        "JainFirst/Pairwise/NativeRelativeContinuationMovingTracks.lean",
++        "JainFirst/Unconditional/HomotopyCompositionPreglue/Generic.lean",
++        "JainFirst/Unconditional/HomotopyCompositionPreglue/Tracks.lean",
++        "JainFirst/Unconditional/HomotopyCompositionPreglue/Selected.lean",
++        "JainFirst/Unconditional/HomotopyCompositionPreglue/Main.lean",
++        "JainFirst/Unconditional/HomotopyCompositionPreglue/Audit.lean"
++      ],
++      "evidence": "Conditional. exists_uniformSelectedPreglues constructs the literal original physical composition splice for every member of the full native index-zero pair carrier, with one common neck threshold chosen before all pairs and outer chords. It preserves the same retained cylindrical datum, opposite comparison families, component solutions, full common and outer chord paths and prescribed comparison windows, for both directions and every proper stage including the empty stage. SelectedPreglueAt supplies smoothness, the exact round-trip lower track, the fixed upper brane, complete outer ends and the full window equalities. selectedSplice_exact_middle proves the same relative homotopy is literally autonomous on the fixed splice interval for every relative parameter; selectedPreglue_relative_residual records that parameter in the residual of the same preglue. Beyond the unchanged retained original-data hypotheses, the remaining input from the still-open continuation-maps--finite-counts action is finiteness of both complete index-zero fibres; full chord finiteness is derived. Final compiler and independent evidence acceptance must be attached before this proposed metadata is published.",
++      "assumptions": "Finite graph G with incidence enumeration φ, the fixed edge and the trace radius ϱ ∈ (0, 1/8); every proper stage s (edge ∉ s, the base stage ∅ included — one statement covers all of them, the published objects being the same retainedData hQ W p s b at every such stage, so there is no separate base-stage child); the retained cylindrical witnesses of cylindrical-test-curves--all-strip-regularity (height a, end paths Q(p*), families F(p*, s), member selections) and the selected member A = A*_s = F(p*, s)(b*_s) with its complete chord carriers over both test curves; the two selected moving comparison members K₁ and K₂ at A of continuation-regularity (members of the two opposite comparison families of cylindrical-test-curves--selected-comparison-endpoints, occupying the left and right windows of the round trip); the relative homotopy family H_{τ,c} of continuation-analysis--parameter-data (τ ≥ 0 the neck, c the relative parameter; H_{0,c} = ofStripData A for every c, and for τ ≥ 1 the two windows carry K₁ and K₂ at their selected parameters shifted by relativeScale(τ)·c), with its round-trip lower track and the fixed upper brane; the retained continuation weight δ of continuation-analysis--common-weight. The one relative parameter c* of continuation-analysis--parameter-regularity is used throughout, H_τ = H_{τ,c*}; the round trip is the one based at the test curve whose complex is the triangular complex (the homotopy of continuation-homotopies). A composition pair b = (u₁, u₂) consists of a native solution u₁ of K₁ and a native solution u₂ of K₂, each of fixed index zero at the weight δ, whose common end is one complete chord z of the intermediate datum (A over the other test curve) and whose outer ends are the ends x, y of the fibre; the set of composition pairs is finite (continuation-maps--finite-counts). The components are continuation strips without translation symmetry: their positions are fixed by the two windows of H_τ, so the neck τ — the homotopy parameter itself — is the only gluing parameter; no phase slice and no translation are used. The preglue is built from the selected members' solutions; the relative addition relativeScale(τ)c* enters only its residual. It is not a solution. Nothing is reselected: no endpoint, chord path, member, comparison family, relative parameter, weight or coefficient. ",
++      "conditionalOn": [
++        {
++          "node": "continuation-maps--finite-counts",
++          "hypothesis": "For the same retained selected cylindrical datum, the two selected opposite comparison members at their unchanged Hilbert parameters, and the original fixed index functions at the retained continuation weight, each complete native index-zero fibre between the original full chord paths is finite. These are the hLeft and hRight inputs to exists_uniformSelectedPreglues. The theorem derives middle and outer chord finiteness and finiteness of the entire dependent composition-pair carrier; no finite sample, new weight, replacement chord, extra phase, or reselected member is supplied."
++        }
++      ]
+     },
+     {
+       "status": "open",
+@@ -43916,6 +43927,70 @@
+           "activeSupport": []
+         }
+       ]
++    },
++    "homotopyCompositionPreglue9bf8": {
++      "action": "continuation-homotopies--composition-preglue",
++      "status": "conditional",
++      "current": true,
++      "publicationAllowed": false,
++      "acceptance": "pending-current-standard-fresh-compiler-exhaustive-audit-and-independent-evidence-review",
++      "proofSourceCommit": "63059797f4d0c3bce619ba41c3ae927948f96889",
++      "baseMain": "21ca3137619885117cfc1190e93abbbeec0471dd",
++      "contractReview": {
++        "path": "docs/validation/homotopy-composition-preglue-9bf8/original-contract-review.md",
++        "blob": "0b6bf4b3674dab63cb36560d1d2e6b70df7c8c8b",
++        "sha256": "105a179d9a5d0033f9f8b743d2857c792e37cdbf3f8730dd0761a97e72d67890",
++        "result": "source-only reviewed; executed audit and complete emitted-contract/evidence acceptance pending"
++      },
++      "conditionalOn": [
++        {
++          "node": "continuation-maps--finite-counts",
++          "hypothesis": "For the same retained selected cylindrical datum, the two selected opposite comparison members at their unchanged Hilbert parameters, and the original fixed index functions at the retained continuation weight, each complete native index-zero fibre between the original full chord paths is finite. These are the hLeft and hRight inputs to exists_uniformSelectedPreglues. The theorem derives middle and outer chord finiteness and finiteness of the entire dependent composition-pair carrier; no finite sample, new weight, replacement chord, extra phase, or reselected member is supplied."
++        }
++      ],
++      "originalActionHistory": "blueprint/atomic/history/homotopy-composition-preglue-9bf8-before.json",
++      "originalActionSha256": "2cd47d80b2d4320a2d58ef240158df9789c3c5e354af90b18efe7980003032ff",
++      "originalStatementAssumptionsAndNeedsPreserved": true,
++      "allOtherActionsPreserved": true,
++      "frozenStructureAndGeometryPreserved": true,
++      "scope": "Conditional. exists_uniformSelectedPreglues constructs the literal original physical composition splice for every member of the full native index-zero pair carrier, with one common neck threshold chosen before all pairs and outer chords. It preserves the same retained cylindrical datum, opposite comparison families, component solutions, full common and outer chord paths and prescribed comparison windows, for both directions and every proper stage including the empty stage. SelectedPreglueAt supplies smoothness, the exact round-trip lower track, the fixed upper brane, complete outer ends and the full window equalities. selectedSplice_exact_middle proves the same relative homotopy is literally autonomous on the fixed splice interval for every relative parameter; selectedPreglue_relative_residual records that parameter in the residual of the same preglue. Beyond the unchanged retained original-data hypotheses, the remaining input from the still-open continuation-maps--finite-counts action is finiteness of both complete index-zero fibres; full chord finiteness is derived. Final compiler and independent evidence acceptance must be attached before this proposed metadata is published.",
++      "records": [
++        {
++          "path": "JainFirst/Unconditional/HomotopyCompositionPreglue/Generic.lean",
++          "sourceSha256": "0b2fd89a036cd630419c3c107a6d1acfe2807dbad1ee585c3fc036ddc656c5fb",
++          "activeSupport": [
++            "continuation-homotopies--composition-preglue"
++          ]
++        },
++        {
++          "path": "JainFirst/Unconditional/HomotopyCompositionPreglue/Tracks.lean",
++          "sourceSha256": "396a15b59c72bfdd3c9ecc31a3edf5bb64fd8881bb51462d8443a76870cd244a",
++          "activeSupport": [
++            "continuation-homotopies--composition-preglue"
++          ]
++        },
++        {
++          "path": "JainFirst/Unconditional/HomotopyCompositionPreglue/Selected.lean",
++          "sourceSha256": "c5f1b5e25e1ad2298535a5fb5cf9c8eda2d7d6cc734a196303e94995e44388c6",
++          "activeSupport": [
++            "continuation-homotopies--composition-preglue"
++          ]
++        },
++        {
++          "path": "JainFirst/Unconditional/HomotopyCompositionPreglue/Main.lean",
++          "sourceSha256": "e49b5abcfee9d69a5b9cbb6d4db0419e68a2620f92b35b8bee5e90378e2e5449",
++          "activeSupport": [
++            "continuation-homotopies--composition-preglue"
++          ]
++        },
++        {
++          "path": "JainFirst/Unconditional/HomotopyCompositionPreglue/Audit.lean",
++          "sourceSha256": "1aa22bdf980085839380c76bf05920946f9156b88d20f5734826e816459f3cde",
++          "activeSupport": [
++            "continuation-homotopies--composition-preglue"
++          ]
++        }
++      ]
+     }
+   }
+ }
+--- a/blueprint/evidence/complete-source-audit.json
++++ b/blueprint/evidence/complete-source-audit.json
+@@ -29648,33 +29648,56 @@
+       ]
+     },
+     "continuation-homotopies--composition-preglue": {
+-      "nodeSha256": "2cd47d80b2d4320a2d58ef240158df9789c3c5e354af90b18efe7980003032ff",
+-      "reviewBasis": [
+-        "blueprintSplit025"
+-      ],
+-      "sourceChecks": [
+-        {
+-          "path": "JainFirst/Pairwise/NativeRelativeContinuationMovingRelative.lean",
+-          "declaration": "translatedData",
+-          "line": 89,
+-          "materialHypotheses": "Definition (the form of the statement): the published candidate of the relative homotopy family H_{τ,c} of continuation-analysis--parameter-data — the round trip whose two windows carry the selected comparison members shifted by relativeScale(τ)·c.",
++      "nodeSha256": "05602e886c132da6c33ba6ad6224e6e5b10f8d15884746ad4632ca83637162ce",
++      "reviewBasis": [
++        "docs/validation/homotopy-composition-preglue-9bf8/original-contract-review.md"
++      ],
++      "sourceChecks": [
++        {
++          "path": "JainFirst/Unconditional/HomotopyCompositionPreglue/Main.lean",
++          "declaration": "exists_uniformSelectedPreglues",
++          "line": 174,
++          "materialHypotheses": "The same retained-data parameters, proper stage edge not in s (including the empty stage), original opposite selected families/member parameters and original index functions. Only complete left and right native index-zero fibre finiteness is an unfinished geometric premise. The common threshold covers every member of the full native composition carrier including all outer chords.",
++          "role": "proof"
++        },
++        {
++          "path": "JainFirst/Unconditional/HomotopyCompositionPreglue/Selected.lean",
++          "declaration": "SelectedPreglueAt",
++          "line": 128,
++          "materialHypotheses": "The original matched pair of continuation maps, retained full common chord, same stage/member/families and neck. Its fields specify smoothness, actual moving lower track, fixed upper brane, complete outer ends and exact full left/right windows.",
+           "role": "statement"
+         },
+         {
+-          "path": "JainFirst/Pairwise/NativeRelativeContinuationMovingTracks.lean",
+-          "declaration": "lowerTrack",
+-          "line": 177,
+-          "materialHypotheses": "Definition (the form of the statement): the round-trip moving lower boundary track of H_τ on which the statement's maps take their lower boundary values.",
+-          "role": "statement"
+-        },
+-        {
+-          "path": "JainFirst/StripGluingPreglue.lean",
+-          "declaration": "chartPreglue_boundary",
+-          "line": 173,
+-          "materialHypotheses": "An input: a chart splice keeps the boundary values on the boundary planes.",
+-          "role": "statement"
+-        }
+-      ]
++          "path": "JainFirst/Unconditional/HomotopyCompositionPreglue/Main.lean",
++          "declaration": "selectedSplice_exact_middle",
++          "line": 197,
++          "materialHypotheses": "The same relative homotopy at the unchanged family/member parameters, every relative parameter c, and neck at least two. The entire fixed splice interval lies in the autonomous middle region for the same retained datum.",
++          "role": "proof"
++        },
++        {
++          "path": "JainFirst/Unconditional/HomotopyCompositionPreglue/Main.lean",
++          "declaration": "selectedPreglue_relative_residual",
++          "line": 209,
++          "materialHypotheses": "The literal selectedPreglue of those same two continuation components. The same relative parameter enters the original native residual identity; this does not assert a solution or select new components.",
++          "role": "proof"
++        },
++        {
++          "path": "JainFirst/Unconditional/HomotopyCompositionPreglue/Tracks.lean",
++          "declaration": "movingCompositionTracks",
++          "line": 78,
++          "materialHypotheses": "Original selected moving comparison tracks, the same opposite directions and neck at least two. Every lower-track identity used in the splice is proved at the actual comparison data; the fixed upper-brane clause is supplied separately by SelectedPreglueAt.",
++          "role": "proof"
++        },
++        {
++          "path": "JainFirst/Unconditional/HomotopyCompositionPreglue/Generic.lean",
++          "declaration": "exists_compositionPreglueAt",
++          "line": 180,
++          "materialHypotheses": "Two smooth original compactified strip maps with the same full chord at the shared end, and the original chord-flow coordinates. A finite threshold makes the literal generic splice smooth and chart-contained.",
++          "role": "proof"
++        }
++      ],
++      "publicationAllowed": false,
++      "reviewStatus": "Source-reviewed pending proposal; final compiler/audit/evidence acceptance still required."
+     },
+     "continuation-homotopies--composition-preglue-error": {
+       "nodeSha256": "b00f6f8075767a3409abb420ddc4c96d7451a21252218e3c15861144ab16613b",
+@@ -63719,7 +63742,12 @@
+     "blueprint/evidence/continuation-energy-convergence-5b52/accepted-d1fe/durable-evidence.json": "461d59d8110378ac466acca06a941500c70e0e865b2ab0ffff57b402f6f9113f",
+     "blueprint/evidence/continuation-energy-convergence-5b52/accepted-d1fe/independent-review.md": "e097f1d1c4bee51de72e0ea1476036ad471329011635f09686ad50e70a4b5e11",
+     "blueprint/evidence/continuation-energy-convergence-5b52/accepted-d1fe/packet/evidence-review.json": "1c13fe3ed3988c85d4cfc940c7b6dd72781ea99514d67a14580ef7ea4c906028",
+-    "blueprint/evidence/continuation-energy-convergence-5b52/accepted-d1fe/receiver-receipt.json": "de89ab8d60701155614071af476dc2e0e39b92f0b186c16c5e150335acdb6aae"
++    "blueprint/evidence/continuation-energy-convergence-5b52/accepted-d1fe/receiver-receipt.json": "de89ab8d60701155614071af476dc2e0e39b92f0b186c16c5e150335acdb6aae",
++    "JainFirst/Unconditional/HomotopyCompositionPreglue/Generic.lean": "0b2fd89a036cd630419c3c107a6d1acfe2807dbad1ee585c3fc036ddc656c5fb",
++    "JainFirst/Unconditional/HomotopyCompositionPreglue/Tracks.lean": "396a15b59c72bfdd3c9ecc31a3edf5bb64fd8881bb51462d8443a76870cd244a",
++    "JainFirst/Unconditional/HomotopyCompositionPreglue/Selected.lean": "c5f1b5e25e1ad2298535a5fb5cf9c8eda2d7d6cc734a196303e94995e44388c6",
++    "JainFirst/Unconditional/HomotopyCompositionPreglue/Main.lean": "e49b5abcfee9d69a5b9cbb6d4db0419e68a2620f92b35b8bee5e90378e2e5449",
++    "JainFirst/Unconditional/HomotopyCompositionPreglue/Audit.lean": "1aa22bdf980085839380c76bf05920946f9156b88d20f5734826e816459f3cde"
+   },
+   "stageCoherentCorrections": {
+     "date": "2026-12-06",
+--- /dev/null
++++ b/blueprint/atomic/history/homotopy-composition-preglue-9bf8-before.json
+@@ -0,0 +1,58 @@
++{
++  "sourceCommit": "63059797f4d0c3bce619ba41c3ae927948f96889",
++  "baseMain": "21ca3137619885117cfc1190e93abbbeec0471dd",
++  "action": {
++    "status": "open",
++    "legacyId": "continuation-homotopies",
++    "group": "Replacing one edge",
++    "paper": "s31",
++    "paperLabel": "§3.1",
++    "id": "continuation-homotopies--composition-preglue",
++    "title": "Construct the composition preglue",
++    "statement": "For every composition pair b = (u₁, u₂) and every neck τ ≥ τ₀ (τ₀ ≥ 1 fixed before b), construct the literal physical preglue U_{b,τ}: a smooth map of the closed strip with the outer complete chords of b as ends, satisfying the boundary conditions of H_τ (round-trip lower track at neck τ, fixed upper brane), equal to the translate of u₁ on the left window and of u₂ on the right window of H_τ, and spliced in the autonomous middle region through a chart centred on the common chord z.",
++    "needs": [
++      "continuation-analysis--parameter-data",
++      "continuation-regularity",
++      "continuation-analysis--end-jets",
++      "continuation-maps--finite-counts"
++    ],
++    "files": [
++      "JainFirst/StripGluingPreglue.lean",
++      "JainFirst/Pairwise/NativeRelativeContinuationMovingRelative.lean",
++      "JainFirst/Pairwise/NativeRelativeContinuationMovingTracks.lean"
++    ],
++    "evidence": "Open. The family H_{τ,c} is the Open action continuation-analysis--parameter-data (held by another session); its published candidate is NativeRelativeContinuationMoving.translatedData (JainFirst/Pairwise/NativeRelativeContinuationMovingRelative.lean) with the track lowerTrack (JainFirst/Pairwise/NativeRelativeContinuationMovingTracks.lean). Available: the generic chart splice and its boundary membership (chartPreglue_boundary, JainFirst/StripGluingPreglue.lean); exact autonomous middle and tails of the candidate (translatedData_exact_middle, translatedData_exact_tails, JainFirst/Pairwise/NativeRelativeContinuationMovingRelative.lean). Missing: the splice of two continuation solutions at the round-trip windows on the moving track.",
++    "assumptions": "Finite graph G with incidence enumeration φ, the fixed edge and the trace radius ϱ ∈ (0, 1/8); every proper stage s (edge ∉ s, the base stage ∅ included — one statement covers all of them, the published objects being the same retainedData hQ W p s b at every such stage, so there is no separate base-stage child); the retained cylindrical witnesses of cylindrical-test-curves--all-strip-regularity (height a, end paths Q(p*), families F(p*, s), member selections) and the selected member A = A*_s = F(p*, s)(b*_s) with its complete chord carriers over both test curves; the two selected moving comparison members K₁ and K₂ at A of continuation-regularity (members of the two opposite comparison families of cylindrical-test-curves--selected-comparison-endpoints, occupying the left and right windows of the round trip); the relative homotopy family H_{τ,c} of continuation-analysis--parameter-data (τ ≥ 0 the neck, c the relative parameter; H_{0,c} = ofStripData A for every c, and for τ ≥ 1 the two windows carry K₁ and K₂ at their selected parameters shifted by relativeScale(τ)·c), with its round-trip lower track and the fixed upper brane; the retained continuation weight δ of continuation-analysis--common-weight. The one relative parameter c* of continuation-analysis--parameter-regularity is used throughout, H_τ = H_{τ,c*}; the round trip is the one based at the test curve whose complex is the triangular complex (the homotopy of continuation-homotopies). A composition pair b = (u₁, u₂) consists of a native solution u₁ of K₁ and a native solution u₂ of K₂, each of fixed index zero at the weight δ, whose common end is one complete chord z of the intermediate datum (A over the other test curve) and whose outer ends are the ends x, y of the fibre; the set of composition pairs is finite (continuation-maps--finite-counts). The components are continuation strips without translation symmetry: their positions are fixed by the two windows of H_τ, so the neck τ — the homotopy parameter itself — is the only gluing parameter; no phase slice and no translation are used. The preglue is built from the selected members' solutions; the relative addition relativeScale(τ)c* enters only its residual. It is not a solution. Nothing is reselected: no endpoint, chord path, member, comparison family, relative parameter, weight or coefficient. "
++  },
++  "sourceReview": {
++    "nodeSha256": "2cd47d80b2d4320a2d58ef240158df9789c3c5e354af90b18efe7980003032ff",
++    "reviewBasis": [
++      "blueprintSplit025"
++    ],
++    "sourceChecks": [
++      {
++        "path": "JainFirst/Pairwise/NativeRelativeContinuationMovingRelative.lean",
++        "declaration": "translatedData",
++        "line": 89,
++        "materialHypotheses": "Definition (the form of the statement): the published candidate of the relative homotopy family H_{τ,c} of continuation-analysis--parameter-data — the round trip whose two windows carry the selected comparison members shifted by relativeScale(τ)·c.",
++        "role": "statement"
++      },
++      {
++        "path": "JainFirst/Pairwise/NativeRelativeContinuationMovingTracks.lean",
++        "declaration": "lowerTrack",
++        "line": 177,
++        "materialHypotheses": "Definition (the form of the statement): the round-trip moving lower boundary track of H_τ on which the statement's maps take their lower boundary values.",
++        "role": "statement"
++      },
++      {
++        "path": "JainFirst/StripGluingPreglue.lean",
++        "declaration": "chartPreglue_boundary",
++        "line": 173,
++        "materialHypotheses": "An input: a chart splice keeps the boundary values on the boundary planes.",
++        "role": "statement"
++      }
++    ]
++  },
++  "publicationAllowed": false,
++  "purpose": "Original record retained by an unpublished status/evidence proposal."
++}
