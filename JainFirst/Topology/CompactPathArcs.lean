@@ -1,6 +1,7 @@
 module
 
 public import JainFirst.Topology.CompactPathArcsLocal
+public import Mathlib.Topology.OpenPartialHomeomorph.Composition
 
 /-!
 # Endpoint arcs in an original compact path
@@ -75,5 +76,31 @@ theorem exists_injective_path_of_continuousOn {a b : ℝ} (hab : a < b)
   obtain ⟨p, hp, hprange⟩ := exists_injective_path_Icc hab h' hh' hne
     (fun z hz ↦ hcharts z (hrange hz))
   exact ⟨p, hp, hprange.trans hrange⟩
+
+/-- The compact-path theorem in the existing native local-real format:
+an open neighbourhood carries an open embedding into the real line.
+The open partial chart is constructed from that same neighbourhood, so
+the adapter adds no chart-selection or nonemptiness hypothesis. -/
+theorem exists_continuous_injective_arc_Icc_of_locallyReal {a b : ℝ} (hab : a < b)
+    (h : Icc a b → X) (hh : Continuous h)
+    (hne : h ⟨a, ⟨le_rfl, hab.le⟩⟩ ≠ h ⟨b, ⟨hab.le, le_rfl⟩⟩)
+    (hloc : ∀ v : X, ∃ W : Set X, IsOpen W ∧ v ∈ W ∧
+      ∃ φ : W → ℝ, Topology.IsOpenEmbedding φ) :
+    ∃ α : unitInterval → X, Continuous α ∧ Injective α ∧
+      α 0 = h ⟨a, ⟨le_rfl, hab.le⟩⟩ ∧
+      α 1 = h ⟨b, ⟨hab.le, le_rfl⟩⟩ ∧ range α ⊆ range h := by
+  apply exists_continuous_injective_arc_Icc hab h hh hne
+  intro z _
+  obtain ⟨W, hW, hzW, φ, hφ⟩ := hloc z
+  letI : Nonempty W := ⟨⟨z, hzW⟩⟩
+  let eW : OpenPartialHomeomorph W X :=
+    hW.isOpenEmbedding_subtypeVal.toOpenPartialHomeomorph (Subtype.val : W → X)
+  let eφ : OpenPartialHomeomorph W ℝ := hφ.toOpenPartialHomeomorph φ
+  refine ⟨eW.symm.trans eφ, ?_⟩
+  rw [OpenPartialHomeomorph.trans_source, OpenPartialHomeomorph.symm_source]
+  constructor
+  · simpa only [eW, Topology.IsOpenEmbedding.toOpenPartialHomeomorph_target] using
+      (show z ∈ range (Subtype.val : W → X) from ⟨⟨z, hzW⟩, rfl⟩)
+  · simp [eφ]
 
 end JainFirst.Topology.CompactPathArcs
