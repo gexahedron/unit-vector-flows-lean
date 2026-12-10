@@ -1,6 +1,7 @@
 module
 
 public import JainFirst.Unconditional.RelativeContinuationFredholm.RawEnds
+public import JainFirst.Unconditional.RelativeContinuationFredholm.MovingReference
 public import JainFirst.Unconditional.RelativeContinuationFredholm.JointFreeze
 public import JainFirst.Unconditional.RelativeContinuationFredholm.MovingEndGeometry
 public import JainFirst.Pairwise.NativeRelativeContinuationSectionMovingNormalize
@@ -170,7 +171,8 @@ theorem exactRelativeMovingOneEnd
     (referencePullback_smooth W forward p₀.1 u.map u.smooth)
     (|p₀.1| + 2) (by positivity) out hCentreInf hCentreJet c hc hFrameInf hFrameJet
   have hχWidth : ContDiffOn ℝ ∞ χInf Width :=
-    hχInf.comp (contDiffOn_const.prodMk contDiffOn_id) (fun _ h ↦ h)
+    hχInf.comp (contDiffOn_const.prodMk contDiffOn_id)
+      (fun t ht ↦ (show (0,t) ∈ Sclosed from ht))
   have hβ : ContDiffOn ℝ ∞ β Width := closedFrozenFeatureJet_contDiffOn χInf hχInf
   obtain ⟨B,hB,hTail⟩ := hJet.background_closed_eventually_norm_le
     (hχInf.differentiableOn (by simp)) (fun z ↦ C.background z) hbg
@@ -203,7 +205,7 @@ theorem exactRelativeMovingOneEnd
   have hPlusTail (t : ℝ) (y : Target) :
       (Kplus.data bplus).hamiltonian ((s₀,t),y) = A.hamiltonian (t,y) := by
     cases out
-    · exact (Kplus.exact_positive bplus).hamiltonian s₀ (by dsimp [s₀]; positivity) t y
+    · exact (Kplus.exact_positive bplus).hamiltonian s₀ (by dsimp [s₀]; linarith [abs_nonneg p₀.1]) t y
     · exact (Kplus.exact_negative bplus).hamiltonian s₀ (by dsimp [s₀]; linarith [abs_nonneg p₀.1]) t y
   have hZeroTail (t : ℝ) (y : Target) :
       (Kplus.data bplus).hamiltonian ((s₀,t),y) = 0 := (hPlusTail t y).trans (hZero t y)
