@@ -571,12 +571,13 @@ diff --git a/JainFirst/Unconditional/RelativeIdentityRegularity/SelectedIdentity
 new file mode 100644
 --- /dev/null
 +++ b/JainFirst/Unconditional/RelativeIdentityRegularity/SelectedIdentityAdoption173.lean
-@@ -0,0 +1,429 @@
+@@ -0,0 +1,432 @@
 +module
 +
 +public import JainFirst.Unconditional.RelativeIdentityRegularity.ReferenceAdoption173
 +public import JainFirst.Unconditional.RelativeIdentityRegularity.CertifiedMovingIdentity
-+public import JainFirst.Pairwise.NativeRelativeContinuationSectionMovingSelectedAttachment
++public import JainFirst.Pairwise.NativeRelativeContinuationSectionMovingAttachment
++public import JainFirst.Pairwise.NativeRelativeContinuationSectionMovingReferenceSelected
 +public import JainFirst.Pairwise.NativeCylindricalSelectedAllStripRegularity
 +import all JainFirst.Floer.StripCore
 +import all JainFirst.Floer.ContinuationCore
@@ -589,8 +590,9 @@ new file mode 100644
 +the original regular cylindrical certificate, builds Q, and invokes the
 +prescribed-reference producer. At nonzero neck it uses the generic producer.
 +
-+Outside all accepted manifests. Installing this selected function as the
-+actual homotopySection witness is still required for the blueprint action.
++Outside all accepted manifests. The companion patch exposes this exact
++choice in the active selected-attachment module. The future homotopySection
++must retain that exported packet; no active global atlas selector exists.
 +-/
 +
 +@[expose] public noncomputable section
@@ -749,12 +751,6 @@ new file mode 100644
 +          (relativeMovingTube WB forward reference.tube p₀.1 q.1).continuationZerothResidualInFrame
 +            (translatedData Kplus.family Kminus.family bplus bminus q.1 q.2) z ξ = 0)
 +
-+/-- This same selected package satisfies the original peer predicate. -/
-+theorem NativeSectionChosen173.original {δ : ℝ}
-+    (P : NativeSectionChosen173 hQ W s p b Kplus Kminus bplus bminus p₀ u δ) :
-+    RetainedMovingNativeSectionAt hQ W s p b Kplus Kminus bplus bminus p₀ u δ :=
-+  ⟨P.reference,P.sectionMap,P.stateDerivative,P.parameterDerivative,P.properties⟩
-+
 +/-- The nonzero branch retains the complete original generic producer. -/
 +theorem genericChosen173 {δ : ℝ} (hδ : 0 ≤ δ)
 +    (outgoing : EdgeMemberSpectralRateWeight hQ W s
@@ -762,11 +758,23 @@ new file mode 100644
 +    (incoming : EdgeMemberSpectralRateWeight hQ W s
 +      (contDiff_cylindricalTestProfile (WB).H (-(WB).C - 2)) δ) :
 +    Nonempty (NativeSectionChosen173 hQ W s p b Kplus Kminus bplus bminus p₀ u δ) := by
++  have hlo (c : ChordInterval) :
++      range (lowerEmbedding G φ edge P₀ (profile_smooth WB forward 0 chordStart)) =
++        cobordismFixedBoundaryLower (profile WB forward 0 c) K₀ := by
++    rw [lowerEmbedding_range]
++    have hp : profile WB forward 0 chordStart = profile WB forward 0 c := by
++      simp only [profile,compactClock_zero]
++    rw [hp,originalMovedLower]
++  have hEnd := movingRelativeContinuation_fullEndJets_of_retainedRates hQ W s p b
++    outgoing incoming Kplus Kminus bplus bminus p₀.1 p₀.2 u
++  have hform : (NativeCylindricalEdgeFirst.edgeForm RD).IsNondegenerate :=
++    (SmoothTwoForm.IsSymplectic.prod cylindricalTraceAmbientForm_isSymplectic
++      (sphereProductForm_isSymplectic RD)).isNondegenerate
 +  obtain ⟨C,Ψ,L,B,hProperties⟩ :=
-+    exists_retainedMovingRelative_nativeContinuationSection
-+      (hQ := hQ) (W := W) (s := s) (p := p) (b := b)
-+      (Kplus := Kplus) (Kminus := Kminus) (bplus := bplus) (bminus := bminus)
-+      (p₀ := p₀) (u := u) hδ outgoing incoming
++    exists_movingRelative_nativeContinuationSection WB forward hform
++      Kplus.family Kminus.family bplus bminus p₀
++      (lowerEmbedding G φ edge P₀ (profile_smooth WB forward 0 chordStart))
++      (upperEmbedding edge hR s) K₀ hlo u hδ hEnd
 +  exact ⟨⟨C,Ψ,L,B,hProperties⟩⟩
 +
 +/-- Retag only equal boundary carriers. The complete chord map is literal. -/
@@ -978,11 +986,6 @@ new file mode 100644
 +  Classical.choose (exists_retainedStageChoice173 hQ W s p b Kplus Kminus
 +    bplus bminus p₀ u S hStage hIncoming hδ outgoing incoming)
 +
-+theorem selectedSection173_original :
-+    RetainedMovingNativeSectionAt hQ W s p b Kplus Kminus bplus bminus p₀ u δ :=
-+  (select_retainedStageSection173 hQ W s p b Kplus Kminus bplus bminus p₀ u
-+    S hStage hIncoming hδ outgoing incoming).original
-+
 +/-- Onto-ness of the actual selected function's state derivative, with all
 +native zero/readout fields retained in that same packet. -/
 +theorem selectedSection173_identity_stateDerivative (hp₀ : p₀.1 = 0) :
@@ -1001,3 +1004,85 @@ new file mode 100644
 +  exact hOnto
 +
 +end JainFirst.Unconditional.RelativeIdentityRegularity.Adoption173
+diff --git a/JainFirst/Pairwise/NativeRelativeContinuationSectionMovingSelectedAttachment.lean b/JainFirst/Pairwise/NativeRelativeContinuationSectionMovingSelectedAttachment.lean
+--- a/JainFirst/Pairwise/NativeRelativeContinuationSectionMovingSelectedAttachment.lean
++++ b/JainFirst/Pairwise/NativeRelativeContinuationSectionMovingSelectedAttachment.lean
+@@ -2,6 +2,7 @@
+ 
+ public import JainFirst.Pairwise.NativeRelativeContinuationSectionMovingAttachment
+ public import JainFirst.Pairwise.NativeRelativeContinuationSectionMovingReferenceSelected
++public import JainFirst.Unconditional.RelativeIdentityRegularity.SelectedIdentityAdoption173
+ import all JainFirst.Floer.V4.PairExistence.SpatialStripNonlinearSection
+ 
+ /-!
+@@ -35,6 +36,8 @@
+   JainFirst.Unconditional.CylindricalEndData JainFirst.Unconditional.CylindricalEndData.Boundary
+   JainFirst.Unconditional.CylindricalAlignedMembers
+   JainFirst.Unconditional.ContinuationData JainFirst.Unconditional.ContinuationEndJets
++  JainFirst.Pairwise.NativeCylindricalSelectedAllStripRegularity
++  JainFirst.Unconditional.RelativeIdentityRegularity.Adoption173
+ 
+ set_option autoImplicit false
+ set_option backward.isDefEq.respectTransparency false
+@@ -177,21 +180,45 @@
+       (contDiff_cylindricalTestProfile (WB).H (-(WB).C - 2)) δ) :
+     RetainedMovingNativeSectionAt hQ W s p b
+       Kplus Kminus bplus bminus p₀ u δ := by
+-  have hlo (c : ChordInterval) :
+-      range (lowerEmbedding G φ edge P₀ (profile_smooth WB forward 0 chordStart)) =
+-        cobordismFixedBoundaryLower (profile WB forward 0 c) K₀ := by
+-    rw [lowerEmbedding_range]
+-    have hprofile : profile WB forward 0 chordStart = profile WB forward 0 c := by
+-      simp only [profile, compactClock_zero]
+-    rw [hprofile, originalMovedLower]
+-  have hEnd := movingRelativeContinuation_fullEndJets_of_retainedRates hQ W s p b
+-    outgoing incoming Kplus Kminus bplus bminus p₀.1 p₀.2 u
+-  have hform : (NativeCylindricalEdgeFirst.edgeForm RD).IsNondegenerate :=
+-    (SmoothTwoForm.IsSymplectic.prod cylindricalTraceAmbientForm_isSymplectic
+-      (sphereProductForm_isSymplectic RD)).isNondegenerate
+-  exact exists_movingRelative_nativeContinuationSection WB forward hform
+-    Kplus.family Kminus.family bplus bminus p₀
+-    (lowerEmbedding G φ edge P₀ (profile_smooth WB forward 0 chordStart))
+-    (upperEmbedding edge hR s) K₀ hlo u hδ hEnd
++  obtain ⟨P⟩ := genericChosen173 hQ W s p b
++    Kplus Kminus bplus bminus p₀ u hδ outgoing incoming
++  exact ⟨P.reference,P.sectionMap,P.stateDerivative,P.parameterDerivative,P.properties⟩
++
++variable {δ : ℝ} (S : RetainedSelectionWindows hQ W p δ)
++  (hStage : SelectedStageParameterRegular hQ W S s b)
++  (hIncoming : forward = false → edge ∉ s) (hδ : 0 ≤ δ)
++  (outgoing : EdgeMemberSpectralRateWeight hQ W s
++    (contDiff_cylindricalTestProfile (WB).H ((WB).C + 1)) δ)
++  (incoming : EdgeMemberSpectralRateWeight hQ W s
++    (contDiff_cylindricalTestProfile (WB).H (-(WB).C - 2)) δ)
++
++/-- The actual local section choice on an already retained regular cylindrical
++member. At zero neck this calls the prescribed-reference producer on the
++original cylindrical certificate; at nonzero neck it uses the generic
++producer. The full native property packet is retained for later atlas work.
++The older generic theorem above remains available for arbitrary members. -/
++def retainedMovingSection_at_regularMember :
++    NativeSectionChosen173 hQ W s p b Kplus Kminus bplus bminus p₀ u δ :=
++  select_retainedStageSection173 hQ W s p b Kplus Kminus
++    bplus bminus p₀ u S hStage hIncoming hδ outgoing incoming
++
++/-- The original section predicate is witnessed by the literal reference,
++section and operators of this selected regular-member packet. -/
++theorem retainedMovingSection_at_regularMember_native :
++    RetainedMovingNativeSectionAt hQ W s p b Kplus Kminus bplus bminus p₀ u δ := by
++  let P := retainedMovingSection_at_regularMember hQ W s p b
++    Kplus Kminus bplus bminus p₀ u S hStage hIncoming hδ outgoing incoming
++  exact ⟨P.reference,P.sectionMap,P.stateDerivative,P.parameterDerivative,P.properties⟩
++
++/-- The identity state derivative of the active selected regular-member
++section is onto at the original weight. This compares the actual displayed
++section, with no compatibility or target-Fredholm premise. -/
++theorem retainedMovingSection_at_regularMember_identity_regular (hp₀ : p₀.1 = 0) :
++    let P := retainedMovingSection_at_regularMember hQ W s p b
++      Kplus Kminus bplus bminus p₀ u S hStage hIncoming hδ outgoing incoming
++    Surjective (fderiv ℝ
++      (fun x : StripW1p δ P.reference.planes 4 ↦ P.sectionMap (x,p₀)) 0) :=
++  selectedSection173_identity_stateDerivative hQ W s p b Kplus Kminus
++    bplus bminus p₀ u S hStage hIncoming hδ outgoing incoming hp₀
+ 
+ end JainFirst.Pairwise.NativeRelativeContinuationMoving.Reference
