@@ -80,7 +80,7 @@ def CountableNativeJointZeroCover : Prop :=
     (∀ j ∈ J, SeparableSpace (StripW1p δ (planes j) 4 × ℝ) ∧
       IsOpen (charts j).toJointZeroChart.positiveSourceDomain) ∧
     ∀ p (u : ContinuationStrip (family p) (lower p) (upper p) input output)
-      (hp : 0 < p.1), ∃ j ∈ J,
+      (_hp : 0 < p.1), ∃ j ∈ J,
       ∃ q : (charts j).toJointZeroChart.PositiveSourceZero,
         ((charts j).toJointZeroChart.positiveHomeomorph q).val.val =
           nativePoint family lower upper input output p u ∧

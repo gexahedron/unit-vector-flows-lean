@@ -12,16 +12,22 @@ import all JainFirst.Unconditional.RelativeHomotopyChartCover.Reassociate
 import all JainFirst.Unconditional.RelativeHomotopyChartCover.NativeCarrier
 import all JainFirst.Unconditional.RelativeHomotopyChartCover.Weighted
 import all JainFirst.Unconditional.RelativeHomotopyChartCover.Native
+public import JainFirst.Unconditional.RelativeHomotopyChartCover.Selected
+public import JainFirst.Unconditional.RelativeHomotopyChartCover.Carriers
+public import JainFirst.Unconditional.RelativeHomotopyChartCover.AllProblems
+import all JainFirst.Unconditional.RelativeHomotopyChartCover.Selected
+import all JainFirst.Unconditional.RelativeHomotopyChartCover.Carriers
+import all JainFirst.Unconditional.RelativeHomotopyChartCover.AllProblems
 import Lean
 
 /-!
 # Exhaustive audit of the original relative homotopy chart cover
 
-Every originating declaration in the six implementation modules, including
+Every originating declaration in the nine implementation modules, including
 private and generated declarations, is enumerated by its actual compiled
 module index and checked recursively for the three standard axioms.
 The frozen required-public inventory checks the actual origin, export
-visibility and declaration kind of all 52 explicit public heads.
+visibility and declaration kind of all 60 explicit public heads.
 
 Every required head emits its complete closed elaborated type as a
 lossless Expr DAG. Every required definition additionally emits its full
@@ -264,7 +270,10 @@ run_cmd do
     `JainFirst.Unconditional.RelativeHomotopyChartCover.Reassociate,
     `JainFirst.Unconditional.RelativeHomotopyChartCover.NativeCarrier,
     `JainFirst.Unconditional.RelativeHomotopyChartCover.Weighted,
-    `JainFirst.Unconditional.RelativeHomotopyChartCover.Native]
+    `JainFirst.Unconditional.RelativeHomotopyChartCover.Native,
+    `JainFirst.Unconditional.RelativeHomotopyChartCover.Selected,
+    `JainFirst.Unconditional.RelativeHomotopyChartCover.Carriers,
+    `JainFirst.Unconditional.RelativeHomotopyChartCover.AllProblems]
   let required : Array (Name × Name × String) := #[
     (`JainFirst.Unconditional.RelativeHomotopyChartCover.PositiveNativeCarrier,
       `JainFirst.Unconditional.RelativeHomotopyChartCover.Charts, "definition"),
@@ -369,9 +378,25 @@ run_cmd do
     (`JainFirst.Unconditional.RelativeHomotopyChartCover.CountableNativeJointZeroCover,
       `JainFirst.Unconditional.RelativeHomotopyChartCover.Native, "definition"),
     (`JainFirst.Unconditional.RelativeHomotopyChartCover.countableNativeJointZeroCover_of_localCharts,
-      `JainFirst.Unconditional.RelativeHomotopyChartCover.Native, "theorem")]
-  unless owners.size == 6 && required.size == 52 do
-    throwError "Relative homotopy chart cover must audit six origins and 52 complete public heads"
+      `JainFirst.Unconditional.RelativeHomotopyChartCover.Native, "theorem"),
+    (`JainFirst.Unconditional.RelativeHomotopyChartCover.compact_countableNativeJointZeroCover,
+      `JainFirst.Unconditional.RelativeHomotopyChartCover.Selected, "theorem"),
+    (`JainFirst.Unconditional.RelativeHomotopyChartCover.moving_countableNativeJointZeroCover,
+      `JainFirst.Unconditional.RelativeHomotopyChartCover.Selected, "theorem"),
+    (`JainFirst.Unconditional.RelativeHomotopyChartCover.ordinary_fullPairs_finite,
+      `JainFirst.Unconditional.RelativeHomotopyChartCover.Carriers, "theorem"),
+    (`JainFirst.Unconditional.RelativeHomotopyChartCover.ordinary_finalFrame_fullPairs_finite,
+      `JainFirst.Unconditional.RelativeHomotopyChartCover.Carriers, "theorem"),
+    (`JainFirst.Unconditional.RelativeHomotopyChartCover.retainedEnd_fullPairs_finite,
+      `JainFirst.Unconditional.RelativeHomotopyChartCover.Carriers, "theorem"),
+    (`JainFirst.Unconditional.RelativeHomotopyChartCover.retainedEnd_finalFrame_fullPairs_finite,
+      `JainFirst.Unconditional.RelativeHomotopyChartCover.Carriers, "theorem"),
+    (`JainFirst.Unconditional.RelativeHomotopyChartCover.movingRoundTrip_fullPairs_finite,
+      `JainFirst.Unconditional.RelativeHomotopyChartCover.Carriers, "theorem"),
+    (`JainFirst.Unconditional.RelativeHomotopyChartCover.countableNativeJointZeroCover_allProblems,
+      `JainFirst.Unconditional.RelativeHomotopyChartCover.AllProblems, "theorem")]
+  unless owners.size == 9 && required.size == 60 do
+    throwError "Relative homotopy chart cover must audit nine origins and 60 complete public heads"
   let kindOf : ConstantInfo → String := fun info ↦ match info with
     | .axiomInfo _ => "axiom"
     | .defnInfo _ => "definition"

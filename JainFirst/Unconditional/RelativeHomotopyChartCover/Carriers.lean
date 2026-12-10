@@ -52,7 +52,7 @@ theorem ordinary_fullPairs_finite :
     Finite (Σ s : Finset E,
       HamiltonianChord (P.data s) G.vertexConstraint (edgeStage s) ×
       HamiltonianChord (P.data s) G.vertexConstraint (edgeStage s)) := by
-  let : ∀ s : Finset E, Finite
+  letI : ∀ s : Finset E, Finite
       (HamiltonianChord (P.data s) G.vertexConstraint (edgeStage s)) :=
     fun s ↦ chordFiniteness G φ axes F aL P s
   infer_instance
@@ -67,10 +67,10 @@ theorem ordinary_finalFrame_fullPairs_finite :
       HamiltonianChord
         (chordFinalFrameData (P.data s) (sphereProductForm_isSymplectic (Dart E)))
         (chordFinalLower (P.data s) G.vertexConstraint) (edgeStage s)) := by
-  let : ∀ s : Finset E, Finite
+  letI : ∀ s : Finset E, Finite
       (HamiltonianChord (P.data s) G.vertexConstraint (edgeStage s)) :=
     fun s ↦ chordFiniteness G φ axes F aL P s
-  let : ∀ s : Finset E, Finite (HamiltonianChord
+  letI : ∀ s : Finset E, Finite (HamiltonianChord
       (chordFinalFrameData (P.data s) (sphereProductForm_isSymplectic (Dart E)))
       (chordFinalLower (P.data s) G.vertexConstraint) (edgeStage s)) :=
     fun s ↦ Finite.of_equiv _
@@ -99,7 +99,7 @@ all original end indices, are finite by that member's own certificate. -/
 theorem retainedEnd_fullPairs_finite :
     Finite (Σ i : Finset E × Bool,
       EndChord G edge hR (Q.data p i) i × EndChord G edge hR (Q.data p i) i) := by
-  let : ∀ i : Finset E × Bool, Finite (EndChord G edge hR (Q.data p i) i) :=
+  letI : ∀ i : Finset E × Bool, Finite (EndChord G edge hR (Q.data p i) i) :=
     fun i ↦ (hQ p i).2.2.2.2.2.2.1
   infer_instance
 
@@ -115,9 +115,9 @@ theorem retainedEnd_finalFrame_fullPairs_finite :
         (chordFinalFrameData (Q.data p i) (sphereProductForm_isSymplectic (Dart E)))
         (chordFinalLower (Q.data p i) G.vertexConstraint)
         (range (nativeTraceEndStageParam hR (Fact.out (p := R < 1 / 8)) edge i))) := by
-  let : ∀ i : Finset E × Bool, Finite (EndChord G edge hR (Q.data p i) i) :=
+  letI : ∀ i : Finset E × Bool, Finite (EndChord G edge hR (Q.data p i) i) :=
     fun i ↦ (hQ p i).2.2.2.2.2.2.1
-  let : ∀ i : Finset E × Bool, Finite (HamiltonianChord
+  letI : ∀ i : Finset E × Bool, Finite (HamiltonianChord
       (chordFinalFrameData (Q.data p i) (sphereProductForm_isSymplectic (Dart E)))
       (chordFinalLower (Q.data p i) G.vertexConstraint)
       (range (nativeTraceEndStageParam hR (Fact.out (p := R < 1 / 8)) edge i))) :=
@@ -159,7 +159,7 @@ theorem movingRoundTrip_fullPairs_finite :
       HamiltonianChord (retainedData hQ W p s.val (b s.val))
         (NativeCylindricalSelectedComparison.movingLowerTrack
           G edge hRef Up hUp WB a d chordStart) (upperBrane edge hR s.val).support) := by
-  let : ∀ s : Stage, ∀ d : Bool,
+  letI : ∀ s : Stage, ∀ d : Bool,
       Finite (HamiltonianChord (retainedData hQ W p s.val (b s.val))
         (NativeCylindricalSelectedComparison.movingLowerTrack
           G edge hRef Up hUp WB a d chordStart) (upperBrane edge hR s.val).support) :=
