@@ -1,0 +1,7 @@
+# Actual compact phase-column response
+
+Source-reviewed draft; no elaboration or acceptance is claimed. The two signed statements derive the original ordinary translation and its full weighted jet from the retained original local packet and StageWeight. They consume the already chosen NegativeCompactPhase or PositiveCompactPhase of the same retained T, derive the same-Q patch identity, whole-fibre comparison, and physical pullback, and return the actual completed scalar-column phase error. The response error remains delta/R times the fixed original reference density, alongside a uniform rescaled functional bound and an actual column norm bound.
+
+The supplied full-fibre readout naturality is exactly an existing equation-predecessor premise. No phase, kernel, radius, source norm, or geometric weight is changed. The input b is any actual strip fibre map with the same original guarded recovery expression; the separate ordinary cutoff construction supplies such b and its uniform map bound. This draft does not assert a final inverse or close continuation-maps--breaking-sliced-inverse.
+
+Dependencies: same-Q phase patch75dd6beb347b5a1521b741558696a4b5b7335eef; reference phase column f618accb95a2909baa0b17c419577a08befce4af; accepted original translation7c949e8890e5cbcf7f8afd355ea41af5356cbedf; current production CompactPhase, PhaseColumnOperator and PhaseBound. The source-only checkpoint is kept in research paths so production imports and active blueprint status are unchanged.
