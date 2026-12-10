@@ -102,7 +102,12 @@ def certifiedReference_as_movingReference (hδ : 0 ≤ δ) :
     matrix := Fr.matrix
     matrix_eq := by
       intro q v
-      simpa only [sectionGaugePhysicalMap_reference] using Fr.matrix_eq q v
+      have hq := congrArg (fun f : C(Square, Target) ↦ f q)
+        (sectionGaugePhysicalMap_reference W forward 0 u.map)
+      exact (Fr.matrix_eq q v).trans
+        (congrArg (fun x : Target ↦
+          (mfderiv Model 𝓘(ℝ, Ambient) incl x : Fibre →L[ℝ] Ambient)
+            (Fr.frame q v : Fibre)) hq).symm
     matrix_smooth := Fr.matrix_smooth
   }
   let hLo₀ : ∀ c, sectionGaugePhysicalMap W forward 0 0 u.map
@@ -192,24 +197,33 @@ def certifiedReference_as_movingReference (hδ : 0 ≤ δ) :
     exact ⟨(hj₀ (stripParameter s)) ▸ h.1,h.2⟩
   · intro z hz
     simpa only [abs_zero,zero_add] using Q.clock_eq z hz
-  · change cobordismFixedBoundaryTracePlanes j₀ j₁ u.map Fr.frame h₀ h₁ =
-      cobordismFixedBoundaryTracePlanes j₀ j₁
-        (sectionGaugePhysicalMap W forward 0 0 u.map) Fr.frame hLo₀ hHi₀
-    simp only [sectionGaugePhysicalMap_reference]
-  · letI : NormedAddCommGroup (CobordismFixedBoundarySpatialJets Fibre Ambient) := by
+  · have hPlanes : ∀ (v : C(Square, Target)) (hv : v = u.map)
+        (lo : ∀ c, v (c,chordStart) ∈ range j₀)
+        (hi : ∀ c, v (c,chordFinish) ∈ range j₁),
+        planes = cobordismFixedBoundaryTracePlanes j₀ j₁ v Fr.frame lo hi := by
+      intro v hv
+      subst v
+      intro lo hi
+      rfl
+    exact hPlanes _ (sectionGaugePhysicalMap_reference W forward 0 u.map) hLo₀ hHi₀
+  · let _ : NormedAddCommGroup (CobordismFixedBoundarySpatialJets Fibre Ambient) := by
       unfold CobordismFixedBoundarySpatialJets
       infer_instance
     refine ⟨‖C.background‖,norm_nonneg _,?_⟩
     intro z hz
-    simpa only [sectionGaugePhysicalMap_reference,
-      cobordismFixedBoundary_physicalFeatures] using
-      certifiedReference_physicalFeature_firstJetBound C z hz
+    change ‖fderivWithin ℝ (cobordismFixedBoundary_physicalFeatures incl
+      (sectionGaugePhysicalMap W forward 0 0 u.map) Fr.matrix)
+        Floer.closedStrip z‖ ≤ ‖C.background‖
+    rw [sectionGaugePhysicalMap_reference]
+    exact certifiedReference_physicalFeature_firstJetBound C z hz
   · exact hCompact
   · exact Q.radius_le_compact
   · simpa only [sectionGaugePhysicalMap_reference] using Q.restrictedTube_map_zero
   · intro z ξ h0
-    simpa only [CertifiedReferenceReadout.restrictedTube,SpatialStripTube.shrink] using
-      C.centreFrame z ξ (ball_subset_ball Q.radius_le_original h0)
+    change ((C.S.tube_frame z 0
+        (ball_subset_ball Q.radius_le_original h0)).symm ξ : Fibre) =
+      (Fr.frame (stripParameter z.1, chordParameter z.2) ξ : Fibre)
+    exact C.centreFrame z ξ (ball_subset_ball Q.radius_le_original h0)
 
 @[simp] theorem certifiedReference_as_movingReference_planes (hδ : 0 ≤ δ) :
     (certifiedReference_as_movingReference W forward j₀ j₁ K₀ hj₀ u

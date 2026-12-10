@@ -5,6 +5,26 @@ Base source: `30dfdad5fc88cc08436c3f1e4a98f24134aad287`.
 Branch: `codex/identity-face-regularity-20261210-aa86`.
 
 
+## Current V11 dependent-proof transport repair checkpoint
+
+Run [48507908824](https://github.com/gexahedron/unit-vector-flows-lean/actions/runs/48507908824)
+tested source a14704f6 and finished with 64 dependency passes, a complete
+external boundary, twelve owned incremental passes, one ReferenceAdoption
+failure and two downstream blocks. No fresh cohort, Audit or runtime
+acceptance ran. The complete independently checked feedback is retained.
+
+The one-source candidate replaces the failing dependent simplifications
+with explicit pointwise congruence, map equality induction and direct
+original-feature/frame goals. The original literal data fields, complete
+compact-tube wrapper, all public statements and three rfl projection proofs
+remain unchanged. The local canonical norm uses the ordinary let required
+by the actual compiler style warning. No premise or resource setting changes.
+
+See v11-diagnostic-repairs.md and v11-reference-adoption-repair for the exact
+uncompiled candidate and actual failure. Scope remains 15/81/11/16. The
+original identity action and parameter-sections input remain Open. The next
+immutable source requires its own controlled compilation and full acceptance.
+
 ## Current V10 reference-constructor repair checkpoint
 
 Run [48499944792](https://github.com/gexahedron/unit-vector-flows-lean/actions/runs/48499944792)
