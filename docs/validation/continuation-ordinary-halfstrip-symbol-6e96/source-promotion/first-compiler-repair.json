@@ -1,0 +1,82 @@
+{
+  "original_source_commit": "bd272c1b68e4ce3b0ae6444f9331635835f8fbef",
+  "failed_run": 48657016859,
+  "failed_attempt": 1,
+  "incremental_log_sha256": "63890c8959b5a0cc0af4699587f7b616dbb22cb104038607032bc17ccb0f82dc",
+  "records": [
+    {
+      "path": "JainFirst/Pairwise/NativeContinuationPreglueReadoutUniformJets.lean",
+      "old_bytes": 15798,
+      "old_sha256": "5d3c8fea5d4273395d4b458f1d08c7355aec767d0fa6b9cd0b9a54cd5f31e8f4",
+      "new_bytes": 15984,
+      "new_sha256": "3eefb1120061f1a60ddd15544ea3a0161dd2ae5e3a303d15f474bd39369082c7",
+      "new_git_blob": "e0d9f23d2a970863dddec2678e14204bb6d342a3",
+      "changes": [
+        {
+          "kind": "qualify_original_Floer_closedStrip",
+          "occurrences": 31
+        }
+      ]
+    },
+    {
+      "path": "JainFirst/Floer/V4/PairExistence/SpatialTubeAmbientPairJet.lean",
+      "old_bytes": 10652,
+      "old_sha256": "048cabe0bfcdaa94d31df89f1f3c2299cbe9c1422ba98a1ae87227419970c229",
+      "new_bytes": 11140,
+      "new_sha256": "31e5a9dbdd7e2d43c0a9fbee16127b83da5302d3e9c5ab076785784f2ac32fd0",
+      "new_git_blob": "cb922c9afea983f92e92f78194bff8df8f1e99dd",
+      "changes": [
+        {
+          "kind": "qualify_original_Floer_openStrip",
+          "occurrences": 8
+        },
+        {
+          "before": "import all JainFirst.Native.BlockF2ClosedCore\n",
+          "after": "import all JainFirst.Native.BlockF2ClosedCore\nimport all JainFirst.Floer.V4.PairExistence.SpatialTubeFrameTransition\n",
+          "occurrences": 1
+        },
+        {
+          "before": "open scoped ContDiff Manifold\n",
+          "after": "open scoped ContDiff ENNReal Manifold\n",
+          "occurrences": 1
+        },
+        {
+          "before": "  have hArg : MDifferentiableAt 𝓘(ℝ, E) 𝓘(ℝ, Point × E)\n      (fun y : E ↦ (z + (shift, 0), y)) x :=\n    ((contDiff_const (c := z + (shift, 0))).prodMk contDiff_id).contMDiff.mdifferentiableAt\n      (by simp)\n",
+          "after": "  have hArgSmooth : ContDiff ℝ ∞ (fun y : E ↦ (z + (shift, 0), y)) :=\n    contDiff_const.prodMk contDiff_id\n  have hArg : MDifferentiableAt 𝓘(ℝ, E) 𝓘(ℝ, Point × E)\n      (fun y : E ↦ (z + (shift, 0), y)) x :=\n    hArgSmooth.contMDiff.mdifferentiableAt (by simp)\n",
+          "occurrences": 1
+        },
+        {
+          "before": "  have hArg : MDifferentiableAt 𝓘(ℝ, Point) 𝓘(ℝ, Point × E)\n      (fun q : Point ↦ (q, x)) (z + (shift, 0)) :=\n    (contDiff_id.prodMk (contDiff_const (c := x))).contMDiff.mdifferentiableAt (by simp)\n",
+          "after": "  have hArgSmooth : ContDiff ℝ ∞ (fun q : Point ↦ (q, x)) :=\n    contDiff_id.prodMk contDiff_const\n  have hArg : MDifferentiableAt 𝓘(ℝ, Point) 𝓘(ℝ, Point × E)\n      (fun q : Point ↦ (q, x)) (z + (shift, 0)) :=\n    hArgSmooth.contMDiff.mdifferentiableAt (by simp)\n",
+          "occurrences": 1
+        },
+        {
+          "before": "  let L := mfderiv I 𝓘(ℝ, W) i y\n",
+          "after": "  let L : E →L[ℝ] W := mfderiv I 𝓘(ℝ, W) i y\n",
+          "occurrences": 1
+        },
+        {
+          "before": "    ContinuousLinearMap.comp_apply, Prod.snd_add, add_zero]\n  change B (a + B.symm xs + J (b + B.symm xt - H₀)) =\n",
+          "after": "    ContinuousLinearMap.comp_apply, Prod.snd_add, add_zero]\n  dsimp only\n  simp only [add_zero]\n  change B (a + B.symm xs + J (b + B.symm xt - H₀)) =\n",
+          "occurrences": 1
+        },
+        {
+          "before": "  have hFirst := (hasFDerivAt_id p).fst\n",
+          "after": "  have hFirst : HasFDerivAt (fun q : E × E × E ↦ q.1)\n      (ContinuousLinearMap.fst ℝ E (E × E)) p := hasFDerivAt_fst\n  have hSecond : HasFDerivAt (fun q : E × E × E ↦ q.2)\n      (ContinuousLinearMap.snd ℝ E (E × E)) p := hasFDerivAt_snd\n",
+          "occurrences": 1
+        },
+        {
+          "before": "  have hD := (((hasFDerivAt_id p).snd.fst).add\n    (hG'.clm_apply (hasFDerivAt_id p).snd.snd)).add hF'\n",
+          "after": "  have hD := (hSecond.fst.add\n    (hG'.clm_apply hSecond.snd)).add hF'\n",
+          "occurrences": 1
+        }
+      ]
+    }
+  ],
+  "audit_source_unchanged": true,
+  "manifest_unchanged": true,
+  "parser_unchanged": true,
+  "original_twelve_root_scope_preserved": true,
+  "status": "uncompiled_actual_diagnostic_repair",
+  "qualification": "Actual original compiler diagnostics only; explicit Floer strip names restore the intended original domains. Private visibility, notation, smoothness-order and derivative annotations do not add hypotheses. Fresh full-scope compiler and independent review pending."
+}

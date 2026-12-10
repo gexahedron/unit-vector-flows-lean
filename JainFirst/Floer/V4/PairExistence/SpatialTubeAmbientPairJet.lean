@@ -5,6 +5,7 @@ public import JainFirst.Analysis.SpatialCoefficientFirstJet
 public import JainFirst.Floer.V4.PairExistence.SpatialTubeFrameTransition
 public import JainFirst.Floer.V4.PairExistence.SpatialStripFirstChainRule
 import all JainFirst.Native.BlockF2ClosedCore
+import all JainFirst.Floer.V4.PairExistence.SpatialTubeFrameTransition
 import all JainFirst.Floer.V4.Cards.GeneratorsFlow
 
 /-!
@@ -18,7 +19,7 @@ retained. No completed translation operator or isometry is constructed.
 @[expose] public noncomputable section
 
 open Filter Function Manifold Metric Set TauCeti Topology
-open scoped ContDiff Manifold
+open scoped ContDiff ENNReal Manifold
 
 namespace JainFirst.NativeInterface.V2.SpatialStripTube
 
@@ -50,10 +51,10 @@ def ambientShift (shift : ℝ) (p : Point × E) : W :=
 
 theorem contDiffAt_ambientShift
     (hi : ContMDiff I 𝓘(ℝ, W) ∞ i)
-    (shift : ℝ) {z : Point} (hz : z ∈ openStrip) {x : E}
+    (shift : ℝ) {z : Point} (hz : z ∈ Floer.openStrip) {x : E}
     (hx : x ∈ ball (0 : E) T.radius) :
     ContDiffAt ℝ ∞ (T.ambientShift i shift) (z, x) := by
-  have hz' : z + (shift, 0) ∈ openStrip := by
+  have hz' : z + (shift, 0) ∈ Floer.openStrip := by
     change (z + (shift, 0)).2 ∈ Ioo (0 : ℝ) 1
     simpa only [Prod.snd_add, add_zero] using hz
   have hArg : ContMDiffAt 𝓘(ℝ, Point × E) 𝓘(ℝ, Point × E) ∞
@@ -64,18 +65,19 @@ theorem contDiffAt_ambientShift
 
 theorem vertical_ambientShift
     (hi : ContMDiff I 𝓘(ℝ, W) ∞ i)
-    (shift : ℝ) {z : Point} (hz : z ∈ openStrip) {x : E}
+    (shift : ℝ) {z : Point} (hz : z ∈ Floer.openStrip) {x : E}
     (hx : x ∈ ball (0 : E) T.radius) (v : E) :
     vertical (T.ambientShift i shift) z x v =
       mfderiv I 𝓘(ℝ, W) i (T.tube (z + (shift, 0), x))
         ((T.tube_frame (z + (shift, 0)) x hx).symm v) := by
-  have hz' : z + (shift, 0) ∈ openStrip := by
+  have hz' : z + (shift, 0) ∈ Floer.openStrip := by
     change (z + (shift, 0)).2 ∈ Ioo (0 : ℝ) 1
     simpa only [Prod.snd_add, add_zero] using hz
+  have hArgSmooth : ContDiff ℝ ∞ (fun y : E ↦ (z + (shift, 0), y)) :=
+    contDiff_const.prodMk contDiff_id
   have hArg : MDifferentiableAt 𝓘(ℝ, E) 𝓘(ℝ, Point × E)
       (fun y : E ↦ (z + (shift, 0), y)) x :=
-    ((contDiff_const (c := z + (shift, 0))).prodMk contDiff_id).contMDiff.mdifferentiableAt
-      (by simp)
+    hArgSmooth.contMDiff.mdifferentiableAt (by simp)
   have hF : MDifferentiableAt 𝓘(ℝ, E) I
       (fun y : E ↦ T.tube (z + (shift, 0), y)) x :=
     ((T.tube_contMDiffAt_of_interior hz' hx).mdifferentiableAt (by simp)).comp x hArg
@@ -85,18 +87,20 @@ theorem vertical_ambientShift
 
 theorem horizontal_ambientShift
     (hi : ContMDiff I 𝓘(ℝ, W) ∞ i)
-    (shift : ℝ) {z : Point} (hz : z ∈ openStrip) {x : E}
+    (shift : ℝ) {z : Point} (hz : z ∈ Floer.openStrip) {x : E}
     (hx : x ∈ ball (0 : E) T.radius) (v : Point) :
     horizontal (T.ambientShift i shift) z x v =
       mfderiv I 𝓘(ℝ, W) i (T.tube (z + (shift, 0), x))
         (mfderiv 𝓘(ℝ, Point) I (fun q : Point ↦ T.tube (q, x))
           (z + (shift, 0)) v) := by
-  have hz' : z + (shift, 0) ∈ openStrip := by
+  have hz' : z + (shift, 0) ∈ Floer.openStrip := by
     change (z + (shift, 0)).2 ∈ Ioo (0 : ℝ) 1
     simpa only [Prod.snd_add, add_zero] using hz
+  have hArgSmooth : ContDiff ℝ ∞ (fun q : Point ↦ (q, x)) :=
+    contDiff_id.prodMk contDiff_const
   have hArg : MDifferentiableAt 𝓘(ℝ, Point) 𝓘(ℝ, Point × E)
       (fun q : Point ↦ (q, x)) (z + (shift, 0)) :=
-    (contDiff_id.prodMk (contDiff_const (c := x))).contMDiff.mdifferentiableAt (by simp)
+    hArgSmooth.contMDiff.mdifferentiableAt (by simp)
   have hF : MDifferentiableAt 𝓘(ℝ, Point) I
       (fun q : Point ↦ T.tube (q, x)) (z + (shift, 0)) :=
     ((T.tube_contMDiffAt_of_interior hz' hx).mdifferentiableAt (by simp)).comp
@@ -116,7 +120,7 @@ differential and original tube frame. -/
 theorem ambientShift_reader_frame
     (hi : ContMDiff I 𝓘(ℝ, W) ∞ i)
     (hiInj : ∀ y, Injective (mfderiv I 𝓘(ℝ, W) i y))
-    (shift : ℝ) {z : Point} (hz : z ∈ openStrip) {x : E}
+    (shift : ℝ) {z : Point} (hz : z ∈ Floer.openStrip) {x : E}
     (hx : x ∈ ball (0 : E) T.radius) (v : E) :
     cobordismFixedBoundary_smoothLeftInverse (vertical (T.ambientShift i shift) z x)
         (mfderiv I 𝓘(ℝ, W) i (T.tube (z + (shift, 0), x)) v) =
@@ -143,7 +147,7 @@ theorem tubeResidualH_ambientShift_eq_pair
       mfderiv I 𝓘(ℝ, W) i y (A.complexStructure.tangentEndomorphism (t, y) v))
     (hX : ∀ t y, X (t, i y) =
       mfderiv I 𝓘(ℝ, W) i y (chordVectorField A t y))
-    (shift : ℝ) {z : Point} (hz : z ∈ openStrip) (x xs xt : E)
+    (shift : ℝ) {z : Point} (hz : z ∈ Floer.openStrip) (x xs xt : E)
     (hx : x ∈ ball (0 : E) T.radius) :
     tubeResidualH Jt X (T.ambientShift i shift) z (x, xs, xt) =
       xs + T.pairPrincipalInFrame A (z + (shift, 0)) x xt +
@@ -151,7 +155,7 @@ theorem tubeResidualH_ambientShift_eq_pair
   let w := z + (shift, 0)
   let y := T.tube (w, x)
   let B := T.tube_frame w x hx
-  let L := mfderiv I 𝓘(ℝ, W) i y
+  let L : E →L[ℝ] W := mfderiv I 𝓘(ℝ, W) i y
   let a := mfderiv 𝓘(ℝ, Point) I (fun q : Point ↦ T.tube (q, x)) w (1, 0)
   let b := mfderiv 𝓘(ℝ, Point) I (fun q : Point ↦ T.tube (q, x)) w (0, 1)
   let H₀ := chordVectorField A z.2 y
@@ -176,6 +180,8 @@ theorem tubeResidualH_ambientShift_eq_pair
   rw [tubeResidualH, hAmbient, hRead]
   simp only [pairPrincipalInFrame, pairZerothResidualInFrame, dite_eq_left hx,
     ContinuousLinearMap.comp_apply, Prod.snd_add, add_zero]
+  dsimp only
+  simp only [add_zero]
   change B (a + B.symm xs + J (b + B.symm xt - H₀)) =
     xs + B (J (B.symm xt)) + B (a + J (b - H₀))
   simp only [map_add, map_sub, ContinuousLinearEquiv.apply_symm_apply]
@@ -206,11 +212,14 @@ theorem fderiv_coefficientJetResidual
     fderiv ℝ (coefficientJetResidual G F q) (x, xs, xt) j =
       spatialCoefficientFirstJet G F q x xt j := by
   let p : E × E × E := (x, xs, xt)
-  have hFirst := (hasFDerivAt_id p).fst
+  have hFirst : HasFDerivAt (fun q : E × E × E ↦ q.1)
+      (ContinuousLinearMap.fst ℝ E (E × E)) p := hasFDerivAt_fst
+  have hSecond : HasFDerivAt (fun q : E × E × E ↦ q.2)
+      (ContinuousLinearMap.snd ℝ E (E × E)) p := hasFDerivAt_snd
   have hG' := hG.hasFDerivAt.comp p ((hasFDerivAt_const q p).prodMk hFirst)
   have hF' := hF.hasFDerivAt.comp p hFirst
-  have hD := (((hasFDerivAt_id p).snd.fst).add
-    (hG'.clm_apply (hasFDerivAt_id p).snd.snd)).add hF'
+  have hD := (hSecond.fst.add
+    (hG'.clm_apply hSecond.snd)).add hF'
   change HasFDerivAt (coefficientJetResidual G F q) _ p at hD
   rw [hD.fderiv]
   simp only [spatialCoefficientFirstJet, p, add_apply, ContinuousLinearMap.comp_apply,

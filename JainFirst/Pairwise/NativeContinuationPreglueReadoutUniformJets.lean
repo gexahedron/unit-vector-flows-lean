@@ -59,11 +59,11 @@ private theorem exists_uniform_compactReader_firstJet
     (Φ : Z → V) {K U : Set Z} (hK : IsCompact K) (hU : IsOpen U)
     (hKU : K ⊆ U) (hΦ : ContDiffOn ℝ ∞ Φ U) (D : ℝ) :
     ∃ B ≥ (0 : ℝ), ∀ (q : Point → Z),
-      ContDiffOn ℝ ∞ q closedStrip → MapsTo q closedStrip K →
-      (∀ z ∈ closedStrip, ‖fderivWithin ℝ q closedStrip z‖ ≤ D) →
-      ContDiffOn ℝ ∞ (Φ ∘ q) closedStrip ∧
-        ∀ z ∈ closedStrip, ‖Φ (q z)‖ ≤ B ∧
-          ‖fderivWithin ℝ (Φ ∘ q) closedStrip z‖ ≤ B := by
+      ContDiffOn ℝ ∞ q Floer.closedStrip → MapsTo q Floer.closedStrip K →
+      (∀ z ∈ Floer.closedStrip, ‖fderivWithin ℝ q Floer.closedStrip z‖ ≤ D) →
+      ContDiffOn ℝ ∞ (Φ ∘ q) Floer.closedStrip ∧
+        ∀ z ∈ Floer.closedStrip, ‖Φ (q z)‖ ≤ B ∧
+          ‖fderivWithin ℝ (Φ ∘ q) Floer.closedStrip z‖ ≤ B := by
   obtain ⟨BV, hBV⟩ := hK.exists_bound_of_continuousOn (hΦ.continuousOn.mono hKU)
   obtain ⟨BD, hBD⟩ := hK.exists_bound_of_continuousOn
     ((hΦ.continuousOn_fderiv_of_isOpen hU (by simp)).mono hKU)
@@ -151,15 +151,15 @@ theorem exists_uniform_preglue_component_readout_bounds
     ∃ B ≥ (0 : ℝ), ∀ (centre : C(Square, M))
       (W : FramedSectionAt K δ lower upper lowerBrane upperBrane input output A centre)
       (shift : ℝ),
-      ContDiffOn ℝ ∞ (componentToPreglueReadout A g.toChartReadoutGeometry W x shift) closedStrip ∧
-      ContDiffOn ℝ ∞ (preglueToComponentReadout A g.toChartReadoutGeometry W x shift) closedStrip ∧
-      ∀ z ∈ closedStrip,
+      ContDiffOn ℝ ∞ (componentToPreglueReadout A g.toChartReadoutGeometry W x shift) Floer.closedStrip ∧
+      ContDiffOn ℝ ∞ (preglueToComponentReadout A g.toChartReadoutGeometry W x shift) Floer.closedStrip ∧
+      ∀ z ∈ Floer.closedStrip,
         ‖componentToPreglueReadout A g.toChartReadoutGeometry W x shift z‖ ≤ B ∧
         ‖fderivWithin ℝ (componentToPreglueReadout A g.toChartReadoutGeometry W x shift)
-          closedStrip z‖ ≤ B ∧
+          Floer.closedStrip z‖ ≤ B ∧
         ‖preglueToComponentReadout A g.toChartReadoutGeometry W x shift z‖ ≤ B ∧
         ‖fderivWithin ℝ (preglueToComponentReadout A g.toChartReadoutGeometry W x shift)
-          closedStrip z‖ ≤ B := by
+          Floer.closedStrip z‖ ≤ B := by
   obtain ⟨L, hL, hInjL, hRangeL⟩ := g.exists_compact_domain
   obtain ⟨Cχ, hCχ0, hCχ⟩ := g.toChartReadoutGeometry.feature_firstJet_bound
   obtain ⟨Mphys, _, hMphys⟩ := g.readout_firstJet_bound
@@ -213,34 +213,34 @@ theorem exists_uniform_preglue_component_readout_bounds
   refine ⟨max B₀ B₁, hB₀.trans (le_max_left _ _), fun centre W shift ↦ ?_⟩
   let q₁ (z : Point) := (stripMap g.feature z, C.tube.fullBoundedValue x z)
   let q (z : Point) := (stripMap W.features z, q₁ (z + (shift, 0)))
-  have hShift (z : Point) (hz : z ∈ closedStrip) : z + (shift, 0) ∈ closedStrip := by
+  have hShift (z : Point) (hz : z ∈ Floer.closedStrip) : z + (shift, 0) ∈ Floer.closedStrip := by
     change (z + (shift, 0)).2 ∈ Icc (0 : ℝ) 1
     rw [Prod.snd_add, add_zero]
     exact hz
-  have hq₁ : ContDiffOn ℝ ∞ q₁ closedStrip :=
+  have hq₁ : ContDiffOn ℝ ∞ q₁ Floer.closedStrip :=
     g.toChartReadoutGeometry.feature_smooth.prodMk g.coordinate_smooth
-  have hqShift : ContDiffOn ℝ ∞ (fun z ↦ q₁ (z + (shift, 0))) closedStrip :=
+  have hqShift : ContDiffOn ℝ ∞ (fun z ↦ q₁ (z + (shift, 0))) Floer.closedStrip :=
     hq₁.comp (contDiff_id.add contDiff_const).contDiffOn hShift
-  have hq : ContDiffOn ℝ ∞ q closedStrip := W.features_smooth.prodMk hqShift
-  have hRange : MapsTo q closedStrip (A.featureSet ×ˢ L) := fun z hz ↦
+  have hq : ContDiffOn ℝ ∞ q Floer.closedStrip := W.features_smooth.prodMk hqShift
+  have hRange : MapsTo q Floer.closedStrip (A.featureSet ×ˢ L) := fun z hz ↦
     ⟨W.features_mem (stripParameter z.1, chordParameter z.2), hRangeL (hShift z hz)⟩
-  have hDq₁ (z : Point) (hz : z ∈ closedStrip) :
-      ‖fderivWithin ℝ q₁ closedStrip z‖ ≤ max Cχ Cξ := by
+  have hDq₁ (z : Point) (hz : z ∈ Floer.closedStrip) :
+      ‖fderivWithin ℝ q₁ Floer.closedStrip z‖ ≤ max Cχ Cξ := by
     have hχD := (g.toChartReadoutGeometry.feature_smooth.differentiableOn (by simp) z hz).hasFDerivWithinAt
     have hξD := (g.coordinate_smooth.differentiableOn (by simp) z hz).hasFDerivWithinAt
     have hqD := (hχD.prodMk hξD).fderivWithin (uniqueDiffOn_closedStrip z hz)
-    change fderivWithin ℝ q₁ closedStrip z = _ at hqD
+    change fderivWithin ℝ q₁ Floer.closedStrip z = _ at hqD
     rw [hqD, ContinuousLinearMap.opNorm_prod]
     exact max_le_max (hCχ z hz) (hCξ z hz)
-  have hDq (z : Point) (hz : z ∈ closedStrip) :
-      ‖fderivWithin ℝ q closedStrip z‖ ≤ D := by
-    have hShiftD : fderivWithin ℝ (fun w ↦ q₁ (w + (shift, 0))) closedStrip z =
-        fderivWithin ℝ q₁ closedStrip (z + (shift, 0)) := by
+  have hDq (z : Point) (hz : z ∈ Floer.closedStrip) :
+      ‖fderivWithin ℝ q Floer.closedStrip z‖ ≤ D := by
+    have hShiftD : fderivWithin ℝ (fun w ↦ q₁ (w + (shift, 0))) Floer.closedStrip z =
+        fderivWithin ℝ q₁ Floer.closedStrip (z + (shift, 0)) := by
       rw [fderivWithin_comp_add_right, JainFirst.Native.StripAnalysis.closedStrip_vadd]
     have hPreD := (W.features_smooth.differentiableOn (by simp) z hz).hasFDerivWithinAt
     have hCompD := (hqShift.differentiableOn (by simp) z hz).hasFDerivWithinAt
     have hqD := (hPreD.prodMk hCompD).fderivWithin (uniqueDiffOn_closedStrip z hz)
-    change fderivWithin ℝ q closedStrip z = _ at hqD
+    change fderivWithin ℝ q Floer.closedStrip z = _ at hqD
     rw [hqD, ContinuousLinearMap.opNorm_prod, hShiftD]
     exact max_le_max (W.features_deriv_le hz) (hDq₁ _ (hShift z hz))
   obtain ⟨hSmooth₀, hSize₀⟩ := hBound₀ q hq hRange hDq
@@ -263,13 +263,13 @@ theorem exists_uniform_preglue_component_bounds_atNativeSolution
     ∃ B ≥ (0 : ℝ), ∀ (centre : C(Square, M))
       (W : FramedSectionAt K δ lower upper lowerBrane upperBrane input output A centre)
       (shift : ℝ),
-      ContDiffOn ℝ ∞ (componentToPreglueReadout A g W x shift) closedStrip ∧
-      ContDiffOn ℝ ∞ (preglueToComponentReadout A g W x shift) closedStrip ∧
-      ∀ z ∈ closedStrip,
+      ContDiffOn ℝ ∞ (componentToPreglueReadout A g W x shift) Floer.closedStrip ∧
+      ContDiffOn ℝ ∞ (preglueToComponentReadout A g W x shift) Floer.closedStrip ∧
+      ∀ z ∈ Floer.closedStrip,
         ‖componentToPreglueReadout A g W x shift z‖ ≤ B ∧
-        ‖fderivWithin ℝ (componentToPreglueReadout A g W x shift) closedStrip z‖ ≤ B ∧
+        ‖fderivWithin ℝ (componentToPreglueReadout A g W x shift) Floer.closedStrip z‖ ≤ B ∧
         ‖preglueToComponentReadout A g W x shift z‖ ≤ B ∧
-        ‖fderivWithin ℝ (preglueToComponentReadout A g W x shift) closedStrip z‖ ≤ B :=
+        ‖fderivWithin ℝ (preglueToComponentReadout A g W x shift) Floer.closedStrip z‖ ≤ B :=
   exists_uniform_preglue_component_readout_bounds A (g.atNativeSolution hx v hMap hEnd)
 
 end JainFirst.Pairwise.NativeSelectedContinuationReadoutDraft
