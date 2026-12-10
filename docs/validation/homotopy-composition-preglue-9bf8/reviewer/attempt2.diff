@@ -1,0 +1,136 @@
+--- a/collect.py
++++ b/collect.py
+@@ -129,7 +129,8 @@
+     target = configuration["target"]
+     extract.require(target["repository"] == extract.REPO and
+                     target["workflow_path"] == ".github/workflows/lean-ci.yml" and
+-                    target["head_branch"] == extract.BRANCH and target["attempt"] == 1 and
++                    target["head_branch"] == extract.BRANCH and target["attempt"] == 2 and
++                    isinstance(target["job_id"], int) and
+                     isinstance(target["run_id"], int) and
+                     re.fullmatch(r"[0-9a-f]{40}", target["head_sha"]),
+                     "Unexpected original standard-run scope")
+@@ -164,7 +165,8 @@
+     extract.require(jobs["total_count"] == 1 and len(jobs["jobs"]) == 1,
+                     "Expected the single original standard Lean job")
+     job = jobs["jobs"][0]
+-    extract.require(job["name"] == "lean" and job["run_id"] == target["run_id"] and
++    extract.require(job["id"] == target["job_id"] and job["name"] == "lean" and
++                    job["run_id"] == target["run_id"] and
+                     job["status"] == "completed", "Unexpected original Lean job")
+     write_json(inputs / "job.json", job)
+     download_public_url(github.signed_location(
+@@ -209,7 +211,8 @@
+                     "--job-log", str(inputs / "job.log"), "--run-json", str(inputs / "run.json"),
+                     "--artifact-json", str(inputs / "artifact.json"),
+                     "--commit-json", str(inputs / "commit.json"),
+-                    "--expected-head", target["head_sha"], "--output", str(output),
++                    "--expected-head", target["head_sha"],
++                    "--expected-attempt", str(target["attempt"]), "--output", str(output),
+                     "--max-save-mib", "96", "--include-owned-outputs"]
+         extract.main()
+     finally:
+--- a/extract_hosted_evidence.py
++++ b/extract_hosted_evidence.py
+@@ -245,17 +245,20 @@
+     for name in ("url-file", "job-log", "run-json", "artifact-json", "commit-json", "output"):
+         parser.add_argument("--" + name, type=Path, required=True)
+     parser.add_argument("--expected-head", required=True)
++    parser.add_argument("--expected-attempt", type=int, required=True)
+     parser.add_argument("--max-save-mib", type=int, default=64)
+     parser.add_argument("--include-owned-outputs", action="store_true")
+     args = parser.parse_args()
+     require(not args.output.exists(), "Use a new empty extraction destination")
+     require(args.max_save_mib > 0, "Disk budget must be positive")
++    require(args.expected_attempt > 0, "Expected attempt must be positive")
+     require(re.fullmatch(r"[0-9a-f]{40}", args.expected_head), "Expected head must be exact")
+     input_bytes = {name: read_input(getattr(args, name)) for name in
+                    ("job_log", "run_json", "artifact_json", "commit_json")}
+     run, artifact, commit = (json.loads(input_bytes[name]) for name in
+                              ("run_json", "artifact_json", "commit_json"))
+     source, pack, zip_digest = log_facts(input_bytes["job_log"].decode("utf-8"))
++    require(run["run_attempt"] == args.expected_attempt, "Unexpected source run attempt")
+     require(run["repository"]["full_name"] == REPO and
+             run["head_repository"]["full_name"] == REPO and
+             run["path"] == ".github/workflows/lean-ci.yml" and run["event"] == "pull_request" and
+--- a/test_extract_hosted_evidence.py
++++ b/test_extract_hosted_evidence.py
+@@ -56,7 +56,7 @@
+         cls.server.server_close()
+         cls.thread.join()
+ 
+-    def fixture(self, root, bad_member=False, bad_digest=False):
++    def fixture(self, root, bad_member=False, bad_digest=False, attempt=2):
+         head, merge = "b" * 40, "c" * 40
+         plan = {"source_commit": merge, "roots": sorted(extractor.MODULES),
+                 "audits": [extractor.PREFIX + "Audit"],
+@@ -83,7 +83,7 @@
+         metadata = {
+             "source_commit": merge, "identity": identity, "files_sha256": inventory,
+             "producer": {"GITHUB_REPOSITORY": extractor.REPO, "GITHUB_RUN_ID": "7",
+-                         "GITHUB_RUN_ATTEMPT": "1", "GITHUB_SHA": merge,
++                         "GITHUB_RUN_ATTEMPT": str(attempt), "GITHUB_SHA": merge,
+                          "GITHUB_EVENT_NAME": "pull_request"}}
+         buffer = io.BytesIO()
+         with tarfile.open(fileobj=buffer, mode="w:gz") as archive:
+@@ -104,8 +104,8 @@
+                "head_repository": {"full_name": extractor.REPO},
+                "path": ".github/workflows/lean-ci.yml", "event": "pull_request",
+                "head_branch": extractor.BRANCH, "head_sha": head, "status": "completed",
+-               "id": 7, "run_attempt": 1}
+-        artifact = {"workflow_run": {"id": 7, "head_sha": head}, "expired": False, "name": "lean-checkpoint-1",
++               "id": 7, "run_attempt": attempt}
++        artifact = {"workflow_run": {"id": 7, "head_sha": head}, "expired": False, "name": f"lean-checkpoint-{attempt}",
+                     "digest": "sha256:" + zip_digest, "id": 8, "size_in_bytes": len(payload)}
+         commit = {"sha": merge, "parents": [{"sha": "a" * 40}, {"sha": head}]}
+         for name, value in (("run", run), ("artifact", artifact), ("commit", commit)):
+@@ -122,7 +122,7 @@
+         return ["extractor", "--url-file", str(root / "url"), "--job-log", str(root / "job.log"),
+                 "--run-json", str(root / "run.json"), "--artifact-json", str(root / "artifact.json"),
+                 "--commit-json", str(root / "commit.json"), "--expected-head", head,
+-                "--output", str(root / "selected"), "--include-owned-outputs"]
++                "--expected-attempt", str(attempt), "--output", str(root / "selected"), "--include-owned-outputs"]
+ 
+     def invoke(self, arguments):
+         original = extractor.HTTPRangeReader
+@@ -147,6 +147,17 @@
+             self.assertFalse(evidence["artifact_zip_digest_recomputed"])
+             self.assertLess(evidence["saved_bytes"], 100000)
+ 
++    def test_rejects_another_attempt_before_download(self):
++        with tempfile.TemporaryDirectory() as directory:
++            root = Path(directory)
++            arguments = self.fixture(root, attempt=1)
++            arguments[arguments.index("--expected-attempt") + 1] = "2"
++            with patch.object(extractor, "HTTPRangeReader") as reader:
++                with self.assertRaisesRegex(ValueError, "Unexpected source run attempt"):
++                    self.invoke(arguments)
++                reader.assert_not_called()
++            self.assertFalse((root / "selected").exists())
++
+     def test_rejects_retained_member_inventory_mismatch(self):
+         with tempfile.TemporaryDirectory() as directory:
+             root = Path(directory)
+--- a/config.json
++++ b/config.json
+@@ -6,14 +6,15 @@
+     "repository": "gexahedron/unit-vector-flows-lean",
+     "workflow_path": ".github/workflows/lean-ci.yml",
+     "run_id": 48531261156,
+-    "attempt": 1,
++    "attempt": 2,
+     "head_branch": "codex/continuation-composition-preglue-20261210-9bf8",
+-    "head_sha": "63059797f4d0c3bce619ba41c3ae927948f96889"
++    "head_sha": "63059797f4d0c3bce619ba41c3ae927948f96889",
++    "job_id": 149123618310
+   },
+   "pinned_files": {
+-    "tools/lean/composition_preglue_evidence_9bf8/extract_hosted_evidence.py": "51d998427548c27aa23b281997b425d8e531c11755a75cfd82508af803ef1202",
+-    "tools/lean/composition_preglue_evidence_9bf8/test_extract_hosted_evidence.py": "9cea3ca68e6db6feb9d3b2bb1066769d5818d547579d451b7376b2b88207077b",
+-    "tools/lean/composition_preglue_evidence_9bf8/collect.py": "7b063d8625e61570cbcbaaf43f3c0c5749e759b0936d2b7c612d8313eba5c32f",
++    "tools/lean/composition_preglue_evidence_9bf8/extract_hosted_evidence.py": "5d7fb68951cdb8365b648b72e600d367b6bfd65ffb64c615e0364c6a25f3379e",
++    "tools/lean/composition_preglue_evidence_9bf8/test_extract_hosted_evidence.py": "98851320028d10fe9c4fe286686d7a4c736007a6bcbdb9e05fc469dea2e70999",
++    "tools/lean/composition_preglue_evidence_9bf8/collect.py": "1b2bf85fb417d7ab9cbabcd373eb390c6c351e8537e00d6a3f2c3dd40d972179",
+     ".github/workflows/composition-preglue-evidence-9bf8.yml": "8585a8e3d932211477aee121864fb6cd620a27c3f831dcec369d8cb31650d0d6"
+   },
+   "standard_controls": {

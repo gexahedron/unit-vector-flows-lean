@@ -1,0 +1,65 @@
+{
+  "schema": "composition-preglue-attempt2-independent-transport-review/v1",
+  "scope": "Source/configuration and live metadata review only; no completed transport or compiler/audit acceptance",
+  "baseline_operational_commit": "70891fa0dacaf2fe5bfad71a32708a9dddd6396c",
+  "reviewed_blobs": {
+    "collector": "4507185214f0bff0f537d3f13fe59caeb4cad696",
+    "extractor": "2d7cdddc386ad5b942d95576f7136b588dba82ea",
+    "tests": "04ed6e2631a841f250fcc13fd64a8998ab432c1b",
+    "configuration": "1242f5b4a7f27a4e8b87599f55b6e0f2bbf06482",
+    "exact_diff": "2ff3e44b69419bd5bd2d0b6a77cf0875cbf4667e",
+    "test_receipt": "9cd6744826d3e61256e9bdbcc2a00d40be62cb68"
+  },
+  "independent_exact_diff_and_hash_checks": [
+    {
+      "file": "collect.py",
+      "exactPatchMatches": true,
+      "sha256": "1b2bf85fb417d7ab9cbabcd373eb390c6c351e8537e00d6a3f2c3dd40d972179"
+    },
+    {
+      "file": "extract_hosted_evidence.py",
+      "exactPatchMatches": true,
+      "sha256": "5d7fb68951cdb8365b648b72e600d367b6bfd65ffb64c615e0364c6a25f3379e"
+    },
+    {
+      "file": "test_extract_hosted_evidence.py",
+      "exactPatchMatches": true,
+      "sha256": "98851320028d10fe9c4fe286686d7a4c736007a6bcbdb9e05fc469dea2e70999"
+    },
+    {
+      "file": "config.json",
+      "exactPatchMatches": true,
+      "sha256": "6bab48c18bcd629e43acf09eab6512e87eba479d1691a352827cb499d6eea552"
+    }
+  ],
+  "findings": [
+    "Exactly the reviewed narrow diff reconstructs all four new files.",
+    "Collector checks exact attempt2 and original job149123618310.",
+    "Extractor's positive expected-attempt argument is required and matched before network reading or output creation.",
+    "Existing full-inner-digest, member inventory, source/head/repo/workflow/artifact bindings, quotas and read-only permissions are unchanged.",
+    "All four own-control SHA256 pins recompute correctly; all three standard-control pins remain unchanged for actual source630.",
+    "The four-test source/receipt includes the focused prior-attempt rejection without removing the three previous integrity tests. This reviewer did not repeat the test execution."
+  ],
+  "live_run_metadata": {
+    "id": 48531261156,
+    "attempt": 2,
+    "head_sha": "63059797f4d0c3bce619ba41c3ae927948f96889",
+    "head_branch": "codex/continuation-composition-preglue-20261210-9bf8",
+    "workflow_path": ".github/workflows/lean-ci.yml",
+    "event": "pull_request",
+    "status": "queued",
+    "conclusion": null,
+    "repository": "gexahedron/unit-vector-flows-lean",
+    "head_repository": "gexahedron/unit-vector-flows-lean"
+  },
+  "live_latest_job_readback": [
+    {
+      "id": 149123618310,
+      "name": "lean",
+      "run_id": 48531261156,
+      "status": "queued",
+      "conclusion": null
+    }
+  ],
+  "remaining": "Keep attempt1's interrupted transcript separately. Transport can only provide evidence; complete current standard/fresh/Audit and independent actual-contract/evidence acceptance are still required before status promotion."
+}

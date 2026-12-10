@@ -129,7 +129,8 @@ def main():
     target = configuration["target"]
     extract.require(target["repository"] == extract.REPO and
                     target["workflow_path"] == ".github/workflows/lean-ci.yml" and
-                    target["head_branch"] == extract.BRANCH and target["attempt"] == 1 and
+                    target["head_branch"] == extract.BRANCH and target["attempt"] == 2 and
+                    isinstance(target["job_id"], int) and
                     isinstance(target["run_id"], int) and
                     re.fullmatch(r"[0-9a-f]{40}", target["head_sha"]),
                     "Unexpected original standard-run scope")
@@ -164,7 +165,8 @@ def main():
     extract.require(jobs["total_count"] == 1 and len(jobs["jobs"]) == 1,
                     "Expected the single original standard Lean job")
     job = jobs["jobs"][0]
-    extract.require(job["name"] == "lean" and job["run_id"] == target["run_id"] and
+    extract.require(job["id"] == target["job_id"] and job["name"] == "lean" and
+                    job["run_id"] == target["run_id"] and
                     job["status"] == "completed", "Unexpected original Lean job")
     write_json(inputs / "job.json", job)
     download_public_url(github.signed_location(
@@ -209,7 +211,8 @@ def main():
                     "--job-log", str(inputs / "job.log"), "--run-json", str(inputs / "run.json"),
                     "--artifact-json", str(inputs / "artifact.json"),
                     "--commit-json", str(inputs / "commit.json"),
-                    "--expected-head", target["head_sha"], "--output", str(output),
+                    "--expected-head", target["head_sha"],
+                    "--expected-attempt", str(target["attempt"]), "--output", str(output),
                     "--max-save-mib", "96", "--include-owned-outputs"]
         extract.main()
     finally:

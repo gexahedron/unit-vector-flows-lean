@@ -56,7 +56,7 @@ class TransportTests(unittest.TestCase):
         cls.server.server_close()
         cls.thread.join()
 
-    def fixture(self, root, bad_member=False, bad_digest=False):
+    def fixture(self, root, bad_member=False, bad_digest=False, attempt=2):
         head, merge = "b" * 40, "c" * 40
         plan = {"source_commit": merge, "roots": sorted(extractor.MODULES),
                 "audits": [extractor.PREFIX + "Audit"],
@@ -83,7 +83,7 @@ class TransportTests(unittest.TestCase):
         metadata = {
             "source_commit": merge, "identity": identity, "files_sha256": inventory,
             "producer": {"GITHUB_REPOSITORY": extractor.REPO, "GITHUB_RUN_ID": "7",
-                         "GITHUB_RUN_ATTEMPT": "1", "GITHUB_SHA": merge,
+                         "GITHUB_RUN_ATTEMPT": str(attempt), "GITHUB_SHA": merge,
                          "GITHUB_EVENT_NAME": "pull_request"}}
         buffer = io.BytesIO()
         with tarfile.open(fileobj=buffer, mode="w:gz") as archive:
@@ -104,8 +104,8 @@ class TransportTests(unittest.TestCase):
                "head_repository": {"full_name": extractor.REPO},
                "path": ".github/workflows/lean-ci.yml", "event": "pull_request",
                "head_branch": extractor.BRANCH, "head_sha": head, "status": "completed",
-               "id": 7, "run_attempt": 1}
-        artifact = {"workflow_run": {"id": 7, "head_sha": head}, "expired": False, "name": "lean-checkpoint-1",
+               "id": 7, "run_attempt": attempt}
+        artifact = {"workflow_run": {"id": 7, "head_sha": head}, "expired": False, "name": f"lean-checkpoint-{attempt}",
                     "digest": "sha256:" + zip_digest, "id": 8, "size_in_bytes": len(payload)}
         commit = {"sha": merge, "parents": [{"sha": "a" * 40}, {"sha": head}]}
         for name, value in (("run", run), ("artifact", artifact), ("commit", commit)):
@@ -122,7 +122,7 @@ class TransportTests(unittest.TestCase):
         return ["extractor", "--url-file", str(root / "url"), "--job-log", str(root / "job.log"),
                 "--run-json", str(root / "run.json"), "--artifact-json", str(root / "artifact.json"),
                 "--commit-json", str(root / "commit.json"), "--expected-head", head,
-                "--output", str(root / "selected"), "--include-owned-outputs"]
+                "--expected-attempt", str(attempt), "--output", str(root / "selected"), "--include-owned-outputs"]
 
     def invoke(self, arguments):
         original = extractor.HTTPRangeReader
@@ -146,6 +146,17 @@ class TransportTests(unittest.TestCase):
             self.assertTrue(evidence["complete_checkpoint_digest_authenticated"])
             self.assertFalse(evidence["artifact_zip_digest_recomputed"])
             self.assertLess(evidence["saved_bytes"], 100000)
+
+    def test_rejects_another_attempt_before_download(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            arguments = self.fixture(root, attempt=1)
+            arguments[arguments.index("--expected-attempt") + 1] = "2"
+            with patch.object(extractor, "HTTPRangeReader") as reader:
+                with self.assertRaisesRegex(ValueError, "Unexpected source run attempt"):
+                    self.invoke(arguments)
+                reader.assert_not_called()
+            self.assertFalse((root / "selected").exists())
 
     def test_rejects_retained_member_inventory_mismatch(self):
         with tempfile.TemporaryDirectory() as directory:

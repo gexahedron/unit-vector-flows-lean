@@ -1,0 +1,70 @@
+{
+  "schema": "composition-preglue-evidence-attempt-binding-review/v1",
+  "baseOperationalCommit": "70891fa0dacaf2fe5bfad71a32708a9dddd6396c",
+  "target": {
+    "runId": 48531261156,
+    "attempt": 2,
+    "jobId": 149123618310,
+    "head": "63059797f4d0c3bce619ba41c3ae927948f96889"
+  },
+  "scope": "Transport only. No collector launch, ref mutation, standard-control change, Lean check, or mathematical acceptance.",
+  "changes": [
+    "Collector requires exact attempt 2 and the configured original job ID.",
+    "Extractor requires an explicit positive expected attempt and checks it before any download/output.",
+    "Existing archive-integrity tests use attempt 2; one focused test rejects an attempt-1 packet before download.",
+    "Only the three changed helper hashes and exact attempt/job target change in configuration."
+  ],
+  "sources": {
+    "collect.py": {
+      "sha256": "1b2bf85fb417d7ab9cbabcd373eb390c6c351e8537e00d6a3f2c3dd40d972179",
+      "blob": "4507185214f0bff0f537d3f13fe59caeb4cad696"
+    },
+    "extract_hosted_evidence.py": {
+      "sha256": "5d7fb68951cdb8365b648b72e600d367b6bfd65ffb64c615e0364c6a25f3379e",
+      "blob": "2d7cdddc386ad5b942d95576f7136b588dba82ea"
+    },
+    "test_extract_hosted_evidence.py": {
+      "sha256": "98851320028d10fe9c4fe286686d7a4c736007a6bcbdb9e05fc469dea2e70999",
+      "blob": "04ed6e2631a841f250fcc13fd64a8998ab432c1b"
+    },
+    "config.json": {
+      "sha256": "6bab48c18bcd629e43acf09eab6512e87eba479d1691a352827cb499d6eea552",
+      "blob": "1242f5b4a7f27a4e8b87599f55b6e0f2bbf06482"
+    }
+  },
+  "tests": {
+    "command": [
+      "python3",
+      "/tmp/jain-9bf8-evidence-attempt2/test_extract_hosted_evidence.py"
+    ],
+    "exitCode": 0,
+    "count": 4,
+    "reportedSeconds": 0.886,
+    "names": [
+      "test_rejects_another_attempt_before_download",
+      "test_rejects_complete_checkpoint_digest_mismatch",
+      "test_rejects_retained_member_inventory_mismatch",
+      "test_selects_receipts_and_owned_outputs_only"
+    ],
+    "observedResult": "All four tests passed in the local tool execution; no external network or Lean/cache mutation."
+  },
+  "syntaxCheck": {
+    "method": "py_compile.compile(..., doraise=True)",
+    "files": [
+      "collect.py",
+      "extract_hosted_evidence.py",
+      "test_extract_hosted_evidence.py"
+    ],
+    "result": "passed"
+  },
+  "unchangedWorkflow": {
+    "blob": "906d85ccbfe677fd9e2a13fe929afe64cb8b4a78",
+    "sha256": "8585a8e3d932211477aee121864fb6cd620a27c3f831dcec369d8cb31650d0d6"
+  },
+  "unchangedStandardControls": {
+    "tools/lean/ci.py": "8acf5bb0d143e712ac10061b4020c562c4ace0e749f4c41df753af29580335be",
+    "tools/lean/lean_gate.py": "83bc9b2addcfe870bc211e0727cc0b376c7d6cdfa4e7a26ea908e1b41579bd3e",
+    ".github/workflows/lean-ci.yml": "1542a6e5d6c66604f68164a226d06d3a0d37bf5fd19b044fd85ef8c7edf7f27d"
+  },
+  "interruptedAttempt1": "Preserve separately; the runner shutdown provided no completed exhaustive audit or fresh-check acceptance."
+}

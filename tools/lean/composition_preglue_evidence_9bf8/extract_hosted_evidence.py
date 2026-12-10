@@ -245,17 +245,20 @@ def main():
     for name in ("url-file", "job-log", "run-json", "artifact-json", "commit-json", "output"):
         parser.add_argument("--" + name, type=Path, required=True)
     parser.add_argument("--expected-head", required=True)
+    parser.add_argument("--expected-attempt", type=int, required=True)
     parser.add_argument("--max-save-mib", type=int, default=64)
     parser.add_argument("--include-owned-outputs", action="store_true")
     args = parser.parse_args()
     require(not args.output.exists(), "Use a new empty extraction destination")
     require(args.max_save_mib > 0, "Disk budget must be positive")
+    require(args.expected_attempt > 0, "Expected attempt must be positive")
     require(re.fullmatch(r"[0-9a-f]{40}", args.expected_head), "Expected head must be exact")
     input_bytes = {name: read_input(getattr(args, name)) for name in
                    ("job_log", "run_json", "artifact_json", "commit_json")}
     run, artifact, commit = (json.loads(input_bytes[name]) for name in
                              ("run_json", "artifact_json", "commit_json"))
     source, pack, zip_digest = log_facts(input_bytes["job_log"].decode("utf-8"))
+    require(run["run_attempt"] == args.expected_attempt, "Unexpected source run attempt")
     require(run["repository"]["full_name"] == REPO and
             run["head_repository"]["full_name"] == REPO and
             run["path"] == ".github/workflows/lean-ci.yml" and run["event"] == "pull_request" and
