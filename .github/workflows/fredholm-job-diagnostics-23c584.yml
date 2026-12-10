@@ -30,20 +30,20 @@ jobs:
           
           REPOSITORY = "gexahedron/unit-vector-flows-lean"
           REPOSITORY_ID = 1477884363
-          RUN_ID = 48578169098
+          RUN_ID = 48592382955
           ATTEMPT = 1
-          JOB_ID = 149264229927
-          SOURCE = "677a9aed8b042da1d80f723ba222b1a40999d3b9"
-          PROOF_PARENT = "5b631bfd1b41d27576d5ade59a52defca1bcaf21"
+          JOB_ID = 149315562966
+          SOURCE = "833978c80b42e3949a52cd6f6efad283f261cac6"
+          PROOF_PARENT = "6721f0eb9af8ccec08d06a3fc4d14b1db4769fe5"
           WORKFLOW = ".github/workflows/relative-parameter-fredholm-validation-23c584.yml"
-          WORKFLOW_BLOB = "7be7cc54e75b0c053bdf5423e906aa2361ed9017"
+          WORKFLOW_BLOB = "241124fe6bf8a60ea0a8f88c2a6fc688e4269cd1"
           WORKFLOW_ID = 448439328
-          ARTIFACT_ID = 16423219545
-          ARTIFACT_BYTES = 15592
-          ARTIFACT_SHA256 = "4f16a8581994c8c81b27725b31cc4c6b2f3e0bd8d3bfd0b1f5171485900020ee"
+          ARTIFACT_ID = 16427444499
+          ARTIFACT_BYTES = 16263
+          ARTIFACT_SHA256 = "a6f30124f67d79b90f54b6e37ca5f1644f876bddef23a3c99049c416d90230ea"
           EXPECTED_PACK = {"archive": "/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lean-ci/checkpoint.tar.gz",
-              "sha256": "19a8ab5d32919b2168de85a34295fc3695c151e11d6d34312081c368c427c7ee",
-              "bytes": 3903830046, "files": 107295}
+              "sha256": "c0a8ba0ba3ee48dbfff1d471cf7515fa9ea26d5a6cc983bc751b6f1948413610",
+              "bytes": 3905713183, "files": 107319}
           MAX_INCREMENTAL = 128 * 1024**2
           MAX_STREAM = 256 * 1024**2
           MAX_CAPTURE = 1024**2
@@ -125,12 +125,12 @@ jobs:
               for name, binding in report["files_sha256"].items():
                   assert len(bodies[name]) == binding["bytes"]
                   assert hashlib.sha256(bodies[name]).hexdigest() == binding["sha256"]
-              # These are the complete independently reviewed early packet bytes, not
-              # newly inferred scope or source identity.
+              # Exact expected bytes from the unchanged serializers and independently
+              # reviewed source/manifest bindings; verified here against the packet.
               assert hashlib.sha256(bodies["requested-plan.json"]).hexdigest() == (
-                  "01904117d0e361581d8e8e8328b88c6147038de36550e764951dd3418298ce44")
+                  "55409e67077a029c3a3aadc9120dfe730644837055448fc355516ab3e701dbcf")
               assert hashlib.sha256(bodies["source-identity.json"]).hexdigest() == (
-                  "d9cb82fe2a5f120311994719dcd0255d0b64dd3ce2dcf2932c70ec0541860eda")
+                  "1ab1fe92c0ed417eaef5e2ec784a24f9576fc707089ad3bbdb569387905bf8c1")
               plan = json.loads(bodies["requested-plan.json"])
               assert json.loads(bodies["plan.json"]) == plan
               identity = json.loads(bodies["source-identity.json"])
