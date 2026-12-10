@@ -183,7 +183,7 @@ class PublisherFixture(unittest.TestCase):
         staged = self.directory / "staged"
         result = P.unpack_exact(archive, self.request, staged)
         self.assertEqual(result["files"], 131)
-        self.assertEqual(P.verify_bundle(staged, self.request, R)["required_checks_verified"], 69)
+        self.assertEqual(P.verify_bundle(staged, self.request, R)["required_checks_verified"], 70)
 
     def remove_original_and_rebind(self, name):
         (self.root / name).unlink()
@@ -203,6 +203,27 @@ class PublisherFixture(unittest.TestCase):
         name = "progress/logs/JainFirst.Unconditional.ContinuationIdentityFace.Selected.log"
         self.remove_original_and_rebind(name)
         with self.assertRaisesRegex(P.PublicationError, "Original full logs, receipts, sources"):
+            P.verify_bundle(self.root, self.request, R)
+
+    def test_positive_packet_contract_cannot_be_omitted_after_rebinding(self):
+        path = self.root / "contracts/MovingAudit.json"
+        values = P.decode(path.read_bytes())
+        name = "JainFirst.Unconditional.RelativeContinuationFredholm.exists_retainedMovingCoefficientPacket_native_fredholm_onto"
+        kept = [row for row in values if row["head"] != name]
+        self.assertEqual(len(kept), len(values) - 1)
+        path.write_bytes(encoded(kept))
+        refresh_indexes(self.root, self.request)
+        with self.assertRaises(P.PublicationError):
+            P.verify_bundle(self.root, self.request, R)
+
+    def test_old_69_check_receiver_claim_is_rejected_after_rebinding(self):
+        path = self.root / "verification.json"
+        value = P.decode(path.read_bytes())
+        value["required_checks_verified"] = 69
+        value["distinct_heads_verified"] = 66
+        path.write_bytes(encoded(value))
+        refresh_indexes(self.root, self.request)
+        with self.assertRaisesRegex(P.PublicationError, "43/6/38/37/70/67"):
             P.verify_bundle(self.root, self.request, R)
 
     def test_missing_original_file_is_rejected(self):
@@ -261,7 +282,7 @@ class PublisherFixture(unittest.TestCase):
         value["distinct_origins"] = 36
         path.write_bytes(encoded(value))
         refresh_indexes(self.root, self.request)
-        with self.assertRaisesRegex(P.PublicationError, "43/6/38/37/69/66"):
+        with self.assertRaisesRegex(P.PublicationError, "43/6/38/37/70/67"):
             P.verify_bundle(self.root, self.request, R)
 
     def test_incomplete_retained_inventory_is_rejected(self):

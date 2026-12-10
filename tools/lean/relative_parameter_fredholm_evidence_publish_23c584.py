@@ -24,9 +24,9 @@ REPO_ID = 1477884363
 ACTION = "continuation-analysis--parameter-fredholm"
 SCRIPT = "tools/lean/relative_parameter_fredholm_evidence_publish_23c584.py"
 RECEIVER = "tools/lean/relative_parameter_fredholm_evidence_23c584.py"
-RECEIVER_BLOB = "b149c9ab844568d721953d584bf94a93e91d4f4d"
-RECEIVER_SHA = "2ab38b8fd89c7607b6220e8f668043d2735bd52d8f39296e2412c798afb519d2"
-INVENTORY_SHA = "075cb4a38ae9b0ec838a2c014970ac158b5d75b1db7307aec05dc047c962d7e7"
+RECEIVER_BLOB = "296a88514e75f6fb9f6e761670251d20deaf5326"
+RECEIVER_SHA = "b63157098aa3380827d7c03102174cc6edbe7f90a3fe888c1166a2507ec23d44"
+INVENTORY_SHA = "4cfcfe8c1c25377a83cb562b06fc1bb400ed5ae5bbee568077b6261491d83f13"
 WORKFLOW = ".github/workflows/relative-parameter-fredholm-evidence-publish-23c584.yml"
 CONTROL_BRANCH = "codex/23c584-fredholm-evidence-publication-control"
 DOCS = "docs/validation/relative-continuation-fredholm-23c584/"
@@ -37,7 +37,7 @@ HEX64 = re.compile(r"[0-9a-f]{64}\Z")
 MAX_CONTROL = 4 * 1024**2
 CHUNK = 1024**2
 COUNTS = {"fresh_roots_verified": 43, "audits_verified": 6, "origin_checks": 38,
-          "distinct_origins": 37, "required_checks_verified": 69, "distinct_heads_verified": 66}
+          "distinct_origins": 37, "required_checks_verified": 70, "distinct_heads_verified": 67}
 
 
 class PublicationError(Exception):
@@ -432,7 +432,7 @@ def verify_bundle(root, request, receiver):
          and status.get("provider_authenticated") is True and status.get("blueprint_status_change") is False
          and status.get("receiver_sha256") == RECEIVER_SHA and status.get("request_sha256") == sha(vr_raw),
          "Receiver report is incomplete, failed, or from another implementation")
-    need(all(status.get(key) == value for key, value in COUNTS.items()), "Receiver 43/6/38/37/69/66 scope differs")
+    need(all(status.get(key) == value for key, value in COUNTS.items()), "Receiver 43/6/38/37/70/67 scope differs")
     need(status.get("proof_source") == approved["proof_source"]
          and status.get("compiled_checkout") == approved["compiled_checkout"],
          "Receiver accepted proof/checkout differs")
