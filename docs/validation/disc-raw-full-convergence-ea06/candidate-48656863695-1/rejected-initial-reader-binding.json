@@ -1,0 +1,39 @@
+{
+  "schema": "ea06-disc-raw-independent-reader-rejected-attempt/v1",
+  "result": "rejected-before-completion; no candidate failure or acceptance inferred",
+  "reviewer": "claims_review",
+  "candidate_run_id": 48656863695,
+  "reader_sha256": "852425d50d43b594d3be0fc66e133c0156b0a63eef0f21ccef11ae80f2e8f531",
+  "exit_code": 1,
+  "failed_assertion": "action_hash(old_target) == literal original target SHA256",
+  "reason": "A broad numeric count replacement in the reviewer script also changed two 688 substrings inside the original target digest. The comparison stopped at that assertion. The candidate and all input files were unchanged.",
+  "wrong_expected_literal": "193b0b0a3eedc72fdcaf1d5ef16a78ad71bb46789eb678ce009be4f6f59c12df",
+  "correct_original_literal": "193b0b0a3eedc72fdcaf1d5ef16a78ad71bb46889eb688ce009be4f6f59c12df",
+  "correction": {
+    "source_change": "Restored exactly that one complete digest literal in the read-only comparator.",
+    "corrected_reader_sha256": "f95ce00a364e02ab0f649d278ed95af88d9cd13ef1004bc9df37def2666a2982",
+    "numeric_recipe": "Count substitutions now match complete integer tokens only; all64-digit hex literals remain exact except the explicitly reviewed baseline/admission/archive hash substitutions.",
+    "full_reverse_to_historical_executed_reader": true
+  },
+  "actual_initial_observation": {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-B",
+      "/home/agent/ea06_claims_review/current590/review_actual_candidate_metadata.py",
+      "/home/agent/jain-rawdisc-ea06/candidate-success-48656863695-attempt-1/files"
+    ],
+    "exit_code": 1,
+    "elapsed_seconds": 0.4439018139964901,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr_sha256": "ed2d8d091189d43114f06376b8c3dae7a00da1fb08bb1604b7c14df2ca0f01c6",
+    "input_boundary_stable": true,
+    "input_file_count": 26,
+    "hash_map_relation": "The final successful reader observation's exact26 input hashes apply, with only the comparator source hash replaced by the rejected852425d5 hash above.",
+    "saved_original_observation_sha256": "6c61013f44dcf12fb2b9b5b47ed2205436ca038f6c74c4f572687fadea0bda74"
+  },
+  "candidate_file_changes": 0,
+  "extra_artifact_acquisition": 0,
+  "renderer_runs": 0,
+  "Lean_runs": 0,
+  "required_successful_comparison": "The narrowly corrected reader was executed once afterward; only its completed passing result is accepted."
+}
