@@ -3,13 +3,13 @@ name: Original ordinary directional validation from authenticated portable progr
 # Prepared from the completed ordinary producer, whose build failed.
 # Activation remains a separate reviewed step.
 # The workflow commit is the orchestration producer. Checkout/plan and fresh
-# proof evidence identify the immutable 46732ec source explicitly.
+# proof evidence identify the immutable 281b6b2 source explicitly.
 # The exact ordinary portable producer is authenticated before unchanged restore.
 # Terminal conclusions and archive measurements are pinned to the original completed records.
 # Pinned proof controllers and fresh gates are unchanged; progress grants no acceptance.
 on:
   push:
-    branches: ['validation/continuation-original-directional-6e96']
+    branches: ['validation/continuation-original-directional-repair1-6e96']
 
 permissions:
   contents: read
@@ -24,20 +24,20 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 330
     env:
-      BASE_SHA: '823065e09d10b0251c770b0f399ce9424fd15f50'
+      BASE_SHA: '46732eceae402a6364cb09c32ba4ed234785f704'
       INPUT_MODULES: ''
       INPUT_CONTRIBUTION: 'ci/lean/contributions/continuation-ordinary-directional-20261210-6e96.json'
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: '46732eceae402a6364cb09c32ba4ed234785f704'
+          ref: '281b6b2c7f741e5fd4706951ef278f3136287f69'
           fetch-depth: 2
           persist-credentials: false
       - name: Verify the immutable proof checkout
         shell: bash
         run: |
-          test "$(git rev-parse HEAD)" = '46732eceae402a6364cb09c32ba4ed234785f704'
-          test "$(git rev-parse HEAD^)" = '823065e09d10b0251c770b0f399ce9424fd15f50'
+          test "$(git rev-parse HEAD)" = '281b6b2c7f741e5fd4706951ef278f3136287f69'
+          test "$(git rev-parse HEAD^)" = '46732eceae402a6364cb09c32ba4ed234785f704'
           git diff --exit-code
       - uses: actions/setup-python@v5
         with:
@@ -274,7 +274,7 @@ jobs:
           producers = [json.loads(p.read_text())["source_commit"] for p in Path(".lean-ci/runs").glob("*/plan.json")]
           assert producers and set(producers) == {"c33d48e5720591834eed25506f338d9d2223f68b"}
           plan = json.loads(Path(".lean-ci/plan.json").read_text())
-          assert plan["source_commit"] == "46732eceae402a6364cb09c32ba4ed234785f704"
+          assert plan["source_commit"] == "281b6b2c7f741e5fd4706951ef278f3136287f69"
           assert plan["roots"] == ["JainFirst.Pairwise.NativeOrdinaryCentredDirectionalConjugacy","JainFirst.Pairwise.NativeOrdinaryCentredFrameMaps","JainFirst.Pairwise.NativeOrdinaryCertifiedReference","JainFirst.Pairwise.NativeOrdinaryDirectionalAudit","JainFirst.Pairwise.NativeOrdinaryOriginalDirectional"]
           assert plan["audits"] == ["JainFirst.Pairwise.NativeOrdinaryDirectionalAudit"]
           print("Restored exact portable producer and five-root consumer plan verified.")
@@ -310,14 +310,14 @@ jobs:
           python3 - <<'PYRECORDS'
           import hashlib, json, os, subprocess
           from pathlib import Path
-          source = "46732eceae402a6364cb09c32ba4ed234785f704"
+          source = "281b6b2c7f741e5fd4706951ef278f3136287f69"
           audit = "JainFirst.Pairwise.NativeOrdinaryDirectionalAudit"
           expected = {
-              "JainFirst.Pairwise.NativeOrdinaryCentredDirectionalConjugacy": "199a82de1cc74b92d7908f143ab996e8387057861eb2785fd6b020a8e68b42b3",
+              "JainFirst.Pairwise.NativeOrdinaryCentredDirectionalConjugacy": "768a74a246168050f9df5b0008aaa165405f7e36c26f955969fcf6e39e3a6074",
               "JainFirst.Pairwise.NativeOrdinaryCentredFrameMaps": "3c0434009abc0f53f727557e2ad3ccfbadaafa3212e5eb5c251bbb27e83224fe",
               "JainFirst.Pairwise.NativeOrdinaryCertifiedReference": "806a31f8c64e4854051ea71d76270bc993c9af9a5fcc11ab144fae2ec58c05d6",
               "JainFirst.Pairwise.NativeOrdinaryDirectionalAudit": "019bdd188afd5fcb21d355d5f268d203d49224de4b1bd9885b7f2725ecd84087",
-              "JainFirst.Pairwise.NativeOrdinaryOriginalDirectional": "e8fdd9587e75b9cde62253e4a660b82d248ba8ea7417b7a2354739752ee3a83d"
+              "JainFirst.Pairwise.NativeOrdinaryOriginalDirectional": "aedd4cd1b4a761e4fcba49e86d3f0ca6f315beaf261ad50ec47af545ec12b9c1"
           }
           manifest = "ci/lean/contributions/continuation-ordinary-directional-20261210-6e96.json"
           assert subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip() == source
