@@ -1,0 +1,217 @@
+name: Disc raw full convergence fresh checks ea06
+
+on:
+  push:
+    branches: [codex/disc-raw-full-convergence-ea06]
+    paths:
+      - '.github/workflows/disc-raw-full-convergence-ea06.yml'
+      - 'tools/lean/disc_raw_full_convergence_ea06_staged.py'
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: disc-raw-full-convergence-ea06
+  cancel-in-progress: false
+
+jobs:
+  strict:
+    if: github.repository == 'gexahedron/unit-vector-flows-lean' && github.ref == 'refs/heads/codex/disc-raw-full-convergence-ea06'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          path: controller
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 3f4cd63c712dabeff4ffd54984a564ac830c0130
+          path: proof
+          fetch-depth: 1
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install the original pinned Lean toolchain
+        run: |
+          runtimeArchive="$RUNNER_TEMP/lean-4.36.0-linux.tar.zst"
+          runtimeParent="$RUNNER_TEMP/jain-rawdisc-ea06-runtime"
+          curl --proto '=https' --tlsv1.2 -fL https://github.com/leanprover/lean4/releases/download/v4.36.0/lean-4.36.0-linux.tar.zst -o "$runtimeArchive"
+          echo "2b7ab1ed8b92d2e6abfaf41344823b510064dbc9c0260cac73eb496ab2dea6eb  $runtimeArchive" | sha256sum --check --status
+          mkdir -p "$runtimeParent"
+          tar --zstd --no-same-owner --same-permissions -xf "$runtimeArchive" -C "$runtimeParent"
+          export JAIN_RAWDISC_RUNTIME_ARCHIVE="$runtimeArchive"
+          export JAIN_RAWDISC_RUNTIME_ROOT="$runtimeParent/lean-4.36.0-linux"
+          python3 controller/tools/lean/disc_raw_full_convergence_ea06_hosted.py --repo proof --output export runtime
+          echo "$JAIN_RAWDISC_RUNTIME_ROOT/bin" >> "$GITHUB_PATH"
+          echo "JAIN_RAWDISC_RUNTIME_ARCHIVE=$runtimeArchive" >> "$GITHUB_ENV"
+          echo "JAIN_RAWDISC_RUNTIME_ROOT=$JAIN_RAWDISC_RUNTIME_ROOT" >> "$GITHUB_ENV"
+          echo "JAIN_RAWDISC_RUNTIME_QUAL_SHA256=$(sha256sum export/runtime-qualification.json | cut -d ' ' -f 1)" >> "$GITHUB_ENV"
+      - name: Record resources and provision bounded disposable swap
+        run: |
+          python3 - <<'PYCODE'
+          import json, os, shutil, subprocess
+          from pathlib import Path
+          directory = Path(os.environ['RUNNER_TEMP'])
+          gib = 1024**3
+          available = shutil.disk_usage(directory).free
+          amount = min(4, max(0, available // gib - 6))
+          record = {'available_bytes': available, 'swap_gib': amount,
+                    'reserved_for_build_gib': 6, 'meminfo_before': Path('/proc/meminfo').read_text()}
+          if amount:
+              swap = directory / 'disc-raw-full-convergence-ea06.swap'
+              if swap.exists():
+                  raise SystemExit('Refusing to overwrite an existing swap file')
+              for command in (['sudo', 'fallocate', '-l', str(amount * gib), str(swap)],
+                              ['sudo', 'chmod', '600', str(swap)],
+                              ['sudo', 'mkswap', str(swap)], ['sudo', 'swapon', str(swap)]):
+                  subprocess.run(command, check=True)
+          Path('export/runner-resources.json').write_text(json.dumps(record, indent=2) + '\n')
+          PYCODE
+      - name: Restore the authenticated original main donor
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 controller/tools/lean/disc_raw_full_convergence_ea06_hosted.py --repo proof --output export fetch
+      - name: Restore locked package sources and official mathlib cache
+        working-directory: proof
+        run: |
+          lake --keep-toolchain env true
+          lake exe cache get
+          git diff --exit-code -- lean-toolchain lakefile.toml lake-manifest.json
+      - name: Preserve authenticated setup progress
+        run: python3 controller/tools/lean/disc_raw_full_convergence_ea06_staged.py --repo proof --output export checkpoint --label setup
+      - name: Preserve setup raw packet
+        uses: actions/upload-artifact@v4
+        with:
+          name: disc-raw-full-convergence-ea06-progress-${{ github.run_id }}-${{ github.run_attempt }}-setup
+          path: export-progress/setup/packet/*
+          compression-level: 0
+          retention-days: 30
+          if-no-files-found: error
+      - name: Read the exact donor source tree metadata
+        run: git -C proof fetch --no-tags --no-write-fetch-head --depth=1 --filter=blob:none https://github.com/gexahedron/unit-vector-flows-lean.git 8dff0128950400292d98f16e584be93e058ac31e
+      - name: Admit exact source scope with one original compiler dependency graph
+        run: |
+          python3 controller/tools/lean/disc_raw_full_convergence_ea06_staged.py --repo proof --output export admit
+          python3 controller/tools/lean/disc_raw_full_convergence_ea06_staged.py --repo proof --output export checkpoint --label admitted
+      - name: Preserve admitted raw packet
+        uses: actions/upload-artifact@v4
+        with:
+          name: disc-raw-full-convergence-ea06-progress-${{ github.run_id }}-${{ github.run_attempt }}-admitted
+          path: export-progress/admitted/packet/*
+          compression-level: 0
+          retention-days: 30
+          if-no-files-found: error
+      - name: Qualify complete native inherited outputs without building
+        run: |
+          python3 controller/tools/lean/disc_raw_full_convergence_ea06_staged.py --repo proof --output export hydrate
+          python3 controller/tools/lean/disc_raw_full_convergence_ea06_staged.py --repo proof --output export checkpoint --label hydrated
+      - name: Preserve hydrated raw packet
+        uses: actions/upload-artifact@v4
+        with:
+          name: disc-raw-full-convergence-ea06-progress-${{ github.run_id }}-${{ github.run_attempt }}-hydrated
+          path: export-progress/hydrated/packet/*
+          compression-level: 0
+          retention-days: 30
+          if-no-files-found: error
+      - name: Compile reviewed prerequisite 1 of 5
+        run: |
+          python3 controller/tools/lean/disc_raw_full_convergence_ea06_staged.py --repo proof --output export prerequisite --index 1
+          python3 controller/tools/lean/disc_raw_full_convergence_ea06_staged.py --repo proof --output export checkpoint --label prerequisite-1
+      - name: Preserve prerequisite-1 raw packet
+        uses: actions/upload-artifact@v4
+        with:
+          name: disc-raw-full-convergence-ea06-progress-${{ github.run_id }}-${{ github.run_attempt }}-prerequisite-1
+          path: export-progress/prerequisite-1/packet/*
+          compression-level: 0
+          retention-days: 30
+          if-no-files-found: error
+      - name: Compile reviewed prerequisite 2 of 5
+        run: |
+          python3 controller/tools/lean/disc_raw_full_convergence_ea06_staged.py --repo proof --output export prerequisite --index 2
+          python3 controller/tools/lean/disc_raw_full_convergence_ea06_staged.py --repo proof --output export checkpoint --label prerequisite-2
+      - name: Preserve prerequisite-2 raw packet
+        uses: actions/upload-artifact@v4
+        with:
+          name: disc-raw-full-convergence-ea06-progress-${{ github.run_id }}-${{ github.run_attempt }}-prerequisite-2
+          path: export-progress/prerequisite-2/packet/*
+          compression-level: 0
+          retention-days: 30
+          if-no-files-found: error
+      - name: Compile reviewed prerequisite 3 of 5
+        run: |
+          python3 controller/tools/lean/disc_raw_full_convergence_ea06_staged.py --repo proof --output export prerequisite --index 3
+          python3 controller/tools/lean/disc_raw_full_convergence_ea06_staged.py --repo proof --output export checkpoint --label prerequisite-3
+      - name: Preserve prerequisite-3 raw packet
+        uses: actions/upload-artifact@v4
+        with:
+          name: disc-raw-full-convergence-ea06-progress-${{ github.run_id }}-${{ github.run_attempt }}-prerequisite-3
+          path: export-progress/prerequisite-3/packet/*
+          compression-level: 0
+          retention-days: 30
+          if-no-files-found: error
+      - name: Compile reviewed prerequisite 4 of 5
+        run: |
+          python3 controller/tools/lean/disc_raw_full_convergence_ea06_staged.py --repo proof --output export prerequisite --index 4
+          python3 controller/tools/lean/disc_raw_full_convergence_ea06_staged.py --repo proof --output export checkpoint --label prerequisite-4
+      - name: Preserve prerequisite-4 raw packet
+        uses: actions/upload-artifact@v4
+        with:
+          name: disc-raw-full-convergence-ea06-progress-${{ github.run_id }}-${{ github.run_attempt }}-prerequisite-4
+          path: export-progress/prerequisite-4/packet/*
+          compression-level: 0
+          retention-days: 30
+          if-no-files-found: error
+      - name: Compile reviewed prerequisite 5 of 5
+        run: |
+          python3 controller/tools/lean/disc_raw_full_convergence_ea06_staged.py --repo proof --output export prerequisite --index 5
+          python3 controller/tools/lean/disc_raw_full_convergence_ea06_staged.py --repo proof --output export checkpoint --label prerequisite-5
+      - name: Preserve prerequisite-5 raw packet
+        uses: actions/upload-artifact@v4
+        with:
+          name: disc-raw-full-convergence-ea06-progress-${{ github.run_id }}-${{ github.run_attempt }}-prerequisite-5
+          path: export-progress/prerequisite-5/packet/*
+          compression-level: 0
+          retention-days: 30
+          if-no-files-found: error
+      - name: Fresh-check all ten roots together with the unchanged common gate
+        timeout-minutes: 110
+        run: python3 controller/tools/lean/disc_raw_full_convergence_ea06_staged.py --repo proof --output export strict
+      - name: Preserve final raw evidence on success or failure
+        id: final_packet
+        if: always()
+        run: python3 controller/tools/lean/disc_raw_full_convergence_ea06_staged.py --repo proof --output export checkpoint --label final
+      - name: Preserve final raw packet
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: disc-raw-full-convergence-ea06-raw-${{ github.run_id }}-${{ github.run_attempt }}
+          path: export-progress/final/packet/*
+          compression-level: 0
+          retention-days: 30
+          if-no-files-found: error
+      - name: Preserve transport inventory and packaging diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: disc-raw-full-convergence-ea06-transport-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            export-progress/final-transport/*.json
+            export-progress/final-transport/*.log
+          compression-level: 6
+          retention-days: 30
+          if-no-files-found: error
+      - name: Preserve complete independent raw evidence if packing fails
+        if: always() && steps.final_packet.outcome == 'failure'
+        uses: actions/upload-artifact@v4
+        with:
+          name: disc-raw-full-convergence-ea06-independent-raw-${{ github.run_id }}-${{ github.run_attempt }}
+          path: export-progress/final-transport/independent-raw/
+          include-hidden-files: true
+          compression-level: 9
+          retention-days: 30
+          if-no-files-found: error
+
