@@ -60,9 +60,9 @@ variable {B₀ B₁ H₀ H₁ N₀ N₁ : Type}
   {Qf : CompactContinuationFamily (E := Edge) A B}
   {Qr : CompactContinuationFamily (E := Edge) B A}
   {bf br : HilbertParameters} {p₀ : Parameter}
-  {j₀ : SmoothEmbedding I₀ Model ∞ N₀ Target}
-  {j₁ : SmoothEmbedding I₁ Model ∞ N₁ Target}
-  {input output : C(ChordInterval, Target)}
+  {j₀ : SmoothEmbedding I₀ (sphereProductModel (Dart Edge)) ∞ N₀ (Dart Edge → UnitSphere)}
+  {j₁ : SmoothEmbedding I₁ (sphereProductModel (Dart Edge)) ∞ N₁ (Dart Edge → UnitSphere)}
+  {input output : C(ChordInterval, Dart Edge → UnitSphere)}
   {u : ContinuationStrip (selectedCompactRelativeData Qf Qr bf br p₀.1 p₀.2)
     (fun _ ↦ range j₀) (fun _ ↦ range j₁) input output}
   {δ : ℝ}

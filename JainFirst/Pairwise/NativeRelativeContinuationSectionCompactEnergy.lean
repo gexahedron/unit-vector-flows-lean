@@ -192,9 +192,9 @@ theorem compactRelative_structure_at_boundedLength
         ((hTail.complexStructure z.1 (Or.inr hRight.le) z.2 x).symm)
 
 variable {W : Type} [NormedAddCommGroup W] [NormedSpace ℝ W] [FiniteDimensional ℝ W]
-  (i : SmoothEmbedding Model 𝓘(ℝ, W) ∞ Target W)
-  (normalize : W → Target) {O : Set W} (hO : IsOpen O)
-  (hNormalize : ContMDiffOn 𝓘(ℝ, W) Model ∞ normalize O)
+  (i : SmoothEmbedding (sphereProductModel (Dart Edge)) 𝓘(ℝ, W) ∞ (Dart Edge → UnitSphere) W)
+  (normalize : W → (Dart Edge → UnitSphere)) {O : Set W} (hO : IsOpen O)
+  (hNormalize : ContMDiffOn 𝓘(ℝ, W) (sphereProductModel (Dart Edge)) ∞ normalize O)
   (hImage : range i ⊆ O) (hLeft : LeftInverse normalize i)
 
 include normalize hO hNormalize hImage hLeft in
