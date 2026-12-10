@@ -1,0 +1,81 @@
+{
+  "schema": "jain-moving-source-repair-v1",
+  "round": 8,
+  "status": "source repair prepared; strict compiler validation pending",
+  "action": "continuation-analysis--parameter-sections",
+  "source_commit_before": "49ab0de87f1a644e132a9e6dedb37ce2897f1921",
+  "base_branch_head": "8a0807ad91adda09f3e6d72ba31bb09019a22352",
+  "module": "JainFirst.Pairwise.NativeRelativeContinuationSectionMovingAttachment",
+  "source_path": "JainFirst/Pairwise/NativeRelativeContinuationSectionMovingAttachment.lean",
+  "before": {
+    "git_blob": "a7d44f074d7715f966c6e2b8bd533c06d0e149a7",
+    "sha256": "e96427ab94c8a6a19d32b60e0e21f1a1fbfcf51699165972436f1000c06d2df1",
+    "bytes": 9791
+  },
+  "after": {
+    "git_blob": "1c4e56bceff3239ea4760197cfacce1f35febfd6",
+    "sha256": "1e9e8f22d48b95c241d27090f7f248ed97aae41f9afc4748d743797ebaab8095",
+    "bytes": 11518
+  },
+  "observed_run": {
+    "run_id": 48438078134,
+    "job_id": 148782092313,
+    "log_git_blob": "fa3ee300e26c9388274494da33c631b363333cb9",
+    "log_sha256": "3b78d21a6bbfd9fc541ca8fa13d967859fd14017b1df29d36c5a0df7f34b0533",
+    "status": "failure",
+    "source_commit": "49ab0de87f1a644e132a9e6dedb37ce2897f1921",
+    "artifact_reconciliation": "not yet independently extracted; log-derived diagnostics only"
+  },
+  "diagnosis": [
+    "The earlier heartbeat diagnostics no longer appear after round-seven budget binding.",
+    "The actual compiler reports missing NormedSpace instances for the concrete weighted state times Parameter, ReferenceJet Index, and ReferenceJet Index times the original fibre.",
+    "The later rcases failure is downstream from those failed elaborations; it is not treated as a proven independent mathematical defect."
+  ],
+  "change": {
+    "kind": "single contiguous insertion of four private local canonical instances",
+    "public_statement_changed": false,
+    "public_proof_body_changed": false,
+    "imports_changed": false,
+    "hypotheses_added": false,
+    "norm_or_scalar_action_replaced": false,
+    "instances": [
+      {
+        "name": "movingAttachmentStateNormedSpace",
+        "constructor": "Submodule.normedSpace",
+        "supplier": "JainFirst/Pairwise/NativeRelativeContinuationSectionMoving.lean: movingStateNormedSpace"
+      },
+      {
+        "name": "movingAttachmentStateParameterNormedSpace",
+        "constructor": "Prod.normedSpace",
+        "supplier": "JainFirst/Pairwise/NativeRelativeContinuationSectionMoving.lean: movingStateParameterNormedSpace"
+      },
+      {
+        "name": "movingAttachmentReferenceJetNormedSpace",
+        "constructor": "the identical NormedSpace/SMulCommClass/Module/ContinuousLinearMap.toNormedSpace bindings from referenceJetProper, ending with Prod.normedSpace",
+        "supplier": "JainFirst/Pairwise/NativeRelativeContinuationSectionMovingReference.lean: referenceJetProper"
+      },
+      {
+        "name": "movingAttachmentReferenceJetFibreNormedSpace",
+        "constructor": "Prod.normedSpace",
+        "supplier": "canonical product of the preceding jet structure and the original finite fibre"
+      }
+    ]
+  },
+  "mathematical_scope": {
+    "same_weight": true,
+    "same_tube": true,
+    "same_frame": true,
+    "same_full_parameter_space": true,
+    "same_original_residual": true,
+    "reference_chart_not_supplied_as_new_hypothesis": true
+  },
+  "validation": {
+    "readback_exact": true,
+    "static_removal_of_insertion_restores_prior_source": true,
+    "independent_review": "requested; supersedes candidate c0e1f121 after review caught comment syntax, now corrected to Lean --",
+    "strict_compilation": "pending",
+    "audit": "blocked in prior run; not executed for this revision"
+  },
+  "action_status": "Open",
+  "blueprint_unchanged": true
+}

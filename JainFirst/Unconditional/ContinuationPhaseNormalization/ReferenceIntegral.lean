@@ -60,7 +60,8 @@ theorem reference_phase_centre
         C.symm (z - (a₀, 0), stripMap u.map z) = (z - (a₀, 0), 0) := by
     have hs : (z - (a₀, 0), (0 : E)) ∈ C.source := by
       rw [hSource]
-      exact ⟨by simpa only [Prod.snd_sub, sub_zero] using hInterior hz,
+      exact ⟨by simpa only [openStrip, Set.mem_ofPred_eq, Prod.snd_sub, sub_zero]
+          using hInterior hz,
         mem_ball_self S.radius_pos⟩
     have he : C (z - (a₀, 0), (0 : E)) =
         (z - (a₀, 0), stripMap u.map z) := by
@@ -75,7 +76,8 @@ theorem reference_phase_centre
       ∂(volume.restrict openStrip)) = 0
     apply integral_eq_zero_of_ae
     filter_upwards [ae_restrict_mem (isClosed_tsupport β).measurableSet] with z hz
-    simp only [physicalReadback, ContinuousMap.coe_mk, (hInv z hz).2, map_zero, mul_zero]
+    simp only [physicalReadback, ContinuousMap.coe_mk, (hInv z hz).2,
+      map_zero, mul_zero, Pi.zero_apply]
 
 /-- The physical reference phase has derivative one under positive physical
 translation of its original strip. All tubular data and the offset are kept. -/
@@ -100,7 +102,7 @@ theorem reference_phase_hasDerivAt
     continuous_physicalTranslate.comp (continuous_neg.prodMk continuous_const)
   have hU : IsOpen U := (referenceDomain_isOpen β hCompact C a₀).preimage hRead
   have hU₀ : (0 : ℝ) ∈ U := by
-    simpa only [U, mem_setOf_eq, neg_zero, physicalTranslate_zero] using
+    simpa only [U, mem_ofPred_eq, neg_zero, physicalTranslate_zero] using
       (reference_phase_centre S β hInterior ℓ C hSource hGraph u a₀ hCentre).1
   have hReading (t : ℝ) (z : Point) :
       physicalTranslate (-t) m₀ z = stripMap u.map (z + (t, 0)) := by
@@ -120,7 +122,8 @@ theorem reference_phase_hasDerivAt
   have hShiftMaps : MapsTo (fun p : ℝ × Point ↦ p.2 + (p.1, (0 : ℝ)))
       (U ×ˢ tsupport β) closedStrip := by
     intro p hp
-    simpa only [Prod.snd_add, add_zero] using Ioo_subset_Icc_self (hInterior hp.2)
+    simpa only [closedStrip, Set.mem_ofPred_eq, Prod.snd_add, add_zero] using
+      Ioo_subset_Icc_self (hInterior hp.2)
   have hNative := u.smooth.comp hShift.contMDiff.contMDiffOn hShiftMaps
   have hAug : ContMDiffOn 𝓘(ℝ, ℝ × Point) (ModelWithCorners.prod IP I) ∞
       (fun p : ℝ × Point ↦ (p.2 - (a₀, 0), stripMap u.map (p.2 + (p.1, 0))))
@@ -140,7 +143,9 @@ theorem reference_phase_hasDerivAt
     ((hF.fderiv_left hU (n := 0)).continuousOn).comp
       (continuous_const.prodMk continuous_id).continuousOn
       (fun _ hz ↦ ⟨hU₀, hz⟩)
-  have hInt := hSlice.integrableOn_compact hCompact.isCompact
+  have hInt : IntegrableOn
+      (fun z : Point ↦ fderiv ℝ (fun t ↦ F t z) 0) (tsupport β) :=
+    hSlice.integrableOn_compact hCompact.isCompact
   have hFD := hasFDerivAt_integral_of_contDiffOn (μ := (volume : Measure Point))
     (f := F) (u := U) (k := tsupport β) (s := tsupport β)
     (hU.mem_nhds hU₀) hCompact.isCompact hCompact.isCompact.measure_lt_top.ne

@@ -76,7 +76,7 @@ theorem reference_inverse_fibre_hasMFDerivAt
     {z : Point} (hz : z ∈ openStrip) :
     HasMFDerivAt I IE (fun y : M ↦ (C.symm (z, y)).2)
       (S.tube (z, 0)) (S.frame 0 z).toContinuousLinearMap := by
-  letI : T2Space E := inferInstance
+  let : T2Space E := inferInstance
   let τ : E → M := fun x ↦ S.tube (z, x)
   let Q : M → E := fun y ↦ (C.symm (z, y)).2
   have hball : (0 : E) ∈ ball 0 S.radius := mem_ball_self S.radius_pos
