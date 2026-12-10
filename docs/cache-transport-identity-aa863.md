@@ -1,0 +1,34 @@
+# Identity regularity cache transport (aa863)
+
+This draft helper PR must never be merged. It changes no mathematical sources,
+blueprint records, common build drivers, peer branches, or existing workflows.
+Its sole purpose is to transfer already compiled dependencies to the isolated
+identity-regularity workspace while direct multi-gigabyte artifact download is
+unavailable through the connected artifact API.
+
+The exporter authenticates successful main run `48169698680`, its exact artifact
+`16223281123`, the outer ZIP and inner checkpoint, the original checkpoint
+producer, official Lean 4.36.0 compiler, Linux x86-64 ABI, and configuration hashes.
+The unchanged common `local_ci.py restore` checks the complete checkpoint before
+native Lake uses it. No token is stored in the repository or exported artifacts.
+
+At source `30dfdad5fc88cc08436c3f1e4a98f24134aad287`, native Lake probes the
+specified existing dependency roots with `--no-build`. A missing cache entry is
+reported; project source is never compiled by this helper. Only exact donor
+mappings and complete output tuples identified by the resulting native traces
+are transported. Every selected byte is rechecked against the donor inventory.
+
+Output chunks are bounded below 50 MiB, and total native bytes below 5.75 GiB.
+When space is exhausted, complete project/TauCeti mappings take priority and
+omitted mappings are recorded. Native compiler recipe validation still governs
+whether a later consumer can use an entry. Current source, inherited input
+lineage, fresh implementation/audit compilation, and independent mathematical
+review remain mandatory. A successful transport job makes no proof-acceptance
+or blueprint-status claim.
+
+The metadata artifact preserves the original donor marker, authenticated donor
+receipt, current source hashes, admitted and omitted mappings, native probe log,
+and every part checksum. Consumers must authenticate the helper run and artifact
+metadata, verify the exported checksums and safe member paths, and restore the
+result through the common build/cache tooling. Partial transport must not be
+reported as a complete dependency baseline.
