@@ -20,7 +20,7 @@ jobs:
     timeout-minutes: 90
     env:
       MATHLIB_NO_CACHE_ON_UPDATE: '1'
-      PROOF_SOURCE_SHA: a6bf71ba55f4a422153edef8cabe6e7eb7adb966
+      PROOF_SOURCE_SHA: ea2520dd8871845822e8a78dd536d86761a18085
     steps:
       - uses: actions/checkout@v4
         with:
@@ -57,7 +57,7 @@ jobs:
         run: |
           lake --keep-toolchain env true
           git diff --exit-code -- lean-toolchain lakefile.toml lake-manifest.json
-      - name: Authenticate original cohort and run three fresh research diagnostics
+      - name: Authenticate original cohort and run five fresh research diagnostics
         working-directory: proof
         env:
           GH_TOKEN: ${{ github.token }}

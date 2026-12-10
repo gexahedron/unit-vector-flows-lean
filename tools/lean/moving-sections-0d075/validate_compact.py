@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Diagnose three compact research roots through unchanged cache and strict gates."""
+"""Diagnose five compact research roots through unchanged cache and strict gates."""
 
 import argparse
 import gzip
@@ -25,9 +25,13 @@ OWNED = {
     "JainFirst.Pairwise.NativeRelativeContinuationSectionFixedZero":
         "b6263b96903d618ad57efefdd0f9b012caab5df0cbcf407a9f18a34c89e694d8",
     "JainFirst.Pairwise.NativeRelativeContinuationSectionCompactConstruction":
-        "66a4185c53582fa87b6a0c2492d0515762449283d2abadebd70f7624ccfd27f9",
+        "75f68604ca279de08b9910631542905a2a813de984183e1b0d69fbeb5b2348e8",
     "JainFirst.Pairwise.NativeRelativeContinuationSectionCompactReferenceRetain":
         "4e5f75b5860b1e083e4303a6484307cfb04474793230d68db09ec4d5bdf7f260",
+    "JainFirst.Pairwise.NativeRelativeContinuationSectionCompactEndJets":
+        "5df0dbbc658fcbf5d696a4b716fd95c81ca288512087c5e49719bca0d01fcdb2",
+    "JainFirst.Pairwise.NativeRelativeContinuationSectionCompactGeometryAttachment":
+        "9904bc98addaeb0559474978d7be2830118c368239d26f8ef54547b57bff61ee",
 }
 DIAGNOSTIC_ACCEPTANCE = "Research compiler diagnostics only; no exhaustive audit or action acceptance."
 COMPRESSED_REQUIREMENTS = "17d1d7a3c16d298b6affb58cae3406e635de07d2c97c8b4ea135e2451b05ee63"
@@ -238,7 +242,7 @@ def main():
     (evidence / "exact-inherited-cohort-requirements.json").write_bytes(raw)
     shutil.copyfile(__file__, evidence / "executed-validator.py")
     context = {"proof_source_commit": actual_head, "owned_roots_sha256": OWNED,
-        "audit_executed": False, "diagnostic_kind": "three compact research modules",
+        "audit_executed": False, "diagnostic_kind": "five compact research modules",
         "producer": {key: os.environ.get(key) for key in (
             "GITHUB_REPOSITORY", "GITHUB_RUN_ID", "GITHUB_RUN_ATTEMPT", "GITHUB_SHA", "GITHUB_WORKFLOW_REF")},
         "compiler_sha256": COMPILER, "requirements_sha256": REQUIREMENTS,
