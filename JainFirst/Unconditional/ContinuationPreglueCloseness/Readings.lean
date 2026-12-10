@@ -93,7 +93,7 @@ theorem compactReading_of_centres_sub_tendsto_zero
       change z.2 ∈ Icc (0 : ℝ) 1 at hzStrip
       simpa only [z', Prod.snd_add, add_zero] using hzStrip
   have hCalc : z' + (a n, 0) = z + (b n, 0) := by
-    ext <;> simp only [z', Prod.fst_add, Prod.snd_add, add_zero] <;> ring
+    ext <;> simp only [z', Prod.fst_add, Prod.snd_add, add_zero]; ring
   have h₁ := hW z' hz'
   rw [hCalc] at h₁
   have h₂ := (ContinuousMap.dist_apply_le_dist

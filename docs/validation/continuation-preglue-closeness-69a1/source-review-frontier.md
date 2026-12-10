@@ -80,6 +80,14 @@ change any actual consumer. The separate generic metric comparison remains
 universe-polymorphic. The correction was independently re-read and the exact
 source binding below was refreshed; final strict execution remains pending.
 
+The completed three-helper diagnostic identified two linter messages at the
+same `Readings.lean:96:65` combinator. The reviewed repair changes only the
+final ` <;> ring` to `; ring` in the translation identity proof. The preceding
+product-coordinate simplification, identity, hypotheses and all statements
+are unchanged. The exact source binding below now includes this compiler-
+directed tactic-sequencing correction; final acceptance still requires the
+complete fresh contribution and its independent evidence review.
+
 ## Existing convergence predicates
 
 `ContinuationLimitUniqueness.NegativeConverges` and `PositiveConverges` each
@@ -202,7 +210,7 @@ source review must be updated before acceptance.
 | --- | --- |
 | `EnergyExhaustion.lean` | `35b17c458894fa4d11199407641135925b6480d9f40a4f8ebc3fa4f5816996e4` |
 | `NativeResidual.lean` | `5824edfa9a457a653f6a5de7cda52da39f24a762e242a3c1450b928d16b01197` |
-| `Readings.lean` | `4fd7b251e0837a46f092b758c6f5279ff4d39c5ff5fa0d011ce442422608af6e` |
+| `Readings.lean` | `40288e8ead6666436d91df4a56d5ef9bb230a323d799bec307fd2e5f1e2961f5` |
 | `NormalizedControl.lean` | `0d9641902dcb058821a9469d8b3b0c440144aa91a677c512e25ec2cd8fc33552` |
 | `Windows.lean` | `d90989ccc30c8fddcf414e75b3307afaeaea1e330966555a39a7b84c834e3135` |
 | `PreglueValues.lean` | `85e340a863d9b8596113fd2e22b36997060e80719d0e9ea5976f0e6ed9e84c51` |
