@@ -1,0 +1,72 @@
+{
+  "classification": "Terminal planner failure before archive admission or contribution compilation; no proof acceptance",
+  "repository": "gexahedron/unit-vector-flows-lean",
+  "run_id": 48625144060,
+  "run_attempt": 1,
+  "job_id": 149433712513,
+  "event": "push",
+  "orchestration_commit": "e14f65f29f1bcb930330f443d141a903dc735624",
+  "branch": "validation/continuation-original-translation-6e96",
+  "consumer_source": "69a7632837cf01a8fdbbf052c7ad870138ad7518",
+  "consumer_parent": "823065e09d10b0251c770b0f399ce9424fd15f50",
+  "consumer_tree": "675af8ce2afcdc9b3693e978bb422f87734fa2e3",
+  "workflow": {
+    "path": ".github/workflows/original-ordinary-translation-reviewed-cache-6e96.yml",
+    "sha256": "387eb9408e370cde87ddb9604258d1b5569495d050fb0c63dd144ebe2b159249",
+    "git_blob": "4a5156773fe4e83ffd35d856531db63ad9caaeac"
+  },
+  "manifest": {
+    "path": "ci/lean/contributions/continuation-original-ordinary-translation-20261210-6e96.json",
+    "sha256": "c893159a3c3224eff1944a2832372e0bd3177353c87824dffd93abcb4092f99d",
+    "git_blob": "962ecfdd32c695f5b4c3a7f283f33bdb991a24f0",
+    "name": "continuation-original-ordinary-translation-20261210-6e96",
+    "roots": [
+      "JainFirst.Pairwise.NativeOriginalOrdinaryTranslationOrbit"
+    ],
+    "audits": [
+      "JainFirst.Pairwise.NativeOriginalOrdinaryTranslationAudit"
+    ],
+    "actual_actions_array": [
+      "continuation-maps--breaking-sliced-inverse"
+    ],
+    "required_singular_action_absent": true
+  },
+  "controller": {
+    "path": "tools/lean/ci.py",
+    "sha256": "8acf5bb0d143e712ac10061b4020c562c4ace0e749f4c41df753af29580335be",
+    "git_blob": "e54aab6a61d786c96d0ea94301f92240e4296ae5",
+    "schema_lines_99_104": [
+      "        spec = json.loads(Path(contribution).read_text())",
+      "        action, audits = spec[\"action\"], spec[\"audits\"]",
+      "        if not isinstance(action, str) or not action.strip():",
+      "            raise ValueError(\"A contribution must name one action\")",
+      "        if not isinstance(spec[\"roots\"], list) or not isinstance(audits, list) or not audits:",
+      "            raise ValueError(\"A contribution needs roots and explicit exhaustive-audit modules\")"
+    ]
+  },
+  "original_diagnostic": "2026-12-10T19:12:19.5168828Z lean-ci: 'action'",
+  "plan_step": {
+    "name": "Plan this contribution",
+    "status": "completed",
+    "conclusion": "failure",
+    "number": 8,
+    "started_at": "2026-12-10T19:12:19Z",
+    "completed_at": "2026-12-10T19:12:19Z"
+  },
+  "job_log": {
+    "bytes": 39182,
+    "sha256": "bd5299838f2e328218d43171bedd9e6d086ffa1f5e0c9025a5c0eb026df2c3d1"
+  },
+  "verified_observations": {
+    "pre_plan_steps_1_to_7": "success",
+    "planner_step_8": "failure",
+    "steps_9_to_19": "skipped",
+    "artifacts_total_count": 0,
+    "contribution_build_executed": false,
+    "scoped_fresh_replay_executed": false,
+    "audit_executed": false,
+    "portable_checkpoint_published": false
+  },
+  "diagnosis": "The unchanged planner reads spec[\"action\"]. The original manifest instead contains only an actions array. The observed KeyError precedes producer authentication, checkpoint restore and all contribution build/fresh/audit gates.",
+  "scope": "Infrastructure self-tests ran. Their temporary fixture archives are not checkpoint evidence for this contribution. No Lean theorem diagnosis or acceptance follows from this run. The original manifest and all proof/controller bytes are preserved unchanged here."
+}
