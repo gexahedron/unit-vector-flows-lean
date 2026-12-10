@@ -118,8 +118,8 @@ local notation "LowerBrane" d =>
   fun q : ChordInterval ↦
     JainFirst.NativeInterface.V2.BraneData.continuationGaugeImage
       (cobordismFixedBoundary_embeddingBrane
-        (lowerEmbedding G φ edge (originalHeightData hRef upper hUpper a (∅, false))
-          (contDiff_cylindricalTestProfile (WB).H ((WB).C + 1))))
+        (lowerEmbedding G φ edge (JainFirst.Pairwise.NativeCylindricalOriginalEnds.originalHeightData hRef upper hUpper a (∅, false))
+          (contDiff_cylindricalTestProfile (JainFirst.Pairwise.NativeCylindricalTestWindow.H WB) ((JainFirst.Pairwise.NativeCylindricalTestWindow.C WB) + 1))))
       (JainFirst.Pairwise.NativeCylindricalSelectedComparison.planarGaugeDiffeomorph
         (D := RemainingDart edge) WB
         (JainFirst.Pairwise.NativeCylindricalSelectedComparison.taperedGaugeClock
