@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Local synthetic regression tests for the four disabled blueprint controls.
 
-No Lean, real blueprint, remote API, Git write, or push is used.  The 303e
+No Lean, real blueprint, remote API, Git write, or push is used.  The committed
 templates remain disabled.  Synthetic admission fixtures are confined to a
 temporary directory, and every Git transport in those fixtures is mocked.
 """
@@ -120,12 +120,24 @@ class Fixture:
                     C.AUDIT: C.encoded(self.audit_before), C.SVG: old_svg}
         old_payload = self.make_payload(self.before, self.old[C.MILESTONES], old=True)
         self.old[C.PAGE] = C.render(self.template.decode(), old_payload, old_svg.decode())
+        layout_before = {"counts": {"nodes": 3, "edges": 1, "panels": 1},
+            "issues": {}, "issue_counts": {}, "endpoint_maxima": {"start_gap": 0.001},
+            "route_sharing": {"opposing_edge_pairs": 0},
+            "files": {"milestones.json": C.sha(self.old[C.MILESTONES]),
+                      "layout_areas.json": C.sha(self.read("blueprint/layout_areas.json")),
+                      "dependency_graph.svg": C.sha(old_svg)}}
+        self.old[C.LAYOUT_AUDIT] = (json.dumps(layout_before, indent=2) + "\n").encode()
         new_svg = C.expected_svg(old_svg, self.before, self.after)[0]
         new_raw = C.encoded(self.after)
         self.new = {C.MILESTONES: new_raw, C.CATALOGUE: C.encoded(self.catalogue_after),
                     C.AUDIT: C.encoded(self.audit_after), C.SVG: new_svg,
                     C.PAGE: C.render(self.template.decode(),
                                     self.make_payload(self.after, new_raw), new_svg.decode())}
+        layout_after = copy.deepcopy(layout_before)
+        layout_after["files"] = {"milestones.json": C.sha(new_raw),
+            "layout_areas.json": C.sha(self.read("blueprint/layout_areas.json")),
+            "dependency_graph.svg": C.sha(new_svg)}
+        self.new[C.LAYOUT_AUDIT] = (json.dumps(layout_after, indent=2) + "\n").encode()
         self.old.update({p: self.read(p) for p in C.FROZEN | {"blueprint/template.html", "blueprint/build.py"}})
         for path, raw in self.new.items():
             self.write(path, raw)
@@ -209,6 +221,9 @@ class Fixture:
     def make_svg(data):
         ns = "{" + C.SVG_NS + "}"
         root = ET.Element(ns + "svg", {"viewBox": "0 0 300 400"})
+        panel = ET.SubElement(root, ns + "g", {"class": "proof-panel", "id": "panel-fixture",
+                                               "data-complete": "false"})
+        ET.SubElement(panel, ns + "rect", {"x": "0", "y": "0", "width": "200", "height": "350"})
         edge = ET.SubElement(root, ns + "g", {"class": "edge", "id": "original-arrow"})
         ET.SubElement(edge, ns + "path", {"d": "M10,20 L30,40", "stroke": "#555"})
         by_id = C.nodes(data)
@@ -320,6 +335,11 @@ class DisabledAndParsingTests(unittest.TestCase):
             "JainFirst/Unconditional/RelativeIdentityRegularity/SelectedIdentityAdoption.lean",
             "JainFirst/Unconditional/ContinuationIdentityFace/Selected.lean"}))
 
+    def test_native_disabled_template_pins_actual_publisher(self):
+        request = json.loads(NATIVE_TEMPLATE_BYTES)
+        self.assertEqual(request["publisher_sha256"], C.sha(SOURCE_BYTES["publish"]))
+        self.assertEqual(request["publisher_git_blob"], C.blob(SOURCE_BYTES["publish"]))
+
 
 class AdmissionAndCompleteComparisonTests(unittest.TestCase):
     def setUp(self):
@@ -363,6 +383,8 @@ class AdmissionAndCompleteComparisonTests(unittest.TestCase):
         self.assertEqual(result["approved_existing_source_updates"], self.f.changed)
         self.assertEqual(result["changed_svg_node_styles"], sorted([C.TARGET, "downstream"]))
         self.assertTrue(result["complete_html_compared"] and result["complete_svg_compared"])
+        self.assertTrue(result["layout_audit_preserved_except_exact_file_hashes"])
+        self.assertEqual(result["candidate_layout_audit_sha256"], C.sha(self.f.read(C.LAYOUT_AUDIT)))
         self.assertFalse(result["mathematical_acceptance_granted"] or result["repository_mutation"])
 
     def test_third_existing_fingerprint_update_rejected(self):
@@ -454,6 +476,53 @@ class AdmissionAndCompleteComparisonTests(unittest.TestCase):
     def test_embedded_payload_rejects_truncated_boundary(self):
         with self.assertRaisesRegex(ValueError, "Unexpected payload boundary"):
             C.payload(self.f.new[C.PAGE].replace(b";\nconst nodes = ", b";\nconst other = "))
+
+    def test_layout_audit_geometry_change_rejected(self):
+        data = json.loads(self.f.read(C.LAYOUT_AUDIT))
+        data["endpoint_maxima"]["start_gap"] = 0.002
+        self.f.write(C.LAYOUT_AUDIT, C.encoded(data))
+        with self.assertRaisesRegex(ValueError, "Layout audit changed beyond"):
+            self.f.compare()
+
+    def test_layout_audit_stale_file_hash_rejected(self):
+        data = json.loads(self.f.read(C.LAYOUT_AUDIT))
+        data["files"]["dependency_graph.svg"] = "0" * 64
+        self.f.write(C.LAYOUT_AUDIT, C.encoded(data))
+        with self.assertRaisesRegex(ValueError, "Layout audit changed beyond"):
+            self.f.compare()
+
+    def test_layout_audit_unknown_field_addition_rejected(self):
+        data = json.loads(self.f.read(C.LAYOUT_AUDIT))
+        data["unreviewed"] = True
+        self.f.write(C.LAYOUT_AUDIT, C.encoded(data))
+        with self.assertRaisesRegex(ValueError, "Layout audit changed beyond"):
+            self.f.compare()
+
+    def test_layout_audit_original_file_binding_rejected(self):
+        data = json.loads(self.f.old[C.LAYOUT_AUDIT])
+        data["files"]["milestones.json"] = "0" * 64
+        self.f.old[C.LAYOUT_AUDIT] = C.encoded(data)
+        self.f.request["metadata"]["metadata_preimage_sha256"][C.LAYOUT_AUDIT] = C.sha(self.f.old[C.LAYOUT_AUDIT])
+        with self.assertRaisesRegex(ValueError, "Original layout audit does not bind"):
+            self.f.compare()
+
+    def test_layout_audit_missing_from_exact_scope_rejected(self):
+        self.f.request["metadata"]["exact_allowed_changed_paths"].remove(C.LAYOUT_AUDIT)
+        with self.assertRaisesRegex(ValueError, "Allowed path inventory is not exact"):
+            self.f.compare()
+
+    def test_panel_completion_attribute_change_rejected(self):
+        raw = self.f.read(C.SVG).replace(b'data-complete="false"', b'data-complete="true"', 1)
+        self.f.write(C.SVG, raw)
+        with self.assertRaisesRegex(ValueError, "Complete SVG changed"):
+            self.f.compare()
+
+    def test_paint_order_change_rejected(self):
+        svg = ET.fromstring(self.f.read(C.SVG))
+        svg[:] = list(svg)[1:] + list(svg)[:1]
+        self.f.write(C.SVG, (ET.tostring(svg, encoding="unicode") + "\n").encode())
+        with self.assertRaisesRegex(ValueError, "Complete SVG changed"):
+            self.f.compare()
 
 
 if __name__ == "__main__":

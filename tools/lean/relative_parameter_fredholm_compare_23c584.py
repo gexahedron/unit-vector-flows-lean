@@ -32,7 +32,8 @@ CATALOGUE = "blueprint/atomic/catalogue.json"
 AUDIT = "blueprint/evidence/complete-source-audit.json"
 SVG = "blueprint/dependency_graph.svg"
 PAGE = "blueprint/index.html"
-CORE = {MILESTONES, CATALOGUE, AUDIT, SVG, PAGE}
+LAYOUT_AUDIT = "blueprint/layout-audit.json"
+CORE = {MILESTONES, CATALOGUE, AUDIT, SVG, PAGE, LAYOUT_AUDIT}
 FROZEN = {"blueprint/frozen.json", "blueprint/frozen_layout.json",
           "blueprint/frozen.lock.json", "blueprint/layout_areas.json"}
 GENERATED = {"sources", "mathReferences", "mathContext", "mathReferenceNote"}
@@ -316,6 +317,18 @@ def expected_svg(old_svg, before, after):
     return (ET.tostring(root, encoding="unicode") + "\n").encode(), sorted(changed)
 
 
+def expected_layout_audit(old_raw, before_files, after_files):
+    names = {"milestones.json", "layout_areas.json", "dependency_graph.svg"}
+    need(set(before_files) == set(after_files) == names, "Incomplete layout-audit input scope")
+    report = parse(old_raw)
+    need(report.get("files") == {name: sha(raw) for name, raw in before_files.items()},
+         "Original layout audit does not bind the exact baseline files")
+    # Geometry, route sharing, endpoint checks, issue records, and any other
+    # retained fields stay identical. Only these three derived hashes change.
+    report["files"] = {name: sha(raw) for name, raw in after_files.items()}
+    return (json.dumps(report, indent=2) + "\n").encode()
+
+
 def compare(repo, request_path, request_sha):
     request, owned, inventory = admit_request(repo, request_path, request_sha)
     accepted, metadata = request["accepted"], request["metadata"]
@@ -395,6 +408,13 @@ def compare(repo, request_path, request_sha):
              "New source check lacks an accepted declaration or its hypotheses")
     svg, changed_styles = expected_svg(old(SVG), before, after)
     need(read(repo, SVG) == svg, "Complete SVG changed beyond the target and derived ready borders")
+    layout_audit = expected_layout_audit(old(LAYOUT_AUDIT),
+        {"milestones.json": before_raw, "layout_areas.json": old("blueprint/layout_areas.json"),
+         "dependency_graph.svg": old(SVG)},
+        {"milestones.json": after_raw, "layout_areas.json": read(repo, "blueprint/layout_areas.json"),
+         "dependency_graph.svg": svg})
+    need(read(repo, LAYOUT_AUDIT) == layout_audit,
+         "Layout audit changed beyond the exact derived file hashes")
     old_page, new_page = old(PAGE), read(repo, PAGE)
     old_payload, new_payload = payload(old_page), payload(new_page)
     need(old_payload["meta"]["source_digest"] == sha(before_raw), "Original page has a stale milestone digest")
@@ -465,6 +485,8 @@ def compare(repo, request_path, request_sha):
         "all_peer_contracts_and_statuses_preserved": True,
         "all_frozen_geometry_and_arrows_preserved": True,
         "candidate_page_sha256": sha(new_page), "candidate_svg_sha256": sha(svg),
+        "candidate_layout_audit_sha256": sha(layout_audit),
+        "layout_audit_preserved_except_exact_file_hashes": True,
         "actual_generated_utc": new_payload["meta"]["generated"],
         "source_fingerprints_checked": len(audit["sourceSha256"]),
         "owned_root_count": len(owned), "mathematical_acceptance_granted": False,

@@ -177,7 +177,9 @@ def main():
     files = {name: {"sha256": sha(review.read(repo, name)), "git_blob": review.blob(review.read(repo, name)),
                     "bytes": len(review.read(repo, name))} for name in sorted(paths)}
     need(files[review.PAGE]["sha256"] == result["candidate_page_sha256"]
-         and files[review.SVG]["sha256"] == result["candidate_svg_sha256"], "Compared outputs changed")
+         and files[review.SVG]["sha256"] == result["candidate_svg_sha256"]
+         and files[review.LAYOUT_AUDIT]["sha256"] == result["candidate_layout_audit_sha256"],
+         "Compared outputs changed")
     need(sha(regular(self_path)) == self_row["sha256"]
          and sha(regular(comparator)) == comparator_row["sha256"]
          and sha(regular(request_path)) == args.request_sha256
