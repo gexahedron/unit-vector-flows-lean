@@ -1,7 +1,8 @@
 # Independent review of the tenth reduction: original continuation compactification
 
 Mathematical decision: **PASS, conditional on completed independent acceptance of the new PR282 source receipt.** This note does not credit the retirement before that gate.
-Original mathematical baseline: 57721fb0fd8483fda57451baae12a994f5db7b20.
+Original reviewed mathematical baseline: 57721fb0fd8483fda57451baae12a994f5db7b20.
+Current peer-approved graph baseline: 80916e15e17f9cc73a478479c25a09e7954d1329; its separate PR235 closure must be preserved exactly.
 Candidate source: 5ec8e231f83b2a0805b6d8531187bd7ed7b39cff, workflow 48640393013/1.
 The fetched Openness.lean has Git blob 8234c3405ab180339b084b5b78ddac40aab7f8e2 and is byte-for-byte identical to the already mathematically reviewed 53dda source, SHA-256 2088b28e9a27307008297a48d878634ad71c930960c11c901524823f12d9ebaa.
 
@@ -49,8 +50,8 @@ Thus no additional analytic or geometric obligation is hidden in the collar asse
 
 The proposed tenth retirement removes only continuation-maps--one-dimensional-compactification. It must not remove or promote either Open consumer, breaking-coverage, proper-ray construction, recovered index, inverses, phase normalization, class/index, extraction or count attachments.
 
-Expected total relative to the unchanged original mathematical graph: 678 actions = 605 Proved + 73 Open + 0 Conditional; six Open and four Conditional rows retired, no added action, nineteen surviving records changed only in prerequisites and appended evidence, and the same five inherited clauses remain verbatim active.
+Expected total relative to the current peer-approved graph: 678 actions = 606 Proved + 72 Open + 0 Conditional, from 688 = 606 Proved + 78 Open + 4 Conditional. Our contribution still retires six Open and four Conditional rows and adds no action. Eighteen surviving records change only prerequisites and appended evidence; the same five inherited clauses remain verbatim active. The earlier nineteen-consumer calculation preceded PR235: its now-Proved end-breaking-preglue row no longer depends on the retired identity/universal applications and must remain byte-for-byte unchanged from 809.
 
-Use an accepted merged source baseline that includes PR282. Check that the original 688 action records are unchanged from 577. Relative to that accepted source baseline, no further Lean or pin change is allowed. Independently fingerprint the new source and Audit against the accepted receipt; do not make a blanket allowance for source changes.
+Use an accepted merged source baseline that includes PR282. Check that the original 688 action records are unchanged from 809. Independently enumerate the sole peer delta from 577: end-breaking-preglue changes only files, needs, evidence and status (Open to Proved), and preserve that exact record. Do not attribute this additional peer closure to our simplification. Relative to that accepted source baseline, no further Lean or pin change is allowed. Independently fingerprint the new source and Audit against the accepted receipt; do not make a blanket allowance for source changes.
 
 The prepared ten-action verifier is deliberately locked until the exact independent receipt-review digest and accepted merge baseline are supplied. A passed implementation step alone does not unlock it. The entire original record must remain archived, and every surviving ancestor set must be the old one minus exactly the ten retired IDs.

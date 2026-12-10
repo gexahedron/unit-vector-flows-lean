@@ -12,7 +12,8 @@ from pathlib import Path
 
 REPO = Path(sys.argv[1] if len(sys.argv)>1 else "/tmp/jain-simplify-7cbd")
 OUT = Path(sys.argv[2] if len(sys.argv)>2 else "/tmp/jain-7cbd-external-recovered")
-ORIGINAL = "57721fb0fd8483fda57451baae12a994f5db7b20"
+HISTORICAL = "57721fb0fd8483fda57451baae12a994f5db7b20"
+ORIGINAL = "80916e15e17f9cc73a478479c25a09e7954d1329"
 assert len(sys.argv)>3, "Supply the independently accepted PR282 merge baseline explicitly"
 BASE = sys.argv[3]
 assert len(BASE)==40 and all(c in "0123456789abcdef" for c in BASE)
@@ -52,7 +53,16 @@ old_doc=before("blueprint/milestones.json")
 new_doc=current("blueprint/milestones.json")
 old,new=indexed(old_doc),indexed(new_doc)
 historical=indexed(json.loads(subprocess.check_output(["git","show",f"{ORIGINAL}:blueprint/milestones.json"],cwd=REPO)))
-assert old == historical, "Accepted source baseline changed original action contracts"
+assert old == historical, "Accepted topology source baseline changed peer-approved original action contracts"
+pre_peer=indexed(json.loads(subprocess.check_output(["git","show",f"{HISTORICAL}:blueprint/milestones.json"],cwd=REPO)))
+assert set(pre_peer)==set(historical)
+peer_changed={i for i in historical if historical[i]!=pre_peer[i]}
+assert peer_changed=={"continuation-homotopies--end-breaking-preglue"}
+peer_id=next(iter(peer_changed))
+peer_fields={k for k in set(historical[peer_id])|set(pre_peer[peer_id]) if historical[peer_id].get(k)!=pre_peer[peer_id].get(k)}
+assert peer_fields=={"files","needs","evidence","status"}
+assert pre_peer[peer_id]["status"]=="open" and historical[peer_id]["status"]=="proved"
+assert new[peer_id]==historical[peer_id], "Peer closure was changed by simplification"
 assert RECEIPT_SHA256 != "PENDING_INDEPENDENT_ACCEPTANCE", "Fresh artifact acceptance has not yet been bound"
 assert sha((REPO/RECEIPT_PATH).read_bytes()) == RECEIPT_SHA256
 assert sha((REPO/NEW_SOURCE).read_bytes()) == EXPECTED_SOURCE_SHA256
@@ -64,8 +74,8 @@ migration=current("blueprint/evidence/proof-reduction-7cbd/migration.json")
 retired=set(old)-set(new)
 assert retired==EXPECTED==set(spec["retirements"])
 assert not set(new)-set(old)
-assert counts(old)=={"nodes":688,"proved":605,"open":79,"conditional":4}
-assert counts(new)=={"nodes":678,"proved":605,"open":73,"conditional":0}
+assert counts(old)=={"nodes":688,"proved":606,"open":78,"conditional":4}
+assert counts(new)=={"nodes":678,"proved":606,"open":72,"conditional":0}
 
 def ancestors(nodes):
     memo={}
@@ -97,7 +107,7 @@ for i in new:
         assert set(fields)<={"needs","evidence"},(i,fields)
         assert new[i]["evidence"].startswith(old[i]["evidence"]),i
         changed.append({"id":i,"fields":fields,"needs":new[i].get("needs",[])})
-assert len(changed)==19
+assert len(changed)==18
 for i in ["transverse-test-image--independent-weighted-map", "cylindrical-comparison--comparison-chain-maps"]:
     assert old[i]["status"] == new[i]["status"] == "open"
 assert old["continuation-maps--one-dimensional-compactification"]["needs"] == ["continuation-maps--breaking-coverage"]
@@ -211,6 +221,8 @@ metadata=[
 report={
  "review":"PASS","reviewDate":"2026-12-10","baseline":BASE,
  "originalMathematicalBaseline":ORIGINAL,
+ "historicalBaseline":HISTORICAL,
+ "separatePeerClosure":{"id":peer_id,"fields":sorted(peer_fields),"from":"open","to":"proved","preservedExactly":True},
  "originalActionContractsUnchangedByAcceptedSourceMerge":True,
  "acceptedNewSourceFiles":source_delta,
  "acceptedTopologySourceSha256":EXPECTED_SOURCE_SHA256,
