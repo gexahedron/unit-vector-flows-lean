@@ -3,6 +3,7 @@ module
 public import JainFirst.Unconditional.RelativeHomotopyChartCover.AllProblems
 public import JainFirst.Unconditional.RelativeHomotopyChartCover.Selected
 public import JainFirst.Unconditional.RelativeHomotopyChartCover.Carriers
+public import JainFirst.Pairwise.NativeCylindricalSelectedComparisonInterfaces
 
 /-!
 # Countable covers on the actual retained full problem carriers
@@ -115,7 +116,8 @@ theorem ordinary_allStages_countableNativeJointZeroCover
   let : Countable Tag := inferInstance
   let : SecondCountableTopology Λ := secondCountableTopology_hilbertParameters
   exact countableNativeJointZeroCover_allProblems
-    (fun _ : Tag ↦ Fibre₀) (fun _ : Tag ↦ Fibre₀) (fun _ : Tag ↦ Pt)
+    (fun _ : Tag ↦ Fibre₀)
+    (fun _ : Tag ↦ ModelPi (fun _ : Dart D ↦ R²)) (fun _ : Tag ↦ Pt)
     (fun _ : Tag ↦ sphereProductModel (Dart D))
     (fun _ : Tag ↦ sphereProductForm (Dart D)) (fun _ : Tag ↦ Λ)
     Fam Lo Hi Inputs Outputs ChartIndex (fun _ _ ↦ Fibre₀) δ planes
@@ -212,7 +214,19 @@ variable
       C(ChordInterval × ChordInterval,
         CobordismFixedBoundaryAmbient (RemainingDart edge → UnitSphere)))
   (domains : ∀ k j, Set (StripW1p δ (planes k j) 4 × (ℝ × (Λ × Λ))))
-  (charts : ∀ k, OriginalWeightedCharts
+  (charts : ∀ k : (Σ s : {s : Finset D // edge ∉ s}, Σ d : Bool,
+    HamiltonianChord (retainedData hQ W pstar (Subtype.val s) (bstar (Subtype.val s)))
+      (NativeCylindricalSelectedComparison.movingLowerTrack G edge
+        (Native.Slice.Block.productStructure_compatible (Dart D))
+        (manuscriptUpper hR edge) (manuscriptUpper_compatible hR edge)
+        (NativeCylindricalAdmissible.bufferedWindow W) a d chordStart)
+      (BraneData.support (upperBrane edge hR (Subtype.val s))) ×
+    HamiltonianChord (retainedData hQ W pstar (Subtype.val s) (bstar (Subtype.val s)))
+      (NativeCylindricalSelectedComparison.movingLowerTrack G edge
+        (Native.Slice.Block.productStructure_compatible (Dart D))
+        (manuscriptUpper hR edge) (manuscriptUpper_compatible hR edge)
+        (NativeCylindricalAdmissible.bufferedWindow W) a d chordStart)
+      (BraneData.support (upperBrane edge hR (Subtype.val s)))), OriginalWeightedCharts
     (fun p : ℝ × (Λ × Λ) ↦ NativeRelativeContinuationMoving.translatedData
       (Family.family (K (Sigma.fst k) (Sigma.fst (Sigma.snd k))))
       (Family.family (K (Sigma.fst k) (Bool.not (Sigma.fst (Sigma.snd k)))))
@@ -258,7 +272,9 @@ theorem retainedMoving_allStages_countableNativeJointZeroCover
   let : Countable Tag := inferInstance
   let : SecondCountableTopology Λ := secondCountableTopology_hilbertParameters
   exact countableNativeJointZeroCover_allProblems
-    (fun _ : Tag ↦ Fibre₀) (fun _ : Tag ↦ Fibre₀) (fun _ : Tag ↦ Pt)
+    (fun _ : Tag ↦ Fibre₀)
+    (fun _ : Tag ↦ ModelProd (ModelProd ℂ (ModelProd R² R²))
+      (ModelPi (fun _ : RD ↦ R²))) (fun _ : Tag ↦ Pt)
     (fun _ : Tag ↦ Model) (fun _ : Tag ↦ edgeForm RD)
     (fun _ : Tag ↦ Λ × Λ)
     Fam Lo Hi Inputs Outputs ChartIndex (fun _ _ ↦ Fibre₀) δ planes
