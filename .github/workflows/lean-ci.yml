@@ -98,14 +98,97 @@ jobs:
           fi
           python3 tools/lean/ci.py plan "${args[@]}"
           python3 -c 'import json; print("has-roots=" + str(bool(json.load(open(".lean-ci/plan.json"))["roots"])).lower())' >> "$GITHUB_OUTPUT"
+      - name: Select homotopy dependency-cache lineage
+        id: cache-lineage
+        if: steps.plan.outputs.has-roots == 'true'
+        env:
+          LEAN_ABI: ${{ steps.cache-key.outputs.key }}
+        run: |
+          python3 - <<'PY'
+          import json, os
+          plan = json.load(open(".lean-ci/plan.json"))
+          owned = plan.get("action") == "continuation-homotopies--parameter-small-energy"
+          prefix = "lean-v1-" + os.environ["LEAN_ABI"]
+          if owned:
+              prefix += "-homotopy-small-energy-f15f-main-48169698680-1"
+          with open(os.environ["GITHUB_OUTPUT"], "a") as out:
+              print("prefix=" + prefix, file=out)
+              print("homotopy=" + str(owned).lower(), file=out)
+          PY
       - name: Restore compatible incremental artifacts
+        id: incremental-cache
         if: steps.plan.outputs.has-roots == 'true'
         uses: actions/cache/restore@v4
         with:
           path: .lean-ci/cache
-          key: lean-v1-${{ steps.cache-key.outputs.key }}-${{ github.sha }}-${{ github.run_attempt }}
+          key: ${{ steps.cache-lineage.outputs.prefix }}-${{ github.sha }}-${{ github.run_attempt }}
           restore-keys: |
-            lean-v1-${{ steps.cache-key.outputs.key }}-
+            ${{ steps.cache-lineage.outputs.prefix }}-
+      - name: Restore pinned main homotopy dependency baseline
+        id: homotopy-baseline
+        if: steps.plan.outputs.has-roots == 'true' && steps.cache-lineage.outputs.homotopy == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RESTORED_CACHE_KEY: ${{ steps.incremental-cache.outputs.cache-matched-key }}
+          CACHE_PREFIX: ${{ steps.cache-lineage.outputs.prefix }}
+        run: |
+          python3 - <<'PY'
+          import json, os, pathlib, shutil, subprocess
+          repository = "gexahedron/unit-vector-flows-lean"
+          producer_run = 48169698680
+          producer_head = "8dff0128950400292d98f16e584be93e058ac31e"
+          expected_abi = "46bc52e7df9951794fac271d46a5013a"
+          artifact_id = 16223281123
+          zip_digest = "sha256:c2d351c71d4fe6482ae076447b46f9e58688d7022c5d13c359dcbd321bcb581f"
+          archive_sha256 = "3d6f3eb2457059362a4cea43697333472e2b4df61c75aff7db2b14aab979b051"
+          def output(args):
+              return subprocess.check_output(args, text=True).strip()
+          def api(path):
+              return json.loads(output(["gh", "api", "--method", "GET", path]))
+          abi = output(["python3", "tools/lean/ci.py", "key"])
+          if abi != expected_abi:
+              raise SystemExit("Pinned homotopy baseline has another toolchain/configuration ABI")
+          cache = pathlib.Path(".lean-ci/cache")
+          if cache.is_symlink() or any(p.is_symlink() for p in cache.rglob("*")):
+              raise SystemExit("Refusing linked cache state")
+          existing = [p for p in cache.rglob("*") if p.is_file()]
+          if existing:
+              key = os.environ.get("RESTORED_CACHE_KEY", "")
+              if not key.startswith(os.environ["CACHE_PREFIX"] + "-"):
+                  raise SystemExit("Nonempty native cache is not from the qualified homotopy lineage")
+              print("JAIN_F15F_BASELINE " + json.dumps({
+                  "status": "reuse-qualified-lineage", "cache_key": key,
+                  "native_files": len(existing), "abi": abi}))
+              raise SystemExit(0)
+          run = api(f"repos/{repository}/actions/runs/{producer_run}")
+          expected = {"id": producer_run, "head_sha": producer_head, "head_branch": "main",
+                      "event": "push", "path": ".github/workflows/lean-ci.yml",
+                      "status": "completed", "conclusion": "success", "run_attempt": 1}
+          if any(run.get(key) != value for key, value in expected.items()):
+              raise SystemExit("Pinned producer identity/status differs")
+          if run["head_repository"]["full_name"] != repository or run["repository"]["full_name"] != repository:
+              raise SystemExit("Pinned producer repository differs")
+          artifacts = api(f"repos/{repository}/actions/runs/{producer_run}/artifacts?per_page=100")["artifacts"]
+          matches = [a for a in artifacts if a["name"] == "lean-checkpoint-1"]
+          if len(matches) != 1:
+              raise SystemExit("Pinned checkpoint artifact is missing or ambiguous")
+          artifact = matches[0]
+          if (artifact["id"] != artifact_id or artifact.get("digest") != zip_digest
+                  or artifact.get("expired") or artifact["size_in_bytes"] != 3599096777):
+              raise SystemExit("Pinned checkpoint artifact identity/checksum metadata differs")
+          free = shutil.disk_usage(".lean-ci").free
+          print("JAIN_F15F_BASELINE " + json.dumps({
+              "status": "fetch-into-empty-cache", "producer": expected, "repository": repository,
+              "artifact_id": artifact_id, "artifact_zip_digest": zip_digest,
+              "checkpoint_sha256": archive_sha256, "abi": abi, "free_bytes": free,
+              "validation": "pinned GitHub artifact metadata; standard fetch verifies archive, every member, and complete runtime identity"}))
+          if free < 2 * artifact["size_in_bytes"]:
+              raise SystemExit("Insufficient free space even for pinned checkpoint transport")
+          subprocess.run(["python3", "tools/lean/ci.py", "fetch",
+                          "--repository", repository, "--run", str(producer_run),
+                          "--attempt", "1"], check=True)
+          print("JAIN_F15F_BASELINE restored full trusted dependency progress; owned proofs require fresh checks")
+          PY
       - name: Restore locked package sources and official mathlib cache
         if: steps.plan.outputs.has-roots == 'true'
         run: |
@@ -124,11 +207,11 @@ jobs:
           python3 tools/lean/ci.py build --plan .lean-ci/plan.json \
             --jobs 1 --memory-mib 10000 "${args[@]}"
       - name: Preserve incremental progress, including failed builds
-        if: always() && steps.cache-key.outcome == 'success' && steps.plan.outputs.has-roots == 'true'
+        if: always() && steps.cache-key.outcome == 'success' && steps.plan.outputs.has-roots == 'true' && steps.cache-lineage.outcome == 'success' && (steps.cache-lineage.outputs.homotopy != 'true' || steps.homotopy-baseline.outcome == 'success')
         uses: actions/cache/save@v4
         with:
           path: .lean-ci/cache
-          key: lean-v1-${{ steps.cache-key.outputs.key }}-${{ github.sha }}-${{ github.run_attempt }}
+          key: ${{ steps.cache-lineage.outputs.prefix }}-${{ github.sha }}-${{ github.run_attempt }}
       - name: Package a portable checkpoint and complete logs
         if: always() && steps.cache-key.outcome == 'success' && steps.plan.outputs.has-roots == 'true'
         run: |
