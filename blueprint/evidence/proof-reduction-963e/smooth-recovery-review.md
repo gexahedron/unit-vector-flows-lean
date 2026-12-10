@@ -83,6 +83,4 @@ at the compactified infinite ends, uniform derivative estimate, native
 parameter continuity, finite energy, or recovered operator index is
 claimed by this application.
 
-Independent review of the original contracts, cited theorem types and
-the exact round-trip range identity is required before adopting either
-retirement.
+Independent original-contract review has checked both exact theorem applications, the original round-trip range identity, the same correction value of sigma, full boundary/end data, and the absence of a native-strip or finite-energy premise. Both retirements are approved as direct deductions; every analytic producer remains Open.
