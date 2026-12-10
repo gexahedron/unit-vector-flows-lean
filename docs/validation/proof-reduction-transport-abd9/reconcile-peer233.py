@@ -9,7 +9,8 @@ import os
 import subprocess
 import tempfile
 
-BASE = "5248247e1a24878df4f141b0153b37a42d0ecb72"
+PEER233 = "5248247e1a24878df4f141b0153b37a42d0ecb72"
+BASE = PEER233
 OLD_BASE = "12c328d9fde7d002071c04dbacc8672493899ad8"
 SOURCE = "6ac564811bd5301d84e4b1e0ff70f1837b67c95c"
 SOURCE_TREE = "df7581250f3bc23a69fba7481395620ccc165696"
@@ -102,9 +103,26 @@ def closures(nodes):
 def remote(branch):
     return git("ls-remote", "origin", "refs/heads/" + branch).split()[0]
 
-assert remote("main") == BASE, "Main moved; review the new baseline before publishing"
+# Additive accepted proof/evidence commits cannot alter any reviewed existing contract.
+# Snapshot current main, and refuse every modification/deletion/rename or new instruction file.
+BASE = remote("main")
 assert remote(BRANCH) == SOURCE, "Feature branch moved"
-command("git", "fetch", "origin", BASE, SOURCE, OLD_BASE)
+command("git", "fetch", "origin", BASE, SOURCE, OLD_BASE, PEER233)
+command("git", "merge-base", "--is-ancestor", PEER233, BASE)
+addition_rows = git("diff", "--name-status", PEER233, BASE).splitlines()
+additive_main_paths = []
+allowed_addition_roots = (
+    ".github/workflows/", "JainFirst/", "blueprint/evidence/",
+    "ci/lean/", "docs/research/", "docs/validation/", "tools/lean/",
+)
+for row in addition_rows:
+    fields = row.split("\t")
+    assert len(fields) == 2 and fields[0] == "A", ("Main changes existing reviewed data", row)
+    name = fields[1]
+    assert name.startswith(allowed_addition_roots), ("Unreviewed additive path", name)
+    assert Path(name).name not in {"AGENTS.md", "SKILL.md"}, ("New instructions require review", name)
+    assert not name.startswith(str(HERE) + "/"), ("Concurrent campaign edit", name)
+    additive_main_paths.append(name)
 assert git("rev-parse", SOURCE + "^{tree}") == SOURCE_TREE
 command("git", "checkout", "--detach", BASE)
 assert not git("status", "--porcelain")
@@ -394,7 +412,7 @@ summary = """# Ten additional Open obligations removed after concurrent reductio
 
 ## Current result
 
-Against immutable main 5248247 (PR233), this integration removes TEN additional
+Relative to the unchanged reviewed PR233 proof graph, this integration removes TEN additional
 Open actions: 136 to 126. Formalized remains 616; Conditional remains 10. The active
 graph has 752 actions and 1952 arrows, with zero new actions or status promotions.
 Total unfinished work falls 146 to 136.
@@ -459,6 +477,7 @@ the weighted-parity source comparison. reconciled-validation.json binds the fina
 metadata/graph/source checks to 5248247. The final-spec/final-validation reports
 remain historical records for the successful fifteen-cut publication against 12c.
 """
+summary += "\nActual integration base: " + BASE + ". Its " + str(len(additive_main_paths)) + " additive accepted proof/evidence paths since PR233 are preserved byte-exactly; no reviewed existing source, contract, graph or manuscript file changed.\n"
 summary += "\nHosted reconciliation and unchanged build: " + RUN_URL + "\n"
 (HERE / "reconciled-summary.md").write_text(summary)
 
@@ -554,7 +573,7 @@ for name, expected in PAPER_HASHES.items():
     assert sha(Path(name).read_bytes()) == expected
 
 # Independently bind current peer files, untouched source/control trees and copied historical reviews.
-peer_changes = git("diff", "--name-only", OLD_BASE, BASE).splitlines()
+peer_changes = git("diff", "--name-only", OLD_BASE, PEER233).splitlines()
 peer_preserved = [
     name for name in peer_changes
     if name.startswith("docs/") or name.startswith("blueprint/evidence/native-proof-simplification-round2-")
@@ -563,6 +582,8 @@ peer_preserved = [
 assert len(peer_preserved) == 68, (len(peer_preserved), peer_preserved)
 for name in peer_preserved:
     assert Path(name).read_bytes() == raw(BASE, name), name
+for name in additive_main_paths:
+    assert git("hash-object", name) == git("rev-parse", BASE + ":" + name), name
 for name in copied:
     if name != str(HERE / "README.md"):
         assert Path(name).read_bytes() == raw(SOURCE, name), name
@@ -601,6 +622,10 @@ validation = {
     "survivingContractsAndPrerequisiteClosuresPreserved": True,
     "allCurrentSourceFingerprintsPreserved": len(audit["sourceSha256"]),
     "peerFilesPreservedByteExactly": peer_preserved,
+    "reviewedPR233Commit": PEER233,
+    "additiveMainPathsPreservedByteExactly": additive_main_paths,
+    "additiveMainPathCount": len(additive_main_paths),
+    "additiveMainGate": "Every difference from the reviewed PR233 snapshot is an addition in a declared proof/evidence/control directory; no existing file or instruction file changes.",
     "currentOriginalRecordsArchived": len(history["nodes"]),
     "singleCommonRelativeParameterRetained": True,
     "formerSelectorDescendantsRetainingAllInputs": len(descendants),

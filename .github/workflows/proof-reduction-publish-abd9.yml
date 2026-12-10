@@ -10,7 +10,7 @@ permissions:
 
 concurrency:
   group: proof-reduction-publish-abd9
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
   publish:
@@ -20,5 +20,5 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 1
-      - name: Reconcile PR233, validate and publish ten additional reductions
+      - name: Preserve additive main progress and publish the reviewed ten reductions
         run: python3 docs/validation/proof-reduction-transport-abd9/reconcile-peer233.py
