@@ -1,0 +1,55 @@
+name: Disc raw fixed Paper diagnostic export ea06
+on:
+  push:
+    branches: [codex/ea06-disc-packet-diagnostics]
+    paths:
+      - tools/lean/disc_raw_packet_diagnostics_ea06.py
+      - .github/workflows/disc-raw-packet-diagnostics-ea06.yml
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: ea06-disc-packet-diagnostics
+  cancel-in-progress: false
+jobs:
+  diagnostics:
+    if: github.repository == 'gexahedron/unit-vector-flows-lean' && github.event_name == 'push' && github.ref == 'refs/heads/codex/ea06-disc-packet-diagnostics'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Read only the immutable diagnostic controller
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          fetch-depth: 1
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/lean/disc_raw_packet_diagnostics_ea06.py
+            /.github/workflows/disc-raw-packet-diagnostics-ea06.yml
+      - name: Authenticate failed packet and publish fixed detached diagnostic blobs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PY'
+          import hashlib
+          from pathlib import Path
+          p = Path('tools/lean/disc_raw_packet_diagnostics_ea06.py')
+          expected = 'c29966adb7ea28f646b806dbec6d555df85d5b8bc3b943d903fc879f3637a9ed'
+          if hashlib.sha256(p.read_bytes()).hexdigest() != expected:
+              raise SystemExit('Reviewed diagnostic helper bytes differ')
+          PY
+          python3 tools/lean/disc_raw_packet_diagnostics_ea06.py
+      - name: Preserve bounded diagnostic files and export index
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: ea06-disc-paper-diagnostic-export-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/ea06-disc-diagnostics-48585794580/export/*
+            ${{ runner.temp }}/ea06-disc-diagnostics-48585794580/failure.json
+          if-no-files-found: warn
+          include-hidden-files: true
+          retention-days: 30
+          compression-level: 6
