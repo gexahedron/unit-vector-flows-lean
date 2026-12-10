@@ -5,6 +5,7 @@ public import JainFirst.Pairwise.NativeSelectedContinuationReadoutFrameChange
 public import JainFirst.Unconditional.ContinuationPreglueResidual.Norm
 public import JainFirst.Floer.V4.PairExistence.SpatialTubeCoefficientFirstJet
 import all JainFirst.Floer.V4.PairExistence.CompactFiberDerivative
+import all JainFirst.Floer.StripDomain
 
 /-!
 # Actual preglue/component frames at points of physical coincidence
@@ -108,6 +109,7 @@ variable (A : FixedCoefficients incl F) (g : ChartReadoutGeometry incl C)
   {centre : C(Square, M)}
   (W : FramedSectionAt K δ lower upper lowerBrane upperBrane input output A centre)
 
+omit [FiniteDimensional ℝ Amb] in
 private theorem preglue_vertical_atCentre
     {z : Point} (hz : z ∈ Floer.closedStrip) (a : E) :
     fiberDerivative A.readout (stripMap W.features z, 0) a =
@@ -121,7 +123,7 @@ private theorem preglue_leftInverse_atCentre
       (fiberDerivative A.readout (stripMap W.features z, 0))
       (mfderiv I 𝓘(ℝ, Amb) incl (stripMap centre z) a) = W.tube.frame 0 z a := by
   rw [← readout_vertical_centre_frame W hz a]
-  simpa only [fiberDerivative] using
+  simpa only [fiberDerivative, Floer.stripMap] using
     (cobordismFixedBoundary_smoothLeftInverse_left _
       (A.readout_injective _ (W.features_mem (stripParameter z.1, chordParameter z.2)))
       (W.tube.frame 0 z a))
@@ -217,7 +219,7 @@ theorem componentToPreglueReadout_mem_lower_plane
     constructor <;> norm_num
   have hFrames := componentToPreglueReadout_eq_frames A g V
     (C.tube.core_subset_region hx) 0 hz (by simpa only [hPairZero, add_zero] using hPoint)
-  rw [hFrames]
+  rw [hFrames, hPairZero, add_zero]
   change V.tube.frame 0 (s, 0) ((C.tube.frame x (s, 0)).symm a) ∈ V.planes false s ↔
     a ∈ C.planes false s
   have hSource := C.lower_tangent x hx s ((C.tube.frame x (s, 0)).symm a)
@@ -240,7 +242,7 @@ theorem componentToPreglueReadout_mem_upper_plane
     constructor <;> norm_num
   have hFrames := componentToPreglueReadout_eq_frames A g V
     (C.tube.core_subset_region hx) 0 hz (by simpa only [hPairZero, add_zero] using hPoint)
-  rw [hFrames]
+  rw [hFrames, hPairZero, add_zero]
   change V.tube.frame 0 (s, 1) ((C.tube.frame x (s, 1)).symm a) ∈ V.planes true s ↔
     a ∈ C.planes true s
   have hSource := C.upper_tangent x hx s ((C.tube.frame x (s, 1)).symm a)
