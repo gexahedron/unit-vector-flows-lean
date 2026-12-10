@@ -1,0 +1,84 @@
+name: B376 original artifact review
+
+# Temporary read-only evidence receiver; this is not a proof or status promotion.
+"on":
+  push:
+    branches: [codex/jain-b376-artifact-review]
+    paths:
+      - .github/workflows/lean-b376-artifact-review.yml
+      - tools/lean/receive_native_b376_report_v1.py
+      - tools/lean/download_b376_artifact_inputs_v1.py
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: b376-artifact-review-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  review-original-artifact:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      PYTHONUNBUFFERED: '1'
+      PRODUCER_ARTIFACT_ID: 'PENDING_AUTHENTICATED_ARTIFACT'
+      PRODUCER_ARTIFACT_SHA256: PENDING_AUTHENTICATED_ARTIFACT
+      RECEIVER_SOURCE_SHA256: 1ff5810b8c3e2e7c682bc7b56d6f9daa48b8ac48dbb97fd1cf8ffaa40a8487b2
+      DOWNLOADER_SOURCE_SHA256: af724e0f1e9ffbc3c74919df7f07d1cd3d237af6f250d0d708c4f1acfd970d95
+    steps:
+      - name: Check out the exact receiver source
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 1
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Bind receiver controls and check syntax
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import hashlib, os, stat, subprocess
+          def git(*args):
+              return subprocess.check_output(["git", *args])
+          source = git("rev-parse", "HEAD").decode().strip()
+          assert source == os.environ["GITHUB_SHA"] == os.environ["GITHUB_WORKFLOW_SHA"]
+          pins = {
+              "tools/lean/receive_native_b376_report_v1.py": os.environ["RECEIVER_SOURCE_SHA256"],
+              "tools/lean/download_b376_artifact_inputs_v1.py": os.environ["DOWNLOADER_SOURCE_SHA256"],
+              "docs/validation/continuation-moving-labels-b376/audit-expected-heads.json":
+                  "f26e48d3d981af315dd84b0c31bf0fe72e4601de267b36b24509dd758809df98",
+          }
+          for name in [*pins, ".github/workflows/lean-b376-artifact-review.yml"]:
+              path = Path(name)
+              assert not path.is_symlink() and stat.S_ISREG(path.stat().st_mode)
+              raw = path.read_bytes()
+              assert raw == git("show", source + ":" + name)
+              if name in pins:
+                  assert hashlib.sha256(raw).hexdigest() == pins[name]
+          PY
+          python3 -m py_compile tools/lean/receive_native_b376_report_v1.py tools/lean/download_b376_artifact_inputs_v1.py
+      - name: Download the exact successful producer artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 tools/lean/download_b376_artifact_inputs_v1.py \
+            --artifact-id "$PRODUCER_ARTIFACT_ID" \
+            --artifact-sha256 "$PRODUCER_ARTIFACT_SHA256"
+      - name: Verify original evidence and emit the complete framed mathematical report
+        run: |
+          python3 tools/lean/receive_native_b376_report_v1.py \
+          --artifact-zip .b376-received-inputs/producer.zip \
+          --run-json .b376-received-inputs/producer-run.json \
+          --job-json .b376-received-inputs/producer-job.json \
+          --artifact-json .b376-received-inputs/producer-artifact.json \
+          --workflow-yaml .b376-received-inputs/producer-workflow.yml \
+          --expected-heads-json docs/validation/continuation-moving-labels-b376/audit-expected-heads.json \
+          --attempt 1 --job-id 148751502636 \
+          --artifact-id "$PRODUCER_ARTIFACT_ID" \
+          --artifact-sha256 "$PRODUCER_ARTIFACT_SHA256" \
+          --reviewed-source-sha256 "$RECEIVER_SOURCE_SHA256" \
+          --receiver-commit "$GITHUB_SHA"
