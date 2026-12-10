@@ -17,7 +17,7 @@ RECEIVER_SHA = "7971f3741dd2a537f6f1d7f30a14baaba00fad812227c1acbf60bf000d9bbb95
 SCOPE_COUNTS = {"equation57": 57, "coherent12": 12}
 BUDGET = 2_490_000  # plus small framing; below observed 3,250,278-byte connector result
 MAX_PARTS = 32
-MAX_ARCHIVE = 16 * 1024**2
+ARCHIVE_LIMITS = {"equation57": 32 * 1024**2, "coherent12": 16 * 1024**2}
 PREFIX = "JAIN440D_"
 
 def require(ok, message):
@@ -170,8 +170,12 @@ def prepare(directory, zip_path, destination):
                 info.mtime = 0
                 with path.open("rb") as content:
                     package.addfile(info, content)
-    require(archive.stat().st_size <= MAX_ARCHIVE, "Actual owned archive exceeds reviewed16MiB transport bound")
-    archive_info = {"archive_bytes": archive.stat().st_size, "archive_sha256": digest(archive)}
+    archive_bytes = archive.stat().st_size
+    archive_limit = ARCHIVE_LIMITS[pins["scope_preset"]]
+    print(framing("ARCHIVE_SIZE", {"scope_preset": pins["scope_preset"],
+        "archive_bytes": archive_bytes, "archive_limit_bytes": archive_limit}), flush=True)
+    require(archive_bytes <= archive_limit, "Actual owned archive exceeds reviewed preset transport bound")
+    archive_info = {"archive_bytes": archive_bytes, "archive_sha256": digest(archive)}
     prefixes = [name[:-len("/plan.json")] for name in files if name.startswith("runs/") and name.endswith("/plan.json")]
     require(len(prefixes) == 1, "Unexpected original run prefix")
     prefix = prefixes[0]

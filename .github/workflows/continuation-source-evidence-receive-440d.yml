@@ -55,7 +55,7 @@ jobs:
           path = directory / "hosted-source-transport-440d.py"
           source = path.read_bytes()
           blob = hashlib.sha1(b"blob " + str(len(source)).encode() + b"\0" + source).hexdigest()
-          assert blob == "10d4ffde45ffb7173161cfac04ecf8aba22aed97"
+          assert blob == "f195ffebb1a3ee8c153083ab26b2f6ce13e1eee7"
           subprocess.run(["python3", str(path), "selftest"], check=True)
           PY
       - name: Read the immutable completed producer artifact
@@ -114,7 +114,7 @@ jobs:
           helper = Path("owned-transport/hosted-source-transport-440d.py")
           source = helper.read_bytes()
           blob = hashlib.sha1(b"blob " + str(len(source)).encode() + b"\0" + source).hexdigest()
-          assert blob == "10d4ffde45ffb7173161cfac04ecf8aba22aed97"
+          assert blob == "f195ffebb1a3ee8c153083ab26b2f6ce13e1eee7"
           index = int(os.environ["PART_INDEX"])
           assert 1 <= index < 32
           subprocess.run(["python3", str(helper), "emit", "--out", "owned-transport", "--part", str(index)], check=True)
