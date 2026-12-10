@@ -1,0 +1,17 @@
+module
+
+@[expose] public noncomputable section
+
+class Boundaryless (a : Type) : Prop where
+  property : True
+
+class Smooth (a : Type) : Prop where
+  property : True
+
+variable {N0 N1 : Type}
+
+theorem endpoint_statement
+    [Boundaryless N0] [Boundaryless N1]
+    [Smooth N0] [Smooth N1]
+    (x : N0) (y : N1) : x = x ∧ y = y := by
+  constructor <;> rfl
