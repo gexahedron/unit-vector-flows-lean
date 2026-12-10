@@ -147,7 +147,7 @@ private theorem mixed_clearance_nearest_probe_limit
         Bool.false_eq_true,ite_false,sub_zero]
       exact div_nonneg hxI.1 (hd n).le
     · change 0 ≤ (-((x n-proj n)/(d n:ℂ))).im
-      simp only [Complex.neg_im,Complex.div_ofReal_im,Complex.sub_im,hProjEdge,
+      simp only [Complex.div_ofReal_im,Complex.sub_im,hProjEdge,
         ite_true,← neg_div,neg_sub]
       exact div_nonneg (sub_nonneg.2 hxI.2) (hd n).le
   have hzHP : z ∈ HP :=

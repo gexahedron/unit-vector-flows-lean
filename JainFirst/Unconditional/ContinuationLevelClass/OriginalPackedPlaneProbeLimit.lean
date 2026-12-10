@@ -285,7 +285,9 @@ theorem native_packed_plane_vacant_probe_limit
   have hSource : L ξ+(s (sel (τ n)),0) = L (probe n) := by
     dsimp [ξ]
     rw [map_sub,hReal,sub_add_cancel]
-  simpa only [selectedBubbleWindowMap_eq,Function.comp_apply,hSource] using hValue
+  change stripMap (u (P.subsequence (sel (τ n)))).map (L (probe n)) ∈ U
+  have hSubsequence : P'.subsequence (τ n) = P.subsequence (sel (τ n)) := rfl
+  simpa only [selectedBubbleWindowMap_eq,Function.comp_apply,hSource,hSubsequence] using hValue
 
 end Vacant
 end JainFirst.Unconditional.ContinuationBubbles

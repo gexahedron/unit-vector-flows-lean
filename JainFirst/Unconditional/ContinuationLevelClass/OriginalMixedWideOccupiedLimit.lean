@@ -267,7 +267,7 @@ theorem cylindrical_packed_mixed_wide_nearest_occupied_probe_limit
         Bool.false_eq_true,ite_false,sub_zero]
       exact div_nonneg hxI.1 (hDk n).le
     · change 0 ≤ (-((x n-proj n)/(Dk n:ℂ))).im
-      simp only [Complex.neg_im,Complex.div_ofReal_im,Complex.sub_im,hProjEdge,
+      simp only [Complex.div_ofReal_im,Complex.sub_im,hProjEdge,
         ite_true,← neg_div,neg_sub]
       exact div_nonneg (sub_nonneg.2 hxI.2) (hDk n).le
   have hzHP : z ∈ HP :=
