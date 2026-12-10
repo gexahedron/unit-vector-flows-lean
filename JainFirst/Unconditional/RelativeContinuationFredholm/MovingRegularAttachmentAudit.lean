@@ -6,13 +6,16 @@ public import JainFirst.Pairwise.NativeRelativeContinuationSectionMovingSelected
 import all JainFirst.Pairwise.NativeRelativeContinuationSectionMovingSelectedAttachment
 public import JainFirst.Unconditional.RelativeContinuationFredholm.MovingRegularAttachment
 import all JainFirst.Unconditional.RelativeContinuationFredholm.MovingRegularAttachment
+public import JainFirst.Unconditional.ContinuationIdentityFace.Selected
+import all JainFirst.Unconditional.ContinuationIdentityFace.Selected
 import Lean
 
 /-!
 # Exhaustive audit of the actual retained moving selection
 
-All declarations whose actual module origin is one of the three active
-selection modules are inventoried, including private and generated declarations.
+All declarations whose actual module origin is one of the four selection
+modules are inventoried, including private and generated declarations.
+The indexed identity constructor retains its original certificate in the same packet.
 Required old selectors and identity regularity heads are checked alongside the
 new literal state/neck Fredholm projections. Recursive axioms are limited to
 propext, Classical.choice and Quot.sound. Complete types and required definition
@@ -34,7 +37,8 @@ run_cmd do
   let owners : Array Name := #[
     `JainFirst.Unconditional.RelativeIdentityRegularity.SelectedIdentityAdoption,
     `JainFirst.Pairwise.NativeRelativeContinuationSectionMovingSelectedAttachment,
-    `JainFirst.Unconditional.RelativeContinuationFredholm.MovingRegularAttachment]
+    `JainFirst.Unconditional.RelativeContinuationFredholm.MovingRegularAttachment,
+    `JainFirst.Unconditional.ContinuationIdentityFace.Selected]
   let required : Array (Name × Name × String) := #[
     (`JainFirst.Unconditional.RelativeIdentityRegularity.Adoption.NativeSectionChosen, `JainFirst.Unconditional.RelativeIdentityRegularity.SelectedIdentityAdoption, "inductive"),
     (`JainFirst.Unconditional.RelativeIdentityRegularity.Adoption.NativeSectionChosen.mk, `JainFirst.Unconditional.RelativeIdentityRegularity.SelectedIdentityAdoption, "constructor"),
@@ -53,7 +57,8 @@ run_cmd do
     (`JainFirst.Unconditional.RelativeContinuationFredholm.nativeSectionChosen_geometricDerivative_isFredholm, `JainFirst.Unconditional.RelativeContinuationFredholm.MovingRegularAttachment, "theorem"),
     (`JainFirst.Unconditional.RelativeContinuationFredholm.retainedMovingSection_at_regularMember_state_fredholm, `JainFirst.Unconditional.RelativeContinuationFredholm.MovingRegularAttachment, "theorem"),
     (`JainFirst.Unconditional.RelativeContinuationFredholm.retainedMovingSection_at_regularMember_geometric_fredholm, `JainFirst.Unconditional.RelativeContinuationFredholm.MovingRegularAttachment, "theorem"),
-    (`JainFirst.Unconditional.RelativeContinuationFredholm.retainedMovingSection_at_regularMember_fredholm_and_identity, `JainFirst.Unconditional.RelativeContinuationFredholm.MovingRegularAttachment, "theorem")]
+    (`JainFirst.Unconditional.RelativeContinuationFredholm.retainedMovingSection_at_regularMember_fredholm_and_identity, `JainFirst.Unconditional.RelativeContinuationFredholm.MovingRegularAttachment, "theorem"),
+    (`JainFirst.Unconditional.ContinuationIdentityFace.Selected.exists_indexedZeroSection, `JainFirst.Unconditional.ContinuationIdentityFace.Selected, "theorem")]
   let requiredNames := required.map Prod.fst
   let allowed : Array Name := #[`propext, `Classical.choice, `Quot.sound]
   let kindOf : ConstantInfo → String := fun info => match info with
