@@ -95,10 +95,12 @@ private def pointFrozenStripData (D : ContinuationData form) (z : Point) : Strip
       ContMDiffAlmostComplexStructureFamily.ofContMDiff,
       ContMDiffSection.coeFn_mk, ContMDiffMap.coeFn_mk] using D.invariant z m v w
 
+omit [FiniteDimensional ℝ E] [I.Boundaryless] in
 private theorem pointFrozenStripData_hamiltonian
     (D : ContinuationData form) (z : Point) (t : ℝ) (m : M) :
     (pointFrozenStripData D z).hamiltonian (t, m) = D.hamiltonian (z, m) := rfl
 
+omit [FiniteDimensional ℝ E] [I.Boundaryless] in
 private theorem pointFrozenStripData_structure
     (D : ContinuationData form) (z : Point) (t : ℝ) (m : M) :
     (pointFrozenStripData D z).complexStructure.tangentEndomorphism (t, m) =
@@ -161,7 +163,7 @@ private theorem continuationCoefficientFirstJet_eq_pointFrozen
     (j : E × E × E) :
     spatialCoefficientFirstJet (fun p ↦ Cav.principal (a, p))
         (fun p ↦ Cav.zeroth (a, p)) (Cav.background z) (ξ z)
-        (fderivWithin ℝ ξ closedStrip z (0, 1)) j =
+        (fderivWithin ℝ ξ Floer.closedStrip z (0, 1)) j =
       S.shiftedPairFirstJet (pointFrozenStripData (family.data a) z) ξ z j := by
   let U := Cav.domain ×ˢ ball (0 : E) S.radius
   let q := Cav.background z
@@ -187,7 +189,8 @@ private theorem continuationCoefficientFirstJet_eq_pointFrozen
     exact (Cav.zeroth_native a z hz v hv).trans
       (pointFrozenStripData_zeroth S (family.data a) z v).symm
   exact S.spatialCoefficientFirstJet_eq_shiftedPairFirstJet
-    (pointFrozenStripData (family.data a) z) ξ z _ _ q hG hF hPG hPF j
+    (pointFrozenStripData (family.data a) z) ξ z
+    (fun p ↦ Cav.principal (a, p)) (fun p ↦ Cav.zeroth (a, p)) q hG hF hPG hPF j
 
 variable {lower upper : ChordInterval → Set M}
   {lowerBrane upperBrane : ChordInterval → BraneData I M}
@@ -214,41 +217,41 @@ theorem continuationReadout_geometricFirstJet
     spatialCoefficientFirstJet (fun p ↦ C'.coefficients.principal (a, p))
         (fun p ↦ C'.coefficients.zeroth (a, p)) (C'.coefficients.background z)
         (C'.tube.fullBoundedValue y z)
-        (fderivWithin ℝ (C'.tube.fullBoundedValue y) closedStrip z (0, 1))
+        (fderivWithin ℝ (C'.tube.fullBoundedValue y) Floer.closedStrip z (0, 1))
         (stripFibreJetField (chartReadoutFrameChange g g' x y) z j) =
       chartReadoutFrameChange g g' x y z
         (spatialCoefficientFirstJet (fun p ↦ C.coefficients.principal (a, p))
           (fun p ↦ C.coefficients.zeroth (a, p)) (C.coefficients.background z)
           (C.tube.fullBoundedValue x z)
-          (fderivWithin ℝ (C.tube.fullBoundedValue x) closedStrip z (0, 1)) j) := by
+          (fderivWithin ℝ (C.tube.fullBoundedValue x) Floer.closedStrip z (0, 1)) j) := by
   let gx := g.atNativeSolution hx v hMap hEnd
   let gy := g'.atNativeSolution hy v hMap' hEnd
   let ξ := C.tube.fullBoundedValue x
   let η := C'.tube.fullBoundedValue y
   let F := chartReadoutFrameChange g g' x y
   let Az := pointFrozenStripData (family.data a) z
-  have hzC : z ∈ closedStrip := Ioo_subset_Icc_self hz
-  have hξ : ContDiffOn ℝ ∞ (fun w ↦ ξ w) closedStrip := gx.coordinate_smooth
-  have hη : ContDiffOn ℝ ∞ (fun w ↦ η w) closedStrip := gy.coordinate_smooth
-  have hSmooth : ContDiffOn ℝ ∞ F closedStrip := (retainedReadoutFrameChange_memLp gx gy).1
+  have hzC : z ∈ Floer.closedStrip := Ioo_subset_Icc_self hz
+  have hξ : ContDiffOn ℝ ∞ (fun w ↦ ξ w) Floer.closedStrip := gx.coordinate_smooth
+  have hη : ContDiffOn ℝ ∞ (fun w ↦ η w) Floer.closedStrip := gy.coordinate_smooth
+  have hSmooth : ContDiffOn ℝ ∞ F Floer.closedStrip := (retainedReadoutFrameChange_memLp gx gy).1
   have hR := C.tube.core_subset_region hx
   have hR' := C'.tube.core_subset_region hy
   have hSame : C.tube.map x = C'.tube.map y := hMap.trans hMap'.symm
-  have hBall (w : Point) (_hw : w ∈ closedStrip) : ξ w ∈ ball 0 C.tube.radius := by
+  have hBall (w : Point) (_hw : w ∈ Floer.closedStrip) : ξ w ∈ ball 0 C.tube.radius := by
     change C.tube.fullBoundedValue x w ∈ ball 0 C.tube.radius
     rw [C.tube.fullBoundedValue_apply]
     exact C.tube.value_ball hR _
-  have hBall' (w : Point) (_hw : w ∈ closedStrip) : η w ∈ ball 0 C'.tube.radius := by
+  have hBall' (w : Point) (_hw : w ∈ Floer.closedStrip) : η w ∈ ball 0 C'.tube.radius := by
     change C'.tube.fullBoundedValue y w ∈ ball 0 C'.tube.radius
     rw [C'.tube.fullBoundedValue_apply]
     exact C'.tube.value_ball hR' _
-  have hPhysical (w : Point) (hw : w ∈ closedStrip) :
+  have hPhysical (w : Point) (hw : w ∈ Floer.closedStrip) :
       C.tube.tube (w, ξ w) = C'.tube.tube (w, η w) := by
     change C.tube.tube (w, C.tube.fullBoundedValue x w) =
       C'.tube.tube (w, C'.tube.fullBoundedValue y w)
     rw [← C.tube.stripMap_eq_tube_fullBoundedValue hR hw,
       ← C'.tube.stripMap_eq_tube_fullBoundedValue hR' hw, hSame]
-  have hFrames (w : Point) (hw : w ∈ closedStrip) :
+  have hFrames (w : Point) (hw : w ∈ Floer.closedStrip) :
       F w = (C'.tube.tube_frame w (η w) (hBall' w hw) : E ≃L[ℝ] E).toContinuousLinearMap.comp
         (C.tube.tube_frame w (ξ w) (hBall w hw) : E ≃L[ℝ] E).symm.toContinuousLinearMap := by
     have h := chartReadoutFrameChange_eq_frames g g' x y hR hR' hSame hw
