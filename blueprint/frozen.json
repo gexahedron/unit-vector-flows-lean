@@ -1257,32 +1257,45 @@
       ]
     },
     {
-      "id": "collar-coverage--disc-injectivity",
-      "title": "Prove injectivity of the disc gluing in the scale",
+      "id": "collar-coverage--disc-raw-full-convergence",
+      "title": "Converge raw disc recoveries",
       "group": "Nonlinear gluing",
       "needs": [
-        "collar-coverage--disc-class-addition",
+        "ordinary-low-dimensional-compactification--disc-face-buildings",
+        "ordinary-low-dimensional-compactification--disc-gauge-clauses",
+        "ordinary-low-dimensional-compactification--disc-vertex-map-clauses",
+        "equation-convergence--punctured-level-clauses",
         "collar-coverage--disc-physical-jets",
+        "collar-coverage--disc-class-addition",
         "face-pregluing--disc-coherent-finite-energy"
       ]
     },
     {
-      "id": "collar-coverage--disc-local-fullness",
-      "title": "Make the disc gluing locally full in the native quotient",
-      "group": "Nonlinear gluing",
+      "id": "generic-topology--proper-ray",
+      "title": "Extract a proper native ray with exact cofinal tails",
+      "group": "Ordinary strips and minimal discs",
       "needs": [
-        "collar-coverage--disc-injectivity",
-        "mixed-regularity--native-quotient-coverage",
-        "mixed-regularity--base-native-quotient-coverage",
-        "varying-vertex-data--native-quotient-coverage"
+        "generic-topology--compact-path-arcs"
       ]
     },
     {
       "id": "collar-coverage--disc-collar",
-      "title": "Construct minimal-disc quotient collars",
+      "title": "Construct cofinal native minimal-disc class-fibre collars",
       "group": "Nonlinear gluing",
       "needs": [
-        "collar-coverage--disc-local-fullness"
+        "collar-coverage--disc-class-addition",
+        "collar-coverage--disc-physical-jets",
+        "face-pregluing--disc-coherent-finite-energy",
+        "mixed-regularity--native-quotient-coverage",
+        "mixed-regularity--base-native-quotient-coverage",
+        "varying-vertex-data--native-quotient-coverage",
+        "collar-coverage--disc-raw-full-convergence",
+        "ordinary-low-dimensional-compactification--boundary-interior-identity",
+        "ordinary-low-dimensional-compactification--boundary-interior-charts",
+        "ordinary-low-dimensional-compactification--limit-uniqueness",
+        "face-pregluing--disc-scale-continuous-frames",
+        "generic-topology--proper-ray",
+        "generic-topology--escape-from-unique-limits"
       ]
     },
     {
@@ -5164,25 +5177,10 @@
       ]
     },
     {
-      "id": "continuation-homotopies--end-breaking-injectivity",
-      "title": "Prove injectivity of the end-breaking gluing in the neck",
-      "group": "Replacing one edge",
-      "needs": [
-        "continuation-homotopies--end-breaking-coherent-corrections",
-        "continuation-homotopies--end-breaking-phase-slice",
-        "continuation-homotopies--end-breaking-smooth-recovery",
-        "continuation-homotopies--end-breaking-physical-jets"
-      ]
-    },
-    {
-      "id": "continuation-homotopies--end-breaking-local-fullness",
-      "title": "Make the end-breaking arcs locally full",
-      "group": "Replacing one edge",
-      "needs": [
-        "continuation-homotopies--end-breaking-injectivity",
-        "continuation-homotopies--end-breaking-native-continuity",
-        "capped-weights--continuation-parameter-class-addition"
-      ]
+      "id": "generic-topology--escape-from-unique-limits",
+      "title": "Escape compacts from excluded native sequential limits",
+      "group": "Ordinary strips and minimal discs",
+      "needs": []
     },
     {
       "id": "continuation-homotopies--end-breaking-collar",
@@ -5190,9 +5188,19 @@
       "group": "Replacing one edge",
       "needs": [
         "continuation-homotopies--end-breaking-total-energy",
-        "continuation-homotopies--end-breaking-local-fullness",
+        "continuation-homotopies--end-breaking-coherent-corrections",
+        "continuation-homotopies--end-breaking-phase-slice",
+        "continuation-homotopies--end-breaking-smooth-recovery",
+        "continuation-homotopies--end-breaking-physical-jets",
+        "continuation-homotopies--end-breaking-native-continuity",
+        "capped-weights--continuation-parameter-class-addition",
         "continuation-maps",
-        "continuation-homotopies--parameter-convergence-topology"
+        "continuation-homotopies--parameter-convergence-topology",
+        "continuation-homotopies--parameter-chain-index-identity",
+        "continuation-analysis--parameter-sections",
+        "continuation-analysis--parameter-fredholm",
+        "continuation-analysis--parameter-regularity",
+        "generic-topology--proper-ray"
       ]
     },
     {
@@ -6088,25 +6096,14 @@
       ]
     },
     {
-      "id": "collar-coverage--disc-collar-full-convergence",
-      "title": "Converge disc-collar configurations to the stationary-bubble building",
-      "group": "Nonlinear gluing",
-      "needs": [
-        "collar-coverage--disc-collar",
-        "ordinary-low-dimensional-compactification--disc-face-buildings",
-        "ordinary-low-dimensional-compactification--disc-gauge-clauses",
-        "ordinary-low-dimensional-compactification--disc-vertex-map-clauses",
-        "equation-convergence--punctured-level-clauses"
-      ]
-    },
-    {
       "id": "collar-coverage--parameter-full-convergence",
       "title": "Identify collar parameter convergence",
       "group": "Nonlinear gluing",
       "needs": [
         "collar-coverage--broken-collar-full-convergence",
         "collar-coverage--broken-collar-parameter-limit",
-        "collar-coverage--disc-collar-full-convergence",
+        "collar-coverage--disc-raw-full-convergence",
+        "collar-coverage--disc-collar",
         "collar-coverage--disc-slice-closeness",
         "collar-coverage--disc-value-uniqueness"
       ]
@@ -7027,11 +7024,8 @@
       "title": "Converge the energies of the coherent continuation recoveries",
       "group": "Ordinary strips and minimal discs",
       "needs": [
-        "continuation-maps--breaking-finite-energy",
-        "continuation-maps--breaking-physical-jets",
-        "capped-weights--continuation-coherent-class-addition",
-        "continuation-energy-identity",
-        "continuation-energy-identity--end-limits"
+        "continuation-maps--breaking-coherent-corrections",
+        "continuation-maps--breaking-physical-equation"
       ]
     },
     {
@@ -7050,36 +7044,30 @@
       ]
     },
     {
-      "id": "continuation-maps--breaking-injectivity",
-      "title": "Prove injectivity of the coherent continuation gluing in the neck length",
+      "id": "generic-topology--compact-path-arcs",
+      "title": "Extract endpoint arcs from compact paths",
       "group": "Ordinary strips and minimal discs",
-      "needs": [
-        "continuation-maps--breaking-coherent-corrections",
-        "continuation-maps--breaking-phase-slice",
-        "continuation-maps--breaking-smooth-recovery",
-        "continuation-maps--breaking-physical-jets"
-      ]
-    },
-    {
-      "id": "continuation-maps--breaking-local-fullness",
-      "title": "Make the coherent continuation gluing locally full in the fibre",
-      "group": "Ordinary strips and minimal discs",
-      "needs": [
-        "continuation-maps--breaking-injectivity",
-        "continuation-maps--breaking-native-continuity",
-        "continuation-maps--breaking-recovered-index-one",
-        "continuation-analysis--native-local-zeros",
-        "continuation-regularity"
-      ]
+      "needs": []
     },
     {
       "id": "continuation-maps--breaking-collar",
       "title": "Construct the continuation breaking collars",
       "group": "Ordinary strips and minimal discs",
       "needs": [
-        "continuation-maps--breaking-local-fullness",
+        "continuation-maps--breaking-coherent-corrections",
+        "continuation-maps--breaking-phase-slice",
+        "continuation-maps--breaking-smooth-recovery",
+        "continuation-maps--breaking-physical-jets",
         "continuation-maps--breaking-native-continuity",
-        "continuation-maps--breaking-carrier-finite"
+        "continuation-maps--breaking-recovered-index-one",
+        "continuation-analysis--native-local-zeros",
+        "continuation-regularity",
+        "continuation-maps--breaking-carrier-finite",
+        "continuation-maps--breaking-limit-uniqueness",
+        "continuation-maps--breaking-energy-convergence",
+        "capped-weights--continuation-coherent-class-addition",
+        "generic-topology--proper-ray",
+        "generic-topology--escape-from-unique-limits"
       ]
     },
     {
