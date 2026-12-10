@@ -21,6 +21,7 @@ open scoped BoundedContinuousFunction ContDiff ENNReal Manifold Topology
 
 namespace JainFirst.Unconditional.RelativeContinuationFredholm
 
+open JainFirst.Pairwise
 open JainFirst.Floer JainFirst.Floer.V4 JainFirst.Analysis
 open JainFirst.NativeInterface JainFirst.NativeInterface.V2
 open JainFirst.Unconditional.ContinuationData JainFirst.Unconditional.ContinuationEndJets
@@ -171,19 +172,19 @@ theorem actualRelativeMovingState_isFredholm
       have hAt : stripMap (S.map 0) (s,0) ∈ B.support := by
         change S.map 0 (stripParameter s,chordParameter (0 : ℝ)) ∈ _
         rw [hStart,hLower]
-        exact (Ref.relativeTube_sides p₀.1 0 Ref.tube.zero_mem_region s).1
+        exact (Ref.relativeTube_sides W forward p₀.1 0 Ref.tube.zero_mem_region s).1
       exact continuationActualForm_trace_of_selectedSide S hω.isNondegenerate B
         (hLag₀ (stripParameter s)) false s hAt
-        (Ref.relativeTube_lower_tangent p₀.1 0 Ref.tube.zero_mem_core s)
+        (Ref.relativeTube_lower_tangent W forward p₀.1 0 Ref.tube.zero_mem_core s)
     · let B := relativeReferenceBrane W forward (cobordismFixedBoundary_embeddingBrane j₁)
         p₀.1 chordFinish (stripParameter s)
       have hAt : stripMap (S.map 0) (s,1) ∈ B.support := by
         change S.map 0 (stripParameter s,chordParameter (1 : ℝ)) ∈ _
         rw [hFinish,hUpper]
-        exact (Ref.relativeTube_sides p₀.1 0 Ref.tube.zero_mem_region s).2
+        exact (Ref.relativeTube_sides W forward p₀.1 0 Ref.tube.zero_mem_region s).2
       exact continuationActualForm_trace_of_selectedSide S hω.isNondegenerate B
         (hLag₁ (stripParameter s)) true s hAt
-        (Ref.relativeTube_upper_tangent p₀.1 0 Ref.tube.zero_mem_core s)
+        (Ref.relativeTube_upper_tangent W forward p₀.1 0 Ref.tube.zero_mem_core s)
   have hRawLag₀ : hω.isNondegenerate.IsLagrangianEmbedding I₀ j₀ := by
     have H := hLag₀ chordStart
     have he : (fun x : N₀ ↦ (relativeContinuationTubeGauge W forward 0 p₀.1).action

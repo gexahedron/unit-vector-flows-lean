@@ -9,6 +9,7 @@ public import JainFirst.Pairwise.NativeSelectedContinuationFredholmTracePair
 public import JainFirst.Pairwise.NativeSelectedContinuationFredholmTraceEndpointReadout
 public import JainFirst.Pairwise.NativeSelectedContinuationFredholmCommonDecayRate
 public import JainFirst.Pairwise.NativeSelectedContinuationFredholmMovingActual
+import all JainFirst.Native.BlockF2TraceBound
 
 /-! Construction of the actual moving relative section and its Fredholm
 state and state-plus-neck derivatives in one existential packet. The
@@ -22,6 +23,8 @@ open scoped BoundedContinuousFunction ContDiff ENNReal Manifold Topology
 
 namespace JainFirst.Unconditional.RelativeContinuationFredholm
 
+open JainFirst.Pairwise
+open JainFirst.Native.Slice.Block (uniqueDiffOn_closedStrip)
 open JainFirst.Floer JainFirst.Floer.V4 JainFirst.Analysis
 open JainFirst.NativeInterface JainFirst.NativeInterface.V2
 open JainFirst.Unconditional.ContinuationData JainFirst.Unconditional.ContinuationEndJets

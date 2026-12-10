@@ -16,6 +16,8 @@ open scoped BoundedContinuousFunction ContDiff ENNReal Manifold Topology
 
 namespace JainFirst.Unconditional.RelativeContinuationFredholm
 
+open JainFirst.Pairwise
+open JainFirst.NativeInterface
 open JainFirst.Pairwise.NativeRelativeContinuationMoving
   JainFirst.Pairwise.NativeRelativeContinuationMoving.Reference
   JainFirst.Analysis JainFirst.Floer JainFirst.Floer.V4 JainFirst.NativeInterface.V2
@@ -69,7 +71,19 @@ local notation "Model" => (ModelWithCorners.prod
     (sphereProductModel RD))
 local notation "Fibre" => ((ℂ × (R² × R²)) × (RD → R²))
 local notation "TargetLp" => StripLp (E := Fibre) 4
+local notation "Feature" => ReferenceFeature RD
 local notation "Jet" => ReferenceJet RD
+local instance selectedFredholmFeatureNormedSpace : NormedSpace ℝ Feature := by
+  unfold ReferenceFeature CobordismFixedBoundaryFeatures
+  infer_instance
+local instance selectedFredholmDerivativeNormedSpace : NormedSpace ℝ (Point →L[ℝ] Feature) := by
+  let _ : SMulCommClass ℝ ℝ Feature := smulCommClass_self ℝ Feature
+  exact ContinuousLinearMap.toNormedSpace
+local instance selectedFredholmJetNormedSpace : NormedSpace ℝ Jet := Prod.normedSpace
+local instance selectedFredholmJetFinite : FiniteDimensional ℝ Jet := by
+  let _ : FiniteDimensional ℝ (Point →L[ℝ] Feature) := ContinuousLinearMap.finiteDimensional
+  exact Module.Finite.prod
+
 local notation "hRef" => Native.Slice.Block.productStructure_compatible (Dart E)
 local notation "Up" => manuscriptUpper hR edge
 local notation "hUp" => manuscriptUpper_compatible hR edge

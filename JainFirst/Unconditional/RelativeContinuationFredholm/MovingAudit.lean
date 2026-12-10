@@ -22,14 +22,20 @@ public import JainFirst.Unconditional.RelativeContinuationFredholm.JointFreeze
 import all JainFirst.Unconditional.RelativeContinuationFredholm.JointFreeze
 public import JainFirst.Unconditional.RelativeContinuationFredholm.MovingOneEnd
 import all JainFirst.Unconditional.RelativeContinuationFredholm.MovingOneEnd
+public import JainFirst.Unconditional.RelativeContinuationFredholm.Moving
+import all JainFirst.Unconditional.RelativeContinuationFredholm.Moving
+public import JainFirst.Unconditional.RelativeContinuationFredholm.MovingProduction
+import all JainFirst.Unconditional.RelativeContinuationFredholm.MovingProduction
+public import JainFirst.Unconditional.RelativeContinuationFredholm.MovingSelected
+import all JainFirst.Unconditional.RelativeContinuationFredholm.MovingSelected
 import Lean
 
 /-! Exhaustive actual-origin audit of the relative section's signed-end
 engine and exact reference construction. Every public, private and generated
 declaration is recursively checked against the standard three axioms. Required
 heads, kinds and full elaborated types are emitted for independent review.
-This audit certifies the exported contracts; it does not assert that the
-retained moving spectral-certificate integration has already been completed. -/
+The retained entry point is audited with its full type: the original
+spectral-rate certificates construct the same section and its derivatives. -/
 
 open Lean Elab Command
 
@@ -60,7 +66,8 @@ run_cmd do
       (`JainFirst.Unconditional.RelativeContinuationFredholm.SpatialCoefficients.exists_actualSignedEndFrame_with_covariantDefect, "theorem"),
       (`JainFirst.Unconditional.RelativeContinuationFredholm.SpatialCoefficients.stateOperator_isFredholm_of_actualNormalizedEnds, "theorem")]),
     (`JainFirst.Unconditional.RelativeContinuationFredholm.RawGeometry, #[
-      (`JainFirst.Unconditional.RelativeContinuationFredholm.SpatialCoefficients.statePrincipal_eq_native_on_closedStrip, "theorem")]),
+      (`JainFirst.Unconditional.RelativeContinuationFredholm.SpatialCoefficients.statePrincipal_eq_native_on_closedStrip, "theorem"),
+      (`JainFirst.Unconditional.RelativeContinuationFredholm.SpatialCoefficients.statePrincipal_eq_native_on_closedStrip_of_readoutTube, "theorem")]),
     (`JainFirst.Unconditional.RelativeContinuationFredholm.MovingFrame, #[
       (`JainFirst.Pairwise.NativeCylindricalSelectedComparison.exists_reference_fullAmbientFrameBounded_of_actualEndJets_withTransport, "theorem")]),
     (`JainFirst.Unconditional.RelativeContinuationFredholm.MovingReference, #[
@@ -79,9 +86,17 @@ run_cmd do
     (`JainFirst.Unconditional.RelativeContinuationFredholm.JointFreeze, #[
       (`JainFirst.Unconditional.RelativeContinuationFredholm.jointCoefficients_atReference_eq_selected, "theorem")]),
     (`JainFirst.Unconditional.RelativeContinuationFredholm.MovingOneEnd, #[
-      (`JainFirst.Unconditional.RelativeContinuationFredholm.exactRelativeMovingOneEnd, "theorem")])]
-  unless scopes.size == 11 do
-    throwError "Moving section must audit exactly 11 implementation origins"
+      (`JainFirst.Unconditional.RelativeContinuationFredholm.exactRelativeMovingOneEnd, "theorem")]),
+    (`JainFirst.Unconditional.RelativeContinuationFredholm.Moving, #[
+      (`JainFirst.Unconditional.RelativeContinuationFredholm.relativeReferenceBrane, "definition"),
+      (`JainFirst.Unconditional.RelativeContinuationFredholm.actualRelativeMovingState_isFredholm, "theorem")]),
+    (`JainFirst.Unconditional.RelativeContinuationFredholm.MovingProduction, #[
+      (`JainFirst.Unconditional.RelativeContinuationFredholm.exists_actualRelativeMovingSection_fredholm, "theorem")]),
+    (`JainFirst.Unconditional.RelativeContinuationFredholm.MovingSelected, #[
+      (`JainFirst.Unconditional.RelativeContinuationFredholm.RetainedMovingFredholmSectionAt, "definition"),
+      (`JainFirst.Unconditional.RelativeContinuationFredholm.exists_retainedMovingRelativeSection_fredholm, "theorem")])]
+  unless scopes.size == 14 do
+    throwError "Moving section must audit exactly 14 implementation origins"
   let kindOf : ConstantInfo → String := fun info ↦
     match info with
     | .axiomInfo _ => "axiom"
@@ -162,8 +177,8 @@ run_cmd do
       ("private", toJson originPrivate),
       ("required_public", toJson required.size)]
     logInfo m!"RELATIVE_MOVING_SECTION_ORIGIN {originSummary.compress}"
-  unless checkedPublic.size == 19 do
-    throwError "Moving section must audit exactly 19 required public heads"
+  unless checkedPublic.size == 25 do
+    throwError "Moving section must audit exactly 25 required public heads"
   let summary := Json.mkObj [
     ("origins", toJson checkedOwners.size),
     ("declarations", toJson declarationCount),
