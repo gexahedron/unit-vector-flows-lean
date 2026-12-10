@@ -39,7 +39,7 @@ local notation "IP" => 𝓘(ℝ, Point)
 section Generic
 
 variable {X H M Amb F V : Type}
-  [NormedAddCommGroup X] [NormedSpace ℝ X]
+  [NormedAddCommGroup X] [NormedSpace ℝ X] [ProperSpace X]
   [TopologicalSpace H] {I : ModelWithCorners ℝ X H}
   [MetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [NormedAddCommGroup Amb] [NormedSpace ℝ Amb]
@@ -130,7 +130,7 @@ def PositiveFamilyNeckInjectivity
     ∀ D : OriginalSlicedCorrections T.toBreakingFrameFamily u (fun R : ℝ ↦ -R),
       D.NeckInjective
 
-variable [FiniteDimensional ℝ X] [ProperSpace X] [SigmaCompactSpace M]
+variable [FiniteDimensional ℝ X] [SigmaCompactSpace M]
 
 /-- The final generic negative theorem consumes only the original
 correction and physical-phase fields of the supplied data. -/
