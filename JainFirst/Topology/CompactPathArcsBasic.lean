@@ -81,7 +81,7 @@ theorem trans_injective {x y z : X} {p : Path x y} {q : Path y z}
     linarith
 
 /-- Two points are either equal or joined by an injective path inside `s`. -/
-def ArcJoinedIn (s : Set X) (x y : X) : Prop :=
+@[expose] def ArcJoinedIn (s : Set X) (x y : X) : Prop :=
   x = y ∨ ∃ p : Path x y, Injective p ∧ range p ⊆ s
 
 theorem ArcJoinedIn.refl (s : Set X) (x : X) : ArcJoinedIn s x x :=
