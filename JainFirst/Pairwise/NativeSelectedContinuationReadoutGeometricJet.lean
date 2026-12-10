@@ -110,6 +110,7 @@ private theorem pointFrozenStripData_structure
     ContMDiffAlmostComplexStructureFamily.ofContMDiff,
     ContMDiffSection.coeFn_mk, ContMDiffMap.coeFn_mk]
 
+omit [FiniteDimensional ℝ E] [I.Boundaryless] in
 private theorem pointFrozenStripData_residual
     (D : ContinuationData form) (z : Point)
     (u : C(ChordInterval × ChordInterval, M)) :
@@ -117,6 +118,7 @@ private theorem pointFrozenStripData_residual
   simp only [stripResidual, continuationNativeResidual, stripTimeDerivative,
     continuationTimeDerivative, pointFrozenStripData_structure, pointFrozenStripData_hamiltonian]
 
+omit [FiniteDimensional ℝ E] [I.Boundaryless] in
 private theorem pointFrozenStripData_principal
     {δ : ℝ} {P : Bool → ℝ → Submodule ℝ E}
     (S : SpatialStripTube I (M := M) δ P) (D : ContinuationData form)
@@ -131,6 +133,7 @@ private theorem pointFrozenStripData_principal
   · simp only [SpatialStripTube.pairPrincipalInFrame,
       SpatialStripTube.continuationPrincipalInFrame, dite_eq_right hv]
 
+omit [FiniteDimensional ℝ E] [I.Boundaryless] in
 private theorem pointFrozenStripData_zeroth
     {δ : ℝ} {P : Bool → ℝ → Submodule ℝ E}
     (S : SpatialStripTube I (M := M) δ P) (D : ContinuationData form)

@@ -23,14 +23,14 @@ import all JainFirst.Pairwise.NativeSelectedContinuationReadoutDerivativeConjuga
 import Lean
 
 /-!
-# Prospective audit of the ten frozen same-witness readout modules
+# Audit of the ten retained readout modules
 
-UNCOMPILED SOURCE-ONLY DESIGN. This audit has not been executed and is outside
-production contribution manifests. Its inventory is bound to research snapshot
-4cdfecc4448a6d5a30b767b5b721bef5b0369f7c; it asserts no kernel acceptance.
+Acceptance is recorded separately by exact-source fresh compiler evidence and
+independent mathematical review. This source file alone asserts no acceptance.
 
-Reconstructed from retained tool-state source after the workspace disconnected
-before file creation. Frozen proof sources were independently re-read from Git.
+The explicit projection-kind inventory follows the pinned Lean compiler:
+safe proof-valued projections are theorems; data and embedded-parent
+projections are definitions. Every named field retains an exact kind check.
 
 Every declaration recorded by Lean as originating in an owned module is
 inspected, including private and generated constants. Namespace prefixes are
@@ -129,9 +129,23 @@ run_cmd do
     (`JainFirst.Pairwise.NativeSelectedContinuationReadoutDraft.ChartReadoutGeometry, `JainFirst.Pairwise.NativeSelectedContinuationReadoutGeometry, #[`feature, `readout, `readout_smooth, `background_jet, `fibre_injective, `readout_eq_tube], #[]),
     (`JainFirst.Pairwise.NativeSelectedContinuationReadoutDraft.RetainedReadoutAt, `JainFirst.Pairwise.NativeSelectedContinuationReadoutGeometry, #[`toChartReadoutGeometry, `core, `physical_firstJet_bound], #[`JainFirst.Pairwise.NativeSelectedContinuationReadoutDraft.ChartReadoutGeometry])]
 
+  -- Pinned Lean records safe proof-valued projections as theorems.
+  let theoremStructureProjections : Array Name := #[
+    `JainFirst.Pairwise.NativeSelectedContinuationReadoutDraft.ChartReadoutGeometry.readout_smooth,
+    `JainFirst.Pairwise.NativeSelectedContinuationReadoutDraft.ChartReadoutGeometry.background_jet,
+    `JainFirst.Pairwise.NativeSelectedContinuationReadoutDraft.ChartReadoutGeometry.fibre_injective,
+    `JainFirst.Pairwise.NativeSelectedContinuationReadoutDraft.ChartReadoutGeometry.readout_eq_tube,
+    `JainFirst.Pairwise.NativeSelectedContinuationReadoutDraft.RetainedReadoutAt.core,
+    `JainFirst.Pairwise.NativeSelectedContinuationReadoutDraft.RetainedReadoutAt.physical_firstJet_bound]
+  let definitionStructureProjections : Array Name := #[
+    `JainFirst.Pairwise.NativeSelectedContinuationReadoutDraft.ChartReadoutGeometry.feature,
+    `JainFirst.Pairwise.NativeSelectedContinuationReadoutDraft.ChartReadoutGeometry.readout,
+    `JainFirst.Pairwise.NativeSelectedContinuationReadoutDraft.RetainedReadoutAt.toChartReadoutGeometry]
+
   unless owners.size == 10 && required.size == 44 && contractDefinitions.size == 7 &&
       requiredPrivate.size == 7 && privateContractDefinitions.size == 1 &&
-      structureContracts.size == 2 &&
+      structureContracts.size == 2 && theoremStructureProjections.size == 6 &&
+      definitionStructureProjections.size == 3 &&
       (required.filter (fun row ↦ row.2.2 == "theorem")).size == 35 &&
       (required.filter (fun row ↦ row.2.2 == "definition")).size == 7 &&
       (required.filter (fun row ↦ row.2.2 == "inductive")).size == 2 &&
@@ -311,7 +325,12 @@ run_cmd do
       if let some parentName := field.subobject? then
         unless expectedParents.contains parentName do
           throwError m!"Readout-package unexpected embedded parent field: {field.projFn}"
-      let fieldConstant ← checkedInfo field.projFn owner "definition" true
+      let theoremProjection := theoremStructureProjections.contains field.projFn
+      let definitionProjection := definitionStructureProjections.contains field.projFn
+      if theoremProjection == definitionProjection then
+        throwError m!"Readout-package projection lacks one exact reviewed kind: {field.projFn}"
+      let expectedKind := if theoremProjection then "theorem" else "definition"
+      let fieldConstant ← checkedInfo field.projFn owner expectedKind true
       if structuralNames.contains field.projFn then
         throwError m!"Readout-package structural declaration counted twice: {field.projFn}"
       structuralNames := structuralNames.push field.projFn

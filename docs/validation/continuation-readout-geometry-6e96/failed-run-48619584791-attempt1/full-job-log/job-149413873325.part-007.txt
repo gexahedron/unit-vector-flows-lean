@@ -1,0 +1,222 @@
+2026-12-10T18:51:33.9355251Z info: JainFirst/Pairwise/NativeSelectedContinuationReadoutPackageAudit.lean:50:0: READOUT_PACKAGE_PUBLIC {"kind":"theorem","level_parameters":[],"module":"JainFirst.Pairwise.NativeSelectedContinuationReadoutDerivativeConjugacy","name":"JainFirst.Pairwise.NativeSelectedContinuationReadoutDraft.continuationReadout_originalDerivative_intertwines","type":"∀ {E A X Y H M : Type} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] [inst_2 : FiniteDimensional ℝ E] [inst_3 : NormedAddCommGroup A] [inst_4 : NormedSpace ℝ A] [inst_5 : FiniteDimensional ℝ A] [inst_6 : NormedAddCommGroup X] [inst_7 : NormedSpace ℝ X] [inst_8 : FiniteDimensional ℝ X] [inst_9 : NormedAddCommGroup Y] [inst_10 : NormedSpace ℝ Y] [inst_11 : FiniteDimensional ℝ Y] [inst_12 : TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless] [inst_14 : MetricSpace M] [inst_15 : ChartedSpace H M] [inst_16 : IsManifold I (↑⊤) M] {form : TauCeti.SmoothTwoForm I M} {D₀ : JainFirst.Floer.ContinuationData form} {Pminus Pplus : JainFirst.Floer.StripData form} {O K : Set M} {family : JainFirst.Unconditional.ContinuationData.AdmissibleContinuationFamily D₀ Pminus Pplus O K} {δ : ℝ} {lower upper : JainFirst.Floer.ChordInterval → Set M} {lowerBrane upperBrane : JainFirst.Floer.ChordInterval → JainFirst.NativeInterface.V2.BraneData I M} {input output : C(JainFirst.Floer.ChordInterval, M)} {incl : TauCeti.SmoothEmbedding I (modelWithCornersSelf ℝ A) (↑⊤) M A} {C : JainFirst.Pairwise.NativeSelectedContinuationRegularity.RetainedNativeChart family δ lower upper lowerBrane upperBrane input output} {C' : JainFirst.Pairwise.NativeSelectedContinuationRegularity.RetainedNativeChart family δ lower upper lowerBrane upperBrane input output} {x : ↥(JainFirst.NativeInterface.V2.StripW1p δ C.planes 4)} {y : ↥(JainFirst.NativeInterface.V2.StripW1p δ C'.planes 4)},\n  form.IsNondegenerate →\n    ∀ (g : JainFirst.Pairwise.NativeSelectedContinuationReadoutDraft.ChartReadoutGeometry incl C) (g' : JainFirst.Pairwise.NativeSelectedContinuationReadoutDraft.ChartReadoutGeometry incl C') (hx : x ∈ C.tube.core) (hy : y ∈ C'.tube.core) {a : ↥JainFirst.Analysis.HilbertParameters} (v : JainFirst.Floer.ContinuationStrip (family.data a) lower upper input output) (hMap : C.tube.map x = v.map) (hMap' : C'.tube.map y = v.map) (hEnd : JainFirst.Unconditional.ContinuationEndJets.ContinuationStripFullEndJets v δ) (hδ : 0 ≤ δ),\n      have gx : JainFirst.Pairwise.NativeSelectedContinuationReadoutDraft.RetainedReadoutAt incl C x := g.atNativeSolution hx v hMap hEnd;\n      have gy : JainFirst.Pairwise.NativeSelectedContinuationReadoutDraft.RetainedReadoutAt incl C' y := g'.atNativeSolution hy v hMap' hEnd;\n      have hSame : C.tube.map x = C'.tube.map y := Eq.trans hMap (Eq.symm hMap');\n      fderiv ℝ (fun (q : ↥(JainFirst.NativeInterface.V2.StripW1p δ C'.planes 4)) => C'.sectionMap (q, a)) y ∘SL ↑(JainFirst.Pairwise.NativeSelectedContinuationReadoutDraft.retainedReadoutSourceEquiv gx gy hSame hδ) = ↑(JainFirst.Pairwise.NativeSelectedContinuationReadoutDraft.retainedReadoutTargetEquiv gx gy hSame) ∘SL fderiv ℝ (fun (q : ↥(JainFirst.NativeInterface.V2.StripW1p δ C.planes 4)) => C.sectionMap (q, a)) x","type_fingerprint":2562334638}
+2026-12-10T18:51:33.9370070Z info: JainFirst/Pairwise/NativeSelectedContinuationReadoutPackageAudit.lean:50:0: READOUT_PACKAGE_PUBLIC {"kind":"theorem","level_parameters":[],"module":"JainFirst.Pairwise.NativeSelectedContinuationReadoutDerivativeConjugacy","name":"JainFirst.Pairwise.NativeSelectedContinuationReadoutDraft.continuationReadout_originalDerivative_surjective_iff","type":"∀ {E A X Y H M : Type} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] [inst_2 : FiniteDimensional ℝ E] [inst_3 : NormedAddCommGroup A] [inst_4 : NormedSpace ℝ A] [FiniteDimensional ℝ A] [inst_6 : NormedAddCommGroup X] [inst_7 : NormedSpace ℝ X] [inst_8 : FiniteDimensional ℝ X] [inst_9 : NormedAddCommGroup Y] [inst_10 : NormedSpace ℝ Y] [inst_11 : FiniteDimensional ℝ Y] [inst_12 : TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless] [inst_14 : MetricSpace M] [inst_15 : ChartedSpace H M] [inst_16 : IsManifold I (↑⊤) M] {form : TauCeti.SmoothTwoForm I M} {D₀ : JainFirst.Floer.ContinuationData form} {Pminus Pplus : JainFirst.Floer.StripData form} {O K : Set M} {family : JainFirst.Unconditional.ContinuationData.AdmissibleContinuationFamily D₀ Pminus Pplus O K} {δ : ℝ} {lower upper : JainFirst.Floer.ChordInterval → Set M} {lowerBrane upperBrane : JainFirst.Floer.ChordInterval → JainFirst.NativeInterface.V2.BraneData I M} {input output : C(JainFirst.Floer.ChordInterval, M)} {incl : TauCeti.SmoothEmbedding I (modelWithCornersSelf ℝ A) (↑⊤) M A} {C : JainFirst.Pairwise.NativeSelectedContinuationRegularity.RetainedNativeChart family δ lower upper lowerBrane upperBrane input output} {C' : JainFirst.Pairwise.NativeSelectedContinuationRegularity.RetainedNativeChart family δ lower upper lowerBrane upperBrane input output} {x : ↥(JainFirst.NativeInterface.V2.StripW1p δ C.planes 4)} {y : ↥(JainFirst.NativeInterface.V2.StripW1p δ C'.planes 4)}, form.IsNondegenerate → ∀ (g : JainFirst.Pairwise.NativeSelectedContinuationReadoutDraft.ChartReadoutGeometry incl C) (g' : JainFirst.Pairwise.NativeSelectedContinuationReadoutDraft.ChartReadoutGeometry incl C'), x ∈ C.tube.core → y ∈ C'.tube.core → ∀ {a : ↥JainFirst.Analysis.HilbertParameters} (v : JainFirst.Floer.ContinuationStrip (family.data a) lower upper input output), C.tube.map x = v.map → C'.tube.map y = v.map → JainFirst.Unconditional.ContinuationEndJets.ContinuationStripFullEndJets v δ → 0 ≤ δ → (Function.Surjective ⇑(fderiv ℝ (fun (q : ↥(JainFirst.NativeInterface.V2.StripW1p δ C'.planes 4)) => C'.sectionMap (q, a)) y) ↔ Function.Surjective ⇑(fderiv ℝ (fun (q : ↥(JainFirst.NativeInterface.V2.StripW1p δ C.planes 4)) => C.sectionMap (q, a)) x))","type_fingerprint":2502403296}
+2026-12-10T18:51:33.9382903Z info: JainFirst/Pairwise/NativeSelectedContinuationReadoutPackageAudit.lean:50:0: READOUT_PACKAGE_STRUCTURE_CTOR {"field_count":6,"kind":"constructor","level_parameters":[],"module":"JainFirst.Pairwise.NativeSelectedContinuationReadoutGeometry","name":"JainFirst.Pairwise.NativeSelectedContinuationReadoutDraft.ChartReadoutGeometry.mk","parameter_count":34,"structure":"JainFirst.Pairwise.NativeSelectedContinuationReadoutDraft.ChartReadoutGeometry","type":"{E A X H M : Type} → [inst : NormedAddCommGroup E] → [inst_1 : NormedSpace ℝ E] → [inst_2 : FiniteDimensional ℝ E] → [inst_3 : NormedAddCommGroup A] → [inst_4 : NormedSpace ℝ A] → [inst_5 : NormedAddCommGroup X] → [inst_6 : NormedSpace ℝ X] → [inst_7 : FiniteDimensional ℝ X] → [inst_8 : TopologicalSpace H] → {I : ModelWithCorners ℝ E H} → [inst_9 : MetricSpace M] → [inst_10 : ChartedSpace H M] → [inst_11 : IsManifold I (↑⊤) M] → {form : TauCeti.SmoothTwoForm I M} → {D₀ : JainFirst.Floer.ContinuationData form} → {Pminus Pplus : JainFirst.Floer.StripData form} → {O K : Set M} → {family : JainFirst.Unconditional.ContinuationData.AdmissibleContinuationFamily D₀ Pminus Pplus O K} → {δ : ℝ} → {lower upper : JainFirst.Floer.ChordInterval → Set M} → {lowerBrane upperBrane : JainFirst.Floer.ChordInterval → JainFirst.NativeInterface.V2.BraneData I M} → {input output : C(JainFirst.Floer.ChordInterval, M)} → {incl : TauCeti.SmoothEmbedding I (modelWithCornersSelf ℝ A) (↑⊤) M A} → {C : JainFirst.Pairwise.NativeSelectedContinuationRegularity.RetainedNativeChart family δ lower upper lowerBrane upperBrane input output} → (feature : C(JainFirst.Floer.ChordInterval × JainFirst.Floer.ChordInterval, X)) → (readout : X × E → A) → ContDiff ℝ (↑⊤) readout → (∀ z ∈ JainFirst.Floer.closedStrip, C.coefficients.background z = (JainFirst.Floer.stripMap feature z, fderivWithin ℝ (JainFirst.Floer.stripMap feature) JainFirst.Floer.closedStrip z)) → (∀ (q : JainFirst.Floer.ChordInterval × JainFirst.Floer.ChordInterval), ∀ v ∈ Metric.ball 0 C.tube.radius, Function.Injective ⇑(JainFirst.Floer.V4.fiberDerivative readout (feature q, v))) → (∀ z ∈ JainFirst.Floer.closedStrip, ∀ v ∈ Metric.ball 0 C.tube.radius, readout (JainFirst.Floer.stripMap feature z, v) = incl (C.tube.tube (z, v))) → JainFirst.Pairwise.NativeSelectedContinuationReadoutDraft.ChartReadoutGeometry incl C","type_fingerprint":369001279}
+2026-12-10T18:51:33.9393470Z info: JainFirst/Pairwise/NativeSelectedContinuationReadoutPackageAudit.lean:50:0: READOUT_PACKAGE_STRUCTURE_FIELD {"field":"feature","kind":"definition","level_parameters":[],"module":"JainFirst.Pairwise.NativeSelectedContinuationReadoutGeometry","name":"JainFirst.Pairwise.NativeSelectedContinuationReadoutDraft.ChartReadoutGeometry.feature","structure":"JainFirst.Pairwise.NativeSelectedContinuationReadoutDraft.ChartReadoutGeometry","subobject":null,"type":"{E A X H M : Type} → [inst : NormedAddCommGroup E] → [inst_1 : NormedSpace ℝ E] → [inst_2 : FiniteDimensional ℝ E] → [inst_3 : NormedAddCommGroup A] → [inst_4 : NormedSpace ℝ A] → [inst_5 : NormedAddCommGroup X] → [inst_6 : NormedSpace ℝ X] → [inst_7 : FiniteDimensional ℝ X] → [inst_8 : TopologicalSpace H] → {I : ModelWithCorners ℝ E H} → [inst_9 : MetricSpace M] → [inst_10 : ChartedSpace H M] → [inst_11 : IsManifold I (↑⊤) M] → {form : TauCeti.SmoothTwoForm I M} → {D₀ : JainFirst.Floer.ContinuationData form} → {Pminus Pplus : JainFirst.Floer.StripData form} → {O K : Set M} → {family : JainFirst.Unconditional.ContinuationData.AdmissibleContinuationFamily D₀ Pminus Pplus O K} → {δ : ℝ} → {lower upper : JainFirst.Floer.ChordInterval → Set M} → {lowerBrane upperBrane : JainFirst.Floer.ChordInterval → JainFirst.NativeInterface.V2.BraneData I M} → {input output : C(JainFirst.Floer.ChordInterval, M)} → {incl : TauCeti.SmoothEmbedding I (modelWithCornersSelf ℝ A) (↑⊤) M A} → {C : JainFirst.Pairwise.NativeSelectedContinuationRegularity.RetainedNativeChart family δ lower upper lowerBrane upperBrane input output} → JainFirst.Pairwise.NativeSelectedContinuationReadoutDraft.ChartReadoutGeometry incl C → C(JainFirst.Floer.ChordInterval × JainFirst.Floer.ChordInterval, X)","type_fingerprint":90678487}
+2026-12-10T18:51:33.9402665Z info: JainFirst/Pairwise/NativeSelectedContinuationReadoutPackageAudit.lean:50:0: READOUT_PACKAGE_STRUCTURE_FIELD {"field":"readout","kind":"definition","level_parameters":[],"module":"JainFirst.Pairwise.NativeSelectedContinuationReadoutGeometry","name":"JainFirst.Pairwise.NativeSelectedContinuationReadoutDraft.ChartReadoutGeometry.readout","structure":"JainFirst.Pairwise.NativeSelectedContinuationReadoutDraft.ChartReadoutGeometry","subobject":null,"type":"{E A X H M : Type} → [inst : NormedAddCommGroup E] → [inst_1 : NormedSpace ℝ E] → [inst_2 : FiniteDimensional ℝ E] → [inst_3 : NormedAddCommGroup A] → [inst_4 : NormedSpace ℝ A] → [inst_5 : NormedAddCommGroup X] → [inst_6 : NormedSpace ℝ X] → [inst_7 : FiniteDimensional ℝ X] → [inst_8 : TopologicalSpace H] → {I : ModelWithCorners ℝ E H} → [inst_9 : MetricSpace M] → [inst_10 : ChartedSpace H M] → [inst_11 : IsManifold I (↑⊤) M] → {form : TauCeti.SmoothTwoForm I M} → {D₀ : JainFirst.Floer.ContinuationData form} → {Pminus Pplus : JainFirst.Floer.StripData form} → {O K : Set M} → {family : JainFirst.Unconditional.ContinuationData.AdmissibleContinuationFamily D₀ Pminus Pplus O K} → {δ : ℝ} → {lower upper : JainFirst.Floer.ChordInterval → Set M} → {lowerBrane upperBrane : JainFirst.Floer.ChordInterval → JainFirst.NativeInterface.V2.BraneData I M} → {input output : C(JainFirst.Floer.ChordInterval, M)} → {incl : TauCeti.SmoothEmbedding I (modelWithCornersSelf ℝ A) (↑⊤) M A} → {C : JainFirst.Pairwise.NativeSelectedContinuationRegularity.RetainedNativeChart family δ lower upper lowerBrane upperBrane input output} → JainFirst.Pairwise.NativeSelectedContinuationReadoutDraft.ChartReadoutGeometry incl C → X × E → A","type_fingerprint":2782414723}
+2026-12-10T18:51:33.9407747Z error: JainFirst/Pairwise/NativeSelectedContinuationReadoutPackageAudit.lean:50:0: Readout-package contract has the wrong declaration kind: JainFirst.Pairwise.NativeSelectedContinuationReadoutDraft.ChartReadoutGeometry.readout_smooth
+2026-12-10T18:51:33.9408573Z Some required targets logged failures:
+2026-12-10T18:51:33.9408885Z - JainFirst.Pairwise.NativeSelectedContinuationReadoutGeometricJet
+2026-12-10T18:51:33.9409278Z - JainFirst.Pairwise.NativeSelectedContinuationReadoutPackageAudit
+2026-12-10T18:51:33.9409563Z error: build failed
+2026-12-10T18:51:34.2291067Z ##[error]Process completed with exit code 1.
+2026-12-10T18:51:34.2329818Z ##[group]Run python3 - <<'PYRECORDS'
+2026-12-10T18:51:34.2330170Z [36;1mpython3 - <<'PYRECORDS'[0m
+2026-12-10T18:51:34.2330380Z [36;1mimport hashlib, json, os, subprocess[0m
+2026-12-10T18:51:34.2330601Z [36;1mfrom pathlib import Path[0m
+2026-12-10T18:51:34.2330856Z [36;1msource = "f70fb9755d016169f520c32b501e8d16f3dccb73"[0m
+2026-12-10T18:51:34.2331225Z [36;1maudit = "JainFirst.Pairwise.NativeSelectedContinuationReadoutPackageAudit"[0m
+2026-12-10T18:51:34.2331550Z [36;1mexpected = {[0m
+2026-12-10T18:51:34.2331991Z [36;1m    "JainFirst.Pairwise.NativeSelectedContinuationReadoutCompletedEquiv": "700c8372076d8a1f82cb21993e97a3cd119f05ac9718ec493f6ab6d9a74e73cb",[0m
+2026-12-10T18:51:34.2332999Z [36;1m    "JainFirst.Pairwise.NativeSelectedContinuationReadoutDerivativeConjugacy": "33b53522b6740dcaa2a73e0f0f9fde13b7a0c5d69ec6d210e18a4b38965691f3",[0m
+2026-12-10T18:51:34.2333794Z [36;1m    "JainFirst.Pairwise.NativeSelectedContinuationReadoutFrameChange": "6b1190a2fbcffe827f7bea0d12cc676e236afb5e5d57685af8e1e8193f07b302",[0m
+2026-12-10T18:51:34.2334514Z [36;1m    "JainFirst.Pairwise.NativeSelectedContinuationReadoutGeometricJet": "6d23fe58219e0d15130d5f687c8551dfa20d3eb16e4d18717c934a143b3ce8a3",[0m
+2026-12-10T18:51:34.2335211Z [36;1m    "JainFirst.Pairwise.NativeSelectedContinuationReadoutGeometry": "301171a15a4c4636a5de6a2a760f764d7594961ad03bc12730ac7cf5785e420a",[0m
+2026-12-10T18:51:34.2335918Z [36;1m    "JainFirst.Pairwise.NativeSelectedContinuationReadoutMovingInjective": "f8bd4cff3262f1edace33075634e478fc1f1eb434c7663f4551f1761ab34f9cd",[0m
+2026-12-10T18:51:34.2336654Z [36;1m    "JainFirst.Pairwise.NativeSelectedContinuationRegularityChartProperty": "b3d080a90137f217a65d20aa3653fd7323d0886a7748267071166ef59d199b55",[0m
+2026-12-10T18:51:34.2337395Z [36;1m    "JainFirst.Pairwise.NativeSelectedContinuationRegularityReadoutCompact": "9df543c3dd2ca3e4bad4eef71ec4c26c2584df18fdff9067a5d629bb4b30dede",[0m
+2026-12-10T18:51:34.2338144Z [36;1m    "JainFirst.Pairwise.NativeSelectedContinuationRegularityReadoutMoving": "2583babada392381f144c0bb7a90a92a6c1fca52c7938b45e6da31bfb01c2a76",[0m
+2026-12-10T18:51:34.2338878Z [36;1m    "JainFirst.Pairwise.NativeSelectedContinuationRelativeStateDerivative": "ff41d2a26e84f29a30545726dc4e09b95391fee0f2c515bbcba0e7d632af5cba",[0m
+2026-12-10T18:51:34.2339712Z [36;1m    "JainFirst.Pairwise.NativeSelectedContinuationReadoutPackageAudit": "3764d98bc551d3dba63a073df44fb0b3c3b02f0e0feabc3602143e22a85dad7a"[0m
+2026-12-10T18:51:34.2340178Z [36;1m}[0m
+2026-12-10T18:51:34.2340467Z [36;1mmanifest = "ci/lean/contributions/continuation-readout-geometry-20261210-6e96.json"[0m
+2026-12-10T18:51:34.2340933Z [36;1massert subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip() == source[0m
+2026-12-10T18:51:34.2341255Z [36;1mselected = [][0m
+2026-12-10T18:51:34.2341522Z [36;1mfor path in sorted(Path(".lean-ci/runs").glob("*/plan.json")):[0m
+2026-12-10T18:51:34.2341807Z [36;1m    plan = json.loads(path.read_text())[0m
+2026-12-10T18:51:34.2342047Z [36;1m    if plan["source_commit"] != source:[0m
+2026-12-10T18:51:34.2342372Z [36;1m        continue[0m
+2026-12-10T18:51:34.2342640Z [36;1m    assert plan["roots"] == sorted(expected) and plan["audits"] == [audit][0m
+2026-12-10T18:51:34.2343133Z [36;1m    assert plan["source_sha256"] == expected and plan["whole_project"] is False[0m
+2026-12-10T18:51:34.2343436Z [36;1m    selected.append(path.parent)[0m
+2026-12-10T18:51:34.2343736Z [36;1massert len(selected) <= 1, "More than one new consumer run; review required"[0m
+2026-12-10T18:51:34.2344096Z [36;1mdestination = Path(".lean-ci/readout-geometry-readable")[0m
+2026-12-10T18:51:34.2344376Z [36;1mdestination.mkdir(exist_ok=False)[0m
+2026-12-10T18:51:34.2344581Z [36;1minventory = {}[0m
+2026-12-10T18:51:34.2344765Z [36;1mdef copy_text(path, relative):[0m
+2026-12-10T18:51:34.2345002Z [36;1m    assert path.is_file() and not path.is_symlink()[0m
+2026-12-10T18:51:34.2345244Z [36;1m    contents = path.read_bytes()[0m
+2026-12-10T18:51:34.2345516Z [36;1m    contents.decode("utf-8")[0m
+2026-12-10T18:51:34.2345726Z [36;1m    target = destination / relative[0m
+2026-12-10T18:51:34.2345984Z [36;1m    target.parent.mkdir(parents=True, exist_ok=True)[0m
+2026-12-10T18:51:34.2346242Z [36;1m    with target.open("xb") as stream:[0m
+2026-12-10T18:51:34.2346455Z [36;1m        stream.write(contents)[0m
+2026-12-10T18:51:34.2346681Z [36;1m    digest = hashlib.sha256(contents).hexdigest()[0m
+2026-12-10T18:51:34.2346977Z [36;1m    assert hashlib.sha256(path.read_bytes()).hexdigest() == digest[0m
+2026-12-10T18:51:34.2347314Z [36;1m    inventory[relative] = {"sha256": digest, "bytes": len(contents)}[0m
+2026-12-10T18:51:34.2347583Z [36;1m    return contents[0m
+2026-12-10T18:51:34.2347784Z [36;1mfor module, digest in expected.items():[0m
+2026-12-10T18:51:34.2348051Z [36;1m    path = Path(*module.split(".")).with_suffix(".lean")[0m
+2026-12-10T18:51:34.2348339Z [36;1m    contents = copy_text(path, "source/" + path.as_posix())[0m
+2026-12-10T18:51:34.2348635Z [36;1m    assert hashlib.sha256(contents).hexdigest() == digest[0m
+2026-12-10T18:51:34.2348935Z [36;1mcontents = copy_text(Path(manifest), "source/" + manifest)[0m
+2026-12-10T18:51:34.2349372Z [36;1massert hashlib.sha256(contents).hexdigest() == "072918be75aa85eb0088d0dd75d988eb25bc2225fe521d87e878b87cba829de1"[0m
+2026-12-10T18:51:34.2349751Z [36;1mpins = {[0m
+2026-12-10T18:51:34.2350034Z [36;1m    "lean-toolchain": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a",[0m
+2026-12-10T18:51:34.2350473Z [36;1m    "lakefile.toml": "112ee4e83d9cdc8449ab3b20da586d1cb88d2836e49e399a5b8eb448a65ed19d",[0m
+2026-12-10T18:51:34.2350971Z [36;1m    "lake-manifest.json": "540f08fed61b6db85a958104186d3ca2b97060c3ce2d23cad248225e81e60c10",[0m
+2026-12-10T18:51:34.2351299Z [36;1m}[0m
+2026-12-10T18:51:34.2351463Z [36;1mfor name, digest in pins.items():[0m
+2026-12-10T18:51:34.2351780Z [36;1m    assert hashlib.sha256(copy_text(Path(name), "pins/" + name)).hexdigest() == digest[0m
+2026-12-10T18:51:34.2352202Z [36;1mrecords = ["plan.json", "summary.json", "strict-results.json", "strict-inherited.json",[0m
+2026-12-10T18:51:34.2352691Z [36;1m           "logs/incremental.log", "logs/fresh-driver.log"] + [[0m
+2026-12-10T18:51:34.2353008Z [36;1m           "logs/" + module + ".log" for module in expected][0m
+2026-12-10T18:51:34.2353360Z [36;1mdisplayed = {"plan.json", "summary.json", "strict-results.json", "logs/" + audit + ".log"}[0m
+2026-12-10T18:51:34.2353676Z [36;1mfor run in selected:[0m
+2026-12-10T18:51:34.2353864Z [36;1m    for name in records:[0m
+2026-12-10T18:51:34.2354062Z [36;1m        path = run / name[0m
+2026-12-10T18:51:34.2354257Z [36;1m        if not path.exists():[0m
+2026-12-10T18:51:34.2354453Z [36;1m            continue[0m
+2026-12-10T18:51:34.2354637Z [36;1m        relative = "run/" + name[0m
+2026-12-10T18:51:34.2354857Z [36;1m        contents = copy_text(path, relative)[0m
+2026-12-10T18:51:34.2355085Z [36;1m        if name in displayed:[0m
+2026-12-10T18:51:34.2355420Z [36;1m            print("READOUT_GEOMETRY_READABLE_FILE_BEGIN " + relative + " " + inventory[relative]["sha256"])[0m
+2026-12-10T18:51:34.2355860Z [36;1m            print(contents.decode("utf-8"), end="" if contents.endswith(b"\n") else "\n")[0m
+2026-12-10T18:51:34.2356289Z [36;1m            print("READOUT_GEOMETRY_READABLE_FILE_END " + relative)[0m
+2026-12-10T18:51:34.2356544Z [36;1mindex = {[0m
+2026-12-10T18:51:34.2356844Z [36;1m    "kind": "derived file inventory; copied source files and compiler records remain unmodified",[0m
+2026-12-10T18:51:34.2357193Z [36;1m    "source_commit": source,[0m
+2026-12-10T18:51:34.2357514Z [36;1m    "producer": {key: os.environ.get(key) for key in ["GITHUB_REPOSITORY", "GITHUB_RUN_ID",[0m
+2026-12-10T18:51:34.2357936Z [36;1m                 "GITHUB_RUN_ATTEMPT", "GITHUB_SHA", "GITHUB_WORKFLOW_SHA", "GITHUB_EVENT_NAME"]},[0m
+2026-12-10T18:51:34.2358304Z [36;1m    "new_consumer_runs": [str(path) for path in selected],[0m
+2026-12-10T18:51:34.2358731Z [36;1m    "records": "original bytes from this hosted consumer only; restored producer runs excluded",[0m
+2026-12-10T18:51:34.2359150Z [36;1m    "status": "new-consumer-records" if selected else "no-new-consumer-run",[0m
+2026-12-10T18:51:34.2359600Z [36;1m    "acceptance": "none; compiler receipts and mathematical contracts require independent review",[0m
+2026-12-10T18:51:34.2359935Z [36;1m    "files": inventory,[0m
+2026-12-10T18:51:34.2360106Z [36;1m}[0m
+2026-12-10T18:51:34.2360305Z [36;1mtext = json.dumps(index, indent=2, sort_keys=True) + "\n"[0m
+2026-12-10T18:51:34.2360582Z [36;1m(destination / "index.json").write_text(text)[0m
+2026-12-10T18:51:34.2360837Z [36;1mprint("READOUT_GEOMETRY_READABLE_INDEX_BEGIN")[0m
+2026-12-10T18:51:34.2361061Z [36;1mprint(text, end="")[0m
+2026-12-10T18:51:34.2361262Z [36;1mprint("READOUT_GEOMETRY_READABLE_INDEX_END")[0m
+2026-12-10T18:51:34.2361473Z [36;1mPYRECORDS[0m
+2026-12-10T18:51:34.2395384Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-10T18:51:34.2395635Z env:
+2026-12-10T18:51:34.2395829Z   BASE_SHA: 078bf5c6d5dc579dced5c3748f3a66f319ca3a2a
+2026-12-10T18:51:34.2396050Z   INPUT_MODULES: 
+2026-12-10T18:51:34.2396349Z   INPUT_CONTRIBUTION: ci/lean/contributions/continuation-readout-geometry-20261210-6e96.json
+2026-12-10T18:51:34.2396727Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-10T18:51:34.2397031Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-10T18:51:34.2397335Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-10T18:51:34.2397605Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-10T18:51:34.2397881Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-10T18:51:34.2398152Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-10T18:51:34.2398463Z ##[endgroup]
+2026-12-10T18:51:34.2696014Z READOUT_GEOMETRY_READABLE_FILE_BEGIN run/plan.json 8d563c839a46507923a25e02dff058ccc289a894a7b076a0b4a22904bf7acd49
+2026-12-10T18:51:34.2696552Z {
+2026-12-10T18:51:34.2696767Z   "action": "continuation-maps--breaking-sliced-inverse",
+2026-12-10T18:51:34.2697011Z   "audits": [
+2026-12-10T18:51:34.2697267Z     "JainFirst.Pairwise.NativeSelectedContinuationReadoutPackageAudit"
+2026-12-10T18:51:34.2697569Z   ],
+2026-12-10T18:51:34.2697749Z   "base": "078bf5c6d5dc579dced5c3748f3a66f319ca3a2a",
+2026-12-10T18:51:34.2697972Z   "changed_paths": [
+2026-12-10T18:51:34.2698245Z     "JainFirst/Pairwise/NativeSelectedContinuationReadoutGeometricJet.lean",
+2026-12-10T18:51:34.2698708Z     "docs/validation/continuation-readout-geometry-6e96/failed-run-48611990735-attempt1/PUBLICATION.json",
+2026-12-10T18:51:34.2699301Z     "docs/validation/continuation-readout-geometry-6e96/failed-run-48611990735-attempt1/README.md",
+2026-12-10T18:51:34.2699815Z     "docs/validation/continuation-readout-geometry-6e96/failed-run-48611990735-attempt1/RECOVERY.json",
+2026-12-10T18:51:34.2700392Z     "docs/validation/continuation-readout-geometry-6e96/failed-run-48611990735-attempt1/artifacts-api-terminal.json",
+2026-12-10T18:51:34.2700959Z     "docs/validation/continuation-readout-geometry-6e96/failed-run-48611990735-attempt1/full-job-log/000.txt",
+2026-12-10T18:51:34.2701486Z     "docs/validation/continuation-readout-geometry-6e96/failed-run-48611990735-attempt1/full-job-log/001.txt",
+2026-12-10T18:51:34.2702179Z     "docs/validation/continuation-readout-geometry-6e96/failed-run-48611990735-attempt1/full-job-log/002.txt",
+2026-12-10T18:51:34.2702828Z     "docs/validation/continuation-readout-geometry-6e96/failed-run-48611990735-attempt1/full-job-log/003.txt",
+2026-12-10T18:51:34.2703342Z     "docs/validation/continuation-readout-geometry-6e96/failed-run-48611990735-attempt1/full-job-log/004.txt",
+2026-12-10T18:51:34.2703874Z     "docs/validation/continuation-readout-geometry-6e96/failed-run-48611990735-attempt1/full-job-log/manifest.json",
+2026-12-10T18:51:34.2704590Z     "docs/validation/continuation-readout-geometry-6e96/failed-run-48611990735-attempt1/jobs-api-terminal.json",
+2026-12-10T18:51:34.2705271Z     "docs/validation/continuation-readout-geometry-6e96/failed-run-48611990735-attempt1/materialization-verification.json",
+2026-12-10T18:51:34.2705880Z     "docs/validation/continuation-readout-geometry-6e96/failed-run-48611990735-attempt1/native-public-input-binding.json",
+2026-12-10T18:51:34.2706492Z     "docs/validation/continuation-readout-geometry-6e96/failed-run-48611990735-attempt1/original-zip/manifest.json",
+2026-12-10T18:51:34.2707105Z     "docs/validation/continuation-readout-geometry-6e96/failed-run-48611990735-attempt1/original-zip/part-000.base64.txt",
+2026-12-10T18:51:34.2707763Z     "docs/validation/continuation-readout-geometry-6e96/failed-run-48611990735-attempt1/original-zip/part-001.base64.txt",
+2026-12-10T18:51:34.2708303Z     "docs/validation/continuation-readout-geometry-6e96/failed-run-48611990735-attempt1/readable/index.json",
+2026-12-10T18:51:34.2708859Z     "docs/validation/continuation-readout-geometry-6e96/failed-run-48611990735-attempt1/readable/pins/lake-manifest.json",
+2026-12-10T18:51:34.2709416Z     "docs/validation/continuation-readout-geometry-6e96/failed-run-48611990735-attempt1/readable/pins/lakefile.toml",
+2026-12-10T18:51:34.2709965Z     "docs/validation/continuation-readout-geometry-6e96/failed-run-48611990735-attempt1/readable/pins/lean-toolchain",
+2026-12-10T18:51:34.2710530Z     "docs/validation/continuation-readout-geometry-6e96/failed-run-48611990735-attempt1/readable/run/logs/incremental.log",
+2026-12-10T18:51:34.2711076Z     "docs/validation/continuation-readout-geometry-6e96/failed-run-48611990735-attempt1/readable/run/plan.json",
+2026-12-10T18:51:34.2711603Z     "docs/validation/continuation-readout-geometry-6e96/failed-run-48611990735-attempt1/readable/run/summary.json",
+2026-12-10T18:51:34.2712449Z     "docs/validation/continuation-readout-geometry-6e96/failed-run-48611990735-attempt1/readable/source/JainFirst/Pairwise/NativeSelectedContinuationReadoutCompletedEquiv.lean",
+2026-12-10T18:51:34.2713374Z     "docs/validation/continuation-readout-geometry-6e96/failed-run-48611990735-attempt1/readable/source/JainFirst/Pairwise/NativeSelectedContinuationReadoutDerivativeConjugacy.lean",
+2026-12-10T18:51:34.2714264Z     "docs/validation/continuation-readout-geometry-6e96/failed-run-48611990735-attempt1/readable/source/JainFirst/Pairwise/NativeSelectedContinuationReadoutFrameChange.lean",
+2026-12-10T18:51:34.2715126Z     "docs/validation/continuation-readout-geometry-6e96/failed-run-48611990735-attempt1/readable/source/JainFirst/Pairwise/NativeSelectedContinuationReadoutGeometricJet.lean",
+2026-12-10T18:51:34.2715981Z     "docs/validation/continuation-readout-geometry-6e96/failed-run-48611990735-attempt1/readable/source/JainFirst/Pairwise/NativeSelectedContinuationReadoutGeometry.lean",
+2026-12-10T18:51:34.2716831Z     "docs/validation/continuation-readout-geometry-6e96/failed-run-48611990735-attempt1/readable/source/JainFirst/Pairwise/NativeSelectedContinuationReadoutMovingInjective.lean",
+2026-12-10T18:51:34.2717750Z     "docs/validation/continuation-readout-geometry-6e96/failed-run-48611990735-attempt1/readable/source/JainFirst/Pairwise/NativeSelectedContinuationReadoutPackageAudit.lean",
+2026-12-10T18:51:34.2718639Z     "docs/validation/continuation-readout-geometry-6e96/failed-run-48611990735-attempt1/readable/source/JainFirst/Pairwise/NativeSelectedContinuationRegularityChartProperty.lean",
+2026-12-10T18:51:34.2719592Z     "docs/validation/continuation-readout-geometry-6e96/failed-run-48611990735-attempt1/readable/source/JainFirst/Pairwise/NativeSelectedContinuationRegularityReadoutCompact.lean",
+2026-12-10T18:51:34.2720509Z     "docs/validation/continuation-readout-geometry-6e96/failed-run-48611990735-attempt1/readable/source/JainFirst/Pairwise/NativeSelectedContinuationRegularityReadoutMoving.lean",
+2026-12-10T18:51:34.2721462Z     "docs/validation/continuation-readout-geometry-6e96/failed-run-48611990735-attempt1/readable/source/JainFirst/Pairwise/NativeSelectedContinuationRelativeStateDerivative.lean",
+2026-12-10T18:51:34.2722442Z     "docs/validation/continuation-readout-geometry-6e96/failed-run-48611990735-attempt1/readable/source/ci/lean/contributions/continuation-readout-geometry-20261210-6e96.json",
+2026-12-10T18:51:34.2723141Z     "docs/validation/continuation-readout-geometry-6e96/failed-run-48611990735-attempt1/run-api-terminal.json",
+2026-12-10T18:51:34.2723687Z     "docs/validation/continuation-readout-geometry-6e96/failed-run-48611990735-attempt1/verify_original_transport.py",
+2026-12-10T18:51:34.2724203Z     "docs/validation/continuation-readout-geometry-6e96/failed-run-48611990735-attempt1/workflow.yml",
+2026-12-10T18:51:34.2724671Z     "docs/validation/continuation-readout-geometry-6e96/sixth-compiler-repair/REPAIR.json",
+2026-12-10T18:51:34.2725138Z     "docs/validation/continuation-readout-geometry-6e96/sixth-compiler-repair/independent-review.md"
+2026-12-10T18:51:34.2725473Z   ],
+2026-12-10T18:51:34.2725675Z   "comparison_base": "078bf5c6d5dc579dced5c3748f3a66f319ca3a2a",
+2026-12-10T18:51:34.2725923Z   "roots": [
+2026-12-10T18:51:34.2726185Z     "JainFirst.Pairwise.NativeSelectedContinuationReadoutCompletedEquiv",
+2026-12-10T18:51:34.2726601Z     "JainFirst.Pairwise.NativeSelectedContinuationReadoutDerivativeConjugacy",
+2026-12-10T18:51:34.2727005Z     "JainFirst.Pairwise.NativeSelectedContinuationReadoutFrameChange",
+2026-12-10T18:51:34.2727384Z     "JainFirst.Pairwise.NativeSelectedContinuationReadoutGeometricJet",
+2026-12-10T18:51:34.2727752Z     "JainFirst.Pairwise.NativeSelectedContinuationReadoutGeometry",
+2026-12-10T18:51:34.2728123Z     "JainFirst.Pairwise.NativeSelectedContinuationReadoutMovingInjective",
+2026-12-10T18:51:34.2728508Z     "JainFirst.Pairwise.NativeSelectedContinuationReadoutPackageAudit",
+2026-12-10T18:51:34.2728895Z     "JainFirst.Pairwise.NativeSelectedContinuationRegularityChartProperty",
+2026-12-10T18:51:34.2729338Z     "JainFirst.Pairwise.NativeSelectedContinuationRegularityReadoutCompact",
+2026-12-10T18:51:34.2729742Z     "JainFirst.Pairwise.NativeSelectedContinuationRegularityReadoutMoving",
+2026-12-10T18:51:34.2730137Z     "JainFirst.Pairwise.NativeSelectedContinuationRelativeStateDerivative"
+2026-12-10T18:51:34.2730423Z   ],
+2026-12-10T18:51:34.2730583Z   "schema": "jain-lean-checkpoint-v1",
+2026-12-10T18:51:34.2730828Z   "source_commit": "f70fb9755d016169f520c32b501e8d16f3dccb73",
+2026-12-10T18:51:34.2731065Z   "source_sha256": {
+2026-12-10T18:51:34.2731484Z     "JainFirst.Pairwise.NativeSelectedContinuationReadoutCompletedEquiv": "700c8372076d8a1f82cb21993e97a3cd119f05ac9718ec493f6ab6d9a74e73cb",
+2026-12-10T18:51:34.2732212Z     "JainFirst.Pairwise.NativeSelectedContinuationReadoutDerivativeConjugacy": "33b53522b6740dcaa2a73e0f0f9fde13b7a0c5d69ec6d210e18a4b38965691f3",
+2026-12-10T18:51:34.2733066Z     "JainFirst.Pairwise.NativeSelectedContinuationReadoutFrameChange": "6b1190a2fbcffe827f7bea0d12cc676e236afb5e5d57685af8e1e8193f07b302",
+2026-12-10T18:51:34.2733769Z     "JainFirst.Pairwise.NativeSelectedContinuationReadoutGeometricJet": "6d23fe58219e0d15130d5f687c8551dfa20d3eb16e4d18717c934a143b3ce8a3",
+2026-12-10T18:51:34.2734445Z     "JainFirst.Pairwise.NativeSelectedContinuationReadoutGeometry": "301171a15a4c4636a5de6a2a760f764d7594961ad03bc12730ac7cf5785e420a",
+2026-12-10T18:51:34.2735130Z     "JainFirst.Pairwise.NativeSelectedContinuationReadoutMovingInjective": "f8bd4cff3262f1edace33075634e478fc1f1eb434c7663f4551f1761ab34f9cd",
+2026-12-10T18:51:34.2735885Z     "JainFirst.Pairwise.NativeSelectedContinuationReadoutPackageAudit": "3764d98bc551d3dba63a073df44fb0b3c3b02f0e0feabc3602143e22a85dad7a",
+2026-12-10T18:51:34.2736594Z     "JainFirst.Pairwise.NativeSelectedContinuationRegularityChartProperty": "b3d080a90137f217a65d20aa3653fd7323d0886a7748267071166ef59d199b55",
+2026-12-10T18:51:34.2737312Z     "JainFirst.Pairwise.NativeSelectedContinuationRegularityReadoutCompact": "9df543c3dd2ca3e4bad4eef71ec4c26c2584df18fdff9067a5d629bb4b30dede",
+2026-12-10T18:51:34.2738104Z     "JainFirst.Pairwise.NativeSelectedContinuationRegularityReadoutMoving": "2583babada392381f144c0bb7a90a92a6c1fca52c7938b45e6da31bfb01c2a76",
+2026-12-10T18:51:34.2738810Z     "JainFirst.Pairwise.NativeSelectedContinuationRelativeStateDerivative": "ff41d2a26e84f29a30545726dc4e09b95391fee0f2c515bbcba0e7d632af5cba"
+2026-12-10T18:51:34.2739324Z   },
+2026-12-10T18:51:34.2739479Z   "whole_project": false
+2026-12-10T18:51:34.2739662Z }
+2026-12-10T18:51:34.2739840Z READOUT_GEOMETRY_READABLE_FILE_END run/plan.json
+2026-12-10T18:51:34.2740253Z READOUT_GEOMETRY_READABLE_FILE_BEGIN run/summary.json 2fe233702d2cf9c8c06717ab0cbf9e9925be046896a463441b7d0bbfe3500aa3
+2026-12-10T18:51:34.2740623Z {
+2026-12-10T18:51:34.2740763Z   "acceptance": "none",
+2026-12-10T18:51:34.2740943Z   "elapsed_seconds": 188.4118504524231,
+2026-12-10T18:51:34.2741165Z   "exit_code": 1,
+2026-12-10T18:51:34.2741373Z   "finished_unix": 1796928694.217578,
+2026-12-10T18:51:34.2741601Z   "identity": {
+2026-12-10T18:51:34.2741804Z     "architecture": "x86_64",
+2026-12-10T18:51:34.2742189Z     "compiler_sha256": "db7f559d05795e7af52e42bc966c90240a39dcb9712161c54c97afa546e20c00",
+2026-12-10T18:51:34.2742966Z     "compiler_version": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+2026-12-10T18:51:34.2743510Z     "configuration": {
+2026-12-10T18:51:34.2744055Z       "lake-manifest.json": "540f08fed61b6db85a958104186d3ca2b97060c3ce2d23cad248225e81e60c10",
+2026-12-10T18:51:34.2744641Z       "lakefile.toml": "112ee4e83d9cdc8449ab3b20da586d1cb88d2836e49e399a5b8eb448a65ed19d",
+2026-12-10T18:51:34.2745056Z       "lean-toolchain": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a"
+2026-12-10T18:51:34.2745338Z     },
+2026-12-10T18:51:34.2745547Z     "lake_version": "Lake version 5.0.0-src+611c117 (Lean version 4.36.0)",
+2026-12-10T18:51:34.2745806Z     "platform": "Linux",
+2026-12-10T18:51:34.2745995Z     "schema": "jain-lean-checkpoint-v1"
+2026-12-10T18:51:34.2746186Z   },
+2026-12-10T18:51:34.2746323Z   "plan": {
+2026-12-10T18:51:34.2746528Z     "action": "continuation-maps--breaking-sliced-inverse",
+2026-12-10T18:51:34.2746763Z     "audits": [
+2026-12-10T18:51:34.2747015Z       "JainFirst.Pairwise.NativeSelectedContinuationReadoutPackageAudit"
+2026-12-10T18:51:34.2747305Z     ],
+2026-12-10T18:51:34.2747480Z     "base": "078bf5c6d5dc579dced5c3748f3a66f319ca3a2a",
+2026-12-10T18:51:34.2747704Z     "changed_paths": [
+2026-12-10T18:51:34.2747976Z       "JainFirst/Pairwise/NativeSelectedContinuationReadoutGeometricJet.lean",
