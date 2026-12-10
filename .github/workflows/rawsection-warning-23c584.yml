@@ -16,7 +16,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           python3 - <<'PY'
-          import hashlib, json, os, subprocess
+          import hashlib, json, os, re, subprocess
           from pathlib import Path
           repository = "gexahedron/unit-vector-flows-lean"
           run_id = 48524570322
@@ -30,7 +30,7 @@ jobs:
           assert run["path"] == ".github/workflows/lean-ci.yml"
           assert job["id"] == job_id and job["run_id"] == run_id
           assert job["status"] == "completed" and job["conclusion"] == "failure"
-          command = ["gh", "api", "--method", "GET", f"repos/{repository}/actions/jobs/{job_id}/logs"]
+          command = ["gh", "api", "--allow-escape-sequences", "--method", "GET", f"repos/{repository}/actions/jobs/{job_id}/logs"]
           digest, scanned, following, captured, excerpts = hashlib.sha256(), 0, 0, 0, []
           with subprocess.Popen(command, stdout=subprocess.PIPE) as process:
               assert process.stdout is not None
@@ -43,7 +43,7 @@ jobs:
                   if scanned > 256 * 1024**2:
                       process.kill()
                       raise RuntimeError("Original job log exceeds the bounded streaming limit")
-                  line = raw.decode("utf-8", errors="replace")
+                  line = re.sub(r"\x1b\[[0-?]*[ -/]*[@-~]", "", raw.decode("utf-8", errors="replace"))
                   if "RelativeContinuationFredholm/RawSection.lean:" in line and any(
                           word in line for word in ["warning:", "error:", "error "]):
                       following = 13
