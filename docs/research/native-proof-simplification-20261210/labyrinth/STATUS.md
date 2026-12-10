@@ -1,6 +1,6 @@
 # Labyrinth status
 
-Generated 2026-12-10T05:08:05Z by `labyrinth/lab.py build`. Do not edit by hand.
+Generated 2026-12-10T05:16:57Z by `labyrinth/lab.py build`. Do not edit by hand.
 
 ## The frontier
 
@@ -30,7 +30,7 @@ Generated 2026-12-10T05:08:05Z by `labyrinth/lab.py build`. Do not edit by hand.
 
 - **Old one-sided-retract replacement still adds three geometric gaps** [`d.global-route`, no demonstrated net decrease] Current accepted progress does not supply the actual outgoing native attachment, counted endpoint regularity and independent weighted retract. Removing three old Open actions still adds three obligations before further source gaps.
 
-## Recent events (7 total)
+## Recent events (9 total)
 
 - 2026-12-10T04:48 · proposed · Start next mathematical simplification pass from155Open; no Astra consultations; preserve full proof and account for every adapter.
 - 2026-12-10T05:07 · reviewed · Independent source/contract referee accepts four native consequence/assembly cuts; broader moving-label promotion held for owned-origin qualification.
@@ -39,3 +39,5 @@ Generated 2026-12-10T05:08:05Z by `labyrinth/lab.py build`. Do not edit by hand.
 - 2026-12-10T05:07 · answered · Old replacement route still has no demonstrated net decrease after all three native attachment gaps.
 - 2026-12-10T05:07 · question · Class-to-energy route has an actual invariant/physical area bridge but still owes matched-chain energy-defect, endpoint-clock telescoping and DCT adapters.
 - 2026-12-10T05:07 · monitor · PR185 actual successful artifact reconciled; independent acceptance remains pending and is excluded from this simplification batch.
+- 2026-12-10T05:14 · reviewed · Independent preservation PASS for the eight-cut snapshot: all 771 surviving node trees / 2105 shared edge trees and 11,166 protected files retained. Current-main PR199 integrated separately with exact native proof record; combined 615/146/10.
+- 2026-12-10T05:16 · reviewed · Final independent peer-integration PASS: exact peer proof/source acceptance retained; other770actions and frozen layout equal the reviewed snapshot. Ready to publish eight cuts.

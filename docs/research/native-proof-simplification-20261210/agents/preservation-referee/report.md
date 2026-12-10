@@ -40,3 +40,5 @@ The eight retired IDs are:
 
 This verdict establishes preservation and structural accounting, not an independent proof of the eight mathematical substitution implications; those require the separate native/algebra/original-contract reviews. No theorem, source cache, compiler receipt or mathematical acceptance was created by this audit.
 This report covers the pre-PR199 snapshot against `b8a70fa9`: 615/147/9. Root reported that main advanced to `84fe85a96c4bd38ac53fa432f9518a33a140c968` with peer PR199. Those peer changes are intentionally not incorporated into this verdict. A separate integration-ready check is required for their exact node/audit/source preservation and the expected combined 615/146/10 status counts.
+
+Raw verification: [verification.json](verification.json). Additional ancestry was introduced at five existing downstream nodes (no prior ancestor was lost); the exact added relations are retained in the raw record. This does not add actions, and the mathematical justification of those replacement dependencies belongs to the separate substitution reviews.

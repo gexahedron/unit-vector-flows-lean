@@ -74,3 +74,7 @@ Thus `vertex-model` and `joint--base-zero` add no independent mathematical const
 ## Candidates deliberately left unfinished
 
 The broader moving-coefficient-label source mathematics exists, but its two implementation origins lack the required exhaustive owned-origin acceptance. It remains Open. The optional countable-chart-cover cut needs an explicit jointly open native-neighborhood readback; it is not counted. The alternative one-sided-retract route still adds three geometric gaps and has no demonstrated net saving. Weighted homotopy boundary parity needs its collar extension and class/weight attachments; plain parity alone is insufficient. None of these candidates receives proof credit here.
+
+## Integration with concurrent accepted work
+
+The reviewed eight-cut snapshot is commit `10ae4b5d` (615 Formalized,147 Open,9 Conditional). Current main `84fe85a96c4bd38ac53fa432f9518a33a140c968` independently moved `continuation-maps--breaking-value-uniqueness` from Open to Conditional in PR199. Its entire node, owned source files, source hashes and acceptance review are preserved exactly. Applying this pass to that main gives **615 Formalized,146 Open,10 Conditional**: eight Open removals attributable to this simplification, plus the independent peer status change. No surviving action is promoted by this pass.
