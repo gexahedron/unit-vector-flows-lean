@@ -89,7 +89,9 @@ theorem compactReading_of_centres_sub_tendsto_zero
       linarith
     · change z.1 + (b n - a n) ≤ B + 1
       linarith
-    · simpa only [z', Prod.snd_add, add_zero] using hKS hz
+    · have hzStrip := hKS hz
+      change z.2 ∈ Icc (0 : ℝ) 1 at hzStrip
+      simpa only [z', Prod.snd_add, add_zero] using hzStrip
   have hCalc : z' + (a n, 0) = z + (b n, 0) := by
     ext <;> simp only [z', Prod.fst_add, Prod.snd_add, add_zero] <;> ring
   have h₁ := hW z' hz'

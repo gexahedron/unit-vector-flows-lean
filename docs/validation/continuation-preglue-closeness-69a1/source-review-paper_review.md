@@ -37,7 +37,7 @@ full hashes below. All paths are under
 
 | Module | SHA-256 |
 | --- | --- |
-| `TwoLevelControl.lean` | `f9b7430b2cf0a90d1d23d40fa0aba275b9740751d80a0db1d000a8a014a4a9ea` |
+| `TwoLevelControl.lean` | `3c41ecb6da663175fd606908ee397a54a583e557edfa0b79f969b83008bab9a2` |
 | `NativeControl.lean` | `bb1bfa8f5e982455ac9e9be87c774cb441e02f0d87e863624e7fc6418c88858b` |
 | `NativeConfinement.lean` | `32bb803e60962fec5a4950c69d8ed91f77d8022266f6d5221436743e26288eec` |
 | `CompactControl.lean` | `720547f926f19659792b5ec2cd17b7429128e218ecce15c1db58e6dedfda7a05` |
@@ -49,6 +49,16 @@ full hashes below. All paths are under
 | `NativeProperty.lean` | `fda9543b25d4ef8d1d59a96279722ddd4d1f16d27cb3855d43d519bf2ea65575` |
 | `Paper.lean` | `7dbcb0c933355b83b5604b8d6211a6075344ccf7cdb77503899c1ef654ae5b89` |
 | `OriginalConvergence.lean` | `5886245a0594eaec89ef8701549dd16643cb5187d91aa26f60f1967df92b111b` |
+| `Audit.lean` | `60ec822e96fa67e74639d8fb65302599a27a819df5c06b368cdd4ac617c43b0d` |
+
+After the original inspection, real compiler diagnostics on source
+`88d7ad6` prompted proof-only elaboration changes in `TwoLevelControl`.
+I reviewed the replacements: explicit changes reduce the ordered two-centre
+inequalities to `min (a n) 0 ≤ 0` or `0 ≤ max (a n) 0`, and their gaps to
+`0 - a' n` or `a' n - 0` before applying the same signed divergence.
+The statements, original eventual centres and all witnesses are unchanged.
+The table records the corrected reviewed source hash; compiler execution
+of that correction remains a separate requirement.
 
 ## Original contract and exact assumptions
 
@@ -200,6 +210,63 @@ comparison needed to put a nearby broken sequence into the retained
 preglue neighborhood. I found no conflict with the manuscript and no
 manuscript correction required by this action. The theorem does not claim
 the later local surjectivity, inverse, gluing count, or chain-map identity.
+
+## Independent audit-source review
+
+I also reviewed `Audit.lean`, written by the separate build/evidence agent.
+Its source implementation meets the stated inventory and recursive-axiom
+audit purpose. This is review of the audit program, not a claim that its
+final revision has executed successfully.
+
+A separate source scan matched all 42 explicitly declared non-private
+public heads in the 16 implementation modules against the audit's
+name/origin/kind inventory: no missing or spurious row was found. All eight
+predicate definitions are in the contract-body inventory. The two
+`OriginalConvergence` theorem heads are present with their actual origin
+and theorem kind. Generated declarations are checked by the Lean
+environment traversal, not by this supplementary source scan.
+
+The audit requires exactly 16 owner modules and 42 required public heads.
+Each owner must be both a direct public import and a direct `import all`,
+so its private declarations are available. It rejects duplicate owners,
+duplicate required names, missing modules, extra imports from this
+contribution omitted from the owner inventory, unknown owner references,
+missing or non-exported required heads, private required heads, wrong
+actual origins and wrong declaration kinds. Origin checks use Lean's
+recorded module index, not namespace spelling.
+
+For every required public head the audit checks that its elaborated type
+is closed and records the level parameters, readable complete type and
+type fingerprint. Printing enables deep terms, proof terms, function
+binder types and let-variable types with a large step budget, and rejects
+the omission marker `⋯`. For each of the eight contract definitions it
+also requires a genuine definition with a closed value, renders that value
+under the same options, rejects the omission marker and records the body
+and its fingerprint. This makes the actual predicate bodies available to
+the independent original-contract reviewer instead of relying on their
+names or on the types of their producer theorems alone. Pretty printing
+is evidence for human review; the fingerprints are not cryptographic
+source authentication.
+
+The exhaustive pass groups every imported environment constant by its
+actual recorded owner, including private helpers and generated
+declarations. It rejects an empty owner inventory, duplicate counting,
+new owned axioms, unsafe declarations, partial declarations and open
+types. For every such constant it recursively calls `collectAxioms` and
+rejects every axiom outside exactly `propext`, `Classical.choice` and
+`Quot.sound`; this includes rejecting `sorryAx` even when it is hidden
+behind an imported dependency. The output includes every declaration's
+origin, kind, visibility, safety/partiality, required-head flag and
+recursive axiom list, followed by per-origin and global totals.
+
+The manually required public inventory is exact for this reviewed source
+revision. The eventual execution still needs to be checked for complete
+public/body rows and all actual-origin rows, and its source hashes must
+match this revision or a reviewed successor. A new source-level public
+head must be added to the required inventory and independently reviewed;
+its automatic recursive axiom row alone would not provide its printed
+contract. The audit program does not certify geometric correctness or
+replace source-qualified compiler/evidence review.
 
 ## Acceptance still required
 

@@ -67,7 +67,7 @@ theorem negative_complementary_control
     have hj : j = 1 := by omega
     subst i
     subst j
-    simp only [c, if_pos rfl, one_ne_zero, if_false]
+    change a' n ≤ 0
     exact min_le_right _ _
   have hdiv : ∀ i j : Fin 2, i < j →
       Tendsto (fun n ↦ c j n - c i n) atTop atTop := by
@@ -76,7 +76,8 @@ theorem negative_complementary_control
     have hj : j = 1 := by omega
     subst i
     subst j
-    simpa [c] using tendsto_neg_atBot_atTop.comp ha'
+    change Tendsto (fun n ↦ (0 : ℝ) - a' n) atTop atTop
+    simpa only [zero_sub, Function.comp_def] using tendsto_neg_atBot_atTop.comp ha'
   have hneck : ∀ b : Bool, ∀ ε > 0, ∃ R : ℝ, ∀ᶠ n in atTop, ∀ s : ℝ,
       (if b then 0 < s else s < 0) → (∀ i, R ≤ |s - c i n|) →
       ∃ x ∈ F b, dist (p n s) x < ε := by
@@ -157,7 +158,7 @@ theorem positive_complementary_control
     have hj : j = 1 := by omega
     subst i
     subst j
-    simp only [c, if_pos rfl, one_ne_zero, if_false]
+    change 0 ≤ a' n
     exact le_max_right _ _
   have hdiv : ∀ i j : Fin 2, i < j →
       Tendsto (fun n ↦ c j n - c i n) atTop atTop := by
@@ -166,7 +167,8 @@ theorem positive_complementary_control
     have hj : j = 1 := by omega
     subst i
     subst j
-    simpa [c] using ha'
+    change Tendsto (fun n ↦ a' n - (0 : ℝ)) atTop atTop
+    simpa only [sub_zero] using ha'
   have hneck : ∀ b : Bool, ∀ ε > 0, ∃ R : ℝ, ∀ᶠ n in atTop, ∀ s : ℝ,
       (if b then 0 < s else s < 0) → (∀ i, R ≤ |s - c i n|) →
       ∃ x ∈ F b, dist (p n s) x < ε := by

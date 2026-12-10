@@ -5,14 +5,14 @@ Reviewer: `/root/frontier`, 10 December 2026. Claim: #217,
 
 ## Review scope and status
 
-This is a source-level mathematical and interface review of the seven
+This is a source-level mathematical and interface review of the eight
 non-self-authored implementation modules listed below. It does not assert
 compiler acceptance, exhaustive axiom acceptance, or acceptance of a hosted
 artifact. Those checks must refer to the exact final source and actual build
 outputs separately. The reviewer authored the confinement and final property
 wrappers; those modules require the other reviewer's independent assessment.
 
-The seven modules pass this source-level review. Their statements and proofs
+The eight modules pass this source-level review. Their statements and proofs
 retain the original sequence, central continuation component, autonomous
 component, complete chord maps and supplied neck sequence. No mathematical
 mismatch with the claimed original action was identified in this scope.
@@ -46,6 +46,7 @@ independent source review.
 | `Windows.lean` | `twoLevel_comparison` covers the full left exterior, full right exterior and midpoint window. It combines compact component readings with all three complementary controls and the four correct component endpoint limits. `compactReading_uniform_slices` upgrades the original reading to the metric on full transverse continuous maps, using the compact transverse interval. |
 | `PreglueValues.lean` | The chart splice remains inside the same retained chord-flow chart and approaches its full matching chord. The original `NegativeBreakingPreglueAtLength` or `PositiveBreakingPreglueAtLength` certificate supplies the literal middle formula, both exact exterior formulas and both compactified end faces. The final assembly checks all points of the compactified square, including the two infinite faces. The argument does not assume fixed boundary tracks. |
 | `NativeComparison.lean` | Both signs combine the normalized readings, normalized confinement, whole-exterior comparison and same-chart middle estimate. Negative component centers are `(-R, 0)` with midpoint `-R/2`; positive centers are `(0, R)` with midpoint `R/2`. The autonomous component is not reselected or translated. Pointwise estimates give the full continuous-map metric bound, hence the asserted sup-distance tends to zero. |
+| `OriginalConvergence.lean` | Each theorem unpacks the existing signed convergence predicate exactly once, retains its same nonstationary `u` and same `a`, and returns the original quotient identity, divergence, readings and energy clauses together with full-distance closeness for every supplied original chart and normalized neck. Both signs apply the corresponding universal native property directly. |
 
 ## Bounds and coverage
 
@@ -88,6 +89,74 @@ neck satisfying the original normalization and preglue certificate. It must
 not infer convergence to a different fixed representative from quotient
 equality alone. Such an adapter does not duplicate phase production.
 
+The final `OriginalConvergence.lean` adapters were also inspected. They follow
+this rule literally: the `u, a` returned by each theorem are exactly those
+unpacked from its input predicate, and the complete original certificate is
+returned alongside the added universal conclusion. No quotient-uniqueness,
+representative-reidentification, new phase or new preglue selection is used.
+
+## Paper coverage and bounded node-status recommendation
+
+This structural assessment also records how the final wrappers connect to
+the original action. Those wrappers were authored by this reviewer, so this
+paragraph does not replace the other reviewer's independent review of them.
+
+`PaperBreakingPreglueCloseness` explicitly matches all nine constructors:
+ordinary, compact physical, compact final, ordinary-to-incoming,
+incoming-to-ordinary, selected compact, ordinary-to-selected-incoming,
+selected-incoming-to-ordinary, and selected moving. Every branch quantifies
+every member of its stored family. It uses that same family and the same
+original lower and upper labels. The ordinary branch does not exclude the
+empty stage. The selected moving branch retains its original direction and
+moving track, and its native conclusion covers both breaking signs. The
+corresponding proof uses the exhaustive constructor split and the
+confinement theorem for the same stored member in each branch.
+
+The original action's four prerequisites have the following roles:
+
+| Original prerequisite | Exact input or role in the closeness theorem |
+| --- | --- |
+| `continuation-maps--breaking-phase-normalization` | The supplied `R`, its divergence, and the literal error `R - |a| → 0`. The theorem applies to every such supplied `R`, so it also applies to the actual phase-normalized necks without selecting new ones. Phase vanishing is not needed for this stronger comparison statement. |
+| `continuation-maps--breaking-preglue` | The fixed original chord-flow coordinates, central component and autonomous representative, together with the actual eventual preglue certificate. The theorem is universal over such supplied coordinates and therefore specializes to the previously retained coordinates without reconstructing them. |
+| `continuation-maps--index-one-broken-convergence` | The signed original center sequence, original closed-strip smooth readings, and original energy sum. The two `OriginalConvergence` adapters consume the existing signed convergence predicates and retain their witnesses once. |
+| `continuation-analysis--end-jets` | The original endpoint regularity is already part of the upstream original solution/chart development. This proof introduces no additional quantitative end-jet or uniform tail premise; its full-map endpoint limits follow from the supplied compactified strip maps and complete endpoint faces. |
+
+After the separate required executable and original-artifact checks succeed,
+the exact closeness action can be marked proved even if phase normalization
+and index-one broken convergence remain open. The original closeness
+statement already starts with a converging sequence and the necks supplied
+by normalization. Those are its intrinsic antecedents, not a new conditional
+substitute for its missing conclusion. This status would certify the complete
+whole-square comparison under those original antecedents; it would not
+certify the still-open existence or construction of those inputs, nor the
+full Jain proof. No status mutation was performed by this review.
+
+## Bounded read-only consumer-fit check
+
+The original nearby-coordinate consumer fits the produced metric statement
+directly. `NearbyCoordinates` in `ContinuationNearbyCoordinates/Main.lean`
+and `nearby_original_contract` in `ContinuationNearbyCoordinates/Consumer.lean` take the
+literal hypothesis `dist v.map (preglue R) < η` in the metric of continuous
+maps on `ChordInterval × ChordInterval`. The negative and positive frame
+families in `ContinuationBreakingFrames/Interfaces.lean` have the exact preglue
+parameters `negativeBreakingPreglue C centre u` and
+`positiveBreakingPreglue C centre u`, respectively. The coordinate theorem
+therefore receives the same chart, components and neck used in the present
+conclusion, with no transfer of chart or map required.
+
+That consumer returns an original weighted-source state in the same tube
+region and core, exact compactified-map recovery, and a bound on its
+continuous values by `C * dist v.map (preglue R)`, with positive `η, C` and a
+neck threshold chosen before the nearby strip and neck. It does not demand
+a C1 estimate or smallness of the weighted Sobolev norm. The original
+`breaking-slice-closeness` node also asks for small continuous values, not a
+small weighted norm. Given a tolerance `ε > 0`, the proved distance limit
+supplies eventually `d_n < min(η, ε / C)`, and divergence of the same `R_n`
+supplies the coordinate threshold and any prescribed neck bound. The
+separate retained-phase and native-zero readback inputs still supply the
+slice condition and equation-zero condition. No consumer interface mismatch
+was found, and no downstream action or implementation was claimed or changed.
+
 ## Remaining acceptance work
 
 Fresh strict compilation, exhaustive originating-declaration and recursive
@@ -102,8 +171,9 @@ source review must be updated before acceptance.
 | --- | --- |
 | `EnergyExhaustion.lean` | `35b17c458894fa4d11199407641135925b6480d9f40a4f8ebc3fa4f5816996e4` |
 | `NativeResidual.lean` | `5824edfa9a457a653f6a5de7cda52da39f24a762e242a3c1450b928d16b01197` |
-| `Readings.lean` | `d0c17b56cd3385af44f84d280f8de182607d19576fe13b5f7cad09abb5d0e2b2` |
+| `Readings.lean` | `4fd7b251e0837a46f092b758c6f5279ff4d39c5ff5fa0d011ce442422608af6e` |
 | `NormalizedControl.lean` | `0d9641902dcb058821a9469d8b3b0c440144aa91a677c512e25ec2cd8fc33552` |
 | `Windows.lean` | `6ea3882ef2ac6d69dfc25af47db4a3832a8fbeda1e256f2b2b0713c0b633351e` |
 | `PreglueValues.lean` | `85e340a863d9b8596113fd2e22b36997060e80719d0e9ea5976f0e6ed9e84c51` |
 | `NativeComparison.lean` | `490296ebde80751331974ae8216831fc2216e8499f14fb0b5af0e964d753fd16` |
+| `OriginalConvergence.lean` | `5886245a0594eaec89ef8701549dd16643cb5187d91aa26f60f1967df92b111b` |
