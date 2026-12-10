@@ -24,7 +24,7 @@ jobs:
           GH_HOST: github.com
         run: |
           python3 - <<'PY'
-          import hashlib, json, os, re, stat, subprocess, tempfile, zipfile
+          import base64, hashlib, json, os, re, stat, subprocess, tempfile, zipfile
           from collections import deque
           from pathlib import Path
           
@@ -414,14 +414,33 @@ jobs:
           encoded_contexts = json.dumps(result["contexts"], ensure_ascii=False, separators=(",", ":")).encode("utf-8")
           assert len(encoded_contexts) == result["context_json_bytes"] <= MAX_CAPTURE
           report["context_json_sha256"] = hashlib.sha256(encoded_contexts).hexdigest()
-          report["complete"] = (result["full_log_hashed"] and result["all_detected_headers_captured"]
-                                and not result["capture_overflow"] and result["stream_error"] is None
-                                and returncode == 0 and result["incremental_recovery"]["verified"]
-                              and len(result["pack_receipts"]) == 1)
-          assert report["complete"], "Fixed log recovery incomplete; no diagnostic byte acceptance"
-          report["complete_compiler_bodies"] = complete_compiler_bodies(output_directory / "incremental.log")
+          report["log_recovery_complete"] = (
+              result["full_log_hashed"] and result["all_detected_headers_captured"]
+              and not result["capture_overflow"] and result["stream_error"] is None
+              and returncode == 0 and result["incremental_recovery"]["verified"]
+              and len(result["pack_receipts"]) == 1)
+          compiler_bodies = []
+          report["compiler_body_error"] = None
+          if result["incremental_recovery"]["verified"]:
+              try:
+                  compiler_bodies = complete_compiler_bodies(output_directory / "incremental.log")
+              except Exception as exc:
+                  report["compiler_body_error"] = f"{type(exc).__name__}: {exc}"
+          else:
+              report["compiler_body_error"] = "Incremental bytes do not match the authenticated diagnostic receipt"
           report["compiler_header_count_matches_collector"] = (
-              len(report["complete_compiler_bodies"]) == diagnostic_report["diagnostics_seen"])
+              report["compiler_body_error"] is None
+              and len(compiler_bodies) == diagnostic_report["diagnostics_seen"])
+          body_file = output_directory / "compiler-bodies.json"
+          body_file.write_text(json.dumps(compiler_bodies, ensure_ascii=False, separators=(",", ":")) + "\n",
+                               encoding="utf-8")
+          report["compiler_body_file"] = {"path": body_file.name, "records": len(compiler_bodies),
+              "bytes": body_file.stat().st_size, "sha256": hashlib.sha256(body_file.read_bytes()).hexdigest()}
+          report["complete"] = (report["log_recovery_complete"]
+              and report["compiler_header_count_matches_collector"]
+              and report["compiler_body_error"] is None)
+          # Persist a failure report before any final assertion, so partial diagnostics
+          # cannot be mistaken for an absent result.
           destination = output_directory / "reader-report.json"
           destination.write_text(json.dumps(report, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
           assert destination.stat().st_size <= 3 * 1024**2
@@ -435,17 +454,60 @@ jobs:
               "artifact_file_bytes": destination.stat().st_size,
               "incremental_recovery": result["incremental_recovery"],
               "pack_receipts": result["pack_receipts"],
-              "compiler_bodies": len(report["complete_compiler_bodies"]),
+              "compiler_bodies": len(compiler_bodies),
+              "compiler_header_count_matches_collector": report["compiler_header_count_matches_collector"],
+              "compiler_body_error": report["compiler_body_error"],
           }, sort_keys=True))
-          print("FINAL42_CURRENT_DIAGNOSTICS_VERIFIED " + json.dumps({
+          marker = ("FINAL42_CURRENT_DIAGNOSTICS_VERIFIED" if report["complete"]
+                    else "FINAL42_CURRENT_DIAGNOSTICS_INCOMPLETE")
+          print(marker + " " + json.dumps({
               "source": SOURCE, "proof_parent": PROOF_PARENT, "run": RUN_ID, "attempt": ATTEMPT,
               "job": JOB_ID, "artifact": ARTIFACT_ID, "artifact_sha256": ARTIFACT_SHA256,
               "current_run": diagnostic_report["current_run"], "acceptance": "none",
               "incremental": result["incremental_recovery"], "pack_receipts": result["pack_receipts"]},
               sort_keys=True))
-          for record in report["complete_compiler_bodies"]:
-              print("FINAL42_COMPILER_DIAGNOSTIC " + json.dumps(record, sort_keys=True))
-          print("FINAL42_STANDARD_PACK_RECEIPT " + json.dumps(result["pack_receipts"][0], sort_keys=True))
+          if len(result["pack_receipts"]) == 1:
+              print("FINAL42_STANDARD_PACK_RECEIPT " + json.dumps(result["pack_receipts"][0], sort_keys=True))
+          
+          # Lossless, bounded transport for the offline reviewer. The full verified
+          # incremental file is always uploaded; its log export is optional if large.
+          required_names = ["diagnostics.json", "summary.json", "compiler-bodies.json", "reader-report.json"]
+          transport_limit = 4 * 1024**2
+          remaining = transport_limit
+          transport = []
+          required_transport_complete = True
+          for name in required_names + ["incremental.log"]:
+              path = output_directory / name
+              with path.open("rb") as source:
+                  digest = hashlib.file_digest(source, "sha256").hexdigest()
+              size = path.stat().st_size
+              exported = size <= remaining
+              description = {"filename": name, "bytes": size, "sha256": digest,
+                  "required_for_receipt_transport": name in required_names,
+                  "status": "lossless-base64-chunks" if exported else "retained-artifact-only"}
+              transport.append(description)
+              print("FINAL42_FILE_TRANSPORT " + json.dumps(description, sort_keys=True))
+              if not exported:
+                  required_transport_complete = required_transport_complete and name not in required_names
+                  continue
+              remaining -= size
+              with path.open("rb") as source:
+                  offset = 0
+                  while True:
+                      chunk = source.read(8192)
+                      if not chunk:
+                          break
+                      print("FINAL42_FILE_CHUNK " + json.dumps({
+                          "filename": name, "offset": offset, "total_bytes": size,
+                          "sha256": digest, "base64": base64.b64encode(chunk).decode("ascii")},
+                          sort_keys=True))
+                      offset += len(chunk)
+                  assert offset == size
+          print("FINAL42_CHUNK_TRANSPORT " + json.dumps({
+              "raw_byte_budget": transport_limit, "raw_bytes_exported": transport_limit - remaining,
+              "required_receipts_complete": required_transport_complete, "files": transport}, sort_keys=True))
+          assert report["complete"], "Diagnostic inventory or byte recovery incomplete; inspect the saved report"
+          assert required_transport_complete, "Required readable receipts exceeded the bounded chunk transport"
           
           PY
       - name: Upload authenticated current receipts and compiler diagnostics
