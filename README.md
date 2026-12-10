@@ -6,7 +6,7 @@ Licensed under the [Apache License, Version 2.0](LICENSE).
 
 Lean formalization of *S²-flows on bridgeless graphs*.
 
-The active blueprint has **733 actions and 1875 arrows: 613 Formalized, 108 Open and 12 Conditional**. The [uniform cylindrical continuation energy bound](docs/validation/cylindrical-continuation-energy-f3f9/README.md) is now Formalized with its original statement and all five prerequisites.
+At the [uniform-energy merge 0de5c122](https://github.com/gexahedron/unit-vector-flows-lean/commit/0de5c122393fa1a0a7ad9e4b5f973a2b122d461c), the blueprint had **733 actions and 1875 arrows: 613 Formalized, 108 Open and 12 Conditional**. The [uniform cylindrical continuation energy bound](docs/validation/cylindrical-continuation-energy-f3f9/README.md) is now Formalized with its original statement and all five prerequisites.
 
 The [further eleven-obligation reduction](blueprint/evidence/further-proof-reduction-7257/README.md) removes **11 additional Open actions: 108 → 97**, and reduces all unfinished actions **120 → 109**. The active blueprint has **722 actions and 1814 arrows: 614 Formalized, 96 Open and 12 Conditional**. No action is added or promoted. All surviving prerequisite closures, selected witnesses and Conditional records are preserved; three explicit common-domain continuity/source-gauge corrections remain Open. The revised manuscript and all 88 manuscript reference searches are checked. The [preceding fifteen-action reduction](blueprint/evidence/proof-reduction-abd9/reconciled-summary.md) and parallel progress are preserved without duplicate credit.
 
