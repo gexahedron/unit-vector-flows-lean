@@ -1,0 +1,183 @@
+{
+  "schema": "jain.relative-homotopy-regularity.compact-enumeration-audit.v1",
+  "author": "/root/claims_audit",
+  "mode": "read-only source and contract audit",
+  "current_main": "7dc2df90075fd297673899d85bc28714c3cb6067",
+  "chart_cover_pr": {
+    "number": 208,
+    "claim_issue": 207,
+    "head": "5f01ae445ab24e96562325a2c7311424f2773dad",
+    "state": "open",
+    "draft": true,
+    "merged": false
+  },
+  "conclusion": "The full finite/countable compact endpoint enumeration can be assembled from existing original chord-finiteness outputs once the actual comparison families and selected members are fixed. The remaining completeness attachment is bookkeeping on these exact retained objects, not a new analytic or endpoint-finiteness assumption.",
+  "literal_family": {
+    "forward": "selectedCompactRelativeData Qf Qr bf br tau c",
+    "reverse": "selectedCompactRelativeData Qr Qf br bf tau c",
+    "fixed_before_indexing": [
+      "endpoint data A and B",
+      "actual common lower and upper boundary embeddings",
+      "Qf : CompactContinuationFamily A B",
+      "Qr : CompactContinuationFamily B A",
+      "selected comparison parameters bf and br",
+      "original weight and all graph/stage choices"
+    ],
+    "forward_endpoints": "HamiltonianChord A L0 L1 x HamiltonianChord A L0 L1",
+    "reverse_endpoints": "HamiltonianChord B L0 L1 x HamiltonianChord B L0 L1",
+    "warning": "An A-chord x B-chord is the one-way continuation carrier, not either round-trip carrier. Keep every full path, both ordered endpoints and diagonal pairs."
+  },
+  "complete_index_recipe": {
+    "comparison_slots": "Fix the finite or countable list kappa of actual required retained comparison pairs; do not range over all family records or all Hilbert parameters.",
+    "index": "Sigma kappa, Sigma direction : Bool, Ends(kappa,direction) x Ends(kappa,direction)",
+    "ordinary_start": "Sigma s : Finset E, Chords(P.data s) x Chords(P.data s), including empty and final stages",
+    "selected_end_start": "Sigma i : Finset E x Bool, EndChord(Q.data p i,i) x EndChord(Q.data p i,i), at the fixed retained p",
+    "final_frame_start": "The same full-chord carriers transferred through chordFinalFrameChordEquiv, retaining the corresponding actual final lower support.",
+    "finiteness": "Install the already proved pointwise Finite chord instances, then infer_instance for finite Sigma/product/Bool/sum types. Countable follows from Finite. A countable retained list also gives a countable Sigma.",
+    "completeness": "Every required comparison-slot/direction/full endpoint tuple maps directly to its index. This tuple identity must be supplied in the final concrete attachment."
+  },
+  "current_formal_inventory": [
+    {
+      "kind": "ordinary",
+      "data": "Pminus.data s <-> Pplus.data s",
+      "stages": "all Finset E",
+      "boundary": "G.vertexConstraint and edgeStage s"
+    },
+    {
+      "kind": "compactPhysical",
+      "data": "originalHeightData hRef Up hUp a i, with the retained two self-comparison members",
+      "stages": "i : Finset E x Bool",
+      "boundary": "G.vertexConstraint and nativeTraceEndStageBrane i"
+    },
+    {
+      "kind": "compactFinal",
+      "data": "originalFinalData hRef Up hUp a i, with the retained two self-comparison members",
+      "stages": "i : Finset E x Bool",
+      "boundary": "the actual chordFinalLower of the physical datum and the same original upper end brane"
+    },
+    {
+      "kind": "ordinary / physical incoming",
+      "data": "P.data s <-> originalHeightData hRef Up hUp a (s,false)",
+      "stages": "all retained s",
+      "boundary": "same original physical fixed branes, using compactIncoming_support_eq"
+    },
+    {
+      "kind": "selectedCompact",
+      "data": "Q.data pminus i <-> Q.data pplus i",
+      "stages": "i : Finset E x Bool",
+      "boundary": "original fixed end branes; retain the actual pminus,pplus"
+    },
+    {
+      "kind": "ordinary / selected incoming",
+      "data": "P.data s <-> Q.data p (s,false)",
+      "stages": "all retained s",
+      "boundary": "same original incoming fixed branes; retain actual p"
+    }
+  ],
+  "inventory_caveat": "PaperContinuation has eight compact constructors grouped into the six rows above, plus moving. ContinuationData/Interfaces additionally mentions final-time ordinary/cylindrical pairs, without separate cross-final PaperContinuation constructors. The generic compact round-trip API handles genuinely supplied such packets; do not use the nine-constructor inventory alone as a proof of exhaustive coverage of every older interface case.",
+  "merged_finiteness_suppliers": [
+    {
+      "path": "JainFirst/Unconditional/OrdinaryStage/ChordFiniteness.lean",
+      "theorem": "chordFiniteness",
+      "scope": "Every member and every ordinary stage, including empty and chordless final stages."
+    },
+    {
+      "path": "JainFirst/Pairwise/NativeSelectedContinuationRegularityCompactSelected.lean",
+      "theorem": "selectedCompact_chords_finite",
+      "scope": "Exact retained Q.data p i via (hQ p i).2.2.2.2.2.2.1."
+    },
+    {
+      "path": "JainFirst/Pairwise/NativeSelectedContinuationRegularityCompactEnds.lean",
+      "theorem": "retainedCompactPhysical_chords_finite",
+      "scope": "Original physical seed carrier, without selecting a new height."
+    },
+    {
+      "path": "JainFirst/Pairwise/HamiltonianImageStripData.lean",
+      "theorem": "chordFinalFrameChordEquiv",
+      "scope": "Full native chord-path equivalence transfers finiteness to the exact final frame."
+    }
+  ],
+  "pending_chart_cover_apis": [
+    {
+      "path": "JainFirst/Unconditional/RelativeHomotopyChartCover/Carriers.lean",
+      "blob": "1d1966d320406d7a433bcf99dc0e86cedcb49a84",
+      "heads": [
+        "ordinary_fullPairs_finite",
+        "ordinary_finalFrame_fullPairs_finite",
+        "retainedEnd_fullPairs_finite",
+        "retainedEnd_finalFrame_fullPairs_finite",
+        "movingRoundTrip_fullPairs_finite"
+      ]
+    },
+    {
+      "path": "JainFirst/Unconditional/RelativeHomotopyChartCover/Selected.lean",
+      "blob": "499260d8c7ec72f8056cfcb7f95eaf922d8e2a57",
+      "head": "compact_countableNativeJointZeroCover",
+      "scope": "Any literal supplied compact relative family and full starting-datum endpoint pair, given its original local native chart correspondence."
+    },
+    {
+      "path": "JainFirst/Unconditional/RelativeHomotopyChartCover/Aggregate.lean",
+      "blob": "f35eacf2d80ec37360b69a2f4ccfdfc38d7e6eaf",
+      "head": "ordinary_allStages_countableNativeJointZeroCover",
+      "scope": "Constructs the full ordinary-start stage/chord index and applies the actual compact family. The reverse start and retained-end/final-frame applications use their corresponding carriers."
+    },
+    {
+      "path": "JainFirst/Unconditional/RelativeHomotopyChartCover/AllProblems.lean",
+      "blob": "a9df3c00960339f81b332b6907a92b69246a140c",
+      "head": "countableNativeJointZeroCover_allProblems",
+      "scope": "The generic countable aggregation for the other retained finite sums/Sigma carriers; does not itself select which paper comparison slots are required."
+    }
+  ],
+  "manuscript": "paper/v2_simplified_main/s2_flows_bridgeless_graphs.tex retains compact fixed-boundary round trips through the two already selected members, both inverse identities, and a finite set of comparison problems.",
+  "source_hashes": [
+    {
+      "path": "JainFirst/Unconditional/OrdinaryStage/ChordFiniteness.lean",
+      "blob": "80e0fe338e6686ca614e41fce7e743f1345b7ea7",
+      "sha256": "412662fbe2793fd3565b60c59c233e2f266ff9c84544b183b5e53edb6355f37e",
+      "same_as_local": true
+    },
+    {
+      "path": "JainFirst/Unconditional/CylindricalEndData/Interfaces.lean",
+      "blob": "6f82ea8150bdf9cd65d0a7796b16b24d0b17dd9f",
+      "sha256": "760f84d2c903c5c0431b4d03154ffd5dfa4856fbb13ab4b8eab64c4b6f0ecf4c",
+      "same_as_local": true
+    },
+    {
+      "path": "JainFirst/Pairwise/NativeSelectedContinuationRegularityCompactSelected.lean",
+      "blob": "f94cfe043957b91128669e42388ff4cbc8b57272",
+      "sha256": "55900a495ee3192e256fa9bce271d2d5b95503b4885012c0869c90bfec39216a",
+      "same_as_local": true
+    },
+    {
+      "path": "JainFirst/Pairwise/NativeSelectedContinuationRegularityCompactEnds.lean",
+      "blob": "4fab41ba974c83b0f6de9f651aaaa5d1b4cd46e0",
+      "sha256": "b06bacb1a75dbd992e3cd76a44a1e25df889d60cf1b4a44217554b1b561a5eeb",
+      "same_as_local": true
+    },
+    {
+      "path": "JainFirst/Unconditional/ContinuationData/Interfaces.lean",
+      "blob": "9aa106930d7058092e0d088c733b9c2a6cab3d11",
+      "sha256": "218eb1c06f62b374abb662cff90b215b6b0c505640f09e3b3568f40ef6f4f02e",
+      "same_as_local": true
+    },
+    {
+      "path": "JainFirst/Pairwise/NativeRelativeContinuationCompactRelative.lean",
+      "blob": "04123cf1955db55d359fd53a737322dc64f75514",
+      "sha256": "d7fcefcadbb63e03d2986b5d0074a438e9d5fbe34e954dce6bb15a519927844b",
+      "same_as_local": true
+    },
+    {
+      "path": "JainFirst/Pairwise/HamiltonianImageStripData.lean",
+      "blob": "f8d5dfb59e1132e72ecdbcdb64c3acf7fcd7ced2",
+      "sha256": "6f819dedef9439f1e92c68a53c08b99cd1122132609be26b20eaf552a9d374c9",
+      "same_as_local": true
+    },
+    {
+      "path": "JainFirst/Pairwise/NativeSelectedContinuationRegularityPaper.lean",
+      "blob": "437a71684247b54cfaacb09e9cc534dbdb2c4a0a",
+      "sha256": "ea41dbd118f49144389421bf086fd2a7de0f87168e071e2b0fcfaaf15bfa15db",
+      "same_as_local": true
+    }
+  ],
+  "status": "No peer source, claim or blueprint metadata edited; original full action remains Open."
+}

@@ -7,6 +7,10 @@ public import JainFirst.Unconditional.RelativeHomotopyRegularity.Native
 public import JainFirst.Unconditional.RelativeHomotopyRegularity.Original
 public import JainFirst.Unconditional.RelativeHomotopyRegularity.Aggregate
 public import JainFirst.Unconditional.RelativeHomotopyRegularity.Construct
+public import JainFirst.Unconditional.RelativeHomotopyRegularity.Core
+public import JainFirst.Unconditional.RelativeHomotopyRegularity.Compact
+public import JainFirst.Unconditional.RelativeHomotopyRegularity.CompactConstruct
+public import JainFirst.Unconditional.RelativeHomotopyRegularity.Combined
 import all JainFirst.Unconditional.RelativeHomotopyRegularity.Selection
 import all JainFirst.Unconditional.RelativeHomotopyRegularity.Reassociate
 import all JainFirst.Unconditional.RelativeHomotopyRegularity.Index
@@ -14,13 +18,17 @@ import all JainFirst.Unconditional.RelativeHomotopyRegularity.Native
 import all JainFirst.Unconditional.RelativeHomotopyRegularity.Original
 import all JainFirst.Unconditional.RelativeHomotopyRegularity.Aggregate
 import all JainFirst.Unconditional.RelativeHomotopyRegularity.Construct
+import all JainFirst.Unconditional.RelativeHomotopyRegularity.Core
+import all JainFirst.Unconditional.RelativeHomotopyRegularity.Compact
+import all JainFirst.Unconditional.RelativeHomotopyRegularity.CompactConstruct
+import all JainFirst.Unconditional.RelativeHomotopyRegularity.Combined
 import Lean
 
 /-!
 Exhaustive actual-origin, exported contract/type and recursive standard-three
 axiom audit. Every declaration in each implementation origin is included,
 including private and generated declarations. The required API inventory
-contains 47 theorem heads, nine contract definitions, and the four structure
+contains 67 theorem heads, fifteen contract definitions, and the six structure
 types with their full constructors. Every required head prints its fully
 elaborated type; every contract definition also prints its defining value.
 The printer exposes implicit arguments, universes and proof terms and rejects
@@ -43,7 +51,11 @@ run_cmd do
     `JainFirst.Unconditional.RelativeHomotopyRegularity.Native,
     `JainFirst.Unconditional.RelativeHomotopyRegularity.Original,
     `JainFirst.Unconditional.RelativeHomotopyRegularity.Aggregate,
-    `JainFirst.Unconditional.RelativeHomotopyRegularity.Construct]
+    `JainFirst.Unconditional.RelativeHomotopyRegularity.Construct,
+    `JainFirst.Unconditional.RelativeHomotopyRegularity.Core,
+    `JainFirst.Unconditional.RelativeHomotopyRegularity.Compact,
+    `JainFirst.Unconditional.RelativeHomotopyRegularity.CompactConstruct,
+    `JainFirst.Unconditional.RelativeHomotopyRegularity.Combined]
   let required : Array (Name × Name × String) := #[
     (`JainFirst.Unconditional.RelativeHomotopyRegularity.residual_positiveRegularParameters, `JainFirst.Unconditional.RelativeHomotopyRegularity.Selection, "theorem"),
     (`JainFirst.Unconditional.RelativeHomotopyRegularity.dense_positiveRegularParameters, `JainFirst.Unconditional.RelativeHomotopyRegularity.Selection, "theorem"),
@@ -108,9 +120,39 @@ run_cmd do
     (`JainFirst.Unconditional.RelativeHomotopyRegularity.OriginalMovingSelectionInputs, `JainFirst.Unconditional.RelativeHomotopyRegularity.Aggregate, "inductive"),
     (`JainFirst.Unconditional.RelativeHomotopyRegularity.OriginalMovingSelectionInputs.mk, `JainFirst.Unconditional.RelativeHomotopyRegularity.Aggregate, "constructor"),
     (`JainFirst.Unconditional.RelativeHomotopyRegularity.exists_originalMovingChart_of_retainedReadout, `JainFirst.Unconditional.RelativeHomotopyRegularity.Construct, "theorem"),
-    (`JainFirst.Unconditional.RelativeHomotopyRegularity.exists_originalMovingChart_of_retainedRates, `JainFirst.Unconditional.RelativeHomotopyRegularity.Construct, "theorem")]
-  unless owners.size == 7 && required.size == 64 &&
-      (required.filter (fun row ↦ row.2.2 == "theorem")).size == 47 do
+    (`JainFirst.Unconditional.RelativeHomotopyRegularity.exists_originalMovingChart_of_retainedRates, `JainFirst.Unconditional.RelativeHomotopyRegularity.Construct, "theorem"),
+    (`JainFirst.Unconditional.RelativeHomotopyRegularity.retainedMovingReadout_core_of_native, `JainFirst.Unconditional.RelativeHomotopyRegularity.Core, "theorem"),
+    (`JainFirst.Unconditional.RelativeHomotopyRegularity.OriginalMovingChart.core_of_native_of_retainedReadout, `JainFirst.Unconditional.RelativeHomotopyRegularity.Core, "theorem"),
+    (`JainFirst.Unconditional.RelativeHomotopyRegularity.originalMoving_cover_core_of_retainedReadouts, `JainFirst.Unconditional.RelativeHomotopyRegularity.Core, "theorem"),
+    (`JainFirst.Unconditional.RelativeHomotopyRegularity.OriginalCompactChart.section_contDiffAt, `JainFirst.Unconditional.RelativeHomotopyRegularity.Compact, "theorem"),
+    (`JainFirst.Unconditional.RelativeHomotopyRegularity.OriginalCompactChart.physical_residual, `JainFirst.Unconditional.RelativeHomotopyRegularity.Compact, "theorem"),
+    (`JainFirst.Unconditional.RelativeHomotopyRegularity.OriginalCompactChart.zero_of_native, `JainFirst.Unconditional.RelativeHomotopyRegularity.Compact, "theorem"),
+    (`JainFirst.Unconditional.RelativeHomotopyRegularity.originalCompact_identity_regular, `JainFirst.Unconditional.RelativeHomotopyRegularity.Compact, "theorem"),
+    (`JainFirst.Unconditional.RelativeHomotopyRegularity.originalCompact_residual_positive_regular, `JainFirst.Unconditional.RelativeHomotopyRegularity.Compact, "theorem"),
+    (`JainFirst.Unconditional.RelativeHomotopyRegularity.originalCompact_residual_regular, `JainFirst.Unconditional.RelativeHomotopyRegularity.Compact, "theorem"),
+    (`JainFirst.Unconditional.RelativeHomotopyRegularity.originalCompact_exists_regularParameter_mem_ball, `JainFirst.Unconditional.RelativeHomotopyRegularity.Compact, "theorem"),
+    (`JainFirst.Unconditional.RelativeHomotopyRegularity.OriginalCompactChart.sectionMap, `JainFirst.Unconditional.RelativeHomotopyRegularity.Compact, "definition"),
+    (`JainFirst.Unconditional.RelativeHomotopyRegularity.OriginalCompactChart.physicalMap, `JainFirst.Unconditional.RelativeHomotopyRegularity.Compact, "definition"),
+    (`JainFirst.Unconditional.RelativeHomotopyRegularity.OriginalCompactChart.nativeDomain, `JainFirst.Unconditional.RelativeHomotopyRegularity.Compact, "definition"),
+    (`JainFirst.Unconditional.RelativeHomotopyRegularity.OriginalCompactNativeRegularAt, `JainFirst.Unconditional.RelativeHomotopyRegularity.Compact, "definition"),
+    (`JainFirst.Unconditional.RelativeHomotopyRegularity.OriginalCompactIdentityStateRegular, `JainFirst.Unconditional.RelativeHomotopyRegularity.Compact, "definition"),
+    (`JainFirst.Unconditional.RelativeHomotopyRegularity.OriginalCompactChart, `JainFirst.Unconditional.RelativeHomotopyRegularity.Compact, "inductive"),
+    (`JainFirst.Unconditional.RelativeHomotopyRegularity.OriginalCompactChart.mk, `JainFirst.Unconditional.RelativeHomotopyRegularity.Compact, "constructor"),
+    (`JainFirst.Unconditional.RelativeHomotopyRegularity.exists_originalCompactChart_of_retainedReadout, `JainFirst.Unconditional.RelativeHomotopyRegularity.CompactConstruct, "theorem"),
+    (`JainFirst.Unconditional.RelativeHomotopyRegularity.exists_originalCompactChart_of_fullEndJets, `JainFirst.Unconditional.RelativeHomotopyRegularity.CompactConstruct, "theorem"),
+    (`JainFirst.Unconditional.RelativeHomotopyRegularity.retainedCompactReadout_core_of_native, `JainFirst.Unconditional.RelativeHomotopyRegularity.CompactConstruct, "theorem"),
+    (`JainFirst.Unconditional.RelativeHomotopyRegularity.OriginalCompactChart.core_of_native_of_retainedReadout, `JainFirst.Unconditional.RelativeHomotopyRegularity.CompactConstruct, "theorem"),
+    (`JainFirst.Unconditional.RelativeHomotopyRegularity.originalCompact_cover_core_of_retainedReadouts, `JainFirst.Unconditional.RelativeHomotopyRegularity.CompactConstruct, "theorem"),
+    (`JainFirst.Unconditional.RelativeHomotopyRegularity.OriginalCompactSelectionInputs.residual_regular, `JainFirst.Unconditional.RelativeHomotopyRegularity.Combined, "theorem"),
+    (`JainFirst.Unconditional.RelativeHomotopyRegularity.originalCompact_residual_all_problems, `JainFirst.Unconditional.RelativeHomotopyRegularity.Combined, "theorem"),
+    (`JainFirst.Unconditional.RelativeHomotopyRegularity.originalRelative_residual_all_problems, `JainFirst.Unconditional.RelativeHomotopyRegularity.Combined, "theorem"),
+    (`JainFirst.Unconditional.RelativeHomotopyRegularity.originalRelative_exists_commonRegularParameter_mem_open, `JainFirst.Unconditional.RelativeHomotopyRegularity.Combined, "theorem"),
+    (`JainFirst.Unconditional.RelativeHomotopyRegularity.originalRelative_exists_commonRegularParameter_mem_ball, `JainFirst.Unconditional.RelativeHomotopyRegularity.Combined, "theorem"),
+    (`JainFirst.Unconditional.RelativeHomotopyRegularity.AllOriginalCompactProblemsRegular, `JainFirst.Unconditional.RelativeHomotopyRegularity.Combined, "definition"),
+    (`JainFirst.Unconditional.RelativeHomotopyRegularity.OriginalCompactSelectionInputs, `JainFirst.Unconditional.RelativeHomotopyRegularity.Combined, "inductive"),
+    (`JainFirst.Unconditional.RelativeHomotopyRegularity.OriginalCompactSelectionInputs.mk, `JainFirst.Unconditional.RelativeHomotopyRegularity.Combined, "constructor")]
+  unless owners.size == 11 && required.size == 94 &&
+      (required.filter (fun row ↦ row.2.2 == "theorem")).size == 67 do
     throwError "Relative homotopy regularity implementation/public-head inventory changed"
   let contractDefinitions : Array Name := #[
     `JainFirst.Unconditional.RelativeHomotopyRegularity.PositiveRegularParameter,
@@ -121,9 +163,15 @@ run_cmd do
     `JainFirst.Unconditional.RelativeHomotopyRegularity.OriginalMovingChart.nativeDomain,
     `JainFirst.Unconditional.RelativeHomotopyRegularity.OriginalMovingNativeRegularAt,
     `JainFirst.Unconditional.RelativeHomotopyRegularity.OriginalMovingIdentityStateRegular,
-    `JainFirst.Unconditional.RelativeHomotopyRegularity.AllOriginalMovingProblemsRegular]
-  unless contractDefinitions.size == 9 do
-    throwError "Expected exactly nine relative homotopy regularity contract definitions"
+    `JainFirst.Unconditional.RelativeHomotopyRegularity.AllOriginalMovingProblemsRegular,
+    `JainFirst.Unconditional.RelativeHomotopyRegularity.OriginalCompactChart.sectionMap,
+    `JainFirst.Unconditional.RelativeHomotopyRegularity.OriginalCompactChart.physicalMap,
+    `JainFirst.Unconditional.RelativeHomotopyRegularity.OriginalCompactChart.nativeDomain,
+    `JainFirst.Unconditional.RelativeHomotopyRegularity.OriginalCompactNativeRegularAt,
+    `JainFirst.Unconditional.RelativeHomotopyRegularity.OriginalCompactIdentityStateRegular,
+    `JainFirst.Unconditional.RelativeHomotopyRegularity.AllOriginalCompactProblemsRegular]
+  unless contractDefinitions.size == 15 do
+    throwError "Expected exactly fifteen relative homotopy regularity contract definitions"
   for contractName in contractDefinitions do
     unless required.any (fun row ↦ row.1 == contractName && row.2.2 == "definition") do
       throwError m!"Contract definition absent from required inventory: {contractName}"

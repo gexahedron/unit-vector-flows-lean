@@ -1,0 +1,119 @@
+{
+  "schema": "jain.relative-homotopy-regularity.core-attachment.v1",
+  "author": "/root/claims_audit",
+  "purpose": "Resolve whether the original selector's smooth-core cover adds compact-support assumptions; record the concrete existing-theorem bridge.",
+  "status": "SOURCE_IMPLEMENTED_UNCOMPILED",
+  "conclusion": "A regional coordinate representing an actual smooth native strip lies in the same represented smooth core, using its actual retained finite readout and 0 <= delta. No compact-support requirement is added.",
+  "implementation": {
+    "path": "JainFirst/Unconditional/RelativeHomotopyRegularity/Core.lean",
+    "sha256": "3ad395e60575cbaa1e6d9cba32ae8ad6d1a001a03de8b8447226900325d0e730",
+    "local_git_blob_hash": "0955170bde32dba9d998d5a292a8fd5d92031eb7",
+    "published": false,
+    "compiled": false,
+    "theorem_heads": [
+      "retainedMovingReadout_core_of_native",
+      "OriginalMovingChart.core_of_native_of_retainedReadout",
+      "originalMoving_cover_core_of_retainedReadouts"
+    ],
+    "imports": [
+      "JainFirst.Unconditional.RelativeHomotopyRegularity.Original",
+      "JainFirst.Pairwise.NativeRelativeContinuationSectionMovingReferenceSelected",
+      "JainFirst.Pairwise.NativeSelectedContinuationZeroChartsReconstruction"
+    ]
+  },
+  "definition_chain": [
+    {
+      "path": "JainFirst/Floer/V4/PairExistence/SpatialStripTube.lean",
+      "declaration": "SpatialStripTube.core",
+      "meaning": "The core of the underlying value tube."
+    },
+    {
+      "path": "JainFirst/Floer/V4/PairExistence/StationaryStripTube.lean",
+      "declaration": "StripValueTube.core",
+      "meaning": "The open value region intersected with the range of representedInclusion."
+    },
+    {
+      "path": "JainFirst/Floer/V4/PairExistence/StationaryStripRepresentatives.lean",
+      "declarations": [
+        "smoothRepresented",
+        "representedInclusion"
+      ],
+      "meaning": "A closed-strip C-infinity coordinate and its completed state with exact almost-everywhere weighted raw-jet equality; then project to the completed state. No compact support condition."
+    },
+    {
+      "path": "JainFirst/NativeInterface/V2/StripSpaces.lean",
+      "declaration": "stripCore",
+      "meaning": "Compact support belongs to the generating set used to form the closed weighted state space. It is not a condition in smoothRepresented."
+    }
+  ],
+  "existing_proof_recipe": [
+    {
+      "path": "JainFirst/Pairwise/NativeRelativeContinuationSectionMovingReference.lean",
+      "declarations": [
+        "MovingReferenceReadout.compactFeature",
+        "MovingReferenceReadout.feature_eq_stripMap",
+        "MovingReferenceReadout.feature_smooth",
+        "MovingReferenceReadout.readout_smooth",
+        "MovingReferenceReadout.clock_smooth",
+        "MovingReferenceReadout.clock_eq",
+        "MovingReferenceReadout.readout_eq"
+      ],
+      "role": "The actual retained producer supplies the finite feature and exact smooth readout of the original tube."
+    },
+    {
+      "path": "JainFirst/Pairwise/NativeRelativeContinuationSectionMovingReadout.lean",
+      "declarations": [
+        "contDiff_relativePhysicalReadout",
+        "relativePhysicalReadout_eq_tube"
+      ],
+      "role": "Fixing the represented neck gives a smooth finite readout equal to the exact transported relative tube on its original full radius ball."
+    },
+    {
+      "path": "JainFirst/Pairwise/NativeSelectedContinuationZeroChartsReconstruction.lean",
+      "declaration": "SpatialStripTube.continuation_value_smooth_of_physicalSmooth",
+      "role": "The represented native strip's closed-strip smoothness forces closed-strip smoothness of its regional coordinate; the proof uses the actual vertical frame derivative and a finite-dimensional left inverse."
+    },
+    {
+      "path": "JainFirst/Floer/V4/PairExistence/SpatialStripClassicalEquation.lean",
+      "declaration": "SpatialStripTube.mem_core_of_fullBoundedValue_contDiffOn",
+      "role": "For nonnegative delta, weak derivative uniqueness identifies the complete weighted raw jet and yields membership in the same represented core."
+    },
+    {
+      "path": "JainFirst/Pairwise/NativeRelativeContinuationSectionMovingTube.lean",
+      "declarations": [
+        "relativeMovingTube_core",
+        "relativeMovingTube_region",
+        "relativeMovingTube_fullBoundedValue",
+        "relativeMovingTube_radius"
+      ],
+      "role": "The transported tube retains the original region, core, coordinate and radius definitionally."
+    }
+  ],
+  "retained_data": [
+    "Exact original hQ, W, stage s, retained cylindrical p and b.",
+    "Exact forward and opposite continuation families Kfirst/Ksecond and retained parameters bfirst/bsecond.",
+    "Same weight delta and complete ordered input/output chords.",
+    "Same retained tube and trace planes; no replacement coordinate chart.",
+    "Same represented state x, relative parameter c, neck tau, and literal physical map.",
+    "The adapter uses independent retained centre p0,u0 and only C.centreParameter=p0, planes equality and tube HEq. It does not need an equality of the native centre records."
+  ],
+  "remaining_inputs": [
+    "Nonnegative weight delta.",
+    "A genuine retained moving reference readout, already produced by the accepted geometric supplier.",
+    "For the cover adapter, regional native coverage at positive neck and equality with the exact physical readout, plus constructor-produced parameter/planes/tube identifications.",
+    "This bridge does not itself construct the complete required-problem enumeration or the countable global chart subcover.",
+    "The selector still needs the precise original state-Fredholm, total-onto and identity-face state-onto inputs.",
+    "The compact relative-family branch remains a separate attachment."
+  ],
+  "exclusions": [
+    "No compact support of represented native coordinates is assumed or concluded.",
+    "No Fredholm, onto, residual regularity, derivative conjugacy, target regularity or new energy estimate is assumed by these three bridge theorems.",
+    "The core is not asserted open.",
+    "No proof acceptance is claimed until the new imports and all owned roots pass the scoped compiler and exhaustive axiom audit."
+  ],
+  "review": {
+    "independent_review_requested_from": "/root/paper_audit",
+    "review_pending": true,
+    "authored_code_is_not_independently_reviewed_here": true
+  }
+}

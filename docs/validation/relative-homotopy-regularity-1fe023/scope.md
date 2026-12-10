@@ -5,126 +5,181 @@ Claim: #221. Contribution PR: #224.
 
 ## Current status
 
-The original action remains **Open**. This contribution proves an analytic
-selection reduction and attaches it to the original moving cylindrical
-families, subject to the geometric predecessors listed below. Compact
-fixed-boundary comparisons are outside the concrete moving-family adapter.
+The original action remains **Open**. The contribution now contains the
+analytic selection/index argument, concrete consumers and constructors for
+both original moving and compact relative families, native coordinate
+recovery, and simultaneous selection for supplied countable families.
+The exact geometric predecessors and the complete retained-family
+attachment remain explicit. No full Jain-conjecture claim follows here.
 
-The four analytic/core implementations and their original audit have passed
+Four analytic/core implementations and their original audit have passed
 fresh Lean 4.36 compilation with warnings treated as errors and stable
-inputs. The three concrete implementations and the expanded seven-origin
+inputs. The other seven implementations and the expanded eleven-origin
 audit still require executable validation and elaborated-contract review.
-Independent exact-source reviews do not substitute for that validation.
+Independent source reviews are not substitutes for compiler acceptance.
+
+The pinned hosted validator for the earlier seven-implementation snapshot
+is run 48484382016, producer e30dfc526ca98fb56a8a9ca01e00b02477f752f6,
+proof source d8941f8f66017af24b1d49c2d91ebff87106a8a6. It does not validate
+the later Core, Compact, CompactConstruct or Combined extensions.
 
 ## The selection and index argument
 
-The geometric real neck is part of the differentiated state. The independent
-relative perturbation has both original Hilbert components. Existing
-Fredholm parametric transversality produces a residual set of parameters
-regular at every positive-neck zero of each supplied literal equation.
-The proof intersects the countably many residual sets before choosing one
-parameter in an open ball of prescribed positive radius.
+The geometric real neck belongs to the differentiated state. The relative
+perturbation remains independent. Existing Fredholm parametric
+transversality gives a residual set of parameters regular at every
+positive-neck zero of each supplied literal equation. Countable
+intersection precedes the choice in a prescribed nonempty open set or
+positive-radius ball.
 
-At neck zero, the original state-only operator is separately assumed onto.
-Inserting a zero neck tangent proves onto-ness of the same state-plus-neck
-operator. The already chosen relative parameter is retained; no second
-selection or nonvanishing relative direction is assumed at the identity face.
+At neck zero, the original state-only operator is separately required to
+be onto. Inserting a zero neck tangent proves onto-ness of the same
+state-plus-neck derivative. The selected relative parameter is retained;
+no second selection or nonzero relative direction is used at that face.
 
-Product reassociation is the canonical linear isometry, with literal section
-and fixed-parameter derivative identities. The index results apply to the
-actual derivative: adjoining one real geometric direction raises Fredholm
-index by one, even if its column vanishes or is redundant. Surjectivity
-therefore forces state index at least -1 and excludes zeros with state index
-at most -2. No strip-translation quotient or bubbling classification is used.
+Product reassociation is the canonical linear isometry with literal
+section and fixed-parameter derivative identities. The index results
+apply to the actual derivative: adjoining one real geometric direction
+raises its Fredholm index by one even when that column vanishes or is
+redundant. Surjectivity forces the state index to be at least -1 and
+excludes state index at most -2. These statements do not identify that
+analytic index with a native Maslov index or supply bubbling exclusion.
 
-## Attachment to the original moving family
+## Original moving families
 
 Original.lean fixes the actual graph/end selection, retained cylindrical
-member, two opposite comparison families and their fixed selected members,
-original weight, literal moving lower track, fixed upper brane, and both
-complete Hamiltonian chord paths. Its section is defined by the original
-spatialRelativeSection; its physical map is the original relativeMovingTube.
+member, opposite comparison families and their selected parameters,
+original weight, moving lower track, fixed upper brane, and both complete
+Hamiltonian chord paths. Its section is the original
+spatialRelativeSection, and its physical map is relativeMovingTube.
 
-The chart record includes full ends, full sides, and exact lower/upper
-boundary tangent-plane equivalences. These clauses correct an incomplete
-earlier candidate: tube and PDE-coefficient readback alone did not identify
-the original trace source. The earlier physical-fidelity review was withdrawn;
-the corrected contract and its actual geometry supplier were independently
-reviewed. This correction required no manuscript change.
+The chart record retains full ends, full sides and exact lower/upper
+boundary tangent-plane equivalences. These clauses corrected an earlier
+candidate whose tube and PDE-coefficient readbacks did not identify the
+original trace source. The earlier physical-fidelity review was withdrawn.
+The corrected record and its genuine geometry supplier were independently
+reviewed. This correction did not require a manuscript change.
 
-Smoothness and the completed zero equation are derived from the existing
-physical realization. Sard--Smale is applied only on the designated subset
-of smooth-core coordinates representing genuine native strips. The cover
-does not assume the zero equation, completed-zero recovery, or derivative
-transport through a merely topological chart change.
+Construct.lean assembles that chart from the existing retained reference
+readout and then obtains the readout from the original nonnegative weight
+and outgoing/incoming spectral-rate certificates. It preserves the centre
+parameter, trace planes, dependent tube, background and coefficient domain.
+It adds no Fredholm, onto, coverage or regularity premise.
 
-Construct.lean assembles these exact charts from the existing retained native
-reference readout, then obtains that readout from the original nonnegative
-weight and outgoing/incoming spectral-rate certificates. It preserves the
-centre parameter, trace planes, tube, background, coefficient domain and
-physical centre. It adds no Fredholm, onto, coverage or regularity premise.
+Core.lean derives smooth-core membership from regional representation of
+an actual native strip in that same retained readout. The represented core
+contains smooth weighted jets; compact support occurs only in a dense
+generating subspace and is not required of the native coordinate. The
+proof uses the actual finite readout, native smoothness, and the existing
+weak-jet identification. Its chart adapter consumes precisely the
+constructor's centre-parameter equality, plane equality and tube HEq;
+it requires no extra equality of centre-strip records. Its coverage
+adapter retains the same index, state, parameter, neck and physical map.
 
-Second countability of the literal weighted strip state is derived from
-cobordismFixedBoundary_finiteJointStripW1p_secondCountable. The exact Hilbert
-parameter topology uses secondCountableTopology_hilbertParameters. Their
-product instances discharge the former per-chart second-countability inputs;
-no substitute state space, topology or completion is introduced.
+Aggregate.lean derives each supplied moving problem's residual set and
+intersects them before choosing one pair of Hilbert parameters. Problems
+may vary over stages, directions and complete ordered chord pairs while
+the selected graph/end data and original weight remain fixed.
 
-Aggregate.lean derives each original problem's residual regularity set and
-intersects them before choosing ONE common pair of Hilbert parameters.
-Problems may vary over stages, directions and full ordered chord pairs under
-the same graph, selected end data, cylindrical window and weight. Residuality
-and the desired fixed-parameter surjectivity are conclusions, not inputs.
+## Original compact families and their simultaneous selection
 
-The optional Native.lean conjugacy consumer is a generic additional result.
-Its exact derivative-conjugacy input is stronger than a topological zero cover
-and is not the primary concrete moving-family attachment.
+Compact.lean uses the literal selectedCompactRelativeData of the two
+already selected comparisons. Its parameter is one HilbertParameters
+space. Full starting-datum chords, fixed embedded branes, their tangent
+planes, original weight, tube and finite-neck coefficient readbacks are
+retained. Smoothness and native-to-completed zero conversion follow from
+the existing compact_section_realizes theorem.
 
-## Remaining original geometric obligations
+CompactConstruct.lean constructs the chart from FixedSphereProductReadout,
+then produces that readout from the original full end-jet certificate at
+the retained weight. It retains both readout and chart in its conclusion.
+Native smoothness recovers smooth coordinates through the existing local
+inverse-function theorem: the actual retained coefficient-domain packet
+already supplies the needed vertical-derivative injectivity. The weighted
+raw-jet theorem then yields core membership. No additional compact feature,
+compact-support condition or regularity hypothesis is introduced.
 
-| Obligation | Exact scope still required |
+Combined.lean contains the exact four-field compact geometric packet:
+Fredholmness, full-derivative onto-ness, positive-neck native coverage, and
+identity state regularity. Residuality and a good parameter are conclusions.
+It allows a supplied countable compact family to vary over original sphere
+products, boundary manifolds, endpoint paths and retained weights.
+
+After deriving and intersecting compact residuality, the proof pulls it
+back along the continuous open first projection from the moving parameter
+pair. It intersects this with moving residuality before choosing ONE pair.
+Every compact equation uses exactly the first component; moving equations
+use both original components. There is no identification of the one- and
+two-component parameter types and no per-problem selection.
+
+Second countability of all literal finite-fibre weighted states follows
+from cobordismFixedBoundary_finiteJointStripW1p_secondCountable. The
+original Hilbert topology uses secondCountableTopology_hilbertParameters.
+No replacement state space, topology or completion is introduced.
+
+## Remaining geometric and enumeration attachments
+
+| Attachment | Exact scope still required |
 | --- | --- |
-| Actual Fredholm attachment | Literal state-plus-neck derivative at every represented positive-neck native state in the selected original charts, at the retained weight |
-| Actual universal onto attachment | Full derivative of those same sections at those same native states, using the original relative perturbation directions |
-| Positive-neck countable cover | Exact physical maps and finite-neck neighborhoods; no extension to the identity face by assumption |
-| Identity state regularity | Original state operator at every native zero-neck strip, at the same relative parameter; identity charts need not be in the countable positive subfamily |
-| Complete required-problem family | All required actual stages, directions and full ordered endpoint pairs must occur in the supplied countable enumeration |
-| Compact comparisons | Separate original fixed-boundary attachment and simultaneous selection with any required moving problems |
+| Fredholmness | The literal fixed-parameter state-plus-neck derivative at every represented positive-neck native state, at its original weight |
+| Universal onto-ness | The full derivative of that same section at those same native states, using its original relative directions |
+| Native countable cover | The same physical maps and finite-neck neighborhoods; the new recovery lemmas upgrade regional native representation to core representation |
+| Identity state regularity | The original state operator at every native zero-neck strip, at the same weight and relative parameter; no perturbation direction is required at zero neck |
+| Complete retained family | The supplied countable indices must actually enumerate all required fixed comparison slots, both round-trip directions, stages, and full ordered chord pairs |
+| Compact predecessor scope | Corresponding compact statements must be attached explicitly; a moving-only predecessor cannot be renamed into a compact theorem |
 
-The original families, selected members, support restrictions, full endpoints
-and weight must be retained when supplying these inputs. Nearby claims #170,
-#204, #207 and #209 retain their source and action scopes. No blueprint status
-is promoted by this contribution's narrower conditional results.
+Existing finiteness suppliers cover the original ordinary, retained-end,
+selected compact and full final-frame chord carriers. For each fixed
+comparison slot A↔B, a round trip has two chords on its starting datum.
+The reverse round trip swaps both comparison families and selected
+parameters and uses two B chords. An A-chord × B-chord carrier belongs to
+the one-way continuation map and does not enumerate these round trips.
+All original choices must be fixed before taking the finite dependent sum;
+the type of all families or all Hilbert parameters is not countable.
 
-## Audit and evidence
+The peer #207/#208 chart-cover work already owns the required carrier and
+cover assembly. Its current source contracts are useful attachment
+targets, but a draft implementation is not granted compiler acceptance
+here. Final-frame ordinary/cylindrical cases named by the broader original
+interface also need their actual retained slots; the PaperContinuation
+constructor list alone is not a completeness proof for that interface.
 
-The final manifest has seven implementation roots and one exhaustive audit:
-Selection, Reassociate, Index, Native, Original, Aggregate, Construct, and Audit.
-The expanded audit checks 47 theorem heads, nine critical definition bodies,
-and four structures with complete constructors: 64 required public API heads.
-It prints full elaborated types and contract bodies, checks export, actual
-origin and declaration kind, rejects omitted/open expressions, inventories
-all private/generated originating declarations, and recursively permits only
-propext, Classical.choice and Quot.sound.
+The current paper and #225 reconstruction retain compact fixed-boundary
+homotopies. Some child-action prose emphasizes moving families. This
+scope discrepancy is recorded in #221, without silently changing a peer's
+action, weakening the parent statement or altering the manuscript.
 
-The saved core-evidence.zip is a narrow earlier acceptance record: five fresh
-owned roots (four implementations and their original audit), with 61 actual-
-origin declarations and 34 public theorem heads. The four repaired source
-hashes match commit 7666cac95a7484015fbc0554297cdb1e0d3ebb83. Its original
-four-origin audit is preserved in the archive. This evidence does not accept
-Original, Aggregate, Construct or the expanded audit.
+## Audit and saved evidence
 
-Core archive SHA256:
+The current manifest has eleven implementation origins and one audit:
+Selection, Reassociate, Index, Native, Original, Aggregate, Construct,
+Core, Compact, CompactConstruct, Combined, and Audit. The expanded audit
+checks 67 theorem heads, 15 critical definition bodies and six structures
+with complete constructors: 94 required public heads.
+
+It prints full elaborated types and defining bodies, checks export,
+actual origin and declaration kind, rejects omitted/open expressions,
+inventories all private/generated declarations from the actual origins,
+and recursively permits only propext, Classical.choice and Quot.sound.
+
+The existing core-evidence.zip is a narrower earlier acceptance record:
+four fresh implementations plus their original audit, with 61 actual-origin
+declarations and 34 public theorem heads. Those four source files remain
+unchanged. This record does not accept the other seven implementations or
+the expanded audit. Archive SHA256:
 fc1e1ba8d5f5071623ec7a81fa238b3db9e06e2782f3fd3358c45abe01563d6b.
 
-The independent moving-source review binds Original blob
-e43e7404b5bb14ca27c6749725f5f528b1f5b6d2 and Aggregate blob
-3c7778cd962ad821998212c954a8129ddbaa5612, including the topology-premise
-reduction. The separate Construct/Audit review binds Construct blob
-c8d740f10d8b1e8b83b6f8a768a0e7c5775aaf98 and Audit blob
-c3e1647e57741f6ade50f63c87c98eace0f7fb5a. Authorship exclusions are recorded.
+The first hosted attempt 48480762855 authenticated and restored the exact
+successful main checkpoint, then stopped before proof compilation because
+two external modules were absent. Its complete compact diagnostic packet
+was verified; its inner ZIP SHA256 is
+598e41ca11ac91d50c9384a33beff5f2b3466860aee337b1359e3460d90f46c0.
+Run 48484382016 adds only a bounded two-module dependency build followed by
+full native no-build readmission and the unchanged fresh owned proof gate.
+Dependency progress is separate from proof acceptance.
 
-All executable acceptance remains subject to exact-source fresh checks and
-independent reconciliation of the resulting types, bodies and evidence.
-The manuscript, blueprint, selected upstream objects, and pinned compiler/
-controller sources are unchanged by this contribution.
+Final acceptance still requires fresh exact-source compilation, exhaustive
+axiom audit, and independent reconciliation of the generated full types,
+definition bodies, source hashes and build evidence. The optional generic
+Native.lean conjugacy result is not substituted for either physical-family
+consumer or the actual chart-cover attachment.
