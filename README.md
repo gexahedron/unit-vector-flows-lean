@@ -6,9 +6,22 @@ Licensed under the [Apache License, Version 2.0](LICENSE).
 
 Lean formalization of *S²-flows on bridgeless graphs*.
 
+The current active blueprint has **688 actions and 1695 arrows: 604 Formalized,
+80 Open and 4 Conditional**. The [nine-obligation continuation reduction](blueprint/evidence/proof-reduction-920f/README.md)
+removes **2 Open and 7 Conditional actions**, taking its inspected integration
+baseline from **93 to 84 unfinished actions**. It derives the physical continuation
+equation from the same completed zero, proves homotopy-weight constancy by two
+explicit labelled homotopies, and applies seven accepted same-data theorems directly.
+Every surviving mathematical contract and prerequisite closure is preserved;
+no new action or status promotion is introduced. The recovered-index shortcut was
+rejected because its two relative-class carriers are not yet compared, and the
+original index action remains Open. The paper and the active graph are updated;
+this is a proof-plan reduction, not a new Lean compilation or a proof of the full theorem.
+
+
 At the [uniform-energy merge 0de5c122](https://github.com/gexahedron/unit-vector-flows-lean/commit/0de5c122393fa1a0a7ad9e4b5f973a2b122d461c), the blueprint had **733 actions and 1875 arrows: 613 Formalized, 108 Open and 12 Conditional**. The [uniform cylindrical continuation energy bound](docs/validation/cylindrical-continuation-energy-f3f9/README.md) is now Formalized with its original statement and all five prerequisites.
 
-The [further eleven-obligation reduction](blueprint/evidence/further-proof-reduction-7257/README.md) removes **11 additional Open actions: 108 → 97**, and reduces all unfinished actions **120 → 109**. The active blueprint has **697 actions and 1740 arrows: 604 Formalized, 82 Open and 11 Conditional**. That pruning added no action and promoted none. All surviving prerequisite closures, selected witnesses and Conditional records are preserved; three explicit common-domain continuity/source-gauge corrections remain Open. The revised manuscript and all 88 manuscript reference searches are checked. The [preceding fifteen-action reduction](blueprint/evidence/proof-reduction-abd9/reconciled-summary.md) and parallel progress are preserved without duplicate credit.
+The [further eleven-obligation reduction](blueprint/evidence/further-proof-reduction-7257/README.md) removes **11 additional Open actions: 108 → 97**, and reduces all unfinished actions **120 → 109**. After the subsequent raw-count reduction, the blueprint had **697 actions and 1740 arrows: 604 Formalized, 82 Open and 11 Conditional**. That pruning added no action and promoted none. All surviving prerequisite closures, selected witnesses and Conditional records are preserved; three explicit common-domain continuity/source-gauge corrections remain Open. The revised manuscript and all 88 manuscript reference searches are checked. The [preceding fifteen-action reduction](blueprint/evidence/proof-reduction-abd9/reconciled-summary.md) and parallel progress are preserved without duplicate credit.
 
 The [raw-count and same-map proof reduction](blueprint/evidence/proof-reduction-963e/README.md) removes **13 Open and 2 Conditional actions**, taking the current-main integration baseline from **108 to 93 unfinished actions**. It keeps the original graph target, selected witnesses and surviving Conditional premises, and confines eight remaining disc/index-two contracts to the selected local vertex datum. Ten unused already-Proved ancestors also leave the active graph; they receive no unfinished-work credit. The relative universal-surjectivity and identity-face contributions are preserved. The manuscript uses the kernel–image inclusion for strip-count operators, distinguishes independent end data, and states the additional hypotheses for its stronger corollaries.
 

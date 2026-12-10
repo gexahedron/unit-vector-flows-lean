@@ -2,13 +2,25 @@
 
 [Open the current blueprint](index.html) · [Paper](../paper/v2_simplified_main/s2_flows_bridgeless_graphs.pdf).
 
+The current active blueprint has **688 actions and 1695 arrows: 604 Formalized,
+80 Open and 4 Conditional**. The [nine-obligation continuation reduction](evidence/proof-reduction-920f/README.md)
+removes **2 Open and 7 Conditional actions**, taking its inspected integration
+baseline from **93 to 84 unfinished actions**. It derives the physical continuation
+equation from the same completed zero, proves homotopy-weight constancy by two
+explicit labelled homotopies, and applies seven accepted same-data theorems directly.
+Every surviving mathematical contract and prerequisite closure is preserved;
+no new action or status promotion is introduced. The recovered-index shortcut was
+rejected because its two relative-class carriers are not yet compared, and the
+original index action remains Open. The paper and the active graph are updated;
+this is a proof-plan reduction, not a new Lean compilation or a proof of the full theorem.
+
 Each active node states one self-contained mathematical action, with its own status. The graph contains only the prerequisites of the full theorem. Completed and unfinished tasks outside that proof route are preserved separately. Node counts are not a measure of mathematical completion.
 
 Formalized means the full stated theorem has its recorded proof evidence, including any explicitly stated generic hypotheses. Open means the construction or selected-data application has not been established. Conditional means a checked deduction still needs the geometric inputs linked by its `conditionalOn` arrows. Those inputs and their statuses appear in the node details; a conditional action cannot have no inputs or only formalized premise inputs.
 
-The active blueprint has **733 actions and 1875 arrows: 613 Formalized, 108 Open and 12 Conditional**. The [uniform cylindrical continuation energy bound](../docs/validation/cylindrical-continuation-energy-f3f9/README.md) is now Formalized with its original statement and all five prerequisites.
+At the uniform-energy integration, the blueprint had **733 actions and 1875 arrows: 613 Formalized, 108 Open and 12 Conditional**. The [uniform cylindrical continuation energy bound](../docs/validation/cylindrical-continuation-energy-f3f9/README.md) is now Formalized with its original statement and all five prerequisites.
 
-The [further eleven-obligation reduction](evidence/further-proof-reduction-7257/README.md) removes **11 additional Open actions: 108 → 97**, and reduces all unfinished actions **120 → 109**. The active blueprint has **722 actions and 1814 arrows: 614 Formalized, 96 Open and 12 Conditional**. No action is added or promoted. All surviving prerequisite closures, selected witnesses and Conditional records are preserved; three explicit common-domain continuity/source-gauge corrections remain Open. The revised manuscript and all 88 manuscript reference searches are checked. The [preceding fifteen-action reduction](evidence/proof-reduction-abd9/reconciled-summary.md) and parallel progress are preserved without duplicate credit.
+The [further eleven-obligation reduction](evidence/further-proof-reduction-7257/README.md) removes **11 additional Open actions: 108 → 97**, and reduces all unfinished actions **120 → 109**. At that historical checkpoint, the blueprint had **722 actions and 1814 arrows: 614 Formalized, 96 Open and 12 Conditional**. No action is added or promoted. All surviving prerequisite closures, selected witnesses and Conditional records are preserved; three explicit common-domain continuity/source-gauge corrections remain Open. The revised manuscript and all 88 manuscript reference searches are checked. The [preceding fifteen-action reduction](evidence/proof-reduction-abd9/reconciled-summary.md) and parallel progress are preserved without duplicate credit.
 
 The [compact-escape implication](evidence/compact-escape-20261210/mathematics.md) is now Formalized with its original first-countability and same-map subsequence-exclusion hypotheses. The accepted hosted proof adds no Open adapter; native exclusion, arc/ray constructions and collars retain their own obligations. The latest energy-convergence Conditional result and frozen geometry are preserved.
 
