@@ -154,7 +154,14 @@ theorem ordinaryRawSequence_fullConverges
       ((ordinaryRawStripSequence W hw s scale node state c ε hε hsmall
         hregion hsmooth hEquation) n) (hclass n))
     ε hε hε0 ?_ ?_ hequation ?_ ?_
-  · simpa only [stripCoordC_originalNodeFlag] using hroot
+  · rw [stripCoordC_originalNodeFlag]
+    refine stripJetConvergesOff_of_eqOn hroot ?_ ?_
+    · intro n ζ hζ
+      change stripMap ((ordinaryRawStripSequence W hw s scale node state c ε hε hsmall
+        hregion hsmooth hEquation) n).map (Complex.equivRealProdCLM ζ) = _
+      rw [ordinaryRawStripSequence_map]
+    · intro ζ hζ
+      rfl
   · have hfn : (fun n ζ ↦ ((ordinaryRawStripSequence W hw s scale node state c ε hε hsmall
         hregion hsmooth hEquation) n).complexMap
         (stripCoordC d (originalNodeFlag d c.2.1 (node c)) -
@@ -264,7 +271,14 @@ theorem trineRawSequence_fullConverges
       ((trineRawStripSequence W scale node state c ε hε hsmall
         hregion hzero) n) (hclass n))
     ε hε hε0 ?_ ?_ hequation ?_ ?_
-  · simpa only [stripCoordC_originalNodeFlag] using hroot
+  · rw [stripCoordC_originalNodeFlag]
+    refine stripJetConvergesOff_of_eqOn hroot ?_ ?_
+    · intro n ζ hζ
+      change stripMap ((trineRawStripSequence W scale node state c ε hε hsmall
+        hregion hzero) n).map (Complex.equivRealProdCLM ζ) = _
+      rw [trineRawStripSequence_map]
+    · intro ζ hζ
+      rfl
   · have hfn : (fun n ζ ↦ ((trineRawStripSequence W scale node state c ε hε hsmall
         hregion hzero) n).complexMap
         (stripCoordC d (originalNodeFlag d c.2.1 (node c)) -
