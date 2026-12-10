@@ -197,7 +197,7 @@ theorem exists_identityMovingCoefficients (hω : form.IsNondegenerate) :
             ((continuationBoundedLength 2 w.1, w.2), y) =
             (family p).complexStructure.tangentEndomorphism (w, y) :=
       (family p).coefficients_at_boundedLength
-        (P := A) (Q := A) (R := |(0 : ℝ)| + 2) (by positivity)
+        (P := A) (Q := A) (R := 2) (by positivity)
         ⟨fun s hs ↦ hTail.hamiltonian s (Or.inl hs),
           fun s hs ↦ hTail.complexStructure s (Or.inl hs)⟩
         ⟨fun s hs ↦ hTail.hamiltonian s (Or.inr hs),
