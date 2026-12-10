@@ -1,8 +1,8 @@
-# Retained homotopy small energy — full-source checkpoint
+# Retained homotopy small energy — checked source checkpoint
 
 Owned action: `continuation-homotopies--parameter-small-energy`; claim #231; draft PR #232.
 
-This is a full-source checkpoint, not acceptance evidence. The active blueprint is unchanged. The final theorem `retained_homotopy_small_energy` is now written, and development compiler corrections are in progress. Fresh audited acceptance has not yet been obtained.
+All 21 implementation modules and the exhaustive Audit have passed development compilation with warnings treated as errors. This source checkpoint preserves that result and the independently reviewed lossless type decoder. Source-qualified fresh checks of all 22 owned roots and independent final acceptance remain pending. The owned action stays Open and PR #232 stays draft; no blueprint status change is authored here.
 
 ## Exact target
 
@@ -18,17 +18,17 @@ For T >= 1 the exact affine members b_first + alpha(T)c_first and b_second + alp
 
 Independent mathematical source review approved the constant-coordinate construction, finite-cover taming argument, compact quadratic energy comparison, full within-closed-strip ambient derivative readback, exact source recentering and final retained-geometry instantiation. The final statement contains no supplied uniform chart, taming, gauge or confinement bound. This review is distinct from compiler acceptance.
 
-The contribution manifest lists all 21 implementation roots and one exhaustive audit root. The audit checks exact originating modules, required public declaration names and kinds, full types, all generated/private declarations and recursive axioms, permitting only propext, Classical.choice and Quot.sound. It is not yet a passing audit receipt.
+The contribution manifest lists all 21 implementation roots and one exhaustive audit root. The audit checks exact originating modules, required public declaration names and kinds, full types, all generated/private declarations and recursive axioms, permitting only propext, Classical.choice and Quot.sound. Its current development receipt passes all 21 origins, 135 required public heads and 433 actual-origin declarations, including 234 private declarations. The complete closed type and ordered universe parameters of every required head are preserved in an exact, losslessly reconstructed Name/Level/Expr DAG.
 
-Development compilation uses the unchanged local_ci controller with source-qualified native Linux caches. All 21 implementation roots, including the final retained_homotopy_small_energy theorem and the complete original-family assembly, have now passed development compilation with warnings treated as errors. Temporary diagnostic commands and options have been removed. The exhaustive Audit has not passed: its first run terminated after 319 seconds with `Lean exited with code 247`, before an acceptance receipt. Resource diagnostics and the complete audit are still pending. No fresh all-owned acceptance, action status promotion or merge is claimed at this checkpoint.
+Development compilation uses the unchanged local_ci controller with source-qualified native Linux caches. All 21 implementation roots, including the final retained_homotopy_small_energy theorem and the complete original-family assembly, have passed development compilation with warnings treated as errors. Temporary implementation diagnostic commands and options have been removed. The revised exhaustive Audit passed its first actual development check in 245 seconds of Lean execution, with a 2,479,656-byte log. No fresh all-owned acceptance, action status promotion or merge is claimed at this checkpoint.
 
-Latest main reviewed: 82ac107abaf37ef4eb8740863f12d5bd90cf1bfd (boundary-weight reduction, PR #239). The action remains Open with byte-equivalent JSON for its complete original contract and all three direct prerequisite nodes relative to the preceding review at 58abe02da7f225570adffc57046f083269e20a33. Complete Git tree identities confirm that JainFirst, .github, ci, tools, root Lean imports and the locked toolchain/lake configuration are unchanged between those two main revisions. The pruning did not remove or weaken this action.
+Latest main reviewed and incorporated: 9be8d8d1fdd271c2bebccd57bb9890de8c01b5ec (PR #240), after 57900090806fc390bb84298dbe5ea437a659ea89. Complete tree review shows that the intervening proof additions are disjoint RelativeHomotopyChartCover modules and their separate contribution manifest; PR #240 changes only its own metadata and evidence. No existing imported Lean source, locked configuration, shared controller or main workflow changed. The owned action remains Open with byte-equivalent JSON for its complete original contract and all three direct prerequisites relative to 82ac107abaf37ef4eb8740863f12d5bd90cf1bfd. All current peer changes, including PR #240's Conditional promotion, are preserved.
 
 ## Paper conventions
 
 Finite-neck affine parameters agree with the manuscript. Local source balls use the established repository metric on R x R, which is the max norm. Euclidean discs are obtained by using the inscribed max-norm ball of radius r/sqrt(2), positivity of the original density, and doubling the derivative constant when retaining the same target norm. A simultaneous change of target or derivative norm contributes an additional fixed finite-dimensional norm-equivalence factor. This elementary norm conversion is a proof-level explanation, not a separately compiled conversion theorem at this checkpoint.
 
-## Offline recovery and hosted validation
+## Historical offline recovery and hosted validation
 
 The local execution host became unavailable before complete compiler and audit acceptance. Recovery commit `1df408cbf86de5b8f117208579005f549484dd6f` preserves the five pending source repairs and the independent mathematical review; all six recovered branch files were fetched again and checked against their intended contents.
 
@@ -59,7 +59,7 @@ The published native source snapshot is:
 | TranslatedFamilyApplication | `646106cca53f669d407b061653d97bad95b98a72f5debfafc29129e3b121a8c4` | Pending |
 | TranslatedGradient | `da46a1f0c25f56ce74ca52cf0dfdfbeb2aea41da9f60c05b059557d0eb183603` | Pending |
 
-## Current implementation merge checkpoint
+## Earlier implementation merge checkpoint S
 
 This checkpoint includes every owner-confirmed implementation source that passed the local development compiler. It also retains the current exhaustive Audit source unchanged and unaccepted. The checkpoint incorporates main revision 82ac107abaf37ef4eb8740863f12d5bd90cf1bfd while preserving the original 28-file contribution scope. Complete tree review found no overlapping peer edits: all 27 added contribution paths were absent from main, and main's only overlapping file, `.github/workflows/lean-ci.yml`, was byte-identical to the original fork version. All other current-main files are preserved.
 
@@ -69,7 +69,7 @@ Hosted run 48502757394 completed its pinned baseline restore, qualified cache sa
 
 The original action remains Open and PR #232 remains a draft. The next acceptance gate is a complete exhaustive audit and source-qualified fresh checks for every owned implementation and audit root, followed by independent original-contract review. No target, endpoint, selected member, relative direction, coefficient or moving boundary is replaced.
 
-| Current module | SHA-256 | Development status |
+| Module at checkpoint S | SHA-256 | Development status at S |
 | --- | --- | --- |
 | CompactFamilyGradient | `84d60f087a2bd32f0a22196552e99d1a57a07f4c9cfbc8e05d5e9157db3808e3` | Passed with warnings treated as errors |
 | CompactFamilyStructure | `4188a9fcc644df4c70e2c608bd05d3a3e6fc545efc4f3f9dceb8856c8814a1c4` | Passed with warnings treated as errors |
@@ -93,3 +93,15 @@ The original action remains Open and PR #232 remains a draft. The next acceptanc
 | TranslatedWindows | `5c4286a356712ae173f4c9aa75aeee9456933479f93f35e833cd12e5191a4181` | Passed with warnings treated as errors |
 | UniformTame | `f7ba3a152fa5161071f0d30f61ddbdb91fb052bedbc90d21fdd1907b724012da` | Passed with warnings treated as errors |
 | Audit | `93ea86c89d39696aa22297b5c24c2a065a4c89018ecf71c4cfcba7555ee5fc5e` | Terminated; unaccepted |
+
+## Current lossless Audit checkpoint
+
+The old Audit source at checkpoint S (`01608a9d36f878aa8375654e74aac423e5c1dd0a`) attempted complete expanded pretty-printed and raw expression trees. A bounded diagnostic reached the `parameterGauge_mfderiv_vertical` pretty-printer after passing 22 required-head and 63 recursive-axiom rows, then terminated with signal 9 after 580.96 seconds. Peak observed resident memory was about 1.56 GB and approximately 99 MB of earlier type strings had accumulated. This establishes a rendering-stage resource failure; a kernel OOM cause was not available and is not asserted.
+
+The reviewed replacement reuses the repository's existing disc-audit lossless type-DAG method. It retains all Name constructors, universe constructors and exact parameter order, expression constructors, binder names and annotations, let flags, natural and string literals, projection indices and structural sharing. It rejects free/metavariables and metadata nodes rather than dropping them. For every public type, Lean parses the actual serialized JSON, reconstructs the expression, checks strict `Expr.equal` and the exact universe names, and requires byte-identical canonical re-encoding. All original origin, export, kind, closedness, private/generated declaration, count and recursive-axiom gates are unchanged. No implementation statement, proof or mathematical premise changed.
+
+The actual development Audit receipt is `state-recovered/runs/1796894651733181554`, exit 0. Its complete log SHA-256 is `491e4ac1d8c3daaacb3130d4985129676844213028695ebf6f09afc4a2e07d2d`. The current Audit source SHA-256 is `5319f3f9066e97e631ca9711e9100b34424361f5abfa5cc8c99c00e3656c6c44`; the scoped decoder/scanner `tools/lean/continuation_homotopy_small_energy_audit_f15f.py` has SHA-256 `a37531290d3061436f147d80aa4187f163cae4c3e6eccbaa00cc32f3116c90ea`. Independent reviewers checked the complete source change and scanner, ran its adversarial fixtures, and decoded the actual complete transcript: 21 origins, 135 public types, 433 declarations, 234 private declarations, and only the three permitted standard axioms.
+
+The scanner is a separate structural and transcript check, not a second Lean type checker or a substitute for source-bound fresh compilation. Its complete-type format is explicitly versioned as `continuation-homotopy-small-energy-expr-dag-f15f/v1`. The full type is retained, not replaced by a fingerprint or a truncated display. Python integer reconstruction preserves arbitrary-precision naturals; the fixture includes `2^1024 + 17`.
+
+This checkpoint saves the unchanged 21 checked implementation files, the passing Audit, the reviewed scanner and current progress. It triggers the standard hosted workflow and provides the exact source commit for the next local all-22-root fresh run. The prior hosted run 48509462697 continues to use the old expanded-tree Audit; its independently observed implementation success does not establish acceptance of this replacement. The owned action remains Open and PR #232 remains draft until the complete fresh receipts and independent original-contract/evidence review are accepted.

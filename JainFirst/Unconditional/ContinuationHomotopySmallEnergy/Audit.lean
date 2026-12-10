@@ -50,10 +50,13 @@ import Lean
 Every declaration actually originating in the implementation modules below
 is inspected, including private declarations, generated proofs, recursors
 and instances. Required public heads retain their exact actual origin and
-declaration kind. Their closed elaborated types are recorded with every
-implicit argument, universe, proof and binder type, and with an independent
-raw expression representation. Recursive axioms are restricted to propext,
-Classical.choice and Quot.sound.
+declaration kind. Their complete closed elaborated types are recorded as
+lossless shared Name/Level/Expr constructor tables, including every implicit
+argument, universe, proof, binder name and binder annotation. Every emitted
+JSON payload is parsed and decoded back, checked by strict Expr.equal and
+exact universe-parameter Name equality, then canonically re-encoded to the
+same bytes. Metadata and open expressions are rejected, never omitted.
+Recursive axioms are restricted to propext, Classical.choice and Quot.sound.
 
 The inventory is intentionally explicit. Every directly or transitively
 imported module in this contribution must occur here and must be imported
@@ -64,18 +67,229 @@ Mathematical faithfulness still requires the separate statement review.
 
 open Lean Elab Command
 
-/-- Erase indentation directives without omitting any expression fragment. -/
-private def continuationHomotopySmallEnergyAuditEraseIndent : Std.Format → Std.Format
-  | .nil => .nil
-  | .line => .line
-  | .align force => .align force
-  | .text s => .text s
-  | .nest _ f => continuationHomotopySmallEnergyAuditEraseIndent f
-  | .append f g =>
-      .append (continuationHomotopySmallEnergyAuditEraseIndent f)
-        (continuationHomotopySmallEnergyAuditEraseIndent g)
-  | .group f behavior => .group (continuationHomotopySmallEnergyAuditEraseIndent f) behavior
-  | .tag n f => .tag n (continuationHomotopySmallEnergyAuditEraseIndent f)
+/- This audit-only codec is adapted verbatim from the repository's
+DiscPhysicalEquation/Audit.lean, with an additional canonical re-encoding
+check. Its declarations remain private to this module. No expression
+constructor is dropped or replaced by a printer fallback. -/
+set_option maxRecDepth 10000
+
+namespace ContinuationHomotopySmallEnergyTypeDag
+
+def schema : String := "continuation-homotopy-small-energy-expr-dag-f15f/v1"
+
+structure Encoder where
+  names : Array Json := #[]
+  nameIds : Std.HashMap Name Nat := {}
+  levels : Array Json := #[]
+  levelIds : Std.HashMap Level Nat := {}
+  expressions : Array Json := #[]
+  expressionIds : ExprStructMap Nat := {}
+
+abbrev EncodeM := StateT Encoder (Except String)
+
+private def row (tag : String) (fields : Array Json := #[]) : Json :=
+  Json.arr (#[toJson tag] ++ fields)
+
+partial def encodeName (name : Name) : EncodeM Nat := do
+  if let some index := (← get).nameIds[name]? then
+    return index
+  let encoded ← match name with
+    | .anonymous => pure (row "anonymous")
+    | .str parent value => do
+      let p ← encodeName parent
+      pure (row "str" #[toJson p, toJson value])
+    | .num parent value => do
+      let p ← encodeName parent
+      pure (row "num" #[toJson p, toJson value])
+  let index := (← get).names.size
+  modify fun state ↦ { state with
+    names := state.names.push encoded
+    nameIds := state.nameIds.insert name index }
+  return index
+
+partial def encodeLevel (level : Level) : EncodeM Nat := do
+  -- Level BEq is strict structural equality; Level.isEquiv is not used.
+  if let some index := (← get).levelIds[level]? then
+    return index
+  let encoded ← match level with
+    | .zero => pure (row "zero")
+    | .succ child => do
+      pure (row "succ" #[toJson (← encodeLevel child)])
+    | .max left right => do
+      let a ← encodeLevel left
+      let b ← encodeLevel right
+      pure (row "max" #[toJson a, toJson b])
+    | .imax left right => do
+      let a ← encodeLevel left
+      let b ← encodeLevel right
+      pure (row "imax" #[toJson a, toJson b])
+    | .param name => do
+      pure (row "param" #[toJson (← encodeName name)])
+    | .mvar _ => throw "Unresolved universe metavariable in public type"
+  let index := (← get).levels.size
+  modify fun state ↦ { state with
+    levels := state.levels.push encoded
+    levelIds := state.levelIds.insert level index }
+  return index
+
+private def binderTag : BinderInfo → String
+  | .default => "default"
+  | .implicit => "implicit"
+  | .strictImplicit => "strictImplicit"
+  | .instImplicit => "instImplicit"
+
+partial def encodeExpr (expression : Expr) : EncodeM Nat := do
+  -- ExprStructMap uses Expr.equal, retaining binder names and binder kinds.
+  -- Ordinary BEq Expr is intentionally unsuitable for this serialization.
+  if let some index := (← get).expressionIds[ExprStructEq.mk expression]? then
+    return index
+  let encoded ← match expression with
+    | .bvar index => pure (row "bvar" #[toJson index])
+    | .sort level => do
+      pure (row "sort" #[toJson (← encodeLevel level)])
+    | .const name levels => do
+      let n ← encodeName name
+      let ls ← levels.toArray.mapM encodeLevel
+      pure (row "const" #[toJson n, toJson ls])
+    | .app function argument => do
+      let f ← encodeExpr function
+      let a ← encodeExpr argument
+      pure (row "app" #[toJson f, toJson a])
+    | .lam name type body binder => do
+      let n ← encodeName name
+      let t ← encodeExpr type
+      let b ← encodeExpr body
+      pure (row "lam" #[toJson n, toJson t, toJson b, toJson (binderTag binder)])
+    | .forallE name type body binder => do
+      let n ← encodeName name
+      let t ← encodeExpr type
+      let b ← encodeExpr body
+      pure (row "forallE" #[toJson n, toJson t, toJson b, toJson (binderTag binder)])
+    | .letE name type value body nondep => do
+      let n ← encodeName name
+      let t ← encodeExpr type
+      let v ← encodeExpr value
+      let b ← encodeExpr body
+      pure (row "letE" #[toJson n, toJson t, toJson v, toJson b, toJson nondep])
+    | .lit (.natVal value) => pure (row "litNat" #[toJson value])
+    | .lit (.strVal value) => pure (row "litStr" #[toJson value])
+    | .proj name index body => do
+      let n ← encodeName name
+      let b ← encodeExpr body
+      pure (row "proj" #[toJson n, toJson index, toJson b])
+    | .fvar _ => throw "Free variable in public type"
+    | .mvar _ => throw "Unresolved expression metavariable in public type"
+    | .mdata _ _ => throw "Metadata in public type requires an explicitly extended lossless codec"
+  let index := (← get).expressions.size
+  modify fun state ↦ { state with
+    expressions := state.expressions.push encoded
+    expressionIds := state.expressionIds.insert (ExprStructEq.mk expression) index }
+  return index
+
+def encode (expression : Expr) (parameters : List Name) : Except String Json := do
+  let ((root, universes), state) ← (do
+    let root ← encodeExpr expression
+    let universes ← parameters.toArray.mapM encodeName
+    pure (root, universes)).run {}
+  return Json.mkObj [
+    ("schema", toJson schema), ("names", toJson state.names),
+    ("levels", toJson state.levels), ("expressions", toJson state.expressions),
+    ("root", toJson root), ("universe_parameters", toJson universes)]
+
+private def refer {α : Type} (values : Array α) (reference : Json) : Except String α := do
+  let index ← reference.getNat?
+  match values[index]? with
+  | some value => return value
+  | none => throw "Out-of-range or forward reference in public-type DAG"
+
+private def binderOfTag : String → Except String BinderInfo
+  | "default" => pure .default
+  | "implicit" => pure .implicit
+  | "strictImplicit" => pure .strictImplicit
+  | "instImplicit" => pure .instImplicit
+  | _ => throw "Unknown public-type binder kind"
+
+def decode (payload : Json) : Except String (Expr × List Name) := do
+  unless (← (← payload.getObjVal? "schema").getStr?) == schema do
+    throw "Unknown public-type DAG schema"
+  let mut names : Array Name := #[]
+  for item in (← (← payload.getObjVal? "names").getArr?) do
+    let fields ← item.getArr?
+    let name ← match fields.toList with
+      | [.str "anonymous"] => pure Name.anonymous
+      | [.str "str", parent, .str value] => do
+        pure (Name.str (← refer names parent) value)
+      | [.str "num", parent, value] => do
+        pure (Name.num (← refer names parent) (← value.getNat?))
+      | _ => throw "Invalid public-type Name row"
+    names := names.push name
+  let mut levels : Array Level := #[]
+  for item in (← (← payload.getObjVal? "levels").getArr?) do
+    let fields ← item.getArr?
+    let level ← match fields.toList with
+      | [.str "zero"] => pure Level.zero
+      | [.str "succ", child] => do
+        pure (Level.succ (← refer levels child))
+      | [.str "max", left, right] => do
+        pure (Level.max (← refer levels left) (← refer levels right))
+      | [.str "imax", left, right] => do
+        pure (Level.imax (← refer levels left) (← refer levels right))
+      | [.str "param", name] => do
+        pure (Level.param (← refer names name))
+      | _ => throw "Invalid or unresolved public-type universe row"
+    levels := levels.push level
+  let mut expressions : Array Expr := #[]
+  for item in (← (← payload.getObjVal? "expressions").getArr?) do
+    let fields ← item.getArr?
+    let expression ← match fields.toList with
+      | [.str "bvar", index] => do
+        pure (Expr.bvar (← index.getNat?))
+      | [.str "sort", level] => do
+        pure (Expr.sort (← refer levels level))
+      | [.str "const", name, universeRows] => do
+        let universeIds ← universeRows.getArr?
+        let ls ← universeIds.mapM (refer levels)
+        pure (Expr.const (← refer names name) ls.toList)
+      | [.str "app", function, argument] => do
+        pure (Expr.app (← refer expressions function) (← refer expressions argument))
+      | [.str "lam", name, type, body, .str binder] => do
+        pure (Expr.lam (← refer names name) (← refer expressions type)
+          (← refer expressions body) (← binderOfTag binder))
+      | [.str "forallE", name, type, body, .str binder] => do
+        pure (Expr.forallE (← refer names name) (← refer expressions type)
+          (← refer expressions body) (← binderOfTag binder))
+      | [.str "letE", name, type, value, body, nondep] => do
+        pure (Expr.letE (← refer names name) (← refer expressions type)
+          (← refer expressions value) (← refer expressions body) (← nondep.getBool?))
+      | [.str "litNat", value] => do
+        pure (Expr.lit (.natVal (← value.getNat?)))
+      | [.str "litStr", .str value] => pure (Expr.lit (.strVal value))
+      | [.str "proj", name, index, body] => do
+        pure (Expr.proj (← refer names name) (← index.getNat?) (← refer expressions body))
+      | _ => throw "Invalid, open or metadata-bearing public-type expression row"
+    expressions := expressions.push expression
+  let expression ← refer expressions (← payload.getObjVal? "root")
+  let parameterIds ← (← payload.getObjVal? "universe_parameters").getArr?
+  let parameters ← parameterIds.mapM (refer names)
+  return (expression, parameters.toList)
+
+def checkedEncoding (expression : Expr) (parameters : List Name) : Except String String := do
+  if expression.hasMVar || expression.hasFVar || expression.hasLooseBVars then
+    throw "Public type is not closed"
+  let payload ← encode expression parameters
+  let serialized := payload.compress
+  let parsed ← Json.parse serialized
+  let (decoded, decodedParameters) ← decode parsed
+  unless Expr.equal decoded expression do
+    throw "Public-type DAG failed strict Expr.equal roundtrip"
+  unless decodedParameters == parameters do
+    throw "Public-type DAG changed universe-parameter Names"
+  let reencoded ← encode decoded decodedParameters
+  unless reencoded.compress == serialized do
+    throw "Public-type DAG changed under canonical re-encoding"
+  return serialized
+
+end ContinuationHomotopySmallEnergyTypeDag
 
 set_option maxHeartbeats 12000000 in
 run_cmd do
@@ -305,28 +519,20 @@ run_cmd do
         throwError m!"Wrong declaration kind for {name}: expected {expectedKind}, got {kindOf info}"
       if info.type.hasMVar || info.type.hasFVar || info.type.hasLooseBVars then
         throwError m!"Required homotopy small-energy head has an open elaborated type: {name}"
-      let renderedType ← liftTermElabM do
-        withOptions (fun opts =>
-          let opts := opts.setBool `pp.all true
-          let opts := opts.setBool `pp.fullNames true
-          let opts := opts.setBool `pp.universes true
-          let opts := opts.setBool `pp.deepTerms true
-          let opts := opts.set `pp.maxSteps (10000000 : Nat)
-          let opts := opts.setBool `pp.proofs true
-          let opts := opts.setBool `pp.funBinderTypes true
-          opts.setBool `pp.letVarTypes true) do
-          return (← Meta.ppExpr info.type).pretty (width := 1000000)
-      if renderedType.contains '⋯' then
-        throwError m!"Incomplete homotopy small-energy public type rendering: {name}"
-      let rawType := (continuationHomotopySmallEnergyAuditEraseIndent (repr info.type)).pretty
+      let encodedType ← match
+          ContinuationHomotopySmallEnergyTypeDag.checkedEncoding info.type info.levelParams with
+        | .ok encoded => pure encoded
+        | .error message => throwError m!"Complete homotopy public-type encoding failed for {name}: {message}"
       let publicRow := Json.mkObj [
         ("name", toJson name.toString),
         ("module", toJson owner.toString),
         ("kind", toJson expectedKind),
         ("level_parameters", toJson (info.levelParams.map Name.toString)),
         ("type_fingerprint", toJson ((hash info.type).toNat)),
-        ("type", toJson renderedType),
-        ("raw_type_expression", toJson rawType)]
+        ("type_encoding", toJson ContinuationHomotopySmallEnergyTypeDag.schema),
+        ("type_roundtrip", toJson true),
+        ("type_reencoding", toJson true),
+        ("type", toJson encodedType)]
       logInfo m!"CONTINUATION_HOMOTOPY_SMALL_ENERGY_PUBLIC {publicRow.compress}"
     for name in names do
       let some info := fullEnv.find? name
