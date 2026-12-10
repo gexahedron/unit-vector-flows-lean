@@ -40,9 +40,13 @@ inventory and inventory filename. Its transport, complete multiline type
 parser, private/generated declaration coverage, repeated-origin/type equality,
 Std3 check, full checkpoint byte authentication, fresh output and import
 provenance checks, missing/oversized record rejection and read-only behavior
-remain unchanged. The evidence publisher must bind this exact revised receiver
-before it can accept any resulting packet. Its corresponding source binding is
-prepared in a subsequent commit on this preparation branch.
+remain unchanged. The evidence publisher now binds the exact revised receiver saved at
+`a71cb0ebcf6da93f054aa19078cfdb43ebab188b`. Its change only updates that
+immutable implementation binding, the independent inventory, fixed counts and
+inventory filename. Native Git staging, complete-file transport, independent
+acceptance semantics, pre-push candidate receipts and ordinary push guards are
+unchanged. The full evidence bundle contains 127 + R files, where R is the
+number of retained review documents; the four-review fixture contains 131.
 
 All execution controls remain disabled. No successful provider identity,
 checkpoint digest, mathematical acceptance or publication lease is asserted.
@@ -51,7 +55,11 @@ note that a final 43-root source review must be bound before activation.
 The original 33 receiver tests passed for the prior scope; this checkpoint adds
 four focused checks for the indexed identity head, its missing-head rejection,
 legacy scope rejection and borrowed private companion rejection. The adapted
-37-test suite is saved but has not been run while the host is offline.
+37-test suite is saved but has not been run while the host is offline. The
+publisher's original 35 tests are adapted and two targeted missing-peer source
+or log rejection cases are added, for 37 publisher tests. Both revised suites
+must pass before any activation; the previous suites' success does not establish
+that result.
 
 No Lean source, standard controller, gate, global workflow or blueprint is
 changed by this preparation. A complete fresh 43-root build, all six audits,

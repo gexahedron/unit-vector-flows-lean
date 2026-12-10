@@ -1,3 +1,12 @@
+# Historical 42-root procedure
+
+This document records the original 42-root preparation. The current disabled
+controls use the exact expanded scope in [SCOPE43.md](SCOPE43.md), the revised
+receiver, and `expected-43-root-audit-heads.json`. The historical counts, source
+and recipe identities below cannot authorize the 43-root contribution. All
+unchanged transport, complete-record and provenance requirements continue to
+apply through the revised executable.
+
 # Disabled final Fredholm evidence-verification procedure
 
 This directory prepares the read-only evidence review for action

@@ -24,9 +24,9 @@ REPO_ID = 1477884363
 ACTION = "continuation-analysis--parameter-fredholm"
 SCRIPT = "tools/lean/relative_parameter_fredholm_evidence_publish_23c584.py"
 RECEIVER = "tools/lean/relative_parameter_fredholm_evidence_23c584.py"
-RECEIVER_BLOB = "8f596c6f47de5b2d4d7dbf152222f104806e737f"
-RECEIVER_SHA = "632803b5ee20ad242d070ef4d9773eef0d5d7ddc0b92e7791d5bef6c10c51908"
-INVENTORY_SHA = "beb2ebab69e54e4fadafb865bbb578f73ffacb5eed845f342bfa78b8d72dc8e1"
+RECEIVER_BLOB = "9c8d18a902529dd76579c114a10806f0cb61a007"
+RECEIVER_SHA = "a1e4d306a93e9b3e336d6f2e12146a4480ddd22864203a5392a1828dd81a01b3"
+INVENTORY_SHA = "075cb4a38ae9b0ec838a2c014970ac158b5d75b1db7307aec05dc047c962d7e7"
 WORKFLOW = ".github/workflows/relative-parameter-fredholm-evidence-publish-23c584.yml"
 CONTROL_BRANCH = "codex/23c584-fredholm-evidence-publication-control"
 DOCS = "docs/validation/relative-continuation-fredholm-23c584/"
@@ -36,8 +36,8 @@ HEX40 = re.compile(r"[0-9a-f]{40}\Z")
 HEX64 = re.compile(r"[0-9a-f]{64}\Z")
 MAX_CONTROL = 4 * 1024**2
 CHUNK = 1024**2
-COUNTS = {"fresh_roots_verified": 42, "audits_verified": 6, "origin_checks": 37,
-          "distinct_origins": 36, "required_checks_verified": 68, "distinct_heads_verified": 65}
+COUNTS = {"fresh_roots_verified": 43, "audits_verified": 6, "origin_checks": 38,
+          "distinct_origins": 37, "required_checks_verified": 69, "distinct_heads_verified": 66}
 
 
 class PublicationError(Exception):
@@ -432,7 +432,7 @@ def verify_bundle(root, request, receiver):
          and status.get("provider_authenticated") is True and status.get("blueprint_status_change") is False
          and status.get("receiver_sha256") == RECEIVER_SHA and status.get("request_sha256") == sha(vr_raw),
          "Receiver report is incomplete, failed, or from another implementation")
-    need(all(status.get(key) == value for key, value in COUNTS.items()), "Receiver 42/6/37/36/68/65 scope differs")
+    need(all(status.get(key) == value for key, value in COUNTS.items()), "Receiver 43/6/38/37/69/66 scope differs")
     need(status.get("proof_source") == approved["proof_source"]
          and status.get("compiled_checkout") == approved["compiled_checkout"],
          "Receiver accepted proof/checkout differs")
@@ -441,7 +441,7 @@ def verify_bundle(root, request, receiver):
          and status.get("producer") == vr["provider_to_bind"], "Retained proof provider is inconsistent")
     for key, value in approved["proof_provider"].items():
         need(vr["provider_to_bind"].get(key) == value, "Original proof provider differs from reviewed binding")
-    raw_inventory = bounded(root / "expected-42-root-audit-heads.json", MAX_CONTROL)
+    raw_inventory = bounded(root / "expected-43-root-audit-heads.json", MAX_CONTROL)
     need(sha(raw_inventory) == INVENTORY_SHA, "Independent expected audit inventory differs")
     inventory = receiver.validate_request(vr, raw_inventory)
     retained = file_index.get("complete_retained_files")
@@ -456,7 +456,7 @@ def verify_bundle(root, request, receiver):
          "Receiver terminal inventory digest/byte count differs")
     roots, audits = vr["expected_scope"]["sorted_plan_roots"], vr["expected_scope"]["audits"]
     expected = {"verification.json", "evidence-files.json", "verification-request.json",
-                "expected-42-root-audit-heads.json", "diagnostics.json", "fresh-provenance.json",
+                "expected-43-root-audit-heads.json", "diagnostics.json", "fresh-provenance.json",
                 "source-bindings.json", "required-head-index.json", "audit-summary.json"}
     expected.update("metadata/" + name + ".json" for name in
                     ("run", "attempt", "job", "attempt-jobs", "artifact", "workflow-commit",
@@ -472,11 +472,11 @@ def verify_bundle(root, request, receiver):
                     for folder in ("audits", "contracts") for module in audits)
     need(set(files) == expected, "Original full logs, receipts, sources, reviews or audit records are missing/extra")
     fresh = bundle_json(root, "fresh-provenance.json", limit)
-    need(fresh.get("fresh_roots") == 42 and fresh.get("audits") == 6
+    need(fresh.get("fresh_roots") == 43 and fresh.get("audits") == 6
          and fresh.get("owned_inherited_outputs") == 0 and set(fresh.get("imports", {})) == set(roots),
          "Retained fresh-provenance report differs")
     strict = bundle_json(root, "progress/strict-results.json", limit)
-    need(len(strict.get("records", [])) == 42
+    need(len(strict.get("records", [])) == 43
          and {r.get("module") for r in strict["records"]} == set(roots)
          and all(r.get("status") == "passed" and r.get("exit_code") == 0 for r in strict["records"]),
          "Original strict receipt is incomplete")

@@ -47,7 +47,7 @@ def consistent_fixture(short):
 
 
 def fixture(directory):
-    """Complete 129-file synthetic protocol packet, explicitly not build evidence."""
+    """Complete 131-file synthetic protocol packet, explicitly not build evidence."""
     root = Path(directory) / "bundle"
     store = R.EvidenceStore(root, 32 * 1024**2)
     vr = copy.deepcopy(T.REQUEST)
@@ -62,7 +62,7 @@ def fixture(directory):
              native_compiler_path="/native/bin/lean")
     vr_raw = encoded(vr)
     store.put("verification-request.json", vr_raw)
-    store.put("expected-42-root-audit-heads.json", T.INVENTORY_RAW)
+    store.put("expected-43-root-audit-heads.json", T.INVENTORY_RAW)
     roots = vr["expected_scope"]["sorted_plan_roots"]
     audits = vr["expected_scope"]["audits"]
     for module in roots:
@@ -73,7 +73,7 @@ def fixture(directory):
     records = [{"module": module, "status": "passed", "exit_code": 0,
                 "log_sha256": store.files["progress/logs/" + module + ".log"]["sha256"]} for module in roots]
     store.json("progress/strict-results.json", {"records": records})
-    store.json("fresh-provenance.json", {"fresh_roots": 42, "audits": 6, "owned_inherited_outputs": 0,
+    store.json("fresh-provenance.json", {"fresh_roots": 43, "audits": 6, "owned_inherited_outputs": 0,
                                         "imports": {module: {} for module in roots}})
     for name in ("run", "attempt", "job", "attempt-jobs", "artifact", "workflow-commit",
                  "workflow-only-comparison", "checkpoint"):
@@ -90,7 +90,7 @@ def fixture(directory):
                     "status": "evidence-consistent; independent mathematical review required",
                     "evidence_complete": True, "checkpoint_complete": True, "provider_authenticated": True,
                     "blueprint_status_change": False, "receiver_sha256": P.RECEIVER_SHA,
-                    "request_sha256": P.sha(vr_raw), "fresh_roots_verified": 42,
+                    "request_sha256": P.sha(vr_raw), "fresh_roots_verified": 43,
                     "producer": p, "proof_source": vr["reviewed_proof_source"],
                     "compiled_checkout": p["compiled_checkout"], **counts}
     verification_raw = encoded(verification)
@@ -174,7 +174,7 @@ class PublisherFixture(unittest.TestCase):
         result = P.verify_bundle(self.root, self.request, R)
         self.assertEqual({key: result[key] for key in P.COUNTS}, P.COUNTS)
         self.assertEqual(result["complete_definition_bodies"], 3)
-        self.assertEqual(len(before), 129)
+        self.assertEqual(len(before), 131)
         self.assertEqual(before, {name: (self.root / name).read_bytes() for name in before})
 
     def test_full_zip_round_trip_preserves_every_original_file(self):
@@ -182,8 +182,28 @@ class PublisherFixture(unittest.TestCase):
         write_zip(archive, self.root)
         staged = self.directory / "staged"
         result = P.unpack_exact(archive, self.request, staged)
-        self.assertEqual(result["files"], 129)
-        self.assertEqual(P.verify_bundle(staged, self.request, R)["required_checks_verified"], 68)
+        self.assertEqual(result["files"], 131)
+        self.assertEqual(P.verify_bundle(staged, self.request, R)["required_checks_verified"], 69)
+
+    def remove_original_and_rebind(self, name):
+        (self.root / name).unlink()
+        path = self.root / "evidence-files.json"
+        value = P.decode(path.read_bytes())
+        del value["complete_retained_files"][name]
+        path.write_bytes(encoded(value))
+        refresh_indexes(self.root, self.request)
+
+    def test_missing_indexed_identity_source_fails_after_rebinding_inventory(self):
+        name = "proof-source/JainFirst/Unconditional/ContinuationIdentityFace/Selected.lean"
+        self.remove_original_and_rebind(name)
+        with self.assertRaisesRegex(P.PublicationError, "Original full logs, receipts, sources"):
+            P.verify_bundle(self.root, self.request, R)
+
+    def test_missing_indexed_identity_log_fails_after_rebinding_inventory(self):
+        name = "progress/logs/JainFirst.Unconditional.ContinuationIdentityFace.Selected.log"
+        self.remove_original_and_rebind(name)
+        with self.assertRaisesRegex(P.PublicationError, "Original full logs, receipts, sources"):
+            P.verify_bundle(self.root, self.request, R)
 
     def test_missing_original_file_is_rejected(self):
         archive = self.directory / "missing.zip"
@@ -238,10 +258,10 @@ class PublisherFixture(unittest.TestCase):
     def test_wrong_semantic_counts_are_rejected_even_with_rebound_hash(self):
         path = self.root / "verification.json"
         value = P.decode(path.read_bytes())
-        value["distinct_origins"] = 35
+        value["distinct_origins"] = 36
         path.write_bytes(encoded(value))
         refresh_indexes(self.root, self.request)
-        with self.assertRaisesRegex(P.PublicationError, "42/6/37/36/68/65"):
+        with self.assertRaisesRegex(P.PublicationError, "43/6/38/37/69/66"):
             P.verify_bundle(self.root, self.request, R)
 
     def test_incomplete_retained_inventory_is_rejected(self):

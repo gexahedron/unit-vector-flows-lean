@@ -6,7 +6,7 @@ The executable is `tools/lean/relative_parameter_fredholm_evidence_publish_23c58
 
 ## What must be approved first
 
-The exact 42-root fresh producer must pass. The separately reviewed receiver must then authenticate its exact run/attempt/job/artifact, replay the full standard checkpoint inventory, and preserve complete receipts and all six native audit logs. Independent mathematical and evidence review must accept the exact result. Only then may a new publication request bind:
+The exact 43-root fresh producer must pass. The separately reviewed receiver must then authenticate its exact run/attempt/job/artifact, replay the full standard checkpoint inventory, and preserve complete receipts and all six native audit logs. Independent mathematical and evidence review must accept the exact result. Only then may a new publication request bind:
 
 - the actual successful receiver run, attempt, single job, workflow, upload steps, artifact ID, size and ZIP SHA256;
 - the exact receiver report, complete retained-files inventory and filled verification request;
@@ -21,25 +21,25 @@ The native controller request lives on a separate control branch. It pins the al
 
 ## Complete evidence is retained unchanged
 
-The publisher authenticates the exact successful receiver attempt and its only job, required verification/upload steps and artifact digest. API access reuses the already-reviewed fixed-repository GET transport from receiver 9d0d. The API token is never forwarded to the signed artifact URL.
+The publisher authenticates the exact successful receiver attempt and its only job, required verification/upload steps and artifact digest. API access reuses the already-reviewed fixed-repository GET transport from the revised receiver pinned by the publication request. The API token is never forwarded to the signed artifact URL.
 
 Every regular ZIP member is hashed in full, including its Git blob digest, before publication. Links, encrypted/duplicate paths, aliases, unlisted files and budget overflow fail. The exact archive file set must be `evidence-files.json.complete_retained_files` plus `verification.json` and `evidence-files.json`; every inventory size/hash and the terminal verification hash must agree with the separately approved file allowlist.
 
-The actual report field is `evidence_complete: true`, together with `checkpoint_complete` and `provider_authenticated`. The required counts are 42 fresh roots, 6 audits, 37 origin observations, 36 distinct implementation origins, 68 required-head checks and 65 distinct heads. The full original 42 strict logs, four receipts, source snapshots, source reviews and audit/type/body records must all be present. The complete six-format parser is reused through a read-only sink: it compares its results with the existing records and never rewrites them. All three active-selector definition bodies remain in their original full records.
+The actual report field is `evidence_complete: true`, together with `checkpoint_complete` and `provider_authenticated`. The required counts are 43 fresh roots, 6 audits, 38 origin observations, 37 distinct implementation origins, 69 required-head checks and 66 distinct heads. The full original 43 strict logs, four receipts, source snapshots, source reviews and audit/type/body records must all be present. The complete six-format parser is reused through a read-only sink: it compares its results with the existing records and never rewrites them. All three active-selector definition bodies remain in their original full records.
 
-The complete receiver inventory has **125 + R files**, where R is the number of source-review documents in the actual filled verification request. The original four-review fixture has 129 files. The disabled final 42-root request with eight review documents has 133 files. The executable derives every path from that actual request; it does not hardcode either total.
+The complete receiver inventory has **127 + R files**, where R is the number of source-review documents in the actual filled verification request. The revised four-review fixture has 131 files. A revised request with eight review documents has 135 files. The executable derives every path from that actual request; it does not hardcode either total.
 
 | Group | Files |
 | --- | ---: |
-| Proof sources and actual producer workflow | 50 |
-| Immutable source-review documents | R (8 in the current pending final 42-root request) |
+| Proof sources and actual producer workflow | 51 |
+| Immutable source-review documents | R (4 historical reviews in the disabled scope template) |
 | Original provider/workflow/checkpoint metadata | 8 |
-| Complete native strict logs | 42 |
+| Complete native strict logs | 43 |
 | Original plan, summary, strict and inherited receipts | 4 |
 | Full six-audit event and contract records | 12 |
 | Request, expected inventory, final reports and other top-level records | 9 |
 
-The nine top-level records comprise the verification request, independent head inventory, bounded diagnostics, fresh provenance, source bindings, required-head index, audit summary and two terminal reports. The receiver intentionally retains all 42 owned strict logs; it does not retain the entire incremental or provider job log. The publisher preserves that exact documented scope and makes no wider full-log claim.
+The nine top-level records comprise the verification request, independent head inventory, bounded diagnostics, fresh provenance, source bindings, required-head index, audit summary and two terminal reports. The receiver intentionally retains all 43 owned strict logs; it does not retain the entire incremental or provider job log. The publisher preserves that exact documented scope and makes no wider full-log claim.
 
 The original receiver status and its statement that mathematical acceptance is a separate review are preserved byte-for-byte. The approved independent review is bound separately; the publisher does not edit the report to invent a new acceptance result. Bounded diagnostics stay separate from the complete native audit evidence.
 
@@ -67,9 +67,9 @@ The workflow only stores the evidence branch and a publication receipt. The pare
 
 ## Focused verification
 
-The focused test file is `tools/lean/test_relative_parameter_fredholm_evidence_publish_23c584.py`. Its 35 tests use only synthetic packets, temporary local Git repositories and a fake Git endpoint; they perform no GitHub request, Lean execution, actual evidence approval or real push. They exercise the original four-review, 129-file bundle through the actual six-format parser, retain all three bodies, reject truncated/missing/corrupt records and pending or mismatched acceptance reviews, preserve peer tree/index/worktree bytes, enforce advertised old IDs and main checks, verify HTTPS authentication matching, and recover the exact pre-push candidate after a simulated transport failure.
+The focused test file is `tools/lean/test_relative_parameter_fredholm_evidence_publish_23c584.py`. Its 37 tests use only synthetic packets, temporary local Git repositories and a fake Git endpoint; they perform no GitHub request, Lean execution, actual evidence approval or real push. They exercise the revised four-review, 131-file bundle through the actual six-format parser, retain all three bodies, reject truncated/missing/corrupt records and pending or mismatched acceptance reviews, preserve peer tree/index/worktree bytes, enforce advertised old IDs and main checks, verify HTTPS authentication matching, and recover the exact pre-push candidate after a simulated transport failure.
 
-The expanded disabled request with SHA256 `3fdd618c165bb49f54f6e07f4028e2ecaf351403a8fe4451866fb1080e9ef213` was separately checked using unchanged publisher at 26f and receiver at 9d. Its 133-file synthetic ZIP passed the complete parser and retained all eight review documents. Removing a new review was rejected even after rebinding the synthetic file inventory and digest. This compatibility check changed no implementation or live request and asserts no actual evidence acceptance.
+The preceding 42-root publisher at 26f passed its original 35 tests. Its historical eight-review, 133-file request (SHA256 `3fdd618c165bb49f54f6e07f4028e2ecaf351403a8fe4451866fb1080e9ef213`) also passed a separate synthetic compatibility check at receiver 9d. Those results do not validate this changed scope. The adapted 37-test publisher suite adds explicit rejection of a missing indexed-identity source or fresh log even after all transport hashes and retained inventories are rebound. This scope checkpoint has not yet run the revised suites while the execution host is offline; execution remains disabled until independent review and passing tests.
 
 ## Bounds and review boundary
 
