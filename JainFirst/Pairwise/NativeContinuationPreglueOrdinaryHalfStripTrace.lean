@@ -62,8 +62,8 @@ private theorem recoveryTrace_boundary_shift_square (side : Bool) (s shift : ℝ
   simp only [Prod.fst_add, Prod.snd_add, add_zero]
   refine Prod.ext rfl ?_
   cases side
-  · exact projIcc_of_mem _ chordStart.property
-  · exact projIcc_of_mem _ chordFinish.property
+  · exact projIcc_of_mem (show (0 : ℝ) ≤ 1 by norm_num) chordStart.property
+  · exact projIcc_of_mem (show (0 : ℝ) ≤ 1 by norm_num) chordFinish.property
 
 variable {P : Floer.StripData (I := (sphereProductModel (Dart E))) (M := (Dart E → UnitSphere)) (sphereProductForm (Dart E))} {stage : Finset E} {δ : ℝ}
   {F X : Type} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
@@ -119,7 +119,7 @@ theorem exists_negative_actualOrdinary_halfStripRecoveryTrace
         Q (mixedStageCompatibleCoreSpatialFeatures G axes (core u) C.frame q,
           ι y - ι ((core u).map q)) ∈ C.planes side s) ∧
       ∃ rate > (0 : ℝ), δ < rate ∧ ∃ Bambient > (0 : ℝ),
-        ∀ᶠ R in atTop, ∀ hR : T.start ≤ R,
+        ∀ᶠ R in atTop, ∀ _hR : T.start ≤ R,
           (∀ z ∈ Floer.closedStrip, z.1 ≤ -(R / 4) →
             ‖negativeOrdinaryAmbientDifference coordinates w u ι R z‖ ≤
               Bambient * Real.exp (-(rate * (R / 4)))) ∧
@@ -252,7 +252,7 @@ theorem exists_positive_actualOrdinary_halfStripRecoveryTrace
         Q (mixedStageCompatibleCoreSpatialFeatures G axes (core u) C.frame q,
           ι y - ι ((core u).map q)) ∈ C.planes side s) ∧
       ∃ rate > (0 : ℝ), δ < rate ∧ ∃ Bambient > (0 : ℝ),
-        ∀ᶠ R in atTop, ∀ hR : T.start ≤ R,
+        ∀ᶠ R in atTop, ∀ _hR : T.start ≤ R,
           (∀ z ∈ Floer.closedStrip, R / 4 ≤ z.1 →
             ‖positiveOrdinaryAmbientDifference coordinates w u ι R z‖ ≤
               Bambient * Real.exp (-(rate * (R / 4)))) ∧
@@ -324,7 +324,7 @@ theorem exists_positive_actualOrdinary_halfStripRecoveryTrace
       exact h
   have hq :
       (stripParameter (z + (-R, 0)).1, chordParameter (z + (-R, 0)).2) = q := by
-    simpa only [sub_eq_add_neg] using recoveryTrace_boundary_shift_square side s (-R)
+    simpa only [z, q, sub_eq_add_neg] using recoveryTrace_boundary_shift_square side s (-R)
   have hDifference : positiveOrdinaryAmbientDifference coordinates w u ι R z =
       ι y - ι ((core u).map q) := by
     change ι (stripMap (positiveBreakingPreglue coordinates w u R) z) -
