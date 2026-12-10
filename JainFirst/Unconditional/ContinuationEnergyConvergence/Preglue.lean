@@ -71,7 +71,9 @@ theorem ambient_longitudinal_eq_chart_derivative
       i ∘ stripMap m := by
     filter_upwards [hmap] with p hp
     exact congrArg i hp.symm
-  rw [← hemb.fderiv_eq, (hg.hasFDerivAt.comp z harg).fderiv]
+  rw [← hemb.fderiv_eq]
+  change fderiv ℝ (ambientChordTube i C ∘ fun p : Point ↦ (p.2, ξ p)) z ds = _
+  rw [(hg.hasFDerivAt.comp z harg).fderiv]
   rfl
 
 /-- Smooth original readout and a continuous original quadratic
@@ -104,7 +106,9 @@ theorem exists_ambient_quadratic_chart_bound
   have hD : ContinuousOn (fderiv ℝ g) U :=
     hg.continuousOn_fderiv_of_isOpen hU (by simp)
   obtain ⟨D₀, hD₀⟩ := hS.exists_bound_of_continuousOn (hD.mono hSU)
-  obtain ⟨Q₀, hQ₀⟩ := hS.exists_bound_of_continuousOn (hQ.mono hSU)
+  obtain ⟨Q₀, hQ₀⟩ := hS.exists_bound_of_continuousOn
+    (E := A →L[ℝ] A →L[ℝ] ℝ)
+    (f := fun p : ℝ × V ↦ Q (p.1, ambientChordTube i C p)) (hQ.mono hSU)
   let D := max D₀ 0
   let B := max Q₀ 0
   have hDnonneg : 0 ≤ D := le_max_right _ _

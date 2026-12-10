@@ -115,7 +115,7 @@ theorem exists_framed_velocity_error_bound (A : FixedCoefficients incl F)
         ‖fderiv ℝ (incl ∘ stripMap (S.tube.map b)) z ds -
           fderiv ℝ (incl ∘ stripMap centre) z ds‖ ≤
             C * ‖Real.exp (-δ * |z.1|) • b.val z‖ := by
-  letI : CompleteSpace F := CompleteSpace.fst_of_prod (β := Point →L[ℝ] F)
+  let : CompleteSpace F := CompleteSpace.fst_of_prod (β := Point →L[ℝ] F)
   obtain ⟨L, hL, hDifferential⟩ := exists_readout_differential_bounds
     A.readout A.readout_smooth A.featureSet_compact A.radius_pos.le
   let B := max 0 A.jetBound

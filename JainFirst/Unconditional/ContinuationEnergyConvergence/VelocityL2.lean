@@ -101,7 +101,10 @@ theorem exists_integrated_velocity_error_bound (A : FixedCoefficients incl F)
   have hint : Integrable (velocityErrorSq (incl := incl) (S.tube.map b) centre) ν := by
     apply (hraw.const_mul (L ^ 2)).mono' hm
     filter_upwards [hpoint] with z hz
-    simpa only [velocityErrorSq, Real.norm_eq_abs, abs_of_nonneg (sq_nonneg _)] using hz
+    have hnonneg : (0 : ℝ) ≤ velocityErrorSq (incl := incl) (S.tube.map b) centre z := by
+      unfold velocityErrorSq
+      exact sq_nonneg _
+    simpa only [Real.norm_eq_abs, abs_of_nonneg hnonneg] using hz
   refine ⟨hint, ?_⟩
   calc
     _ ≤ ∫ z, L ^ 2 * ‖Real.exp (-δ * |z.1|) • b.val z‖ ^ 2 ∂ν :=

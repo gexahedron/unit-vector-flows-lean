@@ -5,6 +5,20 @@ Action: `continuation-maps--breaking-energy-convergence`.
 Baseline: `a288d3696904c763b280d842895a7d1d955650ad`.
 Branch: `codex/continuation-energy-convergence-20261209-5b52`.
 
+## Current checkpoint
+
+The latest completed scoped check is the failed `46ff71cf` run
+`48445203296`. EnergyQuadratic and SpliceIntegral built cleanly; four other
+roots reported six errors, and Readout had one warning rejected by the unchanged
+warning policy. The strict fresh-root and actual-origin audit stages were not
+reached. Six narrowly reviewed source adapters are now saved for the next check;
+see `hosted-46ff-repairs.md` and `hosted-46ff/`.
+
+The current inventory is **20 implementation roots plus Audit**, **91 required
+public heads** and **18 complete definition bodies**. The original action remains
+Open with its five original prerequisites. All earlier dated sections below are
+historical checkpoints, not current compiler-state claims.
+
 ## Original contract
 
 For every allowed breaking, the energies of the literal native recoveries of
@@ -57,15 +71,17 @@ contract/evidence reviews are recorded here. Existing source-qualified Linux
 caches are reused; every owned implementation and audit root must be freshly
 checked with warnings treated as errors.
 
-The final candidate consumer is
+The analytic paper theorem is
 `JainFirst.Unconditional.ContinuationEnergyConvergence.paperEnergyConvergence`
-in `Paper.lean`. It covers all nine original constructors through the original
+in `Paper.lean`; the stronger same-state application theorem is
+`paperEnergyConvergence_from_equation` in `Consumer.lean`. It covers all nine original constructors through the original
 packet weight, rate suppliers, complete chord limits and exact collars. The
 state-level `NegativeFamilyEnergyConvergence` and
 `PositiveFamilyEnergyConvergence` definitions conclude convergence on the full
 real neck tail, preserving every supplied state and native recovery.
 
-All 19 implementation roots and the exhaustive actual-origin audit remain
+The earlier 19-root implementation checkpoint has since gained Consumer;
+all 20 implementation roots and the exhaustive actual-origin audit remain
 unaccepted pending successful fresh compiler receipts. The previously
 published 16-root hosted diagnostic was triggered by commit
 `cde78768c1af1b466c89f9a0e26158f326a2269d` (run `48427554998`). The updated

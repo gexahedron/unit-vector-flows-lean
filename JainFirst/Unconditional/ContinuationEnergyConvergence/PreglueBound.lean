@@ -141,7 +141,11 @@ theorem exists_uniform_longitudinal_integral_domination [I.Boundaryless]
       ((isOpen_Ioo.preimage continuous_snd).mem_nhds hz)).mdifferentiableAt (by simp)
   have hchain := mfderiv_comp z (i.contMDiff.mdifferentiableAt (by simp)) hqd
   rw [mfderiv_eq_fderiv] at hchain
-  rw [DFunLike.congr_fun hchain (1, 0)]
+  have hvelocity : fderiv ℝ (i ∘ stripMap q) z (1, 0) =
+      mfderiv I 𝓘(ℝ, A) i (stripMap q z)
+        (mfderiv 𝓘(ℝ, Point) I (stripMap q) z (1, 0)) :=
+    DFunLike.congr_fun hchain (1, 0)
+  rw [hvelocity]
   exact hbound z (Ioo_subset_Icc_self hz) _ (hqC (mem_range_self _)) _
 
 include hNeg hPos in

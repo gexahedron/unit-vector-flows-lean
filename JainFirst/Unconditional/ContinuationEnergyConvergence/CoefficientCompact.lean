@@ -90,14 +90,16 @@ theorem exists_ambientTameBilinear_controls [FiniteDimensional ℝ W]
   have hmem (z : Point) (hz : z.2 ∈ Icc (0 : ℝ) 1) (x : M) (hx : x ∈ K) :
       ((continuationBoundedLength 1 z.1, z.2), i x) ∈ A :=
     ⟨⟨⟨stripParameter z.1, hClock z.1⟩, hz⟩, mem_image_of_mem i hx⟩
-  obtain ⟨B, hB⟩ := hA.exists_bound_of_continuousOn hcont
+  obtain ⟨B, hB⟩ := hA.exists_bound_of_continuousOn
+    (E := W →L[ℝ] W →L[ℝ] ℝ) (f := ambientTameBilinear D i normalize) hcont
   refine ⟨max 0 B, le_max_left _ _, ?_, ?_⟩
   · intro z hz x hx
     rw [← ambientTameBilinear_eq_boundedLength D i normalize hNeg hPos z (i x)]
     exact (hB _ (hmem z hz x hx)).trans (le_max_right _ _)
   · intro ε hε
     obtain ⟨d, hd, hmod⟩ := Metric.uniformContinuousOn_iff.1
-      (hA.uniformContinuousOn_of_continuous hcont) ε hε
+      (hA.uniformContinuousOn_of_continuous
+        (f := ambientTameBilinear D i normalize) hcont) ε hε
     refine ⟨d, hd, fun z hz x hx y hy hxy ↦ ?_⟩
     have h := hmod _ (hmem z hz x hx) _ (hmem z hz y hy)
       (by simpa only [dist_prod_same_left, dist_eq_norm] using hxy)

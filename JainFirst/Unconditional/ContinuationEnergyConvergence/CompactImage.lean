@@ -84,7 +84,7 @@ theorem range_incl_tubeMap_subset_fixedReadoutImage (A : FixedCoefficients incl 
       ⟨S.features_mem _, ball_subset_closedBall hv⟩, ?_⟩
     exact (S.readout_tube z hz _ hv).trans
       (congrArg incl (S.tube.stripMap_eq_tube_fullBoundedValue hb hz)).symm
-  simpa only [e, z, Prod.map_apply, id_eq, stripMap, ht] using hval
+  simpa only [Function.comp_def, e, z, Prod.map_apply, id_eq, stripMap, ht] using hval
 
 /-- The preglue has the same compact ambient bound by the exact centre
 readback, without requiring the preglue to solve the equation. -/
