@@ -1,0 +1,89 @@
+--- JainFirst/Pairwise/NativeSelectedContinuationRegularityCompact.lean
++++ JainFirst/Pairwise/NativeSelectedContinuationRegularityReadoutCompact.lean
+@@ -1,4 +1,11 @@
+ module
++
++public import JainFirst.Pairwise.NativeSelectedContinuationReadoutGeometry
++
++/- UNCOMPILED SOURCE CANDIDATE. Outside production, contribution manifests,
++and compiler acceptance. This additive constructor keeps the same one
++withGeometry witness, original tube radius, state section and coefficients.
++It does not enrich an already chosen witness of the weaker theorem. -/
+ 
+ public import JainFirst.Pairwise.NativeSelectedContinuationRegularityData
+ public import JainFirst.Pairwise.NativeSelectedContinuationZeroChartsCompactAttachment
+@@ -17,6 +24,8 @@
+ open scoped ContDiff ENNReal Manifold Topology
+ 
+ namespace JainFirst.Pairwise.NativeSelectedContinuationRegularity
++
++open JainFirst.Pairwise.NativeSelectedContinuationReadoutDraft
+ 
+ open Floer Floer.V4 Analysis NativeInterface NativeInterface.V2 Unconditional.ContinuationData Unconditional.ContinuationEndJets
+ open JainFirst.Pairwise.NativeSelectedContinuationSection JainFirst.Pairwise.NativeSelectedContinuationFredholm
+@@ -40,12 +49,16 @@
+ local notation "incl" => cobordismFixedBoundary_sphereProductInclusion D
+ local instance : Fact ((1 : ℝ≥0∞) ≤ 4) := ⟨by norm_num⟩
+ 
+-local instance compactLocalZeroFeatureComplete : CompleteSpace Feature := by
++local instance compactReadoutRegularityFeatureFinite : FiniteDimensional ℝ Feature := by
++  let _ : FiniteDimensional ℝ (Fibre →L[ℝ] A) := ContinuousLinearMap.finiteDimensional
++  infer_instance
++
++local instance compactReadoutRegularityFeatureComplete : CompleteSpace Feature := by
+   let _ : FiniteDimensional ℝ (Fibre →L[ℝ] A) := ContinuousLinearMap.finiteDimensional
+   let _ : FiniteDimensional ℝ Feature := inferInstance
+   exact FiniteDimensional.completeSpace ℝ Feature
+ 
+-local instance compactLocalZeroJetProper : ProperSpace Jet := by
++local instance compactReadoutRegularityJetProper : ProperSpace Jet := by
+   let _ : FiniteDimensional ℝ (Fibre →L[ℝ] A) := ContinuousLinearMap.finiteDimensional
+   let _ : FiniteDimensional ℝ Feature := inferInstance
+   let _ : FiniteDimensional ℝ (Point →L[ℝ] Feature) := ContinuousLinearMap.finiteDimensional
+@@ -67,7 +80,7 @@
+ chart at the given native centre. The whole end paths, original boundary
+ planes, coefficient record, Fredholm operator, universal operator and native
+ zero homeomorphism belong to this same witness. -/
+-theorem exists_actualCompactContinuation_regularChart
++theorem exists_actualCompactContinuation_regularChart_withReadoutGeometry
+     (hω : form.IsSymplectic) (family : AdmissibleContinuationFamily D₀ Pminus Pplus univ K)
+     (a₀ : HilbertParameters) (j₀ : SmoothEmbedding I₀ I ∞ N₀ Target) (j₁ : SmoothEmbedding I₁ I ∞ N₁ Target)
+     (hLag₀ : hω.isNondegenerate.IsLagrangianEmbedding I₀ j₀)
+@@ -88,9 +101,10 @@
+       (fun _ ↦ range j₀) (fun _ ↦ range j₁)
+       (fun _ ↦ cobordismFixedBoundary_embeddingBrane j₀)
+       (fun _ ↦ cobordismFixedBoundary_embeddingBrane j₁) input.val output.val,
+-      C.centreParameter = a₀ ∧ C.centre.map = u.map := by
++      C.centreParameter = a₀ ∧ C.centre.map = u.map ∧
++      Nonempty (ChartReadoutGeometry incl C) := by
+   obtain ⟨planes,S,Ψ,L,B,hMap,hEnds,hSides,hSide₀,hSide₁,hSmooth,hZero,hL,hB,_,_,hCore,hCoreZero,
+-      F,T,l,C,hPlanes,hTube,_,_,hl,hbg,hRead,Ft,hCert,hFrame⟩ :=
++      F,T,l,C,hPlanes,hTube,hRadius,_,hl,hbg,hRead,Ft,hCert,hFrame⟩ :=
+     exists_fixedSphereProduct_nativeContinuationSection_withGeometry j₀ j₁
+       hω.isNondegenerate family a₀ u hPos.1.le hEnd
+   subst F
+@@ -172,6 +186,23 @@
+       centre_mem_nativeDomain := h₀P
+       zeroHomeomorph := e
+       zeroHomeomorph_readout := hReadout }
+-  exact ⟨chart,rfl,rfl⟩
++  have hGeometry : ChartReadoutGeometry incl chart := by
++    refine {
++      feature := χ
++      readout := readout
++      readout_smooth := hReadSmooth
++      background_jet := hbg
++      fibre_injective := ?_
++      readout_eq_tube := hPhysical }
++    intro q v hv
++    have hV : fiberDerivative readout (χ q, v) =
++        fiberDerivative T.smoothReadout (base q, v) := by
++      have hQ := hasFDerivAt_fiberDerivative readout
++        (hReadSmooth.differentiable (by simp) (χ q, v))
++      have hT := hasFDerivAt_fiberDerivative T.smoothReadout
++        (T.readout_smooth.differentiable (by simp) (base q, v))
++      simpa only [fiberDerivative] using hQ.unique hT
++    exact hV.symm ▸ T.readout_deriv_injective q v (ball_subset_ball hRadius hv)
++  exact ⟨chart,rfl,rfl,⟨hGeometry⟩⟩
+ 
+ end JainFirst.Pairwise.NativeSelectedContinuationRegularity

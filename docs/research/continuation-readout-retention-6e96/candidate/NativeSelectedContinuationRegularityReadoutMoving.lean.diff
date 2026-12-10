@@ -1,0 +1,116 @@
+--- JainFirst/Pairwise/NativeSelectedContinuationRegularityMoving.lean
++++ JainFirst/Pairwise/NativeSelectedContinuationRegularityReadoutMoving.lean
+@@ -1,4 +1,12 @@
+ module
++
++public import JainFirst.Pairwise.NativeSelectedContinuationReadoutGeometry
++public import JainFirst.Pairwise.NativeSelectedContinuationReadoutMovingInjective
++
++/- UNCOMPILED SOURCE CANDIDATE. Outside production, contribution manifests,
++and compiler acceptance. This additive constructor keeps the same one
++withGeometry witness, original tube radius, state section and coefficients.
++It does not enrich an already chosen witness of the weaker theorem. -/
+ 
+ public import JainFirst.Pairwise.NativeSelectedContinuationRegularityData
+ public import JainFirst.Pairwise.NativeSelectedContinuationZeroChartsMovingActual
+@@ -21,6 +29,8 @@
+ open scoped ContDiff ENNReal Manifold Topology
+ 
+ namespace JainFirst.Pairwise.NativeSelectedContinuationRegularity
++
++open JainFirst.Pairwise.NativeSelectedContinuationReadoutDraft
+ 
+ open Floer Floer.V4 Analysis NativeInterface NativeInterface.V2 Unconditional.ContinuationData Unconditional.ContinuationEndJets
+ open JainFirst.Pairwise.NativeCylindricalSelectedComparison
+@@ -48,25 +58,29 @@
+ local notation "incl" => cobordismFixedBoundary_fullAmbientInclusion D
+ local instance : Fact ((1 : ℝ≥0∞) ≤ 4) := ⟨by norm_num⟩
+ 
+-local instance movingRegularityBaseNormedGroup : NormedAddCommGroup Base := by
++local instance movingReadoutRegularityBaseNormedGroup : NormedAddCommGroup Base := by
+   unfold CobordismFixedBoundaryFeatures
+   infer_instance
+-local instance movingRegularityBaseNormedSpace : NormedSpace ℝ Base := by
++local instance movingReadoutRegularityBaseNormedSpace : NormedSpace ℝ Base := by
+   unfold CobordismFixedBoundaryFeatures
+   infer_instance
+-local instance movingRegularityFeatureNormedSpace : NormedSpace ℝ Feature :=
++local instance movingReadoutRegularityFeatureNormedSpace : NormedSpace ℝ Feature :=
+   Prod.normedSpace
+-local instance movingRegularityFeatureDerivativeNormedSpace : NormedSpace ℝ (Point →L[ℝ] Feature) := by
++local instance movingReadoutRegularityFeatureDerivativeNormedSpace : NormedSpace ℝ (Point →L[ℝ] Feature) := by
+   let _ : SMulCommClass ℝ ℝ Feature := smulCommClass_self ℝ Feature
+   exact ContinuousLinearMap.toNormedSpace
+-local instance movingRegularityJetNormedSpace : NormedSpace ℝ Jet := Prod.normedSpace
+-
+-local instance movingRegularityFeatureComplete : CompleteSpace Feature := by
++local instance movingReadoutRegularityJetNormedSpace : NormedSpace ℝ Jet := Prod.normedSpace
++
++local instance movingReadoutRegularityFeatureFinite : FiniteDimensional ℝ Feature := by
++  let _ : FiniteDimensional ℝ (Fibre →L[ℝ] A) := ContinuousLinearMap.finiteDimensional
++  infer_instance
++
++local instance movingReadoutRegularityFeatureComplete : CompleteSpace Feature := by
+   let _ : FiniteDimensional ℝ (Fibre →L[ℝ] A) := ContinuousLinearMap.finiteDimensional
+   let _ : FiniteDimensional ℝ Feature := inferInstance
+   exact FiniteDimensional.completeSpace ℝ Feature
+ 
+-local instance movingRegularityJetProper : ProperSpace Jet := by
++local instance movingReadoutRegularityJetProper : ProperSpace Jet := by
+   let _ : FiniteDimensional ℝ (Fibre →L[ℝ] A) := ContinuousLinearMap.finiteDimensional
+   let _ : FiniteDimensional ℝ Feature := inferInstance
+   let _ : FiniteDimensional ℝ (Point →L[ℝ] Feature) := ContinuousLinearMap.finiteDimensional
+@@ -92,7 +106,7 @@
+ /-- The actual moving comparison gives one certified original atlas chart
+ at this exact native centre. The free visit is geometric support data of the
+ same admissible family; no surjectivity certificate is assumed. -/
+-theorem exists_actualMovingContinuation_retainedRegularChart
++theorem exists_actualMovingContinuation_retainedRegularChart_withReadoutGeometry
+     (hω : form.IsSymplectic) (family : AdmissibleContinuationFamily D₀ Pminus Pplus O K)
+     (a₀ : HilbertParameters) (j₀ : SmoothEmbedding I₀ I ∞ N₀ Target) (j₁ : SmoothEmbedding I₁ I ∞ N₁ Target)
+     (K₀ : Set ((UnitSphere × UnitSphere) × (D → UnitSphere)))
+@@ -124,9 +138,10 @@
+       (fun t ↦ cobordismFixedBoundaryLower
+         (NativeCylindricalSelectedComparison.movingProfile W forward t) K₀)
+       (fun _ ↦ range j₁) (LowerOf[j₀]) (UpperOf[j₁]) input.val output.val,
+-      C.centreParameter = a₀ ∧ C.centre.map = u.map := by
++      C.centreParameter = a₀ ∧ C.centre.map = u.map ∧
++      Nonempty (ChartReadoutGeometry incl C) := by
+   obtain ⟨planes,S,Ψ,L,B,hMap,hEnds,hSides,hSide₀,hSide₁,hSmooth,hZero,hL,hB,_,_,hCorePhysical,hCoreZero,
+-      F,T,c,Raw,hv₀,hv₁,C,hPlanes,hTube,_,_,hGauge,_,_,hc,hbg,hRead,hRotation⟩ :=
++      F,T,c,Raw,hv₀,hv₁,C,hPlanes,hTube,_,_,hGauge,hRadius,_,hc,hbg,hRead,hRotation⟩ :=
+     exists_planarGauge_nativeContinuationSection_withGeometry W forward
+       j₀ j₁ K₀ hj₀ hω.isNondegenerate family a₀ u hPos.1.le hEnd
+   have hFred : L.IsFredholm := actualMovingRetainedChart_isFredholm W forward hω family a₀
+@@ -194,7 +209,10 @@
+       hLagUpper g hg hEmb hLag hTrack hPos.1 hEnd hAllEnd
+       input.property.2.2.1 output.property.2.2.1 Raw S Ψ L C hMap hTube hGauge hEnds hSides hCoreZero
+       hc hbg hRead hFred.isClosed_range hFred.finite_ker
+-  refine ⟨{
++  let chart : RetainedNativeChart (Z := Jet) family δ
++      (fun t ↦ cobordismFixedBoundaryLower
++        (NativeCylindricalSelectedComparison.movingProfile W forward t) K₀)
++      (fun _ ↦ range j₁) (LowerOf[j₀]) (UpperOf[j₁]) input.val output.val := {
+     centreParameter := a₀
+     centre := u
+     planes := _
+@@ -225,6 +243,18 @@
+     nativeDomain_open := hP
+     centre_mem_nativeDomain := hP₀
+     zeroHomeomorph := e
+-    zeroHomeomorph_readout := he }, rfl, rfl⟩
++    zeroHomeomorph_readout := he }
++  have hGeometry : ChartReadoutGeometry incl chart := by
++    refine {
++      feature := feature
++      readout := readout
++      readout_smooth := hReadout
++      background_jet := hbg
++      fibre_injective := ?_
++      readout_eq_tube := hRead }
++    intro q v hv
++    exact movingReadout_fibre_injective W forward F T c q
++      (ball_subset_ball hRadius hv)
++  exact ⟨chart,rfl,rfl,⟨hGeometry⟩⟩
+ 
+ end JainFirst.Pairwise.NativeSelectedContinuationRegularity
