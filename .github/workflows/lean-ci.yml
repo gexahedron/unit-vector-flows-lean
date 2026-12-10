@@ -107,7 +107,7 @@ jobs:
           restore-keys: |
             lean-v1-${{ steps.cache-key.outputs.key }}-
       - name: Restore pinned full dependency checkpoint for owned source validation
-        if: github.event_name == 'pull_request' && (github.head_ref == 'codex/continuation-equation-source-440d' || github.head_ref == 'codex/continuation-coherent-core-source-440d') && steps.plan.outputs.has-roots == 'true'
+        if: ((github.event_name == 'pull_request' && (github.head_ref == 'codex/continuation-equation-source-440d' || github.head_ref == 'codex/continuation-coherent-core-source-440d' || github.head_ref == 'codex/continuation-level-class-b88d')) || (github.event_name == 'workflow_dispatch' && github.ref_name == 'codex/continuation-level-class-b88d' && inputs.contribution == 'ci/lean/contributions/continuation-level-class-b88d.json')) && steps.plan.outputs.has-roots == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |

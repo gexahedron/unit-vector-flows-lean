@@ -15,6 +15,7 @@ public import JainFirst.Unconditional.ContinuationLevelClass.InteriorLeafActualS
 public import JainFirst.Unconditional.ContinuationLevelClass.InteriorFixedSphericalLeaf
 public import JainFirst.Unconditional.ContinuationLevelClass.InteriorActualForestSphericalLeaf
 public import JainFirst.Unconditional.ContinuationLevelClass.OriginalMovingVacantPaddedMass
+public import JainFirst.Unconditional.ContinuationLevelClass.OriginalMovingOccupiedUniform
 import all JainFirst.Unconditional.ContinuationLevelClass.CompactReferenceSquareHomotopy
 import all JainFirst.Unconditional.ContinuationLevelClass.EmbeddedBoundaryNodeContraction
 import all JainFirst.Unconditional.ContinuationLevelClass.BoundaryDiscContinuousExcision
@@ -30,12 +31,13 @@ import all JainFirst.Unconditional.ContinuationLevelClass.InteriorLeafActualSurg
 import all JainFirst.Unconditional.ContinuationLevelClass.InteriorFixedSphericalLeaf
 import all JainFirst.Unconditional.ContinuationLevelClass.InteriorActualForestSphericalLeaf
 import all JainFirst.Unconditional.ContinuationLevelClass.OriginalMovingVacantPaddedMass
+import all JainFirst.Unconditional.ContinuationLevelClass.OriginalMovingOccupiedUniform
 import Lean
 
 /-! Exhaustive actual-origin audit of the continuation level-class contribution.
-The fifteen implementation modules are checked as explicit origins. Every actual-origin
+The sixteen implementation modules are checked as explicit origins. Every actual-origin
 declaration, including private and compiler-generated declarations, has its complete
-type and recursive axioms reported. All twenty-eight required public types and the
+type and recursive axioms reported. All thirty required public types and the
 actual coefficient-lower embedding definition body are printed in full.
 Only propext, Classical.choice and Quot.sound are allowed.
 
@@ -44,7 +46,7 @@ lower and upper local excision, compact-confinement sewing, original moving coef
 retractions, concentration-free selected consumer, actual frozen disc- and sphere-leaf
 readbacks on the noncompact target, and original-parent convergence on one strict
 slow-radius diagonal after approximate child patches, and whole padded native mass
-on actual moving vacant bands.
+on actual moving vacant bands and locally uniform readback on occupied clean lenses.
 It does not certify full bubbled level-class conservation. Independent original-contract
 and executable-evidence review remain required before any action status changes. -/
 
@@ -73,7 +75,8 @@ run_cmd do
     `JainFirst.Unconditional.ContinuationLevelClass.InteriorLeafActualSurgery,
     `JainFirst.Unconditional.ContinuationLevelClass.InteriorFixedSphericalLeaf,
     `JainFirst.Unconditional.ContinuationLevelClass.InteriorActualForestSphericalLeaf,
-    `JainFirst.Unconditional.ContinuationLevelClass.OriginalMovingVacantPaddedMass]
+    `JainFirst.Unconditional.ContinuationLevelClass.OriginalMovingVacantPaddedMass,
+    `JainFirst.Unconditional.ContinuationLevelClass.OriginalMovingOccupiedUniform]
   let required : Array (Name × Name × String) := #[
     (`JainFirst.Floer.SquareNeighborhoodRetracts.exists_pos_fixed_end_homotopy_near_compact, `JainFirst.Unconditional.ContinuationLevelClass.CompactReferenceSquareHomotopy, "theorem"),
     (`JainFirst.Unconditional.ContinuationLevelClass.signed_square_lower_rect_seam_controlled, `JainFirst.Unconditional.ContinuationLevelClass.BoundaryDiscContinuousExcision, "theorem"),
@@ -102,8 +105,10 @@ run_cmd do
     (`JainFirst.Unconditional.ContinuationLevelClass.native_fixed_continuation_exact_controlled_spherical_leaf_class_excision, `JainFirst.Unconditional.ContinuationLevelClass.InteriorFixedSphericalLeaf, "theorem"),
     (`JainFirst.Unconditional.ContinuationLevelClass.fixed_matched_forest_original_sphere_leaf_excision, `JainFirst.Unconditional.ContinuationLevelClass.InteriorActualForestSphericalLeaf, "theorem"),
     (`JainFirst.Unconditional.ContinuationBubbles.cylindrical_selected_vacant_padded_half_annuli_small_mass, `JainFirst.Unconditional.ContinuationLevelClass.OriginalMovingVacantPaddedMass, "theorem"),
-    (`JainFirst.Unconditional.ContinuationBubbles.cylindrical_selected_boundary_ordered_readout_with_vacant_padded_mass, `JainFirst.Unconditional.ContinuationLevelClass.OriginalMovingVacantPaddedMass, "theorem")]
-  unless owners.size == 15 && required.size == 28 do
+    (`JainFirst.Unconditional.ContinuationBubbles.cylindrical_selected_boundary_ordered_readout_with_vacant_padded_mass, `JainFirst.Unconditional.ContinuationLevelClass.OriginalMovingVacantPaddedMass, "theorem"),
+    (`JainFirst.Unconditional.ContinuationBubbles.cylindrical_selected_occupied_boundary_lens_locally_uniform, `JainFirst.Unconditional.ContinuationLevelClass.OriginalMovingOccupiedUniform, "theorem"),
+    (`JainFirst.Unconditional.ContinuationBubbles.cylindrical_selected_ordered_ghosts_locally_uniform, `JainFirst.Unconditional.ContinuationLevelClass.OriginalMovingOccupiedUniform, "theorem")]
+  unless owners.size == 16 && required.size == 30 do
     throwError "Continuation level-class implementation/public-head inventory changed"
   let contractDefinitions : Array Name := #[
     `JainFirst.Unconditional.ContinuationLevelClass.coefficientLowerEmbedding]
