@@ -101,8 +101,11 @@ variable (hclass : ∀ n, ((ordinaryRawStripSequence W hw s scale node state c �
 
 /-- Native configurations of these same raw recoveries at the original
 marked domain. Positivity follows from the original class-addition output. -/
-def ordinaryRawConfigurations :=
-  recoveredSequence (a := none) (b := some s) (z := c.1) (stage_inputs G φ P s) d
+def ordinaryRawConfigurations :
+    ℕ → (NativeRetainedUnaryGeometry.Stage.geometry G φ P s).Configurations ![none, some s]
+      (unaryInputs (NativeRetainedUnaryGeometry.Stage.geometry G φ P s) none (some s) c.1) c.1 :=
+  recoveredSequence (D := NativeRetainedUnaryGeometry.Stage.geometry G φ P s)
+    (a := none) (b := some s) (z := c.1) (stage_inputs G φ P s) d
     (ordinaryRawStripSequence W hw s scale node state c ε hε hsmall
         hregion hsmooth hEquation)
     (fun n ↦ ordinaryFace_energy_pos_of_class G φ P c.2.2
@@ -139,7 +142,9 @@ theorem ordinaryRawSequence_fullConverges
       c.1 (ordinaryRawConfigurations W hw s scale node state c ε hε hsmall
         hregion hsmooth hEquation hclass d)
       (faceBuildingAt (stage_inputs G φ P s) (ordinaryStationaryFace G φ P c.2.2)) := by
-  refine recoveredSequence_fullConverges_of_physicalJets (stage_inputs G φ P s)
+  refine recoveredSequence_fullConverges_of_physicalJets
+    (D := NativeRetainedUnaryGeometry.Stage.geometry G φ P s)
+    (a := none) (b := some s) (z := c.1) (stage_inputs G φ P s)
     (ordinaryStationaryFace G φ P c.2.2) d
     (ordinaryStationaryFace_node_mem G φ P c.2.2 d (node c))
     (faceRepOut (ordinaryStationaryFace G φ P c.2.2))
@@ -211,8 +216,11 @@ variable (hclass : ∀ n, ((trineRawStripSequence W scale node state c ε hε hs
 
 /-- The same local raw strip as a native configuration; no native
 membership is assumed and no new geometric datum is chosen. -/
-def trineRawConfigurations :=
-  recoveredSequence (a := false) (b := true) (z := c.1) (trine_inputs F aL) d
+def trineRawConfigurations :
+    ℕ → (NativeRetainedUnaryGeometry.Trine.geometry F aL).Configurations ![false, true]
+      (unaryInputs (NativeRetainedUnaryGeometry.Trine.geometry F aL) false true c.1) c.1 :=
+  recoveredSequence (D := NativeRetainedUnaryGeometry.Trine.geometry F aL)
+    (a := false) (b := true) (z := c.1) (trine_inputs F aL) d
     (trineRawStripSequence W scale node state c ε hε hsmall
         hregion hzero)
     (fun n ↦ trineFace_energy_pos_of_class P.local_pos P.local_lt_pi c.2.2
@@ -245,7 +253,9 @@ theorem trineRawSequence_fullConverges
       (trineRawConfigurations W scale node state c ε hε hsmall
         hregion hzero hclass d)
       (faceBuildingAt (trine_inputs F aL) (trineStationaryFace c.2.2)) := by
-  refine recoveredSequence_fullConverges_of_physicalJets (trine_inputs F aL)
+  refine recoveredSequence_fullConverges_of_physicalJets
+    (D := NativeRetainedUnaryGeometry.Trine.geometry F aL)
+    (a := false) (b := true) (z := c.1) (trine_inputs F aL)
     (trineStationaryFace c.2.2) d (trineStationaryFace_node_mem c.2.2 d (node c))
     (faceRepOut (trineStationaryFace c.2.2))
       (trineRawStripSequence W scale node state c ε hε hsmall
