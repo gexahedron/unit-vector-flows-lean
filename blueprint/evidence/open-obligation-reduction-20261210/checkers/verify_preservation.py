@@ -6,7 +6,7 @@ from pathlib import Path
 
 def sha(b): return hashlib.sha256(b).hexdigest()
 def main():
- ap=argparse.ArgumentParser();ap.add_argument('--repo',type=Path,required=True);a=ap.parse_args();r=a.repo
+ ap=argparse.ArgumentParser();ap.add_argument('--repo',type=Path,required=True);ap.add_argument('--integration-base',default='66fd24c6e772ed443a11acc99ccca074eee4425a');a=ap.parse_args();r=a.repo
  base='66fd24c6e772ed443a11acc99ccca074eee4425a';p=r/'blueprint/evidence/open-obligation-reduction-20261210'
  def old(f):return json.loads(subprocess.check_output(['git','show',base+':'+f],cwd=r))
  def new(f):return json.loads((r/f).read_text())
@@ -54,7 +54,9 @@ def main():
   active.remove(k);visited.add(k)
  visit('target');assert visited==B.keys()
  # No code/controller, paper or template was changed by reconstruction.
- names=subprocess.check_output(['git','diff','--name-only',base],cwd=r,text=True).splitlines()
+ names=subprocess.check_output(['git','diff','--name-only',a.integration_base],cwd=r,text=True).splitlines()
+ peer_paths=subprocess.check_output(['git','diff','--name-only',base,a.integration_base],cwd=r,text=True).splitlines()
+ assert all((r/f).read_bytes()==subprocess.check_output(['git','show',a.integration_base+':'+f],cwd=r) for f in peer_paths)
  assert all(n.startswith('blueprint/') or n in ['README.md','leftover_plan.md'] for n in names)
  assert not any(n in ['blueprint/build.py','blueprint/template.html','blueprint/organized_layout.py'] or n.endswith('.lean') for n in names)
  html=(r/'blueprint/index.html').read_text();svg=(r/'blueprint/dependency_graph.svg').read_text()
@@ -64,14 +66,14 @@ def main():
  if m:
   payload=json.loads(m.group(1));assert {n['id'] for n in payload['nodes']}==B.keys()
  # Hash binding for reconstruction inputs and review outputs.
- report={'result':'PASS','baseCommit':base,'countsBefore':dict(Counter(n['status'] for n in A.values())),
+ report={'result':'PASS','baseCommit':base,'integrationBase':a.integration_base,'preservedPeerPaths':peer_paths,'countsBefore':dict(Counter(n['status'] for n in A.values())),
   'countsAfter':dict(Counter(n['status'] for n in B.values())),'removedOpen':len(ledger['removedOpen']),
   'promotedOpen':len(ledger['promotedOpen']),'releasedConditional':len(ledger['releasedConditional']),
   'newOpenActions':0,'changedSurvivingNodeRecords':19,'unchangedSurvivingNodeRecords':760,'preservedNodeGeometries':len(yn),
   'preservedOldEdgeGeometries':len(xe.keys()&ye.keys()),'newEdges':len(ye.keys()-xe.keys()),
   'preservedPriorSourceHashes':len(audit0['sourceSha256']),'verifiedSourceHashes':len(audit['sourceSha256']),
   'targetClosureAndDag':True,'paperLeanControllersTemplateUnchanged':True,
-  'files':{f:sha((r/f).read_bytes()) for f in names},
+  'files':{f:sha((r/f).read_bytes()) for f in names if f!=str(p.relative_to(r)/'preservation-verification.json')},
   'scope':'Structural/source preservation verification, not new Lean compilation or proof acceptance.'}
  (p/'preservation-verification.json').write_text(json.dumps(report,indent=2)+'\n')
  print(json.dumps({k:v for k,v in report.items() if k not in ['files']},indent=2))
