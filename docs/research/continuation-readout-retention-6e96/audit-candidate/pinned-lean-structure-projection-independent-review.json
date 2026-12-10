@@ -1,0 +1,64 @@
+{
+  "schema": "pinned-lean-proof-projection-independent-review/v1",
+  "status": "PASS for the pinned source/API classification; no compiler or audit execution",
+  "lean_commit": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+  "sources": [
+    {
+      "url": "https://github.com/leanprover/lean4/blob/611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9/src/Lean/Meta/Structure.lean",
+      "bytes": 10581,
+      "sha256": "194a1e7dc694103bf64fc3c90f3297a7df04c0d2a99ddc0a5acc26e21e213a2d",
+      "lines": [
+        89,
+        113
+      ]
+    },
+    {
+      "url": "https://github.com/leanprover/lean4/blob/611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9/src/Lean/Elab/Structure.lean",
+      "bytes": 80437,
+      "sha256": "31355f0703fa886927216865ce891ec9a0cb2412d94552121ba330be04447f6a",
+      "lines": [
+        [
+          1276,
+          1286
+        ],
+        [
+          1410,
+          1434
+        ]
+      ]
+    }
+  ],
+  "owned_source": {
+    "commit": "f70fb9755d016169f520c32b501e8d16f3dccb73",
+    "path": "JainFirst/Pairwise/NativeSelectedContinuationReadoutGeometry.lean",
+    "sha256": "301171a15a4c4636a5de6a2a760f764d7594961ad03bc12730ac7cf5785e420a",
+    "blob": "d8f598c7904ac081c36597fcdf0a683360129d66"
+  },
+  "exact_theorem_projections": [
+    "JainFirst.Pairwise.NativeSelectedContinuationReadoutDraft.ChartReadoutGeometry.readout_smooth",
+    "JainFirst.Pairwise.NativeSelectedContinuationReadoutDraft.ChartReadoutGeometry.background_jet",
+    "JainFirst.Pairwise.NativeSelectedContinuationReadoutDraft.ChartReadoutGeometry.fibre_injective",
+    "JainFirst.Pairwise.NativeSelectedContinuationReadoutDraft.ChartReadoutGeometry.readout_eq_tube",
+    "JainFirst.Pairwise.NativeSelectedContinuationReadoutDraft.RetainedReadoutAt.core",
+    "JainFirst.Pairwise.NativeSelectedContinuationReadoutDraft.RetainedReadoutAt.physical_firstJet_bound"
+  ],
+  "exact_definition_projections": [
+    "JainFirst.Pairwise.NativeSelectedContinuationReadoutDraft.ChartReadoutGeometry.feature",
+    "JainFirst.Pairwise.NativeSelectedContinuationReadoutDraft.ChartReadoutGeometry.readout",
+    "JainFirst.Pairwise.NativeSelectedContinuationReadoutDraft.RetainedReadoutAt.toChartReadoutGeometry"
+  ],
+  "findings": [
+    "Independently fetched and hashed both complete official source files, and read the constructor projection and copied-parent branches. The structure elaborator passes constructor fields, including embedded parent subobjects, to Meta.mkProjections.",
+    "Meta.mkProjections asks whether the field result type is a proposition. A safe proposition-valued projection is a theorem declaration; a non-proposition-valued projection is a definition. Unsafe proof projections instead become unsafe opaque declarations and remain excluded by the existing exhaustive safety check.",
+    "The owned source has exactly six proposition-valued fields and three data/embedded-parent fields. Its two structure and constructor contracts and all nine direct field contracts remain required.",
+    "The original incremental failure on ChartReadoutGeometry.readout_smooth is consistent with the old checker universally requiring definition kind. The explicit 44 public-head inventory is separate and does not require relaxation.",
+    "A faithful repair can require precisely the six named theorem projections and the three named definition projections, reconcile the same inventory in the record parser, and preserve exhaustive actual-origin, stored-body, recursive axiom, private/generated and no-ellipsis checks."
+  ],
+  "original_failure": {
+    "run": 48619584791,
+    "attempt": 1,
+    "incremental_log_sha256": "167b6651251636e84346844cbd7521be145c7bf7576694b9719db655835f9ef1",
+    "fresh_acceptance": false
+  },
+  "limits": "This primary-source review establishes the pinned API rule and exact source-written field classification. It is not a successful execution of a repaired audit; actual generated totals and fresh contracts remain subject to the hosted gate."
+}
