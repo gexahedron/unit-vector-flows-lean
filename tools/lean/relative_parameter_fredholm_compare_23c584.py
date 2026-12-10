@@ -216,6 +216,9 @@ def admit_request(repo, request_path, request_sha):
     checked_reference(repo, metadata["complete_page_comparator"])
     need(metadata["complete_page_comparator"]["path"] == str(Path(__file__).resolve().relative_to(repo)),
          "Request names a different comparator")
+    materializer = checked_reference(repo, metadata["materializer"])
+    need(metadata["materializer"]["path"] == "tools/lean/relative_parameter_fredholm_materialize_23c584.py"
+         and blob(materializer) == metadata["materializer"]["git_blob"], "Wrong materialization controller")
     builder = checked_reference(repo, metadata["builder"])
     need(metadata["builder"]["path"] == "blueprint/build.py"
          and blob(builder) == metadata["builder"]["git_blob"], "Wrong unchanged builder")
@@ -280,8 +283,10 @@ def expected_svg(old_svg, before, after):
                or ready(old_nodes[key], old_nodes) != ready(new_nodes[key], new_nodes)}
     need(TARGET in changed and all(key == TARGET or old_nodes[key]["status"] == new_nodes[key]["status"] == "open"
                                   for key in changed), "Unexpected status or ready-border change")
-    groups = {g.get("id"): g for g in root.iter("{" + SVG_NS + "}g") if g.get("class") == "node"}
-    need(set(groups) == {"node-" + key for key in old_nodes}, "SVG node inventory differs")
+    raw_groups = [g for g in root.iter("{" + SVG_NS + "}g") if g.get("class") == "node"]
+    groups = {g.get("id"): g for g in raw_groups}
+    need(len(raw_groups) == len(groups) == len(old_nodes)
+         and set(groups) == {"node-" + key for key in old_nodes}, "SVG node inventory differs")
     for key in changed:
         group, original, new = groups["node-" + key], old_nodes[key], new_nodes[key]
         old_ready, new_ready = ready(original, old_nodes), ready(new, new_nodes)
