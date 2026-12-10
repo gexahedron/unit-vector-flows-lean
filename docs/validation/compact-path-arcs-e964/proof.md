@@ -24,14 +24,18 @@ The internal reflexive case `ArcJoinedIn` includes equal endpoints only as a deg
 
 This proof constructs an arc; it does not assume an injective extraction, classify one-manifolds, or assert equality with the full old image. It supplies neither a continuous old-time readback nor properness, exact cofinal tails, a physical gluing inverse, or a native collar. Those remain the separate existing actions.
 
-No Floer or project theorem is imported by the three implementations; all reduction inputs are pinned mathlib results. The actual native local-real format has a checked-source adapter in the same contribution, so no additional conversion action is introduced.
+Outside these three new implementation modules, all imported mathematical results come from pinned mathlib. No Floer implementation or one-manifold classification theorem is used. The actual native local-real format has a checked-source adapter in the same contribution, so no additional conversion action is introduced.
 
 No manuscript correction is indicated for this action. Its original statement, assumptions and dependency list are preserved.
 
-## Verification boundary
+## Accepted standard fresh-gate evidence
 
-The first Basic and Local drafts passed direct strict local diagnostics. The final exact sources, native-format adapter and exhaustive audit must pass the unchanged standard Lean CI fresh-root gate before blueprint publication.
+The canonical executable evidence is the repository's unchanged standard local fresh gate, run `1796901497855466864`, at frozen contribution head `da17d1ab922da4ea7aeef3fd003013a43df8fc7b`. The three implementation sources and audit are byte-identical to their final revision at `e726fc385c0c24426f346e257aae10098350458e`.
 
-The audit checks three actual implementation origins, all private/generated declarations, 16 required exported heads (14 kernel theorems and two definitions), both expanded contract definitions, and recursive axiom dependencies restricted to `propext`, `Classical.choice`, and `Quot.sound`. Complete elaborated types are emitted for independent original-contract review. The one-action manifest includes every implementation and audit root.
+The one-action contribution manifest selects exactly those four roots. `tools/lean/local_ci.py ... build --fresh --jobs 1 --memory-mib 2048` exited 0 with Lean 4.36.0 and warnings treated as errors. All four fresh compiler records passed with stable source and import inputs, and the inherited-input receipt records no borrowed nonowned project output. Native Lake validated the current package recipes before compilation. Independent provenance review matched all 1,462 imported package-module recipes and all 10,234 imported output artifacts to the authenticated donor; a second native admission into the private cache preserved those exact bytes.
 
-The source review by the primary agent is independent of every implementation author; the additional review clearly distinguishes the second reviewer's authorship of the Local module. Source review and diagnostic compilation do not replace fresh executable evidence.
+The exhaustive audit covers all 21 declarations from the three actual implementation origins, including private and generated declarations. It enforces 16 required public heads (14 kernel theorems and two definitions), emits their complete elaborated types, expands both contract definitions, and recursively permits only `propext`, `Classical.choice`, and `Quot.sound`. The complete fresh audit log has SHA-256 `1698a8df7b0e6353b2d209294f453fdb36cc48a41ed2a58659390d39b7185f96`.
+
+Independent review by `build_cache` verified the standard invocation, exact source/compiler/configuration identities, all four strict compiler records, all 24 fresh output artifacts, inherited-input receipt, and complete audit. Its verification receipt has SHA-256 `fe38f3d56003b69d461e2c0b230228393a4e0ce604b94ad9f73ead2cfccd16d9`. `claim_audit` independently reviewed the verifier and complete evidence packet. The accepted complete packet has SHA-256 `7fe830e6838363a90a201367594afbfc1e02a48a1cae7608e5ecfcda6fca9650`.
+
+The compiler's status remains `strict-roots-passed-review-required`; the separate final original-contract acceptance supplies the mathematical decision after those reviews. The primary source reviewer is independent of every implementation author, and the additional source review identifies its author's contribution to the Local module. Earlier direct diagnostics remain supplementary evidence. The repository-authorized standard local fresh gate is the accepted executable route for this contribution. Hosted workflow results are recorded separately.
