@@ -77,8 +77,8 @@ theorem exists_compact_readout_domain
     ∃ K : Set (X × E), IsCompact K ∧
       K ⊆ {p | Injective (fiberDerivative R p)} ∧
       MapsTo (fun z : Point ↦ (χ z, ξ z)) closedStrip K := by
-  letI : ProperSpace E := FiniteDimensional.proper ℝ E
-  letI : ProperSpace (X × (Point →L[ℝ] X)) :=
+  let _ : ProperSpace E := FiniteDimensional.proper ℝ E
+  let _ : ProperSpace (X × (Point →L[ℝ] X)) :=
     FiniteDimensional.proper ℝ (X × (Point →L[ℝ] X))
   let Kχ := Prod.fst '' closure (range background)
   let Kξ := closedBall (0 : E) ‖ξ‖
@@ -116,6 +116,7 @@ theorem fderivWithin_readout_coordinate
   have hξD := (hξ.differentiableOn (by simp) z hz).hasFDerivWithinAt
   have hD := (((hR.differentiable (by simp) (q z)).hasFDerivAt.comp_hasFDerivWithinAt
     z (hχD.prodMk hξD)).fderivWithin (uniqueDiffOn_closedStrip z hz))
+  change fderivWithin ℝ (fun w ↦ R (χ w, ξ w)) closedStrip z = _ at hD
   rw [hD]
   apply ContinuousLinearMap.ext
   intro a
@@ -221,8 +222,12 @@ theorem readout_frameChange_memLp
       {p | Injective (fiberDerivative R' p)} :=
     contDiffOn_cobordismFixedBoundary_smoothLeftInverse.comp
       (contDiff_readout_fiberDerivative hR').contDiffOn (fun _ hp ↦ hp)
+  have hSecond : ContDiffOn ℝ ∞ (Prod.snd : (X × E) × (Y × E) → Y × E) U :=
+    contDiff_snd.contDiffOn
+  have hSecondRange : MapsTo (Prod.snd : (X × E) × (Y × E) → Y × E) U
+      {p | Injective (fiberDerivative R' p)} := fun _ h ↦ h.2
   have hΦ : ContDiffOn ℝ ∞ Φ U :=
-    (hReader.comp contDiff_snd.contDiffOn (fun _ h ↦ h.2)).clm_comp
+    (hReader.comp hSecond hSecondRange).clm_comp
       (((contDiff_readout_fiberDerivative hR).comp contDiff_fst).contDiffOn)
   have hKU : K ×ˢ K' ⊆ U := fun _ h ↦ ⟨mem_univ _, hInj' h.2⟩
   obtain ⟨BV, hBV⟩ := (hK.prod hK').exists_bound_of_continuousOn (hΦ.continuousOn.mono hKU)
