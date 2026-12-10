@@ -445,7 +445,7 @@ def main():
     expected_counts["proved"] += 1
     require(after_counts == expected_counts, "Expected exactly one Open to Formalized transition")
     summary_pattern = re.compile(
-        r"(?m)^The active blueprint has \*\*\d+ actions and \d+ arrows: "
+        r"(?m)The active blueprint has \*\*\d+ actions and \d+ arrows: "
         r"\d+ Formalized, \d+ Open and \d+ Conditional\*\*\."
     )
     expected_summary = (

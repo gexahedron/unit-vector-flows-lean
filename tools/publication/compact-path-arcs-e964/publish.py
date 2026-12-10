@@ -17,7 +17,7 @@ TOOLS_BRANCH = "codex/compact-path-arcs-metadata-publisher-e964"
 TARGET_BRANCH = "codex/compact-path-arcs-metadata-e964"
 PREFIX = "tools/publication/compact-path-arcs-e964/"
 WORKFLOW = ".github/workflows/compact-path-arcs-metadata-publisher-e964.yml"
-BASE = "5407699b889da9a8896fc87f6ba8559024d188ba"
+BASE = "78f47b754af8f87da39580352c33484ac6a20f7e"
 EVIDENCE = "ed18074cd2e3a05989641c40ef531eb3f5d6cae3"
 INDEX = "blueprint/index.html"
 CORE = {
@@ -33,10 +33,10 @@ EVIDENCE_SOURCE_MAP = {
 }
 PINNED = {
     "compact-path-arcs-accepted-update.json": "0906ea1d5c6b58d684c2414f86004eac8477157bf392457b904ad28e150d36a9",
-    "compact-path-arcs-metadata-assembly-spec.json": "f6f4088d0d1f2a8ffac3f432e2cea8ad764e59f679acc05dab08e1810c04d26f",
+    "compact-path-arcs-metadata-assembly-spec.json": "53a83541a0398bc57563b4b7f9e7799b02523a43e5a1a49b40a9f30dc8f092d5",
     "update-compact-path-arcs-metadata.py": "1f0a45079d4dca8392c501aea385bada63d46007a48ff057ed49aa89928cec0a",
-    "prepare-compact-path-arcs-ancillary.py": "d7db8a49ab6d38700d1e2c2d8e1a3979ce9eeba931ba70ba427743ce151417d9",
-    "review-compact-path-arcs-integration.py": "47ae77cfd5ff1bdea057a47aa1206438e43ce5bbac137286cc1007f37ef0820b",
+    "prepare-compact-path-arcs-ancillary.py": "3371eba85f6aa78a7691a8a8bf89d5f57ce6299b8e849c3dcacbec68b91ae13f",
+    "review-compact-path-arcs-integration.py": "bb4f995cd7b66d6971dced2a730abbd99a886b70e7881b1dd684101ef16de621",
 }
 BUILDER_SHA = "fc093a10268a451ec0e5d98912535f4ea27e91b7c8b273bc45603151d57d8eb3"
 

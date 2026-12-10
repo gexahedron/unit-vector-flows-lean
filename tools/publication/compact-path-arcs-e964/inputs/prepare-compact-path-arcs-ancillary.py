@@ -16,7 +16,7 @@ from pathlib import Path
 import re
 import subprocess
 
-SPEC_SHA = "f6f4088d0d1f2a8ffac3f432e2cea8ad764e59f679acc05dab08e1810c04d26f"
+SPEC_SHA = "53a83541a0398bc57563b4b7f9e7799b02523a43e5a1a49b40a9f30dc8f092d5"
 ACCEPTED_SHA = "0906ea1d5c6b58d684c2414f86004eac8477157bf392457b904ad28e150d36a9"
 
 def require(value, message):

@@ -5,7 +5,7 @@ publication from immutable inputs. It does not execute Lean, merge a branch,
 change proof sources or controllers, or substitute another acceptance gate.
 
 The immutable candidate base is the reviewed publication base
-`5407699b889da9a8896fc87f6ba8559024d188ba`; owned evidence overlays come only
+`78f47b754af8f87da39580352c33484ac6a20f7e`; owned evidence overlays come only
 from `ed18074cd2e3a05989641c40ef531eb3f5d6cae3`. The standard-archive parts
 are explicitly sealed owned Git blobs, so no unrelated repository archives
 need to be materialized. The optional larger donor packet is not republished:
