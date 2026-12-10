@@ -86,7 +86,7 @@ record, and the same `S.correctionAt` appears in the final output. -/
 theorem exists_common_physicalPhase_continuity [Finite ι]
     {ordinary : ∀ i, StripData (form i)} {L₀ L₁ : ∀ i, Set (M i)}
     {x y : ∀ i, HamiltonianChord (ordinary i) (L₀ i) (L₁ i)}
-    {u : ∀ i, Strip (ordinary i) (x i) (y i)} {shift : ∀ i, ℝ → ℝ}
+    {u : ∀ i, Strip (ordinary i) (x i) (y i)} {shift : ∀ _i, ℝ → ℝ}
     (F : ∀ i, OriginalPhysicalPhaseSlice (u i)
       (fun R : Ici (T i).start ↦ ((T i).frames R.val R.property).tube) (shift i) hδ)
     {physicalInverse : ∀ i, FramedSliceInverse (T i) (physicalPhaseExtension (F i))}
