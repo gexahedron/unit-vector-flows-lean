@@ -1,0 +1,13 @@
+# Independent binding review for the actual 43-root producer
+
+**Source and provider-metadata binding accepted; compiler acceptance remains pending.** This review binds controls `91c5b948d794b1d71ea0d5146307c49cc672a083` against the previously reviewed pair at `6f97ec866c2f60ad5702f5c624acaefc887eab39`.
+
+The complete tree comparison contains eight changed files. Both implementation changes are narrow: the receiver's one literal branch constraint becomes `codex/23c584-parameter-fredholm-validation43`, and the publisher's two receiver blob/SHA constants identify those exact receiver bytes. Reversing those three substitutions restores both entire prior algorithms. Scope, all tests, expected head inventory, complete audit parsing, fresh-output provenance, artifact authentication, archive retention, acceptance-review binding and publication restrictions remain unchanged.
+
+The disabled receiver request binds proof `f66bbe0ce2429ab27d00c86a27c86a46d8e9bf97`. All 50 source/configuration/controller/manifest pins were checked against its exact tree. Only the three previously reviewed RawEnds, Operator and Tail pins differ from the earlier request. The workflow at `b840f36733124be6922bb7cea66633dd97d23662` is exactly a single-parent child of f66, with the dedicated workflow file as its sole tree change. Its blob `a1babab93fb00a8f6dcefed988ea8a1ee4bdecad` matches the request, and all 50 proof pins are unchanged in the compiled checkout.
+
+I independently read GitHub's run, exact attempt and attempt-job list. They agree on run **48601700300**, attempt **1**, job **149349825266**, workflow **448439328**, the literal validation43 branch, the b840 head, repository and head repository `gexahedron/unit-vector-flows-lean`, and event `push`. The unique job is named `lean`. At review time the provider was **in progress**, with no conclusion. This is a metadata binding, not successful compiler evidence.
+
+The publisher's immutable receiver reference at `76fe2012a4c66fbfe8669d3dac0d07891915e1fc` was independently resolved to blob `b149c9ab844568d721953d584bf94a93e91d4f4d`, SHA-256 `2ab38b8fd89c7607b6220e8f668043d2735bd52d8f39296e2412c798afb519d2`. Publisher blob `f71611ca9f283f12ad33903321df4057058825c1` has SHA-256 `7924913411263607156a1dfaa13099257068301e21425b12b724102c138dae0b`.
+
+Both requests remain disabled. Artifact IDs/digests, checkpoint/runtime paths and publication pins remain unbound; the initial receiver result still reports not run and acceptance pending. No runtime tests, workflow trigger, receiver or publisher execution took place in this review. A passing exact producer and separately reviewed filled request with complete authenticated output remain required. The action stays Open.
