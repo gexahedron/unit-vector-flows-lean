@@ -1,6 +1,7 @@
 module
 
 public import JainFirst.Unconditional.RelativeIdentityRegularity.ReferenceAdoption
+public import JainFirst.Unconditional.RelativeContinuationFredholm.MovingSelected
 public import JainFirst.Unconditional.RelativeIdentityRegularity.CertifiedMovingIdentity
 public import JainFirst.Pairwise.NativeRelativeContinuationSectionMovingAttachment
 public import JainFirst.Pairwise.NativeRelativeContinuationSectionMovingReferenceSelected
@@ -18,6 +19,9 @@ prescribed-reference producer. At nonzero neck it uses the generic producer.
 
 The selected-attachment module exports this actual choice at each native
 centre. The identity derivative belongs to that same retained local section.
+Both branches now retain Fredholmness of that literal state derivative:
+the zero branch uses its original cylindrical certificate and the generic
+branch uses the actual relative Fredholm construction on one shared reference.
 -/
 
 @[expose] public noncomputable section
@@ -86,6 +90,22 @@ local notation "Model" => (ModelWithCorners.prod
     (sphereProductModel RD))
 local notation "Fibre" => ((ℂ × (R² × R²)) × (RD → R²))
 local notation "TargetLp" => StripLp (E := Fibre) 4
+local notation "Feature" => ReferenceFeature RD
+local notation "Jet" => ReferenceJet RD
+
+-- These are the original finite product structures of the retained readout.
+private local instance identityFredholmFeatureNormedSpace : NormedSpace ℝ Feature := by
+  unfold ReferenceFeature CobordismFixedBoundaryFeatures
+  infer_instance
+private local instance identityFredholmDerivativeNormedSpace :
+    NormedSpace ℝ (Point →L[ℝ] Feature) := by
+  let _ : SMulCommClass ℝ ℝ Feature := smulCommClass_self ℝ Feature
+  exact ContinuousLinearMap.toNormedSpace
+private local instance identityFredholmJetNormedSpace : NormedSpace ℝ Jet := Prod.normedSpace
+private local instance identityFredholmJetFinite : FiniteDimensional ℝ Jet := by
+  let _ : FiniteDimensional ℝ (Point →L[ℝ] Feature) := ContinuousLinearMap.finiteDimensional
+  exact Module.Finite.prod
+
 local notation "hRef" => Native.Slice.Block.productStructure_compatible (Dart E)
 local notation "Up" => manuscriptUpper hR edge
 local notation "hUp" => manuscriptUpper_compatible hR edge
@@ -176,31 +196,43 @@ structure NativeSectionChosen (δ : ℝ) where
           (relativeMovingTube WB forward reference.tube p₀.1 q.1).continuationZerothResidualInFrame
             (translatedData Kplus.family Kminus.family bplus bminus q.1 q.2) z ξ = 0)
 
-/-- The nonzero branch retains the complete original generic producer. -/
+  /-- The literal state derivative of this same section is Fredholm. -/
+  stateFredholm : stateDerivative.IsFredholm
+
+/-- The nonzero branch retains the complete native section on the same
+reference supplied by the actual Fredholm construction. The prescribed-reference
+producer may select its own finite presentation, but its displayed state formula
+identifies its operator with the Fredholm operator on this identical completion. -/
 theorem genericChosen {δ : ℝ} (hδ : 0 ≤ δ)
     (outgoing : EdgeMemberSpectralRateWeight hQ W s
       (contDiff_cylindricalTestProfile (WB).H ((WB).C + 1)) δ)
     (incoming : EdgeMemberSpectralRateWeight hQ W s
       (contDiff_cylindricalTestProfile (WB).H (-(WB).C - 2)) δ) :
     Nonempty (NativeSectionChosen hQ W s p b Kplus Kminus bplus bminus p₀ u δ) := by
-  have hlo (c : ChordInterval) :
-      range (lowerEmbedding G φ edge P₀ (profile_smooth WB forward 0 chordStart)) =
-        cobordismFixedBoundaryLower (profile WB forward 0 c) K₀ := by
-    rw [lowerEmbedding_range]
-    have hp : profile WB forward 0 chordStart = profile WB forward 0 c := by
-      simp only [profile,compactClock_zero]
-    rw [hp,originalMovedLower]
-  have hEnd := movingRelativeContinuation_fullEndJets_of_retainedRates hQ W s p b
-    outgoing incoming Kplus Kminus bplus bminus p₀.1 p₀.2 u
+  obtain ⟨C,Gcoef,Fcoef,hG,hF,hGn,hFn,_,_,_,hFred,_⟩ :=
+    JainFirst.Unconditional.RelativeContinuationFredholm.exists_retainedMovingRelativeSection_fredholm
+      hQ W s p b Kplus Kminus bplus bminus p₀ u outgoing incoming
   have hform : (NativeCylindricalEdgeFirst.edgeForm RD).IsNondegenerate :=
     (SmoothTwoForm.IsSymplectic.prod cylindricalTraceAmbientForm_isSymplectic
       (sphereProductForm_isSymplectic RD)).isNondegenerate
-  obtain ⟨C,Ψ,L,B,hProperties⟩ :=
-    exists_movingRelative_nativeContinuationSection WB forward hform
+  obtain ⟨Ψ,L,B,hProperties⟩ :=
+    movingRelative_nativeContinuationSection_at_reference WB forward hform
       Kplus.family Kminus.family bplus bminus p₀
       (lowerEmbedding G φ edge P₀ (profile_smooth WB forward 0 chordStart))
-      (upperEmbedding edge hR s) K₀ hlo u hδ hEnd
-  exact ⟨⟨C,Ψ,L,B,hProperties⟩⟩
+      (upperEmbedding edge hR s) K₀ u C
+  let L₀ := C.tube.spatialLinearization C.background C.backgroundDomain
+    C.backgroundDomain_open (fun x ↦ Gcoef (p₀,x)) (fun x ↦ Fcoef (p₀,x))
+    (contDiffOn_coeff_freeze p₀ hG) (contDiffOn_coeff_freeze p₀ hF)
+  have hNative := moving_stateDerivative_native WB forward Kplus.family Kminus.family
+    bplus bminus C.tube p₀ u C.map_zero C.background C.backgroundDomain
+    C.backgroundDomain_open Gcoef Fcoef hG hF C.background_mem hGn hFn
+  have hSame : L = L₀ := by
+    apply ContinuousLinearMap.ext
+    intro x
+    apply Lp.ext
+    exact (hProperties.2.2.2.2.1 x).trans (hNative x).symm
+  have hFredholm : L.IsFredholm := hSame.symm ▸ hFred
+  exact ⟨⟨C,Ψ,L,B,hProperties,hFredholm⟩⟩
 
 /-- Retag only equal boundary carriers. The complete chord map is literal. -/
 def zeroNeckChord
@@ -285,7 +317,7 @@ theorem zeroChosen
   let T₀ := (CrossBlock.family RD jLo jHi hRangeLo hRangeHi sel v).tube
   let hLo := CrossBlock.lower_mem_range RD jLo hRangeLo v
   let hHi := CrossBlock.upper_mem_range RD jHi hRangeHi v
-  obtain ⟨C,_hCertificate,hOnto⟩ := hReg.2.2 v
+  obtain ⟨C,hCertificate,hOnto⟩ := hReg.2.2 v
   obtain ⟨Q⟩ := exists_certifiedIdentityReference C
   have hjLo (t : ChordInterval) :
       range jLo = cobordismFixedBoundaryLower (profile WB forward 0 t) K₀ := by
@@ -315,6 +347,7 @@ theorem zeroChosen
     stateDerivative := L
     parameterDerivative := B
     properties := ⟨hSmooth,hZero,hSlice,hJoint,hState,hParam,hCore,hCoreZero,hWeak⟩
+    stateFredholm := hL.symm ▸ hCertificate.fredholm
   },?_⟩
   change Surjective L
   rw [hL]
