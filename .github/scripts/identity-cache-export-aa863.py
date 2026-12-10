@@ -18,12 +18,12 @@ import zipfile
 
 REPOSITORY = "gexahedron/unit-vector-flows-lean"
 BRANCH = "codex/identity-cache-transport-20261210-aa863"
-SOURCE = "99ae00ecf6872b896f9d9d12d65937608ecb4f66"
-DONOR_RUN = 48301018681
-DONOR_ARTIFACT = 16283546905
-DONOR_SOURCE = "3ae9a153e7916263794355a749c7c9dd4882bdee"
-DONOR_BYTES = 2193722523
-DONOR_SHA = "c1736eef673af60c8a1babd8852e276e368ec4ba396bad16aa63f722d0212c2b"
+SOURCE = "05a9f6cc5567cedc657d198e3fe5fbe8c3b1aaee"
+DONOR_RUN = 48169698680
+DONOR_ARTIFACT = 16223281123
+DONOR_SOURCE = "8dff0128950400292d98f16e584be93e058ac31e"
+DONOR_BYTES = 3599096777
+DONOR_SHA = "c2d351c71d4fe6482ae076447b46f9e58688d7022c5d13c359dcbd321bcb581f"
 COMPILER = "db7f559d05795e7af52e42bc966c90240a39dcb9712161c54c97afa546e20c00"
 ABI = "46bc52e7df9951794fac271d46a5013a"
 CONFIG = {
@@ -33,7 +33,41 @@ CONFIG = {
     "tools/lean/ci.py": "8acf5bb0d143e712ac10061b4020c562c4ace0e749f4c41df753af29580335be",
     "tools/lean/local_ci.py": "860f0aad1ddbd02554b12c5e6e2a49aa8452995cf1857aec63a7f77666a2ab28",
 }
-ROOTS = ["JainFirst.Pairwise.HamiltonianImageContinuationWeightedChain"]
+ROOTS = [
+    "JainFirst.Floer.ContinuationCore",
+    "JainFirst.Floer.StripDomain",
+    "JainFirst.Floer.V4.PairExistence.CompactFiberDerivative",
+    "JainFirst.Floer.V4.PairExistence.SpatialSphereNormalization",
+    "JainFirst.Floer.V4.PairExistence.SpatialStripNonlinearSection",
+    "JainFirst.Floer.V4.PairExistence.SpatialStripSectionChart",
+    "JainFirst.Floer.V4.PairExistence.SpatialStripTube",
+    "JainFirst.Floer.V4.PairExistence.StationarySphereFrameNorm",
+    "JainFirst.Native.BlockF2TraceBound",
+    "JainFirst.Native.StripAnalysis.RelativeNativeStateRegularity",
+    "JainFirst.NativeInterface.Sobolev",
+    "JainFirst.NativeInterface.V2.StripSectionChartRelative",
+    "JainFirst.NativeInterface.V2.Strips",
+    "JainFirst.Pairwise.CobordismFixedBoundaryActualChart",
+    "JainFirst.Pairwise.CobordismFixedBoundaryAmbientFrame",
+    "JainFirst.Pairwise.CobordismFixedBoundaryFullAmbientNorm",
+    "JainFirst.Pairwise.CobordismFixedBoundaryNativeSectionData",
+    "JainFirst.Pairwise.CobordismFixedBoundaryNativeSectionDerivative",
+    "JainFirst.Pairwise.CobordismFixedBoundaryOriginalSideTangents",
+    "JainFirst.Pairwise.CobordismFixedBoundaryParameterizedStateReadout",
+    "JainFirst.Pairwise.CobordismFixedBoundaryVerticalFrameBounds",
+    "JainFirst.Pairwise.HamiltonianImageContinuationWeightedChain",
+    "JainFirst.Pairwise.NativeCylindricalAdmissibleFamily",
+    "JainFirst.Pairwise.NativeCylindricalSelectedAllStripRegularity",
+    "JainFirst.Pairwise.NativeRelativeContinuationSectionCompactCoefficients",
+    "JainFirst.Pairwise.NativeRelativeContinuationSectionCompactReadout",
+    "JainFirst.Pairwise.NativeRelativeContinuationSectionGaugeLocal",
+    "JainFirst.Pairwise.NativeRelativeContinuationSectionMoving",
+    "JainFirst.Pairwise.NativeRelativeContinuationSectionMovingReadout",
+    "JainFirst.Pairwise.NativeRelativeContinuationSectionMovingTube",
+    "JainFirst.Unconditional.ContinuationBreakingIndex.NativeRadius",
+    "JainFirst.Unconditional.CrossBlock.Interface",
+    "TauCeti.Geometry.Symplectic.Manifold.AlmostComplex.Family"
+]
 GIB = 1024**3
 PART_LIMIT = 48 * 1024**2
 MAX_PARTS = 144

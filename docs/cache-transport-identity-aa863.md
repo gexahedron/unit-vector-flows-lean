@@ -1,45 +1,23 @@
-# Identity regularity cache transport (aa863)
+# Identity native cache recovery — verification helper only
 
-This draft helper PR must never be merged. It changes no mathematical sources,
-blueprint records, common build drivers, peer branches, or existing workflows.
-Its sole purpose is to transfer already compiled dependencies to the isolated
-identity-regularity workspace while direct multi-gigabyte artifact download is
-unavailable through the connected artifact API.
+This branch belongs to the identity-face regularity work in claim #204 and proof PR #205. Never merge helper PR #206. The helper changes no mathematical source and does not close an action.
 
-The exporter authenticates successful main run `48301018681`, its exact artifact
-`16283546905`, the outer ZIP and inner checkpoint, the original checkpoint
-producer, official Lean 4.36.0 compiler, Linux x86-64 ABI, and configuration hashes.
-The unchanged common `local_ci.py restore` checks the complete checkpoint before
-native Lake uses it. No token is stored in the repository or exported artifacts.
+## Current source and scope
 
-At source `99ae00ecf6872b896f9d9d12d65937608ecb4f66`, native Lake probes the
-existing HamiltonianImageContinuationWeightedChain dependency root with `--no-build`. A missing cache entry is
-reported; project source is never compiled by this helper. Only exact donor
-mappings and complete output tuples identified by the resulting native traces
-are transported. Every selected byte is rechecked against the donor inventory.
+Revision 5 pins proof commit `05a9f6cc5567cedc657d198e3fe5fbe8c3b1aaee`, with nineteen implementation modules, Audit, 105 required public heads and 23 expanded contract definitions. Every owned source Git blob and the contribution manifest are checked. The guarded boundary comprises 33 non-owned parents, including the explicit TauCeti Family import used by the identity complex-structure formula.
 
-Output chunks are bounded below 50 MiB, and total native bytes below 6.5 GiB.
-When space is exhausted, complete project/TauCeti mappings take priority and
-omitted mappings are recorded. Native compiler recipe validation still governs
-whether a later consumer can use an entry. Current source, inherited input
-lineage, fresh implementation/audit compilation, and independent mathematical
-review remain mandatory. A successful transport job makes no proof-acceptance
-or blueprint-status claim.
+## Larger authenticated donor
 
-The metadata artifact preserves the original donor marker, authenticated donor
-receipt, current source hashes, admitted and omitted mappings, native probe log,
-and every part checksum. Consumers must authenticate the helper run and artifact
-metadata, verify the exported checksums and safe member paths, and restore the
-result through the common build/cache tooling. Partial transport must not be
-reported as a complete dependency baseline.
+The helper pins successful main push run `48169698680`, source `8dff0128950400292d98f16e584be93e058ac31e`, checkpoint artifact `16223281123`. The exact outer ZIP is 3,599,096,777 bytes with SHA-256 `c2d351c71d4fe6482ae076447b46f9e58688d7022c5d13c359dcbd321bcb581f`. It authenticates the run, artifact, outer ZIP, inner checkpoint, marker producer, compiler/platform/configuration, complete native output mappings and selected file hashes before export. The unchanged common restorer admits the donor as cache/progress only.
 
-Revision 2 narrows transport to the 449-project-module smallest dependency.
-The unique aa863 concurrency group may cancel its own superseded helper run;
-it never selects or cancels another agent's workflow run. Direct public transport
-of this donor has independently matched its recorded GitHub ZIP SHA256.
+Native Lake probes all 33 parent targets with `--no-build`. The exporter includes complete current native output tuples identified by exact Lake trace input hashes and matching donor mappings. Current source hashes and omitted entries are recorded. The export is bounded to 6.5 GiB and at most 144 chunks, each under 50 MiB. Project and TauCeti mappings have priority within the cap. A missing target or omitted mapping is not a successful full baseline.
 
-## Guarded exact-source compiler fallback
+## Compiler gate
 
-Revision 4 checks out proof PR #205 at the exact immutable commit `99ae00ecf6872b896f9d9d12d65937608ecb4f66`. A separate helper verifies all twenty owned source Git blobs, the nineteen-root contribution manifest plus exhaustive Audit, and their explicit import boundary. It uses native Lake `--no-build --wfail` to restore and verify every non-owned imported parent before invoking the unchanged `tools/lean/local_ci.py` driver. If the full boundary is available, the common driver performs `build --fresh` for all nineteen implementation roots and Audit. If only the three IdentityNative parents are cache-satisfied, it permits only IdentityNative incremental compiler feedback. If neither cache guard succeeds, no owned source compilation starts. It does not cold-build an absent project dependency.
+A complete successful native no-build parent probe permits the unchanged `tools/lean/local_ci.py` contribution build with `--fresh` for all twenty owned modules. If the full boundary is incomplete, a separately successful probe of IdentityNative's four parents permits only incremental IdentityNative feedback. If neither succeeds, no theorem source compiles. The helper never starts a cold project dependency build.
 
-The distinct proof-evidence artifact records the exact source, configuration, commands, cache probes, compiler receipts and complete logs. Partial incremental feedback is never full-action acceptance. A complete fresh compiler result still requires independent audit and mathematical review. Cache artifacts upload even if a guarded compiler check fails, and a final workflow step exposes that compiler failure. This helper remains verification-only and must never merge.
+Compiler evidence and cache transport are separate artifacts. Failed compiler diagnostics are preserved before the workflow exposes the failure. No partial result grants full-action acceptance; complete fresh results still require independent axiom-audit and mathematical review.
+
+## Recovery progress
+
+The local executor recovered and a separate isolated worktree admitted the authenticated PR205 checkpoint from run `48446874863` (artifact `16356026302`, outer SHA-256 `34d34b709b67ec9efbc80fc9cba1b0c72be300307438dafd87c67a4f917e553d`). Native no-build checks qualified IdentityNative and SameTube. Root then compiled both with warnings treated as errors and saved the two exact compiler receipts in proof PR205. The full 33-parent boundary remained incomplete. The larger public donor transport subsequently encountered HTTP500 service errors, motivating this authenticated hosted fallback. These observations do not claim a complete fresh audit or action closure.

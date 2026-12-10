@@ -11,7 +11,7 @@ import subprocess
 import sys
 import time
 
-SOURCE = "99ae00ecf6872b896f9d9d12d65937608ecb4f66"
+SOURCE = "05a9f6cc5567cedc657d198e3fe5fbe8c3b1aaee"
 REPOSITORY = "gexahedron/unit-vector-flows-lean"
 BRANCH = "codex/identity-cache-transport-20261210-aa863"
 ABI = "46bc52e7df9951794fac271d46a5013a"
@@ -92,7 +92,8 @@ IMPORTS = {
     "JainFirst.Unconditional.RelativeIdentityRegularity.IdentityNative": [
         "JainFirst.Floer.ContinuationCore",
         "JainFirst.NativeInterface.V2.Strips",
-        "JainFirst.Pairwise.HamiltonianImageContinuationWeightedChain"
+        "JainFirst.Pairwise.HamiltonianImageContinuationWeightedChain",
+        "TauCeti.Geometry.Symplectic.Manifold.AlmostComplex.Family"
     ],
     "JainFirst.Unconditional.RelativeIdentityRegularity.IdentityNormalization": [
         "JainFirst.Floer.V4.PairExistence.SpatialSphereNormalization",
@@ -174,7 +175,7 @@ SOURCE_BLOBS = {
     "JainFirst.Unconditional.RelativeIdentityRegularity.IdentityCoefficientFeatures": "2b854f4c4288baa6740a262017a8aaa8401e7a3b",
     "JainFirst.Unconditional.RelativeIdentityRegularity.IdentityCoefficients": "44f819193bdb88b6e6a582d115ebbcc43f9a4f2e",
     "JainFirst.Unconditional.RelativeIdentityRegularity.IdentityConstruction": "15a456d2c7062c952d370dcddf53c4045f4bdc16",
-    "JainFirst.Unconditional.RelativeIdentityRegularity.IdentityNative": "99a8e074bde8c9d090bee5c825e4c73a85d40f55",
+    "JainFirst.Unconditional.RelativeIdentityRegularity.IdentityNative": "683ec7cbc43e4a40611d1913e079c52e83ee4e31",
     "JainFirst.Unconditional.RelativeIdentityRegularity.IdentityNormalization": "0264d58525c9b87403e098f929da28ae83d539b1",
     "JainFirst.Unconditional.RelativeIdentityRegularity.LevelConstructedIdentity": "b9c743a13d1100cd8ca22317b623ee4c26a9d376",
     "JainFirst.Unconditional.RelativeIdentityRegularity.MovingIdentity": "f820e4a59c42a8045fbf1a9524fd11abb77e88d4",
@@ -185,8 +186,8 @@ SOURCE_BLOBS = {
     "JainFirst.Unconditional.RelativeIdentityRegularity.RetainedConstructedIdentity": "01039dcb5cae78d6d40afb7c426cdae882be5d5b",
     "JainFirst.Unconditional.RelativeIdentityRegularity.RetainedIdentity": "3ee1bfa318aa4e2e1de6a27142d30b221675f6dd",
     "JainFirst.Unconditional.RelativeIdentityRegularity.RetainedSelection": "cfebff8d59e1fb780ef2239778db30c1a61b73ca",
-    "JainFirst.Unconditional.RelativeIdentityRegularity.SameTube": "39a8a57eaca74eda88f51745d5b8423d89460982",
-    "JainFirst.Unconditional.RelativeIdentityRegularity.Audit": "59283c7ed40403e1cde5035c37908ad468973a60"
+    "JainFirst.Unconditional.RelativeIdentityRegularity.SameTube": "5e6b0e47dd3321a08edfb9c14aa76660ddba8b23",
+    "JainFirst.Unconditional.RelativeIdentityRegularity.Audit": "a7eedfff52294fdb80153e7017c61a93f84c87b4"
 }
 IDENTITY = "JainFirst.Unconditional.RelativeIdentityRegularity.IdentityNative"
 
@@ -250,7 +251,9 @@ def main():
             declared = set(re.findall(r"(?m)^(?:public )?import (?:all )?([A-Za-z0-9_'.]+)\s*$",
                                       path.read_text()))
             require(declared == set(IMPORTS[module]), "Owned import boundary changed: " + module)
-            require(all(name.startswith("JainFirst.") or name == "Lean" for name in declared),
+            require(all(name.startswith("JainFirst.") or name == "Lean" or
+                        name == "TauCeti.Geometry.Symplectic.Manifold.AlmostComplex.Family"
+                        for name in declared),
                     "Unexpected external import requires an explicit cache guard")
             source_hashes[module] = sha(path)
         sys.path.insert(0, str(source / "tools/lean"))
