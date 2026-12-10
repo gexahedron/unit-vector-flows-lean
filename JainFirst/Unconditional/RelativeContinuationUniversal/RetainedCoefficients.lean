@@ -93,7 +93,7 @@ local notation "TargetLp" => StripLp (E := Fibre) 4
 
 -- Specialize the supplier's canonical finite-jet structures to the retained
 -- dart type before the coefficient packet elaborates its concrete product.
-private local instance retainedConsumerReferenceJetNormedSpace :
+public local instance retainedConsumerReferenceJetNormedSpace :
     NormedSpace ℝ (ReferenceJet (RemainingDart edge)) := by
   let _ : NormedSpace ℝ (ReferenceFeature (RemainingDart edge)) := by
     unfold ReferenceFeature CobordismFixedBoundaryFeatures
@@ -106,11 +106,11 @@ private local instance retainedConsumerReferenceJetNormedSpace :
     ContinuousLinearMap.toNormedSpace
   exact Prod.normedSpace
 
-private local instance retainedConsumerReferenceJetFibreNormedSpace :
+public local instance retainedConsumerReferenceJetFibreNormedSpace :
     NormedSpace ℝ (ReferenceJet (RemainingDart edge) × Fibre) :=
   Prod.normedSpace
 
-private local instance retainedConsumerCoefficientDomainNormedSpace :
+public local instance retainedConsumerCoefficientDomainNormedSpace :
     NormedSpace ℝ (Parameter × (ReferenceJet (RemainingDart edge) × Fibre)) :=
   Prod.normedSpace
 
