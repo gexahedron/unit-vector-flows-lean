@@ -68,7 +68,13 @@ local instance relativeProductionFeatureNormedSpace : NormedSpace ℝ Feature :=
 local instance relativeProductionDerivativeNormedSpace : NormedSpace ℝ (Point →L[ℝ] Feature) := by
   let _ : SMulCommClass ℝ ℝ Feature := smulCommClass_self ℝ Feature
   exact ContinuousLinearMap.toNormedSpace
+-- Keep the same canonical Module structures visible to the finite-dimensional
+-- instance targets, as at the one-end coefficient supplier.
+local instance relativeProductionDerivativeModule : Module ℝ (Point →L[ℝ] Feature) :=
+  (relativeProductionDerivativeNormedSpace (Index := Index)).toModule
 local instance relativeProductionJetNormedSpace : NormedSpace ℝ Jet := Prod.normedSpace
+local instance relativeProductionJetModule : Module ℝ Jet :=
+  (relativeProductionJetNormedSpace (Index := Index)).toModule
 local instance relativeProductionJetFinite : FiniteDimensional ℝ Jet := by
   let _ : FiniteDimensional ℝ (Point →L[ℝ] Feature) := ContinuousLinearMap.finiteDimensional
   exact Module.Finite.prod
