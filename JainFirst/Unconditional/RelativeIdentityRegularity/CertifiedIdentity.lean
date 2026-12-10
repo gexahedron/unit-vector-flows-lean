@@ -1,6 +1,6 @@
 module
 
-public import JainFirst.Unconditional.RelativeIdentityRegularity.RetainedSelection
+public import JainFirst.Unconditional.RelativeIdentityRegularity.CertifiedTransfer
 public import JainFirst.Unconditional.RelativeIdentityRegularity.SameTube
 public import JainFirst.Unconditional.ContinuationBreakingIndex.NativeRadius
 
@@ -26,7 +26,7 @@ open scoped BoundedContinuousFunction ContDiff ENNReal Manifold
 
 namespace JainFirst.Unconditional.RelativeIdentityRegularity
 
-open Floer Floer.V4 Analysis NativeInterface.V2 Pairwise
+open Floer Floer.V4 Analysis NativeInterface.V2 JainFirst.Pairwise
 
 set_option autoImplicit false
 set_option Elab.async false

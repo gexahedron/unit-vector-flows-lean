@@ -37,7 +37,7 @@ open scoped BoundedContinuousFunction ContDiff ENNReal Manifold
 
 namespace JainFirst.Unconditional.RelativeIdentityRegularity
 
-open Floer Floer.V4 Analysis NativeInterface.V2 Pairwise Native.StripAnalysis
+open Floer Floer.V4 Analysis NativeInterface.V2 JainFirst.Pairwise Native.StripAnalysis
 
 set_option autoImplicit false
 set_option Elab.async false

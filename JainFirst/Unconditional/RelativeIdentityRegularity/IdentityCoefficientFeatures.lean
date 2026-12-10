@@ -1,6 +1,6 @@
 module
 
-public import JainFirst.Pairwise.NativeRelativeContinuationSectionCompactCoefficients
+public import JainFirst.Pairwise.NativeSelectedContinuationSectionCoefficients
 import all JainFirst.Floer.V4.PairExistence.CompactFiberDerivative
 import all JainFirst.Native.BlockF2TraceBound
 

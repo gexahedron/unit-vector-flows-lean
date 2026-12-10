@@ -1,6 +1,7 @@
 module
 
 public import JainFirst.Unconditional.RelativeIdentityRegularity.LevelConstructedIdentity
+public import JainFirst.Unconditional.RelativeIdentityRegularity.RetainedSelection
 
 /-!
 # Constructed identity-face regularity for every retained native solution

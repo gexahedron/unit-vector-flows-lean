@@ -25,7 +25,7 @@ open scoped ContDiff ENNReal Manifold
 
 namespace JainFirst.Unconditional.RelativeIdentityRegularity.IdentityCoefficients
 
-open Floer Floer.V4 Pairwise
+open Floer Floer.V4 JainFirst.Pairwise
   Pairwise.NativeRelativeContinuationMoving.Readout
 
 set_option autoImplicit false

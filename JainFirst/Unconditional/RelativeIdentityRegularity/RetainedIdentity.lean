@@ -1,6 +1,7 @@
 module
 
 public import JainFirst.Unconditional.RelativeIdentityRegularity.CertifiedIdentity
+public import JainFirst.Unconditional.RelativeIdentityRegularity.RetainedSelection
 
 /-!
 # Identity-slice transfer on the same retained cylindrical packet

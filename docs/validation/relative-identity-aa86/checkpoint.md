@@ -190,3 +190,29 @@ IdentityNative, SameTube, ReferenceReadout and ReferenceRadius. Fifteen further
 implementation roots and the full fresh Audit remain unchecked. None of these
 incremental runs closes the original identity-face action or substitutes for
 the complete fresh-root/axiom/evidence/contract gates.
+
+## Bounded imports and merged local-section interface
+
+The ten pending ambiguous bare Pairwise openings are qualified.
+IdentityCoefficientFeatures now imports the direct owner of its generic
+finite-feature operations, NativeSelectedContinuationSectionCoefficients,
+without changing any declaration or proof. CertifiedIdentity now imports
+CertifiedTransfer directly; the two retained consumer modules import
+RetainedSelection explicitly. This preserves their full original selection
+scope while allowing the generic identity section to be checked separately.
+The source inventory records all changed bytes. These edits are not compiler
+acceptance; the four earlier incremental results remain the exact validated
+scope.
+
+PR #173 merged at d053b6bc5f4c52ee5e78bf4da752a9b1a8f34231. Independent
+review verified that both targeted moving-attachment modules and the active
+eleven-root manifest retain their previously reviewed bytes. All five
+modification hunks of the published complete adoption candidate still match
+the merged source exactly. No global homotopy-section or selected native
+atlas was added by that merge. The candidate remains uncompiled and unapplied;
+the original identity-face action stays Open.
+
+The local executor became unavailable during a bounded dependency transfer.
+No completed cache admission or proof receipt is inferred from that interrupted
+transfer. Previously committed source and compiler records are retained, and
+further validation must use an explicitly qualified dependency boundary.
