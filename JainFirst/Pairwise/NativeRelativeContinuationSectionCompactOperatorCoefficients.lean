@@ -42,14 +42,14 @@ local notation "Point" => ℝ × ℝ
 local notation "R²" => EuclideanSpace ℝ (Fin 2)
 local notation "ν" => (volume.restrict Floer.openStrip : Measure Point)
 
-private local instance compactOperatorStateNormedSpace (index : Type) [Fintype index]
+public local instance compactOperatorStateNormedSpace (index : Type) [Fintype index]
     (weight : ℝ) (boundaryPlanes : Bool → ℝ → Submodule ℝ (index → R²)) :
     NormedSpace ℝ (StripW1p weight boundaryPlanes 4) :=
   Submodule.normedSpace (𝕜 := ℝ) (R := ℝ) (StripW1p weight boundaryPlanes 4)
 
 -- Bind the canonical product and continuous-linear-map structures of the
 -- existing finite first jet. No additional structure or analytic input is assumed.
-private local instance compactOperatorJetNormedSpace
+public local instance compactOperatorJetNormedSpace
     (index : Type) [Fintype index] : NormedSpace ℝ (CompactReadoutJet index) := by
   let _ : NormedSpace ℝ (CompactReadoutFeature index) := by
     unfold CompactReadoutFeature CobordismFixedBoundaryFeatures
@@ -64,22 +64,22 @@ private local instance compactOperatorJetNormedSpace
 
 -- Expose the very same scalar structures directly for continuous-linear-map
 -- constructors, which synthesize Module before using NormedSpace.
-private local instance compactOperatorJetModule
+public local instance compactOperatorJetModule
     (index : Type) [Fintype index] : Module ℝ (CompactReadoutJet index) :=
   (compactOperatorJetNormedSpace index).toModule
 
-private local instance compactOperatorJetFibreNormedSpace
+public local instance compactOperatorJetFibreNormedSpace
     (index : Type) [Fintype index] :
     NormedSpace ℝ (CompactReadoutJet index × (index → R²)) :=
   Prod.normedSpace
 
-private local instance compactOperatorJetFibreModule
+public local instance compactOperatorJetFibreModule
     (index : Type) [Fintype index] :
     Module ℝ (CompactReadoutJet index × (index → R²)) :=
   (compactOperatorJetFibreNormedSpace index).toModule
 
 -- Use the standard operator norm on the same concrete inclusion space.
-private local instance compactOperatorInrNormedAddCommGroup
+public local instance compactOperatorInrNormedAddCommGroup
     (index : Type) [Fintype index] :
     NormedAddCommGroup
       ((index → R²) →L[ℝ] (CompactReadoutJet index × (index → R²))) :=
@@ -87,7 +87,7 @@ private local instance compactOperatorInrNormedAddCommGroup
     (𝕜 := ℝ) (𝕜₂ := ℝ) (E := index → R²)
     (F := CompactReadoutJet index × (index → R²)) (σ₁₂ := RingHom.id ℝ)
 
-private local instance compactOperatorInrNormedSpace
+public local instance compactOperatorInrNormedSpace
     (index : Type) [Fintype index] :
     NormedSpace ℝ
       ((index → R²) →L[ℝ] (CompactReadoutJet index × (index → R²))) := by

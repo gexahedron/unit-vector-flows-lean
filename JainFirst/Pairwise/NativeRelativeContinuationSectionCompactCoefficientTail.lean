@@ -43,7 +43,7 @@ local notation "ν" => (volume.restrict openStrip : Measure Point)
 
 -- Bind the canonical product and continuous-linear-map structures of the
 -- existing finite first jet. No additional structure or analytic input is assumed.
-private local instance compactTailJetNormedSpace
+public local instance compactTailJetNormedSpace
     (index : Type) [Fintype index] : NormedSpace ℝ (CompactReadoutJet index) := by
   let _ : NormedSpace ℝ (CompactReadoutFeature index) := by
     unfold CompactReadoutFeature CobordismFixedBoundaryFeatures
@@ -58,23 +58,23 @@ private local instance compactTailJetNormedSpace
 
 -- Expose the very same scalar structures directly for continuous-linear-map
 -- constructors, which synthesize Module before using NormedSpace.
-private local instance compactTailJetModule
+public local instance compactTailJetModule
     (index : Type) [Fintype index] : Module ℝ (CompactReadoutJet index) :=
   (compactTailJetNormedSpace index).toModule
 
-private local instance compactTailJetFibreNormedSpace
+public local instance compactTailJetFibreNormedSpace
     (index : Type) [Fintype index] :
     NormedSpace ℝ (CompactReadoutJet index × (index → R²)) :=
   Prod.normedSpace
 
-private local instance compactTailJetFibreModule
+public local instance compactTailJetFibreModule
     (index : Type) [Fintype index] :
     Module ℝ (CompactReadoutJet index × (index → R²)) :=
   (compactTailJetFibreNormedSpace index).toModule
 
 -- Bind the canonical operator-norm structure required by the same fibre
 -- inclusion used in both readout derivatives below.
-private local instance compactTailInrNormedAddCommGroup
+public local instance compactTailInrNormedAddCommGroup
     (index : Type) [Fintype index] :
     NormedAddCommGroup ((index → R²) →L[ℝ]
       (CompactReadoutJet index × (index → R²))) :=
@@ -83,7 +83,7 @@ private local instance compactTailInrNormedAddCommGroup
     (F := CompactReadoutJet index × (index → R²))
     (σ₁₂ := RingHom.id ℝ)
 
-private local instance compactTailInrNormedSpace
+public local instance compactTailInrNormedSpace
     (index : Type) [Fintype index] :
     NormedSpace ℝ
       ((index → R²) →L[ℝ] (CompactReadoutJet index × (index → R²))) := by
