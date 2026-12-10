@@ -1,0 +1,67 @@
+name: Recover bounded continuation preglue evidence 69a1
+
+on:
+  push:
+    branches: [codex/collect-continuation-preglue-69a1]
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: continuation-preglue-collector-69a1-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: controller
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Read the reviewed compiler-source pin
+        id: pin
+        run: |
+          python3 - <<'PY'
+          import json, os, re
+          from pathlib import Path
+          data = json.loads(Path('controller/ci/lean/continuation-preglue-collector-69a1.json').read_text())
+          assert re.fullmatch(r'[0-9a-f]{40}', data['compiled_source'])
+          with open(os.environ['GITHUB_OUTPUT'], 'a') as output:
+              output.write('source=' + data['compiled_source'] + '\n')
+          PY
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ steps.pin.outputs.source }}
+          path: source
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /JainFirst/
+            /ci/lean/
+            /tools/lean/
+            /lean-toolchain
+            /lakefile.toml
+            /lake-manifest.json
+            /.github/workflows/lean-ci.yml
+      - name: Authenticate and recover the original checkpoint bytes
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 controller/tools/lean/continuation_preglue_collect_69a1.py \
+            --pin controller/ci/lean/continuation-preglue-collector-69a1.json \
+            --source source --output recovered
+      - name: Upload the bounded original evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: continuation-preglue-evidence-69a1-${{ github.run_id }}-${{ github.run_attempt }}
+          path: recovered/evidence
+          include-hidden-files: true
+          compression-level: 6
+          retention-days: 30
+          if-no-files-found: error
