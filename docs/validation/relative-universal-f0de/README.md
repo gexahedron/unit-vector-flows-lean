@@ -8,6 +8,8 @@ At proof source `5459fa8e54c8c6fd5a7afd08249850107ad46ba2`, all six implementati
 
 The next candidate changes only Audit output delivery: a preceding standalone `set_option stderrAsMessages false` keeps standard error outside the command runner's output buffer, and each complete existing JSON payload is written and flushed there. Small separate phase records localize any further resource failure. The unchanged common checker captures standard error in the module's combined output log. The original inventory, all twenty full raw kernel types, public-origin/kind checks, exhaustive recursive axiom whitelist and six implementation sources are unchanged. The common checker, warnings-as-errors and its `-M6000` limit remain unchanged. Buffered message retention is a possible cause, not an established diagnosis or a successful repair claim.
 
+The exact corrected source is `2a3ecafd3c73dd4b3efdef99e11ce910d74ae5be`, with Audit SHA-256 `9746a546954c4337877f5d029c5c2ad803b147cde1fecf239d8d55f186663a31`. The [independent exact-source review](audit-stderr-streaming-referee.md) approves a fresh validation attempt. The [primary-source diagnosis](research/audit-streaming-source-diagnosis.md) and [pinned excerpts](research/audit-streaming-pinned-source-excerpts.json) preserve the rejected stdout proposal and the reason for the corrected output route. They certify no successful Audit or memory cure.
+
 ## Current mathematical scope
 
 Six additive implementation modules provide the following chain:
