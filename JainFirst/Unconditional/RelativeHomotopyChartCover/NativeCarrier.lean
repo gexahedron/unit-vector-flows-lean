@@ -95,23 +95,28 @@ theorem positiveNativeCarrier_secondCountable
     SecondCountableTopology (NativePositiveSolutions family lower upper input output) := by
   let : SecondCountableTopology (NativeCarrier family lower upper input output) :=
     nativeCarrier_secondCountable family lower upper input output
-  infer_instance
+  exact (IsEmbedding.subtypeVal : IsEmbedding
+    (Subtype.val : NativePositiveSolutions family lower upper input output →
+      NativeCarrier family lower upper input output)).secondCountableTopology
 
 /-- A solution enters the carrier with its original parameter and map. -/
 def nativePoint (p : ℝ × CParam)
     (u : ContinuationStrip (family p) (lower p) (upper p) input output) :
     NativeCarrier family lower upper input output := ⟨(p, u.map), u, rfl⟩
 
+omit [TopologicalSpace CParam] in
 @[simp] theorem nativePoint_time (p : ℝ × CParam)
     (u : ContinuationStrip (family p) (lower p) (upper p) input output) :
     nativeTime family lower upper input output
       (nativePoint family lower upper input output p u) = p.1 := rfl
 
+omit [TopologicalSpace CParam] in
 @[simp] theorem nativePoint_parameter (p : ℝ × CParam)
     (u : ContinuationStrip (family p) (lower p) (upper p) input output) :
     nativeParameter family lower upper input output
       (nativePoint family lower upper input output p u) = p.2 := rfl
 
+omit [TopologicalSpace CParam] in
 @[simp] theorem nativePoint_map (p : ℝ × CParam)
     (u : ContinuationStrip (family p) (lower p) (upper p) input output) :
     nativeMap family lower upper input output
