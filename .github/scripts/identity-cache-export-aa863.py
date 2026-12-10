@@ -18,15 +18,15 @@ import zipfile
 
 REPOSITORY = "gexahedron/unit-vector-flows-lean"
 BRANCH = "codex/identity-cache-transport-20261210-aa863"
-SOURCE = "9e6cc3f1308d2f65b5cab1ff145ea2fce3636e9b"
-DONOR_RUN = 48483109978
-DONOR_ARTIFACT = 16373070850
-DONOR_SOURCE = "2e643d5d167c11de370b4cca5cc3dbfd63384245"
-DONOR_HELPER = "a40ff3b9acaebe232d382e1533e3ddc200f11928"
-DONOR_INNER_SHA = "f97ffe5712c7cf2e05cdf3c480975408fb07a61dfb4411a99f60e32a3d3a4441"
-DONOR_INNER_BYTES = 3636607176
-DONOR_BYTES = 3636607534
-DONOR_SHA = "1bc9e03179de4d00fa9bc11cca52327281652d8180f482ce25eea62751fb8c80"
+SOURCE = "8b58ed06c72d5c2501f7f0242c073159b252b9b2"
+DONOR_RUN = 48487997383
+DONOR_ARTIFACT = 16376380162
+DONOR_SOURCE = "9e6cc3f1308d2f65b5cab1ff145ea2fce3636e9b"
+DONOR_HELPER = "c5749c6cb565e6c0c1a39fd72fc51c468b651efb"
+DONOR_INNER_SHA = "34d928b0f5330c40e556864582f0fa4b98911b9547ef1b33abc4d853e4cde280"
+DONOR_INNER_BYTES = 3637418280
+DONOR_BYTES = 3637418638
+DONOR_SHA = "10b580d82bd38187be5546edb519a135998e0397e26a85d0051436299a918c27"
 COMPILER = "db7f559d05795e7af52e42bc966c90240a39dcb9712161c54c97afa546e20c00"
 ABI = "46bc52e7df9951794fac271d46a5013a"
 CONFIG = {
@@ -120,13 +120,13 @@ def artifact_names(value):
 
 
 def prepare_donor(source, work, output):
-    # The combined v8 checkpoint preserves the authenticated native baseline
+    # The combined v9 checkpoint preserves the authenticated native baseline
     # and bounded progress. Its failed proof diagnostics grant no acceptance.
     donor = {
         "run": DONOR_RUN, "artifact": DONOR_ARTIFACT, "source": DONOR_SOURCE,
         "head": DONOR_HELPER, "branch": BRANCH,
         "workflow": ".github/workflows/identity-cache-export-aa863.yml",
-        "conclusion": "failure", "name": "identity-cache-aa863-native-checkpoint-48483109978-1",
+        "conclusion": "failure", "name": "identity-cache-aa863-native-checkpoint-48487997383-1",
         "bytes": DONOR_BYTES, "sha256": DONOR_SHA,
         "inner_bytes": DONOR_INNER_BYTES, "inner_sha256": DONOR_INNER_SHA,
     }
