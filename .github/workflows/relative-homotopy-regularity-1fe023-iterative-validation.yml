@@ -1,0 +1,1459 @@
+# Reviewed direct common _strict after authenticated native admission.
+# Each attempt freshly compiles all twelve owned roots and the exhaustive audit.
+# Activated after independent source/process reviews; proof acceptance remains separate.
+# Startup source: reviewed blob 11ea483eeebb19a29ea1f7df3b8931122e19e3d0
+# SHA256 dd135e296a1f9903743714e987c503e0cbc4ff0b7eae2eff0488437ef9a3120d.
+name: Relative homotopy regularity direct strict three-attempt validation 1fe023
+
+on:
+  push:
+    branches: [codex/relative-homotopy-regularity-iterative-validation-1fe023]
+    paths: [.github/workflows/relative-homotopy-regularity-1fe023-iterative-validation.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: relative-homotopy-regularity-iterative-1fe023-${{ github.ref }}
+  cancel-in-progress: false
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  validate:
+    if: ${{ true }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+      PROOF_SOURCE_SHA: 1eded78620c5ebe3a629fd503539764214b20e44
+      DONOR_RUN: '48490302449'
+      DONOR_ARTIFACT: '16376660915'
+      DONOR_SOURCE_SHA: 0f74ec5b106a7cdafaa51d58ce37f0e5bfb7ad82
+      DONOR_ZIP_SHA256: 21f19e1542a2433a98f3bafe9d5f924af531069efa49ac2de7e455da3d1ee892
+      DONOR_TAR_SHA256: bbc2ebd76ff41fb43f4c92e447de00104d63c2509fcad84666589f78b6d82788
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Materialize frozen direct-strict iteration orchestration (part 1 of 3)
+        run: |
+          mkdir -p .lean-ci
+          cat > .lean-ci/iteration-controller.py <<'PY'
+          #!/usr/bin/env python3
+          """Inert workflow-local orchestration; all proof compilation uses unchanged local_ci."""
+          import base64
+          import collections
+          import contextlib
+          import fcntl
+          import hashlib
+          import importlib.util
+          import json
+          import os
+          from pathlib import Path, PurePosixPath
+          import re
+          import shutil
+          import signal
+          import subprocess
+          import sys
+          import time
+          import urllib.request
+          import zipfile
+          
+          REPO = Path.cwd()
+          TOP = REPO / ".lean-ci/iterations"
+          PROV = REPO / ".lean-ci/validation-provenance"
+          SELF = Path(__file__).resolve()
+          BASE = "1eded78620c5ebe3a629fd503539764214b20e44"
+          CLOSURE_BLOB = "04a16a542b973dda9889f3a904c2f5261f98cccb"
+          AUDIT_BLOB = "b82d721f99018218b85dc7c06852e1faf3ec4cd1"
+          MANIFEST = "ci/lean/contributions/relative-homotopy-regularity-1fe023.json"
+          MANIFEST_SHA256 = "fad26dea61de25c5a499303c18ab1b6b93f18fbcce522fe0cf3f09aac586a033"
+          WORKFLOW = ".github/workflows/relative-homotopy-regularity-1fe023-iterative-validation.yml"
+          BRANCH = "codex/relative-homotopy-extension-1fe023"
+          PREFIX = "JainFirst.Unconditional.RelativeHomotopyRegularity."
+          ROOTS = sorted(PREFIX + name for name in (
+              "Selection", "Reassociate", "Index", "Native", "Original", "Aggregate",
+              "Construct", "Core", "Compact", "CompactConstruct", "Combined", "Audit"))
+          OWNED = {name.replace(".", "/") + ".lean" for name in ROOTS}
+          AUDIT = PREFIX + "Audit"
+          DOC_PREFIX = "docs/validation/relative-homotopy-regularity-1fe023/"
+          DOC_SUFFIXES = {".md", ".json", ".log", ".txt", ".sha256"}
+          KEY = "46bc52e7df9951794fac271d46a5013a"
+          COMPILER_SHA256 = "db7f559d05795e7af52e42bc966c90240a39dcb9712161c54c97afa546e20c00"
+          ALLOWED_AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
+          FIXED = {
+              "tools/lean/ci.py": "8acf5bb0d143e712ac10061b4020c562c4ace0e749f4c41df753af29580335be",
+              "tools/lean/local_ci.py": "860f0aad1ddbd02554b12c5e6e2a49aa8452995cf1857aec63a7f77666a2ab28",
+              "tools/lean/lean_gate.py": "83bc9b2addcfe870bc211e0727cc0b376c7d6cdfa4e7a26ea908e1b41579bd3e",
+              "tools/lean/continuation_nearby_check_5f89.py": "37e5e66460bb43af5bdb0dd0714d1861fbf44b5646b9a7860062bb67f70554e6",
+              "lean-toolchain": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a",
+              "lakefile.toml": "112ee4e83d9cdc8449ab3b20da586d1cb88d2836e49e399a5b8eb448a65ed19d",
+              "lake-manifest.json": "540f08fed61b6db85a958104186d3ca2b97060c3ce2d23cad248225e81e60c10",
+          }
+          
+          def need(condition, message):
+              if not condition:
+                  raise RuntimeError(message)
+          
+          def digest(data):
+              return hashlib.sha256(data).hexdigest()
+          
+          def blob_id(data):
+              return hashlib.sha1(b"blob " + str(len(data)).encode() + b"\0" + data).hexdigest()
+          
+          def git(*args, **kwargs):
+              return subprocess.check_output(["git", "--no-optional-locks", "-c", "gc.auto=0",
+                                              *args], cwd=REPO, **kwargs)
+          
+          def textgit(*args):
+              return git(*args).decode().strip()
+          
+          def write(path, data):
+              path.parent.mkdir(parents=True, exist_ok=True)
+              need(not path.is_symlink(), "Symlink output: " + str(path))
+              path.write_text(json.dumps(data, indent=2, sort_keys=True) + "\n")
+          
+          def read(path):
+              return json.loads(path.read_text())
+          
+          def output(key, value):
+              with Path(os.environ["GITHUB_OUTPUT"]).open("a") as stream:
+                  stream.write(str(key) + "=" + str(value).lower() + "\n")
+          
+          def imported_tools():
+              loaded = []
+              for name, path in (("iteration_ci", "tools/lean/ci.py"),
+                                 ("iteration_imports", "tools/lean/continuation_nearby_check_5f89.py")):
+                  spec = importlib.util.spec_from_file_location(name, REPO / path)
+                  module = importlib.util.module_from_spec(spec)
+                  spec.loader.exec_module(module)
+                  loaded.append(module)
+              return loaded
+          
+          def inventory(source):
+              def array(label):
+                  matches = re.findall(label + r"\s*:=\s*#\[(.*?)\]", source, re.S)
+                  need(len(matches) == 1, "Missing or ambiguous fixed audit array: " + label)
+                  return matches[0]
+              names = r"[A-Za-z0-9_.]+"
+              tick = chr(96)
+              owners = re.findall(tick + "(" + names + ")", array(r"let owners : Array Name"))
+              required = re.findall(r"\(" + tick + "(" + names + r"),\s*" + tick +
+                                    "(" + names + r'),\s*"([a-z]+)"\)',
+                                    array(r"let required : Array \(Name × Name × String\)"))
+              contracts = re.findall(tick + "(" + names + ")",
+                                     array(r"let contractDefinitions : Array Name"))
+              need(len(owners) == 11 and len(set(owners)) == 11, "Audit owner inventory changed")
+              need(len(required) == 94 and len({row[0] for row in required}) == 94,
+                   "Audit public inventory changed")
+              need(collections.Counter(row[2] for row in required) ==
+                   {"theorem": 67, "definition": 15, "inductive": 6, "constructor": 6},
+                   "Audit public declaration kinds changed")
+              need(len(contracts) == 15 and len(set(contracts)) == 15,
+                   "Audit contract inventory changed")
+              return {"owners": owners, "required": [list(row) for row in required],
+                      "contracts": contracts}
+          
+          def allowed_path(path):
+              return path in OWNED or (
+                  path.startswith(DOC_PREFIX) and PurePosixPath(path).suffix in DOC_SUFFIXES
+                  and ".." not in PurePosixPath(path).parts)
+          
+          def source_diff(candidate):
+              need(re.fullmatch(r"[0-9a-f]{40}", candidate), "Unpinned candidate")
+              subprocess.run(["git", "merge-base", "--is-ancestor", BASE, candidate],
+                             cwd=REPO, check=True)
+              paths = git("diff", "--no-renames", "--name-only", "-z", BASE, candidate, "--").decode().split("\0")
+              paths = [path for path in paths if path]
+              need(all(allowed_path(path) for path in paths),
+                   "Disallowed candidate change: " + repr([p for p in paths if not allowed_path(p)]))
+              for path in paths:
+                  row = git("ls-tree", candidate, "--", path).decode().strip()
+                  if row:
+                      need(row.startswith("100644 blob "), "Non-regular candidate path: " + path)
+                  else:
+                      need(path not in OWNED, "Owned root deleted: " + path)
+              for path in OWNED:
+                  need(git("ls-tree", candidate, "--", path).decode().startswith("100644 blob "),
+                       "Missing/non-regular owned root: " + path)
+              return paths
+          
+          def fixed_files():
+              actual = {}
+              for path, expected in FIXED.items():
+                  data = (REPO / path).read_bytes()
+                  actual[path] = digest(data)
+                  need(actual[path] == expected, "Fixed controller/configuration changed: " + path)
+              need(digest((REPO / MANIFEST).read_bytes()) == MANIFEST_SHA256, "Fixed manifest changed")
+              actual[MANIFEST] = MANIFEST_SHA256
+              return actual
+          
+          def source_check(candidate):
+              need(textgit("rev-parse", "HEAD") == candidate, "Actual HEAD differs from candidate")
+              subprocess.run(["git", "diff", "--exit-code", "HEAD", "--"], cwd=REPO, check=True)
+              paths = source_diff(candidate)
+              actual_fixed = fixed_files()
+              boot = read(TOP / "bootstrap.json")
+              need(digest(SELF.read_bytes()) == boot["iteration_controller_sha256"],
+                   "Frozen iteration controller changed")
+              closure = read(PROV / "retained-closure.json")["retained_closure"]["closure"]
+              ci, parser = imported_tools()
+              edges, _ = parser.graph(REPO, ROOTS)
+              observed = {name.replace(".", "/") + ".lean" for name in edges}
+              need(observed == set(closure) and len(observed) == 2491,
+                   "Fixed project import closure changed")
+              dependency_blobs = {}
+              for path, expected in closure.items():
+                  if path not in OWNED:
+                      actual = blob_id((REPO / path).read_bytes())
+                      need(actual == expected, "Fixed dependency bytes changed: " + path)
+                      dependency_blobs[path] = actual
+              need(len(dependency_blobs) == 2479, "Incomplete dependency binding")
+              external = sorted({d for name in ROOTS for d in parser.imports(
+                  REPO / (name.replace(".", "/") + ".lean"))} - set(ROOTS))
+              need(external == boot["external_imports"], "Fixed direct import frontier changed")
+              actual_inventory = inventory((REPO / (AUDIT.replace(".", "/") + ".lean")).read_text())
+              need(actual_inventory == boot["audit_inventory"], "Fixed 94-head audit inventory changed")
+              hashes = {name: digest((REPO / (name.replace(".", "/") + ".lean")).read_bytes())
+                        for name in ROOTS}
+              for name, actual in hashes.items():
+                  need(actual == digest(git("show", candidate + ":" + name.replace(".", "/") + ".lean")),
+                       "Owned worktree bytes differ from candidate: " + name)
+              return {"proof_source_commit": candidate, "checkout_commit": candidate,
+                      "owned_roots": ROOTS, "source_sha256": hashes,
+                      "controller_configuration_sha256": actual_fixed,
+                      "fixed_dependency_source_commit": BASE,
+                      "dependency_blobs": dependency_blobs, "external_imports": external,
+                      "audit_inventory": actual_inventory, "allowed_difference_from_fixed_base": paths,
+                      "iteration_controller_sha256": boot["iteration_controller_sha256"],
+                      "producer": boot["producer"]}
+          
+          def bootstrap():
+              TOP.mkdir(parents=True, exist_ok=False)
+              PROV.mkdir(parents=True, exist_ok=True)
+              proof = os.environ["PROOF_SOURCE_SHA"]
+              need(re.fullmatch(r"[0-9a-f]{40}", proof), "Replace the inert initial proof placeholder")
+              head = textgit("rev-parse", "HEAD")
+              need(head == os.environ["GITHUB_SHA"], "Workflow checkout differs from producer")
+              need(os.environ["GITHUB_REPOSITORY"] == "gexahedron/unit-vector-flows-lean",
+                   "Wrong repository")
+              changed = git("diff", "--no-renames", "--name-only", proof, head, "--").decode().splitlines()
+              need(changed == [WORKFLOW], "Producer is not the exact proof plus this workflow")
+              fixed_files()
+              workflow_bytes = (REPO / WORKFLOW).read_bytes()
+              (PROV / "executed-workflow.yml").write_bytes(workflow_bytes)
+              raw_closure = git("cat-file", "blob", CLOSURE_BLOB)
+              need(blob_id(raw_closure) == CLOSURE_BLOB, "Wrong retained closure blob")
+              (PROV / "retained-closure.json").write_bytes(raw_closure)
+              raw_audit = git("cat-file", "blob", AUDIT_BLOB)
+              need(blob_id(raw_audit) == AUDIT_BLOB, "Wrong fixed audit source blob")
+              _, parser = imported_tools()
+              class SourceText:
+                  def __init__(self, value): self.value = value
+                  def read_text(self): return self.value
+                  def __str__(self): return "fixed-source-blob"
+              external = sorted({d for name in ROOTS for d in parser.imports(SourceText(
+                  git("show", BASE + ":" + name.replace(".", "/") + ".lean").decode()))} - set(ROOTS))
+              need(len(external) == 23 and "Lean" in external, "Wrong fixed import frontier")
+              record = {
+                  "initial_proof_source_commit": proof, "fixed_dependency_source_commit": BASE,
+                  "workflow_only_diff": changed, "workflow_sha256": digest(workflow_bytes),
+                  "workflow_path": WORKFLOW, "watched_branch": BRANCH, "max_iterations": 3,
+                  "wait_seconds": 600, "owned_memory_mib": 10000, "owned_jobs": 1,
+                  "iteration_controller_sha256": digest(SELF.read_bytes()),
+                  "external_imports": external, "audit_inventory": inventory(raw_audit.decode()),
+                  "producer": {key: os.environ.get(key) for key in (
+                      "GITHUB_RUN_ID", "GITHUB_RUN_ATTEMPT", "GITHUB_SHA", "GITHUB_WORKFLOW_SHA",
+                      "GITHUB_WORKFLOW_REF", "GITHUB_REPOSITORY", "GITHUB_REF", "GITHUB_EVENT_NAME")},
+              }
+              write(TOP / "bootstrap.json", record)
+              source_diff(proof)
+              subprocess.run(["git", "checkout", "--detach", proof], cwd=REPO, check=True)
+              binding = source_check(proof)
+              write(PROV / "binding.json", binding)
+              (PROV / "iteration-controller.py").write_bytes(SELF.read_bytes())
+          
+          def attempt_dir(number):
+              descriptor = read(TOP / ("attempt-" + str(number) + ".json"))
+              directory = TOP / descriptor["directory"]
+              need(directory.parent == TOP and directory.is_dir() and not directory.is_symlink(),
+                   "Invalid private iteration directory")
+              return descriptor, directory
+          
+          def resource_guard(directory):
+              available = int(next(line for line in Path("/proc/meminfo").read_text().splitlines()
+                                   if line.startswith("MemAvailable:")).split()[1]) * 1024
+              effective, groups = available, []
+              for limit, usage in (("/sys/fs/cgroup/memory.max", "/sys/fs/cgroup/memory.current"),
+                                   ("/sys/fs/cgroup/memory/memory.limit_in_bytes",
+                                    "/sys/fs/cgroup/memory/memory.usage_in_bytes")):
+                  if Path(limit).is_file() and Path(usage).is_file() and Path(limit).read_text().strip() != "max":
+                      headroom = max(0, int(Path(limit).read_text()) - int(Path(usage).read_text()))
+                      effective = min(effective, headroom)
+                      groups.append({"limit_file": limit, "headroom_bytes": headroom})
+              record = {"mem_available_bytes": available, "effective_memory_headroom_bytes": effective,
+                        "cgroup_limits": groups, "required_memory_bytes": 12000 * 1024**2,
+                        "free_disk_bytes": shutil.disk_usage(REPO).free,
+                        "owned_memory_mib": 10000, "owned_jobs": 1}
+              write(directory / "provenance/build-resources.json", record)
+              print(json.dumps(record, sort_keys=True), flush=True)
+              need(effective >= record["required_memory_bytes"],
+                   "Insufficient memory for fixed 10000MiB worker plus controller margin")
+              need(record["free_disk_bytes"] >= 4 * 1024**3, "Insufficient build/checkpoint headroom")
+          
+          def prepare(number, candidate):
+              need(number in (1, 2, 3), "Invalid iteration")
+              source_diff(candidate)
+              subprocess.run(["git", "diff", "--exit-code", "HEAD", "--"], cwd=REPO, check=True)
+              if number > 1:
+                  previous, _ = attempt_dir(number - 1)
+                  subprocess.run(["git", "merge-base", "--is-ancestor", previous["proof_source_commit"], candidate],
+                                 cwd=REPO, check=True)
+              subprocess.run(["git", "checkout", "--detach", candidate], cwd=REPO, check=True)
+              binding = source_check(candidate)
+              if number == 1:
+                  need(candidate == BASE, "First direct strict attempt must use the pinned initial proof")
+              directory = TOP / (str(number) + "-" + candidate)
+              directory.mkdir(exist_ok=False)
+              (directory / "provenance").mkdir()
+              (directory / "state").mkdir()
+              descriptor = {"iteration": number, "proof_source_commit": candidate,
+                            "directory": directory.name, "created_unix": time.time()}
+              write(TOP / ("attempt-" + str(number) + ".json"), descriptor)
+              write(directory / "provenance/binding.json", binding)
+              ci, _ = imported_tools()
+              identity = ci.identity(REPO)
+              need(ci.abi_key(identity) == KEY and identity["compiler_sha256"] == COMPILER_SHA256,
+                   "Compiler/configuration identity changed")
+              boot_admission = read(PROV / "import-admission.json")
+              tool_prefix = Path(subprocess.check_output(["lean", "--print-prefix"], text=True).strip())
+              builtin = {name: ci.digest(tool_prefix / "lib/lean" / name)
+                         for name in boot_admission["toolchain_builtin_companion_sha256"]}
+              need(builtin == boot_admission["toolchain_builtin_companion_sha256"],
+                   "Pinned Lean builtin companions changed")
+              external = [name for name in binding["external_imports"] if name != "Lean"]
+              env = os.environ.copy()
+              env.update(LAKE_ARTIFACT_CACHE="true", LAKE_RESTORE_ARTIFACTS="true",
+                         LAKE_CACHE_DIR=str(REPO / ".lean-ci/cache" / KEY))
+              command = ["lake", "--no-ansi", "--wfail", "--no-build", "build"] + ["+" + name + ":olean" for name in external]
+              with (directory / "provenance/native-admission.log").open("w") as log:
+                  result = subprocess.run(command, cwd=REPO, env=env, stdout=log, stderr=subprocess.STDOUT)
+              write(directory / "provenance/native-admission.json", {
+                  "command": command, "exit_code": result.returncode, "identity": identity,
+                  "toolchain_builtin_companion_sha256": builtin, "external_imports": external,
+                  "acceptance": "No-build admission only; no cold dependencies permitted in an iteration."})
+              need(result.returncode == 0, "Native admission failed; stop instead of expanding the build")
+              command = [sys.executable, "tools/lean/local_ci.py", "--repo", ".",
+                         "--state", str(directory / "state"), "--cache-dir", ".lean-ci/cache",
+                         "plan", "--contribution", MANIFEST, "--output", str(directory / "state/plan.json")]
+              subprocess.run(command, cwd=REPO, check=True)
+              plan = read(directory / "state/plan.json")
+              need(plan["source_commit"] == candidate and plan["roots"] == ROOTS and len(plan["roots"]) == 12,
+                   "Plan source/root binding differs")
+              need(plan["audits"] == [AUDIT] and not plan["whole_project"] and plan["base"] is None
+                   and plan["comparison_base"] is None and not plan["changed_paths"],
+                   "Plan widened or audit omitted")
+              need(plan["source_sha256"] == binding["source_sha256"], "Plan source bytes differ")
+              output("proof_sha", candidate)
+              output("directory", directory.relative_to(REPO).as_posix())
+          
+          
+          def process_snapshot(directory, label, child_pid=None):
+          PY
+      - name: Materialize frozen direct-strict iteration orchestration (part 2 of 3)
+        run: |
+          cat >> .lean-ci/iteration-controller.py <<'PY'
+              """Read scoped process/slot metadata only; never argv, environments, or signals."""
+              record = {"label": label, "captured_unix": time.time(),
+                        "scope": "this adapter's descendants and owners of this task's worker-slot inodes",
+                        "limitations": "A point-in-time observation with races; not an exhaustive orphan census or a proof gate.",
+                        "slots": [], "processes": [], "errors": []}
+              slot_dir = REPO / ".lean-ci/cache" / KEY / "worker-slots"
+              inodes = {}
+              try:
+                  if slot_dir.exists():
+                      for path in sorted(slot_dir.iterdir()):
+                          if path.is_file() and not path.is_symlink():
+                              st = path.stat()
+                              key = (os.major(st.st_dev), os.minor(st.st_dev), st.st_ino)
+                              inodes[key] = {"slot": path.name, "device_major": key[0],
+                                             "device_minor": key[1], "inode": key[2], "owners": []}
+                  for line in Path("/proc/locks").read_text().splitlines():
+                      parts = line.split()
+                      blocked = len(parts) > 1 and parts[1] == "->"
+                      if blocked: parts.pop(1)
+                      if len(parts) < 6: continue
+                      device = parts[5].split(":")
+                      if len(device) != 3: continue
+                      try:
+                          key = (int(device[0], 16), int(device[1], 16), int(device[2]))
+                          owner = int(parts[4])
+                      except ValueError:
+                          continue
+                      if key in inodes:
+                          inodes[key]["owners"].append({"pid": owner, "kind": parts[1],
+                                                        "access": parts[3], "waiting": blocked})
+                  record["slots"] = list(inodes.values())
+              except (OSError, ValueError) as error:
+                  record["errors"].append({"stage": "slot-metadata", "error_type": type(error).__name__})
+              table, races = {}, 0
+              try:
+                  for path in Path("/proc").iterdir():
+                      if not path.name.isdigit(): continue
+                      try:
+                          raw = (path / "stat").read_text()
+                          end = raw.rfind(")")
+                          fields = raw[end + 2:].split()
+                          table[int(path.name)] = {
+                              "pid": int(path.name), "name": raw[raw.index("(") + 1:end][:32],
+                              "state": fields[0], "ppid": int(fields[1]),
+                              "process_group": int(fields[2]), "session": int(fields[3]),
+                              "rss_bytes": int(fields[21]) * os.sysconf("SC_PAGE_SIZE")}
+                      except (OSError, ValueError, IndexError):
+                          races += 1
+                  seeds = {os.getpid()}
+                  if child_pid is not None: seeds.add(child_pid)
+                  seeds.update(owner["pid"] for slot in record["slots"] for owner in slot["owners"]
+                               if owner["pid"] > 0)
+                  selected = set(seeds)
+                  while True:
+                      extra = {pid for pid, row in table.items() if row["ppid"] in selected}
+                      if extra <= selected: break
+                      selected.update(extra)
+                  record["processes"] = [table[pid] for pid in sorted(selected) if pid in table]
+                  record["unobserved_seed_pids"] = sorted(seeds - set(table))
+                  record["process_read_races_or_denials"] = races
+              except (OSError, ValueError) as error:
+                  record["errors"].append({"stage": "process-metadata", "error_type": type(error).__name__})
+              write(directory / "provenance" / ("process-slots-" + label + ".json"), record)
+              return record
+          
+          def direct_strict(number):
+              """Invoke the unchanged full fresh checker after native dependency admission."""
+              descriptor, directory = attempt_dir(number)
+              candidate = descriptor["proof_source_commit"]
+              binding = read(directory / "provenance/binding.json")
+              state = directory / "state"
+              ci, _ = imported_tools()
+              need(source_check(candidate) == binding, "Source/closure/controller binding changed before strict")
+              identity_before = ci.identity(REPO)
+              need(ci.abi_key(identity_before) == KEY and
+                   identity_before["compiler_sha256"] == COMPILER_SHA256, "Compiler identity changed")
+              plan = read(state / "plan.json")
+              need(plan["source_commit"] == candidate and plan["roots"] == ROOTS and
+                   plan["audits"] == [AUDIT] and plan["source_sha256"] == binding["source_sha256"] and
+                   not plan["whole_project"] and plan["base"] is None and
+                   plan["comparison_base"] is None and not plan["changed_paths"], "Wrong complete strict plan")
+              resource_guard(directory)
+              run = state / "runs" / str(time.time_ns())
+              run.mkdir(parents=True, exist_ok=False)
+              summary = {"schema": "jain-direct-common-strict-v1",
+                         "execution_route": "direct-common-_strict-after-native-admission",
+                         "generated_by": "reviewed workflow-local adapter; not ci.py build",
+                         "identity": identity_before, "plan": plan, "started_unix": time.time(),
+                         "status": "direct-strict-running", "acceptance": "none",
+                         "checker_process_started": False, "observed_leaf_invocations": [],
+                         "controller_exit_code": None,
+                         "exit_code_scope": "timeout/lake-env/common-_strict; leaf exit codes are in strict-results.json",
+                         "memory_mib": 10000, "jobs": 1, "timeout_seconds": 1500}
+              write(run / "plan.json", plan)
+              write(run / "summary.json", summary)
+              process, code = None, 1
+              previous_handler = signal.getsignal(signal.SIGTERM)
+              def interrupted(signum, _frame):
+                  raise SystemExit(128 + signum)
+              with (state / "lock").open("a") as lock:
+                  fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+                  signal.signal(signal.SIGTERM, interrupted)
+                  try:
+                      prefix = Path(subprocess.check_output(["lean", "--print-prefix"], cwd=REPO,
+                                                           text=True).strip())
+                      need(digest((prefix / "bin/lean").read_bytes()) == COMPILER_SHA256,
+                           "Actual official compiler bytes changed")
+                      overlay = state / "toolchains" / KEY
+                      (overlay / "bin").mkdir(parents=True, exist_ok=False)
+                      for path in prefix.iterdir():
+                          if path.name != "bin":
+                              (overlay / path.name).symlink_to(path, target_is_directory=path.is_dir())
+                      for path in (prefix / "bin").iterdir():
+                          if path.name != "lean": (overlay / "bin" / path.name).symlink_to(path)
+                      gate = overlay / "bin/lean"
+                      shutil.copyfile(REPO / "tools/lean/lean_gate.py", gate)
+                      gate.chmod(0o755)
+                      need(digest(gate.read_bytes()) == FIXED["tools/lean/lean_gate.py"], "Gate copy changed")
+                      env = os.environ.copy()
+                      env.update(LAKE_ARTIFACT_CACHE="true", LAKE_RESTORE_ARTIFACTS="true",
+                                 LAKE_CACHE_DIR=str(REPO / ".lean-ci/cache" / KEY),
+                                 JAIN_LEAN_CACHE=str(REPO / ".lean-ci/cache"),
+                                 LEAN=str(gate), LEAN_SYSROOT=str(overlay), LAKE_OVERRIDE_LEAN="true",
+                                 JAIN_REAL_LEAN=str(prefix / "bin/lean"),
+                                 JAIN_LEAN_SLOTS=str(REPO / ".lean-ci/cache" / KEY / "worker-slots"),
+                                 JAIN_LEAN_JOBS="1", JAIN_LEAN_MEMORY_MIB="10000")
+                      command = ["timeout", "--signal=TERM", "--kill-after=10s", "1500s",
+                                 "lake", "env", sys.executable, "tools/lean/local_ci.py",
+                                 "--repo", str(REPO), "--cache-dir", str(REPO / ".lean-ci/cache"),
+                                 "--state", str(state), "_strict", "--plan", str(run / "plan.json"),
+                                 "--run", str(run), "--memory-mib", "10000"]
+                      summary.update(command=command, gate_sha256=digest(gate.read_bytes()),
+                                     environment={key: env[key] for key in
+                                     ("LEAN", "LEAN_SYSROOT", "LAKE_OVERRIDE_LEAN", "JAIN_REAL_LEAN",
+                                      "JAIN_LEAN_SLOTS", "JAIN_LEAN_JOBS", "JAIN_LEAN_MEMORY_MIB",
+                                      "LAKE_ARTIFACT_CACHE", "LAKE_RESTORE_ARTIFACTS", "LAKE_CACHE_DIR",
+                                      "JAIN_LEAN_CACHE")})
+                      try:
+                          process_snapshot(directory, "before")
+                      except Exception as error:
+                          summary["pre_process_snapshot_error_type"] = type(error).__name__
+                      write(run / "summary.json", summary)
+                      log_path = run / "logs/fresh-driver.log"
+                      log_path.parent.mkdir(parents=True, exist_ok=True)
+                      with log_path.open("w") as log:
+                          print("+ " + " ".join(command), flush=True)
+                          process = subprocess.Popen(command, cwd=REPO, env=env,
+                                                     stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+                                                     text=True, start_new_session=True)
+                          summary.update(checker_process_started=True, checker_pid=process.pid)
+                          write(run / "summary.json", summary)
+                          for line in process.stdout:
+                              log.write(line); log.flush(); print(line, end="", flush=True)
+                              if (line.startswith("+ " + str(gate) + " ") and
+                                      all(flag in line.split() for flag in
+                                          ("-DwarningAsError=true", "-j1", "-M10000")) and
+                                      any(line.rstrip().endswith(str(REPO / (name.replace(".", "/") + ".lean")))
+                                          for name in ROOTS)):
+                                  summary["observed_leaf_invocations"].append(line.rstrip())
+                                  write(run / "summary.json", summary)
+                          code = process.wait()
+                      summary["controller_exit_code"] = code
+                      summary["timed_out"] = code in (124, 137)
+                      need(source_check(candidate) == binding, "Post-strict source/closure/controller binding changed")
+                      need(ci.identity(REPO) == identity_before, "Post-strict compiler/config identity changed")
+                      summary["source_and_identity_stable"] = True
+                      if code == 0:
+                          summary["status"] = "direct-strict-roots-passed-review-required"
+                      elif code in (124, 137):
+                          summary["status"] = "direct-strict-interrupted"
+                      else:
+                          summary["status"] = "direct-strict-failed"
+                      return code
+                  except BaseException as error:
+                      summary.update(status="direct-strict-interrupted-or-invalidated",
+                                     error_type=type(error).__name__, error=str(error))
+                      if isinstance(error, SystemExit) and isinstance(error.code, int):
+                          code = error.code
+                      else:
+                          code = 1
+                      print(type(error).__name__ + ": " + str(error), file=sys.stderr, flush=True)
+                      return code
+                  finally:
+                      if process is not None and process.poll() is None:
+                          with contextlib.suppress(ProcessLookupError):
+                              os.killpg(process.pid, signal.SIGTERM)
+                          try:
+                              process.wait(timeout=7)
+                          except subprocess.TimeoutExpired:
+                              with contextlib.suppress(ProcessLookupError):
+                                  os.killpg(process.pid, signal.SIGKILL)
+                              process.wait()
+                      try:
+                          process_snapshot(directory, "after", process.pid if process is not None else None)
+                      except Exception as error:
+                          summary["process_snapshot_error_type"] = type(error).__name__
+                      summary.update(exit_code=code, finished_unix=time.time(),
+                                     elapsed_seconds=time.time() - summary["started_unix"])
+                      write(run / "summary.json", summary)
+                      write(state / "latest.json", {"run": str(run), "status": summary["status"],
+                                                   "execution_route": summary["execution_route"]})
+                      signal.signal(signal.SIGTERM, previous_handler)
+          
+          
+          def build_receipt(number, code, tee_code):
+              descriptor, directory = attempt_dir(number)
+              write(directory / "provenance/build-exit.json", {
+                  "iteration": number, "proof_source_commit": descriptor["proof_source_commit"],
+                  "exit_code": int(code) if int(code) != 0 else int(tee_code),
+                  "wrapper_exit_code": int(code), "tee_exit_code": int(tee_code),
+                  "timed_out": int(code) in (124, 137),
+                  "finished_unix": time.time(), "memory_mib": 10000, "jobs": 1,
+                  "timeout_seconds": 1500, "execution_route": "direct-common-_strict-after-native-admission",
+                  "acceptance": "Direct strict adapter process result only; leaf results remain in strict-results.json."})
+          
+          def parse_rows(log, tag):
+              marker = "RELATIVE_HOMOTOPY_REGULARITY_" + tag + " "
+              return [json.loads(line.split(marker, 1)[1]) for line in log.splitlines() if marker in line]
+          
+          def strict_success(run, summary, binding):
+              if summary is None or summary.get("status") != "direct-strict-roots-passed-review-required":
+                  return False, None
+              need(summary.get("execution_route") == "direct-common-_strict-after-native-admission" and
+                   summary.get("source_and_identity_stable") is True and
+                   summary.get("controller_exit_code") == 0, "Direct strict lifecycle did not pass")
+              need(len(summary.get("observed_leaf_invocations", [])) == 12,
+                   "Missing actual streamed leaf invocations")
+              records = read(run / "strict-results.json")["records"]
+              need(len(records) == 12 and {r["module"] for r in records} == set(ROOTS),
+                   "Incomplete fresh owned result set")
+              inherited = read(run / "strict-inherited.json")
+              need(inherited["inputs_stable"] is True and inherited["owned_roots"] == ROOTS,
+                   "Unstable or incorrectly scoped borrowed inputs")
+              owned_stems = [str(run / "strict" / Path(*name.split("."))) + "." for name in ROOTS]
+              need(not any(path.startswith(stem) for path in inherited["borrowed"] for stem in owned_stems),
+                   "Cached owned output leaked into fresh namespace")
+              for record in records:
+                  name = record["module"]
+                  need(record["status"] == "passed" and record["exit_code"] == 0
+                       and record["inputs_stable"] is True, "Fresh root did not pass: " + name)
+                  need(record["compiler_sha256"] == COMPILER_SHA256
+                       and record["source_sha256"] == binding["source_sha256"][name],
+                       "Fresh compiler/source binding differs: " + name)
+                  log = run / "logs" / (name + ".log")
+                  need(digest(log.read_bytes()) == record["log_sha256"], "Fresh log hash differs")
+                  stem = "strict/" + name.replace(".", "/")
+                  need({stem + suffix for suffix in (".olean", ".olean.private", ".olean.server",
+                                                     ".ilean", ".ir", ".ir.sig")} == set(record["outputs_sha256"]),
+                       "Fresh owned companion inventory differs: " + name)
+                  need(all(flag in record["command"] for flag in
+                           ("-DwarningAsError=true", "-j1", "-M10000")),
+                       "Fresh compiler proof/resource options differ: " + name)
+                  need(record["command"][0] == summary["environment"]["LEAN"] and
+                       record["compiler_command"][0] == summary["environment"]["JAIN_REAL_LEAN"] and
+                       record["command"][1:] == record["compiler_command"][1:],
+                       "Fresh gate or real-compiler invocation differs: " + name)
+                  for relative, expected in record["outputs_sha256"].items():
+                      path = run / relative
+                      need(path.is_file() and not path.is_symlink() and digest(path.read_bytes()) == expected,
+                           "Fresh output hash differs: " + relative)
+              owned_outputs = {str(run / relative): expected for record in records
+                               for relative, expected in record["outputs_sha256"].items()}
+              owned_module_tails = ["/" + name.replace(".", "/") + "." for name in ROOTS]
+              for record in records:
+                  for path, actual in record["imports_sha256"].items():
+                      if any(tail in path for tail in owned_module_tails):
+                          need(path in owned_outputs and actual == owned_outputs[path],
+                               "Owned import did not use the current fresh output: " + path)
+              audit_log = (run / "logs" / (AUDIT + ".log")).read_text()
+              public = parse_rows(audit_log, "PUBLIC")
+              contracts = parse_rows(audit_log, "CONTRACT")
+              origins = parse_rows(audit_log, "ORIGIN")
+              axioms = parse_rows(audit_log, "AXIOMS")
+              totals = parse_rows(audit_log, "SUMMARY")
+              expected = binding["audit_inventory"]
+              need(len(public) == 94 and sorted((r["name"], r["module"], r["kind"]) for r in public)
+                   == sorted(tuple(r) for r in expected["required"]), "Fresh public inventory differs")
+              need(len(contracts) == 15 and {r["name"] for r in contracts} == set(expected["contracts"]),
+                   "Fresh contract body inventory differs")
+              need(len(origins) == 11 and {r["module"] for r in origins} == set(expected["owners"]),
+                   "Fresh actual-origin inventory differs")
+              need(len(totals) == 1, "Missing or repeated fresh audit summary")
+              total = totals[0]
+          PY
+      - name: Materialize frozen direct-strict iteration orchestration (part 3 of 3)
+        run: |
+          cat >> .lean-ci/iteration-controller.py <<'PY'
+              for field, count in {"origins": 11, "required_public": 94, "required_theorems": 67,
+                                   "required_definitions": 15, "required_inductives": 6,
+                                   "required_constructors": 6}.items():
+                  need(total[field] == count, "Fresh audit total differs: " + field)
+              need(len(axioms) == total["declarations"] and len({r["name"] for r in axioms}) == len(axioms),
+                   "Fresh exhaustive axiom record count differs")
+              need(set(total["allowed_axioms"]) == ALLOWED_AXIOMS, "Allowed recursive axioms changed")
+              need(all(set(r["axioms"]) <= ALLOWED_AXIOMS for r in axioms),
+                   "Unexpected recursive axiom")
+              need({r["module"] for r in axioms} == set(expected["owners"]), "Actual axiom origins differ")
+              for origin in origins:
+                  rows = [r for r in axioms if r["module"] == origin["module"]]
+                  need(len(rows) == origin["declarations"], "Per-origin declaration inventory differs")
+              return True, total
+          
+          def package(number, outcome):
+              descriptor, directory = attempt_dir(number)
+              candidate = descriptor["proof_source_commit"]
+              binding = read(directory / "provenance/binding.json")
+              stable, binding_error = False, None
+              try:
+                  stable = source_check(candidate) == binding
+              except Exception as error:
+                  binding_error = str(error)
+              state = directory / "state"
+              run, summary, interrupted = None, None, False
+              latest = state / "latest.json"
+              if latest.is_file():
+                  run = Path(read(latest)["run"]).resolve()
+              elif (state / "runs").is_dir():
+                  candidates = [p for p in (state / "runs").iterdir()
+                                if p.is_dir() and not p.is_symlink() and (p / "plan.json").is_file()]
+                  need(len(candidates) <= 1, "Ambiguous per-iteration run fallback")
+                  if candidates:
+                      run, interrupted = candidates[0].resolve(), True
+              if run is not None:
+                  need(run.parent == (state / "runs").resolve(), "Run escaped its private iteration state")
+                  plan = read(run / "plan.json")
+                  need(plan["source_commit"] == candidate and plan["roots"] == ROOTS
+                       and plan["source_sha256"] == binding["source_sha256"],
+                       "Iteration run plan differs")
+                  summary = read(run / "summary.json") if (run / "summary.json").is_file() else {"status": "interrupted"}
+                  interrupted = interrupted or summary.get("status") in ("running", "interrupted", "interrupted-or-invalidated",
+                      "direct-strict-running", "direct-strict-interrupted", "direct-strict-interrupted-or-invalidated")
+              exit_path = directory / "provenance/build-exit.json"
+              exit_receipt = read(exit_path) if exit_path.is_file() else None
+              compiled, audit_summary, review_error = False, None, None
+              if stable and exit_receipt and exit_receipt["exit_code"] == 0 and run is not None:
+                  try:
+                      compiled, audit_summary = strict_success(run, summary, binding)
+                  except Exception as error:
+                      review_error = str(error)
+              retryable = bool(stable and exit_receipt and exit_receipt["exit_code"] != 0
+                               and exit_receipt["tee_exit_code"] == 0 and outcome != "cancelled"
+                               and summary is not None and bool(summary.get("observed_leaf_invocations")) )
+              result = {
+                  **descriptor, "execution_route": "direct-common-_strict-after-native-admission",
+                  "workflow_producer": binding["producer"], "source_binding_stable": stable,
+                  "source_binding_error": binding_error, "build_step_outcome": outcome,
+                  "build_exit": exit_receipt, "current_run_summary": summary, "interrupted": interrupted,
+                  "strict_12_and_94_head_audit_passed": compiled, "strict_audit_summary": audit_summary,
+                  "receipt_review_error": review_error, "retryable_owned_compile_failure": retryable,
+                  "borrowed_dependency_binaries_included": False,
+                  "acceptance": "Current-iteration compiler evidence only; independent elaborated-contract and mathematical review remain required."}
+              write(directory / "result.json", result)
+              packet = directory / "compact"
+              packet.mkdir(exist_ok=False)
+              shutil.copytree(PROV, packet / "bootstrap-provenance")
+              shutil.copytree(directory / "provenance", packet / "iteration-provenance")
+              shutil.copy2(directory / "result.json", packet / "result.json")
+              shutil.copy2(TOP / "bootstrap.json", packet / "bootstrap.json")
+              source_paths = sorted(OWNED | set(FIXED) | {MANIFEST, "tools/lean/provision.py"})
+              for name in source_paths:
+                  source = REPO / name
+                  need(source.is_file() and not source.is_symlink(), "Invalid evidence source: " + name)
+                  target = packet / "proof-source" / name
+                  target.parent.mkdir(parents=True, exist_ok=True)
+                  shutil.copy2(source, target)
+              for name in ("plan.json", "latest.json"):
+                  if (state / name).is_file(): shutil.copy2(state / name, packet / name)
+              if run is not None:
+                  for source in run.glob("*.json"):
+                      target = packet / "run" / source.name
+                      target.parent.mkdir(parents=True, exist_ok=True)
+                      shutil.copy2(source, target)
+                  if (run / "logs").exists(): shutil.copytree(run / "logs", packet / "run/logs")
+                  for module in ROOTS:
+                      stem = run / "strict" / Path(*module.split("."))
+                      for source in stem.parent.glob(stem.name + ".*"):
+                          need(source.is_file() and not source.is_symlink(), "Invalid owned strict output")
+                          target = packet / "run" / source.relative_to(run)
+                          target.parent.mkdir(parents=True, exist_ok=True)
+                          shutil.copy2(source, target)
+              dependency_state = REPO / ".lean-ci/dependency-state"
+              if dependency_state.exists():
+                  for source in dependency_state.rglob("*"):
+                      if source.is_file() and source.suffix in (".json", ".log") and "toolchains" not in source.relative_to(dependency_state).parts:
+                          target = packet / "dependency-warmup" / source.relative_to(dependency_state)
+                          target.parent.mkdir(parents=True, exist_ok=True)
+                          shutil.copy2(source, target)
+              hashes = {path.relative_to(packet).as_posix(): digest(path.read_bytes())
+                        for path in sorted(packet.rglob("*")) if path.is_file()}
+              write(packet / "files-sha256.json", hashes)
+              archive = directory / "compact-evidence.zip"
+              with zipfile.ZipFile(archive, "w", compression=zipfile.ZIP_DEFLATED) as bundle:
+                  for path in sorted(packet.rglob("*")):
+                      if path.is_file(): bundle.write(path, path.relative_to(packet))
+              (directory / "compact-evidence.sha256").write_text(digest(archive.read_bytes()) + "  compact-evidence.zip\n")
+              output("strict_passed", compiled)
+              output("retryable", retryable)
+              output("directory", directory.relative_to(REPO).as_posix())
+              print(json.dumps(result, sort_keys=True), flush=True)
+          
+          def uploaded(number):
+              descriptor, directory = attempt_dir(number)
+              artifact_id = os.environ["EVIDENCE_ARTIFACT_ID"]
+              artifact_digest = os.environ["EVIDENCE_ARTIFACT_DIGEST"]
+              need(artifact_id.isdigit() and re.fullmatch(r"[0-9a-f]{64}", artifact_digest),
+                   "Missing immutable artifact identity/digest")
+              write(directory / "uploaded-evidence.json", {
+                  **descriptor, "artifact_id": int(artifact_id), "artifact_digest": artifact_digest,
+                  "artifact_url": os.environ.get("EVIDENCE_ARTIFACT_URL"),
+                  "workflow_producer": read(TOP / "bootstrap.json")["producer"]})
+          
+          def wait_for_source(number):
+              descriptor, directory = attempt_dir(number)
+              result = read(directory / "result.json")
+              need(number in (1, 2) and result["retryable_owned_compile_failure"]
+                   and not result["strict_12_and_94_head_audit_passed"], "Iteration is not eligible for a source wait")
+              previous = descriptor["proof_source_commit"]
+              previous_sources = read(directory / "provenance/binding.json")["source_sha256"]
+              poll_source(previous, previous_sources, directory)
+          
+          def poll_source(previous, previous_sources, directory):
+              deadline = time.monotonic() + 600
+              observations, seen, candidate = [], set(), None
+              token = os.environ["GH_TOKEN"]
+              def remaining():
+                  return max(0.1, deadline - time.monotonic())
+              try:
+                  while time.monotonic() < deadline:
+                      request = urllib.request.Request(
+                          "https://api.github.com/repos/gexahedron/unit-vector-flows-lean/git/ref/heads/" + BRANCH,
+                          headers={"Authorization": "Bearer " + token, "Accept": "application/vnd.github+json",
+                                   "X-GitHub-Api-Version": "2022-11-28", "User-Agent": "relative-homotopy-inert-draft"})
+                      with urllib.request.urlopen(request, timeout=min(20, remaining())) as response:
+                          remote = json.load(response)
+                      sha = remote["object"]["sha"]
+                      need(re.fullmatch(r"[0-9a-f]{40}", sha), "Unpinned remote branch response")
+                      need(remote["ref"] == "refs/heads/" + BRANCH and remote["object"]["type"] == "commit",
+                           "Unexpected watched branch response")
+                      if sha not in seen:
+                          seen.add(sha)
+                          env = os.environ.copy()
+                          env.update(GIT_CONFIG_COUNT="1", GIT_CONFIG_KEY_0="http.https://github.com/.extraheader",
+                                     GIT_CONFIG_VALUE_0="AUTHORIZATION: basic " +
+                                     base64.b64encode(("x-access-token:" + token).encode()).decode())
+                          subprocess.run(["git", "-c", "gc.auto=0", "fetch", "--no-tags",
+                                          "--no-write-fetch-head", "origin", sha],
+                                         cwd=REPO, env=env, check=True, timeout=min(45, remaining()))
+                          subprocess.run(["git", "merge-base", "--is-ancestor", previous, sha],
+                                         cwd=REPO, check=True, timeout=min(10, remaining()))
+                          changed = source_diff(sha)
+                          hashes = {name: digest(git("show", sha + ":" + name.replace(".", "/") + ".lean"))
+                                    for name in ROOTS}
+                          source_changed = hashes != previous_sources
+                          observations.append({"sha": sha, "observed_unix": time.time(),
+                                               "source_changed": source_changed, "allowed_paths": changed})
+                          write(directory / "source-wait.json", {"observations": observations, "status": "waiting"})
+                          if source_changed:
+                              candidate = sha
+                              break
+                      time.sleep(min(15, remaining()))
+              except Exception as error:
+                  write(directory / "source-wait.json", {"observations": observations,
+                        "status": "stopped-on-disallowed-change-or-fetch-error", "error": str(error)})
+                  raise
+              write(directory / "source-wait.json", {"observations": observations,
+                    "status": "source-ready" if candidate else "timeout-no-source-change",
+                    "next_proof_source_commit": candidate, "max_wait_seconds": 600})
+              output("ready", bool(candidate))
+              if candidate: output("proof_sha", candidate)
+          
+          def final_result():
+              records = []
+              for number in (1, 2, 3):
+                  descriptor = TOP / ("attempt-" + str(number) + ".json")
+                  if descriptor.is_file():
+                      _, directory = attempt_dir(number)
+                      if (directory / "result.json").is_file(): records.append(read(directory / "result.json"))
+              passed = [r for r in records if r["strict_12_and_94_head_audit_passed"]]
+              need(len(passed) <= 1, "More than one accepted compiler iteration; stop-on-success failed")
+              result = {"attempts": records, "compiler_success": bool(passed),
+                        "validated_proof_source_commit": passed[0]["proof_source_commit"] if passed else None,
+                        "acceptance": "Full fresh compiler and exhaustive audit result only; independent mathematical and elaborated-contract review required."}
+              write(TOP / "final-result.json", result)
+              print(json.dumps(result, sort_keys=True), flush=True)
+              need(bool(passed), "No iteration passed all 12 strict roots and the exact 94-head audit")
+              source_check(passed[0]["proof_source_commit"])
+          
+          def checkpoint():
+              need(shutil.disk_usage(REPO).free >= 4 * 1024**3, "Insufficient checkpoint headroom")
+              states = []
+              for number in (1, 2, 3):
+                  if (TOP / ("attempt-" + str(number) + ".json")).is_file():
+                      descriptor, directory = attempt_dir(number)
+                      states.append((descriptor, directory / "state"))
+              if not states:
+                  print("No owned iteration state; no reusable checkpoint requested.", flush=True)
+                  output("created", False)
+                  return
+              descriptor, state = states[-1]
+              source_check(descriptor["proof_source_commit"])
+              archive = REPO / ".lean-ci/iterative-checkpoint.tar.gz"
+              subprocess.run([sys.executable, "tools/lean/local_ci.py", "--repo", ".",
+                              "--state", str(state), "--cache-dir", ".lean-ci/cache",
+                              "pack", str(archive)], cwd=REPO, check=True)
+              checksum = hashlib.sha256()
+              with archive.open("rb") as stream:
+                  for block in iter(lambda: stream.read(1024 * 1024), b""):
+                      checksum.update(block)
+              (REPO / ".lean-ci/iterative-checkpoint.sha256").write_text(
+                  checksum.hexdigest() + "  iterative-checkpoint.tar.gz\n")
+              output("created", True)
+          
+          def main():
+              mode = sys.argv[1]
+              if mode == "bootstrap": bootstrap()
+              elif mode == "prepare": prepare(int(sys.argv[2]), sys.argv[3])
+              elif mode == "resources": resource_guard(attempt_dir(int(sys.argv[2]))[1])
+              elif mode == "build-exit": build_receipt(int(sys.argv[2]), int(sys.argv[3]), int(sys.argv[4]))
+              elif mode == "uploaded": uploaded(int(sys.argv[2]))
+              elif mode == "package": package(int(sys.argv[2]), sys.argv[3])
+              elif mode == "wait": wait_for_source(int(sys.argv[2]))
+              elif mode == "direct-strict": raise SystemExit(direct_strict(int(sys.argv[2])))
+              elif mode == "final": final_result()
+              elif mode == "checkpoint": checkpoint()
+              else: raise RuntimeError("Unknown inert orchestration mode")
+          
+          if __name__ == "__main__":
+              main()
+          
+          PY
+          echo 'b8d76a928d1dbc3de1c416fc67e543d88d8d3a6f670bc0f1544e1d5ea3178d8d  .lean-ci/iteration-controller.py' | sha256sum -c -
+      - name: Parse frozen helpers and all run blocks before any restore or compiler
+        id: static_preflight
+        run: |
+          python3 - <<'PY'
+          import ast, hashlib, json, re, subprocess
+          from pathlib import Path
+          helper = Path(".lean-ci/iteration-controller.py")
+          expected = "b8d76a928d1dbc3de1c416fc67e543d88d8d3a6f670bc0f1544e1d5ea3178d8d"
+          actual = hashlib.sha256(helper.read_bytes()).hexdigest()
+          assert actual == expected, (actual, expected)
+          ast.parse(helper.read_text(), filename=str(helper))
+          workflow = Path(".github/workflows/relative-homotopy-regularity-1fe023-iterative-validation.yml")
+          lines = workflow.read_text().splitlines()
+          scripts = []
+          index = 0
+          while index < len(lines):
+              line = lines[index]
+              if not line.startswith("        run: "):
+                  index += 1
+                  continue
+              value = line[len("        run: "):]
+              index += 1
+              if value == "|":
+                  block = []
+                  while index < len(lines) and (not lines[index].strip() or lines[index].startswith("          ")):
+                      block.append(lines[index][10:] if lines[index].startswith("          ") else "")
+                      index += 1
+                  scripts.append("\n".join(block) + "\n")
+              else:
+                  assert value and not value.startswith((">", "|")), "Unsupported run scalar"
+                  scripts.append(value + "\n")
+          assert scripts
+          inline_python = 0
+          for number, script in enumerate(scripts, 1):
+              assert len(script.encode()) <= 21000, ("Actions run block too large", number, len(script.encode()))
+              subprocess.run(["bash", "-n"], input=script, text=True, check=True)
+              for match in re.finditer(r"(?ms)^python3[^\n]*<<'PY'\n(.*?)^PY$", script):
+                  ast.parse(match.group(1), filename="inline-python-" + str(inline_python))
+                  inline_python += 1
+          common = ["tools/lean/ci.py", "tools/lean/local_ci.py", "tools/lean/lean_gate.py",
+                    "tools/lean/provision.py", "tools/lean/continuation_nearby_check_5f89.py"]
+          for name in common:
+              ast.parse(Path(name).read_text(), filename=name)
+          receipt = {"helper_sha256": actual, "helper_bytes": len(helper.read_bytes()),
+                     "workflow_sha256": hashlib.sha256(workflow.read_bytes()).hexdigest(),
+                     "bash_scripts_parsed": len(scripts), "inline_python_blocks_parsed": inline_python,
+                     "common_controller_asts_parsed": len(common),
+                     "max_run_bytes": max(len(script.encode()) for script in scripts),
+                     "acceptance": "Static materialization/parser checks only; no compiler or proof acceptance."}
+          target = Path(".lean-ci/validation-provenance/materialization-preflight.json")
+          target.parent.mkdir(parents=True, exist_ok=True)
+          target.write_text(json.dumps(receipt, indent=2, sort_keys=True) + "\n")
+          print(json.dumps(receipt, sort_keys=True))
+          PY
+      - name: Bind immutable workflow, initial proof and fixed dependency baseline
+        id: bootstrap
+        run: python3 .lean-ci/iteration-controller.py bootstrap
+      - name: Install pinned Lean toolchain
+        run: |
+          curl --proto '=https' --tlsv1.2 -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/elan" toolchain install "$(cat lean-toolchain)"
+      - name: Test unchanged build infrastructure
+        run: python3 -m unittest discover -s tools/lean -p 'test_*.py' -v
+      - name: Authenticate exact dependency-progress checkpoint and successful-main lineage
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$DONOR_RUN" > .lean-ci/validation-provenance/donor-run.json
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$DONOR_ARTIFACT" > .lean-ci/validation-provenance/donor-artifact.json
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$DONOR_RUN/jobs" > .lean-ci/validation-provenance/donor-jobs.json
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/48461501755" > .lean-ci/validation-provenance/upstream-successful-main-run.json
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16364568147" > .lean-ci/validation-provenance/upstream-successful-main-artifact.json
+          python3 - <<'PY'
+          import json, os, shutil
+          from pathlib import Path
+          p = Path('.lean-ci/validation-provenance')
+          r = json.loads((p / 'donor-run.json').read_text())
+          a = json.loads((p / 'donor-artifact.json').read_text())
+          assert r['id'] == int(os.environ['DONOR_RUN']) and r['run_attempt'] == 1
+          assert r['status'] == 'completed' and r['conclusion'] == 'failure'
+          assert r['event'] == 'push' and r['head_branch'] == 'codex/relative-homotopy-regularity-validation-1fe023'
+          assert r['head_sha'] == os.environ['DONOR_SOURCE_SHA']
+          assert r['head_repository']['full_name'] == os.environ['GITHUB_REPOSITORY']
+          assert r['path'] == '.github/workflows/relative-homotopy-regularity-1fe023-validation.yml'
+          assert a['id'] == int(os.environ['DONOR_ARTIFACT']) and a['name'] == 'relative-homotopy-regularity-1fe023-checkpoint-1'
+          assert not a['expired'] and a['size_in_bytes'] == 2981446871
+          assert a['digest'] == 'sha256:' + os.environ['DONOR_ZIP_SHA256']
+          assert a['workflow_run']['id'] == r['id'] and a['workflow_run']['head_sha'] == r['head_sha']
+          jobs = json.loads((p / 'donor-jobs.json').read_text())['jobs']
+          assert len(jobs) == 1 and jobs[0]['id'] == 148959281389
+          assert jobs[0]['status'] == 'completed' and jobs[0]['conclusion'] == 'failure'
+          donor_steps = {step['name']: step['conclusion'] for step in jobs[0]['steps']}
+          for name in ('Warm only the ten source-pinned Reconstruction dependencies',
+                       'Require complete external native admission after bounded warmup',
+                       'Preserve native checkpoint separately', 'Upload reusable checkpoint'):
+              assert donor_steps[name] == 'success', name
+          assert donor_steps['Fresh owned proofs and exhaustive axiom audit'] == 'failure'
+          upstream = json.loads((p / 'upstream-successful-main-run.json').read_text())
+          upstream_artifact = json.loads((p / 'upstream-successful-main-artifact.json').read_text())
+          assert upstream['id'] == 48461501755 and upstream['run_attempt'] == 1
+          assert upstream['status'] == 'completed' and upstream['conclusion'] == 'success'
+          assert upstream['event'] == 'push' and upstream['head_branch'] == 'main'
+          assert upstream['head_sha'] == 'd053b6bc5f4c52ee5e78bf4da752a9b1a8f34231'
+          assert upstream['head_repository']['full_name'] == os.environ['GITHUB_REPOSITORY']
+          assert upstream['path'] == '.github/workflows/lean-ci.yml'
+          assert upstream_artifact['id'] == 16364568147 and upstream_artifact['name'] == 'lean-checkpoint-1'
+          assert upstream_artifact['size_in_bytes'] == 2990459294
+          assert upstream_artifact['digest'] == 'sha256:13cc76862c53c0d40a496fa538ef4d797175e30855e54d64f3aa1d1675723d16'
+          assert upstream_artifact['workflow_run']['id'] == upstream['id']
+          assert upstream_artifact['workflow_run']['head_sha'] == upstream['head_sha']
+          (p / 'checkpoint-lineage.json').write_text(json.dumps({
+              'upstream_successful_main_run': upstream['id'], 'upstream_artifact': upstream_artifact['id'],
+              'upstream_tar_sha256': '4711ab7d43ebb82bf406e270dee6729a45a6c09bb47c69f66840088556a28951',
+              'dependency_progress_run': r['id'], 'dependency_progress_artifact': a['id'],
+              'donor_proof_source': '9c775a25ccba943473b52c35e9d7ef6cc0ed846a',
+              'donor_failed_owned_roots': ['JainFirst.Unconditional.RelativeHomotopyRegularity.Original',
+                  'JainFirst.Unconditional.RelativeHomotopyRegularity.Compact'],
+              'donor_original_failure': 'Lean interpreter memory limit; no source-location diagnostic',
+              'donor_compact_failure': 'Local notation hygiene and parser diagnostics',
+              'donor_owned_proof_acceptance': False,
+              'acceptance': 'Authenticated source-compatible dependency progress only; all twelve owned roots require fresh compilation.'}, indent=2) + '\n')
+          assert shutil.disk_usage('.').free >= 20 * 1024**3, 'Insufficient space for authenticated restore'
+          PY
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$DONOR_ARTIFACT/zip" > .lean-ci/donor.zip
+      - name: Verify complete transport and restore with unchanged controller
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import hashlib, json, os, shutil, tarfile, zipfile
+          from pathlib import Path
+          p = Path('.lean-ci'); archive = p / 'donor.zip'
+          def digest(path):
+              with path.open('rb') as f: return hashlib.file_digest(f, 'sha256').hexdigest()
+          assert archive.stat().st_size == 2981446871
+          assert digest(archive) == os.environ['DONOR_ZIP_SHA256']
+          extracted = p / 'donor-transport'; extracted.mkdir()
+          with zipfile.ZipFile(archive) as z:
+              infos = z.infolist()
+              assert len(infos) == 2 and {i.filename for i in infos} == {'validation-checkpoint.tar.gz', 'validation-checkpoint.sha256'}
+              assert all(not i.is_dir() and not (i.flag_bits & 1) for i in infos)
+              assert z.getinfo('validation-checkpoint.tar.gz').file_size == 2981446449
+              assert z.getinfo('validation-checkpoint.sha256').file_size <= 256
+              for name in ('validation-checkpoint.tar.gz', 'validation-checkpoint.sha256'):
+                  with z.open(name) as src, (extracted / name).open('xb') as dst: shutil.copyfileobj(src, dst)
+          checkpoint = extracted / 'validation-checkpoint.tar.gz'
+          assert digest(checkpoint) == os.environ['DONOR_TAR_SHA256']
+          assert (extracted / 'validation-checkpoint.sha256').read_text().split()[0] == os.environ['DONOR_TAR_SHA256']
+          archive.unlink()
+          expanded = 0; names = set(); marker_bytes = None
+          with tarfile.open(checkpoint, 'r|gz') as tar:
+              for member in tar:
+                  assert member.isfile() and member.name not in names and member.size >= 0
+                  names.add(member.name); expanded += member.size
+                  if member.name == 'checkpoint.json': marker_bytes = tar.extractfile(member).read()
+          assert marker_bytes is not None
+          marker = json.loads(marker_bytes)
+          assert names == set(marker['files_sha256']) | {'checkpoint.json'}
+          assert marker['source_commit'] == os.environ['DONOR_SOURCE_SHA']
+          assert marker['producer']['GITHUB_RUN_ID'] == os.environ['DONOR_RUN']
+          assert marker['producer']['GITHUB_RUN_ATTEMPT'] == '1'
+          (p / 'validation-provenance/donor-checkpoint.json').write_bytes(marker_bytes)
+          free = shutil.disk_usage('.').free
+          assert free >= expanded + 2 * 1024**3, 'Insufficient space for full authenticated staging'
+          (p / 'validation-provenance/transport.json').write_text(json.dumps({
+              'zip_sha256': os.environ['DONOR_ZIP_SHA256'], 'checkpoint_sha256': os.environ['DONOR_TAR_SHA256'],
+              'zip_bytes': 2981446871, 'checkpoint_bytes': 2981446449, 'zip_inventory_exact': True,
+              'expanded_regular_file_bytes': expanded, 'tar_file_count': len(names), 'free_before_restore': free,
+              'checkpoint_marker_sha256': hashlib.sha256(marker_bytes).hexdigest(),
+              'zip_crc_verified': True, 'acceptance': 'Transport integrity only; common restore checks complete tar inventory and ABI.'}, indent=2) + '\n')
+          PY
+          python3 tools/lean/local_ci.py --repo . --state .lean-ci/donor-state --cache-dir .lean-ci/cache restore .lean-ci/donor-transport/validation-checkpoint.tar.gz --sha256 "$DONOR_TAR_SHA256" 2>&1 | tee .lean-ci/validation-provenance/restore.log
+          rm .lean-ci/donor-transport/validation-checkpoint.tar.gz
+      - name: Restore locked package sources and official mathlib cache
+        run: |
+          lake --keep-toolchain env true
+          lake exe cache get
+          git diff --exit-code -- lean-toolchain lakefile.toml lake-manifest.json
+      - name: Inspect all external imports and allow only the bounded Reconstruction branch
+        id: admission
+        run: |
+          python3 - <<'PY'
+          import json, shutil
+          from pathlib import Path
+          available = int(next(l for l in Path('/proc/meminfo').read_text().splitlines() if l.startswith('MemAvailable:')).split()[1]) * 1024
+          effective = available; groups = []
+          for limit, usage in (('/sys/fs/cgroup/memory.max', '/sys/fs/cgroup/memory.current'), ('/sys/fs/cgroup/memory/memory.limit_in_bytes', '/sys/fs/cgroup/memory/memory.usage_in_bytes')):
+              if Path(limit).is_file() and Path(usage).is_file() and Path(limit).read_text().strip() != 'max':
+                  headroom = max(0, int(Path(limit).read_text()) - int(Path(usage).read_text()))
+                  effective = min(effective, headroom); groups.append({'limit_file': limit, 'headroom_bytes': headroom})
+          result = {'mem_available_bytes': available, 'effective_memory_headroom_bytes': effective,
+              'cgroup_limits': groups, 'required_memory_bytes': 5500 * 1024**2, 'free_disk_bytes': shutil.disk_usage('.').free}
+          Path('.lean-ci/validation-provenance/admission-resources.json').write_text(json.dumps(result, indent=2) + '\n')
+          print(json.dumps(result, sort_keys=True), flush=True)
+          assert effective >= result['required_memory_bytes'], 'Insufficient memory for one 3500MiB worker plus controller margin'
+          PY
+          python3 - <<'PY'
+          import importlib.util, json, os, re, subprocess
+          from pathlib import Path
+          repo = Path.cwd()
+          def load(name, path):
+              spec = importlib.util.spec_from_file_location(name, path)
+              module = importlib.util.module_from_spec(spec); spec.loader.exec_module(module); return module
+          ci = load('unchanged_ci', repo / 'tools/lean/ci.py')
+          helper = load('unchanged_import_parser', repo / 'tools/lean/continuation_nearby_check_5f89.py')
+          binding = json.loads(Path('.lean-ci/validation-provenance/binding.json').read_text())
+          owned = set(binding['owned_roots'])
+          external = sorted({d for m in owned for d in helper.imports(repo / (m.replace('.', '/') + '.lean'))} - owned)
+          identity = ci.identity(repo); key = ci.abi_key(identity)
+          assert key == '46bc52e7df9951794fac271d46a5013a'
+          assert identity['compiler_sha256'] == 'db7f559d05795e7af52e42bc966c90240a39dcb9712161c54c97afa546e20c00'
+          # Lean is shipped by the pinned toolchain, not a workspace Lake target.
+          prefix = Path(subprocess.check_output(['lean', '--print-prefix'], text=True).strip())
+          builtin_expected = {
+              'Lean.ilean': '5b554f08100bc82ab76e8d7b126b5dba773f1ec59e875f416fa7d2c1eaf04ca0',
+              'Lean.ir': 'ccb45d8b0732f4e976348cb9e0c4eafd89ef22d3a230f034723713874752eb4f',
+              'Lean.ir.sig': '2c39c1e6202d380a40a3293370945ff1e97b09b33883138529154fa01bcb1ae9',
+              'Lean.olean': '43a7f55f4bec7d36995b192458dcec538d6cdb76dd915b3c39ebce74219dacf2',
+              'Lean.olean.private': '9e242bf053bfab6600ee3e1e01b73b72e71fc998109a1e91f8e008526a23e015',
+              'Lean.olean.server': '6ebefbb244288f42adc97ffc05ba1740aeb6084dc9614f99911cae033821e153',
+          }
+          builtin_actual = {name: ci.digest(prefix / 'lib/lean' / name) for name in builtin_expected}
+          assert builtin_actual == builtin_expected
+          assert 'Lean' in external
+          native = [m for m in external if m != 'Lean']
+          assert len(native) == 22 and 'Mathlib.Topology.Baire.BaireMeasurable' in native
+          env = os.environ.copy(); env.update(LAKE_ARTIFACT_CACHE='true', LAKE_RESTORE_ARTIFACTS='true', LAKE_CACHE_DIR=str(repo / '.lean-ci/cache' / key))
+          command = ['lake', '--no-ansi', '--wfail', '--no-build', 'build'] + ['+' + m + ':olean' for m in native]
+          with Path('.lean-ci/validation-provenance/import-admission.log').open('w') as log:
+              result = subprocess.run(command, env=env, stdout=log, stderr=subprocess.STDOUT)
+          Path('.lean-ci/validation-provenance/import-admission.json').write_text(json.dumps({
+              'identity': identity, 'external_imports': external, 'owned_excluded': sorted(owned),
+              'toolchain_builtin_companion_sha256': builtin_actual, 'native_external_imports': native,
+              'command': command, 'exit_code': result.returncode, 'acceptance': 'Native no-build cache admission only.'}, indent=2) + '\n')
+          admission_log = Path('.lean-ci/validation-provenance/import-admission.log').read_text()
+          print(admission_log)
+          warmup = result.returncode != 0
+          allowed = sorted([
+              'JainFirst.EmbeddedStripAreaBound',
+              'JainFirst.NativePairedCompletedZeroEnergyReadout',
+              'JainFirst.NativePairedCompletedZeroRegularity',
+              'JainFirst.NativeStripDensityBound',
+              'JainFirst.Pairwise.NativeSelectedContinuationSectionNativeZero',
+              'JainFirst.Pairwise.NativeSelectedContinuationZeroChartsAnchoredLongitudinal',
+              'JainFirst.Pairwise.NativeSelectedContinuationZeroChartsEnergy',
+              'JainFirst.Pairwise.NativeSelectedContinuationZeroChartsReconstruction',
+              'JainFirst.Unconditional.CrossBlock.Compactness.Basic',
+              'JainFirst.Unconditional.CrossBlock.Compactness.DensityBound',
+          ])
+          if warmup:
+              failed = set(re.findall(r'^- ([A-Za-z0-9_.]+)$', admission_log, re.M))
+              errors = [line for line in admission_log.splitlines() if line.startswith('error:')]
+              assert result.returncode == 3 and failed and failed <= set(allowed), 'Unexpected cold dependency frontier'
+              assert errors and all(line == 'error: target is out-of-date and needs to be rebuilt' for line in errors), 'Unexpected native admission failure'
+              expected = {m: __import__('hashlib').sha256(subprocess.check_output([
+                  'git', 'show', os.environ['PROOF_SOURCE_SHA'] + ':' + m.replace('.', '/') + '.lean'])).hexdigest() for m in allowed}
+              assert {m: ci.digest(repo / (m.replace('.', '/') + '.lean')) for m in allowed} == expected
+              Path('.lean-ci/validation-provenance/dependency-warmup-request.json').write_text(json.dumps({
+                  'roots': allowed, 'observed_missing': sorted(failed), 'source_sha256': expected,
+                  'proof_source_commit': os.environ['PROOF_SOURCE_SHA'],
+                  'acceptance': 'Precisely bounded dependency progress only.'}, indent=2) + '\n')
+          with Path(os.environ['GITHUB_OUTPUT']).open('a') as output:
+              output.write('warmup=' + str(warmup).lower() + '\n')
+          PY
+      - name: Warm only the ten source-pinned Reconstruction dependencies
+        if: steps.admission.outputs.warmup == 'true'
+        timeout-minutes: 10
+        run: |
+          python3 - <<'PY'
+          import json, os, re, subprocess
+          from pathlib import Path
+          repo = Path.cwd()
+          request = json.loads(Path('.lean-ci/validation-provenance/dependency-warmup-request.json').read_text())
+          allowed = sorted([
+              'JainFirst.EmbeddedStripAreaBound',
+              'JainFirst.NativePairedCompletedZeroEnergyReadout',
+              'JainFirst.NativePairedCompletedZeroRegularity',
+              'JainFirst.NativeStripDensityBound',
+              'JainFirst.Pairwise.NativeSelectedContinuationSectionNativeZero',
+              'JainFirst.Pairwise.NativeSelectedContinuationZeroChartsAnchoredLongitudinal',
+              'JainFirst.Pairwise.NativeSelectedContinuationZeroChartsEnergy',
+              'JainFirst.Pairwise.NativeSelectedContinuationZeroChartsReconstruction',
+              'JainFirst.Unconditional.CrossBlock.Compactness.Basic',
+              'JainFirst.Unconditional.CrossBlock.Compactness.DensityBound',
+          ])
+          assert request['roots'] == allowed
+          assert request['observed_missing'] and set(request['observed_missing']) <= set(allowed)
+          state = repo / '.lean-ci/dependency-state'
+          command = ['python3', 'tools/lean/local_ci.py', '--repo', str(repo),
+                     '--state', str(state), '--cache-dir', str(repo / '.lean-ci/cache')]
+          plan_command = command + ['plan', '--output', str(state / 'plan.json')]
+          for module in allowed: plan_command += ['--module', module]
+          log_path = Path('.lean-ci/validation-provenance/dependency-warmup.log')
+          with log_path.open('w') as log:
+              subprocess.run(plan_command, stdout=log, stderr=subprocess.STDOUT, check=True)
+              plan = json.loads((state / 'plan.json').read_text())
+              assert plan['roots'] == allowed and not plan['audits'] and not plan['whole_project']
+              assert plan['base'] is None and not plan['changed_paths']
+              # Checkout is the immutable initial proof; producer remains separately recorded.
+              assert plan['source_commit'] == os.environ['PROOF_SOURCE_SHA']
+              assert plan['source_sha256'] == request['source_sha256']
+              build_command = command + ['build', '--plan', str(state / 'plan.json'),
+                                          '--jobs', '1', '--memory-mib', '3500']
+              process = subprocess.Popen(build_command, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, bufsize=1)
+              built = []; violation = None
+              try:
+                  for line in process.stdout:
+                      log.write(line); log.flush(); print(line, end='', flush=True)
+                      match = re.search(r'\b(?:Built|Building)\s+([A-Za-z0-9_.]+)', line)
+                      if match:
+                          module = match.group(1); built.append(module)
+                          if module not in allowed:
+                              violation = module; process.terminate(); break
+                  code = process.wait(timeout=30) if violation else process.wait()
+              finally:
+                  if process.poll() is None: process.terminate(); process.wait(timeout=30)
+              Path('.lean-ci/validation-provenance/dependency-warmup-result.json').write_text(json.dumps({
+                  'roots': allowed, 'source_sha256': plan['source_sha256'], 'command': build_command,
+                  'reported_built_modules': built, 'unexpected_module': violation, 'exit_code': code,
+                  'acceptance': 'Dependency progress only; owned fresh proof and audit gate remain separate.'}, indent=2) + '\n')
+              assert code == 0 and violation is None, 'Bounded dependency warmup failed'
+          PY
+      - name: Require complete external native admission after bounded warmup
+        id: native_admission_complete
+        run: |
+          python3 - <<'PY'
+          import json, os, subprocess
+          from pathlib import Path
+          before = json.loads(Path('.lean-ci/validation-provenance/import-admission.json').read_text())
+          key = '46bc52e7df9951794fac271d46a5013a'
+          env = os.environ.copy(); env.update(LAKE_ARTIFACT_CACHE='true', LAKE_RESTORE_ARTIFACTS='true', LAKE_CACHE_DIR=str(Path('.lean-ci/cache', key).resolve()))
+          command = before['command']
+          with Path('.lean-ci/validation-provenance/final-import-admission.log').open('w') as log:
+              result = subprocess.run(command, env=env, stdout=log, stderr=subprocess.STDOUT)
+          Path('.lean-ci/validation-provenance/final-import-admission.json').write_text(json.dumps({
+              'command': command, 'external_imports': before['external_imports'], 'exit_code': result.returncode,
+              'acceptance': 'Every external package/project import must be current before owned compilation.'}, indent=2) + '\n')
+          print(Path('.lean-ci/validation-provenance/final-import-admission.log').read_text())
+          raise SystemExit(result.returncode)
+          PY
+
+
+      - name: Bind proof, re-admit native imports and plan all twelve roots (1/3)
+        id: prepare_1
+        if: ${{ always() && steps.native_admission_complete.outcome == 'success' }}
+        timeout-minutes: 5
+        env:
+          PROOF_CANDIDATE: ${{ env.PROOF_SOURCE_SHA }}
+        run: python3 .lean-ci/iteration-controller.py prepare 1 "$PROOF_CANDIDATE"
+      - name: Direct fresh twelve roots and exhaustive audit (1/3)
+        id: fresh_1
+        if: ${{ always() && steps.prepare_1.outcome == 'success' }}
+        continue-on-error: true
+        timeout-minutes: 26
+        env:
+          ATTEMPT_DIR: ${{ steps.prepare_1.outputs.directory }}
+        run: |
+          set -euo pipefail
+          set +e
+          python3 .lean-ci/iteration-controller.py direct-strict 1 \
+            2>&1 | tee "$ATTEMPT_DIR/provenance/build.log"
+          codes=("${PIPESTATUS[@]}")
+          set -e
+          python3 .lean-ci/iteration-controller.py build-exit 1 "${codes[0]}" "${codes[1]}"
+          if [[ "${codes[0]}" != 0 ]]; then exit "${codes[0]}"; fi
+          exit "${codes[1]}"
+      - name: Bind and package this iteration's complete evidence (1/3)
+        id: evidence_1
+        if: ${{ always() && steps.prepare_1.outcome == 'success' && steps.fresh_1.outcome != 'skipped' }}
+        env:
+          FRESH_OUTCOME: ${{ steps.fresh_1.outcome }}
+        run: python3 .lean-ci/iteration-controller.py package 1 "$FRESH_OUTCOME"
+      - name: Upload immutable compact evidence before any repair wait (1/3)
+        id: upload_1
+        if: ${{ always() && steps.evidence_1.outcome == 'success' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: relative-homotopy-1fe023-${{ github.run_id }}-${{ github.run_attempt }}-iteration-1-${{ steps.prepare_1.outputs.proof_sha }}
+          path: |
+            ${{ steps.evidence_1.outputs.directory }}/compact-evidence.zip
+            ${{ steps.evidence_1.outputs.directory }}/compact-evidence.sha256
+          if-no-files-found: error
+          include-hidden-files: true
+          retention-days: 14
+          compression-level: 0
+      - name: Record published artifact identity (1/3)
+        id: uploaded_1
+        if: ${{ always() && steps.upload_1.outcome == 'success' }}
+        env:
+          EVIDENCE_ARTIFACT_ID: ${{ steps.upload_1.outputs.artifact-id }}
+          EVIDENCE_ARTIFACT_DIGEST: ${{ steps.upload_1.outputs.artifact-digest }}
+          EVIDENCE_ARTIFACT_URL: ${{ steps.upload_1.outputs.artifact-url }}
+        run: python3 .lean-ci/iteration-controller.py uploaded 1
+      - name: Wait at most ten minutes for a source repair after iteration 1
+        id: wait_1
+        if: ${{ always() && steps.uploaded_1.outcome == 'success' && steps.evidence_1.outputs.retryable == 'true' && steps.evidence_1.outputs.strict_passed != 'true' }}
+        timeout-minutes: 11
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 .lean-ci/iteration-controller.py wait 1
+
+      # Attempt 2: no candidate source changes are admitted during this block.
+      - name: Bind proof, re-admit native imports and plan all twelve roots (2/3)
+        id: prepare_2
+        if: ${{ always() && steps.wait_1.outcome == 'success' && steps.wait_1.outputs.ready == 'true' }}
+        timeout-minutes: 5
+        env:
+          PROOF_CANDIDATE: ${{ steps.wait_1.outputs.proof_sha }}
+        run: python3 .lean-ci/iteration-controller.py prepare 2 "$PROOF_CANDIDATE"
+      - name: Direct fresh twelve roots and exhaustive audit (2/3)
+        id: fresh_2
+        if: ${{ always() && steps.prepare_2.outcome == 'success' }}
+        continue-on-error: true
+        timeout-minutes: 26
+        env:
+          ATTEMPT_DIR: ${{ steps.prepare_2.outputs.directory }}
+        run: |
+          set -euo pipefail
+          set +e
+          python3 .lean-ci/iteration-controller.py direct-strict 2 \
+            2>&1 | tee "$ATTEMPT_DIR/provenance/build.log"
+          codes=("${PIPESTATUS[@]}")
+          set -e
+          python3 .lean-ci/iteration-controller.py build-exit 2 "${codes[0]}" "${codes[1]}"
+          if [[ "${codes[0]}" != 0 ]]; then exit "${codes[0]}"; fi
+          exit "${codes[1]}"
+      - name: Bind and package this iteration's complete evidence (2/3)
+        id: evidence_2
+        if: ${{ always() && steps.prepare_2.outcome == 'success' && steps.fresh_2.outcome != 'skipped' }}
+        env:
+          FRESH_OUTCOME: ${{ steps.fresh_2.outcome }}
+        run: python3 .lean-ci/iteration-controller.py package 2 "$FRESH_OUTCOME"
+      - name: Upload immutable compact evidence before any repair wait (2/3)
+        id: upload_2
+        if: ${{ always() && steps.evidence_2.outcome == 'success' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: relative-homotopy-1fe023-${{ github.run_id }}-${{ github.run_attempt }}-iteration-2-${{ steps.prepare_2.outputs.proof_sha }}
+          path: |
+            ${{ steps.evidence_2.outputs.directory }}/compact-evidence.zip
+            ${{ steps.evidence_2.outputs.directory }}/compact-evidence.sha256
+          if-no-files-found: error
+          include-hidden-files: true
+          retention-days: 14
+          compression-level: 0
+      - name: Record published artifact identity (2/3)
+        id: uploaded_2
+        if: ${{ always() && steps.upload_2.outcome == 'success' }}
+        env:
+          EVIDENCE_ARTIFACT_ID: ${{ steps.upload_2.outputs.artifact-id }}
+          EVIDENCE_ARTIFACT_DIGEST: ${{ steps.upload_2.outputs.artifact-digest }}
+          EVIDENCE_ARTIFACT_URL: ${{ steps.upload_2.outputs.artifact-url }}
+        run: python3 .lean-ci/iteration-controller.py uploaded 2
+      - name: Wait at most ten minutes for a source repair after iteration 2
+        id: wait_2
+        if: ${{ always() && steps.uploaded_2.outcome == 'success' && steps.evidence_2.outputs.retryable == 'true' && steps.evidence_2.outputs.strict_passed != 'true' }}
+        timeout-minutes: 11
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 .lean-ci/iteration-controller.py wait 2
+
+      # Attempt 3: no candidate source changes are admitted during this block.
+      - name: Bind proof, re-admit native imports and plan all twelve roots (3/3)
+        id: prepare_3
+        if: ${{ always() && steps.wait_2.outcome == 'success' && steps.wait_2.outputs.ready == 'true' }}
+        timeout-minutes: 5
+        env:
+          PROOF_CANDIDATE: ${{ steps.wait_2.outputs.proof_sha }}
+        run: python3 .lean-ci/iteration-controller.py prepare 3 "$PROOF_CANDIDATE"
+      - name: Direct fresh twelve roots and exhaustive audit (3/3)
+        id: fresh_3
+        if: ${{ always() && steps.prepare_3.outcome == 'success' }}
+        continue-on-error: true
+        timeout-minutes: 26
+        env:
+          ATTEMPT_DIR: ${{ steps.prepare_3.outputs.directory }}
+        run: |
+          set -euo pipefail
+          set +e
+          python3 .lean-ci/iteration-controller.py direct-strict 3 \
+            2>&1 | tee "$ATTEMPT_DIR/provenance/build.log"
+          codes=("${PIPESTATUS[@]}")
+          set -e
+          python3 .lean-ci/iteration-controller.py build-exit 3 "${codes[0]}" "${codes[1]}"
+          if [[ "${codes[0]}" != 0 ]]; then exit "${codes[0]}"; fi
+          exit "${codes[1]}"
+      - name: Bind and package this iteration's complete evidence (3/3)
+        id: evidence_3
+        if: ${{ always() && steps.prepare_3.outcome == 'success' && steps.fresh_3.outcome != 'skipped' }}
+        env:
+          FRESH_OUTCOME: ${{ steps.fresh_3.outcome }}
+        run: python3 .lean-ci/iteration-controller.py package 3 "$FRESH_OUTCOME"
+      - name: Upload immutable compact evidence before any repair wait (3/3)
+        id: upload_3
+        if: ${{ always() && steps.evidence_3.outcome == 'success' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: relative-homotopy-1fe023-${{ github.run_id }}-${{ github.run_attempt }}-iteration-3-${{ steps.prepare_3.outputs.proof_sha }}
+          path: |
+            ${{ steps.evidence_3.outputs.directory }}/compact-evidence.zip
+            ${{ steps.evidence_3.outputs.directory }}/compact-evidence.sha256
+          if-no-files-found: error
+          include-hidden-files: true
+          retention-days: 14
+          compression-level: 0
+      - name: Record published artifact identity (3/3)
+        id: uploaded_3
+        if: ${{ always() && steps.upload_3.outcome == 'success' }}
+        env:
+          EVIDENCE_ARTIFACT_ID: ${{ steps.upload_3.outputs.artifact-id }}
+          EVIDENCE_ARTIFACT_DIGEST: ${{ steps.upload_3.outputs.artifact-digest }}
+          EVIDENCE_ARTIFACT_URL: ${{ steps.upload_3.outputs.artifact-url }}
+        run: python3 .lean-ci/iteration-controller.py uploaded 3
+
+      - name: Require one complete strict twelve-root and exhaustive audit success
+        id: verdict
+        if: ${{ always() }}
+        run: python3 .lean-ci/iteration-controller.py final
+      - name: Preserve bootstrap, wait, artifact and final-status receipts
+        if: ${{ always() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: relative-homotopy-1fe023-${{ github.run_id }}-${{ github.run_attempt }}-iteration-control
+          path: |
+            .lean-ci/iterations/bootstrap.json
+            .lean-ci/iterations/attempt-*.json
+            .lean-ci/iterations/final-result.json
+            .lean-ci/iterations/*/source-wait.json
+            .lean-ci/iterations/*/uploaded-evidence.json
+            .lean-ci/iterations/*/result.json
+            .lean-ci/iterations/*/provenance/**
+            .lean-ci/validation-provenance/**
+          if-no-files-found: error
+          include-hidden-files: true
+          retention-days: 14
+          compression-level: 6
+      - name: Preserve shared native progress after all compact evidence
+        id: checkpoint
+        if: ${{ always() && steps.bootstrap.outcome == 'success' }}
+        run: python3 .lean-ci/iteration-controller.py checkpoint
+      - name: Upload the reusable checkpoint separately
+        if: ${{ always() && steps.checkpoint.outcome == 'success' && steps.checkpoint.outputs.created == 'true' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: relative-homotopy-1fe023-${{ github.run_id }}-${{ github.run_attempt }}-iterative-checkpoint
+          path: |
+            .lean-ci/iterative-checkpoint.tar.gz
+            .lean-ci/iterative-checkpoint.sha256
+          if-no-files-found: error
+          include-hidden-files: true
+          retention-days: 14
+          compression-level: 0
+
