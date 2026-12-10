@@ -165,7 +165,7 @@ theorem stateCoefficient_limit_of_fullBackground
       (((hH.fderiv_of_isOpen (m := ∞) hU (by simp)).comp
         (contDiffOn_id.prodMk contDiffOn_const) hInto).clm_comp
           (contDiffOn_const (𝕜 := ℝ) (c := ContinuousLinearMap.inr ℝ Jet Fibre)))
-  obtain ⟨D,hD,U',hU',hKU',he⟩ := exists_smoothReadout_eq_near_compact hc P.reference.backgroundDomain_open P.reference.background_mem c hcC
+  obtain ⟨D,hD,U',hU',hKU',he⟩ := JainFirst.Pairwise.NativeSelectedContinuationFredholm.exists_smoothReadout_eq_near_compact hc P.reference.backgroundDomain_open P.reference.background_mem c hcC
   obtain ⟨R,hR⟩ := hc.exists_bound_of_continuousOn (f := id) continuousOn_id
   obtain ⟨M,hM⟩ := (isCompact_closedBall (0 : Jet) R).exists_bound_of_continuousOn
     (hD.continuous_fderiv (by simp)).continuousOn
