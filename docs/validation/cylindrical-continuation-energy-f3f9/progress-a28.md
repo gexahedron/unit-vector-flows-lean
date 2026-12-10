@@ -1,0 +1,17 @@
+# Uniform cylindrical continuation energy: current checkpoint
+
+The claimed action is `cylindrical-continuation-energy` (issue #228, draft PR #229). It remains **Open**. The user's commit, push, merge and build-evidence publication authorization is in force.
+
+The exact current proof candidate is `a28a9a0d9208e82a3b438a48ca3500458aa3a452`. Run **48502473923**, attempt **1**, job **148999926128** is checking all eight owned roots with the unchanged common compiler controller. Its source/controller checks passed and the runner started; no final acceptance is recorded in this checkpoint.
+
+The three earlier producer packets are preserved as failed evidence. The latest failed source, `ab2d84cb`, compiled PhysicalAreaRelative but stopped on two unused endpoint tactic tails and two local-notation/named-argument collisions. The a28 repair removes only those tails and quotes the same binder names. Independent exact-file source review confirms all theorem headers, selected witnesses, hypotheses, full solution carriers and constant quantifiers are unchanged.
+
+The proof uses the existing physical continuation-energy identity, the original cap/class attachment, a uniform lower collar bound, the original area-degree calibration, and finite complete endpoint carriers. Each reference is chosen over the whole neck/parameter carrier. One constant is required before both directions, full endpoint pairs, every nonnegative neck, allowed perturbations and actual strips. The prescribed parameter balls and original geometric context remain fixed before that constant.
+
+An isolated normal blueprint build has passed at main `58abe02da7f225570adffc57046f083269e20a33`, with the target still Open: **761 nodes, 2038 arrows, 235 archived records; 618 proved, 134 open, 9 conditional**. It preserves all ten peer removals and the exact frozen geometry. The entire original target statement, assumptions and five proved prerequisites are unchanged. The four direct consumers remain Open. Promotion of only this action would change that snapshot to 619 proved /133 open /9 conditional; counts must be recomputed on the actual integration base.
+
+The original input audit covers all 10802 pre-existing JainFirst files and all pinned root/config/controller inputs through main58; none changed. The same17 additive Lean files are retained. A newer native checkpoint is merely screened; the active producer continues to use its original reviewed donor.
+
+The revision46 paper plus the exact four-line Hamiltonian/end convention dictionary is rebuilt and reviewed under `paper-rebase-d855/`. Its PDF has54 pages and SHA256 `dad11f7d1c6fc2a44b4ea1f03631f0363c06e3a5d6a71c4b468ca417086b3647`. All88 manuscript phrases were checked against both actual PDFs; nine reading ranges require the substantively reviewed updates. The active paper/blueprint has not yet been replaced by this preparation.
+
+Required next steps: authenticate the actual successful scoped packet; replay the unchanged verifier; extract and independently review every actual public/private type and originating definition body; reconcile the latest main without input drift; update only the target's accepted evidence/status and matching curated records; run the unchanged normal blueprint builder; review the generated diff; merge PR #229 and release claim #228. The inactive a28 receiver checkpoint `0f3f66d4c1bfef59ad87a9ed3da2fbada12c7cd3` is available only as a reviewed fallback if local replay becomes unavailable.

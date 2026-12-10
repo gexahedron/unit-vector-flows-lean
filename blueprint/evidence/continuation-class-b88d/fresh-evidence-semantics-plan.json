@@ -1,0 +1,68 @@
+{
+  "schema": "b88d-conditional-fresh-evidence-plan-v1",
+  "prepared_at_utc": "2026-12-10 14:25:29 UTC",
+  "repository": "gexahedron/unit-vector-flows-lean",
+  "status": "conditional evidence plan only; it is not a successful execution receipt",
+  "reviewed_controls": {
+    "source_commit": "4d07381fcdd4596701b2a7b9efa01474d2f38240",
+    "ci_py_blob": "e54aab6a61d786c96d0ea94301f92240e4296ae5",
+    "lean_gate_blob": "6ca3bf0ddf9629f721a4c1c494534d33da641d4b",
+    "workflow_blob": "e0b977163e7c0807ed16a601cce58e8fb57b4c06",
+    "agents_blob": "e3eea0585ed8d7980872d63438d6e1a58bc98fac"
+  },
+  "current_contribution": {
+    "implementation_origins": 28,
+    "required_public_heads": 55,
+    "required_theorems": 54,
+    "required_definitions": 1,
+    "total_fresh_roots_including_audit": 29,
+    "audit_blob": "129f2230a5a973ab508323ed2588f49c1ac2811b",
+    "manifest_blob": "4abf202bc3ab2b31c56cfc43d79f4a16f439f066"
+  },
+  "necessary_observations_in_complete_job_evidence": [
+    "Bind API run/event/attempt/head and the actual logged plan.source_commit. Check all29 selected roots, the single audit, action name, whole_project flag and every source_sha256 entry against the intended source snapshot. For a PR checkout, distinguish its merge source from the API topic head.",
+    "Require the Incremental build and scoped fresh checks step itself to be completed/success, not skipped, cancelled or merely followed by successful cache/upload steps. Its bash command has no failure-swallowing suffix; ci.py and lean_gate propagate their subprocess return codes.",
+    "Require the logged FRESH:true environment and the shell clause adding --fresh, followed by the actual '+ lake env ... _strict ...' command. The private strict driver is only invoked after a successful incremental Lake --wfail build.",
+    "After that unique fresh-driver boundary, enumerate exactly29 distinct owned compiler invocations. Each must name the expected source file, -DwarningAsError=true, a fresh run's strict/JainFirst/... .olean and .ilean destination, and the same fresh run directory. Dependency/version probes and incremental replay output are not counted.",
+    "Extract and retain every complete fresh-phase audit JSON line, not merely its final summary or a browser screenshot. Preserve the full raw log first. Independently validate the55 PUBLIC records, one CONTRACT body, all AXIOMS declaration records,28 ORIGIN summaries and one TOTAL.",
+    "Bind the observed runtime version/commit and ABI cache key, workflow/controller/configuration blobs and actual restored cache key. Archive metadata may be recorded from GitHub and the packaging log, clearly labelled as reported metadata unless its bytes were actually retrieved and verified."
+  ],
+  "implications_of_success_under_the_reviewed_driver": [
+    "fresh_project_namespace creates a new run/strict directory with exist_ok=False, borrows only unchanged JainFirst dependencies, excludes every owned basename.* output including companions, and explicitly rejects any leaked owned output. Fresh compilation prepends this private namespace to LEAN_PATH.",
+    "_strict_check_seeded topologically orders the owned source dependency graph and never marks a root passed merely because a cache entry exists. It runs each eligible root through the real compiler gate with warningAsError=true, and only adds it to passed when that compiler returns0 and the per-invocation source/import hash checks pass.",
+    "The only successful return from _strict_check_seeded requires len(passed)==len(plan.roots). With the nonempty29-root plan and all29 observed commands, success therefore entails a clean fresh compile of every implementation root and the audit.",
+    "Per-invocation stability compares the selected imported artifact hash map before and after compilation, including basename companions of imported .olean files, and rechecks the owned source against its planned SHA256. These are pre/post equality checks, not a claim that no transient modification was mathematically possible.",
+    "strict_check additionally rechecks every borrowed original source artifact and its private target against the hash recorded at borrowing, returning failure on disagreement. Its provenance map is written to strict-inherited.json.",
+    "build checks all owned source hashes again and compares the complete compiler/platform/Lake/configuration identity to its initial value before returning success. main and the gate propagate this return code to the workflow.",
+    "Thus a successful compiler step with the required raw observations supports the precise statement: all29 owned roots were freshly compiled, and the pinned driver's source/import/borrowed-input/configuration stability checks returned success. This is inference from reviewed executable control flow plus the observed successful run, not independent local rehashing of all its artifacts."
+  ],
+  "complete_audit_validation": [
+    "Parse only rows after the unique fresh-driver invocation and before the next workflow step. Incremental audit output may be replayed and must not be mixed into fresh evidence.",
+    "Match all55 unique required public names to their expected actual module owner and declaration kind. There must be54 theorems and one definition, with no private required public head. Preserve each untruncated configured pretty-printed type, its universe parameter list and type fingerprint.",
+    "Require one complete coefficientLowerEmbedding definition body with its owner and body fingerprint. A complete configured pretty-print without the omission marker is not a serialization of every implicit Expr argument; independent source/contract review remains necessary.",
+    "Preserve every actual-origin AXIOMS row, including private and generated declarations. Actual ownership comes from getModuleIdxFor?, not declaration namespaces. Reject missing/duplicate names, unexpected owners, missing types or any recursive axiom outside propext, Classical.choice and Quot.sound.",
+    "Cross-check every required PUBLIC row against its corresponding exported, nonprivate, required AXIOMS row, with the same owner/kind/type/fingerprint. Match all28 origin summaries and the total to the actual row counts, private/exported/required counts, required kinds and axiom unions.",
+    "Preserve u64 type/body fingerprints losslessly as raw JSON text and decimal strings; ordinary JavaScript number parsing can round them. Preserve original raw JSON lines alongside the structured records.",
+    "Use the dynamically observed actual-origin declaration total. It can change when proof repairs alter private/generated helper declarations; no fixed private/generated total is assumed.",
+    "After extraction, an independent reviewer must assess the complete elaborated public contracts and actual-origin record set together with the original mathematical contracts. Compiler/audit mechanics alone do not close the overall action."
+  ],
+  "claims_not_exposed_in_stdout": [
+    "ci.py writes strict-results.json, strict-inherited.json, summary.json and latest.json but does not print their JSON contents or the strict-roots-passed-review-required summary status. Do not claim to have read those files from a normal job log.",
+    "The exact per-root imported artifact hashes, output .olean/.ilean/companion hashes, per-root log hashes, individual elapsed times, individual inputs_stable records and measured compiler binary SHA256 require strict-results.json or equivalent actual artifact access.",
+    "The complete borrowed file/path/hash inventory and its stored inputs_stable field require strict-inherited.json. A successful driver entails the checks passed, but does not reveal the map values in stdout.",
+    "The complete checkpoint identity and all files_sha256 entries require checkpoint.json. The complete run status/identity/exit-code record as a file requires summary.json.",
+    "Independently verifying those hash values against compiled artifact bytes requires retrieving and hashing the corresponding bytes. Reading a GitHub artifact ID, size or digest is not a download, full-archive authentication or local import verification.",
+    "The controller does not independently prove the manuscript mathematics, authorize a global action completion, rehash every unimported repository file, or assert continuous input immutability. It binds the planned owned sources, selected imported artifact snapshots and compiler/configuration identity."
+  ],
+  "reporting_language": {
+    "justified_without_archive_retrieval": "The complete source-bound job log shows all29 fresh compiler invocations and the full28-origin/55-public audit. The build step succeeded under the reviewed driver, which enforces per-root source/import checks and final borrowed-input/configuration hash checks. We independently reviewed the emitted contracts and audit records.",
+    "unjustified_without_archive_retrieval": "We inspected strict-results.json/strict-inherited.json, independently rehashed every imported/output artifact, or verified the published archive byte-for-byte.",
+    "failed_run_rule": "If the compiler step fails, do not infer per-root fresh success merely from an issued command or a clean-looking output fragment. Inspect actual strict receipts if detailed failed-run fresh statuses are required; otherwise report only the observed diagnostics and bounded command evidence."
+  },
+  "fallback_policy": [
+    "First attempt complete decoded terminal job-log retrieval and validate every required record. Do not change any workflow/controller merely because transport truncation is hypothetical.",
+    "If an actual missing/truncated raw record prevents complete audit review, preserve the available raw evidence, state the precise missing portion and retrieve only the necessary published run receipts/logs through an authenticated artifact path. Bind the artifact to the exact run/attempt/source and verify the selected files against the checkpoint manifest; distinguish reported transport digests from digests actually recomputed.",
+    "Avoid a full mutable cache import or a multi-GB local archive copy on the nearly full host. A later bounded evidence publication change would need its own review only if actual log/artifact access leaves a concrete evidence gap.",
+    "No controller/workflow edit, build, archive download or branch mutation was performed for this evidence plan."
+  ]
+}

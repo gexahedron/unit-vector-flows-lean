@@ -1,0 +1,131 @@
+{
+  "scope": "Verifier-format and fail-closed behavior only; no compiler or mathematical acceptance",
+  "verifier_sha256": "a63e9d30d395a1c856a739761a1e427ba1dc8407fc4c5a27c2293296689aa1a4",
+  "checks": [
+    {
+      "check": "duplicate-json-key",
+      "result": "rejected-as-required",
+      "reason": "Duplicate JSON object key: a"
+    },
+    {
+      "check": "nonfinite-json",
+      "result": "rejected-as-required",
+      "reason": "Nonfinite JSON number: NaN"
+    },
+    {
+      "check": "unsafe-path-'../x'",
+      "result": "rejected-as-required",
+      "reason": "Unsafe artifact path: ../x"
+    },
+    {
+      "check": "unsafe-path-'/x'",
+      "result": "rejected-as-required",
+      "reason": "Unsafe artifact path: /x"
+    },
+    {
+      "check": "unsafe-path-'a/../b'",
+      "result": "rejected-as-required",
+      "reason": "Unsafe artifact path: a/../b"
+    },
+    {
+      "check": "unsafe-path-'a//b'",
+      "result": "rejected-as-required",
+      "reason": "Unsafe artifact path: a//b"
+    },
+    {
+      "check": "unsafe-path-'a/./b'",
+      "result": "rejected-as-required",
+      "reason": "Unsafe artifact path: a/./b"
+    },
+    {
+      "check": "unsafe-path-'a\\\\b'",
+      "result": "rejected-as-required",
+      "reason": "Invalid artifact path"
+    },
+    {
+      "check": "unsafe-path-'a\\x00b'",
+      "result": "rejected-as-required",
+      "reason": "Invalid artifact path"
+    },
+    {
+      "check": "valid-minimal-inventory",
+      "result": "passed-format-check-only"
+    },
+    {
+      "check": "changed-payload",
+      "result": "rejected-as-required",
+      "reason": "Artifact bytes/hash mismatch: payload/a"
+    },
+    {
+      "check": "extra-payload",
+      "result": "rejected-as-required",
+      "reason": "Artifact file inventory has missing or extra entries"
+    },
+    {
+      "check": "extra-empty-directory",
+      "result": "rejected-as-required",
+      "reason": "Artifact directory inventory has missing or extra entries"
+    },
+    {
+      "check": "symlink-payload",
+      "result": "rejected-as-required",
+      "reason": "Symlink in extracted evidence: link"
+    },
+    {
+      "check": "wrong-file-size",
+      "result": "rejected-as-required",
+      "reason": "Artifact bytes/hash mismatch: payload/a"
+    },
+    {
+      "check": "missing-artifact-cli",
+      "result": "failed-closed-no-report",
+      "exit_code": 1
+    },
+    {
+      "check": "closed-minimal-dag",
+      "result": "passed-format-check-only"
+    },
+    {
+      "check": "forward-or-cyclic-dag-edge",
+      "result": "rejected-as-required",
+      "reason": "Invalid forward/cyclic Expr reference"
+    },
+    {
+      "check": "unknown-dag-field",
+      "result": "rejected-as-required",
+      "reason": "Missing/extra Expr constructor fields"
+    },
+    {
+      "check": "open-dag-bvar",
+      "result": "rejected-as-required",
+      "reason": "Open expression in required semantic root"
+    },
+    {
+      "check": "open-dag-fvar",
+      "result": "rejected-as-required",
+      "reason": "Open expression in required semantic root"
+    },
+    {
+      "check": "open-dag-mvar",
+      "result": "rejected-as-required",
+      "reason": "Open expression in required semantic root"
+    },
+    {
+      "check": "open-dag-sort",
+      "result": "rejected-as-required",
+      "reason": "Open expression in required semantic root"
+    },
+    {
+      "check": "orphan-dag-node",
+      "result": "rejected-as-required",
+      "reason": "Unreachable/unassigned serialized expression nodes"
+    },
+    {
+      "check": "missing-semantic-root",
+      "result": "rejected-as-required",
+      "reason": "Missing expression root"
+    }
+  ],
+  "check_count": 25,
+  "status": "all-targeted-checks-passed"
+}

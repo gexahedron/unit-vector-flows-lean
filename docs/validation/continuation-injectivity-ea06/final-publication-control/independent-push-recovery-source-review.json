@@ -1,0 +1,38 @@
+{
+  "schema": "ea06-publisher-recovery-independent-source-review/v1",
+  "repository": "gexahedron/unit-vector-flows-lean",
+  "result": "source-cleared",
+  "reviewed_tree": "de4d5ebae63708a3bf15bb781fb3a5a8aa181487",
+  "old_controller": "75773ca4304470c0fc395c9584a2ba12665e1ab8",
+  "old_publisher_sha256": "f8e3e84d1f9dcfda1a312910f5af4134cff45c70e75178e4183c921d91370d9c",
+  "publisher_sha256": "9e0e9e0a602107b02badc5b41a8b7d47f4b2d2879c9fce020347cad2586dc9e5",
+  "workflow_sha256": "ccbf29fab9edee284d8b159aa1e693f8abf0d6c072d5e7f45212c7e5fdb755db",
+  "review_checks": {
+    "all_pre_push_gates_byte_identical": true,
+    "success_tail_identical_ignoring_final_whitespace": true,
+    "source_and_proof_pins_unchanged": true,
+    "exact_approved_path_scope_unchanged": true,
+    "effective_push_destination_check_unchanged": true,
+    "ordinary_owned_branch_push_unchanged": true,
+    "no_main_or_merge_authority": true
+  },
+  "new_behavior": [
+    "After validating and committing the exact previously reviewed candidate, preserve head..HEAD as a Git bundle with a 64 MiB read bound and an exact parent/commit/tree/paths/size/SHA manifest before any push attempt.",
+    "On a failed ordinary push, preserve a failing result and sanitized captured stdout/stderr; redact URL credentials, Authorization lines and GitHub token patterns, then bound each diagnostic text to 65536 characters.",
+    "Always upload the complete twelve-file checked evidence directory, candidate bundle and candidate manifest alongside the previous bounded diagnostics and materialization receipts."
+  ],
+  "test_evidence_reviewed": {
+    "source_blob": "2335a3a95dcb5ce10eb172466976e72215393190",
+    "receipt_blob": "14d47bf60f2f50952d8f4decbd08fe2e9a6ac45b",
+    "checks": [
+      "Python AST",
+      "real local rejected ordinary push remains a failure",
+      "credential-pattern redaction",
+      "bundle restores exact candidate tree and evidence bytes"
+    ],
+    "independent_rerun": false
+  },
+  "scope_limit": "This controller preserves the already reviewed historical main9be materialization on the existing contribution branch. Main616 pruned the injectivity action; final main integration must preserve the current active graph and discard the eight historical metadata/render/count modifications. No current action credit is conferred.",
+  "hosted_execution_reviewed": false,
+  "new_compiler_or_mathematical_acceptance": false
+}

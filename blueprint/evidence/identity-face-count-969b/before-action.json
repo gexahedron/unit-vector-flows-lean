@@ -1,0 +1,69 @@
+{
+  "action": {
+    "status": "open",
+    "legacyId": "continuation-homotopies",
+    "group": "Replacing one edge",
+    "paper": "s31",
+    "paperLabel": "§3.1",
+    "id": "continuation-homotopies--identity-face-count",
+    "title": "Identify the identity face of the homotopy family",
+    "statement": "For every ordered pair (x, y) of complete chords of A, the native solutions of H_0 = ofStripData A from x to y of fixed-τ index zero at the weight δ are none if x ≠ y, and exactly the stationary strip at x, whose native continuation weight is one, if x = y.",
+    "needs": [
+      "continuation-analysis--endpoint-compactness",
+      "continuation-maps--index-zero-single-level",
+      "continuation-maps--unbroken-limit-convergence",
+      "transverse-test-image--continuation-weight"
+    ],
+    "files": [
+      "JainFirst/Floer/ContinuationCore.lean",
+      "JainFirst/Pairwise/NativeRelativeContinuationMovingRelative.lean",
+      "JainFirst/Pairwise/HamiltonianImageContinuationWeights.lean"
+    ],
+    "evidence": "Open. Formed with ContinuationStrip (JainFirst/Floer/ContinuationCore.lean) of ofStripData A (translatedData_zero, JainFirst/Pairwise/NativeRelativeContinuationMovingRelative.lean) and the native continuation weight of continuation-maps (compact model: stageContinuationWeight, JainFirst/Pairwise/HamiltonianImageContinuationWeights.lean). Available: regularity of stationary cylindrical strips (cylindrical-test-curves--stationary-regularity). Missing: the index computation in the continuation chart and the weight of a stationary strip. The reconciled direct deduction preserves every current same-data prerequisite and every surviving contract, including PR233's checked-application interfaces. See evidence/proof-reduction-abd9/reconciled-summary.md.",
+    "assumptions": "Finite graph G with incidence enumeration φ, the fixed edge and the trace radius ϱ ∈ (0, 1/8); every proper stage s (edge ∉ s, the base stage ∅ included — one statement covers all of them, the published objects being the same retainedData hQ W p s b at every such stage, so there is no separate base-stage child); the retained cylindrical witnesses of cylindrical-test-curves--all-strip-regularity (height a, end paths Q(p*), families F(p*, s), member selections) and the selected member A = A*_s = F(p*, s)(b*_s) with its complete chord carriers over both test curves; the two selected moving comparison members K₁ and K₂ at A of continuation-regularity (members of the two opposite comparison families of cylindrical-test-curves--selected-comparison-endpoints, occupying the left and right windows of the round trip); the relative homotopy family H_{τ,c} of continuation-analysis--parameter-data (τ ≥ 0 the neck, c the relative parameter; H_{0,c} = ofStripData A for every c, and for τ ≥ 1 the two windows carry K₁ and K₂ at their selected parameters shifted by relativeScale(τ)·c), with its round-trip lower track and the fixed upper brane; the retained continuation weight δ of continuation-analysis--common-weight. The one relative parameter c* of continuation-analysis--parameter-regularity is used throughout, H_τ = H_{τ,c*}; the round trip is the one based at the test curve whose complex is the triangular complex (the homotopy of continuation-homotopies). A nonstationary solution has the translation vector ∂_s u in its kernel, so by onto-ness (continuation-analysis--identity-face-regularity) its index is at least one; the stationary strip at a nondegenerate chord has index zero at a weight below the end gap. The weight is that of continuation-maps; its value one comes from the zero class of a constant strip. This is the identity term of the boundary formula. Nothing is reselected: no endpoint, chord path, member, comparison family, relative parameter, weight or coefficient. "
+  },
+  "sourceAudit": {
+    "nodeSha256": "f46b44f09305bb3c41ab657273455029f38e644673a370dc90ee67099ff60456",
+    "reviewBasis": [
+      "blueprintSplit025",
+      "blueprint/evidence/proof-reduction-abd9/ordinary-class-vertex-review.md",
+      "blueprint/evidence/proof-reduction-abd9/native-assembly-and-square-zero-review.md",
+      "blueprint/evidence/proof-reduction-abd9/vertex-and-base-specialization-review.md",
+      "blueprint/evidence/proof-reduction-abd9/continuation-reduction-review.md",
+      "blueprint/evidence/proof-reduction-abd9/continuation-compactification-review.md",
+      "blueprint/evidence/proof-reduction-abd9/independent-class-collar-review.md",
+      "blueprint/evidence/proof-reduction-abd9/external-reuse.md",
+      "blueprint/evidence/proof-reduction-abd9/continuation-second-pass-review.md",
+      "blueprint/evidence/proof-reduction-abd9/topology-second-pass-review.md",
+      "blueprint/evidence/proof-reduction-abd9/second-pass-independent-review.md",
+      "blueprint/evidence/proof-reduction-abd9/homotopy-finiteness-second-pass-review.md",
+      "blueprint/evidence/proof-reduction-abd9/parameter-selection-second-pass-review.md",
+      "blueprint/evidence/proof-reduction-abd9/second-pass-selection-and-homotopy-independent-review.md",
+      "blueprint/evidence/proof-reduction-abd9/reconciled-mathematical-review.md",
+      "blueprint/evidence/proof-reduction-abd9/additional-breaking-finiteness-review.md",
+      "blueprint/evidence/proof-reduction-abd9/additional-disc-uniqueness-review.md"
+    ],
+    "sourceChecks": [
+      {
+        "path": "JainFirst/Pairwise/NativeRelativeContinuationMovingRelative.lean",
+        "declaration": "translatedData_zero",
+        "line": 103,
+        "materialHypotheses": "Definition: the identity face is ofStripData A.",
+        "role": "statement"
+      },
+      {
+        "path": "JainFirst/Pairwise/HamiltonianImageContinuationWeights.lean",
+        "declaration": "stageContinuationWeight",
+        "line": 186,
+        "materialHypotheses": "Definition: the native continuation weight (compact model) evaluated on the stationary strip.",
+        "role": "statement"
+      }
+    ]
+  },
+  "relevanceDecision": {
+    "action": "keep",
+    "reason": "Split from continuation-homotopies--weighted-boundary on 7 Dec 2026 (owner's order after the survey of all Open actions; statement review by GPT Astra 6, consult 025): one obligation that the record of continuation-homotopies--weighted-boundary bundled, recorded as its own Open action. Basis: manuscript. Reviewed reduced proof route; see blueprint/evidence/proof-reduction-abd9/ordinary-class-vertex-review.md, blueprint/evidence/proof-reduction-abd9/native-assembly-and-square-zero-review.md, blueprint/evidence/proof-reduction-abd9/vertex-and-base-specialization-review.md, blueprint/evidence/proof-reduction-abd9/continuation-reduction-review.md, blueprint/evidence/proof-reduction-abd9/continuation-compactification-review.md, blueprint/evidence/proof-reduction-abd9/independent-class-collar-review.md, blueprint/evidence/proof-reduction-abd9/external-reuse.md, blueprint/evidence/proof-reduction-abd9/continuation-second-pass-review.md, blueprint/evidence/proof-reduction-abd9/topology-second-pass-review.md, blueprint/evidence/proof-reduction-abd9/second-pass-independent-review.md, blueprint/evidence/proof-reduction-abd9/homotopy-finiteness-second-pass-review.md, blueprint/evidence/proof-reduction-abd9/parameter-selection-second-pass-review.md, blueprint/evidence/proof-reduction-abd9/second-pass-selection-and-homotopy-independent-review.md, blueprint/evidence/proof-reduction-abd9/reconciled-mathematical-review.md, blueprint/evidence/proof-reduction-abd9/additional-breaking-finiteness-review.md, blueprint/evidence/proof-reduction-abd9/additional-disc-uniqueness-review.md."
+  },
+  "preservedFromMain": "a5952af033c52fe3c1ee22340d8687e33e4eea23",
+  "reason": "Original compactness/limit proof route preserved outside the active graph after accepted direct native index comparison."
+}

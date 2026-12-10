@@ -1,0 +1,79 @@
+﻿2026-12-10T10:22:04.2201575Z Current runner version: '2.338.2'
+2026-12-10T10:22:04.2230703Z ##[group]Runner Image Provisioner
+2026-12-10T10:22:04.2231813Z Hosted Compute Agent
+2026-12-10T10:22:04.2232570Z Version: 20261111.635
+2026-12-10T10:22:04.2233369Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-10T10:22:04.2234442Z Build Date: 2026-11-11T01:49:01Z
+2026-12-10T10:22:04.2235293Z Worker ID: {28676a3f-5fd0-431b-95da-fbd2da6f1fed}
+2026-12-10T10:22:04.2236167Z Region: eastus2
+2026-12-10T10:22:04.2237015Z Cloud: Azure
+2026-12-10T10:22:04.2237899Z ##[endgroup]
+2026-12-10T10:22:04.2239677Z ##[group]Operating System
+2026-12-10T10:22:04.2240491Z Ubuntu
+2026-12-10T10:22:04.2241191Z 24.04.5
+2026-12-10T10:22:04.2241916Z LTS
+2026-12-10T10:22:04.2242558Z ##[endgroup]
+2026-12-10T10:22:04.2243334Z ##[group]Runner Image
+2026-12-10T10:22:04.2244110Z Image: ubuntu-24.04
+2026-12-10T10:22:04.2244817Z Version: 20261129.29.1
+2026-12-10T10:22:04.2246482Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-10T10:22:04.2248799Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2026-12-10T10:22:04.2250078Z ##[endgroup]
+2026-12-10T10:22:04.2251647Z ##[group]GITHUB_TOKEN Permissions
+2026-12-10T10:22:04.2254052Z Actions: read
+2026-12-10T10:22:04.2254823Z Contents: write
+2026-12-10T10:22:04.2255620Z Metadata: read
+2026-12-10T10:22:04.2256298Z ##[endgroup]
+2026-12-10T10:22:04.2259004Z Secret source: Actions
+2026-12-10T10:22:04.2260126Z Cache mode: write
+2026-12-10T10:22:04.2261788Z Prepare workflow directory
+2026-12-10T10:22:04.2626208Z Prepare all required actions
+2026-12-10T10:22:04.2758212Z Complete job name: publish-original-zip-blob
+2026-12-10T10:22:04.3723833Z ##[group]Run set -euo pipefail
+2026-12-10T10:22:04.3724680Z [36;1mset -euo pipefail[0m
+2026-12-10T10:22:04.3725328Z [36;1mpython3 -I - <<'PY'[0m
+2026-12-10T10:22:04.3726029Z [36;1mimport base64, hashlib, json, os, pathlib, subprocess, sys, tempfile[0m
+2026-12-10T10:22:04.3726919Z [36;1mimport urllib.request[0m
+2026-12-10T10:22:04.3727458Z [36;1m[0m
+2026-12-10T10:22:04.3728276Z [36;1mclass NoRedirect(urllib.request.HTTPRedirectHandler):[0m
+2026-12-10T10:22:04.3729158Z [36;1m    def redirect_request(self, req, fp, code, msg, headers, newurl):[0m
+2026-12-10T10:22:04.3729868Z [36;1m        return None[0m
+2026-12-10T10:22:04.3730424Z [36;1m[0m
+2026-12-10T10:22:04.3730963Z [36;1mblob = "4bda1501e475796c4466b7aeaef3606d6e0769c2"[0m
+2026-12-10T10:22:04.3731794Z [36;1mdigest = "bf343dc98214200aaab360868b779c459c0c834661ab63071db52da215be4820"[0m
+2026-12-10T10:22:04.3732573Z [36;1mexpected_size = 11209[0m
+2026-12-10T10:22:04.3733529Z [36;1murl = "https://api.github.com/repos/gexahedron/unit-vector-flows-lean/git/blobs/" + blob[0m
+2026-12-10T10:22:04.3734400Z [36;1mrequest = urllib.request.Request(url, headers={[0m
+2026-12-10T10:22:04.3735130Z [36;1m    "Authorization": "Bearer " + os.environ["GITHUB_TOKEN"],[0m
+2026-12-10T10:22:04.3735933Z [36;1m    "Accept": "application/vnd.github+json",[0m
+2026-12-10T10:22:04.3736597Z [36;1m    "X-GitHub-Api-Version": "2022-11-28",[0m
+2026-12-10T10:22:04.3737380Z [36;1m    "User-Agent": "energy-original-zip-publisher-bootstrap-f3f9",[0m
+2026-12-10T10:22:04.3738208Z [36;1m})[0m
+2026-12-10T10:22:04.3738717Z [36;1mopener = urllib.request.build_opener([0m
+2026-12-10T10:22:04.3739421Z [36;1m    urllib.request.ProxyHandler({}), NoRedirect())[0m
+2026-12-10T10:22:04.3740137Z [36;1mwith opener.open(request, timeout=60) as response:[0m
+2026-12-10T10:22:04.3740818Z [36;1m    if response.status != 200:[0m
+2026-12-10T10:22:04.3741577Z [36;1m        raise SystemExit("Pinned helper HTTP status mismatch")[0m
+2026-12-10T10:22:04.3742267Z [36;1m    raw = response.read(65537)[0m
+2026-12-10T10:22:04.3742854Z [36;1mif len(raw) > 65536:[0m
+2026-12-10T10:22:04.3743472Z [36;1m    raise SystemExit("Pinned helper response exceeds bound")[0m
+2026-12-10T10:22:04.3744150Z [36;1mdata = json.loads(raw)[0m
+2026-12-10T10:22:04.3744844Z [36;1mif data.get("sha") != blob or data.get("encoding") != "base64":[0m
+2026-12-10T10:22:04.3745913Z [36;1m    raise SystemExit("Pinned helper Git identity mismatch")[0m
+2026-12-10T10:22:04.3746825Z [36;1mcontent = base64.b64decode("".join(data["content"].split()), validate=True)[0m
+2026-12-10T10:22:04.3747813Z [36;1mheader = b"blob " + str(len(content)).encode("ascii") + b"\0"[0m
+2026-12-10T10:22:04.3748484Z [36;1mif (len(content) != expected_size or[0m
+2026-12-10T10:22:04.3749198Z [36;1m    hashlib.sha256(content).hexdigest() != digest or[0m
+2026-12-10T10:22:04.3749903Z [36;1m    hashlib.sha1(header + content).hexdigest() != blob):[0m
+2026-12-10T10:22:04.3750635Z [36;1m    raise SystemExit("Pinned helper bytes mismatch")[0m
+2026-12-10T10:22:04.3751584Z [36;1mwith tempfile.TemporaryDirectory(prefix="energy-zip-helper-", dir="/tmp") as directory:[0m
+2026-12-10T10:22:04.3752549Z [36;1m    path = pathlib.Path(directory) / "publish_original_zip.py"[0m
+2026-12-10T10:22:04.3753283Z [36;1m    path.write_bytes(content)[0m
+2026-12-10T10:22:04.3753973Z [36;1m    subprocess.run([sys.executable, "-I", str(path)], check=True)[0m
+2026-12-10T10:22:04.3754657Z [36;1mPY[0m
+2026-12-10T10:22:04.4471328Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-10T10:22:04.4472370Z env:
+2026-12-10T10:22:04.4476112Z   GITHUB_TOKEN: ***
+2026-12-10T10:22:04.4476610Z ##[endgroup]
+2026-12-10T10:22:09.8535760Z ENERGY_ORIGINAL_ZIP_BLOB_RECEIPT {"artifact_id":16383541792,"artifact_name":"cylindrical-continuation-energy-f3f9-48502473923-1","bytes":8157898,"create_blob_response_sha256":"8211847517b9bb9795a64a22d0a789138b4faac24a9eb799913a6abd68e6f1af","fresh_provider_response_sha256":{"artifact":"2a5e5cc44d5e57ab2eb5b5e30ad04c737f865dd62234bbe283b809badcedda0f","job":"1a91274ecef591eb1ed9e2b8c26bfcfcb5b195243026a1da434851eb13c3b570","run":"77b37f58f77c340e88b56bc1cc394d1ea33ffc970c46e59d736470efc3a79158"},"git_blob_sha1":"a88a46459d22e4d4b5021373b2c88712dc050ca9","new_mathematical_acceptance":false,"producer_attempt":1,"producer_job":148999926128,"producer_run":48502473923,"producer_source":"a28a9a0d9208e82a3b438a48ca3500458aa3a452","publisher_commit":"ad201ce12201e106b0d6f96c936256a5328a1f6d","publisher_run_id":"48522609653","remote_mutations":["POST https://api.github.com/repos/gexahedron/unit-vector-flows-lean/git/blobs"],"repository":"gexahedron/unit-vector-flows-lean","schema":"energy-original-zip-git-blob-publication-f3f9/v1","sha256":"0b11a3368b2038845c3313163f463ea58a64ba904ff823d52af72e4571699411","status":"exact-original-zip-blob-created","tree_commit_or_ref_changes":false}
+2026-12-10T10:22:09.8819776Z Cleaning up orphan processes

@@ -1,0 +1,43 @@
+{
+  "schema": "cylindrical-continuation-energy-hosted-receiver-source-review-f3f9/v1",
+  "reviewer": "Independent final-review agent",
+  "status": "pass-source-review-only",
+  "reviewed_commit": "5ccc1642a14ad55bcceee6e5c544e8a30f8a204f",
+  "source_branch": "astra/energy-evidence-source-f3f9",
+  "activation_branch": "astra/energy-evidence-receive-f3f9",
+  "files": {
+    "docs/validation/cylindrical-continuation-energy-f3f9/receive_hosted_evidence.py": {
+      "sha256": "e3b79c6b9742dbc171c0c7d1135fb9d1a6e58f26d940ee9e7d8366c5fb30a2e3",
+      "bytes": 20053
+    },
+    ".github/workflows/cylindrical-continuation-energy-receiver-f3f9.yml": {
+      "sha256": "fd8ede5951764b6457f189cb29abd50644b3503610760ef00bf5d8dd978fbb1a",
+      "bytes": 3656
+    }
+  },
+  "review_method": "Read both complete files from immutable GitHub URLs, all 392 Python source lines and the complete workflow; independently compared required producer step names and artifact name with the producer workflow at the pinned proof commit. No runtime or syntax execution was available while the executor was offline. Both full UTF-8 byte hashes were independently recomputed before saving this report.",
+  "producer": {
+    "source": "9bb0df52805218ebd31d69b5eb59ad6628571394",
+    "run": 48485723771,
+    "attempt": 1,
+    "job": 148943983529
+  },
+  "unchanged_tools": {
+    "verify_evidence.py": "a63e9d30d395a1c856a739761a1e427ba1dc8407fc4c5a27c2293296689aa1a4",
+    "extract_audit_review.py": "e650c45b814417d7293652c2f0ff5aeb07efec018d8184bf3fd35d4130fb1ad8",
+    "lean_expr_dag_v1.py": "8bd6e5cc13519f7c84118eaf1fb8856ab5dee2ce3115c0090707b62288e433ab"
+  },
+  "findings": [
+    "The inactive source branch cannot trigger the receiver. Activation requires the exact distinct branch; runtime guards also check repository, ref, push event, checked-out SHA, workflow SHA and workflow ref. Permissions are read-only and no Lean build or repository write occurs.",
+    "Provider binding requires the exact successful run, attempt, job, source, branch, workflow and mandatory steps. The complete artifact list must select one exact name; its detailed record must agree on identity, digest, size, expiration and origin. Creation time must lie inside the selected job.",
+    "The original ZIP is hashed while downloading and must match the provider digest and size exactly. Redirects are HTTPS to a bounded host set; the token is sent only to the initial fixed GitHub API URL.",
+    "ZIP32/ZIP64 directory structure, count, sizes and offsets are bounded before member allocation. Extraction rejects unsafe names, case aliases, encrypted members, symlinks and special files, uses exclusive writes, and checks decoded sizes. Bounds are 512 MiB compressed, 2 GiB unpacked and 256 members.",
+    "Both reviewed tools are invoked unchanged on the actual original extraction and exact proof SHA; any nonzero exit prevents capsule emission. Sparse checkout includes every required source/control/helper path and complete Git history.",
+    "Every report, receipt, provider record and complete type/body JSONL is transported as an exact UTF-8 content string with byte count, SHA-256 and Git blob SHA-1. Wide integer tokens remain inside those strings and are not rounded by outer JavaScript JSON parsing. Preserve and hash these raw strings before optional semantic parsing.",
+    "The exact raw audit is retained as deterministic gzip/base64 and bound to the extractor index. Canonical ASCII frames carry indices, offsets, per-frame lengths and hashes, overall count/length/hash, and matching begin/end headers. Missing, duplicated, truncated or altered frames must fail independent readback.",
+    "The capsule explicitly states that mathematical acceptance and new Lean compilation were not performed. Provider/frame readback and full original-contract review remain independent requirements. No compiled binary is copied into the text capsule."
+  ],
+  "activation_allowed_for_this_checkpoint": false,
+  "reason": "The pinned 9bb producer subsequently failed. This exact success receiver must remain inactive. A future retarget requires a successful repaired producer and renewed source review; its checkout must contain the repaired owned sources, not merely revised PROOF/RUN/JOB literals.",
+  "mathematical_acceptance": false
+}

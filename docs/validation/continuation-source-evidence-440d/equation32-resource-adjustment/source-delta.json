@@ -1,0 +1,168 @@
+{
+  "schema": "jain-440d-source-equation32-delta/v1",
+  "purpose": "Equation57 only compressed archive cap resource adjustment after observed 16 MiB guard failure",
+  "failed_consumer_log_blob": "ca9ed5145552af518b1bee30a2d215573bafd802",
+  "no_real_archive_size_yet": true,
+  "limits": {
+    "equation57_archive_bytes": 33554432,
+    "coherent12_archive_bytes": 16777216,
+    "parts": 32,
+    "selected_bytes": 268435456,
+    "part_weight_budget": 2490000
+  },
+  "native_v2_unchanged": true,
+  "receiver_unchanged": {
+    "bytes": 39833,
+    "sha256": "7971f3741dd2a537f6f1d7f30a14baaba00fad812227c1acbf60bf000d9bbb95",
+    "git_blob": "4558461c149b15609297e9144af930476c33e9e0"
+  },
+  "components": {
+    "helper": {
+      "path": "hosted-source-transport-440d.py",
+      "base": {
+        "bytes": 18348,
+        "sha256": "414560ee6693091e0a02329e7ad11e88c8fc6d5c8e3352ab2b588405349a16dc",
+        "git_blob": "10d4ffde45ffb7173161cfac04ecf8aba22aed97"
+      },
+      "candidate": {
+        "bytes": 18646,
+        "sha256": "d780c697c4edaf9487bb6031ab555b8d9dcaf43f1dc38adc950224d8bc2c9667",
+        "git_blob": "f195ffebb1a3ee8c153083ab26b2f6ce13e1eee7"
+      }
+    },
+    "parser": {
+      "path": "hosted-source-parser-440d.js",
+      "base": {
+        "bytes": 18353,
+        "sha256": "e5712c9efc5c2f9630c1c062ca456deac5a0c254dd2670c07b603500a54bac7b",
+        "git_blob": "ffa1726d9a2c4fb05658b741bac0b1d38eba098d"
+      },
+      "candidate": {
+        "bytes": 18621,
+        "sha256": "e28ae0fa3c4026c6b107f9b8998b5433907c18223a77a0d6ebced120e7c362fe",
+        "git_blob": "eecd7a4f7db2684acddad3b98ead6f30a49737d4"
+      }
+    },
+    "root": {
+      "path": "root-source-archive-440d.js",
+      "base": {
+        "bytes": 37761,
+        "sha256": "cfcd81c4c7b7bae432242e84c040440714765daf989cf811a759e5c35516abe6",
+        "git_blob": "244ea3928e9375afb65c1f3e66d190092cfebf82"
+      },
+      "candidate": {
+        "bytes": 37996,
+        "sha256": "98833f148f5629208e46e0aec9be4dd5054945cfb9dbba93786c697bfeec8d81",
+        "git_blob": "7e33545c4a4885cc5174887f24a6674ff4649bfb"
+      }
+    },
+    "workflow": {
+      "path": "lean-ci-source-receive-440d.yml",
+      "base": {
+        "bytes": 5048,
+        "sha256": "0a8ad76705120f5370afba7816d0d0e27884c6e0fd42441211bfe6830aac4cd0",
+        "git_blob": "ade1b83438eb16b0494481e5a6749bd66181343a"
+      },
+      "candidate": {
+        "bytes": 5048,
+        "sha256": "52a45321bb6bdbbb80018f074abe3f61fb6e0c6bb9683d1d4919d6fca4e4737e",
+        "git_blob": "427cd5d69c724d83c2e1d563813e0ff0d16f6331"
+      }
+    }
+  },
+  "exact_replacements": [
+    {
+      "component": "helper",
+      "count": 1,
+      "old": "MAX_ARCHIVE = 16 * 1024**2",
+      "new": "ARCHIVE_LIMITS = {\"equation57\": 32 * 1024**2, \"coherent12\": 16 * 1024**2}"
+    },
+    {
+      "component": "helper",
+      "count": 1,
+      "old": "    require(archive.stat().st_size <= MAX_ARCHIVE, \"Actual owned archive exceeds reviewed16MiB transport bound\")\n    archive_info = {\"archive_bytes\": archive.stat().st_size, \"archive_sha256\": digest(archive)}",
+      "new": "    archive_bytes = archive.stat().st_size\n    archive_limit = ARCHIVE_LIMITS[pins[\"scope_preset\"]]\n    print(framing(\"ARCHIVE_SIZE\", {\"scope_preset\": pins[\"scope_preset\"],\n        \"archive_bytes\": archive_bytes, \"archive_limit_bytes\": archive_limit}), flush=True)\n    require(archive_bytes <= archive_limit, \"Actual owned archive exceeds reviewed preset transport bound\")\n    archive_info = {\"archive_bytes\": archive_bytes, \"archive_sha256\": digest(archive)}"
+    },
+    {
+      "component": "parser",
+      "count": 1,
+      "old": "const SOURCE_SCOPE_COUNTS = Object.freeze({equation57:57,coherent12:12});",
+      "new": "const SOURCE_SCOPE_COUNTS = Object.freeze({equation57:57,coherent12:12});\nconst SOURCE_ARCHIVE_LIMITS = Object.freeze({equation57:32*1024*1024,coherent12:16*1024*1024});"
+    },
+    {
+      "component": "parser",
+      "count": 1,
+      "old": "function decodeBase64(s) {\n  requireEvidence(typeof s===\"string\"&&s.length<=24*1024*1024&&s.length%4===0,\"Invalid bounded base64\");",
+      "new": "function decodeBase64(s,limit=16*1024*1024) {\n  requireEvidence(limit===16*1024*1024||limit===32*1024*1024,\"Unknown archive byte limit\");\n  requireEvidence(typeof s===\"string\"&&s.length<=limit*3/2&&s.length%4===0,\"Invalid bounded base64\");"
+    },
+    {
+      "component": "parser",
+      "count": 1,
+      "old": "requireEvidence(n<=16*1024*1024,\"Decoded archive bound exceeded\");",
+      "new": "requireEvidence(n<=limit,\"Decoded archive bound exceeded\");"
+    },
+    {
+      "component": "root",
+      "count": 1,
+      "old": "function decodeBase64(s) {\n  requireEvidence(typeof s===\"string\"&&s.length<=24*1024*1024&&s.length%4===0,\"Invalid bounded base64\");",
+      "new": "function decodeBase64(s,limit=16*1024*1024) {\n  requireEvidence(limit===16*1024*1024||limit===32*1024*1024,\"Unknown archive byte limit\");\n  requireEvidence(typeof s===\"string\"&&s.length<=limit*3/2&&s.length%4===0,\"Invalid bounded base64\");"
+    },
+    {
+      "component": "root",
+      "count": 1,
+      "old": "requireEvidence(n<=16*1024*1024,\"Decoded archive bound exceeded\");",
+      "new": "requireEvidence(n<=limit,\"Decoded archive bound exceeded\");"
+    },
+    {
+      "component": "parser",
+      "count": 1,
+      "old": "  const count=SOURCE_SCOPE_COUNTS[expected.scope_preset];",
+      "new": "  const count=SOURCE_SCOPE_COUNTS[expected.scope_preset],archiveLimit=SOURCE_ARCHIVE_LIMITS[expected.scope_preset];"
+    },
+    {
+      "component": "parser",
+      "count": 1,
+      "old": "  const base64=b64.join(\"\"),bytes=decodeBase64(base64);\n  requireEvidence(bytes.length===common.archive_bytes&&bytes.length<=16*1024*1024&&sha256Bytes(bytes)===common.archive_sha256,\"Owned archive digest/size mismatch\");",
+      "new": "  const base64=b64.join(\"\"),bytes=decodeBase64(base64,archiveLimit);\n  requireEvidence(bytes.length===common.archive_bytes&&bytes.length<=archiveLimit&&sha256Bytes(bytes)===common.archive_sha256,\"Owned archive digest/size mismatch\");"
+    },
+    {
+      "component": "root",
+      "count": 1,
+      "old": "const MIB=1024*1024, MAX_ARCHIVE=16*MIB, MAX_SELECTED=256*MIB, MAX_METADATA=64*MIB;",
+      "new": "const MIB=1024*1024, MAX_SELECTED=256*MIB, MAX_METADATA=64*MIB;\nconst SOURCE_ARCHIVE_LIMITS=Object.freeze({equation57:32*MIB,coherent12:16*MIB});"
+    },
+    {
+      "component": "root",
+      "count": 1,
+      "old": "    const scope=SOURCE_SCOPES[expected.scope_preset],OWNED=scope.roots,count=OWNED.length;",
+      "new": "    const scope=SOURCE_SCOPES[expected.scope_preset],OWNED=scope.roots,count=OWNED.length,archiveLimit=SOURCE_ARCHIVE_LIMITS[expected.scope_preset];"
+    },
+    {
+      "component": "root",
+      "count": 1,
+      "old": "positiveInteger(recovered.archive_bytes,MAX_ARCHIVE)",
+      "new": "positiveInteger(recovered.archive_bytes,archiveLimit)"
+    },
+    {
+      "component": "root",
+      "count": 1,
+      "old": "const archive=decodeBase64(recovered.archive_base64);",
+      "new": "const archive=decodeBase64(recovered.archive_base64,archiveLimit);"
+    },
+    {
+      "component": "root",
+      "count": 1,
+      "old": "414560ee6693091e0a02329e7ad11e88c8fc6d5c8e3352ab2b588405349a16dc",
+      "new": "d780c697c4edaf9487bb6031ab555b8d9dcaf43f1dc38adc950224d8bc2c9667"
+    },
+    {
+      "component": "workflow",
+      "count": 2,
+      "old": "10d4ffde45ffb7173161cfac04ecf8aba22aed97",
+      "new": "f195ffebb1a3ee8c153083ab26b2f6ce13e1eee7"
+    }
+  ],
+  "tests": "pending actual large-fixture execution",
+  "activation": "none",
+  "reverse_equality_to_each_exact_base": "passed"
+}

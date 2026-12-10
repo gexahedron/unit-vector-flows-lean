@@ -1,0 +1,131 @@
+{
+  "verdict": "ESTABLISHED_T2_EXACT_ORIGINAL_CONTRACT; canonical compilation and actual-public-type audit pending",
+  "baseline": "61607d9d81dc6be81a988d753e797a2e6d5eaa59",
+  "baseline_milestones_sha256": "3a7e36c6602d4dd2b69de782f95d1ab4643a8de6925cf79ea416e4be39ea7d42",
+  "original_node": {
+    "id": "generic-topology--escape-from-unique-limits",
+    "title": "Escape compacts from excluded native sequential limits",
+    "statement": "For a first-countable X and any c:[0,infinity)->X, if for every sequence t_n tending to infinity no subsequence c(t_(phi(n))) with strictly increasing phi:Nat->Nat converges to any x in X in its given topology, then c eventually leaves every compact subset of X.",
+    "status": "open",
+    "needs": [],
+    "files": [
+      "JainFirst/Unconditional/Gluing/CollarAssembly.lean"
+    ],
+    "assumptions": "Native applications must prove exclusion for THIS same sequence and actual interior topology, using raw face convergence plus the actual interior reading and distinct-tag uniqueness. Continuity or ambient-quotient Hausdorffness is not silently assumed.",
+    "evidence": "Open shared compact-subsequence lemma. Failure of escape selects t_n>=n in one compact; first-countable compact subsequence extraction contradicts exclusion. Existing IsCompact.tendsto_subseq is an ingredient, not an accepted head with the complete application signature.",
+    "legacyId": "collar-coverage",
+    "group": "Ordinary strips and minimal discs",
+    "paper": "s3",
+    "paperLabel": "§3"
+  },
+  "original_draft": {
+    "path": "docs/research/proper-ray-native-simplification-20261210/agents/escape-lean-draft/EscapeCompactDraft.lean",
+    "sha256": "1e8e7c6a543b8d231bc7878f58f8e741761e78298be9a0102ba024abb0b4388a",
+    "status": "retained local uncompiled source-only draft; not present as this path in merged baseline Git tree; hash checked unchanged",
+    "difference": "Draft hNo excludes full divergent sequences; canonical proposed primary uses exact original explicit strict-subsequence exclusion. Direct compact-subsequence application, no adapter required."
+  },
+  "toolchain": "leanprover/lean4:v4.36.0",
+  "toolchain_sha256": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a",
+  "lake_manifest_sha256": "540f08fed61b6db85a958104186d3ca2b97060c3ce2d23cad248225e81e60c10",
+  "mathlib_lock": {
+    "url": "https://github.com/leanprover-community/mathlib4.git",
+    "type": "git",
+    "subDir": null,
+    "scope": "",
+    "rev": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+    "name": "mathlib",
+    "manifestFile": "lake-manifest.json",
+    "inputRev": "v4.36.0",
+    "inherited": false,
+    "configFile": "lakefile.lean"
+  },
+  "pinned_mathlib_source_bindings": {
+    "Mathlib/Topology/Sequences.lean": {
+      "sha256": "fc1aac3a45c86b94a2e603371d6f41fb5203ec0896f888d43a9c0041b468478e",
+      "git_blob_sha1": "ec802bc947e64cb7bd419586c6e3b09c25293cc6",
+      "current_bytes_equal_pinned": true
+    },
+    "Mathlib/Topology/Defs/Sequences.lean": {
+      "sha256": "934cb61f9fd106ecf4965bd48c5543f2f67ad41ebfe55b548fe6f4c3854f3035",
+      "git_blob_sha1": "a2cefcb50f17b90c9cd1b2250c6c9de4966749f2",
+      "current_bytes_equal_pinned": true
+    },
+    "Mathlib/Order/Filter/AtTopBot/Basic.lean": {
+      "sha256": "c4f8c792787d06adca91bfaa6dfe77f985ee6cc43c784b7514d1c57d6cdbefa1",
+      "git_blob_sha1": "17d9d6886b30df9d2b49561ba0f434ff122d5b78",
+      "current_bytes_equal_pinned": true
+    },
+    "Mathlib/Order/Filter/AtTopBot/Tendsto.lean": {
+      "sha256": "0ec2f390f3a7c9648018b095b58735895d75f7895635ffaedd02baa5e6db5301",
+      "git_blob_sha1": "a5a86187f258e6a1fb116a43835a17044885f6c1",
+      "current_bytes_equal_pinned": true
+    },
+    "Mathlib/Algebra/Order/Archimedean/Defs.lean": {
+      "sha256": "792d8e81ef492132ffe4cbd31ad9cfa0cf4d2a215b47acb86f1240bba0a6525c",
+      "git_blob_sha1": "12a4edc56509122b31ba8d2a539aecb7393353af",
+      "current_bytes_equal_pinned": true
+    },
+    "Mathlib/Algebra/Order/Archimedean/Real/Basic.lean": {
+      "sha256": "bbe3bf83046d0f64890f3d94a500d9c1ba55c012d71c97a368e69580e4133739",
+      "git_blob_sha1": "fa05d864c31f0b2279f0f98356db789a51f7a18d",
+      "current_bytes_equal_pinned": true
+    }
+  },
+  "pinned_api_lines": {
+    "Mathlib/Topology/Sequences.lean": {
+      "IsCompact.tendsto_subseq": 298,
+      "FirstCountableTopology_context": 284
+    },
+    "Mathlib/Order/Filter/AtTopBot/Basic.lean": {
+      "Filter.eventually_atTop": 80,
+      "Filter.frequently_atTop": 83
+    },
+    "Mathlib/Order/Filter/AtTopBot/Tendsto.lean": {
+      "Filter.tendsto_atTop": 62
+    },
+    "Mathlib/Algebra/Order/Archimedean/Defs.lean": {
+      "exists_nat_ge": 67
+    }
+  },
+  "expected_public_head_count": 2,
+  "required_typeclass_hypotheses": [
+    "TopologicalSpace X",
+    "FirstCountableTopology X"
+  ],
+  "additional_native_or_topological_hypotheses": [],
+  "primary_schema": {
+    "c": "Set.Ici (0:ℝ) → X",
+    "hNo": "∀ s : ℕ → Set.Ici (0:ℝ), Tendsto (fun n => (s n : ℝ)) atTop atTop → ∀ φ : ℕ → ℕ, StrictMono φ → ∀ x : X, ¬ Tendsto ((c ∘ s) ∘ φ) atTop (𝓝 x)",
+    "K": "Set X",
+    "hK": "IsCompact K",
+    "conclusion": "∀ᶠ t : Set.Ici (0:ℝ) in atTop, c t ∉ K"
+  },
+  "bound_corollary_schema": "same c,hNo,K,hK; ∃ T : Set.Ici (0:ℝ), ∀ t : Set.Ici (0:ℝ), T ≤ t → c t ∉ K",
+  "proof_steps": [
+    "Negated eventual avoidance gives frequent membership via Filter.Frequently.",
+    "Filter.frequently_atTop at nonnegative natural n yields s(n)≥n with c(s(n))∈K.",
+    "exists_nat_ge and Filter.tendsto_atTop show the actual real values s(n) tend to infinity.",
+    "IsCompact.tendsto_subseq applied to the very sequence c∘s returns x∈K, strict φ and convergence.",
+    "Apply hNo s hsTop φ hφ x directly to that convergence.",
+    "Apply Filter.eventually_atTop to obtain the actual nonnegative bound; no new hypothesis."
+  ],
+  "domain_shift": {
+    "old_domain": "Set.Ioi N for any real N",
+    "shift": "R(t)=N+1+(t:ℝ), t∈Set.Ici 0",
+    "map": "c(t)=g(R(t)) exactly",
+    "cofinality": "R(t)→∞ iff t→∞, with every old R≥N+1 represented by t=R-(N+1)",
+    "bound_readback": "T yields original R0=N+1+T; all old R≥R0 satisfy the same compact avoidance",
+    "new_geometric_adapter": false,
+    "native_No_exclusion_duty": "Still must be established for exact raw recovery, same original interior topology and same divergent subsequence; no native convergence or uniqueness is provided by this generic theorem."
+  },
+  "edge_cases": [
+    "K empty: conclusion holds, no nonempty-K assumption.",
+    "X empty: c from the inhabited half-ray cannot exist, no Nonempty X assumption is needed.",
+    "Compact nonclosed K in a non-Hausdorff first-countable X is allowed: the pinned compact subsequence API returns a limit in K without T2.",
+    "Times s(n) need not be monotone or distinct; only their actual real values must diverge.",
+    "No fixed uniform x, φ, time bound over all K, or boundary exclusion radius is required.",
+    "Nonconvergent full images alone are insufficient for a single fixed sequence, but hNo universally quantifies divergent sequences and canonical signature explicitly quantifies all strict subsequences."
+  ],
+  "no_Lean_build_network_or_Git_mutation": true,
+  "canonical_source_or_status_changes": false
+}

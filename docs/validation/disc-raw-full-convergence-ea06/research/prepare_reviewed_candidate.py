@@ -4,8 +4,9 @@
 No Lean, network, Git writes, commits, refs, status publication or acceptance is
 performed here. A separately reviewed, exact admission manifest must replace the
 UNSEALED pin before this program can create its private output directory or write
-any repository file. The original failed main628 archive comparison is retained;
-the one independently reviewed archive correction is checked as an exact output.
+any repository file. Integration and the actual successful hosted full-render
+baseline both use main809. Every measured input and the existing current archive
+are preserved.
 """
 
 import argparse
@@ -25,17 +26,28 @@ import xml.etree.ElementTree as ET
 
 sys.dont_write_bytecode = True
 ADMISSION_SHA256 = "UNSEALED"
-BASELINE = "628243e6fa28dbad03ba1635af1357f921dd28a4"
-BASELINE_TREE = "056dcfee7d64967a87da8fb8e4cadab4fc9434ac"
-BASELINE_INPUTS_SHA = "2d89603998908de71729b678580a310565d31814c67ed7086fe4fa26435f9b9b"
-BASELINE_FAILURE_SHA = "c7afdf173b62476ea82f316855030d601e9c0456186b9bb45e2997ddac8024e7"
-ARCHIVE_SHA = "1e39fc9220f15db844767b4d80edfec3a8d893ba19aa68835605a71d0763a374"
-ARCHIVE_REVIEW_SHA = "b97d9fb2529b5daf551238c745e302b9014505bea4f94ee52af62c38799a4a12"
-BUILDER_SHA = "fc093a10268a451ec0e5d98912535f4ea27e91b7c8b273bc45603151d57d8eb3"
-PROPOSAL_BLOB = "f34036a0fe5903de8e16504cddfd7e012e30a19c"
+BASELINE = "80916e15e17f9cc73a478479c25a09e7954d1329"
+BASELINE_TREE = "749769cb01c78b0105df7bb2187b9e62a8307d70"
+RENDER_BASELINE = "80916e15e17f9cc73a478479c25a09e7954d1329"
+RENDER_BASELINE_TREE = "749769cb01c78b0105df7bb2187b9e62a8307d70"
+BASELINE_INPUTS_SHA = "c6e53f90ce63293f7c4f7f8b9464b5a159d26817fc2a36c91954396d8a48ebef"
+BASELINE_REPORT_SHA = "d972431645e50fdce9368ed414e8e26d2e6e423bc9b61d5701a354697b1face7"
+ARCHIVE_SHA = "2560fa8842fcf92956fb9cc8d51d1c3025059bad0c0bb6d0100b94afc7ed6a2f"
+ARCHIVE_REVIEW_SHA = "7126dd90a4b1c931836b76e2645d94904e8344a153f5a4d17a128e5678dd7ee5"
+BUILDER_SHA = "1c63b6186cec1839127b77a60b1dcc733f2db9164975c8f35efab80e139e5c22"
+AGENTS_PROOF_SHA = "403ef4f2862ac2d094e7c4c25f04362bfad9e77d5cf5fd17ffbbfd17b814defc"
+AGENTS_PROOF_BLOB = "e3eea0585ed8d7980872d63438d6e1a58bc98fac"
+AGENTS_CURRENT_SHA = "3829664d8c6d430daa7bfb51b8d180152a37ced087015c3418fd5bd50b3f0951"
+AGENTS_CURRENT_BLOB = "a8036760936e5fe6947bde3efeb742a02bde4b90"
+AGENTS_LAYOUT_DELTA = (
+    b"- Every dependency arrow must exit below its source node and enter its target node from above, including links between panels.\n"
+    b"- Use one shared snark-atlas quadratic bend geometry for every arrow, with the same SVG path consumed by Canvas; do not mix Graphviz splines with sharp orthogonal links.\n"
+    b"- Keep opposing arrow travel in separate routing lanes; shared segments may bundle arrows only when they travel in the same direction. For arrow-only changes, use `--relayout ... --routes-only` to preserve every node, panel and area position.\n"
+)
+PROPOSAL_BLOB = "fbc80122d4a78e59f5de4798b771c92572c18830"
 REPOSITORY = "gexahedron/unit-vector-flows-lean"
 TARGET = "collar-coverage--disc-raw-full-convergence"
-TARGET_DIGEST = "87af4ba5cdf8fcdc90a2ef081564058c37b37c3f42bca9cf3d328a260a3747b5"
+TARGET_DIGEST = "193b0b0a3eedc72fdcaf1d5ef16a78ad71bb46889eb688ce009be4f6f59c12df"
 PREFIX = "JainFirst/Unconditional/DiscRawFullConvergence/"
 MODULE_PREFIX = "JainFirst.Unconditional.DiscRawFullConvergence."
 EVIDENCE = "docs/validation/disc-raw-full-convergence-ea06/"
@@ -50,21 +62,21 @@ NEEDS = [
     "ordinary-low-dimensional-compactification--disc-vertex-map-clauses",
     "equation-convergence--punctured-level-clauses",
     "collar-coverage--disc-physical-jets",
-    "face-pregluing--disc-coherent-finite-energy",
 ]
-BEFORE_COUNTS = {"proved": 613, "open": 97, "conditional": 12}
-AFTER_COUNTS = {"proved": 613, "open": 96, "conditional": 13}
+BEFORE_COUNTS = {"proved": 606, "open": 78, "conditional": 4}
+AFTER_COUNTS = {"proved": 606, "open": 77, "conditional": 5}
 COUNT_DOC_SHA = {
-    "README.md": "ae28a7c7e2ef09f9fbb077fabe72b0ee45a4dbc7af6a8e4c3371be9d170a93e2",
-    "blueprint/README.md": "65834b25ce7ad7220713e74a79d9b19076378146b204b4ca700445cbcc71ebc7",
-    "leftover_plan.md": "6f2894d0639d85acfae9a0ed57622dc46fa96d14c5d1ed04a8921a9586127c5f",
+    "README.md": "b9ddbbe63372501dc50a85eb7f7f6f5bbc307adc1cbd211d38f8bcad195182ff",
+    "blueprint/README.md": "4781ce8084c90c7cd5fed664b3a557848fc8005abd121f1fa7f38b0ee3d6cfef",
+    "leftover_plan.md": "b532a7dfeef6d866b3eada0aa60352ad178ed9306304a4b3301928fe07631efb",
 }
-# Archive is last, matching the separately reviewed ten-file byte transport.
+# Exactly nine metadata files may change. The transport also carries the
+# existing archive, whose bytes and mode stay protected with all other inputs.
 METADATA = (
     "blueprint/milestones.json", "blueprint/atomic/catalogue.json",
     "blueprint/evidence/complete-source-audit.json", "blueprint/index.html",
     "blueprint/dependency_graph.svg", "README.md", "blueprint/README.md",
-    "leftover_plan.md", "blueprint/archived.html",
+    "leftover_plan.md", "blueprint/layout-audit.json",
 )
 REPORT_PATH = EVIDENCE + "full-packet-verification-report.json.gz"
 GENERATED = {"sources", "mathReferences", "mathContext", "mathReferenceNote"}
@@ -161,8 +173,8 @@ def digest_action(node):
 
 def nodes(data):
     result = {node["id"]: node for node in data["nodes"]}
-    require(len(result) == len(data["nodes"]) == 722, "Active node inventory changed")
-    require(sum(len(node["needs"]) for node in result.values()) == 1814, "Arrow inventory changed")
+    require(len(result) == len(data["nodes"]) == 688, "Active node inventory changed")
+    require(sum(len(node["needs"]) for node in result.values()) == 1696, "Arrow inventory changed")
     return result
 
 
@@ -285,6 +297,13 @@ def admission_gate(repo, args):
     source_hashes = {}
     for path, expected in report["pinned_git_sources"].items():
         raw = bounded(regular(repo, path))
+        if path == "AGENTS.md":
+            require(sha(raw) == AGENTS_CURRENT_SHA and blob(raw) == AGENTS_CURRENT_BLOB,
+                    "Current reviewed AGENTS bytes differ")
+            require(raw.count(AGENTS_LAYOUT_DELTA) == 1, "Exact three layout bullets are missing")
+            raw = raw.replace(AGENTS_LAYOUT_DELTA, b"", 1)
+            require(sha(raw) == AGENTS_PROOF_SHA and blob(raw) == AGENTS_PROOF_BLOB,
+                    "AGENTS reconstruction differs from the original proof control")
         require(sha(raw) == expected["sha256"] and blob(raw) == expected["git_blob"],
                 "Actual checked proof source differs: " + path)
         if path in OWNED:
@@ -313,8 +332,8 @@ def admission_gate(repo, args):
                 and name.split(".")[-1] in lines[check["line"] - 1], "Source navigation line differs")
         covered.add(owner)
     require(covered == ORIGINS, "Independent source checks omit an originating module")
-    archive_review, archive_id = evidence_input(repo, admission, "archive_correction_review")
-    require(archive_id["sha256"] == ARCHIVE_REVIEW_SHA, "Unreviewed archive correction")
+    archive_review, archive_id = evidence_input(repo, admission, "archive_preservation_review")
+    require(archive_id["sha256"] == ARCHIVE_REVIEW_SHA, "Unreviewed archive identity")
     # Its exact independently read source receipt is the authority; no invented
     # result-field spelling or replacement archive identity is accepted.
     require(isinstance(archive_review, dict), "Malformed archive review")
@@ -331,8 +350,8 @@ def prepare_values(repo, proposal, acceptance, report, sources, before, admissio
     old_target = old_nodes[TARGET]
     require(old_target == old_catalogue[TARGET] and digest_action(old_target) == TARGET_DIGEST
             and old_target["needs"] == NEEDS and old_target["status"] == "open", "Original target changed")
-    require(audit["statusCounts"] == BEFORE_COUNTS and audit["activeNodeCount"] == 722
-            and audit["activeEdgeCount"] == 1814 and len(audit["sourceSha256"]) == 3248
+    require(audit["statusCounts"] == BEFORE_COUNTS and audit["activeNodeCount"] == 688
+            and audit["activeEdgeCount"] == 1696 and len(audit["sourceSha256"]) == 3342
             and set(audit["activeContracts"]) == set(old_nodes), "Current source audit differs")
     require(SECTION not in audit and SECTION not in catalogue["sourceEvidence"], "Evidence key already exists")
     approved = proposal["proposed_after_acceptance"]
@@ -360,6 +379,7 @@ def prepare_values(repo, proposal, acceptance, report, sources, before, admissio
     section = {
         "action": TARGET, "statusChange": "open -> conditional", "proofSourceCommit": report["proof_commit"],
         "controllerCommit": report["controller_commit"], "integrationBaseline": BASELINE,
+        "renderBaseline": RENDER_BASELINE, "successfulBaselineReportSha256": BASELINE_REPORT_SHA,
         "producerRun": report["hosted_run"], "producerAttempt": report["attempt"],
         "artifactId": report["github_artifact_id"], "outerZipSha256": report["outer_zip_sha256"],
         "rawArchiveSha256": report["archive_sha256"],
@@ -372,11 +392,11 @@ def prepare_values(repo, proposal, acceptance, report, sources, before, admissio
         "statusCountsBefore": BEFORE_COUNTS, "statusCountsAfter": AFTER_COUNTS,
         "conditionalOn": copy.deepcopy(new_target["conditionalOn"]),
         "fullLabelledClassInputRemainsExplicit": True, "finiteEnergyDoesNotSupplyClass": True,
-        "originalStatementAssumptionsAndSixNeedsPreserved": True,
+        "originalStatementAssumptionsAndFiveNeedsPreserved": True,
         "addedActions": [], "retiredActions": [], "arrowsAdded": 0, "arrowsRemoved": 0,
-        "archiveCorrection": {"path": "blueprint/archived.html", "sha256": ARCHIVE_SHA,
-                              "review": copy.deepcopy(admission_records["archive_correction_review"]),
-                              "scope": "Only the stale active navigation index loses the eleven previously retired peer IDs."},
+        "archivePreservation": {"path": "blueprint/archived.html", "sha256": ARCHIVE_SHA,
+                                "review": copy.deepcopy(admission_records["archive_preservation_review"]),
+                                "scope": "Existing main already contains the reviewed peer retirement index; archive bytes and mode are unchanged."},
     }
     new_catalogue["sourceEvidence"][SECTION] = copy.deepcopy(section)
     new_audit = copy.deepcopy(audit)
@@ -392,13 +412,14 @@ def prepare_values(repo, proposal, acceptance, report, sources, before, admissio
         require(path not in review["reviewBasis"], "Review basis already present")
         review["reviewBasis"].append(path)
     review["sourceChecks"].extend(copy.deepcopy(acceptance["source_checks"]))
-    review["scope"] = ("Accepted same-family raw full-convergence deduction on all original ordinary and local-S faces. "
-        "The original ingredient-only source checks are retained as historical checks. Physical jets, the existing "
-        "conditional native-recovery route and the separately supplied full signed labelled class remain explicit; "
-        "finite energy does not prove the class. Same C, full chords, side, node, marked representative and physical "
-        "epsilon are retained. No collar, injectivity, coverage or unconditional Jain theorem is inferred.")
+    review["scope"] = ("Accepted same-family raw full-convergence deduction for the same selected local S and its full face carrier. "
+        "All current ingredient checks and local recovery deductions are retained. Physical jets and the separately "
+        "supplied full signed labelled class remain explicit; neither jets nor finite energy proves that class. "
+        "Same P/W/C, full chords, both sides, node, marked representative and physical epsilon are retained. "
+        "Ordinary-stage applications remain supporting sources only. No collar, injectivity, coverage or "
+        "unconditional Jain theorem is inferred.")
     new_audit[SECTION] = copy.deepcopy(section)
-    require(len(new_audit["sourceSha256"]) == 3258, "Wrong exact source-audit extension")
+    require(len(new_audit["sourceSha256"]) == 3352, "Wrong exact source-audit extension")
     for old, new, extra in ((milestones, new_milestones, False),
                             (catalogue, new_catalogue, True)):
         reversed_value = copy.deepcopy(new)
@@ -418,27 +439,27 @@ def prepare_values(repo, proposal, acceptance, report, sources, before, admissio
     require(reversed_audit == audit, "An unrelated source-audit record changed")
     updates = {METADATA[0]: encoded(new_milestones), METADATA[1]: encoded(new_catalogue),
                METADATA[2]: encoded(new_audit)}
-    newest = "**722 actions and 1814 arrows: 613 Formalized, 96 Open and 13 Conditional**"
-    old_current = "**722 actions and 1814 arrows: 613 Formalized, 97 Open and 12 Conditional**"
-    stale_headline = "**733 actions and 1875 arrows: 613 Formalized, 108 Open and 12 Conditional**"
+    current_headline = "**688 actions and 1696 arrows: 606 Formalized, 78 Open and 4 Conditional**"
+    newest = "**688 actions and 1696 arrows: 606 Formalized, 77 Open and 5 Conditional**"
+    old_current = "**697 actions and 1740 arrows: 604 Formalized, 82 Open and 11 Conditional**"
     for name in COUNT_DOC_SHA:
         text = before[name].decode()
-        require(text.count(old_current) == 1, "Current count sentence changed: " + name)
-        text = text.replace(old_current, newest)
-        if name != "leftover_plan.md":
-            require(text.count(stale_headline) == 1, "Previous headline count changed: " + name)
-            text = text.replace(stale_headline, newest)
+        previous = old_current if name == "leftover_plan.md" else current_headline
+        following = newest.replace("\n", " ") if name == "leftover_plan.md" else newest
+        require(text.count(previous) == 1, "Current count sentence changed: " + name)
+        text = text.replace(previous, following)
         link = ("../" if name == "blueprint/README.md" else "") + EVIDENCE + "README.md"
-        note = ("The [same-family raw disc convergence deduction](" + link + ") is now **Conditional** for all "
-                "original ordinary stages and local-S faces, before choosing a collar. It retains the same correction "
-                "family, physical scale, node and marked disc. Physical jets, the conditional native-recovery route, "
-                "and the separately supplied full signed labelled class remain explicit inputs; finite energy alone "
-                "does not establish that class. All six current prerequisites and the peer reductions are unchanged.\n\n")
+        note = ("The [same-family raw disc convergence deduction](" + link + ") is now **Conditional** for the "
+                "same selected local S and its complete face carrier, before choosing a collar. It retains the same "
+                "P/W/C, physical scale, both sides, node and marked disc. Physical jets and the separately supplied "
+                "full signed labelled class remain explicit; the existing local same-zero theorems supply native "
+                "recovery and integrability. Neither jets nor integrability supplies class equality. All five "
+                "current prerequisites and peer reductions are unchanged; ordinary-stage heads are supporting only.\n\n")
         if name == "leftover_plan.md":
             anchor = "# Remaining work on the manuscript proof\n\n"
         else:
-            anchor = "The active blueprint has "
-        require(text.count(anchor) == (1 if name == "leftover_plan.md" else 2), "Document anchor changed")
+            anchor = "The current active blueprint has "
+        require(text.count(anchor) == 1, "Document anchor changed")
         text = text.replace(anchor, anchor + note if name == "leftover_plan.md" else note + anchor, 1)
         updates[name] = text.encode()
     return updates, new_target, new_milestones, new_catalogue, new_audit
@@ -484,6 +505,16 @@ def compare_render(repo, before, expected_raw, expected_target, baseline_page, s
     svg = expected_svg(before["blueprint/dependency_graph.svg"], expected_target)
     require(regular(repo, "blueprint/dependency_graph.svg").read_bytes() == svg,
             "Complete SVG differs beyond target status styling")
+    layout_audit = decode(before["blueprint/layout-audit.json"])
+    require(set(layout_audit["files"]) == {"milestones.json", "layout_areas.json", "dependency_graph.svg"}
+            and layout_audit["files"]["milestones.json"] == sha(before["blueprint/milestones.json"])
+            and layout_audit["files"]["dependency_graph.svg"] == sha(before["blueprint/dependency_graph.svg"])
+            and layout_audit["files"]["layout_areas.json"] == sha(bounded(regular(repo, "blueprint/layout_areas.json"))),
+            "Baseline layout audit does not bind the exact original geometry inputs")
+    layout_audit["files"]["milestones.json"] = sha(expected_raw)
+    layout_audit["files"]["dependency_graph.svg"] = sha(svg)
+    require(bounded(regular(repo, "blueprint/layout-audit.json")) == encoded(layout_audit),
+            "Complete layout audit differs beyond the exact milestones and SVG hashes")
     ns = nodes(expected)
     counts = dict(Counter(n["status"] for n in ns.values()))
     require(counts == AFTER_COUNTS, "Actual rendered status counts differ")
@@ -501,10 +532,11 @@ def compare_render(repo, before, expected_raw, expected_target, baseline_page, s
     page = page.replace("<!--BLUEPRINT_DAG-->", svg.decode()).replace("<!--BLUEPRINT_LEGEND-->", legend)
     require(actual_page == page, "Complete HTML/header differs from independently assembled expected page")
     require(sha(bounded(regular(repo, "blueprint/archived.html"))) == ARCHIVE_SHA,
-            "Archive differs from the exact reviewed current-main baseline correction")
+            "Archive differs from the exact preserved current-main baseline")
     return {"complete_payload_exact": True, "complete_html_and_header_exact": True,
-            "complete_svg_exact_except_target_style": True, "archive_exact_reviewed_baseline_output": True,
-            "actual_generated": stamp, "nodes": len(ns), "edges": 1814, "status_counts": counts}
+            "complete_svg_exact_except_target_style": True, "archive_exact_preserved_baseline_output": True,
+            "complete_layout_audit_exact_except_bound_milestones_and_svg_hashes": True,
+            "actual_generated": stamp, "nodes": len(ns), "edges": 1696, "status_counts": counts}
 
 
 def main():
@@ -513,7 +545,7 @@ def main():
     parser.add_argument("--admission", type=Path, required=True)
     parser.add_argument("--proposal", type=Path, required=True)
     parser.add_argument("--baseline-inputs", type=Path, required=True)
-    parser.add_argument("--baseline-failure-report", type=Path, required=True)
+    parser.add_argument("--baseline-report", type=Path, required=True)
     parser.add_argument("--baseline-generated-index", type=Path, required=True)
     parser.add_argument("--baseline-generated-archive", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
@@ -526,20 +558,45 @@ def main():
     admission_records = admission["records"]
     external_inputs = {str(path.resolve()): sha(bounded(path)) for path in
                        (args.admission, args.proposal, args.baseline_inputs,
-                        args.baseline_failure_report, args.baseline_generated_index,
+                        args.baseline_report, args.baseline_generated_index,
                         args.baseline_generated_archive)}
     original_inputs = bounded(args.baseline_inputs)
-    failure_raw = bounded(args.baseline_failure_report)
-    require(sha(original_inputs) == BASELINE_INPUTS_SHA and sha(failure_raw) == BASELINE_FAILURE_SHA,
-            "Baseline input or original failure receipt differs")
+    baseline_report_raw = bounded(args.baseline_report)
+    require(sha(original_inputs) == BASELINE_INPUTS_SHA and sha(baseline_report_raw) == BASELINE_REPORT_SHA,
+            "Baseline input or successful baseline receipt differs")
     baseline = decode(original_inputs)
-    failure = decode(failure_raw)
-    require(baseline["baseline_commit"] == BASELINE and baseline["file_count"] == 5330
-            and failure["baseline_commit"] == BASELINE and failure["baseline_tree"] == BASELINE_TREE
-            and failure["builder_exit_code"] == 0 and failure["strict_baseline_comparison_pass"] is False,
-            "Original baseline failure was replaced or hidden")
+    baseline_report = decode(baseline_report_raw)
+    require(baseline["schema"] == "raw-disc-baseline-inputs-v1"
+            and baseline["baseline_commit"] == RENDER_BASELINE
+            and baseline["baseline_tree"] == RENDER_BASELINE_TREE
+            and baseline["file_count"] == len(baseline["rows"]) == 5430
+            and baseline_report["schema"] == "raw-disc-baseline-render-report-v1"
+            and baseline_report["result"] == "baseline-render-source-preservation-pass"
+            and baseline_report["mode"] == "baseline-only"
+            and baseline_report["baseline_commit"] == RENDER_BASELINE
+            and baseline_report["controller_commit"] == "3f36d9ebed81bbbad27d7fc57656d4903b7d3f75"
+            and baseline_report["builder_sha256"] == BUILDER_SHA
+            and baseline_report["builder_exit_code"] == 0
+            and baseline_report["input_inventory_sha256"] == BASELINE_INPUTS_SHA
+            and baseline_report["complete_input_before_after_equality"] is True
+            and baseline_report["unchanged_non_output_inputs"] == 5425
+            and baseline_report["frozen_geometry_unchanged"] is True
+            and baseline_report["target_still_open"] is True
+            and baseline_report["five_needs_unchanged"] is True,
+            "Actual successful current-main baseline is missing or changed")
+    comparisons = baseline_report["complete_output_comparisons"]
+    require(set(comparisons) == {"blueprint/index.html", "blueprint/dependency_graph.svg",
+                                "blueprint/archived.html", "blueprint/bundled.html", "blueprint/layout-audit.json"}
+            and comparisons["blueprint/index.html"]["whole_payload_equal_except_generated"] is True
+            and comparisons["blueprint/index.html"]["whole_html_byte_equal_except_generated"] is True
+            and all(comparisons[name]["byte_exact"] is True for name in comparisons
+                    if name != "blueprint/index.html"), "Complete hosted baseline comparison is missing")
+    # The authenticated inventory's source audit is one of the 5425 inputs that
+    # the hosted producer checked byte-and-mode equal before and after the build.
+    require("blueprint/evidence/complete-source-audit.json" in
+            {row["path"] for row in baseline["rows"]}, "Baseline omits the complete source audit")
     baseline_page = bounded(args.baseline_generated_index)
-    output_rows = {row["path"]: row for row in failure["outputs_after"]}
+    output_rows = {row["path"]: row for row in baseline_report["outputs_after"]}
     require(sha(baseline_page) == output_rows["blueprint/index.html"]["sha256"]
             and sha(bounded(args.baseline_generated_archive)) == ARCHIVE_SHA,
             "Actual baseline generated outputs differ")
@@ -555,11 +612,12 @@ def main():
     proposal = decode(proposal_raw)
     updates, target, milestones, catalogue, source_audit = prepare_values(
         repo, proposal, acceptance, report, sources, before, admission_records)
-    require(set(updates) == set(METADATA) - {"blueprint/index.html", "blueprint/dependency_graph.svg", "blueprint/archived.html"},
+    require(set(updates) == set(METADATA) - {"blueprint/index.html", "blueprint/dependency_graph.svg", "blueprint/layout-audit.json"},
             "Unexpected metadata mutation scope")
     out.mkdir(parents=True)
     (out / "admitted-inputs.json").write_bytes(encoded({"admission_sha256": ADMISSION_SHA256,
         "script_sha256": self_sha, "baseline_commit": BASELINE, "proof_commit": report["proof_commit"],
+        "render_baseline_commit": RENDER_BASELINE, "baseline_input_inventory_sha256": BASELINE_INPUTS_SHA,
         "controller_commit": report["controller_commit"], "full_packet_report_sha256": acceptance["full_packet_report_sha256"],
         "original_contract_acceptance": admission_records["original_contract_acceptance"],
         "scope": list(METADATA), "acceptance": "none; metadata preparation only"}))
@@ -602,12 +660,20 @@ def main():
         "full_packet_report_sha256": acceptance["full_packet_report_sha256"],
         "independent_original_contract_acceptance": admission_records["original_contract_acceptance"],
         "target": TARGET, "target_before_sha256": TARGET_DIGEST, "target_after_sha256": digest_action(target),
-        "six_needs_unchanged": True, "original_statement_and_assumptions_unchanged": True,
+        "five_needs_unchanged": True, "original_statement_and_assumptions_unchanged": True,
         "same_full_class_input_explicit": True, "non_target_records_and_all_other_files_unchanged": True,
         "peer_retirements_and_current_frozen_geometry_preserved": True,
-        "source_audit_count_before": 3248, "source_audit_count_after": 3258,
-        "baseline_archive_failure_preserved": BASELINE_FAILURE_SHA,
-        "exact_archive_correction_review": admission_records["archive_correction_review"],
+        "source_audit_count_before": 3342, "source_audit_count_after": 3352,
+        "successful_baseline_report_sha256": BASELINE_REPORT_SHA,
+        "render_baseline_commit": RENDER_BASELINE, "render_baseline_tree": RENDER_BASELINE_TREE,
+        "all_5430_renderer_inputs_equal_checked_baseline": True,
+        "archive_preserved_unchanged": True,
+        "proof_control_compatibility": {"AGENTS.md": {
+            "checked_proof_sha256": AGENTS_PROOF_SHA, "checked_proof_git_blob": AGENTS_PROOF_BLOB,
+            "current_sha256": AGENTS_CURRENT_SHA, "current_git_blob": AGENTS_CURRENT_BLOB,
+            "exact_three_layout_bullet_reconstruction": True, "current_file_preserved": True},
+            "all_other_pinned_source_and_controller_bytes_identical": True},
+        "exact_archive_preservation_review": admission_records["archive_preservation_review"],
         "complete_render_comparison": comparison, "files": [current[name] for name in METADATA],
         "files_before": [original[name] for name in METADATA],
         "builder_log_sha256": sha(bounded(out / "builder.log")),

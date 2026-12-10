@@ -96,11 +96,42 @@ def layout_element(data):
     return element
 
 
-def freeze(data, reason):
+def rerouted_frozen_graph(data):
+    """Change arrow paths only, retaining the exact saved scene geometry."""
+    lock = json.loads((HERE / 'frozen.lock.json').read_text())
+    for name,digest in lock['files'].items():
+        assert hashlib.sha256((HERE/name).read_bytes()).hexdigest() == digest, \
+            f'Frozen blueprint changed: {name}'
+    assert structure(data) == json.loads((HERE/'frozen.json').read_text()), \
+        'A route-only change cannot change the mathematical structure'
+    svg = layout_element(json.loads((HERE/'frozen_layout.json').read_text()))
+    graph = svg.find(f'{{{SVG_NS}}}g')
+    transform = re.fullmatch(r'translate\(0 ([\d.]+)\)',graph.get('transform',''))
+    assert transform, 'Unexpected frozen graph transform'
+    # The viewBox is rounded for presentation; use the exact saved translation
+    # to retain attachment to the immutable node boundaries.
+    height = float(transform.group(1))
+    width = float(svg.get('viewBox').split()[2])
+    before = [layout_data(g) for g in graph if g.get('class') != 'edge']
+    from route_layout import route_edges
+    classification = json.loads((HERE/'layout_areas.json').read_text())
+    route_edges(graph,classification['areas'],width,height)
+    assert before == [layout_data(g) for g in graph if g.get('class') != 'edge'], \
+        'A route-only change moved a node, panel or area'
+    return svg
+
+
+def freeze(data, reason, routes_only=False):
     """Explicit structural revision, used only for a user-authorized refreeze."""
     assert reason.strip(), 'Record the explicit user request authorizing this freeze'
+    svg = rerouted_frozen_graph(data) if routes_only else ET.fromstring(dependency_graph(data))
+    area_file = HERE / 'layout_areas.json'
+    if area_file.exists():
+        from geometry import assert_geometry
+        assert_geometry(svg, data, json.loads(area_file.read_text()))
+    # Validate the candidate before replacing any frozen files.
     (HERE / 'frozen.json').write_text(json.dumps(structure(data), ensure_ascii=False, indent=2) + '\n')
-    layout = layout_data(ET.fromstring(dependency_graph(data)))
+    layout = layout_data(svg)
     (HERE / 'frozen_layout.json').write_text(json.dumps(layout, ensure_ascii=False, indent=2) + '\n')
     lock = dict(date=data['meta']['freezeDate'], reason=reason,
                 nodes=len(data['nodes']), edges=sum(len(n['needs']) for n in data['nodes']),
@@ -113,6 +144,18 @@ def freeze(data, reason):
 def open_with_formalized_inputs(node, nodes):
     return node['status'] == 'open' and all(nodes[key]['status'] == 'proved'
                                           for key in node['needs'])
+
+
+def normalize_paint_order(svg):
+    """Paint backgrounds first, arrows next and nodes last, without moving them."""
+    graph = svg.find(f'{{{SVG_NS}}}g')
+    assert graph is not None, 'Missing SVG graph'
+    def layer(child):
+        roles = child.get('class', '').split()
+        return 2 if 'node' in roles else 1 if 'edge' in roles else 0
+    # Python's stable sort retains order within each layer and reuses the
+    # original objects: coordinates, labels, links and saved paths stay exact.
+    graph[:] = sorted(graph, key=layer)
 
 
 def fixed_graph(data):
@@ -166,6 +209,14 @@ def fixed_graph(data):
         area_groups = {group.get('data-area-id'): group for group in groups
                        if group.get('class') == 'proof-area'}
         assert area_groups.keys() == {area['id'] for area in areas}, 'Frozen visual areas changed'
+        panels = {panel['id']: panel for area in areas for panel in area['panels']}
+        panel_groups = {group.get('id').removeprefix('panel-'): group for group in groups
+                        if group.get('class') == 'proof-panel'}
+        assert panel_groups.keys() == panels.keys(), 'Frozen visual panels changed'
+        for key, panel in panels.items():
+            complete = bool(panel['nodeIds']) and all(live[node_id]['status'] == 'proved'
+                                                     for node_id in panel['nodeIds'])
+            panel_groups[key].set('data-complete', str(complete).lower())
     edges = {group.find(f"{{{SVG_NS}}}title").text
              for group in groups if group.get("class") == "edge"}
     expected_edges = {f'{dep}->{node["id"]}'
@@ -186,7 +237,17 @@ def fixed_graph(data):
             link.set(f"{{{XLINK_NS}}}title",
                      f'{node["title"]} — {STATUS_NAMES[node["status"]]} · {node["paperLabel"]}' +
                      (' · All inputs Formalized' if inputs_formalized else ''))
+    normalize_paint_order(svg)
     rendered = ET.tostring(svg, encoding="unicode") + "\n"
+    if area_file.exists():
+        from geometry import assert_geometry
+        report = assert_geometry(svg, data, json.loads(area_file.read_text()))
+        report['files'] = {
+            'milestones.json': hashlib.sha256((HERE / 'milestones.json').read_bytes()).hexdigest(),
+            'layout_areas.json': hashlib.sha256(area_file.read_bytes()).hexdigest(),
+            'dependency_graph.svg': hashlib.sha256(rendered.encode()).hexdigest(),
+        }
+        (HERE / 'layout-audit.json').write_text(json.dumps(report, indent=2) + '\n')
     return rendered
 
 
@@ -569,9 +630,13 @@ def main():
                         help='Explicitly replace the locked structure/layout after a user-authorized revision')
     revision.add_argument('--relayout', metavar='USER_REQUEST',
                         help='Replace only the visual layout; the mathematical structure must be unchanged')
+    parser.add_argument('--routes-only', action='store_true',
+                        help='With --relayout, reroute arrows while preserving every saved node/panel/area position')
     parser.add_argument('--reference-dir', type=Path,
                         help='Optionally recheck the external PDF editions in this local directory')
     args = parser.parse_args()
+    if args.routes_only and args.relayout is None:
+        parser.error('--routes-only requires --relayout with the explicit user request')
     data = json.loads((HERE / "milestones.json").read_text())
     if (HERE / 'atomic/manifest.json').exists():
         assert data['meta'].get('atomicPlan'), 'An older bundled revision cannot replace the single-action blueprint'
@@ -625,7 +690,7 @@ def main():
     if args.relayout is not None:
         assert structure(data) == json.loads((HERE / 'frozen.json').read_text()), \
             'A layout-only change cannot change nodes, titles, groups or dependencies'
-        freeze(data, args.relayout)
+        freeze(data, args.relayout, routes_only=args.routes_only)
     elif args.freeze is not None:
         freeze(data, args.freeze)
     svg = fixed_graph(data)

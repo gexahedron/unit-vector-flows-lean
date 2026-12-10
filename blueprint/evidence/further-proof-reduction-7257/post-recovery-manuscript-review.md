@@ -1,0 +1,17 @@
+# Final recovered manuscript mathematics: independent spot review
+
+**PASS. No further material correction requested.**
+
+Reviewed the actual manuscript TeX with SHA256 `285cb3e37e2674b0dac44e0bd305e3f7ae917544fe8386a90a963ed0b41f5ede`, following the source/contract review in `post-recovery-contract-review.md`. The subsequent formatting adjustment put the Newton remainder definition and inequality in a gathered two-line display; I checked that adjusted display at TeX SHA256 `0a4f287a926ddbcde635d8ac37c9f9dc98960d878d59f4d8cdca87545f61791d`. It leaves the mathematics unchanged.
+
+This is a focused mathematical reading of the reconstructed Newton, end-energy, cofinal-collar and original-topology atlas paragraphs; it is not a PDF rendering check or a fresh formalization acceptance.
+
+The common equation-continuity radius is explicitly chosen before the configuration and base neck. The later sentence places the image of this same ball in the original coordinate/displacement domains. The Newton radius and strict-interior threshold are therefore in the right logical order. The original source-gauge coefficient topology gives norm readers and local inverse bounds; the original finite-dimensional phase supplies nearby kernel test points. Joint C0 and the a-posteriori residual estimate imply continuity of the already selected zero without derivative-in-neck or inverse-family continuity. This matches the exact type and body of `continuousAt_symm_sliceZero` and `norm_sub_le_of_sliceZero`, freshly reread from the restored source. The original physical normalization, weighted spaces and homotopy displacement sentence sufficiently preserves the retained coordinate meaning; it does not assert that the displacement is constant.
+
+The end-energy paragraph first obtains index zero and the existing uniform energy bound from the retained class identity. Physical-jet convergence identifies the central component. A prescribed radius-two window of positive autonomous energy cannot escape all extracted centres, because transition windows stay bounded and the retained exhaustion statement makes such unit-scale energy small. A bounded offset subsequence identifies the autonomous component up to translation. Low-index classification excludes other levels/bubbles; existing no-loss conservation then yields the total-energy limit. The universal subsequence argument is used in the correct direction.
+
+The atlas paragraph keeps the original metrizable space. Identity solutions remain native points and receive same-section implicit-function charts. Only the added composition/end tags are asserted finite and closed. At each added tag, converse gluing provides neighbourhood coverage; deleting the other finitely many tags gives the same-topology half-interval neighbourhood. The real charts and these half-charts assemble the required topological manifold with boundary without first counting identity points. This is the appropriate input to the already pinned TauCeti atlas assembler.
+
+The finite rigid-fibre wording is consistent with the immediately preceding finiteness of the relevant zero-dimensional moduli; no additional identity-finiteness premise is introduced. I do not request an extra cosmetic edit or rebuild for that sentence.
+
+The cofinal-ray/physical-tail argument preserves the original selected strips through its physical-neck selector. This review does not change the remaining Open generic proper-ray obligation or the remaining native continuity/fullness producers.

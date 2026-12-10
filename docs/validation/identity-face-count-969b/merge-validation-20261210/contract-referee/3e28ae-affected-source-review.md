@@ -1,0 +1,25 @@
+# Independent affected-source review: PR262 round-two candidate
+
+**ESTABLISHED at the source-mathematics level.** The exact twenty-line repair from `2f7187a1825d7c1b7873320e54c588c0022dcfb8` to `3e28ae2682eea44da09b49ae79a5f8bef5114c64` preserves the original mathematical count contract, actual operator and physical conjugacy. No mathematical correction or additional premise was found. This is not compiler or runtime Audit acceptance.
+
+## Immutable scope
+
+The only affected proof origin is `JainFirst/Unconditional/ContinuationIdentityFace/ExactConjugacy.lean` (Git blob `fdbd4c8dec65f9d2983c79a817f188cf7aaa5e8f`, SHA256 `dea242ae02ec8834537416474757553d0d96eb5f682cfdc8c26130c7d3dda1bf`). I read the complete exact diff and the actual round-one `owned-08-ExactConjugacy-build.log` supplied by the coordinator. The log reports a tangent-space transparency problem in the old simplification and missing bounded-spatial-jet norm instances; it does not contain a fresh Audit. I do not infer acceptance of this new candidate from that diagnostic.
+
+All four public theorem headers compare exactly equal as strings, including hypotheses and every full-index/Fredholm conclusion. The other eleven implementation roots and Audit, twelve files in total, are byte-identical to the reviewed round-one source. The direct original-selector heads, complete native fibre, original c/δ/chord/member witnesses, and original installed coefficient are unchanged. Exact bindings/diff are preserved in `3e28ae-affected-source-bindings.json` and `3e28ae-affected-source.patch`.
+
+## Each change assessed
+
+1. The private ambient-residual-zero helper now omits its unused finite-dimensional model/ambient instances. Its proof uses only the existing smooth tube-at-zero equality, manifold chain rule and the original strip equation. Removing unused premises strengthens this private intermediate lemma and introduces no assumption for its public consumers. The original `include hZero` is retained.
+2. The horizontal derivative is now obtained by applying `fderiv` directly to the **literal zero-section map equality** `fun w => selectionTube T (w,0) = i ∘ stripMap u.map`, and then the applied manifold chain rule. I independently checked the definition of `horizontal` in `JainFirst/Unconditional/CylindricalRegularity/Conjugacy/TubeResidual.lean:147–148`: it is precisely the derivative of this fixed-fibre map. Hence `congrArg (fun f => fderiv ℝ f z v)` supplies exactly the old left-hand derivative, and `mfderiv_comp_apply` gives the same embedding derivative composed with the actual strip derivative. The deleted zero-fibre-section differentiation/simplification was an alternate presentation of the same chain rule. No new map, different variation, off-shell identification premise or derivative slot appears.
+3. The anonymous local normed-group and real normed-space instances unfold `CobordismFixedBoundarySpatialJets E W` and infer its existing product/operator instances. I checked its definition in `JainFirst/Pairwise/CobordismFixedBoundarySpatialBackground.lean:42–44`: the space is `Features × (Point →L[ℝ] Features)`. These declarations expose the canonical norm/space of that same alias inside the existing bound proof. They do not change the supplied section's geometry, original completion/weight, public theorem type or actual operator. The bound still comes from C's genuine bounded background and the literal frame projection; no new boundedness hypothesis is assumed.
+
+No import, statement, warning gate, native/fresh acceptance check, Audit or selector change is present. The complete full-first-jet conjugacy conclusion, arbitrary affine-jet realization, same-normalizer condition, exact trace-domain equivalence and index transfer remain as reviewed previously.
+
+## Independent checks and remaining boundary
+
+The static source inventory was re-bound at the new immutable revision: twelve implementation roots, seventy public heads (64 theorems/six definitions) matching Audit, with no source sorry/admit/axiom declarations. The existing independent exact-rational full-product-rule spot check still passes all 27 cases; this is a small convention check, not an analytic proof or compiler result. Full source bindings are in `independent-checks-3e28ae2682ee.json`.
+
+The original-contract reasoning in `final-original-contract-review.md` and `cf61dd03c655-followup-source-review.md` continues to apply. Fixed-τ index classification of the entire native zero-neck fibre remains independent of the still-open full parameter-section chart realization. Proved/Formalized is justified for this count only after exact-source fresh compiler/Audit and independent evidence/actual public-contract review. All seventy actual public types, six expanded definition bodies and the exhaustive actual-origin recursive-axiom transcript remain to be reviewed when they are produced.
+
+I ran no Lean process, network action, cache operation or controller modification. Only files under my assigned contract report directory were written.
