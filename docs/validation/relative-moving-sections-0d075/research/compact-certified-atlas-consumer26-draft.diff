@@ -1,0 +1,247 @@
+# Source comparison only: the reviewed 14-root files remain unchanged.
+# The new controller and workflow are separate blocked drafts, not a ref/PR/run change.
+# Final dependency records and admission implementation remain owned by build_scout.
+
+--- reviewed-6296/tools/lean/moving-sections-0d075/validate_atlas.py
++++ draft/tools/lean/moving-sections-0d075/validate_certified_atlas.py
+@@ -1,5 +1,5 @@
+ #!/usr/bin/env python3
+-"""Check thirteen compact atlas implementations and their named audit through unchanged strict gates."""
++"""Draft twenty-five certified compact atlas implementations plus audit; final dependency pins are pending."""
+ 
+ import argparse
+ import gzip
+@@ -7,6 +7,7 @@
+ import importlib.util
+ import json
+ import os
++import re
+ from pathlib import Path, PurePosixPath
+ import shutil
+ import stat
+@@ -17,19 +18,27 @@
+ import urllib.request
+ import zipfile
+ 
+-import atlas_dependencies as extension_transport
++# The build-owned final admission module is imported only after exact pins pass.
+ 
+ REPOSITORY = "gexahedron/unit-vector-flows-lean"
+ COMPILER = "db7f559d05795e7af52e42bc966c90240a39dcb9712161c54c97afa546e20c00"
+ REQUIREMENTS = "95ce37419dd9a6d2781008576ecc40f971b2f54c1bd7be14741df064794af03c"
+ COMMON = "8acf5bb0d143e712ac10061b4020c562c4ace0e749f4c41df753af29580335be"
+-OWNED = {'JainFirst.Pairwise.NativeRelativeContinuationSectionCompactConstruction': '75f68604ca279de08b9910631542905a2a813de984183e1b0d69fbeb5b2348e8', 'JainFirst.Pairwise.NativeRelativeContinuationSectionCompactEndJets': '6e146fd7f3212ef1dbece93fd439c344ae980ad04cfd6197c9fc1404438ef4d4', 'JainFirst.Pairwise.NativeRelativeContinuationSectionCompactEnergy': '4b2301c7a94ebcd0ef8dc82e7293d1986fc76a7098275c28017d812aaf2b1ecf', 'JainFirst.Pairwise.NativeRelativeContinuationSectionCompactGeometryAttachment': '8d8a44894994536396eac2f60df95c746ba53e25a24aeb54a121d82916f97fb8', 'JainFirst.Pairwise.NativeRelativeContinuationSectionCompactNativeCoverage': 'a75ad1a7289dd976ecb4d55b247024958b28da5dbcde172ca73cbf71a395bfd7', 'JainFirst.Pairwise.NativeRelativeContinuationSectionCompactNativeRecovery': 'd2585d49954ef2ce2d67693d4ed790ff28aa0abfabe82ae96eed1a1a50447ead', 'JainFirst.Pairwise.NativeRelativeContinuationSectionCompactPresentedAtlas': 'd57add81f2f48c3a8d52ffc6780b8aa9f9e72ff7107e73705c850a577c26c34d', 'JainFirst.Pairwise.NativeRelativeContinuationSectionCompactPresentedAtlasAudit': '78ebdb395881630bc33774d8c9bc36c4d4b2210c08765e024050e44b1b520c0b', 'JainFirst.Pairwise.NativeRelativeContinuationSectionCompactPresentedCorrespondence': '76477fc11c32af37dfe5792b459350e052cb294fd7d307b8112fa57e4914157a', 'JainFirst.Pairwise.NativeRelativeContinuationSectionCompactPresentedRecovery': 'b95fb4cdbe0277c50e21af52e9635c428fd37f8524bb4b37b3a2f55c709f3981', 'JainFirst.Pairwise.NativeRelativeContinuationSectionCompactReferenceRetain': '4e5f75b5860b1e083e4303a6484307cfb04474793230d68db09ec4d5bdf7f260', 'JainFirst.Pairwise.NativeRelativeContinuationSectionCompactRegularity': 'a223170a9599d8087a7b112af083143597ed696a923c9385049861d34ff1ed82', 'JainFirst.Pairwise.NativeRelativeContinuationSectionFixedZero': 'b6263b96903d618ad57efefdd0f9b012caab5df0cbcf407a9f18a34c89e694d8', 'JainFirst.Pairwise.NativeRelativeContinuationSectionMovingHomeomorph': 'e285e84b38f58643b401cfdfe430faedf35135a7ebe75562ea42f499fed8b53e'}
++OWNED = {"JainFirst.Pairwise.NativeRelativeContinuationSectionCompactCapEndJets":"5a20a18c10dc821e1928f2dc239d6f2206039d38126da0490055b6ef1b472d34","JainFirst.Pairwise.NativeRelativeContinuationSectionCompactCertifiedAtlas":"6f88ccf54ccf8e5c38c64766bf6e1c43c3c940d2ddb2e27b83ab7df46b73a0f0","JainFirst.Pairwise.NativeRelativeContinuationSectionCompactCertifiedAtlasAudit":"ced4aa2845ce340051517e7d956f68532288f66a780275b743f8ecb9cbfac2fb","JainFirst.Pairwise.NativeRelativeContinuationSectionCompactCertifiedEnds":"8379e2f2aae89a02276a4b1f95af3ea6f487cb895adb28d4abc2a8d57e063cae","JainFirst.Pairwise.NativeRelativeContinuationSectionCompactCertifiedFredholm":"e2443f986841b6a2f94d7f330c77ae166f99c5545dba43cc04ce7795811f5712","JainFirst.Pairwise.NativeRelativeContinuationSectionCompactCertifiedReference":"dea76456994b5180b7b265d69614e7de2fe8bd7b5f09eb716bbe9d30acd7ecea","JainFirst.Pairwise.NativeRelativeContinuationSectionCompactCoefficientTail":"f498e27b0c68bbc34b48ffbdd972c75d639fb6a9607196337a2f2b503ff235c9","JainFirst.Pairwise.NativeRelativeContinuationSectionCompactCompletedFredholm":"36912c96beab0eeb520a44076d3235eed4a52ed7af20b3a86131d5297cabe9a9","JainFirst.Pairwise.NativeRelativeContinuationSectionCompactConstruction":"75f68604ca279de08b9910631542905a2a813de984183e1b0d69fbeb5b2348e8","JainFirst.Pairwise.NativeRelativeContinuationSectionCompactEndJets":"6e146fd7f3212ef1dbece93fd439c344ae980ad04cfd6197c9fc1404438ef4d4","JainFirst.Pairwise.NativeRelativeContinuationSectionCompactEnergy":"4b2301c7a94ebcd0ef8dc82e7293d1986fc76a7098275c28017d812aaf2b1ecf","JainFirst.Pairwise.NativeRelativeContinuationSectionCompactFrozenEndAttachment":"613559b378446a48d3ff19fa0c3390680e8efc9f31509aef517f5f79417ad6c4","JainFirst.Pairwise.NativeRelativeContinuationSectionCompactGeometryAttachment":"8d8a44894994536396eac2f60df95c746ba53e25a24aeb54a121d82916f97fb8","JainFirst.Pairwise.NativeRelativeContinuationSectionCompactLimitReadout":"e13b018c49a33a11a08d0da58ab8ed6deb8a626205693916f82a1c031608d601","JainFirst.Pairwise.NativeRelativeContinuationSectionCompactNativeCoverage":"a75ad1a7289dd976ecb4d55b247024958b28da5dbcde172ca73cbf71a395bfd7","JainFirst.Pairwise.NativeRelativeContinuationSectionCompactNativeRecovery":"d2585d49954ef2ce2d67693d4ed790ff28aa0abfabe82ae96eed1a1a50447ead","JainFirst.Pairwise.NativeRelativeContinuationSectionCompactNormalizedEnds":"efb91436229a278a7267e72c7e43099da210ba5426d49ff2f2d1ea1d4fbb6962","JainFirst.Pairwise.NativeRelativeContinuationSectionCompactOperatorCoefficients":"456cb25b58bae93d53faf0d039fbd0641926f68e11da4cffa9d56d5eed3cf44b","JainFirst.Pairwise.NativeRelativeContinuationSectionCompactPresentedAtlas":"d57add81f2f48c3a8d52ffc6780b8aa9f9e72ff7107e73705c850a577c26c34d","JainFirst.Pairwise.NativeRelativeContinuationSectionCompactPresentedCorrespondence":"76477fc11c32af37dfe5792b459350e052cb294fd7d307b8112fa57e4914157a","JainFirst.Pairwise.NativeRelativeContinuationSectionCompactPresentedRecovery":"b95fb4cdbe0277c50e21af52e9635c428fd37f8524bb4b37b3a2f55c709f3981","JainFirst.Pairwise.NativeRelativeContinuationSectionCompactReferenceRetain":"4e5f75b5860b1e083e4303a6484307cfb04474793230d68db09ec4d5bdf7f260","JainFirst.Pairwise.NativeRelativeContinuationSectionCompactRegularity":"a223170a9599d8087a7b112af083143597ed696a923c9385049861d34ff1ed82","JainFirst.Pairwise.NativeRelativeContinuationSectionCompactSignedFrame":"33af9098fd7e743920420791dc6a86028b4b3853f6bb477a75564246bfc42555","JainFirst.Pairwise.NativeRelativeContinuationSectionFixedZero":"b6263b96903d618ad57efefdd0f9b012caab5df0cbcf407a9f18a34c89e694d8","JainFirst.Pairwise.NativeRelativeContinuationSectionMovingHomeomorph":"e285e84b38f58643b401cfdfe430faedf35135a7ebe75562ea42f499fed8b53e"}
+ ACCEPTANCE = "Fresh scoped strict compilation including the named exhaustive audit; independent actual-origin inventory reconciliation remains a separate acceptance gate."
+-PROOF = 'dc0622104da5c7c87f05c5b869f4b43d0650fbe2'
+-MANIFEST = 'ci/lean/contributions/compact-relative-native-atlas-0d075.json'
+-MANIFEST_SHA = '0f29ea68b01acb6c1b32f08fd5275bfd5f6e6b5378254eada0a369c0ffc91eeb'
+-AUDITS = ['JainFirst.Pairwise.NativeRelativeContinuationSectionCompactPresentedAtlasAudit']
++PROOF = '13a8d42eaa2f68da16a8aba38afc44d61a694712'
++MANIFEST = 'ci/lean/contributions/compact-certified-native-atlas-0d075.json'
++MANIFEST_SHA = '6e0b81763441f6475d93e9e52729fc1e7e76c4fee9a0ca8c3df8e3712788fb4e'
++AUDITS = ['JainFirst.Pairwise.NativeRelativeContinuationSectionCompactCertifiedAtlasAudit']
+ ACTION = 'continuation-analysis--parameter-sections'
++FINAL_EXTENSION_SHA = "PENDING_QUALIFIED_EIGHTY_TWO_PROJECT_SIX_EXTERNAL_EXTENSION"
++FINAL_PROVIDER_SHA = "PENDING_EXACT_CERTIFIED_DEPENDENCY_PROVIDER_PINS"
++FINAL_ADMISSION_SHA = "PENDING_REVIEWED_CERTIFIED_ADMISSION_MODULE"
++EXPECTED_ADDITIONAL_PROJECTS = 82
++EXPECTED_ADDITIONAL_EXTERNALS = 6
++EXPECTED_PROJECT_FAMILIES = 2538
++EXPECTED_EXTERNAL_FAMILIES = 1059
++EXPECTED_ARTIFACT_PARTS = 21582
+ CONFIGS = {'lake-manifest.json': '540f08fed61b6db85a958104186d3ca2b97060c3ce2d23cad248225e81e60c10', 'lakefile.toml': '112ee4e83d9cdc8449ab3b20da586d1cb88d2836e49e399a5b8eb448a65ed19d', 'lean-toolchain': '582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a', 'tools/lean/ci.py': '8acf5bb0d143e712ac10061b4020c562c4ace0e749f4c41df753af29580335be', 'tools/lean/lean_gate.py': '83bc9b2addcfe870bc211e0727cc0b376c7d6cdfa4e7a26ea908e1b41579bd3e'}
+ 
+ COMPRESSED_REQUIREMENTS = "17d1d7a3c16d298b6affb58cae3406e635de07d2c97c8b4ea135e2451b05ee63"
+@@ -207,7 +216,7 @@
+     if (actual != OWNED or digest(repo / "tools/lean/ci.py") != COMMON or
+             digest(repo / MANIFEST) != MANIFEST_SHA or
+             any(digest(repo / path) != checksum for path, checksum in CONFIGS.items())):
+-        raise ValueError("The fourteen reviewed sources, contribution or unchanged common/configuration bytes differ")
++        raise ValueError("The twenty-six reviewed sources, contribution or unchanged common/configuration bytes differ")
+ 
+ 
+ CORE_PARTS = {'Init.ilean': 'd1ef48eba0e0c02a69d28f6f004167077a2a9f823b2c49cf0d667d2649f94b0e', 'Init.ir': '2c3957a9e2c00bfc6836caa59b9bc39c52ade6919c35d63da1b5bf50757d8d40', 'Init.ir.sig': '8e65491dcd1384cb918f53a388265ccca9f94313a29dd38c3e518bb9073bd241', 'Init.olean': 'e619b6b24a1bf6a1b961271e047545ebe2c15a5e642f3c08033cb2f9a7accafd', 'Init.olean.private': '021365e7072e428321e32edf3e6e15175c81367327f6d2f9c7cad1f1fc553e3c', 'Init.olean.server': '53190309a3f7c39fa00c2783518b73663d0532957dc37e1631d04672335e2999', 'Lean.ilean': '5b554f08100bc82ab76e8d7b126b5dba773f1ec59e875f416fa7d2c1eaf04ca0', 'Lean.ir': 'ccb45d8b0732f4e976348cb9e0c4eafd89ef22d3a230f034723713874752eb4f', 'Lean.ir.sig': '2c39c1e6202d380a40a3293370945ff1e97b09b33883138529154fa01bcb1ae9', 'Lean.olean': '43a7f55f4bec7d36995b192458dcec538d6cdb76dd915b3c39ebce74219dacf2', 'Lean.olean.private': '9e242bf053bfab6600ee3e1e01b73b72e71fc998109a1e91f8e008526a23e015', 'Lean.olean.server': '6ebefbb244288f42adc97ffc05ba1740aeb6084dc9614f99911cae033821e153'}
+@@ -220,6 +229,22 @@
+     return actual
+ 
+ 
++def check_final_admission_pins(extension_path, packet_path):
++    """Check exact final bytes without importing admission code or invoking Lean."""
++    pins = (FINAL_EXTENSION_SHA, FINAL_PROVIDER_SHA, FINAL_ADMISSION_SHA)
++    if not all(re.fullmatch(r"[0-9a-f]{64}", value) for value in pins):
++        raise ValueError("Final certified dependency extension/provider/admission pins are pending; "
++                         "no cache bootstrap or Lean check can run")
++    admission = Path(__file__).with_name("certified_atlas_dependencies.py")
++    for path, checksum, label in (
++            (admission, FINAL_ADMISSION_SHA, "reviewed final admission module"),
++            (extension_path, FINAL_EXTENSION_SHA, "qualified 82-project/6-external extension"),
++            (packet_path, FINAL_PROVIDER_SHA, "exact final provider pins")):
++        if not path.is_file() or digest(path) != checksum:
++            raise ValueError("Missing or changed " + label)
++    return admission
++
++
+ def main():
+     parser = argparse.ArgumentParser(description=__doc__)
+     parser.add_argument("--repo", required=True, type=Path)
+@@ -227,9 +252,18 @@
+     parser.add_argument("--proof-sha", required=True)
+     parser.add_argument("--extension", required=True, type=Path)
+     parser.add_argument("--packets", required=True, type=Path)
++    parser.add_argument("--check-admission-only", action="store_true")
+     args = parser.parse_args()
+-    if not extension_transport.transport.HEX64.fullmatch(extension_transport.PINS_SHA):
+-        raise ValueError("Exact three-family provider pin is pending; no admission or proof check can run")
++    admission = check_final_admission_pins(args.extension, args.packets)
++    if args.check_admission_only:
++        print("Final dependency pin bytes are present; no admission, cache or Lean check was run.",
++              flush=True)
++        return 0
++    import certified_atlas_dependencies as extension_transport
++    if (Path(extension_transport.__file__).resolve() != admission.resolve() or
++            extension_transport.EXTENSION_SHA != FINAL_EXTENSION_SHA or
++            extension_transport.PINS_SHA != FINAL_PROVIDER_SHA):
++        raise ValueError("The final admission module does not expose the reviewed exact pins")
+     repo = args.repo.resolve()
+     actual_head = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=repo, text=True).strip()
+     if actual_head != args.proof_sha or args.proof_sha != PROOF:
+@@ -250,7 +284,18 @@
+         raise ValueError("The inherited cohort has unresolved requirements")
+     extension, req, extension_raw = extension_transport.load_extension(
+         args.extension, req, OWNED, PROOF, repo / MANIFEST)
+-    state = repo / ".lean-ci" / "compact-atlas-0d075"
++    if (hashlib.sha256(extension_raw).hexdigest() != FINAL_EXTENSION_SHA or
++            extension["source_commit"] != PROOF or extension["owned_sources"] != OWNED or
++            extension["contribution_sha256"] != MANIFEST_SHA or
++            extension["baseline_requirements_sha256"] != REQUIREMENTS or
++            len(extension["additional_modules"]) != EXPECTED_ADDITIONAL_PROJECTS or
++            len(extension["additional_external_boundaries"]) != EXPECTED_ADDITIONAL_EXTERNALS or
++            len(req["selected_modules"]) != EXPECTED_PROJECT_FAMILIES or
++            len(req["external_boundaries"]) != EXPECTED_EXTERNAL_FAMILIES or
++            sum(len(parts) for parts in req["expected_artifacts"].values()) != EXPECTED_ARTIFACT_PARTS or
++            set(OWNED) & set(req["selected_modules"])):
++        raise ValueError("The final certified extension has an unexpected source or inherited scope")
++    state = repo / ".lean-ci" / "compact-certified-atlas-0d075"
+     evidence = state / "evidence"
+     downloads = state / "downloads"
+     downloads.mkdir(parents=True, exist_ok=True)
+@@ -263,12 +308,16 @@
+     shutil.copyfile(__file__, evidence / "executed-validator.py")
+     context = {"proof_source_commit": actual_head, "owned_roots_sha256": OWNED,
+         "audit_requested": AUDITS, "contribution": MANIFEST, "action": ACTION,
+-        "validation_kind": "thirteen implementations and their exhaustive audit",
++        "validation_kind": "twenty-five implementations and their exhaustive audit",
+         "producer": {key: os.environ.get(key) for key in (
+             "GITHUB_REPOSITORY", "GITHUB_RUN_ID", "GITHUB_RUN_ATTEMPT", "GITHUB_SHA", "GITHUB_WORKFLOW_REF")},
+         "compiler_sha256": COMPILER, "baseline_requirements_sha256": REQUIREMENTS,
+         "requirements_sha256": digest(evidence / "exact-inherited-cohort-requirements.json"),
+         "extension_sha256": extension_transport.EXTENSION_SHA,
++        "dependency_provider_pins_sha256": FINAL_PROVIDER_SHA,
++        "admission_module_sha256": FINAL_ADMISSION_SHA,
++        "additional_project_families": EXPECTED_ADDITIONAL_PROJECTS,
++        "additional_external_families": EXPECTED_ADDITIONAL_EXTERNALS,
+         "acceptance": ACCEPTANCE}
+     write(evidence / "context.json", context)
+     prefix = Path(subprocess.check_output(["lean", "--print-prefix"], cwd=repo, text=True).strip())
+
+--- reviewed-8917/.github/workflows/compact-native-atlas-0d075.yml
++++ draft/.github/workflows/compact-certified-native-atlas-validation-0d075.yml
+@@ -1,8 +1,8 @@
+-name: Compact relative native atlas strict validation 0d075
++name: Certified compact native atlas strict validation 0d075
+ 
+ on:
+   push:
+-    branches: [codex/compact-native-atlas-validation-0d075]
++    branches: [codex/compact-certified-native-atlas-validation-0d075]
+   workflow_dispatch:
+ 
+ permissions:
+@@ -10,17 +10,17 @@
+   actions: read
+ 
+ concurrency:
+-  group: compact-relative-native-atlas-0d075-${{ github.ref }}
++  group: compact-certified-native-atlas-0d075-${{ github.ref }}
+   cancel-in-progress: false
+ 
+ jobs:
+   strict:
+-    if: github.repository == 'gexahedron/unit-vector-flows-lean' && github.ref == 'refs/heads/codex/compact-native-atlas-validation-0d075'
++    if: github.repository == 'gexahedron/unit-vector-flows-lean' && github.ref == 'refs/heads/codex/compact-certified-native-atlas-validation-0d075'
+     runs-on: ubuntu-24.04
+     timeout-minutes: 90
+     env:
+       MATHLIB_NO_CACHE_ON_UPDATE: '1'
+-      PROOF_SOURCE_SHA: dc0622104da5c7c87f05c5b869f4b43d0650fbe2
++      PROOF_SOURCE_SHA: 13a8d42eaa2f68da16a8aba38afc44d61a694712
+     steps:
+       - uses: actions/checkout@v4
+         with:
+@@ -45,6 +45,18 @@
+       - uses: actions/setup-python@v5
+         with:
+           python-version: '3.12'
++      - name: Require final certified dependency pins before Lean
++        working-directory: proof
++        run: |
++          set -o pipefail
++          mkdir -p .lean-ci/compact-certified-atlas-0d075/evidence
++          python3 ../validator/tools/lean/moving-sections-0d075/validate_certified_atlas.py \
++            --repo "$PWD" --proof-sha "$PROOF_SOURCE_SHA" \
++            --requirements ../validator/tools/lean/moving-sections-0d075/requirements.json.gz \
++            --extension ../validator/tools/lean/moving-sections-0d075/certified-cohort-extension.json \
++            --packets ../validator/tools/lean/moving-sections-0d075/certified-packet-pins.json \
++            --check-admission-only \
++            2>&1 | tee .lean-ci/compact-certified-atlas-0d075/evidence/admission-preflight.log
+       - name: Install original pinned Lean release
+         working-directory: proof
+         run: |
+@@ -57,34 +69,34 @@
+         run: |
+           lake --keep-toolchain env true
+           git diff --exit-code -- lean-toolchain lakefile.toml lake-manifest.json
+-      - name: Authenticate exact inherited cohort and run fourteen fresh contribution checks
++      - name: Authenticate exact certified cohort and run twenty-six fresh contribution checks
+         working-directory: proof
+         env:
+           GH_TOKEN: ${{ github.token }}
+         run: |
+           set -o pipefail
+-          mkdir -p .lean-ci/compact-atlas-0d075/evidence
+-          lake env python3 ../validator/tools/lean/moving-sections-0d075/validate_atlas.py \
++          mkdir -p .lean-ci/compact-certified-atlas-0d075/evidence
++          lake env python3 ../validator/tools/lean/moving-sections-0d075/validate_certified_atlas.py \
+             --repo "$PWD" --proof-sha "$PROOF_SOURCE_SHA" \
+             --requirements ../validator/tools/lean/moving-sections-0d075/requirements.json.gz \
+-            --extension ../validator/tools/lean/moving-sections-0d075/cohort-extension.json \
+-            --packets ../validator/tools/lean/moving-sections-0d075/packet-pins.json \
+-            2>&1 | tee .lean-ci/compact-atlas-0d075/evidence/execution.log
++            --extension ../validator/tools/lean/moving-sections-0d075/certified-cohort-extension.json \
++            --packets ../validator/tools/lean/moving-sections-0d075/certified-packet-pins.json \
++            2>&1 | tee .lean-ci/compact-certified-atlas-0d075/evidence/execution.log
+       - name: Preserve complete strict and audit evidence
+         if: always()
+         working-directory: proof
+         run: |
+-          if [[ -d .lean-ci/compact-atlas-0d075/evidence ]]; then
+-            tar -C .lean-ci/compact-atlas-0d075 -czf .lean-ci/compact-atlas-0d075/evidence.tar.gz evidence
+-            sha256sum .lean-ci/compact-atlas-0d075/evidence.tar.gz > .lean-ci/compact-atlas-0d075/evidence.sha256
++          if [[ -d .lean-ci/compact-certified-atlas-0d075/evidence ]]; then
++            tar -C .lean-ci/compact-certified-atlas-0d075 -czf .lean-ci/compact-certified-atlas-0d075/evidence.tar.gz evidence
++            sha256sum .lean-ci/compact-certified-atlas-0d075/evidence.tar.gz > .lean-ci/compact-certified-atlas-0d075/evidence.sha256
+           fi
+       - uses: actions/upload-artifact@v4
+         if: always()
+         with:
+-          name: compact-relative-native-atlas-0d075-${{ github.run_id }}-${{ github.run_attempt }}
++          name: compact-certified-native-atlas-0d075-${{ github.run_id }}-${{ github.run_attempt }}
+           path: |
+-            proof/.lean-ci/compact-atlas-0d075/evidence.tar.gz
+-            proof/.lean-ci/compact-atlas-0d075/evidence.sha256
++            proof/.lean-ci/compact-certified-atlas-0d075/evidence.tar.gz
++            proof/.lean-ci/compact-certified-atlas-0d075/evidence.sha256
+           compression-level: 0
+           retention-days: 14
+           if-no-files-found: warn
