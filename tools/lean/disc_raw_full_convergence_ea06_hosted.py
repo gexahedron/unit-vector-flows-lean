@@ -26,7 +26,7 @@ import zipfile
 
 REPOSITORY = "gexahedron/unit-vector-flows-lean"
 BRANCH = 'codex/disc-raw-full-convergence-ea06'
-PROOF = '84888d8627b02ae91f1af5a0d84dc7cb1fde85f4'
+PROOF = 'a9e84d19c188bc4068bd3227596929dce095fe64'
 ACTION = 'collar-coverage--disc-raw-full-convergence'
 PREFIX = 'JainFirst.Unconditional.DiscRawFullConvergence.'
 MANIFEST = 'ci/lean/contributions/disc-raw-full-convergence-ea06.json'
@@ -62,7 +62,7 @@ CONTROLS = {
 }
 HEADROOM = 6 * 1024**3
 NATIVE_RETRY_SCOPE = 'tools/lean/disc_raw_full_convergence_ea06_native_retry.json'
-NATIVE_RETRY_SCOPE_SHA256 = '305e7f7b5608f4aec6eb7ce13783b236ec45c5a8d1dbf3d4b35a60a35de923b5'
+NATIVE_RETRY_SCOPE_SHA256 = '24c3681cdb04fa294d4e1de77bcdde93f020302f6d091e32e9d7ba851b95c9a6'
 
 
 def sha(path):
