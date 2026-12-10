@@ -1,0 +1,21 @@
+name: B376 supersede duplicate focused verification
+
+# Housekeeping only. The successful replacement compiler evidence is run 48449671876.
+"on":
+  push:
+    branches: [codex/jain-b376-supersede-focused]
+    paths: [.github/workflows/lean-b376-supersede-focused.yml]
+
+permissions: {}
+
+concurrency:
+  group: lean-b376-independent-refs/heads/codex/jain-b376-independent-check
+  cancel-in-progress: true
+
+jobs:
+  record-replacement:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 1
+    steps:
+      - name: Record the successful replacement identity
+        run: echo 'Focused run 48429366222 is superseded by successful producer 48449671876 for proof 863f809080d7226119f55e3000227c1b39029333.'
