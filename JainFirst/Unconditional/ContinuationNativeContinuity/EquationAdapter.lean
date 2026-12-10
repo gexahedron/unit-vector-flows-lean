@@ -83,7 +83,8 @@ theorem continuous_nativeMap_of_background
     (hδ : 0 ≤ δ)
     (state : ∀ p : P, StripW1p δ (W (parameter p)).planes 4)
     (hRegional : ∀ p, state p ∈ (W (parameter p)).tube.region)
-    (hCoordinates : SourceCoordinatesContinuous parameter hδ state gauges)
+    (hCoordinates : SourceCoordinatesContinuous (planes := fun q ↦ (W q).planes)
+      parameter hδ state gauges)
     (hBackground : Continuous (equationJetBackground W)) :
     Continuous (fun p ↦ (W (parameter p)).tube.map (state p)) :=
   continuous_nativeMap_of_sourceCoordinates (fun q ↦ (W q).tube)
