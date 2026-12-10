@@ -1,0 +1,50 @@
+{
+  "schema": "root26-0f06-two-primary-repairs-owner-v1",
+  "repository": "gexahedron/unit-vector-flows-lean",
+  "source": "0f06bccea21531f020954723b21037bf9f1e9fb2",
+  "run": 48670799880,
+  "job": 149595993140,
+  "complete_primary_packet": "003514b9c5cd22680cd46ec1e923e30454df4df6",
+  "raw_sha256": "03005c644b74180b16330d287d79dafa3f34c4eaf55e8f8d16d81728a72da209",
+  "raw_utf8_bytes": 249188,
+  "source_rows": [
+    {
+      "path": "JainFirst/Unconditional/ContinuationLevelClass/OriginalRootLevelOuterAnnulus.lean",
+      "old_blob": "9bca0144cd1af96890027ac2a5398d827601b10e",
+      "new_blob": "d5decdbbd9cfbb6d93fa4272dbdc16564256eee8",
+      "old_sha256": "3c452953e649134785b1c39021f92a00d22c193ff48048fbaca76c54953c913f",
+      "new_sha256": "76b43b4f6ff34f51d56f2dc189ed604d7f4afce3cce13eed90af43329d917ea9",
+      "new_utf8_bytes": 19169,
+      "exact_delta": {
+        "before": "    have hv := compact_neck_outer_annulus_probe_tendsto hd hwq hClose hν hz' hzB hOutside'",
+        "after": "    have hv := compact_neck_outer_annulus_probe_tendsto\n      (u := fun n ↦ selectedBubbleWindowMap u σ a n ∘ A) (τ := τ)\n      hd hwq hClose hν hz' hzB hOutside'"
+      },
+      "reverse_replacement_exact": true
+    },
+    {
+      "path": "JainFirst/Unconditional/ContinuationLevelClass/OriginalRootPlaneProbeLimit.lean",
+      "old_blob": "5ccbea7da908d73a5c9d02dc7462b21b68dc4948",
+      "new_blob": "0ee5a9f0af49cc4eadd9a76f7d89e29be47160de",
+      "old_sha256": "04a3b3136ef54c850c694aced5c4a8c4f125504d3ae3e5d5927b474ac35cbcfe",
+      "new_sha256": "c9f9225fef1a67de2a6d8022eb24c70af0e5c6ad3aab2d712cb456e753b9f4a5",
+      "new_utf8_bytes": 15432,
+      "exact_delta": {
+        "before": "  simpa only [selectedBubbleWindowMap_eq,Function.comp_apply,hSource] using hValue",
+        "after": "  change stripMap (u (P.subsequence (sel (τ n)))).map (L (probe n)) ∈ U\n  have hClock : P'.subsequence (τ n) = P.subsequence (sel (τ n)) := rfl\n  simpa only [selectedBubbleWindowMap_eq,Function.comp_apply,hSource,hClock] using hValue"
+      },
+      "reverse_replacement_exact": true
+    }
+  ],
+  "reasoning": [
+    "OriginalRootLevelOuterAnnulus: hClose already belongs to the literal original sequence precomposed with the same boundarySourceLinear map and same τ. Both parameters were underconstrained metavariables at the generic helper application. The patch explicitly supplies that existing family and τ; the retained annulus, hole, original clock, target and final physical readback are unchanged.",
+    "OriginalRootPlaneProbeLimit: the last goal is preimage membership for the physical original map, while hValue uses the definitionally identical refined packing clock. The patch exposes that membership and proves P'.subsequence (τ n) = P.subsequence (sel (τ n)) by rfl, then uses it in the existing original source-coordinate simplification. This is the same normalization pattern already used in the accepted packed-plane counterpart."
+  ],
+  "preservation": {
+    "all_public_headers_byte_identical": true,
+    "all_guard_blocks_byte_identical": true,
+    "only_two_displayed_body_regions_changed": true,
+    "no_assumption_selector_source_radius_or_mathematical_conclusion_change": true,
+    "no_branch_source_inventory_or_proof_control_mutation": true
+  },
+  "status": "Source-only proposed compiler repairs, independently reviewable. This run failed before the fresh phase; all guard sorryAx rows are elaboration cascades and are not accepted proofs. Recompilation remains necessary."
+}
