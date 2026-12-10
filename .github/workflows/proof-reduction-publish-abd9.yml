@@ -18,20 +18,22 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 1
-      - name: Verify the reviewed publication scripts
+      - name: Verify the reviewed blueprint-only publication
         run: |
           python3 - <<'PY'
           import ast, hashlib
           from pathlib import Path
           expected = {
-            "reconcile-thirteen.py": "f7ed35f17efcc1bd7ec7c4df409cfd99ff9028120396ecf756ef54e07a09ec42",
+            "reconcile-graph-only.py": "ef0366f8981c3e59b7ffc5d0beb44f8f6882801d3dbfcc1a5dfc59a791d28469",
             "carrier-routes.py": "f0e855d71daba57ac4a1a12634c6ca5677eaaf5f02f9a189356896f30286a813",
+            "peer247-mathematical-review.md": "4459ecc67670fed1e7999989fbfd67573e369e419a12d631282fe86e819ddcf1",
           }
           root = Path("docs/validation/proof-reduction-transport-abd9")
           for name, fingerprint in expected.items():
               data = (root / name).read_bytes()
               assert hashlib.sha256(data).hexdigest() == fingerprint, name
-              ast.parse(data, filename=name)
+              if name.endswith('.py'):
+                  ast.parse(data, filename=name)
           PY
-      - name: Publish thirteen reviewed deductions while preserving compatible main
-        run: python3 docs/validation/proof-reduction-transport-abd9/reconcile-thirteen.py
+      - name: Publish thirteen blueprint deductions; preserve the public manuscript
+        run: python3 docs/validation/proof-reduction-transport-abd9/reconcile-graph-only.py
