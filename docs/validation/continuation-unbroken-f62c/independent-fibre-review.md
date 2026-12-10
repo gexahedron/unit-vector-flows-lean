@@ -3,8 +3,9 @@
 Reviewer: `/root/claims_review`, session `f62cf42020ac`.
 Author of the reviewed file: `/root/gap_audit`.
 Reviewed file: `JainFirst/Unconditional/ContinuationUnbrokenConvergence/Fibre.lean`.
-Reviewed source commit: `e4b502debccfc601a885943f6fccf48fb4d76278`.
-Reviewed source blob: `e41dca46fe396844a801803aebf2932599a2eddc`.
+Reviewed final source commit: `6990cc176ee5299bac8c8890b6b03ce406e04c32`.
+Reviewed final source blob: `a6db451fb5c39f02e2276d2230179d7748745d21`.
+Initial full review: commit `e4b502debccfc601a885943f6fccf48fb4d76278`, blob `e41dca46fe396844a801803aebf2932599a2eddc`.
 Imported `NativeIndex.lean` blob inspected: `4658edf91f12974b1f7d98af5b6b2d2104047f21`.
 
 ## Decision and evidence boundary
@@ -47,19 +48,15 @@ That refinement is used only to establish the limit's scalar index. The displaye
 
 The referenced declarations and argument shapes agree with the inspected finalized NativeIndex source. The original `NativeRegularAt` conjunction has precisely the fields repackaged by the new equivalence. The subtype and existential constructors preserve those actual objects.
 
-One tactic robustness concern was sent to the author and root: the proof of `tendsto_retainedIndexFibre_iff_maps` ends with
-
-```lean
-rw [nhds_induced, tendsto_comap_iff]; rfl
-```
-
-Since rewriting may already close the definitionally reflexive equivalence, a trailing sequential `rfl` can be unnecessary. The safe form
+The initial source used a trailing sequential `rfl` after rewriting in `tendsto_retainedIndexFibre_iff_maps`. Since rewriting may already close the definitionally reflexive equivalence, I recommended the robust form:
 
 ```lean
 rw [nhds_induced, tendsto_comap_iff] <;> rfl
 ```
 
-handles either outcome. This was a source-level precaution, not observed compiler output. That isolated tactic change would not affect the mathematical review. Actual elaboration and imports remain subject to the build.
+The author published exactly that one-line repair at the final source commit above. Independent readback confirmed the final source is byte-for-byte identical to the initially reviewed source apart from this requested repair. No statement changed, and this review includes that repaired source.
+
+This was a source-level precaution, not observed compiler output. Actual elaboration and imports remain subject to the build.
 
 ## Original-action obligations remain explicit
 
