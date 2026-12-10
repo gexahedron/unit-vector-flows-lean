@@ -1,0 +1,15 @@
+# Actual ordinary cutoff commutators — frozen source for review
+
+This is an isolated uncompiled research owner, with two signed public theorems and two private helpers. It has not been independently source-reviewed or compiled. No production file, contribution manifest, active workflow, cache, or blueprint status changes here.
+
+Fix the original ordinary completed section C, the already selected Q and its original recovery/smoothness/trace certificates, and the original breaking frames T and boundary trace supplier. The geometric δ and all original radii and planes are retained. A single positive B precedes every ε > 0 and eventual R ≥ 64. The negative branch uses the literal +R translation and directional slope −δ; the positive branch uses −R and +δ.
+
+The source obtains the actual coefficient L and actual fderiv W.sectionMap 0 from the previously frozen completed-coefficient bridge. It obtains the existing actual cutoff StripFibreMap values from the unchanged unweighted patch/cut supplier. It preserves their literal scalar-times-frame identities, derivative and source/target norms, all four translated map norms, and the ordinary target partition term.
+
+The original closed-strip ambient difference estimate makes the same recovery's physical displacement small on the entire strict ordinary half-strip. The existing recovery-readout theorem then gives the required closed-strip smoothness of both actual variable frames there. This is derived from the original global recovery certificates; it is not inferred from interior smoothness or assumed as a new boundary condition.
+
+The scalar cutoff supports lie inside those strict half-strips. The generic longitudinal-cutoff product-rule theorem therefore turns the two local smooth-versus-directional coefficient bounds into whole-strip almost-everywhere full-symbol bounds. Outside the actual closed support the localized frame and its full jet vanish. The additional cutoff budget is k*B with k = 64*cutoffDerivativeBound/R, so each full defect is at most ε + (δ/(R/4)^2)*B + k*B.
+
+The final two inequalities apply the production nativeFibre splice and reverse-cut commutator theorems to those actual global symbol bounds. They are genuine completed operator-norm bounds at weight zero with the exact production source translations. The geometric δ is still encoded in the actual smooth and signed directional symbols; no translation of a growing weighted source is asserted isometric. No desired commutator, coefficient estimate, inverse, constant frame, or zero preglue residual is a premise.
+
+This source remains dependent on uncompiled research ancestors, including the completed-coefficient bridge, ordinary unweighted maps, and longitudinal-cutoff defect owner. Current state/half-strip hosted results must be separately reviewed and cannot establish acceptance of this new owner. No compiler was invoked. The existing normal fresh/exhaustive-original-contract gate is required after independent source review and any separately authorized promotion.
