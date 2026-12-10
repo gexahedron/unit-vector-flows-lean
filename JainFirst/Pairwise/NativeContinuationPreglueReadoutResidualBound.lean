@@ -65,6 +65,7 @@ before the feature and coordinate are substituted. -/
 def preglueOutputReader (A : FixedCoefficients incl F) (q : F × E) : Amb →L[ℝ] E :=
   cobordismFixedBoundary_smoothLeftInverse (fiberDerivative A.readout q)
 
+set_option linter.unusedSectionVars false in
 /-- The fibre derivative of the literal output reader is bounded uniformly
 over the original fixed feature carrier. No frame or neck is chosen yet. -/
 theorem exists_uniform_preglueOutputReader_fibre_deriv_bound
