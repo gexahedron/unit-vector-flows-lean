@@ -47,6 +47,7 @@ private theorem halfstrip_stripMap_continuous (m : C(Square, M)) :
   m.continuous.comp ((continuous_stripParameter.comp continuous_fst).prodMk
     (continuous_projIcc.comp continuous_snd))
 
+omit [NormedSpace ℝ A] [FiniteDimensional ℝ A] in
 private theorem halfstrip_norm_bound_on_closedStrip
     {e : Point → A} (he : Continuous e) {S : Set ℝ} {B : ℝ}
     (hInterior : ∀ z ∈ openStrip, z.1 ∈ S → ‖e z‖ ≤ B) :
@@ -123,8 +124,8 @@ theorem exists_negative_ordinaryAmbientDifference_halfStrip
     halfstrip_stripMap_continuous _
   have hOrd : Continuous (stripMap u.map) := halfstrip_stripMap_continuous _
   have hDifference : Continuous (negativeOrdinaryAmbientDifference C w u i R) :=
-    (i.continuous.comp hPre).sub
-      ((i.continuous.comp hOrd).comp (continuous_id.add continuous_const))
+    (i.contMDiff.continuous.comp hPre).sub
+      ((i.contMDiff.continuous.comp hOrd).comp (continuous_id.add continuous_const))
   apply halfstrip_norm_bound_on_closedStrip hDifference (S := {s : ℝ | s ≤ -(R / 4)})
   intro z hz hSide
   exact (le_add_of_nonneg_right (norm_nonneg _)).trans (hInterior z hz hSide)
@@ -192,8 +193,8 @@ theorem exists_positive_ordinaryAmbientDifference_halfStrip
     halfstrip_stripMap_continuous _
   have hOrd : Continuous (stripMap u.map) := halfstrip_stripMap_continuous _
   have hDifference : Continuous (positiveOrdinaryAmbientDifference C w u i R) :=
-    (i.continuous.comp hPre).sub
-      ((i.continuous.comp hOrd).comp (continuous_id.sub continuous_const))
+    (i.contMDiff.continuous.comp hPre).sub
+      ((i.contMDiff.continuous.comp hOrd).comp (continuous_id.sub continuous_const))
   apply halfstrip_norm_bound_on_closedStrip hDifference (S := {s : ℝ | R / 4 ≤ s})
   intro z hz hSide
   exact (le_add_of_nonneg_right (norm_nonneg _)).trans (hInterior z hz hSide)

@@ -270,7 +270,7 @@ private theorem deriv_complement (f : ℝ → ℝ) (hf : ContDiff ℝ ∞ f) (s 
     deriv (fun t ↦ 1 - f t) s = -deriv f s := by
   have hd := (hasDerivAt_const s (1 : ℝ)).sub
     ((hf.differentiable (by norm_num) s).hasDerivAt)
-  simpa only [zero_sub] using hd.deriv
+  simpa only [Pi.sub_def, zero_sub] using hd.deriv
 
 private theorem deriv_reflection (f : ℝ → ℝ) (hf : ContDiff ℝ ∞ f) (s : ℝ) :
     deriv (fun t ↦ f (-t)) s = -deriv f (-s) := by
@@ -288,12 +288,14 @@ theorem abs_deriv_negative_le {R : ℝ} (hR : 0 < R) (s : ℝ) :
   have hw : |deriv (negativeWeight R) s| ≤ 16 * cutoffDerivativeBound / R := by
     have h := abs_deriv_shifted_neck_le (R / 16) (3 * R / 8) s
     rw [abs_of_pos (by positivity : 0 < R / 16)] at h
+    change |deriv (fun t : ℝ ↦ neckCutoff (R / 16) (t + 3 * R / 8)) s| ≤ _
     convert h using 1
     field_simp
   have h₀ : |deriv (negativeOrdinaryGuard R) s| ≤
       64 * cutoffDerivativeBound / R := by
     have h := abs_deriv_shifted_neck_le (R / 64) (19 * R / 64) s
     rw [abs_of_pos (by positivity : 0 < R / 64)] at h
+    change |deriv (fun t : ℝ ↦ neckCutoff (R / 64) (t + 19 * R / 64)) s| ≤ _
     convert h using 1
     field_simp
   have h₁ : |deriv (fun t : ℝ ↦ neckCutoff (R / 64) (t + 29 * R / 64)) s| ≤
@@ -409,7 +411,7 @@ theorem positive_derivative_tsupport {R : ℝ} (hR : 0 < R) :
 /-- Lifting a scalar cutoff to the strip preserves its closed source support. -/
 theorem tsupport_longitudinal_subset (f : ℝ → ℝ) :
     tsupport (fun z : ℝ × ℝ ↦ f z.1) ⊆ Prod.fst ⁻¹' tsupport f := by
-  refine closure_minimal ?_ (isClosed_tsupport.preimage continuous_fst)
+  refine closure_minimal ?_ ((isClosed_tsupport f).preimage continuous_fst)
   intro z hz
   change z.1 ∈ tsupport f
   exact subset_closure hz

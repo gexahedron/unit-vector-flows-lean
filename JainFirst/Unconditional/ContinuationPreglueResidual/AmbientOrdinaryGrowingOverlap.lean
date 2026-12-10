@@ -43,6 +43,7 @@ variable {E H M V A : Type}
   [NormedAddCommGroup A] [NormedSpace ℝ A] [FiniteDimensional ℝ A]
   {form : SmoothTwoForm I M} {P : StripData form} {L₀ L₁ : Set M}
 
+omit [FiniteDimensional ℝ A] in
 private theorem growing_firstJet_sub_le (f g : Point → A) (z : Point)
     (hf : DifferentiableAt ℝ f z) (hg : DifferentiableAt ℝ g z) :
     ‖(f - g) z‖ + ‖fderiv ℝ (f - g) z‖ ≤
