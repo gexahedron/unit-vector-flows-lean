@@ -1,0 +1,46 @@
+# Remaining whole-mark attachment after child excision
+
+Source audit by paper_audit, 2026-12-10. This note identifies a remaining proof bridge; it introduces no Lean assumptions and claims no completed whole-forest conservation theorem.
+
+## Exact missing conclusion
+
+Let i be an actual parent chart, q an actual parent attachment, and j range over the finitely many child branches attached there. After choosing expanding child cut radii R_j(n), the needed original-map statement has the following form:
+
+For every target tolerance epsilon > 0, there is a parent radius rho > 0 such that, eventually, every native parent-coordinate point z with dist(z,q) < rho and lying outside every selected child core has original value within epsilon of P.map i q. The original source point is P.center i n + P.scale i n * z, and the original map is u(P.subsequence n).
+
+The radius diagonal must retain the exact child cut certificates, tend to infinity in child units where requested, and make R_j(n)*|P.scale j n|/|P.scale i n| tend to zero. ActualForestSlowRadiusDiagonal supplies the numerical common selection once each fixed cut certificate is eventually available. It does not prove the uniform target-value conclusion above.
+
+Once this original exterior conclusion and controlled child fillings are proved, OriginalWholeMarkConvergence can restore parent locally uniform convergence through the mark. The class induction can then excise the actual parent payload.
+
+## What is already available
+
+- OriginalNativeSignedHalfDiscWholeMark.exists_original_native_signed_half_disc_whole_mark_control proves a genuine whole-half-disc image estimate for original maps. It requires the local continuation equation on the full relevant half-disc, a near anchor, and small total original density plus source area.
+- BoundaryNeckAttachmentLocalization.exists_boundary_neck_chart_localization proves whole-half-annulus localization from small native area and one anchor. Its hypothesis does not assume the small image it concludes.
+- BoundaryNeckResidualUniformAttachment.exists_native_boundary_attachment_or_uniform_charged_probe turns failure of the relevant small padded-neck mass into one uniform positive original probe, after removing the vanishing source-area term.
+- CylindricalBubbleResidualActualMixedOuterCleanMass.cylindrical_actual_mixed_outer_clean_fixed_mass_zero and the corresponding interior machinery exclude fixed clean intermediate tests using actual-map maximality, retaining the original sequence and analytic payloads.
+- BoundaryNeckBypassConstant and the ordered radial chain machinery prove common limiting values and matching through occupied intermediate scales.
+- OriginalWholeMarkConvergence.original_whole_mark_neighbourhoods_restore_unpunctured_locally_uniform is the exact topological consumer for neighborhood image control. It does not prove that control.
+
+## Why the present statements cannot simply be composed
+
+A parent half-disc can contain positive-energy child cores. Its total original density is therefore not small, even after all genuine children have been identified. Subtracting their area numerically does not establish a small-area hypothesis for the unchanged original map on the whole half-disc.
+
+The surgically patched map has only continuity and exact boundary constraints. It need not satisfy the continuation equation, so the original-map half-disc estimate cannot be reapplied to it.
+
+The existing clean mass and radial-chain statements concern fixed compact tests, selected rays, or equality of endpoint marks. They do not yet provide a single uniform cover of every point in a shrinking parent neighborhood outside the removed cores. Off-puncture local uniform convergence and equality of marked limiting values alone do not imply this conclusion: continuous shrinking spikes give a topological obstruction to such an inference.
+
+## Concrete remaining geometric bridge
+
+A same-sequence finite source classification must place every candidate offending point in one of:
+
+1. A fixed regular region of an already represented component, where the original readback controls it.
+2. A clean intermediate annulus between actual represented scales, where localization plus the actual maximality/probe argument controls it.
+3. An expanding child core or its controlled boundary transition, where the chosen replacement is near the actual matched parent mark.
+
+The construction must retain signed upper/lower source geometry, the actual inverse-gauge trace, all possible occupied intermediate scales, and the exact chosen cut radii. Existing analytic results appear sufficient for the clean cases, but no current theorem directly supplies this uniform finite cover and its induction. Writing a wrapper which assumes the neighborhood MapsTo conclusion would not remove this gap.
+
+Boundary cut supports are rectangular. A rectangle of horizontal half-width R and height R is contained in the physical ball of radius sqrt(2)*R*|scale|. The circular exclusion used in the approximate parent-readback consumer should therefore use 2*R or sqrt(2)*R, not R, when derived from the rectangle-exterior estimate. The slow-radius diagonal is unchanged by this fixed enlargement.
+
+## Consequence for action status
+
+The current contribution genuinely advances compact confinement, coefficient-label geometry, exact unpunctured leaf classes, approximate parent readback and strict quantitative selection. It does not close whole-mark filling, finite forest class induction or actual moving frozen-label/collar transport. The full continuation class-conservation action remains Open.
