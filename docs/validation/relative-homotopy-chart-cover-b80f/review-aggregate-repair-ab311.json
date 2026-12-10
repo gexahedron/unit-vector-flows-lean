@@ -1,0 +1,135 @@
+{
+  "schema": "b80f-relative-chart-cover-aggregate-model-repair-independent-review/v1",
+  "reviewKind": "exact-source-review-only",
+  "decision": "approved-for-publication-and-full-compilation",
+  "mathematicalAcceptance": false,
+  "action": "continuation-analysis--parameter-chart-cover",
+  "repository": "gexahedron/unit-vector-flows-lean",
+  "primaryBefore": "f16f78bfabd1fb86ebd8bfb7916f8516650eca7e",
+  "file": "JainFirst/Unconditional/RelativeHomotopyChartCover/Aggregate.lean",
+  "baselineBlob": "f35eacf2d80ec37360b69a2f4ccfdfc38d7e6eaf",
+  "candidateBlob": "7487c86b06e147dd5608be0a570e4914a7858bd0",
+  "completeDiffBlob": "d068b3fabb4cf2ba1c88af376958412c1c4f22f5",
+  "exactChecks": {
+    "baselineSHA256": "1518035c7a738aed0e4999a3c3519fc7b3e6e5e555ab6a1ee5777d254a640bff",
+    "candidateSHA256": "c759f2e052f7aaf2ceec423d485f42d879379e3d07ce9372ef4d01847747d1b6",
+    "candidateBytes": 15107,
+    "exactFourReplacementReconstruction": true,
+    "literalDomainCharacters": 899,
+    "literalDomainMatches": true,
+    "statements": [
+      {
+        "name": "ordinary_allStages_countableNativeJointZeroCover",
+        "byteIdentical": true,
+        "newLine": 95
+      },
+      {
+        "name": "retainedMoving_allStages_countableNativeJointZeroCover",
+        "byteIdentical": true,
+        "newLine": 251
+      }
+    ],
+    "publicHeads": [
+      "theorem ordinary_allStages_countableNativeJointZeroCover",
+      "theorem retainedMoving_allStages_countableNativeJointZeroCover"
+    ],
+    "newImports": [
+      "public import JainFirst.Unconditional.RelativeHomotopyChartCover.AllProblems",
+      "public import JainFirst.Unconditional.RelativeHomotopyChartCover.Selected",
+      "public import JainFirst.Unconditional.RelativeHomotopyChartCover.Carriers",
+      "public import JainFirst.Pairwise.NativeCylindricalSelectedComparisonInterfaces"
+    ]
+  },
+  "motivation": {
+    "failedProducerCommit": "8e09a2017d32ce5eee3be01acf4755045c5a68b1",
+    "failedRun": 48484429645,
+    "originalFullLogBlob": "d44be064f749720ed020b8c0a9758dd8e1326f66",
+    "observedErrors": [
+      "Ordinary aggregate requested ChartedSpace on the untagged tangent fibre instead of the finite-product chart model.",
+      "Family and Family.family were unavailable because their public Interfaces module was not imported.",
+      "Moving charts' nested sigma projections were elaborated before the late ChartIndex occurrence could establish the intended index type."
+    ]
+  },
+  "fourChanges": [
+    {
+      "change": "Add one public import",
+      "detail": "JainFirst.Pairwise.NativeCylindricalSelectedComparisonInterfaces is the existing declaration site of Family and Family.family. This module publicly imports Geometry. The Family input remains the supplied original moving comparison family over the exact retained datum; no new interface is defined or assumed."
+    },
+    {
+      "change": "Ordinary generic aggregator H argument",
+      "old": "fun _ : Tag ↦ Fibre₀",
+      "new": "fun _ : Tag ↦ ModelPi (fun _ : Dart D ↦ R²)",
+      "detail": "Only the separate topological chart-model H proof-call argument changes. The normed tangent E, finite-dimensional weighted fibre, sphere target, sphereProductModel, sphereProductForm and whole theorem statement remain identical."
+    },
+    {
+      "change": "Moving generic aggregator H argument",
+      "old": "fun _ : Tag ↦ Fibre₀",
+      "new": "fun _ : Tag ↦ ModelProd (ModelProd ℂ (ModelProd R² R²)) (ModelPi (fun _ : RD ↦ R²))",
+      "detail": "This follows the unchanged edge model: ((plane × (first sphere × second sphere)) × remaining sphere product). Both full sphere factors and all remaining darts are preserved. The raw tangent product E and all StripW1p/StripLp fibres are unchanged."
+    },
+    {
+      "change": "Explicit moving charts k domain",
+      "detail": "The complete 899-character original ChartIndex sigma domain is copied byte-for-byte into the charts binder. It retains every proper stage, both Bool directions, the exact selected datum, identical original lower track and upper support for both full Hamiltonian chords, and their ordered product. No endpoint matching or diagonal restriction is introduced."
+    }
+  ],
+  "primarySources": [
+    {
+      "repository": "leanprover-community/mathlib4",
+      "commit": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+      "path": "Mathlib/Geometry/Manifold/ChartedSpace.lean",
+      "checked": "Definitions ModelProd/ModelPi and prodChartedSpace/piChartedSpace instances, lines405–484."
+    },
+    {
+      "repository": "leanprover-community/mathlib4",
+      "commit": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+      "path": "Mathlib/Geometry/Manifold/IsManifold/Basic.lean",
+      "checked": "ModelWithCorners.prod has raw normed E×E′ and tagged ModelProd H H′; ModelWithCorners.pi has raw Pi E and tagged ModelPi H, lines495–524."
+    },
+    {
+      "commit": "f16f78bfabd1fb86ebd8bfb7916f8516650eca7e",
+      "path": "JainFirst/Floer/SphereProduct.lean",
+      "checked": "sphereProductModel is exactly ModelWithCorners.pi (fun _ ↦ 𝓡 2), lines23–24."
+    },
+    {
+      "blob": "f68485a9cbd683fe609cb401f1d7d730786ff288",
+      "path": "JainFirst/Pairwise/NativeCylindricalEdgeFirstSplitData.lean",
+      "checked": "Original Iedge and edgeForm have precisely the same nested ModelWithCorners.prod and sphereProductModel used by Aggregate."
+    },
+    {
+      "blob": "8a5a2afe93872640a1ddf724ac0a836127f1183f",
+      "path": "JainFirst/Pairwise/NativeCylindricalSelectedComparisonInterfaces.lean",
+      "checked": "Public original Family declaration and family field; no replacement Family or stronger local chart input."
+    },
+    {
+      "blob": "a9df3c00960339f81b332b6907a92b69246a140c",
+      "path": "JainFirst/Unconditional/RelativeHomotopyChartCover/AllProblems.lean",
+      "checked": "The generic aggregator explicitly separates E,H,M and accepts ModelWithCorners ℝ (E k) (H k), ChartedSpace (H k) (M k)."
+    }
+  ],
+  "contractChecks": {
+    "publicHeadCount": 2,
+    "noNewPublicHeads": true,
+    "noNewDefinitions": true,
+    "noNewOptions": true,
+    "theoremStatementsByteIdentical": true,
+    "originalRadiusFactPreserved": true,
+    "ordinaryGlobalParameterSpace": "HilbertParameters",
+    "movingGlobalParameterSpace": "HilbertParameters × HilbertParameters",
+    "originalLocalChartInputUnchanged": true,
+    "exactPositiveTimeParameterMapAndOriginalChartIndicesPreserved": true,
+    "originalThreeNeedsUnchanged": true,
+    "onlyRemainingAnalyticPrerequisite": "continuation-analysis--parameter-sections",
+    "caution": "Countable selection preserves the original chart producer's native-zero correspondence and exact original source/domain/readout. It does not prove smooth-core membership, prescribed moving-neck-neighborhood membership, weak-to-strong recovery, or zero-neck charts."
+  },
+  "execution": {
+    "tools": "Remote immutable blob reads plus exact string/UTF-8/SHA256 comparison only.",
+    "leanInvoked": false,
+    "localWrites": false,
+    "refsMutated": false,
+    "fullGatePassed": false,
+    "fullAuditAccepted": false,
+    "statusPromoted": false,
+    "newImportFingerprintRequired": true
+  },
+  "requiredNext": "Run unchanged common eleven-root fresh gate on the actual new clean source commit and inspect all64 public types,17 definition bodies,2 constructors, exhaustive origins and recursive axioms. The new Interfaces import must be part of that actual recorded closure; no old import fingerprint or failed producer may be relabeled."
+}
