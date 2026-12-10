@@ -164,13 +164,13 @@ theorem original_boundary_probe_endpoint_ratios_from_slow_cuts
     · have hCenter : ((P.center child (τ n)).re:ℂ) = P.center child (τ n) := by
         apply Complex.ext
         · rfl
-        · simpa only [Complex.ofReal_im] using he.symm
+        · simpa only [Complex.ofReal_im,Bool.false_eq_true,ite_false] using he.symm
       have h := native_lower_exterior_radius_le hCut hx ho
       rwa [hCenter] at h
     · have hCenter : ((P.center child (τ n)).re:ℂ)+Complex.I = P.center child (τ n) := by
         apply Complex.ext
         · simp only [Complex.add_re,Complex.ofReal_re,Complex.I_re,add_zero]
-        · simpa only [Complex.add_im,Complex.ofReal_im,Complex.I_im,zero_add] using he.symm
+        · simpa only [Complex.add_im,Complex.ofReal_im,Complex.I_im,zero_add,ite_true] using he.symm
       have h := native_upper_exterior_radius_le hCut hx ho
       rwa [hCenter] at h
   obtain ⟨hPositive,hInner⟩ := positive_and_ratio_zero_of_growing_lower_bound hChildPos hR hBound
@@ -181,6 +181,7 @@ theorem original_boundary_probe_endpoint_ratios_from_slow_cuts
     have h := hProbe.sub hCenterLimit
     rw [sub_self] at h
     refine h.congr fun n ↦ ?_
+    dsimp only [Function.comp_apply]
     rw [← sub_div]
     congr 1
     abel

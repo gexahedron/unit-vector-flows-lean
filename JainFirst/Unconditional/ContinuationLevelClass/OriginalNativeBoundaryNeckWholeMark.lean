@@ -95,8 +95,7 @@ theorem exists_boundary_neck_whole_mark_control
   obtain ⟨hSource,hCoord⟩ := hLocal hO hu hCR hTrace hConf hc ha hab hWide hNear hSmall
   intro z hz
   have hh := hKcV (hCoord hz)
-  change ψ.symm (ψ (u z)) ∈ Vmark at hh
-  rwa [ψ.left_inv (hSource hz)] at hh
+  exact (congrArg (fun y : M ↦ y ∈ Vmark) (ψ.left_inv (hSource hz))).mp hh
 
 /-- The same whole-annulus control on a compactly confined, locally tame
 open graph. Its equation is required only in the actual open half-plane. -/

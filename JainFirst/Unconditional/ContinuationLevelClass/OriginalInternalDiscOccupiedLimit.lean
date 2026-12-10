@@ -93,7 +93,9 @@ theorem CylindricalPackedDiscOrderedFences.nearest_direct_child_probe_avoids_occ
       (fun n ↦ (x n-P.center inner (C.select (τ n)))/(C.width i.1 (τ n):ℂ))
       atTop (𝓝 (compactBoundaryPhysicalOffset top z)) := by
     have h := ((signed_offset_continuous top).tendsto z).comp hProbe
-    simpa only [Function.comp_def,compact_boundary_physical_offset_involutive] using h
+    simp only [Function.comp_def] at h
+    exact h.congr fun n ↦ compact_boundary_physical_offset_involutive top
+      ((x n-P.center inner (C.select (τ n)))/(C.width i.1 (τ n):ℂ))
   have hzRaw : compactBoundaryPhysicalOffset top z ≠ 0 := by
     intro heq
     exact hz (compact_boundary_physical_offset_injective top
@@ -219,7 +221,7 @@ theorem cylindrical_actual_packed_disc_nearest_occupied_probe_limit
     let sel := C.select ∘ τ
     let c (n : ℕ) := compactSignedNeckCenter top (p root)
       (P.center inner (sel n)-(shift (sel n):ℂ))
-    ∀ (Rmark : NativeSignedBoundaryOrderedMarkReadout (boundarySourceAffine top (p root))
+    ∀ (_Rmark : NativeSignedBoundaryOrderedMarkReadout (boundarySourceAffine top (p root))
       (selectedBubbleWindowMap u (P.subsequence ∘ sel) (shift ∘ sel)) c
       (fun i ↦ C.width i ∘ τ) (K' root)
       {v | (gauge.symm (p root,v)).2 ∈ range jₑ}
