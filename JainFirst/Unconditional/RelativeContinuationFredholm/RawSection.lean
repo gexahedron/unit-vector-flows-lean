@@ -81,16 +81,19 @@ def stateSection : StripW1p δ planes 4 → StripLp (E := E) 4 :=
   S.spatialSection C.background C.domain C.domain_open
     C.principal C.zeroth C.principal_smooth C.zeroth_smooth
 
+omit [FiniteDimensional ℝ E] in
 theorem stateSection_hasFDerivAt : HasFDerivAt C.stateSection C.stateOperator 0 :=
   S.spatialSection_hasFDerivAt_zero C.background C.domain C.domain_open
     C.principal C.zeroth C.principal_smooth C.zeroth_smooth C.background_mem
 
+omit [FiniteDimensional ℝ E] [ProperSpace E] [ProperSpace Z] in
 theorem statePrincipal_smooth : ContDiffOn ℝ ∞ C.statePrincipal closedStrip :=
   C.principal_smooth.comp
     (C.background_smooth.prodMk contDiffOn_const)
     (fun z _ ↦ ⟨C.background_mem (subset_closure (mem_range_self z)),
       mem_ball_self S.radius_pos⟩)
 
+omit [FiniteDimensional ℝ E] [ProperSpace E] [ProperSpace Z] in
 theorem statePotential_readout (z : Point) :
     C.statePotential z =
       (fderiv ℝ C.zeroth (C.background z, 0)).comp (ContinuousLinearMap.inr ℝ Z E) := by
@@ -137,6 +140,7 @@ theorem exists_stateCoefficient_bound : ∃ B C₀ : ℝ, 0 ≤ B ∧ 0 ≤ C₀
   rw [C.statePotential_readout]
   exact (hC₀ _ hz).trans (le_max_right _ _)
 
+omit [FiniteDimensional ℝ E] in
 theorem stateOperator_ae (b : StripW1p δ planes 4) :
     C.stateOperator b =ᵐ[ν] fun z ↦
       (b.val z).2.1 + C.statePrincipal z (b.val z).2.2 +
