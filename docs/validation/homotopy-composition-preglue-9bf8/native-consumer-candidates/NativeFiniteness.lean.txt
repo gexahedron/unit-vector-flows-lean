@@ -83,6 +83,8 @@ theorem exists_native_isolating_neighborhood
       ∀ v : ContinuationStrip (family.data c) lower upper input output,
         v.map ∈ U → v = u := by
   obtain ⟨C, x, hDom, hCore, hMap, hZero, hFred, _hCentreIndex, hSurj, hIndex⟩ := hWitness
+  let : CompleteSpace (StripW1p δ C.planes 4) :=
+    Submodule.topologicalClosure.completeSpace _
   let f : StripW1p δ C.planes 4 → StripLp (E := E) 4 :=
     fun y ↦ C.sectionMap (y, c)
   have hxRegion : x ∈ C.tube.region := C.tube.core_subset_region hCore

@@ -2,7 +2,6 @@ module
 
 public import JainFirst.Unconditional.HomotopyCompositionPreglue.NativeFiniteness
 public import JainFirst.Unconditional.HomotopyCompositionPreglue.SelectedLimits
-public import JainFirst.Pairwise.NativeSelectedContinuationRegularityMovingSelected
 
 /-!
 # Composition preglues from the surviving original native inputs
@@ -111,9 +110,16 @@ local notation "A" => retainedData hQ W p s b
 local notation "Track" =>
   NativeCylindricalSelectedComparison.movingLowerTrack G edge hRef upper hUpper WB a
 local notation "Upper" => JainFirst.NativeInterface.V2.BraneData.support (upperBrane edge hR s)
+-- These are the literal bodies of the original regularityMovingLowerBrane
+-- and regularityMovingUpperBrane at WB. Keeping the same geometric terms
+-- here avoids importing the unrelated regular-parameter selection proof.
 local notation "LowerBrane" d =>
-  regularityMovingLowerBrane (G := G) (φ := φ) (edge := edge) (a := a) hRef upper hUpper WB d
-local notation "UpperBrane" d => regularityMovingUpperBrane (edge := edge) WB s d
+  movingEndBrane WB d (cobordismFixedBoundary_embeddingBrane
+    (lowerEmbedding G φ edge (originalHeightData hRef upper hUpper a (∅, false))
+      (contDiff_cylindricalTestProfile (WB).H ((WB).C + 1)))) chordStart
+local notation "UpperBrane" d =>
+  movingEndBrane WB d (cobordismFixedBoundary_embeddingBrane
+    (upperEmbedding edge hR s)) chordFinish
 local notation "OuterChord" => HamiltonianChord A (Track forward chordStart) Upper
 local notation "MiddleChord" => HamiltonianChord A (Track forward chordFinish) Upper
 
