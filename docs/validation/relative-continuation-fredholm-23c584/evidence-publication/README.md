@@ -15,6 +15,8 @@ The exact 42-root fresh producer must pass. The separately reviewed receiver mus
 - every complete output file's size, SHA256 and Git blob;
 - one separately created evidence branch whose head is the exact current-main seed.
 
+The independent review must use the explicit `relative-parameter-fredholm-independent-evidence-acceptance-23c584/v1` shape shown in `independent-acceptance.template.json`. Its decision must be `accepted`; the actual source, checkout, both provider/artifact identities, all three report/request hashes, receiver hash and scope counts must equal the publication request. It must affirm complete-record, original-contract and active-selector/nine-case review. A correctly hashed pending review fails this gate. The supplied template is pending and all three review assertions are false.
+
 The native controller request lives on a separate control branch. It pins the already-created seed branch and main commit. Its SHA256 is supplied by the separately reviewed workflow, avoiding a request/self-hash cycle. The publisher and receiver code are checked as regular Git blobs against the exact control checkout before network or native publication.
 
 ## Complete evidence is retained unchanged
@@ -24,6 +26,20 @@ The publisher authenticates the exact successful receiver attempt and its only j
 Every regular ZIP member is hashed in full, including its Git blob digest, before publication. Links, encrypted/duplicate paths, aliases, unlisted files and budget overflow fail. The exact archive file set must be `evidence-files.json.complete_retained_files` plus `verification.json` and `evidence-files.json`; every inventory size/hash and the terminal verification hash must agree with the separately approved file allowlist.
 
 The actual report field is `evidence_complete: true`, together with `checkpoint_complete` and `provider_authenticated`. The required counts are 42 fresh roots, 6 audits, 37 origin observations, 36 distinct implementation origins, 68 required-head checks and 65 distinct heads. The full original 42 strict logs, four receipts, source snapshots, source reviews and audit/type/body records must all be present. The complete six-format parser is reused through a read-only sink: it compares its results with the existing records and never rewrites them. All three active-selector definition bodies remain in their original full records.
+
+The exact current receiver emission is 129 complete files:
+
+| Group | Files |
+| --- | ---: |
+| Proof sources and actual producer workflow | 50 |
+| Immutable source-review documents | 4 |
+| Original provider/workflow/checkpoint metadata | 8 |
+| Complete native strict logs | 42 |
+| Original plan, summary, strict and inherited receipts | 4 |
+| Full six-audit event and contract records | 12 |
+| Request, expected inventory, final reports and other top-level records | 9 |
+
+The nine top-level records comprise the verification request, independent head inventory, bounded diagnostics, fresh provenance, source bindings, required-head index, audit summary and two terminal reports. The receiver intentionally retains all 42 owned strict logs; it does not retain the entire incremental or provider job log. The publisher preserves that exact documented scope and makes no wider full-log claim.
 
 The original receiver status and its statement that mathematical acceptance is a separate review are preserved byte-for-byte. The approved independent review is bound separately; the publisher does not edit the report to invent a new acceptance result. Bounded diagnostics stay separate from the complete native audit evidence.
 
@@ -45,7 +61,13 @@ The controller creates one single-parent commit and performs an ordinary non-for
 
 Credentials exist only in the authenticated API object and child-process environment for the exact HTTPS GitHub remote. Neither checkout persists credentials and the controller writes none to Git configuration files. Git errors and signed URLs are not emitted.
 
+Before any push, the controller writes a complete bounded `receipt.candidate.json` beside its final receipt. It records the exact candidate commit/tree/parent, main and branch leases, reviewed request, receiver artifact, verified scope and full file inventory. The workflow uploads this receipt even after a failed push or lost response, so the exact candidate can be recovered by checking its remote commit identity. The pre-push snapshot does not claim that a later push succeeded.
+
 The workflow only stores the evidence branch and a publication receipt. The parent can open the separate evidence-only PR and bind its immutable commit/path/hash references into a later blueprint request. This publisher does not open or merge a PR, modify main, rebuild pages, edit any blueprint record, or change mathematical sources.
+
+## Focused verification
+
+The focused test file is `tools/lean/test_relative_parameter_fredholm_evidence_publish_23c584.py`. Its 35 tests use only synthetic packets, temporary local Git repositories and a fake Git endpoint; they perform no GitHub request, Lean execution, actual evidence approval or real push. They exercise the complete 129-file bundle through the actual six-format parser, retain all three bodies, reject truncated/missing/corrupt records and pending or mismatched acceptance reviews, preserve peer tree/index/worktree bytes, enforce advertised old IDs and main checks, verify HTTPS authentication matching, and recover the exact pre-push candidate after a simulated transport failure.
 
 ## Bounds and review boundary
 

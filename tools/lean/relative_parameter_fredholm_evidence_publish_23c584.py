@@ -6,7 +6,6 @@ transport controller: no Lean execution, cache restore, blueprint change, force
 push, main update, merge, or new acceptance assertion.
 """
 import argparse
-import collections
 import hashlib
 import importlib.util
 import json
@@ -32,6 +31,7 @@ WORKFLOW = ".github/workflows/relative-parameter-fredholm-evidence-publish-23c58
 CONTROL_BRANCH = "codex/23c584-fredholm-evidence-publication-control"
 DOCS = "docs/validation/relative-continuation-fredholm-23c584/"
 SCHEMA = "relative-parameter-fredholm-evidence-publication-23c584/v1"
+REVIEW_SCHEMA = "relative-parameter-fredholm-independent-evidence-acceptance-23c584/v1"
 HEX40 = re.compile(r"[0-9a-f]{40}\Z")
 HEX64 = re.compile(r"[0-9a-f]{64}\Z")
 MAX_CONTROL = 4 * 1024**2
@@ -182,13 +182,16 @@ class Git:
     def __init__(self, root, token=None, environment=None):
         self.root = Path(root).resolve()
         self.env = dict(os.environ if environment is None else environment)
-        self.env.update(GIT_TERMINAL_PROMPT="0", GIT_CONFIG_NOSYSTEM="1")
+        for key in ("GIT_INDEX_FILE", "GIT_WORK_TREE", "GIT_DIR", "GIT_CONFIG_PARAMETERS", "GIT_CONFIG_COUNT"):
+            self.env.pop(key, None)
+        self.env.update(GIT_TERMINAL_PROMPT="0", GIT_CONFIG_NOSYSTEM="1",
+                        GIT_CONFIG_GLOBAL=os.devnull, GIT_NO_REPLACE_OBJECTS="1")
         self.env.pop("GH_TOKEN", None)
         self.env.pop("GITHUB_TOKEN", None)
         if token:
             import base64
             self.env["GIT_CONFIG_COUNT"] = "1"
-            self.env["GIT_CONFIG_KEY_0"] = "http.https://github.com/" + REPO + "/.extraheader"
+            self.env["GIT_CONFIG_KEY_0"] = "http.https://github.com/.extraheader"
             self.env["GIT_CONFIG_VALUE_0"] = "AUTHORIZATION: basic " + base64.b64encode(
                 ("x-access-token:" + token).encode()).decode()
 
@@ -277,6 +280,27 @@ def bind_control(args, request, request_raw):
                       "publisher_git_blob": source_blob, "publisher_sha256": sha(source)}
 
 
+def check_acceptance_review(review, request):
+    approved = request["accepted_evidence"]
+    expected = {
+        "schema": REVIEW_SCHEMA, "action": ACTION, "decision": "accepted",
+        "proof_source": approved["proof_source"], "compiled_checkout": approved["compiled_checkout"],
+        "proof_provider": approved["proof_provider"], "receiver_provider": request["receiver_provider"],
+        "verification_sha256": approved["verification_sha256"],
+        "evidence_files_sha256": approved["evidence_files_sha256"],
+        "verification_request_sha256": approved["verification_request_sha256"],
+        "receiver_sha256": RECEIVER_SHA, "expected_counts": COUNTS,
+        "complete_records_reviewed": True, "original_contract_reviewed": True,
+        "active_selector_and_nine_cases_reviewed": True, "blueprint_status_change": False,
+    }
+    need(isinstance(review, dict) and all(review.get(key) == value for key, value in expected.items()),
+         "Independent review is pending or does not accept this exact proof/receiver evidence")
+    for key in ("complete_records_reviewed", "original_contract_reviewed",
+                "active_selector_and_nine_cases_reviewed"):
+        need(review.get(key) is True, "Independent review has not completed required acceptance scope")
+    need(review.get("blueprint_status_change") is False, "Acceptance review is not evidence-only")
+
+
 def authenticate_receiver(api, request):
     p = request["receiver_provider"]
     run = api.json(f"/repos/{REPO}/actions/runs/{p['run_id']}")
@@ -321,6 +345,7 @@ def authenticate_receiver(api, request):
     review_raw, review_oid = api.source(approval["path"], approval["commit"])
     need(review_oid == approval["git_blob"] and sha(review_raw) == approval["sha256"]
          and len(review_raw) == approval["bytes"], "Independent acceptance review bytes differ")
+    check_acceptance_review(decode(review_raw), request)
     return {"run": run, "attempt": attempt, "job": job, "attempt_jobs": jobs,
             "artifact": artifact, "receiver_workflow_sha256": sha(raw),
             "independent_review": approval}
@@ -509,11 +534,22 @@ def hook_source(candidate, ref, seed, main):
             f"sys.exit(0 if p.returncode==0 and p.stdout.decode().split()==[{main!r},'refs/heads/main'] else 1)\n")
 
 
-def publish(git, request, evidence_root, temporary):
+def write_bounded_receipt(path, value):
+    raw = json.dumps(value, ensure_ascii=False, sort_keys=True, indent=2).encode() + b"\n"
+    need(len(raw) <= 4 * 1024**2, "Complete publication receipt exceeds its bound")
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("xb") as destination:
+        destination.write(raw)
+    return sha(raw)
+
+
+def publish(git, request, evidence_root, temporary, candidate_receipt, binding):
     p, prefix = request["publication"], request["publication"]["prefix"]
     seed, ref = p["seed_commit"], "refs/heads/" + p["branch"]
-    need(git.text("config", "--get", "remote.origin.url") == "https://github.com/" + REPO + ".git",
-         "Unexpected publication remote")
+    expected_url = "https://github.com/" + REPO + ".git"
+    need(git.text("remote", "get-url", "--all", "origin").splitlines() == [expected_url]
+         and git.text("remote", "get-url", "--push", "--all", "origin").splitlines() == [expected_url],
+         "Unexpected effective publication fetch/push remote")
     need(git.text("rev-parse", "HEAD") == seed and not git.run("status", "--porcelain", "-z", "--untracked-files=all"),
          "Publication checkout is not the exact clean seed")
     need(git.remote("refs/heads/main") == p["expected_main_commit"] and git.remote(ref) == p["expected_branch_head"],
@@ -527,6 +563,17 @@ def publish(git, request, evidence_root, temporary):
                          extra_env=identity)
     need(git.text("rev-list", "--parents", "-n", "1", candidate).split() == [candidate, seed]
          and git.text("rev-parse", candidate + "^{tree}") == tree, "Unexpected evidence commit ancestry/tree")
+    prepared = {"schema": SCHEMA, "stage": "exact-candidate-prepared-before-push",
+                "publication_attempted": False, "publication_commit": candidate,
+                "publication_tree": tree, "parent": seed, "branch": p["branch"], "docs_prefix": prefix,
+                "expected_main_commit": p["expected_main_commit"], "expected_branch_head": seed,
+                "changed_paths": sorted(prefix + name for name in p["files"]),
+                "files": p["files"], "all_other_tree_entries_preserved": True,
+                "blueprint_status_change": False, "lean_executed": False, **binding}
+    candidate_receipt_sha256 = write_bounded_receipt(candidate_receipt, prepared)
+    print(json.dumps({"stage": prepared["stage"], "publication_commit": candidate,
+                      "publication_tree": tree, "candidate_receipt_sha256": candidate_receipt_sha256}),
+          flush=True)
     hooks = temporary / "hooks"
     hooks.mkdir()
     hook = hooks / "pre-push"
@@ -542,6 +589,7 @@ def publish(git, request, evidence_root, temporary):
          and git.text("rev-parse", "HEAD") == seed, "Publisher changed its checkout/index")
     return {"publication_commit": candidate, "publication_tree": tree, "parent": seed, "branch": p["branch"],
             "docs_prefix": prefix, "changed_paths": sorted(prefix + name for name in p["files"]),
+            "candidate_receipt_sha256": candidate_receipt_sha256,
             "all_other_tree_entries_preserved": True, "main_unchanged_after_push": main_stable,
             "main_lease_scope": "Checked before staging, before push, in pre-push, and after push; not an atomic two-ref transaction",
             "result": "complete-evidence-stored" if main_stable else "evidence-stored-main-moved-rebase-review-required"}
@@ -562,9 +610,13 @@ def main(argv=None):
     hex_value(args.request_sha256, HEX64, "Unbound reviewed publication request")
     need(sha(request_raw) == args.request_sha256, "Reviewed publication request digest differs")
     validate_request(request)
-    need(not args.receipt.exists(), "Receipt destination already exists")
+    candidate_receipt = args.receipt.with_name(args.receipt.stem + ".candidate.json")
+    need(not args.receipt.exists() and not candidate_receipt.exists(), "Receipt destination already exists")
     receiver, control = bind_control(args, request, request_raw)
     need(args.repo.resolve() != args.control_root.resolve(), "Use a separate exact seed checkout")
+    need(not args.receipt.resolve().is_relative_to(args.repo.resolve())
+         and not args.receipt.resolve().is_relative_to(args.control_root.resolve()),
+         "Publication receipt must remain outside both checked-out trees")
     token = os.environ.get("GH_TOKEN")
     api = receiver.GitHub(token, request["bounds"]["metadata_json_bytes"])
     provider = authenticate_receiver(api, request)
@@ -575,14 +627,16 @@ def main(argv=None):
         staged = temporary / "evidence"
         unpacked = unpack_exact(archive, request, staged)
         verified = verify_bundle(staged, request, receiver)
-        result = publish(Git(args.repo, token), request, staged, temporary)
+        binding = {**control, "receiver_provider": request["receiver_provider"],
+                   "accepted_evidence": request["accepted_evidence"],
+                   "unpacked": unpacked, "verified": verified}
+        result = publish(Git(args.repo, token), request, staged, temporary, candidate_receipt, binding)
     receipt = {"schema": SCHEMA, **control, **result, "receiver_provider": request["receiver_provider"],
                "receiver_metadata": provider, "accepted_evidence": request["accepted_evidence"],
                "unpacked": unpacked, "verified": verified,
                "files": request["publication"]["files"], "blueprint_status_change": False,
                "lean_executed": False, "new_mathematical_acceptance_asserted": False}
-    args.receipt.parent.mkdir(parents=True, exist_ok=True)
-    args.receipt.write_text(json.dumps(receipt, ensure_ascii=False, sort_keys=True, indent=2) + "\n", encoding="utf-8")
+    write_bounded_receipt(args.receipt, receipt)
     print(json.dumps({key: result[key] for key in
                       ("result", "publication_commit", "publication_tree", "branch", "docs_prefix")}))
     return 0 if result["main_unchanged_after_push"] else 3
