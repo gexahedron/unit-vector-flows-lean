@@ -417,7 +417,8 @@ class Materializer:
         for path in chosen:
             p = self.repo / path
             need(p.is_file() and not p.is_symlink() and p.resolve().is_relative_to(self.repo), "Unsafe hydrated input")
-            need(p.stat().st_size <= MAX_BLOB, "Required input exceeds per-file bound")
+            size = p.stat().st_size
+            need(size <= MAX_BLOB, f"Required input exceeds per-file bound: {path} ({size} bytes; limit {MAX_BLOB})")
             record = file_ident(p)
             need(record["git_blob"] == self.inventory[path][2], "Hydrated bytes differ from pinned main: " + path)
             self.records[path] = record
@@ -453,16 +454,25 @@ class Materializer:
 
     def close_metadata(self, initial):
         pending, scanned = set(initial), set()
+        metadata_inputs = {*METADATA, *GEOMETRY, *FIXED_INPUTS, REFS}
         for _ in range(12):
             self.hydrate(pending)
             pending = set()
-            for path in sorted(set(self.records) - scanned):
+            if METADATA[0] in self.records:
+                data = decode((self.repo/METADATA[0]).read_bytes())
+                audit_name = data.get("meta", {}).get("sourceAudit")
+                if audit_name is not None:
+                    need(isinstance(audit_name, str), "Invalid current source-audit path")
+                    audit_path = safe_path(posixpath.normpath(posixpath.join("blueprint", audit_name)))
+                    need(audit_path.startswith("blueprint/"), "Source-audit path escapes blueprint")
+                    metadata_inputs.add(audit_path)
+                    pending.add(audit_path)
+            for path in sorted((set(self.records) & metadata_inputs) - scanned):
                 scanned.add(path)
-                # Follow current repository metadata, not the entire historical
-                # acceptance/archive graph under docs. Exact direct references
-                # from metadata into docs are nevertheless hydrated and checked.
-                if path.startswith("blueprint/") and path.endswith(".json"):
-                    pending.update(self.references(path, decode((self.repo/path).read_bytes())))
+                # Recurse only through JSON that the pinned normal builder
+                # interprets. Direct evidence references are authenticated leaves;
+                # their historical manifests are not further builder inputs.
+                pending.update(self.references(path, decode((self.repo/path).read_bytes())))
             pending -= set(self.records)
             if not pending:
                 return
