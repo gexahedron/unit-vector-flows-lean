@@ -1,0 +1,40 @@
+{
+  "schema": "jain-independent-failed-receiver-source-review-v1",
+  "reviewer": "/root/final_review",
+  "source_commit": "909940b15e838790cdc6a0543d08019094cb5b64",
+  "source_branch": "astra/energy-failure-source-f3f9",
+  "activation_branch": "astra/energy-failure-receive-f3f9",
+  "review_scope": "Complete source-only review of the inactive diagnostic transport. No activation, network execution, provider authentication, archive validation, or Lean proof acceptance is asserted by this report.",
+  "inputs": {
+    "docs/validation/cylindrical-continuation-energy-f3f9/receive_failed_evidence.py": {
+      "bytes": 18658,
+      "sha256": "d253253f19ef6194f171b2f97773885570d99da4e0e7c7179a68a56b9dd7d4c9"
+    },
+    ".github/workflows/cylindrical-continuation-energy-failure-receiver-f3f9.yml": {
+      "bytes": 2288,
+      "sha256": "7ba437e004c29b98d2e79f8a670048b55be1e923851f480d600bfce9c91aba9c"
+    }
+  },
+  "producer": {
+    "source_commit": "9bb0df52805218ebd31d69b5eb59ad6628571394",
+    "run": 48485723771,
+    "attempt": 1,
+    "job": 148943983529,
+    "artifact_id": 16376632169,
+    "artifact_bytes": 57117,
+    "artifact_sha256": "84bf28c357d14ae5d095d537631cae44aea20af71e6f929e04f871a4dd24d21e"
+  },
+  "checks": [
+    "Trigger is restricted to the separate future activation branch; script checks exact repository, push/ref/workflow source, current Git HEAD and the pinned source. Repository permissions are contents:read and actions:read.",
+    "Authenticates completed failed run and failed job at the exact source and attempt, the expected successful preservation/upload steps and failed checker step, and a complete unique artifact listing.",
+    "Artifact ID, exact byte length and SHA256 are pinned in source in addition to provider origin, timestamp, expiry and list/detail agreement.",
+    "Authorization is sent only on the initial fixed GitHub API request; redirects are manually bounded and allowlisted, without forwarding the token.",
+    "ZIP bytes, directory counts, offsets, member sizes and total expansion are bounded before reading entries. Paths, case aliases, null names, special files, symlinks and encrypted members are rejected. Members are read without extraction.",
+    "Complete regular-member inventory is hash-checked, with no unlisted files; original failed source/workflow/run/attempt context and nonempty compiler diagnostics are required.",
+    "Every original regular member must round-trip through strict UTF-8. Raw provider JSON and artifact text are transported as strings, preserving all original integer tokens; the complete original ZIP is included as base64 with byte and cryptographic identities.",
+    "Failure-specific ASCII framing includes contiguous index/offset/length, per-frame and whole-payload SHA256, matching header/footer and explicit mathematical_acceptance:false.",
+    "No Lean build, success verifier or audit extractor is invoked or imported. Runtime errors emit a sanitized failure refusal and exit nonzero."
+  ],
+  "verdict": "PASS for source scope and lossless bounded failure-archive transport; keep inactive because authenticated local replay is available.",
+  "mathematical_acceptance": false
+}
