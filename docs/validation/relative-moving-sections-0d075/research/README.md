@@ -1,10 +1,10 @@
 # Further native-atlas adapters
 
-Fifteen research modules have reviewable source in this directory: ten exact
-preserved drafts, two newly reconstructed revision-2 sources, and three new
-parameter-restriction and supplied-reference adapters. All remain uncompiled
-and outside the active eleven-module implementation manifest. The original
-action remains Open with its original three prerequisite links.
+Nineteen effective research modules have reviewable source in this directory.
+The current inventory includes the moving-family adapters, four compact-family
+modules and the revised moving-coverage proof. All remain uncompiled and outside
+the active eleven-module implementation manifest. The original action remains
+Open with its original three prerequisite links.
 
 | Source suffix | Mathematical role |
 | --- | --- |
@@ -23,6 +23,10 @@ action remains Open with its original three prerequisite links.
 | MovingParameterRestriction | Restriction of a parameter-preserving homeomorphism to any parameter subset |
 | MovingPacketRestriction | Relative-topology atlas at nonnegative neck and the zero-neck face |
 | MovingProducerOfReference | Construct the packet on a given exact C, with P.reference = C by rfl |
+| FixedZero | Native core-zero equivalence and completed weak equation in the literal fixed tube |
+| CompactConstruction | One retained compact-family reference and coefficient pair with the full relative parameter |
+| CompactReferenceRetain | Preserve the actual compact feature, frame, tube and plane equality during construction |
+| CompactEndJets | Original ordinary/cylindrical rates for the physical and final-time compact-family endpoints |
 
 Coverage controls the full bounded value; it does not assume a small weighted
 Sobolev norm for the candidate. The generic homeomorphism derives inverse
@@ -33,8 +37,10 @@ the older existential statement.
 The two revision-2 files are new source, not exact recovery of the earlier
 Producer and PacketAtlas drafts. The old hashes remain recorded, and the
 unavailable old files must be preserved if the workspace returns. The current
-complete source inventory is `source-inventory-revision3.json`; both prior
-inventories and all prior sources remain preserved. The earlier twelve-root
+complete source inventory is `source-inventory-revision4.json`; all prior
+inventories and all prior sources remain preserved. The original MovingCoverage
+file is retained; its effective revision changes only the explicit unfolding of
+originalMovedLower in the endpoint-support proof. The earlier twelve-root
 validation plan is historical and cannot qualify these revised and added
 source bytes without replanning.
 
@@ -51,18 +57,42 @@ retained L. MovingProducerOfReference constructs the packet on a supplied
 original readout C and chooses G/F only once. It proves that the resulting
 packet uses exactly that C. A separately certified frame/tube S from the index
 lane still has to be retained in or identified with that C; the adapter does
-not supply this bridge or certify an arbitrary earlier packet. The paper's
-compact fixed-boundary branch remains a separate construction obligation.
+not supply this bridge or certify an arbitrary earlier packet. The compact fixed-boundary drafts now construct a local section and retain its
+construction witnesses, but the full compact native chart remains an obligation.
 
 All three new adapters passed an independent source-level mathematical
 contract and witness-preservation review, recorded in
 `restriction-and-given-reference-independent-review.json`. This is not a
 compiler or exhaustive-audit result.
 
+The compact construction uses the actual selected forward and reverse members,
+both full endpoint paths, the original weight and the full real/Hilbert parameter
+space. The section and state derivative are definitions of the same retained G/F.
+The fixed-zero results establish core-zero equivalence and the completed weak
+equation; they do not assert smooth recovery. The four end-jet specializations
+reuse the original ordinary/cylindrical spectral and rate suppliers.
+
+For subsequent native coverage, choose the richer CompactReferenceRetain witness
+first and pass its inherited readout to the given-reference constructor. Retain
+the resulting literal reference equality. The default constructor of an arbitrary
+earlier compact packet does not supply the newly retained geometry. No certified
+frame, Fredholm property or index is constructed by these four drafts.
+
+The compact trio passed an independent limited source review in
+`compact-construction-independent-review.json`. All new source reviews remain
+separate from compiler and exhaustive-origin evidence. The independent end-jet
+and coverage reviews are recorded in `compact-end-jets-independent-review.json`
+and `moving-coverage-revision2-independent-review.json`. Uniform curvature and
+energy allowances in the manuscript remain separate obligations.
+
 Homeomorph, NativeAtlas and ValueReadout were recovered byte for byte. The
 local Homeomorph diagnostic never started. The separate hosted diagnostic is
 bound to source `696d111d8d872a9f7840d74b9c3d9a9328a39c32`, helper
-`314611f958a74f6d5ce64bda89499adee1e43200`, run `48443402545`. Its last
-observed state at this checkpoint was queued. That one-module diagnostic
-cannot accept the full research chain, the active eleven-origin contribution,
-or the original action.
+`314611f958a74f6d5ce64bda89499adee1e43200`, run `48443402545`. It stopped
+before the owned compiler invocation because a required original evidence member
+was missing. Repairing that admission failure remains necessary.
+
+The fifteen-root dependency-frontier review is preserved as a historical source
+inventory. It does not qualify the current nineteen-module graph or any physical
+binary cache. No diagnostic alone accepts the research chain, the active
+eleven-origin contribution or the original action.
