@@ -1,7 +1,9 @@
 module
 
 public import JainFirst.Pairwise.CobordismFixedBoundaryNativeSectionData
-public import JainFirst.Pairwise.NativeRelativeContinuationSectionCompactReadout
+public import JainFirst.Pairwise.NativeSelectedContinuationSectionBackground
+public import JainFirst.Pairwise.NativeSelectedContinuationSectionClockBound
+public import JainFirst.Pairwise.NativeSelectedContinuationSectionFrameConstruct
 import all JainFirst.Floer.StripDomain
 import all JainFirst.Floer.V4.PairExistence.CompactFiberDerivative
 
@@ -30,7 +32,6 @@ namespace JainFirst.Unconditional.RelativeIdentityRegularity
 
 open Floer Floer.V4 Analysis NativeInterface.V2 Pairwise
   Pairwise.NativeSelectedContinuationSection
-  Pairwise.NativeRelativeContinuationSection
 
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
@@ -153,7 +154,19 @@ theorem exists_certifiedReferenceReadout
     contDiffOn_cobordismFixedBoundary_physicalFeatures i u₀ F hu
   have hfeature : ContDiffOn ℝ ∞ (stripMap compactFeature) closedStrip :=
     hℓs.prodMk hbase
-  obtain ⟨BL, hBL, hL⟩ := exists_continuationBoundedLength_firstJetBound_at R hR
+  obtain ⟨BL, hBL, hL⟩ :
+      ∃ B ≥ 0, ∀ z ∈ closedStrip,
+        ‖fderivWithin ℝ (fun w : Point ↦ continuationBoundedLength R w.1)
+          closedStrip z‖ ≤ B := by
+    apply NativeCylindricalSelectedComparison.exists_continuationClock_firstJetBound_of_affineTails _
+      ((contDiff_continuationBoundedLength R).comp contDiff_fst).contDiffOn
+        (-(R + 1)) (R + 1) (-(R + 1)) 0 (R + 1) 0
+    · intro z _ h
+      simpa only [Function.comp_apply, zero_mul, add_zero] using
+        continuationBoundedLength_left_const hR h
+    · intro z _ h
+      simpa only [Function.comp_apply, zero_mul, add_zero] using
+        continuationBoundedLength_right_const hR h
   have hB : ∀ z ∈ closedStrip,
       ‖fderivWithin ℝ (stripMap base) closedStrip z‖ ≤ ‖C.background‖ :=
     certifiedReference_physicalFeature_firstJetBound C

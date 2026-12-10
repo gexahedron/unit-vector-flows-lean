@@ -79,20 +79,26 @@ would hide this unresolved attachment. Both independent reviewers confirmed
 this stricter publication boundary after reviewing the exact witness contract.
 
 The execution environment went offline after the second source checkpoint.
-No new Lean implementation module or audit in this contribution has yet passed
-compiler validation. The first IdentityNative attempt failed as recorded below. The third checkpoint is uncompiled source and does not close the
-blueprint action.
+Before local compiler recovery, no new implementation module or audit had passed.
+The first IdentityNative attempt failed as recorded below. The third checkpoint
+was uncompiled source; the later two-module incremental successes are recorded
+in the local core section below and do not close the blueprint action.
 
-GitHub-only recovery is tracked by helper PR #206, which is not a merge candidate.
-A compatible public cache donor was outer-digest verified before the disconnect;
-native restore and inner qualification did not complete locally. The helper is
-guarded against an accidental cold dependency rebuild. Complete acceptance still
+Hosted recovery is tracked by helper PR #206, which is not a merge candidate.
+After the executor reconnected, the donor from run 48446874863, artifact
+16356026302, was restored through the unchanged common wrapper. Its outer and
+inner digests, producer, compiler and native cache inventory were verified.
+Seventeen external parent targets passed native no-build checks. This admitted
+the two-module core scope described below; it did not qualify all remaining
+dependencies or establish acceptance of any new theorem. The helper is guarded
+against an accidental cold dependency rebuild. Complete acceptance still
 requires cached dependency admission, fresh checks of every owned implementation
 root and Audit, the exhaustive actual-origin axiom/type report, an independent
 original-contract/evidence review, and a final diff review on current main.
 
 No blueprint records, manuscript text, peer sources or frozen positions are
-modified. The original action remains Open until all required validation passes.
+modified. The original action remains Open until both the section attachment and
+all required validation are complete.
 
 ## First real compiler feedback and correction
 
@@ -103,11 +109,11 @@ reflexivity proofs failed because the time-pullback complex-structure equality
 requires the explicit almost-complex-family formula. The correction adds that
 formula theorem using the same simp recipe as accepted ContinuationCore, then
 rewrites the residual and both coefficients through it. The source inventory
-now includes that additional public theorem. This correction still requires
-compiler confirmation; the action remains Open.
+now includes that additional public theorem. The subsequent local core checks
+confirmed the corrected module, as recorded below; the action remains Open.
 
-The executor subsequently reconnected. An owned validation worktree and cache
-are being restored on a separate volume; no peer mutable output is shared.
+The executor subsequently reconnected. The owned validation worktree and admitted
+cache are on a separate volume; no peer mutable output is shared.
 See first-ci-feedback.md for the exact run, artifact and error record.
 
 ## Local core compiler progress
@@ -124,3 +130,39 @@ This is two-module incremental compiler feedback, not full fresh proof or audit
 acceptance. The complete contribution and original section attachment remain
 pending. All independent source review records retain their immutable source
 pins; the subsequent compiler-driven changes are identified in README.json.
+
+## Bounded dependency attempt and lighter readout imports
+
+The only extra dependency target attempted locally was the unchanged existing
+`CobordismFixedBoundaryFullAmbientNorm`. Its two direct parents were in the
+previously qualified native cache. Run `1796869160015387930` was killed with
+subprocess exit code `-9` after 393 seconds under severe shared-host memory
+pressure; its compiler log is empty. The wrapper reports `failed`, and no
+additional module acceptance is inferred. The exact bounded plan and failure
+summary are preserved in `dependency-warmup/`. An earlier combined no-build
+guard was also killed; neither attempt is a successful cache or proof receipt.
+
+`ReferenceReadout` now imports the existing background, clock-bound and frame
+construction APIs directly. Its one use of the larger CompactReadout module was
+replaced by that module's exact local affine-tail clock-bound proof. All seven
+public declarations and their statements remain unchanged; the source inventory
+records the new bytes. This removes the unnecessary ConsumerFit import path from
+this local construction. It does not claim a reduction in the complete retained
+consumer's dependency closure, and the edited module is still uncompiled.
+
+## Precise local selection handoff
+
+The parallel parameter-sections implementation currently exports an existential
+local moving section with nine retained properties. It has no active global
+`homotopySection` or selected native atlas. The supplied-reference refactor and
+our proposed zero-neck selection are saved separately on the recovery branch;
+they are uncompiled research, not active imports in this contribution. The
+zero-neck candidate uses the original cylindrical certificate and its canonical
+radius restriction, while the nonzero branch uses the existing producer.
+
+Thus the remaining global section attachment belongs to the still-open
+parameter-sections construction. There is no existing global homotopy selector
+whose choice has already been identified with our section. Until the local
+candidate is compiled and adopted in that actual construction, the original
+identity-face action remains Open. No target-Fredholm hypothesis is introduced
+to bypass this attachment.
