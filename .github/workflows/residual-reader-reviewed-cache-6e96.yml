@@ -3,7 +3,7 @@ name: Ordinary splice repair validation from authenticated portable progress 6e9
 # Prepared from the completed ordinary producer, whose build failed.
 # Activation remains a separate reviewed step.
 # The workflow commit is the orchestration producer. Checkout/plan and fresh
-# proof evidence identify the immutable c33d48e source explicitly.
+# proof evidence identify the immutable 2a420b3 source explicitly.
 # The exact ordinary portable producer is authenticated before unchanged restore.
 # Terminal conclusions and archive measurements are pinned to the original completed records.
 # Pinned proof controllers and fresh gates are unchanged; progress grants no acceptance.
@@ -24,20 +24,20 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 330
     env:
-      BASE_SHA: 'dde28a00db906c357a8713808c7c3f64e65b216e'
+      BASE_SHA: 'c33d48e5720591834eed25506f338d9d2223f68b'
       INPUT_MODULES: ''
       INPUT_CONTRIBUTION: 'ci/lean/contributions/continuation-ordinary-splice-20261210-6e96.json'
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 'c33d48e5720591834eed25506f338d9d2223f68b'
+          ref: '2a420b3236e02d3cab674b3a53b48970b82c8aea'
           fetch-depth: 2
           persist-credentials: false
       - name: Verify the immutable proof checkout
         shell: bash
         run: |
-          test "$(git rev-parse HEAD)" = 'c33d48e5720591834eed25506f338d9d2223f68b'
-          test "$(git rev-parse HEAD^)" = 'dde28a00db906c357a8713808c7c3f64e65b216e'
+          test "$(git rev-parse HEAD)" = '2a420b3236e02d3cab674b3a53b48970b82c8aea'
+          test "$(git rev-parse HEAD^)" = 'c33d48e5720591834eed25506f338d9d2223f68b'
           git diff --exit-code
       - uses: actions/setup-python@v5
         with:
@@ -95,26 +95,26 @@ jobs:
           import base64, hashlib, json, subprocess
           from pathlib import Path
           repo = "gexahedron/unit-vector-flows-lean"
-          producer = "548c8ec57b449604b9b6c548fe37761ffa7bcf8e"
-          proof = "dde28a00db906c357a8713808c7c3f64e65b216e"
+          producer = "8cd1366a022ebbdb4dbcc6f8a1f44ba7ef0e9eb4"
+          proof = "c33d48e5720591834eed25506f338d9d2223f68b"
           def api(path):
               return json.loads(subprocess.check_output(["gh", "api", f"repos/{repo}/{path}"], text=True))
-          run = api("actions/runs/48581737955")
-          assert run["id"] == 48581737955
+          run = api("actions/runs/48587949791")
+          assert run["id"] == 48587949791
           assert run["repository"]["full_name"] == repo and run["repository"]["id"] == 1477884363
           assert run["head_repository"]["full_name"] == repo and run["head_repository"]["id"] == 1477884363
           assert run["path"] == ".github/workflows/residual-reader-reviewed-cache-6e96.yml"
           assert run["event"] == "push"
           assert run["head_sha"] == producer
           assert run["head_branch"] == "validation/continuation-residual-reader-6e96"
-          attempt = api("actions/runs/48581737955/attempts/1")
+          attempt = api("actions/runs/48587949791/attempts/1")
           assert attempt["run_attempt"] == 1
           assert attempt["status"] == "completed" and attempt["conclusion"] == "failure"
           assert attempt["head_sha"] == producer
-          jobs = api("actions/runs/48581737955/attempts/1/jobs?per_page=100")
+          jobs = api("actions/runs/48587949791/attempts/1/jobs?per_page=100")
           assert jobs["total_count"] == 1 and len(jobs["jobs"]) == 1
           job = jobs["jobs"][0]
-          assert job["id"] == 149277043312 and job["head_sha"] == producer
+          assert job["id"] == 149299572966 and job["head_sha"] == producer
           assert job["status"] == "completed" and job["conclusion"] == "failure"
           def completed(name, conclusion):
               selected = [s for s in job["steps"] if s["name"] == name]
@@ -127,8 +127,8 @@ jobs:
           completed("Upload checkpoint", "success")
           workflow = api(f"contents/.github/workflows/residual-reader-reviewed-cache-6e96.yml?ref={producer}")
           assert workflow["encoding"] == "base64"
-          assert workflow["sha"] == "23788bb496fee4a19d94c3d2c2527d0a4ee56220"
-          assert hashlib.sha256(base64.b64decode(workflow["content"])).hexdigest() == "acb353886fdb2be2c2f26255f9f85e2cd3f9fa8c612f79ff40b112cdbbd133be"
+          assert workflow["sha"] == "d1e7676ac1e32df36accd68a29d20a6527beec34"
+          assert hashlib.sha256(base64.b64decode(workflow["content"])).hexdigest() == "06e38bc5b995bb94aa9585d080972458e7b64ca4f350cf14acab375ced681cd1"
           pins = {
               "tools/lean/ci.py": "8acf5bb0d143e712ac10061b4020c562c4ace0e749f4c41df753af29580335be",
               "tools/lean/local_ci.py": "860f0aad1ddbd02554b12c5e6e2a49aa8452995cf1857aec63a7f77666a2ab28",
@@ -143,16 +143,16 @@ jobs:
               assert payload["encoding"] == "base64"
               assert hashlib.sha256(base64.b64decode(payload["content"])).hexdigest() == expected
               assert hashlib.sha256(Path(path).read_bytes()).hexdigest() == expected
-          listing = api("actions/runs/48581737955/artifacts?per_page=100")
+          listing = api("actions/runs/48587949791/artifacts?per_page=100")
           assert listing["total_count"] < 100
           selected = [a for a in listing["artifacts"] if a["name"] == "lean-checkpoint-1"]
           assert len(selected) == 1
           artifact = selected[0]
-          assert artifact["id"] == 16420964736 and not artifact["expired"]
-          assert artifact["size_in_bytes"] == 3280012194
-          assert artifact["digest"] == "sha256:4d87ee35b9005af23050c06aeb1bd33e7a0422cb2523556436f72420e6b5495b"
+          assert artifact["id"] == 16424643565 and not artifact["expired"]
+          assert artifact["size_in_bytes"] == 3280994053
+          assert artifact["digest"] == "sha256:ff61e236929a905c0aeb2174c6b967e52b59b84079d0da48827622198fdc38da"
           binding = artifact["workflow_run"]
-          assert binding["id"] == 48581737955 and binding["head_sha"] == producer
+          assert binding["id"] == 48587949791 and binding["head_sha"] == producer
           assert binding["head_branch"] == "validation/continuation-residual-reader-6e96"
           assert binding["repository_id"] == 1477884363 and binding["head_repository_id"] == 1477884363
           for path in [Path(".lean-ci/cache"), Path(".lean-ci/runs")]:
@@ -161,9 +161,9 @@ jobs:
           destination = Path(".lean-ci/portable-input")
           destination.mkdir(exist_ok=False)
           record = {"kind": "derived exact portable-producer authentication",
-              "repository": repo, "run": 48581737955, "attempt": 1, "job": 149277043312,
+              "repository": repo, "run": 48587949791, "attempt": 1, "job": 149299572966,
               "producer_commit": producer, "proof_source": proof, "artifact": artifact,
-              "workflow_sha256": "acb353886fdb2be2c2f26255f9f85e2cd3f9fa8c612f79ff40b112cdbbd133be",
+              "workflow_sha256": "06e38bc5b995bb94aa9585d080972458e7b64ca4f350cf14acab375ced681cd1",
               "controls": pins, "acceptance": "cache-and-progress-only"}
           (destination / "producer-authentication.json").write_text(json.dumps(record, indent=2, sort_keys=True) + "\n")
           print("Verified exact reviewed ordinary-splice producer, proof/control pins and portable artifact metadata; no proof acceptance.")
@@ -179,9 +179,9 @@ jobs:
           import hashlib, importlib.util, json, stat, subprocess, tarfile, zipfile
           from pathlib import Path
           destination = Path(".lean-ci/portable-input")
-          archive_zip = destination / "artifact-16420964736.zip"
+          archive_zip = destination / "artifact-16424643565.zip"
           with archive_zip.open("xb") as stream:
-              subprocess.run(["gh", "api", "repos/gexahedron/unit-vector-flows-lean/actions/artifacts/16420964736/zip"],
+              subprocess.run(["gh", "api", "repos/gexahedron/unit-vector-flows-lean/actions/artifacts/16424643565/zip"],
                              stdout=stream, check=True)
           def digest(path):
               result = hashlib.sha256()
@@ -189,8 +189,8 @@ jobs:
                   for block in iter(lambda: stream.read(1024 * 1024), b""):
                       result.update(block)
               return result.hexdigest()
-          assert archive_zip.stat().st_size == 3280012194
-          assert digest(archive_zip) == "4d87ee35b9005af23050c06aeb1bd33e7a0422cb2523556436f72420e6b5495b"
+          assert archive_zip.stat().st_size == 3280994053
+          assert digest(archive_zip) == "ff61e236929a905c0aeb2174c6b967e52b59b84079d0da48827622198fdc38da"
           with zipfile.ZipFile(archive_zip) as source:
               members = source.infolist()
               assert len(members) == 2 and {m.filename for m in members} == {"checkpoint.tar.gz", "checkpoint.sha256"}
@@ -198,15 +198,15 @@ jobs:
                   assert not member.is_dir() and not member.flag_bits & 1
                   mode = member.external_attr >> 16
                   assert stat.S_IFMT(mode) in (0, stat.S_IFREG)
-                  assert member.file_size == 3280011836 if member.filename == "checkpoint.tar.gz" else 0 < member.file_size <= 1024
+                  assert member.file_size == 3280993695 if member.filename == "checkpoint.tar.gz" else 0 < member.file_size <= 1024
                   target = destination / member.filename
                   with source.open(member) as incoming, target.open("xb") as outgoing:
                       while block := incoming.read(1024 * 1024):
                           outgoing.write(block)
                   assert target.stat().st_size == member.file_size
           archive = destination / "checkpoint.tar.gz"
-          expected_sha = "a53d70a5ece35bca77b96732db89534b4cba254e7bca5ecb98a1d8d652075ffc"
-          assert archive.stat().st_size == 3280011836 and digest(archive) == expected_sha
+          expected_sha = "29c9b2c29d4c3c2a9201eba98f6672c3ae0be35377237932d70ab16ce409ad2c"
+          assert archive.stat().st_size == 3280993695 and digest(archive) == expected_sha
           checksum = (destination / "checkpoint.sha256").read_text(encoding="ascii").split()
           assert checksum == [expected_sha, "checkpoint.tar.gz"]
           # The packer places the marker first; unchanged restore checks every member and rejects duplicates.
@@ -220,15 +220,15 @@ jobs:
           metadata = json.loads(marker_bytes)
           assert metadata["schema"] == "jain-lean-checkpoint-v1"
           assert metadata["acceptance"] == "cache-and-progress-only"
-          assert metadata["source_commit"] == "dde28a00db906c357a8713808c7c3f64e65b216e"
+          assert metadata["source_commit"] == "c33d48e5720591834eed25506f338d9d2223f68b"
           expected_producer = {
               "GITHUB_REPOSITORY": "gexahedron/unit-vector-flows-lean",
-              "GITHUB_RUN_ID": "48581737955", "GITHUB_RUN_ATTEMPT": "1",
-              "GITHUB_SHA": "548c8ec57b449604b9b6c548fe37761ffa7bcf8e",
-              "GITHUB_WORKFLOW_SHA": "548c8ec57b449604b9b6c548fe37761ffa7bcf8e",
+              "GITHUB_RUN_ID": "48587949791", "GITHUB_RUN_ATTEMPT": "1",
+              "GITHUB_SHA": "8cd1366a022ebbdb4dbcc6f8a1f44ba7ef0e9eb4",
+              "GITHUB_WORKFLOW_SHA": "8cd1366a022ebbdb4dbcc6f8a1f44ba7ef0e9eb4",
               "GITHUB_EVENT_NAME": "push"}
           assert metadata["producer"] == expected_producer
-          assert isinstance(metadata["files_sha256"], dict) and len(metadata["files_sha256"]) == 92164
+          assert isinstance(metadata["files_sha256"], dict) and len(metadata["files_sha256"]) == 92174
           spec = importlib.util.spec_from_file_location("verified_checkpoint_driver", Path("tools/lean/ci.py"))
           driver = importlib.util.module_from_spec(spec)
           spec.loader.exec_module(driver)
@@ -237,9 +237,9 @@ jobs:
           assert driver.abi_key(current) == "46bc52e7df9951794fac271d46a5013a"
           receipt = {
               "kind": "derived portable-input authentication; full member authentication follows in unchanged restore",
-              "artifact_id": 16420964736, "zip_bytes": 3280012194,
-              "zip_sha256": "4d87ee35b9005af23050c06aeb1bd33e7a0422cb2523556436f72420e6b5495b",
-              "tar_bytes": 3280011836, "tar_sha256": expected_sha,
+              "artifact_id": 16424643565, "zip_bytes": 3280994053,
+              "zip_sha256": "ff61e236929a905c0aeb2174c6b967e52b59b84079d0da48827622198fdc38da",
+              "tar_bytes": 3280993695, "tar_sha256": expected_sha,
               "marker_bytes": len(marker_bytes), "marker_sha256": hashlib.sha256(marker_bytes).hexdigest(),
               "inventory_files": len(metadata["files_sha256"]), "source_commit": metadata["source_commit"],
               "producer": metadata["producer"], "identity": metadata["identity"],
@@ -255,7 +255,7 @@ jobs:
         shell: bash
         run: |
           python3 tools/lean/ci.py restore .lean-ci/portable-input/checkpoint.tar.gz \
-            --sha256 a53d70a5ece35bca77b96732db89534b4cba254e7bca5ecb98a1d8d652075ffc
+            --sha256 29c9b2c29d4c3c2a9201eba98f6672c3ae0be35377237932d70ab16ce409ad2c
           python3 - <<'PYTRANSPORT'
           from pathlib import Path
           for name in ['checkpoint.tar.gz', 'checkpoint.sha256']:
@@ -272,16 +272,16 @@ jobs:
           import json
           from pathlib import Path
           producers = [json.loads(p.read_text())["source_commit"] for p in Path(".lean-ci/runs").glob("*/plan.json")]
-          assert producers and set(producers) == {"dde28a00db906c357a8713808c7c3f64e65b216e"}
+          assert producers and set(producers) == {"c33d48e5720591834eed25506f338d9d2223f68b"}
           plan = json.loads(Path(".lean-ci/plan.json").read_text())
-          assert plan["source_commit"] == "c33d48e5720591834eed25506f338d9d2223f68b"
+          assert plan["source_commit"] == "2a420b3236e02d3cab674b3a53b48970b82c8aea"
           assert plan["roots"] == ["JainFirst.Analysis.RegionalFiberDifferenceFirstJet","JainFirst.Analysis.SpatialCoefficientFirstJetFiberBound","JainFirst.Pairwise.NativeContinuationPreglueOrdinarySpliceAudit","JainFirst.Pairwise.NativeContinuationPreglueOrdinarySpliceCoefficients","JainFirst.Pairwise.NativeContinuationPreglueOrdinarySpliceRecovery","JainFirst.Unconditional.ContinuationPreglueResidual.AmbientFirstJet","JainFirst.Unconditional.ContinuationPreglueResidual.AmbientOrdinaryDifference"]
           assert plan["audits"] == ["JainFirst.Pairwise.NativeContinuationPreglueOrdinarySpliceAudit"]
           print("Restored exact portable producer and seven-root consumer plan verified.")
           
           receipt = json.loads(Path(".lean-ci/portable-input/archive-authentication.json").read_text())
-          assert receipt["source_commit"] == "dde28a00db906c357a8713808c7c3f64e65b216e"
-          assert receipt["tar_sha256"] == "a53d70a5ece35bca77b96732db89534b4cba254e7bca5ecb98a1d8d652075ffc"
+          assert receipt["source_commit"] == "c33d48e5720591834eed25506f338d9d2223f68b"
+          assert receipt["tar_sha256"] == "29c9b2c29d4c3c2a9201eba98f6672c3ae0be35377237932d70ab16ce409ad2c"
           print("Portable cache admission completed after unchanged full-inventory restore; no proof acceptance.")
           
           PYPLAN
@@ -310,14 +310,14 @@ jobs:
           python3 - <<'PYRECORDS'
           import hashlib, json, os, subprocess
           from pathlib import Path
-          source = "c33d48e5720591834eed25506f338d9d2223f68b"
+          source = "2a420b3236e02d3cab674b3a53b48970b82c8aea"
           audit = "JainFirst.Pairwise.NativeContinuationPreglueOrdinarySpliceAudit"
           expected = {
               "JainFirst.Analysis.RegionalFiberDifferenceFirstJet": "d88e91b404ed82958e8c72fd915095d4afc4273cff6d5661ff37fbfad89aca49",
               "JainFirst.Analysis.SpatialCoefficientFirstJetFiberBound": "1e0751ea78578ab1c8b206486b8a015432f3769fc0051fba6d7256151edf79bf",
               "JainFirst.Pairwise.NativeContinuationPreglueOrdinarySpliceAudit": "5e92bea3b5f2ea2ae6be40508074ecdfc3d0ad6a260ed335e75d5974ae7d17aa",
-              "JainFirst.Pairwise.NativeContinuationPreglueOrdinarySpliceCoefficients": "885e6c8f4fcf8a6f8af721a683a1d9445bf7ba76cf3fd829a0e4b0b376052311",
-              "JainFirst.Pairwise.NativeContinuationPreglueOrdinarySpliceRecovery": "a92f1ab9ef417674b7bea1b1c524ac29a83a95825e46226143b61b0c07931b25",
+              "JainFirst.Pairwise.NativeContinuationPreglueOrdinarySpliceCoefficients": "5910d28a21a534e10a919d3e158e282779fa5b8c0dc57920109ab0c99015315e",
+              "JainFirst.Pairwise.NativeContinuationPreglueOrdinarySpliceRecovery": "cf4cc518e2f63f6b2aa4a32a83c8e86c6b13252223ad299bf49311bc94049cdf",
               "JainFirst.Unconditional.ContinuationPreglueResidual.AmbientFirstJet": "c9dba617d139058856c4098c5b18495859ee1018754d0db8eb569c3b84479cfb",
               "JainFirst.Unconditional.ContinuationPreglueResidual.AmbientOrdinaryDifference": "269a460507e79d3824b495f7c6957f32de9dea91f5a92dc0b6537cb13cbb826b"
           }
