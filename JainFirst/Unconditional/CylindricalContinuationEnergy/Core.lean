@@ -1,6 +1,7 @@
 module
 
-public import Mathlib.Data.Real.Basic
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Data.Fintype.EquivFin
 public import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Tactic.Linarith
 
@@ -50,12 +51,12 @@ theorem exists_uniform_energy_bound_of_finite_fibres
     (hbound : ∀ i, ∃ C : ℝ, 0 ≤ C ∧ ∀ x, energy i x ≤ κ * (degree i x : ℝ) + C) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ i x, energy i x ≤ κ * (degree i x : ℝ) + C := by
   classical
-  letI : Fintype ι := Fintype.ofFinite ι
+  let : Fintype ι := Fintype.ofFinite ι
   choose C hC henergy using hbound
   refine ⟨∑ i, C i, Finset.sum_nonneg (fun i _ ↦ hC i), ?_⟩
   intro i x
   have hi : C i ≤ ∑ j, C j :=
     Finset.single_le_sum (fun j _ ↦ hC j) (Finset.mem_univ i)
-  exact (henergy i x).trans (add_le_add_left hi _)
+  exact (henergy i x).trans (add_le_add le_rfl hi)
 
 end JainFirst.Unconditional.CylindricalContinuationEnergy
