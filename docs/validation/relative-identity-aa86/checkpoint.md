@@ -43,8 +43,22 @@ not be silently identified. Coordination is recorded on PR #173.
 
 ## Validation status
 
-This is an early source checkpoint. No new Lean source has yet been compiled or
-accepted. The original blueprint action remains Open. The next steps are exact
+The second source checkpoint contains eleven implementation modules, an
+exhaustive-origin audit with 69 required public heads and eleven expanded
+definitions, and the one-action contribution manifest. These counts describe
+the source inventory; they are not compiler results. Independent source reviews
+check the original datum, ordered chords, both profiles, empty stage, unchanged
+weight, retained witness and absence of an added target-Fredholm premise.
+
+The certified finite reference and its canonical radius restriction are now
+constructed in source. The remaining producer attachment is a finite-feature
+coefficient adapter: include the real neck in the finite readout feature while
+keeping its source derivative zero. The existing main nonlinear-section theorem
+then applies to the single supplied reference tube. No new Floer-theoretic
+hypothesis is identified by this construction.
+
+No new Lean source has yet been compiled or accepted. The original blueprint
+action remains Open. The next steps are exact
 source compilation with compatible cached dependencies, complete originating
 declaration axiom/type audit, original-contract review, and independent final diff
 review. No blueprint records, manuscript text, peer sources or frozen positions
