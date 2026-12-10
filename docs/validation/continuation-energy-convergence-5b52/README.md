@@ -7,25 +7,27 @@ Branch: `codex/continuation-energy-convergence-20261209-5b52`.
 
 ## Current checkpoint
 
-The latest completed scoped check is the failed `c60881c1` run
-`48460936345`, attempt 1. It restored the exact owned f440 cache and built
-CoefficientCompact and PreglueBound cleanly. These are two newly successful
-Lake builds; the eleven earlier cache-reused modules are not presented as new
-fresh checks. EnergyComparison has one hard field-notation error. PreglueEnergy
-has no hard elaboration error, but twenty warning headers identify ten redundant
-tactic-sequencing sites; the unchanged warnings-as-errors gate rejects them.
-The strict fresh-root checks and exhaustive Audit were not reached.
+The latest completed scoped check is the failed `45ae11b7` run
+`48472141452`, attempt 1. After an owned-cache miss, it restored the authenticated
+full donor checkpoint and produced sixteen clean owned Lake build results,
+including EnergyComparison, FramedEnergyComparison and PreglueEnergy. These
+are incremental compiler results, not strict fresh-root acceptance. Family
+has two hard errors in its final cancellation steps, one for each breaking
+sign, and the compiler reported no Lean warnings. The strict fresh-root
+checks and exhaustive Audit were not reached.
 
 The original artifact ZIP, inner tar/checksum/manifest, full journal, provider
-records and complete source-tree qualification are preserved in `hosted-c608/`.
-Both narrow proof-body repairs and only their two producer-pin changes have
-passed independent review, as recorded in `hosted-c608-repairs.md`. Those new
-bytes still require the complete compiler check.
+records, authenticated donor receipt and complete source-tree qualification
+are preserved in `hosted-45ae/`. The two final simplification repairs unfold
+the original local `centre` definition so the literal preglue integrals cancel.
+Only the corresponding Family source pin changes in the producer. Their exact
+bytes and independent review are recorded in `hosted-45ae-repairs.md`; the
+repaired candidate still requires the complete compiler check.
 
-The current inventory is **20 implementation roots plus Audit**, **91 required
-public heads** and **18 complete definition bodies**. The original action remains
-Open with its five original prerequisites. All earlier dated sections below are
-historical checkpoints, not current compiler-state claims.
+The current inventory remains **20 implementation roots plus Audit**, **91
+required public heads** and **18 complete definition bodies**. The original
+action remains Open with its five original prerequisites. All earlier dated
+sections below are historical checkpoints, not current compiler-state claims.
 
 ## Original contract
 

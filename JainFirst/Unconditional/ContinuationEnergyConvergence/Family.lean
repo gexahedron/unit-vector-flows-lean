@@ -106,7 +106,8 @@ theorem negativeFamilyEnergyConvergence
   change Tendsto
     (fun n ↦ ∫ z in openStrip, continuationDensity K ((S n).tube.map (b n)) z)
     atTop (𝓝 (w.energy + u.toContinuation.energy))
-  simpa only [Function.comp_def, sub_add_cancel, zero_add, add_comm] using hDiff.add hPreglue
+  rw [add_comm w.energy u.toContinuation.energy]
+  simpa only [Function.comp_def, centre, sub_add_cancel, zero_add] using hDiff.add hPreglue
 
 /-- The complete positive original-family contract follows from the unchanged
 positive weight, original end-rate suppliers, complete original chord limits,
@@ -161,7 +162,7 @@ theorem positiveFamilyEnergyConvergence
   change Tendsto
     (fun n ↦ ∫ z in openStrip, continuationDensity K ((S n).tube.map (b n)) z)
     atTop (𝓝 (w.energy + u.toContinuation.energy))
-  simpa only [Function.comp_def, sub_add_cancel, zero_add, add_comm] using hDiff.add hPreglue
+  simpa only [Function.comp_def, centre, sub_add_cancel, zero_add] using hDiff.add hPreglue
 
 end JainFirst.Unconditional.ContinuationEnergyConvergence
 
