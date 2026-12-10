@@ -10,6 +10,8 @@ permissions: {}
 # This maintenance branch has no pull request. It releases only generic PR201
 # CI whose proof sources match the already accepted scoped run. This job
 # performs no proof validation and does not change any proof or publication ref.
+# PR201 is now merged at f2f858fc694796e90d930def19daf7d940044472.
+# Generic run 48547741673 at the exact accepted final head 72c1a44c is redundant.
 concurrency:
   group: lean-ci-refs/pull/201/merge
   cancel-in-progress: ${{ github.repository == 'gexahedron/unit-vector-flows-lean' && github.event_name == 'push' && github.ref == 'refs/heads/codex/ea06-release-checked-pr201' }}
@@ -21,4 +23,4 @@ jobs:
     timeout-minutes: 2
     steps:
       - name: Record supersession of redundant generic validation
-        run: printf '%s\n' 'Proof acceptance remains tied to run 48474703915 attempt 2 and proof 464dd537240853d278e3bb76c383ebbff0ecc14e. This maintenance job grants no proof acceptance.'
+        run: printf '%s\n' 'Proof acceptance remains tied to run 48474703915 attempt 2 and proof 464dd537240853d278e3bb76c383ebbff0ecc14e. PR201 is merged; generic run 48547741673 at final head 72c1a44c is superseded. This maintenance job grants no proof acceptance.'
