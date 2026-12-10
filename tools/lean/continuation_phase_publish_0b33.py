@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Prepare one reviewed primary-only phase landing on an isolated feature branch.
 
-Disabled activation is intentional. This consumes accepted immutable evidence; it
+Activation requires exact reviewed evidence. This consumes accepted immutable evidence; it
 does not accept proofs, download archives, run Lean, install caches, update main,
 rewrite PR143, merge a PR, or import controller/integration/verifier ancestry.
 The guarded candidate publication design follows the accepted 268b publisher.
@@ -58,8 +58,17 @@ PRODUCER = {
     "artifact_id": 16346667288, "artifact_zip_bytes": 20889345,
     "artifact_digest": "sha256:20150f2508ebca08f68731c8a05109036e35bf771d41cdf0675b245c592f544f",
 }
+# Preserve one exact early diagnostic archive as opaque historical data only.
+# It is never extracted, executed, loaded as a cache, or accepted as proof.
+HISTORICAL_ARCHIVES = {
+    "blueprint/evidence/continuation-physical-phase-0b33/local-early-passes/evidence.tar.gz": {
+        "mode": "100644", "blob": "7cfa910b29557f7d20c02531d0ffd7fb053b6a0b",
+        "bytes": 116442,
+        "sha256": "fbd5197e7e3d84dde1aa12bc781453f661051845f2ecbaab9aa0aa8ffe8d15e7",
+    },
+}
 # These two preserved original-log byte segments split a UTF-8 code point.
-# They are not archives; no other raw-byte exception is allowed.
+# They bypass only UTF-8 decoding; no NUL is allowed in either segment.
 RAW_LOG_PARTS = {
     DATED + "hosted-integration-48425272066/job.log.parts/0027.bin": {
         "blob": "5f6f812b02d6ab2a1b9ca6aeb81df5e9f004702d", "bytes": 65536,
@@ -636,11 +645,19 @@ def main():
     require(accepted["sourceSha256"] == source_hashes
             and accepted["sourceGitBlobs"] == {p: row["blob"] for p, row in phase_entries.items()},
             "accepted exact primary source inventory differs")
+    require(set(HISTORICAL_ARCHIVES) <= set(payload), "the preserved historical archive is missing")
     require(set(RAW_LOG_PARTS) <= set(payload), "the two preserved original log segments are missing")
     for path, row in payload.items():
         require(row["type"] == "blob" and row["mode"] in ("100644", "100755"), "nonregular owned payload")
         body = read(root, path)
-        require(b"\0" not in body and git_blob(body) == row["blob"], "NUL or mismatched owned payload")
+        require(git_blob(body) == row["blob"], "mismatched owned payload Git blob: " + path)
+        if path in HISTORICAL_ARCHIVES:
+            archive = HISTORICAL_ARCHIVES[path]
+            require(row["mode"] == archive["mode"] and row["blob"] == archive["blob"]
+                    and len(body) == archive["bytes"] and sha(body) == archive["sha256"],
+                    "historical archive differs from its exact preservation pin: " + path)
+            continue
+        require(b"\0" not in body, "NUL in owned text/log payload: " + path)
         if path in RAW_LOG_PARTS:
             part = RAW_LOG_PARTS[path]
             require(row["mode"] == "100644" and row["blob"] == part["blob"]
