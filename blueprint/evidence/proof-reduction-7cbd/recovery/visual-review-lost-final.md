@@ -1,0 +1,11 @@
+# Historical independent visual review of the final nine-action paper
+
+**PASS for the reviewed pre-reset artifact.** Before the executor reset, I visually inspected all ten changed-page previews listed in the nine-action build provenance: pages 1, 9, 12, 13, 14, 15, 27, 32, 56 and 57. I also read the relevant current PDF text. The PDF had 66 pages and SHA-256 `2bbaed3d036b22abeb10cce228eb04f8b1cc1f1a62c72532455efaccc9c87f8f`; its TeX had SHA-256 `4514835c64cf88d5509a2233deaed6ec1ddc1bf7267b7e487f275843f29f6c96`. Both matched the original final build provenance.
+
+All sixteen proposed terminology/prose replacements occurred exactly once in the then-current TeX, with their old passages absent. The phase functional was defined on page 13, which also explicitly set the composition phase to zero. Page 56 retained the same fixed `W^{1,4}_δ` space and previously fixed positive weight. Page 57 applied the curved identity to the same selected local height datum and original weights and used inverse-incident potential cancellation before concluding that this matrix has square zero.
+
+The abstract and formulas were readable. Page 9 used explicit operator composition signs. Page 12 retained complete chords, same-subsequence convergence and the original full class/index inputs. Pages 13–15 retained actual-region continuity, original norms and the possibly dependent disc normalizations; the displayed auxiliary block operator and inverse were legible. Page 27 defined an autonomous level by independence from the longitudinal variable. Page 32 transported the same counted maps and left the comparison with independently selected ordinary data separate. No visible formula/text clipping, overlap, broken glyphs or unreadable marginal reference was found.
+
+This review did not assert completed Lean formalization, did not promote the remaining native atlas, actual geometric Fredholm, index, extraction or gluing suppliers, and did not accept pending PR282.
+
+**Recovery boundary:** the pre-reset PDF and exact final TeX were lost before durable publication. `reconstructed.tex` is a mathematically equivalent reconstruction from the reviewed rendered text and authenticated baseline. Its source hash differs; it requires a new TeX build and rendered-page review. This historical PASS must not be relabelled as a review of that new PDF without inspecting it.
