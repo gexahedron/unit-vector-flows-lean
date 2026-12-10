@@ -58,24 +58,37 @@ variable {R : ℝ} {hR : 0 < R}
   [TopologicalSpace H₁] {I₁ : ModelWithCorners ℝ B₁ H₁} [I₁.Boundaryless]
   [TopologicalSpace N₀] [ChartedSpace H₀ N₀] [IsManifold I₀ ∞ N₀]
   [TopologicalSpace N₁] [ChartedSpace H₁ N₁] [IsManifold I₁ ∞ N₁]
-  (j₀ : SmoothEmbedding I₀ Model ∞ N₀ Target)
-  (j₁ : SmoothEmbedding I₁ Model ∞ N₁ Target)
+  (j₀ : SmoothEmbedding I₀
+    (ModelWithCorners.prod
+      (ModelWithCorners.prod 𝓘(ℝ, ℂ) (ModelWithCorners.prod (𝓡 2) (𝓡 2)))
+      (sphereProductModel D)) ∞ N₀ (CobordismFixedBoundaryAmbient (D → UnitSphere)))
+  (j₁ : SmoothEmbedding I₁
+    (ModelWithCorners.prod
+      (ModelWithCorners.prod 𝓘(ℝ, ℂ) (ModelWithCorners.prod (𝓡 2) (𝓡 2)))
+      (sphereProductModel D)) ∞ N₁ (CobordismFixedBoundaryAmbient (D → UnitSphere)))
   (K₀ : Set ((UnitSphere × UnitSphere) × (D → UnitSphere)))
   (hj₀ : ∀ c, range j₀ = cobordismFixedBoundaryLower (profile W forward 0 c) K₀)
-  {form : SmoothTwoForm Model Target} {A : StripData form} {K : ContinuationData form}
-  {input output : C(ChordInterval, Target)}
+  {form : SmoothTwoForm
+    (ModelWithCorners.prod
+      (ModelWithCorners.prod 𝓘(ℝ, ℂ) (ModelWithCorners.prod (𝓡 2) (𝓡 2)))
+      (sphereProductModel D)) (CobordismFixedBoundaryAmbient (D → UnitSphere))}
+  {A : StripData form} {K : ContinuationData form}
+  {input output : C(ChordInterval, CobordismFixedBoundaryAmbient (D → UnitSphere))}
   (u : ContinuationStrip K
     (fun c ↦ cobordismFixedBoundaryLower (profile W forward 0 c) K₀)
     (fun _ ↦ range j₁) input output)
-  (Fr : CobordismFixedBoundaryAmbientFrame incl u.map)
-  (T : CobordismFixedBoundaryCompactTube incl j₀ j₁ u.map Fr.matrix)
+  (Fr : CobordismFixedBoundaryAmbientFrame
+    (cobordismFixedBoundary_fullAmbientInclusion D) u.map)
+  (T : CobordismFixedBoundaryCompactTube
+    (cobordismFixedBoundary_fullAmbientInclusion D) j₀ j₁ u.map Fr.matrix)
   (h₀ : ∀ c, u.map (c,chordStart) ∈ range j₀)
   (h₁ : ∀ c, u.map (c,chordFinish) ∈ range j₁)
   {δ : ℝ}
 
 local notation "planes" => cobordismFixedBoundaryTracePlanes j₀ j₁ u.map Fr.frame h₀ h₁
 
-variable (C : CobordismFixedBoundarySpatialSectionData A T δ planes)
+variable (C : CobordismFixedBoundarySpatialSectionData A T δ
+    (cobordismFixedBoundaryTracePlanes j₀ j₁ u.map Fr.frame h₀ h₁))
   (Q : CertifiedReferenceReadout C 2 (ambientSphereOpen (D := D)))
 
 /-- The actual peer reference is obtained by wrapping the same original

@@ -39,10 +39,26 @@ three-axiom policy are unchanged. Independent source reviews confirmed the
 has not yet been compiled; historical diagnostic records below retain their
 original source pins and scopes.
 
-The current hosted diagnostic run is pinned independently to 193c60d and its
-original nineteen-root manifest. It may provide reusable compiler feedback,
-but it does not accept this consolidated integration. The active contribution
-requires its own fresh 16-root check and independent evidence review. The
+Hosted diagnostic run 48464064591 completed against 193c60d and its original
+nineteen-root manifest. All 29 bounded dependency roots passed, as did the
+incremental owned checks for IdentityNative, ReferenceGauge, ReferenceReadout,
+ReferenceRadius and SameTube. CertifiedTransfer, MovingIdentity and
+ReferenceMoving reported compiler errors; other old roots were blocked at
+their import guards. No full fresh run or Audit acceptance occurred.
+
+The authenticated feedback is preserved under v6-feedback/. The three retained
+failures prompted exact dependent-variable notation expansions, qualification
+of the existing native form, omission of six compiler-reported unused section
+instances from one lemma, and a local heartbeat increase for the theorem that
+exhausted its original budget. The identical notation issue was also corrected
+in three uncompiled downstream modules. Independent source review found no
+mathematical or original-contract change. These repairs still await compilation;
+see v6-diagnostic-repairs.md and its exact source hashes.
+
+The failed diagnostic job preserved a common native checkpoint containing its
+successful dependency progress. Reuse requires authenticated source, compiler,
+configuration and native import checks. The active contribution requires its
+own fresh 16-root check and independent evidence review. The
 original blueprint action remains Open. Its five predecessor links are
 unchanged; the original parameter-sections native-recovery and boundary-chart
 obligations remain with that prerequisite. See local-section-contract-review.md
@@ -80,10 +96,12 @@ the SAME certified spatial tube used by cylindrical regularity.
    A theorem with an arbitrary independently chosen tube does not discharge this
    attachment.
 
-PR #173's supplied-reference adapter is a useful proposed interface, but its
-research source is not an accepted compiler dependency. PR #168's outgoing-profile
-reference and PR #173's relative reference differ in the incoming case and must
-not be silently identified. Coordination is recorded on PR #173.
+The earlier interface investigation treated PR #173's supplied-reference adapter
+as uncompiled research. PR #173 has since merged, and the current adopted route
+uses its accepted producer. PR #168's outgoing-profile reference and PR #173's
+relative reference differ in the incoming case; the actual adoption preserves
+the relative reference and does not silently identify those two choices.
+Coordination is recorded on PR #173.
 
 ## Third source checkpoint: concrete producer and retained applications
 

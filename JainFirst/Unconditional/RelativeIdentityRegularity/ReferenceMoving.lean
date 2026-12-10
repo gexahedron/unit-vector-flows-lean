@@ -58,13 +58,25 @@ variable {B₀ B₁ H₀ H₁ N₀ N₁ : Type}
   [TopologicalSpace H₁] {I₁ : ModelWithCorners ℝ B₁ H₁}
   [TopologicalSpace N₀] [ChartedSpace H₀ N₀]
   [TopologicalSpace N₁] [ChartedSpace H₁ N₁]
-  {j₀ : SmoothEmbedding I₀ Model ∞ N₀ Target}
-  {j₁ : SmoothEmbedding I₁ Model ∞ N₁ Target}
-  {u₀ : C(Square, Target)}
-  {F : CobordismFixedBoundaryAmbientFrame incl u₀}
-  {form : SmoothTwoForm Model Target} {A : StripData form}
-  {T : CobordismFixedBoundaryCompactTube incl j₀ j₁ u₀ F.matrix}
-  {δ : ℝ} {planes : Bool → ℝ → Submodule ℝ Fibre}
+  {j₀ : SmoothEmbedding I₀
+    (ModelWithCorners.prod
+      (ModelWithCorners.prod 𝓘(ℝ, ℂ) (ModelWithCorners.prod (𝓡 2) (𝓡 2)))
+      (sphereProductModel D)) ∞ N₀ (CobordismFixedBoundaryAmbient (D → UnitSphere))}
+  {j₁ : SmoothEmbedding I₁
+    (ModelWithCorners.prod
+      (ModelWithCorners.prod 𝓘(ℝ, ℂ) (ModelWithCorners.prod (𝓡 2) (𝓡 2)))
+      (sphereProductModel D)) ∞ N₁ (CobordismFixedBoundaryAmbient (D → UnitSphere))}
+  {u₀ : C(Square, CobordismFixedBoundaryAmbient (D → UnitSphere))}
+  {F : CobordismFixedBoundaryAmbientFrame
+    (cobordismFixedBoundary_fullAmbientInclusion D) u₀}
+  {form : SmoothTwoForm
+    (ModelWithCorners.prod
+      (ModelWithCorners.prod 𝓘(ℝ, ℂ) (ModelWithCorners.prod (𝓡 2) (𝓡 2)))
+      (sphereProductModel D)) (CobordismFixedBoundaryAmbient (D → UnitSphere))}
+  {A : StripData form}
+  {T : CobordismFixedBoundaryCompactTube
+    (cobordismFixedBoundary_fullAmbientInclusion D) j₀ j₁ u₀ F.matrix}
+  {δ : ℝ} {planes : Bool → ℝ → Submodule ℝ ((ℂ × (R² × R²)) × (D → R²))}
 
 /-- The moving reference data exists on the exact supplied certified tube,
 with the ambient domain already chosen to be invariant under all shears. -/

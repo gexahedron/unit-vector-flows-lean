@@ -58,7 +58,8 @@ variable {R : ℝ} {hR : 0 < R} (W : NativeCylindricalTestWindow hR) (forward : 
 local notation "State" => StripW1p δ planes 4
 local notation "Range" => StripLp (E := FibreOf(D)) 4
 
-variable (Ψ : State × Parameter → Range)
+variable (Ψ : StripW1p δ planes 4 × Parameter →
+    StripLp (E := ((ℂ × (R² × R²)) × (D → R²))) 4)
   (hReadout : ∀ b ∈ S.core, ∀ p ∈ movingNeckNeighborhood 0,
     (Ψ (b,p) : Point → FibreOf(D)) =ᵐ[ν] fun z ↦
       Real.exp (δ * |z.1|) • (relativeMovingTube W forward S 0 p.1).frame b z

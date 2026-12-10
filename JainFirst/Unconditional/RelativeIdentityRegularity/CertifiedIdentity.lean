@@ -177,7 +177,7 @@ local notation "Target" => CobordismFixedBoundaryAmbient (D → UnitSphere)
 local notation "Model" => (ModelWithCorners.prod
   (ModelWithCorners.prod 𝓘(ℝ, ℂ) (ModelWithCorners.prod (𝓡 2) (𝓡 2)))
     (sphereProductModel D))
-local notation "form" => nativeLiftedCollarForm.prod (sphereProductForm D)
+local notation "form" => JainFirst.Pairwise.GraphTrace.nativeLiftedCollarForm.prod (sphereProductForm D)
 
 variable {B₀ B₁ H₀ H₁ N₀ N₁ : Type}
   [NormedAddCommGroup B₀] [NormedSpace ℝ B₀] [FiniteDimensional ℝ B₀]
@@ -186,10 +186,21 @@ variable {B₀ B₁ H₀ H₁ N₀ N₁ : Type}
   [TopologicalSpace H₁] {I₁ : ModelWithCorners ℝ B₁ H₁} [I₁.Boundaryless]
   [TopologicalSpace N₀] [ChartedSpace H₀ N₀] [IsManifold I₀ ∞ N₀]
   [TopologicalSpace N₁] [ChartedSpace H₁ N₁] [IsManifold I₁ ∞ N₁]
-  (j₀ : SmoothEmbedding I₀ Model ∞ N₀ Target)
-  (j₁ : SmoothEmbedding I₁ Model ∞ N₁ Target)
-  {L₀ L₁ : Set Target} (hRange₀ : range j₀ = L₀) (hRange₁ : range j₁ = L₁)
-  {A : StripData form} {r η : ℝ}
+  (j₀ : SmoothEmbedding I₀
+    (ModelWithCorners.prod
+      (ModelWithCorners.prod 𝓘(ℝ, ℂ) (ModelWithCorners.prod (𝓡 2) (𝓡 2)))
+        (sphereProductModel D)) ∞ N₀
+    (CobordismFixedBoundaryAmbient (D → UnitSphere)))
+  (j₁ : SmoothEmbedding I₁
+    (ModelWithCorners.prod
+      (ModelWithCorners.prod 𝓘(ℝ, ℂ) (ModelWithCorners.prod (𝓡 2) (𝓡 2)))
+        (sphereProductModel D)) ∞ N₁
+    (CobordismFixedBoundaryAmbient (D → UnitSphere)))
+  {L₀ L₁ : Set (CobordismFixedBoundaryAmbient (D → UnitSphere))}
+  (hRange₀ : range j₀ = L₀) (hRange₁ : range j₁ = L₁)
+  {A : StripData
+    (JainFirst.Pairwise.GraphTrace.nativeLiftedCollarForm.prod (sphereProductForm D))}
+  {r η : ℝ}
   (selection : MixedStageCobordismRelativeUniformFamilySelection D j₀ j₁ hRange₀ hRange₁ A r η)
 
 /-- The original certified witness, weight certificate and onto derivative,

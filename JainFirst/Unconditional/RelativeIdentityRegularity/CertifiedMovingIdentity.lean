@@ -53,13 +53,26 @@ variable {B₀ B₁ H₀ H₁ N₀ N₁ : Type}
   [TopologicalSpace H₁] {I₁ : ModelWithCorners ℝ B₁ H₁} [I₁.Boundaryless]
   [TopologicalSpace N₀] [ChartedSpace H₀ N₀] [IsManifold I₀ ∞ N₀]
   [TopologicalSpace N₁] [ChartedSpace H₁ N₁] [IsManifold I₁ ∞ N₁]
-  {j₀ : SmoothEmbedding I₀ Model ∞ N₀ Target}
-  {j₁ : SmoothEmbedding I₁ Model ∞ N₁ Target}
-  {form : SmoothTwoForm Model Target} {A : StripData form}
-  {L₀ L₁ : Set Target} {input output : HamiltonianChord A L₀ L₁}
+  {j₀ : SmoothEmbedding I₀
+    (ModelWithCorners.prod
+      (ModelWithCorners.prod 𝓘(ℝ, ℂ) (ModelWithCorners.prod (𝓡 2) (𝓡 2)))
+      (sphereProductModel D)) ∞ N₀ (CobordismFixedBoundaryAmbient (D → UnitSphere))}
+  {j₁ : SmoothEmbedding I₁
+    (ModelWithCorners.prod
+      (ModelWithCorners.prod 𝓘(ℝ, ℂ) (ModelWithCorners.prod (𝓡 2) (𝓡 2)))
+      (sphereProductModel D)) ∞ N₁ (CobordismFixedBoundaryAmbient (D → UnitSphere))}
+  {form : SmoothTwoForm
+    (ModelWithCorners.prod
+      (ModelWithCorners.prod 𝓘(ℝ, ℂ) (ModelWithCorners.prod (𝓡 2) (𝓡 2)))
+      (sphereProductModel D)) (CobordismFixedBoundaryAmbient (D → UnitSphere))}
+  {A : StripData form}
+  {L₀ L₁ : Set (CobordismFixedBoundaryAmbient (D → UnitSphere))}
+  {input output : HamiltonianChord A L₀ L₁}
   (u : Strip A input output)
-  {F : CobordismFixedBoundaryAmbientFrame incl u.map}
-  (T : CobordismFixedBoundaryCompactTube incl j₀ j₁ u.map F.matrix)
+  {F : CobordismFixedBoundaryAmbientFrame
+    (cobordismFixedBoundary_fullAmbientInclusion D) u.map}
+  (T : CobordismFixedBoundaryCompactTube
+    (cobordismFixedBoundary_fullAmbientInclusion D) j₀ j₁ u.map F.matrix)
   (h₀ : ∀ s, u.map (s,chordStart) ∈ range j₀)
   (h₁ : ∀ s, u.map (s,chordFinish) ∈ range j₁)
   {δ : ℝ}
@@ -69,16 +82,18 @@ local notation "State" => StripW1p δ planes 4
 local notation "Range" => StripLp (E := Fibre) 4
 
 variable {R : ℝ} {hR : 0 < R} (W : NativeCylindricalTestWindow hR) (forward : Bool)
-  {O K : Set Target}
+  {O K : Set (CobordismFixedBoundaryAmbient (D → UnitSphere))}
   (Kplus Kminus : AdmissibleContinuationFamily
     (ContinuationData.ofStripData A) A A O K)
   (bplus bminus : HilbertParameters)
-  (C : CobordismFixedBoundarySpatialSectionData A T δ planes)
+  (C : CobordismFixedBoundarySpatialSectionData A T δ
+    (cobordismFixedBoundaryTracePlanes j₀ j₁ u.map F.frame h₀ h₁))
   (Q : CertifiedReferenceReadout C 2 (ambientSphereOpen (D := D)))
-  (Ψ : State × Parameter → Range)
+  (Ψ : StripW1p δ (cobordismFixedBoundaryTracePlanes j₀ j₁ u.map F.frame h₀ h₁) 4 ×
+    Parameter → StripLp (E := ((ℂ × (R² × R²)) × (D → R²))) 4)
   (hContinuous : ContinuousOn Ψ (Q.restrictedTube.region ×ˢ (univ : Set Parameter)))
   (hReadout : ∀ b ∈ Q.restrictedTube.core, ∀ p ∈ movingNeckNeighborhood 0,
-    (Ψ (b,p) : Point → Fibre) =ᵐ[ν] fun z ↦
+    (Ψ (b,p) : Point → ((ℂ × (R² × R²)) × (D → R²))) =ᵐ[ν] fun z ↦
       Real.exp (δ * |z.1|) •
         (relativeMovingTube W forward Q.restrictedTube 0 p.1).frame b z
         (continuationNativeResidual
