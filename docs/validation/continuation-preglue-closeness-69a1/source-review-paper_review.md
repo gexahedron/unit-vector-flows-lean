@@ -38,12 +38,12 @@ full hashes below. All paths are under
 | Module | SHA-256 |
 | --- | --- |
 | `TwoLevelControl.lean` | `3c41ecb6da663175fd606908ee397a54a583e557edfa0b79f969b83008bab9a2` |
-| `NativeControl.lean` | `bb1bfa8f5e982455ac9e9be87c774cb441e02f0d87e863624e7fc6418c88858b` |
+| `NativeControl.lean` | `c18c3244cda0d8a658df881ef80db9897ba4f0b51d8869fde3ae6194f4df111f` |
 | `NativeConfinement.lean` | `32bb803e60962fec5a4950c69d8ed91f77d8022266f6d5221436743e26288eec` |
 | `CompactControl.lean` | `720547f926f19659792b5ec2cd17b7429128e218ecce15c1db58e6dedfda7a05` |
 | `MovingControl.lean` | `79285c320a2452e2adfd6fe59da65c63778ab0a68cb04d5bc2cfc3830b0db75c` |
 | `PaperControl.lean` | `577b3a447fa7d5879f29f787839a3453ae77a5d43e58000809548ac749565200` |
-| `Windows.lean` | `6ea3882ef2ac6d69dfc25af47db4a3832a8fbeda1e256f2b2b0713c0b633351e` |
+| `Windows.lean` | `d90989ccc30c8fddcf414e75b3307afaeaea1e330966555a39a7b84c834e3135` |
 | `PreglueValues.lean` | `85e340a863d9b8596113fd2e22b36997060e80719d0e9ea5976f0e6ed9e84c51` |
 | `NativeComparison.lean` | `490296ebde80751331974ae8216831fc2216e8499f14fb0b5af0e964d753fd16` |
 | `NativeProperty.lean` | `fda9543b25d4ef8d1d59a96279722ddd4d1f16d27cb3855d43d519bf2ea65575` |
@@ -59,6 +59,20 @@ inequalities to `min (a n) 0 ≤ 0` or `0 ≤ max (a n) 0`, and their gaps to
 The statements, original eventual centres and all witnesses are unchanged.
 The table records the corrected reviewed source hash; compiler execution
 of that correction remains a separate requirement.
+
+A later actual compiler diagnostic at `Windows.lean:133:28` identified
+an inconsistent universe binder in the compact-reading helper. I checked
+the existing `ContinuationLimitUniqueness.CompactReading` declaration:
+its target already has `M : Type`. The repair changes only the `Slices`
+section binder from `M : Type*` to `M : Type`; the separate generic metric
+section keeps `X : Type*`. I also independently reviewed the identical
+single-binder repair in `NativeControl`'s `Readings` section, whose helper
+uses the same existing `CompactReading` API. A byte-level comparison
+confirmed that each file has only that section-local replacement.
+All native and paper target binders already have `M : Type`; no original
+paper target, selected witness, analytic hypothesis or conclusion changes.
+The table binds both corrected sources. Successful final compiler and
+evidence checks remain pending.
 
 ## Original contract and exact assumptions
 

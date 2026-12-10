@@ -72,6 +72,14 @@ refer to the supplied original coordinate chart and original component maps.
 The `ProperSpace` chart-model hypothesis is suitable for the retained
 finite-dimensional chart models.
 
+The intermediate compiler identified an ill-typed universe generalization in
+`Windows.compactReading_uniform_slices`. Its slice-helper binder now reads
+`M : Type`, matching the existing original `CompactReading` predicate and all
+native/paper manifold types. This does not add a mathematical hypothesis or
+change any actual consumer. The separate generic metric comparison remains
+universe-polymorphic. The correction was independently re-read and the exact
+source binding below was refreshed; final strict execution remains pending.
+
 ## Existing convergence predicates
 
 `ContinuationLimitUniqueness.NegativeConverges` and `PositiveConverges` each
@@ -196,7 +204,7 @@ source review must be updated before acceptance.
 | `NativeResidual.lean` | `5824edfa9a457a653f6a5de7cda52da39f24a762e242a3c1450b928d16b01197` |
 | `Readings.lean` | `4fd7b251e0837a46f092b758c6f5279ff4d39c5ff5fa0d011ce442422608af6e` |
 | `NormalizedControl.lean` | `0d9641902dcb058821a9469d8b3b0c440144aa91a677c512e25ec2cd8fc33552` |
-| `Windows.lean` | `6ea3882ef2ac6d69dfc25af47db4a3832a8fbeda1e256f2b2b0713c0b633351e` |
+| `Windows.lean` | `d90989ccc30c8fddcf414e75b3307afaeaea1e330966555a39a7b84c834e3135` |
 | `PreglueValues.lean` | `85e340a863d9b8596113fd2e22b36997060e80719d0e9ea5976f0e6ed9e84c51` |
 | `NativeComparison.lean` | `490296ebde80751331974ae8216831fc2216e8499f14fb0b5af0e964d753fd16` |
 | `OriginalConvergence.lean` | `5886245a0594eaec89ef8701549dd16643cb5187d91aa26f60f1967df92b111b` |

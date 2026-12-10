@@ -122,7 +122,7 @@ end Metric
 
 section Slices
 
-variable {M : Type*} [MetricSpace M]
+variable {M : Type} [MetricSpace M]
 local notation "CI" => ChordInterval
 local notation "Square" => (CI × CI)
 

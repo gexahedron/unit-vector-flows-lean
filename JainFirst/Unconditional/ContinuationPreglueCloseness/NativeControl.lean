@@ -39,7 +39,7 @@ local notation "Square" => ChordInterval × ChordInterval
 
 section Readings
 
-variable {M : Type*} [MetricSpace M]
+variable {M : Type} [MetricSpace M]
 
 /-- Compact reading on the closed physical strip gives uniform reading
 of each full transverse slice at the same original centre. -/
