@@ -70,9 +70,9 @@ theorem fderiv_eq_of_identity_readout
     (hIdentity : ∀ b ∈ S.core ∩ U, (g b : Point → E) =ᵐ[ν] fun z ↦
       Real.exp (δ * |z.1|) • S.frame b z
         (continuationNativeResidual (ContinuationData.ofStripData A) (S.map b) z)) :
-    fderiv ℝ g 0 = fderiv ℝ f 0 :=
-  ((sections_eqOn_of_identity_readout A S f g hU hUS hf hg hOrdinary hIdentity).
-    eventuallyEq_of_mem (hU.mem_nhds h0)).fderiv_eq
+    fderiv ℝ g 0 = fderiv ℝ f 0 := by
+  have hEq := sections_eqOn_of_identity_readout A S f g hU hUS hf hg hOrdinary hIdentity
+  exact (hEq.eventuallyEq_of_mem (hU.mem_nhds h0)).fderiv_eq
 
 /-- Surjectivity of the certified ordinary operator gives surjectivity of
 the literal identity section on the same tube. There is no assumption of

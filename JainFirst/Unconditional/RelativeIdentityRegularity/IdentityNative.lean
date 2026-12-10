@@ -125,5 +125,6 @@ theorem identity_zeroth {δ : ℝ} {planes : Bool → ℝ → Submodule ℝ E}
   classical
   simp only [SpatialStripTube.continuationZerothResidualInFrame,
     SpatialStripTube.pairZerothResidualInFrame, identity_complexStructure]
+  rfl
 
 end JainFirst.Unconditional.RelativeIdentityRegularity

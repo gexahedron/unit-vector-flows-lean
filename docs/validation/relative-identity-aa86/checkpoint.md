@@ -68,6 +68,16 @@ source/contract review in addition to the compiler evidence.
 
 ## Validation status and exact remaining work
 
+The original action names the joint section supplied by parameter-sections.
+Its current parallel producer independently chooses a reference chart C'.
+The construction here produces a compatible actual section on the original
+cylindrical certificate C, but does not identify that section with C'. Explicit
+producer adoption of these identity charts, or a genuine chart comparison, is
+still required. The original action therefore remains Open even after supporting
+compiler acceptance. A Conditional status listing only the original five inputs
+would hide this unresolved attachment. Both independent reviewers confirmed
+this stricter publication boundary after reviewing the exact witness contract.
+
 The execution environment went offline after the second source checkpoint.
 No new Lean implementation module or audit in this contribution has yet passed
 compiler validation. The first IdentityNative attempt failed as recorded below. The third checkpoint is uncompiled source and does not close the
@@ -99,3 +109,18 @@ compiler confirmation; the action remains Open.
 The executor subsequently reconnected. An owned validation worktree and cache
 are being restored on a separate volume; no peer mutable output is shared.
 See first-ci-feedback.md for the exact run, artifact and error record.
+
+## Local core compiler progress
+
+After the qualified native cache restore, IdentityNative and SameTube both
+passed the common incremental build with warnings treated as errors, one Lean
+worker and a 6000 MiB process limit. The successful run is
+`1796867920502974207`; its exact plan, summary and log are preserved under
+`core-feedback/`, alongside the preceding run that first compiled IdentityNative
+and exposed a SameTube syntax issue. The one final reflexivity step and field
+notation correction leave the mathematical statements unchanged.
+
+This is two-module incremental compiler feedback, not full fresh proof or audit
+acceptance. The complete contribution and original section attachment remain
+pending. All independent source review records retain their immutable source
+pins; the subsequent compiler-driven changes are identified in README.json.
