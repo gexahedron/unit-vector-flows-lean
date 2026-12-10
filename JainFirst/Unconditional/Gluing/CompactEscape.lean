@@ -20,7 +20,7 @@ Nonnegative real numbers realize the original domain `[0, infinity)`.
 public section
 
 open Filter Set
-open scoped Topology
+open scoped Topology NNReal
 
 namespace JainFirst.Unconditional.CompactEscape
 
