@@ -19,7 +19,7 @@ assumed for C, and C, its weight, radius and ordinary datum are unchanged.
 @[expose] public noncomputable section
 
 open Function MeasureTheory Set TauCeti
-open scoped ContDiff ENNReal
+open scoped ContDiff ENNReal Matrix.Norms.Operator
 
 namespace JainFirst.Pairwise.NativeSelectedContinuationReadoutDraft
 
