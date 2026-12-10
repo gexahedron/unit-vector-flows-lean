@@ -49,6 +49,39 @@ local notation "Model" => (ModelWithCorners.prod
 local notation "Fibre" => ((ℂ × (R² × R²)) × (Index → R²))
 local notation "TargetLp" => StripLp (E := Fibre) 4
 
+-- Bind the existing restricted and product structures before elaboration expands
+-- the concrete weighted state and finite first jet. These are the same canonical
+-- instances used by the moving-section and reference-readout suppliers.
+private local instance movingAttachmentStateNormedSpace (index : Type) [Fintype index]
+    (weight : ℝ)
+    (boundaryPlanes : Bool → ℝ → Submodule ℝ ((ℂ × (R² × R²)) × (index → R²))) :
+    NormedSpace ℝ (StripW1p weight boundaryPlanes 4) :=
+  Submodule.normedSpace (𝕜 := ℝ) (R := ℝ) (StripW1p weight boundaryPlanes 4)
+
+private local instance movingAttachmentStateParameterNormedSpace
+    (index : Type) [Fintype index] (weight : ℝ)
+    (boundaryPlanes : Bool → ℝ → Submodule ℝ ((ℂ × (R² × R²)) × (index → R²))) :
+    NormedSpace ℝ ((StripW1p weight boundaryPlanes 4) × Parameter) :=
+  Prod.normedSpace
+
+private local instance movingAttachmentReferenceJetNormedSpace
+    (index : Type) [Fintype index] : NormedSpace ℝ (ReferenceJet index) := by
+  let _ : NormedSpace ℝ (ReferenceFeature index) := by
+    unfold ReferenceFeature CobordismFixedBoundaryFeatures
+    infer_instance
+  let _ : SMulCommClass ℝ ℝ (ReferenceFeature index) :=
+    smulCommClass_self ℝ (ReferenceFeature index)
+  let _ : Module ℝ (Point →L[ℝ] ReferenceFeature index) :=
+    ContinuousLinearMap.module
+  let _ : NormedSpace ℝ (Point →L[ℝ] ReferenceFeature index) :=
+    ContinuousLinearMap.toNormedSpace
+  exact Prod.normedSpace
+
+private local instance movingAttachmentReferenceJetFibreNormedSpace
+    (index : Type) [Fintype index] :
+    NormedSpace ℝ (ReferenceJet index × ((ℂ × (R² × R²)) × (index → R²))) :=
+  Prod.normedSpace
+
 variable {B₀ B₁ H₀ H₁ N₀ N₁ : Type}
   [NormedAddCommGroup B₀] [NormedSpace ℝ B₀] [FiniteDimensional ℝ B₀]
   [NormedAddCommGroup B₁] [NormedSpace ℝ B₁] [FiniteDimensional ℝ B₁]

@@ -212,7 +212,7 @@ theorem exists_retainedMovingReferenceReadout {δ : ℝ} (hδ : 0 ≤ δ)
     rw [lowerEmbedding_range]
     have hprofile : profile WB forward 0 chordStart = profile WB forward 0 c := by
       simp only [profile, compactClock_zero]
-    rw [hprofile]
+    rw [hprofile, originalMovedLower]
   have hEnd := movingRelativeContinuation_fullEndJets_of_retainedRates hQ W s p b
     outgoing incoming Kplus Kminus bplus bminus p₀.1 p₀.2 u
   exact exists_movingReferenceReadout WB forward

@@ -49,6 +49,20 @@ local notation "Λ" => HilbertParameters
 local notation "Parameter" => ℝ × (Λ × Λ)
 local notation "ν" => (volume.restrict Floer.openStrip : Measure Point)
 
+-- Use the original restricted and product norms explicitly, as in the generic
+-- moving section. The supplier's private local bindings do not propagate here.
+private local instance movingSelectedAttachmentStateNormedSpace
+    (index : Type) [Fintype index] (weight : ℝ)
+    (boundaryPlanes : Bool → ℝ → Submodule ℝ ((ℂ × (R² × R²)) × (index → R²))) :
+    NormedSpace ℝ (StripW1p weight boundaryPlanes 4) :=
+  Submodule.normedSpace (𝕜 := ℝ) (R := ℝ) (StripW1p weight boundaryPlanes 4)
+
+private local instance movingSelectedAttachmentStateParameterNormedSpace
+    (index : Type) [Fintype index] (weight : ℝ)
+    (boundaryPlanes : Bool → ℝ → Submodule ℝ ((ℂ × (R² × R²)) × (index → R²))) :
+    NormedSpace ℝ ((StripW1p weight boundaryPlanes 4) × Parameter) :=
+  Prod.normedSpace
+
 variable {V E : Type} [Fintype V] [Fintype E] [DecidableEq E]
   {G : Graph V E} {φ : ∀ v, Fin 3 ≃ G.Incident v} {edge : E}
   {R : ℝ} {hR : 0 < R} [Fact (R < 1 / 8)]
@@ -155,7 +169,7 @@ theorem exists_retainedMovingRelative_nativeContinuationSection
     rw [lowerEmbedding_range]
     have hprofile : profile WB forward 0 chordStart = profile WB forward 0 c := by
       simp only [profile, compactClock_zero]
-    rw [hprofile]
+    rw [hprofile, originalMovedLower]
   have hEnd := movingRelativeContinuation_fullEndJets_of_retainedRates hQ W s p b
     outgoing incoming Kplus Kminus bplus bminus p₀.1 p₀.2 u
   have hform : (NativeCylindricalEdgeFirst.edgeForm RD).IsNondegenerate :=
