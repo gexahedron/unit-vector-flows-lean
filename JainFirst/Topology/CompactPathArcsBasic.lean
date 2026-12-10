@@ -25,7 +25,7 @@ set_option autoImplicit false
 variable {X : Type*} [TopologicalSpace X]
 
 /-- A subpath parametrized affinely, with no stationary interval added. -/
-def affineSubpath {x y : X} (p : Path x y) (a b : unitInterval) :
+@[expose] def affineSubpath {x y : X} (p : Path x y) (a b : unitInterval) :
     Path (p a) (p b) where
   toFun := p ∘ Icc.convexComb a b
   continuous_toFun := p.continuous.comp (Icc.continuous_convexComb a b)
@@ -141,7 +141,6 @@ theorem ArcJoinedIn.trans {s : Set X} {x y z : X}
       hlast _ _ (Icc.le_convexComb (by exact le_top) v) huv
     have hu : Icc.convexComb 0 a u = a := by
       apply hp
-      change p (Icc.convexComb 0 a u) = p a
       change p (Icc.convexComb 0 a u) = q (Icc.convexComb b 1 v) at huv
       rw [hv, ← hab] at huv
       exact huv
