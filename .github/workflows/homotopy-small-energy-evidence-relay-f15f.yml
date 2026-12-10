@@ -79,7 +79,7 @@ jobs:
           checkpoints = [item for item in artifacts["artifacts"] if item["name"] == "lean-checkpoint-1"]
           require(len(checkpoints) == 1 and not checkpoints[0]["expired"],
                   "Original full checkpoint is missing or ambiguous")
-          log = get(f"repos/{repository}/actions/jobs/{source_job}/logs")
+          log = subprocess.check_output(["gh", "api", "--method", "GET", "--allow-escape-sequences", f"repos/{repository}/actions/jobs/{source_job}/logs"])
           require(1000 <= len(log) <= 128 * 1024**2, "Unexpected original job-log size")
           
           out = pathlib.Path(".homotopy-source-evidence-f15f")
