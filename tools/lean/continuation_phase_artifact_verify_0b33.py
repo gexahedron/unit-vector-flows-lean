@@ -158,7 +158,7 @@ class GitHub:
         request = urllib.request.Request(
             "https://api.github.com/repos/" + REPO + route,
             headers={"Authorization": "Bearer " + self.token,
-                     "Accept": "application/octet-stream" if binary else "application/vnd.github+json",
+                     "Accept": "application/vnd.github+json",
                      "X-GitHub-Api-Version": "2022-11-28",
                      "User-Agent": "jain-phase-artifact-verifier-0b33"})
         try:
