@@ -60,7 +60,7 @@ symplectic theorem discharges the generic coefficient theorem's nondegeneracy
 input. No sixth original prerequisite is introduced in the source statement.
 
 The contribution has 19 implementation origins and an exhaustive-origin audit
-with 104 required public heads and 23 expanded definitions.
+with 105 required public heads and 23 expanded definitions.
 These are source-inventory counts, not compiler results. Earlier independent
 reviews remain pinned to their recorded source hashes. The newly integrated
 constructed-section and retained consumer statements require a final independent
@@ -69,8 +69,8 @@ source/contract review in addition to the compiler evidence.
 ## Validation status and exact remaining work
 
 The execution environment went offline after the second source checkpoint.
-No new Lean implementation module or audit in this contribution has yet been
-compiled. The third checkpoint is uncompiled source and does not close the
+No new Lean implementation module or audit in this contribution has yet passed
+compiler validation. The first IdentityNative attempt failed as recorded below. The third checkpoint is uncompiled source and does not close the
 blueprint action.
 
 GitHub-only recovery is tracked by helper PR #206, which is not a merge candidate.
@@ -83,3 +83,19 @@ original-contract/evidence review, and a final diff review on current main.
 
 No blueprint records, manuscript text, peer sources or frozen positions are
 modified. The original action remains Open until all required validation passes.
+
+## First real compiler feedback and correction
+
+PR205 run 48446874863, job 148812711076, checked merge source
+`37c1327a24616df5c39c6ef3bf87a4ae7e9ed2b7` for head `e5d072f`.
+Its cached dependencies loaded and Lean reached IdentityNative. Three exported
+reflexivity proofs failed because the time-pullback complex-structure equality
+requires the explicit almost-complex-family formula. The correction adds that
+formula theorem using the same simp recipe as accepted ContinuationCore, then
+rewrites the residual and both coefficients through it. The source inventory
+now includes that additional public theorem. This correction still requires
+compiler confirmation; the action remains Open.
+
+The executor subsequently reconnected. An owned validation worktree and cache
+are being restored on a separate volume; no peer mutable output is shared.
+See first-ci-feedback.md for the exact run, artifact and error record.

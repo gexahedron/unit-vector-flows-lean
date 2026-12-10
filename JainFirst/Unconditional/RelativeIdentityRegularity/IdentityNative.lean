@@ -3,6 +3,7 @@ module
 public import JainFirst.Pairwise.HamiltonianImageContinuationWeightedChain
 import all JainFirst.Floer.ContinuationCore
 import all JainFirst.NativeInterface.V2.Strips
+import all TauCeti.Geometry.Symplectic.Manifold.AlmostComplex.Family
 
 /-!
 # The literal identity continuation equation
@@ -44,10 +45,23 @@ theorem identity_density (A : StripData form) (m : C(Square, M)) (z : Point) :
     continuationDensity (ContinuationData.ofStripData A) m z =
       stripDensity A m z := rfl
 
+/-- Pulling the selected complex structure back along the time projection
+retains its complete tangent endomorphism at every physical point. -/
+theorem identity_complexStructure (A : StripData form) (z : Point) (x : M) :
+    (ContinuationData.ofStripData A).complexStructure.tangentEndomorphism (z,x) =
+      A.complexStructure.tangentEndomorphism (z.2,x) := by
+  simp only [ContinuationData.ofStripData,
+    ContMDiffAlmostComplexStructureFamily.tangentEndomorphism,
+    ContMDiffAlmostComplexStructureFamily.comp,
+    ContMDiffAlmostComplexStructureFamily.ofContMDiff,
+    ContMDiffSection.coeFn_mk, ContMDiffMap.coeFn_mk]
+
 /-- The full nonlinear residual agrees before imposing either equation. -/
 theorem identity_residual (A : StripData form) (m : C(Square, M)) (z : Point) :
     continuationNativeResidual (ContinuationData.ofStripData A) m z =
-      stripResidual A m z := rfl
+      stripResidual A m z := by
+  simp only [continuationNativeResidual, stripResidual,
+    identity_timeDerivative, identity_complexStructure]
 
 /-- Read an arbitrary native identity solution as an ordinary strip with
 exactly the same complete input and output chords. No index, nonstationarity
@@ -96,7 +110,10 @@ theorem identity_principal {δ : ℝ} {planes : Bool → ℝ → Submodule ℝ E
     (S : SpatialStripTube I (M := M) δ planes) (A : StripData form)
     (z : Point) (x : E) :
     S.continuationPrincipalInFrame (ContinuationData.ofStripData A) z x =
-      S.pairPrincipalInFrame A z x := rfl
+      S.pairPrincipalInFrame A z x := by
+  classical
+  simp only [SpatialStripTube.continuationPrincipalInFrame,
+    SpatialStripTube.pairPrincipalInFrame, identity_complexStructure]
 
 /-- The zeroth coefficient, including the original Hamiltonian term, is
 unchanged in the same tube and at the same weight. -/
@@ -104,6 +121,9 @@ theorem identity_zeroth {δ : ℝ} {planes : Bool → ℝ → Submodule ℝ E}
     (S : SpatialStripTube I (M := M) δ planes) (A : StripData form)
     (z : Point) (x : E) :
     S.continuationZerothResidualInFrame (ContinuationData.ofStripData A) z x =
-      S.pairZerothResidualInFrame A z x := rfl
+      S.pairZerothResidualInFrame A z x := by
+  classical
+  simp only [SpatialStripTube.continuationZerothResidualInFrame,
+    SpatialStripTube.pairZerothResidualInFrame, identity_complexStructure]
 
 end JainFirst.Unconditional.RelativeIdentityRegularity

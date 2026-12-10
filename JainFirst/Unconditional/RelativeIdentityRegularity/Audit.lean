@@ -88,6 +88,7 @@ run_cmd do
     (`JainFirst.Unconditional.RelativeIdentityRegularity.actualStripStateRegular_of_levelRegular, `JainFirst.Unconditional.RelativeIdentityRegularity.CertifiedTransfer, "theorem"),
     (`JainFirst.Unconditional.RelativeIdentityRegularity.identity_timeDerivative, `JainFirst.Unconditional.RelativeIdentityRegularity.IdentityNative, "theorem"),
     (`JainFirst.Unconditional.RelativeIdentityRegularity.identity_density, `JainFirst.Unconditional.RelativeIdentityRegularity.IdentityNative, "theorem"),
+    (`JainFirst.Unconditional.RelativeIdentityRegularity.identity_complexStructure, `JainFirst.Unconditional.RelativeIdentityRegularity.IdentityNative, "theorem"),
     (`JainFirst.Unconditional.RelativeIdentityRegularity.identity_residual, `JainFirst.Unconditional.RelativeIdentityRegularity.IdentityNative, "theorem"),
     (`JainFirst.Unconditional.RelativeIdentityRegularity.identityToStrip, `JainFirst.Unconditional.RelativeIdentityRegularity.IdentityNative, "definition"),
     (`JainFirst.Unconditional.RelativeIdentityRegularity.identityToStrip_map, `JainFirst.Unconditional.RelativeIdentityRegularity.IdentityNative, "theorem"),
