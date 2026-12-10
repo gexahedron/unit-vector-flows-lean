@@ -3,7 +3,6 @@ module
 public import JainFirst.Unconditional.ContinuationLevelClass.ConfinedBubbleFreeMatchedClass
 public import JainFirst.Unconditional.ContinuationLevelClass.MovingCoefficientRetracts
 public import JainFirst.Unconditional.ContinuationChordMatching.Paper
-public import JainFirst.Unconditional.ContinuationMovingCoefficientLabels.OriginalContract
 
 /-!
 # The actual moving comparison conserves its concentration-free class

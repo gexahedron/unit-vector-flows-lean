@@ -1,6 +1,7 @@
 module
 
 public import JainFirst.Floer.NativeStripBoundaryScaleControlledComplementLargeRadius
+public import JainFirst.Unconditional.ContinuationLevelClass.CompactReferenceSquareHomotopy
 import all JainFirst.Floer.NativeStripBoundaryScaleControlledComplementLargeRadius
 import all JainFirst.Floer.BoundaryScaleProtectedSeam
 import all JainFirst.Floer.BoundaryScaleRectanglePhysicalClock
@@ -227,9 +228,9 @@ theorem signed_square_lower_rect_seam_controlled
 retain the same actual seam and excised complement with exact class split,
 protected core and whole original chords. The exterior perturbation is
 within the requested tolerance and the normalized core exceeds the minimum. -/
-theorem signed_square_lower_disc_class_excision [CompactSpace M]
+theorem signed_square_lower_disc_class_excision
     {F' : Type} [NormedAddCommGroup F'] [NormedSpace ℝ F']
-    (ret : SquareNeighborhoodRetracts M F' L₀ L₁) (hCompact : IsCompact L₀)
+    (ret : SquareNeighborhoodRetracts M F' L₀ L₁) (hClosed : IsClosed L₀)
     (hω : form.IsSymplectic) (hJ : form.Tames J) {j : N → M}
     (hj : hω.isNondegenerate.IsLagrangianEmbedding IN j) (hL : L₀ = range j)
     (u : ℕ → C(Square,M))
@@ -255,7 +256,11 @@ theorem signed_square_lower_disc_class_excision [CompactSpace M]
           lowerNativeDiscLabelClass L₀ L₁ (d.val.relClass : DiscClass L₀) ∧
         (∀ z : Square, dist (g z) ((u n) z) < κ) ∧
         (∀ z ∈ lowerRectangleExterior l b m, dist (k z) ((u n) z) < κ) := by
-  obtain ⟨ε,hε,hCompare⟩ := (lowerRectangleRetracts ret).exists_pos_fixed_end_homotopy hCompact hCompact
+  letI : LocallyCompactSpace M := by
+    letI := IM.locallyCompactSpace
+    exact ChartedSpace.locallyCompactSpace H M
+  obtain ⟨ε,hε,hCompare⟩ := (lowerRectangleRetracts ret).exists_pos_fixed_end_homotopy_near_compact
+    (isCompact_range d.val.closedMap.continuous) hClosed hClosed
   have hMin : 0 < min ε κ := lt_min hε hκ
   obtain ⟨r,hr,hRmin,R,hrR,hS⟩ := signed_square_lower_rect_seam_controlled
     hω hJ hj hL u hu₀ hu₁ d s a ha ha₀ hConv Rmin hMin
@@ -307,13 +312,17 @@ theorem signed_square_lower_disc_class_excision [CompactSpace M]
     rw [boundaryRectangleTerminal_apply]
     exact (hClose _ (normalizedBoundaryRectangle_mem hR.le p)
       (lowerRectangle_norm_le hR.le p)).trans_le (min_le_left ε κ)
-  obtain ⟨H,hLower,hUpper,hFixed⟩ := hCompare G D hG₀ hG₁ hD₀ hD₁ hdist
+  have hDRange : range D ⊆ range d.val.closedMap := by
+    rintro _ ⟨z,rfl⟩
+    exact ⟨boundaryRectangleTerminal hr.le hrR z,rfl⟩
+  obtain ⟨H,hLower,hUpper,hFixed⟩ := hCompare D G hDRange hD₀ hD₁ hG₀ hG₁
+    (fun z ↦ by simpa only [dist_comm] using hdist z)
   have hCompareClass : signedSquareClass L false false G hG₀ hG₁ =
       signedSquareClass L false false D hD₀ hD₁ :=
-    signedSquareClass_eq_of_fixed_end_homotopy L false false G D hG₀ hG₁ hD₀ hD₁ H
-      (signedSquareEnd G 0) (signedSquareEnd G 1) hLower hUpper
-      (hFixed 0 fun t ↦ (hGL t).trans (hDends t).1.symm)
-      (hFixed 1 fun t ↦ (hGR t).trans (hDends t).2.symm)
+    (signedSquareClass_eq_of_fixed_end_homotopy L false false D G hD₀ hD₁ hG₀ hG₁ H
+      (signedSquareEnd D 0) (signedSquareEnd D 1) hLower hUpper
+      (hFixed 0 fun t ↦ (hDends t).1.trans (hGL t).symm)
+      (hFixed 1 fun t ↦ (hDends t).2.trans (hGR t).symm)).symm
   have hPhysical := patchRectangleClass_eq_lowerPhysicalRectangle L false false g (s n)
     han hR ht hlb hp₀ hp₁ hG₀ hG₁
   have hCap : signedSquareClass L false false D hD₀ hD₁ =
