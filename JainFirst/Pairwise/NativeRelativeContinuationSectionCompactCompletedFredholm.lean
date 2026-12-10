@@ -48,12 +48,32 @@ local notation "Point" => ℝ × ℝ
 local notation "R²" => EuclideanSpace ℝ (Fin 2)
 local notation "Width" => Icc (0 : ℝ) 1
 local notation "tail" positive => ite (positive = true) (atTop : Filter ℝ) atBot
-local notation "ν" => (volume.restrict openStrip : Measure Point)
+local notation "ν" => (volume.restrict Floer.openStrip : Measure Point)
 
 private local instance compactFredholmStateNormedSpace (index : Type) [Fintype index]
     (weight : ℝ) (boundaryPlanes : Bool → ℝ → Submodule ℝ (index → R²)) :
     NormedSpace ℝ (StripW1p weight boundaryPlanes 4) :=
   Submodule.normedSpace (𝕜 := ℝ) (R := ℝ) (StripW1p weight boundaryPlanes 4)
+
+-- Bind the canonical product and continuous-linear-map structures of the
+-- existing finite first jet. No additional structure or analytic input is assumed.
+private local instance compactCompletedJetNormedSpace
+    (index : Type) [Fintype index] : NormedSpace ℝ (CompactReadoutJet index) := by
+  let _ : NormedSpace ℝ (CompactReadoutFeature index) := by
+    unfold CompactReadoutFeature CobordismFixedBoundaryFeatures
+    infer_instance
+  let _ : SMulCommClass ℝ ℝ (CompactReadoutFeature index) :=
+    smulCommClass_self ℝ (CompactReadoutFeature index)
+  let _ : Module ℝ (Point →L[ℝ] CompactReadoutFeature index) :=
+    ContinuousLinearMap.module
+  let _ : NormedSpace ℝ (Point →L[ℝ] CompactReadoutFeature index) :=
+    ContinuousLinearMap.toNormedSpace
+  exact Prod.normedSpace
+
+private local instance compactCompletedJetFibreNormedSpace
+    (index : Type) [Fintype index] :
+    NormedSpace ℝ (CompactReadoutJet index × (index → R²)) :=
+  Prod.normedSpace
 
 variable {Edge : Type} [Fintype Edge]
   {B₀ B₁ H₀ H₁ N₀ N₁ : Type}
@@ -88,7 +108,7 @@ omit [I₀.Boundaryless] [I₁.Boundaryless] [IsManifold I₀ ∞ N₀] [IsManif
 readout and dense open-strip native identity, including both edges. -/
 theorem statePrincipal_eq_native_on_closedStrip
     (P : RetainedCompactSectionConstruction Qf Qr bf br p₀ j₀ j₁ u δ) :
-    ∀ z ∈ closedStrip, P.statePrincipal z =
+    ∀ z ∈ Floer.closedStrip, P.statePrincipal z =
       P.reference.tube.continuationPrincipalInFrame
         (selectedCompactRelativeData Qf Qr bf br p₀.1 p₀.2) z 0 := by
   let C := P.reference
@@ -96,10 +116,10 @@ theorem statePrincipal_eq_native_on_closedStrip
   let D := selectedCompactRelativeData Qf Qr bf br p₀.1 p₀.2
   let x (z : Point) := S.tube (z, 0)
   let V (z : Point) := vertical C.readout (C.feature z, 0)
-  have hV : ContDiffOn ℝ ∞ V closedStrip :=
+  have hV : ContDiffOn ℝ ∞ V Floer.closedStrip :=
     (contDiff_vertical C.readout C.readout_smooth).comp_contDiffOn
       (C.feature_smooth.prodMk contDiffOn_const)
-  have hIn (z : Point) (hz : z ∈ closedStrip) : Injective (V z) := by
+  have hIn (z : Point) (hz : z ∈ Floer.closedStrip) : Injective (V z) := by
     have h := (C.coefficientDomain
       ⟨C.background_mem (subset_closure (mem_range_self z)),
         mem_ball_self S.radius_pos⟩).1
@@ -108,11 +128,11 @@ theorem statePrincipal_eq_native_on_closedStrip
   let Ja := continuationSpatialAmbientStructure incl C.normalize D.complexStructure
   have hJa : ContDiffOn ℝ ∞ Ja (univ ×ˢ C.ambientDomain) :=
     contDiffOn_continuationSpatialAmbientStructure incl C.normalize D.complexStructure
-      C.ambientDomain_open incl.contMDiff C.normalize_smooth
+      C.ambientDomain_open (incl).contMDiff C.normalize_smooth
   let X0 (z : Point) := C.readout (C.feature z, 0)
-  have hX0 : ContDiffOn ℝ ∞ X0 closedStrip :=
+  have hX0 : ContDiffOn ℝ ∞ X0 Floer.closedStrip :=
     C.readout_smooth.comp_contDiffOn (C.feature_smooth.prodMk contDiffOn_const)
-  have hJ0 : ContDiffOn ℝ ∞ (fun z : Point ↦ Ja (z, X0 z)) closedStrip :=
+  have hJ0 : ContDiffOn ℝ ∞ (fun z : Point ↦ Ja (z, X0 z)) Floer.closedStrip :=
     hJa.comp (contDiffOn_id.prodMk hX0)
       (fun z hz ↦ ⟨mem_univ _, by
         change C.readout (C.feature z, 0) ∈ C.ambientDomain
@@ -120,26 +140,26 @@ theorem statePrincipal_eq_native_on_closedStrip
         exact C.inclusion_mem (mem_univ _)⟩)
   let Φ (z : Point) :=
     (cobordismFixedBoundary_smoothLeftInverse (V z)).comp ((Ja (z, X0 z)).comp (V z))
-  have hΦ : ContDiffOn ℝ ∞ Φ closedStrip :=
+  have hΦ : ContDiffOn ℝ ∞ Φ Floer.closedStrip :=
     (contDiffOn_cobordismFixedBoundary_smoothLeftInverse.comp hV hIn).clm_comp
       (hJ0.clm_comp hV)
-  have hEqual (z : Point) (hz : z ∈ closedStrip) :
+  have hEqual (z : Point) (hz : z ∈ Floer.closedStrip) :
       Φ z = S.continuationPrincipalInFrame D z 0 := by
     let h0 : (0 : Fibre) ∈ ball 0 S.radius := mem_ball_self S.radius_pos
     let e := S.tube_frame z 0 h0
     let di := mfderiv (sphereProductModel (Dart Edge)) 𝓘(ℝ, Ambient) incl (x z)
     have hV' (v : Fibre) : V z v = di (e.symm v) :=
-      vertical_matches_frame C.readout S incl incl.contMDiff C.feature
+      vertical_matches_frame C.readout S incl (incl).contMDiff C.feature
         C.readout_smooth C.readout_eq hz h0 v
     have hl (v : TangentSpace (sphereProductModel (Dart Edge)) (x z)) :
         cobordismFixedBoundary_smoothLeftInverse (V z) (di v) = e v :=
-      inverse_matches_frame C.readout S incl incl.contMDiff C.feature
+      inverse_matches_frame C.readout S incl (incl).contMDiff C.feature
         C.readout_smooth C.readout_eq hz h0 (hIn z hz) v
     have hJa' (v : TangentSpace (sphereProductModel (Dart Edge)) (x z)) :
         Ja (z, incl (x z)) (di v) =
           di (D.complexStructure.tangentEndomorphism (z, x z) v) :=
       continuationSpatialAmbientStructure_apply_inclusion incl C.normalize D.complexStructure
-        C.ambientDomain_open incl.contMDiff C.normalize_smooth C.inclusion_mem
+        C.ambientDomain_open (incl).contMDiff C.normalize_smooth C.inclusion_mem
         C.normalize_leftInverse z (x z) v
     have hx : X0 z = incl (x z) := C.readout_eq z hz 0 h0
     apply ContinuousLinearMap.ext
@@ -150,15 +170,15 @@ theorem statePrincipal_eq_native_on_closedStrip
     rw [hx, hV', hJa', hl]
   have hp₀ : p₀ ∈ compactNeckNeighborhood p₀.1 :=
     mem_of_mem_nhds (compactNeckNeighborhood_mem_nhds p₀)
-  have hOpen : EqOn P.statePrincipal Φ openStrip := by
+  have hOpen : EqOn P.statePrincipal Φ Floer.openStrip := by
     intro z hz
     exact (P.principal_native p₀ hp₀ z hz 0 (mem_ball_self S.radius_pos)).trans
       (hEqual z (Ioo_subset_Icc_self hz)).symm
-  have hDense : closedStrip ⊆ closure openStrip := by
-    have h₀ : openStrip = (univ : Set ℝ) ×ˢ Ioo (0 : ℝ) 1 := by ext z; simp [openStrip]
-    have h₁ : closedStrip = (univ : Set ℝ) ×ˢ Icc (0 : ℝ) 1 := by ext z; simp [closedStrip]
+  have hDense : Floer.closedStrip ⊆ closure Floer.openStrip := by
+    have h₀ : Floer.openStrip = (univ : Set ℝ) ×ˢ Ioo (0 : ℝ) 1 := by ext z; simp [Floer.openStrip]
+    have h₁ : Floer.closedStrip = (univ : Set ℝ) ×ˢ Icc (0 : ℝ) 1 := by ext z; simp [Floer.closedStrip]
     rw [h₀, closure_prod_eq, closure_univ, closure_Ioo (by norm_num : (0 : ℝ) ≠ 1), h₁]
-  have hClosed : EqOn P.statePrincipal Φ closedStrip :=
+  have hClosed : EqOn P.statePrincipal Φ Floer.closedStrip :=
     hOpen.of_subset_closure P.statePrincipal_smooth.continuousOn hΦ.continuousOn
       (fun _ hz ↦ Ioo_subset_Icc_self hz) hDense
   exact fun z hz ↦ (hClosed hz).trans (hEqual z hz)
@@ -233,9 +253,9 @@ theorem linearization_isFredholm_of_normalizedEnds
   let J := continuationActualPrincipal S D
   let σ := continuationActualForm S hω
   let Jp := stripAlmostComplexPrincipal J
-  have hJp (z : Point) (hz : z ∈ closedStrip) : P.statePrincipal z = Jp z :=
+  have hJp (z : Point) (hz : z ∈ Floer.closedStrip) : P.statePrincipal z = Jp z :=
     P.statePrincipal_eq_native_on_closedStrip z hz
-  have hJs : ContDiffOn ℝ ∞ Jp closedStrip :=
+  have hJs : ContDiffOn ℝ ∞ Jp Floer.closedStrip :=
     P.statePrincipal_smooth.congr (fun z hz ↦ (hJp z hz).symm)
   have hComp (z : Point) : (σ z).Compatible (J z) :=
     continuationActualPrincipal_compatible S D hω z
@@ -244,7 +264,7 @@ theorem linearization_isFredholm_of_normalizedEnds
       ∃ F : SignedContinuationTimeEndFrame p (if p then δ else -δ) r
           P.reference.planes P.statePrincipal,
         ∃ B ≥ (0 : ℝ), ∀ z ∈
-            ({z | F.depth < signedStripTailLength (!p) z} ∩ openStrip),
+            ({z | F.depth < signedStripTailLength (!p) z} ∩ Floer.openStrip),
           ‖stripFibreCRCorrection F.intoModel F.principal P.statePotential F.potential z‖ ≤
             B * Real.exp (-r * |z.1|) ∧
           ‖stripFibreCRCorrection F.outOfModel P.statePrincipal F.potential P.statePotential z‖ ≤
@@ -257,7 +277,7 @@ theorem linearization_isFredholm_of_normalizedEnds
     (P.reference.planes false 0) (hComp (0, 0)) (hLag false 0)
   obtain ⟨M, hM, hLit⟩ := P.exists_exactStateOperator
   obtain ⟨Jmax, Zmax, hJm, hZm, hBounds⟩ := P.exists_stateCoefficient_bound
-  have hOpen : IsOpen openStrip := isOpen_Ioo.preimage continuous_snd
+  have hOpen : IsOpen Floer.openStrip := isOpen_Ioo.preimage continuous_snd
   have hJR : ∀ᵐ z ∂ν, P.statePrincipal z = Jp z := by
     filter_upwards [ae_restrict_mem hOpen.measurableSet] with z hz
     exact hJp z (Ioo_subset_Icc_self hz)
@@ -268,7 +288,7 @@ theorem linearization_isFredholm_of_normalizedEnds
     exact h q
   let F' (p : Bool) := (F p).retargetPrincipalOnClosed hJp
   have hCov' (p : Bool) : ∃ B ≥ (0 : ℝ), ∀ z ∈
-      ({z | (F' p).depth < signedStripTailLength (!p) z} ∩ openStrip),
+      ({z | (F' p).depth < signedStripTailLength (!p) z} ∩ Floer.openStrip),
       ‖stripFibreCRCorrection (F' p).intoModel (F' p).principal P.statePotential (F' p).potential z‖ ≤
         B * Real.exp (-r * |z.1|) ∧
       ‖stripFibreCRCorrection (F' p).outOfModel Jp (F' p).potential P.statePotential z‖ ≤
@@ -282,7 +302,7 @@ theorem linearization_isFredholm_of_normalizedEnds
         B * Real.exp (-r * |z.1|)
     have H := hJp z (Ioo_subset_Icc_self hz.2)
     exact ⟨he.1, by simpa only [stripFibreCRCorrection, H] using he.2⟩
-  have hPrincipalBound (z : Point) (hz : z ∈ openStrip) : ‖Jp z‖ ≤ Jmax := by
+  have hPrincipalBound (z : Point) (hz : z ∈ Floer.openStrip) : ‖Jp z‖ ≤ Jmax := by
     rw [← hJp z (Ioo_subset_Icc_self hz)]
     exact (hBounds z).1
   rw [← hLit]

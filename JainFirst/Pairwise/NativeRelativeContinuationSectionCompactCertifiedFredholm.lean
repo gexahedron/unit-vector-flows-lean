@@ -55,6 +55,26 @@ local notation "tail" positive => ite (positive = true) (atTop : Filter ℝ) atB
 local notation "endSide" out => ite (out = true) chordStart chordFinish
 local notation "endTail" out => ite (out = true) (atBot : Filter ℝ) atTop
 
+-- Bind the canonical product and continuous-linear-map structures of the
+-- existing finite first jet. No additional structure or analytic input is assumed.
+private local instance compactCertifiedJetNormedSpace
+    (index : Type) [Fintype index] : NormedSpace ℝ (CompactReadoutJet index) := by
+  let _ : NormedSpace ℝ (CompactReadoutFeature index) := by
+    unfold CompactReadoutFeature CobordismFixedBoundaryFeatures
+    infer_instance
+  let _ : SMulCommClass ℝ ℝ (CompactReadoutFeature index) :=
+    smulCommClass_self ℝ (CompactReadoutFeature index)
+  let _ : Module ℝ (Point →L[ℝ] CompactReadoutFeature index) :=
+    ContinuousLinearMap.module
+  let _ : NormedSpace ℝ (Point →L[ℝ] CompactReadoutFeature index) :=
+    ContinuousLinearMap.toNormedSpace
+  exact Prod.normedSpace
+
+private local instance compactCertifiedJetFibreNormedSpace
+    (index : Type) [Fintype index] :
+    NormedSpace ℝ (CompactReadoutJet index × (index → R²)) :=
+  Prod.normedSpace
+
 variable {Edge : Type} [Fintype Edge]
   {B₀ B₁ H₀ H₁ N₀ N₁ : Type}
   [NormedAddCommGroup B₀] [NormedSpace ℝ B₀] [FiniteDimensional ℝ B₀]
@@ -129,28 +149,28 @@ theorem exists_retainedCompactSectionConstruction_fredholm
     rw [hP]
     exact C.planes_eq_original
   have hAmbient (p : Bool) :
-      ContDiffOn ℝ ∞ (fun z : Point ↦ incl (u.map (face p,chordParameter z.2))) closedStrip ∧
+      ContDiffOn ℝ ∞ (fun z : Point ↦ incl (u.map (face p,chordParameter z.2))) Floer.closedStrip ∧
       FullChordJet (incl ∘ stripMap u.map) (fun z : Point ↦ incl (u.map (face p,chordParameter z.2))) (tail p)
         (fun s ↦ Real.exp (-r * |s|)) := by
     cases p
     · let g (z : Point) := output.val (chordParameter z.2)
-      have hg : ContMDiffOn 𝓘(ℝ,Point) Model ∞ g closedStrip :=
+      have hg : ContMDiffOn 𝓘(ℝ,Point) Model ∞ g Floer.closedStrip :=
         output.property.2.2.1.comp contDiff_snd.contMDiff.contMDiffOn (fun _ h ↦ h)
-      have hs : ContDiffOn ℝ ∞ (incl ∘ g) closedStrip := ((incl).contMDiff.comp_contMDiffOn hg).contDiffOn
+      have hs : ContDiffOn ℝ ∞ (incl ∘ g) Floer.closedStrip := ((incl).contMDiff.comp_contMDiffOn hg).contDiffOn
       have he : (fun z : Point ↦ incl (u.map (face false,chordParameter z.2))) = incl ∘ g :=
         funext fun z ↦ congrArg incl (u.atOutput (chordParameter z.2))
       rw [he]
       exact ⟨hs,fullChordJet_of_endJets u true output.val hMinus incl (incl).contMDiff hs⟩
     · let g (z : Point) := input.val (chordParameter z.2)
-      have hg : ContMDiffOn 𝓘(ℝ,Point) Model ∞ g closedStrip :=
+      have hg : ContMDiffOn 𝓘(ℝ,Point) Model ∞ g Floer.closedStrip :=
         input.property.2.2.1.comp contDiff_snd.contMDiff.contMDiffOn (fun _ h ↦ h)
-      have hs : ContDiffOn ℝ ∞ (incl ∘ g) closedStrip := ((incl).contMDiff.comp_contMDiffOn hg).contDiffOn
+      have hs : ContDiffOn ℝ ∞ (incl ∘ g) Floer.closedStrip := ((incl).contMDiff.comp_contMDiffOn hg).contDiffOn
       have he : (fun z : Point ↦ incl (u.map (face true,chordParameter z.2))) = incl ∘ g :=
         funext fun z ↦ congrArg incl (u.atInput (chordParameter z.2))
       rw [he]
       exact ⟨hs,fullChordJet_of_endJets u false input.val hPlus incl (incl).contMDiff hs⟩
   have hMatrices (positive : Bool) :
-      ContDiffOn ℝ ∞ (fun z : Point ↦ F.matrix (face positive, chordParameter z.2)) closedStrip ∧
+      ContDiffOn ℝ ∞ (fun z : Point ↦ F.matrix (face positive, chordParameter z.2)) Floer.closedStrip ∧
       FullChordJet (stripMap F.matrix)
         (fun z : Point ↦ F.matrix (face positive, chordParameter z.2))
         (tail positive) (fun s ↦ Real.exp (-r * |s|)) := by

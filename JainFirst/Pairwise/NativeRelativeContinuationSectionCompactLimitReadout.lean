@@ -40,6 +40,26 @@ local instance : Fact ((1 : ℝ≥0∞) ≤ 4) := ⟨by norm_num⟩
 local notation "Point" => ℝ × ℝ
 local notation "R²" => EuclideanSpace ℝ (Fin 2)
 
+-- Bind the canonical product and continuous-linear-map structures of the
+-- existing finite first jet. No additional structure or analytic input is assumed.
+private local instance compactLimitJetNormedSpace
+    (index : Type) [Fintype index] : NormedSpace ℝ (CompactReadoutJet index) := by
+  let _ : NormedSpace ℝ (CompactReadoutFeature index) := by
+    unfold CompactReadoutFeature CobordismFixedBoundaryFeatures
+    infer_instance
+  let _ : SMulCommClass ℝ ℝ (CompactReadoutFeature index) :=
+    smulCommClass_self ℝ (CompactReadoutFeature index)
+  let _ : Module ℝ (Point →L[ℝ] CompactReadoutFeature index) :=
+    ContinuousLinearMap.module
+  let _ : NormedSpace ℝ (Point →L[ℝ] CompactReadoutFeature index) :=
+    ContinuousLinearMap.toNormedSpace
+  exact Prod.normedSpace
+
+private local instance compactLimitJetFibreNormedSpace
+    (index : Type) [Fintype index] :
+    NormedSpace ℝ (CompactReadoutJet index × (index → R²)) :=
+  Prod.normedSpace
+
 variable {Edge : Type} [Fintype Edge]
   {B₀ B₁ H₀ H₁ N₀ N₁ : Type}
   [NormedAddCommGroup B₀] [NormedSpace ℝ B₀] [FiniteDimensional ℝ B₀]
@@ -95,11 +115,11 @@ theorem limit_eq_physicalReadout
       incl C.normalize data.hamiltonian (v.1.2, v.2)
   have hJ : ContDiffOn ℝ ∞ J (univ ×ˢ C.ambientDomain) :=
     contDiffOn_continuationSpatialAmbientStructure incl C.normalize data.complexStructure
-      C.ambientDomain_open incl.contMDiff C.normalize_smooth
+      C.ambientDomain_open (incl).contMDiff C.normalize_smooth
   have hV : ContDiffOn ℝ ∞ V (univ ×ˢ C.ambientDomain) := by
     have h := contDiffOn_continuationSpatialAmbientHamiltonian incl C.normalize
       (sphereProductForm_isSymplectic (Dart Edge)).isNondegenerate
-      incl.contMDiff C.normalize_smooth data.hamiltonian
+      (incl).contMDiff C.normalize_smooth data.hamiltonian
     exact h.comp (contDiff_fst.snd.prodMk contDiff_snd).contDiffOn
       (fun v hv ↦ ⟨mem_univ _, hv.2⟩)
   obtain ⟨hReadG, hReadF⟩ := contDiffOn_coefficients C.readout C.clock
@@ -114,10 +134,13 @@ theorem limit_eq_physicalReadout
   let H (x : Jet × Fibre) :=
     (NativeSelectedContinuationSection.principal C.readout C.clock J (p₀.2, x),
       NativeSelectedContinuationSection.zeroth C.readout C.clock J V (p₀.2, x))
-  have hG := ((contDiffOn_coeff_freeze p₀ P.principal_smooth).prodMk
-    (contDiffOn_coeff_freeze p₀ P.zeroth_smooth)).continuousOn
-  have hH := ((contDiffOn_coeff_freeze p₀.2 hReadG).prodMk
-    (contDiffOn_coeff_freeze p₀.2 hReadF)).continuousOn
+  have hG : ContinuousOn G
+      (C.backgroundDomain ×ˢ ball (0 : Fibre) C.tube.radius) :=
+    ((contDiffOn_coeff_freeze p₀ P.principal_smooth).prodMk
+      (contDiffOn_coeff_freeze p₀ P.zeroth_smooth)).continuousOn
+  have hH : ContinuousOn H (domain C.readout C.ambientDomain) :=
+    ((contDiffOn_coeff_freeze p₀.2 hReadG).prodMk
+      (contDiffOn_coeff_freeze p₀.2 hReadF)).continuousOn
   have hov := isOpen_domain C.readout C.readout_smooth C.ambientDomain_open
   have hBall : ∀ᶠ x : Fibre in 𝓝 (0 : Fibre), x ∈ ball (0 : Fibre) C.tube.radius :=
     isOpen_ball.mem_nhds (mem_ball_self C.tube.radius_pos)
@@ -157,14 +180,14 @@ theorem limit_eq_physicalReadout
     have hEq : (fun s ↦ G (C.background (s, t), x)) =ᶠ[l]
         (fun s ↦ H (C.background (s, t), x)) := by
       filter_upwards [hEventually] with s hd
-      have hz : (s, t) ∈ openStrip := ht
-      have hzC : (s, t) ∈ closedStrip := Ioo_subset_Icc_self hz
+      have hz : (s, t) ∈ Floer.openStrip := ht
+      have hzC : (s, t) ∈ Floer.closedStrip := Ioo_subset_Icc_self hz
       have hI : Injective (vertical C.readout (C.feature (s, t), x)) := by
         have h := hd.1
         rw [C.background_jet (s, t) hzC] at h
         exact h
       obtain ⟨hg, hf⟩ := Coefficients.parameterCoefficients_match_native
-        C.readout C.clock C.tube incl C.normalize C.ambientDomain_open incl.contMDiff
+        C.readout C.clock C.tube incl C.normalize C.ambientDomain_open (incl).contMDiff
         C.normalize_smooth C.inclusion_mem C.normalize_leftInverse
         (fun _ : HilbertParameters ↦ data) C.feature C.feature_smooth C.readout_smooth
         (|p₀.1| + 2) C.clock_eq C.readout_eq p₀.2 hCap hz hx.1 hI

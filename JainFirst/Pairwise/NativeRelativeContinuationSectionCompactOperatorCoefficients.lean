@@ -40,12 +40,32 @@ set_option maxHeartbeats 9000000
 local instance : Fact ((1 : ℝ≥0∞) ≤ 4) := ⟨by norm_num⟩
 local notation "Point" => ℝ × ℝ
 local notation "R²" => EuclideanSpace ℝ (Fin 2)
-local notation "ν" => (volume.restrict openStrip : Measure Point)
+local notation "ν" => (volume.restrict Floer.openStrip : Measure Point)
 
 private local instance compactOperatorStateNormedSpace (index : Type) [Fintype index]
     (weight : ℝ) (boundaryPlanes : Bool → ℝ → Submodule ℝ (index → R²)) :
     NormedSpace ℝ (StripW1p weight boundaryPlanes 4) :=
   Submodule.normedSpace (𝕜 := ℝ) (R := ℝ) (StripW1p weight boundaryPlanes 4)
+
+-- Bind the canonical product and continuous-linear-map structures of the
+-- existing finite first jet. No additional structure or analytic input is assumed.
+private local instance compactOperatorJetNormedSpace
+    (index : Type) [Fintype index] : NormedSpace ℝ (CompactReadoutJet index) := by
+  let _ : NormedSpace ℝ (CompactReadoutFeature index) := by
+    unfold CompactReadoutFeature CobordismFixedBoundaryFeatures
+    infer_instance
+  let _ : SMulCommClass ℝ ℝ (CompactReadoutFeature index) :=
+    smulCommClass_self ℝ (CompactReadoutFeature index)
+  let _ : Module ℝ (Point →L[ℝ] CompactReadoutFeature index) :=
+    ContinuousLinearMap.module
+  let _ : NormedSpace ℝ (Point →L[ℝ] CompactReadoutFeature index) :=
+    ContinuousLinearMap.toNormedSpace
+  exact Prod.normedSpace
+
+private local instance compactOperatorJetFibreNormedSpace
+    (index : Type) [Fintype index] :
+    NormedSpace ℝ (CompactReadoutJet index × (index → R²)) :=
+  Prod.normedSpace
 
 variable {Edge : Type} [Fintype Edge]
   {B₀ B₁ H₀ H₁ N₀ N₁ : Type}
@@ -77,7 +97,7 @@ omit [I₀.Boundaryless] [I₁.Boundaryless] [IsManifold I₀ ∞ N₀] [IsManif
 /-- The retained background is the full first jet on the original closed
 strip; hence its smoothness follows from the retained feature identity. -/
 theorem stateBackground_smooth :
-    ContDiffOn ℝ ∞ (fun z ↦ P.reference.background z) closedStrip :=
+    ContDiffOn ℝ ∞ (fun z ↦ P.reference.background z) Floer.closedStrip :=
   (P.reference.feature_smooth.prodMk
     (P.reference.feature_smooth.fderivWithin (m := ∞) uniqueDiffOn_closedStrip
       (by simp))).congr (fun z hz ↦ P.reference.background_jet z hz)
@@ -91,7 +111,7 @@ def statePotential (z : Point) : Fibre →L[ℝ] Fibre :=
   fderiv ℝ (fun x : Fibre ↦ P.zeroth (p₀, P.reference.background z, x)) 0
 
 omit [I₀.Boundaryless] [I₁.Boundaryless] [IsManifold I₀ ∞ N₀] [IsManifold I₁ ∞ N₁] in
-theorem statePrincipal_smooth : ContDiffOn ℝ ∞ P.statePrincipal closedStrip :=
+theorem statePrincipal_smooth : ContDiffOn ℝ ∞ P.statePrincipal Floer.closedStrip :=
   P.principal_smooth.comp
     (contDiffOn_const.prodMk (P.stateBackground_smooth.prodMk contDiffOn_const))
     (fun z _ ↦ ⟨mem_univ _, P.reference.background_mem (subset_closure (mem_range_self z)), mem_ball_self P.reference.tube.radius_pos⟩)
@@ -112,7 +132,7 @@ theorem statePotential_readout (z : Point) :
   exact (hd.comp 0 hg).fderiv
 
 omit [I₀.Boundaryless] [I₁.Boundaryless] [IsManifold I₀ ∞ N₀] [IsManifold I₁ ∞ N₁] in
-theorem statePotential_smooth : ContDiffOn ℝ ∞ P.statePotential closedStrip := by
+theorem statePotential_smooth : ContDiffOn ℝ ∞ P.statePotential Floer.closedStrip := by
   let U := P.reference.backgroundDomain ×ˢ ball (0 : Fibre) P.reference.tube.radius
   let F (p : Jet × Fibre) := P.zeroth (p₀, p)
   have hF : ContDiffOn ℝ ∞ F U := contDiffOn_coeff_freeze p₀ P.zeroth_smooth
