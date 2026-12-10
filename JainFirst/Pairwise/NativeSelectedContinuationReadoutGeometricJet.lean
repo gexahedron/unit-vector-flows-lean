@@ -151,6 +151,7 @@ private theorem pointFrozenStripData_zeroth
 variable {D₀ : ContinuationData form} {Pminus Pplus : StripData form} {O K : Set M}
   {family : AdmissibleContinuationFamily D₀ Pminus Pplus O K} {δ : ℝ}
 
+omit [I.Boundaryless] in
 /-- The literal retained continuation coefficients have exactly the same
 fibre germ at this source point as the auxiliary Hamiltonian coefficients.
 The fourth term differentiating the principal coefficient is retained. -/
