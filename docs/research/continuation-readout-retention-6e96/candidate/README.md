@@ -143,8 +143,10 @@ chartReadoutFrameChange g g' x y (s, 1) a ∈ C'.planes true s ↔
 ```
 
 These equivalences give both directions at both boundaries. They assume no
-new boundary geometry. They are pointwise trace-plane statements, not yet a
-completed Sobolev multiplier or completed derivative conjugacy theorem.
+new boundary geometry. These base-file results are pointwise trace-plane statements. The separately
+reviewed extension below supplies prospective completed maps, and the new
+first-jet package supplies prospective original derivative conjugacy; all remain
+uncompiled.
 
 ## Remaining requirements and limitations
 
@@ -156,11 +158,10 @@ completed Sobolev multiplier or completed derivative conjugacy theorem.
   predicate. No old weaker choice is retroactively enriched.
 - The saved end-jet construction gives a bound at each represented state. It
   does not provide one constant uniform across all necks.
-- Pointwise frame/plane identities and the regional analytic bounds still
-  need a completed W¹,⁴ multiplier construction and actual derivative
-  conjugacy, with product-rule terms justified. They do not alone prove an
-  operator defect tending to zero, a parametrix, or the original uniformly
-  bounded one-phase sliced inverse.
+- The completed-map and original-derivative constructions are now explicit
+  source candidates described below. They still need kernel validation and
+  integration. They do not prove an operator defect tending to zero, a
+  parametrix, or the original uniformly bounded one-phase sliced inverse.
 - No Fredholm index is upgraded. Continuation index zero and the endpoint
   translation kernel/index-one issue remain distinct.
 
@@ -171,7 +172,7 @@ integration acceptance.
 
 ## Reproducing the prospective overlay
 
-The six files under this directory’s `JainFirst/Pairwise/` subtree are a
+The ten files now under this directory’s `JainFirst/Pairwise/` subtree are a
 prospective overlay for frozen source `4152c8c12dfbdfed2709d3403e1e2b4870d8000f`.
 They have deliberately not been copied into the production module tree.
 The independent regional analytic contribution is still awaiting compiler
@@ -191,8 +192,45 @@ equivalences from the same two retained readouts, original states, physical solu
 and original end jets. It derives all value and first-jet bounds, preserves both
 trace planes, and retains the complete three-slot weighted source action.
 
-The extension compares two charts of one whole continuation component. It does
-not prove derivative conjugacy, a collar-only preglue comparison, a neck-uniform
-bound, or the sliced inverse. The six-file base and this extension have separate
+The extension compares two charts of one whole continuation component. That extension alone does not prove derivative conjugacy. The new first-jet
+package below proposes the missing same-component identity. Neither gives a
+collar-only preglue comparison, a neck-uniform bound, or the sliced inverse. The six-file base and this extension have separate
 independent source reviews in this directory. They remain uncompiled research;
 no compiler acceptance or blueprint-status change is implied.
+
+## Original derivative extension (still uncompiled)
+
+Three further candidate files derive the complete first-jet covariance and the
+state derivative of each literal original relative section:
+
+| File | Role |
+| --- | --- |
+| `NativeSelectedContinuationReadoutGeometricJet.lean` | Same native solution, full fibre germs, and the four-term first-jet identity; reuses the existing geometric theorem only at the evaluated source point |
+| `NativeSelectedContinuationRelativeStateDerivative.lean` | Derives the uncut completed formula at every original regional state and proves the exact constant-offset identity before identifying the genuine off-centre state derivative |
+| `NativeSelectedContinuationReadoutDerivativeConjugacy.lean` | Exact conjugacy through the frozen actual completed equivalences and surjectivity equivalence for the two original derivatives |
+
+The original reference parameter and current parameter remain distinct. In
+particular, the candidate proves
+
+\[
+C.\mathrm{sectionMap}(b,a)=C.\mathrm{sectionMap}(0,a)+S_C^a(b)
+\]
+
+throughout the original open region. It does not assume the actual constant
+`C.sectionMap (0,a)` vanishes. Existing native centre and exact-tail lemmas
+supply the normalization and all-displacement freezing; no new zero or freezing
+premise is added. The full derivative retains the principal-coefficient
+derivative term at the displaced state, and the coordinate change retains
+both source-direction product-rule terms.
+
+The proposed conjugacy compares two charts of the same whole native solution
+at one actual family parameter and the original weight. It preserves both
+original boundary planes and uses the actual end jets of that represented
+solution. It does not turn a preglue into a native solution or replace regional
+collar agreement with whole-map equality.
+
+`first-jet-author-review.md` explains the proof and every premise;
+`first-jet-source-manifest.json` is a clearly derived public source manifest.
+The three new files are frozen for independent source review. No compiler has
+run on them, no production or blueprint status changes, and no acceptance
+claim follow from this research checkpoint.
