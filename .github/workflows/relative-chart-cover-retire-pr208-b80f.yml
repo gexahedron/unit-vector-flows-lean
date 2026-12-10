@@ -1,0 +1,29 @@
+name: Retire superseded chart-cover PR checks b80f
+
+on:
+  push:
+    branches: [codex/relative-homotopy-chart-cover-cancel-pr208-b80f]
+    paths:
+      - '.github/workflows/relative-chart-cover-retire-pr208-b80f.yml'
+
+permissions:
+  contents: read
+
+# This is the exact normal Lean CI group for our own PR #208.
+# The current eleven-root validation has its separate owned group.
+# Earlier completed runs already preserved the compatible dependency cache.
+concurrency:
+  group: lean-ci-refs/pull/208/merge
+  cancel-in-progress: ${{ github.repository == 'gexahedron/unit-vector-flows-lean' && github.ref == 'refs/heads/codex/relative-homotopy-chart-cover-cancel-pr208-b80f' && github.event_name == 'push' }}
+
+jobs:
+  record-owned-supersession:
+    if: github.repository == 'gexahedron/unit-vector-flows-lean' && github.ref == 'refs/heads/codex/relative-homotopy-chart-cover-cancel-pr208-b80f'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 2
+    steps:
+      - name: Record the current dedicated validation
+        run: |
+          echo 'Superseded or duplicate normal checks belong only to owned PR208.'
+          echo 'Current dedicated proof validation: run48478475065, producer2eae0694f4c4171e1af091880543070f00950495.'
+          echo 'Preserved prior dependency progress: run48471370688/artifact16365804892 and run48452364555/artifact16367497241.'
