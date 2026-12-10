@@ -6,7 +6,7 @@ The baseline copies the exact finite feature/jet shapes and the existing canonic
 
 Both successful commands returned exit code zero with `warningAsError=true`; their complete logs contain only the requested instance printouts. The production files' heartbeat limits, hypotheses, maps, norms and public theorem statements are unchanged. The supplementary process cap of 2200 MiB does not alter the hosted gate.
 
-**Unresolved at this checkpoint:** the original `P.zeroth` module-inference failure in the actual imported production context has not been reproduced or proved fixed by these reduced examples. Its definitive check remains the exact hosted 43-root incremental and fresh gate. The complete negative production evidence is independently retained under `validation43-first-failure/`.
+**Unresolved at this checkpoint:** the original `P.zeroth` module-inference failure in the actual imported production context has not been reproduced or proved fixed by these reduced examples. Its definitive check remains the exact hosted 43-root incremental and fresh gate. The complete negative production evidence is independently retained at commit `245b6fe4f7a9ea7b7481c59afe0968c12328744c`. Its raw target repeatedly names the imported `CompactReadoutJet._proof_1` auxiliary; the reduced example defines its own finite type and does not certify that imported context.
 
 ## Reproduction and limits
 
