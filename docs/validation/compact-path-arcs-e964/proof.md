@@ -24,13 +24,13 @@ The internal reflexive case `ArcJoinedIn` includes equal endpoints only as a deg
 
 This proof constructs an arc; it does not assume an injective extraction, classify one-manifolds, or assert equality with the full old image. It supplies neither a continuous old-time readback nor properness, exact cofinal tails, a physical gluing inverse, or a native collar. Those remain the separate existing actions.
 
-No Floer or project theorem is imported by the three implementations; all reduction inputs are pinned mathlib results. The actual native local-real format has a checked-source adapter in the same contribution, so no additional conversion action is introduced.
+Outside these three new implementation modules, all imported mathematical results come from pinned mathlib. No Floer implementation or one-manifold classification theorem is used. The actual native local-real format has a checked-source adapter in the same contribution, so no additional conversion action is introduced.
 
 No manuscript correction is indicated for this action. Its original statement, assumptions and dependency list are preserved.
 
 ## Verification boundary
 
-The first Basic and Local drafts passed direct strict local diagnostics. The final exact sources, native-format adapter and exhaustive audit must pass the unchanged standard Lean CI fresh-root gate before blueprint publication.
+All three final implementation modules, including the native-format adapter, and the exhaustive actual-origin audit passed direct strict local diagnostics with Lean 4.36.0 and warnings treated as errors. These diagnostics are preserved separately. The same final sources must pass the unchanged standard Lean CI fresh-root gate before blueprint publication.
 
 The audit checks three actual implementation origins, all private/generated declarations, 16 required exported heads (14 kernel theorems and two definitions), both expanded contract definitions, and recursive axiom dependencies restricted to `propext`, `Classical.choice`, and `Quot.sound`. Complete elaborated types are emitted for independent original-contract review. The one-action manifest includes every implementation and audit root.
 
