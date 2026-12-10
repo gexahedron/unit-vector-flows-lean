@@ -1,6 +1,18 @@
 # Current compact research checkpoint
 
-The effective inventory is [source-inventory-revision9.json](source-inventory-revision9.json),
+The isolated revision3 diagnostic is run `48463908617` at source
+`63c1cc1882e06dd64e0ed695a8526b888dc01300`; its latest observed status is
+`completed`, with no complete research acceptance implied.
+Both the source repair and exact helper delta have independent review.
+
+The original seventeen-family extraction succeeded in run `48464499389`.
+Its read-only helper has two independent source/design reviews. Verification of
+the produced subset and the full thirteen-origin consumer dependency closure
+remain separate requirements. The older nine-source frozen inventory is
+historical; current revisions are stated explicitly in the latest inventory.
+
+
+The effective inventory is [source-inventory-revision10.json](source-inventory-revision10.json),
 containing 32 implementation drafts. The accepted moving eleven-root contribution
 has merged at `d053b6bc5f4c52ee5e78bf4da752a9b1a8f34231`; these research
 sources have not received complete compiler/audit acceptance.
