@@ -1,0 +1,59 @@
+name: Cylindrical energy failed packet receiver (f3f9)
+
+# Prepared on astra/energy-failure-source-f3f9; activation is a separate decision.
+"on":
+  push:
+    branches: [astra/energy-failure-receive-f3f9]
+    paths:
+      - '.github/workflows/cylindrical-continuation-energy-failure-receiver-f3f9.yml'
+      - 'docs/validation/cylindrical-continuation-energy-f3f9/receive_failed_evidence.py'
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: cylindrical-energy-failure-receiver-f3f9-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  receive-failed-packet:
+    if: github.repository == 'gexahedron/unit-vector-flows-lean'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      PYTHONUNBUFFERED: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+      RECEIVER_SOURCE_SHA256: d253253f19ef6194f171b2f97773885570d99da4e0e7c7179a68a56b9dd7d4c9
+    steps:
+      - name: Check out exact failure receiver and producer workflow
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/workflows/cylindrical-continuation-energy-failure-receiver-f3f9.yml
+            /.github/workflows/cylindrical-continuation-energy-f3f9.yml
+            /docs/validation/cylindrical-continuation-energy-f3f9/receive_failed_evidence.py
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Authenticate failure and emit complete lossless archival frames
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 docs/validation/cylindrical-continuation-energy-f3f9/receive_failed_evidence.py
+      - name: Retain original failed packet and full diagnostic capsule
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cylindrical-energy-failed-packet-f3f9-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            .energy-failure-receiver-f3f9/original.zip
+            .energy-failure-receiver-f3f9/provider/
+            .energy-failure-receiver-f3f9/capsule.json
+          include-hidden-files: true
+          compression-level: 6
+          retention-days: 30
+          if-no-files-found: error
