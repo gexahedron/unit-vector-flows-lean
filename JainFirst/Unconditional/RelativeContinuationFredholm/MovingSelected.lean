@@ -11,7 +11,7 @@ moving relative section, with no supplied Fredholm or end-jet premise. -/
 
 @[expose] public noncomputable section
 
-open Function Manifold MeasureTheory Set TauCeti
+open Function Manifold MeasureTheory Metric Set TauCeti
 open scoped BoundedContinuousFunction ContDiff ENNReal Manifold Topology
 
 namespace JainFirst.Unconditional.RelativeContinuationFredholm

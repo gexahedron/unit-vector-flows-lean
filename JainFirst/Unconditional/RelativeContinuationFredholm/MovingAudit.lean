@@ -28,6 +28,8 @@ public import JainFirst.Unconditional.RelativeContinuationFredholm.MovingProduct
 import all JainFirst.Unconditional.RelativeContinuationFredholm.MovingProduction
 public import JainFirst.Unconditional.RelativeContinuationFredholm.MovingSelected
 import all JainFirst.Unconditional.RelativeContinuationFredholm.MovingSelected
+public import JainFirst.Unconditional.RelativeContinuationFredholm.MovingAttachment
+import all JainFirst.Unconditional.RelativeContinuationFredholm.MovingAttachment
 import Lean
 
 /-! Exhaustive actual-origin audit of the relative section's signed-end
@@ -94,9 +96,14 @@ run_cmd do
       (`JainFirst.Unconditional.RelativeContinuationFredholm.exists_actualRelativeMovingSection_fredholm, "theorem")]),
     (`JainFirst.Unconditional.RelativeContinuationFredholm.MovingSelected, #[
       (`JainFirst.Unconditional.RelativeContinuationFredholm.RetainedMovingFredholmSectionAt, "definition"),
-      (`JainFirst.Unconditional.RelativeContinuationFredholm.exists_retainedMovingRelativeSection_fredholm, "theorem")])]
-  unless scopes.size == 14 do
-    throwError "Moving section must audit exactly 14 implementation origins"
+      (`JainFirst.Unconditional.RelativeContinuationFredholm.exists_retainedMovingRelativeSection_fredholm, "theorem")]),
+    (`JainFirst.Unconditional.RelativeContinuationFredholm.MovingAttachment, #[
+      (`JainFirst.Unconditional.RelativeContinuationFredholm.RetainedMovingNativeSectionFor, "definition"),
+      (`JainFirst.Unconditional.RelativeContinuationFredholm.RetainedMovingNativeFredholmSectionAt, "definition"),
+      (`JainFirst.Unconditional.RelativeContinuationFredholm.exists_retainedMovingNativeSection_fredholm, "theorem"),
+      (`JainFirst.Unconditional.RelativeContinuationFredholm.retainedMovingNativeSection_of_fredholmConstruction, "theorem")])]
+  unless scopes.size == 15 do
+    throwError "Moving section must audit exactly 15 implementation origins"
   let kindOf : ConstantInfo → String := fun info ↦
     match info with
     | .axiomInfo _ => "axiom"
@@ -177,8 +184,8 @@ run_cmd do
       ("private", toJson originPrivate),
       ("required_public", toJson required.size)]
     logInfo m!"RELATIVE_MOVING_SECTION_ORIGIN {originSummary.compress}"
-  unless checkedPublic.size == 25 do
-    throwError "Moving section must audit exactly 25 required public heads"
+  unless checkedPublic.size == 29 do
+    throwError "Moving section must audit exactly 29 required public heads"
   let summary := Json.mkObj [
     ("origins", toJson checkedOwners.size),
     ("declarations", toJson declarationCount),
