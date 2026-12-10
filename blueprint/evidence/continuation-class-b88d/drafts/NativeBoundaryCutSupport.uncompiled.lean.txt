@@ -78,6 +78,58 @@ theorem native_upper_cut_support_radius_le {s a R : ℝ} {z : ℂ}
   · simpa only [Complex.add_re,Complex.ofReal_re,Complex.I_re,add_zero] using hRe
   · simpa only [Complex.add_im,Complex.ofReal_im,Complex.I_im,zero_add] using hIm
 
+/-- A physical lower-edge ball fits inside the full native closed
+rectangle. This is the containment needed to absorb child cuts into a
+larger parent cut while retaining the original square clamp. -/
+theorem native_lower_ball_mem_cut {s a R : ℝ} {z : ℂ}
+    (hCut : a*R ∈ Icc (0:ℝ) 1) (hz : z.im ∈ Icc (0:ℝ) 1)
+    (hBall : dist z (s:ℂ) ≤ a*R) :
+    (stripParameter z.re,chordParameter z.im) ∈
+      Icc (stripParameter (s-a*R)) (stripParameter (s+a*R)) ×ˢ
+        Iic (chordParameter (a*R)) := by
+  have hNorm : ‖z-(s:ℂ)‖ ≤ a*R := by simpa only [dist_eq_norm] using hBall
+  have hRe : |z.re-s| ≤ a*R := by
+    simpa only [Complex.sub_re,Complex.ofReal_re] using
+      (Complex.abs_re_le_norm (z-(s:ℂ))).trans hNorm
+  have hIm : |z.im| ≤ a*R := by
+    simpa only [Complex.sub_im,Complex.ofReal_im,sub_zero] using
+      (Complex.abs_im_le_norm (z-(s:ℂ))).trans hNorm
+  refine ⟨⟨ContinuationBreakingPreglue.stripParameter_strictMono.monotone ?_,
+    ContinuationBreakingPreglue.stripParameter_strictMono.monotone ?_⟩,?_⟩
+  · linarith only [(abs_le.1 hRe).1]
+  · linarith only [(abs_le.1 hRe).2]
+  · change (chordParameter z.im).val ≤ (chordParameter (a*R)).val
+    rw [congrArg Subtype.val (projIcc_of_mem zero_le_one hz),
+      congrArg Subtype.val (projIcc_of_mem zero_le_one hCut)]
+    exact (le_abs_self _).trans hIm
+
+/-- The corresponding physical upper-edge ball lies in the entire
+upper rectangle, with its literal centre and reversed vertical cut. -/
+theorem native_upper_ball_mem_cut {s a R : ℝ} {z : ℂ}
+    (hCut : a*R ∈ Icc (0:ℝ) 1) (hz : z.im ∈ Icc (0:ℝ) 1)
+    (hBall : dist z ((s:ℂ)+Complex.I) ≤ a*R) :
+    (stripParameter z.re,chordParameter z.im) ∈
+      Icc (stripParameter (s-a*R)) (stripParameter (s+a*R)) ×ˢ
+        Ici (chordParameter (1-a*R)) := by
+  have hNorm : ‖z-((s:ℂ)+Complex.I)‖ ≤ a*R := by
+    simpa only [dist_eq_norm] using hBall
+  have hRe : |z.re-s| ≤ a*R := by
+    simpa only [Complex.sub_re,Complex.add_re,Complex.ofReal_re,Complex.I_re,add_zero] using
+      (Complex.abs_re_le_norm (z-((s:ℂ)+Complex.I))).trans hNorm
+  have hIm : |z.im-1| ≤ a*R := by
+    simpa only [Complex.sub_im,Complex.add_im,Complex.ofReal_im,Complex.I_im,zero_add] using
+      (Complex.abs_im_le_norm (z-((s:ℂ)+Complex.I))).trans hNorm
+  have hUpper : 1-a*R ∈ Icc (0:ℝ) 1 :=
+    ⟨by linarith only [hCut.2],by linarith only [hCut.1]⟩
+  refine ⟨⟨ContinuationBreakingPreglue.stripParameter_strictMono.monotone ?_,
+    ContinuationBreakingPreglue.stripParameter_strictMono.monotone ?_⟩,?_⟩
+  · linarith only [(abs_le.1 hRe).1]
+  · linarith only [(abs_le.1 hRe).2]
+  · change (chordParameter (1-a*R)).val ≤ (chordParameter z.im).val
+    rw [congrArg Subtype.val (projIcc_of_mem zero_le_one hUpper),
+      congrArg Subtype.val (projIcc_of_mem zero_le_one hz)]
+    linarith only [(abs_le.1 hIm).1]
+
 end JainFirst.Unconditional.ContinuationLevelClass
 
 /-- info: 'JainFirst.Unconditional.ContinuationLevelClass.native_lower_cut_support_radius_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
@@ -87,3 +139,11 @@ end JainFirst.Unconditional.ContinuationLevelClass
 /-- info: 'JainFirst.Unconditional.ContinuationLevelClass.native_upper_cut_support_radius_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms JainFirst.Unconditional.ContinuationLevelClass.native_upper_cut_support_radius_le
+
+/-- info: 'JainFirst.Unconditional.ContinuationLevelClass.native_lower_ball_mem_cut' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms JainFirst.Unconditional.ContinuationLevelClass.native_lower_ball_mem_cut
+
+/-- info: 'JainFirst.Unconditional.ContinuationLevelClass.native_upper_ball_mem_cut' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms JainFirst.Unconditional.ContinuationLevelClass.native_upper_ball_mem_cut
