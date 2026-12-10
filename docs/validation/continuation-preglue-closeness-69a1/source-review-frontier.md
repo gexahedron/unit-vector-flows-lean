@@ -121,15 +121,38 @@ The original action's four prerequisites have the following roles:
 | `continuation-maps--index-one-broken-convergence` | The signed original center sequence, original closed-strip smooth readings, and original energy sum. The two `OriginalConvergence` adapters consume the existing signed convergence predicates and retain their witnesses once. |
 | `continuation-analysis--end-jets` | The original endpoint regularity is already part of the upstream original solution/chart development. This proof introduces no additional quantitative end-jet or uniform tail premise; its full-map endpoint limits follow from the supplied compactified strip maps and complete endpoint faces. |
 
+Correction after inspecting the current `blueprint/build.py` schema:
+`validate_action_inputs` requires every direct prerequisite to be proved
+before an action can have status `proved`. It requires a conditional action
+to name its unfinished direct inputs explicitly. The earlier recommendation
+to mark this action proved while its original inputs remain open was wrong
+for this schema.
+
 After the separate required executable and original-artifact checks succeed,
-the exact closeness action can be marked proved even if phase normalization
-and index-one broken convergence remain open. The original closeness
-statement already starts with a converging sequence and the necks supplied
-by normalization. Those are its intrinsic antecedents, not a new conditional
-substitute for its missing conclusion. This status would certify the complete
-whole-square comparison under those original antecedents; it would not
-certify the still-open existence or construction of those inputs, nor the
-full Jain proof. No status mutation was performed by this review.
+the correct status is **Conditional** while phase normalization and index-one
+broken convergence remain unfinished. The original statement and all four
+original prerequisite edges must remain unchanged. The two `conditionalOn`
+entries should identify these original constructions, with their actual
+mathematical outputs and witness linkage, rather than inventing a new
+confinement or comparison premise.
+
+The broken-convergence input must supply the actual convergent sequence or
+subsequence, its same central component and autonomous representative, full
+matching and outer chords, signed escaping centers, both original smooth
+readings and the original physical-energy sum. Phase normalization must use
+that exact convergence packet and unchanged representative, retain its fixed
+physical phase, and supply the actual `R_n → ∞` with `R_n - |a_n| → 0` and
+the original phase-vanishing output. The present theorem uses the same
+`R_n`, chart and preglue; its metric conclusion does not need to use phase
+vanishing. The `OriginalConvergence` adapters unpack the convergence witness
+once and never infer convergence to a different fixed representative from
+quotient equality alone.
+
+The complete whole-square implication under those original antecedents has
+therefore been supplied at source level, but its application in the chosen
+full proof still awaits those original input constructions and executable
+acceptance. This is not a claim that the full Jain proof is unconditional.
+No node status or prerequisite was changed by this review.
 
 ## Bounded read-only consumer-fit check
 

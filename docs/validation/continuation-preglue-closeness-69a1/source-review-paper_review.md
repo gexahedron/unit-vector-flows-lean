@@ -276,3 +276,38 @@ declaration coverage and standard-axiom closure, and independently review
 the recovered producer evidence and cache provenance. Re-review source
 changes after the hashes recorded above. A successful raw-evidence
 collector is transport evidence only and does not discharge these gates.
+
+## Application status under the unchanged blueprint rules
+
+The compiled implication, after the remaining evidence review succeeds,
+supports **Conditional** for the original action while its two original
+construction inputs remain unfinished. It does not support Formalized
+under the current `validate_action_inputs` rule: a Formalized action must
+have every recorded direct input Formalized. This status qualification
+does not narrow or replace the original statement, drop any of its four
+incoming dependencies, or change the mathematical hypotheses reviewed
+above.
+
+The precise outstanding application inputs are:
+
+- `continuation-maps--breaking-phase-normalization`: supply the exact
+  retained neck sequence `R`, tending to positive infinity and satisfying
+  `R n - |a n| → 0`, for the same endpoint centres `a` and unchanged
+  autonomous representative `u`. The selected physical phase and its
+  normalization are retained; this contribution does not construct a new
+  phase, choose different necks, or translate the central component.
+- `continuation-maps--index-one-broken-convergence`: supply the original
+  strip-level convergence of the same sequence to the same central and
+  autonomous components, including signed divergence of `a`, both
+  `SmoothReading` statements, and convergence of the original total
+  energies to `centre.energy + u.energy`. This contribution derives
+  vanishing residual-window mass and full-square closeness from those
+  data; it does not prove that convergence producer.
+
+The other original direct inputs, the retained breaking preglue and the
+actual continuation end jets, remain Formalized. All four dependencies,
+the original action statement, and the same selected witnesses must be
+preserved. If independently accepted peer work completes either pending
+input, the eventual `conditionalOn` list must be rechecked against that
+actual graph state. Until the full compiler and evidence gates pass, the
+action remains Open.
