@@ -1,0 +1,38 @@
+/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/proof/JainFirst/Pairwise/NativeRelativeContinuationSectionMovingReferenceSelected.lean:211:67: error: unsolved goals
+V E : Type
+inst✝³ : Fintype V
+inst✝² : Fintype E
+inst✝¹ : DecidableEq E
+G : Graph V E
+φ : (v : V) → Fin 3 ≃ G.Incident v
+edge : E
+R : ℝ
+hR : 0 < R
+inst✝ : Fact (R < 1 / 8)
+a : Dart E → Vec3
+U : Set (Dart E → ↑UnitSphere)
+Q : EndFamily ⋯ Up ⋯ a U
+hQ : EndMembers G φ edge ⋯ Up ⋯ hR a U Q
+W : NativeCylindricalTestWindow hR
+s : Finset E
+p b : ↥Λ
+forward : Bool
+Kplus : Family G φ edge ⋯ Up ⋯ hR WB s a Datum forward
+Kminus : Family G φ edge ⋯ Up ⋯ hR WB s a Datum !forward
+bplus bminus : ↥Λ
+p₀ : ℝ × ↥Λ × ↥Λ
+input output :
+  HamiltonianChord Datum (NativeCylindricalSelectedComparison.movingLowerTrack G edge ⋯ Up ⋯ WB a forward chordStart)
+    (upperBrane edge hR s).support
+u :
+  ContinuationStrip (translatedData Kplus.family Kminus.family bplus bminus p₀.1 p₀.2)
+    (lowerTrack G edge ⋯ Up ⋯ WB a forward p₀.1) (fun x => (upperBrane edge hR s).support) ↑input ↑output
+δ : ℝ
+hδ : 0 ≤ δ
+outgoing : EdgeMemberSpectralRateWeight hQ W s ⋯ δ
+incoming : EdgeMemberSpectralRateWeight hQ W s ⋯ δ
+c : ChordInterval
+hprofile : profile WB forward 0 chordStart = profile WB forward 0 c
+⊢ cobordismFixedBoundaryLower (profile WB forward 0 c)
+      (compactSupport edge (chordFinalLower (originalHeightData ⋯ Up ⋯ a (∅, false)) G.vertexConstraint)) =
+    cobordismFixedBoundaryLower (profile WB forward 0 c) (compactSupport edge (originalMovedLower G ⋯ Up ⋯ a))

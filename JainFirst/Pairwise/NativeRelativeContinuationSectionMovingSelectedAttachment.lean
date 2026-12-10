@@ -97,15 +97,24 @@ local notation "P₀" => originalHeightData hRef Up hUp a (∅, false)
 local notation "K₀" => compactSupport edge (originalMovedLower G hRef Up hUp a)
 
 variable {forward : Bool}
-  (Kplus : Family G φ edge hRef Up hUp hR WB s a Datum forward)
-  (Kminus : Family G φ edge hRef Up hUp hR WB s a Datum (!forward))
-  (bplus bminus : Λ) (p₀ : Parameter)
-  {input output : HamiltonianChord Datum
-    (NativeCylindricalSelectedComparison.movingLowerTrack G edge hRef Up hUp WB a forward chordStart)
+  (Kplus : Family G φ edge (Native.Slice.Block.productStructure_compatible (Dart E))
+    (manuscriptUpper hR edge) (manuscriptUpper_compatible hR edge) hR
+    (NativeCylindricalAdmissible.bufferedWindow W) s a (retainedData hQ W p s b) forward)
+  (Kminus : Family G φ edge (Native.Slice.Block.productStructure_compatible (Dart E))
+    (manuscriptUpper hR edge) (manuscriptUpper_compatible hR edge) hR
+    (NativeCylindricalAdmissible.bufferedWindow W) s a (retainedData hQ W p s b) (!forward))
+  (bplus bminus : HilbertParameters) (p₀ : ℝ × (HilbertParameters × HilbertParameters))
+  {input output : HamiltonianChord (retainedData hQ W p s b)
+    (NativeCylindricalSelectedComparison.movingLowerTrack G edge
+      (Native.Slice.Block.productStructure_compatible (Dart E))
+      (manuscriptUpper hR edge) (manuscriptUpper_compatible hR edge)
+      (NativeCylindricalAdmissible.bufferedWindow W) a forward chordStart)
     (upperBrane edge hR s).support}
   (u : ContinuationStrip
     (translatedData Kplus.family Kminus.family bplus bminus p₀.1 p₀.2)
-    (lowerTrack G edge hRef Up hUp WB a forward p₀.1)
+    (lowerTrack G edge (Native.Slice.Block.productStructure_compatible (Dart E))
+      (manuscriptUpper hR edge) (manuscriptUpper_compatible hR edge)
+      (NativeCylindricalAdmissible.bufferedWindow W) a forward p₀.1)
     (fun _ ↦ (upperBrane edge hR s).support) input.val output.val)
 
 /-- The native section statement for the same selected moving relative
@@ -117,7 +126,12 @@ def RetainedMovingNativeSectionAt (δ : ℝ) : Prop :=
     (Ψ : StripW1p δ C.planes 4 × Parameter → TargetLp)
     (L : StripW1p δ C.planes 4 →L[ℝ] TargetLp)
     (Bparam : Parameter →L[ℝ] TargetLp),
-    ContDiffOn ℝ ∞ Ψ (C.tube.region ×ˢ (univ : Set Parameter)) ∧
+    @ContDiffOn ℝ _ (StripW1p δ C.planes 4 × Parameter) _
+      (by
+        letI : NormedSpace ℝ (StripW1p δ C.planes 4) :=
+          Submodule.normedSpace (𝕜 := ℝ) (R := ℝ) (StripW1p δ C.planes 4)
+        exact Prod.normedSpace) TargetLp _ _ (∞ : ℕ∞ω)
+      Ψ (C.tube.region ×ˢ (univ : Set Parameter)) ∧
     Ψ (0, p₀) = 0 ∧
     HasFDerivAt (fun b ↦ Ψ (b, p₀)) L 0 ∧
     HasFDerivAt Ψ (L.coprod Bparam) (0, p₀) ∧

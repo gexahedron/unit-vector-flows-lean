@@ -195,3 +195,31 @@ Run `48443628469`, proof `d92320757dc7317e5f3483ca6895909ea7214820`, reached ten
 The only implementation change expands the first `ContDiffOn` application to supply its existing normed-space dictionary explicitly. It binds the same weighted submodule through `Submodule.normedSpace`, then uses `Prod.normedSpace` on the original state-times-parameter domain. This is the exact construction already used by the compiled `moving_section_realizes` supplier, specialized to the retained C. It introduces no new norm, scalar action, analytic premise, parameter restriction or reference choice. The proof body, imports, other conjuncts and local instance declarations are byte unchanged. The elaborated declaration still requires a fresh compiler result.
 
 The revision-4 Attachment snapshot and the complete eleven-entry round-nine source review preserve every earlier snapshot. All other implementation roots, the contribution manifest, common controller, exhaustive origin audit, fifty required heads, thirteen expanded bodies and recursive axiom allowlist remain unchanged. The actual audit must include all declarations originating from these modules, including private instances. The original action remains Open with all three prerequisite links and the blueprint layout unchanged.
+
+## Round ten: selected-family elaboration repair and new compiler frontier
+
+The first fresh selected-family invocation at source
+`cdce14e4c799e9612f29cf095e6f989f68a40e2d` reached a captured family-binder
+elaboration failure. Ten other implementation roots passed, including the
+joint-section Attachment. The exhaustive actual-origin audit was blocked.
+
+The only active source change expands the selected family binder block
+literally and supplies the same canonical restricted/product smoothness
+dictionary as the passing supplier. The exact two-span diff has independent
+source review in `selected-attachment-round10-independent-source-review.json`.
+The actual failure was binder/placeholder inference, not an observed missing
+NormedSpace error. No public mathematical premise, original family, endpoint,
+weight, residual, state, reference, chart, frame or completion is replaced.
+All proof bodies, imports, options and existing private instances are unchanged.
+
+The complete current eleven-source binding is `round-10-source-review.json`.
+The unchanged exhaustive audit still must run on these exact revised sources;
+this checkpoint claims neither complete contribution acceptance nor closure
+of the original action. The three original blueprint prerequisites and action
+status Open remain unchanged.
+
+The earlier run-seven/eight archive additions have independent original-record
+reconciliation. New run-nine and compact diagnostic raw logs and author-side
+reconciliation are also preserved; their complete archive publication and
+independent executable evidence review remain separate. The compact source
+revision is research-only and is not added to the active eleven-root manifest.

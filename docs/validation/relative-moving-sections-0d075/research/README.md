@@ -1,3 +1,27 @@
+# Current research checkpoint
+
+The current effective source inventory is `source-inventory-revision6.json`.
+There are twenty-four effective research modules. In hosted run 48449911444,
+FixedZero and CompactReferenceRetain passed fresh strict compilation.
+CompactConstruction failed at three captured type-name binders; its reviewed
+literal-type expansion is preserved as revision 2 and published at diagnostic
+source `a6bf71ba55f4a422153edef8cabe6e7eb7adb966`, helper
+`92476475f3125ee407780a1b3e9bf279244feb2a`. Its rerun result is pending.
+
+The repaired Homeomorph run `48448988207` completed successfully. Its full job
+log reports a fresh strict invocation with stable inputs and exit zero. Exact
+provider, import and output reconciliation remains pending; this is not an
+exhaustive-origin or action acceptance result.
+
+The earlier nine-module frozen inventory and all original sources remain
+unchanged historical evidence. No research module has completed exhaustive
+actual-origin acceptance here. The original parameter-sections action remains
+Open. The same-S normalization and common-radius source plan is now preserved
+in `same-s-normalization-common-radius-source-plan.json`; its remaining
+geometric transport and exact-L attachments are not claimed as proved.
+
+The remaining text records earlier checkpoints and their then-current status.
+
 # Further native-atlas adapters
 
 Twenty-four effective research modules have reviewable source in this directory.
