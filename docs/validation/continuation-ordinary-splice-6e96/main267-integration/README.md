@@ -1,0 +1,9 @@
+# Integrating the accepted ordinary-splice package
+
+The ordinary transition-window estimates are now available on the current main source base. The six implementation modules retain the original ordinary section, original weight, literal physical preglue and one initially chosen recovery map. They bound the actual ambient difference, recovered coordinate first jet and finite coefficient drift on the two fixed width-one splice windows. These are constituent estimates for `continuation-maps--breaking-sliced-inverse`; the full action remains Open.
+
+The seven-root source is byte-identical to proof `0e2d5a7acaa1681f7e9e7fce921d92664c780691`, accepted after hosted run `48612366830/1` and independent contract/evidence review. The complete original ZIP, every original member and the full original job are durably preserved in the adjacent `accepted-run-48612366830-attempt1` directory, with lossless reconstruction helpers and the unchanged independent acceptance report.
+
+The independent integration review traversed the complete import closure: all 3,129 project parents match main `26720ddbff1c713fca17d8acbcf3a3062cc92008`. The three compiler controllers and locked Lean/Lake package pins match. Main's newer default workflow, AGENTS instructions, blueprint, UI and all peer source changes remain intact. This integration adds the seven accepted owners, their exact contribution manifest, accepted evidence and these integration records; it does not rerun Lean or independently replay imported binaries.
+
+See `INTEGRATION.json` for immutable pins and `independent-source-closure-review.md` for the complete qualification. The successful source gate is historical and bound to its own exact orchestration. No growing-overlap, whole-half-strip, directional, phase or full-inverse conclusion is inferred from these width-one estimates.

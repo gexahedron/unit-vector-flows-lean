@@ -1,0 +1,72 @@
+module
+
+public import JainFirst.Unconditional.ContinuationBubbles.FrozenPayloadChartShapes
+import Mathlib.Tactic.Ring
+
+/-! Inverting an actual native chart on the original physical strip
+retains its literal half-plane or plane domain. -/
+
+@[expose] public noncomputable section
+
+open Complex Filter Function Manifold Metric Set TauCeti Topology
+open scoped ContDiff Manifold Topology
+
+namespace JainFirst.Unconditional.ContinuationBubbles
+
+open Floer StripCompactness StripPrism ContinuationRemovable StableExtraction
+
+set_option autoImplicit false
+set_option Elab.async false
+set_option backward.isDefEq.respectTransparency false
+
+/-- A physical strip point has a coordinate in the actual native
+parent domain. For boundary charts, the literal edge and inward signed
+scale supply the half-plane condition, including the full boundary. -/
+theorem NativePhysicalChartShape.eventually_inverse_strip_mem_domain
+    {c : ℕ → ℂ} {r : ℕ → ℝ} {S : Set ℂ}
+    (shape : NativePhysicalChartShape c r S)
+    (hNonzero : ∀ᶠ n in atTop,r n ≠ 0) :
+    ∀ᶠ n in atTop,∀ z : ℂ,Complex.equivRealProdCLM z ∈ Floer.closedStrip →
+      (z-c n)/(r n:ℂ) ∈ S := by
+  cases hEdge : shape.edge with
+  | none =>
+    have hDom : S = (univ : Set ℂ) := by
+      simpa only [hEdge,compactRootDomain] using shape.domain_eq
+    rw [hDom]
+    exact Eventually.of_forall fun _ _ _ ↦ mem_univ _
+  | some top =>
+    have hDom : S = boundaryHalfPlane := by
+      simpa only [hEdge,compactRootDomain] using shape.domain_eq
+    filter_upwards [hNonzero,shape.literalEdge top hEdge,shape.signedEdge top hEdge]
+      with n hn hLiteral hSign z hz
+    let q : ℂ := (z-c n)/(r n:ℂ)
+    have hc : (r n:ℂ) ≠ 0 := by exact_mod_cast hn
+    have hRecover : planeRescale (c n) (r n) q = z := by
+      simp only [q,planeRescale,Complex.real_smul]
+      rw [← mul_div_assoc,mul_div_cancel_left₀ _ hc]
+      ring
+    have hIm : z.im = (c n).im+r n*q.im := by
+      simpa only [planeRescale,Complex.add_im,Complex.smul_im,smul_eq_mul] using
+        (congrArg Complex.im hRecover).symm
+    change z.im ∈ Icc (0:ℝ) 1 at hz
+    rw [hDom]
+    change 0 ≤ q.im
+    cases top
+    · change (c n).im = 0 at hLiteral
+      change 0 < r n at hSign
+      by_contra hq
+      have hqNeg : q.im < 0 := lt_of_not_ge hq
+      have hProduct : r n*q.im < 0 := mul_neg_of_pos_of_neg hSign hqNeg
+      linarith only [hz.1,hIm,hLiteral,hProduct]
+    · change (c n).im = 1 at hLiteral
+      change r n < 0 at hSign
+      by_contra hq
+      have hqNeg : q.im < 0 := lt_of_not_ge hq
+      have hProduct : 0 < r n*q.im := mul_pos_of_neg_of_neg hSign hqNeg
+      linarith only [hz.2,hIm,hLiteral,hProduct]
+
+end JainFirst.Unconditional.ContinuationBubbles
+
+/-- info: 'JainFirst.Unconditional.ContinuationBubbles.NativePhysicalChartShape.eventually_inverse_strip_mem_domain' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms JainFirst.Unconditional.ContinuationBubbles.NativePhysicalChartShape.eventually_inverse_strip_mem_domain

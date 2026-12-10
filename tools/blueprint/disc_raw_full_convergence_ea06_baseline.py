@@ -20,7 +20,7 @@ import urllib.request
 
 REPOSITORY = "gexahedron/unit-vector-flows-lean"
 BRANCH = "refs/heads/codex/ea06-disc-render-baseline"
-BASELINE = "bb432d3457862762e582ec92ab25e11c44fbaaba"
+BASELINE = "80916e15e17f9cc73a478479c25a09e7954d1329"
 BUILDER_SHA = "1c63b6186cec1839127b77a60b1dcc733f2db9164975c8f35efab80e139e5c22"
 TARGET = "collar-coverage--disc-raw-full-convergence"
 TARGET_DIGEST = "193b0b0a3eedc72fdcaf1d5ef16a78ad71bb46889eb688ce009be4f6f59c12df"
@@ -272,9 +272,9 @@ def original_contract(repo):
     data = read_json(repo / "blueprint/milestones.json")
     nodes = {node["id"]: node for node in data["nodes"]}
     require(len(nodes) == len(data["nodes"]) == 688, "baseline node inventory changed")
-    require(sum(len(n["needs"]) for n in nodes.values()) == 1697, "baseline edges changed")
+    require(sum(len(n["needs"]) for n in nodes.values()) == 1696, "baseline edges changed")
     counts = dict(Counter(n["status"] for n in nodes.values()))
-    require(counts == {"proved": 605, "open": 79, "conditional": 4},
+    require(counts == {"proved": 606, "open": 78, "conditional": 4},
             "baseline status counts changed")
     target = nodes[TARGET]
     require(target["status"] == "open" and target["needs"] == NEEDS,
@@ -286,8 +286,8 @@ def original_contract(repo):
     require(set(audit["activeContracts"]) == set(nodes), "source audit action inventory changed")
     require(audit["activeContracts"][TARGET]["nodeSha256"] == TARGET_DIGEST,
             "raw source-review binding changed")
-    require(len(audit["sourceSha256"]) == 3339, "baseline source audit inventory changed")
-    return {"nodes": 688, "edges": 1697, "status_counts": counts,
+    require(len(audit["sourceSha256"]) == 3342, "baseline source audit inventory changed")
+    return {"nodes": 688, "edges": 1696, "status_counts": counts,
             "target": target, "target_source_review": audit["activeContracts"][TARGET],
             "source_audit_sources": len(audit["sourceSha256"]),
             "peer_compact_path_status": nodes["generic-topology--compact-path-arcs"]["status"]}
@@ -431,7 +431,7 @@ def build(args):
             "schema": "raw-disc-baseline-summary-v1", "acceptance": "none", "result": "pass",
             "mode": "baseline-only", "baseline_commit": BASELINE,
             "controller_commit": binding["commit"], "target_status": "open",
-            "counts": before_contract["status_counts"], "nodes": 688, "edges": 1697,
+            "counts": before_contract["status_counts"], "nodes": 688, "edges": 1696,
             "report_sha256": file_sha(output / "baseline-render-report.json"),
             "input_inventory_sha256": file_sha(output / "baseline-inputs.json"),
             "invocation_sha256": file_sha(output / "invocation.json"),

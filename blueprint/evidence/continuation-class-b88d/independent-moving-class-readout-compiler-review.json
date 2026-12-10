@@ -1,0 +1,50 @@
+{
+  "schema": "continuation-class-b88d-independent-compiler-delta-review-v1",
+  "reviewer": "build_environment",
+  "created_utc": "2026-12-10 13:02:24 UTC",
+  "source_path": "JainFirst/Unconditional/ContinuationLevelClass/MovingBubbleFreeClassReadout.lean",
+  "before_blob": "742473dd22e91edf8874ad0d7efe04cc161b9b4d",
+  "after_blob": "88c90085f78a86285f74f96e85fc0894983ec5f3",
+  "owner_receipt_blob": "bb1a049686a9bd669a512d1985ba1c5300d28664",
+  "diagnostic_source_commit": "c476fde6f145a6391cf7a0c48a2c9ebbf11cb671",
+  "diagnostic_run": 48548085484,
+  "diagnostic_job": 149157530811,
+  "primary_definition_sources": [
+    {
+      "path": "JainFirst/Unconditional/CylindricalEndData/Boundary/Structures.lean",
+      "git_blob": "4531aaad191ad25915782692c296d1a246cea6fd"
+    },
+    {
+      "path": "JainFirst/Unconditional/ContinuationChordMatching/Paper.lean",
+      "git_blob": "cebc23e555712acf98110e37a00c3aac8b18f2fb"
+    }
+  ],
+  "decision": "passes independent bounded source/contract review",
+  "exact_delta": {
+    "three_edits_only": true,
+    "namespace_open_added": "JainFirst.Unconditional.CylindricalEndData.Boundary",
+    "proof_term_notation_changes": [
+      [
+        "Low.Nonempty",
+        "(Low).Nonempty"
+      ],
+      [
+        "Uret.Nonempty",
+        "(Uret).Nonempty"
+      ]
+    ],
+    "guards_linter_settings_and_remaining_source_unchanged": true
+  },
+  "findings": [
+    "The complete before and after sources were fetched by Git blob and compared. Applying exactly the added namespace open and the two parenthesized field projections to the old source reproduces the new source byte for byte; the extra line break is only formatting of the open command.",
+    "Boundary/Structures.lean declares both manuscriptUpper and manuscriptUpper_compatible in the newly opened namespace. manuscriptUpper is precisely boundaryUpper of the actual nativeTraceEdgeEndDiffeomorph at the retained hR, Fact(R<1/8) and edge: product structure at false indices and its stated Hamiltonian pushforward at true indices. Its compatibility theorem uses that actual map's proved form preservation.",
+    "The existing ContinuationChordMatching/Paper.lean opens the same Boundary namespace and uses the same manuscriptUpper/manuscriptUpper_compatible parameters for EndFamily, EndMembers and its Up/hUp notations. The correction therefore resolves the intended existing manuscript structures used by the actual matching producer.",
+    "Parenthesizing Low and Uret makes the local term notation available to the Nonempty field projection. Both proof witnesses remain identical. The lower witness is the actual complete output chord evaluated at chordStart, mapped into movingCoefficientLower by hLow and o.property.1. The upper witness is that same chord at chordFinish with o.property.2.1.",
+    "The public theorem's written binders and conclusion, coefficient-view labels, retained family/data, original strip sequence, ordered matching S and C, selected clock S.subsequence∘τ, class sum, concentration hypotheses, confinement argument and subsequent theorem applications are unchanged. No new premise, chosen structure, replacement chord, map, or reindexing has been added."
+  ],
+  "limits": [
+    "The old source failed elaboration, so this is a comparison of the source contract and intended symbol resolution, not a claim that two already elaborated kernel types have been compared.",
+    "The corrected blob still needs the ordinary warning gate, fresh owned-root compilation, exhaustive actual-origin audit, and independent executable-evidence review.",
+    "This review does not modify the active source run or approve a final conservation/action-closure claim."
+  ]
+}

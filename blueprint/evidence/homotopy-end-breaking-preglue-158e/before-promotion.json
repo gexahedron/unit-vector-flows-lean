@@ -1,0 +1,274 @@
+{
+  "schema": "homotopy-end-preglue-before-158e49/v1",
+  "baseline": "2f85c29a094b0df8f9be089a619ea48edd1866dc",
+  "latestMain": "844de0b8beaa113bbe1dacbf871737da4f50b42b",
+  "mainInputGitBlobs": {
+    "README.md": "79ee3bfbf8d95166411006cfefc34146cef82819",
+    "blueprint/README.md": "fc93e746da2f9ae9e0b828ab9a55b6abced359ef",
+    "blueprint/milestones.json": "272a47b7619a9d46ab938063224e467739e09ecd",
+    "blueprint/atomic/catalogue.json": "cb07dac0c16a3312d4fd454baac5d49294a5f824",
+    "blueprint/atomic/decisions.json": "90b312dd9a17b7624ca3b7b1260da3323c7ddb51",
+    "blueprint/frozen.json": "32ce13384658bed334bf98a51cee5bc7f4958e5b",
+    "blueprint/frozen_layout.json": "e54e04bb50819f6ae695a488a267d529b23535b2",
+    "blueprint/frozen.lock.json": "8cc2770ebd8c98e88e33e23aa8cdf1dba4613034",
+    "blueprint/evidence/complete-source-audit.json": "94813b90402bdb67f85d96613fd84c7e1220e9b7",
+    "blueprint/build.py": "1bc256b7d383668c855748a0b674c34716f8972c",
+    "blueprint/template.html": "05c4f88d32d4d998d5fdb3999f6356c0a469ac79",
+    "blueprint/archive_template.html": "4240da13d82cbce55cb8130c51fefea396e031f0",
+    "blueprint/layout_areas.json": "9d2e6ad165a8bd39d9b8bc1c829f2a3b4c15efe9",
+    "blueprint/math-references.json": "19f75390f848e411be912749a281f301fbfbe9ff",
+    "blueprint/geometry.py": "1743da59c3ee8d1f7cca0f34c6d18810771dc53c",
+    "blueprint/route_layout.py": "b3997e36a3c4e10656ed6f58953592c6f0edb2f8",
+    "blueprint/arrow_geometry.py": "b195dac5188f8280a65e1e2632eabb3cb2f88904",
+    "AGENTS.md": "a8036760936e5fe6947bde3efeb742a02bde4b90",
+    "paper/v2_simplified_main/s2_flows_bridgeless_graphs.tex": "5914ee71509bf392a22b4234b8f89041d7514719",
+    "paper/v2_simplified_main/s2_flows_bridgeless_graphs.pdf": "31efbf61bebb6ae8661dd0b2e97253509ce65d07"
+  },
+  "action": "continuation-homotopies--end-breaking-preglue",
+  "node": {
+    "status": "open",
+    "legacyId": "continuation-homotopies",
+    "group": "Replacing one edge",
+    "paper": "s31",
+    "paperLabel": "§3.1",
+    "id": "continuation-homotopies--end-breaking-preglue",
+    "title": "Construct the end-breaking preglue",
+    "statement": "For every end-breaking configuration e = (v, w, τ₀) and every neck R ≥ R₀, construct the literal physical preglue U_{e,R}: the translate of v by R into the autonomous tail of H_{τ₀} at the attaching end, spliced with w through a chart centred on their common chord; it is smooth, has the outer complete chords of e as ends and satisfies the boundary conditions of H_{τ₀}.",
+    "needs": [
+      "continuation-analysis--parameter-fredholm",
+      "continuation-analysis--parameter-universal-onto",
+      "continuation-analysis--identity-face-regularity"
+    ],
+    "files": [
+      "JainFirst/StripGluingPreglue.lean",
+      "JainFirst/Pairwise/NativeRelativeContinuationMovingRelative.lean"
+    ],
+    "evidence": "Open. The family H_{τ,c} is the Open action continuation-analysis--parameter-data (held by another session); its published candidate is NativeRelativeContinuationMoving.translatedData (JainFirst/Pairwise/NativeRelativeContinuationMovingRelative.lean) with the track lowerTrack (JainFirst/Pairwise/NativeRelativeContinuationMovingTracks.lean). Available: the generic chart splice (chartPreglue_boundary, JainFirst/StripGluingPreglue.lean); the exact autonomous tails of the candidate (translatedData_exact_tails, JainFirst/Pairwise/NativeRelativeContinuationMovingRelative.lean). The reconciled direct deduction preserves every current same-data prerequisite and every surviving contract, including PR233's checked-application interfaces. See evidence/proof-reduction-abd9/reconciled-summary.md.",
+    "assumptions": "Finite graph G with incidence enumeration φ, the fixed edge and the trace radius ϱ ∈ (0, 1/8); every proper stage s (edge ∉ s, the base stage ∅ included — one statement covers all of them, the published objects being the same retainedData hQ W p s b at every such stage, so there is no separate base-stage child); the retained cylindrical witnesses of cylindrical-test-curves--all-strip-regularity (height a, end paths Q(p*), families F(p*, s), member selections) and the selected member A = A*_s = F(p*, s)(b*_s) with its complete chord carriers over both test curves; the two selected moving comparison members K₁ and K₂ at A of continuation-regularity (members of the two opposite comparison families of cylindrical-test-curves--selected-comparison-endpoints, occupying the left and right windows of the round trip); the relative homotopy family H_{τ,c} of continuation-analysis--parameter-data (τ ≥ 0 the neck, c the relative parameter; H_{0,c} = ofStripData A for every c, and for τ ≥ 1 the two windows carry K₁ and K₂ at their selected parameters shifted by relativeScale(τ)·c), with its round-trip lower track and the fixed upper brane; the retained continuation weight δ of continuation-analysis--common-weight. The one relative parameter c* of continuation-analysis--parameter-regularity is used throughout, H_τ = H_{τ,c*}; the round trip is the one based at the test curve whose complex is the triangular complex (the homotopy of continuation-homotopies). An end-breaking configuration e = (v, w, τ₀) consists of τ₀ ∈ (0, ∞), a native solution w of H_{τ₀} of fixed-τ index −1 at the weight δ — isolated in the parametric moduli, its state-plus-τ derivative being onto (continuation-analysis--parameter-regularity) and of index zero, hence invertible — and a nonstationary autonomous strip v of A of index one (one fixed representative of its translation class), attached at the output end or at the input end of w along their common complete chord of A; one statement covers both ends. The set of end-breaking configurations is finite (continuation-homotopies--homotopy-count-finiteness and the finite index-one translation quotients of A, end-blocks). The unknowns are the state and the homotopy parameter τ near τ₀ (τ is not fixed by the configuration); the translation of v is the neck R, normalized by one physical phase of v (a one-phase slice); w carries no phase. The preglue is not a solution. Nothing is reselected: no endpoint, chord path, member, comparison family, relative parameter, weight or coefficient. "
+  },
+  "activeContract": {
+    "nodeSha256": "84d9443deab43c2a4aa3168911edf0b8a81a9e6a5a9464ee57c62c3a5cf4940b",
+    "reviewBasis": [
+      "blueprintSplit025",
+      "blueprint/evidence/proof-reduction-abd9/ordinary-class-vertex-review.md",
+      "blueprint/evidence/proof-reduction-abd9/native-assembly-and-square-zero-review.md",
+      "blueprint/evidence/proof-reduction-abd9/vertex-and-base-specialization-review.md",
+      "blueprint/evidence/proof-reduction-abd9/continuation-reduction-review.md",
+      "blueprint/evidence/proof-reduction-abd9/continuation-compactification-review.md",
+      "blueprint/evidence/proof-reduction-abd9/independent-class-collar-review.md",
+      "blueprint/evidence/proof-reduction-abd9/external-reuse.md",
+      "blueprint/evidence/proof-reduction-abd9/continuation-second-pass-review.md",
+      "blueprint/evidence/proof-reduction-abd9/topology-second-pass-review.md",
+      "blueprint/evidence/proof-reduction-abd9/second-pass-independent-review.md",
+      "blueprint/evidence/proof-reduction-abd9/homotopy-finiteness-second-pass-review.md",
+      "blueprint/evidence/proof-reduction-abd9/parameter-selection-second-pass-review.md",
+      "blueprint/evidence/proof-reduction-abd9/second-pass-selection-and-homotopy-independent-review.md",
+      "blueprint/evidence/proof-reduction-abd9/reconciled-mathematical-review.md",
+      "blueprint/evidence/proof-reduction-abd9/additional-breaking-finiteness-review.md",
+      "blueprint/evidence/proof-reduction-abd9/additional-disc-uniqueness-review.md"
+    ],
+    "sourceChecks": [
+      {
+        "path": "JainFirst/Pairwise/NativeRelativeContinuationMovingRelative.lean",
+        "declaration": "translatedData",
+        "line": 89,
+        "materialHypotheses": "Definition (the form of the statement): the published candidate of the relative homotopy family H_{τ,c} of continuation-analysis--parameter-data — the round trip whose two windows carry the selected comparison members shifted by relativeScale(τ)·c.",
+        "role": "statement"
+      },
+      {
+        "path": "JainFirst/StripGluingPreglue.lean",
+        "declaration": "chartPreglue_boundary",
+        "line": 173,
+        "materialHypotheses": "An input: a chart splice keeps the boundary values on the boundary planes.",
+        "role": "statement"
+      }
+    ]
+  },
+  "decision": {
+    "action": "keep",
+    "reason": "Split from continuation-homotopies--weighted-boundary on 7 Dec 2026 (owner's order after the survey of all Open actions; statement review by GPT Astra 6, consult 025): one obligation that the record of continuation-homotopies--weighted-boundary bundled, recorded as its own Open action. Basis: analogy with strip-gluing--stage-preglue. Reviewed reduced proof route; see blueprint/evidence/proof-reduction-abd9/ordinary-class-vertex-review.md, blueprint/evidence/proof-reduction-abd9/native-assembly-and-square-zero-review.md, blueprint/evidence/proof-reduction-abd9/vertex-and-base-specialization-review.md, blueprint/evidence/proof-reduction-abd9/continuation-reduction-review.md, blueprint/evidence/proof-reduction-abd9/continuation-compactification-review.md, blueprint/evidence/proof-reduction-abd9/independent-class-collar-review.md, blueprint/evidence/proof-reduction-abd9/external-reuse.md, blueprint/evidence/proof-reduction-abd9/continuation-second-pass-review.md, blueprint/evidence/proof-reduction-abd9/topology-second-pass-review.md, blueprint/evidence/proof-reduction-abd9/second-pass-independent-review.md, blueprint/evidence/proof-reduction-abd9/homotopy-finiteness-second-pass-review.md, blueprint/evidence/proof-reduction-abd9/parameter-selection-second-pass-review.md, blueprint/evidence/proof-reduction-abd9/second-pass-selection-and-homotopy-independent-review.md, blueprint/evidence/proof-reduction-abd9/reconciled-mathematical-review.md, blueprint/evidence/proof-reduction-abd9/additional-breaking-finiteness-review.md, blueprint/evidence/proof-reduction-abd9/additional-disc-uniqueness-review.md."
+  },
+  "frozenNode": {
+    "id": "continuation-homotopies--end-breaking-preglue",
+    "title": "Construct the end-breaking preglue",
+    "group": "Replacing one edge",
+    "needs": [
+      "continuation-analysis--parameter-fredholm",
+      "continuation-analysis--parameter-universal-onto",
+      "continuation-analysis--identity-face-regularity"
+    ]
+  },
+  "removedEdgeObjects": [
+    {
+      "tag": "{http://www.w3.org/2000/svg}g",
+      "attributes": {
+        "id": "edge-920f-d4dba0af18f23ad39364",
+        "class": "edge",
+        "opacity": ".28",
+        "data-obstacle-routed": "true",
+        "data-arrow-geometry": "atlas-quadratic-v1",
+        "data-direction-separated": "true"
+      },
+      "text": null,
+      "tail": null,
+      "children": [
+        {
+          "tag": "{http://www.w3.org/2000/svg}title",
+          "attributes": {},
+          "text": "continuation-analysis--identity-face-regularity->continuation-homotopies--end-breaking-preglue",
+          "tail": null,
+          "children": []
+        },
+        {
+          "tag": "{http://www.w3.org/2000/svg}path",
+          "attributes": {
+            "fill": "none",
+            "stroke": "#8c98a2",
+            "stroke-width": "0.7",
+            "d": "M7938.950000,-3390.870000 L7938.950000,-3379.910000 Q7938.950000,-3373.910000 7944.950000,-3373.910000 L8924.000000,-3373.910000 Q8930.000000,-3373.910000 8930.000000,-3367.910000 L8930.000000,-2999.910000 Q8930.000000,-2993.910000 8924.000000,-2993.910000 L8916.000000,-2993.910000 Q8910.000000,-2993.910000 8910.000000,-2987.910000 L8910.000000,-1889.910000 Q8910.000000,-1883.910000 8916.000000,-1883.910000 L9474.000000,-1883.910000 Q9480.000000,-1883.910000 9480.000000,-1877.910000 L9480.000000,-1839.910000 Q9480.000000,-1839.710000 9479.993333,-1839.516667 L9479.606667,-1828.303333 Q9479.600000,-1828.110000 9479.600000,-1827.910000 L9479.600000,-1813.960000",
+            "stroke-linejoin": "round"
+          },
+          "text": null,
+          "tail": null,
+          "children": []
+        },
+        {
+          "tag": "{http://www.w3.org/2000/svg}polygon",
+          "attributes": {
+            "fill": "#8c98a2",
+            "stroke": "#8c98a2",
+            "stroke-width": "0.7",
+            "points": "9482.100,-1821.960 9479.600,-1813.960 9477.100,-1821.960"
+          },
+          "text": null,
+          "tail": null,
+          "children": []
+        }
+      ]
+    },
+    {
+      "tag": "{http://www.w3.org/2000/svg}g",
+      "attributes": {
+        "id": "edge-920f-0c85e96630182e5ff38b",
+        "class": "edge",
+        "opacity": ".28",
+        "data-obstacle-routed": "true",
+        "data-arrow-geometry": "atlas-quadratic-v1",
+        "data-direction-separated": "true"
+      },
+      "text": null,
+      "tail": null,
+      "children": [
+        {
+          "tag": "{http://www.w3.org/2000/svg}title",
+          "attributes": {},
+          "text": "continuation-analysis--parameter-fredholm->continuation-homotopies--end-breaking-preglue",
+          "tail": null,
+          "children": []
+        },
+        {
+          "tag": "{http://www.w3.org/2000/svg}path",
+          "attributes": {
+            "fill": "none",
+            "stroke": "#8c98a2",
+            "stroke-width": "0.7",
+            "d": "M7441.960000,-3390.870000 L7441.960000,-3379.910000 Q7441.960000,-3378.930000 7441.799933,-3378.110067 L7440.160067,-3369.709933 Q7440.000000,-3368.890000 7440.000000,-3367.910000 L7440.000000,-2999.910000 Q7440.000000,-2993.910000 7446.000000,-2993.910000 L8904.000000,-2993.910000 Q8910.000000,-2993.910000 8910.000000,-2987.910000 L8910.000000,-1889.910000 Q8910.000000,-1883.910000 8916.000000,-1883.910000 L9474.000000,-1883.910000 Q9480.000000,-1883.910000 9480.000000,-1877.910000 L9480.000000,-1839.910000 Q9480.000000,-1839.710000 9479.993333,-1839.516667 L9479.606667,-1828.303333 Q9479.600000,-1828.110000 9479.600000,-1827.910000 L9479.600000,-1813.960000",
+            "stroke-linejoin": "round"
+          },
+          "text": null,
+          "tail": null,
+          "children": []
+        },
+        {
+          "tag": "{http://www.w3.org/2000/svg}polygon",
+          "attributes": {
+            "fill": "#8c98a2",
+            "stroke": "#8c98a2",
+            "stroke-width": "0.7",
+            "points": "9482.100,-1821.960 9479.600,-1813.960 9477.100,-1821.960"
+          },
+          "text": null,
+          "tail": null,
+          "children": []
+        }
+      ]
+    },
+    {
+      "tag": "{http://www.w3.org/2000/svg}g",
+      "attributes": {
+        "id": "edge-920f-6bc80ccaf59084114664",
+        "class": "edge",
+        "opacity": ".28",
+        "data-obstacle-routed": "true",
+        "data-arrow-geometry": "atlas-quadratic-v1",
+        "data-direction-separated": "true"
+      },
+      "text": null,
+      "tail": null,
+      "children": [
+        {
+          "tag": "{http://www.w3.org/2000/svg}title",
+          "attributes": {},
+          "text": "continuation-analysis--parameter-universal-onto->continuation-homotopies--end-breaking-preglue",
+          "tail": null,
+          "children": []
+        },
+        {
+          "tag": "{http://www.w3.org/2000/svg}path",
+          "attributes": {
+            "fill": "none",
+            "stroke": "#8c98a2",
+            "stroke-width": "0.7",
+            "d": "M7681.950000,-3310.260000 L7681.950000,-3299.910000 Q7681.950000,-3298.935000 7681.791562,-3298.118438 L7680.158438,-3289.701562 Q7680.000000,-3288.885000 7680.000000,-3287.910000 L7680.000000,-2999.910000 Q7680.000000,-2993.910000 7686.000000,-2993.910000 L8904.000000,-2993.910000 Q8910.000000,-2993.910000 8910.000000,-2987.910000 L8910.000000,-1889.910000 Q8910.000000,-1883.910000 8916.000000,-1883.910000 L9474.000000,-1883.910000 Q9480.000000,-1883.910000 9480.000000,-1877.910000 L9480.000000,-1839.910000 Q9480.000000,-1839.710000 9479.993333,-1839.516667 L9479.606667,-1828.303333 Q9479.600000,-1828.110000 9479.600000,-1827.910000 L9479.600000,-1813.960000",
+            "stroke-linejoin": "round"
+          },
+          "text": null,
+          "tail": null,
+          "children": []
+        },
+        {
+          "tag": "{http://www.w3.org/2000/svg}polygon",
+          "attributes": {
+            "fill": "#8c98a2",
+            "stroke": "#8c98a2",
+            "stroke-width": "0.7",
+            "points": "9482.100,-1821.960 9479.600,-1813.960 9477.100,-1821.960"
+          },
+          "text": null,
+          "tail": null,
+          "children": []
+        }
+      ]
+    }
+  ],
+  "lock": {
+    "date": "2026-12-05",
+    "reason": "Compose reviewed nine-action reduction with peer identity-face promotion; preserve all surviving raw node, panel and area geometry, and route the exact combined dependency graph with the original router.",
+    "nodes": 688,
+    "edges": 1697,
+    "files": {
+      "frozen.json": "18da844f91c07c0fa540504aaa168fa2a222acf44068e710b4b31fa5ac4a295b",
+      "frozen_layout.json": "582281be47f3804332a5f5170bc993834169056c9764c2c53f91edfe632d1b2c",
+      "layout_areas.json": "5a73f875d8f0507d856387ff70552817e9c4678c44fd7ebf452c030349a6a8e9"
+    }
+  },
+  "graphCounts": {
+    "nodes": 688,
+    "edges": 1697,
+    "statuses": {
+      "proved": 605,
+      "open": 79,
+      "conditional": 4
+    }
+  },
+  "metadataSha256": {
+    "blueprint/milestones.json": "a2526263ffc4e5a4b3a6a594679e449b7331c491a38a4552efd0c1b45b762f41",
+    "blueprint/atomic/catalogue.json": "9d4bdb37a341387eaefe154573edcb6d2fb7f5e23fdc11b2c6a5cfefe9925dde",
+    "blueprint/atomic/decisions.json": "5037b39afb560d5c3d16d5a92c740ddf62d1814fc3d7ff43de711e7801d9db06",
+    "blueprint/frozen.json": "18da844f91c07c0fa540504aaa168fa2a222acf44068e710b4b31fa5ac4a295b",
+    "blueprint/frozen_layout.json": "582281be47f3804332a5f5170bc993834169056c9764c2c53f91edfe632d1b2c",
+    "blueprint/frozen.lock.json": "aaffb3710f0076a56fa487efe2490414fd774510ae0b1c04c14d1192907ab3ff",
+    "blueprint/evidence/complete-source-audit.json": "c3b513fb7069340fb00f16cac6e50f51f0fe880f9640089be214da9cef466c7b"
+  },
+  "preservation": "The original action and three removed arrow objects remain preserved here. No node is retired."
+}
