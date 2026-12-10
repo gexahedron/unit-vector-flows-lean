@@ -54,6 +54,7 @@ private theorem range_subpath_subset {x y : X} (γ : Path x y) (s t : I) :
   rw [γ.range_subpath]
   exact image_subset_range _ _
 
+omit [TopologicalSpace X] in
 private theorem value_eq_of_inter_singleton {A B : Type*}
     {f : A → X} {g : B → X} {p : X}
     (hmeet : range f ∩ range g = {p}) {s : A} {t : B}
@@ -92,7 +93,7 @@ private theorem join_arcs [T2Space X] {x y z : X}
       apply hxz
       simpa only [hs0, α.source] using hs
     let δ : Path x z := (α.subpath 0 s).cast α.source.symm hs.symm
-    refine ⟨δ, subpath_injective hα hs0.symm, ?_⟩
+    refine ⟨δ, subpath_injective hα (Ne.symm hs0), ?_⟩
     exact (range_subpath_subset α 0 s).trans subset_union_left
   · have hclosed : IsClosed (range α) := (isCompact_range α.continuous).isClosed
     have hcomp : IsCompact (β ⁻¹' range α) :=
@@ -116,7 +117,7 @@ private theorem join_arcs [T2Space X] {x y z : X}
     · have hsource : x = α s := by simp only [hs0, α.source]
       exact ⟨B.cast hsource rfl, hB, hBrange.trans subset_union_right⟩
     · let A : Path x (α s) := (α.subpath 0 s).cast α.source.symm rfl
-      have hA : Injective A := subpath_injective hα hs0.symm
+      have hA : Injective A := subpath_injective hα (Ne.symm hs0)
       have hArange : range A ⊆ range α := range_subpath_subset α 0 s
       have hmeet : range A ∩ range B = {α s} := by
         refine eq_singleton_iff_unique_mem.mpr ⟨⟨A.target_mem_range, B.source_mem_range⟩, ?_⟩
@@ -147,7 +148,8 @@ private theorem arc_in_chart {x y : X} (γ : Path x y)
   have hpre : IsPreconnected (range (fun t : I => e (γ t))) :=
     isPreconnected_range hcoord
   have hsegment : uIcc (e x) (e y) ⊆ range (fun t : I => e (γ t)) :=
-    hpre.ordConnected.uIcc_subset ⟨0, by rw [γ.source]⟩ ⟨1, by rw [γ.target]⟩
+    hpre.ordConnected.uIcc_subset
+      ⟨0, congrArg e γ.source⟩ ⟨1, congrArg e γ.target⟩
   let L : Path (e x) (e y) := Path.segment (e x) (e y)
   have hLrange : range L ⊆ range (fun t : I => e (γ t)) := by
     simpa only [L, Path.range_segment, segment_eq_uIcc] using hsegment
