@@ -73,7 +73,19 @@ jobs:
       - name: Plan this contribution
         id: plan
         shell: bash
+        env:
+          NATIVE_TOPIC_EVENT_HEAD: ${{ github.event.pull_request.head.sha }}
         run: |
+          if [[ "${GITHUB_EVENT_NAME:-}" == pull_request && "${GITHUB_HEAD_REF:-}" == codex/paper-gap-20261209-440d ]]; then
+            native_topic_parent_line="$(git show -s --format=%P HEAD)"
+            read -r -a native_topic_parents <<< "$native_topic_parent_line"
+            if [[ ${#native_topic_parents[@]} -ne 2 || "${native_topic_parents[1]:-}" != "$NATIVE_TOPIC_EVENT_HEAD" ]]; then
+              echo "::error::Native topic scope requires a two-parent PR merge with the event head as second parent."
+              exit 1
+            fi
+            BASE_SHA="${native_topic_parents[0]}"
+            printf 'Native topic comparison base: %s\n' "$BASE_SHA"
+          fi
           args=()
           if [[ -n "$BASE_SHA" && ! "$BASE_SHA" =~ ^0+$ ]]; then
             # Match the planner's topic scope for manifest discovery as well.
