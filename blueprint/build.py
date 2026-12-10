@@ -146,6 +146,18 @@ def open_with_formalized_inputs(node, nodes):
                                           for key in node['needs'])
 
 
+def normalize_paint_order(svg):
+    """Paint backgrounds first, arrows next and nodes last, without moving them."""
+    graph = svg.find(f'{{{SVG_NS}}}g')
+    assert graph is not None, 'Missing SVG graph'
+    def layer(child):
+        roles = child.get('class', '').split()
+        return 2 if 'node' in roles else 1 if 'edge' in roles else 0
+    # Python's stable sort retains order within each layer and reuses the
+    # original objects: coordinates, labels, links and saved paths stay exact.
+    graph[:] = sorted(graph, key=layer)
+
+
 def fixed_graph(data):
     """Render the locked layout data with current status styling."""
     lock = json.loads((HERE / "frozen.lock.json").read_text())
@@ -225,6 +237,7 @@ def fixed_graph(data):
             link.set(f"{{{XLINK_NS}}}title",
                      f'{node["title"]} — {STATUS_NAMES[node["status"]]} · {node["paperLabel"]}' +
                      (' · All inputs Formalized' if inputs_formalized else ''))
+    normalize_paint_order(svg)
     rendered = ET.tostring(svg, encoding="unicode") + "\n"
     if area_file.exists():
         from geometry import assert_geometry
