@@ -35,7 +35,7 @@ theorem NativePhysicalChartShape.eventually_affine_bounded_domain_mem_strip
   have hIm (z : ℂ) (hz : z ∈ A) : |z.im| ≤ B :=
     (Complex.abs_im_le_norm z).trans (hBound z hz)
   have hProduct (n : ℕ) (z : ℂ) (hz : z ∈ A) :
-      |r n*z.im| ≤ |r n|*B := by
+      |r n*z.im| ≤ |r n| *B := by
     rw [abs_mul]
     exact mul_le_mul_of_nonneg_left (hIm z hz) (abs_nonneg _)
   have hCoord (n : ℕ) (z : ℂ) :
@@ -58,7 +58,7 @@ theorem NativePhysicalChartShape.eventually_affine_bounded_domain_mem_strip
   | some top =>
     have hDom : S = boundaryHalfPlane := by
       simpa only [hEdge,compactRootDomain] using shape.domain_eq
-    have hSmallLimit : Tendsto (fun n ↦ |r n|*B) atTop (𝓝 0) := by
+    have hSmallLimit : Tendsto (fun n ↦ |r n| *B) atTop (𝓝 0) := by
       simpa only [abs_zero,zero_mul] using hScale.abs.mul_const B
     filter_upwards [shape.literalEdge top hEdge,shape.signedEdge top hEdge,
       hSmallLimit.eventually (Iio_mem_nhds zero_lt_one)]
