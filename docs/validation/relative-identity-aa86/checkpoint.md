@@ -4,6 +4,42 @@ Claim: [#204](https://github.com/gexahedron/unit-vector-flows-lean/issues/204).
 Base source: `30dfdad5fc88cc08436c3f1e4a98f24134aad287`.
 Branch: `codex/identity-face-regularity-20261210-aa86`.
 
+
+## Current local selection integration
+
+The reviewed identity-chart adoption is now applied in source on top of the
+exact merge of identity checkpoint 193c60d and main d053b6bc. This paragraph
+supersedes the earlier historical wording that required a global atlas to
+finish the identity comparison. The active catalogue requires the actual
+chosen local joint section at each native centre. Both independent reviewers
+confirmed that no additional global-atlas or target-Fredholm hypothesis is
+part of that original action.
+
+The actual selected-attachment module now exports one retained local packet,
+its full nine native properties, and identity-face regularity for that same
+section. At zero neck, the packet uses the original regular cylindrical
+certificate and its canonical radius restriction. At nonzero neck it uses the
+previous general producer. Both existing peer theorem statements and the full
+native property predicate are preserved. The original common positive weight,
+full ordered chords, selected member and both required profiles are retained,
+including stationary solutions and the empty proper stage.
+
+Three semantic implementation modules and two modified existing origins extend
+the manifest to 24 implementation roots plus Audit, with 132 public heads and
+29 expanded definitions. The actual-origin enumeration and three-axiom policy
+are unchanged. Source hashing, the exact inventory and import acyclicity have
+been reviewed; the new integration has not yet been compiled. The four earlier
+incremental successes remain the only completed owned compiler scope.
+
+The current hosted diagnostic run is pinned independently to 193c60d and its
+original nineteen-root manifest. It may provide reusable compiler feedback,
+but it does not accept this expanded integration. The expanded contribution
+requires its own fresh 25-root check and independent evidence review. The
+original blueprint action remains Open. Its five predecessor links are
+unchanged; the original parameter-sections native-recovery and boundary-chart
+obligations remain with that prerequisite. See local-section-contract-review.md
+for the exact node and paper correspondence.
+
 ## Original contract
 
 The sole action is `continuation-analysis--identity-face-regularity`: the state

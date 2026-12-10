@@ -23,7 +23,7 @@ ACTION = "continuation-analysis--identity-face-regularity"
 SPEC = "ci/lean/contributions/relative-identity-regularity-20261210-aa86.json"
 INVENTORY = "docs/validation/relative-identity-aa86/public-inventory.json"
 FACETS = (".olean", ".olean.private", ".olean.server", ".ilean", ".ir", ".ir.sig")
-EXPECTED_KINDS = {"theorem": 78, "definition": 23, "inductive": 2, "constructor": 2}
+EXPECTED_KINDS = {"theorem": 97, "definition": 29, "inductive": 3, "constructor": 3}
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
 
 
@@ -72,20 +72,20 @@ def verify(repo, run, commit):
         checked_tools[path] = committed(path)
     spec, inventory = read(repo / SPEC), read(repo / INVENTORY)
     require(spec["action"] == ACTION, "Wrong contribution action")
-    require(len(spec["roots"]) == len(set(spec["roots"])) == 19, "Expected nineteen roots")
+    require(len(spec["roots"]) == len(set(spec["roots"])) == 24, "Expected twenty-four roots")
     require(spec["audits"] == [PREFIX + "Audit"], "Wrong audit root")
     owners = {row["module"]: row for row in inventory["origins"]}
-    require(len(owners) == 19 and set(owners) == set(spec["roots"]),
+    require(len(owners) == 24 and set(owners) == set(spec["roots"]),
             "Manifest/source origin inventory mismatch")
     required = {row["name"]: (row["module"], row["kind"])
                 for row in inventory["required_public"]}
-    require(len(required) == len(inventory["required_public"]) == 105,
-            "Expected 105 distinct reviewed public heads")
+    require(len(required) == len(inventory["required_public"]) == 132,
+            "Expected 132 distinct reviewed public heads")
     require(dict(Counter(kind for _, kind in required.values())) == EXPECTED_KINDS,
             "Reviewed declaration-kind inventory changed")
     contracts = set(inventory["expanded_definitions"])
-    require(len(contracts) == len(inventory["expanded_definitions"]) == 23,
-            "Expected 23 distinct expanded definitions")
+    require(len(contracts) == len(inventory["expanded_definitions"]) == 29,
+            "Expected 29 distinct expanded definitions")
     require(contracts == {name for name, (_, kind) in required.items() if kind == "definition"},
             "Expanded definitions do not cover the public definitions")
     for owner, row in owners.items():
@@ -263,12 +263,12 @@ def verify(repo, run, commit):
         check_summary(row, actual, {n: v for n, v in required.items() if v[0] == owner}, owner)
     total = rows["TOTAL"][0]
     check_summary(total, list(declarations.values()), required, "TOTAL")
-    require(helper.natural(total, "modules", "TOTAL") == 19 and
+    require(helper.natural(total, "modules", "TOTAL") == 24 and
             helper.strings(total, "allowed_axioms", "TOTAL") == ALLOWED, "Wrong total/allowlist")
     return {"status": "compiler-evidence-and-audit-transcript-checked",
             "source_commit": commit, "run": str(run), "fresh_roots": len(records),
-            "verified_output_facets": checked_outputs, "origins": 19, "required_public": 105,
-            "expanded_definitions": 23, "actual_origin_declarations": len(declarations),
+            "verified_output_facets": checked_outputs, "origins": 24, "required_public": 132,
+            "expanded_definitions": 29, "actual_origin_declarations": len(declarations),
             "observed_axioms": sorted(total["distinct_axioms"]),
             "audit_log_sha256": digest(audit_log),
             "verification_helpers_sha256": checked_tools,

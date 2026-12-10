@@ -19,6 +19,11 @@ public import JainFirst.Unconditional.RelativeIdentityRegularity.RetainedConstru
 public import JainFirst.Unconditional.RelativeIdentityRegularity.RetainedIdentity
 public import JainFirst.Unconditional.RelativeIdentityRegularity.RetainedSelection
 public import JainFirst.Unconditional.RelativeIdentityRegularity.SameTube
+public import JainFirst.Unconditional.RelativeIdentityRegularity.ReferenceGeometry
+public import JainFirst.Unconditional.RelativeIdentityRegularity.ReferenceAdoption
+public import JainFirst.Unconditional.RelativeIdentityRegularity.SelectedIdentityAdoption
+public import JainFirst.Pairwise.NativeRelativeContinuationSectionMovingAttachment
+public import JainFirst.Pairwise.NativeRelativeContinuationSectionMovingSelectedAttachment
 import all JainFirst.Unconditional.RelativeIdentityRegularity.CertifiedIdentity
 import all JainFirst.Unconditional.RelativeIdentityRegularity.CertifiedMovingIdentity
 import all JainFirst.Unconditional.RelativeIdentityRegularity.CertifiedTransfer
@@ -38,6 +43,11 @@ import all JainFirst.Unconditional.RelativeIdentityRegularity.RetainedConstructe
 import all JainFirst.Unconditional.RelativeIdentityRegularity.RetainedIdentity
 import all JainFirst.Unconditional.RelativeIdentityRegularity.RetainedSelection
 import all JainFirst.Unconditional.RelativeIdentityRegularity.SameTube
+import all JainFirst.Unconditional.RelativeIdentityRegularity.ReferenceGeometry
+import all JainFirst.Unconditional.RelativeIdentityRegularity.ReferenceAdoption
+import all JainFirst.Unconditional.RelativeIdentityRegularity.SelectedIdentityAdoption
+import all JainFirst.Pairwise.NativeRelativeContinuationSectionMovingAttachment
+import all JainFirst.Pairwise.NativeRelativeContinuationSectionMovingSelectedAttachment
 import Lean
 
 /-! Exhaustive actual-origin, complete-public-type, contract-definition and
@@ -70,7 +80,12 @@ run_cmd do
     `JainFirst.Unconditional.RelativeIdentityRegularity.RetainedConstructedIdentity,
     `JainFirst.Unconditional.RelativeIdentityRegularity.RetainedIdentity,
     `JainFirst.Unconditional.RelativeIdentityRegularity.RetainedSelection,
-    `JainFirst.Unconditional.RelativeIdentityRegularity.SameTube]
+    `JainFirst.Unconditional.RelativeIdentityRegularity.SameTube,
+    `JainFirst.Unconditional.RelativeIdentityRegularity.ReferenceGeometry,
+    `JainFirst.Unconditional.RelativeIdentityRegularity.ReferenceAdoption,
+    `JainFirst.Unconditional.RelativeIdentityRegularity.SelectedIdentityAdoption,
+    `JainFirst.Pairwise.NativeRelativeContinuationSectionMovingAttachment,
+    `JainFirst.Pairwise.NativeRelativeContinuationSectionMovingSelectedAttachment]
   let required : Array (Name × Name × String) := #[
     (`JainFirst.Unconditional.RelativeIdentityRegularity.identitySlice_fderiv_eq_certifiedLinearization, `JainFirst.Unconditional.RelativeIdentityRegularity.CertifiedIdentity, "theorem"),
     (`JainFirst.Unconditional.RelativeIdentityRegularity.identitySlice_surjective_of_certifiedLinearization, `JainFirst.Unconditional.RelativeIdentityRegularity.CertifiedIdentity, "theorem"),
@@ -176,9 +191,36 @@ run_cmd do
     (`JainFirst.Unconditional.RelativeIdentityRegularity.IdentityCoefficients.ambientNormalize_leftInverse, `JainFirst.Unconditional.RelativeIdentityRegularity.IdentityNormalization, "theorem"),
     (`JainFirst.Unconditional.RelativeIdentityRegularity.exists_identityMovingCoefficients, `JainFirst.Unconditional.RelativeIdentityRegularity.IdentityCoefficients, "theorem"),
     (`JainFirst.Unconditional.RelativeIdentityRegularity.identitySolution_at_relativeParameter, `JainFirst.Unconditional.RelativeIdentityRegularity.IdentityConstruction, "definition"),
-    (`JainFirst.Unconditional.RelativeIdentityRegularity.exists_identityMovingSection, `JainFirst.Unconditional.RelativeIdentityRegularity.IdentityConstruction, "theorem")]
-  unless owners.size == 19 && required.size == 105 do
-    throwError "Relative identity implementation/public-head inventory changed (expected 19 origins and 105 public heads)"
+    (`JainFirst.Unconditional.RelativeIdentityRegularity.exists_identityMovingSection, `JainFirst.Unconditional.RelativeIdentityRegularity.IdentityConstruction, "theorem"),
+    (`JainFirst.Unconditional.RelativeIdentityRegularity.spatialTube_eq_of_coordinates, `JainFirst.Unconditional.RelativeIdentityRegularity.ReferenceGeometry, "theorem"),
+    (`JainFirst.Unconditional.RelativeIdentityRegularity.spatialTube_value_mem_plane, `JainFirst.Unconditional.RelativeIdentityRegularity.ReferenceGeometry, "theorem"),
+    (`JainFirst.Unconditional.RelativeIdentityRegularity.relativeMovingTube_eq_reference, `JainFirst.Unconditional.RelativeIdentityRegularity.ReferenceGeometry, "theorem"),
+    (`JainFirst.Unconditional.RelativeIdentityRegularity.certifiedReference_ends, `JainFirst.Unconditional.RelativeIdentityRegularity.ReferenceGeometry, "theorem"),
+    (`JainFirst.Unconditional.RelativeIdentityRegularity.certifiedReference_sides, `JainFirst.Unconditional.RelativeIdentityRegularity.ReferenceGeometry, "theorem"),
+    (`JainFirst.Unconditional.RelativeIdentityRegularity.certifiedReference_as_movingReference, `JainFirst.Unconditional.RelativeIdentityRegularity.ReferenceAdoption, "definition"),
+    (`JainFirst.Unconditional.RelativeIdentityRegularity.certifiedReference_as_movingReference_planes, `JainFirst.Unconditional.RelativeIdentityRegularity.ReferenceAdoption, "theorem"),
+    (`JainFirst.Unconditional.RelativeIdentityRegularity.certifiedReference_as_movingReference_tube, `JainFirst.Unconditional.RelativeIdentityRegularity.ReferenceAdoption, "theorem"),
+    (`JainFirst.Unconditional.RelativeIdentityRegularity.certifiedReference_as_movingReference_rawTube, `JainFirst.Unconditional.RelativeIdentityRegularity.ReferenceAdoption, "theorem"),
+    (`JainFirst.Unconditional.RelativeIdentityRegularity.Adoption.NativeSectionChosen, `JainFirst.Unconditional.RelativeIdentityRegularity.SelectedIdentityAdoption, "inductive"),
+    (`JainFirst.Unconditional.RelativeIdentityRegularity.Adoption.NativeSectionChosen.mk, `JainFirst.Unconditional.RelativeIdentityRegularity.SelectedIdentityAdoption, "constructor"),
+    (`JainFirst.Unconditional.RelativeIdentityRegularity.Adoption.genericChosen, `JainFirst.Unconditional.RelativeIdentityRegularity.SelectedIdentityAdoption, "theorem"),
+    (`JainFirst.Unconditional.RelativeIdentityRegularity.Adoption.zeroNeckChord, `JainFirst.Unconditional.RelativeIdentityRegularity.SelectedIdentityAdoption, "definition"),
+    (`JainFirst.Unconditional.RelativeIdentityRegularity.Adoption.zeroNeckOrdinaryStrip, `JainFirst.Unconditional.RelativeIdentityRegularity.SelectedIdentityAdoption, "definition"),
+    (`JainFirst.Unconditional.RelativeIdentityRegularity.Adoption.zeroChosen, `JainFirst.Unconditional.RelativeIdentityRegularity.SelectedIdentityAdoption, "theorem"),
+    (`JainFirst.Unconditional.RelativeIdentityRegularity.Adoption.exists_identityCompatibleChosen, `JainFirst.Unconditional.RelativeIdentityRegularity.SelectedIdentityAdoption, "theorem"),
+    (`JainFirst.Unconditional.RelativeIdentityRegularity.Adoption.exists_startingProfileRegular, `JainFirst.Unconditional.RelativeIdentityRegularity.SelectedIdentityAdoption, "theorem"),
+    (`JainFirst.Unconditional.RelativeIdentityRegularity.Adoption.exists_retainedStageChoice, `JainFirst.Unconditional.RelativeIdentityRegularity.SelectedIdentityAdoption, "theorem"),
+    (`JainFirst.Unconditional.RelativeIdentityRegularity.Adoption.select_retainedStageSection, `JainFirst.Unconditional.RelativeIdentityRegularity.SelectedIdentityAdoption, "definition"),
+    (`JainFirst.Unconditional.RelativeIdentityRegularity.Adoption.selectedSection_identity_stateDerivative, `JainFirst.Unconditional.RelativeIdentityRegularity.SelectedIdentityAdoption, "theorem"),
+    (`JainFirst.Pairwise.NativeRelativeContinuationSection.movingRelative_nativeContinuationSection_at_reference, `JainFirst.Pairwise.NativeRelativeContinuationSectionMovingAttachment, "theorem"),
+    (`JainFirst.Pairwise.NativeRelativeContinuationSection.exists_movingRelative_nativeContinuationSection, `JainFirst.Pairwise.NativeRelativeContinuationSectionMovingAttachment, "theorem"),
+    (`JainFirst.Pairwise.NativeRelativeContinuationMoving.Reference.RetainedMovingNativeSectionAt, `JainFirst.Pairwise.NativeRelativeContinuationSectionMovingSelectedAttachment, "definition"),
+    (`JainFirst.Pairwise.NativeRelativeContinuationMoving.Reference.exists_retainedMovingRelative_nativeContinuationSection, `JainFirst.Pairwise.NativeRelativeContinuationSectionMovingSelectedAttachment, "theorem"),
+    (`JainFirst.Pairwise.NativeRelativeContinuationMoving.Reference.retainedMovingSection_at_regularMember, `JainFirst.Pairwise.NativeRelativeContinuationSectionMovingSelectedAttachment, "definition"),
+    (`JainFirst.Pairwise.NativeRelativeContinuationMoving.Reference.retainedMovingSection_at_regularMember_native, `JainFirst.Pairwise.NativeRelativeContinuationSectionMovingSelectedAttachment, "theorem"),
+    (`JainFirst.Pairwise.NativeRelativeContinuationMoving.Reference.retainedMovingSection_at_regularMember_identity_regular, `JainFirst.Pairwise.NativeRelativeContinuationSectionMovingSelectedAttachment, "theorem")]
+  unless owners.size == 24 && required.size == 132 do
+    throwError "Relative identity implementation/public-head inventory changed (expected 24 origins and 132 public heads)"
   let contractDefinitions : Array Name := #[
     `JainFirst.Unconditional.RelativeIdentityRegularity.CertifiedIdentitySliceRegular,
     `JainFirst.Unconditional.RelativeIdentityRegularity.LevelIdentitySliceRegular,
@@ -202,9 +244,15 @@ run_cmd do
     `JainFirst.Unconditional.RelativeIdentityRegularity.IdentityCoefficients.sphereSlots,
     `JainFirst.Unconditional.RelativeIdentityRegularity.IdentityCoefficients.spherePoints,
     `JainFirst.Unconditional.RelativeIdentityRegularity.IdentityCoefficients.ambientNormalize,
-    `JainFirst.Unconditional.RelativeIdentityRegularity.identitySolution_at_relativeParameter]
-  unless contractDefinitions.size == 23 do
-    throwError "Relative identity expanded-definition inventory changed (expected 23 definitions)"
+    `JainFirst.Unconditional.RelativeIdentityRegularity.identitySolution_at_relativeParameter,
+    `JainFirst.Unconditional.RelativeIdentityRegularity.certifiedReference_as_movingReference,
+    `JainFirst.Unconditional.RelativeIdentityRegularity.Adoption.zeroNeckChord,
+    `JainFirst.Unconditional.RelativeIdentityRegularity.Adoption.zeroNeckOrdinaryStrip,
+    `JainFirst.Unconditional.RelativeIdentityRegularity.Adoption.select_retainedStageSection,
+    `JainFirst.Pairwise.NativeRelativeContinuationMoving.Reference.RetainedMovingNativeSectionAt,
+    `JainFirst.Pairwise.NativeRelativeContinuationMoving.Reference.retainedMovingSection_at_regularMember]
+  unless contractDefinitions.size == 29 do
+    throwError "Relative identity expanded-definition inventory changed (expected 29 definitions)"
   for contractName in contractDefinitions do
     unless required.any (fun row ↦ row.1 == contractName && row.2.2 == "definition") do
       throwError m!"Relative identity contract definition is absent from required inventory: {contractName}"
