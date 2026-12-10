@@ -18,10 +18,28 @@ inputs. The other seven implementations and the expanded eleven-origin
 audit still require executable validation and elaborated-contract review.
 Independent source reviews are not substitutes for compiler acceptance.
 
-The pinned hosted validator for the earlier seven-implementation snapshot
-is run 48484382016, producer e30dfc526ca98fb56a8a9ca01e00b02477f752f6,
-proof source d8941f8f66017af24b1d49c2d91ebff87106a8a6. It does not validate
-the later Core, Compact, CompactConstruct or Combined extensions.
+The current proof snapshot is
+`f233a1490a9eefc45adf3ca71c357a145e6c05a3`. It is submitted to full
+twelve-root validation in run 48496766199, producer
+`d91a66891b6d7e21a414aa3e6fa9880f4eee7322`. At this documentation
+checkpoint, executable acceptance remains pending. The producer differs
+from the proof snapshot only by the isolated validation workflow.
+
+The preceding full-cohort run 48490302449 passed complete native dependency
+admission but failed before the strict fresh phase. Original exhausted
+its configured 3500 MiB Lean limit without a source location; Compact
+reported captured-variable and parameterized-notation errors. Six files
+now use the exact literal native-strip carriers, and both compact embedding
+binders are explicit. Independent reconstruction confirms that these
+repairs preserve the mathematical contracts and public API. They do not
+establish that the separate memory failure is resolved.
+
+The retry admits one 4500 MiB owned worker only after measuring at least
+7000 MiB of effective headroom; its dependency budget, pinned controllers,
+twelve-root fresh scope and exhaustive audit requirements are unchanged.
+The earlier runner's saved resource receipt records about 14.58 GiB of
+effective headroom before the failed owned build. No peak-RSS inference or
+host-OOM claim is made.
 
 ## The selection and index argument
 
@@ -119,13 +137,45 @@ No replacement state space, topology or completion is introduced.
 
 ## Remaining geometric and enumeration attachments
 
+This section follows the action record at main
+`d855dd8be64e623de20c7cb925f95946f21bb452`. The parent action remains
+**Open**, with exactly three direct prerequisites:
+`continuation-analysis--parameter-fredholm`,
+`continuation-analysis--parameter-universal-onto`, and
+`continuation-analysis--identity-face-regularity`. The former
+`continuation-analysis--parameter-chart-cover` is no longer a separate
+current action. Its countable-subcover conclusion is a deduction from the
+same native neighborhood realization already required upstream.
+See the [pinned action record](https://github.com/gexahedron/unit-vector-flows-lean/blob/d855dd8be64e623de20c7cb925f95946f21bb452/blueprint/milestones.json)
+and [the second simplification, section 7](https://github.com/gexahedron/unit-vector-flows-lean/blob/d855dd8be64e623de20c7cb925f95946f21bb452/blueprint/evidence/native-proof-simplification-round2-20261210/mathematics.md#7-countable-chart-selection-is-a-topological-deduction).
+
+The unchanged `parameter-sections` realization remains **Open**. It must
+retain the original jointly open chart/native neighborhoods and the
+homeomorphisms preserving neck, relative parameter and literal physical
+map, by restricting the family-preserving native-local-zero charts to the
+same relative homotopy. Smoothness of a residual and a setwise zero/PDE
+equivalence alone do not supply these neighborhoods. Once they are
+available, second countability of the original real/Hilbert/continuous-map
+carrier and the actual weighted sources, restriction to positive neck,
+`TopologicalSpace.countable_cover_nhds`, and the existing finite
+endpoint/stage union give the required subcover. Each selected chart keeps
+its original maps, parameters, weight and full endpoints.
+
+Our explicit `hCover` arguments and packet `cover` fields consume that
+derived subcover. They remain a concrete attachment to make in Lean; they
+are not a separate new geometric requirement or a separate current Open
+chart-cover action. The regional-to-core lemmas preserve the supplied
+witnesses, but neither construct the missing joint open neighborhood
+homeomorphisms nor by themselves discharge these cover fields. This
+documentation update grants no new producer or compiler acceptance.
+
 | Attachment | Exact scope still required |
 | --- | --- |
 | Fredholmness | The literal fixed-parameter state-plus-neck derivative at every represented positive-neck native state, at its original weight |
 | Universal onto-ness | The full derivative of that same section at those same native states, using its original relative directions |
-| Native countable cover | The same physical maps and finite-neck neighborhoods; the new recovery lemmas upgrade regional native representation to core representation |
+| Derived native countable cover | Attach the same-chart subcover deduced from the required joint open native neighborhoods, parameter/map-preserving homeomorphisms, second countability and finite carriers; the recovery lemmas upgrade its regional witnesses to core witnesses |
 | Identity state regularity | The original state operator at every native zero-neck strip, at the same weight and relative parameter; no perturbation direction is required at zero neck |
-| Complete retained family | The supplied countable indices must actually enumerate all required fixed comparison slots, both round-trip directions, stages, and full ordered chord pairs |
+| Retained-family indexing attachment | Instantiate the supplied countable indices with the already fixed required comparison slots, both round-trip directions, stages and full ordered chord pairs, using the same finite carrier assembly |
 | Compact predecessor scope | Corresponding compact statements must be attached explicitly; a moving-only predecessor cannot be renamed into a compact theorem |
 
 Existing finiteness suppliers cover the original ordinary, retained-end,
@@ -137,11 +187,12 @@ the one-way continuation map and does not enumerate these round trips.
 All original choices must be fixed before taking the finite dependent sum;
 the type of all families or all Hilbert parameters is not countable.
 
-The peer #207/#208 chart-cover work already owns the required carrier and
-cover assembly. Its current source contracts are useful attachment
-targets, but a draft implementation is not granted compiler acceptance
-here. Final-frame ordinary/cylindrical cases named by the broader original
-interface also need their actual retained slots; the PaperContinuation
+Earlier coordination referenced #207/#208 for carrier and cover assembly.
+That coordination does not reinstate the retired action or certify peer
+source. Any reused adapter must attach the deduction above to the same
+retained chart witnesses and must have its own compiler evidence.
+Final-frame ordinary/cylindrical cases named by the broader original
+interface still need their actual retained slots; the PaperContinuation
 constructor list alone is not a completeness proof for that interface.
 
 The current paper and #225 reconstruction retain compact fixed-boundary
@@ -187,8 +238,24 @@ namespace openings. It changes no mathematical premise, theorem head,
 audit rule, linter setting or quotation-precheck setting. The independent
 repair reviews bind all seven affected implementation files.
 
+The completed failure log and source-bound diagnosis for run 48490302449
+are saved in failed-run-48490302449.log and failed-run-48490302449.json.
+After reconnection, its compact diagnostic packet was independently
+verified: all 54 archive members and ledger hashes, all 21 pinned
+proof/controller/configuration/manifest files, the actual workflow,
+the exact twelve-root plan, and the complete native admission records.
+It has no fresh strict results and grants no expanded-proof acceptance.
+
+The exact current-main integration comparison against
+`d855dd8be64e623de20c7cb925f95946f21bb452` is recorded separately. Complete
+untruncated tree witnesses show that all 2479 existing project dependencies,
+three compiler/configuration files and five controller/parser/provision
+files are unchanged; the twelve owned source paths and contribution
+manifest have no collision. The paper subtree is unchanged. Actual main
+must be checked again before a later merge.
+
 Final acceptance still requires fresh exact-source compilation, exhaustive
 axiom audit, and independent reconciliation of the generated full types,
 definition bodies, source hashes and build evidence. The optional generic
 Native.lean conjugacy result is not substituted for either physical-family
-consumer or the actual chart-cover attachment.
+consumer or the derived same-chart cover attachment.
