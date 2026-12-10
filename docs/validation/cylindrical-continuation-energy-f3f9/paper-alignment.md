@@ -100,6 +100,17 @@ Hamiltonian convention is:
 
 This note explains the difference without changing the manuscript's
 consistent existing Hamiltonian convention or any existing equation.
+The implementation branch includes this clarification. The amended TeX
+has SHA-256
+`758cf028ab5c24cb5ce316647a2fe988765b21f352e9a12fb5a980108ef182a0`.
+It was compiled successfully in three passes using existing TeX caches;
+the 54-page PDF has SHA-256
+`4d47f98f42866d023c5257a9f643c175faea0c9d89d72be70e590d7fd5964a1f`.
+Visual review of the revised convention paragraph on page 8 and the
+following page found no clipping, overlap or missing glyphs. The final
+build log contains no undefined references, overfull boxes, missing
+characters or rerun request. This document-build result is separate from
+Lean proof acceptance.
 
 ## The degree in the bound
 
