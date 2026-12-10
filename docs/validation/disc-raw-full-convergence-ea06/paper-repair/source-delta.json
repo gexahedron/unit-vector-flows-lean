@@ -1,0 +1,94 @@
+{
+  "schema": "ea06-disc-raw-paper-elaboration-repair/v1",
+  "action": "collar-coverage--disc-raw-full-convergence",
+  "author": "gap_scout",
+  "original": {
+    "proof_commit": "b4965d405646f04e27fff1b9be6f888a798c36d5",
+    "git_blob": "5aded93cd8837dcce13a77df02ba99236a466f3a",
+    "sha256": "b19ba13ecfdac706f12fdfa08268e5f471f488858417f6c69fa37d9ba0e4e13b",
+    "bytes": 13218
+  },
+  "actual_diagnostic": {
+    "run": 48585794580,
+    "attempt": 1,
+    "controller_commit": "fc7037f5c0f783f73375831b4fcb261c47966822",
+    "artifact": 16424499606,
+    "paper_log_git_blob": "37571d50aeb2db9e3e11d704e8e4d8c6641803ee",
+    "paper_log_sha256": "c4c4f80813346e55c7180a697c020cc174f2c473d50ee6f130d707a88101af15",
+    "paper_exit_code": 1,
+    "paper_inputs_stable": true
+  },
+  "repaired": {
+    "path": "JainFirst/Unconditional/DiscRawFullConvergence/Paper.lean",
+    "tree": "9bf71116efea5a53ea94ab0c14510225b63a008e",
+    "git_blob": "68d0e7d8c654dbf2d1c1863dee0e34e7a9f8df81",
+    "sha256": "6ae8d21db7cd27f45428b433c67717c6ea7dffefcbaeec8ff1b2e489fccc5d08",
+    "bytes": 15499
+  },
+  "diagnosis": [
+    "Local notation g captures section variables that are unavailable to the variable hclass quotation elaborator, yielding W-dagger and other unknown constants.",
+    "The unlabelled trine recoveredSequence call cannot infer the original a/b/z through opaque pairData; later local projections/notations produce cascading quotation errors."
+  ],
+  "exact_transformation": [
+    {
+      "section": "ordinary",
+      "removed_aliases": 5,
+      "expanded_uses": {
+        "g": 10,
+        "f": 7,
+        "hq": 2,
+        "u": 2,
+        "q": 1
+      },
+      "literal_alias_expansions": {
+        "g": "ordinaryRawStripSequence W hw s scale node state c ε hε hsmall hregion hsmooth hEquation",
+        "u": "ordinaryRawConfigurations W hw s scale node state c ε hε hsmall hregion hsmooth hEquation hclass d",
+        "f": "ordinaryStationaryFace G φ P c.2.2",
+        "q": "originalNodeFlag d c.2.1 (node c)",
+        "hq": "ordinaryStationaryFace_node_mem G φ P c.2.2 d (node c)"
+      },
+      "old_recovered_sequence_call": "recoveredSequence (stage_inputs G φ P s) d",
+      "new_recovered_sequence_call": "recoveredSequence (a := none) (b := some s) (z := c.1) (stage_inputs G φ P s) d"
+    },
+    {
+      "section": "trine",
+      "removed_aliases": 5,
+      "expanded_uses": {
+        "g": 10,
+        "f": 7,
+        "hq": 2,
+        "u": 2,
+        "q": 1
+      },
+      "literal_alias_expansions": {
+        "g": "trineRawStripSequence W scale node state c ε hε hsmall hregion hzero",
+        "u": "trineRawConfigurations W scale node state c ε hε hsmall hregion hzero hclass d",
+        "f": "trineStationaryFace c.2.2",
+        "q": "originalNodeFlag d c.2.1 (node c)",
+        "hq": "trineStationaryFace_node_mem c.2.2 d (node c)"
+      },
+      "old_recovered_sequence_call": "recoveredSequence (trine_inputs F aL) d",
+      "new_recovered_sequence_call": "recoveredSequence (a := false) (b := true) (z := c.1) (trine_inputs F aL) d"
+    }
+  ],
+  "source_checks": {
+    "all_nine_public_names_preserved": [
+      "OriginalFaceEquationClauses",
+      "ordinaryRawStripSequence",
+      "ordinaryRawStripSequence_map",
+      "ordinaryRawConfigurations",
+      "ordinaryRawSequence_fullConverges",
+      "trineRawStripSequence",
+      "trineRawStripSequence_map",
+      "trineRawConfigurations",
+      "trineRawSequence_fullConverges"
+    ],
+    "original_imports_options_and_generic_equation_clause_byte_equal": true,
+    "no_remaining_local_notation": true,
+    "whitespace_normalized_repair_equals_exact_expansion_plus_two_named_label_applications": true,
+    "no_new_hypothesis_import_option_or_semantic_head": true,
+    "original_W_state_face_node_physical_epsilon_mark_and_full_class_retained": true
+  },
+  "validation": "Source transformation/readback only. No compiler invocation or emitted-type/axiom/original-contract acceptance is claimed; fresh ten-root gate remains mandatory.",
+  "acceptance": "none"
+}

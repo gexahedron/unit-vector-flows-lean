@@ -85,15 +85,14 @@ def ordinaryRawStripSequence : ℕ → Strip (P.data s) c.1 c.1 :=
   fun n ↦ ordinaryRecoveredStrip W hw s c (node c) (ε n) (hε n)
     (state c (ε n) (hε n) (hsmall n)) (hregion n) (hsmooth n) (hEquation n)
 
-local notation "g" => ordinaryRawStripSequence W hw s scale node state c ε hε hsmall
-  hregion hsmooth hEquation
-
 /-- The original W map and correction state are unchanged. -/
 theorem ordinaryRawStripSequence_map (n : ℕ) :
-    (g n).map = (W.ordinaryMeasured s c (node c) (ε n) (hε n)).map
+    ((ordinaryRawStripSequence W hw s scale node state c ε hε hsmall
+        hregion hsmooth hEquation) n).map = (W.ordinaryMeasured s c (node c) (ε n) (hε n)).map
       (state c (ε n) (hε n) (hsmall n)) := rfl
 
-variable (hclass : ∀ n, (g n).polygonClass =
+variable (hclass : ∀ n, ((ordinaryRawStripSequence W hw s scale node state c ε hε hsmall
+        hregion hsmooth hEquation) n).polygonClass =
   (chordStationaryStrip (P.data s) c.1).polygonClass +
     PolygonClass.disc (X := TopCat.of (Dart E → UnitSphere))
       (stripLabels G.vertexConstraint (edgeStage s)) c.2.1
@@ -103,14 +102,12 @@ variable (hclass : ∀ n, (g n).polygonClass =
 /-- Native configurations of these same raw recoveries at the original
 marked domain. Positivity follows from the original class-addition output. -/
 def ordinaryRawConfigurations :=
-  recoveredSequence (stage_inputs G φ P s) d g
-    (fun n ↦ ordinaryFace_energy_pos_of_class G φ P c.2.2 (g n) (hclass n))
-
-local notation "u" => ordinaryRawConfigurations W hw s scale node state c ε hε hsmall
-  hregion hsmooth hEquation hclass d
-local notation "f" => ordinaryStationaryFace G φ P c.2.2
-local notation "q" => originalNodeFlag d c.2.1 (node c)
-local notation "hq" => ordinaryStationaryFace_node_mem G φ P c.2.2 d (node c)
+  recoveredSequence (a := none) (b := some s) (z := c.1) (stage_inputs G φ P s) d
+    (ordinaryRawStripSequence W hw s scale node state c ε hε hsmall
+        hregion hsmooth hEquation)
+    (fun n ↦ ordinaryFace_energy_pos_of_class G φ P c.2.2
+      ((ordinaryRawStripSequence W hw s scale node state c ε hε hsmall
+        hregion hsmooth hEquation) n) (hclass n))
 
 /-- Every original ordinary-stage raw recovery sequence, including the
 empty stage and both boundary sides, converges to its SAME assigned full
@@ -129,35 +126,53 @@ theorem ordinaryRawSequence_fullConverges
           (NativeDiscFacePreglue.rescaledPoint c.2.1 (node c) (ε n) ζ))
       (fun ζ ↦ (fibreRepresentative c.2.2).map.val
         (((fibreRepresentative c.2.2).mark 0 : ℂ) * ((ζ - Complex.I) / (ζ + Complex.I)))))
-    (hequation : OriginalFaceEquationClauses (stage_inputs G φ P s) f d hq
-      (faceRepOut f) u ε) :
+    (hequation : OriginalFaceEquationClauses (stage_inputs G φ P s)
+      (ordinaryStationaryFace G φ P c.2.2) d
+      (ordinaryStationaryFace_node_mem G φ P c.2.2 d (node c))
+      (faceRepOut (ordinaryStationaryFace G φ P c.2.2))
+      (ordinaryRawConfigurations W hw s scale node state c ε hε hsmall
+        hregion hsmooth hEquation hclass d) ε) :
     FullConverges (NativeRetainedUnaryGeometry.Stage.geometry G φ P s)
       (NativeRetainedUnaryGeometry.Stage.boundaryStructure (E := E))
       ![none, some s]
       (unaryInputs (NativeRetainedUnaryGeometry.Stage.geometry G φ P s) none (some s) c.1)
-      c.1 u (faceBuildingAt (stage_inputs G φ P s) f) := by
-  refine recoveredSequence_fullConverges_of_physicalJets (stage_inputs G φ P s) f d hq
-    (faceRepOut f) g
-    (fun n ↦ ordinaryFace_energy_pos_of_class G φ P c.2.2 (g n) (hclass n))
+      c.1 (ordinaryRawConfigurations W hw s scale node state c ε hε hsmall
+        hregion hsmooth hEquation hclass d)
+      (faceBuildingAt (stage_inputs G φ P s) (ordinaryStationaryFace G φ P c.2.2)) := by
+  refine recoveredSequence_fullConverges_of_physicalJets (stage_inputs G φ P s)
+    (ordinaryStationaryFace G φ P c.2.2) d
+    (ordinaryStationaryFace_node_mem G φ P c.2.2 d (node c))
+    (faceRepOut (ordinaryStationaryFace G φ P c.2.2))
+      (ordinaryRawStripSequence W hw s scale node state c ε hε hsmall
+        hregion hsmooth hEquation)
+    (fun n ↦ ordinaryFace_energy_pos_of_class G φ P c.2.2
+      ((ordinaryRawStripSequence W hw s scale node state c ε hε hsmall
+        hregion hsmooth hEquation) n) (hclass n))
     ε hε hε0 ?_ ?_ hequation ?_ ?_
   · simpa only [stripCoordC_originalNodeFlag] using hroot
-  · have hfn : (fun n ζ ↦ (g n).complexMap
-        (stripCoordC d q - ((2 * DiscFaceBuildings.sideTime (faceUpper f) - 1 : ℝ) : ℂ) *
+  · have hfn : (fun n ζ ↦ ((ordinaryRawStripSequence W hw s scale node state c ε hε hsmall
+        hregion hsmooth hEquation) n).complexMap
+        (stripCoordC d (originalNodeFlag d c.2.1 (node c)) -
+          ((2 * DiscFaceBuildings.sideTime (faceUpper (ordinaryStationaryFace G φ P c.2.2)) - 1 : ℝ) : ℂ) *
           (ε n : ℂ) * ζ)) =
         (fun n ζ ↦ stripMap ((W.ordinaryMeasured s c (node c) (ε n) (hε n)).map
           (state c (ε n) (hε n) (hsmall n)))
             (NativeDiscFacePreglue.rescaledPoint c.2.1 (node c) (ε n) ζ)) := by
       funext n ζ
       rw [stripCoordC_originalNodeFlag, ordinaryStationaryFace_upper]
-      change stripMap (g n).map (Complex.equivRealProdCLM _) = _
+      change stripMap ((ordinaryRawStripSequence W hw s scale node state c ε hε hsmall
+        hregion hsmooth hEquation) n).map (Complex.equivRealProdCLM _) = _
       rw [originalRescaling_eq, ordinaryRawStripSequence_map]
     have hlimit := funext (ordinaryStationaryFace_markedReadout G φ P c.2.2)
     rw [hfn, hlimit]
     exact hdisc
   · exact Eventually.of_forall fun n ↦
-      (ordinaryFace_energy_of_class G φ P c.2.2 (g n) (hclass n)).trans
-        (ordinaryStationaryFace_area G φ P c.2.2 (faceRepOut f)).symm
-  · exact Eventually.of_forall fun n ↦ ordinaryStationaryFace_class G φ P c.2.2 (g n) (hclass n)
+      (ordinaryFace_energy_of_class G φ P c.2.2 ((ordinaryRawStripSequence W hw s scale node state c ε hε hsmall
+        hregion hsmooth hEquation) n) (hclass n)).trans
+        (ordinaryStationaryFace_area G φ P c.2.2 (faceRepOut (ordinaryStationaryFace G φ P c.2.2))).symm
+  · exact Eventually.of_forall fun n ↦
+      ordinaryStationaryFace_class G φ P c.2.2 ((ordinaryRawStripSequence W hw s scale node state c ε hε hsmall
+        hregion hsmooth hEquation) n) (hclass n)
 
 end Ordinary
 
@@ -182,14 +197,14 @@ def trineRawStripSequence : ℕ → Strip (F.data aL) c.1 c.1 :=
   fun n ↦ trineRecoveredStrip W P.local_pos P.local_lt_pi c (node c) (ε n) (hε n)
     (state c (ε n) (hε n) (hsmall n)) (hregion n) (hzero n)
 
-local notation "g" => trineRawStripSequence W scale node state c ε hε hsmall hregion hzero
-
 /-- The original local-S map and correction state are unchanged. -/
 theorem trineRawStripSequence_map (n : ℕ) :
-    (g n).map = (W.trineMeasured c.1 c.2.1 c.2.2 (node c) (ε n) (hε n)).map
+    ((trineRawStripSequence W scale node state c ε hε hsmall
+        hregion hzero) n).map = (W.trineMeasured c.1 c.2.1 c.2.2 (node c) (ε n) (hε n)).map
       (state c (ε n) (hε n) (hsmall n)) := rfl
 
-variable (hclass : ∀ n, (g n).polygonClass =
+variable (hclass : ∀ n, ((trineRawStripSequence W scale node state c ε hε hsmall
+        hregion hzero) n).polygonClass =
   (chordStationaryStrip (F.data aL) c.1).polygonClass +
     (trineNativeBoundaryClosedClass c.2.1 c.2.2.1.val).val)
   (d : PolygonDomain 1)
@@ -197,13 +212,12 @@ variable (hclass : ∀ n, (g n).polygonClass =
 /-- The same local raw strip as a native configuration; no native
 membership is assumed and no new geometric datum is chosen. -/
 def trineRawConfigurations :=
-  recoveredSequence (trine_inputs F aL) d g
-    (fun n ↦ trineFace_energy_pos_of_class P.local_pos P.local_lt_pi c.2.2 (g n) (hclass n))
-
-local notation "u" => trineRawConfigurations W scale node state c ε hε hsmall hregion hzero hclass d
-local notation "f" => trineStationaryFace c.2.2
-local notation "q" => originalNodeFlag d c.2.1 (node c)
-local notation "hq" => trineStationaryFace_node_mem c.2.2 d (node c)
+  recoveredSequence (a := false) (b := true) (z := c.1) (trine_inputs F aL) d
+    (trineRawStripSequence W scale node state c ε hε hsmall
+        hregion hzero)
+    (fun n ↦ trineFace_energy_pos_of_class P.local_pos P.local_lt_pi c.2.2
+      ((trineRawStripSequence W scale node state c ε hε hsmall
+        hregion hzero) n) (hclass n))
 
 /-- Every local-S raw sequence on either original side converges to the
 assigned full building of its SAME face, at the original physical scale
@@ -220,33 +234,50 @@ theorem trineRawSequence_fullConverges
           (NativeDiscFacePreglue.rescaledPoint c.2.1 (node c) (ε n) ζ))
       (fun ζ ↦ (fibreRepresentative c.2.2).map.val
         (((fibreRepresentative c.2.2).mark 0 : ℂ) * ((ζ - Complex.I) / (ζ + Complex.I)))))
-    (hequation : OriginalFaceEquationClauses (trine_inputs F aL) f d hq (faceRepOut f) u ε) :
+    (hequation : OriginalFaceEquationClauses (trine_inputs F aL)
+      (trineStationaryFace c.2.2) d (trineStationaryFace_node_mem c.2.2 d (node c))
+      (faceRepOut (trineStationaryFace c.2.2))
+      (trineRawConfigurations W scale node state c ε hε hsmall
+        hregion hzero hclass d) ε) :
     FullConverges (NativeRetainedUnaryGeometry.Trine.geometry F aL)
       NativeRetainedUnaryGeometry.Trine.boundaryStructure ![false, true]
-      (unaryInputs (NativeRetainedUnaryGeometry.Trine.geometry F aL) false true c.1) c.1 u
-      (faceBuildingAt (trine_inputs F aL) f) := by
-  refine recoveredSequence_fullConverges_of_physicalJets (trine_inputs F aL) f d hq
-    (faceRepOut f) g
-    (fun n ↦ trineFace_energy_pos_of_class P.local_pos P.local_lt_pi c.2.2 (g n) (hclass n))
+      (unaryInputs (NativeRetainedUnaryGeometry.Trine.geometry F aL) false true c.1) c.1
+      (trineRawConfigurations W scale node state c ε hε hsmall
+        hregion hzero hclass d)
+      (faceBuildingAt (trine_inputs F aL) (trineStationaryFace c.2.2)) := by
+  refine recoveredSequence_fullConverges_of_physicalJets (trine_inputs F aL)
+    (trineStationaryFace c.2.2) d (trineStationaryFace_node_mem c.2.2 d (node c))
+    (faceRepOut (trineStationaryFace c.2.2))
+      (trineRawStripSequence W scale node state c ε hε hsmall
+        hregion hzero)
+    (fun n ↦ trineFace_energy_pos_of_class P.local_pos P.local_lt_pi c.2.2
+      ((trineRawStripSequence W scale node state c ε hε hsmall
+        hregion hzero) n) (hclass n))
     ε hε hε0 ?_ ?_ hequation ?_ ?_
   · simpa only [stripCoordC_originalNodeFlag] using hroot
-  · have hfn : (fun n ζ ↦ (g n).complexMap
-        (stripCoordC d q - ((2 * DiscFaceBuildings.sideTime (faceUpper f) - 1 : ℝ) : ℂ) *
+  · have hfn : (fun n ζ ↦ ((trineRawStripSequence W scale node state c ε hε hsmall
+        hregion hzero) n).complexMap
+        (stripCoordC d (originalNodeFlag d c.2.1 (node c)) -
+          ((2 * DiscFaceBuildings.sideTime (faceUpper (trineStationaryFace c.2.2)) - 1 : ℝ) : ℂ) *
           (ε n : ℂ) * ζ)) =
         (fun n ζ ↦ stripMap ((W.trineMeasured c.1 c.2.1 c.2.2 (node c) (ε n) (hε n)).map
           (state c (ε n) (hε n) (hsmall n)))
             (NativeDiscFacePreglue.rescaledPoint c.2.1 (node c) (ε n) ζ)) := by
       funext n ζ
       rw [stripCoordC_originalNodeFlag, trineStationaryFace_upper]
-      change stripMap (g n).map (Complex.equivRealProdCLM _) = _
+      change stripMap ((trineRawStripSequence W scale node state c ε hε hsmall
+        hregion hzero) n).map (Complex.equivRealProdCLM _) = _
       rw [originalRescaling_eq, trineRawStripSequence_map]
     have hlimit := funext (trineStationaryFace_markedReadout c.2.2)
     rw [hfn, hlimit]
     exact hdisc
   · exact Eventually.of_forall fun n ↦
-      (trineFace_energy_of_class P.local_pos P.local_lt_pi c.2.2 (g n) (hclass n)).trans
-        (trineStationaryFace_area c.2.2 (faceRepOut f)).symm
-  · exact Eventually.of_forall fun n ↦ trineStationaryFace_class c.2.2 (g n) (hclass n)
+      (trineFace_energy_of_class P.local_pos P.local_lt_pi c.2.2 ((trineRawStripSequence W scale node state c ε hε hsmall
+        hregion hzero) n) (hclass n)).trans
+        (trineStationaryFace_area c.2.2 (faceRepOut (trineStationaryFace c.2.2))).symm
+  · exact Eventually.of_forall fun n ↦
+      trineStationaryFace_class c.2.2 ((trineRawStripSequence W scale node state c ε hε hsmall
+        hregion hzero) n) (hclass n)
 
 end Trine
 

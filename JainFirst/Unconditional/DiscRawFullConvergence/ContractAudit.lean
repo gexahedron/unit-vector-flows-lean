@@ -117,20 +117,14 @@ variable {V E : Type} [Fintype V] [Fintype E] [DecidableEq E]
     stripResidual (P.data s) ((W.ordinaryMeasured s face (node face) (ε n) (positive n)).map
       (C face (ε n) (positive n) (inRange n))) p = 0)
 
-local notation "raw" => ordinaryRawStripSequence W hw s scale node C face ε positive inRange
-  regional smooth equation
 
-variable (classAddition : ∀ n, (raw n).polygonClass =
+variable (classAddition : ∀ n, ((ordinaryRawStripSequence W hw s scale node C face ε positive inRange regional smooth equation) n).polygonClass =
   (chordStationaryStrip (P.data s) face.1).polygonClass +
     PolygonClass.disc (X := TopCat.of (Dart E → UnitSphere))
       (stripLabels G.vertexConstraint (edgeStage s)) face.2.1
         (ordinaryFaceDiscClass G φ P face.2.2))
   (d : PolygonDomain 1)
 
-local notation "native" => ordinaryRawConfigurations W hw s scale node C face ε positive inRange
-  regional smooth equation classAddition d
-local notation "assigned" => ordinaryStationaryFace G φ P face.2.2
-local notation "flagOnSide" => ordinaryStationaryFace_node_mem G φ P face.2.2 d (node face)
 
 /-- Independent full original-family contract: every stage (with no
 nonempty-stage restriction), both physical sides, every supplied face,
@@ -150,12 +144,12 @@ theorem ordinaryOriginalContract
       (fun ζ ↦ (fibreRepresentative face.2.2).map.val
         (((fibreRepresentative face.2.2).mark 0 : ℂ) * ((ζ - Complex.I) / (ζ + Complex.I)))))
     (equationLimits : OriginalEquationsAtPhysicalWindows (stage_inputs G φ P s)
-      assigned d flagOnSide (faceRepOut assigned) native ε) :
+      (ordinaryStationaryFace G φ P face.2.2) d (ordinaryStationaryFace_node_mem G φ P face.2.2 d (node face)) (faceRepOut (ordinaryStationaryFace G φ P face.2.2)) (ordinaryRawConfigurations W hw s scale node C face ε positive inRange regional smooth equation classAddition d) ε) :
     FullConverges (NativeRetainedUnaryGeometry.Stage.geometry G φ P s)
       (NativeRetainedUnaryGeometry.Stage.boundaryStructure (E := E))
       ![none, some s]
       (unaryInputs (NativeRetainedUnaryGeometry.Stage.geometry G φ P s) none (some s) face.1)
-      face.1 native (faceBuildingAt (stage_inputs G φ P s) assigned) :=
+      face.1 (ordinaryRawConfigurations W hw s scale node C face ε positive inRange regional smooth equation classAddition d) (faceBuildingAt (stage_inputs G φ P s) (ordinaryStationaryFace G φ P face.2.2)) :=
   ordinaryRawSequence_fullConverges W hw s scale node C face ε positive inRange
     regional smooth equation classAddition d tendsToZero rootJets
     ((originalPhysicalJets_iff _ _).1 discJets)
@@ -179,17 +173,12 @@ variable {V E : Type} [Fintype V] [Fintype E] [DecidableEq E]
   (zero : ∀ n, (W.trineMeasured face.1 face.2.1 face.2.2 (node face) (ε n) (positive n)).equation
     (C face (ε n) (positive n) (inRange n)) = 0)
 
-local notation "raw" => trineRawStripSequence W scale node C face ε positive inRange regional zero
 
-variable (classAddition : ∀ n, (raw n).polygonClass =
+variable (classAddition : ∀ n, ((trineRawStripSequence W scale node C face ε positive inRange regional zero) n).polygonClass =
   (chordStationaryStrip (F.data aL) face.1).polygonClass +
     (trineNativeBoundaryClosedClass face.2.1 face.2.2.1.val).val)
   (d : PolygonDomain 1)
 
-local notation "native" => trineRawConfigurations W scale node C face ε positive inRange
-  regional zero classAddition d
-local notation "assigned" => trineStationaryFace face.2.2
-local notation "flagOnSide" => trineStationaryFace_node_mem face.2.2 d (node face)
 
 /-- Independent local-S original-family contract, including both original
 sides, the same marked disc, full integral class, fixed node and physical
@@ -209,11 +198,11 @@ theorem trineOriginalContract
       (fun ζ ↦ (fibreRepresentative face.2.2).map.val
         (((fibreRepresentative face.2.2).mark 0 : ℂ) * ((ζ - Complex.I) / (ζ + Complex.I)))))
     (equationLimits : OriginalEquationsAtPhysicalWindows (trine_inputs F aL)
-      assigned d flagOnSide (faceRepOut assigned) native ε) :
+      (trineStationaryFace face.2.2) d (trineStationaryFace_node_mem face.2.2 d (node face)) (faceRepOut (trineStationaryFace face.2.2)) (trineRawConfigurations W scale node C face ε positive inRange regional zero classAddition d) ε) :
     FullConverges (NativeRetainedUnaryGeometry.Trine.geometry F aL)
       NativeRetainedUnaryGeometry.Trine.boundaryStructure ![false, true]
       (unaryInputs (NativeRetainedUnaryGeometry.Trine.geometry F aL) false true face.1)
-      face.1 native (faceBuildingAt (trine_inputs F aL) assigned) :=
+      face.1 (trineRawConfigurations W scale node C face ε positive inRange regional zero classAddition d) (faceBuildingAt (trine_inputs F aL) (trineStationaryFace face.2.2)) :=
   trineRawSequence_fullConverges W scale node C face ε positive inRange
     regional zero classAddition d tendsToZero rootJets
     ((originalPhysicalJets_iff _ _).1 discJets)
