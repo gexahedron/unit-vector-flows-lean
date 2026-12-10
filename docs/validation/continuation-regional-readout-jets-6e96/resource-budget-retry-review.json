@@ -1,0 +1,22 @@
+{
+  "status": "PASS for resource-budget-only retry; no compiler acceptance",
+  "source_commit": "823065e09d10b0251c770b0f399ce9424fd15f50",
+  "workflow_sha256": "e2b0f0a4c78f1e22fac10cc70c60a31421dc064d604ad13457f4ca398bc02b04",
+  "previous_workflow_sha256": "e7757823b527f90879714b2b08b1f66df2a5f471df03401929b10b570a68894d",
+  "exact_change": "line161 --memory-mib 2600 -> --memory-mib 5200",
+  "jobs": 1,
+  "runner": "ubuntu-24.04",
+  "repository_visibility": "public",
+  "official_runner_ram": "16 GB",
+  "official_runner_source": "https://docs.github.com/en/actions/reference/runners/github-hosted-runners#standard-github-hosted-runners-for-public-repositories",
+  "pinned_standard_workflow_budget_mib": 10000,
+  "reviewed_budget_mib": 5200,
+  "seed_run": 48464673709,
+  "seed_attempt": 1,
+  "seed_artifact": 16366073462,
+  "seed_unchanged": true,
+  "source_audit_manifest_controller_and_provenance_checks_unchanged": true,
+  "fresh_two_root_gate_unchanged": true,
+  "progress_preservation_unchanged": true,
+  "rationale": "The prior strict compiler exited250 with Lean memory_exception at2600MiB, rather than a source diagnostic. Doubling the explicit threshold is below the pinned standard workflow's10000MiB budget and the documented16GB runner capacity; sufficiency is not assumed until fresh replay completes."
+}
