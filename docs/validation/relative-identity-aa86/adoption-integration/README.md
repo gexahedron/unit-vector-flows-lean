@@ -1,10 +1,10 @@
 # Prepared identity-chart adoption
 
-Status: **source candidate; no compiler acceptance**. This directory stages the next integration outside the active source checkout. The nineteen-root build pinned to `b1fe6397662462bec80d7a1c8bac1a2378285829` is unaffected.
+Status: **source candidate; no compiler acceptance**. This directory stages the next integration outside the active source checkout. The nineteen-root build pinned to `193c60d08219743fc2ba860c5f354a3ea880b15f` is unaffected.
 
 ## Exact bases and scope
 
-The identity base is [b1fe6397](https://github.com/gexahedron/unit-vector-flows-lean/commit/b1fe6397662462bec80d7a1c8bac1a2378285829). The moving-section base is merged [PR173, d053b6bc](https://github.com/gexahedron/unit-vector-flows-lean/commit/d053b6bc5f4c52ee5e78bf4da752a9b1a8f34231). The mathematical source is the independently reviewed [61256cf4 adoption candidate](https://github.com/gexahedron/unit-vector-flows-lean/blob/61256cf4c587cfba05628fc5ee1ff358a7de44ae/docs/validation/relative-identity-aa86/adoption-173/adoption-candidate.patch).
+The identity base is [193c60d0](https://github.com/gexahedron/unit-vector-flows-lean/commit/193c60d08219743fc2ba860c5f354a3ea880b15f). The moving-section base is merged [PR173, d053b6bc](https://github.com/gexahedron/unit-vector-flows-lean/commit/d053b6bc5f4c52ee5e78bf4da752a9b1a8f34231). The mathematical source is the independently reviewed [61256cf4 adoption candidate](https://github.com/gexahedron/unit-vector-flows-lean/blob/61256cf4c587cfba05628fc5ee1ff358a7de44ae/docs/validation/relative-identity-aa86/adoption-173/adoption-candidate.patch).
 
 The complete `integration-candidate.patch` contains three added implementation modules, two modified moving-section implementation modules, the expanded identity audit, its contribution manifest, its public inventory, and the lane-specific evidence verifier's count adjustment. It applies to the combined bases; it has not been applied to an active checkout.
 
