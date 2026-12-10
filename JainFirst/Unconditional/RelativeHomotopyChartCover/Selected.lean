@@ -144,6 +144,7 @@ variable {ι : Type*} (δ : ℝ)
     (fun _ : ι ↦ ((ℂ × (R² × R²)) × (RemainingDart edge → R²)))
     δ planes sections readouts domains)
 
+omit [Fintype V] in
 /-- The actual moving round trip retains its two selected members,
 two relative directions, neck-dependent lower track and unchanged upper
 brane. Both full endpoints are on its original starting graph. -/
