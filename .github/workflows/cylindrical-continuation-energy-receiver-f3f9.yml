@@ -1,0 +1,81 @@
+name: Cylindrical energy original evidence receiver (f3f9)
+
+# Source is prepared on astra/energy-evidence-source-f3f9.
+# Only the separately reviewed activation branch can run this workflow.
+"on":
+  push:
+    branches: [astra/energy-evidence-receive-f3f9]
+    paths:
+      - '.github/workflows/cylindrical-continuation-energy-receiver-f3f9.yml'
+      - 'docs/validation/cylindrical-continuation-energy-f3f9/receive_hosted_evidence.py'
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: cylindrical-energy-receiver-f3f9-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  receive-original-evidence:
+    if: github.repository == 'gexahedron/unit-vector-flows-lean'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      PYTHONUNBUFFERED: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+      RECEIVER_SOURCE_SHA256: e3b79c6b9742dbc171c0c7d1135fb9d1a6e58f26d940ee9e7d8366c5fb30a2e3
+    steps:
+      - name: Check out only exact replay inputs and complete Git tree history
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/workflows/cylindrical-continuation-energy-receiver-f3f9.yml
+            /.github/workflows/cylindrical-continuation-energy-f3f9.yml
+            /docs/validation/cylindrical-continuation-energy-f3f9/receive_hosted_evidence.py
+            /docs/validation/cylindrical-continuation-energy-f3f9/verify_evidence.py
+            /docs/validation/cylindrical-continuation-energy-f3f9/extract_audit_review.py
+            /docs/validation/continuation-breaking-value-uniqueness-573d/lean_expr_dag_v1.py
+            /ci/lean/contributions/cylindrical-continuation-energy-20261210-f3f9.json
+            /lean-toolchain
+            /lakefile.toml
+            /lake-manifest.json
+            /tools/lean/ci.py
+            /tools/lean/local_ci.py
+            /tools/lean/lean_gate.py
+            /JainFirst/Unconditional/CylindricalContinuationEnergy/Core.lean
+            /JainFirst/Unconditional/CylindricalContinuationEnergy/Endpoints.lean
+            /JainFirst/Unconditional/CylindricalContinuationEnergy/PhysicalArea.lean
+            /JainFirst/Unconditional/CylindricalContinuationEnergy/PhysicalAreaRelative.lean
+            /JainFirst/Unconditional/CylindricalContinuationEnergy/PhysicalAreaSelected.lean
+            /JainFirst/Unconditional/CylindricalContinuationEnergy/Bounds.lean
+            /JainFirst/Unconditional/CylindricalContinuationEnergy/Paper.lean
+            /JainFirst/Unconditional/CylindricalContinuationEnergy/Audit.lean
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Authenticate original evidence and run the unchanged reviewed tools
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 docs/validation/cylindrical-continuation-energy-f3f9/receive_hosted_evidence.py
+      - name: Retain original evidence and complete review output
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cylindrical-energy-receiver-f3f9-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            .energy-receiver-f3f9/original.zip
+            .energy-receiver-f3f9/provider/
+            .energy-receiver-f3f9/verification-report.json
+            .energy-receiver-f3f9/audit-review/
+            .energy-receiver-f3f9/capsule.json
+            .energy-receiver-f3f9/logs/
+          include-hidden-files: true
+          compression-level: 6
+          retention-days: 30
+          if-no-files-found: error
