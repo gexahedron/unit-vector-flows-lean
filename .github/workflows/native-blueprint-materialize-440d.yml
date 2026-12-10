@@ -1,0 +1,53 @@
+name: Materialize reviewed native continuity evidence (validation only)
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: native-blueprint-materialize-440d-${{ github.event.pull_request.head.sha }}
+  cancel-in-progress: false
+
+jobs:
+  materialize:
+    if: >-
+      github.repository == 'gexahedron/unit-vector-flows-lean' &&
+      github.event.pull_request.head.repo.full_name == 'gexahedron/unit-vector-flows-lean' &&
+      github.event.pull_request.head.ref == 'codex/native-blueprint-materialize-440d-v2' &&
+      github.event.pull_request.base.ref == 'main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - name: Check out the exact owned preparation head
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 2
+          persist-credentials: true
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/workflows/native-blueprint-materialize-440d.yml
+            /docs/validation/continuation-native-continuity-440d/blueprint-materialization/materialize.py
+            /docs/validation/continuation-native-continuity-440d/blueprint-materialization/packet.json
+            /blueprint/atomic/catalogue.json
+            /blueprint/evidence/complete-source-audit.json
+      - name: Verify and publish the exact reviewed output blobs
+        env:
+          JAIN_BP_EVENT_HEAD: ${{ github.event.pull_request.head.sha }}
+          JAIN_BP_HEAD_REPOSITORY: ${{ github.event.pull_request.head.repo.full_name }}
+          JAIN_BP_HEAD_BRANCH: ${{ github.event.pull_request.head.ref }}
+          JAIN_BP_HELPER_SHA256: e3defbc7ee61606bc4b3cfecb0ac447e2de462077fa9dc6a1befe33b3ecba776
+        run: |
+          python3 - <<'PY'
+          import hashlib, os
+          from pathlib import Path
+          helper = Path('docs/validation/continuation-native-continuity-440d/blueprint-materialization/materialize.py')
+          if hashlib.sha256(helper.read_bytes()).hexdigest() != os.environ['JAIN_BP_HELPER_SHA256']:
+              raise SystemExit('Reviewed helper identity mismatch')
+          PY
+          python3 docs/validation/continuation-native-continuity-440d/blueprint-materialization/materialize.py
