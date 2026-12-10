@@ -195,3 +195,152 @@ without a JSON wrapper or added newline. Equality to da23 was established
 by recomputation of every new value, not by carrying forward unverified
 old hashes.
 
+
+## Supplemental semantic review of later main 61607d9d
+
+**Result: PASS for the continuation-energy integration and the reviewed
+proper-ray dependency reduction.** This supplement appends to the exact
+review above, formerly Git blob
+`51fd85a7b28e4f9c017e664998f50dcb7aa727d9` (11,177 bytes; SHA256
+`1942faecee400e75092a70d6102dfbb02d5abadf3957dd8009ea67b7657d2944`).
+Every preceding byte, mathematical finding, H2/M2/run/artifact/receiver
+identity and all 109 actual expression hash values remain unchanged.
+This is a later-main semantic/source review, not a new Lean execution or
+acceptance of any newly introduced topological theorem.
+
+### Exact reviewed delta and original-contract preservation
+
+The independently read main delta is
+`9be8d8d1fdd271c2bebccd57bb9890de8c01b5ec` to
+`61607d9d81dc6be81a988d753e797a2e6d5eaa59`: three commits and 106
+changed paths. Direct immutable file reads bind the former main metadata
+to the complete authenticated baseline at
+`8b5f8a5110d5bdfe9ad5ce5f500a9b16de8ff108`.
+The complete compare is below the provider's file-list cap; it contains
+no Lean-source change. The reviewed manuscript remains exactly:
+
+- Path: `paper/v2_simplified_main/s2_flows_bridgeless_graphs.tex`.
+- Git blob: `989aa144cb30cfc23a40119ad34f10212b403f1c`.
+- Bytes: 151,859.
+- SHA256: `63c5fdce4fa3d0c79533dab36b26072ad22fa229257c98acdb7dcdda53d7ab66`.
+
+The energy target, all five original direct prerequisites and both
+accepted remaining suppliers retain their entire original records.
+More strongly, all 347 records in the energy target's complete dependency
+closure retain their raw subtrees byte for byte in active metadata, the
+catalogue, decisions, active source reviews and the frozen mathematical
+graph. The closure has neither a lost nor an added member. The original
+target digest remains
+`2005a4707e96693fc2f293dfa4d7a6bcbc46ea46f89f0eff28ece45410d1e10e`.
+Both `continuation-maps--breaking-coherent-corrections` and
+`continuation-maps--breaking-physical-equation` remain active and Open.
+The accepted energy conclusion still quantifies over the whole original
+real-neck tail; the later collar reparameterization does not narrow that
+conclusion or add continuity of a correction-state selector.
+
+Across the full graph, the reduction retires six Open records and one
+Conditional record, introduces four Open records, and changes eight
+surviving records. Every surviving status is unchanged. Independent
+transitive-closure reconstruction preserves all 70,409 previous ancestor
+relations between surviving actions and finds 123 added relations, no
+lost relation, no cycle and no dangling dependency. The Jain target's
+closure is the entire new 748-action graph. No theorem is promoted by
+this reduction.
+
+### Mathematical scope of the proper-ray replacement
+
+I read the actual new generic/raw/collar statements, the changed coverage
+and parameter-convergence explanations, and the mathematical reconstruction
+in `blueprint/evidence/proper-ray-native-simplification-20261210/mathematics.md`.
+The shared argument extracts a proper injective ray from the same
+continuous compact-escaping curve in a Hausdorff locally real native
+space. Last visits and compact endpoint arcs give exact strict-tail image
+equalities. Pointwise old-time readback is bounded on bounded new
+prefixes and tends to infinity with the new ray parameter. This does
+not prove eventual injectivity of the original physical-neck curve,
+continuity of the readback, or physical derivative estimates in the new
+parameter.
+
+The three generic tasks and the same-family raw disc FullConverges task
+are explicitly Open. Raw disc convergence precedes collar construction,
+so the proposed escape argument does not assume the collar it is meant
+to build. The original equations, weights, full endpoints, phases,
+actual state/joint derivative indices, native chart realization,
+class addition, tagged faces and quantitative coverage remain paid
+prerequisites. Same-family old maps are evaluated at selected old
+physical times; no replacement recovery or disc is selected.
+
+I independently read the actual source interfaces
+`BrokenEndAcceptance/FibreCollar.lean`,
+`NativeClassFibreBrokenAcceptance/Cofinal.lean`, and
+`Pairwise/NativeCoherentBrokenCollar.lean`. The first permits direct
+collar-record assembly in the actual one-dimensional class stratum with
+pointwise native lifts. Its stronger `ofStrip` helper is not silently
+used to infer openness in the full strip quotient. The cofinal consumer
+takes pointwise original configurations, every-tail coverage and raw
+forward FullConverges, with no continuous physical-time selector.
+The reciprocal-neck adapter can be instantiated with the new embedded
+ray, retaining the literal old-map readback at its selected time.
+The changed parameter criterion therefore uses injectivity of the new
+ray, not an unproved inverse for the old physical scale.
+
+The manuscript's moduli-space use is a compact one-dimensional
+topological manifold with boundary; it does not require a smooth inverse
+for this physical gluing parameter. No paper mismatch or improper
+formalization credit was found in this reviewed reduction. This finding
+does not accept the still-Open generic theorems or native collar
+applications as compiled proofs.
+
+The retired peer
+`continuation-maps--breaking-local-fullness` Conditional theorem retains
+its exact full catalogue record. Its original active record and source
+review are copied exactly to
+`blueprint/atomic/history/proper-ray-native-simplification-20261210-before.json`;
+the complete accepted top-level receipt remains unchanged in the source
+audit and is also preserved in that history. All 15 archived original
+or changed-survivor records match their former values. All 3,165 previous
+source fingerprints are unchanged; the sole added fingerprint cites the
+unchanged `JainFirst/Unconditional/Gluing/CollarGluing.lean`, without
+new theorem acceptance.
+
+### New publication baseline and geometry
+
+| Quantity | Main 9be8d8d1 | Main 61607d9d | Expected after only the accepted energy publication |
+| --- | ---: | ---: | ---: |
+| Active actions | 751 | 748 | 748 |
+| Dependency arrows | 2,008 | 2,022 | 2,019 |
+| Formalized | 610 | 610 | 610 |
+| Open | 131 | 129 | 128 |
+| Conditional | 10 | 9 | 10 |
+
+The last column is a prospective target-only delta, not a claim that the
+new publisher output has already been observed. The previous README
+candidate with 751 actions is obsolete and must not be attached to this
+baseline. The later publisher comparison must preserve this new main,
+including its archived peer proofs and four explicitly Open replacements.
+
+The complete frozen-layout comparison preserves every one of the 744
+surviving node subtrees, all 1,976 surviving arrow subtrees and all 42
+decorative subtrees byte for byte. Four new nodes reuse exact retired
+node boundaries and centres. The outer viewport and graph attributes
+are unchanged. The layout-area control changes only node membership
+lists; area/panel definitions and geometry are unchanged.
+
+| New baseline file | SHA256 |
+| --- | --- |
+| `blueprint/milestones.json` | `3a7e36c6602d4dd2b69de782f95d1ab4643a8de6925cf79ea416e4be39ea7d42` |
+| `blueprint/atomic/catalogue.json` | `aa9365fd32de72df06594302a8caa45f59ac76a385864f10ceef112abcfa9f3f` |
+| `blueprint/evidence/complete-source-audit.json` | `b500a467e557783dff39df7556da19c8035a838216be824bf90e78f4adbc6445` |
+| `blueprint/frozen.json` | `088c0b3e319ba022e82a7ce7b154955171df0338c96fae489daebb5f7019d5cd` |
+| `blueprint/frozen_layout.json` | `44c9c8ab675b11ff9759f2ee992c742ef42c59256443b915e7c87bdd9863f3cc` |
+| `blueprint/frozen.lock.json` | `fd37b08b85a91259f5e0c56e75d91893c4789ce3090604affca0c245b706d3f1` |
+| `blueprint/layout_areas.json` | `6e09486ac97a61d10495620ebd95456d385e07b01703068c8baf1f7b7388bb44` |
+
+The frozen lock correctly binds all three referenced structure/layout/area
+files and the new 748/2,022 counts. The energy target and both surviving
+suppliers retain their original positions and panel membership.
+The publication acceptance may bind the updated layout-area control
+and this appended review while retaining the exact accepted 91/18
+expression maps, 30 proof/source-control pins and unchanged publisher.
+The normal publisher's actual subsequent output still requires its
+separate complete diff, original-contract and frozen-geometry review.
