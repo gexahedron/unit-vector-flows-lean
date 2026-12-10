@@ -4,6 +4,7 @@ public import JainFirst.Unconditional.DiscRawFullConvergence.PhysicalDiscJets
 public import JainFirst.Unconditional.DiscFaceBuildings.ConsumerFit
 public import JainFirst.Unconditional.DiscGaugeClauses.ConsumerFit
 public import JainFirst.Unconditional.PuncturedLevels.MapClause
+import JainFirst.Floer.V4.Cards.NodesDomains
 
 /-!
 # Assemble raw physical disc sequences into their assigned full building
@@ -116,7 +117,8 @@ theorem root_node_avoid
   intro p hp _
   have hpq : p = stripCoordC d q := by simpa only [Finset.mem_coe, Finset.mem_singleton] using hp
   subst p
-  refine ⟨0, (q : OnePoint ℂ), ((1 : ℂ) : OnePoint ℂ), rfl, Or.inl ⟨rfl, ?_⟩⟩
+  refine ⟨⟨0, by change 0 < 1; decide⟩, (q : OnePoint ℂ),
+    ((1 : ℂ) : OnePoint ℂ), rfl, Or.inl ⟨rfl, ?_⟩⟩
   rw [stripCoordC_re, stripCoordC_im]
   change (unaryFullStripChart d (unaryStripCoordinate d q) : OnePoint ℂ) = (q : OnePoint ℂ)
   exact congrArg (fun p : ℂ ↦ (p : OnePoint ℂ))
@@ -145,7 +147,13 @@ theorem PhysicalFaceSequence.parametrizedConverges
   have hcenter : ∀ n : ℕ, (stripCoordC d q).im = sideTime (faceUpper f) := by
     intro _
     rw [stripCoordC_im]
-    exact unaryTime_of_mem_sideIndex hq
+    have hqSurface := d.side_subset_surface (faceSideIndex f) hq
+    calc
+      (unaryStripCoordinate d q).2 =
+          unaryTime d (unaryFullStripChart d (unaryStripCoordinate d q)) :=
+        (unaryTime_fullStripChart d (unaryStripCoordinate_mem d hqSurface)).symm
+      _ = unaryTime d q := congrArg (unaryTime d) (unaryStripChart_coordinate d hqSurface)
+      _ = sideTime (faceUpper f) := unaryTime_of_mem_sideIndex hq
   have hflag : (1 : ℂ) ∈ nodeFlags bb 1 :=
     one_mem_nodeFlags_discBuilding (faceData_valid hI f d hq v) rfl
   have hmap : ∀ w, AllChartMapConverges (I := I)
@@ -176,7 +184,9 @@ theorem PhysicalFaceSequence.parametrizedConverges
     fun w ↦ smoothClauseAt_of_allChartMapConverges D J bb w _ _ (hmap w)
   have henergy : Tendsto (fun n ↦ (u n).val.2.solution.energy) atTop (𝓝 (bb.energy D J)) := by
     rw [show bb.energy D J = v.val.map.val.area form from faceParametrized_energy hI f d hq v]
-    exact tendsto_const_nhds.congr' h.exact_energy.symm
+    apply tendsto_const_nhds.congr'
+    filter_upwards [h.exact_energy] with n hn
+    exact hn.symm
   have hclass : ∀ᶠ n in atTop,
       D.configurationClass ![a, b] (unaryInputs D a b z) z (u n) = bb.class D J := by
     rw [show bb.class D J = JainFirst.PolygonClass.disc (X := TopCat.of M) L
