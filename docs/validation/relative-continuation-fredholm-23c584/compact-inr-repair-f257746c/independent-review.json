@@ -1,0 +1,149 @@
+{
+  "schema": "relative-parameter-fredholm-compact-inr-derivative-review-23c584/v1",
+  "reviewer": "paper_gap_audit",
+  "status": "source_accepted_full_module_compilation_pending",
+  "commit": "f257746ce7d2dbc191b1248b9b48835763ff4b3a",
+  "tree": "c2ecf8a185c0c670e3a74098b27f583855e375d7",
+  "sole_parent": "f66bbe0ce2429ab27d00c86a27c86a46d8e9bf97",
+  "complete_tree_delta_count": 2,
+  "files": [
+    {
+      "module": "OperatorCoefficients",
+      "path": "JainFirst/Pairwise/NativeRelativeContinuationSectionCompactOperatorCoefficients.lean",
+      "old_blob": "cca076f30017dc03fe8aceac5278c8bc25ed6a30",
+      "new_blob": "6e27e459ff81da3d9b05366916f7b81c7300def9",
+      "sha256": "e2476c8ed646d83e73c9967189dbcb568245d0265a0c357c27761b6fd4ea653d",
+      "bytes": 13833,
+      "checks": {
+        "inverse_exact": true,
+        "public_text_heads_equal": true,
+        "headers": [
+          "stateBackground_smooth",
+          "statePrincipal",
+          "statePotential",
+          "statePrincipal_smooth",
+          "statePotential_readout",
+          "statePotential_smooth",
+          "exists_stateCoefficient_bound",
+          "stateLinearization_ae",
+          "exists_exactStateOperator"
+        ],
+        "imports_options_equal": true
+      },
+      "exact_changes": [
+        {
+          "old_line": 90,
+          "new_line": 90,
+          "old": "",
+          "new": "private local instance compactOperatorInrNormedSpace\n    (index : Type) [Fintype index] :\n    NormedSpace ℝ\n      ((index → R²) →L[ℝ] (CompactReadoutJet index × (index → R²))) := by\n  let _ : SMulCommClass ℝ ℝ (CompactReadoutJet index × (index → R²)) :=\n    smulCommClass_self ℝ (CompactReadoutJet index × (index → R²))\n  exact ContinuousLinearMap.toNormedSpace\n    (𝕜 := ℝ) (𝕜₂ := ℝ) (𝕜' := ℝ) (E := index → R²)\n    (F := CompactReadoutJet index × (index → R²)) (σ₁₂ := RingHom.id ℝ)\n"
+        },
+        {
+          "old_line": 153,
+          "new_line": 163,
+          "old": "      (ContinuousLinearMap.inr ℝ Jet Fibre) (0 : Fibre) :=\n    (hasFDerivAt_const (𝕜 := ℝ) (P.reference.background z) (0 : Fibre)).prodMk\n      (hasFDerivAt_id (𝕜 := ℝ) (0 : Fibre))",
+          "new": "      (ContinuousLinearMap.inr ℝ Jet Fibre) (0 : Fibre) := by\n    let ι : Fibre →L[ℝ] Jet × Fibre := ContinuousLinearMap.inr ℝ Jet Fibre\n    have h : HasFDerivAt\n        (fun x : Fibre ↦ ι x + (P.reference.background z, (0 : Fibre))) ι (0 : Fibre) :=\n      (hasFDerivAt_add_const_iff (𝕜 := ℝ) (f := fun x : Fibre ↦ ι x)\n        (f' := ι) (x := (0 : Fibre)) (P.reference.background z, (0 : Fibre))).2\n        (ι.hasFDerivAt (x := (0 : Fibre)))\n    simpa [ι] using h"
+        }
+      ]
+    },
+    {
+      "module": "CoefficientTail",
+      "path": "JainFirst/Pairwise/NativeRelativeContinuationSectionCompactCoefficientTail.lean",
+      "old_blob": "f5584792f884a870ee5487f76d2d79c962e52cf4",
+      "new_blob": "de0f2a0d1ee7e6639e46b9a0ca67c85e4b001387",
+      "sha256": "cc7a5b2c1c9cdf2ec5681ff97711fcd2ceb591a214f6dcb612d1c503c71ade8f",
+      "bytes": 15209,
+      "checks": {
+        "inverse_exact": true,
+        "public_text_heads_equal": true,
+        "headers": [
+          "stateCoefficient_limit_of_fullBackground",
+          "exactTimeReference"
+        ],
+        "imports_options_equal": true
+      },
+      "exact_changes": [
+        {
+          "old_line": 86,
+          "new_line": 86,
+          "old": "",
+          "new": "private local instance compactTailInrNormedSpace\n    (index : Type) [Fintype index] :\n    NormedSpace ℝ\n      ((index → R²) →L[ℝ] (CompactReadoutJet index × (index → R²))) := by\n  let _ : SMulCommClass ℝ ℝ (CompactReadoutJet index × (index → R²)) :=\n    smulCommClass_self ℝ (CompactReadoutJet index × (index → R²))\n  exact ContinuousLinearMap.toNormedSpace\n    (𝕜 := ℝ) (𝕜₂ := ℝ) (𝕜' := ℝ) (E := index → R²)\n    (F := CompactReadoutJet index × (index → R²)) (σ₁₂ := RingHom.id ℝ)\n"
+        },
+        {
+          "old_line": 180,
+          "new_line": 190,
+          "old": "        (ContinuousLinearMap.inr ℝ Jet Fibre) (0 : Fibre) :=\n      (hasFDerivAt_const (𝕜 := ℝ) (a t) (0 : Fibre)).prodMk\n        (hasFDerivAt_id (𝕜 := ℝ) (0 : Fibre))",
+          "new": "        (ContinuousLinearMap.inr ℝ Jet Fibre) (0 : Fibre) := by\n      let ι : Fibre →L[ℝ] Jet × Fibre := ContinuousLinearMap.inr ℝ Jet Fibre\n      have h : HasFDerivAt\n          (fun x : Fibre ↦ ι x + (a t, (0 : Fibre))) ι (0 : Fibre) :=\n        (hasFDerivAt_add_const_iff (𝕜 := ℝ) (f := fun x : Fibre ↦ ι x)\n          (f' := ι) (x := (0 : Fibre)) (a t, (0 : Fibre))).2\n          (ι.hasFDerivAt (x := (0 : Fibre)))\n      simpa [ι] using h"
+        },
+        {
+          "old_line": 223,
+          "new_line": 238,
+          "old": "        (ContinuousLinearMap.inr ℝ Jet Fibre) (0 : Fibre) :=\n      (hasFDerivAt_const (𝕜 := ℝ) (a t) (0 : Fibre)).prodMk\n        (hasFDerivAt_id (𝕜 := ℝ) (0 : Fibre))",
+          "new": "        (ContinuousLinearMap.inr ℝ Jet Fibre) (0 : Fibre) := by\n      let ι : Fibre →L[ℝ] Jet × Fibre := ContinuousLinearMap.inr ℝ Jet Fibre\n      have h : HasFDerivAt\n          (fun x : Fibre ↦ ι x + (a t, (0 : Fibre))) ι (0 : Fibre) :=\n        (hasFDerivAt_add_const_iff (𝕜 := ℝ) (f := fun x : Fibre ↦ ι x)\n          (f' := ι) (x := (0 : Fibre)) (a t, (0 : Fibre))).2\n          (ι.hasFDerivAt (x := (0 : Fibre)))\n      simpa [ι] using h"
+        }
+      ]
+    }
+  ],
+  "mathematical_review": {
+    "canonical_instances": "Both private local instances directly return the existing ContinuousLinearMap.toNormedSpace for the exact Fibre ->L[Real] (Jet x Fibre) space, with all scalar fields Real and identity ring homomorphism. The commutation witness is smulCommClass_self for the existing real module. No alternative norm, topology, scalar action or caller structure is supplied.",
+    "supplier": {
+      "repository": "leanprover-community/mathlib4",
+      "commit": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+      "path": "Mathlib/Analysis/Normed/Operator/Basic.lean",
+      "git_blob": "ee472dbc24591cc2192fd804db8c0f3ab1aa3511",
+      "line": 394,
+      "definition": "ContinuousLinearMap.toNormedSpace {k'} [NormedField k'] [NormedSpace k' F] [SMulCommClass k2 k' F] : NormedSpace k' (E ->SL[sigma] F) := <opNorm_smul_le>."
+    },
+    "derivative_identity": "Let iota = ContinuousLinearMap.inr Real Jet Fibre. For each original background b, the affine map x |-> iota x + (b,0) is pointwise exactly x |-> (b,x). Its derivative is the literal iota at the original Fibre zero. The new proof uses iota.hasFDerivAt and hasFDerivAt_add_const_iff, then simp; it does not change b or the target map.",
+    "sites": [
+      {
+        "module": "OperatorCoefficients",
+        "background": "P.reference.background z",
+        "basepoint": "(0 : Fibre)",
+        "use": "statePotential_readout's original chain-rule inclusion"
+      },
+      {
+        "module": "CoefficientTail",
+        "background": "a t",
+        "basepoint": "(0 : Fibre)",
+        "use": "first original tail readout derivative"
+      },
+      {
+        "module": "CoefficientTail",
+        "background": "a t",
+        "basepoint": "(0 : Fibre)",
+        "use": "second original tail readout derivative"
+      }
+    ],
+    "same_native_operator": true,
+    "same_coefficient_fields": true,
+    "same_asymptotic_jets": true,
+    "same_tail_orientation_caps_bounds_and_weight": true,
+    "new_caller_hypotheses": 0
+  },
+  "preservation": {
+    "public_headers_unchanged": 11,
+    "imports_unchanged": true,
+    "options_and_budgets_unchanged": true,
+    "new_private_instances": 2,
+    "new_public_heads": 0,
+    "audit": "Existing CompactAudit enumerates every actual origin declaration including these two private aliases; fixed required-head/root counts remain unchanged.",
+    "scope": {
+      "roots": 43,
+      "audits": 6,
+      "origin_checks": 38,
+      "distinct_origins": 37,
+      "required_checks": 69,
+      "distinct_heads": 66,
+      "definition_bodies": 3
+    }
+  },
+  "diagnostic_boundary": {
+    "input": "Actual43 failed build b840/f66 has canonical CLM module/inclusion elaboration failures.",
+    "isolated_probe": "Parent and builder report an exact-compiler isolated combined probe passing, including warnings. This reviewer did not rerun or treat it as full module acceptance.",
+    "remaining_issue": "Builder separately investigates the actual P.zeroth Module-context statement. This review does not assert f257 resolves that issue or all downstream diagnostics."
+  },
+  "compiler_execution": false,
+  "compiler_acceptance": false,
+  "action_status": "open",
+  "blueprint_changed": false
+}
