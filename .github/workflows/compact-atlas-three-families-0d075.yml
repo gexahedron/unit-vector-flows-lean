@@ -1,0 +1,103 @@
+name: Extract three exact compact atlas prerequisites 0d075
+
+on:
+  push:
+    branches:
+      - codex/compact-atlas-three-families-0d075
+    paths:
+      - .github/workflows/compact-atlas-three-families-0d075.yml
+      - tools/lean/compact-atlas-three-families-0d075/**
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: compact-atlas-three-families-0d075
+  cancel-in-progress: false
+
+jobs:
+  extract-exact-original-families:
+    if: github.repository == 'gexahedron/unit-vector-flows-lean' && github.ref == 'refs/heads/codex/compact-atlas-three-families-0d075'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - name: Authenticate reviewed extractor and preserve selected original bytes
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          EXTRACTOR_BLOB: ae0e6bbe0c3bf5baf8793e231648804805af9f83
+          TRANSPORT_BLOB: 090d6505b89b7b9921cf0ca4e7130a260c7ce1ea
+          READER_BLOB: f57bff832fa879ab26d49ef8174cf9fc8a97fa3b
+          SPEC_BLOB: ad0540dfa3c17e3a0392f6575c7165d80c9539b7
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import base64
+          import hashlib
+          import json
+          import os
+          from pathlib import Path
+          import subprocess
+          import sys
+          import urllib.request
+
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self, req, fp, code, msg, headers, newurl):
+                  return None
+
+          try:
+              folder = Path(os.environ["RUNNER_TEMP"]) / (
+                  "jain-compact-atlas-three-families-0d075-" + os.environ["GITHUB_RUN_ID"] + "-" +
+                  os.environ["GITHUB_RUN_ATTEMPT"])
+              folder.mkdir()
+              for variable, name, digest in (
+                  ("EXTRACTOR_BLOB", "extract.py", "5e83cca7665b1d7fb5e43af07e794f9b48cf8a0f1810c0c2c138963f205a0c0a"),
+                  ("TRANSPORT_BLOB", "transport.py", "f41f0556113c2fa4f0d85437815dca410ebb0cea060c8f09bb81ec1e35ff3440"),
+                  ("READER_BLOB", "stream_json_tables.py", "4161c2ecba5b5a3cdae2d7c71c6bc5c8fc11c4c0ec4bb56d22c36efe8b0caeec"),
+                  ("SPEC_BLOB", "transfer-spec.json", "42424d93eb65fecc507c1300c584f4090e8bbd66290af6fc426c67f104700ee1"),
+              ):
+                  expected = os.environ[variable]
+                  request = urllib.request.Request(
+                      "https://api.github.com/repos/gexahedron/unit-vector-flows-lean/git/blobs/" + expected,
+                      headers={
+                          "Authorization": "Bearer " + os.environ["GH_TOKEN"],
+                          "Accept": "application/vnd.github+json",
+                          "X-GitHub-Api-Version": "2022-11-28",
+                          "User-Agent": "jain-0d075-exact-family-bootstrap",
+                      })
+                  with urllib.request.build_opener(NoRedirect()).open(request, timeout=90) as response:
+                      payload = response.read(1024 * 1024 + 1)
+                  if len(payload) > 1024 * 1024:
+                      raise ValueError("Reviewed blob response exceeds bound")
+                  record = json.loads(payload)
+                  source = base64.b64decode("".join(record["content"].split()), validate=True)
+                  actual = hashlib.sha1(b"blob " + str(len(source)).encode() + b"\0" + source).hexdigest()
+                  if (record["sha"] != expected or record["encoding"] != "base64" or
+                          actual != expected or len(source) != record["size"] or
+                          hashlib.sha256(source).hexdigest() != digest):
+                      raise ValueError("Reviewed blob identity differs")
+                  with (folder / name).open("xb") as output:
+                      output.write(source)
+              subprocess.run([sys.executable, "-m", "py_compile",
+                              str(folder / "extract.py"), str(folder / "transport.py"),
+                              str(folder / "stream_json_tables.py")], check=True)
+              completed = subprocess.run([
+                  sys.executable, str(folder / "extract.py"),
+                  "--spec", str(folder / "transfer-spec.json"), "--work", str(folder / "work"),
+              ])
+              raise SystemExit(completed.returncode)
+          except Exception as error:
+              print("Reviewed exact-family bootstrap stopped with " + type(error).__name__,
+                    file=sys.stderr)
+              raise SystemExit(1)
+          PY
+      - name: Preserve complete selected-family transport evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: compact-atlas-three-families-0d075-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/jain-compact-atlas-three-families-0d075-${{ github.run_id }}-${{ github.run_attempt }}/work/bundle/*
+          if-no-files-found: warn
+          retention-days: 14
+          compression-level: 0
