@@ -1,0 +1,1449 @@
+diff --git a/JainFirst/Pairwise/NativeRelativeContinuationSectionMovingAttachment.lean b/JainFirst/Pairwise/NativeRelativeContinuationSectionMovingAttachment.lean
+--- a/JainFirst/Pairwise/NativeRelativeContinuationSectionMovingAttachment.lean
++++ b/JainFirst/Pairwise/NativeRelativeContinuationSectionMovingAttachment.lean
+@@ -89,6 +89,108 @@
+   [TopologicalSpace H₁] {I₁ : ModelWithCorners ℝ B₁ H₁} [I₁.Boundaryless]
+   [TopologicalSpace N₀] [ChartedSpace H₀ N₀] [IsManifold I₀ ∞ N₀]
+   [TopologicalSpace N₁] [ChartedSpace H₁ N₁] [IsManifold I₁ ∞ N₁]
++
++/-- Construct the full native section on the caller's exact supplied reference.
++No reference, frame, tube, weight or completed source is reselected. This
++is the existing producer proof after its independent reference choice. -/
++theorem movingRelative_nativeContinuationSection_at_reference
++    {R : ℝ} {hR : 0 < R} (W : NativeCylindricalTestWindow hR) (forward : Bool)
++    {form : SmoothTwoForm Model Target} (hform : form.IsNondegenerate)
++    {A : StripData form} {O K : Set Target}
++    (Kplus Kminus : AdmissibleContinuationFamily
++      (ContinuationData.ofStripData A) A A O K)
++    (bplus bminus : HilbertParameters) (p₀ : Parameter)
++    (j₀ : SmoothEmbedding I₀ Model ∞ N₀ Target)
++    (j₁ : SmoothEmbedding I₁ Model ∞ N₁ Target)
++    (K₀ : Set ((UnitSphere × UnitSphere) × (Index → UnitSphere)))
++    {input output : C(ChordInterval, Target)}
++    (u : ContinuationStrip (translatedData Kplus Kminus bplus bminus p₀.1 p₀.2)
++      (fun c ↦ cobordismFixedBoundaryLower (profile W forward p₀.1 c) K₀)
++      (fun _ ↦ range j₁) input output)
++    {δ : ℝ} (C : MovingReferenceReadout W forward j₀ j₁ K₀ p₀.1 u δ) :
++    ∃ (Ψ : StripW1p δ C.planes 4 × Parameter → TargetLp)
++      (L : StripW1p δ C.planes 4 →L[ℝ] TargetLp)
++      (Bparam : Parameter →L[ℝ] TargetLp),
++      @ContDiffOn ℝ _ (StripW1p δ C.planes 4 × Parameter) _
++        (by
++          letI : NormedSpace ℝ (StripW1p δ C.planes 4) :=
++            Submodule.normedSpace (𝕜 := ℝ) (R := ℝ) (StripW1p δ C.planes 4)
++          exact Prod.normedSpace) TargetLp _ _ (∞ : ℕ∞ω)
++        Ψ (C.tube.region ×ˢ (univ : Set Parameter)) ∧
++      Ψ (0, p₀) = 0 ∧
++      HasFDerivAt (fun b ↦ Ψ (b, p₀)) L 0 ∧
++      HasFDerivAt Ψ (L.coprod Bparam) (0, p₀) ∧
++      (∀ b : StripW1p δ C.planes 4, L b =ᵐ[ν] fun z ↦
++        (b.val z).2.1 +
++          (relativeMovingTube W forward C.tube p₀.1 p₀.1).continuationPrincipalInFrame
++            (translatedData Kplus Kminus bplus bminus p₀.1 p₀.2) z 0 (b.val z).2.2 +
++        fderiv ℝ ((relativeMovingTube W forward C.tube p₀.1 p₀.1).continuationZerothResidualInFrame
++          (translatedData Kplus Kminus bplus bminus p₀.1 p₀.2) z) 0 (b.val z).1) ∧
++      (∀ p : Parameter, Bparam p =ᵐ[ν] fun z ↦ Real.exp (δ * |z.1|) •
++        fderiv ℝ (fun q : Parameter ↦
++          ((relativeMovingTube W forward C.tube p₀.1 q.1).frame 0 z : Fibre ≃L[ℝ] Fibre)
++            (continuationNativeResidual (translatedData Kplus Kminus bplus bminus q.1 q.2)
++              ((relativeMovingTube W forward C.tube p₀.1 q.1).map 0) z)) p₀ p) ∧
++      (∀ b ∈ C.tube.core, ∀ p ∈ movingNeckNeighborhood p₀.1,
++        ContMDiffOn 𝓘(ℝ, Point) Model ∞
++          (stripMap ((relativeMovingTube W forward C.tube p₀.1 p.1).map b)) Floer.closedStrip ∧
++        Ψ (b, p) =ᵐ[ν] fun z ↦ Real.exp (δ * |z.1|) •
++          (relativeMovingTube W forward C.tube p₀.1 p.1).frame b z
++            (continuationNativeResidual (translatedData Kplus Kminus bplus bminus p.1 p.2)
++              ((relativeMovingTube W forward C.tube p₀.1 p.1).map b) z)) ∧
++      (∀ b ∈ C.tube.core, ∀ p ∈ movingNeckNeighborhood p₀.1,
++        Ψ (b, p) = 0 ↔ ∀ z ∈ Floer.openStrip,
++          continuationNativeResidual (translatedData Kplus Kminus bplus bminus p.1 p.2)
++            ((relativeMovingTube W forward C.tube p₀.1 p.1).map b) z = 0) ∧
++      (∀ b ∈ C.tube.region, ∀ p ∈ movingNeckNeighborhood p₀.1,
++        Ψ (b, p) = 0 → ∀ᵐ z ∂ν, let ξ := C.tube.fullBoundedValue b z
++          SpatialStripTube.coordinateWeakDerivative b z (1, 0) +
++            (relativeMovingTube W forward C.tube p₀.1 p.1).continuationPrincipalInFrame
++              (translatedData Kplus Kminus bplus bminus p.1 p.2) z ξ
++                (SpatialStripTube.coordinateWeakDerivative b z (0, 1)) +
++            (relativeMovingTube W forward C.tube p₀.1 p.1).continuationZerothResidualInFrame
++              (translatedData Kplus Kminus bplus bminus p.1 p.2) z ξ = 0) := by
++  obtain ⟨G, F, hG, hF, hGn, hFn⟩ :=
++    moving_coefficients_of_retained_readout W forward hform Kplus Kminus bplus bminus
++      C.tube p₀.1 C.readout C.readout_smooth C.clock C.clock_smooth C.feature
++      C.feature_smooth C.clock_eq C.readout_eq C.background C.backgroundDomain
++      C.background_mem C.background_jet C.coefficientDomain
++  let Ψ := C.tube.spatialRelativeSection C.background C.backgroundDomain
++    C.backgroundDomain_open p₀ G F hG hF (|p₀.1| + 3)
++  let L := C.tube.spatialLinearization C.background C.backgroundDomain C.backgroundDomain_open
++    (fun x ↦ G (p₀, x)) (fun x ↦ F (p₀, x))
++    (contDiffOn_coeff_freeze p₀ hG) (contDiffOn_coeff_freeze p₀ hF)
++  obtain ⟨hSmooth, hL, hCore, _, _⟩ :=
++    moving_section_realizes W forward Kplus Kminus bplus bminus C.tube p₀ u C.map_zero
++      C.background C.backgroundDomain C.backgroundDomain_open G F hG hF C.background_mem hGn hFn
++  obtain ⟨hZero, Bparam, hTotal, hParam⟩ :=
++    moving_section_jointAtCenter W forward Kplus Kminus bplus bminus C.tube p₀ u C.map_zero
++      C.background C.backgroundDomain C.backgroundDomain_open G F hG hF C.background_mem hGn hFn
++  have hState := moving_stateDerivative_native W forward Kplus Kminus bplus bminus
++    C.tube p₀ u C.map_zero C.background C.backgroundDomain C.backgroundDomain_open
++    G F hG hF C.background_mem hGn hFn
++  have hFreeze := moving_coefficient_freeze W forward Kplus Kminus bplus bminus
++    C.tube p₀ C.background F hFn
++  have hMap : (C.tube.postcomposeContinuationGauge
++      (relativeContinuationTubeGauge W forward p₀.1 p₀.1)).map 0 = u.map := by
++    change (relativeMovingTube W forward C.tube p₀.1 p₀.1).map 0 = u.map
++    rw [relativeMovingTube_map_reference]
++    exact C.map_zero
++  refine ⟨Ψ, L, Bparam, hSmooth, hZero, hL, hTotal, hState, hParam, hCore, ?_, ?_⟩
++  · intro b hb p hp
++    exact C.tube.nativeRelativeContinuation_gauge_core_zero_iff_nativeEquation
++      (fun q : Parameter ↦ translatedData Kplus Kminus bplus bminus q.1 q.2)
++      p₀ (fun q : Parameter ↦ relativeContinuationTubeGauge W forward p₀.1 q.1)
++      u hMap C.background C.backgroundDomain C.backgroundDomain_open G F hG hF
++      C.background_mem (movingNeckNeighborhood p₀.1) (movingNeckNeighborhood_mem_nhds p₀)
++      hGn hFn (|p₀.1| + 3) hFreeze hb p hp
++  · intro b hb p hp hzero
++    exact C.tube.nativeRelativeContinuation_gauge_completed_zero_weakEquation
++      (fun q : Parameter ↦ translatedData Kplus Kminus bplus bminus q.1 q.2)
++      p₀ (fun q : Parameter ↦ relativeContinuationTubeGauge W forward p₀.1 q.1)
++      u hMap C.background C.backgroundDomain C.backgroundDomain_open G F hG hF
++      C.background_mem (movingNeckNeighborhood p₀.1) (movingNeckNeighborhood_mem_nhds p₀)
++      hGn hFn (|p₀.1| + 3) hFreeze hb p hp hzero
+ 
+ /-- Construct the native reference tube and the full moving relative
+ section.  No finite-readout, coefficient-smoothness, coefficient-readback,
+@@ -153,47 +255,10 @@
+             (relativeMovingTube W forward C.tube p₀.1 p.1).continuationZerothResidualInFrame
+               (translatedData Kplus Kminus bplus bminus p.1 p.2) z ξ = 0) := by
+   obtain ⟨C⟩ := exists_movingReferenceReadout W forward j₀ j₁ K₀ hj₀ p₀.1 u hδ hEnd
+-  obtain ⟨G, F, hG, hF, hGn, hFn⟩ :=
+-    moving_coefficients_of_retained_readout W forward hform Kplus Kminus bplus bminus
+-      C.tube p₀.1 C.readout C.readout_smooth C.clock C.clock_smooth C.feature
+-      C.feature_smooth C.clock_eq C.readout_eq C.background C.backgroundDomain
+-      C.background_mem C.background_jet C.coefficientDomain
+-  let Ψ := C.tube.spatialRelativeSection C.background C.backgroundDomain
+-    C.backgroundDomain_open p₀ G F hG hF (|p₀.1| + 3)
+-  let L := C.tube.spatialLinearization C.background C.backgroundDomain C.backgroundDomain_open
+-    (fun x ↦ G (p₀, x)) (fun x ↦ F (p₀, x))
+-    (contDiffOn_coeff_freeze p₀ hG) (contDiffOn_coeff_freeze p₀ hF)
+-  obtain ⟨hSmooth, hL, hCore, _, _⟩ :=
+-    moving_section_realizes W forward Kplus Kminus bplus bminus C.tube p₀ u C.map_zero
+-      C.background C.backgroundDomain C.backgroundDomain_open G F hG hF C.background_mem hGn hFn
+-  obtain ⟨hZero, Bparam, hTotal, hParam⟩ :=
+-    moving_section_jointAtCenter W forward Kplus Kminus bplus bminus C.tube p₀ u C.map_zero
+-      C.background C.backgroundDomain C.backgroundDomain_open G F hG hF C.background_mem hGn hFn
+-  have hState := moving_stateDerivative_native W forward Kplus Kminus bplus bminus
+-    C.tube p₀ u C.map_zero C.background C.backgroundDomain C.backgroundDomain_open
+-    G F hG hF C.background_mem hGn hFn
+-  have hFreeze := moving_coefficient_freeze W forward Kplus Kminus bplus bminus
+-    C.tube p₀ C.background F hFn
+-  have hMap : (C.tube.postcomposeContinuationGauge
+-      (relativeContinuationTubeGauge W forward p₀.1 p₀.1)).map 0 = u.map := by
+-    change (relativeMovingTube W forward C.tube p₀.1 p₀.1).map 0 = u.map
+-    rw [relativeMovingTube_map_reference]
+-    exact C.map_zero
+-  refine ⟨C, Ψ, L, Bparam, hSmooth, hZero, hL, hTotal, hState, hParam, hCore, ?_, ?_⟩
+-  · intro b hb p hp
+-    exact C.tube.nativeRelativeContinuation_gauge_core_zero_iff_nativeEquation
+-      (fun q : Parameter ↦ translatedData Kplus Kminus bplus bminus q.1 q.2)
+-      p₀ (fun q : Parameter ↦ relativeContinuationTubeGauge W forward p₀.1 q.1)
+-      u hMap C.background C.backgroundDomain C.backgroundDomain_open G F hG hF
+-      C.background_mem (movingNeckNeighborhood p₀.1) (movingNeckNeighborhood_mem_nhds p₀)
+-      hGn hFn (|p₀.1| + 3) hFreeze hb p hp
+-  · intro b hb p hp hzero
+-    exact C.tube.nativeRelativeContinuation_gauge_completed_zero_weakEquation
+-      (fun q : Parameter ↦ translatedData Kplus Kminus bplus bminus q.1 q.2)
+-      p₀ (fun q : Parameter ↦ relativeContinuationTubeGauge W forward p₀.1 q.1)
+-      u hMap C.background C.backgroundDomain C.backgroundDomain_open G F hG hF
+-      C.background_mem (movingNeckNeighborhood p₀.1) (movingNeckNeighborhood_mem_nhds p₀)
+-      hGn hFn (|p₀.1| + 3) hFreeze hb p hp hzero
++  obtain ⟨Ψ,L,Bparam,hProperties⟩ :=
++    movingRelative_nativeContinuationSection_at_reference W forward hform
++      Kplus Kminus bplus bminus p₀ j₀ j₁ K₀ u C
++  exact ⟨C,Ψ,L,Bparam,hProperties⟩
+ 
+ end JainFirst.Pairwise.NativeRelativeContinuationSection
+ 
+diff --git a/JainFirst/Pairwise/NativeRelativeContinuationSectionMovingSelectedAttachment.lean b/JainFirst/Pairwise/NativeRelativeContinuationSectionMovingSelectedAttachment.lean
+--- a/JainFirst/Pairwise/NativeRelativeContinuationSectionMovingSelectedAttachment.lean
++++ b/JainFirst/Pairwise/NativeRelativeContinuationSectionMovingSelectedAttachment.lean
+@@ -2,6 +2,7 @@
+ 
+ public import JainFirst.Pairwise.NativeRelativeContinuationSectionMovingAttachment
+ public import JainFirst.Pairwise.NativeRelativeContinuationSectionMovingReferenceSelected
++public import JainFirst.Unconditional.RelativeIdentityRegularity.SelectedIdentityAdoption
+ import all JainFirst.Floer.V4.PairExistence.SpatialStripNonlinearSection
+ 
+ /-!
+@@ -35,6 +36,8 @@
+   JainFirst.Unconditional.CylindricalEndData JainFirst.Unconditional.CylindricalEndData.Boundary
+   JainFirst.Unconditional.CylindricalAlignedMembers
+   JainFirst.Unconditional.ContinuationData JainFirst.Unconditional.ContinuationEndJets
++  JainFirst.Pairwise.NativeCylindricalSelectedAllStripRegularity
++  JainFirst.Unconditional.RelativeIdentityRegularity.Adoption
+ 
+ set_option autoImplicit false
+ set_option backward.isDefEq.respectTransparency false
+@@ -177,21 +180,45 @@
+       (contDiff_cylindricalTestProfile (WB).H (-(WB).C - 2)) δ) :
+     RetainedMovingNativeSectionAt hQ W s p b
+       Kplus Kminus bplus bminus p₀ u δ := by
+-  have hlo (c : ChordInterval) :
+-      range (lowerEmbedding G φ edge P₀ (profile_smooth WB forward 0 chordStart)) =
+-        cobordismFixedBoundaryLower (profile WB forward 0 c) K₀ := by
+-    rw [lowerEmbedding_range]
+-    have hprofile : profile WB forward 0 chordStart = profile WB forward 0 c := by
+-      simp only [profile, compactClock_zero]
+-    rw [hprofile, originalMovedLower]
+-  have hEnd := movingRelativeContinuation_fullEndJets_of_retainedRates hQ W s p b
+-    outgoing incoming Kplus Kminus bplus bminus p₀.1 p₀.2 u
+-  have hform : (NativeCylindricalEdgeFirst.edgeForm RD).IsNondegenerate :=
+-    (SmoothTwoForm.IsSymplectic.prod cylindricalTraceAmbientForm_isSymplectic
+-      (sphereProductForm_isSymplectic RD)).isNondegenerate
+-  exact exists_movingRelative_nativeContinuationSection WB forward hform
+-    Kplus.family Kminus.family bplus bminus p₀
+-    (lowerEmbedding G φ edge P₀ (profile_smooth WB forward 0 chordStart))
+-    (upperEmbedding edge hR s) K₀ hlo u hδ hEnd
++  obtain ⟨P⟩ := genericChosen hQ W s p b
++    Kplus Kminus bplus bminus p₀ u hδ outgoing incoming
++  exact ⟨P.reference,P.sectionMap,P.stateDerivative,P.parameterDerivative,P.properties⟩
++
++variable {δ : ℝ} (S : RetainedSelectionWindows hQ W p δ)
++  (hStage : SelectedStageParameterRegular hQ W S s b)
++  (hIncoming : forward = false → edge ∉ s) (hδ : 0 ≤ δ)
++  (outgoing : EdgeMemberSpectralRateWeight hQ W s
++    (contDiff_cylindricalTestProfile (WB).H ((WB).C + 1)) δ)
++  (incoming : EdgeMemberSpectralRateWeight hQ W s
++    (contDiff_cylindricalTestProfile (WB).H (-(WB).C - 2)) δ)
++
++/-- The actual local section choice on an already retained regular cylindrical
++member. At zero neck this calls the prescribed-reference producer on the
++original cylindrical certificate; at nonzero neck it uses the generic
++producer. The full native property packet is retained for later atlas work.
++The older generic theorem above remains available for arbitrary members. -/
++def retainedMovingSection_at_regularMember :
++    NativeSectionChosen hQ W s p b Kplus Kminus bplus bminus p₀ u δ :=
++  select_retainedStageSection hQ W s p b Kplus Kminus
++    bplus bminus p₀ u S hStage hIncoming hδ outgoing incoming
++
++/-- The original section predicate is witnessed by the literal reference,
++section and operators of this selected regular-member packet. -/
++theorem retainedMovingSection_at_regularMember_native :
++    RetainedMovingNativeSectionAt hQ W s p b Kplus Kminus bplus bminus p₀ u δ := by
++  let P := retainedMovingSection_at_regularMember hQ W s p b
++    Kplus Kminus bplus bminus p₀ u S hStage hIncoming hδ outgoing incoming
++  exact ⟨P.reference,P.sectionMap,P.stateDerivative,P.parameterDerivative,P.properties⟩
++
++/-- The identity state derivative of the active selected regular-member
++section is onto at the original weight. This compares the actual displayed
++section, with no compatibility or target-Fredholm premise. -/
++theorem retainedMovingSection_at_regularMember_identity_regular (hp₀ : p₀.1 = 0) :
++    let P := retainedMovingSection_at_regularMember hQ W s p b
++      Kplus Kminus bplus bminus p₀ u S hStage hIncoming hδ outgoing incoming
++    Surjective (fderiv ℝ
++      (fun x : StripW1p δ P.reference.planes 4 ↦ P.sectionMap (x,p₀)) 0) :=
++  selectedSection_identity_stateDerivative hQ W s p b Kplus Kminus
++    bplus bminus p₀ u S hStage hIncoming hδ outgoing incoming hp₀
+ 
+ end JainFirst.Pairwise.NativeRelativeContinuationMoving.Reference
+diff --git a/JainFirst/Unconditional/RelativeIdentityRegularity/Audit.lean b/JainFirst/Unconditional/RelativeIdentityRegularity/Audit.lean
+--- a/JainFirst/Unconditional/RelativeIdentityRegularity/Audit.lean
++++ b/JainFirst/Unconditional/RelativeIdentityRegularity/Audit.lean
+@@ -19,6 +19,11 @@
+ public import JainFirst.Unconditional.RelativeIdentityRegularity.RetainedIdentity
+ public import JainFirst.Unconditional.RelativeIdentityRegularity.RetainedSelection
+ public import JainFirst.Unconditional.RelativeIdentityRegularity.SameTube
++public import JainFirst.Unconditional.RelativeIdentityRegularity.ReferenceGeometry
++public import JainFirst.Unconditional.RelativeIdentityRegularity.ReferenceAdoption
++public import JainFirst.Unconditional.RelativeIdentityRegularity.SelectedIdentityAdoption
++public import JainFirst.Pairwise.NativeRelativeContinuationSectionMovingAttachment
++public import JainFirst.Pairwise.NativeRelativeContinuationSectionMovingSelectedAttachment
+ import all JainFirst.Unconditional.RelativeIdentityRegularity.CertifiedIdentity
+ import all JainFirst.Unconditional.RelativeIdentityRegularity.CertifiedMovingIdentity
+ import all JainFirst.Unconditional.RelativeIdentityRegularity.CertifiedTransfer
+@@ -38,6 +43,11 @@
+ import all JainFirst.Unconditional.RelativeIdentityRegularity.RetainedIdentity
+ import all JainFirst.Unconditional.RelativeIdentityRegularity.RetainedSelection
+ import all JainFirst.Unconditional.RelativeIdentityRegularity.SameTube
++import all JainFirst.Unconditional.RelativeIdentityRegularity.ReferenceGeometry
++import all JainFirst.Unconditional.RelativeIdentityRegularity.ReferenceAdoption
++import all JainFirst.Unconditional.RelativeIdentityRegularity.SelectedIdentityAdoption
++import all JainFirst.Pairwise.NativeRelativeContinuationSectionMovingAttachment
++import all JainFirst.Pairwise.NativeRelativeContinuationSectionMovingSelectedAttachment
+ import Lean
+ 
+ /-! Exhaustive actual-origin, complete-public-type, contract-definition and
+@@ -70,7 +80,12 @@
+     `JainFirst.Unconditional.RelativeIdentityRegularity.RetainedConstructedIdentity,
+     `JainFirst.Unconditional.RelativeIdentityRegularity.RetainedIdentity,
+     `JainFirst.Unconditional.RelativeIdentityRegularity.RetainedSelection,
+-    `JainFirst.Unconditional.RelativeIdentityRegularity.SameTube]
++    `JainFirst.Unconditional.RelativeIdentityRegularity.SameTube,
++    `JainFirst.Unconditional.RelativeIdentityRegularity.ReferenceGeometry,
++    `JainFirst.Unconditional.RelativeIdentityRegularity.ReferenceAdoption,
++    `JainFirst.Unconditional.RelativeIdentityRegularity.SelectedIdentityAdoption,
++    `JainFirst.Pairwise.NativeRelativeContinuationSectionMovingAttachment,
++    `JainFirst.Pairwise.NativeRelativeContinuationSectionMovingSelectedAttachment]
+   let required : Array (Name × Name × String) := #[
+     (`JainFirst.Unconditional.RelativeIdentityRegularity.identitySlice_fderiv_eq_certifiedLinearization, `JainFirst.Unconditional.RelativeIdentityRegularity.CertifiedIdentity, "theorem"),
+     (`JainFirst.Unconditional.RelativeIdentityRegularity.identitySlice_surjective_of_certifiedLinearization, `JainFirst.Unconditional.RelativeIdentityRegularity.CertifiedIdentity, "theorem"),
+@@ -176,9 +191,36 @@
+     (`JainFirst.Unconditional.RelativeIdentityRegularity.IdentityCoefficients.ambientNormalize_leftInverse, `JainFirst.Unconditional.RelativeIdentityRegularity.IdentityNormalization, "theorem"),
+     (`JainFirst.Unconditional.RelativeIdentityRegularity.exists_identityMovingCoefficients, `JainFirst.Unconditional.RelativeIdentityRegularity.IdentityCoefficients, "theorem"),
+     (`JainFirst.Unconditional.RelativeIdentityRegularity.identitySolution_at_relativeParameter, `JainFirst.Unconditional.RelativeIdentityRegularity.IdentityConstruction, "definition"),
+-    (`JainFirst.Unconditional.RelativeIdentityRegularity.exists_identityMovingSection, `JainFirst.Unconditional.RelativeIdentityRegularity.IdentityConstruction, "theorem")]
+-  unless owners.size == 19 && required.size == 105 do
+-    throwError "Relative identity implementation/public-head inventory changed (expected 19 origins and 105 public heads)"
++    (`JainFirst.Unconditional.RelativeIdentityRegularity.exists_identityMovingSection, `JainFirst.Unconditional.RelativeIdentityRegularity.IdentityConstruction, "theorem"),
++    (`JainFirst.Unconditional.RelativeIdentityRegularity.spatialTube_eq_of_coordinates, `JainFirst.Unconditional.RelativeIdentityRegularity.ReferenceGeometry, "theorem"),
++    (`JainFirst.Unconditional.RelativeIdentityRegularity.spatialTube_value_mem_plane, `JainFirst.Unconditional.RelativeIdentityRegularity.ReferenceGeometry, "theorem"),
++    (`JainFirst.Unconditional.RelativeIdentityRegularity.relativeMovingTube_eq_reference, `JainFirst.Unconditional.RelativeIdentityRegularity.ReferenceGeometry, "theorem"),
++    (`JainFirst.Unconditional.RelativeIdentityRegularity.certifiedReference_ends, `JainFirst.Unconditional.RelativeIdentityRegularity.ReferenceGeometry, "theorem"),
++    (`JainFirst.Unconditional.RelativeIdentityRegularity.certifiedReference_sides, `JainFirst.Unconditional.RelativeIdentityRegularity.ReferenceGeometry, "theorem"),
++    (`JainFirst.Unconditional.RelativeIdentityRegularity.certifiedReference_as_movingReference, `JainFirst.Unconditional.RelativeIdentityRegularity.ReferenceAdoption, "definition"),
++    (`JainFirst.Unconditional.RelativeIdentityRegularity.certifiedReference_as_movingReference_planes, `JainFirst.Unconditional.RelativeIdentityRegularity.ReferenceAdoption, "theorem"),
++    (`JainFirst.Unconditional.RelativeIdentityRegularity.certifiedReference_as_movingReference_tube, `JainFirst.Unconditional.RelativeIdentityRegularity.ReferenceAdoption, "theorem"),
++    (`JainFirst.Unconditional.RelativeIdentityRegularity.certifiedReference_as_movingReference_rawTube, `JainFirst.Unconditional.RelativeIdentityRegularity.ReferenceAdoption, "theorem"),
++    (`JainFirst.Unconditional.RelativeIdentityRegularity.Adoption.NativeSectionChosen, `JainFirst.Unconditional.RelativeIdentityRegularity.SelectedIdentityAdoption, "inductive"),
++    (`JainFirst.Unconditional.RelativeIdentityRegularity.Adoption.NativeSectionChosen.mk, `JainFirst.Unconditional.RelativeIdentityRegularity.SelectedIdentityAdoption, "constructor"),
++    (`JainFirst.Unconditional.RelativeIdentityRegularity.Adoption.genericChosen, `JainFirst.Unconditional.RelativeIdentityRegularity.SelectedIdentityAdoption, "theorem"),
++    (`JainFirst.Unconditional.RelativeIdentityRegularity.Adoption.zeroNeckChord, `JainFirst.Unconditional.RelativeIdentityRegularity.SelectedIdentityAdoption, "definition"),
++    (`JainFirst.Unconditional.RelativeIdentityRegularity.Adoption.zeroNeckOrdinaryStrip, `JainFirst.Unconditional.RelativeIdentityRegularity.SelectedIdentityAdoption, "definition"),
++    (`JainFirst.Unconditional.RelativeIdentityRegularity.Adoption.zeroChosen, `JainFirst.Unconditional.RelativeIdentityRegularity.SelectedIdentityAdoption, "theorem"),
++    (`JainFirst.Unconditional.RelativeIdentityRegularity.Adoption.exists_identityCompatibleChosen, `JainFirst.Unconditional.RelativeIdentityRegularity.SelectedIdentityAdoption, "theorem"),
++    (`JainFirst.Unconditional.RelativeIdentityRegularity.Adoption.exists_startingProfileRegular, `JainFirst.Unconditional.RelativeIdentityRegularity.SelectedIdentityAdoption, "theorem"),
++    (`JainFirst.Unconditional.RelativeIdentityRegularity.Adoption.exists_retainedStageChoice, `JainFirst.Unconditional.RelativeIdentityRegularity.SelectedIdentityAdoption, "theorem"),
++    (`JainFirst.Unconditional.RelativeIdentityRegularity.Adoption.select_retainedStageSection, `JainFirst.Unconditional.RelativeIdentityRegularity.SelectedIdentityAdoption, "definition"),
++    (`JainFirst.Unconditional.RelativeIdentityRegularity.Adoption.selectedSection_identity_stateDerivative, `JainFirst.Unconditional.RelativeIdentityRegularity.SelectedIdentityAdoption, "theorem"),
++    (`JainFirst.Pairwise.NativeRelativeContinuationSection.movingRelative_nativeContinuationSection_at_reference, `JainFirst.Pairwise.NativeRelativeContinuationSectionMovingAttachment, "theorem"),
++    (`JainFirst.Pairwise.NativeRelativeContinuationSection.exists_movingRelative_nativeContinuationSection, `JainFirst.Pairwise.NativeRelativeContinuationSectionMovingAttachment, "theorem"),
++    (`JainFirst.Pairwise.NativeRelativeContinuationMoving.Reference.RetainedMovingNativeSectionAt, `JainFirst.Pairwise.NativeRelativeContinuationSectionMovingSelectedAttachment, "definition"),
++    (`JainFirst.Pairwise.NativeRelativeContinuationMoving.Reference.exists_retainedMovingRelative_nativeContinuationSection, `JainFirst.Pairwise.NativeRelativeContinuationSectionMovingSelectedAttachment, "theorem"),
++    (`JainFirst.Pairwise.NativeRelativeContinuationMoving.Reference.retainedMovingSection_at_regularMember, `JainFirst.Pairwise.NativeRelativeContinuationSectionMovingSelectedAttachment, "definition"),
++    (`JainFirst.Pairwise.NativeRelativeContinuationMoving.Reference.retainedMovingSection_at_regularMember_native, `JainFirst.Pairwise.NativeRelativeContinuationSectionMovingSelectedAttachment, "theorem"),
++    (`JainFirst.Pairwise.NativeRelativeContinuationMoving.Reference.retainedMovingSection_at_regularMember_identity_regular, `JainFirst.Pairwise.NativeRelativeContinuationSectionMovingSelectedAttachment, "theorem")]
++  unless owners.size == 24 && required.size == 132 do
++    throwError "Relative identity implementation/public-head inventory changed (expected 24 origins and 132 public heads)"
+   let contractDefinitions : Array Name := #[
+     `JainFirst.Unconditional.RelativeIdentityRegularity.CertifiedIdentitySliceRegular,
+     `JainFirst.Unconditional.RelativeIdentityRegularity.LevelIdentitySliceRegular,
+@@ -202,9 +244,15 @@
+     `JainFirst.Unconditional.RelativeIdentityRegularity.IdentityCoefficients.sphereSlots,
+     `JainFirst.Unconditional.RelativeIdentityRegularity.IdentityCoefficients.spherePoints,
+     `JainFirst.Unconditional.RelativeIdentityRegularity.IdentityCoefficients.ambientNormalize,
+-    `JainFirst.Unconditional.RelativeIdentityRegularity.identitySolution_at_relativeParameter]
+-  unless contractDefinitions.size == 23 do
+-    throwError "Relative identity expanded-definition inventory changed (expected 23 definitions)"
++    `JainFirst.Unconditional.RelativeIdentityRegularity.identitySolution_at_relativeParameter,
++    `JainFirst.Unconditional.RelativeIdentityRegularity.certifiedReference_as_movingReference,
++    `JainFirst.Unconditional.RelativeIdentityRegularity.Adoption.zeroNeckChord,
++    `JainFirst.Unconditional.RelativeIdentityRegularity.Adoption.zeroNeckOrdinaryStrip,
++    `JainFirst.Unconditional.RelativeIdentityRegularity.Adoption.select_retainedStageSection,
++    `JainFirst.Pairwise.NativeRelativeContinuationMoving.Reference.RetainedMovingNativeSectionAt,
++    `JainFirst.Pairwise.NativeRelativeContinuationMoving.Reference.retainedMovingSection_at_regularMember]
++  unless contractDefinitions.size == 29 do
++    throwError "Relative identity expanded-definition inventory changed (expected 29 definitions)"
+   for contractName in contractDefinitions do
+     unless required.any (fun row ↦ row.1 == contractName && row.2.2 == "definition") do
+       throwError m!"Relative identity contract definition is absent from required inventory: {contractName}"
+diff --git a/JainFirst/Unconditional/RelativeIdentityRegularity/ReferenceAdoption.lean b/JainFirst/Unconditional/RelativeIdentityRegularity/ReferenceAdoption.lean
+new file mode 100644
+--- /dev/null
++++ b/JainFirst/Unconditional/RelativeIdentityRegularity/ReferenceAdoption.lean
+@@ -0,0 +1,180 @@
++module
++
++public import JainFirst.Unconditional.RelativeIdentityRegularity.ReferenceGeometry
++public import JainFirst.Unconditional.RelativeIdentityRegularity.ReferenceMoving
++public import JainFirst.Pairwise.NativeRelativeContinuationSectionMovingReference
++import all JainFirst.Unconditional.ContinuationBreakingIndex.NativeRadius
++import all JainFirst.Pairwise.CobordismFixedBoundarySpatialBackground
++
++/-!
++# Moving reference from the original certified identity chart
++
++The moving reference record is built from the original certified C and the
++already constructed finite Q. Both its tube and rawTube are exactly
++Q.restrictedTube. No frame, tube, weight, datum or background is reselected.
++
++The frame and compact tube are transported through the reference-gauge
++identity. The resulting record retains the same original data.
++-/
++
++@[expose] public noncomputable section
++
++open Filter Function Manifold MeasureTheory Metric Set TauCeti
++open scoped BoundedContinuousFunction ContDiff ENNReal Manifold Topology
++
++namespace JainFirst.Unconditional.RelativeIdentityRegularity
++
++open Floer Floer.V4 Analysis NativeInterface.V2 JainFirst.Pairwise
++  JainFirst.Pairwise.NativeRelativeContinuationMoving
++  JainFirst.Pairwise.NativeRelativeContinuationMoving.Reference
++  JainFirst.Pairwise.NativeRelativeContinuationMoving.Readout
++
++set_option autoImplicit false
++set_option backward.isDefEq.respectTransparency false
++set_option maxHeartbeats 8500000
++set_option synthInstance.maxHeartbeats 195000
++set_option maxRecDepth 4096
++
++local instance : Fact ((1 : ℝ≥0∞) ≤ 4) := ⟨by norm_num⟩
++local notation "Point" => ℝ × ℝ
++local notation "Square" => ChordInterval × ChordInterval
++local notation "R²" => EuclideanSpace ℝ (Fin 2)
++
++variable {D : Type} [Fintype D]
++local notation "Target" => CobordismFixedBoundaryAmbient (D → UnitSphere)
++local notation "Model" => (ModelWithCorners.prod
++  (ModelWithCorners.prod 𝓘(ℝ, ℂ) (ModelWithCorners.prod (𝓡 2) (𝓡 2)))
++    (sphereProductModel D))
++local notation "Fibre" => ((ℂ × (R² × R²)) × (D → R²))
++local notation "Ambient" => ((ℂ × (Vec3 × Vec3)) × (D → Vec3))
++local notation "incl" => cobordismFixedBoundary_fullAmbientInclusion D
++
++variable {R : ℝ} {hR : 0 < R}
++  (W : NativeCylindricalTestWindow hR) (forward : Bool)
++  {B₀ B₁ H₀ H₁ N₀ N₁ : Type}
++  [NormedAddCommGroup B₀] [NormedSpace ℝ B₀] [FiniteDimensional ℝ B₀]
++  [NormedAddCommGroup B₁] [NormedSpace ℝ B₁] [FiniteDimensional ℝ B₁]
++  [TopologicalSpace H₀] {I₀ : ModelWithCorners ℝ B₀ H₀} [I₀.Boundaryless]
++  [TopologicalSpace H₁] {I₁ : ModelWithCorners ℝ B₁ H₁} [I₁.Boundaryless]
++  [TopologicalSpace N₀] [ChartedSpace H₀ N₀] [IsManifold I₀ ∞ N₀]
++  [TopologicalSpace N₁] [ChartedSpace H₁ N₁] [IsManifold I₁ ∞ N₁]
++  (j₀ : SmoothEmbedding I₀ Model ∞ N₀ Target)
++  (j₁ : SmoothEmbedding I₁ Model ∞ N₁ Target)
++  (K₀ : Set ((UnitSphere × UnitSphere) × (D → UnitSphere)))
++  (hj₀ : ∀ c, range j₀ = cobordismFixedBoundaryLower (profile W forward 0 c) K₀)
++  {form : SmoothTwoForm Model Target} {A : StripData form} {K : ContinuationData form}
++  {input output : C(ChordInterval, Target)}
++  (u : ContinuationStrip K
++    (fun c ↦ cobordismFixedBoundaryLower (profile W forward 0 c) K₀)
++    (fun _ ↦ range j₁) input output)
++  (Fr : CobordismFixedBoundaryAmbientFrame incl u.map)
++  (T : CobordismFixedBoundaryCompactTube incl j₀ j₁ u.map Fr.matrix)
++  (h₀ : ∀ c, u.map (c,chordStart) ∈ range j₀)
++  (h₁ : ∀ c, u.map (c,chordFinish) ∈ range j₁)
++  {δ : ℝ}
++
++local notation "planes" => cobordismFixedBoundaryTracePlanes j₀ j₁ u.map Fr.frame h₀ h₁
++
++variable (C : CobordismFixedBoundarySpatialSectionData A T δ planes)
++  (Q : CertifiedReferenceReadout C 2 (ambientSphereOpen (D := D)))
++
++/-- The actual peer reference is obtained by wrapping the same original
++certificate. Positivity is inherited from the original packet; no new
++analytic or target-regularity premise is used. -/
++def certifiedReference_as_movingReference (hδ : 0 ≤ δ) :
++    MovingReferenceReadout W forward j₀ j₁ K₀ 0 u δ := by
++  let Fr₀ : CobordismFixedBoundaryAmbientFrame incl
++      (sectionGaugePhysicalMap W forward 0 0 u.map) := by
++    simpa only [sectionGaugePhysicalMap_reference] using Fr
++  let hLo₀ : ∀ c, sectionGaugePhysicalMap W forward 0 0 u.map
++      (c,chordStart) ∈ range j₀ := by
++    simpa only [sectionGaugePhysicalMap_reference] using h₀
++  let hHi₀ : ∀ c, sectionGaugePhysicalMap W forward 0 0 u.map
++      (c,chordFinish) ∈ range j₁ := by
++    simpa only [sectionGaugePhysicalMap_reference] using h₁
++  let Tc₀ : CobordismFixedBoundaryCompactTube incl j₀ j₁
++      (sectionGaugePhysicalMap W forward 0 0 u.map) Fr₀.matrix := by
++    simpa only [Fr₀, sectionGaugePhysicalMap_reference] using T
++  have hCompact : Q.restrictedTube.compactTube = T.tube :=
++    Q.restrictedTube_compactTube.trans C.compactTube_eq
++  have hTangents := cobordismFixedBoundary_movingWeightedTube_sideTangents
++    Fr T h₀ h₁ hδ Q.restrictedTube hCompact Q.radius_le_compact
++    (relativeContinuationTubeGauge W forward 0 0)
++  have hTubeIdentity :
++      Q.restrictedTube.postcomposeContinuationGauge
++        (relativeContinuationTubeGauge W forward 0 0) = Q.restrictedTube :=
++    relativeMovingTube_eq_reference W forward Q.restrictedTube 0
++  rw [hTubeIdentity] at hTangents
++  refine {
++    planes := planes
++    tube := Q.restrictedTube
++    map_zero := Q.restrictedTube_map_zero
++    ends := ?_
++    sides := ?_
++    lower_tangent := hTangents.1
++    upper_tangent := hTangents.2
++    feature := stripMap Q.compactFeature
++    feature_smooth := Q.feature_smooth
++    readout := certifiedReferenceFiniteReadout T
++    readout_smooth := contDiff_certifiedReferenceFiniteReadout T
++    clock := certifiedReferenceSourceClock
++    clock_smooth := contDiff_certifiedReferenceSourceClock
++    clock_eq := ?_
++    readout_eq := Q.restrictedTube_readout_eq
++    background := Q.background
++    backgroundDomain := Q.backgroundDomain
++    backgroundDomain_open := Q.backgroundDomain_open
++    background_mem := Q.background_mem
++    background_jet := Q.background_jet
++    coefficientDomain := Q.restrictedTube_coefficientDomain
++    compactFeature := Q.compactFeature
++    feature_eq_stripMap := rfl
++    referenceFrame := Fr₀
++    referenceLower := hLo₀
++    referenceUpper := hHi₀
++    referenceCompactTube := Tc₀
++    planes_eq_reference := ?_
++    referenceFeature_firstJetBound := ?_
++    rawTube := Q.restrictedTube
++    raw_compactTube := ?_
++    raw_radius := rfl
++    raw_radius_le_compact := ?_
++    raw_map_zero := ?_
++    raw_frame_zero := ?_
++    tube_eq_relative_raw := (relativeMovingTube_eq_reference W forward Q.restrictedTube 0).symm
++  }
++  · intro b t
++    have h := certifiedReference_ends Fr T h₀ h₁ C Q b t
++    exact ⟨h.1.trans (u.atOutput t),h.2.trans (u.atInput t)⟩
++  · intro b hb s
++    have h := certifiedReference_sides Fr T h₀ h₁ C Q hδ b hb s
++    exact ⟨(hj₀ (stripParameter s)) ▸ h.1,h.2⟩
++  · intro z hz
++    simpa only [abs_zero,zero_add] using Q.clock_eq z hz
++  · simp only [Fr₀,hLo₀,hHi₀,sectionGaugePhysicalMap_reference]
++  · refine ⟨‖C.background‖,norm_nonneg _,?_⟩
++    intro z hz
++    simpa only [Fr₀,sectionGaugePhysicalMap_reference,
++      cobordismFixedBoundary_physicalFeatures] using
++      certifiedReference_physicalFeature_firstJetBound C z hz
++  · simpa only [Tc₀,Fr₀,sectionGaugePhysicalMap_reference] using hCompact
++  · simpa only [Tc₀,Fr₀,sectionGaugePhysicalMap_reference] using Q.radius_le_compact
++  · simpa only [sectionGaugePhysicalMap_reference] using Q.restrictedTube_map_zero
++  · intro z ξ h0
++    simpa only [CertifiedReferenceReadout.restrictedTube,SpatialStripTube.shrink,
++      Fr₀,sectionGaugePhysicalMap_reference] using
++      C.centreFrame z ξ (ball_subset_ball Q.radius_le_original h0)
++
++@[simp] theorem certifiedReference_as_movingReference_planes (hδ : 0 ≤ δ) :
++    (certifiedReference_as_movingReference W forward j₀ j₁ K₀ hj₀ u
++      Fr T h₀ h₁ C Q hδ).planes = planes := rfl
++
++@[simp] theorem certifiedReference_as_movingReference_tube (hδ : 0 ≤ δ) :
++    (certifiedReference_as_movingReference W forward j₀ j₁ K₀ hj₀ u
++      Fr T h₀ h₁ C Q hδ).tube = Q.restrictedTube := rfl
++
++@[simp] theorem certifiedReference_as_movingReference_rawTube (hδ : 0 ≤ δ) :
++    (certifiedReference_as_movingReference W forward j₀ j₁ K₀ hj₀ u
++      Fr T h₀ h₁ C Q hδ).rawTube = Q.restrictedTube := rfl
++
++end JainFirst.Unconditional.RelativeIdentityRegularity
+diff --git a/JainFirst/Unconditional/RelativeIdentityRegularity/ReferenceGeometry.lean b/JainFirst/Unconditional/RelativeIdentityRegularity/ReferenceGeometry.lean
+new file mode 100644
+--- /dev/null
++++ b/JainFirst/Unconditional/RelativeIdentityRegularity/ReferenceGeometry.lean
+@@ -0,0 +1,214 @@
++module
++
++public import JainFirst.Unconditional.RelativeIdentityRegularity.ReferenceRadius
++public import JainFirst.Unconditional.RelativeIdentityRegularity.ReferenceGauge
++public import JainFirst.Pairwise.NativeSelectedContinuationSectionTangents
++import all JainFirst.Floer.V4.PairExistence.SpatialStripTube
++
++/-!
++# Reference geometry for the original certified identity chart
++
++The supplied tube retains its coordinate map, radius, frame, full endpoint
++paths and boundary supports. The regional trace proof follows the canonical
++completed trace reader and smooth-core density.
++-/
++
++@[expose] public noncomputable section
++
++open Filter Function Manifold MeasureTheory Metric Set TauCeti
++open scoped BoundedContinuousFunction ContDiff ENNReal Manifold Topology ZeroAtInfty
++
++namespace JainFirst.Unconditional.RelativeIdentityRegularity
++
++open Floer Floer.V4 Analysis NativeInterface.V2 JainFirst.Pairwise
++  JainFirst.Pairwise.NativeRelativeContinuationMoving
++
++set_option autoImplicit false
++set_option backward.isDefEq.respectTransparency false
++set_option maxHeartbeats 6000000
++
++local instance : Fact ((1 : ℝ≥0∞) ≤ 4) := ⟨by norm_num⟩
++local notation "Point" => ℝ × ℝ
++local notation "Square" => ChordInterval × ChordInterval
++
++section SpatialTube
++
++variable {E H M : Type}
++  [NormedAddCommGroup E] [NormedSpace ℝ E]
++  [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
++  [MetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
++  {δ : ℝ} {planes : Bool → ℝ → Submodule ℝ E}
++
++/-- The inverse vertical frame is determined by the actual fibre map. -/
++theorem spatialTube_eq_of_coordinates
++    (S T : SpatialStripTube I (M := M) δ planes)
++    (hvalue : S.value = T.value) (hradius : S.radius = T.radius)
++    (htube : S.tube = T.tube) (hcompact : S.compactTube = T.compactTube) :
++    S = T := by
++  rcases S with ⟨sv, svs, sr, srp, st, sc, scc, scp, sts, sti, sf, sfs⟩
++  rcases T with ⟨tv, tvs, tr, trp, tt, tc, tcc, tcp, tts, tti, tf, tfs⟩
++  dsimp only at hvalue hradius htube hcompact
++  subst tv
++  subst tr
++  subst tt
++  subst tc
++  have hf : sf = tf := by
++    funext z v hv
++    have hs : (sf z v hv).symm = (tf z v hv).symm := by
++      apply ContinuousLinearEquiv.ext
++      funext a
++      exact (sfs z v hv a).trans (tfs z v hv a).symm
++    simpa only [ContinuousLinearEquiv.symm_symm] using
++      congrArg (fun e : E ≃L[ℝ] TangentSpace I (st (z,v)) ↦ e.symm) hs
++  subst tf
++  rfl
++
++variable [FiniteDimensional ℝ E]
++
++/-- Every regional value has the original curved trace plane. This extends
++the canonical smooth-core equality by continuity on the same region. -/
++theorem spatialTube_value_mem_plane
++    (S : SpatialStripTube I (M := M) δ planes) (hδ : 0 ≤ δ)
++    (b : StripW1p δ planes 4) (hb : b ∈ S.region) (side : Bool) (s : ℝ) :
++    S.value b ⟨(s, if side then 1 else 0), by cases side <;> simp [closedStrip]⟩
++      ∈ planes side s := by
++  obtain ⟨read, hread, hTrace⟩ := exists_growingStrip_vanishingRepresentative δ hδ planes
++  have hEq : S.core ⊆ {b | S.value b = read b} := by
++    intro c hc
++    obtain ⟨ξ, hξ, hjet⟩ := S.core_realized hc
++    apply ZeroAtInftyContinuousMap.ext
++    intro z
++    exact (S.value_smooth ξ c hξ hjet z).trans (hread ξ c hξ hjet z).symm
++  have hClosed : IsClosed {b | S.value b = read b} :=
++    isClosed_eq S.value.continuous read.continuous
++  have hbEq : S.value b = read b :=
++    closure_minimal hEq hClosed (S.region_subset_closure_core hb)
++  rw [hbEq]
++  exact hTrace b side s
++
++end SpatialTube
++
++section ReferenceGauge
++
++variable {D : Type} [Fintype D]
++local notation "R²" => EuclideanSpace ℝ (Fin 2)
++local notation "Target" => CobordismFixedBoundaryAmbient (D → UnitSphere)
++local notation "Model" => (ModelWithCorners.prod
++  (ModelWithCorners.prod 𝓘(ℝ, ℂ) (ModelWithCorners.prod (𝓡 2) (𝓡 2)))
++    (sphereProductModel D))
++local notation "Fibre" => ((ℂ × (R² × R²)) × (D → R²))
++
++/-- The zero reference gauge preserves the entire supplied tube record,
++including its state reader, radius and inverse vertical frame. -/
++theorem relativeMovingTube_eq_reference
++    {R : ℝ} {hR : 0 < R} (W : NativeCylindricalTestWindow hR) (forward : Bool)
++    {δ : ℝ} {planes : Bool → ℝ → Submodule ℝ Fibre}
++    (S : SpatialStripTube Model (M := Target) δ planes) (T : ℝ) :
++    relativeMovingTube W forward S T T = S := by
++  apply spatialTube_eq_of_coordinates
++  · rfl
++  · rfl
++  · funext p
++    change sectionGaugeMotion W forward T T
++      (stripParameter p.1.1, chordParameter p.1.2) (S.tube p) = S.tube p
++    exact sectionGaugeMotion_reference W forward T _ _
++  · funext p
++    exact sectionGaugeMotion_reference W forward T p.1 (S.compactTube p)
++
++end ReferenceGauge
++
++section CertifiedGeometry
++
++variable {E W H M B₀ B₁ H₀ H₁ N₀ N₁ : Type}
++  [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
++  [NormedAddCommGroup W] [NormedSpace ℝ W] [FiniteDimensional ℝ W]
++  [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
++  [MetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
++  [NormedAddCommGroup B₀] [NormedSpace ℝ B₀] [FiniteDimensional ℝ B₀]
++  [NormedAddCommGroup B₁] [NormedSpace ℝ B₁] [FiniteDimensional ℝ B₁]
++  [TopologicalSpace H₀] {I₀ : ModelWithCorners ℝ B₀ H₀} [I₀.Boundaryless]
++  [TopologicalSpace H₁] {I₁ : ModelWithCorners ℝ B₁ H₁} [I₁.Boundaryless]
++  [TopologicalSpace N₀] [ChartedSpace H₀ N₀] [IsManifold I₀ ∞ N₀]
++  [TopologicalSpace N₁] [ChartedSpace H₁ N₁] [IsManifold I₁ ∞ N₁]
++  {i : SmoothEmbedding I 𝓘(ℝ, W) ∞ M W}
++  {j₀ : SmoothEmbedding I₀ I ∞ N₀ M} {j₁ : SmoothEmbedding I₁ I ∞ N₁ M}
++  {u₀ : C(Square, M)} (Fr : CobordismFixedBoundaryAmbientFrame i u₀)
++  (T : CobordismFixedBoundaryCompactTube i j₀ j₁ u₀ Fr.matrix)
++  (h₀ : ∀ c, u₀ (c,chordStart) ∈ range j₀)
++  (h₁ : ∀ c, u₀ (c,chordFinish) ∈ range j₁)
++  {form : SmoothTwoForm I M} {A : StripData form} {δ : ℝ}
++
++local notation "planes" => cobordismFixedBoundaryTracePlanes j₀ j₁ u₀ Fr.frame h₀ h₁
++
++variable (C : CobordismFixedBoundarySpatialSectionData A T δ planes)
++  {R : ℝ} {O : Set W} (Q : CertifiedReferenceReadout C R O)
++
++/-- Restriction fixes both full endpoint paths, for every completed state. -/
++theorem certifiedReference_ends (b : StripW1p δ planes 4) (t : ChordInterval) :
++    Q.restrictedTube.map b (chordStart,t) = u₀ (chordStart,t) ∧
++      Q.restrictedTube.map b (chordFinish,t) = u₀ (chordFinish,t) := by
++  constructor
++  · rw [Q.restrictedTube.map_at_start, Q.restrictedTube_compactTube, C.compactTube_eq]
++    exact T.center_eq _
++  · rw [Q.restrictedTube.map_at_finish, Q.restrictedTube_compactTube, C.compactTube_eq]
++    exact T.center_eq _
++
++/-- The same restricted original chart satisfies its exact lower and upper
++supports on the whole coordinate region, not only on its smooth core. -/
++theorem certifiedReference_sides (hδ : 0 ≤ δ)
++    (b : StripW1p δ planes 4) (hb : b ∈ Q.restrictedTube.region) (s : ℝ) :
++    Q.restrictedTube.map b (stripParameter s,chordStart) ∈ range j₀ ∧
++      Q.restrictedTube.map b (stripParameter s,chordFinish) ∈ range j₁ := by
++  let S := Q.restrictedTube
++  have hTube (z : Point) (v : E) :
++      S.tube (z,v) = T.tube ((stripParameter z.1,chordParameter z.2),v) := by
++    rw [← S.compactTube_pullback, Q.restrictedTube_compactTube, C.compactTube_eq]
++  have hc₀ : chordParameter (0 : ℝ) = chordStart := Subtype.ext (by norm_num [projIcc])
++  have hc₁ : chordParameter (1 : ℝ) = chordFinish := Subtype.ext (by norm_num [projIcc])
++  let z₀ : ClosedStripDomain := ⟨(s,0), by simp [closedStrip]⟩
++  let z₁ : ClosedStripDomain := ⟨(s,1), by simp [closedStrip]⟩
++  have hv₀ := S.value_ball hb z₀
++  have hv₁ := S.value_ball hb z₁
++  have he₀ := S.stripMap_eq_tube hb z₀.property
++  have he₁ := S.stripMap_eq_tube hb z₁.property
++  rw [hTube] at he₀ he₁
++  change S.map b (stripParameter s,chordParameter 0) =
++    T.tube ((stripParameter s,chordParameter 0),S.value b z₀) at he₀
++  change S.map b (stripParameter s,chordParameter 1) =
++    T.tube ((stripParameter s,chordParameter 1),S.value b z₁) at he₁
++  rw [hc₀] at he₀
++  rw [hc₁] at he₁
++  rw [he₀,he₁]
++  have hm₀ := spatialTube_value_mem_plane S hδ b hb false s
++  have hm₁ := spatialTube_value_mem_plane S hδ b hb true s
++  simp only [cobordismFixedBoundaryTracePlanes, Bool.false_eq_true, ite_false, ite_true,
++    Submodule.mem_comap] at hm₀ hm₁
++  obtain ⟨a₀,ha₀⟩ := hm₀
++  obtain ⟨a₁,ha₁⟩ := hm₁
++  let x₀ := (h₀ (stripParameter s)).choose
++  let x₁ := (h₁ (stripParameter s)).choose
++  have hx₀ : j₀ x₀ = u₀ (stripParameter s,chordStart) := (h₀ _).choose_spec
++  have hx₁ : j₁ x₁ = u₀ (stripParameter s,chordFinish) := (h₁ _).choose_spec
++  refine ⟨T.lower_exact _ _ (ball_subset_ball Q.radius_le_compact hv₀) x₀ hx₀ ⟨a₀,?_⟩,
++    T.upper_exact _ _ (ball_subset_ball Q.radius_le_compact hv₁) x₁ hx₁ ⟨a₁,?_⟩⟩
++  · let D : M → E →L[ℝ] W := fun x ↦ mfderiv I 𝓘(ℝ,W) i x
++    let a : E := Fr.frame (stripParameter s,chordStart) (S.value b z₀)
++    have ha' : (mfderiv I₀ I j₀ x₀ a₀ : E) = a := ha₀
++    calc
++      _ = D (u₀ (stripParameter s,chordStart)) a := Fr.matrix_eq _ _
++      _ = D (j₀ x₀) a := congrArg (fun x : M ↦ D x a) hx₀.symm
++      _ = D (j₀ x₀) (mfderiv I₀ I j₀ x₀ a₀) := congrArg (D (j₀ x₀)) ha'.symm
++      _ = _ := (mfderiv_comp_apply x₀ (i.contMDiff.mdifferentiableAt (by simp))
++        (j₀.contMDiff.mdifferentiableAt (by simp)) a₀).symm
++  · let D : M → E →L[ℝ] W := fun x ↦ mfderiv I 𝓘(ℝ,W) i x
++    let a : E := Fr.frame (stripParameter s,chordFinish) (S.value b z₁)
++    have ha' : (mfderiv I₁ I j₁ x₁ a₁ : E) = a := ha₁
++    calc
++      _ = D (u₀ (stripParameter s,chordFinish)) a := Fr.matrix_eq _ _
++      _ = D (j₁ x₁) a := congrArg (fun x : M ↦ D x a) hx₁.symm
++      _ = D (j₁ x₁) (mfderiv I₁ I j₁ x₁ a₁) := congrArg (D (j₁ x₁)) ha'.symm
++      _ = _ := (mfderiv_comp_apply x₁ (i.contMDiff.mdifferentiableAt (by simp))
++        (j₁.contMDiff.mdifferentiableAt (by simp)) a₁).symm
++
++end CertifiedGeometry
++end JainFirst.Unconditional.RelativeIdentityRegularity
+diff --git a/JainFirst/Unconditional/RelativeIdentityRegularity/SelectedIdentityAdoption.lean b/JainFirst/Unconditional/RelativeIdentityRegularity/SelectedIdentityAdoption.lean
+new file mode 100644
+--- /dev/null
++++ b/JainFirst/Unconditional/RelativeIdentityRegularity/SelectedIdentityAdoption.lean
+@@ -0,0 +1,431 @@
++module
++
++public import JainFirst.Unconditional.RelativeIdentityRegularity.ReferenceAdoption
++public import JainFirst.Unconditional.RelativeIdentityRegularity.CertifiedMovingIdentity
++public import JainFirst.Pairwise.NativeRelativeContinuationSectionMovingAttachment
++public import JainFirst.Pairwise.NativeRelativeContinuationSectionMovingReferenceSelected
++public import JainFirst.Pairwise.NativeCylindricalSelectedAllStripRegularity
++import all JainFirst.Floer.StripCore
++import all JainFirst.Floer.ContinuationCore
++
++/-!
++# Retained local sections with the original identity chart
++
++One actual package retains the reference, section, state and parameter
++derivatives, and all nine native property blocks. At neck zero it extracts
++the original regular cylindrical certificate, builds Q, and invokes the
++prescribed-reference producer. At nonzero neck it uses the generic producer.
++
++The selected-attachment module exports this actual choice at each native
++centre. The identity derivative belongs to that same retained local section.
++-/
++
++@[expose] public noncomputable section
++
++open Function Manifold MeasureTheory Set TauCeti
++open scoped BoundedContinuousFunction ContDiff ENNReal Manifold Topology
++
++namespace JainFirst.Unconditional.RelativeIdentityRegularity.Adoption
++
++open JainFirst.Analysis JainFirst.Floer JainFirst.Floer.V4 JainFirst.NativeInterface.V2
++  JainFirst.Pairwise JainFirst.Pairwise.GraphTrace
++  JainFirst.Pairwise.CylindricalGraphBraneAttachment
++  JainFirst.Pairwise.NativeCylindricalOriginalEnds JainFirst.Pairwise.NativeCylindricalReindex
++  JainFirst.Pairwise.NativeCylindricalGraph
++  JainFirst.Pairwise.GraphCoefficients.NativeVertexSupport
++  JainFirst.Pairwise.NativeCylindricalSelectedComparison
++  JainFirst.Pairwise.NativeCylindricalMemberCapAssembly
++  JainFirst.Pairwise.NativeRelativeContinuationSection
++  JainFirst.Pairwise.NativeRelativeContinuationMoving
++  JainFirst.Pairwise.NativeRelativeContinuationMoving.Reference
++  JainFirst.Pairwise.NativeCylindricalSelectedAllStripRegularity
++  JainFirst.Unconditional.CylindricalEndData
++  JainFirst.Unconditional.CylindricalEndData.Boundary
++  JainFirst.Unconditional.CylindricalEndData.Selection
++  JainFirst.Unconditional.CylindricalAlignedMembers
++  JainFirst.Unconditional.CylindricalRegularity.Aligned
++  JainFirst.Unconditional.ContinuationData JainFirst.Unconditional.ContinuationEndJets
++
++set_option autoImplicit false
++set_option backward.isDefEq.respectTransparency false
++set_option synthInstance.maxHeartbeats 240000
++set_option maxHeartbeats 12000000
++set_option maxRecDepth 4096
++
++local instance : Fact ((1 : ℝ≥0∞) ≤ 4) := ⟨by norm_num⟩
++local notation "R²" => EuclideanSpace ℝ (Fin 2)
++local notation "Point" => ℝ × ℝ
++local notation "IT" => 𝓘(ℝ, (ℝ × ℝ) × ℝ)
++local notation "Λ" => HilbertParameters
++local notation "Parameter" => ℝ × (Λ × Λ)
++local notation "ν" => (volume.restrict Floer.openStrip : Measure Point)
++
++-- Use the original restricted and product norms explicitly, as in the generic
++-- moving section. The supplier's private local bindings do not propagate here.
++private local instance movingSelectedAttachmentStateNormedSpace
++    (index : Type) [Fintype index] (weight : ℝ)
++    (boundaryPlanes : Bool → ℝ → Submodule ℝ ((ℂ × (R² × R²)) × (index → R²))) :
++    NormedSpace ℝ (StripW1p weight boundaryPlanes 4) :=
++  Submodule.normedSpace (𝕜 := ℝ) (R := ℝ) (StripW1p weight boundaryPlanes 4)
++
++private local instance movingSelectedAttachmentStateParameterNormedSpace
++    (index : Type) [Fintype index] (weight : ℝ)
++    (boundaryPlanes : Bool → ℝ → Submodule ℝ ((ℂ × (R² × R²)) × (index → R²))) :
++    NormedSpace ℝ ((StripW1p weight boundaryPlanes 4) × Parameter) :=
++  Prod.normedSpace
++
++variable {V E : Type} [Fintype V] [Fintype E] [DecidableEq E]
++  {G : Graph V E} {φ : ∀ v, Fin 3 ≃ G.Incident v} {edge : E}
++  {R : ℝ} {hR : 0 < R} [Fact (R < 1 / 8)]
++  {a : Dart E → Vec3} {U : Set (Dart E → UnitSphere)}
++
++local notation "RD" => RemainingDart edge
++local notation "Target" => CobordismFixedBoundaryAmbient (RD → UnitSphere)
++local notation "Model" => (ModelWithCorners.prod
++  (ModelWithCorners.prod 𝓘(ℝ, ℂ) (ModelWithCorners.prod (𝓡 2) (𝓡 2)))
++    (sphereProductModel RD))
++local notation "Fibre" => ((ℂ × (R² × R²)) × (RD → R²))
++local notation "TargetLp" => StripLp (E := Fibre) 4
++local notation "hRef" => Native.Slice.Block.productStructure_compatible (Dart E)
++local notation "Up" => manuscriptUpper hR edge
++local notation "hUp" => manuscriptUpper_compatible hR edge
++
++local instance movingSelectedAttachmentTraceAtlas : ChartedSpace ((ℝ × ℝ) × ℝ) (cylindricalTrace hR) :=
++  cylindricalTraceSmoothAtlas hR (Fact.out (p := R < 1 / 8))
++
++local instance movingSelectedAttachmentTraceManifold : IsManifold IT ∞ (cylindricalTrace hR) :=
++  cylindricalTraceSmoothAtlas_isManifold hR (Fact.out (p := R < 1 / 8))
++
++variable {Q : EndFamily (Native.Slice.Block.productStructure_compatible (Dart E))
++    (manuscriptUpper hR edge) (manuscriptUpper_compatible hR edge) a U}
++  (hQ : EndMembers G φ edge (Native.Slice.Block.productStructure_compatible (Dart E))
++    (manuscriptUpper hR edge) (manuscriptUpper_compatible hR edge) hR a U Q)
++  (W : NativeCylindricalTestWindow hR) (s : Finset E) (p b : Λ)
++
++local notation "WB" => NativeCylindricalAdmissible.bufferedWindow W
++local notation "Datum" => retainedData hQ W p s b
++local notation "P₀" => originalHeightData hRef Up hUp a (∅, false)
++local notation "K₀" => compactSupport edge (originalMovedLower G hRef Up hUp a)
++
++variable {forward : Bool}
++  (Kplus : Family G φ edge (Native.Slice.Block.productStructure_compatible (Dart E))
++    (manuscriptUpper hR edge) (manuscriptUpper_compatible hR edge) hR
++    (NativeCylindricalAdmissible.bufferedWindow W) s a (retainedData hQ W p s b) forward)
++  (Kminus : Family G φ edge (Native.Slice.Block.productStructure_compatible (Dart E))
++    (manuscriptUpper hR edge) (manuscriptUpper_compatible hR edge) hR
++    (NativeCylindricalAdmissible.bufferedWindow W) s a (retainedData hQ W p s b) (!forward))
++  (bplus bminus : HilbertParameters) (p₀ : ℝ × (HilbertParameters × HilbertParameters))
++  {input output : HamiltonianChord (retainedData hQ W p s b)
++    (NativeCylindricalSelectedComparison.movingLowerTrack G edge
++      (Native.Slice.Block.productStructure_compatible (Dart E))
++      (manuscriptUpper hR edge) (manuscriptUpper_compatible hR edge)
++      (NativeCylindricalAdmissible.bufferedWindow W) a forward chordStart)
++    (upperBrane edge hR s).support}
++  (u : ContinuationStrip
++    (translatedData Kplus.family Kminus.family bplus bminus p₀.1 p₀.2)
++    (lowerTrack G edge (Native.Slice.Block.productStructure_compatible (Dart E))
++      (manuscriptUpper hR edge) (manuscriptUpper_compatible hR edge)
++      (NativeCylindricalAdmissible.bufferedWindow W) a forward p₀.1)
++    (fun _ ↦ (upperBrane edge hR s).support) input.val output.val)
++
++/-- One actual choice of all witnesses in the peer's original local section. -/
++structure NativeSectionChosen (δ : ℝ) where
++  reference : RetainedMovingReferenceReadout hQ W s p b
++    Kplus Kminus bplus bminus p₀ u δ
++  sectionMap : StripW1p δ reference.planes 4 × Parameter → TargetLp
++  stateDerivative : StripW1p δ reference.planes 4 →L[ℝ] TargetLp
++  parameterDerivative : Parameter →L[ℝ] TargetLp
++  properties :
++    @ContDiffOn ℝ _ (StripW1p δ reference.planes 4 × Parameter) _
++      (by
++        letI : NormedSpace ℝ (StripW1p δ reference.planes 4) :=
++          Submodule.normedSpace (𝕜 := ℝ) (R := ℝ) (StripW1p δ reference.planes 4)
++        exact Prod.normedSpace) TargetLp _ _ (∞ : ℕ∞ω)
++      sectionMap (reference.tube.region ×ˢ (univ : Set Parameter)) ∧
++    sectionMap (0, p₀) = 0 ∧
++    HasFDerivAt (fun b ↦ sectionMap (b, p₀)) stateDerivative 0 ∧
++    HasFDerivAt sectionMap (stateDerivative.coprod parameterDerivative) (0, p₀) ∧
++    (∀ b : StripW1p δ reference.planes 4, stateDerivative b =ᵐ[ν] fun z ↦
++      (b.val z).2.1 +
++        (relativeMovingTube WB forward reference.tube p₀.1 p₀.1).continuationPrincipalInFrame
++          (translatedData Kplus.family Kminus.family bplus bminus p₀.1 p₀.2) z 0 (b.val z).2.2 +
++      fderiv ℝ ((relativeMovingTube WB forward reference.tube p₀.1 p₀.1).continuationZerothResidualInFrame
++        (translatedData Kplus.family Kminus.family bplus bminus p₀.1 p₀.2) z) 0 (b.val z).1) ∧
++    (∀ q : Parameter, parameterDerivative q =ᵐ[ν] fun z ↦ Real.exp (δ * |z.1|) •
++      fderiv ℝ (fun r : Parameter ↦
++        ((relativeMovingTube WB forward reference.tube p₀.1 r.1).frame 0 z : Fibre ≃L[ℝ] Fibre)
++          (continuationNativeResidual (translatedData Kplus.family Kminus.family bplus bminus r.1 r.2)
++            ((relativeMovingTube WB forward reference.tube p₀.1 r.1).map 0) z)) p₀ q) ∧
++    (∀ b ∈ reference.tube.core, ∀ q ∈ movingNeckNeighborhood p₀.1,
++      ContMDiffOn 𝓘(ℝ, Point) Model ∞
++        (stripMap ((relativeMovingTube WB forward reference.tube p₀.1 q.1).map b)) Floer.closedStrip ∧
++      sectionMap (b, q) =ᵐ[ν] fun z ↦ Real.exp (δ * |z.1|) •
++        (relativeMovingTube WB forward reference.tube p₀.1 q.1).frame b z
++          (continuationNativeResidual (translatedData Kplus.family Kminus.family bplus bminus q.1 q.2)
++            ((relativeMovingTube WB forward reference.tube p₀.1 q.1).map b) z)) ∧
++    (∀ b ∈ reference.tube.core, ∀ q ∈ movingNeckNeighborhood p₀.1,
++      sectionMap (b, q) = 0 ↔ ∀ z ∈ Floer.openStrip,
++        continuationNativeResidual (translatedData Kplus.family Kminus.family bplus bminus q.1 q.2)
++          ((relativeMovingTube WB forward reference.tube p₀.1 q.1).map b) z = 0) ∧
++    (∀ b ∈ reference.tube.region, ∀ q ∈ movingNeckNeighborhood p₀.1,
++      sectionMap (b, q) = 0 → ∀ᵐ z ∂ν, let ξ := reference.tube.fullBoundedValue b z
++        SpatialStripTube.coordinateWeakDerivative b z (1, 0) +
++          (relativeMovingTube WB forward reference.tube p₀.1 q.1).continuationPrincipalInFrame
++            (translatedData Kplus.family Kminus.family bplus bminus q.1 q.2) z ξ
++              (SpatialStripTube.coordinateWeakDerivative b z (0, 1)) +
++          (relativeMovingTube WB forward reference.tube p₀.1 q.1).continuationZerothResidualInFrame
++            (translatedData Kplus.family Kminus.family bplus bminus q.1 q.2) z ξ = 0)
++
++/-- The nonzero branch retains the complete original generic producer. -/
++theorem genericChosen {δ : ℝ} (hδ : 0 ≤ δ)
++    (outgoing : EdgeMemberSpectralRateWeight hQ W s
++      (contDiff_cylindricalTestProfile (WB).H ((WB).C + 1)) δ)
++    (incoming : EdgeMemberSpectralRateWeight hQ W s
++      (contDiff_cylindricalTestProfile (WB).H (-(WB).C - 2)) δ) :
++    Nonempty (NativeSectionChosen hQ W s p b Kplus Kminus bplus bminus p₀ u δ) := by
++  have hlo (c : ChordInterval) :
++      range (lowerEmbedding G φ edge P₀ (profile_smooth WB forward 0 chordStart)) =
++        cobordismFixedBoundaryLower (profile WB forward 0 c) K₀ := by
++    rw [lowerEmbedding_range]
++    have hp : profile WB forward 0 chordStart = profile WB forward 0 c := by
++      simp only [profile,compactClock_zero]
++    rw [hp,originalMovedLower]
++  have hEnd := movingRelativeContinuation_fullEndJets_of_retainedRates hQ W s p b
++    outgoing incoming Kplus Kminus bplus bminus p₀.1 p₀.2 u
++  have hform : (NativeCylindricalEdgeFirst.edgeForm RD).IsNondegenerate :=
++    (SmoothTwoForm.IsSymplectic.prod cylindricalTraceAmbientForm_isSymplectic
++      (sphereProductForm_isSymplectic RD)).isNondegenerate
++  obtain ⟨C,Ψ,L,B,hProperties⟩ :=
++    exists_movingRelative_nativeContinuationSection WB forward hform
++      Kplus.family Kminus.family bplus bminus p₀
++      (lowerEmbedding G φ edge P₀ (profile_smooth WB forward 0 chordStart))
++      (upperEmbedding edge hR s) K₀ hlo u hδ hEnd
++  exact ⟨⟨C,Ψ,L,B,hProperties⟩⟩
++
++/-- Retag only equal boundary carriers. The complete chord map is literal. -/
++def zeroNeckChord
++    (x : HamiltonianChord Datum
++      (NativeCylindricalSelectedComparison.movingLowerTrack G edge hRef Up hUp WB a forward chordStart)
++      (upperBrane edge hR s).support) :
++    HamiltonianChord Datum
++      (cobordismFixedBoundaryLower (profile WB forward 0 chordStart) K₀)
++      (cobordismFixedBoundaryUpper hR (remainingStage edge s)) :=
++  ⟨x.val, by
++    have hLower :
++        NativeCylindricalSelectedComparison.movingLowerTrack
++          G edge hRef Up hUp WB a forward chordStart =
++        cobordismFixedBoundaryLower (profile WB forward 0 chordStart) K₀ := by
++      simpa only [lowerTrack] using
++        (lowerTrack_zero G edge hRef Up hUp WB a forward chordStart).symm
++    exact ⟨hLower ▸ x.property.1,
++      (upperBrane_support edge hR s) ▸ x.property.2.1,x.property.2.2⟩⟩
++
++/-- Every native solution on the actual zero-neck tracks gives the same-map
++ordinary strip and the same full chord paths. -/
++def zeroNeckOrdinaryStrip
++    (c : Λ × Λ)
++    (u₀ : ContinuationStrip
++      (translatedData Kplus.family Kminus.family bplus bminus 0 c)
++      (lowerTrack G edge hRef Up hUp WB a forward 0)
++      (fun _ ↦ (upperBrane edge hR s).support) input.val output.val) :
++    Strip Datum (zeroNeckChord hQ W s p b input)
++      (zeroNeckChord hQ W s p b output) where
++  map := u₀.map
++  atOutput := u₀.atOutput
++  atInput := u₀.atInput
++  atLower t := by
++    have hp : profile WB forward 0 t = profile WB forward 0 chordStart := by
++      simp only [profile,compactClock_zero]
++    simpa only [lowerTrack,hp] using u₀.atLower t
++  atUpper t := by
++    simpa only [upperBrane_support] using u₀.atUpper t
++  smooth := u₀.smooth
++  equation z hz := by
++    change stripResidual Datum u₀.map z = 0
++    rw [← identity_residual]
++    have heq := u₀.equation z hz
++    change continuationNativeResidual
++      (translatedData Kplus.family Kminus.family bplus bminus 0 c) u₀.map z = 0 at heq
++    simpa only [translatedData_zero] using heq
++  finiteEnergy := by
++    simpa only [translatedData_zero,identity_density] using u₀.finiteEnergy
++
++/-- Actual zero-neck producer: obtain the original certificate once, construct
++its finite Q, and use exactly that reference in the full peer producer.
++The returned operator is identified with the original certified operator. -/
++theorem zeroChosen
++    (c : Λ × Λ)
++    (u₀ : ContinuationStrip
++      (translatedData Kplus.family Kminus.family bplus bminus 0 c)
++      (lowerTrack G edge hRef Up hUp WB a forward 0)
++      (fun _ ↦ (upperBrane edge hR s).support) input.val output.val)
++    {r η δ : ℝ}
++    (sel : RetainedMemberSelection hQ W (profile_smooth WB forward 0 chordStart)
++      p s b r η)
++    (hReg : RetainedProfileRegular hQ W (profile_smooth WB forward 0 chordStart)
++      p s b sel δ)
++    (hδ : 0 ≤ δ) :
++    ∃ P : NativeSectionChosen hQ W s p b Kplus Kminus bplus bminus (0,c) u₀ δ,
++      Surjective P.stateDerivative := by
++  let v := zeroNeckOrdinaryStrip hQ W s p b Kplus Kminus bplus bminus c u₀
++  let jLo := lowerEmbedding G φ edge P₀ (profile_smooth WB forward 0 chordStart)
++  let jHi := upperEmbedding edge hR s
++  let hRangeLo := lowerEmbedding_range G φ edge P₀
++    (profile_smooth WB forward 0 chordStart)
++  let hRangeHi := upperEmbedding_range edge hR s
++  let F₀ := (CrossBlock.family RD jLo jHi hRangeLo hRangeHi sel v).frame
++  let T₀ := (CrossBlock.family RD jLo jHi hRangeLo hRangeHi sel v).tube
++  let hLo := CrossBlock.lower_mem_range RD jLo hRangeLo v
++  let hHi := CrossBlock.upper_mem_range RD jHi hRangeHi v
++  obtain ⟨C,_hCertificate,hOnto⟩ := hReg.2.2 v
++  obtain ⟨Q⟩ := exists_certifiedIdentityReference C
++  have hjLo (t : ChordInterval) :
++      range jLo = cobordismFixedBoundaryLower (profile WB forward 0 t) K₀ := by
++    rw [lowerEmbedding_range]
++    have hp : profile WB forward 0 chordStart = profile WB forward 0 t := by
++      simp only [profile,compactClock_zero]
++    rw [hp,originalMovedLower]
++  let R₀ : RetainedMovingReferenceReadout hQ W s p b
++      Kplus Kminus bplus bminus (0,c) u₀ δ :=
++    certifiedReference_as_movingReference WB forward jLo jHi K₀ hjLo u₀
++      F₀ T₀ hLo hHi C Q hδ
++  have hform : (NativeCylindricalEdgeFirst.edgeForm RD).IsNondegenerate :=
++    (NativeCylindricalAdmissible.form_isSymplectic RD).isNondegenerate
++  obtain ⟨Ψ,L,B,hSmooth,hZero,hSlice,hJoint,hState,hParam,hCore,hCoreZero,hWeak⟩ :=
++    movingRelative_nativeContinuationSection_at_reference WB forward hform
++      Kplus.family Kminus.family bplus bminus (0,c) jLo jHi K₀ u₀ R₀
++  have hDerivative :
++      fderiv ℝ (fun x : StripW1p δ R₀.planes 4 ↦ Ψ (x,(0,c))) 0 = C.linearization :=
++    certifiedMovingIdentity_stateDerivative v T₀ hLo hHi WB forward
++      Kplus.family Kminus.family bplus bminus C Q Ψ hSmooth.continuousOn
++      (fun x hx q hq ↦ (hCore x hx q hq).2)
++      (retainedData_hamiltonian_zero hQ W s p b) c
++  have hL : L = C.linearization := hSlice.fderiv.symm.trans hDerivative
++  refine ⟨{
++    reference := R₀
++    sectionMap := Ψ
++    stateDerivative := L
++    parameterDerivative := B
++    properties := ⟨hSmooth,hZero,hSlice,hJoint,hState,hParam,hCore,hCoreZero,hWeak⟩
++  },?_⟩
++  change Surjective L
++  rw [hL]
++  exact hOnto
++
++/-- This choice really branches at zero neck; the generic reference picker
++is used only in the nonzero branch. -/
++theorem exists_identityCompatibleChosen
++    {r η δ : ℝ}
++    (sel : RetainedMemberSelection hQ W (profile_smooth WB forward 0 chordStart)
++      p s b r η)
++    (hReg : RetainedProfileRegular hQ W (profile_smooth WB forward 0 chordStart)
++      p s b sel δ)
++    (hδ : 0 ≤ δ)
++    (outgoing : EdgeMemberSpectralRateWeight hQ W s
++      (contDiff_cylindricalTestProfile (WB).H ((WB).C + 1)) δ)
++    (incoming : EdgeMemberSpectralRateWeight hQ W s
++      (contDiff_cylindricalTestProfile (WB).H (-(WB).C - 2)) δ) :
++    ∃ P : NativeSectionChosen hQ W s p b Kplus Kminus bplus bminus p₀ u δ,
++      p₀.1 = 0 → Surjective P.stateDerivative := by
++  rcases p₀ with ⟨τ,c⟩
++  by_cases hτ : τ = 0
++  · subst τ
++    obtain ⟨P,hP⟩ :=
++      zeroChosen hQ W s p b Kplus Kminus bplus bminus c u sel hReg hδ
++    exact ⟨P,fun _ ↦ hP⟩
++  · obtain ⟨P⟩ :=
++      genericChosen hQ W s p b Kplus Kminus bplus bminus (τ,c) u
++        hδ outgoing incoming
++    exact ⟨P,fun h ↦ (hτ h).elim⟩
++
++/-- Transport the original profile equality, retaining exactly S.outSelect
++or S.inSelect, including its original radius and limit. -/
++theorem exists_startingProfileRegular {δ : ℝ}
++    (S : RetainedSelectionWindows hQ W p δ)
++    (hStage : SelectedStageParameterRegular hQ W S s b)
++    (hIncoming : forward = false → edge ∉ s) :
++    ∃ (r η : ℝ)
++      (sel : RetainedMemberSelection hQ W (profile_smooth WB forward 0 chordStart)
++        p s b r η),
++      RetainedProfileRegular hQ W (profile_smooth WB forward 0 chordStart)
++        p s b sel δ := by
++  cases forward
++  · have hs : edge ∉ s := hIncoming rfl
++    have hp : profile WB false 0 chordStart =
++        cylindricalTestProfile (WB).H (-(WB).C - 2) := by
++      funext x
++      simp [profile,compactClock_zero,PlanarGraphContinuation.height,
++        NativeCylindricalTestWindow.incomingProfile,cylindricalTestIncomingProfile] <;> ring
++    have hOriginal :
++        ∃ (r η : ℝ)
++          (sel : RetainedMemberSelection hQ W
++            (contDiff_cylindricalTestProfile (WB).H (-(WB).C - 2)) p s b r η),
++          RetainedProfileRegular hQ W
++            (contDiff_cylindricalTestProfile (WB).H (-(WB).C - 2)) p s b sel δ :=
++      ⟨S.inRadius s hs,S.inLimit s hs,S.inSelect s hs b,hStage.2 hs⟩
++    simpa only [hp] using hOriginal
++  · have hp : profile WB true 0 chordStart =
++        cylindricalTestProfile (WB).H ((WB).C + 1) := by
++      funext x
++      simp [profile,compactClock_zero,PlanarGraphContinuation.height,
++        NativeCylindricalTestWindow.outgoingProfile,cylindricalTestOutgoingProfile]
++    have hOriginal :
++        ∃ (r η : ℝ)
++          (sel : RetainedMemberSelection hQ W
++            (contDiff_cylindricalTestProfile (WB).H ((WB).C + 1)) p s b r η),
++          RetainedProfileRegular hQ W
++            (contDiff_cylindricalTestProfile (WB).H ((WB).C + 1)) p s b sel δ :=
++      ⟨S.outRadius s,S.outLimit s,S.outSelect s b,hStage.1⟩
++    simpa only [hp] using hOriginal
++
++/-- Produce the original retained stage's actual joint-section witness,
++using the original certified identity branch at zero. -/
++theorem exists_retainedStageChoice {δ : ℝ}
++    (S : RetainedSelectionWindows hQ W p δ)
++    (hStage : SelectedStageParameterRegular hQ W S s b)
++    (hIncoming : forward = false → edge ∉ s)
++    (hδ : 0 ≤ δ)
++    (outgoing : EdgeMemberSpectralRateWeight hQ W s
++      (contDiff_cylindricalTestProfile (WB).H ((WB).C + 1)) δ)
++    (incoming : EdgeMemberSpectralRateWeight hQ W s
++      (contDiff_cylindricalTestProfile (WB).H (-(WB).C - 2)) δ) :
++    ∃ P : NativeSectionChosen hQ W s p b Kplus Kminus bplus bminus p₀ u δ,
++      p₀.1 = 0 → Surjective P.stateDerivative := by
++  obtain ⟨r,η,sel,hReg⟩ :=
++    exists_startingProfileRegular hQ W s p b S hStage hIncoming
++  exact exists_identityCompatibleChosen hQ W s p b Kplus Kminus
++    bplus bminus p₀ u sel hReg hδ outgoing incoming
++
++variable {δ : ℝ} (S : RetainedSelectionWindows hQ W p δ)
++  (hStage : SelectedStageParameterRegular hQ W S s b)
++  (hIncoming : forward = false → edge ∉ s) (hδ : 0 ≤ δ)
++  (outgoing : EdgeMemberSpectralRateWeight hQ W s
++    (contDiff_cylindricalTestProfile (WB).H ((WB).C + 1)) δ)
++  (incoming : EdgeMemberSpectralRateWeight hQ W s
++    (contDiff_cylindricalTestProfile (WB).H (-(WB).C - 2)) δ)
++
++/-- Concrete retained selection. Consumers must use this selected packet
++rather than invoke the independent existential producer again. -/
++def select_retainedStageSection :
++    NativeSectionChosen hQ W s p b Kplus Kminus bplus bminus p₀ u δ :=
++  Classical.choose (exists_retainedStageChoice hQ W s p b Kplus Kminus
++    bplus bminus p₀ u S hStage hIncoming hδ outgoing incoming)
++
++/-- Onto-ness of the actual selected function's state derivative, with all
++native zero/readout fields retained in that same packet. -/
++theorem selectedSection_identity_stateDerivative (hp₀ : p₀.1 = 0) :
++    let P := select_retainedStageSection hQ W s p b Kplus Kminus
++      bplus bminus p₀ u S hStage hIncoming hδ outgoing incoming
++    Surjective (fderiv ℝ
++      (fun x : StripW1p δ P.reference.planes 4 ↦ P.sectionMap (x,p₀)) 0) := by
++  let P := select_retainedStageSection hQ W s p b Kplus Kminus
++    bplus bminus p₀ u S hStage hIncoming hδ outgoing incoming
++  have hOnto : Surjective P.stateDerivative :=
++    Classical.choose_spec (exists_retainedStageChoice hQ W s p b Kplus Kminus
++      bplus bminus p₀ u S hStage hIncoming hδ outgoing incoming) hp₀
++  change Surjective (fderiv ℝ
++    (fun x : StripW1p δ P.reference.planes 4 ↦ P.sectionMap (x,p₀)) 0)
++  rw [P.properties.2.2.1.fderiv]
++  exact hOnto
++
++end JainFirst.Unconditional.RelativeIdentityRegularity.Adoption
+diff --git a/ci/lean/contributions/relative-identity-regularity-20261210-aa86.json b/ci/lean/contributions/relative-identity-regularity-20261210-aa86.json
+--- a/ci/lean/contributions/relative-identity-regularity-20261210-aa86.json
++++ b/ci/lean/contributions/relative-identity-regularity-20261210-aa86.json
+@@ -19,7 +19,12 @@
+     "JainFirst.Unconditional.RelativeIdentityRegularity.RetainedConstructedIdentity",
+     "JainFirst.Unconditional.RelativeIdentityRegularity.RetainedIdentity",
+     "JainFirst.Unconditional.RelativeIdentityRegularity.RetainedSelection",
+-    "JainFirst.Unconditional.RelativeIdentityRegularity.SameTube"
++    "JainFirst.Unconditional.RelativeIdentityRegularity.SameTube",
++    "JainFirst.Unconditional.RelativeIdentityRegularity.ReferenceGeometry",
++    "JainFirst.Unconditional.RelativeIdentityRegularity.ReferenceAdoption",
++    "JainFirst.Unconditional.RelativeIdentityRegularity.SelectedIdentityAdoption",
++    "JainFirst.Pairwise.NativeRelativeContinuationSectionMovingAttachment",
++    "JainFirst.Pairwise.NativeRelativeContinuationSectionMovingSelectedAttachment"
+   ],
+   "audits": [
+     "JainFirst.Unconditional.RelativeIdentityRegularity.Audit"
+diff --git a/docs/validation/relative-identity-aa86/public-inventory.json b/docs/validation/relative-identity-aa86/public-inventory.json
+--- a/docs/validation/relative-identity-aa86/public-inventory.json
++++ b/docs/validation/relative-identity-aa86/public-inventory.json
+@@ -95,6 +95,31 @@
+       "module": "JainFirst.Unconditional.RelativeIdentityRegularity.SameTube",
+       "path": "JainFirst/Unconditional/RelativeIdentityRegularity/SameTube.lean",
+       "sha256": "d851027ac7fa84afa851c131c19a3304f1368e51bbc428c1b32d58193cae13fa"
++    },
++    {
++      "module": "JainFirst.Unconditional.RelativeIdentityRegularity.ReferenceGeometry",
++      "path": "JainFirst/Unconditional/RelativeIdentityRegularity/ReferenceGeometry.lean",
++      "sha256": "95fdf0095b374e365cf9b922e859f440c045fac0238fc2c91124f23d93b1d10a"
++    },
++    {
++      "module": "JainFirst.Unconditional.RelativeIdentityRegularity.ReferenceAdoption",
++      "path": "JainFirst/Unconditional/RelativeIdentityRegularity/ReferenceAdoption.lean",
++      "sha256": "21a3094a673870581d0d8a08bd7374ee50edd208278ff1f29406ae318c0ff4f2"
++    },
++    {
++      "module": "JainFirst.Unconditional.RelativeIdentityRegularity.SelectedIdentityAdoption",
++      "path": "JainFirst/Unconditional/RelativeIdentityRegularity/SelectedIdentityAdoption.lean",
++      "sha256": "3574a6806e669a526aa776b8929266edeb50e0137717ddf10c493ed0b1418ab1"
++    },
++    {
++      "module": "JainFirst.Pairwise.NativeRelativeContinuationSectionMovingAttachment",
++      "path": "JainFirst/Pairwise/NativeRelativeContinuationSectionMovingAttachment.lean",
++      "sha256": "d59c575651f1f1dc4239f40cfe61acd11b35a68c2570484dbe83e2c72cc64878"
++    },
++    {
++      "module": "JainFirst.Pairwise.NativeRelativeContinuationSectionMovingSelectedAttachment",
++      "path": "JainFirst/Pairwise/NativeRelativeContinuationSectionMovingSelectedAttachment.lean",
++      "sha256": "a8c610f254c816df7a9df0400188e8e654436ebcbb6c84f199f4f08bb3cc6404"
+     }
+   ],
+   "required_public": [
+@@ -621,6 +646,141 @@
+     {
+       "name": "JainFirst.Unconditional.RelativeIdentityRegularity.exists_identityMovingSection",
+       "module": "JainFirst.Unconditional.RelativeIdentityRegularity.IdentityConstruction",
++      "kind": "theorem"
++    },
++    {
++      "name": "JainFirst.Unconditional.RelativeIdentityRegularity.spatialTube_eq_of_coordinates",
++      "module": "JainFirst.Unconditional.RelativeIdentityRegularity.ReferenceGeometry",
++      "kind": "theorem"
++    },
++    {
++      "name": "JainFirst.Unconditional.RelativeIdentityRegularity.spatialTube_value_mem_plane",
++      "module": "JainFirst.Unconditional.RelativeIdentityRegularity.ReferenceGeometry",
++      "kind": "theorem"
++    },
++    {
++      "name": "JainFirst.Unconditional.RelativeIdentityRegularity.relativeMovingTube_eq_reference",
++      "module": "JainFirst.Unconditional.RelativeIdentityRegularity.ReferenceGeometry",
++      "kind": "theorem"
++    },
++    {
++      "name": "JainFirst.Unconditional.RelativeIdentityRegularity.certifiedReference_ends",
++      "module": "JainFirst.Unconditional.RelativeIdentityRegularity.ReferenceGeometry",
++      "kind": "theorem"
++    },
++    {
++      "name": "JainFirst.Unconditional.RelativeIdentityRegularity.certifiedReference_sides",
++      "module": "JainFirst.Unconditional.RelativeIdentityRegularity.ReferenceGeometry",
++      "kind": "theorem"
++    },
++    {
++      "name": "JainFirst.Unconditional.RelativeIdentityRegularity.certifiedReference_as_movingReference",
++      "module": "JainFirst.Unconditional.RelativeIdentityRegularity.ReferenceAdoption",
++      "kind": "definition"
++    },
++    {
++      "name": "JainFirst.Unconditional.RelativeIdentityRegularity.certifiedReference_as_movingReference_planes",
++      "module": "JainFirst.Unconditional.RelativeIdentityRegularity.ReferenceAdoption",
++      "kind": "theorem"
++    },
++    {
++      "name": "JainFirst.Unconditional.RelativeIdentityRegularity.certifiedReference_as_movingReference_tube",
++      "module": "JainFirst.Unconditional.RelativeIdentityRegularity.ReferenceAdoption",
++      "kind": "theorem"
++    },
++    {
++      "name": "JainFirst.Unconditional.RelativeIdentityRegularity.certifiedReference_as_movingReference_rawTube",
++      "module": "JainFirst.Unconditional.RelativeIdentityRegularity.ReferenceAdoption",
++      "kind": "theorem"
++    },
++    {
++      "name": "JainFirst.Unconditional.RelativeIdentityRegularity.Adoption.NativeSectionChosen",
++      "module": "JainFirst.Unconditional.RelativeIdentityRegularity.SelectedIdentityAdoption",
++      "kind": "inductive"
++    },
++    {
++      "name": "JainFirst.Unconditional.RelativeIdentityRegularity.Adoption.NativeSectionChosen.mk",
++      "module": "JainFirst.Unconditional.RelativeIdentityRegularity.SelectedIdentityAdoption",
++      "kind": "constructor"
++    },
++    {
++      "name": "JainFirst.Unconditional.RelativeIdentityRegularity.Adoption.genericChosen",
++      "module": "JainFirst.Unconditional.RelativeIdentityRegularity.SelectedIdentityAdoption",
++      "kind": "theorem"
++    },
++    {
++      "name": "JainFirst.Unconditional.RelativeIdentityRegularity.Adoption.zeroNeckChord",
++      "module": "JainFirst.Unconditional.RelativeIdentityRegularity.SelectedIdentityAdoption",
++      "kind": "definition"
++    },
++    {
++      "name": "JainFirst.Unconditional.RelativeIdentityRegularity.Adoption.zeroNeckOrdinaryStrip",
++      "module": "JainFirst.Unconditional.RelativeIdentityRegularity.SelectedIdentityAdoption",
++      "kind": "definition"
++    },
++    {
++      "name": "JainFirst.Unconditional.RelativeIdentityRegularity.Adoption.zeroChosen",
++      "module": "JainFirst.Unconditional.RelativeIdentityRegularity.SelectedIdentityAdoption",
++      "kind": "theorem"
++    },
++    {
++      "name": "JainFirst.Unconditional.RelativeIdentityRegularity.Adoption.exists_identityCompatibleChosen",
++      "module": "JainFirst.Unconditional.RelativeIdentityRegularity.SelectedIdentityAdoption",
++      "kind": "theorem"
++    },
++    {
++      "name": "JainFirst.Unconditional.RelativeIdentityRegularity.Adoption.exists_startingProfileRegular",
++      "module": "JainFirst.Unconditional.RelativeIdentityRegularity.SelectedIdentityAdoption",
++      "kind": "theorem"
++    },
++    {
++      "name": "JainFirst.Unconditional.RelativeIdentityRegularity.Adoption.exists_retainedStageChoice",
++      "module": "JainFirst.Unconditional.RelativeIdentityRegularity.SelectedIdentityAdoption",
++      "kind": "theorem"
++    },
++    {
++      "name": "JainFirst.Unconditional.RelativeIdentityRegularity.Adoption.select_retainedStageSection",
++      "module": "JainFirst.Unconditional.RelativeIdentityRegularity.SelectedIdentityAdoption",
++      "kind": "definition"
++    },
++    {
++      "name": "JainFirst.Unconditional.RelativeIdentityRegularity.Adoption.selectedSection_identity_stateDerivative",
++      "module": "JainFirst.Unconditional.RelativeIdentityRegularity.SelectedIdentityAdoption",
++      "kind": "theorem"
++    },
++    {
++      "name": "JainFirst.Pairwise.NativeRelativeContinuationSection.movingRelative_nativeContinuationSection_at_reference",
++      "module": "JainFirst.Pairwise.NativeRelativeContinuationSectionMovingAttachment",
++      "kind": "theorem"
++    },
++    {
++      "name": "JainFirst.Pairwise.NativeRelativeContinuationSection.exists_movingRelative_nativeContinuationSection",
++      "module": "JainFirst.Pairwise.NativeRelativeContinuationSectionMovingAttachment",
++      "kind": "theorem"
++    },
++    {
++      "name": "JainFirst.Pairwise.NativeRelativeContinuationMoving.Reference.RetainedMovingNativeSectionAt",
++      "module": "JainFirst.Pairwise.NativeRelativeContinuationSectionMovingSelectedAttachment",
++      "kind": "definition"
++    },
++    {
++      "name": "JainFirst.Pairwise.NativeRelativeContinuationMoving.Reference.exists_retainedMovingRelative_nativeContinuationSection",
++      "module": "JainFirst.Pairwise.NativeRelativeContinuationSectionMovingSelectedAttachment",
++      "kind": "theorem"
++    },
++    {
++      "name": "JainFirst.Pairwise.NativeRelativeContinuationMoving.Reference.retainedMovingSection_at_regularMember",
++      "module": "JainFirst.Pairwise.NativeRelativeContinuationSectionMovingSelectedAttachment",
++      "kind": "definition"
++    },
++    {
++      "name": "JainFirst.Pairwise.NativeRelativeContinuationMoving.Reference.retainedMovingSection_at_regularMember_native",
++      "module": "JainFirst.Pairwise.NativeRelativeContinuationSectionMovingSelectedAttachment",
++      "kind": "theorem"
++    },
++    {
++      "name": "JainFirst.Pairwise.NativeRelativeContinuationMoving.Reference.retainedMovingSection_at_regularMember_identity_regular",
++      "module": "JainFirst.Pairwise.NativeRelativeContinuationSectionMovingSelectedAttachment",
+       "kind": "theorem"
+     }
+   ],
+@@ -647,6 +807,12 @@
+     "JainFirst.Unconditional.RelativeIdentityRegularity.IdentityCoefficients.sphereSlots",
+     "JainFirst.Unconditional.RelativeIdentityRegularity.IdentityCoefficients.spherePoints",
+     "JainFirst.Unconditional.RelativeIdentityRegularity.IdentityCoefficients.ambientNormalize",
+-    "JainFirst.Unconditional.RelativeIdentityRegularity.identitySolution_at_relativeParameter"
++    "JainFirst.Unconditional.RelativeIdentityRegularity.identitySolution_at_relativeParameter",
++    "JainFirst.Unconditional.RelativeIdentityRegularity.certifiedReference_as_movingReference",
++    "JainFirst.Unconditional.RelativeIdentityRegularity.Adoption.zeroNeckChord",
++    "JainFirst.Unconditional.RelativeIdentityRegularity.Adoption.zeroNeckOrdinaryStrip",
++    "JainFirst.Unconditional.RelativeIdentityRegularity.Adoption.select_retainedStageSection",
++    "JainFirst.Pairwise.NativeRelativeContinuationMoving.Reference.RetainedMovingNativeSectionAt",
++    "JainFirst.Pairwise.NativeRelativeContinuationMoving.Reference.retainedMovingSection_at_regularMember"
+   ]
+ }
+diff --git a/docs/validation/relative-identity-aa86/verify_identity_evidence.py b/docs/validation/relative-identity-aa86/verify_identity_evidence.py
+--- a/docs/validation/relative-identity-aa86/verify_identity_evidence.py
++++ b/docs/validation/relative-identity-aa86/verify_identity_evidence.py
+@@ -23,7 +23,7 @@
+ SPEC = "ci/lean/contributions/relative-identity-regularity-20261210-aa86.json"
+ INVENTORY = "docs/validation/relative-identity-aa86/public-inventory.json"
+ FACETS = (".olean", ".olean.private", ".olean.server", ".ilean", ".ir", ".ir.sig")
+-EXPECTED_KINDS = {"theorem": 78, "definition": 23, "inductive": 2, "constructor": 2}
++EXPECTED_KINDS = {"theorem": 97, "definition": 29, "inductive": 3, "constructor": 3}
+ ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
+ 
+ 
+@@ -72,20 +72,20 @@
+         checked_tools[path] = committed(path)
+     spec, inventory = read(repo / SPEC), read(repo / INVENTORY)
+     require(spec["action"] == ACTION, "Wrong contribution action")
+-    require(len(spec["roots"]) == len(set(spec["roots"])) == 19, "Expected nineteen roots")
++    require(len(spec["roots"]) == len(set(spec["roots"])) == 24, "Expected twenty-four roots")
+     require(spec["audits"] == [PREFIX + "Audit"], "Wrong audit root")
+     owners = {row["module"]: row for row in inventory["origins"]}
+-    require(len(owners) == 19 and set(owners) == set(spec["roots"]),
++    require(len(owners) == 24 and set(owners) == set(spec["roots"]),
+             "Manifest/source origin inventory mismatch")
+     required = {row["name"]: (row["module"], row["kind"])
+                 for row in inventory["required_public"]}
+-    require(len(required) == len(inventory["required_public"]) == 105,
+-            "Expected 105 distinct reviewed public heads")
++    require(len(required) == len(inventory["required_public"]) == 132,
++            "Expected 132 distinct reviewed public heads")
+     require(dict(Counter(kind for _, kind in required.values())) == EXPECTED_KINDS,
+             "Reviewed declaration-kind inventory changed")
+     contracts = set(inventory["expanded_definitions"])
+-    require(len(contracts) == len(inventory["expanded_definitions"]) == 23,
+-            "Expected 23 distinct expanded definitions")
++    require(len(contracts) == len(inventory["expanded_definitions"]) == 29,
++            "Expected 29 distinct expanded definitions")
+     require(contracts == {name for name, (_, kind) in required.items() if kind == "definition"},
+             "Expanded definitions do not cover the public definitions")
+     for owner, row in owners.items():
+@@ -263,12 +263,12 @@
+         check_summary(row, actual, {n: v for n, v in required.items() if v[0] == owner}, owner)
+     total = rows["TOTAL"][0]
+     check_summary(total, list(declarations.values()), required, "TOTAL")
+-    require(helper.natural(total, "modules", "TOTAL") == 19 and
++    require(helper.natural(total, "modules", "TOTAL") == 24 and
+             helper.strings(total, "allowed_axioms", "TOTAL") == ALLOWED, "Wrong total/allowlist")
+     return {"status": "compiler-evidence-and-audit-transcript-checked",
+             "source_commit": commit, "run": str(run), "fresh_roots": len(records),
+-            "verified_output_facets": checked_outputs, "origins": 19, "required_public": 105,
+-            "expanded_definitions": 23, "actual_origin_declarations": len(declarations),
++            "verified_output_facets": checked_outputs, "origins": 24, "required_public": 132,
++            "expanded_definitions": 29, "actual_origin_declarations": len(declarations),
+             "observed_axioms": sorted(total["distinct_axioms"]),
+             "audit_log_sha256": digest(audit_log),
+             "verification_helpers_sha256": checked_tools,
