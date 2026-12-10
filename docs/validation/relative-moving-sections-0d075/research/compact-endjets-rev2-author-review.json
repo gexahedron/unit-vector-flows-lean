@@ -1,0 +1,141 @@
+{
+  "schema": "jain-source-repair-review/v1",
+  "status": "author source review only; fresh strict compilation required",
+  "validation_run": {
+    "run_id": 48456220732,
+    "job_id": 148844853674,
+    "source_commit": "ea2520dd8871845822e8a78dd536d86761a18085",
+    "raw_job_log": {
+      "git_sha": "09c9f36bf13b103ef81e340d00eadf62af3dfc7f",
+      "sha256": "76c0e4f9e642594b2afed4e45c58d2b82891046c8b9c059532fe76c811e68fd5",
+      "bytes": 107724
+    },
+    "reported_strict_results": {
+      "passed": [
+        "NativeRelativeContinuationSectionFixedZero",
+        "NativeRelativeContinuationSectionCompactConstruction",
+        "NativeRelativeContinuationSectionCompactReferenceRetain"
+      ],
+      "failed": [
+        "NativeRelativeContinuationSectionCompactEndJets",
+        "NativeRelativeContinuationSectionCompactGeometryAttachment"
+      ],
+      "audit_invoked": false
+    },
+    "qualification_note": "Build scout authenticated the physical archive and reported its original strict-results. Full source/receipt reconciliation is a separate validation gate; this author report certifies only the source comparisons below."
+  },
+  "scope": {
+    "active_moving_eleven_changed": false,
+    "peer_certified_fredholm_index_sources_changed": false,
+    "imports_changed": false,
+    "mathematical_hypotheses_changed": false,
+    "new_witness_selection": false,
+    "local_compiler_invoked": false,
+    "refs_changed": false
+  },
+  "path": "docs/validation/relative-moving-sections-0d075/research/compact-endjets-rev2-author-review.json",
+  "module": "JainFirst.Pairwise.NativeRelativeContinuationSectionCompactEndJets",
+  "source_snapshot_path": "docs/validation/relative-moving-sections-0d075/research/NativeRelativeContinuationSectionCompactEndJets.rev2.lean",
+  "original": {
+    "git_sha": "912bed3dec577d1396d92e0d1bef202e21a319db",
+    "sha256": "5df0dbbc658fcbf5d696a4b716fd95c81ca288512087c5e49719bca0d01fcdb2",
+    "bytes": 10666
+  },
+  "candidate": {
+    "git_sha": "4732bf44ad65545f4208f9026edb29849c6a33f8",
+    "sha256": "6e146fd7f3212ef1dbece93fd439c344ae980ad04cfd6197c9fc1404438ef4d4",
+    "bytes": 10731
+  },
+  "diagnostics": [
+    {
+      "line": 41,
+      "diagnostic": "Unknown identifier HilbertParameters (three occurrences)",
+      "repair": "Open the existing JainFirst.Analysis namespace in the first namespace block."
+    },
+    {
+      "lines": [
+        97,
+        125,
+        156,
+        188
+      ],
+      "diagnostic": "The first positive-tail upper collar proof is checked against ?upperTrack (stripParameter r) = the original fixed upper support.",
+      "repair": "Supply the existing strip as (u := u) before the two collar proofs, instead of as a later positional argument. This fixes the implicit tracks and endpoints to those of that very same strip. Apply the same ordering to the matching negative-tail call, which was downstream of the failed first obtain."
+    }
+  ],
+  "exact_changes": [
+    {
+      "before": "open Floer Unconditional.ContinuationData NativeRelativeContinuation\n",
+      "after": "open Analysis Floer Unconditional.ContinuationData NativeRelativeContinuation\n",
+      "count": 1
+    },
+    {
+      "before": "    ordinaryStage_endJetsAt G φ ",
+      "after": "    ordinaryStage_endJetsAt (u := u) G φ ",
+      "count": 2
+    },
+    {
+      "before": "    ordinaryStage_finalFrame_endJetsAt G φ ",
+      "after": "    ordinaryStage_finalFrame_endJetsAt (u := u) G φ ",
+      "count": 2
+    },
+    {
+      "before": "    cylindricalCompact_physical_endJetsAt G φ ",
+      "after": "    cylindricalCompact_physical_endJetsAt (u := u) G φ ",
+      "count": 2
+    },
+    {
+      "before": "    cylindricalCompact_final_endJetsAt G φ ",
+      "after": "    cylindricalCompact_final_endJetsAt (u := u) G φ ",
+      "count": 2
+    },
+    {
+      "before": "(fun _ _ ↦ rfl) (fun _ _ ↦ rfl) u input rfl",
+      "after": "(fun _ _ ↦ rfl) (fun _ _ ↦ rfl) input rfl",
+      "count": 4
+    },
+    {
+      "before": "(fun _ _ ↦ rfl) (fun _ _ ↦ rfl) u output rfl",
+      "after": "(fun _ _ ↦ rfl) (fun _ _ ↦ rfl) output rfl",
+      "count": 4
+    }
+  ],
+  "supplier": {
+    "git_sha": "0c535fc5104e894c344204825cccc28489f057ba",
+    "sha256": "e333c837b9f3ced6ffe9fa6847c004966fd6514074ae9bfddba27572d94a2f06",
+    "bytes": 30549,
+    "path": "JainFirst/Unconditional/ContinuationEndJets/CompactContinuation.lean",
+    "declarations": [
+      "ordinaryStage_endJetsAt",
+      "ordinaryStage_finalFrame_endJetsAt",
+      "cylindricalCompact_physical_endJetsAt",
+      "cylindricalCompact_final_endJetsAt"
+    ],
+    "signature_check": "Each declaration has implicit lowerTrack/upperTrack/input/output followed by two collar proof arguments, then the explicit u : ContinuationStrip Dc lowerTrack upperTrack input output. The named argument refers to this original explicit u binder."
+  },
+  "mathematical_preservation": [
+    "All five public theorem statements are byte-identical; namespace resolution supplies the already intended HilbertParameters type.",
+    "All eight calls use the identical original u; both original rfl collar proofs, the false/true orientation, cutoff, original input/output and reflexive endpoint proof are unchanged.",
+    "The exact original datum, all-order jets, original rate witnesses, retained delta and final assembled ContinuationStripFullEndJets fields are unchanged.",
+    "No new decay, energy, regularity, frame, surjectivity or Fredholm premise is added."
+  ],
+  "tests": {
+    "whole_file_exact_after_reversing_listed_changes": true,
+    "original_and_candidate_git_sha1_and_sha256_checked": true,
+    "candidate_uploaded_and_fetched_back_exactly": true,
+    "compiled": false
+  },
+  "uncertainty": "The run does not isolate whether the later collar metavariable errors were partly cascading from the missing namespace. The explicit same-u argument order removes the demonstrated inference ambiguity without claiming an independently established causal attribution.",
+  "direct_imports": [
+    "public import JainFirst.Pairwise.NativeRelativeContinuationSectionTails",
+    "public import JainFirst.Unconditional.ContinuationEndJets.CompactContinuation",
+    "import all JainFirst.Unconditional.ContinuationEndJets.CompactContinuation"
+  ],
+  "public_heads": [
+    "theorem compactRelative_exact_endRays",
+    "theorem compactRelative_ordinary_fullEndJets",
+    "theorem compactRelative_ordinaryFinal_fullEndJets",
+    "theorem compactRelative_cylindricalPhysical_fullEndJets",
+    "theorem compactRelative_cylindricalFinal_fullEndJets"
+  ]
+}

@@ -1,0 +1,226 @@
+﻿2026-12-10T02:50:31.5539684Z Current runner version: '2.338.2'
+2026-12-10T02:50:31.5574411Z ##[group]Runner Image Provisioner
+2026-12-10T02:50:31.5575899Z Hosted Compute Agent
+2026-12-10T02:50:31.5576908Z Version: 20261111.635
+2026-12-10T02:50:31.5577938Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-10T02:50:31.5579330Z Build Date: 2026-11-11T01:49:01Z
+2026-12-10T02:50:31.5580472Z Worker ID: {05584689-d780-416a-a6de-cc13ff95119e}
+2026-12-10T02:50:31.5581732Z Region: eastus
+2026-12-10T02:50:31.5582700Z Cloud: Azure
+2026-12-10T02:50:31.5583896Z ##[endgroup]
+2026-12-10T02:50:31.5586633Z ##[group]Operating System
+2026-12-10T02:50:31.5587662Z Ubuntu
+2026-12-10T02:50:31.5588656Z 24.04.5
+2026-12-10T02:50:31.5589608Z LTS
+2026-12-10T02:50:31.5590482Z ##[endgroup]
+2026-12-10T02:50:31.5591454Z ##[group]Runner Image
+2026-12-10T02:50:31.5592527Z Image: ubuntu-24.04
+2026-12-10T02:50:31.5593924Z Version: 20261129.29.1
+2026-12-10T02:50:31.5596107Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-10T02:50:31.5599446Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2026-12-10T02:50:31.5601239Z ##[endgroup]
+2026-12-10T02:50:31.5603211Z ##[group]GITHUB_TOKEN Permissions
+2026-12-10T02:50:31.5606443Z Actions: read
+2026-12-10T02:50:31.5607560Z Contents: write
+2026-12-10T02:50:31.5608474Z Metadata: read
+2026-12-10T02:50:31.5609583Z ##[endgroup]
+2026-12-10T02:50:31.5612700Z Secret source: Actions
+2026-12-10T02:50:31.5614639Z Cache mode: write
+2026-12-10T02:50:31.5616038Z Prepare workflow directory
+2026-12-10T02:50:31.6095447Z Prepare all required actions
+2026-12-10T02:50:31.6237144Z Complete job name: publish-exact-current-evidence
+2026-12-10T02:50:31.7415281Z ##[group]Run python3 - <<'PY'
+2026-12-10T02:50:31.7416309Z [36;1mpython3 - <<'PY'[0m
+2026-12-10T02:50:31.7417094Z [36;1mimport base64[0m
+2026-12-10T02:50:31.7417965Z [36;1mimport hashlib[0m
+2026-12-10T02:50:31.7418729Z [36;1mimport json[0m
+2026-12-10T02:50:31.7419319Z [36;1mimport os[0m
+2026-12-10T02:50:31.7420034Z [36;1mfrom pathlib import Path[0m
+2026-12-10T02:50:31.7420716Z [36;1mimport subprocess[0m
+2026-12-10T02:50:31.7421458Z [36;1mimport sys[0m
+2026-12-10T02:50:31.7422053Z [36;1mimport urllib.request[0m
+2026-12-10T02:50:31.7422643Z [36;1m[0m
+2026-12-10T02:50:31.7423665Z [36;1mclass NoRedirect(urllib.request.HTTPRedirectHandler):[0m
+2026-12-10T02:50:31.7424756Z [36;1m    def redirect_request(self, req, fp, code, msg, headers, newurl):[0m
+2026-12-10T02:50:31.7425685Z [36;1m        return None[0m
+2026-12-10T02:50:31.7426351Z [36;1m[0m
+2026-12-10T02:50:31.7426874Z [36;1mtry:[0m
+2026-12-10T02:50:31.7427724Z [36;1m    folder = Path(os.environ["RUNNER_TEMP"]) / ([0m
+2026-12-10T02:50:31.7428704Z [36;1m        "jain-current-evidence-0d075-" + os.environ["GITHUB_RUN_ID"] + "-" +[0m
+2026-12-10T02:50:31.7429770Z [36;1m        os.environ["GITHUB_RUN_ATTEMPT"])[0m
+2026-12-10T02:50:31.7430497Z [36;1m    folder.mkdir()[0m
+2026-12-10T02:50:31.7431164Z [36;1m    for variable, name in ([0m
+2026-12-10T02:50:31.7432065Z [36;1m        ("PUBLISHER_BLOB", "publish.py"), ("TRANSPORT_BLOB", "transport.py"),[0m
+2026-12-10T02:50:31.7432981Z [36;1m        ("RUN_SPEC_BLOB", "run-spec.json"),[0m
+2026-12-10T02:50:31.7434017Z [36;1m    ):[0m
+2026-12-10T02:50:31.7434624Z [36;1m        expected = os.environ[variable][0m
+2026-12-10T02:50:31.7435457Z [36;1m        request = urllib.request.Request([0m
+2026-12-10T02:50:31.7436521Z [36;1m            "https://api.github.com/repos/gexahedron/unit-vector-flows-lean/git/blobs/" + expected,[0m
+2026-12-10T02:50:31.7437561Z [36;1m            headers={[0m
+2026-12-10T02:50:31.7438414Z [36;1m                "Authorization": "Bearer " + os.environ["GH_TOKEN"],[0m
+2026-12-10T02:50:31.7439300Z [36;1m                "Accept": "application/vnd.github+json",[0m
+2026-12-10T02:50:31.7440099Z [36;1m                "X-GitHub-Api-Version": "2022-11-28",[0m
+2026-12-10T02:50:31.7441082Z [36;1m                "User-Agent": "jain-0d075-reviewed-current-evidence-bootstrap",[0m
+2026-12-10T02:50:31.7442275Z [36;1m            })[0m
+2026-12-10T02:50:31.7443436Z [36;1m        with urllib.request.build_opener(NoRedirect()).open(request, timeout=90) as response:[0m
+2026-12-10T02:50:31.7444640Z [36;1m            payload = response.read(1024 * 1024 + 1)[0m
+2026-12-10T02:50:31.7445414Z [36;1m        if len(payload) > 1024 * 1024:[0m
+2026-12-10T02:50:31.7446359Z [36;1m            raise ValueError("Reviewed blob response exceeds bound")[0m
+2026-12-10T02:50:31.7447261Z [36;1m        record = json.loads(payload)[0m
+2026-12-10T02:50:31.7448236Z [36;1m        source = base64.b64decode("".join(record["content"].split()), validate=True)[0m
+2026-12-10T02:50:31.7449488Z [36;1m        actual = hashlib.sha1(b"blob " + str(len(source)).encode() + b"\0" + source).hexdigest()[0m
+2026-12-10T02:50:31.7450589Z [36;1m        if (record["sha"] != expected or record["encoding"] != "base64" or[0m
+2026-12-10T02:50:31.7451617Z [36;1m                actual != expected or len(source) != record["size"]):[0m
+2026-12-10T02:50:31.7452577Z [36;1m            raise ValueError("Reviewed blob identity differs")[0m
+2026-12-10T02:50:31.7453592Z [36;1m        with (folder / name).open("xb") as output:[0m
+2026-12-10T02:50:31.7454385Z [36;1m            output.write(source)[0m
+2026-12-10T02:50:31.7455178Z [36;1m    subprocess.run([sys.executable, "-m", "py_compile",[0m
+2026-12-10T02:50:31.7456259Z [36;1m                    str(folder / "publish.py"), str(folder / "transport.py")], check=True)[0m
+2026-12-10T02:50:31.7457207Z [36;1m    completed = subprocess.run([[0m
+2026-12-10T02:50:31.7457988Z [36;1m        sys.executable, str(folder / "publish.py"),[0m
+2026-12-10T02:50:31.7459035Z [36;1m        "--spec", str(folder / "run-spec.json"), "--publish",[0m
+2026-12-10T02:50:31.7459815Z [36;1m    ])[0m
+2026-12-10T02:50:31.7542770Z [36;1m    raise SystemExit(completed.returncode)[0m
+2026-12-10T02:50:31.7544125Z [36;1mexcept Exception as error:[0m
+2026-12-10T02:50:31.7545703Z [36;1m    print("Reviewed current evidence bootstrap stopped with " + type(error).__name__,[0m
+2026-12-10T02:50:31.7547521Z [36;1m          file=sys.stderr)[0m
+2026-12-10T02:50:31.7548669Z [36;1m    raise SystemExit(1)[0m
+2026-12-10T02:50:31.7549664Z [36;1mPY[0m
+2026-12-10T02:50:31.8699038Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-10T02:50:31.8700084Z env:
+2026-12-10T02:50:31.8704448Z   GH_TOKEN: ***
+2026-12-10T02:50:31.8705036Z   PUBLISHER_BLOB: a4ed8f44737ff144e51b9faba4a856eb48b57b0d
+2026-12-10T02:50:31.8705817Z   TRANSPORT_BLOB: 090d6505b89b7b9921cf0ca4e7130a260c7ce1ea
+2026-12-10T02:50:31.8706635Z   RUN_SPEC_BLOB: 15f8304e74c0948fc2a65cb86585ed77f2134abc
+2026-12-10T02:50:31.8707268Z ##[endgroup]
+2026-12-10T02:50:34.6049928Z Authenticating original hosted run 48454697679
+2026-12-10T02:50:47.2491105Z Verified Git blob 1/128
+2026-12-10T02:50:49.0139688Z Verified Git blob 2/128
+2026-12-10T02:50:49.1939975Z Verified Git blob 3/128
+2026-12-10T02:50:49.3752052Z Verified Git blob 4/128
+2026-12-10T02:50:50.3750250Z Verified Git blob 5/128
+2026-12-10T02:50:51.3880902Z Verified Git blob 6/128
+2026-12-10T02:50:52.5578536Z Verified Git blob 7/128
+2026-12-10T02:50:53.7709648Z Verified Git blob 8/128
+2026-12-10T02:50:54.8702092Z Verified Git blob 9/128
+2026-12-10T02:50:55.8164367Z Verified Git blob 10/128
+2026-12-10T02:50:57.0176096Z Verified Git blob 11/128
+2026-12-10T02:50:58.0017961Z Verified Git blob 12/128
+2026-12-10T02:50:59.1250094Z Verified Git blob 13/128
+2026-12-10T02:51:00.4399393Z Verified Git blob 14/128
+2026-12-10T02:51:01.4172692Z Verified Git blob 15/128
+2026-12-10T02:51:02.7158815Z Verified Git blob 16/128
+2026-12-10T02:51:03.6846183Z Verified Git blob 17/128
+2026-12-10T02:51:04.7854754Z Verified Git blob 18/128
+2026-12-10T02:51:05.8437461Z Verified Git blob 19/128
+2026-12-10T02:51:07.1102171Z Verified Git blob 20/128
+2026-12-10T02:51:08.1648379Z Verified Git blob 21/128
+2026-12-10T02:51:09.1877965Z Verified Git blob 22/128
+2026-12-10T02:51:10.2483224Z Verified Git blob 23/128
+2026-12-10T02:51:11.5743772Z Verified Git blob 24/128
+2026-12-10T02:51:12.6896205Z Verified Git blob 25/128
+2026-12-10T02:51:13.6877267Z Verified Git blob 26/128
+2026-12-10T02:51:14.8031668Z Verified Git blob 27/128
+2026-12-10T02:51:16.0285308Z Verified Git blob 28/128
+2026-12-10T02:51:16.9586832Z Verified Git blob 29/128
+2026-12-10T02:51:18.0639925Z Verified Git blob 30/128
+2026-12-10T02:51:19.2545149Z Verified Git blob 31/128
+2026-12-10T02:51:20.2881374Z Verified Git blob 32/128
+2026-12-10T02:51:21.3766071Z Verified Git blob 33/128
+2026-12-10T02:51:22.8336033Z Verified Git blob 34/128
+2026-12-10T02:51:23.8475525Z Verified Git blob 35/128
+2026-12-10T02:51:24.9294443Z Verified Git blob 36/128
+2026-12-10T02:51:26.0307899Z Verified Git blob 37/128
+2026-12-10T02:51:26.9923663Z Verified Git blob 38/128
+2026-12-10T02:51:28.2563207Z Verified Git blob 39/128
+2026-12-10T02:51:29.3816684Z Verified Git blob 40/128
+2026-12-10T02:51:30.2839319Z Verified Git blob 41/128
+2026-12-10T02:51:31.4507606Z Verified Git blob 42/128
+2026-12-10T02:51:32.5798282Z Verified Git blob 43/128
+2026-12-10T02:51:33.6476829Z Verified Git blob 44/128
+2026-12-10T02:51:34.7930784Z Verified Git blob 45/128
+2026-12-10T02:51:35.9516504Z Verified Git blob 46/128
+2026-12-10T02:51:37.1134974Z Verified Git blob 47/128
+2026-12-10T02:51:38.0427308Z Verified Git blob 48/128
+2026-12-10T02:51:39.1985289Z Verified Git blob 49/128
+2026-12-10T02:51:40.3851665Z Verified Git blob 50/128
+2026-12-10T02:51:41.3388594Z Verified Git blob 51/128
+2026-12-10T02:51:42.4480776Z Verified Git blob 52/128
+2026-12-10T02:51:43.6833649Z Verified Git blob 53/128
+2026-12-10T02:51:44.8388909Z Verified Git blob 54/128
+2026-12-10T02:51:45.8367134Z Verified Git blob 55/128
+2026-12-10T02:51:46.9542978Z Verified Git blob 56/128
+2026-12-10T02:51:48.0356135Z Verified Git blob 57/128
+2026-12-10T02:51:49.1046269Z Verified Git blob 58/128
+2026-12-10T02:51:50.2590105Z Verified Git blob 59/128
+2026-12-10T02:51:51.4250576Z Verified Git blob 60/128
+2026-12-10T02:51:52.4676975Z Verified Git blob 61/128
+2026-12-10T02:51:53.5115121Z Verified Git blob 62/128
+2026-12-10T02:51:54.6537428Z Verified Git blob 63/128
+2026-12-10T02:51:55.7718345Z Verified Git blob 64/128
+2026-12-10T02:51:56.9685108Z Verified Git blob 65/128
+2026-12-10T02:51:57.9213899Z Verified Git blob 66/128
+2026-12-10T02:51:59.1071183Z Verified Git blob 67/128
+2026-12-10T02:52:00.1657748Z Verified Git blob 68/128
+2026-12-10T02:52:01.2902884Z Verified Git blob 69/128
+2026-12-10T02:52:02.7070587Z Verified Git blob 70/128
+2026-12-10T02:52:03.6811644Z Verified Git blob 71/128
+2026-12-10T02:52:04.7580422Z Verified Git blob 72/128
+2026-12-10T02:52:06.0062610Z Verified Git blob 73/128
+2026-12-10T02:52:06.9091527Z Verified Git blob 74/128
+2026-12-10T02:52:07.9880298Z Verified Git blob 75/128
+2026-12-10T02:52:09.3236183Z Verified Git blob 76/128
+2026-12-10T02:52:10.3075824Z Verified Git blob 77/128
+2026-12-10T02:52:11.3846472Z Verified Git blob 78/128
+2026-12-10T02:52:12.5264280Z Verified Git blob 79/128
+2026-12-10T02:52:12.7239700Z Verified Git blob 80/128
+2026-12-10T02:52:12.9165722Z Verified Git blob 81/128
+2026-12-10T02:52:13.1159552Z Verified Git blob 82/128
+2026-12-10T02:52:14.0234665Z Verified Git blob 83/128
+2026-12-10T02:52:14.1984909Z Verified Git blob 84/128
+2026-12-10T02:52:14.3722523Z Verified Git blob 85/128
+2026-12-10T02:52:14.5566135Z Verified Git blob 86/128
+2026-12-10T02:52:14.8484874Z Verified Git blob 87/128
+2026-12-10T02:52:15.0091124Z Verified Git blob 88/128
+2026-12-10T02:52:15.1931058Z Verified Git blob 89/128
+2026-12-10T02:52:15.3713495Z Verified Git blob 90/128
+2026-12-10T02:52:15.5569473Z Verified Git blob 91/128
+2026-12-10T02:52:16.3631365Z Verified Git blob 92/128
+2026-12-10T02:52:16.9467071Z Verified Git blob 93/128
+2026-12-10T02:52:17.8677436Z Verified Git blob 94/128
+2026-12-10T02:52:18.7568247Z Verified Git blob 95/128
+2026-12-10T02:52:19.2329732Z Verified Git blob 96/128
+2026-12-10T02:52:19.4268285Z Verified Git blob 97/128
+2026-12-10T02:52:20.4005548Z Verified Git blob 98/128
+2026-12-10T02:52:20.6219015Z Verified Git blob 99/128
+2026-12-10T02:52:20.8119948Z Verified Git blob 100/128
+2026-12-10T02:52:21.0320412Z Verified Git blob 101/128
+2026-12-10T02:52:21.2839686Z Verified Git blob 102/128
+2026-12-10T02:52:21.4587998Z Verified Git blob 103/128
+2026-12-10T02:52:21.6303146Z Verified Git blob 104/128
+2026-12-10T02:52:21.8186948Z Verified Git blob 105/128
+2026-12-10T02:52:22.0269222Z Verified Git blob 106/128
+2026-12-10T02:52:22.2119600Z Verified Git blob 107/128
+2026-12-10T02:52:22.4335537Z Verified Git blob 108/128
+2026-12-10T02:52:22.6045722Z Verified Git blob 109/128
+2026-12-10T02:52:22.8499073Z Verified Git blob 110/128
+2026-12-10T02:52:23.0245004Z Verified Git blob 111/128
+2026-12-10T02:52:23.2472790Z Verified Git blob 112/128
+2026-12-10T02:52:23.4524042Z Verified Git blob 113/128
+2026-12-10T02:52:23.6346900Z Verified Git blob 114/128
+2026-12-10T02:52:23.8212940Z Verified Git blob 115/128
+2026-12-10T02:52:24.4574868Z Verified Git blob 116/128
+2026-12-10T02:52:25.6464575Z Verified Git blob 117/128
+2026-12-10T02:52:26.7829655Z Verified Git blob 118/128
+2026-12-10T02:52:27.8437531Z Verified Git blob 119/128
+2026-12-10T02:52:28.9673744Z Verified Git blob 120/128
+2026-12-10T02:52:29.2352992Z Verified Git blob 121/128
+2026-12-10T02:52:30.0538726Z Verified Git blob 122/128
+2026-12-10T02:52:31.2561053Z Verified Git blob 123/128
+2026-12-10T02:52:31.4335518Z Verified Git blob 124/128
+2026-12-10T02:52:31.6055752Z Verified Git blob 125/128
+2026-12-10T02:52:31.8127169Z Verified Git blob 126/128
+2026-12-10T02:52:32.6085021Z Verified Git blob 127/128
+2026-12-10T02:52:33.6468529Z Verified Git blob 128/128
+2026-12-10T02:52:41.6124558Z {"status": "complete-exact-current-transport", "branch": "codex/moving-current-evidence-0d075-48458720233-1", "commit": "fcf9fb8268dfd1d1ba08badb1054e5ce554cf761", "tree": "307ffa0594802e2b62bf95a50127a3850057940e", "source_parent": "e2c54be5686547fbd816d3a88702142db7348b9c", "files": 128, "new_blobs": 90, "runs": [{"run_id": 48454697679, "provider": {"id": 16359476913, "name": "moving-relative-sections-0d075-48454697679-1", "size_in_bytes": 19562876, "digest": "sha256:f54686da74cfc64117d5887532ead03948fb8a8e7f01166d367f06eb526c4c86", "created_at": "2026-12-10T02:26:03Z", "expires_at": "2026-12-24T02:26:01Z", "expired": false, "workflow_run": {"id": 48454697679, "repository_id": 1477884363, "head_repository_id": 1477884363, "head_branch": "codex/moving-sections-validation-0d075", "head_sha": "1231af88af9e6701e12318d0e5efe9b51bbd86e4"}}, "inner_tar_sha256": "de214b6a55fe7d4527fe83b0ac902358ca989213131306baef8a76c089e24cbc", "parts": 75, "result_counts": {"passed": 12}, "audit_compiler_status": "passed"}], "acceptance": "No theorem or axiom-audit acceptance is implied."}
+2026-12-10T02:52:41.6549164Z Cleaning up orphan processes
