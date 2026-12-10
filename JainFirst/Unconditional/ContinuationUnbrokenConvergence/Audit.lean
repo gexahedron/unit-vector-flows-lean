@@ -1,9 +1,14 @@
 module
 
-public import JainFirst.Unconditional.ContinuationUnbrokenConvergence.Main
+public import JainFirst.Unconditional.ContinuationUnbrokenConvergence.Paper
+public import JainFirst.Unconditional.ContinuationUnbrokenConvergence.NativeIndex
 import all JainFirst.Unconditional.ContinuationUnbrokenConvergence.Generic
 import all JainFirst.Unconditional.ContinuationUnbrokenConvergence.Tails
 import all JainFirst.Unconditional.ContinuationUnbrokenConvergence.Main
+import all JainFirst.Unconditional.ContinuationUnbrokenConvergence.Compact
+import all JainFirst.Unconditional.ContinuationUnbrokenConvergence.Cylindrical
+import all JainFirst.Unconditional.ContinuationUnbrokenConvergence.Paper
+import all JainFirst.Unconditional.ContinuationUnbrokenConvergence.NativeIndex
 import Lean
 
 /-!
@@ -25,7 +30,11 @@ run_cmd do
   let mods : Array Name := #[
     `JainFirst.Unconditional.ContinuationUnbrokenConvergence.Generic,
     `JainFirst.Unconditional.ContinuationUnbrokenConvergence.Tails,
-    `JainFirst.Unconditional.ContinuationUnbrokenConvergence.Main]
+    `JainFirst.Unconditional.ContinuationUnbrokenConvergence.Main,
+    `JainFirst.Unconditional.ContinuationUnbrokenConvergence.Compact,
+    `JainFirst.Unconditional.ContinuationUnbrokenConvergence.Cylindrical,
+    `JainFirst.Unconditional.ContinuationUnbrokenConvergence.Paper,
+    `JainFirst.Unconditional.ContinuationUnbrokenConvergence.NativeIndex]
   let mut names : Array Name := #[]
   for m in mods do
     match fullEnv.getModuleIdx? m with

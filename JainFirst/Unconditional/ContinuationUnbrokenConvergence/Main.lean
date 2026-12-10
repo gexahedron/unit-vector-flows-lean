@@ -159,7 +159,7 @@ theorem converges_of_matched_central_only
   · intro n t
     exact ⟨((u (S.subsequence n)).atOutput t).trans (w.atOutput t).symm,
       ((u (S.subsequence n)).atInput t).trans (w.atInput t).symm⟩
-  · intro R hR ε hε
+  · intro R _hR ε hε
     have hK : IsCompact (Icc (-R) R ×ˢ Icc (0 : ℝ) 1) := isCompact_Icc.prod isCompact_Icc
     have hKS : Icc (-R) R ×ˢ Icc (0 : ℝ) 1 ⊆ closedStrip := fun _ hz ↦ hz.2
     have hU := (tendstoLocallyUniformlyOn_iff_tendstoUniformlyOn_of_compact hK).1
