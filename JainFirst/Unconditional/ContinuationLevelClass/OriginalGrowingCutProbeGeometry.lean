@@ -4,6 +4,7 @@ public import JainFirst.Floer.NativeStripBoundaryDiscMainComponent
 public import JainFirst.Floer.NativeStripUpperDiscMainComponent
 public import JainFirst.Unconditional.ContinuationLevelClass.ActualForestSlowRadiusDiagonal
 public import JainFirst.Unconditional.ContinuationBubbles.FrozenPayloadActualMapMaximal
+import JainFirst.Unconditional.ContinuationBreakingPreglue.Coordinates
 
 /-! Literal full cut exteriors give the radial endpoint inequalities used
 by original parent-junction probes. The seam is included. These statements
@@ -40,10 +41,10 @@ theorem native_lower_exterior_radius_le {s a R : ℝ} {z : ℂ}
     simpa only [dist_eq_norm,Complex.sub_im,Complex.ofReal_im,sub_zero] using
       Complex.im_le_norm (z-(s:ℂ))
   rcases hOutside with (hl | hr) | ht
-  · have hleft := stripParameter_strictMono.le_iff_le.1 hl.1
+  · have hleft := ContinuationBreakingPreglue.stripParameter_strictMono.le_iff_le.1 hl.1
     have habs := (neg_le_abs (z.re-s)).trans hre
     linarith only [hleft,habs]
-  · have hright := stripParameter_strictMono.le_iff_le.1 hr.1
+  · have hright := ContinuationBreakingPreglue.stripParameter_strictMono.le_iff_le.1 hr.1
     have habs := (le_abs_self (z.re-s)).trans hre
     linarith only [hright,habs]
   · have hv : (chordParameter (a*R)).val ≤ (chordParameter z.im).val := ht.2
@@ -66,10 +67,10 @@ theorem native_upper_exterior_radius_le {s a R : ℝ} {z : ℂ}
     simpa only [dist_eq_norm,Complex.sub_im,Complex.add_im,Complex.ofReal_im,
       Complex.I_im,zero_add] using h
   rcases hOutside with (hl | hr) | hb
-  · have hleft := stripParameter_strictMono.le_iff_le.1 hl.1
+  · have hleft := ContinuationBreakingPreglue.stripParameter_strictMono.le_iff_le.1 hl.1
     have habs := (neg_le_abs (z.re-s)).trans hre
     linarith only [hleft,habs]
-  · have hright := stripParameter_strictMono.le_iff_le.1 hr.1
+  · have hright := ContinuationBreakingPreglue.stripParameter_strictMono.le_iff_le.1 hr.1
     have habs := (le_abs_self (z.re-s)).trans hre
     linarith only [hright,habs]
   · have hm : 1-a*R ∈ Icc (0:ℝ) 1 := ⟨by linarith [hCut.2],by linarith [hCut.1]⟩
@@ -94,7 +95,7 @@ private theorem positive_and_ratio_zero_of_growing_lower_bound
     filter_upwards [hdp,hRp,hBound] with n hdn hRn hn
     exact (div_le_div_iff₀ hdn hRn).2 (by simpa only [one_mul] using hn)
   refine ⟨hdp,squeeze_zero' hNonneg hUpper ?_⟩
-  simpa only [one_div] using tendsto_inv_atTop_zero.comp hR
+  simpa only [one_div,Function.comp_def] using tendsto_inv_atTop_zero.comp hR
 
 variable {E H M : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -140,9 +141,9 @@ theorem original_boundary_probe_endpoint_ratios_from_slow_cuts
       Tendsto (fun n ↦ dist (x n) (P.center child (τ n))/|P.scale parent (τ n)|)
         atTop (𝓝 0) := by
   have hParentAbs : Tendsto (fun n ↦ |P.scale parent (τ n)|) atTop (𝓝 0) := by
-    simpa only [abs_zero] using
+    simpa only [abs_zero,Function.comp_def] using
       ((hActual.shapes.anchors.anchor parent).2.comp hτ.tendsto_atTop).abs
-  have hWidth : Tendsto (fun n ↦ |P.scale child (τ n)|*R n) atTop (𝓝 0) := by
+  have hWidth : Tendsto (fun n ↦ |P.scale child (τ n)| *R n) atTop (𝓝 0) := by
     have h := hSlow.mul hParentAbs
     rw [zero_mul] at h
     refine h.congr' ?_
@@ -154,10 +155,10 @@ theorem original_boundary_probe_endpoint_ratios_from_slow_cuts
   have hLiteral : ∀ᶠ n in atTop,(P.center child (τ n)).im = if top then 1 else 0 :=
     hτ.tendsto_atTop.eventually ((hActual.shapes.shape child).literalEdge top hEdge)
   have hBound : ∀ᶠ n in atTop,
-      |P.scale child (τ n)|*R n ≤ dist (x n) (P.center child (τ n)) := by
+      |P.scale child (τ n)| *R n ≤ dist (x n) (P.center child (τ n)) := by
     filter_upwards [hWidth.eventually (Iio_mem_nhds zero_lt_one),
       hR.eventually_gt_atTop 0,hChildPos,hLiteral,hStrip,hOutside] with n hn hRn hcn he hx ho
-    have hCut : |P.scale child (τ n)|*R n ∈ Icc (0:ℝ) 1 :=
+    have hCut : |P.scale child (τ n)| *R n ∈ Icc (0:ℝ) 1 :=
       ⟨(mul_pos hcn hRn).le,hn.le⟩
     cases top
     · have hCenter : ((P.center child (τ n)).re:ℂ) = P.center child (τ n) := by

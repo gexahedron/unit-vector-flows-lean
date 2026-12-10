@@ -95,6 +95,7 @@ theorem exists_boundary_neck_whole_mark_control
   obtain ⟨hSource,hCoord⟩ := hLocal hO hu hCR hTrace hConf hc ha hab hWide hNear hSmall
   intro z hz
   have hh := hKcV (hCoord hz)
+  change ψ.symm (ψ (u z)) ∈ Vmark at hh
   rwa [ψ.left_inv (hSource hz)] at hh
 
 /-- The same whole-annulus control on a compactly confined, locally tame

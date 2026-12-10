@@ -10,7 +10,7 @@ assert uniform image control on a whole parent junction. -/
 
 @[expose] public noncomputable section
 
-open Complex Filter Function Manifold MeasureTheory Metric Set TauCeti
+open Complex Filter Function Manifold MeasureTheory Metric Set TauCeti Topology
 open scoped ContDiff Manifold Topology
 
 namespace JainFirst.Unconditional.ContinuationBubbles

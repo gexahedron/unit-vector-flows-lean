@@ -62,7 +62,7 @@ theorem radial_probe_band_or_gap
     let j : Fin m := ⟨k-1,by omega⟩
     have hSucc : j.succ = (⟨k,hk⟩ : Fin (m+1)) := by
       apply Fin.ext
-      dsimp only [j]
+      change k - 1 + 1 = k
       omega
     have hNotBefore : ¬ RadialBelow probe (width j.castSucc) := by
       intro hBefore
