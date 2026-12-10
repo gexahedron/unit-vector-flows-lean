@@ -21,15 +21,15 @@ sys.dont_write_bytecode = True
 REPOSITORY = "gexahedron/unit-vector-flows-lean"
 API = "https://api.github.com/repos/" + REPOSITORY
 BRANCH = "refs/heads/codex/ea06-disc-candidate-render"
-BASELINE = "80916e15e17f9cc73a478479c25a09e7954d1329"
-BASELINE_TREE = "749769cb01c78b0105df7bb2187b9e62a8307d70"
-RENDER_BASELINE = "80916e15e17f9cc73a478479c25a09e7954d1329"
-RENDER_BASELINE_TREE = "749769cb01c78b0105df7bb2187b9e62a8307d70"
+BASELINE = "5907574e157efc2929daefc55752d7161cc79677"
+BASELINE_TREE = "ccb4345302c4b04d18ae0d8afc259cfbf610b932"
+RENDER_BASELINE = "5907574e157efc2929daefc55752d7161cc79677"
+RENDER_BASELINE_TREE = "ccb4345302c4b04d18ae0d8afc259cfbf610b932"
 PROOF = "cf54ead3f85dcc25709e95a5079e4182fee5bf8a"
 HELPER = "tools/blueprint/disc_raw_full_convergence_ea06_candidate_hosted.py"
 WORKFLOW = ".github/workflows/disc-raw-full-convergence-ea06-candidate-render.yml"
 REQUEST = "docs/validation/disc-raw-full-convergence-ea06/research/hosted-candidate/sealed-request.json"
-SEALED_REQUEST_SHA256 = "fd91bbe7aa2ce6206ad30dd72df9f5f35ee7c94279d85db87bca6457ee4cd3df"
+SEALED_REQUEST_SHA256 = "21f1334fbb8d7006a4a5bc4aee543591e68fb4872d9b5e28aca551ea79adb0c3"
 EVIDENCE = "docs/validation/disc-raw-full-convergence-ea06/"
 ACTION = "collar-coverage--disc-raw-full-convergence"
 META = ("blueprint/milestones.json", "blueprint/atomic/catalogue.json",
@@ -38,7 +38,7 @@ META = ("blueprint/milestones.json", "blueprint/atomic/catalogue.json",
         "blueprint/layout-audit.json")
 REPORT = EVIDENCE + "full-packet-verification-report.json.gz"
 ARCHIVE = "blueprint/archived.html"
-ARCHIVE_SHA = "2560fa8842fcf92956fb9cc8d51d1c3025059bad0c0bb6d0100b94afc7ed6a2f"
+ARCHIVE_SHA = "45515746fe7f1b83e27eda48884ab2ff25f1e878f96d6c00d63d22cba09596d9"
 ROOT_NAMES = ("Assembly", "Audit", "Configuration", "ContractAudit", "EnergyClass",
               "Faces", "NativeRecovery", "Paper", "PhysicalDiscJets", "SameMap")
 OWNED = tuple("JainFirst/Unconditional/DiscRawFullConvergence/" + n + ".lean" for n in ROOT_NAMES)
@@ -56,25 +56,25 @@ MAX_BLOB = 16 * 1024**2
 MAX_SOURCE = 64 * 1024**2
 MAX_TOTAL = 1024**3
 FIXED = {
-    "preparer.py": ("a9e09533f387484dab20ad3fcb8d5245fc4cbfc5",
-                    "0943694433e5cf3b08b2b9439e640033a821f2e7264cebd4978f1d59aa316967", 43960),
+    "preparer.py": ("37e686b8adf3de5f0aac69f0c458ad905c5e51f9",
+                    "beacab630b6381b31ba0c1e9ceb685afacf527ee1b1a707d536e07ef58fe07a9", 44030),
     "blob_primitive.py": ("aeabefff843cfd875ddc77cdf984a1b90e8a038f",
                           "6670b17032ef09585df9544265dee5b0713edca1dd70dd2aa9121ffddab6e044", 27798),
-    "baseline-inputs.json": ("f177918e97555e4394504bf3fb6f433fdf0279ad",
-                             "c6e53f90ce63293f7c4f7f8b9464b5a159d26817fc2a36c91954396d8a48ebef", 1525857),
-    "baseline-report.json": ("197e9255e1576b5049e3b751dfe0232011b6ed21",
-                             "d972431645e50fdce9368ed414e8e26d2e6e423bc9b61d5701a354697b1face7", 12799),
-    "baseline-index.html": ("d6125d7ab93cffb946c1c97dcff5944c304672a1",
-                            "db41d9b96c52d6204effcab2a27b3a551d1d07dee15365c1f93d3cb7e1515c74", 5113644),
-    "baseline-archive.html": ("cc30c66714ee0ed3e5c847ef3960a66941596cac", ARCHIVE_SHA, 520255),
+    "baseline-inputs.json": ("fe7ebdc46f0c97324cdaeedbc6fe63d39d1cc052",
+                             "10fc2029b3455c124981951f268d4ba1a5209d73b508a56aeb0943ec8cb07df4", 1527610),
+    "baseline-report.json": ("0c65c312aa6a86ee6886092764060ec925a6c23e",
+                             "992456ff767c2695e1d270119d9d1f4deb7d4e3a3b0b00f6e45033e6e9633b97", 12775),
+    "baseline-index.html": ("3ae7f549cc1dc2f9881a68733de10b88829cd596",
+                            "e9b01cbc4aee2ae7a6840418e425715df726a548e24ce6d9a033845aedbcbb91", 5024549),
+    "baseline-archive.html": ("9166daf7be6d81ef5a43843d1bdc7c4124eefed2", ARCHIVE_SHA, 519064),
     "proposal.json": ("fbc80122d4a78e59f5de4798b771c92572c18830",
                        "01f90cd21470249dd0cc6aa202b99d1611755d21833a80457feee6b739ff7f4f", 10290),
 }
 COUNT_DOCS = {
-    "README.md": ("ca3ea1d42d0a7bf43790428d58c60e0a7c1fe901",
-                  "b9ddbbe63372501dc50a85eb7f7f6f5bbc307adc1cbd211d38f8bcad195182ff", 98184),
-    "blueprint/README.md": ("8a47ec60607f72a19e513ebc83cdae4e284dd136",
-                            "4781ce8084c90c7cd5fed664b3a557848fc8005abd121f1fa7f38b0ee3d6cfef", 77402),
+    "README.md": ("e059c4534d47aa54e86ae47da5e1a01133296ca3",
+                  "b9978d44641f408b1b362e828a4bf0aee2f6405b6f928a99256456476443c42c", 98925),
+    "blueprint/README.md": ("a5218d876d1c1c48055e95af5a862768e5581408",
+                            "26cc6ed80f89d0344d2945f1e5a21bf0ab300aed4e062dad9abd6a691dceb7dc", 78133),
     "leftover_plan.md": ("ad43945fca7f169f8ce38133cb730c096ddb3db6",
                           "b532a7dfeef6d866b3eada0aa60352ad178ed9306304a4b3301928fe07631efb", 29122),
 }
@@ -326,7 +326,7 @@ def materialize(work, request, evidence):
     require(inputs["schema"] == "raw-disc-baseline-inputs-v1"
             and inputs["baseline_commit"] == RENDER_BASELINE
             and inputs["baseline_tree"] == RENDER_BASELINE_TREE
-            and inputs["file_count"] == len(inputs["rows"]) == 5430, "Wrong baseline inventory")
+            and inputs["file_count"] == len(inputs["rows"]) == 5436, "Wrong baseline inventory")
     store = work / "source.git"
     result = subprocess.run(["git", "init", "--bare", str(store)], env=environment(),
                             stdout=subprocess.PIPE, stderr=subprocess.PIPE, check=False)
@@ -362,7 +362,7 @@ def materialize(work, request, evidence):
 
     for row in inputs["rows"]:
         add(row["path"], baseline, row)
-    require(len(selected) == 5430, "Duplicate baseline input")
+    require(len(selected) == 5436, "Duplicate baseline input")
     for name, (git_blob, digest, size) in COUNT_DOCS.items():
         add(name, baseline, {"path": name, "mode": "100644", "git_blob": git_blob,
                             "sha256": digest, "bytes": size})
@@ -424,7 +424,7 @@ def materialize(work, request, evidence):
             and sha(("\n".join(additional) + "\n").encode())
             == "481c742d1f1778b7500550a4e24d595a5c60ea622969681952a866b1dbb43a85",
             "Wrong exact missing proof-source extension")
-    require(len(selected) == 7083 and not set(selected) & set(evidence),
+    require(len(selected) == 7089 and not set(selected) & set(evidence),
             "Source/evidence collision or materialization scope overflow")
     ids = sorted({row["git_blob"] for row in selected.values()})
     # This exact blob fetch intentionally has no --depth option.
@@ -495,12 +495,12 @@ def materialize(work, request, evidence):
         write(candidate / name, data)
         (candidate / name).chmod(0o644)
         rows.append(identity(candidate / name, name))
-    require(len(rows) == len({r["path"] for r in rows}) == 7089, "Wrong exact private candidate path inventory")
+    require(len(rows) == len({r["path"] for r in rows}) == 7095, "Wrong exact private candidate path inventory")
     write_json(work / "materialized-files.json", {
         "schema": "ea06-disc-raw-candidate-materialization/v1", "acceptance": "none",
         "baseline_commit": BASELINE, "proof_commit": PROOF,
         "producer_commit": request["producer"]["controller_commit"],
-        "baseline_input_count": 5430, "pinned_proof_input_count": len(pins),
+        "baseline_input_count": 5436, "pinned_proof_input_count": len(pins),
         "additional_pinned_lean_count": len(additional), "source_input_count": len(selected),
         "evidence_file_count": len(evidence), "file_count": len(rows), "files": rows,
         "scope": "exact renderer/proof source union and admitted evidence bytes only; mathematical admission is enforced by the unchanged sealed preparer"})
@@ -556,14 +556,14 @@ def verify_result(work, request):
     for key in ("five_needs_unchanged", "original_statement_and_assumptions_unchanged",
                 "same_full_class_input_explicit", "non_target_records_and_all_other_files_unchanged",
                 "peer_retirements_and_current_frozen_geometry_preserved",
-                "all_5430_renderer_inputs_equal_checked_baseline", "archive_preserved_unchanged",
+                "all_5436_renderer_inputs_equal_checked_baseline", "archive_preserved_unchanged",
                 "no_lean_network_git_or_ref_operations"):
         require(result[key] is True, "Candidate result omits preservation: " + key)
-    require(result["source_audit_count_before"] == 3342 and result["source_audit_count_after"] == 3352,
+    require(result["source_audit_count_before"] == 3347 and result["source_audit_count_after"] == 3357,
             "Wrong candidate source audit counts")
     comparison = result["complete_render_comparison"]
-    require(comparison["nodes"] == 688 and comparison["edges"] == 1696
-            and comparison["status_counts"] == {"proved": 606, "open": 77, "conditional": 5},
+    require(comparison["nodes"] == 678 and comparison["edges"] == 1654
+            and comparison["status_counts"] == {"proved": 606, "open": 71, "conditional": 1},
             "Wrong candidate graph")
     for key in ("complete_payload_exact", "complete_html_and_header_exact",
                 "complete_svg_exact_except_target_style", "archive_exact_preserved_baseline_output",

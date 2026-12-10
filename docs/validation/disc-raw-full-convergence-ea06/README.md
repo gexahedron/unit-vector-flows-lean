@@ -1,116 +1,80 @@
-# Full convergence of the original raw disc recoveries
+# Original raw-disc recovery convergence
 
-## Result and scope
+## Result
 
-The paper-facing theorem is `JainFirst.Unconditional.DiscRawFullConvergence.trineRawSequence_fullConverges`, with the independently stated application `ContractAudit.trineOriginalContract`.
+The accepted proof at `cf54ead3f85dcc25709e95a5079e4182fee5bf8a` supplies the paper-facing implication for the originally selected local trine datum `S = F.data aL`. For every face of its complete original minimal-disc carrier and every positive physical-epsilon sequence tending to zero inside the existing common correction/class range, `trineRawSequence_fullConverges` proves full convergence of the literal original recoveries to that face's assigned stationary-strip-plus-disc building.
 
-It treats the originally selected local trine datum `S = F.data aL`. For every face in its complete original minimal-disc carrier, and every positive physical-scale sequence tending to zero within the supplied common correction/class range, the literal raw corrected maps converge to that face's assigned stationary-strip-plus-disc building.
+The same original retained data, completed equation, correction family, full chords, both physical boundary labels, attaching node, marked disc and physical scale are used throughout. The theorem does not choose a replacement family or an extraction subsequence.
 
-The theorem retains the original family, retained data P/W, correction state C, full chord, boundary label, attaching node and marked disc representative. It does not choose a new solution, replace the correction family, extract a subsequence or assume a quotient collar. The conclusion is the native `FullConverges` statement for the same recovered configurations.
+The [main theorem](https://github.com/gexahedron/unit-vector-flows-lean/blob/cf54ead3f85dcc25709e95a5079e4182fee5bf8a/JainFirst/Unconditional/DiscRawFullConvergence/Paper.lean) and independently stated [original-contract certificate](https://github.com/gexahedron/unit-vector-flows-lean/blob/cf54ead3f85dcc25709e95a5079e4182fee5bf8a/JainFirst/Unconditional/DiscRawFullConvergence/ContractAudit.lean) have both passed fresh Lean checking.
 
-The supporting ordinary-stage result `ordinaryRawSequence_fullConverges` is quantified over every ordinary stage, including the empty stage, and both boundary sides, under its original retained-data and StageWeight hypotheses. It is supporting material; the active action is restricted to the selected local trine datum.
+## Exact remaining inputs
 
-## What the proof supplies
+The active action receives **Conditional** status. Its original statement, assumptions and five dependencies remain unchanged. The unfinished direct anchor is `collar-coverage--disc-physical-jets`.
 
-1. The literal regional zero of the original measured problem is recovered as a smooth finite-energy strip. Existing retained-data results supply regularity and finite energy for that same map.
-2. The independently supplied full signed labelled class gives exact total energy `2 * π`, and hence positive energy for each raw configuration. Finite energy is not used as a substitute for the class identity.
-3. Whole-strip map identities identify each native configuration with the original raw map. The original node, side and marked disc are retained.
-4. The root and disc-window convergence, domain and landing gauges, equation limits, energy and class clauses are assembled into the complete parametrized convergence statement.
-5. That statement descends to `FullConverges` for the assigned stationary-bubble quotient point.
+The proof retains both original spatial convergence inputs: root jets away from the attaching node and physical disc jets on the closed half-plane, including the boundary and every derivative order. A uniform value estimate or the preglue's C0 convergence alone does not supply these inputs.
 
-The principal component of the limiting building is the stationary strip and has zero strip energy. The attached original disc accounts for the nonzero total energy.
+The original punctured equation limits and the **full signed, boundary-labelled class identity** `hclass/classAddition` remain explicit. That identity concerns the same corrected strip, stationary full-chord strip, disc, side, node and mark, on the original common class range. It is consumed independently. Neither physical jet convergence nor finite-energy integrability proves the class equality.
 
-## Inputs that remain explicit
+Existing theorems for the same original local measured regional zero construct a smooth native strip whose map is literally the recovered map and prove finite energy. The assumed full class identity then gives total energy `2*pi` and positivity. The limiting stationary principal strip has zero energy, and the original disc supplies the bubble area. The rescaled native disc window has width `pi*epsilon`.
 
-The theorem receives the original correction state in the corresponding measured region, with the measured equation equal to zero. It also receives the original root jets, physical disc jets, same-gauge equation limits and full signed labelled class.
+The assembly discharges the full parametrized-building clauses and descends to `FullConverges`. It requires no quotient collar, positive-scale embedding, coverage theorem, compactification, or prior native full-convergence hypothesis.
 
-The physical disc jets are actual smoothness, compact value convergence and convergence of every target-chart spatial derivative on the closed half-plane. They do not contain a native building-convergence assumption. The independent contract certificate writes these hypotheses out and proves their equivalence to the implementation record.
+The supporting ordinary-stage theorem quantifies over all stages, including the empty stage, under its original retained-data and `StageWeight` hypotheses. It receives no additional active-action credit.
 
-The fixed local parameter bounds `P.local_pos` and `P.local_lt_pi` concern the original trine datum. They are separate from the positive physical sequence `εₙ → 0`. The native disc gauge has width `π εₙ`; the original physical parameter is unchanged.
+## Current proof graph and manuscript
 
-The original full class `hclass` remains an input. This development proves the convergence assembly under that class identity; it does not claim that integrability or the energy value alone proves the class identity.
+The integration is prepared against post-reduction main `5907574e157efc2929daefc55752d7161cc79677`. Peer PR #287 removed ten unfinished actions and revised the paper, archive, source references and frozen graph. Those changes are preserved.
 
-## Active blueprint action
+The [independent current-contract and manuscript review](research/candidate-590-cf54/independent-contract-and-baseline-source-review.json) verifies that the complete raw-disc target is unchanged. Its surviving prerequisite closure has 159 actions; the retired disc-correction wrapper is replaced upstream by its four original suppliers. The original normalized-inverse obligation remains Open. No retired action is restored.
 
-Action: `collar-coverage--disc-raw-full-convergence`.
+The relevant class, same-map energy and pre-collar raw-limit paragraphs of the revised paper remain the same. Its revised local-disc contraction argument retains the original norms, correction family and physical normalization kernel. The accepted theorem therefore needs no new Lean or mathematical adapter. Both jet inputs and the full class input remain explicit.
 
-The five original direct dependencies are preserved:
+| Active status | Current baseline | After this contribution |
+|---|---:|---:|
+| Proved | 606 | 606 |
+| Open | 72 | 71 |
+| Conditional | 0 | 1 |
+| Open plus Conditional | 72 | 72 |
 
-- `ordinary-low-dimensional-compactification--disc-face-buildings`
-- `ordinary-low-dimensional-compactification--disc-gauge-clauses`
-- `ordinary-low-dimensional-compactification--disc-vertex-map-clauses`
-- `equation-convergence--punctured-level-clauses`
-- `collar-coverage--disc-physical-jets`
+There remain 678 active actions and 1,654 dependency arrows. This contribution changes only the raw-disc action's status and supporting evidence. It does not claim a reduction in the total unfinished count. All ten peer retirements, every other active contract, the current archive and the frozen geometry are preserved.
 
-The first four dependencies are already proved in the active blueprint. Physical disc jets remain the unfinished direct anchor. The accepted disposition is Conditional. This is a formalized deduction from the original inputs, not an unconditional completion of the analytic input or of Jain's conjecture.
+The declared source-audit domain grows from 3,347 to 3,357 entries by adding the ten accepted sources. This is the existing audit's declared domain; it is not a claim that every current repository source or later peer addition was freshly compiled by this contribution.
 
-On the reviewed graph, the target-only disposition changes 606 Proved / 78 Open / 4 Conditional to 606 Proved / 77 Open / 5 Conditional. The total number of unfinished actions remains 82. The peer continuation reductions and the peer end-breaking preglue completion are not credited to this change.
+## Compiler and complete evidence acceptance
 
-## Source map
+The successful [fresh compiler run 48629908147, attempt 1](https://github.com/gexahedron/unit-vector-flows-lean/actions/runs/48629908147) used controller `54980114c20a427bb8938b4cfd0ff940f9c6811e` and immutable proof `cf54ead3f85dcc25709e95a5079e4182fee5bf8a`. All ten owned roots, including the independently stated contract certificates and exhaustive audit, passed.
 
-| Module | Role |
-|---|---|
-| PhysicalDiscJets | Physical values and chart derivatives imply the required native map convergence clauses. |
-| Assembly | Assemble all parametrized convergence clause groups and descend to the full building. |
-| NativeRecovery | Recover the same measured zero as the complete original strip. |
-| Configuration | Construct native configurations and prove whole-map readback. |
-| EnergyClass | Derive exact energy and positivity from the original full labelled class. |
-| SameMap | Transfer the physical convergence clauses to the recovered configurations. |
-| Faces | Identify the original rescaling, boundary side, marked disc, area and full class. |
-| Paper | Ordinary and selected-local-trine raw-sequence theorems. |
-| ContractAudit | Independently state the original inputs and apply both final theorems. |
-| Audit | Enumerate declarations, check public heads and contract certificates, and audit recursive axioms. |
+Compatible inherited artifacts were reused under their source/import/runtime identities. Eighty-four historical prerequisite modules were requalified in seven batches. No owned output was accepted merely as an inherited cache hit.
 
-All ten modules are in `JainFirst/Unconditional/DiscRawFullConvergence/`.
+The exhaustive audit reconciles nine originating modules (eight implementation modules and ContractAudit), 167 actual declarations, 74 required public heads, four independent contract certificates and 25 checked definition bodies. There are no owned axioms, `sorry`, unsafe or partial declarations. The recursive axiom union is exactly `propext`, `Classical.choice` and `Quot.sound`.
 
-## Validation record
+The complete packet was independently reconciled by [hosted verifier run 48640788349, attempt 1](https://github.com/gexahedron/unit-vector-flows-lean/actions/runs/48640788349), controller `ee45c78825a3fbeb6a8d57ea7d3273429dc0f0e1`. Its executed REST checker has SHA-256 `d55210cc64a1ad04a3462eb3c5b66d09bb1b78621f50fb98220d096818f842e4`, and its driver has SHA-256 `19f6bdaa7a596e8e1628e5fa08a23a6314224090a5532b5932bd7516a41d1280`.
 
-All ten owned roots compiled fresh in the successful [compiler run 48629908147, attempt 1](https://github.com/gexahedron/unit-vector-flows-lean/actions/runs/48629908147). The separately reviewed [full-packet verifier run 48640788349, attempt 1](https://github.com/gexahedron/unit-vector-flows-lean/actions/runs/48640788349) also completed successfully.
+The [complete verification report](full-packet-verification-report.json.gz) decodes to 11,265,291 bytes, SHA-256 `0d71333e7995fd0118b74430cb5151f179fa6119eaede3955805e8fca959760b`. It covers all 2,953 pinned source/control paths, the complete 2,945-module project graph, qualified inherited/runtime companions and all 564 checked output facets: 60 from the ten fresh roots and 504 requalified prerequisite facets. The [finite ledger](hosted-48629908147-attempt-1/finite-ledger-reconciliation.json), [actual invocation](hosted-48629908147-attempt-1/verification-invocation.json) and [independent original-contract acceptance](original-contract-acceptance.json) are preserved unchanged.
 
-| Item | Exact checked identity |
-|---|---|
-| Proof source | `cf54ead3f85dcc25709e95a5079e4182fee5bf8a` |
-| Compiler controller | `54980114c20a427bb8938b4cfd0ff940f9c6811e` |
-| Successful compiler artifact | `16451216214`, 44,316,954 bytes |
-| Outer ZIP SHA-256 | `93fec32360acc7781916708b765c38855785a7608cec821755d06eb815c29d77` |
-| Inner evidence archive SHA-256 | `5f96444b41f8ccd9d93d1a6a0ad232aa5f4f632e81ffe06c3e2342827eeda5f0` |
-| Complete decoded report | 11,265,291 bytes, SHA-256 `0d71333e7995fd0118b74430cb5151f179fa6119eaede3955805e8fca959760b` |
-| Actual REST verifier SHA-256 | `d55210cc64a1ad04a3462eb3c5b66d09bb1b78621f50fb98220d096818f842e4` |
-| Actual invocation driver SHA-256 | `19f6bdaa7a596e8e1628e5fa08a23a6314224090a5532b5932bd7516a41d1280` |
+An earlier local checker invocation was interrupted by workspace transport loss and has no accepted outcome. The accepted packet result belongs to the separate successful hosted REST invocation above.
 
-The complete packet reconciliation checks 84 prerequisite requalifications, all ten fresh owned roots, 564 exact compiler-output facets, 2,953 pinned Git source/control objects and the complete project, package and stock-runtime import companions. Previously compiled prerequisite outputs are reused only after their complete current source, compiler, import and output identities are reconciled. No compiled output of an owned proof root is admitted from a previous run.
+The [current source and overlay review](research/main-590/independent-source-and-overlay-review.json) verifies that PR #287 changed none of those accepted proof inputs. The final integration preserves the actual checked proof bytes; no additional compiler replay of the later integration commit is claimed.
 
-The finite declaration audit contains 167 declarations from nine source origins: 164 public and three private declarations, with 74 required public heads and four original-contract certificates. It checks 25 definition bodies and the recursive axioms. It finds no owned axioms, unsafe or partial declarations, or `sorry`; the recursive axiom union is exactly `propext`, `Classical.choice` and `Quot.sound`.
+## Current rendering and integration evidence
 
-The independent semantic review reads the complete report, finite ledger, raw audit log and original theorem applications. It checks 19 source declarations covering all nine originating modules. The ten strict compiler receipts and their output facets are reconciled by the exact checker; the semantic review is separate from that mechanical reconciliation.
+The actual post-reduction baseline is [run 48653606630, attempt 1](https://github.com/gexahedron/unit-vector-flows-lean/actions/runs/48653606630), using controller `8773a09598ab3ecc200ea41faa2664799bdb7fcf` and main `5907574e157efc2929daefc55752d7161cc79677`. Its complete inputs and all five actual outputs are checked before preparing the sole target change.
 
-The accepted evidence is recorded in:
+The [current candidate export index](candidate-export-index.json) records the exact actual output blobs and the separate candidate run/controller. The [final integration review](final-integration-review.json) binds the accepted original theorem, complete packet, current paper/graph compatibility, actual candidate, independent metadata/render reviews and full repository-preservation check.
 
-- [Original-contract acceptance](original-contract-acceptance.json).
-- [Complete packet report, lossless gzip](full-packet-verification-report.json.gz).
-- [Actual verifier invocation](hosted-48629908147-attempt-1/verification-invocation.json).
-- [Complete finite declaration ledger](hosted-48629908147-attempt-1/finite-ledger-reconciliation.json).
-- [Raw finite audit log](hosted-48629908147-attempt-1/finite-audit.log).
-- [Exact producer artifact manifest](hosted-48629908147-attempt-1/manifest.json).
+The current candidate keeps the complete source admission, exact source/Git/mode/body identities, original full report, stable private inputs, complete metadata reversal, whole HTML/SVG/layout/archive comparisons and fixed output inventory. Its finite source-union counts are measured against the current baseline. No inherited 809-specific file count is treated as a current measurement.
 
-An earlier local verifier invocation was interrupted by loss of the workspace connection and has no accepted outcome. The successful evidence above comes from the separate GitHub-hosted REST invocation. The final proof source removes one unused automatically generalized manifold instance from the helper `originalPhysicalJets_iff` using `omit [IsManifold I ∞ M] in`; the final theorem statements and all eight implementation modules are unchanged by that repair.
+## Historical prepared integration
 
-## Integration and peer preservation
+The [809-based candidate run 48649000450](https://github.com/gexahedron/unit-vector-flows-lean/actions/runs/48649000450) and its [export index](candidate-48649000450-1/export-index.json) remain valid historical evidence. That rendering was prepared before PR #287 changed the active graph and paper. It was not installed over the reduced proof.
 
-The successful current baseline renderer ran on `80916e15e17f9cc73a478479c25a09e7954d1329` in [run 48643171123, attempt 1](https://github.com/gexahedron/unit-vector-flows-lean/actions/runs/48643171123), with controller `3f36d9ebed81bbbad27d7fc57656d4903b7d3f75`. It checked 5,430 complete inputs, 5,425 protected non-output files and the complete five outputs. The generated HTML differed only in its actual timestamp; the SVG, archive, bundled page and layout audit were byte-exact.
+The first 809 candidate attempt stopped before rendering because its materializer omitted required proof inputs. The independently reviewed exact missing-source union repaired that concrete issue, with all acceptance gates retained. The theorem and accepted compiler packet were unchanged. Those original diagnostic and repair records remain available.
 
-This baseline includes the peer end-breaking preglue completion in PR #235: 688 active actions, 1,696 arrows and 606 Proved / 78 Open / 4 Conditional. The full 112-path change from the previous integration baseline contains no change to any of the 2,953 checked proof/source objects. The target's complete original record, all five direct prerequisites, all 160 ancestor records, the manuscript and the repository instructions are unchanged.
+The old guide and prior integration acceptance are preserved under [the historical integration record](research/integration-a400/final-integration-review.json) and [historical guide](research/integration-a400/README.md). Current rendering and counts are given by the current records above.
 
-The earlier successful renderer on `bb432d3457862762e582ec92ab25e11c44fbaaba` was run 48623605930. Its evidence remains historical evidence of that exact revision. The new 809 render supplies the current input inventory and geometry.
+## Remaining research
 
-The candidate update preserves the original action statement and dependency closure, every other active action, all peer files, the current frozen geometry, archive and bundled pages. It changes the target to Conditional, adds the exact accepted source evidence, rebuilds the actual blueprint and updates the three current count documents. It credits no additional action for the supporting ordinary-stage theorem.
+The next direct mathematical input is full physical-jet convergence for the same literal corrected family. The [research handoff](research/physical-jets-next-step.md) identifies reusable same-map regularity and continuation-jet components, together with the local root-puncture and expanding rescaled-disc estimates still needing proof. Its original snapshot and ownership observations are historical; it grants no fresh action claim or proof credit.
 
-The actual candidate renderer, its complete exported metadata and the final peer-preservation comparison are recorded in [candidate-export-index.json](candidate-export-index.json) and [final-integration-review.json](final-integration-review.json). These records identify the actual candidate run and final reviewed baseline separately from the proof compiler and the two baseline renderers.
-
-## Next physical-jet application
-
-The remaining physical-jets action contains two separate conclusions: smooth convergence on compact root windows away from the fixed node, including boundary pieces, and smooth convergence on compact subsets of the closed half-plane after the original disc rescaling.
-
-Existing results already give uniform value control in the same measured-state norm, a uniform comparison with the same original tube, smoothness of each regional zero, and exact preglue/core readbacks. The accepted ContinuationJets bootstrap is relevant, but its global closed-strip formulation does not directly match a punctured root window or the expanding domain of the rescaled disc reading. A faithful application must supply the localized derivative bounds or gradient-exclusion argument, the actual rescaled graph equation and the original boundary identifications on each eventual compact window.
-
-This handoff supplies no new compiled physical-jet composition. The full labelled class input remains separate. The read-only source scout is recorded in research/physical-jets-next-step.md.
+The original full labelled class producer remains separate. This package establishes the full-building deduction from those inputs and keeps their mathematical boundaries explicit.

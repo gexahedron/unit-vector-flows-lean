@@ -5,7 +5,7 @@ No Lean, network, Git writes, commits, refs, status publication or acceptance is
 performed here. A separately reviewed, exact admission manifest must replace the
 UNSEALED pin before this program can create its private output directory or write
 any repository file. Integration and the actual successful hosted full-render
-baseline both use main809. Every measured input and the existing current archive
+baseline both use main590. Every measured input and the existing current archive
 are preserved.
 """
 
@@ -26,14 +26,14 @@ import xml.etree.ElementTree as ET
 
 sys.dont_write_bytecode = True
 ADMISSION_SHA256 = "UNSEALED"
-BASELINE = "80916e15e17f9cc73a478479c25a09e7954d1329"
-BASELINE_TREE = "749769cb01c78b0105df7bb2187b9e62a8307d70"
-RENDER_BASELINE = "80916e15e17f9cc73a478479c25a09e7954d1329"
-RENDER_BASELINE_TREE = "749769cb01c78b0105df7bb2187b9e62a8307d70"
-BASELINE_INPUTS_SHA = "c6e53f90ce63293f7c4f7f8b9464b5a159d26817fc2a36c91954396d8a48ebef"
-BASELINE_REPORT_SHA = "d972431645e50fdce9368ed414e8e26d2e6e423bc9b61d5701a354697b1face7"
-ARCHIVE_SHA = "2560fa8842fcf92956fb9cc8d51d1c3025059bad0c0bb6d0100b94afc7ed6a2f"
-ARCHIVE_REVIEW_SHA = "7126dd90a4b1c931836b76e2645d94904e8344a153f5a4d17a128e5678dd7ee5"
+BASELINE = "5907574e157efc2929daefc55752d7161cc79677"
+BASELINE_TREE = "ccb4345302c4b04d18ae0d8afc259cfbf610b932"
+RENDER_BASELINE = "5907574e157efc2929daefc55752d7161cc79677"
+RENDER_BASELINE_TREE = "ccb4345302c4b04d18ae0d8afc259cfbf610b932"
+BASELINE_INPUTS_SHA = "10fc2029b3455c124981951f268d4ba1a5209d73b508a56aeb0943ec8cb07df4"
+BASELINE_REPORT_SHA = "992456ff767c2695e1d270119d9d1f4deb7d4e3a3b0b00f6e45033e6e9633b97"
+ARCHIVE_SHA = "45515746fe7f1b83e27eda48884ab2ff25f1e878f96d6c00d63d22cba09596d9"
+ARCHIVE_REVIEW_SHA = "f0181f1053ef92d6b804da3e8455a125c3da8613d7adbaabbf99f04b17ec2488"
 BUILDER_SHA = "1c63b6186cec1839127b77a60b1dcc733f2db9164975c8f35efab80e139e5c22"
 AGENTS_PROOF_SHA = "403ef4f2862ac2d094e7c4c25f04362bfad9e77d5cf5fd17ffbbfd17b814defc"
 AGENTS_PROOF_BLOB = "e3eea0585ed8d7980872d63438d6e1a58bc98fac"
@@ -63,11 +63,11 @@ NEEDS = [
     "equation-convergence--punctured-level-clauses",
     "collar-coverage--disc-physical-jets",
 ]
-BEFORE_COUNTS = {"proved": 606, "open": 78, "conditional": 4}
-AFTER_COUNTS = {"proved": 606, "open": 77, "conditional": 5}
+BEFORE_COUNTS = {"proved": 606, "open": 72, "conditional": 0}
+AFTER_COUNTS = {"proved": 606, "open": 71, "conditional": 1}
 COUNT_DOC_SHA = {
-    "README.md": "b9ddbbe63372501dc50a85eb7f7f6f5bbc307adc1cbd211d38f8bcad195182ff",
-    "blueprint/README.md": "4781ce8084c90c7cd5fed664b3a557848fc8005abd121f1fa7f38b0ee3d6cfef",
+    "README.md": "b9978d44641f408b1b362e828a4bf0aee2f6405b6f928a99256456476443c42c",
+    "blueprint/README.md": "26cc6ed80f89d0344d2945f1e5a21bf0ab300aed4e062dad9abd6a691dceb7dc",
     "leftover_plan.md": "b532a7dfeef6d866b3eada0aa60352ad178ed9306304a4b3301928fe07631efb",
 }
 # Exactly nine metadata files may change. The transport also carries the
@@ -173,8 +173,8 @@ def digest_action(node):
 
 def nodes(data):
     result = {node["id"]: node for node in data["nodes"]}
-    require(len(result) == len(data["nodes"]) == 688, "Active node inventory changed")
-    require(sum(len(node["needs"]) for node in result.values()) == 1696, "Arrow inventory changed")
+    require(len(result) == len(data["nodes"]) == 678, "Active node inventory changed")
+    require(sum(len(node["needs"]) for node in result.values()) == 1654, "Arrow inventory changed")
     return result
 
 
@@ -345,13 +345,14 @@ def prepare_values(repo, proposal, acceptance, report, sources, before, admissio
     catalogue = decode(before[METADATA[1]])
     audit = decode(before[METADATA[2]])
     old_nodes, old_catalogue = nodes(milestones), {n["id"]: n for n in catalogue["nodes"]}
-    require(dict(Counter(n["status"] for n in old_nodes.values())) == BEFORE_COUNTS,
+    require(dict(Counter(n["status"] for n in old_nodes.values()))
+            == {status: count for status, count in BEFORE_COUNTS.items() if count > 0},
             "Current peer status counts differ")
     old_target = old_nodes[TARGET]
     require(old_target == old_catalogue[TARGET] and digest_action(old_target) == TARGET_DIGEST
             and old_target["needs"] == NEEDS and old_target["status"] == "open", "Original target changed")
-    require(audit["statusCounts"] == BEFORE_COUNTS and audit["activeNodeCount"] == 688
-            and audit["activeEdgeCount"] == 1696 and len(audit["sourceSha256"]) == 3342
+    require(audit["statusCounts"] == BEFORE_COUNTS and audit["activeNodeCount"] == 678
+            and audit["activeEdgeCount"] == 1654 and len(audit["sourceSha256"]) == 3347
             and set(audit["activeContracts"]) == set(old_nodes), "Current source audit differs")
     require(SECTION not in audit and SECTION not in catalogue["sourceEvidence"], "Evidence key already exists")
     approved = proposal["proposed_after_acceptance"]
@@ -419,7 +420,7 @@ def prepare_values(repo, proposal, acceptance, report, sources, before, admissio
         "Ordinary-stage applications remain supporting sources only. No collar, injectivity, coverage or "
         "unconditional Jain theorem is inferred.")
     new_audit[SECTION] = copy.deepcopy(section)
-    require(len(new_audit["sourceSha256"]) == 3352, "Wrong exact source-audit extension")
+    require(len(new_audit["sourceSha256"]) == 3357, "Wrong exact source-audit extension")
     for old, new, extra in ((milestones, new_milestones, False),
                             (catalogue, new_catalogue, True)):
         reversed_value = copy.deepcopy(new)
@@ -439,8 +440,8 @@ def prepare_values(repo, proposal, acceptance, report, sources, before, admissio
     require(reversed_audit == audit, "An unrelated source-audit record changed")
     updates = {METADATA[0]: encoded(new_milestones), METADATA[1]: encoded(new_catalogue),
                METADATA[2]: encoded(new_audit)}
-    current_headline = "**688 actions and 1696 arrows: 606 Formalized, 78 Open and 4 Conditional**"
-    newest = "**688 actions and 1696 arrows: 606 Formalized, 77 Open and 5 Conditional**"
+    current_headline = "**678 actions and 1654 arrows: 606 Formalized, 72 Open and 0 Conditional**"
+    newest = "**678 actions and 1654 arrows: 606 Formalized, 71 Open and 1 Conditional**"
     old_current = "**697 actions and 1740 arrows: 604 Formalized, 82 Open and 11 Conditional**"
     for name in COUNT_DOC_SHA:
         text = before[name].decode()
@@ -536,7 +537,7 @@ def compare_render(repo, before, expected_raw, expected_target, baseline_page, s
     return {"complete_payload_exact": True, "complete_html_and_header_exact": True,
             "complete_svg_exact_except_target_style": True, "archive_exact_preserved_baseline_output": True,
             "complete_layout_audit_exact_except_bound_milestones_and_svg_hashes": True,
-            "actual_generated": stamp, "nodes": len(ns), "edges": 1696, "status_counts": counts}
+            "actual_generated": stamp, "nodes": len(ns), "edges": 1654, "status_counts": counts}
 
 
 def main():
@@ -569,17 +570,17 @@ def main():
     require(baseline["schema"] == "raw-disc-baseline-inputs-v1"
             and baseline["baseline_commit"] == RENDER_BASELINE
             and baseline["baseline_tree"] == RENDER_BASELINE_TREE
-            and baseline["file_count"] == len(baseline["rows"]) == 5430
+            and baseline["file_count"] == len(baseline["rows"]) == 5436
             and baseline_report["schema"] == "raw-disc-baseline-render-report-v1"
             and baseline_report["result"] == "baseline-render-source-preservation-pass"
             and baseline_report["mode"] == "baseline-only"
             and baseline_report["baseline_commit"] == RENDER_BASELINE
-            and baseline_report["controller_commit"] == "3f36d9ebed81bbbad27d7fc57656d4903b7d3f75"
+            and baseline_report["controller_commit"] == "8773a09598ab3ecc200ea41faa2664799bdb7fcf"
             and baseline_report["builder_sha256"] == BUILDER_SHA
             and baseline_report["builder_exit_code"] == 0
             and baseline_report["input_inventory_sha256"] == BASELINE_INPUTS_SHA
             and baseline_report["complete_input_before_after_equality"] is True
-            and baseline_report["unchanged_non_output_inputs"] == 5425
+            and baseline_report["unchanged_non_output_inputs"] == 5431
             and baseline_report["frozen_geometry_unchanged"] is True
             and baseline_report["target_still_open"] is True
             and baseline_report["five_needs_unchanged"] is True,
@@ -591,7 +592,7 @@ def main():
             and comparisons["blueprint/index.html"]["whole_html_byte_equal_except_generated"] is True
             and all(comparisons[name]["byte_exact"] is True for name in comparisons
                     if name != "blueprint/index.html"), "Complete hosted baseline comparison is missing")
-    # The authenticated inventory's source audit is one of the 5425 inputs that
+    # The authenticated inventory's source audit is one of the 5431 inputs that
     # the hosted producer checked byte-and-mode equal before and after the build.
     require("blueprint/evidence/complete-source-audit.json" in
             {row["path"] for row in baseline["rows"]}, "Baseline omits the complete source audit")
@@ -663,10 +664,10 @@ def main():
         "five_needs_unchanged": True, "original_statement_and_assumptions_unchanged": True,
         "same_full_class_input_explicit": True, "non_target_records_and_all_other_files_unchanged": True,
         "peer_retirements_and_current_frozen_geometry_preserved": True,
-        "source_audit_count_before": 3342, "source_audit_count_after": 3352,
+        "source_audit_count_before": 3347, "source_audit_count_after": 3357,
         "successful_baseline_report_sha256": BASELINE_REPORT_SHA,
         "render_baseline_commit": RENDER_BASELINE, "render_baseline_tree": RENDER_BASELINE_TREE,
-        "all_5430_renderer_inputs_equal_checked_baseline": True,
+        "all_5436_renderer_inputs_equal_checked_baseline": True,
         "archive_preserved_unchanged": True,
         "proof_control_compatibility": {"AGENTS.md": {
             "checked_proof_sha256": AGENTS_PROOF_SHA, "checked_proof_git_blob": AGENTS_PROOF_BLOB,
