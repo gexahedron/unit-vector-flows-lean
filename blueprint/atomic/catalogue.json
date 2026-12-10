@@ -28704,13 +28704,14 @@
       "id": "generic-topology--escape-from-unique-limits",
       "title": "Escape compacts from excluded native sequential limits",
       "statement": "For a first-countable X and any c:[0,infinity)->X, if for every sequence t_n tending to infinity no subsequence c(t_(phi(n))) with strictly increasing phi:Nat->Nat converges to any x in X in its given topology, then c eventually leaves every compact subset of X.",
-      "status": "open",
+      "status": "proved",
       "needs": [],
       "files": [
-        "JainFirst/Unconditional/Gluing/CollarAssembly.lean"
+        "JainFirst/Analysis/CompactEscape.lean",
+        "JainFirst/Analysis/CompactEscapeAudit.lean"
       ],
       "assumptions": "Native applications must prove exclusion for THIS same sequence and actual interior topology, using raw face convergence plus the actual interior reading and distinct-tag uniqueness. Continuity or ambient-quotient Hausdorffness is not silently assumed.",
-      "evidence": "Open shared compact-subsequence lemma. Failure of escape selects t_n>=n in one compact; first-countable compact subsequence extraction contradicts exclusion. Existing IsCompact.tendsto_subseq is an ingredient, not an accepted head with the complete application signature.",
+      "evidence": "Formalized by JainFirst.Analysis.CompactEscape.eventually_not_mem_compact_of_no_divergent_subsequence for the SAME nonnegative half-ray map in any first-countable space, with exactly the original divergent-time/subsequence exclusion premise. No continuity or Hausdorffness is assumed. Failure of compact escape chooses times at least n in one compact; first-countable compact subsequence extraction contradicts that same exclusion. exists_ray_bound_of_no_divergent_subsequence is the explicit bound readout of this same eventual conclusion. Exact source 8e342f9580bfc4bb190da0c334ca77a512af7f0f and its exhaustive actual-origin/closed-contract/recursive-Std3 audit are accepted only as recorded in blueprint/evidence/compact-escape-20261210/acceptance.json. The original statement, assumptions and prerequisites are unchanged. This generic implication supplies no native exclusion proof, ray, collar, geometric construction or broader compactness theorem.",
       "legacyId": "collar-coverage",
       "group": "Ordinary strips and minimal discs",
       "paper": "s3",
@@ -43914,6 +43915,33 @@
           "path": "JainFirst/Unconditional/ContinuationLocalFullness/Audit.lean",
           "sourceSha256": "a1787ddd16fe995083e83762814030a0dfece8e6c060cb8538bd0882a4cfb84f",
           "activeSupport": []
+        }
+      ]
+    },
+    "compactEscapeFormalization20261210": {
+      "action": "generic-topology--escape-from-unique-limits",
+      "status": "proved",
+      "current": true,
+      "sourceCommit": "8e342f9580bfc4bb190da0c334ca77a512af7f0f",
+      "acceptance": "blueprint/evidence/compact-escape-20261210/acceptance.json",
+      "acceptanceSha256": "8a238a0d0bac708530aeab89b96b3fc5f3389101a324677165b6c7aa1e9e7e9b",
+      "scope": "Only the unchanged generic compact-escape implication. Native exclusion, proper rays and collars remain separate.",
+      "records": [
+        {
+          "path": "JainFirst/Analysis/CompactEscape.lean",
+          "sourceSha256": "5c8201a5b8b3e91e79dd2ebe56ae2f13124998328fd36edbc8a451cf6cea32ae",
+          "activeSupport": [
+            "generic-topology--escape-from-unique-limits"
+          ],
+          "role": "implementation"
+        },
+        {
+          "path": "JainFirst/Analysis/CompactEscapeAudit.lean",
+          "sourceSha256": "e685d176c945af5950d50f7c6d0eff3066222495fbf5f032047e2a87287a4690",
+          "activeSupport": [
+            "generic-topology--escape-from-unique-limits"
+          ],
+          "role": "exhaustive actual-origin and exact-contract audit"
         }
       ]
     }

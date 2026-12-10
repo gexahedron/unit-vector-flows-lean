@@ -1,6 +1,6 @@
 # Labyrinth status
 
-Generated 2026-12-10T09:47:18Z by `labyrinth/lab.py build`. Do not edit by hand.
+Generated 2026-12-10T11:40:14Z by `labyrinth/lab.py build`. Do not edit by hand.
 
 ## The frontier
 
@@ -12,6 +12,7 @@ Generated 2026-12-10T09:47:18Z by `labyrinth/lab.py build`. Do not edit by hand.
 | Initial-choice pass;2 Open and1 Conditional removed; not proof-completion percentage | 137 | 2 | 0 | 0 | 0 | 135 | 1.5% | lower_proved 2, upper 136, upper_kind this pass baseline Open-action count |
 | Same-class weight pass; not proof-completion percentage | 135 | 2 | 0 | 0 | 0 | 133 | 1.5% | lower_proved 2, upper 134, upper_kind this pass baseline Open-action count |
 | Cofinal native-ray pass;2Open+1Conditional removed; not proof-completion percentage | 132 | 2 | 0 | 0 | 0 | 130 | 1.5% | lower_proved 2, upper 131, upper_kind latest-main baseline Open-action count; Conditional saving recorded separately |
+| Exact compact-escape formalization; not proof-completion percentage | 129 | 2 | 0 | 0 | 0 | 127 | 1.6% | lower_proved 1, upper 128, upper_kind this pass baseline Open-action count |
 
 ## Conjectures (0)
 
@@ -26,7 +27,7 @@ Generated 2026-12-10T09:47:18Z by `labyrinth/lab.py build`. Do not edit by hand.
 - **Exhaustive qualification of the broader moving-label origins** [`q.coefficient-qualification`, resolved by independently accepted PR182 on main] The old Geometry/NativeView-only evidence was insufficient. PR182 at main 7dc2df90 adds the original-family contract and exhaustive owned audit, and the original moving-track-label action is now Formalized. This source/acceptance is preserved exactly; no replay or promotion on the older incomplete evidence is claimed.
 - **Prune the stronger uniform-node inverse only with unchanged normalization coverage** [`q.fixed-node-inverse`, open] The correction route fixes node assignments, but pruning the stronger inverse requires coverage into that same assignment and preserving the original norm/representative/source identification. A normalized inverse in the prohibited unsubtracted norm row still implies its forbidden full inverse.
 - **Countable chart cover after explicit joint native openness** [`q.chart-neighborhoods`, open] The original carrier is second countable and Lindelof. The remaining gate is that the same joint charts own open neighborhoods in its native subtype topology, rather than a setwise zero correspondence.
-- **Proper-ray replacement with exact native attachments** [`q.proper-ray-native`, answered at source-level route; generic and native constructions remain Open] The exact paid route removes three Open actions after seven retirements/four new Open actions. Existing native interfaces pay ordinary topology, disc continuity and fixed-K/joint-H attachment premises without new independent bridges. Three generic formalizations, raw disc convergence and native collar/coverage constructions remain explicitly Open.
+- **Proper-ray replacement with exact native attachments** [`q.proper-ray-native`, source route answered; one shared generic implication Formalized; remaining constructions Open] The latest-base cofinal-ray revision removed two Open and one Conditional obligation after charging all four new Open actions. Compact escape is now Formalized by its exact original checked implication. Arc extraction, proper-ray construction, raw disc convergence and native collar/coverage producers retain their original duties.
 
 ## Hunches (speculation, not claims) (0)
 
@@ -36,13 +37,8 @@ Generated 2026-12-10T09:47:18Z by `labyrinth/lab.py build`. Do not edit by hand.
 - **Old one-sided-retract replacement still adds three geometric gaps** [`d.global-route`, no demonstrated net decrease] Current accepted progress does not supply the actual outgoing native attachment, counted endpoint regularity and independent weighted retract. Removing three old Open actions still adds three obligations before further source gaps.
 - **Nonuniform Newton alone does not give uniform coverage uniqueness** [`d.nonuniform-coverage`, refuted as a general implication] For epsilon=t^8, f_t(x)=t*x-x^2-t^4 has inverse-centre norm1/t, uniform quadratic remainder and M^2*sqrt(epsilon)=t^2→0, yet two positive roots in(0,t). Both roots tend to0. Thus these estimates alone cannot give one fixed value tolerance selecting the Newton branch.
 
-## Recent events (37 total)
+## Recent events (42 total)
 
-- 2026-12-10T05:53 · reviewed · Composition recovery energy follows by required compactness, exact index0, retained extraction and canonical fixed-window jet identification; end-breaking capture remains unpaid.
-- 2026-12-10T05:53 · reviewed · Three native disc deductions use existing Strip record fields, arbitrary-region map continuity and accepted uniform forward tube bounds; actual correction/inverse/smooth recovery stay Open.
-- 2026-12-10T05:53 · question · H fixed-index energy is a direct degree/index consequence under the exact shared cap-reference attachment; broader eight compact-K cases still need their full-chord corrected-area bridge.
-- 2026-12-10T06:09 · modified · Applied eight reviewed retirements:146→138Open,763nodes/2049arrows. Original builder passes with all frozen positions and within-panel directions unchanged.
-- 2026-12-10T06:09 · reviewed · Kept every original Open prerequisite; inlined only three already checked PDE/energy application links at map interfaces, retaining both Conditional records unchanged at the quotient interface.
 - 2026-12-10T06:09 · refuted · Exact two-root example disproves inferring uniform uniqueness/coverage merely from nonuniform Newton smallness.
 - 2026-12-10T06:11 · reviewed · Final independent preservation PASS 29/29:763 frozen node trees and 2029 shared old arrow trees exact; all original Open prerequisites and 13,367 protected production files unchanged. Three checked Conditional application links explicitly inlined.
 - 2026-12-10T06:16 · monitor · Preserve independently accepted PR182 moving-label promotion and PR203 source proof; combined graph 616/137/10. Own eight retirements unchanged; no old incomplete label evidence is promoted.
@@ -63,3 +59,8 @@ Generated 2026-12-10T09:47:18Z by `labyrinth/lab.py build`. Do not edit by hand.
 - 2026-12-10T09:24 · monitor · Accepted peerPR208 merged additive main57900090:376newproof/evidence entries,zeroexistingfile oractiveblueprint changes. Independent all-index overlay/source/layout check preserved every peer entry and the exact46-PASS cofinal-ray graph. Retired chart-cover action remains absent; zero additional status/count credit.
 - 2026-12-10T09:44 · monitor · ConcurrentPR240 changes only retiredKlocalfullness Open→Conditional onmain9be, with unchangedstatement/assumptions/needs and acceptedsource/evidence. Fullpaidcofinalroute remains same748records, now6Open+1Conditional retire/4Open enter =>2Open+1Conditional fewer. PreserveallacceptedConditionalguards andsourcebeforehistory; no newstatuscredit. LatestbuilderPASS, separate finalpreservationrunning; earlier46pass remains historical82 review.
 - 2026-12-10T09:47 · reviewed · Latest9be cofinal-ray integration PASS53/53:748/6101299/2022,net2Open+1Conditional fewer after4newOpen counted; all70409oldpairs+123approvedgains,3165latestpins+CG,acceptedConditionalguards/evidence/sourceSupport and45newpeerfiles preserved. Earlier46pass untouched; freshformalizationcredit0.
+- 2026-12-10T10:25 · computed · Compact-escape candidate: committed source8e342f95 passes both fresh owned roots and actual-origin audit (2 public theorem heads +1 private generated helper, recursive Std3). Original complete polymorphic contracts independently reviewed. Artifact review and hosted Linux replay remain pending; blueprint stays610 Formalized/129 Open/9 Conditional.
+- 2026-12-10T10:34 · reviewed · Full original-image arc extraction has a mathematically reviewed last-intersection/local-chart-IVT proof, with degenerate prefixes and relative endpoint neighborhoods handled. Correct formal encoding uses OpenPartialHomeomorph (bare PartialHomeomorph omits openness). A finite ordered chart-cover subdivision offers equivalent propagation. Formalization remains Open; no new adapter or pruning credit.
+- 2026-12-10T11:31 · monitor · Preserved peer energy-convergence Conditional acceptance at21ca:748/610/128/10/2019,3192 sourcepins and exact guards/evidence. No net unfinished reduction attributed to that status shift.
+- 2026-12-10T11:31 · reviewed · Exact compact-escape action Formalized: contribution8e342f95, actual hosted producer818bc7a9/run48524277770/1, source mergePR255 d9f78364. Independent full original types/3origins Std3 and artifact77597-file/12fresh-output reviews pass. Applied/rendered metadata check748/611/127/10/2019, all747other nodes and frozen geometry preserved; final publication review pending.
+- 2026-12-10T11:40 · reviewed · Final compact-escape publication preservation PASS34/34:748/611/127/10/2019,747other records/reviews exact,3192oldpins+2owned=3194,latestenergyConditional guards/evidence preserved,allfrozengeometry exact,9readyOpen/headerpolicy pass. No extra mathematical/source/cache acceptance.
