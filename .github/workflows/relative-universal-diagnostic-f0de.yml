@@ -1,0 +1,200 @@
+name: Relative universal failed-audit diagnostic (f0de)
+
+on:
+  push:
+    branches: [codex/relative-universal-diagnostic-f0de]
+    paths: ['.github/workflows/relative-universal-diagnostic-f0de.yml']
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: relative-universal-diagnostic-f0de
+  cancel-in-progress: false
+
+jobs:
+  inspect-failed-artifact:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Inspect pinned failed artifact; no proof acceptance
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PY'
+          import hashlib
+          import json
+          import os
+          from pathlib import PurePosixPath
+          import tempfile
+          import urllib.error
+          import urllib.parse
+          import urllib.request
+          import zipfile
+          import tarfile
+          
+          if not __debug__:
+              raise RuntimeError("Diagnostic verification cannot run with Python assertions disabled")
+          
+          REPO = "gexahedron/unit-vector-flows-lean"
+          RUN = 48485293149
+          ARTIFACT = 16374840669
+          PROOF = "4e224fb62480570f0f8e6fe581c974ee676ac762"
+          ZIP_BYTES = 26862186
+          ZIP_SHA = "fbf34f75806795692d0ec58847b17fb5b6815e996cbb6781ac9ce4971fd86dbb"
+          TAR_SHA = "fd6e029776e015ec4f1faafc56c9502aac42b20dfc5d3ddde72732afd7cb380f"
+          AUDIT_BYTES = 168908071
+          API = "https://api.github.com/repos/" + REPO
+          
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self, req, fp, code, msg, headers, newurl):
+                  return None
+          
+          opener = urllib.request.build_opener(NoRedirect)
+          auth = {"Authorization": "Bearer " + os.environ["GH_TOKEN"],
+                  "Accept": "application/vnd.github+json",
+                  "User-Agent": "relative-universal-f0de-diagnostic",
+                  "X-GitHub-Api-Version": "2022-11-28"}
+          
+          def api_json(path):
+              request = urllib.request.Request(API + path, headers=auth)
+              with opener.open(request, timeout=45) as response:
+                  data = response.read(4 * 1024 * 1024 + 1)
+              if len(data) > 4 * 1024 * 1024:
+                  raise RuntimeError("Metadata response exceeds the diagnostic bound")
+              return json.loads(data)
+          
+          def file_digest(stream):
+              digest = hashlib.sha256()
+              for block in iter(lambda: stream.read(1024 * 1024), b""):
+                  digest.update(block)
+              return digest.hexdigest()
+          
+          run = api_json("/actions/runs/" + str(RUN))
+          assert run["id"] == RUN and run["run_attempt"] == 1
+          assert run["head_sha"] == PROOF
+          assert run["status"] == "completed" and run["conclusion"] == "failure"
+          assert run["path"] == ".github/workflows/relative-universal-onto-f0de.yml"
+          listing = api_json("/actions/runs/" + str(RUN) + "/artifacts?per_page=100")
+          assert listing["total_count"] <= 100
+          matches = [entry for entry in listing["artifacts"] if entry["id"] == ARTIFACT]
+          assert len(matches) == 1
+          provider = matches[0]
+          assert not provider["expired"]
+          assert provider["size_in_bytes"] == ZIP_BYTES
+          assert provider["digest"] == "sha256:" + ZIP_SHA
+          assert provider["workflow_run"]["id"] == RUN
+          assert provider["workflow_run"]["head_sha"] == PROOF
+          download_url = API + "/actions/artifacts/" + str(ARTIFACT) + "/zip"
+          assert provider["archive_download_url"] == download_url
+          
+          request = urllib.request.Request(download_url, headers=auth)
+          try:
+              response = opener.open(request, timeout=45)
+          except urllib.error.HTTPError as error:
+              if error.code not in (301, 302, 303, 307, 308):
+                  raise
+              location = error.headers["Location"]
+              parsed = urllib.parse.urlparse(location)
+              allowed = (".blob.core.windows.net", ".githubusercontent.com",
+                         ".actions.githubusercontent.com", ".amazonaws.com")
+              assert parsed.scheme == "https" and parsed.hostname
+              assert not parsed.username and not parsed.password
+              assert any(parsed.hostname.endswith(suffix) for suffix in allowed)
+              response = opener.open(urllib.request.Request(location, headers={
+                  "User-Agent": "relative-universal-f0de-diagnostic"}), timeout=45)
+          
+          with tempfile.TemporaryDirectory(prefix="relative-universal-failed-audit-") as temp:
+              archive = os.path.join(temp, "original-artifact.zip")
+              digest = hashlib.sha256()
+              downloaded = 0
+              with response, open(archive, "xb") as destination:
+                  for block in iter(lambda: response.read(1024 * 1024), b""):
+                      downloaded += len(block)
+                      assert downloaded <= ZIP_BYTES
+                      digest.update(block)
+                      destination.write(block)
+              assert downloaded == ZIP_BYTES and digest.hexdigest() == ZIP_SHA
+              os.environ.pop("GH_TOKEN", None)
+              auth.clear()
+              del request
+              with zipfile.ZipFile(archive) as zipped:
+                  names = zipped.namelist()
+                  assert len(names) == len(set(names))
+                  assert set(names) == {"evidence.tar.gz", "evidence.sha256"}
+                  assert zipped.testzip() is None
+                  with zipped.open("evidence.tar.gz") as stream:
+                      assert file_digest(stream) == TAR_SHA
+                  audit = None
+                  regular_names = set()
+                  json_members = []
+                  with zipped.open("evidence.tar.gz") as stream, tarfile.open(fileobj=stream, mode="r|gz") as tar:
+                      for member in tar:
+                          path = PurePosixPath(member.name)
+                          assert not path.is_absolute() and ".." not in path.parts
+                          if member.isdir():
+                              continue
+                          assert member.isfile() and member.name not in regular_names
+                          regular_names.add(member.name)
+                          if member.name.endswith(".json") and len(json_members) < 40:
+                              json_members.append({"name": member.name, "bytes": member.size})
+                          if member.name != "evidence/common-strict-run/logs/JainFirst.Unconditional.RelativeContinuationUniversal.Audit.log":
+                              continue
+                          assert audit is None and member.size == AUDIT_BYTES
+                          log_hash = hashlib.sha256()
+                          count = 0
+                          tail = b""
+                          line_head = b""
+                          line_bytes = 0
+                          line_offset = 0
+                          phase_count = 0
+                          phases = []
+                          prefix = b"RELATIVE_CONTINUATION_UNIVERSAL_PHASE "
+                          with tar.extractfile(member) as log:
+                              for block in iter(lambda: log.read(1024 * 1024), b""):
+                                  log_hash.update(block)
+                                  parts = block.split(b"\n")
+                                  for index, part in enumerate(parts):
+                                      if len(line_head) < 65536:
+                                          line_head += part[:65536 - len(line_head)]
+                                      line_bytes += len(part)
+                                      if index + 1 < len(parts):
+                                          if line_head.startswith(prefix):
+                                              assert line_bytes <= 65536
+                                              payload = json.loads(line_head[len(prefix):])
+                                              assert isinstance(payload, dict)
+                                              phase_count += 1
+                                              phases.append({"byte_offset": line_offset, "payload": payload})
+                                              phases = phases[-12:]
+                                          line_offset += line_bytes + 1
+                                          line_bytes = 0
+                                          line_head = b""
+                                  count += len(block)
+                                  tail = (tail + block)[-12288:]
+                          assert line_offset + line_bytes == count
+                          assert count == member.size
+                          audit = {"member": member.name, "bytes": count,
+                                   "sha256": log_hash.hexdigest(),
+                                   "phase_records_seen": phase_count,
+                                   "last_phases": phases,
+                                   "diagnostic_tail_utf8": tail.decode("utf-8", errors="replace")}
+                  assert audit is not None and len(regular_names) == 284
+          
+          report = {
+              "schema": "relative-universal-failed-audit-diagnostic-v1",
+              "diagnostic_extraction_succeeded": True,
+              "proof_acceptance": False,
+              "scope": "Exact pinned failed artifact; phase/error diagnostic only. No compiler run, source change, full type acceptance or blueprint promotion.",
+              "original_run": RUN, "original_attempt": 1, "original_artifact": ARTIFACT,
+              "original_proof_source": PROOF, "original_zip_bytes": ZIP_BYTES,
+              "original_zip_sha256": ZIP_SHA, "original_tar_sha256": TAR_SHA,
+              "regular_tar_members": len(regular_names),
+              "small_receipt_member_locations": json_members,
+              "audit": audit,
+              "diagnostic_runner_memory_total_bytes": os.sysconf("SC_PAGE_SIZE") * os.sysconf("SC_PHYS_PAGES")
+          }
+          encoded = json.dumps(report, ensure_ascii=False, separators=(",", ":"))
+          assert len(encoded.encode("utf-8")) <= 131072
+          print("RELATIVE_UNIVERSAL_FAILED_AUDIT_DIAGNOSTIC " + encoded, flush=True)
+          PY
