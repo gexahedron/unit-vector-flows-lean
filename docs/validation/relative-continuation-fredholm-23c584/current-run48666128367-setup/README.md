@@ -1,0 +1,11 @@
+# Actual setup evidence for run 48666128367
+
+The exact two small setup packets bind actual workflow e9dec771d6acf97f574ebec4a2a78c6bb63fc59e, proof 9f7639f55d98c13d410104d2132a4d393e0f3f4e, attempt 1 and job 149579635487. This is source/plan and failed dependency-progress evidence only; the full fresh compiler gate remains pending.
+
+Plan artifact 16465422025 has 6,581 bytes and SHA256 88dd290ed055634c6e7071b789941d64886c444a53ea445d0304c6efecb087c9. Its complete plan and source-identity members exactly equal the independently predicted bytes published in preflight 858f0ba96f48e89939c72d09bf5927ec60b2cac7. All 50 source bindings and the explicit 43-root/six-audit selection match. No comparison base or whole-project scope is introduced. The source auditors retain 70 checks, 67 distinct heads and three complete definition bodies; this packet does not claim their actual execution.
+
+Baseline artifact 16466055699 has 32,110 bytes and SHA256 e58e7884d65e04475d32276ce84271787d6dcf00553aa0d70f44566a92cead2b. Its complete binding identifies failed predecessor cb18358d, run 48659997632, attempt 1, job 149558040694, checkpoint artifact 16463487869. The reviewed unchanged hosted standard restore records all 107,540 inventory files from inner SHA256 10a8029362005a7eedb8a20d413835e1c193011aea2f5e28c146fecc93020d50. The exact seven producer source blobs, including standard workflow 9e81e5fc and dedicated workflow 6fbc309e, and the full compiler/configuration identity were checked. No local replay of the large archive is claimed.
+
+The original predecessor plan and summary match negative packet a40d2724a1a38a52506b58f7ebbe83e65158a101 byte for byte. The baseline's 131,072-byte tail is the exact suffix of its complete authenticated 234,685-byte incremental log. Its error excerpt is bounded predecessor context. All five baseline members, both plan members, provider metadata, complete member hashes and local review receipts are preserved without truncation. Temporary download references and credentials are not retained.
+
+This documentation changes no proof source, controller, workflow, producer ref, PR head or action status. A failed dependency checkpoint confers no theorem acceptance.
