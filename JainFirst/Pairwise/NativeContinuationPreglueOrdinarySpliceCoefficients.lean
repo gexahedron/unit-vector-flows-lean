@@ -86,7 +86,7 @@ theorem ordinaryFiniteFirstJet_center_ae
   let f := mixedStageCompatibleCoreSpatialZerothResidual G φ axes (core u) P.complexStructure
   filter_upwards [C.tube.spatialCentreJetCoefficient_ae C.background C.domain C.domain_open g f
     C.principal_smooth C.residual_smooth C.background_mem] with z hz j
-  simpa only [ordinaryFiniteFirstJet, spatialCoefficientFirstJet, g, f, map_zero, add_zero] using
+  simpa only [ordinaryFiniteFirstJet, sectionCoefficient, spatialCoefficientFirstJet, g, f, map_zero, add_zero] using
     (hz j).symm
 
 /-- The original smooth coefficient family and compact bounded background
