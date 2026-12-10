@@ -60,10 +60,10 @@ theorem relativeReference_cap_mem_sourceTails (Tref : ℝ) (out : Bool) :
     (if out = true then -((|Tref| + 2) + 1) else (|Tref| + 2) + 1) ∈
       JainFirst.Pairwise.NativeRelativeContinuationSection.sourceTails (|Tref| + 2) := by
   by_cases hout : out = true
-  · rw [if_pos hout]
+  · rw [ite_eq_left hout]
     exact Or.inl (show -((|Tref| + 2) + 1) ≤ -(|Tref| + 2) from
       neg_le_neg (le_add_of_nonneg_right zero_le_one))
-  · rw [if_neg hout]
+  · rw [ite_eq_right hout]
     exact Or.inr (show |Tref| + 2 ≤ (|Tref| + 2) + 1 from
       le_add_of_nonneg_right zero_le_one)
 

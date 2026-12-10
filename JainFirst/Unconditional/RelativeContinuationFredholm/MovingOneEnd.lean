@@ -21,6 +21,7 @@ open scoped BoundedContinuousFunction ContDiff ENNReal Manifold Topology
 
 namespace JainFirst.Unconditional.RelativeContinuationFredholm
 
+open JainFirst.Pairwise
 open JainFirst.Floer JainFirst.Floer.V4 JainFirst.Analysis JainFirst.NativeInterface.V2
 open JainFirst.Unconditional.ContinuationData JainFirst.Unconditional.ContinuationEndJets
 open JainFirst.Pairwise.NativeCylindricalSelectedComparison
