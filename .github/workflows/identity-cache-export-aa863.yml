@@ -35,7 +35,7 @@ jobs:
       - name: Check out the exact proof source
         uses: actions/checkout@v4
         with:
-          ref: 8b58ed06c72d5c2501f7f0242c073159b252b9b2
+          ref: a14704f62ecdfda050ceb353c2e7cb522b1807fe
           path: source
           persist-credentials: false
           sparse-checkout: |
@@ -57,7 +57,7 @@ jobs:
           tar --zstd -xf "$compiler_root/lean.tar.zst" -C "$compiler_root"
           rm "$compiler_root/lean.tar.zst"
           echo "$compiler_root/lean-4.36.0-linux/bin" >> "$GITHUB_PATH"
-      - name: Authenticate and restore the combined v9 native checkpoint
+      - name: Authenticate and restore the combined v10 native checkpoint
         id: restore
         env:
           GH_TOKEN: ${{ github.token }}
