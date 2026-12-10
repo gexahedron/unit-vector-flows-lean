@@ -20,7 +20,7 @@ REPOSITORY = "gexahedron/unit-vector-flows-lean"
 PROOF_HEAD = "4e7b6fb2dd37ad18123200d8c87c4143ef2ed8a4"
 ABI_KEY = "46bc52e7df9951794fac271d46a5013a"
 PREFIX = "JainFirst.Unconditional.ContinuationEnergyConvergence."
-ROOTS = ['JainFirst.Unconditional.ContinuationEnergyConvergence.CoefficientCompact', 'JainFirst.Unconditional.ContinuationEnergyConvergence.CompactImage', 'JainFirst.Unconditional.ContinuationEnergyConvergence.Curvature', 'JainFirst.Unconditional.ContinuationEnergyConvergence.DensityComparison', 'JainFirst.Unconditional.ContinuationEnergyConvergence.EnergyComparison', 'JainFirst.Unconditional.ContinuationEnergyConvergence.EnergyQuadratic', 'JainFirst.Unconditional.ContinuationEnergyConvergence.Family', 'JainFirst.Unconditional.ContinuationEnergyConvergence.FamilyContract', 'JainFirst.Unconditional.ContinuationEnergyConvergence.FramedEnergyComparison', 'JainFirst.Unconditional.ContinuationEnergyConvergence.NeckLimit', 'JainFirst.Unconditional.ContinuationEnergyConvergence.Paper', 'JainFirst.Unconditional.ContinuationEnergyConvergence.Preglue', 'JainFirst.Unconditional.ContinuationEnergyConvergence.PreglueBound', 'JainFirst.Unconditional.ContinuationEnergyConvergence.PreglueEnergy', 'JainFirst.Unconditional.ContinuationEnergyConvergence.Readout', 'JainFirst.Unconditional.ContinuationEnergyConvergence.RetainedFamilies', 'JainFirst.Unconditional.ContinuationEnergyConvergence.SpliceIntegral', 'JainFirst.Unconditional.ContinuationEnergyConvergence.VelocityL2', 'JainFirst.Unconditional.ContinuationEnergyConvergence.WeightedL2']
+ROOTS = ['JainFirst.Unconditional.ContinuationEnergyConvergence.CoefficientCompact', 'JainFirst.Unconditional.ContinuationEnergyConvergence.CompactImage', 'JainFirst.Unconditional.ContinuationEnergyConvergence.Consumer', 'JainFirst.Unconditional.ContinuationEnergyConvergence.Curvature', 'JainFirst.Unconditional.ContinuationEnergyConvergence.DensityComparison', 'JainFirst.Unconditional.ContinuationEnergyConvergence.EnergyComparison', 'JainFirst.Unconditional.ContinuationEnergyConvergence.EnergyQuadratic', 'JainFirst.Unconditional.ContinuationEnergyConvergence.Family', 'JainFirst.Unconditional.ContinuationEnergyConvergence.FamilyContract', 'JainFirst.Unconditional.ContinuationEnergyConvergence.FramedEnergyComparison', 'JainFirst.Unconditional.ContinuationEnergyConvergence.NeckLimit', 'JainFirst.Unconditional.ContinuationEnergyConvergence.Paper', 'JainFirst.Unconditional.ContinuationEnergyConvergence.Preglue', 'JainFirst.Unconditional.ContinuationEnergyConvergence.PreglueBound', 'JainFirst.Unconditional.ContinuationEnergyConvergence.PreglueEnergy', 'JainFirst.Unconditional.ContinuationEnergyConvergence.Readout', 'JainFirst.Unconditional.ContinuationEnergyConvergence.RetainedFamilies', 'JainFirst.Unconditional.ContinuationEnergyConvergence.SpliceIntegral', 'JainFirst.Unconditional.ContinuationEnergyConvergence.VelocityL2', 'JainFirst.Unconditional.ContinuationEnergyConvergence.WeightedL2']
 AUDITS = [PREFIX + "Audit"]
 CONTRIBUTION = "ci/lean/contributions/continuation-energy-convergence-20261209-5b52.json"
 HELPER = "tools/lean/continuation_energy_convergence_evidence_5b52.py"
@@ -30,6 +30,7 @@ DONOR_RECEIPT = "energy-convergence-5b52-donor.json"
 # Publication requires independent review of these controls; these hashes do not
 # establish mathematical acceptance. PROOF_HEAD is the durable original ancestry anchor.
 PINNED = {
+    "JainFirst/Unconditional/ContinuationEnergyConvergence/Consumer.lean": "fb38e75a773b46d44005d2947e2f2ecbe6c7503adfecbbf8e719e5773768af84",
     "JainFirst/Unconditional/ContinuationEnergyConvergence/CoefficientCompact.lean": "1a2af52a1d93fd88c3ff52b76faddd87de2cff77062b29fcd77e0263c397991c",
     "JainFirst/Unconditional/ContinuationEnergyConvergence/CompactImage.lean": "75ae686b2d41989a89625621a33156192330c27bc72451cd7b0a82798b660ff0",
     "JainFirst/Unconditional/ContinuationEnergyConvergence/Curvature.lean": "14fd674e48fa3af098350cf2f7f707005b4a10c19da2208bc5c9b992324e48d6",
@@ -49,8 +50,8 @@ PINNED = {
     "JainFirst/Unconditional/ContinuationEnergyConvergence/SpliceIntegral.lean": "0f1b07d3c942cd532907e07849ae0ed4dee4d717e1ef727d867f773a58fa1588",
     "JainFirst/Unconditional/ContinuationEnergyConvergence/VelocityL2.lean": "8bfeb8b2afaf4e9698d9fe275c0296023277068ed3834499fd06b1890a44b42d",
     "JainFirst/Unconditional/ContinuationEnergyConvergence/WeightedL2.lean": "29f3a7e1a3316ee5487d2d08d7472e6dc121842423526655071299ef72c9e0b3",
-    "JainFirst/Unconditional/ContinuationEnergyConvergence/Audit.lean": "c97d1c43bc2a8d69f9f8161f23932f3d9366567a19d16e670e1d5eb2912b397c",
-    "ci/lean/contributions/continuation-energy-convergence-20261209-5b52.json": "72e8575dbced0a77b2d500ccb5c217c0f71ffc3eb8391bf3ee6c5d8b3b07cb5d",
+    "JainFirst/Unconditional/ContinuationEnergyConvergence/Audit.lean": "e6d90b2d814e47a36aa17e8dfb28881d192eadbe59115e2687d9915be77c512b",
+    "ci/lean/contributions/continuation-energy-convergence-20261209-5b52.json": "38e8360b20b5f46508ca77056d80cf641b78bd0e43409f5130a8950bbc0f05d0",
     "lean-toolchain": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a",
     "lakefile.toml": "112ee4e83d9cdc8449ab3b20da586d1cb88d2836e49e399a5b8eb448a65ed19d",
     "lake-manifest.json": "540f08fed61b6db85a958104186d3ca2b97060c3ce2d23cad248225e81e60c10",

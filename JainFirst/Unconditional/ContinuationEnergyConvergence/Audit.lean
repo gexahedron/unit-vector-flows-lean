@@ -2,6 +2,7 @@ module
 
 public import JainFirst.Unconditional.ContinuationEnergyConvergence.CoefficientCompact
 public import JainFirst.Unconditional.ContinuationEnergyConvergence.CompactImage
+public import JainFirst.Unconditional.ContinuationEnergyConvergence.Consumer
 public import JainFirst.Unconditional.ContinuationEnergyConvergence.Curvature
 public import JainFirst.Unconditional.ContinuationEnergyConvergence.DensityComparison
 public import JainFirst.Unconditional.ContinuationEnergyConvergence.EnergyComparison
@@ -21,6 +22,7 @@ public import JainFirst.Unconditional.ContinuationEnergyConvergence.VelocityL2
 public import JainFirst.Unconditional.ContinuationEnergyConvergence.WeightedL2
 import all JainFirst.Unconditional.ContinuationEnergyConvergence.CoefficientCompact
 import all JainFirst.Unconditional.ContinuationEnergyConvergence.CompactImage
+import all JainFirst.Unconditional.ContinuationEnergyConvergence.Consumer
 import all JainFirst.Unconditional.ContinuationEnergyConvergence.Curvature
 import all JainFirst.Unconditional.ContinuationEnergyConvergence.DensityComparison
 import all JainFirst.Unconditional.ContinuationEnergyConvergence.EnergyComparison
@@ -54,6 +56,7 @@ run_cmd do
   let owners : Array Name := #[
     `JainFirst.Unconditional.ContinuationEnergyConvergence.CoefficientCompact,
     `JainFirst.Unconditional.ContinuationEnergyConvergence.CompactImage,
+    `JainFirst.Unconditional.ContinuationEnergyConvergence.Consumer,
     `JainFirst.Unconditional.ContinuationEnergyConvergence.Curvature,
     `JainFirst.Unconditional.ContinuationEnergyConvergence.DensityComparison,
     `JainFirst.Unconditional.ContinuationEnergyConvergence.EnergyComparison,
@@ -72,6 +75,16 @@ run_cmd do
     `JainFirst.Unconditional.ContinuationEnergyConvergence.VelocityL2,
     `JainFirst.Unconditional.ContinuationEnergyConvergence.WeightedL2]
   let required : Array (Name × Name × String) := #[
+    (`JainFirst.Unconditional.ContinuationEnergyConvergence.NegativeFamilyEnergyConvergenceFromEquation, `JainFirst.Unconditional.ContinuationEnergyConvergence.Consumer, "definition"),
+    (`JainFirst.Unconditional.ContinuationEnergyConvergence.negativeFamilyEnergyConvergence_from_equation, `JainFirst.Unconditional.ContinuationEnergyConvergence.Consumer, "theorem"),
+    (`JainFirst.Unconditional.ContinuationEnergyConvergence.PositiveFamilyEnergyConvergenceFromEquation, `JainFirst.Unconditional.ContinuationEnergyConvergence.Consumer, "definition"),
+    (`JainFirst.Unconditional.ContinuationEnergyConvergence.positiveFamilyEnergyConvergence_from_equation, `JainFirst.Unconditional.ContinuationEnergyConvergence.Consumer, "theorem"),
+    (`JainFirst.Unconditional.ContinuationEnergyConvergence.CompactEnergyConvergenceFromEquation, `JainFirst.Unconditional.ContinuationEnergyConvergence.Consumer, "definition"),
+    (`JainFirst.Unconditional.ContinuationEnergyConvergence.compactEnergyConvergence_from_equation, `JainFirst.Unconditional.ContinuationEnergyConvergence.Consumer, "theorem"),
+    (`JainFirst.Unconditional.ContinuationEnergyConvergence.MovingEnergyConvergenceFromEquation, `JainFirst.Unconditional.ContinuationEnergyConvergence.Consumer, "definition"),
+    (`JainFirst.Unconditional.ContinuationEnergyConvergence.movingEnergyConvergence_from_equation, `JainFirst.Unconditional.ContinuationEnergyConvergence.Consumer, "theorem"),
+    (`JainFirst.Unconditional.ContinuationEnergyConvergence.PaperEnergyConvergenceFromEquation, `JainFirst.Unconditional.ContinuationEnergyConvergence.Consumer, "definition"),
+    (`JainFirst.Unconditional.ContinuationEnergyConvergence.paperEnergyConvergence_from_equation, `JainFirst.Unconditional.ContinuationEnergyConvergence.Consumer, "theorem"),
     (`JainFirst.Unconditional.ContinuationEnergyConvergence.ambientTameBilinear_eq_boundedLength, `JainFirst.Unconditional.ContinuationEnergyConvergence.CoefficientCompact, "theorem"),
     (`JainFirst.Unconditional.ContinuationEnergyConvergence.exists_ambientTameBilinear_controls, `JainFirst.Unconditional.ContinuationEnergyConvergence.CoefficientCompact, "theorem"),
     (`JainFirst.Unconditional.ContinuationEnergyConvergence.aestronglyMeasurable_ambientTameBilinear, `JainFirst.Unconditional.ContinuationEnergyConvergence.CoefficientCompact, "theorem"),
@@ -153,9 +166,14 @@ run_cmd do
     (`JainFirst.Unconditional.ContinuationEnergyConvergence.exists_unweightedStripJet_lpNorm_le, `JainFirst.Unconditional.ContinuationEnergyConvergence.WeightedL2, "theorem"),
     (`JainFirst.Unconditional.ContinuationEnergyConvergence.tendsto_unweightedStripJet_lpNorm_zero, `JainFirst.Unconditional.ContinuationEnergyConvergence.WeightedL2, "theorem"),
     (`JainFirst.Unconditional.ContinuationEnergyConvergence.tendsto_unweightedStripJet_sq_zero, `JainFirst.Unconditional.ContinuationEnergyConvergence.WeightedL2, "theorem")]
-  unless owners.size == 19 && required.size == 81 do
+  unless owners.size == 20 && required.size == 91 do
     throwError "Continuation energy-convergence implementation/public-head inventory changed"
   let contractDefinitions : Array Name := #[
+    `JainFirst.Unconditional.ContinuationEnergyConvergence.NegativeFamilyEnergyConvergenceFromEquation,
+    `JainFirst.Unconditional.ContinuationEnergyConvergence.PositiveFamilyEnergyConvergenceFromEquation,
+    `JainFirst.Unconditional.ContinuationEnergyConvergence.CompactEnergyConvergenceFromEquation,
+    `JainFirst.Unconditional.ContinuationEnergyConvergence.MovingEnergyConvergenceFromEquation,
+    `JainFirst.Unconditional.ContinuationEnergyConvergence.PaperEnergyConvergenceFromEquation,
     `JainFirst.Unconditional.ContinuationEnergyConvergence.fixedReadoutImage,
     `JainFirst.Unconditional.ContinuationEnergyConvergence.tameDensity,
     `JainFirst.Unconditional.ContinuationEnergyConvergence.twoFormBilinear,

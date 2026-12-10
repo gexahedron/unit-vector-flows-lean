@@ -136,3 +136,23 @@ with exact hashes and independent source/API review recorded in
 new compiler run. The action stays Open, and the full paper theorem remains
 unaccepted. Earlier statements that no hosted diagnostics were available are
 historical checkpoints, superseded by this result.
+
+## Same-state application consumer
+
+A further source-reviewed `Consumer.lean` applies the existing energy theorem to
+the arbitrary supplied retained family, constructing the smooth-recovery and
+finite-energy proof witnesses from the original regional zeros. Only the literal
+same-state physical continuation equation remains as an additional recovery input.
+The original coherent family, its states, threshold, full region, weight, phase,
+frames and complete endpoints are retained.
+
+The contribution now has **20 implementation roots plus Audit**, **91 required
+public heads**, and **18 complete definition-body dumps**. Every old implementation
+statement is unchanged by this adapter. See `same-state-consumer-review.md` for the
+exact source identities, all-nine branch review, and remaining conditional boundary.
+The new adapter and expanded inventory still require compiler/audit acceptance.
+The blueprint and its original five arrows are unchanged at this checkpoint.
+
+The authenticated earlier-revision run `48432758834` is preserved in
+`hosted-864/` as failed diagnostic evidence. Its source predates the six-root
+repair at `cb8cd8c8`; it is not a check of that repaired candidate.
