@@ -119,6 +119,18 @@ def unchanged_except(before, after, allowed):
             == {k: v for k, v in after.items() if k not in allowed},
             "Unexpected JSON leaf changed")
 
+def checked_publication_inputs(repo, source, inputs):
+    workflow = ".github/workflows/relative-chart-cover-publication-b80f.yml"
+    require(isinstance(inputs, list) and inputs and len(inputs) == len(set(inputs))
+            and workflow in inputs and all(isinstance(p, str) and (p == workflow
+                or p.startswith("docs/validation/relative-homotopy-chart-cover-b80f/publication/")
+                or p.startswith("blueprint/evidence/relative-homotopy-chart-cover-b80f/")) for p in inputs),
+            "Publication input path pins are incomplete or foreign")
+    require(set(git(repo, "diff", "--no-renames", "--name-only", source, "HEAD").splitlines()) == set(inputs),
+            "Complete publication ancestry diff differs from exact owned input paths")
+    for path in inputs:
+        require(safe(repo, path).is_file(), "Publication input is absent or unsafe")
+
 def prepare(repo, pins_path):
     pin_raw, pins = read_json(pins_path)
     require(pins.get("schema") == "b80f-chart-cover-publication-pins/v1"
@@ -152,6 +164,7 @@ def prepare(repo, pins_path):
     subprocess.run(["git", "merge-base", "--is-ancestor", source, "HEAD"], cwd=repo, check=True)
     require(not git(repo, "diff", "--name-only", source, "HEAD", "--", *CRITICAL),
             "Publication checkout changed accepted Lean/controllers/configuration")
+    checked_publication_inputs(repo, source, pins["publicationInputPaths"])
     for path, h in a["acceptedSourceMap"].items():
         require(digest(safe(repo, path).read_bytes()) == h, "Accepted owned source differs")
 

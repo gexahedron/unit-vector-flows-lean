@@ -10,9 +10,9 @@
   "branch": "codex/relative-homotopy-chart-cover-publish-b80f",
   "files": {
     "publication/publish.py": {
-      "git_blob": "cfa07a1e0d64d71e287f1151522d9d0abfb57b48",
-      "sha256": "62b47f72215b02f78f6334de79d90a0d7b5406d6f97eb7d6dc39e81022dc192b",
-      "bytes": 20253
+      "git_blob": "f55804bf8958e6a1935a5c6b7e83a86e8363d1a3",
+      "sha256": "cfa04e07d085443afbafb15f7cc6d065a659d80722c038ff4ec64ee7d9b7aeec",
+      "bytes": 21210
     },
     "publication/publication-workflow.inactive.yml": {
       "git_blob": "7834fa82ed148819cc096615d2e713672f60fb0b",
@@ -20,12 +20,17 @@
       "bytes": 1370
     },
     "publication/pins.disabled.json": {
-      "git_blob": "f5f352aefb38d635708d0ec04ecb7460c24516b0",
-      "sha256": "6dec1bec0b6fdc046e32418c80fa3b2c35ccdb62674912b40da783acab19088f",
-      "bytes": 623
+      "git_blob": "c53c79fda453e8d2acbbe9b8acb9564e53ed1ff0",
+      "sha256": "3c45725602140af268a81c979091665d056e85156b425c3e23aa7b1bf089a769",
+      "bytes": 656
+    },
+    "publication/test-inactive-publisher.py": {
+      "git_blob": "ba5a7132c24c9af97b7e4c1a8f5b88c7da53bc55",
+      "sha256": "844361f6ab3372ad1db06835a40d5c7d29d7e362a972fc9ad9ad735ae9ba89de",
+      "bytes": 3702
     }
   },
-  "candidateInputGitBlob": "4bb457a63ac1cd91341c7713e1cad770a8bf8aa0",
+  "candidateInputGitBlob": "69cb2fe42ed55d483887c56d03f38e5edd9d733d",
   "activation": {
     "latestReviewedMain": "Must be exact live main and an ancestor of acceptedSourceCommit.",
     "source": "Exactly acceptedSourceCommit/tree and eleven owned hashes; publication descendants cannot modify JainFirst, tools/lean, ci/lean or locked configuration.",
@@ -42,12 +47,14 @@
     "fullAuditReceipt": "Pinned independently authored JSON accepted for the same source, publicHeads64/definitionBodies17/constructorTypes2, recursiveAxiomAuditAccepted and standard three axioms.",
     "independentMathematicalAcceptance": "Pinned independently authored decision=accepted/action/sourceCommit/freshRootCount11/originalContractAccepted=true/archiveSha256; cannot be manufactured from job color.",
     "originalEvidenceArchiveManifest": "Pinned JSON binds the archive_sha256 accepted by the independent mathematical record.",
-    "allowedTree": "Only current accepted source descendants plus reviewed owned publication inputs; do not overlay historical evidence-branch trees."
+    "allowedTree": "Only current accepted source descendants plus reviewed owned publication inputs; do not overlay historical evidence-branch trees.",
+    "completePreparationDiff": "git diff --no-renames --name-only from accepted source to genuine producer must equal explicit publicationInputPaths; each path is restricted to the single owned workflow or own publication/evidence prefixes and must exist as a safe regular file. Peer edits, deletion and renamed peer sources are rejected."
   },
   "tests": {
     "command": "python3 /tmp/b80f-publication-draft-test.py",
     "exit_code": 0,
-    "output": "{\n  \"syntax\": \"pass\",\n  \"guards\": [\n    {\n      \"case\": \"disabled pins\",\n      \"rejected\": true,\n      \"reason\": \"Publication is disabled\"\n    },\n    {\n      \"case\": \"draft node patch\",\n      \"rejected\": true,\n      \"reason\": \"Draft node patch cannot activate publication\"\n    },\n    {\n      \"case\": \"unset acceptance/source pins\",\n      \"rejected\": true,\n      \"reason\": \"Acceptance/source pins remain unset\"\n    },\n    {\n      \"case\": \"disabled preparation before missing final patch or Git\",\n      \"rejected\": true,\n      \"reason\": \"Publication is disabled\"\n    },\n    {\n      \"case\": \"duplicate JSON keys\",\n      \"rejected\": true,\n      \"reason\": \"Duplicate JSON key\"\n    },\n    {\n      \"case\": \"escaping repository path\",\n      \"rejected\": true,\n      \"reason\": \"Unsafe repository path\"\n    }\n  ],\n  \"scope\": \"Only inactive source guards; no Git, builder, Lean, metadata edits, status promotion or publication executed.\"\n}\n"
+    "output": "{\n  \"syntax\": \"pass\",\n  \"guards\": [\n    {\n      \"case\": \"disabled pins\",\n      \"rejected\": true,\n      \"reason\": \"Publication is disabled\"\n    },\n    {\n      \"case\": \"draft node patch\",\n      \"rejected\": true,\n      \"reason\": \"Draft node patch cannot activate publication\"\n    },\n    {\n      \"case\": \"unset acceptance/source pins\",\n      \"rejected\": true,\n      \"reason\": \"Acceptance/source pins remain unset\"\n    },\n    {\n      \"case\": \"disabled preparation before missing final patch or Git\",\n      \"rejected\": true,\n      \"reason\": \"Publication is disabled\"\n    },\n    {\n      \"case\": \"duplicate JSON keys\",\n      \"rejected\": true,\n      \"reason\": \"Duplicate JSON key\"\n    },\n    {\n      \"case\": \"escaping repository path\",\n      \"rejected\": true,\n      \"reason\": \"Unsafe repository path\"\n    },\n    {\n      \"case\": \"exact owned preparation paths\",\n      \"passed\": true\n    },\n    {\n      \"case\": \"peer preparation edit\",\n      \"rejected\": true,\n      \"reason\": \"Complete publication ancestry diff differs from exact owned input paths\"\n    },\n    {\n      \"case\": \"peer renamed into owned path\",\n      \"rejected\": true,\n      \"reason\": \"Complete publication ancestry diff differs from exact owned input paths\"\n    },\n    {\n      \"case\": \"rename diff exposes both original and destination paths\",\n      \"passed\": true,\n      \"paths\": [\n        \".github/workflows/relative-chart-cover-publication-b80f.yml\",\n        \"blueprint/peer-history.json\",\n        \"docs/validation/relative-homotopy-chart-cover-b80f/publication/publish.py\",\n        \"docs/validation/relative-homotopy-chart-cover-b80f/publication/renamed-peer.json\"\n      ]\n    }\n  ],\n  \"scope\": \"Inactive source guards and isolated synthetic Git history only; no real repository metadata, builder, Lean, network, branch publication or status promotion executed.\"\n}\n"
   },
-  "mutations": "No Lean, builder, metadata, branch, workflow installation or publication ran. Only draft small Git blobs created."
+  "mutations": "No Lean, builder, metadata, branch, workflow installation or publication ran. Only draft small Git blobs created.",
+  "supersedesPreparationRecord": "47c608121ff340c4069ce8a2a4db4210a21138bc"
 }
