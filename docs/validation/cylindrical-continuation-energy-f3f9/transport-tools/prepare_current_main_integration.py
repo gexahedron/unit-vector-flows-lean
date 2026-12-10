@@ -66,6 +66,16 @@ WORKFLOW = ".github/workflows/cylindrical-continuation-energy-f3f9.yml"
 WORKFLOW_BLOB = "df9fba516ede0815619d6964a679a703d9891c64"
 CONTRIBUTION = "ci/lean/contributions/cylindrical-continuation-energy-20261210-f3f9.json"
 CONTRIBUTION_BLOB = "19a18bc60a85051838994da0ff884510265cd89e"
+REVIEWED_NONDEPENDENCY_CHANGES = {
+ "JainFirst/Pairwise/NativeRelativeContinuationSectionMovingAttachment.lean":
+  ("ef80048bcd57012e9fc7eff55fb47b3eced98017", "ae95ac4149ed370a9b7e77589761ff67eb75a1ee"),
+ "JainFirst/Pairwise/NativeRelativeContinuationSectionMovingSelectedAttachment.lean":
+  ("8cd59791d9e0cbe9bf058570efe23cba828a235b", "8cacd7bfdd2845d6564cc0552735e85ae3fd0f54"),
+}
+CLOSURE_PIN = {"bytes":480209, "git_blob":"07f11dbcefef883b0ad1ead9b78e97e9594ebe3a",
+               "sha256":"4f0a409994222ffd9937648b8f3b8c461e721afde954f94239f1470c1bde5e4b",
+               "uncompressed_bytes":2760535,
+               "uncompressed_sha256":"e3dac707911bac4de78ae476152368192e503ba863e1f0b44adf15b1f5cbf08b"}
 PINS = {
  OWNER + "actual-full-contract-acceptance-a28.json": "f8be2ec08b659369070a6cd13d9d60d094c4291248753263b2e300927fdb6b57",
  OWNER + "actual-exported-contract-review-a28.json": "ffc3fda5a2038a22d594912b0846bbe161b30d76a36b444388461db5738efe92",
@@ -324,6 +334,48 @@ def compile_input(path):
 def fingerprint(index):
     raw = (json.dumps([[p, *index[p]] for p in sorted(index)], separators=(",", ":"), ensure_ascii=True) + "\n").encode()
     return hashlib.sha256(raw).hexdigest()
+
+
+def verify_reviewed_dependency_exclusions(api, accepted, current):
+    """Replay the pinned actual native-header closure, not a replacement Lean build.
+
+    Independent review binds its actual accepted compiler, all original source
+    blobs, and the immutable external-package no-project-import boundary checks.
+    Only the two exact reviewed old/new tuples can use this evidence.
+    """
+    packed = api.blob(CLOSURE_PIN["git_blob"], CLOSURE_PIN["sha256"], CLOSURE_PIN["bytes"])
+    with gzip.GzipFile(fileobj=io.BytesIO(packed)) as stream:
+        raw = stream.read(CLOSURE_PIN["uncompressed_bytes"]+1)
+    need(len(raw)==CLOSURE_PIN["uncompressed_bytes"] and
+         hashlib.sha256(raw).hexdigest()==CLOSURE_PIN["uncompressed_sha256"], "Native closure evidence bytes changed")
+    report = decode(raw)
+    need(report["schema"]=="cylindrical-energy-accepted-native-source-dependency-closure/v1" and
+         report["accepted_proof_source_commit"]==PROOF and report["complete"] is True and
+         report["pending_project_sources"]==0 and report["visited_project_sources"]==2977 and
+         report["changed_paths_reachable"]==[] and
+         report["compiler_sha256"]=="db7f559d05795e7af52e42bc966c90240a39dcb9712161c54c97afa546e20c00",
+         "Native closure evidence is incomplete or belongs to another source")
+    records = {row["path"]:row for row in report["records"]}
+    roots = {p for p in accepted if p.startswith(SOURCE)}
+    need(len(records)==len(report["records"])==2977 and set(report["roots"])==roots and len(roots)==8,
+         "Native closure root/record inventory mismatch")
+    need(not (set(records)&set(REVIEWED_NONDEPENDENCY_CHANGES)), "Reviewed exception is in the accepted dependency closure")
+    for path,row in records.items():
+        safe_path(path)
+        need(accepted.get(path)==("100644","blob",row["git_blob"]), "Native closure record differs from accepted Git source")
+        need(path.startswith(SOURCE) or current.get(path)==accepted[path], "A real accepted dependency changed")
+        need(isinstance(row["project_imports"],list) and set(row["project_imports"])<=records.keys(), "Native closure has an unchecked project edge")
+    reached, pending = set(), list(roots)
+    while pending:
+        path = pending.pop()
+        if path in reached:
+            continue
+        reached.add(path); pending.extend(records[path]["project_imports"])
+    need(reached==records.keys(), "Native closure contains unreachable or omitted records")
+    return {"evidence":CLOSURE_PIN,"accepted_project_dependency_sources":len(records),
+            "all_accepted_project_dependency_sources_preserved":True,
+            "reviewed_changed_paths_outside_closure":sorted(REVIEWED_NONDEPENDENCY_CHANGES),
+            "lean_elaboration_or_build_performed_by_this_job":False}
 
 
 class Materializer:
@@ -628,7 +680,19 @@ def main():
         run(GIT+["fetch","--depth=1","--filter=blob:none","--no-tags","origin",PROOF],tree,timeout=300,limit=1048576)
         accepted,accepted_root = git_index(tree,PROOF)
         preserved = {p:v for p,v in accepted.items() if compile_input(p)}
-        need(preserved and all(current.get(p)==v for p,v in preserved.items()), "A pre-existing accepted compiler input changed or disappeared")
+        changed_inputs = [{"path":p,"accepted":list(v),"current":list(current[p]) if p in current else None}
+                          for p,v in sorted(preserved.items()) if current.get(p)!=v]
+        print("ENERGY_CURRENT_MAIN_INPUT_SNAPSHOT_JSON "+json.dumps({"main_commit":main_sha,
+              "main_tree":current_root,"accepted_proof_source_commit":PROOF,"accepted_tree":accepted_root,
+              "old_compile_input_paths_checked":len(preserved),"changed_old_inputs":changed_inputs},
+              separators=(",",":")),flush=True)
+        need(bool(preserved), "Accepted compiler-input inventory is empty")
+        for row in changed_inputs:
+            pair = REVIEWED_NONDEPENDENCY_CHANGES.get(row["path"])
+            need(pair is not None and row["accepted"]==["100644","blob",pair[0]] and
+                 row["current"]==["100644","blob",pair[1]],
+                 "An unreviewed pre-existing compiler input changed or disappeared: "+row["path"])
+        closure_review = verify_reviewed_dependency_exclusions(api,accepted,current) if changed_inputs else None
         owned = {p[len(SOURCE):]:v for p,v in accepted.items() if p.startswith(SOURCE)}
         need(tree_hash(owned)[0]==SOURCE_TREE and len(owned)==8, "Accepted owned source tree changed")
         current_owned = {p[len(SOURCE):]:v for p,v in current.items() if p.startswith(SOURCE)}
@@ -699,14 +763,17 @@ def main():
         review_path = NEW+"input-preservation.json"
         source_report = {
           "schema":"cylindrical-energy-current-main-input-preservation/v1",
-          "status":"accepted-a28-inputs-preserved-current-metadata-prepared",
+          "status":"accepted-a28-dependencies-preserved-current-metadata-prepared",
           "integration_main_commit":main_sha,"accepted_proof_source_commit":PROOF,
           "integration_main_root":current_root,"accepted_proof_root":accepted_root,
           "clone_started_utc":clone_start,"clone_log":ident(clone_log),"seed":seed_identity,
           "complete_current_inventory_sha256":fingerprint(current),
           "complete_accepted_inventory_sha256":fingerprint(accepted),
-          "preserved_compile_inputs":len(preserved),"preserved_compile_input_inventory_sha256":fingerprint(preserved),
-          "compile_input_policy":"Every old non-owned .lean file, root Lean/lake inputs, lean-toolchain, lake-manifest.json and existing tools/lean files must retain exact Git mode/type/blob. Additions are allowed. Existing workflows are preserved but are never executed by this job.",
+          "old_compile_input_paths_checked":len(preserved),
+          "byte_preserved_compile_inputs":len(preserved)-len(changed_inputs),
+          "checked_compile_input_inventory_sha256":fingerprint(preserved),
+          "reviewed_non_dependency_changes":changed_inputs,"accepted_dependency_closure_review":closure_review,
+          "compile_input_policy":"Every old non-owned .lean file, root Lean/lake input and existing tools/lean file retains exact Git mode/type/blob except the two fixed independently reviewed old/new tuples outside the actual accepted dependency closure. Every actual dependency is unchanged. Additions are allowed; existing workflows are preserved but never executed.",
           "new_compile_input_paths":[p for p in sorted(current) if compile_input(p) and p not in accepted],
           "hydrated_inputs":len(material.records),"hydrated_bytes":material.bytes,
           "hydrated_input_inventory_sha256":hashlib.sha256(serialized(material.records)).hexdigest(),
@@ -749,9 +816,15 @@ def main():
         rp = plan["readme"]; paragraph = rp["paragraph_exact"]; anchor = rp["accepted_following_paragraph_exact"]
         need(len(paragraph.encode())==913 and hashlib.sha256(paragraph.encode()).hexdigest()==rp["paragraph_sha256"], "Accepted README paragraph changed")
         need(original_readme.count(anchor)==1 and paragraph not in original_readme, "README insertion anchor conflicts")
-        old_head = f"{len(nodes0)} actions and {source_report['active_edges']} arrows: {counts0['proved']} Formalized, {counts0['open']} Open and {counts0['conditional']} Conditional"
-        new_head = f"{len(nodes0)} actions and {source_report['active_edges']} arrows: {counts['proved']} Formalized, {counts['open']} Open and {counts['conditional']} Conditional"
-        need(original_readme.count(old_head)==1, "Current README count headline conflicts")
+        headline_prefix = f"The active blueprint has **{len(nodes0)} actions and {source_report['active_edges']} arrows: "
+        headline_pattern = re.escape(headline_prefix)+r"([0-9]+) Formalized, ([0-9]+) Open and ([0-9]+) Conditional\*\*"
+        headlines = list(re.finditer(headline_pattern,original_readme))
+        need(len(headlines)==1, "Current README active count headline is missing or ambiguous")
+        headline = headlines[0]
+        observed_headline_counts = dict(zip(("proved","open","conditional"),map(int,headline.groups())))
+        need(sum(observed_headline_counts.values())==len(nodes0), "Current README active counts do not sum to the exact current graph")
+        old_head = headline.group()
+        new_head = headline_prefix+f"{counts['proved']} Formalized, {counts['open']} Open and {counts['conditional']} Conditional**"
         new_readme = original_readme.replace(old_head,new_head,1).replace(anchor,paragraph+"\n\n"+anchor,1)
         write(tree,"README.md",new_readme.encode())
         shared_records = [{"path":p,**file_ident(tree/p)} for p in [*SHARED,*PAPER]]
@@ -766,6 +839,10 @@ def main():
           "open_build":ident(reports["normal-open-build.json"]),"promoted_build":ident(reports["normal-promoted-build.json"]),
           "original_contract_review":packet["originalContractReview"],"actual_verification":packet["verification"],
           "manuscript_scalar_changes":20,"readme_scope":"One computed count headline and the exact accepted 913-byte paragraph; all other prose retained.",
+          "readme_observed_active_headline":old_head,"readme_observed_active_counts":observed_headline_counts,
+          "readme_current_metadata_counts":counts0,"readme_promoted_metadata_counts":counts,
+          "readme_stale_status_counts_corrected":observed_headline_counts!=counts0,
+          "readme_correction_scope":"Only the unique active headline for the exact current node/arrow counts; observed status counts must sum to that graph. Historical summaries and every other peer paragraph are preserved.",
           "fresh_whole_project_or_owned_lean_build_claimed":False,
           "remaining_boundary":"Only the original energy action is promoted. All other fixed-index, regularity, compactification, gluing and Jain theorem obligations retain their current scope."})
         reports["shared-output-manifest.json"] = serialized({"schema":"cylindrical-energy-current-main-shared-output/v1",
@@ -827,7 +904,7 @@ def main():
           "before_counts":counts0,"after_counts":counts,"active_nodes":len(nodes0),"active_edges":source_report["active_edges"],
           "shared_outputs":shared_records,"owner_reports":report_records,
           "complete_candidate_inventory_sha256":fingerprint(expected_root),"git_object_writes":dict(api.writes),
-          "executed_validations":["complete accepted compile-input preservation","immutable source/evidence/seed byte checks",
+          "executed_validations":["complete old compiler-input comparison with only the two pinned independently reviewed nondependency exceptions","immutable source/evidence/seed byte checks",
              "exact original target and five proved prerequisites","original manuscript and twenty scalar patch",
              "pinned normal Open build","unchanged pinned promoter","pinned normal promoted build",
              "complete peer metadata/order/arrow preservation","frozen geometry byte preservation",
