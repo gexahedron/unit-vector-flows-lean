@@ -87,6 +87,8 @@ EXTERNAL = Path('/workspace/scratch/c70ead4e90cf/lean-build/area-certificate-met
 EXTERNAL_SHA = 'de2a5497c5225def49e8577e556c801da2a416b132b1e8dca693bcd79e145f3a'
 COMPILER_SHA = 'db7f559d05795e7af52e42bc966c90240a39dcb9712161c54c97afa546e20c00'
 RUNTIME_AUTH = Path('/workspace/scratch/c70ead4e90cf/lean-build/runtime-authentication.json')
+RUNTIME_AUTH_SHA = '0110afd45f743f85e7e5bb1a5ad52406524157d9e74766efc054ec3c56a8b31d'
+PRODUCER_MANIFEST_SHA = '9039886e9de6ee88bcc85a40200ea0170920caa40da14abb5064c9850f57491b'
 SUFFIXES = ('.olean', '.olean.private', '.olean.server', '.ilean', '.ir', '.ir.sig')
 PREFIX = {'Mathlib':'mathlib','TauCeti':'TauCeti','Aesop':'aesop','Batteries':'batteries',
           'Qq':'Qq','Plausible':'plausible','LeanSearchClient':'LeanSearchClient',
@@ -172,6 +174,8 @@ def link(relative, actual):
         dst.symlink_to(actual)
 
 def verify_runtime():
+    if sha(RUNTIME_AUTH) != RUNTIME_AUTH_SHA:
+        raise ValueError('Pinned official runtime inventory changed')
     original = json.loads(RUNTIME_AUTH.read_bytes())
     assert original['status']=='passed' and not original['errors']
     assert original['compiler_sha256']==COMPILER_SHA
@@ -211,6 +215,8 @@ def prepare(roots):
     assert sha(LEAN) == COMPILER_SHA
     runtime_report=verify_runtime()
     assert sha(EXTERNAL) == EXTERNAL_SHA
+    if sha(PRODUCER/'evidence/manifest.json') != PRODUCER_MANIFEST_SHA:
+        raise ValueError('Pinned producer manifest changed')
     archive = json.loads((PRODUCER/'evidence/manifest.json').read_bytes())
     needed_metadata = ['control/source-graph.json','control/provenance.json',
                        'control/native-hydration.json','run/strict-inherited.json']
@@ -228,9 +234,11 @@ def prepare(roots):
         assert sha(REPO/f) == h, f
     locked = json.loads((REPO/'lake-manifest.json').read_bytes())['packages']
     for package in locked:
-        head = subprocess.check_output(['git','rev-parse','HEAD'],cwd=PACKAGES/package['name'],text=True).strip()
+        head = subprocess.check_output(['git','rev-parse','HEAD'],cwd=PACKAGES/package['name'],text=True,
+            env={**os.environ,'GIT_OPTIONAL_LOCKS':'0'}).strip()
         assert head == package['rev'], package['name']
-        dirty = subprocess.check_output(['git','status','--porcelain','-uno'],cwd=PACKAGES/package['name'],text=True)
+        dirty = subprocess.check_output(['git','status','--porcelain','-uno'],cwd=PACKAGES/package['name'],text=True,
+            env={**os.environ,'GIT_OPTIONAL_LOCKS':'0'})
         assert not dirty, package['name']
     g = graph(roots)
     recorded = {p.split('/strict/',1)[1]:v['sha256'] for p,v in borrowed['borrowed'].items()}
@@ -327,6 +335,18 @@ def prepare(roots):
                       'remaining_project':len(project)-len(candidates),'namespace':str(NS)},indent=2),flush=True)
     return 0
 
+def diagnostic_recipe_matches(module, row):
+    """Bind a receipt to this exact module, six outputs and compiler recipe."""
+    stem = NS / module.replace('.', '/')
+    command = row.get('command', [])
+    if len(command) != 9 or not re.fullmatch(r'-M[1-9][0-9]*', command[3]):
+        return False
+    expected = [str(LEAN), '-DwarningAsError=true', '-j1', command[3],
+                '-o', str(stem) + '.olean', '-i', str(stem) + '.ilean', str(source(module))]
+    return (row.get('module') == module and command == expected
+            and set(row.get('outputs_sha256', {})) == {str(stem) + suffix for suffix in SUFFIXES})
+
+
 def compile_roots(roots, memory, keep_going=False):
     qualification = json.loads((BUILD/'qualification.json').read_bytes())
     assert not qualification['external_missing']
@@ -374,7 +394,8 @@ def compile_roots(roots, memory, keep_going=False):
         src = source(m)
         if recpath.is_file():
             old = json.loads(recpath.read_bytes())
-            if (old.get('status')=='passed' and old.get('exit_code')==0
+            if (diagnostic_recipe_matches(m,old)
+                and old.get('status')=='passed' and old.get('exit_code')==0
                 and old.get('inputs_stable') is True
                 and old.get('compiler_sha256')==COMPILER_SHA
                 and '-DwarningAsError=true' in old.get('command',[])
@@ -422,6 +443,7 @@ def compile_roots(roots, memory, keep_going=False):
         command=[str(LEAN),'-DwarningAsError=true','-j1',f'-M{effective_memory}',
                  '-o',str(stem)+'.olean','-i',str(stem)+'.ilean',str(src)]
         before=sha(src)
+        driver_before=sha(Path(__file__).resolve())
         write(BUILD/'active.json',{'module':m,'command':command,'started_unix':started,'log':str(log)})
         print('COMPILE '+m,flush=True)
         # Keep one shared compiler slot across all cooperating checkouts.
@@ -430,12 +452,15 @@ def compile_roots(roots, memory, keep_going=False):
             with log.open('w') as stream:
                 proc=subprocess.run(command,cwd=REPO,env=env,stdout=stream,stderr=subprocess.STDOUT,
                                     pass_fds=(slot.fileno(),))
-        stable=sha(src)==before and all(sha(p)==h for p,h in inputs.items())
+        driver_after=sha(Path(__file__).resolve())
+        stable=(sha(src)==before and all(sha(p)==h for p,h in inputs.items())
+                and driver_before==driver_after)
         outputs={str(Path(str(stem)+s)):sha(Path(str(stem)+s)) for s in SUFFIXES if Path(str(stem)+s).is_file()}
         success=proc.returncode==0 and stable and len(outputs)==6
         receipt={'module':m,'status':'passed' if success else 'failed','exit_code':proc.returncode,
                  'source_commit':subprocess.check_output(['git','rev-parse','HEAD'],cwd=REPO,text=True).strip(),
                  'source_sha256':before,'compiler_sha256':COMPILER_SHA,'command':command,
+                 'driver_sha256_before':driver_before,'driver_sha256_after':driver_after,
                  'imports_sha256':inputs,'outputs_sha256':outputs,'inputs_stable':stable,
                  'started_unix':started,'elapsed_seconds':time.time()-started,
                  'child_peak_rss_kib':resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss,

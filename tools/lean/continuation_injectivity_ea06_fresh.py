@@ -43,6 +43,8 @@ def main() -> int:
     with (q.BUILD / 'compile.lock').open('a') as lock:
         fcntl.flock(lock, fcntl.LOCK_EX)
         q.load_measured_hashes()
+        runtime_before = q.verify_runtime()
+        runtime_before_sha256 = q.sha(q.BUILD / 'runtime-qualification.json')
         qualification_path = q.BUILD / 'qualification.json'
         qualification = json.loads(qualification_path.read_bytes())
         if qualification['external_missing']:
@@ -51,6 +53,7 @@ def main() -> int:
             raise ValueError('Compiler identity mismatch')
         graph = q.graph(sorted(owned))
         diagnostic_dependencies = {}
+        dependency_artifacts_before = {}
         for module in graph:
             if module in owned:
                 continue
@@ -59,13 +62,16 @@ def main() -> int:
                 if q.sha(q.source(module)) != item['source_sha256']:
                     raise ValueError('Qualified dependency source changed: ' + module)
                 for suffix, artifact in item['outputs'].items():
-                    if q.sha(q.NS / (module.replace('.', '/') + suffix)) != artifact['sha256']:
+                    path = q.NS / (module.replace('.', '/') + suffix)
+                    dependency_artifacts_before[str(path)] = artifact['sha256']
+                    if q.sha(path) != artifact['sha256']:
                         raise ValueError('Qualified dependency artifact changed: ' + module + suffix)
             else:
                 receipt_path = q.BUILD / 'receipts' / (module + '.json')
                 item = json.loads(receipt_path.read_bytes())
                 log = q.BUILD / 'logs' / (module + '.log')
-                if not (item['status'] == 'passed' and item['exit_code'] == 0
+                if not (q.diagnostic_recipe_matches(module, item)
+                        and item['status'] == 'passed' and item['exit_code'] == 0
                         and item['inputs_stable'] is True
                         and item['compiler_sha256'] == q.COMPILER_SHA
                         and q.sha(q.source(module)) == item['source_sha256']
@@ -76,6 +82,8 @@ def main() -> int:
                         and all(q.sha(p) == h for p, h in item['outputs_sha256'].items())
                         and len(item['outputs_sha256']) == len(q.SUFFIXES)):
                     raise ValueError('Unqualified diagnostic prerequisite: ' + module)
+                dependency_artifacts_before.update(item['imports_sha256'])
+                dependency_artifacts_before.update(item['outputs_sha256'])
                 diagnostic_dependencies[module] = {
                     'receipt': str(receipt_path), 'sha256': q.sha(receipt_path)}
         sources_before = {m: q.sha(q.source(m)) for m in graph}
@@ -126,6 +134,8 @@ def main() -> int:
             'acceptance': 'compiler evidence only; independent contract and exhaustive axiom review required',
             'source_commit': subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=q.REPO, text=True).strip(),
             'compiler_sha256': q.COMPILER_SHA, 'qualification_sha256': q.sha(qualification_path),
+            'runtime_qualification_sha256_before': runtime_before_sha256,
+            'dependency_artifacts_sha256_before': dependency_artifacts_before,
             'configuration_sha256_before': configs_before,
             'transitive_source_sha256_before': sources_before,
             'helpers_sha256_before': helpers_before,
@@ -143,17 +153,24 @@ def main() -> int:
             with (run / 'driver.log').open('w') as stream:
                 code = subprocess.run(command, cwd=q.REPO, env=env, stdout=stream,
                                       stderr=subprocess.STDOUT).returncode
+        runtime_after = q.verify_runtime()
+        runtime_after_sha256 = q.sha(q.BUILD / 'runtime-qualification.json')
+        dependency_artifacts_after = {p: q.sha(p) for p in dependency_artifacts_before}
         sources_after = {m: q.sha(q.source(m)) for m in sources_before}
         configs_after = {p: q.sha(q.REPO / p) for p in configs_before}
         helpers_after = {str(p): q.sha(p) for p in helpers}
-        stable = (sources_after == sources_before and configs_after == configs_before
+        stable = (runtime_after == runtime_before and runtime_after_sha256 == runtime_before_sha256
+                  and dependency_artifacts_after == dependency_artifacts_before
+                  and sources_after == sources_before and configs_after == configs_before
                   and helpers_after == helpers_before and q.sha(q.LEAN) == q.COMPILER_SHA
                   and q.sha(spec) == record['contribution_sha256']
                   and q.sha(qualification_path) == record['qualification_sha256'])
         record.update(status='finished', exit_code=code, finished_unix=time.time(),
                       transitive_source_sha256_after=sources_after,
                       configuration_sha256_after=configs_after,
-                      helpers_sha256_after=helpers_after, full_input_boundary_stable=stable)
+                      helpers_sha256_after=helpers_after, full_input_boundary_stable=stable,
+                      runtime_qualification_sha256_after=runtime_after_sha256,
+                      dependency_artifacts_sha256_after=dependency_artifacts_after)
         if not stable:
             code = 1
             record.update(exit_code=code, failure='Source/configuration/compiler/helper boundary changed')
