@@ -62,7 +62,13 @@ local instance referenceEndFeatureNormedSpace : NormedSpace ℝ Feature := by
 local instance referenceEndDerivativeNormedSpace : NormedSpace ℝ (Point →L[ℝ] Feature) := by
   let _ : SMulCommClass ℝ ℝ Feature := smulCommClass_self ℝ Feature
   exact ContinuousLinearMap.toNormedSpace
+-- Expose the same canonical scalar structures where finite-dimensional
+-- instances request Module directly, before inspecting NormedSpace.
+local instance referenceEndDerivativeModule : Module ℝ (Point →L[ℝ] Feature) :=
+  (referenceEndDerivativeNormedSpace (Index := Index)).toModule
 local instance referenceEndJetNormedSpace : NormedSpace ℝ Jet := Prod.normedSpace
+local instance referenceEndJetModule : Module ℝ Jet :=
+  (referenceEndJetNormedSpace (Index := Index)).toModule
 local instance referenceEndJetFinite : FiniteDimensional ℝ Jet := by
   let _ : FiniteDimensional ℝ (Point →L[ℝ] Feature) := ContinuousLinearMap.finiteDimensional
   exact Module.Finite.prod
@@ -206,8 +212,12 @@ theorem exactRelativeMovingOneEnd
   have hPlusTail (t : ℝ) (y : Target) :
       (Kplus.data bplus).hamiltonian ((s₀,t),y) = A.hamiltonian (t,y) := by
     cases out
-    · exact (Kplus.exact_positive bplus).hamiltonian s₀ (by dsimp [s₀]; linarith [abs_nonneg p₀.1]) t y
-    · exact (Kplus.exact_negative bplus).hamiltonian s₀ (by dsimp [s₀]; linarith [abs_nonneg p₀.1]) t y
+    · exact (Kplus.exact_positive bplus).hamiltonian s₀ (by
+        change (1 : ℝ) ≤ (|p₀.1| + 2) + 1
+        linarith [abs_nonneg p₀.1]) t y
+    · exact (Kplus.exact_negative bplus).hamiltonian s₀ (by
+        change -((|p₀.1| + 2) + 1) ≤ (0 : ℝ)
+        linarith [abs_nonneg p₀.1]) t y
   have hZeroTail (t : ℝ) (y : Target) :
       (Kplus.data bplus).hamiltonian ((s₀,t),y) = 0 := (hPlusTail t y).trans (hZero t y)
   have hEndJ (t : ℝ) (y : Target) :
@@ -251,10 +261,12 @@ theorem exactRelativeMovingOneEnd
       (hHamiltonian t (Ioo_subset_Icc_self ht)) x
   refine ⟨certificate.transferSymbols hJc ?_ ?_⟩
   · intro t ht
-    rw [hPrincipal,hBeta t ht]
+    change C.principal (β t, (0 : Fibre)) = _
+    rw [hBeta t ht,hPrincipal]
     exact (hSymbols t ht 0).1
   · intro t ht
-    rw [hZeroth,hBeta t ht]
+    change fderiv ℝ (fun x : Fibre ↦ C.zeroth (β t,x)) (0 : Fibre) = _
+    rw [hBeta t ht,hZeroth]
     exact congrArg (fun f : Fibre → Fibre ↦ fderiv ℝ f 0)
       (funext fun x ↦ (hSymbols t ht x).2)
 
