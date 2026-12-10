@@ -1,8 +1,8 @@
 # Current mathematical review: thirteen deductions
 
-Baseline: `61607d9d81dc6be81a988d753e797a2e6d5eaa59`, including PR247.
+Baseline: `21ca3137619885117cfc1190e93abbbeec0471dd`, including PR247 and PR195.
 PASS on current prerequisites and unchanged data. Counters
-(nodes/Proved/Open/Conditional/edges): 748/610/129/9/2022 -> 735/610/116/9/1894;
+(nodes/Proved/Open/Conditional/edges): 748/610/128/10/2019 -> 735/610/115/10/1892;
 31 changed consumers, 87 c* descendants, nine Phi consumers. Every survivor's
 closure is unchanged minus the thirteen retired IDs. Run the unchanged builder.
 
@@ -141,6 +141,65 @@ PR247 retired PR240's Conditional local-fullness application. Preserve its compl
 accepted record/hypotheses/evidence in the existing archive; recreate NO active
 conditional redirect or derived premise. Its lower-level native-chart APIs remain.
 
-Retain all 3166 source fingerprints and dependency pins. Relevant bytes match
-PR247 sourcebindings/PR240 acceptance. No new theorem acceptance, status promotion
-or fresh Lean compilation is claimed.
+Retain all 3192 current source fingerprints and dependency pins: all 3166 prior
+fingerprints are unchanged, and PR195 adds 21 Lean files and five acceptance
+receipts. Relevant bytes match the original accepted packets. No new theorem
+acceptance, status promotion or fresh Lean compilation is claimed.
+
+## PR195 compatibility addendum
+
+PASS at immutable main 21ca3137619885117cfc1190e93abbbeec0471dd.
+PR195 changes continuation-maps--breaking-energy-convergence from Open to
+Conditional and supplies an accepted application to the original correction
+states. The thirteen target records, statements, assumptions and complete
+ancestor sets remain unchanged from the PR247 baseline.
+
+The energy action retains these TWO LITERAL conditional hypotheses.
+
+Supplier: continuation-maps--breaking-coherent-corrections
+
+> One fixed original coherent continuation correction family C, with its common neck threshold N, positive decay rate and original exponential correction bound, and the same regional zeros x_{b,R} for every allowed breaking b and every R >= N. Retain C's selected problems, original positive weight delta, literal preglues, retained frames, complete coordinate regions, one-phase slice, boundary tracks and full chord paths. No family, inverse, state or threshold is reselected.
+
+Supplier: continuation-maps--breaking-physical-equation
+
+> For every original state x_{b,R} of that same C and every R >= N, its literal restored tube map satisfies the pointwise physical Floer equation of the original continuation datum K on the open strip, with the same Hamiltonian, almost-complex structure, weight, phase, frames, full endpoints and boundary tracks. Smooth recovery and finite energy of that same map are derived internally by the accepted original universal recovery theorems.
+
+These IDs and strings match accepted-d1fe/acceptance.json. Neither supplier is
+retired. No active conditionalOn entry references a retired ID, so no producer
+redirect is required.
+
+The accepted ContinuationEnergyConvergence.paperEnergyConvergence_from_equation
+is universal in the SAME supplied retained frames and original correction
+states, original positive packet weight, all nine paper constructors, both
+breaking signs and the entire real neck tail. Its existential recovery and
+integrability witnesses are proofs about that fixed literal map, not new maps
+or states.
+
+Apply it FIRST to the original C and its original N. Use the same family only
+at necks R >= N_* >= N. Thus c_b(t)=g_(b,N_*+t) and
+rho_b(r)=N_*+theta_b(r) merely evaluate the original family. The accepted
+tendsto_on_neck_tail_comp_sequence handles every cofinal old-time sequence
+without continuity of theta_b or rho_b. The threshold stored in C is not
+reselected.
+
+Physical-jet convergence and eventual class addition remain separate inputs.
+Removing the old class-area route from the ENERGY proof does not remove class,
+moving-track, boundary-weight or same-family premises from any deduction.
+The collar and weighted-boundary arguments evaluate the same original maps.
+
+Consumer.lean, Paper.lean, FamilyContract.lean and NeckLimit.lean match their
+accepted source SHA256 values. The verification packet matches
+1c13fe3ed3988c85d4cfc940c7b6dd72781ea99514d67a14580ef7ea4c906028;
+the independent original-contract review matches
+e097f1d1c4bee51de72e0ea1476036ad471329011635f09686ad50e70a4b5e11.
+That review also checks PR247 proper-ray compatibility.
+
+Independent replay gives 748/610/128/10/2019 -> 735/610/115/10/1892,
+31 consumer rewires and zero survivor-closure defects. Both energy suppliers
+remain in breaking-coverage and boundary-gluing prerequisite closures.
+Every energy record and conditional hypothesis remains unchanged. All four
+PR247 generic/raw actions remain Open.
+
+No fresh Lean compilation or new acceptance is claimed. PR195's separate
+Open-to-Conditional improvement does not reduce unfinished work and receives
+no part of the thirteen-retirement credit.

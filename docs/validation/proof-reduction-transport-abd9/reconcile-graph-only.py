@@ -11,7 +11,7 @@ import sys
 import tempfile
 
 PEER233 = "5248247e1a24878df4f141b0153b37a42d0ecb72"
-REVIEWED = "61607d9d81dc6be81a988d753e797a2e6d5eaa59"
+REVIEWED = "21ca3137619885117cfc1190e93abbbeec0471dd"
 BASE = REVIEWED
 OLD_BASE = "12c328d9fde7d002071c04dbacc8672493899ad8"
 SOURCE = "6ac564811bd5301d84e4b1e0ff70f1837b67c95c"
@@ -21,8 +21,8 @@ HERE = Path("blueprint/evidence/proof-reduction-abd9")
 HISTORY = "blueprint/atomic/history/v2-obligation-reduction-abd9-reconciled-before.json"
 REPORT = "blueprint/evidence/v2-obligation-reduction-abd9-reconciled-migration.json"
 KEY = "v2ObligationReductionAbd9Reconciled"
-REVIEWED_BEFORE = {"nodes": 748, "proved": 610, "open": 129, "conditional": 9, "edges": 2022}
-REVIEWED_AFTER = {"nodes": 735, "proved": 610, "open": 116, "conditional": 9, "edges": 1894}
+REVIEWED_BEFORE = {"nodes": 748, "proved": 610, "open": 128, "conditional": 10, "edges": 2019}
+REVIEWED_AFTER = {"nodes": 735, "proved": 610, "open": 115, "conditional": 10, "edges": 1892}
 RETIRED = {
     "collar-coverage--disc-class-addition",
     "collar-coverage--disc-collar",
@@ -199,7 +199,7 @@ for field in ("proofRoot", "target", "actionContractVersion", "statusPolicy", "s
     assert before_data["meta"].get(field) == reviewed_data["meta"].get(field), field
 audit_name = "blueprint/" + before_data["meta"]["sourceAudit"]
 reviewed_audit, before_audit = read(REVIEWED, audit_name), read(BASE, audit_name)
-assert len(reviewed_audit["sourceSha256"]) == 3166
+assert len(reviewed_audit["sourceSha256"]) == 3192
 tracked_modes = {entry.split("\t", 1)[1]: entry.split(" ", 1)[0]
                  for entry in git("ls-files", "-s", "-z").split("\0") if entry}
 reviewed_modes = {entry.split("\t", 1)[1]: entry.split(" ", 1)[0]
@@ -594,7 +594,10 @@ the canonical continuation operator, fixed-K weighted boundary cancellation and
 the boundary-germ class-addition assembly. PR238 and PR239's independent cuts and
 proofs remain intact. PR247's cofinal-collar route and all four new generic/raw
 Open actions remain active. Its archive preserves PR240's accepted local-fullness
-record and hypotheses. This contribution does not count the peer's retirements.
+record and hypotheses. PR195's Conditional energy-convergence result and both
+original supplier hypotheses remain exact. Its Open-to-Conditional change does
+not decrease unfinished work and receives no reduction credit here.
+This contribution does not count any peer's retirements.
 
 ## The thirteen deductions
 
@@ -795,7 +798,7 @@ for key in operator_consumers:
 audit_name = "blueprint/" + before_data["meta"]["sourceAudit"]
 old_audit, audit = read(BASE, audit_name), json.loads(Path(audit_name).read_text())
 assert audit["sourceSha256"] == old_audit["sourceSha256"]
-assert len(audit["sourceSha256"]) >= 3166
+assert len(audit["sourceSha256"]) >= 3192
 for key, value in old_audit.items():
     if key not in {"activeContracts", "activeNodeCount", "activeEdgeCount", "statusCounts"}:
         assert audit[key] == value
