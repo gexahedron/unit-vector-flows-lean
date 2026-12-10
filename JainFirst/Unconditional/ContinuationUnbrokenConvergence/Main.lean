@@ -114,12 +114,15 @@ theorem converges_of_matched_central_only
       w.map = C.central.strip.map ∧
       (∀ z ∈ closedStrip, stripMap w.map z = vc z) ∧
       Tendsto (fun n ↦ (u (S.subsequence n)).map) atTop (𝓝 w.map) := by
+  have hzero (i : Fin (0 + 1)) : i = S.zeroIndex := by
+    apply Fin.ext
+    have hi := i.isLt
+    have hz := S.zeroIndex.isLt
+    omega
   have hout : C.central.outChord.val = output := by
-    have hz : (0 : Fin (0 + 1)) = S.zeroIndex := Subsingleton.elim _ _
-    simpa only [MatchedLevelChain.outPath, hz, dif_pos rfl] using hC.1
+    simpa only [MatchedLevelChain.outPath, dite_eq_left (hzero 0)] using hC.1
   have hin : C.central.inChord.val = input := by
-    have hz : Fin.last 0 = S.zeroIndex := Subsingleton.elim _ _
-    simpa only [MatchedLevelChain.inPath, hz, dif_pos rfl] using hC.2.1
+    simpa only [MatchedLevelChain.inPath, dite_eq_left (hzero (Fin.last 0))] using hC.2.1
   let w := sameEndStrip C.central.strip hin hout
   have hw : w.map = C.central.strip.map := rfl
   have hagrees : ∀ z ∈ closedStrip, stripMap w.map z = vc z := by
@@ -135,7 +138,7 @@ theorem converges_of_matched_central_only
     intro W hW hWS a ha
     apply hres W hW hWS a
     intro i
-    have hi0 : i = S.zeroIndex := Subsingleton.elim _ _
+    have hi0 : i = S.zeroIndex := hzero i
     simpa only [hi0, S.literal_zero, sub_zero] using ha
   have htails (b : Bool) : ∀ ε > 0, ∃ R > (0 : ℝ), ∀ᶠ n in atTop,
       ∀ s : ℝ, (if b then R ≤ s else s ≤ -R) →

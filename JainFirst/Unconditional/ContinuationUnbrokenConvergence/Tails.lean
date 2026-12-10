@@ -73,7 +73,7 @@ theorem eventually_uniform_endpoint_tail
     ∀ ε > 0, ∃ R > (0 : ℝ), ∀ᶠ n in atTop, ∀ s : ℝ,
       (if b then R ≤ s else s ≤ -R) →
       dist (slice (u (σ n)) s) (if b then input else output) < ε := by
-  letI := hFinite
+  let := hFinite
   let F : Set C(ChordInterval, M) := Set.range (fun x : HamiltonianChord P L₀ L₁ ↦ x.val)
   obtain ⟨ρ, hρ, hsep⟩ := exists_pos_separation_of_finite
     (Set.finite_range (fun x : HamiltonianChord P L₀ L₁ ↦ x.val))
