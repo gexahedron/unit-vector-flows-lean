@@ -145,6 +145,25 @@ and the current nondeprecated addition simplification lemma. These edits
 preserve the intended hypotheses and exact operators; a new compiler run
 is still required.
 
+Run [48560638416](https://github.com/gexahedron/unit-vector-flows-lean/actions/runs/48560638416),
+attempt 1, helper `f9f21552341cc16db60ce96acb91c5a822686cad`, checked
+source `6bff486b22bde939aaaf6317c919349f6a4798db`. All 32 dependency
+warmups and nine owned incremental roots passed, including the repaired
+`Count`. Only `ExactConjugacy` failed; `RetainedComparison` and `NativeCount`
+remained blocked. Fresh checks and Audit did not run. The complete compact
+diagnostic record is preserved in `retry4-feedback/`.
+
+The diagnostic artifact is `16412484141`, 9,879,604 bytes, SHA256
+`af1b2a944af65384c61b0149078e9019e14dba1afdd0a0ef159283425111a456`;
+its guard SHA256 is
+`154263b571a16d42d284845fda2424b5af20a6ea57f10bebd5bf46cd4a9a3275`.
+The following conjugacy repairs explicitly identify the translation
+function in the affine-jet chain rule, use the literal zero-section map
+to differentiate the horizontal residual, make the tangent-space linear
+maps explicit, install the canonical spatial-jet norm instances, and
+retain the exact compactified point in frame-range witnesses. They
+preserve the public mathematical statements and require a new full check.
+
 The upstream owner merged PR #205 at main commit
 `188fe6093c418124f56034e20da6e59f71b024e6`. All fourteen imported source
 blobs were rechecked against that main and match V14 exactly. Integration

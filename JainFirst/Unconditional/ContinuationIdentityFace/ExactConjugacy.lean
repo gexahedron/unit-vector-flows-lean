@@ -57,8 +57,8 @@ private theorem exists_smooth_pointJet (z : Point) (v : E × E × E) :
     contDiff_const.add (L.contDiff.comp (contDiff_id.sub contDiff_const))
   have hL : HasFDerivAt L L (z - z) := L.hasFDerivAt
   have hd : HasFDerivAt η L z := by
-    simpa only [η, ContinuousLinearMap.comp_id] using
-      (hL.comp z ((hasFDerivAt_id z).sub_const z)).const_add v.1
+    convert! (hL.comp (f := fun w : Point ↦ w - z) z
+      ((hasFDerivAt_id z).sub_const z)).const_add v.1 using 1 <;> rfl
   refine ⟨η, hη, ?_⟩
   rw [pointJet, hd.fderiv]
   simp [η, L]
@@ -98,28 +98,28 @@ private theorem selectionTube_ambientResidual_zero
     tubeAmbientResidual Jt (selectionTube T) z (0 : E × E × E) = 0 := by
   have hzc : z ∈ Floer.closedStrip := Ioo_subset_Icc_self hz
   have hn := JainFirst.Unconditional.CylindricalRegularity.Conjugacy.closedStrip_mem_nhds hz
-  have hτ : DifferentiableAt ℝ (selectionTube T) (z, (0 : E)) :=
-    ((contDiffOn_selectionTube T u.smooth).contDiffAt
-      (prod_mem_nhds hn univ_mem)).differentiableAt (by simp)
   have hmap : (fun w : Point ↦ selectionTube T (w, (0 : E))) = i ∘ stripMap u.map :=
     funext (selectionTube_zero T)
   have hD (v : Point) : horizontal (selectionTube T) z 0 v =
       mfderiv I 𝓘(ℝ, W) i (stripMap u.map z)
         (mfderiv 𝓘(ℝ, Point) I (stripMap u.map) z v) := by
-    have hd := fderiv_tube_section_apply (τ := selectionTube T)
-      (y := fun _ : Point ↦ (0 : E)) hτ (differentiableAt_const _) v
-    rw [hmap] at hd
-    simp only [fderiv_const, ContinuousLinearMap.zero_apply, map_zero, add_zero] at hd
     have hp := mfderiv_comp_apply z (i.contMDiff.mdifferentiableAt (by simp))
       (((u.smooth z hzc).contMDiffAt hn).mdifferentiableAt (by simp)) v
     rw [mfderiv_eq_fderiv] at hp
-    exact hd.symm.trans hp
+    exact (congrArg (fun f : Point → W ↦ fderiv ℝ f z v) hmap).trans hp
   have hEq := u.equation z hz
   rw [stripTimeDerivative,
     show (fun x ↦ A.hamiltonian (z.2, x)) = fun _ ↦ 0 from funext (hZero z.2),
     SmoothTwoForm.hamiltonianVectorField_const, Pi.zero_apply, sub_zero] at hEq
   simp only [tubeAmbientResidual, Prod.fst_zero, Prod.snd_zero, map_zero, add_zero]
-  rw [selectionTube_zero, hD, hD, hJt, ← map_add, hEq, map_zero]
+  rw [selectionTube_zero, hD, hD, hJt]
+  let D : E →L[ℝ] W := mfderiv I 𝓘(ℝ, W) i (stripMap u.map z)
+  let x : E := mfderiv 𝓘(ℝ, Point) I (stripMap u.map) z (1, 0)
+  let y : E := A.complexStructure.tangentEndomorphism (z.2, stripMap u.map z)
+    (mfderiv 𝓘(ℝ, Point) I (stripMap u.map) z (0, 1))
+  have hxy : x + y = 0 := hEq
+  change D x + D y = 0
+  rw [← map_add, hxy, map_zero]
 
 variable {P Q : Bool → ℝ → Submodule ℝ E}
   (C : CobordismFixedBoundarySpatialSectionData A T δ P)
@@ -132,6 +132,12 @@ geometric bound, with no new asymptotic or regularity assumption. -/
 theorem sectionFrame_firstJetBound :
     ∃ K ≥ (0 : ℝ), ∀ z ∈ Floer.closedStrip,
       ‖fderivWithin ℝ (stripMap F.matrix) Floer.closedStrip z‖ ≤ K := by
+  letI : NormedAddCommGroup (CobordismFixedBoundarySpatialJets E W) := by
+    unfold CobordismFixedBoundarySpatialJets
+    infer_instance
+  letI : NormedSpace ℝ (CobordismFixedBoundarySpatialJets E W) := by
+    unfold CobordismFixedBoundarySpatialJets
+    infer_instance
   let χ := cobordismFixedBoundary_physicalFeatures i u.map F.matrix
   let p : CobordismFixedBoundaryFeatures E W →L[ℝ] (E →L[ℝ] W) :=
     (ContinuousLinearMap.snd ℝ W (E →L[ℝ] W)).comp
@@ -201,6 +207,7 @@ theorem centreSymbols_intertwine_ambientFrameGauge
   have hi' : Injective (vertical (selectionTube T') z 0) := by
     rw [vertical_selectionTube_zero]
     exact ambientFrame_matrix_injective G _
+  let q : Square := (stripParameter z.1, chordParameter z.2)
   have hRange : LinearMap.range (vertical (selectionTube T') z 0 : E →ₗ[ℝ] W) =
       LinearMap.range (vertical (selectionTube T) z 0 : E →ₗ[ℝ] W) := by
     rw [vertical_selectionTube_zero, vertical_selectionTube_zero]
@@ -208,10 +215,10 @@ theorem centreSymbols_intertwine_ambientFrameGauge
     simp only [LinearMap.mem_range, ContinuousLinearMap.coe_coe]
     constructor
     · rintro ⟨a, rfl⟩
-      refine ⟨(F.frame _).symm (G.frame _ a), ?_⟩
+      refine ⟨(F.frame q).symm (G.frame q a), ?_⟩
       rw [F.matrix_eq, ContinuousLinearEquiv.apply_symm_apply, G.matrix_eq]
     · rintro ⟨a, rfl⟩
-      refine ⟨(G.frame _).symm (F.frame _ a), ?_⟩
+      refine ⟨(G.frame q).symm (F.frame q a), ?_⟩
       rw [G.matrix_eq, ContinuousLinearEquiv.apply_symm_apply, F.matrix_eq]
   have hMap : (fun w : Point ↦ selectionTube T' (w, (0 : E))) =ᶠ[𝓝 z]
       fun w ↦ selectionTube T (w, (0 : E)) :=
@@ -220,6 +227,7 @@ theorem centreSymbols_intertwine_ambientFrameGauge
       fun w ↦ vertical (selectionTube T) w 0 (η w) := by
     apply Eventually.of_forall
     intro w
+    dsimp only
     rw [vertical_selectionTube_zero, vertical_selectionTube_zero]
     simp only [ζ, ambientFrameGauge_apply, G.matrix_eq,
       ContinuousLinearEquiv.apply_symm_apply, F.matrix_eq]
