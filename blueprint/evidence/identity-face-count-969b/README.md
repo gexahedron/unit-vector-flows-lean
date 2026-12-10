@@ -1,18 +1,21 @@
 # Accepted native identity-face count
 
 The active action `continuation-homotopies--identity-face-count` is **Formalized**.
-The current publication is based on main `c20e46f64a5e43459fbe78bf68847610b2a07e14`:
-**697 actions and 1742 arrows; 605 Formalized, 81 Open and 11 Conditional**.
-Only this action changes status. Its original title, statement, assumptions and
-selected witnesses remain exact; all other 696 current action records and every
-current node, panel and area position are preserved.
+The proof is merged in PR #262 and its blueprint promotion in
+[PR #278](https://github.com/gexahedron/unit-vector-flows-lean/pull/278).
+This supplementary contribution adds review records, historical evidence and
+portable input-verification instructions. It changes no mathematical record,
+status, prerequisite, frozen object, arrow path or rendered blueprint artifact.
+The current base is `08cf884729a8d1e4b99545643f33a60d35bae685`: **688 actions and 1697 arrows;
+605 Formalized, 79 Open and 4 Conditional**. The original theorem, assumptions
+and selected witnesses remain those of the accepted proof.
 
 The full original native zero-neck, fixed-state-index-zero fibre is empty for
 distinct complete chords, and consists exactly of the stationary strip with
 weight one for equal chords. The accepted direct proof uses six existing proved
 same-data inputs in place of four obsolete compactness-route prerequisites.
-The separate identity-face regularity, parameter sections, compactification,
-gluing and downstream homotopy keep their existing statuses.
+This supplement leaves all current mathematical actions, dependencies and
+statuses unchanged; retired obligations remain in the project history.
 
 The proof was already merged in [PR #262](https://github.com/gexahedron/unit-vector-flows-lean/pull/262).
 Its exact compiled source is `d986ec3fb394e3b036dbe4626cebcf8cc6808ec0`.
@@ -23,9 +26,10 @@ six expanded definitions and all 473 actual-origin declarations, with only
 This publication reuses that acceptance and performs no new Lean compilation.
 
 - [Original compiled proof and independent acceptance](../../../docs/validation/identity-face-count-969b/merge-validation-20261210/README.md)
-- [Reapplication of the accepted action to the current proof graph](reapply-after-ui-merge275.json)
+- [Historical reapplication to the 697-node graph](reapply-after-ui-merge275.json)
 - [Authenticated original source-closure compatibility](reapply-source-closure-c20.json)
-- [Current publication checks and artifact bindings](publication-validation.json)
+- [Current supplementary validation and artifact bindings](supplementary-validation.json)
+- [Earlier publication-candidate checks](publication-validation.json)
 
 The actual imports from all 13 roots reproduce the authenticated 2984 project
 modules and 1080 external fringe modules. Every project blob, SHA256 and live
@@ -37,6 +41,10 @@ from a checkout with the original Git history to repeat this input check; the
 report is written under `/private/tmp`. The full blueprint can be checked with
 `python3 blueprint/build.py` and its regressions with
 `python3 -m unittest discover -s blueprint -p 'test_*.py'`.
+
+The earlier 697-node reapplication and publication-candidate receipts above
+are also historical snapshots; their former promotion and artifact hashes are
+not changes made by this documentation-only contribution.
 
 The original [722-node README](historical-722-node-README.md),
 [migration](migration.json), [mathematical review](mathematical-review.md),

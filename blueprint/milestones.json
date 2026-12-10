@@ -836,8 +836,7 @@
       ],
       "continuation-maps--breaking-native-continuity": [
         "continuation-maps--breaking-coherent-corrections",
-        "continuation-maps--breaking-equation-continuity",
-        "continuation-maps--breaking-smooth-recovery"
+        "continuation-maps--breaking-equation-continuity"
       ],
       "continuation-maps--zero-dimensional-compactness": [
         "continuation-regularity",
@@ -899,8 +898,6 @@
       "continuation-maps--breaking-collar": [
         "continuation-maps--breaking-coherent-corrections",
         "continuation-maps--breaking-phase-slice",
-        "continuation-maps--breaking-smooth-recovery",
-        "continuation-maps--breaking-physical-jets",
         "continuation-maps--breaking-equation-continuity",
         "continuation-maps--breaking-recovered-index-one",
         "continuation-analysis--native-local-zeros",
@@ -923,8 +920,6 @@
         "ordinary-stage-data--chord-finiteness",
         "cylindrical-test-curves--member-chords-finite",
         "cylindrical-test-curves--compact-end-chords-finite",
-        "continuation-maps--breaking-limit-uniqueness",
-        "continuation-maps--breaking-energy-convergence",
         "capped-weights--continuation-coherent-class-addition",
         "generic-topology--proper-ray",
         "generic-topology--escape-from-unique-limits"
@@ -946,9 +941,6 @@
         "face-pregluing--disc-scale-continuous-frames",
         "generic-topology--proper-ray",
         "generic-topology--escape-from-unique-limits"
-      ],
-      "continuation-homotopies--parameter-boundary-parity": [
-        "continuation-homotopies--parameter-weight-constancy"
       ],
       "raw-count-endpoint": [
         "stage-induction",
@@ -1536,7 +1528,6 @@
           "continuation-homotopies--composition-collar",
           "continuation-homotopies--end-breaking-collar",
           "continuation-homotopies--end-breaking-slice-closeness",
-          "continuation-homotopies--identity-face-count",
           "continuation-homotopies--parameter-weight-constancy",
           "cylindrical-comparison--comparison-chain-maps",
           "cylindrical-comparison--identify-triangular-complex",
@@ -1546,7 +1537,7 @@
         "outputCarrier": "O_K: the original full native output chord carrier at s -> -infinity",
         "zeroDimensionalCarrier": "Z_K(x,y): the ENTIRE original native index-zero fibre for x in I_K and y in O_K",
         "matrix": "M_K(y,x) = sum (u in Z_K(x,y)), originalWeight_K(u)",
-        "construction": "Use Fintype.ofFinite on the already finite entire carriers. Set Phi_K : (I_K -> field) ->_linear[field] (O_K -> field) := M_K.mulVecLin. Output rows and input columns may have different carrier types. The map is defined once for each original selected K and supplied unchanged to all nine consumers. Preserve the original full paths, endpoint labels, parameter, character and installed compact/moving native weights.",
+        "construction": "Use Fintype.ofFinite on the already finite entire carriers. Set Phi_K : (I_K -> field) ->_linear[field] (O_K -> field) := M_K.mulVecLin. Output rows and input columns may have different carrier types. The map is defined once for each original selected K and supplied unchanged to all eight consumers. Preserve the original full paths, endpoint labels, parameter, character and installed compact/moving native weights.",
         "pinnedDefinition": "Mathlib/LinearAlgebra/Matrix/ToLin.lean: Matrix.mulVecLin",
         "mathlibRevision": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
         "matrixConventionTemplate": "JainFirst/Pairwise/FiniteStageCountEndpoint.lean: StageCounts.matrixOver/differentialOver",
@@ -1703,6 +1694,43 @@
         "collar-coverage--parameter-full-convergence"
       ],
       "freshCompilationClaimed": false
+    },
+    "continuationProofReduction920f": {
+      "baseline": "c20e46f64a5e43459fbe78bf68847610b2a07e14",
+      "report": "blueprint/evidence/proof-reduction-920f/README.md",
+      "before": {
+        "nodes": 697,
+        "proved": 604,
+        "open": 82,
+        "conditional": 11
+      },
+      "after": {
+        "nodes": 688,
+        "proved": 604,
+        "open": 80,
+        "conditional": 4
+      },
+      "newLeanAcceptance": false,
+      "newObligations": 0
+    },
+    "freshMainReconciliation920f": {
+      "reviewedCheckpoint": "0728b3f004e803e652ab53c2cfdbc38f043357b3",
+      "freshMain": "26720ddbff1c713fca17d8acbcf3a3062cc92008",
+      "before": {
+        "nodes": 697,
+        "proved": 605,
+        "open": 81,
+        "conditional": 11
+      },
+      "after": {
+        "nodes": 688,
+        "proved": 605,
+        "open": 79,
+        "conditional": 4
+      },
+      "peerPromotionCreditedTo": "PR #278",
+      "newLeanAcceptance": false,
+      "report": "blueprint/evidence/proof-reduction-920f/reconciliation.json"
     }
   },
   "nodes": [
@@ -13986,29 +14014,8 @@
         "JainFirst/Unconditional/ContinuationIdentityFace/NativeCount.lean",
         "JainFirst/Unconditional/ContinuationIdentityFace/Audit.lean"
       ],
-      "evidence": "Formalized for the full original native identity fibre. NativeCount.selectedNativeIdentity_index_zero_iff_stationary, selectedNativeIdentity_fibre_subsingleton, selectedNativeIdentity_fibre_isEmpty_of_ne and selectedNativeIdentity_existsUnique_with_weight apply to the existing select_retainedStageSection at the same retained weight: unequal complete chords have no index-zero solution, and an equal pair has exactly its stationary strip with the original installed continuation coefficient one. Every proper stage, including the empty stage, both original profiles, the same comparison members and every original relative parameter are retained. The exact full first-jet gauge and arbitrary-original-packet index comparison discharge the index attachment without assuming the target index, replacing the selector or requiring the general parameter-section realization. The original assumption paragraph describes the older identity-regularity proof route; the accepted direct proof uses the six displayed Formalized inputs and leaves the separate Conditional identity-face-regularity and Open parameter-sections actions unchanged. The four former compactness/limit-route arrows are preserved in evidence/identity-face-count-969b/before-action.json. PR #262 merged at a5952af033c52fe3c1ee22340d8687e33e4eea23. Exact compiled source d986ec3fb394e3b036dbe4626cebcf8cc6808ec0; successful hosted run 48574458136, attempt 1, round 3, job 149260170163 freshly checked all twelve implementation roots plus Audit. Independent original-contract review covers 70 complete public types and six expanded definitions; the exhaustive actual-origin audit covers 473 declarations, with only propext, Classical.choice and Quot.sound. Acceptance, original compiler archives, source hashes and independent mathematical/mechanical integration reviews: docs/validation/identity-face-count-969b/merge-validation-20261210/README.md.",
+      "evidence": "Formalized with the original statement and assumptions. In NativeCount.lean, selectedNativeIdentity_index_zero_iff_stationary, selectedNativeIdentity_fibre_subsingleton, selectedNativeIdentity_fibre_isEmpty_of_ne and selectedNativeIdentity_existsUnique_with_weight use the literal existing select_retainedStageSection at the original common weight for every complete chord pair, every proper stage including the empty stage, both retained profiles/comparison members and every relative parameter. RetainedComparison derives the Fredholm property and index of the originally supplied packet stateDerivative from its actual physical readout and ordinary certificate. The bounded full first-jet frame gauge, prescribed normalizer and same-compact-tube derivative comparison add no target index/Fredholm premise or replacement selector. Ordinary all-strip regularity excludes nonstationary index zero; retained stationary strips have index zero, and NativeWeight evaluates the original installed coefficient on their zero class to one. The chosen proof uses the six displayed Formalized inputs and does not need construction of a finite continuation operator or general parameter-Fredholm realization. Exact merged source d986ec3fb394e3b036dbe4626cebcf8cc6808ec0 passed run 48574458136, attempt 1, round 3: all 12 implementation roots and all 13 fresh strict roots including Audit; 473 actual-origin declarations (331 private, 142 exported), 70 full public types and six expanded bodies, with only propext, Classical.choice, Quot.sound. Original-contract and complete evidence reviews are in docs/validation/identity-face-count-969b/merge-validation-20261210/acceptance.json. The current-main source/configuration equivalence and target-only metadata migration are recorded in docs/validation/identity-face-count-969b/blueprint-promotion-c20/accepted-migration.json.",
       "assumptions": "Finite graph G with incidence enumeration φ, the fixed edge and the trace radius ϱ ∈ (0, 1/8); every proper stage s (edge ∉ s, the base stage ∅ included — one statement covers all of them, the published objects being the same retainedData hQ W p s b at every such stage, so there is no separate base-stage child); the retained cylindrical witnesses of cylindrical-test-curves--all-strip-regularity (height a, end paths Q(p*), families F(p*, s), member selections) and the selected member A = A*_s = F(p*, s)(b*_s) with its complete chord carriers over both test curves; the two selected moving comparison members K₁ and K₂ at A of continuation-regularity (members of the two opposite comparison families of cylindrical-test-curves--selected-comparison-endpoints, occupying the left and right windows of the round trip); the relative homotopy family H_{τ,c} of continuation-analysis--parameter-data (τ ≥ 0 the neck, c the relative parameter; H_{0,c} = ofStripData A for every c, and for τ ≥ 1 the two windows carry K₁ and K₂ at their selected parameters shifted by relativeScale(τ)·c), with its round-trip lower track and the fixed upper brane; the retained continuation weight δ of continuation-analysis--common-weight. The one relative parameter c* of continuation-analysis--parameter-regularity is used throughout, H_τ = H_{τ,c*}; the round trip is the one based at the test curve whose complex is the triangular complex (the homotopy of continuation-homotopies). A nonstationary solution has the translation vector ∂_s u in its kernel, so by onto-ness (continuation-analysis--identity-face-regularity) its index is at least one; the stationary strip at a nondegenerate chord has index zero at a weight below the end gap. The weight is that of continuation-maps; its value one comes from the zero class of a constant strip. This is the identity term of the boundary formula. Nothing is reselected: no endpoint, chord path, member, comparison family, relative parameter, weight or coefficient. "
-    },
-    {
-      "status": "open",
-      "legacyId": "continuation-homotopies",
-      "group": "Replacing one edge",
-      "paper": "s31",
-      "paperLabel": "§3.1",
-      "id": "continuation-homotopies--parameter-weight-constancy",
-      "title": "Keep the homotopy weights constant along the moduli",
-      "statement": "For fixed complete endpoints, evaluation by the retained common character of the original labelled class is locally constant on the unbroken native parametric moduli (τ,u), τ ≥ 0, with its native topology, including the relative topology at τ=0.",
-      "needs": [
-        "transverse-test-image--continuation-weight",
-        "continuation-homotopies--parameter-convergence-topology"
-      ],
-      "files": [
-        "JainFirst/Pairwise/ContinuationNativeLabelledClass.lean",
-        "JainFirst/Pairwise/NativeRelativeContinuationMovingRelative.lean",
-        "JainFirst/Pairwise/NativeRelativeContinuationMovingTracks.lean"
-      ],
-      "evidence": "Open. Formed with the labelled class ContinuationStrip.polygonClass (JainFirst/Pairwise/ContinuationNativeLabelledClass.lean) and the native continuation weight. The family H_{τ,c} is the Open action continuation-analysis--parameter-data (held by another session); its published candidate is NativeRelativeContinuationMoving.translatedData (JainFirst/Pairwise/NativeRelativeContinuationMovingRelative.lean) with the track lowerTrack (JainFirst/Pairwise/NativeRelativeContinuationMovingTracks.lean). Missing: homotopy invariance of the labelled class along the moving round-trip tracks. Same-witness direct deductions and unchanged unfinished producers: blueprint/evidence/native-proof-simplification-round2-20261210/mathematics.md. The reconciled direct deduction preserves every current same-data prerequisite and every surviving contract, including PR233's checked-application interfaces. See evidence/proof-reduction-abd9/reconciled-summary.md.",
-      "assumptions": "Use the single lower coefficient label and literal ambient inclusion supplied by capped-weights--continuation-moving-track-labels, the original upper label and the fixed character. The moving Lagrangian slices defining the analytic problem remain unchanged. Values on broken configurations are attached separately by class addition; local constancy here does not already assert that boundary attachment. Use the SAME metrizable topology of parameter-convergence-topology. Compactness is the retained-extraction/finite-tagged-face deduction in blueprint/evidence/native-proof-simplification-round2-20261210/mathematics.md. Early density or a boundary atlas is not assumed; the required actual endpoint collars and parameter-boundary-topology supply those later. No topology or extraction producer is enlarged."
     },
     {
       "status": "open",
@@ -14161,14 +14168,13 @@
         "continuation-homotopies--identity-face-count",
         "continuation-homotopies--composition-coverage",
         "continuation-homotopies--end-breaking-coverage",
-        "continuation-homotopies--parameter-weight-constancy",
         "cylindrical-comparison--autonomous-continuation-weights"
       ],
       "files": [
         "JainFirst/Pairwise/EdgeReplacement.lean",
         "JainFirst/NativeInterface/V2/Gluing.lean"
       ],
-      "evidence": "Open actual application. The cited supporting declarations do not establish this selected-data construction; exact source hypotheses are recorded in evidence/complete-source-audit.json. The action assembles the identity, composition and dh+hd boundary contributions from the same compact one-manifold, using the identity/composition collars, the separate interior end-breaking collars, local constancy and the shared actual-collar class-addition theorem. Direct corollary substitutions retain the same witnesses and all unfinished native producers; see blueprint/evidence/native-proof-simplification-20261210/mathematics.md. The reconciled direct deduction preserves every current same-data prerequisite and every surviving contract, including PR233's checked-application interfaces. See evidence/proof-reduction-abd9/reconciled-summary.md.",
+      "evidence": "Open actual application. The cited supporting declarations do not establish this selected-data construction; exact source hypotheses are recorded in evidence/complete-source-audit.json. The action assembles the identity, composition and dh+hd boundary contributions from the same compact one-manifold, using the identity/composition collars, the separate interior end-breaking collars, local constancy and the shared actual-collar class-addition theorem. Direct corollary substitutions retain the same witnesses and all unfinished native producers; see blueprint/evidence/native-proof-simplification-20261210/mathematics.md. The reconciled direct deduction preserves every current same-data prerequisite and every surviving contract, including PR233's checked-application interfaces. See evidence/proof-reduction-abd9/reconciled-summary.md. Local constancy of the original homotopy weight follows in the original local solution coordinates from radial reference-tube homotopy and the fixed-clock planar gauge homotopy, preserving full chords and the same coefficient labels. Original parameter-section/topology realization and label attachment remain explicit, as do the separate class-addition and coverage constructions. See evidence/proof-reduction-920f/homotopy-weight-review.md.",
       "legacyId": "continuation-homotopies",
       "group": "Replacing one edge",
       "paper": "s31",
@@ -16863,20 +16869,13 @@
       "title": "Add the classes of the coherent continuation recoveries",
       "statement": "Let C be the coherent continuation correction family of continuation-maps--breaking-coherent-corrections: one choice, made once, of common constants, a neck threshold N and, for every allowed breaking b of the finite carrier and every R ≥ N, of the right inverse with range in the one-phase slice and a zero x_{b,R} of the retained restored completed continuation equation of the preglue of b at R, with the correction clause; g_{b,R} is the literal restored map of x_{b,R}. There is a neck N′ ≥ N, common to the finite carriers of all required continuation problems, such that for every allowed breaking b and every R ≥ N′ the original labelled class of the native recovery of x_{b,R} equals the sum of the original labelled classes of its two components w and u (u as a continuation strip of its end datum through Strip.toContinuation).",
       "needs": [
-        "continuation-maps--breaking-coherent-corrections",
-        "continuation-maps--breaking-smooth-recovery",
-        "continuation-maps--breaking-physical-equation",
-        "continuation-maps--breaking-finite-energy",
-        "continuation-maps--breaking-physical-jets",
-        "capped-weights--continuation-moving-track-labels",
-        "signed-classes",
-        "native-labelled-square"
+        "continuation-maps--breaking-coherent-corrections"
       ],
       "files": [
         "JainFirst/Pairwise/ContinuationNativeLabelledClass.lean",
         "JainFirst/Pairwise/HamiltonianImageContinuationWeights.lean"
       ],
-      "evidence": "Open. The class is ContinuationStrip.polygonClass (JainFirst/Pairwise/ContinuationNativeLabelledClass.lean); sewMap and sewClass_eq_add (JainFirst/Pairwise/HamiltonianImageContinuationWeights.lean) prove addition on the literal concatenation with fixed labels. Missing: the labelled homotopy identifying the class of the recovery with the class of that concatenation.",
+      "evidence": "Open. The class is ContinuationStrip.polygonClass (JainFirst/Pairwise/ContinuationNativeLabelledClass.lean); sewMap and sewClass_eq_add (JainFirst/Pairwise/HamiltonianImageContinuationWeights.lean) prove addition on the literal concatenation with fixed labels. Missing: the labelled homotopy identifying the class of the recovery with the class of that concatenation. The same-C smoothness, pointwise-equation, integrability and physical-jet conclusions are now direct applications of their preserved accepted universal theorems. The original coherent correction and full signed class-addition construction remain Open. See evidence/proof-reduction-920f/fixed-k-review.md.",
       "assumptions": "Retain the selected problem and allowed breaking b specified in continuation-maps--breaking-preglue, the original δ, and the same preglue, frames, phase and correction family; only thresholds may increase."
     },
     {
@@ -17941,44 +17940,6 @@
       "assumptions": "Use the required selected comparison problems and retained data specified in continuation-analysis--end-window-passage."
     },
     {
-      "status": "conditional",
-      "legacyId": "continuation-regularity",
-      "group": "Ordinary strips and minimal discs",
-      "paper": "s3",
-      "paperLabel": "§3",
-      "id": "continuation-maps--breaking-limit-uniqueness",
-      "title": "Identify continuation limits uniquely",
-      "statement": "For a fixed required K and full outer chord pair, a sequence in its native index-one fibre has at most one limit in the disjoint union of that native fibre and its allowed breaking carrier, using native compactified-map convergence at interior points and C^∞ strip-level convergence with total-energy convergence at breakings. Equality of broken limits means equality of the K component and equality of the autonomous component modulo its translation.",
-      "needs": [
-        "continuation-maps--index-one-broken-convergence",
-        "continuation-maps--unbroken-limit-convergence"
-      ],
-      "files": [
-        "JainFirst/Unconditional/Gluing/StripBrokenConvergence.lean",
-        "JainFirst/Unconditional/Gluing/CollarAssembly.lean",
-        "JainFirst/Unconditional/ContinuationLimitUniqueness/Convergence.lean",
-        "JainFirst/Unconditional/ContinuationLimitUniqueness/Central.lean",
-        "JainFirst/Unconditional/ContinuationLimitUniqueness/EndAccounting.lean",
-        "JainFirst/Unconditional/ContinuationLimitUniqueness/EndComparison.lean",
-        "JainFirst/Unconditional/ContinuationLimitUniqueness/Density.lean",
-        "JainFirst/Unconditional/ContinuationLimitUniqueness/Native.lean",
-        "JainFirst/Unconditional/ContinuationLimitUniqueness/Paper.lean",
-        "JainFirst/Unconditional/ContinuationLimitUniqueness/Audit.lean"
-      ],
-      "evidence": "Conditional application. ContinuationLimitUniqueness.admissibleFamily_native_limit_unique proves unique limits in the original native interior/negative/positive carrier for every sequence of actual strips of the supplied AdmissibleContinuationFamily member F.data parameter; admissibleFamily_indexOne_limit_unique retains any supplied full index function and restricts that theorem to its original index-one fibre. The complete central strip and full middle chord are identified literally; only the existing nonstationary autonomous component is quotiented by translation. The proof covers same-end, opposite-end and interior/broken comparisons using the original convergence and physical energies, without a uniqueness assumption or a positive-energy hypothesis on the central component. The original two Open prerequisites still supply existence/extraction of those convergence readings. The universal supplied-family theorem applies to each of the nine stored paper families; no separately compiled nine-constructor eliminator is claimed. Accepted evidence: docs/validation/continuation-limit-uniqueness-268b/hosted-48425471339-recovered-readable-v1/mechanical-acceptance.json.",
-      "assumptions": "Use the required selected comparison problems and retained data specified in continuation-analysis--end-window-passage. The K component is never quotiented or translated. Use the same full middle chord and suppress stationary redundant end levels. This includes exclusion of simultaneous native-interior and broken limits.",
-      "conditionalOn": [
-        {
-          "node": "continuation-maps--index-one-broken-convergence",
-          "hypothesis": "For the same required K, retained member, full outer chords and native index-one sequence, produce an allowed nonstationary end breaking with its unchanged full middle chord, literal untranslated K component and original autonomous translation-quotient point, together with all closed-strip chart derivatives on compact sets at zero and the supplied escaping end centres and convergence of the original total energies to the sum of those two components. The checked uniqueness theorem consumes these original readings; it does not construct this subsequence or its no-neck-energy conclusion."
-        },
-        {
-          "node": "continuation-maps--unbroken-limit-convergence",
-          "hypothesis": "For the same required K, retained member, full outer chords and native sequence whose ordered levels contain only its central level without concentration, produce the original native limit of the same index with uniform convergence on the entire compactified square. The checked uniqueness theorem consumes precisely that compactified-map convergence, without adding energy or derivative assumptions at interior limits; it does not prove extraction, uniform tails or preservation of the index."
-        }
-      ]
-    },
-    {
       "id": "continuation-maps--one-dimensional-compactification",
       "title": "Compactify the actual continuation chain-map fibres",
       "statement": "Every required index-one fibre of the selected K has a native compactification whose boundary consists exactly of the two allowed ordinary/continuation breakings.",
@@ -18258,209 +18219,6 @@
       "assumptions": "Retain the selected problem and allowed breaking b specified in continuation-maps--breaking-preglue, the original δ, and the same preglue, frames, phase and correction family; only thresholds may increase."
     },
     {
-      "status": "conditional",
-      "legacyId": "continuation-regularity",
-      "group": "Ordinary strips and minimal discs",
-      "paper": "s3",
-      "paperLabel": "§3",
-      "id": "continuation-maps--breaking-smooth-recovery",
-      "title": "Recover smooth coherent continuation corrections",
-      "statement": "Let C be the coherent continuation correction family of continuation-maps--breaking-coherent-corrections: one choice, made once, of common constants, a neck threshold N and, for every allowed breaking b of the finite carrier and every R ≥ N, of the right inverse with range in the one-phase slice and a zero x_{b,R} of the retained restored completed continuation equation of the preglue of b at R, with the correction clause; g_{b,R} is the literal restored map of x_{b,R}. For every allowed breaking b and every R ≥ N, the map g_{b,R} is smooth on the closed strip, satisfies the boundary conditions of K (branes or moving tracks) and has the full chords x and y as its limits at s = +∞ and s = −∞.",
-      "needs": [
-        "continuation-maps--breaking-coherent-corrections",
-        "continuation-analysis--native-local-zeros",
-        "continuation-analysis--end-jets"
-      ],
-      "files": [
-        "JainFirst/Unconditional/ContinuationSmoothRecovery/Weak.lean",
-        "JainFirst/Unconditional/ContinuationSmoothRecovery/Interior.lean",
-        "JainFirst/Unconditional/ContinuationSmoothRecovery/Boundary.lean",
-        "JainFirst/Unconditional/ContinuationSmoothRecovery/Ends.lean",
-        "JainFirst/Unconditional/ContinuationSmoothRecovery/Interfaces.lean",
-        "JainFirst/Unconditional/ContinuationSmoothRecovery/Compact.lean",
-        "JainFirst/Unconditional/ContinuationSmoothRecovery/Moving.lean",
-        "JainFirst/Unconditional/ContinuationSmoothRecovery/Paper.lean",
-        "JainFirst/Unconditional/ContinuationSmoothRecovery/Consumer.lean",
-        "JainFirst/Unconditional/ContinuationSmoothRecovery/Audit.lean"
-      ],
-      "evidence": "Conditional solely on continuation-maps--breaking-coherent-corrections. Every regional zero of the original restored continuation preglue section, with the same supplied frame family and state, for all nine PaperContinuation constructors, every stored family member, both breaking signs and both moving directions. The literal restored map is smooth on the closed strip, satisfies the full compactified boundary including all four corners, retains both full chord paths, and converges uniformly in chord time to input x at +infinity and output y at -infinity. The coherent consumer retains the supplied family, states and threshold. The original coherent producer remains unfinished. This action does not assert a physical-equation or finite-energy recovery result. Exact source-bound fresh compilation, exhaustive origin/public-type/recursive-axiom auditing and accepted author-independent original-contract/evidence reviews are recorded in docs/validation/continuation-smooth-recovery-20261209-bfe9/verification.md.",
-      "assumptions": "Retain the selected problem and allowed breaking b specified in continuation-maps--breaking-preglue, the original δ, and the same preglue, frames, phase and correction family; only thresholds may increase.",
-      "conditionalOn": [
-        {
-          "node": "continuation-maps--breaking-coherent-corrections",
-          "hypothesis": "One fixed coherent continuation correction family C for the original required continuation problems and allowed breakings, with its original common threshold N and supplied states x_{b,R}, which are regional zeros of the same retained restored completed preglue sections at every R >= N and the original weight. Every conclusion concerns those same states, retained frame families, literal tube maps, full chord paths and boundary tracks; neither C nor its threshold is replaced."
-        }
-      ]
-    },
-    {
-      "status": "open",
-      "legacyId": "continuation-regularity",
-      "group": "Ordinary strips and minimal discs",
-      "paper": "s3",
-      "paperLabel": "§3",
-      "id": "continuation-maps--breaking-physical-equation",
-      "title": "Derive the continuation equation of the coherent corrections",
-      "statement": "Let C be the coherent continuation correction family of continuation-maps--breaking-coherent-corrections: one choice, made once, of common constants, a neck threshold N and, for every allowed breaking b of the finite carrier and every R ≥ N, of the right inverse with range in the one-phase slice and a zero x_{b,R} of the retained restored completed continuation equation of the preglue of b at R, with the correction clause; g_{b,R} is the literal restored map of x_{b,R}. For every allowed breaking b and every R ≥ N, the map g_{b,R} satisfies the Floer equation of K — its s-dependent Hamiltonian and structure — at every point of the open strip.",
-      "needs": [
-        "continuation-maps--breaking-coherent-corrections",
-        "continuation-maps--breaking-smooth-recovery"
-      ],
-      "files": [
-        "JainFirst/Floer/ContinuationCore.lean",
-        "JainFirst/Pairwise/NativeSelectedContinuationRegularityData.lean"
-      ],
-      "evidence": "Open. The equation is the equation clause of ContinuationStrip (JainFirst/Floer/ContinuationCore.lean); the weighted section is the physical residual of RetainedNativeChart (JainFirst/Pairwise/NativeSelectedContinuationRegularityData.lean). Missing: the pointwise equation for g_{b,R}.",
-      "assumptions": "Retain the selected problem and allowed breaking b specified in continuation-maps--breaking-preglue, the original δ, and the same preglue, frames, phase and correction family; only thresholds may increase."
-    },
-    {
-      "status": "conditional",
-      "legacyId": "continuation-regularity",
-      "group": "Ordinary strips and minimal discs",
-      "paper": "s3",
-      "paperLabel": "§3",
-      "id": "continuation-maps--breaking-finite-energy",
-      "title": "Prove finite energy of the coherent continuation corrections",
-      "statement": "Let C be the coherent continuation correction family of continuation-maps--breaking-coherent-corrections: one choice, made once, of common constants, a neck threshold N and, for every allowed breaking b of the finite carrier and every R ≥ N, of the right inverse with range in the one-phase slice and a zero x_{b,R} of the retained restored completed continuation equation of the preglue of b at R, with the correction clause; g_{b,R} is the literal restored map of x_{b,R}. For every allowed breaking b and every R ≥ N, the continuation energy density of K along g_{b,R} is integrable on the open strip.",
-      "needs": [
-        "continuation-maps--breaking-coherent-corrections",
-        "continuation-maps--breaking-smooth-recovery",
-        "continuation-maps--breaking-physical-equation"
-      ],
-      "files": [
-        "JainFirst/Floer/ContinuationCore.lean",
-        "JainFirst/Floer/ContinuationEnergy.lean",
-        "JainFirst/Unconditional/ContinuationFiniteEnergy/Audit.lean",
-        "JainFirst/Unconditional/ContinuationFiniteEnergy/Compact.lean",
-        "JainFirst/Unconditional/ContinuationFiniteEnergy/FramedEnergy.lean",
-        "JainFirst/Unconditional/ContinuationFiniteEnergy/Moving.lean",
-        "JainFirst/Unconditional/ContinuationFiniteEnergy/Paper.lean",
-        "JainFirst/Unconditional/ContinuationFiniteEnergy/PreglueComponents.lean",
-        "JainFirst/Unconditional/ContinuationFiniteEnergy/PreglueLp.lean"
-      ],
-      "evidence": "Conditional on the unchanged original coherent-correction, smooth-recovery and physical-equation inputs. The general paperFiniteEnergy theorem applies to every supplied retained frame family, all nine original paper continuation constructors, both breaking signs and both moving directions, at the same positive weight and every originally admitted neck and state in the full original tube region. Original component end rates and exact exterior translations give the literal preglue longitudinal L2 estimate; the retained weighted coordinate and fixed readout transfer it to the same physical map; its original pointwise equation gives IntegrableOn (continuationDensity K g) openStrip. Apply this general theorem to C's own frames and selected states; no correction or geometric witness is reselected and no desired-map energy premise is assumed. Seven fresh roots, 24 complete public types, three complete contract bodies and all 129 declarations from six actual implementation origins (including 64 private declarations) passed the recursive standard-three axiom audit and independent original-contract/evidence review. Verification: blueprint/evidence/continuation-finite-energy-4210/verification.json; original-contract acceptance: blueprint/evidence/continuation-finite-energy-4210/contract-acceptance.json.",
-      "assumptions": "Retain the selected problem and allowed breaking b specified in continuation-maps--breaking-preglue, the original δ, and the same preglue, frames, phase and correction family; only thresholds may increase.",
-      "conditionalOn": [
-        {
-          "node": "continuation-maps--breaking-coherent-corrections",
-          "hypothesis": "One fixed original coherent correction family C, its common neck threshold N and the same regional states x_{b,R} for every allowed breaking b and every R >= N. The original closed correction ball lies in the same tube region; the retained frames, positive weight, preglues, phase and literal restored maps are those of C."
-        },
-        {
-          "node": "continuation-maps--breaking-smooth-recovery",
-          "hypothesis": "For every original member of that same C and every R >= N, its literal restored map is smooth on the closed strip. The original state, datum, weight, frame, phase, boundary tracks and full chord paths are retained."
-        },
-        {
-          "node": "continuation-maps--breaking-physical-equation",
-          "hypothesis": "For every original member of that same C and every R >= N, its literal restored map satisfies the original pointwise continuation equation of K on the open strip, retaining K, its Hamiltonian and structure and that same map."
-        }
-      ]
-    },
-    {
-      "status": "conditional",
-      "legacyId": "continuation-regularity",
-      "group": "Ordinary strips and minimal discs",
-      "paper": "s3",
-      "paperLabel": "§3",
-      "id": "continuation-maps--breaking-physical-jets",
-      "title": "Converge the physical jets of the coherent continuation recoveries",
-      "statement": "Let C be the coherent continuation correction family of continuation-maps--breaking-coherent-corrections: one choice, made once, of common constants, a neck threshold N and, for every allowed breaking b of the finite carrier and every R ≥ N, of the right inverse with range in the one-phase slice and a zero x_{b,R} of the retained restored completed continuation equation of the preglue of b at R, with the correction clause; g_{b,R} is the literal restored map of x_{b,R}. For every allowed breaking b and every sequence R_n ≥ N tending to infinity, along the whole sequence the native recoveries of x_{b,R_n} converge to w, and their translates by the shift of the end level (by −R_n at the negative end, by +R_n at the positive end) converge to the end level u, in every chart derivative within the closed strip, uniformly on every compact subset of the closed strip that the limit maps into the chart domain.",
-      "needs": [
-        "continuation-maps--breaking-coherent-corrections",
-        "continuation-maps--breaking-smooth-recovery",
-        "continuation-maps--breaking-physical-equation",
-        "continuation-maps--breaking-finite-energy"
-      ],
-      "files": [
-        "JainFirst/Unconditional/StageGluing/Recovery/General.lean",
-        "JainFirst/Floer/ContinuationCore.lean",
-        "JainFirst/Unconditional/ContinuationJets/CentralRecovery.lean",
-        "JainFirst/Unconditional/ContinuationJets/CentralFixed.lean",
-        "JainFirst/Unconditional/ContinuationJets/CentralMoving.lean",
-        "JainFirst/Unconditional/ContinuationJets/CentralPaperGeometry.lean",
-        "JainFirst/Unconditional/ContinuationJets/CoherentFamilies.lean",
-        "JainFirst/Unconditional/ContinuationJets/CompactApplication.lean",
-        "JainFirst/Unconditional/ContinuationJets/EndpointEquation.lean",
-        "JainFirst/Unconditional/ContinuationJets/EndpointJets.lean",
-        "JainFirst/Unconditional/ContinuationJets/EndpointPaperGeometry.lean",
-        "JainFirst/Unconditional/ContinuationJets/Paper.lean",
-        "JainFirst/Unconditional/ContinuationJets/PaperClosedLabels.lean",
-        "JainFirst/Unconditional/ContinuationJets/RetainedFamilies.lean",
-        "JainFirst/Unconditional/ContinuationJets/ApplicationAudit.lean"
-      ],
-      "evidence": "Conditional. paperPhysicalJets and retainedPaperPhysicalJets prove the original physical-jet convergence for all nine retained continuation classes, both breaking signs and both moving directions, on the same correction states and literal restored maps. The untranslated centre and the −R/+R endpoint translates converge along every original cofinal sequence in every chart derivative within the closed strip, uniformly on every admissible compact. Exactly the four named predecessor conclusions on that same family remain inputs. Proof e5c73b8dd1ce617983554552d2610fa97e990345 passed fresh checks for the twelve implementations and ApplicationAudit in run 48356443837, attempt 1. The actual audit and independent review cover 44 public types, 10 contract-definition bodies, 12 imported recovery/native-strip fields and all 217 owned declarations, with only Std3 recursive axioms. Successful evidence: docs/validation/continuation-physical-jets-application-a822/hosted-attempt-04/; original-contract acceptance: docs/validation/continuation-physical-jets-application-a822/final-review/emitted-original-contract-review-v4.json; source-bound compiler evidence review: docs/validation/continuation-physical-jets-application-a822/final-review/hosted-fourth-evidence-review-v4-corrected.json.",
-      "assumptions": "Retain the selected problem and allowed breaking b specified in continuation-maps--breaking-preglue, the original δ, and the same preglue, frames, phase and correction family; only thresholds may increase.",
-      "conditionalOn": [
-        {
-          "node": "continuation-maps--breaking-coherent-corrections",
-          "hypothesis": "One fixed original coherent continuation correction family C, with its common neck threshold N, positive rate κ, exponential correction bound and the same regional zeros x_{b,R} for every allowed breaking b and every R ≥ N. Retain the selected problem, original positive weight δ, preglues, frames, one-phase slice and literal restored tube maps of C; increasing a threshold only restricts that same family."
-        },
-        {
-          "node": "continuation-maps--breaking-smooth-recovery",
-          "hypothesis": "For every original state x_{b,R} of that same C and every R ≥ N, its literal restored map is smooth on the closed strip, satisfies the original lower and upper brane or moving-track conditions of K, and has the full original chord paths as its limits at both strip ends. The native recovery has exactly this map, with no change of state, phase, weight or retained frames."
-        },
-        {
-          "node": "continuation-maps--breaking-physical-equation",
-          "hypothesis": "For every original state x_{b,R} of that same C and every R ≥ N, its literal restored map satisfies the physical Floer equation of the original continuation datum K at every point of the open strip, with K’s s-dependent Hamiltonian and almost-complex structure unchanged."
-        },
-        {
-          "node": "continuation-maps--breaking-finite-energy",
-          "hypothesis": "For every original state x_{b,R} of that same C and every R ≥ N, the continuation energy density of the same original datum K along its literal restored map is integrable on the open strip."
-        }
-      ]
-    },
-    {
-      "status": "conditional",
-      "legacyId": "continuation-regularity",
-      "group": "Ordinary strips and minimal discs",
-      "paper": "s3",
-      "paperLabel": "§3",
-      "id": "continuation-maps--breaking-energy-convergence",
-      "title": "Converge the energies of the coherent continuation recoveries",
-      "statement": "Let C be the coherent continuation correction family of continuation-maps--breaking-coherent-corrections: one choice, made once, of common constants, a neck threshold N and, for every allowed breaking b of the finite carrier and every R ≥ N, of the right inverse with range in the one-phase slice and a zero x_{b,R} of the retained restored completed continuation equation of the preglue of b at R, with the correction clause; g_{b,R} is the literal restored map of x_{b,R}. For every allowed breaking b, the continuation energies of the native recoveries of x_{b,R} converge to E(w) + E(u) as R tends to infinity, E(u) the energy of the end level for its end datum.",
-      "needs": [
-        "continuation-maps--breaking-coherent-corrections",
-        "continuation-maps--breaking-physical-equation"
-      ],
-      "files": [
-        "JainFirst/Unconditional/ContinuationEnergyConvergence/Audit.lean",
-        "JainFirst/Unconditional/ContinuationEnergyConvergence/CoefficientCompact.lean",
-        "JainFirst/Unconditional/ContinuationEnergyConvergence/CompactImage.lean",
-        "JainFirst/Unconditional/ContinuationEnergyConvergence/Consumer.lean",
-        "JainFirst/Unconditional/ContinuationEnergyConvergence/Curvature.lean",
-        "JainFirst/Unconditional/ContinuationEnergyConvergence/DensityComparison.lean",
-        "JainFirst/Unconditional/ContinuationEnergyConvergence/EnergyComparison.lean",
-        "JainFirst/Unconditional/ContinuationEnergyConvergence/EnergyQuadratic.lean",
-        "JainFirst/Unconditional/ContinuationEnergyConvergence/Family.lean",
-        "JainFirst/Unconditional/ContinuationEnergyConvergence/FamilyContract.lean",
-        "JainFirst/Unconditional/ContinuationEnergyConvergence/FramedEnergyComparison.lean",
-        "JainFirst/Unconditional/ContinuationEnergyConvergence/NeckLimit.lean",
-        "JainFirst/Unconditional/ContinuationEnergyConvergence/Paper.lean",
-        "JainFirst/Unconditional/ContinuationEnergyConvergence/Preglue.lean",
-        "JainFirst/Unconditional/ContinuationEnergyConvergence/PreglueBound.lean",
-        "JainFirst/Unconditional/ContinuationEnergyConvergence/PreglueEnergy.lean",
-        "JainFirst/Unconditional/ContinuationEnergyConvergence/Readout.lean",
-        "JainFirst/Unconditional/ContinuationEnergyConvergence/RetainedFamilies.lean",
-        "JainFirst/Unconditional/ContinuationEnergyConvergence/SpliceIntegral.lean",
-        "JainFirst/Unconditional/ContinuationEnergyConvergence/VelocityL2.lean",
-        "JainFirst/Unconditional/ContinuationEnergyConvergence/WeightedL2.lean",
-        "JainFirst/Unconditional/ContinuationSmoothRecovery/Consumer.lean",
-        "JainFirst/Unconditional/ContinuationSmoothRecovery/Paper.lean",
-        "JainFirst/Unconditional/ContinuationFiniteEnergy/Paper.lean",
-        "JainFirst/Floer/ContinuationEnergy.lean"
-      ],
-      "evidence": "Conditional on the same original coherent correction family and its physical-equation supplier. The complete universal original-state application is proved for all nine paper constructors, both breaking signs and all real neck lengths tending to infinity. Literal translated exterior tails and exponential splice estimates give preglue tame-energy convergence; the original positive weighted correction bound yields the ambient L2 derivative error, and compact quadratic-density comparison transfers energy to the same restored map. Smooth recovery and finite energy are constructed internally for that map, without reselecting states, frames, phase, boundary tracks or endpoints. The old class-area/jet-limit route is unnecessary. The accepted original packet checks 21 fresh roots, 20 implementation origins, 378 actual-origin declarations, 91 actual public types and 18 expanded definition bodies with recursive axioms restricted to propext, Classical.choice and Quot.sound. Original evidence: blueprint/evidence/continuation-energy-convergence-5b52/accepted-d1fe/packet/evidence-review.json; independent full original-contract acceptance: blueprint/evidence/continuation-energy-convergence-5b52/accepted-d1fe/acceptance.json. No manuscript error is asserted.",
-      "assumptions": "Retain the selected problem and allowed breaking b specified in continuation-maps--breaking-preglue, the original δ, and the same preglue, frames, phase and correction family; only thresholds may increase.",
-      "conditionalOn": [
-        {
-          "node": "continuation-maps--breaking-coherent-corrections",
-          "hypothesis": "One fixed original coherent continuation correction family C, with its common neck threshold N, positive decay rate and original exponential correction bound, and the same regional zeros x_{b,R} for every allowed breaking b and every R >= N. Retain C's selected problems, original positive weight delta, literal preglues, retained frames, complete coordinate regions, one-phase slice, boundary tracks and full chord paths. No family, inverse, state or threshold is reselected."
-        },
-        {
-          "node": "continuation-maps--breaking-physical-equation",
-          "hypothesis": "For every original state x_{b,R} of that same C and every R >= N, its literal restored tube map satisfies the pointwise physical Floer equation of the original continuation datum K on the open strip, with the same Hamiltonian, almost-complex structure, weight, phase, frames, full endpoints and boundary tracks. Smooth recovery and finite energy of that same map are derived internally by the accepted original universal recovery theorems."
-        }
-      ]
-    },
-    {
       "status": "open",
       "legacyId": "continuation-regularity",
       "group": "Ordinary strips and minimal discs",
@@ -18470,20 +18228,13 @@
       "title": "Compute the index of the coherent continuation recoveries",
       "statement": "Let C be the coherent continuation correction family of continuation-maps--breaking-coherent-corrections: one choice, made once, of common constants, a neck threshold N and, for every allowed breaking b of the finite carrier and every R ≥ N, of the right inverse with range in the one-phase slice and a zero x_{b,R} of the retained restored completed continuation equation of the preglue of b at R, with the correction clause; g_{b,R} is the literal restored map of x_{b,R}. There is a neck N′ ≥ N, common to the finite carriers, such that for every allowed breaking b and every R ≥ N′ the native recovery of x_{b,R} has index one: in a realized continuation chart at δ centred at it the state derivative of the section of K is Fredholm of index one.",
       "needs": [
-        "continuation-maps--breaking-sliced-inverse",
-        "continuation-maps--breaking-coherent-corrections",
-        "continuation-maps--breaking-smooth-recovery",
-        "continuation-maps--breaking-physical-equation",
-        "continuation-maps--breaking-finite-energy",
-        "continuation-analysis--native-local-zeros",
-        "continuation-analysis--fredholm",
-        "continuation-regularity"
+        "continuation-maps--breaking-coherent-corrections"
       ],
       "files": [
         "JainFirst/Pairwise/NativeSelectedContinuationRegularityData.lean",
         "JainFirst/Pairwise/NativeSelectedContinuationZeroChartsSelectedHomeomorph.lean"
       ],
-      "evidence": "Open. The index is that of RetainedNativeChart.stateLinearization (JainFirst/Pairwise/NativeSelectedContinuationRegularityData.lean). Template: local-index-gluing--stage-coherent-recovered-index-two. Missing: the index attachment of the continuation recoveries.",
+      "evidence": "Open. The index is that of RetainedNativeChart.stateLinearization (JainFirst/Pairwise/NativeSelectedContinuationRegularityData.lean). Template: local-index-gluing--stage-coherent-recovered-index-two. Missing: the index attachment of the continuation recoveries. Same-C smoothness, the pointwise physical equation and integrability are direct deductions from the original coherent correction and accepted universal theorems. This only substitutes the recovery prerequisites: the complete original index construction, perturbation estimates and chart comparisons remain Open. Coefficient-class addition alone does not identify the collared class used by the index formula; the proposed shortcut was rejected. See evidence/proof-reduction-920f/fixed-k-review.md.",
       "assumptions": "Retain the selected problem and allowed breaking b specified in continuation-maps--breaking-preglue, the original δ, and the same preglue, frames, phase and correction family; only thresholds may increase. Prove the full preglue derivative has index one from its codimension-one slice isomorphism, continue that Fredholm index to the small corrected zero, and identify it with the original retained continuation index at the literal recovered map. This identification is part of this action; onto-only chart transfer does not prove it."
     },
     {
@@ -18507,48 +18258,6 @@
       "paperLabel": "§3"
     },
     {
-      "status": "conditional",
-      "legacyId": "continuation-regularity",
-      "group": "Ordinary strips and minimal discs",
-      "paper": "s3",
-      "paperLabel": "§3",
-      "id": "continuation-maps--breaking-value-uniqueness",
-      "title": "Identify small-valued sliced continuation zeros with the corrections",
-      "statement": "For each required selected K and its retained correction family there are ν>0 and a neck threshold such that every zero of the same restored section, in its coordinate region and one-phase slice, whose continuous coordinate values have sup norm at most ν equals the retained correction x_b,R.",
-      "needs": [
-        "continuation-maps--breaking-coherent-corrections",
-        "continuation-maps--breaking-nonlinear-remainder",
-        "continuation-maps--breaking-uniform-frames",
-        "continuation-maps--breaking-phase-slice",
-        "continuation-maps--breaking-equation-continuity"
-      ],
-      "files": [
-        "JainFirst/Unconditional/CollarValueUniqueness/Stage.lean",
-        "JainFirst/Unconditional/StageCoherentCorrections/Interfaces.lean",
-        "JainFirst/Unconditional/ContinuationBreakingValueUniqueness/Core.lean",
-        "JainFirst/Unconditional/ContinuationBreakingValueUniqueness/Family.lean",
-        "JainFirst/Unconditional/ContinuationBreakingValueUniqueness/Classes.lean",
-        "JainFirst/Unconditional/ContinuationBreakingValueUniqueness/Paper.lean",
-        "JainFirst/Unconditional/ContinuationBreakingValueUniqueness/Audit.lean"
-      ],
-      "evidence": "Conditional application. ContinuationBreakingValueUniqueness.exists_value_uniqueness proves the original per-breaking conclusion for every supplied retained frame family and the same supplied correction: every zero in the full original tube region and physical phase kernel, with sufficiently small continuous coordinate values, equals that correction after a later neck. compact_exists_value_uniqueness and moving_exists_value_uniqueness give the literal applications at each allowed negative or positive breaking. The value-form remainder estimate derives source-norm smallness internally; the projected defect tends to zero by the same selected zero and the existing quadratic estimate. No new residual-decay premise, unknown-zero source bound, uniqueness premise, norm transport or replacement witness is used. PaperValueUniqueness and paperValueUniqueness retain all nine original selected constructors, both breaking signs, both moving directions and the unchanged positive original packet weight. Additional finite-carrier assembly gives common constants after an arbitrary finite carrier and its corrections are supplied; it assumes no finiteness of the entire BreakingIndex. The original coherent-corrections prerequisite already includes the retained finite carriers. The three original unfinished realization inputs below remain explicit; this deduction does not construct their correction, inverse, physical phase or neck-continuous equation family. Accepted actual native evidence: docs/validation/continuation-breaking-value-uniqueness-573d/hosted-48456081570/independent-verification-report.json; independent original-contract review: docs/validation/continuation-breaking-value-uniqueness-573d/hosted-48456081570/original-contract-acceptance.json. Run 48456081570/1 freshly checked all five owned roots and audited 123 declarations with only the three standard axioms.",
-      "assumptions": "Retain the selected problem and allowed breaking b specified in continuation-maps--breaking-preglue, the original δ, and the same preglue, frames, phase and correction family; only thresholds may increase. The absorption estimate must be proved in the fixed original completion. Its intermediate norm bound is part of the proof of this uniqueness statement, not an additional output.",
-      "conditionalOn": [
-        {
-          "node": "continuation-maps--breaking-coherent-corrections",
-          "hypothesis": "For the same selected K, allowed breaking, original positive weight and retained frames, supply the already selected coherent correction and its retained sliced inverse on a final neck ray. Use the same positive uniform inverse bound, DF_b,R(0) composed with Q_b,R equal to the identity, and range Q_b,R equal to the kernel of the already selected physical phase. Retain the same x_b,R in that range with F_b,R(x_b,R)=0 and its original exponential norm bound, which supplies a norm majorant tending to zero. These are projections of the original coherent data; the value-uniqueness deduction does not use or assume its stored small-ball uniqueness. The original coherent statement already supplies common data on finite retained carriers; no finiteness of the full BreakingIndex and no new prerequisite is added."
-        },
-        {
-          "node": "continuation-maps--breaking-phase-slice",
-          "hypothesis": "Realize the same original physical end phase and its continuous linear functional on the retained weighted source, identifying the physical zero-phase condition throughout the original coordinate region with that functional's kernel, for the original negative or positive translation convention. Preserve that phase when applying the supplied-correction theorem. The equality between this kernel and the right-inverse range comes from the same retained coherent inverse, not from phase construction alone. This deduction does not construct the physical phase, prove its normalization or replace it."
-        },
-        {
-          "node": "continuation-maps--breaking-equation-continuity",
-          "hypothesis": "Retain the original pending realization of one neck-continuous tube/section family, with the original local bounded source/target trivializations, boundary trace spaces, weight and physical readout, as specified by this prerequisite. Apply the universal value-uniqueness theorem to that same admissible family and the corrections already chosen on it. The fixed-equation implication itself requires no additional continuity hypothesis and does not construct those trivializations or their C1 continuity; this item preserves the original realization prerequisite without adding a residual-decay or source-smallness input."
-        }
-      ]
-    },
-    {
       "status": "open",
       "legacyId": "continuation-regularity",
       "group": "Ordinary strips and minimal discs",
@@ -18566,54 +18275,6 @@
       ],
       "evidence": "Open. OriginalPairPhysicalPhaseSlices supplies the ordinary two-phase template, not this one-phase continuation normalization.",
       "assumptions": "Retain the selected problem and allowed breaking b specified in continuation-maps--breaking-preglue, the original δ, and the same preglue, frames, phase and correction family; only thresholds may increase. The phase is the one fixed in breaking-phase-slice and the limiting autonomous representative is unchanged. The central continuation map is not translated."
-    },
-    {
-      "status": "conditional",
-      "legacyId": "continuation-regularity",
-      "group": "Ordinary strips and minimal discs",
-      "paper": "s3",
-      "paperLabel": "§3",
-      "id": "continuation-maps--breaking-preglue-closeness",
-      "title": "Control nearby strips on the whole continuation preglue",
-      "statement": "For every sequence converging to b and the necks R_n chosen by breaking-phase-normalization, the sup-distance on the entire compactified square between v_n and the same retained preglue U_b,R_n tends to zero.",
-      "needs": [
-        "continuation-maps--breaking-phase-normalization",
-        "continuation-maps--breaking-preglue",
-        "continuation-maps--index-one-broken-convergence",
-        "continuation-analysis--end-jets"
-      ],
-      "files": [
-        "JainFirst/Unconditional/Gluing/StripBrokenConvergence.lean",
-        "JainFirst/Unconditional/ContinuationPreglueCloseness/EnergyExhaustion.lean",
-        "JainFirst/Unconditional/ContinuationPreglueCloseness/NativeResidual.lean",
-        "JainFirst/Unconditional/ContinuationPreglueCloseness/Readings.lean",
-        "JainFirst/Unconditional/ContinuationPreglueCloseness/TwoLevelControl.lean",
-        "JainFirst/Unconditional/ContinuationPreglueCloseness/NativeControl.lean",
-        "JainFirst/Unconditional/ContinuationPreglueCloseness/NormalizedControl.lean",
-        "JainFirst/Unconditional/ContinuationPreglueCloseness/PreglueValues.lean",
-        "JainFirst/Unconditional/ContinuationPreglueCloseness/Windows.lean",
-        "JainFirst/Unconditional/ContinuationPreglueCloseness/NativeComparison.lean",
-        "JainFirst/Unconditional/ContinuationPreglueCloseness/NativeConfinement.lean",
-        "JainFirst/Unconditional/ContinuationPreglueCloseness/CompactControl.lean",
-        "JainFirst/Unconditional/ContinuationPreglueCloseness/MovingControl.lean",
-        "JainFirst/Unconditional/ContinuationPreglueCloseness/PaperControl.lean",
-        "JainFirst/Unconditional/ContinuationPreglueCloseness/NativeProperty.lean",
-        "JainFirst/Unconditional/ContinuationPreglueCloseness/Paper.lean",
-        "JainFirst/Unconditional/ContinuationPreglueCloseness/OriginalConvergence.lean",
-        "JainFirst/Unconditional/ContinuationPreglueCloseness/Audit.lean"
-      ],
-      "evidence": "Conditional. Fresh Lean validation of the exact 17-root contribution proves whole-square convergence to the same retained continuation preglue for both signs and all nine paper families, from the original smooth component readings, total-energy convergence and phase-normalized necks. Residual-window vanishing and complete neck/tail confinement are derived internally from the original total-energy limit. The original same-witness phase-normalization and index-one broken-convergence inputs remain outstanding. Accepted evidence: genuine push run 48515247291/1 at b10eb80dce8dbda315c1ee2ddd474a6db25a0314, 102 fresh facets, 42 public heads, eight expanded contracts and an exhaustive audit of 221 declarations in 16 implementation origins using only propext, Classical.choice and Quot.sound. See blueprint/evidence/continuation-preglue-closeness-69a1/acceptance.json and its two independent original-contract/evidence reviews.",
-      "assumptions": "Retain the selected problem and allowed breaking b specified in continuation-maps--breaking-preglue, the original δ, and the same preglue, frames, phase and correction family; only thresholds may increase. Local convergence on the components is insufficient: this statement includes the complete joining neck and both outer tails, using the energy-convergence clause of strip-level convergence.",
-      "conditionalOn": [
-        {
-          "node": "continuation-maps--breaking-phase-normalization",
-          "hypothesis": "For the same retained breaking pair, original strip sequence and retained chord-flow chart, provide the supplied necks R(n) tending to infinity with R(n) - |a(n)| tending to zero for the same shift a occurring in the original strip-level convergence. Keep the same end representative, preglue and frame/phase choices."
-        },
-        {
-          "node": "continuation-maps--index-one-broken-convergence",
-          "hypothesis": "Provide the original strip-level convergence to that same retained central strip and end representative: the central smooth reading at zero, the endpoint smooth reading at the original shift a tending to the specified signed infinity, and total energy tending to the sum of those same components' energies."
-        }
-      ]
     },
     {
       "status": "proved",
@@ -18720,13 +18381,10 @@
       "statement": "For each allowed breaking b and every sequence v_n in the native index-one K fibre, v_n converges to b at strip level if and only if, for every R₁ larger than the collar threshold, v_n eventually lies in {g_b,R : R>R₁}. Here strip-level convergence means C^∞ local convergence to the unshifted K-component and the translated autonomous component, together with convergence of total energy to their sum.",
       "needs": [
         "continuation-maps--breaking-recovered-index-one",
-        "continuation-maps--breaking-limit-uniqueness",
-        "continuation-maps--breaking-energy-convergence",
         "capped-weights--continuation-coherent-class-addition",
         "generic-topology--proper-ray",
         "generic-topology--escape-from-unique-limits",
-        "continuation-maps--breaking-value-uniqueness",
-        "continuation-maps--breaking-preglue-closeness",
+        "continuation-maps--breaking-phase-normalization",
         "continuation-maps--breaking-nearby-coordinates",
         "continuation-maps--breaking-native-zero-readback"
       ],
@@ -18734,7 +18392,7 @@
         "JainFirst/Unconditional/Gluing/SliceCoverage.lean",
         "JainFirst/Unconditional/Gluing/StripBrokenConvergence.lean"
       ],
-      "evidence": "Open. Template consumer: stripCover_of_sliceCloseness (JainFirst/Unconditional/Gluing/SliceCoverage.lean) for autonomous strips. Missing: the coverage of the continuation collars. The exact existing EVERY-old-physical-tail criterion is preserved. Strict tail equalities/cofinality transfer it to EVERY new native collar tail; the new reciprocal ray coordinate is not R. Original phase, coordinates, slice-closeness and value uniqueness remain. The reconciled direct deduction preserves every current same-data prerequisite and every surviving contract, including PR233's checked-application interfaces. See evidence/proof-reduction-abd9/reconciled-summary.md.",
+      "evidence": "Open. Template consumer: stripCover_of_sliceCloseness (JainFirst/Unconditional/Gluing/SliceCoverage.lean) for autonomous strips. Missing: the coverage of the continuation collars. The exact existing EVERY-old-physical-tail criterion is preserved. Strict tail equalities/cofinality transfer it to EVERY new native collar tail; the new reciprocal ray coordinate is not R. Original phase, coordinates, slice-closeness and value uniqueness remain. The reconciled direct deduction preserves every current same-data prerequisite and every surviving contract, including PR233's checked-application interfaces. See evidence/proof-reduction-abd9/reconciled-summary.md. The same-map recovery, equation, energy, physical jets, energy convergence, unique limits, value uniqueness and whole-square preglue comparison follow by the preserved exact universal applications. The original recovered-index action remains Open with its full original index construction; the coefficient-class shortcut was rejected because no bridge to the collared class has been supplied. All original extraction, inverse/correction, phase, index/class, ray and coverage suppliers remain. See evidence/proof-reduction-920f/fixed-k-review.md and conditional-applications-review.md.",
       "assumptions": "Retain the selected problem and allowed breaking b specified in continuation-maps--breaking-preglue, the original δ, and the same preglue, frames, phase and correction family; only thresholds may increase. This is the boundary convergence identity for the same collar space. It is proved before compactness and must hold for every collar tail, not merely one neighbourhood."
     },
     {
