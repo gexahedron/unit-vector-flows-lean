@@ -20,17 +20,16 @@ import urllib.request
 
 REPOSITORY = "gexahedron/unit-vector-flows-lean"
 BRANCH = "refs/heads/codex/ea06-disc-render-baseline"
-BASELINE = "ddf9be6c554ab60181fd0a97709930fd7aa34159"
+BASELINE = "f983ea012673ad8cb7857c61e0e7ad12d7efe39e"
 BUILDER_SHA = "fc093a10268a451ec0e5d98912535f4ea27e91b7c8b273bc45603151d57d8eb3"
 TARGET = "collar-coverage--disc-raw-full-convergence"
-TARGET_DIGEST = "87af4ba5cdf8fcdc90a2ef081564058c37b37c3f42bca9cf3d328a260a3747b5"
+TARGET_DIGEST = "193b0b0a3eedc72fdcaf1d5ef16a78ad71bb46889eb688ce009be4f6f59c12df"
 NEEDS = [
     "ordinary-low-dimensional-compactification--disc-face-buildings",
     "ordinary-low-dimensional-compactification--disc-gauge-clauses",
     "ordinary-low-dimensional-compactification--disc-vertex-map-clauses",
     "equation-convergence--punctured-level-clauses",
     "collar-coverage--disc-physical-jets",
-    "face-pregluing--disc-coherent-finite-energy",
 ]
 HELPER = "tools/blueprint/disc_raw_full_convergence_ea06_baseline.py"
 WORKFLOW = ".github/workflows/disc-raw-full-convergence-ea06-baseline.yml"
@@ -270,14 +269,14 @@ def action_digest(node):
 def original_contract(repo):
     data = read_json(repo / "blueprint/milestones.json")
     nodes = {node["id"]: node for node in data["nodes"]}
-    require(len(nodes) == len(data["nodes"]) == 722, "baseline node inventory changed")
-    require(sum(len(n["needs"]) for n in nodes.values()) == 1815, "baseline edges changed")
+    require(len(nodes) == len(data["nodes"]) == 697, "baseline node inventory changed")
+    require(sum(len(n["needs"]) for n in nodes.values()) == 1740, "baseline edges changed")
     counts = dict(Counter(n["status"] for n in nodes.values()))
-    require(counts == {"proved": 614, "open": 95, "conditional": 13},
+    require(counts == {"proved": 604, "open": 82, "conditional": 11},
             "baseline status counts changed")
     target = nodes[TARGET]
     require(target["status"] == "open" and target["needs"] == NEEDS,
-            "raw target or its six current needs changed")
+            "raw target or its five current needs changed")
     require(action_digest(target) == TARGET_DIGEST, "raw original contract digest changed")
     require(nodes["generic-topology--compact-path-arcs"]["status"] == "proved",
             "peer compact-path acceptance lost")
@@ -285,8 +284,8 @@ def original_contract(repo):
     require(set(audit["activeContracts"]) == set(nodes), "source audit action inventory changed")
     require(audit["activeContracts"][TARGET]["nodeSha256"] == TARGET_DIGEST,
             "raw source-review binding changed")
-    require(len(audit["sourceSha256"]) == 3319, "baseline source audit inventory changed")
-    return {"nodes": 722, "edges": 1815, "status_counts": counts,
+    require(len(audit["sourceSha256"]) == 3323, "baseline source audit inventory changed")
+    return {"nodes": 697, "edges": 1740, "status_counts": counts,
             "target": target, "target_source_review": audit["activeContracts"][TARGET],
             "source_audit_sources": len(audit["sourceSha256"]),
             "peer_compact_path_status": nodes["generic-topology--compact-path-arcs"]["status"]}
@@ -411,7 +410,7 @@ def build(args):
             "outputs_before": [before_map[x] for x in OUTPUTS],
             "outputs_after": [after_map[x] for x in OUTPUTS],
             "tracked_changed_paths": sorted(changed), "original_contract": before_contract,
-            "target_still_open": True, "six_needs_unchanged": True,
+            "target_still_open": True, "five_needs_unchanged": True,
             "frozen_geometry_unchanged": True, "no_lean_invocation": True,
             "no_candidate_metadata_applied": True, "no_ref_mutation": True,
         }
@@ -421,7 +420,7 @@ def build(args):
             "This run rebuilt the actual pinned baseline page with the unchanged renderer. "
             "The complete payload and HTML agree with committed output except for the actual generated timestamp; "
             "the SVG, archived page and bundled page are byte-exact. All required input bytes and modes remained unchanged.\n\n"
-            "The raw-disc action remains Open with all six current needs. Peer compact-path acceptance is preserved. "
+            "The raw-disc action remains Open with all five current needs. Peer compact-path acceptance is preserved. "
             "This is baseline source/render evidence only: no Lean execution, candidate promotion, proof acceptance, or Git ref mutation.\n"
         )
         invocation.update({"finished": utc(), "result": "pass"})
@@ -430,7 +429,7 @@ def build(args):
             "schema": "raw-disc-baseline-summary-v1", "acceptance": "none", "result": "pass",
             "mode": "baseline-only", "baseline_commit": BASELINE,
             "controller_commit": binding["commit"], "target_status": "open",
-            "counts": before_contract["status_counts"], "nodes": 722, "edges": 1815,
+            "counts": before_contract["status_counts"], "nodes": 697, "edges": 1740,
             "report_sha256": file_sha(output / "baseline-render-report.json"),
             "input_inventory_sha256": file_sha(output / "baseline-inputs.json"),
             "invocation_sha256": file_sha(output / "invocation.json"),
