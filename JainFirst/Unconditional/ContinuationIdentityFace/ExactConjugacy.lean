@@ -96,6 +96,7 @@ variable {E W H M B₀ B₁ H₀ H₁ N₀ N₁ : Type}
   (T' : CobordismFixedBoundaryCompactTube i j₀ j₁ u.map G.matrix)
 
 include hZero in
+omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ W] in
 private theorem selectionTube_ambientResidual_zero
     (Jt : ℝ × W → W →L[ℝ] W)
     (hJt : ∀ t (x : M) (v : TangentSpace I x),
@@ -105,22 +106,15 @@ private theorem selectionTube_ambientResidual_zero
     tubeAmbientResidual Jt (selectionTube T) z (0 : E × E × E) = 0 := by
   have hzc : z ∈ Floer.closedStrip := Ioo_subset_Icc_self hz
   have hn := stripClosed_mem_nhds hz
-  have hτ : DifferentiableAt ℝ (selectionTube T) (z, (0 : E)) :=
-    ((contDiffOn_selectionTube T u.smooth).contDiffAt
-      (prod_mem_nhds hn univ_mem)).differentiableAt (by simp)
   have hmap : (fun w : Point ↦ selectionTube T (w, (0 : E))) = i ∘ stripMap u.map :=
     funext (selectionTube_zero T)
   have hD (v : Point) : horizontal (selectionTube T) z 0 v =
       mfderiv I 𝓘(ℝ, W) i (stripMap u.map z)
         (mfderiv 𝓘(ℝ, Point) I (stripMap u.map) z v) := by
-    have hd := fderiv_tube_section_apply (τ := selectionTube T)
-      (y := fun _ : Point ↦ (0 : E)) hτ (differentiableAt_const _) v
-    rw [hmap] at hd
-    simp only [fderiv_const, zero_apply, map_zero, add_zero] at hd
-    have hp := mfderiv_comp z (i.contMDiff.mdifferentiableAt (by simp))
-      (((u.smooth z hzc).contMDiffAt hn).mdifferentiableAt (by simp))
+    have hp := mfderiv_comp_apply z (i.contMDiff.mdifferentiableAt (by simp))
+      (((u.smooth z hzc).contMDiffAt hn).mdifferentiableAt (by simp)) v
     rw [mfderiv_eq_fderiv] at hp
-    exact hd.symm.trans (DFunLike.congr_fun hp v)
+    exact (congrArg (fun f : Point → W ↦ fderiv ℝ f z v) hmap).trans hp
   have hEq := u.equation z hz
   rw [stripTimeDerivative,
     show (fun x ↦ A.hamiltonian (z.2, x)) = fun _ ↦ 0 from funext (hZero z.2),
@@ -141,6 +135,12 @@ geometric bound, with no new asymptotic or regularity assumption. -/
 theorem sectionFrame_firstJetBound :
     ∃ K ≥ (0 : ℝ), ∀ z ∈ Floer.closedStrip,
       ‖fderivWithin ℝ (stripMap F.matrix) Floer.closedStrip z‖ ≤ K := by
+  let : NormedAddCommGroup (CobordismFixedBoundarySpatialJets E W) := by
+    unfold CobordismFixedBoundarySpatialJets
+    infer_instance
+  let : NormedSpace ℝ (CobordismFixedBoundarySpatialJets E W) := by
+    unfold CobordismFixedBoundarySpatialJets
+    infer_instance
   let χ := cobordismFixedBoundary_physicalFeatures i u.map F.matrix
   let p : CobordismFixedBoundaryFeatures E W →L[ℝ] (E →L[ℝ] W) :=
     (ContinuousLinearMap.snd ℝ W (E →L[ℝ] W)).comp
