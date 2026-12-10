@@ -53,22 +53,32 @@ OWN_FILES = {
     "ci/lean/contributions/continuation-homotopy-small-energy-20261210-f15f.json",
     "tools/lean/continuation_homotopy_small_energy_audit_f15f.py",
 }
-ALLOWED_MODIFIED = set(METADATA + FROZEN + GENERATED + ("README.md", "blueprint/coordination.md"))
+PEER_METADATA = ("blueprint/atomic/decisions.json", "blueprint/atomic/manifest.json", "leftover_plan.md")
+HISTORY_ADDITION = "blueprint/atomic/history/further-proof-reduction-7257-before.json"
+ALLOWED_MODIFIED = set(METADATA + FROZEN + GENERATED + PEER_METADATA
+                       + ("README.md", "blueprint/coordination.md"))
 REVIEWED_DISJOINT_CHANGES = {
     "JainFirst/Pairwise/NativeRelativeContinuationSectionMovingAttachment.lean":
         ("ef80048bcd57012e9fc7eff55fb47b3eced98017", "ae95ac4149ed370a9b7e77589761ff67eb75a1ee"),
     "JainFirst/Pairwise/NativeRelativeContinuationSectionMovingSelectedAttachment.lean":
         ("8cd59791d9e0cbe9bf058570efe23cba828a235b", "8cacd7bfdd2845d6564cc0552735e85ae3fd0f54"),
 }
-REVIEWED_PAPER_CONVENTION_CHANGES = {
+REVIEWED_PAPER_CHANGES = {
     "paper/v2_simplified_main/s2_flows_bridgeless_graphs.tex":
-        ("989aa144cb30cfc23a40119ad34f10212b403f1c", "2525db4a4ac10a6e47f89027f1e264013f0d13ad"),
+        ("989aa144cb30cfc23a40119ad34f10212b403f1c", "e3e8e195aaad7acdf6435d6756e567a9e123a809"),
     "paper/v2_simplified_main/s2_flows_bridgeless_graphs.pdf":
-        ("3cea0c50a811d01174863239ee5160a4e2487a1d", "cbbae3fdc0b851e29231666f668630e57bdf51c8"),
+        ("3cea0c50a811d01174863239ee5160a4e2487a1d", "87960a2e35a3b7660149ddfca11e357f78f0ee18"),
 }
+PAPER_REVIEW = PACKET + "publication-paper-628-compatibility.json"
+PAPER_REVIEW_BYTES = 9267
+PAPER_REVIEW_SHA256 = "b1527dadae100b96ac6bb861976125712350282c6031b21b45aa6d259a5557b8"
+PAPER_REVIEW_BLOB = "b3fdfdf153f0dbdd4c862d80d863ab4b2611c860"
 PAPER_TEX = "paper/v2_simplified_main/s2_flows_bridgeless_graphs.tex"
-PAPER_INSERTION_OFFSET = 33803
-PAPER_INSERTION = "formal development uses $\\iota_{X_K}\\omega=dK$ with $K=-H$,\nwhich preserves the vector field and the Floer equation. Its endpoint\nnames \\texttt{input} and \\texttt{output} denote the positive and negative\nends, respectively.\nThe ".encode("ascii")
+PAPER_START = "Let $V:L\\leadsto(L_1,L_2)\\subset\\CC\\times M$".encode("ascii")
+PAPER_END = "Count these ordinary moving-boundary continuation strips in both".encode("ascii")
+PAPER_INPUT_BLOCK_BYTES = 18423
+PAPER_INPUT_BLOCK_SHA256 = "39cd8c30a70bc9027a0758824fba57b202a6642026f85efc2c484aae763de390"
+PAPER_SIGN_CONVENTION = "formal development uses $\\iota_{X_K}\\omega=dK$ with $K=-H$,\nwhich preserves the vector field and the Floer equation. Its endpoint\nnames \\texttt{input} and \\texttt{output} denote the positive and negative\nends, respectively.\nThe ".encode("ascii")
 
 
 def require(condition, message):
@@ -133,7 +143,8 @@ def node_digest(node):
 def allowed_peer_addition(path):
     if own(path):
         return False
-    return (path.startswith(("docs/validation/", "docs/coordination/", "docs/research/", "blueprint/evidence/"))
+    return (path == HISTORY_ADDITION
+            or path.startswith(("docs/validation/", "docs/coordination/", "docs/research/", "blueprint/evidence/"))
             or (path.startswith(("JainFirst/", "UnitVectorFlows/")) and path.endswith(".lean"))
             or (path.startswith("tools/lean/") and path.endswith((".py", ".md", ".json")))
             or (path.startswith("ci/lean/contributions/") and path.endswith(".json"))
@@ -151,6 +162,16 @@ def qualify(root, provider, live):
     require(len(seed["reviews"]) == 37 and len(seed["source_files"]) == 31,
             "Original review or source scope changed")
     baseline_tree, live_tree, provider_tree = (tree(root, ref) for ref in (BASELINE, live, provider))
+    paper_review_raw = source(root, provider, PAPER_REVIEW)
+    require(len(paper_review_raw) == PAPER_REVIEW_BYTES
+            and sha(paper_review_raw) == PAPER_REVIEW_SHA256
+            and blob(paper_review_raw) == PAPER_REVIEW_BLOB,
+            "The independently reviewed owned-paper compatibility record changed")
+    paper_review = json.loads(paper_review_raw)
+    require(paper_review["schema"] == "continuation-homotopy-small-energy-paper-compatibility-f15f/v1"
+            and paper_review["paper_original_homotopy_inputs_and_small_energy_contract_preserved"] is True
+            and paper_review["whole_paper_content_unchanged"] is False,
+            "The paper review has another scope")
     closure_archive = source(root, provider, CLOSURE_REVIEW)
     require(len(closure_archive) == 161299 and sha(closure_archive) == CLOSURE_PACKED_SHA256
             and blob(closure_archive) == CLOSURE_BLOB,
@@ -212,17 +233,26 @@ def qualify(root, provider, live):
                         "Reviewed disjoint peer change has different source bytes: " + path)
                 disjoint_changes.append({"path": path, "before_git_blob_sha1": old["oid"],
                     "after_git_blob_sha1": new["oid"], "outside_accepted_project_import_closure": True})
-            elif path in REVIEWED_PAPER_CONVENTION_CHANGES:
-                require((old["oid"], new["oid"]) == REVIEWED_PAPER_CONVENTION_CHANGES[path]
+            elif path in REVIEWED_PAPER_CHANGES:
+                require((old["oid"], new["oid"]) == REVIEWED_PAPER_CHANGES[path]
                         and old["mode"] == new["mode"] == "100644",
-                        "Reviewed paper convention change has different bytes: " + path)
+                        "Reviewed paper change has different bytes: " + path)
                 if path == PAPER_TEX:
                     old_tex, new_tex = source(root, BASELINE, path), source(root, live, path)
-                    require(new_tex == old_tex[:PAPER_INSERTION_OFFSET] + PAPER_INSERTION
-                            + old_tex[PAPER_INSERTION_OFFSET:],
-                            "Paper change is not the reviewed insertion preserving every original byte")
+                    regions = []
+                    for text in (old_tex, new_tex):
+                        require(text.count(PAPER_START) == text.count(PAPER_END) == 1,
+                                "Original paper-input region anchors are ambiguous")
+                        start = text.index(PAPER_START)
+                        end = text.index(PAPER_END, start)
+                        regions.append(text[start:end])
+                    require(regions[0] == regions[1] and len(regions[0]) == PAPER_INPUT_BLOCK_BYTES
+                            and sha(regions[0]) == PAPER_INPUT_BLOCK_SHA256
+                            and new_tex.count(PAPER_SIGN_CONVENTION) == 1,
+                            "The original homotopy/comparison inputs or sign dictionary changed")
                 paper_changes.append({"path": path, "before_git_blob_sha1": old["oid"],
-                    "after_git_blob_sha1": new["oid"], "preserves_original_mathematical_content": True})
+                    "after_git_blob_sha1": new["oid"],
+                    "preserves_original_homotopy_inputs_and_small_energy_contract": True})
             else:
                 require(path in ALLOWED_MODIFIED or path.startswith(("docs/validation/", "docs/coordination/")),
                         "Existing proof/compiler/paper/builder/control input changed: " + path)
@@ -230,8 +260,8 @@ def qualify(root, provider, live):
                         "before": old, "after": new})
     require({item["path"] for item in disjoint_changes} == set(REVIEWED_DISJOINT_CHANGES),
             "Current main does not contain exactly the separately reviewed disjoint source changes")
-    require({item["path"] for item in paper_changes} == set(REVIEWED_PAPER_CONVENTION_CHANGES),
-            "Current main does not contain exactly the separately reviewed paper convention changes")
+    require({item["path"] for item in paper_changes} == set(REVIEWED_PAPER_CHANGES),
+            "Current main does not contain exactly the separately reviewed paper changes")
     for path in BUILDER_INPUTS + (".github/workflows/lean-ci.yml",):
         require(live_tree[path] == baseline_tree[path], "Pinned publication code changed: " + path)
     require(live_tree["blueprint/build.py"]["oid"] == "ab5c36853cf263b5d3e3b8d00fbec0909bb3b6f7",
@@ -275,7 +305,7 @@ def qualify(root, provider, live):
             "Reviewed one-action metadata helper changed")
     qualified_paths = set(METADATA + FROZEN + GENERATED + BUILDER_INPUTS +
                           ("README.md", "blueprint/coordination.md", ".github/workflows/lean-ci.yml",
-                           "blueprint/atomic/manifest.json")) | set(REVIEWED_PAPER_CONVENTION_CHANGES)
+                           "blueprint/atomic/manifest.json", HISTORY_ADDITION)) | set(REVIEWED_PAPER_CHANGES) | set(PEER_METADATA)
     qualified_hashes = {path: sha(source(root, live, path)) for path in sorted(qualified_paths)}
     qualification = {
         "schema": "continuation-homotopy-small-energy-live-main-qualification-f15f/v1",
@@ -288,11 +318,10 @@ def qualify(root, provider, live):
         "original_node_sha256": ORIGINAL_NODE,
         "original_action_and_three_proved_prerequisites_unchanged": True,
         "accepted_project_import_closure_compiler_config_and_builder_inputs_unchanged": True,
-        "paper_mathematical_content_unchanged": True,
-        "reviewed_paper_convention_changes": paper_changes,
-        "paper_tex_insertion": {"path": PAPER_TEX, "offset_bytes": PAPER_INSERTION_OFFSET,
-            "inserted_bytes": len(PAPER_INSERTION), "inserted_sha256": sha(PAPER_INSERTION),
-            "all_original_bytes_preserved": True},
+        "paper_original_homotopy_inputs_and_small_energy_contract_preserved": True,
+        "whole_paper_content_unchanged": False,
+        "reviewed_paper_changes": paper_changes,
+        "reviewed_paper_compatibility": record(PAPER_REVIEW, paper_review_raw),
         "accepted_project_import_closure_review": record(CLOSURE_REVIEW, closure_archive),
         "accepted_project_import_closure_json_sha256": sha(closure_raw),
         "accepted_project_import_closure_files_verified": len(source_files),

@@ -56,7 +56,10 @@ PROTECTED = ("blueprint/build.py", "blueprint/organized_layout.py",
              "blueprint/frozen.lock.json", "blueprint/layout_areas.json",
              ".github/workflows/lean-ci.yml", "blueprint/coordination.md",
              "paper/v2_simplified_main/s2_flows_bridgeless_graphs.tex",
-             "paper/v2_simplified_main/s2_flows_bridgeless_graphs.pdf")
+             "paper/v2_simplified_main/s2_flows_bridgeless_graphs.pdf",
+             "blueprint/atomic/decisions.json", "blueprint/atomic/manifest.json",
+             "blueprint/atomic/history/further-proof-reduction-7257-before.json",
+             "leftover_plan.md")
 
 
 def require(condition, message):
