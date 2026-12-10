@@ -59,7 +59,7 @@ META = ("blueprint/milestones.json", "blueprint/atomic/catalogue.json",
 FROZEN = ("blueprint/frozen.json", "blueprint/frozen_layout.json", "blueprint/frozen.lock.json")
 RENDER = ("blueprint/index.html", "blueprint/dependency_graph.svg")
 CHANGED = META + FROZEN + RENDER
-OWNED = ("original-action.json", "structural-revision.json", "publication.json", "build.log")
+OWNED = ("original-action.json", "structural-revision.json", "publication.json", "build.txt")
 PRESERVE = ("blueprint/build.py", "blueprint/organized_layout.py", "blueprint/layout_areas.json",
             "blueprint/template.html", "blueprint/archive_template.html",
             "blueprint/archived.html", "blueprint/bundled.html", "AGENTS.md")
@@ -990,7 +990,7 @@ def prepare(repo, request, context):
     destination.mkdir(parents=True, exist_ok=False)
     (destination / "original-action.json").write_bytes(encoded(structural["original"]))
     (destination / "structural-revision.json").write_bytes(encoded(structural))
-    (destination / "build.log").write_bytes(result.stdout + b"\n--- stderr ---\n" + result.stderr)
+    (destination / "build.txt").write_bytes(result.stdout + b"\n--- stderr ---\n" + result.stderr)
     report = {"schema": REPORT_SCHEMA, "result": "target-only-conditional-publication-verified",
               "action": ACTION, "context": context, "acceptance": request["acceptance"],
               "normal_builder": {"command": [sys.executable, "-B", "blueprint/build.py"],
