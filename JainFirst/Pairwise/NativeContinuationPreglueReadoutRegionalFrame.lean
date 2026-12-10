@@ -4,6 +4,7 @@ public import JainFirst.Pairwise.NativeContinuationPreglueReadoutUniformJets
 public import JainFirst.Pairwise.NativeSelectedContinuationReadoutFrameChange
 public import JainFirst.Unconditional.ContinuationPreglueResidual.Norm
 public import JainFirst.Floer.V4.PairExistence.SpatialTubeCoefficientFirstJet
+import all JainFirst.Floer.V4.PairExistence.CompactFiberDerivative
 
 /-!
 # Actual preglue/component frames at points of physical coincidence
@@ -78,6 +79,7 @@ variable
   {lowerBrane upperBrane : ChordInterval → BraneData I M}
   {input output : C(ChordInterval, M)}
 
+omit [FiniteDimensional ℝ Amb] in
 private theorem component_vertical_atState
     (g : ChartReadoutGeometry incl C) (hx : x ∈ C.tube.region)
     {z : Point} (hz : z ∈ Floer.closedStrip) (a : E) :
@@ -111,7 +113,7 @@ private theorem preglue_vertical_atCentre
     fiberDerivative A.readout (stripMap W.features z, 0) a =
       mfderiv I 𝓘(ℝ, Amb) incl (stripMap centre z) ((W.tube.frame 0 z).symm a) := by
   have h := readout_vertical_centre_frame W hz ((W.tube.frame 0 z).symm a)
-  simpa only [ContinuousLinearEquiv.apply_symm_apply] using h
+  simpa only [fiberDerivative, ContinuousLinearEquiv.apply_symm_apply] using h
 
 private theorem preglue_leftInverse_atCentre
     {z : Point} (hz : z ∈ Floer.closedStrip) (a : E) :
@@ -119,8 +121,10 @@ private theorem preglue_leftInverse_atCentre
       (fiberDerivative A.readout (stripMap W.features z, 0))
       (mfderiv I 𝓘(ℝ, Amb) incl (stripMap centre z) a) = W.tube.frame 0 z a := by
   rw [← readout_vertical_centre_frame W hz a]
-  exact cobordismFixedBoundary_smoothLeftInverse_left _
-    (A.readout_injective _ (W.features_mem (stripParameter z.1, chordParameter z.2))) _
+  simpa only [fiberDerivative] using
+    (cobordismFixedBoundary_smoothLeftInverse_left _
+      (A.readout_injective _ (W.features_mem (stripParameter z.1, chordParameter z.2)))
+      (W.tube.frame 0 z a))
 
 /-- Physical coincidence at this point identifies the bounded finite
 expression with the actual frame composition at the original states. -/
@@ -213,7 +217,6 @@ theorem componentToPreglueReadout_mem_lower_plane
     constructor <;> norm_num
   have hFrames := componentToPreglueReadout_eq_frames A g V
     (C.tube.core_subset_region hx) 0 hz (by simpa only [hPairZero, add_zero] using hPoint)
-  simp only [hPairZero, add_zero] at hFrames
   rw [hFrames]
   change V.tube.frame 0 (s, 0) ((C.tube.frame x (s, 0)).symm a) ∈ V.planes false s ↔
     a ∈ C.planes false s
@@ -237,7 +240,6 @@ theorem componentToPreglueReadout_mem_upper_plane
     constructor <;> norm_num
   have hFrames := componentToPreglueReadout_eq_frames A g V
     (C.tube.core_subset_region hx) 0 hz (by simpa only [hPairZero, add_zero] using hPoint)
-  simp only [hPairZero, add_zero] at hFrames
   rw [hFrames]
   change V.tube.frame 0 (s, 1) ((C.tube.frame x (s, 1)).symm a) ∈ V.planes true s ↔
     a ∈ C.planes true s
