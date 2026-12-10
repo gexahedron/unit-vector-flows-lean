@@ -1,0 +1,59 @@
+{
+  "schema": "composition-preglue-canonical-brane-body-import-repair-review-v1",
+  "status": "SOURCE_REVIEW_ONLY_UNACCEPTED_NEW_CANDIDATE",
+  "old_application_blob": "96278397fe68ea3eab9e3d311743d219fd101d74",
+  "new_application_blob": "df127960d07e3c4da12a06c2d21f90e44e7a54fc",
+  "new_sha256": "fdbe550935304577799d9a6f4e5c303fd856288cb1d65c5d225fb756a546518a",
+  "exact_replacement_verified": true,
+  "added_import": "public import JainFirst.Pairwise.NativeSelectedContinuationSectionTangents",
+  "old_brane_notation_block": "-- These are the literal bodies of the original regularityMovingLowerBrane\n-- and regularityMovingUpperBrane at WB. Keeping the same geometric terms\n-- here avoids importing the unrelated regular-parameter selection proof.\nlocal notation \"LowerBrane\" d =>\n  movingEndBrane WB d (cobordismFixedBoundary_embeddingBrane\n    (lowerEmbedding G φ edge (originalHeightData hRef upper hUpper a (∅, false))\n      (contDiff_cylindricalTestProfile (WB).H ((WB).C + 1)))) chordStart\nlocal notation \"UpperBrane\" d =>\n  movingEndBrane WB d (cobordismFixedBoundary_embeddingBrane\n    (upperEmbedding edge hR s)) chordFinish\n",
+  "new_brane_notation_block": "-- These are the literal original regularity branes at WB, with the body\n-- of movingEndBrane expanded. The identical gauge and original embeddings\n-- are available through the existing imports.\nlocal notation \"LowerBrane\" d =>\n  fun q : ChordInterval ↦\n    JainFirst.NativeInterface.V2.BraneData.continuationGaugeImage\n      (cobordismFixedBoundary_embeddingBrane\n        (lowerEmbedding G φ edge (originalHeightData hRef upper hUpper a (∅, false))\n          (contDiff_cylindricalTestProfile (WB).H ((WB).C + 1))))\n      (JainFirst.Pairwise.NativeCylindricalSelectedComparison.planarGaugeDiffeomorph\n        (D := RemainingDart edge) WB\n        (JainFirst.Pairwise.NativeCylindricalSelectedComparison.taperedGaugeClock\n          d (q, chordStart)))\nlocal notation \"UpperBrane\" d =>\n  fun q : ChordInterval ↦\n    JainFirst.NativeInterface.V2.BraneData.continuationGaugeImage\n      (cobordismFixedBoundary_embeddingBrane (upperEmbedding edge hR s))\n      (JainFirst.Pairwise.NativeCylindricalSelectedComparison.planarGaugeDiffeomorph\n        (D := RemainingDart edge) WB\n        (JainFirst.Pairwise.NativeCylindricalSelectedComparison.taperedGaugeClock\n          d (q, chordFinish)))\n",
+  "all_remaining_source_bytes_unchanged": true,
+  "original_producers": [
+    {
+      "path": "JainFirst/Pairwise/NativeSelectedContinuationFredholmMovingActual.lean",
+      "blob": "8789ed5a1352d5bbfcbd30fbaa0f94e16660fc09",
+      "sha256": "ab0e058fd989ac3bb067a607e34cda06981e1b97aeb31ce20308a1f58812e889",
+      "declaration": "movingEndBrane",
+      "lines": [
+        86,
+        87
+      ],
+      "body": "B.continuationGaugeImage (planarGaugeDiffeomorph (D := D) W (taperedGaugeClock forward (a,t)))"
+    },
+    {
+      "path": "JainFirst/Pairwise/NativeSelectedContinuationSectionTangents.lean",
+      "blob": "7e37d6439dfb88a0a10d67b1553c4d7d760a4b16",
+      "sha256": "ef259fb001a2b8771868e8070e96597917507dbab6ba9fb96d14df95fa586ec4",
+      "declaration": "BraneData.continuationGaugeImage",
+      "lines": [
+        35,
+        36
+      ],
+      "body": "{ B with embedding := d ∘ B.embedding }"
+    }
+  ],
+  "mathematical_assessment": {
+    "lower": "Expand only movingEndBrane WB direction B chordStart as fun q => continuationGaugeImage B (planarGaugeDiffeomorph (D := RemainingDart edge) WB (taperedGaugeClock direction (q,chordStart))). The original lower empty-stage embedding, hRef/upper/height, buffered window, clock and source BraneData remain identical.",
+    "upper": "The same expansion uses the identical original upper embedding at stage s and chordFinish; q remains the same moving-track parameter.",
+    "same_native_model": "continuationGaugeImage preserves the original BraneData source carrier and model and composes only the embedding by the identical original planar gauge. This is the literal body of the accepted producer's canonical branes; no new brane, coordinate or chart is selected.",
+    "regularity_handoff": "The accepted original regularity producer/context mapping in17f0bfda9c0918799f4adb818423ed6d7e1f906c and independently confirmed8b413f0a0f5ace16cf08f8ac062f9f57fe7ed816 continues after this additional definitional unfolding.",
+    "contract": "All theorem statements, record fields, index/energy/extraction/convergence premises, options, other proofs and the54-head/seven-origin owned Audit inventory are unchanged. Importing the existing image constructor makes that public definition available; new baseline imports require current recipe qualification.",
+    "remaining_open_suppliers": [
+      "cylindrical-comparison--actual-index-attachment",
+      "continuation-maps--fixed-index-energy",
+      "continuation-maps--index-zero-single-level",
+      "continuation-maps--unbroken-limit-convergence"
+    ]
+  },
+  "updated_source_check_lines": {
+    "OriginalSelectedFibreInputs": 175,
+    "exists_uniformSelectedPreglues_of_original_limits": 217
+  },
+  "execution_boundary": {
+    "new_application_compiled": false,
+    "new_audit_executed": false,
+    "final_acceptance": false
+  },
+  "prior_source_review_blob": "6aaecb8a31b0ee38a8ad473d4de144e4f4c06bf3"
+}

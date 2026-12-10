@@ -2,6 +2,7 @@ module
 
 public import JainFirst.Unconditional.HomotopyCompositionPreglue.NativeFiniteness
 public import JainFirst.Unconditional.HomotopyCompositionPreglue.SelectedLimits
+public import JainFirst.Pairwise.NativeSelectedContinuationSectionTangents
 
 /-!
 # Composition preglues from the surviving original native inputs
@@ -110,16 +111,27 @@ local notation "A" => retainedData hQ W p s b
 local notation "Track" =>
   NativeCylindricalSelectedComparison.movingLowerTrack G edge hRef upper hUpper WB a
 local notation "Upper" => JainFirst.NativeInterface.V2.BraneData.support (upperBrane edge hR s)
--- These are the literal bodies of the original regularityMovingLowerBrane
--- and regularityMovingUpperBrane at WB. Keeping the same geometric terms
--- here avoids importing the unrelated regular-parameter selection proof.
+-- These are the literal original regularity branes at WB, with the body
+-- of movingEndBrane expanded. The identical gauge and original embeddings
+-- are available through the existing imports.
 local notation "LowerBrane" d =>
-  movingEndBrane WB d (cobordismFixedBoundary_embeddingBrane
-    (lowerEmbedding G φ edge (originalHeightData hRef upper hUpper a (∅, false))
-      (contDiff_cylindricalTestProfile (WB).H ((WB).C + 1)))) chordStart
+  fun q : ChordInterval ↦
+    JainFirst.NativeInterface.V2.BraneData.continuationGaugeImage
+      (cobordismFixedBoundary_embeddingBrane
+        (lowerEmbedding G φ edge (originalHeightData hRef upper hUpper a (∅, false))
+          (contDiff_cylindricalTestProfile (WB).H ((WB).C + 1))))
+      (JainFirst.Pairwise.NativeCylindricalSelectedComparison.planarGaugeDiffeomorph
+        (D := RemainingDart edge) WB
+        (JainFirst.Pairwise.NativeCylindricalSelectedComparison.taperedGaugeClock
+          d (q, chordStart)))
 local notation "UpperBrane" d =>
-  movingEndBrane WB d (cobordismFixedBoundary_embeddingBrane
-    (upperEmbedding edge hR s)) chordFinish
+  fun q : ChordInterval ↦
+    JainFirst.NativeInterface.V2.BraneData.continuationGaugeImage
+      (cobordismFixedBoundary_embeddingBrane (upperEmbedding edge hR s))
+      (JainFirst.Pairwise.NativeCylindricalSelectedComparison.planarGaugeDiffeomorph
+        (D := RemainingDart edge) WB
+        (JainFirst.Pairwise.NativeCylindricalSelectedComparison.taperedGaugeClock
+          d (q, chordFinish)))
 local notation "OuterChord" => HamiltonianChord A (Track forward chordStart) Upper
 local notation "MiddleChord" => HamiltonianChord A (Track forward chordFinish) Upper
 
