@@ -1,5 +1,13 @@
 # Retain the local relative-chain energy law
 
+The original initial-selection theorem and its actual scoped Linux evidence are now independently accepted: **32 checks passed** at current main `5248247e`. The fresh implementation and exhaustive audit passed in run `48417844523`, attempt1, with source `70f879b8` and executed workflow `89e24caa`. All12 fresh output companions,20 originating declarations,7 public heads,3331 inherited project receipts,39 source certificates and current external sources were reconciled. The recursive axiom closure is the standard three.
+
+[acceptance.json](acceptance.json) binds the exact provider ZIP, current-source compatibility, original run roles and independent review. The complete original candidate packet is preserved byte-for-byte under `accepted/run-48417844523-attempt1/`; its internal pending labels are historical producer observations, superseded only by the separately linked final independent acceptance. No checked implementation source changed and no new Lean run occurred during integration.
+
+The conclusion concerns one initial `F,aL,rate,delta` selection with its original packet, local system, acceptance/off-centre witnesses and retained base products. It does not upgrade arbitrary earlier choices. Active blueprint pruning is handled separately after every consumer has been reviewed. The acceptance-only commit suppresses redundant default CI; the dedicated successful Linux checks are the evidence, and skipped default CI is not called passed.
+
+## Historical source preparation and native diagnostic
+
 Independent source/audit review and the bounded two-root native diagnostic passed. This is a reviewed source-only contribution; authoritative Linux/actual-artifact acceptance and active graph integration remain pending. The inherited native compiled basis is unqualified. The action ID is the recorded provisional `ordinary-low-dimensional-compactification--initial-local-relative-law`.
 
 The direct implementation is the existing `JainFirst.Pairwise.NativeAllStageRetainedConservation.selectedWeightOrder_with_originalPacket_retainedIndex`, at line184. Its source is unchanged. The new two-root contribution manifest pairs that implementation origin with `JainFirst.Unconditional.InitialRelativeChainLaw.Audit`; there is no new mathematical wrapper or large retained-data record.

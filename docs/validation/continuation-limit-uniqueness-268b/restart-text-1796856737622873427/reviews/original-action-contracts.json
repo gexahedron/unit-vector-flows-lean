@@ -1,0 +1,75 @@
+{
+  "source_commit": "59e0bf14c8c872203a3bc781060c29c121901cfb",
+  "source_path": "blueprint/atomic/catalogue.json",
+  "source_sha256": "9b0508ff2230a2f9e76bff71d1cfd9c53a6a3fd8c2b47989b38353336eabafd4",
+  "actions": [
+    {
+      "status": "open",
+      "legacyId": "continuation-maps",
+      "group": "Ordinary strips and minimal discs",
+      "paper": "s3",
+      "paperLabel": "\u00a73",
+      "id": "continuation-maps--unbroken-limit-convergence",
+      "title": "Converge unbroken continuation limits in the fibre",
+      "statement": "For every required continuation problem and every sequence of native K-strips of a fixed index k between fixed full chords x, y whose ordered levels consist of the central level alone without concentration point, the subsequence converges, uniformly on the compactified square, to a native K-strip from x to y of index k.",
+      "needs": [
+        "continuation-maps--ordered-levels",
+        "continuation-maps--level-chord-matching",
+        "continuation-maps--level-class-conservation",
+        "continuation-maps--chain-index-identity",
+        "continuation-maps--central-level-chord-ends",
+        "continuation-analysis--native-local-zeros",
+        "continuation-analysis--end-jets"
+      ],
+      "files": [
+        "JainFirst/Pairwise/NativeSelectedContinuationZeroChartsSelectedHomeomorph.lean",
+        "JainFirst/Floer/ContinuationCore.lean"
+      ],
+      "evidence": "Open. The fibre topology is that of exists_continuation_nativeZero_homeomorph_of_sameChart (JainFirst/Pairwise/NativeSelectedContinuationZeroChartsSelectedHomeomorph.lean). Missing: uniform convergence at the two ends (no escaping mass) and identification of the limit index.",
+      "assumptions": "Use the required selected comparison problems and retained data specified in continuation-analysis--end-window-passage."
+    },
+    {
+      "status": "open",
+      "legacyId": "continuation-regularity",
+      "group": "Ordinary strips and minimal discs",
+      "paper": "s3",
+      "paperLabel": "\u00a73",
+      "id": "continuation-maps--index-one-broken-convergence",
+      "title": "Converge broken index-one continuation sequences to their breaking",
+      "statement": "For every required continuation problem and every sequence of native K-strips of index one from x to y whose ordered levels consist of the central level w and one end level u (continuation-maps--index-one-level-control), the pair (w, u) at the negative end or (u, w) at the positive end is an allowed breaking, and the subsequence converges to it at strip level: the strips converge to w and their translates by the centres of u converge to u, in all chart derivatives uniformly on compact subsets of the closed strip, and their energies converge to E(w) + E(u).",
+      "needs": [
+        "continuation-maps--index-one-level-control",
+        "continuation-maps--ordered-levels",
+        "continuation-maps--level-chord-matching",
+        "continuation-maps--central-level-chord-ends",
+        "continuation-analysis--end-jets"
+      ],
+      "files": [
+        "JainFirst/Unconditional/Gluing/StripBrokenConvergence.lean",
+        "JainFirst/Floer/ContinuationEnergy.lean"
+      ],
+      "evidence": "Open. The autonomous form of strip-level convergence is StripBrokenConverges (JainFirst/Unconditional/Gluing/StripBrokenConvergence.lean), stated for two strips of one autonomous datum; energies are ContinuationStrip.energy (JainFirst/Floer/ContinuationEnergy.lean). Missing: the continuation form (untranslated central level, translated end level) and its proof, including the absence of energy in the neck.",
+      "assumptions": "Use the required selected comparison problems and retained data specified in continuation-analysis--end-window-passage."
+    },
+    {
+      "status": "open",
+      "legacyId": "continuation-regularity",
+      "group": "Ordinary strips and minimal discs",
+      "paper": "s3",
+      "paperLabel": "\u00a73",
+      "id": "continuation-maps--breaking-limit-uniqueness",
+      "title": "Identify continuation limits uniquely",
+      "statement": "For a fixed required K and full outer chord pair, a sequence in its native index-one fibre has at most one limit in the disjoint union of that native fibre and its allowed breaking carrier, using native compactified-map convergence at interior points and C^\u221e strip-level convergence with total-energy convergence at breakings. Equality of broken limits means equality of the K component and equality of the autonomous component modulo its translation.",
+      "needs": [
+        "continuation-maps--index-one-broken-convergence",
+        "continuation-maps--unbroken-limit-convergence"
+      ],
+      "files": [
+        "JainFirst/Unconditional/Gluing/StripBrokenConvergence.lean",
+        "JainFirst/Unconditional/Gluing/CollarAssembly.lean"
+      ],
+      "evidence": "Open. StripBrokenConverges is the autonomous template. FaceCollars.t2Space requires uniqueness of the specified convergence limits; continuation extraction and a list of formal faces do not supply this hypothesis.",
+      "assumptions": "Use the required selected comparison problems and retained data specified in continuation-analysis--end-window-passage. The K component is never quotiented or translated. Use the same full middle chord and suppress stationary redundant end levels. This includes exclusion of simultaneous native-interior and broken limits."
+    }
+  ]
+}

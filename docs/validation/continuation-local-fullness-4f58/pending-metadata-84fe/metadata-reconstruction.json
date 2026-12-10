@@ -1,0 +1,211 @@
+{
+  "originalNode": {
+    "status": "open",
+    "legacyId": "continuation-regularity",
+    "group": "Ordinary strips and minimal discs",
+    "paper": "s3",
+    "paperLabel": "§3",
+    "id": "continuation-maps--breaking-local-fullness",
+    "title": "Make the coherent continuation gluing locally full in the fibre",
+    "statement": "Let C be the coherent continuation correction family of continuation-maps--breaking-coherent-corrections: one choice, made once, of common constants, a neck threshold N and, for every allowed breaking b of the finite carrier and every R ≥ N, of the right inverse with range in the one-phase slice and a zero x_{b,R} of the retained restored completed continuation equation of the preglue of b at R, with the correction clause; g_{b,R} is the literal restored map of x_{b,R}. For every allowed breaking b, with N_b of continuation-maps--breaking-injectivity: for every R > N_b and every open interval J ⊂ (N_b, ∞) containing R, the native recoveries of x_{b,r}, r ∈ J, contain a neighbourhood of the recovery at R in the index-one fibre of K from x to y with its native topology.",
+    "needs": [
+      "continuation-maps--breaking-injectivity",
+      "continuation-maps--breaking-native-continuity",
+      "continuation-maps--breaking-recovered-index-one",
+      "continuation-analysis--native-local-zeros",
+      "continuation-regularity"
+    ],
+    "files": [
+      "JainFirst/Analysis/NativeCurveLocalFullness.lean",
+      "JainFirst/Pairwise/NativeSelectedContinuationZeroChartsSelectedHomeomorph.lean"
+    ],
+    "evidence": "Open. Generic tool: isOpenEmbedding_of_realCoordinates (JainFirst/Analysis/NativeCurveLocalFullness.lean). Template: gluing-uniqueness--local-fullness. Missing: the application to the continuation recoveries.",
+    "assumptions": "Retain the selected problem and allowed breaking b specified in continuation-maps--breaking-preglue, the original δ, and the same preglue, frames, phase and correction family; only thresholds may increase."
+  },
+  "originalSourceAudit": {
+    "nodeSha256": "1453640bb49ed19f677c4f3fa4721a417e448b472e19b5f7947b453f4812d800",
+    "reviewBasis": [
+      "blueprintSplit025"
+    ],
+    "sourceChecks": [
+      {
+        "path": "JainFirst/Analysis/NativeCurveLocalFullness.lean",
+        "declaration": "isOpenEmbedding_of_realCoordinates",
+        "line": 119,
+        "materialHypotheses": "An input: open embedding of an injective continuous curve into a space with real coordinates.",
+        "role": "statement"
+      },
+      {
+        "path": "JainFirst/Pairwise/NativeSelectedContinuationZeroChartsSelectedHomeomorph.lean",
+        "declaration": "exists_continuation_nativeZero_homeomorph_of_sameChart",
+        "line": 56,
+        "materialHypotheses": "An input: the native zero charts giving the real coordinate of the fibre.",
+        "role": "statement"
+      }
+    ]
+  },
+  "conditions": [
+    {
+      "node": "continuation-maps--breaking-injectivity",
+      "hypothesis": "For each original allowed breaking b, on one later ray (N_b, infinity), the literal compactified maps g_{b,R} of the native recoveries of the same selected correction states x_{b,R} are injective in R. Retain the same required K, selected member and parameter, original positive delta, full endpoint paths, preglue, frames, phase and coherent correction family; only the neck threshold may increase."
+    },
+    {
+      "node": "continuation-maps--breaking-native-continuity",
+      "hypothesis": "On that same later ray, R maps to the literal compactified map g_{b,R} of the same native recovery continuously in the original continuous-map space C(Square, M). Equivalently, use the original native topology induced by the full compactified-map readout, as identified by nativeStripMapHomeomorph. The datum, parameter, positive weight, full boundary tracks and endpoint paths, frames, phase and correction states are unchanged."
+    },
+    {
+      "node": "continuation-maps--breaking-recovered-index-one",
+      "hypothesis": "Each of those same recoveries on the same later ray has the original native index-one fibre's retained regularity witness: one RetainedNativeChart C and one represented state z with (z, a) in C.stateDomain and z in C.tube.core, with C.tube.map z equal to that literal recovery and C.sectionMap (z, a) = 0. For the SAME actual derivative fderiv (fun y => C.sectionMap (y, a)) z, the witness retains Fredholmness, equality of its index with C.stateLinearization.index, surjectivity, and index equal to one. The index-attachment prerequisite supplies index one for this same derivative; the already proved continuation-regularity action supplies the regularity side of the original contract. These are precisely the expanded HasRetainedIndexOneWitness clauses recorded by HasRetainedIndexOneMap, with the original family, member, positive weight and full chords unchanged. No unrelated chart, replacement index function or independent membership certificate is substituted."
+    }
+  ],
+  "explanation": "Conditional application. ContinuationLocalFullness.retainedCorrections_localFullness proves that the literal tube maps of the same retained correction states over every open neck interval containing a neck on a sufficiently late ray contain a neighbourhood of that recovery in the original retained index-one fibre. nativeStripRay_openInterval gives the identical conclusion for the actual native strips with the original compactified-map induced topology. The proof constructs a real coordinate on the full fixed-parameter native fibre from the original retained zero chart and the same represented state derivative's Fredholmness, index one and surjectivity, then applies the continuous injective real-curve theorem. The compiled paper_localFullness eliminator covers all nine original PaperContinuation constructors at the caller's unchanged parameter, weight, full endpoint paths and boundary tracks. The three original Open prerequisites still supply injectivity, continuity and the same recoveries' original retained index-one attachments. The continuation component is neither translated nor quotiented.",
+  "boundary": "Construction of the coherent correction family, injectivity, native continuity and attachment of its original index-one witnesses remain their separate original obligations. This conditional application does not construct gluing zeros, prove a cross-chart index comparison, produce boundary convergence or coverage, assemble compactifications, or close the Jain conjecture.",
+  "checks": [
+    [
+      "FixedParameter",
+      "NativeFibre",
+      "definition",
+      "Full native continuation maps of the same fixed family member, boundary tracks and complete endpoint paths, with the original continuous-map subspace topology."
+    ],
+    [
+      "FixedParameter",
+      "fixedParameterZeroHomeomorph",
+      "definition",
+      "Restriction of the original joint retained zero homeomorphism to exactly the caller's fixed parameter; no parameter reselection or translation quotient."
+    ],
+    [
+      "FixedParameter",
+      "fixedParameterZeroHomeomorph_readout",
+      "theorem",
+      "The fixed-parameter chart reads out exactly C.tube.map of the same state."
+    ],
+    [
+      "FixedParameter",
+      "fixedRegionalZeros_isOpen",
+      "theorem",
+      "The retained state-domain slice {x | (x, a) is in C.stateDomain} is open in the actual fixed-parameter zero carrier."
+    ],
+    [
+      "FixedParameter",
+      "fixedRegionalNative_isOpen",
+      "theorem",
+      "The retained native-domain slice {m | (a, m.val) is in C.nativeDomain} is open in the full native map carrier."
+    ],
+    [
+      "RealCoordinate",
+      "exists_native_realCoordinate",
+      "theorem",
+      "One actual C and represented state x with (x, a) in C.stateDomain, x in C.tube.region, C.sectionMap (x, a) = 0 and C.tube.map x = m.val; the SAME actual fderiv of C.sectionMap at x is Fredholm, index one and onto. The real native coordinate is derived by the complemented-kernel implicit theorem, not assumed."
+    ],
+    [
+      "NativeTopology",
+      "nativeStripTopology",
+      "definition",
+      "Exactly the original topology induced by the full compactified map of an actual ContinuationStrip."
+    ],
+    [
+      "NativeTopology",
+      "nativeStripMapHomeomorph",
+      "definition",
+      "Actual native strips and NativeFibre are homeomorphic by their literal map readout; proof fields contribute no altered topology."
+    ],
+    [
+      "NativeTopology",
+      "nativeStripSubfibreHomeomorph",
+      "definition",
+      "Restriction of the same readout homeomorphism to the same predicate on native maps, including the original retained index-one conjunction."
+    ],
+    [
+      "Curve",
+      "HasRetainedIndexOneMap",
+      "definition",
+      "The eight original HasRetainedIndexOneWitness clauses on one C,x: state-domain membership, core membership, literal map, zero equation, actual derivative Fredholmness, equality to that centre index, surjectivity and actual index one. No independent chart or replacement index."
+    ],
+    [
+      "Curve",
+      "IndexOneFibre",
+      "definition",
+      "Original retained index-one predicate on the same full native map carrier, equipped with its subspace topology."
+    ],
+    [
+      "Curve",
+      "exists_realCoordinate_of_retainedIndexOne",
+      "theorem",
+      "Unpacks the same retained chart/state witness to derive a coordinate in the full native fibre before restriction."
+    ],
+    [
+      "Curve",
+      "nativeRay_isOpenEmbedding",
+      "theorem",
+      "Continuity and injectivity of the SAME literal recovery maps on a real ray, and the same recoveries' retained index-one witnesses, imply an open embedding in the full native fibre."
+    ],
+    [
+      "Curve",
+      "indexOneRay_isOpenEmbedding",
+      "theorem",
+      "The same ray restricts to the original index-one carrier using its actual range membership; no global local constancy of an unrelated index is assumed."
+    ],
+    [
+      "Curve",
+      "indexOneRay_openInterval",
+      "theorem",
+      "For every open interval J around a given neck, the same ray's image of J is a neighbourhood of its recovery in the original index-one fibre."
+    ],
+    [
+      "Recovery",
+      "retainedRecoveryRay_readout",
+      "theorem",
+      "Increasing the threshold restricts the already selected recovery without changing any literal physical map."
+    ],
+    [
+      "Recovery",
+      "retainedCorrections_localFullness",
+      "theorem",
+      "Uses the same BreakingFrameFamily, original states x, native recoveries u, literal tube-map identity and common later ray. The exact original local-fullness neighbourhood is filled by those same tube maps."
+    ],
+    [
+      "NativeRecovery",
+      "nativeStripRay_openInterval",
+      "theorem",
+      "Transfers the same interval-neighbourhood conclusion to actual native ContinuationStrip values in their original induced topology and retained index-one subspace."
+    ],
+    [
+      "Paper",
+      "FixedFibreLocalFullness",
+      "definition",
+      "Universal conditional deduction for every supplied ray in one unchanged original full-endpoint fibre."
+    ],
+    [
+      "Paper",
+      "PaperLocalFullness",
+      "definition",
+      "All nine stored PaperContinuation constructors retain their original families, full endpoints, tracks, positive weight and caller's parameter."
+    ],
+    [
+      "Paper",
+      "paper_localFullness",
+      "theorem",
+      "Compiled eliminator applies the same fixed-fibre theorem to all nine original constructors without selecting a new family, parameter, weight, correction or index."
+    ]
+  ],
+  "hashes": {
+    "JainFirst/Unconditional/ContinuationLocalFullness/Audit.lean": "a1787ddd16fe995083e83762814030a0dfece8e6c060cb8538bd0882a4cfb84f",
+    "JainFirst/Unconditional/ContinuationLocalFullness/Curve.lean": "bf2ddb15f86b7ce9076c168bbd8697b2dee78618ce515cb21a6872bf69f26954",
+    "JainFirst/Unconditional/ContinuationLocalFullness/FixedParameter.lean": "a7c6fd1ed4f4bbe94f51eb858fd4baa2a96dfcf7b5341eaf2b8980c42b818a82",
+    "JainFirst/Unconditional/ContinuationLocalFullness/NativeRecovery.lean": "965e2c5d8916abc39642cc69f4249c8b6b599e6cc7ad2f71b4d70fca98a3f443",
+    "JainFirst/Unconditional/ContinuationLocalFullness/NativeTopology.lean": "e99baa5bd122d666538329ea2845158da98c1b8f29b09d2cab9507577fae0b6a",
+    "JainFirst/Unconditional/ContinuationLocalFullness/Paper.lean": "6655e5d4f1323b91497e3fa8c3e3f30e6473c4f861cd4ec10744c55b4a67a252",
+    "JainFirst/Unconditional/ContinuationLocalFullness/RealCoordinate.lean": "16e0785c8b4ecfd0d7a832becb377bb8430a4499ff333bc0ab6f3f30b7ba4a32",
+    "JainFirst/Unconditional/ContinuationLocalFullness/Recovery.lean": "a29f45064aa48ebbe38f537e06f83571434b3404b91f3d80b4c5071dfdd83fa4"
+  },
+  "frozen": {
+    "blueprint/frozen.json": "40d100a6978393072ef44e75c42ff549b3b14a47ce6aa403b6a9450b13813df2",
+    "blueprint/frozen_layout.json": "afc5fd4262e8ce39c72d2944bd08a1ce9d99dd8924d617178b925f1fb250af71",
+    "blueprint/frozen.lock.json": "9d5b51b225d3096d7f061ee540e10d2b5b6b83090a4b325c2daf6a03f6a2d308",
+    "blueprint/layout_areas.json": "c1480a20544c4cb22f1979ef5f802b026d5152f4c9a0deadb547a34a9d8d8be2",
+    "blueprint/build.py": "fc093a10268a451ec0e5d98912535f4ea27e91b7c8b273bc45603151d57d8eb3"
+  },
+  "proofSourceCommit": "8aae6fe5829cafb925b5882268572ce5dbfa2054",
+  "metadataBaseCommit": "84fe85a96c4bd38ac53fa432f9518a33a140c968",
+  "priorCandidateSha256": "5e53682ebde88e85135cf0252cadd9906d12972e6473fb7dea13d57262b1bf6f"
+}
