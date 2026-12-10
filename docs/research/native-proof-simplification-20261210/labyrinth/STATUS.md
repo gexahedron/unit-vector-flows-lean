@@ -1,6 +1,6 @@
 # Labyrinth status
 
-Generated 2026-12-10T06:21:00Z by `labyrinth/lab.py build`. Do not edit by hand.
+Generated 2026-12-10T06:49:14Z by `labyrinth/lab.py build`. Do not edit by hand.
 
 ## The frontier
 
@@ -32,7 +32,7 @@ Generated 2026-12-10T06:21:00Z by `labyrinth/lab.py build`. Do not edit by hand.
 - **Old one-sided-retract replacement still adds three geometric gaps** [`d.global-route`, no demonstrated net decrease] Current accepted progress does not supply the actual outgoing native attachment, counted endpoint regularity and independent weighted retract. Removing three old Open actions still adds three obligations before further source gaps.
 - **Nonuniform Newton alone does not give uniform coverage uniqueness** [`d.nonuniform-coverage`, refuted as a general implication] For epsilon=t^8, f_t(x)=t*x-x^2-t^4 has inverse-centre norm1/t, uniform quadratic remainder and M^2*sqrt(epsilon)=t^2→0, yet two positive roots in(0,t). Both roots tend to0. Thus these estimates alone cannot give one fixed value tolerance selecting the Newton branch.
 
-## Recent events (21 total)
+## Recent events (24 total)
 
 - 2026-12-10T04:48 · proposed · Start next mathematical simplification pass from155Open; no Astra consultations; preserve full proof and account for every adapter.
 - 2026-12-10T05:07 · reviewed · Independent source/contract referee accepts four native consequence/assembly cuts; broader moving-label promotion held for owned-origin qualification.
@@ -55,3 +55,6 @@ Generated 2026-12-10T06:21:00Z by `labyrinth/lab.py build`. Do not edit by hand.
 - 2026-12-10T06:11 · reviewed · Final independent preservation PASS 29/29:763 frozen node trees and 2029 shared old arrow trees exact; all original Open prerequisites and 13,367 protected production files unchanged. Three checked Conditional application links explicitly inlined.
 - 2026-12-10T06:16 · monitor · Preserve independently accepted PR182 moving-label promotion and PR203 source proof; combined graph 616/137/10. Own eight retirements unchanged; no old incomplete label evidence is promoted.
 - 2026-12-10T06:20 · reviewed · Final peer-integration PASS11/11:198peer files and11Lean sources exact; other762reviewed actions and frozen layout identical. Integrated blueprint616/137/10,763nodes/2049arrows.
+- 2026-12-10T06:45 · modified · Preserve PR230 quantitative same-collar-scale coverage and manuscript while applying eight separately reviewed retirements: 762 nodes, 2040 arrows,616 Formalized/136 Open/10 Conditional. Original builder and independent shared-contract checks pass; final merged-file provenance review pending.
+- 2026-12-10T06:48 · modified · Independent referee caught two aliased peer-review before-history entries; restored exact immutable originals and corrected writer deepcopy discipline. All29 separate originals were already exact; mathematics/layout/render unchanged.
+- 2026-12-10T06:49 · reviewed · Final PR230 integration PASS22/22: both source-review lineages exact, all73683 surviving ancestor relations checked, peer source/manuscript preserved,762 frozen nodes and2020 old arrows exact. Result616/136/10 with762 nodes/2040 arrows; eight own retirements.
