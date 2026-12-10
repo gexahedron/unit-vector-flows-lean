@@ -2,6 +2,7 @@ module
 
 public import JainFirst.Floer.NativeStripBoundaryScaleControlledComplementLargeRadius
 public import JainFirst.Unconditional.ContinuationLevelClass.CompactReferenceSquareHomotopy
+public import JainFirst.Unconditional.ContinuationLevelClass.EmbeddedBoundaryNodeContraction
 import all JainFirst.Floer.NativeStripBoundaryScaleControlledComplementLargeRadius
 import all JainFirst.Floer.BoundaryScaleProtectedSeam
 import all JainFirst.Floer.BoundaryScaleRectanglePhysicalClock
@@ -19,8 +20,8 @@ import all JainFirst.Floer.StripClassCore
 The geometric surgery only needs the original continuous square, its true
 boundary labels, and local uniform convergence in the actual affine source
 chart. No Floer equation for the square is used. This allows the operation
-to be applied after an earlier bubble has been removed. The disc retains
-its actual frozen almost complex structure and oriented integral class.
+to be applied after an earlier bubble has been removed. The supplied disc retains
+its oriented integral class; only its smooth boundary support is used.
 
 The protected core, exterior control, full end paths, and exact class
 identity belong to the same constructed seam and complementary square.
@@ -51,48 +52,47 @@ variable {E H M F H' N : Type}
   [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
   [TopologicalSpace H'] {IN : ModelWithCorners ℝ F H'} [IN.Boundaryless]
   [TopologicalSpace N] [ChartedSpace H' N] [IsManifold IN ∞ N]
-  {form : SmoothTwoForm IM M} {J : SmoothAlmostComplexStructure IM M} {L₀ L₁ : Set M}
+  {L₀ L₁ : Set M}
 
 /-- Construct the protected seam on arbitrary continuous labelled squares.
 In particular, no equation is imposed on a square obtained by earlier surgery. -/
 theorem signed_square_lower_rect_seam_controlled
-    (hω : form.IsSymplectic) (hJ : form.Tames J) {j : N → M}
-    (hj : hω.isNondegenerate.IsLagrangianEmbedding IN j) (hL : L₀ = range j)
+    {j : N → M} (hj : Manifold.IsSmoothEmbedding IN IM ∞ j) (hL : L₀ = range j)
     (u : ℕ → C(Square,M))
     (hu₀ : ∀ n x, u n (x,0) ∈ L₀) (hu₁ : ∀ n x, u n (x,1) ∈ L₁)
-    (d : HolomorphicDisc IM L₀ J)
+    (d : Disc IM L₀)
     (s a : ℕ → ℝ) (ha : ∀ᶠ n in atTop, 0 < a n) (ha₀ : Tendsto a atTop (𝓝 0))
     (hConv : TendstoLocallyUniformlyOn
       (fun n z ↦ u n (lowerSeamSquareRead (s n) (a n) z))
-      (fun z ↦ d.val ((z - Complex.I) / (z + Complex.I))) atTop boundaryHalfPlane)
+      (fun z ↦ d ((z - Complex.I) / (z + Complex.I))) atTop boundaryHalfPlane)
     (Rmin : ℝ) {ε : ℝ} (hε : 0 < ε) :
     ∃ (r : ℝ) (hr : 0 < r) (_hRmin : Rmin ≤ r) (R : ℝ) (hrR : r < R), ∀ᶠ n in atTop,
       a n*R ≤ 1 ∧ ∃ (g : C(Square,M))
         (hg₀ : ∀ x, g (x,0) ∈ L₀) (hg₁ : ∀ x, g (x,1) ∈ L₁),
-        (∀ z ∈ lowerBoundaryRectSeam R, g (lowerSeamSquareRead (s n) (a n) z) = d.val 1) ∧
+        (∀ z ∈ lowerBoundaryRectSeam R, g (lowerSeamSquareRead (s n) (a n) z) = d 1) ∧
         (∀ t, g (0,t) = (u n) (0,t) ∧ g (1,t) = (u n) (1,t)) ∧
         (∀ x, g (x,1) = (u n) (x,1)) ∧
         (∀ z ∈ boundaryHalfPlane, ‖z‖ ≤ r →
           g (lowerSeamSquareRead (s n) (a n) z) = (u n) (lowerSeamSquareRead (s n) (a n) z)) ∧
         (∀ z : ℂ, ∀ hz : z ∈ boundaryHalfPlane, ‖z‖ ≤ 2*R →
           dist (g (lowerSeamSquareRead (s n) (a n) z))
-            (d.val.closedMap (boundaryScaleDeformation hr.le hrR (1, boundaryScaleCayley z hz))) < ε) ∧
+            (d.closedMap (boundaryScaleDeformation hr.le hrR (1, boundaryScaleCayley z hz))) < ε) ∧
         signedSquareClass (stripLabels L₀ L₁) false true (u n) (hu₀ n) (hu₁ n) = signedSquareClass (stripLabels L₀ L₁) false true g hg₀ hg₁ ∧
         (∀ z : Square, dist (g z) ((u n) z) < ε) := by
-  let q := d.val (1 : ℂ)
-  have hq : q ∈ L₀ := d.val.boundary (by simp)
+  let q := d (1 : ℂ)
+  have hq : q ∈ L₀ := d.boundary (by simp)
   let η := ε / 3
   have hη : 0 < η := by dsimp [η]; positivity
-  obtain ⟨δ, hδ, hδη, T, hT₀, hT₁, hTL, hTnear⟩ := exists_lagrangianBoundary_node_contraction
-    hω.isNondegenerate hJ hj (hL ▸ hq) hη
+  obtain ⟨δ, hδ, hδη, T, hT₀, hT₁, hTL, hTnear⟩ := exists_embeddedBoundary_node_contraction
+    hj (hL ▸ hq) hη
   have hTLabel (τ : CI) (x : ball q δ) (hx : x.val ∈ L₀) : T (τ,x) ∈ L₀ :=
     hL.symm ▸ hTL τ x (hL ▸ hx)
-  obtain ⟨r₀, hr₀, hTail₀⟩ := eventually_small_disc_exterior d.val.closedMap (half_pos hδ)
+  obtain ⟨r₀, hr₀, hTail₀⟩ := eventually_small_disc_exterior d.closedMap (half_pos hδ)
   let r := max r₀ Rmin
   have hr : 0 < r := hr₀.trans_le (le_max_left r₀ Rmin)
   have hRmin : Rmin ≤ r := le_max_right r₀ Rmin
   have hTail (w : closedDisc) (hw : w ∈ boundaryScaleExterior r) :
-      dist (d.val.closedMap w) q < δ/2 :=
+      dist (d.closedMap w) q < δ/2 :=
     hTail₀ w (boundaryScaleExterior_subset_of_le (le_max_left r₀ Rmin) hw)
   let R := r + 1
   have hrR : r < R := lt_add_one _
@@ -125,9 +125,9 @@ theorem signed_square_lower_rect_seam_controlled
   have hSeamn : seam.Nonempty := hSn.image _
   have hZ : IsClosed Z := (hCore.image (continuous_lowerSeamSquareRead _ _)).isClosed
   have hδclose (z : ℂ) (hz : z ∈ K) :
-      dist (F (γ z)) (d.val ((z - Complex.I) / (z + Complex.I))) < δ/2 := by
+      dist (F (γ z)) (d ((z - Complex.I) / (z + Complex.I))) < δ/2 := by
     have H := hn z hz
-    change dist (d.val ((z - Complex.I) / (z + Complex.I))) (F (γ z)) < δ/2 at H
+    change dist (d ((z - Complex.I) / (z + Complex.I))) (F (γ z)) < δ/2 at H
     simpa only [dist_comm] using H
   have hExt (z : ℂ) (hz : z ∈ boundaryHalfPlane) (hzr : r ≤ ‖z‖) :
       boundaryScaleCayley z hz ∈ boundaryScaleExterior r := by
@@ -136,7 +136,7 @@ theorem signed_square_lower_rect_seam_controlled
     exact mul_le_mul_of_nonneg_right hzr (norm_nonneg _)
   have hNear (z : ℂ) (hz : z ∈ K) (hzr : r ≤ ‖z‖) : dist (F (γ z)) q < δ := by
     have ht := hTail _ (hExt z hz.1 hzr)
-    change dist (d.val (boundaryScaleCayley z hz.1).val) q < δ/2 at ht
+    change dist (d (boundaryScaleCayley z hz.1).val) q < δ/2 at ht
     rw [boundaryScaleCayley_coe] at ht
     exact (dist_triangle _ _ _).trans_lt (by linarith only [hδclose z hz, ht])
   have hRead (z : ℂ) : γ z = (stripParameter (s n + a n * z.re), chordParameter (a n * z.im)) :=
@@ -206,10 +206,10 @@ theorem signed_square_lower_rect_seam_controlled
   · intro z hz hzR
     have hzk : z ∈ K := ⟨hz, mem_closedBall_zero_iff.2 hzR⟩
     by_cases hzr : ‖z‖ ≤ r
-    · rw [hKeep z hz hzr, d.val.boundaryScaleCap_read_inside hr.le hrR hz hzr]
+    · rw [hKeep z hz hzr, d.boundaryScaleCap_read_inside hr.le hrR hz hzr]
       exact (hδclose z hzk).trans (by dsimp [η] at hδη; linarith only [hδη, hε])
     · let v := boundaryScaleDeformation hr.le hrR (1,boundaryScaleCayley z hz)
-      have hTail' : dist (d.val.closedMap v) q < δ/2 :=
+      have hTail' : dist (d.closedMap v) q < δ/2 :=
         hTail v (boundaryScaleDeformation_maps_exterior hr.le hrR 1 _
           (hExt z hz (le_of_not_ge hzr)))
       have hgSmall : dist (g (γ z)) q < η := by
@@ -218,7 +218,7 @@ theorem signed_square_lower_rect_seam_controlled
           exact (hNear z hzk (le_of_not_ge hzr)).trans_le hδη
         · exact h
       refine (dist_triangle _ q _).trans_lt ?_
-      change dist (g (γ z)) q + dist q (d.val.closedMap v) < ε
+      change dist (g (γ z)) q + dist q (d.closedMap v) < ε
       rw [dist_comm q]
       dsimp [η] at hδη hgSmall
       linarith only [hδη, hgSmall, hTail', hε]
@@ -231,41 +231,38 @@ within the requested tolerance and the normalized core exceeds the minimum. -/
 theorem signed_square_lower_disc_class_excision
     {F' : Type} [NormedAddCommGroup F'] [NormedSpace ℝ F']
     (ret : SquareNeighborhoodRetracts M F' L₀ L₁) (hClosed : IsClosed L₀)
-    (hω : form.IsSymplectic) (hJ : form.Tames J) {j : N → M}
-    (hj : hω.isNondegenerate.IsLagrangianEmbedding IN j) (hL : L₀ = range j)
+    {j : N → M} (hj : Manifold.IsSmoothEmbedding IN IM ∞ j) (hL : L₀ = range j)
     (u : ℕ → C(Square,M))
     (hu₀ : ∀ n x, u n (x,0) ∈ L₀) (hu₁ : ∀ n x, u n (x,1) ∈ L₁)
-    (d : HolomorphicDisc IM L₀ J)
+    (d : Disc IM L₀)
     (s a : ℕ → ℝ) (ha : ∀ᶠ n in atTop, 0 < a n) (ha₀ : Tendsto a atTop (𝓝 0))
     (hConv : TendstoLocallyUniformlyOn
       (fun n z ↦ u n (lowerSeamSquareRead (s n) (a n) z))
-      (fun z ↦ d.val ((z - Complex.I) / (z + Complex.I))) atTop boundaryHalfPlane)
+      (fun z ↦ d ((z - Complex.I) / (z + Complex.I))) atTop boundaryHalfPlane)
     (Rmin : ℝ) {κ : ℝ} (hκ : 0 < κ) :
     ∃ (r : ℝ) (_hr : 0 < r) (_hRmin : Rmin ≤ r) (R : ℝ) (_hrR : r < R), ∀ᶠ n in atTop,
       ∃ (g k : C(Square,M)) (hk₀ : ∀ x, k (x,0) ∈ L₀) (hk₁ : ∀ x, k (x,1) ∈ L₁),
         let l := stripParameter (s n-a n*R)
         let b := stripParameter (s n+a n*R)
         let m := chordParameter (a n*R)
-        (∀ z ∈ Icc l b ×ˢ Iic m, k z = d.val 1) ∧
+        (∀ z ∈ Icc l b ×ˢ Iic m, k z = d 1) ∧
         (∀ z ∈ lowerRectangleExterior l b m, k z = g z) ∧
         (∀ z ∈ boundaryHalfPlane, ‖z‖ ≤ r →
           g (lowerSeamSquareRead (s n) (a n) z) = (u n) (lowerSeamSquareRead (s n) (a n) z)) ∧
         (∀ t, k (0,t) = (u n) (0,t) ∧ k (1,t) = (u n) (1,t)) ∧
         (∀ x, k (x,1) = (u n) (x,1)) ∧
         signedSquareClass (stripLabels L₀ L₁) false true (u n) (hu₀ n) (hu₁ n) - signedSquareClass (stripLabels L₀ L₁) false true k hk₀ hk₁ =
-          lowerNativeDiscLabelClass L₀ L₁ (d.val.relClass : DiscClass L₀) ∧
+          lowerNativeDiscLabelClass L₀ L₁ (d.relClass : DiscClass L₀) ∧
         (∀ z : Square, dist (g z) ((u n) z) < κ) ∧
         (∀ z ∈ lowerRectangleExterior l b m, dist (k z) ((u n) z) < κ) := by
-  letI : LocallyCompactSpace M := by
-    letI := IM.locallyCompactSpace
-    exact ChartedSpace.locallyCompactSpace H M
+  letI : LocallyCompactSpace M := Manifold.locallyCompact_of_finiteDimensional IM
   obtain ⟨ε,hε,hCompare⟩ := (lowerRectangleRetracts ret).exists_pos_fixed_end_homotopy_near_compact
-    (isCompact_range d.val.closedMap.continuous) hClosed hClosed
+    (isCompact_range d.closedMap.continuous) hClosed hClosed
   have hMin : 0 < min ε κ := lt_min hε hκ
   obtain ⟨r,hr,hRmin,R,hrR,hS⟩ := signed_square_lower_rect_seam_controlled
-    hω hJ hj hL u hu₀ hu₁ d s a ha ha₀ hConv Rmin hMin
+    hj hL u hu₀ hu₁ d s a ha ha₀ hConv Rmin hMin
   have hR : 0 < R := hr.trans hrR
-  have hq : d.val 1 ∈ L₀ := d.val.boundary (by simp)
+  have hq : d 1 ∈ L₀ := d.boundary (by simp)
   let L := stripLabels L₀ L₁
   refine ⟨r,hr,hRmin,R,hrR,?_⟩
   filter_upwards [hS, ha] with n hn han
@@ -274,10 +271,10 @@ theorem signed_square_lower_disc_class_excision
   let b := stripParameter (s n+a n*R)
   let m := chordParameter (a n*R)
   have hlb : l ≤ b := (physical_strip_cut_lt (s n) han hR).le
-  have hSide (t : CI) (h : t ≤ m) : g (l,t) = d.val 1 ∧ g (b,t) = d.val 1 := by
+  have hSide (t : CI) (h : t ≤ m) : g (l,t) = d 1 ∧ g (b,t) = d 1 := by
     obtain ⟨z₀,z₁,hz₀,hz₁,h₀,h₁⟩ := lowerRectSeam_left_right_read (s n) hR han ht t h
     exact ⟨(congrArg g h₀).symm.trans (hSeam z₀ hz₀), (congrArg g h₁).symm.trans (hSeam z₁ hz₁)⟩
-  have hTop (x : CI) (hx : x ∈ Icc l b) : g (x,m) = d.val 1 := by
+  have hTop (x : CI) (hx : x ∈ Icc l b) : g (x,m) = d 1 := by
     obtain ⟨z,hz,hz'⟩ := lowerRectSeam_top_read (s n) hR han x hx
     exact (congrArg g hz').symm.trans (hSeam z hz)
   obtain ⟨k,hkIn,hkOut,hk₀,hk₁,hkEnds⟩ := exists_lowerRectangle_complement
@@ -287,7 +284,7 @@ theorem signed_square_lower_disc_class_excision
   obtain ⟨hp₀,hp₁,hDiff⟩ := signedSquareClass_diff_eq_lowerPatchRectangle
     g k hg₀ hg₁ hk₀ hk₁ l b m hlb hq hkOut hkIn hTop
   let G := lowerPhysicalRectangle g (s n) (a n) R
-  let D := d.val.boundaryRectangleCap hr.le hrR
+  let D := d.boundaryRectangleCap hr.le hrR
   obtain ⟨hLeftPhys,hRightPhys,hTopPhys⟩ := normalizedRectangle_artificial_seam hR
   have hG₀ (x : CI) : G (x,0) ∈ L₀ := by
     change lowerPhysicalRectangle g (s n) (a n) R (x,0) ∈ L₀
@@ -300,19 +297,19 @@ theorem signed_square_lower_disc_class_excision
     change lowerPhysicalRectangle g (s n) (a n) R (x,1) ∈ L₀
     rw [lowerPhysicalRectangle_apply, hSeam _ (hTopPhys x)]
     exact hq
-  have hGL (t : CI) : G (0,t) = d.val 1 := hSeam _ (hLeftPhys t)
-  have hGR (t : CI) : G (1,t) = d.val 1 := hSeam _ (hRightPhys t)
-  obtain ⟨hD₀,hDupper,hDends⟩ := d.val.boundaryRectangleCap_traces hr.le hrR
+  have hGL (t : CI) : G (0,t) = d 1 := hSeam _ (hLeftPhys t)
+  have hGR (t : CI) : G (1,t) = d 1 := hSeam _ (hRightPhys t)
+  obtain ⟨hD₀,hDupper,hDends⟩ := d.boundaryRectangleCap_traces hr.le hrR
   have hD₁ (s' : CI) : D (s',1) ∈ L₀ := (hDupper s').symm ▸ hq
   have hdist (p : Square) : dist (G p) (D p) < ε := by
-    change dist (lowerPhysicalRectangle g (s n) (a n) R p) (d.val.boundaryRectangleCap hr.le hrR p) < ε
+    change dist (lowerPhysicalRectangle g (s n) (a n) R p) (d.boundaryRectangleCap hr.le hrR p) < ε
     rw [lowerPhysicalRectangle_apply]
     change dist (g (lowerSeamSquareRead (s n) (a n) (normalizedBoundaryRectangle R p)))
-      (d.val.closedMap (boundaryRectangleTerminal hr.le hrR p)) < ε
+      (d.closedMap (boundaryRectangleTerminal hr.le hrR p)) < ε
     rw [boundaryRectangleTerminal_apply]
     exact (hClose _ (normalizedBoundaryRectangle_mem hR.le p)
       (lowerRectangle_norm_le hR.le p)).trans_le (min_le_left ε κ)
-  have hDRange : range D ⊆ range d.val.closedMap := by
+  have hDRange : range D ⊆ range d.closedMap := by
     rintro _ ⟨z,rfl⟩
     exact ⟨boundaryRectangleTerminal hr.le hrR z,rfl⟩
   obtain ⟨H,hLower,hUpper,hFixed⟩ := hCompare D G hDRange hD₀ hD₁ hG₀ hG₁
@@ -326,8 +323,8 @@ theorem signed_square_lower_disc_class_excision
   have hPhysical := patchRectangleClass_eq_lowerPhysicalRectangle L false false g (s n)
     han hR ht hlb hp₀ hp₁ hG₀ hG₁
   have hCap : signedSquareClass L false false D hD₀ hD₁ =
-      lowerNativeDiscLabelClass L₀ L₁ (d.val.relClass : DiscClass L₀) := by
-    exact d.val.boundaryRectangleCap_signedClass L false hr.le hrR hD₀ hD₁
+      lowerNativeDiscLabelClass L₀ L₁ (d.relClass : DiscClass L₀) := by
+    exact d.boundaryRectangleCap_signedClass L false hr.le hrR hD₀ hD₁
   refine ⟨g,k,hk₀,hk₁,hkIn,hkOut,hCore,?_,hkUpper,?_,?_,?_⟩
   · intro t
     exact ⟨(hkEnds t).1.trans (hEnds t).1, (hkEnds t).2.trans (hEnds t).2⟩

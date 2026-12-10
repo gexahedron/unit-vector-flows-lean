@@ -57,7 +57,7 @@ local notation "W" => ((ℂ × (Vec3 × Vec3)) × (RD → Vec3))
 /-- The entire plane times the actual compact moved vertex brane. -/
 def coefficientLowerEmbedding (P : StripData (sphereProductForm (Dart E))) :
     SmoothEmbedding ((𝓘(ℝ, ℂ)).prod IV) IA ∞ (ℂ × (V → TrineLevel)) A := by
-  let e := (SmoothEmbedding.id (I := 𝓘(ℝ, ℂ))).prodMap
+  let e := (SmoothEmbedding.id (I := 𝓘(ℝ, ℂ)) (M := ℂ) (n := ∞)).prodMap
     (movedLowerEmbedding G φ edge P)
   let a := (Diffeomorph.prodAssocOfModels 𝓘(ℝ, ℂ)
     ((𝓡 2).prod (𝓡 2)) (sphereProductModel RD)

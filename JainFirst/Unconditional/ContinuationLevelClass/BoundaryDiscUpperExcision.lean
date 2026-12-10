@@ -37,29 +37,28 @@ variable {E H M F H' N : Type}
   [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
   [TopologicalSpace H'] {IN : ModelWithCorners ℝ F H'} [IN.Boundaryless]
   [TopologicalSpace N] [ChartedSpace H' N] [IsManifold IN ∞ N]
-  {form : SmoothTwoForm IM M} {J : SmoothAlmostComplexStructure IM M} {L₀ L₁ : Set M}
+  {L₀ L₁ : Set M}
 
 /-- The exact upper disc class is removed with positive complex orientation.
 The controlled seam and complement preserve the original complete end paths. -/
 theorem signed_square_upper_disc_class_excision
     {F' : Type} [NormedAddCommGroup F'] [NormedSpace ℝ F']
     (ret : SquareNeighborhoodRetracts M F' L₀ L₁) (hClosed : IsClosed L₁)
-    (hω : form.IsSymplectic) (hJ : form.Tames J) {j : N → M}
-    (hj : hω.isNondegenerate.IsLagrangianEmbedding IN j) (hL : L₁ = range j)
+    {j : N → M} (hj : Manifold.IsSmoothEmbedding IN IM ∞ j) (hL : L₁ = range j)
     (u : ℕ → C(Square,M))
     (hu₀ : ∀ n x, u n (x,0) ∈ L₀) (hu₁ : ∀ n x, u n (x,1) ∈ L₁)
-    (d : HolomorphicDisc IM L₁ J)
+    (d : Disc IM L₁)
     (s a : ℕ → ℝ) (ha : ∀ᶠ n in atTop, 0 < a n) (ha₀ : Tendsto a atTop (𝓝 0))
     (hConv : TendstoLocallyUniformlyOn
       (fun n z ↦ u n (upperSeamSquareRead (s n) (a n) z))
-      (fun z ↦ d.val ((z - Complex.I) / (z + Complex.I))) atTop boundaryHalfPlane)
+      (fun z ↦ d ((z - Complex.I) / (z + Complex.I))) atTop boundaryHalfPlane)
     (Rmin : ℝ) {κ : ℝ} (hκ : 0 < κ) :
     ∃ (r : ℝ) (_hr : 0 < r) (_hRmin : Rmin ≤ r) (R : ℝ) (_hrR : r < R), ∀ᶠ n in atTop,
       ∃ (g k : C(Square,M)) (hk₀ : ∀ x, k (x,0) ∈ L₀) (hk₁ : ∀ x, k (x,1) ∈ L₁),
         let l := stripParameter (s n-a n*R)
         let h := stripParameter (s n+a n*R)
         let m := chordParameter (1-a n*R)
-        (∀ z ∈ Icc l h ×ˢ Ici m, k z = d.val 1) ∧
+        (∀ z ∈ Icc l h ×ˢ Ici m, k z = d 1) ∧
         (∀ z ∈ upperRectangleExterior l h m, k z = g z) ∧
         (∀ z ∈ boundaryHalfPlane, ‖z‖ ≤ r →
           g (upperSeamSquareRead (s n) (a n) z) =
@@ -67,7 +66,7 @@ theorem signed_square_upper_disc_class_excision
         (∀ t, k (0,t) = (u n) (0,t) ∧ k (1,t) = (u n) (1,t)) ∧
         (∀ x, k (x,0) = (u n) (x,0)) ∧
         signedSquareClass (stripLabels L₀ L₁) false true (u n) (hu₀ n) (hu₁ n) - signedSquareClass (stripLabels L₀ L₁) false true k hk₀ hk₁ =
-          upperNativeDiscLabelClass L₀ L₁ (d.val.relClass : DiscClass L₁) ∧
+          upperNativeDiscLabelClass L₀ L₁ (d.relClass : DiscClass L₁) ∧
         (∀ z : Square, dist (g z) (u n z) < κ) ∧
         (∀ z ∈ upperRectangleExterior l h m, dist (k z) (u n z) < κ) := by
   let v : ℕ → C(Square,M) := fun n ↦ (u n).comp squareHalfTurn
@@ -79,10 +78,10 @@ theorem signed_square_upper_disc_class_excision
       using hu₀ n (unitInterval.symm x)
   have hConv' : TendstoLocallyUniformlyOn
       (fun n z ↦ v n (lowerSeamSquareRead (-s n) (a n) z))
-      (fun z ↦ d.val ((z - Complex.I) / (z + Complex.I))) atTop boundaryHalfPlane := by
+      (fun z ↦ d ((z - Complex.I) / (z + Complex.I))) atTop boundaryHalfPlane := by
     simpa only [v, ContinuousMap.comp_apply, halfTurn_lowerSeamSquareRead] using hConv
   obtain ⟨r,hr,hRmin,R,hrR,hC⟩ := signed_square_lower_disc_class_excision
-    ret.swap hClosed hω hJ hj hL v hv₀ hv₁ d (fun n ↦ -s n) a ha ha₀ hConv' Rmin hκ
+    ret.swap hClosed hj hL v hv₀ hv₁ d (fun n ↦ -s n) a ha ha₀ hConv' Rmin hκ
   refine ⟨r,hr,hRmin,R,hrR,?_⟩
   filter_upwards [hC] with n hn
   obtain ⟨g',k',hk'₀,hk'₁,hI,hO,hCore,hEnds,hOpposite,hClass,hPerturb,hExterior⟩ := hn
@@ -126,7 +125,7 @@ theorem signed_square_upper_disc_class_excision
     simp only [v, ContinuousMap.comp_apply, squareHalfTurn_involutive]
   have hClass' : signedSquareClass (stripLabels L₀ L₁) false true (u n) (hu₀ n) (hu₁ n) -
       signedSquareClass (stripLabels L₀ L₁) false true k hk₀ hk₁ =
-        upperNativeDiscLabelClass L₀ L₁ d.val.relClass := by
+        upperNativeDiscLabelClass L₀ L₁ d.relClass := by
     simpa only [hUnrotate] using hDifference.trans hRelabel
   refine ⟨g,k,hk₀,hk₁,?_,?_,?_,?_,?_,hClass',?_,?_⟩
   · intro z hz
