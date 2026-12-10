@@ -70,7 +70,10 @@ theorem shiftedPairFirstJet_intertwines_of_eventuallyEq
   have hzC : z ∈ closedStrip := Ioo_subset_Icc_self hz
   have hp : p ∈ ψ.source :=
     (mem_extChartPartialDiffeomorph_source I ∞ p).2 BoundarylessManifold.isInteriorPoint
-  have hp' : T'.tube (z, η z) ∈ ψ.source := hMap.self_of_nhds ▸ hp
+  have hp' : T'.tube (z, η z) ∈ ψ.source := by
+    have hPoint : T.tube (z, ξ z) = T'.tube (z, η z) := hMap.self_of_nhds
+    rw [← hPoint]
+    exact hp
   let Φ := T.shiftedCoordinateTube ψ ξ
   let Φ' := T'.shiftedCoordinateTube ψ η
   let U := fun w ↦ chartFibreFDeriv Φ w 0

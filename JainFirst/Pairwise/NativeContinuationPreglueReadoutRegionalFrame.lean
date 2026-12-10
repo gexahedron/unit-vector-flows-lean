@@ -80,7 +80,7 @@ variable
 
 private theorem component_vertical_atState
     (g : ChartReadoutGeometry incl C) (hx : x ∈ C.tube.region)
-    {z : Point} (hz : z ∈ closedStrip) (a : E) :
+    {z : Point} (hz : z ∈ Floer.closedStrip) (a : E) :
     fiberDerivative g.readout (stripMap g.feature z, C.tube.fullBoundedValue x z) a =
       mfderiv I 𝓘(ℝ, Amb) incl (stripMap (C.tube.map x) z)
         ((C.tube.frame x z).symm a) := by
@@ -92,7 +92,7 @@ private theorem component_vertical_atState
 
 private theorem component_leftInverse_atState
     (g : ChartReadoutGeometry incl C) (hx : x ∈ C.tube.region)
-    {z : Point} (hz : z ∈ closedStrip) (a : E) :
+    {z : Point} (hz : z ∈ Floer.closedStrip) (a : E) :
     cobordismFixedBoundary_smoothLeftInverse
       (fiberDerivative g.readout (stripMap g.feature z, C.tube.fullBoundedValue x z))
       (mfderiv I 𝓘(ℝ, Amb) incl (stripMap (C.tube.map x) z) a) = C.tube.frame x z a := by
@@ -107,14 +107,14 @@ variable (A : FixedCoefficients incl F) (g : ChartReadoutGeometry incl C)
   (W : FramedSectionAt K δ lower upper lowerBrane upperBrane input output A centre)
 
 private theorem preglue_vertical_atCentre
-    {z : Point} (hz : z ∈ closedStrip) (a : E) :
+    {z : Point} (hz : z ∈ Floer.closedStrip) (a : E) :
     fiberDerivative A.readout (stripMap W.features z, 0) a =
       mfderiv I 𝓘(ℝ, Amb) incl (stripMap centre z) ((W.tube.frame 0 z).symm a) := by
   have h := readout_vertical_centre_frame W hz ((W.tube.frame 0 z).symm a)
   simpa only [ContinuousLinearEquiv.apply_symm_apply] using h
 
 private theorem preglue_leftInverse_atCentre
-    {z : Point} (hz : z ∈ closedStrip) (a : E) :
+    {z : Point} (hz : z ∈ Floer.closedStrip) (a : E) :
     cobordismFixedBoundary_smoothLeftInverse
       (fiberDerivative A.readout (stripMap W.features z, 0))
       (mfderiv I 𝓘(ℝ, Amb) incl (stripMap centre z) a) = W.tube.frame 0 z a := by
@@ -125,12 +125,12 @@ private theorem preglue_leftInverse_atCentre
 /-- Physical coincidence at this point identifies the bounded finite
 expression with the actual frame composition at the original states. -/
 theorem componentToPreglueReadout_eq_frames
-    (hx : x ∈ C.tube.region) (shift : ℝ) {z : Point} (hz : z ∈ closedStrip)
+    (hx : x ∈ C.tube.region) (shift : ℝ) {z : Point} (hz : z ∈ Floer.closedStrip)
     (hPoint : stripMap (C.tube.map x) (z + (shift, 0)) = stripMap centre z) :
     componentToPreglueReadout A g W x shift z =
       (W.tube.frame 0 z : E ≃L[ℝ] E).toContinuousLinearMap.comp
         (C.tube.frame x (z + (shift, 0)) : E ≃L[ℝ] E).symm.toContinuousLinearMap := by
-  have hzShift : z + (shift, 0) ∈ closedStrip := by
+  have hzShift : z + (shift, 0) ∈ Floer.closedStrip := by
     change (z + (shift, 0)).2 ∈ Icc (0 : ℝ) 1
     rw [Prod.snd_add, add_zero]
     exact hz
@@ -147,12 +147,12 @@ theorem componentToPreglueReadout_eq_frames
 /-- The reversed finite expression is the reversed actual frame
 composition at each physical coincidence point, including both traces. -/
 theorem preglueToComponentReadout_eq_frames
-    (hx : x ∈ C.tube.region) (shift : ℝ) {z : Point} (hz : z ∈ closedStrip)
+    (hx : x ∈ C.tube.region) (shift : ℝ) {z : Point} (hz : z ∈ Floer.closedStrip)
     (hPoint : stripMap (C.tube.map x) (z + (shift, 0)) = stripMap centre z) :
     preglueToComponentReadout A g W x shift z =
       (C.tube.frame x (z + (shift, 0)) : E ≃L[ℝ] E).toContinuousLinearMap.comp
         (W.tube.frame 0 z : E ≃L[ℝ] E).symm.toContinuousLinearMap := by
-  have hzShift : z + (shift, 0) ∈ closedStrip := by
+  have hzShift : z + (shift, 0) ∈ Floer.closedStrip := by
     change (z + (shift, 0)).2 ∈ Icc (0 : ℝ) 1
     rw [Prod.snd_add, add_zero]
     exact hz
@@ -169,7 +169,7 @@ theorem preglueToComponentReadout_eq_frames
 /-- The two actual finite expressions are inverse at physical coincidence
 points. No inverse identity is claimed on the splice window. -/
 theorem preglue_component_readout_inverse
-    (hx : x ∈ C.tube.region) (shift : ℝ) {z : Point} (hz : z ∈ closedStrip)
+    (hx : x ∈ C.tube.region) (shift : ℝ) {z : Point} (hz : z ∈ Floer.closedStrip)
     (hPoint : stripMap (C.tube.map x) (z + (shift, 0)) = stripMap centre z) (a : E) :
     preglueToComponentReadout A g W x shift z
       (componentToPreglueReadout A g W x shift z a) = a ∧
@@ -207,12 +207,13 @@ theorem componentToPreglueReadout_mem_lower_plane
     (hPoint : stripMap (C.tube.map x) (s, 0) = stripMap centre (s, 0)) (a : E) :
     componentToPreglueReadout A g V x 0 (s, 0) a ∈ V.planes false s ↔
       a ∈ C.planes false s := by
-  have hz : (s, (0 : ℝ)) ∈ closedStrip := by
+  have hPairZero : ((0 : ℝ), (0 : ℝ)) = (0 : Point) := rfl
+  have hz : (s, (0 : ℝ)) ∈ Floer.closedStrip := by
     change (0 : ℝ) ∈ Icc 0 1
     constructor <;> norm_num
   have hFrames := componentToPreglueReadout_eq_frames A g V
-    (C.tube.core_subset_region hx) 0 hz (by simpa only [add_zero] using hPoint)
-  simp only [add_zero] at hFrames
+    (C.tube.core_subset_region hx) 0 hz (by simpa only [hPairZero, add_zero] using hPoint)
+  simp only [hPairZero, add_zero] at hFrames
   rw [hFrames]
   change V.tube.frame 0 (s, 0) ((C.tube.frame x (s, 0)).symm a) ∈ V.planes false s ↔
     a ∈ C.planes false s
@@ -230,12 +231,13 @@ theorem componentToPreglueReadout_mem_upper_plane
     (hPoint : stripMap (C.tube.map x) (s, 1) = stripMap centre (s, 1)) (a : E) :
     componentToPreglueReadout A g V x 0 (s, 1) a ∈ V.planes true s ↔
       a ∈ C.planes true s := by
-  have hz : (s, (1 : ℝ)) ∈ closedStrip := by
+  have hPairZero : ((0 : ℝ), (0 : ℝ)) = (0 : Point) := rfl
+  have hz : (s, (1 : ℝ)) ∈ Floer.closedStrip := by
     change (1 : ℝ) ∈ Icc 0 1
     constructor <;> norm_num
   have hFrames := componentToPreglueReadout_eq_frames A g V
-    (C.tube.core_subset_region hx) 0 hz (by simpa only [add_zero] using hPoint)
-  simp only [add_zero] at hFrames
+    (C.tube.core_subset_region hx) 0 hz (by simpa only [hPairZero, add_zero] using hPoint)
+  simp only [hPairZero, add_zero] at hFrames
   rw [hFrames]
   change V.tube.frame 0 (s, 1) ((C.tube.frame x (s, 1)).symm a) ∈ V.planes true s ↔
     a ∈ C.planes true s
@@ -253,13 +255,14 @@ theorem preglueToComponentReadout_mem_lower_plane
     (hPoint : stripMap (C.tube.map x) (s, 0) = stripMap centre (s, 0)) (a : E) :
     preglueToComponentReadout A g V x 0 (s, 0) a ∈ C.planes false s ↔
       a ∈ V.planes false s := by
-  have hz : (s, (0 : ℝ)) ∈ closedStrip := by
+  have hPairZero : ((0 : ℝ), (0 : ℝ)) = (0 : Point) := rfl
+  have hz : (s, (0 : ℝ)) ∈ Floer.closedStrip := by
     change (0 : ℝ) ∈ Icc 0 1
     constructor <;> norm_num
   have hPlane := componentToPreglueReadout_mem_lower_plane A g V hx s hPoint
     (preglueToComponentReadout A g V x 0 (s, 0) a)
   rw [(preglue_component_readout_inverse A g V (C.tube.core_subset_region hx) 0 hz
-    (by simpa only [add_zero] using hPoint) a).2] at hPlane
+    (by simpa only [hPairZero, add_zero] using hPoint) a).2] at hPlane
   exact hPlane.symm
 
 /-- The corresponding reversed upper-trace statement. -/
@@ -268,13 +271,14 @@ theorem preglueToComponentReadout_mem_upper_plane
     (hPoint : stripMap (C.tube.map x) (s, 1) = stripMap centre (s, 1)) (a : E) :
     preglueToComponentReadout A g V x 0 (s, 1) a ∈ C.planes true s ↔
       a ∈ V.planes true s := by
-  have hz : (s, (1 : ℝ)) ∈ closedStrip := by
+  have hPairZero : ((0 : ℝ), (0 : ℝ)) = (0 : Point) := rfl
+  have hz : (s, (1 : ℝ)) ∈ Floer.closedStrip := by
     change (1 : ℝ) ∈ Icc 0 1
     constructor <;> norm_num
   have hPlane := componentToPreglueReadout_mem_upper_plane A g V hx s hPoint
     (preglueToComponentReadout A g V x 0 (s, 1) a)
   rw [(preglue_component_readout_inverse A g V (C.tube.core_subset_region hx) 0 hz
-    (by simpa only [add_zero] using hPoint) a).2] at hPlane
+    (by simpa only [hPairZero, add_zero] using hPoint) a).2] at hPlane
   exact hPlane.symm
 
 end SameBranes
