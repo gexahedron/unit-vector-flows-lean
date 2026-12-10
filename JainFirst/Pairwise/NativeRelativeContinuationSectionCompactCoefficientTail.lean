@@ -68,8 +68,7 @@ local notation "StateJet" => Fibre × Fibre × Fibre
 
 namespace RetainedCompactSectionConstruction
 
-omit [FiniteDimensional ℝ B₀] [FiniteDimensional ℝ B₁]
-  [I₀.Boundaryless] [I₁.Boundaryless] [IsManifold I₀ ∞ N₀] [IsManifold I₁ ∞ N₁] in
+omit [I₀.Boundaryless] [I₁.Boundaryless] [IsManifold I₀ ∞ N₀] [IsManifold I₁ ∞ N₁] in
 theorem stateCoefficient_limit_of_fullBackground
     (P : RetainedCompactSectionConstruction Qf Qr bf br p₀ j₀ j₁ u δ)
     (out : Bool) (a : ℝ → Jet) {ρ : ℝ → ℝ} (hρ : Tendsto ρ (tail out) (𝓝 0))
@@ -140,8 +139,7 @@ theorem stateCoefficient_limit_of_fullBackground
   exact (add_le_add ((norm_fst_le (c p - c (a t))).trans H)
     ((norm_snd_le (c p - c (a t))).trans H)).trans_eq (by ring)
 
-omit [FiniteDimensional ℝ B₀] [FiniteDimensional ℝ B₁]
-  [I₀.Boundaryless] [I₁.Boundaryless] [IsManifold I₀ ∞ N₀] [IsManifold I₁ ∞ N₁] in
+omit [I₀.Boundaryless] [I₁.Boundaryless] [IsManifold I₀ ∞ N₀] [IsManifold I₁ ∞ N₁] in
 theorem exactTimeReference
     (P : RetainedCompactSectionConstruction Qf Qr bf br p₀ j₀ j₁ u δ)
     (out : Bool) (a : ℝ → Jet) (ha : ContDiffOn ℝ ∞ a Width)

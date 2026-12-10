@@ -83,8 +83,7 @@ local notation "Endo" => Fibre →L[ℝ] Fibre
 
 namespace RetainedCompactSectionConstruction
 
-omit [FiniteDimensional ℝ B₀] [FiniteDimensional ℝ B₁]
-  [I₀.Boundaryless] [I₁.Boundaryless] [IsManifold I₀ ∞ N₀] [IsManifold I₁ ∞ N₁] in
+omit [I₀.Boundaryless] [I₁.Boundaryless] [IsManifold I₀ ∞ N₀] [IsManifold I₁ ∞ N₁] in
 /-- The actual closed-strip principal is derived from the original
 readout and dense open-strip native identity, including both edges. -/
 theorem statePrincipal_eq_native_on_closedStrip
@@ -164,8 +163,7 @@ theorem statePrincipal_eq_native_on_closedStrip
       (fun _ hz ↦ Ioo_subset_Icc_self hz) hDense
   exact fun z hz ↦ (hClosed hz).trans (hEqual z hz)
 
-omit [FiniteDimensional ℝ B₀] [FiniteDimensional ℝ B₁]
-  [I₀.Boundaryless] [I₁.Boundaryless] [IsManifold I₀ ∞ N₀] [IsManifold I₁ ∞ N₁] in
+omit [I₀.Boundaryless] [I₁.Boundaryless] [IsManifold I₀ ∞ N₀] [IsManifold I₁ ∞ N₁] in
 /-- The retained tangent identities at the literal zero state identify
 the actual boundary planes with the original Lagrangian embeddings. -/
 theorem actualTrace_isLagrangian
@@ -203,8 +201,7 @@ theorem actualTrace_isLagrangian
       (cobordismFixedBoundary_embeddingBrane j₁) hj₁ true s hAt
       (C.upper_tangent 0 S.zero_mem_core s)
 
-omit [FiniteDimensional ℝ B₀] [FiniteDimensional ℝ B₁]
-  [I₀.Boundaryless] [I₁.Boundaryless] [IsManifold I₀ ∞ N₀] [IsManifold I₁ ∞ N₁] in
+omit [I₀.Boundaryless] [I₁.Boundaryless] [IsManifold I₀ ∞ N₀] [IsManifold I₁ ∞ N₁] in
 /-- The original generic Fredholm engine acts on the exact retained
 linearization. Its principal and Lagrangian trace inputs are derived
 above, while every displayed end input still refers to this same P. -/
