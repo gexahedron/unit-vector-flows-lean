@@ -44,13 +44,23 @@ inventory and inventory filename. Its transport, complete multiline type
 parser, private/generated declaration coverage, repeated-origin/type equality,
 Std3 check, full checkpoint byte authentication, fresh output and import
 provenance checks, missing/oversized record rejection and read-only behavior
-remain unchanged. The evidence publisher now binds the exact revised receiver saved at
-`a71cb0ebcf6da93f054aa19078cfdb43ebab188b`. Its change only updates that
-immutable implementation binding, the independent inventory, fixed counts and
-inventory filename. Native Git staging, complete-file transport, independent
+remain unchanged. The evidence publisher binds the exact revised receiver by its immutable
+commit, Git blob and SHA256 in the disabled publication request. Its changes
+only update that implementation binding, the independent inventory, fixed counts
+and inventory filename. Native Git staging, complete-file transport, independent
 acceptance semantics, pre-push candidate receipts and ordinary push guards are
 unchanged. The full evidence bundle contains 127 + R files, where R is the
 number of retained review documents; the four-review fixture contains 131.
+
+The final producer branch is exactly
+`codex/23c584-parameter-fredholm-validation43`, and the reviewed candidate
+workflow is `b840f36733124be6922bb7cea66633dd97d23662`. This replaces the earlier
+untriggered 71d candidate's current push selector only. The prior 833 checkpoint
+producer remains bound to its original final-validation branch. The receiver
+requires the new one literal branch; arbitrary branches are not admitted. Its
+source change from the first 43-root receiver is only this branch literal, and
+the publisher is rebound to the resulting exact receiver bytes. Actual
+successful producer, checkpoint and evidence identities remain pending.
 
 All execution controls remain disabled. No successful provider identity,
 checkpoint digest, mathematical acceptance or publication lease is asserted.
