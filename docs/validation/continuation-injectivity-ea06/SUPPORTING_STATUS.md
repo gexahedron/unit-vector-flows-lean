@@ -12,7 +12,7 @@ The theorem is conditional on the original coherent-correction and phase-slice c
 
 ## Actual validation
 
-The unchanged common gate freshly checked the thirteen owned implementation/audit roots and seven explicit prerequisites in [run 48474703915, attempt 2](https://github.com/gexahedron/unit-vector-flows-lean/actions/runs/48474703915/attempts/2), with exact proof commit `464dd537240853d278e3bb76c383ebbff0ecc14e`.
+Seven prerequisites were compiled explicitly, then the unchanged common fresh gate checked the thirteen owned implementation/audit roots in [run 48474703915, attempt 2](https://github.com/gexahedron/unit-vector-flows-lean/actions/runs/48474703915/attempts/2), with exact proof commit `464dd537240853d278e3bb76c383ebbff0ecc14e`.
 
 The complete raw packet was reconciled, including all imported compiler facets, the pinned runtime and dependency artifacts, and every emitted declaration. The declaration audit contains 146 actual declarations, twelve implementation origins and 66 required public heads. No owned axiom, unsafe declaration, partial declaration or `sorry` was accepted; recursive axiom dependencies stay within Lean's standard three axioms.
 
