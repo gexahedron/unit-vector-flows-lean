@@ -5,6 +5,32 @@ Base source: `30dfdad5fc88cc08436c3f1e4a98f24134aad287`.
 Branch: `codex/identity-face-regularity-20261210-aa86`.
 
 
+## Current record-label parser repair
+
+The preceding source is 9e6cc3f1308d2f65b5cab1ff145ea2fce3636e9b.
+Its helper run 48487997383 was still queued when this source repair was
+prepared; no v9 compiler or Audit result is used as evidence for this change.
+
+ReferenceAdoption uses a record-field label whose spelling is reserved by a
+local notation. The exact pinned compiler parser confirms that this position
+expects an identifier. This checkpoint escapes that one label, preserving its
+field value and every other source byte. The original and candidate hashes,
+one-line patch and compiler-source references are in v10-parser-repair/.
+This extends the authenticated v8 parser-error diagnosis by a source inference;
+it does not report an observed v9 compiler failure.
+
+The public inventory changes only this implementation's source hash. All
+15 origins, 81 public heads, eleven expanded definitions and sixteen fresh
+roots remain required. Audit, runtime verifier, shared controllers, imports,
+resource limits, explicit types, selected witnesses and mathematical inputs
+are unchanged. The same authenticated v8 donor can be reused under its full
+admission guards. A new immutable helper must bind this source and retain the
+complete fresh build, exhaustive Audit and independent contract review.
+
+The identity action remains Open; no compiler or mathematical acceptance is
+claimed. The existing helper concurrency rule can supersede the older queued
+run after the new source and helper bindings have been independently reviewed.
+
 ## Current v8 diagnostic repair checkpoint
 
 Run [48483109978](https://github.com/gexahedron/unit-vector-flows-lean/actions/runs/48483109978)

@@ -119,7 +119,7 @@ def certifiedReference_as_movingReference (hδ : 0 ≤ δ) :
     relativeMovingTube_eq_reference W forward Q.restrictedTube 0
   rw [hTubeIdentity] at hTangents
   refine {
-    planes := planes
+    «planes» := planes
     tube := Q.restrictedTube
     map_zero := Q.restrictedTube_map_zero
     ends := ?_
