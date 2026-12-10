@@ -17,7 +17,7 @@ from pathlib import Path
 import re
 import sys
 
-EXPECTATIONS_SHA256 = "9518bdb4cf1888fae1b97e6a8a3d60e1dd81c9999a14c05cea5a93528f963bb7"
+EXPECTATIONS_SHA256 = "51ca089d23b6c7c1463ae70a990e6d6b9c1e8720a5553d4ea7ceb1d80189f222"
 EXPECTATIONS_SCHEMA = "composition-preglue-executed-audit-expectations-v2"
 PREFIX = "HOMOTOPY_COMPOSITION_PREGLUE_"
 TIMESTAMP = re.compile(r"^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:\.\d+)?Z ")

@@ -1,0 +1,173 @@
+{
+  "schema": "composition-9bf8-application-canonical-trace-atlas-and-finite-arguments-review-v1",
+  "classification": "SOURCE REVIEW ONLY: restore the accepted original canonical trace instances and make the identical native endpoints/index explicit. No local Lean invocation or mathematical acceptance.",
+  "actual_failure": {
+    "source_commit": "84e6e9a7c3827fd0b679ad7747b17f3314639f56",
+    "application_blob": "cce77658fae7cc8abd4d701748f769ea6e9f896b",
+    "complete_host_log_blob": "955f105de5c323a2dd8682246e2416a3d4686f50",
+    "complete_host_log_sha256": "4fa5588eed4ae59fea929d080dc46f8dcd11d4c7ddbb2b07b1793f828de3c14e",
+    "errors": [
+      {
+        "line": 178,
+        "column": 28,
+        "issue": "Missing ChartedSpace on cylindricalTrace hR × NativeStageCarrier (remainingActive edge s)."
+      },
+      {
+        "line": 192,
+        "column": 54,
+        "issue": "Same missing original product carrier ChartedSpace."
+      },
+      {
+        "line": 240,
+        "column": 32,
+        "issue": "Right finite application retains an unresolved dependent index metavariable."
+      }
+    ],
+    "quotation_errors_remaining": false,
+    "audit_or_fresh_success": false
+  },
+  "prior_application": {
+    "blob": "cce77658fae7cc8abd4d701748f769ea6e9f896b",
+    "sha256": "f820f29df8648ab9db15cf73990732bc9ec3130aff6f40e33bfbfcc374e39576"
+  },
+  "candidate_application": {
+    "blob": "315bd721b9e4b92b3f66d30fbf291e7b3b50df4c",
+    "sha256": "8d9e573818d09acd3257194f21c1cc1b026bf955e7f14b1e796fcb6213632591",
+    "source_lines": 254
+  },
+  "exact_delta": {
+    "added_block": "-- Use the same native trace atlas as the accepted regularity producer.\nlocal instance compositionApplicationTraceAtlas :\n    ChartedSpace ((ℝ × ℝ) × ℝ) (cylindricalTrace hR) :=\n  cylindricalTraceSmoothAtlas hR (Fact.out (p := R < 1 / 8))\nlocal instance compositionApplicationTraceManifold :\n    IsManifold 𝓘(ℝ, (ℝ × ℝ) × ℝ) ∞ (cylindricalTrace hR) :=\n  cylindricalTraceSmoothAtlas_isManifold hR (Fact.out (p := R < 1 / 8))\n\n",
+    "added_block_lines": [
+      109,
+      116
+    ],
+    "left_finite_call": "Only explicit Z:=Z, i:=z, o:=x; leftGeometricIndex x z and hLeft x z unchanged.",
+    "right_finite_call": "Only explicit Z:=Z, i:=oppositeCompositionInput hQ W s p b forward y and o:=oppositeCompositionOutput hQ W s p b forward z; rightGeometricIndex y z and hRight y z unchanged. Those endpoints are already literally the hRight binder's endpoints.",
+    "reversal_reproduces_cce_byte_for_byte": true,
+    "imports_unchanged": true,
+    "compiler_options_unchanged": true,
+    "public_statement_and_field_text_unchanged": true
+  },
+  "canonical_instances": {
+    "accepted_regular_producer": {
+      "path": "JainFirst/Pairwise/NativeSelectedContinuationRegularityMovingSelected.lean",
+      "blob": "975e40c78f7a747ade1bd8401c677bc9932c49a9",
+      "accepted_proof_commit": "96be1686e4efc73778bd77c122d1d2a6cccbaabd",
+      "accepted_run": 47818911528,
+      "atlas_lines": [
+        76,
+        77
+      ],
+      "manifold_lines": [
+        78,
+        79
+      ]
+    },
+    "original_upper_embedding": {
+      "path": "JainFirst/Pairwise/CylindricalGraphBraneAttachmentUpper.lean",
+      "blob": "e0fee6510436b236e562320feda6a0fe816ef532",
+      "sha256": "3925efe10ebe6bdf91f850e160f8d3f2b176ef674a8f45c6c8e1a8b76165489e",
+      "local_atlas_lines": [
+        45,
+        46
+      ],
+      "local_manifold_lines": [
+        48,
+        49
+      ],
+      "embedding_lines": [
+        52,
+        55
+      ]
+    },
+    "definition": {
+      "path": "JainFirst/Pairwise/NativeCylindricalTraceArea.lean",
+      "blob": "7912b14863508fb56aca9d10e374cfaff3503e83",
+      "sha256": "5baa5a6f7ff351736d3a59f81d571cdedb91bbd09fc7237ec883158f3cd994ff",
+      "namespace": "JainFirst.Pairwise.GraphTrace",
+      "exposed_public_section_line": 20,
+      "atlas_lines": [
+        38,
+        41
+      ],
+      "manifold_lines": [
+        43,
+        47
+      ],
+      "atlas_body": "(cylindricalTrace_isProperLagrangian hR (by linarith)).choose",
+      "manifold_body": "(cylindricalTrace_isProperLagrangian hR (by linarith)).choose_spec.1"
+    },
+    "same_bodies_and_arguments": true,
+    "meaning": "Both new instances call the existing canonical atlas/manifold producers with the identical hR and Fact.out radius certificate. The resulting product with the already constructed NativeStageCarrier is precisely the original upperEmbedding source. They introduce no independent atlas, smooth structure, existence premise or caller-supplied typeclass.",
+    "fredholm_moving_actual_context": {
+      "path": "JainFirst/Pairwise/NativeSelectedContinuationFredholmMovingActual.lean",
+      "blob": "8789ed5a1352d5bbfcbd30fbaa0f94e16660fc09",
+      "source_manifold_assumptions_lines": [
+        79,
+        80
+      ],
+      "moving_end_brane_lines": [
+        86,
+        87
+      ],
+      "meaning": "The generic moving-brane constructor expects source chart/manifold classes; accepted MovingSelected supplies the two canonical trace instances for its actual upper brane."
+    }
+  },
+  "public_import_availability": {
+    "path": [
+      {
+        "path": "JainFirst/Pairwise/CylindricalGraphBraneAttachmentUpper.lean",
+        "blob": "e0fee6510436b236e562320feda6a0fe816ef532",
+        "sha256": "3925efe10ebe6bdf91f850e160f8d3f2b176ef674a8f45c6c8e1a8b76165489e"
+      },
+      {
+        "path": "JainFirst/Pairwise/MixedStageCobordismRelativeProductLagrangians.lean",
+        "blob": "7e74bfd234a5b64e540fa6cdad6bcd949796c0cd",
+        "sha256": "b4fc68a41e305e1a0d25dd76d17f67f97e110ce45d37191debb24feb018841d1"
+      },
+      {
+        "path": "JainFirst/Pairwise/MixedStageCobordismRelativeLabelledMaslov.lean",
+        "blob": "dbf51d9d036664a1fd5661768d849669245b579b",
+        "sha256": "e00b78f91d6f5e8b2e07996612904026fd94139c5113bea4f34b44857e3dee7b"
+      },
+      {
+        "path": "JainFirst/Pairwise/MixedStageCobordismDiscClassDifference.lean",
+        "blob": "9754bcd52bf74ee032cdcb7aa3cb297e01f753a9",
+        "sha256": "86de71d36395568ef00d7041af993557effd968812fa1921e231e4f08a610cd5"
+      },
+      {
+        "path": "JainFirst/Pairwise/CobordismFixedBoundaryCarriers.lean",
+        "blob": "dcfbd7fb070db61095e7654c74dbe5d4523760f2",
+        "sha256": "8cd5dde15c7bbe427c139b4c25412b662b172c59bfbba37f1c14a08152422797"
+      },
+      {
+        "path": "JainFirst/Pairwise/NativeCylindricalTraceArea.lean",
+        "blob": "7912b14863508fb56aca9d10e374cfaff3503e83",
+        "sha256": "5baa5a6f7ff351736d3a59f81d571cdedb91bbd09fc7237ec883158f3cd994ff"
+      }
+    ],
+    "method": "Read-only header path from already available upperEmbedding module to TraceArea, using only existing public imports; independently hashed all six local sources and matched complete current main Git map.",
+    "project_headers_read": 48,
+    "tool_chunk": "c61d12",
+    "new_import_required": false
+  },
+  "preserved_contract": "All original branes, full chord paths, fixed selected K/c/weight/stage, complete native zero-index carriers, exact same-witness derivative/index attachment, and uniform quantifiers are unchanged. The original regularity producer context remains the existing d23 review plus these identical canonical instances. The four surviving conditional suppliers remain exactly the same.",
+  "audit_consequences": {
+    "public_required_heads": 54,
+    "implementation_origins": 7,
+    "explicit_contract_definitions": 16,
+    "unchanged_audit_blob": "10a15b9186c9e6a6badefbe9bbbbc7772e7f5d3d",
+    "new_local_instances": 2,
+    "required_actual_execution": "The exhaustive compiler-origin loop and external all-origin checks must include both new local-instance declarations and all generated bodies/types/recursive axioms. No old actual-origin count or successful run may be substituted."
+  },
+  "source_check_lines": {
+    "OriginalSelectedFibreInputs": 183,
+    "exists_uniformSelectedPreglues_of_original_limits": 225
+  },
+  "prior_narrow_review_blob": "47b234ff330901a8c9f92b2e7657a68afdda694f",
+  "current_standard_compilation": "PENDING",
+  "fresh_replay": "PENDING",
+  "complete_executed_audit": "PENDING",
+  "final_acceptance": false,
+  "repository_ref_or_blueprint_publication": false
+}
