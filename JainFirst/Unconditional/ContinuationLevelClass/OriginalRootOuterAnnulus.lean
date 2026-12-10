@@ -69,8 +69,9 @@ theorem exists_compact_neck_outer_annulus_refinement
     have hh := hδ₀.div_const (4 : ℝ)
     rw [zero_div] at hh
     refine hh.congr fun n ↦ ?_
-    dsimp only [κ]
-    rw [div_right_comm,mul_div_cancel_left₀ _ (hρ n).ne']
+    exact ((div_right_comm (ρ n * δ n) 4 (ρ n)).trans
+      (congrArg (fun t : ℝ ↦ t / 4)
+        (mul_div_cancel_left₀ (δ n) (hρ n).ne'))).symm
   have hRatio : Tendsto (fun n ↦ ε (τ n) / ρ n) atTop (𝓝 0) :=
     squeeze_zero (fun n ↦ div_nonneg (hε (τ n)).le (hρ n).le)
       (fun n ↦ ((div_lt_iff₀ (hρ n)).2
