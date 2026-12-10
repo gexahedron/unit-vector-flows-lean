@@ -1,0 +1,128 @@
+--- d80/NativeSelectedContinuationReadoutGeometry.lean
++++ candidate/NativeSelectedContinuationReadoutGeometry.lean
+@@ -105,8 +105,19 @@
+ so it is deliberately not an extra certificate field. -/
+ theorem ChartReadoutGeometry.feature_smooth (g : ChartReadoutGeometry (X := X) incl C) :
+     ContDiffOn ℝ ∞ (stripMap g.feature) closedStrip := by
+-  exact C.coefficients.background_smooth.fst.congr
+-    (fun z hz ↦ (congrArg Prod.fst (g.background_jet z hz)).symm)
++  let b : Point →ᵇ Jet :=
++    JainFirst.Pairwise.NativeSelectedContinuationFredholm.ContinuationSectionCoefficients.background
++      (Z := Jet) (RetainedNativeChart.coefficients C)
++  have hb : ContDiffOn ℝ ∞ (fun z : Point ↦ b z) closedStrip :=
++    JainFirst.Pairwise.NativeSelectedContinuationFredholm.ContinuationSectionCoefficients.background_smooth
++      (Z := Jet) (RetainedNativeChart.coefficients C)
++  have hbFst : ContDiffOn ℝ ∞ (fun z : Point ↦ (b z).1) closedStrip := hb.fst
++  apply hbFst.congr
++  intro z hz
++  have hjet := g.background_jet z hz
++  change b z =
++    (stripMap g.feature z, fderivWithin ℝ (stripMap g.feature) closedStrip z) at hjet
++  exact (congrArg Prod.fst hjet).symm
+ 
+ /-- At a nearby zero, the existing hAllEnd is applied to this native v, not
+ to C.centre. The map equality rewrites the bound onto the original C,x. -/
+@@ -114,20 +125,38 @@
+     (g : ChartReadoutGeometry (X := X) incl C) (hx : x ∈ C.tube.core)
+     {a : Λ} (v : ContinuationStrip (family.data a) lower upper input output)
+     (hmap : C.tube.map x = v.map) (hEnd : ContinuationStripFullEndJets v δ) :
+-    RetainedReadoutAt (X := X) incl C x where
++    RetainedReadoutAt
++      (E := E) (A := A) (X := X) (H := H) (M := M) (I := I)
++      (form := form) (D₀ := D₀) (Pminus := Pminus) (Pplus := Pplus) (O := O) (K := K)
++      (family := family) (δ := δ) (lower := lower) (upper := upper)
++      (lowerBrane := lowerBrane) (upperBrane := upperBrane)
++      (input := input) (output := output)
++      (incl := incl) (C := C) (x := x) where
+   toChartReadoutGeometry := g
+   core := hx
+   physical_firstJet_bound := by
+     simpa only [hmap] using
+       global_firstJet_bound_of_continuationStripFullEndJets hEnd incl incl.contMDiff
+ 
+-theorem RetainedReadoutAt.strictMargin (g : RetainedReadoutAt (X := X) incl C x) :
++theorem RetainedReadoutAt.strictMargin (g : RetainedReadoutAt
++      (E := E) (A := A) (X := X) (H := H) (M := M) (I := I)
++      (form := form) (D₀ := D₀) (Pminus := Pminus) (Pplus := Pplus) (O := O) (K := K)
++      (family := family) (δ := δ) (lower := lower) (upper := upper)
++      (lowerBrane := lowerBrane) (upperBrane := upperBrane)
++      (input := input) (output := output)
++      (incl := incl) (C := C) (x := x)) :
+     ‖C.tube.fullBoundedValue x‖ < C.tube.radius := by
+   have hx := C.tube.core_subset_region g.core
+   rw [C.tube.region_eq_fullBoundedValue_preimage] at hx
+   exact mem_ball_zero_iff.1 hx
+ 
+-theorem RetainedReadoutAt.coordinate_smooth (g : RetainedReadoutAt (X := X) incl C x) :
++theorem RetainedReadoutAt.coordinate_smooth (g : RetainedReadoutAt
++      (E := E) (A := A) (X := X) (H := H) (M := M) (I := I)
++      (form := form) (D₀ := D₀) (Pminus := Pminus) (Pplus := Pplus) (O := O) (K := K)
++      (family := family) (δ := δ) (lower := lower) (upper := upper)
++      (lowerBrane := lowerBrane) (upperBrane := upperBrane)
++      (input := input) (output := output)
++      (incl := incl) (C := C) (x := x)) :
+     ContDiffOn ℝ ∞ (fun z ↦ C.tube.fullBoundedValue x z) closedStrip := by
+   obtain ⟨ξ, hξ, hJet⟩ := C.tube.core_realized g.core
+   exact hξ.congr fun _ hz ↦ C.tube.fullBoundedValue_smooth ξ x hξ hJet hz
+@@ -137,14 +166,26 @@
+ theorem ChartReadoutGeometry.feature_firstJet_bound (g : ChartReadoutGeometry (X := X) incl C) :
+     ∃ B ≥ (0 : ℝ), ∀ z ∈ closedStrip,
+       ‖fderivWithin ℝ (stripMap g.feature) closedStrip z‖ ≤ B := by
+-  refine ⟨‖C.coefficients.background‖, norm_nonneg _, fun z hz ↦ ?_⟩
+-  have h := (norm_snd_le (C.coefficients.background z)).trans
+-    (BoundedContinuousFunction.norm_coe_le_norm C.coefficients.background z)
+-  simpa only [g.background_jet z hz] using h
++  let b : Point →ᵇ Jet :=
++    JainFirst.Pairwise.NativeSelectedContinuationFredholm.ContinuationSectionCoefficients.background
++      (Z := Jet) (RetainedNativeChart.coefficients C)
++  refine ⟨‖b‖, norm_nonneg _, fun z hz ↦ ?_⟩
++  have h : ‖(b z).2‖ ≤ ‖b‖ := (norm_snd_le (b z)).trans
++    (BoundedContinuousFunction.norm_coe_le_norm b z)
++  have hjet := g.background_jet z hz
++  change b z =
++    (stripMap g.feature z, fderivWithin ℝ (stripMap g.feature) closedStrip z) at hjet
++  simpa only [hjet] using h
+ 
+ /-- The strict state margin yields a compact injective domain without
+ shrinking C.tube.radius or using any unretained coefficient-domain inclusion. -/
+-theorem RetainedReadoutAt.exists_compact_domain (g : RetainedReadoutAt (X := X) incl C x) :
++theorem RetainedReadoutAt.exists_compact_domain (g : RetainedReadoutAt
++      (E := E) (A := A) (X := X) (H := H) (M := M) (I := I)
++      (form := form) (D₀ := D₀) (Pminus := Pminus) (Pplus := Pplus) (O := O) (K := K)
++      (family := family) (δ := δ) (lower := lower) (upper := upper)
++      (lowerBrane := lowerBrane) (upperBrane := upperBrane)
++      (input := input) (output := output)
++      (incl := incl) (C := C) (x := x)) :
+     ∃ L : Set (X × E), IsCompact L ∧
+       L ⊆ {p | Injective (fiberDerivative g.readout p)} ∧
+       MapsTo (fun z : Point ↦ (stripMap g.feature z, C.tube.fullBoundedValue x z))
+@@ -160,7 +201,13 @@
+ 
+ /-- Read the actual off-centre physical map, with the original full bounded
+ coordinate and the original tube. -/
+-theorem RetainedReadoutAt.readout_of_state (g : RetainedReadoutAt (X := X) incl C x) :
++theorem RetainedReadoutAt.readout_of_state (g : RetainedReadoutAt
++      (E := E) (A := A) (X := X) (H := H) (M := M) (I := I)
++      (form := form) (D₀ := D₀) (Pminus := Pminus) (Pplus := Pplus) (O := O) (K := K)
++      (family := family) (δ := δ) (lower := lower) (upper := upper)
++      (lowerBrane := lowerBrane) (upperBrane := upperBrane)
++      (input := input) (output := output)
++      (incl := incl) (C := C) (x := x)) :
+     EqOn (fun z : Point ↦ g.readout (stripMap g.feature z, C.tube.fullBoundedValue x z))
+       (incl ∘ stripMap (C.tube.map x)) closedStrip := by
+   intro z hz
+@@ -178,7 +225,13 @@
+ 
+ /-- The physical bound supplies exactly the readout-function derivative
+ bound required by RegionalReadoutJets, even at the closed-strip boundary. -/
+-theorem RetainedReadoutAt.readout_firstJet_bound (g : RetainedReadoutAt (X := X) incl C x) :
++theorem RetainedReadoutAt.readout_firstJet_bound (g : RetainedReadoutAt
++      (E := E) (A := A) (X := X) (H := H) (M := M) (I := I)
++      (form := form) (D₀ := D₀) (Pminus := Pminus) (Pplus := Pplus) (O := O) (K := K)
++      (family := family) (δ := δ) (lower := lower) (upper := upper)
++      (lowerBrane := lowerBrane) (upperBrane := upperBrane)
++      (input := input) (output := output)
++      (incl := incl) (C := C) (x := x)) :
+     ∃ B ≥ (0 : ℝ), ∀ z ∈ closedStrip,
+       ‖fderivWithin ℝ
+         (fun w ↦ g.readout (stripMap g.feature w, C.tube.fullBoundedValue x w))
