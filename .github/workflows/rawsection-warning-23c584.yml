@@ -1,0 +1,74 @@
+name: Read the original RawSection warning 23c584
+on:
+  push:
+    branches: [codex/23c584-rawsection-warning]
+    paths: ['.github/workflows/rawsection-warning-23c584.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  read:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Stream the fixed original job log and retain only bounded RawSection diagnostics
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, os, subprocess
+          from pathlib import Path
+          repository = "gexahedron/unit-vector-flows-lean"
+          run_id = 48524570322
+          job_id = 149075791425
+          def api(path):
+              return json.loads(subprocess.check_output(["gh", "api", f"repos/{repository}/{path}"], text=True))
+          run = api(f"actions/runs/{run_id}")
+          job = api(f"actions/jobs/{job_id}")
+          assert run["id"] == run_id and run["run_attempt"] == 1
+          assert run["head_sha"] == "5b093bf7f68a6ae78bb9f7f9f625662951a70d8b"
+          assert run["path"] == ".github/workflows/lean-ci.yml"
+          assert job["id"] == job_id and job["run_id"] == run_id
+          assert job["status"] == "completed" and job["conclusion"] == "failure"
+          command = ["gh", "api", "--method", "GET", f"repos/{repository}/actions/jobs/{job_id}/logs"]
+          digest, scanned, following, captured, excerpts = hashlib.sha256(), 0, 0, 0, []
+          with subprocess.Popen(command, stdout=subprocess.PIPE) as process:
+              assert process.stdout is not None
+              while True:
+                  raw = process.stdout.readline(65536)
+                  if not raw:
+                      break
+                  scanned += len(raw)
+                  digest.update(raw)
+                  if scanned > 256 * 1024**2:
+                      process.kill()
+                      raise RuntimeError("Original job log exceeds the bounded streaming limit")
+                  line = raw.decode("utf-8", errors="replace")
+                  if "RelativeContinuationFredholm/RawSection.lean:" in line and any(
+                          word in line for word in ["warning:", "error:", "error "]):
+                      following = 13
+                  if following:
+                      piece = line[:4096]
+                      captured += len(piece.encode())
+                      if captured > 128 * 1024:
+                          process.kill()
+                          raise RuntimeError("RawSection diagnostics exceed the output bound")
+                      excerpts.append(piece)
+                      following -= 1
+              assert process.wait() == 0
+          assert excerpts, "No RawSection warning or error was found in the complete original job log"
+          report = {"acceptance": "diagnostics only; no proof acceptance",
+              "helper_commit": os.environ["GITHUB_SHA"], "run_id": run_id, "run_attempt": 1,
+              "job_id": job_id, "head_sha": run["head_sha"], "workflow": run["path"],
+              "job_log_sha256": digest.hexdigest(), "job_log_bytes": scanned,
+              "excerpt": "".join(excerpts)}
+          Path("rawsection-diagnostic.json").write_text(json.dumps(report, indent=2) + "\n")
+          print("RAWSECTION_DIAGNOSTIC_VERIFIED " + json.dumps(report, sort_keys=True))
+          
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rawsection-diagnostic-23c584-${{ github.run_attempt }}
+          path: rawsection-diagnostic.json
+          retention-days: 14
+          if-no-files-found: error
