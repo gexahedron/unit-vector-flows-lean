@@ -4,6 +4,8 @@ public import JainFirst.Pairwise.NativeRelativeContinuationSectionMovingReadout
 public import JainFirst.Floer.V4.PairExistence.SpatialSphereNormalization
 import all JainFirst.Pairwise.CobordismFixedBoundaryActualChart
 import all JainFirst.Pairwise.CobordismFixedBoundaryAmbientFrame
+import all JainFirst.Floer.V4.PairExistence.SpatialSphereNormalization
+import all JainFirst.Floer.V4.PairExistence.StationarySphereFrameNorm
 
 /-!
 # Normalization on the invariant ambient domain of the identity chart
