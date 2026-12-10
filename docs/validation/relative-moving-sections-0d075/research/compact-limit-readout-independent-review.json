@@ -1,0 +1,135 @@
+{
+  "schema": "jain-0d075-compact-limit-readout-independent-source-review/v1",
+  "status": "PASS for the fixed-state nonlinear germ/derivative contract; source uncompiled and actual-origin acceptance pending",
+  "source": {
+    "key": "limit",
+    "git_blob": "91ab59932fca4e9786188bc4fc1a4f67ccbbaba3",
+    "sha256": "e13b018c49a33a11a08d0da58ab8ed6deb8a626205693916f82a1c031608d601",
+    "bytes": 10320
+  },
+  "author_report": {
+    "key": "limit_author",
+    "git_blob": "50d5ab7cec912d40c6ba7672c7e75dca1dd8303b",
+    "sha256": "dbbe2ed52ccf8261402fbf42265ed66cf7b51406450ce6b3021d366355a93a0b",
+    "bytes": 7975
+  },
+  "public_head": "JainFirst.Pairwise.NativeRelativeContinuationSection.RetainedCompactSectionConstruction.limit_eq_physicalReadout",
+  "checked_suppliers": {
+    "compact_construction": {
+      "key": "compact_construction",
+      "git_blob": "786547bf9bd4a995ddaaf622278ca8b5a86de532",
+      "sha256": "75f68604ca279de08b9910631542905a2a813de984183e1b0d69fbeb5b2348e8",
+      "bytes": 14611
+    },
+    "compact_coefficients": {
+      "key": "compact_coefficients",
+      "git_blob": "6168069e75e91e05ddd1a526a43e93d602ac6159",
+      "sha256": "ba570be2355ccd96cf70e33b533cc623630a7d07a4cdb2d401e9143bf5ac3ec5",
+      "bytes": 22044
+    },
+    "section_coefficients": {
+      "key": "section_coefficients",
+      "git_blob": "a514e6d7f0a94d34ce2722ad795bbdde9c8cc751",
+      "sha256": "3721632355ad97d85af365833a7f89c29d5fae15cda96126ebced0402632b9f3",
+      "bytes": 16335
+    },
+    "weighted_chain": {
+      "key": "weighted_chain",
+      "git_blob": "6579c2958923fbb91f2eed615989034a91712f98",
+      "sha256": "6f58e41c850f25cca87c1a2728677019f9015126aeb0b75ccedeb8e7e598d7df",
+      "bytes": 7185
+    },
+    "exact_limit_coefficients": {
+      "key": "exact_limit_coefficients",
+      "git_blob": "fcfed840b6cb3a9d3478090d6e1ed0d617480301",
+      "sha256": "7b0f30ae23075602889b05b458571941fb7486afe40ee16c2fef2d367d048154",
+      "bytes": 7456
+    },
+    "ambient_coefficients": {
+      "key": "ambient_coefficients",
+      "git_blob": "43afdeeb35a3a111a2d72f7848230e41717cc0ad",
+      "sha256": "143e8642701d0127ea1d8e02de770f2679c64466dfdb46743ec7eb008644fc85",
+      "bytes": 8202
+    },
+    "relative_tails": {
+      "key": "relative_tails",
+      "git_blob": "c828bfadec02a7b3c2d519b475223367aa728800",
+      "sha256": "8b3e9051c32d9e3beec665b654ebb6819fd5a6d5223b552f888885a11d1213d1",
+      "bytes": 10514
+    }
+  },
+  "contract": {
+    "inputs": [
+      "The literal RetainedCompactSectionConstruction P for the original selectedCompactRelativeData at full p0.",
+      "A nontrivial filter l on the real longitudinal source.",
+      "An interior transverse time t in (0,1).",
+      "A finite Jet value beta which is the actual limit of P.reference.background(s,t)."
+    ],
+    "conclusions": [
+      "P.principal(p0,beta,0) equals the physical readout principal for the exact original datum, readout, clock and normalization.",
+      "The actual fibre derivative at zero of P.zeroth(p0,beta,·) equals the fibre derivative of that same physical zeroth coefficient."
+    ],
+    "preserved": [
+      "full p0 in real neck times HilbertParameters",
+      "same selected compact continuation datum",
+      "same P and reference C",
+      "same principal and zeroth maps",
+      "same tube, radius, boundary planes and weight",
+      "same cap |p0.1|+2",
+      "full nonlinear displacement germ"
+    ],
+    "auxiliary_slot": "The physical helper's p0.2 is an existing auxiliary Hilbert slot with constant data already fixed at full p0. This is a fixed-state identity; it neither freezes away a joint parameter derivative nor claims a different parameter-family theorem."
+  },
+  "reasoning": [
+    "The new source first obtains continuity of the retained P coefficients frozen at p0 and of the physical coefficients for the one actual ContinuationData. The latter uses the existing generic ambient smoothness suppliers.",
+    "Nontrivial-filter limit membership puts beta in closure(range C.background). The actual retained C.background_mem places that closure inside C.backgroundDomain.",
+    "C.coefficientDomain and C.tube.radius_pos imply (beta,0) belongs to the physical readout domain. The domain's openness gives a whole displacement neighborhood, so readout-domain membership and vertical injectivity are not new premises.",
+    "p0 is in its own compactNeckNeighborhood. The exact original compact tail theorem and existing coefficients_at_boundedLength derive both actual Hamiltonian and structure cap identities at |p0.1|+2.",
+    "The already generic parameterCoefficients_match_native is applied to a constant function into ContinuationData, using the exact C.clock_eq/C.readout_eq and same tube. No AdmissibleContinuationFamily is asserted or constructed.",
+    "P.principal_native and P.zeroth_native then identify the full nonlinear pairs at each actual background point. The proof uses only interior t, the stated displacement ball and derived injectivity.",
+    "For each displacement in one fixed neighborhood of zero, both pairs are continuous at the same beta and agree eventually along l. Uniqueness of limits gives equality for every displacement in that neighborhood.",
+    "The proof extracts the resulting zeroth-function germ equality and uses EventuallyEq.fderiv_eq. It never differentiates a merely pointwise-in-source limit or assumes derivative convergence."
+  ],
+  "comparison_with_donor": {
+    "original": "ContinuationSectionCoefficients.limit_eq_exact_physicalReadout",
+    "original_git_blob": "fcfed840b6cb3a9d3478090d6e1ed0d617480301",
+    "method_retained": "Nonlinear coefficient equality along the actual background, continuity at the finite feature limit, uniqueness of limits for each nearby displacement, then equality of derivative germs.",
+    "genuine_changes": [
+      "Use the literal full-parameter compact P fields at fixed p0.",
+      "Derive the physical limit-domain condition from this C's own retained coefficientDomain instead of adding hOK.",
+      "Use the arbitrary-cap parameterCoefficients_match_native and derive hCap from the actual compact datum.",
+      "Use one fixed ContinuationData rather than the older admissible-family wrapper."
+    ],
+    "byte_for_byte_proof_identity_claimed": false
+  },
+  "assumption_audit": {
+    "no_added_desired_symbol_equality": true,
+    "no_assumed_limit_domain_condition": true,
+    "no_new_reference_or_frame_choice": true,
+    "no_spectral_or_Fredholm_or_closed_range_premise": true,
+    "no_derivative_limit_exchange": true,
+    "l_nebot_present": true,
+    "interior_width_restriction_explicit": true,
+    "full_joint_parameter_result_not_claimed": true,
+    "smoothness_at_displacement_zero": "Retained coefficient smoothness and the derived open physical domain supply the local differentiability behind the displayed derivatives; the argument is not relying on fderiv's default value for a nondifferentiable function."
+  },
+  "limits_and_next_attachment": {
+    "finite_background": "The theorem accepts a specified actual background limit; CertifiedEnds supplies the relevant frozen-limit convergence on the same certified reference.",
+    "boundary_times": "This displayed symbol identity is interior in the transverse variable. Any closed-width extension must use separately established continuity/smoothness and its exact transfer API.",
+    "same_packet": "To use the certified physical frozen model for P, retain the constructed P.reference=C equality. Do not identify an independent earlier P/C with a later certified one.",
+    "operator": "Normalized end attachment, exact-P symbol transfer, and application of the generic signed-end/core criterion to literal P.linearization remain separate from this theorem.",
+    "action": "continuation-analysis--parameter-sections remains Open",
+    "paper_mismatch": "No additional paper assumption or mathematical mismatch was found for this stated contract."
+  },
+  "verification": {
+    "complete_source_read": true,
+    "exact_source_git_sha1_sha256_bytes_checked": true,
+    "actual_used_supplier_types_and_relevant_proofs_read": true,
+    "new_sorry_admit_axiom_tokens": false,
+    "compiler_invoked": false,
+    "dependency_artifact_admission": false,
+    "actual_origin_audit": false,
+    "source_or_ref_mutation_by_reviewer": false
+  },
+  "future_acceptance": "Compile this exact source against fully qualified actual imports and include the new origin and every generated/private declaration in an explicit expanded actual-origin/axiom audit. Source review alone is not acceptance."
+}

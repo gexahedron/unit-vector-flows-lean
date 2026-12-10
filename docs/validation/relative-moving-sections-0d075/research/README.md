@@ -1,5 +1,19 @@
 # Current compact research checkpoint
 
+The effective inventory is [source-inventory-revision12.json](source-inventory-revision12.json), with36 research snapshots. Draft [PR #220](https://github.com/gexahedron/unit-vector-flows-lean/pull/220) now holds the exact13-origin recovery/conditional-atlas implementation and exhaustive audit at source`91f5fad98efe1cad114d8fae653564c49d7bb21f`. Independent source and preservation review passed: all14 canonical files match their pinned snapshots, the manifest has13implementation roots and1audit, and all main/peer files are preserved. Complete compiler and original-record acceptance remain pending.
+
+The latest five-root preliminary run succeeded and its raw job log is preserved. SignedFrame now derives signed-model invertibility internally from the original normalized end and gives both full covariant defect estimates for the same packet coefficients. It is uncompiled and excluded from the thirteen-origin audit, together with the other eight newer cap/reference/end/operator sources. Global composition and original geometric attachment remain explicit unfinished steps.
+
+LimitReadout now has an independent original-contract source review; it derives domain membership and equality of the nonlinear displacement germ before taking the fibre derivative. This source review does not grant compiler acceptance. The original parameter-sections action stays Open, with its original three prerequisite links unchanged.
+
+## Historical checkpoint text
+
+The following text retains the status of earlier checkpoints.
+
+---
+
+# Current compact research checkpoint
+
 The current inventory is [source-inventory-revision11.json](source-inventory-revision11.json), with 35 research implementation snapshots. The latest five-root strict diagnostic succeeded in run `48463908617` (job `148870912726`, source `63c1cc1882e06dd64e0ed695a8526b888dc01300`). Complete original-record reconciliation and the full thirteen-origin implementation/audit validation remain separate.
 
 The seventeen-family read-only transfer has passed its author's complete physical subset and original-record reconciliation: 169 regular members, 136 selected original bodies, 102 compiler parts, 17 receipt/log pairs and 489 normalized original inputs. The two-family Homeomorph transport is now preserved here as all seven exact binary parts and its manifest. Neither transport grants consumer cache admission or theorem acceptance.
