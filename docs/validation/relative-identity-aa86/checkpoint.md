@@ -5,6 +5,26 @@ Base source: `30dfdad5fc88cc08436c3f1e4a98f24134aad287`.
 Branch: `codex/identity-face-regularity-20261210-aa86`.
 
 
+## Current V12 selected-section transport repair checkpoint
+
+Run [48512621902](https://github.com/gexahedron/unit-vector-flows-lean/actions/runs/48512621902)
+tested source 2c4efc30 and finished with 64 dependency passes, a complete
+external boundary and thirteen owned incremental passes. ReferenceAdoption
+passed. SelectedIdentityAdoption failed and its final consumer was blocked.
+No full fresh cohort, Audit or runtime acceptance ran.
+
+The one-source candidate lifts the existing energy-density identity to an
+equality of complete functions and transports the existing in/out profile
+regularity packets by equality induction. All original S radii, limits,
+selectors, weight and full endpoint paths are retained. zeroChosen remains
+unchanged; its downstream map-index error must be rechecked after the
+ordinary strip definition successfully registers.
+
+See v12-diagnostic-repairs.md and v12-selected-identity-repair for the exact
+uncompiled source and actual failure. Public statements, all 15/81/11/16
+gates and compiler controls remain unchanged. The identity action and its
+original parameter-sections prerequisite remain Open.
+
 ## Current V11 dependent-proof transport repair checkpoint
 
 Run [48507908824](https://github.com/gexahedron/unit-vector-flows-lean/actions/runs/48507908824)

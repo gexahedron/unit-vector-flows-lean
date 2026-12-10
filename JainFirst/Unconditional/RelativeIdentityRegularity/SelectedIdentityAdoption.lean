@@ -248,7 +248,15 @@ def zeroNeckOrdinaryStrip
       (translatedData Kplus.family Kminus.family bplus bminus 0 c) u₀.map z = 0 at heq
     simpa only [translatedData_zero] using heq
   finiteEnergy := by
-    simpa only [translatedData_zero,identity_density] using u₀.finiteEnergy
+    have hDensity :
+        continuationDensity (ContinuationData.ofStripData Datum) u₀.map =
+          stripDensity Datum u₀.map :=
+      funext (identity_density Datum u₀.map)
+    have hEnergy : IntegrableOn
+        (continuationDensity (ContinuationData.ofStripData Datum) u₀.map) Floer.openStrip := by
+      simpa only [translatedData_zero] using u₀.finiteEnergy
+    rw [hDensity] at hEnergy
+    exact hEnergy
 
 /-- Actual zero-neck producer: obtain the original certificate once, construct
 its finite Q, and use exactly that reference in the full peer producer.
@@ -349,6 +357,14 @@ theorem exists_startingProfileRegular {δ : ℝ}
         p s b r η),
       RetainedProfileRegular hQ W (profile_smooth WB forward 0 chordStart)
         p s b sel δ := by
+  have hTransport (f g : ℝ → ℝ)
+      (hf : ContDiff ℝ ∞ f) (hg : ContDiff ℝ ∞ g) (hfg : f = g) :
+      (∃ (r η : ℝ) (sel : RetainedMemberSelection hQ W hg p s b r η),
+        RetainedProfileRegular hQ W hg p s b sel δ) →
+      ∃ (r η : ℝ) (sel : RetainedMemberSelection hQ W hf p s b r η),
+        RetainedProfileRegular hQ W hf p s b sel δ := by
+    subst g
+    exact fun h ↦ h
   cases forward
   · have hs : edge ∉ s := hIncoming rfl
     have hp : profile WB false 0 chordStart =
@@ -363,7 +379,8 @@ theorem exists_startingProfileRegular {δ : ℝ}
           RetainedProfileRegular hQ W
             (contDiff_cylindricalTestProfile (WB).H (-(WB).C - 2)) p s b sel δ :=
       ⟨S.inRadius s hs,S.inLimit s hs,S.inSelect s hs b,hStage.2 hs⟩
-    simpa only [hp] using hOriginal
+    exact hTransport _ _ (profile_smooth WB false 0 chordStart)
+      (contDiff_cylindricalTestProfile (WB).H (-(WB).C - 2)) hp hOriginal
   · have hp : profile WB true 0 chordStart =
         cylindricalTestProfile (WB).H ((WB).C + 1) := by
       funext x
@@ -376,7 +393,8 @@ theorem exists_startingProfileRegular {δ : ℝ}
           RetainedProfileRegular hQ W
             (contDiff_cylindricalTestProfile (WB).H ((WB).C + 1)) p s b sel δ :=
       ⟨S.outRadius s,S.outLimit s,S.outSelect s b,hStage.1⟩
-    simpa only [hp] using hOriginal
+    exact hTransport _ _ (profile_smooth WB true 0 chordStart)
+      (contDiff_cylindricalTestProfile (WB).H ((WB).C + 1)) hp hOriginal
 
 /-- Produce the original retained stage's actual joint-section witness,
 using the original certified identity branch at zero. -/
