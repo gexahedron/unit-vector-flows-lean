@@ -1,3 +1,41 @@
+# Latest research checkpoint
+
+The current effective research implementation inventory is
+`source-inventory-revision7.json`: twenty-seven sources, all outside the active
+eleven-root contribution. Three original-presentation sources are now saved:
+
+- PresentedRecovery uses the existing ordinary/cylindrical physical/final
+  certificates to recover completed zeros as native finite-energy strips on
+  the same C/P and physical map. Its conditional source contract has independent
+  review.
+- PresentedCorrespondence retains that same witness and adds native coverage
+  in a joint neighborhood selected before each candidate and its decay rate.
+- PresentedAtlas retains the correspondence and gives a parameter-preserving
+  local homeomorphism conditionally on closed range and finite-dimensional
+  kernel of that exact P.linearization.
+
+These three sources are uncompiled. Independent review of the latter two is
+pending. The conditional Atlas does not prove its two remaining operator
+premises, the manuscript's uniform energy allowance, or the original action.
+
+The current compact Construction revision is revision 3, containing only the
+two scoped unused-instance omissions identified by run 48454127946. Its five-root
+rerun is published at source `ea2520dd8871845822e8a78dd536d86761a18085`,
+helper `37bdf5bcddf100e7da50004ce767313703aa1039`, run `48456220732`.
+No linter or validation gate was relaxed.
+
+An exhaustive ten-origin compact recovery audit design and its independent
+source review are preserved. It has not compiled and excludes the two later
+Correspondence/Atlas sources, so it cannot grant their acceptance.
+
+The separate active moving-section contribution has completed a successful
+eleven-root and exhaustive-audit hosted run at source
+`e2c54be5686547fbd816d3a88702142db7348b9c`, run `48454697679`.
+Its original-record and full mathematical-contract acceptance review remains
+in progress. The action stays Open.
+
+Earlier checkpoint text below is retained as historical documentation.
+
 # Current research checkpoint
 
 The current effective source inventory is `source-inventory-revision6.json`.
