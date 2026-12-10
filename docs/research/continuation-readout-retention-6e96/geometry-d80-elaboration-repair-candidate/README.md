@@ -1,6 +1,6 @@
 # Geometry repair following the actual d80 hosted failure
 
-Status: UNCOMPILED REPAIR CANDIDATE; independent delta review pending.
+Status: UNCOMPILED REPAIR CANDIDATE; independent source/API/delta review PASS.
 No repaired compiler result or fresh-audit acceptance is claimed.
 
 ## Original immutable failure
@@ -21,8 +21,10 @@ No repaired compiler result or fresh-audit acceptance is claimed.
 The original failed source, compiler log, plan, summary, terminal API records,
 readable index and workflow are preserved separately under original/. They
 are literal originals. This note and PROVENANCE.json are derived records.
-The full job log is being preserved as bounded literal parts in the next
-history checkpoint; its original hash above is already independently checked.
+The full job log is preserved as five bounded literal parts under
+original/full-job-log/, with an ordered byte-count/SHA256 reconstruction
+manifest. Concatenation recovers exactly the 147,956 original bytes and the
+original hash above.
 
 The actual diagnostics are unknown identifier
 `C.coefficients.background_smooth.fst.congr` at 108:8, unknown identifier
@@ -72,8 +74,15 @@ timeouts. This source publication itself is not evidence that they do.
 
 ## Scope and authorization
 
-The owner is frozen for independent source/API/delta review before any repaired
-proof branch or CI retry. No compiler was launched for this candidate.
+The owner is frozen. The independent source/API/delta review passed and is
+copied unchanged as independent-source-review.md from
+b77baf8b48408b07bbebd7054844b6bf721f7b8c, Git blob
+71431566ed295f73baa32c646f9d577e9b6171a7, SHA256
+ecab83d18241dfd48f7a9a36b9b60bf38fc8d61e1b6b124f81a98f93f3dcaf54.
+The review binds the exact research source checkpoint
+4111e30e8fc7523b334664d6412cadcf382c1eba and explicitly makes no successful
+compiler-repair claim. Root authorized a direct-d80 repaired proof checkpoint
+after this independent PASS; the subsequent hosted retry remains separate. No compiler was launched for this candidate.
 No structure field, hypothesis, conclusion, witness, weight, norm, heartbeat,
 validation control, cache gate, workflow or other proof owner was changed.
 The research branch is isolated from root's residual-evidence publication.
