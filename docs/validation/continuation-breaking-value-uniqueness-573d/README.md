@@ -1,35 +1,47 @@
 # Continuation breaking value uniqueness
 
-Claim: https://github.com/gexahedron/unit-vector-flows-lean/issues/198
+## Accepted result and scope
 
-Branch: `astra-573d-paper-gap`. Original source: `3743428f6731f92240cbec759b8eb67904d9543e`.
+The native compiler evidence and independent original-contract review are accepted for the exact action `continuation-maps--breaking-value-uniqueness`, claimed in [#198](https://github.com/gexahedron/unit-vector-flows-lean/issues/198) and implemented in [PR #199](https://github.com/gexahedron/unit-vector-flows-lean/pull/199). The reviewed blueprint status is Conditional, retaining the original statement, assumptions and all five original prerequisites. Publication is tracked in the PR; a later metadata/evidence commit is not represented as a new compiler run.
 
-The original action and its five prerequisites are preserved in `original-contract.json`. The owned source prefix is `JainFirst/Unconditional/ContinuationBreakingValueUniqueness/`.
+The theorem `JainFirst.Unconditional.ContinuationBreakingValueUniqueness.paperValueUniqueness` covers all nine original selected continuation constructors, both breaking signs and both moving directions. It retains exactly the supplied original weight, completed source, section, frames, phase, sliced inverse and selected correction. The unknown zero is assumed small only in its continuous coordinate values and lies in the original coordinate region and phase slice.
 
-## Mathematical plan
+The value-form remainder estimate derives `norm(y) ≤ 2 * norm(Q(F(0)))`. The same selected zero supplies `Q(F(0)) = -x - Q(N(x))`, so the existing quadratic estimate makes the projected defect small without another residual-decay premise or uniform derivative bound. Quadratic difference absorption then proves equality to that exact selected correction. Per-breaking uniqueness has no global finiteness premise; common constants on an explicitly supplied finite carrier are additional assembly.
 
-For the same retained framed continuation section, derive the nonlinear remainder estimate in terms of the continuous coordinate values from the fixed compact coefficient data. Use the same sliced right inverse to absorb a sufficiently small value bound. Derive decay of the projected defect from the already selected small correction and its quadratic remainder. This brings every small-valued sliced zero into a fixed small ball, where quadratic difference absorption identifies it with that selected correction. Finite carriers admit common positive tolerances and neck thresholds.
+The coherent correction and uniformly bounded sliced inverse, original physical-phase realization, and original neck-continuous equation/tube family remain the three original unfinished realization inputs. The nonlinear-remainder and uniform-frame prerequisites already have their original implementations. This deduction does not construct the unfinished inputs or prove the whole Jain conjecture. The independent paper-facing review found no mismatch requiring an amendment for this step.
 
-The selected continuation problem, full endpoint paths, original weight, completion, tubes, frames, phase and correction state are fixed. No source-norm smallness premise is imposed on the unknown zero. No new residual-decay predecessor or uniqueness premise is added.
+## Complete accepted evidence
 
-## Checkpoint status
+[Native run 48456081570, attempt 1](https://github.com/gexahedron/unit-vector-flows-lean/actions/runs/48456081570) passed all five fresh roots: Core, Family, Classes, Paper and Audit. The tested integration is `28ee962b4a0c28c12904d72dd20276d4ec85a9a6`, source head `fb50f55a85b2e6f4a461f217dbe16df5e664679b`, and base `57f24704ded209067fedc2274e8fd002353759b1`. The later main merge `d053b6bc` adds peer supporting files without modifying any previously compiled source/control or this target's metadata.
 
-Four implementation modules are written: Core, Family, Classes and Paper. They include the analytic absorption proof, same-family uniqueness, finite-carrier uniformity, and the nine original paper constructors. All four implementation roots have passed current-source Lean 4.36 diagnostic compilation with warnings treated as errors. No complete common fresh pass for all four roots and the exhaustive audit has yet been accepted; this checkpoint is not mathematical acceptance. The blueprint action remains Open. Acceptance requires fresh checks of every owned root, exhaustive recursive axiom audits and independent comparison with the original statement. No manuscript edit is currently indicated.
+The independently verified artifact contains 30 fresh output facets and a complete audit of four implementation origins, 123 declarations including 28 private declarations, all 95 public types, 56 definition bodies and nine proof-field bodies. It covers all 35 required public heads, all 15 supplied-record fields and all 11 contract definitions. Recursive axioms are only `propext`, `Classical.choice` and `Quot.sound`.
 
-## Executor replacement and recovery
+The complete raw expressions are retained as 103,693 lossless shared nodes and 160 closed roots; all are reachable. Full readable types and contract bodies are also preserved. The reporting repair changed none of the four mathematical sources or the original compiler/audit gates.
 
-Access to the local executor was lost during the fifth audit attempt; its final outcome remains unknown. The four mathematical modules remain durable in GitHub and unchanged; the final independently reviewed audit transport change has been reconstructed byte-for-byte. No exhaustive audit run has been accepted. The inaccessible raw local receipts and archives are not replaced with synthetic evidence. The later `local-final-status-clarification.md` records that some cache paths reappeared and corrects any earlier inference of permanent loss. `executor-reset-checkpoint.json` records observed outcomes, exact source hashes and the remaining Audit root. The action stays Open and PR #199 remains draft pending a complete accepted validation run.
+`hosted-48456081570/` preserves the exact provider ZIP as 30 lossless binary parts, final provider records, reconstruction code, the independent verification report, full readable extracts, and the corrected original-contract acceptance. The ZIP is 7,660,370 bytes, SHA-256 `9a9127393b8e9742b67e7d78801c2e38a41ec9042d4ca1c565e131bae91bada2`. It is artifact 16359503427. The complete fresh Audit log has SHA-256 `dbdb72a0f8944cf5414988bc935b3df083d667a5e014d388c3622563a97d8659` and 10,482,138 bytes.
 
-## Recovered review records
+The exact hosted compiler and nonowned dependency binaries are represented by the unchanged native controller's identities and successful stable-input checks; they are not claimed independently rehashed locally. All owned fresh output facets were independently rehashed. Cache restoration was only a seed and did not grant proof acceptance.
 
-`original-contract-recovery-review.md` and `build-controls-recovery-review.md` distinguish completed source/control reviews from missing execution evidence. `failure-history-observations.json` records the failed and interrupted attempts without manufacturing receipts. `main-30df-recovery-review.json` records the peer-main comparison and its limits. The genuine retrieved Git tree is preserved in the two ordered `main-30df-source-tree.json.gz.part*` files; `main-30df-source-tree-receipt.json` gives their exact hashes and reconstruction instructions.
+## Reconstruct and review
 
-`hosted-recovery-review.md` records an independently verified successful donor run and the existing common hosted validation route. The separate scoped recovery workflow retains the unchanged common compiler gate and freshly checks all five owned roots. Its results require the same independent original-contract and exhaustive-audit review before any blueprint promotion. `audit-memory-contingency.md` is a historical proposal, superseded by the independently reviewed reporting repair below.
+From the repository root:
 
-## Hosted failure and reviewed reporting repair
+```sh
+python3 docs/validation/continuation-breaking-value-uniqueness-573d/hosted-48456081570/reconstruct.py --output /tmp/continuation-value-uniqueness-48456081570.zip
+python3 docs/validation/continuation-breaking-value-uniqueness-573d/independent_verify_hosted_dag.py \
+  --repo . \
+  --artifact-zip /tmp/continuation-value-uniqueness-48456081570.zip \
+  --provider-run-json docs/validation/continuation-breaking-value-uniqueness-573d/hosted-48456081570/provider-attempt-final.json \
+  --provider-artifact-json docs/validation/continuation-breaking-value-uniqueness-573d/hosted-48456081570/provider-artifact-final.json \
+  --expected-run-id 48456081570 --expected-attempt 1 --expected-artifact-id 16359503427 \
+  --expected-head fb50f55a85b2e6f4a461f217dbe16df5e664679b \
+  --output /tmp/continuation-value-uniqueness-verification.json
+```
 
-Hosted run 48448056509, attempt 1, compiled Core, Family, Classes and Paper incrementally and then failed in Audit with a Lean interpreter memory exception (exit 250), before the fresh phase. One expanded raw expression occupied 163,385,272 bytes although its readable type occupied 1,768 bytes. The complete raw log was 1,552,823,169 bytes. The provider-bound ZIP remains diagnostic evidence, not acceptance. Its exact identity, bounded failure scan, actual source/control snapshots and receipts are preserved in `hosted-run-48448056509-failure-metadata.tar.gz`; the complete ZIP is identified in the diagnostic and source-method reviews.
+The package verifier and the independently retained mathematical contract review serve separate purposes. The historical string-format verifier remains unchanged.
 
-The reporting repair preserves every raw expression constructor field using a shared postorder node table and versioned root references. Complete readable types and bodies, actual-origin/private/generated declaration coverage, recursive axiom restrictions, all original structure fields and all original coverage guards remain unchanged. The four mathematical files are unchanged. `dag-source-method-acceptance.md` and the two independent review records distinguish acceptance of this reporting method from the still-required complete project gate. The small actual native fixture and independent decoder checks are retained as method-validation evidence only.
+## Historical checkpoints
 
-`independent_verify_hosted_dag.py` and its pinned `lean_expr_dag_v1.py` decoder validate the new artifact format. The historical verifier is retained unchanged for earlier string-format evidence. `dag-retry-checkpoint.json` records the exact retry boundary: the action remains Open and PR #199 remains draft until the complete actual evidence and original-contract review are accepted.
+Earlier Open/draft/pending descriptions in retained records describe those earlier checkpoints and are superseded by the accepted run and semantic review above. The fifth interrupted local Audit attempt has unknown final outcome. The earlier hosted run 48448056509 failed in raw-expression reporting with an interpreter memory exception before the fresh phase; its genuine diagnostic packet is retained separately and is not acceptance evidence.
+
+The later large generated-file upload stalled without creating its expected blob, and the workspace host restarted before completed final-diff reviews were received. `publication-interruption-20261210.md` records that boundary. The exact accepted artifact and semantic reviews were recovered from their existing immutable Git objects. A bounded bundle and separately reviewed publisher preserve complete generated blueprint bytes without changing mathematical sources, weakening gates or replacing the final target-only review.
