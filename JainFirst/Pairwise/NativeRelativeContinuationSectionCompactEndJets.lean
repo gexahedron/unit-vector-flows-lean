@@ -26,7 +26,7 @@ open scoped ContDiff ENNReal Manifold
 
 namespace JainFirst.Pairwise.NativeRelativeContinuationSection
 
-open Floer Unconditional.ContinuationData NativeRelativeContinuation
+open Analysis Floer Unconditional.ContinuationData NativeRelativeContinuation
 
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
@@ -93,11 +93,11 @@ theorem compactRelative_ordinary_fullEndJets
     ContinuationStripFullEndJets u δ := by
   obtain ⟨hPos, hNeg⟩ := compactRelative_exact_endRays Qf Qr bf br T c
   obtain ⟨rp, hrp, hδp, hp⟩ :=
-    ordinaryStage_endJetsAt G φ P s hOrd false (s₀ := |T| + 2) hPos
-      (fun _ _ ↦ rfl) (fun _ _ ↦ rfl) u input rfl
+    ordinaryStage_endJetsAt (u := u) G φ P s hOrd false (s₀ := |T| + 2) hPos
+      (fun _ _ ↦ rfl) (fun _ _ ↦ rfl) input rfl
   obtain ⟨rn, hrn, hδn, hn⟩ :=
-    ordinaryStage_endJetsAt G φ P s hOrd true (s₀ := -(|T| + 2)) hNeg
-      (fun _ _ ↦ rfl) (fun _ _ ↦ rfl) u output rfl
+    ordinaryStage_endJetsAt (u := u) G φ P s hOrd true (s₀ := -(|T| + 2)) hNeg
+      (fun _ _ ↦ rfl) (fun _ _ ↦ rfl) output rfl
   exact ⟨rp, rn, hrp, hrn, hδp, hδn, hp, hn,
     continuationGlobalClosedStripJets_of_twoEnds u input.property.2.2.1 output.property.2.2.1
       hrp hrn hp hn⟩
@@ -121,11 +121,11 @@ theorem compactRelative_ordinaryFinal_fullEndJets
     ContinuationStripFullEndJets u δ := by
   obtain ⟨hPos, hNeg⟩ := compactRelative_exact_endRays Qf Qr bf br T c
   obtain ⟨rp, hrp, hδp, hp⟩ :=
-    ordinaryStage_finalFrame_endJetsAt G φ P s hOrd false (s₀ := |T| + 2) hPos
-      (fun _ _ ↦ rfl) (fun _ _ ↦ rfl) u input rfl
+    ordinaryStage_finalFrame_endJetsAt (u := u) G φ P s hOrd false (s₀ := |T| + 2) hPos
+      (fun _ _ ↦ rfl) (fun _ _ ↦ rfl) input rfl
   obtain ⟨rn, hrn, hδn, hn⟩ :=
-    ordinaryStage_finalFrame_endJetsAt G φ P s hOrd true (s₀ := -(|T| + 2)) hNeg
-      (fun _ _ ↦ rfl) (fun _ _ ↦ rfl) u output rfl
+    ordinaryStage_finalFrame_endJetsAt (u := u) G φ P s hOrd true (s₀ := -(|T| + 2)) hNeg
+      (fun _ _ ↦ rfl) (fun _ _ ↦ rfl) output rfl
   exact ⟨rp, rn, hrp, hrn, hδp, hδn, hp, hn,
     continuationGlobalClosedStripJets_of_twoEnds u input.property.2.2.1 output.property.2.2.1
       hrp hrn hp hn⟩
@@ -152,11 +152,11 @@ theorem compactRelative_cylindricalPhysical_fullEndJets
     ContinuationStripFullEndJets u δ := by
   obtain ⟨hPos, hNeg⟩ := compactRelative_exact_endRays Qf Qr bf br T c
   obtain ⟨rp, hrp, hδp, hp⟩ :=
-    cylindricalCompact_physical_endJetsAt G φ edge hRef upper hUpper hR a_cyl i hCyl
-      false (s₀ := |T| + 2) hPos (fun _ _ ↦ rfl) (fun _ _ ↦ rfl) u input rfl
+    cylindricalCompact_physical_endJetsAt (u := u) G φ edge hRef upper hUpper hR a_cyl i hCyl
+      false (s₀ := |T| + 2) hPos (fun _ _ ↦ rfl) (fun _ _ ↦ rfl) input rfl
   obtain ⟨rn, hrn, hδn, hn⟩ :=
-    cylindricalCompact_physical_endJetsAt G φ edge hRef upper hUpper hR a_cyl i hCyl
-      true (s₀ := -(|T| + 2)) hNeg (fun _ _ ↦ rfl) (fun _ _ ↦ rfl) u output rfl
+    cylindricalCompact_physical_endJetsAt (u := u) G φ edge hRef upper hUpper hR a_cyl i hCyl
+      true (s₀ := -(|T| + 2)) hNeg (fun _ _ ↦ rfl) (fun _ _ ↦ rfl) output rfl
   exact ⟨rp, rn, hrp, hrn, hδp, hδn, hp, hn,
     continuationGlobalClosedStripJets_of_twoEnds u input.property.2.2.1 output.property.2.2.1
       hrp hrn hp hn⟩
@@ -184,11 +184,11 @@ theorem compactRelative_cylindricalFinal_fullEndJets
     ContinuationStripFullEndJets u δ := by
   obtain ⟨hPos, hNeg⟩ := compactRelative_exact_endRays Qf Qr bf br T c
   obtain ⟨rp, hrp, hδp, hp⟩ :=
-    cylindricalCompact_final_endJetsAt G φ edge hRef upper hUpper hR a_cyl i hCyl
-      false (s₀ := |T| + 2) hPos (fun _ _ ↦ rfl) (fun _ _ ↦ rfl) u input rfl
+    cylindricalCompact_final_endJetsAt (u := u) G φ edge hRef upper hUpper hR a_cyl i hCyl
+      false (s₀ := |T| + 2) hPos (fun _ _ ↦ rfl) (fun _ _ ↦ rfl) input rfl
   obtain ⟨rn, hrn, hδn, hn⟩ :=
-    cylindricalCompact_final_endJetsAt G φ edge hRef upper hUpper hR a_cyl i hCyl
-      true (s₀ := -(|T| + 2)) hNeg (fun _ _ ↦ rfl) (fun _ _ ↦ rfl) u output rfl
+    cylindricalCompact_final_endJetsAt (u := u) G φ edge hRef upper hUpper hR a_cyl i hCyl
+      true (s₀ := -(|T| + 2)) hNeg (fun _ _ ↦ rfl) (fun _ _ ↦ rfl) output rfl
   exact ⟨rp, rn, hrp, hrn, hδp, hδn, hp, hn,
     continuationGlobalClosedStripJets_of_twoEnds u input.property.2.2.1 output.property.2.2.1
       hrp hrn hp hn⟩
