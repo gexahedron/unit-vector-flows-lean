@@ -1,0 +1,98 @@
+{
+  "schema": "composition-preglue-original-record-history-v2",
+  "baseMain": "69d9305aca0788b8f61db395d952da19be64a2b2",
+  "target": "continuation-homotopies--composition-preglue",
+  "originalNode": {
+    "status": "open",
+    "legacyId": "continuation-homotopies",
+    "group": "Replacing one edge",
+    "paper": "s31",
+    "paperLabel": "§3.1",
+    "id": "continuation-homotopies--composition-preglue",
+    "title": "Construct the composition preglue",
+    "statement": "For every composition pair b = (u₁, u₂) and every neck τ ≥ τ₀ (τ₀ ≥ 1 fixed before b), construct the literal physical preglue U_{b,τ}: a smooth map of the closed strip with the outer complete chords of b as ends, satisfying the boundary conditions of H_τ (round-trip lower track at neck τ, fixed upper brane), equal to the translate of u₁ on the left window and of u₂ on the right window of H_τ, and spliced in the autonomous middle region through a chart centred on the common chord z.",
+    "needs": [
+      "continuation-analysis--endpoint-compactness",
+      "continuation-maps--index-zero-single-level",
+      "continuation-maps--unbroken-limit-convergence"
+    ],
+    "files": [
+      "JainFirst/StripGluingPreglue.lean",
+      "JainFirst/Pairwise/NativeRelativeContinuationMovingRelative.lean",
+      "JainFirst/Pairwise/NativeRelativeContinuationMovingTracks.lean"
+    ],
+    "evidence": "Open. The family H_{τ,c} is the Open action continuation-analysis--parameter-data (held by another session); its published candidate is NativeRelativeContinuationMoving.translatedData (JainFirst/Pairwise/NativeRelativeContinuationMovingRelative.lean) with the track lowerTrack (JainFirst/Pairwise/NativeRelativeContinuationMovingTracks.lean). Available: the generic chart splice and its boundary membership (chartPreglue_boundary, JainFirst/StripGluingPreglue.lean); exact autonomous middle and tails of the candidate (translatedData_exact_middle, translatedData_exact_tails, JainFirst/Pairwise/NativeRelativeContinuationMovingRelative.lean). Missing: the splice of two continuation solutions at the round-trip windows on the moving track. The reconciled direct deduction preserves every current same-data prerequisite and every surviving contract, including PR233's checked-application interfaces. See evidence/proof-reduction-abd9/reconciled-summary.md.",
+    "assumptions": "Finite graph G with incidence enumeration φ, the fixed edge and the trace radius ϱ ∈ (0, 1/8); every proper stage s (edge ∉ s, the base stage ∅ included — one statement covers all of them, the published objects being the same retainedData hQ W p s b at every such stage, so there is no separate base-stage child); the retained cylindrical witnesses of cylindrical-test-curves--all-strip-regularity (height a, end paths Q(p*), families F(p*, s), member selections) and the selected member A = A*_s = F(p*, s)(b*_s) with its complete chord carriers over both test curves; the two selected moving comparison members K₁ and K₂ at A of continuation-regularity (members of the two opposite comparison families of cylindrical-test-curves--selected-comparison-endpoints, occupying the left and right windows of the round trip); the relative homotopy family H_{τ,c} of continuation-analysis--parameter-data (τ ≥ 0 the neck, c the relative parameter; H_{0,c} = ofStripData A for every c, and for τ ≥ 1 the two windows carry K₁ and K₂ at their selected parameters shifted by relativeScale(τ)·c), with its round-trip lower track and the fixed upper brane; the retained continuation weight δ of continuation-analysis--common-weight. The one relative parameter c* of continuation-analysis--parameter-regularity is used throughout, H_τ = H_{τ,c*}; the round trip is the one based at the test curve whose complex is the triangular complex (the homotopy of continuation-homotopies). A composition pair b = (u₁, u₂) consists of a native solution u₁ of K₁ and a native solution u₂ of K₂, each of fixed index zero at the weight δ, whose common end is one complete chord z of the intermediate datum (A over the other test curve) and whose outer ends are the ends x, y of the fibre; the set of composition pairs is finite (continuation-maps--finite-counts). The components are continuation strips without translation symmetry: their positions are fixed by the two windows of H_τ, so the neck τ — the homotopy parameter itself — is the only gluing parameter; no phase slice and no translation are used. The preglue is built from the selected members' solutions; the relative addition relativeScale(τ)c* enters only its residual. It is not a solution. Nothing is reselected: no endpoint, chord path, member, comparison family, relative parameter, weight or coefficient. "
+  },
+  "originalSourceReview": {
+    "nodeSha256": "7babc126eba138afee697781642faf89d4281112f23631d3b1bc4f224ab3be53",
+    "reviewBasis": [
+      "blueprintSplit025",
+      "blueprint/evidence/proof-reduction-abd9/ordinary-class-vertex-review.md",
+      "blueprint/evidence/proof-reduction-abd9/native-assembly-and-square-zero-review.md",
+      "blueprint/evidence/proof-reduction-abd9/vertex-and-base-specialization-review.md",
+      "blueprint/evidence/proof-reduction-abd9/continuation-reduction-review.md",
+      "blueprint/evidence/proof-reduction-abd9/continuation-compactification-review.md",
+      "blueprint/evidence/proof-reduction-abd9/independent-class-collar-review.md",
+      "blueprint/evidence/proof-reduction-abd9/external-reuse.md",
+      "blueprint/evidence/proof-reduction-abd9/continuation-second-pass-review.md",
+      "blueprint/evidence/proof-reduction-abd9/topology-second-pass-review.md",
+      "blueprint/evidence/proof-reduction-abd9/second-pass-independent-review.md",
+      "blueprint/evidence/proof-reduction-abd9/homotopy-finiteness-second-pass-review.md",
+      "blueprint/evidence/proof-reduction-abd9/parameter-selection-second-pass-review.md",
+      "blueprint/evidence/proof-reduction-abd9/second-pass-selection-and-homotopy-independent-review.md",
+      "blueprint/evidence/proof-reduction-abd9/reconciled-mathematical-review.md",
+      "blueprint/evidence/proof-reduction-abd9/additional-breaking-finiteness-review.md",
+      "blueprint/evidence/proof-reduction-abd9/additional-disc-uniqueness-review.md"
+    ],
+    "sourceChecks": [
+      {
+        "path": "JainFirst/Pairwise/NativeRelativeContinuationMovingRelative.lean",
+        "declaration": "translatedData",
+        "line": 89,
+        "materialHypotheses": "Definition (the form of the statement): the published candidate of the relative homotopy family H_{τ,c} of continuation-analysis--parameter-data — the round trip whose two windows carry the selected comparison members shifted by relativeScale(τ)·c.",
+        "role": "statement"
+      },
+      {
+        "path": "JainFirst/Pairwise/NativeRelativeContinuationMovingTracks.lean",
+        "declaration": "lowerTrack",
+        "line": 177,
+        "materialHypotheses": "Definition (the form of the statement): the round-trip moving lower boundary track of H_τ on which the statement's maps take their lower boundary values.",
+        "role": "statement"
+      },
+      {
+        "path": "JainFirst/StripGluingPreglue.lean",
+        "declaration": "chartPreglue_boundary",
+        "line": 173,
+        "materialHypotheses": "An input: a chart splice keeps the boundary values on the boundary planes.",
+        "role": "statement"
+      }
+    ]
+  },
+  "originalFrozenLock": {
+    "date": "2026-12-10",
+    "reason": "Owner-requested further mathematical pruning; every surviving node position and old surviving arrow geometry preserved. User-authorized proof simplification: retire the explicitly reviewed redundant obligations while preserving every surviving node position and every panel. See blueprint/evidence/v2-obligation-reduction-2653-migration.json. Integrated the separately reviewed eight round2 retirements; all surviving peer node/old-edge objects retained. Reviewed initial-choice reduction; all surviving node and old-edge objects preserved. Reviewed minimal boundary-weight cuts; every surviving node, retained arrow and panel/area drawing remains exact. Reviewed cofinal native route; all surviving node/edge objects and decorations exact; four new nodes reuse approved retired boundaries and positions. Bounded continuation energy-convergence prerequisite correction under the same authorized formalization/publication task, after independent acceptance of the complete original action: replace only its five incoming route arrows with the same coherent correction-family and physical-equation inputs. The direct analytic proof constructs smooth recovery and finite energy on the fixed original states and avoids the old class-area route. Preserve the original statement, assumptions, title, every peer record, all node positions, every surviving arrow subtree, areas and viewport; no freeze/relayout command. Acceptance: blueprint/evidence/continuation-energy-convergence-5b52/accepted-d1fe/acceptance.json. The user-authorized reconciled reduction removes fifteen additional Open deductions after preserving current accepted peer progress. All surviving node positions, panels and viewport remain exact. See blueprint/evidence/v2-obligation-reduction-abd9-reconciled-migration.json.",
+    "nodes": 733,
+    "edges": 1875,
+    "files": {
+      "frozen.json": "f3832df9fe32c3a17e5a094ff7811e6ced703fb166992d3b788d2a2967e89507",
+      "frozen_layout.json": "2481846d3346eb3985721c6502d25633db0e5fbc1f617402a9762a1838e21f16",
+      "layout_areas.json": "30f360f773726d1d2bf6d2a1776d3d8ba4dd19cf9e67d6e85b8a8f0dfaa08ba4"
+    }
+  },
+  "originalCounts": {
+    "proved": 612,
+    "open": 109,
+    "conditional": 12
+  },
+  "originalNodes": 733,
+  "originalEdges": 1875,
+  "newNeeds": [
+    "cylindrical-comparison--actual-index-attachment",
+    "continuation-maps--fixed-index-energy"
+  ],
+  "originalStatementPreserved": true,
+  "originalFullCarrierAndSelectedWitnessesPreserved": true,
+  "publicationAllowed": false,
+  "acceptanceStatus": "PENDING_STANDARD_FRESH_AND_COMPLETE_EXECUTED_AUDIT"
+}
