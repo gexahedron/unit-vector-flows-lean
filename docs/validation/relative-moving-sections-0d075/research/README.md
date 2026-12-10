@@ -1,8 +1,8 @@
 # Further native-atlas adapters
 
-Nineteen effective research modules have reviewable source in this directory.
-The current inventory includes the moving-family adapters, four compact-family
-modules and the revised moving-coverage proof. All remain uncompiled and outside
+Twenty-four effective research modules have reviewable source in this directory.
+The current inventory includes the moving-family adapters, a frozen nine-module
+compact-family chain and the revised moving-coverage proof. All remain uncompiled and outside
 the active eleven-module implementation manifest. The original action remains
 Open with its original three prerequisite links.
 
@@ -27,6 +27,11 @@ Open with its original three prerequisite links.
 | CompactConstruction | One retained compact-family reference and coefficient pair with the full relative parameter |
 | CompactReferenceRetain | Preserve the actual compact feature, frame, tube and plane equality during construction |
 | CompactEndJets | Original ordinary/cylindrical rates for the physical and final-time compact-family endpoints |
+| CompactGeometryAttachment | Choose the richer C first and retain geometry for exactly P.reference |
+| CompactNativeCoverage | Choose one joint neighborhood before the native candidate and its rate |
+| CompactRegularity | Recover interior and closed-strip smoothness of the same completed zero |
+| CompactEnergy | Use the actual neck-dependent J-only cap to derive per-strip finite energy |
+| CompactNativeRecovery | Recover the same core coordinate and actual finite-energy native strip |
 
 Coverage controls the full bounded value; it does not assume a small weighted
 Sobolev norm for the candidate. The generic homeomorphism derives inverse
@@ -37,7 +42,7 @@ the older existential statement.
 The two revision-2 files are new source, not exact recovery of the earlier
 Producer and PacketAtlas drafts. The old hashes remain recorded, and the
 unavailable old files must be preserved if the workspace returns. The current
-complete source inventory is `source-inventory-revision4.json`; all prior
+complete source inventory is `source-inventory-revision5.json`; all prior
 inventories and all prior sources remain preserved. The original MovingCoverage
 file is retained; its effective revision changes only the explicit unfolding of
 originalMovedLower in the endpoint-support proof. The earlier twelve-root
@@ -85,14 +90,47 @@ and coverage reviews are recorded in `compact-end-jets-independent-review.json`
 and `moving-coverage-revision2-independent-review.json`. Uniform curvature and
 energy allowances in the manuscript remain separate obligations.
 
-Homeomorph, NativeAtlas and ValueReadout were recovered byte for byte. The
-local Homeomorph diagnostic never started. The separate hosted diagnostic is
-bound to source `696d111d8d872a9f7840d74b9c3d9a9328a39c32`, helper
-`314611f958a74f6d5ce64bda89499adee1e43200`, run `48443402545`. It stopped
-before the owned compiler invocation because a required original evidence member
-was missing. Repairing that admission failure remains necessary.
+The five later compact drafts retain a richer reference chosen before G/F and
+the literal reference equality. Native coverage chooses its neighborhood before
+the candidate strip and its returned decay rate, then recovers the same state,
+core representative, physical map and section zero. The state estimate concerns
+the bounded-value sup norm.
 
-The fifteen-root dependency-frontier review is preserved as a historical source
-inventory. It does not qualify the current nineteen-module graph or any physical
-binary cache. No diagnostic alone accepts the research chain, the active
-eleven-origin contribution or the original action.
+The reverse direction starts from an arbitrary completed zero in that same
+packet. It derives the actual weak equation and interior smoothness; closed-strip
+smoothness uses the original Lagrangian boundary proofs explicitly. The energy
+draft generalizes the J-only cap to the actual common cutoff |T| + 2, without
+reparametrizing the map or adding a Hamiltonian tail assumption. The native
+recovery draft then returns a finite-energy ContinuationStrip with exactly the
+same physical map and a core coordinate.
+
+These later five sources have frozen author and independent source reviews.
+All nine compact modules passed review within their explicit conditional
+contracts. They remain uncompiled and require a complete actual-origin audit;
+source review alone does not establish Lean acceptance. The complete chain is
+frozen for the focused original-presentation attachment audit. Original
+ordinary/cylindrical embedding identities, Lagrangian proofs, positive weight
+and endpoint certificates still need their specialized same-packet assembly.
+Per-strip finite energy does not prove the manuscript's uniform global energy
+allowance. The same-L analytic and compact local-homeomorphism attachments also
+remain open.
+
+Homeomorph, NativeAtlas and ValueReadout were recovered byte for byte. The local
+Homeomorph diagnostic never started. Its first hosted diagnostic stopped before
+the owned compiler because one prerequisite receipt was requested from the wrong
+original archive. The reviewed origin-map repair is published at helper
+`a2a0a64d9f58c0832aa9fb0c270684a51e8c5c92`, bound to original source
+`696d111d8d872a9f7840d74b9c3d9a9328a39c32`; run `48448988207` was last
+observed queued. No cache, compiler or original-input gate was relaxed.
+
+An isolated three-root compact diagnostic is published at source
+`1bf100c30373194350a9e15c2f7fa6ab30b86b23`, helper
+`3702aa3981146e63e1ed7293a756fb508860a7de`. It covers FixedZero,
+CompactConstruction and CompactReferenceRetain only, using the unchanged common
+strict checker and physically authenticated inherited artifacts. Run `48449911444` was last observed queued; no owned
+compiler result is claimed at this checkpoint.
+
+The fifteen-root dependency-frontier review remains a historical inventory. It
+does not qualify the current twenty-four-module graph or any physical binary
+cache. No diagnostic alone accepts the research chain, active eleven-origin
+contribution or original action.
