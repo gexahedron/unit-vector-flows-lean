@@ -27,3 +27,9 @@ Latest main reviewed: 12c328d9fde7d002071c04dbacc8672493899ad8. The original act
 ## Paper conventions
 
 Finite-neck affine parameters agree with the manuscript. Local source balls use the established repository metric on R x R, which is the max norm. Euclidean discs are obtained by using the inscribed max-norm ball of radius r/sqrt(2), positivity of the original density, and doubling the derivative constant. This elementary norm conversion is a proof-level explanation, not a separately compiled conversion theorem at this checkpoint.
+
+## Offline recovery and hosted validation
+
+The local execution host became unavailable before complete compiler and audit acceptance. Recovery commit `1df408cbf86de5b8f117208579005f549484dd6f` preserves the five pending source repairs and the independent mathematical review; all six recovered branch files were fetched again and checked against their intended contents.
+
+Validation now resumes through the unchanged official repository workflow and contribution manifest. The matching main cache baseline is run `48480698927` at `bb695709`, with native ABI `46bc52e7df9951794fac271d46a5013a`; using that cache does not itself establish acceptance of these new sources. Implementation compilation, exhaustive audit, and original-action acceptance remain pending. The active blueprint is unchanged.
