@@ -88,7 +88,7 @@ private theorem exists_small_area_interior_disc_oscillation
     rw [← dist_eq_norm]
     have hcy : dist c y < r/2 := by simpa only [dist_comm] using mem_ball.1 hy
     linarith [dist_triangle x c y,mem_ball.1 hx]
-  have hMul : (η/4)/(r/2)*r = η/2 := by field_simp [hr.ne'] <;> norm_num
+  have hMul : (η/4)/(r/2)*r = η/2 := by field_simp [hr.ne']; norm_num
   have hNear := hNorm.trans (mul_le_mul_of_nonneg_left hDist
     (by positivity : 0 ≤ (η/4)/(r/2)))
   rw [hMul] at hNear

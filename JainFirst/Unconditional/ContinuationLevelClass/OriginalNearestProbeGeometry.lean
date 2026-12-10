@@ -100,7 +100,9 @@ theorem nearest_original_probe_excludes_intrusive_lens_point
   obtain ⟨j,hj,hEq | hParent⟩ := hCovered
   · subst k
     exact nearest_centre_cannot_share_nonzero_lens_limit hd hp hProbe hOldPoint (hNearest j hj)
-  · rcases hRoles j hj with ⟨q,hPoint,hScale⟩ | hFar | ⟨q,hq,hPoint,hScale⟩
+  · have hRole := hRoles j hj
+    generalize hIndex : points j = point at hRole
+    rcases hRole with ⟨q,hPoint,hScale⟩ | hFar | ⟨q,hq,hPoint,hScale⟩
     · obtain ⟨z,_,hKP,_⟩ := hParent
       have hAt := original_relative_centre_via_smaller_chart (hr j)
         (Eventually.of_forall fun n ↦ (hd n).ne') hKP hScale hPoint

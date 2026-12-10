@@ -152,7 +152,7 @@ private theorem original_boundary_small_mass_whole_neighborhood
       have h := hFirst n (LInv x)
       change (G.symm (L (LInv x),w n (L (LInv x)))).1 = L (LInv x) at h
       simpa only [Complex.equivRealProdCLM.apply_symm_apply] using h
-    exact ⟨by simpa only [hF] using hxe,hxj⟩
+    exact ⟨by simpa only [Set.mem_setOf_eq,hF] using hxe,hxj⟩
   obtain ⟨margin,hmargin,θ,hθ,hControl⟩ :=
     ContinuationLevelClass.exists_original_native_signed_half_disc_whole_mark_control
       hf.isNondegenerate D' G hΩg U htame hLG hCG he heS
@@ -184,7 +184,7 @@ private theorem original_boundary_small_mass_whole_neighborhood
     have h : Tendsto (fun n ↦ (d n)^2*volume.real T) atTop (𝓝 0) := by
       simpa only [zero_pow (by decide : (2:ℕ) ≠ 0),zero_mul] using
         (hd₀.pow 2).mul_const (volume.real T)
-    exact h.congr' hVol.symm
+    exact h.congr' (Filter.Eventually.mono hVol fun _ hn ↦ hn.symm)
   have hMP : MeasurePreserving fMap :=
     Complex.volume_preserving_equiv_real_prod.symm.comp (measurePreserving_boundarySourceAffine top q)
   have hMe : MeasurableEmbedding fMap :=
@@ -226,7 +226,9 @@ private theorem original_boundary_small_mass_whole_neighborhood
           ∫ t in Tn n, density n t := by
       simpa only [Function.comp_def] using (integral_congr_ae hEqAE).symm
     refine hIntegral.trans ?_
-    simpa only [Tn,planeRescale,StripCompactness.affineFootprint,density,fMap,Function.comp_apply] using
+    have hMap (x : R2) : Complex.measurableEquivRealProd.symm x = LInv x := rfl
+    simpa only [Tn,planeRescale,StripCompactness.affineFootprint,density,fMap,
+      Function.comp_apply,hMap] using
       integral_affineFootprint hTc.measurableSet (c n) hn.ne' (density n)
   let limitGraph (y : ℂ) := e (G.symm (q,f y))
   have hRead : Continuous (fun x : R2 × M ↦ e (G.symm x)) :=
@@ -385,20 +387,24 @@ theorem frozen_actual_boundary_whole_neighborhood_of_no_old_descendant
   have hSign := (hActual.shapes.shape parent).signedEdge top hEdge
   have hIm : Tendsto (fun n ↦ (P.center parent n).im) atTop (𝓝 q.2) := by
     have h := (Complex.continuous_im.tendsto (LInv q)).comp hAnchor.1
-    simpa only [Complex.sub_im,Complex.ofReal_im,sub_zero] using h
+    simpa only [Function.comp_def,Complex.sub_im,Complex.ofReal_im,sub_zero,
+      Complex.equivRealProdCLM_symm_apply_im] using h
   have hConst : Tendsto (fun n ↦ (P.center parent n).im) atTop
-      (𝓝 (if top then (1 : ℝ) else 0)) := tendsto_const_nhds.congr' hLiteral.symm
+      (𝓝 (if top then (1 : ℝ) else 0)) :=
+    tendsto_const_nhds.congr' (Filter.Eventually.mono hLiteral fun _ hn ↦ hn.symm)
   have hqTop : q.2 = if top then 1 else 0 := tendsto_nhds_unique hIm hConst
   have hRe : Tendsto (fun n ↦ (P.center parent n).re-shift n) atTop (𝓝 q.1) := by
     have h := (Complex.continuous_re.tendsto (LInv q)).comp hAnchor.1
-    simpa only [Complex.sub_re,Complex.ofReal_re] using h
+    simpa only [Function.comp_def,Complex.sub_re,Complex.ofReal_re,
+      Complex.equivRealProdCLM_symm_apply_re] using h
   have hc : Tendsto c atTop (𝓝 0) := by
     cases top
     · have h : Tendsto (fun n ↦ ((P.center parent n).re-shift n)-q.1) atTop (𝓝 0) := by
         simpa only [sub_self] using hRe.sub_const q.1
       exact (Complex.continuous_ofReal.tendsto (0 : ℝ)).comp h
     · have h : Tendsto (fun n ↦ q.1-((P.center parent n).re-shift n)) atTop (𝓝 0) := by
-        simpa only [sub_self] using tendsto_const_nhds.sub hRe
+        simpa only [sub_self] using
+          (tendsto_const_nhds : Tendsto (fun _ : ℕ ↦ q.1) atTop (𝓝 q.1)).sub hRe
       exact (Complex.continuous_ofReal.tendsto (0 : ℝ)).comp h
   have hcR (n : ℕ) : (c n).im = 0 := by
     cases top <;> simp only [c,ite_false,ite_true,Complex.ofReal_im,Bool.false_eq_true]
@@ -433,6 +439,8 @@ theorem frozen_actual_boundary_whole_neighborhood_of_no_old_descendant
     dsimp only [Function.comp_apply] at hComp
     have hScale : (if top then -d n else d n) = P.scale parent n := by
       cases top <;> simp only [d,Bool.false_eq_true,ite_false,ite_true,neg_neg]
+    change LInv (boundarySourceAffine top q (planeRescale (c n) (d n) y)) +
+      (shift n : ℂ) = planeRescale (P.center parent n) (P.scale parent n) y
     rw [hComp,Complex.equivRealProdCLM.symm_apply_apply,hScale]
     dsimp only [planeRescale]
     calc
@@ -442,6 +450,7 @@ theorem frozen_actual_boundary_whole_neighborhood_of_no_old_descendant
       w n (B (planeRescale (c n) (d n) y)) =
         nativeOriginalPhysicalAffineMap u P.subsequence (P.center parent) (P.scale parent) n y := by
     filter_upwards [hCoord] with n hn y
+    dsimp only [w]
     rw [selectedBubbleWindowMap_eq]
     change stripMap (u (P.subsequence n)).map
       (B (planeRescale (c n) (d n) y)+(shift n,0)) =
@@ -484,13 +493,13 @@ theorem frozen_actual_boundary_whole_neighborhood_of_no_old_descendant
       cases top <;> norm_num
     have hzS : LInv x ∈ complexStrip ∩ L ⁻¹' ball q 1 := by
       refine ⟨?_,?_⟩
-      · change (L (LInv x)).2 ∈ Icc (0 : ℝ) 1
-        rwa [Complex.equivRealProdCLM.apply_symm_apply]
+      · have hxI : x.2 ∈ Icc (0 : ℝ) 1 := hxS
+        simpa only [complexStrip,Set.mem_setOf_eq,Complex.equivRealProdCLM_symm_apply_im] using hxI
       · change L (LInv x) ∈ ball q 1
         rwa [Complex.equivRealProdCLM.apply_symm_apply]
     have hh := hn (LInv x) hzS
     simpa only [selectedWindowGaugedComplexGraph,fixedPhysicalGraph,Function.comp_apply,
-      Complex.equivRealProdCLM.apply_symm_apply] using hh
+      Complex.equivRealProdCLM.apply_symm_apply,Complex.equivRealProdCLM_symm_apply_im] using hh
   have hWhole : ∀ Vmark ∈ 𝓝 (P.map parent site), ∃ r > 0, ∀ᶠ n in atTop,
       MapsTo (fun y ↦ w n (B (planeRescale (c n) (d n) y)))
         (HP ∩ ball site r) Vmark := by

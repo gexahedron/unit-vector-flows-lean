@@ -22,7 +22,7 @@ open scoped ContDiff Manifold Topology
 namespace JainFirst.Unconditional.ContinuationBubbles
 
 open Floer StripCompactness ContinuationCentralEquationPassage ContinuationCentralSmallEnergy
-  ContinuationRemovable
+  ContinuationRemovable StableExtraction
 
 set_option autoImplicit false
 set_option Elab.async false
@@ -42,7 +42,7 @@ private theorem signed_affine_dist (c : ℂ) (d : ℝ) (x y : ℂ) :
     norm_smul,Real.norm_eq_abs]
 
 private theorem signed_affine_closed_ball (c : ℂ) {d : ℝ} (hd : d ≠ 0) (q : ℂ) (r : ℝ) :
-    planeRescale c d '' closedBall q r = closedBall (planeRescale c d q) (|d|*r) := by
+    planeRescale c d '' closedBall q r = closedBall (planeRescale c d q) (|d| *r) := by
   have hD : 0 < |d| := abs_pos.2 hd
   ext z
   constructor
@@ -85,7 +85,7 @@ private theorem native_shape_interior_ball_source
     have hD : 0 < |d n| := abs_pos.2 hn
     have hLo' := (le_div_iff₀ hD).1 hLo
     have hHi' := (le_div_iff₀ hD).1 hHi
-    have hZI : |d n*z.im| < |d n|*B := by
+    have hZI : |d n*z.im| < |d n| *B := by
       rw [abs_mul]
       exact mul_lt_mul_of_pos_left (hBound z hz) hD
     obtain ⟨hZL,hZU⟩ := abs_lt.1 hZI
@@ -100,7 +100,7 @@ private theorem native_shape_interior_ball_source
       rw [hDom,show boundaryHalfPlane = {z : ℂ | 0 ≤ z.im} from rfl,
         Complex.interior_setOfPred_le_im] at h
       exact h
-    have hSmall : Tendsto (fun n ↦ |d n|*B) atTop (𝓝 0) := by
+    have hSmall : Tendsto (fun n ↦ |d n| *B) atTop (𝓝 0) := by
       simpa only [abs_zero,zero_mul] using hd₀.abs.mul_const B
     filter_upwards [hShape.literalEdge top hE,hShape.signedEdge top hE,
       hSmall.eventually (Iio_mem_nhds zero_lt_one)] with n hEdge hSign hSmallN z hz
@@ -281,7 +281,7 @@ theorem frozen_actual_interior_whole_mark_of_no_old_descendant
     obtain ⟨y,hy,rfl⟩ := hz
     exact ⟨hOpenN hy,hbWindow (hWindowN ⟨y,hy,rfl⟩)⟩
   have hTBall : ∀ᶠ n in atTop,
-      Tn n = closedBall (planeRescale (c n) (d n) site) (|d n|*r) :=
+      Tn n = closedBall (planeRescale (c n) (d n) site) (|d n| *r) :=
     hd.mono fun n hn ↦ signed_affine_closed_ball (c n) hn site r
   have hVolEq : ∀ᶠ n in atTop, volume.real (Tn n) = (d n)^2*volume.real T := by
     filter_upwards [hd] with n hn
@@ -292,7 +292,7 @@ theorem frozen_actual_interior_whole_mark_of_no_old_descendant
     have h : Tendsto (fun n ↦ (d n)^2*volume.real T) atTop (𝓝 0) := by
       simpa only [zero_pow (by decide : (2:ℕ) ≠ 0),zero_mul] using
         (hAnchor.2.pow 2).mul_const (volume.real T)
-    exact h.congr' hVolEq.symm
+    exact h.congr' (Filter.Eventually.mono hVolEq (fun _ hn ↦ hn.symm))
   have hPrepare : ∀ᶠ n in atTop,
       IntegrableOn (localContinuationDensity (D' (Q.root parent)) (w n) ∘ L) (Tn n) ∧
         (∫ z in Tn n, localContinuationDensity (D' (Q.root parent)) (w n) (L z)) =
@@ -351,13 +351,13 @@ theorem frozen_actual_interior_whole_mark_of_no_old_descendant
       (∫ z in Tn n, localContinuationDensity (D' (Q.root parent)) (w n) (L z)) < θ := by
     rw [hPrep.2]
     linarith
-  have hDisk : MapsTo L (closedBall (planeRescale (c n) (d n) site) (|d n|*r)) Vsrc :=
+  have hDisk : MapsTo L (closedBall (planeRescale (c n) (d n) site) (|d n| *r)) Vsrc :=
     hBallN ▸ hSrc
   have hInt := hPrep.1
   rw [hBallN] at hInt hTotal
   have hOscN := hOsc hVsrc hVA hSmooth hConf' hEq (mul_pos hD hr) hDisk hInt hTotal
   have hSmallBall (z : ℂ) (hz : z ∈ ball site (r/4)) :
-      planeRescale (c n) (d n) z ∈ ball (planeRescale (c n) (d n) site) (|d n|*r/2) := by
+      planeRescale (c n) (d n) z ∈ ball (planeRescale (c n) (d n) site) (|d n| *r/2) := by
     rw [mem_ball,signed_affine_dist]
     have h := mul_lt_mul_of_pos_left ((mem_ball.1 hz).trans (by linarith : r/4 < r/2)) hD
     simpa only [mul_div_assoc] using h
