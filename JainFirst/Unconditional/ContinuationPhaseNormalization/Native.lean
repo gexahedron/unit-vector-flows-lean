@@ -46,23 +46,21 @@ variable {E H M : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
 local notation "PhaseChart" => PartialDiffeomorph (ModelWithCorners.prod IP 𝓘(ℝ, E))
   (ModelWithCorners.prod IP I) (Point × E) (Point × M) ∞
 
-variable (S : SpatialStripTube I (M := M) δ planes)
-  (β : Point → ℝ) (hβ : ContDiff ℝ ∞ β)
-  (hCompact : HasCompactSupport β) (hInterior : tsupport β ⊆ openStrip)
-  (ℓ : E →L[ℝ] ℝ) (C : PhaseChart)
-  (hSource : C.source = openStrip ×ˢ ball (0 : E) S.radius)
-  (hGraph : (C : Point × E → Point × M) = fun p ↦ (p.1, S.tube p))
-  (u : Strip P input output) (a₀ : ℝ)
-  (hCentre : ∀ z ∈ tsupport β,
-    S.tube (z - (a₀, 0), 0) = stripMap u.map z)
-  (hNorm : (∫ z, β z * ℓ
-    (S.frame 0 (z - (a₀, 0))
-      (mfderiv IP I (stripMap u.map) z (1, 0)))) = 1)
-
-include hβ hCompact hInterior hSource hGraph hCentre hNorm in
 /-- The small shifts are constructed from the same raw reference phase data.
 No already-normalized sequence, continuous return, or different phase is an input. -/
 theorem exists_reference_small_returns
+    (S : SpatialStripTube I (M := M) δ planes)
+    (β : Point → ℝ) (hβ : ContDiff ℝ ∞ β)
+    (hCompact : HasCompactSupport β) (hInterior : tsupport β ⊆ openStrip)
+    (ℓ : E →L[ℝ] ℝ) (C : PhaseChart)
+    (hSource : C.source = openStrip ×ˢ ball (0 : E) S.radius)
+    (hGraph : (C : Point × E → Point × M) = fun p ↦ (p.1, S.tube p))
+    (u : Strip P input output) (a₀ : ℝ)
+    (hCentre : ∀ z ∈ tsupport β,
+      S.tube (z - (a₀, 0), 0) = stripMap u.map z)
+    (hNorm : (∫ z, β z * ℓ
+      (S.frame 0 (z - (a₀, 0))
+        (mfderiv IP I (stripMap u.map) z (1, 0)))) = 1)
     (m : ℕ → C(Point, M)) (hm : Tendsto m atTop (𝓝 (physicalReadback u.map))) :
     ∃ q : ℕ → ℝ, Tendsto q atTop (𝓝 0) ∧
       ∀ᶠ n in atTop,
@@ -78,10 +76,21 @@ theorem exists_reference_small_returns
     (reference_phase_hasDerivAt S β hβ hCompact hInterior ℓ C hSource hGraph
       u a₀ hCentre hNorm) m hm
 
-include hβ hCompact hInterior hSource hGraph hCentre hNorm in
 /-- Negative breaking: the fixed phase vanishes on the literal `v_n(s-R_n,t)`
 readback, and the neck differs from the original centre magnitude by `o(1)`. -/
 theorem exists_reference_negative_necks
+    (S : SpatialStripTube I (M := M) δ planes)
+    (β : Point → ℝ) (hβ : ContDiff ℝ ∞ β)
+    (hCompact : HasCompactSupport β) (hInterior : tsupport β ⊆ openStrip)
+    (ℓ : E →L[ℝ] ℝ) (C : PhaseChart)
+    (hSource : C.source = openStrip ×ˢ ball (0 : E) S.radius)
+    (hGraph : (C : Point × E → Point × M) = fun p ↦ (p.1, S.tube p))
+    (u : Strip P input output) (a₀ : ℝ)
+    (hCentre : ∀ z ∈ tsupport β,
+      S.tube (z - (a₀, 0), 0) = stripMap u.map z)
+    (hNorm : (∫ z, β z * ℓ
+      (S.frame 0 (z - (a₀, 0))
+        (mfderiv IP I (stripMap u.map) z (1, 0)))) = 1)
     (w : ℕ → C(Square, M)) (a : ℕ → ℝ) (ha : Tendsto a atTop atBot)
     (hReading : CompactReading w a u.map) :
     ∃ R : ℕ → ℝ, Tendsto R atTop atTop ∧
@@ -98,10 +107,21 @@ theorem exists_reference_negative_necks
   exact exists_negative_normalized_necks_of_small_returns
     (fun n ↦ physicalReadback (w n)) (physicalReadback u.map) a q hq hRoot ha hm
 
-include hβ hCompact hInterior hSource hGraph hCentre hNorm in
 /-- Positive breaking: the same phase vanishes on the literal `v_n(s+R_n,t)`
 readback. Only the end reading is shifted; the source maps are unchanged. -/
 theorem exists_reference_positive_necks
+    (S : SpatialStripTube I (M := M) δ planes)
+    (β : Point → ℝ) (hβ : ContDiff ℝ ∞ β)
+    (hCompact : HasCompactSupport β) (hInterior : tsupport β ⊆ openStrip)
+    (ℓ : E →L[ℝ] ℝ) (C : PhaseChart)
+    (hSource : C.source = openStrip ×ˢ ball (0 : E) S.radius)
+    (hGraph : (C : Point × E → Point × M) = fun p ↦ (p.1, S.tube p))
+    (u : Strip P input output) (a₀ : ℝ)
+    (hCentre : ∀ z ∈ tsupport β,
+      S.tube (z - (a₀, 0), 0) = stripMap u.map z)
+    (hNorm : (∫ z, β z * ℓ
+      (S.frame 0 (z - (a₀, 0))
+        (mfderiv IP I (stripMap u.map) z (1, 0)))) = 1)
     (w : ℕ → C(Square, M)) (a : ℕ → ℝ) (ha : Tendsto a atTop atTop)
     (hReading : CompactReading w a u.map) :
     ∃ R : ℕ → ℝ, Tendsto R atTop atTop ∧
@@ -121,10 +141,21 @@ theorem exists_reference_positive_necks
 variable {D : ContinuationData form} {lower upper : ChordInterval → Set M}
   {continuationInput continuationOutput : C(ChordInterval, M)}
 
-include hβ hCompact hInterior hSource hGraph hCentre hNorm in
 /-- Native negative-end consumer on the same continuation sequence and supplied
 autonomous representative. Its original central reading is retained literally. -/
 theorem native_negative_phase_normalization
+    (S : SpatialStripTube I (M := M) δ planes)
+    (β : Point → ℝ) (hβ : ContDiff ℝ ∞ β)
+    (hCompact : HasCompactSupport β) (hInterior : tsupport β ⊆ openStrip)
+    (ℓ : E →L[ℝ] ℝ) (C : PhaseChart)
+    (hSource : C.source = openStrip ×ˢ ball (0 : E) S.radius)
+    (hGraph : (C : Point × E → Point × M) = fun p ↦ (p.1, S.tube p))
+    (u : Strip P input output) (a₀ : ℝ)
+    (hCentre : ∀ z ∈ tsupport β,
+      S.tube (z - (a₀, 0), 0) = stripMap u.map z)
+    (hNorm : (∫ z, β z * ℓ
+      (S.frame 0 (z - (a₀, 0))
+        (mfderiv IP I (stripMap u.map) z (1, 0)))) = 1)
     (w : ℕ → ContinuationStrip D lower upper continuationInput continuationOutput)
     (a : ℕ → ℝ) (ha : Tendsto a atTop atBot)
     (hEnd : SmoothReading (I := I) (fun n ↦ (w n).map) a u.map)
@@ -144,10 +175,21 @@ theorem native_negative_phase_normalization
     (fun n ↦ (w n).map) a ha hEnd.values
   exact ⟨R, hR, hError, hZero, hNew, hCentral⟩
 
-include hβ hCompact hInterior hSource hGraph hCentre hNorm in
 /-- Native positive-end consumer on the same continuation datum, tracks, full
 endpoints, weight, frame, phase and original limiting strip. -/
 theorem native_positive_phase_normalization
+    (S : SpatialStripTube I (M := M) δ planes)
+    (β : Point → ℝ) (hβ : ContDiff ℝ ∞ β)
+    (hCompact : HasCompactSupport β) (hInterior : tsupport β ⊆ openStrip)
+    (ℓ : E →L[ℝ] ℝ) (C : PhaseChart)
+    (hSource : C.source = openStrip ×ˢ ball (0 : E) S.radius)
+    (hGraph : (C : Point × E → Point × M) = fun p ↦ (p.1, S.tube p))
+    (u : Strip P input output) (a₀ : ℝ)
+    (hCentre : ∀ z ∈ tsupport β,
+      S.tube (z - (a₀, 0), 0) = stripMap u.map z)
+    (hNorm : (∫ z, β z * ℓ
+      (S.frame 0 (z - (a₀, 0))
+        (mfderiv IP I (stripMap u.map) z (1, 0)))) = 1)
     (w : ℕ → ContinuationStrip D lower upper continuationInput continuationOutput)
     (a : ℕ → ℝ) (ha : Tendsto a atTop atTop)
     (hEnd : SmoothReading (I := I) (fun n ↦ (w n).map) a u.map)

@@ -39,11 +39,17 @@ with their existing owners.
 
 ## Validation status
 
-The generic signed-neck core, local scalar root selection and phase-return
-application have passed incremental Lean checks. The complete contribution
-awaits fresh strict checks of all nine roots, the exhaustive actual-origin,
-recursive-axiom and exported-type/body audit, and independent executable-evidence
-review. Source-contract review is complete; it does not replace these gates.
+Six implementation modules have warning-clean incremental Lean passes: the
+generic signed-neck core, local scalar root selection, phase-return application,
+phase domain, inverse-chart derivative and normalized phase integral. `Native`
+awaits fresh validation of its explicit-binder repair. Earlier Native candidates
+failed first on model inference and then on chart-variable references in proof
+bodies; the two source repairs do not yet constitute a compiler pass.
+
+The complete contribution awaits fresh strict checks of all nine roots, the
+exhaustive actual-origin, recursive-axiom and exported-type/body audit, and
+independent executable-evidence review. Source-contract review is complete; it
+does not replace these gates. The action remains Open.
 
 See the [original action](original-contract.json), the
 [manuscript and geometric-source review](paper-contract-review.md), and the

@@ -226,13 +226,16 @@ whole-strip preglue closeness, weighted coordinate membership or norm
 smallness, collar coverage, the continuation compactification, or the full
 Jain conjecture.
 
-The generic three modules passed incremental compilation before the executor
-restart. The in-flight native build's outcome was not recovered. Source
-reconstruction and cache availability do not supply executable evidence.
-Final acceptance requires fresh checks of all seven implementation roots
-and both audit roots, the exhaustive actual-origin/axiom audit, and independent
-review of the complete compiler-exported types and contract definition
-bodies against the final source hashes. Those final checks are **pending**.
+The generic three modules and the three geometric helpers (`Domain`,
+`ReferenceDerivative`, and `ReferenceIntegral`) have warning-clean incremental
+compiler passes. `Native` remains unvalidated: one candidate failed on model
+inference in theorem statements, and the next failed on chart-variable references
+in proof bodies. The current explicit-binder repair has received source-contract
+review and awaits fresh compilation. No successful final exhaustive audit has
+been recovered. Final acceptance requires fresh checks of all seven implementation
+roots and both audit roots, the exhaustive actual-origin/axiom audit, and independent
+review of the complete compiler-exported types and contract definition bodies
+against the final source hashes. Those final checks are **pending**.
 
 ## Source candidates and compiler-directed repairs
 
@@ -245,7 +248,7 @@ or acceptance of the final exported compiler records.
 | `Domain.lean` | `2d520d7a521e34e3c3b7c5ea4ca9224aeb593a05c8dd844c9264de9381a3b007` |
 | `ReferenceDerivative.lean` | `39679f5a5a0bb344c01f2d45d8ed9b1179439b12f0545d5c10692f4fd8651af6` |
 | `ReferenceIntegral.lean` | `3af3724ec4e1c027ad45e129fbd36c2d2c0ca90cf424928eb6b65df6f877f90b` |
-| `Native.lean` | `87ece5055c45536cc95e690bd3b3370d1299f06e9ebdf18fe876ce369059d35d` |
+| `Native.lean` | `6426896c363cc9e0f0369b8c3c47f058b0cebab5aa84128ae5332319c0a378ea` |
 
 The derivative repair makes the ordinary `E → E` chain-rule derivatives and
 their equality explicit. Its local Hausdorff instance is inferred from the
@@ -273,5 +276,18 @@ as `(I := I)` to `referenceDomain`, `referencePhase`, and their openness and
 continuity theorems. This is the same model carried by the supplied tube,
 inverse chart, autonomous strip and continuation datum. It introduces no
 new model selection, geometric premise or conclusion, and changes no sign,
-readback, phase or central-reading clause. The Native hash above records the
-repaired candidate; its final compiled-type review remains pending.
+readback, phase or central-reading clause. The subsequent run passed those
+statement constraints but failed on unknown chart-variable references in the
+proof bodies, followed by argument-type errors.
+
+The current Native repair places the original complete geometric argument block
+explicitly on each of its five theorems and removes the shared block and `include`
+commands. Each new argument block is identical to the prior one up to whitespace,
+in the order `S β hβ hCompact hInterior ℓ C hSource hGraph u a₀ hCentre hNorm`.
+The dependent source and graph equalities still refer to that same chart `C`.
+All existing sequence arguments, result clauses and proof bodies are unchanged.
+This comparison establishes preservation of the intended mathematical premises;
+it does not assert a diagnosis of the earlier elaborator's internal binding
+behaviour. The Native hash above records this explicit-binder candidate, compared
+against source commit `329f1f82f3eaee52fc2dd83aa37ac1809e291787`. Fresh compilation
+and final compiled-type review remain pending.
