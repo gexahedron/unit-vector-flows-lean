@@ -12,7 +12,7 @@ producer, official Lean 4.36.0 compiler, Linux x86-64 ABI, and configuration has
 The unchanged common `local_ci.py restore` checks the complete checkpoint before
 native Lake uses it. No token is stored in the repository or exported artifacts.
 
-At source `3e9df6c774885e85041f0dc29f99f88d91411de6`, native Lake probes the
+At source `99ae00ecf6872b896f9d9d12d65937608ecb4f66`, native Lake probes the
 existing HamiltonianImageContinuationWeightedChain dependency root with `--no-build`. A missing cache entry is
 reported; project source is never compiled by this helper. Only exact donor
 mappings and complete output tuples identified by the resulting native traces
@@ -40,6 +40,6 @@ of this donor has independently matched its recorded GitHub ZIP SHA256.
 
 ## Guarded exact-source compiler fallback
 
-Revision 3 checks out proof PR #205 at the exact immutable commit `3e9df6c774885e85041f0dc29f99f88d91411de6`. A separate helper verifies all twelve owned source Git blobs, the eleven-root contribution manifest plus exhaustive Audit, and their explicit import boundary. It uses native Lake `--no-build --wfail` to restore and verify every non-owned imported parent before invoking the unchanged `tools/lean/local_ci.py` driver. If the full boundary is available, the common driver performs `build --fresh` for all eleven implementation roots and Audit. If only the three IdentityNative parents are cache-satisfied, it permits only IdentityNative incremental compiler feedback. If neither cache guard succeeds, no owned source compilation starts. It does not cold-build an absent project dependency.
+Revision 4 checks out proof PR #205 at the exact immutable commit `99ae00ecf6872b896f9d9d12d65937608ecb4f66`. A separate helper verifies all twenty owned source Git blobs, the nineteen-root contribution manifest plus exhaustive Audit, and their explicit import boundary. It uses native Lake `--no-build --wfail` to restore and verify every non-owned imported parent before invoking the unchanged `tools/lean/local_ci.py` driver. If the full boundary is available, the common driver performs `build --fresh` for all nineteen implementation roots and Audit. If only the three IdentityNative parents are cache-satisfied, it permits only IdentityNative incremental compiler feedback. If neither cache guard succeeds, no owned source compilation starts. It does not cold-build an absent project dependency.
 
 The distinct proof-evidence artifact records the exact source, configuration, commands, cache probes, compiler receipts and complete logs. Partial incremental feedback is never full-action acceptance. A complete fresh compiler result still requires independent audit and mathematical review. Cache artifacts upload even if a guarded compiler check fails, and a final workflow step exposes that compiler failure. This helper remains verification-only and must never merge.
