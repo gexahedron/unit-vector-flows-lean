@@ -1,0 +1,212 @@
+{
+  "schema": "composition-9bf8-application-moving-brane-import-repair-independent-review-v1",
+  "reviewer": "/root/gap_audit",
+  "classification": "Independent read-only source, definitional-equality and import-availability review; strict compilation and executed Audit remain pending.",
+  "repository": "gexahedron/unit-vector-flows-lean",
+  "failed_source_commit": "d4f0fa81c600e4fc37aa26d9a4ba3e91ec436cec",
+  "previous_application_blob": "96278397fe68ea3eab9e3d311743d219fd101d74",
+  "intermediate_body_expansion_blob": "ea4f3244f149306c29ef2ee9dab38db2e023580b",
+  "reviewed_candidate": {
+    "path": "JainFirst/Unconditional/HomotopyCompositionPreglue/Application.lean",
+    "blob": "df127960d07e3c4da12a06c2d21f90e44e7a54fc",
+    "sha256": "fdbe550935304577799d9a6f4e5c303fd856288cb1d65c5d225fb756a546518a",
+    "bytes": 12713,
+    "local_identity_recomputed": true,
+    "identity_check_tool_chunk": "06b7a6"
+  },
+  "diagnosis": {
+    "first_actual_error": "Unknown identifier movingEndBrane at the two local-notation quotation prechecks; downstream record/name/parameter errors were cascading and are not independently diagnosed by this review.",
+    "exact_original_name": "JainFirst.Pairwise.NativeSelectedContinuationFredholm.movingEndBrane",
+    "defining_file": "JainFirst/Pairwise/NativeSelectedContinuationFredholmMovingActual.lean",
+    "definition_lines": [
+      86,
+      87
+    ],
+    "exact_body": "B.continuationGaugeImage (planarGaugeDiffeomorph (D := D) W (taperedGaugeClock forward (a,t)))",
+    "absent_from_original_application_import_closure": true,
+    "original_project_closure_size": 2138,
+    "unresolved_project_sources": 0,
+    "namespace_qualification_alone_sufficient": false,
+    "original_image_constructor_also_absent": true
+  },
+  "exact_delta": {
+    "from_intermediate": [
+      {
+        "old_line": 5,
+        "new_line": 5,
+        "removed": [],
+        "added": [
+          "public import JainFirst.Pairwise.NativeSelectedContinuationSectionTangents"
+        ]
+      }
+    ],
+    "from_published": [
+      {
+        "old_line": 5,
+        "new_line": 5,
+        "removed": [],
+        "added": [
+          "public import JainFirst.Pairwise.NativeSelectedContinuationSectionTangents"
+        ]
+      },
+      {
+        "old_line": 113,
+        "new_line": 114,
+        "removed": [
+          "-- These are the literal bodies of the original regularityMovingLowerBrane",
+          "-- and regularityMovingUpperBrane at WB. Keeping the same geometric terms",
+          "-- here avoids importing the unrelated regular-parameter selection proof."
+        ],
+        "added": [
+          "-- These are the literal original regularity branes at WB, with the body",
+          "-- of movingEndBrane expanded. The identical gauge and original embeddings",
+          "-- are available through the existing imports."
+        ]
+      },
+      {
+        "old_line": 117,
+        "new_line": 118,
+        "removed": [
+          "  movingEndBrane WB d (cobordismFixedBoundary_embeddingBrane",
+          "    (lowerEmbedding G φ edge (originalHeightData hRef upper hUpper a (∅, false))",
+          "      (contDiff_cylindricalTestProfile (WB).H ((WB).C + 1)))) chordStart"
+        ],
+        "added": [
+          "  fun q : ChordInterval ↦",
+          "    JainFirst.NativeInterface.V2.BraneData.continuationGaugeImage",
+          "      (cobordismFixedBoundary_embeddingBrane",
+          "        (lowerEmbedding G φ edge (originalHeightData hRef upper hUpper a (∅, false))",
+          "          (contDiff_cylindricalTestProfile (WB).H ((WB).C + 1))))",
+          "      (JainFirst.Pairwise.NativeCylindricalSelectedComparison.planarGaugeDiffeomorph",
+          "        (D := RemainingDart edge) WB",
+          "        (JainFirst.Pairwise.NativeCylindricalSelectedComparison.taperedGaugeClock",
+          "          d (q, chordStart)))"
+        ]
+      },
+      {
+        "old_line": 121,
+        "new_line": 128,
+        "removed": [
+          "  movingEndBrane WB d (cobordismFixedBoundary_embeddingBrane",
+          "    (upperEmbedding edge hR s)) chordFinish"
+        ],
+        "added": [
+          "  fun q : ChordInterval ↦",
+          "    JainFirst.NativeInterface.V2.BraneData.continuationGaugeImage",
+          "      (cobordismFixedBoundary_embeddingBrane (upperEmbedding edge hR s))",
+          "      (JainFirst.Pairwise.NativeCylindricalSelectedComparison.planarGaugeDiffeomorph",
+          "        (D := RemainingDart edge) WB",
+          "        (JainFirst.Pairwise.NativeCylindricalSelectedComparison.taperedGaugeClock",
+          "          d (q, chordFinish)))"
+        ]
+      }
+    ]
+  },
+  "definitional_review": {
+    "lower": "Unfold the original movingEndBrane at B = the identical lower original embedding brane, W = bufferedWindow W, direction = d, D = RemainingDart edge and t = chordStart. Eta-expansion gives the candidate lambda q with taperedGaugeClock d (q,chordStart).",
+    "upper": "The same unfolding at the identical upper original embedding brane and t = chordFinish gives the second candidate lambda q with taperedGaugeClock d (q,chordFinish).",
+    "image_constructor": "JainFirst.NativeInterface.V2.BraneData.continuationGaugeImage is the existing SectionTangents:35–36 constructor, whose body is { B with embedding := d ∘ B.embedding }. No new brane carrier/model/tangent construction is introduced.",
+    "namespace_resolution": "Both gauge names are in JainFirst.Pairwise.NativeCylindricalSelectedComparison, already publicly imported through SectionGauge. The added public SectionTangents import supplies the fully qualified image constructor.",
+    "quotation_and_binders": "The new heads are ordinary fully qualified applications, avoiding unresolved movingEndBrane and dot-projection quotation syntax. q is a lambda-bound ChordInterval in the original longitudinal slot; the macro argument d and all original section parameters are retained.",
+    "variables": "The existing K/i/o variable declarations already spell out their captured dependent types, so this repair does not reintroduce the prior dependent-notation variable-command failure.",
+    "same_theorem_and_record_fields": true,
+    "same_compiler_and_mathematical_options": true,
+    "quotation_precheck_not_disabled": true,
+    "additional_mathematical_assumptions": false,
+    "altered_selected_objects": false
+  },
+  "existing_source_identities": [
+    {
+      "module": "JainFirst.Pairwise.NativeSelectedContinuationSectionGauge",
+      "blob": "30bb8c018447c33f6f36fd740cca65f425d3a2ea",
+      "sha256": "32acc636890412127193fcc086ebcb4bc5f7987a5eccce0a61b3143afacafe7d",
+      "bytes": 9263
+    },
+    {
+      "module": "JainFirst.Pairwise.NativeSelectedContinuationSectionTangents",
+      "blob": "7e37d6439dfb88a0a10d67b1553c4d7d760a4b16",
+      "sha256": "ef259fb001a2b8771868e8070e96597917507dbab6ba9fb96d14df95fa586ec4",
+      "bytes": 10690
+    },
+    {
+      "module": "JainFirst.Pairwise.NativeSelectedContinuationFredholmMovingActual",
+      "blob": "8789ed5a1352d5bbfcbd30fbaa0f94e16660fc09",
+      "sha256": "ab0e058fd989ac3bb067a607e34cda06981e1b97aeb31ce20308a1f58812e889",
+      "bytes": 18721
+    }
+  ],
+  "import_review": {
+    "graph_source": "Exact published owned-module import statements combined with read-only existing project sources in the persistent recovery repository. No compiler, cache mutation or import rebuild was performed by this reviewer.",
+    "original_public_gauge_path": [
+      "JainFirst.Unconditional.HomotopyCompositionPreglue.Application",
+      "JainFirst.Unconditional.HomotopyCompositionPreglue.NativeFiniteness",
+      "JainFirst.Pairwise.NativeSelectedContinuationRegularityData",
+      "JainFirst.Pairwise.NativeSelectedContinuationFredholmChartData",
+      "JainFirst.Pairwise.NativeSelectedContinuationSectionBackground",
+      "JainFirst.Pairwise.NativeSelectedContinuationSectionReadout",
+      "JainFirst.Pairwise.NativeSelectedContinuationSectionTube",
+      "JainFirst.Pairwise.NativeSelectedContinuationSectionGauge"
+    ],
+    "new_public_import": "JainFirst.Pairwise.NativeSelectedContinuationSectionTangents",
+    "exact_eight_added_existing_project_modules": [
+      "JainFirst.Native.StripAnalysis.RelativeNativeStateRegularity",
+      "JainFirst.Native.StripAnalysis.RelativeSardSmalePullback",
+      "JainFirst.NativeInterface.V2.StripSectionChartRelative",
+      "JainFirst.Pairwise.CobordismFixedBoundaryOriginalSideTangents",
+      "JainFirst.Pairwise.CobordismFixedBoundaryWeightedSideTangent",
+      "JainFirst.Pairwise.NativeSelectedContinuationSectionTangents",
+      "JainFirst.Unconditional.CylindricalEndData.ImageEnd.Transport.ChartTransport",
+      "JainFirst.Unconditional.CylindricalEndData.ImageEnd.Transport.Generic"
+    ],
+    "heavy_fredholm_moving_actual_import_added": false,
+    "import_cycle_or_unresolved_project_source_found": false,
+    "cache_qualification_boundary": "The validation agent separately qualifies current source/artifact identities and controls the actual strict diagnostic. This source-graph review does not admit cached outputs."
+  },
+  "public_declaration_lines": [
+    {
+      "line": 67,
+      "text": "def OriginalRegularIndexAt"
+    },
+    {
+      "line": 76,
+      "text": "theorem retainedNativeIndexAt_of_original_index"
+    },
+    {
+      "line": 140,
+      "text": "def oppositeCompositionInput (y : OuterChord) :"
+    },
+    {
+      "line": 146,
+      "text": "def oppositeCompositionOutput (z : MiddleChord) :"
+    },
+    {
+      "line": 175,
+      "text": "structure OriginalSelectedFibreInputs (index : Native → ℤ) : Prop where"
+    },
+    {
+      "line": 188,
+      "text": "theorem OriginalSelectedFibreInputs.finite (index : Native → ℤ)"
+    },
+    {
+      "line": 217,
+      "text": "theorem exists_uniformSelectedPreglues_of_original_limits"
+    }
+  ],
+  "inventory_effect": {
+    "application_explicit_heads_unchanged": 8,
+    "total_required_heads_unchanged": 54,
+    "implementation_origins_unchanged": 7,
+    "contribution_manifest_unchanged": true,
+    "source_reference_updates_required": [
+      "Application source blob/SHA256",
+      "OriginalSelectedFibreInputs line175",
+      "exists_uniformSelectedPreglues_of_original_limits line217"
+    ]
+  },
+  "conclusion": {
+    "exact_candidate_source_review_accepted": true,
+    "actual_compiler_success_claimed": false,
+    "executed_audit_accepted": false,
+    "blueprint_promotion_or_ref_mutation": false
+  }
+}

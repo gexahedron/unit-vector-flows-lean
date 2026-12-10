@@ -4,20 +4,26 @@ public import JainFirst.Unconditional.HomotopyCompositionPreglue.Generic
 public import JainFirst.Unconditional.HomotopyCompositionPreglue.Tracks
 public import JainFirst.Unconditional.HomotopyCompositionPreglue.Selected
 public import JainFirst.Unconditional.HomotopyCompositionPreglue.Main
+public import JainFirst.Unconditional.HomotopyCompositionPreglue.NativeFiniteness
+public import JainFirst.Unconditional.HomotopyCompositionPreglue.SelectedLimits
+public import JainFirst.Unconditional.HomotopyCompositionPreglue.Application
 import all JainFirst.Unconditional.HomotopyCompositionPreglue.Generic
 import all JainFirst.Unconditional.HomotopyCompositionPreglue.Tracks
 import all JainFirst.Unconditional.HomotopyCompositionPreglue.Selected
 import all JainFirst.Unconditional.HomotopyCompositionPreglue.Main
+import all JainFirst.Unconditional.HomotopyCompositionPreglue.NativeFiniteness
+import all JainFirst.Unconditional.HomotopyCompositionPreglue.SelectedLimits
+import all JainFirst.Unconditional.HomotopyCompositionPreglue.Application
 import Lean
 
 /-! Exhaustive actual-origin, complete-public-type, contract-definition and
-recursive Std3 audit of the four original composition-preglue modules.
-Every private/generated originating declaration is inspected. All 34 explicit
-public heads are required at their exact owner and declared kind: 20 theorems,
-eight definitions or abbreviations, and three structures with their constructors.
+recursive Std3 audit of the seven composition-preglue implementation modules.
+Every private/generated originating declaration is inspected. All 54 explicit
+public heads are required at their exact owner and declared kind: 26 theorems,
+16 definitions or abbreviations, and six structures with their constructors.
 Projection kinds are observed from the actual environment, never guessed.
 Readable complete types and raw expression trees are retained. The complete
-bodies of all eight explicit definitions, and every other actual-origin
+bodies of all 16 explicit definitions, and every other actual-origin
 definition, are printed. New axioms, unsafe/partial declarations and recursive
 dependencies outside propext, Classical.choice and Quot.sound are rejected. -/
 
@@ -37,7 +43,14 @@ private def compositionPreglueAuditEraseIndent : Std.Format → Std.Format
   | .group f behavior => .group (compositionPreglueAuditEraseIndent f) behavior
   | .tag n f => .tag n (compositionPreglueAuditEraseIndent f)
 
+-- Audit-local diagnostic transport: keep stderr outside both command capture scopes.
+set_option stderrAsMessages false
+
 run_cmd do
+  let emitAuditRow (message : String) : IO Unit := do
+    let stderr ← IO.getStderr
+    stderr.putStrLn message
+    stderr.flush
   let env ← getEnv
   let fullEnv := env.setExporting false
   let publicEnv := env.setExporting true
@@ -45,7 +58,10 @@ run_cmd do
     `JainFirst.Unconditional.HomotopyCompositionPreglue.Generic,
     `JainFirst.Unconditional.HomotopyCompositionPreglue.Tracks,
     `JainFirst.Unconditional.HomotopyCompositionPreglue.Selected,
-    `JainFirst.Unconditional.HomotopyCompositionPreglue.Main]
+    `JainFirst.Unconditional.HomotopyCompositionPreglue.Main,
+    `JainFirst.Unconditional.HomotopyCompositionPreglue.NativeFiniteness,
+    `JainFirst.Unconditional.HomotopyCompositionPreglue.SelectedLimits,
+    `JainFirst.Unconditional.HomotopyCompositionPreglue.Application]
   let required : Array (Name × Name × String) := #[
     (`JainFirst.Unconditional.HomotopyCompositionPreglue.compositionFormula, `JainFirst.Unconditional.HomotopyCompositionPreglue.Generic, "definition"),
     (`JainFirst.Unconditional.HomotopyCompositionPreglue.compositionFormula_left, `JainFirst.Unconditional.HomotopyCompositionPreglue.Generic, "theorem"),
@@ -80,8 +96,28 @@ run_cmd do
     (`JainFirst.Unconditional.HomotopyCompositionPreglue.fullZeroIndexPairs_finite, `JainFirst.Unconditional.HomotopyCompositionPreglue.Main, "theorem"),
     (`JainFirst.Unconditional.HomotopyCompositionPreglue.exists_uniformSelectedPreglues, `JainFirst.Unconditional.HomotopyCompositionPreglue.Main, "theorem"),
     (`JainFirst.Unconditional.HomotopyCompositionPreglue.selectedSplice_exact_middle, `JainFirst.Unconditional.HomotopyCompositionPreglue.Main, "theorem"),
-    (`JainFirst.Unconditional.HomotopyCompositionPreglue.selectedPreglue_relative_residual, `JainFirst.Unconditional.HomotopyCompositionPreglue.Main, "theorem")]
-  unless owners.size == 4 && required.size == 34 do
+    (`JainFirst.Unconditional.HomotopyCompositionPreglue.selectedPreglue_relative_residual, `JainFirst.Unconditional.HomotopyCompositionPreglue.Main, "theorem"),
+    (`JainFirst.Unconditional.HomotopyCompositionPreglue.RetainedNativeIndexAt, `JainFirst.Unconditional.HomotopyCompositionPreglue.NativeFiniteness, "definition"),
+    (`JainFirst.Unconditional.HomotopyCompositionPreglue.exists_native_isolating_neighborhood, `JainFirst.Unconditional.HomotopyCompositionPreglue.NativeFiniteness, "theorem"),
+    (`JainFirst.Unconditional.HomotopyCompositionPreglue.finite_native_indexZero_fibre, `JainFirst.Unconditional.HomotopyCompositionPreglue.NativeFiniteness, "theorem"),
+    (`JainFirst.Unconditional.HomotopyCompositionPreglue.SelectedOrderedThresholds, `JainFirst.Unconditional.HomotopyCompositionPreglue.SelectedLimits, "inductive"),
+    (`JainFirst.Unconditional.HomotopyCompositionPreglue.SelectedOrderedThresholds.mk, `JainFirst.Unconditional.HomotopyCompositionPreglue.SelectedLimits, "constructor"),
+    (`JainFirst.Unconditional.HomotopyCompositionPreglue.selectedOrderedThresholds, `JainFirst.Unconditional.HomotopyCompositionPreglue.SelectedLimits, "definition"),
+    (`JainFirst.Unconditional.HomotopyCompositionPreglue.SelectedOrderedPacket, `JainFirst.Unconditional.HomotopyCompositionPreglue.SelectedLimits, "inductive"),
+    (`JainFirst.Unconditional.HomotopyCompositionPreglue.SelectedOrderedPacket.mk, `JainFirst.Unconditional.HomotopyCompositionPreglue.SelectedLimits, "constructor"),
+    (`JainFirst.Unconditional.HomotopyCompositionPreglue.selectedOrderedPacket, `JainFirst.Unconditional.HomotopyCompositionPreglue.SelectedLimits, "definition"),
+    (`JainFirst.Unconditional.HomotopyCompositionPreglue.SelectedIndexZeroSingleLevel, `JainFirst.Unconditional.HomotopyCompositionPreglue.SelectedLimits, "definition"),
+    (`JainFirst.Unconditional.HomotopyCompositionPreglue.SelectedIndexZeroUnbrokenConvergence, `JainFirst.Unconditional.HomotopyCompositionPreglue.SelectedLimits, "definition"),
+    (`JainFirst.Unconditional.HomotopyCompositionPreglue.selected_indexZero_subsequence, `JainFirst.Unconditional.HomotopyCompositionPreglue.SelectedLimits, "theorem"),
+    (`JainFirst.Unconditional.HomotopyCompositionPreglue.OriginalRegularIndexAt, `JainFirst.Unconditional.HomotopyCompositionPreglue.Application, "definition"),
+    (`JainFirst.Unconditional.HomotopyCompositionPreglue.retainedNativeIndexAt_of_original_index, `JainFirst.Unconditional.HomotopyCompositionPreglue.Application, "theorem"),
+    (`JainFirst.Unconditional.HomotopyCompositionPreglue.oppositeCompositionInput, `JainFirst.Unconditional.HomotopyCompositionPreglue.Application, "definition"),
+    (`JainFirst.Unconditional.HomotopyCompositionPreglue.oppositeCompositionOutput, `JainFirst.Unconditional.HomotopyCompositionPreglue.Application, "definition"),
+    (`JainFirst.Unconditional.HomotopyCompositionPreglue.OriginalSelectedFibreInputs, `JainFirst.Unconditional.HomotopyCompositionPreglue.Application, "inductive"),
+    (`JainFirst.Unconditional.HomotopyCompositionPreglue.OriginalSelectedFibreInputs.mk, `JainFirst.Unconditional.HomotopyCompositionPreglue.Application, "constructor"),
+    (`JainFirst.Unconditional.HomotopyCompositionPreglue.OriginalSelectedFibreInputs.finite, `JainFirst.Unconditional.HomotopyCompositionPreglue.Application, "theorem"),
+    (`JainFirst.Unconditional.HomotopyCompositionPreglue.exists_uniformSelectedPreglues_of_original_limits, `JainFirst.Unconditional.HomotopyCompositionPreglue.Application, "theorem")]
+  unless owners.size == 7 && required.size == 54 do
     throwError "Homotopy composition-preglue implementation/public-head inventory changed"
   let contractDefinitions : Array Name := #[
     `JainFirst.Unconditional.HomotopyCompositionPreglue.compositionFormula,
@@ -91,7 +127,15 @@ run_cmd do
     `JainFirst.Unconditional.HomotopyCompositionPreglue.selectedCoordinates,
     `JainFirst.Unconditional.HomotopyCompositionPreglue.selectedPreglue,
     `JainFirst.Unconditional.HomotopyCompositionPreglue.FullZeroIndexPairs,
-    `JainFirst.Unconditional.HomotopyCompositionPreglue.fullZeroIndexPair]
+    `JainFirst.Unconditional.HomotopyCompositionPreglue.fullZeroIndexPair,
+    `JainFirst.Unconditional.HomotopyCompositionPreglue.RetainedNativeIndexAt,
+    `JainFirst.Unconditional.HomotopyCompositionPreglue.selectedOrderedThresholds,
+    `JainFirst.Unconditional.HomotopyCompositionPreglue.selectedOrderedPacket,
+    `JainFirst.Unconditional.HomotopyCompositionPreglue.SelectedIndexZeroSingleLevel,
+    `JainFirst.Unconditional.HomotopyCompositionPreglue.SelectedIndexZeroUnbrokenConvergence,
+    `JainFirst.Unconditional.HomotopyCompositionPreglue.OriginalRegularIndexAt,
+    `JainFirst.Unconditional.HomotopyCompositionPreglue.oppositeCompositionInput,
+    `JainFirst.Unconditional.HomotopyCompositionPreglue.oppositeCompositionOutput]
   for contractName in contractDefinitions do
     unless required.any (fun row ↦ row.1 == contractName && row.2.2 == "definition") do
       throwError m!"Homotopy composition-preglue contract definition is absent from required inventory: {contractName}"
@@ -154,7 +198,9 @@ run_cmd do
           let opts := opts.setBool `pp.funBinderTypes true
           opts.setBool `pp.letVarTypes true) do
           return (← Meta.ppExpr info.type).pretty (width := 1000000)
-      if renderedType.contains '⋯' then
+      if renderedType.contains '⋯' ||
+          renderedType.startsWith "failed to pretty print expression" ||
+          renderedType.startsWith "[Error pretty printing expression:" then
         throwError m!"Incomplete homotopy-composition-preglue public type rendering: {name}"
       let row := Json.mkObj [
         ("name", toJson name.toString),
@@ -164,7 +210,7 @@ run_cmd do
         ("type_fingerprint", toJson ((hash info.type).toNat)),
         ("type", toJson renderedType),
         ("raw_type", toJson ((compositionPreglueAuditEraseIndent (repr info.type)).pretty))]
-      logInfo m!"HOMOTOPY_COMPOSITION_PREGLUE_PUBLIC {row.compress}"
+      liftIO <| emitAuditRow s!"HOMOTOPY_COMPOSITION_PREGLUE_PUBLIC {row.compress}"
       if contractDefinitions.contains name then
         let .defnInfo declaration := info
           | throwError m!"Homotopy composition-preglue contract head is not a definition: {name}"
@@ -179,7 +225,9 @@ run_cmd do
               let opts := opts.setBool `pp.funBinderTypes true
               opts.setBool `pp.letVarTypes true) do
             return (← Meta.ppExpr declaration.value).pretty (width := 1000000)
-        if renderedBody.contains '⋯' then
+        if renderedBody.contains '⋯' ||
+            renderedBody.startsWith "failed to pretty print expression" ||
+            renderedBody.startsWith "[Error pretty printing expression:" then
           throwError m!"Incomplete homotopy-composition-preglue contract body rendering: {name}"
         let contractRow := Json.mkObj [
           ("name", toJson name.toString),
@@ -187,7 +235,7 @@ run_cmd do
           ("body_fingerprint", toJson ((hash declaration.value).toNat)),
           ("body", toJson renderedBody),
           ("raw_body", toJson ((compositionPreglueAuditEraseIndent (repr declaration.value)).pretty))]
-        logInfo m!"HOMOTOPY_COMPOSITION_PREGLUE_CONTRACT {contractRow.compress}"
+        liftIO <| emitAuditRow s!"HOMOTOPY_COMPOSITION_PREGLUE_CONTRACT {contractRow.compress}"
   let allowed : Array Name := #[`propext, `Classical.choice, `Quot.sound]
   -- Group once by the compiler's recorded origin. Namespace matching would
   -- omit private and generated declarations and is deliberately not used.
@@ -235,7 +283,9 @@ run_cmd do
           let opts := opts.setBool `pp.funBinderTypes true
           opts.setBool `pp.letVarTypes true) do
           return (← Meta.ppExpr info.type).pretty (width := 1000000)
-      if renderedActualType.contains '⋯' then
+      if renderedActualType.contains '⋯' ||
+          renderedActualType.startsWith "failed to pretty print expression" ||
+          renderedActualType.startsWith "[Error pretty printing expression:" then
         throwError m!"Incomplete actual-origin homotopy-composition-preglue type: {name}"
       if !contractDefinitions.contains name then
         match info with
@@ -251,7 +301,9 @@ run_cmd do
               let opts := opts.setBool `pp.funBinderTypes true
               opts.setBool `pp.letVarTypes true) do
               return (← Meta.ppExpr declaration.value).pretty (width := 1000000)
-          if renderedBody.contains '⋯' then
+          if renderedBody.contains '⋯' ||
+              renderedBody.startsWith "failed to pretty print expression" ||
+              renderedBody.startsWith "[Error pretty printing expression:" then
             throwError m!"Incomplete generated homotopy-composition-preglue body: {name}"
           let bodyRow := Json.mkObj [
             ("name", toJson name.toString),
@@ -260,7 +312,7 @@ run_cmd do
             ("body_fingerprint", toJson ((hash declaration.value).toNat)),
             ("body", toJson renderedBody),
             ("raw_body", toJson ((compositionPreglueAuditEraseIndent (repr declaration.value)).pretty))]
-          logInfo m!"HOMOTOPY_COMPOSITION_PREGLUE_CONTRACT {bodyRow.compress}"
+          liftIO <| emitAuditRow s!"HOMOTOPY_COMPOSITION_PREGLUE_CONTRACT {bodyRow.compress}"
         | _ => pure ()
       let row := Json.mkObj [
         ("name", toJson name.toString),
@@ -275,7 +327,7 @@ run_cmd do
         ("type", toJson renderedActualType),
         ("raw_type", toJson ((compositionPreglueAuditEraseIndent (repr info.type)).pretty)),
         ("axioms", toJson ((axioms.qsort Name.quickLt).map Name.toString))]
-      logInfo m!"HOMOTOPY_COMPOSITION_PREGLUE_AXIOMS {row.compress}"
+      liftIO <| emitAuditRow s!"HOMOTOPY_COMPOSITION_PREGLUE_AXIOMS {row.compress}"
     let moduleRequired := required.filter (fun row ↦ row.2.1 == owner)
     let summary := Json.mkObj [
       ("module", toJson owner.toString),
@@ -289,7 +341,7 @@ run_cmd do
       ("required_constructors", toJson ((moduleRequired.filter (fun row ↦ row.2.2 == "constructor")).size)),
       ("contract_definitions", toJson ((contractDefinitions.filter (fun n ↦ moduleRequired.any (fun row ↦ row.1 == n))).size)),
       ("distinct_axioms", toJson ((moduleAxioms.qsort Name.quickLt).map Name.toString))]
-    logInfo m!"HOMOTOPY_COMPOSITION_PREGLUE_ORIGIN {summary.compress}"
+    liftIO <| emitAuditRow s!"HOMOTOPY_COMPOSITION_PREGLUE_ORIGIN {summary.compress}"
   let summary := Json.mkObj [
     ("modules", toJson owners.size),
     ("declarations", toJson allNames.size),
@@ -303,4 +355,4 @@ run_cmd do
     ("contract_definitions", toJson contractDefinitions.size),
     ("allowed_axioms", toJson (allowed.map Name.toString)),
     ("distinct_axioms", toJson ((observedAxioms.qsort Name.quickLt).map Name.toString))]
-  logInfo m!"HOMOTOPY_COMPOSITION_PREGLUE_TOTAL {summary.compress}"
+  liftIO <| emitAuditRow s!"HOMOTOPY_COMPOSITION_PREGLUE_TOTAL {summary.compress}"
