@@ -191,7 +191,7 @@ theorem isFredholm_originalOrdinary_directional_allStages
   · have hs : HeightStage G stage := by
       refine ⟨hEmpty, ?_⟩
       rintro ⟨rfl, hFinal⟩
-      letI : IsEmpty (mixedStageChord G (P.data Finset.univ) Finset.univ) := hw.2.2 hFinal
+      let _ : IsEmpty (mixedStageChord G (P.data Finset.univ) Finset.univ) := hw.2.2 hFinal
       exact isEmptyElim i
     exact isFredholm_originalOrdinary_directional G φ P hw hs u axes hH C a' ha'
 
@@ -220,7 +220,7 @@ theorem exists_originalOrdinary_directional_rightInverse_allStages
   · have hs : HeightStage G stage := by
       refine ⟨hEmpty, ?_⟩
       rintro ⟨rfl, hFinal⟩
-      letI : IsEmpty (mixedStageChord G (P.data Finset.univ) Finset.univ) := hw.2.2 hFinal
+      let _ : IsEmpty (mixedStageChord G (P.data Finset.univ) Finset.univ) := hw.2.2 hFinal
       exact isEmptyElim i
     exact exists_originalOrdinary_directional_rightInverse G φ P hw hs u axes hH C hOnto a' ha'
 
