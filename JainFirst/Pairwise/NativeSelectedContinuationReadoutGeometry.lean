@@ -80,12 +80,12 @@ structure ChartReadoutGeometry
   feature : C(Square, X)
   readout : X × E → A
   readout_smooth : ContDiff ℝ ∞ readout
-  background_jet : ∀ z ∈ closedStrip,
+  background_jet : ∀ z ∈ Floer.closedStrip,
     C.coefficients.background z =
-      (stripMap feature z, fderivWithin ℝ (stripMap feature) closedStrip z)
+      (stripMap feature z, fderivWithin ℝ (stripMap feature) Floer.closedStrip z)
   fibre_injective : ∀ (q : Square) (v : E), v ∈ ball 0 C.tube.radius →
     Injective (fiberDerivative readout (feature q, v))
-  readout_eq_tube : ∀ z ∈ closedStrip, ∀ v ∈ ball (0 : E) C.tube.radius,
+  readout_eq_tube : ∀ z ∈ Floer.closedStrip, ∀ v ∈ ball (0 : E) C.tube.radius,
     readout (stripMap feature z, v) = incl (C.tube.tube (z, v))
 
 /-- The same geometry at one exact represented state. The only quantitative
@@ -95,27 +95,27 @@ structure RetainedReadoutAt
     (incl : SmoothEmbedding I 𝓘(ℝ, A) ∞ M A) (C : Chart)
     (x : StripW1p δ C.planes 4) extends ChartReadoutGeometry (X := X) incl C where
   core : x ∈ C.tube.core
-  physical_firstJet_bound : ∃ B ≥ (0 : ℝ), ∀ z ∈ closedStrip,
-    ‖fderivWithin ℝ (incl ∘ stripMap (C.tube.map x)) closedStrip z‖ ≤ B
+  physical_firstJet_bound : ∃ B ≥ (0 : ℝ), ∀ z ∈ Floer.closedStrip,
+    ‖fderivWithin ℝ (incl ∘ stripMap (C.tube.map x)) Floer.closedStrip z‖ ≤ B
 
 variable {incl : SmoothEmbedding I 𝓘(ℝ, A) ∞ M A}
 
 /-- The retained coefficient background already proves feature smoothness,
 so it is deliberately not an extra certificate field. -/
 theorem ChartReadoutGeometry.feature_smooth {C : Chart} (g : ChartReadoutGeometry (X := X) incl C) :
-    ContDiffOn ℝ ∞ (stripMap g.feature) closedStrip := by
+    ContDiffOn ℝ ∞ (stripMap g.feature) Floer.closedStrip := by
   let b : Point →ᵇ Jet :=
     JainFirst.Pairwise.NativeSelectedContinuationFredholm.ContinuationSectionCoefficients.background
       (Z := Jet) (RetainedNativeChart.coefficients C)
-  have hb : ContDiffOn ℝ ∞ (fun z : Point ↦ b z) closedStrip :=
+  have hb : ContDiffOn ℝ ∞ (fun z : Point ↦ b z) Floer.closedStrip :=
     JainFirst.Pairwise.NativeSelectedContinuationFredholm.ContinuationSectionCoefficients.background_smooth
       (Z := Jet) (RetainedNativeChart.coefficients C)
-  have hbFst : ContDiffOn ℝ ∞ (fun z : Point ↦ (b z).1) closedStrip := hb.fst
+  have hbFst : ContDiffOn ℝ ∞ (fun z : Point ↦ (b z).1) Floer.closedStrip := hb.fst
   apply hbFst.congr
   intro z hz
   have hjet := g.background_jet z hz
   change b z =
-    (stripMap g.feature z, fderivWithin ℝ (stripMap g.feature) closedStrip z) at hjet
+    (stripMap g.feature z, fderivWithin ℝ (stripMap g.feature) Floer.closedStrip z) at hjet
   exact (congrArg Prod.fst hjet).symm
 
 /-- At a nearby zero, the existing hAllEnd is applied to this native v, not
@@ -138,6 +138,7 @@ def ChartReadoutGeometry.atNativeSolution
     simpa only [hmap] using
       global_firstJet_bound_of_continuationStripFullEndJets hEnd incl incl.contMDiff
 
+omit [FiniteDimensional ℝ A] in
 theorem RetainedReadoutAt.strictMargin
     {C : Chart} {x : StripW1p δ C.planes 4} (g : RetainedReadoutAt
       (E := E) (A := A) (X := X) (H := H) (M := M) (I := I)
@@ -159,24 +160,24 @@ theorem RetainedReadoutAt.coordinate_smooth
       (lowerBrane := lowerBrane) (upperBrane := upperBrane)
       (input := input) (output := output)
       (incl := incl) (C := C) (x := x)) :
-    ContDiffOn ℝ ∞ (fun z ↦ C.tube.fullBoundedValue x z) closedStrip := by
+    ContDiffOn ℝ ∞ (fun z ↦ C.tube.fullBoundedValue x z) Floer.closedStrip := by
   obtain ⟨ξ, hξ, hJet⟩ := C.tube.core_realized g.core
   exact hξ.congr fun _ hz ↦ C.tube.fullBoundedValue_smooth ξ x hξ hJet hz
 
 /-- The existing bounded coefficient background already bounds its true
 feature derivative; no separate feature-derivative choice is required. -/
 theorem ChartReadoutGeometry.feature_firstJet_bound {C : Chart} (g : ChartReadoutGeometry (X := X) incl C) :
-    ∃ B ≥ (0 : ℝ), ∀ z ∈ closedStrip,
-      ‖fderivWithin ℝ (stripMap g.feature) closedStrip z‖ ≤ B := by
+    ∃ B ≥ (0 : ℝ), ∀ z ∈ Floer.closedStrip,
+      ‖fderivWithin ℝ (stripMap g.feature) Floer.closedStrip z‖ ≤ B := by
   let b : Point →ᵇ Jet :=
     JainFirst.Pairwise.NativeSelectedContinuationFredholm.ContinuationSectionCoefficients.background
       (Z := Jet) (RetainedNativeChart.coefficients C)
-  refine ⟨‖b‖, norm_nonneg _, fun z hz ↦ ?_⟩
+  refine ⟨‖b‖, norm_nonneg b, fun z hz ↦ ?_⟩
   have h : ‖(b z).2‖ ≤ ‖b‖ := (norm_snd_le (b z)).trans
     (BoundedContinuousFunction.norm_coe_le_norm b z)
   have hjet := g.background_jet z hz
   change b z =
-    (stripMap g.feature z, fderivWithin ℝ (stripMap g.feature) closedStrip z) at hjet
+    (stripMap g.feature z, fderivWithin ℝ (stripMap g.feature) Floer.closedStrip z) at hjet
   simpa only [hjet] using h
 
 /-- The strict state margin yields a compact injective domain without
@@ -192,7 +193,7 @@ theorem RetainedReadoutAt.exists_compact_domain
     ∃ L : Set (X × E), IsCompact L ∧
       L ⊆ {p | Injective (fiberDerivative g.readout p)} ∧
       MapsTo (fun z : Point ↦ (stripMap g.feature z, C.tube.fullBoundedValue x z))
-        closedStrip L := by
+        Floer.closedStrip L := by
   let L := range g.feature ×ˢ closedBall (0 : E) ‖C.tube.fullBoundedValue x‖
   refine ⟨L, (isCompact_range g.feature.continuous).prod (isCompact_closedBall _ _), ?_, ?_⟩
   · rintro ⟨a, v⟩ ⟨⟨q, rfl⟩, hv⟩
@@ -213,7 +214,7 @@ theorem RetainedReadoutAt.readout_of_state
       (input := input) (output := output)
       (incl := incl) (C := C) (x := x)) :
     EqOn (fun z : Point ↦ g.readout (stripMap g.feature z, C.tube.fullBoundedValue x z))
-      (incl ∘ stripMap (C.tube.map x)) closedStrip := by
+      (incl ∘ stripMap (C.tube.map x)) Floer.closedStrip := by
   intro z hz
   have hr := C.tube.core_subset_region g.core
   have hValue : C.tube.fullBoundedValue x z = C.tube.value x ⟨z, hz⟩ := by
@@ -237,10 +238,10 @@ theorem RetainedReadoutAt.readout_firstJet_bound
       (lowerBrane := lowerBrane) (upperBrane := upperBrane)
       (input := input) (output := output)
       (incl := incl) (C := C) (x := x)) :
-    ∃ B ≥ (0 : ℝ), ∀ z ∈ closedStrip,
+    ∃ B ≥ (0 : ℝ), ∀ z ∈ Floer.closedStrip,
       ‖fderivWithin ℝ
         (fun w ↦ g.readout (stripMap g.feature w, C.tube.fullBoundedValue x w))
-        closedStrip z‖ ≤ B := by
+        Floer.closedStrip z‖ ≤ B := by
   obtain ⟨B, hB, hBound⟩ := g.physical_firstJet_bound
   refine ⟨B, hB, fun z hz ↦ ?_⟩
   rw [fderivWithin_congr' g.readout_of_state hz]
