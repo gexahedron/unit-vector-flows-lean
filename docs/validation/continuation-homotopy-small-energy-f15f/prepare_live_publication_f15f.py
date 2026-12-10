@@ -60,6 +60,15 @@ REVIEWED_DISJOINT_CHANGES = {
     "JainFirst/Pairwise/NativeRelativeContinuationSectionMovingSelectedAttachment.lean":
         ("8cd59791d9e0cbe9bf058570efe23cba828a235b", "8cacd7bfdd2845d6564cc0552735e85ae3fd0f54"),
 }
+REVIEWED_PAPER_CONVENTION_CHANGES = {
+    "paper/v2_simplified_main/s2_flows_bridgeless_graphs.tex":
+        ("989aa144cb30cfc23a40119ad34f10212b403f1c", "2525db4a4ac10a6e47f89027f1e264013f0d13ad"),
+    "paper/v2_simplified_main/s2_flows_bridgeless_graphs.pdf":
+        ("3cea0c50a811d01174863239ee5160a4e2487a1d", "cbbae3fdc0b851e29231666f668630e57bdf51c8"),
+}
+PAPER_TEX = "paper/v2_simplified_main/s2_flows_bridgeless_graphs.tex"
+PAPER_INSERTION_OFFSET = 33803
+PAPER_INSERTION = "formal development uses $\\iota_{X_K}\\omega=dK$ with $K=-H$,\nwhich preserves the vector field and the Floer equation. Its endpoint\nnames \\texttt{input} and \\texttt{output} denote the positive and negative\nends, respectively.\nThe ".encode("ascii")
 
 
 def require(condition, message):
@@ -184,6 +193,7 @@ def qualify(root, provider, live):
     require(owned_closure_count == 22, "Wrong owned/inherited import-closure partition")
     changed = []
     disjoint_changes = []
+    paper_changes = []
     for path in sorted(set(baseline_tree) | set(live_tree)):
         old, new = baseline_tree.get(path), live_tree.get(path)
         if old == new:
@@ -202,6 +212,17 @@ def qualify(root, provider, live):
                         "Reviewed disjoint peer change has different source bytes: " + path)
                 disjoint_changes.append({"path": path, "before_git_blob_sha1": old["oid"],
                     "after_git_blob_sha1": new["oid"], "outside_accepted_project_import_closure": True})
+            elif path in REVIEWED_PAPER_CONVENTION_CHANGES:
+                require((old["oid"], new["oid"]) == REVIEWED_PAPER_CONVENTION_CHANGES[path]
+                        and old["mode"] == new["mode"] == "100644",
+                        "Reviewed paper convention change has different bytes: " + path)
+                if path == PAPER_TEX:
+                    old_tex, new_tex = source(root, BASELINE, path), source(root, live, path)
+                    require(new_tex == old_tex[:PAPER_INSERTION_OFFSET] + PAPER_INSERTION
+                            + old_tex[PAPER_INSERTION_OFFSET:],
+                            "Paper change is not the reviewed insertion preserving every original byte")
+                paper_changes.append({"path": path, "before_git_blob_sha1": old["oid"],
+                    "after_git_blob_sha1": new["oid"], "preserves_original_mathematical_content": True})
             else:
                 require(path in ALLOWED_MODIFIED or path.startswith(("docs/validation/", "docs/coordination/")),
                         "Existing proof/compiler/paper/builder/control input changed: " + path)
@@ -209,6 +230,8 @@ def qualify(root, provider, live):
                         "before": old, "after": new})
     require({item["path"] for item in disjoint_changes} == set(REVIEWED_DISJOINT_CHANGES),
             "Current main does not contain exactly the separately reviewed disjoint source changes")
+    require({item["path"] for item in paper_changes} == set(REVIEWED_PAPER_CONVENTION_CHANGES),
+            "Current main does not contain exactly the separately reviewed paper convention changes")
     for path in BUILDER_INPUTS + (".github/workflows/lean-ci.yml",):
         require(live_tree[path] == baseline_tree[path], "Pinned publication code changed: " + path)
     require(live_tree["blueprint/build.py"]["oid"] == "ab5c36853cf263b5d3e3b8d00fbec0909bb3b6f7",
@@ -252,7 +275,7 @@ def qualify(root, provider, live):
             "Reviewed one-action metadata helper changed")
     qualified_paths = set(METADATA + FROZEN + GENERATED + BUILDER_INPUTS +
                           ("README.md", "blueprint/coordination.md", ".github/workflows/lean-ci.yml",
-                           "blueprint/atomic/manifest.json"))
+                           "blueprint/atomic/manifest.json")) | set(REVIEWED_PAPER_CONVENTION_CHANGES)
     qualified_hashes = {path: sha(source(root, live, path)) for path in sorted(qualified_paths)}
     qualification = {
         "schema": "continuation-homotopy-small-energy-live-main-qualification-f15f/v1",
@@ -264,7 +287,12 @@ def qualify(root, provider, live):
         "qualified_publication_input_hashes": qualified_hashes,
         "original_node_sha256": ORIGINAL_NODE,
         "original_action_and_three_proved_prerequisites_unchanged": True,
-        "accepted_project_import_closure_compiler_config_paper_and_builder_inputs_unchanged": True,
+        "accepted_project_import_closure_compiler_config_and_builder_inputs_unchanged": True,
+        "paper_mathematical_content_unchanged": True,
+        "reviewed_paper_convention_changes": paper_changes,
+        "paper_tex_insertion": {"path": PAPER_TEX, "offset_bytes": PAPER_INSERTION_OFFSET,
+            "inserted_bytes": len(PAPER_INSERTION), "inserted_sha256": sha(PAPER_INSERTION),
+            "all_original_bytes_preserved": True},
         "accepted_project_import_closure_review": record(CLOSURE_REVIEW, closure_archive),
         "accepted_project_import_closure_json_sha256": sha(closure_raw),
         "accepted_project_import_closure_files_verified": len(source_files),

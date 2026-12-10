@@ -1,4 +1,4 @@
-name: Publish reviewed homotopy output from qualified live main
+name: Publish accepted homotopy proof with checked non-force merge
 
 on:
   push:
@@ -8,6 +8,7 @@ on:
       - 'docs/validation/continuation-homotopy-small-energy-f15f/prepare_live_publication_f15f.py'
       - 'docs/validation/continuation-homotopy-small-energy-f15f/render_blueprint.py'
       - 'docs/validation/continuation-homotopy-small-energy-f15f/publish_unreferenced_blobs_f15f.py'
+      - 'docs/validation/continuation-homotopy-small-energy-f15f/publish_reviewed_main_f15f.py'
       - 'docs/validation/continuation-homotopy-small-energy-f15f/accepted-s2/acceptance.json'
 
 permissions:
@@ -24,6 +25,7 @@ jobs:
     timeout-minutes: 30
     permissions:
       contents: write
+      pull-requests: read
     steps:
       - uses: actions/checkout@v4
         with:
@@ -38,6 +40,7 @@ jobs:
           python3 -m py_compile docs/validation/continuation-homotopy-small-energy-f15f/prepare_live_publication_f15f.py
           python3 -m py_compile docs/validation/continuation-homotopy-small-energy-f15f/render_blueprint.py
           python3 -m py_compile docs/validation/continuation-homotopy-small-energy-f15f/publish_unreferenced_blobs_f15f.py
+          python3 -m py_compile docs/validation/continuation-homotopy-small-energy-f15f/publish_reviewed_main_f15f.py
       - name: Conservatively qualify live main and prepare a local workspace
         id: prepare
         run: |
@@ -51,7 +54,12 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           python3 docs/validation/continuation-homotopy-small-energy-f15f/publish_unreferenced_blobs_f15f.py render .homotopy-blueprint-f15f .homotopy-render-blobs
-      - name: Preserve complete output and immutable object receipts
+      - name: Publish the checked tree through ordinary non-force ref updates
+        id: publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 docs/validation/continuation-homotopy-small-energy-f15f/publish_reviewed_main_f15f.py
+      - name: Preserve complete output and publication receipts
         if: always() && steps.prepare.outcome == 'success'
         uses: actions/upload-artifact@v4
         with:
@@ -59,6 +67,7 @@ jobs:
           path: |
             .homotopy-blueprint-f15f/
             .homotopy-render-blobs/
+            .homotopy-atomic-publication-f15f/
           include-hidden-files: true
           compression-level: 0
           retention-days: 30

@@ -41,8 +41,18 @@ FROZEN = ("blueprint/frozen.json", "blueprint/frozen_layout.json",
           "blueprint/frozen.lock.json", "blueprint/layout_areas.json")
 BUILDER_INPUTS = ("blueprint/build.py", "blueprint/organized_layout.py",
                   "blueprint/template.html", "blueprint/archive_template.html")
+PAPER_INPUTS = (
+    "paper/v2_simplified_main/s2_flows_bridgeless_graphs.pdf",
+    "paper/v2_simplified_main/s2_flows_bridgeless_graphs.tex")
 QUALIFIED_INPUTS = METADATA + GENERATED + FROZEN + BUILDER_INPUTS + (
-    "README.md", "blueprint/coordination.md", ".github/workflows/lean-ci.yml", "blueprint/atomic/manifest.json")
+    "README.md", "blueprint/coordination.md", ".github/workflows/lean-ci.yml", "blueprint/atomic/manifest.json") + PAPER_INPUTS
+REVIEWED_PAPER_CHANGES = {
+    PAPER_INPUTS[0]: ("3cea0c50a811d01174863239ee5160a4e2487a1d",
+                      "cbbae3fdc0b851e29231666f668630e57bdf51c8"),
+    PAPER_INPUTS[1]: ("989aa144cb30cfc23a40119ad34f10212b403f1c",
+                      "2525db4a4ac10a6e47f89027f1e264013f0d13ad"),
+}
+
 METADATA_HELPER_SHA256 = "33ee3624c9cecd667fc14c854c8486ffad1d267aff579c3abb3fb1300886685b"
 CLOSURE_REVIEW = PREFIX + "publication-import-closure-review.json.gz"
 DISJOINT_LEAN_CHANGES = {
@@ -265,10 +275,21 @@ def validate_live_publication(result, receipt, producer_head):
             and qualification["mathematical_acceptance_changed"] is False
             and all(qualification[k] is True for k in (
                 "original_action_and_three_proved_prerequisites_unchanged",
-                "accepted_project_import_closure_compiler_config_paper_and_builder_inputs_unchanged",
+                "accepted_project_import_closure_compiler_config_and_builder_inputs_unchanged",
+                "paper_mathematical_content_unchanged",
                 "peer_metadata_and_frozen_data_preserved_as_current_main_authority",
                 "independent_final_publication_review_required")),
             "Included live qualification differs from the accepted compatibility scope")
+    expected_paper_changes = [
+        {"path": path, "before_git_blob_sha1": pins[0], "after_git_blob_sha1": pins[1],
+         "preserves_original_mathematical_content": True}
+        for path, pins in sorted(REVIEWED_PAPER_CHANGES.items())]
+    require(qualification["reviewed_paper_convention_changes"] == expected_paper_changes
+            and qualification["paper_tex_insertion"] == {
+                "path": PAPER_INPUTS[1], "offset_bytes": 33803, "inserted_bytes": 228,
+                "inserted_sha256": "a5f2235288c963e97e18f96aa274b4efa3e2414c1b10f4360311e20d03d64048",
+                "all_original_bytes_preserved": True},
+            "Paper convention changes exceed the exact reviewed insertion and PDF pins")
     qualified = prep["qualified_publication_input_hashes"]
     require(qualified == qualification["qualified_publication_input_hashes"]
             and set(qualified) == set(QUALIFIED_INPUTS)
