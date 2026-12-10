@@ -66,8 +66,7 @@ local notation "incl" => cobordismFixedBoundary_sphereProductInclusion (Dart Edg
 
 namespace RetainedCompactSectionConstruction
 
-omit [FiniteDimensional ℝ B₀] [FiniteDimensional ℝ B₁]
-  [I₀.Boundaryless] [I₁.Boundaryless] [IsManifold I₀ ∞ N₀] [IsManifold I₁ ∞ N₁] in
+omit [I₀.Boundaryless] [I₁.Boundaryless] [IsManifold I₀ ∞ N₀] [IsManifold I₁ ∞ N₁] in
 /-- At a limit of the actual retained background, the exact packet
 principal and zeroth fibre derivative equal its physical finite readout.
 The readout domain at the limit follows from the packet's own retained
@@ -183,3 +182,4 @@ theorem limit_eq_physicalReadout
 
 end RetainedCompactSectionConstruction
 end JainFirst.Pairwise.NativeRelativeContinuationSection
+
