@@ -6,19 +6,19 @@ Its sole purpose is to transfer already compiled dependencies to the isolated
 identity-regularity workspace while direct multi-gigabyte artifact download is
 unavailable through the connected artifact API.
 
-The exporter authenticates successful main run `48169698680`, its exact artifact
-`16223281123`, the outer ZIP and inner checkpoint, the original checkpoint
+The exporter authenticates successful main run `48301018681`, its exact artifact
+`16283546905`, the outer ZIP and inner checkpoint, the original checkpoint
 producer, official Lean 4.36.0 compiler, Linux x86-64 ABI, and configuration hashes.
 The unchanged common `local_ci.py restore` checks the complete checkpoint before
 native Lake uses it. No token is stored in the repository or exported artifacts.
 
 At source `30dfdad5fc88cc08436c3f1e4a98f24134aad287`, native Lake probes the
-specified existing dependency roots with `--no-build`. A missing cache entry is
+existing HamiltonianImageContinuationWeightedChain dependency root with `--no-build`. A missing cache entry is
 reported; project source is never compiled by this helper. Only exact donor
 mappings and complete output tuples identified by the resulting native traces
 are transported. Every selected byte is rechecked against the donor inventory.
 
-Output chunks are bounded below 50 MiB, and total native bytes below 5.75 GiB.
+Output chunks are bounded below 50 MiB, and total native bytes below 6.5 GiB.
 When space is exhausted, complete project/TauCeti mappings take priority and
 omitted mappings are recorded. Native compiler recipe validation still governs
 whether a later consumer can use an entry. Current source, inherited input
@@ -32,3 +32,8 @@ and every part checksum. Consumers must authenticate the helper run and artifact
 metadata, verify the exported checksums and safe member paths, and restore the
 result through the common build/cache tooling. Partial transport must not be
 reported as a complete dependency baseline.
+
+Revision 2 narrows transport to the 449-project-module smallest dependency.
+The unique aa863 concurrency group may cancel its own superseded helper run;
+it never selects or cancels another agent's workflow run. Direct public transport
+of this donor has independently matched its recorded GitHub ZIP SHA256.

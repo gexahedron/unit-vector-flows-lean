@@ -19,11 +19,11 @@ import zipfile
 REPOSITORY = "gexahedron/unit-vector-flows-lean"
 BRANCH = "codex/identity-cache-transport-20261210-aa863"
 SOURCE = "30dfdad5fc88cc08436c3f1e4a98f24134aad287"
-DONOR_RUN = 48169698680
-DONOR_ARTIFACT = 16223281123
-DONOR_SOURCE = "8dff0128950400292d98f16e584be93e058ac31e"
-DONOR_BYTES = 3599096777
-DONOR_SHA = "c2d351c71d4fe6482ae076447b46f9e58688d7022c5d13c359dcbd321bcb581f"
+DONOR_RUN = 48301018681
+DONOR_ARTIFACT = 16283546905
+DONOR_SOURCE = "3ae9a153e7916263794355a749c7c9dd4882bdee"
+DONOR_BYTES = 2193722523
+DONOR_SHA = "c1736eef673af60c8a1babd8852e276e368ec4ba396bad16aa63f722d0212c2b"
 COMPILER = "db7f559d05795e7af52e42bc966c90240a39dcb9712161c54c97afa546e20c00"
 ABI = "46bc52e7df9951794fac271d46a5013a"
 CONFIG = {
@@ -33,17 +33,11 @@ CONFIG = {
     "tools/lean/ci.py": "8acf5bb0d143e712ac10061b4020c562c4ace0e749f4c41df753af29580335be",
     "tools/lean/local_ci.py": "860f0aad1ddbd02554b12c5e6e2a49aa8452995cf1857aec63a7f77666a2ab28",
 }
-ROOTS = [
-    "JainFirst.Pairwise.HamiltonianImageContinuationWeightedChain",
-    "JainFirst.Pairwise.NativeRelativeContinuationSectionMoving",
-    "JainFirst.Pairwise.CobordismFixedBoundaryNormedJointRealization",
-    "JainFirst.Pairwise.CobordismFixedBoundaryRecoveredRealizedRegularity",
-    "JainFirst.Pairwise.NativeCylindricalSelectedAllStripRegularity",
-]
+ROOTS = ["JainFirst.Pairwise.HamiltonianImageContinuationWeightedChain"]
 GIB = 1024**3
 PART_LIMIT = 48 * 1024**2
-MAX_PARTS = 128
-MAX_EXPORT = 5 * GIB + 768 * 1024**2
+MAX_PARTS = 144
+MAX_EXPORT = 6 * GIB + 512 * 1024**2
 ARTIFACT_NAME = re.compile(r"[0-9a-f]{16}\.[A-Za-z0-9.]+")
 
 
