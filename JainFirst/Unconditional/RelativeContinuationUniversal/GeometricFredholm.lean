@@ -2,6 +2,8 @@ module
 
 public import JainFirst.Unconditional.RelativeContinuationUniversal.Actual
 public import TauCeti.Analysis.Fredholm.Stabilization
+import all Mathlib.Basic.Real.Basic
+import all Mathlib.Basic.Complex.Basic
 
 /-!
 # Universal surjectivity from the original geometric Fredholm predecessor
@@ -179,8 +181,9 @@ theorem retained_moving_section_surjective_of_geometricFredholm
       bfirst bsecond S p₀ u hMap background CoeffDomain hDomain
       Gcoef Fcoef hGcoef hFcoef hBg hGnative hFnative
   have hL : L.IsFredholm := by
-    apply isFredholm_of_coprod_finiteDimensional L
-      (Bparam.comp (ContinuousLinearMap.inl ℝ ℝ (Λ × Λ)))
+    apply isFredholm_of_coprod_finiteDimensional
+      (X := StripW1p δ planes 4) (Y := StripLp (E := Fibre) 4) (Q := ℝ)
+      L (Bparam.comp (ContinuousLinearMap.inl ℝ ℝ (Λ × Λ)))
     rw [← hGeometric.fderiv]
     exact hGeo
   exact retained_moving_section_surjective_of_fredholm hQ W Kfirst Ksecond
