@@ -1,0 +1,15 @@
+# Third 43-root attempt: complete negative evidence
+
+This packet records the failed exact producer `b04852ffd796549a1ed70b2445fc0f5987f8464c`, proof parent `3407bd78eb57402ce7494bef59ce6c4c443e9353`, run `48616803581` attempt 1, job `149403859764`. It does not close the parameter-Fredholm action or confer fresh-kernel/audit acceptance.
+
+The independently authenticated diagnostic artifact is `16444037217` (13,948 bytes; SHA256 `262fa5e8fb4909f2a3c1b155ac7a2657f60c2a82dc5c2849d6f4dd3691dc5ac5`). Its plan and source identity equal the earlier actual plan packet byte-for-byte and bind all 50 exact source/configuration/controller inputs, 37 implementation roots and six audits, with no base comparison.
+
+The complete 8,464-byte `incremental.log` was recovered from the completed job tool response after its unique exact 43-root command. Its SHA256 `186121b4992663ae7d98f75751ab67f7839d51b859e5aa3fba1332b7d4570917` equals the original collector receipt. No BOM or CRLF normalization was needed in that payload. All five diagnostic bodies are retained without a size or context cutoff, and the index count equals the collector count. The bounded original diagnostic contexts are retained separately and are not presented as the source of body completeness.
+
+The compiler reported an unused four-instance endpoint context in `MovingOneEnd`, one unresolved helper name plus its cascade in `CompactCoefficientTail`, and the existing 17,000,000-heartbeat weak-head-normal-form limit in `MovingProduction`. The final diagnostic is the build failure. The exact log also records successful incremental compilation of `CompactOperatorCoefficients` (182 seconds) and `Moving` (277 seconds). Those progress lines do not substitute for the fresh gate or exhaustive axiom/type audits.
+
+The complete standard pack receipt reports 107,399 files, inner size 3,912,493,441 bytes and SHA256 `d6135e7b55ae768197f7bba18897322fb6fcfbc61e1680ff9853dceb14fea590`. Final provider artifact `16444574827` has size 3,912,493,799 bytes and SHA256 `aa67eeb7bfd694657696ac6537daf59bf9311c95be338102b06686dae534e312`. This is reusable failed-build dependency progress only. The large archive was not replayed locally.
+
+The two actual setup reviews are included: the early plan packet and the current job's single authenticated baseline binding. That baseline was the previous failed `c0125` producer, inner `73e492...`, 107,375 files. Its prior plan/summary bytes were compared exactly with the complete preserved previous-attempt evidence already in this branch. Full upstream file-body authentication is attributed to the pinned unchanged hosted standard restore; the small binding packet and provider digest were independently verified locally.
+
+`independent-complete-readback-review.json` distinguishes the complete decoded job text returned by the connector from a separately replayed raw HTTP stream. `completed-provider.json` preserves the actual completed failure status and successful diagnostic/cache/checkpoint preservation steps. There are no new proof sources, build controls, publication requests or action-status edits in this evidence update.
