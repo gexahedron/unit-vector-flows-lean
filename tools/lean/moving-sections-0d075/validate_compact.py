@@ -29,9 +29,9 @@ OWNED = {
     "JainFirst.Pairwise.NativeRelativeContinuationSectionCompactReferenceRetain":
         "4e5f75b5860b1e083e4303a6484307cfb04474793230d68db09ec4d5bdf7f260",
     "JainFirst.Pairwise.NativeRelativeContinuationSectionCompactEndJets":
-        "5df0dbbc658fcbf5d696a4b716fd95c81ca288512087c5e49719bca0d01fcdb2",
+        "6e146fd7f3212ef1dbece93fd439c344ae980ad04cfd6197c9fc1404438ef4d4",
     "JainFirst.Pairwise.NativeRelativeContinuationSectionCompactGeometryAttachment":
-        "9904bc98addaeb0559474978d7be2830118c368239d26f8ef54547b57bff61ee",
+        "843f86258896e2a41cbc0ba870b0436b91e33c103fc8a5c1a42fe6e6f31d8e07",
 }
 DIAGNOSTIC_ACCEPTANCE = "Research compiler diagnostics only; no exhaustive audit or action acceptance."
 COMPRESSED_REQUIREMENTS = "17d1d7a3c16d298b6affb58cae3406e635de07d2c97c8b4ea135e2451b05ee63"
