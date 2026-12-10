@@ -231,13 +231,68 @@ theorem physical_residual {x : StripW1p δ C.planes 4} (hx : x ∈ C.tube.core)
         (continuationNativeResidual
           (translatedData Kfirst.family Ksecond.family bfirst bsecond q.1 q.2)
           (C.physicalMap q.1 x) z) := by
-  obtain ⟨_, _, hCore, _, _⟩ :=
-    moving_section_realizes Window forward Kfirst.family Ksecond.family
-      bfirst bsecond C.tube C.centreParameter C.centre C.centre_map C.background
-      C.coefficientDomain C.coefficientDomain_open C.principal C.zeroth
-      C.principal_smooth C.zeroth_smooth C.background_mem
-      C.principal_native C.zeroth_native
-  exact (hCore x hx q hq).2
+  obtain ⟨ξ, hξ, hjet⟩ := C.tube.core_realized hx
+  have hx' := C.tube.core_subset_region hx
+  have hξball (z : Point) (hz : z ∈ Floer.openStrip) :
+      ξ z ∈ ball 0 C.tube.radius :=
+    C.tube.value_smooth ξ x hξ hjet ⟨z, Ioo_subset_Icc_self hz⟩ ▸
+      C.tube.value_ball hx' ⟨z, Ioo_subset_Icc_self hz⟩
+  have hp₀ : C.centreParameter ∈ movingNeckNeighborhood C.centreParameter.1 :=
+    mem_of_mem_nhds (movingNeckNeighborhood_mem_nhds C.centreParameter)
+  have hzero : ∀ z ∈ Floer.closedStrip,
+      C.zeroth (C.centreParameter, C.background z, 0) = 0 := by
+    have hOpen : EqOn
+        (fun z ↦ C.zeroth (C.centreParameter, C.background z, 0))
+        (fun _ ↦ 0) Floer.openStrip := by
+      intro z hz
+      have hres : continuationNativeResidual
+          (translatedData Kfirst.family Ksecond.family bfirst bsecond
+            C.centreParameter.1 C.centreParameter.2)
+          ((relativeMovingTube Window forward C.tube
+            C.centreParameter.1 C.centreParameter.1).map 0) z = 0 := by
+        rw [relativeMovingTube_map_reference, C.centre_map]
+        exact C.centre.equation z hz
+      rw [C.zeroth_native C.centreParameter hp₀ z hz 0
+          (mem_ball_self C.tube.radius_pos),
+        (relativeMovingTube Window forward C.tube
+          C.centreParameter.1 C.centreParameter.1).
+          continuationZerothResidualInFrame_eq_framed_origin _ hz,
+        hres, _root_.map_zero]
+    have hc : ContinuousOn
+        (fun z ↦ C.zeroth (C.centreParameter, C.background z, 0))
+        Floer.closedStrip :=
+      C.zeroth_smooth.continuousOn.comp
+        (continuousOn_const.prodMk
+          (C.background.continuous.continuousOn.prodMk continuousOn_const))
+        (fun z _ ↦ ⟨mem_univ _,
+          C.background_mem (subset_closure (mem_range_self z)),
+          mem_ball_self C.tube.radius_pos⟩)
+    have hclosed : Floer.closedStrip ⊆ closure Floer.openStrip := by
+      have hstrip : Floer.openStrip = (univ : Set ℝ) ×ˢ Ioo (0 : ℝ) 1 := by
+        ext z
+        simp only [Floer.openStrip, mem_ofPred_eq, mem_prod, mem_univ, true_and]
+      rw [hstrip, closure_prod_eq, closure_univ,
+        closure_Ioo (by norm_num : (0 : ℝ) ≠ 1)]
+      exact fun _ hz ↦ ⟨mem_univ _, hz⟩
+    exact hOpen.of_subset_closure hc continuousOn_const
+      (fun _ hz ↦ Ioo_subset_Icc_self hz) hclosed
+  have hAE := C.tube.spatialRelativeSection_smoothCore C.background
+    C.coefficientDomain C.coefficientDomain_open C.centreParameter
+    C.principal C.zeroth C.principal_smooth C.zeroth_smooth
+    (|C.centreParameter.1| + 3) C.background_mem hzero ξ x hx' q hξ hjet
+    (fun z hz hfar ↦ moving_coefficient_freeze Window forward
+      Kfirst.family Ksecond.family bfirst bsecond C.tube C.centreParameter
+      C.background C.zeroth C.zeroth_native q hq z hz hfar (ξ z) (hξball z hz))
+  filter_upwards [hAE,
+    ae_restrict_mem (isOpen_Ioo.preimage continuous_snd).measurableSet]
+    with z hFormula hz
+  have hNative := (relativeMovingTube Window forward C.tube
+      C.centreParameter.1 q.1).frame_continuationResidual_eq_coefficients
+    (translatedData Kfirst.family Ksecond.family bfirst bsecond q.1 q.2)
+    hx ξ hξ hjet hz
+  rw [C.principal_native q hq z hz (ξ z) (hξball z hz),
+    C.zeroth_native q hq z hz (ξ z) (hξball z hz)] at hFormula
+  exact hFormula.trans (congrArg (Real.exp (δ * |z.1|) • ·) hNative.symm)
 
 /-- Representation of an original native strip proves the original
 completed zero equation; that equation is not a cover hypothesis. -/
