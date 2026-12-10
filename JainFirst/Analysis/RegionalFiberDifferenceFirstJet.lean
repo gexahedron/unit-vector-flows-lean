@@ -57,10 +57,12 @@ theorem exists_regional_fiberDifference_firstJet_bound
       (fun p hp ↦ ⟨hp.1, mem_ball_self hρ⟩))
   have hp : (a z, e z) ∈ U ×ˢ ball (0 : V) ρ :=
     ⟨hKU haK, mem_ball_zero_iff.mpr (her.trans_lt hrρ)⟩
-  have hPd := (hP.contDiffAt ((hU.prod isOpen_ball).mem_nhds hp)).differentiableAt (by simp)
+  have hPd : DifferentiableAt ℝ P (a z, e z) :=
+    (hP.contDiffAt ((hU.prod isOpen_ball).mem_nhds hp)).differentiableAt (by simp)
   have hD : fderiv ℝ H z =
-      (fderiv ℝ P (a z, e z)).comp ((fderiv ℝ a z).prod (fderiv ℝ e z)) :=
-    (hPd.hasFDerivAt.comp z (ha.hasFDerivAt.prodMk he.hasFDerivAt)).fderiv
+      (fderiv ℝ P (a z, e z)).comp ((fderiv ℝ a z).prod (fderiv ℝ e z)) := by
+    simpa only [H, P, Function.comp_def] using
+      (hPd.hasFDerivAt.comp z (ha.hasFDerivAt.prodMk he.hasFDerivAt)).fderiv
   have hdir (d : Point) (hd : ‖d‖ ≤ 1) :
       ‖H z‖ + ‖fderiv ℝ H z d‖ ≤ C * (‖e z‖ + ‖fderiv ℝ e z‖) := by
     have hda : ‖fderiv ℝ a z d‖ ≤ A :=
@@ -71,7 +73,7 @@ theorem exists_regional_fiberDifference_firstJet_bound
         ((mul_le_mul_of_nonneg_left hd (norm_nonneg _)).trans_eq (mul_one _))
     rw [hD]
     exact (hbound (a z) haK (e z) her _ _ hda).trans
-      (mul_le_mul_of_nonneg_left (add_le_add_left hde _) hC.le)
+      (mul_le_mul_of_nonneg_left (add_le_add (le_refl _) hde) hC.le)
   have hs := hdir (1, 0) (by simp [Prod.norm_def])
   have ht := hdir (0, 1) (by simp [Prod.norm_def])
   have hV := (le_add_of_nonneg_right (norm_nonneg _)).trans hs
@@ -80,7 +82,7 @@ theorem exists_regional_fiberDifference_firstJet_bound
   change ‖H z‖ + ‖fderiv ℝ H z‖ ≤ _
   calc
     _ ≤ ‖H z‖ + (‖fderiv ℝ H z (1, 0)‖ + ‖fderiv ℝ H z (0, 1)‖) :=
-      add_le_add_left (norm_plane_linearMap_le_directions (fderiv ℝ H z)) _
+      add_le_add (le_refl _) (norm_plane_linearMap_le_directions (fderiv ℝ H z))
     _ ≤ C * (‖e z‖ + ‖fderiv ℝ e z‖) +
         (C * (‖e z‖ + ‖fderiv ℝ e z‖) + C * (‖e z‖ + ‖fderiv ℝ e z‖)) :=
       add_le_add hV (add_le_add hDs hDt)

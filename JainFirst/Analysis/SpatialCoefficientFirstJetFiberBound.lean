@@ -98,7 +98,7 @@ theorem exists_spatialCoefficientFirstJet_fiber_bound
       spatialCoefficientFirstJet G H a x tx j - spatialCoefficientFirstJet G H a 0 0 j =
         (G (a, x) - G (a, 0)) j.2.2 +
           fderiv ℝ G (a, x) (0, j.1) tx + (D (a, x) - D (a, 0)) j.1 := by
-    simp only [spatialCoefficientFirstJet, D, map_zero, add_zero, ContinuousLinearMap.sub_apply]
+    simp only [spatialCoefficientFirstJet, D, map_zero, add_zero, sub_apply]
     abel
   have hj₀ : ‖j.1‖ ≤ ‖j‖ := norm_fst_le j
   have hj₂ : ‖j.2.2‖ ≤ ‖j‖ := (norm_snd_le j.2).trans (norm_snd_le j)
@@ -108,7 +108,7 @@ theorem exists_spatialCoefficientFirstJet_fiber_bound
   calc
     _ ≤ (‖(G (a, x) - G (a, 0)) j.2.2‖ +
         ‖fderiv ℝ G (a, x) (0, j.1) tx‖) + ‖(D (a, x) - D (a, 0)) j.1‖ :=
-      (norm_add_le _ _).trans (add_le_add_right (norm_add_le _ _) _)
+      (norm_add_le _ _).trans (add_le_add (norm_add_le _ _) (le_refl _))
     _ ≤ BG * ‖x‖ * ‖j.2.2‖ + M * ‖j.1‖ * ‖tx‖ + BD * ‖x‖ * ‖j.1‖ :=
       add_le_add (add_le_add hPrincipal hMixed) hZeroth
     _ ≤ BG * ‖x‖ * ‖j‖ + M * ‖j‖ * ‖tx‖ + BD * ‖x‖ * ‖j‖ :=

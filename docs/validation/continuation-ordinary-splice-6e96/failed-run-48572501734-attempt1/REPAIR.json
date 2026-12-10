@@ -1,0 +1,69 @@
+{
+  "schema": "ordinary-splice-first-compiler-repair/v1",
+  "status": "proof-term repair pending fresh compilation",
+  "original_source": "8d7032bccce47558ddc5b85416777ad322d7ed07",
+  "producer": "c8345c29fd2c645f6da051644608a6ab0a8ee8c0",
+  "run": 48572501734,
+  "attempt": 1,
+  "job": 149244058977,
+  "readable_artifact": 16420707105,
+  "zip_sha256": "c19390f70787b1b5165e3d3bacb40e506b69cccfb54599494e45abadc1147c39",
+  "incremental_log_sha256": "f3334c20988038414f94d4a142514d6723ec53854c744b1ce26cd1d5f05197f0",
+  "observed": "Four elaboration errors and one deprecation warning in two analytic owners; no strict replay or fresh audit ran.",
+  "static_consequence": "Two identical addition-side mistakes in the later SpliceCoefficients owner were corrected after a bounded seven-root source scan. They were not reached by this failed compiler run.",
+  "sources": [
+    {
+      "path": "JainFirst/Analysis/RegionalFiberDifferenceFirstJet.lean",
+      "original_sha256": "83c17191c83c122bf580e91b3134fa3438f8e374a3072560dadffa101de899e8",
+      "sha256": "d88e91b404ed82958e8c72fd915095d4afc4273cff6d5661ff37fbfad89aca49",
+      "git_blob": "ca061dc9e47be21f1dca9d119b0ced23006f1be6",
+      "bytes": 4244,
+      "lines": 91,
+      "replacement_counts": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "exact_reversal": true,
+      "diff": "--- 8d/JainFirst/Analysis/RegionalFiberDifferenceFirstJet.lean\n+++ repair/JainFirst/Analysis/RegionalFiberDifferenceFirstJet.lean\n@@ -57,10 +57,12 @@\n       (fun p hp ↦ ⟨hp.1, mem_ball_self hρ⟩))\n   have hp : (a z, e z) ∈ U ×ˢ ball (0 : V) ρ :=\n     ⟨hKU haK, mem_ball_zero_iff.mpr (her.trans_lt hrρ)⟩\n-  have hPd := (hP.contDiffAt ((hU.prod isOpen_ball).mem_nhds hp)).differentiableAt (by simp)\n+  have hPd : DifferentiableAt ℝ P (a z, e z) :=\n+    (hP.contDiffAt ((hU.prod isOpen_ball).mem_nhds hp)).differentiableAt (by simp)\n   have hD : fderiv ℝ H z =\n-      (fderiv ℝ P (a z, e z)).comp ((fderiv ℝ a z).prod (fderiv ℝ e z)) :=\n-    (hPd.hasFDerivAt.comp z (ha.hasFDerivAt.prodMk he.hasFDerivAt)).fderiv\n+      (fderiv ℝ P (a z, e z)).comp ((fderiv ℝ a z).prod (fderiv ℝ e z)) := by\n+    simpa only [H, P, Function.comp_def] using\n+      (hPd.hasFDerivAt.comp z (ha.hasFDerivAt.prodMk he.hasFDerivAt)).fderiv\n   have hdir (d : Point) (hd : ‖d‖ ≤ 1) :\n       ‖H z‖ + ‖fderiv ℝ H z d‖ ≤ C * (‖e z‖ + ‖fderiv ℝ e z‖) := by\n     have hda : ‖fderiv ℝ a z d‖ ≤ A :=\n@@ -71,7 +73,7 @@\n         ((mul_le_mul_of_nonneg_left hd (norm_nonneg _)).trans_eq (mul_one _))\n     rw [hD]\n     exact (hbound (a z) haK (e z) her _ _ hda).trans\n-      (mul_le_mul_of_nonneg_left (add_le_add_left hde _) hC.le)\n+      (mul_le_mul_of_nonneg_left (add_le_add (le_refl _) hde) hC.le)\n   have hs := hdir (1, 0) (by simp [Prod.norm_def])\n   have ht := hdir (0, 1) (by simp [Prod.norm_def])\n   have hV := (le_add_of_nonneg_right (norm_nonneg _)).trans hs\n@@ -80,7 +82,7 @@\n   change ‖H z‖ + ‖fderiv ℝ H z‖ ≤ _\n   calc\n     _ ≤ ‖H z‖ + (‖fderiv ℝ H z (1, 0)‖ + ‖fderiv ℝ H z (0, 1)‖) :=\n-      add_le_add_left (norm_plane_linearMap_le_directions (fderiv ℝ H z)) _\n+      add_le_add (le_refl _) (norm_plane_linearMap_le_directions (fderiv ℝ H z))\n     _ ≤ C * (‖e z‖ + ‖fderiv ℝ e z‖) +\n         (C * (‖e z‖ + ‖fderiv ℝ e z‖) + C * (‖e z‖ + ‖fderiv ℝ e z‖)) :=\n       add_le_add hV (add_le_add hDs hDt)\n"
+    },
+    {
+      "path": "JainFirst/Analysis/SpatialCoefficientFirstJetFiberBound.lean",
+      "original_sha256": "aaceb3daaedf44703d70550ca3ff87ca3daae3f37654eb7ab21c277cf5ea2340",
+      "sha256": "1e0751ea78578ab1c8b206486b8a015432f3769fc0051fba6d7256151edf79bf",
+      "git_blob": "ce30887e7a4066fe18b84e8bf4a9fb5493398ccc",
+      "bytes": 6159,
+      "lines": 128,
+      "replacement_counts": [
+        1,
+        1
+      ],
+      "exact_reversal": true,
+      "diff": "--- 8d/JainFirst/Analysis/SpatialCoefficientFirstJetFiberBound.lean\n+++ repair/JainFirst/Analysis/SpatialCoefficientFirstJetFiberBound.lean\n@@ -98,7 +98,7 @@\n       spatialCoefficientFirstJet G H a x tx j - spatialCoefficientFirstJet G H a 0 0 j =\n         (G (a, x) - G (a, 0)) j.2.2 +\n           fderiv ℝ G (a, x) (0, j.1) tx + (D (a, x) - D (a, 0)) j.1 := by\n-    simp only [spatialCoefficientFirstJet, D, map_zero, add_zero, ContinuousLinearMap.sub_apply]\n+    simp only [spatialCoefficientFirstJet, D, map_zero, add_zero, sub_apply]\n     abel\n   have hj₀ : ‖j.1‖ ≤ ‖j‖ := norm_fst_le j\n   have hj₂ : ‖j.2.2‖ ≤ ‖j‖ := (norm_snd_le j.2).trans (norm_snd_le j)\n@@ -108,7 +108,7 @@\n   calc\n     _ ≤ (‖(G (a, x) - G (a, 0)) j.2.2‖ +\n         ‖fderiv ℝ G (a, x) (0, j.1) tx‖) + ‖(D (a, x) - D (a, 0)) j.1‖ :=\n-      (norm_add_le _ _).trans (add_le_add_right (norm_add_le _ _) _)\n+      (norm_add_le _ _).trans (add_le_add (norm_add_le _ _) (le_refl _))\n     _ ≤ BG * ‖x‖ * ‖j.2.2‖ + M * ‖j.1‖ * ‖tx‖ + BD * ‖x‖ * ‖j.1‖ :=\n       add_le_add (add_le_add hPrincipal hMixed) hZeroth\n     _ ≤ BG * ‖x‖ * ‖j‖ + M * ‖j‖ * ‖tx‖ + BD * ‖x‖ * ‖j‖ :=\n"
+    },
+    {
+      "path": "JainFirst/Pairwise/NativeContinuationPreglueOrdinarySpliceCoefficients.lean",
+      "original_sha256": "2195bca7882684a7b1fcce226c8b5ccf3b1484400085ebc3e4208364020b4952",
+      "sha256": "668372fadb10f7ecd166868dd0e88eff79c709dd5e10200f2f19d4fcc0ccf60f",
+      "git_blob": "bf72eb48433d1b8ce80914ccdf0351b75274b59f",
+      "bytes": 14325,
+      "lines": 254,
+      "replacement_counts": [
+        2
+      ],
+      "exact_reversal": true,
+      "diff": "--- 8d/JainFirst/Pairwise/NativeContinuationPreglueOrdinarySpliceCoefficients.lean\n+++ repair/JainFirst/Pairwise/NativeContinuationPreglueOrdinarySpliceCoefficients.lean\n@@ -169,7 +169,7 @@\n     simpa using (fderiv ℝ ξ z).le_opNorm ((0, 1) : Point)\n   have hJetSize : ‖ξ z‖ + ‖fderiv ℝ ξ z (0, 1)‖ ≤\n       Bstate * Real.exp (-(rate * (R / 2))) :=\n-    (add_le_add_left hTransverse _).trans hSize\n+    (add_le_add (le_refl _) hTransverse).trans hSize\n   refine ⟨hBall, hDomain, hRead, hGerm, hSmooth, fun j ↦ ?_⟩\n   rw [← hzCenter j]\n   calc\n@@ -238,7 +238,7 @@\n     simpa using (fderiv ℝ ξ z).le_opNorm ((0, 1) : Point)\n   have hJetSize : ‖ξ z‖ + ‖fderiv ℝ ξ z (0, 1)‖ ≤\n       Bstate * Real.exp (-(rate * (R / 2))) :=\n-    (add_le_add_left hTransverse _).trans hSize\n+    (add_le_add (le_refl _) hTransverse).trans hSize\n   refine ⟨hBall, hDomain, hRead, hGerm, hSmooth, fun j ↦ ?_⟩\n   rw [← hzCenter j]\n   calc\n"
+    }
+  ],
+  "preserved": {
+    "all_public_headers": true,
+    "all_hypotheses": true,
+    "all_definitions": true,
+    "all_other_four_roots": true,
+    "all_seven_roots_manifest_and_audit": true,
+    "all_compiler_options_and_controllers": true
+  },
+  "new_axioms_or_sorries": false,
+  "full_action_status": "Open"
+}

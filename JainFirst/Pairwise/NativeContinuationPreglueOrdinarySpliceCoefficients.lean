@@ -169,7 +169,7 @@ theorem exists_negative_actualOrdinary_spliceCoefficient_bound
     simpa using (fderiv ℝ ξ z).le_opNorm ((0, 1) : Point)
   have hJetSize : ‖ξ z‖ + ‖fderiv ℝ ξ z (0, 1)‖ ≤
       Bstate * Real.exp (-(rate * (R / 2))) :=
-    (add_le_add_left hTransverse _).trans hSize
+    (add_le_add (le_refl _) hTransverse).trans hSize
   refine ⟨hBall, hDomain, hRead, hGerm, hSmooth, fun j ↦ ?_⟩
   rw [← hzCenter j]
   calc
@@ -238,7 +238,7 @@ theorem exists_positive_actualOrdinary_spliceCoefficient_bound
     simpa using (fderiv ℝ ξ z).le_opNorm ((0, 1) : Point)
   have hJetSize : ‖ξ z‖ + ‖fderiv ℝ ξ z (0, 1)‖ ≤
       Bstate * Real.exp (-(rate * (R / 2))) :=
-    (add_le_add_left hTransverse _).trans hSize
+    (add_le_add (le_refl _) hTransverse).trans hSize
   refine ⟨hBall, hDomain, hRead, hGerm, hSmooth, fun j ↦ ?_⟩
   rw [← hzCenter j]
   calc
