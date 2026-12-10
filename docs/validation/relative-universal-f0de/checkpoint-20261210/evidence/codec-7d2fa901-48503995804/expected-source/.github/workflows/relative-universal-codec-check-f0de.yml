@@ -1,0 +1,68 @@
+name: Relative universal codec-only diagnostic f0de
+
+on:
+  push:
+    branches: [codex/relative-universal-codec-check-f0de]
+    paths:
+      - '.github/workflows/relative-universal-codec-check-f0de.yml'
+      - 'docs/validation/relative-universal-f0de/codec-check/**'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: relative-universal-codec-check-f0de
+  cancel-in-progress: false
+
+jobs:
+  codec-only:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /lean-toolchain
+            /.github/workflows/relative-universal-codec-check-f0de.yml
+            /docs/validation/relative-universal-f0de/codec-check/
+      - name: Restore the exact official compiled Lean standard library
+        run: |
+          set -euo pipefail
+          curl --proto '=https' --tlsv1.2 --fail --location --retry 3 \
+            https://github.com/leanprover/lean4/releases/download/v4.36.0/lean-4.36.0-linux.tar.zst \
+            --output "$RUNNER_TEMP/relative-universal-lean436.tar.zst"
+          python3 - <<'PY'
+          import hashlib, os
+          from pathlib import Path
+          path = Path(os.environ['RUNNER_TEMP']) / 'relative-universal-lean436.tar.zst'
+          if path.stat().st_size != 607649028:
+              raise RuntimeError('Unexpected official Lean archive size')
+          h = hashlib.sha256()
+          with path.open('rb') as stream:
+              for block in iter(lambda: stream.read(1024 * 1024), b''):
+                  h.update(block)
+          if h.hexdigest() != '2b7ab1ed8b92d2e6abfaf41344823b510064dbc9c0260cac73eb496ab2dea6eb':
+              raise RuntimeError('Unexpected official Lean archive hash')
+          PY
+          mkdir "$RUNNER_TEMP/relative-universal-codec-toolchain"
+          tar --zstd -xf "$RUNNER_TEMP/relative-universal-lean436.tar.zst" \
+            -C "$RUNNER_TEMP/relative-universal-codec-toolchain"
+      - name: Check only the extracted codec against the pinned standard library
+        run: |
+          python3 docs/validation/relative-universal-f0de/codec-check/verify_codec_diagnostic.py \
+            --repo "$PWD" \
+            --toolchain "$RUNNER_TEMP/relative-universal-codec-toolchain/lean-4.36.0-linux" \
+            --archive "$RUNNER_TEMP/relative-universal-lean436.tar.zst" \
+            --state "$RUNNER_TEMP/relative-universal-codec-check"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: relative-universal-codec-check-f0de-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/relative-universal-codec-check/evidence/
+          retention-days: 14
+          if-no-files-found: warn
+          compression-level: 6

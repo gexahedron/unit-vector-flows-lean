@@ -1,0 +1,45 @@
+diff --git a/JainFirst/Unconditional/ContinuationIdentityFace/NativeCount.lean b/JainFirst/Unconditional/ContinuationIdentityFace/NativeCount.lean
+index 36d0f0234..f4a6507ef 100644
+--- a/JainFirst/Unconditional/ContinuationIdentityFace/NativeCount.lean
++++ b/JainFirst/Unconditional/ContinuationIdentityFace/NativeCount.lean
+@@ -61,6 +61,22 @@ local instance : IsManifold (𝓡 2) ω UnitSphere :=
+ local instance : IsManifold (𝓡 2) ∞ UnitSphere :=
+   IsManifold.of_le (I := 𝓡 2) (M := UnitSphere) (m := ∞) (n := ω) le_top
+ 
++private local instance nativeCountStateNormedSpace
++    (index : Type) [Fintype index] (weight : ℝ)
++    (boundaryPlanes : Bool → ℝ → Submodule ℝ
++      ((ℂ × (EuclideanSpace ℝ (Fin 2) × EuclideanSpace ℝ (Fin 2))) ×
++        (index → EuclideanSpace ℝ (Fin 2)))) :
++    NormedSpace ℝ (StripW1p weight boundaryPlanes 4) :=
++  Submodule.normedSpace (𝕜 := ℝ) (R := ℝ) (StripW1p weight boundaryPlanes 4)
++
++private local instance nativeCountStateParameterNormedSpace
++    (index : Type) [Fintype index] (weight : ℝ)
++    (boundaryPlanes : Bool → ℝ → Submodule ℝ
++      ((ℂ × (EuclideanSpace ℝ (Fin 2) × EuclideanSpace ℝ (Fin 2))) ×
++        (index → EuclideanSpace ℝ (Fin 2)))) :
++    NormedSpace ℝ ((StripW1p weight boundaryPlanes 4) ×
++      (ℝ × (HilbertParameters × HilbertParameters))) := Prod.normedSpace
++
+ variable {V E : Type} [Fintype V] [Fintype E] [DecidableEq E]
+   {G : Graph V E} {φ : ∀ v, Fin 3 ≃ G.Incident v} {edge : E}
+   {R : ℝ} {hR : 0 < R} [Fact (R < 1 / 8)]
+@@ -103,7 +119,7 @@ local notation "Chords" => HamiltonianChord Datum
+ local notation "Native[" x "," y "]" => ContinuationStrip
+   (translatedData Kplus.family Kminus.family bplus bminus 0 c)
+   (lowerTrack G edge hRef Up hUp WB a forward 0)
+-  (fun _ ↦ (upperBrane edge hR s).support) x.val y.val
++  (fun _ ↦ (upperBrane edge hR s).support) (x).val (y).val
+ local notation "ordinary[" u "]" =>
+   zeroNeckOrdinaryStrip hQ W s p b Kplus Kminus bplus bminus c u
+ 
+@@ -135,7 +151,7 @@ def zeroNeckNativeStrip
+     rw [translatedData_zero, identity_residual]
+     exact v.equation z hz
+   finiteEnergy := by
+-    simpa only [translatedData_zero] using v.toContinuation.finiteEnergy
++    simpa only [translatedData_zero, Strip.toContinuation_map] using v.toContinuation.finiteEnergy
+ 
+ /-- The native-to-ordinary round trip is exact on the full solution. -/
+ theorem zeroNeckNativeStrip_ordinaryStrip (u : Native[input,output]) :

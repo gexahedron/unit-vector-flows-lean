@@ -1,0 +1,47 @@
+# Independent bounded-controller review: PR262 batch v2
+
+**APPROVED for the bounded controller operation described here.** The initial v1 cleanup race has been corrected, and its deadline documentation now matches the code. No weakening of the original compiler, native-cache-boundary, fresh-owned-root, exhaustive Audit or independent-acceptance requirements was found. This is control-flow approval only: it accepts no future compiler result, artifact, public contract, axiom inventory, mathematical claim or proof-action status.
+
+## Immutable reviewed files
+
+I first read the complete frozen v1 at `/private/tmp/jain-pr262-reviews/evidence/batch-draft/`, manifest SHA256 `9fdee8439a740751fe10415567193a0f0fb631e6a486d7b3816b42f71d1beda4`, including all four deployment files, README, test fixtures and the complete original check script. I independently reread the existing `ci.py` planning/fresh namespace/strict check/build/checkpoint code, `local_ci.py` forwarding, and `lean_gate.py` admission logic at source `cf61dd03c655321df8df9e7841a914bc74b1a7da`. Their reviewed-main hashes are recorded in `controller-baseline-bindings.json`.
+
+Final reviewed v2 is `/private/tmp/jain-pr262-reviews/batch-v2-reviewed/`, bound by `root-v2-manifest.json` and copied hashes in `controller-v2-checks.json`:
+
+| Deployment file | SHA256 |
+| --- | --- |
+| `identity-face-batch.py` | `a4f984cf0a019a0d6f9698088c6faaf27ab4ab415392b03ff4eb51eb35526b19` |
+| `identity-face-batch-rules.py` | `165151f8e38c416820d4d98c919d069b9ea5cf186b11edb08174db59c59b1d85` |
+| `identity-face-check-969b.yml` | `b7aa16ccc48931d28194d58d5d1e7ce39f2a33a55284333443f97c1fe020e5ef` |
+| `policy.json` | `2dd89cbef81322067c2f44b6b66d6eaea5d553ab08745e5c4ff8313a505e87e2` |
+
+The rules, workflow, policy, authenticated baseline control and both original check/restore algorithms are byte-identical between v1 and v2. Only `signal_marked` in the batch script and the two corresponding README claims changed. No controller checkout, proof source, Git ref, cache or another agent's files were edited by this review. All my writes remain in `/private/tmp/jain-pr262-reviews/contract/`.
+
+## Corrections independently verified
+
+V1 enumerated an owned PID and then opened a pidfd without rechecking process identity. A PID could be recycled **before** `pidfd_open`, which the later pidfd alone cannot prevent. I reported this concrete race to the coordinator and author; the exact v1 behavior is preserved in `controller-v1-independent-checks.json`. V2 pins the process with a pidfd, then reads its current `/proc/<pid>/environ` and signals only if the exact invocation marker remains present. Missing, unreadable or different markers skip the signal while the fd is still closed by `finally`. Once opened, the fd pins the process identity, so recycling after that check cannot redirect the signal to a successor. Source switching and packing still require all marked workers from prior invocations to be absent.
+
+The README now accurately calls 125 minutes a **scheduling cutoff**, allowing already-started bounded provider metadata/fetch calls to complete afterward. Those calls have their own 60/180-second timeouts; the workflow's 150-minute timeout is the hard outer bound. This corrects the former absolute-125-minute claim without weakening any native or proof acceptance gate.
+
+## Control-flow and acceptance checks
+
+1. **Executed controller is fixed.** Init binds the event commit, verifies every executed helper/workflow/policy file against its Git blob, pins the unchanged check/restore SHA256s, and authenticates the fixed e138/f9 baseline. Later actions recheck initial helper HEAD and hashes. Provider updates are GET-only JSON data; remote code/policy blob changes are rejected and never executed.
+2. **Every round has an immutable proof/control binding.** Candidate JSON may change only source SHA and twelve owned implementation blob/hash/import records. Audit, the contribution manifest, all 32 warmup records, donor, compiler/configuration/controller hashes and all other data remain frozen. Existing imports cannot be removed; only the three named ExactConjugacy imports may be added after membership in the original baseline closure is proved. Actual candidate Git bytes, full project nonowned Lean tree, configuration and manifest are verified before checkout. Each candidate must name the current tip of the fixed proof branch. Binding receipts distinguish initial executed helper commit, later control-data commit/blob/SHA256, proof SHA, source checkout, unique state and prior round binding.
+3. **One real source and cache.** There is one disposable canonical source checkout, one runner-private native artifact cache and one donor restore. Round `source` paths are symlinks to that same checkout; they do not contain copied `.lake` trees or independent mutable builds. Each round has a distinct physical state/output directory. Checkout changes occur only after source/data guards and the idle-worker check. Neither a broad source cleanup nor `git clean` is used.
+4. **Original native and fresh gates remain literal.** The unchanged original check script validates source/control/compiler identities, probes external boundaries with native `lake --no-build`, warms the fixed dependency frontier, checks all twelve owned incremental roots, then invokes unchanged `local_ci.py`/`ci.py` with the exact contribution manifest and `--fresh`. The common fresh namespace excludes every owned output and recompiles all twelve implementations plus Audit. It retains warning-as-error, one admitted worker, one Lean thread and 6000 MiB compiler memory limits. The original source/dependency stability checks, all strict output hashes, imported-byte rehashing and full inherited metadata remain intact.
+5. **No incremental-only success.** Batch success requires the original helper's zero exit code, completed guard status and thirteen fresh roots. The original helper sets that status only after the actual thirteen-root fresh pass, Audit and runtime output/import consistency checks. Failure, timeout, unresolved imported boundaries or cleanup failures cannot become success. The result remains `compiler-success-review-required`; it does not mark mathematics accepted.
+6. **Bounded scheduling.** The frozen workflow has at most four explicit rounds, one bootstrap, one final pack, no control-only-push launch and `cancel-in-progress: false`. Policy caps bootstrap at 30 minutes, each round at 18, each wait at 12 with 30-second polling, and requires at least 180 seconds before a new round. Success stops later rounds. Pack is attempted once, capped at 18 minutes and reduced by the remaining hard-deadline reserve. The 150-minute job limit bounds the whole operation; the documented metadata overrun caveat applies.
+7. **Evidence remains inspectable.** A compact per-round artifact is uploaded immediately after each attempted round and before waiting for repairs. Export preserves regular plans, guards, logs, strict/inherited receipts and owned native facets, original source snapshots and authentic binding; it excludes source aliases, `.lake` and toolchain links. Bootstrap provenance is uploaded separately once, and the final common checkpoint is progress-only. The later artifact verifier must consume the round binding's authentic paths rather than rewrite old receipts to fit a single-run layout.
+
+## Verification actually performed
+
+- Verified every frozen v1 and final v2 manifest entry against file size/SHA256, and checked all claimed unchanged files byte-for-byte.
+- Ran the separate referee's source-control negative checks: Audit, driver/gate hashes, manifest scope, donor, nonowned source record, unlisted import and warmup frontier mutations are all rejected. Both original helper hashes match the pinned values. V1's missing post-open recheck was demonstrated with OS calls mocked; no real signal was sent.
+- Replayed all seventeen supplied controller tests and five supplied PID-reuse/exit/unreadable/different-marker tests from a small temporary fixture **inside my own report directory**, avoiding writes to the controller draft. All passed. Ruby Psych parsed the frozen YAML. Exact results/log hashes are in `controller-v2-checks.json` and `controller-v2-*.log`.
+- Read the corrected v2 signal logic and full v1 control flow independently. No Lean compilation, network request, cache restore/copy, hosted workflow or Linux process cleanup experiment was run by this referee.
+
+## Future evidence boundary
+
+Launch approval does not accept a later result automatically. Acceptance still requires authentic helper/run/attempt/control/proof binding; thirteen fresh roots; all 78 expected owned native facets and thirteen fresh logs; full seventy public types and six expanded bodies; every actual-origin/private/generated declaration and recursive axioms limited to the standard three; full inherited and runtime import/output fingerprint reconciliation; and independent original-contract/evidence review at the final exact source. The preserved source mathematical reports remain valid only for their own bound snapshots and unchanged descendants verified explicitly.
+
+No remaining blocker was found in the reviewed v2 controller operation. Any change to the four deployment files, policy or native acceptance algorithm requires a new affected-control review; a later proof/control-data update within the frozen policy still requires exact source and eventual artifact review.

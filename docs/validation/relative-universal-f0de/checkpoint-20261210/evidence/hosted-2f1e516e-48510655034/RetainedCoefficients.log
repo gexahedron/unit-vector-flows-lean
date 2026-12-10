@@ -1,0 +1,74 @@
+/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/JainFirst/Unconditional/RelativeContinuationUniversal/RetainedCoefficients.lean:149:21: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  failed to pretty print expression (use 'set_option pp.rawOnError true' for raw representation)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/JainFirst/Unconditional/RelativeContinuationUniversal/RetainedCoefficients.lean:151:18: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  failed to pretty print expression (use 'set_option pp.rawOnError true' for raw representation)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/JainFirst/Unconditional/RelativeContinuationUniversal/RetainedCoefficients.lean:173:2: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  failed to pretty print expression (use 'set_option pp.rawOnError true' for raw representation)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/JainFirst/Unconditional/RelativeContinuationUniversal/RetainedCoefficients.lean:179:8: error: declaration uses `sorry`
+/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/JainFirst/Unconditional/RelativeContinuationUniversal/RetainedCoefficients.lean:254:12: error: Application type mismatch: The argument
+  hSmooth
+has type
+  ContDiffOn ℝ ∞
+    (C.tube.spatialRelativeSection C.background C.backgroundDomain ⋯ p₀ Gcoef Fcoef hGcoef hFcoef (|p₀.1| + 3))
+    (C.tube.region ×ˢ univ)
+but is expected to have type
+  ContDiffOn ℝ ∞ P.sectionMap (P.reference.tube.region ×ˢ univ)
+in the application
+  And.intro hSmooth
+
+Note: The following definitions were not unfolded because their definition is not exposed:
+  Complex.instNorm ↦ 2
+  Real.instMax ↦ 2
+  Real.instLT ↦ 2
+  Real.instAdd ↦ 13
+  SpatialStripTube.spatialRelativeSection ↦ 9
+  Real.instLE ↦ 2
+  nhds ↦ 16
+  Real.instNeg ↦ 2
+/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/JainFirst/Unconditional/RelativeContinuationUniversal/RetainedCoefficients.lean:254:21: error: Application type mismatch: The argument
+  hZero
+has type
+  C.tube.spatialRelativeSection C.background C.backgroundDomain ⋯ p₀ Gcoef Fcoef hGcoef hFcoef (|p₀.1| + 3) (0, p₀) = 0
+but is expected to have type
+  P.sectionMap (0, p₀) = 0
+in the application
+  And.intro hZero
+
+Note: The following definitions were not unfolded because their definition is not exposed:
+  SpatialStripTube.spatialRelativeSection ↦ 4
+/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/JainFirst/Unconditional/RelativeContinuationUniversal/RetainedCoefficients.lean:254:28: error: Application type mismatch: The argument
+  hCore
+has type
+  ∀ b_1 ∈ C.tube.core,
+    ∀ p_1 ∈ movingNeckNeighborhood p₀.1,
+      ContMDiffOn 𝓘(ℝ, ℝ × ℝ) ((𝓘(ℝ, ℂ).prod ((𝓡 2).prod (𝓡 2))).prod (sphereProductModel RD)) ∞
+          (stripMap ((relativeMovingTube WB forward C.tube p₀.1 p_1.1).map b_1)) Floer.closedStrip ∧
+        ↑↑(C.tube.spatialRelativeSection C.background C.backgroundDomain ⋯ p₀ Gcoef Fcoef hGcoef hFcoef (|p₀.1| + 3)
+                (b_1, p_1)) =ᵐ[volume.restrict openStrip]
+          fun z =>
+          Real.exp (δ * |z.1|) •
+            ((relativeMovingTube WB forward C.tube p₀.1 p_1.1).frame b_1 z)
+              (continuationNativeResidual (translatedData Kplus.family Kminus.family bplus bminus p_1.1 p_1.2)
+                ((relativeMovingTube WB forward C.tube p₀.1 p_1.1).map b_1) z)
+but is expected to have type
+  ∀ v ∈ P.reference.tube.core,
+    ∀ q ∈ movingNeckNeighborhood p₀.1,
+      ContMDiffOn 𝓘(ℝ, ℝ × ℝ) ((𝓘(ℝ, ℂ).prod ((𝓡 2).prod (𝓡 2))).prod (sphereProductModel RD)) ∞
+          (stripMap ((relativeMovingTube WB forward P.reference.tube p₀.1 q.1).map v)) Floer.closedStrip ∧
+        ↑↑(P.sectionMap (v, q)) =ᵐ[volume.restrict openStrip] fun z =>
+          Real.exp (δ * |z.1|) •
+            ((relativeMovingTube WB forward P.reference.tube p₀.1 q.1).frame v z)
+              (continuationNativeResidual (translatedData Kplus.family Kminus.family bplus bminus q.1 q.2)
+                ((relativeMovingTube WB forward P.reference.tube p₀.1 q.1).map v) z)
+in the application
+  And.intro hCore
+
+Note: The following definitions were not unfolded because their definition is not exposed:
+  Real.instAdd ↦ 11
+  SpatialStripTube.spatialRelativeSection ↦ 7

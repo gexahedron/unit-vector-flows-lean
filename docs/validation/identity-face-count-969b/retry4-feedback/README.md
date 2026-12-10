@@ -1,0 +1,13 @@
+# Fourth retry compiler feedback: proof source 6bff486b
+
+[Run 48560638416, attempt 1](https://github.com/gexahedron/unit-vector-flows-lean/actions/runs/48560638416) checked source `6bff486b22bde939aaaf6317c919349f6a4798db` using helper `f9f21552341cc16db60ce96acb91c5a822686cad`. Its compiler guard returned **compiler-failed, exit 1**. The pinned compiler and authenticated V2 dependency checkpoint restored successfully. This directory preserves diagnostic evidence; it does not certify the full contribution.
+
+All 32 bounded dependency roots passed. Nine owned roots passed incremental checks: `Count`, `FrameGauge`, `Index`, `NativeWeight`, `PrescribedNormalizer`, `SameCompactTube`, `Selected`, `Stationary`, and `Weights`. `ExactConjugacy` failed. `RetainedComparison` and `NativeCount` were blocked by that import. **The full fresh twelve-root check and exhaustive Audit did not run.**
+
+The full ExactConjugacy log reports a subtraction-function inference mismatch in the smooth point-jet derivative, tangent-space transparency during zero-residual rewrites, a deprecated zero-application name, missing norm instances on bounded continuous spatial-jet functions, unresolved compact-point placeholders, and a rewrite blocked by unreduced function application. The complete compiler messages are retained.
+
+The evidence artifact is `16412484141`, 9,879,604 bytes, SHA256 `af1b2a944af65384c61b0149078e9019e14dba1afdd0a0ef159283425111a456`. Reception checked its exact bytes, all 96 ZIP entries, the frozen control, all 45 source hash/blob maps, compiler identity, every plan/build log and boundary probe. The evidence was received while the workflow was packing its native checkpoint; that initial timing is recorded explicitly in `transport.json`. Native progress is not proof acceptance. The final authenticated status artifact subsequently confirmed the identical guard and successful checkpoint packing; the workflow completed with failure. These final metadata are appended in the transport receipt without changing the recorded initial reception time.
+
+This exact run briefly waited behind a separate helper copy that retained the same concurrency group. Neither run was cancelled or altered. Its own authenticated source-bound evidence, rather than the other run's similar diagnostic result, supports this record.
+
+`guard.json` is the unmodified hosted guard. `summary.json` records every owned result and hashes every retained diagnostic file. The ten build logs include the failed root and all nine incremental passes. A subsequent repaired source must receive a new exact control binding and pass all twelve owned roots plus Audit freshly before acceptance.
