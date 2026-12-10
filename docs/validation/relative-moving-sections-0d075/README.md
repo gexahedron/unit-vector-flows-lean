@@ -67,11 +67,16 @@ are preserved alongside it. The installed official Init and Lean core families
 were independently rehashed; the already-reclaimed original release archive is
 not claimed to have been replayed.
 
-The successful provider archive has been authenticated. Its durable chunked
-publication is queued in run `48458720233` at reviewed helper
-`bdeafb2b5f5e9eb6691a3cb47293888489abaf26`. No completed durable publication
-is claimed at this checkpoint. The final archive adoption and latest-main
-merge preservation gate remain required.
+The complete successful provider archive is preserved in
+[hosted-archive-48454697679](hosted-archive-48454697679/README.md).
+Publisher run `48458720233` completed at reviewed helper
+`bdeafb2b5f5e9eb6691a3cb47293888489abaf26`, producing
+`fcf9fb8268dfd1d1ba08badb1054e5ce554cf761` with exactly 128 added paths,
+including all 75 exact ZIP chunks. Only those added archive paths are adopted
+onto the latest proof branch; its older base tree is never substituted.
+[The publisher log](hosted-run-48458720233-publisher.log) records the completed
+readback verification. The final current-main merge preservation gate remains
+separate from compiler and transport acceptance.
 
 ## Remaining original contract
 
