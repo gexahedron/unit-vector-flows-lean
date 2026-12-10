@@ -41,10 +41,11 @@ run_cmd do
     (`JainFirst.Topology.CompactPathArcs.exists_injective_path_in_range, `JainFirst.Topology.CompactPathArcsLocal, "theorem"),
     (`JainFirst.Topology.CompactPathArcs.exists_injective_path_Icc, `JainFirst.Topology.CompactPathArcs, "theorem"),
     (`JainFirst.Topology.CompactPathArcs.exists_continuous_injective_arc_Icc, `JainFirst.Topology.CompactPathArcs, "theorem"),
-    (`JainFirst.Topology.CompactPathArcs.exists_injective_path_of_continuousOn, `JainFirst.Topology.CompactPathArcs, "theorem")]
-  unless owners.size == 3 && required.size == 15 do
+    (`JainFirst.Topology.CompactPathArcs.exists_injective_path_of_continuousOn, `JainFirst.Topology.CompactPathArcs, "theorem"),
+    (`JainFirst.Topology.CompactPathArcs.exists_continuous_injective_arc_Icc_of_locallyReal, `JainFirst.Topology.CompactPathArcs, "theorem")]
+  unless owners.size == 3 && required.size == 16 do
     throwError "Compact path arcs implementation/public-head inventory changed"
-  unless (required.filter (fun row ↦ row.2.2 == "theorem")).size == 13 &&
+  unless (required.filter (fun row ↦ row.2.2 == "theorem")).size == 14 &&
       (required.filter (fun row ↦ row.2.2 == "definition")).size == 2 &&
       (required.filter (fun row ↦ row.2.2 == "inductive")).size == 0 &&
       (required.filter (fun row ↦ row.2.2 == "constructor")).size == 0 do
