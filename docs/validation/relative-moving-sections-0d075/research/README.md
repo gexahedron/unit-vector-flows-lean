@@ -1,5 +1,23 @@
 # Current compact research checkpoint
 
+The effective inventory is [source-inventory-revision14.json](source-inventory-revision14.json), with39 implementation snapshots. The final new mathematical source is CompactCertifiedAtlas: it selects certified C/P once, uses the derived Fredholm properties of that P, proves native recovery and joint coverage on it, and constructs an actual parameter-preserving local homeomorphism using that same physical map.
+
+All original Lagrangian, chord, weight, spectral-realization and candidate-wide full-end-jet inputs remain explicit. The existing four ordinary/cylindrical physical/final end-jet suppliers are documented precisely in its author report. No arbitrary older existential packet is identified with the new packet. The final theorem has passed an independent original-contract source review. It remains uncompiled and is not an action-closure claim.
+
+The frozen24-origin audit/inventory has independent root design and source-binding review:90 required public heads,9 definition bodies,0 theorem-body exceptions, and an unchanged recursive audit engine. The separate25-origin extension adds only the final same-P atlas source/head:91 public heads,9 bodies and0 exceptions. Both scopes still need actual compiler and exhaustive-audit validation, including every inherited current input.
+
+Current PR #220 remains the separate13-origin recovery/conditional-atlas contribution at dc062, with unchanged strict/audit gates. Independent review has passed all2,256 inherited source/header/receipt-log records and23,075 original inputs;19 additional compiled families have physical review. Run48468451656 is extracting the last3 original families. The local executor is offline, so work continues through GitHub with all source and audit checkpoints saved.
+
+New mathematics stops here while the compiler checks are completed. The original parameter-sections action remains Open, and all three prerequisite links remain unchanged.
+
+## Historical checkpoint text
+
+Earlier statuses follow unchanged.
+
+---
+
+# Current compact research checkpoint
+
 The effective inventory is [source-inventory-revision13.json](source-inventory-revision13.json), containing38 implementation snapshots. Four original recovery roots now use independently reviewed literal variable-type expansions, and OperatorCoefficients revision2 avoids a duplicate public helper name. Original sources and all proof bodies are preserved; no new compiler success is claimed for these revisions.
 
 PR #220's current13-origin candidate is `dc0622104da5c7c87f05c5b869f4b43d0650fbe2`. Its manifest still requires13 implementations plus the exhaustive audit. All2,256 inherited original receipt/log pairs and header sets have been reconciled by the build reviewer; physical replay of19 additional families has passed independent review. The remaining3-family extraction is queued as run `48468451656`. The prior five-root run48463908617 has complete author reconciliation of all5passes,30fresh output parts,2,456 inherited receipt/log pairs and4,976 archive members. Actual current compiler/import qualification and fresh14-root validation remain separate.
