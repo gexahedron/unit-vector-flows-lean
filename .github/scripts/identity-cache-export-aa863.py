@@ -18,7 +18,7 @@ import zipfile
 
 REPOSITORY = "gexahedron/unit-vector-flows-lean"
 BRANCH = "codex/identity-cache-transport-20261210-aa863"
-SOURCE = "688b8046af161c69431035ddbeb714a6d1b4ec11"
+SOURCE = "2a2f3e7872c69b925ab55e7051879c1602fb64f5"
 DONOR_RUN = 48512621902
 DONOR_ARTIFACT = 16390391379
 DONOR_SOURCE = "2c4efc30e1ae9765bc23910c353b79ac030068a8"

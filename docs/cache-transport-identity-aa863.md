@@ -1,12 +1,18 @@
 # Verification-only identity helper
 
-This isolated helper PR must **never be merged**. It is pinned to proof source `688b8046af161c69431035ddbeb714a6d1b4ec11` for the identity-face regularity work in PR #205. The blueprint action remains Open until exact current fresh compilation, exhaustive Audit reconciliation and independent mathematical review pass.
+This isolated helper PR must **never be merged**. It is pinned to proof source `2a2f3e7872c69b925ab55e7051879c1602fb64f5` for the identity-face regularity work in PR #205. The blueprint action remains Open until exact current fresh compilation, exhaustive Audit reconciliation and independent mathematical review pass.
 
 ## Exact proof and validation scope
 
 The contribution contains **15 implementation origins, 81 public heads and 11 expanded definitions**. Full fresh scope is those fifteen implementations plus Audit. The helper pins all eighty allowed Lean source blobs and direct import lists, the contribution, five configuration/controller hashes and four verification inputs.
 
-The checker is byte-identical to the reviewed v8 through v12 helper. It retains protocol schema v8, all sixty-four explicit dependency targets, all existing guards and limits, and the full fresh/runtime-verifier gates. Relative to tested source `2c4efc30`, only the SelectedIdentityAdoption Lean record changes. Its reviewed repair and the corresponding public-inventory source hash preserve imports, the contribution and scope.
+The checker is byte-identical to the reviewed v8 through v13 helper. It retains protocol schema v8, all sixty-four explicit dependency targets, all existing guards and limits, and the full fresh/runtime-verifier gates. Relative to tested source `688b8046`, only the SelectedIdentityAdoption Lean record changes: the nine-byte unused ` <;> ring` suffix is removed. Its corresponding public-inventory source hash is updated. All other source bytes, imports, the contribution and scope are unchanged.
+
+## Latest diagnostic boundary
+
+[V13 run 48519803543](https://github.com/gexahedron/unit-vector-flows-lean/actions/runs/48519803543) tested source `688b8046af161c69431035ddbeb714a6d1b4ec11`. All sixty-four dependency targets and thirteen unchanged owned roots passed. SelectedIdentityAdoption reported only unused/unreachable tactic warnings and failed the unchanged `--wfail` gate; MovingSelectedAttachment remained blocked. No full fresh, Audit or runtime verifier ran.
+
+The two small V13 diagnostic/status ZIPs were authenticated locally before an executor outage. The separate [read-only reader](https://github.com/gexahedron/unit-vector-flows-lean/actions/runs/48524122200) was launched to recover and preserve complete historical transport evidence. This helper deliberately retains the already independently authenticated V12 donor: the thirteen successful roots are unchanged, and the warning-producing SelectedIdentityAdoption source changes again. No unreviewed V13 native checkpoint is used.
 
 ## Authenticated combined v12 donor
 
@@ -35,4 +41,4 @@ After full fresh success, the pinned read-only evidence verifier runs while the 
 
 Diagnostic uploads preserve raw logs, plans, receipts, exact strict-owned outputs if produced, runtime-verifier output and complete donor provenance. They exclude toolchain overlays and borrowed strict dependency families. The unchanged common writer separately packs native progress when disk permits.
 
-Historical v12 results remain exact to `2c4efc30`. The reviewed SelectedIdentityAdoption repair requires its own actual compiler feedback. Source review, cache admission, compilation, exhaustive audit reconciliation and mathematical contract acceptance remain separate.
+Historical v12 results remain exact to `2c4efc30`. The reviewed nine-byte lint cleanup requires its own actual compiler feedback. Source review, cache admission, compilation, exhaustive audit reconciliation and mathematical contract acceptance remain separate.
