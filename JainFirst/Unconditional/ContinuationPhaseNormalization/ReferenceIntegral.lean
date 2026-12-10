@@ -157,11 +157,17 @@ theorem reference_phase_hasDerivAt
   have hPoint (z : Point) (hz : z ∈ tsupport β) :
       fderiv ℝ (fun t ↦ F t z) 0 1 = β z * ℓ
         (S.frame 0 (z - (a₀, 0)) (mfderiv IP I (stripMap u.map) z (1, 0))) := by
-    have hc := reference_inverse_shift_hasDerivAt S C hSource hGraph u a₀ z
-      (hInterior hz) (hCentre z hz)
-    have hs := (ℓ.hasFDerivAt.comp_hasDerivAt 0 hc).const_mul (β z)
-    rw [hs.hasFDerivAt.fderiv]
-    simp
+    let d : ℝ := β z * ℓ
+      (S.frame 0 (z - (a₀, 0)) (mfderiv IP I (stripMap u.map) z (1, 0)))
+    have hs : HasDerivAt (fun t : ℝ ↦ F t z) d 0 :=
+      reference_phase_integrand_hasDerivAt S C hSource hGraph u a₀ z
+        (hInterior hz) (hCentre z hz) (β z) ℓ
+    calc
+      fderiv ℝ (fun t ↦ F t z) 0 1 = ((1 : ℝ →L[ℝ] ℝ).smulRight d) 1 :=
+        congrArg (fun L : ℝ →L[ℝ] ℝ ↦ L 1) hs.hasFDerivAt.fderiv
+      _ = d := by
+        change (1 : ℝ) • d = d
+        exact one_smul ℝ d
   rw [setIntegral_congr_fun (isClosed_tsupport β).measurableSet hPoint] at hD
   have hNormSupport : (∫ z in tsupport β, β z * ℓ
       (S.frame 0 (z - (a₀, 0)) (mfderiv IP I (stripMap u.map) z (1, 0)))) = 1 := by
@@ -171,8 +177,12 @@ theorem reference_phase_hasDerivAt
   rw [hNormSupport] at hD
   convert hD using 1
   ext t
-  simp only [referencePhase, hReading]
+  simp only [referencePhase]
   rw [Measure.restrict_restrict_of_subset (μ := volume) hInterior]
-  rfl
+  apply setIntegral_congr_fun (isClosed_tsupport β).measurableSet
+  intro z _
+  change β z * ℓ (C.symm (z - (a₀, 0), physicalTranslate (-t) m₀ z)).2 =
+    β z * ℓ (C.symm (z - (a₀, 0), stripMap u.map (z + (t, 0)))).2
+  rw [hReading t z]
 
 end JainFirst.Unconditional.ContinuationPhaseNormalization

@@ -111,7 +111,9 @@ and `stripMap` is constant in the clipped transverse direction.
 
 ## Review of the completed mathematical design
 
-The current proof does not assume a continuous return function.
+The route used by `Native.lean` does not assume a continuous return function.
+`Core.lean` also retains optional wrappers with that explicit hypothesis;
+those wrappers are not used by the final native consumers.
 `SequenceRoots.lean` proves the needed sequence result from joint continuity
 on the original open domain and derivative one at the limiting map alone.
 The derivative supplies opposite signs at arbitrarily small symmetric radii;

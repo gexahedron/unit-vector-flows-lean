@@ -66,7 +66,9 @@ members, symlinks, noncanonical paths and traversal paths are rejected.
 All selected run files are exported from their original byte streams without
 text decoding, newline conversion, filtering or truncation. Source API base64
 is decoded to the original bytes and checked against the stated byte count.
-The output inventory records the byte count and hash of each exported file.
+The report records the byte count and hash of every preserved payload written
+before the report itself. The final report has no self-referential hash and
+must be bound by the final packet or archive digest during evidence review.
 The streamed archive and exported packet have explicit size bounds, and the
 workflow has a finite timeout. The extractor never restores a cache, runs
 Lean, edits source files or changes acceptance metadata.

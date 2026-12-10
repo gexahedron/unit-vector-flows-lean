@@ -217,3 +217,37 @@ Final acceptance requires fresh checks of all seven implementation roots
 and both audit roots, the exhaustive actual-origin/axiom audit, and independent
 review of the complete compiler-exported types and contract definition
 bodies against the final source hashes. Those final checks are **pending**.
+
+## Source candidates and compiler-directed repairs
+
+The following exact geometric source candidates have received this independent
+source-contract review. These hashes do not assert successful strict compilation
+or acceptance of the final exported compiler records.
+
+| Source under `JainFirst/Unconditional/ContinuationPhaseNormalization/` | SHA256 |
+| --- | --- |
+| `Domain.lean` | `2d520d7a521e34e3c3b7c5ea4ca9224aeb593a05c8dd844c9264de9381a3b007` |
+| `ReferenceDerivative.lean` | `39679f5a5a0bb344c01f2d45d8ed9b1179439b12f0545d5c10692f4fd8651af6` |
+| `ReferenceIntegral.lean` | `3af3724ec4e1c027ad45e129fbd36c2d2c0ca90cf424928eb6b65df6f877f90b` |
+| `Native.lean` | `b6b4bdb90c7b496b2203ddfa6ef2da4f5493c7a380fd9b29f18a5860bbfd1418` |
+
+The derivative repair makes the ordinary `E → E` chain-rule derivatives and
+their equality explicit. Its local Hausdorff instance is inferred from the
+existing normed data. Changing `letI` to the compiler-suggested `let` removes a
+style warning; neither edit adds a theorem assumption.
+
+The integral repair unfolds the same open- and closed-strip membership
+predicates, simplifies application of the zero function, updates a deprecated
+lemma name, and annotates the compact-support integrability statement to fix
+its intended volume measure. The phase's two restrictions, its normalization
+integral, all supplied geometric data, and every theorem hypothesis and
+conclusion are unchanged. Both repairs pass the independent mathematical
+contract review; their complete compiled-type review remains pending.
+
+The subsequent integral-tail repair invokes the already established original
+integrand derivative directly and evaluates its continuous-linear-map equality
+at one. Its final integral comparison is pointwise congruence using the exact
+physical readback identity, after the same measure-restriction simplification.
+This changes only proof elaboration: the derivative, phase, normalization,
+original offset, hypotheses and conclusions remain identical. The updated
+integral hash above records this independently reviewed candidate.
