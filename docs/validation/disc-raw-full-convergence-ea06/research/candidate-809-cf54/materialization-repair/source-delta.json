@@ -1,0 +1,198 @@
+{
+  "schema": "ea06-candidate-materialization-coverage-repair/v1",
+  "result": "source-repair-and-selection-fixture-only",
+  "repository": "gexahedron/unit-vector-flows-lean",
+  "date": "2026-12-10",
+  "actual_failure": {
+    "controller": "a2cef951b3e599f12f465f28549a3fe482107c72",
+    "run": 48645453870,
+    "attempt": 1,
+    "artifact": 16456316079,
+    "diagnostic_preservation_tree": "580db1ed8fcb43d46710d7e7bfa5594e05af10d4",
+    "log_git_blob": "700c74184c5b8da55a78d3b2d7018179af35d070",
+    "log_sha256": "1883fd27a0b859d2a5fa7248d7bedfccd0da74ccb6671433c794cafeb930a1af",
+    "failed_check": "Missing regular file: JainFirst/AInfinityCohomology.lean",
+    "metadata_or_builder_executed": false
+  },
+  "source": {
+    "before": {
+      "path": "tools/blueprint/disc_raw_full_convergence_ea06_candidate_hosted.py",
+      "git_blob": "a1f7a7e66dc667034092dc4b3c4234ee7c063444",
+      "sha256": "173c461c8d34c1117541444323101063c6447764cf710ddbb397f9e75c3ec320",
+      "bytes": 38106
+    },
+    "after": {
+      "path": "tools/blueprint/disc_raw_full_convergence_ea06_candidate_hosted.py",
+      "git_blob": "6c5e46ff36851e5e91991b863d0c7ddb1d635f36",
+      "sha256": "9a7ee110189fe30d8ecb3fde75dd0e1a3d26e08dec799d6cfc163a550881f4e7",
+      "bytes": 42353
+    },
+    "exact_replacements": [
+      {
+        "label": "bounded gzip reader imports",
+        "before": "import base64\nimport hashlib\nimport importlib.util\n",
+        "after": "import base64\nimport gzip\nimport hashlib\nimport importlib.util\nimport io\n",
+        "occurrences": 1
+      },
+      {
+        "label": "complete authenticated proof-source union",
+        "before": "    for name in CONTROLLERS:\n        add(name, producer)\n    require(len(selected) <= 6000 and not set(selected) & set(evidence),\n            \"Source/evidence collision or materialization scope overflow\")\n",
+        "after": "    for name in CONTROLLERS:\n        add(name, producer)\n    admission_raw = bounded(work / \"inputs\" / \"admission.json\")\n    require(sha(admission_raw) == request[\"admission\"][\"sha256\"], \"Admission changed before source selection\")\n    admission = parse(admission_raw)\n    report_identity = admission[\"records\"][\"full_packet_report\"]\n    require(report_identity[\"path\"] == REPORT\n            and sha(evidence[REPORT]) == report_identity[\"sha256\"], \"Admitted report bytes differ\")\n    with gzip.GzipFile(fileobj=io.BytesIO(evidence[REPORT]), mode=\"rb\") as compressed:\n        report_raw = compressed.read(MAX_BLOB + 1)\n        require(len(report_raw) <= MAX_BLOB and compressed.read(1) == b\"\", \"Admitted report exceeds bound\")\n    require(len(report_raw) == report_identity[\"uncompressed_bytes\"]\n            and sha(report_raw) == report_identity[\"uncompressed_sha256\"], \"Admitted full report differs\")\n    report = parse(report_raw)\n    require(report[\"proof_commit\"] == PROOF\n            and report[\"controller_commit\"] == request[\"producer\"][\"controller_commit\"]\n            and report[\"hosted_run\"] == request[\"producer\"][\"run_id\"]\n            and report[\"attempt\"] == request[\"producer\"][\"attempt\"], \"Proof source report authority differs\")\n    pins = report[\"pinned_git_sources\"]\n    controls = {\"AGENTS.md\", CONTRIBUTION, \"lake-manifest.json\", \"lakefile.toml\", \"lean-toolchain\",\n                \"tools/lean/ci.py\", \"tools/lean/lean_gate.py\", \"tools/lean/local_ci.py\"}\n    require(isinstance(pins, dict) and len(pins) == 2953 and controls <= set(pins),\n            \"Wrong complete pinned proof inventory\")\n    additional = []\n    for name, pin in sorted(pins.items()):\n        canonical(name)\n        fields = {\"git_blob\", \"sha256\"} if name in controls else {\"git_blob\", \"sha256\", \"literal_imports\"}\n        require(isinstance(pin, dict) and set(pin) == fields\n                and re.fullmatch(r\"[0-9a-f]{40}\", pin[\"git_blob\"])\n                and re.fullmatch(r\"[0-9a-f]{64}\", pin[\"sha256\"]), \"Invalid pinned proof source\")\n        if name not in controls:\n            require(name.startswith(\"JainFirst/\") and name.endswith(\".lean\")\n                    and isinstance(pin[\"literal_imports\"], list)\n                    and all(isinstance(item, str) for item in pin[\"literal_imports\"]),\n                    \"Invalid original literal-import metadata\")\n        require(name in proof and proof[name][\"type\"] == \"blob\"\n                and proof[name][\"mode\"] in (\"100644\", \"100755\")\n                and proof[name][\"git_blob\"] == pin[\"git_blob\"], \"Proof tree/source pin differs\")\n        if name not in selected:\n            require(name.startswith(\"JainFirst/\") and name.endswith(\".lean\")\n                    and name in baseline and baseline[name][\"type\"] == \"blob\"\n                    and baseline[name][\"git_blob\"] == pin[\"git_blob\"]\n                    and baseline[name][\"mode\"] == proof[name][\"mode\"], \"Missing proof input changed on current main\")\n            add(name, baseline)\n            additional.append(name)\n        require(selected[name][\"mode\"] == proof[name][\"mode\"], \"Current/proof source mode differs\")\n        if name == \"AGENTS.md\":\n            # Current baseline bytes stay exact; the unchanged sealed preparer\n            # checks the already reviewed three-bullet reconstruction.\n            require(selected[name][\"git_blob\"] == baseline[name][\"git_blob\"], \"Current AGENTS tree differs\")\n        else:\n            require(selected[name][\"git_blob\"] == pin[\"git_blob\"], \"Selected proof source identity differs\")\n    require(len(additional) == 1634\n            and sha((\"\\n\".join(additional) + \"\\n\").encode())\n            == \"481c742d1f1778b7500550a4e24d595a5c60ea622969681952a866b1dbb43a85\",\n            \"Wrong exact missing proof-source extension\")\n    require(len(selected) == 7083 and not set(selected) & set(evidence),\n            \"Source/evidence collision or materialization scope overflow\")\n",
+        "occurrences": 1
+      },
+      {
+        "label": "full body hash for every original pinned source",
+        "before": "                if \"sha256\" in expected:\n                    require(row == expected, \"Authenticated baseline bytes or mode differ\")\n                rows.append(row)\n",
+        "after": "                if \"sha256\" in expected:\n                    require(row == expected, \"Authenticated baseline bytes or mode differ\")\n                if name in pins and name != \"AGENTS.md\":\n                    require(row[\"sha256\"] == pins[name][\"sha256\"]\n                            and row[\"git_blob\"] == pins[name][\"git_blob\"], \"Materialized proof body differs\")\n                rows.append(row)\n",
+        "occurrences": 1
+      },
+      {
+        "label": "exact measured final row count",
+        "before": "    require(len(rows) == len({r[\"path\"] for r in rows}), \"Duplicate private candidate path\")\n",
+        "after": "    require(len(rows) == len({r[\"path\"] for r in rows}) == 7089, \"Wrong exact private candidate path inventory\")\n",
+        "occurrences": 1
+      },
+      {
+        "label": "truthful complete-union materialization counts",
+        "before": "        \"baseline_input_count\": 5430, \"files\": rows,\n        \"scope\": \"exact source/data bytes only; mathematical admission is enforced by the sealed preparer\"})",
+        "after": "        \"baseline_input_count\": 5430, \"pinned_proof_input_count\": len(pins),\n        \"additional_pinned_lean_count\": len(additional), \"source_input_count\": len(selected),\n        \"evidence_file_count\": len(evidence), \"file_count\": len(rows), \"files\": rows,\n        \"scope\": \"exact renderer/proof source union and admitted evidence bytes only; mathematical admission is enforced by the unchanged sealed preparer\"})",
+        "occurrences": 1
+      }
+    ],
+    "full_forward_and_reverse_equal": true,
+    "top_level_blocks": {
+      "total": 28,
+      "unchanged": [
+        "require",
+        "sha",
+        "oid",
+        "file_sha",
+        "pairs",
+        "parse",
+        "encoded",
+        "canonical",
+        "bounded",
+        "write",
+        "write_json",
+        "identity",
+        "environment",
+        "git",
+        "binding",
+        "NoFollow",
+        "get_blob",
+        "sealed_request",
+        "acquire_inputs",
+        "tree",
+        "private_inputs",
+        "candidate_state",
+        "verify_result",
+        "build",
+        "export",
+        "sanitized",
+        "main"
+      ],
+      "changed": [
+        "materialize"
+      ]
+    }
+  },
+  "measured_scope": {
+    "baseline_rows": 5430,
+    "original_source_rows": 5449,
+    "missing_lean_rows": 1634,
+    "complete_source_rows": 7083,
+    "evidence_rows": 6,
+    "total_rows": 7089,
+    "missing_newline_list_sha256": "481c742d1f1778b7500550a4e24d595a5c60ea622969681952a866b1dbb43a85",
+    "actual_pin_schema_counts": {
+      "git_blob,sha256": 8,
+      "git_blob,literal_imports,sha256": 2945
+    }
+  },
+  "selection_fixture": {
+    "receipt": {
+      "path": "docs/validation/disc-raw-full-convergence-ea06/research/candidate-809-cf54/materialization-repair/actual-selection-checks.json",
+      "git_blob": "6e65d24d0f59e1459d75065a1a6fd46729805db5",
+      "sha256": "714b309275a5731fa504a8eb2c0c9f2feab95f4833f86d2fa6c16ee2142f73e0",
+      "bytes": 3284
+    },
+    "harness": {
+      "path": "docs/validation/disc-raw-full-convergence-ea06/research/candidate-809-cf54/materialization-repair/check_actual_input_selection.py",
+      "git_blob": "12c8a4e07ef026f4963543bc60345f04cb818c92",
+      "sha256": "8a5d7f063d19d5db4173528cee4635f7cbf65df923272654bd29928a99580139",
+      "bytes": 8968
+    },
+    "checks": [
+      {
+        "name": "actual_failed_source_reproduces_only5449_sources",
+        "passed": true
+      },
+      {
+        "name": "complete_actual_union_passes5430baseline2953pins7083sources7089total",
+        "passed": true
+      },
+      {
+        "name": "missing_current_path",
+        "passed": true,
+        "rejected": "Missing proof input changed on current main"
+      },
+      {
+        "name": "current_proof_mode_mismatch",
+        "passed": true,
+        "rejected": "Missing proof input changed on current main"
+      },
+      {
+        "name": "current_proof_oid_mismatch",
+        "passed": true,
+        "rejected": "Missing proof input changed on current main"
+      },
+      {
+        "name": "changed_admitted_report_bytes",
+        "passed": true,
+        "rejected": "Admitted report bytes differ"
+      },
+      {
+        "name": "bounded_report_decompression",
+        "passed": true,
+        "rejected": "Admitted report exceeds bound"
+      }
+    ],
+    "scope": "Executed the actual materialize selection code on all actual input sets. Replaced metadata/network plumbing with exact immutable metadata and stopped immediately before the body-fetch call. This is not a full materialization, body-hash pass, renderer, Lean invocation, candidate acceptance or ref mutation."
+  },
+  "unchanged": {
+    "request": {
+      "path": "docs/validation/disc-raw-full-convergence-ea06/research/hosted-candidate/sealed-request.json",
+      "git_blob": "1995643f8475b94dc111cde71e7876c0e85eafea",
+      "sha256": "fd91bbe7aa2ce6206ad30dd72df9f5f35ee7c94279d85db87bca6457ee4cd3df",
+      "bytes": 2587
+    },
+    "workflow": {
+      "git_blob": "aee50fe174e07b11fb53d038defd496b0e623db3",
+      "sha256": "d6c526d2969b6b788637aa5910ddceaab216808afb9921ed5ab21c20966961c3",
+      "bytes": 3840
+    },
+    "unsealed_preparer": {
+      "path": "docs/validation/disc-raw-full-convergence-ea06/research/prepare_reviewed_candidate.py",
+      "git_blob": "a9e09533f387484dab20ad3fcb8d5245fc4cbfc5",
+      "sha256": "0943694433e5cf3b08b2b9439e640033a821f2e7264cebd4978f1d59aa316967",
+      "bytes": 43960
+    },
+    "runtime_sealed_preparer": {
+      "sha256": "d7c2d2195f6ef80302ca67b5ac20f7cb223af7fa06d26bf1ef9e1d7e734eb1d7",
+      "bytes": 44016
+    },
+    "admission": {
+      "git_blob": "35213c23a9548661166f940ce3538b1ba19bc10d",
+      "sha256": "bd4b5af4953ba4147ab52fac841b1a8f7604eaa6b4dbf2a97c37c9f3fcc9ddc8",
+      "bytes": 1660
+    },
+    "accepted_proof": "cf54ead3f85dcc25709e95a5079e4182fee5bf8a",
+    "all_MAX_BLOB_MAX_SOURCE_MAX_TOTAL_limits": true,
+    "all_sealed_preparer_admission_and_final_stability_predicates": true
+  },
+  "scope": "Only adds the exact missing proof-source union to the private materialization. Current main and proof modes/OIDs and all body hashes are required. The existing AGENTS reconstruction remains in the unchanged sealed preparer. No mathematical premise or accepted proof changes, no renderer rerun or candidate metadata execution in this review.",
+  "unactivated_schema_draft": {
+    "git_blob": "a4e4ff24afa97be1d3cef8ea93f26a2d8c6f87e5",
+    "issue": "Incorrect two-field restriction detected in independent source review before activation; final source requires the actual exact8control/2945Lean shapes and validates literal_imports lists."
+  }
+}

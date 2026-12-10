@@ -8,7 +8,9 @@ Lean formalization of *S²-flows on bridgeless graphs*.
 
 Supplementary [independent identity-face review and input-replay documentation](blueprint/evidence/identity-face-count-969b/README.md) records the unchanged original accepted proof inputs and preserves the earlier integration packets. It leaves the active proof graph and its geometry unchanged.
 
-The current active blueprint has **688 actions and 1696 arrows: 606 Formalized, 78 Open and 4 Conditional**. The [nine-obligation continuation reduction](blueprint/evidence/proof-reduction-920f/README.md)
+The current active blueprint has **678 actions and 1654 arrows: 606 Formalized, 72 Open and 0 Conditional**. The [ten-action proof reduction](blueprint/evidence/proof-reduction-7cbd/README.md) removes **6 Open and 4 Conditional actions**, reducing the immediate integration baseline from **82 to 72 unfinished actions**. All five original conditional clauses remain verbatim with their existing Open producers; no new action or status promotion is added. The parallel end-breaking preglue proof is preserved and credited separately. Three freshly checked topology theorems support the exact original compactification deduction; the remaining reductions apply existing results on the original data. The revised paper, complete original contracts, declaration bindings and independent integration checks are recorded in the reduction report.
+
+Earlier, the [nine-obligation continuation reduction](blueprint/evidence/proof-reduction-920f/README.md)
 removes **2 Open and 7 Conditional actions**, taking the fresh main integration
 baseline from **92 to 83 unfinished actions**. It derives the physical continuation
 equation from the same completed zero, proves homotopy-weight constancy by two
