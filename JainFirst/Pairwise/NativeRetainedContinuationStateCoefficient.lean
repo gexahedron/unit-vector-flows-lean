@@ -5,6 +5,7 @@ public import JainFirst.Pairwise.NativeSelectedContinuationReadoutGeometry
 public import JainFirst.Pairwise.NativeSelectedContinuationRelativeStateDerivative
 public import JainFirst.Floer.V4.PairExistence.SpatialStripClassicalEquation
 public import JainFirst.Native.StripAnalysis.JetOperatorCore
+import all JainFirst.Native.BlockF2ClosedCore
 
 /-!
 # The original retained state's bounded coefficient
@@ -128,6 +129,6 @@ theorem RetainedReadoutAt.exists_stateCoefficient
     rw [fderivWithin_of_mem_nhds (stripClosed_mem_nhds hz), hDz]
   · filter_upwards [hN] with z hz v
     rw [hz (0, v, 0)]
-    simp [spatialCoefficientFirstJet]
+    simp [spatialCoefficientFirstJet, show ((0 : Jet), (0 : E)) = 0 from rfl]
 
 end JainFirst.Pairwise.NativeSelectedContinuationReadoutDraft
