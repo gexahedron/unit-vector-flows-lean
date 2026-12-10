@@ -120,6 +120,7 @@ theorem stateCoefficient_limit_of_fullBackground
     ((norm_snd_le (c p - c (a t))).trans H)).trans_eq (by ring)
 
 
+omit [FiniteDimensional ℝ E] [ProperSpace E] in
 theorem exactTimeReference
     (C : SpatialCoefficients (Z := Z) S)
     (out : Bool) (a : ℝ → Z) (ha : ContDiffOn ℝ ∞ a Width)
