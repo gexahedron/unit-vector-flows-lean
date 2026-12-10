@@ -90,6 +90,8 @@ variable {B₀ B₁ H₀ H₁ N₀ N₁ : Type}
   [TopologicalSpace N₀] [ChartedSpace H₀ N₀] [IsManifold I₀ ∞ N₀]
   [TopologicalSpace N₁] [ChartedSpace H₁ N₁] [IsManifold I₁ ∞ N₁]
 
+omit [I₀.Boundaryless] [I₁.Boundaryless]
+  [IsManifold I₀ ∞ N₀] [IsManifold I₁ ∞ N₁] in
 /-- Construct the full native section on the caller's exact supplied reference.
 No reference, frame, tube, weight or completed source is reselected. This
 is the existing producer proof after its independent reference choice. -/

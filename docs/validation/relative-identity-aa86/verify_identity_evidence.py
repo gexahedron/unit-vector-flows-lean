@@ -24,7 +24,7 @@ ACTION = "continuation-analysis--identity-face-regularity"
 SPEC = "ci/lean/contributions/relative-identity-regularity-20261210-aa86.json"
 INVENTORY = "docs/validation/relative-identity-aa86/public-inventory.json"
 FACETS = (".olean", ".olean.private", ".olean.server", ".ilean", ".ir", ".ir.sig")
-EXPECTED_KINDS = {"theorem": 72, "definition": 13, "inductive": 2, "constructor": 2}
+EXPECTED_KINDS = {"theorem": 66, "definition": 11, "inductive": 2, "constructor": 2}
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
 
 
@@ -80,13 +80,13 @@ def verify(repo, run, commit):
             "Manifest/source origin inventory mismatch")
     required = {row["name"]: (row["module"], row["kind"])
                 for row in inventory["required_public"]}
-    require(len(required) == len(inventory["required_public"]) == 89,
-            "Expected 89 distinct reviewed public heads")
+    require(len(required) == len(inventory["required_public"]) == 81,
+            "Expected 81 distinct reviewed public heads")
     require(dict(Counter(kind for _, kind in required.values())) == EXPECTED_KINDS,
             "Reviewed declaration-kind inventory changed")
     contracts = set(inventory["expanded_definitions"])
-    require(len(contracts) == len(inventory["expanded_definitions"]) == 13,
-            "Expected 13 distinct expanded definitions")
+    require(len(contracts) == len(inventory["expanded_definitions"]) == 11,
+            "Expected 11 distinct expanded definitions")
     require(contracts == {name for name, (_, kind) in required.items() if kind == "definition"},
             "Expanded definitions do not cover the public definitions")
     for owner, row in owners.items():
@@ -268,8 +268,8 @@ def verify(repo, run, commit):
             helper.strings(total, "allowed_axioms", "TOTAL") == ALLOWED, "Wrong total/allowlist")
     return {"status": "compiler-evidence-and-audit-transcript-checked",
             "source_commit": commit, "run": str(run), "fresh_roots": len(records),
-            "verified_output_facets": checked_outputs, "origins": 15, "required_public": 89,
-            "expanded_definitions": 13, "actual_origin_declarations": len(declarations),
+            "verified_output_facets": checked_outputs, "origins": 15, "required_public": 81,
+            "expanded_definitions": 11, "actual_origin_declarations": len(declarations),
             "observed_axioms": sorted(total["distinct_axioms"]),
             "audit_log_sha256": digest(audit_log),
             "verification_helpers_sha256": checked_tools,

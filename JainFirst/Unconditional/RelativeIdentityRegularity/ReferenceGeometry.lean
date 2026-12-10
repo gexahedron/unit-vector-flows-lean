@@ -39,6 +39,7 @@ variable {E H M : Type}
   [MetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   {δ : ℝ} {planes : Bool → ℝ → Submodule ℝ E}
 
+omit [IsManifold I ∞ M] in
 /-- The inverse vertical frame is determined by the actual fibre map. -/
 theorem spatialTube_eq_of_coordinates
     (S T : SpatialStripTube I (M := M) δ planes)
@@ -65,12 +66,13 @@ theorem spatialTube_eq_of_coordinates
 
 variable [FiniteDimensional ℝ E]
 
+omit [IsManifold I ∞ M] in
 /-- Every regional value has the original curved trace plane. This extends
 the canonical smooth-core equality by continuity on the same region. -/
 theorem spatialTube_value_mem_plane
     (S : SpatialStripTube I (M := M) δ planes) (hδ : 0 ≤ δ)
     (b : StripW1p δ planes 4) (hb : b ∈ S.region) (side : Bool) (s : ℝ) :
-    S.value b ⟨(s, if side then 1 else 0), by cases side <;> simp [closedStrip]⟩
+    S.value b ⟨(s, if side then 1 else 0), by cases side <;> simp [Floer.closedStrip]⟩
       ∈ planes side s := by
   obtain ⟨read, hread, hTrace⟩ := exists_growingStrip_vanishingRepresentative δ hδ planes
   have hEq : S.core ⊆ {b | S.value b = read b} := by
@@ -140,13 +142,16 @@ variable {E W H M B₀ B₁ H₀ H₁ N₀ N₁ : Type}
 
 local notation "planes" => cobordismFixedBoundaryTracePlanes j₀ j₁ u₀ Fr.frame h₀ h₁
 
-variable (C : CobordismFixedBoundarySpatialSectionData A T δ planes)
-  {R : ℝ} {O : Set W} (Q : CertifiedReferenceReadout C R O)
+variable (C : CobordismFixedBoundarySpatialSectionData (F := Fr) A T δ
+    (cobordismFixedBoundaryTracePlanes j₀ j₁ u₀ Fr.frame h₀ h₁))
+  {R : ℝ} {O : Set W} (Q : CertifiedReferenceReadout (F := Fr) C R O)
 
 /-- Restriction fixes both full endpoint paths, for every completed state. -/
 theorem certifiedReference_ends (b : StripW1p δ planes 4) (t : ChordInterval) :
-    Q.restrictedTube.map b (chordStart,t) = u₀ (chordStart,t) ∧
-      Q.restrictedTube.map b (chordFinish,t) = u₀ (chordFinish,t) := by
+    SpatialStripTube.map (δ := δ) (planes := planes) (CertifiedReferenceReadout.restrictedTube (F := Fr) (C := C) (planes := planes) Q)
+        b (chordStart,t) = u₀ (chordStart,t) ∧
+      SpatialStripTube.map (δ := δ) (planes := planes) (CertifiedReferenceReadout.restrictedTube (F := Fr) (C := C) (planes := planes) Q)
+        b (chordFinish,t) = u₀ (chordFinish,t) := by
   constructor
   · rw [Q.restrictedTube.map_at_start, Q.restrictedTube_compactTube, C.compactTube_eq]
     exact T.center_eq _
@@ -156,17 +161,20 @@ theorem certifiedReference_ends (b : StripW1p δ planes 4) (t : ChordInterval) :
 /-- The same restricted original chart satisfies its exact lower and upper
 supports on the whole coordinate region, not only on its smooth core. -/
 theorem certifiedReference_sides (hδ : 0 ≤ δ)
-    (b : StripW1p δ planes 4) (hb : b ∈ Q.restrictedTube.region) (s : ℝ) :
-    Q.restrictedTube.map b (stripParameter s,chordStart) ∈ range j₀ ∧
-      Q.restrictedTube.map b (stripParameter s,chordFinish) ∈ range j₁ := by
-  let S := Q.restrictedTube
+    (b : StripW1p δ planes 4)
+    (hb : b ∈ SpatialStripTube.region (δ := δ) (planes := planes) (CertifiedReferenceReadout.restrictedTube (F := Fr) (C := C) (planes := planes) Q)) (s : ℝ) :
+    SpatialStripTube.map (δ := δ) (planes := planes) (CertifiedReferenceReadout.restrictedTube (F := Fr) (C := C) (planes := planes) Q)
+        b (stripParameter s,chordStart) ∈ range j₀ ∧
+      SpatialStripTube.map (δ := δ) (planes := planes) (CertifiedReferenceReadout.restrictedTube (F := Fr) (C := C) (planes := planes) Q)
+        b (stripParameter s,chordFinish) ∈ range j₁ := by
+  let S : SpatialStripTube I (M := M) δ planes := (CertifiedReferenceReadout.restrictedTube (F := Fr) (C := C) (planes := planes) Q)
   have hTube (z : Point) (v : E) :
       S.tube (z,v) = T.tube ((stripParameter z.1,chordParameter z.2),v) := by
     rw [← S.compactTube_pullback, Q.restrictedTube_compactTube, C.compactTube_eq]
   have hc₀ : chordParameter (0 : ℝ) = chordStart := Subtype.ext (by norm_num [projIcc])
   have hc₁ : chordParameter (1 : ℝ) = chordFinish := Subtype.ext (by norm_num [projIcc])
-  let z₀ : ClosedStripDomain := ⟨(s,0), by simp [closedStrip]⟩
-  let z₁ : ClosedStripDomain := ⟨(s,1), by simp [closedStrip]⟩
+  let z₀ : ClosedStripDomain := ⟨(s,0), by simp [Floer.closedStrip]⟩
+  let z₁ : ClosedStripDomain := ⟨(s,1), by simp [Floer.closedStrip]⟩
   have hv₀ := S.value_ball hb z₀
   have hv₁ := S.value_ball hb z₁
   have he₀ := S.stripMap_eq_tube hb z₀.property

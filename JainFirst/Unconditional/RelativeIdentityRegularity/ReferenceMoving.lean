@@ -129,7 +129,7 @@ literally the relative motion of the original certified tube.  The local
 ball restricts only its domain; `C.S` itself remains unchanged. -/
 theorem certifiedReference_movingReadout_eq_tube
     {neck : ℝ} (hneck : neck ∈ Ioo (T₀ - 1) (T₀ + 1))
-    {z : Point} (hz : z ∈ closedStrip) {x : Fibre}
+    {z : Point} (hz : z ∈ Floer.closedStrip) {x : Fibre}
     (hx : x ∈ ball 0 Q.radius) :
     relativePhysicalReadout W forward T₀
         (certifiedReferenceSourceClock (E := Fibre) (W := Ambient))
@@ -146,7 +146,7 @@ theorem certifiedReference_movingReadout_eq_tube
           (neck, (continuationBoundedLength (|T₀| + 2) z.1, z.2)) =
         sectionGaugeClock forward T₀ neck (stripParameter z.1, chordParameter z.2) := by
     rw [relativeFiniteClock_eq_sectionGaugeClock forward T₀ neck
-      (show (continuationBoundedLength (|T₀| + 2) z.1, z.2) ∈ closedStrip from hz)]
+      (show (continuationBoundedLength (|T₀| + 2) z.1, z.2) ∈ Floer.closedStrip from hz)]
     exact sectionGaugeClock_at_boundedLength forward T₀ hneck z.1 (chordParameter z.2)
   rw [hclock, planarGaugeAmbientMotion_inclusion]
   rfl
@@ -155,7 +155,7 @@ theorem certifiedReference_movingReadout_eq_tube
 restricted reference is a deterministic radius restriction of `C.S`. -/
 theorem certifiedReference_movingReadout_eq_restrictedTube
     {neck : ℝ} (hneck : neck ∈ Ioo (T₀ - 1) (T₀ + 1))
-    {z : Point} (hz : z ∈ closedStrip) {x : Fibre}
+    {z : Point} (hz : z ∈ Floer.closedStrip) {x : Fibre}
     (hx : x ∈ ball 0 Q.restrictedTube.radius) :
     relativePhysicalReadout W forward T₀
         (certifiedReferenceSourceClock (E := Fibre) (W := Ambient))

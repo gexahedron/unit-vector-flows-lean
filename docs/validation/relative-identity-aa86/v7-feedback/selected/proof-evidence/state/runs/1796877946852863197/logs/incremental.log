@@ -1,0 +1,45 @@
+✖ [19283/19283] Building JainFirst.Unconditional.RelativeIdentityRegularity.MovingIdentity (10s)
+trace: .> LEAN_PATH=/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/source/.lake/packages/Cli/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/source/.lake/packages/batteries/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/source/.lake/packages/Qq/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/source/.lake/packages/aesop/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/source/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/source/.lake/packages/importGraph/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/source/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/source/.lake/packages/plausible/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/source/.lake/packages/mathlib/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/source/.lake/packages/TauCeti/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/source/.lake/build/lib/lean /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/identity-cache-aa863/proof-evidence/state/toolchains/46bc52e7df9951794fac271d46a5013a/bin/lean /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/source/JainFirst/Unconditional/RelativeIdentityRegularity/MovingIdentity.lean -o /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/source/.lake/build/lib/lean/JainFirst/Unconditional/RelativeIdentityRegularity/MovingIdentity.olean -i /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/source/.lake/build/lib/lean/JainFirst/Unconditional/RelativeIdentityRegularity/MovingIdentity.ilean -c /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/source/.lake/build/ir/JainFirst/Unconditional/RelativeIdentityRegularity/MovingIdentity.c --setup /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/source/.lake/build/ir/JainFirst/Unconditional/RelativeIdentityRegularity/MovingIdentity.setup.json --json
+error: JainFirst/Unconditional/RelativeIdentityRegularity/MovingIdentity.lean:78:18: Unknown identifier `hReadout`
+error: JainFirst/Unconditional/RelativeIdentityRegularity/MovingIdentity.lean:81:6: Invalid rewrite argument: Expected an equality or iff proof or definition name, but `hFormula` is a proof of
+  z ∈ ?m.528
+error: JainFirst/Unconditional/RelativeIdentityRegularity/MovingIdentity.lean:100:34: Unknown identifier `W`
+error: JainFirst/Unconditional/RelativeIdentityRegularity/MovingIdentity.lean:100:36: Unknown identifier `forward`
+error: JainFirst/Unconditional/RelativeIdentityRegularity/MovingIdentity.lean:100:44: Unknown identifier `Kplus`
+error: JainFirst/Unconditional/RelativeIdentityRegularity/MovingIdentity.lean:100:50: Unknown identifier `Kminus`
+error: JainFirst/Unconditional/RelativeIdentityRegularity/MovingIdentity.lean:113:38: Unknown identifier `W`
+error: JainFirst/Unconditional/RelativeIdentityRegularity/MovingIdentity.lean:113:40: Unknown identifier `forward`
+error: JainFirst/Unconditional/RelativeIdentityRegularity/MovingIdentity.lean:113:48: Unknown identifier `Kplus`
+error: JainFirst/Unconditional/RelativeIdentityRegularity/MovingIdentity.lean:113:54: Unknown identifier `Kminus`
+error: JainFirst/Unconditional/RelativeIdentityRegularity/MovingIdentity.lean:113:61: Unknown identifier `bplus`
+error: JainFirst/Unconditional/RelativeIdentityRegularity/MovingIdentity.lean:113:67: Unknown identifier `bminus`
+error: JainFirst/Unconditional/RelativeIdentityRegularity/MovingIdentity.lean:113:78: Unknown identifier `hReadout`
+error: JainFirst/Unconditional/RelativeIdentityRegularity/MovingIdentity.lean:112:61: unsolved goals
+D : Type
+inst✝ : Fintype D
+form :
+  SmoothTwoForm ((𝓘(ℝ, ℂ).prod ((𝓡 2).prod (𝓡 2))).prod (sphereProductModel D))
+    (CobordismFixedBoundaryAmbient (D → ↑UnitSphere))
+A : StripData form
+δ : ℝ
+planes : Bool → ℝ → Submodule ℝ ((ℂ × R² × R²) × (D → R²))
+S : SpatialStripTube ((𝓘(ℝ, ℂ).prod ((𝓡 2).prod (𝓡 2))).prod (sphereProductModel D)) δ planes
+Ψ : ↥State × ℝ × ↥HilbertParameters × ↥HilbertParameters → ↥(StripLp 4)
+hContinuous : ContinuousOn Ψ (S.region ×ˢ univ)
+f : ↥State → ↥(StripLp 4)
+U : Set ↥State
+hU : IsOpen U
+h0 : 0 ∈ U
+hUS : U ⊆ S.region
+hf : ContinuousOn f U
+hOrdinary :
+  ∀ b ∈ S.core ∩ U,
+    ↑↑(f b) =ᵐ[volume.restrict openStrip] fun z => Real.exp (δ * |z.1|) • (S.frame b z) (stripResidual A (S.map b) z)
+L : ↥State →L[ℝ] ↥(StripLp 4)
+hL : HasFDerivAt f L 0
+hOnto : Surjective ⇑L
+c : ↥HilbertParameters × ↥HilbertParameters
+⊢ Surjective ⇑(fderiv ℝ (fun b => Ψ (b, 0, c)) 0)
+Some required targets logged failures:
+- JainFirst.Unconditional.RelativeIdentityRegularity.MovingIdentity
+error: build failed

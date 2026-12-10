@@ -66,6 +66,8 @@ variable (Ψ : StripW1p δ planes 4 × Parameter →
         (continuationNativeResidual (translatedData Kplus Kminus bplus bminus p.1 p.2)
           ((relativeMovingTube W forward S 0 p.1).map b) z))
 
+include hReadout
+
 /-- The original moving-family readback at neck zero is exactly the
 identity residual in the retained reference frame, at every relative c. -/
 theorem moving_identity_readout (c : HilbertParameters × HilbertParameters)

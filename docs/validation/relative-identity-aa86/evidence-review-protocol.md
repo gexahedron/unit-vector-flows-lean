@@ -18,7 +18,7 @@ The worktree must remain at the exact compiled source commit for this local chec
 
 ## Required source and receipt checks
 
-The manifest must name this one action, fifteen implementation roots, and its one Audit root. The current reviewed inventory has 89 public heads: 72 theorems, 13 definitions, two structures and their two constructors. All 13 definitions must have expanded bodies. The adapter compares every implementation source with both its committed bytes and its published SHA256, independently reads the source-declared names, and compares the audit's required name/module/kind array. The wrapper and verification helpers must also match the compiled commit.
+The manifest must name this one action, fifteen implementation roots, and its one Audit root. The current reviewed inventory has 81 public heads: 66 theorems, 11 definitions, two structures and their two constructors. All 11 definitions must have expanded bodies. The adapter compares every implementation source with both its committed bytes and its published SHA256, independently reads the source-declared names, and compares the audit's required name/module/kind array. The wrapper and verification helpers must also match the compiled commit.
 
 A successful common run must have `summary.status = strict-roots-passed-review-required`, exit code zero, a matching source-bound plan, and a passed/stable fresh receipt for all sixteen requested roots. Each receipt must retain the exact warning-as-error, single-thread compiler invocation, original compiler hash, source hash, log hash, import fingerprints, and all six fresh compiler output facets.
 
@@ -28,8 +28,8 @@ A successful common run must have `summary.status = strict-roots-passed-review-r
 
 The actual Audit log must contain exactly:
 
-- 89 distinct `RELATIVE_IDENTITY_PUBLIC` rows, with exact reviewed names, owners and declaration kinds;
-- 13 distinct `RELATIVE_IDENTITY_CONTRACT` rows, each with a complete expanded body;
+- 81 distinct `RELATIVE_IDENTITY_PUBLIC` rows, with exact reviewed names, owners and declaration kinds;
+- 11 distinct `RELATIVE_IDENTITY_CONTRACT` rows, each with a complete expanded body;
 - fifteen `RELATIVE_IDENTITY_ORIGIN` rows;
 - one completed `RELATIVE_IDENTITY_TOTAL` row;
 - a unique `RELATIVE_IDENTITY_AXIOMS` row for every enumerated actual-origin declaration, including private and generated declarations.

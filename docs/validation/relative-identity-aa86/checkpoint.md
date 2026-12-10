@@ -5,6 +5,32 @@ Base source: `30dfdad5fc88cc08436c3f1e4a98f24134aad287`.
 Branch: `codex/identity-face-regularity-20261210-aa86`.
 
 
+## Current v7 diagnostic repair checkpoint
+
+Run [48471044711](https://github.com/gexahedron/unit-vector-flows-lean/actions/runs/48471044711)
+completed against source 926aef7. All 44 bounded dependency warmups passed.
+Five owned roots passed incrementally, five failed and five were blocked.
+The complete fresh sixteen-root run and Audit did not run. The action remains
+Open; no mathematical or compiler acceptance is claimed for this checkpoint.
+
+The authenticated diagnostics and independent review are in v7-feedback/ and
+v7-independent-evidence-review.md. Nine implementation files receive the exact
+independently reviewed repairs described in v7-diagnostic-repairs.md and JSON.
+The active route retains the physical-residual comparison and retires eight
+unused realized-chart/stage wrappers, whose two original source files are
+archived byte for byte. The revised scope is fifteen implementation origins,
+81 public heads and eleven expanded definitions, plus Audit as the sixteenth
+fresh root. No resource limit is raised by these repairs.
+
+The Audit engine, all remaining receipt and axiom checks, and shared build
+controllers are unchanged. The repair source requires its own complete fresh
+compiler/audit run and independent contract/evidence review. Current main and
+its original prerequisite statuses must be rechecked before any blueprint
+publication. The text below records the earlier implementation reasoning and
+historical diagnostic checkpoints at their original source pins; its older
+validation and chart-attachment limitations are superseded by this paragraph
+and the current local-selection section immediately below.
+
 ## Current local selection integration
 
 The reviewed identity-chart adoption is now applied in source on top of the
@@ -26,7 +52,7 @@ including stationary solutions and the empty proper stage.
 
 The active route now reuses the accepted moving-section coefficient producer.
 Its exact import closure retains 15 implementation origins plus Audit, with
-89 public heads and 13 expanded definition bodies. Nine earlier draft modules
+81 public heads and 11 expanded definition bodies. Nine earlier draft modules
 for the parallel coefficient construction and superseded retained wrappers are
 preserved byte-identically under docs/research/relative-identity-aa86/uncompiled/.
 They are outside the actual selected-packet route and its active build scope.
@@ -86,8 +112,8 @@ the SAME certified spatial tube used by cylindrical regularity.
 1. Identify `ofStripData A` with the original ordinary equation off shell, retaining
    the full Hamiltonian, selected complex structure, complete maps, both chords,
    density and finite-energy condition.
-2. Derive a realized ordinary chart and a physical residual readback from the
-   original certified cylindrical section, preserving its section function,
+2. Derive the physical residual readback from the original certified cylindrical
+   section, preserving its section function,
    linearization, tube, weight, frame and completion.
 3. Use equality of physical residuals on the dense smooth core and continuity to
    identify the identity section near zero with that literal certified section.

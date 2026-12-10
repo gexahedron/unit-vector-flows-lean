@@ -400,9 +400,13 @@ variable {δ : ℝ} (S : RetainedSelectionWindows hQ W p δ)
   (hStage : SelectedStageParameterRegular hQ W S s b)
   (hIncoming : forward = false → edge ∉ s) (hδ : 0 ≤ δ)
   (outgoing : EdgeMemberSpectralRateWeight hQ W s
-    (contDiff_cylindricalTestProfile (WB).H ((WB).C + 1)) δ)
+    (contDiff_cylindricalTestProfile
+      (NativeCylindricalAdmissible.bufferedWindow W).H
+      ((NativeCylindricalAdmissible.bufferedWindow W).C + 1)) δ)
   (incoming : EdgeMemberSpectralRateWeight hQ W s
-    (contDiff_cylindricalTestProfile (WB).H (-(WB).C - 2)) δ)
+    (contDiff_cylindricalTestProfile
+      (NativeCylindricalAdmissible.bufferedWindow W).H
+      (-(NativeCylindricalAdmissible.bufferedWindow W).C - 2)) δ)
 
 /-- Concrete retained selection. Consumers must use this selected packet
 rather than invoke the independent existential producer again. -/

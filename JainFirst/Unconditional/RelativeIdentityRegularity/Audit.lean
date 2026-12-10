@@ -65,15 +65,7 @@ run_cmd do
     (`JainFirst.Unconditional.RelativeIdentityRegularity.identitySlice_fderiv_eq_certifiedLinearization_on_shrink, `JainFirst.Unconditional.RelativeIdentityRegularity.CertifiedIdentity, "theorem"),
     (`JainFirst.Unconditional.RelativeIdentityRegularity.CertifiedIdentitySliceRegular, `JainFirst.Unconditional.RelativeIdentityRegularity.CertifiedIdentity, "definition"),
     (`JainFirst.Unconditional.RelativeIdentityRegularity.certifiedIdentitySliceRegular_of_surjective, `JainFirst.Unconditional.RelativeIdentityRegularity.CertifiedIdentity, "theorem"),
-    (`JainFirst.Unconditional.RelativeIdentityRegularity.LevelIdentitySliceRegular, `JainFirst.Unconditional.RelativeIdentityRegularity.CertifiedIdentity, "definition"),
-    (`JainFirst.Unconditional.RelativeIdentityRegularity.levelIdentitySliceRegular_of_levelRegular, `JainFirst.Unconditional.RelativeIdentityRegularity.CertifiedIdentity, "theorem"),
     (`JainFirst.Unconditional.RelativeIdentityRegularity.certifiedSection_residual_on_valueBall, `JainFirst.Unconditional.RelativeIdentityRegularity.CertifiedTransfer, "theorem"),
-    (`JainFirst.Unconditional.RelativeIdentityRegularity.realizedRestriction_of_certifiedSection, `JainFirst.Unconditional.RelativeIdentityRegularity.CertifiedTransfer, "theorem"),
-    (`JainFirst.Unconditional.RelativeIdentityRegularity.actualStripStateRegular_of_certifiedSection, `JainFirst.Unconditional.RelativeIdentityRegularity.CertifiedTransfer, "theorem"),
-    (`JainFirst.Unconditional.RelativeIdentityRegularity.LevelRegularInOriginalChart, `JainFirst.Unconditional.RelativeIdentityRegularity.CertifiedTransfer, "definition"),
-    (`JainFirst.Unconditional.RelativeIdentityRegularity.levelRegularInOriginalChart_of_levelRegular, `JainFirst.Unconditional.RelativeIdentityRegularity.CertifiedTransfer, "theorem"),
-    (`JainFirst.Unconditional.RelativeIdentityRegularity.allStripsRegular_in_originalCharts, `JainFirst.Unconditional.RelativeIdentityRegularity.CertifiedTransfer, "theorem"),
-    (`JainFirst.Unconditional.RelativeIdentityRegularity.actualStripStateRegular_of_levelRegular, `JainFirst.Unconditional.RelativeIdentityRegularity.CertifiedTransfer, "theorem"),
     (`JainFirst.Unconditional.RelativeIdentityRegularity.identity_timeDerivative, `JainFirst.Unconditional.RelativeIdentityRegularity.IdentityNative, "theorem"),
     (`JainFirst.Unconditional.RelativeIdentityRegularity.identity_density, `JainFirst.Unconditional.RelativeIdentityRegularity.IdentityNative, "theorem"),
     (`JainFirst.Unconditional.RelativeIdentityRegularity.identity_complexStructure, `JainFirst.Unconditional.RelativeIdentityRegularity.IdentityNative, "theorem"),
@@ -149,12 +141,10 @@ run_cmd do
     (`JainFirst.Pairwise.NativeRelativeContinuationMoving.Reference.retainedMovingSection_at_regularMember, `JainFirst.Pairwise.NativeRelativeContinuationSectionMovingSelectedAttachment, "definition"),
     (`JainFirst.Pairwise.NativeRelativeContinuationMoving.Reference.retainedMovingSection_at_regularMember_native, `JainFirst.Pairwise.NativeRelativeContinuationSectionMovingSelectedAttachment, "theorem"),
     (`JainFirst.Pairwise.NativeRelativeContinuationMoving.Reference.retainedMovingSection_at_regularMember_identity_regular, `JainFirst.Pairwise.NativeRelativeContinuationSectionMovingSelectedAttachment, "theorem")]
-  unless owners.size == 15 && required.size == 89 do
-    throwError "Relative identity implementation/public-head inventory changed (expected 15 origins and 89 public heads)"
+  unless owners.size == 15 && required.size == 81 do
+    throwError "Relative identity implementation/public-head inventory changed (expected 15 origins and 81 public heads)"
   let contractDefinitions : Array Name := #[
     `JainFirst.Unconditional.RelativeIdentityRegularity.CertifiedIdentitySliceRegular,
-    `JainFirst.Unconditional.RelativeIdentityRegularity.LevelIdentitySliceRegular,
-    `JainFirst.Unconditional.RelativeIdentityRegularity.LevelRegularInOriginalChart,
     `JainFirst.Unconditional.RelativeIdentityRegularity.identityToStrip,
     `JainFirst.Unconditional.RelativeIdentityRegularity.CertifiedReferenceReadout.restrictedTube,
     `JainFirst.Unconditional.RelativeIdentityRegularity.certifiedReferenceFiniteReadout,
@@ -165,8 +155,8 @@ run_cmd do
     `JainFirst.Unconditional.RelativeIdentityRegularity.Adoption.select_retainedStageSection,
     `JainFirst.Pairwise.NativeRelativeContinuationMoving.Reference.RetainedMovingNativeSectionAt,
     `JainFirst.Pairwise.NativeRelativeContinuationMoving.Reference.retainedMovingSection_at_regularMember]
-  unless contractDefinitions.size == 13 do
-    throwError "Relative identity expanded-definition inventory changed (expected 13 definitions)"
+  unless contractDefinitions.size == 11 do
+    throwError "Relative identity expanded-definition inventory changed (expected 11 definitions)"
   for contractName in contractDefinitions do
     unless required.any (fun row ↦ row.1 == contractName && row.2.2 == "definition") do
       throwError m!"Relative identity contract definition is absent from required inventory: {contractName}"

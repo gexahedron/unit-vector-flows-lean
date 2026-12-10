@@ -100,6 +100,8 @@ variable {R : ℝ} {hR : 0 < R} (W : NativeCylindricalTestWindow hR) (forward : 
           (translatedData Kplus Kminus bplus bminus p.1 p.2)
           ((relativeMovingTube W forward Q.restrictedTube 0 p.1).map b) z))
 
+include hContinuous hReadout
+
 /-- The state derivative of the actual completed moving family at neck
 zero is exactly the original cylindrical operator, for every retained
 relative Hilbert parameter and either boundary direction. -/

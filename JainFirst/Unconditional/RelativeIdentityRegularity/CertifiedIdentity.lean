@@ -14,9 +14,11 @@ value ball, uses the physical residual of the certified ordinary section,
 and extends equality from the dense smooth core.  The target needs no
 Fredholm, differentiability, index or surjectivity premise.
 
-The final consumers retain the original weight certificate and the same
-selected cylindrical datum, sections and packet tuple.  Actual attachment of
-the moving joint section's off-shell readout is supplied separately.
+These comparisons retain the original certified section and weighted state
+coordinates.  The concrete moving-section and selected-packet consumers
+supply the actual readout and use the original cylindrical surjectivity.
+The unused stage-wrapper variants are preserved with their original source
+under `docs/research/relative-identity-aa86/uncompiled/realized-wrappers-926a/`.
 -/
 
 @[expose] public noncomputable section
@@ -169,91 +171,5 @@ theorem certifiedIdentitySliceRegular_of_surjective
   exact ⟨hDerivative,hDerivative.symm ▸ hOnto⟩
 
 end CertifiedSection
-
-section CrossBlock
-
-variable (D : Type) [Fintype D]
-local notation "Target" => CobordismFixedBoundaryAmbient (D → UnitSphere)
-local notation "Model" => (ModelWithCorners.prod
-  (ModelWithCorners.prod 𝓘(ℝ, ℂ) (ModelWithCorners.prod (𝓡 2) (𝓡 2)))
-    (sphereProductModel D))
-local notation "form" => JainFirst.Pairwise.GraphTrace.nativeLiftedCollarForm.prod (sphereProductForm D)
-
-variable {B₀ B₁ H₀ H₁ N₀ N₁ : Type}
-  [NormedAddCommGroup B₀] [NormedSpace ℝ B₀] [FiniteDimensional ℝ B₀]
-  [NormedAddCommGroup B₁] [NormedSpace ℝ B₁] [FiniteDimensional ℝ B₁]
-  [TopologicalSpace H₀] {I₀ : ModelWithCorners ℝ B₀ H₀} [I₀.Boundaryless]
-  [TopologicalSpace H₁] {I₁ : ModelWithCorners ℝ B₁ H₁} [I₁.Boundaryless]
-  [TopologicalSpace N₀] [ChartedSpace H₀ N₀] [IsManifold I₀ ∞ N₀]
-  [TopologicalSpace N₁] [ChartedSpace H₁ N₁] [IsManifold I₁ ∞ N₁]
-  (j₀ : SmoothEmbedding I₀
-    (ModelWithCorners.prod
-      (ModelWithCorners.prod 𝓘(ℝ, ℂ) (ModelWithCorners.prod (𝓡 2) (𝓡 2)))
-        (sphereProductModel D)) ∞ N₀
-    (CobordismFixedBoundaryAmbient (D → UnitSphere)))
-  (j₁ : SmoothEmbedding I₁
-    (ModelWithCorners.prod
-      (ModelWithCorners.prod 𝓘(ℝ, ℂ) (ModelWithCorners.prod (𝓡 2) (𝓡 2)))
-        (sphereProductModel D)) ∞ N₁
-    (CobordismFixedBoundaryAmbient (D → UnitSphere)))
-  {L₀ L₁ : Set (CobordismFixedBoundaryAmbient (D → UnitSphere))}
-  (hRange₀ : range j₀ = L₀) (hRange₁ : range j₁ = L₁)
-  {A : StripData
-    (JainFirst.Pairwise.GraphTrace.nativeLiftedCollarForm.prod (sphereProductForm D))}
-  {r η : ℝ}
-  (selection : MixedStageCobordismRelativeUniformFamilySelection D j₀ j₁ hRange₀ hRange₁ A r η)
-
-/-- The original certified witness, weight certificate and onto derivative,
-with the identity-slice transfer for precisely that same witness. -/
-def LevelIdentitySliceRegular (δ : ℝ)
-    {input output : HamiltonianChord A L₀ L₁} (u : Strip A input output) : Prop :=
-  ∃ C : CobordismFixedBoundarySpatialSectionData A
-      (CrossBlock.family D j₀ j₁ hRange₀ hRange₁ selection u).tube δ
-      (cobordismFixedBoundaryTracePlanes j₀ j₁ u.map
-        (CrossBlock.family D j₀ j₁ hRange₀ hRange₁ selection u).frame.frame
-        (CrossBlock.lower_mem_range D j₀ hRange₀ u)
-        (CrossBlock.upper_mem_range D j₁ hRange₁ u)),
-    MixedStageCobordismRelativeUniformWeightCertificate D j₀ j₁ u
-      (CrossBlock.family D j₀ j₁ hRange₀ hRange₁ selection u).frame
-      (CrossBlock.lower_mem_range D j₀ hRange₀ u)
-      (CrossBlock.upper_mem_range D j₁ hRange₁ u)
-      (CrossBlock.family D j₀ j₁ hRange₀ hRange₁ selection u).reference C ∧
-    Surjective C.linearization ∧
-    (∃ ρ > (0 : ℝ), ρ ≤ C.S.radius ∧
-      ρ ≤ (CrossBlock.family D j₀ j₁ hRange₀ hRange₁ selection u).tube.radius ∧
-      let chart := (C.S.spatialSectionChart C.background C.U C.U_open
-        C.principal C.zerothResidual C.principal_smooth C.zerothResidual_smooth A input output
-          ).withRelativeSection input output (C.S.fullBoundedValue ⁻¹' ball 0 ρ) C.sectionMap
-      chart.SectionRealized A input output
-          (cobordismFixedBoundary_embeddingBrane j₀)
-          (cobordismFixedBoundary_embeddingBrane j₁) ∧
-        0 ∈ chart.core ∧ chart.map 0 = u.map ∧ chart.sectionMap 0 = 0 ∧
-        fderiv ℝ chart.sectionMap 0 = C.linearization) ∧
-    CertifiedIdentitySliceRegular u
-      (CrossBlock.family D j₀ j₁ hRange₀ hRange₁ selection u).tube
-      (CrossBlock.lower_mem_range D j₀ hRange₀ u)
-      (CrossBlock.upper_mem_range D j₁ hRange₁ u) C
-
-/-- All-strip cylindrical regularity applies to every actual identity
-slice on the same supplied certified tube. -/
-theorem levelIdentitySliceRegular_of_levelRegular
-    (hZero : ∀ t x, A.hamiltonian (t,x) = 0) {δ : ℝ} (hδ : 0 < δ)
-    {input output : HamiltonianChord A L₀ L₁} (u : Strip A input output)
-    (hReg : CrossBlock.LevelRegular D j₀ j₁ hRange₀ hRange₁ selection δ u) :
-    LevelIdentitySliceRegular D j₀ j₁ hRange₀ hRange₁ selection δ u := by
-  obtain ⟨C,hCertificate,hOnto⟩ := hReg
-  exact ⟨C,hCertificate,hOnto,
-    realizedRestriction_of_certifiedSection u
-      (CrossBlock.family D j₀ j₁ hRange₀ hRange₁ selection u).tube
-      (CrossBlock.lower_mem_range D j₀ hRange₀ u)
-      (CrossBlock.upper_mem_range D j₁ hRange₁ u)
-      hRange₀ hRange₁ (norm_mfderiv_cobordismFixedBoundary_fullAmbientInclusion D)
-      hδ hZero C,
-    certifiedIdentitySliceRegular_of_surjective u
-      (CrossBlock.family D j₀ j₁ hRange₀ hRange₁ selection u).tube
-      (CrossBlock.lower_mem_range D j₀ hRange₀ u)
-      (CrossBlock.upper_mem_range D j₁ hRange₁ u) hZero C hOnto⟩
-
-end CrossBlock
 
 end JainFirst.Unconditional.RelativeIdentityRegularity

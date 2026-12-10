@@ -188,9 +188,13 @@ variable {δ : ℝ} (S : RetainedSelectionWindows hQ W p δ)
   (hStage : SelectedStageParameterRegular hQ W S s b)
   (hIncoming : forward = false → edge ∉ s) (hδ : 0 ≤ δ)
   (outgoing : EdgeMemberSpectralRateWeight hQ W s
-    (contDiff_cylindricalTestProfile (WB).H ((WB).C + 1)) δ)
+    (contDiff_cylindricalTestProfile
+      (NativeCylindricalAdmissible.bufferedWindow W).H
+      ((NativeCylindricalAdmissible.bufferedWindow W).C + 1)) δ)
   (incoming : EdgeMemberSpectralRateWeight hQ W s
-    (contDiff_cylindricalTestProfile (WB).H (-(WB).C - 2)) δ)
+    (contDiff_cylindricalTestProfile
+      (NativeCylindricalAdmissible.bufferedWindow W).H
+      (-(NativeCylindricalAdmissible.bufferedWindow W).C - 2)) δ)
 
 /-- The actual local section choice on an already retained regular cylindrical
 member. At zero neck this calls the prescribed-reference producer on the
@@ -202,6 +206,7 @@ def retainedMovingSection_at_regularMember :
   select_retainedStageSection hQ W s p b Kplus Kminus
     bplus bminus p₀ u S hStage hIncoming hδ outgoing incoming
 
+include S hStage hIncoming hδ outgoing incoming in
 /-- The original section predicate is witnessed by the literal reference,
 section and operators of this selected regular-member packet. -/
 theorem retainedMovingSection_at_regularMember_native :
