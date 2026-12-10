@@ -1,0 +1,76 @@
+{
+  "classification": "Terminal planner failure before archive admission or contribution compilation; no proof acceptance",
+  "repository": "gexahedron/unit-vector-flows-lean",
+  "run_id": 48624863340,
+  "run_attempt": 1,
+  "job_id": 149432717793,
+  "event": "push",
+  "orchestration_commit": "a892840c06aa94b45195463b03d663a4641fc499",
+  "branch": "validation/continuation-ordinary-comparison-6e96",
+  "consumer_source": "57b8b77c4ef45a41c9b9940d1ea61232f92e506a",
+  "consumer_parent": "0e2d5a7acaa1681f7e9e7fce921d92664c780691",
+  "consumer_tree": "e3a3ac8501d8076b1f62c0cf3d6112a8b85d7699",
+  "workflow": {
+    "path": ".github/workflows/ordinary-comparison-reviewed-cache-6e96.yml",
+    "sha256": "6440893b11c5d4a1384fbe2f133b870c0304fcebbe1455bccad91863de99b298",
+    "git_blob": "2586b5db98940ef732da5b8e0509cf1fde8ba50b"
+  },
+  "manifest": {
+    "path": "ci/lean/contributions/continuation-ordinary-comparison-20261210-6e96.json",
+    "sha256": "f863b8ddf6a42f6a000e9920470eb709983f27eb92a427c5f60cbcced96d18df",
+    "git_blob": "858c4a31afcd33bb09a6d5fb42b8bdc6801f9aa5",
+    "name": "continuation-ordinary-comparison-20261210-6e96",
+    "roots": [
+      "JainFirst.Unconditional.ContinuationPreglueResidual.AmbientOrdinaryGrowingOverlap",
+      "JainFirst.Unconditional.ContinuationPreglueResidual.AmbientOrdinaryHalfStrip",
+      "JainFirst.Pairwise.NativeContinuationPreglueOrdinaryRecoveryTrace",
+      "JainFirst.Pairwise.NativeContinuationPreglueOrdinaryHalfStripTrace",
+      "JainFirst.Unconditional.ContinuationBreakingSlicedInverse.ExactCentralCutoffs"
+    ],
+    "audits": [
+      "JainFirst.Unconditional.ContinuationBreakingSlicedInverse.OrdinaryComparisonAudit"
+    ],
+    "actual_actions_array": [
+      "continuation-maps--breaking-sliced-inverse"
+    ],
+    "required_singular_action_absent": true
+  },
+  "controller": {
+    "path": "tools/lean/ci.py",
+    "sha256": "8acf5bb0d143e712ac10061b4020c562c4ace0e749f4c41df753af29580335be",
+    "git_blob": "e54aab6a61d786c96d0ea94301f92240e4296ae5",
+    "schema_lines_99_104": [
+      "        spec = json.loads(Path(contribution).read_text())",
+      "        action, audits = spec[\"action\"], spec[\"audits\"]",
+      "        if not isinstance(action, str) or not action.strip():",
+      "            raise ValueError(\"A contribution must name one action\")",
+      "        if not isinstance(spec[\"roots\"], list) or not isinstance(audits, list) or not audits:",
+      "            raise ValueError(\"A contribution needs roots and explicit exhaustive-audit modules\")"
+    ]
+  },
+  "original_diagnostic": "2026-12-10T19:11:00.3530290Z lean-ci: 'action'",
+  "plan_step": {
+    "name": "Plan this contribution",
+    "status": "completed",
+    "conclusion": "failure",
+    "number": 8,
+    "started_at": "2026-12-10T19:10:59Z",
+    "completed_at": "2026-12-10T19:11:00Z"
+  },
+  "job_log": {
+    "bytes": 39332,
+    "sha256": "70f097330f70651d3e1ae76c102f99ca1b956d3fbec4d2e6d6b7271e7f4a9d2a"
+  },
+  "verified_observations": {
+    "pre_plan_steps_1_to_7": "success",
+    "planner_step_8": "failure",
+    "steps_9_to_19": "skipped",
+    "artifacts_total_count": 0,
+    "contribution_build_executed": false,
+    "scoped_fresh_replay_executed": false,
+    "audit_executed": false,
+    "portable_checkpoint_published": false
+  },
+  "diagnosis": "The unchanged planner reads spec[\"action\"]. The original manifest instead contains only an actions array. The observed KeyError precedes producer authentication, checkpoint restore and all contribution build/fresh/audit gates.",
+  "scope": "Infrastructure self-tests ran. Their temporary fixture archives are not checkpoint evidence for this contribution. No Lean theorem diagnosis or acceptance follows from this run. The original manifest and all proof/controller bytes are preserved unchanged here."
+}
