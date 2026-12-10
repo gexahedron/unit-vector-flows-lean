@@ -1,0 +1,45 @@
+{
+  "schema": "composition-preglue-standby-stderr-audit-candidate/v1",
+  "status": "standby-only-not-applied-not-compiled",
+  "baseline": {
+    "bytes": 21262,
+    "sha256": "1aa22bdf980085839380c76bf05920946f9156b88d20f5734826e816459f3cde",
+    "gitBlob": "76c49c2d79b84642b062d91344f6bba11ace2f81"
+  },
+  "candidate": {
+    "bytes": 21604,
+    "sha256": "e1ec7f478a3c48381c5cc5e40bd6f6e28403f79d9882e599f70d6f6a34447295",
+    "gitBlob": "0ec93e039239292700701f9bdd02dc33a5d31d88"
+  },
+  "sourceAssessmentBlob": "63388e0844eb38ea3fd0b7ed815608d6c569ce43",
+  "changes": [
+    "One standalone Audit-local set_option stderrAsMessages false before run_cmd, visible to both command capture scopes.",
+    "One typed local String-to-IO-Unit emitter using IO.getStderr, FS.Stream.putStrLn and explicit FS.Stream.flush.",
+    "Exactly six logInfo m! delivery sites replaced by liftIO of the same serialized tag/JSON string."
+  ],
+  "sourcePreservation": {
+    "reverseOnlyTransportEditsRestoresExactBaseline": true,
+    "emissionSites": 6,
+    "allInventoriesGuardsJsonFieldsAndMathematicalOptionsByteIdentical": true,
+    "warningsAsErrorsUnchanged": true,
+    "completePrettyAndRawTypeBodyFieldsPreserved": true,
+    "recursiveStd3AndActualOriginCoveragePreserved": true
+  },
+  "apiSources": {
+    "command": {
+      "repository": "leanprover/lean4",
+      "blob": "b9e0e1752b68961d03e2c12ce95d4640bcf797e3",
+      "signature": "Lean.Elab.Command.liftIO : IO α → CommandElabM α; MonadLiftT IO instance"
+    },
+    "io": {
+      "repository": "leanprover/lean4",
+      "blob": "0ba291b145184c80beb3e20d1a5548dc134d175f",
+      "signatures": [
+        "IO.getStderr : BaseIO IO.FS.Stream",
+        "IO.FS.Stream.putStrLn : IO.FS.Stream → String → IO Unit",
+        "IO.FS.Stream.flush : IO Unit"
+      ]
+    }
+  },
+  "acceptanceBoundary": "No compilation, runtime-output equivalence, memory improvement or shutdown-cause conclusion is claimed. Current attempt 2 stays unchanged. Adoption requires root decision, exact source review, complete final origin/global totals and successful standard compiler/fresh/Audit evidence; partial streamed rows are never acceptance."
+}

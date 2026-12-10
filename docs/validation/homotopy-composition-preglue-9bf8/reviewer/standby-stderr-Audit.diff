@@ -1,0 +1,68 @@
+--- a/JainFirst/Unconditional/HomotopyCompositionPreglue/Audit.lean
++++ b/JainFirst/Unconditional/HomotopyCompositionPreglue/Audit.lean
+@@ -37,7 +37,14 @@
+   | .group f behavior => .group (compositionPreglueAuditEraseIndent f) behavior
+   | .tag n f => .tag n (compositionPreglueAuditEraseIndent f)
+ 
++-- Audit-local diagnostic transport: keep stderr outside both command capture scopes.
++set_option stderrAsMessages false
++
+ run_cmd do
++  let emitAuditRow (message : String) : IO Unit := do
++    let stderr ← IO.getStderr
++    stderr.putStrLn message
++    stderr.flush
+   let env ← getEnv
+   let fullEnv := env.setExporting false
+   let publicEnv := env.setExporting true
+@@ -164,7 +171,7 @@
+         ("type_fingerprint", toJson ((hash info.type).toNat)),
+         ("type", toJson renderedType),
+         ("raw_type", toJson ((compositionPreglueAuditEraseIndent (repr info.type)).pretty))]
+-      logInfo m!"HOMOTOPY_COMPOSITION_PREGLUE_PUBLIC {row.compress}"
++      liftIO <| emitAuditRow s!"HOMOTOPY_COMPOSITION_PREGLUE_PUBLIC {row.compress}"
+       if contractDefinitions.contains name then
+         let .defnInfo declaration := info
+           | throwError m!"Homotopy composition-preglue contract head is not a definition: {name}"
+@@ -187,7 +194,7 @@
+           ("body_fingerprint", toJson ((hash declaration.value).toNat)),
+           ("body", toJson renderedBody),
+           ("raw_body", toJson ((compositionPreglueAuditEraseIndent (repr declaration.value)).pretty))]
+-        logInfo m!"HOMOTOPY_COMPOSITION_PREGLUE_CONTRACT {contractRow.compress}"
++        liftIO <| emitAuditRow s!"HOMOTOPY_COMPOSITION_PREGLUE_CONTRACT {contractRow.compress}"
+   let allowed : Array Name := #[`propext, `Classical.choice, `Quot.sound]
+   -- Group once by the compiler's recorded origin. Namespace matching would
+   -- omit private and generated declarations and is deliberately not used.
+@@ -260,7 +267,7 @@
+             ("body_fingerprint", toJson ((hash declaration.value).toNat)),
+             ("body", toJson renderedBody),
+             ("raw_body", toJson ((compositionPreglueAuditEraseIndent (repr declaration.value)).pretty))]
+-          logInfo m!"HOMOTOPY_COMPOSITION_PREGLUE_CONTRACT {bodyRow.compress}"
++          liftIO <| emitAuditRow s!"HOMOTOPY_COMPOSITION_PREGLUE_CONTRACT {bodyRow.compress}"
+         | _ => pure ()
+       let row := Json.mkObj [
+         ("name", toJson name.toString),
+@@ -275,7 +282,7 @@
+         ("type", toJson renderedActualType),
+         ("raw_type", toJson ((compositionPreglueAuditEraseIndent (repr info.type)).pretty)),
+         ("axioms", toJson ((axioms.qsort Name.quickLt).map Name.toString))]
+-      logInfo m!"HOMOTOPY_COMPOSITION_PREGLUE_AXIOMS {row.compress}"
++      liftIO <| emitAuditRow s!"HOMOTOPY_COMPOSITION_PREGLUE_AXIOMS {row.compress}"
+     let moduleRequired := required.filter (fun row ↦ row.2.1 == owner)
+     let summary := Json.mkObj [
+       ("module", toJson owner.toString),
+@@ -289,7 +296,7 @@
+       ("required_constructors", toJson ((moduleRequired.filter (fun row ↦ row.2.2 == "constructor")).size)),
+       ("contract_definitions", toJson ((contractDefinitions.filter (fun n ↦ moduleRequired.any (fun row ↦ row.1 == n))).size)),
+       ("distinct_axioms", toJson ((moduleAxioms.qsort Name.quickLt).map Name.toString))]
+-    logInfo m!"HOMOTOPY_COMPOSITION_PREGLUE_ORIGIN {summary.compress}"
++    liftIO <| emitAuditRow s!"HOMOTOPY_COMPOSITION_PREGLUE_ORIGIN {summary.compress}"
+   let summary := Json.mkObj [
+     ("modules", toJson owners.size),
+     ("declarations", toJson allNames.size),
+@@ -303,4 +310,4 @@
+     ("contract_definitions", toJson contractDefinitions.size),
+     ("allowed_axioms", toJson (allowed.map Name.toString)),
+     ("distinct_axioms", toJson ((observedAxioms.qsort Name.quickLt).map Name.toString))]
+-  logInfo m!"HOMOTOPY_COMPOSITION_PREGLUE_TOTAL {summary.compress}"
++  liftIO <| emitAuditRow s!"HOMOTOPY_COMPOSITION_PREGLUE_TOTAL {summary.compress}"

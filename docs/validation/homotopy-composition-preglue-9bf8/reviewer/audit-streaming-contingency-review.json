@@ -1,0 +1,44 @@
+{
+  "schema": "composition-preglue-audit-streaming-contingency-source-assessment/v1",
+  "scope": "Read-only exact-version API assessment; no source edit, compilation, current-retry change or shutdown-cause conclusion",
+  "audit_blob": "76c49c2d79b84642b062d91344f6bba11ace2f81",
+  "lean_version": "4.36.0",
+  "primary_sources": {
+    "command": {
+      "path": "src/Lean/Elab/Command.lean",
+      "blob": "b9e0e1752b68961d03e2c12ce95d4640bcf797e3"
+    },
+    "builtin_eval": {
+      "path": "src/Lean/Elab/BuiltinEvalCommand.lean",
+      "blob": "2ec9947250df88e78330210acb37f9e960cb8d45"
+    },
+    "language_driver": {
+      "path": "src/Lean/Language/Lean.lean",
+      "blob": "85743c0766d90a69b2c25310648091dd600c997f"
+    },
+    "io": {
+      "path": "src/Init/System/IO.lean",
+      "blob": "0ba291b145184c80beb3e20d1a5548dc134d175f"
+    },
+    "core": {
+      "path": "src/Lean/CoreM.lean",
+      "blob": "bd521cb0b878d111a0a7c5c29d0a01fdc3772aea"
+    }
+  },
+  "findings": [
+    "CommandElabM.logMessage stores messages in Command.State.messages, so current logInfo rows are retained through the command.",
+    "run_cmd calls elabEvalCore, which wraps evaluation in IO.FS.withIsolatedStreams and reports the captured output afterward.",
+    "The outer Lean language command driver separately uses withIsolatedStreams. Plain IO.println inside the same run_cmd therefore still buffers stdout.",
+    "withIsolatedStreams accumulates a Stream.Buffer; stderrAsMessages defaults to true, so a plain change to IO.eprintln also remains captured.",
+    "A narrow possible real streaming variant is an Audit-only preceding setting of the diagnostic stderr capture option to false, followed by identical per-row JSON through the stderr stream with explicit flush. Both outer and inner capture scopes must see false before run_cmd starts.",
+    "The unchanged ci.py uses stderr=STDOUT and writes/flushes each received line. Lake's own module-output handling may still delay visible incremental-job output; this assessment does not promise immediate external rows or prove a memory bound."
+  ],
+  "preservation_requirements": [
+    "Keep all existing required-head, declaration-kind, exportedness, closed-type/body, exhaustive compiler-origin, unsafe/partial/new-axiom and recursive Std3 guards unchanged.",
+    "Keep all complete readable/raw public and actual-origin type/body fields, counts and fingerprints unchanged; alter only delivery of the serialized rows.",
+    "Do not suppress warnings, errors or mathematical obligations. The proposed capture option affects diagnostic transport only.",
+    "Require complete final origin/global totals and a successful standard compiler/fresh receipt; partial streamed rows are never acceptance.",
+    "Any contingency change needs an exact source review and fresh standard/Audit execution. The current attempt2 remains unchanged."
+  ],
+  "conclusion": "Simple stdout substitution is not sufficient. A carefully scoped stderr-capture/flush change could preserve audit semantics while avoiding per-command diagnostic-message retention, but it is a contingency requiring concrete implementation review and execution, not a diagnosis of the prior shutdown."
+}
