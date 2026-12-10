@@ -1,0 +1,76 @@
+{
+  "verdict": "ESTABLISHED_T2_FOR_ORIGINAL_HAUSDORFF_LOCALLY_REAL_CONTRACT",
+  "baseline": "61607d9d81dc6be81a988d753e797a2e6d5eaa59",
+  "original_node": {
+    "id": "generic-topology--compact-path-arcs",
+    "title": "Extract endpoint arcs from compact paths",
+    "statement": "For Hausdorff Y locally homeomorphic to open real subsets, any continuous h:[a,b]->Y with a<b and distinct endpoint values has a continuous injective alpha:[0,1]->Y joining those endpoint values whose image is contained in h([a,b]).",
+    "status": "open",
+    "needs": [],
+    "files": [
+      "JainFirst/Unconditional/Gluing/CollarGluing.lean"
+    ],
+    "assumptions": "Only contained arc image, not equality with the full old image. Coincident endpoints are a degenerate point case. No classification of one-manifolds is assumed.",
+    "evidence": "Open independent theorem: local IVT, last intersections of compact arcs, simple concatenation and interval connectedness give the reviewed argument. No exact accepted arbitrary-path extraction head was identified.",
+    "legacyId": "collar-coverage",
+    "group": "Ordinary strips and minimal discs",
+    "paper": "s3",
+    "paperLabel": "§3"
+  },
+  "baseline_blueprint_sha256": "3a7e36c6602d4dd2b69de782f95d1ab4643a8de6925cf79ea416e4be39ea7d42",
+  "pinned_chart_definition_sources": {
+    "Mathlib/Topology/PartialHomeomorph/Defs.lean": {
+      "sha256": "030d05682c72992ba3a70e04e32e1f55119dd6e8c3aef7ef3a12a20f6421bc5c",
+      "pinned_revision": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+      "definition_line": 52,
+      "current_equals_pinned": true
+    },
+    "Mathlib/Topology/OpenPartialHomeomorph/Defs.lean": {
+      "sha256": "3e708dc8f9d60aa27f328722b90d8eaf1299f23e452fcfded6be6236f0f44e3d",
+      "pinned_revision": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+      "definition_line": 52,
+      "current_equals_pinned": true
+    }
+  },
+  "formal_predicate_correction": {
+    "bare_PartialHomeomorph_sufficient_for_stated_local_real_hypothesis": false,
+    "reason": "PartialHomeomorph has continuousOn maps and a partial equivalence but no openness fields. Singleton partial charts satisfy the bare predicate.",
+    "correct_original_predicate": "∀ y : Y, ∃ e : OpenPartialHomeomorph Y ℝ, y ∈ e.source",
+    "equivalent_expanded_form": "∀ y, ∃ e : PartialHomeomorph Y ℝ, IsOpen e.source ∧ IsOpen e.target ∧ y∈e.source",
+    "additional_original_mathematical_hypothesis_added": false,
+    "final_arc_theorem_counterexample_claimed": false
+  },
+  "mathematical_hypotheses": [
+    "TopologicalSpace Y",
+    "T2Space Y",
+    "original locally-open-real chart predicate",
+    "a<b",
+    "continuous h:Icc a b→Y",
+    "distinct original endpoint values"
+  ],
+  "conclusion": {
+    "alpha_domain": "Icc (0:ℝ) 1",
+    "continuous": true,
+    "injective": true,
+    "original_endpoints_in_order": true,
+    "range_subset_original_range_h": true,
+    "range_equality_claimed": false,
+    "continuous_old_time_selector_claimed": false
+  },
+  "proof_review": {
+    "relation": "x=y or an injective continuous unit-interval arc from x to y contained in fixed S=range h",
+    "symmetry": "reverse original arc parameter",
+    "transitivity_target_on_first_arc": "take first prefix; if zero prefix use equality case",
+    "transitivity_target_off_first_arc": "compact/closed first image gives greatest second-arc meeting parameter r<1; prefix+tail meet only at joining point",
+    "zero_first_prefix": "discard it and use nondegenerate second tail",
+    "continuity": "closed pasting of two restricted parameterizations at the common midpoint",
+    "injectivity": "each piece injective; last meeting excludes any cross-piece equality away from join",
+    "local_step": "relative convex interval J near each old time with hJ contained in one open chart source",
+    "IVT": "chart(h([min(t,s),max(t,s)])) contains whole real segment between endpoint chart values; chart inverse lifts affine segment inside exact old image",
+    "local_degenerate_endpoints": "if h(t)=h(s), use equality relation rather than a constant injective arc",
+    "connectedness": "reachable-time class and complement are open by local relation+symmetry+transitivity; nonempty clopen class in connected I is whole I"
+  },
+  "new_native_or_topological_bridge_charges": 0,
+  "unpaid_formalization": "A checked Lean implementation and actual public/origin/axiom/receipt acceptance remain required before status promotion.",
+  "work_performed": "Own mathematical/source-only referee; no builds/Lake/caches/Git mutations/canonical edits/network/models/subagents."
+}
