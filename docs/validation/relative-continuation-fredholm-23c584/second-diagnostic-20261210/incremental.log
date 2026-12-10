@@ -1,0 +1,325 @@
+✖ [21100/21144] Building JainFirst.Pairwise.NativeRelativeContinuationSectionCompactOperatorCoefficients (445s)
+trace: .> LEAN_PATH=/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/Cli/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/batteries/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/Qq/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/aesop/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/importGraph/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/plausible/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/mathlib/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/TauCeti/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/build/lib/lean /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lean-ci/toolchains/46bc52e7df9951794fac271d46a5013a/bin/lean /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/JainFirst/Pairwise/NativeRelativeContinuationSectionCompactOperatorCoefficients.lean -o /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/build/lib/lean/JainFirst/Pairwise/NativeRelativeContinuationSectionCompactOperatorCoefficients.olean -i /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/build/lib/lean/JainFirst/Pairwise/NativeRelativeContinuationSectionCompactOperatorCoefficients.ilean -c /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/build/ir/JainFirst/Pairwise/NativeRelativeContinuationSectionCompactOperatorCoefficients.c --setup /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/build/ir/JainFirst/Pairwise/NativeRelativeContinuationSectionCompactOperatorCoefficients.setup.json --json
+error: JainFirst/Pairwise/NativeRelativeContinuationSectionCompactOperatorCoefficients.lean:81:2: Type mismatch
+  ContDiffOn.congr
+    (ContDiffOn.prodMk P.reference.feature_smooth
+      (ContDiffOn.fderivWithin P.reference.feature_smooth uniqueDiffOn_closedStrip ?m.421))
+    fun z hz => P.reference.background_jet z hz
+has type
+  ContDiffOn ℝ ∞ (⇑P.reference.background) Floer.closedStrip
+but is expected to have type
+  ContDiffOn ℝ ∞ (fun z => P.reference.background z) closedStrip
+error: JainFirst/Pairwise/NativeRelativeContinuationSectionCompactOperatorCoefficients.lean:101:26: failed to synthesize instance of type class
+  failed to pretty print expression (use 'set_option pp.rawOnError true' for raw representation)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+error: JainFirst/Pairwise/NativeRelativeContinuationSectionCompactOperatorCoefficients.lean:109:14: failed to synthesize instance of type class
+  Module ℝ (Jet × (Dart Edge → R²))
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+error: JainFirst/Pairwise/NativeRelativeContinuationSectionCompactOperatorCoefficients.lean:102:47: unsolved goals
+Edge : Type
+inst✝¹² : Fintype Edge
+B₀ B₁ H₀ H₁ N₀ N₁ : Type
+inst✝¹¹ : NormedAddCommGroup B₀
+inst✝¹⁰ : NormedSpace ℝ B₀
+inst✝⁹ : FiniteDimensional ℝ B₀
+inst✝⁸ : NormedAddCommGroup B₁
+inst✝⁷ : NormedSpace ℝ B₁
+inst✝⁶ : FiniteDimensional ℝ B₁
+inst✝⁵ : TopologicalSpace H₀
+I₀ : ModelWithCorners ℝ B₀ H₀
+inst✝⁴ : TopologicalSpace H₁
+I₁ : ModelWithCorners ℝ B₁ H₁
+inst✝³ : TopologicalSpace N₀
+inst✝² : ChartedSpace H₀ N₀
+inst✝¹ : TopologicalSpace N₁
+inst✝ : ChartedSpace H₁ N₁
+A B : StripData (sphereProductForm (Dart Edge))
+Qf : CompactContinuationFamily A B
+Qr : CompactContinuationFamily B A
+bf br : ↥HilbertParameters
+p₀ : ℝ × ↥HilbertParameters
+j₀ : SmoothEmbedding I₀ (sphereProductModel (Dart Edge)) ∞ N₀ (Dart Edge → ↑UnitSphere)
+j₁ : SmoothEmbedding I₁ (sphereProductModel (Dart Edge)) ∞ N₁ (Dart Edge → ↑UnitSphere)
+input output : C(ChordInterval, Dart Edge → ↑UnitSphere)
+u :
+  ContinuationStrip (selectedCompactRelativeData Qf Qr bf br p₀.1 p₀.2) (fun x => range ⇑j₀) (fun x => range ⇑j₁) input
+    output
+δ : ℝ
+P : RetainedCompactSectionConstruction Qf Qr bf br p₀ j₀ j₁ u δ
+z : ℝ × ℝ
+U : Set (Jet × (Dart Edge → R²)) := P.reference.backgroundDomain ×ˢ ball 0 P.reference.tube.radius
+F : Jet × (Dart Edge → R²) → Dart Edge → R² := fun p => P.zeroth (p₀, p)
+hU : IsOpen U
+hx : (P.reference.background z, 0) ∈ U
+hF : ContDiffOn ℝ ∞ F U
+⊢ P.statePotential z = sorry
+error: JainFirst/Pairwise/NativeRelativeContinuationSectionCompactOperatorCoefficients.lean:122:30: failed to synthesize instance of type class
+  Module ℝ Jet
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+error: JainFirst/Pairwise/NativeRelativeContinuationSectionCompactOperatorCoefficients.lean:122:7: failed to synthesize instance of type class
+  NormedAddCommGroup ((Dart Edge → R²) →L[ℝ] Jet × (Dart Edge → R²))
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+error: JainFirst/Pairwise/NativeRelativeContinuationSectionCompactOperatorCoefficients.lean:139:57: failed to synthesize instance of type class
+  Module ℝ Jet
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+error: JainFirst/Pairwise/NativeRelativeContinuationSectionCompactOperatorCoefficients.lean:152:8: (deterministic) timeout at `whnf`, maximum number of heartbeats (9000000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+error: JainFirst/Pairwise/NativeRelativeContinuationSectionCompactOperatorCoefficients.lean:169:59: Type mismatch
+  Ioo_subset_Icc_self hz
+has type
+  x✝.2 ∈ Icc 0 1
+but is expected to have type
+  x✝ ∈ closedStrip
+
+Note: The following definitions were not unfolded because their definition is not exposed:
+  Real.instLE ↦ 2
+error: JainFirst/Pairwise/NativeRelativeContinuationSectionCompactOperatorCoefficients.lean:170:59: Type mismatch
+  Ioo_subset_Icc_self hz
+has type
+  x✝.2 ∈ Icc 0 1
+but is expected to have type
+  x✝ ∈ closedStrip
+
+Note: The following definitions were not unfolded because their definition is not exposed:
+  Real.instLE ↦ 2
+✔ [21140/21180] Built JainFirst.Pairwise.NativeRelativeContinuationSectionCompactCertifiedEnds (465s)
+✖ [21175/21180] Building JainFirst.Pairwise.NativeRelativeContinuationSectionCompactLimitReadout (779s)
+trace: .> LEAN_PATH=/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/Cli/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/batteries/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/Qq/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/aesop/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/importGraph/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/plausible/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/mathlib/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/TauCeti/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/build/lib/lean /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lean-ci/toolchains/46bc52e7df9951794fac271d46a5013a/bin/lean /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/JainFirst/Pairwise/NativeRelativeContinuationSectionCompactLimitReadout.lean -o /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/build/lib/lean/JainFirst/Pairwise/NativeRelativeContinuationSectionCompactLimitReadout.olean -i /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/build/lib/lean/JainFirst/Pairwise/NativeRelativeContinuationSectionCompactLimitReadout.ilean -c /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/build/ir/JainFirst/Pairwise/NativeRelativeContinuationSectionCompactLimitReadout.c --setup /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/build/ir/JainFirst/Pairwise/NativeRelativeContinuationSectionCompactLimitReadout.setup.json --json
+error: JainFirst/Pairwise/NativeRelativeContinuationSectionCompactLimitReadout.lean:98:27: Unknown identifier `«incl».contMDiff`
+error: JainFirst/Pairwise/NativeRelativeContinuationSectionCompactLimitReadout.lean:102:6: Unknown identifier `«incl».contMDiff`
+error: JainFirst/Pairwise/NativeRelativeContinuationSectionCompactLimitReadout.lean:150:17: (deterministic) timeout at `whnf`, maximum number of heartbeats (9000000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+error: JainFirst/Pairwise/NativeRelativeContinuationSectionCompactLimitReadout.lean:70:0: (deterministic) timeout at `whnf`, maximum number of heartbeats (9000000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+✔ [21176/21180] Built JainFirst.Unconditional.RelativeContinuationFredholm.MovingFeatureEnds (785s)
+⚠ [21177/21180] Building JainFirst.Unconditional.RelativeContinuationFredholm.RawSection (343s)
+trace: .> LEAN_PATH=/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/Cli/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/batteries/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/Qq/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/aesop/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/importGraph/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/plausible/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/mathlib/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/TauCeti/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/build/lib/lean /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lean-ci/toolchains/46bc52e7df9951794fac271d46a5013a/bin/lean /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/JainFirst/Unconditional/RelativeContinuationFredholm/RawSection.lean -o /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/build/lib/lean/JainFirst/Unconditional/RelativeContinuationFredholm/RawSection.olean -i /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/build/lib/lean/JainFirst/Unconditional/RelativeContinuationFredholm/RawSection.ilean -c /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/build/ir/JainFirst/Unconditional/RelativeContinuationFredholm/RawSection.c --setup /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/build/ir/JainFirst/Unconditional/RelativeContinuationFredholm/RawSection.setup.json --json
+warning: JainFirst/Unconditional/RelativeContinuationFredholm/RawSection.lean:111:0: automatically included section variable(s) unused in theorem `JainFirst.Unconditional.RelativeContinuationFredholm.SpatialCoefficients.statePotential_smooth`:
+  [FiniteDimensional ℝ E]
+  [ProperSpace E]
+  [ProperSpace Z]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional ℝ E] [ProperSpace E] [ProperSpace Z] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: JainFirst/Unconditional/RelativeContinuationFredholm/RawSection.lean:122:0: automatically included section variable(s) unused in theorem `JainFirst.Unconditional.RelativeContinuationFredholm.SpatialCoefficients.exists_stateCoefficient_bound`:
+  [FiniteDimensional ℝ E]
+  [ProperSpace E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional ℝ E] [ProperSpace E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+✖ [21179/21180] Building JainFirst.Unconditional.RelativeContinuationFredholm.RawGeometry (3.1s)
+trace: .> LEAN_PATH=/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/Cli/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/batteries/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/Qq/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/aesop/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/importGraph/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/plausible/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/mathlib/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/TauCeti/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/build/lib/lean /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lean-ci/toolchains/46bc52e7df9951794fac271d46a5013a/bin/lean /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/JainFirst/Unconditional/RelativeContinuationFredholm/RawGeometry.lean -o /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/build/lib/lean/JainFirst/Unconditional/RelativeContinuationFredholm/RawGeometry.olean -i /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/build/lib/lean/JainFirst/Unconditional/RelativeContinuationFredholm/RawGeometry.ilean -c /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/build/ir/JainFirst/Unconditional/RelativeContinuationFredholm/RawGeometry.c --setup /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/build/ir/JainFirst/Unconditional/RelativeContinuationFredholm/RawGeometry.setup.json --json
+error: JainFirst/Unconditional/RelativeContinuationFredholm/RawGeometry.lean:78:24: Unknown identifier `cobordismFixedBoundary_smoothLeftInverse`
+error: JainFirst/Unconditional/RelativeContinuationFredholm/RawGeometry.lean:51:84: unsolved goals
+E H M Z X A : Type
+inst✝¹⁶ : NormedAddCommGroup E
+inst✝¹⁵ : NormedSpace ℝ E
+inst✝¹⁴ : FiniteDimensional ℝ E
+inst✝¹³ : ProperSpace E
+inst✝¹² : NormedAddCommGroup Z
+inst✝¹¹ : NormedSpace ℝ Z
+inst✝¹⁰ : ProperSpace Z
+inst✝⁹ : NormedAddCommGroup X
+inst✝⁸ : NormedSpace ℝ X
+inst✝⁷ : NormedAddCommGroup A
+inst✝⁶ : NormedSpace ℝ A
+inst✝⁵ : FiniteDimensional ℝ A
+inst✝⁴ : TopologicalSpace H
+I : ModelWithCorners ℝ E H
+inst✝³ : I.Boundaryless
+inst✝² : MetricSpace M
+inst✝¹ : ChartedSpace H M
+inst✝ : IsManifold I ∞ M
+form : SmoothTwoForm I M
+δ : ℝ
+planes : Bool → ℝ → Submodule ℝ E
+S : SpatialStripTube I δ planes
+D : ContinuationData form
+C : SpatialCoefficients S
+hNative : ∀ z ∈ openStrip, ∀ x ∈ ball 0 S.radius, C.principal (C.background z, x) = S.continuationPrincipalInFrame D z x
+i : SmoothEmbedding I 𝓘(ℝ, A) ∞ M A
+χ : ℝ × ℝ → X
+hχ : ContDiffOn ℝ ∞ χ closedStrip
+q : X × E → A
+hq : ContDiff ℝ ∞ q
+hRead : ∀ z ∈ closedStrip, ∀ x ∈ ball 0 S.radius, q (χ z, x) = i (S.tube (z, x))
+x : ℝ × ℝ → M := fun z => S.tube (z, 0)
+V : ℝ × ℝ → E →L[ℝ] A := fun z => vertical q (χ z, 0)
+hV : ContDiffOn ℝ ∞ V closedStrip
+hIn : ∀ z ∈ closedStrip, Injective ⇑(V z)
+x✝ : Nonempty M := Nonempty.intro (x (0, 0))
+U : Set A
+hU : IsOpen[PseudoMetricSpace.toUniformSpace.toTopologicalSpace] U
+hiU : range ⇑i ⊆ U
+left✝ : U ⊆ univ
+normalize : A → M
+hN : ContMDiffOn 𝓘(ℝ, A) I ∞ normalize U
+hleft : ∀ (x : M), normalize (i x) = x
+Ja : (ℝ × ℝ) × A → A →L[ℝ] A := continuationSpatialAmbientStructure (⇑i) normalize D.complexStructure
+hJa : ContDiffOn ℝ ∞ Ja (univ ×ˢ U)
+X0 : ℝ × ℝ → A := fun z => q (χ z, 0)
+hX0 : ContDiffOn ℝ ∞ X0 closedStrip
+hJ0 : ContDiffOn ℝ ∞ (fun z => Ja (z, X0 z)) closedStrip
+⊢ ∀ z ∈ closedStrip, C.statePrincipal z = S.continuationPrincipalInFrame D z 0
+error: JainFirst/Unconditional/RelativeContinuationFredholm/RawGeometry.lean:152:24: Unknown identifier `cobordismFixedBoundary_smoothLeftInverse`
+error: JainFirst/Unconditional/RelativeContinuationFredholm/RawGeometry.lean:125:84: unsolved goals
+E H M Z X A : Type
+inst✝¹⁶ : NormedAddCommGroup E
+inst✝¹⁵ : NormedSpace ℝ E
+inst✝¹⁴ : FiniteDimensional ℝ E
+inst✝¹³ : ProperSpace E
+inst✝¹² : NormedAddCommGroup Z
+inst✝¹¹ : NormedSpace ℝ Z
+inst✝¹⁰ : ProperSpace Z
+inst✝⁹ : NormedAddCommGroup X
+inst✝⁸ : NormedSpace ℝ X
+inst✝⁷ : NormedAddCommGroup A
+inst✝⁶ : NormedSpace ℝ A
+inst✝⁵ : FiniteDimensional ℝ A
+inst✝⁴ : TopologicalSpace H
+I : ModelWithCorners ℝ E H
+inst✝³ : I.Boundaryless
+inst✝² : MetricSpace M
+inst✝¹ : ChartedSpace H M
+inst✝ : IsManifold I ∞ M
+form : SmoothTwoForm I M
+δ : ℝ
+planes : Bool → ℝ → Submodule ℝ E
+S T : SpatialStripTube I δ planes
+D : ContinuationData form
+C : SpatialCoefficients S
+hNative : ∀ z ∈ openStrip, ∀ x ∈ ball 0 T.radius, C.principal (C.background z, x) = T.continuationPrincipalInFrame D z x
+i : SmoothEmbedding I 𝓘(ℝ, A) ∞ M A
+χ : ℝ × ℝ → X
+hχ : ContDiffOn ℝ ∞ χ closedStrip
+q : X × E → A
+hq : ContDiff ℝ ∞ q
+hRead : ∀ z ∈ closedStrip, ∀ x ∈ ball 0 T.radius, q (χ z, x) = i (T.tube (z, x))
+x : ℝ × ℝ → M := fun z => T.tube (z, 0)
+V : ℝ × ℝ → E →L[ℝ] A := fun z => vertical q (χ z, 0)
+hV : ContDiffOn ℝ ∞ V closedStrip
+hIn : ∀ z ∈ closedStrip, Injective ⇑(V z)
+x✝ : Nonempty M := Nonempty.intro (x (0, 0))
+U : Set A
+hU : IsOpen[PseudoMetricSpace.toUniformSpace.toTopologicalSpace] U
+hiU : range ⇑i ⊆ U
+left✝ : U ⊆ univ
+normalize : A → M
+hN : ContMDiffOn 𝓘(ℝ, A) I ∞ normalize U
+hleft : ∀ (x : M), normalize (i x) = x
+Ja : (ℝ × ℝ) × A → A →L[ℝ] A := continuationSpatialAmbientStructure (⇑i) normalize D.complexStructure
+hJa : ContDiffOn ℝ ∞ Ja (univ ×ˢ U)
+X0 : ℝ × ℝ → A := fun z => q (χ z, 0)
+hX0 : ContDiffOn ℝ ∞ X0 closedStrip
+hJ0 : ContDiffOn ℝ ∞ (fun z => Ja (z, X0 z)) closedStrip
+⊢ ∀ z ∈ closedStrip, C.statePrincipal z = T.continuationPrincipalInFrame D z 0
+✖ [21180/21180] Building JainFirst.Unconditional.RelativeContinuationFredholm.RawEnds (8.4s)
+trace: .> LEAN_PATH=/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/Cli/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/batteries/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/Qq/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/aesop/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/importGraph/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/plausible/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/mathlib/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/TauCeti/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/build/lib/lean /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lean-ci/toolchains/46bc52e7df9951794fac271d46a5013a/bin/lean /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/JainFirst/Unconditional/RelativeContinuationFredholm/RawEnds.lean -o /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/build/lib/lean/JainFirst/Unconditional/RelativeContinuationFredholm/RawEnds.olean -i /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/build/lib/lean/JainFirst/Unconditional/RelativeContinuationFredholm/RawEnds.ilean -c /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/build/ir/JainFirst/Unconditional/RelativeContinuationFredholm/RawEnds.c --setup /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/build/ir/JainFirst/Unconditional/RelativeContinuationFredholm/RawEnds.setup.json --json
+warning: JainFirst/Unconditional/RelativeContinuationFredholm/RawEnds.lean:51:0: automatically included section variable(s) unused in theorem `JainFirst.Unconditional.RelativeContinuationFredholm.SpatialCoefficients.stateCoefficient_limit_of_fullBackground`:
+  [FiniteDimensional ℝ E]
+  [ProperSpace E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional ℝ E] [ProperSpace E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+error: JainFirst/Unconditional/RelativeContinuationFredholm/RawEnds.lean:237:24: Ambiguous term
+  closedStrip
+Possible interpretations:
+  Floer.closedStrip : Set (ℝ × ℝ)
+  
+  Pairwise.closedStrip : Set (ℝ × ℝ)
+error: JainFirst/Unconditional/RelativeContinuationFredholm/RawEnds.lean:238:19: Ambiguous term
+  closedStrip
+Possible interpretations:
+  Floer.closedStrip : Set (ℝ × ℝ)
+  
+  Pairwise.closedStrip : Set (ℝ × ℝ)
+error: JainFirst/Unconditional/RelativeContinuationFredholm/RawEnds.lean:254:33: Ambiguous term
+  closedStrip
+Possible interpretations:
+  Floer.closedStrip : Set (ℝ × ℝ)
+  
+  Pairwise.closedStrip : Set (ℝ × ℝ)
+error: JainFirst/Unconditional/RelativeContinuationFredholm/RawEnds.lean:251:96: unsolved goals
+E H M Z : Type
+inst✝¹⁰ : NormedAddCommGroup E
+inst✝⁹ : NormedSpace ℝ E
+inst✝⁸ : FiniteDimensional ℝ E
+inst✝⁷ : ProperSpace E
+inst✝⁶ : NormedAddCommGroup Z
+inst✝⁵ : NormedSpace ℝ Z
+inst✝⁴ : ProperSpace Z
+inst✝³ : FiniteDimensional ℝ Z
+inst✝² : TopologicalSpace H
+I : ModelWithCorners ℝ E H
+inst✝¹ : MetricSpace M
+inst✝ : ChartedSpace H M
+δ : ℝ
+planes : Bool → ℝ → Submodule ℝ E
+S : SpatialStripTube I δ planes
+C : SpatialCoefficients S
+hδ : 0 ≤ δ
+r : ℝ
+hr : 0 < r
+form : ℝ × ℝ → SymplecticForm E
+J : ℝ × ℝ → AlmostComplexStructure E
+hPrincipal : ∀ z ∈ sorry, C.statePrincipal z = stripAlmostComplexPrincipal J z
+hComp : ∀ z ∈ sorry, (form z).Compatible (J z)
+hLag : ∀ (b : Bool) (s : ℝ), (form (s, if b = true then 1 else 0)).IsLagrangian (planes b s)
+β : Bool → ℝ → Z
+hβ : ∀ (p : Bool), ContDiffOn ℝ ∞ (β p) (Icc 0 1)
+hTail :
+  ∀ (p : Bool),
+    ∃ B ≥ 0,
+      ∀ᶠ (s : ℝ) in if p = true then atTop else atBot,
+        ∀ t ∈ Icc 0 1, ‖C.background (s, t) - β p t‖ ≤ B * Real.exp (-r * |s|)
+Proj : Bool → ℝ → E →L[ℝ] E
+ProjEnd : Bool → Bool → E →L[ℝ] E
+hProj : ∀ (b : Bool), ContDiff ℝ ∞ (Proj b)
+hP : ∀ (b : Bool) (s : ℝ), (↑(Proj b s)).range = planes b s
+hPi : ∀ (b : Bool) (s : ℝ) (v : E), (Proj b s) ((Proj b s) v) = (Proj b s) v
+hQi : ∀ (p b : Bool) (v : E), (ProjEnd p b) ((ProjEnd p b) v) = (ProjEnd p b) v
+hRate :
+  ∀ (p b : Bool),
+    ∃ A > 0,
+      ∀ᶠ (s : ℝ) in if p = true then atTop else atBot,
+        ‖Proj b s - ProjEnd p b‖ + ‖deriv (Proj b) s‖ ≤ A * Real.exp (-r * |s|)
+hEnd :
+  (p : Bool) →
+    NormalizedEndAttachment δ (↑(ProjEnd p false)).range (↑(ProjEnd p true)).range (fun t => C.principal (β p t, 0))
+      fun t => fderiv ℝ (fun x => C.zeroth (β p t, x)) 0
+Jp : ℝ × ℝ → E →L[ℝ] E := stripAlmostComplexPrincipal J
+hJp : ∀ z ∈ sorry, C.statePrincipal z = Jp z
+F : (p : Bool) → SignedContinuationTimeEndFrame p (if p = true then δ else -δ) r planes C.statePrincipal
+hCov :
+  ∀ (p : Bool),
+    ∃ B ≥ 0,
+      ∀ z ∈ {z | (F p).depth < signedStripTailLength (!p) z} ∩ openStrip,
+        ‖stripFibreCRCorrection (F p).intoModel (F p).principal C.statePotential (F p).potential z‖ ≤
+            B * Real.exp (-r * |z.1|) ∧
+          ‖stripFibreCRCorrection (F p).outOfModel C.statePrincipal (F p).potential C.statePotential z‖ ≤
+            B * Real.exp (-r * |z.1|)
+⊢ C.stateOperator.IsFredholm
+Some required targets logged failures:
+- JainFirst.Pairwise.NativeRelativeContinuationSectionCompactOperatorCoefficients
+- JainFirst.Pairwise.NativeRelativeContinuationSectionCompactLimitReadout
+- JainFirst.Unconditional.RelativeContinuationFredholm.RawSection
+- JainFirst.Unconditional.RelativeContinuationFredholm.RawGeometry
+- JainFirst.Unconditional.RelativeContinuationFredholm.RawEnds
+error: build failed
