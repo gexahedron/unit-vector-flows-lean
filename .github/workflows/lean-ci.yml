@@ -12,7 +12,7 @@ on:
       - 'ci/lean/**'
       - '.github/workflows/lean-ci.yml'
   push:
-    branches: [main]
+    branches: [main, codex/composition-native-acceptance-9bf8]
     paths:
       - 'JainFirst/**'
       - 'JainFirst.lean'
@@ -160,6 +160,58 @@ jobs:
                   if any(c not in "0123456789abcdef" for c in fields[0]):
                       raise SystemExit("Malformed authenticated checkpoint digest")
                   checkpoint_sha = fields[0]
+                  with archive.open("checkpoint.tar.gz") as source, checkpoint.open("xb") as output:
+                      shutil.copyfileobj(source, output, length=1024 * 1024)
+              # Release the outer ZIP before the common restorer stages cache files.
+              outer.unlink()
+              subprocess.run(["python3", "tools/lean/ci.py", "restore", str(checkpoint),
+                              "--sha256", checkpoint_sha], check=True)
+          print("Restored pinned full dependency progress; fresh owned-root checks remain mandatory.")
+          PY
+      - name: Restore pinned native composition dependency checkpoint
+        if: github.ref == 'refs/heads/codex/composition-native-acceptance-9bf8' && steps.plan.outputs.has-roots == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PY'
+          import hashlib
+          import shutil
+          import stat
+          import subprocess
+          import tempfile
+          import zipfile
+          from pathlib import Path
+          # Authenticated donor c476, standard Lean CI 48548085484/1.
+          # Only preserved dependency progress is reused; owned checks remain fresh.
+          # Cache restoration confers no proof acceptance for owned sources.
+          artifact = "repos/gexahedron/unit-vector-flows-lean/actions/artifacts/16406754858/zip"
+          zip_sha = "7d1f280b28bdb7e7e0c5f1e79f895c074e99da1a87e38f7b396e446a7b4333c8"
+          with tempfile.TemporaryDirectory(prefix="composition-native-baseline-9bf8-", dir=".lean-ci") as directory:
+              outer = Path(directory) / "artifact.zip"
+              checkpoint = Path(directory) / "checkpoint.tar.gz"
+              with outer.open("xb") as output:
+                  subprocess.run(["gh", "api", "--method", "GET", artifact], stdout=output, check=True)
+              if outer.stat().st_size != 3815951604:
+                  raise SystemExit("Pinned checkpoint ZIP size differs")
+              with outer.open("rb") as source:
+                  if hashlib.file_digest(source, "sha256").hexdigest() != zip_sha:
+                      raise SystemExit("Pinned checkpoint ZIP digest differs")
+              with zipfile.ZipFile(outer) as archive:
+                  entries = archive.infolist()
+                  if len(entries) != 2 or {entry.filename for entry in entries} != {"checkpoint.tar.gz", "checkpoint.sha256"}:
+                      raise SystemExit("Unexpected checkpoint ZIP inventory")
+                  if any(entry.is_dir() or stat.S_ISLNK(entry.external_attr >> 16) or entry.flag_bits & 1 for entry in entries):
+                      raise SystemExit("Linked, directory or encrypted checkpoint ZIP member")
+                  # This checksum file is authenticated by the pinned outer ZIP.
+                  checksum = archive.read("checkpoint.sha256").decode("ascii")
+                  fields = checksum.split()
+                  if len(fields) != 2 or fields[1] != "checkpoint.tar.gz" or len(fields[0]) != 64:
+                      raise SystemExit("Unexpected authenticated checkpoint checksum")
+                  if any(c not in "0123456789abcdef" for c in fields[0]):
+                      raise SystemExit("Malformed authenticated checkpoint digest")
+                  checkpoint_sha = fields[0]
+                  if checkpoint_sha != "6202547140dc1989e8c2e29ec0187b9631ea6e52833067b70516ff13b2de49b8":
+                      raise SystemExit("Pinned inner checkpoint digest differs")
                   with archive.open("checkpoint.tar.gz") as source, checkpoint.open("xb") as output:
                       shutil.copyfileobj(source, output, length=1024 * 1024)
               # Release the outer ZIP before the common restorer stages cache files.
