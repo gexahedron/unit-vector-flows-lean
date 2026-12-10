@@ -1,0 +1,56 @@
+name: Identity accepted blueprint export aa86
+
+on:
+  push:
+    branches: [codex/identity-blueprint-export-20261210-aa86]
+    paths:
+      - '.github/workflows/identity-blueprint-export-aa86.yml'
+      - '.github/scripts/identity-blueprint-export-aa86.py'
+      - 'ci/publication/identity-blueprint-aa86.json'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: identity-blueprint-export-aa86
+  cancel-in-progress: false
+
+jobs:
+  export:
+    if: github.repository == 'gexahedron/unit-vector-flows-lean' && github.ref == 'refs/heads/codex/identity-blueprint-export-20261210-aa86'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    steps:
+      - name: Check out the exact reviewed exporter
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          path: helper
+          persist-credentials: false
+          sparse-checkout: |
+            .github/scripts
+            ci/publication
+      - name: Check out the exact accepted integration source
+        uses: actions/checkout@v4
+        with:
+          ref: f0a6370c0fe1309db9546f3b8bb7f18c386032fd
+          path: source
+          fetch-depth: 1
+          persist-credentials: false
+      - name: Export reviewed metadata and unchanged ordinary builder outputs
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PYTHONDONTWRITEBYTECODE: '1'
+        run: python3 -u helper/.github/scripts/identity-blueprint-export-aa86.py
+      - name: Preserve small publication receipts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: identity-blueprint-export-aa86-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            publication-export/*.json
+            publication-export/*.log
+          if-no-files-found: error
+          retention-days: 14
