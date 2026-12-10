@@ -141,10 +141,26 @@ theorem fderiv_neckGauge_relativeDirection
         (effectiveTranslatedPerturbation Kplus Kminus p₀.1 dc) z) := by
   apply fderiv_apply_of_affine_line _ p₀ (0, dc) _ hDiff
   intro r
-  simp only [Prod.fst_add, Prod.snd_add, Prod.smul_fst, Prod.smul_snd,
-    smul_zero, add_zero]
-  rw [translatedData_residual_parameter_line, map_add, map_smul]
-  simp only [smul_zero, add_zero]
+  have hp : p₀ + r • (0, dc) = (p₀.1, p₀.2 + r • dc) := by
+    apply Prod.ext
+    · simp only [Prod.fst_add, Prod.smul_fst, smul_zero, add_zero]
+    · rfl
+  let v : E := continuationNativeResidual
+    (translatedData Kplus Kminus bplus bminus p₀.1 p₀.2) (physicalMap p₀.1) z
+  let w : E := continuationHamiltonianDirection
+    (translatedData Kplus Kminus bplus bminus p₀.1 p₀.2) (physicalMap p₀.1)
+    (effectiveTranslatedPerturbation Kplus Kminus p₀.1 dc) z
+  calc
+    _ = frame p₀.1 z (continuationNativeResidual
+        (translatedData Kplus Kminus bplus bminus p₀.1 (p₀.2 + r • dc))
+        (physicalMap p₀.1) z) :=
+      congrArg (fun p : Parameter ↦ frame p.1 z (continuationNativeResidual
+        (translatedData Kplus Kminus bplus bminus p.1 p.2) (physicalMap p.1) z)) hp
+    _ = frame p₀.1 z (v + r • w) :=
+      congrArg (frame p₀.1 z) (translatedData_residual_parameter_line
+        Kplus Kminus bplus bminus p₀.1 p₀.2 dc r (physicalMap p₀.1) z)
+    _ = frame p₀.1 z v + r • frame p₀.1 z w := by
+      rw [map_add, map_smul]
 
 variable {Z : Type} [NormedAddCommGroup Z] [NormedSpace ℝ Z]
 

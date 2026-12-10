@@ -151,6 +151,7 @@ private theorem shiftedPerturbation_fibre_eq_zero
     (ρ).injective (heq.trans (realProd_add_real a z).symm)
   exact hz (hwz ▸ hw)
 
+omit [FiniteDimensional ℝ E] in
 /-- The actual effective relative direction vanishes outside the same
 compact union of translated source cores, independently of target support. -/
 theorem effectiveDirection_eq_zero_off_support

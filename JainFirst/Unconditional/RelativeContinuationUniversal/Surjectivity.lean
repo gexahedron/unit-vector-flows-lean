@@ -122,7 +122,9 @@ theorem surjective_relativeContinuation_derivative
   have hParam (a : Λ × Λ) : Bc a =ᵐ[ν] fun z ↦ Real.exp (δ * |z.re|) •
       S.frame 0 (ρ z) (continuationHamiltonianDirection D u.map
         (effectiveTranslatedPerturbation Kplus Kminus T a) (ρ z)) := by
-    simpa only [Complex.equivRealProdCLM_apply] using nativeComplex_readout (B a) (hB a)
+    simpa only [Bc, c, ContinuousLinearMap.comp_apply, ContinuousLinearEquiv.coe_coe,
+      LinearIsometryEquiv.coe_toContinuousLinearEquiv, Complex.equivRealProdCLM_apply]
+      using nativeComplex_readout (B a) (hB a)
   have hLc : Lc.IsFredholm := c.isFredholm.comp hFred
   have hConnected : IsPreconnected (Ω : Set ℂ) :=
     ((convex_Ioo (0 : ℝ) 1).linear_preimage Complex.imCLM.toLinearMap).isPreconnected
