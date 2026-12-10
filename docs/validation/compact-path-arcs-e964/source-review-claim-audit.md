@@ -18,7 +18,7 @@ exhaustive-audit evidence is separate from this source review.
 | --- | --- |
 | `JainFirst/Topology/CompactPathArcsBasic.lean` | `d6abd08cc350bcde05ca40e6005d976c1989b0ecb05baf29448c0eaba46b9741` |
 | `JainFirst/Topology/CompactPathArcsLocal.lean` | `e37d9b394622892614387c57e1784740a1c73fcd6f29cd1760c0d1ac1e2b6499` |
-| `JainFirst/Topology/CompactPathArcs.lean` | `b47c33373cf6606ceb96e3c2c1e4b65b71bbbaf56f96dc4e659b166eee191263` |
+| `JainFirst/Topology/CompactPathArcs.lean` | `77e9184b0056cb517e7d6577ff19fa0f12b166140379d86a4950a39b5ede09ff` |
 
 The Local source was first published at commit
 `bb6dcd851730ca2b06c785d31cc255926331fed5`, blob
@@ -100,8 +100,8 @@ original supplied image. No stronger property of that reparametrization is
 used.
 
 The native locally-real adapter was independently reviewed at commit
-`bb79491bdddcd9e2fd992f7cfdfa9b0571b89500`, Main Git blob
-`0956ab1f88b6e56b230985b6cd94ecb2b3c10240`. For each original image point `z`,
+`e726fc385c0c24426f346e257aae10098350458e`, Main Git blob
+`d0ae0445c5a432c900097eb8b49d3e01348dd08a`. For each original image point `z`,
 the given open neighbourhood `W` contains `z`, hence its subtype is nonempty.
 The proof constructs an open partial homeomorphism `eW : W → X` from the open
 subtype inclusion and an open partial homeomorphism `eφ : W → ℝ` from the given
@@ -113,7 +113,14 @@ locally from the given witness and is not a new input premise. The additional
 previous Main theorem statements and proofs are unchanged. The final proof step uses the explicit
 `Topology.IsOpenEmbedding.toOpenPartialHomeomorph_source` lemma, followed by
 `Set.preimage_univ` and `Set.mem_univ`, to discharge that source condition.
-Compiler acceptance of the new adapter remains a separate gate.
+The sole final compiler repair replaces `letI : Nonempty W` with
+`let : Nonempty W` to satisfy the `linter.style.haveILetI` warning. This reviewer
+compared the exact source bytes and verified that this is the only change after
+the preceding explicit-source-lemma checkpoint. It changes neither the witness
+nor any statement, hypothesis, or mathematical step. The reported strict direct
+compilation of all three implementations and the 16-head exhaustive audit is
+separate diagnostic evidence; acceptance of the standard fresh owned-root gate
+and its exact receipts remains the coordinator's responsibility.
 
 No second countability, global coordinate, smoothness, manifold classification,
 properness, or eventual injectivity of an old curve is assumed. The proof does
