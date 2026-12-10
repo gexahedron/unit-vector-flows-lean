@@ -142,7 +142,7 @@ theorem exists_spatialCoefficientFirstJet_lp
     have hArg : HasFDerivAt (fun y : E ↦ (background z, y))
         (ContinuousLinearMap.inr ℝ Z E) (ξ z) :=
       (hasFDerivAt_const _ _).prodMk (hasFDerivAt_id _)
-    exact (hd.comp _ hArg).fderiv
+    exact (hd.comp (ξ z) (f := fun y : E ↦ (background z, y)) hArg).fderiv
   rw [hz j]
   dsimp only [spatialCoefficientFirstJet]
   rw [hFibre]
