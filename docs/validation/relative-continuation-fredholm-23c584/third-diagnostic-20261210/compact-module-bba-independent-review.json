@@ -1,0 +1,65 @@
+{
+  "schema": "fredholm-compact-module-source-review-23c584/v1",
+  "source_commit": "bbaedd252f53f55f76aaec1318c9f2dcb758ebfe",
+  "parent_before_two_repairs": "56a34c6ab1c99bc229bbcf3b3cd879966e283712",
+  "operator_commit": "b05a16ce8e81d9bd2f1c0870d408269b5c77180b",
+  "original_proof": "5b631bfd1b41d27576d5ade59a52defca1bcaf21",
+  "exact_delta": "Two existing Lean files only; Operator adds two private Module projections and replaces one exact application by explicit unfolding of the same three definitions. CoefficientTail adds the four canonical aliases already used in Operator, renamed locally.",
+  "files": [
+    {
+      "path": "JainFirst/Pairwise/NativeRelativeContinuationSectionCompactOperatorCoefficients.lean",
+      "git_blob": "65ba0d4b15ba16c94952be6fa7a331d82d4662a4",
+      "bytes": 12372,
+      "sha256": "814e53f250a850506ae34a2dbedcb8c058dda3fdee5fe336c8429bdfd19d4834"
+    },
+    {
+      "path": "JainFirst/Pairwise/NativeRelativeContinuationSectionCompactCoefficientTail.lean",
+      "git_blob": "fe3643cceb1818b532200c817be319ec7b3cc9a2",
+      "bytes": 13048,
+      "sha256": "c67a0af015f5c58219375549dd726a9b3b0c68714d738e7a57a807ee2b9ce252"
+    }
+  ],
+  "checked_source_equalities": {
+    "operator_complete_old_source_recovered_after_only_two_private_blocks_and_reported_proof_rewrite": true,
+    "tail_complete_old_source_recovered_after_removing_only_private_instance_block": true,
+    "tail_four_aliases_byte_identical_to_operator_after_private_name_renaming": true,
+    "all_public_declaration_headers_and_definitions_unchanged": true,
+    "all_other_proofs_imports_options_and_heartbeat_limits_unchanged": true
+  },
+  "canonical_structure_evidence": {
+    "repository": "leanprover-community/mathlib4",
+    "revision": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+    "file": "Mathlib/Analysis/Normed/Module/Basic.lean",
+    "git_blob": "0350660fc7cd3bf23a319af0ca91ca4dbbbafb32",
+    "relevant_definition": "NormedSpace extends Module; each added Module is the toModule projection of the already constructed canonical NormedSpace.",
+    "added_caller_hypotheses": [],
+    "state_norm_or_scalar_action_changed": false
+  },
+  "ae_formula_review": "The same P, retained reference/background/domain, principal/zeroth functions, smoothness certificates and argument b are passed to spatialLinearization_ae. The new simpa only unfolds linearization, statePrincipal and statePotential; no operator equality or analytic premise is introduced.",
+  "tail_propagation_review": "The added Jet and Jet×Fibre aliases are local, parameterized only by the existing finite index, and reproduce the canonical product/continuous-linear-map structures. Every original tail theorem and proof body remains byte-identical.",
+  "audit_coverage": {
+    "audit": "JainFirst.Unconditional.RelativeContinuationFredholm.CompactAudit",
+    "both_origins_imported_with_import_all_and_exhaustively_enumerated": true,
+    "new_explicit_private_declarations": 6,
+    "generated_declarations": "Must be counted from the next actual origin inventory; no old private-declaration count is assumed.",
+    "required_public_heads_and_manifest_scope_unchanged": true,
+    "expected_origins_checks_and_distinct_origins": [
+      37,
+      36
+    ],
+    "expected_required_checks_and_distinct_heads": [
+      68,
+      65
+    ],
+    "permitted_recursive_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "diagnostic_provenance": "The current provider reports build failure on the exact677a workflow/5b proof. The seven Operator errors were inspected live by root/builder; the complete diagnostic artifact and hash-matching full log have not yet been decoded because the host is offline and the completed large log connector closed transport.",
+  "source_level_verdict": "accept narrow canonical-instance exposure and same-lemma unfolding",
+  "compiled_fix_verified": false,
+  "action_acceptance": "none",
+  "remaining_gate": "Complete actual diagnostics, exact final source integration, then the ordinary fresh42-root gate and all six audits with complete type/body/origin/axiom evidence."
+}
