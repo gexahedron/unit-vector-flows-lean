@@ -105,7 +105,7 @@ theorem exists_uniform_preglueOutputReader_fibre_deriv_bound
   rw [hDeriv]
   change ‖fderiv ℝ (preglueOutputReader A) (f, 0) (0, v)‖ ≤ max 0 BD * ‖v‖
   have hb := ((fderiv ℝ (preglueOutputReader A) (f, 0)).le_opNorm (0, v)).trans
-    (mul_le_mul_of_nonneg_right ((hBD _ hfK).trans (le_max_right _ _)) (norm_nonneg (0, v)))
+    (mul_le_mul_of_nonneg_right ((hBD _ hfK).trans (le_max_right 0 BD)) (norm_nonneg (0, v)))
   simpa only [Prod.norm_def, norm_zero, max_eq_right (norm_nonneg v)] using hb
 
 section FramedSection
@@ -127,6 +127,7 @@ def preglueReaderResidualCoefficient
       (continuationNativeResidual K centre z))
 
 
+set_option linter.unusedSectionVars false in
 /-- The ambient value in the reader product rule is the literal physical
 centre residual. This follows from the original native zeroth coefficient
 and the actual vertical readout/frame identity. -/
