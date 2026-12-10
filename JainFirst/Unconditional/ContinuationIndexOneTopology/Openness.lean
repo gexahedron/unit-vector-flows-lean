@@ -78,7 +78,7 @@ theorem isOpen_hasRetainedIndexOneMap :
       (L.range_eq_top_of_surjective hOnto)
     have hρ : 0 < ((R.nnNorm : ℝ)⁻¹) := inv_pos.mpr (by exact_mod_cast hR)
     filter_upwards [ball_mem_nhds L hρ] with B hB
-    rw [mem_ball, dist_eq_norm] at hB
+    rw [mem_ball, _root_.dist_eq_norm B L] at hB
     exact ContinuousLinearMap.surjective_of_norm_sub_lt_inv_rightInverse L B R hB
   have hGood : ∀ᶠ y in 𝓝 x,
       (fderiv ℝ f y).IsFredholm ∧
@@ -90,7 +90,7 @@ theorem isOpen_hasRetainedIndexOneMap :
       ((fderiv ℝ f y).IsFredholm ∧ (fderiv ℝ f y).index = L.index ∧
         Surjective (fderiv ℝ f y)) ∧ y ∈ C.tube.region} ∈ 𝓝 x :=
     inter_mem hGood (C.tube.region_isOpen.mem_nhds hxRegion)
-  obtain ⟨N, hNsub, hNopen, hxN⟩ := mem_nhds_iff.mp hNhd
+  obtain ⟨N, hNsub, hNopen, hxN⟩ := _root_.mem_nhds_iff.mp hNhd
   let B := FixedRegionalZeros C a
   let b₀ : B := ⟨⟨x, hZero⟩, hxD⟩
   let physical : B → NativeFibre family a lower upper input output :=
