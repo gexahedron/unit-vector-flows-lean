@@ -81,6 +81,7 @@ run_cmd do
       (`JainFirst.Unconditional.DiscRawFullConvergence.recoveredConfiguration, "definition"),
       (`JainFirst.Unconditional.DiscRawFullConvergence.recoveredConfiguration_readback, "theorem")]),
     (`JainFirst.Unconditional.DiscRawFullConvergence.EnergyClass, #[
+      (`JainFirst.Unconditional.DiscRawFullConvergence.ordinaryFaceDiscClass, "definition"),
       (`JainFirst.Unconditional.DiscRawFullConvergence.ordinaryFace_energy_of_class, "theorem"),
       (`JainFirst.Unconditional.DiscRawFullConvergence.ordinaryFace_energy_pos_of_class, "theorem"),
       (`JainFirst.Unconditional.DiscRawFullConvergence.trineFace_energy_of_class, "theorem"),
@@ -253,8 +254,8 @@ run_cmd do
       ("required_public", toJson required.size),
       ("definition_bodies", toJson originBodies)]
     logInfo m!"DISC_RAW_FULL_CONVERGENCE_ORIGIN {originSummary.compress}"
-  unless checkedPublic.size == 73 do
-    throwError "Raw disc full convergence must audit exactly 73 required public heads"
+  unless checkedPublic.size == 74 do
+    throwError "Raw disc full convergence must audit exactly 74 required public heads"
   let contracts : Array (Name × Name × String) := #[
     (`JainFirst.Unconditional.DiscRawFullConvergence.PhysicalDiscJets,
       `JainFirst.Unconditional.DiscRawFullConvergence.ContractAudit.originalPhysicalJets_iff,

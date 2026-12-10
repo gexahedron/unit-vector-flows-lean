@@ -123,7 +123,8 @@ local notation "raw" => ordinaryRawStripSequence W hw s scale node C face ε pos
 variable (classAddition : ∀ n, (raw n).polygonClass =
   (chordStationaryStrip (P.data s) face.1).polygonClass +
     PolygonClass.disc (X := TopCat.of (Dart E → UnitSphere))
-      (stripLabels G.vertexConstraint (edgeStage s)) face.2.1 face.2.2.1.val)
+      (stripLabels G.vertexConstraint (edgeStage s)) face.2.1
+        (ordinaryFaceDiscClass G φ P face.2.2))
   (d : PolygonDomain 1)
 
 local notation "native" => ordinaryRawConfigurations W hw s scale node C face ε positive inRange

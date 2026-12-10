@@ -4,7 +4,7 @@ public import JainFirst.Unconditional.DiscFiniteEnergy.Consumer
 public import JainFirst.Unconditional.DiscNonlinear.CompletedTrineFaceWMeasuredZeroStrip
 public import JainFirst.Unconditional.NativeRetainedUnaryGeometry.Stage
 public import JainFirst.Unconditional.NativeRetainedUnaryGeometry.Trine
-public import JainFirst.Native.SliceStationaryStrips
+import all JainFirst.Native.SliceStationaryStrips
 import all JainFirst.NativeInterface.V2.Strips
 import all JainFirst.Floer.StripCore
 

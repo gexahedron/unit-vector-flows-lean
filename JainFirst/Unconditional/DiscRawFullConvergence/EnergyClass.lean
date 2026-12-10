@@ -30,13 +30,20 @@ variable {V E : Type} [Fintype V] [Fintype E] [DecidableEq E]
   {F : TrineKleinHilbertHeightFamily εL} {aL : JainFirst.Analysis.HilbertParameters}
   (P : OrdinaryStageFamily G φ axes F aL)
 
+/-- The original full class, transported to the strip label at its original side. -/
+def ordinaryFaceDiscClass {s : Finset E}
+    {x : mixedStageChord G (P.data s) s} {side : Bool}
+    (a : OrdinaryFaceFibre G φ P s x side) :
+    DiscClass (stripLabels G.vertexConstraint (edgeStage s) side) := by
+  cases side <;> exact a.1.val
+
 /-- Both original boundary labels and every stage, including the empty stage. -/
 theorem ordinaryFace_energy_of_class {s : Finset E}
     {x : mixedStageChord G (P.data s) s} {side : Bool}
     (a : OrdinaryFaceFibre G φ P s x side) (g : Strip (P.data s) x x)
     (hg : g.polygonClass = (chordStationaryStrip (P.data s) x).polygonClass +
       PolygonClass.disc (X := TopCat.of (Dart E → UnitSphere))
-        (stripLabels G.vertexConstraint (edgeStage s)) side a.1.val) :
+        (stripLabels G.vertexConstraint (edgeStage s)) side (ordinaryFaceDiscClass G φ P a)) :
     g.energy = 2 * Real.pi := by
   have he := GraphCoefficients.SelectedEnergyDegree.mixedStage_energy_sub_eq_two_pi_mul_graphDegree
     G φ (OrderedLevels.stageNondegenerate G φ axes F aL P s)
@@ -62,7 +69,7 @@ theorem ordinaryFace_energy_pos_of_class {s : Finset E}
     (a : OrdinaryFaceFibre G φ P s x side) (g : Strip (P.data s) x x)
     (hg : g.polygonClass = (chordStationaryStrip (P.data s) x).polygonClass +
       PolygonClass.disc (X := TopCat.of (Dart E → UnitSphere))
-        (stripLabels G.vertexConstraint (edgeStage s)) side a.1.val) :
+        (stripLabels G.vertexConstraint (edgeStage s)) side (ordinaryFaceDiscClass G φ P a)) :
     0 < g.energy := by
   rw [ordinaryFace_energy_of_class G φ P a g hg]
   positivity

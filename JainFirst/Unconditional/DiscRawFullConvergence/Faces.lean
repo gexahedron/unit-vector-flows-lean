@@ -121,7 +121,7 @@ theorem ordinaryStationaryFace_class (a : OrdinaryFaceFibre G φ P s x side)
     (g : Strip (P.data s) x x)
     (hg : g.polygonClass = (chordStationaryStrip (P.data s) x).polygonClass +
       PolygonClass.disc (X := TopCat.of (Dart E → UnitSphere))
-        (stripLabels G.vertexConstraint (edgeStage s)) side a.1.val) :
+        (stripLabels G.vertexConstraint (edgeStage s)) side (ordinaryFaceDiscClass G φ P a)) :
     stripClassWithLabels (NativeRetainedUnaryGeometry.Stage.geometry G φ P s)
       none (some s) g =
       PolygonClass.disc (X := TopCat.of (Dart E → UnitSphere)) (mixedStageLabels G)

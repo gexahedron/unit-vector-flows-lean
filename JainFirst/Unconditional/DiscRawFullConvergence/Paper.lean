@@ -96,7 +96,8 @@ theorem ordinaryRawStripSequence_map (n : ℕ) :
 variable (hclass : ∀ n, (g n).polygonClass =
   (chordStationaryStrip (P.data s) c.1).polygonClass +
     PolygonClass.disc (X := TopCat.of (Dart E → UnitSphere))
-      (stripLabels G.vertexConstraint (edgeStage s)) c.2.1 c.2.2.1.val)
+      (stripLabels G.vertexConstraint (edgeStage s)) c.2.1
+        (ordinaryFaceDiscClass G φ P c.2.2))
   (d : PolygonDomain 1)
 
 /-- Native configurations of these same raw recoveries at the original

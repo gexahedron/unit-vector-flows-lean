@@ -148,10 +148,10 @@ theorem allChartMapConverges_of_physicalDiscJets
     obtain ⟨z, hz, hρz, hψz⟩ := hρΛ x hx
     rw [hψz] at hR ⊢
     have hsm : Real.pi * ε n * ‖discToUpper z‖ < 1 :=
-      lt_of_le_of_lt (mul_le_mul_of_nonneg_left hR.le (by positivity)) hn
+      lt_of_le_of_lt
+        (mul_le_mul_of_nonneg_left hR.le (mul_nonneg Real.pi_pos.le (hε n).le)) hn
     rw [hρz, solution_boundaryWindow_eq D a b hData input output (u n) (c n)
       (center n) ht₀ (hcenter n) (hε n) (hΛ hz).1 (hΛ hz).2 hsm]
-    rfl
   · obtain ⟨z, hz, hρz, hψz⟩ := hρΛ x hx
     rw [hρz, hψz, hmapv z hz]
 
