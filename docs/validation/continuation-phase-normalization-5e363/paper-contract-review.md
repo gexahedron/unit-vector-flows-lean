@@ -62,10 +62,21 @@ deduction.
 
 The comparison source is the immutable PR #143 mathematical candidate
 `22ae26adfe77c13985f3ca9af270aec517201d19`, with selected-equation integration
-candidate `e781f88e356706c1aa09a6e30b2601e0ef811de2`. This is a source-contract
-comparison; it does not assert acceptance or merger of that separate
-contribution. The earlier branch checkpoint
+candidate `e781f88e356706c1aa09a6e30b2601e0ef811de2`. Main commit
+`66fd24c6e772ed443a11acc99ccca074eee4425a` has now merged the primary phase
+construction through PR #219. Its phase-slice action is Conditional on the
+original equation-continuity prerequisite. The selected-equation integration
+remains a separate reference and is not included in that primary main payload.
+The earlier branch checkpoint
 `25f9fa2018f6d182d0d38b7d9b98f9e15faa54ae` must not identify the later candidate.
+
+The main `ReferencePhase.lean` blob is
+`ff6991a991a512a87ba6aa12d525920748017118`; the main
+`PaperPhaseContract.lean` blob is `00d1e51b4b3bcd13ef13c659b38b5eb24e459581`.
+Both are byte-identical to the reviewed immutable mathematical candidate.
+Consequently this merge changes no field interpretation or hypothesis below.
+This document reviews that source identity and application contract; the
+upstream contribution's executable acceptance is recorded by its own receipt.
 
 For `D : OriginalReferencePhase u S a0`, the correspondence is:
 
@@ -167,6 +178,11 @@ the field instantiation above applies to ordinary, compact and moving cases
 and both directions without selecting new geometric data. The local argument
 does not use index one; its stronger generality includes the action's
 index-one sequences.
+
+The compiled target is this universal native theorem. The correspondence to
+the nine original constructors is the literal field comparison above; this
+contribution does not claim a separately compiled constructor eliminator or
+an additional compiled adapter importing `OriginalReferencePhase`.
 
 ## Signs and the unchanged limiting component
 

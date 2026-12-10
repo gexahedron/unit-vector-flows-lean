@@ -21,6 +21,8 @@ BRANCH = "codex/continuation-phase-normalization-20261210-5e363"
 PIN = Path("docs/validation/continuation-phase-normalization-5e363/extraction-pin.json")
 DESTINATION = Path("continuation-phase-evidence-5e363")
 SCHEMA = "jain-lean-checkpoint-v1"
+PRODUCER_WORKFLOWS = frozenset({".github/workflows/lean-ci.yml",
+    ".github/workflows/continuation-phase-validate-5e363.yml"})
 COMPILER = "db7f559d05795e7af52e42bc966c90240a39dcb9712161c54c97afa546e20c00"
 PREFIX = "JainFirst.Unconditional.ContinuationPhaseNormalization."
 IMPLEMENTATION = ("Core", "SequenceRoots", "PhaseReturn", "Domain",
@@ -159,6 +161,7 @@ def inspect_tar(stream, pin, packet):
 
 
 def validate_run(marker, run_prefix, selected, pin, packet):
+    require(pin["producer_workflow"] in PRODUCER_WORKFLOWS, "Unreviewed producer workflow")
     directory = DESTINATION / "selected" / run_prefix
     plan = json.loads((directory / "plan.json").read_bytes())
     summary = json.loads((directory / "summary.json").read_bytes())
@@ -203,7 +206,10 @@ def validate_run(marker, run_prefix, selected, pin, packet):
     require({name for name in selected if name.startswith(run_prefix + "strict/")}
             == {run_prefix + name for name in outputs}, "Unreceipted strict owned output")
     source_paths = CONFIGS + (CONTRIBUTION, "tools/lean/ci.py", "tools/lean/lean_gate.py",
-                              ".github/workflows/lean-ci.yml")
+                              pin["producer_workflow"])
+    if pin["producer_workflow"] == ".github/workflows/continuation-phase-validate-5e363.yml":
+        source_paths += ("tools/lean/continuation_phase_bootstrap_5e363.py",
+                         "tools/lean/continuation_phase_extract_5e363.py")
     for module in sorted(MODULES):
         path = module.replace(".", "/") + ".lean"
         data = source_bytes(pin["executed_sha"], path)
@@ -233,12 +239,13 @@ def main():
     pin = json.loads(raw_pin)
     require(HEX40.fullmatch(pin["head_sha"]) and HEX40.fullmatch(pin["executed_sha"])
             and HEX64.fullmatch(pin["artifact_zip_sha256"])
-            and set(pin["source_sha256"]) == MODULES, "Invalid extraction pins")
+            and set(pin["source_sha256"]) == MODULES
+            and pin["producer_workflow"] in PRODUCER_WORKFLOWS, "Invalid extraction pins")
     run = get_json(f"repos/{REPO}/actions/runs/{pin['run_id']}")
     require(run["head_sha"] == pin["head_sha"] and run["event"] == "pull_request"
             and run["head_branch"] == BRANCH and run["status"] == "completed"
             and run["conclusion"] == "success" and run["run_attempt"] == pin["run_attempt"]
-            and run["path"] == ".github/workflows/lean-ci.yml"
+            and run["path"] == pin["producer_workflow"]
             and run["head_repository"]["full_name"] == REPO, "Unexpected checkpoint producer")
     artifact = get_json(f"repos/{REPO}/actions/artifacts/{pin['artifact_id']}")
     require(not artifact["expired"]
@@ -282,6 +289,7 @@ def main():
     report.update(schema="continuation-phase-checkpoint-extraction-v1",
                   producer_run=pin["run_id"], producer_attempt=pin["run_attempt"],
                   executed_source_commit=pin["executed_sha"], artifact_id=pin["artifact_id"],
+                  producer_workflow=pin["producer_workflow"],
                   artifact_zip_sha256=zip_hash, checkpoint_tar_sha256=tar_hash,
                   inspector_checkout=subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip(),
                   acceptance="exact-compiler-evidence-only-independent-review-required",

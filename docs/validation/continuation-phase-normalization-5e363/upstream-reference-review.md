@@ -25,6 +25,16 @@ Relevant immutable source paths under
 - `PaperReferences.lean`: references selected inside the supplied retained
   frame family, with no replacement frame selection.
 
+During final validation, PR #219 merged the physical phase-slice construction
+into main `66fd24c6e772ed443a11acc99ccca074eee4425a`. The reviewer independently
+re-read `ReferencePhase.lean` and `PaperPhaseContract.lean` at that immutable
+merged commit. The original reference fields, `centre_tube`, domain and
+identity-aligned phase are unchanged; the nine-case paper contract retains
+the same compact and moving reference outputs. The exact-field comparison
+below therefore also applies to the merged original record. The optional
+direct-record convenience draft under `docs/research/` remains inactive and
+uncompiled; it does not change the active nine-root inventory.
+
 ## Exact original reference fields
 
 For `D : OriginalReferencePhase u S a0`, the original fields give:
