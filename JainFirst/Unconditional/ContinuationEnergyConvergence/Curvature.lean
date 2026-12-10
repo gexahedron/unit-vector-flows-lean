@@ -3,6 +3,7 @@ module
 public import JainFirst.Floer.ContinuationCurvature
 public import Mathlib.Topology.UniformSpace.CompactConvergence
 import Mathlib.MeasureTheory.Integral.DominatedConvergence
+import Mathlib.Topology.Algebra.IsUniformGroup.Order
 
 /-!
 # Convergence of the original continuation curvature integral
@@ -51,7 +52,7 @@ theorem curvature_tendstoUniformlyOn
     TendstoUniformlyOn
       (fun n z ↦ D.curvature z (stripMap (v n) z))
       (fun z ↦ D.curvature z (stripMap u z)) p A := by
-  letI : CompactSpace A := isCompact_iff_compactSpace.mp hA
+  let : CompactSpace A := isCompact_iff_compactSpace.mp hA
   let vA (n : ι) : C(A, M) :=
     ⟨fun z ↦ stripMap (v n) z, (physicalMap_continuous (v n)).comp continuous_subtype_val⟩
   let uA : C(A, M) :=
@@ -69,8 +70,8 @@ theorem curvature_tendstoUniformlyOn
       (𝓝 (curvature.comp (source.prodMk uA))) :=
     (ContinuousMap.continuous_postcomp curvature).continuousAt.tendsto.comp hgraph
   have h := ContinuousMap.tendsto_iff_tendstoUniformly.1 hcurvature
-  simpa only [tendstoUniformlyOn_iff_tendstoUniformly_comp_coe,
-    Function.comp_def, ContinuousMap.comp_apply, ContinuousMap.prod_eval,
+  apply tendstoUniformlyOn_iff_tendstoUniformly_comp_coe.2
+  simpa only [ContinuousMap.coe_comp, Function.comp_def, ContinuousMap.prod_eval,
     vA, uA, source, curvature, ContinuousMap.coe_mk] using h
 
 /-- Cylindricity reduces the whole-strip curvature integral to its literal

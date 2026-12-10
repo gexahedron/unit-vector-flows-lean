@@ -2,6 +2,8 @@ module
 
 public import JainFirst.Unconditional.ContinuationBreakingFrames.Restored
 public import JainFirst.Floer.V4.PairExistence.SpatialStripMapTopology
+import all JainFirst.Native.SliceStationaryStrips
+import Mathlib.Topology.Constructions.SumProd
 
 /-!
 # One compact image bound before all neck lengths
@@ -107,12 +109,14 @@ theorem exists_uniform_framed_compact_image [ProperSpace M] [Nonempty M]
   let C := closedBall p (max L 0 + ‖incl p‖)
   have hBound : ∀ q : M, incl q ∈ fixedReadoutImage A → q ∈ C := by
     intro q hq
+    have hqL : ‖incl q‖ ≤ L := by
+      simpa only [id_eq] using hL (incl q) hq
     apply mem_closedBall.2
     calc
       dist q p = ‖incl q - incl p‖ := by rw [← hi.dist_eq, dist_eq_norm]
       _ ≤ ‖incl q‖ + ‖incl p‖ := norm_sub_le _ _
       _ ≤ max L 0 + ‖incl p‖ :=
-        add_le_add_right ((hL (incl q) hq).trans (le_max_left _ _)) _
+        add_le_add (hqL.trans (le_max_left L 0)) le_rfl
   refine ⟨C, isCompact_closedBall _ _, ?_⟩
   intro centre S
   constructor

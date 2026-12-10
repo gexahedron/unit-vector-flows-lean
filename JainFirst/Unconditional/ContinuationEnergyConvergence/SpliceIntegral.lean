@@ -60,7 +60,7 @@ theorem integral_leftTruncation_tendsto
     hf.norm
   exact Eventually.of_forall fun z ↦ tendsto_const_nhds.congr'
     ((hb.eventually (eventually_gt_atTop z.1)).mono fun n hn ↦
-      (indicator_of_mem hn).symm)
+      (indicator_of_mem (s := {y : Point | y.1 < b n}) (a := z) hn f).symm)
 
 /-- An integrable original density is exhausted by right half strips. -/
 theorem integral_rightTruncation_tendsto
@@ -74,13 +74,13 @@ theorem integral_rightTruncation_tendsto
     hf.norm
   exact Eventually.of_forall fun z ↦ tendsto_const_nhds.congr'
     ((hb.eventually (eventually_lt_atBot z.1)).mono fun n hn ↦
-      (indicator_of_mem hn).symm)
+      (indicator_of_mem (s := {y : Point | b n < y.1}) (a := z) hn f).symm)
 
 private theorem integrable_spliceWindow {f : Point → ℝ}
     (hf : AEStronglyMeasurable f ν) (c B : ℝ)
     (hB : ∀ z ∈ residualWindow c, ‖f z‖ ≤ B) :
     Integrable ((residualWindow c).indicator f) ν := by
-  haveI : IsFiniteMeasure (ν.restrict (residualWindow c)) :=
+  have : IsFiniteMeasure (Measure.restrict ν (residualWindow c)) :=
     ⟨by rw [Measure.restrict_apply_univ, measure_residualWindow]; norm_num⟩
   apply (integrable_indicator_iff (measurableSet_residualWindow c)).2
   apply (integrable_const B).mono' hf.restrict
@@ -94,10 +94,10 @@ private theorem splice_partition
     f z = leftTruncation left (c - 1 + a) (z + (a, 0)) +
       rightTruncation right (c + 1 + b) (z + (b, 0)) +
       (residualWindow c).indicator f z := by
-  have hleft : (z + (a, 0)).1 < c - 1 + a ↔ z.1 < c - 1 := by
-    simp only [Prod.fst_add, add_lt_add_iff_right]
-  have hright : c + 1 + b < (z + (b, 0)).1 ↔ c + 1 < z.1 := by
-    simp only [Prod.fst_add, add_lt_add_iff_right]
+  have hleft : z + (a, 0) ∈ {y : Point | y.1 < c - 1 + a} ↔ z.1 < c - 1 := by
+    simp only [mem_setOf_eq, Prod.fst_add, add_lt_add_iff_right]
+  have hright : z + (b, 0) ∈ {y : Point | c + 1 + b < y.1} ↔ c + 1 < z.1 := by
+    simp only [mem_setOf_eq, Prod.fst_add, add_lt_add_iff_right]
   by_cases hLz : z.1 < c - 1
   · have hRz : ¬c + 1 < z.1 := by linarith
     have hW : z ∉ residualWindow c := by
@@ -105,22 +105,25 @@ private theorem splice_partition
       have hh := (mem_residualWindow_iff.mp hzW).1
       have := (abs_le.mp hh).1
       linarith
-    simp only [leftTruncation, rightTruncation, indicator_of_mem (hleft.mpr hLz),
-      indicator_of_notMem (mt hright.mp hRz), indicator_of_notMem hW, add_zero,
-      hL z hz hLz]
+    rw [leftTruncation, rightTruncation, indicator_of_mem (hleft.mpr hLz) left,
+      indicator_of_notMem (mt hright.mp hRz) right, indicator_of_notMem hW f,
+      add_zero, add_zero]
+    exact hL z hz hLz
   · by_cases hRz : c + 1 < z.1
     · have hW : z ∉ residualWindow c := by
         intro hzW
         have hh := (mem_residualWindow_iff.mp hzW).1
         have := (abs_le.mp hh).2
         linarith
-      simp only [leftTruncation, rightTruncation, indicator_of_notMem (mt hleft.mp hLz),
-        indicator_of_mem (hright.mpr hRz), indicator_of_notMem hW, zero_add, add_zero,
-        hR z hz hRz]
+      rw [leftTruncation, rightTruncation, indicator_of_notMem (mt hleft.mp hLz) left,
+        indicator_of_mem (hright.mpr hRz) right, indicator_of_notMem hW f,
+        zero_add, add_zero]
+      exact hR z hz hRz
     · have hW : z ∈ residualWindow c :=
         mem_residualWindow_iff.mpr ⟨abs_le.mpr ⟨by linarith, by linarith⟩, hz⟩
-      simp only [leftTruncation, rightTruncation, indicator_of_notMem (mt hleft.mp hLz),
-        indicator_of_notMem (mt hright.mp hRz), indicator_of_mem hW, zero_add]
+      rw [leftTruncation, rightTruncation, indicator_of_notMem (mt hleft.mp hLz) left,
+        indicator_of_notMem (mt hright.mp hRz) right, indicator_of_mem hW f,
+        zero_add, zero_add]
 
 /-- Exact exterior agreement and a bounded width-two transition imply
 integrability on the infinite original strip. -/
@@ -130,10 +133,10 @@ theorem integrable_of_moving_splice
     (hL : ∀ z ∈ openStrip, z.1 < c - 1 → f z = left (z + (a, 0)))
     (hR : ∀ z ∈ openStrip, c + 1 < z.1 → f z = right (z + (b, 0)))
     (hB : ∀ z ∈ residualWindow c, ‖f z‖ ≤ B) : Integrable f ν := by
-  have hli := (integrable_leftTruncation hl (c - 1 + a)).comp_measurePreserving
-    (measurePreserving_stripTranslate a)
-  have hri := (integrable_rightTruncation hr (c + 1 + b)).comp_measurePreserving
-    (measurePreserving_stripTranslate b)
+  have hli := (measurePreserving_stripTranslate a).integrable_comp_of_integrable
+    (integrable_leftTruncation hl (c - 1 + a))
+  have hri := (measurePreserving_stripTranslate b).integrable_comp_of_integrable
+    (integrable_rightTruncation hr (c + 1 + b))
   apply ((hli.add hri).add (integrable_spliceWindow hf c B hB)).congr
   filter_upwards [openStrip_ae] with z hz
   exact (splice_partition hL hR z hz).symm
@@ -169,10 +172,10 @@ theorem integral_tendsto_of_moving_splice
   simp only [add_zero] at hsum
   apply hsum.congr'
   filter_upwards [hf, hL, hR, hB] with n hfn hLn hRn hBn
-  have hli := (integrable_leftTruncation hl (c n - 1 + a n)).comp_measurePreserving
-    (measurePreserving_stripTranslate (a n))
-  have hri := (integrable_rightTruncation hr (c n + 1 + b n)).comp_measurePreserving
-    (measurePreserving_stripTranslate (b n))
+  have hli := (measurePreserving_stripTranslate (a n)).integrable_comp_of_integrable
+    (integrable_leftTruncation hl (c n - 1 + a n))
+  have hri := (measurePreserving_stripTranslate (b n)).integrable_comp_of_integrable
+    (integrable_rightTruncation hr (c n + 1 + b n))
   have hmi := integrable_spliceWindow hfn (c n) (ε n) hBn
   symm
   calc

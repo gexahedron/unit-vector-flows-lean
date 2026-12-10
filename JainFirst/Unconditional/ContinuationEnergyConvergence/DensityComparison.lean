@@ -23,6 +23,7 @@ open scoped ENNReal
 namespace JainFirst.Unconditional.ContinuationEnergyConvergence
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 1500000
 
 variable {W : Type*} [NormedAddCommGroup W] [NormedSpace ℝ W]
@@ -44,7 +45,7 @@ theorem abs_quadratic_sub_le
       (2 * L) * (‖v - w‖ * ‖w‖) + η * ‖w‖ ^ 2 := by
   have hdecomp : B v v - C w w =
       B (v - w) (v - w) + B (v - w) w + B w (v - w) + (B - C) w w := by
-    simp only [map_sub, ContinuousLinearMap.sub_apply]
+    simp only [map_sub, sub_apply]
     ring
   have h₁ := (abs_bilinear_apply_le B (v - w) (v - w)).trans
     (mul_le_mul_of_nonneg_right
@@ -58,14 +59,16 @@ theorem abs_quadratic_sub_le
   have h₄ := (abs_bilinear_apply_le (B - C) w w).trans
     (mul_le_mul_of_nonneg_right
       (mul_le_mul_of_nonneg_right hη (norm_nonneg _)) (norm_nonneg _))
+  have htriangle (a b : ℝ) : |a + b| ≤ |a| + |b| := by
+    simpa only [Real.norm_eq_abs] using norm_add_le a b
   rw [hdecomp]
   calc
     _ ≤ |B (v - w) (v - w) + B (v - w) w + B w (v - w)| + |(B - C) w w| :=
-      abs_add _ _
+      htriangle _ _
     _ ≤ (|B (v - w) (v - w) + B (v - w) w| + |B w (v - w)|) +
-        |(B - C) w w| := add_le_add_right (abs_add _ _) _
+        |(B - C) w w| := add_le_add (htriangle _ _) le_rfl
     _ ≤ ((|B (v - w) (v - w)| + |B (v - w) w|) + |B w (v - w)|) +
-        |(B - C) w w| := add_le_add_right (add_le_add_right (abs_add _ _) _) _
+        |(B - C) w w| := add_le_add (add_le_add (htriangle _ _) le_rfl) le_rfl
     _ ≤ ((L * ‖v - w‖ * ‖v - w‖ + L * ‖v - w‖ * ‖w‖) +
         L * ‖w‖ * ‖v - w‖) + η * ‖w‖ * ‖w‖ :=
       add_le_add (add_le_add (add_le_add h₁ h₂) h₃) h₄
@@ -75,6 +78,7 @@ section Integral
 
 variable {X : Type*} [MeasurableSpace X] {μ : Measure X}
 
+omit [NormedSpace ℝ W] in
 /-- Cauchy--Schwarz in the squared-integral interface used by the retained
 weighted Sobolev correction estimates. -/
 theorem integral_norm_mul_le_sqrt
@@ -105,10 +109,11 @@ theorem integrable_quadratic_of_bound
     hmeas
   filter_upwards [hbound] with x hx
   rw [Real.norm_eq_abs]
+  have hn : ‖B x‖ * ‖v x‖ * ‖v x‖ ≤ L * ‖v x‖ * ‖v x‖ :=
+    mul_le_mul_of_nonneg_right
+      (mul_le_mul_of_nonneg_right hx (norm_nonneg (v x))) (norm_nonneg (v x))
   exact (abs_bilinear_apply_le (B x) (v x) (v x)).trans
-    (by simpa only [pow_two, mul_assoc] using
-      mul_le_mul_of_nonneg_right
-        (mul_le_mul_of_nonneg_right hx (norm_nonneg (v x))) (norm_nonneg (v x)))
+    (by simpa only [pow_two, mul_assoc] using hn)
 
 /-- Quantitative comparison of the two literal quadratic integrals. -/
 theorem integral_quadratic_difference_bound
@@ -126,8 +131,9 @@ theorem integral_quadratic_difference_bound
     filter_upwards [hbound, hclose] with x hx hd
     calc
       ‖C x‖ = ‖B x + (C x - B x)‖ := by congr 1; abel
-      _ ≤ ‖B x‖ + ‖C x - B x‖ := norm_add_le _ _
-      _ = ‖B x‖ + ‖B x - C x‖ := by rw [norm_sub_rev]
+      _ ≤ ‖B x‖ + ‖C x - B x‖ := norm_add_le (B x) (C x - B x)
+      _ = ‖B x‖ + ‖B x - C x‖ :=
+        congrArg (fun t : ℝ ↦ ‖B x‖ + t) (norm_sub_rev (C x) (B x))
       _ ≤ L + η := add_le_add hx hd
   have hiB := integrable_quadratic_of_bound B v hB hv hbound
   have hiC := integrable_quadratic_of_bound C w hC hw hCb
@@ -149,15 +155,24 @@ theorem integral_quadratic_difference_bound
         (2 * L) * (‖v x - w x‖ * ‖w x‖) + η * ‖w x‖ ^ 2 ∂μ := by
       apply integral_mono_ae (hiB.sub hiC).norm hiBound
       filter_upwards [hbound, hclose] with x hx hxc
-      simpa only [Real.norm_eq_abs] using abs_quadratic_sub_le (B x) (C x) (v x) (w x) hx hxc
+      simpa only [Pi.sub_apply, Real.norm_eq_abs] using
+        abs_quadratic_sub_le (B x) (C x) (v x) (w x) hx hxc
     _ = L * (∫ x, ‖v x - w x‖ ^ 2 ∂μ) +
         (2 * L) * (∫ x, ‖v x - w x‖ * ‖w x‖ ∂μ) +
         η * (∫ x, ‖w x‖ ^ 2 ∂μ) := by
-      rw [integral_add ((hiD.const_mul L).add (hiDW.const_mul (2 * L))) (hiW.const_mul η),
-        integral_add (hiD.const_mul L) (hiDW.const_mul (2 * L))]
+      rw [integral_add
+        (f := fun x ↦ L * ‖v x - w x‖ ^ 2 + (2 * L) * (‖v x - w x‖ * ‖w x‖))
+        (g := fun x ↦ η * ‖w x‖ ^ 2)
+        ((hiD.const_mul L).add (hiDW.const_mul (2 * L))) (hiW.const_mul η),
+        integral_add
+          (f := fun x ↦ L * ‖v x - w x‖ ^ 2)
+          (g := fun x ↦ (2 * L) * (‖v x - w x‖ * ‖w x‖))
+          (hiD.const_mul L) (hiDW.const_mul (2 * L))]
       simp only [integral_const_mul]
-    _ ≤ _ := add_le_add_right (add_le_add_left
-      (mul_le_mul_of_nonneg_left (integral_norm_mul_le_sqrt hd hw) (by positivity)) _) _
+    _ ≤ _ := add_le_add
+      (add_le_add le_rfl
+        (mul_le_mul_of_nonneg_left (integral_norm_mul_le_sqrt hd hw)
+          (show (0 : ℝ) ≤ 2 * L by positivity))) le_rfl
 
 /-- Vanishing square-integrable velocity error and uniformly vanishing
 coefficient error imply convergence of the original quadratic integrals.
@@ -188,7 +203,7 @@ theorem tendsto_integral_quadratic_difference
   have hη : 0 < η := by dsimp [η]; positivity
   have hηS : η * S ≤ ε / 2 := by
     have hden : 2 * (S + 1) ≠ 0 := by positivity
-    have hidentity : η * (S + 1) = ε / 2 := by dsimp [η]; field_simp; ring
+    have hidentity : η * (S + 1) = ε / 2 := by dsimp [η]; field_simp
     nlinarith
   have hs := hsmall.eventually (gt_mem_nhds (half_pos hε))
   filter_upwards [hB, hC, hv, hw, hLb, hSb, hclose η hη, hs] with n hnB hnC hnv hnw hnL hnS hnclose hns
@@ -203,8 +218,10 @@ theorem tendsto_integral_quadratic_difference
           Real.sqrt (∫ x, ‖w n x‖ ^ 2 ∂μ)) + η * (∫ x, ‖w n x‖ ^ 2 ∂μ) := h
     _ ≤ L * (∫ x, ‖v n x - w n x‖ ^ 2 ∂μ) +
         (2 * L) * (Real.sqrt (∫ x, ‖v n x - w n x‖ ^ 2 ∂μ) * Real.sqrt S) + ε / 2 := by
-      exact add_le_add (add_le_add_left
-        (mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left hsqrt hnonneg) (by positivity)) _)
+      exact add_le_add
+        (add_le_add le_rfl
+          (mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left hsqrt hnonneg)
+            (show (0 : ℝ) ≤ 2 * L by positivity)))
         ((mul_le_mul_of_nonneg_left hnS hη.le).trans hηS)
     _ < ε := by linarith
 

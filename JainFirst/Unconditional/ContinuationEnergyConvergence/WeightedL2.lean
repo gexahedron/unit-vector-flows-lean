@@ -3,6 +3,7 @@ module
 public import JainFirst.Native.StripAnalysis.SquareIntegrable
 public import Mathlib.MeasureTheory.Function.LpSeminorm.LpNorm
 import Mathlib.MeasureTheory.Function.L2Space
+import all JainFirst.Floer.V4.PinnedEnds
 
 /-!
 # Quantitative L2 control at the original positive strip weight
@@ -64,9 +65,11 @@ theorem integral_sq_norm_eq_lpNorm_sq {f : α → V} (hf : MemLp f 2 μ) :
     exact congrArg ENNReal.toReal (eLpNorm_norm f hf.aestronglyMeasurable)
   calc
     (∫ z, ‖f z‖ ^ 2 ∂μ) = ∫ z, (g z) ^ 2 ∂μ :=
-      integral_congr_ae (hg.mono fun _ h ↦ by rw [h])
+      integral_congr_ae (hg.mono fun _ h ↦
+        (congrArg (fun t : ℝ ↦ t ^ 2) h).symm)
     _ = inner ℝ g g := by
-      simp only [L2.inner_def, real_inner_eq_mul, pow_two]
+      rw [L2.inner_def]
+      simp only [real_inner_self_eq_norm_sq, Real.norm_eq_abs, sq_abs]
     _ = ‖g‖ ^ 2 := real_inner_self_eq_norm_sq g
     _ = (lpNorm f 2 μ) ^ 2 := by rw [hnorm]
 
@@ -104,9 +107,10 @@ theorem exists_unweightedStripJet_lpNorm_le {δ : ℝ} (hδ : 0 < δ) :
       (b : StripW1p δ planes 4),
       lpNorm (fun z : Point ↦ Real.exp (-δ * |z.1|) • b.val z) 2 ν ≤ C * ‖b‖ := by
   let C := lpNorm (fun z : Point ↦ Real.exp (-δ * |z.1|)) 4 ν + 1
-  refine ⟨C, by dsimp [C]; positivity, fun planes b ↦ ?_⟩
-  exact (unweightedStripJet_lpNorm_le hδ planes b).trans
-    (mul_le_mul_of_nonneg_right (by dsimp [C]; linarith) (norm_nonneg b))
+  refine ⟨C, ?_, fun planes b ↦ ?_⟩
+  · exact add_pos_of_nonneg_of_pos lpNorm_nonneg zero_lt_one
+  · exact (unweightedStripJet_lpNorm_le hδ planes b).trans
+      (mul_le_mul_of_nonneg_right (by dsimp [C]; linarith) (norm_nonneg b))
 
 /-- Small original weighted norms imply unweighted L2 convergence of the
 full jet even when the retained boundary planes vary with the neck. -/

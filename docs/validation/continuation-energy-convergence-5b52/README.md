@@ -120,3 +120,19 @@ hash and unchanged contract are recorded in `weighted-l2-api-repair.json`
 and the final section of `api-elaboration-review.md`. Earlier source-hash
 snapshots describe their stated parent/checkpoint, not this later repair.
 No successful compiler receipt or blueprint closure is implied.
+
+## First genuine hosted compiler result
+
+Scoped run 48428233687 completed with a failed build of the earlier e58 source.
+The authenticated donor restored successfully; Lake built NeckLimit and
+FamilyContract, and reported errors in six other owned roots. The strict
+fresh/audit acceptance stage did not complete. Complete diagnostics and exact
+provenance are now stored in `hosted-e58/job.log` and
+`hosted-e58/receipt.json`.
+
+The next source batch repairs those six roots against current b077 source,
+with exact hashes and independent source/API review recorded in
+`hosted-diagnostic-repairs.md` and the receipt. These repairs still need a
+new compiler run. The action stays Open, and the full paper theorem remains
+unaccepted. Earlier statements that no hosted diagnostics were available are
+historical checkpoints, superseded by this result.

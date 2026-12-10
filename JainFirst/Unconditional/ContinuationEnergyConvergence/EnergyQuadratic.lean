@@ -123,7 +123,7 @@ variable {W : Type} [NormedAddCommGroup W] [NormedSpace ℝ W]
 
 /-- A two-form written as an ordinary continuous bilinear map. -/
 def twoFormBilinear (α : W [⋀^Fin 2]→L[ℝ] ℝ) : W →L[ℝ] W →L[ℝ] ℝ :=
-  (continuousMultilinearCurryFin1 ℝ W ℝ).toContinuousLinearMap.comp
+  (continuousMultilinearCurryFin1 ℝ W ℝ).toContinuousLinearEquiv.toContinuousLinearMap.comp
     α.toContinuousMultilinearMap.curryLeft
 
 @[simp] theorem twoFormBilinear_apply
@@ -138,7 +138,7 @@ theorem continuous_twoFormBilinear :
     Continuous (twoFormBilinear (W := W)) := by
   exact ((continuousMultilinearCurryLeftEquiv ℝ (fun _ : Fin 2 ↦ W) ℝ).continuous.comp
     ContinuousAlternatingMap.continuous_toContinuousMultilinearMap).const_clm_comp
-      (continuousMultilinearCurryFin1 ℝ W ℝ).toContinuousLinearMap
+      (continuousMultilinearCurryFin1 ℝ W ℝ).toContinuousLinearEquiv.toContinuousLinearMap
 
 end Bilinear
 
@@ -162,7 +162,9 @@ def ambientTameBilinear (q : Point × W) : W →L[ℝ] W →L[ℝ] ℝ :=
     ambientTameBilinear D i normalize q v w =
       mpullback 𝓘(ℝ, W) I normalize form.val q.2
         ![v, continuationSpatialAmbientStructure i normalize D.complexStructure q w] := by
-  simp [ambientTameBilinear]
+  exact twoFormBilinear_apply
+    (mpullback 𝓘(ℝ, W) I normalize form.val q.2) v
+    (continuationSpatialAmbientStructure i normalize D.complexStructure q w)
 
 /-- Continuity holds on the actual normalization domain; no global
 compactness or properness of the target is assumed. -/
@@ -200,8 +202,14 @@ theorem ambientTameBilinear_apply_inclusion {O : Set W}
   rw [ambientTameBilinear_apply,
     continuationSpatialAmbientStructure_apply_inclusion i normalize D.complexStructure hO hi
       hNormalize (fun p _ ↦ hImage (mem_range_self p)) hLeft]
-  rw [SmoothBundleForm.eval₂_apply, ← hform, mpullback_apply_pair]
-  rfl
+  change α (i x)
+      ![mfderiv I 𝓘(ℝ, W) i x v,
+        mfderiv I 𝓘(ℝ, W) i x (D.complexStructure.tangentEndomorphism (z, x) w)] =
+    form.eval₂ x v (D.complexStructure.tangentEndomorphism (z, x) w)
+  rw [SmoothBundleForm.eval₂_apply]
+  exact (mpullback_apply_pair i α x v
+    (D.complexStructure.tangentEndomorphism (z, x) w)).symm.trans
+      (DFunLike.congr_fun hform ![v, D.complexStructure.tangentEndomorphism (z, x) w])
 
 /-- The same coefficient computes the tame density of any smooth map,
 including the original preglue before correction. -/
@@ -216,7 +224,11 @@ theorem tameDensity_eq_ambient {O : Set W}
       (fderiv ℝ (i ∘ stripMap q) z (1, 0)) := by
   have hchain := mfderiv_comp z (hi.mdifferentiableAt (by simp)) hq
   rw [mfderiv_eq_fderiv] at hchain
-  rw [DFunLike.congr_fun hchain (1, 0)]
+  have hvelocity : fderiv ℝ (i ∘ stripMap q) z (1, 0) =
+      mfderiv I 𝓘(ℝ, W) i (stripMap q z)
+        (mfderiv 𝓘(ℝ, Point) I (stripMap q) z (1, 0)) :=
+    DFunLike.congr_fun hchain (1, 0)
+  rw [hvelocity]
   exact (ambientTameBilinear_apply_inclusion D i normalize hO hi hNormalize hImage hLeft z
     (stripMap q z) _ _).symm
 
