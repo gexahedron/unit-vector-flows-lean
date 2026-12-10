@@ -6,6 +6,7 @@ on:
     paths:
       - '.github/workflows/identity-cache-export-aa863.yml'
       - '.github/scripts/identity-cache-export-aa863.py'
+      - '.github/scripts/identity-cache-check-aa863.py'
       - 'ci/cache-transport/identity-aa863.json'
 
 permissions:
@@ -20,7 +21,7 @@ jobs:
   export:
     if: github.repository == 'gexahedron/unit-vector-flows-lean' && github.ref == 'refs/heads/codex/identity-cache-transport-20261210-aa863'
     runs-on: ubuntu-24.04
-    timeout-minutes: 90
+    timeout-minutes: 120
     steps:
       - name: Check out the exact transport helper
         uses: actions/checkout@v4
@@ -34,12 +35,13 @@ jobs:
       - name: Check out the exact source snapshot without evidence archives
         uses: actions/checkout@v4
         with:
-          ref: 30dfdad5fc88cc08436c3f1e4a98f24134aad287
+          ref: 3e9df6c774885e85041f0dc29f99f88d91411de6
           path: source
           persist-credentials: false
           sparse-checkout: |
             JainFirst
             tools/lean
+            ci/lean/contributions
       - name: Install and verify the official pinned compiler
         shell: bash
         run: |
@@ -55,10 +57,36 @@ jobs:
           rm "$compiler_root/lean.tar.zst"
           echo "$compiler_root/lean-4.36.0-linux/bin" >> "$GITHUB_PATH"
       - name: Restore only native cache hits and export bounded authenticated chunks
+        id: export
         env:
           GH_TOKEN: ${{ github.token }}
           PYTHONDONTWRITEBYTECODE: '1'
         run: python3 -u helper/.github/scripts/identity-cache-export-aa863.py
+      - name: Check exact PR205 sources after native dependency-cache guards
+        id: proof
+        if: steps.export.outcome == 'success'
+        continue-on-error: true
+        env:
+          PYTHONDONTWRITEBYTECODE: '1'
+        run: |
+          python3 -m py_compile helper/.github/scripts/identity-cache-check-aa863.py
+          python3 -u helper/.github/scripts/identity-cache-check-aa863.py
+      - name: Preserve guarded compiler diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: identity-cache-aa863-proof-evidence-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            identity-cache-aa863/proof-evidence/*.json
+            identity-cache-aa863/proof-evidence/*.log
+            identity-cache-aa863/proof-evidence/state/plan.json
+            identity-cache-aa863/proof-evidence/state/latest.json
+            identity-cache-aa863/proof-evidence/state/runs/*/*.json
+            identity-cache-aa863/proof-evidence/state/runs/*/logs/*.log
+            identity-cache-aa863/proof-evidence/state/runs/*/strict/JainFirst/Unconditional/RelativeIdentityRegularity/**
+          retention-days: 14
+          compression-level: 6
+          if-no-files-found: warn
       - name: Preserve transport metadata and the no-build probe log
         if: always()
         uses: actions/upload-artifact@v4
@@ -1366,3 +1394,6 @@ jobs:
           retention-days: 14
           compression-level: 0
           if-no-files-found: error
+      - name: Expose failed guarded compiler checks after preserving cache progress
+        if: ${{ always() && steps.proof.outcome == 'failure' }}
+        run: exit 1
