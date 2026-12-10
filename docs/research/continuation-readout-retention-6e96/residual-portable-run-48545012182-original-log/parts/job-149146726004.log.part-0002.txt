@@ -1,0 +1,330 @@
+2026-12-10T12:29:57.0089609Z Restored 2 cache/progress files; proof acceptance remains separate.
+2026-12-10T12:29:57.0257945Z ##[group]Run echo "key=$(python3 tools/lean/ci.py key)" >> "$GITHUB_OUTPUT"
+2026-12-10T12:29:57.0258361Z [36;1mecho "key=$(python3 tools/lean/ci.py key)" >> "$GITHUB_OUTPUT"[0m
+2026-12-10T12:29:57.0297398Z shell: /usr/bin/bash -e {0}
+2026-12-10T12:29:57.0297615Z env:
+2026-12-10T12:29:57.0297814Z   BASE_SHA: 2a7ff96c61da7a23836c93b6dba507154f5fedbf
+2026-12-10T12:29:57.0298065Z   INPUT_MODULES: 
+2026-12-10T12:29:57.0298415Z   INPUT_CONTRIBUTION: ci/lean/contributions/continuation-residual-reader-20261210-6e96.json
+2026-12-10T12:29:57.0298851Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-10T12:29:57.0299393Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-10T12:29:57.0299759Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-10T12:29:57.0300060Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-10T12:29:57.0300363Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-10T12:29:57.0300747Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-10T12:29:57.0301015Z ##[endgroup]
+2026-12-10T12:29:57.2007957Z ##[group]Run args=()
+2026-12-10T12:29:57.2008188Z [36;1margs=()[0m
+2026-12-10T12:29:57.2008412Z [36;1mif [[ -n "$BASE_SHA" && ! "$BASE_SHA" =~ ^0+$ ]]; then[0m
+2026-12-10T12:29:57.2008767Z [36;1m  # Match the planner's topic scope for manifest discovery as well.[0m
+2026-12-10T12:29:57.2009304Z [36;1m  BASE_SHA="$(git merge-base "$BASE_SHA" HEAD)"[0m
+2026-12-10T12:29:57.2009561Z [36;1m  args+=(--base "$BASE_SHA")[0m
+2026-12-10T12:29:57.2009764Z [36;1mfi[0m
+2026-12-10T12:29:57.2009937Z [36;1mif [[ -n "$INPUT_MODULES" ]]; then[0m
+2026-12-10T12:29:57.2010179Z [36;1m  read -ra modules <<< "$INPUT_MODULES"[0m
+2026-12-10T12:29:57.2010489Z [36;1m  for module in "${modules[@]}"; do args+=(--module "$module"); done[0m
+2026-12-10T12:29:57.2010786Z [36;1mfi[0m
+2026-12-10T12:29:57.2010966Z [36;1mcontribution="$INPUT_CONTRIBUTION"[0m
+2026-12-10T12:29:57.2011295Z [36;1mif [[ -z "$contribution" && -n "$BASE_SHA" && ! "$BASE_SHA" =~ ^0+$ ]]; then[0m
+2026-12-10T12:29:57.2011763Z [36;1m  mapfile -t manifests < <(git diff --name-only --diff-filter=AM "$BASE_SHA" -- \[0m
+2026-12-10T12:29:57.2012128Z [36;1m    'ci/lean/contributions/*.json')[0m
+2026-12-10T12:29:57.2012435Z [36;1m  if [[ "${#manifests[@]}" -eq 1 ]]; then contribution="${manifests[0]}"; fi[0m
+2026-12-10T12:29:57.2012719Z [36;1mfi[0m
+2026-12-10T12:29:57.2012892Z [36;1mif [[ -n "$contribution" ]]; then[0m
+2026-12-10T12:29:57.2013131Z [36;1m  args+=(--contribution "$contribution")[0m
+2026-12-10T12:29:57.2013385Z [36;1m  echo 'fresh=true' >> "$GITHUB_OUTPUT"[0m
+2026-12-10T12:29:57.2013627Z [36;1melse[0m
+2026-12-10T12:29:57.2013802Z [36;1m  echo 'fresh=false' >> "$GITHUB_OUTPUT"[0m
+2026-12-10T12:29:57.2014021Z [36;1mfi[0m
+2026-12-10T12:29:57.2014212Z [36;1mpython3 tools/lean/ci.py plan "${args[@]}"[0m
+2026-12-10T12:29:57.2014689Z [36;1mpython3 -c 'import json; print("has-roots=" + str(bool(json.load(open(".lean-ci/plan.json"))["roots"])).lower())' >> "$GITHUB_OUTPUT"[0m
+2026-12-10T12:29:57.2053234Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-10T12:29:57.2053507Z env:
+2026-12-10T12:29:57.2053710Z   BASE_SHA: 2a7ff96c61da7a23836c93b6dba507154f5fedbf
+2026-12-10T12:29:57.2053955Z   INPUT_MODULES: 
+2026-12-10T12:29:57.2054282Z   INPUT_CONTRIBUTION: ci/lean/contributions/continuation-residual-reader-20261210-6e96.json
+2026-12-10T12:29:57.2054698Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-10T12:29:57.2055039Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-10T12:29:57.2055370Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-10T12:29:57.2055662Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-10T12:29:57.2055951Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-10T12:29:57.2056248Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-10T12:29:57.2056661Z ##[endgroup]
+2026-12-10T12:29:58.2735456Z {
+2026-12-10T12:29:58.2735842Z   "schema": "jain-lean-checkpoint-v1",
+2026-12-10T12:29:58.2736343Z   "action": "continuation-maps--breaking-sliced-inverse",
+2026-12-10T12:29:58.2736827Z   "base": "2a7ff96c61da7a23836c93b6dba507154f5fedbf",
+2026-12-10T12:29:58.2737294Z   "comparison_base": "2a7ff96c61da7a23836c93b6dba507154f5fedbf",
+2026-12-10T12:29:58.2737798Z   "source_commit": "2321bd20c5d10aebd82d392cdb5025e122598e4d",
+2026-12-10T12:29:58.2738196Z   "roots": [
+2026-12-10T12:29:58.2738581Z     "JainFirst.Analysis.SpatialChartHamiltonianResidualCorrection",
+2026-12-10T12:29:58.2739003Z     "JainFirst.Pairwise.NativeContinuationPreglueReadoutResidualBound",
+2026-12-10T12:29:58.2739754Z     "JainFirst.Pairwise.NativeContinuationPreglueResidualReaderAudit"
+2026-12-10T12:29:58.2740051Z   ],
+2026-12-10T12:29:58.2740200Z   "audits": [
+2026-12-10T12:29:58.2740466Z     "JainFirst.Pairwise.NativeContinuationPreglueResidualReaderAudit"
+2026-12-10T12:29:58.2740775Z   ],
+2026-12-10T12:29:58.2740951Z   "whole_project": false,
+2026-12-10T12:29:58.2741142Z   "source_sha256": {
+2026-12-10T12:29:58.2742023Z     "JainFirst.Analysis.SpatialChartHamiltonianResidualCorrection": "9bf722dba2a4f24aaa0a551b9a096692b1f29944ae1a29b03b3f7182c980ba66",
+2026-12-10T12:29:58.2742978Z     "JainFirst.Pairwise.NativeContinuationPreglueReadoutResidualBound": "28543e7d943377a45b724f55a79eddfca549304b4055f72e95e3c82b469303bb",
+2026-12-10T12:29:58.2743768Z     "JainFirst.Pairwise.NativeContinuationPreglueResidualReaderAudit": "76ca01da57db2f814cf4115df6df80b5995d517cabcb8e9c368b038ddf05c038"
+2026-12-10T12:29:58.2744261Z   },
+2026-12-10T12:29:58.2744417Z   "changed_paths": [
+2026-12-10T12:29:58.2744737Z     "JainFirst/Pairwise/NativeContinuationPreglueReadoutResidualBound.lean",
+2026-12-10T12:29:58.2745237Z     "docs/validation/continuation-residual-reader-6e96/failed-run-48524213011-attempt1/README.md",
+2026-12-10T12:29:58.2745764Z     "docs/validation/continuation-residual-reader-6e96/failed-run-48524213011-attempt1/REPAIR.json",
+2026-12-10T12:29:58.2746351Z     "docs/validation/continuation-residual-reader-6e96/failed-run-48524213011-attempt1/artifact-api.json",
+2026-12-10T12:29:58.2746967Z     "docs/validation/continuation-residual-reader-6e96/failed-run-48524213011-attempt1/independent-source-repair-review.md",
+2026-12-10T12:29:58.2747599Z     "docs/validation/continuation-residual-reader-6e96/failed-run-48524213011-attempt1/readable/index.json",
+2026-12-10T12:29:58.2748197Z     "docs/validation/continuation-residual-reader-6e96/failed-run-48524213011-attempt1/readable/pins/lake-manifest.json",
+2026-12-10T12:29:58.2748813Z     "docs/validation/continuation-residual-reader-6e96/failed-run-48524213011-attempt1/readable/pins/lakefile.toml",
+2026-12-10T12:29:58.2749585Z     "docs/validation/continuation-residual-reader-6e96/failed-run-48524213011-attempt1/readable/pins/lean-toolchain",
+2026-12-10T12:29:58.2750214Z     "docs/validation/continuation-residual-reader-6e96/failed-run-48524213011-attempt1/readable/run/logs/incremental.log",
+2026-12-10T12:29:58.2750818Z     "docs/validation/continuation-residual-reader-6e96/failed-run-48524213011-attempt1/readable/run/plan.json",
+2026-12-10T12:29:58.2751393Z     "docs/validation/continuation-residual-reader-6e96/failed-run-48524213011-attempt1/readable/run/summary.json",
+2026-12-10T12:29:58.2752154Z     "docs/validation/continuation-residual-reader-6e96/failed-run-48524213011-attempt1/readable/source/JainFirst/Analysis/SpatialChartHamiltonianResidualCorrection.lean",
+2026-12-10T12:29:58.2753097Z     "docs/validation/continuation-residual-reader-6e96/failed-run-48524213011-attempt1/readable/source/JainFirst/Pairwise/NativeContinuationPreglueReadoutResidualBound.lean",
+2026-12-10T12:29:58.2754044Z     "docs/validation/continuation-residual-reader-6e96/failed-run-48524213011-attempt1/readable/source/JainFirst/Pairwise/NativeContinuationPreglueResidualReaderAudit.lean",
+2026-12-10T12:29:58.2754979Z     "docs/validation/continuation-residual-reader-6e96/failed-run-48524213011-attempt1/readable/source/ci/lean/contributions/continuation-residual-reader-20261210-6e96.json"
+2026-12-10T12:29:58.2755900Z   ]
+2026-12-10T12:29:58.2756047Z }
+2026-12-10T12:29:58.3041769Z ##[group]Run test "46bc52e7df9951794fac271d46a5013a" = '46bc52e7df9951794fac271d46a5013a'
+2026-12-10T12:29:58.3042318Z [36;1mtest "46bc52e7df9951794fac271d46a5013a" = '46bc52e7df9951794fac271d46a5013a'[0m
+2026-12-10T12:29:58.3042663Z [36;1mpython3 - <<'PYPRODUCER'[0m
+2026-12-10T12:29:58.3042914Z [36;1mimport base64, hashlib, json, subprocess[0m
+2026-12-10T12:29:58.3043164Z [36;1mfrom pathlib import Path[0m
+2026-12-10T12:29:58.3043408Z [36;1mrepo = "gexahedron/unit-vector-flows-lean"[0m
+2026-12-10T12:29:58.3043702Z [36;1mproducer = "3571ea2d62fa0b1fb2a0f9850890101c785cc851"[0m
+2026-12-10T12:29:58.3044013Z [36;1mproof = "2a7ff96c61da7a23836c93b6dba507154f5fedbf"[0m
+2026-12-10T12:29:58.3044265Z [36;1mdef api(path):[0m
+2026-12-10T12:29:58.3044618Z [36;1m    return json.loads(subprocess.check_output(["gh", "api", f"repos/{repo}/{path}"], text=True))[0m
+2026-12-10T12:29:58.3045038Z [36;1mrun = api("actions/runs/48524213011")[0m
+2026-12-10T12:29:58.3045322Z [36;1massert run["id"] == 48524213011[0m
+2026-12-10T12:29:58.3045663Z [36;1massert run["repository"]["full_name"] == repo and run["repository"]["id"] == 1477884363[0m
+2026-12-10T12:29:58.3046130Z [36;1massert run["head_repository"]["full_name"] == repo and run["head_repository"]["id"] == 1477884363[0m
+2026-12-10T12:29:58.3046599Z [36;1massert run["path"] == ".github/workflows/residual-reader-reviewed-cache-6e96.yml"[0m
+2026-12-10T12:29:58.3046954Z [36;1massert run["event"] == "push"[0m
+2026-12-10T12:29:58.3047194Z [36;1massert run["head_sha"] == producer[0m
+2026-12-10T12:29:58.3047524Z [36;1massert run["head_branch"] == "validation/continuation-residual-reader-6e96"[0m
+2026-12-10T12:29:58.3047903Z [36;1mattempt = api("actions/runs/48524213011/attempts/1")[0m
+2026-12-10T12:29:58.3048182Z [36;1massert attempt["run_attempt"] == 1[0m
+2026-12-10T12:29:58.3048514Z [36;1massert attempt["status"] == "completed" and attempt["conclusion"] == "failure"[0m
+2026-12-10T12:29:58.3048853Z [36;1massert attempt["head_sha"] == producer[0m
+2026-12-10T12:29:58.3049354Z [36;1mjobs = api("actions/runs/48524213011/attempts/1/jobs?per_page=100")[0m
+2026-12-10T12:29:58.3049788Z [36;1massert jobs["total_count"] == 1 and len(jobs["jobs"]) == 1[0m
+2026-12-10T12:29:58.3050067Z [36;1mjob = jobs["jobs"][0][0m
+2026-12-10T12:29:58.3050325Z [36;1massert job["id"] == 149074551824 and job["head_sha"] == producer[0m
+2026-12-10T12:29:58.3050751Z [36;1massert job["status"] == "completed" and job["conclusion"] == "failure"[0m
+2026-12-10T12:29:58.3051096Z [36;1mdef completed(name, conclusion):[0m
+2026-12-10T12:29:58.3051373Z [36;1m    selected = [s for s in job["steps"] if s["name"] == name][0m
+2026-12-10T12:29:58.3051726Z [36;1m    assert len(selected) == 1 and selected[0]["status"] == "completed"[0m
+2026-12-10T12:29:58.3052055Z [36;1m    assert selected[0]["conclusion"] == conclusion[0m
+2026-12-10T12:29:58.3052383Z [36;1mcompleted("Verify the immutable proof checkout", "success")[0m
+2026-12-10T12:29:58.3052751Z [36;1mcompleted("Incremental build and scoped fresh checks", "failure")[0m
+2026-12-10T12:29:58.3053162Z [36;1mcompleted("Preserve incremental progress, including failed builds", "success")[0m
+2026-12-10T12:29:58.3053592Z [36;1mcompleted("Package a portable checkpoint and complete logs", "success")[0m
+2026-12-10T12:29:58.3053927Z [36;1mcompleted("Upload checkpoint", "success")[0m
+2026-12-10T12:29:58.3054351Z [36;1mworkflow = api(f"contents/.github/workflows/residual-reader-reviewed-cache-6e96.yml?ref={producer}")[0m
+2026-12-10T12:29:58.3054764Z [36;1massert workflow["encoding"] == "base64"[0m
+2026-12-10T12:29:58.3055080Z [36;1massert workflow["sha"] == "ea269b16cee082f80ff24bea41761e840baa6eb3"[0m
+2026-12-10T12:29:58.3055662Z [36;1massert hashlib.sha256(base64.b64decode(workflow["content"])).hexdigest() == "f3a3364103111793a0fa116e537fc399a6feb4a285a7fd91a2d80f93ee93ba2c"[0m
+2026-12-10T12:29:58.3056313Z [36;1mpins = {[0m
+2026-12-10T12:29:58.3056782Z [36;1m    "tools/lean/ci.py": "8acf5bb0d143e712ac10061b4020c562c4ace0e749f4c41df753af29580335be",[0m
+2026-12-10T12:29:58.3057305Z [36;1m    "tools/lean/local_ci.py": "860f0aad1ddbd02554b12c5e6e2a49aa8452995cf1857aec63a7f77666a2ab28",[0m
+2026-12-10T12:29:58.3057830Z [36;1m    "tools/lean/lean_gate.py": "83bc9b2addcfe870bc211e0727cc0b376c7d6cdfa4e7a26ea908e1b41579bd3e",[0m
+2026-12-10T12:29:58.3058344Z [36;1m    "lake-manifest.json": "540f08fed61b6db85a958104186d3ca2b97060c3ce2d23cad248225e81e60c10",[0m
+2026-12-10T12:29:58.3058827Z [36;1m    "lean-toolchain": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a",[0m
+2026-12-10T12:29:58.3059495Z [36;1m    "lakefile.toml": "112ee4e83d9cdc8449ab3b20da586d1cb88d2836e49e399a5b8eb448a65ed19d",[0m
+2026-12-10T12:29:58.3060011Z [36;1m    ".github/workflows/lean-ci.yml": "1810ad87399d2b1814c2b6eed86401532c14db881e8d9961d6db48a500982c45"[0m
+2026-12-10T12:29:58.3060394Z [36;1m}[0m
+2026-12-10T12:29:58.3060577Z [36;1mfor path, expected in pins.items():[0m
+2026-12-10T12:29:58.3060847Z [36;1m    payload = api(f"contents/{path}?ref={proof}")[0m
+2026-12-10T12:29:58.3061116Z [36;1m    assert payload["encoding"] == "base64"[0m
+2026-12-10T12:29:58.3061482Z [36;1m    assert hashlib.sha256(base64.b64decode(payload["content"])).hexdigest() == expected[0m
+2026-12-10T12:29:58.3061906Z [36;1m    assert hashlib.sha256(Path(path).read_bytes()).hexdigest() == expected[0m
+2026-12-10T12:29:58.3062292Z [36;1mlisting = api("actions/runs/48524213011/artifacts?per_page=100")[0m
+2026-12-10T12:29:58.3062616Z [36;1massert listing["total_count"] < 100[0m
+2026-12-10T12:29:58.3062959Z [36;1mselected = [a for a in listing["artifacts"] if a["name"] == "lean-checkpoint-1"][0m
+2026-12-10T12:29:58.3063280Z [36;1massert len(selected) == 1[0m
+2026-12-10T12:29:58.3063493Z [36;1martifact = selected[0][0m
+2026-12-10T12:29:58.3063762Z [36;1massert artifact["id"] == 16403294242 and not artifact["expired"][0m
+2026-12-10T12:29:58.3064076Z [36;1massert artifact["size_in_bytes"] == 3252091911[0m
+2026-12-10T12:29:58.3064489Z [36;1massert artifact["digest"] == "sha256:8796e7f110f0ac0cab138a59fa3820b61a8c2d77aba7016d0a9cc300650e8109"[0m
+2026-12-10T12:29:58.3064881Z [36;1mbinding = artifact["workflow_run"][0m
+2026-12-10T12:29:58.3065197Z [36;1massert binding["id"] == 48524213011 and binding["head_sha"] == producer[0m
+2026-12-10T12:29:58.3065600Z [36;1massert binding["head_branch"] == "validation/continuation-residual-reader-6e96"[0m
+2026-12-10T12:29:58.3066058Z [36;1massert binding["repository_id"] == 1477884363 and binding["head_repository_id"] == 1477884363[0m
+2026-12-10T12:29:58.3066470Z [36;1mfor path in [Path(".lean-ci/cache"), Path(".lean-ci/runs")]:[0m
+2026-12-10T12:29:58.3066757Z [36;1m    assert not path.is_symlink()[0m
+2026-12-10T12:29:58.3067062Z [36;1m    assert not path.exists() or (path.is_dir() and not any(path.iterdir()))[0m
+2026-12-10T12:29:58.3067410Z [36;1mdestination = Path(".lean-ci/portable-input")[0m
+2026-12-10T12:29:58.3067673Z [36;1mdestination.mkdir(exist_ok=False)[0m
+2026-12-10T12:29:58.3067976Z [36;1mrecord = {"kind": "derived exact portable-producer authentication",[0m
+2026-12-10T12:29:58.3068346Z [36;1m    "repository": repo, "run": 48524213011, "attempt": 1, "job": 149074551824,[0m
+2026-12-10T12:29:58.3068737Z [36;1m    "producer_commit": producer, "proof_source": proof, "artifact": artifact,[0m
+2026-12-10T12:29:58.3069325Z [36;1m    "workflow_sha256": "f3a3364103111793a0fa116e537fc399a6feb4a285a7fd91a2d80f93ee93ba2c",[0m
+2026-12-10T12:29:58.3069738Z [36;1m    "controls": pins, "acceptance": "cache-and-progress-only"}[0m
+2026-12-10T12:29:58.3070204Z [36;1m(destination / "producer-authentication.json").write_text(json.dumps(record, indent=2, sort_keys=True) + "\n")[0m
+2026-12-10T12:29:58.3070859Z [36;1mprint("Verified exact reviewed residual-reader producer, proof/control pins and portable artifact metadata; no proof acceptance.")[0m
+2026-12-10T12:29:58.3071438Z [36;1mPYPRODUCER[0m
+2026-12-10T12:29:58.3109553Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-10T12:29:58.3109949Z env:
+2026-12-10T12:29:58.3110153Z   BASE_SHA: 2a7ff96c61da7a23836c93b6dba507154f5fedbf
+2026-12-10T12:29:58.3110399Z   INPUT_MODULES: 
+2026-12-10T12:29:58.3110726Z   INPUT_CONTRIBUTION: ci/lean/contributions/continuation-residual-reader-20261210-6e96.json
+2026-12-10T12:29:58.3111163Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-10T12:29:58.3111504Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-10T12:29:58.3111834Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-10T12:29:58.3112135Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-10T12:29:58.3112425Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-10T12:29:58.3112716Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-10T12:29:58.3114870Z   GH_TOKEN: ***
+2026-12-10T12:29:58.3115049Z ##[endgroup]
+2026-12-10T12:30:01.4282557Z Verified exact reviewed residual-reader producer, proof/control pins and portable artifact metadata; no proof acceptance.
+2026-12-10T12:30:01.4366561Z ##[group]Run python3 - <<'PYARCHIVE'
+2026-12-10T12:30:01.4366896Z [36;1mpython3 - <<'PYARCHIVE'[0m
+2026-12-10T12:30:01.4367218Z [36;1mimport hashlib, importlib.util, json, stat, subprocess, tarfile, zipfile[0m
+2026-12-10T12:30:01.4367550Z [36;1mfrom pathlib import Path[0m
+2026-12-10T12:30:01.4367809Z [36;1mdestination = Path(".lean-ci/portable-input")[0m
+2026-12-10T12:30:01.4368124Z [36;1marchive_zip = destination / "artifact-16403294242.zip"[0m
+2026-12-10T12:30:01.4368431Z [36;1mwith archive_zip.open("xb") as stream:[0m
+2026-12-10T12:30:01.4368868Z [36;1m    subprocess.run(["gh", "api", "repos/gexahedron/unit-vector-flows-lean/actions/artifacts/16403294242/zip"],[0m
+2026-12-10T12:30:01.4369576Z [36;1m                   stdout=stream, check=True)[0m
+2026-12-10T12:30:01.4369837Z [36;1mdef digest(path):[0m
+2026-12-10T12:30:01.4370049Z [36;1m    result = hashlib.sha256()[0m
+2026-12-10T12:30:01.4370279Z [36;1m    with path.open("rb") as stream:[0m
+2026-12-10T12:30:01.4370605Z [36;1m        for block in iter(lambda: stream.read(1024 * 1024), b""):[0m
+2026-12-10T12:30:01.4370896Z [36;1m            result.update(block)[0m
+2026-12-10T12:30:01.4371123Z [36;1m    return result.hexdigest()[0m
+2026-12-10T12:30:01.4371372Z [36;1massert archive_zip.stat().st_size == 3252091911[0m
+2026-12-10T12:30:01.4371779Z [36;1massert digest(archive_zip) == "8796e7f110f0ac0cab138a59fa3820b61a8c2d77aba7016d0a9cc300650e8109"[0m
+2026-12-10T12:30:01.4372182Z [36;1mwith zipfile.ZipFile(archive_zip) as source:[0m
+2026-12-10T12:30:01.4372428Z [36;1m    members = source.infolist()[0m
+2026-12-10T12:30:01.4372807Z [36;1m    assert len(members) == 2 and {m.filename for m in members} == {"checkpoint.tar.gz", "checkpoint.sha256"}[0m
+2026-12-10T12:30:01.4373192Z [36;1m    for member in members:[0m
+2026-12-10T12:30:01.4373461Z [36;1m        assert not member.is_dir() and not member.flag_bits & 1[0m
+2026-12-10T12:30:01.4373761Z [36;1m        mode = member.external_attr >> 16[0m
+2026-12-10T12:30:01.4374029Z [36;1m        assert stat.S_IFMT(mode) in (0, stat.S_IFREG)[0m
+2026-12-10T12:30:01.4374470Z [36;1m        assert member.file_size == 3252091553 if member.filename == "checkpoint.tar.gz" else 0 < member.file_size <= 1024[0m
+2026-12-10T12:30:01.4374901Z [36;1m        target = destination / member.filename[0m
+2026-12-10T12:30:01.4375223Z [36;1m        with source.open(member) as incoming, target.open("xb") as outgoing:[0m
+2026-12-10T12:30:01.4375587Z [36;1m            while block := incoming.read(1024 * 1024):[0m
+2026-12-10T12:30:01.4375862Z [36;1m                outgoing.write(block)[0m
+2026-12-10T12:30:01.4376140Z [36;1m        assert target.stat().st_size == member.file_size[0m
+2026-12-10T12:30:01.4376437Z [36;1marchive = destination / "checkpoint.tar.gz"[0m
+2026-12-10T12:30:01.4376970Z [36;1mexpected_sha = "aada2bb91a1468a7f82df7130e64f713e54cc7842c9bd60da74e514826c0f3aa"[0m
+2026-12-10T12:30:01.4377445Z [36;1massert archive.stat().st_size == 3252091553 and digest(archive) == expected_sha[0m
+2026-12-10T12:30:01.4378030Z [36;1mchecksum = (destination / "checkpoint.sha256").read_text(encoding="ascii").split()[0m
+2026-12-10T12:30:01.4378525Z [36;1massert checksum == [expected_sha, "checkpoint.tar.gz"][0m
+2026-12-10T12:30:01.4379456Z [36;1m# The packer places the marker first; unchanged restore checks every member and rejects duplicates.[0m
+2026-12-10T12:30:01.4379984Z [36;1mwith tarfile.open(archive, "r|gz") as packet:[0m
+2026-12-10T12:30:01.4380361Z [36;1m    marker = packet.next()[0m
+2026-12-10T12:30:01.4380866Z [36;1m    assert marker is not None and marker.name == "checkpoint.json" and marker.isfile()[0m
+2026-12-10T12:30:01.4381341Z [36;1m    assert 0 < marker.size <= 64 * 1024**2[0m
+2026-12-10T12:30:01.4381796Z [36;1m    with packet.extractfile(marker) as stream:[0m
+2026-12-10T12:30:01.4382193Z [36;1m        marker_bytes = stream.read()[0m
+2026-12-10T12:30:01.4382561Z [36;1m    assert len(marker_bytes) == marker.size[0m
+2026-12-10T12:30:01.4383115Z [36;1mmetadata = json.loads(marker_bytes)[0m
+2026-12-10T12:30:01.4383649Z [36;1massert metadata["schema"] == "jain-lean-checkpoint-v1"[0m
+2026-12-10T12:30:01.4384202Z [36;1massert metadata["acceptance"] == "cache-and-progress-only"[0m
+2026-12-10T12:30:01.4384716Z [36;1massert metadata["source_commit"] == "2a7ff96c61da7a23836c93b6dba507154f5fedbf"[0m
+2026-12-10T12:30:01.4385206Z [36;1mexpected_producer = {[0m
+2026-12-10T12:30:01.4385636Z [36;1m    "GITHUB_REPOSITORY": "gexahedron/unit-vector-flows-lean",[0m
+2026-12-10T12:30:01.4386076Z [36;1m    "GITHUB_RUN_ID": "48524213011", "GITHUB_RUN_ATTEMPT": "1",[0m
+2026-12-10T12:30:01.4386522Z [36;1m    "GITHUB_SHA": "3571ea2d62fa0b1fb2a0f9850890101c785cc851",[0m
+2026-12-10T12:30:01.4386983Z [36;1m    "GITHUB_WORKFLOW_SHA": "3571ea2d62fa0b1fb2a0f9850890101c785cc851",[0m
+2026-12-10T12:30:01.4400282Z [36;1m    "GITHUB_EVENT_NAME": "push"}[0m
+2026-12-10T12:30:01.4400621Z [36;1massert metadata["producer"] == expected_producer[0m
+2026-12-10T12:30:01.4401095Z [36;1massert isinstance(metadata["files_sha256"], dict) and len(metadata["files_sha256"]) == 91596[0m
+2026-12-10T12:30:01.4401685Z [36;1mspec = importlib.util.spec_from_file_location("verified_checkpoint_driver", Path("tools/lean/ci.py"))[0m
+2026-12-10T12:30:01.4402132Z [36;1mdriver = importlib.util.module_from_spec(spec)[0m
+2026-12-10T12:30:01.4402414Z [36;1mspec.loader.exec_module(driver)[0m
+2026-12-10T12:30:01.4402668Z [36;1mcurrent = driver.identity(Path.cwd())[0m
+2026-12-10T12:30:01.4402922Z [36;1massert metadata["identity"] == current[0m
+2026-12-10T12:30:01.4403241Z [36;1massert driver.abi_key(current) == "46bc52e7df9951794fac271d46a5013a"[0m
+2026-12-10T12:30:01.4403546Z [36;1mreceipt = {[0m
+2026-12-10T12:30:01.4403918Z [36;1m    "kind": "derived portable-input authentication; full member authentication follows in unchanged restore",[0m
+2026-12-10T12:30:01.4404385Z [36;1m    "artifact_id": 16403294242, "zip_bytes": 3252091911,[0m
+2026-12-10T12:30:01.4404770Z [36;1m    "zip_sha256": "8796e7f110f0ac0cab138a59fa3820b61a8c2d77aba7016d0a9cc300650e8109",[0m
+2026-12-10T12:30:01.4405145Z [36;1m    "tar_bytes": 3252091553, "tar_sha256": expected_sha,[0m
+2026-12-10T12:30:01.4405540Z [36;1m    "marker_bytes": len(marker_bytes), "marker_sha256": hashlib.sha256(marker_bytes).hexdigest(),[0m
+2026-12-10T12:30:01.4406032Z [36;1m    "inventory_files": len(metadata["files_sha256"]), "source_commit": metadata["source_commit"],[0m
+2026-12-10T12:30:01.4406476Z [36;1m    "producer": metadata["producer"], "identity": metadata["identity"],[0m
+2026-12-10T12:30:01.4406810Z [36;1m    "acceptance": "cache-and-progress-only"}[0m
+2026-12-10T12:30:01.4407254Z [36;1m(destination / "archive-authentication.json").write_text(json.dumps(receipt, indent=2, sort_keys=True) + "\n")[0m
+2026-12-10T12:30:01.4407855Z [36;1mprint(json.dumps(receipt, sort_keys=True))[0m
+2026-12-10T12:30:01.4408252Z [36;1m# Remove only this step's verified transport container; retain the authenticated tar for restore.[0m
+2026-12-10T12:30:01.4408628Z [36;1marchive_zip.unlink()[0m
+2026-12-10T12:30:01.4408824Z [36;1mPYARCHIVE[0m
+2026-12-10T12:30:01.4447757Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-10T12:30:01.4448035Z env:
+2026-12-10T12:30:01.4448236Z   BASE_SHA: 2a7ff96c61da7a23836c93b6dba507154f5fedbf
+2026-12-10T12:30:01.4448491Z   INPUT_MODULES: 
+2026-12-10T12:30:01.4448819Z   INPUT_CONTRIBUTION: ci/lean/contributions/continuation-residual-reader-20261210-6e96.json
+2026-12-10T12:30:01.4449421Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-10T12:30:01.4449768Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-10T12:30:01.4450101Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-10T12:30:01.4450408Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-10T12:30:01.4450707Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-10T12:30:01.4451158Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-10T12:30:01.4453250Z   GH_TOKEN: ***
+2026-12-10T12:30:01.4453433Z ##[endgroup]
+2026-12-10T12:30:50.0748075Z {"acceptance": "cache-and-progress-only", "artifact_id": 16403294242, "identity": {"architecture": "x86_64", "compiler_sha256": "db7f559d05795e7af52e42bc966c90240a39dcb9712161c54c97afa546e20c00", "compiler_version": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)", "configuration": {"lake-manifest.json": "540f08fed61b6db85a958104186d3ca2b97060c3ce2d23cad248225e81e60c10", "lakefile.toml": "112ee4e83d9cdc8449ab3b20da586d1cb88d2836e49e399a5b8eb448a65ed19d", "lean-toolchain": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a"}, "lake_version": "Lake version 5.0.0-src+611c117 (Lean version 4.36.0)", "platform": "Linux", "schema": "jain-lean-checkpoint-v1"}, "inventory_files": 91596, "kind": "derived portable-input authentication; full member authentication follows in unchanged restore", "marker_bytes": 13635627, "marker_sha256": "260fbaea96b8de0045a685b12ed8edcc3758781dd0f269d75f52eaea66c54aa8", "producer": {"GITHUB_EVENT_NAME": "push", "GITHUB_REPOSITORY": "gexahedron/unit-vector-flows-lean", "GITHUB_RUN_ATTEMPT": "1", "GITHUB_RUN_ID": "48524213011", "GITHUB_SHA": "3571ea2d62fa0b1fb2a0f9850890101c785cc851", "GITHUB_WORKFLOW_SHA": "3571ea2d62fa0b1fb2a0f9850890101c785cc851"}, "source_commit": "2a7ff96c61da7a23836c93b6dba507154f5fedbf", "tar_bytes": 3252091553, "tar_sha256": "aada2bb91a1468a7f82df7130e64f713e54cc7842c9bd60da74e514826c0f3aa", "zip_bytes": 3252091911, "zip_sha256": "8796e7f110f0ac0cab138a59fa3820b61a8c2d77aba7016d0a9cc300650e8109"}
+2026-12-10T12:30:50.1787191Z ##[group]Run python3 tools/lean/ci.py restore .lean-ci/portable-input/checkpoint.tar.gz \
+2026-12-10T12:30:50.1787728Z [36;1mpython3 tools/lean/ci.py restore .lean-ci/portable-input/checkpoint.tar.gz \[0m
+2026-12-10T12:30:50.1788204Z [36;1m  --sha256 aada2bb91a1468a7f82df7130e64f713e54cc7842c9bd60da74e514826c0f3aa[0m
+2026-12-10T12:30:50.1788548Z [36;1mpython3 - <<'PYTRANSPORT'[0m
+2026-12-10T12:30:50.1788773Z [36;1mfrom pathlib import Path[0m
+2026-12-10T12:30:50.1789058Z [36;1mfor name in ['checkpoint.tar.gz', 'checkpoint.sha256']:[0m
+2026-12-10T12:30:50.1789639Z [36;1m    path = Path('.lean-ci/portable-input') / name[0m
+2026-12-10T12:30:50.1789933Z [36;1m    assert path.is_file() and not path.is_symlink()[0m
+2026-12-10T12:30:50.1790197Z [36;1m    path.unlink()[0m
+2026-12-10T12:30:50.1790389Z [36;1mPYTRANSPORT[0m
+2026-12-10T12:30:50.1828198Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-10T12:30:50.1828470Z env:
+2026-12-10T12:30:50.1828718Z   BASE_SHA: 2a7ff96c61da7a23836c93b6dba507154f5fedbf
+2026-12-10T12:30:50.1828964Z   INPUT_MODULES: 
+2026-12-10T12:30:50.1829467Z   INPUT_CONTRIBUTION: ci/lean/contributions/continuation-residual-reader-20261210-6e96.json
+2026-12-10T12:30:50.1830084Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-10T12:30:50.1830415Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-10T12:30:50.1830745Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-10T12:30:50.1831040Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-10T12:30:50.1831342Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-10T12:30:50.1831667Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-10T12:30:50.1831918Z ##[endgroup]
+2026-12-10T12:32:33.3489438Z Restored 91596 cache/progress files; proof acceptance remains separate.
+2026-12-10T12:32:33.6930046Z ##[group]Run python3 - <<'PYPLAN'
+2026-12-10T12:32:33.6930375Z [36;1mpython3 - <<'PYPLAN'[0m
+2026-12-10T12:32:33.6930586Z [36;1mimport json[0m
+2026-12-10T12:32:33.6930782Z [36;1mfrom pathlib import Path[0m
+2026-12-10T12:32:33.6931188Z [36;1mproducers = [json.loads(p.read_text())["source_commit"] for p in Path(".lean-ci/runs").glob("*/plan.json")][0m
+2026-12-10T12:32:33.6931754Z [36;1massert producers and set(producers) == {"2a7ff96c61da7a23836c93b6dba507154f5fedbf"}[0m
+2026-12-10T12:32:33.6932157Z [36;1mplan = json.loads(Path(".lean-ci/plan.json").read_text())[0m
+2026-12-10T12:32:33.6932532Z [36;1massert plan["source_commit"] == "2321bd20c5d10aebd82d392cdb5025e122598e4d"[0m
+2026-12-10T12:32:33.6933444Z [36;1massert plan["roots"] == ["JainFirst.Analysis.SpatialChartHamiltonianResidualCorrection", "JainFirst.Pairwise.NativeContinuationPreglueReadoutResidualBound", "JainFirst.Pairwise.NativeContinuationPreglueResidualReaderAudit"][0m
+2026-12-10T12:32:33.6934459Z [36;1massert plan["audits"] == ["JainFirst.Pairwise.NativeContinuationPreglueResidualReaderAudit"][0m
+2026-12-10T12:32:33.6934987Z [36;1mprint("Restored exact portable producer and three-root consumer plan verified.")[0m
+2026-12-10T12:32:33.6935322Z [36;1m[0m
+2026-12-10T12:32:33.6935641Z [36;1mreceipt = json.loads(Path(".lean-ci/portable-input/archive-authentication.json").read_text())[0m
+2026-12-10T12:32:33.6936116Z [36;1massert receipt["source_commit"] == "2a7ff96c61da7a23836c93b6dba507154f5fedbf"[0m
+2026-12-10T12:32:33.6936597Z [36;1massert receipt["tar_sha256"] == "aada2bb91a1468a7f82df7130e64f713e54cc7842c9bd60da74e514826c0f3aa"[0m
+2026-12-10T12:32:33.6937162Z [36;1mprint("Portable cache admission completed after unchanged full-inventory restore; no proof acceptance.")[0m
+2026-12-10T12:32:33.6937548Z [36;1m[0m
+2026-12-10T12:32:33.6937701Z [36;1mPYPLAN[0m
+2026-12-10T12:32:33.9883542Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-10T12:32:33.9883858Z env:
+2026-12-10T12:32:33.9884089Z   BASE_SHA: 2a7ff96c61da7a23836c93b6dba507154f5fedbf
+2026-12-10T12:32:33.9884337Z   INPUT_MODULES: 
+2026-12-10T12:32:33.9884663Z   INPUT_CONTRIBUTION: ci/lean/contributions/continuation-residual-reader-20261210-6e96.json
+2026-12-10T12:32:33.9885107Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-10T12:32:33.9885466Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-10T12:32:33.9885797Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-10T12:32:33.9886096Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-10T12:32:33.9886398Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-10T12:32:33.9886700Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-10T12:32:33.9886959Z ##[endgroup]
+2026-12-10T12:32:34.0688067Z Restored exact portable producer and three-root consumer plan verified.
+2026-12-10T12:32:34.0688901Z Portable cache admission completed after unchanged full-inventory restore; no proof acceptance.
+2026-12-10T12:32:34.2177221Z ##[group]Run lake --keep-toolchain env true
+2026-12-10T12:32:34.2177673Z [36;1mlake --keep-toolchain env true[0m
