@@ -1,0 +1,81 @@
+name: Preserve moving-section evidence 0d075
+
+on:
+  push:
+    branches:
+      - codex/moving-evidence-publisher-0d075
+    paths:
+      - .github/workflows/moving-evidence-0d075.yml
+      - tools/lean/moving-evidence-0d075/publish.py
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: moving-evidence-publisher-0d075
+  cancel-in-progress: false
+
+jobs:
+  publish-exact-evidence:
+    if: github.repository == 'gexahedron/unit-vector-flows-lean' && github.ref == 'refs/heads/codex/moving-evidence-publisher-0d075'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - name: Authenticate reviewed publisher blob and preserve exact original evidence
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PUBLISHER_BLOB: 090d6505b89b7b9921cf0ca4e7130a260c7ce1ea
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import base64
+          import hashlib
+          import json
+          import os
+          from pathlib import Path
+          import subprocess
+          import sys
+          import urllib.request
+
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self, req, fp, code, msg, headers, newurl):
+                  return None
+
+          try:
+              expected = os.environ["PUBLISHER_BLOB"]
+              request = urllib.request.Request(
+                  "https://api.github.com/repos/gexahedron/unit-vector-flows-lean/git/blobs/" + expected,
+                  headers={
+                      "Authorization": "Bearer " + os.environ["GH_TOKEN"],
+                      "Accept": "application/vnd.github+json",
+                      "X-GitHub-Api-Version": "2022-11-28",
+                      "User-Agent": "jain-0d075-reviewed-evidence-bootstrap",
+                  })
+              with urllib.request.build_opener(NoRedirect()).open(request, timeout=90) as response:
+                  payload = response.read(1024 * 1024 + 1)
+              if len(payload) > 1024 * 1024:
+                  raise ValueError("Publisher response exceeds bound")
+              record = json.loads(payload)
+              source = base64.b64decode("".join(record["content"].split()), validate=True)
+              actual = hashlib.sha1(b"blob " + str(len(source)).encode() + b"\0" + source).hexdigest()
+              if record["sha"] != expected or record["encoding"] != "base64" or actual != expected:
+                  raise ValueError("Reviewed publisher blob identity differs")
+              folder = Path(os.environ["RUNNER_TEMP"]) / ("jain-evidence-0d075-" + os.environ["GITHUB_RUN_ID"])
+              folder.mkdir()
+              script = folder / "publish.py"
+              with script.open("xb") as output:
+                  output.write(source)
+              subprocess.run([sys.executable, "-m", "py_compile", str(script)], check=True)
+              completed = subprocess.run([
+                  sys.executable, str(script),
+                  "--base-commit", "636177b657a94c628858fce0e1f9d71f67b83964",
+                  "--base-tree", "42889e24648b1a6fd39610448e8001f694ec3616",
+                  "--publish",
+              ])
+              raise SystemExit(completed.returncode)
+          except Exception as error:
+              print("Reviewed evidence bootstrap stopped with " + type(error).__name__, file=sys.stderr)
+              raise SystemExit(1)
+          PY
