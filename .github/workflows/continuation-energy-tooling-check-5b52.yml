@@ -1,0 +1,67 @@
+name: Check isolated continuation energy tooling (5b52)
+
+# Push-only diagnostic branch. Do not open a PR for this branch: the common
+# Lean PR workflow intentionally watches tools/lean. These checks never run Lean.
+on:
+  push:
+    branches: [codex/continuation-energy-tooling-check-20261210-5b52]
+    paths:
+      - '.github/workflows/continuation-energy-tooling-check-5b52.yml'
+      - 'tools/lean/continuation_energy_convergence_receive_5b52.py'
+      - 'tools/lean/continuation_energy_convergence_publish_5b52.py'
+      - 'tools/lean/test_continuation_energy_guards_5b52.py'
+      - 'blueprint/milestones.json'
+      - 'blueprint/frozen.json'
+      - 'blueprint/frozen_layout.json'
+      - 'blueprint/frozen.lock.json'
+      - 'blueprint/layout_areas.json'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: continuation-energy-tooling-check-5b52
+  cancel-in-progress: false
+
+jobs:
+  readonly-tooling-check:
+    if: github.repository == 'gexahedron/unit-vector-flows-lean' && github.ref == 'refs/heads/codex/continuation-energy-tooling-check-20261210-5b52' && github.event_name == 'push'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - name: Check out the exact helpers, focused tests and frozen structural inputs
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/workflows/continuation-energy-tooling-check-5b52.yml
+            /tools/lean/continuation_energy_convergence_receive_5b52.py
+            /tools/lean/continuation_energy_convergence_publish_5b52.py
+            /tools/lean/test_continuation_energy_guards_5b52.py
+            /blueprint/milestones.json
+            /blueprint/frozen.json
+            /blueprint/frozen_layout.json
+            /blueprint/frozen.lock.json
+            /blueprint/layout_areas.json
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Check syntax without executing either helper
+        run: |
+          env -u GH_TOKEN -u GITHUB_TOKEN python3 -m py_compile \
+            tools/lean/continuation_energy_convergence_receive_5b52.py \
+            tools/lean/continuation_energy_convergence_publish_5b52.py \
+            tools/lean/test_continuation_energy_guards_5b52.py
+      - name: Check exact source identities and fail-closed receiver guards
+        run: env -u GH_TOKEN -u GITHUB_TOKEN python3 -m unittest discover -s tools/lean -p 'test_continuation_energy_guards_5b52.py' -v
+      - name: Inspect the disabled receiver request template
+        run: env -u GH_TOKEN -u GITHUB_TOKEN python3 tools/lean/continuation_energy_convergence_receive_5b52.py --request-template
+      - name: Inspect the publisher CLI without supplying acceptance or applying metadata
+        run: env -u GH_TOKEN -u GITHUB_TOKEN python3 tools/lean/continuation_energy_convergence_publish_5b52.py --help
+      - name: Find both frozen-layout routes in memory and verify read-only invariants
+        run: env -u GH_TOKEN -u GITHUB_TOKEN python3 tools/lean/test_continuation_energy_guards_5b52.py --structure-preflight
