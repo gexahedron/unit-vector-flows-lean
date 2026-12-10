@@ -1,0 +1,487 @@
+{
+  "schema": "jain-continuation-contract-correction-migration/v1",
+  "baseline": "717b24503cb7d36351ad7780c12c8680666de581",
+  "reviewer": "continuation_reduction",
+  "scope": "Four Open-to-Proved acceptances and five inherited Conditional-to-Proved discharges; no new node, hidden premise, source modification or regularity acceptance.",
+  "updates": [
+    {
+      "id": "continuation-analysis--parameter-data",
+      "before": {
+        "id": "continuation-analysis--parameter-data",
+        "title": "Construct the relative continuation homotopies",
+        "statement": "Construct one admissible family H_tau,c of smooth continuation homotopies whose finite boundary data are the already selected continuation maps.",
+        "status": "open",
+        "needs": [
+          "continuation-data",
+          "continuation-regularity",
+          "cylindrical-test-curves--selected-comparison-endpoints"
+        ],
+        "files": [
+          "JainFirst/Pairwise/HamiltonianImageContinuationRoundTrip.lean",
+          "JainFirst/Pairwise/HamiltonianImageContinuationData.lean"
+        ],
+        "assumptions": "For each fixed graph instance retain the exact required ordered endpoint data, full chord paths, original boundary labels or prescribed moving tracks, coefficient field and characters. K_b denotes one retained admissible family; K is its one selected regular member. Never replace an endpoint or reselect the datum independently in a downstream action. Let H_tau,c denote this retained candidate family, where tau is the geometric homotopy/neck parameter and c is the permitted relative perturbation parameter. The regularity action chooses one c* and thereafter H_tau means H_tau,c*. Include every required neck length. Its finite boundary data are exactly the already selected K and the required literal identity data; its infinite-neck composition limits are the matched buildings of those same selected K maps, not a finite continuation datum equated to an algebraic composition operator. Every candidate is relative to these faces and retains the same full endpoints, tracks and admissible family K_b; later selection of c* must not reselect the K map faces.",
+        "evidence": "Open actual relative family construction. The explicit round-trip interpolation is a baseline; it does not supply regular compatible homotopy faces or full-product moving-boundary attachment. Update, 5 Dec (statement referee of cylindrical-test-curves--all-strip-fredholm): the moving-boundary cylindrical comparison families of continuation-data item (3) join the baseline actualSharedData at both collars (CylindricalContinuationFamily, JainFirst/Unconditional/ContinuationData/Interfaces.lean), while the cylindrical counts, regularity and cross-block actions use the selected member of cylindrical-test-curves--all-strip-regularity. The new Open action cylindrical-test-curves--selected-comparison-endpoints (the comparison families with collars equal to the selected member) is added as an input; this action's status and statement are unchanged.",
+        "legacyId": "continuation-homotopies",
+        "group": "Replacing one edge",
+        "paper": "s31",
+        "paperLabel": "§3.1",
+        "witnesses": {
+          "continuationData": "continuation-data",
+          "continuationWeight": "continuation-analysis--common-weight",
+          "continuationSection": "continuation-analysis--sections",
+          "continuationMember": "continuation-regularity",
+          "homotopyData": "continuation-analysis--parameter-data"
+        }
+      },
+      "patch": {
+        "status": "proved",
+        "evidence": "Open actual relative family construction. The explicit round-trip interpolation is a baseline; it does not supply regular compatible homotopy faces or full-product moving-boundary attachment. Update, 5 Dec (statement referee of cylindrical-test-curves--all-strip-fredholm): the moving-boundary cylindrical comparison families of continuation-data item (3) join the baseline actualSharedData at both collars (CylindricalContinuationFamily, JainFirst/Unconditional/ContinuationData/Interfaces.lean), while the cylindrical counts, regularity and cross-block actions use the selected member of cylindrical-test-curves--all-strip-regularity. The new Open action cylindrical-test-curves--selected-comparison-endpoints (the comparison families with collars equal to the selected member) is added as an input; this action's status and statement are unchanged.\n\nContract corrected on 10 Dec 2026 to the manuscript's actual inverse family: finite identity at zero neck, ordered selected comparisons at the broken infinite-neck end. The obsolete additional finite one-way K-face clause is archived with its original record. The original source-only acceptance at 32eb0c811b2ddaf3abd924318d4231ed5cc285e0 now covers this corrected complete construction. NativeRelativeContinuationMoving.translatedData, translatedData_zero, translatedData_exact_tails, translatedData_jointSmooth_hamiltonian, translatedData_left_error/right_error, the MovingJets theorems, and lowerTrack_zero/left/right retain the actual selected members, complete paths and full tracks. Compact required round trips use selectedCompactRelativeData and its same-member window/structure/jet readbacks. Successful strict run 47782169343 checked 21 roots; the exhaustive audit covers 538 declarations in 20 origins and 260 required public heads, recursively within the standard three axioms. The corrected contract adds no regularity or compactification conclusion. See evidence/proof-reduction-2653/continuation-contract-review.md and continuation-source-identity.json.",
+        "statement": "Construct one admissible relative inverse-homotopy family H_tau,c for every required based round trip, at every nonnegative neck tau, with the original autonomous identity at tau = 0 and the two already selected continuation members as the ordered infinite-neck limits.",
+        "assumptions": "For each fixed graph instance retain the exact required ordered endpoint data, full chord paths, original boundary labels or prescribed moving tracks, coefficient field and characters. K_b denotes a retained admissible family; each selected K is its original regular member. Never replace an endpoint or reselect a member independently in a downstream action. The geometric parameter is tau >= 0. For the actual moving round trip use translatedData Kfirst.family Ksecond.family bfirst bsecond tau c with c in HilbertParameters x HilbertParameters and the literal lowerTrack; for a required compact round trip use selectedCompactRelativeData with the supplied original forward and reverse families and parameters. The finite boundary is the literal autonomous identity at tau = 0 for every c. At infinite neck the canonically recentered windows converge in all local jets to those same two selected K members, in their original order; the moving tracks have the corresponding exact readbacks. Relative additions decay at this broken end and vanish at zero neck. This identifies a broken pair of selected members, not a finite continuation datum with a composition operator. Keep both full autonomous tails, boundary structures, original support restrictions and selected base parameters. The later regularity action chooses c* once in this same family; global regularity, weighted joint sections, compactification, recovery collars and counted homotopy identities remain separate obligations.",
+        "files": [
+          "JainFirst/Pairwise/HamiltonianImageContinuationRoundTrip.lean",
+          "JainFirst/Pairwise/HamiltonianImageContinuationData.lean",
+          "JainFirst/Pairwise/NativeRelativeContinuationScale.lean",
+          "JainFirst/Pairwise/NativeRelativeContinuationPerturbation.lean",
+          "JainFirst/Pairwise/NativeRelativeContinuationCompactCore.lean",
+          "JainFirst/Pairwise/NativeRelativeContinuationCompact.lean",
+          "JainFirst/Pairwise/NativeRelativeContinuationCompactSelected.lean",
+          "JainFirst/Pairwise/NativeRelativeContinuationWindows.lean",
+          "JainFirst/Pairwise/NativeRelativeContinuationCompactRelative.lean",
+          "JainFirst/Pairwise/NativeRelativeContinuationJets.lean",
+          "JainFirst/Pairwise/NativeRelativeContinuationMovingClock.lean",
+          "JainFirst/Pairwise/NativeRelativeContinuationMovingData.lean",
+          "JainFirst/Pairwise/NativeRelativeContinuationMovingTracks.lean",
+          "JainFirst/Pairwise/NativeRelativeContinuationMovingSelected.lean",
+          "JainFirst/Pairwise/NativeRelativeContinuationDensity.lean",
+          "JainFirst/Pairwise/NativeRelativeContinuationCompactJets.lean",
+          "JainFirst/Pairwise/NativeRelativeContinuationMovingConfinement.lean",
+          "JainFirst/Pairwise/NativeRelativeContinuationMovingRelative.lean",
+          "JainFirst/Pairwise/NativeRelativeContinuationMovingJets.lean",
+          "JainFirst/Pairwise/NativeRelativeContinuationMovingRelativeGeometry.lean",
+          "JainFirst/Pairwise/NativeRelativeContinuationMovingRelativeSupport.lean",
+          "JainFirst/Pairwise/NativeRelativeContinuationTranslatedDensity.lean",
+          "JainFirst/Pairwise/NativeRelativeContinuationAudit.lean"
+        ]
+      },
+      "removeFields": []
+    },
+    {
+      "id": "continuation-homotopies--parameter-confinement",
+      "before": {
+        "status": "open",
+        "legacyId": "continuation-homotopies",
+        "group": "Replacing one edge",
+        "paper": "s31",
+        "paperLabel": "§3.1",
+        "id": "continuation-homotopies--parameter-confinement",
+        "title": "Confine the homotopy strips to one planar window",
+        "statement": "There is one compact planar window, fixed before the neck, the relative parameter and the strip, which contains the planar projection of every native solution of H_{τ,c}, for every τ ≥ 0, every relative parameter c and every ordered pair of complete chords of A.",
+        "needs": [
+          "continuation-analysis--parameter-data",
+          "cylindrical-window",
+          "cylindrical-test-curves--selected-comparison-endpoints"
+        ],
+        "files": [
+          "JainFirst/Pairwise/NativeRelativeContinuationMovingRelativeGeometry.lean",
+          "JainFirst/Pairwise/NativeRelativeContinuationMovingConfinement.lean",
+          "JainFirst/Pairwise/NativeRelativeContinuationMovingRelative.lean"
+        ],
+        "evidence": "Open. The family H_{τ,c} is the Open action continuation-analysis--parameter-data (held by another session); its published candidate is NativeRelativeContinuationMoving.translatedData (JainFirst/Pairwise/NativeRelativeContinuationMovingRelative.lean) with the track lowerTrack (JainFirst/Pairwise/NativeRelativeContinuationMovingTracks.lean). The published theorems translatedData_uniform_confinement (JainFirst/Pairwise/NativeRelativeContinuationMovingRelativeGeometry.lean) and selectedData_uniform_confinement (JainFirst/Pairwise/NativeRelativeContinuationMovingConfinement.lean) prove the statement for the two published candidate constructions at every nonnegative neck and every relative parameter; no action records them, and the family of continuation-analysis--parameter-data is not yet fixed. Missing: the statement for that family.",
+        "assumptions": "Finite graph G with incidence enumeration φ, the fixed edge and the trace radius ϱ ∈ (0, 1/8); every proper stage s (edge ∉ s, the base stage ∅ included — one statement covers all of them, the published objects being the same retainedData hQ W p s b at every such stage, so there is no separate base-stage child); the retained cylindrical witnesses of cylindrical-test-curves--all-strip-regularity (height a, end paths Q(p*), families F(p*, s), member selections) and the selected member A = A*_s = F(p*, s)(b*_s) with its complete chord carriers over both test curves; the two selected moving comparison members K₁ and K₂ at A of continuation-regularity (members of the two opposite comparison families of cylindrical-test-curves--selected-comparison-endpoints, occupying the left and right windows of the round trip); the relative homotopy family H_{τ,c} of continuation-analysis--parameter-data (τ ≥ 0 the neck, c the relative parameter; H_{0,c} = ofStripData A for every c, and for τ ≥ 1 the two windows carry K₁ and K₂ at their selected parameters shifted by relativeScale(τ)·c), with its round-trip lower track and the fixed upper brane; the retained continuation weight δ of continuation-analysis--common-weight. The window may be the enlarged target rectangle of cylindrical-test-curves--selected-comparison-endpoints; it is not the window of cylindrical-window, which concerns members and continuations within one family without the auxiliary Hamiltonians. No energy bound or compactness is asserted. Nothing is reselected: no endpoint, chord path, member, comparison family, relative parameter, weight or coefficient. "
+      },
+      "patch": {
+        "status": "proved",
+        "evidence": "Open. The family H_{τ,c} is the Open action continuation-analysis--parameter-data (held by another session); its published candidate is NativeRelativeContinuationMoving.translatedData (JainFirst/Pairwise/NativeRelativeContinuationMovingRelative.lean) with the track lowerTrack (JainFirst/Pairwise/NativeRelativeContinuationMovingTracks.lean). The published theorems translatedData_uniform_confinement (JainFirst/Pairwise/NativeRelativeContinuationMovingRelativeGeometry.lean) and selectedData_uniform_confinement (JainFirst/Pairwise/NativeRelativeContinuationMovingConfinement.lean) prove the statement for the two published candidate constructions at every nonnegative neck and every relative parameter; no action records them, and the family of continuation-analysis--parameter-data is not yet fixed. Missing: the statement for that family.\n\nFormalized for the same literal two-independent-parameter family adopted by corrected continuation-analysis--parameter-data. NativeRelativeContinuationMoving.translatedData_uniform_confinement in NativeRelativeContinuationMovingRelativeGeometry.lean quantifies one original bufferedWindow before every nonnegative neck, both relative parameters, full chord pair and native strip. The proof derives the complete lower/upper/chord bounds and exterior split/zero-vector-field conditions; it assumes no confinement conclusion or uniform energy estimate. It is among the exact accepted sources of strict run 47782169343 and the exhaustive 20-origin audit. No selectedData central-support auxiliary is substituted. See evidence/proof-reduction-2653/continuation-contract-review.md."
+      },
+      "removeFields": []
+    },
+    {
+      "id": "cylindrical-continuation-energy--fixed-boundary-collar",
+      "before": {
+        "id": "cylindrical-continuation-energy--fixed-boundary-collar",
+        "title": "Collar the actual moving boundary to a fixed Lagrangian",
+        "statement": "Construct the required boundary collar in the full actual product so that the moving strip has the specified fixed Lagrangian boundary.",
+        "status": "open",
+        "needs": [
+          "continuation-data",
+          "continuation-analysis--parameter-data",
+          "cylindrical-test-curves--actual-brane-attachment",
+          "cylindrical-test-curves--complete-shear"
+        ],
+        "files": [
+          "JainFirst/Pairwise/NativeContinuationBoundaryCollarCore.lean",
+          "JainFirst/Pairwise/NativeContinuationBoundaryCollar.lean",
+          "JainFirst/Pairwise/NativeContinuationBoundaryCollarSewing.lean",
+          "JainFirst/Pairwise/NativeContinuationBoundaryCollarSelected.lean",
+          "JainFirst/Pairwise/NativeContinuationBoundaryCollarRelative.lean",
+          "JainFirst/Pairwise/NativeContinuationBoundaryCollarArea.lean",
+          "JainFirst/Pairwise/NativeContinuationBoundaryCollarBounds.lean",
+          "JainFirst/Pairwise/NativeContinuationBoundaryCollarSelectedArea.lean",
+          "JainFirst/Pairwise/NativeContinuationBoundaryCollarActualArea.lean",
+          "JainFirst/Pairwise/NativeContinuationBoundaryCollarAudit.lean"
+        ],
+        "evidence": "Accepted concrete source: the literal full-product collar is attached to the same original native strip, retains every compact coordinate, and has the prescribed fixed lower-brane boundary. A continuous sewn square preserves the entire original strip and both full original chord paths on its original half. The physical band is smooth. The actual product-form finite-cut signed-area identity and existing native confinement give one common allowance before the supplied families, parameters, both directions, every nonnegative neck and every strip (3M selected, 4M relative). The relative adapter uses the literal translatedData Kfirst.family Ksecond.family bfirst bsecond T c. Strict run 47818700065 and independent review accepted all ten roots and 145 originating declarations, including 9 private and all 84 required public heads (69 theorems, 15 definitions), with only the standard three recursive axioms. Source and reports are merged through PR71/17dbabc5; full evidence is in blueprint/evidence/continuation-boundary-collar/acceptance.json. The original selected-data action remains Open: the upstream original contract still asks for additional finite selected-K faces, whereas the published inverse-family constructor has identity at zero neck and the same selected comparisons at the broken infinite-neck limits. Its source/evidence/manuscript publication is complete; that mathematical contract is still unmet. No selected witness or input is replaced. Endpoint caps, class/Maslov identification, infinite-area passage and full continuation energy remain separate.",
+        "legacyId": "cylindrical-continuation-energy",
+        "group": "Replacing one edge",
+        "paper": "s31",
+        "paperLabel": "§3.1",
+        "assumptions": "For each fixed graph instance retain the exact required ordered endpoint data, full chord paths, original boundary labels or prescribed moving tracks, coefficient field and characters. K_b denotes one retained admissible family; K is its one selected regular member. Never replace an endpoint or reselect the datum independently in a downstream action. Construct the collar for the actual selected K and relative H_tau tracks; the original noncompact lower cylinder remains a coefficient support, not an unproved Lagrangian replacement.",
+        "witnesses": {
+          "continuationData": "continuation-data",
+          "continuationWeight": "continuation-analysis--common-weight",
+          "continuationSection": "continuation-analysis--sections",
+          "continuationMember": "continuation-regularity",
+          "homotopyData": "continuation-analysis--parameter-data"
+        }
+      },
+      "patch": {
+        "status": "proved",
+        "evidence": "Accepted concrete source: the literal full-product collar is attached to the same original native strip, retains every compact coordinate, and has the prescribed fixed lower-brane boundary. A continuous sewn square preserves the entire original strip and both full original chord paths on its original half. The physical band is smooth. The actual product-form finite-cut signed-area identity and existing native confinement give one common allowance before the supplied families, parameters, both directions, every nonnegative neck and every strip (3M selected, 4M relative). The relative adapter uses the literal translatedData Kfirst.family Ksecond.family bfirst bsecond T c. Strict run 47818700065 and independent review accepted all ten roots and 145 originating declarations, including 9 private and all 84 required public heads (69 theorems, 15 definitions), with only the standard three recursive axioms. Source and reports are merged through PR71/17dbabc5; full evidence is in blueprint/evidence/continuation-boundary-collar/acceptance.json. The original selected-data action remains Open: the upstream original contract still asks for additional finite selected-K faces, whereas the published inverse-family constructor has identity at zero neck and the same selected comparisons at the broken infinite-neck limits. Its source/evidence/manuscript publication is complete; that mathematical contract is still unmet. No selected witness or input is replaced. Endpoint caps, class/Maslov identification, infinite-area passage and full continuation energy remain separate.\n\nThe unchanged original collar statement is now Formalized: the corrected parameter-data contract selects exactly the one-way and literal translatedData producers already accepted by strict run 47818700065 (source union 9ef05c01a9d3dcfee0b09093d1a284352b430094). This resolves the sole family-representation condition recorded in evidence/continuation-boundary-collar/acceptance.json; no new collar theorem or selected witness is introduced. All ten owned roots, 145 actual-origin declarations and 84 required public heads retain their accepted source and standard-three-axiom evidence. Exact current source review verifies all 1107 consumed project source Git blobs and unchanged toolchain/package configuration. Endpoint caps, class, index and energy consumers keep their distinct statements. See evidence/proof-reduction-2653/continuation-contract-review.md."
+      },
+      "removeFields": []
+    },
+    {
+      "id": "cylindrical-continuation-energy--analytic-correction-bound",
+      "before": {
+        "id": "cylindrical-continuation-energy--analytic-correction-bound",
+        "title": "Bound the same continuation analytic correction",
+        "statement": "For the same required full-product continuation family, the ordered Hamiltonian end-integral difference minus the integrated curvature is bounded above by one constant for every required neck length.",
+        "status": "open",
+        "needs": [
+          "continuation-data",
+          "continuation-analysis--parameter-data",
+          "cylindrical-window",
+          "continuation-energy-identity--end-limits",
+          "continuation-energy-identity--curvature-allowance"
+        ],
+        "files": [
+          "JainFirst/Floer/ContinuationEnds.lean",
+          "JainFirst/Floer/ContinuationFamilies.lean",
+          "JainFirst/Pairwise/HamiltonianImageContinuationRoundTrip.lean",
+          "JainFirst/Pairwise/HamiltonianImageContinuationPerturbCurvature.lean"
+        ],
+        "assumptions": "For each fixed graph instance retain the exact required ordered endpoint data, full chord paths, original boundary labels or prescribed moving tracks, coefficient field and characters. K_b denotes one retained admissible family; K is its one selected regular member. Never replace an endpoint or reselect the datum independently in a downstream action. Bound the same ordered Hamiltonian end-integral difference minus integrated curvature uniformly for every required neck length of H_tau and every selected perturbation. The literal round-trip estimate can support this only after exact-family attachment; a compact parameter estimate alone does not cover unbounded neck length.",
+        "evidence": "Open actual-family attachment. RoundTrip:150 gives uniform curvature cost ≤2B for the literal unperturbed interpolation at all R>1 with a global Hamiltonian-gap bound. Families:48/80 applies only to compact parameter sets and common support radius; neither establishes the final perturbed full-product family bound. Update, 5 Dec: continuation-data is now Formalized (JainFirst/Unconditional/ContinuationData). PerturbationCore.lean proves a curvature cost bound B₀ + B₁ * ‖b‖ linear in ‖b‖ on every compact target subset, and ConsumerFit.lean proves uniform_energy_bound_on_ball_of_admissible on every closed ball in HilbertParameters. Attaching this to the selected relative homotopy family H_{τ,c} and geometric area limit remains with this action.",
+        "group": "Replacing one edge",
+        "paper": "s31",
+        "paperLabel": "§3.1",
+        "legacyId": "cylindrical-continuation-energy",
+        "witnesses": {
+          "continuationData": "continuation-data",
+          "continuationWeight": "continuation-analysis--common-weight",
+          "continuationSection": "continuation-analysis--sections",
+          "continuationMember": "continuation-regularity",
+          "homotopyData": "continuation-analysis--parameter-data"
+        }
+      },
+      "patch": {
+        "status": "proved",
+        "evidence": "Open actual-family attachment. RoundTrip:150 gives uniform curvature cost ≤2B for the literal unperturbed interpolation at all R>1 with a global Hamiltonian-gap bound. Families:48/80 applies only to compact parameter sets and common support radius; neither establishes the final perturbed full-product family bound. Update, 5 Dec: continuation-data is now Formalized (JainFirst/Unconditional/ContinuationData). PerturbationCore.lean proves a curvature cost bound B₀ + B₁ * ‖b‖ linear in ‖b‖ on every compact target subset, and ConsumerFit.lean proves uniform_energy_bound_on_ball_of_admissible on every closed ball in HilbertParameters. Attaching this to the selected relative homotopy family H_{τ,c} and geometric area limit remains with this action.\n\nThe unchanged original analytic-correction statement is now Formalized for the literal family of corrected parameter-data. NativeRelativeContinuationMoving.exists_selected_translatedData_analytic_correction_bound_on_ball and exists_selected_family_analytic_correction_bound_on_ball, together with selectedCompactRelativeData_exists_uniform_correction_bound, supply one bound before all nonnegative necks, relative parameters in the prescribed ball, full endpoint paths and native strips. Source 54ce3384e31724ea978b53ad27bb91598b5cc5a6, strict run 47806765541, six implementation origins, 79 declarations and all 33 public heads were accepted for these exact constructors. The previous sole blocker was the obsolete extra finite-K-face requirement; no area, index, regularity or compactness premise is added or discharged here. See evidence/proof-reduction-2653/continuation-contract-review.md.",
+        "files": [
+          "JainFirst/Floer/ContinuationEnds.lean",
+          "JainFirst/Floer/ContinuationFamilies.lean",
+          "JainFirst/Pairwise/HamiltonianImageContinuationRoundTrip.lean",
+          "JainFirst/Pairwise/HamiltonianImageContinuationPerturbCurvature.lean",
+          "JainFirst/Pairwise/NativeRelativeContinuationCurvatureTools.lean",
+          "JainFirst/Pairwise/NativeRelativeContinuationEndIntegralBound.lean",
+          "JainFirst/Pairwise/NativeRelativeContinuationCompactCurvature.lean",
+          "JainFirst/Pairwise/NativeRelativeContinuationCompactCorrectionBound.lean",
+          "JainFirst/Pairwise/NativeRelativeContinuationMovingCurvature.lean",
+          "JainFirst/Pairwise/NativeRelativeContinuationMovingCorrectionBound.lean",
+          "JainFirst/Pairwise/NativeRelativeContinuationCurvatureAudit.lean"
+        ]
+      },
+      "removeFields": []
+    },
+    {
+      "id": "cylindrical-continuation-energy--endpoint-caps",
+      "before": {
+        "id": "cylindrical-continuation-energy--endpoint-caps",
+        "title": "Attach the actual endpoint caps in the full product",
+        "statement": "Construct the required endpoint caps for the same actual full-product continuation strip.",
+        "status": "conditional",
+        "needs": [
+          "cylindrical-continuation-energy--fixed-boundary-collar",
+          "cylindrical-test-curves--member-chords-finite"
+        ],
+        "files": [
+          "JainFirst/Floer/ContinuationEnds.lean",
+          "JainFirst/Pairwise/NativeContinuationEndpointCaps.lean",
+          "JainFirst/Pairwise/NativeContinuationEndpointCapsShear.lean",
+          "JainFirst/Pairwise/NativeContinuationEndpointCapsSelected.lean",
+          "JainFirst/Pairwise/NativeContinuationEndpointCapsApplication.lean",
+          "JainFirst/Pairwise/NativeContinuationEndpointCapsFamily.lean",
+          "JainFirst/Pairwise/NativeContinuationEndpointCapsFamilyApplication.lean",
+          "JainFirst/Pairwise/NativeContinuationEndpointSewnCaps.lean",
+          "JainFirst/Pairwise/NativeContinuationEndpointSewnSelected.lean",
+          "JainFirst/Pairwise/NativeContinuationEndpointRelativeCaps.lean",
+          "JainFirst/Pairwise/NativeContinuationEndpointRelativeSewn.lean",
+          "JainFirst/Pairwise/NativeContinuationEndpointActualSewing.lean",
+          "JainFirst/Pairwise/NativeContinuationEndpointActualCaps.lean",
+          "JainFirst/Pairwise/NativeContinuationEndpointActualChain.lean",
+          "JainFirst/Pairwise/NativeContinuationEndpointActualChainApplication.lean",
+          "JainFirst/Pairwise/NativeContinuationEndpointRelativeApplication.lean"
+        ],
+        "evidence": "Accepted actual construction for the published one-way and literal two-independent-parameter relative continuation producers at every nonnegative neck. The original packet weight, datum, Kfirst/Ksecond/bfirst/bsecond, full chord paths, fixed charts and exhausting cuts are retained. Complete sewn caps attach to the same actual collaredSquare; one common transverse flattening gives the smooth finite window. The literal negative-cap + window - positive-cap smooth ambient chain has labelled sides and exact full-path seam cancellation, leaving the complete two cap-centre paths. No collar, cap, window, seam or chain is a supplied conclusion premise. The original selected-data application is Conditional only on the preserved fixed-boundary-collar input and that input's still-open original parameter-data application. No internal cap construction residual remains. See evidence/actual-continuation-endpoint-caps-19401.md and evidence/actual-continuation-endpoint-caps-19401/verification.json.",
+        "legacyId": "cylindrical-continuation-energy",
+        "group": "Replacing one edge",
+        "paper": "s31",
+        "paperLabel": "§3.1",
+        "conditionalOn": [
+          {
+            "node": "cylindrical-continuation-energy--fixed-boundary-collar",
+            "hypothesis": "The original selected-data application of the fixed-boundary-collar action: the required retained continuation members and relative homotopy tracks are represented by the same one-way family and the literal translatedData Kfirst.family Ksecond.family bfirst bsecond T c family for every nonnegative T, retaining the original datum, packet weight, full chord paths, boundary labels and both selected base parameters."
+          }
+        ]
+      },
+      "patch": {
+        "status": "proved",
+        "evidence": "Accepted actual construction for the published one-way and literal two-independent-parameter relative continuation producers at every nonnegative neck. The original packet weight, datum, Kfirst/Ksecond/bfirst/bsecond, full chord paths, fixed charts and exhausting cuts are retained. Complete sewn caps attach to the same actual collaredSquare; one common transverse flattening gives the smooth finite window. The literal negative-cap + window - positive-cap smooth ambient chain has labelled sides and exact full-path seam cancellation, leaving the complete two cap-centre paths. No collar, cap, window, seam or chain is a supplied conclusion premise. The original selected-data application is Conditional only on the preserved fixed-boundary-collar input and that input's still-open original parameter-data application. No internal cap construction residual remains. See evidence/actual-continuation-endpoint-caps-19401.md and evidence/actual-continuation-endpoint-caps-19401/verification.json.\n\nOn 10 Dec 2026 the sole inherited same-family representation condition is discharged by the corrected and accepted relative parameter-data and fixed-boundary-collar actions. The original one-way and literal translatedData producers, selected base parameters, original packet weight, complete paths, labels, charts and cuts are unchanged. The accepted original proof/evidence record is retained; no new claim about analytic Fredholm-index attachment, final energy or compactification is made. See evidence/proof-reduction-2653/continuation-contract-review.md and continuation-source-identity.json."
+      },
+      "removeFields": [
+        "conditionalOn"
+      ]
+    },
+    {
+      "id": "cylindrical-continuation-energy--class-identification",
+      "before": {
+        "id": "cylindrical-continuation-energy--class-identification",
+        "title": "Identify the actual collared relative class",
+        "statement": "Identify the relative class of the same actual strip after the full-product boundary collar and endpoint caps.",
+        "status": "conditional",
+        "needs": [
+          "cylindrical-continuation-energy--fixed-boundary-collar",
+          "cylindrical-continuation-energy--endpoint-caps",
+          "native-labelled-square"
+        ],
+        "files": [
+          "JainFirst/Pairwise/StripNativeLabelledClass.lean",
+          "JainFirst/Floer/ContinuationEnds.lean",
+          "JainFirst/Unconditional/ContinuationCollaredClass/ActualCutFamilies.lean",
+          "JainFirst/Unconditional/ContinuationCollaredClass/ActualTransverseCorrection.lean",
+          "JainFirst/Unconditional/ContinuationCollaredClass/Audit.lean",
+          "JainFirst/Unconditional/ContinuationCollaredClass/ClassDifference.lean",
+          "JainFirst/Unconditional/ContinuationCollaredClass/ClassIdentification.lean",
+          "JainFirst/Unconditional/ContinuationCollaredClass/CompactTailHomotopy.lean",
+          "JainFirst/Unconditional/ContinuationCollaredClass/CutHomotopy.lean",
+          "JainFirst/Unconditional/ContinuationCollaredClass/CutIndependence.lean",
+          "JainFirst/Unconditional/ContinuationCollaredClass/RelativeClassDifference.lean",
+          "JainFirst/Unconditional/ContinuationCollaredClass/RetainedChartGeometry.lean",
+          "JainFirst/Unconditional/ContinuationCollaredClass/RetainedCharts.lean",
+          "JainFirst/Unconditional/ContinuationCollaredClass/SelectedClassApplication.lean",
+          "JainFirst/Unconditional/ContinuationCollaredClass/SelectedRelativeClassApplication.lean",
+          "JainFirst/Unconditional/ContinuationCollaredClass/SewnCompactTail.lean",
+          "JainFirst/Unconditional/ContinuationCollaredClass/TailConfinement.lean",
+          "JainFirst/Unconditional/ContinuationCollaredClass/TransverseCorrection.lean",
+          "JainFirst/Unconditional/ContinuationCollaredClass/WholeStripComparison.lean"
+        ],
+        "evidence": "Accepted Conditional for the original selected-family prerequisite already recorded by endpoint-caps. For the same actual strip, full-product collar, retained centered endpoint charts, literal caps, complete ordered end paths and exhausting cuts, the eventual capped-window class equals the whole collared class plus the explicit positive-end correction minus the negative-end correction. Corrections cancel for equal complete ends and endpoint clock values, allowing independent interior data, clocks and late cuts. Concrete one-way and literal translatedData relative applications retain the original datum and packet weight for every nonnegative neck, including zero, and both independent parameters. Sixteen implementation roots plus Audit passed fresh strict compilation; all 469 actual-origin declarations and 127 required public heads passed the exhaustive Std3 audit. Independent mathematical, executable and original-byte certificate reviews are in evidence/collared-class-c70e/verification.json; no downstream index or area theorem is claimed.",
+        "legacyId": "cylindrical-continuation-energy",
+        "group": "Replacing one edge",
+        "paper": "s31",
+        "paperLabel": "§3.1",
+        "conditionalOn": [
+          {
+            "node": "cylindrical-continuation-energy--fixed-boundary-collar",
+            "hypothesis": "The original selected-data application of the fixed-boundary-collar action: the required retained continuation members and relative homotopy tracks are represented by the same one-way family and the literal translatedData Kfirst.family Ksecond.family bfirst bsecond T c family for every nonnegative T, retaining the original datum, packet weight, full chord paths, boundary labels and both selected base parameters."
+          }
+        ]
+      },
+      "patch": {
+        "status": "proved",
+        "evidence": "Accepted Conditional for the original selected-family prerequisite already recorded by endpoint-caps. For the same actual strip, full-product collar, retained centered endpoint charts, literal caps, complete ordered end paths and exhausting cuts, the eventual capped-window class equals the whole collared class plus the explicit positive-end correction minus the negative-end correction. Corrections cancel for equal complete ends and endpoint clock values, allowing independent interior data, clocks and late cuts. Concrete one-way and literal translatedData relative applications retain the original datum and packet weight for every nonnegative neck, including zero, and both independent parameters. Sixteen implementation roots plus Audit passed fresh strict compilation; all 469 actual-origin declarations and 127 required public heads passed the exhaustive Std3 audit. Independent mathematical, executable and original-byte certificate reviews are in evidence/collared-class-c70e/verification.json; no downstream index or area theorem is claimed.\n\nOn 10 Dec 2026 the sole inherited same-family representation condition is discharged by the corrected and accepted relative parameter-data and fixed-boundary-collar actions. The original one-way and literal translatedData producers, selected base parameters, original packet weight, complete paths, labels, charts and cuts are unchanged. The accepted original proof/evidence record is retained; no new claim about analytic Fredholm-index attachment, final energy or compactification is made. See evidence/proof-reduction-2653/continuation-contract-review.md and continuation-source-identity.json."
+      },
+      "removeFields": [
+        "conditionalOn"
+      ]
+    },
+    {
+      "id": "cylindrical-continuation-energy--collared-maslov",
+      "before": {
+        "id": "cylindrical-continuation-energy--collared-maslov",
+        "title": "Identify the actual collared Maslov index",
+        "statement": "Identify the geometric Maslov index of that same actual collared and capped relative class.",
+        "status": "conditional",
+        "needs": [
+          "cylindrical-continuation-energy--class-identification",
+          "actual-trace-maslov-character"
+        ],
+        "files": [
+          "JainFirst/Pairwise/NativeCylindricalTraceMaslovCore.lean",
+          "JainFirst/Unconditional/ContinuationCollaredMaslov/NativeSections.lean",
+          "JainFirst/Unconditional/ContinuationCollaredMaslov/ClosedDifference.lean",
+          "JainFirst/Unconditional/ContinuationCollaredMaslov/GeometricMaslov.lean",
+          "JainFirst/Unconditional/ContinuationCollaredMaslov/CappedMaslov.lean",
+          "JainFirst/Unconditional/ContinuationCollaredMaslov/SelectedApplication.lean",
+          "JainFirst/Unconditional/ContinuationCollaredMaslov/SelectedRelativeApplication.lean",
+          "JainFirst/Unconditional/ContinuationCollaredMaslov/Consumer.lean",
+          "JainFirst/Unconditional/ContinuationCollaredMaslov/Audit.lean"
+        ],
+        "evidence": "Accepted Conditional on the unchanged original selected-family prerequisite carried by class-identification. Native determinant sections are constructed for the exact full-product fixed lower height-flow brane and upper cylindrical trace product, with actual embedded tangent readbacks and extension-independent geometric Maslov character. Complete matching ordered end paths and endpoint clocks construct the literal closed collared difference and cancel the explicit endpoint corrections. Its Maslov is the sum of the two ordinary relative-label contributions; the same geometric index is preserved by the actual caps at independent sufficiently late cuts. Original selected one-way and literal translatedData relative applications retain the original datum and packet weight, both selected base parameters, independent auxiliary parameters and every nonnegative neck including zero. Seven implementation/consumer roots plus Audit passed fresh strict compilation in run 48182063384; all 183 actual-origin declarations, including 143 private and all 18 required public heads, passed the exhaustive Std3 audit. PR #123 is merged at 23c9b404. Independent original-contract, original-byte, executable-evidence and source-integration reviews and the complete compiled evidence packet are in evidence/collared-maslov-7ecd/verification.json. The inherited family construction and analytic Fredholm-index, numerical area/degree and energy conclusions remain separate.",
+        "legacyId": "cylindrical-continuation-energy",
+        "group": "Replacing one edge",
+        "paper": "s31",
+        "paperLabel": "§3.1",
+        "conditionalOn": [
+          {
+            "hypothesis": "The original selected-data application of the fixed-boundary-collar action: the required retained continuation members and relative homotopy tracks are represented by the same one-way family and the literal translatedData Kfirst.family Ksecond.family bfirst bsecond T c family for every nonnegative T, retaining the original datum, packet weight, full chord paths, boundary labels and both selected base parameters.",
+            "node": "cylindrical-continuation-energy--class-identification"
+          }
+        ]
+      },
+      "patch": {
+        "status": "proved",
+        "evidence": "Accepted Conditional on the unchanged original selected-family prerequisite carried by class-identification. Native determinant sections are constructed for the exact full-product fixed lower height-flow brane and upper cylindrical trace product, with actual embedded tangent readbacks and extension-independent geometric Maslov character. Complete matching ordered end paths and endpoint clocks construct the literal closed collared difference and cancel the explicit endpoint corrections. Its Maslov is the sum of the two ordinary relative-label contributions; the same geometric index is preserved by the actual caps at independent sufficiently late cuts. Original selected one-way and literal translatedData relative applications retain the original datum and packet weight, both selected base parameters, independent auxiliary parameters and every nonnegative neck including zero. Seven implementation/consumer roots plus Audit passed fresh strict compilation in run 48182063384; all 183 actual-origin declarations, including 143 private and all 18 required public heads, passed the exhaustive Std3 audit. PR #123 is merged at 23c9b404. Independent original-contract, original-byte, executable-evidence and source-integration reviews and the complete compiled evidence packet are in evidence/collared-maslov-7ecd/verification.json. The inherited family construction and analytic Fredholm-index, numerical area/degree and energy conclusions remain separate.\n\nOn 10 Dec 2026 the sole inherited same-family representation condition is discharged by the corrected and accepted relative parameter-data and fixed-boundary-collar actions. The original one-way and literal translatedData producers, selected base parameters, original packet weight, complete paths, labels, charts and cuts are unchanged. The accepted original proof/evidence record is retained; no new claim about analytic Fredholm-index attachment, final energy or compactification is made. See evidence/proof-reduction-2653/continuation-contract-review.md and continuation-source-identity.json."
+      },
+      "removeFields": [
+        "conditionalOn"
+      ]
+    },
+    {
+      "id": "cylindrical-continuation-energy--equal-end-area-degree",
+      "before": {
+        "id": "cylindrical-continuation-energy--equal-end-area-degree",
+        "title": "The actual collared class difference has degree area",
+        "statement": "Equal-end differences of those actual collared relative classes have area 2π times their degree difference.",
+        "status": "conditional",
+        "needs": [
+          "cylindrical-continuation-energy--class-identification",
+          "trace-maslov",
+          "degree-energy-bound--compact-stage-class-area",
+          "degree-energy-bound--vertex-maslov-degree",
+          "degree-energy-bound--stage-maslov-degree"
+        ],
+        "files": [
+          "JainFirst/Pairwise/NativeCylindricalTraceMonotonicity.lean",
+          "JainFirst/Unconditional/ContinuationCollaredAreaDegree/ActualClasses.lean",
+          "JainFirst/Unconditional/ContinuationCollaredAreaDegree/Audit.lean",
+          "JainFirst/Unconditional/ContinuationCollaredAreaDegree/Core.lean",
+          "JainFirst/Unconditional/ContinuationCollaredAreaDegree/LowerDegree.lean",
+          "JainFirst/Unconditional/ContinuationCollaredAreaDegree/SelectedApplication.lean",
+          "JainFirst/Unconditional/ContinuationCollaredAreaDegree/SelectedRelativeApplication.lean",
+          "JainFirst/Unconditional/ContinuationCollaredAreaDegree/UpperArea.lean",
+          "JainFirst/Unconditional/ContinuationCollaredAreaDegree/UpperDegree.lean",
+          "JainFirst/Unconditional/ContinuationCollaredAreaDegree/UpperFrozenDegree.lean"
+        ],
+        "assumptions": "Compare the same full-product collared/capped classes with identical ordered endpoints. Attach their original graph-degree difference and both actual factor Maslov/area calibrations, with the fixed trace radius; no ordinary same-ended energy bound substitutes for class identification.",
+        "evidence": "The original actual collared area-degree action is accepted at source 546cf75ca927b0c27d60fe3c242868a3a239ae81. The physical full-product pairing of the same original collared or retained capped class difference equals 2π times its existing original graph-degree difference. The selected ordinary and literal translated relative applications retain the original datum, packet weight, complete ordered end paths, labels, common charts, cap witnesses, independent nonnegative necks including zero, parameter pairs, and independent late cuts. Original native run 48212025725 passed all nine strict fresh roots and the complete 28-head/345-declaration origin and Std3 audit; independent original-artifact review 48217551343 and original-contract/full-type review passed. See collared-area-degree-63e3/final-review.md and independent-review.json. The existing selected-family representation condition is inherited through class-identification; no analytic-index or continuation-energy conclusion is asserted here.",
+        "legacyId": "cylindrical-continuation-energy",
+        "group": "Replacing one edge",
+        "paper": "s31",
+        "paperLabel": "§3.1",
+        "conditionalOn": [
+          {
+            "node": "cylindrical-continuation-energy--class-identification",
+            "hypothesis": "The original selected-data application of the fixed-boundary-collar action: the required retained continuation members and relative homotopy tracks are represented by the same one-way family and the literal translatedData Kfirst.family Ksecond.family bfirst bsecond T c family for every nonnegative T, retaining the original datum, packet weight, full chord paths, boundary labels and both selected base parameters."
+          }
+        ]
+      },
+      "patch": {
+        "status": "proved",
+        "evidence": "The original actual collared area-degree action is accepted at source 546cf75ca927b0c27d60fe3c242868a3a239ae81. The physical full-product pairing of the same original collared or retained capped class difference equals 2π times its existing original graph-degree difference. The selected ordinary and literal translated relative applications retain the original datum, packet weight, complete ordered end paths, labels, common charts, cap witnesses, independent nonnegative necks including zero, parameter pairs, and independent late cuts. Original native run 48212025725 passed all nine strict fresh roots and the complete 28-head/345-declaration origin and Std3 audit; independent original-artifact review 48217551343 and original-contract/full-type review passed. See collared-area-degree-63e3/final-review.md and independent-review.json. The existing selected-family representation condition is inherited through class-identification; no analytic-index or continuation-energy conclusion is asserted here.\n\nOn 10 Dec 2026 the sole inherited same-family representation condition is discharged by the corrected and accepted relative parameter-data and fixed-boundary-collar actions. The original one-way and literal translatedData producers, selected base parameters, original packet weight, complete paths, labels, charts and cuts are unchanged. The accepted original proof/evidence record is retained; no new claim about analytic Fredholm-index attachment, final energy or compactification is made. See evidence/proof-reduction-2653/continuation-contract-review.md and continuation-source-identity.json."
+      },
+      "removeFields": [
+        "conditionalOn"
+      ]
+    },
+    {
+      "id": "cylindrical-continuation-energy--endpoint-area-bound",
+      "before": {
+        "id": "cylindrical-continuation-energy--endpoint-area-bound",
+        "title": "Bound the actual endpoint corrections uniformly",
+        "statement": "The endpoint area corrections for the same actual full-product caps admit one uniform bound for the required family.",
+        "status": "conditional",
+        "needs": [
+          "cylindrical-continuation-energy--endpoint-caps",
+          "cylindrical-window"
+        ],
+        "files": [
+          "JainFirst/Floer/ContinuationEnds.lean",
+          "JainFirst/Pairwise/NativeContinuationEndpointAreaPlanar.lean",
+          "JainFirst/Pairwise/NativeContinuationEndpointAreaCorrection.lean",
+          "JainFirst/Pairwise/NativeContinuationEndpointAreaBound.lean",
+          "JainFirst/Pairwise/NativeContinuationEndpointAreaProduct.lean",
+          "JainFirst/Pairwise/NativeContinuationEndpointAreaVanishing.lean",
+          "JainFirst/Pairwise/NativeContinuationEndpointAreaApplication.lean",
+          "JainFirst/Pairwise/NativeContinuationEndpointAreaFamily.lean",
+          "JainFirst/Pairwise/NativeContinuationEndpointAreaSelected.lean",
+          "JainFirst/Pairwise/NativeContinuationEndpointSewnArea.lean",
+          "JainFirst/Pairwise/NativeContinuationEndpointSewnSelected.lean",
+          "JainFirst/Pairwise/NativeContinuationEndpointActualChainArea.lean",
+          "JainFirst/Pairwise/NativeContinuationEndpointActualWindowArea.lean",
+          "JainFirst/Pairwise/NativeContinuationEndpointActualArea.lean",
+          "JainFirst/Pairwise/NativeContinuationEndpointActualAreaApplication.lean"
+        ],
+        "evidence": "Accepted numerical endpoint correction for those exact actual full-product caps and canonical smooth chains. The common finite-window integral is identified with the original physical strip rectangle plus the actual lower collar, with integrability derived on the compact rectangles. The signed chain integral minus that strip-plus-collar area equals the negative cap area minus the positive cap area at every retained cut. It tends to zero, and every positive allowance precedes all necks, both independent relative parameters and solutions; the later cut index may depend on the solution. No extra bound, confinement, decay, regularity or area identity is assumed. The original application is Conditional on the preserved endpoint-caps input. Whole-strip class identification, invariant areaEvaluation, Maslov and final energy remain separate actions. See evidence/actual-continuation-endpoint-caps-19401.md and evidence/actual-continuation-endpoint-caps-19401/verification.json.",
+        "legacyId": "cylindrical-continuation-energy",
+        "group": "Replacing one edge",
+        "paper": "s31",
+        "paperLabel": "§3.1",
+        "conditionalOn": [
+          {
+            "node": "cylindrical-continuation-energy--endpoint-caps",
+            "hypothesis": "The original same-selected-data application of endpoint-caps for these retained one-way and literal relative producers, with the original datum, packet weight, complete chord paths, boundary labels, both selected base parameters, and the same charts and cuts at every nonnegative neck. The final area theorem constructs the caps and canonical chain on every supplied representative; this condition carries the unchanged upstream selected-family application."
+          }
+        ]
+      },
+      "patch": {
+        "status": "proved",
+        "evidence": "Accepted numerical endpoint correction for those exact actual full-product caps and canonical smooth chains. The common finite-window integral is identified with the original physical strip rectangle plus the actual lower collar, with integrability derived on the compact rectangles. The signed chain integral minus that strip-plus-collar area equals the negative cap area minus the positive cap area at every retained cut. It tends to zero, and every positive allowance precedes all necks, both independent relative parameters and solutions; the later cut index may depend on the solution. No extra bound, confinement, decay, regularity or area identity is assumed. The original application is Conditional on the preserved endpoint-caps input. Whole-strip class identification, invariant areaEvaluation, Maslov and final energy remain separate actions. See evidence/actual-continuation-endpoint-caps-19401.md and evidence/actual-continuation-endpoint-caps-19401/verification.json.\n\nOn 10 Dec 2026 the sole inherited same-family representation condition is discharged by the corrected and accepted relative parameter-data and fixed-boundary-collar actions. The original one-way and literal translatedData producers, selected base parameters, original packet weight, complete paths, labels, charts and cuts are unchanged. The accepted original proof/evidence record is retained; no new claim about analytic Fredholm-index attachment, final energy or compactification is made. See evidence/proof-reduction-2653/continuation-contract-review.md and continuation-source-identity.json."
+      },
+      "removeFields": [
+        "conditionalOn"
+      ]
+    },
+    {
+      "id": "continuation-analysis--parameter-regularity",
+      "before": {
+        "id": "continuation-analysis--parameter-regularity",
+        "title": "Make the same homotopy family regular",
+        "statement": "Select one c* in the retained relative family so that H_tau=H_tau,c* has surjective state-plus-homotopy-parameter derivative at every required zero.",
+        "status": "open",
+        "needs": [
+          "continuation-analysis--parameter-data",
+          "continuation-analysis--parameter-sections",
+          "continuation-analysis--parameter-fredholm",
+          "continuation-analysis--universal-onto",
+          "continuation-analysis--parameter-universal-onto",
+          "continuation-analysis--parameter-chart-cover",
+          "continuation-analysis--identity-face-regularity"
+        ],
+        "files": [
+          "JainFirst/Pairwise/HamiltonianImageContinuationUniversal.lean",
+          "JainFirst/Pairwise/HamiltonianImageContinuationLocalRegularity.lean",
+          "JainFirst/ParametricTransversality.lean"
+        ],
+        "assumptions": "For each fixed graph instance retain the exact required ordered endpoint data, full chord paths, original boundary labels or prescribed moving tracks, coefficient field and characters. K_b denotes one retained admissible family; K is its one selected regular member. Never replace an endpoint or reselect the datum independently in a downstream action. Choose c* once inside H_tau,c, preserving its already fixed K boundary faces and all support restrictions. Prove a single global relative selection for all required fibres and use that identical H_tau=H_tau,c* in every later action. Fixed-member state regularity is not parameter-family regularity, and the homotopy parameter contributes to expected dimension.",
+        "evidence": "Open relative transversality. The local index-zero source theorem does not prove global regularity of an arbitrary one-parameter family or its faces. Reuse update, 6 Dec: JainFirst.residual_isRegularParameterOn_of_fredholm and JainFirst.dense_residual_forall in ParametricTransversality.lean already provide global residual selection for Banach parameters and countably many conditions, using literal parameter readback from the same universal zero chart. Apply them with state plus geometric homotopy parameter as the state block and c as the selection parameter, after proving the actual relative-family smoothness, Fredholm, total-onto and countability hypotheses. A new general Lyapunov-Schmidt or finite-dimensional Sard port is unnecessary for this chosen selection route. The remaining selection is the countable residual selection on positive-neck native charts, together with the separate identity-face regularity transfer, using the same relative family, original weight and one selected relative parameter throughout.",
+        "legacyId": "continuation-homotopies",
+        "group": "Replacing one edge",
+        "paper": "s31",
+        "paperLabel": "§3.1",
+        "witnesses": {
+          "continuationData": "continuation-data",
+          "continuationWeight": "continuation-analysis--common-weight",
+          "continuationSection": "continuation-analysis--sections",
+          "continuationMember": "continuation-regularity",
+          "homotopyData": "continuation-analysis--parameter-data",
+          "homotopySection": "continuation-analysis--parameter-sections"
+        }
+      },
+      "patch": {
+        "assumptions": "For each fixed graph instance retain the exact required ordered endpoint data, full chord paths, original boundary labels or prescribed moving tracks, coefficient field and characters. K_b denotes one retained admissible family; K is its one selected regular member. Never replace an endpoint or reselect the datum independently in a downstream action. Choose c* once inside H_tau,c, preserving its fixed identity face at tau = 0 and the original selected K limits at infinite neck and all support restrictions. Prove a single global relative selection for all required fibres and use that identical H_tau=H_tau,c* in every later action. Fixed-member state regularity is not parameter-family regularity, and the homotopy parameter contributes to expected dimension."
+      },
+      "removeFields": []
+    }
+  ],
+  "preserve": "All needs, titles, witnesses, selected data and layouts remain unchanged. Preserve complete before records outside the active graph. Historical evidence is not overwritten; this new review resolves its documented contract boundary.",
+  "delta": {
+    "open": -4,
+    "conditional": -5,
+    "proved": 9,
+    "total": 0
+  },
+  "compilerRerun": false
+}
