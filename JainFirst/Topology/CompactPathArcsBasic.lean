@@ -2,7 +2,10 @@ module
 
 public import Mathlib.Topology.Path
 public import Mathlib.Topology.Order.Compact
-public import Mathlib.Tactic
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.SplitIfs
+public import Mathlib.Tactic.FunProp
+public import Mathlib.Tactic.Choose
 
 /-!
 # Joining two arcs without retaining loops
