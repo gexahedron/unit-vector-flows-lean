@@ -25,8 +25,8 @@ open scoped BoundedContinuousFunction ContDiff ENNReal Manifold
 
 namespace JainFirst.Unconditional.RelativeIdentityRegularity
 
-open Floer Floer.V4 Analysis NativeInterface.V2 Pairwise
-  Pairwise.NativeSelectedContinuationSection
+open Floer Floer.V4 Analysis NativeInterface.V2 JainFirst.Pairwise
+  JainFirst.Pairwise.NativeSelectedContinuationSection
 
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false

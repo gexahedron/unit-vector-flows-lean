@@ -166,3 +166,27 @@ whose choice has already been identified with our section. Until the local
 candidate is compiled and adopted in that actual construction, the original
 identity-face action remains Open. No target-Fredholm hypothesis is introduced
 to bypass this attachment.
+
+## Readout and radius compiler progress
+
+The bounded five-parent warmup completed successfully after resource recovery.
+The exact source construction then exposed canonical norm-instance visibility
+for the original spatial-jet abbreviation. The repair explicitly infers the same
+product and operator norms already used by the accepted parent API; it does not
+replace or rescale C.background's norm. Namespace openings were qualified, and
+two smoothness lemmas omit unused instances. An independent review is saved in
+`reference-readout-diagnostic-review.md`; the two new local instances remain
+subject to the exhaustive originating-declaration audit.
+
+ReferenceReadout compiled in run `1796870976799151917`. That run correctly failed
+because ReferenceRadius emitted an ambiguous-namespace warning. After qualifying
+that opening, run `1796871097555701184` completed successfully, reusing the
+unchanged successful ReferenceReadout artifact and freshly compiling
+ReferenceRadius. Exact plans, summaries, source hashes and logs are preserved in
+`readout-feedback/`. The common wrapper used one worker and a 4000 MiB limit.
+
+Four owned implementation modules now have incremental compiler feedback:
+IdentityNative, SameTube, ReferenceReadout and ReferenceRadius. Fifteen further
+implementation roots and the full fresh Audit remain unchecked. None of these
+incremental runs closes the original identity-face action or substitutes for
+the complete fresh-root/axiom/evidence/contract gates.

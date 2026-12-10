@@ -6,6 +6,7 @@ public import JainFirst.Pairwise.NativeSelectedContinuationSectionClockBound
 public import JainFirst.Pairwise.NativeSelectedContinuationSectionFrameConstruct
 import all JainFirst.Floer.StripDomain
 import all JainFirst.Floer.V4.PairExistence.CompactFiberDerivative
+import all JainFirst.Pairwise.CobordismFixedBoundarySpatialBackground
 
 /-!
 # A finite continuation readout on the original certified regular tube
@@ -30,8 +31,8 @@ open scoped BoundedContinuousFunction ContDiff ENNReal Manifold
 
 namespace JainFirst.Unconditional.RelativeIdentityRegularity
 
-open Floer Floer.V4 Analysis NativeInterface.V2 Pairwise
-  Pairwise.NativeSelectedContinuationSection
+open Floer Floer.V4 Analysis NativeInterface.V2 JainFirst.Pairwise
+  JainFirst.Pairwise.NativeSelectedContinuationSection
 
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
@@ -62,6 +63,14 @@ local notation "ClockJets" => (ClockFeatures × (Point →L[ℝ] ClockFeatures))
 local instance : FiniteDimensional ℝ (E →L[ℝ] W) :=
   ContinuousLinearMap.finiteDimensional
 
+local instance : NormedAddCommGroup (CobordismFixedBoundarySpatialJets E W) := by
+  unfold CobordismFixedBoundarySpatialJets
+  infer_instance
+
+local instance : NormedSpace ℝ (CobordismFixedBoundarySpatialJets E W) := by
+  unfold CobordismFixedBoundarySpatialJets
+  infer_instance
+
 variable {i : SmoothEmbedding I 𝓘(ℝ, W) ∞ M W}
   {j₀ : SmoothEmbedding I₀ I ∞ N₀ M}
   {j₁ : SmoothEmbedding I₁ I ∞ N₁ M}
@@ -81,10 +90,12 @@ def certifiedReferenceFiniteReadout
 time coordinate. -/
 def certifiedReferenceSourceClock (p : ClockFeatures) : Point := (p.1, p.2.1)
 
+omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ W] [IsManifold I ∞ M] in
 theorem contDiff_certifiedReferenceFiniteReadout :
     ContDiff ℝ ∞ (certifiedReferenceFiniteReadout T) :=
   T.readout_smooth.comp (contDiff_fst.snd.prodMk contDiff_snd)
 
+omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ W] in
 theorem contDiff_certifiedReferenceSourceClock :
     ContDiff ℝ ∞ (certifiedReferenceSourceClock (E := E) (W := W)) :=
   contDiff_fst.prodMk contDiff_snd.fst
