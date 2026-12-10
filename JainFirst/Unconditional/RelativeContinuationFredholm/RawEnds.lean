@@ -170,6 +170,7 @@ theorem exactTimeReference
   exact ⟨hJ,hZ,hRate,M,Jb,Zb,le_max_left _ _,le_max_left _ _,fun t ht ↦ ⟨hJb t ht,hZb t ht⟩,hM⟩
 
 
+omit [ProperSpace E] in
 theorem exists_actualSignedEndFrame_with_covariantDefect
     (C : SpatialCoefficients (Z := Z) S)
     (positive : Bool) {r : ℝ} (hr : 0 < r)
