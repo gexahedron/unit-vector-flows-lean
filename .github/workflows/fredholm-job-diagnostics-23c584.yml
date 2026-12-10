@@ -1,0 +1,279 @@
+name: Read bounded parameter Fredholm diagnostics 23c584
+
+on:
+  push:
+    branches: [codex/23c584-fredholm-job-diagnostics]
+    paths: ['.github/workflows/fredholm-job-diagnostics-23c584.yml']
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: fredholm-job-diagnostics-23c584
+  cancel-in-progress: false
+
+jobs:
+  read:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Verify the completed fixed attempt and stream bounded diagnostics
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_HOST: github.com
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, os, re, subprocess
+          from collections import deque
+          from pathlib import Path
+          
+          REPOSITORY = "gexahedron/unit-vector-flows-lean"
+          REPOSITORY_ID = 1477884363
+          RUN_ID = 48557256208
+          ATTEMPT = 1
+          JOB_ID = 149189729371
+          SOURCE = "591bed0c07797b6c55d79e1bf1d9e8f533b12568"
+          PROOF_PARENT = "78dfa66c2bf91e9db112424c25dafc7cb39e5c79"
+          WORKFLOW = ".github/workflows/relative-parameter-fredholm-validation-23c584.yml"
+          WORKFLOW_BLOB = "e7a79add056b97ee94f989224aa81adbf6284018"
+          WORKFLOW_ID = 448439328
+          MAX_STREAM = 256 * 1024**2
+          MAX_CAPTURE = 1024**2
+          MAX_LINE_PREFIX = 16384
+          BEFORE = 2
+          AFTER = 12
+          
+          ANSI = re.compile(r"\x1b(?:\[[0-?]*[ -/]*[@-~]|\][^\x07\x1b]*(?:\x07|\x1b\\)|[@-_])")
+          TIMESTAMP = re.compile(r"^\d{4}-\d{2}-\d{2}T[0-9:.]+Z\s*")
+          SEVERITY = re.compile(r"^(?:warning|error)(?:\[[^\]\r\n]{0,128}\])?\s*:", re.I)
+          LEAN_LOCATION = re.compile(r"^.*?\.lean:\d+(?::\d+)*:\s*(warning|error)\s*:", re.I)
+          EXCEPTION = re.compile(r"^[A-Za-z_][A-Za-z0-9_.]*(?:Error|Exception):")
+          
+          def api(path):
+              command = ["gh", "api", "--method", "GET", f"repos/{REPOSITORY}/{path}"]
+              result = subprocess.run(command, stdout=subprocess.PIPE,
+                                      stderr=subprocess.DEVNULL, check=True, timeout=60)
+              if len(result.stdout) > 2 * 1024**2:
+                  raise RuntimeError("Fixed metadata response exceeds 2 MiB")
+              return json.loads(result.stdout)
+          
+          def severity(text):
+              # Match diagnostic headers, not quoted warnings inside audit/report JSON.
+              body = TIMESTAMP.sub("", text, count=1).lstrip()
+              if body.startswith("##[warning]") or body.startswith("⚠"):
+                  return "warning"
+              if body.startswith("##[error]") or body.startswith("✖"):
+                  return "error"
+              match = SEVERITY.match(body)
+              if match:
+                  return "warning" if body.lower().startswith("warning") else "error"
+              match = LEAN_LOCATION.match(body)
+              if match:
+                  return match.group(1).lower()
+              if body.startswith("Traceback (most recent call last):") or EXCEPTION.match(body):
+                  return "error"
+              return None
+          
+          def scan_log(stream):
+              digest = hashlib.sha256()
+              scanned = 0
+              logical_line = 0
+              line_offset = 0
+              line_size = 0
+              line_prefix = bytearray()
+              contexts = []
+              context_bytes = 2
+              seen = set()
+              before = deque(maxlen=BEFORE)
+              following = 0
+              detected = {"error": 0, "warning": 0}
+              captured_heads = {"error": 0, "warning": 0}
+              prefix_truncations = 0
+              overflow = False
+              stream_complete = False
+          
+              def append(row):
+                  nonlocal context_bytes, overflow, prefix_truncations
+                  if row["line"] in seen:
+                      return
+                  cost = len(json.dumps(row, ensure_ascii=False, separators=(",", ":")).encode("utf-8"))
+                  cost += bool(contexts)
+                  if context_bytes + cost > MAX_CAPTURE:
+                      overflow = True
+                      return
+                  contexts.append(row)
+                  seen.add(row["line"])
+                  context_bytes += cost
+                  prefix_truncations += row["prefix_truncated"]
+                  if row["diagnostic"]:
+                      captured_heads[row["diagnostic"]] += 1
+          
+              def finish_line():
+                  nonlocal logical_line, following, line_offset, line_size
+                  logical_line += 1
+                  # The digest above always sees untouched bytes; ANSI removal is only
+                  # for matching and JSON context. No full raw log is written to disk.
+                  text = ANSI.sub("", bytes(line_prefix).decode("utf-8", errors="replace")).rstrip("\r\n")
+                  kind = severity(text)
+                  row = {"line": logical_line, "byte_offset": line_offset,
+                         "raw_line_bytes": line_size,
+                         "prefix_truncated": line_size > len(line_prefix),
+                         "diagnostic": kind, "text": text}
+                  if kind:
+                      detected[kind] += 1
+                      for previous in before:
+                          append(previous)
+                      append(row)
+                      following = AFTER
+                  elif following:
+                      append(row)
+                      following -= 1
+                  before.append(row)
+                  line_offset += line_size
+                  line_size = 0
+                  line_prefix.clear()
+          
+              error = None
+              try:
+                  while scanned < MAX_STREAM:
+                      raw = stream.readline(min(65536, MAX_STREAM - scanned))
+                      if not raw:
+                          stream_complete = True
+                          break
+                      scanned += len(raw)
+                      digest.update(raw)
+                      line_size += len(raw)
+                      needed = MAX_LINE_PREFIX - len(line_prefix)
+                      if needed > 0:
+                          line_prefix.extend(raw[:needed])
+                      if raw.endswith(b"\n"):
+                          finish_line()
+                  if not stream_complete:
+                      error = "Raw job log reached the 256 MiB streaming limit; full hash is unavailable"
+                  if line_size:
+                      finish_line()
+              except Exception as exc:
+                  error = f"Log scan failed: {type(exc).__name__}"
+          
+              all_headers = captured_heads == detected
+              return {
+                  "raw_log_bytes_scanned": scanned,
+                  "raw_log_sha256": digest.hexdigest() if stream_complete else None,
+                  "scanned_prefix_sha256": None if stream_complete else digest.hexdigest(),
+                  "full_log_hashed": stream_complete,
+                  "logical_lines": logical_line,
+                  "diagnostic_headers_detected": detected,
+                  "diagnostic_headers_captured": captured_heads,
+                  "all_detected_headers_captured": all_headers,
+                  "capture_overflow": overflow,
+                  "context_json_bytes": context_bytes,
+                  "context_prefix_truncations": prefix_truncations,
+                  "stream_error": error,
+                  "contexts": contexts,
+              }
+          
+          assert os.environ["GITHUB_REPOSITORY"] == REPOSITORY
+          run = api(f"actions/runs/{RUN_ID}/attempts/{ATTEMPT}")
+          job = api(f"actions/jobs/{JOB_ID}")
+          attempt_jobs = api(f"actions/runs/{RUN_ID}/attempts/{ATTEMPT}/jobs?per_page=100")
+          commit = api(f"git/commits/{SOURCE}")
+          workflow_source = api(f"contents/{WORKFLOW}?ref={SOURCE}")
+          
+          assert run["id"] == RUN_ID and run["run_attempt"] == ATTEMPT
+          assert run["repository"]["id"] == REPOSITORY_ID
+          assert run["repository"]["full_name"] == REPOSITORY
+          assert run["head_sha"] == SOURCE and run["path"] == WORKFLOW
+          assert run["workflow_id"] == WORKFLOW_ID
+          assert run["event"] == "push"
+          assert run["head_branch"] == "codex/23c584-parameter-fredholm-validation"
+          assert run["status"] == "completed" and run["conclusion"] is not None
+          assert job["id"] == JOB_ID and job["run_id"] == RUN_ID and job["name"] == "lean"
+          assert job["status"] == "completed" and job["conclusion"] is not None
+          assert job.get("head_sha", SOURCE) == SOURCE
+          assert job.get("run_attempt", ATTEMPT) == ATTEMPT
+          assert attempt_jobs["total_count"] <= 100
+          members = [j for j in attempt_jobs["jobs"] if j["id"] == JOB_ID]
+          assert len(members) == 1
+          assert members[0]["run_id"] == RUN_ID and members[0]["name"] == job["name"]
+          assert members[0]["status"] == "completed"
+          assert members[0]["conclusion"] == job["conclusion"]
+          assert commit["sha"] == SOURCE
+          assert [p["sha"] for p in commit["parents"]] == [PROOF_PARENT]
+          assert workflow_source["path"] == WORKFLOW and workflow_source["sha"] == WORKFLOW_BLOB
+          
+          command = ["gh", "api", "--allow-escape-sequences", "--method", "GET",
+                     f"repos/{REPOSITORY}/actions/jobs/{JOB_ID}/logs"]
+          with subprocess.Popen(command, stdout=subprocess.PIPE,
+                                stderr=subprocess.DEVNULL) as process:
+              assert process.stdout is not None
+              result = scan_log(process.stdout)
+              if not result["full_log_hashed"]:
+                  process.kill()
+              returncode = process.wait(timeout=30)
+          result["log_request_exit_code"] = returncode
+          if returncode != 0:
+              result["scanned_prefix_sha256"] = result["raw_log_sha256"] or result["scanned_prefix_sha256"]
+              result["raw_log_sha256"] = None
+              result["full_log_hashed"] = False
+              result["stream_error"] = "The fixed GitHub job-log request failed"
+          
+          def subset(data, keys):
+              return {key: data.get(key) for key in keys}
+          
+          report = {
+              "schema": "relative-parameter-fredholm-job-diagnostics-v1",
+              "acceptance": "diagnostics only; no proof acceptance",
+              "repository": REPOSITORY,
+              "repository_id": REPOSITORY_ID,
+              "helper": {
+                  "commit": os.environ["GITHUB_SHA"],
+                  "run_id": int(os.environ["GITHUB_RUN_ID"]),
+                  "run_attempt": int(os.environ["GITHUB_RUN_ATTEMPT"]),
+              },
+              "producer_run": subset(run, ["id", "run_attempt", "head_sha", "path", "workflow_id",
+                  "event", "head_branch", "status", "conclusion", "created_at", "updated_at",
+                  "run_started_at", "html_url"]),
+              "producer_job": subset(job, ["id", "run_id", "name", "status", "conclusion",
+                  "started_at", "completed_at", "html_url"]),
+              "producer_job_attempt_membership_verified": True,
+              "producer_steps": [subset(step, ["name", "number", "status", "conclusion",
+                  "started_at", "completed_at"]) for step in job.get("steps", [])],
+              "source_binding": {"workflow_commit": SOURCE, "proof_parent": PROOF_PARENT,
+                  "workflow_path": WORKFLOW, "workflow_git_blob": WORKFLOW_BLOB,
+                  "source_tree": commit["tree"]["sha"]},
+              "limits": {"raw_stream_bytes": MAX_STREAM, "context_json_bytes": MAX_CAPTURE,
+                  "logical_line_prefix_bytes": MAX_LINE_PREFIX,
+                  "preceding_context_lines": BEFORE, "following_context_lines": AFTER},
+              **result,
+          }
+          encoded_contexts = json.dumps(result["contexts"], ensure_ascii=False, separators=(",", ":")).encode("utf-8")
+          assert len(encoded_contexts) == result["context_json_bytes"] <= MAX_CAPTURE
+          report["context_json_sha256"] = hashlib.sha256(encoded_contexts).hexdigest()
+          report["complete"] = (result["full_log_hashed"] and result["all_detected_headers_captured"]
+                                and not result["capture_overflow"] and result["stream_error"] is None
+                                and returncode == 0)
+          destination = Path("relative-parameter-fredholm-job-diagnostics.json")
+          destination.write_text(json.dumps(report, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
+          assert destination.stat().st_size <= 2 * 1024**2
+          print("FREDHOLM_JOB_DIAGNOSTICS " + json.dumps({
+              "producer_run": RUN_ID, "producer_attempt": ATTEMPT, "producer_job": JOB_ID,
+              "source": SOURCE, "complete": report["complete"],
+              "raw_log_bytes": result["raw_log_bytes_scanned"],
+              "raw_log_sha256": result["raw_log_sha256"],
+              "headers": result["diagnostic_headers_detected"],
+              "context_json_bytes": result["context_json_bytes"],
+              "artifact_file_bytes": destination.stat().st_size,
+          }, sort_keys=True))
+          if not report["complete"]:
+              raise SystemExit("Diagnostic capture is incomplete; inspect the bounded JSON and do not infer acceptance")
+          
+          PY
+      - name: Upload the bounded diagnostic JSON
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: relative-parameter-fredholm-job-diagnostics-23c584-${{ github.run_attempt }}
+          path: relative-parameter-fredholm-job-diagnostics.json
+          retention-days: 14
+          if-no-files-found: error
