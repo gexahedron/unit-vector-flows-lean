@@ -1,0 +1,424 @@
+name: Diagnostic b048 dependency cache export 23c584
+
+on:
+  push:
+    branches: [codex/23c584-fredholm-diagnostic-cache]
+    paths:
+      - '.github/workflows/relative-fredholm-diagnostic-cache-23c584.yml'
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: fredholm-b048-diagnostic-cache-23c584
+  cancel-in-progress: false
+
+jobs:
+  export:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify the fixed diagnostic controls and sole b048 parent
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, os, subprocess
+          from pathlib import Path
+          expected = {"ci/lean/diagnostic-cache-export-23c584/missing-package-import-modules.txt": "f17f287b3e33a9291dbadf1d082ea952ead4e2d4e604a6a58493e36e0da4bde9", "ci/lean/diagnostic-cache-export-23c584/project-import-modules.txt": "bf4780ba2e9ad3ef297a53d3a0e26f554f0087507aec12e2fe4a130d8d941b45", "ci/lean/diagnostic-cache-export-23c584/request.json": "e1280955331ce6fcd230bb4ef5c120d834bd8459d51e884e362a7ab246f3c588", "tools/lean/relative_fredholm_diagnostic_cache_23c584.py": "1bb02018ba4a33a35bbf6a0cf6f83957ba8c855081b8697c5c6e5a232bb80537"}
+          for path, digest in expected.items():
+              raw = Path(path).read_bytes()
+              assert hashlib.sha256(raw).hexdigest() == digest, path
+          head = subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip()
+          assert head == os.environ['GITHUB_SHA']
+          assert subprocess.check_output(['git', 'rev-list', '--parents', '-n', '1', head], text=True).split() == [
+              head, 'b04852ffd796549a1ed70b2445fc0f5987f8464c']
+          request = json.loads(Path('ci/lean/diagnostic-cache-export-23c584/request.json').read_text())
+          actual = subprocess.check_output(['git', 'diff', '--name-status', head + '^', head], text=True).splitlines()
+          assert sorted(actual) == sorted('A\t' + p for p in request['allowed_added_paths'])
+          assert request['acceptance'] == 'diagnostic-transport-only'
+          print('Fixed diagnostic-only controls and original proof sources verified.')
+          PY
+      - name: Install the unchanged pinned Lean toolchain
+        run: |
+          curl --proto '=https' --tlsv1.2 -sSf \
+            https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh \
+            -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/elan" toolchain install "$(cat lean-toolchain)"
+      - name: Authenticate one checkpoint and export only cached dependency companions
+        id: export
+        timeout-minutes: 90
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 tools/lean/relative_fredholm_diagnostic_cache_23c584.py \
+            --request ci/lean/diagnostic-cache-export-23c584/request.json
+      - name: Upload diagnostic metadata part00
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: fredholm-b048-diagnostic-part00-${{ github.run_attempt }}
+          path: .fredholm-diagnostic-export-23c584/parts/part00.tar.gz
+          compression-level: 0
+          retention-days: 14
+          if-no-files-found: warn
+      - name: Upload diagnostic data part01
+        if: success() && fromJSON(steps.export.outputs.part_count || '0') > 1
+        uses: actions/upload-artifact@v4
+        with:
+          name: fredholm-b048-diagnostic-part01-${{ github.run_attempt }}
+          path: .fredholm-diagnostic-export-23c584/parts/part01.tar.gz
+          compression-level: 0
+          retention-days: 14
+          if-no-files-found: error
+      - name: Upload diagnostic data part02
+        if: success() && fromJSON(steps.export.outputs.part_count || '0') > 2
+        uses: actions/upload-artifact@v4
+        with:
+          name: fredholm-b048-diagnostic-part02-${{ github.run_attempt }}
+          path: .fredholm-diagnostic-export-23c584/parts/part02.tar.gz
+          compression-level: 0
+          retention-days: 14
+          if-no-files-found: error
+      - name: Upload diagnostic data part03
+        if: success() && fromJSON(steps.export.outputs.part_count || '0') > 3
+        uses: actions/upload-artifact@v4
+        with:
+          name: fredholm-b048-diagnostic-part03-${{ github.run_attempt }}
+          path: .fredholm-diagnostic-export-23c584/parts/part03.tar.gz
+          compression-level: 0
+          retention-days: 14
+          if-no-files-found: error
+      - name: Upload diagnostic data part04
+        if: success() && fromJSON(steps.export.outputs.part_count || '0') > 4
+        uses: actions/upload-artifact@v4
+        with:
+          name: fredholm-b048-diagnostic-part04-${{ github.run_attempt }}
+          path: .fredholm-diagnostic-export-23c584/parts/part04.tar.gz
+          compression-level: 0
+          retention-days: 14
+          if-no-files-found: error
+      - name: Upload diagnostic data part05
+        if: success() && fromJSON(steps.export.outputs.part_count || '0') > 5
+        uses: actions/upload-artifact@v4
+        with:
+          name: fredholm-b048-diagnostic-part05-${{ github.run_attempt }}
+          path: .fredholm-diagnostic-export-23c584/parts/part05.tar.gz
+          compression-level: 0
+          retention-days: 14
+          if-no-files-found: error
+      - name: Upload diagnostic data part06
+        if: success() && fromJSON(steps.export.outputs.part_count || '0') > 6
+        uses: actions/upload-artifact@v4
+        with:
+          name: fredholm-b048-diagnostic-part06-${{ github.run_attempt }}
+          path: .fredholm-diagnostic-export-23c584/parts/part06.tar.gz
+          compression-level: 0
+          retention-days: 14
+          if-no-files-found: error
+      - name: Upload diagnostic data part07
+        if: success() && fromJSON(steps.export.outputs.part_count || '0') > 7
+        uses: actions/upload-artifact@v4
+        with:
+          name: fredholm-b048-diagnostic-part07-${{ github.run_attempt }}
+          path: .fredholm-diagnostic-export-23c584/parts/part07.tar.gz
+          compression-level: 0
+          retention-days: 14
+          if-no-files-found: error
+      - name: Upload diagnostic data part08
+        if: success() && fromJSON(steps.export.outputs.part_count || '0') > 8
+        uses: actions/upload-artifact@v4
+        with:
+          name: fredholm-b048-diagnostic-part08-${{ github.run_attempt }}
+          path: .fredholm-diagnostic-export-23c584/parts/part08.tar.gz
+          compression-level: 0
+          retention-days: 14
+          if-no-files-found: error
+      - name: Upload diagnostic data part09
+        if: success() && fromJSON(steps.export.outputs.part_count || '0') > 9
+        uses: actions/upload-artifact@v4
+        with:
+          name: fredholm-b048-diagnostic-part09-${{ github.run_attempt }}
+          path: .fredholm-diagnostic-export-23c584/parts/part09.tar.gz
+          compression-level: 0
+          retention-days: 14
+          if-no-files-found: error
+      - name: Upload diagnostic data part10
+        if: success() && fromJSON(steps.export.outputs.part_count || '0') > 10
+        uses: actions/upload-artifact@v4
+        with:
+          name: fredholm-b048-diagnostic-part10-${{ github.run_attempt }}
+          path: .fredholm-diagnostic-export-23c584/parts/part10.tar.gz
+          compression-level: 0
+          retention-days: 14
+          if-no-files-found: error
+      - name: Upload diagnostic data part11
+        if: success() && fromJSON(steps.export.outputs.part_count || '0') > 11
+        uses: actions/upload-artifact@v4
+        with:
+          name: fredholm-b048-diagnostic-part11-${{ github.run_attempt }}
+          path: .fredholm-diagnostic-export-23c584/parts/part11.tar.gz
+          compression-level: 0
+          retention-days: 14
+          if-no-files-found: error
+      - name: Upload diagnostic data part12
+        if: success() && fromJSON(steps.export.outputs.part_count || '0') > 12
+        uses: actions/upload-artifact@v4
+        with:
+          name: fredholm-b048-diagnostic-part12-${{ github.run_attempt }}
+          path: .fredholm-diagnostic-export-23c584/parts/part12.tar.gz
+          compression-level: 0
+          retention-days: 14
+          if-no-files-found: error
+      - name: Upload diagnostic data part13
+        if: success() && fromJSON(steps.export.outputs.part_count || '0') > 13
+        uses: actions/upload-artifact@v4
+        with:
+          name: fredholm-b048-diagnostic-part13-${{ github.run_attempt }}
+          path: .fredholm-diagnostic-export-23c584/parts/part13.tar.gz
+          compression-level: 0
+          retention-days: 14
+          if-no-files-found: error
+      - name: Upload diagnostic data part14
+        if: success() && fromJSON(steps.export.outputs.part_count || '0') > 14
+        uses: actions/upload-artifact@v4
+        with:
+          name: fredholm-b048-diagnostic-part14-${{ github.run_attempt }}
+          path: .fredholm-diagnostic-export-23c584/parts/part14.tar.gz
+          compression-level: 0
+          retention-days: 14
+          if-no-files-found: error
+      - name: Upload diagnostic data part15
+        if: success() && fromJSON(steps.export.outputs.part_count || '0') > 15
+        uses: actions/upload-artifact@v4
+        with:
+          name: fredholm-b048-diagnostic-part15-${{ github.run_attempt }}
+          path: .fredholm-diagnostic-export-23c584/parts/part15.tar.gz
+          compression-level: 0
+          retention-days: 14
+          if-no-files-found: error
+      - name: Upload diagnostic data part16
+        if: success() && fromJSON(steps.export.outputs.part_count || '0') > 16
+        uses: actions/upload-artifact@v4
+        with:
+          name: fredholm-b048-diagnostic-part16-${{ github.run_attempt }}
+          path: .fredholm-diagnostic-export-23c584/parts/part16.tar.gz
+          compression-level: 0
+          retention-days: 14
+          if-no-files-found: error
+      - name: Upload diagnostic data part17
+        if: success() && fromJSON(steps.export.outputs.part_count || '0') > 17
+        uses: actions/upload-artifact@v4
+        with:
+          name: fredholm-b048-diagnostic-part17-${{ github.run_attempt }}
+          path: .fredholm-diagnostic-export-23c584/parts/part17.tar.gz
+          compression-level: 0
+          retention-days: 14
+          if-no-files-found: error
+      - name: Upload diagnostic data part18
+        if: success() && fromJSON(steps.export.outputs.part_count || '0') > 18
+        uses: actions/upload-artifact@v4
+        with:
+          name: fredholm-b048-diagnostic-part18-${{ github.run_attempt }}
+          path: .fredholm-diagnostic-export-23c584/parts/part18.tar.gz
+          compression-level: 0
+          retention-days: 14
+          if-no-files-found: error
+      - name: Upload diagnostic data part19
+        if: success() && fromJSON(steps.export.outputs.part_count || '0') > 19
+        uses: actions/upload-artifact@v4
+        with:
+          name: fredholm-b048-diagnostic-part19-${{ github.run_attempt }}
+          path: .fredholm-diagnostic-export-23c584/parts/part19.tar.gz
+          compression-level: 0
+          retention-days: 14
+          if-no-files-found: error
+      - name: Upload diagnostic data part20
+        if: success() && fromJSON(steps.export.outputs.part_count || '0') > 20
+        uses: actions/upload-artifact@v4
+        with:
+          name: fredholm-b048-diagnostic-part20-${{ github.run_attempt }}
+          path: .fredholm-diagnostic-export-23c584/parts/part20.tar.gz
+          compression-level: 0
+          retention-days: 14
+          if-no-files-found: error
+      - name: Upload diagnostic data part21
+        if: success() && fromJSON(steps.export.outputs.part_count || '0') > 21
+        uses: actions/upload-artifact@v4
+        with:
+          name: fredholm-b048-diagnostic-part21-${{ github.run_attempt }}
+          path: .fredholm-diagnostic-export-23c584/parts/part21.tar.gz
+          compression-level: 0
+          retention-days: 14
+          if-no-files-found: error
+      - name: Upload diagnostic data part22
+        if: success() && fromJSON(steps.export.outputs.part_count || '0') > 22
+        uses: actions/upload-artifact@v4
+        with:
+          name: fredholm-b048-diagnostic-part22-${{ github.run_attempt }}
+          path: .fredholm-diagnostic-export-23c584/parts/part22.tar.gz
+          compression-level: 0
+          retention-days: 14
+          if-no-files-found: error
+      - name: Upload diagnostic data part23
+        if: success() && fromJSON(steps.export.outputs.part_count || '0') > 23
+        uses: actions/upload-artifact@v4
+        with:
+          name: fredholm-b048-diagnostic-part23-${{ github.run_attempt }}
+          path: .fredholm-diagnostic-export-23c584/parts/part23.tar.gz
+          compression-level: 0
+          retention-days: 14
+          if-no-files-found: error
+      - name: Upload diagnostic data part24
+        if: success() && fromJSON(steps.export.outputs.part_count || '0') > 24
+        uses: actions/upload-artifact@v4
+        with:
+          name: fredholm-b048-diagnostic-part24-${{ github.run_attempt }}
+          path: .fredholm-diagnostic-export-23c584/parts/part24.tar.gz
+          compression-level: 0
+          retention-days: 14
+          if-no-files-found: error
+      - name: Upload diagnostic data part25
+        if: success() && fromJSON(steps.export.outputs.part_count || '0') > 25
+        uses: actions/upload-artifact@v4
+        with:
+          name: fredholm-b048-diagnostic-part25-${{ github.run_attempt }}
+          path: .fredholm-diagnostic-export-23c584/parts/part25.tar.gz
+          compression-level: 0
+          retention-days: 14
+          if-no-files-found: error
+      - name: Upload diagnostic data part26
+        if: success() && fromJSON(steps.export.outputs.part_count || '0') > 26
+        uses: actions/upload-artifact@v4
+        with:
+          name: fredholm-b048-diagnostic-part26-${{ github.run_attempt }}
+          path: .fredholm-diagnostic-export-23c584/parts/part26.tar.gz
+          compression-level: 0
+          retention-days: 14
+          if-no-files-found: error
+      - name: Upload diagnostic data part27
+        if: success() && fromJSON(steps.export.outputs.part_count || '0') > 27
+        uses: actions/upload-artifact@v4
+        with:
+          name: fredholm-b048-diagnostic-part27-${{ github.run_attempt }}
+          path: .fredholm-diagnostic-export-23c584/parts/part27.tar.gz
+          compression-level: 0
+          retention-days: 14
+          if-no-files-found: error
+      - name: Upload diagnostic data part28
+        if: success() && fromJSON(steps.export.outputs.part_count || '0') > 28
+        uses: actions/upload-artifact@v4
+        with:
+          name: fredholm-b048-diagnostic-part28-${{ github.run_attempt }}
+          path: .fredholm-diagnostic-export-23c584/parts/part28.tar.gz
+          compression-level: 0
+          retention-days: 14
+          if-no-files-found: error
+      - name: Upload diagnostic data part29
+        if: success() && fromJSON(steps.export.outputs.part_count || '0') > 29
+        uses: actions/upload-artifact@v4
+        with:
+          name: fredholm-b048-diagnostic-part29-${{ github.run_attempt }}
+          path: .fredholm-diagnostic-export-23c584/parts/part29.tar.gz
+          compression-level: 0
+          retention-days: 14
+          if-no-files-found: error
+      - name: Upload diagnostic data part30
+        if: success() && fromJSON(steps.export.outputs.part_count || '0') > 30
+        uses: actions/upload-artifact@v4
+        with:
+          name: fredholm-b048-diagnostic-part30-${{ github.run_attempt }}
+          path: .fredholm-diagnostic-export-23c584/parts/part30.tar.gz
+          compression-level: 0
+          retention-days: 14
+          if-no-files-found: error
+      - name: Upload diagnostic data part31
+        if: success() && fromJSON(steps.export.outputs.part_count || '0') > 31
+        uses: actions/upload-artifact@v4
+        with:
+          name: fredholm-b048-diagnostic-part31-${{ github.run_attempt }}
+          path: .fredholm-diagnostic-export-23c584/parts/part31.tar.gz
+          compression-level: 0
+          retention-days: 14
+          if-no-files-found: error
+      - name: Upload diagnostic data part32
+        if: success() && fromJSON(steps.export.outputs.part_count || '0') > 32
+        uses: actions/upload-artifact@v4
+        with:
+          name: fredholm-b048-diagnostic-part32-${{ github.run_attempt }}
+          path: .fredholm-diagnostic-export-23c584/parts/part32.tar.gz
+          compression-level: 0
+          retention-days: 14
+          if-no-files-found: error
+      - name: Upload diagnostic data part33
+        if: success() && fromJSON(steps.export.outputs.part_count || '0') > 33
+        uses: actions/upload-artifact@v4
+        with:
+          name: fredholm-b048-diagnostic-part33-${{ github.run_attempt }}
+          path: .fredholm-diagnostic-export-23c584/parts/part33.tar.gz
+          compression-level: 0
+          retention-days: 14
+          if-no-files-found: error
+      - name: Upload diagnostic data part34
+        if: success() && fromJSON(steps.export.outputs.part_count || '0') > 34
+        uses: actions/upload-artifact@v4
+        with:
+          name: fredholm-b048-diagnostic-part34-${{ github.run_attempt }}
+          path: .fredholm-diagnostic-export-23c584/parts/part34.tar.gz
+          compression-level: 0
+          retention-days: 14
+          if-no-files-found: error
+      - name: Upload diagnostic data part35
+        if: success() && fromJSON(steps.export.outputs.part_count || '0') > 35
+        uses: actions/upload-artifact@v4
+        with:
+          name: fredholm-b048-diagnostic-part35-${{ github.run_attempt }}
+          path: .fredholm-diagnostic-export-23c584/parts/part35.tar.gz
+          compression-level: 0
+          retention-days: 14
+          if-no-files-found: error
+      - name: Upload diagnostic data part36
+        if: success() && fromJSON(steps.export.outputs.part_count || '0') > 36
+        uses: actions/upload-artifact@v4
+        with:
+          name: fredholm-b048-diagnostic-part36-${{ github.run_attempt }}
+          path: .fredholm-diagnostic-export-23c584/parts/part36.tar.gz
+          compression-level: 0
+          retention-days: 14
+          if-no-files-found: error
+      - name: Upload diagnostic data part37
+        if: success() && fromJSON(steps.export.outputs.part_count || '0') > 37
+        uses: actions/upload-artifact@v4
+        with:
+          name: fredholm-b048-diagnostic-part37-${{ github.run_attempt }}
+          path: .fredholm-diagnostic-export-23c584/parts/part37.tar.gz
+          compression-level: 0
+          retention-days: 14
+          if-no-files-found: error
+      - name: Upload diagnostic data part38
+        if: success() && fromJSON(steps.export.outputs.part_count || '0') > 38
+        uses: actions/upload-artifact@v4
+        with:
+          name: fredholm-b048-diagnostic-part38-${{ github.run_attempt }}
+          path: .fredholm-diagnostic-export-23c584/parts/part38.tar.gz
+          compression-level: 0
+          retention-days: 14
+          if-no-files-found: error
+      - name: Upload diagnostic data part39
+        if: success() && fromJSON(steps.export.outputs.part_count || '0') > 39
+        uses: actions/upload-artifact@v4
+        with:
+          name: fredholm-b048-diagnostic-part39-${{ github.run_attempt }}
+          path: .fredholm-diagnostic-export-23c584/parts/part39.tar.gz
+          compression-level: 0
+          retention-days: 14
+          if-no-files-found: error
