@@ -1,0 +1,78 @@
+module
+
+public import JainFirst.Unconditional.ContinuationPhaseNormalization.Core
+public import JainFirst.Unconditional.ContinuationPhaseNormalization.SequenceRoots
+public import JainFirst.Unconditional.ContinuationPhaseNormalization.PhaseReturn
+public import JainFirst.Unconditional.ContinuationPhaseNormalization.Domain
+public import JainFirst.Unconditional.ContinuationPhaseNormalization.ReferenceDerivative
+public import JainFirst.Unconditional.ContinuationPhaseNormalization.ReferenceIntegral
+public import JainFirst.Unconditional.ContinuationPhaseNormalization.Native
+
+/-! Named recursive axiom reports for every source-declared public head.
+The companion AuditScan rejects all recursive axioms outside the standard three,
+checks every actual-origin declaration including private/generated declarations,
+and prints full types and all five contract-definition bodies. -/
+
+#print axioms JainFirst.Unconditional.ContinuationPhaseNormalization.physicalTranslate
+
+#print axioms JainFirst.Unconditional.ContinuationPhaseNormalization.physicalTranslate_apply
+
+#print axioms JainFirst.Unconditional.ContinuationPhaseNormalization.physicalTranslate_zero
+
+#print axioms JainFirst.Unconditional.ContinuationPhaseNormalization.physicalTranslate_add
+
+#print axioms JainFirst.Unconditional.ContinuationPhaseNormalization.continuous_physicalTranslate
+
+#print axioms JainFirst.Unconditional.ContinuationPhaseNormalization.tendsto_physicalTranslate_of_small_shift
+
+#print axioms JainFirst.Unconditional.ContinuationPhaseNormalization.HasContinuousPhaseReturn
+
+#print axioms JainFirst.Unconditional.ContinuationPhaseNormalization.exists_small_phase_returns
+
+#print axioms JainFirst.Unconditional.ContinuationPhaseNormalization.exists_negative_normalized_necks_of_small_returns
+
+#print axioms JainFirst.Unconditional.ContinuationPhaseNormalization.exists_positive_normalized_necks_of_small_returns
+
+#print axioms JainFirst.Unconditional.ContinuationPhaseNormalization.exists_negative_normalized_necks
+
+#print axioms JainFirst.Unconditional.ContinuationPhaseNormalization.exists_positive_normalized_necks
+
+#print axioms JainFirst.Unconditional.ContinuationPhaseNormalization.exists_small_signed_radius
+
+#print axioms JainFirst.Unconditional.ContinuationPhaseNormalization.exists_roots_tendsto_zero_of_local_continuity
+
+#print axioms JainFirst.Unconditional.ContinuationPhaseNormalization.exists_small_returns_of_normalized_phase
+
+#print axioms JainFirst.Unconditional.ContinuationPhaseNormalization.referenceDomain
+
+#print axioms JainFirst.Unconditional.ContinuationPhaseNormalization.referencePhase
+
+#print axioms JainFirst.Unconditional.ContinuationPhaseNormalization.referenceDomain_isOpen
+
+#print axioms JainFirst.Unconditional.ContinuationPhaseNormalization.referencePhase_continuousOn
+
+#print axioms JainFirst.Unconditional.ContinuationPhaseNormalization.physicalReadback
+
+#print axioms JainFirst.Unconditional.ContinuationPhaseNormalization.physicalProfile_tendsto_of_compact_windows
+
+#print axioms JainFirst.Unconditional.ContinuationPhaseNormalization.reference_frame_zero
+
+#print axioms JainFirst.Unconditional.ContinuationPhaseNormalization.reference_inverse_fibre_hasMFDerivAt
+
+#print axioms JainFirst.Unconditional.ContinuationPhaseNormalization.reference_inverse_shift_hasDerivAt
+
+#print axioms JainFirst.Unconditional.ContinuationPhaseNormalization.reference_phase_integrand_hasDerivAt
+
+#print axioms JainFirst.Unconditional.ContinuationPhaseNormalization.reference_phase_centre
+
+#print axioms JainFirst.Unconditional.ContinuationPhaseNormalization.reference_phase_hasDerivAt
+
+#print axioms JainFirst.Unconditional.ContinuationPhaseNormalization.exists_reference_small_returns
+
+#print axioms JainFirst.Unconditional.ContinuationPhaseNormalization.exists_reference_negative_necks
+
+#print axioms JainFirst.Unconditional.ContinuationPhaseNormalization.exists_reference_positive_necks
+
+#print axioms JainFirst.Unconditional.ContinuationPhaseNormalization.native_negative_phase_normalization
+
+#print axioms JainFirst.Unconditional.ContinuationPhaseNormalization.native_positive_phase_normalization
