@@ -28092,7 +28092,7 @@
       ]
     },
     {
-      "status": "open",
+      "status": "conditional",
       "legacyId": "continuation-regularity",
       "group": "Ordinary strips and minimal discs",
       "paper": "s3",
@@ -28106,11 +28106,28 @@
         "continuation-maps--breaking-smooth-recovery"
       ],
       "files": [
-        "JainFirst/Pairwise/NativeOrdinaryCoherentContinuity.lean",
-        "JainFirst/Pairwise/NativeSelectedContinuationZeroChartsSelectedHomeomorph.lean"
+        "JainFirst/Unconditional/ContinuationNativeContinuity/Core.lean",
+        "JainFirst/Unconditional/ContinuationNativeContinuity/Interfaces.lean",
+        "JainFirst/Unconditional/ContinuationNativeContinuity/Families.lean",
+        "JainFirst/Unconditional/ContinuationNativeContinuity/Paper.lean",
+        "JainFirst/Unconditional/ContinuationNativeContinuity/EquationAdapter.lean",
+        "JainFirst/Unconditional/ContinuationNativeContinuity/RetainedAdapter.lean",
+        "JainFirst/Unconditional/ContinuationNativeContinuity/PaperAdapter.lean",
+        "JainFirst/Unconditional/ContinuationNativeContinuity/CoherentAdapter.lean",
+        "JainFirst/Unconditional/ContinuationNativeContinuity/Audit.lean"
       ],
-      "evidence": "Open. Template: continuous_physicalMap_of_fixedSource (JainFirst/Pairwise/NativeOrdinaryCoherentContinuity.lean, action gluing-smoothness--stage-coherent-native-continuity). Missing: the continuity for the continuation family.",
-      "assumptions": "Retain the selected problem and allowed breaking b specified in continuation-maps--breaking-preglue, the original δ, and the same preglue, frames, phase and correction family; only thresholds may increase."
+      "evidence": "Conditional on the same supplied coherent continuation correction family C and its original compatible equation/source-gauge certificate. The same-state theorem continuous_nativeMap_of_coherentCorrections retains the supplied finite family, original common threshold N, physical phase, weight, gauges, regions and correction states, and gives compact-open continuity of their literal restored maps on the full compactified square for every R >= N, including the initial neck. The regional geometric adapter uses the actual background component of HasLocalGaugeNativeC1; it does not assume continuity of the final corrected maps. PaperRecoveryContinuity covers every stored family member in all nine PaperContinuation constructors, both breaking signs and both moving directions. Construction of the original coherent family and the original equation-continuity producer remain separate unfinished actions. The preserved catalogue record retains all three original prerequisites and the same-family smooth-recovery input. The current proof route has retired this derived action; this supporting theorem adds no live obligation or status-count credit.",
+      "assumptions": "Retain the selected problem and allowed breaking b specified in continuation-maps--breaking-preglue, the original δ, and the same preglue, frames, phase and correction family; only thresholds may increase.",
+      "conditionalOn": [
+        {
+          "node": "continuation-maps--breaking-coherent-corrections",
+          "hypothesis": "One fixed coherent continuation correction family C for the original required continuation problems and finite carriers of allowed breakings, on its supplied common threshold N, with the same original weight, retained frames, physical phase and regional states x_{b,R}. At every base a >= N, the original local source coordinates of exactly those states are continuous on the supplied phase/gauge neighborhood. The final theorem consumes this local clause pointwise for the same S.later hN; it does not choose a replacement family, state or larger threshold."
+        },
+        {
+          "node": "continuation-maps--breaking-equation-continuity",
+          "hypothesis": "The compatible original equation/source-gauge certificate for those same retained frames and the very same supplied local gauges: HasLocalGaugeNativeC1, whose actual equationJetBackground-continuity component discharges universal regional tube evaluation. The weight, trace spaces and original physical readout are retained. This is an original prerequisite certificate, not a new assumption that the final corrected native maps are continuous."
+        }
+      ]
     },
     {
       "status": "conditional",
@@ -28727,6 +28744,478 @@
     }
   ],
   "sourceEvidence": {
+    "continuationNativeContinuity440d": {
+      "action": "continuation-maps--breaking-native-continuity",
+      "status": "accepted-conditional-supporting-library",
+      "current": true,
+      "acceptance": "accepted-conditional-same-family-continuity",
+      "proofSourceCommit": "d1f2f34a1bda808ded2f31bf1017f7e442c1800c",
+      "proofTree": "9d4eb77d793057b7460ea00d845bafce59babdb6",
+      "sourcePullRequest": 190,
+      "producerRun": 48491437790,
+      "producerAttempt": 1,
+      "producerCheckout": "c41f1b3bddb5087bc5145c50afadb8eab9560af4",
+      "producerPlan": {
+        "path": "runs/1796887517068855193/plan.json",
+        "bytes": 34711,
+        "sha256": "ccd0bc54d42be8e447b7e7b9587913c9a834a8bebba69c21913c93a6c979a893"
+      },
+      "freshOwnedRoots": 9,
+      "allOriginDeclarations": 125,
+      "privateDeclarations": 49,
+      "observedRequiredPublicHeads": 26,
+      "observedContractDefinitions": 13,
+      "distinctAxioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "verification": {
+        "originalProducer": {
+          "validation_pull_request": 197,
+          "run_id": 48491437790,
+          "attempt": 1,
+          "job_id": 148963036083,
+          "head": "206143bd1b3f29489196de7ed6fd1befb40ff8f9",
+          "actual_checkout_and_workflow": "c41f1b3bddb5087bc5145c50afadb8eab9560af4",
+          "tree": "525a3a97965761fee93531b9a2c432d69aa2f69b",
+          "comparison_base": "d053b6bc5f4c52ee5e78bf4da752a9b1a8f34231",
+          "conclusion": "success",
+          "fresh_roots": 110,
+          "fresh_owned_roots": 9,
+          "static_source_inputs": "26452983efd3d475c43ca2f9964cf03dc2d2c648",
+          "original_log_manifest": "31e87a978a999ba95e47161151d7aa1fe3321f44",
+          "original_log_bytes": 1985020,
+          "original_log_sha256": "8e3fe52c5bfb038a0a6d95205733b0b27edd8cbc49a53e703f6004df61d8fbec"
+        },
+        "compiledReview": {
+          "independent_semantic_review": "b8f820be239414a9a91db54fac871b9a0d25e773",
+          "required_public_heads": 26,
+          "theorems": 13,
+          "definitions_and_expanded_bodies": 13,
+          "implementation_origins": 8,
+          "all_origin_declarations": 125,
+          "private_declarations": 49,
+          "exported_declarations": 76,
+          "recursive_axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "result": "All26 actual compiled types and13 definition bodies read against pinned source; exhaustive actual-origin/private/generated ownership, kind, fingerprint and recursive-axiom totals reconcile."
+        },
+        "originalArtifact": {
+          "id": 16380563896,
+          "bytes": 3730918717,
+          "sha256": "3a9f7166e4b743a9730fd8912fd6a44dcd27e3d8cbead19d486675e2578bda70",
+          "originalAudit": {
+            "bytes": 114769,
+            "sha256": "0084606296dd0886190b94125bf993f9dd40bf52a4c2babb57230f38a58dab85"
+          }
+        },
+        "completeOriginalAcceptanceGitBlob": "b7a45d733682a28eb60cac797d97cdfc93c32b55",
+        "originalArchiveReconciliationGitBlob": "160160d63bea3764d878c48894ac16049638cc98"
+      },
+      "reviews": {
+        "compiledContractsGitBlob": "b8f820be239414a9a91db54fac871b9a0d25e773",
+        "originalArchiveAndReceiptReconciliationGitBlob": "160160d63bea3764d878c48894ac16049638cc98",
+        "supplementaryFreshNineRootReviewGitBlob": "01fe02c80fe5a76a3c00157d33467d4088ab083f"
+      },
+      "acceptanceInput": {
+        "path": "docs/validation/continuation-native-continuity-440d/hosted-success-48491437790/acceptance.json",
+        "gitBlob": "b7a45d733682a28eb60cac797d97cdfc93c32b55",
+        "bytes": 8057,
+        "sha256": "b3cf14841c51fd409745195433bf8f9c1bde364ce8308ebd3d489a6b71f04255"
+      },
+      "conditionalOn": [
+        {
+          "node": "continuation-maps--breaking-coherent-corrections",
+          "hypothesis": "One fixed coherent continuation correction family C for the original required continuation problems and finite carriers of allowed breakings, on its supplied common threshold N, with the same original weight, retained frames, physical phase and regional states x_{b,R}. At every base a >= N, the original local source coordinates of exactly those states are continuous on the supplied phase/gauge neighborhood. The final theorem consumes this local clause pointwise for the same S.later hN; it does not choose a replacement family, state or larger threshold."
+        },
+        {
+          "node": "continuation-maps--breaking-equation-continuity",
+          "hypothesis": "The compatible original equation/source-gauge certificate for those same retained frames and the very same supplied local gauges: HasLocalGaugeNativeC1, whose actual equationJetBackground-continuity component discharges universal regional tube evaluation. The weight, trace spaces and original physical readout are retained. This is an original prerequisite certificate, not a new assumption that the final corrected native maps are continuous."
+        }
+      ],
+      "originalActionSha256": "4cbf908a3f6bd51bdb64d9fde5d63e3526d3ed51d943632d011cebca429b798a",
+      "originalStatementSha256": "f64c9e720b7027f99b5760645f73fce3880b6da9abee743e8dcb5302c031d02c",
+      "originalAssumptionsSha256": "7227efad1dd1b5ba599358ba7d4b55eadaa7f4d46c7ed84216931735fac14ce9",
+      "originalPrerequisites": [
+        "continuation-maps--breaking-coherent-corrections",
+        "continuation-maps--breaking-equation-continuity",
+        "continuation-maps--breaking-smooth-recovery"
+      ],
+      "originalStatementAssumptionsAndNeedsPreserved": true,
+      "records": [
+        {
+          "path": "JainFirst/Unconditional/ContinuationNativeContinuity/Core.lean",
+          "gitBlob": "8038f82647bc7fe5a9e2a21e3c138ba3d63639af",
+          "sourceSha256": "29bb1c737aa01fb20b49801448713dfdbb9a2b5f78b56778136d0775e591050e",
+          "sourceCommit": "d1f2f34a1bda808ded2f31bf1017f7e442c1800c",
+          "activeSupport": [],
+          "role": "Accepted same-family native-continuity supporting library for the preserved-only catalogue record. Exact original source and all compiled contracts were checked; this citation adds no live obligation or status-count credit.",
+          "preservedSupport": [
+            "continuation-maps--breaking-native-continuity"
+          ]
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationNativeContinuity/Interfaces.lean",
+          "gitBlob": "47cc6420dd0d90976a74d5c5539508cb0372ac9e",
+          "sourceSha256": "20c8c15947edd30af00211ad764be0eb697ee1ade2818430f963883ee8a6d4d1",
+          "sourceCommit": "d1f2f34a1bda808ded2f31bf1017f7e442c1800c",
+          "activeSupport": [],
+          "role": "Accepted same-family native-continuity supporting library for the preserved-only catalogue record. Exact original source and all compiled contracts were checked; this citation adds no live obligation or status-count credit.",
+          "preservedSupport": [
+            "continuation-maps--breaking-native-continuity"
+          ]
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationNativeContinuity/Families.lean",
+          "gitBlob": "57ea20c8338e727b9d57b4c57fb416580ed5fa40",
+          "sourceSha256": "a58bb7fc4c15962885e49c5d123f4f83dc6b2b2881a92e269a583febd1f4cf20",
+          "sourceCommit": "d1f2f34a1bda808ded2f31bf1017f7e442c1800c",
+          "activeSupport": [],
+          "role": "Accepted same-family native-continuity supporting library for the preserved-only catalogue record. Exact original source and all compiled contracts were checked; this citation adds no live obligation or status-count credit.",
+          "preservedSupport": [
+            "continuation-maps--breaking-native-continuity"
+          ]
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationNativeContinuity/Paper.lean",
+          "gitBlob": "7642fddf6bf4f01f3be92d57532374ae85b731ca",
+          "sourceSha256": "ca16e753a0ccf50f7d014afc9d2fec92739f9d34c3d7469909b756053a63f0d0",
+          "sourceCommit": "d1f2f34a1bda808ded2f31bf1017f7e442c1800c",
+          "activeSupport": [],
+          "role": "Accepted same-family native-continuity supporting library for the preserved-only catalogue record. Exact original source and all compiled contracts were checked; this citation adds no live obligation or status-count credit.",
+          "preservedSupport": [
+            "continuation-maps--breaking-native-continuity"
+          ]
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationNativeContinuity/EquationAdapter.lean",
+          "gitBlob": "ec10f07f583a5874d32a8243a639b2ecd7b958a1",
+          "sourceSha256": "12f622161dd84e34ce6ad7cbd437c4b0f658cb4833535d55f048b4abd6fbaef4",
+          "sourceCommit": "d1f2f34a1bda808ded2f31bf1017f7e442c1800c",
+          "activeSupport": [],
+          "role": "Accepted same-family native-continuity supporting library for the preserved-only catalogue record. Exact original source and all compiled contracts were checked; this citation adds no live obligation or status-count credit.",
+          "preservedSupport": [
+            "continuation-maps--breaking-native-continuity"
+          ]
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationNativeContinuity/RetainedAdapter.lean",
+          "gitBlob": "3617e3c39e585b35e7f2e9d61e30ca2b45a852a4",
+          "sourceSha256": "770ed82d982bdfcc12be7cbb9e3327f570ce1269a30a163d9485a6c1308020e4",
+          "sourceCommit": "d1f2f34a1bda808ded2f31bf1017f7e442c1800c",
+          "activeSupport": [],
+          "role": "Accepted same-family native-continuity supporting library for the preserved-only catalogue record. Exact original source and all compiled contracts were checked; this citation adds no live obligation or status-count credit.",
+          "preservedSupport": [
+            "continuation-maps--breaking-native-continuity"
+          ]
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationNativeContinuity/PaperAdapter.lean",
+          "gitBlob": "e5db63e00393576ac3fc608baa17727536f0a653",
+          "sourceSha256": "ca9e163ea48cf0e102510dcbd39700397723abf527f366bcdcc033ddbdb4acb8",
+          "sourceCommit": "d1f2f34a1bda808ded2f31bf1017f7e442c1800c",
+          "activeSupport": [],
+          "role": "Accepted same-family native-continuity supporting library for the preserved-only catalogue record. Exact original source and all compiled contracts were checked; this citation adds no live obligation or status-count credit.",
+          "preservedSupport": [
+            "continuation-maps--breaking-native-continuity"
+          ]
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationNativeContinuity/CoherentAdapter.lean",
+          "gitBlob": "10bbef4402130f792475cb6dfcd572984fad136f",
+          "sourceSha256": "5bf0f8c573ab5b35e267bdf0ef19f7d752ff2127099899c240bcf24b975edfe1",
+          "sourceCommit": "d1f2f34a1bda808ded2f31bf1017f7e442c1800c",
+          "activeSupport": [],
+          "role": "Accepted same-family native-continuity supporting library for the preserved-only catalogue record. Exact original source and all compiled contracts were checked; this citation adds no live obligation or status-count credit.",
+          "preservedSupport": [
+            "continuation-maps--breaking-native-continuity"
+          ]
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationNativeContinuity/Audit.lean",
+          "gitBlob": "966e32d2a22a747ec5b4f4ecb50114cbb088b780",
+          "sourceSha256": "497a2ad4d32ae22c07b7c1720f157b10ca4ff64c3e12bebd4eb0376127919809",
+          "sourceCommit": "d1f2f34a1bda808ded2f31bf1017f7e442c1800c",
+          "activeSupport": [],
+          "role": "Accepted same-family native-continuity supporting library for the preserved-only catalogue record. Exact original source and all compiled contracts were checked; this citation adds no live obligation or status-count credit.",
+          "preservedSupport": [
+            "continuation-maps--breaking-native-continuity"
+          ]
+        }
+      ],
+      "producerWorkflow": "c41f1b3bddb5087bc5145c50afadb8eab9560af4",
+      "freshRootCount": 110,
+      "exportedDeclarations": 76,
+      "observedImplementationOrigins": 8,
+      "sourceLibraries": {
+        "equation_pr": 236,
+        "equation_merge": "7b05268ca89dee15bca3cdb50bf291eb5e98108c",
+        "equation_scoped_acceptance": "b98f6f7cd3a3c7f603226c0dd67a420395f4d5aa",
+        "coherent_pr": 237,
+        "coherent_merge": "4dd1228086df80016978474e1fbf9650dcb23a5b",
+        "coherent_scoped_acceptance": "db5940bcc2cf5615b5eddccfd7fb87f3276aee5f"
+      },
+      "remainingInputs": "Construction of the original complete coherent family and original equation certificate remains Open; the separate R→∞ convergence action is unchanged.",
+      "preservedContractReview": {
+        "nodeSha256": "0508c7dbf1f07aff685d8096dd88d045ab98b2460a79564db2889750d689f525",
+        "reviewBasis": [
+          "blueprintSplit025",
+          "continuationNativeContinuity440d"
+        ],
+        "sourceChecks": [
+          {
+            "path": "JainFirst/Unconditional/ContinuationNativeContinuity/Core.lean",
+            "declaration": "JainFirst.Unconditional.ContinuationNativeContinuity.continuous_of_local_regional_coordinates",
+            "kind": "theorem",
+            "line": 29,
+            "role": "statement",
+            "materialHypotheses": "Local-to-global continuity from continuous coordinates and a universal continuous regional readout; this generic theorem alone is not the same-C producer bridge."
+          },
+          {
+            "path": "JainFirst/Unconditional/ContinuationNativeContinuity/Interfaces.lean",
+            "declaration": "JainFirst.Unconditional.ContinuationNativeContinuity.GaugeRegion",
+            "kind": "definition",
+            "line": 51,
+            "role": "statement",
+            "materialHypotheses": "The original gauge-domain, inverse-carried state and full native regional readout. Source-coordinate continuity and universal geometric readout are separate premises; the actual equation/coherent adapters discharge them without assuming final native-map continuity."
+          },
+          {
+            "path": "JainFirst/Unconditional/ContinuationNativeContinuity/Interfaces.lean",
+            "declaration": "JainFirst.Unconditional.ContinuationNativeContinuity.regionalReadout",
+            "kind": "definition",
+            "line": 55,
+            "role": "statement",
+            "materialHypotheses": "The original gauge-domain, inverse-carried state and full native regional readout. Source-coordinate continuity and universal geometric readout are separate premises; the actual equation/coherent adapters discharge them without assuming final native-map continuity."
+          },
+          {
+            "path": "JainFirst/Unconditional/ContinuationNativeContinuity/Interfaces.lean",
+            "declaration": "JainFirst.Unconditional.ContinuationNativeContinuity.RegionalReadoutContinuous",
+            "kind": "definition",
+            "line": 61,
+            "role": "statement",
+            "materialHypotheses": "The original gauge-domain, inverse-carried state and full native regional readout. Source-coordinate continuity and universal geometric readout are separate premises; the actual equation/coherent adapters discharge them without assuming final native-map continuity."
+          },
+          {
+            "path": "JainFirst/Unconditional/ContinuationNativeContinuity/Interfaces.lean",
+            "declaration": "JainFirst.Unconditional.ContinuationNativeContinuity.GaugeDomain",
+            "kind": "definition",
+            "line": 73,
+            "role": "statement",
+            "materialHypotheses": "The original gauge-domain, inverse-carried state and full native regional readout. Source-coordinate continuity and universal geometric readout are separate premises; the actual equation/coherent adapters discharge them without assuming final native-map continuity."
+          },
+          {
+            "path": "JainFirst/Unconditional/ContinuationNativeContinuity/Interfaces.lean",
+            "declaration": "JainFirst.Unconditional.ContinuationNativeContinuity.carriedState",
+            "kind": "definition",
+            "line": 77,
+            "role": "statement",
+            "materialHypotheses": "The original gauge-domain, inverse-carried state and full native regional readout. Source-coordinate continuity and universal geometric readout are separate premises; the actual equation/coherent adapters discharge them without assuming final native-map continuity."
+          },
+          {
+            "path": "JainFirst/Unconditional/ContinuationNativeContinuity/Interfaces.lean",
+            "declaration": "JainFirst.Unconditional.ContinuationNativeContinuity.SourceCoordinatesContinuous",
+            "kind": "definition",
+            "line": 82,
+            "role": "statement",
+            "materialHypotheses": "The original gauge-domain, inverse-carried state and full native regional readout. Source-coordinate continuity and universal geometric readout are separate premises; the actual equation/coherent adapters discharge them without assuming final native-map continuity."
+          },
+          {
+            "path": "JainFirst/Unconditional/ContinuationNativeContinuity/Interfaces.lean",
+            "declaration": "JainFirst.Unconditional.ContinuationNativeContinuity.continuous_nativeMap_of_sourceCoordinates",
+            "kind": "theorem",
+            "line": 101,
+            "role": "statement",
+            "materialHypotheses": "The original gauge-domain, inverse-carried state and full native regional readout. Source-coordinate continuity and universal geometric readout are separate premises; the actual equation/coherent adapters discharge them without assuming final native-map continuity."
+          },
+          {
+            "path": "JainFirst/Unconditional/ContinuationNativeContinuity/Families.lean",
+            "declaration": "JainFirst.Unconditional.ContinuationNativeContinuity.neckInclusion",
+            "kind": "definition",
+            "line": 39,
+            "role": "statement",
+            "materialHypotheses": "The original closed neck ray, weight, frames and arbitrary supplied source gauges; both breaking signs and compact/moving native map types are retained without choosing a later threshold."
+          },
+          {
+            "path": "JainFirst/Unconditional/ContinuationNativeContinuity/Families.lean",
+            "declaration": "JainFirst.Unconditional.ContinuationNativeContinuity.continuous_neckInclusion",
+            "kind": "theorem",
+            "line": 42,
+            "role": "statement",
+            "materialHypotheses": "The original closed neck ray, weight, frames and arbitrary supplied source gauges; both breaking signs and compact/moving native map types are retained without choosing a later threshold."
+          },
+          {
+            "path": "JainFirst/Unconditional/ContinuationNativeContinuity/Families.lean",
+            "declaration": "JainFirst.Unconditional.ContinuationNativeContinuity.TubeRayContinuity",
+            "kind": "definition",
+            "line": 56,
+            "role": "statement",
+            "materialHypotheses": "The original closed neck ray, weight, frames and arbitrary supplied source gauges; both breaking signs and compact/moving native map types are retained without choosing a later threshold."
+          },
+          {
+            "path": "JainFirst/Unconditional/ContinuationNativeContinuity/Families.lean",
+            "declaration": "JainFirst.Unconditional.ContinuationNativeContinuity.tubeRayContinuity_of_regional",
+            "kind": "theorem",
+            "line": 66,
+            "role": "statement",
+            "materialHypotheses": "The original closed neck ray, weight, frames and arbitrary supplied source gauges; both breaking signs and compact/moving native map types are retained without choosing a later threshold."
+          },
+          {
+            "path": "JainFirst/Unconditional/ContinuationNativeContinuity/Families.lean",
+            "declaration": "JainFirst.Unconditional.ContinuationNativeContinuity.NegativeRecoveryContinuity",
+            "kind": "definition",
+            "line": 95,
+            "role": "statement",
+            "materialHypotheses": "The original closed neck ray, weight, frames and arbitrary supplied source gauges; both breaking signs and compact/moving native map types are retained without choosing a later threshold."
+          },
+          {
+            "path": "JainFirst/Unconditional/ContinuationNativeContinuity/Families.lean",
+            "declaration": "JainFirst.Unconditional.ContinuationNativeContinuity.PositiveRecoveryContinuity",
+            "kind": "definition",
+            "line": 103,
+            "role": "statement",
+            "materialHypotheses": "The original closed neck ray, weight, frames and arbitrary supplied source gauges; both breaking signs and compact/moving native map types are retained without choosing a later threshold."
+          },
+          {
+            "path": "JainFirst/Unconditional/ContinuationNativeContinuity/Families.lean",
+            "declaration": "JainFirst.Unconditional.ContinuationNativeContinuity.CompactRecoveryContinuity",
+            "kind": "definition",
+            "line": 142,
+            "role": "statement",
+            "materialHypotheses": "The original closed neck ray, weight, frames and arbitrary supplied source gauges; both breaking signs and compact/moving native map types are retained without choosing a later threshold."
+          },
+          {
+            "path": "JainFirst/Unconditional/ContinuationNativeContinuity/Families.lean",
+            "declaration": "JainFirst.Unconditional.ContinuationNativeContinuity.MovingRecoveryContinuity",
+            "kind": "definition",
+            "line": 204,
+            "role": "statement",
+            "materialHypotheses": "The original closed neck ray, weight, frames and arbitrary supplied source gauges; both breaking signs and compact/moving native map types are retained without choosing a later threshold."
+          },
+          {
+            "path": "JainFirst/Unconditional/ContinuationNativeContinuity/Paper.lean",
+            "declaration": "JainFirst.Unconditional.ContinuationNativeContinuity.PaperRecoveryContinuity",
+            "kind": "definition",
+            "line": 60,
+            "role": "statement",
+            "materialHypotheses": "The exact RetainedPaperFrames value for the supplied PaperContinuation constructor; the contract retains every stored member, both signs and the moving direction."
+          },
+          {
+            "path": "JainFirst/Unconditional/ContinuationNativeContinuity/EquationAdapter.lean",
+            "declaration": "JainFirst.Unconditional.ContinuationNativeContinuity.regionalReadoutContinuous_of_background",
+            "kind": "theorem",
+            "line": 58,
+            "role": "statement",
+            "materialHypotheses": "The actual original continuous equationJetBackground certificate and the same supplied source gauge yield universal continuity of the literal regional physical readout. No correction family, final-map-continuity hypothesis or replacement gauge is selected."
+          },
+          {
+            "path": "JainFirst/Unconditional/ContinuationNativeContinuity/EquationAdapter.lean",
+            "declaration": "JainFirst.Unconditional.ContinuationNativeContinuity.continuous_nativeMap_of_background",
+            "kind": "theorem",
+            "line": 78,
+            "role": "statement",
+            "materialHypotheses": "The actual original continuous equationJetBackground certificate and the same supplied source gauge yield universal continuity of the literal regional physical readout. No correction family, final-map-continuity hypothesis or replacement gauge is selected."
+          },
+          {
+            "path": "JainFirst/Unconditional/ContinuationNativeContinuity/RetainedAdapter.lean",
+            "declaration": "JainFirst.Unconditional.ContinuationNativeContinuity.compactRecoveryContinuity",
+            "kind": "theorem",
+            "line": 61,
+            "role": "statement",
+            "materialHypotheses": "The original retained frame family's equation-continuity certificate supplies background continuity for the same frames; compact and moving recovery contracts retain both signs and the caller's source gauges."
+          },
+          {
+            "path": "JainFirst/Unconditional/ContinuationNativeContinuity/RetainedAdapter.lean",
+            "declaration": "JainFirst.Unconditional.ContinuationNativeContinuity.movingRecoveryContinuity",
+            "kind": "theorem",
+            "line": 107,
+            "role": "statement",
+            "materialHypotheses": "The original retained frame family's equation-continuity certificate supplies background continuity for the same frames; compact and moving recovery contracts retain both signs and the caller's source gauges."
+          },
+          {
+            "path": "JainFirst/Unconditional/ContinuationNativeContinuity/PaperAdapter.lean",
+            "declaration": "JainFirst.Unconditional.ContinuationNativeContinuity.paperRecoveryContinuity",
+            "kind": "theorem",
+            "line": 63,
+            "role": "statement",
+            "materialHypotheses": "Case analysis of all nine PaperContinuation constructors, including selected compact and moving comparisons. The main theorem consumes the same supplied T and its exact PaperRetainedIsContinuous certificate; the separate producer corollary refers to the producer's exact value."
+          },
+          {
+            "path": "JainFirst/Unconditional/ContinuationNativeContinuity/PaperAdapter.lean",
+            "declaration": "JainFirst.Unconditional.ContinuationNativeContinuity.continuousRetainedPaperRecoveryContinuity",
+            "kind": "theorem",
+            "line": 91,
+            "role": "statement",
+            "materialHypotheses": "Case analysis of all nine PaperContinuation constructors, including selected compact and moving comparisons. The main theorem consumes the same supplied T and its exact PaperRetainedIsContinuous certificate; the separate producer corollary refers to the producer's exact value."
+          },
+          {
+            "path": "JainFirst/Unconditional/ContinuationNativeContinuity/CoherentAdapter.lean",
+            "declaration": "JainFirst.Unconditional.ContinuationNativeContinuity.continuousAt_carriedState_of_phaseNeighbourhood",
+            "kind": "theorem",
+            "line": 63,
+            "role": "statement",
+            "materialHypotheses": "The exact supplied finite correction family S, original common N and phase, and pointwise original local certificate C. The proof transfers continuity of the same inverse-gauged S.later hN states, derives membership from that S, and uses hOriginal.1 for the original equation background. The literal native maps are continuous on all Ici N, with no new frame, gauge family, state, threshold or final-map-continuity premise."
+          },
+          {
+            "path": "JainFirst/Unconditional/ContinuationNativeContinuity/CoherentAdapter.lean",
+            "declaration": "JainFirst.Unconditional.ContinuationNativeContinuity.correctionAt_mem_original_region",
+            "kind": "theorem",
+            "line": 133,
+            "role": "statement",
+            "materialHypotheses": "The exact supplied finite correction family S, original common N and phase, and pointwise original local certificate C. The proof transfers continuity of the same inverse-gauged S.later hN states, derives membership from that S, and uses hOriginal.1 for the original equation background. The literal native maps are continuous on all Ici N, with no new frame, gauge family, state, threshold or final-map-continuity premise."
+          },
+          {
+            "path": "JainFirst/Unconditional/ContinuationNativeContinuity/CoherentAdapter.lean",
+            "declaration": "JainFirst.Unconditional.ContinuationNativeContinuity.continuous_nativeMap_of_coherentCorrections",
+            "kind": "theorem",
+            "line": 151,
+            "role": "statement",
+            "materialHypotheses": "The exact supplied finite correction family S, original common N and phase, and pointwise original local certificate C. The proof transfers continuity of the same inverse-gauged S.later hN states, derives membership from that S, and uses hOriginal.1 for the original equation background. The literal native maps are continuous on all Ici N, with no new frame, gauge family, state, threshold or final-map-continuity premise."
+          },
+          {
+            "path": "JainFirst/Unconditional/ContinuationNativeContinuity/Audit.lean",
+            "declaration": "run_cmd: exhaustive actual-origin/public-head/kind/type/definition-body/recursive-axiom audit",
+            "line": 29,
+            "role": "verification",
+            "materialHypotheses": "Actual accepted fresh producer 48491437790/1 checked all eight implementation origins, all125 originating declarations including49 private declarations and generated declarations, all26 required public heads and all13 expanded contract definition bodies. Every originating declaration was recursively restricted to propext, Classical.choice and Quot.sound. The compiled contracts and original artifacts were independently reviewed. Supplementary fresh9 run48531300053 independently reproduced all173 accepted audit records exactly. This is supporting-source evidence for a preserved-only catalogue record; no live action or status promotion is added."
+          }
+        ]
+      },
+      "supportOnly": {
+        "catalogueAction": "continuation-maps--breaking-native-continuity",
+        "liveActionAdded": false,
+        "liveStatusPromotion": false,
+        "activeObligationReductionCredit": 0,
+        "activeSupport": [],
+        "pruningDecision": {
+          "path": "blueprint/atomic/decisions.json",
+          "gitBlob": "4acbd95f32f9272c3489e59dfde039533fa263bf",
+          "action": "preserve-only",
+          "reason": "The unchanged equation-continuity contract already supplies the original physical tube readout continuous in the same local bounded-source trivializations; the unchanged coherent correction contract supplies continuity of the same transported zero. Compose them at every base neck, including the threshold in the relative-ray topology. Smooth recovery identifies the literal output with the original native map; no ordinary-family adapter is needed."
+        },
+        "explanation": "PR263 derives this continuity from the same retained prerequisite contracts and retires its separate live obligation. The accepted Lean theorem supplies that supporting deduction. The historical pruning snapshots, current live graph, all active contracts, peer metadata and geometry remain unchanged."
+      },
+      "currentIntegration": {
+        "sourceMerge": "f37fedbbbe9adba7ea94f8600dd733dfc5bef659",
+        "sourceEquivalenceGitBlob": "994fe16b2287f5e92b5730563a7ec724d6c07821",
+        "sourceEquivalenceReviewGitBlob": "0948bc009e81c5451526480555fc1d74be70eb92",
+        "postMergeRecordGitBlob": "57d1badfad50c6f775f2e638fc56410f9e71f0f2",
+        "supplementaryFreshRun": 48531300053,
+        "supplementaryJob": 149099106083,
+        "actualCheckout": "93aa35ad3e7f1962c1c3347ddd8d82acb1ce2d70",
+        "actualComparisonBase": "21ca3137619885117cfc1190e93abbbeec0471dd",
+        "freshOwnedRoots": 9,
+        "originalSourceHashesUnchanged": true,
+        "acceptedAuditRowsExactlyReproduced": 173,
+        "independentReviewGitBlob": "01fe02c80fe5a76a3c00157d33467d4088ab083f",
+        "reducedPlanAndCommandsGitBlob": "171f955d4c1fd7ca0edcdf51ea3d3105969cc0c2",
+        "providerSummaryGitBlob": "cfaee91525290f7e9f08bd49100ce93eaa1cae82",
+        "boundary": "Supplementary source integration evidence; the complete original110-root proof, contract review and original artifact acceptance remain the basis. No new archive/facet verification is claimed here."
+      }
+    },
     "formalization52": {
       "source": "reviewed delivered producer overlay; canonical destinations retained",
       "records": [
