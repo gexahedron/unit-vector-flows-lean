@@ -5,6 +5,7 @@ public import JainFirst.Unconditional.ContinuationEnergyConvergence.EnergyQuadra
 public import JainFirst.Unconditional.ContinuationPreglueResidual.CoordinateJets
 public import JainFirst.Unconditional.ContinuationPreglueResidual.EndJets
 import all JainFirst.Floer.ContinuationCore
+import all JainFirst.Native.BlockF2ClosedCore
 
 /-!
 # Energy of the literal continuation preglues
@@ -28,7 +29,7 @@ namespace JainFirst.Unconditional.ContinuationEnergyConvergence
 open JainFirst.Floer JainFirst.Floer.V4
   JainFirst.Unconditional.ContinuationBreakingPreglue
   JainFirst.Unconditional.ContinuationPreglueResidual
-  JainFirst.Native.Slice.Block (stripClosed_mem_nhds)
+open JainFirst.Native.Slice.Block (stripClosed_mem_nhds)
 
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
@@ -202,8 +203,10 @@ theorem negative_preglue_tame_energy_tendsto
   apply integral_tendsto_of_moving_splice u.toContinuation.finiteEnergy w.finiteEnergy
     (fun R ↦ R) (fun _ ↦ 0) (fun R ↦ -(R / 2))
     (fun R ↦ B * (Real.exp (-(rate * (R / 2)))) ^ 2)
-  · convert hhalf.sub_const 1 using 1 <;> ext R <;> dsimp <;> ring
-  · convert (tendsto_neg_atTop_atBot.comp hhalf).add_const 1 using 1 <;>
+  · convert tendsto_atTop_add_const_right atTop (-1 : ℝ) hhalf using 1 <;>
+      ext R <;> dsimp <;> ring
+  · convert tendsto_atBot_add_const_right atTop (1 : ℝ)
+      (tendsto_neg_atTop_atBot.comp hhalf) using 1 <;>
       ext R <;> dsimp <;> ring
   · exact exponential_square_tendsto_zero hrate B
   · filter_upwards [eventually_ge_atTop R₀] with R hR
@@ -225,8 +228,11 @@ theorem negative_preglue_tame_energy_tendsto
     · rw [hEq]
       exact (continuationDensity_eq_tameDensity (ContinuationData.ofStripData P)
         u.map _ (u.toContinuation.equation _ hz')).symm
-    · rw [ofStripData_structure]
-      simpa only [Prod.snd_add, add_zero] using hcol.coefficients.complexStructure z.1 (by
+    · have htime : (z + (R, 0)).2 = z.2 := by
+        change z.2 + 0 = z.2
+        exact add_zero _
+      rw [ofStripData_structure, htime]
+      exact hcol.coefficients.complexStructure z.1 (by
         change z.1 ≤ 0
         have hfour := hgood.four_le.trans hR
         linarith) z.2 m
@@ -236,7 +242,7 @@ theorem negative_preglue_tame_energy_tendsto
       filter_upwards [stripClosed_mem_nhds hz,
         (isOpen_lt continuous_const continuous_fst).mem_nhds hright] with q hq hqr
       exact (hgood.at_length R hR).central q hq hqr.le
-    simpa using
+    simpa only [Prod.mk_zero_zero, add_zero] using
       (tameDensity_eq_of_germ K _ _ hgerm).trans
         (continuationDensity_eq_tameDensity K w.map z (w.equation z hz)).symm
   · filter_upwards [hbound, eventually_ge_atTop R₀] with R hboundR hR
@@ -317,8 +323,10 @@ theorem positive_preglue_tame_energy_tendsto
   apply integral_tendsto_of_moving_splice w.finiteEnergy u.toContinuation.finiteEnergy
     (fun _ ↦ 0) (fun R ↦ -R) (fun R ↦ R / 2)
     (fun R ↦ B * (Real.exp (-(rate * (R / 2)))) ^ 2)
-  · convert hhalf.sub_const 1 using 1 <;> ext R <;> dsimp <;> ring
-  · convert (tendsto_neg_atTop_atBot.comp hhalf).add_const 1 using 1 <;>
+  · convert tendsto_atTop_add_const_right atTop (-1 : ℝ) hhalf using 1 <;>
+      ext R <;> dsimp <;> ring
+  · convert tendsto_atBot_add_const_right atTop (1 : ℝ)
+      (tendsto_neg_atTop_atBot.comp hhalf) using 1 <;>
       ext R <;> dsimp <;> ring
   · exact exponential_square_tendsto_zero hrate B
   · filter_upwards [eventually_ge_atTop R₀] with R hR
@@ -330,7 +338,7 @@ theorem positive_preglue_tame_energy_tendsto
       filter_upwards [stripClosed_mem_nhds hz,
         (isOpen_lt continuous_fst continuous_const).mem_nhds hleft] with q hq hql
       exact (hgood.at_length R hR).central q hq hql.le
-    simpa using (tameDensity_eq_of_germ K _ _ hgerm).trans
+    simpa only [Prod.mk_zero_zero, add_zero] using (tameDensity_eq_of_germ K _ _ hgerm).trans
       (continuationDensity_eq_tameDensity K w.map z (w.equation z hz)).symm
   · filter_upwards [eventually_ge_atTop R₀] with R hR
     intro z hz hright
@@ -348,8 +356,11 @@ theorem positive_preglue_tame_energy_tendsto
     · rw [hEq]
       exact (continuationDensity_eq_tameDensity (ContinuationData.ofStripData P)
         u.map _ (u.toContinuation.equation _ hz')).symm
-    · rw [ofStripData_structure]
-      simpa only [Prod.snd_add, add_zero] using hcol.coefficients.complexStructure z.1 (by
+    · have htime : (z + (-R, 0)).2 = z.2 := by
+        change z.2 + 0 = z.2
+        exact add_zero _
+      rw [ofStripData_structure, htime]
+      exact hcol.coefficients.complexStructure z.1 (by
         change 1 ≤ z.1
         have hfour := hgood.four_le.trans hR
         linarith) z.2 m

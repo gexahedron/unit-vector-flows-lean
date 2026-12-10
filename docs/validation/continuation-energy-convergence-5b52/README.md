@@ -7,12 +7,21 @@ Branch: `codex/continuation-energy-convergence-20261209-5b52`.
 
 ## Current checkpoint
 
-The latest completed scoped check is the failed `46ff71cf` run
-`48445203296`. EnergyQuadratic and SpliceIntegral built cleanly; four other
-roots reported six errors, and Readout had one warning rejected by the unchanged
-warning policy. The strict fresh-root and actual-origin audit stages were not
-reached. Six narrowly reviewed source adapters are now saved for the next check;
-see `hosted-46ff-repairs.md` and `hosted-46ff/`.
+The latest completed scoped check is the failed `cee136d9` run
+`48449489668`, attempt 1. Eleven owned implementation modules built cleanly:
+EnergyQuadratic, NeckLimit, WeightedL2, DensityComparison, CompactImage,
+Readout, VelocityL2, SpliceIntegral, FamilyContract, Preglue and Curvature.
+The remaining reported failures are CoefficientCompact (one error) and
+PreglueEnergy (seventeen errors, including consequences of one namespace-open
+parse error). No Lean warnings were reported. The seven downstream implementation
+modules and the strict fresh-root/Audit stage were blocked.
+
+The original artifact ZIP, inner tar/checksum/manifest, full job journal and
+provider metadata are preserved in `hosted-cee/`. This attempt restored the
+verified full donor after an incremental-cache miss and saved its own successful
+incremental progress before completing. Source repairs and their independent
+review are described in `hosted-cee-repairs.md`; those repaired bytes still need
+a new full compiler check.
 
 The current inventory is **20 implementation roots plus Audit**, **91 required
 public heads** and **18 complete definition bodies**. The original action remains

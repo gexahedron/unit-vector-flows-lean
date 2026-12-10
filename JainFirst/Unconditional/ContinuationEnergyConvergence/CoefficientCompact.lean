@@ -97,7 +97,9 @@ theorem exists_ambientTameBilinear_controls [FiniteDimensional ℝ W]
     rw [← ambientTameBilinear_eq_boundedLength D i normalize hNeg hPos z (i x)]
     exact (hB _ (hmem z hz x hx)).trans (le_max_right _ _)
   · intro ε hε
-    obtain ⟨d, hd, hmod⟩ := Metric.uniformContinuousOn_iff.1
+    obtain ⟨d, hd, hmod⟩ := (Metric.uniformContinuousOn_iff
+      (α := Point × W) (β := W →L[ℝ] W →L[ℝ] ℝ)
+      (f := ambientTameBilinear D i normalize) (s := A)).1
       (hA.uniformContinuousOn_of_continuous
         (f := ambientTameBilinear D i normalize) hcont) ε hε
     refine ⟨d, hd, fun z hz x hx y hy hxy ↦ ?_⟩
