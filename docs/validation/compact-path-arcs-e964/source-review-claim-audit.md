@@ -16,7 +16,7 @@ exhaustive-audit evidence is separate from this source review.
 
 | Source | SHA256 |
 | --- | --- |
-| `JainFirst/Topology/CompactPathArcsBasic.lean` | `3740003c45c16a5985c6b5802269c94137b70fd85ccb310adf0ee6c96530c8b7` |
+| `JainFirst/Topology/CompactPathArcsBasic.lean` | `d6abd08cc350bcde05ca40e6005d976c1989b0ecb05baf29448c0eaba46b9741` |
 | `JainFirst/Topology/CompactPathArcsLocal.lean` | `e37d9b394622892614387c57e1784740a1c73fcd6f29cd1760c0d1ac1e2b6499` |
 | `JainFirst/Topology/CompactPathArcs.lean` | `3e1ab60c301aef225b4dc861cf51b49037714a6a104cc8cf47282f66d8da7af7` |
 
@@ -24,6 +24,15 @@ The Local source was first published at commit
 `bb6dcd851730ca2b06c785d31cc255926331fed5`, blob
 `e6ef81780e43a24f7a48b1166316e82251348adf`. All conclusions of this review apply
 only to the source bytes identified above; a later source change needs review.
+
+At `9b3c1b46519717e004d8aead38b3084d03406f8c`, this reviewer independently
+compared the exact remote Basic source to the preceding checkpoint. Its sole
+change replaces the broad `Mathlib.Tactic` import with the four explicit tactic
+imports `Linarith`, `SplitIfs`, `FunProp`, and `Choose`. Every mathematical
+statement and proof body is unchanged. The table now binds that exact remote
+Basic file (Git blob `48ac024141b7db0c15f7584f621b279b6110ccd0`); the earlier local
+compiler input differed from the preceding remote file only by one trailing
+blank line. Final source compilation after the import change is still required.
 
 ## Original contract
 
