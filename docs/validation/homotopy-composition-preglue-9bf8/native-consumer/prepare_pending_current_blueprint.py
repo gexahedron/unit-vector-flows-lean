@@ -17,7 +17,7 @@ OWNED = BASE / "owned"
 proposal = json.loads((BASE / "proposal.json").read_text())
 assert proposal["publicationAllowed"] is False
 TARGET = proposal["target"]
-HISTORY = "blueprint/atomic/history/composition-preglue-9bf8-before.json"
+HISTORY = "blueprint/atomic/history/homotopy-composition-preglue-9bf8-before.json"
 PACKET = "homotopyCompositionPreglue9bf8"
 SVG = "{http://www.w3.org/2000/svg}"
 
