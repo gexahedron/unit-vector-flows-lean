@@ -62,8 +62,7 @@ local notation "incl" => cobordismFixedBoundary_sphereProductInclusion D
 
 namespace CertifiedFixedSphereProductReadout
 
-omit [FiniteDimensional ℝ B₀] [FiniteDimensional ℝ B₁]
-  [I₀.Boundaryless] [I₁.Boundaryless] [IsManifold I₀ ∞ N₀] [IsManifold I₁ ∞ N₁] in
+omit [I₀.Boundaryless] [I₁.Boundaryless] [IsManifold I₀ ∞ N₀] [IsManifold I₁ ∞ N₁] in
 /-- The original transport certificate gives the end jets of this
 reference's actual ambient frame, at the same original chord and rate. -/
 theorem frame_endJet
@@ -84,8 +83,7 @@ theorem frame_endJet
   exact compactRetainedFrameJet_of_nativeEnd
     u out g.val hEnd hg hFace C.transport C.transport_certified
 
-omit [FiniteDimensional ℝ B₀] [FiniteDimensional ℝ B₁]
-  [I₀.Boundaryless] [I₁.Boundaryless] [IsManifold I₀ ∞ N₀] [IsManifold I₁ ∞ N₁] in
+omit [I₀.Boundaryless] [I₁.Boundaryless] [IsManifold I₀ ∞ N₀] [IsManifold I₁ ∞ N₁] in
 /-- The full finite feature is the one retained at construction, with its
 actual cap R and original geometric frame. -/
 theorem feature_endJet
@@ -108,8 +106,7 @@ theorem feature_endJet
     u incl C.ambientFrame out g.val hEnd hg hFace R hR
     C.compactLength C.compactLength_eq hF.1 hF.2
 
-omit [FiniteDimensional ℝ B₀] [FiniteDimensional ℝ B₁]
-  [I₀.Boundaryless] [I₁.Boundaryless] [IsManifold I₀ ∞ N₀] [IsManifold I₁ ∞ N₁] in
+omit [I₀.Boundaryless] [I₁.Boundaryless] [IsManifold I₀ ∞ N₀] [IsManifold I₁ ∞ N₁] in
 /-- The actual retained bounded background converges to the complete
 frozen feature jet on the closed width; no endpoint is discarded. -/
 theorem background_endRate
@@ -128,8 +125,7 @@ theorem background_endRate
     (h.2.1.differentiableOn (by simp)) C.background C.background_jet
 
 
-omit [FiniteDimensional ℝ B₀] [FiniteDimensional ℝ B₁]
-  [I₀.Boundaryless] [I₁.Boundaryless] [IsManifold I₀ ∞ N₀] [IsManifold I₁ ∞ N₁] in
+omit [I₀.Boundaryless] [I₁.Boundaryless] [IsManifold I₀ ∞ N₀] [IsManifold I₁ ∞ N₁] in
 /-- The same limiting feature, frame and full background jet are smooth
 on the complete original closed time interval. -/
 theorem end_width_smooth
@@ -150,8 +146,7 @@ theorem end_width_smooth
   exact ⟨h.2.1.comp hArg hIn, hF.1.comp hArg hIn,
     closedFrozenFeatureJet_contDiffOn _ h.2.1⟩
 
-omit [FiniteDimensional ℝ B₀] [FiniteDimensional ℝ B₁]
-  [I₀.Boundaryless] [I₁.Boundaryless] [IsManifold I₀ ∞ N₀] [IsManifold I₁ ∞ N₁] in
+omit [I₀.Boundaryless] [I₁.Boundaryless] [IsManifold I₀ ∞ N₀] [IsManifold I₁ ∞ N₁] in
 /-- Both actual compact ends use one rate above the retained weight,
 obtained from the original two rates. The same C and full endpoint
 Hamiltonian chords supply all limiting readout inputs. -/
@@ -209,8 +204,13 @@ theorem compactRelative_frozen_cap_slices
       (if out = true then -(|T| + 2 + 1) else |T| + 2 + 1) ≤ -(|T| + 2) ∨
       |T| + 2 ≤ (if out = true then -(|T| + 2 + 1) else |T| + 2 + 1) := by
     cases out
-    · exact Or.inr (by linarith)
-    · exact Or.inl (by linarith)
+    · apply Or.inr
+      change |T| + 2 ≤ |T| + 2 + 1
+      linarith
+    · apply Or.inl
+      change -(|T| + 2 + 1) ≤ -(|T| + 2)
+      linarith
   exact ⟨hTail.hamiltonian _ hFar, hTail.complexStructure _ hFar⟩
 
 end JainFirst.Pairwise.NativeRelativeContinuationSection
+

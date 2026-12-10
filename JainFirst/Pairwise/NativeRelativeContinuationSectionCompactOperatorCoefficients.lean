@@ -73,8 +73,7 @@ namespace RetainedCompactSectionConstruction
 
 variable (P : RetainedCompactSectionConstruction Qf Qr bf br p₀ j₀ j₁ u δ)
 
-omit [FiniteDimensional ℝ B₀] [FiniteDimensional ℝ B₁]
-  [I₀.Boundaryless] [I₁.Boundaryless] [IsManifold I₀ ∞ N₀] [IsManifold I₁ ∞ N₁] in
+omit [I₀.Boundaryless] [I₁.Boundaryless] [IsManifold I₀ ∞ N₀] [IsManifold I₁ ∞ N₁] in
 /-- The retained background is the full first jet on the original closed
 strip; hence its smoothness follows from the retained feature identity. -/
 theorem stateBackground_smooth :
@@ -83,25 +82,21 @@ theorem stateBackground_smooth :
     (P.reference.feature_smooth.fderivWithin (m := ∞) uniqueDiffOn_closedStrip
       (by simp))).congr (fun z hz ↦ P.reference.background_jet z hz)
 
-omit [FiniteDimensional ℝ B₀] [FiniteDimensional ℝ B₁]
-  [I₀.Boundaryless] [I₁.Boundaryless] [IsManifold I₀ ∞ N₀] [IsManifold I₁ ∞ N₁] in
+omit [I₀.Boundaryless] [I₁.Boundaryless] [IsManifold I₀ ∞ N₀] [IsManifold I₁ ∞ N₁] in
 def statePrincipal (z : Point) : Fibre →L[ℝ] Fibre :=
   P.principal (p₀, P.reference.background z, 0)
 
-omit [FiniteDimensional ℝ B₀] [FiniteDimensional ℝ B₁]
-  [I₀.Boundaryless] [I₁.Boundaryless] [IsManifold I₀ ∞ N₀] [IsManifold I₁ ∞ N₁] in
+omit [I₀.Boundaryless] [I₁.Boundaryless] [IsManifold I₀ ∞ N₀] [IsManifold I₁ ∞ N₁] in
 def statePotential (z : Point) : Fibre →L[ℝ] Fibre :=
   fderiv ℝ (fun x : Fibre ↦ P.zeroth (p₀, P.reference.background z, x)) 0
 
-omit [FiniteDimensional ℝ B₀] [FiniteDimensional ℝ B₁]
-  [I₀.Boundaryless] [I₁.Boundaryless] [IsManifold I₀ ∞ N₀] [IsManifold I₁ ∞ N₁] in
+omit [I₀.Boundaryless] [I₁.Boundaryless] [IsManifold I₀ ∞ N₀] [IsManifold I₁ ∞ N₁] in
 theorem statePrincipal_smooth : ContDiffOn ℝ ∞ P.statePrincipal closedStrip :=
   P.principal_smooth.comp
     (contDiffOn_const.prodMk (P.stateBackground_smooth.prodMk contDiffOn_const))
     (fun z _ ↦ ⟨mem_univ _, P.reference.background_mem (subset_closure (mem_range_self z)), mem_ball_self P.reference.tube.radius_pos⟩)
 
-omit [FiniteDimensional ℝ B₀] [FiniteDimensional ℝ B₁]
-  [I₀.Boundaryless] [I₁.Boundaryless] [IsManifold I₀ ∞ N₀] [IsManifold I₁ ∞ N₁] in
+omit [I₀.Boundaryless] [I₁.Boundaryless] [IsManifold I₀ ∞ N₀] [IsManifold I₁ ∞ N₁] in
 theorem statePotential_readout (z : Point) :
     P.statePotential z = (fderiv ℝ (fun p : Jet × Fibre ↦ P.zeroth (p₀, p)) (P.reference.background z, 0)).comp
       (ContinuousLinearMap.inr ℝ Jet Fibre) := by
@@ -116,8 +111,7 @@ theorem statePotential_readout (z : Point) :
     (hasFDerivAt_const _ _).prodMk (hasFDerivAt_id 0)
   exact (hd.comp 0 hg).fderiv
 
-omit [FiniteDimensional ℝ B₀] [FiniteDimensional ℝ B₁]
-  [I₀.Boundaryless] [I₁.Boundaryless] [IsManifold I₀ ∞ N₀] [IsManifold I₁ ∞ N₁] in
+omit [I₀.Boundaryless] [I₁.Boundaryless] [IsManifold I₀ ∞ N₀] [IsManifold I₁ ∞ N₁] in
 theorem statePotential_smooth : ContDiffOn ℝ ∞ P.statePotential closedStrip := by
   let U := P.reference.backgroundDomain ×ˢ ball (0 : Fibre) P.reference.tube.radius
   let F (p : Jet × Fibre) := P.zeroth (p₀, p)
@@ -128,8 +122,7 @@ theorem statePotential_smooth : ContDiffOn ℝ ∞ P.statePotential closedStrip 
       (contDiffOn_const (c := ContinuousLinearMap.inr ℝ Jet Fibre))
   exact h.congr (fun z _ ↦ P.statePotential_readout z)
 
-omit [FiniteDimensional ℝ B₀] [FiniteDimensional ℝ B₁]
-  [I₀.Boundaryless] [I₁.Boundaryless] [IsManifold I₀ ∞ N₀] [IsManifold I₁ ∞ N₁] in
+omit [I₀.Boundaryless] [I₁.Boundaryless] [IsManifold I₀ ∞ N₀] [IsManifold I₁ ∞ N₁] in
 theorem exists_stateCoefficient_bound : ∃ B C₀ : ℝ, 0 ≤ B ∧ 0 ≤ C₀ ∧
     ∀ z, ‖P.statePrincipal z‖ ≤ B ∧ ‖P.statePotential z‖ ≤ C₀ := by
   let Q := closure (range P.reference.background) ×ˢ ({0} : Set Fibre)
@@ -150,8 +143,7 @@ theorem exists_stateCoefficient_bound : ∃ B C₀ : ℝ, 0 ≤ B ∧ 0 ≤ C₀
   rw [P.statePotential_readout]
   exact (hC₀ _ hz).trans (le_max_right _ _)
 
-omit [FiniteDimensional ℝ B₀] [FiniteDimensional ℝ B₁]
-  [I₀.Boundaryless] [I₁.Boundaryless] [IsManifold I₀ ∞ N₀] [IsManifold I₁ ∞ N₁] in
+omit [I₀.Boundaryless] [I₁.Boundaryless] [IsManifold I₀ ∞ N₀] [IsManifold I₁ ∞ N₁] in
 /-- The actual linearization has these literal coefficient values
 almost everywhere on the original open-strip measure. -/
 theorem stateLinearization_ae (b : StripW1p δ P.reference.planes 4) :
@@ -163,8 +155,7 @@ theorem stateLinearization_ae (b : StripW1p δ P.reference.planes 4) :
     (contDiffOn_coeff_freeze p₀ P.principal_smooth)
     (contDiffOn_coeff_freeze p₀ P.zeroth_smooth) P.reference.background_mem b
 
-omit [FiniteDimensional ℝ B₀] [FiniteDimensional ℝ B₁]
-  [I₀.Boundaryless] [I₁.Boundaryless] [IsManifold I₀ ∞ N₀] [IsManifold I₁ ∞ N₁] in
+omit [I₀.Boundaryless] [I₁.Boundaryless] [IsManifold I₀ ∞ N₀] [IsManifold I₁ ∞ N₁] in
 /-- The coefficient realization is the same completed operator, proved
 by almost-everywhere evaluation on every weighted state. This is not a
 comparison with an independently chosen section or linearization. -/
@@ -188,3 +179,4 @@ theorem exists_exactStateOperator :
 
 end RetainedCompactSectionConstruction
 end JainFirst.Pairwise.NativeRelativeContinuationSection
+
