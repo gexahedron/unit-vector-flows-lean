@@ -120,3 +120,9 @@ I independently read and rehashed the research-only `RetainedCoefficientConsumer
 
 The draft correctly leaves the exact frozen-state/geometric Fredholm attachment, completed-zero recovery, native coverage and relative boundary charts open. I independently checked that the reference frame, compact tube and raw tube suppliers do not contain a Fredholm field to project. There is no source-level witness-reselection objection to this research design. It is outside the active manifest and Audit, has not been compiled, and contributes no accepted proof or blueprint status.
 
+## Exact lower-track qualification after candidate e2c23144
+
+The next scoped run reaches Actual after four owned strict passes, including the repaired Section, and fails at the ambiguous unqualified `movingLowerTrack` in the full-chord binder. I read the raw diagnostic and independently reviewed the two subsequent source diffs: Actual and GeometricFredholm each qualify that one occurrence as `NativeCylindricalSelectedComparison.movingLowerTrack`, with all original arguments unchanged. Their repaired SHA-256 values are respectively `a395cdc5c71df7c56346d19c1bc59fc074721397c1727227acfccdeb78e81091` and `619ee3148e343273eca02ec839b73c82daee08db1a4d588a608a02564fe95c6d`.
+
+I checked that declaration's definition, the retained comparison `Family`'s collar/support fields, and `lowerTrack_chordStart`/`lowerTrack_chordFinish`. The qualified declaration denotes the original chosen starting lower graph at both round-trip ends. Both complete `HamiltonianChord` objects, the fixed upper brane, actual moving lower track and native strip remain unchanged. There is no carrier restriction, endpoint replacement, additional assumption or new selection. `git diff --check` passes. Source review has no objection to publishing these bytes; fresh Actual, GeometricFredholm and Audit results and the final exported kernel types remain required.
+

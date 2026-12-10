@@ -74,7 +74,8 @@ local notation "Datum" => retainedData hQ W p s b
 variable {δ : ℝ} {planes : Bool → ℝ → Submodule ℝ Fibre}
   (S : SpatialStripTube Iedge (M := Medge) δ planes) (p₀ : Parameter)
   {input output : HamiltonianChord Datum
-    (movingLowerTrack G edge hRef upper hUpper WB a forward chordStart)
+    (NativeCylindricalSelectedComparison.movingLowerTrack
+      G edge hRef upper hUpper WB a forward chordStart)
     (upperBrane edge hR s).support}
   (u : ContinuationStrip
     (translatedData Kfirst.family Ksecond.family bfirst bsecond p₀.1 p₀.2)
