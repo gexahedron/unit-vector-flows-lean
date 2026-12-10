@@ -100,6 +100,30 @@ qualify namespace-sensitive constants and resolve operator-norm inference.
 They retain the same public mathematical statements and all audit gates;
 they require a new actual compiler check before acceptance.
 
+The next retry checked source
+`0970776ee1dfee2b8645c09560b53301fe6c29d0` in
+[run 48551070967](https://github.com/gexahedron/unit-vector-flows-lean/actions/runs/48551070967),
+attempt 1, helper `3de1b78261f8ebcc5ee373c9bc776e52c6b7c5d0`.
+All 32 dependency warmups passed. Five owned modules passed incrementally:
+`PrescribedNormalizer`, `SameCompactTube`, `Stationary`, `Weights` and
+`NativeWeight`. `FrameGauge` and `Index` failed; the other five owned roots
+remained blocked. Fresh checks and Audit did not run. The complete compact
+diagnostic record is in `retry2-feedback/`.
+
+The retry2 diagnostic artifact is `16409136728`, 9,866,443 bytes, SHA256
+`8b027387ddd27a9c82c6c486fcd85a0ca13a7d183f5673b982510fd188c78f40`;
+its guard SHA256 is
+`5e85e9d2b9731cdc219afa774ec05f02eb4911510ac4ebc7f2eda3d495fb27c1`.
+The subsequent repairs remove contextual projection quotations, explicitly
+retain the original section hypotheses used only in proofs, bind the
+canonical operator seminorms, and identify the exact chain-rule composition.
+These are source repairs awaiting a new full check, not acceptance evidence.
+
+Independent compiler-artifact and mathematical acceptance of the fourteen
+unchanged upstream dependency files is recorded in `peer-v14-review/`.
+That review is limited to the exact tested dependency slice and does not
+accept this still-unchecked count or change the peer action's ownership.
+
 The complete 59-member diagnostic archive is artifact `16405526229`,
 4,924,176 bytes, SHA256
 `dde1243eedb7e808d44570191cb7e8cbff078dbe7283272ee2cdff66c9b02559`.

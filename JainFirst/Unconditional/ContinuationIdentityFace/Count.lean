@@ -104,11 +104,6 @@ theorem stationary_levelIndex_zero_of_chainEnergyIndex
     exact_mod_cast hz
   omega
 
-local notation "family[" D "," u "]" => CrossBlock.family D j₀ j₁ hRange₀ hRange₁ selection u
-local notation "lo[" D "," u "]" => CrossBlock.lower_mem_range D j₀ hRange₀ u
-local notation "hi[" D "," u "]" => CrossBlock.upper_mem_range D j₁ hRange₁ u
-local notation "planes[" D "," u "]" =>
-  cobordismFixedBoundaryTracePlanes j₀ j₁ u.map family[D,u].frame.frame lo[D,u] hi[D,u]
 local notation "Target" D:max => StripLp (E := Fibre D) 4
 
 section OneSolution
@@ -132,6 +127,8 @@ variable {input output : HamiltonianChord A L₀ L₁} (u : Strip A input output
       (CrossBlock.lower_mem_range D j₀ hRange₀ u)
       (CrossBlock.upper_mem_range D j₁ hRange₁ u)) 4 →L[ℝ] Target D)
   (hId : L = C.linearization) (hOnto : Surjective L)
+
+include hC hId hOnto
 
 /-- Zero actual state index characterizes precisely the stationary
 solutions of the same identity equation. -/
@@ -187,6 +184,8 @@ variable {input output : HamiltonianChord A L₀ L₁} {δ : ℝ}
   (hId : ∀ u, L u = (C u).linearization)
   (hOnto : ∀ u, Surjective (L u))
 
+include hC hId hOnto
+
 /-- The full fibre of index-zero solutions has at most one element.
 There is no restriction to a chart image or to a supplied compact subset. -/
 theorem actualIndexZero_fibre_subsingleton :
@@ -219,11 +218,23 @@ theorem existsUnique_actualIndexZero_stationary
     (hEI : RelativeChainEnergyIndex D j₀ j₁ hRange₀ hRange₁ selection)
     (x : HamiltonianChord A L₀ L₁) {δ : ℝ}
     (C : ∀ u : Strip A x x,
-      CobordismFixedBoundarySpatialSectionData A family[D,u].tube δ planes[D,u])
+      CobordismFixedBoundarySpatialSectionData A
+        (CrossBlock.family D j₀ j₁ hRange₀ hRange₁ selection u).tube δ
+        (cobordismFixedBoundaryTracePlanes j₀ j₁ u.map
+          (CrossBlock.family D j₀ j₁ hRange₀ hRange₁ selection u).frame.frame
+          (CrossBlock.lower_mem_range D j₀ hRange₀ u)
+          (CrossBlock.upper_mem_range D j₁ hRange₁ u)))
     (hC : ∀ u : Strip A x x,
       MixedStageCobordismRelativeUniformWeightCertificate D j₀ j₁ u
-        family[D,u].frame lo[D,u] hi[D,u] family[D,u].reference (C u))
-    (L : ∀ u : Strip A x x, StripW1p δ planes[D,u] 4 →L[ℝ] Target D)
+        (CrossBlock.family D j₀ j₁ hRange₀ hRange₁ selection u).frame
+        (CrossBlock.lower_mem_range D j₀ hRange₀ u)
+        (CrossBlock.upper_mem_range D j₁ hRange₁ u)
+        (CrossBlock.family D j₀ j₁ hRange₀ hRange₁ selection u).reference (C u))
+    (L : ∀ u : Strip A x x, StripW1p δ
+      (cobordismFixedBoundaryTracePlanes j₀ j₁ u.map
+        (CrossBlock.family D j₀ j₁ hRange₀ hRange₁ selection u).frame.frame
+        (CrossBlock.lower_mem_range D j₀ hRange₀ u)
+        (CrossBlock.upper_mem_range D j₁ hRange₁ u)) 4 →L[ℝ] Target D)
     (hId : ∀ u, L u = (C u).linearization)
     (hOnto : ∀ u, Surjective (L u)) :
     ∃! u : Strip A x x, (L u).index = 0 := by

@@ -5,7 +5,7 @@ Action: `continuation-homotopies--identity-face-count`, manuscript §3.1.
 
 **Status: source review only; the reviewed 12-root snapshot has not passed the complete Lean build or runtime audit.** This document does not authorize a blueprint status change or assert that the original action is accepted. It records the source-level contract, exact source identities, and requirements for acceptance.
 
-The checkout base was `09692e7ad331ea1e78cf343b74824940234fcf71`. The blobs below bind the reviewed later working-tree revisions without assuming the SHA of their forthcoming checkpoint. In particular, they include the four direct original-selector corollaries and the source repairs prompted by the first compiler diagnostics.
+The checkout base was `09692e7ad331ea1e78cf343b74824940234fcf71`. The blobs below bind the reviewed later working-tree revisions without assuming the SHA of their forthcoming checkpoint. In particular, they include the four direct original-selector corollaries and the source repairs prompted by the successive compiler diagnostics.
 
 ## Original statement and final exports
 
@@ -61,16 +61,16 @@ All files below are under `JainFirst/Unconditional/ContinuationIdentityFace/`. T
 
 | File | Git blob | Required public heads |
 | --- | --- | ---: |
-| `Index.lean` | `4c197d3d31eda418c729d39e0e6e9ba1853cf70d` | 8 |
+| `Index.lean` | `cf10584b17c516e574742c65b5fee820ece16788` | 8 |
 | `Stationary.lean` | `ff8d6f00cb097ecc04d9b12565b5a59468110325` | 3 |
 | `Weights.lean` | `c6b3a8a95cd83e4c941a5d961ec7efb04ff0dc36` | 3 |
-| `Count.lean` | `3c11e8b22e9e3b5cd57e52dbb1baa12883ca4657` | 7 |
+| `Count.lean` | `20945859e84146a846d7981c868e6e9c1148ee83` | 7 |
 | `Selected.lean` | `54e2109ce9aceb7494219047463b81a0c3f0c6c0` | 1 |
-| `FrameGauge.lean` | `46fc0d2cd5a477605c8506bf7b3a7aa00278c1f7` | 12 |
-| `ExactConjugacy.lean` | `d61a4a59c5b0564bffa1c43326cbc333181c21dc` | 4 |
+| `FrameGauge.lean` | `a407300fb3721d3bd2252318cc2c980e4f3e1d27` | 12 |
+| `ExactConjugacy.lean` | `5dd1101eaa1c9dad5696d0fed8e33471623734ac` | 4 |
 | `PrescribedNormalizer.lean` | `61a58b9f8bf0902ebf1a8d49d694d79160873506` | 1 |
 | `SameCompactTube.lean` | `7e203d132a7cfd6489aa753e25ad6a4ef4a23a91` | 4 |
-| `RetainedComparison.lean` | `94a15c1e0bf4218a42ad42e6c4dc0e2134484f50` | 3 |
+| `RetainedComparison.lean` | `f095c103baa00dc50320d76249f90a1dab034b9d` | 3 |
 | `NativeWeight.lean` | `255bbb208bf6985dac65d14f9bb068dc3a155d20` | 3 |
 | `NativeCount.lean` | `36d0f0234a73dd8b328a90ee0369ef7e543295d0` | 21 |
 | `Audit.lean` | `024fe3c1852e87885e00896a1ae5ae61d03ed17a` | audit |
@@ -83,6 +83,6 @@ Audit's source requires all 12 actual module origins, verifies every required ex
 
 Acceptance still requires a successful fresh build of every owned root and Audit from the exact published source, with source-qualified dependency reuse; review of all 70 elaborated public contracts and six expanded bodies; and an independent inspection of the exhaustive runtime origin/axiom records. A successful cache restore or dependency warmup is not acceptance. Any later change to a listed source blob requires a renewed binding and review of the affected contract.
 
-The first hosted run, [48540325453, attempt 1](https://github.com/gexahedron/unit-vector-flows-lean/actions/runs/48540325453), compiled an earlier eight-root source snapshot `a12d704ca6acfa7f1b806e1fa334b091135061a1` under workflow head `7448ac2067c0d9d643cdb03e47f7547d2418c246`. It returned real source diagnostics; it does not validate this expanded snapshot. The full retry [48546364632, attempt 1](https://github.com/gexahedron/unit-vector-flows-lean/actions/runs/48546364632) checked source `78d6c0da9a4f4a11bbcf5ff76661c645565c99e7` and returned further elaboration diagnostics. The present blobs include subsequent repairs: explicit section-variable binder types, qualified domain/type names, and explicit nested operator-norm inference. These preserve the mathematical statements and assumptions, but remain unverified until the next complete run. The imported peer identity-section work was taken from immutable PR #205 head `59d68d1204d8a9b14ea2dfcc15f7a0ca7f667e74`; its source qualification and acceptance must also be preserved in the final evidence. The exact fourteen imported dependency sources and their matching V14 compiler-source blobs are recorded in `peer-dependency-map.json`.
+The first hosted run, [48540325453, attempt 1](https://github.com/gexahedron/unit-vector-flows-lean/actions/runs/48540325453), compiled an earlier eight-root source snapshot `a12d704ca6acfa7f1b806e1fa334b091135061a1` under workflow head `7448ac2067c0d9d643cdb03e47f7547d2418c246`. It returned real source diagnostics; it does not validate this expanded snapshot. The full retry [48546364632, attempt 1](https://github.com/gexahedron/unit-vector-flows-lean/actions/runs/48546364632) checked source `78d6c0da9a4f4a11bbcf5ff76661c645565c99e7` and returned further elaboration diagnostics. The next retry [48551070967, attempt 1](https://github.com/gexahedron/unit-vector-flows-lean/actions/runs/48551070967) checked source `0970776ee1dfee2b8645c09560b53301fe6c29d0`; it still failed in FrameGauge and Index, while the SameCompactTube repair passed. The present blobs include the resulting repairs: literal section-variable binder types, removal of contextual projection quotations, explicit inclusion of proof-only section hypotheses, a compact bound for the continuous real-valued derivative norm with the canonical operator-space instances, and an explicitly typed chain-rule comparison. These preserve the intended mathematical statements and assumptions, but remain unverified until the next complete run. The imported peer identity-section work was taken from immutable PR #205 head `59d68d1204d8a9b14ea2dfcc15f7a0ca7f667e74`; its source qualification and acceptance must also be preserved in the final evidence. The exact fourteen imported dependency sources and their matching V14 compiler-source blobs are recorded in `peer-dependency-map.json`.
 
 This review was performed by the frontier-audit collaborator separately from the final count/selector assembly. The reviewer authored `Index.lean`, `FrameGauge.lean`, `ExactConjugacy.lean`, and `SameCompactTube.lean`, so this document is not an independent review of those four implementations. Independent original-contract and runtime review remains required for the complete contribution. No paper correction was indicated by this source review; compiler errors or a later contract discrepancy must be reported before acceptance.

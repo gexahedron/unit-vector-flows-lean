@@ -87,6 +87,7 @@ variable {E W H M B₀ B₁ H₀ H₁ N₀ N₁ : Type}
   (T : CobordismFixedBoundaryCompactTube i j₀ j₁ u.map F.matrix)
   (T' : CobordismFixedBoundaryCompactTube i j₀ j₁ u.map G.matrix)
 
+include hZero in
 private theorem selectionTube_ambientResidual_zero
     (Jt : ℝ × W → W →L[ℝ] W)
     (hJt : ∀ t (x : M) (v : TangentSpace I x),
@@ -123,6 +124,7 @@ variable {P Q : Bool → ℝ → Submodule ℝ E}
   (C : CobordismFixedBoundarySpatialSectionData A T δ P)
   (C' : CobordismFixedBoundarySpatialSectionData A T' δ Q)
 
+include C in
 /-- The retained bounded spatial background already controls the
 derivative of its actual frame matrix.  This extracts an existing
 geometric bound, with no new asymptotic or regularity assumption. -/
@@ -148,6 +150,7 @@ theorem sectionFrame_firstJetBound :
   exact (ContinuousLinearMap.opNorm_comp_le _ _).trans
     (mul_le_mul_of_nonneg_left hb (ContinuousLinearMap.opNorm_nonneg p))
 
+include hZero in
 /-- The original coefficient symbols satisfy the exact product-rule
 conjugacy when the two physical coefficient constructions use the same
 ambient normalization.  Arbitrary first jets are realized by smooth
@@ -248,6 +251,8 @@ variable
 
 local notation "PF" => cobordismFixedBoundaryTracePlanes j₀ j₁ u.map F.frame h₀ h₁
 local notation "PG" => cobordismFixedBoundaryTracePlanes j₀ j₁ u.map G.frame h₀ h₁
+
+include hZero
 
 /-- The same physical zero-neck problem has the same actual Fredholm
 index in either bounded frame, on the literal completed trace domains.

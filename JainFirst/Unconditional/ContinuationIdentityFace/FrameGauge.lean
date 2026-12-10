@@ -97,6 +97,11 @@ theorem exists_ambientFrameGauge_firstJetBound
     (hG : ∀ z ∈ Floer.closedStrip, ‖fderivWithin ℝ (stripMap G.matrix) Floer.closedStrip z‖ ≤ KG) :
     ∃ B ≥ (0 : ℝ), ∀ z ∈ openStrip,
       ‖ambientFrameGauge F G z‖ + ‖fderiv ℝ (ambientFrameGauge F G) z‖ ≤ B := by
+  let : SeminormedAddCommGroup (E →L[ℝ] E) :=
+    ContinuousLinearMap.toSeminormedAddCommGroup
+  let : SeminormedAddCommGroup
+      (((E →L[ℝ] W) × (E →L[ℝ] W)) →L[ℝ] (E →L[ℝ] E)) :=
+    ContinuousLinearMap.toSeminormedAddCommGroup
   let Φ : (E →L[ℝ] W) × (E →L[ℝ] W) → E →L[ℝ] E :=
     fun p ↦ (cobordismFixedBoundary_smoothLeftInverse p.2).comp p.1
   let U : Set ((E →L[ℝ] W) × (E →L[ℝ] W)) := {p | Injective p.2}
@@ -112,12 +117,11 @@ theorem exists_ambientFrameGauge_firstJetBound
     (hΦ.continuousOn_fderiv_of_isOpen hU (by simp)).comp_continuous ha haU
   obtain ⟨C, hC⟩ := isCompact_univ.exists_bound_of_continuousOn hValue.continuousOn
   obtain ⟨D, hD⟩ : ∃ D : ℝ, ∀ q : Square, ‖fderiv ℝ Φ (a q)‖ ≤ D := by
+    have hNorm : Continuous (fun q : Square ↦ ‖fderiv ℝ Φ (a q)‖) :=
+      hDerivative.norm
     obtain ⟨D, hD⟩ := (isCompact_univ : IsCompact (univ : Set Square)).exists_bound_of_continuousOn
-      (f := fun q : Square ↦
-        (fderiv ℝ Φ (a q) :
-          ((E →L[ℝ] W) × (E →L[ℝ] W)) →L[ℝ] (E →L[ℝ] E)))
-      hDerivative.continuousOn
-    exact ⟨D, fun q ↦ hD q (mem_univ q)⟩
+      (f := fun q : Square ↦ ‖fderiv ℝ Φ (a q)‖) hNorm.continuousOn
+    exact ⟨D, fun q ↦ by simpa only [norm_norm] using hD q (mem_univ q)⟩
   have hC0 : 0 ≤ C := (norm_nonneg (Φ (a (chordStart, chordStart)))).trans
     (hC _ (mem_univ _))
   have hD0 : 0 ≤ D :=
@@ -144,10 +148,19 @@ theorem exists_ambientFrameGauge_firstJetBound
   have hFs := ((F.matrix_smooth z hzC).contDiffAt hn).differentiableAt (by simp)
   have hGs := ((G.matrix_smooth z hzC).contDiffAt hn).differentiableAt (by simp)
   let q : Square := (stripParameter z.1, chordParameter z.2)
+  have hΦD : HasFDerivAt Φ (fderiv ℝ Φ (a q)) (a q) :=
+    ((hΦ.contDiffAt (hU.mem_nhds (haU q))).differentiableAt (by simp)).hasFDerivAt
+  have hPairD : HasFDerivAt
+      (fun w : Point ↦ (stripMap F.matrix w, stripMap G.matrix w)) (DF.prod DG) z :=
+    hFs.hasFDerivAt.prodMk hGs.hasFDerivAt
+  have hComp := hΦD.comp z hPairD
+  have hComposition :
+      (Φ ∘ (fun w : Point ↦ (stripMap F.matrix w, stripMap G.matrix w))) =
+        ambientFrameGauge F G := rfl
+  rw [hComposition] at hComp
   have hd : fderiv ℝ (ambientFrameGauge F G) z =
       (fderiv ℝ Φ (a q)).comp (DF.prod DG) :=
-    (((hΦ.contDiffAt (hU.mem_nhds (haU q))).differentiableAt (by simp)).hasFDerivAt.comp z
-      (hFs.hasFDerivAt.prodMk hGs.hasFDerivAt)).fderiv
+    hComp.fderiv
   have hBound : ‖fderiv ℝ (ambientFrameGauge F G) z‖ ≤ D * (KF + KG) := by
     rw [hd]
     exact (ContinuousLinearMap.opNorm_comp_le _ _).trans

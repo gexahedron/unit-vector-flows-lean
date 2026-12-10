@@ -1,0 +1,40 @@
+Lean artifact cache: /home/runner/work/_temp/identity-face-969b/cache
++ lake --no-ansi --wfail build +JainFirst.Unconditional.ContinuationIdentityFace.FrameGauge:olean
+✖ [17473/17473] Building JainFirst.Unconditional.ContinuationIdentityFace.FrameGauge (12s)
+trace: .> LEAN_PATH=/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/source/.lake/packages/Cli/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/source/.lake/packages/batteries/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/source/.lake/packages/Qq/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/source/.lake/packages/aesop/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/source/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/source/.lake/packages/importGraph/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/source/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/source/.lake/packages/plausible/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/source/.lake/packages/mathlib/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/source/.lake/packages/TauCeti/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/source/.lake/build/lib/lean /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/identity-face-969b/proof-evidence/state/toolchains/46bc52e7df9951794fac271d46a5013a/bin/lean /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/source/JainFirst/Unconditional/ContinuationIdentityFace/FrameGauge.lean -o /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/source/.lake/build/lib/lean/JainFirst/Unconditional/ContinuationIdentityFace/FrameGauge.olean -i /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/source/.lake/build/lib/lean/JainFirst/Unconditional/ContinuationIdentityFace/FrameGauge.ilean -c /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/source/.lake/build/ir/JainFirst/Unconditional/ContinuationIdentityFace/FrameGauge.c --setup /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/source/.lake/build/ir/JainFirst/Unconditional/ContinuationIdentityFace/FrameGauge.setup.json --json
+error: JainFirst/Unconditional/ContinuationIdentityFace/FrameGauge.lean:119:6: Application type mismatch: The argument
+  Continuous.continuousOn hDerivative
+has type
+  @ContinuousOn (ChordInterval × ChordInterval) ((E →L[ℝ] W) × (E →L[ℝ] W) →L[ℝ] E →L[ℝ] E) instTopologicalSpaceProd
+    ContinuousLinearMap.topologicalSpace (fderiv ℝ Φ ∘ a) ?m.711
+but is expected to have type
+  @ContinuousOn (ChordInterval × ChordInterval) ((E →L[ℝ] W) × (E →L[ℝ] W) →L[ℝ] E →L[ℝ] E) instTopologicalSpaceProd
+    PseudoMetricSpace.toUniformSpace.toTopologicalSpace (fun q => fderiv ℝ Φ (a q)) univ
+in the application
+  IsCompact.exists_bound_of_continuousOn isCompact_univ (Continuous.continuousOn hDerivative)
+
+Note: The following definitions were not unfolded because their definition is not exposed:
+  Real.instOne ↦ 12
+  Real.instZero ↦ 144
+  nhds ↦ 72
+  fderiv ↦ 66
+error: JainFirst/Unconditional/ContinuationIdentityFace/FrameGauge.lean:149:4: Type mismatch
+  HasFDerivAt.fderiv
+    (HasFDerivAt.comp z ?m.1305
+      (HasFDerivAt.prodMk (DifferentiableAt.hasFDerivAt hFs) (DifferentiableAt.hasFDerivAt hGs)))
+has type
+  fderiv ℝ
+      (?m.1303 ∘ fun x =>
+        (F.matrix (stripParameter x.1, chordParameter x.2), G.matrix (stripParameter x.1, chordParameter x.2)))
+      z =
+    ?m.1304 ∘SL
+      (fderiv ℝ (fun w => F.matrix (stripParameter w.1, chordParameter w.2)) z).prod
+        (fderiv ℝ (fun w => G.matrix (stripParameter w.1, chordParameter w.2)) z)
+but is expected to have type
+  fderiv ℝ (ambientFrameGauge F G) z = fderiv ℝ Φ (a q) ∘SL DF.prod DG
+
+Note: The following definitions were not unfolded because their definition is not exposed:
+  fderiv ↦ 4
+Some required targets logged failures:
+- JainFirst.Unconditional.ContinuationIdentityFace.FrameGauge
+error: build failed

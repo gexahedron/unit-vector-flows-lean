@@ -67,6 +67,7 @@ variable {E W H M B₀ B₁ H₀ H₁ N₀ N₁ : Type}
   (h₀ : ∀ s, u.map (s, chordStart) ∈ range j₀)
   (h₁ : ∀ s, u.map (s, chordFinish) ∈ range j₁)
 
+include hZero in
 private theorem actual_reference_fredholm_index
     (C : CobordismFixedBoundarySpatialSectionData A T δ
       (cobordismFixedBoundaryTracePlanes j₀ j₁ u.map F.frame h₀ h₁))
@@ -202,6 +203,8 @@ local notation "jLo" => lowerEmbedding G φ edge P₀ (profile_smooth WB forward
 local notation "jHi" => upperEmbedding edge hR s
 local notation "hRangeLo" => lowerEmbedding_range G φ edge P₀ (profile_smooth WB forward 0 chordStart)
 local notation "hRangeHi" => upperEmbedding_range edge hR s
+
+include hReg
 
 /-- Every originally supplied native packet has the certified full index.
 This applies to the existing selected packet without changing any choice. -/

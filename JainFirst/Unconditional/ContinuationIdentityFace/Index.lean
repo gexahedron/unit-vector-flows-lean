@@ -68,12 +68,6 @@ variable {B₀ B₁ H₀ H₁ N₀ N₁ : Type}
     D j₀ j₁ hRange₀ hRange₁ A r η)
   {input output : HamiltonianChord A L₀ L₁} (u : Strip A input output)
 
-local notation "family" D:max => CrossBlock.family D j₀ j₁ hRange₀ hRange₁ selection u
-local notation "hLower" D:max => CrossBlock.lower_mem_range D j₀ hRange₀ u
-local notation "hUpper" D:max => CrossBlock.upper_mem_range D j₁ hRange₁ u
-local notation "planes" D:max =>
-  cobordismFixedBoundaryTracePlanes j₀ j₁ u.map (family D).frame.frame (hLower D) (hUpper D)
-
 variable {δ : ℝ}
   (C : CobordismFixedBoundarySpatialSectionData A
     (CrossBlock.family D j₀ j₁ hRange₀ hRange₁ selection u).tube δ
@@ -87,14 +81,23 @@ variable {δ : ℝ}
     (CrossBlock.upper_mem_range D j₁ hRange₁ u)
     (CrossBlock.family D j₀ j₁ hRange₀ hRange₁ selection u).reference C)
 
-local notation "State" D:max => StripW1p δ (planes D) 4
 local notation "Target" D:max => StripLp (E := Fibre D) 4
+
+section StateOperator
+
+variable (L : StripW1p δ
+  (cobordismFixedBoundaryTracePlanes j₀ j₁ u.map
+    (CrossBlock.family D j₀ j₁ hRange₀ hRange₁ selection u).frame.frame
+    (CrossBlock.lower_mem_range D j₀ hRange₀ u)
+    (CrossBlock.upper_mem_range D j₁ hRange₁ u)) 4 →L[ℝ] Target D)
+
+include hC
 
 /-- A state operator identified with the SAME original certified weighted
 operator has its original full cylindrical index.  The equality premise
 is an operator equality, not a supplied numerical index. -/
 theorem stateIndex_eq_levelIndex
-    (L : State D →L[ℝ] Target D) (hId : L = C.linearization) :
+    (hId : L = C.linearization) :
     L.index = CrossBlock.levelIndex D j₀ j₁ hRange₀ hRange₁ selection u := by
   rw [hId]
   exact hC.index_eq_reference
@@ -102,7 +105,7 @@ theorem stateIndex_eq_levelIndex
 /-- The literal state operator inherits Fredholmness from that same
 weighted certificate at the unchanged weight. -/
 theorem stateOperator_isFredholm
-    (L : State D →L[ℝ] Target D) (hId : L = C.linearization) :
+    (hId : L = C.linearization) :
     L.IsFredholm := by
   rw [hId]
   exact hC.fredholm
@@ -112,7 +115,7 @@ state derivative.  Its certified physical translation vector is nonzero
 and lies in its kernel; surjectivity then identifies index and kernel
 dimension. -/
 theorem stateIndex_pos_of_nonstationary
-    (L : State D →L[ℝ] Target D) (hId : L = C.linearization)
+    (hId : L = C.linearization)
     (hOnto : Surjective L) (hNonstationary : u.Nonstationary) :
     0 < L.index := by
   rw [stateIndex_eq_levelIndex D j₀ j₁ hRange₀ hRange₁ selection u C hC L hId]
@@ -126,7 +129,7 @@ theorem stateIndex_pos_of_nonstationary
 No assertion about a reference index is substituted for the stated zero
 index of L. -/
 theorem not_nonstationary_of_stateIndex_zero
-    (L : State D →L[ℝ] Target D) (hId : L = C.linearization)
+    (hId : L = C.linearization)
     (hOnto : Surjective L) (hIndex : L.index = 0) :
     ¬ u.Nonstationary := by
   intro hNonstationary
@@ -134,6 +137,8 @@ theorem not_nonstationary_of_stateIndex_zero
     D j₀ j₁ hRange₀ hRange₁ selection u C hC L hId hOnto hNonstationary
   rw [hIndex] at hPositive
   exact (lt_irrefl (0 : ℤ)) hPositive
+
+end StateOperator
 
 variable (hZero : ∀ t x, A.hamiltonian (t, x) = 0)
   {Λ : Type}
@@ -159,6 +164,8 @@ variable (hZero : ∀ t x, A.hamiltonian (t, x) = 0)
     Real.exp (δ * |z.1|) • C.S.frame x z
       (continuationNativeResidual (ContinuationData.ofStripData A) (C.S.map x) z))
 
+include hC hZero hU h0 hΨ hIdentity
+
 /-- The physical off-shell identity readout of the original joint section
 derives its exact state-operator equality and hence its full original
 index.  No state derivative, Fredholm or index premise is added. -/
@@ -166,8 +173,10 @@ theorem identitySlice_index_eq_levelIndex :
     (fderiv ℝ (fun x ↦ Ψ (x, c)) 0).index =
       CrossBlock.levelIndex D j₀ j₁ hRange₀ hRange₁ selection u := by
   apply stateIndex_eq_levelIndex D j₀ j₁ hRange₀ hRange₁ selection u C hC
-  exact identitySlice_fderiv_eq_certifiedLinearization u (family D).tube
-    (hLower D) (hUpper D) hZero C Ψ c hU h0 hΨ hIdentity
+  exact identitySlice_fderiv_eq_certifiedLinearization u
+    (CrossBlock.family D j₀ j₁ hRange₀ hRange₁ selection u).tube
+    (CrossBlock.lower_mem_range D j₀ hRange₀ u)
+    (CrossBlock.upper_mem_range D j₁ hRange₁ u) hZero C Ψ c hU h0 hΨ hIdentity
 
 /-- The actual joint identity section's state derivative is Fredholm on
 the retained completion because its physical residual identifies it with
@@ -175,8 +184,10 @@ the original certified operator. -/
 theorem identitySlice_isFredholm :
     (fderiv ℝ (fun x ↦ Ψ (x, c)) 0).IsFredholm := by
   apply stateOperator_isFredholm D j₀ j₁ hRange₀ hRange₁ selection u C hC
-  exact identitySlice_fderiv_eq_certifiedLinearization u (family D).tube
-    (hLower D) (hUpper D) hZero C Ψ c hU h0 hΨ hIdentity
+  exact identitySlice_fderiv_eq_certifiedLinearization u
+    (CrossBlock.family D j₀ j₁ hRange₀ hRange₁ selection u).tube
+    (CrossBlock.lower_mem_range D j₀ hRange₀ u)
+    (CrossBlock.upper_mem_range D j₁ hRange₁ u) hZero C Ψ c hU h0 hΨ hIdentity
 
 /-- At every nonstationary native identity solution, an onto state
 derivative of this SAME joint section has positive Fredholm index. -/
@@ -186,8 +197,10 @@ theorem identitySlice_index_pos_of_nonstationary
     0 < (fderiv ℝ (fun x ↦ Ψ (x, c)) 0).index := by
   apply stateIndex_pos_of_nonstationary D j₀ j₁ hRange₀ hRange₁ selection u C hC
     _ _ hOnto hNonstationary
-  exact identitySlice_fderiv_eq_certifiedLinearization u (family D).tube
-    (hLower D) (hUpper D) hZero C Ψ c hU h0 hΨ hIdentity
+  exact identitySlice_fderiv_eq_certifiedLinearization u
+    (CrossBlock.family D j₀ j₁ hRange₀ hRange₁ selection u).tube
+    (CrossBlock.lower_mem_range D j₀ hRange₀ u)
+    (CrossBlock.upper_mem_range D j₁ hRange₁ u) hZero C Ψ c hU h0 hΨ hIdentity
 
 /-- Zero actual identity-state index and the original regularity exclude
 every nonstationary strip in this full native fibre. -/
@@ -197,7 +210,9 @@ theorem identitySlice_not_nonstationary_of_index_zero
     ¬ u.Nonstationary := by
   apply not_nonstationary_of_stateIndex_zero D j₀ j₁ hRange₀ hRange₁ selection u C hC
     _ _ hOnto hIndex
-  exact identitySlice_fderiv_eq_certifiedLinearization u (family D).tube
-    (hLower D) (hUpper D) hZero C Ψ c hU h0 hΨ hIdentity
+  exact identitySlice_fderiv_eq_certifiedLinearization u
+    (CrossBlock.family D j₀ j₁ hRange₀ hRange₁ selection u).tube
+    (CrossBlock.lower_mem_range D j₀ hRange₀ u)
+    (CrossBlock.upper_mem_range D j₁ hRange₁ u) hZero C Ψ c hU h0 hΨ hIdentity
 
 end JainFirst.Unconditional.ContinuationIdentityFace
