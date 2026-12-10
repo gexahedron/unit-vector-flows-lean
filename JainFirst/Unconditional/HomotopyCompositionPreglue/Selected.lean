@@ -79,10 +79,10 @@ local notation "MovingModel" =>
   BoundaryCoordinates (Module.finrank ℝ (ℝ × (V → Fin 3 → ℝ)))
 
 variable
-  (Kleft : NativeCylindricalSelectedComparison.Family G φ edge hRef upper hUpper hR WB s a
-    A forward)
-  (Kright : NativeCylindricalSelectedComparison.Family G φ edge hRef upper hUpper hR WB s a
-    A (!forward))
+  (Kleft : NativeCylindricalSelectedComparison.Family G φ edge hRef upper hUpper hR
+    (NativeCylindricalAdmissible.bufferedWindow W) s a (retainedData hQ W p s b) forward)
+  (Kright : NativeCylindricalSelectedComparison.Family G φ edge hRef upper hUpper hR
+    (NativeCylindricalAdmissible.bufferedWindow W) s a (retainedData hQ W p s b) (!forward))
   (cLeft cRight : Λ)
 
 /-- The complete native composition-pair carrier at the displayed outer
@@ -109,7 +109,11 @@ def selectedCoordinates (z : MiddleChord) :
     s he forward chordFinish forward
     (track_finish_eq G φ edge hR hRef upper hUpper WB a forward Kleft.lower_positive_collar) z
 
-variable (x y : OuterChord)
+-- Keep captured section variables explicit in variable-command types.
+variable (x y : HamiltonianChord (retainedData hQ W p s b)
+    (NativeCylindricalSelectedComparison.movingLowerTrack G edge hRef upper hUpper
+      (NativeCylindricalAdmissible.bufferedWindow W) a forward chordStart)
+    (JainFirst.NativeInterface.V2.BraneData.support (upperBrane edge hR s)))
 
 
 /-- The literal native composition preglue. The same selected chart and

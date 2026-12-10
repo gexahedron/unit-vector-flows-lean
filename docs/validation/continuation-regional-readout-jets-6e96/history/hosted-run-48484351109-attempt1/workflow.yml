@@ -1,0 +1,280 @@
+name: Regional readout validation from reviewed checkpoint 6e96
+
+# The workflow commit is the orchestration producer. Checkout/plan and fresh
+# proof evidence identify the immutable 4152 source explicitly.
+# Only a pre-existing GitHub repository checkpoint is restored. All pinned
+# proof controllers are unchanged; cached progress is not proof acceptance.
+on:
+  push:
+    branches: ['validation/continuation-regional-readout-6e96']
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: regional-readout-reviewed-cache-6e96-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  lean:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 330
+    env:
+      BASE_SHA: 'a2ae09d7d84d13c684900b2116b5cf7790c09717'
+      INPUT_MODULES: ''
+      INPUT_CONTRIBUTION: 'ci/lean/contributions/continuation-regional-readout-jets-20261210-6e96.json'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: '4152c8c12dfbdfed2709d3403e1e2b4870d8000f'
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Verify the immutable proof checkout
+        shell: bash
+        run: |
+          test "$(git rev-parse HEAD)" = '4152c8c12dfbdfed2709d3403e1e2b4870d8000f'
+          test "$(git rev-parse HEAD^)" = 'a2ae09d7d84d13c684900b2116b5cf7790c09717'
+          git diff --exit-code
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install the pinned Lean toolchain
+        run: |
+          curl --proto '=https' --tlsv1.2 -sSf \
+            https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh \
+            -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/elan" toolchain install "$(cat lean-toolchain)"
+      - name: Test build infrastructure
+        run: python3 -m unittest discover -s tools/lean -p 'test_*.py' -v
+      - name: Compute compatible cache key
+        id: cache-key
+        run: echo "key=$(python3 tools/lean/ci.py key)" >> "$GITHUB_OUTPUT"
+      - name: Plan this contribution
+        id: plan
+        shell: bash
+        run: |
+          args=()
+          if [[ -n "$BASE_SHA" && ! "$BASE_SHA" =~ ^0+$ ]]; then
+            # Match the planner's topic scope for manifest discovery as well.
+            BASE_SHA="$(git merge-base "$BASE_SHA" HEAD)"
+            args+=(--base "$BASE_SHA")
+          fi
+          if [[ -n "$INPUT_MODULES" ]]; then
+            read -ra modules <<< "$INPUT_MODULES"
+            for module in "${modules[@]}"; do args+=(--module "$module"); done
+          fi
+          contribution="$INPUT_CONTRIBUTION"
+          if [[ -z "$contribution" && -n "$BASE_SHA" && ! "$BASE_SHA" =~ ^0+$ ]]; then
+            mapfile -t manifests < <(git diff --name-only --diff-filter=AM "$BASE_SHA" -- \
+              'ci/lean/contributions/*.json')
+            if [[ "${#manifests[@]}" -eq 1 ]]; then contribution="${manifests[0]}"; fi
+          fi
+          if [[ -n "$contribution" ]]; then
+            args+=(--contribution "$contribution")
+            echo 'fresh=true' >> "$GITHUB_OUTPUT"
+          else
+            echo 'fresh=false' >> "$GITHUB_OUTPUT"
+          fi
+          python3 tools/lean/ci.py plan "${args[@]}"
+          python3 -c 'import json; print("has-roots=" + str(bool(json.load(open(".lean-ci/plan.json"))["roots"])).lower())' >> "$GITHUB_OUTPUT"
+      - name: Verify the completed checkpoint producer
+        if: steps.plan.outputs.has-roots == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          python3 - <<'PYVERIFY'
+          import json, subprocess, hashlib, base64
+          repo = "gexahedron/unit-vector-flows-lean"
+          def api(path):
+              return json.loads(subprocess.check_output(["gh", "api", f"repos/{repo}/{path}"], text=True))
+          run = api("actions/runs/48464673709")
+          assert run["head_repository"]["full_name"] == repo
+          assert run["path"] == ".github/workflows/lean-ci.yml"
+          assert run["event"] == "pull_request"
+          assert run["head_sha"] == "0189bbe0336ff1c8436f53a3c18e8c3807a17719"
+          assert run["head_branch"] == "codex/continuation-native-phase-20261210-6e96"
+          attempt = api("actions/runs/48464673709/attempts/1")
+          assert attempt["run_attempt"] == 1
+          assert attempt["status"] == "completed" and attempt["conclusion"] == "failure"
+          artifact = api("actions/artifacts/16366073462")
+          assert artifact["name"] == "lean-checkpoint-1" and not artifact["expired"]
+          assert artifact["workflow_run"]["id"] == 48464673709
+          assert artifact["size_in_bytes"] == 3092735313
+          assert artifact["digest"] == "sha256:0b86883a8a5e7d205bf8f80cc4624e558b1f7311eb4828771e35446e8009b59b"
+          listing = api("actions/runs/48464673709/artifacts?per_page=100")
+          assert listing["total_count"] < 100
+          selected = [x for x in listing["artifacts"] if x["name"] == "lean-checkpoint-1"]
+          assert len(selected) == 1 and selected[0]["id"] == 16366073462
+          expected = {
+              "tools/lean/ci.py": "8acf5bb0d143e712ac10061b4020c562c4ace0e749f4c41df753af29580335be",
+              "tools/lean/local_ci.py": "860f0aad1ddbd02554b12c5e6e2a49aa8452995cf1857aec63a7f77666a2ab28",
+              "tools/lean/lean_gate.py": "83bc9b2addcfe870bc211e0727cc0b376c7d6cdfa4e7a26ea908e1b41579bd3e",
+              "lake-manifest.json": "540f08fed61b6db85a958104186d3ca2b97060c3ce2d23cad248225e81e60c10",
+              "lean-toolchain": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a",
+              "lakefile.toml": "112ee4e83d9cdc8449ab3b20da586d1cb88d2836e49e399a5b8eb448a65ed19d",
+              ".github/workflows/lean-ci.yml": "1810ad87399d2b1814c2b6eed86401532c14db881e8d9961d6db48a500982c45",
+          }
+          for path, digest in expected.items():
+              payload = api(f"contents/{path}?ref=b3c2fb08af0ea3f07de0d14779a44e7555f9b8d2")
+              assert hashlib.sha256(base64.b64decode(payload["content"])).hexdigest() == digest
+          print("Verified immutable same-repository PR214 producer and checkpoint metadata; cached progress grants no proof acceptance.")
+          PYVERIFY
+      - name: Restore the verified same-repository checkpoint
+        id: restored-checkpoint
+        if: steps.plan.outputs.has-roots == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 tools/lean/ci.py fetch --repository gexahedron/unit-vector-flows-lean \
+            --run 48464673709 --attempt 1 --allow-pr
+          python3 - <<'PYVERIFY'
+          import json
+          from pathlib import Path
+          producers = [json.loads(p.read_text())["source_commit"] for p in Path(".lean-ci/runs").glob("*/plan.json")]
+          assert producers and set(producers) == {"b3c2fb08af0ea3f07de0d14779a44e7555f9b8d2"}
+          plan = json.loads(Path(".lean-ci/plan.json").read_text())
+          assert plan["source_commit"] == "4152c8c12dfbdfed2709d3403e1e2b4870d8000f"
+          assert plan["roots"] == ["JainFirst.Analysis.RegionalReadoutJets", "JainFirst.Analysis.RegionalReadoutJetsAudit"]
+          assert plan["audits"] == ["JainFirst.Analysis.RegionalReadoutJetsAudit"]
+          print("Restored producer identity and unchanged two-root consumer plan verified.")
+          PYVERIFY
+      - name: Restore locked package sources and official mathlib cache
+        if: steps.plan.outputs.has-roots == 'true'
+        run: |
+          lake --keep-toolchain env true
+          lake exe cache get
+          git diff --exit-code -- lean-toolchain lakefile.toml lake-manifest.json
+      - name: Incremental build and scoped fresh checks
+        if: steps.plan.outputs.has-roots == 'true'
+        timeout-minutes: 270
+        env:
+          FRESH: ${{ steps.plan.outputs.fresh }}
+        shell: bash
+        run: |
+          args=()
+          if [[ "$FRESH" == true ]]; then args+=(--fresh); fi
+          python3 tools/lean/ci.py build --plan .lean-ci/plan.json \
+            --jobs 1 --memory-mib 2600 "${args[@]}"
+      - name: Collect this hosted run's readable regional evidence
+        id: readable-evidence
+        if: always() && steps.restored-checkpoint.outcome == 'success'
+        shell: bash
+        run: |
+          python3 - <<'PYRECORDS'
+          import hashlib, json, os, subprocess
+          from pathlib import Path
+          source = "4152c8c12dfbdfed2709d3403e1e2b4870d8000f"
+          owner = "JainFirst.Analysis.RegionalReadoutJets"
+          audit = owner + "Audit"
+          expected = {
+              owner: "bf6229a54e539269f8baf6deaea6afc03a03ae24ce08ce9d3ca35958add205f0",
+              audit: "ee65046a813343d6c10b8914e44d7a90b5c620b7fd3285a61efa84b0c1c0e5ae",
+          }
+          manifest = "ci/lean/contributions/continuation-regional-readout-jets-20261210-6e96.json"
+          assert subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip() == source
+          selected = []
+          for path in sorted(Path(".lean-ci/runs").glob("*/plan.json")):
+              plan = json.loads(path.read_text())
+              if plan["source_commit"] != source:
+                  continue
+              assert plan["roots"] == [owner, audit] and plan["audits"] == [audit]
+              assert plan["source_sha256"] == expected and plan["whole_project"] is False
+              selected.append(path.parent)
+          assert len(selected) <= 1, "More than one new consumer run; review required"
+          destination = Path(".lean-ci/regional-readable")
+          destination.mkdir(exist_ok=False)
+          inventory = {}
+          def copy_text(path, relative):
+              assert path.is_file() and not path.is_symlink()
+              contents = path.read_bytes()
+              contents.decode("utf-8")
+              target = destination / relative
+              target.parent.mkdir(parents=True, exist_ok=True)
+              with target.open("xb") as stream:
+                  stream.write(contents)
+              digest = hashlib.sha256(contents).hexdigest()
+              assert hashlib.sha256(path.read_bytes()).hexdigest() == digest
+              inventory[relative] = {"sha256": digest, "bytes": len(contents)}
+              return contents
+          for module, digest in expected.items():
+              path = Path(*module.split(".")).with_suffix(".lean")
+              contents = copy_text(path, "source/" + path.as_posix())
+              assert hashlib.sha256(contents).hexdigest() == digest
+          contents = copy_text(Path(manifest), "source/" + manifest)
+          assert hashlib.sha256(contents).hexdigest() == "a43a7389cd807fd8d2be210bbeafad2fe7e2dbc30e0044d654cfcf60f6310f9b"
+          pins = {
+              "lean-toolchain": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a",
+              "lakefile.toml": "112ee4e83d9cdc8449ab3b20da586d1cb88d2836e49e399a5b8eb448a65ed19d",
+              "lake-manifest.json": "540f08fed61b6db85a958104186d3ca2b97060c3ce2d23cad248225e81e60c10",
+          }
+          for name, digest in pins.items():
+              assert hashlib.sha256(copy_text(Path(name), "pins/" + name)).hexdigest() == digest
+          records = ["plan.json", "summary.json", "strict-results.json", "strict-inherited.json",
+                     "logs/incremental.log", "logs/fresh-driver.log",
+                     "logs/" + owner + ".log", "logs/" + audit + ".log"]
+          displayed = {"plan.json", "summary.json", "strict-results.json", "logs/" + audit + ".log"}
+          for run in selected:
+              for name in records:
+                  path = run / name
+                  if not path.exists():
+                      continue
+                  relative = "run/" + name
+                  contents = copy_text(path, relative)
+                  if name in displayed:
+                      print("REGIONAL_READABLE_FILE_BEGIN " + relative + " " + inventory[relative]["sha256"])
+                      print(contents.decode("utf-8"), end="" if contents.endswith(b"\n") else "\n")
+                      print("REGIONAL_READABLE_FILE_END " + relative)
+          index = {
+              "kind": "derived file inventory; copied source files and compiler records remain unmodified",
+              "source_commit": source,
+              "producer": {key: os.environ.get(key) for key in ["GITHUB_REPOSITORY", "GITHUB_RUN_ID",
+                           "GITHUB_RUN_ATTEMPT", "GITHUB_SHA", "GITHUB_WORKFLOW_SHA", "GITHUB_EVENT_NAME"]},
+              "new_consumer_runs": [str(path) for path in selected],
+              "records": "original bytes from this hosted consumer only; restored producer runs excluded",
+              "status": "new-consumer-records" if selected else "no-new-consumer-run",
+              "acceptance": "none; compiler receipts and mathematical contracts require independent review",
+              "files": inventory,
+          }
+          text = json.dumps(index, indent=2, sort_keys=True) + "\n"
+          (destination / "index.json").write_text(text)
+          print("REGIONAL_READABLE_INDEX_BEGIN")
+          print(text, end="")
+          print("REGIONAL_READABLE_INDEX_END")
+          PYRECORDS
+      - name: Upload this hosted run's readable regional evidence
+        if: always() && steps.readable-evidence.outcome == 'success'
+        uses: actions/upload-artifact@v4
+        with:
+          name: regional-readable-${{ github.run_attempt }}
+          path: .lean-ci/regional-readable
+          include-hidden-files: true
+          compression-level: 6
+          retention-days: 14
+          if-no-files-found: error
+      - name: Preserve incremental progress, including failed builds
+        if: always() && steps.restored-checkpoint.outcome == 'success' && steps.plan.outputs.has-roots == 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: .lean-ci/cache
+          key: lean-v1-${{ steps.cache-key.outputs.key }}-${{ github.sha }}-${{ github.run_attempt }}
+      - name: Package a portable checkpoint and complete logs
+        if: always() && steps.restored-checkpoint.outcome == 'success' && steps.plan.outputs.has-roots == 'true'
+        run: |
+          python3 tools/lean/ci.py pack .lean-ci/checkpoint.tar.gz
+          cd .lean-ci
+          sha256sum checkpoint.tar.gz > checkpoint.sha256
+      - name: Upload checkpoint
+        if: always() && steps.restored-checkpoint.outcome == 'success' && steps.plan.outputs.has-roots == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: lean-checkpoint-${{ github.run_attempt }}
+          path: |
+            .lean-ci/checkpoint.tar.gz
+            .lean-ci/checkpoint.sha256
+          compression-level: 0
+          retention-days: 14
+          if-no-files-found: error

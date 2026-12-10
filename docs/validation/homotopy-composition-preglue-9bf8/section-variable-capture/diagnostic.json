@@ -1,0 +1,45 @@
+{
+  "schema": "section-variable-capture-diagnostic-9bf8/v1",
+  "acceptance": "diagnostic-only-no-project-proof-acceptance",
+  "lean_version": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "compiler_sha256": "db7f559d05795e7af52e42bc966c90240a39dcb9712161c54c97afa546e20c00",
+  "unchanged_gate_sha256": "83bc9b2addcfe870bc211e0727cc0b376c7d6cdfa4e7a26ea908e1b41579bd3e",
+  "memory_mib": 512,
+  "jobs": 1,
+  "records": [
+    {
+      "source": "SectionCapture.lean",
+      "source_sha256": "691a2ada0649496f6c1919a88dbbc3079e47de0433632f0bc624b13159dd9e3a",
+      "source_text": "module\n@[expose] public noncomputable section\nnamespace SectionCapture\nvariable (n : Nat)\nlocal notation \"Amb\" => Fin n\nvariable (input : Amb)\n#check input\n#check input = input\nabbrev Pair (x : Amb) := (x, input)\n#check Pair\nexample : Fin n := input\nend SectionCapture\n",
+      "exit_code": 1,
+      "compiler_command": [
+        "python3",
+        "/workspace/scratch/f3f967baf236/repo/tools/lean/lean_gate.py",
+        "-DwarningAsError=true",
+        "-j1",
+        "-M512",
+        "/tmp/jain-9bf8-prefix-probe/SectionCapture.lean"
+      ],
+      "log": "SectionCapture.log",
+      "log_sha256": "cecb51b5ac0a8b309540055ccffcad9cc944c727e2aa716f218ac129f837dced",
+      "log_text": "input : Fin sorry\ninput = input : Prop\n/tmp/jain-9bf8-prefix-probe/SectionCapture.lean:9:7: error: declaration uses `sorry`\nSectionCapture.Pair (n : Nat) (input : Fin sorry) (x : Amb) : Amb \u00d7 Fin sorry\n/tmp/jain-9bf8-prefix-probe/SectionCapture.lean:11:0: error: declaration uses `sorry`\n"
+    },
+    {
+      "source": "SectionCaptureFixed.lean",
+      "source_sha256": "cdd228cf981a3e7e30450fbcc92621742e3d46cde8dc7aba5b3a885ece1b062b",
+      "source_text": "module\n@[expose] public noncomputable section\nnamespace SectionCapture\nvariable (n : Nat)\nlocal notation \"Amb\" => Fin n\nvariable (input : Fin n)\n#check input\n#check input = input\nabbrev Pair (x : Amb) := (x, input)\n#check Pair\nexample : Fin n := input\nend SectionCapture\n",
+      "exit_code": 0,
+      "compiler_command": [
+        "python3",
+        "/workspace/scratch/f3f967baf236/repo/tools/lean/lean_gate.py",
+        "-DwarningAsError=true",
+        "-j1",
+        "-M512",
+        "/tmp/jain-9bf8-prefix-probe/SectionCaptureFixed.lean"
+      ],
+      "log": "SectionCaptureFixed.log",
+      "log_sha256": "31498f92b518456ca4ef52d5edede25e3e23272171da4683f0f392188acf2ad5",
+      "log_text": "input : Amb\ninput = input : Prop\nSectionCapture.Pair (n : Nat) (input x : Amb) : Amb \u00d7 Amb\n"
+    }
+  ]
+}

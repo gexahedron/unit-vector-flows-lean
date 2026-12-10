@@ -1,0 +1,20 @@
+{
+  "schema": "composition-preglue-standard-workflow-change-review/v1",
+  "scope": "Independent source review only; not a completed build or executable acceptance",
+  "source_commit": "21ca3137619885117cfc1190e93abbbeec0471dd",
+  "workflow": {
+    "previous_blob": "d752b461f36e8ae883fd45f6b03cb2c743ed498a",
+    "reviewed_blob": "9ae847d0cc08a1533d60d6142f45d3f0e6aecfac",
+    "sha256": "1542a6e5d6c66604f68164a226d06d3a0d37bf5fd19b044fd85ef8c7edf7f27d",
+    "only_change": "One pinned full dependency checkpoint restore step inserted; deleting that exact step recovers the prior workflow byte-for-byte",
+    "condition": "github.event_name == 'pull_request' && (github.head_ref == 'codex/continuation-equation-source-440d' || github.head_ref == 'codex/continuation-coherent-core-source-440d') && steps.plan.outputs.has-roots == 'true'",
+    "applies_to_composition_branch": false,
+    "unreviewed_scope": "No acceptance of the donor or restoration evidence for the two other branches is claimed."
+  },
+  "unchanged_controls": {
+    "tools/lean/ci.py": "8acf5bb0d143e712ac10061b4020c562c4ace0e749f4c41df753af29580335be",
+    "tools/lean/lean_gate.py": "83bc9b2addcfe870bc211e0727cc0b376c7d6cdfa4e7a26ea908e1b41579bd3e"
+  },
+  "finding": "The composition branch follows the same standard incremental and fresh recipe as before. Final evidence collector configuration must pin the reviewed workflow hash and exact completed source/head/run; old failed-run configuration is not acceptance.",
+  "verification": "Immutable GitHub blobs and exact files at the displayed commit were fetched independently. An independent SHA-256 implementation recomputed all three control hashes; byte-string removal compared the complete old and new workflows."
+}

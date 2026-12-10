@@ -2,70 +2,57 @@
 
 ## Scope and status
 
-Reviewer: the session's `paper_audit` subagent, independently of the authors of
-the generic splice and native moving-boundary adapter.
+Reviewer: the session's `paper_audit` subagent, independently of the authors
+of the generic splice and native moving-boundary adapter.
 
-Original action: `continuation-homotopies--composition-preglue`, inspected at
-main `9be8d8d1fdd271c2bebccd57bb9890de8c01b5ec`.
+Original action: `continuation-homotopies--composition-preglue`, inspected
+at main `9be8d8d1fdd271c2bebccd57bb9890de8c01b5ec`. The entire target node
+and all four prerequisite node objects were independently fetched again
+at main `21ca3137619885117cfc1190e93abbbeec0471dd` and compared after JSON
+parsing: every field is unchanged. The target remains Open. The parameter-data,
+continuation-regularity, and end-jets prerequisite nodes are Proved; the
+complete finite-counts prerequisite remains Open.
 
-The exact implementation and Audit sources at commit
-`dee0dbc9708998f9728a98aa2e90cc3fdacd78ee` (PR #246) were independently
-retrieved and verified against the five immutable blobs listed below.
-Relative to the previously reviewed checkpoint
-`9d349d34b968fb686c280d30257ba7f893d9eefe`, Main adds only the explicit
-`selectedSplice_exact_middle` theorem; Audit adds that public theorem and
-updates the inventory to 34 heads. An exact text comparison verified both
-narrow changes. A subsequent syntax-only repair to Selected and Main is
-described below. Generic, Tracks and Audit are unchanged from the reviewed
-`bff3517ae0c4da4be6740e51a354bf424f948c67` checkpoint.
-
-Generic remains byte-identical to its reviewed version at
-`73f874885a10954436585eee52cbc5dc3c902550`. Tracks differs from that
-version solely by five `omit [Fintype V] in` lines: removing an unused
-vertex-finiteness binder strengthens these track lemmas without changing
-their formulas. Exact text comparisons verified those assertions.
-
-This document records a **source-level mathematical review only** of the
-Generic, Tracks, Selected, and Main modules and the Audit source listed below.
-A local SHA256 observation before the workspace disconnected was
-`0b2fd89a036cd630419c3c107a6d1acfe2807dbad1ee585c3fc036ddc656c5fb`.
-The reviewed construction was mathematically acceptable for its generic
-contract. Fresh exact-source compiler execution, expanded declaration types,
-exhaustive origin/axiom acceptance, and completion of the blueprint action
-have not been certified by this review.
-
-### Workspace interruption and preservation
-
-The workspace went offline before this review was committed. This version
-is reconstructed from the reviewer's own successful write-tool history,
-with this interruption statement added. It does not assert byte equality
-with any inaccessible current filesystem file. Generic and Tracks sources
-are being separately reconstructed for a GitHub checkpoint. The exact published
-blobs below have since been fetched and reviewed directly through GitHub.
-This review applies to those immutable blob bytes. It does not assert their
-equality to inaccessible workspace files. The local checksum above remains
-an historical observation, not an attestation of reconstructed-source
-byte equality.
-No completed compiler result or proof acceptance is inferred from the
-interrupted diagnostic.
+This review binds the five exact immutable Git blobs below. It deliberately
+does not name a containing commit, because the next integrated checkpoint
+will include the review itself. All five source contents were independently
+retrieved and reviewed. This is **source-level mathematical acceptance only**.
+Four implementation modules now have successful qualified local diagnostics;
+the separate exhaustive Audit diagnostic terminated before producing any
+audit transcript. Current standard-controller recipe admission, hosted fresh
+checks, complete actual types and bodies, and recursive axiom acceptance
+remain required before the action is promoted.
 
 ## Immutable source review
-
-The following exact GitHub blob contents were independently retrieved and
-read in full after reconstruction:
 
 | Module | Git blob SHA | Source-level finding |
 | --- | --- | --- |
 | `Generic.lean` | `0f39ec88113450d4bb8c850d68e0d62434c2cf8d` | Accepted for the generic physical-map contract. |
 | `Tracks.lean` | `e458459303718dd7d1df54b309fe720cdb4c3e75` | Accepted: all seven original track identities are proved. |
-| `Selected.lean` | `dfe071846e8035706d46881c7cc987469ff0de4b` | Accepted: actual selected native pair construction and all-stage moving adapter. |
-| `Main.lean` | `0ae21dfa360c79ad79d4fa54d101ab3fdfdd6509` | Accepted: complete finite-carrier uniform threshold and same-map relative residual. |
-| `Audit.lean` | `76c49c2d79b84642b062d91344f6bba11ace2f81` | Accepted as source for the required exhaustive audit; execution has not yet been reviewed. |
+| `Selected.lean` | `8b18948e08a3173d43994f243bafca73e9c96500` | Accepted: actual selected native pair construction and all-stage moving adapter. |
+| `Main.lean` | `3d65019b2f7aced3c7d1bbf2e0f983d4b86bd1e1` | Accepted: complete finite-carrier uniform threshold, autonomous middle, and same-map relative residual. |
+| `Audit.lean` | `76c49c2d79b84642b062d91344f6bba11ace2f81` | Accepted as source for the required exhaustive audit; no completed executed-audit acceptance yet. |
 
-These are mathematical source reviews, not Lean compilation receipts.
-The reviewer did not author these four implementation modules. The reviewer
+Generic, Tracks, and Audit are byte-identical to their reviewed versions at
+`bff3517ae0c4da4be6740e51a354bf424f948c67`. Generic is also unchanged from
+`73f874885a10954436585eee52cbc5dc3c902550`; Tracks differs from that older
+version solely by five `omit [Fintype V] in` lines. Removing the unused
+vertex-finiteness binder strengthens those track statements without changing
+their formulas. Exact comparisons verified these assertions.
+
+The reviewer did not author the four implementation modules. The reviewer
 suggested the elementary endpoint simplification used to apply the existing
-chord-finiteness theorems; it introduces no new analytic theorem.
+chord-finiteness theorems; this introduces no new analytic theorem.
+
+### Workspace interruption and preservation
+
+The first review and initial Generic/Tracks sources were recovered from
+successful tool-patch history after a workspace interruption. Their immutable
+GitHub blobs were subsequently fetched and reviewed directly. This report
+applies to the displayed immutable bytes and does not infer equality with
+any inaccessible filesystem copy or infer a compiler result from an
+interrupted session. Later completed diagnostic results are identified
+separately below.
 
 ## Original mathematical requirement
 
@@ -87,19 +74,43 @@ left-to-right order.
 
 ## Elaboration repair scope
 
-After the first hosted incremental run reported notation and field-projection
-errors in Selected, the reviewed repair changes only local notation and
-projection syntax. Track and Uq become atomic notation for the identical
-original functions; Upper explicitly names
-`JainFirst.NativeInterface.V2.BraneData.support`; the common chord uses
-`Sigma.fst`; and the endpoint aliases use `Subtype.val`. Exact diffs
-show no theorem statement edit, new mathematical premise, changed boundary,
-new parameter, or reselected object.
+Earlier checkpoints failed strict compilation before acceptance. The initial
+repairs disambiguated notation and projections: the fixed upper support is
+qualified, endpoint paths use `Subtype.val`, and same-file Pairs/Cq/Uq/AllPairs
+notation applications were expanded to their identical intended ordinary
+applications. These edits did not change the mathematical carrier or target.
 
-This is source-level equivalence of the intended terms. Because the earlier
-Selected source did not elaborate successfully, this review does not claim
-equality of two previously compiled types. Fresh elaboration and the complete
-actual-type Audit remain required to confirm the repaired implementation.
+A subsequent minimal reproducer, with no project imports, isolated captured
+section variables inside local notation used by a later `variable` command.
+With `variable (n : Nat)`, notation `Amb := Fin n`, and
+`variable (input : Amb)`, Lean 4.36 recovered `Fin sorry` and the strict
+declaration-sorry check failed. Replacing only the last type by literal
+`Fin n` compiled cleanly. The reviewer independently checked the complete
+source/log packet and recomputed its four source/log hashes. The packet is
+Git blob `de968234677e36f19f2e5493be9c8447b074e740`; it is a diagnosis,
+not project-proof acceptance.
+
+The final Selected repair expands dependent notation only in the section
+variable types for Kleft/Kright and x/y. The final Main repair does the same
+for Kleft/Kright and both dependent index functions. Every expanded term
+retains the original `retainedData hQ W p s b`, buffered window, original
+forward/opposite moving tracks, fixed upper brane, and z-to-x/y-to-z native
+continuation paths. No mathematical premise, original object, or requested
+conclusion is removed or replaced.
+
+The last Main repair parenthesizes six `WB` field projections, replaces
+five Prop-valued `letI` declarations by `let` as required by the existing
+style check, and spells the false-direction endpoint identity by unfolding
+the original moving profile and rewriting the original endpoint clock.
+Exact byte comparisons show that these are the only changes from the
+previously reviewed Main blob. All theorem statements, hypotheses,
+definition carriers, and options are unchanged.
+
+Because the earlier sources did not elaborate cleanly, this review does not
+claim equality of two previously accepted compiled types. The successful
+four implementation diagnostics resolve the observed elaboration failures;
+complete actual-type and recursive-axiom acceptance still requires the
+exhaustive Audit and standard hosted validation.
 
 ## Generic source findings
 
@@ -215,9 +226,10 @@ components or assert that the preglue has zero residual.
 
 ### Mathematical source conclusion
 
-The four reviewed source modules establish a faithful candidate for the
-entire original composition-preglue action, conditional on its original
-finite-counts input. No missing target property is hidden as an additional
+The four reviewed source modules provide a faithful implementation candidate
+for the entire original composition-preglue action, conditional on its
+original complete finite-counts input beyond the unchanged retained-data
+and original selected-family hypotheses. No missing target property is hidden as an additional
 hypothesis, no component or datum is reselected, and no manuscript
 amendment is indicated. This conclusion is **source-level acceptance**.
 The blueprint action must not be promoted solely on this report; compiler,
@@ -317,6 +329,44 @@ that Audit elaborates, executes successfully, or emits the intended actual
 contracts. A fresh complete run, examination of its actual public types and
 definition bodies, recursive axiom rows, exact source pins, and build exits
 remain separate acceptance gates.
+
+## Completed local diagnostics and remaining executable gate
+
+The following exact implementation sources completed the unchanged local
+Lean gate with `warningAsError=true`, exit zero, empty compiler logs,
+stable recorded inputs, and six output facets each:
+
+| Module | Diagnostic directory under `validation/` | Elapsed seconds |
+| --- | --- | --- |
+| Generic | `generic-1796895737633105587` | 19.96 |
+| Tracks | `tracks-1796896071468698240` | 59.79 |
+| Selected | `selected-1796899719374743965` | 36.22 |
+| Main | `main-1796899963344756507` | 43.87 |
+
+The reviewer independently read these result records, matched the immutable
+source hashes, and rehashed all four empty logs and all 24 output facets.
+Every checked digest matched. These are qualified **diagnostics only**:
+manual gated execution and borrowed-artifact provenance do not substitute
+for the current Lake recipes and standard-controller fresh checks.
+
+The unchanged Audit source diagnostic
+`audit-1796900017568700551` terminated with SIGKILL (-9; gate exit 247)
+after 108.78 seconds. Inputs remained stable, but it produced no facets and
+zero raw log bytes. There is therefore no completed actual-type/body,
+origin-inventory, or recursive-axiom transcript to accept. This receipt
+does not identify a Lean source error or prove a specific termination cause.
+The required executed-audit review is deferred to the standard hosted run.
+
+The original project source closure is unchanged by latest main:
+a complete Git subtree comparison from original 9be to main21ca found no
+changed or removed existing JainFirst blob. Only additional library paths
+were introduced, and JainFirst.lean, the toolchain, Lake file, and manifest
+remain identical. The tree comparison is separately preserved in
+`reviewer/main21-project-tree-review.json`. The standard workflow gained
+one restore step guarded to two different exact branch names; this step
+does not execute for the composition branch, and the original ci.py and
+Lean gate remain unchanged. The exact workflow review and hashes are
+separately preserved in `reviewer/main21-workflow-review.json`.
 
 ## Pending acceptance evidence
 

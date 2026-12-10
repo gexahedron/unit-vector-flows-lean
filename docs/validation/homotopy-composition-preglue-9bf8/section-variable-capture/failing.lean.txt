@@ -1,0 +1,12 @@
+module
+@[expose] public noncomputable section
+namespace SectionCapture
+variable (n : Nat)
+local notation "Amb" => Fin n
+variable (input : Amb)
+#check input
+#check input = input
+abbrev Pair (x : Amb) := (x, input)
+#check Pair
+example : Fin n := input
+end SectionCapture

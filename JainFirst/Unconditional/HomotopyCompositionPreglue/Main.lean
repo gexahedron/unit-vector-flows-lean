@@ -71,17 +71,19 @@ local notation "OuterChord" =>
 direction and every proper stage, including the empty stage. -/
 theorem middleChords_finite (he : edge ∉ s) : Finite MiddleChord := by
   cases forward
-  · have hp : movingProfile WB false chordFinish = WB.outgoingProfile := by
-      funext r
-      simp [movingProfile, movingBoundaryClock_chordFinish, PlanarGraphContinuation.height]
-    rw [NativeCylindricalSelectedComparison.movingLowerTrack, hp, upperBrane_support]
-    exact retainedData_outgoing_chords_finite hQ W s p b
-  · have hp : movingProfile WB true chordFinish = WB.incomingProfile := by
+  · have hp : movingProfile WB false chordFinish = (WB).outgoingProfile := by
       funext r
       unfold movingProfile
       rw [movingBoundaryClock_chordFinish]
-      change WB.outgoingProfile r + 1 * (WB.incomingProfile r - WB.outgoingProfile r) =
-        WB.incomingProfile r
+      simp [PlanarGraphContinuation.height]
+    rw [NativeCylindricalSelectedComparison.movingLowerTrack, hp, upperBrane_support]
+    exact retainedData_outgoing_chords_finite hQ W s p b
+  · have hp : movingProfile WB true chordFinish = (WB).incomingProfile := by
+      funext r
+      unfold movingProfile
+      rw [movingBoundaryClock_chordFinish]
+      change (WB).outgoingProfile r + 1 * ((WB).incomingProfile r - (WB).outgoingProfile r) =
+        (WB).incomingProfile r
       ring
     rw [NativeCylindricalSelectedComparison.movingLowerTrack, hp, upperBrane_support]
     exact retainedData_incoming_chords_finite hQ W s p b he
@@ -92,10 +94,10 @@ theorem outerChords_finite (he : edge ∉ s) : Finite OuterChord := by
   rwa [movingTrack_opposite_finish G edge hRef upper hUpper WB a forward] at h
 
 variable
-  (Kleft : NativeCylindricalSelectedComparison.Family G φ edge hRef upper hUpper hR WB s a
-    A forward)
-  (Kright : NativeCylindricalSelectedComparison.Family G φ edge hRef upper hUpper hR WB s a
-    A (!forward))
+  (Kleft : NativeCylindricalSelectedComparison.Family G φ edge hRef upper hUpper hR
+    (NativeCylindricalAdmissible.bufferedWindow W) s a (retainedData hQ W p s b) forward)
+  (Kright : NativeCylindricalSelectedComparison.Family G φ edge hRef upper hUpper hR
+    (NativeCylindricalAdmissible.bufferedWindow W) s a (retainedData hQ W p s b) (!forward))
   (cLeft cRight : Λ)
 
 local notation "Left" z:max x:max =>
@@ -105,9 +107,36 @@ local notation "Right" y:max z:max =>
   ContinuationStrip (Kright.family.data cRight) (Track (!forward)) (fun _ ↦ Upper)
     (Subtype.val y) (Subtype.val z)
 
+-- Keep captured section variables explicit in variable-command types.
 variable
-  (leftIndex : ∀ (x : OuterChord) (z : MiddleChord), Left z x → ℤ)
-  (rightIndex : ∀ (y : OuterChord) (z : MiddleChord), Right y z → ℤ)
+  (leftIndex : ∀
+    (x : HamiltonianChord (retainedData hQ W p s b)
+      (NativeCylindricalSelectedComparison.movingLowerTrack G edge hRef upper hUpper
+        (NativeCylindricalAdmissible.bufferedWindow W) a forward chordStart)
+      (JainFirst.NativeInterface.V2.BraneData.support (upperBrane edge hR s)))
+    (z : HamiltonianChord (retainedData hQ W p s b)
+      (NativeCylindricalSelectedComparison.movingLowerTrack G edge hRef upper hUpper
+        (NativeCylindricalAdmissible.bufferedWindow W) a forward chordFinish)
+      (JainFirst.NativeInterface.V2.BraneData.support (upperBrane edge hR s))),
+    JainFirst.Floer.ContinuationStrip (Kleft.family.data cLeft)
+      (NativeCylindricalSelectedComparison.movingLowerTrack G edge hRef upper hUpper
+        (NativeCylindricalAdmissible.bufferedWindow W) a forward)
+      (fun _ ↦ JainFirst.NativeInterface.V2.BraneData.support (upperBrane edge hR s))
+      (Subtype.val z) (Subtype.val x) → ℤ)
+  (rightIndex : ∀
+    (y : HamiltonianChord (retainedData hQ W p s b)
+      (NativeCylindricalSelectedComparison.movingLowerTrack G edge hRef upper hUpper
+        (NativeCylindricalAdmissible.bufferedWindow W) a forward chordStart)
+      (JainFirst.NativeInterface.V2.BraneData.support (upperBrane edge hR s)))
+    (z : HamiltonianChord (retainedData hQ W p s b)
+      (NativeCylindricalSelectedComparison.movingLowerTrack G edge hRef upper hUpper
+        (NativeCylindricalAdmissible.bufferedWindow W) a forward chordFinish)
+      (JainFirst.NativeInterface.V2.BraneData.support (upperBrane edge hR s))),
+    JainFirst.Floer.ContinuationStrip (Kright.family.data cRight)
+      (NativeCylindricalSelectedComparison.movingLowerTrack G edge hRef upper hUpper
+        (NativeCylindricalAdmissible.bufferedWindow W) a (!forward))
+      (fun _ ↦ JainFirst.NativeInterface.V2.BraneData.support (upperBrane edge hR s))
+      (Subtype.val y) (Subtype.val z) → ℤ)
 
 /-- Every original index-zero composition pair, across all complete
 outer and intermediate chords. This is the entire zero-locus carrier,
@@ -130,11 +159,11 @@ theorem fullZeroIndexPairs_finite (he : edge ∉ s)
     (hLeft : ∀ (x : OuterChord) (z : MiddleChord), Finite {u : Left z x // leftIndex x z u = 0})
     (hRight : ∀ (y : OuterChord) (z : MiddleChord), Finite {v : Right y z // rightIndex y z v = 0}) :
     Finite (FullZeroIndexPairs hQ W s p b forward Kleft Kright cLeft cRight leftIndex rightIndex) := by
-  letI : Finite OuterChord := outerChords_finite hQ W s p b forward he
-  letI : Finite MiddleChord := middleChords_finite hQ W s p b forward he
-  letI : ∀ (x : OuterChord) (z : MiddleChord), Finite {u : Left z x // leftIndex x z u = 0} :=
+  let : Finite OuterChord := outerChords_finite hQ W s p b forward he
+  let : Finite MiddleChord := middleChords_finite hQ W s p b forward he
+  let : ∀ (x : OuterChord) (z : MiddleChord), Finite {u : Left z x // leftIndex x z u = 0} :=
     hLeft
-  letI : ∀ (y : OuterChord) (z : MiddleChord), Finite {v : Right y z // rightIndex y z v = 0} :=
+  let : ∀ (y : OuterChord) (z : MiddleChord), Finite {v : Right y z // rightIndex y z v = 0} :=
     hRight
   unfold FullZeroIndexPairs
   infer_instance
@@ -148,7 +177,7 @@ theorem exists_uniformSelectedPreglues (he : edge ∉ s)
     ∃ τ₀ : ℝ, 2 ≤ τ₀ ∧ ∀ q : (FullZeroIndexPairs hQ W s p b forward Kleft Kright cLeft cRight leftIndex rightIndex), ∀ τ ≥ τ₀,
       SelectedPreglueAt hQ W s p b forward Kleft Kright cLeft cRight he q.1 q.2.1
         (fullZeroIndexPair hQ W s p b forward Kleft Kright cLeft cRight leftIndex rightIndex q) τ := by
-  letI : Finite (FullZeroIndexPairs hQ W s p b forward Kleft Kright cLeft cRight leftIndex rightIndex) := fullZeroIndexPairs_finite hQ W s p b forward
+  let : Finite (FullZeroIndexPairs hQ W s p b forward Kleft Kright cLeft cRight leftIndex rightIndex) := fullZeroIndexPairs_finite hQ W s p b forward
     Kleft Kright cLeft cRight leftIndex rightIndex he hLeft hRight
   have hPointwise (q : (FullZeroIndexPairs hQ W s p b forward Kleft Kright cLeft cRight leftIndex rightIndex)) :
       ∃ N : ℝ, 2 ≤ N ∧ ∀ τ ≥ N,
