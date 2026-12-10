@@ -1,0 +1,50 @@
+name: Raw disc complete baseline render (ea06)
+on:
+  push:
+    branches: [codex/ea06-disc-render-baseline]
+    paths:
+      - tools/blueprint/disc_raw_full_convergence_ea06_baseline.py
+      - .github/workflows/disc-raw-full-convergence-ea06-baseline.yml
+permissions:
+  contents: read
+jobs:
+  render-baseline:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    steps:
+      - name: Read immutable controller
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: controller
+          persist-credentials: false
+      - name: Read exact current-main baseline
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ddf9be6c554ab60181fd0a97709930fd7aa34159
+          path: baseline
+          persist-credentials: false
+      - name: Render and compare the complete baseline
+        run: >-
+          python3 -B controller/tools/blueprint/disc_raw_full_convergence_ea06_baseline.py
+          --repository "$GITHUB_WORKSPACE/baseline"
+          --controller "$GITHUB_WORKSPACE/controller"
+          --output "$GITHUB_WORKSPACE/baseline-evidence" build
+      - name: Save exact successful baseline files as Git blobs
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: >-
+          python3 -B controller/tools/blueprint/disc_raw_full_convergence_ea06_baseline.py
+          --repository "$GITHUB_WORKSPACE/baseline"
+          --controller "$GITHUB_WORKSPACE/controller"
+          --output "$GITHUB_WORKSPACE/baseline-evidence" export
+      - name: Preserve actual baseline output and diagnostics
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: disc-raw-baseline-${{ github.run_id }}-${{ github.run_attempt }}
+          path: baseline-evidence
+          if-no-files-found: error
+          retention-days: 30
