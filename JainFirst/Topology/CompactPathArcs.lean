@@ -92,7 +92,7 @@ theorem exists_continuous_injective_arc_Icc_of_locallyReal {a b : ℝ} (hab : a 
   apply exists_continuous_injective_arc_Icc hab h hh hne
   intro z _
   obtain ⟨W, hW, hzW, φ, hφ⟩ := hloc z
-  letI : Nonempty W := ⟨⟨z, hzW⟩⟩
+  let : Nonempty W := ⟨⟨z, hzW⟩⟩
   let eW : OpenPartialHomeomorph W X :=
     hW.isOpenEmbedding_subtypeVal.toOpenPartialHomeomorph (Subtype.val : W → X)
   let eφ : OpenPartialHomeomorph W ℝ := hφ.toOpenPartialHomeomorph φ
