@@ -38,7 +38,7 @@ permissions:
 # Independent PRs run independently. A superseded job is not cancelled before
 # it has had a chance to publish useful checkpoint progress.
 concurrency:
-  group: lean-ci-${{ github.ref }}
+  group: lean-ci-${{ github.ref }}${{ github.event_name == 'pull_request' && github.head_ref == 'codex/paper-gap-20261209-440d' && format('-{0}', github.sha) || '' }}
   cancel-in-progress: false
 
 jobs:
