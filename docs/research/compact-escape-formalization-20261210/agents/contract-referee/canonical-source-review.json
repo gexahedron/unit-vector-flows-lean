@@ -1,0 +1,114 @@
+{
+  "verdict": "SOURCE_CONTRACT_APPROVED; fresh elaborated type/origin/axiom and receipt observations still pending",
+  "baseline": "61607d9d81dc6be81a988d753e797a2e6d5eaa59",
+  "source_bindings": {
+    "JainFirst/Analysis/CompactEscape.lean": {
+      "sha256": "5c8201a5b8b3e91e79dd2ebe56ae2f13124998328fd36edbc8a451cf6cea32ae",
+      "bytes": 2696
+    },
+    "JainFirst/Analysis/CompactEscapeAudit.lean": {
+      "sha256": "273d4f66829270cbafbc27fd0d0eb00833634a59627267e040399a9e059c3bb7",
+      "bytes": 10814
+    },
+    "ci/lean/contributions/compact-escape-20261210.json": {
+      "sha256": "000be44cd8526957d2d78747e152f777217194576817d4edc06365cd7b7c65b8",
+      "bytes": 182
+    }
+  },
+  "manifest": {
+    "action": "generic-topology--escape-from-unique-limits",
+    "roots": [
+      "JainFirst.Analysis.CompactEscape"
+    ],
+    "audits": [
+      "JainFirst.Analysis.CompactEscapeAudit"
+    ]
+  },
+  "independent_source_checks": [
+    {
+      "check": "exact_original_primary_contract",
+      "result": "PASS_SOURCE_INSPECTION",
+      "detail": "same c:Ici0→X, exact divergent-time/strict-subsequence exclusion, same original given topology and compact K"
+    },
+    {
+      "check": "exact_actual_bound_corollary",
+      "result": "PASS_SOURCE_INSPECTION",
+      "detail": "same inputs; ∃T:Ici0,∀t≥T,c t∉K; no new uniform hypothesis"
+    },
+    {
+      "check": "direct_exclusion_application",
+      "result": "PASS_SOURCE_INSPECTION",
+      "detail": "actual hNo s hsTop φ hφ x consumes hK.tendsto_subseq result directly; Function.comp_def unfolds composition only"
+    },
+    {
+      "check": "no_extra_class_or_geometric_hypothesis",
+      "result": "PASS_SOURCE_INSPECTION",
+      "detail": "only TopologicalSpace X and FirstCountableTopology X; no T2, continuity or native premise"
+    },
+    {
+      "check": "actual_origin_enumeration",
+      "result": "PASS_SOURCE_INSPECTION",
+      "detail": "fullEnv constants filtered only by getModuleIdxFor? header module name equality; no private/generated/prefix exclusion"
+    },
+    {
+      "check": "independent_full_expected_types",
+      "result": "PASS_SOURCE_INSPECTION",
+      "detail": "both contracts explicitly syntax-quoted and elaborated separately from implementation type; checked closed"
+    },
+    {
+      "check": "public_contract_type_guard",
+      "result": "PASS_SOURCE_INSPECTION",
+      "detail": "actual complete type normalized at single universe u and Meta.isDefEq compared against expected type"
+    },
+    {
+      "check": "two_required_exported_theorem_heads",
+      "result": "PASS_SOURCE_INSPECTION",
+      "detail": "exact required-name array size2, distinct; exact exported inventory equality; own/import/public/private/kind checks"
+    },
+    {
+      "check": "origin_closedness_and_sorry_checks",
+      "result": "PASS_SOURCE_INSPECTION",
+      "detail": "all actual-origin types and available values checked hasMVar/hasFVar/hasLooseBVars/hasSorry"
+    },
+    {
+      "check": "origin_safety",
+      "result": "PASS_SOURCE_INSPECTION",
+      "detail": "reject unsafe/partial and any originating axiom"
+    },
+    {
+      "check": "recursive_axiom_guard",
+      "result": "PASS_SOURCE_INSPECTION",
+      "detail": "collectAxioms on every actual-origin name; every returned axiom must be in propext/Classical.choice/Quot.sound"
+    },
+    {
+      "check": "actual_type_logging",
+      "result": "PASS_SOURCE_INSPECTION",
+      "detail": "full universes/proofs/binder types, deep rendering; rejects ⋯; each public and every origin logged"
+    },
+    {
+      "check": "no_inhouse_audit_helper_import",
+      "result": "PASS_SOURCE_INSPECTION",
+      "detail": "direct public+import-all owner required; other direct Jain imports rejected; implementation source has Mathlib-only imports"
+    },
+    {
+      "check": "audit_meta_scope_separate",
+      "result": "PASS_SOURCE_INSPECTION",
+      "detail": "current-env audit-local declarations logged with no mathematical credit; later audit helpers explicitly excluded from implementation coverage"
+    },
+    {
+      "check": "manifest_scope",
+      "result": "PASS_SOURCE_INSPECTION",
+      "detail": "exact one action, one implementation root, one audit root"
+    }
+  ],
+  "extra_assumptions_found": [],
+  "blocking_audit_weakness_found": [],
+  "actual_runtime_declaration_counts_observed": null,
+  "actual_runtime_recursive_axioms_observed": null,
+  "compiler_or_artifact_acceptance_claimed": false,
+  "native_or_proper_ray_credit_claimed": false,
+  "prior_report_rewritten": false,
+  "edits_outside_owned_report_directory": false,
+  "superseded_implementation_source_reviewed": "9a17dbca6400fffdf6bb689d718d3f75a07dc48bed19b14cde99352a3d042e16",
+  "implementation_change_observed": "only closing composition normalization changed from Function.comp_assoc to Function.comp_def; exact contracts and mathematics unchanged"
+}
