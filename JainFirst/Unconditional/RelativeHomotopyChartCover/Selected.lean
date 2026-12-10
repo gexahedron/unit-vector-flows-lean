@@ -51,17 +51,25 @@ variable {D : Type} [Fintype D]
 local notation "Pt" => (Dart D → UnitSphere)
 local notation "F" => (Dart D → R²)
 local notation "K" => (fun p : ℝ × Λ ↦
-  NativeRelativeContinuation.selectedCompactRelativeData Qf Qr bf br p.1 p.2)
+  NativeRelativeContinuation.selectedCompactRelativeData Qf Qr bf br
+    (Prod.fst p) (Prod.snd p))
 local notation "Lo" => (fun _ : ℝ × Λ ↦ fun _ : ChordInterval ↦ L₀)
 local notation "Hi" => (fun _ : ℝ × Λ ↦ fun _ : ChordInterval ↦ L₁)
 
-variable {ι : Type*} (δ : ℝ) (planes : ι → Bool → ℝ → Submodule ℝ F)
-  (sections : ∀ j, (StripW1p δ (planes j) 4 × (ℝ × Λ)) → StripLp (E := F) 4)
+variable {ι : Type*} (δ : ℝ)
+  (planes : ι → Bool → ℝ → Submodule ℝ (Dart D → R²))
+  (sections : ∀ j, (StripW1p δ (planes j) 4 × (ℝ × Λ)) →
+    StripLp (E := Dart D → R²) 4)
   (readouts : ∀ j, (StripW1p δ (planes j) 4 × (ℝ × Λ)) →
-    C(ChordInterval × ChordInterval, Pt))
+    C(ChordInterval × ChordInterval, Dart D → UnitSphere))
   (domains : ∀ j, Set (StripW1p δ (planes j) 4 × (ℝ × Λ)))
-  (charts : OriginalWeightedCharts K Lo Hi input.val output.val
-    (fun _ : ι ↦ F) δ planes sections readouts domains)
+  (charts : OriginalWeightedCharts
+    (fun p : ℝ × Λ ↦ NativeRelativeContinuation.selectedCompactRelativeData
+      Qf Qr bf br (Prod.fst p) (Prod.snd p))
+    (fun _ : ℝ × Λ ↦ fun _ : ChordInterval ↦ L₀)
+    (fun _ : ℝ × Λ ↦ fun _ : ChordInterval ↦ L₁)
+    input.val output.val (fun _ : ι ↦ (Dart D → R²))
+    δ planes sections readouts domains)
 
 /-- The countable cover uses the exact compact round trip through bf and br,
 including its literal full endpoint paths and one relative Hilbert parameter. -/
@@ -90,14 +98,16 @@ variable {V D : Type} [Fintype V] [Fintype D] [DecidableEq D]
   (Up : Finset D × Bool → SmoothAlmostComplexStructure
     (sphereProductModel (Dart D)) (Dart D → UnitSphere))
   (hUp : ∀ i, (sphereProductForm (Dart D)).Compatible (Up i))
-  {R : ℝ} {hR : 0 < R} (W : NativeCylindricalTestWindow hR)
+  {R : ℝ} {hR : 0 < R} [Fact (R < 1 / 8)]
+  (W : NativeCylindricalTestWindow hR)
   (a : Dart D → Vec3) (s : Finset D) (forward : Bool)
 
 local notation "RD" => RemainingDart edge
 local notation "Pt" => CobordismFixedBoundaryAmbient (RD → UnitSphere)
 local notation "F" => ((ℂ × (R² × R²)) × (RD → R²))
 
-variable {A : StripData (edgeForm RD)} {O C : Set Pt}
+variable {A : StripData (edgeForm (RemainingDart edge))}
+  {O C : Set (CobordismFixedBoundaryAmbient (RemainingDart edge → UnitSphere))}
   (Kfirst Ksecond : AdmissibleContinuationFamily
     (ContinuationData.ofStripData A) A A O C)
   (bfirst bsecond : Λ)
@@ -108,20 +118,31 @@ variable {A : StripData (edgeForm RD)} {O C : Set Pt}
 
 local notation "K" => (fun p : ℝ × (Λ × Λ) ↦
   NativeRelativeContinuationMoving.translatedData
-    Kfirst Ksecond bfirst bsecond p.1 p.2)
+    Kfirst Ksecond bfirst bsecond (Prod.fst p) (Prod.snd p))
 local notation "Lo" => (fun p : ℝ × (Λ × Λ) ↦
-  NativeRelativeContinuationMoving.lowerTrack G edge hRef Up hUp W a forward p.1)
+  NativeRelativeContinuationMoving.lowerTrack G edge hRef Up hUp W a forward (Prod.fst p))
 local notation "Hi" => (fun _ : ℝ × (Λ × Λ) ↦
-  fun _ : ChordInterval ↦ (upperBrane edge hR s).support)
+  fun _ : ChordInterval ↦ BraneData.support (upperBrane edge hR s))
 
-variable {ι : Type*} (δ : ℝ) (planes : ι → Bool → ℝ → Submodule ℝ F)
+variable {ι : Type*} (δ : ℝ)
+  (planes : ι → Bool → ℝ →
+    Submodule ℝ ((ℂ × (R² × R²)) × (RemainingDart edge → R²)))
   (sections : ∀ j, (StripW1p δ (planes j) 4 × (ℝ × (Λ × Λ))) →
-    StripLp (E := F) 4)
+    StripLp (E := ((ℂ × (R² × R²)) × (RemainingDart edge → R²))) 4)
   (readouts : ∀ j, (StripW1p δ (planes j) 4 × (ℝ × (Λ × Λ))) →
-    C(ChordInterval × ChordInterval, Pt))
+    C(ChordInterval × ChordInterval,
+      CobordismFixedBoundaryAmbient (RemainingDart edge → UnitSphere)))
   (domains : ∀ j, Set (StripW1p δ (planes j) 4 × (ℝ × (Λ × Λ))))
-  (charts : OriginalWeightedCharts K Lo Hi input.val output.val
-    (fun _ : ι ↦ F) δ planes sections readouts domains)
+  (charts : OriginalWeightedCharts
+    (fun p : ℝ × (Λ × Λ) ↦ NativeRelativeContinuationMoving.translatedData
+      Kfirst Ksecond bfirst bsecond (Prod.fst p) (Prod.snd p))
+    (fun p : ℝ × (Λ × Λ) ↦ NativeRelativeContinuationMoving.lowerTrack
+      G edge hRef Up hUp W a forward (Prod.fst p))
+    (fun _ : ℝ × (Λ × Λ) ↦ fun _ : ChordInterval ↦
+      BraneData.support (upperBrane edge hR s))
+    input.val output.val
+    (fun _ : ι ↦ ((ℂ × (R² × R²)) × (RemainingDart edge → R²)))
+    δ planes sections readouts domains)
 
 /-- The actual moving round trip retains its two selected members,
 two relative directions, neck-dependent lower track and unchanged upper

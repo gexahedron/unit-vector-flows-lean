@@ -55,28 +55,39 @@ variable {V D : Type} [Fintype V] [Fintype D] [DecidableEq D]
 local notation "Pt" => (Dart D → UnitSphere)
 local notation "Fibre₀" => (Dart D → R²)
 local notation "Chords" s:max =>
-  HamiltonianChord (P.data s) G.vertexConstraint (edgeStage s)
+  HamiltonianChord (OrdinaryStageFamily.data P s) (Graph.vertexConstraint G) (edgeStage s)
 local notation "Tag" => (Σ s : Finset D, Chords s × Chords s)
 local notation "Fam" => (fun k : Tag ↦ fun p : ℝ × Λ ↦
   NativeRelativeContinuation.selectedCompactRelativeData
-    (Qf k.1) (Qr k.1) (bf k.1) (br k.1) p.1 p.2)
+    (Qf (Sigma.fst k)) (Qr (Sigma.fst k)) (bf (Sigma.fst k)) (br (Sigma.fst k))
+    (Prod.fst p) (Prod.snd p))
 local notation "Lo" => (fun _ : Tag ↦ fun _ : ℝ × Λ ↦
-  fun _ : ChordInterval ↦ G.vertexConstraint)
+  fun _ : ChordInterval ↦ Graph.vertexConstraint G)
 local notation "Hi" => (fun k : Tag ↦ fun _ : ℝ × Λ ↦
-  fun _ : ChordInterval ↦ edgeStage k.1)
-local notation "Inputs" => (fun k : Tag ↦ k.2.1.val)
-local notation "Outputs" => (fun k : Tag ↦ k.2.2.val)
+  fun _ : ChordInterval ↦ edgeStage (Sigma.fst k))
+local notation "Inputs" => (fun k : Tag ↦ Subtype.val (Prod.fst (Sigma.snd k)))
+local notation "Outputs" => (fun k : Tag ↦ Subtype.val (Prod.snd (Sigma.snd k)))
 
-variable (ChartIndex : Tag → Type*) (δ : ℝ)
-  (planes : ∀ k, ChartIndex k → Bool → ℝ → Submodule ℝ Fibre₀)
+variable
+  (ChartIndex : (Σ s : Finset D,
+    HamiltonianChord (P.data s) G.vertexConstraint (edgeStage s) ×
+    HamiltonianChord (P.data s) G.vertexConstraint (edgeStage s)) → Type*) (δ : ℝ)
+  (planes : ∀ k, ChartIndex k → Bool → ℝ → Submodule ℝ (Dart D → R²))
   (sections : ∀ k j,
-    StripW1p δ (planes k j) 4 × (ℝ × Λ) → StripLp (E := Fibre₀) 4)
+    StripW1p δ (planes k j) 4 × (ℝ × Λ) → StripLp (E := Dart D → R²) 4)
   (readouts : ∀ k j,
-    StripW1p δ (planes k j) 4 × (ℝ × Λ) → C(ChordInterval × ChordInterval, Pt))
+    StripW1p δ (planes k j) 4 × (ℝ × Λ) →
+      C(ChordInterval × ChordInterval, Dart D → UnitSphere))
   (domains : ∀ k j, Set (StripW1p δ (planes k j) 4 × (ℝ × Λ)))
   (charts : ∀ k, OriginalWeightedCharts
-    (Fam k) (Lo k) (Hi k) (Inputs k) (Outputs k)
-    (fun _ : ChartIndex k ↦ Fibre₀) δ (planes k) (sections k) (readouts k) (domains k))
+    (fun p : ℝ × Λ ↦ NativeRelativeContinuation.selectedCompactRelativeData
+      (Qf (Sigma.fst k)) (Qr (Sigma.fst k)) (bf (Sigma.fst k)) (br (Sigma.fst k))
+      (Prod.fst p) (Prod.snd p))
+    (fun _ : ℝ × Λ ↦ fun _ : ChordInterval ↦ G.vertexConstraint)
+    (fun _ : ℝ × Λ ↦ fun _ : ChordInterval ↦ edgeStage (Sigma.fst k))
+    (Subtype.val (Prod.fst (Sigma.snd k))) (Subtype.val (Prod.snd (Sigma.snd k)))
+    (fun _ : ChartIndex k ↦ (Dart D → R²))
+    δ (planes k) (sections k) (readouts k) (domains k))
 
 /-- All full original ordinary endpoint pairs, at every stage, share one
 countable chart collection for the actual selected compact round trips. -/
@@ -143,39 +154,82 @@ variable {Q : EndFamily (Native.Slice.Block.productStructure_compatible (Dart D)
 
 local notation "WB" => NativeCylindricalAdmissible.bufferedWindow W
 local notation "Stage" => {s : Finset D // edge ∉ s}
-local notation "Datum" s:max => retainedData hQ W pstar s.val (bstar s.val)
+local notation "Datum" s:max =>
+  retainedData hQ W pstar (Subtype.val s) (bstar (Subtype.val s))
 local notation "Ends" s:max d:max => HamiltonianChord (Datum s)
   (NativeCylindricalSelectedComparison.movingLowerTrack
-    G edge hRef Up hUp WB a d chordStart) (upperBrane edge hR s.val).support
+    G edge hRef Up hUp WB a d chordStart)
+  (BraneData.support (upperBrane edge hR (Subtype.val s)))
 local notation "Tag" => (Σ s : Stage, Σ d : Bool, Ends s d × Ends s d)
 
 variable
-  (K : ∀ s : Stage, ∀ d : Bool,
-    Family G φ edge hRef Up hUp hR WB s.val a (Datum s) d)
-  (β : Stage → Bool → Λ)
+  (K : ∀ s : {s : Finset D // edge ∉ s}, ∀ d : Bool,
+    Family G φ edge (Native.Slice.Block.productStructure_compatible (Dart D))
+      (manuscriptUpper hR edge) (manuscriptUpper_compatible hR edge) hR
+      (NativeCylindricalAdmissible.bufferedWindow W) (Subtype.val s) a
+      (retainedData hQ W pstar (Subtype.val s) (bstar (Subtype.val s))) d)
+  (β : {s : Finset D // edge ∉ s} → Bool → Λ)
 
 local notation "Fam" => (fun k : Tag ↦ fun p : ℝ × (Λ × Λ) ↦
   NativeRelativeContinuationMoving.translatedData
-    (K k.1 k.2.1).family (K k.1 (!k.2.1)).family
-    (β k.1 k.2.1) (β k.1 (!k.2.1)) p.1 p.2)
+    (Family.family (K (Sigma.fst k) (Sigma.fst (Sigma.snd k))))
+    (Family.family (K (Sigma.fst k) (Bool.not (Sigma.fst (Sigma.snd k)))))
+    (β (Sigma.fst k) (Sigma.fst (Sigma.snd k)))
+    (β (Sigma.fst k) (Bool.not (Sigma.fst (Sigma.snd k))))
+    (Prod.fst p) (Prod.snd p))
 local notation "Lo" => (fun k : Tag ↦ fun p : ℝ × (Λ × Λ) ↦
-  NativeRelativeContinuationMoving.lowerTrack G edge hRef Up hUp WB a k.2.1 p.1)
+  NativeRelativeContinuationMoving.lowerTrack G edge hRef Up hUp WB a
+    (Sigma.fst (Sigma.snd k)) (Prod.fst p))
 local notation "Hi" => (fun k : Tag ↦ fun _ : ℝ × (Λ × Λ) ↦
-  fun _ : ChordInterval ↦ (upperBrane edge hR k.1.val).support)
-local notation "Inputs" => (fun k : Tag ↦ k.2.2.1.val)
-local notation "Outputs" => (fun k : Tag ↦ k.2.2.2.val)
+  fun _ : ChordInterval ↦
+    BraneData.support (upperBrane edge hR (Subtype.val (Sigma.fst k))))
+local notation "Inputs" => (fun k : Tag ↦
+  Subtype.val (Prod.fst (Sigma.snd (Sigma.snd k))))
+local notation "Outputs" => (fun k : Tag ↦
+  Subtype.val (Prod.snd (Sigma.snd (Sigma.snd k))))
 
-variable (ChartIndex : Tag → Type*) (δ : ℝ)
-  (planes : ∀ k, ChartIndex k → Bool → ℝ → Submodule ℝ Fibre₀)
+variable
+  (ChartIndex : (Σ s : {s : Finset D // edge ∉ s}, Σ d : Bool,
+    HamiltonianChord (retainedData hQ W pstar (Subtype.val s) (bstar (Subtype.val s)))
+      (NativeCylindricalSelectedComparison.movingLowerTrack G edge
+        (Native.Slice.Block.productStructure_compatible (Dart D))
+        (manuscriptUpper hR edge) (manuscriptUpper_compatible hR edge)
+        (NativeCylindricalAdmissible.bufferedWindow W) a d chordStart)
+      (BraneData.support (upperBrane edge hR (Subtype.val s))) ×
+    HamiltonianChord (retainedData hQ W pstar (Subtype.val s) (bstar (Subtype.val s)))
+      (NativeCylindricalSelectedComparison.movingLowerTrack G edge
+        (Native.Slice.Block.productStructure_compatible (Dart D))
+        (manuscriptUpper hR edge) (manuscriptUpper_compatible hR edge)
+        (NativeCylindricalAdmissible.bufferedWindow W) a d chordStart)
+      (BraneData.support (upperBrane edge hR (Subtype.val s)))) → Type*) (δ : ℝ)
+  (planes : ∀ k, ChartIndex k → Bool → ℝ →
+    Submodule ℝ ((ℂ × (R² × R²)) × (RemainingDart edge → R²)))
   (sections : ∀ k j,
-    StripW1p δ (planes k j) 4 × (ℝ × (Λ × Λ)) → StripLp (E := Fibre₀) 4)
+    StripW1p δ (planes k j) 4 × (ℝ × (Λ × Λ)) →
+      StripLp (E := ((ℂ × (R² × R²)) × (RemainingDart edge → R²))) 4)
   (readouts : ∀ k j,
     StripW1p δ (planes k j) 4 × (ℝ × (Λ × Λ)) →
-      C(ChordInterval × ChordInterval, Pt))
+      C(ChordInterval × ChordInterval,
+        CobordismFixedBoundaryAmbient (RemainingDart edge → UnitSphere)))
   (domains : ∀ k j, Set (StripW1p δ (planes k j) 4 × (ℝ × (Λ × Λ))))
   (charts : ∀ k, OriginalWeightedCharts
-    (Fam k) (Lo k) (Hi k) (Inputs k) (Outputs k)
-    (fun _ : ChartIndex k ↦ Fibre₀) δ (planes k) (sections k) (readouts k) (domains k))
+    (fun p : ℝ × (Λ × Λ) ↦ NativeRelativeContinuationMoving.translatedData
+      (Family.family (K (Sigma.fst k) (Sigma.fst (Sigma.snd k))))
+      (Family.family (K (Sigma.fst k) (Bool.not (Sigma.fst (Sigma.snd k)))))
+      (β (Sigma.fst k) (Sigma.fst (Sigma.snd k)))
+      (β (Sigma.fst k) (Bool.not (Sigma.fst (Sigma.snd k))))
+      (Prod.fst p) (Prod.snd p))
+    (fun p : ℝ × (Λ × Λ) ↦ NativeRelativeContinuationMoving.lowerTrack G edge
+      (Native.Slice.Block.productStructure_compatible (Dart D))
+      (manuscriptUpper hR edge) (manuscriptUpper_compatible hR edge)
+      (NativeCylindricalAdmissible.bufferedWindow W) a
+      (Sigma.fst (Sigma.snd k)) (Prod.fst p))
+    (fun _ : ℝ × (Λ × Λ) ↦ fun _ : ChordInterval ↦
+      BraneData.support (upperBrane edge hR (Subtype.val (Sigma.fst k))))
+    (Subtype.val (Prod.fst (Sigma.snd (Sigma.snd k))))
+    (Subtype.val (Prod.snd (Sigma.snd (Sigma.snd k))))
+    (fun _ : ChartIndex k ↦ ((ℂ × (R² × R²)) × (RemainingDart edge → R²)))
+    δ (planes k) (sections k) (readouts k) (domains k))
 
 /-- One countable collection covers both directions at every retained
 proper stage and every ordered pair of full starting-graph chords, using

@@ -1,0 +1,77 @@
+name: Reconcile reviewed continuation value uniqueness metadata on 6065 (573d)
+
+on:
+  push:
+    branches: [astra-573d-paper-gap]
+    paths:
+      - 'docs/validation/continuation-breaking-value-uniqueness-573d/publication-reconcile-6065/manifest.json'
+
+permissions: {}
+
+concurrency:
+  group: continuation-value-metadata-reconcile6065-573d
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.repository == 'gexahedron/unit-vector-flows-lean' && github.ref == 'refs/heads/astra-573d-paper-gap'
+    permissions:
+      contents: write
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      # Replace both pins only after the exact helper and final payload review.
+      TRANSPORT_HELPER_SHA256: 118242ff4a4b99c5fff46cf256641692f9ef795b140a9694ab22755affccf8e9
+      TRANSPORT_MANIFEST_SHA256: 76f57f186fee3f31dca73fe57055e7e5df1412c2e390aafc79f69c8d890213c4
+    steps:
+      - name: Check out the exact isolated activation commit
+        uses: actions/checkout@v4
+        with:
+          repository: gexahedron/unit-vector-flows-lean
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: true
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/workflows/continuation-value-metadata-reconcile6065-573d.yml
+            /.github/workflows/continuation-breaking-value-uniqueness-check-573d.yml
+            /.github/workflows/lean-ci.yml
+            /JainFirst/Unconditional/ContinuationBreakingValueUniqueness/
+            /ci/lean/contributions/continuation-breaking-value-uniqueness-573d.json
+            /docs/validation/continuation-breaking-value-uniqueness-573d/
+            /blueprint/atomic/catalogue.json
+            /blueprint/coordination.md
+            /blueprint/dependency_graph.svg
+            /blueprint/evidence/complete-source-audit.json
+            /blueprint/index.html
+            /blueprint/milestones.json
+            /blueprint/build.py
+            /blueprint/template.html
+            /blueprint/archive_template.html
+            /blueprint/frozen.json
+            /blueprint/frozen_layout.json
+            /blueprint/frozen.lock.json
+            /blueprint/layout_areas.json
+            /blueprint/organized_layout.py
+            /blueprint/archived.html
+            /blueprint/archived.json
+            /blueprint/bundled.html
+            /blueprint/math-references.json
+            /lake-manifest.json
+            /lakefile.toml
+            /lean-toolchain
+            /tools/lean/ci.py
+            /tools/lean/local_ci.py
+            /tools/lean/lean_gate.py
+            /tools/lean/continuation_breaking_value_uniqueness_evidence_573d.py
+            /tools/lean/continuation_value_metadata_reconcile6065_573d.py
+      - name: Verify and transport exactly the six reviewed files
+        run: python3 tools/lean/continuation_value_metadata_reconcile6065_573d.py
+      - name: Preserve the exact publication receipt
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: continuation-value-metadata-reconciliation6065-573d-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/continuation-value-reconciliation6065-573d.json
+          if-no-files-found: warn
+          retention-days: 30

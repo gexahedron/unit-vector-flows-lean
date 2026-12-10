@@ -1,0 +1,56 @@
+{
+  "schema": "continuation-local-fullness-memory-retry-source-review/v1",
+  "reviewer": "independent subagent /root/claims_audit",
+  "reviewer_role": "Read-only independent source/scope/original-contract reviewer; did not author the controller change",
+  "review_status": "PASS for exact four literal resource changes",
+  "acceptance": "SOURCE REVIEW ONLY; no new run, complete actual-expression/axiom, artifact or final integration acceptance",
+  "failed_producer": {
+    "run_id": 48448614535,
+    "attempt": 1,
+    "controller_commit": "1634eec59bd51fc73bf5df59b57d87b176edb4a1",
+    "artifact_id": 16355773971,
+    "owned_implementation_roots_passed": 7,
+    "direct_ivt_passed": true,
+    "audit_status": "failed",
+    "audit_exit_code": 250,
+    "audit_log_bytes": 196,
+    "audit_log_sha256": "48bc2200174632932b9ea98fd0a0c30e6dc353ce535531045f1c7efc7b79940a",
+    "audit_structured_records": 0,
+    "cause": "lean::memory_exception: excessive memory consumption detected at interpreter"
+  },
+  "proof_source_commit": "8aae6fe5829cafb925b5882268572ce5dbfa2054",
+  "audit_source_sha256": "a1787ddd16fe995083e83762814030a0dfece8e6c060cb8538bd0882a4cfb84f",
+  "controller_path": "tools/lean/continuation_local_fullness_hosted_4f58.py",
+  "old_controller_sha256": "f969533d07b2f01410df5e0465b8e0527951208c9ab7efa33995af439bfeca3b",
+  "new_controller_sha256": "410504006bfdbf20cc59f1ad6a297f08404bb9883defee403328a997be1e630c",
+  "old_memory_mib": 6000,
+  "new_memory_mib": 12000,
+  "exact_byte_transformation": "new == old.replace(b'6000', b'12000'); old.count(b'6000') == 4",
+  "changed_occurrences": [
+    "Recorded memory_mib provenance",
+    "Required -M12000 compiler receipt flag",
+    "JAIN_LEAN_MEMORY_MIB environment budget",
+    "The --memory-mib argument to the unchanged common _strict command"
+  ],
+  "unchanged_control_sha256": {
+    ".github/workflows/continuation-local-fullness-check-4f58.yml": "32568c3a0848f518f9edd79cc2a32baec59ae9d5c976ba63ff8a741b919b0b5e",
+    "tools/lean/continuation_local_fullness_cache_4f58.py": "223c873c82978c5f4877b138aefe671a65dc428a51ee3c4448275fd7d87ad416"
+  },
+  "checks": [
+    "Compared the candidate with the exact archived original controller and independently recomputed both SHA256 digests.",
+    "Compiled the exact candidate Python source without executing it; syntax passed.",
+    "Verified the reference workflow and cache helper retain their reviewed digests.",
+    "All fifteen proof/configuration/common-tool pins, exact eight owned roots and single fresh IVT, native 3029-module scope and no-build hydration remain byte-identical.",
+    "Common ci.py and lean_gate.py, compiler identity, strict warnings, single-job gate, complete six-facet output checks, before/after source/runtime boundaries, raw logs and failure handling are unchanged.",
+    "Audit's complete 34 public types, 16 bodies, seven actual-origin inventories, omission rejection, 10-million printing budget and recursive standard-axiom checks are unchanged.",
+    "Runner resource evidence recorded 16367500 KiB total and 15306184 KiB available RAM before verification, with existing approximately 3 GiB swap and controller provision of another 4 GiB.",
+    "Independently read preserved raw strict records: all seven implementations and the IVT passed with stable exact source hashes, six facets each and empty compiler logs; only Audit failed, with no emitted structured record."
+  ],
+  "blocking_defects_identified": [],
+  "remaining_gates": [
+    "Successful new strict common run at the reviewed cap",
+    "Complete actual-expression and recursive-axiom review from that successful run",
+    "Independent artifact/provenance validation and original-contract/final integration acceptance"
+  ],
+  "blueprint_status": "Leave the original action Open until complete accepted evidence; successful original-contract acceptance can promote it only to Conditional with all five original needs unchanged."
+}
