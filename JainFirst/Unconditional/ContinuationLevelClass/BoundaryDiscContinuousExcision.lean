@@ -49,12 +49,12 @@ variable {E H M F H' N : Type}
   [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [TopologicalSpace H] {IM : ModelWithCorners ℝ E H} [IM.Boundaryless]
   [MetricSpace M] [ChartedSpace H M] [IsManifold IM ∞ M]
-  [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
+  [NormedAddCommGroup F] [NormedSpace ℝ F]
   [TopologicalSpace H'] {IN : ModelWithCorners ℝ F H'} [IN.Boundaryless]
-  [TopologicalSpace N] [ChartedSpace H' N] [IsManifold IN ∞ N]
+  [TopologicalSpace N] [ChartedSpace H' N]
   {L₀ L₁ : Set M}
 
-omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] [IsManifold IN ∞ N] in
+omit [FiniteDimensional ℝ E] in
 /-- Construct the protected seam on arbitrary continuous labelled squares.
 In particular, no equation is imposed on a square obtained by earlier surgery. -/
 theorem signed_square_lower_rect_seam_controlled

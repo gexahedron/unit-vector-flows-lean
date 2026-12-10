@@ -40,9 +40,9 @@ variable {E H M F H' B W ι : Type}
   [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   [MetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-  [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
+  [NormedAddCommGroup F] [NormedSpace ℝ F]
   [TopologicalSpace H'] {I' : ModelWithCorners ℝ F H'} [I'.Boundaryless]
-  [TopologicalSpace B] [ChartedSpace H' B] [IsManifold I' ∞ B]
+  [TopologicalSpace B] [ChartedSpace H' B]
   [NormedAddCommGroup W] [NormedSpace ℝ W]
   {form : SmoothTwoForm I M} {D : ContinuationData form}
   {lo hi : Set M} {input output : C(CI,M)}

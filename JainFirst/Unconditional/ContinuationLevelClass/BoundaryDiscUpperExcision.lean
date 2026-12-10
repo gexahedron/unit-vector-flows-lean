@@ -34,9 +34,9 @@ variable {E H M F H' N : Type}
   [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [TopologicalSpace H] {IM : ModelWithCorners ℝ E H} [IM.Boundaryless]
   [MetricSpace M] [ChartedSpace H M] [IsManifold IM ∞ M]
-  [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
+  [NormedAddCommGroup F] [NormedSpace ℝ F]
   [TopologicalSpace H'] {IN : ModelWithCorners ℝ F H'} [IN.Boundaryless]
-  [TopologicalSpace N] [ChartedSpace H' N] [IsManifold IN ∞ N]
+  [TopologicalSpace N] [ChartedSpace H' N]
   {L₀ L₁ : Set M}
 
 /-- The exact upper disc class is removed with positive complex orientation.
