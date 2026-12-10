@@ -1,0 +1,13 @@
+# Disabled evidence preparation for proof 76346cdf and producer cb18358d
+
+The frozen proof is `76346cdf54ba0aabcb6d44825fd600c2ab84a3be`. Its sole-child validation recipe is `cb18358d3f78ed2cba31d4d5fd7fcca33b2d49bb`; the actual single producer is [run 48659997632, attempt 1](https://github.com/gexahedron/unit-vector-flows-lean/actions/runs/48659997632), job `149558040694`. The run is still in progress when this checkpoint is written.
+
+The request stays disabled. It binds the actual known source, recipe and provider identifiers, all 50 source guards, the unchanged 43-root/six-audit scope, and the expanded 70-check/67-head inventory. Successful artifact, checkpoint, runtime-tag and producer-path identities remain null. It must not be enabled from a successful setup step or from an earlier producer.
+
+Use the independently reviewed receiver from `167cfb150c7b2ee850d2767a4b2e33024b0be360` (also retained byte for byte at `e3c0ede29926536f6877f9772e105eac30f3607d`): blob `296a88514e75f6fb9f6e761670251d20deaf5326`, SHA256 `b63157098aa3380827d7c03102174cc6edbe7f90a3fe888c1166a2507ec23d44`. The earlier 69-check receiver does not accept this scope. The retained inventory is blob `9c7d399e9be52d2474ff08e1ec016197f7dee0f3`, SHA256 `4cfcfe8c1c25377a83cb562b06fc1bb400ed5ae5bbee568077b6261491d83f13`.
+
+The exact source-review bundle is `be1d460c9faf0af9841078ff7bb3da7003edc6c5`: 119 original document blobs totaling 1,122,713 bytes. It preserves the 54 earlier review files and appends current-main, same-packet, combined-source, control, preflight, failure, mechanism and localization records. Complete source/mathematical review is accepted at `4c90f63ea4032d2c389ca22725959eaff889743a`. Historical failed builds and time-limited local probes remain negative/context evidence; they are not accepted compiler outputs.
+
+At the current positive-neck interface, the proof constructs one retained coefficient packet from the existing joint witnesses and proves the actual fixed-Hilbert state/real-neck derivative Fredholm for that packet's own sectionMap, then uses its own positive-neck surjectivity consumer. The original completion, weights, endpoint data, boundary tracks and nine native clauses remain retained. Full native atlas construction and other actions remain outside this claim.
+
+Before activation, bind the completed exact producer and its complete authenticated checkpoint, then independently review the full 43 fresh receipts, all 70 required type/axiom records, all originating private/generated declarations, and the three selected-definition bodies. Preserve exact source/body bytes and the reviewed limits. This checkpoint runs no receiver, publishes no acceptance and changes no active blueprint or PR head.
