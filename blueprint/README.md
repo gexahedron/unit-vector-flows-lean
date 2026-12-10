@@ -2,10 +2,10 @@
 
 [Open the current blueprint](index.html) · [Paper](../paper/v2_simplified_main/s2_flows_bridgeless_graphs.pdf).
 
-The current active blueprint has **688 actions and 1695 arrows: 604 Formalized,
-80 Open and 4 Conditional**. The [nine-obligation continuation reduction](evidence/proof-reduction-920f/README.md)
-removes **2 Open and 7 Conditional actions**, taking its inspected integration
-baseline from **93 to 84 unfinished actions**. It derives the physical continuation
+The current active blueprint has **688 actions and 1697 arrows: 605 Formalized,
+79 Open and 4 Conditional**. The [nine-obligation continuation reduction](evidence/proof-reduction-920f/README.md)
+removes **2 Open and 7 Conditional actions**, taking the fresh main integration
+baseline from **92 to 83 unfinished actions**. It derives the physical continuation
 equation from the same completed zero, proves homotopy-weight constancy by two
 explicit labelled homotopies, and applies seven accepted same-data theorems directly.
 Every surviving mathematical contract and prerequisite closure is preserved;

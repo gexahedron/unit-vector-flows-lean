@@ -1528,7 +1528,6 @@
           "continuation-homotopies--composition-collar",
           "continuation-homotopies--end-breaking-collar",
           "continuation-homotopies--end-breaking-slice-closeness",
-          "continuation-homotopies--identity-face-count",
           "continuation-homotopies--parameter-weight-constancy",
           "cylindrical-comparison--comparison-chain-maps",
           "cylindrical-comparison--identify-triangular-complex",
@@ -1538,7 +1537,7 @@
         "outputCarrier": "O_K: the original full native output chord carrier at s -> -infinity",
         "zeroDimensionalCarrier": "Z_K(x,y): the ENTIRE original native index-zero fibre for x in I_K and y in O_K",
         "matrix": "M_K(y,x) = sum (u in Z_K(x,y)), originalWeight_K(u)",
-        "construction": "Use Fintype.ofFinite on the already finite entire carriers. Set Phi_K : (I_K -> field) ->_linear[field] (O_K -> field) := M_K.mulVecLin. Output rows and input columns may have different carrier types. The map is defined once for each original selected K and supplied unchanged to all nine consumers. Preserve the original full paths, endpoint labels, parameter, character and installed compact/moving native weights.",
+        "construction": "Use Fintype.ofFinite on the already finite entire carriers. Set Phi_K : (I_K -> field) ->_linear[field] (O_K -> field) := M_K.mulVecLin. Output rows and input columns may have different carrier types. The map is defined once for each original selected K and supplied unchanged to all eight consumers. Preserve the original full paths, endpoint labels, parameter, character and installed compact/moving native weights.",
         "pinnedDefinition": "Mathlib/LinearAlgebra/Matrix/ToLin.lean: Matrix.mulVecLin",
         "mathlibRevision": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
         "matrixConventionTemplate": "JainFirst/Pairwise/FiniteStageCountEndpoint.lean: StageCounts.matrixOver/differentialOver",
@@ -1713,6 +1712,25 @@
       },
       "newLeanAcceptance": false,
       "newObligations": 0
+    },
+    "freshMainReconciliation920f": {
+      "reviewedCheckpoint": "0728b3f004e803e652ab53c2cfdbc38f043357b3",
+      "freshMain": "26720ddbff1c713fca17d8acbcf3a3062cc92008",
+      "before": {
+        "nodes": 697,
+        "proved": 605,
+        "open": 81,
+        "conditional": 11
+      },
+      "after": {
+        "nodes": 688,
+        "proved": 605,
+        "open": 79,
+        "conditional": 4
+      },
+      "peerPromotionCreditedTo": "PR #278",
+      "newLeanAcceptance": false,
+      "report": "blueprint/evidence/proof-reduction-920f/reconciliation.json"
     }
   },
   "nodes": [
@@ -13962,7 +13980,7 @@
       "assumptions": "Finite graph G with incidence enumeration φ, the fixed edge and the trace radius ϱ ∈ (0, 1/8); every proper stage s (edge ∉ s, the base stage ∅ included — one statement covers all of them, the published objects being the same retainedData hQ W p s b at every such stage, so there is no separate base-stage child); the retained cylindrical witnesses of cylindrical-test-curves--all-strip-regularity (height a, end paths Q(p*), families F(p*, s), member selections) and the selected member A = A*_s = F(p*, s)(b*_s) with its complete chord carriers over both test curves; the two selected moving comparison members K₁ and K₂ at A of continuation-regularity (members of the two opposite comparison families of cylindrical-test-curves--selected-comparison-endpoints, occupying the left and right windows of the round trip); the relative homotopy family H_{τ,c} of continuation-analysis--parameter-data (τ ≥ 0 the neck, c the relative parameter; H_{0,c} = ofStripData A for every c, and for τ ≥ 1 the two windows carry K₁ and K₂ at their selected parameters shifted by relativeScale(τ)·c), with its round-trip lower track and the fixed upper brane; the retained continuation weight δ of continuation-analysis--common-weight. The one relative parameter c* of continuation-analysis--parameter-regularity is used throughout, H_τ = H_{τ,c*}; the round trip is the one based at the test curve whose complex is the triangular complex (the homotopy of continuation-homotopies). An end-breaking configuration e = (v, w, τ₀) consists of τ₀ ∈ (0, ∞), a native solution w of H_{τ₀} of fixed-τ index −1 at the weight δ — isolated in the parametric moduli, its state-plus-τ derivative being onto (continuation-analysis--parameter-regularity) and of index zero, hence invertible — and a nonstationary autonomous strip v of A of index one (one fixed representative of its translation class), attached at the output end or at the input end of w along their common complete chord of A; one statement covers both ends. The set of end-breaking configurations is finite (continuation-homotopies--homotopy-count-finiteness and the finite index-one translation quotients of A, end-blocks). The unknowns are the state and the homotopy parameter τ near τ₀ (τ is not fixed by the configuration); the translation of v is the neck R, normalized by one physical phase of v (a one-phase slice); w carries no phase. C is the coherent end-breaking correction family of continuation-homotopies--end-breaking-coherent-corrections (one choice, made once, of common constants, a threshold N and, for every configuration e and every R ≥ N, the inverse and the zero (x_{e,R}, σ_{e,R})); τ_{e,R} = τ₀ + σ_{e,R} and g_{e,R} is the restored map of x_{e,R}. Nothing is reselected: no endpoint, chord path, member, comparison family, relative parameter, weight or coefficient. "
     },
     {
-      "status": "open",
+      "status": "proved",
       "legacyId": "continuation-homotopies",
       "group": "Replacing one edge",
       "paper": "s31",
@@ -13971,17 +13989,32 @@
       "title": "Identify the identity face of the homotopy family",
       "statement": "For every ordered pair (x, y) of complete chords of A, the native solutions of H_0 = ofStripData A from x to y of fixed-τ index zero at the weight δ are none if x ≠ y, and exactly the stationary strip at x, whose native continuation weight is one, if x = y.",
       "needs": [
-        "continuation-analysis--endpoint-compactness",
-        "continuation-maps--index-zero-single-level",
-        "continuation-maps--unbroken-limit-convergence",
-        "transverse-test-image--continuation-weight"
+        "cylindrical-test-curves--all-strip-regularity",
+        "cylindrical-test-curves--selected-comparison-endpoints",
+        "continuation-analysis--parameter-data",
+        "continuation-analysis--common-weight",
+        "capped-weights--continuation-moving-track-labels",
+        "cylindrical-comparison--autonomous-continuation-weights"
       ],
       "files": [
         "JainFirst/Floer/ContinuationCore.lean",
         "JainFirst/Pairwise/NativeRelativeContinuationMovingRelative.lean",
-        "JainFirst/Pairwise/HamiltonianImageContinuationWeights.lean"
+        "JainFirst/Pairwise/HamiltonianImageContinuationWeights.lean",
+        "JainFirst/Unconditional/ContinuationIdentityFace/Index.lean",
+        "JainFirst/Unconditional/ContinuationIdentityFace/Stationary.lean",
+        "JainFirst/Unconditional/ContinuationIdentityFace/Weights.lean",
+        "JainFirst/Unconditional/ContinuationIdentityFace/Count.lean",
+        "JainFirst/Unconditional/ContinuationIdentityFace/Selected.lean",
+        "JainFirst/Unconditional/ContinuationIdentityFace/FrameGauge.lean",
+        "JainFirst/Unconditional/ContinuationIdentityFace/ExactConjugacy.lean",
+        "JainFirst/Unconditional/ContinuationIdentityFace/PrescribedNormalizer.lean",
+        "JainFirst/Unconditional/ContinuationIdentityFace/SameCompactTube.lean",
+        "JainFirst/Unconditional/ContinuationIdentityFace/RetainedComparison.lean",
+        "JainFirst/Unconditional/ContinuationIdentityFace/NativeWeight.lean",
+        "JainFirst/Unconditional/ContinuationIdentityFace/NativeCount.lean",
+        "JainFirst/Unconditional/ContinuationIdentityFace/Audit.lean"
       ],
-      "evidence": "Open. Formed with ContinuationStrip (JainFirst/Floer/ContinuationCore.lean) of ofStripData A (translatedData_zero, JainFirst/Pairwise/NativeRelativeContinuationMovingRelative.lean) and the native continuation weight of continuation-maps (compact model: stageContinuationWeight, JainFirst/Pairwise/HamiltonianImageContinuationWeights.lean). Available: regularity of stationary cylindrical strips (cylindrical-test-curves--stationary-regularity). Missing: the index computation in the continuation chart and the weight of a stationary strip. The reconciled direct deduction preserves every current same-data prerequisite and every surviving contract, including PR233's checked-application interfaces. See evidence/proof-reduction-abd9/reconciled-summary.md.",
+      "evidence": "Formalized with the original statement and assumptions. In NativeCount.lean, selectedNativeIdentity_index_zero_iff_stationary, selectedNativeIdentity_fibre_subsingleton, selectedNativeIdentity_fibre_isEmpty_of_ne and selectedNativeIdentity_existsUnique_with_weight use the literal existing select_retainedStageSection at the original common weight for every complete chord pair, every proper stage including the empty stage, both retained profiles/comparison members and every relative parameter. RetainedComparison derives the Fredholm property and index of the originally supplied packet stateDerivative from its actual physical readout and ordinary certificate. The bounded full first-jet frame gauge, prescribed normalizer and same-compact-tube derivative comparison add no target index/Fredholm premise or replacement selector. Ordinary all-strip regularity excludes nonstationary index zero; retained stationary strips have index zero, and NativeWeight evaluates the original installed coefficient on their zero class to one. The chosen proof uses the six displayed Formalized inputs and does not need construction of a finite continuation operator or general parameter-Fredholm realization. Exact merged source d986ec3fb394e3b036dbe4626cebcf8cc6808ec0 passed run 48574458136, attempt 1, round 3: all 12 implementation roots and all 13 fresh strict roots including Audit; 473 actual-origin declarations (331 private, 142 exported), 70 full public types and six expanded bodies, with only propext, Classical.choice, Quot.sound. Original-contract and complete evidence reviews are in docs/validation/identity-face-count-969b/merge-validation-20261210/acceptance.json. The current-main source/configuration equivalence and target-only metadata migration are recorded in docs/validation/identity-face-count-969b/blueprint-promotion-c20/accepted-migration.json.",
       "assumptions": "Finite graph G with incidence enumeration φ, the fixed edge and the trace radius ϱ ∈ (0, 1/8); every proper stage s (edge ∉ s, the base stage ∅ included — one statement covers all of them, the published objects being the same retainedData hQ W p s b at every such stage, so there is no separate base-stage child); the retained cylindrical witnesses of cylindrical-test-curves--all-strip-regularity (height a, end paths Q(p*), families F(p*, s), member selections) and the selected member A = A*_s = F(p*, s)(b*_s) with its complete chord carriers over both test curves; the two selected moving comparison members K₁ and K₂ at A of continuation-regularity (members of the two opposite comparison families of cylindrical-test-curves--selected-comparison-endpoints, occupying the left and right windows of the round trip); the relative homotopy family H_{τ,c} of continuation-analysis--parameter-data (τ ≥ 0 the neck, c the relative parameter; H_{0,c} = ofStripData A for every c, and for τ ≥ 1 the two windows carry K₁ and K₂ at their selected parameters shifted by relativeScale(τ)·c), with its round-trip lower track and the fixed upper brane; the retained continuation weight δ of continuation-analysis--common-weight. The one relative parameter c* of continuation-analysis--parameter-regularity is used throughout, H_τ = H_{τ,c*}; the round trip is the one based at the test curve whose complex is the triangular complex (the homotopy of continuation-homotopies). A nonstationary solution has the translation vector ∂_s u in its kernel, so by onto-ness (continuation-analysis--identity-face-regularity) its index is at least one; the stationary strip at a nondegenerate chord has index zero at a weight below the end gap. The weight is that of continuation-maps; its value one comes from the zero class of a constant strip. This is the identity term of the boundary formula. Nothing is reselected: no endpoint, chord path, member, comparison family, relative parameter, weight or coefficient. "
     },
     {
