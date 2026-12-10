@@ -79,15 +79,21 @@ theorem shifted_continuation_equation_of_agrees
   have hzs : z+(a,0) ∈ openStrip := by
     change z.2+0 ∈ Ioo (0 : ℝ) 1
     rwa [add_zero]
+  let J (w : R2) (x : M) : E →L[ℝ] E :=
+    D'.complexStructure.tangentEndomorphism (w,x)
+  let J₀ (w : R2) (x : M) : E →L[ℝ] E :=
+    D.complexStructure.tangentEndomorphism (w,x)
+  have hJ : J₀ (z+(a,0)) (stripMap u.map (z+(a,0))) =
+      J z (stripMap u.map (z+(a,0))) := h.2 _
   rw [continuationEquationAt_iff]
   change d (compactStripShift a u.map) z (1,0) +
-    D'.complexStructure.tangentEndomorphism (z,stripMap (compactStripShift a u.map) z)
+    J z (stripMap (compactStripShift a u.map) z)
       (continuationTimeDerivative D' (compactStripShift a u.map) z) = (0 : E)
   rw [hd,hdt,stripMap_compactStripShift_add]
   change d u.map (z+(a,0)) (1,0) +
-    D'.complexStructure.tangentEndomorphism (z,stripMap u.map (z+(a,0)))
+    J z (stripMap u.map (z+(a,0)))
       (continuationTimeDerivative D u.map (z+(a,0))) = 0
-  rw [← h.2 (stripMap u.map (z+(a,0)))]
+  rw [← hJ]
   exact u.equation _ hzs
 
 /-- The local one-way energy density is exactly the original homotopy

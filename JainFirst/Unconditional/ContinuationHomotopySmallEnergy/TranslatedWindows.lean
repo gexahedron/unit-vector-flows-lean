@@ -146,6 +146,7 @@ variable {V E : Type} [Fintype V] [Fintype E] [DecidableEq E]
   {R : ℝ} {hR : 0 < R} (W : NativeCylindricalTestWindow hR)
   (axes : Dart E → Vec3) (forward : Bool)
 
+omit [Fintype V] in
 /-- The physical lower boundary is read on the same left window as the
 Hamiltonian, with the original full-dart support unchanged. -/
 theorem translatedTrack_left_ball {T r : ℝ} (hT : 1 ≤ T) (hr : r ≤ 1/4)
@@ -156,6 +157,7 @@ theorem translatedTrack_left_ball {T r : ℝ} (hT : 1 ≤ T) (hr : r ≤ 1/4)
   exact lowerTrack_left G edge hRef upper hUpper W axes forward
     (long_neck_left_ball hT hr hz q hq)
 
+omit [Fintype V] in
 /-- The second reading uses the opposite original comparison direction. -/
 theorem translatedTrack_right_ball {T r : ℝ} (hT : 1 ≤ T) (hr : r ≤ 1/4)
     {z : R2} (hz : 1/2 ≤ z.1) : ∀ q ∈ ball z r,

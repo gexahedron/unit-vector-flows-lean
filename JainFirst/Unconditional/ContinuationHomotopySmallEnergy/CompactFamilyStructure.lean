@@ -4,6 +4,7 @@ public import JainFirst.Unconditional.ContinuationCentralSmallEnergy.SmoothGraph
 public import JainFirst.Unconditional.ContinuationCentralSmallEnergy.CompactGraphTame
 public import JainFirst.Unconditional.ContinuationCentralSmallEnergy.OpenGraphLift
 import Mathlib.Geometry.Manifold.MFDeriv.SpecificFunctions
+import all TauCeti.Geometry.Symplectic.Manifold.AlmostComplex.Family
 
 /-!
 # A compact parameter as a constant holomorphic coordinate
@@ -91,13 +92,13 @@ theorem frozenFamilyLift_holomorphic
   refine Eq.trans ?_
     (frozenFamilyStructure_apply J ((a,0),u z) (0 : R2)
       (mfderiv Ib I u z stdComplexLineReal)).symm
-  refine Prod.ext (by simp) ?_
+  refine Prod.ext (Prod.ext (neg_zero).symm rfl) ?_
   simpa only [ContMDiffAlmostComplexStructureFamily.almostComplexStructureAt_toLinearMap,
     ContMDiffAlmostComplexStructureFamily.tangentEndomorphism] using he
 
+omit [FiniteDimensional ℝ E] in
 /-- The auxiliary line contributes zero area to a frozen curve, pointwise.
 Consequently the physical energy measure is retained exactly. -/
-omit [FiniteDimensional ℝ E] in
 theorem frozenFamilyLift_density (form : SmoothTwoForm I M)
     {u : R2 → M} {z : R2} (hu : MDifferentiableAt Ib I u z) (a : ℝ) :
     ((graphPlaneForm 1 one_ne_zero).prod form).floerEnergyDensity

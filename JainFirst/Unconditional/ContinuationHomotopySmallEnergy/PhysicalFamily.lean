@@ -4,6 +4,9 @@ public import JainFirst.Pairwise.NativeRelativeContinuationCompactCore
 public import JainFirst.Unconditional.ContinuationCentralSmallEnergy.PhysicalGraphEquation
 import TauCeti.Geometry.Manifold.VectorBundle.Hom
 
+import all TauCeti.Geometry.Symplectic.Manifold.AlmostComplex.Family
+import all TauCeti.Geometry.Symplectic.Manifold.AlmostComplex.ContMDiff
+
 /-!
 # Joint smoothness of the original physical graph family
 
@@ -71,7 +74,7 @@ theorem physicalFamily_jointSmooth (hf : form.IsNondegenerate)
     ((contMDiff_fst.prodMk (contMDiff_fst.comp hproj)).prodMk
       (contMDiff_snd.comp hproj))
   have hx := (physicalFamily_vectorField_smooth hf F).comp hp
-  have hJ := F.complexStructure.contMDiff_tangentEndomorphism.comp hp
+  have hJ := F.jointSmooth_structure.comp hp
   let Jb := (AlmostComplexStructure.product ℝ).constSmooth
   have hleft := Jb.contMDiff_apply hsplit.fst
   have htime : ContMDiff Ib Ia ∞ (Prod.snd : R2 → ℝ) :=
@@ -89,11 +92,18 @@ theorem physicalFamily_jointSmooth (hf : form.IsNondegenerate)
   intro q
   symm
   change TotalSpace.mk' (R2 × E) q.2.1
+      ((Jb q.2.1.1 q.2.2.1,
+        (F.data q.1).complexStructure.tangentEndomorphism q.2.1
+          (q.2.2.2 + (-q.2.2.1.2) • (show E from
+            form.hamiltonianVectorField (fun x ↦ (F.data q.1).hamiltonian (q.2.1.1,x)) q.2.1.2)) +
+        (Jb q.2.1.1 q.2.2.1).2 •
+          form.hamiltonianVectorField (fun x ↦ (F.data q.1).hamiltonian (q.2.1.1,x)) q.2.1.2) :
+            TangentSpace Ig q.2.1) =
+    TotalSpace.mk' (R2 × E) q.2.1
       (physicalGraphEndomorphism Jb (F.data q.1).complexStructure
         (fun p ↦ form.hamiltonianVectorField
-          (fun x ↦ (F.data q.1).hamiltonian (p.1, x)) p.2) q.2.1 q.2.2) = _
-  rw [physicalGraphEndomorphism_apply, SmoothFamily.data_structure]
-  simp only [neg_smul, sub_eq_add_neg]
+          (fun x ↦ (F.data q.1).hamiltonian (p.1, x)) p.2) q.2.1 q.2.2)
+  rw [physicalGraphEndomorphism_apply, neg_smul, ← sub_eq_add_neg]
 
 /-- The original real family, extended constantly in an auxiliary imaginary
 parameter, in the exact interface consumed by the compact-family estimate. -/

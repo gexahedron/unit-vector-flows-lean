@@ -6,6 +6,9 @@ public import JainFirst.Unconditional.ContinuationHomotopySmallEnergy.FamilyEner
 public import JainFirst.Unconditional.ContinuationHomotopySmallEnergy.FamilyReadback
 public import JainFirst.Unconditional.ContinuationCentralSmallEnergy.GraphEnergyMeasurable
 
+import all TauCeti.Geometry.Symplectic.Manifold.AlmostComplex.Family
+import all TauCeti.Geometry.Symplectic.Manifold.AlmostComplex.ContMDiff
+
 /-!
 # Uniform small energy for the original moving family
 
@@ -143,8 +146,8 @@ theorem exists_uniform_family_central_gradient
     refine ⟨?_,henergy a ha w q (hwDiff q hq.2) (he q hq.1 hq.2) (hball hqT) (hConf hqT)⟩
     have hEq := hvEq q hq.1 hq.2
     rw [isComplexLinearMap_stdComplexLine_iff] at hEq
-    simp only [ContinuousLinearMap.coe_coe,
-      ContMDiffAlmostComplexStructureFamily.almostComplexStructureAt_apply] at hEq
+    change mfderiv Ib Ig v q stdComplexLineImag =
+      J.tangentEndomorphism ((a,0),v q) (mfderiv Ib Ig v q stdComplexLineReal) at hEq
     change 0 ≤ Ω.floerEnergyDensity _ _ v q
     erw [SmoothTwoForm.floerEnergyDensity_zero, hEq]
     by_cases h : mfderiv Ib Ig v q stdComplexLineReal = 0

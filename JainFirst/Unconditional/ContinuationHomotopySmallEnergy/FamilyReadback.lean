@@ -106,8 +106,10 @@ theorem exists_uniform_parameter_readback {A : Set ℝ} {S : Set R2} {K : Set M}
   let v := parameterStraightenedGraph W κ hκ a w
   let g : R2 → R2 × Y := ιg ∘ v
   have hv := parameterStraightenedGraph_smooth W κ hκ a hw
+  have hgSmooth : ContMDiffOn Ib 𝓘(ℝ, R2 × Y) 3 g closedStrip :=
+    (hig.of_le (by norm_num)).comp_contMDiffOn hv
   have hd : DifferentiableWithinAt ℝ g closedStrip z :=
-    ((contMDiffOn_iff_contDiffOn.1 (hig.comp_contMDiffOn hv)).differentiableOn (by simp)) z hz
+    ((contMDiffOn_iff_contDiffOn.1 hgSmooth).differentiableOn (by simp)) z hz
   have hpair := (differentiableWithinAt_const (c := a)).prodMk hd
   have hmem : (a,g z) ∈ A ×ˢ (ιg '' G) :=
     ⟨ha, v z, parameterStraightenedGraph_mem_carrier W κ hκ ha hzS hwK, rfl⟩

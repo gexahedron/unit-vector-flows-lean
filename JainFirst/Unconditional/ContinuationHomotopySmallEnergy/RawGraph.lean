@@ -3,6 +3,9 @@ module
 public import JainFirst.Unconditional.ContinuationHomotopySmallEnergy.GaugeFamily
 public import JainFirst.Unconditional.ContinuationChordEnds.Reading
 
+import all TauCeti.Geometry.Symplectic.Manifold.AlmostComplex.Family
+import all TauCeti.Geometry.Symplectic.Manifold.AlmostComplex.ContMDiff
+
 /-!
 # The exact graph of a locally defined original continuation solution
 
@@ -63,7 +66,9 @@ theorem raw_physical_graph_equation (hf : form.IsNondegenerate)
   rw [isComplexLinearMap_stdComplexLine_iff]
   simp only [ContinuousLinearMap.coe_coe, stdComplexLineReal_eq, stdComplexLineImag_eq,
     SmoothAlmostComplexStructure.almostComplexStructureAt_apply]
-  rw [hg, hg]
+  let B := (continuationPhysicalGraphACS hf D).toEndomorphism (z,w z)
+  refine (hg (0,1)).trans (?_ : _ = B _)
+  refine Eq.trans ?_ (congrArg B (hg (1,0)).symm)
   change _ = physicalGraphEndomorphism ((AlmostComplexStructure.product ℝ).constSmooth)
     D.complexStructure _ (z, w z) _
   rw [physicalGraphEndomorphism_apply]

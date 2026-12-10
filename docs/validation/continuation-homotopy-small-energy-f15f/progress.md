@@ -1,13 +1,29 @@
-# Retained homotopy small energy — development checkpoint
+# Retained homotopy small energy — full-source checkpoint
 
 Owned action: `continuation-homotopies--parameter-small-energy`; claim #231; draft PR #232.
 
-This is a source checkpoint, not acceptance evidence. The active blueprint is unchanged. The full all-neck original-contract theorem and fresh audited build are still in progress.
+This is a full-source checkpoint, not acceptance evidence. The active blueprint is unchanged. The final theorem `retained_homotopy_small_energy` is now written, and development compiler corrections are in progress. Fresh audited acceptance has not yet been obtained.
 
-The proof constructs one estimate on a compact real parameter family by lifting the parameter as a constant holomorphic coordinate. The extra coordinate contributes zero area and zero derivative. Pointwise vertical tameness, openness and compactness construct one graph area coefficient. Compact tangent quadratic domination constructs a uniform comparison with the actual continuation density. A jointly smooth ambient extension of the actual gauge constructs a uniform derivative readback. The central theorem has local equation and boundary hypotheses so that it applies to exact translated readings, without treating a local reading as a global one-way solution.
+## Exact target
 
-For T >= 1 the exact affine members b_first + alpha(T)c_first and b_second + alpha(T)c_second are retained. For 0 <= T <= 1 two fixed source patches suffice. Exact autonomous collars allow the remaining source centres to be moved into the same bounded reference patches. Four compact families will supply the all-neck estimate.
+The relative direction pair c is fixed before the threshold and constant. The conclusion then quantifies over every T >= 0, every original native solution between complete chords of the same retained member, every point of the closed strip and every radius 0 < r <= 1/4. It uses the actual translatedData, lowerTrack, fixed upperBrane, original continuationDensity and original fixed ambient inclusion. The existing retained geometry constructs both closed Lagrangian embeddings, and translatedData_uniform_confinement supplies the common compact target.
 
-Independent source review approved the constant-coordinate construction, finite-cover taming argument, and compact quadratic energy comparison. This is a mathematical source review only; it is not compiler acceptance. Development compilation has checked TranslatedParameters and TranslatedSmoothFamily, and has rebuilt the original analysis prerequisites using the unmodified local_ci controller and source-qualified caches. Other new modules are undergoing representation/elaboration corrections. No new axioms or sorry are intended; final recursive axiom audits are pending.
+## Proof
 
-The paper's finite-neck parameters agree with this construction. No paper correction is required for this action at this checkpoint.
+A compact real parameter is lifted as a constant holomorphic coordinate; it contributes zero area and zero derivative. Pointwise vertical tameness, openness and compactness construct one graph area coefficient. Compact tangent quadratic domination constructs a uniform comparison with the actual continuation density. A jointly smooth ambient extension of the actual gauge constructs a uniform derivative readback. The central theorem has local equation and boundary hypotheses so that it applies to exact translated readings without pretending that a local reading is a global one-way solution.
+
+For T >= 1 the exact affine members b_first + alpha(T)c_first and b_second + alpha(T)c_second are retained. For 0 <= T <= 1 two fixed source patches suffice. Exact autonomous collars allow remaining source centres to be moved into the same bounded reference patches. A finite minimum of four thresholds and sum of four derivative constants supplies the all-neck estimate.
+
+## Review and validation status
+
+Independent mathematical source review approved the constant-coordinate construction, finite-cover taming argument, compact quadratic energy comparison, full within-closed-strip ambient derivative readback, exact source recentering and final retained-geometry instantiation. The final statement contains no supplied uniform chart, taming, gauge or confinement bound. This review is distinct from compiler acceptance.
+
+The contribution manifest lists all 21 implementation roots and one exhaustive audit root. The audit checks exact originating modules, required public declaration names and kinds, full types, all generated/private declarations and recursive axioms, permitting only propext, Classical.choice and Quot.sound. It is not yet a passing audit receipt.
+
+Development compilation uses the unchanged local_ci controller with source-qualified native Linux caches. TranslatedParameters and TranslatedSmoothFamily have passed; remaining new roots are being corrected and checked. No action status promotion or merge is claimed at this checkpoint.
+
+Latest main reviewed: 12c328d9fde7d002071c04dbacc8672493899ad8. The original action contract is unchanged and the intervening proof-reduction merge changed no Lean source.
+
+## Paper conventions
+
+Finite-neck affine parameters agree with the manuscript. Local source balls use the established repository metric on R x R, which is the max norm. Euclidean discs are obtained by using the inscribed max-norm ball of radius r/sqrt(2), positivity of the original density, and doubling the derivative constant. This elementary norm conversion is a proof-level explanation, not a separately compiled conversion theorem at this checkpoint.

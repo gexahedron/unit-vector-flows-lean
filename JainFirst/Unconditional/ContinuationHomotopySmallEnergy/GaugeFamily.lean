@@ -5,6 +5,9 @@ public import JainFirst.Unconditional.ContinuationCentralSmallEnergy.NativeFibre
 public import JainFirst.Unconditional.ContinuationCentralSmallEnergy.GraphGaugeDerivative
 public import TauCeti.Geometry.Symplectic.Manifold.AlmostComplex.Pullback
 
+import all TauCeti.Geometry.Symplectic.Manifold.AlmostComplex.Family
+import all TauCeti.Geometry.Symplectic.Manifold.AlmostComplex.ContMDiff
+
 /-!
 # The original shear with a jointly smooth parameter clock
 
