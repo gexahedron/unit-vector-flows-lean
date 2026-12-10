@@ -1,0 +1,37 @@
+--- 29583963/NativeRetainedContinuationStateCoefficient.lean
++++ reviewed/NativeRetainedContinuationStateCoefficient.lean
+@@ -62,12 +62,17 @@
+   lowerBrane upperBrane input output
+ 
+ variable {incl : SmoothEmbedding I 𝓘(ℝ, A) ∞ M A}
+-  {C : Chart} {x : StripW1p δ C.planes 4}
+ 
+ /-- Differentiate the original physical readout through its genuine
+ vertical left inverse on the compact domain of the same state. -/
+ theorem RetainedReadoutAt.coordinate_firstJet_bound
+-    (g : RetainedReadoutAt (X := X) incl C x) :
++    {C : Chart} {x : StripW1p δ C.planes 4} (g : RetainedReadoutAt
++      (E := E) (A := A) (X := X) (H := H) (M := M) (I := I)
++      (form := form) (D₀ := D₀) (Pminus := Pminus) (Pplus := Pplus) (O := O) (K := K)
++      (family := family) (δ := δ) (lower := lower) (upper := upper)
++      (lowerBrane := lowerBrane) (upperBrane := upperBrane)
++      (input := input) (output := output)
++      (incl := incl) (C := C) (x := x)) :
+     ∃ B ≥ (0 : ℝ), ∀ z ∈ Floer.closedStrip,
+       ‖fderivWithin ℝ (fun q ↦ C.tube.fullBoundedValue x q) Floer.closedStrip z‖ ≤ B := by
+   obtain ⟨L, hL, hInj, hRange⟩ := g.exists_compact_domain
+@@ -82,7 +87,13 @@
+ same actual state and parameter, and acts as the genuine completed state
+ derivative. The leading longitudinal coefficient is exactly the identity. -/
+ theorem RetainedReadoutAt.exists_stateCoefficient
+-    (g : RetainedReadoutAt (X := X) incl C x) (hδ : 0 ≤ δ) (a : HilbertParameters) :
++    {C : Chart} {x : StripW1p δ C.planes 4} (g : RetainedReadoutAt
++      (E := E) (A := A) (X := X) (H := H) (M := M) (I := I)
++      (form := form) (D₀ := D₀) (Pminus := Pminus) (Pplus := Pplus) (O := O) (K := K)
++      (family := family) (δ := δ) (lower := lower) (upper := upper)
++      (lowerBrane := lowerBrane) (upperBrane := upperBrane)
++      (input := input) (output := output)
++      (incl := incl) (C := C) (x := x)) (hδ : 0 ≤ δ) (a : HilbertParameters) :
+     ∃ N : Lp ((E × E × E) →L[ℝ] E) ∞ ν,
+       (∀ᵐ z ∂ν, ∀ j : E × E × E,
+         N z j = spatialCoefficientFirstJet
