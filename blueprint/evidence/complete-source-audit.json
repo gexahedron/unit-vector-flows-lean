@@ -2743,7 +2743,7 @@
       ]
     },
     "continuation-analysis--parameter-regularity": {
-      "nodeSha256": "1c2e7c1d7489a8aad5118f99e34efb632cd3459aaf0a5ad5bc8499757a916179",
+      "nodeSha256": "607b55e91438b97e8df80a8f44783d33a80ce6e8fb26f33996538142ef8c04c1",
       "reviewBasis": [
         "blueprint/evidence/open-obligation-reduction-20261210/mathematical-reconstruction.md",
         "blueprint/atomic/history/open-obligation-reduction-20261210-before.json",
@@ -2751,7 +2751,15 @@
         "blueprint/evidence/proof-reduction-2653/designated-route-review.md",
         "blueprint/evidence/proof-reduction-2653/disc-further-reduction-review.md",
         "blueprint/evidence/proof-reduction-2653/current-main-continuation-reconciliation.md",
-        "blueprint/evidence/proof-reduction-2653/current-main-reconciliation-bb695709.json"
+        "blueprint/evidence/proof-reduction-2653/current-main-reconciliation-bb695709.json",
+        "blueprint/evidence/native-proof-simplification-round2-20261210/mathematics.md",
+        "blueprint/atomic/history/native-proof-simplification-round2-20261210-before.json",
+        "docs/research/native-proof-simplification-round2-20261210/agents/inverse-referee/report.md",
+        "docs/research/native-proof-simplification-round2-20261210/agents/compactness-referee/report.md",
+        "docs/research/native-proof-simplification-round2-20261210/agents/composition-energy-referee/report.md",
+        "docs/research/native-proof-simplification-round2-20261210/agents/disc-consequences-referee/report.md",
+        "docs/research/native-proof-simplification-round2-20261210/agents/fixed-index-energy-referee/report.md",
+        "blueprint/atomic/history/native-proof-simplification-round2-peer230-20261210-before.json"
       ],
       "sourceChecks": [
         {
@@ -2765,6 +2773,24 @@
           "declaration": "residual_isRegularParameterOn_of_fredholm",
           "line": 135,
           "materialHypotheses": "Banach parameter selection needs actual same-family smoothness, state Fredholmness, total surjectivity, regularity order and second countability; relative face/support hypotheses remain."
+        },
+        {
+          "path": "JainFirst/Analysis/SeparableHilbertParameters.lean",
+          "declaration": "secondCountableTopology_hilbertParameters",
+          "line": 46,
+          "materialHypotheses": "Actual original Hilbert parameter topology."
+        },
+        {
+          "path": "JainFirst/Pairwise/CobordismFixedBoundaryFiniteJointSeparable.lean",
+          "declaration": "cobordismFixedBoundary_finiteJointStripW1p_secondCountable",
+          "line": 28,
+          "materialHypotheses": "Actual original weighted state, exponent and trace planes; products do not replace the norm."
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeSelectedContinuationRegularityGlobal.lean",
+          "declaration": "nativeCarrier_secondCountable",
+          "line": 57,
+          "materialHypotheses": "Existing native continuous-map product/subtype pattern; genuine joint H neighborhoods are still owed by the Open sections producer."
         }
       ],
       "previousReview": "blueprint/atomic/history/open-obligation-reduction-20261210-before.json#/originalSourceReviews/continuation-analysis--parameter-regularity"
@@ -3160,9 +3186,17 @@
       ]
     },
     "continuation-homotopies": {
-      "nodeSha256": "965c1e99baf9632a70137a4c00d6a734bf657d107631590794d612cde0b31370",
+      "nodeSha256": "07684ccabfa3f8e882362199dacc0cd08cf4f86dcb30b4f9bad13c42aacaddb2",
       "reviewBasis": [
-        "edge_b"
+        "edge_b",
+        "blueprint/evidence/native-proof-simplification-round2-20261210/mathematics.md",
+        "blueprint/atomic/history/native-proof-simplification-round2-20261210-before.json",
+        "docs/research/native-proof-simplification-round2-20261210/agents/inverse-referee/report.md",
+        "docs/research/native-proof-simplification-round2-20261210/agents/compactness-referee/report.md",
+        "docs/research/native-proof-simplification-round2-20261210/agents/composition-energy-referee/report.md",
+        "docs/research/native-proof-simplification-round2-20261210/agents/disc-consequences-referee/report.md",
+        "docs/research/native-proof-simplification-round2-20261210/agents/fixed-index-energy-referee/report.md",
+        "blueprint/atomic/history/native-proof-simplification-round2-peer230-20261210-before.json"
       ],
       "sourceChecks": [
         {
@@ -3171,7 +3205,8 @@
           "line": 18,
           "materialHypotheses": "Same linear maps i,p,h and differentials; ∀x,x=p(i x)+(d(h x)+h(d x)); geometric construction remains required."
         }
-      ]
+      ],
+      "previousReview": "blueprint/atomic/history/native-proof-simplification-round2-20261210-before.json#/originalSourceReviews/continuation-homotopies"
     },
     "continuation-homotopies--bubble-negative-index": {
       "nodeSha256": "688d469f8e2fcf028d39fb242a8f2f68f1a7aef72f72abe04d15164bfddcfe7b",
@@ -3227,28 +3262,6 @@
           "declaration": "ChainRetract.homotopy (required geometric boundary input)",
           "line": 18,
           "materialHypotheses": "Absence of negative expected-dimension remainders must be proved for the same regular parameterized continuation family; no such theorem in EdgeReplacement."
-        }
-      ]
-    },
-    "continuation-homotopies--parameter-compactification": {
-      "nodeSha256": "e3d8eee56f4585d547f563e3413feb849f75a536d2c526b6f87e9e3d4ea1f89b",
-      "reviewBasis": [
-        "edge_b",
-        "integration-overrides/60-continuation-referee.json",
-        "blueprintSplit025"
-      ],
-      "sourceChecks": [
-        {
-          "path": "JainFirst/Floer/ContinuationCore.lean",
-          "declaration": "ContinuationStrip",
-          "line": 75,
-          "materialHypotheses": "Full moving-boundary continuation data, length/time dependent equation and finite physical energy; no parameter compactification theorem."
-        },
-        {
-          "path": "JainFirst/NativeInterface/V2/Boundary.lean",
-          "declaration": "CompactificationAcceptance (ordinary reference contract)",
-          "line": 558,
-          "materialHypotheses": "Native polygon contract; actual continuation parameter compactification remains an independent Open action."
         }
       ]
     },
@@ -7908,29 +7921,6 @@
         }
       ]
     },
-    "face-pregluing--disc-corrections": {
-      "nodeSha256": "625248549e0dcd6dbaad1c36ef30ade4e1c82a1af56eb69d7fa818dae0a9c368",
-      "reviewBasis": [
-        "compactness_gluing",
-        "blueprintSplit025"
-      ],
-      "sourceChecks": [
-        {
-          "path": "JainFirst/NativeInterface/V2/Gluing.lean",
-          "declaration": "NativeEndGluingAcceptance",
-          "line": 36,
-          "materialHypotheses": "Original Geometry D, labels, full ends, relative class, branes, Sobolev exponent, weight/gap and FullBuilding; includes actual native collar, FullConverges coverage/equivalence and uniform frame norm realization.",
-          "sourceSha256": "d15617822744ce82ebb844f997c410d56e612d4b02d896a969156b150fe91dd0"
-        },
-        {
-          "path": "JainFirst/Pairwise/TrineHeightGluingCorrection.lean",
-          "declaration": "TrineHeightGluingInverseFamily.exists_weakCorrections",
-          "line": 102,
-          "materialHypotheses": "Only a model for Newton logic on two-strip trine corrections: hOffsets is an essential premise and no disc family is constructed.",
-          "sourceSha256": "9ff40ced1376817bc8920f710f78595e8e4579a67a94df70801eb854afcbdca7"
-        }
-      ]
-    },
     "face-pregluing--disc-residual": {
       "nodeSha256": "1ab3b83a822faf3fcbf5605d07d767d640cad8bd1f2b3fab4f14e3ace73b5f08",
       "reviewBasis": [
@@ -9758,13 +9748,21 @@
       ]
     },
     "local-index-gluing--disc-face-index": {
-      "nodeSha256": "76dbf051e64ddbe6ed54757d02f827650ae86138905d2bde788a4000d8e25900",
+      "nodeSha256": "10f53e2fc435e2e277c27ce0d2964a9823b0687104862ad7fb26b5f2546f1868",
       "reviewBasis": [
         "integration-overrides/10-disc-index-referee.json",
         "ordinary_a",
         "stagePairCorrection",
         "stationaryIndexZero",
-        "discFaceSmoothingIndex"
+        "discFaceSmoothingIndex",
+        "blueprint/evidence/native-proof-simplification-round2-20261210/mathematics.md",
+        "blueprint/atomic/history/native-proof-simplification-round2-20261210-before.json",
+        "docs/research/native-proof-simplification-round2-20261210/agents/inverse-referee/report.md",
+        "docs/research/native-proof-simplification-round2-20261210/agents/compactness-referee/report.md",
+        "docs/research/native-proof-simplification-round2-20261210/agents/composition-energy-referee/report.md",
+        "docs/research/native-proof-simplification-round2-20261210/agents/disc-consequences-referee/report.md",
+        "docs/research/native-proof-simplification-round2-20261210/agents/fixed-index-energy-referee/report.md",
+        "blueprint/atomic/history/native-proof-simplification-round2-peer230-20261210-before.json"
       ],
       "sourceChecks": [
         {
@@ -9869,7 +9867,8 @@
           "materialHypotheses": "Any trine Klein–Hilbert height family F and parameter a (no bound on εL), a chord of F.data a, a side, a fibre element, a node. No hypothesis; the structural inputs are exists_trineSquareNeighborhoodRetracts, trineArcBrane_lagrangian, trineArcBrane_support, isSymplectic_trineProductForm and trineFibreDisc_physicalHolomorphic.",
           "role": "proof"
         }
-      ]
+      ],
+      "previousReview": "blueprint/atomic/history/native-proof-simplification-round2-20261210-before.json#/originalSourceReviews/local-index-gluing--disc-face-index"
     },
     "local-index-gluing--proper-stage": {
       "nodeSha256": "082bb24a0304f2ba733f9bc43240213e673100135388bb4f8689ace0fab5b963",
@@ -20556,36 +20555,18 @@
         }
       ]
     },
-    "uniform-right-inverse": {
-      "nodeSha256": "bf101c79f981785e010ad7e4cfafb8d331592ede91203939d7c0d0fa1442a823",
-      "reviewBasis": [
-        "compactness_gluing",
-        "stageRegularMember",
-        "stationaryIndexZero",
-        "formal-papers-reuse/followup-20261206/referee.md",
-        "discNodalInverse",
-        "discNodalInverseBaseTrine"
-      ],
-      "sourceChecks": [
-        {
-          "path": "JainFirst/NativeInterface/V2/Gluing.lean",
-          "declaration": "NativeEndGluingAcceptance",
-          "line": 36,
-          "materialHypotheses": "Original Geometry D, labels, full ends, relative class, branes, Sobolev exponent, weight/gap and FullBuilding; includes actual native collar, FullConverges coverage/equivalence and uniform frame norm realization.",
-          "sourceSha256": "d15617822744ce82ebb844f997c410d56e612d4b02d896a969156b150fe91dd0"
-        },
-        {
-          "path": "JainFirst/Native/GluingNodalMatchingNorm.lean",
-          "declaration": "eventually_exists_uniform_rightInverse_of_nodal_splice",
-          "line": 130,
-          "materialHypotheses": "One fixed nodal configuration, exact nodeDifference kernel and same selected inverse; supplied same-disc kernel lift, cut/patch bounds, partition and commutator decay; no uniformity across discs or marked points."
-        }
-      ]
-    },
     "uniform-right-inverse--base-disc-nodal-inverse": {
-      "nodeSha256": "5fda9411f344359a173577f97e7d24c74103e085eeb425e6bf1e0390862ca9f6",
+      "nodeSha256": "452e9ca014d1596bcd427947cb42b44afb21e350f80dc1e17f48dc8565d6e894",
       "reviewBasis": [
-        "discNodalInverseBaseTrine"
+        "discNodalInverseBaseTrine",
+        "blueprint/evidence/native-proof-simplification-round2-20261210/mathematics.md",
+        "blueprint/atomic/history/native-proof-simplification-round2-20261210-before.json",
+        "docs/research/native-proof-simplification-round2-20261210/agents/inverse-referee/report.md",
+        "docs/research/native-proof-simplification-round2-20261210/agents/compactness-referee/report.md",
+        "docs/research/native-proof-simplification-round2-20261210/agents/composition-energy-referee/report.md",
+        "docs/research/native-proof-simplification-round2-20261210/agents/disc-consequences-referee/report.md",
+        "docs/research/native-proof-simplification-round2-20261210/agents/fixed-index-energy-referee/report.md",
+        "blueprint/atomic/history/native-proof-simplification-round2-peer230-20261210-before.json"
       ],
       "sourceChecks": [
         {
@@ -20644,7 +20625,8 @@
           "materialHypotheses": "Generic height axes. On the data of the published initial selection: the fixed-chart carrier bounds for S, for the base stage and for every proper stage of every member.",
           "role": "statement"
         }
-      ]
+      ],
+      "previousReview": "blueprint/atomic/history/native-proof-simplification-round2-20261210-before.json#/originalSourceReviews/uniform-right-inverse--base-disc-nodal-inverse"
     },
     "uniform-right-inverse--base-stage": {
       "nodeSha256": "6bd643e80bc88070a97a2d725f3d320fd0966ba2fe3bd6dc8ad3944dbf49cfc1",
@@ -20698,9 +20680,17 @@
       ]
     },
     "uniform-right-inverse--disc-nodal-inverse": {
-      "nodeSha256": "89777d016e4252fb0a48e8956eb600a80892f67f7ee16ec0bf4940404c5f48c7",
+      "nodeSha256": "093967e8a8ded969073fd129b6fba1b10d84dcc0c4ba53cb3b4482244f81672d",
       "reviewBasis": [
-        "discNodalInverse"
+        "discNodalInverse",
+        "blueprint/evidence/native-proof-simplification-round2-20261210/mathematics.md",
+        "blueprint/atomic/history/native-proof-simplification-round2-20261210-before.json",
+        "docs/research/native-proof-simplification-round2-20261210/agents/inverse-referee/report.md",
+        "docs/research/native-proof-simplification-round2-20261210/agents/compactness-referee/report.md",
+        "docs/research/native-proof-simplification-round2-20261210/agents/composition-energy-referee/report.md",
+        "docs/research/native-proof-simplification-round2-20261210/agents/disc-consequences-referee/report.md",
+        "docs/research/native-proof-simplification-round2-20261210/agents/fixed-index-energy-referee/report.md",
+        "blueprint/atomic/history/native-proof-simplification-round2-peer230-20261210-before.json"
       ],
       "sourceChecks": [
         {
@@ -20773,7 +20763,8 @@
           "materialHypotheses": "Component operators with right inverses and a lift of the first evaluation into the kernel of the first operator.",
           "role": "statement"
         }
-      ]
+      ],
+      "previousReview": "blueprint/atomic/history/native-proof-simplification-round2-20261210-before.json#/originalSourceReviews/uniform-right-inverse--disc-nodal-inverse"
     },
     "uniform-right-inverse--prescribed-height": {
       "nodeSha256": "265018d09b027f17b33435824a80da376a7af686028d4e180baf31d91f6b4b65",
@@ -20960,9 +20951,17 @@
       ]
     },
     "uniform-right-inverse--trine-disc-nodal-inverse": {
-      "nodeSha256": "2b965b630b69dce82c073dac38052146e317c9e2b78fbbeda62f739daed85407",
+      "nodeSha256": "1f4e88311cbaba90051c0fa5711b2fe63a2d6623dd80da0e51b59dcc6d552c8d",
       "reviewBasis": [
-        "discNodalInverseBaseTrine"
+        "discNodalInverseBaseTrine",
+        "blueprint/evidence/native-proof-simplification-round2-20261210/mathematics.md",
+        "blueprint/atomic/history/native-proof-simplification-round2-20261210-before.json",
+        "docs/research/native-proof-simplification-round2-20261210/agents/inverse-referee/report.md",
+        "docs/research/native-proof-simplification-round2-20261210/agents/compactness-referee/report.md",
+        "docs/research/native-proof-simplification-round2-20261210/agents/composition-energy-referee/report.md",
+        "docs/research/native-proof-simplification-round2-20261210/agents/disc-consequences-referee/report.md",
+        "docs/research/native-proof-simplification-round2-20261210/agents/fixed-index-energy-referee/report.md",
+        "blueprint/atomic/history/native-proof-simplification-round2-peer230-20261210-before.json"
       ],
       "sourceChecks": [
         {
@@ -21028,7 +21027,8 @@
           "materialHypotheses": "Generic height axes. On the data of the published initial selection: the fixed-chart carrier bounds for S, for the base stage and for every proper stage of every member.",
           "role": "statement"
         }
-      ]
+      ],
+      "previousReview": "blueprint/atomic/history/native-proof-simplification-round2-20261210-before.json#/originalSourceReviews/uniform-right-inverse--trine-disc-nodal-inverse"
     },
     "uniform-right-inverse--trine-phase-slice": {
       "nodeSha256": "c2a8eabd0dacccbb134a3020f61cbaaca7e2cb3e8f8d89087dd5c714fff14ca9",
@@ -21935,9 +21935,17 @@
       ]
     },
     "face-pregluing--disc-slice-inverse": {
-      "nodeSha256": "689dc58ee5ba60326b361c2a8db516e4ce5bdbb1463d8ede4a8ee8cbd15dbdcb",
+      "nodeSha256": "149c5ab4a474252f7018f2ebbabbca6a29c115b4099879930228d2655bdbc795",
       "reviewBasis": [
-        "blueprintSplit025"
+        "blueprintSplit025",
+        "blueprint/evidence/native-proof-simplification-round2-20261210/mathematics.md",
+        "blueprint/atomic/history/native-proof-simplification-round2-20261210-before.json",
+        "docs/research/native-proof-simplification-round2-20261210/agents/inverse-referee/report.md",
+        "docs/research/native-proof-simplification-round2-20261210/agents/compactness-referee/report.md",
+        "docs/research/native-proof-simplification-round2-20261210/agents/composition-energy-referee/report.md",
+        "docs/research/native-proof-simplification-round2-20261210/agents/disc-consequences-referee/report.md",
+        "docs/research/native-proof-simplification-round2-20261210/agents/fixed-index-energy-referee/report.md",
+        "blueprint/atomic/history/native-proof-simplification-round2-peer230-20261210-before.json"
       ],
       "sourceChecks": [
         {
@@ -21960,8 +21968,27 @@
           "line": 130,
           "materialHypotheses": "An input through uniform-right-inverse: the abstract nodal splice of the seed inverses.",
           "role": "statement"
+        },
+        {
+          "path": "JainFirst/Unconditional/Gluing/SliceCoverage.lean",
+          "declaration": "sliceRightInverse_spec",
+          "line": 56,
+          "materialHypotheses": "Only a generic restriction recipe; the actual normalization, inverse/splice/transport and continuity remain Open."
+        },
+        {
+          "path": "JainFirst/Unconditional/DiscCollarPreglueCloseness/PaperApplication.lean",
+          "declaration": "ordinaryWholeSquareClose_of_suppliedReading",
+          "line": 56,
+          "materialHypotheses": "Physical reanchoring at any supplied fixed ordinary node, without assuming weighted translation is isometric."
+        },
+        {
+          "path": "JainFirst/Unconditional/DiscCollarPreglueCloseness/PaperApplication.lean",
+          "declaration": "trineWholeSquareClose_of_suppliedReading",
+          "line": 105,
+          "materialHypotheses": "The identical local-S supplied physical reading and marked representative are retained."
         }
-      ]
+      ],
+      "previousReview": "blueprint/atomic/history/native-proof-simplification-round2-20261210-before.json#/originalSourceReviews/face-pregluing--disc-slice-inverse"
     },
     "face-pregluing--disc-coherent-corrections": {
       "nodeSha256": "557fe96bbc272125052f32c37b31609643f21d911c0ef73ead9a50a47ebfe657",
@@ -22257,32 +22284,18 @@
         }
       ]
     },
-    "collar-coverage--disc-recovery-smoothing": {
-      "nodeSha256": "cab463387faaf9220608239d45f1e929eef2bbbb7e1962393537ca1fdb81fd56",
-      "reviewBasis": [
-        "blueprintSplit025"
-      ],
-      "sourceChecks": [
-        {
-          "path": "JainFirst/Unconditional/DiscFaceIndex/SmoothingOrdinary.lean",
-          "declaration": "IsOrdinaryDiscFaceSmoothing",
-          "line": 73,
-          "materialHypotheses": "Definition (the form of the statement) at a stage P(s).",
-          "role": "statement"
-        },
-        {
-          "path": "JainFirst/Unconditional/DiscFaceIndex/SmoothingTrine.lean",
-          "declaration": "IsTrineDiscFaceSmoothing",
-          "line": 54,
-          "materialHypotheses": "Definition (the form of the statement) for the local trine datum S.",
-          "role": "statement"
-        }
-      ]
-    },
     "collar-coverage--disc-class-addition": {
-      "nodeSha256": "97a800794da51cc88f24659944a75fd40d23098318d32d88dc3a327637e7ee09",
+      "nodeSha256": "48a04d3483c4b7935217e166b216218f67a9f3883f873d1f0f2f0c0a49c3b64b",
       "reviewBasis": [
-        "blueprintSplit025"
+        "blueprintSplit025",
+        "blueprint/evidence/native-proof-simplification-round2-20261210/mathematics.md",
+        "blueprint/atomic/history/native-proof-simplification-round2-20261210-before.json",
+        "docs/research/native-proof-simplification-round2-20261210/agents/inverse-referee/report.md",
+        "docs/research/native-proof-simplification-round2-20261210/agents/compactness-referee/report.md",
+        "docs/research/native-proof-simplification-round2-20261210/agents/composition-energy-referee/report.md",
+        "docs/research/native-proof-simplification-round2-20261210/agents/disc-consequences-referee/report.md",
+        "docs/research/native-proof-simplification-round2-20261210/agents/fixed-index-energy-referee/report.md",
+        "blueprint/atomic/history/native-proof-simplification-round2-peer230-20261210-before.json"
       ],
       "sourceChecks": [
         {
@@ -22305,35 +22318,70 @@
           "line": 94,
           "materialHypotheses": "An input: the stationary strip has class zero.",
           "role": "statement"
-        }
-      ]
-    },
-    "collar-coverage--disc-native-continuity": {
-      "nodeSha256": "0227ba3247a3661f0d60bdf0fdfd3b133c2aa8e3d65c0a0b2d75d060d61b6083",
-      "reviewBasis": [
-        "blueprintSplit025"
-      ],
-      "sourceChecks": [
-        {
-          "path": "JainFirst/Floer/StripCore.lean",
-          "declaration": "Strip",
-          "line": 64,
-          "materialHypotheses": "Definition: the native strips whose compactified maps are asked continuous.",
-          "role": "statement"
         },
         {
-          "path": "JainFirst/Pairwise/NativeOrdinaryCoherentCollar.lean",
-          "declaration": "exists_collarFamily",
-          "line": 192,
-          "materialHypotheses": "The analogous broken-strip consumer, whose hypothesis hMap is this continuity.",
-          "role": "statement"
+          "path": "JainFirst/Unconditional/DiscNonlinear/RetainedJointOriginalDiscWUniformFrames.lean",
+          "declaration": "RetainedJointOriginalUniformFrames",
+          "line": 47,
+          "materialHypotheses": "The already accepted ordinaryInverse/trineInverse fields include uniform FORWARD fibre difference bounds on one positive physical radius."
+        },
+        {
+          "path": "JainFirst/Unconditional/DiscNonlinear/RetainedJointOriginalDiscWOrdinaryUniformFramePacket.lean",
+          "declaration": "OrdinaryPhysicalFibreInverseAt",
+          "line": 75,
+          "materialHypotheses": "Use the forward direction with the other fibre value zero; no PDE inverse follows."
+        },
+        {
+          "path": "JainFirst/Unconditional/DiscNonlinear/CompletedTrineFaceWAmbientBiLipschitzLiteral.lean",
+          "declaration": "TrinePhysicalFibreDifferenceBound",
+          "line": 43,
+          "materialHypotheses": "Same actual local-S tube/inclusion, every node and positive scale, on the uniform physical sub-ball."
+        },
+        {
+          "path": "JainFirst/Unconditional/DiscNonlinear/RetainedNativeDiscMeasuredData.lean",
+          "declaration": "map_centre",
+          "line": 117,
+          "materialHypotheses": "The same zero state is exactly the published preglue; full ends are unchanged."
+        },
+        {
+          "path": "JainFirst/Unconditional/DiscFiniteEnergy/Consumer.lean",
+          "declaration": "ordinaryFamily_finiteEnergy",
+          "line": 48,
+          "materialHypotheses": "Already checked implication applied to the identical C regional states and original smooth/equation inputs; no new native estimate, family selection or combined compilation is claimed."
+        },
+        {
+          "path": "JainFirst/Unconditional/DiscFiniteEnergy/Consumer.lean",
+          "declaration": "trineFamily_finiteEnergy",
+          "line": 77,
+          "materialHypotheses": "Already checked implication applied to the identical C regional states and original smooth/equation inputs; no new native estimate, family selection or combined compilation is claimed."
+        },
+        {
+          "path": "JainFirst/Unconditional/DiscPhysicalEquation/Ordinary.lean",
+          "declaration": "ordinary_regional_zero_equation",
+          "line": 43,
+          "materialHypotheses": "Already checked implication applied to the identical C regional states and original smooth/equation inputs; no new native estimate, family selection or combined compilation is claimed."
+        },
+        {
+          "path": "JainFirst/Unconditional/DiscPhysicalEquation/Trine.lean",
+          "declaration": "localS_regional_zero_equation",
+          "line": 38,
+          "materialHypotheses": "Already checked implication applied to the identical C regional states and original smooth/equation inputs; no new native estimate, family selection or combined compilation is claimed."
         }
-      ]
+      ],
+      "previousReview": "blueprint/atomic/history/native-proof-simplification-round2-20261210-before.json#/originalSourceReviews/collar-coverage--disc-class-addition"
     },
     "collar-coverage--disc-physical-jets": {
-      "nodeSha256": "c78d76b7e2826ef19a710feb35b55ec08de5c774bc7d4048328639806d044f10",
+      "nodeSha256": "cb07e72ac57712fa5bf1f52c3b2ef8a24d2fdafd6a88031ff5dbfc2624623ebb",
       "reviewBasis": [
-        "blueprintSplit025"
+        "blueprintSplit025",
+        "blueprint/evidence/native-proof-simplification-round2-20261210/mathematics.md",
+        "blueprint/atomic/history/native-proof-simplification-round2-20261210-before.json",
+        "docs/research/native-proof-simplification-round2-20261210/agents/inverse-referee/report.md",
+        "docs/research/native-proof-simplification-round2-20261210/agents/compactness-referee/report.md",
+        "docs/research/native-proof-simplification-round2-20261210/agents/composition-energy-referee/report.md",
+        "docs/research/native-proof-simplification-round2-20261210/agents/disc-consequences-referee/report.md",
+        "docs/research/native-proof-simplification-round2-20261210/agents/fixed-index-energy-referee/report.md",
+        "blueprint/atomic/history/native-proof-simplification-round2-peer230-20261210-before.json"
       ],
       "sourceChecks": [
         {
@@ -22349,16 +22397,61 @@
           "line": 336,
           "materialHypotheses": "The native consumer includes all spatial derivative orders, not only C0 convergence.",
           "role": "statement"
+        },
+        {
+          "path": "JainFirst/Unconditional/DiscNonlinear/RetainedJointOriginalDiscWUniformFrames.lean",
+          "declaration": "RetainedJointOriginalUniformFrames",
+          "line": 47,
+          "materialHypotheses": "The already accepted ordinaryInverse/trineInverse fields include uniform FORWARD fibre difference bounds on one positive physical radius."
+        },
+        {
+          "path": "JainFirst/Unconditional/DiscNonlinear/RetainedJointOriginalDiscWOrdinaryUniformFramePacket.lean",
+          "declaration": "OrdinaryPhysicalFibreInverseAt",
+          "line": 75,
+          "materialHypotheses": "Use the forward direction with the other fibre value zero; no PDE inverse follows."
+        },
+        {
+          "path": "JainFirst/Unconditional/DiscNonlinear/CompletedTrineFaceWAmbientBiLipschitzLiteral.lean",
+          "declaration": "TrinePhysicalFibreDifferenceBound",
+          "line": 43,
+          "materialHypotheses": "Same actual local-S tube/inclusion, every node and positive scale, on the uniform physical sub-ball."
+        },
+        {
+          "path": "JainFirst/Unconditional/DiscNonlinear/RetainedNativeDiscMeasuredData.lean",
+          "declaration": "map_centre",
+          "line": 117,
+          "materialHypotheses": "The same zero state is exactly the published preglue; full ends are unchanged."
+        },
+        {
+          "path": "JainFirst/Unconditional/DiscFiniteEnergy/Consumer.lean",
+          "declaration": "ordinaryFamily_finiteEnergy",
+          "line": 48,
+          "materialHypotheses": "Already checked implication applied to the identical C regional states and original smooth/equation inputs; no new native estimate, family selection or combined compilation is claimed."
+        },
+        {
+          "path": "JainFirst/Unconditional/DiscFiniteEnergy/Consumer.lean",
+          "declaration": "trineFamily_finiteEnergy",
+          "line": 77,
+          "materialHypotheses": "Already checked implication applied to the identical C regional states and original smooth/equation inputs; no new native estimate, family selection or combined compilation is claimed."
         }
-      ]
+      ],
+      "previousReview": "blueprint/atomic/history/native-proof-simplification-round2-20261210-before.json#/originalSourceReviews/collar-coverage--disc-physical-jets"
     },
     "collar-coverage--disc-injectivity": {
-      "nodeSha256": "85eb8506caa87bea3be3c898013593a239c868bf19de35d557f18351939ac339",
+      "nodeSha256": "144c7ea005c773ac9f28aa9ea54d9160ab055d413cf762836d6ecb5641eaafff",
       "reviewBasis": [
         "blueprint/evidence/native-proof-simplification-20261210/mathematics.md",
         "blueprint/atomic/history/native-proof-simplification-20261210-before.json",
         "docs/research/native-proof-simplification-20261210/agents/independent-referee/report.md",
-        "docs/research/native-proof-simplification-20261210/agents/algebra-referee/report.md"
+        "docs/research/native-proof-simplification-20261210/agents/algebra-referee/report.md",
+        "blueprint/evidence/native-proof-simplification-round2-20261210/mathematics.md",
+        "blueprint/atomic/history/native-proof-simplification-round2-20261210-before.json",
+        "docs/research/native-proof-simplification-round2-20261210/agents/inverse-referee/report.md",
+        "docs/research/native-proof-simplification-round2-20261210/agents/compactness-referee/report.md",
+        "docs/research/native-proof-simplification-round2-20261210/agents/composition-energy-referee/report.md",
+        "docs/research/native-proof-simplification-round2-20261210/agents/disc-consequences-referee/report.md",
+        "docs/research/native-proof-simplification-round2-20261210/agents/fixed-index-energy-referee/report.md",
+        "blueprint/atomic/history/native-proof-simplification-round2-peer230-20261210-before.json"
       ],
       "sourceChecks": [
         {
@@ -22416,12 +22509,24 @@
           "declaration": "trineFace_classArea",
           "line": 114,
           "materialHypotheses": "Same selected trine face class has area 2*pi."
+        },
+        {
+          "path": "JainFirst/Unconditional/DiscFiniteEnergy/Consumer.lean",
+          "declaration": "ordinaryFamily_finiteEnergy",
+          "line": 48,
+          "materialHypotheses": "Already checked implication applied to the identical C regional states and original smooth/equation inputs; no new native estimate, family selection or combined compilation is claimed."
+        },
+        {
+          "path": "JainFirst/Unconditional/DiscFiniteEnergy/Consumer.lean",
+          "declaration": "trineFamily_finiteEnergy",
+          "line": 77,
+          "materialHypotheses": "Already checked implication applied to the identical C regional states and original smooth/equation inputs; no new native estimate, family selection or combined compilation is claimed."
         }
       ],
       "previousReview": "blueprint/atomic/history/native-proof-simplification-20261210-before.json#/originalSourceReviews/collar-coverage--disc-injectivity"
     },
     "collar-coverage--disc-local-fullness": {
-      "nodeSha256": "8466a4689b06e3f1888160a1651a21f917f0f7e69629584cd684dd4352e3365b",
+      "nodeSha256": "c5007475bc2fed971830706075eb1f9420ea9bf27377169168012fd944dd5745",
       "reviewBasis": [
         "blueprint/evidence/open-obligation-reduction-20261210/mathematical-reconstruction.md",
         "blueprint/atomic/history/open-obligation-reduction-20261210-before.json",
@@ -22429,7 +22534,16 @@
         "blueprint/evidence/proof-reduction-2653/designated-route-review.md",
         "blueprint/evidence/proof-reduction-2653/disc-further-reduction-review.md",
         "blueprint/evidence/proof-reduction-2653/current-main-continuation-reconciliation.md",
-        "blueprint/evidence/proof-reduction-2653/current-main-reconciliation-bb695709.json"
+        "blueprint/evidence/proof-reduction-2653/current-main-reconciliation-bb695709.json",
+        "blueprint/evidence/native-proof-simplification-round2-20261210/mathematics.md",
+        "blueprint/atomic/history/native-proof-simplification-round2-20261210-before.json",
+        "docs/research/native-proof-simplification-round2-20261210/agents/inverse-referee/report.md",
+        "docs/research/native-proof-simplification-round2-20261210/agents/compactness-referee/report.md",
+        "docs/research/native-proof-simplification-round2-20261210/agents/composition-energy-referee/report.md",
+        "docs/research/native-proof-simplification-round2-20261210/agents/disc-consequences-referee/report.md",
+        "docs/research/native-proof-simplification-round2-20261210/agents/fixed-index-energy-referee/report.md",
+        "blueprint/atomic/history/native-proof-simplification-round2-peer230-20261210-before.json",
+        "docs/research/native-proof-simplification-round2-20261210/agents/disc-consequences-referee/peer230-combined-local-fullness.json"
       ],
       "sourceChecks": [
         {
@@ -22456,6 +22570,24 @@
           "declaration": "trineFace_nativeIndexTwo_of_class",
           "line": 154,
           "materialHypotheses": "Same local-S datum, acceptance and relative-chain law at the original delta, supplied face and recovered strip class."
+        },
+        {
+          "path": "JainFirst/Unconditional/DiscScaleFrames/LocalChart.lean",
+          "declaration": "map_continuous",
+          "line": 151,
+          "materialHypotheses": "ANY continuous state family in the original regions under the same retained identifications; no common auxiliary-ball restriction."
+        },
+        {
+          "path": "JainFirst/Unconditional/DiscScaleFrames/Main.lean",
+          "declaration": "ordinaryFrames",
+          "line": 47,
+          "materialHypotheses": "Actual original ordinary compactified tube continuity at each positive reference scale."
+        },
+        {
+          "path": "JainFirst/Unconditional/DiscScaleFrames/Main.lean",
+          "declaration": "trineFrames",
+          "line": 67,
+          "materialHypotheses": "Actual original local-S compactified tube continuity at each positive reference scale."
         }
       ],
       "previousReview": "blueprint/atomic/history/open-obligation-reduction-20261210-before.json#/originalSourceReviews/collar-coverage--disc-local-fullness"
@@ -29992,32 +30124,18 @@
         }
       ]
     },
-    "continuation-homotopies--parameter-fixed-index-energy": {
-      "nodeSha256": "f6992b0ea47e0addb0b5db88789563ef1b86d9211b2e77a5ebb249bfa0a6d048",
-      "reviewBasis": [
-        "blueprintSplit025"
-      ],
-      "sourceChecks": [
-        {
-          "path": "JainFirst/Floer/ContinuationCore.lean",
-          "declaration": "continuationDensity",
-          "line": 68,
-          "materialHypotheses": "Definition (the form of the statement): the energy density whose integral is bounded.",
-          "role": "statement"
-        },
-        {
-          "path": "JainFirst/Pairwise/NativeRelativeContinuationMovingCorrectionBound.lean",
-          "declaration": "exists_selected_translatedData_analytic_correction_bound_on_ball",
-          "line": 206,
-          "materialHypotheses": "An input: the neck-uniform analytic correction for the published candidate.",
-          "role": "statement"
-        }
-      ]
-    },
     "continuation-homotopies--parameter-ordered-levels": {
-      "nodeSha256": "94ad52a3f0c3ecc2c97d3de3d6b463fdef7159b0810e3f1e3cda1f932a4d43d9",
+      "nodeSha256": "d4e7db65ed5cedfc09fb6f9a0e2d9853a36f20f286be74116cf25b952f222b52",
       "reviewBasis": [
-        "blueprintSplit025"
+        "blueprintSplit025",
+        "blueprint/evidence/native-proof-simplification-round2-20261210/mathematics.md",
+        "blueprint/atomic/history/native-proof-simplification-round2-20261210-before.json",
+        "docs/research/native-proof-simplification-round2-20261210/agents/inverse-referee/report.md",
+        "docs/research/native-proof-simplification-round2-20261210/agents/compactness-referee/report.md",
+        "docs/research/native-proof-simplification-round2-20261210/agents/composition-energy-referee/report.md",
+        "docs/research/native-proof-simplification-round2-20261210/agents/disc-consequences-referee/report.md",
+        "docs/research/native-proof-simplification-round2-20261210/agents/fixed-index-energy-referee/report.md",
+        "blueprint/atomic/history/native-proof-simplification-round2-peer230-20261210-before.json"
       ],
       "sourceChecks": [
         {
@@ -30033,8 +30151,21 @@
           "line": 75,
           "materialHypotheses": "Definition (the form of the statement): the native finite-energy moving-boundary continuation strips, here of H_τ, whose maps, ends, boundary conditions and energies are asserted.",
           "role": "statement"
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationCollaredMaslov/SelectedRelativeApplication.lean",
+          "declaration": "selectedRelativeContinuation_geometricMaslov_of_originalPacketWeight",
+          "line": 80,
+          "materialHypotheses": "One endpoint chart pair before both independent necks and parameters; same genuine closed difference and tangent-determinant character."
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationCollaredAreaDegree/SelectedRelativeApplication.lean",
+          "declaration": "selectedRelativeContinuation_actualCollaredArea_eq_originalDegree",
+          "line": 103,
+          "materialHypotheses": "Same original genuine pair, full endpoints and independently varying necks; no coefficient-label lift or absolute-degree assertion."
         }
-      ]
+      ],
+      "previousReview": "blueprint/atomic/history/native-proof-simplification-round2-20261210-before.json#/originalSourceReviews/continuation-homotopies--parameter-ordered-levels"
     },
     "continuation-homotopies--parameter-level-chord-matching": {
       "nodeSha256": "9f90881b4e0643dd0364284e46ab5b8bf6fe2f600c6f7e97012d8142ea290d5c",
@@ -30052,9 +30183,17 @@
       ]
     },
     "continuation-homotopies--parameter-bubble-extraction": {
-      "nodeSha256": "1e612d8529b8a036163b1ae8e7b6bd3062c85b93abc3eca8b0dc990b4efcdd1f",
+      "nodeSha256": "5c1042386ddc168bad22c6b5a4274a7039455e5bd24732c15fc724b6059d4142",
       "reviewBasis": [
-        "blueprintSplit025"
+        "blueprintSplit025",
+        "blueprint/evidence/native-proof-simplification-round2-20261210/mathematics.md",
+        "blueprint/atomic/history/native-proof-simplification-round2-20261210-before.json",
+        "docs/research/native-proof-simplification-round2-20261210/agents/inverse-referee/report.md",
+        "docs/research/native-proof-simplification-round2-20261210/agents/compactness-referee/report.md",
+        "docs/research/native-proof-simplification-round2-20261210/agents/composition-energy-referee/report.md",
+        "docs/research/native-proof-simplification-round2-20261210/agents/disc-consequences-referee/report.md",
+        "docs/research/native-proof-simplification-round2-20261210/agents/fixed-index-energy-referee/report.md",
+        "blueprint/atomic/history/native-proof-simplification-round2-peer230-20261210-before.json"
       ],
       "sourceChecks": [
         {
@@ -30070,8 +30209,21 @@
           "line": 154,
           "materialHypotheses": "An input: the equation of limits of affinely rescaled continuation strips.",
           "role": "statement"
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationCollaredMaslov/SelectedRelativeApplication.lean",
+          "declaration": "selectedRelativeContinuation_geometricMaslov_of_originalPacketWeight",
+          "line": 80,
+          "materialHypotheses": "One endpoint chart pair before both independent necks and parameters; same genuine closed difference and tangent-determinant character."
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationCollaredAreaDegree/SelectedRelativeApplication.lean",
+          "declaration": "selectedRelativeContinuation_actualCollaredArea_eq_originalDegree",
+          "line": 103,
+          "materialHypotheses": "Same original genuine pair, full endpoints and independently varying necks; no coefficient-label lift or absolute-degree assertion."
         }
-      ]
+      ],
+      "previousReview": "blueprint/atomic/history/native-proof-simplification-round2-20261210-before.json#/originalSourceReviews/continuation-homotopies--parameter-bubble-extraction"
     },
     "continuation-homotopies--parameter-limit-classes": {
       "nodeSha256": "18cadbfaf65f31be8ef2784b6f3a5b147ba1ecd12e07a9b65967ecb574dce305",
@@ -30735,28 +30887,6 @@
         }
       ]
     },
-    "continuation-analysis--parameter-chart-cover": {
-      "nodeSha256": "6dbc2814b472740f1a941a4a41e5165c058a635d8b8d49469c3a85047614bfc3",
-      "reviewBasis": [
-        "blueprintSplit025"
-      ],
-      "sourceChecks": [
-        {
-          "path": "JainFirst/ParametricTransversality.lean",
-          "declaration": "residual_isRegularParameterOn_of_fredholm",
-          "line": 135,
-          "materialHypotheses": "The consumer: its separability hypothesis and its chart set U are supplied by this cover.",
-          "role": "statement"
-        },
-        {
-          "path": "JainFirst/Pairwise/NativeSelectedContinuationRegularityMovingSelected.lean",
-          "declaration": "residual_SelectedMovingFamilyRegular",
-          "line": 423,
-          "materialHypotheses": "Template: the countable globalization for the fixed comparison families.",
-          "role": "statement"
-        }
-      ]
-    },
     "continuation-homotopies--index-zero-boundary-classification": {
       "nodeSha256": "1a367e4a13bb4c886cc9b48129314ed2ab6cd918edc03e42301d2ce8b37be95f",
       "reviewBasis": [
@@ -30888,28 +31018,21 @@
         }
       ]
     },
-    "continuation-homotopies--composition-total-energy": {
-      "nodeSha256": "9d810e45866116f3bf07bb8f168824c7ae7bca9e4af097c56a87c6867352612c",
-      "reviewBasis": [
-        "blueprintSplit025"
-      ],
-      "sourceChecks": [
-        {
-          "path": "JainFirst/Floer/ContinuationCore.lean",
-          "declaration": "continuationDensity",
-          "line": 68,
-          "materialHypotheses": "Definition (the form of the statement): the energy density whose integrals converge.",
-          "role": "statement"
-        }
-      ]
-    },
     "continuation-homotopies--composition-collar": {
-      "nodeSha256": "16124f7ff8aaae8fc6df129f695cafecf1851783fb690780f64a8e9c090a7b5a",
+      "nodeSha256": "f3fdca57a3c8068be68e43162826431d639c923b4e9f4b2ad4cac15d3f1cf2f5",
       "reviewBasis": [
         "blueprint/evidence/native-proof-simplification-20261210/mathematics.md",
         "blueprint/atomic/history/native-proof-simplification-20261210-before.json",
         "docs/research/native-proof-simplification-20261210/agents/independent-referee/report.md",
-        "docs/research/native-proof-simplification-20261210/agents/algebra-referee/report.md"
+        "docs/research/native-proof-simplification-20261210/agents/algebra-referee/report.md",
+        "blueprint/evidence/native-proof-simplification-round2-20261210/mathematics.md",
+        "blueprint/atomic/history/native-proof-simplification-round2-20261210-before.json",
+        "docs/research/native-proof-simplification-round2-20261210/agents/inverse-referee/report.md",
+        "docs/research/native-proof-simplification-round2-20261210/agents/compactness-referee/report.md",
+        "docs/research/native-proof-simplification-round2-20261210/agents/composition-energy-referee/report.md",
+        "docs/research/native-proof-simplification-round2-20261210/agents/disc-consequences-referee/report.md",
+        "docs/research/native-proof-simplification-round2-20261210/agents/fixed-index-energy-referee/report.md",
+        "blueprint/atomic/history/native-proof-simplification-round2-peer230-20261210-before.json"
       ],
       "sourceChecks": [
         {
@@ -30942,14 +31065,34 @@
           "declaration": "moving_stateDerivative_native",
           "line": 206,
           "materialHypotheses": "Literal original moving-boundary state operator in the same frame and completion."
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationLimitUniqueness/Central.lean",
+          "declaration": "central_full_ends_eq",
+          "line": 52,
+          "materialHypotheses": "Equality of the full actual component maps determines the full parametrized chord paths, not just intersection points."
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationLimitUniqueness/Central.lean",
+          "declaration": "continuation_eq_of_map_eq",
+          "line": 69,
+          "materialHypotheses": "Same actual native strip after the exact endpoint transport; no building-image quotient or tag collapse."
         }
       ],
       "previousReview": "blueprint/atomic/history/native-proof-simplification-20261210-before.json#/originalSourceReviews/continuation-homotopies--composition-collar"
     },
     "continuation-homotopies--composition-closeness": {
-      "nodeSha256": "6fe6f874acf4db88c0c71855dee0c924e7b2cb4f52fba19f6214cf11e331b6aa",
+      "nodeSha256": "9a327634b0e597dfb04f24520ee9b7b024cfc171d5e48ce7af4eaf475d4d6d8c",
       "reviewBasis": [
-        "blueprintSplit025"
+        "blueprintSplit025",
+        "blueprint/evidence/native-proof-simplification-round2-20261210/mathematics.md",
+        "blueprint/atomic/history/native-proof-simplification-round2-20261210-before.json",
+        "docs/research/native-proof-simplification-round2-20261210/agents/inverse-referee/report.md",
+        "docs/research/native-proof-simplification-round2-20261210/agents/compactness-referee/report.md",
+        "docs/research/native-proof-simplification-round2-20261210/agents/composition-energy-referee/report.md",
+        "docs/research/native-proof-simplification-round2-20261210/agents/disc-consequences-referee/report.md",
+        "docs/research/native-proof-simplification-round2-20261210/agents/fixed-index-energy-referee/report.md",
+        "blueprint/atomic/history/native-proof-simplification-round2-peer230-20261210-before.json"
       ],
       "sourceChecks": [
         {
@@ -30966,7 +31109,8 @@
           "materialHypotheses": "Definition (the form of the statement): the published candidate of the relative homotopy family H_{τ,c} of continuation-analysis--parameter-data — the round trip whose two windows carry the selected comparison members shifted by relativeScale(τ)·c.",
           "role": "statement"
         }
-      ]
+      ],
+      "previousReview": "blueprint/atomic/history/native-proof-simplification-round2-20261210-before.json#/originalSourceReviews/continuation-homotopies--composition-closeness"
     },
     "continuation-homotopies--composition-value-uniqueness": {
       "nodeSha256": "61691fd5c76b95d13aafc45491da6ab651ba6d000dfb40f5277023bd9531ec04",
@@ -31021,9 +31165,17 @@
       ]
     },
     "continuation-homotopies--composition-coverage": {
-      "nodeSha256": "b26f9748d57d21df73c4ac0ddc9fc8f347e2dd4c60e0d5a2539e5f28e92f4a6c",
+      "nodeSha256": "1f52cb844ddd6dccdcb499ea771be727ea7079d3f6507297da8390901769beba",
       "reviewBasis": [
-        "blueprintSplit025"
+        "blueprintSplit025",
+        "blueprint/evidence/native-proof-simplification-round2-20261210/mathematics.md",
+        "blueprint/atomic/history/native-proof-simplification-round2-20261210-before.json",
+        "docs/research/native-proof-simplification-round2-20261210/agents/inverse-referee/report.md",
+        "docs/research/native-proof-simplification-round2-20261210/agents/compactness-referee/report.md",
+        "docs/research/native-proof-simplification-round2-20261210/agents/composition-energy-referee/report.md",
+        "docs/research/native-proof-simplification-round2-20261210/agents/disc-consequences-referee/report.md",
+        "docs/research/native-proof-simplification-round2-20261210/agents/fixed-index-energy-referee/report.md",
+        "blueprint/atomic/history/native-proof-simplification-round2-peer230-20261210-before.json"
       ],
       "sourceChecks": [
         {
@@ -31033,7 +31185,8 @@
           "materialHypotheses": "An input: the published construction of a collar from an open embedding of a half-line ray.",
           "role": "statement"
         }
-      ]
+      ],
+      "previousReview": "blueprint/atomic/history/native-proof-simplification-round2-20261210-before.json#/originalSourceReviews/continuation-homotopies--composition-coverage"
     },
     "continuation-homotopies--identity-face-count": {
       "nodeSha256": "8c6fd89033a53d402fcc274e1019be57d34bde0f19016cd03a3080fdb77a2124",
@@ -31058,9 +31211,17 @@
       ]
     },
     "continuation-homotopies--parameter-weight-constancy": {
-      "nodeSha256": "6a317a87c45c98b9908dbccf7811bec12caf2752cde6e1339b475697a169ef81",
+      "nodeSha256": "199cff7d9b4b7f17273103296dc54d1dc4b19db39c0ce66ec965ffd31d1a8b4d",
       "reviewBasis": [
-        "blueprintSplit025"
+        "blueprintSplit025",
+        "blueprint/evidence/native-proof-simplification-round2-20261210/mathematics.md",
+        "blueprint/atomic/history/native-proof-simplification-round2-20261210-before.json",
+        "docs/research/native-proof-simplification-round2-20261210/agents/inverse-referee/report.md",
+        "docs/research/native-proof-simplification-round2-20261210/agents/compactness-referee/report.md",
+        "docs/research/native-proof-simplification-round2-20261210/agents/composition-energy-referee/report.md",
+        "docs/research/native-proof-simplification-round2-20261210/agents/disc-consequences-referee/report.md",
+        "docs/research/native-proof-simplification-round2-20261210/agents/fixed-index-energy-referee/report.md",
+        "blueprint/atomic/history/native-proof-simplification-round2-peer230-20261210-before.json"
       ],
       "sourceChecks": [
         {
@@ -31077,7 +31238,8 @@
           "materialHypotheses": "Definition (the form of the statement): the round-trip moving lower boundary track of H_τ on which the statement's maps take their lower boundary values.",
           "role": "statement"
         }
-      ]
+      ],
+      "previousReview": "blueprint/atomic/history/native-proof-simplification-round2-20261210-before.json#/originalSourceReviews/continuation-homotopies--parameter-weight-constancy"
     },
     "continuation-homotopies--end-breaking-native-continuity": {
       "nodeSha256": "cc2c3fb96873d6a94615a160b687fc5b76b425b300ba902e9ed2ce66cbf06e61",
@@ -31168,9 +31330,17 @@
       "previousReview": "blueprint/atomic/history/native-proof-simplification-20261210-before.json#/originalSourceReviews/continuation-homotopies--end-breaking-local-fullness"
     },
     "continuation-homotopies--end-breaking-collar": {
-      "nodeSha256": "4599e129f2686fae8b0d1761b6e6d6f93ae43be6087dcd5e7c429f14d0be281f",
+      "nodeSha256": "14393a83990f95b092caf691a87c3531fcc9331f07ba30156dfa25eef7b0d44d",
       "reviewBasis": [
-        "blueprintSplit025"
+        "blueprintSplit025",
+        "blueprint/evidence/native-proof-simplification-round2-20261210/mathematics.md",
+        "blueprint/atomic/history/native-proof-simplification-round2-20261210-before.json",
+        "docs/research/native-proof-simplification-round2-20261210/agents/inverse-referee/report.md",
+        "docs/research/native-proof-simplification-round2-20261210/agents/compactness-referee/report.md",
+        "docs/research/native-proof-simplification-round2-20261210/agents/composition-energy-referee/report.md",
+        "docs/research/native-proof-simplification-round2-20261210/agents/disc-consequences-referee/report.md",
+        "docs/research/native-proof-simplification-round2-20261210/agents/fixed-index-energy-referee/report.md",
+        "blueprint/atomic/history/native-proof-simplification-round2-peer230-20261210-before.json"
       ],
       "sourceChecks": [
         {
@@ -31180,12 +31350,21 @@
           "materialHypotheses": "An input: the published construction of a collar from an open embedding of a half-line ray.",
           "role": "statement"
         }
-      ]
+      ],
+      "previousReview": "blueprint/atomic/history/native-proof-simplification-round2-20261210-before.json#/originalSourceReviews/continuation-homotopies--end-breaking-collar"
     },
     "continuation-homotopies--end-breaking-slice-closeness": {
-      "nodeSha256": "a1e1f17aeb5de918e30d3a8d2fbc150414e857d3c296c592185853dadb8ce58c",
+      "nodeSha256": "9d9e05bbc14644b8fbd9cc59ad3c2653f26011f5ee5dd1b8f7ad6967080061b5",
       "reviewBasis": [
-        "blueprintSplit025"
+        "blueprintSplit025",
+        "blueprint/evidence/native-proof-simplification-round2-20261210/mathematics.md",
+        "blueprint/atomic/history/native-proof-simplification-round2-20261210-before.json",
+        "docs/research/native-proof-simplification-round2-20261210/agents/inverse-referee/report.md",
+        "docs/research/native-proof-simplification-round2-20261210/agents/compactness-referee/report.md",
+        "docs/research/native-proof-simplification-round2-20261210/agents/composition-energy-referee/report.md",
+        "docs/research/native-proof-simplification-round2-20261210/agents/disc-consequences-referee/report.md",
+        "docs/research/native-proof-simplification-round2-20261210/agents/fixed-index-energy-referee/report.md",
+        "blueprint/atomic/history/native-proof-simplification-round2-peer230-20261210-before.json"
       ],
       "sourceChecks": [
         {
@@ -31195,12 +31374,21 @@
           "materialHypotheses": "Definition (the form of the statement): the native finite-energy moving-boundary continuation strips, here of H_τ, whose maps, ends, boundary conditions and energies are asserted.",
           "role": "statement"
         }
-      ]
+      ],
+      "previousReview": "blueprint/atomic/history/native-proof-simplification-round2-20261210-before.json#/originalSourceReviews/continuation-homotopies--end-breaking-slice-closeness"
     },
     "continuation-homotopies--end-breaking-preglue-closeness": {
-      "nodeSha256": "b1fa12205a6f52886d8175c844c2db4490b0909c14b74a244fae1c75fe7add7a",
+      "nodeSha256": "cc3c17063f177eecf98bd15863f2fed03e60c7fb481ce78074f6a724868cc493",
       "reviewBasis": [
-        "blueprintSplit025"
+        "blueprintSplit025",
+        "blueprint/evidence/native-proof-simplification-round2-20261210/mathematics.md",
+        "blueprint/atomic/history/native-proof-simplification-round2-20261210-before.json",
+        "docs/research/native-proof-simplification-round2-20261210/agents/inverse-referee/report.md",
+        "docs/research/native-proof-simplification-round2-20261210/agents/compactness-referee/report.md",
+        "docs/research/native-proof-simplification-round2-20261210/agents/composition-energy-referee/report.md",
+        "docs/research/native-proof-simplification-round2-20261210/agents/disc-consequences-referee/report.md",
+        "docs/research/native-proof-simplification-round2-20261210/agents/fixed-index-energy-referee/report.md",
+        "blueprint/atomic/history/native-proof-simplification-round2-peer230-20261210-before.json"
       ],
       "sourceChecks": [
         {
@@ -31217,7 +31405,8 @@
           "materialHypotheses": "The physical moving boundary used by the tube family.",
           "role": "statement"
         }
-      ]
+      ],
+      "previousReview": "blueprint/atomic/history/native-proof-simplification-round2-20261210-before.json#/originalSourceReviews/continuation-homotopies--end-breaking-preglue-closeness"
     },
     "continuation-homotopies--end-breaking-coordinates": {
       "nodeSha256": "bb1721904a0bfc5a49e3db5770ac7ed6fbb71554bb986f4850b6897d91253ba3",
@@ -31272,9 +31461,17 @@
       ]
     },
     "continuation-homotopies--end-breaking-coverage": {
-      "nodeSha256": "6632ce001ffe5c5a1ea45645ad733b03b7faa450601d2278bdb7cd9e0de7c2f2",
+      "nodeSha256": "3f37941b6283838a49b58ee411e6a9b0f4d869aea3c340244de9694029c28601",
       "reviewBasis": [
-        "blueprintSplit025"
+        "blueprintSplit025",
+        "blueprint/evidence/native-proof-simplification-round2-20261210/mathematics.md",
+        "blueprint/atomic/history/native-proof-simplification-round2-20261210-before.json",
+        "docs/research/native-proof-simplification-round2-20261210/agents/inverse-referee/report.md",
+        "docs/research/native-proof-simplification-round2-20261210/agents/compactness-referee/report.md",
+        "docs/research/native-proof-simplification-round2-20261210/agents/composition-energy-referee/report.md",
+        "docs/research/native-proof-simplification-round2-20261210/agents/disc-consequences-referee/report.md",
+        "docs/research/native-proof-simplification-round2-20261210/agents/fixed-index-energy-referee/report.md",
+        "blueprint/atomic/history/native-proof-simplification-round2-peer230-20261210-before.json"
       ],
       "sourceChecks": [
         {
@@ -31284,7 +31481,8 @@
           "materialHypotheses": "An input: the published construction of a collar from an open embedding of a half-line ray.",
           "role": "statement"
         }
-      ]
+      ],
+      "previousReview": "blueprint/atomic/history/native-proof-simplification-round2-20261210-before.json#/originalSourceReviews/continuation-homotopies--end-breaking-coverage"
     },
     "continuation-homotopies--parameter-boundary-topology": {
       "nodeSha256": "3baa0e218a5ba353224f6d282267dd71b6bdb83c10686876eb8e2176453e28a3",
@@ -31381,8 +31579,8 @@
       ]
     }
   },
-  "activeEdgeCount": 2110,
-  "activeNodeCount": 770,
+  "activeEdgeCount": 2040,
+  "activeNodeCount": 762,
   "actualContinuationEndpointAttachments19401": {
     "date": "2026-12-07",
     "actions": [
@@ -63482,7 +63680,12 @@
     "JainFirst/Pairwise/NativeRelativeContinuationSectionCompact.lean": "26e903c981f60ff7d771be3c3db91e71b816763e196ceb6a54ada7ccb468a61f",
     "JainFirst/Pairwise/NativeRelativeContinuationSectionMoving.lean": "e0a70767218dcf844f83b3ccb5a194511313cd0dca095a8f79c441e7fecf7c25",
     "JainFirst/Unconditional/ContinuationMovingCoefficientLabels/OriginalContract.lean": "8b9248244b0c6eb111b0139de2d8b69837e560ea7779d0a8ced96509fd867b09",
-    "JainFirst/Unconditional/ContinuationMovingCoefficientLabels/Audit.lean": "9be5b32cb5012c37be4a45549dc8821e8ffa99da02300d5deeee9d3c9c4e324a"
+    "JainFirst/Unconditional/ContinuationMovingCoefficientLabels/Audit.lean": "9be5b32cb5012c37be4a45549dc8821e8ffa99da02300d5deeee9d3c9c4e324a",
+    "JainFirst/Unconditional/DiscNonlinear/RetainedJointOriginalDiscWOrdinaryUniformFramePacket.lean": "0e32ef895eb3446ed97c61b4cf82d47405f1c437ed515d55a65d8d5239d9314f",
+    "JainFirst/Analysis/SeparableHilbertParameters.lean": "fb067104c807c82180ebf46eb06e8bdf44a8fa9079449d809ae0d6f2f589b21f",
+    "JainFirst/Unconditional/DiscNonlinear/CompletedTrineFaceWAmbientBiLipschitzLiteral.lean": "590650dc7f8faba151443bcf2a4eb02ee079348bfe007bcb2ca33b89492c8e80",
+    "JainFirst/Pairwise/CobordismFixedBoundaryFiniteJointSeparable.lean": "95d8e033351e157b25f01e9916cfe9a13b7c0cbd3dbbe07d992be81afd626fc1",
+    "JainFirst/Unconditional/DiscNonlinear/RetainedNativeDiscMeasuredData.lean": "b4e13a8f420986dd3d8707431da3d77a31e24016f6793e54d65597bc0e6309c9"
   },
   "stageCoherentCorrections": {
     "date": "2026-12-06",
@@ -63700,7 +63903,7 @@
   },
   "statusCounts": {
     "proved": 616,
-    "open": 144,
+    "open": 136,
     "conditional": 10
   },
   "trineCoherentCorrections": {
@@ -66617,5 +66820,42 @@
       "constructs_relative_family": false,
       "whole_conjecture_proved": false
     }
+  },
+  "nativeProofSimplificationRound2_20261210": {
+    "baseCommit": "1d8a17ec916043f8c7684540c8d99a6339b47725",
+    "review": "blueprint/evidence/native-proof-simplification-round2-20261210/mathematics.md",
+    "history": "blueprint/atomic/history/native-proof-simplification-round2-20261210-before.json",
+    "removedOpen": [
+      "uniform-right-inverse",
+      "face-pregluing--disc-corrections",
+      "collar-coverage--disc-native-continuity",
+      "collar-coverage--disc-recovery-smoothing",
+      "continuation-homotopies--parameter-fixed-index-energy",
+      "continuation-homotopies--parameter-compactification",
+      "continuation-analysis--parameter-chart-cover",
+      "continuation-homotopies--composition-total-energy"
+    ],
+    "newActions": [],
+    "freshCompilationClaimed": false,
+    "originalNativeSectionsAndTopologyContractsUnchanged": true
+  },
+  "nativeProofSimplificationRound2Peer230Integration": {
+    "baseCommit": "7dc2df90075fd297673899d85bc28714c3cb6067",
+    "ourCommit": "b468b95cadd7f66f22d20f1cc304b3c388cae518",
+    "peerCommit": "12c328d9fde7d002071c04dbacc8672493899ad8",
+    "history": "blueprint/atomic/history/native-proof-simplification-round2-peer230-20261210-before.json",
+    "removedOpen": [
+      "collar-coverage--disc-native-continuity",
+      "collar-coverage--disc-recovery-smoothing",
+      "continuation-analysis--parameter-chart-cover",
+      "continuation-homotopies--composition-total-energy",
+      "continuation-homotopies--parameter-compactification",
+      "continuation-homotopies--parameter-fixed-index-energy",
+      "face-pregluing--disc-corrections",
+      "uniform-right-inverse"
+    ],
+    "newActions": [],
+    "promotedActions": [],
+    "freshCompilationClaimed": false
   }
 }
