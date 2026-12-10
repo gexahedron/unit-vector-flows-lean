@@ -1,6 +1,6 @@
 # Uniform cylindrical continuation energy
 
-The original `cylindrical-continuation-energy` action is accepted at proof source `a28a9a0d9208e82a3b438a48ca3500458aa3a452`. PR #229 publishes that proof and promotes only this action, preserving its statement, assumptions and five original prerequisites. The final reconciliation uses main `188fe6093c418124f56034e20da6e59f71b024e6` and preserves all peer work.
+The original `cylindrical-continuation-energy` action is accepted at proof source `a28a9a0d9208e82a3b438a48ca3500458aa3a452`. PR #229 publishes that proof and promotes only this action, preserving its statement, assumptions and five original prerequisites. The final reconciliation uses main `6de4399198f148107a8957bfd65688204f14973c` and preserves all peer work.
 
 One nonnegative constant bounds the original energy by `2*pi*degree + C` for both selected one-way comparisons and both relative round trips, before all complete endpoints, actual strips, nonnegative necks and auxiliary parameters in each prescribed ball. The proof retains the original packet weight, datum, caps, classes and graph-degree evaluation. Only complete endpoint carriers are finite; no solution-finiteness or uniform-energy assumption is introduced.
 

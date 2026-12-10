@@ -7,3 +7,7 @@ Two independent reviews rechecked the actual original theorem contract, provider
 The current-main manuscript differs only by the exact accepted four-line convention dictionary. Its already reviewed PDF is reused, and the twenty reviewed fingerprint/page-range replacements retain all 88 search phrases and all 733 node bindings. Earlier failed attempts and historical preparations remain available separately.
 
 `promotion-input-pin.json` freezes the input metadata and geometry; `current-main-compatibility.json` binds the independent reviews; `promotion-receipt.json` records the one-node update. Compiler proof source is a28a9a0d; no new Lean run or dependency rebuild was performed during this reconciliation. The local viewing checkout's separate arrow-layout and renderer edits are preserved during final synchronization.
+
+## Final current-main extension
+
+PR #218 merged as main `6de439919` while the previous reviewed integration was finishing. All its peer records, Conditional promotion,17 new Lean sources and documentation are preserved. Independent direct hashing reconfirms all 2,969 imported sources and 3 configs; none of those 17 sources lies in the accepted proof closure. A fresh pinned application changes only the energy action on this main: 612/109/12 to 613/108/12. The earlier188fe receipts remain historical records.

@@ -6,11 +6,13 @@ Licensed under the [Apache License, Version 2.0](LICENSE).
 
 Lean formalization of *S²-flows on bridgeless graphs*.
 
-The active blueprint has **733 actions and 1875 arrows: 613 Formalized, 109 Open and 11 Conditional**. The [uniform cylindrical continuation energy bound](docs/validation/cylindrical-continuation-energy-f3f9/README.md) is now Formalized with its original statement and all five prerequisites.
+The active blueprint has **733 actions and 1875 arrows: 613 Formalized, 108 Open and 12 Conditional**. The [uniform cylindrical continuation energy bound](docs/validation/cylindrical-continuation-energy-f3f9/README.md) is now Formalized with its original statement and all five prerequisites.
 
 The [fifteen-obligation reduction](blueprint/evidence/proof-reduction-abd9/reconciled-summary.md) removes **15 additional Open obligations: 127 → 112**, while preserving parallel progress. It adds no action and retains the surviving mathematical contracts and selected witnesses, including all four generic/raw actions from PR247.
 
 The [compact-escape implication](blueprint/evidence/compact-escape-20261210/mathematics.md) is now Formalized with its original first-countability and same-map subsequence-exclusion hypotheses. The accepted hosted proof adds no Open adapter; native exclusion, arc/ray constructions and collars retain their own obligations. The latest energy-convergence Conditional result and frozen geometry are preserved.
+
+The [whole-strip continuation preglue-closeness implication](docs/validation/continuation-preglue-closeness-69a1/README.md) is now **Conditional** for both signs and all nine original paper families. Residual-window vanishing and complete neck/tail confinement are derived from the original total-energy limit, retaining the same selected representatives and normalized necks. Its original broken-convergence and phase-normalization producers remain Open. This contribution adds no action and leaves Open plus Conditional unchanged.
 
 The full theorem remains Open. [Earlier count summaries](blueprint/evidence/initial-choice-simplification-20261210/prior-readme-summaries.md) and the contribution notes below retain their historical scope; action counts do not measure mathematical completion.
 

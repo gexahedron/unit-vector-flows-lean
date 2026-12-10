@@ -19322,7 +19322,7 @@
       "assumptions": "Retain the selected problem and allowed breaking b specified in continuation-maps--breaking-preglue, the original δ, and the same preglue, frames, phase and correction family; only thresholds may increase. The phase is the one fixed in breaking-phase-slice and the limiting autonomous representative is unchanged. The central continuation map is not translated."
     },
     {
-      "status": "open",
+      "status": "conditional",
       "legacyId": "continuation-regularity",
       "group": "Ordinary strips and minimal discs",
       "paper": "s3",
@@ -19337,10 +19337,37 @@
         "continuation-analysis--end-jets"
       ],
       "files": [
-        "JainFirst/Unconditional/Gluing/StripBrokenConvergence.lean"
+        "JainFirst/Unconditional/Gluing/StripBrokenConvergence.lean",
+        "JainFirst/Unconditional/ContinuationPreglueCloseness/EnergyExhaustion.lean",
+        "JainFirst/Unconditional/ContinuationPreglueCloseness/NativeResidual.lean",
+        "JainFirst/Unconditional/ContinuationPreglueCloseness/Readings.lean",
+        "JainFirst/Unconditional/ContinuationPreglueCloseness/TwoLevelControl.lean",
+        "JainFirst/Unconditional/ContinuationPreglueCloseness/NativeControl.lean",
+        "JainFirst/Unconditional/ContinuationPreglueCloseness/NormalizedControl.lean",
+        "JainFirst/Unconditional/ContinuationPreglueCloseness/PreglueValues.lean",
+        "JainFirst/Unconditional/ContinuationPreglueCloseness/Windows.lean",
+        "JainFirst/Unconditional/ContinuationPreglueCloseness/NativeComparison.lean",
+        "JainFirst/Unconditional/ContinuationPreglueCloseness/NativeConfinement.lean",
+        "JainFirst/Unconditional/ContinuationPreglueCloseness/CompactControl.lean",
+        "JainFirst/Unconditional/ContinuationPreglueCloseness/MovingControl.lean",
+        "JainFirst/Unconditional/ContinuationPreglueCloseness/PaperControl.lean",
+        "JainFirst/Unconditional/ContinuationPreglueCloseness/NativeProperty.lean",
+        "JainFirst/Unconditional/ContinuationPreglueCloseness/Paper.lean",
+        "JainFirst/Unconditional/ContinuationPreglueCloseness/OriginalConvergence.lean",
+        "JainFirst/Unconditional/ContinuationPreglueCloseness/Audit.lean"
       ],
-      "evidence": "Open. StripBrokenConverges records component and total-energy convergence in the autonomous case. Whole-strip confinement and comparison with the actual continuation preglue remain to be proved.",
-      "assumptions": "Retain the selected problem and allowed breaking b specified in continuation-maps--breaking-preglue, the original δ, and the same preglue, frames, phase and correction family; only thresholds may increase. Local convergence on the components is insufficient: this statement includes the complete joining neck and both outer tails, using the energy-convergence clause of strip-level convergence."
+      "evidence": "Conditional. Fresh Lean validation of the exact 17-root contribution proves whole-square convergence to the same retained continuation preglue for both signs and all nine paper families, from the original smooth component readings, total-energy convergence and phase-normalized necks. Residual-window vanishing and complete neck/tail confinement are derived internally from the original total-energy limit. The original same-witness phase-normalization and index-one broken-convergence inputs remain outstanding. Accepted evidence: genuine push run 48515247291/1 at b10eb80dce8dbda315c1ee2ddd474a6db25a0314, 102 fresh facets, 42 public heads, eight expanded contracts and an exhaustive audit of 221 declarations in 16 implementation origins using only propext, Classical.choice and Quot.sound. See blueprint/evidence/continuation-preglue-closeness-69a1/acceptance.json and its two independent original-contract/evidence reviews.",
+      "assumptions": "Retain the selected problem and allowed breaking b specified in continuation-maps--breaking-preglue, the original δ, and the same preglue, frames, phase and correction family; only thresholds may increase. Local convergence on the components is insufficient: this statement includes the complete joining neck and both outer tails, using the energy-convergence clause of strip-level convergence.",
+      "conditionalOn": [
+        {
+          "node": "continuation-maps--breaking-phase-normalization",
+          "hypothesis": "For the same retained breaking pair, original strip sequence and retained chord-flow chart, provide the supplied necks R(n) tending to infinity with R(n) - |a(n)| tending to zero for the same shift a occurring in the original strip-level convergence. Keep the same end representative, preglue and frame/phase choices."
+        },
+        {
+          "node": "continuation-maps--index-one-broken-convergence",
+          "hypothesis": "Provide the original strip-level convergence to that same retained central strip and end representative: the central smooth reading at zero, the endpoint smooth reading at the original shift a tending to the specified signed infinity, and total energy tending to the sum of those same components' energies."
+        }
+      ]
     },
     {
       "status": "proved",
