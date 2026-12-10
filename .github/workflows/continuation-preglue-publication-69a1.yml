@@ -1,0 +1,70 @@
+name: Publish continuation preglue metadata and frozen blueprint 69a1
+
+on:
+  push:
+    branches: [codex/continuation-preglue-publication-69a1-v4]
+    paths:
+      - '.github/workflows/continuation-preglue-publication-69a1.yml'
+      - 'tools/lean/continuation_preglue_publish_metadata_69a1.py'
+      - 'tools/lean/continuation_preglue_publish_blobs_69a1.py'
+      - 'ci/lean/continuation-preglue-publication-69a1.json'
+
+permissions: {}
+
+concurrency:
+  group: continuation-preglue-publication-69a1-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  publish-reviewed-blobs:
+    if: github.repository == 'gexahedron/unit-vector-flows-lean' && github.ref == 'refs/heads/codex/continuation-preglue-publication-69a1-v4' && github.event_name == 'push'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: write
+    env:
+      METADATA_CONTROLLER_SHA256: '43cd65aaaf2e49ba0747a15801941c474553cebbbaafce49ff335fa786ba4609'
+      PUBLICATION_SPEC_SHA256: '34b20e64b8a75b012d88b0c2f53d8ca6fdc4f1c6c5e951c7fe4bbff05dc04ab7'
+      PUBLICATION_EXPORTER_SHA256: 'd93a51bd9d99bff8e80aad5d5d3741c10cb87bb6073b1d13248c568b5610ea47'
+    steps:
+      - name: Check out the exact own-branch publication source
+        uses: actions/checkout@v4
+        with:
+          repository: gexahedron/unit-vector-flows-lean
+          ref: ${{ github.sha }}
+          fetch-depth: 1
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify reviewed helper and metadata-input pins before execution
+        run: |
+          python3 - <<'PY'
+          import hashlib, os, re
+          from pathlib import Path
+          for path, key in (
+              ('tools/lean/continuation_preglue_publish_metadata_69a1.py', 'METADATA_CONTROLLER_SHA256'),
+              ('ci/lean/continuation-preglue-publication-69a1.json', 'PUBLICATION_SPEC_SHA256'),
+              ('tools/lean/continuation_preglue_publish_blobs_69a1.py', 'PUBLICATION_EXPORTER_SHA256'),
+          ):
+              expected = os.environ[key]
+              assert re.fullmatch(r'[0-9a-f]{64}', expected) and expected != '0' * 64, 'Inactive helper pin'
+              assert hashlib.sha256(Path(path).read_bytes()).hexdigest() == expected, 'Unreviewed helper bytes'
+          PY
+          python3 -m py_compile tools/lean/continuation_preglue_publish_metadata_69a1.py tools/lean/continuation_preglue_publish_blobs_69a1.py
+      - name: Apply the reviewed target-only metadata delta and run the unchanged normal builder
+        run: python3 tools/lean/continuation_preglue_publish_metadata_69a1.py
+      - name: Validate and create only the thirteen prescribed unreferenced Git blobs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 tools/lean/continuation_preglue_publish_blobs_69a1.py
+      - name: Preserve complete metadata and rendering receipts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: continuation-preglue-publication-69a1-${{ github.run_id }}-${{ github.run_attempt }}
+          path: .preglue-publish-69a1/
+          include-hidden-files: true
+          compression-level: 6
+          retention-days: 30
+          if-no-files-found: warn
