@@ -1,0 +1,121 @@
+{
+  "schema": "cylindrical-continuation-energy-obsolete-ci-controller-review-f3f9/v1",
+  "reviewer": "Independent final-review agent",
+  "status": "source-scope-review-pass-subject-to-immediate-unchanged-target-inventory",
+  "acceptance": "none; this controller is not a Lean check or mathematical evidence",
+  "draft": {
+    "path": ".lean-ci/controller-review/cancel-obsolete-energy-ci-f3f9.yml",
+    "sha256": "c52aa2753d24db098d09cc91f6668d51eb98e7a570136bf791222a0a9fe17347",
+    "publication_path": ".github/workflows/cancel-obsolete-energy-ci-f3f9.yml",
+    "isolated_branch": "astra/cancel-obsolete-energy-ci-f3f9",
+    "never_merge_into_main_or_proof_branch": true
+  },
+  "target": {
+    "repository": "gexahedron/unit-vector-flows-lean",
+    "concurrency_group": "lean-ci-refs/pull/229/merge",
+    "obsolete_live_run_ids": [
+      48480078933,
+      48482652186
+    ],
+    "protected_dedicated_run_id": 48485723771,
+    "protected_dedicated_source": "9bb0df52805218ebd31d69b5eb59ad6628571394",
+    "protected_dedicated_group": "cylindrical-continuation-energy-f3f9-refs/heads/astra/cylindrical-continuation-energy-20261210-f3f9"
+  },
+  "findings": [
+    "The common Lean CI workflow was read directly from source commit 07d3. Its group is lean-ci-${{ github.ref }}; the two live targets are pull_request runs for PR 229, giving the exact target group.",
+    "The group-selection expression, cancel-in-progress expression, and job condition all require the same exact repository, controller branch ref, push event, branch-created flag, and first run attempt.",
+    "Every false guard selects an independent group containing run ID and attempt, disables cancellation, and skips the job. Later pushes and reruns of the original creation event therefore cannot cancel the PR group.",
+    "The dedicated 9bb workflow has a different group prefix, confirmed from its workflow source. The controller cannot cancel it through the selected target group.",
+    "The controller has permissions {}, no checkout, no API calls, no build or Lean command, no proof or common-controller edit, one literal explanation command, and a two-minute job timeout.",
+    "The controller acts on the concurrency group, not immutable individual run IDs. The immediately preceding provider inventory must still contain only the two reviewed obsolete live standard runs. The parent has frozen the primary branch until this operation finishes.",
+    "The initial-creation restriction is operationally one use of this reserved branch name; it is not a permanent tombstone against a deliberate later delete-and-recreate. Do not reuse or recreate this controller branch for future cancellations."
+  ],
+  "provider_snapshot": {
+    "observed_at_utc": "2026-12-10 06:42:06 UTC",
+    "inventory_url": "https://api.github.com/repos/gexahedron/unit-vector-flows-lean/actions/runs?branch=astra%2Fcylindrical-continuation-energy-20261210-f3f9&event=pull_request&per_page=100",
+    "total_count": 3,
+    "returned_count": 3,
+    "complete_first_page": true,
+    "runs": [
+      {
+        "id": 48482652186,
+        "name": "Lean CI",
+        "path": ".github/workflows/lean-ci.yml",
+        "event": "pull_request",
+        "status": "pending",
+        "conclusion": null,
+        "head_branch": "astra/cylindrical-continuation-energy-20261210-f3f9",
+        "head_sha": "787332112a8a08113fd68845673e4fdc3e67353e",
+        "run_attempt": 1,
+        "created_at": "2026-12-10T05:50:49Z",
+        "updated_at": "2026-12-10T05:50:50Z",
+        "html_url": "https://github.com/gexahedron/unit-vector-flows-lean/actions/runs/48482652186",
+        "pull_request_numbers": [
+          229
+        ]
+      },
+      {
+        "id": 48482028093,
+        "name": "Lean CI",
+        "path": ".github/workflows/lean-ci.yml",
+        "event": "pull_request",
+        "status": "completed",
+        "conclusion": "cancelled",
+        "head_branch": "astra/cylindrical-continuation-energy-20261210-f3f9",
+        "head_sha": "6f9a7621fd8a00d5fe4eb29adabb5c5c564fe95c",
+        "run_attempt": 1,
+        "created_at": "2026-12-10T05:45:56Z",
+        "updated_at": "2026-12-10T05:50:50Z",
+        "html_url": "https://github.com/gexahedron/unit-vector-flows-lean/actions/runs/48482028093",
+        "pull_request_numbers": [
+          229
+        ]
+      },
+      {
+        "id": 48480078933,
+        "name": "Lean CI",
+        "path": ".github/workflows/lean-ci.yml",
+        "event": "pull_request",
+        "status": "in_progress",
+        "conclusion": null,
+        "head_branch": "astra/cylindrical-continuation-energy-20261210-f3f9",
+        "head_sha": "07d3ba1ec220978535e96ead74558b5f1132b2bd",
+        "run_attempt": 1,
+        "created_at": "2026-12-10T05:30:36Z",
+        "updated_at": "2026-12-10T05:42:59Z",
+        "html_url": "https://github.com/gexahedron/unit-vector-flows-lean/actions/runs/48480078933",
+        "pull_request_numbers": [
+          229
+        ]
+      }
+    ],
+    "dedicated_run": {
+      "id": 48485723771,
+      "name": "Cylindrical continuation energy (f3f9)",
+      "path": ".github/workflows/cylindrical-continuation-energy-f3f9.yml",
+      "event": "push",
+      "status": "queued",
+      "conclusion": null,
+      "head_branch": "astra/cylindrical-continuation-energy-20261210-f3f9",
+      "head_sha": "9bb0df52805218ebd31d69b5eb59ad6628571394",
+      "run_attempt": 1,
+      "created_at": "2026-12-10T06:14:15Z",
+      "updated_at": "2026-12-10T06:14:15Z",
+      "html_url": "https://github.com/gexahedron/unit-vector-flows-lean/actions/runs/48485723771",
+      "pull_request_numbers": [
+        229
+      ]
+    },
+    "dedicated_observed_at_utc": "2026-12-10 06:41:33 UTC"
+  },
+  "primary_documentation": {
+    "url": "https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/control-workflow-concurrency",
+    "consulted_section": "Only cancel in-progress jobs or runs for the current workflow",
+    "relevance": "GitHub documents that equal concurrency-group names can affect different workflows in one repository. Its cancellation rule therefore supports this exact cross-workflow cleanup and makes the dedicated group's different name significant."
+  },
+  "publication_conditions": [
+    "Recheck the complete live standard-run inventory immediately before creating the isolated controller branch; abort this proposed cleanup if an unreviewed live run has entered the target group.",
+    "Publish exactly the reviewed controller bytes on the previously absent isolated branch; make no primary branch, proof, common-controller, or main change for this operation.",
+    "Record the actual cancellation outcome separately. No cancellation success or build acceptance is inferred from this source review."
+  ]
+}
