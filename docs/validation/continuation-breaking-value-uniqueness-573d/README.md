@@ -54,13 +54,21 @@ This job transported already reviewed metadata on the contribution branch. It di
 
 Main advanced to `66fd24c6e772ed443a11acc99ccca074eee4425a` through PR #219 while this contribution was finishing. Its 35 new Lean modules, Conditional physical-phase action and all peer evidence are preserved. No previously compiled source, controller, toolchain, frozen layout or mathematical-reference input changed. Reconciliation seed `14ffd2e9e8913e43f3497ca622febe0be88e5962` retains every current-main entry together with the exact 156 owned nonmetadata paths.
 
-The normal blueprint builder passed again on this baseline. Independent review confirms the exact same accepted uniqueness node and original five prerequisites, all 790 peer active contracts, 3,127 existing source fingerprints, peer catalogue source evidence, and unchanged geometry. Combined active counts are **608 Proved, 15 Conditional and 168 Open**, with 791 nodes and 2,340 arrows. This contribution changes one action from Open to Conditional relative to the concurrent main.
+The normal blueprint builder passed again on this baseline. Independent review confirms the exact same accepted uniqueness node and original five prerequisites, all 790 peer active contracts, 3,127 existing source fingerprints, peer catalogue source evidence, and unchanged geometry. At that reconciliation, combined active counts were **608 Proved, 15 Conditional and 168 Open**, with 791 nodes and 2,340 arrows. This contribution changes one action from Open to Conditional relative to the concurrent main.
 
 [Reconciliation publication run 48467675588, attempt 1](https://github.com/gexahedron/unit-vector-flows-lean/actions/runs/48467675588) succeeded and published `141472b029b43140504466e319830d0702b0a937`, with exact independently predicted tree `0bd05b7d32c92fad0e12ca71645153d15d9fb0a4`. `publication-reconcile-66fd/` holds the independent candidate acceptance, actual normal-build receipt, manifest and bounded payload. `reconciliation-final/` retains provider run/job/artifact records, the actual complete job log and independent remote readback.
 
 The workspace went offline after the reviewed package was durable. The final metadata readback therefore uses the authenticated provider records, actual successful helper stdout and exact Git commit/tree identities. Artifact 16366346323 is reported by GitHub as 4,489 bytes with SHA-256 `ccfaa07707dc67c16bc7fd117bada3169d776beca226258fd284af313a18ff2a`; this final receipt ZIP is not claimed downloaded or locally rehashed. The complete native proof artifact and its prior independent verification remain preserved above.
 
 While the publisher waited for a runner, main `717b24503cb7d36351ad7780c12c8680666de581` added only `JainFirst/Unconditional/DiscNonlinear/DiscSpliceCutoffFixedTransitionScaleLower.lean` (blob `c6a3c236a82fc78ec27e95b5c7c9722de5e23a7d`). That exact peer file is retained in the final integration. No accepted mathematical source or compiler gate changes; native acceptance remains bound to run 48456081570.
+
+## Integration on the simplified main
+
+PR #225 advanced main to `6065574c66934524c0000a56478c4b00d0681364` and reduced the proof by fourteen Open obligations. Its new active graph has 779 nodes and 2,207 arrows, with 615 Proved, 9 Conditional and 155 Open. The entire value-uniqueness node, its original five prerequisites and its active contract survived unchanged.
+
+Applying this same accepted uniqueness deduction to that authoritative baseline yields **615 Proved, 10 Conditional and 154 Open**. This contribution accounts for one Open-to-Conditional change; the separate fourteen-obligation reduction belongs to PR #225. The latest integration preserves every pruned record, changed surviving action, frozen position, retained edge, archive, mathematical reference and peer source.
+
+The exact latest six output files are bound by the independent candidate acceptance and actual normal-builder receipt in `publication-reconcile-6065/`. The native proof acceptance remains the original successful five-root run 48456081570 on its recorded integration. Later metadata publication does not claim another Lean run.
 
 ## Historical checkpoints
 
