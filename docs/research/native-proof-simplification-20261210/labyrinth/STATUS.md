@@ -1,6 +1,6 @@
 # Labyrinth status
 
-Generated 2026-12-10T05:16:57Z by `labyrinth/lab.py build`. Do not edit by hand.
+Generated 2026-12-10T06:11:46Z by `labyrinth/lab.py build`. Do not edit by hand.
 
 ## The frontier
 
@@ -8,6 +8,7 @@ Generated 2026-12-10T05:16:57Z by `labyrinth/lab.py build`. Do not edit by hand.
 |---|---|---|---|---|---|---|---|---|
 | Starting ledger | 156 | 1 | 0 | 0 | 0 | 155 | 0.6% | lower_proved 0, upper 155, upper_kind baseline action count |
 | Reviewed eight-cut pass; not proof-completion percentage | 156 | 2 | 0 | 0 | 0 | 154 | 1.3% | lower_proved 8, upper 155, upper_kind baseline Open-action count |
+| Second eight-cut pass; not proof-completion percentage | 147 | 2 | 0 | 0 | 0 | 145 | 1.4% | lower_proved 8, upper 146, upper_kind this pass baseline Open-action count |
 
 ## Conjectures (0)
 
@@ -26,11 +27,12 @@ Generated 2026-12-10T05:16:57Z by `labyrinth/lab.py build`. Do not edit by hand.
 ## Hunches (speculation, not claims) (0)
 
 
-## Dead ends (refuted) (1)
+## Dead ends (refuted) (2)
 
 - **Old one-sided-retract replacement still adds three geometric gaps** [`d.global-route`, no demonstrated net decrease] Current accepted progress does not supply the actual outgoing native attachment, counted endpoint regularity and independent weighted retract. Removing three old Open actions still adds three obligations before further source gaps.
+- **Nonuniform Newton alone does not give uniform coverage uniqueness** [`d.nonuniform-coverage`, refuted as a general implication] For epsilon=t^8, f_t(x)=t*x-x^2-t^4 has inverse-centre norm1/t, uniform quadratic remainder and M^2*sqrt(epsilon)=t^2→0, yet two positive roots in(0,t). Both roots tend to0. Thus these estimates alone cannot give one fixed value tolerance selecting the Newton branch.
 
-## Recent events (9 total)
+## Recent events (19 total)
 
 - 2026-12-10T04:48 · proposed · Start next mathematical simplification pass from155Open; no Astra consultations; preserve full proof and account for every adapter.
 - 2026-12-10T05:07 · reviewed · Independent source/contract referee accepts four native consequence/assembly cuts; broader moving-label promotion held for owned-origin qualification.
@@ -41,3 +43,13 @@ Generated 2026-12-10T05:16:57Z by `labyrinth/lab.py build`. Do not edit by hand.
 - 2026-12-10T05:07 · monitor · PR185 actual successful artifact reconciled; independent acceptance remains pending and is excluded from this simplification batch.
 - 2026-12-10T05:14 · reviewed · Independent preservation PASS for the eight-cut snapshot: all 771 surviving node trees / 2105 shared edge trees and 11,166 protected files retained. Current-main PR199 integrated separately with exact native proof record; combined 615/146/10.
 - 2026-12-10T05:16 · reviewed · Final independent peer-integration PASS: exact peer proof/source acceptance retained; other770actions and frozen layout equal the reviewed snapshot. Ready to publish eight cuts.
+- 2026-12-10T05:32 · proposed · Start second pass from current main1d8a17ec:146Open; previous pass merged227and refreshed exact local file. No Astra. Audit inverse scope, joint charts, energy/topological assembly and accepted same-witness producer.
+- 2026-12-10T05:53 · reviewed · Independent inverse-scope review accepts removal of the unused stronger all-node intermediate; actual normalized inverse and its norm obstruction stay Open.
+- 2026-12-10T05:53 · reviewed · Independent compactness/chart-cover review accepts two contract-level corollaries while preserving original metrizable topology, actual joint homeomorphism gate and all extraction/energy obligations.
+- 2026-12-10T05:53 · reviewed · Composition recovery energy follows by required compactness, exact index0, retained extraction and canonical fixed-window jet identification; end-breaking capture remains unpaid.
+- 2026-12-10T05:53 · reviewed · Three native disc deductions use existing Strip record fields, arbitrary-region map continuity and accepted uniform forward tube bounds; actual correction/inverse/smooth recovery stay Open.
+- 2026-12-10T05:53 · question · H fixed-index energy is a direct degree/index consequence under the exact shared cap-reference attachment; broader eight compact-K cases still need their full-chord corrected-area bridge.
+- 2026-12-10T06:09 · modified · Applied eight reviewed retirements:146→138Open,763nodes/2049arrows. Original builder passes with all frozen positions and within-panel directions unchanged.
+- 2026-12-10T06:09 · reviewed · Kept every original Open prerequisite; inlined only three already checked PDE/energy application links at map interfaces, retaining both Conditional records unchanged at the quotient interface.
+- 2026-12-10T06:09 · refuted · Exact two-root example disproves inferring uniform uniqueness/coverage merely from nonuniform Newton smallness.
+- 2026-12-10T06:11 · reviewed · Final independent preservation PASS 29/29:763 frozen node trees and 2029 shared old arrow trees exact; all original Open prerequisites and 13,367 protected production files unchanged. Three checked Conditional application links explicitly inlined.
