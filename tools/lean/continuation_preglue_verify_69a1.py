@@ -42,12 +42,12 @@ SHORT_HASHES = {
     "Windows": "d90989ccc30c8fddcf414e75b3307afaeaea1e330966555a39a7b84c834e3135",
     "NativeComparison": "490296ebde80751331974ae8216831fc2216e8499f14fb0b5af0e964d753fd16",
     "NativeConfinement": "32bb803e60962fec5a4950c69d8ed91f77d8022266f6d5221436743e26288eec",
-    "CompactControl": "720547f926f19659792b5ec2cd17b7429128e218ecce15c1db58e6dedfda7a05",
-    "MovingControl": "79285c320a2452e2adfd6fe59da65c63778ab0a68cb04d5bc2cfc3830b0db75c",
-    "PaperControl": "577b3a447fa7d5879f29f787839a3453ae77a5d43e58000809548ac749565200",
+    "CompactControl": "715103f9d1c956f41b5512a01639ef1d2476a57feeb66d29fb2a85881b313ca2",
+    "MovingControl": "b6e806b36284d9a823fd0aa57c9c4caebd3929a04e1f079c8dfd1ea5840f090c",
+    "PaperControl": "ddc3dc21b7a3492c3b1895c75775c7609f2c5ae8a37ece788de1d44cf82d340a",
     "NativeProperty": "fda9543b25d4ef8d1d59a96279722ddd4d1f16d27cb3855d43d519bf2ea65575",
-    "Paper": "7dbcb0c933355b83b5604b8d6211a6075344ccf7cdb77503899c1ef654ae5b89",
-    "OriginalConvergence": "5886245a0594eaec89ef8701549dd16643cb5187d91aa26f60f1967df92b111b",
+    "Paper": "72cadf8c51dbb435a735bb4af2aab1010e0697954c4dac8088981660a93f2574",
+    "OriginalConvergence": "d4a548cb825de34eaf129108646be851a10e693cee6e8bba0b0d41cc6c168926",
     "Audit": "60ec822e96fa67e74639d8fb65302599a27a819df5c06b368cdd4ac617c43b0d",
 }
 SOURCE_HASHES = {PREFIX + name: value for name, value in SHORT_HASHES.items()}
