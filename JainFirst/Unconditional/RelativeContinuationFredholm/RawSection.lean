@@ -108,6 +108,7 @@ theorem statePotential_readout (z : Point) :
     (hasFDerivAt_const _ _).prodMk (hasFDerivAt_id 0)
   exact (hd.comp 0 hg).fderiv
 
+omit [FiniteDimensional ℝ E] [ProperSpace E] [ProperSpace Z] in
 theorem statePotential_smooth : ContDiffOn ℝ ∞ C.statePotential closedStrip := by
   have hd := C.zeroth_smooth.fderiv_of_isOpen (m := ∞)
     (C.domain_open.prod isOpen_ball) (by simp)
@@ -117,6 +118,7 @@ theorem statePotential_smooth : ContDiffOn ℝ ∞ C.statePotential closedStrip 
         (contDiffOn_const (c := ContinuousLinearMap.inr ℝ Z E))
   exact h.congr (fun z _ ↦ C.statePotential_readout z)
 
+omit [FiniteDimensional ℝ E] [ProperSpace E] in
 /-- The bounded coefficients are derived from the retained compact
 background and its original coefficient domain. -/
 theorem exists_stateCoefficient_bound : ∃ B C₀ : ℝ, 0 ≤ B ∧ 0 ≤ C₀ ∧

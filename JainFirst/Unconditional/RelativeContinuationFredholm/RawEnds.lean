@@ -48,6 +48,7 @@ namespace SpatialCoefficients
 
 variable {S : SpatialStripTube I (M := M) δ planes}
 
+omit [FiniteDimensional ℝ E] [ProperSpace E] in
 theorem stateCoefficient_limit_of_fullBackground
     (C : SpatialCoefficients (Z := Z) S)
     (out : Bool) (a : ℝ → Z) {ρ : ℝ → ℝ} (hρ : Tendsto ρ (tail out) (𝓝 0))
@@ -234,8 +235,8 @@ theorem stateOperator_isFredholm_of_actualNormalizedEnds
     (C : SpatialCoefficients (Z := Z) S)
     (hδ : 0 ≤ δ) {r : ℝ} (hr : 0 < r)
     (form : Point → SymplecticForm E) (J : Point → AlmostComplexStructure E)
-    (hPrincipal : ∀ z ∈ closedStrip, C.statePrincipal z = stripAlmostComplexPrincipal J z)
-    (hComp : ∀ z ∈ closedStrip, (form z).Compatible (J z))
+    (hPrincipal : ∀ z ∈ JainFirst.Floer.closedStrip, C.statePrincipal z = stripAlmostComplexPrincipal J z)
+    (hComp : ∀ z ∈ JainFirst.Floer.closedStrip, (form z).Compatible (J z))
     (hLag : ∀ b s, (form (s, if b = true then (1 : ℝ) else 0)).IsLagrangian (planes b s))
     (β : Bool → ℝ → Z) (hβ : ∀ p, ContDiffOn ℝ ∞ (β p) Width)
     (hTail : ∀ p, ∃ B ≥ 0, ∀ᶠ s in tail p, ∀ t ∈ Width, ‖C.background (s,t) - β p t‖ ≤ B * Real.exp (-r * |s|))
@@ -251,7 +252,7 @@ theorem stateOperator_isFredholm_of_actualNormalizedEnds
         (fun t ↦ fderiv ℝ (fun x : E ↦ C.zeroth (β p t, x)) 0)) : C.stateOperator.IsFredholm := by
   classical
   let Jp := stripAlmostComplexPrincipal J
-  have hJp (z : Point) (hz : z ∈ closedStrip) : C.statePrincipal z = Jp z := hPrincipal z hz
+  have hJp (z : Point) (hz : z ∈ JainFirst.Floer.closedStrip) : C.statePrincipal z = Jp z := hPrincipal z hz
   have hF (p : Bool) :
       ∃ F : SignedContinuationTimeEndFrame p (if p then δ else -δ) r planes C.statePrincipal,
         ∃ B ≥ (0 : ℝ), ∀ z ∈ ({z | F.depth < signedStripTailLength (!p) z} ∩ openStrip),

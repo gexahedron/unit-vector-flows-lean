@@ -3,6 +3,7 @@ module
 public import JainFirst.Unconditional.RelativeContinuationFredholm.RawSection
 public import JainFirst.Floer.ContinuationCore
 public import JainFirst.Pairwise.HamiltonianImageContinuationWeightedChain
+public import JainFirst.Pairwise.CobordismFixedBoundaryAmbientLeftInverse
 import all JainFirst.Pairwise.NativeSelectedContinuationSectionCoefficients
 import all JainFirst.Pairwise.HamiltonianImageContinuationWeightedChain
 
@@ -75,9 +76,9 @@ theorem SpatialCoefficients.statePrincipal_eq_native_on_closedStrip
         change q (χ z, 0) ∈ U
         rw [hRead z hz 0 (mem_ball_self S.radius_pos)]
         exact hiU (mem_range_self _)⟩)
-  let Φ (z : Point) := (cobordismFixedBoundary_smoothLeftInverse (V z)).comp ((Ja (z, X0 z)).comp (V z))
+  let Φ (z : Point) := (JainFirst.Pairwise.cobordismFixedBoundary_smoothLeftInverse (V z)).comp ((Ja (z, X0 z)).comp (V z))
   have hΦ : ContDiffOn ℝ ∞ Φ closedStrip :=
-    (contDiffOn_cobordismFixedBoundary_smoothLeftInverse.comp hV hIn).clm_comp (hJ0.clm_comp hV)
+    (JainFirst.Pairwise.contDiffOn_cobordismFixedBoundary_smoothLeftInverse.comp hV hIn).clm_comp (hJ0.clm_comp hV)
   have hEqual (z : Point) (hz : z ∈ closedStrip) :
       Φ z = S.continuationPrincipalInFrame D z 0 := by
     let h0 : (0 : E) ∈ ball 0 S.radius := mem_ball_self S.radius_pos
@@ -86,7 +87,7 @@ theorem SpatialCoefficients.statePrincipal_eq_native_on_closedStrip
     have hV' (v : E) : V z v = di (e.symm v) :=
       vertical_matches_frame q S i i.contMDiff χ hq hRead hz h0 v
     have hl (v : TangentSpace I (x z)) :
-        cobordismFixedBoundary_smoothLeftInverse (V z) (di v) = e v :=
+        JainFirst.Pairwise.cobordismFixedBoundary_smoothLeftInverse (V z) (di v) = e v :=
       inverse_matches_frame q S i i.contMDiff χ hq hRead hz h0 (hIn z hz) v
     have hJa' (v : TangentSpace I (x z)) :
         Ja (z, i (x z)) (di v) = di (D.complexStructure.tangentEndomorphism (z, x z) v) :=
@@ -96,7 +97,7 @@ theorem SpatialCoefficients.statePrincipal_eq_native_on_closedStrip
     apply ContinuousLinearMap.ext
     intro v
     simp only [SpatialStripTube.continuationPrincipalInFrame, dite_eq_left h0]
-    change cobordismFixedBoundary_smoothLeftInverse (V z) (Ja (z, X0 z) (V z v)) =
+    change JainFirst.Pairwise.cobordismFixedBoundary_smoothLeftInverse (V z) (Ja (z, X0 z) (V z v)) =
       e (D.complexStructure.tangentEndomorphism (z, x z) (e.symm v))
     rw [hx, hV', hJa', hl]
   have hOpen : EqOn C.statePrincipal Φ openStrip := by
@@ -149,9 +150,9 @@ theorem SpatialCoefficients.statePrincipal_eq_native_on_closedStrip_of_readoutTu
         change q (χ z, 0) ∈ U
         rw [hRead z hz 0 (mem_ball_self T.radius_pos)]
         exact hiU (mem_range_self _)⟩)
-  let Φ (z : Point) := (cobordismFixedBoundary_smoothLeftInverse (V z)).comp ((Ja (z, X0 z)).comp (V z))
+  let Φ (z : Point) := (JainFirst.Pairwise.cobordismFixedBoundary_smoothLeftInverse (V z)).comp ((Ja (z, X0 z)).comp (V z))
   have hΦ : ContDiffOn ℝ ∞ Φ closedStrip :=
-    (contDiffOn_cobordismFixedBoundary_smoothLeftInverse.comp hV hIn).clm_comp (hJ0.clm_comp hV)
+    (JainFirst.Pairwise.contDiffOn_cobordismFixedBoundary_smoothLeftInverse.comp hV hIn).clm_comp (hJ0.clm_comp hV)
   have hEqual (z : Point) (hz : z ∈ closedStrip) :
       Φ z = T.continuationPrincipalInFrame D z 0 := by
     let h0 : (0 : E) ∈ ball 0 T.radius := mem_ball_self T.radius_pos
@@ -160,7 +161,7 @@ theorem SpatialCoefficients.statePrincipal_eq_native_on_closedStrip_of_readoutTu
     have hV' (v : E) : V z v = di (e.symm v) :=
       vertical_matches_frame q T i i.contMDiff χ hq hRead hz h0 v
     have hl (v : TangentSpace I (x z)) :
-        cobordismFixedBoundary_smoothLeftInverse (V z) (di v) = e v :=
+        JainFirst.Pairwise.cobordismFixedBoundary_smoothLeftInverse (V z) (di v) = e v :=
       inverse_matches_frame q T i i.contMDiff χ hq hRead hz h0 (hIn z hz) v
     have hJa' (v : TangentSpace I (x z)) :
         Ja (z, i (x z)) (di v) = di (D.complexStructure.tangentEndomorphism (z, x z) v) :=
@@ -170,7 +171,7 @@ theorem SpatialCoefficients.statePrincipal_eq_native_on_closedStrip_of_readoutTu
     apply ContinuousLinearMap.ext
     intro v
     simp only [SpatialStripTube.continuationPrincipalInFrame, dite_eq_left h0]
-    change cobordismFixedBoundary_smoothLeftInverse (V z) (Ja (z, X0 z) (V z v)) =
+    change JainFirst.Pairwise.cobordismFixedBoundary_smoothLeftInverse (V z) (Ja (z, X0 z) (V z v)) =
       e (D.complexStructure.tangentEndomorphism (z, x z) (e.symm v))
     rw [hx, hV', hJa', hl]
   have hOpen : EqOn C.statePrincipal Φ openStrip := by
