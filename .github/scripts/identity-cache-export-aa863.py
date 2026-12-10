@@ -18,15 +18,15 @@ import zipfile
 
 REPOSITORY = "gexahedron/unit-vector-flows-lean"
 BRANCH = "codex/identity-cache-transport-20261210-aa863"
-SOURCE = "a14704f62ecdfda050ceb353c2e7cb522b1807fe"
-DONOR_RUN = 48499944792
-DONOR_ARTIFACT = 16382561573
-DONOR_SOURCE = "8b58ed06c72d5c2501f7f0242c073159b252b9b2"
-DONOR_HELPER = "0ba55633c6a0800fc04736e062da31072be6d426"
-DONOR_INNER_SHA = "25b3beb67216d1ccdce842074c20295f41f277b78864e6e3c988a4cc29686b73"
-DONOR_INNER_BYTES = 3639093144
-DONOR_BYTES = 3639093502
-DONOR_SHA = "169e02de19648889a4dd7550144474e4f442a9d52ef15caad6afdc7bcedbe2f6"
+SOURCE = "2c4efc30e1ae9765bc23910c353b79ac030068a8"
+DONOR_RUN = 48507908824
+DONOR_ARTIFACT = 16386625122
+DONOR_SOURCE = "a14704f62ecdfda050ceb353c2e7cb522b1807fe"
+DONOR_HELPER = "a3ecbd7f68e1eba60a8191106835eb4cce33920a"
+DONOR_INNER_SHA = "e03ea792ac50583269a568170bec24f5d6c6139601bc6fa8bb617d62d9fec8c8"
+DONOR_INNER_BYTES = 3638976051
+DONOR_BYTES = 3638976409
+DONOR_SHA = "ee39d3fb4cc79037e154d9eef61513fdaa6e28b3e18a89a45a0f9e81301f469d"
 COMPILER = "db7f559d05795e7af52e42bc966c90240a39dcb9712161c54c97afa546e20c00"
 ABI = "46bc52e7df9951794fac271d46a5013a"
 CONFIG = {
@@ -120,13 +120,13 @@ def artifact_names(value):
 
 
 def prepare_donor(source, work, output):
-    # The combined v10 checkpoint preserves the authenticated native baseline
+    # The combined v11 checkpoint preserves the authenticated native baseline
     # and bounded progress. Its failed proof diagnostics grant no acceptance.
     donor = {
         "run": DONOR_RUN, "artifact": DONOR_ARTIFACT, "source": DONOR_SOURCE,
         "head": DONOR_HELPER, "branch": BRANCH,
         "workflow": ".github/workflows/identity-cache-export-aa863.yml",
-        "conclusion": "failure", "name": "identity-cache-aa863-native-checkpoint-48499944792-1",
+        "conclusion": "failure", "name": "identity-cache-aa863-native-checkpoint-48507908824-1",
         "bytes": DONOR_BYTES, "sha256": DONOR_SHA,
         "inner_bytes": DONOR_INNER_BYTES, "inner_sha256": DONOR_INNER_SHA,
     }
