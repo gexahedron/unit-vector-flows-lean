@@ -33,6 +33,8 @@ python docs/validation/relative-universal-f0de/checkpoint-20261210/integration-t
   --output .lean-ci/relative-universal-replayed-draft
 ```
 
+The capsule and reconstructor also passed an independent source review and a separate exact-byte replay against all six previously reviewed outputs; the receipt is preserved in this checkpoint.
+
 The destination must not exist. This writes an isolated inactive proposal and verifies the exact previously reviewed hashes. It does not run Lean, change the checkout, accept proof evidence or replace the required final actual `blueprint/build.py` build.
 
 ## Diagnostic research
@@ -40,3 +42,4 @@ The destination must not exist. This writes an isolated inactive proposal and ve
 The inventory and expression-DAG notes are fallback designs, supported by the pinned Lean sources. They are not active repairs. The metadata-free design must reject every metadata node, reconstruct literal expression/name/level constructors from the emitted JSON, and pass exact structural roundtrip before a payload could be accepted. The compiler pipeline does not guarantee that the actual types are metadata-free.
 
 Fresh phase evidence must first identify the remaining failure, if any. Neither source research nor partial output can replace the complete audit and independent original-contract/evidence review.
+
