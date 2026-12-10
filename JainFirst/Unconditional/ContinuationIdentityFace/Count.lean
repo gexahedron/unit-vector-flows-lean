@@ -74,7 +74,8 @@ theorem stationary_levelIndex_zero_of_chainEnergyIndex
     (u : Strip A input output) (hu : ¬ u.Nonstationary) :
     levelIndex D j₀ j₁ hRange₀ hRange₁ selection u = 0 := by
   have hs := stationaryStrip_of_not_nonstationary A u hu
-  obtain rfl : output = input := SplitProduct.stationaryStrip_endpoints A u hs
+  have hEndpoints : output = input := SplitProduct.stationaryStrip_endpoints A u hs
+  subst output
   have hEnergy : u.energy = 0 :=
     (congrArg Strip.energy (chordStationaryStrip_unique A input u hs)).trans
       (chordStationaryStrip_energy A input)

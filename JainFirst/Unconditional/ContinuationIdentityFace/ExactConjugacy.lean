@@ -17,7 +17,7 @@ the second section.
 @[expose] public noncomputable section
 
 open Filter Function Manifold MeasureTheory Set TauCeti Topology
-open scoped ContDiff ENNReal Manifold
+open scoped BoundedContinuousFunction ContDiff ENNReal Manifold
 
 namespace JainFirst.Unconditional.ContinuationIdentityFace
 
@@ -44,7 +44,7 @@ private theorem pointJet_fibreMap {a : Point → E →L[ℝ] E} {η : Point → 
     (ha : DifferentiableAt ℝ a z) (hη : DifferentiableAt ℝ η z) :
     pointJet (fun w ↦ a w (η w)) z = stripFibreJetField a z (pointJet η z) := by
   have hd := (ha.hasFDerivAt.clm_apply hη.hasFDerivAt).fderiv
-  simp only [pointJet, stripFibreJetField_apply, hd, ContinuousLinearMap.add_apply,
+  simp only [pointJet, stripFibreJetField_apply, hd, add_apply,
     ContinuousLinearMap.comp_apply, ContinuousLinearMap.flip_apply]
 
 private theorem exists_smooth_pointJet (z : Point) (v : E × E × E) :
@@ -55,9 +55,10 @@ private theorem exists_smooth_pointJet (z : Point) (v : E × E × E) :
   let η : Point → E := fun w ↦ v.1 + L (w - z)
   have hη : ContDiff ℝ ∞ η :=
     contDiff_const.add (L.contDiff.comp (contDiff_id.sub contDiff_const))
+  have hL : HasFDerivAt L L (z - z) := L.hasFDerivAt
   have hd : HasFDerivAt η L z := by
     simpa only [η, ContinuousLinearMap.comp_id] using
-      ((L.hasFDerivAt (z - z)).comp z ((hasFDerivAt_id z).sub_const z)).const_add v.1
+      (hL.comp z ((hasFDerivAt_id z).sub_const z)).const_add v.1
   refine ⟨η, hη, ?_⟩
   rw [pointJet, hd.fderiv]
   simp [η, L]
@@ -96,7 +97,7 @@ private theorem selectionTube_ambientResidual_zero
     {z : Point} (hz : z ∈ openStrip) :
     tubeAmbientResidual Jt (selectionTube T) z (0 : E × E × E) = 0 := by
   have hzc : z ∈ Floer.closedStrip := Ioo_subset_Icc_self hz
-  have hn := stripClosed_mem_nhds hz
+  have hn := JainFirst.Unconditional.CylindricalRegularity.Conjugacy.closedStrip_mem_nhds hz
   have hτ : DifferentiableAt ℝ (selectionTube T) (z, (0 : E)) :=
     ((contDiffOn_selectionTube T u.smooth).contDiffAt
       (prod_mem_nhds hn univ_mem)).differentiableAt (by simp)
@@ -178,7 +179,7 @@ theorem centreSymbols_intertwine_ambientFrameGauge
   filter_upwards [hσ, hσ', openStrip_ae] with z hDz hDz' hz
   intro v
   have hzc : z ∈ Floer.closedStrip := Ioo_subset_Icc_self hz
-  have hn := stripClosed_mem_nhds hz
+  have hn := JainFirst.Unconditional.CylindricalRegularity.Conjugacy.closedStrip_mem_nhds hz
   obtain ⟨η, hη, hηjet⟩ := exists_smooth_pointJet z v
   let ζ : Point → E := fun w ↦ ambientFrameGauge F G w (η w)
   have hg : ContDiffAt ℝ ∞ (ambientFrameGauge F G) z :=

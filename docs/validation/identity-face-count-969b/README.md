@@ -124,6 +124,33 @@ unchanged upstream dependency files is recorded in `peer-v14-review/`.
 That review is limited to the exact tested dependency slice and does not
 accept this still-unchecked count or change the peer action's ownership.
 
+Run [48555161614](https://github.com/gexahedron/unit-vector-flows-lean/actions/runs/48555161614),
+attempt 1, helper `6ab83bfa2e0b92bad4ba5002a22695adb16e6c72`, checked
+source `fd29d01c2f44941901e83f1fdf1ac4c22f588936`. All 32 dependency
+warmups and eight owned incremental roots passed, including `FrameGauge`,
+`Index` and `Selected`. `Count` and `ExactConjugacy` failed;
+`RetainedComparison` and `NativeCount` remained blocked. Fresh checks and
+Audit did not run. The complete compact diagnostic record is preserved in
+`retry3-feedback/`.
+
+The diagnostic artifact is `16410942126`, 9,878,751 bytes, SHA256
+`9865cc0fcc6a4c83f668b8c93122b25315817bb4d886ddda82d32bd49f092d1a`;
+its guard SHA256 is
+`18a47f6ab3d4ade3aba1351a841b4dd7e220f0b0911731dd8bccd966c3d7eeec`.
+The next Count repair substitutes the output chord while retaining the
+input chord used by its stationary calculation. ExactConjugacy uses the
+existing public closed-strip neighborhood theorem, the canonical bounded
+continuous function norm scope, an explicitly typed linear derivative,
+and the current nondeprecated addition simplification lemma. These edits
+preserve the intended hypotheses and exact operators; a new compiler run
+is still required.
+
+The upstream owner merged PR #205 at main commit
+`188fe6093c418124f56034e20da6e59f71b024e6`. All fourteen imported source
+blobs were rechecked against that main and match V14 exactly. Integration
+therefore needs no separate dependency overlay. Its own action is retained
+with the upstream owner's Conditional status and original prerequisites.
+
 The complete 59-member diagnostic archive is artifact `16405526229`,
 4,924,176 bytes, SHA256
 `dde1243eedb7e808d44570191cb7e8cbff078dbe7283272ee2cdff66c9b02559`.
