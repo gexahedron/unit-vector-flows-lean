@@ -62,7 +62,7 @@ CONTROLS = {
 }
 HEADROOM = 6 * 1024**3
 NATIVE_RETRY_SCOPE = 'tools/lean/disc_raw_full_convergence_ea06_native_retry.json'
-NATIVE_RETRY_SCOPE_SHA256 = 'a7568250722cfa010bf55e42c4fc053a316f160a9696fdf8a68e4da6367c98e8'
+NATIVE_RETRY_SCOPE_SHA256 = '228c3b73843f463aa144c5e28e9baf57b91a22defd410dde6d0720e0194d1896'
 
 
 def sha(path):
