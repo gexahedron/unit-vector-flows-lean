@@ -28,11 +28,13 @@ Missing records, unknown/foreign message boundaries, actual compiler diagnostic
 headers, unexpected axioms, count mismatches, and capture-limit overflow fail.
 Anchored diagnostics leave quoted text inside JSON/body fields untouched.
 
-The focused standard-library tests use synthetic records in the exact pinned
-formats and make no GitHub or Lean calls. They check all68 expected checks/65
+The 31 focused standard-library tests use synthetic records in the exact pinned
+formats and tiny archive fixtures, and make no GitHub or Lean calls. They check all68 expected checks/65
 distinct heads, complete bare native logInfo messages, long JSON records, raw
 multiline spans, missing/private/body records, custom axioms, diagnostic
-boundaries, and cached/future/private-companion import rejection. These tests
+boundaries, cached/future/private-companion import rejection, complete47-member
+archive traversal, corrupted unselected cache bytes, missing owned logs and unsafe
+archive paths. These tests
 validate receiver behavior; they are not proof or compiler acceptance evidence.
 
 The retained-evidence budget reserves2MiB for the final small status and file

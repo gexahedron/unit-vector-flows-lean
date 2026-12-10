@@ -275,5 +275,91 @@ class DisabledExecution(unittest.TestCase):
             R.validate_request(request, INVENTORY_RAW)
 
 
+
+class CheckpointIntegrity(unittest.TestCase):
+    def make_archive(self, directory, corrupt_cache=False, missing_owned_log=False, unsafe_member=False):
+        request = copy.deepcopy(REQUEST)
+        p = request["provider_to_bind"]
+        p.update(run_id=1, run_attempt=1, job_id=2, artifact_id=3,
+                 artifact_name="lean-checkpoint-1", run_tag="123",
+                 actual_workflow_commit="a" * 40, compiled_checkout="a" * 40,
+                 producer_workspace_prefix="/home/runner/work/repo/repo",
+                 producer_state_prefix="/home/runner/work/repo/repo/.lean-ci")
+        compiler = request["expected_compiler"]
+        identity = {"schema": R.SCHEMA, "platform": "Linux", "architecture": "x86_64",
+                    "compiler_version": "synthetic fixture only", "lake_version": "synthetic fixture only",
+                    "compiler_sha256": compiler["compiler_sha256"],
+                    "configuration": compiler["configuration_sha256"]}
+        # This isolated archive-stage fixture is not admitted as a provider request.
+        compiler["abi"] = R.sha(json.dumps(identity, sort_keys=True).encode())[:32]
+        prefix = "runs/123/"
+        bodies = {prefix + name: b"{}" for name in
+                  ("plan.json", "summary.json", "strict-results.json", "strict-inherited.json")}
+        bodies.update({prefix + "logs/" + module + ".log": b""
+                       for module in request["expected_scope"]["sorted_plan_roots"]})
+        if missing_owned_log:
+            del bodies[prefix + "logs/" + request["expected_scope"]["audits"][-1] + ".log"]
+        cache_name = "cache/" + compiler["abi"] + "/artifact.bin"
+        if unsafe_member:
+            cache_name = "cache/" + compiler["abi"] + "/../escape.bin"
+        bodies[cache_name] = b"every unselected cache byte must be checked"
+        member_hashes = {name: R.sha(raw) for name, raw in bodies.items()}
+        if corrupt_cache:
+            bodies[cache_name] = b"corrupted otherwise-unselected cache bytes"
+        producer = {"GITHUB_REPOSITORY": R.REPO, "GITHUB_RUN_ID": "1",
+                    "GITHUB_RUN_ATTEMPT": "1", "GITHUB_EVENT_NAME": "push",
+                    "GITHUB_SHA": "a" * 40, "GITHUB_WORKFLOW_SHA": "a" * 40}
+        marker = {"schema": R.SCHEMA, "source_commit": "a" * 40,
+                  "acceptance": "cache-and-progress-only", "producer": producer,
+                  "identity": identity, "files_sha256": member_hashes}
+        p["checkpoint_file_count"] = len(bodies)
+        buffer = io.BytesIO()
+        with R.tarfile.open(fileobj=buffer, mode="w:gz") as archive:
+            for name, raw in [("checkpoint.json", R.encoded(marker)), *bodies.items()]:
+                entry = R.tarfile.TarInfo(name)
+                entry.size = len(raw)
+                archive.addfile(entry, io.BytesIO(raw))
+        tar_bytes = buffer.getvalue()
+        p["checkpoint_tar_sha256"] = R.sha(tar_bytes)
+        p["checkpoint_tar_bytes"] = len(tar_bytes)
+        archive_path = Path(directory) / "provider.zip"
+        with R.zipfile.ZipFile(archive_path, "w") as archive:
+            archive.writestr("checkpoint.tar.gz", tar_bytes)
+            archive.writestr("checkpoint.sha256", p["checkpoint_tar_sha256"] + "  checkpoint.tar.gz\n")
+        return request, archive_path, len(bodies)
+
+    def test_complete_archive_stage_hashes_all_regular_members(self):
+        with tempfile.TemporaryDirectory() as directory:
+            request, archive, count = self.make_archive(directory)
+            store = R.EvidenceStore(Path(directory) / "evidence", 8 * 1024**2)
+            result = R.inspect_checkpoint(archive, request, store)
+            self.assertEqual(result["verified_file_count"], count)
+            self.assertEqual(count, 47)
+            self.assertFalse(any(name.startswith("cache/") for name in store.files))
+            self.assertEqual(len([name for name in store.files if name.startswith("progress/logs/")]), 42)
+
+    def test_corrupted_unselected_cache_member_is_rejected(self):
+        with tempfile.TemporaryDirectory() as directory:
+            request, archive, _ = self.make_archive(directory, corrupt_cache=True)
+            store = R.EvidenceStore(Path(directory) / "evidence", 8 * 1024**2)
+            with self.assertRaisesRegex(R.VerificationError, "member byte hash differs"):
+                R.inspect_checkpoint(archive, request, store)
+
+    def test_missing_owned_log_is_not_a_complete_packet(self):
+        with tempfile.TemporaryDirectory() as directory:
+            request, archive, _ = self.make_archive(directory, missing_owned_log=True)
+            store = R.EvidenceStore(Path(directory) / "evidence", 8 * 1024**2)
+            with self.assertRaisesRegex(R.VerificationError, "Missing complete fresh receipts"):
+                R.inspect_checkpoint(archive, request, store)
+
+    def test_unsafe_checkpoint_path_is_rejected_without_extraction(self):
+        with tempfile.TemporaryDirectory() as directory:
+            request, archive, _ = self.make_archive(directory, unsafe_member=True)
+            store = R.EvidenceStore(Path(directory) / "evidence", 8 * 1024**2)
+            with self.assertRaisesRegex(R.VerificationError, "Unsafe or noncanonical"):
+                R.inspect_checkpoint(archive, request, store)
+            self.assertFalse((Path(directory) / "escape.bin").exists())
+
+
 if __name__ == "__main__":
     unittest.main()
