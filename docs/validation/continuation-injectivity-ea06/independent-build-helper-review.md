@@ -103,3 +103,58 @@ The later research source is separately labelled and receives no proof credit.
 
 This verifies the packet's stated diagnostic-progress content. It supplies
 neither a successful final-module build nor fresh audit/action acceptance.
+
+## Evidence packer: initial review pending corrections
+
+The initial `tools/lean/continuation_injectivity_ea06_evidence.py`, SHA256
+`e3f7dea0b540ee30fcdf8d96aae66fdf9e815616dd4ff43f5ecd09f86a7ad29a`,
+was independently read before final use. It was **not cleared** to emit a
+complete final package. The reviewer requested these corrections:
+
+- Require the complete owned diagnostic source/recipe/log/facet inventory;
+  do not silently call a package complete after skipping missing or changed
+  owned outputs. Historical receipts without later helper attribution remain
+  explicitly historical, without manufacturing replacement metadata.
+- Reconcile the fresh plan, contribution, provenance, source, compiler,
+  exact output paths, output hashes and logs. Status fields alone must not
+  allow a packet with missing or changed final artifacts to be called complete.
+- Bound the supplied run to the private common-run scope and exclude any
+  remaining borrowed binary bodies before recursively packing it.
+- Pin the official runtime-authentication metadata and verify that the
+  packer, current sources and controls remain unchanged while gathering them.
+
+These are evidence-integrity conditions, not extra mathematical premises.
+The unchanged common checker remains the compiler gate. The revised packer
+requires a separate exact-source review before final execution.
+
+## Revised evidence packer source clearance
+
+The revised packer was independently read and cleared at SHA256
+`9d14451dc7a47d2e7fdc30335eac521a50c70fb8014a4ce73d67fb9685273ed0`.
+The diagnostic and fresh helpers retain their previously reviewed hashes.
+This clearance applies to the private default common state
+`/workspace/library-files/jain-ea06-common/runs/` and an unused output
+directory under this contribution's validation directory.
+
+Complete packaging requires current owned diagnostic sources, exact strict
+recipes, stable inputs, pinned compiler, bound logs and all six private
+output facets. Legacy missing helper-attribution fields are explicitly
+labelled as historical; they are not silently attributed to the later
+helper. The mandatory fresh run has exactly the manifest's thirteen roots,
+the exact wrapper command, matching source/plan/contribution/qualification
+bindings, and all thirteen strict source, compiler, recipe, log and six-facet
+records rechecked against actual bytes. Its inherited namespace has stable
+borrowed inputs and no borrowed owned output, and its remaining strict
+namespace is exactly the fresh owned facets.
+
+The packer additionally reconciles complete before/after transitive source,
+configuration and dependency-artifact maps, current helper bytes, the actual
+archived runtime qualification and the pinned official runtime authority.
+Owned source and control/packer bytes are checked again after gathering.
+Its archive separates historical sources/diagnostics, current sources,
+private diagnostics, donor metadata and common-fresh artifacts. Donor
+baseline binary bodies are excluded. Existing packets are not overwritten.
+
+Actual final run, emitted audit and archive reconciliation remain pending.
+The packer's compiler-only label does not grant mathematical action
+acceptance, and its exact bytes must remain frozen or be reviewed again.

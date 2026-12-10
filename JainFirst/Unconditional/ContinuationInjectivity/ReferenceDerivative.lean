@@ -20,7 +20,7 @@ open scoped ContDiff ENNReal Manifold Topology
 
 namespace JainFirst.Unconditional.ContinuationInjectivity
 
-open JainFirst.Floer JainFirst.Floer.V4 JainFirst.Analysis
+open JainFirst.Floer JainFirst.Floer.V4 JainFirst.NativeInterface.V2 JainFirst.Analysis
 open JainFirst.Pairwise.TrineAmbient.PhysicalPhaseSlices
 
 set_option autoImplicit false
@@ -38,6 +38,7 @@ variable {E H M : Type}
 
 local instance : Fact ((1 : ℝ≥0∞) ≤ 4) := ⟨by norm_num⟩
 
+omit [IsManifold I ∞ M] in
 /-- At zero the original completed frame is the original tube frame. -/
 theorem reference_frame_zero
     (S : SpatialStripTube I (M := M) δ planes)
@@ -55,6 +56,7 @@ theorem reference_frame_zero
   rw [h, ← hF _ (S.value_ball S.zero_mem_region ⟨z, hz⟩), hzero,
     hF 0 (mem_ball_self S.radius_pos)]
 
+omit [IsManifold I ∞ M] in
 /-- The derivative of the supplied chart's fibre inverse, on the
 actual component tangent, is exactly the same retained tube frame. -/
 theorem original_reference_point_derivative
@@ -74,7 +76,8 @@ theorem original_reference_point_derivative
   let q : M → E := fun m ↦ (chart.symm (w, m)).2
   have hw : w ∈ openStrip := by
     change (z - (a₀, 0)).2 ∈ Ioo (0 : ℝ) 1
-    simpa only [Prod.snd_sub, sub_zero] using hz
+    simpa only [Prod.snd_sub, sub_zero] using
+      (show z.2 ∈ Ioo (0 : ℝ) 1 from hz)
   have hwClosed : w ∈ closedStrip := Ioo_subset_Icc_self hw
   have hzero : (0 : E) ∈ ball 0 S.radius := mem_ball_self S.radius_pos
   have hChart (v : E) : chart (w, v) = (w, τ v) := by
@@ -85,10 +88,11 @@ theorem original_reference_point_derivative
   have hInvSmooth : ContMDiffAt (ModelWithCorners.prod IP I) (ModelWithCorners.prod IP 𝓘(ℝ, E)) ∞
       chart.symm (w, τ 0) :=
     chart.symm.contMDiffOn.contMDiffAt (chart.open_target.mem_nhds hTarget)
+  have hqSmooth : ContMDiffAt I 𝓘(ℝ, E) ∞ q (τ 0) :=
+    contMDiffAt_snd.comp (τ 0)
+      (hInvSmooth.comp (τ 0) (contMDiffAt_const.prodMk contMDiffAt_id))
   have hq : MDifferentiableAt I 𝓘(ℝ, E) q (τ 0) :=
-    ((contMDiffAt_snd.comp (w, τ 0)
-      (hInvSmooth.comp (τ 0) (contMDiffAt_const.prodMk contMDiffAt_id))).mdifferentiableAt
-        (by simp))
+    hqSmooth.mdifferentiableAt (by simp)
   have hτ : MDifferentiableAt 𝓘(ℝ, E) I τ (0 : E) := by
     have hs : ContMDiffOn 𝓘(ℝ, E) I ∞ τ (ball 0 S.radius) :=
       S.tube_smooth.comp (contDiff_const.prodMk contDiff_id).contDiffOn.contMDiffOn
@@ -102,9 +106,12 @@ theorem original_reference_point_derivative
     exact congrArg (Prod.snd : Point × E → E) hi
   let dq := mfderiv I 𝓘(ℝ, E) q (τ 0)
   let dτ := mfderiv 𝓘(ℝ, E) I τ 0
-  have hComp : dq.comp dτ = ContinuousLinearMap.id ℝ E :=
-    ((hq.hasMFDerivAt.comp 0 hτ.hasMFDerivAt).hasFDerivAt).unique
-      ((hasFDerivAt_id (0 : E)).congr_of_eventuallyEq hLeft)
+  have hCompDeriv : HasFDerivAt (q ∘ τ) (dq.comp dτ) (0 : E) :=
+    (hq.hasMFDerivAt.comp 0 hτ.hasMFDerivAt).hasFDerivAt
+  have hIdDeriv : HasFDerivAt (q ∘ τ) (ContinuousLinearMap.id ℝ E) (0 : E) :=
+    (hasFDerivAt_id (0 : E)).congr_of_eventuallyEq hLeft
+  let : T2Space E := inferInstance
+  have hComp : dq.comp dτ = ContinuousLinearMap.id ℝ E := hCompDeriv.unique hIdDeriv
   have hRead (v : E) : dq v = S.frame 0 w v := by
     have hf := reference_frame_zero S hwClosed
     let ξ := S.frame 0 w v
@@ -135,6 +142,7 @@ theorem original_reference_point_derivative
   rw [hRead] at hFinal
   exact hFinal
 
+omit [IsManifold I ∞ M] in
 /-- A zero diagonal converts the physical tangent derivative to the
 negative strip derivative of the same scalar kernel. -/
 theorem partial_strip_derivative_of_zero_diagonal
@@ -168,12 +176,13 @@ theorem partial_strip_derivative_of_zero_diagonal
     rw [he]
     exact hasDerivAt_const (0 : ℝ) (0 : ℝ)
   have hLzero : L (e, e) = 0 := hDiagD.unique hZero
-  have hLeft := hD.comp z ((hasFDerivAt_id z).prodMk (hasFDerivAt_const z z))
+  have hLeft := hD.comp (f := fun w : Point ↦ (w, z)) z
+    ((hasFDerivAt_id z).prodMk (hasFDerivAt_const z z))
   have hRead := congrArg (fun F : Point →L[ℝ] ℝ ↦ F (-e)) hLeft.fderiv
   change fderiv ℝ (fun w ↦ K (w, u z)) z (-e) = L (-e, 0) at hRead
   have hAdd : (e, e) + (-e, (0 : Point)) = ((0 : Point), e) := by simp
   have hLeq : L (-e, 0) = L (0, e) := by
     rw [← hAdd, map_add, hLzero, zero_add]
-  exact hRead.trans (hLeq.trans hRa)
+  simpa [e] using hRead.trans (hLeq.trans hRa)
 
 end JainFirst.Unconditional.ContinuationInjectivity

@@ -17,7 +17,7 @@ phase slice, smooth recovery, and physical jets. Their other owners retain
 their claims. This contribution does not construct an unproved correction
 family or replace the original physical phase with another test.
 
-## Proof under development
+## Complete source candidate
 
 1. Use the original exponential weighted correction bound and the already
    defined fixed compact feature readout to control displacement uniformly
@@ -37,10 +37,18 @@ uniformity over unrestricted parameters is introduced.
 
 ## Status
 
-Research checkpoint. The original action is **Open**. Source code is not proof
-acceptance. This file will be updated with exact successful and failed roots,
-strict receipts, complete origin/axiom audit, and independent source/evidence
-reviews. No blueprint field or frozen layout is changed by this checkpoint.
+Source checkpoint. The original action is **Open**. Nine implementation roots,
+including the entire original-reference phase and derivative chain, have exact
+source diagnostic passes. Retained-family/paper consumers and the audit are
+next in the shared compiler queue. The unchanged common fresh gate and final
+independent emitted-type, axiom and artifact acceptance remain pending.
+
+Current main `11cef0cf46c9ea1b5b8c2ec100265d55b6ea611f` preserves the original
+target contract. All 3,089 transitive project sources outside the owned roots
+and seven configuration/controller/instruction files match current main
+exactly, independently verified against complete Git trees. This checkpoint
+integrates that main version while preserving every peer file. No blueprint
+status, statement, prerequisite or layout is changed.
 
 Local compilation uses the pinned Lean 4.36 runtime, read-only verified donor
 artifacts, private outputs, and the repository's unchanged strict checker.

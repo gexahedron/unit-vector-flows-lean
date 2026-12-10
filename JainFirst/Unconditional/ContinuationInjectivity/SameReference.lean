@@ -20,7 +20,7 @@ open scoped ContDiff ENNReal Manifold Topology
 
 namespace JainFirst.Unconditional.ContinuationInjectivity
 
-open JainFirst.Floer JainFirst.Floer.V4 JainFirst.Analysis
+open JainFirst.Floer JainFirst.Floer.V4 JainFirst.NativeInterface.V2 JainFirst.Analysis
 open JainFirst.Pairwise.TrineAmbient.PhysicalPhaseSlices
 
 set_option autoImplicit false
@@ -71,7 +71,8 @@ theorem exists_same_reference_phase_unique_small_shift
       chart.symm (z - (a₀, 0), stripMap u.map z) = (z - (a₀, 0), (0 : E)) := by
     have hw : z - (a₀, 0) ∈ openStrip := by
       change (z - (a₀, 0)).2 ∈ Ioo (0 : ℝ) 1
-      simpa only [Prod.snd_sub, sub_zero] using test.interior hz
+      simpa only [Prod.snd_sub, sub_zero] using
+        (show z.2 ∈ Ioo (0 : ℝ) 1 from test.interior hz)
     have hs : (z - (a₀, 0), (0 : E)) ∈ chart.source := by
       rw [hSource]
       exact ⟨hw, mem_ball_self S.radius_pos⟩
@@ -105,7 +106,7 @@ theorem exists_same_reference_phase_unique_small_shift
     rw [hAgree m₀ hmV, stripShiftIntegral]
     simp only [zero_smul, add_zero, hm₀, hDiag, integral_zero]
   have hSlope : (∫ z, fderiv ℝ (fun w ↦ K (w, m₀ z)) z ((-1 : ℝ), 0)) = 1 := by
-    rw [← hNorm]
+    conv_rhs => rw [← hNorm]
     apply integral_congr_ae
     filter_upwards with z
     rw [hm₀]
