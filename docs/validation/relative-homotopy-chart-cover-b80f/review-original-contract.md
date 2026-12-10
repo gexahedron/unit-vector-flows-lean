@@ -2,13 +2,16 @@
 
 Reviewer: `claims_review`, session `b80f3b2f73a1`, 10 December 2026.
 
-Status: **partial source review, before compilation**. The first four generic modules
+Status: **source-level mathematical review passed; only partial compiler evidence**. The first four generic modules
 listed below were read independently in the local checkout before its executor
-went offline. The native attachment and source reassociation were subsequently
-read from their exact repository blobs through the GitHub connector. This document was reconstructed from that review for a remote
-checkpoint. The final selected-family attachment, compiler output,
-exhaustive declaration/type/axiom records, final diff and publication have not
-yet been reviewed. This document does not accept a blueprint status change.
+went offline. The native attachment, source reassociation, actual-family wrappers,
+finite endpoint carriers and native aggregate were subsequently read from
+their exact repository blobs through the GitHub connector. This document was reconstructed from that review for a remote
+checkpoint and updated after the local executor recovered. The ten implementation modules and final audit design have now been reviewed
+at source level. Complete fresh compiler output, executed exhaustive
+declaration/type/axiom records, exact final cohort binding and the final
+publication diff remain pending. This document does not accept a blueprint
+status change.
 
 ## Original action
 
@@ -192,11 +195,130 @@ native homeomorphism unfinished. Thus source reassociation resolves a
 coordinate-grouping difference without assuming an additional analytic
 producer. It does not claim the upstream atlas is already constructed.
 
+## Actual-family, endpoint-carrier and aggregate review
+
+Three additional modules were independently read in full:
+
+- `Selected.lean`, blob `18af0ceac9fe191758272481cafae93b510ac4fd`:
+  the compact application uses the literal
+  `selectedCompactRelativeData Qf Qr bf br`, with its single original
+  Hilbert relative parameter, the actual sphere-product fibre, fixed
+  original boundary labels and two full chords of the original base
+  datum. The moving application uses the literal `translatedData`,
+  both independent relative Hilbert directions, the true
+  `RemainingDart edge` target, the actual neck-dependent `lowerTrack`
+  and unchanged upper support. Both full endpoints are from the
+  same starting-graph carrier. The supplied original sections,
+  domains, readouts, weight and planes remain explicit.
+- `Carriers.lean`, blob `cebb3ff5f6735c8ba3315519484b4d10c013a375`:
+  all five finite dependent full-pair carriers are the intended ones.
+  Ordinary stages, including empty and final, use the same selected
+  `P` and the existing `chordFiniteness` theorem. Physical isolated
+  ends use the same `Q.data p i` and the finite-carrier field of
+  `hQ p i`. Their final-frame counterparts use the actual
+  `chordFinalFrameChordEquiv`, retaining the exact moved lower
+  support and unchanged upper support. The moving carrier is the
+  dependent sum over every `{s : Finset E // edge ∉ s}`, both
+  directions and both full starting-graph chords, at the same
+  `retainedData hQ W p s (b s)`. No new finite-chord premise or
+  finite-strip assertion is introduced. A speculative recommendation to use `letI` was subsequently withdrawn:
+  the actual Lean 4.36 style checker requires the anonymous `let` form for
+  these proposition-valued instances. Returning to that form changes no
+  mathematical hypothesis or deduction.
+- `AllProblems.lean`, blob `44eee0cb6696e320c6f58dbd5dea8ca3a22e775d`:
+  the generic family selection is actually composed with the native
+  carriers and original weighted chart construction. The result is one
+  countable tagged set, with unchanged problem tag, target, family,
+  boundary tracks, full endpoints and one original weight. Its represented
+  sources retain the original domain, original residual equation and
+  original physical readout, as well as exact neck and relative parameter.
+  It neither restates an assumed countable cover nor assumes regularity.
+
+The concrete attachment was then supplied and independently reviewed:
+
+- `Aggregate.lean`, blob `7f8f0f7417e57e180a9c97f5e5d771a0f81c2939`:
+  `ordinary_allStages_countableNativeJointZeroCover` installs the original
+  full-pair finiteness of the same selected `P`, then applies the native
+  aggregate to `selectedCompactRelativeData` at every ordinary stage.
+  `retainedMoving_allStages_countableNativeJointZeroCover` installs the
+  actual moving full-pair finiteness at the same `hQ`, `W`, `pstar`
+  and `bstar`. Its two directions use exactly `K s d` and
+  `K s (!d)`, with the same selected parameter array `β` in the
+  corresponding order. Both full endpoints stay on the original starting
+  graph. These two explicit applications discharge the concrete finite-tag,
+  target-topology and Hilbert-parameter topology requirements rather than
+  leaving the substitution to prose.
+
+All ten reviewed source-level mathematical deductions pass. The concrete
+finite carrier types fit the native aggregate. The final specialization
+resolves the requested original-action attachment for the ordinary and moving
+collections, including every relevant full pair and the empty stages.
+Physical isolated-end and final-frame finite carriers remain exact concrete
+suppliers for the same generic compact/native aggregation.
+
+The two `hp` binder names in the displayed Aggregate source are unused;
+the requested `hp` to `_hp` correction is purely a linter correction.
+The previously reviewed local Charts correction only adds
+`change 0 < q.val.1.2` before an inverse positivity rewrite.
+The reviewed Native correction likewise only renames an unused binder.
+The Families, AllProblems and Carriers anonymous-let style corrections do
+not alter their types or mathematical premises. Exact final corrected bytes
+must still be bound to the successful full validation cohort.
+
+## Audit design and independently observed local evidence
+
+The final audit source, blob
+`70da4eec7d13e3e607f0299a1215663a86d11137`, was compared with the
+previously inspected audit. Its ten originating implementation modules and
+64 required public heads include both chart constructors, not merely the
+inductive names. The full constructor types therefore expose the local
+producer hypotheses hidden inside those records. The audit emits complete
+closed types and all 17 required definition bodies through a checked
+lossless Expr DAG, preserving binder kinds and universe names. It enumerates
+all declarations by their actual originating module, including private and
+generated declarations, and recursively permits only `propext`,
+`Classical.choice` and `Quot.sound`.
+
+This is a source review of the executable audit design. No completed audit
+execution or emitted full-type/body evidence has yet been independently
+accepted.
+
+The local four-root incremental plan, summary and both execution logs were
+read independently, and all four current source SHA-256 values were
+recomputed and matched. The first run compiled Charts, Reassociate and
+Weighted, but failed because Families triggered the proposition-valued
+instance-style warning. The corrected run compiled Families and exited
+successfully. Its summary explicitly states `acceptance: none` and
+`status: incremental-build-passed`.
+
+The exact successful bounded run is
+`1796867357945284811`; its plan names source commit
+`4076f11344fd3f141c7c972b1a5789c6209789fc` plus the recorded local Families
+style correction. The checked compiler is Lean 4.36.0, commit
+`611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9`.
+
+| Root | Verified source SHA-256 |
+| --- | --- |
+| Charts | `1ef92648efe2b2b196e3b20244b5c2cf2ef75f67cdd2f572c7d34284c2dba3ed` |
+| Families | `490ffcde1ef46ca85ad6dbaf46208f137ad7af3391bcb66b550228e0b2ed0dd1` |
+| Reassociate | `94097da1d3acfe03a8f11abfb0aecf760e8ea72d017ee5ab274ea903b5807388` |
+| Weighted | `2ff6bc340d1d7093a81c982fc947bf1cf187c6802c5bb03d38f5604ccec1f34c` |
+
+This is incremental dependency progress, not the fresh owned-root acceptance
+gate. There are no strict-results for that bounded run. The native roots,
+concrete aggregate and exhaustive audit still require the complete fresh
+validation prescribed by the repository.
+
+The synchronized local diff through `4076f113` was additive only in this
+contribution's modules, uniquely named manifest and own validation documents.
+It changed no peer source, manuscript or blueprint record. A subsequent
+read-only remote check found main still at the original baseline
+`30dfdad5fc88cc08436c3f1e4a98f24134aad287`.
+
 ## Pending independent checks
 
-- Read the final retained-family modules and check every original clause;
-  verify the already reviewed generic exact section/readout and weight/planes
-  attachment survives the final complete diff.
+- Bind the final corrected source cohort to the reviewed exact family,
+  endpoint, section/readout, weight/planes and source-domain attachment.
 - Confirm the full required finite stage/direction/complete-chord construction
   covers both compact and moving cases without reselecting retained data.
 - Check all exposed definition bodies as well as complete theorem types,
@@ -206,5 +328,6 @@ producer. It does not claim the upstream atlas is already constructed.
 - Review the final complete diff against the then-current main, preserving
   all peer work and original prerequisite edges.
 
-The local executor went offline during the review. No compiler result or
-build acceptance is inferred from this source-level mathematical assessment.
+The executor interruption was recovered and the limited incremental evidence
+above was directly checked. No full compiler acceptance, executed audit
+acceptance or unconditional proof is inferred from the source-level review.
