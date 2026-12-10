@@ -38,12 +38,30 @@ import all JainFirst.Unconditional.ContinuationLevelClass.OriginalMaximalAttachm
 import all JainFirst.Unconditional.ContinuationLevelClass.OriginalMaximalAttachmentAtom
 public import JainFirst.Unconditional.ContinuationLevelClass.OriginalNoAtomSmallMass
 import all JainFirst.Unconditional.ContinuationLevelClass.OriginalNoAtomSmallMass
+public import JainFirst.Unconditional.ContinuationLevelClass.OriginalForestNearestRetention
+import all JainFirst.Unconditional.ContinuationLevelClass.OriginalForestNearestRetention
+public import JainFirst.Unconditional.ContinuationLevelClass.OriginalOccupiedExceptionSources
+import all JainFirst.Unconditional.ContinuationLevelClass.OriginalOccupiedExceptionSources
+public import JainFirst.Unconditional.ContinuationLevelClass.OriginalNearestProbeGeometry
+import all JainFirst.Unconditional.ContinuationLevelClass.OriginalNearestProbeGeometry
+public import JainFirst.Unconditional.ContinuationLevelClass.OriginalNativeInteriorDiscWholeMark
+import all JainFirst.Unconditional.ContinuationLevelClass.OriginalNativeInteriorDiscWholeMark
+public import JainFirst.Unconditional.ContinuationLevelClass.OriginalInteriorUnrepresentedWholeMark
+import all JainFirst.Unconditional.ContinuationLevelClass.OriginalInteriorUnrepresentedWholeMark
+public import JainFirst.Unconditional.ContinuationLevelClass.OriginalBoundaryAttachmentFill
+import all JainFirst.Unconditional.ContinuationLevelClass.OriginalBoundaryAttachmentFill
+public import JainFirst.Unconditional.ContinuationLevelClass.OriginalPlaneAttachmentFill
+import all JainFirst.Unconditional.ContinuationLevelClass.OriginalPlaneAttachmentFill
+public import JainFirst.Unconditional.ContinuationLevelClass.NativeBoundaryGraphLeafExcision
+import all JainFirst.Unconditional.ContinuationLevelClass.NativeBoundaryGraphLeafExcision
+public import JainFirst.Unconditional.ContinuationLevelClass.NativeInteriorGraphLeafExcision
+import all JainFirst.Unconditional.ContinuationLevelClass.NativeInteriorGraphLeafExcision
 import Lean
 
 /-! Exhaustive actual-origin audit of the continuation level-class contribution.
-The nineteen implementation modules are checked as explicit origins. Every actual-origin
+The twenty-eight implementation modules are checked as explicit origins. Every actual-origin
 declaration, including private and compiler-generated declarations, has its complete
-type and recursive axioms reported. All thirty-five required public types and the
+type and recursive axioms reported. All fifty-five required public types and the
 actual coefficient-lower embedding definition body are printed in full.
 Only propext, Classical.choice and Quot.sound are allowed.
 
@@ -55,7 +73,11 @@ slow-radius diagonal after approximate child patches, and whole padded native ma
 on actual moving vacant bands, locally uniform readback on occupied clean lenses,
 represented descendants forced by genuine new original charts and native atoms,
 and whole relative closed-ball small mass at unrepresented original attachments.
-It does not certify full bubbled level-class conservation. Independent original-contract
+It also checks retained nearest-parent paths and occupied-exception sources, exclusion
+of occupied exceptions for nearest root probes on the same ordered-band clock,
+whole original interior and boundary mark control, full-domain values at actual
+graph leaves, and exact disc/sphere graph-leaf class excision without an empty
+stored-exception assumption. It does not certify full bubbled level-class conservation. Independent original-contract
 and executable-evidence review remain required before any action status changes. -/
 
 open Lean Elab Command
@@ -87,7 +109,16 @@ run_cmd do
     `JainFirst.Unconditional.ContinuationLevelClass.OriginalMovingOccupiedUniform,
     `JainFirst.Unconditional.ContinuationLevelClass.OriginalMaximalAttachmentCoverage,
     `JainFirst.Unconditional.ContinuationLevelClass.OriginalMaximalAttachmentAtom,
-    `JainFirst.Unconditional.ContinuationLevelClass.OriginalNoAtomSmallMass]
+    `JainFirst.Unconditional.ContinuationLevelClass.OriginalNoAtomSmallMass,
+    `JainFirst.Unconditional.ContinuationLevelClass.OriginalForestNearestRetention,
+    `JainFirst.Unconditional.ContinuationLevelClass.OriginalOccupiedExceptionSources,
+    `JainFirst.Unconditional.ContinuationLevelClass.OriginalNearestProbeGeometry,
+    `JainFirst.Unconditional.ContinuationLevelClass.OriginalNativeInteriorDiscWholeMark,
+    `JainFirst.Unconditional.ContinuationLevelClass.OriginalInteriorUnrepresentedWholeMark,
+    `JainFirst.Unconditional.ContinuationLevelClass.OriginalBoundaryAttachmentFill,
+    `JainFirst.Unconditional.ContinuationLevelClass.OriginalPlaneAttachmentFill,
+    `JainFirst.Unconditional.ContinuationLevelClass.NativeBoundaryGraphLeafExcision,
+    `JainFirst.Unconditional.ContinuationLevelClass.NativeInteriorGraphLeafExcision]
   let required : Array (Name × Name × String) := #[
     (`JainFirst.Floer.SquareNeighborhoodRetracts.exists_pos_fixed_end_homotopy_near_compact, `JainFirst.Unconditional.ContinuationLevelClass.CompactReferenceSquareHomotopy, "theorem"),
     (`JainFirst.Unconditional.ContinuationLevelClass.signed_square_lower_rect_seam_controlled, `JainFirst.Unconditional.ContinuationLevelClass.BoundaryDiscContinuousExcision, "theorem"),
@@ -123,8 +154,28 @@ run_cmd do
     (`JainFirst.Unconditional.ContinuationBubbles.frozen_actual_old_descendant_of_original_parent_atom, `JainFirst.Unconditional.ContinuationLevelClass.OriginalMaximalAttachmentAtom, "theorem"),
     (`JainFirst.Unconditional.ContinuationLevelClass.eventually_small_ball_integral_of_no_subsequence_atom, `JainFirst.Unconditional.ContinuationLevelClass.OriginalNoAtomSmallMass, "theorem"),
     (`JainFirst.Unconditional.ContinuationLevelClass.eventually_small_relative_closed_ball_integral_of_no_subsequence_atom, `JainFirst.Unconditional.ContinuationLevelClass.OriginalNoAtomSmallMass, "theorem"),
-    (`JainFirst.Unconditional.ContinuationBubbles.frozen_actual_small_relative_closed_ball_mass_of_no_old_descendant, `JainFirst.Unconditional.ContinuationLevelClass.OriginalNoAtomSmallMass, "theorem")]
-  unless owners.size == 19 && required.size == 35 do
+    (`JainFirst.Unconditional.ContinuationBubbles.frozen_actual_small_relative_closed_ball_mass_of_no_old_descendant, `JainFirst.Unconditional.ContinuationLevelClass.OriginalNoAtomSmallMass, "theorem"),
+    (`JainFirst.Unconditional.ContinuationBubbles.exists_matched_native_forest_with_nearest_rows, `JainFirst.Unconditional.ContinuationLevelClass.OriginalForestNearestRetention, "theorem"),
+    (`JainFirst.Unconditional.ContinuationBubbles.NativeForestNearestRows.exists_direct_child_path_at_represented_puncture, `JainFirst.Unconditional.ContinuationLevelClass.OriginalForestNearestRetention, "theorem"),
+    (`JainFirst.Unconditional.ContinuationBubbles.exists_matched_forest_with_nearest_rows_of_anchored_native_marks, `JainFirst.Unconditional.ContinuationLevelClass.OriginalForestNearestRetention, "theorem"),
+    (`JainFirst.Unconditional.ContinuationBubbles.exists_original_rescalings_with_nearest_rows_of_actual_neck_marks, `JainFirst.Unconditional.ContinuationLevelClass.OriginalForestNearestRetention, "theorem"),
+    (`JainFirst.Unconditional.ContinuationBubbles.exists_cylindrical_bubble_all_site_extraction_with_nearest_rows, `JainFirst.Unconditional.ContinuationLevelClass.OriginalForestNearestRetention, "theorem"),
+    (`JainFirst.Unconditional.ContinuationBubbles.exists_interior_common_finite_old_fences_with_sources, `JainFirst.Unconditional.ContinuationLevelClass.OriginalOccupiedExceptionSources, "theorem"),
+    (`JainFirst.Unconditional.ContinuationBubbles.PhysicalAffinePacking.exists_original_moving_root_native_fences_with_sources, `JainFirst.Unconditional.ContinuationLevelClass.OriginalOccupiedExceptionSources, "theorem"),
+    (`JainFirst.Unconditional.ContinuationBubbles.PhysicalAffinePacking.exists_original_moving_root_ordered_bands_with_sources, `JainFirst.Unconditional.ContinuationLevelClass.OriginalOccupiedExceptionSources, "theorem"),
+    (`JainFirst.Unconditional.ContinuationBubbles.nearest_original_probe_excludes_intrusive_lens_point, `JainFirst.Unconditional.ContinuationLevelClass.OriginalNearestProbeGeometry, "theorem"),
+    (`JainFirst.Unconditional.ContinuationBubbles.OriginalMovingRootOrderedBands.nearest_root_probe_avoids_occupied_exceptions, `JainFirst.Unconditional.ContinuationLevelClass.OriginalNearestProbeGeometry, "theorem"),
+    (`JainFirst.Unconditional.ContinuationLevelClass.exists_original_native_interior_disc_oscillation, `JainFirst.Unconditional.ContinuationLevelClass.OriginalNativeInteriorDiscWholeMark, "theorem"),
+    (`JainFirst.Unconditional.ContinuationBubbles.frozen_actual_interior_whole_mark_of_no_old_descendant, `JainFirst.Unconditional.ContinuationLevelClass.OriginalInteriorUnrepresentedWholeMark, "theorem"),
+    (`JainFirst.Unconditional.ContinuationBubbles.frozen_actual_boundary_whole_neighborhood_of_no_old_descendant, `JainFirst.Unconditional.ContinuationLevelClass.OriginalBoundaryAttachmentFill, "theorem"),
+    (`JainFirst.Unconditional.ContinuationBubbles.frozen_actual_boundary_values_away_from_represented_sites, `JainFirst.Unconditional.ContinuationLevelClass.OriginalBoundaryAttachmentFill, "theorem"),
+    (`JainFirst.Unconditional.ContinuationBubbles.frozen_actual_boundary_graph_leaf_values_locally_uniform, `JainFirst.Unconditional.ContinuationLevelClass.OriginalBoundaryAttachmentFill, "theorem"),
+    (`JainFirst.Unconditional.ContinuationBubbles.frozen_actual_plane_values_away_from_represented_sites, `JainFirst.Unconditional.ContinuationLevelClass.OriginalPlaneAttachmentFill, "theorem"),
+    (`JainFirst.Unconditional.ContinuationBubbles.frozen_actual_plane_graph_leaf_values_locally_uniform, `JainFirst.Unconditional.ContinuationLevelClass.OriginalPlaneAttachmentFill, "theorem"),
+    (`JainFirst.Unconditional.ContinuationLevelClass.fixed_matched_forest_actual_lower_graph_leaf_excision, `JainFirst.Unconditional.ContinuationLevelClass.NativeBoundaryGraphLeafExcision, "theorem"),
+    (`JainFirst.Unconditional.ContinuationLevelClass.fixed_matched_forest_actual_upper_graph_leaf_excision, `JainFirst.Unconditional.ContinuationLevelClass.NativeBoundaryGraphLeafExcision, "theorem"),
+    (`JainFirst.Unconditional.ContinuationLevelClass.fixed_matched_forest_original_sphere_graph_leaf_excision, `JainFirst.Unconditional.ContinuationLevelClass.NativeInteriorGraphLeafExcision, "theorem")]
+  unless owners.size == 28 && required.size == 55 do
     throwError "Continuation level-class implementation/public-head inventory changed"
   let contractDefinitions : Array Name := #[
     `JainFirst.Unconditional.ContinuationLevelClass.coefficientLowerEmbedding]

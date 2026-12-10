@@ -135,7 +135,7 @@ private theorem original_signed_parent_density_control
   constructor
   · by_cases hr : r = 0
     · simpa [affineDensityPullback, hr] using
-        (integrable_zero : Integrable (fun _ : ℂ ↦ (0 : ℝ)))
+        (integrable_zero ℂ ℝ volume : Integrable (fun _ : ℂ ↦ (0 : ℝ)))
     · let T : ℂ ≃ₜ ℂ := Homeomorph.addLeft c
       have hT : MeasurePreserving T volume volume := measurePreserving_add_left volume c
       have hInt : Integrable (continuationBubbleComplexDensity u ∘ T) :=

@@ -518,7 +518,7 @@ theorem cylindrical_selected_boundary_ordered_readout_with_vacant_padded_mass
       (∀ R ≥ rChild,Tendsto (fun n ↦ w n (B (c n+((width 0 n*R:ℝ):ℂ))))
         atTop (𝓝 (child R))) →
       ∃ (τ : ℕ → ℕ), StrictMono τ ∧ StrictMono (σ ∘ τ) ∧
-        ∃ R : NativeSignedBoundaryOrderedMarkReadout B (w ∘ τ) (c ∘ τ)
+        ∃ _R : NativeSignedBoundaryOrderedMarkReadout B (w ∘ τ) (c ∘ τ)
           (fun k ↦ width k ∘ τ) K {v | (g.symm (q,v)).2 ∈ range j} x y Z,
         ∀ (k : Fin m) (θ : ℝ), 0 < θ →
           ∃ A₀ > 0, ∃ b₀ > 0, ∀ A ≥ A₀, ∀ b ∈ Ioo 0 b₀, ∀ᶠ n in atTop,

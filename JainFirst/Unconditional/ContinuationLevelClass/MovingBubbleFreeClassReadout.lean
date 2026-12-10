@@ -116,14 +116,15 @@ theorem selectedMoving_eventually_coefficientClass_of_no_punctures
     (fun _ ↦ Aret) (fun positive ↦ Lret (if positive then chordFinish else chordStart))
     (fun _ ↦ Bret) (fun positive ↦ hLow (if positive then chordFinish else chordStart))
     (selectedMoving_autonomous hQ W s he p b forward K) (fun _ ↦ hCompact)
-    (fun positive ↦ ?_) (rN := 0) (rP := 1) ?_ ?_
+    (fun positive ↦ by
+      obtain ⟨δ,hδ,h⟩ := retained_cylindrical_escaping_limits G φ edge hQ W s p b forward K c positive
+      refine ⟨δ,hδ,?_⟩
+      intro w a' ha A hA
+      obtain ⟨σ,Z,v,hσ,-,-,hconc,hlim⟩ := h hδ le_rfl w a' ha hA
+      exact ⟨σ,Z,v,hσ,hconc,hlim⟩)
+    (rN := 0) (rP := 1) ?_ ?_
     (fun positive ↦ retained_cylindrical_tail_finite_chords hQ W s p b K he positive)
     u hConf hB S hres C hMatch hZc hZe
-  · obtain ⟨δ,hδ,h⟩ := retained_cylindrical_escaping_limits G φ edge hQ W s p b forward K c positive
-    refine ⟨δ,hδ,?_⟩
-    intro w a' ha A hA
-    obtain ⟨σ,Z,v,hσ,-,-,hconc,hlim⟩ := h hδ le_rfl w a' ha hA
-    exact ⟨σ,Z,v,hσ,hconc,hlim⟩
   · simpa using selected_cylindrical_exact_endpoint_ray G φ edge hRef Up hUp hR WB s a Aret
       forward K c false
   · simpa using selected_cylindrical_exact_endpoint_ray G φ edge hRef Up hUp hR WB s a Aret

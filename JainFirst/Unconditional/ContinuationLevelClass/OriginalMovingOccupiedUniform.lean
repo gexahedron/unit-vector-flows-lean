@@ -145,7 +145,7 @@ theorem cylindrical_selected_occupied_boundary_lens_locally_uniform
     exact ⟨hz.1,hCleanBall ((closedBall_subset_ball (by dsimp [r]; linarith)) hz.2)⟩
   let Tn (n : ℕ) := planeRescale (c n) (d n) '' T
   have hTn (n : ℕ) : Tn n = HP ∩ closedBall (planeRescale (c n) (d n) z₀) (d n*r) := by
-    simpa only [Tn,T,planeRescale] using
+    simpa only [Tn,T,planeRescale,boundaryHalfPlane] using
       (ContinuationLevelClass.positive_signed_affine_relative_half_balls (hcR n) (hd n) z₀ r).1
   have hTnc (n : ℕ) : IsCompact (Tn n) := isCompact_affineFootprint hTc (c n) (d n)
   have hInside : ∀ᶠ n in atTop, Tn n ⊆ O := by
@@ -155,7 +155,8 @@ theorem cylindrical_selected_occupied_boundary_lens_locally_uniform
     exact hn hy
   have hVol (n : ℕ) : volume.real (Tn n) = (d n)^2*volume.real T := by
     have h := integral_affineFootprint hTc.measurableSet (c n) (hd n).ne' (fun _ ↦ (1:ℝ))
-    simpa only [mul_one,one_mul,setIntegral_const,smul_eq_mul,mul_comm] using h
+    simpa only [Tn,planeRescale,StripCompactness.affineFootprint,mul_one,setIntegral_const,
+      smul_eq_mul,mul_comm] using h
   have hVol₀ : Tendsto (fun n ↦ volume.real (Tn n)) atTop (𝓝 0) := by
     have h : Tendsto (fun n ↦ (d n)^2*volume.real T) atTop (𝓝 0) := by
       simpa only [zero_pow (by decide : (2:ℕ) ≠ 0),zero_mul] using
@@ -190,9 +191,12 @@ theorem cylindrical_selected_occupied_boundary_lens_locally_uniform
         (hNative _ (hAt hz' (hVA (hn hz).2))).2
     refine ⟨(((hMP.integrable_comp_emb hMe).2
       (selected_shifted_bubble_density_control u σ shift n).1).integrableOn (s := Tn n)).congr hEqAE,?_⟩
-    rw [← integral_congr_ae hEqAE]
-    exact integral_original_neck_probe u σ shift n
-      (measurePreserving_boundarySourceAffine top q) (measurableEmbedding_boundarySourceAffine top q) hStrip
+    have hIntegral :
+        (∫ z in Tn n, localContinuationDensity D' (w n) (B z)) =
+          ∫ z in Tn n, f n z := by
+      simpa only [Function.comp_def] using (integral_congr_ae hEqAE).symm
+    exact hIntegral.trans (integral_original_neck_probe u σ shift n
+      (measurePreserving_boundarySourceAffine top q) (measurableEmbedding_boundarySourceAffine top q) hStrip)
   obtain ⟨margin,hmargin,θ,hθ,hControl⟩ :=
     ContinuationLevelClass.exists_original_native_signed_half_disc_whole_mark_control
       hω D' g hΩg U htame hLG hCG he.isEmbedding he.contMDiff
@@ -245,7 +249,7 @@ theorem cylindrical_selected_occupied_boundary_lens_locally_uniform
     have hImg := mem_image_of_mem (planeRescale (c n) (d n)) hy
     have hOpen : planeRescale (c n) (d n) '' (HP ∩ ball z₀ (r/2)) =
         HP ∩ ball (planeRescale (c n) (d n) z₀) (d n*(r/2)) := by
-      simpa only [planeRescale] using
+      simpa only [planeRescale,boundaryHalfPlane] using
         (ContinuationLevelClass.positive_signed_affine_relative_half_balls (hcR n) (hd n) z₀ (r/2)).2
     rw [hOpen] at hImg
     simpa only [mul_div_assoc] using hImg
