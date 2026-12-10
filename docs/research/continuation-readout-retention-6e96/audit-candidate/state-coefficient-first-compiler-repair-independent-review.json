@@ -1,0 +1,76 @@
+{
+  "schema": "jain-independent-source-repair-review-v1",
+  "result": "PASS: source-only exact-delta, mathematical and pinned-API review",
+  "scope": "Explicit fibre point and inner map in one HasFDerivAt.comp application. No compiler execution or fresh acceptance is claimed.",
+  "candidate": {
+    "commit": "58660df2188b0ef69a0ad485ddec3510d3102bff",
+    "tree": "1c73b3115f191f056fdd6d2fee4ccf0eff246d01",
+    "parent": "e1cd853632ea8c1f6bd071a836ed0fecdf040af2",
+    "path": "JainFirst/Analysis/SpatialCoefficientFirstJetLp.lean",
+    "bytes": 8049,
+    "sha256": "9a8f3532237e384992e33251650b3a9aebe173dbc4516cdb332c890f78044191",
+    "git_blob": "c2cf38e0b7dcd774373264365a863adb80d65cb6"
+  },
+  "original": {
+    "bytes": 8005,
+    "sha256": "fa6ae2f065fe76ac08965adf260cca066c4aa72d625362b88ed39af3676d7970",
+    "git_blob": "075f3d361d16a73920fc3c7445b8e7e0b20cf44f"
+  },
+  "original_diagnostic": {
+    "run": 48645294023,
+    "attempt": 1,
+    "job": 149505621698,
+    "incremental_bytes": 10508,
+    "incremental_sha256": "e6936c84b577061c41732e580b59a6235a1305b1414a131e8ab9699a7f6109f8",
+    "plan_sha256": "4c3e2917213f93aa6ff898312cc6976713adead12f77259086da775ce7bcf0fc",
+    "summary_sha256": "805b4d5f2922197387bb185fe4da62e24800d2072e21ebf7b3fea499b03b6c83",
+    "error": "At 145:21, the inferred application HasFDerivAt.comp z hd hArg expects a derivative of q at z, whereas hArg is the derivative of y ↦ (background z, y) at ξ z.",
+    "status": "failed",
+    "exit_code": 1,
+    "acceptance": "none",
+    "strict_results_present": false
+  },
+  "exact_change": {
+    "old": "exact (hd.comp _ hArg).fderiv",
+    "new": "exact (hd.comp (ξ z) (f := fun y : E ↦ (background z, y)) hArg).fderiv",
+    "old_occurrences": 1,
+    "new_occurrences": 1,
+    "inverse_recovers_every_original_byte": true,
+    "complete_commit_delta": [
+      {
+        "path": "JainFirst/Analysis/SpatialCoefficientFirstJetLp.lean",
+        "status": "modified",
+        "additions": 1,
+        "deletions": 1
+      },
+      {
+        "path": "docs/validation/continuation-original-state-coefficient-6e96/fibre-composition-repair.md",
+        "status": "added",
+        "git_blob": "327221937be7e42b1c9e050fafd48c5e40b03ce2"
+      }
+    ]
+  },
+  "independent_checks": [
+    "Fetched the immutable Git commit and complete two-file compare, and independently fetched both complete old and new public Lean sources. Their SHA256/Git object identities match the source packets and reported candidate.",
+    "Rehashed the actual indexed incremental log, original source, plan and summary from the materialized failed-run packet. The original public source is exactly the packet source. The summary records failure and acceptance none; there is no strict-results file.",
+    "Read the complete candidate source. Reversing the one explicit composition expression recovers every original source byte; all declaration headers, hypotheses, witnesses, proof expressions outside that line, imports and options are unchanged.",
+    "Read HasFDerivAt.comp from the exact pinned Mathlib Git object with lazy fetching disabled. Its point x is an explicit argument, and f is the inner map; the source explicitly explains this arrangement prevents ambiguous composition inference.",
+    "The existing hArg already gives the derivative of the fibre injection y ↦ (background z, y) at ξ z with derivative inr. The existing hd differentiates F at q z = (background z, ξ z), which is exactly the image of that same fibre point under that injection.",
+    "The repaired chain rule therefore returns the same intended fibre derivative (fderiv ℝ F (q z)).comp inr. It holds background z fixed and does not differentiate the source-dependent graph q. No derivative slot, coefficient term, original coordinate state, radius, norm, domain or bound changes.",
+    "Only the generic implementation and one historical diagnostic document differ in the commit. Other implementation owners, audit, manifest, parser and controller are unchanged."
+  ],
+  "pinned_primary_api": {
+    "repository": "leanprover-community/mathlib4",
+    "commit": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+    "path": "Mathlib/Analysis/Calculus/FDeriv/Comp.lean",
+    "bytes": 13556,
+    "sha256": "d1df1038e5f1198c906625224428cd7ce318ddf7be751759e7cd23dca91fc11a",
+    "url": "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Analysis/Calculus/FDeriv/Comp.lean",
+    "signature": "With x explicit and f implicit: (hg : HasFDerivAt g g' (f x)) → (hf : HasFDerivAt f f' x) → HasFDerivAt (g ∘ f) (g'.comp f') x."
+  },
+  "limits": [
+    "This is an exact source and API review, not a successful elaboration claim.",
+    "The actual failed run did not reach fresh replay or its audit. The repaired source still requires the original fresh-source and exhaustive actual-origin contract gates.",
+    "No Lean/Lake build, compiled-cache mutation, workflow edit, deployment or merge was performed by this review."
+  ]
+}
