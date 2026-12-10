@@ -27,8 +27,9 @@ HELPER = 'tools/lean/disc_raw_full_convergence_ea06_staged.py'
 WORKFLOW = '.github/workflows/disc-raw-full-convergence-ea06.yml'
 BASE_HELPER = 'tools/lean/disc_raw_full_convergence_ea06_hosted.py'
 BASE_WORKFLOW = '.github/workflows/disc-raw-full-convergence-ea06.yml'
-BASE_SHA = '8def5609d054254ab3343083ad561b9e2c622bf70a220ffcce40236abb5ea8bd'
-BASE_WORKFLOW_SHA = '9f0c4f752f954afd928ca2efe36362df3ff826c9cde717e78db7a58e12f485c8'
+REUSE_HELPER = 'tools/lean/disc_raw_full_convergence_ea06_prerequisite_cache.py'
+BASE_SHA = 'b2b0f0c002c1c7a729d855d0f0efc663b9e3a5550f6abe5b4b97176c66595b7c'
+BASE_WORKFLOW_SHA = '3e32d5361860e2176c957fdae4616d757a82044a657f6e2f6cf90542d352fd19'
 MEMORY_MIB = 10000
 JOBS = 1
 PHASES = ("admit", "hydrate", "prerequisite", "strict")
@@ -91,7 +92,7 @@ def controller_files(base):
     if os.environ.get("GITHUB_WORKFLOW_REF") != expected_ref:
         raise ValueError("Unexpected staged workflow identity")
     result = {}
-    for name in sorted({BASE_HELPER, BASE_WORKFLOW, HELPER, WORKFLOW, base.NATIVE_RETRY_SCOPE}):
+    for name in sorted({BASE_HELPER, BASE_WORKFLOW, HELPER, WORKFLOW, base.NATIVE_RETRY_SCOPE, REUSE_HELPER}):
         path = controller / name
         if path.is_symlink() or not path.is_file():
             raise ValueError("Missing regular controller file: " + name)
@@ -417,42 +418,12 @@ def prerequisite_records(base, out):
 
 
 def prerequisite(base, repo, out, ci, index):
-    graph = check_binding(base, repo, out)
-    check_hydration(base, repo, out)
-    ordered = prerequisite_order(base, graph["modules"])
-    rows = prerequisite_records(base, out)
-    if index not in range(1, 85) or len(rows) != index - 1 or any(r["status"] != "passed" for r in rows):
-        raise ValueError("Prerequisite stages must run exactly once in admitted order")
-    for row in rows:
-        if any(not Path(p).is_file() or sha(Path(p)) != h for p, h in row["outputs_sha256"].items()):
-            raise ValueError("Earlier fresh prerequisite output changed")
-    module = ordered[index - 1]
-    base.no_outputs(repo, base.OWNED + ordered[index - 1:])
-    source = repo / graph["modules"][module]["source"]
-    stem = repo / ".lake/build/lib/lean" / Path(*module.split("."))
-    stem.parent.mkdir(parents=True, exist_ok=True)
-    deps = base.get([os.environ["JAIN_REAL_LEAN"], "--deps", str(source)], repo).splitlines()
-    inputs = ci.dependency_artifacts(repo, deps)
-    command = [os.environ["LEAN"], "-DwarningAsError=true", "-j1", "-M" + str(MEMORY_MIB),
-        "-o", str(stem) + ".olean", "-i", str(stem) + ".ilean", str(source)]
-    started, log = time.time(), out / "prerequisite-logs" / (module + ".log")
-    notice("prerequisite " + str(index) + "/84 starting: " + module)
-    code = captured(command, repo, os.environ.copy(), log, "prerequisite " + str(index) + "/84")
-    outputs = {str(Path(str(stem) + suffix)): sha(Path(str(stem) + suffix)) for suffix in base.PARTS
-               if Path(str(stem) + suffix).is_file()}
-    stable = ci.dependency_artifacts(repo, deps) == inputs and sha(source) == graph["modules"][module]["source_sha256"]
-    row = {"module": module, "command": command, "exit_code": code,
-        "compiler_sha256": sha(Path(os.environ["JAIN_REAL_LEAN"])), "source_sha256": sha(source),
-        "inputs_stable": stable, "imports_sha256": inputs, "outputs_sha256": outputs,
-        "log_sha256": sha(log), "elapsed_seconds": time.time() - started,
-        "status": "passed" if code == 0 and stable and len(outputs) == len(base.PARTS) else "failed"}
-    once(out / "prerequisite-receipts" / (module + ".json"), row)
-    update(out / "prerequisite-results.json", {"records": [*rows, row],
-        "exact_allowlist": base.EXTRA, "acceptance": "dependency-progress-only"})
-    notice("prerequisite " + str(index) + "/84 recorded " + row["status"] + ": " + module)
-    if row["status"] != "passed":
-        raise ValueError("Named prerequisite failed; owned proofs remain blocked")
-    check_binding(base, repo, out)
+    controller_files(base)
+    controller = Path(__file__).resolve().parents[2]
+    spec = importlib.util.spec_from_file_location("ea06_prerequisite_cache", controller / REUSE_HELPER)
+    cache = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(cache)
+    return cache.prerequisite(sys.modules[__name__], base, repo, out, ci, index)
 
 
 class StrictObserver:
@@ -539,7 +510,7 @@ def strict(base, repo, out, ci):
     for row in rows:
         if len(row["outputs_sha256"]) != len(base.PARTS) or any(
                 not Path(p).is_file() or sha(Path(p)) != h for p, h in row["outputs_sha256"].items()):
-            raise ValueError("Fresh prerequisite outputs changed")
+            raise ValueError("Qualified prerequisite outputs changed")
     base.no_outputs(repo, base.OWNED)
     run = run_path(base, repo)
     summary = read(run / "summary.json")
@@ -747,6 +718,9 @@ def checkpoint(base, repo, out, label):
         for directory in ("staged-starts", "staged-finishes") for stage in stages)
     names.update("prerequisite-logs/" + module + ".log" for module in base.EXTRA)
     names.update("prerequisite-receipts/" + module + ".json" for module in base.EXTRA)
+    names.update("prerequisite-cache/" + name for name in ("authority.json", "manifest.json",
+        "qualification.json", "source-graph.json", "prerequisite-results.json"))
+    names.update("prerequisite-cache/receipts/" + module + ".json" for module in base.EXTRA)
     # A fixed allowlist, not a recursive extension scan. No donor/runtime/cache body
     # or previous packet is eligible. The frozen pack adds only its exact evidence scope.
     eligible = []
@@ -769,7 +743,7 @@ def checkpoint(base, repo, out, label):
             raise ValueError("Raw checkpoint input changed during copying")
     controller = Path(__file__).resolve().parents[2]
     controller_sources = {}
-    for name in (HELPER, WORKFLOW, base.NATIVE_RETRY_SCOPE):
+    for name in (HELPER, WORKFLOW, base.NATIVE_RETRY_SCOPE, REUSE_HELPER):
         path = controller / name
         if path.is_symlink() or not path.is_file():
             raise ValueError("Missing regular staged controller source")

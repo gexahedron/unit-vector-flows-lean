@@ -28,7 +28,7 @@ jobs:
           persist-credentials: false
       - uses: actions/checkout@v4
         with:
-          ref: 3f4cd63c712dabeff4ffd54984a564ac830c0130
+          ref: 84888d8627b02ae91f1af5a0d84dc7cb1fde85f4
           path: proof
           fetch-depth: 1
           persist-credentials: false
@@ -117,7 +117,9 @@ jobs:
           compression-level: 0
           retention-days: 30
           if-no-files-found: error
-      - name: Compile reviewed prerequisites 1 through 12 of 84
+      - name: Requalify cached prerequisites 1 through 12 of 84
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           for prerequisiteIndex in {1..12}; do
             python3 controller/tools/lean/disc_raw_full_convergence_ea06_staged.py --repo proof --output export prerequisite --index "$prerequisiteIndex"
@@ -131,7 +133,7 @@ jobs:
           compression-level: 0
           retention-days: 30
           if-no-files-found: error
-      - name: Compile reviewed prerequisites 13 through 24 of 84
+      - name: Requalify cached prerequisites 13 through 24 of 84
         run: |
           for prerequisiteIndex in {13..24}; do
             python3 controller/tools/lean/disc_raw_full_convergence_ea06_staged.py --repo proof --output export prerequisite --index "$prerequisiteIndex"
@@ -145,7 +147,7 @@ jobs:
           compression-level: 0
           retention-days: 30
           if-no-files-found: error
-      - name: Compile reviewed prerequisites 25 through 36 of 84
+      - name: Requalify cached prerequisites 25 through 36 of 84
         run: |
           for prerequisiteIndex in {25..36}; do
             python3 controller/tools/lean/disc_raw_full_convergence_ea06_staged.py --repo proof --output export prerequisite --index "$prerequisiteIndex"
@@ -159,7 +161,7 @@ jobs:
           compression-level: 0
           retention-days: 30
           if-no-files-found: error
-      - name: Compile reviewed prerequisites 37 through 48 of 84
+      - name: Requalify cached prerequisites 37 through 48 of 84
         run: |
           for prerequisiteIndex in {37..48}; do
             python3 controller/tools/lean/disc_raw_full_convergence_ea06_staged.py --repo proof --output export prerequisite --index "$prerequisiteIndex"
@@ -173,7 +175,7 @@ jobs:
           compression-level: 0
           retention-days: 30
           if-no-files-found: error
-      - name: Compile reviewed prerequisites 49 through 60 of 84
+      - name: Requalify cached prerequisites 49 through 60 of 84
         run: |
           for prerequisiteIndex in {49..60}; do
             python3 controller/tools/lean/disc_raw_full_convergence_ea06_staged.py --repo proof --output export prerequisite --index "$prerequisiteIndex"
@@ -187,7 +189,7 @@ jobs:
           compression-level: 0
           retention-days: 30
           if-no-files-found: error
-      - name: Compile reviewed prerequisites 61 through 72 of 84
+      - name: Requalify cached prerequisites 61 through 72 of 84
         run: |
           for prerequisiteIndex in {61..72}; do
             python3 controller/tools/lean/disc_raw_full_convergence_ea06_staged.py --repo proof --output export prerequisite --index "$prerequisiteIndex"
@@ -201,7 +203,7 @@ jobs:
           compression-level: 0
           retention-days: 30
           if-no-files-found: error
-      - name: Compile reviewed prerequisites 73 through 84 of 84
+      - name: Requalify cached prerequisites 73 through 84 of 84
         run: |
           for prerequisiteIndex in {73..84}; do
             python3 controller/tools/lean/disc_raw_full_convergence_ea06_staged.py --repo proof --output export prerequisite --index "$prerequisiteIndex"
