@@ -7,6 +7,7 @@ public import JainFirst.Unconditional.ContinuationBreakingSlicedInverse.PhaseCol
 public import JainFirst.Unconditional.ContinuationBreakingSlicedInverse.PhaseFinite
 public import JainFirst.Unconditional.ContinuationBreakingSlicedInverse.PlateauData
 public import JainFirst.Unconditional.ContinuationBreakingSlicedInverse.PhaseColumnOperator
+public import JainFirst.Unconditional.ContinuationBreakingSlicedInverse.PlateauCoefficients
 import all JainFirst.Unconditional.ContinuationBreakingSlicedInverse.PhaseBound
 import all JainFirst.Unconditional.ContinuationBreakingSlicedInverse.PhaseAttachment
 import all JainFirst.Unconditional.ContinuationBreakingSlicedInverse.PhaseColumn
@@ -14,6 +15,7 @@ import all JainFirst.Unconditional.ContinuationBreakingSlicedInverse.PhaseColumn
 import all JainFirst.Unconditional.ContinuationBreakingSlicedInverse.PhaseFinite
 import all JainFirst.Unconditional.ContinuationBreakingSlicedInverse.PlateauData
 import all JainFirst.Unconditional.ContinuationBreakingSlicedInverse.PhaseColumnOperator
+import all JainFirst.Unconditional.ContinuationBreakingSlicedInverse.PlateauCoefficients
 import Lean
 
 /-! Exhaustive actual-origin and recursive standard-axiom audit.
@@ -37,7 +39,8 @@ run_cmd do
     `JainFirst.Unconditional.ContinuationBreakingSlicedInverse.PhaseColumnResponse,
     `JainFirst.Unconditional.ContinuationBreakingSlicedInverse.PhaseFinite,
     `JainFirst.Unconditional.ContinuationBreakingSlicedInverse.PlateauData,
-    `JainFirst.Unconditional.ContinuationBreakingSlicedInverse.PhaseColumnOperator]
+    `JainFirst.Unconditional.ContinuationBreakingSlicedInverse.PhaseColumnOperator,
+    `JainFirst.Unconditional.ContinuationBreakingSlicedInverse.PlateauCoefficients]
   let required : Array (Name × Name × String) := #[
     (`JainFirst.Pairwise.TrineAmbient.PhysicalPhaseSlices.InteriorPhaseTest.exists_uniform_neckScaled_ambient_bound_of_norm_le, `JainFirst.Unconditional.ContinuationBreakingSlicedInverse.PhaseBound, "theorem"),
     (`JainFirst.Pairwise.TrineAmbient.PhysicalPhaseSlices.InteriorPhaseTest.exists_uniform_neckScaled_source_bound_of_norm_le, `JainFirst.Unconditional.ContinuationBreakingSlicedInverse.PhaseBound, "theorem"),
@@ -77,8 +80,15 @@ run_cmd do
     (`JainFirst.Unconditional.ContinuationBreakingSlicedInverse.norm_comp_physicalPatchedColumnMap, `JainFirst.Unconditional.ContinuationBreakingSlicedInverse.PhaseColumnOperator, "theorem"),
     (`JainFirst.Unconditional.ContinuationBreakingSlicedInverse.norm_scaled_phase_comp_physicalPatchedColumnMap_sub_id, `JainFirst.Unconditional.ContinuationBreakingSlicedInverse.PhaseColumnOperator, "theorem"),
     (`JainFirst.Unconditional.ContinuationBreakingSlicedInverse.negative_physicalPatchedColumnMap_phase_error, `JainFirst.Unconditional.ContinuationBreakingSlicedInverse.PhaseColumnOperator, "theorem"),
-    (`JainFirst.Unconditional.ContinuationBreakingSlicedInverse.positive_physicalPatchedColumnMap_phase_error, `JainFirst.Unconditional.ContinuationBreakingSlicedInverse.PhaseColumnOperator, "theorem")]
-  unless owners.size == 7 && required.size == 39 do
+    (`JainFirst.Unconditional.ContinuationBreakingSlicedInverse.positive_physicalPatchedColumnMap_phase_error, `JainFirst.Unconditional.ContinuationBreakingSlicedInverse.PhaseColumnOperator, "theorem"),
+    (`JainFirst.Unconditional.ContinuationBreakingSlicedInverse.continuation_coefficients_eq_pair_of_exact, `JainFirst.Unconditional.ContinuationBreakingSlicedInverse.PlateauCoefficients, "theorem"),
+    (`JainFirst.Unconditional.ContinuationBreakingSlicedInverse.continuation_fibreDerivatives_eq_pair_of_exact, `JainFirst.Unconditional.ContinuationBreakingSlicedInverse.PlateauCoefficients, "theorem"),
+    (`JainFirst.Unconditional.ContinuationBreakingSlicedInverse.continuation_firstJet_eq_pair_of_exact_neighborhood, `JainFirst.Unconditional.ContinuationBreakingSlicedInverse.PlateauCoefficients, "theorem"),
+    (`JainFirst.Unconditional.ContinuationBreakingSlicedInverse.negative_retained_preglue_coefficients, `JainFirst.Unconditional.ContinuationBreakingSlicedInverse.PlateauCoefficients, "theorem"),
+    (`JainFirst.Unconditional.ContinuationBreakingSlicedInverse.positive_retained_preglue_coefficients, `JainFirst.Unconditional.ContinuationBreakingSlicedInverse.PlateauCoefficients, "theorem"),
+    (`JainFirst.Unconditional.ContinuationBreakingSlicedInverse.negative_retained_preglue_firstJet, `JainFirst.Unconditional.ContinuationBreakingSlicedInverse.PlateauCoefficients, "theorem"),
+    (`JainFirst.Unconditional.ContinuationBreakingSlicedInverse.positive_retained_preglue_firstJet, `JainFirst.Unconditional.ContinuationBreakingSlicedInverse.PlateauCoefficients, "theorem")]
+  unless owners.size == 8 && required.size == 46 do
     throwError "Continuation native-phase source/public-head inventory changed"
   let contractDefinitions : Array Name := #[`JainFirst.Unconditional.ContinuationBreakingSlicedInverse.physicalDirectionalSource, `JainFirst.Unconditional.ContinuationBreakingSlicedInverse.physicalPatchedColumn, `JainFirst.Unconditional.ContinuationBreakingSlicedInverse.phaseColumnDensity, `JainFirst.Unconditional.ContinuationBreakingSlicedInverse.physicalPatchedColumnMap]
   for contractName in contractDefinitions do

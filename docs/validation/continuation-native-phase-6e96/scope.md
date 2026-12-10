@@ -97,11 +97,23 @@ exact-collar premise.
 
 The exterior versions preserve the literal endpoint maps `u(s+R,t)` and
 `u(s-R,t)` and the unchanged central map `w(s,t)`. The stored `start` itself
-suffices. These datum and map identities do not by themselves identify the
-completed linearized operators: the full raw first-jet identity, including
-zeroth-residual coefficient derivatives, remains necessary. The independent
-operator handoff spells out that distinction and the open-neighbourhood
-requirement at collar seams.
+suffices.
+
+`PlateauCoefficients` now substitutes these exact data into the actual native
+principal and zeroth coefficient definitions, in the same supplied tube and
+at every displacement. Their true fibre derivatives agree. The wider
+half-collar has a margin of at least two around every point of the closed
+exterior, providing a source neighbourhood even at its boundary. This proves
+equality of the full existing four-term spatial first-jet symbol, including
+the joint principal derivative and the zeroth residual's fibre derivative.
+The contribution involving `dJ` is retained.
+
+This is a same-tube replacement of continuation data by endpoint data. The
+comparison with the independently retained component or regularity chart
+still needs its actual tube/frame relation and derivative covariance. A
+coefficient equality does not independently provide differentiability or a
+completed-operator inverse. The earlier operator handoff is a preserved
+snapshot; the new coefficient module completes its same-tube replacement step.
 
 ## Scope of the requested audit
 
@@ -114,12 +126,13 @@ requirement at collar seams.
 | PhaseFinite | 1 | 0 |
 | PlateauData | 4 | 0 |
 | PhaseColumnOperator | 5 | 1 |
-| Total | 35 | 4 |
+| PlateauCoefficients | 7 | 0 |
+| Total | 42 | 4 |
 
-The contribution manifest requests these seven roots and `PhaseAuditScan`.
+The contribution manifest requests these eight roots and `PhaseAuditScan`.
 The audit discovers every declaration by actual compiler module origin,
 including private and generated declarations; it does not infer ownership
-from namespace spelling. It requires all 39 public contracts, prints all
+from namespace spelling. It requires all 46 public contracts, prints all
 their types and the four definition bodies, and rejects axioms outside
 `propext`, `Classical.choice`, and `Quot.sound`, unsafe/partial declarations,
 open types and truncated term rendering. The source-controls review and

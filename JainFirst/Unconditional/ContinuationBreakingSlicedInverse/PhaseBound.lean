@@ -133,9 +133,7 @@ theorem exists_uniform_neckScaled_source_bound_isometries
   obtain ⟨B, hB, hBound⟩ :=
     K.exists_uniform_neckScaled_source_bound_of_norm_le δ hδ 1 zero_le_one
   refine ⟨B, hB, fun e a planes ↦ hBound e.toContinuousLinearEquiv a planes ?_⟩
-  apply ContinuousLinearMap.opNorm_le_bound _ zero_le_one
-  intro x
-  simpa only [one_mul] using (e.norm_map x).le
+  exact e.toLinearIsometry.norm_toContinuousLinearMap_le
 
 /-- In the original unscaled norm the same functional decays at the
 retained exponential rate. The bound precedes all shifts, isometries and
@@ -153,14 +151,17 @@ theorem exists_uniform_source_decay_bound_isometries
     K.sourceFunctional hδ a e.toContinuousLinearEquiv
   have h := hBound e a planes
   change ‖Real.exp (δ * |a|) • f‖ ≤ B at h
-  rw [norm_smul, Real.norm_eq_abs, abs_of_pos (Real.exp_pos _)] at h
   have hCancel : Real.exp (-δ * |a|) * Real.exp (δ * |a|) = 1 := by
     rw [← Real.exp_add, show -δ * |a| + δ * |a| = 0 by ring, Real.exp_zero]
   calc
-    ‖f‖ = Real.exp (-δ * |a|) * (Real.exp (δ * |a|) * ‖f‖) := by
-      rw [← mul_assoc, hCancel, one_mul]
+    ‖f‖ = ‖Real.exp (-δ * |a|) • (Real.exp (δ * |a|) • f)‖ := by
+      rw [smul_smul, hCancel, one_smul]
+    _ ≤ ‖Real.exp (-δ * |a|)‖ * ‖Real.exp (δ * |a|) • f‖ :=
+      ContinuousLinearMap.opNorm_smul_le _ _
+    _ = Real.exp (-δ * |a|) * ‖Real.exp (δ * |a|) • f‖ := by
+      rw [Real.norm_eq_abs, abs_of_pos (Real.exp_pos _)]
     _ ≤ Real.exp (-δ * |a|) * B :=
-      mul_le_mul_of_nonneg_left h (Real.exp_pos _).le
+      mul_le_mul_of_nonneg_left h (Real.exp_nonneg _)
     _ = B * Real.exp (-δ * |a|) := mul_comm _ _
 
 end InteriorPhaseTest

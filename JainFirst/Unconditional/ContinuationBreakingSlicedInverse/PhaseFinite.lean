@@ -55,14 +55,17 @@ theorem exists_common_physicalPhase_bounds
   have hs : ‖Real.exp (δ * |a|) • f‖ ≤ B :=
     (hbound i e a planes).trans ((hM (mem_range_self i)).trans (le_max_right _ _))
   refine ⟨hs, ?_⟩
-  rw [norm_smul, Real.norm_eq_abs, abs_of_pos (Real.exp_pos _)] at hs
   have hCancel : Real.exp (-δ * |a|) * Real.exp (δ * |a|) = 1 := by
     rw [← Real.exp_add, show -δ * |a| + δ * |a| = 0 by ring, Real.exp_zero]
   calc
-    ‖f‖ = Real.exp (-δ * |a|) * (Real.exp (δ * |a|) * ‖f‖) := by
-      rw [← mul_assoc, hCancel, one_mul]
+    ‖f‖ = ‖Real.exp (-δ * |a|) • (Real.exp (δ * |a|) • f)‖ := by
+      rw [smul_smul, hCancel, one_smul]
+    _ ≤ ‖Real.exp (-δ * |a|)‖ * ‖Real.exp (δ * |a|) • f‖ :=
+      ContinuousLinearMap.opNorm_smul_le _ _
+    _ = Real.exp (-δ * |a|) * ‖Real.exp (δ * |a|) • f‖ := by
+      rw [Real.norm_eq_abs, abs_of_pos (Real.exp_pos _)]
     _ ≤ Real.exp (-δ * |a|) * B :=
-      mul_le_mul_of_nonneg_left hs (Real.exp_pos _).le
+      mul_le_mul_of_nonneg_left hs (Real.exp_nonneg _)
     _ = B * Real.exp (-δ * |a|) := mul_comm _ _
 
 end JainFirst.Unconditional.ContinuationBreakingSlicedInverse
