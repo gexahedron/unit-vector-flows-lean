@@ -5,11 +5,13 @@ public import JainFirst.Unconditional.ContinuationBreakingSlicedInverse.PhaseAtt
 public import JainFirst.Unconditional.ContinuationBreakingSlicedInverse.PhaseColumn
 public import JainFirst.Unconditional.ContinuationBreakingSlicedInverse.PhaseColumnResponse
 public import JainFirst.Unconditional.ContinuationBreakingSlicedInverse.PhaseFinite
+public import JainFirst.Unconditional.ContinuationBreakingSlicedInverse.PlateauData
 import all JainFirst.Unconditional.ContinuationBreakingSlicedInverse.PhaseBound
 import all JainFirst.Unconditional.ContinuationBreakingSlicedInverse.PhaseAttachment
 import all JainFirst.Unconditional.ContinuationBreakingSlicedInverse.PhaseColumn
 import all JainFirst.Unconditional.ContinuationBreakingSlicedInverse.PhaseColumnResponse
 import all JainFirst.Unconditional.ContinuationBreakingSlicedInverse.PhaseFinite
+import all JainFirst.Unconditional.ContinuationBreakingSlicedInverse.PlateauData
 import Lean
 
 /-! Exhaustive actual-origin and recursive standard-axiom audit.
@@ -31,7 +33,8 @@ run_cmd do
     `JainFirst.Unconditional.ContinuationBreakingSlicedInverse.PhaseAttachment,
     `JainFirst.Unconditional.ContinuationBreakingSlicedInverse.PhaseColumn,
     `JainFirst.Unconditional.ContinuationBreakingSlicedInverse.PhaseColumnResponse,
-    `JainFirst.Unconditional.ContinuationBreakingSlicedInverse.PhaseFinite]
+    `JainFirst.Unconditional.ContinuationBreakingSlicedInverse.PhaseFinite,
+    `JainFirst.Unconditional.ContinuationBreakingSlicedInverse.PlateauData]
   let required : Array (Name × Name × String) := #[
     (`JainFirst.Pairwise.TrineAmbient.PhysicalPhaseSlices.InteriorPhaseTest.exists_uniform_neckScaled_ambient_bound_of_norm_le, `JainFirst.Unconditional.ContinuationBreakingSlicedInverse.PhaseBound, "theorem"),
     (`JainFirst.Pairwise.TrineAmbient.PhysicalPhaseSlices.InteriorPhaseTest.exists_uniform_neckScaled_source_bound_of_norm_le, `JainFirst.Unconditional.ContinuationBreakingSlicedInverse.PhaseBound, "theorem"),
@@ -61,8 +64,12 @@ run_cmd do
     (`JainFirst.Unconditional.ContinuationBreakingSlicedInverse.exists_phaseColumn_support_radius, `JainFirst.Unconditional.ContinuationBreakingSlicedInverse.PhaseColumnResponse, "theorem"),
     (`JainFirst.Unconditional.ContinuationBreakingSlicedInverse.negative_physicalPatchedColumn_phase_tendsto_one, `JainFirst.Unconditional.ContinuationBreakingSlicedInverse.PhaseColumnResponse, "theorem"),
     (`JainFirst.Unconditional.ContinuationBreakingSlicedInverse.positive_physicalPatchedColumn_phase_tendsto_one, `JainFirst.Unconditional.ContinuationBreakingSlicedInverse.PhaseColumnResponse, "theorem"),
-    (`JainFirst.Unconditional.ContinuationBreakingSlicedInverse.exists_common_physicalPhase_bounds, `JainFirst.Unconditional.ContinuationBreakingSlicedInverse.PhaseFinite, "theorem")]
-  unless owners.size == 5 && required.size == 29 do
+    (`JainFirst.Unconditional.ContinuationBreakingSlicedInverse.exists_common_physicalPhase_bounds, `JainFirst.Unconditional.ContinuationBreakingSlicedInverse.PhaseFinite, "theorem"),
+    (`JainFirst.Unconditional.ContinuationBreakingSlicedInverse.negative_retained_collar_data, `JainFirst.Unconditional.ContinuationBreakingSlicedInverse.PlateauData, "theorem"),
+    (`JainFirst.Unconditional.ContinuationBreakingSlicedInverse.positive_retained_collar_data, `JainFirst.Unconditional.ContinuationBreakingSlicedInverse.PlateauData, "theorem"),
+    (`JainFirst.Unconditional.ContinuationBreakingSlicedInverse.negative_retained_preglue_plateau, `JainFirst.Unconditional.ContinuationBreakingSlicedInverse.PlateauData, "theorem"),
+    (`JainFirst.Unconditional.ContinuationBreakingSlicedInverse.positive_retained_preglue_plateau, `JainFirst.Unconditional.ContinuationBreakingSlicedInverse.PlateauData, "theorem")]
+  unless owners.size == 6 && required.size == 33 do
     throwError "Continuation native-phase source/public-head inventory changed"
   let contractDefinitions : Array Name := #[`JainFirst.Unconditional.ContinuationBreakingSlicedInverse.physicalDirectionalSource, `JainFirst.Unconditional.ContinuationBreakingSlicedInverse.physicalPatchedColumn, `JainFirst.Unconditional.ContinuationBreakingSlicedInverse.phaseColumnDensity]
   for contractName in contractDefinitions do
