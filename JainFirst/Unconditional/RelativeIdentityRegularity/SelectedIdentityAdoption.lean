@@ -102,6 +102,11 @@ private local instance identityFredholmDerivativeNormedSpace :
   let _ : SMulCommClass ℝ ℝ Feature := smulCommClass_self ℝ Feature
   exact ContinuousLinearMap.toNormedSpace
 private local instance identityFredholmJetNormedSpace : NormedSpace ℝ Jet := Prod.normedSpace
+-- Register the same scalar projections for the two finite-dimensional targets.
+public local instance identityFredholmDerivativeModule : Module ℝ (Point →L[ℝ] Feature) :=
+  (identityFredholmDerivativeNormedSpace (edge := edge)).toModule
+public local instance identityFredholmJetModule : Module ℝ Jet :=
+  (identityFredholmJetNormedSpace (edge := edge)).toModule
 private local instance identityFredholmJetFinite : FiniteDimensional ℝ Jet := by
   let _ : FiniteDimensional ℝ (Point →L[ℝ] Feature) := ContinuousLinearMap.finiteDimensional
   exact Module.Finite.prod
