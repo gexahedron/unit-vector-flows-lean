@@ -26,20 +26,37 @@ reference equality.
 Source-only independent review:
 `../research/compact-construction-independent-review.json`.
 
-## First diagnostic and focused revision
+## Five-root extension
 
-Run 48449911444 reached all three roots: FixedZero and CompactReferenceRetain
-passed, while CompactConstruction failed at its three post-structure binders
-with captured Edge type-name errors. The exhaustive audit was not part of this
-diagnostic.
+This later isolated source checkpoint retains the reviewed CompactConstruction
+literal-binder repair and adds the exact independently source-reviewed
+CompactEndJets and CompactGeometryAttachment drafts at their canonical paths.
+The proposed diagnostic has five fresh owned roots. The unchanged common
+planner and strict compiler must invoke all five; no output from an earlier
+owned diagnostic is borrowed.
 
-The current CompactConstruction revision expands only those Model/Target
-aliases to the original literal sphere-product types. The exact source repair
-has independent source review, but its fresh compiler result is pending.
-The other two sources and all common planner, strict compiler and inherited
-artifact admission requirements are unchanged. The original parameter-sections
-action remains Open.
+The frozen source/import frontier proves these two additional roots require
+no new inherited module family beyond the original fully qualified cohort.
+The runtime must still requalify that exact cohort and every actual import.
+No exhaustive declaration/axiom audit is requested by this diagnostic, and
+no diagnostic result closes the original action.
 
-The full first-run log and author-side original-record reconciliation are
-preserved here. They establish the reported diagnostic outcome, not whole-action
-or exhaustive-origin acceptance.
+The first compact diagnostic reached two successful roots and one failed
+Construction root. The literal-binder repair's three-root rerun was published
+at source a6bf71ba55f4a422153edef8cabe6e7eb7adb966, helper
+92476475f3125ee407780a1b3e9bf279244feb2a; its outcome was pending when this
+extension was prepared. Do not interpret this source checkpoint as a compiler
+or original-contract acceptance result.
+
+## Current Construction revision
+
+The repaired three-root run 48454127946 reached the full Construction source.
+Its only reported errors were strict unused-section-variable diagnostics for
+nativeSection and the given-reference producer. Revision 3 adds exactly two
+scoped omit clauses for the four instances identified by that compiler. No
+linter setting is disabled, and every proof body is unchanged. The corresponding
+generic theorem types stop requiring those unused instances.
+
+This five-root checkpoint uses that independently reviewed revision, plus the
+exact previously reviewed EndJets and Geometry sources. Fresh five-root results
+and all exhaustive-origin acceptance remain pending.

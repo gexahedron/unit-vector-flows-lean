@@ -136,6 +136,7 @@ def linearization : StripW1p δ P.reference.planes 4 →L[ℝ] TargetLp :=
     (contDiffOn_coeff_freeze p₀ P.principal_smooth)
     (contDiffOn_coeff_freeze p₀ P.zeroth_smooth)
 
+omit [I₀.Boundaryless] [I₁.Boundaryless] [IsManifold I₀ ∞ N₀] [IsManifold I₁ ∞ N₁] in
 /-- Joint smoothness, the unchanged central zero, both exact differential
 columns, and native zero recognition for the very same packet.  The
 parameter column differentiates the full selected compact relative datum;
@@ -216,6 +217,7 @@ theorem nativeSection :
 
 end RetainedCompactSectionConstruction
 
+omit [I₀.Boundaryless] [I₁.Boundaryless] [IsManifold I₀ ∞ N₀] [IsManifold I₁ ∞ N₁] in
 /-- Given one original reference readout, construct G/F once and preserve
 that exact readout by reflexive equality.  No new tube or frame is chosen. -/
 theorem exists_retainedCompactSectionConstruction_with_reference
