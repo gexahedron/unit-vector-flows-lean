@@ -1,0 +1,40 @@
+{
+  "schema": "b80f-independent-pr208-only-concurrency-retirement-review/v1",
+  "repository": "gexahedron/unit-vector-flows-lean",
+  "approvedPurpose": "Cancel superseded or duplicate normal Lean CI runs for the already-owned PR208 group, while retaining the distinct current eleven-root validation.",
+  "candidate": {
+    "git_blob": "7306b03667ec82fb1942c13965f45fda9fe7eb03",
+    "sha256": "11114339fcb2343504073fa70c45a10a3749d4fc9de2e5df42a74666440dd57a",
+    "path": ".github/workflows/relative-chart-cover-retire-pr208-b80f.yml",
+    "branch": "codex/relative-homotopy-chart-cover-cancel-pr208-b80f"
+  },
+  "comparedCommonWorkflow": {
+    "path": ".github/workflows/lean-ci.yml",
+    "sha256": "1810ad87399d2b1814c2b6eed86401532c14db881e8d9961d6db48a500982c45",
+    "group": "lean-ci-${{ github.ref }}",
+    "cancelInProgress": false
+  },
+  "exactCancellationGroup": "lean-ci-refs/pull/208/merge",
+  "officialReference": {
+    "url": "https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/control-workflow-concurrency",
+    "reviewedSections": [
+      "Using concurrency in different scenarios",
+      "Only cancel in-progress jobs or runs for the current workflow"
+    ],
+    "finding": "Concurrency groups are repository-wide across workflows. A new matching workflow replaces pending work; cancel-in-progress true also cancels running matching work. Conditional cancellation expressions are supported."
+  },
+  "checks": [
+    "Push-only exact owned branch, with a path filter for only the owned cleanup workflow.",
+    "Literal group matches the common Lean CI group for refs/pull/208/merge. No common workflow is edited.",
+    "cancel-in-progress expression requires the exact repository, owned cleanup ref, and push event. Job repeats repository/ref checks.",
+    "contents:read only; unspecified permissions are not granted. No actions write token or checkout.",
+    "One two-minute no-op job prints fixed informational strings. No network command, source edit, artifact removal, branch push or merge.",
+    "Actual current dedicated producer2eae0694f4c4171e1af091880543070f00950495/run48478475065 uses a separate reviewed branch-specific validation concurrency group and does not match this cleanup group.",
+    "This deliberately cancels any running or pending normal PR208 check, including a duplicate current e2aa check if present. It must not be described as cancelling only run48472976493."
+  ],
+  "qualifications": [
+    "Approval is only for exact cancellation scope and execution of this reviewed candidate. It does not assert cancellation actually occurred or guarantee hosted scheduling.",
+    "No peer PR group is targeted. Completed prior cache/progress artifacts are not removed.",
+    "No proof acceptance, blueprint status change or final build success is inferred."
+  ]
+}

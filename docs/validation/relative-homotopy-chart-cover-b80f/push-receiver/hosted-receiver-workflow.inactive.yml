@@ -1,0 +1,103 @@
+name: Relative homotopy chart push evidence reception (b80f)
+
+on:
+  push:
+    branches: [codex/relative-homotopy-chart-cover-receive-push-b80f]
+    paths:
+      - '.github/workflows/relative-chart-cover-push-reception-b80f.yml'
+      - 'docs/validation/relative-homotopy-chart-cover-b80f/push-receiver/receive-hosted-checkpoint.py'
+      - 'docs/validation/relative-homotopy-chart-cover-b80f/push-receiver/hosted-transport-helper.py'
+      - 'docs/validation/relative-homotopy-chart-cover-b80f/push-receiver/parse-hosted-log-transport.js'
+      - 'docs/validation/relative-homotopy-chart-cover-b80f/push-receiver/hosted-reception/**'
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: relative-homotopy-chart-cover-reception-b80f-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  receive:
+    if: github.repository == 'gexahedron/unit-vector-flows-lean' && github.ref == 'refs/heads/codex/relative-homotopy-chart-cover-receive-push-b80f'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      EVIDENCE_DOCS: docs/validation/relative-homotopy-chart-cover-b80f/push-receiver
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /docs/validation/relative-homotopy-chart-cover-b80f/push-receiver/receive-hosted-checkpoint.py
+            /docs/validation/relative-homotopy-chart-cover-b80f/push-receiver/hosted-transport-helper.py
+            /docs/validation/relative-homotopy-chart-cover-b80f/push-receiver/parse-hosted-log-transport.js
+            /docs/validation/relative-homotopy-chart-cover-b80f/push-receiver/hosted-reception/
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify the reviewed consumer sources and transport selftest
+        run: |
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$GITHUB_WORKFLOW_SHA" = "$GITHUB_SHA"
+          test "$GITHUB_EVENT_NAME" = push
+          python3 - <<'PYCODE'
+          import hashlib
+          import os
+          import subprocess
+          from pathlib import Path
+          directory = Path(os.environ["EVIDENCE_DOCS"])
+          expected = {
+              "receive-hosted-checkpoint.py": "69ab0c2a32e874475a3d0a84e899a9363548c5e09ac0d373caa8c94bbe1b0f11",
+              "hosted-transport-helper.py": "7dc473531b40a34f575945c879f5c0723a6b7b4a19129f0cc4d894dd91ef5b95",
+              "parse-hosted-log-transport.js": "23e11eb8c4248de77d7388ac594fd5f2cdc79d54e12cb7bd329dd73cbd4460e0",
+          }
+          for name, digest in expected.items():
+              path = directory / name
+              if path.is_symlink() or hashlib.sha256(path.read_bytes()).hexdigest() != digest:
+                  raise ValueError("Reviewed consumer source differs: " + name)
+          subprocess.run(["python3", str(directory / "hosted-transport-helper.py"), "selftest"], check=True)
+          PYCODE
+      - name: Read the immutable completed producer artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 "$EVIDENCE_DOCS/hosted-transport-helper.py" download \
+            --inputs "$EVIDENCE_DOCS/hosted-reception" --zip producer-checkpoint.zip
+      - name: Verify the complete checkpoint and package owned evidence
+        run: |
+          python3 "$EVIDENCE_DOCS/hosted-transport-helper.py" prepare \
+            --inputs "$EVIDENCE_DOCS/hosted-reception" --zip producer-checkpoint.zip \
+            --out owned-transport
+          python3 - <<'PYCODE'
+          import os
+          import shutil
+          from pathlib import Path
+          directory = Path(os.environ["EVIDENCE_DOCS"])
+          output = Path("owned-transport")
+          for name in ("receive-hosted-checkpoint.py", "parse-hosted-log-transport.js"):
+              shutil.copyfile(directory / name, output / name)
+          names = ("owned-evidence.tar.gz", "transport.json", "hosted-log-transport.py",
+                   "receive-hosted-checkpoint.py", "parse-hosted-log-transport.js")
+          if any((output / name).is_symlink() or not (output / name).is_file() for name in names):
+              raise ValueError("Missing or linked compact evidence output")
+          if sum((output / name).stat().st_size for name in names) > 20 * 1024**2:
+              raise ValueError("Compact reception upload exceeds its 20 MiB bound")
+          PYCODE
+      - name: Preserve the bounded owned evidence and exact receiver sources
+        uses: actions/upload-artifact@v4
+        with:
+          name: relative-homotopy-chart-cover-owned-b80f-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            owned-transport/owned-evidence.tar.gz
+            owned-transport/transport.json
+            owned-transport/hosted-log-transport.py
+            owned-transport/receive-hosted-checkpoint.py
+            owned-transport/parse-hosted-log-transport.js
+          compression-level: 0
+          retention-days: 14
+          if-no-files-found: error
