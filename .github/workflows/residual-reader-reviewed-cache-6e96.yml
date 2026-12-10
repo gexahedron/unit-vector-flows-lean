@@ -1,7 +1,7 @@
 name: Preglue residual-reader validation from authenticated portable checkpoint 6e96
 
 # The workflow commit is the orchestration producer. Checkout/plan and fresh
-# proof evidence identify the immutable 2321bd2 source explicitly.
+# proof evidence identify the immutable 9542f87 source explicitly.
 # The exact reviewed portable producer is authenticated before unchanged restore.
 # No Actions cache hit is required. Pinned controllers and fresh gates are unchanged;
 # restored incremental progress grants no proof acceptance.
@@ -22,20 +22,20 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 330
     env:
-      BASE_SHA: '2a7ff96c61da7a23836c93b6dba507154f5fedbf'
+      BASE_SHA: '2321bd20c5d10aebd82d392cdb5025e122598e4d'
       INPUT_MODULES: ''
       INPUT_CONTRIBUTION: 'ci/lean/contributions/continuation-residual-reader-20261210-6e96.json'
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: '2321bd20c5d10aebd82d392cdb5025e122598e4d'
+          ref: '9542f87ad69dbb6f0f20b6dd91942af416216b9c'
           fetch-depth: 2
           persist-credentials: false
       - name: Verify the immutable proof checkout
         shell: bash
         run: |
-          test "$(git rev-parse HEAD)" = '2321bd20c5d10aebd82d392cdb5025e122598e4d'
-          test "$(git rev-parse HEAD^)" = '2a7ff96c61da7a23836c93b6dba507154f5fedbf'
+          test "$(git rev-parse HEAD)" = '9542f87ad69dbb6f0f20b6dd91942af416216b9c'
+          test "$(git rev-parse HEAD^)" = '2321bd20c5d10aebd82d392cdb5025e122598e4d'
           git diff --exit-code
       - uses: actions/setup-python@v5
         with:
@@ -272,7 +272,7 @@ jobs:
           producers = [json.loads(p.read_text())["source_commit"] for p in Path(".lean-ci/runs").glob("*/plan.json")]
           assert producers and set(producers) == {"2a7ff96c61da7a23836c93b6dba507154f5fedbf"}
           plan = json.loads(Path(".lean-ci/plan.json").read_text())
-          assert plan["source_commit"] == "2321bd20c5d10aebd82d392cdb5025e122598e4d"
+          assert plan["source_commit"] == "9542f87ad69dbb6f0f20b6dd91942af416216b9c"
           assert plan["roots"] == ["JainFirst.Analysis.SpatialChartHamiltonianResidualCorrection", "JainFirst.Pairwise.NativeContinuationPreglueReadoutResidualBound", "JainFirst.Pairwise.NativeContinuationPreglueResidualReaderAudit"]
           assert plan["audits"] == ["JainFirst.Pairwise.NativeContinuationPreglueResidualReaderAudit"]
           print("Restored exact portable producer and three-root consumer plan verified.")
@@ -308,11 +308,11 @@ jobs:
           python3 - <<'PYRECORDS'
           import hashlib, json, os, subprocess
           from pathlib import Path
-          source = "2321bd20c5d10aebd82d392cdb5025e122598e4d"
+          source = "9542f87ad69dbb6f0f20b6dd91942af416216b9c"
           audit = "JainFirst.Pairwise.NativeContinuationPreglueResidualReaderAudit"
           expected = {
               "JainFirst.Analysis.SpatialChartHamiltonianResidualCorrection": "9bf722dba2a4f24aaa0a551b9a096692b1f29944ae1a29b03b3f7182c980ba66",
-              "JainFirst.Pairwise.NativeContinuationPreglueReadoutResidualBound": "28543e7d943377a45b724f55a79eddfca549304b4055f72e95e3c82b469303bb",
+              "JainFirst.Pairwise.NativeContinuationPreglueReadoutResidualBound": "075a90bbff26936d83f1c5dd3a01396aa72c98e134e0fafcd35a0acf374ef295",
               "JainFirst.Pairwise.NativeContinuationPreglueResidualReaderAudit": "76ca01da57db2f814cf4115df6df80b5995d517cabcb8e9c368b038ddf05c038"
           }
           manifest = "ci/lean/contributions/continuation-residual-reader-20261210-6e96.json"
