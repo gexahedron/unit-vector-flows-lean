@@ -14,8 +14,11 @@ completed exact-source producer, fully bound request, and workflow checkpoint.
 
 The receiver checks all 49 source/configuration/controller pins at the proof and
 actual workflow checkout. It authenticates exact attempt membership, successful
-job steps, provider artifact metadata/digest, and the complete checkpoint member
-inventory. It verifies all42 fresh receipts and every owned output companion,
+job steps (including the exact authenticated-restore step), provider artifact
+metadata/digest, and the complete checkpoint member inventory. Prior dependency
+baseline authentication is established by the independently reviewed pinned
+workflow and its successful restore step; this receiver does not replay or
+re-download that upstream archive. This limit is explicit in the result. It verifies all42 fresh receipts and every owned output companion,
 ties owned imports to earlier exact fresh output paths, and rejects borrowed
 owned families. External cache digest coverage is reported honestly and is not
 presented as exact source-path provenance.
@@ -28,7 +31,7 @@ Missing records, unknown/foreign message boundaries, actual compiler diagnostic
 headers, unexpected axioms, count mismatches, and capture-limit overflow fail.
 Anchored diagnostics leave quoted text inside JSON/body fields untouched.
 
-The 31 focused standard-library tests use synthetic records in the exact pinned
+The 33 focused standard-library tests use synthetic records in the exact pinned
 formats and tiny archive fixtures, and make no GitHub or Lean calls. They check all68 expected checks/65
 distinct heads, complete bare native logInfo messages, long JSON records, raw
 multiline spans, missing/private/body records, custom axioms, diagnostic

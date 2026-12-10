@@ -611,6 +611,7 @@ def authenticate_provider(api, request, store):
             require(value["run_attempt"] == p["run_attempt"], "Job attempt differs")
     for step_name in ("Verify the exact proof parent and owned source blobs",
                       "Plan exactly the owned contribution",
+                      "Restore authenticated failed-build dependency progress",
                       "Incremental build and scoped fresh checks", "Upload checkpoint"):
         matches = [x for x in job.get("steps", []) if x.get("name") == step_name]
         require(len(matches) == 1 and matches[0].get("status") == "completed"
@@ -992,7 +993,9 @@ def main(argv=None):
               "provider_authenticated": False, "checkpoint_complete": False,
               "fresh_roots_verified": 0, "audits_verified": 0,
               "required_checks_verified": 0, "distinct_heads_verified": 0, "evidence_complete": False,
-              "blueprint_status_change": False, "request_sha256": sha(request_raw),
+              "blueprint_status_change": False,
+              "prior_dependency_baseline": {"verification": "not yet checked", "upstream_archive_replayed": False},
+              "request_sha256": sha(request_raw),
               "receiver_sha256": sha(Path(__file__).read_bytes())}
     archive = store.path / "_transport-provider.zip"
     archive_complete = False
@@ -1004,6 +1007,13 @@ def main(argv=None):
         authenticate_provider(api, request, store)
         status["provider_authenticated"] = True
         bindings = bind_sources(api, request, store)
+        status["prior_dependency_baseline"] = {
+            "verification": "independently reviewed pinned workflow and its successful authenticated-restore step",
+            "workflow_commit": request["provider_to_bind"]["actual_workflow_commit"],
+            "workflow_git_blob": request["provider_to_bind"]["actual_workflow_git_blob"],
+            "restore_step": "Restore authenticated failed-build dependency progress",
+            "upstream_archive_replayed": False,
+        }
         api.download_artifact(request["provider_to_bind"], archive)
         archive_complete = True
         packet = inspect_checkpoint(archive, request, store)

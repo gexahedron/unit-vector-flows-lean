@@ -361,5 +361,57 @@ class CheckpointIntegrity(unittest.TestCase):
             self.assertFalse((Path(directory) / "escape.bin").exists())
 
 
+
+class ProviderRestoreBinding(unittest.TestCase):
+    def make_provider(self, restore_conclusion):
+        request = copy.deepcopy(REQUEST)
+        p = request["provider_to_bind"]
+        p.update(run_id=1, run_attempt=1, job_id=2, artifact_id=3,
+                 artifact_name="lean-checkpoint-1", artifact_bytes=10, artifact_sha256="b" * 64,
+                 actual_workflow_commit="a" * 40, compiled_checkout="a" * 40)
+        run = {"id": 1, "repository": {"id": R.REPO_ID, "full_name": R.REPO},
+               "head_sha": "a" * 40, "head_branch": p["branch"], "event": "push",
+               "workflow_id": p["workflow_id"], "path": p["workflow_path"],
+               "run_attempt": 1, "status": "completed", "conclusion": "success"}
+        names = ["Verify the exact proof parent and owned source blobs",
+                 "Plan exactly the owned contribution",
+                 "Restore authenticated failed-build dependency progress",
+                 "Incremental build and scoped fresh checks", "Upload checkpoint"]
+        steps = [{"name": name, "status": "completed",
+                  "conclusion": restore_conclusion if name == names[2] else "success"} for name in names]
+        job = {"id": 2, "run_id": 1, "run_attempt": 1, "head_sha": "a" * 40,
+               "name": "lean", "status": "completed", "conclusion": "success", "steps": steps}
+        artifact = {"id": 3, "name": "lean-checkpoint-1", "size_in_bytes": 10,
+                    "digest": "sha256:" + "b" * 64, "expired": False,
+                    "workflow_run": {"id": 1, "head_sha": "a" * 40, "repository_id": R.REPO_ID}}
+        values = {
+            f"/repos/{R.REPO}/actions/runs/1": run,
+            f"/repos/{R.REPO}/actions/runs/1/attempts/1": run,
+            f"/repos/{R.REPO}/actions/jobs/2": job,
+            f"/repos/{R.REPO}/actions/artifacts/3": artifact,
+            f"/repos/{R.REPO}/actions/runs/1/attempts/1/jobs?per_page=100&page=1":
+                {"total_count": 1, "jobs": [job]},
+        }
+        api = mock.Mock()
+        api.json.side_effect = lambda path: copy.deepcopy(values[path])
+        return request, api
+
+    def test_exact_successful_restore_step_is_retained(self):
+        request, api = self.make_provider("success")
+        with tempfile.TemporaryDirectory() as directory:
+            store = R.EvidenceStore(Path(directory) / "evidence", 1024**2)
+            result = R.authenticate_provider(api, request, store)
+            self.assertEqual(result["id"], 3)
+            self.assertTrue((store.path / "metadata/attempt-jobs.json").is_file())
+            self.assertEqual(api.json.call_count, 5)
+
+    def test_overall_success_cannot_replace_skipped_restore(self):
+        request, api = self.make_provider("skipped")
+        with tempfile.TemporaryDirectory() as directory:
+            store = R.EvidenceStore(Path(directory) / "evidence", 1024**2)
+            with self.assertRaisesRegex(R.VerificationError, "Required producer step did not pass"):
+                R.authenticate_provider(api, request, store)
+
+
 if __name__ == "__main__":
     unittest.main()
