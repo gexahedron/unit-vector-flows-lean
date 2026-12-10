@@ -1,5 +1,23 @@
 # Current compact research checkpoint
 
+The current inventory is [source-inventory-revision11.json](source-inventory-revision11.json), with 35 research implementation snapshots. The latest five-root strict diagnostic succeeded in run `48463908617` (job `148870912726`, source `63c1cc1882e06dd64e0ed695a8526b888dc01300`). Complete original-record reconciliation and the full thirteen-origin implementation/audit validation remain separate.
+
+The seventeen-family read-only transfer has passed its author's complete physical subset and original-record reconciliation: 169 regular members, 136 selected original bodies, 102 compiler parts, 17 receipt/log pairs and 489 normalized original inputs. The two-family Homeomorph transport is now preserved here as all seven exact binary parts and its manifest. Neither transport grants consumer cache admission or theorem acceptance.
+
+The current full thirteen-origin source graph needs 22 additional project families, not merely the earlier seventeen-family set. The build reviewer is preparing the exact current consumer qualification. All13 implementation roots and the exhaustive audit will be fresh; the audit covers55 public heads and all6 declared definition bodies.
+
+Three new uncompiled source adapters are now saved: NormalizedEnds transfers the actual normalized end model to the retained packet's own coefficient functions; OperatorCoefficients derives equality of the generic jet operator and that exact packet's linearization; CoefficientTail propagates the original decay to its coefficient fields and constructs their limiting symbols. The later full Fredholm attachment remains unfinished. These eight newer cap/reference/end/limit/operator drafts are excluded from the thirteen-origin audit.
+
+The cap/reference and exact-end source contracts have independent mathematical reviews, but those reviews are not compiler acceptance. The accepted moving-section contribution remains merged at `d053b6bc5f4c52ee5e78bf4da752a9b1a8f34231`. The original parameter-sections action remains Open and all three prerequisite links are unchanged.
+
+## Historical checkpoint text
+
+The text below is retained with the statuses of its earlier checkpoints.
+
+---
+
+# Current compact research checkpoint
+
 The isolated revision3 diagnostic is run `48463908617` at source
 `63c1cc1882e06dd64e0ed695a8526b888dc01300`; its latest observed status is
 `completed`, with no complete research acceptance implied.
