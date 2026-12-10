@@ -113,7 +113,8 @@ theorem retainedContinuation_section_eq_offset (a : HilbertParameters)
       rw [_root_.map_zero]
       rfl
     have hraw' : ((0 : StripW1p δ C.planes 4).val z) = 0 := hraw
-    simpa only [hraw', hread, _root_.map_zero, zero_add] using hz
+    simpa only [hraw', hread, Prod.fst_zero, Prod.snd_zero,
+      _root_.map_zero, FunLike.coe_zero, Pi.zero_apply, zero_add] using hz
   have hOffset := C.tube.spatialOffsetSection_ae
     C.coefficients.background C.coefficients.domain C.coefficients.domain_open
     (fun p ↦ C.coefficients.principal (a, p))
