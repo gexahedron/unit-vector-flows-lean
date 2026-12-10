@@ -126,20 +126,20 @@ theorem native_root_plane_nearest_probe_limit_of_endpoint_ratios
     obtain ⟨χ,hχ,v,hv,hProbe⟩ := exists_strict_occupied_complex_probe_limit
       (probe ∘ σ) (P.center inner ∘ (sel ∘ (τ ∘ σ))) (w j ∘ (τ ∘ σ))
       (Eventually.of_forall fun n ↦ hw j (τ (σ n))) hComparable
-    let λ := σ ∘ χ
-    have hλ : StrictMono λ := hσ.comp hχ
+    let nextSel := σ ∘ χ
+    have hnextSel : StrictMono nextSel := hσ.comp hχ
     have hLimit := native_root_plane_nearest_occupied_probe_limit
       hω D' P s inner forest hNearest hRoot sel hSel hK hData hConf he heS hc
       w hw hw₀ hRadial points Z hSources hZ hInner hSites hMass R hMarks
-      (τ ∘ λ) (hτ.comp hλ) ⟨j,hj0,hjm⟩ hv hProbe
-      (fun k hk ↦ hλ.tendsto_atTop.eventually (hClosest k hk))
+      (τ ∘ nextSel) (hτ.comp hnextSel) ⟨j,hj0,hjm⟩ hv hProbe
+      (fun k hk ↦ hnextSel.tendsto_atTop.eventually (hClosest k hk))
     exact ⟨ν ∘ χ,hν.comp hχ,hLimit⟩
-  · let λ := ψ ∘ ν
-    have hλ : StrictMono λ := hψ.comp hν
+  · let nextSel := ψ ∘ ν
+    have hnextSel : StrictMono nextSel := hψ.comp hν
     have hLimit := native_root_plane_vacant_probe_limit
       hω D' P s inner hNoAncestor hClean sel hSel hK hData hConf heAux heAuxI hc
       w hw hw₀ hRadial hFirst hGap hSites R hMarks
-      (τ ∘ λ) (hτ.comp hλ) j (hλ.tendsto_atTop.eventually hPositive) hSmall hLarge
+      (τ ∘ nextSel) (hτ.comp hnextSel) j (hnextSel.tendsto_atTop.eventually hPositive) hSmall hLarge
     exact ⟨ν,hν,hLimit⟩
 
 

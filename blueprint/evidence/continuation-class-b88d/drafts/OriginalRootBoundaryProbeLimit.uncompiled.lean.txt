@@ -320,21 +320,21 @@ theorem OriginalMovingRootOrderedTelescope.boundary_nearest_probe_limit_of_endpo
     (hη.tendsto_atTop.eventually hPositive)
     (hLow.comp hη.tendsto_atTop) (hHigh.comp hη.tendsto_atTop)
   rcases hCase with ⟨i,hi0,hiLast,hComparable⟩ | ⟨i,hSmall,hLarge⟩
-  · let λ := η ∘ ν
-    have hλ : StrictMono λ := hη.comp hν
+  · let nextSel := η ∘ ν
+    have hnextSel : StrictMono nextSel := hη.comp hν
     obtain ⟨χ,hχ,v,hv,hProbe⟩ := exists_strict_occupied_complex_probe_limit
-      (probe ∘ λ) (P.center inner ∘ sel ∘ ψ ∘ λ) (B.width i ∘ τ ∘ ψ ∘ λ)
-      (Eventually.of_forall fun n ↦ B.width_pos i (τ (ψ (λ n)))) hComparable
-    let μ := λ ∘ χ
-    have hμ : StrictMono μ := hλ.comp hχ
+      (probe ∘ nextSel) (P.center inner ∘ sel ∘ ψ ∘ nextSel) (B.width i ∘ τ ∘ ψ ∘ nextSel)
+      (Eventually.of_forall fun n ↦ B.width_pos i (τ (ψ (nextSel n)))) hComparable
+    let μ := nextSel ∘ χ
+    have hμ : StrictMono μ := hnextSel.comp hχ
     have hLimit := hOccupied (ψ ∘ μ) (hψ.comp hμ) ⟨i,hi0,hiLast⟩
       (probe ∘ μ) v hv (hμ.tendsto_atTop.eventually hStrip) hProbe
       (fun j hj ↦ hμ.tendsto_atTop.eventually (hClosest j hj))
     exact ⟨ν ∘ χ,hν.comp hχ,hLimit⟩
-  · let λ := η ∘ ν
-    have hλ : StrictMono λ := hη.comp hν
-    have hLimit := hVacant (ψ ∘ λ) (hψ.comp hλ) i (probe ∘ λ)
-      (hλ.tendsto_atTop.eventually hStrip) (hλ.tendsto_atTop.eventually hPositive)
+  · let nextSel := η ∘ ν
+    have hnextSel : StrictMono nextSel := hη.comp hν
+    have hLimit := hVacant (ψ ∘ nextSel) (hψ.comp hnextSel) i (probe ∘ nextSel)
+      (hnextSel.tendsto_atTop.eventually hStrip) (hnextSel.tendsto_atTop.eventually hPositive)
       hSmall hLarge
     exact ⟨ν,hν,hLimit⟩
 

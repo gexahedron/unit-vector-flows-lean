@@ -287,7 +287,7 @@ theorem original_moving_interior_root_junction_of_actual_maximality
     filter_upwards [(hSel.comp hτ).tendsto_atTop.eventually (P.scale_nonzero inner)] with n hn
     exact abs_pos.2 hn
   have hRadPos : ∀ᶠ n in atTop,0 < rad n := hRad.eventually_gt_atTop 0
-  have hBound : ∀ᶠ n in atTop,|P.scale inner (sel (τ n))|*rad n ≤ distance n := by
+  have hBound : ∀ᶠ n in atTop,|P.scale inner (sel (τ n))| * rad n ≤ distance n := by
     filter_upwards [hOutside] with n hn
     simpa only [ContinuationLevelClass.interiorPhysicalRadius_eq_native_norm,
       distance,dist_eq_norm,mul_comm] using hn

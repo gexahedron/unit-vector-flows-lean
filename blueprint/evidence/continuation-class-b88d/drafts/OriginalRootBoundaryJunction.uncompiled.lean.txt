@@ -230,10 +230,10 @@ theorem original_moving_boundary_root_junction_of_actual_maximality
   have hRadPos : ∀ᶠ n in atTop,0 < rad n := hRad.eventually_gt_atTop 0
   have hLiteral : ∀ᶠ n in atTop,(P.center inner (sel (ψ n))).im = if top then 1 else 0 :=
     (hSel.comp hψ).tendsto_atTop.eventually (hShape.literalEdge top hEdge)
-  have hBound : ∀ᶠ n in atTop,|P.scale inner (sel (ψ n))|*rad n ≤ distance n := by
+  have hBound : ∀ᶠ n in atTop,|P.scale inner (sel (ψ n))| * rad n ≤ distance n := by
     filter_upwards [hSlow.eventually (Iio_mem_nhds zero_lt_one),hScalePos,hRadPos,
       hLiteral,hStrip,hOutside] with n hSlowN hsn hrn he hz ho
-    have hCut : |P.scale inner (sel (ψ n))|*rad n ∈ Icc (0:ℝ) 1 :=
+    have hCut : |P.scale inner (sel (ψ n))| * rad n ∈ Icc (0:ℝ) 1 :=
       ⟨(mul_pos hsn hrn).le,by simpa only [mul_comm] using hSlowN.le⟩
     have hzI : (probe n).im ∈ Icc (0:ℝ) 1 := hz
     cases top
