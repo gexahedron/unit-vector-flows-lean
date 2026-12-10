@@ -163,7 +163,8 @@ jobs:
           lake --keep-toolchain env true
           lake exe cache get
           git diff --exit-code -- lean-toolchain lakefile.toml lake-manifest.json
-      - name: Require cached external imports without compilation
+      - name: Inspect external imports and allow only the two known missing modules
+        id: admission
         run: |
           python3 - <<'PY'
           import json, shutil
@@ -180,7 +181,7 @@ jobs:
           assert effective >= result['required_memory_bytes'], 'Insufficient memory for one 3500MiB worker plus controller margin'
           PY
           python3 - <<'PY'
-          import importlib.util, json, os, subprocess
+          import importlib.util, json, os, re, subprocess
           from pathlib import Path
           repo = Path.cwd()
           def load(name, path):
@@ -216,7 +217,87 @@ jobs:
               'identity': identity, 'external_imports': external, 'owned_excluded': sorted(owned),
               'toolchain_builtin_companion_sha256': builtin_actual, 'native_external_imports': native,
               'command': command, 'exit_code': result.returncode, 'acceptance': 'Native no-build cache admission only.'}, indent=2) + '\n')
-          print(Path('.lean-ci/validation-provenance/import-admission.log').read_text())
+          admission_log = Path('.lean-ci/validation-provenance/import-admission.log').read_text()
+          print(admission_log)
+          warmup = result.returncode != 0
+          allowed = sorted(['JainFirst.Pairwise.CobordismFixedBoundaryFiniteJointSeparable',
+                            'JainFirst.Pairwise.NativeRelativeContinuationMovingSelected'])
+          if warmup:
+              failed = set(re.findall(r'^- (JainFirst\.[A-Za-z0-9_.]+)$', admission_log, re.M))
+              errors = [line for line in admission_log.splitlines() if line.startswith('error:')]
+              assert result.returncode == 3 and failed and failed <= set(allowed), 'Unexpected cold dependency frontier'
+              assert errors and all(line == 'error: target is out-of-date and needs to be rebuilt' for line in errors), 'Unexpected native admission failure'
+              expected = {m: __import__('hashlib').sha256(subprocess.check_output([
+                  'git', 'show', os.environ['PROOF_SOURCE_SHA'] + ':' + m.replace('.', '/') + '.lean'])).hexdigest() for m in allowed}
+              assert {m: ci.digest(repo / (m.replace('.', '/') + '.lean')) for m in allowed} == expected
+              Path('.lean-ci/validation-provenance/dependency-warmup-request.json').write_text(json.dumps({
+                  'roots': allowed, 'observed_missing': sorted(failed), 'source_sha256': expected,
+                  'proof_source_commit': os.environ['PROOF_SOURCE_SHA'],
+                  'acceptance': 'Precisely bounded dependency progress only.'}, indent=2) + '\n')
+          with Path(os.environ['GITHUB_OUTPUT']).open('a') as output:
+              output.write('warmup=' + str(warmup).lower() + '\n')
+          PY
+      - name: Warm exactly the two admitted dependency roots
+        if: steps.admission.outputs.warmup == 'true'
+        timeout-minutes: 10
+        run: |
+          python3 - <<'PY'
+          import json, os, re, subprocess
+          from pathlib import Path
+          repo = Path.cwd()
+          request = json.loads(Path('.lean-ci/validation-provenance/dependency-warmup-request.json').read_text())
+          allowed = sorted(['JainFirst.Pairwise.CobordismFixedBoundaryFiniteJointSeparable',
+                            'JainFirst.Pairwise.NativeRelativeContinuationMovingSelected'])
+          assert request['roots'] == allowed
+          state = repo / '.lean-ci/dependency-state'
+          command = ['python3', 'tools/lean/local_ci.py', '--repo', str(repo),
+                     '--state', str(state), '--cache-dir', str(repo / '.lean-ci/cache')]
+          plan_command = command + ['plan', '--output', str(state / 'plan.json')]
+          for module in allowed: plan_command += ['--module', module]
+          log_path = Path('.lean-ci/validation-provenance/dependency-warmup.log')
+          with log_path.open('w') as log:
+              subprocess.run(plan_command, stdout=log, stderr=subprocess.STDOUT, check=True)
+              plan = json.loads((state / 'plan.json').read_text())
+              assert plan['roots'] == allowed and not plan['audits'] and not plan['whole_project']
+              assert plan['base'] is None and not plan['changed_paths']
+              assert plan['source_commit'] == os.environ['GITHUB_SHA']
+              assert plan['source_sha256'] == request['source_sha256']
+              build_command = command + ['build', '--plan', str(state / 'plan.json'),
+                                          '--jobs', '1', '--memory-mib', '3500']
+              process = subprocess.Popen(build_command, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, bufsize=1)
+              built = []; violation = None
+              try:
+                  for line in process.stdout:
+                      log.write(line); log.flush(); print(line, end='', flush=True)
+                      match = re.search(r'\b(?:Built|Building)\s+([A-Za-z0-9_.]+)', line)
+                      if match:
+                          module = match.group(1); built.append(module)
+                          if module not in allowed:
+                              violation = module; process.terminate(); break
+                  code = process.wait(timeout=30) if violation else process.wait()
+              finally:
+                  if process.poll() is None: process.terminate(); process.wait(timeout=30)
+              Path('.lean-ci/validation-provenance/dependency-warmup-result.json').write_text(json.dumps({
+                  'roots': allowed, 'source_sha256': plan['source_sha256'], 'command': build_command,
+                  'reported_built_modules': built, 'unexpected_module': violation, 'exit_code': code,
+                  'acceptance': 'Dependency progress only; owned fresh proof and audit gate remain separate.'}, indent=2) + '\n')
+              assert code == 0 and violation is None, 'Bounded dependency warmup failed'
+          PY
+      - name: Require complete external native admission after bounded warmup
+        run: |
+          python3 - <<'PY'
+          import json, os, subprocess
+          from pathlib import Path
+          before = json.loads(Path('.lean-ci/validation-provenance/import-admission.json').read_text())
+          key = '46bc52e7df9951794fac271d46a5013a'
+          env = os.environ.copy(); env.update(LAKE_ARTIFACT_CACHE='true', LAKE_RESTORE_ARTIFACTS='true', LAKE_CACHE_DIR=str(Path('.lean-ci/cache', key).resolve()))
+          command = before['command']
+          with Path('.lean-ci/validation-provenance/final-import-admission.log').open('w') as log:
+              result = subprocess.run(command, env=env, stdout=log, stderr=subprocess.STDOUT)
+          Path('.lean-ci/validation-provenance/final-import-admission.json').write_text(json.dumps({
+              'command': command, 'external_imports': before['external_imports'], 'exit_code': result.returncode,
+              'acceptance': 'Every external package/project import must be current before owned compilation.'}, indent=2) + '\n')
+          print(Path('.lean-ci/validation-provenance/final-import-admission.log').read_text())
           raise SystemExit(result.returncode)
           PY
       - name: Plan exactly seven implementations plus exhaustive audit
@@ -305,6 +386,12 @@ jobs:
                   for source in stem.parent.glob(stem.name + '.*'):
                       assert source.is_file() and not source.is_symlink()
                       dst = packet / 'run' / source.relative_to(run); dst.parent.mkdir(parents=True, exist_ok=True); shutil.copy2(source, dst)
+          dependency_state = root / 'dependency-state'
+          if dependency_state.exists():
+              for source in dependency_state.rglob('*'):
+                  if source.is_file() and source.suffix in ('.json', '.log') and 'toolchains' not in source.relative_to(dependency_state).parts:
+                      dst = packet / 'dependency-warmup' / source.relative_to(dependency_state)
+                      dst.parent.mkdir(parents=True, exist_ok=True); shutil.copy2(source, dst)
           (packet / 'acceptance.json').write_text(json.dumps({'proof_source_commit': binding['proof_source_commit'],
               'checkout_commit': os.environ['GITHUB_SHA'], 'current_run_summary': summary,
               'binding_verified': binding_verified, 'missing_source_paths': missing_sources,
