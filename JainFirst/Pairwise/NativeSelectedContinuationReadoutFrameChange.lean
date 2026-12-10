@@ -71,6 +71,7 @@ variable
   {C' : RetainedNativeChart (Z := Y × (Point →L[ℝ] Y)) family δ
     lower upper lowerBrane upperBrane input output}
 
+omit [FiniteDimensional ℝ A] in
 /-- Differentiate the actual whole-ball readout at the original displacement.
 The existing chain rule is local in the fibre and applies at both traces. -/
 theorem ChartReadoutGeometry.vertical_eq_tubeFrame

@@ -90,7 +90,7 @@ theorem retainedReadoutFrameChange_memLp
     (g : RetainedReadoutAt incl C x) (g' : RetainedReadoutAt incl C' y) :
     ContDiffOn ℝ ∞
         (chartReadoutFrameChange g.toChartReadoutGeometry g'.toChartReadoutGeometry x y)
-        closedStrip ∧
+        Floer.closedStrip ∧
       MemLp (chartReadoutFrameChange g.toChartReadoutGeometry g'.toChartReadoutGeometry x y)
         ∞ μStrip ∧
       MemLp (stripFibreJetField
@@ -131,7 +131,7 @@ strip. Its own value and jet bounds are derived by interchanging readouts. -/
 theorem retainedReadoutFibreMap_leftInverse
     (g : RetainedReadoutAt incl C x) (g' : RetainedReadoutAt incl C' y)
     (hMap : C.tube.map x = C'.tube.map y)
-    {z : Point} (hz : z ∈ closedStrip) (a : E) :
+    {z : Point} (hz : z ∈ Floer.closedStrip) (a : E) :
     (retainedReadoutFibreMap g' g hMap.symm).toFun z
       ((retainedReadoutFibreMap g g' hMap).toFun z a) = a :=
   chartReadoutFrameChange_leftInverse
