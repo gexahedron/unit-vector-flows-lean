@@ -1,5 +1,21 @@
 # Current compact research checkpoint
 
+The effective inventory is [source-inventory-revision13.json](source-inventory-revision13.json), containing38 implementation snapshots. Four original recovery roots now use independently reviewed literal variable-type expansions, and OperatorCoefficients revision2 avoids a duplicate public helper name. Original sources and all proof bodies are preserved; no new compiler success is claimed for these revisions.
+
+PR #220's current13-origin candidate is `dc0622104da5c7c87f05c5b869f4b43d0650fbe2`. Its manifest still requires13 implementations plus the exhaustive audit. All2,256 inherited original receipt/log pairs and header sets have been reconciled by the build reviewer; physical replay of19 additional families has passed independent review. The remaining3-family extraction is queued as run `48468451656`. The prior five-root run48463908617 has complete author reconciliation of all5passes,30fresh output parts,2,456 inherited receipt/log pairs and4,976 archive members. Actual current compiler/import qualification and fresh14-root validation remain separate.
+
+CompletedFredholm and CertifiedFredholm are now saved as uncompiled research. The latter constructs a transport-retaining original C at the actual cap, constructs P once from C, supplies both original geometric/spectral ends, and concludes Fredholmness, closed range and finite kernel of that exact P.linearization. It adds no desired operator-equality, inverse, regularity, surjectivity or Fredholm premise. Its assumptions remain the original Lagrangian embeddings, actual full chords, admissible weights, spectral realizations and full end jets.
+
+This theorem does not certify an arbitrary P chosen separately by the old presented-atlas existence theorem. The given-P recovery/coverage suppliers can use this C/P, but the final same-witness atlas assembly is still explicit work. The11 newer operator origins are excluded from the13-origin audit; a combined finite audit scope is being prepared. The action remains Open, and its original three prerequisite links remain unchanged.
+
+## Historical checkpoint text
+
+Earlier statuses follow unchanged.
+
+---
+
+# Current compact research checkpoint
+
 The effective inventory is [source-inventory-revision12.json](source-inventory-revision12.json), with36 research snapshots. Draft [PR #220](https://github.com/gexahedron/unit-vector-flows-lean/pull/220) now holds the exact13-origin recovery/conditional-atlas implementation and exhaustive audit at source`91f5fad98efe1cad114d8fae653564c49d7bb21f`. Independent source and preservation review passed: all14 canonical files match their pinned snapshots, the manifest has13implementation roots and1audit, and all main/peer files are preserved. Complete compiler and original-record acceptance remain pending.
 
 The latest five-root preliminary run succeeded and its raw job log is preserved. SignedFrame now derives signed-model invertibility internally from the original normalized end and gives both full covariant defect estimates for the same packet coefficients. It is uncompiled and excluded from the thirteen-origin audit, together with the other eight newer cap/reference/end/operator sources. Global composition and original geometric attachment remain explicit unfinished steps.
