@@ -1,0 +1,41 @@
+# Labyrinth status
+
+Generated 2026-12-10T05:08:05Z by `labyrinth/lab.py build`. Do not edit by hand.
+
+## The frontier
+
+| size | admissible | realized | impossible | conditional | conj. impossible | unknown | resolved | bounds |
+|---|---|---|---|---|---|---|---|---|
+| Starting ledger | 156 | 1 | 0 | 0 | 0 | 155 | 0.6% | lower_proved 0, upper 155, upper_kind baseline action count |
+| Reviewed eight-cut pass; not proof-completion percentage | 156 | 2 | 0 | 0 | 0 | 154 | 1.3% | lower_proved 8, upper 155, upper_kind baseline Open-action count |
+
+## Conjectures (0)
+
+
+## Open doors (questions) (8)
+
+- **Same-threshold disc consequences** [`q.disc-consequences`, open] Can the supplied class identity and existing native APIs eliminate further index, energy, stationarity or inverse intermediates without changing the same physical family?
+- **Exact homotopy topology and index** [`q.parameter-topology`, open] Can existing same-H derivative, native collar and classwise parity APIs eliminate duplicated homotopy constructions while retaining state Fredholmness, all-sequence convergence and tagged ends?
+- **Global algebra and comparison scope** [`q.global-route`, open] Does the weaker kernel-image/one-diagonal route now remove more Open work after all actual comparison-family attachments and broadenings are counted?
+- **Uniform actual continuation energy** [`q.energy-assembly`, open] Do the existing cap/class/area and curvature results supply the exact full-strip geometric area passage and a common all-neck energy constant?
+- **Accepted relative-law producer** [`q.relative-law`, open] Does the now-successful Linux run48417844523 provide the exact qualified proof needed for cap-free local-S compactness?
+- **Exhaustive qualification of the broader moving-label origins** [`q.coefficient-qualification`, open] Geometry and NativeView have the required same-family source mathematics, but neither accepted owned-origin audit covers these implementation origins. The inspected PR185 baseline also lacks them and 190 project modules; no simple two-root replay is available.
+- **Prune the stronger uniform-node inverse only with unchanged normalization coverage** [`q.fixed-node-inverse`, open] The correction route fixes node assignments, but pruning the stronger inverse requires coverage into that same assignment and preserving the original norm/representative/source identification. A normalized inverse in the prohibited unsubtracted norm row still implies its forbidden full inverse.
+- **Countable chart cover after explicit joint native openness** [`q.chart-neighborhoods`, open] The original carrier is second countable and Lindelof. The remaining gate is that the same joint charts own open neighborhoods in its native subtype topology, rather than a setwise zero correspondence.
+
+## Hunches (speculation, not claims) (0)
+
+
+## Dead ends (refuted) (1)
+
+- **Old one-sided-retract replacement still adds three geometric gaps** [`d.global-route`, no demonstrated net decrease] Current accepted progress does not supply the actual outgoing native attachment, counted endpoint regularity and independent weighted retract. Removing three old Open actions still adds three obligations before further source gaps.
+
+## Recent events (7 total)
+
+- 2026-12-10T04:48 · proposed · Start next mathematical simplification pass from155Open; no Astra consultations; preserve full proof and account for every adapter.
+- 2026-12-10T05:07 · reviewed · Independent source/contract referee accepts four native consequence/assembly cuts; broader moving-label promotion held for owned-origin qualification.
+- 2026-12-10T05:07 · reviewed · Independent algebra referee accepts four same-datum finite-count corollary cuts; exact hSquare stays Conditional on Open curvature.
+- 2026-12-10T05:07 · modified · Applied eight reviewed removals:155→147Open, zero new actions;771nodes/2122arrows. Original builder passes; all prior surviving prerequisites retained.
+- 2026-12-10T05:07 · answered · Old replacement route still has no demonstrated net decrease after all three native attachment gaps.
+- 2026-12-10T05:07 · question · Class-to-energy route has an actual invariant/physical area bridge but still owes matched-chain energy-defect, endpoint-clock telescoping and DCT adapters.
+- 2026-12-10T05:07 · monitor · PR185 actual successful artifact reconciled; independent acceptance remains pending and is excluded from this simplification batch.
