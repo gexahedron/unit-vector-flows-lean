@@ -174,7 +174,7 @@ theorem matchedConfined_eventually_coefficientClass_of_no_punctures
     · rw [dite_eq_right hi]
       have hq : q i = escaping i hi := dite_eq_right hi
       exact (congrArg (fun A : Piece i ↦ A.2.polygonClass) hq).trans
-        (by simp only [escaping, withFullPaths_class, Strip.toContinuation_polygonClass])
+        (by simp only [escaping, withFullPaths_class])
   have hMap (i : Fin (N + 1)) : (U i).map =
       if h : i = S.zeroIndex then C.central.strip.map
       else (C.level ⟨i, h⟩).strip.map := by

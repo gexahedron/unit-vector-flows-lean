@@ -38,7 +38,7 @@ permissions:
 # Independent PRs run independently. A superseded job is not cancelled before
 # it has had a chance to publish useful checkpoint progress.
 concurrency:
-  group: lean-ci-${{ github.ref }}
+  group: lean-ci-${{ github.ref }}${{ github.event_name == 'pull_request' && github.head_ref == 'codex/paper-gap-20261209-440d' && format('-{0}', github.sha) || '' }}
   cancel-in-progress: false
 
 jobs:
@@ -73,7 +73,19 @@ jobs:
       - name: Plan this contribution
         id: plan
         shell: bash
+        env:
+          NATIVE_TOPIC_EVENT_HEAD: ${{ github.event.pull_request.head.sha }}
         run: |
+          if [[ "${GITHUB_EVENT_NAME:-}" == pull_request && "${GITHUB_HEAD_REF:-}" == codex/paper-gap-20261209-440d ]]; then
+            native_topic_parent_line="$(git show -s --format=%P HEAD)"
+            read -r -a native_topic_parents <<< "$native_topic_parent_line"
+            if [[ ${#native_topic_parents[@]} -ne 2 || "${native_topic_parents[1]:-}" != "$NATIVE_TOPIC_EVENT_HEAD" ]]; then
+              echo "::error::Native topic scope requires a two-parent PR merge with the event head as second parent."
+              exit 1
+            fi
+            BASE_SHA="${native_topic_parents[0]}"
+            printf 'Native topic comparison base: %s\n' "$BASE_SHA"
+          fi
           args=()
           if [[ -n "$BASE_SHA" && ! "$BASE_SHA" =~ ^0+$ ]]; then
             # Match the planner's topic scope for manifest discovery as well.
@@ -106,8 +118,8 @@ jobs:
           key: lean-v1-${{ steps.cache-key.outputs.key }}-${{ github.sha }}-${{ github.run_attempt }}
           restore-keys: |
             lean-v1-${{ steps.cache-key.outputs.key }}-
-      - name: Restore pinned full dependency checkpoint for owned source validation
-        if: ((github.event_name == 'pull_request' && (github.head_ref == 'codex/continuation-equation-source-440d' || github.head_ref == 'codex/continuation-coherent-core-source-440d' || github.head_ref == 'codex/continuation-level-class-b88d')) || (github.event_name == 'workflow_dispatch' && github.ref_name == 'codex/continuation-level-class-b88d' && inputs.contribution == 'ci/lean/contributions/continuation-level-class-b88d.json')) && steps.plan.outputs.has-roots == 'true'
+      - name: Restore pinned full dependency checkpoint for owned native validation
+        if: github.event_name == 'pull_request' && github.head_ref == 'codex/paper-gap-20261209-440d' && steps.plan.outputs.has-roots == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -119,17 +131,17 @@ jobs:
           import tempfile
           import zipfile
           from pathlib import Path
-          # Authenticated owned failed-build progress, Lean CI
-          # 48466934332/1 at integration b195c5433b12b057ee4b87d827afe6875f69314c.
+          # Authenticated successful owned native producer, Lean CI
+          # 48491437790/1 at head 206143bd1b3f29489196de7ed6fd1befb40ff8f9.
           # Cache restoration confers no proof acceptance for owned sources.
-          artifact = "repos/gexahedron/unit-vector-flows-lean/actions/artifacts/16364624066/zip"
-          zip_sha = "36fee0b8886188982ca92a95faffb4b0da022b947a90f8c7754c2129117496c7"
+          artifact = "repos/gexahedron/unit-vector-flows-lean/actions/artifacts/16380563896/zip"
+          zip_sha = "3a9f7166e4b743a9730fd8912fd6a44dcd27e3d8cbead19d486675e2578bda70"
           with tempfile.TemporaryDirectory(prefix="full-baseline-440d-", dir=".lean-ci") as directory:
               outer = Path(directory) / "artifact.zip"
               checkpoint = Path(directory) / "checkpoint.tar.gz"
               with outer.open("xb") as output:
                   subprocess.run(["gh", "api", "--method", "GET", artifact], stdout=output, check=True)
-              if outer.stat().st_size != 3659887345:
+              if outer.stat().st_size != 3730918717:
                   raise SystemExit("Pinned checkpoint ZIP size differs")
               with outer.open("rb") as source:
                   if hashlib.file_digest(source, "sha256").hexdigest() != zip_sha:

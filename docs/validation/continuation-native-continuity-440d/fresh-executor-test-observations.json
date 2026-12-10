@@ -1,0 +1,49 @@
+{
+  "schema": "jain-440d-fresh-executor-test-observations/v1",
+  "observed_date_utc": "2026-12-10",
+  "purpose": "Engineering-tool execution observations only; no mathematical acceptance",
+  "source_identities": {
+    "receiver_sha256": "6650a7173ae8ba6602030ad5fb9b0eb9a03d5d9060805749783ca1ab8a444572",
+    "receiver_tests_sha256": "7ce967cbeccbecb09aa53bfc8022714cf8a77f2f10a61c5c99d3274bc9743b30",
+    "transport_helper_sha256": "02ecdf627d0781c366a6d335dfbfbee4def4fc945b11e3415b2eb8740cd4523e",
+    "fixture_git_blob": "34b08bacd5c0ad81634b49a51135d43315e0fe9b"
+  },
+  "python": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+  "transport_selftest": {
+    "command": [
+      "python3",
+      "hosted-log-transport.py",
+      "selftest"
+    ],
+    "exit_code": 0,
+    "elapsed_seconds": 0.04286909103393555,
+    "log_bytes": 115,
+    "log_sha256": "1dc8007ab638870368e1219cf884c33319aacbf1a874ec755bf4d14e26613864",
+    "observed_stdout": "JAIN440D_SELFTEST passed; actual generator/emitter, Unicode/CRLF, binary read boundary, hashes; no network or Lean\n"
+  },
+  "receiver_suite_initial": {
+    "exit_code": 1,
+    "reason": "Fresh copied test directory initially lacked validation-inputs.json fixture",
+    "log_bytes": 30285,
+    "log_sha256": "acd5bd2a223d1f35026bae26724804847212e33401c1a42dc452652909c2557e",
+    "raw_log_status": "Saved locally at the time; complete raw log became unavailable after executor filesystem state disappeared. The tool display of this initial failure was truncated."
+  },
+  "receiver_suite_after_restoring_exact_fixture": {
+    "command": [
+      "python3",
+      "-m",
+      "unittest",
+      "test_receive_hosted_checkpoint.py",
+      "-v"
+    ],
+    "exit_code": 0,
+    "tests": 9,
+    "elapsed_seconds": 2.093247652053833,
+    "log_bytes": 1285,
+    "log_sha256": "b7f20df98b38ccb7d8d44514ef4c1604bc3ed41080ea447b958e8d95d6cca71c",
+    "observation": "Complete successful test output was returned by the command tool at03:06:39UTC."
+  },
+  "filesystem_limitation": "The newly created evidence directory and files later became unavailable to root and a subagent. No durable local checkout/cache or large-artifact reception is assumed. Repository sources and all previously published failed-producer log chunks remain durable.",
+  "actual_hosted_proof_evidence": "pending",
+  "proof_sources_changed": false
+}
