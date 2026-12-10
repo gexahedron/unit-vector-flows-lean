@@ -42,7 +42,7 @@ FROZEN = ("blueprint/frozen.json", "blueprint/frozen_layout.json",
 BUILDER_INPUTS = ("blueprint/build.py", "blueprint/organized_layout.py",
                   "blueprint/template.html", "blueprint/archive_template.html")
 QUALIFIED_INPUTS = METADATA + GENERATED + FROZEN + BUILDER_INPUTS + (
-    "README.md", ".github/workflows/lean-ci.yml", "blueprint/atomic/manifest.json")
+    "README.md", "blueprint/coordination.md", ".github/workflows/lean-ci.yml", "blueprint/atomic/manifest.json")
 METADATA_HELPER_SHA256 = "33ee3624c9cecd667fc14c854c8486ffad1d267aff579c3abb3fb1300886685b"
 CLOSURE_REVIEW = PREFIX + "publication-import-closure-review.json.gz"
 DISJOINT_LEAN_CHANGES = {

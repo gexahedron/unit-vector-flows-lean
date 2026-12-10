@@ -53,7 +53,7 @@ OWN_FILES = {
     "ci/lean/contributions/continuation-homotopy-small-energy-20261210-f15f.json",
     "tools/lean/continuation_homotopy_small_energy_audit_f15f.py",
 }
-ALLOWED_MODIFIED = set(METADATA + FROZEN + GENERATED + ("README.md",))
+ALLOWED_MODIFIED = set(METADATA + FROZEN + GENERATED + ("README.md", "blueprint/coordination.md"))
 REVIEWED_DISJOINT_CHANGES = {
     "JainFirst/Pairwise/NativeRelativeContinuationSectionMovingAttachment.lean":
         ("ef80048bcd57012e9fc7eff55fb47b3eced98017", "ae95ac4149ed370a9b7e77589761ff67eb75a1ee"),
@@ -251,7 +251,8 @@ def qualify(root, provider, live):
             "33ee3624c9cecd667fc14c854c8486ffad1d267aff579c3abb3fb1300886685b",
             "Reviewed one-action metadata helper changed")
     qualified_paths = set(METADATA + FROZEN + GENERATED + BUILDER_INPUTS +
-                          ("README.md", ".github/workflows/lean-ci.yml", "blueprint/atomic/manifest.json"))
+                          ("README.md", "blueprint/coordination.md", ".github/workflows/lean-ci.yml",
+                           "blueprint/atomic/manifest.json"))
     qualified_hashes = {path: sha(source(root, live, path)) for path in sorted(qualified_paths)}
     qualification = {
         "schema": "continuation-homotopy-small-energy-live-main-qualification-f15f/v1",

@@ -54,7 +54,7 @@ PROTECTED = ("blueprint/build.py", "blueprint/organized_layout.py",
              "blueprint/template.html", "blueprint/archive_template.html",
              "blueprint/frozen.json", "blueprint/frozen_layout.json",
              "blueprint/frozen.lock.json", "blueprint/layout_areas.json",
-             ".github/workflows/lean-ci.yml")
+             ".github/workflows/lean-ci.yml", "blueprint/coordination.md")
 
 
 def require(condition, message):
