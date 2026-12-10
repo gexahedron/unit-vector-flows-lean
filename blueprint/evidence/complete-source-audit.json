@@ -4791,28 +4791,77 @@
       ]
     },
     "cylindrical-continuation-energy": {
-      "nodeSha256": "e5f8b3c967272e5b60069e40178574d907310b3f29ac1f0d8b71c55d5a4af653",
+      "nodeSha256": "bdbac7300a24fcd1918c309f8c4dff5f3f28f9e62b86894f34af1b3a795d8e45",
       "reviewBasis": [
-        "edge_b"
+        "edge_b",
+        "cylindricalContinuationEnergyF3f9"
       ],
       "sourceChecks": [
         {
-          "path": "JainFirst/Floer/ContinuationEnds.lean",
-          "declaration": "ContinuationStrip.energy_eq_of_area_limit",
-          "line": 156,
-          "materialHypotheses": "Same full-product continuation; cylindrical Hamiltonian ends; continuous end Hamiltonians; supplied geometric area limit; energy=area+ordered end term-curvature integral."
+          "path": "JainFirst/Unconditional/CylindricalContinuationEnergy/Core.lean",
+          "declaration": "JainFirst.Unconditional.CylindricalContinuationEnergy.exists_energy_bound_of_area_calibration",
+          "line": 28,
+          "materialHypotheses": "Generic calibration lemma; its physical area and original degree hypotheses are discharged by the actual Bounds applications. Reference chosen across the entire carrier, with the empty case handled."
         },
         {
-          "path": "JainFirst/Floer/ContinuationFamilies.lean",
-          "declaration": "ContinuationData.exists_uniform_energy_bound_of_area_limit",
-          "line": 80,
-          "materialHypotheses": "Joint C¹ Hamiltonian; compact parameter P and target C; common cylindrical support radius; does not cover unbounded neck parameter automatically."
+          "path": "JainFirst/Unconditional/CylindricalContinuationEnergy/Core.lean",
+          "declaration": "JainFirst.Unconditional.CylindricalContinuationEnergy.exists_uniform_energy_bound_of_finite_fibres",
+          "line": 48,
+          "materialHypotheses": "Only the complete endpoint fibre index is finite; no solution-finiteness assumption."
         },
         {
-          "path": "JainFirst/Pairwise/HamiltonianImageContinuationRoundTrip.lean",
-          "declaration": "cylindricalContinuationRoundTrip_curvatureCost_le",
-          "line": 150,
-          "materialHypotheses": "Literal unperturbed cylindricalContinuationRoundTrip P Q R, R>1, global Hamiltonian gap |HQ−HP|≤B gives curvature cost≤2B for arbitrary moving boundary tracks. The same chosen regular family/perturbation attachment and endpoint allowance remain to be proved."
+          "path": "JainFirst/Unconditional/CylindricalContinuationEnergy/Endpoints.lean",
+          "declaration": "JainFirst.Unconditional.CylindricalContinuationEnergy.retained_moving_start_chords_finite",
+          "line": 49,
+          "materialHypotheses": "Original retained complete start-chord carrier, proper edge stage, and original end-family hypotheses."
+        },
+        {
+          "path": "JainFirst/Unconditional/CylindricalContinuationEnergy/Endpoints.lean",
+          "declaration": "JainFirst.Unconditional.CylindricalContinuationEnergy.retained_moving_finish_chords_finite",
+          "line": 66,
+          "materialHypotheses": "Original retained complete finish-chord carrier under the same original proper-stage hypotheses."
+        },
+        {
+          "path": "JainFirst/Unconditional/CylindricalContinuationEnergy/PhysicalArea.lean",
+          "declaration": "JainFirst.Unconditional.CylindricalContinuationEnergy.energy_le_of_capped_windows",
+          "line": 61,
+          "materialHypotheses": "Same actual strip, Floer equation, cylindrical end Hamiltonians, cap cuts and cap correction. Lower collar bound suffices; no collar-limit premise."
+        },
+        {
+          "path": "JainFirst/Unconditional/CylindricalContinuationEnergy/PhysicalAreaRelative.lean",
+          "declaration": "JainFirst.Pairwise.NativeCylindricalSelectedComparison.selectedRelativeContinuation_energy_le_actualCollaredArea_on_ball",
+          "line": 225,
+          "materialHypotheses": "Existing original packet weight and retained relative families; fixed complete ends and prechosen ball. One allowance before all T>=0, auxiliary parameters and actual strips."
+        },
+        {
+          "path": "JainFirst/Unconditional/CylindricalContinuationEnergy/PhysicalAreaSelected.lean",
+          "declaration": "JainFirst.Pairwise.NativeCylindricalSelectedComparison.selectedContinuation_energy_le_actualCollaredArea_on_ball",
+          "line": 171,
+          "materialHypotheses": "Same original selected one-way family, cap records and unflattened class, uniformly on its prescribed ball."
+        },
+        {
+          "path": "JainFirst/Unconditional/CylindricalContinuationEnergy/Bounds.lean",
+          "declaration": "JainFirst.Pairwise.NativeCylindricalSelectedComparison.selectedRelativeContinuation_uniform_energy_le_originalDegree",
+          "line": 197,
+          "materialHypotheses": "Original area-degree calibration and complete endpoint carriers. Full actual degree is the sum of movingEvaluation of the same actualCollaredClass."
+        },
+        {
+          "path": "JainFirst/Unconditional/CylindricalContinuationEnergy/Bounds.lean",
+          "declaration": "JainFirst.Pairwise.NativeCylindricalSelectedComparison.selectedContinuation_uniform_energy_le_originalDegree",
+          "line": 244,
+          "materialHypotheses": "Original one-way family and full endpoints; fixed-end reference and finite-endpoint sum give the common original-degree bound."
+        },
+        {
+          "path": "JainFirst/Unconditional/CylindricalContinuationEnergy/Paper.lean",
+          "declaration": "JainFirst.Pairwise.NativeCylindricalSelectedComparison.exists_common_cylindrical_continuation_energy_bound",
+          "line": 104,
+          "materialHypotheses": "Original packet weight/proper stage and both retained Family objects; C precedes direction, full endpoints, strips, all nonnegative necks and variable parameters in prechosen balls."
+        },
+        {
+          "path": "JainFirst/Unconditional/CylindricalContinuationEnergy/Paper.lean",
+          "declaration": "JainFirst.Pairwise.NativeCylindricalSelectedComparison.exists_selected_cylindrical_continuation_energy_bound",
+          "line": 169,
+          "materialHypotheses": "Both literal selected one-way members and both original relative orders; chooses its own enclosing one-way radius, without an extra membership premise. C may depend on fixed original context and prescribed relative radius."
         }
       ]
     },
@@ -61175,7 +61224,14 @@
     "../docs/validation/continuation-local-fullness-4f58/source-integration-82ac107a-current-main-review.json": "ae2843f0ac7a8e4265ccbe8deedc772bd6c5e722aa28eabd80f6315aaccb915b",
     "evidence/compact-escape-20261210/acceptance.json": "8a238a0d0bac708530aeab89b96b3fc5f3389101a324677165b6c7aa1e9e7e9b",
     "evidence/compact-escape-20261210/mathematics.md": "830b13880be9082b08d54ce7f9f5edb56bd1dc48f5e43a2150bc3a25d6b60336",
-    "evidence/compact-escape-20261210/review.md": "1b154151f9165284c76a5b6128c8ea5dd0dc96191c470488d93cbdf644555eac"
+    "evidence/compact-escape-20261210/review.md": "1b154151f9165284c76a5b6128c8ea5dd0dc96191c470488d93cbdf644555eac",
+    "../docs/validation/cylindrical-continuation-energy-f3f9/actual-full-contract-acceptance-a28.json": "f8be2ec08b659369070a6cd13d9d60d094c4291248753263b2e300927fdb6b57",
+    "../docs/validation/cylindrical-continuation-energy-f3f9/actual-exported-contract-review-a28.json": "ffc3fda5a2038a22d594912b0846bbe161b30d76a36b444388461db5738efe92",
+    "../docs/validation/cylindrical-continuation-energy-f3f9/run-48502473923/verification-report.json": "e1bb5b5eb20cebf40264e1da1076af8bc08feda415e67decc7b59f195ebe1e7a",
+    "../docs/validation/cylindrical-continuation-energy-f3f9/run-48502473923/audit-review/audit-review-index.json": "52760635ebb9836b8068df928e6644fc59d54d40825f9793972c716de623e918",
+    "../docs/validation/cylindrical-continuation-energy-f3f9/run-48502473923/generated-definition-review.json": "28b1020aa64f55996921ef822488b4564b86b8c1bef116b17bbea4747431e50f",
+    "../docs/validation/cylindrical-continuation-energy-f3f9/run-48502473923/original-authentication.json": "6685a7e0cc7d03b17659e35347b720669b710e57b1f92c1302d055f103eb1703",
+    "../docs/validation/cylindrical-continuation-energy-f3f9/finish-20261210-codex/current-main6de-compatibility.json": "88bb209fcf1a46fdcf8ff07c9c2fbb1169c4c04e0262160b59c7ade50875736f"
   },
   "schema": "jain-first.complete-blueprint-source-audit.v1",
   "scope": "Complete source/hypothesis/dependency/status/atomicity/witness/relevance audit of every original active action, followed by independent repair review. No fresh whole-project Lean replay.",
@@ -64657,7 +64713,15 @@
     "JainFirst/Unconditional/ContinuationPreglueCloseness/NativeProperty.lean": "fda9543b25d4ef8d1d59a96279722ddd4d1f16d27cb3855d43d519bf2ea65575",
     "JainFirst/Unconditional/ContinuationPreglueCloseness/Paper.lean": "72cadf8c51dbb435a735bb4af2aab1010e0697954c4dac8088981660a93f2574",
     "JainFirst/Unconditional/ContinuationPreglueCloseness/OriginalConvergence.lean": "d4a548cb825de34eaf129108646be851a10e693cee6e8bba0b0d41cc6c168926",
-    "JainFirst/Unconditional/ContinuationPreglueCloseness/Audit.lean": "60ec822e96fa67e74639d8fb65302599a27a819df5c06b368cdd4ac617c43b0d"
+    "JainFirst/Unconditional/ContinuationPreglueCloseness/Audit.lean": "60ec822e96fa67e74639d8fb65302599a27a819df5c06b368cdd4ac617c43b0d",
+    "JainFirst/Unconditional/CylindricalContinuationEnergy/Core.lean": "d1c399df4f10d3fc1731183f1da8eaed95fd270be0355b95d5839ac4ab4c8972",
+    "JainFirst/Unconditional/CylindricalContinuationEnergy/Endpoints.lean": "e990737486ddc5a3559b63138e972ae8698e3fb7a5b88d4d4149bcb4c370fafe",
+    "JainFirst/Unconditional/CylindricalContinuationEnergy/PhysicalArea.lean": "008111d5eb6378d7b5274350c9a74c6fc7fdebbc5d539c1cb968133faa558343",
+    "JainFirst/Unconditional/CylindricalContinuationEnergy/PhysicalAreaRelative.lean": "4764e4de46561d027ba2db55fa23a255f723cc7f474cfd43084931f7dde42570",
+    "JainFirst/Unconditional/CylindricalContinuationEnergy/PhysicalAreaSelected.lean": "bc534b74b98008f46baf81245a94dafb947aadfa8f82100f4361df137e94098b",
+    "JainFirst/Unconditional/CylindricalContinuationEnergy/Bounds.lean": "d8ca3d6676eebea85b965a8c7bfe44573b5694fa4c21f436d47b3436cda8946f",
+    "JainFirst/Unconditional/CylindricalContinuationEnergy/Paper.lean": "d4418306a0daa96ab4213075284b310403f917366657d22f513985cc3d523eb3",
+    "JainFirst/Unconditional/CylindricalContinuationEnergy/Audit.lean": "c42c90e4498122d769c84ab38cac3124f3b6664275a0aea0a78130e01f49c42e"
   },
   "stageCoherentCorrections": {
     "date": "2026-12-06",
@@ -64874,8 +64938,8 @@
     "previousRecords": "atomic/history/stationary-index-zero-before.json"
   },
   "statusCounts": {
-    "proved": 612,
-    "open": 109,
+    "proved": 613,
+    "open": 108,
     "conditional": 12
   },
   "trineCoherentCorrections": {
@@ -68860,5 +68924,124 @@
       "manuscriptMismatchFound": false
     },
     "originalContractAndPeerGeometryPreserved": true
+  },
+  "cylindricalContinuationEnergyF3f9": {
+    "action": "cylindrical-continuation-energy",
+    "proofSourceCommit": "a28a9a0d9208e82a3b438a48ca3500458aa3a452",
+    "integrationBaseCommit": "6de4399198f148107a8957bfd65688204f14973c",
+    "statusCountsBefore": {
+      "proved": 612,
+      "open": 109,
+      "conditional": 12
+    },
+    "statusCountsAfter": {
+      "proved": 613,
+      "open": 108,
+      "conditional": 12
+    },
+    "originalContractReview": {
+      "path": "docs/validation/cylindrical-continuation-energy-f3f9/actual-full-contract-acceptance-a28.json",
+      "bytes": 22733,
+      "sha256": "f8be2ec08b659369070a6cd13d9d60d094c4291248753263b2e300927fdb6b57",
+      "git_blob": "8b4834ccd3c69ee17b06df9f6346f28710f9a588"
+    },
+    "verification": {
+      "path": "docs/validation/cylindrical-continuation-energy-f3f9/run-48502473923/verification-report.json",
+      "bytes": 967973,
+      "sha256": "e1bb5b5eb20cebf40264e1da1076af8bc08feda415e67decc7b59f195ebe1e7a",
+      "git_blob": "96bc5326b44f4b4bdb64d118384c9ec627751590"
+    },
+    "originalAction": {
+      "id": "cylindrical-continuation-energy",
+      "title": "Bound actual cylindrical continuation energy uniformly",
+      "statement": "Every required actual cylindrical continuation strip of degree ℓ satisfies E ≤ 2πℓ + C with one constant independent of the round-trip neck length.",
+      "status": "open",
+      "needs": [
+        "cylindrical-continuation-energy--equal-end-area-degree",
+        "cylindrical-continuation-energy--endpoint-area-bound",
+        "long-neck-collar-bound",
+        "continuation-energy-identity",
+        "cylindrical-continuation-energy--analytic-correction-bound"
+      ],
+      "files": [
+        "JainFirst/Floer/ContinuationEnds.lean",
+        "JainFirst/Floer/ContinuationPlanarCollar.lean"
+      ],
+      "evidence": "The native energy identities and planar collar estimate are proved, but the full actual collared-class attachment remains open.",
+      "legacyId": "cylindrical-continuation-energy",
+      "group": "Replacing one edge",
+      "paper": "s31",
+      "paperLabel": "§3.1",
+      "assumptions": "Use the same full actual strip, degree, endpoint caps, collared class and continuation datum throughout. The geometric collar bound and the analytic end/curvature correction must both be uniform for every required neck length."
+    },
+    "previousActiveContract": {
+      "nodeSha256": "e5f8b3c967272e5b60069e40178574d907310b3f29ac1f0d8b71c55d5a4af653",
+      "reviewBasis": [
+        "edge_b"
+      ],
+      "sourceChecks": [
+        {
+          "path": "JainFirst/Floer/ContinuationEnds.lean",
+          "declaration": "ContinuationStrip.energy_eq_of_area_limit",
+          "line": 156,
+          "materialHypotheses": "Same full-product continuation; cylindrical Hamiltonian ends; continuous end Hamiltonians; supplied geometric area limit; energy=area+ordered end term-curvature integral."
+        },
+        {
+          "path": "JainFirst/Floer/ContinuationFamilies.lean",
+          "declaration": "ContinuationData.exists_uniform_energy_bound_of_area_limit",
+          "line": 80,
+          "materialHypotheses": "Joint C¹ Hamiltonian; compact parameter P and target C; common cylindrical support radius; does not cover unbounded neck parameter automatically."
+        },
+        {
+          "path": "JainFirst/Pairwise/HamiltonianImageContinuationRoundTrip.lean",
+          "declaration": "cylindricalContinuationRoundTrip_curvatureCost_le",
+          "line": 150,
+          "materialHypotheses": "Literal unperturbed cylindricalContinuationRoundTrip P Q R, R>1, global Hamiltonian gap |HQ−HP|≤B gives curvature cost≤2B for arbitrary moving boundary tracks. The same chosen regular family/perturbation attachment and endpoint allowance remain to be proved."
+        }
+      ]
+    },
+    "sourceSha256": {
+      "JainFirst/Unconditional/CylindricalContinuationEnergy/Core.lean": "d1c399df4f10d3fc1731183f1da8eaed95fd270be0355b95d5839ac4ab4c8972",
+      "JainFirst/Unconditional/CylindricalContinuationEnergy/Endpoints.lean": "e990737486ddc5a3559b63138e972ae8698e3fb7a5b88d4d4149bcb4c370fafe",
+      "JainFirst/Unconditional/CylindricalContinuationEnergy/PhysicalArea.lean": "008111d5eb6378d7b5274350c9a74c6fc7fdebbc5d539c1cb968133faa558343",
+      "JainFirst/Unconditional/CylindricalContinuationEnergy/PhysicalAreaRelative.lean": "4764e4de46561d027ba2db55fa23a255f723cc7f474cfd43084931f7dde42570",
+      "JainFirst/Unconditional/CylindricalContinuationEnergy/PhysicalAreaSelected.lean": "bc534b74b98008f46baf81245a94dafb947aadfa8f82100f4361df137e94098b",
+      "JainFirst/Unconditional/CylindricalContinuationEnergy/Bounds.lean": "d8ca3d6676eebea85b965a8c7bfe44573b5694fa4c21f436d47b3436cda8946f",
+      "JainFirst/Unconditional/CylindricalContinuationEnergy/Paper.lean": "d4418306a0daa96ab4213075284b310403f917366657d22f513985cc3d523eb3",
+      "JainFirst/Unconditional/CylindricalContinuationEnergy/Audit.lean": "c42c90e4498122d769c84ab38cac3124f3b6664275a0aea0a78130e01f49c42e"
+    },
+    "scope": {
+      "final_common_theorem": "JainFirst.Pairwise.NativeCylindricalSelectedComparison.exists_common_cylindrical_continuation_energy_bound",
+      "final_selected_theorem": "JainFirst.Pairwise.NativeCylindricalSelectedComparison.exists_selected_cylindrical_continuation_energy_bound",
+      "bound": "E(u) <= 2*pi*sum_e movingEvaluation(actualCollaredClass(u))(e) + C",
+      "carrier": "Both selected one-way comparisons and both round-trip families; full original endpoint paths; every T >= 0; all relative parameters in the prechosen ball; all actual continuation strips. The general theorem additionally covers each full one-way parameter ball.",
+      "constant_dependencies": "C may depend on the fixed graph, stage, edge, trace radius/window, retained packet, comparison families, selected base parameters and chosen radii. It is independent of direction, full endpoints, actual strip, variable parameter within the fixed ball and every nonnegative round-trip neck.",
+      "reference_choice": "The fixed-end reference is selected across the dependent sum of every T >= 0, every permitted relative parameter and every actual strip. Actual quantifiers place C before those variables. Empty carriers need no existing strip.",
+      "finite_step": "Only the original complete endpoint carriers are finite. No solution-moduli finiteness or compactness of a Hilbert ball is assumed.",
+      "same_witnesses": "Energy, collared class and degree use the same actual strip, paths, datum, tracks and retained cap construction. Both relative families and selected parameters are exactly those supplied before C.",
+      "no_added_assumptions": "No solution-finiteness, reference-existence, compact parameter ball, bounded-neck restriction, replacement datum, restricted index, independently chosen cap or unproved requested energy/calibration premise was added.",
+      "retained_weight_context": {
+        "path": "JainFirst/Pairwise/NativeCylindricalCommonWeightPicker.lean",
+        "bytes": 11824,
+        "sha256": "47f24fc935199a9b0659336044bf0963e40009ee26669e8e7e32ceaa2962775a",
+        "same_as_tested_source": true,
+        "definition": "JainFirst.Pairwise.NativeCylindricalCommonWeightPicker.OriginalPacketCylindricalWeight",
+        "proved_constructors": [
+          "JainFirst.Pairwise.NativeCylindricalCommonWeightPicker.exists_completeCylindricalWeightCap",
+          "JainFirst.Pairwise.NativeCylindricalCommonWeightPicker.exists_originalPacket_at_completeCylindricalWeight",
+          "JainFirst.Pairwise.NativeCylindricalCommonWeightPicker.select_originalPacket_at_completeCylindricalWeight"
+        ],
+        "decision": "The supplied weight is the pre-existing original packet contract: end/window/planar/spectral/rate/product-frame/diagonal/ordinary-family conditions. It contains no requested energy bound, reference-strip existence, solution-finiteness, or new area-degree premise. Existing proofs intersect the original caps first and select the literal packet once below that cap. This consumer keeps its F, aL and delta. This source-context review does not claim the imported constructors were fresh owned roots in this run."
+      },
+      "raw_degree_application": "In all four final-claim branches the Finset.sum summand is literally DFunLike.coe of the original movingEvaluation applied to the same actualCollaredClass and then to the bound edge e. Roots of those summand bodies are 38327, 39926, 45267 and 45453. The coefficient is literal 2 * Real.pi; no movingExponent convention is substituted.",
+      "raw_same_data_check": "Both final actual type DAGs preserve the same u and C; normalized full datum, lower track, upper track, input path and output path arguments agree between the energy and degree-class applications, despite the intervening sum binder. Relative data use K forward, K (!forward), selectedParameter forward and selectedParameter (!forward), with the literal same T and c."
+    },
+    "addedActions": [],
+    "retiredActions": [],
+    "arrowsAdded": [],
+    "arrowsRemoved": [],
+    "allOtherActionsPreserved": true,
+    "frozenStructureAndGeometryPreserved": true,
+    "freshWholeProjectCompilationClaimed": false
   }
 }

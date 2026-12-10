@@ -6,7 +6,9 @@ Licensed under the [Apache License, Version 2.0](LICENSE).
 
 Lean formalization of *S²-flows on bridgeless graphs*.
 
-The [fifteen-obligation reduction](blueprint/evidence/proof-reduction-abd9/reconciled-summary.md) removes **15 additional Open obligations: 127 → 112**, while preserving current parallel progress. The active blueprint has **733 actions and 1875 arrows: 612 Formalized, 109 Open and 12 Conditional**. Total unfinished work decreases **137 → 122**. No action is added or promoted. All surviving mathematical contracts and selected witnesses are retained, including all four generic/raw actions from PR247 and their current peer statuses. The prepared manuscript revision is awaiting separate publication approval.
+The active blueprint has **733 actions and 1875 arrows: 613 Formalized, 108 Open and 12 Conditional**. The [uniform cylindrical continuation energy bound](docs/validation/cylindrical-continuation-energy-f3f9/README.md) is now Formalized with its original statement and all five prerequisites.
+
+The [fifteen-obligation reduction](blueprint/evidence/proof-reduction-abd9/reconciled-summary.md) removes **15 additional Open obligations: 127 → 112**, while preserving parallel progress. It adds no action and retains the surviving mathematical contracts and selected witnesses, including all four generic/raw actions from PR247.
 
 The [compact-escape implication](blueprint/evidence/compact-escape-20261210/mathematics.md) is now Formalized with its original first-countability and same-map subsequence-exclusion hypotheses. The accepted hosted proof adds no Open adapter; native exclusion, arc/ray constructions and collars retain their own obligations. The latest energy-convergence Conditional result and frozen geometry are preserved.
 
