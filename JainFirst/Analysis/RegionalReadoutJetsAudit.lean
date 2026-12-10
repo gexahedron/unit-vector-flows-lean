@@ -144,10 +144,10 @@ run_cmd do
     unless names.size >= (required.filter (fun row ↦ row.2.1 == owner)).size do
       throwError m!"Incomplete regional-readout-jets origin inventory for {owner}"
     for privateUserName in requiredPrivate do
-      let matches := names.filter (fun name ↦ privateToUserName? name == some privateUserName)
-      unless matches.size == 1 do
+      let helperMatches := names.filter (fun name ↦ privateToUserName? name == some privateUserName)
+      unless helperMatches.size == 1 do
         throwError m!"Missing or ambiguous regional-readout-jets private helper at its actual origin: {privateUserName}"
-      let name := matches[0]!
+      let name := helperMatches[0]!
       let info := (fullEnv.find? name).get!
       unless isPrivateName name && kindOf info == "theorem" do
         throwError m!"Regional-readout-jets helper is not a private theorem: {name}"
