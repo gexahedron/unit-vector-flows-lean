@@ -1,0 +1,239 @@
+#!/usr/bin/env python3
+"""Standalone diagnostic bootstrap; no owned proof compilation is available here."""
+import base64
+import collections
+import contextlib
+import fcntl
+import hashlib
+import importlib.util
+import json
+import os
+from pathlib import Path, PurePosixPath
+import re
+import shutil
+import signal
+import subprocess
+import sys
+import time
+import urllib.request
+import zipfile
+
+REPO = Path.cwd()
+TOP = REPO / ".lean-ci/iterations"
+PROV = REPO / ".lean-ci/validation-provenance"
+SELF = Path(__file__).resolve()
+BASE = "3aa6a107502fdabfad178e4745c91a961b193820"
+CLOSURE_BLOB = "04a16a542b973dda9889f3a904c2f5261f98cccb"
+AUDIT_BLOB = "b82d721f99018218b85dc7c06852e1faf3ec4cd1"
+MANIFEST = "ci/lean/contributions/relative-homotopy-regularity-1fe023.json"
+MANIFEST_SHA256 = "fad26dea61de25c5a499303c18ab1b6b93f18fbcce522fe0cf3f09aac586a033"
+WORKFLOW = ".github/workflows/relative-homotopy-regularity-1fe023-original-diagnostic.yml"
+BRANCH = None
+PREFIX = "JainFirst.Unconditional.RelativeHomotopyRegularity."
+ROOTS = sorted(PREFIX + name for name in (
+    "Selection", "Reassociate", "Index", "Native", "Original", "Aggregate",
+    "Construct", "Core", "Compact", "CompactConstruct", "Combined", "Audit"))
+OWNED = {name.replace(".", "/") + ".lean" for name in ROOTS}
+AUDIT = PREFIX + "Audit"
+DOC_PREFIX = "docs/validation/relative-homotopy-regularity-1fe023/"
+DOC_SUFFIXES = {".md", ".json", ".log", ".txt", ".sha256"}
+KEY = "46bc52e7df9951794fac271d46a5013a"
+COMPILER_SHA256 = "db7f559d05795e7af52e42bc966c90240a39dcb9712161c54c97afa546e20c00"
+ALLOWED_AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
+FIXED = {
+    "tools/lean/ci.py": "8acf5bb0d143e712ac10061b4020c562c4ace0e749f4c41df753af29580335be",
+    "tools/lean/local_ci.py": "860f0aad1ddbd02554b12c5e6e2a49aa8452995cf1857aec63a7f77666a2ab28",
+    "tools/lean/lean_gate.py": "83bc9b2addcfe870bc211e0727cc0b376c7d6cdfa4e7a26ea908e1b41579bd3e",
+    "tools/lean/continuation_nearby_check_5f89.py": "37e5e66460bb43af5bdb0dd0714d1861fbf44b5646b9a7860062bb67f70554e6",
+    "lean-toolchain": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a",
+    "lakefile.toml": "112ee4e83d9cdc8449ab3b20da586d1cb88d2836e49e399a5b8eb448a65ed19d",
+    "lake-manifest.json": "540f08fed61b6db85a958104186d3ca2b97060c3ce2d23cad248225e81e60c10",
+}
+
+def need(condition, message):
+    if not condition:
+        raise RuntimeError(message)
+
+def digest(data):
+    return hashlib.sha256(data).hexdigest()
+
+def blob_id(data):
+    return hashlib.sha1(b"blob " + str(len(data)).encode() + b"\0" + data).hexdigest()
+
+def git(*args, **kwargs):
+    return subprocess.check_output(["git", "--no-optional-locks", "-c", "gc.auto=0",
+                                    *args], cwd=REPO, **kwargs)
+
+def textgit(*args):
+    return git(*args).decode().strip()
+
+def write(path, data):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    need(not path.is_symlink(), "Symlink output: " + str(path))
+    path.write_text(json.dumps(data, indent=2, sort_keys=True) + "\n")
+
+def read(path):
+    return json.loads(path.read_text())
+
+def output(key, value):
+    with Path(os.environ["GITHUB_OUTPUT"]).open("a") as stream:
+        stream.write(str(key) + "=" + str(value).lower() + "\n")
+
+def imported_tools():
+    loaded = []
+    for name, path in (("iteration_ci", "tools/lean/ci.py"),
+                       ("iteration_imports", "tools/lean/continuation_nearby_check_5f89.py")):
+        spec = importlib.util.spec_from_file_location(name, REPO / path)
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        loaded.append(module)
+    return loaded
+
+def inventory(source):
+    def array(label):
+        matches = re.findall(label + r"\s*:=\s*#\[(.*?)\]", source, re.S)
+        need(len(matches) == 1, "Missing or ambiguous fixed audit array: " + label)
+        return matches[0]
+    names = r"[A-Za-z0-9_.]+"
+    tick = chr(96)
+    owners = re.findall(tick + "(" + names + ")", array(r"let owners : Array Name"))
+    required = re.findall(r"\(" + tick + "(" + names + r"),\s*" + tick +
+                          "(" + names + r'),\s*"([a-z]+)"\)',
+                          array(r"let required : Array \(Name × Name × String\)"))
+    contracts = re.findall(tick + "(" + names + ")",
+                           array(r"let contractDefinitions : Array Name"))
+    need(len(owners) == 11 and len(set(owners)) == 11, "Audit owner inventory changed")
+    need(len(required) == 94 and len({row[0] for row in required}) == 94,
+         "Audit public inventory changed")
+    need(collections.Counter(row[2] for row in required) ==
+         {"theorem": 67, "definition": 15, "inductive": 6, "constructor": 6},
+         "Audit public declaration kinds changed")
+    need(len(contracts) == 15 and len(set(contracts)) == 15,
+         "Audit contract inventory changed")
+    return {"owners": owners, "required": [list(row) for row in required],
+            "contracts": contracts}
+
+def allowed_path(path):
+    return path in OWNED or (
+        path.startswith(DOC_PREFIX) and PurePosixPath(path).suffix in DOC_SUFFIXES
+        and ".." not in PurePosixPath(path).parts)
+
+def source_diff(candidate):
+    need(re.fullmatch(r"[0-9a-f]{40}", candidate), "Unpinned candidate")
+    subprocess.run(["git", "merge-base", "--is-ancestor", BASE, candidate],
+                   cwd=REPO, check=True)
+    paths = git("diff", "--no-renames", "--name-only", "-z", BASE, candidate, "--").decode().split("\0")
+    paths = [path for path in paths if path]
+    need(all(allowed_path(path) for path in paths),
+         "Disallowed candidate change: " + repr([p for p in paths if not allowed_path(p)]))
+    for path in paths:
+        row = git("ls-tree", candidate, "--", path).decode().strip()
+        if row:
+            need(row.startswith("100644 blob "), "Non-regular candidate path: " + path)
+        else:
+            need(path not in OWNED, "Owned root deleted: " + path)
+    for path in OWNED:
+        need(git("ls-tree", candidate, "--", path).decode().startswith("100644 blob "),
+             "Missing/non-regular owned root: " + path)
+    return paths
+
+def fixed_files():
+    actual = {}
+    for path, expected in FIXED.items():
+        data = (REPO / path).read_bytes()
+        actual[path] = digest(data)
+        need(actual[path] == expected, "Fixed controller/configuration changed: " + path)
+    need(digest((REPO / MANIFEST).read_bytes()) == MANIFEST_SHA256, "Fixed manifest changed")
+    actual[MANIFEST] = MANIFEST_SHA256
+    return actual
+
+def source_check(candidate):
+    need(textgit("rev-parse", "HEAD") == candidate, "Actual HEAD differs from candidate")
+    subprocess.run(["git", "diff", "--exit-code", "HEAD", "--"], cwd=REPO, check=True)
+    paths = source_diff(candidate)
+    actual_fixed = fixed_files()
+    boot = read(TOP / "bootstrap.json")
+    need(digest(SELF.read_bytes()) == boot["bootstrap_controller_sha256"],
+         "Frozen iteration controller changed")
+    closure = read(PROV / "retained-closure.json")["retained_closure"]["closure"]
+    ci, parser = imported_tools()
+    edges, _ = parser.graph(REPO, ROOTS)
+    observed = {name.replace(".", "/") + ".lean" for name in edges}
+    need(observed == set(closure) and len(observed) == 2491,
+         "Fixed project import closure changed")
+    dependency_blobs = {}
+    for path, expected in closure.items():
+        if path not in OWNED:
+            actual = blob_id((REPO / path).read_bytes())
+            need(actual == expected, "Fixed dependency bytes changed: " + path)
+            dependency_blobs[path] = actual
+    need(len(dependency_blobs) == 2479, "Incomplete dependency binding")
+    external = sorted({d for name in ROOTS for d in parser.imports(
+        REPO / (name.replace(".", "/") + ".lean"))} - set(ROOTS))
+    need(external == boot["external_imports"], "Fixed direct import frontier changed")
+    actual_inventory = inventory((REPO / (AUDIT.replace(".", "/") + ".lean")).read_text())
+    need(actual_inventory == boot["audit_inventory"], "Fixed 94-head audit inventory changed")
+    hashes = {name: digest((REPO / (name.replace(".", "/") + ".lean")).read_bytes())
+              for name in ROOTS}
+    for name, actual in hashes.items():
+        need(actual == digest(git("show", candidate + ":" + name.replace(".", "/") + ".lean")),
+             "Owned worktree bytes differ from candidate: " + name)
+    return {"proof_source_commit": candidate, "checkout_commit": candidate,
+            "owned_roots": ROOTS, "source_sha256": hashes,
+            "controller_configuration_sha256": actual_fixed,
+            "fixed_dependency_source_commit": BASE,
+            "dependency_blobs": dependency_blobs, "external_imports": external,
+            "audit_inventory": actual_inventory, "allowed_difference_from_fixed_base": paths,
+            "bootstrap_controller_sha256": boot["bootstrap_controller_sha256"],
+            "producer": boot["producer"]}
+
+def bootstrap():
+    TOP.mkdir(parents=True, exist_ok=False)
+    PROV.mkdir(parents=True, exist_ok=True)
+    proof = os.environ["PROOF_SOURCE_SHA"]
+    need(re.fullmatch(r"[0-9a-f]{40}", proof), "Replace the inert initial proof placeholder")
+    head = textgit("rev-parse", "HEAD")
+    need(head == os.environ["GITHUB_SHA"], "Workflow checkout differs from producer")
+    need(os.environ["GITHUB_REPOSITORY"] == "gexahedron/unit-vector-flows-lean",
+         "Wrong repository")
+    changed = git("diff", "--no-renames", "--name-only", proof, head, "--").decode().splitlines()
+    need(changed == [WORKFLOW], "Producer is not the exact proof plus this workflow")
+    fixed_files()
+    workflow_bytes = (REPO / WORKFLOW).read_bytes()
+    (PROV / "executed-workflow.yml").write_bytes(workflow_bytes)
+    raw_closure = git("cat-file", "blob", CLOSURE_BLOB)
+    need(blob_id(raw_closure) == CLOSURE_BLOB, "Wrong retained closure blob")
+    (PROV / "retained-closure.json").write_bytes(raw_closure)
+    raw_audit = git("cat-file", "blob", AUDIT_BLOB)
+    need(blob_id(raw_audit) == AUDIT_BLOB, "Wrong fixed audit source blob")
+    _, parser = imported_tools()
+    class SourceText:
+        def __init__(self, value): self.value = value
+        def read_text(self): return self.value
+        def __str__(self): return "fixed-source-blob"
+    external = sorted({d for name in ROOTS for d in parser.imports(SourceText(
+        git("show", BASE + ":" + name.replace(".", "/") + ".lean").decode()))} - set(ROOTS))
+    need(len(external) == 23 and "Lean" in external, "Wrong fixed import frontier")
+    record = {
+        "initial_proof_source_commit": proof, "fixed_dependency_source_commit": BASE,
+        "workflow_only_diff": changed, "workflow_sha256": digest(workflow_bytes),
+        "workflow_path": WORKFLOW, "watched_branch": BRANCH, "max_iterations": 0,
+        "wait_seconds": 0, "owned_memory_mib": 10000, "owned_jobs": 1,
+        "diagnostic_only": True, "acceptance": "No owned proof or audit acceptance is produced.",
+        "bootstrap_controller_sha256": digest(SELF.read_bytes()),
+        "external_imports": external, "audit_inventory": inventory(raw_audit.decode()),
+        "producer": {key: os.environ.get(key) for key in (
+            "GITHUB_RUN_ID", "GITHUB_RUN_ATTEMPT", "GITHUB_SHA", "GITHUB_WORKFLOW_SHA",
+            "GITHUB_WORKFLOW_REF", "GITHUB_REPOSITORY", "GITHUB_REF", "GITHUB_EVENT_NAME")},
+    }
+    write(TOP / "bootstrap.json", record)
+    source_diff(proof)
+    subprocess.run(["git", "checkout", "--detach", proof], cwd=REPO, check=True)
+    binding = source_check(proof)
+    write(PROV / "binding.json", binding)
+    (PROV / "diagnostic-bootstrap.py").write_bytes(SELF.read_bytes())
+
+
+if __name__ == "__main__":
+    need(sys.argv[1:] == ["bootstrap"], "Only standalone diagnostic bootstrap is supported")
+    bootstrap()
