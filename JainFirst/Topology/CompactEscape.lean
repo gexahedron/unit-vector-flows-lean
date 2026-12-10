@@ -1,6 +1,8 @@
-import Mathlib.Topology.Sequences
-import Mathlib.Topology.Instances.NNReal.Lemmas
-import Mathlib.Order.Filter.AtTopBot.Archimedean
+module
+
+public import Mathlib.Topology.Sequences
+public import Mathlib.Topology.Instances.NNReal.Lemmas
+public import Mathlib.Order.Filter.AtTopBot.Archimedean
 
 /-!
 # Escape from compact sets from excluded subsequential limits
@@ -15,7 +17,10 @@ contrapositive argument. The nonnegative-real specialization supplies the
 natural numbers, so its hypothesis is exactly the original action.
 -/
 
+public section
+
 open Filter Set Topology
+open scoped NNReal
 
 namespace JainFirst.Topology.CompactEscape
 
@@ -73,3 +78,4 @@ theorem eventually_outside_compacts_of_no_subseq_limits
     (eventually_not_mem_of_no_subseq_limits_nnreal c hlim K hK)
 
 end JainFirst.Topology.CompactEscape
+
