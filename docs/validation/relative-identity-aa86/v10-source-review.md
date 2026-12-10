@@ -2,7 +2,7 @@
 
 **Source-only approval. No observed v9 failure, compilation or proof acceptance is claimed.** The immutable base is `9e6cc3f1308d2f65b5cab1ff145ea2fce3636e9b`.
 
-The executor became unavailable before the final six-file filesystem check ran. Before that failure I read the six-path staging manifest. I then independently re-fetched ReferenceAdoption and the public inventory at the immutable base and reconstructed the proposed changes without relying on inaccessible local files.
+The executor became unavailable before the final local six-file check ran. I completed the review remotely against unreferenced candidate `cbc481b33a981efcb8211eae61c99ce6c23ccf57`, tree `d881f22429ac262519c9e85ed1ffc4b4ca58aa11`, parent `9e6cc3f1308d2f65b5cab1ff145ea2fce3636e9b`. I independently fetched the exact commit, complete six-path comparison and every changed file, and recomputed all Git blobs and SHA256s. The mathematical source and inventory also match my independent reconstruction from the immutable base.
 
 The only source change is the record label `planes := planes` becoming `«planes» := planes`. Its right-hand-side expression and every other source byte are unchanged. The candidate adds four UTF-8 bytes; inverse replacement restores the original file exactly.
 
@@ -19,3 +19,11 @@ The pinned [record-field grammar](https://github.com/leanprover/lean4/blob/611c1
 The approved change set does not modify imports, resource limits, any mathematical hypothesis or selected witness, Audit, runtime verifier, contribution manifest, shared controllers, compiler configuration, manuscript or blueprint status/layout. Publication must preserve those boundaries and bind the reconstructed source/inventory bytes above; final immutable helper binding remains a separate check.
 
 The identity-face action remains Open. Fresh compilation, exhaustive actual Audit/type/body/axiom evidence and independent original-contract review are still required.
+
+## Completed six-file remote check
+
+The complete comparison contains exactly one commit and the six approved paths. ReferenceAdoption is the only changed Lean source. The checkpoint change is one inserted explanatory block after its first seven lines; all previous remaining 325 lines are preserved. Its SHA256 is `d5069f59889870dff5d476c25b69e0f98dc86ff6af9897fc7a430dde3bfacee4`.
+
+The frozen candidate manifest and patch match SHA256s `8271b57d2c4853688adaa5ed4fc0ad146ea5a37ec1fe18c0f65f91eab29a506a` and `32a2a35bbe6e785ea66391071990d37293514937f4b8251acfdf6495f18cbf6c`. The reconstructed candidate review, SHA256 `4d9a8008ce4b8476b4d532148eb6b02e33c3636dc883102683d6a19946db172a`, truthfully identifies the offline reconstruction and source-inference basis. It preserves the exact compiler-source citations and does not claim a v9 diagnostic or acceptance.
+
+These remote checks complete the aggregate source review despite the unavailable local executor. Final publication may add this independent review record while preserving the checked implementation, inventory and control boundaries.
