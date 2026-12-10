@@ -155,7 +155,7 @@ def controls(repo, out, ci, cache, controller_repo, source_mode=False):
         'workflow': {key: os.environ.get(key) for key in ('GITHUB_REPOSITORY',
             'GITHUB_SHA', 'GITHUB_WORKFLOW_SHA', 'GITHUB_RUN_ID', 'GITHUB_RUN_ATTEMPT', 'GITHUB_EVENT_NAME')},
         'owned_roots': OWNED, 'audit_roots': [PREFIX + 'Audit'], 'fresh_prerequisite': IVT,
-        'hydration_roots': HYDRATION_ROOTS, 'memory_mib': 6000, 'jobs': 1,
+        'hydration_roots': HYDRATION_ROOTS, 'memory_mib': 12000, 'jobs': 1,
         'cold_inherited_project_compilation_permitted': False})
 
 
@@ -278,7 +278,7 @@ def validate_fresh_run(run, plan, ci, parts):
                 or row['source_sha256'] != plan['source_sha256'][module]
                 or row['compiler_sha256'] != COMPILER_SHA256
                 or '-DwarningAsError=true' not in row['compiler_command']
-                or '-M6000' not in row['compiler_command']):
+                or '-M12000' not in row['compiler_command']):
             raise ValueError('Unsuccessful or changed fresh root: ' + module)
         relative = 'strict/' + module.replace('.', '/')
         if set(row['outputs_sha256']) != {relative + suffix for suffix in parts}:
@@ -309,7 +309,7 @@ def check(repo, state, out, ci, cache):
     code = 1
     try:
         env = cache.common_environment(repo, state, ci)
-        env['JAIN_LEAN_MEMORY_MIB'] = '6000'
+        env['JAIN_LEAN_MEMORY_MIB'] = '12000'
         no_owned_cache(repo)
         command = ['lake', 'env', sys.executable, str(Path(__file__).resolve()),
                    '--repo', str(repo), '--output', str(out), '_sources']
@@ -344,7 +344,7 @@ def check(repo, state, out, ci, cache):
         for current_run, current_plan in ((ivt_run, ivt_plan), (run, plan)):
             command = ['lake', 'env', sys.executable, str(repo / 'tools/lean/ci.py'),
                 '--repo', str(repo), '--state', str(state), '_strict',
-                '--plan', str(current_run / 'plan.json'), '--run', str(current_run), '--memory-mib', '6000']
+                '--plan', str(current_run / 'plan.json'), '--run', str(current_run), '--memory-mib', '12000']
             code = captured(command, repo, env, current_run / 'logs/fresh-driver.log', current_run / 'invocation.json')
             if code:
                 raise ValueError('Fresh compiler gate failed: ' + str(current_run))
