@@ -229,12 +229,12 @@ def main():
         require(job.get("run_id") == pin["run_id"] and job.get("head_sha") == pin["head_sha"], "Job producer mismatch")
         log = provider / ("job-" + str(job["id"]) + ".log")
         with log.open("xb") as stream:
-            subprocess.run(["gh", "api", "--method", "GET", f"repos/{REPOSITORY}/actions/jobs/{job['id']}/logs"],
+            subprocess.run(["gh", "api", "--allow-escape-sequences", "--method", "GET", f"repos/{REPOSITORY}/actions/jobs/{job['id']}/logs"],
                            stdout=stream, check=True)
         require(log.stat().st_size <= 256 * 1024**2, "Job log exceeds bound")
     download = output / "checkpoint.zip"
     with download.open("xb") as stream:
-        subprocess.run(["gh", "api", "--method", "GET", f"repos/{REPOSITORY}/actions/artifacts/{artifact['id']}/zip"],
+        subprocess.run(["gh", "api", "--allow-escape-sequences", "--method", "GET", f"repos/{REPOSITORY}/actions/artifacts/{artifact['id']}/zip"],
                        stdout=stream, check=True)
     require(download.stat().st_size == artifact["size_in_bytes"]
             and sha(download) == artifact["digest"].removeprefix("sha256:"), "Outer artifact integrity failure")
