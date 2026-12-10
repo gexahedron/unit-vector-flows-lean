@@ -1,0 +1,41 @@
+{
+  "schema": "ea06-disc-raw-prerequisite-reuse-performance-observation/v1",
+  "run": 48560795609,
+  "attempt": 1,
+  "controller": "4f6201011f11a6155eb2f5c2a73267fbc9076961",
+  "proof": "a9e84d19c188bc4068bd3227596929dce095fe64",
+  "sample": "all84 recorded prerequisite process/stage notices",
+  "first_process_start": "2026-12-10T14:02:59.899Z",
+  "last_process_exit": "2026-12-10T14:23:47.510Z",
+  "wall_first_start_to_last_exit_seconds": 1247.611,
+  "sum_child_process_intervals_seconds": 771.2740000000003,
+  "sum_child_before_stage_start_seconds": 512.1980000000002,
+  "sum_between_child_processes_seconds": 476.33699999999993,
+  "actual_stage_receipt_elapsed_sum_seconds": 253.48301315307617,
+  "actual_reused_copy_receipt_elapsed_sum_seconds": 2.1958653926849365,
+  "interpretation": "Observed timing only. Outer/inner controls call full runtime verification; pre-stage child intervals include that check and process setup. Between-process intervals include next outer checks, checkpoint pack/upload at six boundaries, and shell/setup overhead. No per-function profiler was run.",
+  "acceptance": "none; read-only performance analysis of failed owned run",
+  "completed_job_log": {
+    "job_id": 149202269967,
+    "bytes": 200707,
+    "sha256": "8a6e06c2e96985d51e2400dae94de41102d5e6824158ebd65d00097609a3ce89",
+    "preserved_path": "docs/validation/disc-raw-full-convergence-ea06/hosted-48560795609-attempt-1/completed-job.log.gz.b64",
+    "encoding": "base64(gzip(exact authenticated job log bytes)), newline"
+  },
+  "source_analysis": {
+    "staged_helper_sha256": "d45bb8d5bcf275b104d9ab3f283296cc9f22097530e5f74ecd228da30ad79518",
+    "base_helper_sha256": "65821f6c4f052f2b2ea564da57f2986f9d83c8d94ae94800c82465b8a870519c",
+    "cache_helper_sha256": "aa5270c01051b41bbc35c5491786a84967619e0531f3987832282f1649b2d714",
+    "runtime_full_inventory_entries": 18261,
+    "controls_calls_per_prerequisite": 2,
+    "total_prerequisite_runtime_verifications": 168,
+    "source_graph_checks_per_prerequisite": 2,
+    "project_modules_per_source_graph_check": 2945,
+    "native_body_scans_per_prerequisite": 0,
+    "explanation": "staged.main invokes base.controls before both the outer launcher and inner phase. controls calls verify_runtime over every authenticated file/link. The unchanged prerequisite helper invokes check_binding both before and after each stage; it also checks hydration evidence metadata. Complete native/package bodies are rehashed at hydration/strict boundaries, not once for each prerequisite."
+  },
+  "candidate_not_implemented": {
+    "description": "Seven pre/post authenticated batches of twelve unchanged prerequisite calls could retain all84 individual source/import/receipt/facet checks and progress rows while reducing full-runtime rescans. It would change full-runtime check granularity and need independently reviewed batch-boundary evidence and checker checks.",
+    "decision": "Keep existing reviewed gate for immediate b16 proof retry; no optimization or new tests implemented."
+  }
+}

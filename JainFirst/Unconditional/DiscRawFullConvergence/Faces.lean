@@ -58,7 +58,7 @@ theorem originalRescaling_eq (side : Bool) (node ε : ℝ) (ζ : ℂ) :
         (ε : ℂ) * ζ) = NativeDiscFacePreglue.rescaledPoint side node ε ζ := by
   cases side <;> ext <;>
     simp [originalNode, DiscFaceBuildings.sideTime, NativeDiscFacePreglue.rescaledPoint,
-      Complex.equivRealProdCLM_apply]
+      Complex.equivRealProdCLM_apply] <;> norm_num
 
 section Ordinary
 
@@ -191,7 +191,7 @@ theorem trineStationaryFace_class (a : TrineFaceFibre F aL x side)
       PolygonClass.disc (X := TopCat.of TrineProduct) (stripLabels globalTrine globalEquators)
         (faceFibre (trineStationaryFace a)).1 (faceFibre (trineStationaryFace a)).2.2.1.val := by
   rw [chordStationaryStrip_polygonClass_zero, zero_add] at hg
-  rw [← NativeRetainedUnaryGeometry.Trine.class_transport g, hg]
+  rw [← NativeRetainedUnaryGeometry.Trine.class_transport F aL g, hg]
   cases side <;> rfl
 
 end Trine
