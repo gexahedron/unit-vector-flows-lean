@@ -1,0 +1,89 @@
+{
+  "schema": "jain-state-coefficient-second-repair-independent-review-v1",
+  "result": "PASS: exact source delta and mathematical/API review only",
+  "candidate": {
+    "commit": "212b991cad55c959696cb951dffb5c2d8814d8dd",
+    "tree": "bb8457930d827c6494f83ba2f68b065ab8ee0427",
+    "parent": "58660df2188b0ef69a0ad485ddec3510d3102bff",
+    "path": "JainFirst/Pairwise/NativeRetainedContinuationStateCoefficient.lean",
+    "bytes": 6940,
+    "sha256": "9bac3ef3f4cee6ff09f5bfb893503eefbdb9cd8aabf5223cddeaa9bd83998dde",
+    "git_blob": "05fa4ea4a9585850e8ee8062839169088a63d4eb"
+  },
+  "original": {
+    "bytes": 6854,
+    "sha256": "14f252c5f04bb416c23784ea48166d57eb7f057232a4bca7c23c00378ae84e8e",
+    "git_blob": "4ac49186c7e67ccd0b447eab1f2e047e3487d346"
+  },
+  "actual_failure": {
+    "run": 48653125738,
+    "attempt": 1,
+    "job": 149533596930,
+    "incremental_bytes": 5241,
+    "incremental_sha256": "4ef70a181277c5326d0da5e16f0673d9e0f386b4ce926af5e7aeaf0e3ae8b728",
+    "errors": [
+      "At32:35, private JainFirst.Native.Slice.Block.stripClosed_mem_nhds is unavailable.",
+      "At128:34, unqualified stripClosed_mem_nhds is unavailable.",
+      "At129:2, the pure-longitudinal symbol calculation leaves (fderiv principal ... (0,0)) tx = 0."
+    ],
+    "observed_built": [
+      "JainFirst.Analysis.SpatialCoefficientFirstJetLp",
+      "JainFirst.Pairwise.NativeFramedSectionCentreCoefficient"
+    ],
+    "fresh_or_audit_acceptance": false
+  },
+  "exact_delta": {
+    "source_edits": [
+      {
+        "kind": "direct private-owner visibility",
+        "addition": "import all JainFirst.Native.BlockF2ClosedCore"
+      },
+      {
+        "kind": "explicit product-zero normalization",
+        "old": "simp [spatialCoefficientFirstJet]",
+        "new": "simp [spatialCoefficientFirstJet, show ((0 : Jet), (0 : E)) = 0 from rfl]"
+      }
+    ],
+    "single_occurrence_each": true,
+    "inverse_recovers_every_original_byte": true,
+    "complete_commit_files": [
+      {
+        "path": "JainFirst/Pairwise/NativeRetainedContinuationStateCoefficient.lean",
+        "status": "modified",
+        "additions": 2,
+        "deletions": 1
+      },
+      {
+        "path": "docs/validation/continuation-original-state-coefficient-6e96/retained-import-zero-repair.md",
+        "status": "added",
+        "git_blob": "29350208de9c5358087b1672eb7209c51c56748a"
+      }
+    ]
+  },
+  "independent_findings": [
+    "Independently fetched immutable commit/complete compare and both full public Lean sources; source hashes/Git blobs match. The original14f252 source also exactly matches the actual failed-run source packet read with its full indexed incremental log.",
+    "Exact pinned BlockF2ClosedCore declares stripClosed_mem_nhds privately, at121–124. Its conclusion is Floer.closedStrip ∈ nhds z for z in Floer.openStrip. The new direct import-all makes that actual helper available at its original owner. A transitive import-all through SpatialCoefficientFirstJetLp does not supply this private name to this owner.",
+    "The direct import introduces no new project module to the transitive dependency graph: BlockF2ClosedCore was already imported by SpatialCoefficientFirstJetLp. It changes private declaration visibility at this owner.",
+    "The exposed four-term spatialCoefficientFirstJet applies the principal derivative to (0,j.1). At the pure-longitudinal jet (0,v,0), this is exactly the zero vector of Jet × E. The new reflexive equality writes that product as its canonical zero; the derivative is a continuous linear map and therefore sends it to the zero operator.",
+    "The zero operator then vanishes on the actual transverse derivative tx, whatever tx is. No zero-state, zero-state-derivative, constant-frame, or vanishing-residual assumption is introduced.",
+    "Both public theorem headers and all original C/x/family/δ/parameter/radius/plane/coefficient data are unchanged. The bound, state derivative identity, pure-longitudinal conclusion, remaining proof text, options, other owners, audit, manifest and parser are unchanged.",
+    "The actual failed run proves progress of the generic and framed-centre owners only. It does not establish fresh acceptance of the repaired package."
+  ],
+  "pinned_sources": [
+    {
+      "commit": "58660df2188b0ef69a0ad485ddec3510d3102bff",
+      "path": "JainFirst/Native/BlockF2ClosedCore.lean",
+      "bytes": 11049,
+      "sha256": "cea92d018f3834abf8791ace1eaf150281712d0fff7e59c681c2e9061a429171",
+      "git_blob": "fbc8b1a6264952fe7bb14c33799757e8c6234573"
+    },
+    {
+      "commit": "58660df2188b0ef69a0ad485ddec3510d3102bff",
+      "path": "JainFirst/Analysis/SpatialCoefficientFirstJet.lean",
+      "bytes": 761,
+      "sha256": "523ca7ad1e3bc2842ddc2a6e7170288939c31e7643d544df34b87d1ab0a0cc78",
+      "git_blob": "801d0492c9eba08839c136deb82c1d34ab049712"
+    }
+  ],
+  "qualification": "No Lean/Lake invocation, actual compiled-type claim, receipt acceptance, cache change, controller activation or merge. The original four-root fresh-source gate and full actual-origin contract/body review remain required."
+}
