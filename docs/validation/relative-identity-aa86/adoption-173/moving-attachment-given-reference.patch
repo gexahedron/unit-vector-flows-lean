@@ -1,0 +1,164 @@
+diff --git a/JainFirst/Pairwise/NativeRelativeContinuationSectionMovingAttachment.lean b/JainFirst/Pairwise/NativeRelativeContinuationSectionMovingAttachment.lean
+--- a/JainFirst/Pairwise/NativeRelativeContinuationSectionMovingAttachment.lean
++++ b/JainFirst/Pairwise/NativeRelativeContinuationSectionMovingAttachment.lean
+@@ -89,6 +89,108 @@
+   [TopologicalSpace H₁] {I₁ : ModelWithCorners ℝ B₁ H₁} [I₁.Boundaryless]
+   [TopologicalSpace N₀] [ChartedSpace H₀ N₀] [IsManifold I₀ ∞ N₀]
+   [TopologicalSpace N₁] [ChartedSpace H₁ N₁] [IsManifold I₁ ∞ N₁]
++
++/-- Construct the full native section on the caller's exact supplied reference.
++No reference, frame, tube, weight or completed source is reselected. This
++is the existing producer proof after its independent reference choice. -/
++theorem movingRelative_nativeContinuationSection_at_reference
++    {R : ℝ} {hR : 0 < R} (W : NativeCylindricalTestWindow hR) (forward : Bool)
++    {form : SmoothTwoForm Model Target} (hform : form.IsNondegenerate)
++    {A : StripData form} {O K : Set Target}
++    (Kplus Kminus : AdmissibleContinuationFamily
++      (ContinuationData.ofStripData A) A A O K)
++    (bplus bminus : HilbertParameters) (p₀ : Parameter)
++    (j₀ : SmoothEmbedding I₀ Model ∞ N₀ Target)
++    (j₁ : SmoothEmbedding I₁ Model ∞ N₁ Target)
++    (K₀ : Set ((UnitSphere × UnitSphere) × (Index → UnitSphere)))
++    {input output : C(ChordInterval, Target)}
++    (u : ContinuationStrip (translatedData Kplus Kminus bplus bminus p₀.1 p₀.2)
++      (fun c ↦ cobordismFixedBoundaryLower (profile W forward p₀.1 c) K₀)
++      (fun _ ↦ range j₁) input output)
++    {δ : ℝ} (C : MovingReferenceReadout W forward j₀ j₁ K₀ p₀.1 u δ) :
++    ∃ (Ψ : StripW1p δ C.planes 4 × Parameter → TargetLp)
++      (L : StripW1p δ C.planes 4 →L[ℝ] TargetLp)
++      (Bparam : Parameter →L[ℝ] TargetLp),
++      @ContDiffOn ℝ _ (StripW1p δ C.planes 4 × Parameter) _
++        (by
++          letI : NormedSpace ℝ (StripW1p δ C.planes 4) :=
++            Submodule.normedSpace (𝕜 := ℝ) (R := ℝ) (StripW1p δ C.planes 4)
++          exact Prod.normedSpace) TargetLp _ _ (∞ : ℕ∞ω)
++        Ψ (C.tube.region ×ˢ (univ : Set Parameter)) ∧
++      Ψ (0, p₀) = 0 ∧
++      HasFDerivAt (fun b ↦ Ψ (b, p₀)) L 0 ∧
++      HasFDerivAt Ψ (L.coprod Bparam) (0, p₀) ∧
++      (∀ b : StripW1p δ C.planes 4, L b =ᵐ[ν] fun z ↦
++        (b.val z).2.1 +
++          (relativeMovingTube W forward C.tube p₀.1 p₀.1).continuationPrincipalInFrame
++            (translatedData Kplus Kminus bplus bminus p₀.1 p₀.2) z 0 (b.val z).2.2 +
++        fderiv ℝ ((relativeMovingTube W forward C.tube p₀.1 p₀.1).continuationZerothResidualInFrame
++          (translatedData Kplus Kminus bplus bminus p₀.1 p₀.2) z) 0 (b.val z).1) ∧
++      (∀ p : Parameter, Bparam p =ᵐ[ν] fun z ↦ Real.exp (δ * |z.1|) •
++        fderiv ℝ (fun q : Parameter ↦
++          ((relativeMovingTube W forward C.tube p₀.1 q.1).frame 0 z : Fibre ≃L[ℝ] Fibre)
++            (continuationNativeResidual (translatedData Kplus Kminus bplus bminus q.1 q.2)
++              ((relativeMovingTube W forward C.tube p₀.1 q.1).map 0) z)) p₀ p) ∧
++      (∀ b ∈ C.tube.core, ∀ p ∈ movingNeckNeighborhood p₀.1,
++        ContMDiffOn 𝓘(ℝ, Point) Model ∞
++          (stripMap ((relativeMovingTube W forward C.tube p₀.1 p.1).map b)) Floer.closedStrip ∧
++        Ψ (b, p) =ᵐ[ν] fun z ↦ Real.exp (δ * |z.1|) •
++          (relativeMovingTube W forward C.tube p₀.1 p.1).frame b z
++            (continuationNativeResidual (translatedData Kplus Kminus bplus bminus p.1 p.2)
++              ((relativeMovingTube W forward C.tube p₀.1 p.1).map b) z)) ∧
++      (∀ b ∈ C.tube.core, ∀ p ∈ movingNeckNeighborhood p₀.1,
++        Ψ (b, p) = 0 ↔ ∀ z ∈ Floer.openStrip,
++          continuationNativeResidual (translatedData Kplus Kminus bplus bminus p.1 p.2)
++            ((relativeMovingTube W forward C.tube p₀.1 p.1).map b) z = 0) ∧
++      (∀ b ∈ C.tube.region, ∀ p ∈ movingNeckNeighborhood p₀.1,
++        Ψ (b, p) = 0 → ∀ᵐ z ∂ν, let ξ := C.tube.fullBoundedValue b z
++          SpatialStripTube.coordinateWeakDerivative b z (1, 0) +
++            (relativeMovingTube W forward C.tube p₀.1 p.1).continuationPrincipalInFrame
++              (translatedData Kplus Kminus bplus bminus p.1 p.2) z ξ
++                (SpatialStripTube.coordinateWeakDerivative b z (0, 1)) +
++            (relativeMovingTube W forward C.tube p₀.1 p.1).continuationZerothResidualInFrame
++              (translatedData Kplus Kminus bplus bminus p.1 p.2) z ξ = 0) := by
++  obtain ⟨G, F, hG, hF, hGn, hFn⟩ :=
++    moving_coefficients_of_retained_readout W forward hform Kplus Kminus bplus bminus
++      C.tube p₀.1 C.readout C.readout_smooth C.clock C.clock_smooth C.feature
++      C.feature_smooth C.clock_eq C.readout_eq C.background C.backgroundDomain
++      C.background_mem C.background_jet C.coefficientDomain
++  let Ψ := C.tube.spatialRelativeSection C.background C.backgroundDomain
++    C.backgroundDomain_open p₀ G F hG hF (|p₀.1| + 3)
++  let L := C.tube.spatialLinearization C.background C.backgroundDomain C.backgroundDomain_open
++    (fun x ↦ G (p₀, x)) (fun x ↦ F (p₀, x))
++    (contDiffOn_coeff_freeze p₀ hG) (contDiffOn_coeff_freeze p₀ hF)
++  obtain ⟨hSmooth, hL, hCore, _, _⟩ :=
++    moving_section_realizes W forward Kplus Kminus bplus bminus C.tube p₀ u C.map_zero
++      C.background C.backgroundDomain C.backgroundDomain_open G F hG hF C.background_mem hGn hFn
++  obtain ⟨hZero, Bparam, hTotal, hParam⟩ :=
++    moving_section_jointAtCenter W forward Kplus Kminus bplus bminus C.tube p₀ u C.map_zero
++      C.background C.backgroundDomain C.backgroundDomain_open G F hG hF C.background_mem hGn hFn
++  have hState := moving_stateDerivative_native W forward Kplus Kminus bplus bminus
++    C.tube p₀ u C.map_zero C.background C.backgroundDomain C.backgroundDomain_open
++    G F hG hF C.background_mem hGn hFn
++  have hFreeze := moving_coefficient_freeze W forward Kplus Kminus bplus bminus
++    C.tube p₀ C.background F hFn
++  have hMap : (C.tube.postcomposeContinuationGauge
++      (relativeContinuationTubeGauge W forward p₀.1 p₀.1)).map 0 = u.map := by
++    change (relativeMovingTube W forward C.tube p₀.1 p₀.1).map 0 = u.map
++    rw [relativeMovingTube_map_reference]
++    exact C.map_zero
++  refine ⟨Ψ, L, Bparam, hSmooth, hZero, hL, hTotal, hState, hParam, hCore, ?_, ?_⟩
++  · intro b hb p hp
++    exact C.tube.nativeRelativeContinuation_gauge_core_zero_iff_nativeEquation
++      (fun q : Parameter ↦ translatedData Kplus Kminus bplus bminus q.1 q.2)
++      p₀ (fun q : Parameter ↦ relativeContinuationTubeGauge W forward p₀.1 q.1)
++      u hMap C.background C.backgroundDomain C.backgroundDomain_open G F hG hF
++      C.background_mem (movingNeckNeighborhood p₀.1) (movingNeckNeighborhood_mem_nhds p₀)
++      hGn hFn (|p₀.1| + 3) hFreeze hb p hp
++  · intro b hb p hp hzero
++    exact C.tube.nativeRelativeContinuation_gauge_completed_zero_weakEquation
++      (fun q : Parameter ↦ translatedData Kplus Kminus bplus bminus q.1 q.2)
++      p₀ (fun q : Parameter ↦ relativeContinuationTubeGauge W forward p₀.1 q.1)
++      u hMap C.background C.backgroundDomain C.backgroundDomain_open G F hG hF
++      C.background_mem (movingNeckNeighborhood p₀.1) (movingNeckNeighborhood_mem_nhds p₀)
++      hGn hFn (|p₀.1| + 3) hFreeze hb p hp hzero
+ 
+ /-- Construct the native reference tube and the full moving relative
+ section.  No finite-readout, coefficient-smoothness, coefficient-readback,
+@@ -153,47 +255,10 @@
+             (relativeMovingTube W forward C.tube p₀.1 p.1).continuationZerothResidualInFrame
+               (translatedData Kplus Kminus bplus bminus p.1 p.2) z ξ = 0) := by
+   obtain ⟨C⟩ := exists_movingReferenceReadout W forward j₀ j₁ K₀ hj₀ p₀.1 u hδ hEnd
+-  obtain ⟨G, F, hG, hF, hGn, hFn⟩ :=
+-    moving_coefficients_of_retained_readout W forward hform Kplus Kminus bplus bminus
+-      C.tube p₀.1 C.readout C.readout_smooth C.clock C.clock_smooth C.feature
+-      C.feature_smooth C.clock_eq C.readout_eq C.background C.backgroundDomain
+-      C.background_mem C.background_jet C.coefficientDomain
+-  let Ψ := C.tube.spatialRelativeSection C.background C.backgroundDomain
+-    C.backgroundDomain_open p₀ G F hG hF (|p₀.1| + 3)
+-  let L := C.tube.spatialLinearization C.background C.backgroundDomain C.backgroundDomain_open
+-    (fun x ↦ G (p₀, x)) (fun x ↦ F (p₀, x))
+-    (contDiffOn_coeff_freeze p₀ hG) (contDiffOn_coeff_freeze p₀ hF)
+-  obtain ⟨hSmooth, hL, hCore, _, _⟩ :=
+-    moving_section_realizes W forward Kplus Kminus bplus bminus C.tube p₀ u C.map_zero
+-      C.background C.backgroundDomain C.backgroundDomain_open G F hG hF C.background_mem hGn hFn
+-  obtain ⟨hZero, Bparam, hTotal, hParam⟩ :=
+-    moving_section_jointAtCenter W forward Kplus Kminus bplus bminus C.tube p₀ u C.map_zero
+-      C.background C.backgroundDomain C.backgroundDomain_open G F hG hF C.background_mem hGn hFn
+-  have hState := moving_stateDerivative_native W forward Kplus Kminus bplus bminus
+-    C.tube p₀ u C.map_zero C.background C.backgroundDomain C.backgroundDomain_open
+-    G F hG hF C.background_mem hGn hFn
+-  have hFreeze := moving_coefficient_freeze W forward Kplus Kminus bplus bminus
+-    C.tube p₀ C.background F hFn
+-  have hMap : (C.tube.postcomposeContinuationGauge
+-      (relativeContinuationTubeGauge W forward p₀.1 p₀.1)).map 0 = u.map := by
+-    change (relativeMovingTube W forward C.tube p₀.1 p₀.1).map 0 = u.map
+-    rw [relativeMovingTube_map_reference]
+-    exact C.map_zero
+-  refine ⟨C, Ψ, L, Bparam, hSmooth, hZero, hL, hTotal, hState, hParam, hCore, ?_, ?_⟩
+-  · intro b hb p hp
+-    exact C.tube.nativeRelativeContinuation_gauge_core_zero_iff_nativeEquation
+-      (fun q : Parameter ↦ translatedData Kplus Kminus bplus bminus q.1 q.2)
+-      p₀ (fun q : Parameter ↦ relativeContinuationTubeGauge W forward p₀.1 q.1)
+-      u hMap C.background C.backgroundDomain C.backgroundDomain_open G F hG hF
+-      C.background_mem (movingNeckNeighborhood p₀.1) (movingNeckNeighborhood_mem_nhds p₀)
+-      hGn hFn (|p₀.1| + 3) hFreeze hb p hp
+-  · intro b hb p hp hzero
+-    exact C.tube.nativeRelativeContinuation_gauge_completed_zero_weakEquation
+-      (fun q : Parameter ↦ translatedData Kplus Kminus bplus bminus q.1 q.2)
+-      p₀ (fun q : Parameter ↦ relativeContinuationTubeGauge W forward p₀.1 q.1)
+-      u hMap C.background C.backgroundDomain C.backgroundDomain_open G F hG hF
+-      C.background_mem (movingNeckNeighborhood p₀.1) (movingNeckNeighborhood_mem_nhds p₀)
+-      hGn hFn (|p₀.1| + 3) hFreeze hb p hp hzero
++  obtain ⟨Ψ,L,Bparam,hProperties⟩ :=
++    movingRelative_nativeContinuationSection_at_reference W forward hform
++      Kplus Kminus bplus bminus p₀ j₀ j₁ K₀ u C
++  exact ⟨C,Ψ,L,Bparam,hProperties⟩
+ 
+ end JainFirst.Pairwise.NativeRelativeContinuationSection
+ 
