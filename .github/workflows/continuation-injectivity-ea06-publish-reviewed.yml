@@ -1,0 +1,73 @@
+name: Publish reviewed continuation injectivity evidence ea06
+
+on:
+  push:
+    branches: [codex/continuation-injectivity-ea06]
+    paths:
+      - '.github/workflows/continuation-injectivity-ea06-publish-reviewed.yml'
+      - 'tools/lean/continuation_injectivity_ea06_recover_evidence.py'
+      - 'tools/lean/continuation_injectivity_ea06_materialize_final.py'
+      - 'tools/lean/continuation_injectivity_ea06_publish_reviewed.py'
+      - 'docs/validation/continuation-injectivity-ea06/final-publication-control/**'
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: continuation-injectivity-ea06-reviewed-publication
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.repository == 'gexahedron/unit-vector-flows-lean' && github.ref == 'refs/heads/codex/continuation-injectivity-ea06'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - name: Check out the exact publication controller
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 32
+          filter: blob:none
+          persist-credentials: true
+      - name: Set up the standard-library Python runtime
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Check exact reviewed controls and unchanged owned branch
+        run: python tools/lean/continuation_injectivity_ea06_publish_reviewed.py preflight --repository "$GITHUB_WORKSPACE"
+      - name: Recover the same authenticated artifact and reconcile its complete evidence
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python tools/lean/continuation_injectivity_ea06_recover_evidence.py --repository "$GITHUB_WORKSPACE" --output-dir "$RUNNER_TEMP/ea06-evidence"
+      - name: Copy only the twelve accepted evidence files
+        run: python tools/lean/continuation_injectivity_ea06_publish_reviewed.py copy-evidence --repository "$GITHUB_WORKSPACE" --evidence "$RUNNER_TEMP/ea06-evidence"
+      - name: Materialize the approved target and compare the complete generated page
+        run: |
+          python tools/lean/continuation_injectivity_ea06_materialize_final.py \
+            --repository "$GITHUB_WORKSPACE" \
+            --approved-delta docs/validation/continuation-injectivity-ea06/final-publication-control/approved-metadata-delta.json \
+            --comparator docs/validation/continuation-injectivity-ea06/final-publication-control/compare_final_target_delta_main9be.py \
+            --output-dir "$RUNNER_TEMP/ea06-materialization"
+      - name: Publish the exact reviewed files with an ordinary branch push
+        run: |
+          python tools/lean/continuation_injectivity_ea06_publish_reviewed.py publish \
+            --repository "$GITHUB_WORKSPACE" \
+            --evidence "$RUNNER_TEMP/ea06-evidence" \
+            --materialization "$RUNNER_TEMP/ea06-materialization" \
+            --result "$RUNNER_TEMP/ea06-publication-result.json"
+      - name: Preserve actual publication receipts and bounded diagnostics
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: continuation-injectivity-ea06-publication-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/ea06-evidence/diagnostics/*
+            ${{ runner.temp }}/ea06-evidence/publication/hosted-recovery-*.json
+            ${{ runner.temp }}/ea06-evidence/publication/hosted-recovery-*.jsonl
+            ${{ runner.temp }}/ea06-materialization/*
+            ${{ runner.temp }}/ea06-publication-result.json
+          compression-level: 6
+          retention-days: 30
+          if-no-files-found: warn
