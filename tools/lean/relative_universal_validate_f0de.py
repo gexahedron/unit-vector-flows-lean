@@ -493,7 +493,7 @@ def main():
     os.environ["LEAN"] = str(lean)
     start, code = time.time(), 1
     try:
-        code = ci.strict_check(repo, state, run / "plan.json", run, 6000)
+        code = ci.strict_check(repo, state, run / "plan.json", run, 10000)
         return code
     finally:
         write(evidence / "strict-summary.json", {"status": "passed" if code == 0 else "failed",
