@@ -1,0 +1,40 @@
+name: Verify compact escape evidence 23c584
+on:
+  push:
+    branches: [codex/23c584-compact-escape-evidence]
+    paths:
+      - '.github/workflows/compact-escape-evidence-23c584.yml'
+      - 'tools/lean/compact_escape_evidence_23c584.py'
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: compact-escape-evidence-23c584
+  cancel-in-progress: false
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: tools/lean/compact_escape_evidence_23c584.py
+      - name: Check receiver syntax
+        run: python3 -m py_compile tools/lean/compact_escape_evidence_23c584.py
+      - name: Verify fixed provider artifact and fresh owned-root evidence
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 tools/lean/compact_escape_evidence_23c584.py
+      - name: Preserve bounded readable evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: compact-escape-evidence-23c584
+          path: ${{ runner.temp }}/compact-escape-evidence
+          compression-level: 6
+          retention-days: 14
+          if-no-files-found: error
