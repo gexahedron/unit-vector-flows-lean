@@ -1,0 +1,45 @@
+name: Release redundant generic PR212 CI
+
+on:
+  push:
+    branches:
+      - codex/relative-universal-release-generic-7afb-f0de
+
+permissions: {}
+
+concurrency:
+  group: >-
+    ${{ github.repository == 'gexahedron/unit-vector-flows-lean'
+        && github.event_name == 'push'
+        && github.ref == 'refs/heads/codex/relative-universal-release-generic-7afb-f0de'
+        && github.event.created == true
+        && github.event.deleted == false
+        && github.run_attempt == '1'
+        && 'lean-ci-refs/pull/212/merge'
+        || format('relative-universal-release-inert-{0}-{1}',
+                  github.run_id, github.run_attempt) }}
+  cancel-in-progress: >-
+    ${{ github.repository == 'gexahedron/unit-vector-flows-lean'
+        && github.event_name == 'push'
+        && github.ref == 'refs/heads/codex/relative-universal-release-generic-7afb-f0de'
+        && github.event.created == true
+        && github.event.deleted == false
+        && github.run_attempt == '1' }}
+
+jobs:
+  completion:
+    if: >-
+      ${{ github.repository == 'gexahedron/unit-vector-flows-lean'
+          && github.event_name == 'push'
+          && github.ref == 'refs/heads/codex/relative-universal-release-generic-7afb-f0de'
+          && github.event.created == true
+          && github.event.deleted == false
+          && github.run_attempt == '1' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 1
+    steps:
+      - name: Record completion
+        run: |
+          printf '%s\n' \
+            'Workflow concurrency requested release of the redundant generic PR212 group.' \
+            'This job performs no compilation, publication, or checkpoint verification.'
