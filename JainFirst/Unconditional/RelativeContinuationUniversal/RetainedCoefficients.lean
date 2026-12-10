@@ -3,6 +3,9 @@ module
 public import JainFirst.Unconditional.RelativeContinuationUniversal.GeometricFredholm
 public import JainFirst.Pairwise.NativeRelativeContinuationSectionMovingCoefficients
 public import JainFirst.Pairwise.NativeRelativeContinuationSectionMovingReferenceSelected
+import all Mathlib.Basic.Real.Basic
+import all Mathlib.Basic.Complex.Basic
+import all JainFirst.Native.SpatialRelativeSection
 import all JainFirst.Floer.V4.PairExistence.SpatialStripNonlinearSection
 
 /-!
@@ -50,6 +53,7 @@ set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 set_option synthInstance.maxHeartbeats 240000
 set_option maxHeartbeats 6000000
+set_option pp.rawOnError true
 
 local instance : Fact ((1 : ℝ≥0∞) ≤ 4) := ⟨by norm_num⟩
 local notation "R²" => EuclideanSpace ℝ (Fin 2)
