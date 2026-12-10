@@ -123,7 +123,8 @@ theorem exists_framed_slice_zeros
       (fun R : Ici A.neck ↦ R.val) f D A.inverse region
       B.radius_pos A.bound_pos B.constant_nonneg hκ hC₀
       hregion A.right_inverse A.norm_le hquad hres
-  refine ⟨κ, hκ, 2 * A.bound * C₀, by positivity, r, hr, N,
+  refine ⟨κ, hκ, 2 * A.bound * C₀,
+    mul_nonneg (mul_nonneg (by norm_num) A.bound_pos.le) hC₀, r, hr, N,
     (le_max_left _ _).trans hN, x, fun R hR ↦ ?_⟩
   obtain ⟨hball, hmem, hreg, hslice, hzero, hbound, hinterior, huniq⟩ := hx R hR
   refine ⟨hball, hmem, hreg, (A.range_eq R).le hslice, hzero, hbound, hinterior, ?_⟩
