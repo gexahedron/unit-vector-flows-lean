@@ -1,0 +1,159 @@
+name: Continuation Preglue Raw Log 69a1
+
+on:
+  push:
+    branches: [codex/collect-preglue-log-69a1]
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Preserve the exact completed original job log
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import hashlib, json, os, re, resource, subprocess
+
+          REPO = "gexahedron/unit-vector-flows-lean"
+          RUN, ATTEMPT, JOB = 48477727364, 1, 148939093084
+          HEAD = "f648157faa45b153a6245b94e93ce0fc74fe71ff"
+          WORKFLOW = ".github/workflows/lean-ci.yml"
+          OUT = Path("raw-log-evidence")
+          OUT.mkdir(exist_ok=False)
+          receipts = []
+          result = {"status": "incomplete-raw-transport-no-proof-acceptance"}
+          sha = lambda b: hashlib.sha256(b).hexdigest()
+
+          def require(ok, message):
+              if not ok:
+                  raise ValueError(message)
+
+          def api(endpoint, name, limit, raw=False):
+              command = ["gh", "api"]
+              if raw:
+                  command.append("--allow-escape-sequences")
+              command.append(endpoint)
+              partial = OUT / (name + ".partial")
+              def cap():
+                  resource.setrlimit(resource.RLIMIT_FSIZE, (limit, limit))
+              with partial.open("xb") as stream:
+                  completed = subprocess.run(
+                      command, stdout=stream, stderr=subprocess.DEVNULL,
+                      timeout=180, preexec_fn=cap, check=False)
+              require(completed.returncode == 0, "GitHub API download did not complete: " + name)
+              require(partial.stat().st_size <= limit, "Download exceeds byte limit: " + name)
+              target = OUT / name
+              partial.rename(target)
+              data = target.read_bytes()
+              receipts.append({"argv": command, "path": name, "bytes": len(data), "sha256": sha(data)})
+              return data
+
+          try:
+              source = Path(".github/workflows/continuation-preglue-log-69a1.yml").read_bytes()
+              (OUT / "producer-workflow.yml").write_bytes(source)
+              producer = {name: os.environ.get(name) for name in [
+                  "GITHUB_REPOSITORY", "GITHUB_RUN_ID", "GITHUB_RUN_ATTEMPT",
+                  "GITHUB_SHA", "GITHUB_WORKFLOW_REF", "GITHUB_EVENT_NAME"]}
+              require(producer["GITHUB_REPOSITORY"] == REPO, "Unexpected exporter repository")
+              require(producer["GITHUB_EVENT_NAME"] == "push", "Unexpected exporter event")
+              (OUT / "producer.json").write_text(json.dumps(producer, indent=2) + "\n")
+
+              run = json.loads(api(
+                  f"repos/{REPO}/actions/runs/{RUN}/attempts/{ATTEMPT}",
+                  "original-run.json", 1024 * 1024))
+              require(run["id"] == RUN and run["run_attempt"] == ATTEMPT, "Wrong original run/attempt")
+              require(run["repository"]["full_name"] == REPO and
+                      run["head_repository"]["full_name"] == REPO, "Wrong original repository")
+              require(run["path"] == WORKFLOW and run["event"] == "pull_request", "Wrong original producer")
+              require(run["head_sha"] == HEAD, "Wrong original topic head")
+              require(run["status"] == "completed" and run["conclusion"] == "failure", "Original run is not the pinned completed failure")
+
+              jobs = json.loads(api(
+                  f"repos/{REPO}/actions/runs/{RUN}/attempts/{ATTEMPT}/jobs?per_page=100",
+                  "original-jobs.json", 1024 * 1024))
+              selected = [job for job in jobs["jobs"] if job["id"] == JOB]
+              require(len(selected) == 1, "Pinned original job is absent or duplicated")
+              job = selected[0]
+              require(job["run_id"] == RUN and job["run_attempt"] == ATTEMPT, "Wrong original job run/attempt")
+              require(job["status"] == "completed" and job["conclusion"] == "failure", "Original job is not completed failure")
+
+              api(f"repos/{REPO}/actions/runs/{RUN}/artifacts?per_page=100",
+                  "original-artifacts.json", 1024 * 1024)
+              raw = api(f"repos/{REPO}/actions/jobs/{JOB}/logs",
+                        "original-job.log", 64 * 1024 * 1024, raw=True)
+              original = {"run_id": RUN, "attempt": ATTEMPT, "job_id": JOB,
+                          "head_sha": HEAD, "workflow": WORKFLOW,
+                          "raw_log_bytes": len(raw), "raw_log_sha256": sha(raw)}
+              (OUT / "original-log-identity.json").write_text(json.dumps(original, indent=2) + "\n")
+              print(json.dumps(original, indent=2), flush=True)
+
+              # Hash and retain original bytes BEFORE decoding or selecting excerpts.
+              lines = raw.decode("utf-8-sig").splitlines()
+              selected_lines = set()
+              for index, line in enumerate(lines):
+                  owned_diagnostic = re.search(
+                      r"(?:error|warning): JainFirst/Unconditional/ContinuationPreglueCloseness/", line)
+                  if owned_diagnostic:
+                      selected_lines.update(range(max(0, index - 1), min(len(lines), index + 36)))
+                  elif any(marker in line for marker in [
+                      "Some required targets logged failures:", "Cache hit for restore-key:",
+                      "Cache not found for input keys:", "Cache restored from key:",
+                      "Cache saved with key:", '"source_commit":',
+                      "Built JainFirst.Unconditional.ContinuationPreglueCloseness."]):
+                      selected_lines.update(range(index, min(len(lines), index + 4)))
+              excerpts = []
+              total = 0
+              truncated = False
+              for index in sorted(selected_lines):
+                  item = f"{index + 1}: {lines[index][:4096]}"
+                  size = len((item + "\n").encode("utf-8"))
+                  if total + size > 65536:
+                      truncated = True
+                      break
+                  excerpts.append(item)
+                  total += size
+              diagnostic = {"acceptance": "diagnostic excerpts only; inspect complete original log",
+                            "raw_log_sha256": original["raw_log_sha256"],
+                            "excerpts_truncated": truncated,
+                            "excerpts": excerpts}
+              (OUT / "diagnostic-excerpts.json").write_text(json.dumps(diagnostic, indent=2) + "\n")
+              print(json.dumps(diagnostic, indent=2), flush=True)
+              result = {"status": "complete-raw-transport-no-proof-acceptance",
+                        "original": original, "receipts": receipts}
+          except BaseException as error:
+              result = {"status": "failed-raw-transport-no-proof-acceptance",
+                        "error": type(error).__name__ + ": " + str(error)[:512],
+                        "receipts": receipts}
+              raise
+          finally:
+              (OUT / "transport.json").write_text(json.dumps(result, indent=2) + "\n")
+              inventory = {}
+              for path in sorted(OUT.iterdir()):
+                  require(path.is_file() and not path.is_symlink(), "Unexpected output file")
+                  data = path.read_bytes()
+                  inventory[path.name] = {"bytes": len(data), "sha256": sha(data)}
+              (OUT / "manifest.json").write_text(json.dumps({
+                  "schema": "continuation-preglue-raw-log-69a1/v1",
+                  "acceptance": "raw transport only; no Lean, checkpoint, or proof acceptance",
+                  "files": inventory}, indent=2) + "\n")
+          PY
+      - name: Upload bounded original log and metadata
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: continuation-preglue-raw-log-48477727364-1
+          path: raw-log-evidence/
+          if-no-files-found: error
+          retention-days: 14
+          compression-level: 6
