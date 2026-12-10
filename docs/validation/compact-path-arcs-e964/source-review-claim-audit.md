@@ -18,7 +18,7 @@ exhaustive-audit evidence is separate from this source review.
 | --- | --- |
 | `JainFirst/Topology/CompactPathArcsBasic.lean` | `d6abd08cc350bcde05ca40e6005d976c1989b0ecb05baf29448c0eaba46b9741` |
 | `JainFirst/Topology/CompactPathArcsLocal.lean` | `e37d9b394622892614387c57e1784740a1c73fcd6f29cd1760c0d1ac1e2b6499` |
-| `JainFirst/Topology/CompactPathArcs.lean` | `777458f1e9a0181dcbb6cded430a647684e4a512b9e0d0fad9ed47a21b53025c` |
+| `JainFirst/Topology/CompactPathArcs.lean` | `b47c33373cf6606ceb96e3c2c1e4b65b71bbbaf56f96dc4e659b166eee191263` |
 
 The Local source was first published at commit
 `bb6dcd851730ca2b06c785d31cc255926331fed5`, blob
@@ -100,8 +100,8 @@ original supplied image. No stronger property of that reparametrization is
 used.
 
 The native locally-real adapter was independently reviewed at commit
-`2cd25875a68bc89562abe2208da03e2ef00d0780`, Main Git blob
-`22e7ddb9a7dcfce130d97d9893f5cc618d38746e`. For each original image point `z`,
+`bb79491bdddcd9e2fd992f7cfdfa9b0571b89500`, Main Git blob
+`0956ab1f88b6e56b230985b6cd94ecb2b3c10240`. For each original image point `z`,
 the given open neighbourhood `W` contains `z`, hence its subtype is nonempty.
 The proof constructs an open partial homeomorphism `eW : W → X` from the open
 subtype inclusion and an open partial homeomorphism `eφ : W → ℝ` from the given
@@ -110,8 +110,10 @@ The first source condition follows from `z ∈ W`; the second follows because
 `eφ` has the whole subtype as its source. Consequently `Nonempty W` is proved
 locally from the given witness and is not a new input premise. The additional
 `OpenPartialHomeomorph.Composition` import supplies this construction; the three
-previous Main theorem statements and proofs are unchanged. Compiler acceptance
-of the new adapter remains a separate gate.
+previous Main theorem statements and proofs are unchanged. The final proof step uses the explicit
+`Topology.IsOpenEmbedding.toOpenPartialHomeomorph_source` lemma, followed by
+`Set.preimage_univ` and `Set.mem_univ`, to discharge that source condition.
+Compiler acceptance of the new adapter remains a separate gate.
 
 No second countability, global coordinate, smoothness, manifold classification,
 properness, or eventual injectivity of an old curve is assumed. The proof does
