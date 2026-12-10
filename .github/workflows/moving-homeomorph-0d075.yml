@@ -1,0 +1,111 @@
+name: One Homeomorph research diagnostic 0d075
+
+on:
+  push:
+    branches: [codex/moving-homeomorph-validation-0d075]
+    paths:
+      - .github/workflows/moving-homeomorph-0d075.yml
+      - tools/lean/moving-homeomorph-0d075/**
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: moving-homeomorph-diagnostic-0d075
+  cancel-in-progress: false
+
+jobs:
+  diagnostic:
+    if: github.repository == 'gexahedron/unit-vector-flows-lean' && github.ref == 'refs/heads/codex/moving-homeomorph-validation-0d075'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    env:
+      MATHLIB_NO_CACHE_ON_UPDATE: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: validator
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout: |
+            tools/lean/moving-homeomorph-0d075
+      - name: Check exact helper Python syntax
+        run: python3 -m compileall -q validator/tools/lean/moving-homeomorph-0d075
+      - uses: actions/checkout@v4
+        with:
+          ref: 696d111d8d872a9f7840d74b9c3d9a9328a39c32
+          path: proof
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /lean-toolchain
+            /lakefile.toml
+            /lake-manifest.json
+            /AGENTS.md
+            /tools/lean/ci.py
+            /tools/lean/lean_gate.py
+            /JainFirst/Analysis/FredholmValueEstimate.lean
+            /JainFirst/Pairwise/NativeSelectedContinuationZeroChartsRelativeTopology.lean
+            /JainFirst/Pairwise/NativeRelativeContinuationSectionMovingHomeomorph.lean
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install the exact original Lean distribution
+        shell: bash
+        run: |
+          mkdir "$RUNNER_TEMP/jain-homeomorph-runtime"
+          curl --proto '=https' --tlsv1.2 --fail --silent --show-error --location \
+            --retry 3 --retry-max-time 120 \
+            https://github.com/leanprover/lean4/releases/download/v4.36.0/lean-4.36.0-linux.tar.zst \
+            --output "$RUNNER_TEMP/jain-homeomorph-runtime/lean.tar.zst"
+          python3 - <<'PY'
+          import hashlib, os
+          from pathlib import Path
+          path = Path(os.environ["RUNNER_TEMP"]) / "jain-homeomorph-runtime/lean.tar.zst"
+          if path.stat().st_size != 607649028:
+              raise SystemExit("Original Lean archive size differs")
+          h = hashlib.sha256()
+          with path.open("rb") as source:
+              for data in iter(lambda: source.read(1024*1024), b""):
+                  h.update(data)
+          if h.hexdigest() != "2b7ab1ed8b92d2e6abfaf41344823b510064dbc9c0260cac73eb496ab2dea6eb":
+              raise SystemExit("Original Lean archive digest differs")
+          PY
+          tar --zstd -xf "$RUNNER_TEMP/jain-homeomorph-runtime/lean.tar.zst" \
+            -C "$RUNNER_TEMP/jain-homeomorph-runtime"
+          echo "$RUNNER_TEMP/jain-homeomorph-runtime/lean-4.36.0-linux/bin" >> "$GITHUB_PATH"
+      - name: Restore exact locked package sources
+        working-directory: proof
+        run: |
+          lake --keep-toolchain env true
+          git diff --exit-code -- lean-toolchain lakefile.toml lake-manifest.json
+      - name: Admit exact inherited families and invoke one unchanged strict diagnostic
+        working-directory: proof
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -o pipefail
+          mkdir -p .lean-ci/homeomorph-0d075/evidence
+          lake env python3 ../validator/tools/lean/moving-homeomorph-0d075/validate.py \
+            --repo "$PWD" 2>&1 | tee .lean-ci/homeomorph-0d075/evidence/execution.log
+      - name: Preserve exact admission and diagnostic evidence
+        if: always()
+        working-directory: proof
+        run: |
+          if [[ -d .lean-ci/homeomorph-0d075/evidence ]]; then
+            tar -C .lean-ci/homeomorph-0d075 -czf .lean-ci/homeomorph-0d075/evidence.tar.gz evidence
+            sha256sum .lean-ci/homeomorph-0d075/evidence.tar.gz > .lean-ci/homeomorph-0d075/evidence.sha256
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: moving-homeomorph-diagnostic-0d075-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            proof/.lean-ci/homeomorph-0d075/evidence.tar.gz
+            proof/.lean-ci/homeomorph-0d075/evidence.sha256
+          compression-level: 0
+          retention-days: 14
+          if-no-files-found: warn
