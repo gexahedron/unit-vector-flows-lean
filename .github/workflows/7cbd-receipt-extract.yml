@@ -1,0 +1,34 @@
+name: Read original PR282 compiler receipt
+
+on:
+  push:
+    branches:
+      - codex/7cbd-receipt-extract
+    paths:
+      - .github/workflows/7cbd-receipt-extract.yml
+      - blueprint/evidence/proof-reduction-7cbd/receipt-extraction/**
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  extract-original-receipt:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check out this read-only extraction program
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify the original archive and extract small receipts
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 blueprint/evidence/proof-reduction-7cbd/receipt-extraction/extract_original_receipt.py
+      - name: Upload the original receipt files
+        uses: actions/upload-artifact@v4
+        with:
+          name: original-pr282-fresh-receipt-48640393013-1
+          path: receipt
+          if-no-files-found: error
+          retention-days: 30
