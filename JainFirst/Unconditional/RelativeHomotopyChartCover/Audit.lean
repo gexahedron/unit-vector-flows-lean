@@ -18,16 +18,18 @@ public import JainFirst.Unconditional.RelativeHomotopyChartCover.AllProblems
 import all JainFirst.Unconditional.RelativeHomotopyChartCover.Selected
 import all JainFirst.Unconditional.RelativeHomotopyChartCover.Carriers
 import all JainFirst.Unconditional.RelativeHomotopyChartCover.AllProblems
+public import JainFirst.Unconditional.RelativeHomotopyChartCover.Aggregate
+import all JainFirst.Unconditional.RelativeHomotopyChartCover.Aggregate
 import Lean
 
 /-!
 # Exhaustive audit of the original relative homotopy chart cover
 
-Every originating declaration in the nine implementation modules, including
+Every originating declaration in the ten implementation modules, including
 private and generated declarations, is enumerated by its actual compiled
 module index and checked recursively for the three standard axioms.
 The frozen required-public inventory checks the actual origin, export
-visibility and declaration kind of all 60 explicit public heads.
+visibility and declaration kind of all 62 explicit public heads and both structure constructors.
 
 Every required head emits its complete closed elaborated type as a
 lossless Expr DAG. Every required definition additionally emits its full
@@ -273,12 +275,15 @@ run_cmd do
     `JainFirst.Unconditional.RelativeHomotopyChartCover.Native,
     `JainFirst.Unconditional.RelativeHomotopyChartCover.Selected,
     `JainFirst.Unconditional.RelativeHomotopyChartCover.Carriers,
-    `JainFirst.Unconditional.RelativeHomotopyChartCover.AllProblems]
+    `JainFirst.Unconditional.RelativeHomotopyChartCover.AllProblems,
+    `JainFirst.Unconditional.RelativeHomotopyChartCover.Aggregate]
   let required : Array (Name × Name × String) := #[
     (`JainFirst.Unconditional.RelativeHomotopyChartCover.PositiveNativeCarrier,
       `JainFirst.Unconditional.RelativeHomotopyChartCover.Charts, "definition"),
     (`JainFirst.Unconditional.RelativeHomotopyChartCover.JointZeroChart,
       `JainFirst.Unconditional.RelativeHomotopyChartCover.Charts, "inductive"),
+    (`JainFirst.Unconditional.RelativeHomotopyChartCover.JointZeroChart.mk,
+      `JainFirst.Unconditional.RelativeHomotopyChartCover.Charts, "constructor"),
     (`JainFirst.Unconditional.RelativeHomotopyChartCover.JointZeroChart.positiveSourceDomain,
       `JainFirst.Unconditional.RelativeHomotopyChartCover.Charts, "definition"),
     (`JainFirst.Unconditional.RelativeHomotopyChartCover.JointZeroChart.positiveNativeDomain,
@@ -319,6 +324,8 @@ run_cmd do
       `JainFirst.Unconditional.RelativeHomotopyChartCover.Reassociate, "definition"),
     (`JainFirst.Unconditional.RelativeHomotopyChartCover.OriginalZeroChart,
       `JainFirst.Unconditional.RelativeHomotopyChartCover.Reassociate, "inductive"),
+    (`JainFirst.Unconditional.RelativeHomotopyChartCover.OriginalZeroChart.mk,
+      `JainFirst.Unconditional.RelativeHomotopyChartCover.Reassociate, "constructor"),
     (`JainFirst.Unconditional.RelativeHomotopyChartCover.OriginalZeroChart.toJointZeroChart,
       `JainFirst.Unconditional.RelativeHomotopyChartCover.Reassociate, "definition"),
     (`JainFirst.Unconditional.RelativeHomotopyChartCover.OriginalZeroChart.toJointZeroChart_section,
@@ -394,9 +401,13 @@ run_cmd do
     (`JainFirst.Unconditional.RelativeHomotopyChartCover.movingRoundTrip_fullPairs_finite,
       `JainFirst.Unconditional.RelativeHomotopyChartCover.Carriers, "theorem"),
     (`JainFirst.Unconditional.RelativeHomotopyChartCover.countableNativeJointZeroCover_allProblems,
-      `JainFirst.Unconditional.RelativeHomotopyChartCover.AllProblems, "theorem")]
-  unless owners.size == 9 && required.size == 60 do
-    throwError "Relative homotopy chart cover must audit nine origins and 60 complete public heads"
+      `JainFirst.Unconditional.RelativeHomotopyChartCover.AllProblems, "theorem"),
+    (`JainFirst.Unconditional.RelativeHomotopyChartCover.ordinary_allStages_countableNativeJointZeroCover,
+      `JainFirst.Unconditional.RelativeHomotopyChartCover.Aggregate, "theorem"),
+    (`JainFirst.Unconditional.RelativeHomotopyChartCover.retainedMoving_allStages_countableNativeJointZeroCover,
+      `JainFirst.Unconditional.RelativeHomotopyChartCover.Aggregate, "theorem")]
+  unless owners.size == 10 && required.size == 64 do
+    throwError "Relative homotopy chart cover must audit ten origins and 64 complete public heads"
   let kindOf : ConstantInfo → String := fun info ↦ match info with
     | .axiomInfo _ => "axiom"
     | .defnInfo _ => "definition"
@@ -414,11 +425,11 @@ run_cmd do
     unless fullEnv.header.moduleNames.contains owner do
       throwError m!"Missing relative homotopy chart-cover implementation owner: {owner}"
     unless env.imports.any (fun imp ↦ imp.module == owner && imp.isExported) do
-      throwError m!"Disc physical-equation owner must be a direct public import: {owner}"
+      throwError m!"Relative homotopy chart-cover owner must be a direct public import: {owner}"
     unless env.imports.any (fun imp ↦ imp.module == owner && imp.importAll) do
-      throwError m!"Disc physical-equation owner must be a direct import-all: {owner}"
+      throwError m!"Relative homotopy chart-cover owner must be a direct import-all: {owner}"
     unless required.any (fun row ↦ row.2.1 == owner) do
-      throwError m!"Disc physical-equation owner lacks required public heads: {owner}"
+      throwError m!"Relative homotopy chart-cover owner lacks required public heads: {owner}"
   for imp in env.imports do
     if imp.module.toString.startsWith "JainFirst.Unconditional.RelativeHomotopyChartCover." then
       unless owners.contains imp.module do
@@ -491,11 +502,11 @@ run_cmd do
       | some idx =>
         if fullEnv.header.moduleNames[idx.toNat]! == owner then acc.push name else acc).qsort Name.quickLt
     if names.isEmpty then
-      throwError m!"Disc physical-equation actual-origin inventory is empty: {owner}"
+      throwError m!"Relative homotopy chart-cover actual-origin inventory is empty: {owner}"
     let mut moduleAxioms : Array Name := #[]
     for name in names do
       if allNames.contains name then
-        throwError m!"Disc physical-equation actual-origin declaration counted twice: {name}"
+        throwError m!"Relative homotopy chart-cover actual-origin declaration counted twice: {name}"
       allNames := allNames.push name
       let axioms ← collectAxioms name
       for axiomName in axioms do
@@ -526,6 +537,7 @@ run_cmd do
       ("required_theorems", toJson ((moduleRequired.filter (fun row ↦ row.2.2 == "theorem")).size)),
       ("required_definitions", toJson ((moduleRequired.filter (fun row ↦ row.2.2 == "definition")).size)),
       ("required_inductives", toJson ((moduleRequired.filter (fun row ↦ row.2.2 == "inductive")).size)),
+      ("required_constructors", toJson ((moduleRequired.filter (fun row ↦ row.2.2 == "constructor")).size)),
       ("distinct_axioms", toJson ((moduleAxioms.qsort Name.quickLt).map Name.toString))]
     logInfo m!"RELATIVE_HOMOTOPY_CHART_COVER_ORIGIN {summary.compress}"
   let summary := Json.mkObj [
@@ -537,6 +549,7 @@ run_cmd do
     ("required_theorems", toJson ((required.filter (fun row ↦ row.2.2 == "theorem")).size)),
     ("required_definitions", toJson ((required.filter (fun row ↦ row.2.2 == "definition")).size)),
     ("required_inductives", toJson ((required.filter (fun row ↦ row.2.2 == "inductive")).size)),
+    ("required_constructors", toJson ((required.filter (fun row ↦ row.2.2 == "constructor")).size)),
     ("allowed_axioms", toJson (allowed.map Name.toString)),
     ("distinct_axioms", toJson ((observedAxioms.qsort Name.quickLt).map Name.toString))]
   logInfo m!"RELATIVE_HOMOTOPY_CHART_COVER_TOTAL {summary.compress}"

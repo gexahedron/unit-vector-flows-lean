@@ -77,7 +77,7 @@ theorem countableNativeJointZeroCover_allProblems
       ∀ k p
         (u : ContinuationStrip (family k p) (lower k p) (upper k p)
           (input k) (output k))
-        (hp : 0 < p.1), ∃ j,
+        (_hp : 0 < p.1), ∃ j,
         (⟨k, j⟩ : Sigma ChartIndex) ∈ J ∧
         ∃ q : (charts k j).toJointZeroChart.PositiveSourceZero,
           ((charts k j).toJointZeroChart.positiveHomeomorph q).val.val =
@@ -86,7 +86,7 @@ theorem countableNativeJointZeroCover_allProblems
           (q.val.1.1, (q.val.1.2, q.val.2)) ∈ originalDomains k j ∧
           originalSections k j (q.val.1.1, (q.val.1.2, q.val.2)) = 0 ∧
           originalReadouts k j (q.val.1.1, (q.val.1.2, q.val.2)) = u.map := by
-  letI : ∀ k, SecondCountableTopology
+  let : ∀ k, SecondCountableTopology
       (PositiveNativeCarrier
         (nativeTime (family k) (lower k) (upper k) (input k) (output k))) :=
     fun k ↦ positiveNativeCarrier_secondCountable

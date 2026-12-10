@@ -55,7 +55,7 @@ theorem exists_countable_requiredProblem_zero_cover
   choose J hJ hCovered using
     (fun k ↦ exists_countable_positiveChart_zero_cover
       (time k) (parameter k) (physicalMap k) (State k) (Target k) (charts k) (hLocal k))
-  letI : ∀ k, Countable (J k) := fun k ↦ (hJ k).to_subtype
+  let : ∀ k, Countable (J k) := fun k ↦ (hJ k).to_subtype
   let selected : (Σ k, J k) → Sigma ChartIndex :=
     fun q ↦ ⟨q.1, q.2.val⟩
   refine ⟨range selected, countable_range selected, ?_⟩
