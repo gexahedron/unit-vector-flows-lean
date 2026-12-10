@@ -1,0 +1,162 @@
+--- 97b709697ba589a5f215a4b8300eec3973746168/.github/workflows/residual-reader-reviewed-cache-6e96.yml
++++ proposed/.github/workflows/ordinary-comparison-reviewed-cache-6e96.yml
+@@ -1,22 +1,22 @@
+-name: Ordinary splice repair validation from authenticated portable progress 6e96
++name: Ordinary comparison validation from authenticated portable progress 6e96
+ 
+ # Prepared from the completed ordinary producer, whose build failed.
+ # Activation remains a separate reviewed step.
+ # The workflow commit is the orchestration producer. Checkout/plan and fresh
+-# proof evidence identify the immutable 0e2d5a7 source explicitly.
++# proof evidence identify the immutable 57b8b77 source explicitly.
+ # The exact ordinary portable producer is authenticated before unchanged restore.
+ # Terminal conclusions and archive measurements are pinned to the original completed records.
+ # Pinned proof controllers and fresh gates are unchanged; progress grants no acceptance.
+ on:
+   push:
+-    branches: ['validation/continuation-ordinary-recovery6-6e96']
++    branches: ['validation/continuation-ordinary-comparison-6e96']
+ 
+ permissions:
+   contents: read
+   actions: read
+ 
+ concurrency:
+-  group: residual-reader-reviewed-cache-6e96-${{ github.ref }}
++  group: ordinary-comparison-reviewed-cache-6e96-${{ github.ref }}
+   cancel-in-progress: false
+ 
+ jobs:
+@@ -24,20 +24,20 @@
+     runs-on: ubuntu-24.04
+     timeout-minutes: 330
+     env:
+-      BASE_SHA: '9b8af9a39eb3d20359573ffb1cba3d1c86d5a17d'
++      BASE_SHA: '0e2d5a7acaa1681f7e9e7fce921d92664c780691'
+       INPUT_MODULES: ''
+-      INPUT_CONTRIBUTION: 'ci/lean/contributions/continuation-ordinary-splice-20261210-6e96.json'
++      INPUT_CONTRIBUTION: 'ci/lean/contributions/continuation-ordinary-comparison-20261210-6e96.json'
+     steps:
+       - uses: actions/checkout@v4
+         with:
+-          ref: '0e2d5a7acaa1681f7e9e7fce921d92664c780691'
++          ref: '57b8b77c4ef45a41c9b9940d1ea61232f92e506a'
+           fetch-depth: 2
+           persist-credentials: false
+       - name: Verify the immutable proof checkout
+         shell: bash
+         run: |
+-          test "$(git rev-parse HEAD)" = '0e2d5a7acaa1681f7e9e7fce921d92664c780691'
+-          test "$(git rev-parse HEAD^)" = '9b8af9a39eb3d20359573ffb1cba3d1c86d5a17d'
++          test "$(git rev-parse HEAD)" = '57b8b77c4ef45a41c9b9940d1ea61232f92e506a'
++          test "$(git rev-parse HEAD^)" = '0e2d5a7acaa1681f7e9e7fce921d92664c780691'
+           git diff --exit-code
+       - uses: actions/setup-python@v5
+         with:
+@@ -274,10 +274,10 @@
+           producers = [json.loads(p.read_text())["source_commit"] for p in Path(".lean-ci/runs").glob("*/plan.json")]
+           assert producers and set(producers) == {"c33d48e5720591834eed25506f338d9d2223f68b"}
+           plan = json.loads(Path(".lean-ci/plan.json").read_text())
+-          assert plan["source_commit"] == "0e2d5a7acaa1681f7e9e7fce921d92664c780691"
+-          assert plan["roots"] == ["JainFirst.Analysis.RegionalFiberDifferenceFirstJet","JainFirst.Analysis.SpatialCoefficientFirstJetFiberBound","JainFirst.Pairwise.NativeContinuationPreglueOrdinarySpliceAudit","JainFirst.Pairwise.NativeContinuationPreglueOrdinarySpliceCoefficients","JainFirst.Pairwise.NativeContinuationPreglueOrdinarySpliceRecovery","JainFirst.Unconditional.ContinuationPreglueResidual.AmbientFirstJet","JainFirst.Unconditional.ContinuationPreglueResidual.AmbientOrdinaryDifference"]
+-          assert plan["audits"] == ["JainFirst.Pairwise.NativeContinuationPreglueOrdinarySpliceAudit"]
+-          print("Restored exact portable producer and seven-root consumer plan verified.")
++          assert plan["source_commit"] == "57b8b77c4ef45a41c9b9940d1ea61232f92e506a"
++          assert plan["roots"] == ["JainFirst.Pairwise.NativeContinuationPreglueOrdinaryHalfStripTrace","JainFirst.Pairwise.NativeContinuationPreglueOrdinaryRecoveryTrace","JainFirst.Unconditional.ContinuationBreakingSlicedInverse.ExactCentralCutoffs","JainFirst.Unconditional.ContinuationBreakingSlicedInverse.OrdinaryComparisonAudit","JainFirst.Unconditional.ContinuationPreglueResidual.AmbientOrdinaryGrowingOverlap","JainFirst.Unconditional.ContinuationPreglueResidual.AmbientOrdinaryHalfStrip"]
++          assert plan["audits"] == ["JainFirst.Unconditional.ContinuationBreakingSlicedInverse.OrdinaryComparisonAudit"]
++          print("Restored exact portable producer and six-root consumer plan verified.")
+           
+           receipt = json.loads(Path(".lean-ci/portable-input/archive-authentication.json").read_text())
+           assert receipt["source_commit"] == "c33d48e5720591834eed25506f338d9d2223f68b"
+@@ -302,7 +302,7 @@
+           if [[ "$FRESH" == true ]]; then args+=(--fresh); fi
+           python3 tools/lean/ci.py build --plan .lean-ci/plan.json \
+             --jobs 1 --memory-mib 10000 "${args[@]}"
+-      - name: Collect this hosted run's readable ordinary-splice evidence
++      - name: Collect this hosted run's readable ordinary-comparison evidence
+         id: readable-evidence
+         if: always() && steps.restored-checkpoint.outcome == 'success' && steps.progress-cache-admitted.outcome == 'success'
+         shell: bash
+@@ -310,18 +310,18 @@
+           python3 - <<'PYRECORDS'
+           import hashlib, json, os, subprocess
+           from pathlib import Path
+-          source = "0e2d5a7acaa1681f7e9e7fce921d92664c780691"
+-          audit = "JainFirst.Pairwise.NativeContinuationPreglueOrdinarySpliceAudit"
++          source = "57b8b77c4ef45a41c9b9940d1ea61232f92e506a"
++          audit = "JainFirst.Unconditional.ContinuationBreakingSlicedInverse.OrdinaryComparisonAudit"
+           expected = {
+-              "JainFirst.Analysis.RegionalFiberDifferenceFirstJet": "d88e91b404ed82958e8c72fd915095d4afc4273cff6d5661ff37fbfad89aca49",
+-              "JainFirst.Analysis.SpatialCoefficientFirstJetFiberBound": "1e0751ea78578ab1c8b206486b8a015432f3769fc0051fba6d7256151edf79bf",
+-              "JainFirst.Pairwise.NativeContinuationPreglueOrdinarySpliceAudit": "5e92bea3b5f2ea2ae6be40508074ecdfc3d0ad6a260ed335e75d5974ae7d17aa",
+-              "JainFirst.Pairwise.NativeContinuationPreglueOrdinarySpliceCoefficients": "3c0308b6d1331eacf770c864c52b0295e224657bf6d5a1499963e90e5698857d",
+-              "JainFirst.Pairwise.NativeContinuationPreglueOrdinarySpliceRecovery": "b831b36b0e2e2cf5f5f7a1fd91cf19b297efcd06666b08d3065cf1b1fa98e19a",
+-              "JainFirst.Unconditional.ContinuationPreglueResidual.AmbientFirstJet": "c9dba617d139058856c4098c5b18495859ee1018754d0db8eb569c3b84479cfb",
+-              "JainFirst.Unconditional.ContinuationPreglueResidual.AmbientOrdinaryDifference": "269a460507e79d3824b495f7c6957f32de9dea91f5a92dc0b6537cb13cbb826b"
++              "JainFirst.Pairwise.NativeContinuationPreglueOrdinaryHalfStripTrace": "da023d99f678bbf25b06844a4329382b354fb413ba44c44e9ad1b2d5f81897de",
++              "JainFirst.Pairwise.NativeContinuationPreglueOrdinaryRecoveryTrace": "f3b71113f84065fb34a268ff843c7fa80b3227939225de06792e1d20cc7405d8",
++              "JainFirst.Unconditional.ContinuationBreakingSlicedInverse.ExactCentralCutoffs": "4055ba21906d211a76436ddf7995ace957fb74a784f4972c0d08a4f90cf7e83c",
++              "JainFirst.Unconditional.ContinuationBreakingSlicedInverse.OrdinaryComparisonAudit": "2213cc5811f1267393bf17070fae7dcb03d2ebee20e18868436ccf20db6fe818",
++              "JainFirst.Unconditional.ContinuationPreglueResidual.AmbientOrdinaryGrowingOverlap": "eb6c2f025145de6ea5c1b3e4ab63949982f801f609008a5d9bab77631ef599eb",
++              "JainFirst.Unconditional.ContinuationPreglueResidual.AmbientOrdinaryHalfStrip": "4287ed88092a1357582a10db68f595236090ea77e75ca33465426307c17a5bec"
+           }
+-          manifest = "ci/lean/contributions/continuation-ordinary-splice-20261210-6e96.json"
++          manifest = "ci/lean/contributions/continuation-ordinary-comparison-20261210-6e96.json"
++          record_parser = "docs/validation/continuation-ordinary-comparison-6e96/source-promotion/verify_ordinary_comparison_audit_records.py"
+           assert subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip() == source
+           selected = []
+           for path in sorted(Path(".lean-ci/runs").glob("*/plan.json")):
+@@ -332,7 +332,7 @@
+               assert plan["source_sha256"] == expected and plan["whole_project"] is False
+               selected.append(path.parent)
+           assert len(selected) <= 1, "More than one new consumer run; review required"
+-          destination = Path(".lean-ci/ordinary-splice-readable")
++          destination = Path(".lean-ci/ordinary-comparison-readable")
+           destination.mkdir(exist_ok=False)
+           inventory = {}
+           def copy_text(path, relative):
+@@ -352,7 +352,9 @@
+               contents = copy_text(path, "source/" + path.as_posix())
+               assert hashlib.sha256(contents).hexdigest() == digest
+           contents = copy_text(Path(manifest), "source/" + manifest)
+-          assert hashlib.sha256(contents).hexdigest() == "99721f7b3eb538c9dc7ea92818f51f209cbad24ca58da9de8ee7850aa19e3662"
++          assert hashlib.sha256(contents).hexdigest() == "f863b8ddf6a42f6a000e9920470eb709983f27eb92a427c5f60cbcced96d18df"
++          contents = copy_text(Path(record_parser), "source/" + record_parser)
++          assert hashlib.sha256(contents).hexdigest() == "c5f9bec7134176c2d12344e39503a5b20be5fb9639f61d9f597fdce51b765e2e"
+           pins = {
+               "lean-toolchain": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a",
+               "lakefile.toml": "112ee4e83d9cdc8449ab3b20da586d1cb88d2836e49e399a5b8eb448a65ed19d",
+@@ -372,9 +374,9 @@
+                   relative = "run/" + name
+                   contents = copy_text(path, relative)
+                   if name in displayed:
+-                      print("ORDINARY_SPLICE_READABLE_FILE_BEGIN " + relative + " " + inventory[relative]["sha256"])
++                      print("ORDINARY_COMPARISON_READABLE_FILE_BEGIN " + relative + " " + inventory[relative]["sha256"])
+                       print(contents.decode("utf-8"), end="" if contents.endswith(b"\n") else "\n")
+-                      print("ORDINARY_SPLICE_READABLE_FILE_END " + relative)
++                      print("ORDINARY_COMPARISON_READABLE_FILE_END " + relative)
+           index = {
+               "kind": "derived file inventory; copied source files and compiler records remain unmodified",
+               "source_commit": source,
+@@ -388,16 +390,16 @@
+           }
+           text = json.dumps(index, indent=2, sort_keys=True) + "\n"
+           (destination / "index.json").write_text(text)
+-          print("ORDINARY_SPLICE_READABLE_INDEX_BEGIN")
++          print("ORDINARY_COMPARISON_READABLE_INDEX_BEGIN")
+           print(text, end="")
+-          print("ORDINARY_SPLICE_READABLE_INDEX_END")
++          print("ORDINARY_COMPARISON_READABLE_INDEX_END")
+           PYRECORDS
+-      - name: Upload this hosted run's readable ordinary-splice evidence
++      - name: Upload this hosted run's readable ordinary-comparison evidence
+         if: always() && steps.readable-evidence.outcome == 'success'
+         uses: actions/upload-artifact@v4
+         with:
+-          name: ordinary-splice-readable-${{ github.run_attempt }}
+-          path: .lean-ci/ordinary-splice-readable
++          name: ordinary-comparison-readable-${{ github.run_attempt }}
++          path: .lean-ci/ordinary-comparison-readable
+           include-hidden-files: true
+           compression-level: 6
+           retention-days: 14
