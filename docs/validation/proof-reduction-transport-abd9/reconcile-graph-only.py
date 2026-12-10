@@ -720,7 +720,7 @@ for name, link in [
                     "retains the current source evidence and final-proof dependencies.")
     value = value[:start] + leading + value[end:]
     Path(name).write_text(value)
-(HERE / "reconciled-prior-count-summaries.md").write_text("\n".join(prior_paragraphs) + "\n")
+(HERE / "reconciled-prior-count-summaries.md").write_text("\n".join(prior_paragraphs).rstrip("\n") + "\n")
 
 folder_readme = HERE / "README.md"
 folder_readme.write_text(
@@ -951,4 +951,3 @@ if summary_file:
                      f"Unfinished {unfinished_before} to {unfinished_after}. "
                      "Five prior overlaps receive no duplicate credit.\n\n")
         stream.write(RUN_URL + "\n")
-
