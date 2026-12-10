@@ -113,7 +113,12 @@ theorem exists_movingRelative_nativeContinuationSection
       (Ψ : StripW1p δ C.planes 4 × Parameter → TargetLp)
       (L : StripW1p δ C.planes 4 →L[ℝ] TargetLp)
       (Bparam : Parameter →L[ℝ] TargetLp),
-      ContDiffOn ℝ ∞ Ψ (C.tube.region ×ˢ (univ : Set Parameter)) ∧
+      @ContDiffOn ℝ _ (StripW1p δ C.planes 4 × Parameter) _
+        (by
+          letI : NormedSpace ℝ (StripW1p δ C.planes 4) :=
+            Submodule.normedSpace (𝕜 := ℝ) (R := ℝ) (StripW1p δ C.planes 4)
+          exact Prod.normedSpace) TargetLp _ _ (∞ : ℕ∞ω)
+        Ψ (C.tube.region ×ˢ (univ : Set Parameter)) ∧
       Ψ (0, p₀) = 0 ∧
       HasFDerivAt (fun b ↦ Ψ (b, p₀)) L 0 ∧
       HasFDerivAt Ψ (L.coprod Bparam) (0, p₀) ∧
