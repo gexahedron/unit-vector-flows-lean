@@ -97,7 +97,9 @@ theorem continuousAt_original_correction (hδ : 0 ≤ δ)
   have hParameter : Continuous
       (fun q : P × StripW1p δ (W a).planes 4 ↦ (j q.1, q.2)) :=
     (hj.comp continuous_fst).prodMk continuous_snd
-  exact hEquation.comp hParameter.continuousAt
+  exact ContinuousAt.comp
+    (f := fun q : P × StripW1p δ (W a).planes 4 ↦ (j q.1, q.2))
+    (x := (p₀, x₀)) hEquation hParameter.continuousAt
 
 /-- Restriction to the original open phase-continuity neighbourhood gives
 continuity of the carried corrections throughout that neighbourhood.  In

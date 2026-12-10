@@ -105,7 +105,7 @@ theorem exists_framed_slice_zeros
     FramedZeroConclusion T phase A := by
   let B := familyRemainderBound T hδ
   obtain ⟨κ, hκ, C₀, hC₀, N₀, _, hErr⟩ := hResidual.centreEstimate
-  let Src (R : Ici A.neck) := framedSource T ⟨R.val, A.start_le.trans R.property⟩
+  let Src (R : Ici A.neck) : Type := framedSource T ⟨R.val, A.start_le.trans R.property⟩
   let f (R : Ici A.neck) := (T.frames R.val (A.start_le.trans R.property)).sectionMap
   let D (R : Ici A.neck) := fderiv ℝ (f R) 0
   let region (R : Ici A.neck) := (T.frames R.val (A.start_le.trans R.property)).tube.region
