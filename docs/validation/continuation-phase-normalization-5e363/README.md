@@ -27,8 +27,11 @@ with their existing owners.
 
 ## Validation status
 
-Initial source checkpoint only. No new proof or blueprint acceptance is claimed.
-The original action remains Open. The exact original contract is saved beside
+The generic signed-neck core, local scalar root selection, and phase-return
+application have passed incremental Lean checks. They use the original sequence
+and need a normalized derivative only at its limiting map. The actual tubular
+derivative and native continuation application are in progress. Final fresh
+checks and acceptance remain pending; the original action remains Open. The exact original contract is saved beside
 this file. All implementation and audit roots must receive fresh strict checks,
 an exhaustive actual-origin/axiom/type audit, and independent original-contract
 and executable-evidence review before status publication.
