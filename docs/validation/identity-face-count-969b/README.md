@@ -164,6 +164,26 @@ maps explicit, install the canonical spatial-jet norm instances, and
 retain the exact compactified point in frame-range witnesses. They
 preserve the public mathematical statements and require a new full check.
 
+Run [48565324973](https://github.com/gexahedron/unit-vector-flows-lean/actions/runs/48565324973),
+attempt 1, helper `8ba256c444dd350d484f6e0fff62d96c9372d9df`, checked
+source `6a061f91a9e912e1b9abd7d40bbcfbdb407b21d3`. All 32 dependency
+warmups and the same nine owned incremental roots passed. `ExactConjugacy`
+had no remaining type or elaboration errors, but strict `--wfail` rejected
+unused-tactic, unused-private-instance and local-instance style warnings.
+Consequently `RetainedComparison` and `NativeCount` remained blocked,
+and the full fresh checks and Audit did not run. The complete compact
+diagnostic record is preserved in `retry5-feedback/`.
+
+The diagnostic artifact is `16415227102`, 9,876,522 bytes, SHA256
+`f70c848cb4246f0598a024c7e02e616c52be148ed081fcd346dffd076c6c97df`;
+its guard SHA256 is
+`0c109eb71ca81f9e439f17e579f1a61fdbd5792819bb72ec5f484077a04dea2d`.
+The following source removes the unreachable tactic, scopes out the two
+unused finite-dimensional instances of one private lemma, and uses the
+canonical local-instance binding syntax requested by the style linter.
+All four public conjugacy contracts and the strict warning policy remain
+unchanged. This remains a source repair, not full runtime acceptance.
+
 The upstream owner merged PR #205 at main commit
 `188fe6093c418124f56034e20da6e59f71b024e6`. All fourteen imported source
 blobs were rechecked against that main and match V14 exactly. Integration

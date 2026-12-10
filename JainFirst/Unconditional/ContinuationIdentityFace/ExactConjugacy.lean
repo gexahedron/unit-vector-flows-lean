@@ -58,7 +58,7 @@ private theorem exists_smooth_pointJet (z : Point) (v : E × E × E) :
   have hL : HasFDerivAt L L (z - z) := L.hasFDerivAt
   have hd : HasFDerivAt η L z := by
     convert! (hL.comp (f := fun w : Point ↦ w - z) z
-      ((hasFDerivAt_id z).sub_const z)).const_add v.1 using 1 <;> rfl
+      ((hasFDerivAt_id z).sub_const z)).const_add v.1 using 1
   refine ⟨η, hη, ?_⟩
   rw [pointJet, hd.fderiv]
   simp [η, L]
@@ -88,6 +88,7 @@ variable {E W H M B₀ B₁ H₀ H₁ N₀ N₁ : Type}
   (T : CobordismFixedBoundaryCompactTube i j₀ j₁ u.map F.matrix)
   (T' : CobordismFixedBoundaryCompactTube i j₀ j₁ u.map G.matrix)
 
+omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ W] in
 include hZero in
 private theorem selectionTube_ambientResidual_zero
     (Jt : ℝ × W → W →L[ℝ] W)
@@ -132,10 +133,10 @@ geometric bound, with no new asymptotic or regularity assumption. -/
 theorem sectionFrame_firstJetBound :
     ∃ K ≥ (0 : ℝ), ∀ z ∈ Floer.closedStrip,
       ‖fderivWithin ℝ (stripMap F.matrix) Floer.closedStrip z‖ ≤ K := by
-  letI : NormedAddCommGroup (CobordismFixedBoundarySpatialJets E W) := by
+  let : NormedAddCommGroup (CobordismFixedBoundarySpatialJets E W) := by
     unfold CobordismFixedBoundarySpatialJets
     infer_instance
-  letI : NormedSpace ℝ (CobordismFixedBoundarySpatialJets E W) := by
+  let : NormedSpace ℝ (CobordismFixedBoundarySpatialJets E W) := by
     unfold CobordismFixedBoundarySpatialJets
     infer_instance
   let χ := cobordismFixedBoundary_physicalFeatures i u.map F.matrix
