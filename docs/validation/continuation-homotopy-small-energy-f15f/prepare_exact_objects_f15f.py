@@ -21,8 +21,8 @@ PACKET = DOCS / "accepted-s2"
 REPOSITORY = "gexahedron/unit-vector-flows-lean"
 BRANCH = "codex/homotopy-small-energy-evidence-upload-20261210-f15f"
 EXPECTED = {
-    "integrate_metadata.py": "901a8bc2c3a1bd9ccb5da5b9bc36616068a10d3285b454e74e426a1cbe7e0f66",
-    "accepted-s2/acceptance.json": "54163b47387ef59c2f4ff55eeea5fe15e9c9a7f8842e8045413b43e248fb405e",
+    "integrate_metadata.py": "dc70fe14283d73f186a4cdf8b38f8bd21de979eaa07f175eafe88e1eb7c1b756",
+    "accepted-s2/acceptance.json": "e3fc7c8bab53a1735e7970b97149afcdf87d3774342a1ad686634f4fec9942ef",
     "accepted-s2/receive_relay_f15f.py": "2c72124c86ef9b3b0220331f8025bd2fb2cc560292b2194f7e21039b17f1c5ca",
     "accepted-s2/receive_hosted_evidence_f15f.py": "d0ba5a860f9d7d7edbad996e1e8284bf9f40bbb67b0e13cbd80ca9e0b1736bff",
     "accepted-s2/relay/qualified-workflow.yml": "08de063d5b5184a1bb8271b18c165eeed87653ff51e72fd4683f7e4d0606bac1",
@@ -83,11 +83,20 @@ def main():
                     "Existing accepted binary differs")
         else:
             shutil.copyfile(source, target)
-    # This is the unchanged, independently reviewed deterministic metadata helper.
-    # It checks all31 source/control bindings and30 reviews before changing only
+    # This is the independently reviewed deterministic metadata helper.
+    # It checks all31 source/control bindings and32 reviews before changing only
     # five local metadata files. Exact approved hashes are checked again below.
     subprocess.run([sys.executable, str(DOCS / "integrate_metadata.py"), "--apply"],
                    cwd=ROOT, check=True)
+    applied_review = PACKET / "metadata-review.json"
+    applied_fingerprint = {"bytes": 2805,
+        "sha256": "8c49a63ceb4753bae6de62a88e3124fb8b23cf1c87d6b27a2d8caef801eddf07",
+        "git_blob_sha1": "bd6dc3241cc48c1491ec99bb5940a76df5864c0e"}
+    require(applied_review.is_file() and not applied_review.is_symlink()
+            and fingerprint(applied_review.read_bytes()) == applied_fingerprint,
+            "Native metadata application receipt differs from independent reconstruction")
+    print("HOMOTOPY_F15F_APPLIED_METADATA_REVIEW " +
+          json.dumps(applied_fingerprint, sort_keys=True))
     output = ROOT / ".homotopy-approved-objects"
     output.mkdir(exist_ok=False)
     for name, expected in EVIDENCE.items():

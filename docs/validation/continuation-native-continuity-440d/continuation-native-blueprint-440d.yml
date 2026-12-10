@@ -1,0 +1,49 @@
+name: Continuation blueprint render 440d
+
+on:
+  push:
+    branches: [codex/continuation-native-blueprint-440d]
+    paths:
+      - 'blueprint/**'
+      - '!docs/validation/continuation-native-continuity-440d/**'
+      - '!blueprint/index.html'
+      - '!blueprint/dependency_graph.svg'
+      - '!blueprint/archived.html'
+      - '!blueprint/bundled.html'
+      - 'docs/validation/continuation-native-continuity-440d/render-blueprint.py'
+      - '.github/workflows/continuation-native-blueprint-440d.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: continuation-blueprint-render-440d-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  normal-blueprint-render:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Check the scoped renderer helper syntax
+        run: python3 -m py_compile docs/validation/continuation-native-continuity-440d/render-blueprint.py
+      - name: Run the unchanged normal builder and emit source-bound outputs
+        id: render
+        run: python3 docs/validation/continuation-native-continuity-440d/render-blueprint.py
+      - name: Preserve the complete render packet
+        if: always() && steps.render.outcome != 'skipped'
+        uses: actions/upload-artifact@v4
+        with:
+          name: continuation-blueprint-440d-${{ github.run_id }}-${{ github.run_attempt }}
+          path: .blueprint-render-440d/
+          include-hidden-files: true
+          compression-level: 6
+          retention-days: 30
+          if-no-files-found: error

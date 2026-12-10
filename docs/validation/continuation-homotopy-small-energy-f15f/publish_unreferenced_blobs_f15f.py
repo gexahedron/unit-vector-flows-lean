@@ -27,19 +27,19 @@ GENERATED = ("blueprint/index.html", "blueprint/dependency_graph.svg",
              "blueprint/archived.html", "blueprint/bundled.html")
 EVIDENCE = {
     "blueprint/milestones.json": [
-        1912933,
-        "64a57411d84498e5bf59c7adfac1b03ee309030c1481f1967db49d85d8670fa9",
-        "78b6d78b7d95732c28a3d914d70214a1c77ed097"
+        1916799,
+        "8c3f7744bc81bfda3f0116bc5e7eb37d968da3f3ab7d20145862e11a51f5496e",
+        "4741c43c1de24a2937b63425fa26155da4ceea24"
     ],
     "blueprint/atomic/catalogue.json": [
-        3210618,
-        "62e214882c1be05005d068764b59277e2a859d2f20fc7f6131266a7ee2b694ef",
-        "674e25f130bd21df7e25d27e799c2c84c633ffeb"
+        3214484,
+        "8382d7d5227cb96a4011a67d2a754503e30006cc8ed9d7265142682309332793",
+        "5da974b7ef93c279683a926b706a76441b6ffbc9"
     ],
     "blueprint/evidence/complete-source-audit.json": [
-        4323021,
-        "d9fae1480a4986bd2e530355ec88bdb05167dfeb61fb918eaedf65f3751e83d0",
-        "18a4a6a4328b10ba7ebc35f2a9bdb1a8b41b31b3"
+        4373469,
+        "6ed4c7608a710d6e493fc99d26188f82568c0db27d924c688f769ca0ba9cbef6",
+        "647bef29a25cec3b3750b1a7a8ab2d0d5cf496f0"
     ],
     "blueprint/math-references.json": [
         302948,
@@ -47,9 +47,9 @@ EVIDENCE = {
         "0d4030ef5e6aa4680097211776c87bfb5b427b4e"
     ],
     "blueprint/README.md": [
-        71421,
-        "5b7d519aafd44eef521e5078338550dd1011bb11cf6fdda60d947163a05fe1ba",
-        "1bf515c902064ac48135b0d8d75ff99529afa8f0"
+        73213,
+        "9f513e9d0f5599ef179ae7f297873775d55ec5550e8e10b90def1982c2bb536b",
+        "a9af787e2a1726d4e3492afedc06630518f40b04"
     ],
     "docs/validation/continuation-homotopy-small-energy-f15f/accepted-s2/packet.json.gz": [
         3082160,

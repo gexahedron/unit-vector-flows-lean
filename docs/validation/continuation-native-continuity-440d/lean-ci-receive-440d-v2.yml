@@ -1,0 +1,121 @@
+name: Native continuity evidence reception (440d V2)
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+    paths:
+      - '.github/workflows/continuation-native-evidence-receive-440d-v2.yml'
+      - 'docs/validation/continuation-native-continuity-440d/receive-hosted-checkpoint-v2.py'
+      - 'docs/validation/continuation-native-continuity-440d/hosted-log-transport-v2.py'
+      - 'docs/validation/continuation-native-continuity-440d/hosted-reception-v2/**'
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: native-continuity-reception-440d-v2-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  receive:
+    if: github.event.pull_request.head.ref == 'codex/continuation-native-evidence-receive-440d-v2' && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    outputs:
+      split: ${{ steps.prepare.outputs.split }}
+      remaining: ${{ steps.prepare.outputs.remaining }}
+    env:
+      EVIDENCE_DOCS: docs/validation/continuation-native-continuity-440d
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /docs/validation/continuation-native-continuity-440d/receive-hosted-checkpoint-v2.py
+            /docs/validation/continuation-native-continuity-440d/hosted-log-transport-v2.py
+            /docs/validation/continuation-native-continuity-440d/hosted-reception-v2/
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify the reviewed consumer sources and transport selftest
+        run: |
+          python3 - <<'PY'
+          import hashlib
+          import os
+          import subprocess
+          import sys
+          from pathlib import Path
+          assert sys.version_info >= (3, 11)
+          directory = Path(os.environ["EVIDENCE_DOCS"])
+          receiver = (directory / "receive-hosted-checkpoint-v2.py").read_bytes()
+          assert hashlib.sha256(receiver).hexdigest() == "963eac162777b8fa7af381b612fde3d1546cfce7edc5b3bbdd6b546059420162"
+          path = directory / "hosted-log-transport-v2.py"
+          source = path.read_bytes()
+          blob = hashlib.sha1(b"blob " + str(len(source)).encode() + b"\0" + source).hexdigest()
+          assert blob == "d7a86d40fabea51106eb5e2a2e258185df880391"
+          subprocess.run(["python3", str(path), "selftest"], check=True)
+          PY
+      - name: Read the immutable completed producer artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 "$EVIDENCE_DOCS/hosted-log-transport-v2.py" download \
+            --inputs "$EVIDENCE_DOCS/hosted-reception-v2" --zip producer-checkpoint.zip
+      - name: Verify the complete checkpoint and package owned evidence
+        id: prepare
+        run: |
+          python3 "$EVIDENCE_DOCS/hosted-log-transport-v2.py" prepare \
+            --inputs "$EVIDENCE_DOCS/hosted-reception-v2" --zip producer-checkpoint.zip \
+            --out owned-transport
+      - name: Emit the first complete bounded evidence part
+        run: python3 "$EVIDENCE_DOCS/hosted-log-transport-v2.py" emit --out owned-transport --part 0
+      - name: Hand off remaining owned-only transport parts when necessary
+        if: steps.prepare.outputs.split == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: native-owned-text-440d-v2-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            owned-transport/part-*.txt
+            owned-transport/transport.json
+            owned-transport/hosted-log-transport-v2.py
+          compression-level: 6
+          retention-days: 1
+          if-no-files-found: error
+
+  remaining:
+    needs: receive
+    if: needs.receive.outputs.split == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        index: ${{ fromJSON(needs.receive.outputs.remaining) }}
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: native-owned-text-440d-v2-${{ github.run_id }}-${{ github.run_attempt }}
+          path: owned-transport
+      - name: Emit the next complete bounded evidence part
+        env:
+          PART_INDEX: ${{ matrix.index }}
+        run: |
+          python3 - <<'PY'
+          import hashlib
+          import os
+          import subprocess
+          import sys
+          from pathlib import Path
+          assert sys.version_info >= (3, 11)
+          helper = Path("owned-transport/hosted-log-transport-v2.py")
+          source = helper.read_bytes()
+          blob = hashlib.sha1(b"blob " + str(len(source)).encode() + b"\0" + source).hexdigest()
+          assert blob == "d7a86d40fabea51106eb5e2a2e258185df880391"
+          index = int(os.environ["PART_INDEX"])
+          assert 1 <= index < 32
+          subprocess.run(["python3", str(helper), "emit", "--out", "owned-transport", "--part", str(index)], check=True)
+          PY

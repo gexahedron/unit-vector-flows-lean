@@ -235,7 +235,16 @@ def main():
         "Another target or derivative norm adds its fixed norm-equivalence factor. "
         "This conversion is not a separate compiled theorem.\n"
     )
-    after[FILES[4]] = before[FILES[4]] + appendix.encode()
+    readme = before[FILES[4]].decode()
+    headline = (f"The active blueprint has **{len(nodes)} actions and "
+                f"{sum(len(n['needs']) for n in nodes)} arrows: ")
+    old_counts = (f"{before_counts['proved']} Formalized, {before_counts['open']} Open "
+                  f"and {before_counts['conditional']} Conditional**.")
+    updated_counts = (f"{new_counts['proved']} Formalized, {new_counts['open']} Open "
+                      f"and {new_counts['conditional']} Conditional**.")
+    require(readme.count(headline + old_counts) == 1, "Current README count headline differs")
+    readme = readme.replace(headline + old_counts, headline + updated_counts, 1)
+    after[FILES[4]] = (readme + appendix).encode()
     review = {
         "schema": "continuation-homotopy-small-energy-metadata-review-f15f/v1",
         "status": "prepared", "action": ACTION, "proof_source_commit": SOURCE,

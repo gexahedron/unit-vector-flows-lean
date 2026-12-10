@@ -1,8 +1,8 @@
-# Retained homotopy small energy — checked source checkpoint
+# Retained homotopy small energy — accepted proof and publication
 
 Owned action: `continuation-homotopies--parameter-small-energy`; claim #231; draft PR #232.
 
-All 21 implementation modules and the exhaustive Audit have passed development compilation with warnings treated as errors. This source checkpoint preserves that result and the independently reviewed lossless type decoder. Source-qualified fresh checks of all 22 owned roots and independent final acceptance remain pending. The owned action stays Open and PR #232 stays draft; no blueprint status change is authored here.
+The original theorem has passed fresh checks of all 22 owned roots and independent native-receipt, complete compiled-type, recursive-axiom and original-contract review at proof source 0993efcbd2c0ee1918477c676b6c6db4fd7bb5b6. Mathematical acceptance is complete. Main's action remains Open and PR #232 remains draft while the accepted evidence and target-only blueprint update are published and the unchanged normal frozen builder is checked. Earlier sections below retain their historical checkpoint scope.
 
 ## Exact target
 
@@ -105,3 +105,17 @@ The actual development Audit receipt is `state-recovered/runs/179689465173318155
 The scanner is a separate structural and transcript check, not a second Lean type checker or a substitute for source-bound fresh compilation. Its complete-type format is explicitly versioned as `continuation-homotopy-small-energy-expr-dag-f15f/v1`. The full type is retained, not replaced by a fingerprint or a truncated display. Python integer reconstruction preserves arbitrary-precision naturals; the fixture includes `2^1024 + 17`.
 
 This checkpoint saves the unchanged 21 checked implementation files, the passing Audit, the reviewed scanner and current progress. It triggers the standard hosted workflow and provides the exact source commit for the next local all-22-root fresh run. The prior hosted run 48509462697 continues to use the old expanded-tree Audit; its independently observed implementation success does not establish acceptance of this replacement. The owned action remains Open and PR #232 remains draft until the complete fresh receipts and independent original-contract/evidence review are accepted.
+
+## Accepted proof and current publication base (10 December 2026)
+
+[Official Lean CI run 48515535073](https://github.com/gexahedron/unit-vector-flows-lean/actions/runs/48515535073), attempt 1, succeeded at the frozen proof source `0993efcbd2c0ee1918477c676b6c6db4fd7bb5b6` through tested merge `1bf4eeca28bdbc4d494b22d99e9da2f444fac40b`. The complete original receipts cover 22 fresh owned roots, 21 implementation origins, 135 required public heads, 433 actual-origin declarations and 234 private declarations. The recursive axiom inventory is exactly `propext`, `Classical.choice`, and `Quot.sound`. Independent reviewers decoded and checked all full closed types and the original all-neck theorem.
+
+The accepted evidence preserves all 61 original packet files and the full original job log. Source and log bytes were independently rehashed; all 15,002 inherited artifacts were recorded stable with no owned borrowed outputs. The actual compiled output-facet bytes remain in the original provider checkpoint; this review checks their recorded facet/import hashes and does not claim a separate local rehash of that 3.6GB artifact. See [acceptance](accepted-s2/acceptance.json), [native receipt review](accepted-s2/receipt-review.json), [independent receipt review](independent-receipt-review.md), and [fresh compiled-contract review](accepted-s2/final-contract-review.md).
+
+The original acceptance `54163b47...` is preserved at [acceptance-at-7b.json](accepted-s2/acceptance-at-7b.json). The successor changes only publication-base/current-workflow bindings and adds their provenance review; every proof/source/provider/validation field and the original 30 reviews are unchanged. The S2 producer workflow is archived separately from the current main workflow.
+
+Current [main f37fedbb](https://github.com/gexahedron/unit-vector-flows-lean/commit/f37fedbbbe9adba7ea94f8600dd733dfc5bef659) includes the peer energy-convergence Conditional action and its reviewed two-input route. Complete paired-tree and independent metadata/layout reviews show no changed existing Lean, toolchain, controller or paper source, and no overlap with our original action or its three proved prerequisites. Our planned update preserves all peer records, all 748 node positions and all 2,019 current arrows, and changes only the owned action from Open to Proved: 611 Proved, 127 Open and 10 Conditional. The README's single current-count headline is updated from the same derived counts; historical contribution text remains unchanged.
+
+Large connector blob requests stalled, so an isolated helper transfers exact reviewed bytes only to unreferenced Git blobs. Its runner makes no ref, tree, commit or PR mutations. The historical 7b metadata objects are not current-main replacements. Publication of the f37 metadata still requires byte-exact native helper reproduction, normal frozen-builder success and independent review of the generated outputs. No whole-conjecture completion is claimed.
+
+Subsequent main `95d1e5e249c084461e946c0e86252306ee8b9422` adds only the CompactPathArcs source/manifest/reviews. A complete paired-tree comparison confirms no existing file changed; using that newer tree preserves its additions while retaining the exact f37 metadata, workflow and layout bindings. See [additive-main qualification](accepted-s2/publication-additive-main-95d.json).
