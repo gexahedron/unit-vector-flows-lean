@@ -18,6 +18,10 @@ public import JainFirst.Unconditional.RelativeContinuationFredholm.MovingFeature
 import all JainFirst.Unconditional.RelativeContinuationFredholm.MovingFeatureEnds
 public import JainFirst.Unconditional.RelativeContinuationFredholm.MovingEndGeometry
 import all JainFirst.Unconditional.RelativeContinuationFredholm.MovingEndGeometry
+public import JainFirst.Unconditional.RelativeContinuationFredholm.JointFreeze
+import all JainFirst.Unconditional.RelativeContinuationFredholm.JointFreeze
+public import JainFirst.Unconditional.RelativeContinuationFredholm.MovingOneEnd
+import all JainFirst.Unconditional.RelativeContinuationFredholm.MovingOneEnd
 import Lean
 
 /-! Exhaustive actual-origin audit of the relative section's signed-end
@@ -71,9 +75,13 @@ run_cmd do
       (`JainFirst.Pairwise.NativeSelectedContinuationFredholm.relativeReference_fullFeatureJet, "theorem")]),
     (`JainFirst.Unconditional.RelativeContinuationFredholm.MovingEndGeometry, #[
       (`JainFirst.Pairwise.NativeSelectedContinuationFredholm.relativeReference_cap_mem_sourceTails, "theorem"),
-      (`JainFirst.Pairwise.NativeSelectedContinuationFredholm.relativeReference_frozenReadoutGeometry, "theorem")])]
-  unless scopes.size == 9 do
-    throwError "Moving section must audit exactly 9 implementation origins"
+      (`JainFirst.Pairwise.NativeSelectedContinuationFredholm.relativeReference_frozenReadoutGeometry, "theorem")]),
+    (`JainFirst.Unconditional.RelativeContinuationFredholm.JointFreeze, #[
+      (`JainFirst.Unconditional.RelativeContinuationFredholm.jointCoefficients_atReference_eq_selected, "theorem")]),
+    (`JainFirst.Unconditional.RelativeContinuationFredholm.MovingOneEnd, #[
+      (`JainFirst.Unconditional.RelativeContinuationFredholm.exactRelativeMovingOneEnd, "theorem")])]
+  unless scopes.size == 11 do
+    throwError "Moving section must audit exactly 11 implementation origins"
   let kindOf : ConstantInfo → String := fun info ↦
     match info with
     | .axiomInfo _ => "axiom"
@@ -154,8 +162,8 @@ run_cmd do
       ("private", toJson originPrivate),
       ("required_public", toJson required.size)]
     logInfo m!"RELATIVE_MOVING_SECTION_ORIGIN {originSummary.compress}"
-  unless checkedPublic.size == 17 do
-    throwError "Moving section must audit exactly 17 required public heads"
+  unless checkedPublic.size == 19 do
+    throwError "Moving section must audit exactly 19 required public heads"
   let summary := Json.mkObj [
     ("origins", toJson checkedOwners.size),
     ("declarations", toJson declarationCount),
