@@ -1,0 +1,606 @@
+{
+  "schema": "relative-identity-publication-plan-v2",
+  "status": "prepared_not_accepted",
+  "action": "continuation-analysis--identity-face-regularity",
+  "proofSourceCommit": "926aef7c6c9e6d21f839f3ea452992e6cf49e163",
+  "originalAction": {
+    "status": "open",
+    "legacyId": "continuation-homotopies",
+    "group": "Replacing one edge",
+    "paper": "s31",
+    "paperLabel": "§3.1",
+    "id": "continuation-analysis--identity-face-regularity",
+    "title": "Make the identity face of the homotopy family regular",
+    "statement": "For every ordered pair of complete chords of A and every native solution u of the identity datum H_0 = ofStripData A (on the round-trip lower track at τ = 0, which is the stationary starting test graph), the state derivative at u of the joint section of continuation-analysis--parameter-sections at τ = 0, at the weight δ, is surjective.",
+    "needs": [
+      "cylindrical-test-curves--all-strip-regularity",
+      "continuation-analysis--parameter-data",
+      "continuation-analysis--parameter-sections",
+      "continuation-analysis--common-weight",
+      "cylindrical-test-curves--selected-comparison-endpoints"
+    ],
+    "files": [
+      "JainFirst/Floer/ContinuationCore.lean",
+      "JainFirst/Pairwise/NativeRelativeContinuationMovingRelative.lean"
+    ],
+    "evidence": "Open. The statement is formed with the joint section of continuation-analysis--parameter-sections (Open, held) at τ = 0 and with Strip.toContinuation (JainFirst/Floer/ContinuationCore.lean). The family H_{τ,c} is the Open action continuation-analysis--parameter-data (held by another session); its published candidate is NativeRelativeContinuationMoving.translatedData (JainFirst/Pairwise/NativeRelativeContinuationMovingRelative.lean) with the track lowerTrack (JainFirst/Pairwise/NativeRelativeContinuationMovingTracks.lean). translatedData_zero (JainFirst/Pairwise/NativeRelativeContinuationMovingRelative.lean) gives H_{0,c} = ofStripData A. Available: all-strip regularity of A in the certified weighted linearization of its cylindrical member selection (cylindrical-test-curves--all-strip-regularity) and the proved chart transfer of onto-ness for stage sections (mixed-regularity--hamiltonian-chart-transfer). Missing: the comparison of the continuation section chart of ofStripData A at τ = 0 with the cylindrical strip chart, and of the two weights.",
+    "assumptions": "For every proper stage, including the empty stage, retain the exact selected member A, complete chords, identity datum H_{0,c} = ofStripData A and stationary starting track of continuation-analysis--parameter-data. Use the same positive weight δ supplied to the original cylindrical packet and the continuation charts. Prove the identification of their actual state operators at this weight. If an available auxiliary chart uses a different admissible weight, its kernel and cokernel comparison must be proved before using its surjectivity; neither a new weight nor a new member may be selected."
+  },
+  "originalActionDigestFromCurrentSourceAudit": "081417b5a455177221613708f64d52d86418817df7bb2b7a8b48fc758af63ff3",
+  "proposedStatusOnlyAfterAcceptance": "conditional",
+  "proposedConditionalOn": [
+    {
+      "node": "continuation-analysis--parameter-sections",
+      "hypothesis": "The original full local native-zero correspondence, including relative boundary charts, for the same H_tau,c and its actual selected local sections. The local reference, joint section, state and parameter derivatives are the fields already constructed by retainedMovingSection_at_regularMember; its native theorem and identity-regularity theorem refer to that same packet. The remaining native-zero/relative-boundary-chart application belongs to this original predecessor, without an additional chart-compatibility or global-atlas assumption."
+    }
+  ],
+  "noNewPrerequisites": true,
+  "noGlobalAtlasCondition": true,
+  "activeBlueprintEdited": false,
+  "sourceChecks": [
+    {
+      "path": "JainFirst/Pairwise/NativeRelativeContinuationSectionMovingSelectedAttachment.lean",
+      "declaration": "JainFirst.Pairwise.NativeRelativeContinuationMoving.Reference.retainedMovingSection_at_regularMember",
+      "line": 200,
+      "role": "actual selected local witness",
+      "materialHypotheses": "Defines one named packet for the original retained member, same weight, full chords, arbitrary native centre, original families/base parameters and relative parameters."
+    },
+    {
+      "path": "JainFirst/Pairwise/NativeRelativeContinuationSectionMovingSelectedAttachment.lean",
+      "declaration": "JainFirst.Pairwise.NativeRelativeContinuationMoving.Reference.retainedMovingSection_at_regularMember_native",
+      "line": 207,
+      "role": "same witness native properties",
+      "materialHypotheses": "Uses the literal reference, section and operators of the named packet to witness RetainedMovingNativeSectionAt; its nine native property blocks are retained."
+    },
+    {
+      "path": "JainFirst/Pairwise/NativeRelativeContinuationSectionMovingSelectedAttachment.lean",
+      "declaration": "JainFirst.Pairwise.NativeRelativeContinuationMoving.Reference.retainedMovingSection_at_regularMember_identity_regular",
+      "line": 216,
+      "role": "conclusion",
+      "materialHypotheses": "At p0.1 = 0, the Frechet state derivative of that exact packet's joint section is surjective at the original delta."
+    },
+    {
+      "path": "JainFirst/Unconditional/RelativeIdentityRegularity/SelectedIdentityAdoption.lean",
+      "declaration": "JainFirst.Unconditional.RelativeIdentityRegularity.Adoption.zeroNeckChord",
+      "line": 206,
+      "role": "complete chord preservation",
+      "materialHypotheses": "Only equal boundary carriers are transported; x.val and the full chord equation are retained."
+    },
+    {
+      "path": "JainFirst/Unconditional/RelativeIdentityRegularity/SelectedIdentityAdoption.lean",
+      "declaration": "JainFirst.Unconditional.RelativeIdentityRegularity.Adoption.zeroNeckOrdinaryStrip",
+      "line": 225,
+      "role": "all native identity solutions",
+      "materialHypotheses": "An arbitrary zero-neck continuation strip becomes an ordinary strip of the same retained datum, with unchanged map, complete endpoints, regularity and finite energy."
+    },
+    {
+      "path": "JainFirst/Unconditional/RelativeIdentityRegularity/SelectedIdentityAdoption.lean",
+      "declaration": "JainFirst.Unconditional.RelativeIdentityRegularity.Adoption.zeroChosen",
+      "line": 256,
+      "role": "original operator attachment",
+      "materialHypotheses": "Extracts C once from the original all-strip regularity witness, constructs Q, supplies that same reference to the full accepted native producer, and proves its actual L equals C.linearization."
+    },
+    {
+      "path": "JainFirst/Unconditional/RelativeIdentityRegularity/SelectedIdentityAdoption.lean",
+      "declaration": "JainFirst.Unconditional.RelativeIdentityRegularity.Adoption.exists_startingProfileRegular",
+      "line": 343,
+      "role": "profiles and original selections",
+      "materialHypotheses": "Retains S.outSelect for outgoing and S.inSelect under the original edge-not-in-s condition for incoming; no stage or weight reselection."
+    },
+    {
+      "path": "JainFirst/Unconditional/RelativeIdentityRegularity/CertifiedMovingIdentity.lean",
+      "declaration": "JainFirst.Unconditional.RelativeIdentityRegularity.certifiedMovingIdentity_stateDerivative",
+      "line": 106,
+      "role": "same-weight derivative equality",
+      "materialHypotheses": "The actual identity slice derivative on Q.restrictedTube equals the original C.linearization for every relative parameter c; no Fredholm/onto premise is used for this equality."
+    },
+    {
+      "path": "JainFirst/Unconditional/RelativeIdentityRegularity/CertifiedIdentity.lean",
+      "declaration": "JainFirst.Unconditional.RelativeIdentityRegularity.identitySlice_fderiv_eq_certifiedLinearization_on_shrink",
+      "line": 124,
+      "role": "original completion comparison",
+      "materialHypotheses": "Restricts only the chart radius, preserving the original weighted source, map/frame near zero, and completed operator."
+    },
+    {
+      "path": "JainFirst/Pairwise/NativeCylindricalSelectedAllStripRegularity.lean",
+      "declaration": "JainFirst.Pairwise.NativeCylindricalSelectedAllStripRegularity.select_originalPacket_and_regularCylindricalMembers",
+      "line": 209,
+      "role": "proved all-strip input",
+      "materialHypotheses": "The existing original selector supplies positive delta, OriginalPacketCylindricalWeight, pStar, S, and one bStar(s) simultaneously regular for the required two profiles at every stage."
+    },
+    {
+      "path": "JainFirst/Pairwise/NativeCylindricalCommonWeightPicker.lean",
+      "declaration": "JainFirst.Pairwise.NativeCylindricalCommonWeightPicker.OriginalPacketCylindricalWeight",
+      "line": 104,
+      "role": "proved retained weight input",
+      "materialHypotheses": "Its sixth and seventh conjuncts supply outgoing rates at every stage and incoming rates when edge is not in s, exactly covering all proper target stages including the empty stage."
+    },
+    {
+      "path": "JainFirst/Pairwise/NativeCylindricalSelectedComparisonRetained.lean",
+      "declaration": "JainFirst.Pairwise.NativeCylindricalSelectedComparison.exists_retained_families",
+      "line": 85,
+      "role": "proved comparison family input",
+      "materialHypotheses": "Both directions exist for the literal retainedData hQ W p s b with its entire selected complex structure and complete endpoints."
+    },
+    {
+      "path": "JainFirst/Pairwise/NativeRelativeContinuationMovingRelative.lean",
+      "declaration": "JainFirst.Pairwise.NativeRelativeContinuationMoving.translatedData_zero",
+      "line": 103,
+      "role": "identity datum",
+      "materialHypotheses": "For every relative parameter, zero neck gives the literal ContinuationData.ofStripData A."
+    },
+    {
+      "path": "JainFirst/Pairwise/NativeRelativeContinuationMovingTracks.lean",
+      "declaration": "JainFirst.Pairwise.NativeRelativeContinuationMoving.lowerTrack_zero",
+      "line": 205,
+      "role": "identity lower track",
+      "materialHypotheses": "At zero neck the actual moving track equals the stationary starting movingLowerTrack at chordStart."
+    }
+  ],
+  "originalPrerequisiteStatuses": {
+    "cylindrical-test-curves--all-strip-regularity": "proved",
+    "continuation-analysis--parameter-data": "proved",
+    "continuation-analysis--parameter-sections": "open",
+    "continuation-analysis--common-weight": "proved",
+    "cylindrical-test-curves--selected-comparison-endpoints": "proved"
+  },
+  "expectedFreshRoots": 16,
+  "implementationOrigins": 15,
+  "requiredPublicHeads": 89,
+  "expandedDefinitionBodies": 13,
+  "requiredStandardAxioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "sourceRecords": [
+    {
+      "path": "JainFirst/Unconditional/RelativeIdentityRegularity/CertifiedIdentity.lean",
+      "sourceSha256": "a3cc2dfae1140fb55cf4a4fc37dce8a437faacce5bc1e27bdb450b13df63bc1c",
+      "activeSupport": [
+        "continuation-analysis--identity-face-regularity"
+      ]
+    },
+    {
+      "path": "JainFirst/Unconditional/RelativeIdentityRegularity/CertifiedMovingIdentity.lean",
+      "sourceSha256": "ae9d00acc8a0ecb790831d811c259616cf3659aaae5611122070c840605b3a14",
+      "activeSupport": [
+        "continuation-analysis--identity-face-regularity"
+      ]
+    },
+    {
+      "path": "JainFirst/Unconditional/RelativeIdentityRegularity/CertifiedTransfer.lean",
+      "sourceSha256": "55e45973476e73af6f07610083ff43834074e549f97e6e6a385d1ee5a119a81c",
+      "activeSupport": [
+        "continuation-analysis--identity-face-regularity"
+      ]
+    },
+    {
+      "path": "JainFirst/Unconditional/RelativeIdentityRegularity/IdentityNative.lean",
+      "sourceSha256": "1dc1bae7cce28e6cacd94ac90cee9fa9d9b7af90b2383fbbad966e45a60dc3ec",
+      "activeSupport": [
+        "continuation-analysis--identity-face-regularity"
+      ]
+    },
+    {
+      "path": "JainFirst/Unconditional/RelativeIdentityRegularity/MovingIdentity.lean",
+      "sourceSha256": "20a6df14905eda92c98ca91f9e1be46d16cf205990d023140be6534ca54f503e",
+      "activeSupport": [
+        "continuation-analysis--identity-face-regularity"
+      ]
+    },
+    {
+      "path": "JainFirst/Unconditional/RelativeIdentityRegularity/ReferenceGauge.lean",
+      "sourceSha256": "cac10f78b466fb44c796b169ee60954209337998fbe0d543b3cb15948c18a7c7",
+      "activeSupport": [
+        "continuation-analysis--identity-face-regularity"
+      ]
+    },
+    {
+      "path": "JainFirst/Unconditional/RelativeIdentityRegularity/ReferenceMoving.lean",
+      "sourceSha256": "e185ac08e0d72864e2b94461aa2b72b755e741295b7ca766cd1fb3376f242b76",
+      "activeSupport": [
+        "continuation-analysis--identity-face-regularity"
+      ]
+    },
+    {
+      "path": "JainFirst/Unconditional/RelativeIdentityRegularity/ReferenceRadius.lean",
+      "sourceSha256": "d16b7407200fbd41220837aa0a424f97f7e898c20d8272d44b3ce13ae4f29da1",
+      "activeSupport": [
+        "continuation-analysis--identity-face-regularity"
+      ]
+    },
+    {
+      "path": "JainFirst/Unconditional/RelativeIdentityRegularity/ReferenceReadout.lean",
+      "sourceSha256": "4c6590312764b1eb6cabe698d9c6c3f29c7d3642425f9ea7f3d3f5799bdb59b7",
+      "activeSupport": [
+        "continuation-analysis--identity-face-regularity"
+      ]
+    },
+    {
+      "path": "JainFirst/Unconditional/RelativeIdentityRegularity/SameTube.lean",
+      "sourceSha256": "d851027ac7fa84afa851c131c19a3304f1368e51bbc428c1b32d58193cae13fa",
+      "activeSupport": [
+        "continuation-analysis--identity-face-regularity"
+      ]
+    },
+    {
+      "path": "JainFirst/Unconditional/RelativeIdentityRegularity/ReferenceGeometry.lean",
+      "sourceSha256": "95fdf0095b374e365cf9b922e859f440c045fac0238fc2c91124f23d93b1d10a",
+      "activeSupport": [
+        "continuation-analysis--identity-face-regularity"
+      ]
+    },
+    {
+      "path": "JainFirst/Unconditional/RelativeIdentityRegularity/ReferenceAdoption.lean",
+      "sourceSha256": "d58444f7e132eaa68e4899920bd03d19ccf2e7bdc7aed0be8d2d718e7c485321",
+      "activeSupport": [
+        "continuation-analysis--identity-face-regularity"
+      ]
+    },
+    {
+      "path": "JainFirst/Unconditional/RelativeIdentityRegularity/SelectedIdentityAdoption.lean",
+      "sourceSha256": "3574a6806e669a526aa776b8929266edeb50e0137717ddf10c493ed0b1418ab1",
+      "activeSupport": [
+        "continuation-analysis--identity-face-regularity"
+      ]
+    },
+    {
+      "path": "JainFirst/Pairwise/NativeRelativeContinuationSectionMovingAttachment.lean",
+      "sourceSha256": "d59c575651f1f1dc4239f40cfe61acd11b35a68c2570484dbe83e2c72cc64878",
+      "activeSupport": [
+        "continuation-analysis--identity-face-regularity"
+      ]
+    },
+    {
+      "path": "JainFirst/Pairwise/NativeRelativeContinuationSectionMovingSelectedAttachment.lean",
+      "sourceSha256": "a8c610f254c816df7a9df0400188e8e654436ebcbb6c84f199f4f08bb3cc6404",
+      "activeSupport": [
+        "continuation-analysis--identity-face-regularity"
+      ]
+    }
+  ],
+  "pendingEvidence": [
+    "successful source-bound common-wrapper fresh receipts for all16 roots",
+    "complete actual-origin audit transcript including private/generated declarations",
+    "independent execution/artifact/transport verification",
+    "independent final elaborated-contract review",
+    "current-main source/input compatibility before publication"
+  ],
+  "blueprintFilesToUpdateOnlyAfterAcceptance": [
+    "blueprint/atomic/catalogue.json",
+    "blueprint/milestones.json",
+    "blueprint/evidence/complete-source-audit.json",
+    "blueprint/README.md",
+    "blueprint/atomic/history/<new identity-only before record>",
+    "<new identity-only evidence record/report>",
+    "blueprint/index.html and other ordinary build.py generated output"
+  ],
+  "blueprintFilesToPreserve": [
+    "blueprint/frozen.json",
+    "blueprint/frozen_layout.json",
+    "blueprint/frozen.lock.json",
+    "blueprint/layout_areas.json"
+  ],
+  "originalsToPreserve": [
+    "id",
+    "title",
+    "statement",
+    "assumptions",
+    "needs",
+    "all other active action records",
+    "original mathematical references"
+  ],
+  "countsAtReviewedPin": {
+    "nodes": 779,
+    "edges": 2207,
+    "proved": 615,
+    "open": 155,
+    "conditional": 9
+  },
+  "countsIfOnlyThisNodeBecomesConditional": {
+    "nodes": 779,
+    "edges": 2207,
+    "proved": 615,
+    "open": 154,
+    "conditional": 10
+  },
+  "manuscriptAmendmentIndicated": false,
+  "publicationBaselineCommit": "6065574c66934524c0000a56478c4b00d0681364",
+  "historicalPlan": "docs/validation/relative-identity-aa86/publication-plan-926a.json",
+  "historicalPlanCommit": "3d2a9be40ebe5bf899963383c6e7baeeabe6611c",
+  "proofPinChanged": false,
+  "sourceInterfaceSnapshot": {
+    "before": "d053b6bc5f4c52ee5e78bf4da752a9b1a8f34231",
+    "after": "6065574c66934524c0000a56478c4b00d0681364",
+    "files": [
+      {
+        "path": "JainFirst/Pairwise/NativeRelativeContinuationSectionJointReadout.lean",
+        "before": "3d514f97241018e41ed00aae01a28c3d68372457",
+        "after": "3d514f97241018e41ed00aae01a28c3d68372457",
+        "byteEqual": true
+      },
+      {
+        "path": "JainFirst/Pairwise/NativeRelativeContinuationSectionMovingNormalize.lean",
+        "before": "05f47a09bb98489a8ccd3dff35c64538178ff85d",
+        "after": "05f47a09bb98489a8ccd3dff35c64538178ff85d",
+        "byteEqual": true
+      },
+      {
+        "path": "JainFirst/Pairwise/NativeRelativeContinuationSectionMovingCoefficients.lean",
+        "before": "27a3237a94eff112cc7f6dd435a471aa44084e8e",
+        "after": "27a3237a94eff112cc7f6dd435a471aa44084e8e",
+        "byteEqual": true
+      },
+      {
+        "path": "JainFirst/Pairwise/NativeRelativeContinuationSectionMovingZero.lean",
+        "before": "17ddc86d73000ddbe44e4f802d6795f051fe50ce",
+        "after": "17ddc86d73000ddbe44e4f802d6795f051fe50ce",
+        "byteEqual": true
+      },
+      {
+        "path": "JainFirst/Pairwise/NativeRelativeContinuationSectionMovingReferenceGeometry.lean",
+        "before": "34ca58beaef251fa8bc2e8874c347cb5087b7696",
+        "after": "34ca58beaef251fa8bc2e8874c347cb5087b7696",
+        "byteEqual": true
+      },
+      {
+        "path": "JainFirst/Pairwise/NativeRelativeContinuationSectionMovingReference.lean",
+        "before": "7d0c34c4d37c88e4560ad8f96c42da9d87fead75",
+        "after": "7d0c34c4d37c88e4560ad8f96c42da9d87fead75",
+        "byteEqual": true
+      },
+      {
+        "path": "JainFirst/Pairwise/NativeRelativeContinuationSectionMovingReferenceTransport.lean",
+        "before": "2b3ca62841f927a2ae274c14a59e4187b8c2ff4f",
+        "after": "2b3ca62841f927a2ae274c14a59e4187b8c2ff4f",
+        "byteEqual": true
+      },
+      {
+        "path": "JainFirst/Pairwise/NativeRelativeContinuationSectionMovingAttachment.lean",
+        "before": "ef80048bcd57012e9fc7eff55fb47b3eced98017",
+        "after": "ef80048bcd57012e9fc7eff55fb47b3eced98017",
+        "byteEqual": true
+      },
+      {
+        "path": "JainFirst/Pairwise/NativeRelativeContinuationSectionMovingEndJets.lean",
+        "before": "5d6b085bac4688c097f3681687362f4abbdb8267",
+        "after": "5d6b085bac4688c097f3681687362f4abbdb8267",
+        "byteEqual": true
+      },
+      {
+        "path": "JainFirst/Pairwise/NativeRelativeContinuationSectionMovingReferenceSelected.lean",
+        "before": "6f31073c71154ae43548fc1d2131dcb71d443e7a",
+        "after": "6f31073c71154ae43548fc1d2131dcb71d443e7a",
+        "byteEqual": true
+      },
+      {
+        "path": "JainFirst/Pairwise/NativeRelativeContinuationSectionMovingSelectedAttachment.lean",
+        "before": "8cd59791d9e0cbe9bf058570efe23cba828a235b",
+        "after": "8cd59791d9e0cbe9bf058570efe23cba828a235b",
+        "byteEqual": true
+      },
+      {
+        "path": "JainFirst/Pairwise/NativeRelativeContinuationCompactRelative.lean",
+        "before": "04123cf1955db55d359fd53a737322dc64f75514",
+        "after": "04123cf1955db55d359fd53a737322dc64f75514",
+        "byteEqual": true
+      },
+      {
+        "path": "JainFirst/Pairwise/NativeRelativeContinuationMovingRelative.lean",
+        "before": "5d6f7e84ec282f4962b2522ff47738cb36ae4ab7",
+        "after": "5d6f7e84ec282f4962b2522ff47738cb36ae4ab7",
+        "byteEqual": true
+      },
+      {
+        "path": "JainFirst/Pairwise/NativeRelativeContinuationMovingTracks.lean",
+        "before": "c581bee957f9bff77cdb737319b006672359b42e",
+        "after": "c581bee957f9bff77cdb737319b006672359b42e",
+        "byteEqual": true
+      },
+      {
+        "path": "JainFirst/Pairwise/NativeRelativeContinuationMovingJets.lean",
+        "before": "c4370ca38a7bc54a735bd6623b2477cb9e6d06ac",
+        "after": "c4370ca38a7bc54a735bd6623b2477cb9e6d06ac",
+        "byteEqual": true
+      }
+    ],
+    "allByteEqual": true,
+    "scope": "Eleven accepted moving-section implementation files and four relative-data/track/jet files; not a whole-import-closure compatibility or new compiler audit."
+  },
+  "recordComparison": [
+    {
+      "id": "continuation-analysis--identity-face-regularity",
+      "beforeStatus": "open",
+      "afterStatus": "open",
+      "recordUnchanged": true,
+      "fieldsChanged": [],
+      "needsBefore": [
+        "cylindrical-test-curves--all-strip-regularity",
+        "continuation-analysis--parameter-data",
+        "continuation-analysis--parameter-sections",
+        "continuation-analysis--common-weight",
+        "cylindrical-test-curves--selected-comparison-endpoints"
+      ],
+      "needsAfter": [
+        "cylindrical-test-curves--all-strip-regularity",
+        "continuation-analysis--parameter-data",
+        "continuation-analysis--parameter-sections",
+        "continuation-analysis--common-weight",
+        "cylindrical-test-curves--selected-comparison-endpoints"
+      ]
+    },
+    {
+      "id": "cylindrical-test-curves--all-strip-regularity",
+      "beforeStatus": "proved",
+      "afterStatus": "proved",
+      "recordUnchanged": true,
+      "fieldsChanged": [],
+      "needsBefore": [
+        "cylindrical-test-curves--cross-regularity",
+        "cylindrical-test-curves--stationary-regularity",
+        "cylindrical-test-curves--diagonal-regularity"
+      ],
+      "needsAfter": [
+        "cylindrical-test-curves--cross-regularity",
+        "cylindrical-test-curves--stationary-regularity",
+        "cylindrical-test-curves--diagonal-regularity"
+      ]
+    },
+    {
+      "id": "continuation-analysis--parameter-data",
+      "beforeStatus": "open",
+      "afterStatus": "proved",
+      "recordUnchanged": false,
+      "fieldsChanged": [
+        "statement",
+        "status",
+        "files",
+        "assumptions",
+        "evidence"
+      ],
+      "needsBefore": [
+        "continuation-data",
+        "continuation-regularity",
+        "cylindrical-test-curves--selected-comparison-endpoints"
+      ],
+      "needsAfter": [
+        "continuation-data",
+        "continuation-regularity",
+        "cylindrical-test-curves--selected-comparison-endpoints"
+      ]
+    },
+    {
+      "id": "continuation-analysis--parameter-sections",
+      "beforeStatus": "open",
+      "afterStatus": "open",
+      "recordUnchanged": true,
+      "fieldsChanged": [],
+      "needsBefore": [
+        "continuation-analysis--parameter-data",
+        "continuation-analysis--sections",
+        "continuation-analysis--native-local-zeros"
+      ],
+      "needsAfter": [
+        "continuation-analysis--parameter-data",
+        "continuation-analysis--sections",
+        "continuation-analysis--native-local-zeros"
+      ]
+    },
+    {
+      "id": "continuation-analysis--common-weight",
+      "beforeStatus": "proved",
+      "afterStatus": "proved",
+      "recordUnchanged": true,
+      "fieldsChanged": [],
+      "needsBefore": [
+        "continuation-data",
+        "ordinary-stage-data--chord-finiteness",
+        "cylindrical-test-curves--whole-cylindrical-chords-finite"
+      ],
+      "needsAfter": [
+        "continuation-data",
+        "ordinary-stage-data--chord-finiteness",
+        "cylindrical-test-curves--whole-cylindrical-chords-finite"
+      ]
+    },
+    {
+      "id": "cylindrical-test-curves--selected-comparison-endpoints",
+      "beforeStatus": "proved",
+      "afterStatus": "proved",
+      "recordUnchanged": true,
+      "fieldsChanged": [],
+      "needsBefore": [
+        "continuation-data",
+        "cylindrical-test-curves--all-strip-regularity",
+        "cylindrical-test-curves--perturbation-end-readback",
+        "cylindrical-test-curves--perturbation-lower-readback"
+      ],
+      "needsAfter": [
+        "continuation-data",
+        "cylindrical-test-curves--all-strip-regularity",
+        "cylindrical-test-curves--perturbation-end-readback",
+        "cylindrical-test-curves--perturbation-lower-readback"
+      ]
+    }
+  ],
+  "parameterDataContractCorrection": {
+    "changedFields": [
+      "statement",
+      "status",
+      "files",
+      "assumptions",
+      "evidence"
+    ],
+    "originalNeedsUnchanged": true,
+    "historyPath": "blueprint/atomic/history/open-obligation-reduction-20261210-before.json",
+    "historyBlob": "04c6d9fbdd2f99c1d4e9b7c3b995350a22930471",
+    "archivedOriginalRecordEquals926": true,
+    "reviewPath": "blueprint/evidence/open-obligation-reduction-20261210/mathematical-reconstruction.md",
+    "bindingsPath": "blueprint/evidence/open-obligation-reduction-20261210/source-bindings.json",
+    "newLeanSourceCount": 0,
+    "freshCompilationClaimed": false,
+    "interpretation": "The current action is the inverse homotopy with literal identity at T=0 and the same fixed selected comparisons at the broken limit. The removed extra finite selected-K face was a stronger old blueprint contract; the new evidence explicitly corrects and archives it instead of claiming it was proved.",
+    "acceptedHistoricalRuns": [
+      "47782169343",
+      "47806765541",
+      "47818700065"
+    ],
+    "reviewLimit": "Current published evidence and source identities were read; no independent rerun or reauthentication of those historical compiler archives is claimed here."
+  },
+  "paperReview": {
+    "path": "paper/v2_simplified_main/s2_flows_bridgeless_graphs.tex",
+    "blobAt926": "4abf5fbc99229a6d8eac2d6201aad6423053d418",
+    "blobAtMain606": "4abf5fbc99229a6d8eac2d6201aad6423053d418",
+    "byteUnchanged": true,
+    "locations": [
+      {
+        "lines": "1306-1314",
+        "claim": "The round-trip clock has stationary lower boundary at T=0 and separated comparisons as T tends to infinity."
+      },
+      {
+        "lines": "1360-1385",
+        "claim": "The relative Hamiltonian retains the same bplus/bminus, vanishes at T=0, and returns those selected comparisons at the broken limit."
+      },
+      {
+        "lines": "1408-1420",
+        "claim": "The compact fixed-boundary construction likewise starts with the two already selected members and obtains a uniform allowance without a finite composition-map face."
+      }
+    ],
+    "verdict": "The parameter-data correction is faithful to the current paper. No manuscript edit is indicated by this predecessor delta.",
+    "distinction": "Identity of the boundary/datum does not restrict the quantified native solution to be constant or stationary."
+  },
+  "peerSnapshot": {
+    "claim170": {
+      "status": "open",
+      "latestComment": "https://github.com/gexahedron/unit-vector-flows-lean/issues/170#issuecomment-7574263742",
+      "createdAt": "2026-12-10T03:45:44Z",
+      "requestToAdaptOurSelectedPacket": false
+    },
+    "pr173": {
+      "state": "merged",
+      "head": "b9cd2770ab2b6aaa0ac107a113eb9b21ccc2a14c",
+      "merge": "d053b6bc5f4c52ee5e78bf4da752a9b1a8f34231",
+      "mergedAt": "2026-12-10T03:04:19Z"
+    },
+    "pr220": {
+      "state": "open",
+      "draft": true,
+      "head": "dc0622104da5c7c87f05c5b869f4b43d0650fbe2",
+      "base": "66fd24c6e772ed443a11acc99ccca074eee4425a",
+      "updatedAt": "2026-12-10T03:54:53Z",
+      "commentsAtRead": 0,
+      "scope": "Compact native recovery/coverage and a local atlas conditional on closed range and finite-dimensional kernel of the literal P.linearization; 13 implementation roots plus Audit, full validation pending.",
+      "identityAdditionalPremise": false
+    },
+    "polling": "Single requested current-state inspection; no recurring polling or peer edits."
+  },
+  "currentGenerator": {
+    "path": "blueprint/build.py",
+    "blob": "ab5c36853cf263b5d3e3b8d00fbec0909bb3b6f7",
+    "byteIdenticalTo926": true
+  },
+  "currentMilestonesBlob": "464900cd99c6585b64236c6092e949090e06478c",
+  "currentSourceAuditBlob": "dd79146f3145fdf5cc68a48b3ff6ac861aaef6b5",
+  "unchangedTargetDigest": "081417b5a455177221613708f64d52d86418817df7bb2b7a8b48fc758af63ff3"
+}
