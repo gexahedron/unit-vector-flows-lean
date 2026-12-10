@@ -106,33 +106,52 @@ local notation "Parameter" => ℝ × (Λ × Λ)
 local notation "WB" => NativeCylindricalAdmissible.bufferedWindow W
 local notation "Datum" => retainedData hQ W p s b
 
-variable {δ : ℝ} {planes : Bool → ℝ → Submodule ℝ Fibre}
-  (S : SpatialStripTube Iedge (M := Medge) δ planes) (p₀ : Parameter)
-  {input output : HamiltonianChord Datum
+-- Expand section-dependent notation in this grouped variable command so its
+-- binders retain the original section variables without hygienic captures.
+variable {δ : ℝ}
+  {planes : Bool → ℝ → Submodule ℝ
+    ((ℂ × (R² × R²)) × (NativeCylindricalReindex.RemainingDart edge → R²))}
+  (S : SpatialStripTube
+    (NativeCylindricalAdmissible.Model (NativeCylindricalReindex.RemainingDart edge))
+    (M := CobordismFixedBoundaryAmbient
+      (NativeCylindricalReindex.RemainingDart edge → UnitSphere)) δ planes)
+  (p₀ : Parameter)
+  {input output : HamiltonianChord (retainedData hQ W p s b)
     (NativeCylindricalSelectedComparison.movingLowerTrack
-      G edge hRef upper hUpper WB a forward chordStart)
+      G edge hRef upper hUpper (NativeCylindricalAdmissible.bufferedWindow W) a forward chordStart)
     (upperBrane edge hR s).support}
   (u : ContinuationStrip
     (translatedData Kfirst.family Ksecond.family bfirst bsecond p₀.1 p₀.2)
-    (lowerTrack G edge hRef upper hUpper WB a forward p₀.1)
+    (lowerTrack G edge hRef upper hUpper (NativeCylindricalAdmissible.bufferedWindow W) a forward p₀.1)
     (fun _ ↦ (upperBrane edge hR s).support) input.val output.val)
   (hMap : S.map 0 = u.map)
   {Z : Type} [NormedAddCommGroup Z] [NormedSpace ℝ Z] [ProperSpace Z]
   (background : Point →ᵇ Z) (CoeffDomain : Set Z) (hDomain : IsOpen CoeffDomain)
-  (Gcoef : Parameter × (Z × Fibre) → Fibre →L[ℝ] Fibre)
-  (Fcoef : Parameter × (Z × Fibre) → Fibre)
-  (hGcoef : ContDiffOn ℝ ∞ Gcoef (univ ×ˢ (CoeffDomain ×ˢ ball (0 : Fibre) S.radius)))
-  (hFcoef : ContDiffOn ℝ ∞ Fcoef (univ ×ˢ (CoeffDomain ×ˢ ball (0 : Fibre) S.radius)))
+  (Gcoef : Parameter × (Z ×
+      ((ℂ × (R² × R²)) × (NativeCylindricalReindex.RemainingDart edge → R²))) →
+    ((ℂ × (R² × R²)) × (NativeCylindricalReindex.RemainingDart edge → R²)) →L[ℝ]
+      ((ℂ × (R² × R²)) × (NativeCylindricalReindex.RemainingDart edge → R²)))
+  (Fcoef : Parameter × (Z ×
+      ((ℂ × (R² × R²)) × (NativeCylindricalReindex.RemainingDart edge → R²))) →
+    ((ℂ × (R² × R²)) × (NativeCylindricalReindex.RemainingDart edge → R²)))
+  (hGcoef : ContDiffOn ℝ ∞ Gcoef
+    (univ ×ˢ (CoeffDomain ×ˢ ball
+      (0 : ((ℂ × (R² × R²)) × (NativeCylindricalReindex.RemainingDart edge → R²))) S.radius)))
+  (hFcoef : ContDiffOn ℝ ∞ Fcoef
+    (univ ×ˢ (CoeffDomain ×ˢ ball
+      (0 : ((ℂ × (R² × R²)) × (NativeCylindricalReindex.RemainingDart edge → R²))) S.radius)))
   (hBg : background ∈ boundedCompositionDomain CoeffDomain)
   (hGnative : ∀ q ∈ movingNeckNeighborhood p₀.1,
-    ∀ z ∈ openStrip, ∀ x ∈ ball (0 : Fibre) S.radius,
+    ∀ z ∈ openStrip, ∀ x ∈ ball
+      (0 : ((ℂ × (R² × R²)) × (NativeCylindricalReindex.RemainingDart edge → R²))) S.radius,
       Gcoef (q, background z, x) =
-        (relativeMovingTube WB forward S p₀.1 q.1).continuationPrincipalInFrame
+        (relativeMovingTube (NativeCylindricalAdmissible.bufferedWindow W) forward S p₀.1 q.1).continuationPrincipalInFrame
           (translatedData Kfirst.family Ksecond.family bfirst bsecond q.1 q.2) z x)
   (hFnative : ∀ q ∈ movingNeckNeighborhood p₀.1,
-    ∀ z ∈ openStrip, ∀ x ∈ ball (0 : Fibre) S.radius,
+    ∀ z ∈ openStrip, ∀ x ∈ ball
+      (0 : ((ℂ × (R² × R²)) × (NativeCylindricalReindex.RemainingDart edge → R²))) S.radius,
       Fcoef (q, background z, x) =
-        (relativeMovingTube WB forward S p₀.1 q.1).continuationZerothResidualInFrame
+        (relativeMovingTube (NativeCylindricalAdmissible.bufferedWindow W) forward S p₀.1 q.1).continuationZerothResidualInFrame
           (translatedData Kfirst.family Ksecond.family bfirst bsecond q.1 q.2) z x)
 
 include u hMap hBg hGnative hFnative in

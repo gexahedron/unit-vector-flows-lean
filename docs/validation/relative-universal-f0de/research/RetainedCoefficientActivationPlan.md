@@ -50,14 +50,21 @@ twenty-four required heads. Preserve exhaustive actual-origin enumeration,
 including generated/private declarations, declaration-kind checks, full kernel
 types for required heads, and recursive axiom whitelist checks.
 
-For the new record, a useful supplemental type payload is the full type of
-`RetainedMovingCoefficientPacket.mk` (and optionally its projections). The
-record head's own type only lists its parameters and codomain; it does not show
-the field contract. Likewise emit the expanded body of `sectionMap` so the
-literal link to the retained tuple is directly reviewable in the compiled
-evidence. These supplemental payloads can leave the required-head count at
-twenty-four. Source review and raw type review must still check the same `C`,
-`G`, `F`, weight, domain, radius and native readbacks throughout.
+Two supplemental payloads are mandatory: the full kernel type of
+`RetainedMovingCoefficientPacket.mk` and the complete elaborated definition body
+of `RetainedMovingCoefficientPacket.sectionMap`. The record head's own type
+only lists parameters and codomain; it does not expose the field contract.
+Check each payload's actual owner, public visibility, declaration kind and
+closed expression, reject duplicate payloads, and emit universe parameters.
+The definition body must belong to an already checked required public head.
+Enforce exactly one supplemental type and one definition body and record both
+counts in the summary. These payloads supplement, rather than replace, the
+twenty-four public-head types and the exhaustive recursive-axiom scan.
+Source and compiled-expression review must check the same `C`, `G`, `F`,
+weight, domain, radius and native readbacks throughout. The exact inactive
+implementation and independent review are saved as
+`AuditRetainedCoefficientsCandidate.lean` and
+`AuditRetainedCoefficientsCandidate.referee.md`.
 
 ## Exact dependency delta
 
