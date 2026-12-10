@@ -7,27 +7,30 @@ Branch: `codex/continuation-energy-convergence-20261209-5b52`.
 
 ## Current checkpoint
 
-The latest completed scoped check is the failed `45ae11b7` run
-`48472141452`, attempt 1. After an owned-cache miss, it restored the authenticated
-full donor checkpoint and produced sixteen clean owned Lake build results,
-including EnergyComparison, FramedEnergyComparison and PreglueEnergy. These
-are incremental compiler results, not strict fresh-root acceptance. Family
-has two hard errors in its final cancellation steps, one for each breaking
-sign, and the compiler reported no Lean warnings. The strict fresh-root
-checks and exhaustive Audit were not reached.
+The latest completed scoped check is the failed `1280a7ff` run
+`48477720586`, attempt 1. After an owned-cache miss, the authenticated full
+checkpoint and locked package caches restored successfully. Nineteen owned
+implementation modules have clean new Lake build results, including Family,
+RetainedFamilies and Paper. These are incremental compiler results, not strict
+fresh-root acceptance. Consumer is the sole failed root: two `closedStrip`
+references in theorem-header smoothness domains are ambiguous. The authentic
+log also records four subsequent warning headers, two concerning error-recovery
+`sorry` declarations and two concerning `hFinite` references. The strict
+fresh-root checks and exhaustive Audit were not reached.
 
-The original artifact ZIP, inner tar/checksum/manifest, full journal, provider
-records, authenticated donor receipt and complete source-tree qualification
-are preserved in `hosted-45ae/`. The two final simplification repairs unfold
-the original local `centre` definition so the literal preglue integrals cancel.
-Only the corresponding Family source pin changes in the producer. Their exact
-bytes and independent review are recorded in `hosted-45ae-repairs.md`; the
-repaired candidate still requires the complete compiler check.
+The complete original failed-run packet is preserved under `hosted-1280/`,
+including binary archives, full journal, provider records, authenticated donor
+receipt and both source-tree bindings. The repair explicitly qualifies the two
+header-domain names as `JainFirst.Floer.closedStrip`, matching the existing smooth
+recovery and finite-energy interfaces. Every other binder, definition and proof
+body is unchanged; only the corresponding Consumer pin changes in the producer.
+The exact source review is recorded in `hosted-1280-repairs.md`. The next full
+compiler check must confirm the repair and disappearance of all warnings.
 
-The current inventory remains **20 implementation roots plus Audit**, **91
-required public heads** and **18 complete definition bodies**. The original
-action remains Open with its five original prerequisites. All earlier dated
-sections below are historical checkpoints, not current compiler-state claims.
+The required inventory remains **20 implementation roots plus Audit**, **91
+public heads** and **18 complete definition bodies**. The original action stays
+Open with its five original prerequisites. Earlier dated sections below are
+historical checkpoints, not current compiler-state claims.
 
 ## Original contract
 

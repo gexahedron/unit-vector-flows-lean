@@ -122,7 +122,7 @@ theorem negativeFamilyEnergyConvergence_from_equation
     (hFinite : ∀ (R : ℝ) (hR : T.start ≤ R)
       (b : StripW1p δ (T.frames R hR).planes 4),
       b ∈ (T.frames R hR).tube.region →
-      ContMDiffOn 𝓘(ℝ, Point) I ∞ (stripMap ((T.frames R hR).tube.map b)) closedStrip →
+      ContMDiffOn 𝓘(ℝ, Point) I ∞ (stripMap ((T.frames R hR).tube.map b)) JainFirst.Floer.closedStrip →
       (∀ z ∈ openStrip,
         mfderiv 𝓘(ℝ, Point) I (stripMap ((T.frames R hR).tube.map b)) z (1, 0) +
           K.complexStructure.tangentEndomorphism
@@ -153,7 +153,7 @@ theorem positiveFamilyEnergyConvergence_from_equation
     (hFinite : ∀ (R : ℝ) (hR : T.start ≤ R)
       (b : StripW1p δ (T.frames R hR).planes 4),
       b ∈ (T.frames R hR).tube.region →
-      ContMDiffOn 𝓘(ℝ, Point) I ∞ (stripMap ((T.frames R hR).tube.map b)) closedStrip →
+      ContMDiffOn 𝓘(ℝ, Point) I ∞ (stripMap ((T.frames R hR).tube.map b)) JainFirst.Floer.closedStrip →
       (∀ z ∈ openStrip,
         mfderiv 𝓘(ℝ, Point) I (stripMap ((T.frames R hR).tube.map b)) z (1, 0) +
           K.complexStructure.tangentEndomorphism
