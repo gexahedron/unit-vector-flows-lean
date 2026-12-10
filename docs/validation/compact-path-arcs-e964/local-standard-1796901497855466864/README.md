@@ -5,7 +5,7 @@ Standard local run: `1796901497855466864`.
 This directory records the successful unchanged `local_ci.py --fresh` execution
 and the separate independent evidence review.
 
-## Complete at this checkpoint
+## Published standard-run evidence
 
 The **1,801,740-byte standard run archive** is durably stored in the fourteen
 binary files named by [standard-archive-parts.json](standard-archive-parts.json).
@@ -25,22 +25,30 @@ The root's separate mathematical decision is in
 [final-acceptance.md](../final-acceptance.md); source/manuscript reviews in the
 parent directory remain part of the review record.
 
-## Larger reviewed packet: transport pending
+## Larger locally reviewed packet: not republished
 
-The larger **10,722,522-byte complete review packet**, SHA256
+The larger **10,722,522-byte review packet**, SHA256
 `7fe830e6838363a90a201367594afbfc1e02a48a1cae7608e5ecfcda6fca9650`,
 was fully verified locally. Its [archive receipt](archive-receipt.json) and
-[packet manifest](packet-manifest.json) are published here, but **its binary
-transport is not complete at this checkpoint**. It additionally retains the
-provider-authenticated donor metadata ZIP and the individual 70 native
-metadata files. A later evidence-only commit will add its binary parts.
-See [transport-status.json](transport-status.json) for the explicit distinction.
+[packet manifest](packet-manifest.json) remain published as records of that local
+verification. **The larger binary packet is not republished after an automatic
+approval-review rejection.**
 
-The imported-package provenance already binds the standard run to authenticated
-donor records: 1,462 native mappings and 10,234 output artifacts. Original donor
-run `48169698680` and transport metadata artifact `16360431262` are named in
-the retained receipts. These provide cache provenance; the new owned roots
-were freshly compiled by the unchanged standard gate.
+Automatic review rejected a supplemental opaque base64 blob because it could not
+establish the exact payload authorization and rule out sensitive checkpoint,
+log or private data. Uploads were stopped. Partial full-packet content objects
+were not attached to the evidence branch.
+
+The accepted evidence route remains complete: the published standard-run
+archive includes all 24 fresh outputs and the full imported-artifact provenance
+report; [verification.json](verification.json) retains all 70 native metadata
+bindings. The authenticated original donor records remain available through
+[donor run 48169698680](https://github.com/gexahedron/unit-vector-flows-lean/actions/runs/48169698680)
+and [transport run 48454284782](https://github.com/gexahedron/unit-vector-flows-lean/actions/runs/48454284782)
+(metadata artifact `16360431262`, SHA256
+`bafccbc2515ad9d1d4181875fcab12cc94395e62dcdd3467c46edb508d855e98`).
+These establish the reviewed cache provenance. The new owned roots were freshly
+compiled by the unchanged standard local gate.
 
 ## Reassemble the complete standard archive
 
