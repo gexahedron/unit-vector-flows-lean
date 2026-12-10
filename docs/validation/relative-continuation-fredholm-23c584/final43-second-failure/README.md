@@ -1,0 +1,9 @@
+# Second 43-root producer failure
+
+This packet is complete negative evidence for run 48608833395, attempt 1, job 149375237318, workflow c0125ab536a119b0cc9b6d1b02fe1bbb330e05d2 and proof ee4da968985186cfc9637a91a1caff8d54fca303. The action remains Open. The disabled receiver preparation must not be activated for this failed producer.
+
+The full `incremental.log` is 810,108 bytes and exactly matches SHA256 14a66026987c9ef252512bbdd7674e9f3682ecb3de1119da0cce2d3675617398 from the authenticated current diagnostic packet. All eleven error/warning blocks are preserved without clipping, including the 747,591-byte first raw instance error and both full linarith and rewrite goals. `complete-diagnostic-index.json` indexes exact body byte lengths and hashes. The earlier bounded-packet review is retained as a historical stage and is superseded by the complete readback for body completeness.
+
+The remaining failures are CompactOperatorCoefficients and MovingOneEnd. MovingEndGeometry compiled. The new inr derivative and CLM norm diagnostics no longer occur, but the original compact Module target persists: its entire raw diagnostic agrees with the previous producer after removing the location header and uniformly renaming generated `_uniq` identifiers. The first MovingOneEnd target was not printed by Lean itself; a complete log cannot supply a raw expression absent from the compiler output.
+
+The final standard checkpoint is independently bound to outer artifact 16434354919 (3,908,703,999 bytes, SHA256 27e9048d8059a4aba0e36e1e346f8afc5eddda2689023412eabcecc0df1bb747) and inner archive SHA256 73e492c0032b0d24fa668676c141984f2b239959b8bef701c10507024976f1de (3,908,703,641 bytes, 107,375 files). These are preservation facts only. Complete fresh outputs, exhaustive types/origins/axioms, and proof acceptance remain pending.
