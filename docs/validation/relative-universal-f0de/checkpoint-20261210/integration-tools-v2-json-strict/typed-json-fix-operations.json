@@ -1,0 +1,14 @@
+[
+  {
+    "old": "@dataclass(frozen=True, slots=True, eq=False)\n",
+    "new": "def same_json(a, b):\n    \"\"\"Compare JSON constructors literally, including Boolean versus number.\"\"\"\n    if type(a) is not type(b):\n        return False\n    if type(a) is dict:\n        return set(a) == set(b) and all(same_json(a[k], b[k]) for k in a)\n    if type(a) is list:\n        return len(a) == len(b) and all(same_json(x, y) for x, y in zip(a, b))\n    return a == b\n\n@dataclass(frozen=True, slots=True, eq=False)\n"
+  },
+  {
+    "old": "                            obj[\"required_type\"] == pending.root, \"Type payload is not bound to this AXIOMS record\")\n",
+    "new": "                            same_json(obj[\"required_type\"], pending.root),\n                            \"Type payload is not bound to this AXIOMS record\")\n"
+  },
+  {
+    "old": "pending.declaration == name and obj[field] == pending.root",
+    "new": "pending.declaration == name and same_json(obj[field], pending.root)"
+  }
+]

@@ -54,6 +54,16 @@ def count(x):
     require(type(x) is int and x >= 0, "Audit counter is not a natural JSON integer")
     return x
 
+def same_json(a, b):
+    """Compare JSON constructors literally, including Boolean versus number."""
+    if type(a) is not type(b):
+        return False
+    if type(a) is dict:
+        return set(a) == set(b) and all(same_json(a[k], b[k]) for k in a)
+    if type(a) is list:
+        return len(a) == len(b) and all(same_json(x, y) for x, y in zip(a, b))
+    return a == b
+
 @dataclass(frozen=True, slots=True, eq=False)
 class LiteralNode:
     table: str
@@ -314,7 +324,8 @@ def main():
                     require((owner, obj["kind"]) == expected[name] and obj["private"] is False,
                             "Required head origin/kind/export mismatch")
                     require(pending is not None and pending.owner == owner and pending.declaration == name and
-                            obj["required_type"] == pending.root, "Type payload is not bound to this AXIOMS record")
+                            same_json(obj["required_type"], pending.root),
+                            "Type payload is not bound to this AXIOMS record")
                     n = pending.number
                     out = {"schema": SCHEMA, "tables": pending.raw_tables, "root": pending.root}
                     (a.output / f"payload-{n:02d}.json").write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")) + "\n")
