@@ -121,7 +121,7 @@ theorem nonempty_finiteFramedCorrections [Finite ι]
   choose κ hκ C₀ hC₀ N₀ hN₀ hErr using fun i ↦ (hResidual i).centreEstimate
   let remainder (i : ι) := familyRemainderBound (T i) hδ
   let start (i : ι) := max (A i).neck (N₀ i)
-  letI : ∀ p : FramedFiniteParameter T phase A,
+  let : ∀ p : FramedFiniteParameter T phase A,
       CompleteSpace (framedFiniteSource T phase A p) := fun p ↦
     Submodule.topologicalClosure.completeSpace _
   obtain ⟨S⟩ := nonempty_finiteSliceCorrections
