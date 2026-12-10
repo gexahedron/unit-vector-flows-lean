@@ -1,0 +1,95 @@
+﻿2026-12-10T13:56:06.7008510Z Current runner version: '2.338.2'
+2026-12-10T13:56:06.7027120Z ##[group]Runner Image Provisioner
+2026-12-10T13:56:06.7027754Z Hosted Compute Agent
+2026-12-10T13:56:06.7028181Z Version: 20261111.635
+2026-12-10T13:56:06.7028633Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-10T13:56:06.7029174Z Build Date: 2026-11-11T01:49:01Z
+2026-12-10T13:56:06.7029723Z Worker ID: {fa5dfcf0-c39d-40af-8b81-87c7a8bda065}
+2026-12-10T13:56:06.7030222Z Region: us-west-2
+2026-12-10T13:56:06.7030605Z Cloud: AWS
+2026-12-10T13:56:06.7030978Z ##[endgroup]
+2026-12-10T13:56:06.7031976Z ##[group]Operating System
+2026-12-10T13:56:06.7032732Z Ubuntu
+2026-12-10T13:56:06.7033116Z 24.04.5
+2026-12-10T13:56:06.7033458Z LTS
+2026-12-10T13:56:06.7033844Z ##[endgroup]
+2026-12-10T13:56:06.7034224Z ##[group]Runner Image
+2026-12-10T13:56:06.7034695Z Image: ubuntu-24.04
+2026-12-10T13:56:06.7035082Z Version: 20261129.29.1
+2026-12-10T13:56:06.7036004Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-10T13:56:06.7037081Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2026-12-10T13:56:06.7037770Z ##[endgroup]
+2026-12-10T13:56:06.7038533Z ##[group]GITHUB_TOKEN Permissions
+2026-12-10T13:56:06.7040265Z Contents: write
+2026-12-10T13:56:06.7040713Z Metadata: read
+2026-12-10T13:56:06.7041069Z ##[endgroup]
+2026-12-10T13:56:06.7043134Z Secret source: Actions
+2026-12-10T13:56:06.7043779Z Cache mode: write
+2026-12-10T13:56:06.7044290Z Prepare workflow directory
+2026-12-10T13:56:06.7271636Z Prepare all required actions
+2026-12-10T13:56:06.7351472Z Complete job name: prepare-unreferenced-integration
+2026-12-10T13:56:06.8086318Z ##[group]Run set -euo pipefail
+2026-12-10T13:56:06.8086966Z [36;1mset -euo pipefail[0m
+2026-12-10T13:56:06.8087424Z [36;1mpython3 -I - <<'PY'[0m
+2026-12-10T13:56:06.8088124Z [36;1mimport base64, hashlib, json, os, pathlib, re, subprocess, sys, tempfile[0m
+2026-12-10T13:56:06.8088750Z [36;1mimport urllib.request[0m
+2026-12-10T13:56:06.8089219Z [36;1m[0m
+2026-12-10T13:56:06.8089701Z [36;1mclass NoRedirect(urllib.request.HTTPRedirectHandler):[0m
+2026-12-10T13:56:06.8090430Z [36;1m    def redirect_request(self, req, fp, code, msg, headers, newurl):[0m
+2026-12-10T13:56:06.8091062Z [36;1m        return None[0m
+2026-12-10T13:56:06.8091525Z [36;1m[0m
+2026-12-10T13:56:06.8092010Z [36;1mhelper_blob = "d4e7e08bfcad74f7f944490bf5a2bdedd0220196"[0m
+2026-12-10T13:56:06.8093033Z [36;1mhelper_sha256 = "4a1a6d7ac056796862322ceffdedff7fa94a64f0db175cedae5522df61f52d8d"[0m
+2026-12-10T13:56:06.8093722Z [36;1mhelper_bytes = 60968[0m
+2026-12-10T13:56:06.8094321Z [36;1mseed_blob = "3161a7d0f5e2b9d891fbe36b14295fc9ff6b5bbf"[0m
+2026-12-10T13:56:06.8095059Z [36;1mseed_sha256 = "4bff59bc651e75f7b6491125c5f7d813052b0f8c633ee8a4ec86f583d4dae593"[0m
+2026-12-10T13:56:06.8095739Z [36;1mseed_bytes = 4270[0m
+2026-12-10T13:56:06.8096249Z [36;1mif not (re.fullmatch(r'[0-9a-f]{40}', helper_blob) and[0m
+2026-12-10T13:56:06.8096881Z [36;1m        re.fullmatch(r'[0-9a-f]{64}', helper_sha256) and[0m
+2026-12-10T13:56:06.8097462Z [36;1m        re.fullmatch(r'[0-9a-f]{40}', seed_blob) and[0m
+2026-12-10T13:56:06.8098151Z [36;1m        re.fullmatch(r'[0-9a-f]{64}', seed_sha256) and[0m
+2026-12-10T13:56:06.8098799Z [36;1m        0 < helper_bytes <= 131072 and 0 < seed_bytes <= 262144):[0m
+2026-12-10T13:56:06.8099510Z [36;1m    raise SystemExit("Unconfigured or invalid immutable input pins")[0m
+2026-12-10T13:56:06.8100433Z [36;1murl = "https://api.github.com/repos/gexahedron/unit-vector-flows-lean/git/blobs/" + helper_blob[0m
+2026-12-10T13:56:06.8101253Z [36;1mrequest = urllib.request.Request(url, headers={[0m
+2026-12-10T13:56:06.8101928Z [36;1m    "Authorization": "Bearer " + os.environ["GITHUB_TOKEN"],[0m
+2026-12-10T13:56:06.8102740Z [36;1m    "Accept": "application/vnd.github+json",[0m
+2026-12-10T13:56:06.8103279Z [36;1m    "X-GitHub-Api-Version": "2022-11-28",[0m
+2026-12-10T13:56:06.8103917Z [36;1m    "User-Agent": "energy-current-main-integration-bootstrap-f3f9",[0m
+2026-12-10T13:56:06.8104660Z [36;1m})[0m
+2026-12-10T13:56:06.8105282Z [36;1mopener = urllib.request.build_opener(urllib.request.ProxyHandler({}), NoRedirect())[0m
+2026-12-10T13:56:06.8106039Z [36;1mwith opener.open(request, timeout=60) as response:[0m
+2026-12-10T13:56:06.8106576Z [36;1m    if response.status != 200:[0m
+2026-12-10T13:56:06.8107144Z [36;1m        raise SystemExit("Pinned preparer HTTP status mismatch")[0m
+2026-12-10T13:56:06.8107718Z [36;1m    raw = response.read(278529)[0m
+2026-12-10T13:56:06.8108159Z [36;1mif len(raw) > 278528:[0m
+2026-12-10T13:56:06.8108722Z [36;1m    raise SystemExit("Pinned preparer response exceeds bound")[0m
+2026-12-10T13:56:06.8109293Z [36;1mdata = json.loads(raw)[0m
+2026-12-10T13:56:06.8109897Z [36;1mif data.get("sha") != helper_blob or data.get("encoding") != "base64":[0m
+2026-12-10T13:56:06.8110577Z [36;1m    raise SystemExit("Pinned preparer Git identity mismatch")[0m
+2026-12-10T13:56:06.8111304Z [36;1mcontent = base64.b64decode("".join(data["content"].split()), validate=True)[0m
+2026-12-10T13:56:06.8112097Z [36;1mheader = b"blob " + str(len(content)).encode("ascii") + b"\0"[0m
+2026-12-10T13:56:06.8112994Z [36;1mif (len(content) != helper_bytes or data.get("size") != helper_bytes or[0m
+2026-12-10T13:56:06.8113705Z [36;1m    hashlib.sha256(content).hexdigest() != helper_sha256 or[0m
+2026-12-10T13:56:06.8114425Z [36;1m    hashlib.sha1(header + content).hexdigest() != helper_blob):[0m
+2026-12-10T13:56:06.8115087Z [36;1m    raise SystemExit("Pinned preparer bytes mismatch")[0m
+2026-12-10T13:56:06.8116037Z [36;1mwith tempfile.TemporaryDirectory(prefix="energy-current-main-helper-", dir="/tmp") as directory:[0m
+2026-12-10T13:56:06.8116955Z [36;1m    path = pathlib.Path(directory) / "prepare_current_main_integration.py"[0m
+2026-12-10T13:56:06.8117586Z [36;1m    path.write_bytes(content)[0m
+2026-12-10T13:56:06.8118366Z [36;1m    subprocess.run([sys.executable, "-I", str(path),[0m
+2026-12-10T13:56:06.8119020Z [36;1m                    "--seed-blob", seed_blob, "--seed-sha256", seed_sha256,[0m
+2026-12-10T13:56:06.8119700Z [36;1m                    "--seed-bytes", str(seed_bytes)], check=True)[0m
+2026-12-10T13:56:06.8120226Z [36;1mPY[0m
+2026-12-10T13:56:09.5039697Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-10T13:56:09.5040386Z env:
+2026-12-10T13:56:09.5043108Z   GITHUB_TOKEN: ***
+2026-12-10T13:56:09.5043529Z ##[endgroup]
+2026-12-10T13:56:12.1919051Z ENERGY_CURRENT_MAIN_INPUT_SNAPSHOT_JSON {"main_commit":"188fe6093c418124f56034e20da6e59f71b024e6","main_tree":"61729b0d6bcb1c83d0ef026c8ad3b32d30597a12","accepted_proof_source_commit":"a28a9a0d9208e82a3b438a48ca3500458aa3a452","accepted_tree":"8b7e0a94e5db7ffbdc2f95a82a9094ac8667463a","old_compile_input_paths_checked":11148,"changed_old_inputs":[{"path":"JainFirst/Pairwise/NativeRelativeContinuationSectionMovingAttachment.lean","accepted":["100644","blob","ef80048bcd57012e9fc7eff55fb47b3eced98017"],"current":["100644","blob","ae95ac4149ed370a9b7e77589761ff67eb75a1ee"]},{"path":"JainFirst/Pairwise/NativeRelativeContinuationSectionMovingSelectedAttachment.lean","accepted":["100644","blob","8cd59791d9e0cbe9bf058570efe23cba828a235b"],"current":["100644","blob","8cacd7bfdd2845d6564cc0552735e85ae3fd0f54"]}]}
+2026-12-10T14:01:20.0570480Z ENERGY_CURRENT_MAIN_PREPARATION_FAILED TimeoutExpired: Command '['git', '-c', 'http.followRedirects=false', '-c', 'http.proxy=', '-c', 'credential.helper=', '-c', 'core.hooksPath=/dev/null', '-c', 'core.fsmonitor=false', '-c', 'core.autocrlf=false', '-c', 'core.attributesFile=/dev/null', '-c', 'protocol.file.allow=never', '-c', 'protocol.ext.allow=never', 'restore', '--source=188fe6093c418124f56034e20da6e59f71b024e6', '--worktree', '--pathspec-from-file=/tmp/energy-current-main-8ugh_aqy/hydrate-pathspec.nul', '--pathspec-file-nul']' timed out after 300 seconds
+2026-12-10T14:01:20.2947535Z Traceback (most recent call last):
+2026-12-10T14:01:20.2948005Z   File "<stdin>", line 46, in <module>
+2026-12-10T14:01:20.2949081Z   File "/usr/lib/python3.12/subprocess.py", line 571, in run
+2026-12-10T14:01:20.3301249Z     raise CalledProcessError(retcode, process.args,
+2026-12-10T14:01:20.3302839Z subprocess.CalledProcessError: Command '['/usr/bin/python3', '-I', '/tmp/energy-current-main-helper-vyybmfin/prepare_current_main_integration.py', '--seed-blob', '3161a7d0f5e2b9d891fbe36b14295fc9ff6b5bbf', '--seed-sha256', '4bff59bc651e75f7b6491125c5f7d813052b0f8c633ee8a4ec86f583d4dae593', '--seed-bytes', '4270']' returned non-zero exit status 1.
+2026-12-10T14:01:20.3484283Z ##[error]Process completed with exit code 1.
+2026-12-10T14:01:20.3615258Z Cleaning up orphan processes

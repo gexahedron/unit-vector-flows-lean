@@ -168,9 +168,9 @@ def clean_env():
     return result
 
 
-def run(args, cwd, timeout=180, limit=MAX_TREE_BYTES):
+def run(args, cwd, timeout=180, limit=MAX_TREE_BYTES, input_bytes=None):
     result = subprocess.run(args, cwd=cwd, env=clean_env(), stdout=subprocess.PIPE,
-                            stderr=subprocess.STDOUT, timeout=timeout, check=False)
+                            stderr=subprocess.STDOUT, timeout=timeout, check=False, input=input_bytes)
     need(len(result.stdout) <= limit, "Command output exceeds bound")
     if result.returncode:
         # Commands contain only fixed public URLs and paths. Their environment has
@@ -393,6 +393,24 @@ class Materializer:
         for path in chosen:
             safe_path(path)
             need(self.inventory.get(path, ())[:2] in (("100644", "blob"), ("100755", "blob")), "Required input is missing or not a regular blob: " + path)
+        # Request only these pinned blob objects, in bounded stdin batches. This
+        # avoids restore's repeated single-object promisor fetches. Empty refmap
+        # and source-only OIDs give no destination refs; no token reaches Git.
+        blob_ids = sorted({self.inventory[path][2] for path in chosen})
+        need(all(SHA1.fullmatch(sha) for sha in blob_ids), "Invalid hydration blob ID")
+        print("ENERGY_INPUT_HYDRATION_PREFETCH_JSON " + json.dumps({
+            "main_commit": self.main, "paths": len(chosen), "unique_blobs": len(blob_ids),
+            "batch_limit": 2048, "status": "starting"}, sort_keys=True), flush=True)
+        for offset in range(0, len(blob_ids), 2048):
+            requested = ("\n".join(blob_ids[offset:offset+2048]) + "\n").encode("ascii")
+            run(GIT + ["-c", "fetch.negotiationAlgorithm=noop", "fetch", "--quiet",
+                       "--no-tags", "--no-write-fetch-head", "--no-auto-maintenance",
+                       "--no-write-commit-graph", "--recurse-submodules=no", "--refmap=",
+                       "--filter=blob:none", "--stdin", "origin"], self.repo,
+                timeout=300, limit=1048576, input_bytes=requested)
+        print("ENERGY_INPUT_HYDRATION_PREFETCH_JSON " + json.dumps({
+            "main_commit": self.main, "paths": len(chosen), "unique_blobs": len(blob_ids),
+            "status": "fetched"}, sort_keys=True), flush=True)
         pathspec = self.work / "hydrate-pathspec.nul"
         pathspec.write_bytes(b"".join((":(literal)" + p).encode() + b"\0" for p in chosen))
         run(GIT + ["restore", "--source=" + self.main, "--worktree", "--pathspec-from-file=" + str(pathspec), "--pathspec-file-nul"], self.repo, timeout=300, limit=1048576)

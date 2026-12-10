@@ -1,0 +1,124 @@
+{
+  "schema": "cylindrical-energy-current-main-hydration-delta-review/v1",
+  "status": "PASS for the exact two-hunk hydration source change and three workflow helper-pin changes",
+  "reviewer": "independent final_review agent",
+  "prior_source_review": {
+    "path": "docs/validation/cylindrical-continuation-energy-f3f9/transport-tools/current-main-native-closure-exception-independent-review.json",
+    "bytes": 14860,
+    "sha256": "9ec6a88a7fab86df275b5ecd680baf390492f775ef29dc8e5c7922a7c6b84cfc",
+    "git_blob": "ea1e46f7cc1d111939191e428cc5b1f7f730e96d"
+  },
+  "prior_helper": {
+    "bytes": 60968,
+    "sha256": "4a1a6d7ac056796862322ceffdedff7fa94a64f0db175cedae5522df61f52d8d",
+    "git_blob": "d4e7e08bfcad74f7f944490bf5a2bdedd0220196"
+  },
+  "reviewed_helper": {
+    "path": "docs/validation/cylindrical-continuation-energy-f3f9/transport-tools/prepare_current_main_integration.py",
+    "bytes": 62421,
+    "sha256": "2857c50e2c75d03d6356c66e5a7dd7f314189b1444706677c53c68e1e21730cd",
+    "git_blob": "549df644a53554ae9ed4c4caa37d28b9a6432832",
+    "actual_remote_readback_passed": true
+  },
+  "reviewed_workflow": {
+    "path": "docs/validation/cylindrical-continuation-energy-f3f9/transport-tools/current-main-integration-workflow.configured.yml",
+    "bytes": 4074,
+    "sha256": "52003d1ed2f9916d6e2a37990f4bc36606fe442ca6b3e3a4ae00d904762193a9",
+    "git_blob": "c2468d2dfd1f7003a2276bbedcec62b3e284aee3",
+    "actual_remote_readback_passed": true
+  },
+  "failure_evidence": {
+    "path": "docs/validation/cylindrical-continuation-energy-f3f9/current-main-preparer-failed-run-48561817859/authentication.json",
+    "bytes": 6100,
+    "sha256": "41389afe83f30a605215c94e420e26102c1fd7eedf9d2566ed5ab3a9f349e009",
+    "git_blob": "23b92a7935a30e0206c894a2f77e99f91fabb1b2",
+    "run": 48561817859,
+    "attempt": 1,
+    "job": 149205904024,
+    "observed_failure": "git restore of the selected immutable main188 inputs timed out after 300 seconds; no builder or candidate was reached"
+  },
+  "complete_diff_review": {
+    "unified_diff_read_in_full": true,
+    "source_hunks": 2,
+    "diff_sha256": "b42f46661e397fc6f79f3500cb1720d17cb03357c7a663fa238011c1e0fc650d",
+    "changed_existing_definitions": [
+      "run",
+      "Materializer.hydrate"
+    ],
+    "all_other_top_level_ast_nodes_and_Materializer_methods_identical": true,
+    "main_and_all_mathematical_metadata_publication_guards_identical": true,
+    "syntax_parsed_without_execution": true
+  },
+  "stdin_extension": {
+    "change": "run accepts optional input_bytes and forwards it directly to subprocess.run(input=...).",
+    "existing_calls": "The default None preserves the existing subprocess input behavior.",
+    "no_shell": true,
+    "clean_environment_unchanged": true,
+    "return_code_output_bound_and_timeout_checks_unchanged": true
+  },
+  "hydration_review": {
+    "selection": "The existing canonical selected-path set and regular-blob mode/type checks run first. The patch takes only their immutable current-inventory blob IDs, deduplicates and sorts them, and validates every full lowercase 40-hex identity.",
+    "batches": {
+      "maximum_ids": 2048,
+      "maximum_stdin_bytes": 83968,
+      "encoding": "ASCII",
+      "format": "one exact source-only object ID per line"
+    },
+    "fixed_command_options": [
+      "-c fetch.negotiationAlgorithm=noop",
+      "fetch",
+      "--quiet",
+      "--no-tags",
+      "--no-write-fetch-head",
+      "--no-auto-maintenance",
+      "--no-write-commit-graph",
+      "--recurse-submodules=no",
+      "--refmap=",
+      "--filter=blob:none",
+      "--stdin",
+      "origin"
+    ],
+    "remote": "The existing fixed public repository origin; no token is propagated to Git.",
+    "no_new_ref_destination": "Every supplied refspec is solely a validated object ID, with no destination, wildcard or option syntax. Empty refmap, disabled tag following and suppressed FETCH_HEAD keep this a local object retrieval step.",
+    "bounds": "Each fetch retains a 300-second timeout and one-megabyte command-output limit; the existing workflow timeout remains unchanged.",
+    "restoration": "The exact original literal NUL-separated pathspec and git restore command follow the prefetch unchanged.",
+    "postconditions_preserved": [
+      "required path is a file and not a symlink",
+      "resolved path stays inside the isolated repository",
+      "per-file byte limit",
+      "actual hydrated Git blob equals the pinned main inventory",
+      "file identity record",
+      "aggregate materialization byte limit",
+      "closed metadata input rounds and file-count bound"
+    ],
+    "diagnostics": "The helper emits the fixed main SHA, selected path count, distinct blob count and prefetch starting/fetched status.",
+    "no_new_no_lazy_fetch_version_dependency": true,
+    "performance_scope": "This changes retrieval order for the same selected blobs. It is intended to avoid repeated lazy fetches during restore; its actual performance and resulting candidate still require a successful new provider run."
+  },
+  "official_git_documentation": {
+    "url": "https://git-scm.com/docs/git-fetch",
+    "independently_opened": true,
+    "supported_semantics": [
+      "--stdin accepts one refspec per line.",
+      "A full hexadecimal object name can be a refspec source; an omitted destination supplies no destination ref.",
+      "An empty --refmap ignores configured mappings in favor of the supplied refspecs.",
+      "--no-write-fetch-head suppresses FETCH_HEAD, --no-tags disables automatic tag following, and --recurse-submodules=no disables submodule fetching.",
+      "The negative maintenance and commit-graph options disable those optional fetch follow-up operations."
+    ]
+  },
+  "workflow_review": {
+    "exact_prior_workflow_restored_by_reversing_only_three_helper_pin_substitutions": true,
+    "unchanged_seed": {
+      "git_blob": "3161a7d0f5e2b9d891fbe36b14295fc9ff6b5bbf",
+      "sha256": "4bff59bc651e75f7b6491125c5f7d813052b0f8c633ee8a4ec86f583d4dae593",
+      "bytes": 4270
+    },
+    "unchanged_activation_branch": "refs/heads/astra/energy-current-main-prepare-f3f9",
+    "exact_repository_push_and_attempt_one_guards_unchanged": true,
+    "permissions_concurrency_runner_timeout_and_bootstrap_unchanged": true
+  },
+  "unchanged_acceptance_boundary": "The accepted proof remains source a28a9a0d9208e82a3b438a48ca3500458aa3a452 and its original run 48502473923. The fixed two-path exception, actual native dependency evidence, original action and five prerequisites, paper/reference checks, README correction, normal builder/promoter pins, peer preservation and object-only publication logic are unchanged.",
+  "runtime_status": "No execution of this revised preparer is claimed by this review. Actual immutable source readback, completed provider output and independent candidate inventory/metadata review remain required.",
+  "no_lean_build_or_cache_mutation": true,
+  "no_source_metadata_status_or_ref_mutation_by_reviewer": true
+}
