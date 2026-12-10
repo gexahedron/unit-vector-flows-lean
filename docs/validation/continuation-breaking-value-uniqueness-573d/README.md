@@ -19,3 +19,9 @@ Four implementation modules are written: Core, Family, Classes and Paper. They i
 ## Executor replacement and recovery
 
 The full local executor was replaced during the fifth audit attempt. The four mathematical modules remain durable in GitHub and unchanged; the final independently reviewed audit transport change has been reconstructed byte-for-byte. No exhaustive audit run has been accepted. The vanished raw local receipts and archives are not replaced with synthetic evidence. `executor-reset-checkpoint.json` records observed outcomes, exact source hashes and the remaining Audit root. The action stays Open and PR #199 remains draft pending a complete accepted validation run.
+
+## Recovered review records
+
+`original-contract-recovery-review.md` and `build-controls-recovery-review.md` distinguish completed source/control reviews from missing execution evidence. `failure-history-observations.json` records the failed and interrupted attempts without manufacturing receipts. `main-30df-recovery-review.json` records the peer-main comparison and its limits. The genuine retrieved Git tree is preserved in the two ordered `main-30df-source-tree.json.gz.part*` files; `main-30df-source-tree-receipt.json` gives their exact hashes and reconstruction instructions.
+
+`hosted-recovery-review.md` records an independently verified successful donor run and the existing common hosted validation route. The separate scoped recovery workflow retains the unchanged common compiler gate and freshly checks all five owned roots. Its results require the same independent original-contract and exhaustive-audit review before any blueprint promotion. `audit-memory-contingency.md` is only a possible reporting optimization, not an implemented change or an accepted result.
