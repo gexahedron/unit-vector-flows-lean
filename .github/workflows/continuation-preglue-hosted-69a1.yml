@@ -1,0 +1,132 @@
+name: Verify exact parallel continuation preglue evidence 69a1
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [codex/verify-continuation-preglue-parallel-69a1]
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: continuation-preglue-hosted-parallel-69a1-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    outputs:
+      blob_transport: ${{ steps.pin.outputs.blob_transport }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          path: controller
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/workflows/continuation-preglue-hosted-69a1.yml
+            /ci/lean/continuation-preglue-hosted-69a1.json
+            /tools/lean/continuation_preglue_collect_69a1.py
+            /tools/lean/continuation_preglue_verify_parallel_69a1.py
+            /tools/lean/continuation_preglue_hosted_69a1.py
+            /tools/lean/continuation_preglue_blob_transport_69a1.py
+      - name: Reject unfilled pins and bind the reviewed executables
+        id: pin
+        run: python3 controller/tools/lean/continuation_preglue_hosted_69a1.py prepare
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ steps.pin.outputs.source }}
+          path: source
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /JainFirst/Unconditional/ContinuationPreglueCloseness/
+            /ci/lean/contributions/continuation-preglue-closeness-20261210-69a1.json
+            /tools/lean/continuation_preglue_retry_preflight_69a1.py
+            /ci/lean/continuation-preglue-checkpoint-retry-69a1.json
+            /tools/lean/ci.py
+            /tools/lean/lean_gate.py
+            /.github/workflows/lean-ci.yml
+            /lean-toolchain
+            /lakefile.toml
+            /lake-manifest.json
+            /docs/validation/continuation-preglue-closeness-69a1/source-review-paper_review.md
+            /docs/validation/continuation-preglue-closeness-69a1/source-review-frontier.md
+      - name: Run the unchanged reviewed collector
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_HOST: github.com
+        run: |
+          python3 controller/tools/lean/continuation_preglue_collect_69a1.py \
+            --pin hosted-review/collector-pin.json --source source --output recovered
+      - name: Preserve the original bounded packet before verification
+        if: always() && steps.pin.outcome == 'success'
+        uses: actions/upload-artifact@v4
+        with:
+          name: continuation-preglue-hosted-raw-${{ github.run_id }}-${{ github.run_attempt }}
+          path: recovered/evidence/
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 30
+          compression-level: 6
+      - name: Bind the exact original job and artifact, then run the reviewed push verifier
+        if: always() && steps.pin.outcome == 'success'
+        run: python3 controller/tools/lean/continuation_preglue_hosted_69a1.py review
+      - name: Preserve the complete verifier report and log on every outcome
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: continuation-preglue-hosted-review-${{ github.run_id }}-${{ github.run_attempt }}
+          path: hosted-review/
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 30
+          compression-level: 6
+
+  immutable-blobs:
+    needs: verify
+    if: always() && needs.verify.outputs.blob_transport == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          path: controller
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/workflows/continuation-preglue-hosted-69a1.yml
+            /ci/lean/continuation-preglue-hosted-69a1.json
+            /tools/lean/continuation_preglue_collect_69a1.py
+            /tools/lean/continuation_preglue_verify_parallel_69a1.py
+            /tools/lean/continuation_preglue_hosted_69a1.py
+            /tools/lean/continuation_preglue_blob_transport_69a1.py
+      - uses: actions/download-artifact@v4
+        with:
+          name: continuation-preglue-hosted-raw-${{ github.run_id }}-${{ github.run_attempt }}
+          path: transport-input/evidence
+      - uses: actions/download-artifact@v4
+        with:
+          name: continuation-preglue-hosted-review-${{ github.run_id }}-${{ github.run_attempt }}
+          path: transport-input/review
+      - name: Store unchanged bounded members as immutable Git blobs only
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_HOST: github.com
+        run: python3 controller/tools/lean/continuation_preglue_blob_transport_69a1.py
+      - name: Preserve the immutable index, including any partial transport failure
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: continuation-preglue-hosted-blob-index-${{ github.run_id }}-${{ github.run_attempt }}
+          path: blob-export/
+          if-no-files-found: error
+          retention-days: 30
+          compression-level: 6
