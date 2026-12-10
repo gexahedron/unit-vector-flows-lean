@@ -45,7 +45,7 @@ variable {E W H M : Type}
   [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [NormedAddCommGroup W] [NormedSpace ℝ W] [FiniteDimensional ℝ W]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
-  [TopologicalSpace M] [ChartedSpace H M]
+  [MetricSpace M] [ChartedSpace H M]
   {i : SmoothEmbedding I 𝓘(ℝ, W) ∞ M W} {u : C(Square, M)}
   (F G : CobordismFixedBoundaryAmbientFrame i u)
 
