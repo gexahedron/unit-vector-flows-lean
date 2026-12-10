@@ -2,8 +2,9 @@
 """Arrange the existing proof DAG in fixed, classified panels.
 
 Called only by an explicitly requested freeze or relayout. Ordinary builds
-reuse the stored geometry. Panel-internal arrows use Graphviz's DAG routing;
-links between panels retain their original endpoints and remain unobtrusive.
+reuse the stored geometry. Panel ranks respect the full DAG, including paths
+through other panels. Every link uses the shared snark-atlas bend geometry and
+avoids nodes and panel headings.
 """
 
 import copy
@@ -27,6 +28,14 @@ def quote(value):
     return json.dumps(value, ensure_ascii=False)
 
 
+def edge_key(group):
+    """Graphviz includes visual port names in titles; publish only node IDs."""
+    title = group.find(f'{{{NS}}}title')
+    source, target = title.text.split('->')
+    title.text = source.removesuffix(':s') + '->' + target.removesuffix(':n')
+    return title.text
+
+
 def pale_color(value):
     rgb = [int(value.lstrip("#")[i:i + 2], 16) for i in (0, 2, 4)]
     return "#" + "".join(f"{round(.09 * c + .91 * 255):02x}" for c in rgb)
@@ -36,11 +45,33 @@ def label(node):
     return "\n".join(textwrap.wrap(node.get("label", node["title"]), 27))
 
 
-def local_layout(nodes, direction):
+def ancestor_sets(nodes):
+    """Full mathematical ancestry, used only to constrain visual ranks."""
+    lookup = {node['id']: node for node in nodes}
+    ancestors, active = {}, set()
+
+    def visit(key):
+        if key in ancestors:
+            return ancestors[key]
+        assert key not in active, f'Dependency cycle: {key}'
+        active.add(key)
+        result = set(lookup[key]['needs'])
+        for dependency in lookup[key]['needs']:
+            result.update(visit(dependency))
+        active.remove(key)
+        ancestors[key] = result
+        return result
+
+    for key in lookup:
+        visit(key)
+    return ancestors
+
+
+def local_layout(nodes, direction, ancestors):
     ids = {n["id"] for n in nodes}
     lines = ["digraph panel {", f'graph [rankdir={direction},pad=0,nodesep="0.35",ranksep="0.6"];',
              'node [shape=ellipse,fontname="Times-Roman",fontsize=13,margin="0.11,0.06",height=0.36];',
-             'edge [color="#8c98a2",arrowsize=0.55,penwidth=0.7];']
+             'edge [color="#8c98a2",arrowsize=0.55,penwidth=0.7,tailport=s,headport=n];']
     for node in nodes:
         shape = ',shape=box,penwidth=2' if node['id'] == 'target' else ''
         lines.append(f'{quote(node["id"])} [label={quote(label(node))}{shape}];')
@@ -48,6 +79,13 @@ def local_layout(nodes, direction):
         for dep in node["needs"]:
             if dep in ids:
                 lines.append(f'{quote(dep)} -> {quote(node["id"])};')
+        # A dependency may leave this panel and return. Keep that ancestor above
+        # its result too; these invisible constraints are not mathematical edges.
+        local_ancestors = ancestors[node['id']] & ids
+        covered = set().union(*(ancestors[key] for key in local_ancestors))
+        nearest = local_ancestors - covered - set(node['needs'])
+        for dep in sorted(nearest):
+            lines.append(f'{quote(dep)} -> {quote(node["id"])} [style=invis];')
     lines.append("}")
     source = "\n".join(lines)
     output = subprocess.run(["dot", "-Tplain"], input=source, text=True,
@@ -63,9 +101,9 @@ def local_layout(nodes, direction):
     return result
 
 
-def choose_panel_layout(nodes):
+def choose_panel_layout(nodes, ancestors):
     """Keep prerequisites above their results in every panel."""
-    return local_layout(nodes, "TB")
+    return local_layout(nodes, "TB", ancestors)
 
 
 def pack_items(items, target_width, gap=30):
@@ -85,6 +123,7 @@ def pack_items(items, target_width, gap=30):
 def render(data, classification):
     nodes = data["nodes"]
     lookup = {n["id"]: n for n in nodes}
+    ancestors = ancestor_sets(nodes)
     areas = copy.deepcopy(classification["areas"])
     declared = [key for area in areas for panel in area["panels"] for key in panel["nodeIds"]]
     assert len(declared) == len(set(declared)) == len(nodes)
@@ -92,10 +131,11 @@ def render(data, classification):
     area_of = {key: a["id"] for a in areas for p in a["panels"] for key in p["nodeIds"]}
     for area in areas:
         for panel in area["panels"]:
-            layout = choose_panel_layout([lookup[key] for key in panel["nodeIds"]])
+            layout = choose_panel_layout([lookup[key] for key in panel["nodeIds"]], ancestors)
             panel["layout"] = layout
             panel["width"] = layout["width"] + 44
-            panel["height"] = layout["height"] + 68
+            # Leave a routing lane between the heading and top incoming ports.
+            panel["height"] = layout["height"] + 88
         count = len(area["panels"])
         cap = 5400 if count >= 7 else 3900 if count >= 3 else 3100
         width, height = pack_items(area["panels"], cap)
@@ -128,25 +168,15 @@ def render(data, classification):
     width += 320
     height += 320
     positions = {}
-    local_edges = {}
     lines = ["digraph blueprint {",
              'graph [layout=neato,notranslate=true,bgcolor="transparent",pad=0,overlap=true,sep="+0",splines=line,outputorder="edgesfirst"];',
              'node [shape=ellipse,style=filled,fontname="Times-Roman",fontsize=13,margin="0.11,0.06",height=0.36,penwidth=1];',
-             'edge [color="#929da6",arrowsize=0.55,penwidth=0.7];']
+             'edge [color="#929da6",arrowsize=0.55,penwidth=0.7,tailport=s,headport=n];']
     for area in areas:
         for panel in area["panels"]:
             ox = area["x"] + 30 + panel["x"] + 22
-            oy = area["y"] + 66 + panel["y"] + 46
+            oy = area["y"] + 66 + panel["y"] + 66
             local = panel["layout"]
-            panel_svg = subprocess.run(['dot', '-Tsvg'], input=local['source'], text=True,
-                                       capture_output=True, check=True).stdout
-            panel_root = ET.fromstring(panel_svg[panel_svg.index('<svg'):])
-            for edge in panel_root.findall(f'.//{{{NS}}}g'):
-                if edge.get('class') == 'edge':
-                    key = edge.find(f'{{{NS}}}title').text
-                    edge.set('transform', f'translate({ox:.4f} {oy + local["height"] - height:.4f})')
-                    edge.set('opacity', '.72')
-                    local_edges[key] = edge
             for key, (x, y, w, h) in local["nodes"].items():
                 px = ox + x
                 py = height - (oy + local["height"] - y)
@@ -180,15 +210,8 @@ def render(data, classification):
         graph.remove(background)
     for old in list(graph):
         if old.get('class') == 'edge':
-            key = old.find(f'{{{NS}}}title').text
-            if key in local_edges:
-                replacement = local_edges[key]
-                replacement.set('id', old.get('id'))
-                index = list(graph).index(old)
-                graph.remove(old)
-                graph.insert(index, replacement)
-            else:
-                old.set('opacity', '.28')
+            edge_key(old)
+            old.set('opacity','.28')
     insert_at = 1
     for area in areas:
         g = ET.Element(f"{{{NS}}}g", {"class": "proof-area", "id": "area-" + area["id"],
@@ -215,6 +238,10 @@ def render(data, classification):
             graph.insert(insert_at, pg)
             insert_at += 1
     actual_nodes = {g.get("id", "").removeprefix("node-") for g in graph if g.get("class") == "node"}
+    from arrow_geometry import STYLE
+    from route_layout import route_edges
+    routing = route_edges(graph, areas, width, height)
+    svg.set('data-arrow-geometry',STYLE)
     for group in graph:
         if group.get("class") == "node":
             group.set("data-area-id", area_of[group.get("id").removeprefix("node-")])
@@ -225,7 +252,7 @@ def render(data, classification):
     return ET.tostring(svg, encoding="unicode") + "\n", dot, {
         "nodes": len(actual_nodes), "edges": len(actual_edges), "width": width, "height": height,
         "areas": [{k: a[k] for k in ("id", "title", "x", "y", "width", "height")} for a in areas],
-        "warnings": rendered.stderr}
+        "routing": routing, "warnings": rendered.stderr}
 
 
 def build_svg(data, config):
