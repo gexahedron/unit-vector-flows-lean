@@ -1,0 +1,68 @@
+{
+  "kind": "Bounded third halfstrip compiler repair",
+  "source_parent": "9604fd330a37eaf1ef0835668ad29a12be57a782",
+  "failed_run": 48666483451,
+  "attempt": 1,
+  "job": 149580872967,
+  "original_incremental_bytes": 13667,
+  "original_incremental_sha256": "c3c52c3084980b3ac83498b2743a4351aa6e67336e95356b721487d1cdcc075d",
+  "status": "UNCOMPILED; fresh acceptance still required",
+  "exact_reversible_source_changes": [
+    {
+      "path": "JainFirst/Floer/V4/PairExistence/SpatialTubeAmbientPairJet.lean",
+      "edits": [
+        {
+          "old": "theorem contDiffAt_ambientShift\n",
+          "new": "omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ W] [IsManifold I ∞ M] in\ntheorem contDiffAt_ambientShift\n",
+          "count": 1
+        },
+        {
+          "old": "theorem vertical_ambientShift\n",
+          "new": "omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ W] [IsManifold I ∞ M] in\ntheorem vertical_ambientShift\n",
+          "count": 1
+        },
+        {
+          "old": "    fderiv_comp_add_right ((shift, 0) : Point)\n",
+          "new": "    fderiv_comp_add_right (𝕜 := ℝ)\n      (f := fun q : Point ↦ i (T.tube (q, x))) (x := z) ((shift, 0) : Point)\n",
+          "count": 1
+        },
+        {
+          "old": "  let J : E →L[ℝ] E := A.complexStructure.tangentEndomorphism (z.2, y)\n",
+          "new": "  let J : E →L[ℝ] E :=\n    A.complexStructure.tangentEndomorphism ((z + (shift, 0)).2, y)\n",
+          "count": 1
+        },
+        {
+          "old": "    have hCompat (v : E) : Jt (z.2, i y) (L v) = L (J v) := hJ z.2 y v\n",
+          "new": "    have hTime : (z + ((shift, 0) : Point)).2 = z.2 := by\n      simp only [Prod.snd_add, add_zero]\n    have hCompat (v : E) : Jt (z.2, i y) (L v) = L (J v) := by\n      change Jt (z.2, i y) (L v) =\n        L (A.complexStructure.tangentEndomorphism ((z + (shift, 0)).2, y) v)\n      rw [hTime]\n      exact hJ z.2 y v\n",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "path": "JainFirst/Pairwise/NativeContinuationPreglueOrdinaryReadoutUniform.lean",
+      "edits": [
+        {
+          "old": "variable {P : StripData σ} {stage : Finset E}\n  {i o : mixedStageChord G P stage} (u : Strip P i o) {δ : ℝ}\n  {K : ContinuationData σ}\n  {lower upper : ChordInterval → Set Pt}\n  {lowerBrane upperBrane : ChordInterval → BraneData Iₛ Pt}\n  {input output : C(ChordInterval, Pt)}\n",
+          "new": "variable {P : StripData (sphereProductForm (Dart E))} {stage : Finset E}\n  {i o : mixedStageChord G P stage} (u : Strip P i o) {δ : ℝ}\n  {K : ContinuationData (sphereProductForm (Dart E))}\n  {lower upper : ChordInterval → Set (Dart E → UnitSphere)}\n  {lowerBrane upperBrane : ChordInterval →\n    BraneData (sphereProductModel (Dart E)) (Dart E → UnitSphere)}\n  {input output : C(ChordInterval, Dart E → UnitSphere)}\n",
+          "count": 1
+        }
+      ]
+    }
+  ],
+  "scope": [
+    "Pin scalar/function/point parameters of the exact mathlib translation-derivative theorem to the original function.",
+    "Retain the actual shifted transverse time in the local complex-structure map and prove its equality to the original time explicitly from zero transverse shift.",
+    "Omit only the three redundant section typeclasses which the original compiler reports unused in each of two auxiliary smoothness theorems. This strengthens those helpers; no geometric premise is added.",
+    "Expand the ambient section binder aliases to their exact original sphere-product types; this is a faithful elaboration-repair hypothesis, not an established diagnosis of the unreachable-body warnings. All C/W/shift/z parameters and both original readout bodies remain."
+  ],
+  "unchanged": [
+    "Other ten roots",
+    "Audit source and required declarations",
+    "Contribution manifest",
+    "Original comparison base c60df2aa0a2efcdb8dd458e29ba0ecc1c6442d76",
+    "Compiler options and acceptance gates",
+    "Original geometric data, weights, full radii, cutoffs and residual terms"
+  ],
+  "primary_api": "mathlib4 fc4f59e577feb1a4956671bc04ac18aaaf8cd842 Mathlib/Analysis/Calculus/FDeriv/Add.lean fderiv_comp_add_right; full pinned source read",
+  "full_action": "Open"
+}

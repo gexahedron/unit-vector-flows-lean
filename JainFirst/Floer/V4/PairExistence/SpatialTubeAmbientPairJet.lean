@@ -49,6 +49,7 @@ ambient embedding. All fibre coordinates and the tube itself are fixed. -/
 def ambientShift (shift : ℝ) (p : Point × E) : W :=
   i (T.tube (p.1 + (shift, 0), p.2))
 
+omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ W] [IsManifold I ∞ M] in
 theorem contDiffAt_ambientShift
     (hi : ContMDiff I 𝓘(ℝ, W) ∞ i)
     (shift : ℝ) {z : Point} (hz : z ∈ Floer.openStrip) {x : E}
@@ -64,6 +65,7 @@ theorem contDiffAt_ambientShift
   exact (hi.contMDiffAt.comp (z, x)
     ((T.tube_contMDiffAt_of_interior hz' hx).comp (z, x) hArg)).contDiffAt
 
+omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ W] [IsManifold I ∞ M] in
 theorem vertical_ambientShift
     (hi : ContMDiff I 𝓘(ℝ, W) ∞ i)
     (shift : ℝ) {z : Point} (hz : z ∈ Floer.openStrip) {x : E}
@@ -112,7 +114,8 @@ theorem horizontal_ambientShift
   rw [mfderiv_eq_fderiv] at h
   have hShift : fderiv ℝ (fun q : Point ↦ i (T.tube (q + (shift, 0), x))) z =
       fderiv ℝ (fun q : Point ↦ i (T.tube (q, x))) (z + (shift, 0)) :=
-    fderiv_comp_add_right ((shift, 0) : Point)
+    fderiv_comp_add_right (𝕜 := ℝ)
+      (f := fun q : Point ↦ i (T.tube (q, x))) (x := z) ((shift, 0) : Point)
   change fderiv ℝ (fun q : Point ↦ i (T.tube (q + (shift, 0), x))) z v = _
   rw [hShift]
   exact h
@@ -162,7 +165,8 @@ theorem tubeResidualH_ambientShift_eq_pair
   let a : E := mfderiv 𝓘(ℝ, Point) I (fun q : Point ↦ T.tube (q, x)) w (1, 0)
   let b : E := mfderiv 𝓘(ℝ, Point) I (fun q : Point ↦ T.tube (q, x)) w (0, 1)
   let H₀ : E := chordVectorField A z.2 y
-  let J : E →L[ℝ] E := A.complexStructure.tangentEndomorphism (z.2, y)
+  let J : E →L[ℝ] E :=
+    A.complexStructure.tangentEndomorphism ((z + (shift, 0)).2, y)
   have hRead (v : E) :
       cobordismFixedBoundary_smoothLeftInverse (vertical (T.ambientShift i shift) z x)
         (L v) = B v := T.ambientShift_reader_frame i hi hiInj shift hz hx v
@@ -176,7 +180,13 @@ theorem tubeResidualH_ambientShift_eq_pair
       T.vertical_ambientShift i hi shift hz hx]
     change L a + L (B.symm xs) +
       Jt (z.2, i y) (L b + L (B.symm xt) - X (z.2, i y)) = _
-    have hCompat (v : E) : Jt (z.2, i y) (L v) = L (J v) := hJ z.2 y v
+    have hTime : (z + ((shift, 0) : Point)).2 = z.2 := by
+      simp only [Prod.snd_add, add_zero]
+    have hCompat (v : E) : Jt (z.2, i y) (L v) = L (J v) := by
+      change Jt (z.2, i y) (L v) =
+        L (A.complexStructure.tangentEndomorphism ((z + (shift, 0)).2, y) v)
+      rw [hTime]
+      exact hJ z.2 y v
     have hXat : X (z.2, i y) = L H₀ := hX z.2 y
     rw [hXat, ← map_add L b (B.symm xt), ← map_sub L (b + B.symm xt) H₀,
       hCompat, ← map_add L a (B.symm xs),

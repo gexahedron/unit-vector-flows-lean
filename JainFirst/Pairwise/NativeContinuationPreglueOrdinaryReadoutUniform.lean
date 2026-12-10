@@ -66,12 +66,13 @@ local instance ordinaryPreglueJetProper : ProperSpace (F × (Point →L[ℝ] F))
   let _ : FiniteDimensional ℝ (Point →L[ℝ] F) := ContinuousLinearMap.finiteDimensional
   exact FiniteDimensional.proper ℝ (F × (Point →L[ℝ] F))
 
-variable {P : StripData σ} {stage : Finset E}
+variable {P : StripData (sphereProductForm (Dart E))} {stage : Finset E}
   {i o : mixedStageChord G P stage} (u : Strip P i o) {δ : ℝ}
-  {K : ContinuationData σ}
-  {lower upper : ChordInterval → Set Pt}
-  {lowerBrane upperBrane : ChordInterval → BraneData Iₛ Pt}
-  {input output : C(ChordInterval, Pt)}
+  {K : ContinuationData (sphereProductForm (Dart E))}
+  {lower upper : ChordInterval → Set (Dart E → UnitSphere)}
+  {lowerBrane upperBrane : ChordInterval →
+    BraneData (sphereProductModel (Dart E)) (Dart E → UnitSphere)}
+  {input output : C(ChordInterval, Dart E → UnitSphere)}
 
 /-- The original ordinary centre vertical derivative read in the
 actual preglue frame. It becomes a frame comparison on physical collars. -/
