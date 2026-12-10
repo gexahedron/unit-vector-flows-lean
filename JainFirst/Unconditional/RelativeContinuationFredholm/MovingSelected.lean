@@ -79,7 +79,13 @@ local instance selectedFredholmFeatureNormedSpace : NormedSpace ℝ Feature := b
 local instance selectedFredholmDerivativeNormedSpace : NormedSpace ℝ (Point →L[ℝ] Feature) := by
   let _ : SMulCommClass ℝ ℝ Feature := smulCommClass_self ℝ Feature
   exact ContinuousLinearMap.toNormedSpace
+-- Keep the same canonical Module structures visible to the finite-dimensional
+-- instance targets, as at the one-end coefficient supplier.
+local instance selectedFredholmDerivativeModule : Module ℝ (Point →L[ℝ] Feature) :=
+  (selectedFredholmDerivativeNormedSpace (edge := edge)).toModule
 local instance selectedFredholmJetNormedSpace : NormedSpace ℝ Jet := Prod.normedSpace
+local instance selectedFredholmJetModule : Module ℝ Jet :=
+  (selectedFredholmJetNormedSpace (edge := edge)).toModule
 local instance selectedFredholmJetFinite : FiniteDimensional ℝ Jet := by
   let _ : FiniteDimensional ℝ (Point →L[ℝ] Feature) := ContinuousLinearMap.finiteDimensional
   exact Module.Finite.prod
