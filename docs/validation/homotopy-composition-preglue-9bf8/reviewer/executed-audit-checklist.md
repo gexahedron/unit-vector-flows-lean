@@ -90,3 +90,6 @@ The Application df127960 candidate additionally expands the literal original mov
 
 
 The subsequent candidate bc60230c113b2c88cc644b4ee37a4ec546089d7f changes only the spelling of the original-height constant to its exact fully qualified NativeCylindricalOriginalEnds name. The same definition is present byte-for-byte at the accepted original regularity proof and at a328. Source review: ec6c643ae5425d3e590c1f2611232115cbc583ec. All source contracts, inventory and checker logic remain unchanged; this is a candidate pin refresh, not an execution or acceptance result.
+
+
+The next candidate cce77658fae7cc8abd4d701748f769ea6e9f896b changes only the two intended window projections in the same lower-brane quotation to ordinary, fully qualified NativeCylindricalTestWindow.H WB and NativeCylindricalTestWindow.C WB applications. The original buffered window and profile parameters are identical to the accepted canonical-brane producer. Source review: 47b234ff330901a8c9f92b2e7657a68afdda694f. Inventory, guards and execution requirements remain unchanged; this additional scalar pin refresh supplies no Lean/Audit acceptance.

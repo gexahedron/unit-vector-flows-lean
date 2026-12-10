@@ -1,0 +1,102 @@
+{
+  "schema": "composition-audit10a-first-diagnostic-recommendation-v1",
+  "reviewer": "gap_audit",
+  "status": "Execution recommendation only; no Audit staged, started or modified by this agent.",
+  "audit": {
+    "blob": "10a15b9186c9e6a6badefbe9bbbbc7772e7f5d3d",
+    "sha256": "0601a0d8b483def1b506c7a69da524936ae65717fc4c92c9d568906836a46bda"
+  },
+  "source_context": {
+    "commit": "84e6e9a7c3827fd0b679ad7747b17f3314639f56",
+    "Application_blob": "cce77658fae7cc8abd4d701748f769ea6e9f896b",
+    "Application_diagnostic": "PENDING",
+    "standard_run": 48581919144,
+    "attempt": 1,
+    "job": 149277692761
+  },
+  "completed_statistics": [
+    {
+      "path": "/tmp/jain-9bf8-native-validation/main-1796915137817994681/result.json",
+      "receipt_sha256": "438b41d82d85401724ab6253ad315c5af0991231762897b0f98a039e6c96ab77",
+      "module": "JainFirst.Unconditional.HomotopyCompositionPreglue.Main",
+      "source_blob": "3d65019b2f7aced3c7d1bbf2e0f983d4b86bd1e1",
+      "source_sha256": "e49b5abcfee9d69a5b9cbb6d4db0419e68a2620f92b35b8bee5e90378e2e5449",
+      "elapsed_seconds": 56.6068000793457,
+      "exit_code": 0,
+      "inputs_stable": true,
+      "lean_memory_mib": 3072,
+      "minimum_available_mib": 3584,
+      "available_mib_at_launch": 3758.296875,
+      "observed_children_max_rss_kib_including_preparation": 2032804
+    },
+    {
+      "path": "/tmp/jain-9bf8-native-validation/selectedlimits-1796915801066083242/result.json",
+      "receipt_sha256": "3ca42bddcc46069bd66293ef517ef41f09332af94ea96be1a8d69aab7413b0f3",
+      "module": "JainFirst.Unconditional.HomotopyCompositionPreglue.SelectedLimits",
+      "source_blob": "5a23f67d2d0d774d8b3a0b7fe19cfe147cd44870",
+      "source_sha256": "327f0c1e9047c40fb2a75fec1c9b0981ebecc6749de96a24a7eb299e4bde28ac",
+      "elapsed_seconds": 92.61109209060669,
+      "exit_code": 0,
+      "inputs_stable": true,
+      "lean_memory_mib": 2560,
+      "minimum_available_mib": 3072,
+      "available_mib_at_launch": 3439.99609375,
+      "observed_children_max_rss_kib_including_preparation": 1726748
+    },
+    {
+      "path": "/tmp/jain-9bf8-native-validation/application-1796916066947557315/result.json",
+      "receipt_sha256": "96ef0b196154bd4e1be2962e42d4b2018287a5fead2a969e95cf8fb0f2d2293c",
+      "module": "JainFirst.Unconditional.HomotopyCompositionPreglue.Application",
+      "source_blob": "bc60230c113b2c88cc644b4ee37a4ec546089d7f",
+      "source_sha256": "6fa9d58ca0af2fbb49bc8bb863aa9e04582f11a106721c14461ffcead1d0ef2c",
+      "elapsed_seconds": 100.36581182479858,
+      "exit_code": 1,
+      "inputs_stable": true,
+      "lean_memory_mib": 2560,
+      "minimum_available_mib": 3072,
+      "available_mib_at_launch": 3130.3203125,
+      "observed_children_max_rss_kib_including_preparation": 1554076
+    },
+    {
+      "path": "/tmp/jain-9bf8-native-validation/nativefiniteness-1796908739333186804/result.json",
+      "receipt_sha256": "a5dd99cb48e25084763a7e246903af76dec7229c4de7b34c773d2dd0d9f82d4b",
+      "module": "JainFirst.Unconditional.HomotopyCompositionPreglue.NativeFiniteness",
+      "source_blob": "2ad8e1734b2ab3196261c592d16863226d4ee865",
+      "source_sha256": "5d71ee2f928ba2b23320995003803f43389c27ec48ab27f707f5645e5dfdd165",
+      "elapsed_seconds": 39.32321739196777,
+      "exit_code": 0,
+      "inputs_stable": true,
+      "lean_memory_mib": 3072,
+      "minimum_available_mib": 3584,
+      "observed_children_max_rss_kib_including_preflight": 2286724
+    }
+  ],
+  "statistics_limit": "These are observed peak child RSS values including preflight/preparation where recorded. The failed bc602 run stopped during quotation and does not bound a successful Application, and no implementation peak bounds Audit rendering/JSON/output memory.",
+  "resource_recommendation": {
+    "lean_memory_mib": 4096,
+    "minimum_available_mib": 4608,
+    "reserve_mib": 512,
+    "parallel_jobs": 1,
+    "when": "Only after exact Application success, complete qualification of all seven implementation inputs, and availability of the existing shared worker slot.",
+    "current_local_readiness": "At the read-only snapshot, MemAvailable was 2,936,688 KiB; the cache agent later reported about 3.1 GiB. Both are below the required 4.5 GiB guard. Do not start Audit or inherit the Application-only 2048 MiB fallback.",
+    "alternative": "If the guard remains unmet, let the already authorized standard hosted source run execute Audit10a. Do not lower the guard, evict peer data, or repeat baseline builds to manufacture capacity."
+  },
+  "import_frontier": {
+    "audit_header": "Exactly seven owned public imports plus seven import-all entries and Lean.",
+    "additional_project_or_package_frontier": 0,
+    "confirmation": "Cache-validation agent confirmed the header/frontier and that Audit remains unstaged/unrun pending Application. The direct-source union is already covered by the seven implementation prerequisites."
+  },
+  "diagnostic_plan": [
+    "Use exact unchanged Audit10a, the unchanged strict lean_gate.py and warningAsError checks, the existing qualified namespace, private outputs and sole shared slot.",
+    "Reuse the existing lossless gzip-log route and hash complete raw/gzip output; keep before/after input hashes and six output-facet checks. Do not collect the complete transcript into this chat.",
+    "Do not add stage markers for this first exact diagnostic. Current direct-gate stderr rows may already identify the last completed declaration, unlike Lake's deferred parent logging.",
+    "Preserve actual exit status, resource outcome, complete emitted rows and partial output on failure. A stopped/failed/partial diagnostic cannot pass the checker or establish mathematical acceptance.",
+    "If actual output leaves a specific stage unresolved, return the evidence to root before a separately reviewed marker-only candidate. No automatic retry, increased cap, serializer replacement or coverage change is recommended.",
+    "Even a successful local diagnostic remains subordinate to the required exact-source standard build, scoped fresh replay and complete independently checked Audit output."
+  ],
+  "unapplied_marker_contingency": "The prior primary-source assessment 81dad1dcf3557714178d990488f5f20f80b096b6 documents stage markers with a separate non-audit prefix. It remains design-only and is not needed unless actual diagnostics warrant it.",
+  "source_edits": false,
+  "controller_edits": false,
+  "Lean_processes_started": 0,
+  "proof_acceptance": false
+}
