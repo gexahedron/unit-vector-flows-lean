@@ -28,10 +28,14 @@ equality of two such native maps imply equality of their real neck lengths.
 
 The conclusion is per breaking. Neither finiteness of a new carrier nor a
 single threshold over all possible parametrized strips is necessary here.
-The central continuation component is never translated. The nonstationary
-autonomous component is read at `s-R` for a negative breaking and `s+R` for a
-positive breaking, corresponding to `shiftedPhysicalMap R` and
-`shiftedPhysicalMap (-R)` respectively.
+The central continuation component is never translated in the original
+preglue. On the autonomous exterior, the negative preglue equals
+`u(s+R,t)` and the positive preglue equals `u(s-R,t)`. To compare a recovered map `m_R`
+with the fixed autonomous strip `u`, the physical readbacks are
+`shiftedPhysicalMap R m_R`, which evaluates `m_R` at `s-R`, and
+`shiftedPhysicalMap (-R) m_R`, which evaluates it at `s+R`, respectively.
+These recenterings undo the autonomous component's original placement;
+they do not change the literal maps in the injectivity conclusion.
 
 The original four prerequisites are unchanged:
 
@@ -239,11 +243,17 @@ along the original longitudinal tangent.
 `SameReference` proves the global zero diagonal from the original centre
 agreement **only on the test support** and the kernel's vanishing elsewhere.
 This point is material: the original reference does not assert global
-centre agreement. Normalization of the supplied physical covector then
-gives slope one. `KernelPhase` invokes the existing continuous scalar
-derivative/unique-root result. The conclusion is small-shift uniqueness
-for the literal original `physicalPhase`, with no new derivative,
-strict-monotonicity or root-uniqueness input.
+centre agreement. Normalization of the supplied physical covector gives
+derivative `+1` for the auxiliary integral parameter in
+`F(r,m) = stripShiftIntegral K (1,0) m r`, which uses `m(z + r(1,0))`.
+The literal physical shift is `physicalShift a m(z) = m(z - a(1,0))`, so
+its original phase equals `F(-a,m)` and has derivative `-1` at the reference.
+`KernelPhase` applies the existing continuous scalar derivative/unique-root
+result to `F` and compares the roots `-a` and `-b`, obtaining `a = b`.
+The conclusion is small-shift uniqueness for the literal original
+`physicalPhase`, with no new derivative, strict-monotonicity or
+root-uniqueness input. This sign distinction is already present in the
+proof; the clarification changes only this explanatory paragraph.
 
 ### Final original-state statements
 
