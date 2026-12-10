@@ -6,6 +6,8 @@ Licensed under the [Apache License, Version 2.0](LICENSE).
 
 Lean formalization of *S²-flows on bridgeless graphs*.
 
+The [reconstructed native-collar simplification](blueprint/evidence/open-obligation-reduction-20261210/mathematical-reconstruction.md) removes fourteen Open obligations without adding another. The active blueprint now has **779 actions: 615 Formalized, 155 Open and 9 Conditional**. The original proof route, selected witnesses and all surviving frozen node positions are retained. Earlier contribution notes below describe their historical checkpoints.
+
 <!-- BEGIN disc-finite-energy-400c -->
 The original disc-face corrections have finite energy for every ordinary stage,
 including the empty stage, and every local-S face, using each datum's unchanged
