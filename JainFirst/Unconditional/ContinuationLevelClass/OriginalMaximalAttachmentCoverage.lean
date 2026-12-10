@@ -78,7 +78,7 @@ private theorem append_pair_of_unrepresented_attachment
     by_cases hj : j = parent
     · subst j
       exact .childRight z hz' hPoint' hScale'
-    · rcases finite_child_pair_from_ancestor hNZ (hOld parent j hj.symm)
+    · rcases finite_child_pair_from_ancestor hNZ (hOld parent j (fun h ↦ hj h.symm))
         hz' hPoint' hScale' with hGood | hRepeat
       · exact hGood
       · exact (hNone j hj ⟨
@@ -186,7 +186,6 @@ theorem FrozenPayloadActualMapPackingCardMaximal.exists_old_descendant_at_origin
     (fun j ↦ by
       rw [show Z' j.castSucc = P.attachment j from Fin.lastCases_castSucc ..])
     (by
-      change C'.exceptional ⊆ Z' (Fin.last N)
       rw [show Z' (Fin.last N) = C'.exceptional from Fin.lastCases_last ..])
     hPair
 

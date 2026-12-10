@@ -536,10 +536,15 @@ theorem cylindrical_selected_boundary_ordered_readout_with_vacant_padded_mass
   refine ⟨τ,hτ,hOrigin,R,?_⟩
   intro k θ hθ
   have hK0 : k.succ ≠ 0 := Fin.succ_ne_zero _
+  have hData' : SelectedBubbleGraphInput hω D' g u (σ ∘ τ) (shift ∘ τ)
+      (closedBall q 1) K :=
+    ⟨hData.graph_compact,fun n ↦ hData.graph_smooth (τ n),
+      fun n ↦ hData.graph_confined (τ n),hτ.tendsto_atTop.eventually hData.native,
+      hτ.tendsto_atTop.eventually hData.graph_equation,hData.tame_neighborhood⟩
   obtain ⟨f,_,hPar,b,hb,hRay⟩ := R.outer k.succ hK0
   exact cylindrical_selected_vacant_padded_half_annuli_small_mass
     u (σ ∘ τ) (shift ∘ τ) D' g hFirst hLag hClosed top hq hK
-    (fun n ↦ hConf (τ n)) (hData.refineOriginalForPackedPlane hτ)
+    (fun n ↦ hConf (τ n)) hData'
     (hτ.tendsto_atTop.eventually hTrace) (R.confined k.succ) (R.label k.succ hK0)
     (hc.comp hτ.tendsto_atTop) (fun n ↦ hw k.castSucc (τ n)) (fun n ↦ hw k.succ (τ n))
     ((hw₀ k.succ).comp hτ.tendsto_atTop)

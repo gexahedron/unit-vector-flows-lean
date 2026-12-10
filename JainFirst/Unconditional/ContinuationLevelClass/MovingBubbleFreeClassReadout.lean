@@ -26,7 +26,8 @@ namespace JainFirst.Unconditional.ContinuationLevelClass
 open JainFirst.Floer JainFirst.Floer.V4 JainFirst.NativeInterface.V2 JainFirst.Analysis
   JainFirst.Pairwise JainFirst.Pairwise.GraphTrace JainFirst.Pairwise.CylindricalGraphBraneAttachment
   JainFirst.Pairwise.NativeCylindricalGraph JainFirst.Pairwise.NativeCylindricalSelectedComparison
-  JainFirst.Unconditional.CylindricalEndData JainFirst.Unconditional.CylindricalAlignedMembers
+  JainFirst.Unconditional.CylindricalEndData JainFirst.Unconditional.CylindricalEndData.Boundary
+  JainFirst.Unconditional.CylindricalAlignedMembers
   JainFirst.Pairwise.NativeCylindricalOriginalEnds JainFirst.Pairwise.NativeCylindricalReindex
   JainFirst.Pairwise.NativeFloerConfinement JainFirst.Pairwise.GraphCoefficients.NativeVertexSupport
   JainFirst.Unconditional.ContinuationEndWindowPassage
@@ -99,8 +100,8 @@ theorem selectedMoving_eventually_coefficientClass_of_no_punctures
         else (coefficientView (fun _ ↦ hLow
           (if (C.level ⟨j,h⟩).sign then chordFinish else chordStart))
           (C.level ⟨j,h⟩).strip.toContinuation).polygonClass := by
-  have hLo : Low.Nonempty := ⟨o.val chordStart,hLow chordStart o.property.1⟩
-  have hHi : Uret.Nonempty := ⟨o.val chordFinish,o.property.2.1⟩
+  have hLo : (Low).Nonempty := ⟨o.val chordStart,hLow chordStart o.property.1⟩
+  have hHi : (Uret).Nonempty := ⟨o.val chordFinish,o.property.2.1⟩
   obtain ⟨ret⟩ := nonempty_movingCoefficientSquareNeighborhoodRetracts
     G φ edge hRef Up hUp a hR s hLo hHi
   have hf : (NativeCylindricalEdgeFirst.edgeForm RD).IsNondegenerate :=
