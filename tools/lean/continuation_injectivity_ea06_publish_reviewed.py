@@ -326,10 +326,47 @@ This controller cannot merge the pull request or update main.
                 "Committed bytes differ from reviewed candidate")
     require(git(repo, "show", "HEAD:" + PREFIX + "publication-manifest.json") == encoded(manifest),
             "Committed candidate manifest differs")
+    # Preserve the complete already-reviewed candidate before attempting
+    # network publication. A failed push must not lose its checked bytes.
+    bundle_path = result_path.with_name("ea06-publication-candidate.bundle")
+    candidate_path = result_path.with_name("ea06-publication-candidate.json")
+    require(not bundle_path.exists() and not candidate_path.exists(),
+            "Candidate recovery output already exists")
+    git(repo, "bundle", "create", str(bundle_path), head + "..HEAD")
+    git(repo, "bundle", "verify", str(bundle_path))
+    bundle_data = raw_file(bundle_path, limit=64 * 1024**2)
+    candidate = {"schema": "ea06-reviewed-candidate-recovery/v1",
+                 "repository": REPOSITORY, "branch": BRANCH,
+                 "expected_parent": head, "commit": commit,
+                 "tree": git(repo, "rev-parse", "HEAD^{tree}").decode().strip(),
+                 "paths": sorted(staged), "bundle_bytes": len(bundle_data),
+                 "bundle_sha256": sha(bundle_data),
+                 "candidate_manifest_sha256": sha(encoded(manifest)),
+                 "push_attempted_at_record_creation": False,
+                 "run": os.environ["GITHUB_RUN_ID"],
+                 "attempt": os.environ["GITHUB_RUN_ATTEMPT"]}
+    with candidate_path.open("xb") as f:
+        f.write(encoded(candidate))
     remote_head(repo, head)
-    # An ordinary push rejects a concurrent non-fast-forward update. No force,
-    # ref deletion, alternate branch or PR/main mutation is available here.
-    git(repo, "push", "--porcelain", "origin", "HEAD:refs/heads/" + BRANCH)
+    # An ordinary push rejects concurrent non-fast-forward updates. On
+    # failure report the sanitized actual cause and retain failure status.
+    try:
+        git(repo, "push", "--porcelain", "origin", "HEAD:refs/heads/" + BRANCH)
+    except subprocess.CalledProcessError as exc:
+        def diagnostic(data):
+            value = (data or b"").decode("utf-8", errors="replace")
+            value = re.sub(r"(https?://)[^/\s@]+@", r"\1[redacted]@", value)
+            value = re.sub(r"(?i)(authorization:\s*)[^\r\n]+", r"\1[redacted]", value)
+            value = re.sub(r"\b(?:gh[pousr]_[A-Za-z0-9]+|github_pat_[A-Za-z0-9_]+)", "[redacted]", value)
+            return {"text": value[:65536], "truncated": len(value) > 65536}
+        failed = dict(candidate, result="ordinary_push_failed",
+                      returncode=exc.returncode, stdout=diagnostic(exc.output),
+                      stderr=diagnostic(exc.stderr), ordinary_push=True,
+                      forced=False, main_or_pr_merge_performed=False)
+        with result_path.open("xb") as f:
+            f.write(encoded(failed))
+        print(json.dumps(failed), flush=True)
+        raise RuntimeError("Ordinary branch push failed; sanitized cause and candidate preserved") from None
     remote_head(repo, commit)
     result = {"schema": "ea06-actual-reviewed-publication-result/v1", "result": "published",
               "repository": REPOSITORY, "branch": BRANCH, "expected_parent": head,
@@ -370,3 +407,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+
