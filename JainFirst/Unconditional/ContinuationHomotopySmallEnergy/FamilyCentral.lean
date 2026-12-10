@@ -132,8 +132,17 @@ theorem exists_uniform_family_central_gradient
     parameterStraightenedGraph_mem_carrier W κ hκ ha (hball hq) (hConf hq)
   have hvEq (q : R2) (hq : q ∈ ball z r) (hqo : q ∈ openStrip) :
       IsComplexLinearMap (AlmostComplexStructure.product ℝ)
-        (J.almostComplexStructureAt ((a,0),v q)) (mfderiv Ib Ig v q).toLinearMap :=
-    parameterStraightenedGraph_equation W κ hκ hf D a (hwDiff q hqo) (he q hq hqo)
+        (J.almostComplexStructureAt ((a,0),v q)) (mfderiv Ib Ig v q).toLinearMap := by
+    have hEq := parameterStraightenedGraph_equation W κ hκ hf D a
+      (hwDiff q hqo) (he q hq hqo)
+    rw [isComplexLinearMap_stdComplexLine_iff] at hEq ⊢
+    simp only [ContinuousLinearMap.coe_coe,
+      SmoothAlmostComplexStructure.almostComplexStructureAt_apply] at hEq
+    change mfderiv Ib Ig v q stdComplexLineImag =
+      (gaugedGraphFamily W κ hκ hf D).tangentEndomorphism ((a,0),v q)
+        (mfderiv Ib Ig v q stdComplexLineReal)
+    rw [gaugedGraphFamily_apply]
+    exact hEq
   have hvL (q : R2) (hq : q ∈ ball z r) (hq0 : q.2 = 0) : v q ∈ range jG₀ := by
     rw [graphProductLabel_range]
     exact parameterStraightenedGraph_lower W κ hκ a w hq0 (hLower q hq hq0)

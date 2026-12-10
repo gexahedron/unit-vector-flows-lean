@@ -19,7 +19,7 @@ open scoped ContDiff Manifold
 
 namespace JainFirst.Unconditional.ContinuationHomotopySmallEnergy
 
-open Floer Floer.V4 Analysis Pairwise Pairwise.GraphTrace
+open Floer Floer.V4 Analysis _root_.JainFirst.Pairwise Pairwise.GraphTrace
   Pairwise.NativeRelativeContinuation Pairwise.NativeRelativeContinuationMoving
   Pairwise.NativeCylindricalSelectedComparison Unconditional.ContinuationData
 
@@ -34,7 +34,6 @@ variable {R : ℝ} {hR : 0 < R} (W : NativeCylindricalTestWindow hR)
   {F : Type}
 
 local notation "M" => CobordismFixedBoundaryAmbient (F → UnitSphere)
-local notation "form" => (nativeLiftedCollarForm.prod (sphereProductForm F))
 
 variable (P : Set ((UnitSphere × UnitSphere) × (F → UnitSphere)))
   (forward : Bool)
@@ -71,10 +70,13 @@ theorem roundTripLowerLabel_positive {T s : ℝ} (hT : 0 ≤ T) (hs : T+1 ≤ s)
   rw [compactClock_stripParameter,clock_positive_tail hT hs,movingBoundaryClock_chordStart]
   cases forward <;> simp
 
-variable [Fintype F] {A : StripData form} {O K : Set M}
-  (Kfirst Ksecond : AdmissibleContinuationFamily
-    (ContinuationData.ofStripData A) A A O K)
-  (bfirst bsecond : Λ) (c : Λ × Λ)
+variable [Fintype F]
+
+variable {Dbase : Floer.StripData (nativeLiftedCollarForm.prod (sphereProductForm F))}
+variable {O K : Set (CobordismFixedBoundaryAmbient (F → UnitSphere))}
+variable (Kfirst Ksecond : AdmissibleContinuationFamily
+  (ContinuationData.ofStripData Dbase) Dbase Dbase O K)
+variable (bfirst bsecond : Λ) (c : Λ × Λ)
 
 /-- The left one-way window is an exact reading of the original round trip. -/
 theorem original_left_source_reading {T r : ℝ} (hT : 1 ≤ T) (hr : r ≤ 1/4)
@@ -129,13 +131,13 @@ theorem original_right_source_reading {T r : ℝ} (hT : 1 ≤ T) (hr : r ≤ 1/4
 /-- Every affine one-way source window has a central representative in
 the same member, with its exact original lower label. -/
 theorem affine_member_central_reading
-    (Kmember : AdmissibleContinuationFamily (ContinuationData.ofStripData A) A A O K)
+    (Kmember : AdmissibleContinuationFamily (ContinuationData.ofStripData Dbase) Dbase Dbase O K)
     (b d : Λ) (a : ℝ) (z : R2) {r : ℝ} (hr : r ≤ 1/4) :
     ∃ (z' : R2) (shift : ℝ), |z'.1| ≤ 5/4 ∧
       SourceReading (affineMember Kmember b d a) (affineMember Kmember b d a)
         (affineLowerLabel W P forward) (affineLowerLabel W P forward) z z' shift r := by
   obtain ⟨z',shift,hz',hread⟩ := exists_collar_source_reading
-    (affineMember Kmember b d a) (affineLowerLabel W P forward) A A
+    (affineMember Kmember b d a) (affineLowerLabel W P forward) Dbase Dbase
     (cobordismFixedBoundaryLower (movingProfile W forward chordStart) P)
     (cobordismFixedBoundaryLower (movingProfile W forward chordFinish) P)
     0 1 (by norm_num) (Kmember.exact_negative _) (Kmember.exact_positive _)
@@ -181,10 +183,10 @@ theorem original_short_neck_collar_reading {T r : ℝ} (hT : T ∈ Icc (0 : ℝ)
         (roundTripLowerLabel W P forward T) (roundTripLowerLabel W P forward T)
         z z' shift r := by
   have htail := translatedData_short_neck_tails Kfirst Ksecond bfirst bsecond c hT
-  have hn : (translatedData Kfirst Ksecond bfirst bsecond T c).ExactOnStripData A (Iic (-1)) :=
+  have hn : (translatedData Kfirst Ksecond bfirst bsecond T c).ExactOnStripData Dbase (Iic (-1)) :=
     ⟨fun s hs t x ↦ htail.hamiltonian s (Or.inl hs) t x,
       fun s hs t x ↦ htail.complexStructure s (Or.inl hs) t x⟩
-  have hp : (translatedData Kfirst Ksecond bfirst bsecond T c).ExactOnStripData A (Ici 2) :=
+  have hp : (translatedData Kfirst Ksecond bfirst bsecond T c).ExactOnStripData Dbase (Ici 2) :=
     ⟨fun s hs t x ↦ htail.hamiltonian s (Or.inr hs) t x,
       fun s hs t x ↦ htail.complexStructure s (Or.inr hs) t x⟩
   have hln (s : ℝ) (hs : s ≤ -1) := roundTripLowerLabel_negative W P forward hT.1
@@ -192,7 +194,7 @@ theorem original_short_neck_collar_reading {T r : ℝ} (hT : T ∈ Icc (0 : ℝ)
   have hlp (s : ℝ) (hs : 2 ≤ s) := roundTripLowerLabel_positive W P forward hT.1
     (show T+1 ≤ s by linarith [hT.2])
   obtain ⟨z',shift,hz',hread⟩ := exists_collar_source_reading
-    (translatedData Kfirst Ksecond bfirst bsecond T c) (roundTripLowerLabel W P forward T) A A
+    (translatedData Kfirst Ksecond bfirst bsecond T c) (roundTripLowerLabel W P forward T) Dbase Dbase
     (cobordismFixedBoundaryLower (movingProfile W forward chordStart) P)
     (cobordismFixedBoundaryLower (movingProfile W forward chordStart) P)
     (-1) 2 (by norm_num) hn hp hln hlp z hr

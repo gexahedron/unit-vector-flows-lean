@@ -110,7 +110,7 @@ theorem exists_uniform_native_reading_gradient
       ext <;> simp]
     apply hConf
     simpa only [closedStrip,mem_ofPred_eq,Prod.snd_add,add_zero] using hq.2
-  have hDensity : (fun q ↦ continuationRawDensity (D.data a) w q) =
+  have hDensity : continuationRawDensity (D.data a) w =
       continuationDensity (D.data a) (compactStripShift shift u.map) :=
     funext fun q ↦ continuationRawDensity_native _ _ q
   have hInt : IntegrableOn (continuationRawDensity (D.data a) w)

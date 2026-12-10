@@ -20,7 +20,7 @@ Independent mathematical source review approved the constant-coordinate construc
 
 The contribution manifest lists all 21 implementation roots and one exhaustive audit root. The audit checks exact originating modules, required public declaration names and kinds, full types, all generated/private declarations and recursive axioms, permitting only propext, Classical.choice and Quot.sound. It is not yet a passing audit receipt.
 
-Development compilation uses the unchanged local_ci controller with source-qualified native Linux caches. Development checks have passed for TranslatedParameters, TranslatedSmoothFamily, TranslatedWindows, TranslatedReading, TranslatedTracks, TranslatedMeasure, TranslatedSourceReading, CompactFamilyStructure, CompactFamilyGradient, UniformTame, PhysicalFamily, GaugeFamily, RawGraph, FamilyEnergyReference and FamilyEnergy. These are development results, not the final fresh exhaustive acceptance receipt. FamilyReadback, FamilyCentral, TranslatedActualReadings, TranslatedFamilyApplication, TranslatedGradient, SelectedGradient and the exhaustive Audit remain pending at this source checkpoint. No action status promotion or merge is claimed at this checkpoint.
+Development compilation uses the unchanged local_ci controller with source-qualified native Linux caches. All 21 implementation roots, including the final retained_homotopy_small_energy theorem and the complete original-family assembly, have now passed development compilation with warnings treated as errors. Temporary diagnostic commands and options have been removed. The exhaustive Audit has not passed: its first run terminated after 319 seconds with `Lean exited with code 247`, before an acceptance receipt. Resource diagnostics and the complete audit are still pending. No fresh all-owned acceptance, action status promotion or merge is claimed at this checkpoint.
 
 Latest main reviewed: 82ac107abaf37ef4eb8740863f12d5bd90cf1bfd (boundary-weight reduction, PR #239). The action remains Open with byte-equivalent JSON for its complete original contract and all three direct prerequisite nodes relative to the preceding review at 58abe02da7f225570adffc57046f083269e20a33. Complete Git tree identities confirm that JainFirst, .github, ci, tools, root Lean imports and the locked toolchain/lake configuration are unchanged between those two main revisions. The pruning did not remove or weaken this action.
 
@@ -34,7 +34,7 @@ The local execution host became unavailable before complete compiler and audit a
 
 Validation now resumes through the unchanged official repository workflow and contribution manifest. The matching main cache baseline is run `48480698927` at `bb695709`, with native ABI `46bc52e7df9951794fac271d46a5013a`; using that cache does not itself establish acceptance of these new sources. Implementation compilation, exhaustive audit, and original-action acceptance remain pending. The active blueprint is unchanged.
 
-## Recovered local development checkpoint
+## Earlier recovered local development checkpoint
 
 The execution host is available again. This source checkpoint saves fourteen owner-confirmed stable repairs without modifying the running local compiler inputs. TranslatedActualReadings is deliberately excluded: its native datum binder is under diagnosis, and temporary diagnostic commands are not published. Its last published source remains present and no successful compilation of that module is asserted.
 
@@ -58,3 +58,38 @@ The published native source snapshot is:
 | TranslatedSourceReading | `ff96d30c83b4086c22bfe5a092fa460d5da800aa966df1eb31b991fb2756dc14` | Passed with warnings treated as errors |
 | TranslatedFamilyApplication | `646106cca53f669d407b061653d97bad95b98a72f5debfafc29129e3b121a8c4` | Pending |
 | TranslatedGradient | `da46a1f0c25f56ce74ca52cf0dfdfbeb2aea41da9f60c05b059557d0eb183603` | Pending |
+
+## Current implementation merge checkpoint
+
+This checkpoint includes every owner-confirmed implementation source that passed the local development compiler. It also retains the current exhaustive Audit source unchanged and unaccepted. The checkpoint incorporates main revision 82ac107abaf37ef4eb8740863f12d5bd90cf1bfd while preserving the original 28-file contribution scope. Complete tree review found no overlapping peer edits: all 27 added contribution paths were absent from main, and main's only overlapping file, `.github/workflows/lean-ci.yml`, was byte-identical to the original fork version. All other current-main files are preserved.
+
+The native datum replay issue in TranslatedActualReadings is resolved by spelling its section-binder form and ambient types literally. All six original reading proofs now compile, with their original mathematical contracts and no extra hypotheses. FamilyCentral and the exact native density application are also checked in their final development versions. No implementation diagnostic is retained.
+
+Hosted run 48502757394 completed its pinned baseline restore, qualified cache save, complete evidence export and checkpoint upload. Its failed build used the earlier 82b25 source and reported PhysicalFamily, CompactFamilyStructure and TranslatedMeasure errors already repaired in this snapshot. That historical failed receipt is not acceptance of these new sources. This checkpoint deliberately triggers the standard workflow against the repaired implementation while the independent local audit resource issue is resolved.
+
+The original action remains Open and PR #232 remains a draft. The next acceptance gate is a complete exhaustive audit and source-qualified fresh checks for every owned implementation and audit root, followed by independent original-contract review. No target, endpoint, selected member, relative direction, coefficient or moving boundary is replaced.
+
+| Current module | SHA-256 | Development status |
+| --- | --- | --- |
+| CompactFamilyGradient | `84d60f087a2bd32f0a22196552e99d1a57a07f4c9cfbc8e05d5e9157db3808e3` | Passed with warnings treated as errors |
+| CompactFamilyStructure | `4188a9fcc644df4c70e2c608bd05d3a3e6fc545efc4f3f9dceb8856c8814a1c4` | Passed with warnings treated as errors |
+| FamilyCentral | `1267a4e53f6e57a0417af3cba911b77ed6a48a9c11d73296cc4b28175d783e0e` | Passed with warnings treated as errors |
+| FamilyEnergy | `9edd5c1e2f0c94875165b6eb00c06a18eba2777edd49ed2c09848ceb5a59f765` | Passed with warnings treated as errors |
+| FamilyEnergyReference | `cbe2905cabe0f2f441a0408cca08fad0715d5f9d1ede1874d4c6050db2feac3b` | Passed with warnings treated as errors |
+| FamilyReadback | `78befd79843dd08d6d51e771efeb72e870134c19b64c3577c69ab49d26117b77` | Passed with warnings treated as errors |
+| GaugeFamily | `da1ba8aab85db86ed2cea959034759b943e25a8ca3a6bb52d530edb17cff60be` | Passed with warnings treated as errors |
+| PhysicalFamily | `b6a84f1af5b005043a2959ae421f2e686038ba9e33840c7e9eeb1502cd1321ee` | Passed with warnings treated as errors |
+| RawGraph | `63e2e8cd3ab610dd076261f1cfe0180dafff105e5ed5e84d0461e0e9025380c2` | Passed with warnings treated as errors |
+| SelectedGradient | `b8bc64db5c0b64d60cf99e36e5b51d4435a8190d11625f74bdadd9ae78db5798` | Passed with warnings treated as errors |
+| TranslatedActualReadings | `4284b41759b90d3b7dcc2b14b58c46d5ff2f5b7f924ea575b700c93452457d0f` | Passed with warnings treated as errors |
+| TranslatedFamilyApplication | `8af1dfa9723d779c5a0e81000d5dd94752529bffc167d68e4b0b2b6099fdbb42` | Passed with warnings treated as errors |
+| TranslatedGradient | `da46a1f0c25f56ce74ca52cf0dfdfbeb2aea41da9f60c05b059557d0eb183603` | Passed with warnings treated as errors |
+| TranslatedMeasure | `11631ea6256d522e3c0b7f991c15976a3be3d4e993434d901b59b6ecf110d85c` | Passed with warnings treated as errors |
+| TranslatedParameters | `7c34611c3f50b94f2b2909c4783fbded1148c8acc533fc40884a334aaa556352` | Passed with warnings treated as errors |
+| TranslatedReading | `60993488da2f2922f8584a191c883d4b82bf38eb4778cc5e6810d8086b6a8b68` | Passed with warnings treated as errors |
+| TranslatedSmoothFamily | `52c8a1706a6e4a0283f7bb1950af2a5c52218d1ae50055a9d1bc6e428aca2bda` | Passed with warnings treated as errors |
+| TranslatedSourceReading | `ff96d30c83b4086c22bfe5a092fa460d5da800aa966df1eb31b991fb2756dc14` | Passed with warnings treated as errors |
+| TranslatedTracks | `0a35c2f9f5d12340831fcfc2585c1ab62241987ed7aae2bf16641a22c8eec7f3` | Passed with warnings treated as errors |
+| TranslatedWindows | `5c4286a356712ae173f4c9aa75aeee9456933479f93f35e833cd12e5191a4181` | Passed with warnings treated as errors |
+| UniformTame | `f7ba3a152fa5161071f0d30f61ddbdb91fb052bedbc90d21fdd1907b724012da` | Passed with warnings treated as errors |
+| Audit | `93ea86c89d39696aa22297b5c24c2a065a4c89018ecf71c4cfcba7555ee5fc5e` | Terminated; unaccepted |
