@@ -92,7 +92,7 @@ theorem continuousAt_carriedState_of_phaseNeighbourhood
     (hj.comp continuous_subtype_val).subtype_mk _
   have hLocal : Continuous (fun q : U ↦
       carriedState (neckRayInclusion (F.start_le.trans hPhaseNeck)) G hδ state q.val) := by
-    simpa only [carriedState, lift, j,
+    simpa only [Function.comp_def, carriedState, lift, j,
       PhysicalPhaseGaugeNeighborhood.originalInclusion,
       nativeGaugeParameterInclusion, neckRayInclusion] using hContinuous.comp hLift
   have hAt : ContinuousAt (fun q : U ↦
