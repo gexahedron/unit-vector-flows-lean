@@ -138,7 +138,7 @@ structure NativeSectionChosen173 (δ : ℝ) where
         (translatedData Kplus.family Kminus.family bplus bminus p₀.1 p₀.2) z) 0 (b.val z).1) ∧
     (∀ q : Parameter, parameterDerivative q =ᵐ[ν] fun z ↦ Real.exp (δ * |z.1|) •
       fderiv ℝ (fun r : Parameter ↦
-        ((relativeMovingTube WB forward reference.tube p₀.1 r.1).frame 0 z : Fibre ≃stateDerivative[ℝ] Fibre)
+        ((relativeMovingTube WB forward reference.tube p₀.1 r.1).frame 0 z : Fibre ≃L[ℝ] Fibre)
           (continuationNativeResidual (translatedData Kplus.family Kminus.family bplus bminus r.1 r.2)
             ((relativeMovingTube WB forward reference.tube p₀.1 r.1).map 0) z)) p₀ q) ∧
     (∀ b ∈ reference.tube.core, ∀ q ∈ movingNeckNeighborhood p₀.1,
