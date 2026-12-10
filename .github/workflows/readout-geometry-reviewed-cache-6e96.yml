@@ -1,7 +1,7 @@
 name: Retained readout geometry validation from reviewed checkpoint 6e96
 
 # The workflow commit is the orchestration producer. Checkout/plan and fresh
-# proof evidence identify the immutable 2eef719 source explicitly.
+# proof evidence identify the immutable bafbb704 source explicitly.
 # Only a pre-existing GitHub repository checkpoint is restored. All pinned
 # proof controllers are unchanged; cached progress is not proof acceptance.
 on:
@@ -21,20 +21,20 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 330
     env:
-      BASE_SHA: '823065e09d10b0251c770b0f399ce9424fd15f50'
+      BASE_SHA: '2eef71941f43a71bb70310dc7609e95ff9e8cac7'
       INPUT_MODULES: ''
       INPUT_CONTRIBUTION: 'ci/lean/contributions/continuation-readout-geometry-20261210-6e96.json'
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: '2eef71941f43a71bb70310dc7609e95ff9e8cac7'
+          ref: 'bafbb7041cf621f8706aff4da529167d7fa29ca5'
           fetch-depth: 2
           persist-credentials: false
       - name: Verify the immutable proof checkout
         shell: bash
         run: |
-          test "$(git rev-parse HEAD)" = '2eef71941f43a71bb70310dc7609e95ff9e8cac7'
-          test "$(git rev-parse HEAD^)" = '823065e09d10b0251c770b0f399ce9424fd15f50'
+          test "$(git rev-parse HEAD)" = 'bafbb7041cf621f8706aff4da529167d7fa29ca5'
+          test "$(git rev-parse HEAD^)" = '2eef71941f43a71bb70310dc7609e95ff9e8cac7'
           git diff --exit-code
       - uses: actions/setup-python@v5
         with:
@@ -137,11 +137,70 @@ jobs:
           producers = [json.loads(p.read_text())["source_commit"] for p in Path(".lean-ci/runs").glob("*/plan.json")]
           assert producers and set(producers) == {"b3c2fb08af0ea3f07de0d14779a44e7555f9b8d2"}
           plan = json.loads(Path(".lean-ci/plan.json").read_text())
-          assert plan["source_commit"] == "2eef71941f43a71bb70310dc7609e95ff9e8cac7"
+          assert plan["source_commit"] == "bafbb7041cf621f8706aff4da529167d7fa29ca5"
           assert plan["roots"] == ["JainFirst.Pairwise.NativeSelectedContinuationReadoutCompletedEquiv","JainFirst.Pairwise.NativeSelectedContinuationReadoutDerivativeConjugacy","JainFirst.Pairwise.NativeSelectedContinuationReadoutFrameChange","JainFirst.Pairwise.NativeSelectedContinuationReadoutGeometricJet","JainFirst.Pairwise.NativeSelectedContinuationReadoutGeometry","JainFirst.Pairwise.NativeSelectedContinuationReadoutMovingInjective","JainFirst.Pairwise.NativeSelectedContinuationReadoutPackageAudit","JainFirst.Pairwise.NativeSelectedContinuationRegularityChartProperty","JainFirst.Pairwise.NativeSelectedContinuationRegularityReadoutCompact","JainFirst.Pairwise.NativeSelectedContinuationRegularityReadoutMoving","JainFirst.Pairwise.NativeSelectedContinuationRelativeStateDerivative"]
           assert plan["audits"] == ["JainFirst.Pairwise.NativeSelectedContinuationReadoutPackageAudit"]
           print("Restored producer identity and exact eleven-root consumer plan verified.")
           PYVERIFY
+      - name: Verify the exact branch-local progress producer
+        if: steps.plan.outputs.has-roots == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          test "${{ steps.cache-key.outputs.key }}" = '46bc52e7df9951794fac271d46a5013a'
+          python3 - <<'PYPROGRESS'
+          import base64, hashlib, json, subprocess
+          repo = "gexahedron/unit-vector-flows-lean"
+          def api(path):
+              return json.loads(subprocess.check_output(["gh", "api", f"repos/{repo}/{path}"], text=True))
+          run = api("actions/runs/48519516565")
+          assert run["head_repository"]["full_name"] == repo
+          assert run["path"] == ".github/workflows/readout-geometry-reviewed-cache-6e96.yml"
+          assert run["head_sha"] == "cd27057b6e64ab7b632ed7057a612cb6a896adb6"
+          assert run["head_branch"] == "validation/continuation-readout-geometry-6e96"
+          assert run["event"] == "push"
+          attempt = api("actions/runs/48519516565/attempts/1")
+          assert attempt["run_attempt"] == 1
+          assert attempt["status"] == "completed" and attempt["conclusion"] == "failure"
+          jobs = api("actions/runs/48519516565/attempts/1/jobs?per_page=100")
+          assert jobs["total_count"] == 1 and len(jobs["jobs"]) == 1
+          job = jobs["jobs"][0]
+          assert job["id"] == 149058269465 and job["status"] == "completed"
+          assert job["head_sha"] == "cd27057b6e64ab7b632ed7057a612cb6a896adb6"
+          def completed(name, conclusion):
+              rows = [row for row in job["steps"] if row["name"] == name]
+              assert len(rows) == 1 and rows[0]["status"] == "completed"
+              assert rows[0]["conclusion"] == conclusion
+          completed("Verify the immutable proof checkout", "success")
+          completed("Incremental build and scoped fresh checks", "failure")
+          completed("Preserve incremental progress, including failed builds", "success")
+          completed("Package a portable checkpoint and complete logs", "success")
+          completed("Upload checkpoint", "success")
+          path = ".github/workflows/readout-geometry-reviewed-cache-6e96.yml"
+          workflow = api(f"contents/{path}?ref=cd27057b6e64ab7b632ed7057a612cb6a896adb6")
+          assert hashlib.sha256(base64.b64decode(workflow["content"])).hexdigest() == "3e00e4e405dcc61aec5bca3c7fd616c4837b45c4ef74ea00d5899ce33551718f"
+          print("Verified the reviewed same-branch progress producer at source 2eef719; no proof acceptance inferred.")
+          PYPROGRESS
+      - name: Restore the exact saved branch-local progress
+        id: geometry-progress-cache
+        if: steps.plan.outputs.has-roots == 'true'
+        uses: actions/cache/restore@v4
+        with:
+          path: .lean-ci/cache
+          key: lean-v1-46bc52e7df9951794fac271d46a5013a-cd27057b6e64ab7b632ed7057a612cb6a896adb6-1
+          fail-on-cache-miss: true
+      - name: Require exact branch-local cache admission
+        id: progress-cache-admitted
+        if: steps.plan.outputs.has-roots == 'true'
+        env:
+          EXPECTED_PROGRESS_CACHE: 'lean-v1-46bc52e7df9951794fac271d46a5013a-cd27057b6e64ab7b632ed7057a612cb6a896adb6-1'
+          MATCHED_PROGRESS_CACHE: ${{ steps.geometry-progress-cache.outputs.cache-matched-key }}
+          EXACT_PROGRESS_HIT: ${{ steps.geometry-progress-cache.outputs.cache-hit }}
+        shell: bash
+        run: |
+          test "$EXACT_PROGRESS_HIT" = 'true'
+          test "$MATCHED_PROGRESS_CACHE" = "$EXPECTED_PROGRESS_CACHE"
       - name: Restore locked package sources and official mathlib cache
         if: steps.plan.outputs.has-roots == 'true'
         run: |
@@ -161,25 +220,25 @@ jobs:
             --jobs 1 --memory-mib 10000 "${args[@]}"
       - name: Collect this hosted run's readable geometry evidence
         id: readable-evidence
-        if: always() && steps.restored-checkpoint.outcome == 'success'
+        if: always() && steps.restored-checkpoint.outcome == 'success' && steps.progress-cache-admitted.outcome == 'success'
         shell: bash
         run: |
           python3 - <<'PYRECORDS'
           import hashlib, json, os, subprocess
           from pathlib import Path
-          source = "2eef71941f43a71bb70310dc7609e95ff9e8cac7"
+          source = "bafbb7041cf621f8706aff4da529167d7fa29ca5"
           audit = "JainFirst.Pairwise.NativeSelectedContinuationReadoutPackageAudit"
           expected = {
               "JainFirst.Pairwise.NativeSelectedContinuationReadoutCompletedEquiv": "2beee02c51716fee43b3ffc6b979a55e33b81540fdfd8d8d3441184cbe910fac",
               "JainFirst.Pairwise.NativeSelectedContinuationReadoutDerivativeConjugacy": "4b4cb1cdd2229e6252b72fe69797f5d3544b7aba10604db8faefb6b4eb35457a",
               "JainFirst.Pairwise.NativeSelectedContinuationReadoutFrameChange": "ba615d1ee8b0663dbb54e1e698315d29001c0c893a28178395daba93e3092b7a",
               "JainFirst.Pairwise.NativeSelectedContinuationReadoutGeometricJet": "2e9dc74db2595da2526075b1a1a668ffca832d64eb6f97b7a6b841c6bb4ac9bf",
-              "JainFirst.Pairwise.NativeSelectedContinuationReadoutGeometry": "96bf677a5c3d8b59cbdf6219caba769300e261fdd8169c73a74b5236eb1328f0",
+              "JainFirst.Pairwise.NativeSelectedContinuationReadoutGeometry": "280197d5b382295321fe57fe906a7d13a0d4f3d34e08c3c9565f74704e9b87dc",
               "JainFirst.Pairwise.NativeSelectedContinuationReadoutMovingInjective": "f8bd4cff3262f1edace33075634e478fc1f1eb434c7663f4551f1761ab34f9cd",
               "JainFirst.Pairwise.NativeSelectedContinuationRegularityChartProperty": "b3d080a90137f217a65d20aa3653fd7323d0886a7748267071166ef59d199b55",
               "JainFirst.Pairwise.NativeSelectedContinuationRegularityReadoutCompact": "a548f373dc90208b3f71d56d8b736dc2a13b56cb4133fe523c4b2d1846c1ea78",
               "JainFirst.Pairwise.NativeSelectedContinuationRegularityReadoutMoving": "2583babada392381f144c0bb7a90a92a6c1fca52c7938b45e6da31bfb01c2a76",
-              "JainFirst.Pairwise.NativeSelectedContinuationRelativeStateDerivative": "0a29216cc924cde8bd0f56ab9358d54bf5486bf9aba0b8c4d373c5f8785b7a5d",
+              "JainFirst.Pairwise.NativeSelectedContinuationRelativeStateDerivative": "ff41d2a26e84f29a30545726dc4e09b95391fee0f2c515bbcba0e7d632af5cba",
               "JainFirst.Pairwise.NativeSelectedContinuationReadoutPackageAudit": "3764d98bc551d3dba63a073df44fb0b3c3b02f0e0feabc3602143e22a85dad7a"
           }
           manifest = "ci/lean/contributions/continuation-readout-geometry-20261210-6e96.json"
@@ -264,19 +323,19 @@ jobs:
           retention-days: 14
           if-no-files-found: error
       - name: Preserve incremental progress, including failed builds
-        if: always() && steps.restored-checkpoint.outcome == 'success' && steps.plan.outputs.has-roots == 'true'
+        if: always() && steps.restored-checkpoint.outcome == 'success' && steps.progress-cache-admitted.outcome == 'success' && steps.plan.outputs.has-roots == 'true'
         uses: actions/cache/save@v4
         with:
           path: .lean-ci/cache
           key: lean-v1-${{ steps.cache-key.outputs.key }}-${{ github.sha }}-${{ github.run_attempt }}
       - name: Package a portable checkpoint and complete logs
-        if: always() && steps.restored-checkpoint.outcome == 'success' && steps.plan.outputs.has-roots == 'true'
+        if: always() && steps.restored-checkpoint.outcome == 'success' && steps.progress-cache-admitted.outcome == 'success' && steps.plan.outputs.has-roots == 'true'
         run: |
           python3 tools/lean/ci.py pack .lean-ci/checkpoint.tar.gz
           cd .lean-ci
           sha256sum checkpoint.tar.gz > checkpoint.sha256
       - name: Upload checkpoint
-        if: always() && steps.restored-checkpoint.outcome == 'success' && steps.plan.outputs.has-roots == 'true'
+        if: always() && steps.restored-checkpoint.outcome == 'success' && steps.progress-cache-admitted.outcome == 'success' && steps.plan.outputs.has-roots == 'true'
         uses: actions/upload-artifact@v4
         with:
           name: lean-checkpoint-${{ github.run_attempt }}
