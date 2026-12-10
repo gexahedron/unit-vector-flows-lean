@@ -1,0 +1,148 @@
+name: Lean CI
+
+on:
+  pull_request:
+    paths:
+      - 'JainFirst/**'
+      - 'JainFirst.lean'
+      - 'lean-toolchain'
+      - 'lakefile.toml'
+      - 'lake-manifest.json'
+      - 'tools/lean/**'
+      - 'ci/lean/**'
+      - '.github/workflows/lean-ci.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'JainFirst/**'
+      - 'JainFirst.lean'
+      - 'lean-toolchain'
+      - 'lakefile.toml'
+      - 'lake-manifest.json'
+      - 'tools/lean/**'
+      - 'ci/lean/**'
+      - '.github/workflows/lean-ci.yml'
+  workflow_dispatch:
+    inputs:
+      modules:
+        description: 'Space-separated project modules to warm (or use a contribution manifest)'
+        default: ''
+      contribution:
+        description: 'Path to a reviewed contribution JSON manifest'
+        default: ''
+
+permissions:
+  contents: read
+  actions: read
+
+# Independent PRs run independently. A superseded job is not cancelled before
+# it has had a chance to publish useful checkpoint progress.
+concurrency:
+  group: lean-ci-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  lean:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 330
+    env:
+      BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+      INPUT_MODULES: ${{ inputs.modules }}
+      INPUT_CONTRIBUTION: ${{ inputs.contribution }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install the pinned Lean toolchain
+        run: |
+          curl --proto '=https' --tlsv1.2 -sSf \
+            https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh \
+            -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/elan" toolchain install "$(cat lean-toolchain)"
+      - name: Test build infrastructure
+        run: python3 -m unittest discover -s tools/lean -p 'test_*.py' -v
+      - name: Compute compatible cache key
+        id: cache-key
+        run: echo "key=$(python3 tools/lean/ci.py key)" >> "$GITHUB_OUTPUT"
+      - name: Plan this contribution
+        id: plan
+        shell: bash
+        run: |
+          args=()
+          if [[ -n "$BASE_SHA" && ! "$BASE_SHA" =~ ^0+$ ]]; then
+            # Match the planner's topic scope for manifest discovery as well.
+            BASE_SHA="$(git merge-base "$BASE_SHA" HEAD)"
+            args+=(--base "$BASE_SHA")
+          fi
+          if [[ -n "$INPUT_MODULES" ]]; then
+            read -ra modules <<< "$INPUT_MODULES"
+            for module in "${modules[@]}"; do args+=(--module "$module"); done
+          fi
+          contribution="$INPUT_CONTRIBUTION"
+          if [[ -z "$contribution" && -n "$BASE_SHA" && ! "$BASE_SHA" =~ ^0+$ ]]; then
+            mapfile -t manifests < <(git diff --name-only --diff-filter=AM "$BASE_SHA" -- \
+              'ci/lean/contributions/*.json')
+            if [[ "${#manifests[@]}" -eq 1 ]]; then contribution="${manifests[0]}"; fi
+          fi
+          if [[ -n "$contribution" ]]; then
+            args+=(--contribution "$contribution")
+            echo 'fresh=true' >> "$GITHUB_OUTPUT"
+          else
+            echo 'fresh=false' >> "$GITHUB_OUTPUT"
+          fi
+          python3 tools/lean/ci.py plan "${args[@]}"
+          python3 -c 'import json; print("has-roots=" + str(bool(json.load(open(".lean-ci/plan.json"))["roots"])).lower())' >> "$GITHUB_OUTPUT"
+      - name: Restore compatible incremental artifacts
+        if: steps.plan.outputs.has-roots == 'true'
+        uses: actions/cache/restore@v4
+        with:
+          path: .lean-ci/cache
+          key: lean-v1-${{ steps.cache-key.outputs.key }}-${{ github.sha }}-${{ github.run_attempt }}
+          restore-keys: |
+            lean-v1-${{ steps.cache-key.outputs.key }}-
+      - name: Restore locked package sources and official mathlib cache
+        if: steps.plan.outputs.has-roots == 'true'
+        run: |
+          lake --keep-toolchain env true
+          lake exe cache get
+          git diff --exit-code -- lean-toolchain lakefile.toml lake-manifest.json
+      - name: Incremental build and scoped fresh checks
+        if: steps.plan.outputs.has-roots == 'true'
+        timeout-minutes: 270
+        env:
+          FRESH: ${{ steps.plan.outputs.fresh }}
+        shell: bash
+        run: |
+          args=()
+          if [[ "$FRESH" == true ]]; then args+=(--fresh); fi
+          python3 tools/lean/ci.py build --plan .lean-ci/plan.json \
+            --jobs 1 --memory-mib 10000 "${args[@]}"
+      - name: Preserve incremental progress, including failed builds
+        if: always() && steps.cache-key.outcome == 'success' && steps.plan.outputs.has-roots == 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: .lean-ci/cache
+          key: lean-v1-${{ steps.cache-key.outputs.key }}-${{ github.sha }}-${{ github.run_attempt }}
+      - name: Package a portable checkpoint and complete logs
+        if: always() && steps.cache-key.outcome == 'success' && steps.plan.outputs.has-roots == 'true'
+        run: |
+          python3 tools/lean/ci.py pack .lean-ci/checkpoint.tar.gz
+          cd .lean-ci
+          sha256sum checkpoint.tar.gz > checkpoint.sha256
+      - name: Upload checkpoint
+        if: always() && steps.cache-key.outcome == 'success' && steps.plan.outputs.has-roots == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: lean-checkpoint-${{ github.run_attempt }}
+          path: |
+            .lean-ci/checkpoint.tar.gz
+            .lean-ci/checkpoint.sha256
+          compression-level: 0
+          retention-days: 14
+          if-no-files-found: error
