@@ -386,8 +386,8 @@ constraints are equilateral-triangle Lagrangians, and the edge
 constraints are antidiagonal spheres. A nowhere-zero circulation
 over a rational function field of characteristic two determines
 multiplicative weights for counts of rigid pseudoholomorphic strips.
-The relative area--index relation, compactness and regularity make
-these counts finite.
+The relative area--index relation gives fixed-index energy bounds;
+compactness and regularity make these counts finite.
 Two commuting geometric involutions, together with automorphisms
 of the coefficient field, give nonvanishing against the product
 of equators.
@@ -479,7 +479,7 @@ Taking products gives $\HF_\chi(L_V,T)\ne0$.
 
 For each edge we construct a cobordism from a Hamiltonian image
 of the antidiagonal sphere to the torus and the antidiagonal.
-The two-ended strip construction of Biran--Cornea
+The strip construction for Lagrangian cobordisms of Biran--Cornea
 \bothcite[0.4cm]{BC13} propagates nonvanishing through these
 cobordisms, replacing the torus factors one at a time.
 \Cref{sec:intersection} gives the coefficient conventions and the
@@ -635,7 +635,10 @@ the mapping cone of the sum of inclusions
 \]
 Let $\mathcal P$ be its degree-two chains modulo degree-three
 boundaries. Open surfaces define elements of $\mathcal P$;
-their remaining boundary records their open ends. Choose
+their remaining boundary records their open ends, so they need
+not be homology classes. We call an element a
+\emph{closed labelled class} when that remaining boundary vanishes.
+Choose
 compatible cocycle representatives of the common ambient
 class and its relative lifts. Evaluation gives a homomorphism
 $\mathscr E:\mathcal P\to A$ restricting to $\chi$ on absolute classes
@@ -790,8 +793,16 @@ $s=-\infty$ and $y$ at $s=+\infty$, and place its weight in row $y$,
 column $x$. For fixed ends and relative class, compactify the
 one-dimensional strip moduli space by adjoining broken strips and
 stationary strips carrying a Maslov-two disc on either boundary.
-The gluing collars extend the original moduli-space topology to a
-compact one-dimensional topological manifold with boundary. Its boundary has an
+At fixed chord paths and relative class, the underlying set is the
+disjoint union of the original moduli space and these tagged
+configurations. A neighbourhood basis at each new point consists
+of that tag together with tails of its chosen collar. Extending
+the collar at zero identifies its tag with the boundary point,
+preserving the boundary side, marked disc, component classes and
+multiplicities. Subsequence extraction, uniqueness of limits and
+converse gluing make this topology compact and Hausdorff. The
+resulting space is a one-dimensional topological manifold with
+boundary. Its boundary has an
 even number of points. Since weights multiply under gluing, this gives
 \begin{equation}\label{eq:pair-square}
  D^2=\bigl(m_0(P)+m_0(Q)\bigr)\,\id.
@@ -801,7 +812,13 @@ two. This is a finite boundary calculation. It uses only addition
 and multiplication of weights, so it also holds over a commutative
 ring of characteristic two with unit-valued weights.
 If $m_0(P)=m_0(Q)$, then $D^2=0$; we denote the resulting
-cohomology by $\HF_\chi(P,Q)$. Ordinary continuation gives
+cohomology by $\HF_\chi(P,Q)$.
+The alternative convention that takes the positive end as input
+transposes these finite matrices and reverses the order of composition.
+Over $K$ it gives the dual finite complexes; square zero, vanishing of the differential
+and nonvanishing of cohomology are unchanged. We keep the displayed
+end and Hamiltonian conventions throughout.
+Ordinary continuation gives
 chain homotopy equivalences between regular data
 satisfying \eqref{eq:fixed-boundary-structures}. In the chain-map
 and inverse-homotopy identities, a Maslov-two bubble would leave a
@@ -835,8 +852,8 @@ an ordinary finite sum:
  [y]Dx=\sum_{[u]:x\to y\ \mathrm{rigid}}w(u).
 \end{equation}
 At a Maslov-two disc end, let $u_\varepsilon:z\to z$ be the
-recovered strip. The stationary strip at $z$ has full Fredholm
-index and energy zero. Once the labelled class of $u_\varepsilon$
+recovered strip. The stationary strip at $z$ has Fredholm
+index zero and energy zero. Once the labelled class of $u_\varepsilon$
 is the class of the attached disc, \eqref{eq:relative-index-area}
 gives $\operatorname{ind}D_{u_\varepsilon}=2$, and
 \eqref{eq:fixed-index-energy} gives $E(u_\varepsilon)=2\pi$.
@@ -891,7 +908,7 @@ For fixed ends and Fredholm index, the area term is constant by
 fixed, so the energy is bounded on the entire fixed-index family.
 Continuation maps count index-zero strips; their chain-map identities
 use index-one strips. In a one-parameter homotopy, the parameter adds
-one to the expected dimension: its counts use index-minus-one strips,
+one to the expected dimension: its counts use strips of Fredholm index $-1$,
 and its boundary identity uses index-zero strips. The zero-dimensional
 moduli spaces are finite, and the compactified one-dimensional spaces
 give finite boundary identities. For the moving-boundary comparison
@@ -920,6 +937,211 @@ between their classwise evaluation fibres. On a Hamiltonian image,
 conjugate this action by the Hamiltonian diffeomorphism.
 This proves the asserted point independence for all the disc counts
 used here.
+
+\paragraph{Continuous correction families.}
+The same quantitative contraction argument supplies the correction
+families for composition and for a breaking at either end of a
+homotopy strip. Write $\mathcal F_R:E_R\to Y$ for the equation in the
+original weighted coordinates and $D_R$ for its derivative at zero.
+For an end breaking, $E_R$ includes the real displacement of the
+homotopy parameter; its original interval is retained. Let $Q_R$ be
+the inverse on the prescribed phase slice, included in $E_R$, with
+$\|Q_R\|\le M$ and $D_RQ_R=\id$. For composition the slice is all
+of $E_R$. On one common closed ball of radius $r_0$, the remainder
+satisfies
+\[
+ \begin{gathered}
+ N_R(x)=\mathcal F_R(x)-\mathcal F_R(0)-D_Rx,\\
+ \|N_R(x)-N_R(y)\|
+ \le L(\|x\|+\|y\|)\|x-y\|.
+ \end{gathered}
+\]
+The equation-continuity construction supplies a common radius
+$\rho>0$ before the configuration and base neck are chosen, with
+the joint continuity described below. Choose
+$0<r<\min\{r_0,\rho\}$ with $4MLr<1$. Once
+$M\|\mathcal F_R(0)\|\le r/2$, the Newton map is a contraction
+on the closed $r$-ball in the slice. It gives a unique zero $x_R$
+there, with
+\[
+ \|x_R\|\le2M\|\mathcal F_R(0)\|.
+\]
+There are finitely many configurations, so one choice of radius
+and threshold suffices. The exponential residual bound permits
+the threshold to increase until every zero lies strictly inside
+the correction ball. The family is then fixed by uniqueness.
+
+For continuity, use the original local source isomorphisms near a
+base neck $a$. After restricting that source identification near
+$a$, the pulled-back equation is jointly continuous on the product
+of the neck neighbourhood and the closed $\rho$-ball, with values
+in the original weighted target. The image of this common ball
+lies inside the original coordinate and homotopy-displacement
+domains; the choice of $\rho$ allows for the locally bounded
+source-isomorphism norms. A radius chosen separately
+at each $a$, without containing $x_a$, would not suffice.
+The forward and inverse coefficient fields of the source
+isomorphisms, together with their first spatial derivatives, vary
+in the bounded-function norm. Their induced maps from the fixed
+reference source into the fixed ambient space of weighted first
+jets therefore vary continuously in operator norm, and the inverse
+source isomorphisms are locally bounded. In the end-breaking case,
+extend them by the identity on the real homotopy displacement.
+The pulled-back physical phase is a nonzero continuous linear
+functional varying in dual norm. Project the transported $x_a$
+into its nearby kernels; this gives test points $z_R$ in the actual
+slices, still inside the correction ball, and converging to $x_a$
+in the local source coordinates. For composition use the transported
+$x_a$ itself. Joint continuity gives $\mathcal F_R(z_R)\to0$.
+The same contraction estimate gives
+\[
+ \|x_R-z_R\|\le2M\|\mathcal F_R(z_R)\|,
+\]
+which proves continuity of the already chosen zeros. This argument
+uses no neck derivative of the equation and no continuity of the
+chosen inverses. The chosen physical normalization, the original
+weighted spaces and the homotopy displacement are used throughout.
+
+\paragraph{Disc gluing and its class.}
+Fix a marked minimal disc and its attaching point. Write $p_\varepsilon$
+for the preglued map, $\xi_\varepsilon$ for its correction and
+$g_\varepsilon$ for the corrected map. Let $d_\infty$ denote uniform
+distance on the compactified strip. At each scale use the original
+tube for both maps and the original weighted source norm for the
+correction. The correction estimate, the uniform
+bound for point evaluation and the uniform Lipschitz bound for the tube
+give, for sufficiently small positive $\varepsilon$,
+\[
+ d_\infty(g_\varepsilon,p_\varepsilon)
+ \le BC\|\xi_\varepsilon\|
+ \le 2BCM\|\mathcal F_\varepsilon(0)\|\longrightarrow0.
+\]
+Here $\mathcal F_\varepsilon$ is the equation in the tube and
+$B,C,M$ are independent of $\varepsilon$. The vanishing residual
+also places the correction inside the ball where the tube estimate
+holds. Both maps have the prescribed asymptotic chord paths, so the
+estimate includes the compactified strip ends. For the fixed marked
+disc and attaching point, stability of the integral relative class
+gives $r>0$ and $\varepsilon_1>0$: whenever
+$0<\varepsilon\le\varepsilon_1$, every strip within uniform distance
+$r$ of $p_\varepsilon$ has class equal to the sum of the stationary
+strip class and the original disc class. The displayed estimate
+therefore gives that same class for $g_\varepsilon$.
+The stationary class is zero. Since the marked-disc fibres are finite,
+one common positive scale bound suffices after the attaching points
+have been fixed.
+
+Continuous dependence of the corrections under the local source
+identifications gives continuity of the corrected maps at every
+positive scale. We construct the punctured collar inside the image
+of this family, with a cofinal parameter chosen by the following
+elementary argument.
+
+\paragraph{Cofinal rays.}
+Let $X$ be a Hausdorff space locally homeomorphic to open intervals
+in $\R$, and let $c:[0,\infty)\to X$ be continuous and eventually
+leave every compact subset. There is a continuous injective proper
+ray $\gamma:[0,\infty)\to X$ and times $t_{n+1}\ge t_n+1$ such that
+\[
+ \gamma((n,\infty))=c((t_n,\infty))\qquad(n=0,1,\ldots).
+\]
+The restriction of $\gamma$ to $(0,\infty)$ is an open embedding.
+Thus the two families are \emph{cofinal}: each sufficiently late
+tail image contains a tail image of the other. Moreover, one can
+choose original times $\theta(r)$ with
+\[
+ \gamma(r)=c(\theta(r)),\qquad \theta(n)=t_n,\qquad
+ \theta(r)\in[t_n,t_n+1]\quad(n<r<n+1).
+\]
+The selector $\theta$ is bounded on bounded parameter intervals and,
+for every sequence $r_j\ge0$,
+\[
+ r_j\longrightarrow\infty
+ \quad\Longleftrightarrow\quad
+ \theta(r_j)\longrightarrow\infty.
+\]
+It need not be continuous.
+
+\begin{proof}
+First, a continuous path on a compact interval contains a simple
+arc between any two distinct endpoint values. In a real coordinate
+chart, the intermediate value theorem gives such an arc inside the
+image of each sufficiently short path segment. Two compact simple
+arcs can be joined without introducing a self-intersection: if the
+new endpoint lies on the first arc, truncate there; otherwise truncate
+the first arc at its last intersection with the second, and append
+the remaining suffix of the second. Here the last intersection is
+taken in the order of the second arc; it exists because compact arcs
+are closed in $X$. Allowing a point as a degenerate arc, consider the
+source times reachable from the initial point by a simple arc
+contained in the whole path image. This set contains the initial
+time, and the local construction makes it and its complement
+relatively open. Connectedness of the source interval proves the claim.
+
+Every visited point of $c$ has a last visit, since its inverse image
+is closed and bounded. Let $t_0$ be the last visit to $c(0)$, and let
+$t_{n+1}$ be the last visit to $c(t_n+1)$. Put $p_n=c(t_n)$.
+Then $t_{n+1}\ge t_n+1$ and $p_{n+1}=c(t_n+1)\ne p_n$. Choose a simple arc
+$A_n$ from $p_n$ to $p_{n+1}$ inside $c([t_n,t_n+1])$.
+The interior of an embedded arc is open in $X$: in a real chart
+this is the elementary fact that a continuous injective function
+on an interval is strictly monotone. Thus $A_n$ minus its endpoints
+is open and closed in $X\setminus\{p_n,p_{n+1}\}$.
+The connected future image $c((t_{n+1},\infty))$ misses both endpoints
+and eventually leaves the compact arc $A_n$, so it misses $A_n$
+entirely. The arcs therefore meet only at consecutive endpoints.
+
+Parametrize $A_n$ on $[n,n+1]$ and concatenate. The interval cover
+is locally finite, so the resulting $\gamma$ is continuous and
+injective. Since $A_n\subset c([t_n,t_n+1])$ and $t_n\to\infty$,
+this ray also leaves every compact set. Its compact inverse images
+are closed and bounded, hence compact. Each closed tail of the ray
+has closed image: a convergent sequence in that image, together
+with its limit, is compact; properness gives a convergent subsequence
+of its parameters. This sequential criterion suffices because $X$
+is first countable. The same interval argument makes each open
+tail an open subset of $X$.
+
+Now $\gamma((n,\infty))$ is open and closed in
+$X\setminus\{p_n\}$. It is a nonempty subset of the connected set
+$c((t_n,\infty))$, which also avoids $p_n$. Hence the two tail
+images agree. Choosing a preimage in $[t_n,t_n+1]$ on each open
+arc and choosing $t_n$ at its initial endpoint gives $\theta$.
+The displayed bounds give both its boundedness on bounded intervals and
+the stated equivalence for divergent sequences.
+\end{proof}
+
+For disc gluing, take $X$ to be the original strip quotient in a
+fixed relative class, with Fredholm index two before quotienting
+by translation, and put
+$c(t)=[g_{\varepsilon_0/(t+1)}]$, with one sufficiently small
+$\varepsilon_0>0$ for all the marked-disc faces.
+The regular slice charts make $X$ locally real. Convergence to an
+unbroken strip agrees with the original quotient topology, and
+uniqueness of the limiting stable configuration gives uniqueness
+of sequential limits. These facts imply that $X$ is Hausdorff:
+otherwise decreasing countable neighbourhood bases at two distinct
+points would produce a sequence converging to both.
+
+Use convergence of the original corrected family to its prescribed
+stationary strip with the marked disc, before choosing any collar.
+The curve $c$ eventually leaves every compact subset of $X$.
+Indeed, failure of escape would give times tending to infinity
+whose images lie in one compact set. First countability supplies
+a convergent subsequence there. Its unbroken limit and its prescribed
+disc limit would be two different stable limits of the same sequence.
+
+Apply the construction above for each face. For $r>1$, the coordinate
+$a=1/r$ gives a punctured collar with an open image in $X$.
+At that point choose the literal original strip
+$g_{\varepsilon_0/(\theta(r)+1)}$, retaining its marked disc,
+attaching point, full chords, class and weight. The physical scale
+tends to zero exactly when $a$ tends to zero. All derivative estimates
+remain statements in the original source variables and physical
+scale; no regularity of $\theta$ is used. Cofinality preserves every
+tail condition in converse gluing. The original stable convergence
+and converse gluing therefore extend this punctured collar to the
+required boundary chart.
 
 \begin{lemma}[Vanishing end caps]\label{lem:vanishing-end-caps}
 Suppose that a finite-energy strip for smooth data $H_t,J_t$, with
@@ -1041,7 +1263,7 @@ Each disc has the weight of its nonconstant factor. Consequently
  m_0\Bigl(\prod_vL_v\Bigr)=\sum_v m_0(L_v).
 \]
 
-\subsection{The two-ended strip argument}\label{subsec:cobordism}
+\subsection{The cobordism comparison}\label{subsec:cobordism}
 
 Let $V:L\leadsto(L_1,L_2)\subset\CC\times M$ be a connected
 monotone Lagrangian cobordism, cylindrical outside a compact set,
@@ -1440,18 +1662,111 @@ so their maximum is one common allowance.
 
 Count these ordinary moving-boundary continuation strips in both
 directions. In the index-one moduli proving the chain-map identity,
-a Maslov-two bubble would leave an index-minus-one continuation
-strip, which genericity excludes. The homotopy identity uses
+a Maslov-two bubble would leave a continuation strip of Fredholm
+index $-1$, which genericity excludes. The homotopy identity uses
 strips of Fredholm index zero with one homotopy parameter;
 removing a Maslov-two bubble leaves expected dimension
 $-2+1=-1$, so those moduli have no bubble boundary either.
 The common compact target window and the energy bound give
 compactness up to breaking for each required index. The regular
-zero-dimensional moduli spaces are finite. Breaking and gluing
-therefore give chain maps over $K$, inverse up to chain homotopy.
-The common labelled evaluations make the weights multiply at
-every broken end in these finite boundary identities. The two complexes consequently
-have isomorphic cohomology.
+zero-dimensional moduli spaces are finite. The convergence topology
+on the index-zero parameter family together with its composition and
+end-breaking configurations is
+metrizable. Every sequence of unbroken solutions has a convergent
+subsequence by extraction, conservation of energy and the relative
+class, and the low-index classification. The added
+broken configurations form a finite set: they are products of the
+finite rigid fibres over the finite set of intermediate Hamiltonian
+chord paths.
+Thus the enlarged space is sequentially compact, and therefore compact.
+
+The energy limit for a glued composition follows from this same
+compactness theorem. Fix a composition pair $(u_1,u_2)$ and let
+$g_T$ be its corrected strip as $T\to\infty$. For all sufficiently
+large $T$, its Fredholm index with $T$ fixed is zero, so the preceding
+energy bound applies. From any
+sequence $T_n\to\infty$, and then any subsequence, extract a further
+subsequence. The infinite-neck classification allows precisely two
+continuation components. The gluing construction already gives
+convergence of the corrected maps on compact subsets of the two
+prescribed translated windows. Uniqueness of those limits identifies
+the components with $u_1$ and $u_2$, independently of their total
+energies. Conservation of energy
+in the general compactness theorem gives
+\[
+ E(g_T)\longrightarrow E(u_1)+E(u_2)
+\]
+along that further subsequence, and hence along the original family.
+This uses the general conservation theorem and requires no separate
+energy estimate for the composition neck.
+
+For an interior end breaking, fix the prescribed pair $(v,w)$,
+where $v$ is an autonomous strip of index one and $w$ is a strip
+of $H_{\tau_0}$ of fixed-parameter index $-1$, with $\tau_0>0$.
+Write $(\tau_R,g_R)$ for its corrected family. The class identity
+for the corrected strips and the relative index formula give
+fixed-parameter index $(-1)+1=0$, so the same uniform energy
+bound applies before extraction. The unshifted physical jets
+converge to $w$, and $\tau_R\to\tau_0$; these identify the central
+component of every extracted limit.
+To identify the prescribed autonomous component, choose a fixed
+window of radius two containing positive energy in the
+nonstationary strip $v$.
+Convergence of the translated physical jets gives a positive
+lower bound for the energy in that window of $g_R$. The exhaustion
+statement for the extracted levels says that unit-scale windows
+sufficiently far from all extracted centres and transition windows
+have arbitrarily small energy. The transition windows remain in a
+bounded region because $\tau_R\to\tau_0$, whereas the prescribed
+autonomous window escapes. Hence an extracted autonomous centre
+stays at bounded distance from that window. After a further
+subsequence, its offset converges, and the physical jets identify
+the extracted component with a translate of $v$. Translation
+preserves its energy. The low-index classification permits no
+other component or bubble. General conservation of energy gives
+\[
+ E(g_R)\longrightarrow E(w)+E(v).
+\]
+As for composition, the argument applies to every further
+subsequence and therefore gives the limit for the original family.
+
+For breakings of a fixed continuation datum and for interior end
+breakings of the homotopy, use the cofinal-ray construction above
+in their original one-dimensional moduli spaces. Continuity of the
+corrected curves, regular local charts and uniqueness of the
+prescribed broken limit give its topological hypotheses. At each new
+parameter, choose the original corrected strip at the selected physical
+neck. Its class, weight and energy identities are therefore unchanged.
+The identity and composition faces keep their original homotopy
+parameter. Gluing and converse gluing identify the boundary charts,
+with every physical tail preserved by cofinality.
+
+The boundary charts use the same metrizable topology throughout.
+At an identity solution of Fredholm index zero, regularity makes
+the original state derivative invertible. The parameterized
+implicit-function theorem gives a local graph of solutions
+over $\tau\ge0$, with inverse coordinate the original parameter
+projection. The added composition and end-breaking tags form a
+finite closed set, so the unbroken locus, including identity
+solutions, is open. At an added tag, converse gluing places every
+nearby unbroken solution in its extended collar. Removing the
+other finitely many added tags shows that this collar image is a
+neighbourhood in the same topology. These half-interval charts,
+the identity half-interval charts and the regular real coordinate
+charts at positive-parameter solutions give a one-dimensional
+topological manifold with boundary on the original compact space.
+No count of the identity solutions is needed for this atlas.
+Their identification and weights are used in the boundary identity
+below.
+
+Finally, the common labelled evaluations make the weights multiply
+at every broken end. They extend to a locally constant weight on
+each compactified one-dimensional moduli space. Each interval
+component has two boundary points with the same weight, and a circle
+component has none. Their weighted boundary sum is therefore zero
+over $K$. With the identified identity, composition and end-breaking
+faces, this gives chain maps inverse up to chain homotopy. The two
+complexes consequently have isomorphic cohomology.
 
 Finally, a triangular square-zero map has the two-of-three
 acyclicity property. If $U,W$ are acyclic, correct a total cycle

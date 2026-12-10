@@ -1,0 +1,393 @@
+a9d57b9325025c051c29b774a",[0m
+2026-12-10T12:47:34.4349281Z [36;1m    "lakefile.toml": "112ee4e83d9cdc8449ab3b20da586d1cb88d2836e49e399a5b8eb448a65ed19d",[0m
+2026-12-10T12:47:34.4349990Z [36;1m    ".github/workflows/lean-ci.yml": "1810ad87399d2b1814c2b6eed86401532c14db881e8d9961d6db48a500982c45"[0m
+2026-12-10T12:47:34.4350501Z [36;1m}[0m
+2026-12-10T12:47:34.4350735Z [36;1mfor path, expected in pins.items():[0m
+2026-12-10T12:47:34.4351097Z [36;1m    payload = api(f"contents/{path}?ref={proof}")[0m
+2026-12-10T12:47:34.4351453Z [36;1m    assert payload["encoding"] == "base64"[0m
+2026-12-10T12:47:34.4351923Z [36;1m    assert hashlib.sha256(base64.b64decode(payload["content"])).hexdigest() == expected[0m
+2026-12-10T12:47:34.4352494Z [36;1m    assert hashlib.sha256(Path(path).read_bytes()).hexdigest() == expected[0m
+2026-12-10T12:47:34.4352990Z [36;1mlisting = api("actions/runs/48524213011/artifacts?per_page=100")[0m
+2026-12-10T12:47:34.4353382Z [36;1massert listing["total_count"] < 100[0m
+2026-12-10T12:47:34.4353811Z [36;1mselected = [a for a in listing["artifacts"] if a["name"] == "lean-checkpoint-1"][0m
+2026-12-10T12:47:34.4354239Z [36;1massert len(selected) == 1[0m
+2026-12-10T12:47:34.4354501Z [36;1martifact = selected[0][0m
+2026-12-10T12:47:34.4354843Z [36;1massert artifact["id"] == 16403294242 and not artifact["expired"][0m
+2026-12-10T12:47:34.4355247Z [36;1massert artifact["size_in_bytes"] == 3252091911[0m
+2026-12-10T12:47:34.4355786Z [36;1massert artifact["digest"] == "sha256:8796e7f110f0ac0cab138a59fa3820b61a8c2d77aba7016d0a9cc300650e8109"[0m
+2026-12-10T12:47:34.4356304Z [36;1mbinding = artifact["workflow_run"][0m
+2026-12-10T12:47:34.4356689Z [36;1massert binding["id"] == 48524213011 and binding["head_sha"] == producer[0m
+2026-12-10T12:47:34.4357227Z [36;1massert binding["head_branch"] == "validation/continuation-residual-reader-6e96"[0m
+2026-12-10T12:47:34.4358133Z [36;1massert binding["repository_id"] == 1477884363 and binding["head_repository_id"] == 1477884363[0m
+2026-12-10T12:47:34.4358677Z [36;1mfor path in [Path(".lean-ci/cache"), Path(".lean-ci/runs")]:[0m
+2026-12-10T12:47:34.4359057Z [36;1m    assert not path.is_symlink()[0m
+2026-12-10T12:47:34.4359449Z [36;1m    assert not path.exists() or (path.is_dir() and not any(path.iterdir()))[0m
+2026-12-10T12:47:34.4359898Z [36;1mdestination = Path(".lean-ci/portable-input")[0m
+2026-12-10T12:47:34.4360229Z [36;1mdestination.mkdir(exist_ok=False)[0m
+2026-12-10T12:47:34.4360621Z [36;1mrecord = {"kind": "derived exact portable-producer authentication",[0m
+2026-12-10T12:47:34.4361107Z [36;1m    "repository": repo, "run": 48524213011, "attempt": 1, "job": 149074551824,[0m
+2026-12-10T12:47:34.4361617Z [36;1m    "producer_commit": producer, "proof_source": proof, "artifact": artifact,[0m
+2026-12-10T12:47:34.4362198Z [36;1m    "workflow_sha256": "f3a3364103111793a0fa116e537fc399a6feb4a285a7fd91a2d80f93ee93ba2c",[0m
+2026-12-10T12:47:34.4362733Z [36;1m    "controls": pins, "acceptance": "cache-and-progress-only"}[0m
+2026-12-10T12:47:34.4363341Z [36;1m(destination / "producer-authentication.json").write_text(json.dumps(record, indent=2, sort_keys=True) + "\n")[0m
+2026-12-10T12:47:34.4364362Z [36;1mprint("Verified exact reviewed residual-reader producer, proof/control pins and portable artifact metadata; no proof acceptance.")[0m
+2026-12-10T12:47:34.4364979Z [36;1mPYPRODUCER[0m
+2026-12-10T12:47:34.4407265Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-10T12:47:34.4407909Z env:
+2026-12-10T12:47:34.4408170Z   BASE_SHA: 2321bd20c5d10aebd82d392cdb5025e122598e4d
+2026-12-10T12:47:34.4408484Z   INPUT_MODULES: 
+2026-12-10T12:47:34.4408893Z   INPUT_CONTRIBUTION: ci/lean/contributions/continuation-residual-reader-20261210-6e96.json
+2026-12-10T12:47:34.4409439Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-10T12:47:34.4409877Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-10T12:47:34.4410304Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-10T12:47:34.4410682Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-10T12:47:34.4411073Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-10T12:47:34.4411456Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-10T12:47:34.4414379Z   GH_TOKEN: ***
+2026-12-10T12:47:34.4414593Z ##[endgroup]
+2026-12-10T12:47:39.0599358Z Verified exact reviewed residual-reader producer, proof/control pins and portable artifact metadata; no proof acceptance.
+2026-12-10T12:47:39.0713936Z ##[group]Run python3 - <<'PYARCHIVE'
+2026-12-10T12:47:39.0714686Z [36;1mpython3 - <<'PYARCHIVE'[0m
+2026-12-10T12:47:39.0715404Z [36;1mimport hashlib, importlib.util, json, stat, subprocess, tarfile, zipfile[0m
+2026-12-10T12:47:39.0716171Z [36;1mfrom pathlib import Path[0m
+2026-12-10T12:47:39.0716725Z [36;1mdestination = Path(".lean-ci/portable-input")[0m
+2026-12-10T12:47:39.0717622Z [36;1marchive_zip = destination / "artifact-16403294242.zip"[0m
+2026-12-10T12:47:39.0718294Z [36;1mwith archive_zip.open("xb") as stream:[0m
+2026-12-10T12:47:39.0719275Z [36;1m    subprocess.run(["gh", "api", "repos/gexahedron/unit-vector-flows-lean/actions/artifacts/16403294242/zip"],[0m
+2026-12-10T12:47:39.0720281Z [36;1m                   stdout=stream, check=True)[0m
+2026-12-10T12:47:39.0720802Z [36;1mdef digest(path):[0m
+2026-12-10T12:47:39.0721254Z [36;1m    result = hashlib.sha256()[0m
+2026-12-10T12:47:39.0721785Z [36;1m    with path.open("rb") as stream:[0m
+2026-12-10T12:47:39.0722507Z [36;1m        for block in iter(lambda: stream.read(1024 * 1024), b""):[0m
+2026-12-10T12:47:39.0723192Z [36;1m            result.update(block)[0m
+2026-12-10T12:47:39.0723707Z [36;1m    return result.hexdigest()[0m
+2026-12-10T12:47:39.0724265Z [36;1massert archive_zip.stat().st_size == 3252091911[0m
+2026-12-10T12:47:39.0725235Z [36;1massert digest(archive_zip) == "8796e7f110f0ac0cab138a59fa3820b61a8c2d77aba7016d0a9cc300650e8109"[0m
+2026-12-10T12:47:39.0726270Z [36;1mwith zipfile.ZipFile(archive_zip) as source:[0m
+2026-12-10T12:47:39.0726855Z [36;1m    members = source.infolist()[0m
+2026-12-10T12:47:39.0728124Z [36;1m    assert len(members) == 2 and {m.filename for m in members} == {"checkpoint.tar.gz", "checkpoint.sha256"}[0m
+2026-12-10T12:47:39.0729097Z [36;1m    for member in members:[0m
+2026-12-10T12:47:39.0729724Z [36;1m        assert not member.is_dir() and not member.flag_bits & 1[0m
+2026-12-10T12:47:39.0730435Z [36;1m        mode = member.external_attr >> 16[0m
+2026-12-10T12:47:39.0731058Z [36;1m        assert stat.S_IFMT(mode) in (0, stat.S_IFREG)[0m
+2026-12-10T12:47:39.0732113Z [36;1m        assert member.file_size == 3252091553 if member.filename == "checkpoint.tar.gz" else 0 < member.file_size <= 1024[0m
+2026-12-10T12:47:39.0733172Z [36;1m        target = destination / member.filename[0m
+2026-12-10T12:47:39.0733937Z [36;1m        with source.open(member) as incoming, target.open("xb") as outgoing:[0m
+2026-12-10T12:47:39.0734734Z [36;1m            while block := incoming.read(1024 * 1024):[0m
+2026-12-10T12:47:39.0735329Z [36;1m                outgoing.write(block)[0m
+2026-12-10T12:47:39.0736222Z [36;1m        assert target.stat().st_size == member.file_size[0m
+2026-12-10T12:47:39.0736883Z [36;1marchive = destination / "checkpoint.tar.gz"[0m
+2026-12-10T12:47:39.0737958Z [36;1mexpected_sha = "aada2bb91a1468a7f82df7130e64f713e54cc7842c9bd60da74e514826c0f3aa"[0m
+2026-12-10T12:47:39.0739030Z [36;1massert archive.stat().st_size == 3252091553 and digest(archive) == expected_sha[0m
+2026-12-10T12:47:39.0740080Z [36;1mchecksum = (destination / "checkpoint.sha256").read_text(encoding="ascii").split()[0m
+2026-12-10T12:47:39.0741028Z [36;1massert checksum == [expected_sha, "checkpoint.tar.gz"][0m
+2026-12-10T12:47:39.0742076Z [36;1m# The packer places the marker first; unchanged restore checks every member and rejects duplicates.[0m
+2026-12-10T12:47:39.0743048Z [36;1mwith tarfile.open(archive, "r|gz") as packet:[0m
+2026-12-10T12:47:39.0743612Z [36;1m    marker = packet.next()[0m
+2026-12-10T12:47:39.0744407Z [36;1m    assert marker is not None and marker.name == "checkpoint.json" and marker.isfile()[0m
+2026-12-10T12:47:39.0745237Z [36;1m    assert 0 < marker.size <= 64 * 1024**2[0m
+2026-12-10T12:47:39.0745827Z [36;1m    with packet.extractfile(marker) as stream:[0m
+2026-12-10T12:47:39.0746403Z [36;1m        marker_bytes = stream.read()[0m
+2026-12-10T12:47:39.0746971Z [36;1m    assert len(marker_bytes) == marker.size[0m
+2026-12-10T12:47:39.0748035Z [36;1mmetadata = json.loads(marker_bytes)[0m
+2026-12-10T12:47:39.0748700Z [36;1massert metadata["schema"] == "jain-lean-checkpoint-v1"[0m
+2026-12-10T12:47:39.0749465Z [36;1massert metadata["acceptance"] == "cache-and-progress-only"[0m
+2026-12-10T12:47:39.0750348Z [36;1massert metadata["source_commit"] == "2a7ff96c61da7a23836c93b6dba507154f5fedbf"[0m
+2026-12-10T12:47:39.0751124Z [36;1mexpected_producer = {[0m
+2026-12-10T12:47:39.0751715Z [36;1m    "GITHUB_REPOSITORY": "gexahedron/unit-vector-flows-lean",[0m
+2026-12-10T12:47:39.0752604Z [36;1m    "GITHUB_RUN_ID": "48524213011", "GITHUB_RUN_ATTEMPT": "1",[0m
+2026-12-10T12:47:39.0753563Z [36;1m    "GITHUB_SHA": "3571ea2d62fa0b1fb2a0f9850890101c785cc851",[0m
+2026-12-10T12:47:39.0754470Z [36;1m    "GITHUB_WORKFLOW_SHA": "3571ea2d62fa0b1fb2a0f9850890101c785cc851",[0m
+2026-12-10T12:47:39.0755468Z [36;1m    "GITHUB_EVENT_NAME": "push"}[0m
+2026-12-10T12:47:39.0756320Z [36;1massert metadata["producer"] == expected_producer[0m
+2026-12-10T12:47:39.0757800Z [36;1massert isinstance(metadata["files_sha256"], dict) and len(metadata["files_sha256"]) == 91596[0m
+2026-12-10T12:47:39.0759320Z [36;1mspec = importlib.util.spec_from_file_location("verified_checkpoint_driver", Path("tools/lean/ci.py"))[0m
+2026-12-10T12:47:39.0760520Z [36;1mdriver = importlib.util.module_from_spec(spec)[0m
+2026-12-10T12:47:39.0761431Z [36;1mspec.loader.exec_module(driver)[0m
+2026-12-10T12:47:39.0762187Z [36;1mcurrent = driver.identity(Path.cwd())[0m
+2026-12-10T12:47:39.0762968Z [36;1massert metadata["identity"] == current[0m
+2026-12-10T12:47:39.0763906Z [36;1massert driver.abi_key(current) == "46bc52e7df9951794fac271d46a5013a"[0m
+2026-12-10T12:47:39.0764718Z [36;1mreceipt = {[0m
+2026-12-10T12:47:39.0765795Z [36;1m    "kind": "derived portable-input authentication; full member authentication follows in unchanged restore",[0m
+2026-12-10T12:47:39.0767020Z [36;1m    "artifact_id": 16403294242, "zip_bytes": 3252091911,[0m
+2026-12-10T12:47:39.0768390Z [36;1m    "zip_sha256": "8796e7f110f0ac0cab138a59fa3820b61a8c2d77aba7016d0a9cc300650e8109",[0m
+2026-12-10T12:47:39.0769471Z [36;1m    "tar_bytes": 3252091553, "tar_sha256": expected_sha,[0m
+2026-12-10T12:47:39.0770624Z [36;1m    "marker_bytes": len(marker_bytes), "marker_sha256": hashlib.sha256(marker_bytes).hexdigest(),[0m
+2026-12-10T12:47:39.0787502Z [36;1m    "inventory_files": len(metadata["files_sha256"]), "source_commit": metadata["source_commit"],[0m
+2026-12-10T12:47:39.0788661Z [36;1m    "producer": metadata["producer"], "identity": metadata["identity"],[0m
+2026-12-10T12:47:39.0789511Z [36;1m    "acceptance": "cache-and-progress-only"}[0m
+2026-12-10T12:47:39.0790939Z [36;1m(destination / "archive-authentication.json").write_text(json.dumps(receipt, indent=2, sort_keys=True) + "\n")[0m
+2026-12-10T12:47:39.0792015Z [36;1mprint(json.dumps(receipt, sort_keys=True))[0m
+2026-12-10T12:47:39.0793039Z [36;1m# Remove only this step's verified transport container; retain the authenticated tar for restore.[0m
+2026-12-10T12:47:39.0793993Z [36;1marchive_zip.unlink()[0m
+2026-12-10T12:47:39.0794490Z [36;1mPYARCHIVE[0m
+2026-12-10T12:47:39.0839452Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-10T12:47:39.0839810Z env:
+2026-12-10T12:47:39.0840267Z   BASE_SHA: 2321bd20c5d10aebd82d392cdb5025e122598e4d
+2026-12-10T12:47:39.0840799Z   INPUT_MODULES: 
+2026-12-10T12:47:39.0841507Z   INPUT_CONTRIBUTION: ci/lean/contributions/continuation-residual-reader-20261210-6e96.json
+2026-12-10T12:47:39.0842439Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-10T12:47:39.0842886Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-10T12:47:39.0843330Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-10T12:47:39.0843707Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-10T12:47:39.0844090Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-10T12:47:39.0844728Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-10T12:47:39.0848361Z   GH_TOKEN: ***
+2026-12-10T12:47:39.0848748Z ##[endgroup]
+2026-12-10T12:49:53.3705352Z {"acceptance": "cache-and-progress-only", "artifact_id": 16403294242, "identity": {"architecture": "x86_64", "compiler_sha256": "db7f559d05795e7af52e42bc966c90240a39dcb9712161c54c97afa546e20c00", "compiler_version": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)", "configuration": {"lake-manifest.json": "540f08fed61b6db85a958104186d3ca2b97060c3ce2d23cad248225e81e60c10", "lakefile.toml": "112ee4e83d9cdc8449ab3b20da586d1cb88d2836e49e399a5b8eb448a65ed19d", "lean-toolchain": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a"}, "lake_version": "Lake version 5.0.0-src+611c117 (Lean version 4.36.0)", "platform": "Linux", "schema": "jain-lean-checkpoint-v1"}, "inventory_files": 91596, "kind": "derived portable-input authentication; full member authentication follows in unchanged restore", "marker_bytes": 13635627, "marker_sha256": "260fbaea96b8de0045a685b12ed8edcc3758781dd0f269d75f52eaea66c54aa8", "producer": {"GITHUB_EVENT_NAME": "push", "GITHUB_REPOSITORY": "gexahedron/unit-vector-flows-lean", "GITHUB_RUN_ATTEMPT": "1", "GITHUB_RUN_ID": "48524213011", "GITHUB_SHA": "3571ea2d62fa0b1fb2a0f9850890101c785cc851", "GITHUB_WORKFLOW_SHA": "3571ea2d62fa0b1fb2a0f9850890101c785cc851"}, "source_commit": "2a7ff96c61da7a23836c93b6dba507154f5fedbf", "tar_bytes": 3252091553, "tar_sha256": "aada2bb91a1468a7f82df7130e64f713e54cc7842c9bd60da74e514826c0f3aa", "zip_bytes": 3252091911, "zip_sha256": "8796e7f110f0ac0cab138a59fa3820b61a8c2d77aba7016d0a9cc300650e8109"}
+2026-12-10T12:49:53.5692534Z ##[group]Run python3 tools/lean/ci.py restore .lean-ci/portable-input/checkpoint.tar.gz \
+2026-12-10T12:49:53.5693385Z [36;1mpython3 tools/lean/ci.py restore .lean-ci/portable-input/checkpoint.tar.gz \[0m
+2026-12-10T12:49:53.5694139Z [36;1m  --sha256 aada2bb91a1468a7f82df7130e64f713e54cc7842c9bd60da74e514826c0f3aa[0m
+2026-12-10T12:49:53.5694709Z [36;1mpython3 - <<'PYTRANSPORT'[0m
+2026-12-10T12:49:53.5695188Z [36;1mfrom pathlib import Path[0m
+2026-12-10T12:49:53.5695728Z [36;1mfor name in ['checkpoint.tar.gz', 'checkpoint.sha256']:[0m
+2026-12-10T12:49:53.5696381Z [36;1m    path = Path('.lean-ci/portable-input') / name[0m
+2026-12-10T12:49:53.5697008Z [36;1m    assert path.is_file() and not path.is_symlink()[0m
+2026-12-10T12:49:53.5697753Z [36;1m    path.unlink()[0m
+2026-12-10T12:49:53.5698127Z [36;1mPYTRANSPORT[0m
+2026-12-10T12:49:53.5742105Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-10T12:49:53.5742466Z env:
+2026-12-10T12:49:53.5742983Z   BASE_SHA: 2321bd20c5d10aebd82d392cdb5025e122598e4d
+2026-12-10T12:49:53.5743307Z   INPUT_MODULES: 
+2026-12-10T12:49:53.5743743Z   INPUT_CONTRIBUTION: ci/lean/contributions/continuation-residual-reader-20261210-6e96.json
+2026-12-10T12:49:53.5744307Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-10T12:49:53.5744752Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-10T12:49:53.5745201Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-10T12:49:53.5745609Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-10T12:49:53.5746014Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-10T12:49:53.5746418Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-10T12:49:53.5746762Z ##[endgroup]
+2026-12-10T12:52:02.7466724Z Restored 91596 cache/progress files; proof acceptance remains separate.
+2026-12-10T12:52:02.9207840Z ##[group]Run python3 - <<'PYPLAN'
+2026-12-10T12:52:02.9208571Z [36;1mpython3 - <<'PYPLAN'[0m
+2026-12-10T12:52:02.9208850Z [36;1mimport json[0m
+2026-12-10T12:52:02.9209089Z [36;1mfrom pathlib import Path[0m
+2026-12-10T12:52:02.9209597Z [36;1mproducers = [json.loads(p.read_text())["source_commit"] for p in Path(".lean-ci/runs").glob("*/plan.json")][0m
+2026-12-10T12:52:02.9210283Z [36;1massert producers and set(producers) == {"2a7ff96c61da7a23836c93b6dba507154f5fedbf"}[0m
+2026-12-10T12:52:02.9210815Z [36;1mplan = json.loads(Path(".lean-ci/plan.json").read_text())[0m
+2026-12-10T12:52:02.9211292Z [36;1massert plan["source_commit"] == "9542f87ad69dbb6f0f20b6dd91942af416216b9c"[0m
+2026-12-10T12:52:02.9212458Z [36;1massert plan["roots"] == ["JainFirst.Analysis.SpatialChartHamiltonianResidualCorrection", "JainFirst.Pairwise.NativeContinuationPreglueReadoutResidualBound", "JainFirst.Pairwise.NativeContinuationPreglueResidualReaderAudit"][0m
+2026-12-10T12:52:02.9213914Z [36;1massert plan["audits"] == ["JainFirst.Pairwise.NativeContinuationPreglueResidualReaderAudit"][0m
+2026-12-10T12:52:02.9214593Z [36;1mprint("Restored exact portable producer and three-root consumer plan verified.")[0m
+2026-12-10T12:52:02.9215013Z [36;1m[0m
+2026-12-10T12:52:02.9215418Z [36;1mreceipt = json.loads(Path(".lean-ci/portable-input/archive-authentication.json").read_text())[0m
+2026-12-10T12:52:02.9216031Z [36;1massert receipt["source_commit"] == "2a7ff96c61da7a23836c93b6dba507154f5fedbf"[0m
+2026-12-10T12:52:02.9216658Z [36;1massert receipt["tar_sha256"] == "aada2bb91a1468a7f82df7130e64f713e54cc7842c9bd60da74e514826c0f3aa"[0m
+2026-12-10T12:52:02.9217635Z [36;1mprint("Portable cache admission completed after unchanged full-inventory restore; no proof acceptance.")[0m
+2026-12-10T12:52:02.9218161Z [36;1m[0m
+2026-12-10T12:52:02.9218352Z [36;1mPYPLAN[0m
+2026-12-10T12:52:02.9843413Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-10T12:52:02.9844005Z env:
+2026-12-10T12:52:02.9844442Z   BASE_SHA: 2321bd20c5d10aebd82d392cdb5025e122598e4d
+2026-12-10T12:52:02.9845021Z   INPUT_MODULES: 
+2026-12-10T12:52:02.9845751Z   INPUT_CONTRIBUTION: ci/lean/contributions/continuation-residual-reader-20261210-6e96.json
+2026-12-10T12:52:02.9846742Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-10T12:52:02.9847804Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-10T12:52:02.9848593Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-10T12:52:02.9849295Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-10T12:52:02.9849987Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-10T12:52:02.9850719Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-10T12:52:02.9851301Z ##[endgroup]
+2026-12-10T12:52:03.0169930Z Restored exact portable producer and three-root consumer plan verified.
+2026-12-10T12:52:03.0170916Z Portable cache admission completed after unchanged full-inventory restore; no proof acceptance.
+2026-12-10T12:52:03.0245738Z ##[group]Run lake --keep-toolchain env true
+2026-12-10T12:52:03.0246300Z [36;1mlake --keep-toolchain env true[0m
+2026-12-10T12:52:03.0246588Z [36;1mlake exe cache get[0m
+2026-12-10T12:52:03.0246971Z [36;1mgit diff --exit-code -- lean-toolchain lakefile.toml lake-manifest.json[0m
+2026-12-10T12:52:03.0288981Z shell: /usr/bin/bash -e {0}
+2026-12-10T12:52:03.0289245Z env:
+2026-12-10T12:52:03.0289483Z   BASE_SHA: 2321bd20c5d10aebd82d392cdb5025e122598e4d
+2026-12-10T12:52:03.0289794Z   INPUT_MODULES: 
+2026-12-10T12:52:03.0290202Z   INPUT_CONTRIBUTION: ci/lean/contributions/continuation-residual-reader-20261210-6e96.json
+2026-12-10T12:52:03.0290747Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-10T12:52:03.0291176Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-10T12:52:03.0291601Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-10T12:52:03.0291986Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-10T12:52:03.0292430Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-10T12:52:03.0292837Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-10T12:52:03.0293159Z ##[endgroup]
+2026-12-10T12:52:03.0853830Z info: TauCeti: materializing new dependency
+2026-12-10T12:52:03.0959845Z info: TauCeti: fetching revision 'aa3cfad1274c06cff25f2b58848498b3c3f68d0f' from https://github.com/TauCetiProject/TauCeti.git
+2026-12-10T12:52:07.6429938Z info: TauCeti: checking out revision 'aa3cfad1274c06cff25f2b58848498b3c3f68d0f'
+2026-12-10T12:52:38.9424893Z info: mathlib: materializing new dependency
+2026-12-10T12:52:38.9491164Z info: mathlib: fetching revision 'fc4f59e577feb1a4956671bc04ac18aaaf8cd842' from https://github.com/leanprover-community/mathlib4.git
+2026-12-10T12:52:40.6712347Z info: mathlib: checking out revision 'fc4f59e577feb1a4956671bc04ac18aaaf8cd842'
+2026-12-10T12:52:53.6453802Z info: plausible: materializing new dependency
+2026-12-10T12:52:53.6667719Z info: plausible: fetching revision '054b228ce0ac61d767c6e71ba73a24728f191b72' from https://github.com/leanprover-community/plausible
+2026-12-10T12:52:54.1522221Z info: plausible: checking out revision '054b228ce0ac61d767c6e71ba73a24728f191b72'
+2026-12-10T12:52:55.1470253Z info: LeanSearchClient: materializing new dependency
+2026-12-10T12:52:55.1652897Z info: LeanSearchClient: fetching revision '4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9' from https://github.com/leanprover-community/LeanSearchClient
+2026-12-10T12:52:55.6804103Z info: LeanSearchClient: checking out revision '4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9'
+2026-12-10T12:52:56.5087773Z info: importGraph: materializing new dependency
+2026-12-10T12:52:56.5304094Z info: importGraph: fetching revision '8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0' from https://github.com/leanprover-community/import-graph
+2026-12-10T12:52:57.0602916Z info: importGraph: checking out revision '8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0'
+2026-12-10T12:52:58.1070226Z info: proofwidgets: materializing new dependency
+2026-12-10T12:52:58.1259558Z info: proofwidgets: fetching revision '2f0f3520daeac2d9310ff25b7a877a0e5cdaa203' from https://github.com/leanprover-community/ProofWidgets4
+2026-12-10T12:52:58.6862873Z info: proofwidgets: checking out revision '2f0f3520daeac2d9310ff25b7a877a0e5cdaa203'
+2026-12-10T12:53:00.4987940Z info: aesop: materializing new dependency
+2026-12-10T12:53:00.5204765Z info: aesop: fetching revision '66ff77cf0c4c898799e4b94d14db55f7a02d0c5a' from https://github.com/leanprover-community/aesop
+2026-12-10T12:53:01.1248609Z info: aesop: checking out revision '66ff77cf0c4c898799e4b94d14db55f7a02d0c5a'
+2026-12-10T12:53:02.2898770Z info: Qq: materializing new dependency
+2026-12-10T12:53:02.3087264Z info: Qq: fetching revision 'ff055a2fcc835935e0ae607339b455a5f5896b4b' from https://github.com/leanprover-community/quote4
+2026-12-10T12:53:02.8161619Z info: Qq: checking out revision 'ff055a2fcc835935e0ae607339b455a5f5896b4b'
+2026-12-10T12:53:03.7528355Z info: batteries: materializing new dependency
+2026-12-10T12:53:03.7721137Z info: batteries: fetching revision 'b4b25a3886a16daacaf6615c2eea7170a6e8f458' from https://github.com/leanprover-community/batteries
+2026-12-10T12:53:04.6544029Z info: batteries: checking out revision 'b4b25a3886a16daacaf6615c2eea7170a6e8f458'
+2026-12-10T12:53:06.0921124Z info: Cli: materializing new dependency
+2026-12-10T12:53:06.1121835Z info: Cli: fetching revision '50810f72af7618bee62fe9800dc26e806c188703' from https://github.com/leanprover/lean4-cli
+2026-12-10T12:53:06.5912393Z info: Cli: checking out revision '50810f72af7618bee62fe9800dc26e806c188703'
+2026-12-10T12:53:08.9854504Z ✔ [1/7] Built Cache.Cli (289ms)
+2026-12-10T12:53:09.0879227Z ✔ [4/61] Built Cache.Lean (380ms)
+2026-12-10T12:53:09.3938878Z ✔ [8/61] Built Cache.Env (366ms)
+2026-12-10T12:53:09.4928658Z ✔ [10/61] Built Cache.Cli:c.o (367ms)
+2026-12-10T12:53:09.4929464Z ✔ [11/61] Built Cache.Lean:c.o (378ms)
+2026-12-10T12:53:09.6948752Z ✔ [12/61] Built Cache.Env:c.o (287ms)
+2026-12-10T12:53:09.7932940Z ✔ [13/61] Built Cache.Infra (339ms)
+2026-12-10T12:53:09.9934515Z ✔ [15/61] Built Cache.Infra:c.o (200ms)
+2026-12-10T12:53:10.1968897Z ✔ [16/61] Built Batteries.Tactic.OpenPrivate (1.1s)
+2026-12-10T12:53:10.1998409Z ✔ [18/61] Built Cache.Location (438ms)
+2026-12-10T12:53:10.4942730Z ✔ [20/61] Built Cache.Location:c.o (257ms)
+2026-12-10T12:53:11.4982476Z ✔ [21/61] Built Batteries.Tactic.OpenPrivate:c.o (1.4s)
+2026-12-10T12:53:11.5988019Z ✔ [22/61] Built Cache.IO (1.4s)
+2026-12-10T12:53:12.1005477Z ✔ [24/61] Built Cache.Hashing (507ms)
+2026-12-10T12:53:12.9032652Z ✔ [26/61] Built Cache.Hashing:c.o (756ms)
+2026-12-10T12:53:13.7046565Z ✔ [27/61] Built Cache.IO:c.o (2.1s)
+2026-12-10T12:53:14.1051514Z ✔ [28/61] Built Cache.Requests (2.0s)
+2026-12-10T12:53:14.4078992Z ✔ [30/61] Built Cache.Marker (292ms)
+2026-12-10T12:53:14.7064991Z ✔ [32/61] Built Cache.Marker:c.o (255ms)
+2026-12-10T12:53:15.1108529Z ✔ [33/61] Built Cache.Upload.Curl (701ms)
+2026-12-10T12:53:15.2071553Z ✔ [35/61] Built Cache.Upload.Rclone (763ms)
+2026-12-10T12:53:15.3073204Z ✔ [37/61] Built Cache.Query (621ms)
+2026-12-10T12:53:15.4088794Z ✔ [39/61] Built Cache.Upload.Curl:c.o (332ms)
+2026-12-10T12:53:15.7086691Z ✔ [40/61] Built Cache.Upload.Azure (491ms)
+2026-12-10T12:53:15.7098339Z ✔ [42/61] Built Cache.Upload.Rclone:c.o (464ms)
+2026-12-10T12:53:16.1108463Z ✔ [43/61] Built Cache.Upload.S3 (695ms)
+2026-12-10T12:53:16.1138347Z ✔ [45/61] Built Cache.Query:c.o (476ms)
+2026-12-10T12:53:16.4138716Z ✔ [46/61] Built Cache.Upload.Azure:c.o (235ms)
+2026-12-10T12:53:16.5109485Z ✔ [47/61] Built Cache.Warning (755ms)
+2026-12-10T12:53:16.7130823Z ✔ [49/61] Built Cache.Upload.S3:c.o (553ms)
+2026-12-10T12:53:16.9173151Z ✔ [50/61] Built Cache.Upload.Defs (488ms)
+2026-12-10T12:53:17.0161288Z ✔ [52/61] Built Cache.Warning:c.o (501ms)
+2026-12-10T12:53:17.1164590Z ✔ [53/61] Built Cache.Upload.Defs:c.o (272ms)
+2026-12-10T12:53:17.2168952Z ✔ [54/61] Built Cache.Upload (338ms)
+2026-12-10T12:53:17.3168527Z ✔ [56/61] Built Cache.Upload:c.o (145ms)
+2026-12-10T12:53:18.0176976Z ✔ [57/61] Built Cache.Main (824ms)
+2026-12-10T12:53:18.2179359Z ✔ [59/61] Built Cache.Requests:c.o (4.1s)
+2026-12-10T12:53:19.0178280Z ✔ [60/61] Built Cache.Main:c.o (985ms)
+2026-12-10T12:53:20.3211141Z ✔ [61/61] Built cache:exe (1.3s)
+2026-12-10T12:53:23.0820083Z Current branch: HEAD
+2026-12-10T12:53:23.0820838Z Using cache from origin: (some leanprover-community/mathlib4)
+2026-12-10T12:53:23.0821900Z Attempting to download 9117 file(s) from leanprover-community/mathlib4 cache at https://cache.mathlib.org/mathlib4-master
+2026-12-10T12:53:23.2161311Z 
+2026-12-10T12:53:23.3190041Z Downloaded: 1 file(s) [attempted 1/9117 = 0%, 123 KB/s]
+2026-12-10T12:53:23.4178063Z Downloaded: 53 file(s) [attempted 53/9117 = 0%, 567 KB/s]
+2026-12-10T12:53:23.5188127Z Downloaded: 192 file(s) [attempted 192/9117 = 2%, 2966 KB/s]
+2026-12-10T12:53:23.6250186Z Downloaded: 297 file(s) [attempted 297/9117 = 3%, 1701 KB/s]
+2026-12-10T12:53:23.7267227Z Downloaded: 443 file(s) [attempted 443/9117 = 4%, 190 KB/s]
+2026-12-10T12:53:23.8279910Z Downloaded: 575 file(s) [attempted 575/9117 = 6%, 1190 KB/s]
+2026-12-10T12:53:23.9291544Z Downloaded: 713 file(s) [attempted 713/9117 = 7%, 1020 KB/s]
+2026-12-10T12:53:24.0316511Z Downloaded: 850 file(s) [attempted 850/9117 = 9%, 164 KB/s]
+2026-12-10T12:53:24.1447987Z Downloaded: 975 file(s) [attempted 975/9117 = 10%, 1053 KB/s]
+2026-12-10T12:53:24.2469979Z Downloaded: 1090 file(s) [attempted 1090/9117 = 11%, 786 KB/s]
+2026-12-10T12:53:24.3458680Z Downloaded: 1216 file(s) [attempted 1216/9117 = 13%, 600 KB/s]
+2026-12-10T12:53:24.4476468Z Downloaded: 1354 file(s) [attempted 1354/9117 = 14%, 842 KB/s]
+2026-12-10T12:53:24.5770914Z Downloaded: 1464 file(s) [attempted 1464/9117 = 16%, 626 KB/s]
+2026-12-10T12:53:24.6798575Z Downloaded: 1580 file(s) [attempted 1580/9117 = 17%, 633 KB/s]
+2026-12-10T12:53:24.7836974Z Downloaded: 1692 file(s) [attempted 1692/9117 = 18%, 448 KB/s]
+2026-12-10T12:53:24.8859050Z Downloaded: 1800 file(s) [attempted 1800/9117 = 19%, 639 KB/s]
+2026-12-10T12:53:25.0065794Z Downloaded: 1900 file(s) [attempted 1900/9117 = 20%, 2121 KB/s]
+2026-12-10T12:53:25.1086030Z Downloaded: 2008 file(s) [attempted 2008/9117 = 22%, 342 KB/s]
+2026-12-10T12:53:25.2168654Z Downloaded: 2109 file(s) [attempted 2109/9117 = 23%, 1590 KB/s]
+2026-12-10T12:53:25.3226533Z Downloaded: 2219 file(s) [attempted 2219/9117 = 24%, 2262 KB/s]
+2026-12-10T12:53:25.4281621Z Downloaded: 2326 file(s) [attempted 2326/9117 = 25%, 1401 KB/s]
+2026-12-10T12:53:25.5302159Z Downloaded: 2432 file(s) [attempted 2432/9117 = 26%, 1655 KB/s]
+2026-12-10T12:53:25.6474389Z Downloaded: 2531 file(s) [attempted 2531/9117 = 27%, 102 KB/s]
+2026-12-10T12:53:25.7547226Z Downloaded: 2644 file(s) [attempted 2644/9117 = 29%, 1643 KB/s]
+2026-12-10T12:53:25.8741411Z Downloaded: 2752 file(s) [attempted 2752/9117 = 30%, 702 KB/s]
+2026-12-10T12:53:25.9958774Z Downloaded: 2857 file(s) [attempted 2857/9117 = 31%, 1231 KB/s]
+2026-12-10T12:53:26.1094102Z Downloaded: 2967 file(s) [attempted 2967/9117 = 32%, 9836 KB/s]
+2026-12-10T12:53:26.2125492Z Downloaded: 3066 file(s) [attempted 3066/9117 = 33%, 727 KB/s]
+2026-12-10T12:53:26.3448697Z Downloaded: 3173 file(s) [attempted 3173/9117 = 34%, 725 KB/s]
+2026-12-10T12:53:26.4450067Z Downloaded: 3281 file(s) [attempted 3281/9117 = 35%, 1344 KB/s]
+2026-12-10T12:53:26.5455326Z Downloaded: 3381 file(s) [attempted 3381/9117 = 37%, 1293 KB/s]
+2026-12-10T12:53:26.6492154Z Downloaded: 3506 file(s) [attempted 3506/9117 = 38%, 3930 KB/s]
+2026-12-10T12:53:26.7492139Z Downloaded: 3632 file(s) [attempted 3632/9117 = 39%, 284 KB/s]
+2026-12-10T12:53:26.8542269Z Downloaded: 3766 file(s) [attempted 3766/9117 = 41%, 2353 KB/s]
+2026-12-10T12:53:26.9546151Z Downloaded: 3896 file(s) [attempted 3896/9117 = 42%, 2065 KB/s]
+2026-12-10T12:53:27.0631767Z Downloaded: 4020 file(s) [attempted 4020/9117 = 44%, 453 KB/s]
+2026-12-10T12:53:27.1633914Z Downloaded: 4139 file(s) [attempted 4139/9117 = 45%, 202 KB/s]
+2026-12-10T12:53:27.2748794Z Downloaded: 4252 file(s) [attempted 4252/9117 = 46%, 1471 KB/s]
+2026-12-10T12:53:27.3745452Z Downloaded: 4369 file(s) [attempted 4369/9117 = 47%, 99 KB/s]
+2026-12-10T12:53:27.4757038Z Downloaded: 4470 file(s) [attempted 4470/9117 = 49%, 533 KB/s]
+2026-12-10T12:53:27.5885819Z Downloaded: 4579 file(s) [attempted 4579/9117 = 50%, 192 KB/s]
+2026-12-10T12:53:27.6978722Z Downloaded: 4704 file(s) [attempted 4704/9117 = 51%, 1676 KB/s]
+2026-12-10T12:53:27.7951592Z Downloaded: 4821 file(s) [attempted 4821/9117 = 52%, 463 KB/s]
+2026-12-10T12:53:27.8950320Z Downloaded: 4944 file(s) [attempted 4944/9117 = 54%, 524 KB/s]
+2026-12-10T12:53:27.9971695Z Downloaded: 5047 file(s) [attempted 5047/9117 = 55%, 320 KB/s]
+2026-12-10T12:53:28.0992101Z Downloaded: 5118 file(s) [attempted 5118/9117 = 56%, 3513 KB/s]
+2026-12-10T12:53:28.2007630Z Downloaded: 5218 file(s) [attempted 5218/9117 = 57%, 543 KB/s]
+2026-12-10T12:53:28.3001109Z Downloaded: 5367 file(s) [attempted 5367/9117 = 58%, 134 KB/s]
+2026-12-10T12:53:28.4011559Z Downloaded: 5485 file(s) [attempted 5485/9117 = 60%, 1312 KB/s]
+2026-12-10T12:53:28.5172836Z Downloaded: 5612 file(s) [attempted 5612/9117 = 61%, 114 KB/s]
+2026-12-10T12:53:28.6264167Z Downloaded: 5737 file(s) [attempted 5737/9117 = 62%, 3433 KB/s]
+2026-12-10T12:53:28.7245241Z Downloaded: 5840 file(s) [attempted 5840/9117 = 64%, 238 KB/s]
+2026-12-10T12:53:28.8266063Z Downloaded: 5922 file(s) [attempted 5922/9117 = 64%, 199 KB/s]
+2026-12-10T12:53:28.9280530Z Downloaded: 6047 file(s) [attempted 6047/9117 = 66%, 2117 KB/s]
+2026-12-10T12:53:29.0328125Z Downloaded: 6124 file(s) [attempted 6124/9117 = 67%, 445 KB/s]
+2026-12-10T12:53:29.1289547Z Downloaded: 6234 file(s) [attempted 6234/9117 = 68%, 2427 KB/s]
+2026-12-10T12:53:29.2298629Z Downloaded: 6340 file(s) [attempted 6340/9117 = 69%, 605 KB/s]
+2026-12-10T12:53:29.3300967Z Downloaded: 6451 file(s) [attempted 6451/9117 = 70%, 229 KB/s]
+2026-12-10T12:53:29.4646351Z Downloaded: 6539 file(s) [attempted 6539/9117 = 71%, 810 KB/s]
+2026-12-10T12:53:29.5608466Z Downloaded: 6639 file(s) [attempted 6639/9117 = 72%, 180 KB/s]
+2026-12-10T12:53:29.6590316Z Downloaded: 6752 file(s) [attempted 6752/9117 = 74%, 436 KB/s]
+2026-12-10T12:53:29.7602813Z Downloaded: 6874 file(s) [attempted 6874/9117 = 75%, 2855 KB/s]
+2026-12-10T12:53:29.8609878Z Downloaded: 6992 file(s) [attempted 6992/9117 = 76%, 81 KB/s]
+2026-12-10T12:53:29.9848610Z Downloaded: 7086 file(s) [attempted 7086/9117 = 77%, 2625 KB/s]
+2026-12-10T12:53:30.0819214Z Downloaded: 7187 file(s) [attempted 7187/9117 = 78%, 889 KB/s]
+2026-12-10T12:53:30.1809540Z Downloaded: 7304 file(s) [attempted 7304/9117 = 80%, 323 KB/s]
+2026-12-10T12:53:30.2891908Z Downloaded: 7428 file(s) [attempted 7428/9117 = 81%, 1286 KB/s]
+2026-12-10T12:53:30.3996395Z Downloaded: 7531 file(s) [attempted 7531/9117 = 82%, 2101 KB/s]
+2026-12-10T12:53:30.5006248Z Downloaded: 7634 file(s) [attempted 7634/9117 = 83%, 2398 KB/s]
+2026-12-10T12:53:30.6040864Z Downloaded: 7780 file(s) [attempted 7780/9117 = 85%, 2163 KB/s]
+2026-12-10T12:53:30.7068568Z Downloaded: 7907 file(s) [attempted 7907/9117 = 86%, 1107 KB/s]
+2026-12-10T12:53:30.8111646Z Downloaded: 8062 file(s) [attempted 8062/9117 = 88%, 871 KB/s]
+2026-12-10T12:53:30.9151753Z Downloaded: 8208 file(s) [attempted 8208/9117 = 90%, 1559 KB/s]
+2026-12-10T12:53:31.0171831Z Downloaded: 8321 file(s) [attempted 8321/9117 = 91%, 955 KB/s]
+2026-12-10T12:53:31.1220928Z Downloaded: 8433 file(s) [attempted 8433/9117 = 92%, 4477 KB/s]
+2026-12-10T12:53:31.2200715Z Downloaded: 8581 file(s) [attempted 8581/9117 = 94%, 404 KB/s]
+2026-12-10T12:53:31.3256462Z Downloaded: 8700 file(s) [attempted 8700/9117 = 95%, 1396 KB/s]
+2026-12-10T12:53:31.4268362Z Downloaded: 8833 file(s) [attempted 8833/9117 = 96%, 4277 KB/s]
+2026-12-10T12:53:31.5261303Z Downloaded: 8959 file(s) [attempted 8959/9117 = 98%, 1652 KB/s]
+2026-12-10T12:53:31.5646457Z Downloaded: 9071 file(s) [attempted 9071/9117 = 99%, 850 KB/s]
+2026-12-10T12:53:31.5649659Z Downloaded: 9117 file(s) [attempted 9117/9117 = 100%, 850 KB/s]
+2026-12-10T12:53:31.5680710Z Still decompressing downloaded files...
+2026-12-10T12:53:52.5604633Z Decompressed 9117 file(s)
+2026-12-10T12:53:52.5605131Z Already decompressed 9117 file(s)
+2026-12-10T12:53:52.6298376Z ##[group]Run args=()
+2026-12-10T12:53:52.6298669Z [36;1margs=()[0m
+2026-12-10T12:53:52.6298954Z [36;1mif [[ "$FRESH" == true ]]; then args+=(--fresh); fi[0m
+2026-12-10T12:53:52.6299411Z [36;1mpython3 tools/lean/ci.py build --plan .lean-ci/plan.json \[0m
+2026-12-10T12:53:52.6299829Z [36;1m  --jobs 1 --memory-mib 10000 "${args[@]}"[0m
+2026-12-10T12:53:52.6390609Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-10T12:53:52.6390963Z env:
+2026-12-10T12:53:52.6391207Z   BASE_SHA: 2321bd20c5d10aebd82d392cdb5025e122598e4d
+2026-12-10T12:53:52.6391563Z   INPUT_MODULES: 
+2026-12-10T12:53:52.6391969Z   INPUT_CONTRIBUTION: ci/lean/contributions/continuation-residual-reader-20261210-6e96.json
+2026-12-10T12:53:52.6392502Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-10T12:53:52.6392941Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-10T12:53:52.6393366Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-10T12:53:52.6393781Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-10T12:53:52.6394334Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-10T12:53:52.6394724Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-10T12:53:52.6395057Z   FRESH: true
+2026-12-10T12:53:52.6395252Z ##[endgroup]
+2026-12-10T12:53:52.8853906Z + lake --no-ansi --wfail build +JainFirst.Analysis.SpatialChartHamiltonianResidualCorrection:olean +JainFirst.Pairwise.NativeContinuationPreglueReadoutResidualBound:olean +JainFirst.Pairwise.NativeContinuationPreglueResidualReaderAudit:olean
+2026-12-10T12:54:12.0196739Z ✔ [22789/22791] Built JainFirst.Pairwise.NativeContinuationPreglueReadoutResidualBound (12s)
+2026-12-10T12:54:19.3262190Z ℹ [22791/22791] Built JainFirst.Pairwise.NativeContinuationPreglueResidualReaderAudit (7.3s)
+2026-12-10T12:54:19.3274012Z info: JainFirst/Pairwise/NativeContinuationPreglueResidualReaderAudit.lean:36:0: PREGLUE_RESIDUAL_READER_PUBLIC {"kind":"theorem","level_parameters":[],"module":"JainFirst.Analysis.SpatialChartHamiltonianResidualCorrection","name":"JainFirst.Analysis.fderiv_spatialChartPerturbedCRResidual_in_frame_with_residual","type":"∀ {Z V W : Type} [inst : NormedAddCommGroup Z] [inst_1 : NormedSpace ℝ Z] [inst_2 : NormedAddCommGroup V] [inst_3 : NormedSpace ℝ V] [inst_4 : NormedAddCommGroup W] [inst_5 : NormedSpace ℝ W] {Φ : Z × V → W} {A : Z → W → W →L[ℝ] W} {X : Z → W → W} {H : Z × V → W →L[ℝ] V} {z : Z} {x : V}, ContDiffAt ℝ 2 Φ (z, x) → DifferentiableAt ℝ (A z) (Φ (z, x)) → DifferentiableAt ℝ (X z) (Φ (z, x)) → DifferentiableAt ℝ (fun (q : V) => H (z, q)) x → ∀ (ds dt : Z) (v : V), (fderiv ℝ (fun (y : V) => (H (z, y)) (JainFirst.Analysis.spatialChartPerturbedCRResidual Φ A X ds dt z y)) x) v = (H (z, x)) (((fderiv ℝ (A z) (Φ (z, x))) ((JainFirst.Analysis.chartFibreFDeriv Φ z x) v)) ((JainFirst.Analysis.chartBaseFDeriv Φ z x) dt - X z (Φ (z, x))) - (A z (Φ (z, x))) ((fderiv ℝ (X z) (Φ (z, x))) ((JainFirst.Analysis.chartFibreFDeriv Φ z x) v)) + ((fderiv ℝ (fun (w : Z) => JainFirst.Analysis.chartFibreFDeriv Φ w x) z) ds) v + (A z (Φ (z, x))) (((fderiv ℝ (fun (w : Z) => JainFirst.Analysis.chartFibreFDeriv Φ w x) z) dt) v)) + ((fderiv ℝ (fun (q : V) => H (z, q)) x) v) (JainFirst.Analysis.spatialChartPerturbedCRResidual Φ A X ds dt z x)","type_fingerprint":3094889769}
+2026-12-10T12:54:19.3284177Z info: JainFirst/Pairwise/NativeContinuationPreglueResidualReaderAudit.lean:36:0: PREGLUE_RESIDUAL_READER_PUBLIC {"kind":"definition","level_parameters":[],"module":"JainFirst.Pairwise.NativeContinuationPreglueReadoutResidualBound","name":"JainFirst.Pairwise.NativeSelectedContinuationReadoutDraft.preglueOutputReader","type":"{E Amb F H M : Type} → [inst : NormedAddCommGroup E] → [inst_1 : NormedSpace ℝ E] → [FiniteDimensional ℝ E] → [inst_3 : NormedAddCommGroup Amb] → [inst_4 : NormedSpace ℝ Amb] → [FiniteDimensional ℝ Amb] → [inst_6 : NormedAddCommGroup F] → [inst_7 : NormedSpace ℝ F] → [inst_8 : TopologicalSpace H] → {I : ModelWithCorners ℝ E H} → [inst_9 : MetricSpace M] → [inst_10 : ChartedSpace H M] → {incl : TauCeti.SmoothEmbedding I (modelWithCornersSelf ℝ Amb) (↑⊤) M Amb} → JainFirst.Unconditional.ContinuationBreakingFrames.FixedCoefficients incl F → F × E → Amb →L[ℝ] E","type_fingerprint":3636760374}
+2026-12-10T12:54:19.3291278Z info: JainFirst/Pairwise/NativeContinuationPreglueResidualReaderAudit.lean:36:0: PREGLUE_RESIDUAL_READER_CONTRACT {"body":"fun {E Amb F H M : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] [NormedAddCommGroup Amb] [NormedSpace ℝ Amb] [FiniteDimensional ℝ Amb] [NormedAddCommGroup F] [NormedSpace ℝ F] [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [MetricSpace M] [ChartedSpace H M] {incl : TauCeti.SmoothEmbedding I (modelWithCornersSelf ℝ Amb) (↑⊤) M Amb} (A : JainFirst.Unconditional.ContinuationBreakingFrames.FixedCoefficients incl F) (q : F × E) => JainFirst.Pairwise.cobordismFixedBoundary_smoothLeftInverse (JainFirst.Floer.V4.fiberDerivative A.readout q)","body_fingerprint":403532139,"module":"JainFirst.Pairwise.NativeContinuationPreglueReadoutResidualBound","name":"JainFirst.Pairwise.NativeSelectedContinuationReadoutDraft.preglueOutputReader","private":false}
+2026-12-10T12:54:19.3299878Z info: JainFirst/Pairwise/NativeContinuationPreglueResidualReaderAudit.lean:36:0: PREGLUE_RESIDUAL_READER_PUBLIC {"kind":"theorem","level_parameters":[],"module":"JainFirst.Pairwise.NativeContinuationPreglueReadoutResidualBound","name":"JainFirst.Pairwise.NativeSelectedContinuationReadoutDraft.exists_uniform_preglueOutputReader_fibre_deriv_bound","type":"∀ {E Amb F H M : Type} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] [inst_2 : FiniteDimensional ℝ E] [inst_3 : NormedAddCommGroup Amb] [inst_4 : NormedSpace ℝ Amb] [inst_5 : FiniteDimensional ℝ Amb] [inst_6 : NormedAddCommGroup F] [inst_7 : NormedSpace ℝ F] [FiniteDimensional ℝ F] [inst_9 : TopologicalSpace H] {I : ModelWithCorners ℝ E H} [inst_10 : MetricSpace M] [inst_11 : ChartedSpace H M] [IsManifold I (↑⊤) M] {incl : TauCeti.SmoothEmbedding I (modelWithCornersSelf ℝ Amb) (↑⊤) M Amb} (A : JainFirst.Unconditional.ContinuationBreakingFrames.FixedCoefficients incl F), ∃ B ≥ 0, ∀ f ∈ A.featureSet, DifferentiableAt ℝ (fun (v : E) => JainFirst.Pairwise.NativeSelectedContinuationReadoutDraft.preglueOutputReader A (f, v)) 0 ∧ ‖fderiv ℝ (fun (v : E) => JainFirst.Pairwise.NativeSelectedContinuationReadoutDraft.preglueOutputReader A (f, v)) 0‖ ≤ B","type_fingerprint":2110434053}
+2026-12-10T12:54:19.3310626Z info: JainFirst/Pairwise/NativeContinuationPreglueResidualReaderAudit.lean:36:0: PREGLUE_RESIDUAL_READER_PUBLIC {"kind":"definition","level_parameters":[],"module":"JainFirst.Pairwise.NativeContinuationPreglueReadoutResidualBound","name":"JainFirst.Pairwise.NativeSelectedContinuationReadoutDraft.preglueReaderResidualCoefficient","type":"{E Amb F H M : Type} → [inst : NormedAddCommGroup E] → [inst_1 : NormedSpace ℝ E] → [inst_2 : FiniteDimensional ℝ E] → [inst_3 : NormedAddCommGroup Amb] → [inst_4 : NormedSpace ℝ Amb] → [FiniteDimensional ℝ Amb] → [inst_6 : NormedAddCommGroup F] → [inst_7 : NormedSpace ℝ F] → [inst_8 : FiniteDimensional ℝ F] → [inst_9 : TopologicalSpace H] → {I : ModelWithCorners ℝ E H} → [inst_10 : MetricSpace M] → [inst_11 : ChartedSpace H M] → [inst_12 : IsManifold I (↑⊤) M] → {form : TauCeti.SmoothTwoForm I M} → {incl : TauCeti.SmoothEmbedding I (modelWithCornersSelf ℝ Amb) (↑⊤) M Amb} → {K : JainFirst.Floer.ContinuationData form} → {δ : ℝ} → {lower upper : JainFirst.Floer.ChordInterval → Set M} → {lowerBrane upperBrane : JainFirst.Floer.ChordInterval → JainFirst.NativeInterface.V2.BraneData I M} → {input output : C(JainFirst.Floer.ChordInterval, M)} → (A : JainFirst.Unconditional.ContinuationBreakingFrames.FixedCoefficients incl F) → {centre : C(JainFirst.Floer.ChordInterval × JainFirst.Floer.ChordInterval, M)} → JainFirst.Unconditional.ContinuationBreakingFrames.FramedSectionAt K δ lower upper lowerBrane upperBrane input output A centre → ℝ × ℝ → E →L[ℝ] E","type_fingerprint":448896951}
+2026-12-10T12:54:19.3323369Z info: JainFirst/Pairwise/NativeContinuationPreglueResidualReaderAudit.lean:36:0: PREGLUE_RESIDUAL_READER_CONTRACT {"body":"fun {E Amb F H M : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] [NormedAddCommGroup Amb] [NormedSpace ℝ Amb] [FiniteDimensional ℝ Amb] [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F] [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [MetricSpace M] [ChartedSpace H M] [IsManifold I (↑⊤) M] {form : TauCeti.SmoothTwoForm I M} {incl : TauCeti.SmoothEmbedding I (modelWithCornersSelf ℝ Amb) (↑⊤) M Amb} {K : JainFirst.Floer.ContinuationData form} {δ : ℝ} {lower upper : JainFirst.Floer.ChordInterval → Set M} {lowerBrane upperBrane : JainFirst.Floer.ChordInterval → JainFirst.NativeInterface.V2.BraneData I M} {input output : C(JainFirst.Floer.ChordInterval, M)} (A : JainFirst.Unconditional.ContinuationBreakingFrames.FixedCoefficients incl F) {centre : C(JainFirst.Floer.ChordInterval × JainFirst.Floer.ChordInterval, M)} (W : JainFirst.Unconditional.ContinuationBreakingFrames.FramedSectionAt K δ lower upper lowerBrane upperBrane input output A centre) (z : ℝ × ℝ) =>\n  (fderiv ℝ (fun (v : E) => JainFirst.Pairwise.NativeSelectedContinuationReadoutDraft.preglueOutputReader A (JainFirst.Floer.stripMap W.features z, v)) 0).flip\n    (have this : Amb := (mfderiv% ⇑incl (JainFirst.Floer.stripMap centre z)) (JainFirst.Floer.continuationNativeResidual K centre z);\n    this)","body_fingerprint":486025219,"module":"JainFirst.Pairwise.NativeContinuationPreglueReadoutResidualBound","name":"JainFirst.Pairwise.NativeSelectedContinuationReadoutDraft.preglueReaderResidualCoefficient","private":false}
+2026-12-10T12:54:19.3336662Z info: JainFirst/Pairwise/NativeContinuationPreglueResidualReaderAudit.lean:36:0: PREGLUE_RESIDUAL_READER_PUBLIC {"kind":"theorem","level_parameters":[],"module":"JainFirst.Pairwise.NativeContinuationPreglueReadoutResidualBound","name":"JainFirst.Pairwise.NativeSelectedContinuationReadoutDraft.preglue_zeroth_vertical_eq_ambientResidual","type":"∀ {E Amb F H M : Type} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] [inst_2 : FiniteDimensional ℝ E] [inst_3 : NormedAddCommGroup Amb] [inst_4 : NormedSpace ℝ Amb] [FiniteDimensional ℝ Amb] [inst_6 : NormedAddCommGroup F] [inst_7 : NormedSpace ℝ F] [inst_8 : FiniteDimensional ℝ F] [inst_9 : TopologicalSpace H] {I : ModelWithCorners ℝ E H} [inst_10 : MetricSpace M] [inst_11 : ChartedSpace H M] [inst_12 : IsManifold I (↑⊤) M] {form : TauCeti.SmoothTwoForm I M} {incl : TauCeti.SmoothEmbedding I (modelWithCornersSelf ℝ Amb) (↑⊤) M Amb} {K : JainFirst.Floer.ContinuationData form} {δ : ℝ} {lower upper : JainFirst.Floer.ChordInterval → Set M} {lowerBrane upperBrane : JainFirst.Floer.ChordInterval → JainFirst.NativeInterface.V2.BraneData I M} {input output : C(JainFirst.Floer.ChordInterval, M)} (A : JainFirst.Unconditional.ContinuationBreakingFrames.FixedCoefficients incl F) {centre : C(JainFirst.Floer.ChordInterval × JainFirst.Floer.ChordInterv

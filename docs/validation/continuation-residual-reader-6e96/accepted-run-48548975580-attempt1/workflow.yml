@@ -1,0 +1,422 @@
+name: Preglue residual-reader validation from authenticated portable checkpoint 6e96
+
+# The workflow commit is the orchestration producer. Checkout/plan and fresh
+# proof evidence identify the immutable 9542f87 source explicitly.
+# The exact reviewed portable producer is authenticated before unchanged restore.
+# No Actions cache hit is required. Pinned controllers and fresh gates are unchanged;
+# restored incremental progress grants no proof acceptance.
+on:
+  push:
+    branches: ['validation/continuation-residual-reader-6e96']
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: residual-reader-reviewed-cache-6e96-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  lean:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 330
+    env:
+      BASE_SHA: '2321bd20c5d10aebd82d392cdb5025e122598e4d'
+      INPUT_MODULES: ''
+      INPUT_CONTRIBUTION: 'ci/lean/contributions/continuation-residual-reader-20261210-6e96.json'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: '9542f87ad69dbb6f0f20b6dd91942af416216b9c'
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Verify the immutable proof checkout
+        shell: bash
+        run: |
+          test "$(git rev-parse HEAD)" = '9542f87ad69dbb6f0f20b6dd91942af416216b9c'
+          test "$(git rev-parse HEAD^)" = '2321bd20c5d10aebd82d392cdb5025e122598e4d'
+          git diff --exit-code
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install the pinned Lean toolchain
+        run: |
+          curl --proto '=https' --tlsv1.2 -sSf \
+            https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh \
+            -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/elan" toolchain install "$(cat lean-toolchain)"
+      - name: Test build infrastructure
+        run: python3 -m unittest discover -s tools/lean -p 'test_*.py' -v
+      - name: Compute compatible cache key
+        id: cache-key
+        run: echo "key=$(python3 tools/lean/ci.py key)" >> "$GITHUB_OUTPUT"
+      - name: Plan this contribution
+        id: plan
+        shell: bash
+        run: |
+          args=()
+          if [[ -n "$BASE_SHA" && ! "$BASE_SHA" =~ ^0+$ ]]; then
+            # Match the planner's topic scope for manifest discovery as well.
+            BASE_SHA="$(git merge-base "$BASE_SHA" HEAD)"
+            args+=(--base "$BASE_SHA")
+          fi
+          if [[ -n "$INPUT_MODULES" ]]; then
+            read -ra modules <<< "$INPUT_MODULES"
+            for module in "${modules[@]}"; do args+=(--module "$module"); done
+          fi
+          contribution="$INPUT_CONTRIBUTION"
+          if [[ -z "$contribution" && -n "$BASE_SHA" && ! "$BASE_SHA" =~ ^0+$ ]]; then
+            mapfile -t manifests < <(git diff --name-only --diff-filter=AM "$BASE_SHA" -- \
+              'ci/lean/contributions/*.json')
+            if [[ "${#manifests[@]}" -eq 1 ]]; then contribution="${manifests[0]}"; fi
+          fi
+          if [[ -n "$contribution" ]]; then
+            args+=(--contribution "$contribution")
+            echo 'fresh=true' >> "$GITHUB_OUTPUT"
+          else
+            echo 'fresh=false' >> "$GITHUB_OUTPUT"
+          fi
+          python3 tools/lean/ci.py plan "${args[@]}"
+          python3 -c 'import json; print("has-roots=" + str(bool(json.load(open(".lean-ci/plan.json"))["roots"])).lower())' >> "$GITHUB_OUTPUT"
+      - name: Verify the exact portable checkpoint producer
+        id: portable-producer
+        if: steps.plan.outputs.has-roots == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          test "${{ steps.cache-key.outputs.key }}" = '46bc52e7df9951794fac271d46a5013a'
+          python3 - <<'PYPRODUCER'
+          import base64, hashlib, json, subprocess
+          from pathlib import Path
+          repo = "gexahedron/unit-vector-flows-lean"
+          producer = "3571ea2d62fa0b1fb2a0f9850890101c785cc851"
+          proof = "2a7ff96c61da7a23836c93b6dba507154f5fedbf"
+          def api(path):
+              return json.loads(subprocess.check_output(["gh", "api", f"repos/{repo}/{path}"], text=True))
+          run = api("actions/runs/48524213011")
+          assert run["id"] == 48524213011
+          assert run["repository"]["full_name"] == repo and run["repository"]["id"] == 1477884363
+          assert run["head_repository"]["full_name"] == repo and run["head_repository"]["id"] == 1477884363
+          assert run["path"] == ".github/workflows/residual-reader-reviewed-cache-6e96.yml"
+          assert run["event"] == "push"
+          assert run["head_sha"] == producer
+          assert run["head_branch"] == "validation/continuation-residual-reader-6e96"
+          attempt = api("actions/runs/48524213011/attempts/1")
+          assert attempt["run_attempt"] == 1
+          assert attempt["status"] == "completed" and attempt["conclusion"] == "failure"
+          assert attempt["head_sha"] == producer
+          jobs = api("actions/runs/48524213011/attempts/1/jobs?per_page=100")
+          assert jobs["total_count"] == 1 and len(jobs["jobs"]) == 1
+          job = jobs["jobs"][0]
+          assert job["id"] == 149074551824 and job["head_sha"] == producer
+          assert job["status"] == "completed" and job["conclusion"] == "failure"
+          def completed(name, conclusion):
+              selected = [s for s in job["steps"] if s["name"] == name]
+              assert len(selected) == 1 and selected[0]["status"] == "completed"
+              assert selected[0]["conclusion"] == conclusion
+          completed("Verify the immutable proof checkout", "success")
+          completed("Incremental build and scoped fresh checks", "failure")
+          completed("Preserve incremental progress, including failed builds", "success")
+          completed("Package a portable checkpoint and complete logs", "success")
+          completed("Upload checkpoint", "success")
+          workflow = api(f"contents/.github/workflows/residual-reader-reviewed-cache-6e96.yml?ref={producer}")
+          assert workflow["encoding"] == "base64"
+          assert workflow["sha"] == "ea269b16cee082f80ff24bea41761e840baa6eb3"
+          assert hashlib.sha256(base64.b64decode(workflow["content"])).hexdigest() == "f3a3364103111793a0fa116e537fc399a6feb4a285a7fd91a2d80f93ee93ba2c"
+          pins = {
+              "tools/lean/ci.py": "8acf5bb0d143e712ac10061b4020c562c4ace0e749f4c41df753af29580335be",
+              "tools/lean/local_ci.py": "860f0aad1ddbd02554b12c5e6e2a49aa8452995cf1857aec63a7f77666a2ab28",
+              "tools/lean/lean_gate.py": "83bc9b2addcfe870bc211e0727cc0b376c7d6cdfa4e7a26ea908e1b41579bd3e",
+              "lake-manifest.json": "540f08fed61b6db85a958104186d3ca2b97060c3ce2d23cad248225e81e60c10",
+              "lean-toolchain": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a",
+              "lakefile.toml": "112ee4e83d9cdc8449ab3b20da586d1cb88d2836e49e399a5b8eb448a65ed19d",
+              ".github/workflows/lean-ci.yml": "1810ad87399d2b1814c2b6eed86401532c14db881e8d9961d6db48a500982c45"
+          }
+          for path, expected in pins.items():
+              payload = api(f"contents/{path}?ref={proof}")
+              assert payload["encoding"] == "base64"
+              assert hashlib.sha256(base64.b64decode(payload["content"])).hexdigest() == expected
+              assert hashlib.sha256(Path(path).read_bytes()).hexdigest() == expected
+          listing = api("actions/runs/48524213011/artifacts?per_page=100")
+          assert listing["total_count"] < 100
+          selected = [a for a in listing["artifacts"] if a["name"] == "lean-checkpoint-1"]
+          assert len(selected) == 1
+          artifact = selected[0]
+          assert artifact["id"] == 16403294242 and not artifact["expired"]
+          assert artifact["size_in_bytes"] == 3252091911
+          assert artifact["digest"] == "sha256:8796e7f110f0ac0cab138a59fa3820b61a8c2d77aba7016d0a9cc300650e8109"
+          binding = artifact["workflow_run"]
+          assert binding["id"] == 48524213011 and binding["head_sha"] == producer
+          assert binding["head_branch"] == "validation/continuation-residual-reader-6e96"
+          assert binding["repository_id"] == 1477884363 and binding["head_repository_id"] == 1477884363
+          for path in [Path(".lean-ci/cache"), Path(".lean-ci/runs")]:
+              assert not path.is_symlink()
+              assert not path.exists() or (path.is_dir() and not any(path.iterdir()))
+          destination = Path(".lean-ci/portable-input")
+          destination.mkdir(exist_ok=False)
+          record = {"kind": "derived exact portable-producer authentication",
+              "repository": repo, "run": 48524213011, "attempt": 1, "job": 149074551824,
+              "producer_commit": producer, "proof_source": proof, "artifact": artifact,
+              "workflow_sha256": "f3a3364103111793a0fa116e537fc399a6feb4a285a7fd91a2d80f93ee93ba2c",
+              "controls": pins, "acceptance": "cache-and-progress-only"}
+          (destination / "producer-authentication.json").write_text(json.dumps(record, indent=2, sort_keys=True) + "\n")
+          print("Verified exact reviewed residual-reader producer, proof/control pins and portable artifact metadata; no proof acceptance.")
+          PYPRODUCER
+      - name: Download and authenticate the portable checkpoint
+        id: portable-authenticated
+        if: steps.plan.outputs.has-roots == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          python3 - <<'PYARCHIVE'
+          import hashlib, importlib.util, json, stat, subprocess, tarfile, zipfile
+          from pathlib import Path
+          destination = Path(".lean-ci/portable-input")
+          archive_zip = destination / "artifact-16403294242.zip"
+          with archive_zip.open("xb") as stream:
+              subprocess.run(["gh", "api", "repos/gexahedron/unit-vector-flows-lean/actions/artifacts/16403294242/zip"],
+                             stdout=stream, check=True)
+          def digest(path):
+              result = hashlib.sha256()
+              with path.open("rb") as stream:
+                  for block in iter(lambda: stream.read(1024 * 1024), b""):
+                      result.update(block)
+              return result.hexdigest()
+          assert archive_zip.stat().st_size == 3252091911
+          assert digest(archive_zip) == "8796e7f110f0ac0cab138a59fa3820b61a8c2d77aba7016d0a9cc300650e8109"
+          with zipfile.ZipFile(archive_zip) as source:
+              members = source.infolist()
+              assert len(members) == 2 and {m.filename for m in members} == {"checkpoint.tar.gz", "checkpoint.sha256"}
+              for member in members:
+                  assert not member.is_dir() and not member.flag_bits & 1
+                  mode = member.external_attr >> 16
+                  assert stat.S_IFMT(mode) in (0, stat.S_IFREG)
+                  assert member.file_size == 3252091553 if member.filename == "checkpoint.tar.gz" else 0 < member.file_size <= 1024
+                  target = destination / member.filename
+                  with source.open(member) as incoming, target.open("xb") as outgoing:
+                      while block := incoming.read(1024 * 1024):
+                          outgoing.write(block)
+                  assert target.stat().st_size == member.file_size
+          archive = destination / "checkpoint.tar.gz"
+          expected_sha = "aada2bb91a1468a7f82df7130e64f713e54cc7842c9bd60da74e514826c0f3aa"
+          assert archive.stat().st_size == 3252091553 and digest(archive) == expected_sha
+          checksum = (destination / "checkpoint.sha256").read_text(encoding="ascii").split()
+          assert checksum == [expected_sha, "checkpoint.tar.gz"]
+          # The packer places the marker first; unchanged restore checks every member and rejects duplicates.
+          with tarfile.open(archive, "r|gz") as packet:
+              marker = packet.next()
+              assert marker is not None and marker.name == "checkpoint.json" and marker.isfile()
+              assert 0 < marker.size <= 64 * 1024**2
+              with packet.extractfile(marker) as stream:
+                  marker_bytes = stream.read()
+              assert len(marker_bytes) == marker.size
+          metadata = json.loads(marker_bytes)
+          assert metadata["schema"] == "jain-lean-checkpoint-v1"
+          assert metadata["acceptance"] == "cache-and-progress-only"
+          assert metadata["source_commit"] == "2a7ff96c61da7a23836c93b6dba507154f5fedbf"
+          expected_producer = {
+              "GITHUB_REPOSITORY": "gexahedron/unit-vector-flows-lean",
+              "GITHUB_RUN_ID": "48524213011", "GITHUB_RUN_ATTEMPT": "1",
+              "GITHUB_SHA": "3571ea2d62fa0b1fb2a0f9850890101c785cc851",
+              "GITHUB_WORKFLOW_SHA": "3571ea2d62fa0b1fb2a0f9850890101c785cc851",
+              "GITHUB_EVENT_NAME": "push"}
+          assert metadata["producer"] == expected_producer
+          assert isinstance(metadata["files_sha256"], dict) and len(metadata["files_sha256"]) == 91596
+          spec = importlib.util.spec_from_file_location("verified_checkpoint_driver", Path("tools/lean/ci.py"))
+          driver = importlib.util.module_from_spec(spec)
+          spec.loader.exec_module(driver)
+          current = driver.identity(Path.cwd())
+          assert metadata["identity"] == current
+          assert driver.abi_key(current) == "46bc52e7df9951794fac271d46a5013a"
+          receipt = {
+              "kind": "derived portable-input authentication; full member authentication follows in unchanged restore",
+              "artifact_id": 16403294242, "zip_bytes": 3252091911,
+              "zip_sha256": "8796e7f110f0ac0cab138a59fa3820b61a8c2d77aba7016d0a9cc300650e8109",
+              "tar_bytes": 3252091553, "tar_sha256": expected_sha,
+              "marker_bytes": len(marker_bytes), "marker_sha256": hashlib.sha256(marker_bytes).hexdigest(),
+              "inventory_files": len(metadata["files_sha256"]), "source_commit": metadata["source_commit"],
+              "producer": metadata["producer"], "identity": metadata["identity"],
+              "acceptance": "cache-and-progress-only"}
+          (destination / "archive-authentication.json").write_text(json.dumps(receipt, indent=2, sort_keys=True) + "\n")
+          print(json.dumps(receipt, sort_keys=True))
+          # Remove only this step's verified transport container; retain the authenticated tar for restore.
+          archive_zip.unlink()
+          PYARCHIVE
+      - name: Restore the authenticated portable checkpoint
+        id: restored-checkpoint
+        if: steps.plan.outputs.has-roots == 'true'
+        shell: bash
+        run: |
+          python3 tools/lean/ci.py restore .lean-ci/portable-input/checkpoint.tar.gz \
+            --sha256 aada2bb91a1468a7f82df7130e64f713e54cc7842c9bd60da74e514826c0f3aa
+          python3 - <<'PYTRANSPORT'
+          from pathlib import Path
+          for name in ['checkpoint.tar.gz', 'checkpoint.sha256']:
+              path = Path('.lean-ci/portable-input') / name
+              assert path.is_file() and not path.is_symlink()
+              path.unlink()
+          PYTRANSPORT
+      - name: Verify restored source and exact consumer admission
+        id: progress-cache-admitted
+        if: steps.plan.outputs.has-roots == 'true'
+        shell: bash
+        run: |
+          python3 - <<'PYPLAN'
+          import json
+          from pathlib import Path
+          producers = [json.loads(p.read_text())["source_commit"] for p in Path(".lean-ci/runs").glob("*/plan.json")]
+          assert producers and set(producers) == {"2a7ff96c61da7a23836c93b6dba507154f5fedbf"}
+          plan = json.loads(Path(".lean-ci/plan.json").read_text())
+          assert plan["source_commit"] == "9542f87ad69dbb6f0f20b6dd91942af416216b9c"
+          assert plan["roots"] == ["JainFirst.Analysis.SpatialChartHamiltonianResidualCorrection", "JainFirst.Pairwise.NativeContinuationPreglueReadoutResidualBound", "JainFirst.Pairwise.NativeContinuationPreglueResidualReaderAudit"]
+          assert plan["audits"] == ["JainFirst.Pairwise.NativeContinuationPreglueResidualReaderAudit"]
+          print("Restored exact portable producer and three-root consumer plan verified.")
+          
+          receipt = json.loads(Path(".lean-ci/portable-input/archive-authentication.json").read_text())
+          assert receipt["source_commit"] == "2a7ff96c61da7a23836c93b6dba507154f5fedbf"
+          assert receipt["tar_sha256"] == "aada2bb91a1468a7f82df7130e64f713e54cc7842c9bd60da74e514826c0f3aa"
+          print("Portable cache admission completed after unchanged full-inventory restore; no proof acceptance.")
+          
+          PYPLAN
+      - name: Restore locked package sources and official mathlib cache
+        if: steps.plan.outputs.has-roots == 'true'
+        run: |
+          lake --keep-toolchain env true
+          lake exe cache get
+          git diff --exit-code -- lean-toolchain lakefile.toml lake-manifest.json
+      - name: Incremental build and scoped fresh checks
+        if: steps.plan.outputs.has-roots == 'true'
+        timeout-minutes: 270
+        env:
+          FRESH: ${{ steps.plan.outputs.fresh }}
+        shell: bash
+        run: |
+          args=()
+          if [[ "$FRESH" == true ]]; then args+=(--fresh); fi
+          python3 tools/lean/ci.py build --plan .lean-ci/plan.json \
+            --jobs 1 --memory-mib 10000 "${args[@]}"
+      - name: Collect this hosted run's readable residual-reader evidence
+        id: readable-evidence
+        if: always() && steps.restored-checkpoint.outcome == 'success' && steps.progress-cache-admitted.outcome == 'success'
+        shell: bash
+        run: |
+          python3 - <<'PYRECORDS'
+          import hashlib, json, os, subprocess
+          from pathlib import Path
+          source = "9542f87ad69dbb6f0f20b6dd91942af416216b9c"
+          audit = "JainFirst.Pairwise.NativeContinuationPreglueResidualReaderAudit"
+          expected = {
+              "JainFirst.Analysis.SpatialChartHamiltonianResidualCorrection": "9bf722dba2a4f24aaa0a551b9a096692b1f29944ae1a29b03b3f7182c980ba66",
+              "JainFirst.Pairwise.NativeContinuationPreglueReadoutResidualBound": "075a90bbff26936d83f1c5dd3a01396aa72c98e134e0fafcd35a0acf374ef295",
+              "JainFirst.Pairwise.NativeContinuationPreglueResidualReaderAudit": "76ca01da57db2f814cf4115df6df80b5995d517cabcb8e9c368b038ddf05c038"
+          }
+          manifest = "ci/lean/contributions/continuation-residual-reader-20261210-6e96.json"
+          assert subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip() == source
+          selected = []
+          for path in sorted(Path(".lean-ci/runs").glob("*/plan.json")):
+              plan = json.loads(path.read_text())
+              if plan["source_commit"] != source:
+                  continue
+              assert plan["roots"] == sorted(expected) and plan["audits"] == [audit]
+              assert plan["source_sha256"] == expected and plan["whole_project"] is False
+              selected.append(path.parent)
+          assert len(selected) <= 1, "More than one new consumer run; review required"
+          destination = Path(".lean-ci/residual-reader-readable")
+          destination.mkdir(exist_ok=False)
+          inventory = {}
+          def copy_text(path, relative):
+              assert path.is_file() and not path.is_symlink()
+              contents = path.read_bytes()
+              contents.decode("utf-8")
+              target = destination / relative
+              target.parent.mkdir(parents=True, exist_ok=True)
+              with target.open("xb") as stream:
+                  stream.write(contents)
+              digest = hashlib.sha256(contents).hexdigest()
+              assert hashlib.sha256(path.read_bytes()).hexdigest() == digest
+              inventory[relative] = {"sha256": digest, "bytes": len(contents)}
+              return contents
+          for module, digest in expected.items():
+              path = Path(*module.split(".")).with_suffix(".lean")
+              contents = copy_text(path, "source/" + path.as_posix())
+              assert hashlib.sha256(contents).hexdigest() == digest
+          contents = copy_text(Path(manifest), "source/" + manifest)
+          assert hashlib.sha256(contents).hexdigest() == "5fccbfe3c986ed71fe9193a605f49d2aadb1d137bb953d599ea15a73213e5f91"
+          pins = {
+              "lean-toolchain": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a",
+              "lakefile.toml": "112ee4e83d9cdc8449ab3b20da586d1cb88d2836e49e399a5b8eb448a65ed19d",
+              "lake-manifest.json": "540f08fed61b6db85a958104186d3ca2b97060c3ce2d23cad248225e81e60c10",
+          }
+          for name, digest in pins.items():
+              assert hashlib.sha256(copy_text(Path(name), "pins/" + name)).hexdigest() == digest
+          records = ["plan.json", "summary.json", "strict-results.json", "strict-inherited.json",
+                     "logs/incremental.log", "logs/fresh-driver.log"] + [
+                     "logs/" + module + ".log" for module in expected]
+          displayed = {"plan.json", "summary.json", "strict-results.json", "logs/" + audit + ".log"}
+          for run in selected:
+              for name in records:
+                  path = run / name
+                  if not path.exists():
+                      continue
+                  relative = "run/" + name
+                  contents = copy_text(path, relative)
+                  if name in displayed:
+                      print("PREGLUE_RESIDUAL_READER_READABLE_FILE_BEGIN " + relative + " " + inventory[relative]["sha256"])
+                      print(contents.decode("utf-8"), end="" if contents.endswith(b"\n") else "\n")
+                      print("PREGLUE_RESIDUAL_READER_READABLE_FILE_END " + relative)
+          index = {
+              "kind": "derived file inventory; copied source files and compiler records remain unmodified",
+              "source_commit": source,
+              "producer": {key: os.environ.get(key) for key in ["GITHUB_REPOSITORY", "GITHUB_RUN_ID",
+                           "GITHUB_RUN_ATTEMPT", "GITHUB_SHA", "GITHUB_WORKFLOW_SHA", "GITHUB_EVENT_NAME"]},
+              "new_consumer_runs": [str(path) for path in selected],
+              "records": "original bytes from this hosted consumer only; restored producer runs excluded",
+              "status": "new-consumer-records" if selected else "no-new-consumer-run",
+              "acceptance": "none; compiler receipts and mathematical contracts require independent review",
+              "files": inventory,
+          }
+          text = json.dumps(index, indent=2, sort_keys=True) + "\n"
+          (destination / "index.json").write_text(text)
+          print("PREGLUE_RESIDUAL_READER_READABLE_INDEX_BEGIN")
+          print(text, end="")
+          print("PREGLUE_RESIDUAL_READER_READABLE_INDEX_END")
+          PYRECORDS
+      - name: Upload this hosted run's readable residual-reader evidence
+        if: always() && steps.readable-evidence.outcome == 'success'
+        uses: actions/upload-artifact@v4
+        with:
+          name: residual-reader-readable-${{ github.run_attempt }}
+          path: .lean-ci/residual-reader-readable
+          include-hidden-files: true
+          compression-level: 6
+          retention-days: 14
+          if-no-files-found: error
+      - name: Preserve incremental progress, including failed builds
+        if: always() && steps.restored-checkpoint.outcome == 'success' && steps.progress-cache-admitted.outcome == 'success' && steps.plan.outputs.has-roots == 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: .lean-ci/cache
+          key: lean-v1-${{ steps.cache-key.outputs.key }}-${{ github.sha }}-${{ github.run_attempt }}
+      - name: Package a portable checkpoint and complete logs
+        if: always() && steps.restored-checkpoint.outcome == 'success' && steps.progress-cache-admitted.outcome == 'success' && steps.plan.outputs.has-roots == 'true'
+        run: |
+          python3 tools/lean/ci.py pack .lean-ci/checkpoint.tar.gz
+          cd .lean-ci
+          sha256sum checkpoint.tar.gz > checkpoint.sha256
+      - name: Upload checkpoint
+        if: always() && steps.restored-checkpoint.outcome == 'success' && steps.progress-cache-admitted.outcome == 'success' && steps.plan.outputs.has-roots == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: lean-checkpoint-${{ github.run_attempt }}
+          path: |
+            .lean-ci/checkpoint.tar.gz
+            .lean-ci/checkpoint.sha256
+          compression-level: 0
+          retention-days: 14
+          if-no-files-found: error
+

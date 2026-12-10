@@ -1,0 +1,74 @@
+name: Publish accepted homotopy proof with checked non-force merge
+
+on:
+  push:
+    branches: [codex/homotopy-small-energy-render-20261210-f15f]
+    paths:
+      - '.github/workflows/homotopy-small-energy-blueprint-f15f.yml'
+      - 'docs/validation/continuation-homotopy-small-energy-f15f/prepare_live_publication_f15f.py'
+      - 'docs/validation/continuation-homotopy-small-energy-f15f/render_blueprint.py'
+      - 'docs/validation/continuation-homotopy-small-energy-f15f/publish_unreferenced_blobs_f15f.py'
+      - 'docs/validation/continuation-homotopy-small-energy-f15f/publish_reviewed_main_f15f.py'
+      - 'docs/validation/continuation-homotopy-small-energy-f15f/accepted-s2/acceptance.json'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: homotopy-small-energy-blueprint-f15f-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  qualify-render-and-stage-objects:
+    if: github.repository == 'gexahedron/unit-vector-flows-lean'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: write
+      pull-requests: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          filter: blob:none
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Check publication helper syntax
+        run: |
+          python3 -m py_compile docs/validation/continuation-homotopy-small-energy-f15f/prepare_live_publication_f15f.py
+          python3 -m py_compile docs/validation/continuation-homotopy-small-energy-f15f/render_blueprint.py
+          python3 -m py_compile docs/validation/continuation-homotopy-small-energy-f15f/publish_unreferenced_blobs_f15f.py
+          python3 -m py_compile docs/validation/continuation-homotopy-small-energy-f15f/publish_reviewed_main_f15f.py
+      - name: Conservatively qualify live main and prepare a local workspace
+        id: prepare
+        run: |
+          python3 docs/validation/continuation-homotopy-small-energy-f15f/prepare_live_publication_f15f.py --output-worktree "$RUNNER_TEMP/f15f-live-workspace"
+      - name: Apply one accepted action and run the unchanged normal builder
+        id: render
+        run: python3 docs/validation/continuation-homotopy-small-energy-f15f/render_blueprint.py
+      - name: Validate and stage exact output blobs without changing GitHub refs
+        id: upload
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 docs/validation/continuation-homotopy-small-energy-f15f/publish_unreferenced_blobs_f15f.py render .homotopy-blueprint-f15f .homotopy-render-blobs
+      - name: Publish the checked tree through ordinary non-force ref updates
+        id: publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 docs/validation/continuation-homotopy-small-energy-f15f/publish_reviewed_main_f15f.py
+      - name: Preserve complete output and publication receipts
+        if: always() && steps.prepare.outcome == 'success'
+        uses: actions/upload-artifact@v4
+        with:
+          name: homotopy-small-energy-live-publication-f15f-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            .homotopy-blueprint-f15f/
+            .homotopy-render-blobs/
+            .homotopy-atomic-publication-f15f/
+          include-hidden-files: true
+          compression-level: 0
+          retention-days: 30
+          if-no-files-found: error
