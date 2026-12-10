@@ -6,12 +6,16 @@ public import JainFirst.Unconditional.ContinuationIdentityFace.Weights
 public import JainFirst.Unconditional.ContinuationIdentityFace.Count
 public import JainFirst.Unconditional.ContinuationIdentityFace.Selected
 public import JainFirst.Unconditional.ContinuationIdentityFace.FrameGauge
+public import JainFirst.Unconditional.ContinuationIdentityFace.ExactConjugacy
+public import JainFirst.Unconditional.ContinuationIdentityFace.PrescribedNormalizer
 import all JainFirst.Unconditional.ContinuationIdentityFace.Index
 import all JainFirst.Unconditional.ContinuationIdentityFace.Stationary
 import all JainFirst.Unconditional.ContinuationIdentityFace.Weights
 import all JainFirst.Unconditional.ContinuationIdentityFace.Count
 import all JainFirst.Unconditional.ContinuationIdentityFace.Selected
 import all JainFirst.Unconditional.ContinuationIdentityFace.FrameGauge
+import all JainFirst.Unconditional.ContinuationIdentityFace.ExactConjugacy
+import all JainFirst.Unconditional.ContinuationIdentityFace.PrescribedNormalizer
 import Lean
 
 /-! Exhaustive actual-origin and original-public-type audit for the identity-face contribution. Private and generated declarations are included, and recursive axioms are restricted to the standard three. -/
@@ -28,7 +32,9 @@ run_cmd do
     `JainFirst.Unconditional.ContinuationIdentityFace.Weights,
     `JainFirst.Unconditional.ContinuationIdentityFace.Count,
     `JainFirst.Unconditional.ContinuationIdentityFace.Selected,
-    `JainFirst.Unconditional.ContinuationIdentityFace.FrameGauge]
+    `JainFirst.Unconditional.ContinuationIdentityFace.FrameGauge,
+    `JainFirst.Unconditional.ContinuationIdentityFace.ExactConjugacy,
+    `JainFirst.Unconditional.ContinuationIdentityFace.PrescribedNormalizer]
   let required : Array (Name × Name × String) := #[
     (`JainFirst.Unconditional.ContinuationIdentityFace.stateIndex_eq_levelIndex, `JainFirst.Unconditional.ContinuationIdentityFace.Index, "theorem"),
     (`JainFirst.Unconditional.ContinuationIdentityFace.stateOperator_isFredholm, `JainFirst.Unconditional.ContinuationIdentityFace.Index, "theorem"),
@@ -52,6 +58,7 @@ run_cmd do
     (`JainFirst.Unconditional.ContinuationIdentityFace.actualIndexZero_fibre_isEmpty_of_ne, `JainFirst.Unconditional.ContinuationIdentityFace.Count, "theorem"),
     (`JainFirst.Unconditional.ContinuationIdentityFace.existsUnique_actualIndexZero_stationary, `JainFirst.Unconditional.ContinuationIdentityFace.Count, "theorem"),
     (`JainFirst.Unconditional.ContinuationIdentityFace.Selected.exists_indexedZeroSection, `JainFirst.Unconditional.ContinuationIdentityFace.Selected, "theorem"),
+    (`JainFirst.Unconditional.ContinuationIdentityFace.ambientFrame_matrix_injective, `JainFirst.Unconditional.ContinuationIdentityFace.FrameGauge, "theorem"),
     (`JainFirst.Unconditional.ContinuationIdentityFace.ambientFrameGauge, `JainFirst.Unconditional.ContinuationIdentityFace.FrameGauge, "definition"),
     (`JainFirst.Unconditional.ContinuationIdentityFace.ambientFrameGauge_apply, `JainFirst.Unconditional.ContinuationIdentityFace.FrameGauge, "theorem"),
     (`JainFirst.Unconditional.ContinuationIdentityFace.ambientFrameGauge_inverse, `JainFirst.Unconditional.ContinuationIdentityFace.FrameGauge, "theorem"),
@@ -62,8 +69,12 @@ run_cmd do
     (`JainFirst.Unconditional.ContinuationIdentityFace.ambientFrameFibreMap_toFun, `JainFirst.Unconditional.ContinuationIdentityFace.FrameGauge, "theorem"),
     (`JainFirst.Unconditional.ContinuationIdentityFace.ambientFrames_sourceEquiv, `JainFirst.Unconditional.ContinuationIdentityFace.FrameGauge, "definition"),
     (`JainFirst.Unconditional.ContinuationIdentityFace.fredholm_index_of_exact_fibreGauge, `JainFirst.Unconditional.ContinuationIdentityFace.FrameGauge, "theorem"),
-    (`JainFirst.Unconditional.ContinuationIdentityFace.fredholm_index_stripJetOperator_of_exact_fibreGauge, `JainFirst.Unconditional.ContinuationIdentityFace.FrameGauge, "theorem")]
-  unless owners.size == 6 && required.size == 33 do
+    (`JainFirst.Unconditional.ContinuationIdentityFace.fredholm_index_stripJetOperator_of_exact_fibreGauge, `JainFirst.Unconditional.ContinuationIdentityFace.FrameGauge, "theorem"),
+    (`JainFirst.Unconditional.ContinuationIdentityFace.sectionFrame_firstJetBound, `JainFirst.Unconditional.ContinuationIdentityFace.ExactConjugacy, "theorem"),
+    (`JainFirst.Unconditional.ContinuationIdentityFace.centreSymbols_intertwine_ambientFrameGauge, `JainFirst.Unconditional.ContinuationIdentityFace.ExactConjugacy, "theorem"),
+    (`JainFirst.Unconditional.ContinuationIdentityFace.linearizations_fredholm_index_eq_of_same_normalization, `JainFirst.Unconditional.ContinuationIdentityFace.ExactConjugacy, "theorem"),
+    (`JainFirst.Unconditional.ContinuationIdentityFace.exists_actualSpatialSection_with_normalizer, `JainFirst.Unconditional.ContinuationIdentityFace.PrescribedNormalizer, "theorem")]
+  unless owners.size == 8 && required.size == 38 do
     throwError "Identity-face source/public-head inventory changed"
   let contractDefinitions : Array Name := #[`JainFirst.Unconditional.ContinuationIdentityFace.ambientFrameGauge, `JainFirst.Unconditional.ContinuationIdentityFace.ambientFrameFibreMap, `JainFirst.Unconditional.ContinuationIdentityFace.ambientFrames_sourceEquiv]
   let kindOf : ConstantInfo → String := fun info ↦ match info with

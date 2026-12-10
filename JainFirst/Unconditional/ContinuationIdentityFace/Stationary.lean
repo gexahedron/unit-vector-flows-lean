@@ -1,7 +1,8 @@
 module
 
 public import JainFirst.Unconditional.CrossBlock.Energy.PairReduction
-public import JainFirst.Unconditional.CrossBlock.Energy.RetainedMemberEnergyIndex
+public import JainFirst.Unconditional.CylindricalAlignedMembers.FredholmStatements
+public import JainFirst.Pairwise.CylindricalGraphFredholmTransversality
 
 /-!
 # The stationary index on the original cylindrical members
@@ -98,10 +99,17 @@ theorem retainedData_stationary_levelIndex_zero_of_profile
       (lowerEmbedding_range G φ edge (P (∅, false)) hprofile)
       (upperEmbedding_range edge hR s) selection u = 0 := by
   have hLower : range (movedLowerEmbedding G φ edge (P (∅, false))) = Moved := by
-    change range (movedLowerParam G φ edge (P (∅, false))) = _
+    have he : (movedLowerEmbedding G φ edge (P (∅, false)) :
+        (V → TrineLevel) → (UnitSphere × UnitSphere) × (RD → UnitSphere)) =
+        movedLowerParam G φ edge (P (∅, false)) :=
+      funext (movedLowerEmbedding_apply G φ edge (P (∅, false)))
+    rw [he]
     exact movedLowerParam_range G φ edge (P (∅, false))
   have hUpper' : range (remainingEmbedding edge s) = remainingStage edge s := by
-    change range (remainingParam edge s) = _
+    have he : (remainingEmbedding edge s :
+        NativeStageCarrier (remainingActive edge s) → RD → UnitSphere) =
+        remainingParam edge s := funext (remainingEmbedding_apply edge s)
+    rw [he]
     exact remainingParam_range edge s
   have hNative := exists_nativeSections G φ edge hR (P (∅, false)) hprofile s
   rw [hLower, hUpper'] at hNative
