@@ -156,7 +156,7 @@ with tempfile.TemporaryDirectory(prefix="proof-paper-7cbd-") as tmpname:
     preview_queries = [
         ('operator-compositions', 'admit linear maps'),
         ('unbroken-tail-convergence', 'uniform tail control without a common exponential decay rate'),
-        ('shared-newton', 'One quantitative contraction argument supplies the corrections'),
+        ('shared-newton', 'Correction by contraction'),
         ('phase-definition', 'fixes that translation'),
         ('regional-continuity', 'The full equation'),
         ('disc-normalization', 'The disc gluing construction imposes two linear normalization equations'),
@@ -209,7 +209,7 @@ with tempfile.TemporaryDirectory(prefix="proof-paper-7cbd-") as tmpname:
         "finalReferencesSha256": sha(REF.read_bytes()),
         "baselineOverfullBoxesPt": overfull(oldlog), "revisedOverfullBoxesPt": overfull(newlog),
         "spansOutsidePage": long_spans, "previewPages": previews,
-        "scope": "TeX build, citations/labels, all PDF searches and changed-page geometry. The manuscript adds H weight constancy and terminology edits; no recovered-index shortcut or new Lean acceptance is asserted. Mathematical review is separate.",
+        "scope": "TeX build, citations/labels, all PDF searches and changed-page geometry. The manuscript records shared corrections, normalized disc continuity, original uniform continuation convergence and exact transport; no new Lean acceptance is asserted. Mathematical review is separate.",
     }
     dump(OUT / "build-provenance.json", receipt)
     dump(OUT / "reference-reindex-review.json", {"locations": locations, "previewPages": previews})
