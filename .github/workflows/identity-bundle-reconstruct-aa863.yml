@@ -1,0 +1,51 @@
+name: Identity V14 exact archive reconstruction (aa863)
+
+on:
+  push:
+    branches:
+      - codex/identity-bundle-export-20261210-aa86
+    paths:
+      - .github/workflows/identity-bundle-reconstruct-aa863.yml
+      - .github/scripts/identity-bundle-reconstruct-aa863.py
+      - ci/cache-transport/identity-bundle-reconstruct-aa863.json
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: identity-bundle-export-aa863
+  cancel-in-progress: false
+
+jobs:
+  reconstruct:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out the exact reviewed receiver
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          fetch-depth: 1
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/scripts/identity-bundle-reconstruct-aa863.py
+            /ci/cache-transport/identity-bundle-reconstruct-aa863.json
+      - name: Authenticate, reconstruct, and preserve the exact existing evidence bytes
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EXPECTED_SCRIPT_SHA256: 29fdad117487742d90f067bd19da773ecd54791a2011c3ac64c9e42c22ccd883
+          EXPECTED_CONTROL_SHA256: 9b17bf9738b1e89419ad1a94a555be43eaa3517276666526efecfe3e12989ba0
+        run: >-
+          python3 -B .github/scripts/identity-bundle-reconstruct-aa863.py
+          --control ci/cache-transport/identity-bundle-reconstruct-aa863.json
+          --output identity-bundle-reconstruction
+      - name: Preserve the exact reconstruction receipt
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: identity-bundle-reconstruction-${{ github.run_id }}-${{ github.run_attempt }}
+          path: identity-bundle-reconstruction/receipt.json
+          if-no-files-found: warn
+          retention-days: 14
