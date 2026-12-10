@@ -1,13 +1,13 @@
 name: Retained readout geometry validation from authenticated portable checkpoint 6e96
 
 # The workflow commit is the orchestration producer. Checkout/plan and fresh
-# proof evidence identify the immutable b0a260f source explicitly.
+# proof evidence identify the immutable 078bf5c source explicitly.
 # The exact reviewed portable producer is authenticated before unchanged restore.
 # No Actions cache hit is required. Pinned controllers and fresh gates are unchanged;
 # restored incremental progress grants no proof acceptance.
 on:
   push:
-    branches: ['validation/continuation-geometry-repair4-6e96']
+    branches: ['validation/continuation-geometry-repair5-6e96']
 
 permissions:
   contents: read
@@ -22,20 +22,20 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 330
     env:
-      BASE_SHA: 'c38d73c2da31348b3e3bc2646d3972d9ec6c4ca7'
+      BASE_SHA: 'b0a260fc1bf8b24a3038a598d9991fb82786ac79'
       INPUT_MODULES: ''
       INPUT_CONTRIBUTION: 'ci/lean/contributions/continuation-readout-geometry-20261210-6e96.json'
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 'b0a260fc1bf8b24a3038a598d9991fb82786ac79'
+          ref: '078bf5c6d5dc579dced5c3748f3a66f319ca3a2a'
           fetch-depth: 2
           persist-credentials: false
       - name: Verify the immutable proof checkout
         shell: bash
         run: |
-          test "$(git rev-parse HEAD)" = 'b0a260fc1bf8b24a3038a598d9991fb82786ac79'
-          test "$(git rev-parse HEAD^)" = 'c38d73c2da31348b3e3bc2646d3972d9ec6c4ca7'
+          test "$(git rev-parse HEAD)" = '078bf5c6d5dc579dced5c3748f3a66f319ca3a2a'
+          test "$(git rev-parse HEAD^)" = 'b0a260fc1bf8b24a3038a598d9991fb82786ac79'
           git diff --exit-code
       - uses: actions/setup-python@v5
         with:
@@ -272,7 +272,7 @@ jobs:
           producers = [json.loads(p.read_text())["source_commit"] for p in Path(".lean-ci/runs").glob("*/plan.json")]
           assert producers and set(producers) == {"2eef71941f43a71bb70310dc7609e95ff9e8cac7"}
           plan = json.loads(Path(".lean-ci/plan.json").read_text())
-          assert plan["source_commit"] == "b0a260fc1bf8b24a3038a598d9991fb82786ac79"
+          assert plan["source_commit"] == "078bf5c6d5dc579dced5c3748f3a66f319ca3a2a"
           assert plan["roots"] == ["JainFirst.Pairwise.NativeSelectedContinuationReadoutCompletedEquiv","JainFirst.Pairwise.NativeSelectedContinuationReadoutDerivativeConjugacy","JainFirst.Pairwise.NativeSelectedContinuationReadoutFrameChange","JainFirst.Pairwise.NativeSelectedContinuationReadoutGeometricJet","JainFirst.Pairwise.NativeSelectedContinuationReadoutGeometry","JainFirst.Pairwise.NativeSelectedContinuationReadoutMovingInjective","JainFirst.Pairwise.NativeSelectedContinuationReadoutPackageAudit","JainFirst.Pairwise.NativeSelectedContinuationRegularityChartProperty","JainFirst.Pairwise.NativeSelectedContinuationRegularityReadoutCompact","JainFirst.Pairwise.NativeSelectedContinuationRegularityReadoutMoving","JainFirst.Pairwise.NativeSelectedContinuationRelativeStateDerivative"]
           assert plan["audits"] == ["JainFirst.Pairwise.NativeSelectedContinuationReadoutPackageAudit"]
           print("Restored exact portable producer and eleven-root consumer plan verified.")
@@ -308,12 +308,12 @@ jobs:
           python3 - <<'PYRECORDS'
           import hashlib, json, os, subprocess
           from pathlib import Path
-          source = "b0a260fc1bf8b24a3038a598d9991fb82786ac79"
+          source = "078bf5c6d5dc579dced5c3748f3a66f319ca3a2a"
           audit = "JainFirst.Pairwise.NativeSelectedContinuationReadoutPackageAudit"
           expected = {
-              "JainFirst.Pairwise.NativeSelectedContinuationReadoutCompletedEquiv": "aad157d5e9988e6cbbff2036f45146069b855f554743e7e374f210849772a4ce",
+              "JainFirst.Pairwise.NativeSelectedContinuationReadoutCompletedEquiv": "700c8372076d8a1f82cb21993e97a3cd119f05ac9718ec493f6ab6d9a74e73cb",
               "JainFirst.Pairwise.NativeSelectedContinuationReadoutDerivativeConjugacy": "33b53522b6740dcaa2a73e0f0f9fde13b7a0c5d69ec6d210e18a4b38965691f3",
-              "JainFirst.Pairwise.NativeSelectedContinuationReadoutFrameChange": "e28e5f4ade9a9c9485124ee2fd66dd9d98f9ef7c97b562a5d969fa6e6535b826",
+              "JainFirst.Pairwise.NativeSelectedContinuationReadoutFrameChange": "6b1190a2fbcffe827f7bea0d12cc676e236afb5e5d57685af8e1e8193f07b302",
               "JainFirst.Pairwise.NativeSelectedContinuationReadoutGeometricJet": "2e9dc74db2595da2526075b1a1a668ffca832d64eb6f97b7a6b841c6bb4ac9bf",
               "JainFirst.Pairwise.NativeSelectedContinuationReadoutGeometry": "301171a15a4c4636a5de6a2a760f764d7594961ad03bc12730ac7cf5785e420a",
               "JainFirst.Pairwise.NativeSelectedContinuationReadoutMovingInjective": "f8bd4cff3262f1edace33075634e478fc1f1eb434c7663f4551f1761ab34f9cd",
