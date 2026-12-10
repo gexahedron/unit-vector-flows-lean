@@ -46,6 +46,7 @@ namespace JainFirst.Unconditional.RelativeHomotopyRegularity
 
 open JainFirst.Analysis JainFirst.Floer JainFirst.Floer.V4
   JainFirst.NativeInterface.V2
+  JainFirst.Pairwise
   JainFirst.Pairwise.GraphTrace
   JainFirst.Pairwise.NativeCylindricalOriginalEnds
   JainFirst.Pairwise.CylindricalGraphBraneAttachment
@@ -107,9 +108,10 @@ variable {forward : Bool}
 
 local notation "NativeStrip(" τ "," c ")" =>
   ContinuationStrip
-    (translatedData Kfirst.family Ksecond.family bfirst bsecond τ c)
+    (translatedData (Family.family Kfirst) (Family.family Ksecond) bfirst bsecond τ c)
     (lowerTrack G edge hRef upper hUpper Window a forward τ)
-    (fun _ ↦ (upperBrane edge hR s).support) input.val output.val
+    (fun _ ↦ BraneData.support (upperBrane edge hR s))
+    (Subtype.val input) (Subtype.val output)
 
 private local instance originalStateNormedSpace
     (planes : Bool → ℝ → Submodule ℝ Fibre) :

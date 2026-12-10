@@ -29,6 +29,7 @@ namespace JainFirst.Unconditional.RelativeHomotopyRegularity
 
 open JainFirst.Analysis JainFirst.Floer JainFirst.Floer.V4
   JainFirst.NativeInterface.V2
+  JainFirst.Pairwise
   JainFirst.Pairwise.GraphTrace
   JainFirst.Pairwise.CylindricalGraphBraneAttachment
   JainFirst.Pairwise.NativeCylindricalOriginalEnds

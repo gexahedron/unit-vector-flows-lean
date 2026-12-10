@@ -93,7 +93,7 @@ variable {B₀ B₁ H₀ H₁ N₀ N₁ : Type}
 local notation "NativeStrip(" τ "," c ")" =>
   ContinuationStrip
     (selectedCompactRelativeData Qfirst Qsecond bfirst bsecond τ c)
-    (fun _ ↦ range j₀) (fun _ ↦ range j₁) input.val output.val
+    (fun _ ↦ range j₀) (fun _ ↦ range j₁) (Subtype.val input) (Subtype.val output)
 
 private local instance compactConstructStateNormedSpace
     (planes : Bool → ℝ → Submodule ℝ Fibre) :

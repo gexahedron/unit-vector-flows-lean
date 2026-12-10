@@ -93,7 +93,7 @@ variable {Edge : Type} [Fintype Edge]
 
 local notation "NativeStrip(" τ "," c ")" =>
   ContinuationStrip (selectedCompactRelativeData Qfirst Qsecond bfirst bsecond τ c)
-    (fun _ ↦ range j₀) (fun _ ↦ range j₁) input.val output.val
+    (fun _ ↦ range j₀) (fun _ ↦ range j₁) (Subtype.val input) (Subtype.val output)
 
 /-- The precise geometric predecessors for one original compact problem.
 The selected positive-neck regularity conclusion is not a field. -/
@@ -174,7 +174,8 @@ variable {CIdx : Type} [Countable CIdx]
 
 local notation "CompactStrip(" β "," τ "," c ")" =>
   ContinuationStrip (selectedCompactRelativeData (Qcf β) (Qcr β) (bcf β) (bcr β) τ c)
-    (fun _ ↦ range (cj₀ β)) (fun _ ↦ range (cj₁ β)) (cinput β).val (coutput β).val
+    (fun _ ↦ range (cj₀ β)) (fun _ ↦ range (cj₁ β))
+    (Subtype.val (cinput β)) (Subtype.val (coutput β))
 
 /-- All supplied original compact problems use the same Hilbert
 parameter. Sphere products, boundaries and complete endpoints stay fixed. -/

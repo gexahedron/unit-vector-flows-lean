@@ -178,6 +178,15 @@ Run 48484382016 adds only a bounded two-module dependency build followed by
 full native no-build readmission and the unchanged fresh owned proof gate.
 Dependency progress is separate from proof acceptance.
 
+That run passed the two-module dependency warmup and full native import
+admission, then failed in Original before strict fresh checks began. The
+first concrete diagnostics were missing Pairwise namespace openings and
+unsupported projection syntax inside local notations. The subsequent
+repair uses the explicit existing projection functions and the missing
+namespace openings. It changes no mathematical premise, theorem head,
+audit rule, linter setting or quotation-precheck setting. The independent
+repair reviews bind all seven affected implementation files.
+
 Final acceptance still requires fresh exact-source compilation, exhaustive
 axiom audit, and independent reconciliation of the generated full types,
 definition bodies, source hashes and build evidence. The optional generic

@@ -29,6 +29,7 @@ namespace JainFirst.Unconditional.RelativeHomotopyRegularity
 
 open JainFirst.Analysis JainFirst.Floer JainFirst.Floer.V4
   JainFirst.NativeInterface.V2
+  JainFirst.Pairwise
   JainFirst.Pairwise.GraphTrace
   JainFirst.Pairwise.NativeCylindricalOriginalEnds
   JainFirst.Pairwise.CylindricalGraphBraneAttachment
@@ -94,10 +95,14 @@ local notation "Problem" => OriginalMovingProblem hQ W (p := p)
 
 local notation "NativeStrip(" problem "," τ "," c ")" =>
   ContinuationStrip
-    (translatedData problem.first.family problem.second.family
-      problem.firstParameter problem.secondParameter τ c)
-    (lowerTrack G edge hRef upper hUpper Window a problem.forward τ)
-    (fun _ ↦ (upperBrane edge hR problem.stage).support) problem.input.val problem.output.val
+    (translatedData
+      (Family.family (OriginalMovingProblem.first problem))
+      (Family.family (OriginalMovingProblem.second problem))
+      (OriginalMovingProblem.firstParameter problem) (OriginalMovingProblem.secondParameter problem) τ c)
+    (lowerTrack G edge hRef upper hUpper Window a (OriginalMovingProblem.forward problem) τ)
+    (fun _ ↦ BraneData.support (upperBrane edge hR (OriginalMovingProblem.stage problem)))
+    (Subtype.val (OriginalMovingProblem.input problem))
+    (Subtype.val (OriginalMovingProblem.output problem))
 
 section InputPacket
 
