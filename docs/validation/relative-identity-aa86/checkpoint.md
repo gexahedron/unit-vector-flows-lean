@@ -41,25 +41,45 @@ research source is not an accepted compiler dependency. PR #168's outgoing-profi
 reference and PR #173's relative reference differ in the incoming case and must
 not be silently identified. Coordination is recorded on PR #173.
 
-## Validation status
+## Third source checkpoint: concrete producer and retained applications
 
-The second source checkpoint contains eleven implementation modules, an
-exhaustive-origin audit with 69 required public heads and eleven expanded
-definitions, and the one-action contribution manifest. These counts describe
-the source inventory; they are not compiler results. Independent source reviews
-check the original datum, ordered chords, both profiles, empty stage, unchanged
-weight, retained witness and absence of an added target-Fredholm premise.
+The coefficient adapter and joint-section producer are now constructed in source.
+The real neck is an additional finite readout feature with zero physical source
+derivative. The accepted main finite-readout and nonlinear-section theorems build
+the actual coefficients and one literal spatialRelativeSection on the canonical
+radius restriction of the original C.S. Its record retains that same function,
+native readback, original zero, all identity-slice derivatives, joint derivative
+and the finite-coefficient provenance.
 
-The certified finite reference and its canonical radius restriction are now
-constructed in source. The remaining producer attachment is a finite-feature
-coefficient adapter: include the real neck in the finite readout feature while
-keeping its source derivative zero. The existing main nonlinear-section theorem
-then applies to the single supplied reference tube. No new Floer-theoretic
-hypothesis is identified by this construction.
+The original cylindrical all-strip certificate supplies the onto operator. The
+new retained consumer first converts every native identity solution to its
+same-map ordinary strip, obtains the original C, and constructs the joint section
+on that C. It covers both profiles, every full ordered chord pair, every proper
+stage including empty, and stationary solutions. The existing native product
+symplectic theorem discharges the generic coefficient theorem's nondegeneracy
+input. No sixth original prerequisite is introduced in the source statement.
 
-No new Lean source has yet been compiled or accepted. The original blueprint
-action remains Open. The next steps are exact
-source compilation with compatible cached dependencies, complete originating
-declaration axiom/type audit, original-contract review, and independent final diff
-review. No blueprint records, manuscript text, peer sources or frozen positions
-are modified by this checkpoint.
+The contribution has 19 implementation origins and an exhaustive-origin audit
+with 104 required public heads and 23 expanded definitions.
+These are source-inventory counts, not compiler results. Earlier independent
+reviews remain pinned to their recorded source hashes. The newly integrated
+constructed-section and retained consumer statements require a final independent
+source/contract review in addition to the compiler evidence.
+
+## Validation status and exact remaining work
+
+The execution environment went offline after the second source checkpoint.
+No new Lean implementation module or audit in this contribution has yet been
+compiled. The third checkpoint is uncompiled source and does not close the
+blueprint action.
+
+GitHub-only recovery is tracked by helper PR #206, which is not a merge candidate.
+A compatible public cache donor was outer-digest verified before the disconnect;
+native restore and inner qualification did not complete locally. The helper is
+guarded against an accidental cold dependency rebuild. Complete acceptance still
+requires cached dependency admission, fresh checks of every owned implementation
+root and Audit, the exhaustive actual-origin axiom/type report, an independent
+original-contract/evidence review, and a final diff review on current main.
+
+No blueprint records, manuscript text, peer sources or frozen positions are
+modified. The original action remains Open until all required validation passes.
