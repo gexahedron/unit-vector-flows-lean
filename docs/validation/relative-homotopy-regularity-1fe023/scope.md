@@ -25,23 +25,37 @@ Its verified 45-member compact packet contains no strict fresh results or
 expanded audit. A repeated memory exception or specific source failure has
 not been established from that interrupted run.
 
-The next bounded diagnostic/validation run is 48508624565, submitted at
-2026-12-10 08:51 UTC with producer
-`fb9097f7f4a7bd3c17ecd82513f8f20c670b692b`. It first runs a private
-five-minute declaration-marked copy of the exact Original source through
-the unchanged direct checker. The diagnostic command avoids repeated
-section-binder elaboration and streams raw flushed boundary markers.
-Removing its precisely recorded additions restores the original bytes.
-Markers never establish asynchronous proof completion or acceptance.
+Run 48508624565 completed its private marked diagnostic at the experimental
+3500 MiB limit. The compiler returned exit 250 with an interpreter memory
+exception after about 25.20 seconds, before marker M00. Its outer checker
+took 52.97 seconds; this was not the five-minute timeout. The complete
+44-member compact packet, exact source/controller bindings and stable
+inputs were verified. No Original mathematical declaration was located,
+and no variable-notation repair was inferred or applied. The worker's
+source-repair wait expired without a contrived patch or full build.
 
-After uploading that diagnostic packet, the same runner may accept up to
-three separately pinned source repairs from the owned extension branch.
-A genuine owned-source change is required before the first full build;
-documentation-only checkpoints cannot trigger one. Every actual attempt
-must preserve the fixed controllers, manifest and dependency closure and
-pass all twelve fresh roots and the exhaustive audit. Full acceptance and
-independent elaborated-contract review are still pending. The producer
-differs from the proof snapshot only by this isolated validation workflow.
+The successful native dependency-family donor and earlier accepted core
+replay used the repository's established 10000 MiB single-worker budget.
+Run 48513299533, submitted at 2026-12-10 09:19 UTC with producer
+`54bba6a55f4c2f957590fbbe0652893cea2f2dc0`, compares the identical
+marked source at that fixed budget, requiring at least 12000 MiB of
+measured effective headroom. The proof source and shared compiler
+controllers are unchanged.
+
+The private five-minute diagnostic uses the unchanged direct checker.
+Removing its recorded additions restores Original byte for byte.
+A complete strict diagnostic success must bind the exact source, compiler,
+producer, plan, log, six outputs, all 32 markers and stable inherited
+inputs. Only then may unchanged f233 enter ordinary full validation.
+A failed diagnostic still requires a real reviewed source repair;
+documentation-only commits cannot qualify.
+
+At most three separately pinned full attempts are permitted. Each must
+preserve the fixed controllers, manifest and dependency closure and pass
+all twelve fresh roots and the exhaustive audit. Diagnostic success is
+never proof acceptance. Full validation and independent elaborated-
+contract review remain pending. The producer differs from the proof pin
+only by its isolated workflow.
 
 The preceding full-cohort run 48490302449 passed complete native dependency
 admission but failed before the strict fresh phase. Original exhausted
@@ -52,12 +66,12 @@ binders are explicit. Independent reconstruction confirms that these
 repairs preserve the mathematical contracts and public API. They do not
 establish that the separate memory failure is resolved.
 
-The retry admits one 4500 MiB owned worker only after measuring at least
-7000 MiB of effective headroom; its dependency budget, pinned controllers,
-twelve-root fresh scope and exhaustive audit requirements are unchanged.
-The earlier runner's saved resource receipt records about 14.58 GiB of
-effective headroom before the failed owned build. No peak-RSS inference or
-host-OOM claim is made.
+The current fixed 10000 MiB owned budget and 12000 MiB headroom gate
+replace the earlier experimental 4500/7000 MiB pairing. Native admission,
+the bounded 3500 MiB dependency warmup, pinned controllers, twelve-root
+fresh scope and exhaustive audit requirements are unchanged. The marked
+failure's runner reported 15599890432 bytes of effective headroom before
+execution. That receipt is not a peak-RSS measurement or a host-OOM claim.
 
 ## The selection and index argument
 
@@ -209,6 +223,17 @@ Earlier coordination referenced #207/#208 for carrier and cover assembly.
 That coordination does not reinstate the retired action or certify peer
 source. Any reused adapter must attach the deduction above to the same
 retained chart witnesses and must have its own compiler evidence.
+Merged PR #208 supplies the checked ordinary and retained-moving
+full-stage countable-cover theorems (merge
+`57900090806fc390bb84298dbe5ea437a659ea89`). Its witnesses preserve
+neck, relative parameter, original weighted state/domain and full map.
+It still takes genuine OriginalWeightedCharts and
+LocalChartsAtPositiveSolutions from parameter-sections. The connector
+must use the OPEN original tube-source domain, not our nativeDomain
+subset. Core can upgrade the same regional witness without an additional
+smooth-core premise. The saved merged-chart-cover reports establish API
+compatibility, not a completed analytic supplier or accepted adapter.
+
 Final-frame ordinary/cylindrical cases named by the broader original
 interface still need their actual retained slots; the PaperContinuation
 constructor list alone is not a completeness proof for that interface.
