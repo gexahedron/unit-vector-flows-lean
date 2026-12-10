@@ -1,0 +1,51 @@
+{
+  "schema": "paired-contribution-manifest-schema-repair-independent-review/v1",
+  "status": "PASS for the exact schema/source correction; no full planning, build or fresh acceptance claimed",
+  "candidate": {
+    "commit": "26bf208a4a60e4469c853c809121b23df2ad40d2",
+    "tree": "73c2e93f162f6ad449b3606167ad6a90b024e180",
+    "parent": "08cf884729a8d1e4b99545643f33a60d35bae685",
+    "prefix": "docs/research/continuation-readout-retention-6e96/contribution-manifest-schema-repair-candidate/",
+    "delta": "Three research additions only: the two candidate manifests and provenance."
+  },
+  "manifests": [
+    {
+      "package": "comparison",
+      "path": "ci/lean/contributions/continuation-ordinary-comparison-20261210-6e96.json",
+      "old_sha256": "f863b8ddf6a42f6a000e9920470eb709983f27eb92a427c5f60cbcced96d18df",
+      "sha256": "c1f27bd45e5cb217357ce681c2a3bc2e0990d5591cd111b22a7f61da62d3b2db",
+      "bytes": 650,
+      "blob": "b3378cb01fb5a22d7370bcf922311ef593188a96",
+      "implementation_roots": 5,
+      "audit_roots": 1
+    },
+    {
+      "package": "translation",
+      "path": "ci/lean/contributions/continuation-original-ordinary-translation-20261210-6e96.json",
+      "old_sha256": "c893159a3c3224eff1944a2832372e0bd3177353c87824dffd93abcb4092f99d",
+      "sha256": "708d27c81b2c2f3bae98278d2c094c9200f407260e435f6b9f532202c72eb14e",
+      "bytes": 296,
+      "blob": "8db2de8d8c291b19336e8200a63abb6159c4b762",
+      "implementation_roots": 1,
+      "audit_roots": 1
+    }
+  ],
+  "planner": {
+    "commit": "823065e09d10b0251c770b0f399ce9424fd15f50",
+    "path": "tools/lean/ci.py",
+    "sha256": "8acf5bb0d143e712ac10061b4020c562c4ace0e749f4c41df753af29580335be",
+    "blob": "e54aab6a61d786c96d0ea94301f92240e4296ae5",
+    "lines": [
+      98,
+      106
+    ]
+  },
+  "checks": [
+    "Both complete immutable public candidate files were fetched and hashed. The complete three-file comparison contains no production or controller change.",
+    "Replacing only the new singular action string by the original one-element plural actions array reproduces every original manifest byte, including the unchanged name, roots, audits, their order and formatting.",
+    "The new action is exactly continuation-maps--breaking-sliced-inverse and is a nonempty string. Both roots values are arrays and both audits values are nonempty arrays. These satisfy the precise original ci.py manifest field checks; no planner/control edit is needed.",
+    "Every selected implementation/audit name is unchanged from the independently bound source packages. Comparison selects five implementations plus its audit; translation selects one implementation plus its audit.",
+    "The old comparison and translation controller/audit design PASSes are explicitly qualified by the separately retained schema finding. The actual early failures and old immutable reports remain historical."
+  ],
+  "limits": "This review checks the corrected source and exact pinned planner schema. It did not invoke a planner, Lean/Lake, restore, or acceptance verifier, and it does not stand in for the new consumer planning/build/fresh gates or mathematical contract review. Root owns production promotion and corresponding new manifest/controller pins."
+}

@@ -1,0 +1,58 @@
+{
+  "schema": "comparison-translation-manifest-schema-superseding-review/v1",
+  "status": "BLOCKER found after the earlier identity/delta reviews; both original manifests require correction",
+  "superseded_scope": [
+    {
+      "review_commit": "8f9d15f4b978439239e98acda656ae67dd96ea8a",
+      "review_blob": "defdc2877506f551d00a746ff1c8db2180d61322",
+      "review_sha256": "641f140ecec84887fd658822072b5ca4e52f64d975c30033b1d8b668a4457bfc",
+      "controller": "a892840c06aa94b45195463b03d663a4641fc499",
+      "manifest_sha256": "f863b8ddf6a42f6a000e9920470eb709983f27eb92a427c5f60cbcced96d18df"
+    },
+    {
+      "review_commit": "2deb380bc31bb452b4a15f4dd4417e5eab8ef79a",
+      "review_blob": "0ac66ff2d370415a51ebb9bb4cec613f53f56c6c",
+      "review_sha256": "a149d668fcb1391a7d7c737e9438d570778d361d142f9534b7eabc54dfa21e40",
+      "controller": "e14f65f29f1bcb930330f443d141a903dc735624",
+      "manifest_sha256": "c893159a3c3224eff1944a2832372e0bd3177353c87824dffd93abcb4092f99d"
+    },
+    {
+      "review_commit": "65eae98fe3590ee946de0979f2c35a7f683681cb",
+      "review_blob": "6ae107e2ce49802c631c4bc45d707642e9cd5cc3",
+      "review_sha256": "1422d9b05f650f8a873ac4bed943b198e02fed762f5ac237ce6519bb8bd639b3",
+      "scope": "Earlier translation audit/manifest design review remains valid for its source inventory and checker mechanism, but its manifest compatibility is subject to this same correction."
+    }
+  ],
+  "primary_contract": {
+    "commit": "823065e09d10b0251c770b0f399ce9424fd15f50",
+    "path": "tools/lean/ci.py",
+    "blob": "e54aab6a61d786c96d0ea94301f92240e4296ae5",
+    "bytes": 29604,
+    "sha256": "8acf5bb0d143e712ac10061b4020c562c4ace0e749f4c41df753af29580335be",
+    "lines": [
+      98,
+      106
+    ]
+  },
+  "findings": [
+    "Independently fetched the complete pinned ci.py and both exact manifests. The planner indexes spec[\"action\"] and requires a nonempty string; roots must be a list and audits a nonempty list.",
+    "Both reviewed new manifests have only an actions array containing the intended action. They lack the required action key and therefore fail in planning before compilation. The full source/controller hashes and other delta checks remain valid, but their earlier PASS cannot be read as complete planner compatibility or activation readiness.",
+    "The independent reviewer had read the manifests but did not compare their field schema with this exact planner API. This is a concrete gap in the earlier review, not a new control requirement or a reason to alter the planner.",
+    "The accepted ordinary seven-root manifest99721 already has the singular action string. Its successful original fresh run, independent acceptance and merged source scope are unaffected.",
+    "The bounded correction is to replace the plural actions array with the singular action string continuation-maps--breaking-sliced-inverse while preserving name, roots and audits. Exact repaired source/controller hashes require a new review.",
+    "Both original activated attempts must remain historical failed/unaccepted runs. No workflow gate should be bypassed; subsequent validation must use the corrected manifests and original receipt review."
+  ],
+  "limits": "The initial failure was reported by the hosted monitor and author; this document independently establishes the source/API incompatibility. It does not replace the original run/job logs or claim that either repaired candidate has executed.",
+  "original_runs": {
+    "comparison": {
+      "run": 48624863340,
+      "attempt": 1,
+      "job": 149432717793
+    },
+    "translation": {
+      "run": 48625144060,
+      "attempt": 1
+    },
+    "qualification": "Both terminal early planning failures were reported by the original-evidence monitor. Their original logs/terminal APIs are preserved separately; this report's independent proof of the schema defect is the exact pinned source contract."
+  }
+}
