@@ -336,7 +336,9 @@ def prepare(root, provider, live, destination):
     accepted_raw = encode(accepted)
     (destination / ACCEPTANCE).write_bytes(accepted_raw)
     staged = sorted({item["path"] for item in overlay} | {PREVIOUS, QUALIFICATION})
-    subprocess.run(["git", "add", "--", *staged], cwd=destination, check=True)
+    # Main ignores generated evidence by default; stage only the already verified
+    # explicit owned inventory authorized for this publication.
+    subprocess.run(["git", "add", "-f", "--", *staged], cwd=destination, check=True)
     require(set(git(destination, "diff", "--cached", "--name-only").decode().splitlines()) <= set(staged),
             "Unexpected local candidate index change")
     local_tree = git(destination, "write-tree").decode().strip()
