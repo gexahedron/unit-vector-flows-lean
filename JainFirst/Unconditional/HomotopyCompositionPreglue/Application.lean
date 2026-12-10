@@ -119,7 +119,7 @@ local notation "LowerBrane" d =>
     JainFirst.NativeInterface.V2.BraneData.continuationGaugeImage
       (cobordismFixedBoundary_embeddingBrane
         (lowerEmbedding G φ edge (JainFirst.Pairwise.NativeCylindricalOriginalEnds.originalHeightData hRef upper hUpper a (∅, false))
-          (contDiff_cylindricalTestProfile (WB).H ((WB).C + 1))))
+          (contDiff_cylindricalTestProfile (JainFirst.Pairwise.NativeCylindricalTestWindow.H WB) ((JainFirst.Pairwise.NativeCylindricalTestWindow.C WB) + 1))))
       (JainFirst.Pairwise.NativeCylindricalSelectedComparison.planarGaugeDiffeomorph
         (D := RemainingDart edge) WB
         (JainFirst.Pairwise.NativeCylindricalSelectedComparison.taperedGaugeClock
