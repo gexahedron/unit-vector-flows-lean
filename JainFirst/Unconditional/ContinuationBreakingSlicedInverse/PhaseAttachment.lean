@@ -201,7 +201,7 @@ variable {E H M : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
     physicalPhase K C a₀ (ContinuousLinearEquiv.refl ℝ E)
       (shiftedPhysicalMap (a q) ((T q).map x)) = L q x)
 
-include hball hpullback
+include hδ hball hpullback
 
 /-- One bound for the same supplied physical functional over an arbitrary
 family of original tubes, trace planes, shifts and isometric comparisons.
