@@ -1,0 +1,33 @@
+name: Publish reviewed disc parameter reduction 2653
+
+on:
+  push:
+    branches: [codex/proof-reduction-current-20261210-2653]
+    paths:
+      - '.github/workflows/proof-reduction-publish-2653.yml'
+      - 'blueprint/evidence/proof-reduction-2653/publication-plan.json'
+
+permissions: {}
+
+concurrency:
+  group: proof-reduction-publication-2653
+  cancel-in-progress: false
+
+jobs:
+  generate-reviewed-files:
+    if: github.repository == 'gexahedron/unit-vector-flows-lean' && github.ref == 'refs/heads/codex/proof-reduction-current-20261210-2653'
+    permissions:
+      contents: write
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+      PUBLICATION_PLAN_SHA256: 09b813c04bd0aa6ceefad6c9820d006a18b05880fbbca56d5c82913b62fa7fe1
+    steps:
+      - name: Check out the exact triggering commit
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+          persist-credentials: true
+      - name: Generate and publish the exact reviewed blueprint files
+        run: python3 blueprint/evidence/proof-reduction-2653/publish_blueprint.py
