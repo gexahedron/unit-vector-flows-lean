@@ -1,8 +1,22 @@
 # Retained homotopy small energy — accepted proof and publication
 
-Owned action: `continuation-homotopies--parameter-small-energy`; claim #231; draft PR #232.
+**Completed and merged:** action `continuation-homotopies--parameter-small-energy`; claim #231; [merged PR #232](https://github.com/gexahedron/unit-vector-flows-lean/pull/232).
 
-The original theorem has passed fresh checks of all 22 owned roots and independent native-receipt, complete compiled-type, recursive-axiom and original-contract review at proof source 0993efcbd2c0ee1918477c676b6c6db4fd7bb5b6. Mathematical acceptance is complete. Main's action remains Open and PR #232 remains draft while the accepted evidence and target-only blueprint update are published and the unchanged normal frozen builder is checked. Earlier sections below retain their historical checkpoint scope.
+The original action is Proved on main at [b17a60b6d122](https://github.com/gexahedron/unit-vector-flows-lean/commit/b17a60b6d12266960fe4feed8c3ffc209a189214). Its complete original statement, assumptions and ordered three prerequisites are preserved. All three prerequisites remain Proved, and every one of the 22 accepted owned Lean source blobs and byte lengths matches frozen proof source `0993efcbd2c0ee1918477c676b6c6db4fd7bb5b6`.
+
+## Final publication and independent review
+
+[Official Lean CI 48515535073](https://github.com/gexahedron/unit-vector-flows-lean/actions/runs/48515535073) supplied the accepted fresh checks of all 22 owned roots. The complete compiled-type and recursive-axiom audit covers 21 implementation origins, 135 exported heads, 433 actual-origin declarations and 234 private declarations, using only `propext`, `Classical.choice` and `Quot.sound`. The original all-neck theorem and native receipts passed independent review. The [acceptance record](accepted-s2/acceptance.json) and complete evidence archives retain that source-bound decision.
+
+[Publication run 48578257929](https://github.com/gexahedron/unit-vector-flows-lean/actions/runs/48578257929), attempt 1, succeeded from provider source `8745ae89292a5ffba18fece4e5ae861347d60e3a`. It qualified peer main `4a68d2bbb058137d194c295cb57c5d95852e0bf2`, preserved all 1,176 project source identities in the accepted import closure, applied only this action, and ran the unchanged normal blueprint builder. Its automatic runtime checks validated the actual output map and complete final tree before sequential ordinary `force:false` updates of the fixed original topic and main. No force, branch-rule bypass or new Lean execution was used. The [publication result](accepted-s2/render/publication-result.json) records the confirmed main update.
+
+The subsequent [independent provider and actual-byte audit](accepted-s2/render/independent-postpublication-review.json) passed all 17 actual output byte streams, 60 published leaf bindings including the original 31 source records and six producer controls, the five-member provider artifact, all 26 qualified inputs, frozen validator replay, final tree and ordered parents, authoritative refs and merged PR. The separate [post-merge contract and source readback](accepted-s2/post-merge-independent-readback.json) passed the original action and all 22 owned source bindings. These are explicitly postpublication reviews; no current-run human download review before the automatic publication is claimed.
+
+At publication the active graph has **722 actions and 1,814 arrows: 614 Proved, 96 Open and 12 Conditional**. This contribution promotes exactly one existing action, without adding an obligation. All current peer records and frozen layout are preserved. The paper's original 18,423-byte cobordism/homotopy input block, 21 declared theorem environments and sign/end dictionary are unchanged through the reviewed peer revision; substantial new peer proof prose elsewhere is preserved without a whole-manuscript identity claim. See the [scoped paper review](accepted-s2/publication-paper-628-compatibility.json).
+
+This does not make the entire Jain conjecture formalization unconditional. Native compiler output facets remain in the original S2 provider checkpoint: the receipt review verifies their recorded hashes and stable inputs, and does not claim a separate local rehash of all those facet bytes. The source-norm convention and its documented Euclidean-disc conversion remain as explained below.
+
+The remaining sections preserve the exact historical proof-construction and development checkpoints. Their former Open/draft/pending statements describe those earlier checkpoints; the completed status and final evidence above are current.
 
 ## Exact target
 
