@@ -371,7 +371,7 @@ theorem exists_startingProfileRegular {δ : ℝ}
         cylindricalTestProfile (WB).H (-(WB).C - 2) := by
       funext x
       simp [profile,compactClock_zero,PlanarGraphContinuation.height,
-        NativeCylindricalTestWindow.incomingProfile,cylindricalTestIncomingProfile] <;> ring
+        NativeCylindricalTestWindow.incomingProfile,cylindricalTestIncomingProfile]
     have hOriginal :
         ∃ (r η : ℝ)
           (sel : RetainedMemberSelection hQ W
