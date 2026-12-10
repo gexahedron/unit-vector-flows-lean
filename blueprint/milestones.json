@@ -1030,6 +1030,39 @@
       "retirementCost": "6 Open + 1 Conditional retire; 4 Open added; net 2 Open + 1 Conditional = 3 unfinished fewer",
       "newTheoremOrCompilerAcceptance": false,
       "canonicalApplySupported": false
+    },
+    "compactEscapeFormalization20261210": {
+      "action": "generic-topology--escape-from-unique-limits",
+      "sourceCommit": "8e342f9580bfc4bb190da0c334ca77a512af7f0f",
+      "acceptance": {
+        "path": "blueprint/evidence/compact-escape-20261210/acceptance.json",
+        "sha256": "8a238a0d0bac708530aeab89b96b3fc5f3389101a324677165b6c7aa1e9e7e9b"
+      },
+      "evidenceSha256": {
+        "blueprint/evidence/compact-escape-20261210/acceptance.json": "8a238a0d0bac708530aeab89b96b3fc5f3389101a324677165b6c7aa1e9e7e9b",
+        "blueprint/evidence/compact-escape-20261210/mathematics.md": "830b13880be9082b08d54ce7f9f5edb56bd1dc48f5e43a2150bc3a25d6b60336",
+        "blueprint/evidence/compact-escape-20261210/review.md": "1b154151f9165284c76a5b6128c8ea5dd0dc96191c470488d93cbdf644555eac"
+      },
+      "history": "blueprint/atomic/history/compact-escape-20261210-before.json",
+      "statusBefore": "open",
+      "statusAfter": "proved",
+      "statusCountsBefore": {
+        "proved": 610,
+        "open": 128,
+        "conditional": 10
+      },
+      "statusCountsAfter": {
+        "proved": 611,
+        "open": 127,
+        "conditional": 10
+      },
+      "nodes": 748,
+      "edges": 2019,
+      "inputRepository": "/Users/n.ulyanov/.codex/worktrees/native-proof-metadata-20261210/unit-vector-flows-lean",
+      "originalStatementNeedsAssumptionsUnchanged": true,
+      "allFrozenFilesUnchanged": true,
+      "noMigrationAuthorityClaimed": true,
+      "canonicalApplySupported": false
     }
   },
   "nodes": [
@@ -14151,13 +14184,14 @@
       "id": "generic-topology--escape-from-unique-limits",
       "title": "Escape compacts from excluded native sequential limits",
       "statement": "For a first-countable X and any c:[0,infinity)->X, if for every sequence t_n tending to infinity no subsequence c(t_(phi(n))) with strictly increasing phi:Nat->Nat converges to any x in X in its given topology, then c eventually leaves every compact subset of X.",
-      "status": "open",
+      "status": "proved",
       "needs": [],
       "files": [
-        "JainFirst/Unconditional/Gluing/CollarAssembly.lean"
+        "JainFirst/Analysis/CompactEscape.lean",
+        "JainFirst/Analysis/CompactEscapeAudit.lean"
       ],
       "assumptions": "Native applications must prove exclusion for THIS same sequence and actual interior topology, using raw face convergence plus the actual interior reading and distinct-tag uniqueness. Continuity or ambient-quotient Hausdorffness is not silently assumed.",
-      "evidence": "Open shared compact-subsequence lemma. Failure of escape selects t_n>=n in one compact; first-countable compact subsequence extraction contradicts exclusion. Existing IsCompact.tendsto_subseq is an ingredient, not an accepted head with the complete application signature.",
+      "evidence": "Formalized by JainFirst.Analysis.CompactEscape.eventually_not_mem_compact_of_no_divergent_subsequence for the SAME nonnegative half-ray map in any first-countable space, with exactly the original divergent-time/subsequence exclusion premise. No continuity or Hausdorffness is assumed. Failure of compact escape chooses times at least n in one compact; first-countable compact subsequence extraction contradicts that same exclusion. exists_ray_bound_of_no_divergent_subsequence is the explicit bound readout of this same eventual conclusion. Exact source 8e342f9580bfc4bb190da0c334ca77a512af7f0f and its exhaustive actual-origin/closed-contract/recursive-Std3 audit are accepted only as recorded in blueprint/evidence/compact-escape-20261210/acceptance.json. The original statement, assumptions and prerequisites are unchanged. This generic implication supplies no native exclusion proof, ray, collar, geometric construction or broader compactness theorem.",
       "legacyId": "collar-coverage",
       "group": "Ordinary strips and minimal discs",
       "paper": "s3",
