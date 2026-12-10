@@ -107,15 +107,24 @@ local notation "P₀" => originalHeightData hRef Up hUp a (∅, false)
 local notation "K₀" => compactSupport edge (originalMovedLower G hRef Up hUp a)
 
 variable {forward : Bool}
-  (Kplus : Family G φ edge hRef Up hUp hR WB s a Datum forward)
-  (Kminus : Family G φ edge hRef Up hUp hR WB s a Datum (!forward))
-  (bplus bminus : Λ) (p₀ : Parameter)
-  {input output : HamiltonianChord Datum
-    (NativeCylindricalSelectedComparison.movingLowerTrack G edge hRef Up hUp WB a forward chordStart)
+  (Kplus : Family G φ edge (Native.Slice.Block.productStructure_compatible (Dart E))
+    (manuscriptUpper hR edge) (manuscriptUpper_compatible hR edge) hR
+    (NativeCylindricalAdmissible.bufferedWindow W) s a (retainedData hQ W p s b) forward)
+  (Kminus : Family G φ edge (Native.Slice.Block.productStructure_compatible (Dart E))
+    (manuscriptUpper hR edge) (manuscriptUpper_compatible hR edge) hR
+    (NativeCylindricalAdmissible.bufferedWindow W) s a (retainedData hQ W p s b) (!forward))
+  (bplus bminus : HilbertParameters) (p₀ : ℝ × (HilbertParameters × HilbertParameters))
+  {input output : HamiltonianChord (retainedData hQ W p s b)
+    (NativeCylindricalSelectedComparison.movingLowerTrack G edge
+      (Native.Slice.Block.productStructure_compatible (Dart E))
+      (manuscriptUpper hR edge) (manuscriptUpper_compatible hR edge)
+      (NativeCylindricalAdmissible.bufferedWindow W) a forward chordStart)
     (upperBrane edge hR s).support}
   (u : ContinuationStrip
     (translatedData Kplus.family Kminus.family bplus bminus p₀.1 p₀.2)
-    (lowerTrack G edge hRef Up hUp WB a forward p₀.1)
+    (lowerTrack G edge (Native.Slice.Block.productStructure_compatible (Dart E))
+      (manuscriptUpper hR edge) (manuscriptUpper_compatible hR edge)
+      (NativeCylindricalAdmissible.bufferedWindow W) a forward p₀.1)
     (fun _ ↦ (upperBrane edge hR s).support) input.val output.val)
 
 /-- One actual choice of all witnesses in the peer's original local section. -/
@@ -126,7 +135,12 @@ structure NativeSectionChosen173 (δ : ℝ) where
   stateDerivative : StripW1p δ reference.planes 4 →L[ℝ] TargetLp
   parameterDerivative : Parameter →L[ℝ] TargetLp
   properties :
-    ContDiffOn ℝ ∞ sectionMap (reference.tube.region ×ˢ (univ : Set Parameter)) ∧
+    @ContDiffOn ℝ _ (StripW1p δ reference.planes 4 × Parameter) _
+      (by
+        letI : NormedSpace ℝ (StripW1p δ reference.planes 4) :=
+          Submodule.normedSpace (𝕜 := ℝ) (R := ℝ) (StripW1p δ reference.planes 4)
+        exact Prod.normedSpace) TargetLp _ _ (∞ : ℕ∞ω)
+      sectionMap (reference.tube.region ×ˢ (univ : Set Parameter)) ∧
     sectionMap (0, p₀) = 0 ∧
     HasFDerivAt (fun b ↦ sectionMap (b, p₀)) stateDerivative 0 ∧
     HasFDerivAt sectionMap (stateDerivative.coprod parameterDerivative) (0, p₀) ∧
@@ -184,16 +198,18 @@ theorem genericChosen173 {δ : ℝ} (hδ : 0 ≤ δ)
 /-- Retag only equal boundary carriers. The complete chord map is literal. -/
 def zeroNeckChord173
     (x : HamiltonianChord Datum
-      (movingLowerTrack G edge hRef Up hUp WB a forward chordStart)
+      (NativeCylindricalSelectedComparison.movingLowerTrack G edge hRef Up hUp WB a forward chordStart)
       (upperBrane edge hR s).support) :
     HamiltonianChord Datum
       (cobordismFixedBoundaryLower (profile WB forward 0 chordStart) K₀)
       (cobordismFixedBoundaryUpper hR (remainingStage edge s)) :=
   ⟨x.val, by
-    have hLower : movingLowerTrack G edge hRef Up hUp WB a forward chordStart =
+    have hLower :
+        NativeCylindricalSelectedComparison.movingLowerTrack
+          G edge hRef Up hUp WB a forward chordStart =
         cobordismFixedBoundaryLower (profile WB forward 0 chordStart) K₀ := by
-      unfold movingLowerTrack movingProfile profile
-      rw [compactClock_zero,movingBoundaryClock_chordStart]
+      simpa only [lowerTrack] using
+        (lowerTrack_zero G edge hRef Up hUp WB a forward chordStart).symm
     exact ⟨hLower ▸ x.property.1,
       (upperBrane_support edge hR s) ▸ x.property.2.1,x.property.2.2⟩⟩
 
