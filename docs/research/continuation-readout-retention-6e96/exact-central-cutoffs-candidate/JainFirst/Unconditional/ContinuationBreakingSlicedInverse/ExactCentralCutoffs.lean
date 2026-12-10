@@ -232,4 +232,345 @@ theorem positive_support_domains {R : ℝ} (hR : 64 ≤ R) :
     change s < R / 2 - 1
     linarith
 
+
+private theorem contDiff_shifted_neck (r c : ℝ) :
+    ContDiff ℝ ∞ (fun s : ℝ ↦ neckCutoff r (s + c)) :=
+  (contDiff_pregluingCutoff.comp (contDiff_id.div_const r)).comp
+    (contDiff_id.add contDiff_const)
+
+theorem contDiff_negative (R : ℝ) :
+    ContDiff ℝ ∞ (negativeWeight R) ∧
+    ContDiff ℝ ∞ (fun s ↦ 1 - negativeWeight R s) ∧
+    ContDiff ℝ ∞ (negativeOrdinaryGuard R) ∧
+    ContDiff ℝ ∞ (negativeCentralGuard R) := by
+  exact ⟨contDiff_shifted_neck _ _,
+    contDiff_const.sub (contDiff_shifted_neck _ _),
+    contDiff_shifted_neck _ _,
+    contDiff_const.sub (contDiff_shifted_neck _ _)⟩
+
+theorem contDiff_positive (R : ℝ) :
+    ContDiff ℝ ∞ (positiveWeight R) ∧
+    ContDiff ℝ ∞ (fun s ↦ 1 - positiveWeight R s) ∧
+    ContDiff ℝ ∞ (positiveOrdinaryGuard R) ∧
+    ContDiff ℝ ∞ (positiveCentralGuard R) := by
+  obtain ⟨hw, hc, h₀, h₁⟩ := contDiff_negative R
+  exact ⟨hw.comp contDiff_id.neg, hc.comp contDiff_id.neg,
+    h₀.comp contDiff_id.neg, h₁.comp contDiff_id.neg⟩
+
+private theorem abs_deriv_shifted_neck_le (r c s : ℝ) :
+    |deriv (fun t : ℝ ↦ neckCutoff r (t + c)) s| ≤
+      cutoffDerivativeBound / |r| := by
+  have hd : HasDerivAt (fun t : ℝ ↦ neckCutoff r (t + c))
+      (deriv (neckCutoff r) (s + c)) s := by
+    simpa only [one_mul, mul_one] using hasDerivAt_shifted_neckCutoff r 1 c s
+  rw [hd.deriv]
+  exact abs_deriv_neckCutoff_le r (s + c)
+
+private theorem deriv_complement (f : ℝ → ℝ) (hf : ContDiff ℝ ∞ f) (s : ℝ) :
+    deriv (fun t ↦ 1 - f t) s = -deriv f s := by
+  have hd := (hasDerivAt_const s (1 : ℝ)).sub
+    ((hf.differentiable (by norm_num) s).hasDerivAt)
+  simpa only [zero_sub] using hd.deriv
+
+private theorem deriv_reflection (f : ℝ → ℝ) (hf : ContDiff ℝ ∞ f) (s : ℝ) :
+    deriv (fun t ↦ f (-t)) s = -deriv f (-s) := by
+  have hd := ((hf.differentiable (by norm_num) (-s)).hasDerivAt).comp s
+    ((hasDerivAt_id s).neg)
+  simpa only [Function.comp_def, id_eq, mul_neg, mul_one] using hd.deriv
+
+/-- Bounds use the fixed production cutoff constant, before any choice of neck. -/
+theorem abs_deriv_negative_le {R : ℝ} (hR : 0 < R) (s : ℝ) :
+    |deriv (negativeWeight R) s| ≤ 16 * cutoffDerivativeBound / R ∧
+    |deriv (fun t ↦ 1 - negativeWeight R t) s| ≤
+      16 * cutoffDerivativeBound / R ∧
+    |deriv (negativeOrdinaryGuard R) s| ≤ 64 * cutoffDerivativeBound / R ∧
+    |deriv (negativeCentralGuard R) s| ≤ 64 * cutoffDerivativeBound / R := by
+  have hw : |deriv (negativeWeight R) s| ≤ 16 * cutoffDerivativeBound / R := by
+    have h := abs_deriv_shifted_neck_le (R / 16) (3 * R / 8) s
+    rw [abs_of_pos (by positivity : 0 < R / 16)] at h
+    convert h using 1
+    field_simp
+  have h₀ : |deriv (negativeOrdinaryGuard R) s| ≤
+      64 * cutoffDerivativeBound / R := by
+    have h := abs_deriv_shifted_neck_le (R / 64) (19 * R / 64) s
+    rw [abs_of_pos (by positivity : 0 < R / 64)] at h
+    convert h using 1
+    field_simp
+  have h₁ : |deriv (fun t : ℝ ↦ neckCutoff (R / 64) (t + 29 * R / 64)) s| ≤
+      64 * cutoffDerivativeBound / R := by
+    have h := abs_deriv_shifted_neck_le (R / 64) (29 * R / 64) s
+    rw [abs_of_pos (by positivity : 0 < R / 64)] at h
+    convert h using 1
+    field_simp
+  refine ⟨hw, ?_, h₀, ?_⟩
+  · rw [deriv_complement _ (contDiff_negative R).1, abs_neg]
+    exact hw
+  · change |deriv (fun t ↦ 1 - neckCutoff (R / 64) (t + 29 * R / 64)) s| ≤ _
+    rw [deriv_complement _ (contDiff_shifted_neck _ _), abs_neg]
+    exact h₁
+
+theorem abs_deriv_positive_le {R : ℝ} (hR : 0 < R) (s : ℝ) :
+    |deriv (positiveWeight R) s| ≤ 16 * cutoffDerivativeBound / R ∧
+    |deriv (fun t ↦ 1 - positiveWeight R t) s| ≤
+      16 * cutoffDerivativeBound / R ∧
+    |deriv (positiveOrdinaryGuard R) s| ≤ 64 * cutoffDerivativeBound / R ∧
+    |deriv (positiveCentralGuard R) s| ≤ 64 * cutoffDerivativeBound / R := by
+  obtain ⟨hw, hc, h₀, h₁⟩ := abs_deriv_negative_le hR (-s)
+  obtain ⟨hwc, hcc, h₀c, h₁c⟩ := contDiff_negative R
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · change |deriv (fun t ↦ negativeWeight R (-t)) s| ≤ _
+    rw [deriv_reflection _ hwc, abs_neg]
+    exact hw
+  · change |deriv (fun t ↦ (fun u ↦ 1 - negativeWeight R u) (-t)) s| ≤ _
+    rw [deriv_reflection _ hcc, abs_neg]
+    exact hc
+  · change |deriv (fun t ↦ negativeOrdinaryGuard R (-t)) s| ≤ _
+    rw [deriv_reflection _ h₀c, abs_neg]
+    exact h₀
+  · change |deriv (fun t ↦ negativeCentralGuard R (-t)) s| ≤ _
+    rw [deriv_reflection _ h₁c, abs_neg]
+    exact h₁
+
+private theorem tsupport_deriv_subset_of_plateaus
+    (f : ℝ → ℝ) {a b c₀ c₁ : ℝ}
+    (h₀ : ∀ s, s ≤ a → f s = c₀)
+    (h₁ : ∀ s, b ≤ s → f s = c₁) :
+    tsupport (deriv f) ⊆ Icc a b := by
+  refine closure_minimal ?_ isClosed_Icc
+  intro s hs
+  change deriv f s ≠ 0 at hs
+  constructor
+  · exact le_of_not_gt fun h ↦ hs (by
+      have he : f =ᶠ[𝓝 s] (fun _ : ℝ ↦ c₀) := by
+        filter_upwards [Iio_mem_nhds h] with t ht
+        exact h₀ t ht.le
+      exact he.deriv_eq.trans (deriv_const _ _))
+  · exact le_of_not_gt fun h ↦ hs (by
+      have he : f =ᶠ[𝓝 s] (fun _ : ℝ ↦ c₁) := by
+        filter_upwards [Ioi_mem_nhds h] with t ht
+        exact h₁ t ht.le
+      exact he.deriv_eq.trans (deriv_const _ _))
+
+/-- All derivative supports lie in the literal transition intervals. -/
+theorem negative_derivative_tsupport {R : ℝ} (hR : 0 < R) :
+    tsupport (deriv (negativeWeight R)) ⊆ Icc (-7 * R / 16) (-5 * R / 16) ∧
+    tsupport (deriv (fun s ↦ 1 - negativeWeight R s)) ⊆
+      Icc (-7 * R / 16) (-5 * R / 16) ∧
+    tsupport (deriv (negativeOrdinaryGuard R)) ⊆
+      Icc (-5 * R / 16) (-9 * R / 32) ∧
+    tsupport (deriv (negativeCentralGuard R)) ⊆
+      Icc (-15 * R / 32) (-7 * R / 16) := by
+  refine ⟨tsupport_deriv_subset_of_plateaus _ (c₀ := 1) (c₁ := 0) ?_ ?_,
+    tsupport_deriv_subset_of_plateaus _ (c₀ := 0) (c₁ := 1) ?_ ?_,
+    tsupport_deriv_subset_of_plateaus _ (c₀ := 1) (c₁ := 0) ?_ ?_,
+    tsupport_deriv_subset_of_plateaus _ (c₀ := 0) (c₁ := 1) ?_ ?_⟩
+  · exact fun s hs ↦ negativeWeight_eq_one hR hs
+  · exact fun s hs ↦ negativeWeight_eq_zero hR hs
+  · intro s hs
+    rw [negativeWeight_eq_one hR hs, sub_self]
+  · intro s hs
+    rw [negativeWeight_eq_zero hR hs, sub_zero]
+  · exact fun s hs ↦ negativeOrdinaryGuard_eq_one hR hs
+  · exact fun s hs ↦ negativeOrdinaryGuard_eq_zero hR hs
+  · exact fun s hs ↦ negativeCentralGuard_eq_zero hR hs
+  · exact fun s hs ↦ negativeCentralGuard_eq_one hR hs
+
+theorem positive_derivative_tsupport {R : ℝ} (hR : 0 < R) :
+    tsupport (deriv (positiveWeight R)) ⊆ Icc (5 * R / 16) (7 * R / 16) ∧
+    tsupport (deriv (fun s ↦ 1 - positiveWeight R s)) ⊆
+      Icc (5 * R / 16) (7 * R / 16) ∧
+    tsupport (deriv (positiveOrdinaryGuard R)) ⊆
+      Icc (9 * R / 32) (5 * R / 16) ∧
+    tsupport (deriv (positiveCentralGuard R)) ⊆
+      Icc (7 * R / 16) (15 * R / 32) := by
+  refine ⟨tsupport_deriv_subset_of_plateaus _ (c₀ := 0) (c₁ := 1) ?_ ?_,
+    tsupport_deriv_subset_of_plateaus _ (c₀ := 1) (c₁ := 0) ?_ ?_,
+    tsupport_deriv_subset_of_plateaus _ (c₀ := 0) (c₁ := 1) ?_ ?_,
+    tsupport_deriv_subset_of_plateaus _ (c₀ := 1) (c₁ := 0) ?_ ?_⟩
+  · intro s hs
+    exact negativeWeight_eq_zero hR (by linarith)
+  · intro s hs
+    exact negativeWeight_eq_one hR (by linarith)
+  · intro s hs
+    change 1 - negativeWeight R (-s) = _
+    rw [negativeWeight_eq_zero hR (by linarith), sub_zero]
+  · intro s hs
+    change 1 - negativeWeight R (-s) = _
+    rw [negativeWeight_eq_one hR (by linarith), sub_self]
+  · intro s hs
+    exact negativeOrdinaryGuard_eq_zero hR (by linarith)
+  · intro s hs
+    exact negativeOrdinaryGuard_eq_one hR (by linarith)
+  · intro s hs
+    exact negativeCentralGuard_eq_one hR (by linarith)
+  · intro s hs
+    exact negativeCentralGuard_eq_zero hR (by linarith)
+
+/-- Lifting a scalar cutoff to the strip preserves its closed source support. -/
+theorem tsupport_longitudinal_subset (f : ℝ → ℝ) :
+    tsupport (fun z : ℝ × ℝ ↦ f z.1) ⊆ Prod.fst ⁻¹' tsupport f := by
+  refine closure_minimal ?_ (isClosed_tsupport.preimage continuous_fst)
+  intro z hz
+  change z.1 ∈ tsupport f
+  exact subset_closure hz
+
+theorem contDiff_longitudinal (f : ℝ → ℝ) (hf : ContDiff ℝ ∞ f) :
+    ContDiff ℝ ∞ (fun z : ℝ × ℝ ↦ f z.1) :=
+  hf.comp contDiff_fst
+
+/-- The one-dimensional derivative bound is the required full strip-source bound. -/
+theorem norm_fderiv_longitudinal_le (f : ℝ → ℝ) (hf : ContDiff ℝ ∞ f)
+    {B : ℝ} (hB : ∀ s, |deriv f s| ≤ B) (z : ℝ × ℝ) :
+    ‖fderiv ℝ (fun w : ℝ × ℝ ↦ f w.1) z‖ ≤ B := by
+  have hfst : HasFDerivAt (fun w : ℝ × ℝ ↦ w.1)
+      (ContinuousLinearMap.fst ℝ ℝ ℝ) z :=
+    (ContinuousLinearMap.fst ℝ ℝ ℝ).hasFDerivAt
+  have hd := ((hf.differentiable (by norm_num) z.1).hasFDerivAt).comp z hfst
+  change HasFDerivAt (fun w : ℝ × ℝ ↦ f w.1)
+    ((fderiv ℝ f z.1).comp (ContinuousLinearMap.fst ℝ ℝ ℝ)) z at hd
+  rw [hd.fderiv]
+  calc
+    _ ≤ ‖fderiv ℝ f z.1‖ * ‖ContinuousLinearMap.fst ℝ ℝ ℝ‖ :=
+      ContinuousLinearMap.opNorm_comp_le _ _
+    _ ≤ ‖fderiv ℝ f z.1‖ * 1 :=
+      mul_le_mul_of_nonneg_left (ContinuousLinearMap.norm_fst_le ..) (norm_nonneg _)
+    _ = |deriv f z.1| := by
+      rw [mul_one, ← norm_deriv_eq_norm_fderiv, Real.norm_eq_abs]
+    _ ≤ B := hB z.1
+
+
+/-- The guard plateaus also contain the closed supports of their target weights. -/
+theorem negative_guards_eq_one_on_tsupport {R : ℝ} (hR : 0 < R) :
+    (∀ s ∈ tsupport (negativeWeight R), negativeOrdinaryGuard R s = 1) ∧
+    (∀ s ∈ tsupport (fun t ↦ 1 - negativeWeight R t),
+      negativeCentralGuard R s = 1) := by
+  obtain ⟨hw, hc, _, _⟩ := negative_tsupport hR
+  exact ⟨fun s hs ↦ negativeOrdinaryGuard_eq_one hR (hw hs),
+    fun s hs ↦ negativeCentralGuard_eq_one hR (hc hs)⟩
+
+theorem positive_guards_eq_one_on_tsupport {R : ℝ} (hR : 0 < R) :
+    (∀ s ∈ tsupport (positiveWeight R), positiveOrdinaryGuard R s = 1) ∧
+    (∀ s ∈ tsupport (fun t ↦ 1 - positiveWeight R t),
+      positiveCentralGuard R s = 1) := by
+  obtain ⟨hw, hc, _, _⟩ := positive_tsupport hR
+  constructor
+  · intro s hs
+    have hs' : 5 * R / 16 ≤ s := hw hs
+    exact negativeOrdinaryGuard_eq_one hR (by linarith)
+  · intro s hs
+    have hs' : s ≤ 7 * R / 16 := hc hs
+    exact negativeCentralGuard_eq_one hR (by linarith)
+
+/-- Exact open domains for all four actual strip cutoffs. -/
+theorem negative_strip_support_domains {R : ℝ} (hR : 64 ≤ R) :
+    tsupport (fun z : ℝ × ℝ ↦ negativeWeight R z.1) ⊆
+      {z | z.1 < -R / 4} ∧
+    tsupport (fun z : ℝ × ℝ ↦ 1 - negativeWeight R z.1) ⊆
+      {z | -R / 2 + 1 < z.1} ∧
+    tsupport (fun z : ℝ × ℝ ↦ negativeOrdinaryGuard R z.1) ⊆
+      {z | z.1 < -R / 4} ∧
+    tsupport (fun z : ℝ × ℝ ↦ negativeCentralGuard R z.1) ⊆
+      {z | -R / 2 + 1 < z.1} := by
+  obtain ⟨hw, hc, h₀, h₁⟩ := negative_support_domains hR
+  exact ⟨fun z hz ↦ hw (tsupport_longitudinal_subset _ hz),
+    fun z hz ↦ hc (tsupport_longitudinal_subset _ hz),
+    fun z hz ↦ h₀ (tsupport_longitudinal_subset _ hz),
+    fun z hz ↦ h₁ (tsupport_longitudinal_subset _ hz)⟩
+
+theorem positive_strip_support_domains {R : ℝ} (hR : 64 ≤ R) :
+    tsupport (fun z : ℝ × ℝ ↦ positiveWeight R z.1) ⊆
+      {z | R / 4 < z.1} ∧
+    tsupport (fun z : ℝ × ℝ ↦ 1 - positiveWeight R z.1) ⊆
+      {z | z.1 < R / 2 - 1} ∧
+    tsupport (fun z : ℝ × ℝ ↦ positiveOrdinaryGuard R z.1) ⊆
+      {z | R / 4 < z.1} ∧
+    tsupport (fun z : ℝ × ℝ ↦ positiveCentralGuard R z.1) ⊆
+      {z | z.1 < R / 2 - 1} := by
+  obtain ⟨hw, hc, h₀, h₁⟩ := positive_support_domains hR
+  exact ⟨fun z hz ↦ hw (tsupport_longitudinal_subset _ hz),
+    fun z hz ↦ hc (tsupport_longitudinal_subset _ hz),
+    fun z hz ↦ h₀ (tsupport_longitudinal_subset _ hz),
+    fun z hz ↦ h₁ (tsupport_longitudinal_subset _ hz)⟩
+
+private theorem negative_plateau_of_le {R s : ℝ} (hR : 0 < R)
+    (hs : s ≤ -15 * R / 32) :
+    negativeWeight R s = 1 ∧ negativeOrdinaryGuard R s = 1 ∧
+      negativeCentralGuard R s = 0 :=
+  ⟨negativeWeight_eq_one hR (by linarith),
+    negativeOrdinaryGuard_eq_one hR (by linarith),
+    negativeCentralGuard_eq_zero hR hs⟩
+
+/-- The whole original unit-width negative physical splice stays on the
+ordinary scalar plateau. No map equality is inferred from this fact. -/
+theorem negative_splice_plateau {R s : ℝ} (hR : 64 ≤ R)
+    (hs : |s + R / 2| ≤ 1) :
+    negativeWeight R s = 1 ∧ negativeOrdinaryGuard R s = 1 ∧
+      negativeCentralGuard R s = 0 := by
+  apply negative_plateau_of_le (show 0 < R by linarith)
+  have hs' := (abs_le.mp hs).2
+  linarith
+
+theorem positive_splice_plateau {R s : ℝ} (hR : 64 ≤ R)
+    (hs : |s - R / 2| ≤ 1) :
+    positiveWeight R s = 1 ∧ positiveOrdinaryGuard R s = 1 ∧
+      positiveCentralGuard R s = 0 := by
+  apply negative_plateau_of_le (show 0 < R by linarith)
+  have hs' := (abs_le.mp hs).1
+  linarith
+
+/-- This threshold is for scalar plateau values, not physical ordinary equality. -/
+theorem negative_phase_plateau {R S s : ℝ} (hR : max 64 (2 * S) ≤ R)
+    (hs : |s + R| ≤ S) :
+    negativeWeight R s = 1 ∧ negativeOrdinaryGuard R s = 1 ∧
+      negativeCentralGuard R s = 0 := by
+  have h64 : 64 ≤ R := (le_max_left 64 (2 * S)).trans hR
+  have hS : 2 * S ≤ R := (le_max_right 64 (2 * S)).trans hR
+  apply negative_plateau_of_le (show 0 < R by linarith)
+  have hs' := (abs_le.mp hs).2
+  linarith
+
+theorem positive_phase_plateau {R S s : ℝ} (hR : max 64 (2 * S) ≤ R)
+    (hs : |s - R| ≤ S) :
+    positiveWeight R s = 1 ∧ positiveOrdinaryGuard R s = 1 ∧
+      positiveCentralGuard R s = 0 := by
+  have h64 : 64 ≤ R := (le_max_left 64 (2 * S)).trans hR
+  have hS : 2 * S ≤ R := (le_max_right 64 (2 * S)).trans hR
+  apply negative_plateau_of_le (show 0 < R by linarith)
+  have hs' := (abs_le.mp hs).1
+  linarith
+
+/-- The same original compact phase support, shifted by the ordinary +R map. -/
+theorem negative_original_phase_support_plateau (κ : (ℝ × ℝ) → ℝ) {R S : ℝ}
+    (hS : ∀ w ∈ tsupport κ, |w.1| ≤ S) (hR : max 64 (2 * S) ≤ R)
+    (z : ℝ × ℝ) (hz : z + (R, 0) ∈ tsupport κ) :
+    negativeWeight R z.1 = 1 ∧ negativeOrdinaryGuard R z.1 = 1 ∧
+      negativeCentralGuard R z.1 = 0 := by
+  apply negative_phase_plateau hR
+  simpa only [Prod.fst_add] using hS (z + (R, 0)) hz
+
+/-- The reflected statement uses the actual ordinary -R shift. -/
+theorem positive_original_phase_support_plateau (κ : (ℝ × ℝ) → ℝ) {R S : ℝ}
+    (hS : ∀ w ∈ tsupport κ, |w.1| ≤ S) (hR : max 64 (2 * S) ≤ R)
+    (z : ℝ × ℝ) (hz : z + (-R, 0) ∈ tsupport κ) :
+    positiveWeight R z.1 = 1 ∧ positiveOrdinaryGuard R z.1 = 1 ∧
+      positiveCentralGuard R z.1 = 0 := by
+  apply positive_phase_plateau hR
+  simpa only [Prod.fst_add, sub_eq_add_neg] using hS (z + (-R, 0)) hz
+
+/-- The extra constant margin is needed for a whole phase window to lie
+strictly in the original ordinary collar. This remains a scalar domain fact. -/
+theorem negative_phase_strict_ordinary_domain {R S s : ℝ}
+    (hR : max 64 (2 * S + 4) ≤ R) (hs : |s + R| ≤ S) :
+    s ≤ -R / 2 - 2 ∧ s < -R / 2 - 1 := by
+  have hS : 2 * S + 4 ≤ R := (le_max_right 64 (2 * S + 4)).trans hR
+  have hs' := (abs_le.mp hs).2
+  constructor <;> linarith
+
+theorem positive_phase_strict_ordinary_domain {R S s : ℝ}
+    (hR : max 64 (2 * S + 4) ≤ R) (hs : |s - R| ≤ S) :
+    R / 2 + 2 ≤ s ∧ R / 2 + 1 < s := by
+  have hS : 2 * S + 4 ≤ R := (le_max_right 64 (2 * S + 4)).trans hR
+  have hs' := (abs_le.mp hs).1
+  constructor <;> linarith
+
 end JainFirst.Unconditional.ContinuationBreakingSlicedInverse.ExactCentralCutoffs
