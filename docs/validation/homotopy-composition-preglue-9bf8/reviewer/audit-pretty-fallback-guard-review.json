@@ -1,0 +1,40 @@
+{
+  "schema": "composition-preglue-expanded-audit-readable-fallback-review-v1",
+  "status": "SOURCE_REVIEW_ONLY_UNEXECUTED",
+  "old_audit_blob": "7dc23643ce3f5e6b421de162aec33d153a2e703e",
+  "new_audit_blob": "10a15b9186c9e6a6badefbe9bbbbc7772e7f5d3d",
+  "new_audit_sha256": "0601a0d8b483def1b506c7a69da524936ae65717fc4c92c9d568906836a46bda",
+  "prior_full_inventory_review": "473c96daff92a2e8e0fb55200159c8eb4f772b5f",
+  "author_delta_receipt": "383055a1bf46d1cd6122e0b84d4414e823fceb33",
+  "independently_reversed_guards": {
+    "sites": 4,
+    "reverseExact": true
+  },
+  "primary_lean_source": {
+    "path": "src/Lean/Util/PPExt.lean",
+    "version": "v4.36.0",
+    "blob": "bf18da9fdfb1156bb3c29a81d50f5afa316a32bf",
+    "lines": "78-90"
+  },
+  "rejected_prefixes": [
+    "failed to pretty print expression",
+    "[Error pretty printing expression:"
+  ],
+  "sites": [
+    "explicit public readable type",
+    "explicit contract readable body",
+    "every actual-origin readable type",
+    "every generated definition readable body"
+  ],
+  "unchanged": [
+    "54 explicit heads and seven implementation origins",
+    "26 theorems, 16 definitions, six structures, six constructors",
+    "all public/contract/actual-origin/summary output fields, including raw Expr strings",
+    "complete actual compiler-origin enumeration including private and generated declarations",
+    "closed expression, safety, totality and recursive Std3 checks",
+    "all printing options and streamed stderr transport"
+  ],
+  "assessment": "Lean's own pretty-printer catches some printer exceptions and returns one of these diagnostic prefixes. Rejecting both prefixes prevents treating that fallback as the complete readable field. Existing raw Expr and recursive axiom checks are unchanged. This is a fail-closed output-completeness repair, not a mathematical theorem change or a diagnosis of any previous shutdown.",
+  "source_only": true,
+  "executed_audit_success": false
+}

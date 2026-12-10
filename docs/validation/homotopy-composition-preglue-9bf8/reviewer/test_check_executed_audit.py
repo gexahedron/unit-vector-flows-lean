@@ -164,6 +164,30 @@ class CompleteAuditEvidenceTests(unittest.TestCase):
         with self.assertRaises(checker.CheckFailure):
             inspect(rows)
 
+    def reject_pretty_fallback_in_every_emitted_field(self, prefix):
+        selectors = (
+            ("PUBLIC", "type", lambda row: True),
+            ("CONTRACT", "body", lambda row: "explicit_contract" not in row),
+            ("AXIOMS", "type", lambda row: not row["required_public"]),
+            ("CONTRACT", "body", lambda row: row.get("explicit_contract") is False),
+        )
+        for tag, field, predicate in selectors:
+            rows = complete_fixture()
+            row = next(row for actual_tag, row in rows
+                       if actual_tag == tag and predicate(row))
+            row[field] = prefix + " synthetic printer exception"
+            with self.subTest(tag=tag, field=field, name=row["name"]):
+                with self.assertRaisesRegex(checker.CheckFailure, "pretty-printer fallback"):
+                    inspect(rows)
+
+    def test_failed_pretty_print_prefix_rejected(self):
+        self.reject_pretty_fallback_in_every_emitted_field(
+            "failed to pretty print expression")
+
+    def test_raw_pretty_print_fallback_prefix_rejected(self):
+        self.reject_pretty_fallback_in_every_emitted_field(
+            "[Error pretty printing expression:")
+
     def test_json_duplicate_keys_and_unknown_fields_rejected(self):
         audit = checker.AuditRows(EXPECTED)
         with self.assertRaises(checker.CheckFailure):

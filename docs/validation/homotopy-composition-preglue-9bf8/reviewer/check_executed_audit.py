@@ -17,7 +17,7 @@ from pathlib import Path
 import re
 import sys
 
-EXPECTATIONS_SHA256 = "8d555aff6d1d1b240da609b32a2bfd48a6fc691ef3b00894e91873a006b80a20"
+EXPECTATIONS_SHA256 = "02a75847e2d0fc795ac0ba9c35a00676df04e33916575ba0484abda269998b79"
 EXPECTATIONS_SCHEMA = "composition-preglue-executed-audit-expectations-v2"
 PREFIX = "HOMOTOPY_COMPOSITION_PREGLUE_"
 TIMESTAMP = re.compile(r"^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:\.\d+)?Z ")
@@ -97,12 +97,15 @@ def text_digest(value, label, pretty=False):
     string(value, label)
     if pretty:
         require("⋯" not in value, label + " contains an omitted-expression marker")
+        require(not value.startswith(("failed to pretty print expression",
+                                      "[Error pretty printing expression:")),
+                label + " contains a pretty-printer fallback diagnostic")
     return hashlib.sha256(value.encode("utf-8")).hexdigest()
 
 
 def validate_expectations(value):
     require(value["schema"] == EXPECTATIONS_SCHEMA, "Wrong expectations schema")
-    require(value["audit"]["blob"] == "7dc23643ce3f5e6b421de162aec33d153a2e703e",
+    require(value["audit"]["blob"] == "10a15b9186c9e6a6badefbe9bbbbc7772e7f5d3d",
             "Wrong reviewed Audit source")
     owners = strings(value["owners"], "expected owners")
     require(len(owners) == 7, "Expected exactly seven owners")

@@ -4,7 +4,7 @@
 
 This packet prepares a read-only check of **one complete execution of the seven-origin, 54-public-head Audit**. It is not executed Lean evidence. The checker always leaves final acceptance pending: a zero checker exit code means only that the supplied log is structurally complete and internally consistent with the pinned inventory.
 
-The immutable expected sources are Generic 0f39ec88, Tracks e4584593, Selected 8b18948e, Main 3d65019b, NativeFiniteness 2ad8e173, SelectedLimits 0f00b9bc, Application d130930c, and Audit 7dc23643. Full Git and SHA256 identities appear in executed-audit-expectations.json. Contribution manifest 927b3a54 contains exactly the seven implementation roots and one Audit root for continuation-homotopies--composition-preglue.
+The immutable expected sources are Generic 0f39ec88, Tracks e4584593, Selected 8b18948e, Main 3d65019b, NativeFiniteness 2ad8e173, SelectedLimits 5a23f67d, Application 96278397, and Audit 10a15b91. Full Git and SHA256 identities appear in executed-audit-expectations.json. Contribution manifest 927b3a54 contains exactly the seven implementation roots and one Audit root for continuation-homotopies--composition-preglue.
 
 The old four-origin source630/standby0ec diagnostic does not satisfy this inventory. The current checker must reject such a log as incomplete for this scope.
 
@@ -12,8 +12,10 @@ The old four-origin source630/standby0ec diagnostic does not satisfy this invent
 
 - executed-audit-expectations.json: exact public heads, owners, kinds, full-definition inventory, source and manifest bindings, inherited standard controller pins, manual mathematical checklist, and explicitly unresolved execution gates.
 - check_executed_audit.py: a Python 3.11+ standard-library-only reader. It reads a plain UTF-8 or gzip log, writes a JSON report to stdout, and does not compile Lean, restore caches, change repository files or call a network endpoint.
-- test_check_executed_audit.py: fourteen synthetic integrity tests. Their fixtures contain invented type/body text and are explicitly not Lean proof evidence.
+- test_check_executed_audit.py: sixteen synthetic integrity tests. Their fixtures contain invented type/body text and are explicitly not Lean proof evidence.
 - This note: the external acceptance gates that the structural checker cannot resolve.
+
+The complete readable type/body fields also reject both exact Lean pretty-printer error prefixes: `failed to pretty print expression` and `[Error pretty printing expression:`. The two added targeted tests each exercise all four readable emission sites. Raw expressions, recursive axiom checks and the complete row inventories remain unchanged.
 
 The checker pins the exact expectation-file SHA256. A changed implementation, Audit or manifest requires an independently reviewed update to the expectations and that pin.
 
@@ -72,6 +74,7 @@ Review the complete emitted statements and contract bodies for the following rel
 
 - The carriers contain the original full outer and intermediate Hamiltonian chords and both complete native zero-index component fibres. No sample, cutoff or translation quotient replaces them.
 - Kleft/Kright, cLeft/cRight, stage, direction and the fixed original Fredholm weight remain the same. Full end paths and boundary tracks are retained.
+- The original action starts with the already selected regular members. Match the accepted original regularity producer at its original Jet model and canonical instances, same retained K/c/weight and branes. The regularity field itself is not a producer and does not authorize selecting a new parameter.
 - OriginalRegularIndexAt selects exactly the chart/state witness from the actual original regularity proof. The identical represented fixed-parameter derivative index agrees with the fixed geometric index at every native strip.
 - The energy bound covers the whole original zero-index fibre before the sequence. Extraction thresholds are derived before any chord pair, sequence or budget.
 - The selected ordered packet retains the complete original extraction data and all count, central, energy-budget and residual fields. Exclusion and convergence use the same packet and its strict subsequence.
