@@ -85,15 +85,10 @@ variable {B₀ B₁ H₀ H₁ N₀ N₁ : Type}
   (Qfirst : CompactContinuationFamily (E := Edge) A B)
   (Qsecond : CompactContinuationFamily (E := Edge) B A)
   (bfirst bsecond : Λ)
-  (j₀ : SmoothEmbedding I₀ Model ∞ N₀ Target)
-  (j₁ : SmoothEmbedding I₁ Model ∞ N₁ Target)
+  (j₀ : SmoothEmbedding I₀ (sphereProductModel (Dart Edge)) ∞ N₀ (Dart Edge → UnitSphere))
+  (j₁ : SmoothEmbedding I₁ (sphereProductModel (Dart Edge)) ∞ N₁ (Dart Edge → UnitSphere))
   (δ : ℝ)
   {input output : HamiltonianChord A (range j₀) (range j₁)}
-
-local notation "NativeStrip(" τ "," c ")" =>
-  ContinuationStrip
-    (selectedCompactRelativeData Qfirst Qsecond bfirst bsecond τ c)
-    (fun _ ↦ range j₀) (fun _ ↦ range j₁) (Subtype.val input) (Subtype.val output)
 
 private local instance compactConstructStateNormedSpace
     (planes : Bool → ℝ → Submodule ℝ Fibre) :
@@ -102,7 +97,9 @@ private local instance compactConstructStateNormedSpace
 
 section Construct
 
-variable (p₀ : Parameter) (u : NativeStrip(p₀.1, p₀.2))
+variable (p₀ : Parameter) (u : (ContinuationStrip
+    (selectedCompactRelativeData Qfirst Qsecond bfirst bsecond p₀.1 p₀.2)
+    (fun _ ↦ range j₀) (fun _ ↦ range j₁) (Subtype.val input) (Subtype.val output)))
 
 /-- Produce the literal compact selection chart from the same original
 readout, retaining the tube, trace planes, background and coefficient domain. -/
@@ -171,11 +168,15 @@ end Construct
 strip belongs to the same represented smooth core. The retained finite
 coefficient domain supplies the genuine vertical left inverse. -/
 theorem retainedCompactReadout_core_of_native
-    (p₀ : Parameter) (u₀ : NativeStrip(p₀.1, p₀.2))
+    (p₀ : Parameter) (u₀ : (ContinuationStrip
+        (selectedCompactRelativeData Qfirst Qsecond bfirst bsecond p₀.1 p₀.2)
+        (fun _ ↦ range j₀) (fun _ ↦ range j₁) (Subtype.val input) (Subtype.val output)))
     (C₀ : FixedSphereProductReadout j₀ j₁ u₀ δ (|p₀.1| + 2))
     (hδ : 0 ≤ δ) {τ : ℝ} {c : Λ}
     {x : StripW1p δ C₀.planes 4} (hx : x ∈ C₀.tube.region)
-    (v : NativeStrip(τ, c)) (hMap : C₀.tube.map x = v.map) :
+    (v : (ContinuationStrip
+        (selectedCompactRelativeData Qfirst Qsecond bfirst bsecond τ c)
+        (fun _ ↦ range j₀) (fun _ ↦ range j₁) (Subtype.val input) (Subtype.val output))) (hMap : C₀.tube.map x = v.map) :
     x ∈ C₀.tube.core := by
   let ξ : Point → Fibre := C₀.tube.fullBoundedValue x
   let y : Point → Ambient := incl ∘ stripMap (C₀.tube.map x)
@@ -219,18 +220,24 @@ depend on the reference neck, so no equality of centre strips is needed. -/
 theorem core_of_native_of_retainedReadout
     {Z : Type} [NormedAddCommGroup Z] [NormedSpace ℝ Z] [ProperSpace Z]
     (C : OriginalCompactChart Qfirst Qsecond bfirst bsecond j₀ j₁ δ input output Z)
-    (p₀ : Parameter) (u₀ : NativeStrip(p₀.1, p₀.2))
+    (p₀ : Parameter) (u₀ : (ContinuationStrip
+        (selectedCompactRelativeData Qfirst Qsecond bfirst bsecond p₀.1 p₀.2)
+        (fun _ ↦ range j₀) (fun _ ↦ range j₁) (Subtype.val input) (Subtype.val output)))
     (C₀ : FixedSphereProductReadout j₀ j₁ u₀ δ (|p₀.1| + 2))
     (hPlanes : C.planes = C₀.planes) (hTube : HEq C.tube C₀.tube)
     (hδ : 0 ≤ δ) {τ : ℝ} {c : Λ}
     {x : StripW1p δ C.planes 4} (hx : x ∈ C.tube.region)
-    (v : NativeStrip(τ, c)) (hMap : C.physicalMap x = v.map) :
+    (v : (ContinuationStrip
+        (selectedCompactRelativeData Qfirst Qsecond bfirst bsecond τ c)
+        (fun _ ↦ range j₀) (fun _ ↦ range j₁) (Subtype.val input) (Subtype.val output))) (hMap : C.physicalMap x = v.map) :
     x ∈ C.tube.core := by
   let TubePack := Σ planes : Bool → ℝ → Submodule ℝ Fibre,
     SpatialStripTube Model (M := Target) δ planes
   let NativeCore (T : TubePack) : Prop :=
     ∀ (τ : ℝ) (c : Λ) (x : StripW1p δ T.1 4),
-      x ∈ T.2.region → ∀ v : NativeStrip(τ, c),
+      x ∈ T.2.region → ∀ v : (ContinuationStrip
+          (selectedCompactRelativeData Qfirst Qsecond bfirst bsecond τ c)
+          (fun _ ↦ range j₀) (fun _ ↦ range j₁) (Subtype.val input) (Subtype.val output)),
         T.2.map x = v.map → x ∈ T.2.core
   have hPack : (⟨C.planes, C.tube⟩ : TubePack) = ⟨C₀.planes, C₀.tube⟩ :=
     Sigma.ext hPlanes hTube
@@ -253,17 +260,23 @@ theorem originalCompact_cover_core_of_retainedReadouts
     [∀ j, ProperSpace (Z j)]
     (charts : ∀ j, OriginalCompactChart Qfirst Qsecond bfirst bsecond
       j₀ j₁ δ input output (Z j))
-    (p₀ : J → Parameter) (u₀ : ∀ j, NativeStrip((p₀ j).1, (p₀ j).2))
+    (p₀ : J → Parameter) (u₀ : ∀ j, (ContinuationStrip
+        (selectedCompactRelativeData Qfirst Qsecond bfirst bsecond ((p₀ j).1) ((p₀ j).2))
+        (fun _ ↦ range j₀) (fun _ ↦ range j₁) (Subtype.val input) (Subtype.val output)))
     (readouts : ∀ j, FixedSphereProductReadout j₀ j₁ (u₀ j) δ (|(p₀ j).1| + 2))
     (hPlanes : ∀ j, (charts j).planes = (readouts j).planes)
     (hTube : ∀ j, HEq (charts j).tube (readouts j).tube)
     (selectedChart : I → J) (hδ : 0 ≤ δ)
-    (hCover : ∀ τ, 0 < τ → ∀ c (v : NativeStrip(τ, c)),
+    (hCover : ∀ τ, 0 < τ → ∀ c (v : (ContinuationStrip
+        (selectedCompactRelativeData Qfirst Qsecond bfirst bsecond τ c)
+        (fun _ ↦ range j₀) (fun _ ↦ range j₁) (Subtype.val input) (Subtype.val output))),
       ∃ (i : I) (x : StripW1p δ (charts (selectedChart i)).planes 4),
         x ∈ (charts (selectedChart i)).tube.region ∧
         (τ, c) ∈ compactNeckNeighborhood (charts (selectedChart i)).centreParameter.1 ∧
         (charts (selectedChart i)).physicalMap x = v.map) :
-    ∀ τ, 0 < τ → ∀ c (v : NativeStrip(τ, c)),
+    ∀ τ, 0 < τ → ∀ c (v : (ContinuationStrip
+        (selectedCompactRelativeData Qfirst Qsecond bfirst bsecond τ c)
+        (fun _ ↦ range j₀) (fun _ ↦ range j₁) (Subtype.val input) (Subtype.val output))),
       ∃ (i : I) (x : StripW1p δ (charts (selectedChart i)).planes 4),
         x ∈ (charts (selectedChart i)).tube.core ∧
         (τ, c) ∈ compactNeckNeighborhood (charts (selectedChart i)).centreParameter.1 ∧

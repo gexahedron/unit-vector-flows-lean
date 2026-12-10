@@ -101,13 +101,6 @@ variable {forward : Bool}
     (movingLowerTrack G edge hRef Up hUp WB a forward chordStart)
     (upperBrane edge hR s).support}
 
-local notation "NativeStrip(" τ "," c ")" =>
-  ContinuationStrip
-    (translatedData (Family.family Kfirst) (Family.family Ksecond) bfirst bsecond τ c)
-    (lowerTrack G edge hRef Up hUp WB a forward τ)
-    (fun _ ↦ BraneData.support (upperBrane edge hR s))
-    (Subtype.val input) (Subtype.val output)
-
 private local instance coreStateNormedSpace
     (planes : Bool → ℝ → Submodule ℝ Fibre) :
     NormedSpace ℝ (StripW1p δ planes 4) :=
@@ -117,13 +110,23 @@ private local instance coreStateNormedSpace
 the retained smooth core. This uses the actual finite readout at the same
 neck; compact support of the coordinate is neither assumed nor concluded. -/
 theorem retainedMovingReadout_core_of_native
-    (p₀ : Parameter) (u₀ : NativeStrip(p₀.1, p₀.2))
+    (p₀ : Parameter) (u₀ : (ContinuationStrip
+      (translatedData (Family.family Kfirst) (Family.family Ksecond)
+        bfirst bsecond (p₀.1) (p₀.2))
+      (lowerTrack G edge hRef Up hUp WB a forward (p₀.1))
+      (fun _ ↦ BraneData.support (upperBrane edge hR s))
+      (Subtype.val input) (Subtype.val output)))
     (C₀ : RetainedMovingReferenceReadout hQ W s p b
       Kfirst Ksecond bfirst bsecond p₀ u₀ δ)
     (hδ : 0 ≤ δ) {τ : ℝ} {c : RelativeParameter}
     (hτ : (τ, c) ∈ movingNeckNeighborhood p₀.1)
     {x : StripW1p δ C₀.planes 4} (hx : x ∈ C₀.tube.region)
-    (v : NativeStrip(τ, c))
+    (v : (ContinuationStrip
+      (translatedData (Family.family Kfirst) (Family.family Ksecond)
+        bfirst bsecond (τ) (c))
+      (lowerTrack G edge hRef Up hUp WB a forward (τ))
+      (fun _ ↦ BraneData.support (upperBrane edge hR s))
+      (Subtype.val input) (Subtype.val output)))
     (hMap : (relativeMovingTube WB forward C₀.tube p₀.1 τ).map x = v.map) :
     x ∈ C₀.tube.core := by
   let S := relativeMovingTube WB forward C₀.tube p₀.1 τ
@@ -163,7 +166,12 @@ parameter must agree; equality of the native centre strips is unnecessary. -/
 theorem core_of_native_of_retainedReadout
     {Z : Type} [NormedAddCommGroup Z] [NormedSpace ℝ Z] [ProperSpace Z]
     (C : OriginalMovingChart hQ W Kfirst Ksecond bfirst bsecond δ input output Z)
-    (p₀ : Parameter) (u₀ : NativeStrip(p₀.1, p₀.2))
+    (p₀ : Parameter) (u₀ : (ContinuationStrip
+      (translatedData (Family.family Kfirst) (Family.family Ksecond)
+        bfirst bsecond (p₀.1) (p₀.2))
+      (lowerTrack G edge hRef Up hUp WB a forward (p₀.1))
+      (fun _ ↦ BraneData.support (upperBrane edge hR s))
+      (Subtype.val input) (Subtype.val output)))
     (C₀ : RetainedMovingReferenceReadout hQ W s p b
       Kfirst Ksecond bfirst bsecond p₀ u₀ δ)
     (hParameter : C.centreParameter = p₀)
@@ -171,7 +179,12 @@ theorem core_of_native_of_retainedReadout
     (hδ : 0 ≤ δ) {τ : ℝ} {c : RelativeParameter}
     (hτ : (τ, c) ∈ movingNeckNeighborhood C.centreParameter.1)
     {x : StripW1p δ C.planes 4} (hx : x ∈ C.tube.region)
-    (v : NativeStrip(τ, c)) (hMap : C.physicalMap τ x = v.map) :
+    (v : (ContinuationStrip
+      (translatedData (Family.family Kfirst) (Family.family Ksecond)
+        bfirst bsecond (τ) (c))
+      (lowerTrack G edge hRef Up hUp WB a forward (τ))
+      (fun _ ↦ BraneData.support (upperBrane edge hR s))
+      (Subtype.val input) (Subtype.val output))) (hMap : C.physicalMap τ x = v.map) :
     x ∈ C.tube.core := by
   subst p₀
   let TubePack := Σ planes : Bool → ℝ → Submodule ℝ Fibre,
@@ -180,7 +193,12 @@ theorem core_of_native_of_retainedReadout
     ∀ (τ : ℝ) (c : RelativeParameter) (x : StripW1p δ T.1 4),
       x ∈ T.2.region →
       (τ, c) ∈ movingNeckNeighborhood C.centreParameter.1 →
-      ∀ v : NativeStrip(τ, c),
+      ∀ v : (ContinuationStrip
+        (translatedData (Family.family Kfirst) (Family.family Ksecond)
+          bfirst bsecond (τ) (c))
+        (lowerTrack G edge hRef Up hUp WB a forward (τ))
+        (fun _ ↦ BraneData.support (upperBrane edge hR s))
+        (Subtype.val input) (Subtype.val output)),
         (relativeMovingTube WB forward T.2 C.centreParameter.1 τ).map x = v.map →
         x ∈ T.2.core
   have hPack : (⟨C.planes, C.tube⟩ : TubePack) = ⟨C₀.planes, C₀.tube⟩ :=
@@ -206,19 +224,34 @@ theorem originalMoving_cover_core_of_retainedReadouts
     [∀ j, ProperSpace (Z j)]
     (charts : ∀ j, OriginalMovingChart hQ W Kfirst Ksecond
       bfirst bsecond δ input output (Z j))
-    (p₀ : J → Parameter) (u₀ : ∀ j, NativeStrip((p₀ j).1, (p₀ j).2))
+    (p₀ : J → Parameter) (u₀ : ∀ j, (ContinuationStrip
+      (translatedData (Family.family Kfirst) (Family.family Ksecond)
+        bfirst bsecond ((p₀ j).1) ((p₀ j).2))
+      (lowerTrack G edge hRef Up hUp WB a forward ((p₀ j).1))
+      (fun _ ↦ BraneData.support (upperBrane edge hR s))
+      (Subtype.val input) (Subtype.val output)))
     (readouts : ∀ j, RetainedMovingReferenceReadout hQ W s p b
       Kfirst Ksecond bfirst bsecond (p₀ j) (u₀ j) δ)
     (hParameter : ∀ j, (charts j).centreParameter = p₀ j)
     (hPlanes : ∀ j, (charts j).planes = (readouts j).planes)
     (hTube : ∀ j, HEq (charts j).tube (readouts j).tube)
     (selectedChart : I → J) (hδ : 0 ≤ δ)
-    (hCover : ∀ τ, 0 < τ → ∀ c (v : NativeStrip(τ, c)),
+    (hCover : ∀ τ, 0 < τ → ∀ c (v : (ContinuationStrip
+      (translatedData (Family.family Kfirst) (Family.family Ksecond)
+        bfirst bsecond (τ) (c))
+      (lowerTrack G edge hRef Up hUp WB a forward (τ))
+      (fun _ ↦ BraneData.support (upperBrane edge hR s))
+      (Subtype.val input) (Subtype.val output))),
       ∃ (i : I) (x : StripW1p δ (charts (selectedChart i)).planes 4),
         x ∈ (charts (selectedChart i)).tube.region ∧
         (τ, c) ∈ movingNeckNeighborhood (charts (selectedChart i)).centreParameter.1 ∧
         (charts (selectedChart i)).physicalMap τ x = v.map) :
-    ∀ τ, 0 < τ → ∀ c (v : NativeStrip(τ, c)),
+    ∀ τ, 0 < τ → ∀ c (v : (ContinuationStrip
+      (translatedData (Family.family Kfirst) (Family.family Ksecond)
+        bfirst bsecond (τ) (c))
+      (lowerTrack G edge hRef Up hUp WB a forward (τ))
+      (fun _ ↦ BraneData.support (upperBrane edge hR s))
+      (Subtype.val input) (Subtype.val output))),
       ∃ (i : I) (x : StripW1p δ (charts (selectedChart i)).planes 4),
         x ∈ (charts (selectedChart i)).tube.core ∧
         (τ, c) ∈ movingNeckNeighborhood (charts (selectedChart i)).centreParameter.1 ∧

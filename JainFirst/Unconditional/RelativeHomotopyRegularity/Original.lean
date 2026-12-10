@@ -106,13 +106,6 @@ variable {forward : Bool}
     (movingLowerTrack G edge hRef upper hUpper Window a forward chordStart)
     (upperBrane edge hR s).support)
 
-local notation "NativeStrip(" τ "," c ")" =>
-  ContinuationStrip
-    (translatedData (Family.family Kfirst) (Family.family Ksecond) bfirst bsecond τ c)
-    (lowerTrack G edge hRef upper hUpper Window a forward τ)
-    (fun _ ↦ BraneData.support (upperBrane edge hR s))
-    (Subtype.val input) (Subtype.val output)
-
 private local instance originalStateNormedSpace
     (planes : Bool → ℝ → Submodule ℝ Fibre) :
     NormedSpace ℝ (StripW1p δ planes 4) :=
@@ -147,7 +140,11 @@ structure OriginalMovingChart (Z : Type)
   centreParameter : Parameter
   planes : Bool → ℝ → Submodule ℝ Fibre
   tube : SpatialStripTube Model (M := Target) δ planes
-  centre : NativeStrip(centreParameter.1, centreParameter.2)
+  centre : (ContinuationStrip
+      (translatedData (Family.family Kfirst) (Family.family Ksecond) bfirst bsecond centreParameter.1 centreParameter.2)
+      (lowerTrack G edge hRef upper hUpper Window a forward centreParameter.1)
+      (fun _ ↦ BraneData.support (upperBrane edge hR s))
+      (Subtype.val input) (Subtype.val output))
   centre_map : tube.map 0 = centre.map
   full_ends : ∀ x t,
     tube.map x (chordStart, t) = output.val t ∧
@@ -248,7 +245,11 @@ completed zero equation; that equation is not a cover hypothesis. -/
 theorem zero_of_native {τ : ℝ} {c : RelativeParameter}
     {x : StripW1p δ C.planes 4} (hx : x ∈ C.tube.core)
     (hq : (τ, c) ∈ movingNeckNeighborhood C.centreParameter.1)
-    (u : NativeStrip(τ, c)) (hMap : C.physicalMap τ x = u.map) :
+    (u : (ContinuationStrip
+        (translatedData (Family.family Kfirst) (Family.family Ksecond) bfirst bsecond τ c)
+        (lowerTrack G edge hRef upper hUpper Window a forward τ)
+        (fun _ ↦ BraneData.support (upperBrane edge hR s))
+        (Subtype.val input) (Subtype.val output))) (hMap : C.physicalMap τ x = u.map) :
     C.sectionMap (x, (τ, c)) = 0 := by
   apply Lp.ext
   filter_upwards [C.physical_residual hx hq, Lp.coeFn_zero Fibre 4 ν,
@@ -262,7 +263,11 @@ No openness or completion-to-native recovery assertion is needed. -/
 def nativeDomain : Set ((StripW1p δ C.planes 4 × ℝ) × RelativeParameter) :=
   {z | z.1.1 ∈ C.tube.core ∧
     (z.1.2, z.2) ∈ movingNeckNeighborhood C.centreParameter.1 ∧
-    ∃ u : NativeStrip(z.1.2, z.2), C.physicalMap z.1.2 z.1.1 = u.map}
+    ∃ u : (ContinuationStrip
+        (translatedData (Family.family Kfirst) (Family.family Ksecond) bfirst bsecond z.1.2 z.2)
+        (lowerTrack G edge hRef upper hUpper Window a forward z.1.2)
+        (fun _ ↦ BraneData.support (upperBrane edge hR s))
+        (Subtype.val input) (Subtype.val output)), C.physicalMap z.1.2 z.1.1 = u.map}
 
 end OriginalMovingChart
 
@@ -277,7 +282,11 @@ variable {J : Type} (Z : J → Type)
 physical chart and smooth-core coordinate witnessing onto-ness of its
 literal state-plus-neck derivative. -/
 def OriginalMovingNativeRegularAt (τ : ℝ) (c : RelativeParameter)
-    (u : NativeStrip(τ, c)) : Prop :=
+    (u : (ContinuationStrip
+        (translatedData (Family.family Kfirst) (Family.family Ksecond) bfirst bsecond τ c)
+        (lowerTrack G edge hRef upper hUpper Window a forward τ)
+        (fun _ ↦ BraneData.support (upperBrane edge hR s))
+        (Subtype.val input) (Subtype.val output))) : Prop :=
   ∃ (j : J) (x : StripW1p δ (charts j).planes 4),
     x ∈ (charts j).tube.core ∧
     (τ, c) ∈ movingNeckNeighborhood (charts j).centreParameter.1 ∧
@@ -289,7 +298,11 @@ def OriginalMovingNativeRegularAt (τ : ℝ) (c : RelativeParameter)
 /-- The separate identity predecessor concerns only the original state
 operator. Its charts need not belong to the positive-neck countable cover. -/
 def OriginalMovingIdentityStateRegular (c : RelativeParameter)
-    (u : NativeStrip(0, c)) : Prop :=
+    (u : (ContinuationStrip
+        (translatedData (Family.family Kfirst) (Family.family Ksecond) bfirst bsecond 0 c)
+        (lowerTrack G edge hRef upper hUpper Window a forward 0)
+        (fun _ ↦ BraneData.support (upperBrane edge hR s))
+        (Subtype.val input) (Subtype.val output))) : Prop :=
   ∃ (j : J) (x : StripW1p δ (charts j).planes 4),
     x ∈ (charts j).tube.core ∧
     (0, c) ∈ movingNeckNeighborhood (charts j).centreParameter.1 ∧
@@ -301,7 +314,11 @@ variable {Z charts}
 
 /-- The identity state predecessor gives actual geometric regularity at
 zero neck without using any relative perturbation direction. -/
-theorem originalMoving_identity_regular {c : RelativeParameter} (u : NativeStrip(0, c))
+theorem originalMoving_identity_regular {c : RelativeParameter} (u : (ContinuationStrip
+    (translatedData (Family.family Kfirst) (Family.family Ksecond) bfirst bsecond 0 c)
+    (lowerTrack G edge hRef upper hUpper Window a forward 0)
+    (fun _ ↦ BraneData.support (upperBrane edge hR s))
+    (Subtype.val input) (Subtype.val output)))
     (hIdentity : OriginalMovingIdentityStateRegular
       hQ W Kfirst Ksecond bfirst bsecond δ input output Z charts c u) :
     OriginalMovingNativeRegularAt
@@ -326,17 +343,29 @@ variable {J I : Type} [Countable I]
   (hFredholm : ∀ i τ c (x : StripW1p δ (charts (selectedChart i)).planes 4),
     x ∈ (charts (selectedChart i)).tube.core →
     (τ, c) ∈ movingNeckNeighborhood (charts (selectedChart i)).centreParameter.1 →
-    0 < τ → ∀ u : NativeStrip(τ, c),
+    0 < τ → ∀ u : (ContinuationStrip
+        (translatedData (Family.family Kfirst) (Family.family Ksecond) bfirst bsecond τ c)
+        (lowerTrack G edge hRef upper hUpper Window a forward τ)
+        (fun _ ↦ BraneData.support (upperBrane edge hR s))
+        (Subtype.val input) (Subtype.val output)),
     (charts (selectedChart i)).physicalMap τ x = u.map →
     (fderiv ℝ (fun q : StripW1p δ (charts (selectedChart i)).planes 4 × ℝ ↦
       (charts (selectedChart i)).sectionMap (q.1, (q.2, c))) (x, τ)).IsFredholm)
   (hTotalOnto : ∀ i τ c (x : StripW1p δ (charts (selectedChart i)).planes 4),
     x ∈ (charts (selectedChart i)).tube.core →
     (τ, c) ∈ movingNeckNeighborhood (charts (selectedChart i)).centreParameter.1 →
-    0 < τ → ∀ u : NativeStrip(τ, c),
+    0 < τ → ∀ u : (ContinuationStrip
+        (translatedData (Family.family Kfirst) (Family.family Ksecond) bfirst bsecond τ c)
+        (lowerTrack G edge hRef upper hUpper Window a forward τ)
+        (fun _ ↦ BraneData.support (upperBrane edge hR s))
+        (Subtype.val input) (Subtype.val output)),
     (charts (selectedChart i)).physicalMap τ x = u.map →
     Surjective (fderiv ℝ (charts (selectedChart i)).sectionMap (x, (τ, c))))
-  (hCover : ∀ τ, 0 < τ → ∀ c (u : NativeStrip(τ, c)),
+  (hCover : ∀ τ, 0 < τ → ∀ c (u : (ContinuationStrip
+      (translatedData (Family.family Kfirst) (Family.family Ksecond) bfirst bsecond τ c)
+      (lowerTrack G edge hRef upper hUpper Window a forward τ)
+      (fun _ ↦ BraneData.support (upperBrane edge hR s))
+      (Subtype.val input) (Subtype.val output))),
     ∃ (i : I) (x : StripW1p δ (charts (selectedChart i)).planes 4),
       x ∈ (charts (selectedChart i)).tube.core ∧
       (τ, c) ∈ movingNeckNeighborhood (charts (selectedChart i)).centreParameter.1 ∧
@@ -347,7 +376,11 @@ include hFredholm hTotalOnto hCover in
 selected graph family, with its exact full chord paths and original weight. -/
 theorem originalMoving_residual_positive_regular :
     ∀ᶠ c in residual RelativeParameter, ∀ τ, 0 < τ →
-      ∀ u : NativeStrip(τ, c), OriginalMovingNativeRegularAt
+      ∀ u : (ContinuationStrip
+          (translatedData (Family.family Kfirst) (Family.family Ksecond) bfirst bsecond τ c)
+          (lowerTrack G edge hRef upper hUpper Window a forward τ)
+          (fun _ ↦ BraneData.support (upperBrane edge hR s))
+          (Subtype.val input) (Subtype.val output)), OriginalMovingNativeRegularAt
         hQ W Kfirst Ksecond bfirst bsecond δ input output Z charts τ c u := by
   let F := fun i : I ↦ reassociateSection (charts (selectedChart i)).sectionMap
   let U := fun i : I ↦ (charts (selectedChart i)).nativeDomain
@@ -384,7 +417,11 @@ theorem originalMoving_residual_positive_regular :
   exact hc i (x, τ) ⟨hx, hp, u, hm⟩ hzero hτ
 
 variable
-  (hIdentity : ∀ c (u : NativeStrip(0, c)), OriginalMovingIdentityStateRegular
+  (hIdentity : ∀ c (u : (ContinuationStrip
+      (translatedData (Family.family Kfirst) (Family.family Ksecond) bfirst bsecond 0 c)
+      (lowerTrack G edge hRef upper hUpper Window a forward 0)
+      (fun _ ↦ BraneData.support (upperBrane edge hR s))
+      (Subtype.val input) (Subtype.val output))), OriginalMovingIdentityStateRegular
     hQ W Kfirst Ksecond bfirst bsecond δ input output Z charts c u)
 
 include hFredholm hTotalOnto hCover hIdentity in
@@ -392,7 +429,11 @@ include hFredholm hTotalOnto hCover hIdentity in
 finite neck. The original chosen comparisons and all tracks remain fixed. -/
 theorem originalMoving_residual_regular :
     ∀ᶠ c in residual RelativeParameter, ∀ τ, 0 ≤ τ →
-      ∀ u : NativeStrip(τ, c), OriginalMovingNativeRegularAt
+      ∀ u : (ContinuationStrip
+          (translatedData (Family.family Kfirst) (Family.family Ksecond) bfirst bsecond τ c)
+          (lowerTrack G edge hRef upper hUpper Window a forward τ)
+          (fun _ ↦ BraneData.support (upperBrane edge hR s))
+          (Subtype.val input) (Subtype.val output)), OriginalMovingNativeRegularAt
         hQ W Kfirst Ksecond bfirst bsecond δ input output Z charts τ c u := by
   filter_upwards [originalMoving_residual_positive_regular
     hQ W Kfirst Ksecond bfirst bsecond δ input output Z charts selectedChart
@@ -411,7 +452,11 @@ nonnegative neck for these original full endpoints. -/
 theorem originalMoving_exists_regularParameter_mem_ball
     (c₀ : RelativeParameter) {r : ℝ} (hr : 0 < r) :
     ∃ c ∈ Metric.ball c₀ r, ∀ τ, 0 ≤ τ →
-      ∀ u : NativeStrip(τ, c), OriginalMovingNativeRegularAt
+      ∀ u : (ContinuationStrip
+          (translatedData (Family.family Kfirst) (Family.family Ksecond) bfirst bsecond τ c)
+          (lowerTrack G edge hRef upper hUpper Window a forward τ)
+          (fun _ ↦ BraneData.support (upperBrane edge hR s))
+          (Subtype.val input) (Subtype.val output)), OriginalMovingNativeRegularAt
         hQ W Kfirst Ksecond bfirst bsecond δ input output Z charts τ c u := by
   have hResidual := originalMoving_residual_regular
     hQ W Kfirst Ksecond bfirst bsecond δ input output Z charts selectedChart

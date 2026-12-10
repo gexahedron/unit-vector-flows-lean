@@ -91,32 +91,36 @@ variable {Edge : Type} [Fintype Edge]
     j₀ j₁ δ input output (Z j))
   (selectedChart : I → J)
 
-local notation "NativeStrip(" τ "," c ")" =>
-  ContinuationStrip (selectedCompactRelativeData Qfirst Qsecond bfirst bsecond τ c)
-    (fun _ ↦ range j₀) (fun _ ↦ range j₁) (Subtype.val input) (Subtype.val output)
-
 /-- The precise geometric predecessors for one original compact problem.
 The selected positive-neck regularity conclusion is not a field. -/
 structure OriginalCompactSelectionInputs where
   fredholm : ∀ i τ c (x : StripW1p δ (charts (selectedChart i)).planes 4),
     x ∈ (charts (selectedChart i)).tube.core →
     (τ, c) ∈ compactNeckNeighborhood (charts (selectedChart i)).centreParameter.1 →
-    0 < τ → ∀ u : NativeStrip(τ, c),
+    0 < τ → ∀ u : (ContinuationStrip (selectedCompactRelativeData Qfirst Qsecond bfirst bsecond (τ) (c))
+        (fun _ ↦ range j₀) (fun _ ↦ range j₁)
+        (Subtype.val input) (Subtype.val output)),
     (charts (selectedChart i)).physicalMap x = u.map →
     (fderiv ℝ (fun q : StripW1p δ (charts (selectedChart i)).planes 4 × ℝ ↦
       (charts (selectedChart i)).sectionMap (q.1, (q.2, c))) (x, τ)).IsFredholm
   totalOnto : ∀ i τ c (x : StripW1p δ (charts (selectedChart i)).planes 4),
     x ∈ (charts (selectedChart i)).tube.core →
     (τ, c) ∈ compactNeckNeighborhood (charts (selectedChart i)).centreParameter.1 →
-    0 < τ → ∀ u : NativeStrip(τ, c),
+    0 < τ → ∀ u : (ContinuationStrip (selectedCompactRelativeData Qfirst Qsecond bfirst bsecond (τ) (c))
+        (fun _ ↦ range j₀) (fun _ ↦ range j₁)
+        (Subtype.val input) (Subtype.val output)),
     (charts (selectedChart i)).physicalMap x = u.map →
     Surjective (fderiv ℝ (charts (selectedChart i)).sectionMap (x, (τ, c)))
-  cover : ∀ τ, 0 < τ → ∀ c (u : NativeStrip(τ, c)),
+  cover : ∀ τ, 0 < τ → ∀ c (u : (ContinuationStrip (selectedCompactRelativeData Qfirst Qsecond bfirst bsecond (τ) (c))
+        (fun _ ↦ range j₀) (fun _ ↦ range j₁)
+        (Subtype.val input) (Subtype.val output))),
     ∃ (i : I) (x : StripW1p δ (charts (selectedChart i)).planes 4),
       x ∈ (charts (selectedChart i)).tube.core ∧
       (τ, c) ∈ compactNeckNeighborhood (charts (selectedChart i)).centreParameter.1 ∧
       (charts (selectedChart i)).physicalMap x = u.map
-  identity : ∀ c (u : NativeStrip(0, c)), OriginalCompactIdentityStateRegular
+  identity : ∀ c (u : (ContinuationStrip (selectedCompactRelativeData Qfirst Qsecond bfirst bsecond (0) (c))
+        (fun _ ↦ range j₀) (fun _ ↦ range j₁)
+        (Subtype.val input) (Subtype.val output))), OriginalCompactIdentityStateRegular
     Qfirst Qsecond bfirst bsecond j₀ j₁ δ input output Z charts c u
 
 variable [Countable I]
@@ -126,7 +130,9 @@ one-component relative family, including the separate identity face. -/
 theorem OriginalCompactSelectionInputs.residual_regular
     (H : OriginalCompactSelectionInputs Qfirst Qsecond bfirst bsecond
       j₀ j₁ δ input output Z charts selectedChart) :
-    ∀ᶠ c in residual Λ, ∀ τ, 0 ≤ τ → ∀ u : NativeStrip(τ, c),
+    ∀ᶠ c in residual Λ, ∀ τ, 0 ≤ τ → ∀ u : (ContinuationStrip (selectedCompactRelativeData Qfirst Qsecond bfirst bsecond (τ) (c))
+        (fun _ ↦ range j₀) (fun _ ↦ range j₁)
+        (Subtype.val input) (Subtype.val output)),
       OriginalCompactNativeRegularAt Qfirst Qsecond bfirst bsecond
         j₀ j₁ δ input output Z charts τ c u :=
   originalCompact_residual_regular Qfirst Qsecond bfirst bsecond
@@ -172,15 +178,13 @@ variable {CIdx : Type} [Countable CIdx]
   (cinputs : ∀ β, OriginalCompactSelectionInputs (Qcf β) (Qcr β) (bcf β) (bcr β)
     (cj₀ β) (cj₁ β) (δc β) (cinput β) (coutput β) (CZ β) (ccharts β) (cselected β))
 
-local notation "CompactStrip(" β "," τ "," c ")" =>
-  ContinuationStrip (selectedCompactRelativeData (Qcf β) (Qcr β) (bcf β) (bcr β) τ c)
-    (fun _ ↦ range (cj₀ β)) (fun _ ↦ range (cj₁ β))
-    (Subtype.val (cinput β)) (Subtype.val (coutput β))
-
 /-- All supplied original compact problems use the same Hilbert
 parameter. Sphere products, boundaries and complete endpoints stay fixed. -/
 def AllOriginalCompactProblemsRegular (c : Λ) : Prop :=
-  ∀ β τ, 0 ≤ τ → ∀ u : CompactStrip(β, τ, c),
+  ∀ β τ, 0 ≤ τ → ∀ u : (ContinuationStrip
+        (selectedCompactRelativeData (Qcf (β)) (Qcr (β)) (bcf (β)) (bcr (β)) (τ) (c))
+        (fun _ ↦ range (cj₀ (β))) (fun _ ↦ range (cj₁ (β)))
+        (Subtype.val (cinput (β))) (Subtype.val (coutput (β)))),
     OriginalCompactNativeRegularAt (Qcf β) (Qcr β) (bcf β) (bcr β)
       (cj₀ β) (cj₁ β) (δc β) (cinput β) (coutput β) (CZ β) (ccharts β) τ c u
 
@@ -193,7 +197,10 @@ before making any parameter choice. -/
 theorem originalCompact_residual_all_problems :
     ∀ᶠ c in residual Λ, CompactGood c := by
   have hEach (β : CIdx) : ∀ᶠ c in residual Λ, ∀ τ, 0 ≤ τ →
-      ∀ u : CompactStrip(β, τ, c),
+      ∀ u : (ContinuationStrip
+        (selectedCompactRelativeData (Qcf (β)) (Qcr (β)) (bcf (β)) (bcr (β)) (τ) (c))
+        (fun _ ↦ range (cj₀ (β))) (fun _ ↦ range (cj₁ (β)))
+        (Subtype.val (cinput (β))) (Subtype.val (coutput (β)))),
         OriginalCompactNativeRegularAt (Qcf β) (Qcr β) (bcf β) (bcr β)
           (cj₀ β) (cj₁ β) (δc β) (cinput β) (coutput β) (CZ β) (ccharts β) τ c u :=
     OriginalCompactSelectionInputs.residual_regular (Qcf β) (Qcr β) (bcf β) (bcr β)

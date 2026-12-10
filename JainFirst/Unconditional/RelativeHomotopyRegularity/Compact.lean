@@ -84,15 +84,10 @@ variable {B₀ B₁ H₀ H₁ N₀ N₁ : Type}
   (Qfirst : CompactContinuationFamily (E := Edge) A B)
   (Qsecond : CompactContinuationFamily (E := Edge) B A)
   (bfirst bsecond : Λ)
-  (j₀ : SmoothEmbedding I₀ Model ∞ N₀ Target)
-  (j₁ : SmoothEmbedding I₁ Model ∞ N₁ Target)
+  (j₀ : SmoothEmbedding I₀ (sphereProductModel (Dart Edge)) ∞ N₀ (Dart Edge → UnitSphere))
+  (j₁ : SmoothEmbedding I₁ (sphereProductModel (Dart Edge)) ∞ N₁ (Dart Edge → UnitSphere))
   (δ : ℝ)
   (input output : HamiltonianChord A (range j₀) (range j₁))
-
-local notation "NativeStrip(" τ "," c ")" =>
-  ContinuationStrip
-    (selectedCompactRelativeData Qfirst Qsecond bfirst bsecond τ c)
-    (fun _ ↦ range j₀) (fun _ ↦ range j₁) (Subtype.val input) (Subtype.val output)
 
 private local instance compactStateNormedSpace
     (planes : Bool → ℝ → Submodule ℝ Fibre) :
@@ -127,7 +122,9 @@ structure OriginalCompactChart (Z : Type)
   centreParameter : Parameter
   planes : Bool → ℝ → Submodule ℝ Fibre
   tube : SpatialStripTube Model (M := Target) δ planes
-  centre : NativeStrip(centreParameter.1, centreParameter.2)
+  centre : (ContinuationStrip
+      (selectedCompactRelativeData Qfirst Qsecond bfirst bsecond centreParameter.1 centreParameter.2)
+      (fun _ ↦ range j₀) (fun _ ↦ range j₁) (Subtype.val input) (Subtype.val output))
   centre_map : tube.map 0 = centre.map
   full_ends : ∀ x t,
     tube.map x (chordStart, t) = output.val t ∧
@@ -217,7 +214,9 @@ completed zero equation; that equation is not a cover hypothesis. -/
 theorem zero_of_native {τ : ℝ} {c : Λ}
     {x : StripW1p δ C.planes 4} (hx : x ∈ C.tube.core)
     (hq : (τ, c) ∈ compactNeckNeighborhood C.centreParameter.1)
-    (u : NativeStrip(τ, c)) (hMap : C.physicalMap x = u.map) :
+    (u : (ContinuationStrip
+        (selectedCompactRelativeData Qfirst Qsecond bfirst bsecond τ c)
+        (fun _ ↦ range j₀) (fun _ ↦ range j₁) (Subtype.val input) (Subtype.val output))) (hMap : C.physicalMap x = u.map) :
     C.sectionMap (x, (τ, c)) = 0 := by
   apply Lp.ext
   filter_upwards [C.physical_residual hx hq, Lp.coeFn_zero Fibre 4 ν,
@@ -231,7 +230,9 @@ No openness or completion-to-native recovery assertion is needed. -/
 def nativeDomain : Set ((StripW1p δ C.planes 4 × ℝ) × Λ) :=
   {z | z.1.1 ∈ C.tube.core ∧
     (z.1.2, z.2) ∈ compactNeckNeighborhood C.centreParameter.1 ∧
-    ∃ u : NativeStrip(z.1.2, z.2), C.physicalMap z.1.1 = u.map}
+    ∃ u : (ContinuationStrip
+        (selectedCompactRelativeData Qfirst Qsecond bfirst bsecond z.1.2 z.2)
+        (fun _ ↦ range j₀) (fun _ ↦ range j₁) (Subtype.val input) (Subtype.val output)), C.physicalMap z.1.1 = u.map}
 
 end OriginalCompactChart
 
@@ -246,7 +247,9 @@ variable {J : Type} (Z : J → Type)
 physical chart and smooth-core coordinate witnessing onto-ness of its
 literal state-plus-neck derivative. -/
 def OriginalCompactNativeRegularAt (τ : ℝ) (c : Λ)
-    (u : NativeStrip(τ, c)) : Prop :=
+    (u : (ContinuationStrip
+        (selectedCompactRelativeData Qfirst Qsecond bfirst bsecond τ c)
+        (fun _ ↦ range j₀) (fun _ ↦ range j₁) (Subtype.val input) (Subtype.val output))) : Prop :=
   ∃ (j : J) (x : StripW1p δ (charts j).planes 4),
     x ∈ (charts j).tube.core ∧
     (τ, c) ∈ compactNeckNeighborhood (charts j).centreParameter.1 ∧
@@ -258,7 +261,9 @@ def OriginalCompactNativeRegularAt (τ : ℝ) (c : Λ)
 /-- The separate identity predecessor concerns only the original state
 operator. Its charts need not belong to the positive-neck countable cover. -/
 def OriginalCompactIdentityStateRegular (c : Λ)
-    (u : NativeStrip(0, c)) : Prop :=
+    (u : (ContinuationStrip
+        (selectedCompactRelativeData Qfirst Qsecond bfirst bsecond 0 c)
+        (fun _ ↦ range j₀) (fun _ ↦ range j₁) (Subtype.val input) (Subtype.val output))) : Prop :=
   ∃ (j : J) (x : StripW1p δ (charts j).planes 4),
     x ∈ (charts j).tube.core ∧
     (0, c) ∈ compactNeckNeighborhood (charts j).centreParameter.1 ∧
@@ -270,7 +275,9 @@ variable {Z charts}
 
 /-- The identity state predecessor gives actual geometric regularity at
 zero neck without using any relative perturbation direction. -/
-theorem originalCompact_identity_regular {c : Λ} (u : NativeStrip(0, c))
+theorem originalCompact_identity_regular {c : Λ} (u : (ContinuationStrip
+    (selectedCompactRelativeData Qfirst Qsecond bfirst bsecond 0 c)
+    (fun _ ↦ range j₀) (fun _ ↦ range j₁) (Subtype.val input) (Subtype.val output)))
     (hIdentity : OriginalCompactIdentityStateRegular
       Qfirst Qsecond bfirst bsecond j₀ j₁ δ input output Z charts c u) :
     OriginalCompactNativeRegularAt
@@ -295,17 +302,23 @@ variable {J I : Type} [Countable I]
   (hFredholm : ∀ i τ c (x : StripW1p δ (charts (selectedChart i)).planes 4),
     x ∈ (charts (selectedChart i)).tube.core →
     (τ, c) ∈ compactNeckNeighborhood (charts (selectedChart i)).centreParameter.1 →
-    0 < τ → ∀ u : NativeStrip(τ, c),
+    0 < τ → ∀ u : (ContinuationStrip
+        (selectedCompactRelativeData Qfirst Qsecond bfirst bsecond τ c)
+        (fun _ ↦ range j₀) (fun _ ↦ range j₁) (Subtype.val input) (Subtype.val output)),
     (charts (selectedChart i)).physicalMap x = u.map →
     (fderiv ℝ (fun q : StripW1p δ (charts (selectedChart i)).planes 4 × ℝ ↦
       (charts (selectedChart i)).sectionMap (q.1, (q.2, c))) (x, τ)).IsFredholm)
   (hTotalOnto : ∀ i τ c (x : StripW1p δ (charts (selectedChart i)).planes 4),
     x ∈ (charts (selectedChart i)).tube.core →
     (τ, c) ∈ compactNeckNeighborhood (charts (selectedChart i)).centreParameter.1 →
-    0 < τ → ∀ u : NativeStrip(τ, c),
+    0 < τ → ∀ u : (ContinuationStrip
+        (selectedCompactRelativeData Qfirst Qsecond bfirst bsecond τ c)
+        (fun _ ↦ range j₀) (fun _ ↦ range j₁) (Subtype.val input) (Subtype.val output)),
     (charts (selectedChart i)).physicalMap x = u.map →
     Surjective (fderiv ℝ (charts (selectedChart i)).sectionMap (x, (τ, c))))
-  (hCover : ∀ τ, 0 < τ → ∀ c (u : NativeStrip(τ, c)),
+  (hCover : ∀ τ, 0 < τ → ∀ c (u : (ContinuationStrip
+      (selectedCompactRelativeData Qfirst Qsecond bfirst bsecond τ c)
+      (fun _ ↦ range j₀) (fun _ ↦ range j₁) (Subtype.val input) (Subtype.val output))),
     ∃ (i : I) (x : StripW1p δ (charts (selectedChart i)).planes 4),
       x ∈ (charts (selectedChart i)).tube.core ∧
       (τ, c) ∈ compactNeckNeighborhood (charts (selectedChart i)).centreParameter.1 ∧
@@ -316,7 +329,9 @@ include hFredholm hTotalOnto hCover in
 selected compact family, with its exact full chord paths and original weight. -/
 theorem originalCompact_residual_positive_regular :
     ∀ᶠ c in residual Λ, ∀ τ, 0 < τ →
-      ∀ u : NativeStrip(τ, c), OriginalCompactNativeRegularAt
+      ∀ u : (ContinuationStrip
+          (selectedCompactRelativeData Qfirst Qsecond bfirst bsecond τ c)
+          (fun _ ↦ range j₀) (fun _ ↦ range j₁) (Subtype.val input) (Subtype.val output)), OriginalCompactNativeRegularAt
         Qfirst Qsecond bfirst bsecond j₀ j₁ δ input output Z charts τ c u := by
   let F := fun i : I ↦ reassociateSection (charts (selectedChart i)).sectionMap
   let U := fun i : I ↦ (charts (selectedChart i)).nativeDomain
@@ -353,7 +368,9 @@ theorem originalCompact_residual_positive_regular :
   exact hc i (x, τ) ⟨hx, hp, u, hm⟩ hzero hτ
 
 variable
-  (hIdentity : ∀ c (u : NativeStrip(0, c)), OriginalCompactIdentityStateRegular
+  (hIdentity : ∀ c (u : (ContinuationStrip
+      (selectedCompactRelativeData Qfirst Qsecond bfirst bsecond 0 c)
+      (fun _ ↦ range j₀) (fun _ ↦ range j₁) (Subtype.val input) (Subtype.val output))), OriginalCompactIdentityStateRegular
     Qfirst Qsecond bfirst bsecond j₀ j₁ δ input output Z charts c u)
 
 include hFredholm hTotalOnto hCover hIdentity in
@@ -361,7 +378,9 @@ include hFredholm hTotalOnto hCover hIdentity in
 finite neck. The original chosen comparisons and all tracks remain fixed. -/
 theorem originalCompact_residual_regular :
     ∀ᶠ c in residual Λ, ∀ τ, 0 ≤ τ →
-      ∀ u : NativeStrip(τ, c), OriginalCompactNativeRegularAt
+      ∀ u : (ContinuationStrip
+          (selectedCompactRelativeData Qfirst Qsecond bfirst bsecond τ c)
+          (fun _ ↦ range j₀) (fun _ ↦ range j₁) (Subtype.val input) (Subtype.val output)), OriginalCompactNativeRegularAt
         Qfirst Qsecond bfirst bsecond j₀ j₁ δ input output Z charts τ c u := by
   filter_upwards [originalCompact_residual_positive_regular
     Qfirst Qsecond bfirst bsecond j₀ j₁ δ input output Z charts selectedChart
@@ -380,7 +399,9 @@ nonnegative neck for these original full endpoints. -/
 theorem originalCompact_exists_regularParameter_mem_ball
     (c₀ : Λ) {r : ℝ} (hr : 0 < r) :
     ∃ c ∈ Metric.ball c₀ r, ∀ τ, 0 ≤ τ →
-      ∀ u : NativeStrip(τ, c), OriginalCompactNativeRegularAt
+      ∀ u : (ContinuationStrip
+          (selectedCompactRelativeData Qfirst Qsecond bfirst bsecond τ c)
+          (fun _ ↦ range j₀) (fun _ ↦ range j₁) (Subtype.val input) (Subtype.val output)), OriginalCompactNativeRegularAt
         Qfirst Qsecond bfirst bsecond j₀ j₁ δ input output Z charts τ c u := by
   have hResidual := originalCompact_residual_regular
     Qfirst Qsecond bfirst bsecond j₀ j₁ δ input output Z charts selectedChart

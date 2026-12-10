@@ -93,17 +93,6 @@ structure OriginalMovingProblem where
 
 local notation "Problem" => OriginalMovingProblem hQ W (p := p)
 
-local notation "NativeStrip(" problem "," τ "," c ")" =>
-  ContinuationStrip
-    (translatedData
-      (Family.family (OriginalMovingProblem.first problem))
-      (Family.family (OriginalMovingProblem.second problem))
-      (OriginalMovingProblem.firstParameter problem) (OriginalMovingProblem.secondParameter problem) τ c)
-    (lowerTrack G edge hRef upper hUpper Window a (OriginalMovingProblem.forward problem) τ)
-    (fun _ ↦ BraneData.support (upperBrane edge hR (OriginalMovingProblem.stage problem)))
-    (Subtype.val (OriginalMovingProblem.input problem))
-    (Subtype.val (OriginalMovingProblem.output problem))
-
 section InputPacket
 
 variable (problem : Problem) (δ : ℝ)
@@ -120,22 +109,54 @@ structure OriginalMovingSelectionInputs where
   fredholm : ∀ i τ c (x : StripW1p δ (charts (selectedChart i)).planes 4),
     x ∈ (charts (selectedChart i)).tube.core →
     (τ, c) ∈ movingNeckNeighborhood (charts (selectedChart i)).centreParameter.1 →
-    0 < τ → ∀ u : NativeStrip(problem, τ, c),
+    0 < τ → ∀ u : (ContinuationStrip
+        (translatedData
+          (Family.family (OriginalMovingProblem.first problem))
+          (Family.family (OriginalMovingProblem.second problem))
+          (OriginalMovingProblem.firstParameter problem) (OriginalMovingProblem.secondParameter problem) τ c)
+        (lowerTrack G edge hRef upper hUpper Window a (OriginalMovingProblem.forward problem) τ)
+        (fun _ ↦ BraneData.support (upperBrane edge hR (OriginalMovingProblem.stage problem)))
+        (Subtype.val (OriginalMovingProblem.input problem))
+        (Subtype.val (OriginalMovingProblem.output problem))),
     (charts (selectedChart i)).physicalMap τ x = u.map →
     (fderiv ℝ (fun q : StripW1p δ (charts (selectedChart i)).planes 4 × ℝ ↦
       (charts (selectedChart i)).sectionMap (q.1, (q.2, c))) (x, τ)).IsFredholm
   totalOnto : ∀ i τ c (x : StripW1p δ (charts (selectedChart i)).planes 4),
     x ∈ (charts (selectedChart i)).tube.core →
     (τ, c) ∈ movingNeckNeighborhood (charts (selectedChart i)).centreParameter.1 →
-    0 < τ → ∀ u : NativeStrip(problem, τ, c),
+    0 < τ → ∀ u : (ContinuationStrip
+        (translatedData
+          (Family.family (OriginalMovingProblem.first problem))
+          (Family.family (OriginalMovingProblem.second problem))
+          (OriginalMovingProblem.firstParameter problem) (OriginalMovingProblem.secondParameter problem) τ c)
+        (lowerTrack G edge hRef upper hUpper Window a (OriginalMovingProblem.forward problem) τ)
+        (fun _ ↦ BraneData.support (upperBrane edge hR (OriginalMovingProblem.stage problem)))
+        (Subtype.val (OriginalMovingProblem.input problem))
+        (Subtype.val (OriginalMovingProblem.output problem))),
     (charts (selectedChart i)).physicalMap τ x = u.map →
     Surjective (fderiv ℝ (charts (selectedChart i)).sectionMap (x, (τ, c)))
-  cover : ∀ τ, 0 < τ → ∀ c (u : NativeStrip(problem, τ, c)),
+  cover : ∀ τ, 0 < τ → ∀ c (u : (ContinuationStrip
+      (translatedData
+        (Family.family (OriginalMovingProblem.first problem))
+        (Family.family (OriginalMovingProblem.second problem))
+        (OriginalMovingProblem.firstParameter problem) (OriginalMovingProblem.secondParameter problem) τ c)
+      (lowerTrack G edge hRef upper hUpper Window a (OriginalMovingProblem.forward problem) τ)
+      (fun _ ↦ BraneData.support (upperBrane edge hR (OriginalMovingProblem.stage problem)))
+      (Subtype.val (OriginalMovingProblem.input problem))
+      (Subtype.val (OriginalMovingProblem.output problem)))),
     ∃ (i : I) (x : StripW1p δ (charts (selectedChart i)).planes 4),
       x ∈ (charts (selectedChart i)).tube.core ∧
       (τ, c) ∈ movingNeckNeighborhood (charts (selectedChart i)).centreParameter.1 ∧
       (charts (selectedChart i)).physicalMap τ x = u.map
-  identity : ∀ c (u : NativeStrip(problem, 0, c)), OriginalMovingIdentityStateRegular
+  identity : ∀ c (u : (ContinuationStrip
+      (translatedData
+        (Family.family (OriginalMovingProblem.first problem))
+        (Family.family (OriginalMovingProblem.second problem))
+        (OriginalMovingProblem.firstParameter problem) (OriginalMovingProblem.secondParameter problem) 0 c)
+      (lowerTrack G edge hRef upper hUpper Window a (OriginalMovingProblem.forward problem) 0)
+      (fun _ ↦ BraneData.support (upperBrane edge hR (OriginalMovingProblem.stage problem)))
+      (Subtype.val (OriginalMovingProblem.input problem))
+      (Subtype.val (OriginalMovingProblem.output problem)))), OriginalMovingIdentityStateRegular
     hQ W problem.first problem.second problem.firstParameter problem.secondParameter
     δ problem.input problem.output Z charts c u
 
@@ -146,7 +167,15 @@ regularity statement; residuality is a conclusion, not an input. -/
 theorem OriginalMovingSelectionInputs.residual_regular
     (H : OriginalMovingSelectionInputs hQ W problem δ Z charts selectedChart) :
     ∀ᶠ c in residual RelativeParameter, ∀ τ, 0 ≤ τ →
-      ∀ u : NativeStrip(problem, τ, c), OriginalMovingNativeRegularAt
+      ∀ u : (ContinuationStrip
+          (translatedData
+            (Family.family (OriginalMovingProblem.first problem))
+            (Family.family (OriginalMovingProblem.second problem))
+            (OriginalMovingProblem.firstParameter problem) (OriginalMovingProblem.secondParameter problem) τ c)
+          (lowerTrack G edge hRef upper hUpper Window a (OriginalMovingProblem.forward problem) τ)
+          (fun _ ↦ BraneData.support (upperBrane edge hR (OriginalMovingProblem.stage problem)))
+          (Subtype.val (OriginalMovingProblem.input problem))
+          (Subtype.val (OriginalMovingProblem.output problem))), OriginalMovingNativeRegularAt
         hQ W problem.first problem.second problem.firstParameter problem.secondParameter
         δ problem.input problem.output Z charts τ c u :=
   originalMoving_residual_regular hQ W problem.first problem.second
@@ -175,7 +204,15 @@ variable {B : Type} [Countable B]
 may enumerate all stages, both directions and every full ordered chord
 pair before selection; the same relative parameter appears everywhere. -/
 def AllOriginalMovingProblemsRegular (c : RelativeParameter) : Prop :=
-  ∀ β τ, 0 ≤ τ → ∀ u : NativeStrip(problems β, τ, c), OriginalMovingNativeRegularAt
+  ∀ β τ, 0 ≤ τ → ∀ u : (ContinuationStrip
+      (translatedData
+        (Family.family (OriginalMovingProblem.first (problems β)))
+        (Family.family (OriginalMovingProblem.second (problems β)))
+        (OriginalMovingProblem.firstParameter (problems β)) (OriginalMovingProblem.secondParameter (problems β)) τ c)
+      (lowerTrack G edge hRef upper hUpper Window a (OriginalMovingProblem.forward (problems β)) τ)
+      (fun _ ↦ BraneData.support (upperBrane edge hR (OriginalMovingProblem.stage (problems β))))
+      (Subtype.val (OriginalMovingProblem.input (problems β)))
+      (Subtype.val (OriginalMovingProblem.output (problems β)))), OriginalMovingNativeRegularAt
     hQ W (problems β).first (problems β).second
     (problems β).firstParameter (problems β).secondParameter
     δ (problems β).input (problems β).output (Z β) (charts β) τ c u
@@ -187,7 +224,15 @@ theorem originalMoving_residual_all_problems :
     ∀ᶠ c in residual RelativeParameter,
       AllOriginalMovingProblemsRegular hQ W problems δ Z charts c := by
   have hEach (β : B) : ∀ᶠ c in residual RelativeParameter, ∀ τ, 0 ≤ τ →
-      ∀ u : NativeStrip(problems β, τ, c), OriginalMovingNativeRegularAt
+      ∀ u : (ContinuationStrip
+          (translatedData
+            (Family.family (OriginalMovingProblem.first (problems β)))
+            (Family.family (OriginalMovingProblem.second (problems β)))
+            (OriginalMovingProblem.firstParameter (problems β)) (OriginalMovingProblem.secondParameter (problems β)) τ c)
+          (lowerTrack G edge hRef upper hUpper Window a (OriginalMovingProblem.forward (problems β)) τ)
+          (fun _ ↦ BraneData.support (upperBrane edge hR (OriginalMovingProblem.stage (problems β))))
+          (Subtype.val (OriginalMovingProblem.input (problems β)))
+          (Subtype.val (OriginalMovingProblem.output (problems β)))), OriginalMovingNativeRegularAt
         hQ W (problems β).first (problems β).second
         (problems β).firstParameter (problems β).secondParameter
         δ (problems β).input (problems β).output (Z β) (charts β) τ c u :=
