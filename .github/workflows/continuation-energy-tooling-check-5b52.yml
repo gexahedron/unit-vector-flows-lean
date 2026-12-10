@@ -9,6 +9,7 @@ on:
       - '.github/workflows/continuation-energy-tooling-check-5b52.yml'
       - 'tools/lean/continuation_energy_convergence_receive_5b52.py'
       - 'tools/lean/continuation_energy_convergence_publish_5b52.py'
+      - 'tools/lean/continuation_energy_convergence_publication_export_5b52.py'
       - 'tools/lean/test_continuation_energy_guards_5b52.py'
       - 'blueprint/milestones.json'
       - 'blueprint/frozen.json'
@@ -42,6 +43,7 @@ jobs:
             /.github/workflows/continuation-energy-tooling-check-5b52.yml
             /tools/lean/continuation_energy_convergence_receive_5b52.py
             /tools/lean/continuation_energy_convergence_publish_5b52.py
+            /tools/lean/continuation_energy_convergence_publication_export_5b52.py
             /tools/lean/test_continuation_energy_guards_5b52.py
             /blueprint/milestones.json
             /blueprint/frozen.json
@@ -51,16 +53,19 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Check syntax without executing either helper
+      - name: Check syntax without executing any helper
         run: |
           env -u GH_TOKEN -u GITHUB_TOKEN python3 -m py_compile \
             tools/lean/continuation_energy_convergence_receive_5b52.py \
             tools/lean/continuation_energy_convergence_publish_5b52.py \
+            tools/lean/continuation_energy_convergence_publication_export_5b52.py \
             tools/lean/test_continuation_energy_guards_5b52.py
-      - name: Check exact source identities and fail-closed receiver guards
+      - name: Check exact source identities and fail-closed receiver and exporter guards
         run: env -u GH_TOKEN -u GITHUB_TOKEN python3 -m unittest discover -s tools/lean -p 'test_continuation_energy_guards_5b52.py' -v
       - name: Inspect the disabled receiver request template
         run: env -u GH_TOKEN -u GITHUB_TOKEN python3 tools/lean/continuation_energy_convergence_receive_5b52.py --request-template
+      - name: Inspect the disabled publication exporter request template
+        run: env -u GH_TOKEN -u GITHUB_TOKEN python3 tools/lean/continuation_energy_convergence_publication_export_5b52.py --request-template
       - name: Inspect the publisher CLI without supplying acceptance or applying metadata
         run: env -u GH_TOKEN -u GITHUB_TOKEN python3 tools/lean/continuation_energy_convergence_publish_5b52.py --help
       - name: Find both frozen-layout routes in memory and verify read-only invariants

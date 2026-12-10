@@ -27,6 +27,10 @@ REVIEWED = {
         "tools/lean/continuation_energy_convergence_publish_5b52.py",
         "1ac1814544cdb1380530e28f30e0d98d819acf5f40aa1310b06067226988ade9",
     ),
+    "exporter": (
+        "tools/lean/continuation_energy_convergence_publication_export_5b52.py",
+        "5cbd34638c0f078271c0d69e9c5a001e6cdc491b19b67aa34ea803dd8ac5a5d2",
+    ),
 }
 
 
@@ -122,6 +126,69 @@ class ReceiverGuardTests(unittest.TestCase):
                 self.receiver.safe_path(name)
         valid = "source/JainFirst/Unconditional/ContinuationEnergyConvergence/Consumer.lean"
         self.assertEqual(str(self.receiver.safe_path(valid)), valid)
+
+
+class PublicationExporterGuardTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.exporter = checked_module("exporter")
+
+    def rejected_before_context(self, raw, message):
+        exporter = self.exporter
+        for mode in ("--prepare", "--export"):
+            with self.subTest(mode=mode), tempfile.TemporaryDirectory(
+                    prefix="energy-5b52-publication-guard-") as temporary:
+                repo = Path(temporary)
+                if raw is not None:
+                    request = repo / exporter.REQUEST
+                    request.parent.mkdir(parents=True)
+                    request.write_text(raw, encoding="utf-8")
+                before = snapshot(repo)
+                with ExitStack() as stack:
+                    stack.enter_context(patch.object(exporter.Path, "cwd", return_value=repo))
+                    stack.enter_context(patch.object(sys, "argv", ["reviewed-publication-exporter", mode]))
+                    guards = forbid(stack, exporter, [
+                        "context_guard", "git", "workspace", "prepare", "export",
+                    ])
+                    guards += forbid(stack, exporter.subprocess, ["run", "Popen", "check_output"])
+                    with self.assertRaisesRegex(ValueError, message):
+                        exporter.main()
+                    for guard in guards:
+                        guard.assert_not_called()
+                self.assertEqual(snapshot(repo), before)
+
+    def test_disabled_template_stops_both_modes_before_context_or_remote_work(self):
+        self.rejected_before_context(
+            json.dumps(self.exporter.request_template()),
+            "Complete independently reviewed enabled request is required")
+
+    def test_missing_request_stops_both_modes_before_context_or_remote_work(self):
+        self.rejected_before_context(None, "Missing, nonregular or oversized file")
+
+    def test_incomplete_enabled_request_stops_both_modes_before_context_or_remote_work(self):
+        self.rejected_before_context(
+            '{"enabled": true}', "Complete independently reviewed enabled request is required")
+
+    def test_enabled_placeholder_stops_both_modes_before_context_or_remote_work(self):
+        request = self.exporter.request_template()
+        request["enabled"] = True
+        self.rejected_before_context(
+            json.dumps(request), "Exact immutable commit is required: controller_parent")
+
+    def test_duplicate_key_stops_both_modes_before_context_or_remote_work(self):
+        self.rejected_before_context(
+            '{"enabled": false, "enabled": true}', "Duplicate JSON key")
+
+    def test_unsafe_repository_relative_paths_are_rejected(self):
+        unsafe = (
+            "", ".", "../payload", "source/../payload", "/absolute/payload",
+            "source//payload", "source/./payload", "source\\payload", "source\0payload",
+        )
+        for name in unsafe:
+            with self.subTest(name=repr(name)), self.assertRaises(ValueError):
+                self.exporter.relative(name)
+        valid = self.exporter.EVIDENCE_PREFIX + "reviewed/publication.json"
+        self.assertEqual(self.exporter.relative(valid), valid)
 
 
 def structure_preflight():
