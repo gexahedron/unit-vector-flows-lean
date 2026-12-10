@@ -22,7 +22,7 @@ import sys
 ROOT = Path(__file__).resolve().parents[3]
 ACTION = "continuation-homotopies--parameter-small-energy"
 PROOF_SOURCE = "0993efcbd2c0ee1918477c676b6c6db4fd7bb5b6"
-BRANCH = "codex/homotopy-small-energy-20261210-f15f"
+BRANCH = "codex/homotopy-small-energy-render-20261210-f15f"
 PACKET = "docs/validation/continuation-homotopy-small-energy-f15f/accepted-s2"
 REVIEW_KEY = "continuationHomotopySmallEnergyF15f"
 BUILDER_BLOB = "ab5c36853cf263b5d3e3b8d00fbec0909bb3b6f7"
