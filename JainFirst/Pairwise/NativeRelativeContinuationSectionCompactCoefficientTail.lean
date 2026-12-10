@@ -72,6 +72,17 @@ private local instance compactTailJetFibreModule
     Module ℝ (CompactReadoutJet index × (index → R²)) :=
   (compactTailJetFibreNormedSpace index).toModule
 
+-- Bind the canonical operator-norm structure required by the same fibre
+-- inclusion used in both readout derivatives below.
+private local instance compactTailInrNormedAddCommGroup
+    (index : Type) [Fintype index] :
+    NormedAddCommGroup ((index → R²) →L[ℝ]
+      (CompactReadoutJet index × (index → R²))) :=
+  ContinuousLinearMap.toNormedAddCommGroup
+    (𝕜 := ℝ) (𝕜₂ := ℝ) (E := index → R²)
+    (F := CompactReadoutJet index × (index → R²))
+    (σ₁₂ := RingHom.id ℝ)
+
 variable {Edge : Type} [Fintype Edge]
   {B₀ B₁ H₀ H₁ N₀ N₁ : Type}
   [NormedAddCommGroup B₀] [NormedSpace ℝ B₀] [FiniteDimensional ℝ B₀]
@@ -116,7 +127,9 @@ theorem stateCoefficient_limit_of_fullBackground
     have H := hρ.const_mul B
     rw [mul_zero] at H
     have hT : Tendsto (fun s : ℝ ↦ P.reference.background (s,t)) (tail out) (𝓝 (a t)) := by
-      rw [tendsto_iff_norm_sub_tendsto_zero]
+      refine (tendsto_iff_norm_sub_tendsto_zero
+        (E := Jet) (f := fun s : ℝ ↦ P.reference.background (s,t))
+        (a := tail out) (b := a t)).2 ?_
       exact squeeze_zero' (Eventually.of_forall (fun _ ↦ norm_nonneg _)) (hTail.mono (fun _ h ↦ h t ht)) H
     let _ : (tail out).NeBot := by
       cases out
@@ -126,19 +139,22 @@ theorem stateCoefficient_limit_of_fullBackground
         infer_instance
     exact isClosed_closure.mem_of_tendsto hT (Eventually.of_forall fun s ↦ subset_closure (mem_range_self (s,t)))
   refine ⟨ha, ?_⟩
-  let G (q : Jet × Fibre) := P.principal (p₀, q)
-  let H (q : Jet × Fibre) := P.zeroth (p₀, q)
+  let G (q : Jet × Fibre) : Endo := P.principal (p₀, q)
+  let H (q : Jet × Fibre) : Fibre := P.zeroth (p₀, q)
   let U := P.reference.backgroundDomain ×ˢ ball (0 : Fibre) P.reference.tube.radius
   have hU : IsOpen U := P.reference.backgroundDomain_open.prod isOpen_ball
   have hG : ContDiffOn ℝ ∞ G U := contDiffOn_coeff_freeze p₀ P.principal_smooth
   have hH : ContDiffOn ℝ ∞ H U := contDiffOn_coeff_freeze p₀ P.zeroth_smooth
-  let c (p : Jet) := (G (p,0), (fderiv ℝ H (p,0)).comp (ContinuousLinearMap.inr ℝ Jet Fibre))
+  let c (p : Jet) : Endo × Endo :=
+    (G (p,(0 : Fibre)), (fderiv ℝ H (p,(0 : Fibre))).comp
+      (ContinuousLinearMap.inr ℝ Jet Fibre))
   have hInto : MapsTo (fun p : Jet ↦ (p, (0 : Fibre))) P.reference.backgroundDomain U :=
     fun p hp ↦ ⟨hp, mem_ball_self P.reference.tube.radius_pos⟩
   have hcC : ContDiffOn ℝ ∞ c P.reference.backgroundDomain :=
     (hG.comp (contDiffOn_id.prodMk contDiffOn_const) hInto).prodMk
       (((hH.fderiv_of_isOpen (m := ∞) hU (by simp)).comp
-        (contDiffOn_id.prodMk contDiffOn_const) hInto).clm_comp contDiffOn_const)
+        (contDiffOn_id.prodMk contDiffOn_const) hInto).clm_comp
+          (contDiffOn_const (𝕜 := ℝ) (c := ContinuousLinearMap.inr ℝ Jet Fibre)))
   obtain ⟨D,hD,U',hU',hKU',he⟩ := exists_smoothReadout_eq_near_compact hc P.reference.backgroundDomain_open P.reference.background_mem c hcC
   obtain ⟨R,hR⟩ := hc.exists_bound_of_continuousOn (f := id) continuousOn_id
   obtain ⟨M,hM⟩ := (isCompact_closedBall (0 : Jet) R).exists_bound_of_continuousOn
@@ -156,13 +172,15 @@ theorem stateCoefficient_limit_of_fullBackground
     exact (convex_closedBall (0 : Jet) R).norm_image_sub_le_of_norm_fderiv_le
       (fun z _ ↦ hD.differentiable (by simp) z)
       (fun z hz ↦ (hM z hz).trans (le_max_right _ _)) hLq hLp
-  have hRef : fderiv ℝ (fun x : Fibre ↦ H (a t,x)) 0 =
-      (fderiv ℝ H (a t,0)).comp (ContinuousLinearMap.inr ℝ Jet Fibre) := by
+  have hRef : fderiv ℝ (fun x : Fibre ↦ H (a t,x)) (0 : Fibre) =
+      (fderiv ℝ H (a t,(0 : Fibre))).comp (ContinuousLinearMap.inr ℝ Jet Fibre) := by
     have hx : (a t,(0 : Fibre)) ∈ U := ⟨P.reference.background_mem hq, mem_ball_self P.reference.tube.radius_pos⟩
     have hd := ((hH.differentiableOn (by simp) _ hx).differentiableAt (hU.mem_nhds hx)).hasFDerivAt
-    have hf : HasFDerivAt (fun x : Fibre ↦ (a t,x)) (ContinuousLinearMap.inr ℝ Jet Fibre) 0 :=
-      (hasFDerivAt_const _ _).prodMk (hasFDerivAt_id 0)
-    exact (hd.comp 0 hf).fderiv
+    have hf : HasFDerivAt (fun x : Fibre ↦ (a t,x))
+        (ContinuousLinearMap.inr ℝ Jet Fibre) (0 : Fibre) :=
+      (hasFDerivAt_const (𝕜 := ℝ) (a t) (0 : Fibre)).prodMk
+        (hasFDerivAt_id (𝕜 := ℝ) (0 : Fibre))
+    exact (hd.comp (0 : Fibre) hf).fderiv
   rw [P.statePotential_readout, hRef]
   change ‖(c p).1 - (c (a t)).1‖ + ‖(c p).2 - (c (a t)).2‖ ≤ _
   have hM' : 0 ≤ M' := le_max_left _ _
@@ -184,10 +202,10 @@ theorem exactTimeReference
       ∃ (M : Lp (StateJet →L[ℝ] Fibre) ∞ ν) (Jb Zb : ℝ), 0 ≤ Jb ∧ 0 ≤ Zb ∧
         (∀ t ∈ Width, ‖J₀ t‖ ≤ Jb ∧ ‖Z₀ t‖ ≤ Zb) ∧
         ∀ᵐ z ∂ν, ∀ q : StateJet, M z q = q.2.1 + J₀ z.2 q.2.2 + Z₀ z.2 q.1 := by
-  let J₀ (t : ℝ) : Endo := P.principal (p₀, a t, 0)
-  let Z₀ (t : ℝ) : Endo := fderiv ℝ (fun x : Fibre ↦ P.zeroth (p₀, a t, x)) 0
-  let G (q : Jet × Fibre) := P.principal (p₀,q)
-  let H (q : Jet × Fibre) := P.zeroth (p₀,q)
+  let J₀ (t : ℝ) : Endo := P.principal (p₀, a t, (0 : Fibre))
+  let Z₀ (t : ℝ) : Endo := fderiv ℝ (fun x : Fibre ↦ P.zeroth (p₀, a t, x)) (0 : Fibre)
+  let G (q : Jet × Fibre) : Endo := P.principal (p₀,q)
+  let H (q : Jet × Fibre) : Fibre := P.zeroth (p₀,q)
   let U := P.reference.backgroundDomain ×ˢ ball (0 : Fibre) P.reference.tube.radius
   have hU : IsOpen U := P.reference.backgroundDomain_open.prod isOpen_ball
   obtain ⟨hDom,hRate⟩ := P.stateCoefficient_limit_of_fullBackground out a hρ hB hTail
@@ -201,11 +219,14 @@ theorem exactTimeReference
       Z₀ t = (fderiv ℝ H (a t,(0 : Fibre))).comp (ContinuousLinearMap.inr ℝ Jet Fibre) := by
     have hD := ((hH.differentiableOn (by simp) _ (hInto ht)).differentiableAt
       (hU.mem_nhds (hInto ht))).hasFDerivAt
-    have hx : HasFDerivAt (fun x : Fibre ↦ (a t,x)) (ContinuousLinearMap.inr ℝ Jet Fibre) 0 :=
-      (hasFDerivAt_const (a t) 0).prodMk (hasFDerivAt_id 0)
-    exact (hD.comp 0 hx).fderiv
+    have hx : HasFDerivAt (fun x : Fibre ↦ (a t,x))
+        (ContinuousLinearMap.inr ℝ Jet Fibre) (0 : Fibre) :=
+      (hasFDerivAt_const (𝕜 := ℝ) (a t) (0 : Fibre)).prodMk
+        (hasFDerivAt_id (𝕜 := ℝ) (0 : Fibre))
+    exact (hD.comp (0 : Fibre) hx).fderiv
   have hZ : ContDiffOn ℝ ∞ Z₀ Width := (((hH.fderiv_of_isOpen (m := ∞) hU (by simp)).comp
-    hf hInto).clm_comp contDiffOn_const).congr hZread
+    hf hInto).clm_comp
+      (contDiffOn_const (𝕜 := ℝ) (c := ContinuousLinearMap.inr ℝ Jet Fibre))).congr hZread
   obtain ⟨CJ,hCJ⟩ := isCompact_Icc.exists_bound_of_continuousOn hJ.continuousOn
   obtain ⟨CZ,hCZ⟩ := isCompact_Icc.exists_bound_of_continuousOn hZ.continuousOn
   let Jb := max 0 CJ

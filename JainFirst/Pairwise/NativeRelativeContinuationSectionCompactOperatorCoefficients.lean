@@ -78,6 +78,15 @@ private local instance compactOperatorJetFibreModule
     Module ℝ (CompactReadoutJet index × (index → R²)) :=
   (compactOperatorJetFibreNormedSpace index).toModule
 
+-- Use the standard operator norm on the same concrete inclusion space.
+private local instance compactOperatorInrNormedAddCommGroup
+    (index : Type) [Fintype index] :
+    NormedAddCommGroup
+      ((index → R²) →L[ℝ] (CompactReadoutJet index × (index → R²))) :=
+  ContinuousLinearMap.toNormedAddCommGroup
+    (𝕜 := ℝ) (𝕜₂ := ℝ) (E := index → R²)
+    (F := CompactReadoutJet index × (index → R²)) (σ₁₂ := RingHom.id ℝ)
+
 variable {Edge : Type} [Fintype Edge]
   {B₀ B₁ H₀ H₁ N₀ N₁ : Type}
   [NormedAddCommGroup B₀] [NormedSpace ℝ B₀] [FiniteDimensional ℝ B₀]
@@ -128,6 +137,7 @@ theorem statePrincipal_smooth : ContDiffOn ℝ ∞ P.statePrincipal Floer.closed
     (fun z _ ↦ ⟨mem_univ _, P.reference.background_mem (subset_closure (mem_range_self z)), mem_ball_self P.reference.tube.radius_pos⟩)
 
 omit [I₀.Boundaryless] [I₁.Boundaryless] [IsManifold I₀ ∞ N₀] [IsManifold I₁ ∞ N₁] in
+set_option pp.rawOnError true in
 theorem statePotential_readout (z : Point) :
     P.statePotential z = (fderiv ℝ (fun p : Jet × Fibre ↦ (P.zeroth (p₀, p) : Fibre))
       (P.reference.background z, (0 : Fibre))).comp
