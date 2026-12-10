@@ -146,10 +146,6 @@ theorem moving_section_surjective_of_fredholm
       (movingNeckNeighborhood_mem_nhds p₀) hFnative Bparam hParameter dc
     change Bparam (0, dc) =ᵐ[ν] _
     filter_upwards [h] with z hz
-    change Bparam (0, dc) z = Real.exp (δ * |z.1|) •
-      S₀.frame 0 z (continuationHamiltonianDirection
-        (translatedData Kplus Kminus bplus bminus p₀.1 p₀.2) u.map
-        (effectiveTranslatedPerturbation Kplus Kminus p₀.1 dc) z)
     calc
       _ = Real.exp (δ * |z.1|) •
           S₀.frame 0 z (continuationHamiltonianDirection
