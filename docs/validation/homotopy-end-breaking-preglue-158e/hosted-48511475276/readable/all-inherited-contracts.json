@@ -1,0 +1,176 @@
+[
+  {
+    "axioms": [
+      "Quot.sound",
+      "Classical.choice",
+      "propext"
+    ],
+    "definition": {
+      "body": "fun {E H M V : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [MetricSpace M] [ChartedSpace H M] [IsManifold I (↑⊤) M] [NormedAddCommGroup V] [NormedSpace ℝ V] {form : TauCeti.SmoothTwoForm I M} {K : JainFirst.Floer.ContinuationData form} {P : JainFirst.Floer.StripData form} {L₀ L₁ : Set M} {lower upper : JainFirst.Floer.ChordInterval → Set M} {input : C(JainFirst.Floer.ChordInterval, M)} {x y : JainFirst.Floer.HamiltonianChord P L₀ L₁} (C : JainFirst.Unconditional.ContinuationBreakingPreglue.ChordFlowCoordinates P L₀ L₁ (↑x) V) (w : JainFirst.Floer.ContinuationStrip K lower upper input ↑x) (u : JainFirst.Floer.Strip P x y) (R : ℝ) => JainFirst.Unconditional.ContinuationBreakingPreglue.compactifyStrip (C.negativeFormula w.map u.map R) (JainFirst.Floer.compactStripShift R u.map) w.map",
+      "body_expr": {
+        "format": "lean-expr-dag-v1",
+        "root": 12567
+      }
+    },
+    "kind": "definition",
+    "module": "JainFirst.Unconditional.ContinuationBreakingPreglue.Main",
+    "name": "JainFirst.Unconditional.ContinuationBreakingPreglue.negativeRaw",
+    "type": "{E H M V : Type} → [inst : NormedAddCommGroup E] → [inst_1 : NormedSpace ℝ E] → [inst_2 : TopologicalSpace H] → {I : ModelWithCorners ℝ E H} → [inst_3 : MetricSpace M] → [inst_4 : ChartedSpace H M] → [inst_5 : IsManifold I (↑⊤) M] → [inst_6 : NormedAddCommGroup V] → [inst_7 : NormedSpace ℝ V] → {form : TauCeti.SmoothTwoForm I M} → {K : JainFirst.Floer.ContinuationData form} → {P : JainFirst.Floer.StripData form} → {L₀ L₁ : Set M} → {lower upper : JainFirst.Floer.ChordInterval → Set M} → {input : C(JainFirst.Floer.ChordInterval, M)} → {x y : JainFirst.Floer.HamiltonianChord P L₀ L₁} → JainFirst.Unconditional.ContinuationBreakingPreglue.ChordFlowCoordinates P L₀ L₁ (↑x) V → JainFirst.Floer.ContinuationStrip K lower upper input ↑x → JainFirst.Floer.Strip P x y → ℝ → JainFirst.Floer.ChordInterval × JainFirst.Floer.ChordInterval → M",
+    "type_expr": {
+      "format": "lean-expr-dag-v1",
+      "root": 12197
+    }
+  },
+  {
+    "axioms": [
+      "Quot.sound",
+      "Classical.choice",
+      "propext"
+    ],
+    "definition": {
+      "body": "fun {E H M V : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [MetricSpace M] [ChartedSpace H M] [IsManifold I (↑⊤) M] [NormedAddCommGroup V] [NormedSpace ℝ V] {form : TauCeti.SmoothTwoForm I M} {K : JainFirst.Floer.ContinuationData form} {P : JainFirst.Floer.StripData form} {L₀ L₁ : Set M} {lower upper : JainFirst.Floer.ChordInterval → Set M} {input : C(JainFirst.Floer.ChordInterval, M)} {x y : JainFirst.Floer.HamiltonianChord P L₀ L₁} (C : JainFirst.Unconditional.ContinuationBreakingPreglue.ChordFlowCoordinates P L₀ L₁ (↑x) V) (w : JainFirst.Floer.ContinuationStrip K lower upper input ↑x) (u : JainFirst.Floer.Strip P x y) (R : ℝ) => if h : Continuous (JainFirst.Unconditional.ContinuationBreakingPreglue.negativeRaw C w u R) then { toFun := JainFirst.Unconditional.ContinuationBreakingPreglue.negativeRaw C w u R, continuous_toFun := h } else w.map",
+      "body_expr": {
+        "format": "lean-expr-dag-v1",
+        "root": 12988
+      }
+    },
+    "kind": "definition",
+    "module": "JainFirst.Unconditional.ContinuationBreakingPreglue.Main",
+    "name": "JainFirst.Unconditional.ContinuationBreakingPreglue.negativeBreakingPreglue",
+    "type": "{E H M V : Type} → [inst : NormedAddCommGroup E] → [inst_1 : NormedSpace ℝ E] → [inst_2 : TopologicalSpace H] → {I : ModelWithCorners ℝ E H} → [inst_3 : MetricSpace M] → [inst_4 : ChartedSpace H M] → [inst_5 : IsManifold I (↑⊤) M] → [inst_6 : NormedAddCommGroup V] → [inst_7 : NormedSpace ℝ V] → {form : TauCeti.SmoothTwoForm I M} → {K : JainFirst.Floer.ContinuationData form} → {P : JainFirst.Floer.StripData form} → {L₀ L₁ : Set M} → {lower upper : JainFirst.Floer.ChordInterval → Set M} → {input : C(JainFirst.Floer.ChordInterval, M)} → {x y : JainFirst.Floer.HamiltonianChord P L₀ L₁} → JainFirst.Unconditional.ContinuationBreakingPreglue.ChordFlowCoordinates P L₀ L₁ (↑x) V → JainFirst.Floer.ContinuationStrip K lower upper input ↑x → JainFirst.Floer.Strip P x y → ℝ → C(JainFirst.Floer.ChordInterval × JainFirst.Floer.ChordInterval, M)",
+    "type_expr": {
+      "format": "lean-expr-dag-v1",
+      "root": 12602
+    }
+  },
+  {
+    "axioms": [
+      "Quot.sound",
+      "Classical.choice",
+      "propext"
+    ],
+    "definition": null,
+    "kind": "constructor",
+    "module": "JainFirst.Unconditional.ContinuationBreakingPreglue.Main",
+    "name": "JainFirst.Unconditional.ContinuationBreakingPreglue.NegativeBreakingPreglueAtLength.mk",
+    "type": "∀ {E H M V : Type} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] [inst_2 : TopologicalSpace H] {I : ModelWithCorners ℝ E H} [inst_3 : MetricSpace M] [inst_4 : ChartedSpace H M] [inst_5 : IsManifold I (↑⊤) M] [inst_6 : NormedAddCommGroup V] [inst_7 : NormedSpace ℝ V] {form : TauCeti.SmoothTwoForm I M} {K : JainFirst.Floer.ContinuationData form} {P : JainFirst.Floer.StripData form} {L₀ L₁ : Set M} {lower upper : JainFirst.Floer.ChordInterval → Set M} {input : C(JainFirst.Floer.ChordInterval, M)} {x y : JainFirst.Floer.HamiltonianChord P L₀ L₁} {C : JainFirst.Unconditional.ContinuationBreakingPreglue.ChordFlowCoordinates P L₀ L₁ (↑x) V} {w : JainFirst.Floer.ContinuationStrip K lower upper input ↑x} {u : JainFirst.Floer.Strip P x y} {R : ℝ}, Continuous (JainFirst.Unconditional.ContinuationBreakingPreglue.negativeRaw C w u R) → (∀ z ∈ JainFirst.Floer.closedStrip, JainFirst.Floer.stripMap (JainFirst.Unconditional.ContinuationBreakingPreglue.negativeBreakingPreglue C w u R) z = C.negativeFormula w.map u.map R z) → ContMDiffOn (modelWithCornersSelf ℝ (ℝ × ℝ)) I (↑⊤) (JainFirst.Floer.stripMap (JainFirst.Unconditional.ContinuationBreakingPreglue.negativeBreakingPreglue C w u R)) JainFirst.Floer.closedStrip → (∀ (z : ℝ × ℝ), z.2 ∈ Set.Icc 0 1 → |z.1 + R / 2| ≤ 2 → C.straight u.map (z + (R, 0)) ∈ C.chart.source ∧ C.straight w.map z ∈ C.chart.source ∧ TauCeti.Floer.preglue (fun (x : ℝ) => 0) (↑C.chart.toOpenPartialHomeomorph ∘ C.straight u.map) (↑C.chart.toOpenPartialHomeomorph ∘ C.straight w.map) (R / 2) (z + (R / 2, 0)) ∈ C.chart.target) → (∀ (t : JainFirst.Floer.ChordInterval), (JainFirst.Unconditional.ContinuationBreakingPreglue.negativeBreakingPreglue C w u R) (JainFirst.Floer.chordStart, t) = ↑y t) → (∀ (t : JainFirst.Floer.ChordInterval), (JainFirst.Unconditional.ContinuationBreakingPreglue.negativeBreakingPreglue C w u R) (JainFirst.Floer.chordFinish, t) = input t) → (∀ (c : JainFirst.Floer.ChordInterval), (JainFirst.Unconditional.ContinuationBreakingPreglue.negativeBreakingPreglue C w u R) (c, JainFirst.Floer.chordStart) ∈ lower c) → (∀ (c : JainFirst.Floer.ChordInterval), (JainFirst.Unconditional.ContinuationBreakingPreglue.negativeBreakingPreglue C w u R) (c, JainFirst.Floer.chordFinish) ∈ upper c) → (∀ z ∈ JainFirst.Floer.closedStrip, -(R / 2) + 1 ≤ z.1 → JainFirst.Floer.stripMap (JainFirst.Unconditional.ContinuationBreakingPreglue.negativeBreakingPreglue C w u R) z = JainFirst.Floer.stripMap w.map z) → (∀ z ∈ JainFirst.Floer.closedStrip, z.1 ≤ -(R / 2) - 1 → JainFirst.Floer.stripMap (JainFirst.Unconditional.ContinuationBreakingPreglue.negativeBreakingPreglue C w u R) z = JainFirst.Floer.stripMap u.map (z + (R, 0))) → (∀ (p : JainFirst.Floer.ChordInterval × JainFirst.Floer.ChordInterval), JainFirst.Floer.stripParameter (-(R / 2) + 1) ≤ p.1 → (JainFirst.Unconditional.ContinuationBreakingPreglue.negativeBreakingPreglue C w u R) p = w.map p) → (∀ (p : JainFirst.Floer.ChordInterval × JainFirst.Floer.ChordInterval), p.1 ≤ JainFirst.Floer.stripParameter (-(R / 2) - 1) → (JainFirst.Unconditional.ContinuationBreakingPreglue.negativeBreakingPreglue C w u R) p = (JainFirst.Floer.compactStripShift R u.map) p) → K.ExactOnStripData P (Set.Icc (-(R / 2) - 1) (-(R / 2) + 1)) → (∀ s ∈ Set.Icc (-(R / 2) - 1) (-(R / 2) + 1), s ≤ 0 ∧ lower (JainFirst.Floer.stripParameter s) = L₀ ∧ upper (JainFirst.Floer.stripParameter s) = L₁) → (∀ z ∈ JainFirst.Floer.openStrip, 1 < |z.1 + R / 2| → JainFirst.Floer.continuationNativeResidual K (JainFirst.Unconditional.ContinuationBreakingPreglue.negativeBreakingPreglue C w u R) z = 0) → JainFirst.Unconditional.ContinuationBreakingPreglue.NegativeBreakingPreglueAtLength C w u R",
+    "type_expr": {
+      "format": "lean-expr-dag-v1",
+      "root": 15501
+    }
+  },
+  {
+    "axioms": [
+      "Quot.sound",
+      "Classical.choice",
+      "propext"
+    ],
+    "definition": null,
+    "kind": "constructor",
+    "module": "JainFirst.Unconditional.ContinuationBreakingPreglue.Main",
+    "name": "JainFirst.Unconditional.ContinuationBreakingPreglue.NegativeBreakingPreglueAt.mk",
+    "type": "∀ {E H M V : Type} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] [inst_2 : TopologicalSpace H] {I : ModelWithCorners ℝ E H} [inst_3 : MetricSpace M] [inst_4 : ChartedSpace H M] [inst_5 : IsManifold I (↑⊤) M] [inst_6 : NormedAddCommGroup V] [inst_7 : NormedSpace ℝ V] {form : TauCeti.SmoothTwoForm I M} {K : JainFirst.Floer.ContinuationData form} {P : JainFirst.Floer.StripData form} {L₀ L₁ : Set M} {lower upper : JainFirst.Floer.ChordInterval → Set M} {input : C(JainFirst.Floer.ChordInterval, M)} {x y : JainFirst.Floer.HamiltonianChord P L₀ L₁} {C : JainFirst.Unconditional.ContinuationBreakingPreglue.ChordFlowCoordinates P L₀ L₁ (↑x) V} {w : JainFirst.Floer.ContinuationStrip K lower upper input ↑x} {u : JainFirst.Floer.Strip P x y} {R₀ : ℝ}, 4 ≤ R₀ → (∀ R ≥ R₀, JainFirst.Unconditional.ContinuationBreakingPreglue.NegativeBreakingPreglueAtLength C w u R) → JainFirst.Unconditional.ContinuationBreakingPreglue.NegativeBreakingPreglueAt C w u R₀",
+    "type_expr": {
+      "format": "lean-expr-dag-v1",
+      "root": 15610
+    }
+  },
+  {
+    "axioms": [
+      "Quot.sound",
+      "Classical.choice",
+      "propext"
+    ],
+    "definition": {
+      "body": "fun {E H M V : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [MetricSpace M] [ChartedSpace H M] [IsManifold I (↑⊤) M] [NormedAddCommGroup V] [NormedSpace ℝ V] {form : TauCeti.SmoothTwoForm I M} {K : JainFirst.Floer.ContinuationData form} {P : JainFirst.Floer.StripData form} {L₀ L₁ : Set M} {lower upper : JainFirst.Floer.ChordInterval → Set M} {output : C(JainFirst.Floer.ChordInterval, M)} {x y : JainFirst.Floer.HamiltonianChord P L₀ L₁} (C : JainFirst.Unconditional.ContinuationBreakingPreglue.ChordFlowCoordinates P L₀ L₁ (↑x) V) (w : JainFirst.Floer.ContinuationStrip K lower upper (↑x) output) (u : JainFirst.Floer.Strip P y x) (R : ℝ) => JainFirst.Unconditional.ContinuationBreakingPreglue.compactifyStrip (C.positiveFormula w.map u.map R) w.map (JainFirst.Floer.compactStripShift (-R) u.map)",
+      "body_expr": {
+        "format": "lean-expr-dag-v1",
+        "root": 15702
+      }
+    },
+    "kind": "definition",
+    "module": "JainFirst.Unconditional.ContinuationBreakingPreglue.Main",
+    "name": "JainFirst.Unconditional.ContinuationBreakingPreglue.positiveRaw",
+    "type": "{E H M V : Type} → [inst : NormedAddCommGroup E] → [inst_1 : NormedSpace ℝ E] → [inst_2 : TopologicalSpace H] → {I : ModelWithCorners ℝ E H} → [inst_3 : MetricSpace M] → [inst_4 : ChartedSpace H M] → [inst_5 : IsManifold I (↑⊤) M] → [inst_6 : NormedAddCommGroup V] → [inst_7 : NormedSpace ℝ V] → {form : TauCeti.SmoothTwoForm I M} → {K : JainFirst.Floer.ContinuationData form} → {P : JainFirst.Floer.StripData form} → {L₀ L₁ : Set M} → {lower upper : JainFirst.Floer.ChordInterval → Set M} → {output : C(JainFirst.Floer.ChordInterval, M)} → {x y : JainFirst.Floer.HamiltonianChord P L₀ L₁} → JainFirst.Unconditional.ContinuationBreakingPreglue.ChordFlowCoordinates P L₀ L₁ (↑x) V → JainFirst.Floer.ContinuationStrip K lower upper (↑x) output → JainFirst.Floer.Strip P y x → ℝ → JainFirst.Floer.ChordInterval × JainFirst.Floer.ChordInterval → M",
+    "type_expr": {
+      "format": "lean-expr-dag-v1",
+      "root": 15640
+    }
+  },
+  {
+    "axioms": [
+      "Quot.sound",
+      "Classical.choice",
+      "propext"
+    ],
+    "definition": {
+      "body": "fun {E H M V : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [MetricSpace M] [ChartedSpace H M] [IsManifold I (↑⊤) M] [NormedAddCommGroup V] [NormedSpace ℝ V] {form : TauCeti.SmoothTwoForm I M} {K : JainFirst.Floer.ContinuationData form} {P : JainFirst.Floer.StripData form} {L₀ L₁ : Set M} {lower upper : JainFirst.Floer.ChordInterval → Set M} {output : C(JainFirst.Floer.ChordInterval, M)} {x y : JainFirst.Floer.HamiltonianChord P L₀ L₁} (C : JainFirst.Unconditional.ContinuationBreakingPreglue.ChordFlowCoordinates P L₀ L₁ (↑x) V) (w : JainFirst.Floer.ContinuationStrip K lower upper (↑x) output) (u : JainFirst.Floer.Strip P y x) (R : ℝ) => if h : Continuous (JainFirst.Unconditional.ContinuationBreakingPreglue.positiveRaw C w u R) then { toFun := JainFirst.Unconditional.ContinuationBreakingPreglue.positiveRaw C w u R, continuous_toFun := h } else w.map",
+      "body_expr": {
+        "format": "lean-expr-dag-v1",
+        "root": 15824
+      }
+    },
+    "kind": "definition",
+    "module": "JainFirst.Unconditional.ContinuationBreakingPreglue.Main",
+    "name": "JainFirst.Unconditional.ContinuationBreakingPreglue.positiveBreakingPreglue",
+    "type": "{E H M V : Type} → [inst : NormedAddCommGroup E] → [inst_1 : NormedSpace ℝ E] → [inst_2 : TopologicalSpace H] → {I : ModelWithCorners ℝ E H} → [inst_3 : MetricSpace M] → [inst_4 : ChartedSpace H M] → [inst_5 : IsManifold I (↑⊤) M] → [inst_6 : NormedAddCommGroup V] → [inst_7 : NormedSpace ℝ V] → {form : TauCeti.SmoothTwoForm I M} → {K : JainFirst.Floer.ContinuationData form} → {P : JainFirst.Floer.StripData form} → {L₀ L₁ : Set M} → {lower upper : JainFirst.Floer.ChordInterval → Set M} → {output : C(JainFirst.Floer.ChordInterval, M)} → {x y : JainFirst.Floer.HamiltonianChord P L₀ L₁} → JainFirst.Unconditional.ContinuationBreakingPreglue.ChordFlowCoordinates P L₀ L₁ (↑x) V → JainFirst.Floer.ContinuationStrip K lower upper (↑x) output → JainFirst.Floer.Strip P y x → ℝ → C(JainFirst.Floer.ChordInterval × JainFirst.Floer.ChordInterval, M)",
+    "type_expr": {
+      "format": "lean-expr-dag-v1",
+      "root": 15728
+    }
+  },
+  {
+    "axioms": [
+      "Quot.sound",
+      "Classical.choice",
+      "propext"
+    ],
+    "definition": null,
+    "kind": "constructor",
+    "module": "JainFirst.Unconditional.ContinuationBreakingPreglue.Main",
+    "name": "JainFirst.Unconditional.ContinuationBreakingPreglue.PositiveBreakingPreglueAtLength.mk",
+    "type": "∀ {E H M V : Type} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] [inst_2 : TopologicalSpace H] {I : ModelWithCorners ℝ E H} [inst_3 : MetricSpace M] [inst_4 : ChartedSpace H M] [inst_5 : IsManifold I (↑⊤) M] [inst_6 : NormedAddCommGroup V] [inst_7 : NormedSpace ℝ V] {form : TauCeti.SmoothTwoForm I M} {K : JainFirst.Floer.ContinuationData form} {P : JainFirst.Floer.StripData form} {L₀ L₁ : Set M} {lower upper : JainFirst.Floer.ChordInterval → Set M} {output : C(JainFirst.Floer.ChordInterval, M)} {x y : JainFirst.Floer.HamiltonianChord P L₀ L₁} {C : JainFirst.Unconditional.ContinuationBreakingPreglue.ChordFlowCoordinates P L₀ L₁ (↑x) V} {w : JainFirst.Floer.ContinuationStrip K lower upper (↑x) output} {u : JainFirst.Floer.Strip P y x} {R : ℝ}, Continuous (JainFirst.Unconditional.ContinuationBreakingPreglue.positiveRaw C w u R) → (∀ z ∈ JainFirst.Floer.closedStrip, JainFirst.Floer.stripMap (JainFirst.Unconditional.ContinuationBreakingPreglue.positiveBreakingPreglue C w u R) z = C.positiveFormula w.map u.map R z) → ContMDiffOn (modelWithCornersSelf ℝ (ℝ × ℝ)) I (↑⊤) (JainFirst.Floer.stripMap (JainFirst.Unconditional.ContinuationBreakingPreglue.positiveBreakingPreglue C w u R)) JainFirst.Floer.closedStrip → (∀ (z : ℝ × ℝ), z.2 ∈ Set.Icc 0 1 → |z.1 - R / 2| ≤ 2 → C.straight w.map z ∈ C.chart.source ∧ C.straight u.map (z - (R, 0)) ∈ C.chart.source ∧ TauCeti.Floer.preglue (fun (x : ℝ) => 0) (↑C.chart.toOpenPartialHomeomorph ∘ C.straight w.map) (↑C.chart.toOpenPartialHomeomorph ∘ C.straight u.map) (R / 2) (z - (R / 2, 0)) ∈ C.chart.target) → (∀ (t : JainFirst.Floer.ChordInterval), (JainFirst.Unconditional.ContinuationBreakingPreglue.positiveBreakingPreglue C w u R) (JainFirst.Floer.chordStart, t) = output t) → (∀ (t : JainFirst.Floer.ChordInterval), (JainFirst.Unconditional.ContinuationBreakingPreglue.positiveBreakingPreglue C w u R) (JainFirst.Floer.chordFinish, t) = ↑y t) → (∀ (c : JainFirst.Floer.ChordInterval), (JainFirst.Unconditional.ContinuationBreakingPreglue.positiveBreakingPreglue C w u R) (c, JainFirst.Floer.chordStart) ∈ lower c) → (∀ (c : JainFirst.Floer.ChordInterval), (JainFirst.Unconditional.ContinuationBreakingPreglue.positiveBreakingPreglue C w u R) (c, JainFirst.Floer.chordFinish) ∈ upper c) → (∀ z ∈ JainFirst.Floer.closedStrip, z.1 ≤ R / 2 - 1 → JainFirst.Floer.stripMap (JainFirst.Unconditional.ContinuationBreakingPreglue.positiveBreakingPreglue C w u R) z = JainFirst.Floer.stripMap w.map z) → (∀ z ∈ JainFirst.Floer.closedStrip, R / 2 + 1 ≤ z.1 → JainFirst.Floer.stripMap (JainFirst.Unconditional.ContinuationBreakingPreglue.positiveBreakingPreglue C w u R) z = JainFirst.Floer.stripMap u.map (z - (R, 0))) → (∀ (p : JainFirst.Floer.ChordInterval × JainFirst.Floer.ChordInterval), p.1 ≤ JainFirst.Floer.stripParameter (R / 2 - 1) → (JainFirst.Unconditional.ContinuationBreakingPreglue.positiveBreakingPreglue C w u R) p = w.map p) → (∀ (p : JainFirst.Floer.ChordInterval × JainFirst.Floer.ChordInterval), JainFirst.Floer.stripParameter (R / 2 + 1) ≤ p.1 → (JainFirst.Unconditional.ContinuationBreakingPreglue.positiveBreakingPreglue C w u R) p = (JainFirst.Floer.compactStripShift (-R) u.map) p) → K.ExactOnStripData P (Set.Icc (R / 2 - 1) (R / 2 + 1)) → (∀ s ∈ Set.Icc (R / 2 - 1) (R / 2 + 1), 1 ≤ s ∧ lower (JainFirst.Floer.stripParameter s) = L₀ ∧ upper (JainFirst.Floer.stripParameter s) = L₁) → (∀ z ∈ JainFirst.Floer.openStrip, 1 < |z.1 - R / 2| → JainFirst.Floer.continuationNativeResidual K (JainFirst.Unconditional.ContinuationBreakingPreglue.positiveBreakingPreglue C w u R) z = 0) → JainFirst.Unconditional.ContinuationBreakingPreglue.PositiveBreakingPreglueAtLength C w u R",
+    "type_expr": {
+      "format": "lean-expr-dag-v1",
+      "root": 16388
+    }
+  },
+  {
+    "axioms": [
+      "Quot.sound",
+      "Classical.choice",
+      "propext"
+    ],
+    "definition": null,
+    "kind": "constructor",
+    "module": "JainFirst.Unconditional.ContinuationBreakingPreglue.Main",
+    "name": "JainFirst.Unconditional.ContinuationBreakingPreglue.PositiveBreakingPreglueAt.mk",
+    "type": "∀ {E H M V : Type} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] [inst_2 : TopologicalSpace H] {I : ModelWithCorners ℝ E H} [inst_3 : MetricSpace M] [inst_4 : ChartedSpace H M] [inst_5 : IsManifold I (↑⊤) M] [inst_6 : NormedAddCommGroup V] [inst_7 : NormedSpace ℝ V] {form : TauCeti.SmoothTwoForm I M} {K : JainFirst.Floer.ContinuationData form} {P : JainFirst.Floer.StripData form} {L₀ L₁ : Set M} {lower upper : JainFirst.Floer.ChordInterval → Set M} {output : C(JainFirst.Floer.ChordInterval, M)} {x y : JainFirst.Floer.HamiltonianChord P L₀ L₁} {C : JainFirst.Unconditional.ContinuationBreakingPreglue.ChordFlowCoordinates P L₀ L₁ (↑x) V} {w : JainFirst.Floer.ContinuationStrip K lower upper (↑x) output} {u : JainFirst.Floer.Strip P y x} {R₀ : ℝ}, 4 ≤ R₀ → (∀ R ≥ R₀, JainFirst.Unconditional.ContinuationBreakingPreglue.PositiveBreakingPreglueAtLength C w u R) → JainFirst.Unconditional.ContinuationBreakingPreglue.PositiveBreakingPreglueAt C w u R₀",
+    "type_expr": {
+      "format": "lean-expr-dag-v1",
+      "root": 16474
+    }
+  },
+  {
+    "axioms": [
+      "Quot.sound",
+      "Classical.choice",
+      "propext"
+    ],
+    "definition": {
+      "body": "fun {E H M : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [MetricSpace M] [ChartedSpace H M] [IsManifold I (↑⊤) M] {form : TauCeti.SmoothTwoForm I M} (K : JainFirst.Floer.ContinuationData form) (lower upper : JainFirst.Floer.ChordInterval → Set M) (Pm Pp : JainFirst.Floer.StripData form) (L₀m L₁m L₀p L₁p : Set M) {Wm Wp : Type} [NormedAddCommGroup Wm] [NormedSpace ℝ Wm] [NormedAddCommGroup Wp] [NormedSpace ℝ Wp] (Cm : (x : JainFirst.Floer.HamiltonianChord Pm L₀m L₁m) → JainFirst.Unconditional.ContinuationBreakingPreglue.ChordFlowCoordinates Pm L₀m L₁m (↑x) Wm) (Cp : (x : JainFirst.Floer.HamiltonianChord Pp L₀p L₁p) → JainFirst.Unconditional.ContinuationBreakingPreglue.ChordFlowCoordinates Pp L₀p L₁p (↑x) Wp) => (∀ (input : C(JainFirst.Floer.ChordInterval, M)) (x y : JainFirst.Floer.HamiltonianChord Pm L₀m L₁m) (w : JainFirst.Floer.ContinuationStrip K lower upper input ↑x) (u : JainFirst.Floer.Strip Pm x y), ∃ (R₀ : ℝ), JainFirst.Unconditional.ContinuationBreakingPreglue.NegativeBreakingPreglueAt (Cm x) w u R₀) ∧ ∀ (output : C(JainFirst.Floer.ChordInterval, M)) (x y : JainFirst.Floer.HamiltonianChord Pp L₀p L₁p) (w : JainFirst.Floer.ContinuationStrip K lower upper (↑x) output) (u : JainFirst.Floer.Strip Pp y x), ∃ (R₀ : ℝ), JainFirst.Unconditional.ContinuationBreakingPreglue.PositiveBreakingPreglueAt (Cp x) w u R₀",
+      "body_expr": {
+        "format": "lean-expr-dag-v1",
+        "root": 18043
+      }
+    },
+    "kind": "definition",
+    "module": "JainFirst.Unconditional.ContinuationBreakingPreglue.ClassesMoving",
+    "name": "JainFirst.Unconditional.ContinuationBreakingPreglue.BreakingPreglues",
+    "type": "{E H M : Type} → [inst : NormedAddCommGroup E] → [inst_1 : NormedSpace ℝ E] → [inst_2 : TopologicalSpace H] → {I : ModelWithCorners ℝ E H} → [inst_3 : MetricSpace M] → [inst_4 : ChartedSpace H M] → [inst_5 : IsManifold I (↑⊤) M] → {form : TauCeti.SmoothTwoForm I M} → JainFirst.Floer.ContinuationData form → (JainFirst.Floer.ChordInterval → Set M) → (JainFirst.Floer.ChordInterval → Set M) → (Pm Pp : JainFirst.Floer.StripData form) → (L₀m L₁m L₀p L₁p : Set M) → {Wm Wp : Type} → [inst_6 : NormedAddCommGroup Wm] → [inst_7 : NormedSpace ℝ Wm] → [inst_8 : NormedAddCommGroup Wp] → [inst_9 : NormedSpace ℝ Wp] → ((x : JainFirst.Floer.HamiltonianChord Pm L₀m L₁m) → JainFirst.Unconditional.ContinuationBreakingPreglue.ChordFlowCoordinates Pm L₀m L₁m (↑x) Wm) → ((x : JainFirst.Floer.HamiltonianChord Pp L₀p L₁p) → JainFirst.Unconditional.ContinuationBreakingPreglue.ChordFlowCoordinates Pp L₀p L₁p (↑x) Wp) → Prop",
+    "type_expr": {
+      "format": "lean-expr-dag-v1",
+      "root": 17570
+    }
+  }
+]
