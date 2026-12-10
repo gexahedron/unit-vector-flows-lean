@@ -1,0 +1,49 @@
+{
+  "schema": "jain-b80f-bounded-chunk-transport-independent-review/v1",
+  "date": "2026-12-10",
+  "reviewer": "independent_review_resume",
+  "decision": "approve-opaque-byte-transport-helper",
+  "source": {
+    "blob": "294b4dce576a46ef0961014c8bd8d9ac228a97bc",
+    "independentSha256": "a18254f63ad2ed5603d4f77613f3b8982e3198e4cc78cbb40dbac28c4c058ad5",
+    "utf8Bytes": 9462
+  },
+  "readInFull": [
+    "Complete helper source",
+    "Complete test source and actual offline output in e2b99001be22c3e0ff24ecad842b3cf39d464101",
+    "Proposed publication/reassembly procedure"
+  ],
+  "bounds": {
+    "archiveMaxBytes": 16777216,
+    "rawChunkBytes": 32768,
+    "base64FullChunkBytes": 43692,
+    "chunksPerPage": 64,
+    "manifestMaxBytes": 65536,
+    "maxChunks": 512,
+    "maxPages": 8
+  },
+  "checks": [
+    "Opaque already-prepared archive bytes only; no unpacking or proof acceptance.",
+    "Full archive and every chunk/page use SHA256, with exact Git blob SHA1 transport identity.",
+    "Exact complete top/page/chunk inventories, fixed order, path spelling and byte-range assembly.",
+    "Duplicate JSON keys and nonfinite JSON values rejected.",
+    "Regular bounded files opened without following leaf symlinks, and complete read identity/stability checks; symbolic-link ancestors prohibited.",
+    "Reassembly occurs in a private temporary regular file, with fsync and exclusive link publication; existing output cannot be overwritten.",
+    "Final whole archive size and digest verified before publishing reassembled bytes."
+  ],
+  "actualOfflineEvidence": {
+    "recordBlob": "e2b99001be22c3e0ff24ecad842b3cf39d464101",
+    "executor": "build_evidence_resume",
+    "bytes": 2097167,
+    "chunks": 65,
+    "pages": 2,
+    "corruptOrNoncanonicalCasesRejected": 5,
+    "existingOutputPreserved": true,
+    "emptyGitBlobVector": "passed",
+    "wholeArchiveSha256": "f0feeb381d4af292a300392e3864eb3af78a925df5b20bf7c19dd483fd3f1e8a",
+    "testsRerunByReviewer": false
+  },
+  "publicationBoundary": "Review and pin the actual complete owned evidence archive separately first. Create each small blob and verify returned Git identity, then anchor only the complete verified manifest/tree. Re-fetch and reassemble to verify the complete immutable remote archive before using it as acceptance evidence.",
+  "proofAcceptance": "not-performed-independent-review-required",
+  "actualProducerEvidence": "not-received-by-this-helper-review"
+}

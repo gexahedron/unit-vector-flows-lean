@@ -1,0 +1,149 @@
+{
+  "schema": "relative-universal.inventory-fallback-pinned-sources.v1",
+  "status": "source-only fallback review; not implemented or compiled",
+  "repository": "leanprover/lean4",
+  "commit": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+  "tag": "v4.36.0",
+  "sources": [
+    {
+      "path": "src/Lean/Environment.lean",
+      "git_blob_sha": "1dc15fcc135f8898ece3bf5e31cad04235268585",
+      "url": "https://github.com/leanprover/lean4/blob/611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9/src/Lean/Environment.lean",
+      "excerpts": [
+        {
+          "first_line": 86,
+          "last_line": 100,
+          "text": "@[expose] def ModuleIdx := Nat\n  deriving BEq, ToString, Hashable\n\nabbrev ModuleIdx.toNat (midx : ModuleIdx) : Nat := midx\n\ninstance : Inhabited ModuleIdx where default := (0 : Nat)\n\ninstance : GetElem (Array α) ModuleIdx α (fun a i => i.toNat < a.size) where\n  getElem a i h := a[i.toNat]\n\ninstance : GetElem? (Array α) ModuleIdx α (fun a i => i.toNat < a.size) where\n  getElem? a i := a[i.toNat]?\n  getElem! a i := a[i.toNat]!\n\nabbrev ConstMap := SMap Name ConstantInfo"
+        },
+        {
+          "first_line": 107,
+          "last_line": 126,
+          "text": "/-- Content of a .olean file.\n   We use `compact.cpp` to generate the image of this object in disk. -/\nstructure ModuleData where\n  /-- Participating in the module system? -/\n  isModule        : Bool\n  imports         : Array Import\n  /--\n  `constNames` contains all constant names in `constants`.\n  This information is redundant. It is equal to `constants.map fun c => c.name`,\n  but it improves the performance of `importModules`. `perf` reports that 12% of the\n  runtime was being spent on `ConstantInfo.name` when importing a file containing only `import Lean`\n  -/\n  constNames      : Array Name\n  constants       : Array ConstantInfo\n  /--\n  Extra entries for the `const2ModIdx` map in the `Environment` object.\n  The code generator creates auxiliary declarations that are not in the\n  mapping `constants`, but we want to know in which module they were generated.\n  -/\n  extraConstNames : Array Name"
+        },
+        {
+          "first_line": 151,
+          "last_line": 180,
+          "text": "  /-- Direct imports -/\n  imports      : Array Import := #[]\n  /-- Compacted regions for all imported modules. Objects in compacted memory regions do no require any memory management. -/\n  regions      : Array CompactedRegion := #[]\n  /--\n  Direct and transitive imports. Modules are given with their effective import modifiers, not their\n  original ones. Each module is listed at most once. The index of a module in the array equals the\n  `ModuleIdx` for the same module.\n  -/\n  modules      : Array EffectiveImport := #[]\n  /--\n  Name of all imported modules (directly and indirectly).\n  The index of a module name in the array equals the `ModuleIdx` for the same module.\n  -/\n  moduleNames  : Array Name := modules.map (·.module)\n  /-- For `getModuleIdx?` -/\n  private moduleName2Idx : Std.HashMap Name ModuleIdx := Id.run do\n    let mut m := {}\n    for _h : idx in [0:modules.size] do\n      let mod := modules[idx]\n      m := m.insert mod.module idx\n    return m\n  /--\n  Subset of `modules` for which `importAll` is `true`. This is assumed to be a much smaller set so\n  we precompute it instead of iterating over all of `modules` multiple times. However, note that\n  in a non-`module` file, this is identical to `modules`.\n  -/\n  importAllModules : Array EffectiveImport := modules.filter (·.importAll)\n  /-- Module data for all imported modules. -/\n  moduleData   : Array ModuleData := #[]"
+        },
+        {
+          "first_line": 212,
+          "last_line": 243,
+          "text": "  /--\n  Mapping from constant name to `ConstantInfo`. It contains all constants (definitions, theorems,\n  axioms, etc) that have been already type checked by the kernel.\n  -/\n  constants   : ConstMap\n  /--\n  `quotInit = true` if the command `init_quot` has already been executed for the environment, and\n  `Quot` declarations have been added to the environment. When the flag is set, the type checker can\n  assume that the `Quot` declarations in the environment have indeed been added by the kernel and\n  not by the user.\n  -/\n  quotInit    : Bool := false\n  /--\n  Diagnostic information collected during kernel execution.\n\n  Remark: We store kernel diagnostic information in an environment field to simplify the interface\n  with the kernel implemented in C/C++. Thus, we can only track declarations in methods, such as\n  `addDecl`, which return a new environment. `Kernel.isDefEq` and `Kernel.whnf` do not update the\n  statistics. We claim this is ok since these methods are mainly used for debugging.\n  -/\n  diagnostics : Diagnostics := {}\n  /--\n  Mapping from constant name to module (index) where constant has been declared.\n  Recall that a Lean file has a header where previously compiled modules can be imported.\n  Each imported module has a unique `ModuleIdx`.\n  Many extensions use the `ModuleIdx` to efficiently retrieve information stored in imported modules.\n\n  Remark: this mapping also contains auxiliary constants, created by the code generator, that are **not** in\n  the field `constants`. These auxiliary constants are invisible to the Lean kernel and elaborator.\n  Only the code generator uses them.\n  -/\n  const2ModIdx            : Std.HashMap Name ModuleIdx"
+        },
+        {
+          "first_line": 592,
+          "last_line": 620,
+          "text": "  /--\n  Kernel environments containing imported constants. Also stores environment extension state for the\n  current branch of the environment (in `private`). Any other data should be considered\n  indeterminate.\n\n  As `base` is eagerly available, we prefer taking information from it instead of `checked` whenever\n  possible.\n  -/\n  private base : VisibilityMap Kernel.Environment\n  /--\n  Additional imported environment extension state for use in the language server. This field is\n  identical to `base.extensions` in other contexts. Access via\n  `getModuleEntries (level := .server)`.\n  -/\n  private serverBaseExts : Array EnvExtensionState := private_decl% base.private.extensions\n  /--\n  Kernel environment task that is fulfilled when all asynchronously elaborated declarations are\n  finished, containing the resulting environment. Also collects the environment extension state of\n  all environment branches that contributed contained declarations.\n  -/\n  checked             : Task Kernel.Environment := private_decl% (.pure base.private)\n  /--\n  Container of asynchronously elaborated declarations. For consistency, `Lean.addDecl` makes sure\n  this contains constants added even synchronously, i.e. `base ⨃ asyncConsts` is the set of\n  constants known on the current environment branch, which is a subset of `checked`.\n\n  Private view should correspond to kernel map. Public view may contain fewer constants and less\n  data per constant.\n  -/"
+        },
+        {
+          "first_line": 694,
+          "last_line": 695,
+          "text": "@[inline] private def VisibilityMap.get (m : VisibilityMap α) (env : Environment) : α :=\n  if env.isExporting then m.public else m.private"
+        },
+        {
+          "first_line": 710,
+          "last_line": 739,
+          "text": "def header (env : Environment) : EnvironmentHeader :=\n  -- can be assumed to be in sync with `env.checked`; see `setMainModule`, the only modifier of the header\n  env.base.private.header\n\ndef imports (env : Environment) : Array Import :=\n  env.header.imports\n\ndef allImportedModuleNames (env : Environment) : Array Name :=\n  env.header.moduleNames\n\nprivate def asyncConsts (env : Environment) : AsyncConsts :=\n  env.asyncConstsMap.get env\n\n/--\nConstructs an elaboration environment from a given kernel environment's constants. All constants are\naccessible in both the private and public scope. All other data is empty.\n-/\ndef ofKernelEnv (env : Kernel.Environment) : Environment :=\n  { base.private := env, base.public := env, importRealizationCtx? := none }\n\n@[export lean_elab_environment_to_kernel_env]\ndef toKernelEnv (env : Environment) : Kernel.Environment :=\n  env.checked.get\n\n/-- Updates `env.isExporting`. Ignored if `env.header.isModule` is false. -/\ndef setExporting (env : Environment) (isExporting : Bool) : Environment :=\n  if !env.header.isModule || env.isExporting == isExporting then\n    env\n  else\n    { env with isExporting }"
+        },
+        {
+          "first_line": 874,
+          "last_line": 880,
+          "text": "@[inherit_doc Kernel.Environment.constants]\ndef constants (env : Environment) : ConstMap :=\n  env.toKernelEnv.constants\n\n@[inherit_doc Kernel.Environment.const2ModIdx]\ndef const2ModIdx (env : Environment) : Std.HashMap Name ModuleIdx :=\n  env.toKernelEnv.const2ModIdx"
+        },
+        {
+          "first_line": 900,
+          "last_line": 923,
+          "text": "@[inline] private def findAsyncConst? (env : Environment) (n : Name) (skipRealize := false) :\n    Option AsyncConst := do\n  if let some c := env.asyncConsts.find? n then\n    -- Constant for which an asynchronous elaboration task was spawned\n    -- (this is an optimized special case of the next branch)\n    return c\n  if let some c := env.asyncConsts.findRec? n then\n    -- Constant generated in a different environment branch\n    return c\n  if !skipRealize && isReservedName env n then\n    if let some c := env.allRealizations.get.find? n then\n      return c\n  -- Not in the kernel environment nor in the name prefix of a known environment branch: undefined\n  -- by `addDeclCore` invariant.\n  none\n\n/-- `findAsync?` after `base` access -/\nprivate def findAsyncCore? (env : Environment) (n : Name) (skipRealize := false) :\n    Option AsyncConstantInfo := do\n  if let some c := env.findAsyncConst? n (skipRealize := skipRealize) then\n    return c.constInfo\n  -- Also query local kernel map eventually; this should only be needed on `ofKernelEnv` results as\n  -- after importing, the `base` local map is and stays empty.\n  return .ofConstantInfo (← env.base.get env |>.constants.map₂.find? n)"
+        },
+        {
+          "first_line": 945,
+          "last_line": 999,
+          "text": "/--\nLooks up the given declaration name in the environment, avoiding forcing any in-progress elaboration\ntasks unless necessary. This can usually be done efficiently because `addConstAsync` ensures that\ndeclarations added in an environment branch have that branch's declaration name as a prefix, so we\nknow exactly what tasks to wait for to find a declaration. However, this is not true for\ndeclarations from `realizeConst`, which are not restricted to the current prefix, and reference to\nwhich may escape the branch(es) they have been realized on such as when looking into the type `Expr`\nof a declaration found on another branch. Thus when we cannot find the declaration using the fast\nprefix-based lookup, we fall back to waiting for and looking at the realizations from all branches.\nTo avoid this expensive search for realizations from other branches, `skipRealize` can be set to ensure\nnegative lookups are as fast as positive ones.\n\nUse `findTask` instead if any blocking should be avoided.\n-/\ndef findAsync? (env : Environment) (n : Name) (skipRealize := false) : Option AsyncConstantInfo := do\n  -- Avoid going through `AsyncConstantInfo` for `base` access\n  if let some c := env.base.get env |>.constants.map₁[n]? then\n    return .ofConstantInfo c\n  findAsyncCore? (skipRealize := skipRealize) env n\n\n/-- Like `findAsync?` but returns a task instead of resorting to blocking. -/\ndef findTask (env : Environment) (n : Name) (skipRealize := false) : Task (Option AsyncConstantInfo) := Id.run do\n  -- Avoid going through `AsyncConstantInfo` for `base` access\n  if let some c := env.base.get env |>.constants.map₁[n]? then\n    return .pure <| some <| .ofConstantInfo c\n  findTaskCore (skipRealize := skipRealize) env n\n\n/--\nLike `findAsync` but blocks on everything but the constant's body (if any), which is not accessible\nthrough the result.\n-/\ndef findConstVal? (env : Environment) (n : Name) (skipRealize := false) : Option ConstantVal := do\n  -- Avoid going through `AsyncConstantInfo` for `base` access\n  if let some c := env.base.get env |>.constants.map₁[n]? then\n    return c.toConstantVal\n  env.findAsyncCore? n (skipRealize := skipRealize) |>.map (·.toConstantVal)\n\n/-- Like `findAsync?`, but blocks until the constant's info is fully available.  -/\ndef find? (env : Environment) (n : Name) (skipRealize := false) : Option ConstantInfo := do\n  if let some c := env.base.get env |>.constants.map₁[n]? then\n    return c\n  env.findAsyncCore? n (skipRealize := skipRealize) |>.map (·.toConstantInfo)\n\n/-- Checks if, in the public scope (`Environment.isExporting`), the given name refers to a\ndefinition with a visible body, i.e. `ConstantInfo.hasValue`. Recall that outside the module\nsystem, this is any definition. -/\ndef hasExposedBody (env : Environment) (n : Name) : Bool :=\n  env.setExporting true |>.find? n |>.any (·.hasValue)\n\ndef getModuleIdxFor? (env : Environment) (declName : Name) : Option ModuleIdx :=\n  -- async constants are always from the current module\n  env.base.get env |>.const2ModIdx[declName]?\n\ndef isImportedConst (env : Environment) (declName : Name) : Bool :=\n  env.getModuleIdxFor? declName |>.isSome"
+        },
+        {
+          "first_line": 1299,
+          "last_line": 1314,
+          "text": "/--\nChecks whether `findAsync?` would return a result.\n\nNOTE: Unlike `findAsync`, this function defaults `skipRealize` to `true` to avoid unnecessary\nblocking on realizations, which should always be brought into scope by running `realizeConst`, which\ndoes its own, optimized existence check.\n-/\ndef contains (env : Environment) (n : Name) (skipRealize := true) : Bool :=\n  env.findAsync? (skipRealize := skipRealize) n |>.isSome\n\n/--\nChecks whether the given declaration is known on the current branch, in which case `findAsync?` will\nnot block.\n-/\ndef containsOnBranch (env : Environment) (n : Name) : Bool :=\n  (env.asyncConsts.find? n |>.isSome) || (env.base.get env).constants.contains n"
+        },
+        {
+          "first_line": 1384,
+          "last_line": 1385,
+          "text": "def getModuleIdx? (env : Environment) (moduleName : Name) : Option ModuleIdx :=\n  env.header.moduleName2Idx[moduleName]?"
+        },
+        {
+          "first_line": 2388,
+          "last_line": 2398,
+          "text": "private def ImportedModule.getData? (self : ImportedModule) (level : OLeanLevel) : Option ModuleData := do\n  -- Without the module system, we only have the exported level.\n  let level := if (← self.publicModule?).isModule then level else .exported\n  self.parts[level.ctorIdx]?.map (·.1)\n\n/-- The main module data that will eventually be used to construct the kernel environment. -/\nprivate def ImportedModule.mainModule? (self : ImportedModule) : Option ModuleData :=\n  if self.hasData then\n    self.getData? (if self.importAll then .private else .exported)\n  else\n    self.irParts.back?.map (·.1)"
+        },
+        {
+          "first_line": 2672,
+          "last_line": 2758,
+          "text": "def finalizeImport (s : ImportState) (imports : Array Import) (opts : Options) (trustLevel : UInt32 := 0)\n    (leakEnv loadExts : Bool) (level := OLeanLevel.private) (isModule := level != .private)\n    -- If true, prefer loading `.ir.sig` over `.ir` unless `import all`ed; used by leanir\n    (loadIRSig := false) :\n    IO Environment := do\n  let modules := s.moduleNames.filterMap (s.moduleNameMap[·]?)\n  let moduleData ← modules.mapM fun mod => do\n    let some data := mod.mainModule? |\n      throw <| IO.userError s!\"missing data file for module {mod.module}\"\n    return data\n  let irData ← modules.mapM fun mod => do\n    let some data := mod.irData? loadIRSig |\n      throw <| IO.userError s!\"missing IR data file for module {mod.module}\"\n    return data\n  let numPrivateConsts := moduleData.foldl (init := 0) fun numPrivateConsts data =>\n    numPrivateConsts + data.constants.size\n  let numExtraConsts := irData.foldl (init := 0) fun numExtraConsts data =>\n    numExtraConsts + data.extraConstNames.size\n  let numPublicConsts := modules.foldl (init := 0) fun numPublicConsts mod => Id.run do\n    if !mod.isExported then numPublicConsts else\n      let some data := mod.publicModule? | numPublicConsts\n      numPublicConsts + data.constants.size\n  let mut const2ModIdx : Std.HashMap Name ModuleIdx := Std.HashMap.emptyWithCapacity (capacity := numPrivateConsts + numExtraConsts)\n  let mut privateConstantMap : Std.HashMap Name ConstantInfo := Std.HashMap.emptyWithCapacity (capacity := numPrivateConsts)\n  let mut publicConstantMap : Std.HashMap Name ConstantInfo := Std.HashMap.emptyWithCapacity (capacity := numPublicConsts)\n  for h : modIdx in *...moduleData.size do\n    let data := moduleData[modIdx]\n    for cname in data.constNames, cinfo in data.constants do\n      match privateConstantMap.getThenInsertIfNew? cname cinfo with\n      | (cinfoPrev?, constantMap') =>\n        privateConstantMap := constantMap'\n        if let some cinfoPrev := cinfoPrev? then\n          -- Recall that the map has not been modified when `cinfoPrev? = some _`.\n          if subsumesInfo privateConstantMap cinfo cinfoPrev then\n            privateConstantMap := privateConstantMap.insert cname cinfo\n          else if !subsumesInfo privateConstantMap cinfoPrev cinfo then\n            throwAlreadyImported s const2ModIdx modIdx cname\n      const2ModIdx := const2ModIdx.insertIfNew cname modIdx\n    if let some data := irData[modIdx]? then\n      for cname in data.extraConstNames do\n        const2ModIdx := const2ModIdx.insertIfNew cname modIdx\n\n  if isModule then\n    for mod in modules.filter (·.isExported) do\n      let some data := mod.publicModule? | continue\n      for cname in data.constNames, cinfo in data.constants do\n        match publicConstantMap.getThenInsertIfNew? cname cinfo with\n        | (cinfoPrev?, constantMap') =>\n          publicConstantMap := constantMap'\n          if let some cinfoPrev := cinfoPrev? then\n            if subsumesInfo publicConstantMap cinfo cinfoPrev then\n              publicConstantMap := publicConstantMap.insert cname cinfo\n            -- no need to check for duplicates again, `privateConstMap` should be a superset\n\n  let exts ← mkInitialExtensionStates\n  let privateConstants : ConstMap := SMap.fromHashMap privateConstantMap false\n  let privateBase : Kernel.Environment := {\n    const2ModIdx, constants := privateConstants\n    quotInit        := !imports.isEmpty -- We assume `Init.Prelude` initializes quotient module\n    extensions      := exts\n    irBaseExts      := exts\n    extGens         := ← EnvExtension.ensureGensArraySize #[]\n    header     := {\n      trustLevel, imports, moduleData, isModule\n      modules      := modules.map (·.toEffectiveImport)\n      regions      := modules.flatMap (·.parts.map (·.2)) ++ modules.flatMap (·.irParts.map (·.2))\n    }\n  }\n  let publicConstants : ConstMap := SMap.fromHashMap publicConstantMap false\n  let publicBase := { privateBase with constants := publicConstants, header.regions := #[] }\n  let extensions ← setImportedEntries privateBase.extensions moduleData\n  -- fall back to basic data when not in server\n  let serverData := modules.mapIdx (fun idx mod => mod.serverData? level |>.getD moduleData[idx]!)\n  -- `serverData?` selects a different part than `mainModule?` only at `.server`: at `.private`,\n  -- `importModulesCore` loads every module as `importAll`. Assumes `level` is the `globalLevel`\n  -- the modules were loaded with.\n  let serverIsMain := level != .server\n  let irBaseExts ← setImportedIREntries privateBase.extensions irData\n  let serverBaseExts ←\n    if serverIsMain then pure extensions else setImportedEntries privateBase.extensions serverData\n  let privateBase := { privateBase with extensions, irBaseExts }\n  let mut env : Environment := {\n    base.private := privateBase\n    base.public  := publicBase\n    importRealizationCtx? := none\n    serverBaseExts\n  }"
+        }
+      ]
+    },
+    {
+      "path": "src/Lean/Data/SMap.lean",
+      "git_blob_sha": "d33b7e5f50662c7f54ec96cb02a1f246f0bf311f",
+      "url": "https://github.com/leanprover/lean4/blob/611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9/src/Lean/Data/SMap.lean",
+      "excerpts": [
+        {
+          "first_line": 20,
+          "last_line": 41,
+          "text": "/-- Staged map for implementing the Environment. The idea is to store\n   imported entries into a hashtable and local entries into a persistent hashtable.\n\n   Hypotheses:\n   - The number of entries (i.e., declarations) coming from imported files is much bigger than\n     the number of entries in the current file.\n   - HashMap is faster than PersistentHashMap.\n   - When we are reading imported files, we have exclusive access to the map, and efficient\n     destructive updates are performed.\n\n   Remarks:\n   - We never remove declarations from the Environment. In principle, we could support\n     deletion by using `(PHashMap α (Option β))` where the value `none` would indicate\n     that an entry was \"removed\" from the hashtable.\n   - We do not need additional bookkeeping for extracting the local entries.\n-/\nstructure SMap (α : Type u) (β : Type v) [BEq α] [Hashable α] where\n  stage₁ : Bool         := true\n  /-- Imported constants. -/\n  map₁   : Std.HashMap α β  := {}\n  /-- Local constants defined in the current module. -/\n  map₂   : PHashMap α β := {}"
+        },
+        {
+          "first_line": 49,
+          "last_line": 80,
+          "text": "@[inline] def fromHashMap (m : Std.HashMap α β) (stage₁ := true) : SMap α β :=\n  { map₁ := m, stage₁ := stage₁ }\n\n@[specialize] def insert : SMap α β → α → β → SMap α β\n  | ⟨true, m₁, m₂⟩, k, v  => ⟨true, m₁.insert k v, m₂⟩\n  | ⟨false, m₁, m₂⟩, k, v => ⟨false, m₁, m₂.insert k v⟩\n\n@[specialize] def insert' : SMap α β → α → β → SMap α β\n  | ⟨true, m₁, m₂⟩, k, v  => ⟨true, m₁.insert k v, m₂⟩\n  | ⟨false, m₁, m₂⟩, k, v => ⟨false, m₁, m₂.insert k v⟩\n\n@[specialize] def find? : SMap α β → α → Option β\n  | ⟨true, m₁, _⟩, k   => m₁[k]?\n  | ⟨false, m₁, m₂⟩, k => (m₂.find? k).orElse fun _ => m₁[k]?\n\n@[inline] def findD (m : SMap α β) (a : α) (b₀ : β) : β :=\n  (m.find? a).getD b₀\n\n@[inline] def find! [Inhabited β] (m : SMap α β) (a : α) : β :=\n  match m.find? a with\n  | some b => b\n  | none   => panic! \"key is not in the map\"\n\n@[specialize] def contains : SMap α β → α → Bool\n  | ⟨true, m₁, _⟩, k   => m₁.contains k\n  | ⟨false, m₁, m₂⟩, k => m₁.contains k || m₂.contains k\n\n/-- Similar to `find?`, but searches for result in the hashmap first.\n   So, the result is correct only if we never \"overwrite\" `map₁` entries using `map₂`. -/\n@[specialize] def find?' : SMap α β → α → Option β\n  | ⟨true, m₁, _⟩, k   => m₁[k]?\n  | ⟨false, m₁, m₂⟩, k => m₁[k]?.orElse fun _ => m₂.find? k"
+        },
+        {
+          "first_line": 99,
+          "last_line": 108,
+          "text": "@[inline] def foldStage2 {σ : Type w} (f : σ → α → β → σ) (s : σ) (m : SMap α β) : σ :=\n  m.map₂.foldl f s\n\n/-- Monadic fold over a staged map. -/\ndef foldM {m : Type w → Type w'} [Monad m]\n    (f : σ → α → β → m σ) (init : σ) (map : SMap α β) : m σ := do\n  map.map₂.foldlM f (← map.map₁.foldM f init)\n\ndef fold {σ : Type w} (f : σ → α → β → σ) (init : σ) (m : SMap α β) : σ :=\n  m.map₂.foldl f $ m.map₁.fold f init"
+        }
+      ]
+    },
+    {
+      "path": "src/Std/Data/HashMap/Basic.lean",
+      "git_blob_sha": "05c1543db5d9be997bf7b0682d0ee7ebe30cf358",
+      "url": "https://github.com/leanprover/lean4/blob/611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9/src/Std/Data/HashMap/Basic.lean",
+      "excerpts": [
+        {
+          "first_line": 215,
+          "last_line": 221,
+          "text": "@[inline, inherit_doc DHashMap.foldM] def foldM {m : Type w → Type w'}\n    [Monad m] {γ : Type w} (f : γ → α → β → m γ) (init : γ) (b : HashMap α β) : m γ :=\n  b.inner.foldM f init\n\n@[inline, inherit_doc DHashMap.fold] def fold {γ : Type w}\n    (f : γ → α → β → γ) (init : γ) (b : HashMap α β) : γ :=\n  b.inner.fold f init"
+        }
+      ]
+    },
+    {
+      "path": "src/Std/Data/DHashMap/Basic.lean",
+      "git_blob_sha": "539fba70eac1adac665bcce8b9c44b227da2bee5",
+      "url": "https://github.com/leanprover/lean4/blob/611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9/src/Std/Data/DHashMap/Basic.lean",
+      "excerpts": [
+        {
+          "first_line": 228,
+          "last_line": 234,
+          "text": "@[inline, inherit_doc Raw.foldM] def foldM (f : δ → (a : α) → β a → m δ)\n    (init : δ) (b : DHashMap α β) : m δ :=\n  b.1.foldM f init\n\n@[inline, inherit_doc Raw.fold] def fold (f : δ → (a : α) → β a → δ)\n    (init : δ) (b : DHashMap α β) : δ :=\n  b.1.fold f init"
+        }
+      ]
+    },
+    {
+      "path": "src/Lean/Util/CollectAxioms.lean",
+      "git_blob_sha": "e789f33849debe5cc1f1d9bc60aa3e54a56df0d9",
+      "url": "https://github.com/leanprover/lean4/blob/611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9/src/Lean/Util/CollectAxioms.lean",
+      "excerpts": [
+        {
+          "first_line": 101,
+          "last_line": 118,
+          "text": "/-- Look up pre-computed axioms for an imported declaration. -/\ndef ExportedAxiomsState.find? (s : ExportedAxiomsState) (env : Environment)\n    (c : Name) : Option (Array Name) :=\n  match env.getModuleIdxFor? c with\n  | some modIdx =>\n    if h : modIdx.toNat < s.importedModuleEntries.size then\n      match s.importedModuleEntries[modIdx].binSearch (c, #[]) (fun a b => Name.quickLt a.1 b.1) with\n      | some entry => some entry.2\n      | none       => none\n    else none\n  | none => none\n\n/--\nEnvironment extension that records axiom dependencies for all declarations in a module.\nEntries are computed once by `beforeExportFn` when the olean is serialized, not during\nelaboration. During elaboration, `collectAxioms` walks bodies directly. Downstream modules\nlook up pre-computed entries for imported declarations, so axiom collection never crosses\nmodule boundaries."
+        },
+        {
+          "first_line": 148,
+          "last_line": 160,
+          "text": "/-- Collect all axioms transitively used by a constant. -/\npublic def collectAxioms [Monad m] [MonadEnv m] (constName : Name) : m (Array Name) := do\n  let env ← getEnv\n  let privateEnv := env.setExporting false\n  let s := exportedAxiomsExt.getState (asyncMode := .mainOnly) env\n  return CollectAxioms.runM privateEnv do\n    CollectAxioms.collectAndGet s.find? constName\n\nend Lean\n"
+        }
+      ]
+    }
+  ]
+}

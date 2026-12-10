@@ -6,7 +6,32 @@ Licensed under the [Apache License, Version 2.0](LICENSE).
 
 Lean formalization of *S²-flows on bridgeless graphs*.
 
-The active blueprint has **761 actions and 2038 arrows: 618 Formalized, 134 Open and 9 Conditional**. The [initial-choice reduction](blueprint/evidence/initial-choice-simplification-20261210/mathematics.md) removes an unused stronger selector and uses the checked same-profile breaking and native interior proofs: **two fewer Open and one fewer Conditional obligation**, with no new action. The same initial witnesses and required critical bound are retained; all surviving frozen positions are unchanged.
+Supplementary [independent identity-face review and input-replay documentation](blueprint/evidence/identity-face-count-969b/README.md) records the unchanged original accepted proof inputs and preserves the earlier integration packets. It leaves the active proof graph and its geometry unchanged.
+
+The current active blueprint has **688 actions and 1697 arrows: 605 Formalized,
+79 Open and 4 Conditional**. The [nine-obligation continuation reduction](blueprint/evidence/proof-reduction-920f/README.md)
+removes **2 Open and 7 Conditional actions**, taking the fresh main integration
+baseline from **92 to 83 unfinished actions**. It derives the physical continuation
+equation from the same completed zero, proves homotopy-weight constancy by two
+explicit labelled homotopies, and applies seven accepted same-data theorems directly.
+Every surviving mathematical contract and prerequisite closure is preserved;
+no new action or status promotion is introduced. The recovered-index shortcut was
+rejected because its two relative-class carriers are not yet compared, and the
+original index action remains Open. The paper and the active graph are updated;
+this is a proof-plan reduction, not a new Lean compilation or a proof of the full theorem.
+
+
+At the [uniform-energy merge 0de5c122](https://github.com/gexahedron/unit-vector-flows-lean/commit/0de5c122393fa1a0a7ad9e4b5f973a2b122d461c), the blueprint had **733 actions and 1875 arrows: 613 Formalized, 108 Open and 12 Conditional**. The [uniform cylindrical continuation energy bound](docs/validation/cylindrical-continuation-energy-f3f9/README.md) is now Formalized with its original statement and all five prerequisites.
+
+The [further eleven-obligation reduction](blueprint/evidence/further-proof-reduction-7257/README.md) removes **11 additional Open actions: 108 → 97**, and reduces all unfinished actions **120 → 109**. After the subsequent raw-count reduction, the blueprint had **697 actions and 1740 arrows: 604 Formalized, 82 Open and 11 Conditional**. That pruning added no action and promoted none. All surviving prerequisite closures, selected witnesses and Conditional records are preserved; three explicit common-domain continuity/source-gauge corrections remain Open. The revised manuscript and all 88 manuscript reference searches are checked. The [preceding fifteen-action reduction](blueprint/evidence/proof-reduction-abd9/reconciled-summary.md) and parallel progress are preserved without duplicate credit.
+
+The [raw-count and same-map proof reduction](blueprint/evidence/proof-reduction-963e/README.md) removes **13 Open and 2 Conditional actions**, taking the current-main integration baseline from **108 to 93 unfinished actions**. It keeps the original graph target, selected witnesses and surviving Conditional premises, and confines eight remaining disc/index-two contracts to the selected local vertex datum. Ten unused already-Proved ancestors also leave the active graph; they receive no unfinished-work credit. The relative universal-surjectivity and identity-face contributions are preserved. The manuscript uses the kernel–image inclusion for strip-count operators, distinguishes independent end data, and states the additional hypotheses for its stronger corollaries.
+
+The [compact-escape implication](blueprint/evidence/compact-escape-20261210/mathematics.md) is now Formalized with its original first-countability and same-map subsequence-exclusion hypotheses. The accepted hosted proof adds no Open adapter; native exclusion, arc/ray constructions and collars retain their own obligations. The latest energy-convergence Conditional result and frozen geometry are preserved.
+
+The [whole-strip continuation preglue-closeness implication](docs/validation/continuation-preglue-closeness-69a1/README.md) is now **Conditional** for both signs and all nine original paper families. Residual-window vanishing and complete neck/tail confinement are derived from the original total-energy limit, retaining the same selected representatives and normalized necks. Its original broken-convergence and phase-normalization producers remain Open. This contribution adds no action and leaves Open plus Conditional unchanged.
+
+The [relative continuation universal-surjectivity contribution](docs/validation/relative-universal-f0de/README.md) makes `continuation-analysis--parameter-universal-onto` **Conditional**. At each original native zero with positive finite neck, it proves the full state/neck/relative derivative surjective from the native section/atlas and the Fredholm property of that same section's fixed-relative-parameter state-plus-neck derivative. The same packet, original weight, comparison members and complete chords are retained. This adds no action and leaves Open plus Conditional unchanged.
 
 The full theorem remains Open. [Earlier count summaries](blueprint/evidence/initial-choice-simplification-20261210/prior-readme-summaries.md) and the contribution notes below retain their historical scope; action counts do not measure mathematical completion.
 

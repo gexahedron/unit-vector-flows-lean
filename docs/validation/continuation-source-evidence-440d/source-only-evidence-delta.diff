@@ -1,0 +1,825 @@
+--- receive-hosted-checkpoint-v2.py
++++ receive-source-checkpoint-440d.py
+@@ -1,5 +1,5 @@
+ #!/usr/bin/env python3
+-"""Verify a complete standard CI checkpoint; retain only owned evidence.
++"""Verify complete source-only CI evidence for exactly Equation57 or Coherent12.
+ 
+ The result is transport/source-pin evidence, never mathematical acceptance.
+ An HTTPS URL is read only from --url-file, kept in memory, and never printed.
+@@ -27,59 +27,99 @@
+ 
+ SCHEMA = "jain-lean-checkpoint-v1"
+ REPOSITORY = "gexahedron/unit-vector-flows-lean"
+-ACTION = "continuation-maps--breaking-native-continuity"
+-OWN_PREFIX = "JainFirst.Unconditional.ContinuationNativeContinuity."
+-UPSTREAM_PREFIX = "JainFirst.Unconditional.ContinuationEquationContinuity."
+-OWNED = {OWN_PREFIX + n for n in (
+-    "Core", "Interfaces", "Families", "Paper", "EquationAdapter",
+-    "RetainedAdapter", "PaperAdapter", "CoherentAdapter", "Audit")}
+-# Exact dependency module names from reviewed Git blob fa670feae761236250f7d42f1429328ca5de2f98.
+-ADDED_ROOTS = {
+-    "JainFirst.Unconditional.ContinuationCoherentCorrections.Continuity",
+-    "JainFirst.Unconditional.ContinuationCoherentCorrections.Finite",
+-    "JainFirst.Unconditional.ContinuationCoherentCorrections.Framed",
+-    "JainFirst.Unconditional.ContinuationCoherentCorrections.FramedFinite",
+-    "JainFirst.Unconditional.ContinuationCoherentCorrections.FramedFiniteContinuity",
+-    "JainFirst.Unconditional.ContinuationCoherentCorrections.GaugeContinuity",
+-    "JainFirst.Unconditional.ContinuationCoherentCorrections.Newton",
+-    "JainFirst.Unconditional.ContinuationCoherentCorrections.OriginalContinuity",
+-    "JainFirst.Unconditional.ContinuationCoherentCorrections.PhaseContinuity",
+-    "JainFirst.Unconditional.ContinuationCoherentCorrections.PhaseFinite",
+-    "JainFirst.Unconditional.ContinuationCoherentCorrections.RegionalContinuity",
+-    "JainFirst.Unconditional.ContinuationPhysicalPhase.CompactAlignment",
+-    "JainFirst.Unconditional.ContinuationPhysicalPhase.CompactContinuity",
+-    "JainFirst.Unconditional.ContinuationPhysicalPhase.CompactNativeContinuity",
+-    "JainFirst.Unconditional.ContinuationPhysicalPhase.CompactPhase",
+-    "JainFirst.Unconditional.ContinuationPhysicalPhase.CompactReference",
+-    "JainFirst.Unconditional.ContinuationPhysicalPhase.CompactTube",
+-    "JainFirst.Unconditional.ContinuationPhysicalPhase.ComparisonContinuity",
+-    "JainFirst.Unconditional.ContinuationPhysicalPhase.ComponentDerivative",
+-    "JainFirst.Unconditional.ContinuationPhysicalPhase.ComponentTest",
+-    "JainFirst.Unconditional.ContinuationPhysicalPhase.DualContinuity",
+-    "JainFirst.Unconditional.ContinuationPhysicalPhase.FiniteProbeContinuity",
+-    "JainFirst.Unconditional.ContinuationPhysicalPhase.LinearSlice",
+-    "JainFirst.Unconditional.ContinuationPhysicalPhase.MovingAlignment",
+-    "JainFirst.Unconditional.ContinuationPhysicalPhase.MovingContinuity",
+-    "JainFirst.Unconditional.ContinuationPhysicalPhase.MovingNativeContinuity",
+-    "JainFirst.Unconditional.ContinuationPhysicalPhase.MovingPhase",
+-    "JainFirst.Unconditional.ContinuationPhysicalPhase.MovingReference",
+-    "JainFirst.Unconditional.ContinuationPhysicalPhase.MovingTube",
+-    "JainFirst.Unconditional.ContinuationPhysicalPhase.NativeContract",
+-    "JainFirst.Unconditional.ContinuationPhysicalPhase.NativeParameterPullback",
+-    "JainFirst.Unconditional.ContinuationPhysicalPhase.NativePhaseContinuity",
+-    "JainFirst.Unconditional.ContinuationPhysicalPhase.NativeProbeContinuity",
+-    "JainFirst.Unconditional.ContinuationPhysicalPhase.PaperPhaseContract",
+-    "JainFirst.Unconditional.ContinuationPhysicalPhase.PaperReferences",
+-    "JainFirst.Unconditional.ContinuationPhysicalPhase.PhysicalPullback",
+-    "JainFirst.Unconditional.ContinuationPhysicalPhase.Ray",
+-    "JainFirst.Unconditional.ContinuationPhysicalPhase.Readout",
+-    "JainFirst.Unconditional.ContinuationPhysicalPhase.ReferenceComponentTest",
+-    "JainFirst.Unconditional.ContinuationPhysicalPhase.ReferenceCovector",
+-    "JainFirst.Unconditional.ContinuationPhysicalPhase.ReferenceFrame",
+-    "JainFirst.Unconditional.ContinuationPhysicalPhase.ReferencePhase",
+-    "JainFirst.Unconditional.ContinuationPhysicalPhase.RotationAlignment",
+-    "JainFirst.Unconditional.ContinuationPhysicalPhase.SourceProbes",
++# Closed source-only presets; exact names, never caller-supplied counts.
++# Equation manifest34637f8f; coherent manifestc4a69d28 including CoreAudit440d4be1.
++SCOPE_PRESETS = {
++    "equation57": {
++        "action": "continuation-maps--breaking-equation-continuity",
++        "audit": "JainFirst.Unconditional.ContinuationEquationContinuity.Audit",
++        "roots": frozenset((
++            "JainFirst.Unconditional.ContinuationEquationContinuity.Audit",
++            "JainFirst.Unconditional.ContinuationEquationContinuity.CompactClass",
++            "JainFirst.Unconditional.ContinuationEquationContinuity.CompactContinuity",
++            "JainFirst.Unconditional.ContinuationEquationContinuity.CompactSelection",
++            "JainFirst.Unconditional.ContinuationEquationContinuity.CompactSourceGauge",
++            "JainFirst.Unconditional.ContinuationEquationContinuity.EquationCoefficientOffset",
++            "JainFirst.Unconditional.ContinuationEquationContinuity.EquationContinuity",
++            "JainFirst.Unconditional.ContinuationEquationContinuity.EquationGaugeContinuity",
++            "JainFirst.Unconditional.ContinuationEquationContinuity.EquationGaugeReaders",
++            "JainFirst.Unconditional.ContinuationEquationContinuity.EquationModel",
++            "JainFirst.Unconditional.ContinuationEquationContinuity.EquationNativeContinuity",
++            "JainFirst.Unconditional.ContinuationEquationContinuity.EquationOffset",
++            "JainFirst.Unconditional.ContinuationEquationContinuity.EquationRepresentative",
++            "JainFirst.Unconditional.ContinuationEquationContinuity.EquationRetainedOffset",
++            "JainFirst.Unconditional.ContinuationEquationContinuity.FrameJointSmooth",
++            "JainFirst.Unconditional.ContinuationEquationContinuity.FramesActual",
++            "JainFirst.Unconditional.ContinuationEquationContinuity.FramesBackground",
++            "JainFirst.Unconditional.ContinuationEquationContinuity.FramesCanonical",
++            "JainFirst.Unconditional.ContinuationEquationContinuity.FramesJetsBound",
++            "JainFirst.Unconditional.ContinuationEquationContinuity.FramesJetsCompact",
++            "JainFirst.Unconditional.ContinuationEquationContinuity.FramesJetsExterior",
++            "JainFirst.Unconditional.ContinuationEquationContinuity.FramesJetsFeatures",
++            "JainFirst.Unconditional.ContinuationEquationContinuity.FramesJetsFixed",
++            "JainFirst.Unconditional.ContinuationEquationContinuity.FramesJetsMoving",
++            "JainFirst.Unconditional.ContinuationEquationContinuity.FramesJetsMovingCore",
++            "JainFirst.Unconditional.ContinuationEquationContinuity.FramesJetsMovingExterior",
++            "JainFirst.Unconditional.ContinuationEquationContinuity.FramesJetsMovingReadout",
++            "JainFirst.Unconditional.ContinuationEquationContinuity.FramesJetsReadout",
++            "JainFirst.Unconditional.ContinuationEquationContinuity.FramesNaturality",
++            "JainFirst.Unconditional.ContinuationEquationContinuity.FramesProjection",
++            "JainFirst.Unconditional.ContinuationEquationContinuity.FramesProjectionProfiles",
++            "JainFirst.Unconditional.ContinuationEquationContinuity.FramesRawJoint",
++            "JainFirst.Unconditional.ContinuationEquationContinuity.FramesSections",
++            "JainFirst.Unconditional.ContinuationEquationContinuity.FramesSplice",
++            "JainFirst.Unconditional.ContinuationEquationContinuity.JointStripJets",
++            "JainFirst.Unconditional.ContinuationEquationContinuity.MovingCanonical",
++            "JainFirst.Unconditional.ContinuationEquationContinuity.MovingClass",
++            "JainFirst.Unconditional.ContinuationEquationContinuity.MovingContinuity",
++            "JainFirst.Unconditional.ContinuationEquationContinuity.MovingEquationContinuity",
++            "JainFirst.Unconditional.ContinuationEquationContinuity.MovingJetsBound",
++            "JainFirst.Unconditional.ContinuationEquationContinuity.MovingJetsFixed",
++            "JainFirst.Unconditional.ContinuationEquationContinuity.MovingPaper",
++            "JainFirst.Unconditional.ContinuationEquationContinuity.MovingSections",
++            "JainFirst.Unconditional.ContinuationEquationContinuity.MovingSourceGauge",
++            "JainFirst.Unconditional.ContinuationEquationContinuity.MovingSpliceFormula",
++            "JainFirst.Unconditional.ContinuationEquationContinuity.NativeTube",
++            "JainFirst.Unconditional.ContinuationEquationContinuity.OffsetSupport",
++            "JainFirst.Unconditional.ContinuationEquationContinuity.Paper",
++            "JainFirst.Unconditional.ContinuationEquationContinuity.PaperCompact",
++            "JainFirst.Unconditional.ContinuationEquationContinuity.PaperStatement",
++            "JainFirst.Unconditional.ContinuationEquationContinuity.Preglue",
++            "JainFirst.Unconditional.ContinuationEquationContinuity.PreglueCompactification",
++            "JainFirst.Unconditional.ContinuationEquationContinuity.PreglueJoint",
++            "JainFirst.Unconditional.ContinuationEquationContinuity.PreglueJointSmooth",
++            "JainFirst.Unconditional.ContinuationEquationContinuity.PreglueSmooth",
++            "JainFirst.Unconditional.ContinuationEquationContinuity.Retained",
++            "JainFirst.Unconditional.ContinuationEquationContinuity.StripJetTranslation",
++        )),
++    },
++    "coherent12": {
++        "action": "continuation-maps--breaking-coherent-corrections",
++        "audit": "JainFirst.Unconditional.ContinuationCoherentCorrections.CoreAudit440d",
++        "roots": frozenset((
++            "JainFirst.Unconditional.ContinuationCoherentCorrections.Continuity",
++            "JainFirst.Unconditional.ContinuationCoherentCorrections.CoreAudit440d",
++            "JainFirst.Unconditional.ContinuationCoherentCorrections.Finite",
++            "JainFirst.Unconditional.ContinuationCoherentCorrections.Framed",
++            "JainFirst.Unconditional.ContinuationCoherentCorrections.FramedFinite",
++            "JainFirst.Unconditional.ContinuationCoherentCorrections.FramedFiniteContinuity",
++            "JainFirst.Unconditional.ContinuationCoherentCorrections.GaugeContinuity",
++            "JainFirst.Unconditional.ContinuationCoherentCorrections.Newton",
++            "JainFirst.Unconditional.ContinuationCoherentCorrections.OriginalContinuity",
++            "JainFirst.Unconditional.ContinuationCoherentCorrections.PhaseContinuity",
++            "JainFirst.Unconditional.ContinuationCoherentCorrections.PhaseFinite",
++            "JainFirst.Unconditional.ContinuationCoherentCorrections.RegionalContinuity",
++        )),
++    },
+ }
++
++
++def scope_for(pins):
++    name = pins.get("scope_preset")
++    require(isinstance(name, str) and name in SCOPE_PRESETS, "Unknown/missing source-only scope preset")
++    return SCOPE_PRESETS[name]
++
++
+ FACETS = (".olean", ".olean.private", ".olean.server", ".ilean", ".ir", ".ir.sig")
+ HEX = re.compile(r"[0-9a-f]{64}")
+ COMMIT = re.compile(r"[0-9a-f]{40}")
+@@ -325,6 +365,7 @@
+ 
+ 
+ def validate_pins(pins, artifact_raw, artifact, run_raw, run, mode):
++    scope = scope_for(pins)
+     require(pins.get("schema") == "jain-440d-hosted-receiver-pins/v1", "Unsupported expected-pin schema")
+     require(pins["repository"] == REPOSITORY, "Wrong expected repository")
+     require(sha(artifact_raw) == pins["artifact_metadata_sha256"]
+@@ -335,11 +376,9 @@
+     for key in ("head_sha", "integration_commit", "owned_source_commit", "validation_tree", "integration_tree"):
+         require(COMMIT.fullmatch(pins[key] or ""), "Invalid expected Git pin")
+     sources = pins["source_sha256"]
+-    require(isinstance(sources, dict) and len(sources) == 110 and OWNED | ADDED_ROOTS <= sources.keys(),
+-            "Expected scope must contain all 110 roots, owned 9, and the exact 44 added dependencies")
++    require(isinstance(sources, dict) and set(sources) == scope["roots"],
++            "Expected source names must equal the exact selected preset")
+     require(all(MODULE.fullmatch(m) and HEX.fullmatch(h or "") for m, h in sources.items()), "Invalid source-binding map")
+-    require(all(m.startswith(UPSTREAM_PREFIX) for m in sources.keys() - OWNED - ADDED_ROOTS),
+-            "Unexpected root outside the owned, Equation, or exact added-dependency scope")
+     require(run["id"] == pins["run_id"] and run["run_attempt"] == pins["run_attempt"]
+             and run["head_sha"] == pins["head_sha"] and run["event"] == "pull_request"
+             and run["path"] == ".github/workflows/lean-ci.yml"
+@@ -360,6 +399,7 @@
+ 
+ 
+ def report_checks(stage, prefix, marker, pins, mode):
++    scope = scope_for(pins)
+     def read(name, required=True):
+         path = stage / prefix / name
+         if not path.exists():
+@@ -368,12 +408,12 @@
+         return load_small(path)[1]
+     plan = read("plan.json")
+     require(plan["schema"] == SCHEMA and plan["source_commit"] == pins["integration_commit"]
+-            and plan["action"] == ACTION and plan["whole_project"] is False,
++            and plan["action"] == scope["action"] and plan["whole_project"] is False,
+             "Standard plan provenance/action mismatch")
+     roots = set(pins["source_sha256"])
+-    require(len(plan["roots"]) == 110 and set(plan["roots"]) == roots
++    require(len(plan["roots"]) == len(scope["roots"]) and set(plan["roots"]) == roots
+             and plan["source_sha256"] == pins["source_sha256"]
+-            and plan["audits"] == [OWN_PREFIX + "Audit"], "Actual standard 110-root plan differs from expected pins")
++            and plan["audits"] == [scope["audit"]], "Actual standard preset plan differs from expected pins")
+     summary = read("summary.json")
+     require(summary["schema"] == SCHEMA and summary["identity"] == marker["identity"]
+             and summary["plan"] == plan, "Control summary identity/plan mismatch")
+@@ -403,18 +443,18 @@
+     if results:
+         require(results["audits"] == plan["audits"], "Compiler audit-list mismatch")
+     if inherited:
+-        require(len(inherited["owned_roots"]) == 110 and set(inherited["owned_roots"]) == roots,
+-                "Inherited-input scope differs from actual 110 roots")
++        require(len(inherited["owned_roots"]) == len(scope["roots"]) and set(inherited["owned_roots"]) == roots,
++                "Inherited-input scope differs from actual preset roots")
+         for path, info in inherited["borrowed"].items():
+             require("/strict/" in path and HEX.fullmatch(info["sha256"] or ""), "Invalid inherited facet record")
+             relative = path.split("/strict/", 1)[1]; safe_name(relative)
+             require(not any(relative.startswith(m.replace(".", "/") + ".") for m in roots),
+                     "Owned cached facet recorded as inherited")
+-    reported_pass = (len(records) == 110 and all(r["status"] == "passed" for r in records)
++    reported_pass = (len(records) == len(scope["roots"]) and all(r["status"] == "passed" for r in records)
+         and inherited is not None and inherited["inputs_stable"] is True
+         and summary["status"] == "strict-roots-passed-review-required" and summary["exit_code"] == 0)
+-    require(mode != "final" or reported_pass, "Final mode requires the complete reported 110-root fresh pass")
+-    return {"actual_gate_roots": plan["roots"], "actual_gate_root_count": 110,
++    require(mode != "final" or reported_pass, "Final mode requires the complete reported preset fresh pass")
++    return {"actual_gate_roots": plan["roots"], "actual_gate_root_count": len(scope["roots"]),
+         "actual_audits": plan["audits"], "reported_record_count": len(records),
+         "reported_complete_fresh_pass": reported_pass, "control_status": summary["status"]}
+ 
+@@ -434,6 +474,8 @@
+ def receive(pins_path, artifact_path, run_path, output, *, local_zip=None, url_file=None,
+             mode="final", max_selected_bytes=256 * MIB):
+     pins_raw, pins = load_small(pins_path)
++    scope = scope_for(pins)
++    owned = scope["roots"]
+     artifact_raw, artifact = load_small(artifact_path)
+     run_raw, run = load_small(run_path)
+     producer = validate_pins(pins, artifact_raw, artifact, run_raw, run, mode)
+@@ -523,8 +565,8 @@
+                                 require(len(run_prefixes) == 1, "Checkpoint must contain one actual latest run")
+                                 prefix = run_prefixes.pop()
+                                 metadata = {prefix + "/" + n for n in ("plan.json", "summary.json", "strict-results.json", "strict-inherited.json")}
+-                                logs = {prefix + "/logs/" + m + ".log" for m in OWNED}
+-                                outputs = {prefix + "/strict/" + m.replace(".", "/") + s for m in OWNED for s in FACETS}
++                                logs = {prefix + "/logs/" + m + ".log" for m in owned}
++                                outputs = {prefix + "/strict/" + m.replace(".", "/") + s for m in owned for s in FACETS}
+                                 selected = (metadata | logs | outputs) & inventory.keys()
+                                 if mode == "final":
+                                     require(metadata | logs | outputs <= inventory.keys(), "Final selected owned evidence is incomplete")
+@@ -562,7 +604,7 @@
+         reported = report_checks(stage, prefix, marker, pins, mode)
+         save("provider/artifact.json", artifact_raw); save("provider/run.json", run_raw); save("expected-pins.json", pins_raw)
+         actual_roots, complete_roots, log_count, facet_count = [], [], 0, 0
+-        for module in sorted(OWNED):
++        for module in sorted(owned):
+             has_log = prefix + "/logs/" + module + ".log" in exported
+             facets = sum(prefix + "/strict/" + module.replace(".", "/") + suffix in exported for suffix in FACETS)
+             log_count += int(has_log); facet_count += facets
+@@ -580,7 +622,8 @@
+             "range_block_bytes": source.block_size, "range_block_count": len(source.blocks),
+             "range_block_hashes_sha256": sha(json.dumps(source.blocks).encode()),
+             "read_requests": source.requests, "read_bytes_including_reverification": source.transferred,
+-            "intended_owned_roots": sorted(OWNED), "intended_owned_root_count": 9,
++            "scope_preset": pins["scope_preset"],
++            "intended_owned_roots": sorted(owned), "intended_owned_root_count": len(owned),
+             "exported_owned_roots": actual_roots, "exported_owned_root_count": len(actual_roots),
+             "complete_owned_roots": complete_roots, "complete_owned_root_count": len(complete_roots),
+             "exported_owned_log_count": log_count, "exported_owned_facet_count": facet_count,
+--- hosted-log-transport-v2.py
++++ hosted-source-transport-440d.py
+@@ -13,7 +13,8 @@
+ import tarfile
+ import tempfile
+ 
+-RECEIVER_SHA = "963eac162777b8fa7af381b612fde3d1546cfce7edc5b3bbdd6b546059420162"
++RECEIVER_SHA = "7971f3741dd2a537f6f1d7f30a14baaba00fad812227c1acbf60bf000d9bbb95"
++SCOPE_COUNTS = {"equation57": 57, "coherent12": 12}
+ BUDGET = 2_490_000  # plus small framing; below observed 3,250,278-byte connector result
+ MAX_PARTS = 32
+ MAX_ARCHIVE = 16 * 1024**2
+@@ -34,7 +35,7 @@
+     Path(path).write_text(json.dumps(value, sort_keys=True, indent=2, ensure_ascii=False, allow_nan=False) + "\n", encoding="utf-8")
+ 
+ def receiver():
+-    path = Path(__file__).with_name("receive-hosted-checkpoint-v2.py")
++    path = Path(__file__).with_name("receive-source-checkpoint-440d.py")
+     require(digest(path) == RECEIVER_SHA, "Reviewed receiver bytes differ")
+     spec = importlib.util.spec_from_file_location("reviewed_receiver", path)
+     module = importlib.util.module_from_spec(spec)
+@@ -129,15 +130,18 @@
+ 
+ def prepare(directory, zip_path, destination):
+     r, paths, pins = inputs(directory)
++    scope = r.scope_for(pins)
++    count = len(scope["roots"])
+     destination = Path(destination)
+     verified = destination.with_name(destination.name + "-verified")
+     require(not destination.exists() and not verified.exists(), "Reception destination already exists")
+     result = r.receive(*paths, verified, local_zip=Path(zip_path), mode="final")
+     Path(zip_path).unlink()
+     require(result["receiver_sha256"] == RECEIVER_SHA and result["reported_complete_fresh_pass"]
+-            and result["actual_gate_root_count"] == 110 and result["complete_owned_root_count"] == 9
+-            and result["exported_owned_log_count"] == 9 and result["exported_owned_facet_count"] == 54,
+-            "Complete original 110-root gate or owned 9-module output scope differs")
++            and result["scope_preset"] == pins["scope_preset"]
++            and result["actual_gate_root_count"] == count and result["complete_owned_root_count"] == count
++            and result["exported_owned_log_count"] == count and result["exported_owned_facet_count"] == 6 * count,
++            "Complete original gate or selected source-only preset output scope differs")
+     files = {}
+     for path in verified.rglob("*"):
+         require(not path.is_symlink(), "Receiver output contains a link")
+@@ -147,7 +151,7 @@
+     for name, row in result["exported_files"].items():
+         require(files[name] == row, "Receiver output changed")
+     consumer = {key: os.environ.get(key) for key in ("GITHUB_REPOSITORY", "GITHUB_RUN_ID", "GITHUB_RUN_ATTEMPT", "GITHUB_SHA")}
+-    manifest = {"schema": "jain-440d-owned-consumer-manifest/v1", "files": files, "consumer": consumer,
++    manifest = {"schema": "jain-440d-owned-consumer-manifest/v1", "scope_preset": pins["scope_preset"], "files": files, "consumer": consumer,
+         "producer_run_id": pins["run_id"], "producer_attempt": pins["run_attempt"],
+         "producer_integration_commit": pins["integration_commit"], "actual_gate_roots": result["actual_gate_roots"],
+         "exported_owned_roots": result["exported_owned_roots"], "receiver_sha256": RECEIVER_SHA,
+@@ -171,37 +175,41 @@
+     prefixes = [name[:-len("/plan.json")] for name in files if name.startswith("runs/") and name.endswith("/plan.json")]
+     require(len(prefixes) == 1, "Unexpected original run prefix")
+     prefix = prefixes[0]
+-    audit = prefix + "/logs/JainFirst.Unconditional.ContinuationNativeContinuity.Audit.log"
++    audit = prefix + "/logs/" + scope["audit"] + ".log"
+     metadata = ["receiver-report.json", "consumer-manifest.json"] + [
+         prefix + "/" + name for name in ("plan.json", "summary.json", "strict-results.json", "strict-inherited.json")
+     ] + ["provider/artifact.json", "provider/run.json", "expected-pins.json"]
+     other_logs = sorted(name for name in files if name.startswith(prefix + "/logs/") and name != audit)
+     text_names = [audit, *metadata, *other_logs]
+-    require(len(other_logs) == 8 and all((verified / name).is_file() for name in text_names), "Required complete text evidence is missing")
++    require(len(other_logs) == count - 1 and all((verified / name).is_file() for name in text_names), "Required complete text evidence is missing")
+     parts, payload_hash, payload_bytes = split_payload(protocol(verified, text_names, archive, archive_info), destination)
+     for name, row in files.items():
+         require((verified / name).stat().st_size == row["bytes"] and digest(verified / name) == row["sha256"], "Verified evidence changed during packaging")
+-    report = {"schema": "jain-440d-log-transport/v1", "consumer": consumer, **archive_info,
++    report = {"schema": "jain-440d-log-transport/v1", "scope_preset": pins["scope_preset"], "consumer": consumer, **archive_info,
+         "payload_sha256": payload_hash, "payload_bytes": payload_bytes, "parts": parts,
+         "part_count": len(parts), "text_files": [{"path": name, "bytes": (verified / name).stat().st_size,
+             "sha256": digest(verified / name)} for name in text_names],
+-        "actual_gate_roots": 110, "owned_roots": 9, "proof_acceptance": "independent-review-required",
++        "actual_gate_roots": count, "owned_roots": count, "proof_acceptance": "independent-review-required",
+         "observed_connector_bytes": 3250278, "body_weight_budget": BUDGET,
+         "limit_note": "Empirical successful response, not a documented connector ceiling; all markers and hashes must verify."}
+     write_json(destination / "transport.json", report)
+-    shutil.copyfile(__file__, destination / "hosted-log-transport-v2.py")
++    shutil.copyfile(__file__, destination / "hosted-source-transport-440d.py")
+     if "GITHUB_OUTPUT" in os.environ:
+         with Path(os.environ["GITHUB_OUTPUT"]).open("a") as output:
+             output.write("split=" + ("true" if len(parts) > 1 else "false") + "\n")
+             output.write("remaining=" + compact(list(range(1, len(parts))) or [0]) + "\n")
+     print(framing("TRANSPORT_READY", {key: report[key] for key in (
+-        "archive_sha256", "archive_bytes", "payload_sha256", "payload_bytes", "part_count", "actual_gate_roots", "owned_roots")}))
++        "scope_preset", "archive_sha256", "archive_bytes", "payload_sha256", "payload_bytes", "part_count", "actual_gate_roots", "owned_roots")}))
+     return report
+ 
+ def checked_part(directory, index):
+     directory = Path(directory)
+     report = json.loads((directory / "transport.json").read_text())
+     require(report["schema"] == "jain-440d-log-transport/v1" and 0 <= index < report["part_count"] <= MAX_PARTS, "Invalid transport part")
++    scope = report.get("scope_preset")
++    require(isinstance(scope, str) and scope in SCOPE_COUNTS
++            and report["actual_gate_roots"] == SCOPE_COUNTS[scope]
++            and report["owned_roots"] == SCOPE_COUNTS[scope], "Unknown/mismatched source-only transport scope")
+     part = report["parts"][index]
+     require(part["index"] == index and part["path"] == f"part-{index:03d}.txt" and part["weighted_log_bytes"] <= BUDGET, "Part descriptor differs")
+     path = directory / part["path"]
+@@ -215,7 +223,7 @@
+ 
+ def emit(directory, index):
+     report, part, data = checked_part(directory, index)
+-    framing_data = {key: report[key] for key in ("consumer", "archive_sha256", "archive_bytes", "payload_sha256", "payload_bytes", "part_count")}
++    framing_data = {key: report[key] for key in ("scope_preset", "consumer", "archive_sha256", "archive_bytes", "payload_sha256", "payload_bytes", "part_count")}
+     framing_data.update(part=part)
+     print(framing("EXPORT_BEGIN", framing_data), flush=True)
+     import sys
+@@ -223,7 +231,8 @@
+     sys.stdout.buffer.flush()
+     print(framing("EXPORT_END", framing_data), flush=True)
+ 
+-def selftest():
++def selftest(scope_preset):
++    count = SCOPE_COUNTS[scope_preset]
+     import contextlib
+     import io
+     value = ('∀ x, 𝒥 x → β.\r\n"quoted" slash\\\tend\n' * 37).encode("utf-8")
+@@ -246,7 +255,8 @@
+         info = {"archive_bytes": len(binary), "archive_sha256": digest(archive)}
+         parts, sha, size = split_payload(protocol(root, ["audit.log"], archive, info), directory, budget=8192)
+         require(len(parts) > 1 and len(binary) > 48 * 1024, "Cross-boundary fixture was not exercised")
+-        report = {"schema": "jain-440d-log-transport/v1", "consumer": {"fixture": True},
++        report = {"schema": "jain-440d-log-transport/v1", "scope_preset": scope_preset,
++            "actual_gate_roots": count, "owned_roots": count, "consumer": {"fixture": True},
+             **info, "payload_sha256": sha, "payload_bytes": size, "part_count": len(parts), "parts": parts}
+         write_json(directory / "transport.json", report)
+         recovered = []
+@@ -295,7 +305,7 @@
+             pass
+         else:
+             raise ValueError("Changed-part rejection failed")
+-    print(PREFIX + "SELFTEST passed; actual generator/emitter, Unicode/CRLF, binary read boundary, hashes; no network or Lean")
++    print(PREFIX + "SELFTEST " + scope_preset + " passed; actual generator/emitter, Unicode/CRLF, binary read boundary, hashes; no network or Lean")
+ 
+ def main():
+     parser = argparse.ArgumentParser(description=__doc__)
+@@ -318,7 +328,8 @@
+     elif args.command == "emit":
+         emit(args.out, args.part)
+     else:
+-        selftest()
++        for scope_preset in SCOPE_COUNTS:
++            selftest(scope_preset)
+ 
+ if __name__ == "__main__":
+     main()
+--- hosted-log-parser-v2.js
++++ hosted-source-parser-440d.js
+@@ -1,3 +1,5 @@
++const SOURCE_SCOPE_COUNTS = Object.freeze({equation57:57,coherent12:12});
++
+ function sha256Bytes(bytes) {
+   if (!(bytes instanceof Uint8Array) || bytes.length > 256 * 1024 * 1024) throw new Error("Invalid bounded byte input");
+   const K = [0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2];
+@@ -69,6 +71,8 @@
+ function parseHostedEvidenceLogs(logs, expected) {
+   requireEvidence(Array.isArray(logs) && logs.length>0 && logs.length<=32,"Expected1to32 job logs");
+   requireEvidence(expected&&expected.consumer&&Number.isInteger(expected.receive_job_id),"Expected independently pinned consumer/run binding");
++  requireEvidence(typeof expected.scope_preset==="string"&&Object.hasOwn(SOURCE_SCOPE_COUNTS,expected.scope_preset),"Unknown/missing source-only scope preset");
++  const count=SOURCE_SCOPE_COUNTS[expected.scope_preset];
+   const keys=["GITHUB_REPOSITORY","GITHUB_RUN_ID","GITHUB_RUN_ATTEMPT","GITHUB_SHA"];
+   requireEvidence(Object.keys(expected.consumer).length===4&&keys.every(k=>typeof expected.consumer[k]==="string")&&/^[0-9]+$/.test(expected.consumer.GITHUB_RUN_ID)&&/^[0-9]+$/.test(expected.consumer.GITHUB_RUN_ATTEMPT)&&/^[0-9a-f]{40}$/.test(expected.consumer.GITHUB_SHA),"Invalid expected consumer identity");
+   const parts=new Map(),ready=[],jobIds=new Set(); let common=null;
+@@ -103,10 +107,11 @@
+     common=c;parts.set(part.index,{text,job_id:item.job_id,descriptor:part});
+   }
+   requireEvidence(parts.size===common.part_count,"Missing transport part");
++  requireEvidence(common.scope_preset===expected.scope_preset,"Transport scope differs from independently pinned preset");
+   requireEvidence(common.consumer&&Object.keys(common.consumer).length===4&&keys.every(k=>common.consumer[k]===expected.consumer[k]),"Consumer differs from independently pinned run/integration");
+   requireEvidence(parts.get(0)?.job_id===expected.receive_job_id&&ready.length===1&&ready[0].job_id===expected.receive_job_id,"Part0/ready marker is not from the pinned receiving job");
+   const anchor=ready[0].value;
+-  requireEvidence(["archive_bytes","archive_sha256","payload_bytes","payload_sha256","part_count"].every(k=>anchor[k]===common[k])&&anchor.actual_gate_roots===110&&anchor.owned_roots===9,"Receiving-job transport anchor differs");
++  requireEvidence(["archive_bytes","archive_sha256","payload_bytes","payload_sha256","part_count"].every(k=>anchor[k]===common[k])&&anchor.scope_preset===common.scope_preset&&anchor.actual_gate_roots===count&&anchor.owned_roots===count,"Receiving-job transport anchor differs");
+   const ordered=Array.from({length:common.part_count},(_,i)=>{requireEvidence(parts.has(i),"Missing part sequence");return parts.get(i);});
+   const raw=ordered.map(x=>x.text).join(""); const rawBytes=utf8Bytes(raw);
+   requireEvidence(rawBytes.length===common.payload_bytes&&sha256Bytes(rawBytes)===common.payload_sha256,"Complete payload digest mismatch");
+@@ -149,13 +154,14 @@
+   requireEvidence(stage==="complete"&&!current,"Incomplete transport payload");
+   const base64=b64.join(""),bytes=decodeBase64(base64);
+   requireEvidence(bytes.length===common.archive_bytes&&bytes.length<=16*1024*1024&&sha256Bytes(bytes)===common.archive_sha256,"Owned archive digest/size mismatch");
+-  return {schema:"jain-440d-cloud-received-log-transport/v1",transport_verification:"all-parts-full-text-and-archive-digests-verified",proof_acceptance:"independent-review-required",consumer:common.consumer,
++  return {schema:"jain-440d-cloud-received-log-transport/v1",transport_verification:"all-parts-full-text-and-archive-digests-verified",proof_acceptance:"independent-review-required",scope_preset:common.scope_preset,consumer:common.consumer,
+     archive_bytes:bytes.length,archive_sha256:common.archive_sha256,archive_base64:base64,payload_sha256:common.payload_sha256,payload_bytes:common.payload_bytes,
+     parts:ordered.map(x=>({job_id:x.job_id,...x.descriptor})),files};
+ }
+ 
+ 
+-function selftestHostedEvidenceParser() {
++function selftestSourcePreset(scope_preset) {
++  const count=SOURCE_SCOPE_COUNTS[scope_preset];
+   const compact=v=>JSON.stringify(v,Object.keys(v).sort()).replace(/[\u007f-\uffff]/g,c=>"\\u"+c.charCodeAt(0).toString(16).padStart(4,"0"));
+   const jsonString=v=>JSON.stringify(v).replace(/[\u007f-\uffff]/g,c=>"\\u"+c.charCodeAt(0).toString(16).padStart(4,"0"));
+   const original='∀ α → β 😀\r\nquotes" slash\\\t\n';
+@@ -175,14 +181,14 @@
+     "JAIN440D_ARCHIVE_END "+compact({...ainfo,segments:1})];
+   const payload=lines.join("\n")+"\n";
+   const consumer={GITHUB_REPOSITORY:"gexahedron/unit-vector-flows-lean",GITHUB_RUN_ID:"123",GITHUB_RUN_ATTEMPT:"1",GITHUB_SHA:"0".repeat(40)};
+-  const expected={consumer,receive_job_id:1000};
+-  const common={consumer,...ainfo,payload_bytes:utf8Bytes(payload).length,payload_sha256:sha256Bytes(utf8Bytes(payload)),part_count:2};
++  const expected={consumer,receive_job_id:1000,scope_preset};
++  const common={scope_preset,consumer,...ainfo,payload_bytes:utf8Bytes(payload).length,payload_sha256:sha256Bytes(utf8Bytes(payload)),part_count:2};
+   const groups=[lines.slice(0,3),lines.slice(3)];
+   const logs=groups.map((rows,index)=>{
+     const text=rows.join("\n")+"\n", bytes=utf8Bytes(text);
+     const part={index,path:"part-"+String(index).padStart(3,"0")+".txt",bytes:bytes.length,lines:rows.length,weighted_log_bytes:bytes.length+64*rows.length,sha256:sha256Bytes(bytes)};
+     const frame=JSON.stringify({...common,part});
+-    const ready={...ainfo,payload_bytes:common.payload_bytes,payload_sha256:common.payload_sha256,part_count:2,actual_gate_roots:110,owned_roots:9};
++    const ready={...ainfo,payload_bytes:common.payload_bytes,payload_sha256:common.payload_sha256,part_count:2,scope_preset,actual_gate_roots:count,owned_roots:count};
+     const log=["ordinary log",...(index===0?["JAIN440D_TRANSPORT_READY "+JSON.stringify(ready)]:[]),"JAIN440D_EXPORT_BEGIN "+frame,...rows,"JAIN440D_EXPORT_END "+frame,"post job"];
+     return {job_id:1000+index,content:log.map(s=>"2026-12-10T00:00:00.1234567Z "+s).join("\r\n")+"\r\n"};
+   });
+@@ -190,22 +196,23 @@
+   requireEvidence(result.files[info.path].text===original && result.archive_base64===b64&&result.parts.length===2,"Complete fixture roundtrip failed");
+   const negative=[
+     logs.slice(0,1),
+-    [{...logs[0],content:logs[0].content.replace('"actual_gate_roots":110','"actual_gate_roots":65')},logs[1]],
+-    [{...logs[0],content:logs[0].content.replace('"owned_roots":9','"owned_roots":8')},logs[1]],
++    [{...logs[0],content:logs[0].content.replace('"actual_gate_roots":'+count,'"actual_gate_roots":110')},logs[1]],
++    [{...logs[0],content:logs[0].content.replace('"owned_roots":'+count,'"owned_roots":9')},logs[1]],
+     [logs[0],logs[0]],
+     [logs[0],{...logs[1],content:logs[1].content.replace("JAIN440D_TEXT 1","JAIN440D_TEXT 9")}],
+     [logs[0],{...logs[1],content:logs[1].content.replace("JAIN440D_EXPORT_END ","JAIN440D_MISSING_END ")}],
+     [logs[0],{...logs[1],content:logs[1].content.replace(b64,b64.slice(0,-4)+"AAAA")}]
+   ];
+   for(const bad of negative) { let rejected=false;try{parseHostedEvidenceLogs(bad,expected);}catch{rejected=true;} requireEvidence(rejected,"Malformed/missing/tampered fixture accepted"); }
+-  for(const badExpected of [{...expected,receive_job_id:999},{...expected,consumer:{...consumer,GITHUB_RUN_ID:"124"}}]){let rejected=false;try{parseHostedEvidenceLogs(logs,badExpected);}catch{rejected=true;}requireEvidence(rejected,"Foreign consumer/receiving job accepted");}
++  for(const badExpected of [{...expected,receive_job_id:999},{...expected,consumer:{...consumer,GITHUB_RUN_ID:"124"}},{...expected,scope_preset:"native110"},{...expected,scope_preset:scope_preset==="equation57"?"coherent12":"equation57"},{...expected,scope_preset:undefined}]){let rejected=false;try{parseHostedEvidenceLogs(logs,badExpected);}catch{rejected=true;}requireEvidence(rejected,"Foreign consumer/receiving job accepted");}
+   requireEvidence(bytesHex(decodeBase64("AAEC/w=="))==="000102ff","Base64 vector mismatch");
+   for(const bad of ["A===","AB==","AAB=","AAEC/w","AAEC_w=="]){let rejected=false;try{decodeBase64(bad);}catch{rejected=true;}requireEvidence(rejected,"Malformed base64 accepted");}
+   requireEvidence(sha256Bytes(utf8Bytes(""))==="e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855","SHA empty vector mismatch");
+   requireEvidence(sha256Bytes(utf8Bytes("abc"))==="ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad","SHA abc vector mismatch");
+   requireEvidence(sha256Bytes(utf8Bytes("abcdbcdecdefdefgefghfghighijhijkijkljklmklmnlmnomnopnopq"))==="248d6a61d20638b8e5c026930c3e6039a33ce45964ff2167f6ecedd419db06c1","SHA multiblock vector mismatch");
+   requireEvidence(bytesHex(utf8Bytes("∀α→β😀"))==="e28880ceb1e28692ceb2f09f9880","UTF8 vector mismatch");
+-  return {complete_unicode_text_and_binary_fixture:"passed",split_parts:2,malformed_transport_cases:7,foreign_consumer_cases:2,malformed_base64_cases:5,sha256_standard_vectors:3,utf8_vector:"passed",actual_producer_evidence:"not-received"};
+-}
++  return {scope_preset,complete_unicode_text_and_binary_fixture:"passed",split_parts:2,malformed_transport_cases:7,foreign_consumer_or_scope_cases:5,malformed_base64_cases:5,sha256_standard_vectors:3,utf8_vector:"passed",actual_producer_evidence:"not-received"};
++}
++function selftestHostedEvidenceParser() { return Object.keys(SOURCE_SCOPE_COUNTS).map(selftestSourcePreset); }
+ if (typeof module !== "undefined" && module.exports) module.exports={parseHostedEvidenceLogs,selftestHostedEvidenceParser};
+ if (typeof process !== "undefined" && process.argv.includes("--selftest")) console.log(JSON.stringify(selftestHostedEvidenceParser()));
+--- root-owned-archive.js
++++ root-source-archive-440d.js
+@@ -1,18 +1,99 @@
+-/* Root-only verification of the unchanged V2 owned-evidence archive.
++/* Root-only verification of the separately scoped source-only owned-evidence archive.
+  * No Node, filesystem, browser, network, or worker API is used.
+  * Decompression is delegated to the separately pinned, unmodified pako vendor.
+  * This verifies transport and receipts; mathematical acceptance remains external.
+  */
+-const NativeOwnedArchive = (() => {
++const SourceOwnedArchive = (() => {
+ "use strict";
+ const MIB=1024*1024, MAX_ARCHIVE=16*MIB, MAX_SELECTED=256*MIB, MAX_METADATA=64*MIB;
+ const MAX_MANIFEST=MIB, MAX_PAX=4096, MAX_JSON_NODES=400000;
+ const VENDOR_SHA="ede2693a4a6a5126b9d35669062b358ecab6ae7b9b86a1cf302feb45a8514907";
+-const RECEIVER_SHA="963eac162777b8fa7af381b612fde3d1546cfce7edc5b3bbdd6b546059420162";
+-const HELPER_SHA="167d53db8c35e07b992ba280fab8c05b9a28d4339fc12c9ee9ceba89a8fdece4";
++const RECEIVER_SHA="7971f3741dd2a537f6f1d7f30a14baaba00fad812227c1acbf60bf000d9bbb95";
++const HELPER_SHA="414560ee6693091e0a02329e7ad11e88c8fc6d5c8e3352ab2b588405349a16dc";
+ const REPOSITORY="gexahedron/unit-vector-flows-lean";
+-const OWN_PREFIX="JainFirst.Unconditional.ContinuationNativeContinuity.";
+-const OWNED=["Audit","CoherentAdapter","Core","EquationAdapter","Families","Interfaces","Paper","PaperAdapter","RetainedAdapter"].map(x=>OWN_PREFIX+x);
++const SOURCE_SCOPES={
++  "equation57": {
++    "action": "continuation-maps--breaking-equation-continuity",
++    "audit": "JainFirst.Unconditional.ContinuationEquationContinuity.Audit",
++    "roots": [
++      "JainFirst.Unconditional.ContinuationEquationContinuity.Audit",
++      "JainFirst.Unconditional.ContinuationEquationContinuity.CompactClass",
++      "JainFirst.Unconditional.ContinuationEquationContinuity.CompactContinuity",
++      "JainFirst.Unconditional.ContinuationEquationContinuity.CompactSelection",
++      "JainFirst.Unconditional.ContinuationEquationContinuity.CompactSourceGauge",
++      "JainFirst.Unconditional.ContinuationEquationContinuity.EquationCoefficientOffset",
++      "JainFirst.Unconditional.ContinuationEquationContinuity.EquationContinuity",
++      "JainFirst.Unconditional.ContinuationEquationContinuity.EquationGaugeContinuity",
++      "JainFirst.Unconditional.ContinuationEquationContinuity.EquationGaugeReaders",
++      "JainFirst.Unconditional.ContinuationEquationContinuity.EquationModel",
++      "JainFirst.Unconditional.ContinuationEquationContinuity.EquationNativeContinuity",
++      "JainFirst.Unconditional.ContinuationEquationContinuity.EquationOffset",
++      "JainFirst.Unconditional.ContinuationEquationContinuity.EquationRepresentative",
++      "JainFirst.Unconditional.ContinuationEquationContinuity.EquationRetainedOffset",
++      "JainFirst.Unconditional.ContinuationEquationContinuity.FrameJointSmooth",
++      "JainFirst.Unconditional.ContinuationEquationContinuity.FramesActual",
++      "JainFirst.Unconditional.ContinuationEquationContinuity.FramesBackground",
++      "JainFirst.Unconditional.ContinuationEquationContinuity.FramesCanonical",
++      "JainFirst.Unconditional.ContinuationEquationContinuity.FramesJetsBound",
++      "JainFirst.Unconditional.ContinuationEquationContinuity.FramesJetsCompact",
++      "JainFirst.Unconditional.ContinuationEquationContinuity.FramesJetsExterior",
++      "JainFirst.Unconditional.ContinuationEquationContinuity.FramesJetsFeatures",
++      "JainFirst.Unconditional.ContinuationEquationContinuity.FramesJetsFixed",
++      "JainFirst.Unconditional.ContinuationEquationContinuity.FramesJetsMoving",
++      "JainFirst.Unconditional.ContinuationEquationContinuity.FramesJetsMovingCore",
++      "JainFirst.Unconditional.ContinuationEquationContinuity.FramesJetsMovingExterior",
++      "JainFirst.Unconditional.ContinuationEquationContinuity.FramesJetsMovingReadout",
++      "JainFirst.Unconditional.ContinuationEquationContinuity.FramesJetsReadout",
++      "JainFirst.Unconditional.ContinuationEquationContinuity.FramesNaturality",
++      "JainFirst.Unconditional.ContinuationEquationContinuity.FramesProjection",
++      "JainFirst.Unconditional.ContinuationEquationContinuity.FramesProjectionProfiles",
++      "JainFirst.Unconditional.ContinuationEquationContinuity.FramesRawJoint",
++      "JainFirst.Unconditional.ContinuationEquationContinuity.FramesSections",
++      "JainFirst.Unconditional.ContinuationEquationContinuity.FramesSplice",
++      "JainFirst.Unconditional.ContinuationEquationContinuity.JointStripJets",
++      "JainFirst.Unconditional.ContinuationEquationContinuity.MovingCanonical",
++      "JainFirst.Unconditional.ContinuationEquationContinuity.MovingClass",
++      "JainFirst.Unconditional.ContinuationEquationContinuity.MovingContinuity",
++      "JainFirst.Unconditional.ContinuationEquationContinuity.MovingEquationContinuity",
++      "JainFirst.Unconditional.ContinuationEquationContinuity.MovingJetsBound",
++      "JainFirst.Unconditional.ContinuationEquationContinuity.MovingJetsFixed",
++      "JainFirst.Unconditional.ContinuationEquationContinuity.MovingPaper",
++      "JainFirst.Unconditional.ContinuationEquationContinuity.MovingSections",
++      "JainFirst.Unconditional.ContinuationEquationContinuity.MovingSourceGauge",
++      "JainFirst.Unconditional.ContinuationEquationContinuity.MovingSpliceFormula",
++      "JainFirst.Unconditional.ContinuationEquationContinuity.NativeTube",
++      "JainFirst.Unconditional.ContinuationEquationContinuity.OffsetSupport",
++      "JainFirst.Unconditional.ContinuationEquationContinuity.Paper",
++      "JainFirst.Unconditional.ContinuationEquationContinuity.PaperCompact",
++      "JainFirst.Unconditional.ContinuationEquationContinuity.PaperStatement",
++      "JainFirst.Unconditional.ContinuationEquationContinuity.Preglue",
++      "JainFirst.Unconditional.ContinuationEquationContinuity.PreglueCompactification",
++      "JainFirst.Unconditional.ContinuationEquationContinuity.PreglueJoint",
++      "JainFirst.Unconditional.ContinuationEquationContinuity.PreglueJointSmooth",
++      "JainFirst.Unconditional.ContinuationEquationContinuity.PreglueSmooth",
++      "JainFirst.Unconditional.ContinuationEquationContinuity.Retained",
++      "JainFirst.Unconditional.ContinuationEquationContinuity.StripJetTranslation"
++    ]
++  },
++  "coherent12": {
++    "action": "continuation-maps--breaking-coherent-corrections",
++    "audit": "JainFirst.Unconditional.ContinuationCoherentCorrections.CoreAudit440d",
++    "roots": [
++      "JainFirst.Unconditional.ContinuationCoherentCorrections.Continuity",
++      "JainFirst.Unconditional.ContinuationCoherentCorrections.CoreAudit440d",
++      "JainFirst.Unconditional.ContinuationCoherentCorrections.Finite",
++      "JainFirst.Unconditional.ContinuationCoherentCorrections.Framed",
++      "JainFirst.Unconditional.ContinuationCoherentCorrections.FramedFinite",
++      "JainFirst.Unconditional.ContinuationCoherentCorrections.FramedFiniteContinuity",
++      "JainFirst.Unconditional.ContinuationCoherentCorrections.GaugeContinuity",
++      "JainFirst.Unconditional.ContinuationCoherentCorrections.Newton",
++      "JainFirst.Unconditional.ContinuationCoherentCorrections.OriginalContinuity",
++      "JainFirst.Unconditional.ContinuationCoherentCorrections.PhaseContinuity",
++      "JainFirst.Unconditional.ContinuationCoherentCorrections.PhaseFinite",
++      "JainFirst.Unconditional.ContinuationCoherentCorrections.RegionalContinuity"
++    ]
++  }
++};
+ const FACETS=[".olean",".olean.private",".olean.server",".ilean",".ir",".ir.sig"];
+ const HEX=/^[0-9a-f]{64}$/, GIT=/^[0-9a-f]{40}$/;
+ function requireEvidence(ok,message){if(!ok)throw new Error("OwnedArchive: "+message);}
+@@ -89,14 +170,14 @@
+   field(b,start,length){const a=b.subarray(start,start+length);let end=a.indexOf(0);if(end<0)end=a.length;requireEvidence(a.subarray(end).every(x=>x===0)&&a.subarray(0,end).every(x=>x>=32&&x<=126),"noncanonical tar text field");return String.fromCharCode(...a.subarray(0,end));}
+   octal(b,start,length){const a=b.subarray(start,start+length);requireEvidence(a[length-1]===0&&a.subarray(0,length-1).every(x=>x>=48&&x<=55),"unsupported tar numeric field");const n=parseInt(String.fromCharCode(...a.subarray(0,length-1)),8);requireEvidence(Number.isSafeInteger(n),"tar number bound");return n;}
+   begin(b){if(b.every(x=>x===0)){requireEvidence(this.pax===null,"orphan PAX header");this.state="end";this.endZeros=512;return;}
+-    requireEvidence(++this.headers<=148,"tar header count bound");
++    requireEvidence(++this.headers<=2*this.order.length,"tar header count bound");
+     const sum=b.reduce((a,x,i)=>a+(i>=148&&i<156?32:x),0);
+     requireEvidence(b[154]===0&&b[155]===32&&b.subarray(148,154).every(x=>x>=48&&x<=55)&&parseInt(String.fromCharCode(...b.subarray(148,154)),8)===sum,"tar checksum differs");
+     requireEvidence(String.fromCharCode(...b.subarray(257,265))==="ustar\0"+"00","unsupported tar magic/version");
+     requireEvidence(b.subarray(157,257).every(x=>x===0)&&b.subarray(265,512).every(x=>x===0),"tar link/owner/device/prefix extension refused");
+     const name=this.field(b,0,100),mode=this.octal(b,100,8),uid=this.octal(b,108,8),gid=this.octal(b,116,8),size=this.octal(b,124,12),mtime=this.octal(b,136,12),type=b[156];
+     requireEvidence(uid===0&&gid===0&&mtime===0,"tar metadata differs from helper");
+-    if(type===120){requireEvidence(this.pax===null&&name==="././@PaxHeader"&&mode===0&&size>0&&size<=MAX_PAX&&++this.paxCount<=74,"unsupported PAX header");this.current={kind:"pax",size,remaining:size,chunks:[]};}
++    if(type===120){requireEvidence(this.pax===null&&name==="././@PaxHeader"&&mode===0&&size>0&&size<=MAX_PAX&&++this.paxCount<=this.order.length,"unsupported PAX header");this.current={kind:"pax",size,remaining:size,chunks:[]};}
+     else{requireEvidence(type===48&&mode===0o644,"link/nonregular/unsupported tar entry");const path=this.pax===null?name:this.pax;
+       if(this.pax!==null)requireEvidence(path.length>100&&name===path.slice(0,100),"PAX path rewrites header");else requireEvidence(name.length<=100,"long path lacks PAX");
+       this.pax=null;safePath(path);requireEvidence(Object.hasOwn(this.expected,path)&&!this.seen.has(path),"foreign/duplicate tar member");requireEvidence(path===this.order[this.regular++],"tar member order differs from helper");
+@@ -110,29 +191,31 @@
+     this.padding=(512-c.size%512)%512;this.current=null;this.state=this.padding?"padding":"header";
+   }
+   push(chunk){requireEvidence(chunk instanceof Uint8Array&&chunk.length<=65536,"inflater output chunk bound");requireEvidence(this.total+chunk.length<=this.limit,"tar expansion bound exceeded");this.total+=chunk.length;let p=0;while(p<chunk.length){if(this.state==="end"){const rest=chunk.subarray(p);requireEvidence(rest.every(x=>x===0),"nonzero trailing tar data");this.endZeros+=rest.length;return;}if(this.state==="header"){const n=Math.min(512-this.used,chunk.length-p);this.header.set(chunk.subarray(p,p+n),this.used);this.used+=n;p+=n;if(this.used===512){this.used=0;this.begin(this.header);}continue;}if(this.state==="padding"){const n=Math.min(this.padding,chunk.length-p);requireEvidence(chunk.subarray(p,p+n).every(x=>x===0),"nonzero tar body padding");this.padding-=n;p+=n;if(this.padding===0)this.state="header";continue;}const c=this.current,n=Math.min(c.remaining,chunk.length-p),part=chunk.subarray(p,p+n);if(c.hash)c.hash.update(part);if(c.chunks)c.chunks.push(part.slice());c.remaining-=n;p+=n;if(c.remaining===0)this.finishBody();}}
+-  finish(){requireEvidence(this.state==="end"&&this.endZeros>=1024&&this.total%10240===0&&this.total===this.limit&&this.pax===null,"truncated/noncanonical tar ending");requireEvidence(this.seen.size===74&&this.regular===74&&this.order.every(x=>this.seen.has(x)),"incomplete tar inventory");return this.captured;}
++  finish(){requireEvidence(this.state==="end"&&this.endZeros>=1024&&this.total%10240===0&&this.total===this.limit&&this.pax===null,"truncated/noncanonical tar ending");requireEvidence(this.seen.size===this.order.length&&this.regular===this.order.length&&this.order.every(x=>this.seen.has(x)),"incomplete tar inventory");return this.captured;}
+ }
+ function makeVerifier(vendorSource){
+   requireEvidence(typeof vendorSource==="string"&&textDigest(vendorSource)===VENDOR_SHA,"pinned pako vendor bytes differ");
+   const box={exports:{}};const pako=new Function("module","exports",vendorSource+"\nreturn module.exports;")(box,box.exports);
+   requireEvidence(typeof pako.Inflate==="function","pako Inflate unavailable");
+   return function verify(recovered,expected){
+-    requireEvidence(object(recovered)&&recovered.schema==="jain-440d-cloud-received-log-transport/v1"&&recovered.transport_verification==="all-parts-full-text-and-archive-digests-verified","reviewed V2 parser output required");
++    requireEvidence(object(recovered)&&recovered.schema==="jain-440d-cloud-received-log-transport/v1"&&recovered.transport_verification==="all-parts-full-text-and-archive-digests-verified","reviewed source-only parser output required");
+     requireEvidence(object(expected)&&typeof expected.pins_json==="string"&&Number.isSafeInteger(expected.receive_job_id),"independent pins/consumer required");
++    requireEvidence(typeof expected.scope_preset==="string"&&Object.hasOwn(SOURCE_SCOPES,expected.scope_preset)&&recovered.scope_preset===expected.scope_preset,"unknown/mismatched source-only scope preset");
++    const scope=SOURCE_SCOPES[expected.scope_preset],OWNED=scope.roots,count=OWNED.length;
+     const consumerKeys=["GITHUB_REPOSITORY","GITHUB_RUN_ID","GITHUB_RUN_ATTEMPT","GITHUB_SHA"];
+     requireEvidence(exactKeys(expected.consumer,consumerKeys)&&expected.consumer.GITHUB_REPOSITORY===REPOSITORY&&consumerKeys.every(k=>typeof expected.consumer[k]==="string")&&/^[0-9]+$/.test(expected.consumer.GITHUB_RUN_ID)&&/^[0-9]+$/.test(expected.consumer.GITHUB_RUN_ATTEMPT)&&GIT.test(expected.consumer.GITHUB_SHA)&&same(recovered.consumer,expected.consumer),"independent consumer binding differs");
+     requireEvidence(Array.isArray(recovered.parts)&&recovered.parts.length>0&&recovered.parts.length<=32&&recovered.parts[0].index===0&&recovered.parts[0].job_id===expected.receive_job_id,"receiving job binding differs");
+-    const files=recovered.files;requireEvidence(object(files)&&Object.keys(files).length===18,"expected eighteen original text files");
++    const files=recovered.files;requireEvidence(object(files)&&Object.keys(files).length===count+9,"expected complete preset text files");
+     const manifestFile=checkedText(files,"consumer-manifest.json",MAX_MANIFEST),reportFile=checkedText(files,"receiver-report.json"),pinsFile=checkedText(files,"expected-pins.json");
+     requireEvidence(pinsFile.text===expected.pins_json,"independently pinned input bytes differ");
+     const manifest=parseJSON(manifestFile.text,false),report=parseJSON(reportFile.text,false),pins=parseJSON(pinsFile.text,false);
+-    requireEvidence(pins.schema==="jain-440d-hosted-receiver-pins/v1"&&pins.repository===REPOSITORY&&object(pins.source_sha256)&&Object.keys(pins.source_sha256).length===110&&OWNED.every(m=>HEX.test(pins.source_sha256[m])),"pinned source scope differs");
++    requireEvidence(pins.schema==="jain-440d-hosted-receiver-pins/v1"&&pins.repository===REPOSITORY&&pins.scope_preset===expected.scope_preset&&object(pins.source_sha256)&&sameSet(Object.keys(pins.source_sha256),OWNED)&&OWNED.every(m=>HEX.test(pins.source_sha256[m])),"pinned source scope differs");
+     for(const key of ["head_sha","integration_commit","workflow_sha","owned_source_commit","validation_tree","integration_tree"])requireEvidence(GIT.test(pins[key]),"invalid independent Git pin");
+-    requireEvidence(manifest.schema==="jain-440d-owned-consumer-manifest/v1"&&same(manifest.consumer,expected.consumer)&&manifest.producer_run_id===pins.run_id&&manifest.producer_attempt===pins.run_attempt&&manifest.producer_integration_commit===pins.integration_commit&&manifest.receiver_sha256===RECEIVER_SHA&&manifest.transport_helper_sha256===HELPER_SHA&&manifest.proof_acceptance==="independent-review-required","consumer manifest provenance differs");
+-    requireEvidence(report.schema==="jain-440d-hosted-filtered-checkpoint/v1"&&report.transport_status==="verified-complete-archive"&&report.mode==="final"&&report.receiver_sha256===RECEIVER_SHA&&report.reported_complete_fresh_pass===true&&report.proof_acceptance==="not-performed-independent-review-required","reviewed final receiver report required");
++    requireEvidence(manifest.schema==="jain-440d-owned-consumer-manifest/v1"&&manifest.scope_preset===expected.scope_preset&&same(manifest.consumer,expected.consumer)&&manifest.producer_run_id===pins.run_id&&manifest.producer_attempt===pins.run_attempt&&manifest.producer_integration_commit===pins.integration_commit&&manifest.receiver_sha256===RECEIVER_SHA&&manifest.transport_helper_sha256===HELPER_SHA&&manifest.proof_acceptance==="independent-review-required","consumer manifest provenance differs");
++    requireEvidence(report.schema==="jain-440d-hosted-filtered-checkpoint/v1"&&report.scope_preset===expected.scope_preset&&report.transport_status==="verified-complete-archive"&&report.mode==="final"&&report.receiver_sha256===RECEIVER_SHA&&report.reported_complete_fresh_pass===true&&report.proof_acceptance==="not-performed-independent-review-required","reviewed final receiver report required");
+     for(const key of ["repository","run_id","run_attempt","artifact_id","head_sha","integration_commit","owned_source_commit","outer_zip_sha256","outer_zip_bytes"])requireEvidence(report[key]===pins[key],"receiver/expected producer binding differs");
+-    requireEvidence(report.actual_gate_root_count===110&&report.reported_record_count===110&&sameSet(report.actual_gate_roots,Object.keys(pins.source_sha256))&&same(report.actual_audits,[OWN_PREFIX+"Audit"])&&report.control_status==="strict-roots-passed-review-required"&&report.intended_owned_root_count===9&&report.exported_owned_root_count===9&&report.complete_owned_root_count===9&&report.exported_owned_log_count===9&&report.exported_owned_facet_count===54&&sameSet(report.intended_owned_roots,OWNED)&&sameSet(report.exported_owned_roots,OWNED)&&sameSet(report.complete_owned_roots,OWNED)&&sameSet(manifest.exported_owned_roots,OWNED)&&sameSet(manifest.actual_gate_roots,Object.keys(pins.source_sha256))&&report.dependency_binary_bodies_exported===false&&report.peer_raw_archive_exported===false,"receiver/manifest scope differs");
+-    const exported=report.exported_files;requireEvidence(object(exported)&&Object.keys(exported).length===72&&object(manifest.files)&&Object.keys(manifest.files).length===73,"archive inventory counts differ");
++    requireEvidence(report.actual_gate_root_count===count&&report.reported_record_count===count&&sameSet(report.actual_gate_roots,Object.keys(pins.source_sha256))&&same(report.actual_audits,[scope.audit])&&report.control_status==="strict-roots-passed-review-required"&&report.intended_owned_root_count===count&&report.exported_owned_root_count===count&&report.complete_owned_root_count===count&&report.exported_owned_log_count===count&&report.exported_owned_facet_count===6*count&&sameSet(report.intended_owned_roots,OWNED)&&sameSet(report.exported_owned_roots,OWNED)&&sameSet(report.complete_owned_roots,OWNED)&&sameSet(manifest.exported_owned_roots,OWNED)&&sameSet(manifest.actual_gate_roots,Object.keys(pins.source_sha256))&&report.dependency_binary_bodies_exported===false&&report.peer_raw_archive_exported===false,"receiver/manifest scope differs");
++    const exported=report.exported_files;requireEvidence(object(exported)&&Object.keys(exported).length===7*count+9&&object(manifest.files)&&Object.keys(manifest.files).length===7*count+10,"archive inventory counts differ");
+     const plans=Object.keys(exported).filter(x=>/^runs\/[0-9]+\/plan\.json$/.test(x));requireEvidence(plans.length===1,"unique actual run prefix missing");const prefix=plans[0].slice(0,-10);
+     const metadataNames=["plan.json","summary.json","strict-results.json","strict-inherited.json"].map(n=>prefix+"/"+n);
+     const logNames=OWNED.map(m=>prefix+"/logs/"+m+".log"),facetNames=OWNED.flatMap(m=>FACETS.map(s=>prefix+"/strict/"+m.replaceAll(".","/")+s));
+@@ -170,16 +253,16 @@
+     requireEvidence(artifact.id===pins.artifact_id&&artifact.name==="lean-checkpoint-"+pins.run_attempt&&artifact.expired===false&&artifact.workflow_run.id===pins.run_id&&artifact.workflow_run.head_sha===pins.head_sha&&artifact.digest==="sha256:"+pins.outer_zip_sha256&&artifact.size_in_bytes===pins.outer_zip_bytes,"original artifact provenance differs");
+     for(const [name,key]of [["plan.json","plan"],["summary.json","summary"],["strict-results.json","strict_results"],["strict-inherited.json","strict_inherited"]])metadata[key]=parseJSON(files[prefix+"/"+name].text,false);
+     const plan=metadata.plan,summary=metadata.summary,records=metadata.strict_results.records,inherited=metadata.strict_inherited;
+-    requireEvidence(plan.schema==="jain-lean-checkpoint-v1"&&plan.action==="continuation-maps--breaking-native-continuity"&&plan.whole_project===false&&plan.source_commit===pins.integration_commit&&sameSet(plan.roots,Object.keys(pins.source_sha256))&&same(plan.source_sha256,pins.source_sha256)&&same(plan.audits,[OWN_PREFIX+"Audit"])&&same(summary.plan,plan)&&same(summary.identity,pins.identity)&&summary.status==="strict-roots-passed-review-required"&&summary.exit_code===0,"original plan/summary differs");
+-    requireEvidence(Array.isArray(records)&&records.length===110&&sameSet(records.map(r=>r.module),Object.keys(pins.source_sha256))&&same(metadata.strict_results.audits,plan.audits)&&sameSet(inherited.owned_roots,Object.keys(pins.source_sha256))&&inherited.inputs_stable===true,"original complete strict scope differs");
++    requireEvidence(plan.schema==="jain-lean-checkpoint-v1"&&plan.action===scope.action&&plan.whole_project===false&&plan.source_commit===pins.integration_commit&&sameSet(plan.roots,Object.keys(pins.source_sha256))&&same(plan.source_sha256,pins.source_sha256)&&same(plan.audits,[scope.audit])&&same(summary.plan,plan)&&same(summary.identity,pins.identity)&&summary.status==="strict-roots-passed-review-required"&&summary.exit_code===0,"original plan/summary differs");
++    requireEvidence(Array.isArray(records)&&records.length===count&&sameSet(records.map(r=>r.module),Object.keys(pins.source_sha256))&&same(metadata.strict_results.audits,plan.audits)&&sameSet(inherited.owned_roots,Object.keys(pins.source_sha256))&&inherited.inputs_stable===true,"original complete strict scope differs");
+     for(const receipt of records){const module=receipt.module,outputs=receipt.outputs_sha256,stem="strict/"+module.replaceAll(".","/");
+       requireEvidence(receipt.status==="passed"&&receipt.exit_code===0&&receipt.inputs_stable===true&&receipt.source_sha256===pins.source_sha256[module]&&receipt.compiler_sha256===pins.identity.compiler_sha256&&Array.isArray(receipt.compiler_command)&&receipt.compiler_command.includes("-DwarningAsError=true")&&receipt.compiler_command.includes("-j1")&&inventory[prefix+"/logs/"+module+".log"]===receipt.log_sha256&&object(outputs)&&sameSet(Object.keys(outputs),FACETS.map(s=>stem+s)),"original fresh compiler receipt differs");
+       for(const [path,sha]of Object.entries(outputs))requireEvidence(inventory[prefix+"/"+path]===sha,"original output receipt differs");}
+     requireEvidence(object(inherited.borrowed),"borrowed receipt map missing");
+     for(const [path,info]of Object.entries(inherited.borrowed)){const at=path.indexOf("/strict/");requireEvidence(at>=0&&object(info)&&HEX.test(info.sha256),"invalid borrowed receipt");const relative=safePath(path.slice(at+8));requireEvidence(!Object.keys(pins.source_sha256).some(m=>relative.startsWith(m.replaceAll(".","/")+".")),"owned cached facet recorded as borrowed");}
+-    return {schema:"jain-440d-root-owned-archive/v1",transport_verification:"gzip-tar-all-selected-bodies-and-original-receipts-verified",proof_acceptance:"independent-review-required",archive_base64:recovered.archive_base64,archive_sha256:recovered.archive_sha256,archive_bytes:archive.length,tar_bytes:tar.total,regular_members:tar.regular,pax_headers:tar.paxCount,inflater_output_chunks:outputChunks,maximum_inflater_chunk_bytes:65536,members:tar.members,original_texts:original,metadata,actual_run_prefix:prefix};
++    return {schema:"jain-440d-root-owned-archive/v1",transport_verification:"gzip-tar-all-selected-bodies-and-original-receipts-verified",proof_acceptance:"independent-review-required",scope_preset:expected.scope_preset,archive_base64:recovered.archive_base64,archive_sha256:recovered.archive_sha256,archive_bytes:archive.length,tar_bytes:tar.total,regular_members:tar.regular,pax_headers:tar.paxCount,inflater_output_chunks:outputChunks,maximum_inflater_chunk_bytes:65536,members:tar.members,original_texts:original,metadata,actual_run_prefix:prefix};
+   };
+ }
+ return {makeVerifier,parseLosslessJson,sha256Bytes:digest,utf8Bytes,decodeUtf8,decodeBase64,SHA256,vendor_sha256:VENDOR_SHA};
+ })();
+-if(typeof module!=="undefined"&&module.exports)module.exports=NativeOwnedArchive;
++if(typeof module!=="undefined"&&module.exports)module.exports=SourceOwnedArchive;
+--- lean-ci-receive-440d-v2.yml
++++ lean-ci-source-receive-440d.yml
+@@ -1,32 +1,32 @@
+-name: Native continuity evidence reception (440d V2)
++name: Source-only evidence reception (440d)
+ 
+ on:
+   pull_request:
+     types: [opened, synchronize, reopened]
+     paths:
+-      - '.github/workflows/continuation-native-evidence-receive-440d-v2.yml'
+-      - 'docs/validation/continuation-native-continuity-440d/receive-hosted-checkpoint-v2.py'
+-      - 'docs/validation/continuation-native-continuity-440d/hosted-log-transport-v2.py'
+-      - 'docs/validation/continuation-native-continuity-440d/hosted-reception-v2/**'
++      - '.github/workflows/continuation-source-evidence-receive-440d.yml'
++      - 'docs/validation/continuation-source-evidence-440d/receive-source-checkpoint-440d.py'
++      - 'docs/validation/continuation-source-evidence-440d/hosted-source-transport-440d.py'
++      - 'docs/validation/continuation-source-evidence-440d/source-reception/**'
+ 
+ permissions:
+   contents: read
+   actions: read
+ 
+ concurrency:
+-  group: native-continuity-reception-440d-v2-${{ github.ref }}
++  group: source-only-reception-440d-${{ github.ref }}
+   cancel-in-progress: false
+ 
+ jobs:
+   receive:
+-    if: github.event.pull_request.head.ref == 'codex/continuation-native-evidence-receive-440d-v2' && github.event.pull_request.head.repo.full_name == github.repository
++    if: github.event.pull_request.head.ref == 'codex/continuation-source-evidence-receive-440d' && github.event.pull_request.head.repo.full_name == github.repository
+     runs-on: ubuntu-24.04
+     timeout-minutes: 30
+     outputs:
+       split: ${{ steps.prepare.outputs.split }}
+       remaining: ${{ steps.prepare.outputs.remaining }}
+     env:
+-      EVIDENCE_DOCS: docs/validation/continuation-native-continuity-440d
++      EVIDENCE_DOCS: docs/validation/continuation-source-evidence-440d
+     steps:
+       - uses: actions/checkout@v4
+         with:
+@@ -34,9 +34,9 @@
+           persist-credentials: false
+           sparse-checkout-cone-mode: false
+           sparse-checkout: |
+-            /docs/validation/continuation-native-continuity-440d/receive-hosted-checkpoint-v2.py
+-            /docs/validation/continuation-native-continuity-440d/hosted-log-transport-v2.py
+-            /docs/validation/continuation-native-continuity-440d/hosted-reception-v2/
++            /docs/validation/continuation-source-evidence-440d/receive-source-checkpoint-440d.py
++            /docs/validation/continuation-source-evidence-440d/hosted-source-transport-440d.py
++            /docs/validation/continuation-source-evidence-440d/source-reception/
+       - uses: actions/setup-python@v5
+         with:
+           python-version: '3.12'
+@@ -50,37 +50,37 @@
+           from pathlib import Path
+           assert sys.version_info >= (3, 11)
+           directory = Path(os.environ["EVIDENCE_DOCS"])
+-          receiver = (directory / "receive-hosted-checkpoint-v2.py").read_bytes()
+-          assert hashlib.sha256(receiver).hexdigest() == "963eac162777b8fa7af381b612fde3d1546cfce7edc5b3bbdd6b546059420162"
+-          path = directory / "hosted-log-transport-v2.py"
++          receiver = (directory / "receive-source-checkpoint-440d.py").read_bytes()
++          assert hashlib.sha256(receiver).hexdigest() == "7971f3741dd2a537f6f1d7f30a14baaba00fad812227c1acbf60bf000d9bbb95"
++          path = directory / "hosted-source-transport-440d.py"
+           source = path.read_bytes()
+           blob = hashlib.sha1(b"blob " + str(len(source)).encode() + b"\0" + source).hexdigest()
+-          assert blob == "d7a86d40fabea51106eb5e2a2e258185df880391"
++          assert blob == "10d4ffde45ffb7173161cfac04ecf8aba22aed97"
+           subprocess.run(["python3", str(path), "selftest"], check=True)
+           PY
+       - name: Read the immutable completed producer artifact
+         env:
+           GH_TOKEN: ${{ github.token }}
+         run: |
+-          python3 "$EVIDENCE_DOCS/hosted-log-transport-v2.py" download \
+-            --inputs "$EVIDENCE_DOCS/hosted-reception-v2" --zip producer-checkpoint.zip
++          python3 "$EVIDENCE_DOCS/hosted-source-transport-440d.py" download \
++            --inputs "$EVIDENCE_DOCS/source-reception" --zip producer-checkpoint.zip
+       - name: Verify the complete checkpoint and package owned evidence
+         id: prepare
+         run: |
+-          python3 "$EVIDENCE_DOCS/hosted-log-transport-v2.py" prepare \
+-            --inputs "$EVIDENCE_DOCS/hosted-reception-v2" --zip producer-checkpoint.zip \
++          python3 "$EVIDENCE_DOCS/hosted-source-transport-440d.py" prepare \
++            --inputs "$EVIDENCE_DOCS/source-reception" --zip producer-checkpoint.zip \
+             --out owned-transport
+       - name: Emit the first complete bounded evidence part
+-        run: python3 "$EVIDENCE_DOCS/hosted-log-transport-v2.py" emit --out owned-transport --part 0
++        run: python3 "$EVIDENCE_DOCS/hosted-source-transport-440d.py" emit --out owned-transport --part 0
+       - name: Hand off remaining owned-only transport parts when necessary
+         if: steps.prepare.outputs.split == 'true'
+         uses: actions/upload-artifact@v4
+         with:
+-          name: native-owned-text-440d-v2-${{ github.run_id }}-${{ github.run_attempt }}
++          name: source-owned-text-440d-${{ github.run_id }}-${{ github.run_attempt }}
+           path: |
+             owned-transport/part-*.txt
+             owned-transport/transport.json
+-            owned-transport/hosted-log-transport-v2.py
++            owned-transport/hosted-source-transport-440d.py
+           compression-level: 6
+           retention-days: 1
+           if-no-files-found: error
+@@ -98,7 +98,7 @@
+     steps:
+       - uses: actions/download-artifact@v4
+         with:
+-          name: native-owned-text-440d-v2-${{ github.run_id }}-${{ github.run_attempt }}
++          name: source-owned-text-440d-${{ github.run_id }}-${{ github.run_attempt }}
+           path: owned-transport
+       - name: Emit the next complete bounded evidence part
+         env:
+@@ -111,10 +111,10 @@
+           import sys
+           from pathlib import Path
+           assert sys.version_info >= (3, 11)
+-          helper = Path("owned-transport/hosted-log-transport-v2.py")
++          helper = Path("owned-transport/hosted-source-transport-440d.py")
+           source = helper.read_bytes()
+           blob = hashlib.sha1(b"blob " + str(len(source)).encode() + b"\0" + source).hexdigest()
+-          assert blob == "d7a86d40fabea51106eb5e2a2e258185df880391"
++          assert blob == "10d4ffde45ffb7173161cfac04ecf8aba22aed97"
+           index = int(os.environ["PART_INDEX"])
+           assert 1 <= index < 32
+           subprocess.run(["python3", str(helper), "emit", "--out", "owned-transport", "--part", str(index)], check=True)

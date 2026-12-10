@@ -1,0 +1,15 @@
+# Checkpoint after the accepted-six artifact publication
+
+The mathematical core at `576933834715f3dc39a792706dbe82c019bd8ff1` has passed the common fresh build and independent mathematical, full-type, origin and recursive-axiom review. Its original run `48505660148`, attempt 1, artifact `16384824343` is now preserved byte for byte in this branch. Publication commit `6047cb748b96f090bb222bfc3b3629deee4bc303` added only that original archive, against the exact expected parent `0fd33147b4c0060eb796b1dbf5f6c143a1916873`.
+
+The current seven-origin trial is `0ef1a49f1dea74d2c352736c9ea0cff7a90f1a2b`, run `48534724998`, job `149110949368`. It is running at this checkpoint. No seven-origin acceptance is asserted. The earlier `457d5cad` consumer failure and its blocked audit remain documented. The public consumer contract was preserved by the current canonical-instance repair.
+
+The pending integration and source-only reviews from checkpoint `3278820b8d22a12daf991cc7aef7303696b3ac4b` are incorporated here as documentation. That checkpoint's f37 proposal remains inactive. The temporary local integration checkout was lost in an environment reset; its reconstruction recipe and exact source bindings remain available. No current local checkout or successful blueprint build is claimed by that historical preparation report.
+
+Latest inspected main is `5407699b889da9a8896fc87f6ba8559024d188ba`. The compact-escape acceptance changes the live counts to 611 Proved, 127 Open and 10 Conditional. All 10,916 pre-existing project Lean entries from the proof trial, compiler/package controls, ordinary builder and manuscript are unchanged. The owned target, both local input records, its source-audit entry and frozen geometry are unchanged from f37. This source-equivalence check is not new compiler acceptance.
+
+The live target `continuation-analysis--parameter-universal-onto` remains Open. Its proposed Open-to-Conditional change awaits the successful complete seven-origin evidence, independent review, actual unchanged blueprint build and final integration. At the inspected main baseline it would yield 611 Proved, 126 Open and 11 Conditional; the total unfinished count would remain 137. The two local attachments are the same native section/atlas and its same state-plus-real-neck Fredholm derivative. The broader parent action additionally needs a distinct compact fixed-boundary total-onto supplier, which this cylindrical result does not supply.
+
+The owned redundant generic CI run `48510654913` ended cancelled. Its incremental preservation step succeeded, but it produced no portable checkpoint artifact. The dedicated proof run and accepted-six publication were separate and were not cancelled. The release operation is documented under `operations/`.
+
+Remaining gates are the actual seven-origin build and full payload review, preservation of its original artifact, final accepted metadata/source-audit binding, the ordinary blueprint build and review of the rendered outputs, followed by an exact-head integration and merge. This checkpoint does not change the proof branch, main, the manuscript or any live blueprint status.

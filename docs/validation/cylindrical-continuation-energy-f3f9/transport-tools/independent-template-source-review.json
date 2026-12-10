@@ -1,0 +1,77 @@
+{
+  "schema": "energy-reviewed-file-transport-independent-template-review-f3f9/v1",
+  "reviewer": "astra-f3f9-build-validate",
+  "reviewed_at_utc": "2026-12-10 11:03:37 UTC",
+  "status": "pass-complete-source-review-awaiting-concrete-manifest-and-activation-source",
+  "files": [
+    {
+      "path": "publish_reviewed_blobs.py.in",
+      "bytes": 11765,
+      "sha256": "e1ce1ec75222fbf998c5a227ca225f02588b7627939d816847ef4f8f2698b899",
+      "git_blob_sha1": "30504bfd1122c655f9fac3fd336579f802a6d5b4"
+    },
+    {
+      "path": "prepare_transport.py",
+      "bytes": 6934,
+      "sha256": "6ce4b07e8671b2037bbcc427fdab91019ef9bc8ca85104d753095f71b36fce8c",
+      "git_blob_sha1": "413b8625efb2b9675882e008d06971fb62ec4e57"
+    },
+    {
+      "path": "final-file-blob-publisher.yml.in",
+      "bytes": 3120,
+      "sha256": "614324fe9980bdcf3fea153f2d7cdb4bdf51123b200f5b5aea575780dbc2cfc8"
+    }
+  ],
+  "complete_source_bytes_read": true,
+  "reviewed_behavior": [
+    "The template is inactive until the exact manifest content pin and sorted closed output path tuple are substituted. Every concrete path must pass both the closed list and categorical path validation.",
+    "The only remote mutation is a non-retried POST to the fixed repository /git/blobs endpoint after exact byte-count, SHA256 and Git-object-byte checks. There are no tree, commit, ref, status, workflow-dispatch, build or cache mutations.",
+    "Manifest, compressed streams, chunks and outputs carry exact byte count, SHA256 and Git blob pins. Duplicate JSON keys, conflicting duplicate pins and inconsistent totals are rejected.",
+    "Each gzip stream is decoded with an output cap, requires end-of-stream, forbids trailing, concatenated or unconsumed data, and must match the complete original output pin. Every output is reconstructed and checked before the first POST.",
+    "Downloads use only fixed Git-blob URLs with no redirects or proxies. Tokens remain in Authorization headers and are not printed. Fixed or exception-type failure messages avoid response-body disclosure.",
+    "Output paths are metadata only; the hosted helper writes privately numbered temporary files and performs no archive extraction or checkout.",
+    "The local packer has no network or Git mutation. It accepts an explicit path list, rejects source symlinks and unsafe output destinations, checks source identity before and after reads, uses deterministic gzip, and reconstructs every exact output from local chunks before completing.",
+    "The workflow is inert on the separate source branch, has empty global permissions and contents:write only for its one exact repository/ref/push/first-attempt job, a ten-minute limit and an independent noncancelling concurrency group.",
+    "The bootstrap retrieves only the configured helper Git blob, bounds its response, verifies byte count plus SHA256 and Git SHA1, then executes that verified source under Python isolation. It performs no checkout, third-party action or build.",
+    "A later first-attempt push on the same activation branch can repeat creation of the same fixed content-addressed blobs. This template review grants no activation approval; the final review must pin the exact configured source commit and workflow."
+  ],
+  "bounds": {
+    "raw_chunk_bytes": 98304,
+    "base64_chunk_content_bytes": 131072,
+    "max_files": 64,
+    "max_chunk_references": 512,
+    "max_file_bytes": 16777216,
+    "max_total_output_bytes": 134217728,
+    "max_manifest_bytes": 131072
+  },
+  "prior_meaningful_checks": [
+    {
+      "path": "transport-source-checks.json",
+      "sha256": "f332f5aebe88557ea6430f752b26c2d027817f07737ab33b6a188e8566f2478e"
+    },
+    {
+      "path": "transport-source-delta-review.json",
+      "sha256": "97711e87e86c4e8676f7cdf0366838d4ec20e2a50c76f87b1278296a762660d1"
+    },
+    {
+      "path": "transport-96k-delta-review.json",
+      "sha256": "fb7046b0e3d99156c6f582ca1c4eecb728584441b1c2b9487826022b877fd83b"
+    }
+  ],
+  "existing_tests_rerun": false,
+  "concrete_blockers_found": [],
+  "required_final_review": [
+    "Verify the explicit root-authorized final path list, immutable integration base and accepted a28 proof pin.",
+    "Bind every output byte count, SHA256 and Git SHA1 to the independently reviewed staged file; verify each distinct chunk, each complete compressed/output descriptor and all manifest totals.",
+    "Verify the configured helper differs from the exact receiver template only by the manifest PIN and closed PATHS substitutions.",
+    "Verify the configured workflow differs from the exact inactive template only by the helper Git SHA1, SHA256 and byte-count substitutions.",
+    "Pin the actual inactive source commit and complete exact activation-source review before the parent activates the branch."
+  ],
+  "concrete_manifest_reviewed": false,
+  "activation_approved": false,
+  "actual_network_requests_by_reviewed_programs": 0,
+  "payload_uploads_by_reviewed_programs": 0,
+  "workflow_activated": false,
+  "new_compiler_acceptance": false,
+  "new_mathematical_acceptance": false
+}

@@ -29,7 +29,7 @@ local notation "Sq" => CI × CI
 
 
 variable {E H M W V ι : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
-  [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [MetricSpace M] [CompactSpace M]
+  [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [MetricSpace M] [LocallyCompactSpace M]
   [ChartedSpace H M] [IsManifold I ∞ M]
   [NormedAddCommGroup W] [NormedSpace ℝ W] [NormedAddCommGroup V] [NormedSpace ℝ V]
   {form : SmoothTwoForm I M} {D : ContinuationData form}

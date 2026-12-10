@@ -1,0 +1,143 @@
+{
+  "schema": "jain-ea06-public-controller-comparison/v1",
+  "scope": "Read-only comparison of exact frozen public controllers and the authenticated local-fullness raw packet. No compiler or controller edit. No attribution of the injectivity runner loss to any listed difference.",
+  "sources": {
+    "local_fullness": {
+      "controller_commit": "70c38f7dd2f777c20e6fa2e0d8997a7a6ff9406e",
+      "proof_commit": "8aae6fe5829cafb925b5882268572ce5dbfa2054",
+      "run_id": 48451753075,
+      "attempt": 1,
+      "workflow": ".github/workflows/continuation-local-fullness-check-4f58.yml",
+      "helper": "tools/lean/continuation_local_fullness_hosted_4f58.py",
+      "cache_helper": "tools/lean/continuation_local_fullness_cache_4f58.py",
+      "workflow_sha256": "32568c3a0848f518f9edd79cc2a32baec59ae9d5c976ba63ff8a741b919b0b5e",
+      "helper_sha256": "410504006bfdbf20cc59f1ad6a297f08404bb9883defee403328a997be1e630c",
+      "cache_helper_sha256": "223c873c82978c5f4877b138aefe671a65dc428a51ee3c4448275fd7d87ad416",
+      "workflow_url": "https://github.com/gexahedron/unit-vector-flows-lean/blob/70c38f7dd2f777c20e6fa2e0d8997a7a6ff9406e/.github/workflows/continuation-local-fullness-check-4f58.yml",
+      "helper_url": "https://github.com/gexahedron/unit-vector-flows-lean/blob/70c38f7dd2f777c20e6fa2e0d8997a7a6ff9406e/tools/lean/continuation_local_fullness_hosted_4f58.py"
+    },
+    "injectivity": {
+      "controller_commit": "e2cac9ff7b950d90cb66649a3cffb891e61145d0",
+      "proof_commit": "464dd537240853d278e3bb76c383ebbff0ecc14e",
+      "run_id": 48447907524,
+      "attempt": 1,
+      "workflow": ".github/workflows/continuation-injectivity-ea06.yml",
+      "helper": "tools/lean/continuation_injectivity_ea06_hosted.py",
+      "workflow_sha256": "1239ecdfadbe6a74aceb1c271eea007901e370b5850189ee95bf1ad9b9405392",
+      "helper_sha256": "61281c98fe162e45b83f6851d911f28994a76acff3501f7bc2af39c66a427810",
+      "workflow_url": "https://github.com/gexahedron/unit-vector-flows-lean/blob/e2cac9ff7b950d90cb66649a3cffb891e61145d0/.github/workflows/continuation-injectivity-ea06.yml",
+      "helper_url": "https://github.com/gexahedron/unit-vector-flows-lean/blob/e2cac9ff7b950d90cb66649a3cffb891e61145d0/tools/lean/continuation_injectivity_ea06_hosted.py"
+    }
+  },
+  "common_inputs": {
+    "runner_label": "ubuntu-24.04",
+    "compiler_sha256": "db7f559d05795e7af52e42bc966c90240a39dcb9712161c54c97afa546e20c00",
+    "official_runtime_archive_sha256": "2b7ab1ed8b92d2e6abfaf41344823b510064dbc9c0260cac73eb496ab2dea6eb",
+    "runtime_archive_bytes": 607649028,
+    "donor_run": 48169698680,
+    "donor_artifact": 16223281123,
+    "donor_source": "8dff0128950400292d98f16e584be93e058ac31e",
+    "common_ci_sha256": "8acf5bb0d143e712ac10061b4020c562c4ace0e749f4c41df753af29580335be",
+    "native_admission_prefix": [
+      "lake",
+      "--no-build",
+      "--rehash",
+      "--no-ansi",
+      "--wfail",
+      "build"
+    ],
+    "cold_inherited_compilation_permitted": false
+  },
+  "observations": [
+    {
+      "topic": "Native source queries",
+      "local_fullness": "One inherited traversal of 3,029 modules, followed by 9 fresh-file --src-deps calls: 3,038 total.",
+      "injectivity": "Independent required traversal of 3,102 modules and baseline traversal of 3,082 modules: 6,184 total.",
+      "bounded_retry_use": "Reuse the authenticated required graph to derive its exact baseline closure, retaining direct native discovery for each module, exact scope/coverage guards and postchecks."
+    },
+    {
+      "topic": "Output handling",
+      "local_fullness": "captured() sends full subprocess stdout/stderr directly to its log and prints short RUN/EXIT notices. Common per-root logs remain complete.",
+      "injectivity": "Nested ci.run_logged calls mirror full common output through driver/outer logs and the Actions console; common run_logged also writes and flushes each line.",
+      "bounded_retry_use": "Capture complete driver/per-root logs to files and emit only fixed progress notices to the console. Preserve every authoritative log byte and its hash."
+    },
+    {
+      "topic": "Memory and swap",
+      "local_fullness": "One worker, compiler -M12000; workflow provisions up to 4 GiB disposable swap only when 6 GiB disk reserve remains, and records pre-swap resources.",
+      "injectivity": "One worker, compiler -M10000; frozen workflow has no additional-swap or resource-recording step. Its actual runner memory/swap usage was not recovered.",
+      "bounded_retry_use": "Reuse the bounded resource-recording/swap recipe if reviewed. Successful sibling behavior does not establish a cause of runner loss or a required compiler cap for different proofs."
+    },
+    {
+      "topic": "Runtime and dependency setup",
+      "local_fullness": "Same authenticated complete official runtime and donor; runtime download retries 3 times; archive is removed after installation; complete installed files hashed before/after checking.",
+      "injectivity": "Same authenticated complete runtime and donor; archive retained for complete inventory/mode/link qualification and revalidation. Package setup commands are identical.",
+      "bounded_retry_use": "Retain the injectivity runtime and complete package boundary checks. Runtime install/donor/package setup already succeeded in the lost run."
+    },
+    {
+      "topic": "Scopes",
+      "local_fullness": "3,029 inherited project modules, 4 project hydration roots, 1 fresh IVT prerequisite, 8 owned fresh roots.",
+      "injectivity": "3,082 inherited project modules, 1 project baseline root plus 10 explicit external targets, 7 fresh prerequisites, 13 owned fresh roots.",
+      "bounded_retry_use": "Keep the exact injectivity scope and one unchanged 13-root common strict invocation. The smaller sibling task is not a substitute for its proof obligations."
+    },
+    {
+      "topic": "Timing and publication",
+      "local_fullness": "Job cap 180 minutes/check cap 120 minutes; pack/upload occur after its combined check and use always().",
+      "injectivity": "Job cap 150 minutes/check cap 110 minutes; pack/upload also occur after the combined check and use always().",
+      "bounded_retry_use": "Separate source/native/prerequisite stages and upload immutable progress checkpoints before the final gate. This is a new diagnosability improvement; neither frozen controller had those intermediate uploads."
+    }
+  ],
+  "authenticated_measurement_packet": {
+    "run_id": 48451753075,
+    "artifact_id": 16359461645,
+    "zip_bytes": 21676855,
+    "zip_sha256": "132e1dc48ed3a263d513ca090e0f4cc58dff713412197c551e2add778ade4b77",
+    "member_sha256": {
+      "runner-resources.json": "089073d90637e42c8236fee6797db1e86d28255ce7ecde706bce2d68530b4168",
+      "native-source-command.json": "fc7a5c588795c87daf4410ac286cd722bd5f278f094923141d1f061433011063",
+      "native-hydration.json": "20c7915cef4467391a445ad3cde0920b2e1f3b8bb9faec9c7c23731a476cb7e7",
+      "restore-command.json": "f63e586d555c8017a906dad5f66f49b61239a615f98332695bdd499f565cdd9b",
+      "run/invocation.json": "b7c9d7713a0b571b5773d09b9e1897f0e1798256fbcd40d611286956edb0cf35",
+      "direct-ivt/invocation.json": "f7bc9474917af6ca358797e34f84ad70b47fd5d4917cc6a2ba4a1866927bf9a3",
+      "run/summary.json": "63b0f98691ceee7c14ad464e0a3fdc4951dffc6888a61c2391d278b9913e6dfe"
+    },
+    "observations": {
+      "resource_record": {
+        "available_bytes": 65620320256,
+        "swap_gib": 4,
+        "reserved_for_build_gib": 6,
+        "memory_before_kib": {
+          "MemTotal": 16078388,
+          "MemAvailable": 15007108,
+          "SwapTotal": 3145724,
+          "SwapFree": 3145664
+        }
+      },
+      "native-source-command.json": {
+        "exit_code": 0,
+        "seconds": 100.69832849502563
+      },
+      "native-hydration.json": {
+        "exit_code": 0,
+        "seconds": 4.023322105407715
+      },
+      "restore-command.json": {
+        "exit_code": 0,
+        "seconds": 113.21728491783142
+      },
+      "run/invocation.json": {
+        "exit_code": 0,
+        "seconds": 183.50330591201782
+      },
+      "direct-ivt/invocation.json": {
+        "exit_code": 0,
+        "seconds": 18.35561513900757
+      },
+      "run/summary.json": {
+        "exit_code": 0,
+        "seconds": 311.1997399330139
+      }
+    },
+    "limit": "These timings and resources describe the separate local-fullness task only. They do not identify the lost injectivity phase or cause."
+  },
+  "acceptance": "Execution comparison and transport-bound observations only; no new mathematical or Audit acceptance."
+}

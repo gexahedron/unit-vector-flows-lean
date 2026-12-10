@@ -1,0 +1,50 @@
+{
+  "schema": "ea06-publisher-offline-boundary-observation-recovery/v1",
+  "record_type": "Transcript reconstruction of an actually completed offline check; not byte-for-byte recovery of its lost report.",
+  "tested_publisher": {
+    "sha256": "f8e3e84d1f9dcfda1a312910f5af4134cff45c70e75178e4183c921d91370d9c",
+    "bytes": 20747
+  },
+  "original_report_sha256": "6e1662e7d63d9a50ca579e16ff3dcf05cd2f213eea3b1bf03ad001c8e11acf99",
+  "original_report_identity_status": "The command returned this SHA256 after exit 0. The original report bytes were subsequently lost with the executor; this reconstructed record has a different identity.",
+  "actual_observed_exit_code": 0,
+  "actual_observed_result": "passed",
+  "actual_observed_check_count": 16,
+  "actual_checks": [
+    "clean local fixture has no publication candidates",
+    "exact allowed tracked modification admitted",
+    "premature staged change rejected",
+    "deleted allowed path rejected",
+    "renamed allowed path rejected",
+    "extra visible nonallowlisted path rejected",
+    "new exact evidence copy and identical idempotent copy preserve bytes",
+    "different existing evidence is never overwritten",
+    "write outside exact evidence allowlist rejected",
+    "all twelve exact ignored evidence files appear in candidate inventory",
+    "extra ignored file inside owned evidence scope rejected",
+    "force staging exact twelve names retains the exact allowed path set",
+    "changed expected remote head stops phase before any file or Git write",
+    "branch-drift fixture issued exactly one mocked read and no mutation",
+    "different actual push repository rejected before source reads or writes",
+    "multiple actual push destinations rejected before any write"
+  ],
+  "exact_integration_path_review": {
+    "integration_commit": "c9f1c578c4d0b070b8a3ee832d4df7685db03abd",
+    "evidence_public_files": 12,
+    "all_new_evidence_receipt_note_and_manifest_destinations": 20,
+    "tracked_collisions": [],
+    "original_path_review_sha256": "74a109d95f615fd69c2889d81fb9aed49a889fc662e212d5efffa94e7c638b72"
+  },
+  "resolved_functional_issue": "The real repository ignores /docs/* and *.log. The revised publisher enumerates ignored files only within the owned evidence prefix, rejects any name outside the exact allowlist, and force-adds only its validated final file list. Its push remains ordinary and confined to the existing contribution branch.",
+  "source_review": "The final actual push URL is independently constrained to one HTTPS URL for the authorized repository. Receipt identities, exact core files, staging/commit inventory and ordinary branch-head checks were reviewed. No remaining functional blocker was found in the requested scope.",
+  "review_note": "Crosschecking the copied build/comparison logs against their materializer receipt hashes was recommended as a small completeness improvement; the parent treated it as nonblocking. This observation does not assert that this optional improvement was applied.",
+  "scope": {
+    "live_api_or_push_calls_during_checks": 0,
+    "proof_or_blueprint_builds": 0,
+    "artifact_replays": 0,
+    "synthetic_mathematical_acceptance": 0
+  },
+  "reconstructed_while_executor_offline": true,
+  "rerun_claimed": false,
+  "preservation_scope": "Detached Git object only; no branch, commit or reference update is performed by this reconstruction."
+}

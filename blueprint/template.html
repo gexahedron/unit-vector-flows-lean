@@ -18,9 +18,15 @@ h1 { font-size: 16px; margin: 0; }
 button { color: #111; background: #fff; border: 1px solid #bbb; border-radius: 2px; padding: 2px 7px; font: inherit; cursor: pointer; }
 button:hover { background: #eee; }
 a { color: #254f95; }
-#graph { position: relative; flex: 1; min-height: 0; overflow: hidden; cursor: grab; touch-action: none; }
+#graph { --incoming-arrow: #0072b2; --outgoing-arrow: #d55e00; position: relative; flex: 1; min-height: 0; overflow: hidden; cursor: grab; touch-action: none; }
+#graph, #graph svg { user-select: none; -webkit-user-select: none; }
 #graph.dragging { cursor: grabbing; }
-#graph > svg { display: block; width: 100%; height: 100%; }
+#camera { position: absolute; inset: 0; }
+#camera > svg { display: block; width: 100%; height: 100%; }
+/* Keep the original SVG links available to keyboard and assistive technology. */
+#graph.canvas-ready #camera { opacity: 0; pointer-events: none; }
+#graph-canvas { position: absolute; inset: 0; width: 100%; height: 100%; cursor: grab; }
+#graph.dragging #graph-canvas { cursor: grabbing !important; }
 .proof-area, .proof-panel { pointer-events: none; }
 header { position: relative; z-index: 2; }
 #area-nav { flex-basis: 100%; display: flex; flex-wrap: wrap; gap: 5px; font: 12px Arial, sans-serif; }
@@ -38,20 +44,26 @@ header { position: relative; z-index: 2; }
 #area-nav .area-menu button { text-align: left; background: transparent; padding: 5px 10px; }
 #area-nav .area-menu button:hover { background: color-mix(in srgb, var(--area-color) 16%, white); }
 #area-nav .area-menu button[aria-current="true"] { background: color-mix(in srgb, var(--area-color) 25%, white); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--area-color) 65%, white); }
+#area-nav .area-menu button[data-complete="true"] { background: #e6f4dc; }
+#area-nav .area-menu button[data-complete="true"]:hover { background: #d8ecc7; }
+#area-nav .area-menu button[data-complete="true"][aria-current="true"] { background: #d0e8bc; box-shadow: inset 0 0 0 1px #8fbb72; }
 .node { cursor: pointer; }
-.node:hover ellipse, .node:hover polygon { stroke: #111; stroke-width: 2; }
+:where(#graph:not(.camera-moving)) .node:hover ellipse, :where(#graph:not(.camera-moving)) .node:hover polygon { stroke: #111; stroke-width: 2; }
 .node a:focus { outline: none; }
 .node a:focus ellipse, .node a:focus polygon { stroke: #111; stroke-width: 3; }
 .node[data-inputs-formalized="true"] ellipse, .node[data-inputs-formalized="true"] polygon { stroke-width: var(--ready-stroke, 3px); }
-.node[data-inputs-formalized="true"]:hover ellipse, .node[data-inputs-formalized="true"]:hover polygon,
+:where(#graph:not(.camera-moving)) .node[data-inputs-formalized="true"]:hover ellipse,
+:where(#graph:not(.camera-moving)) .node[data-inputs-formalized="true"]:hover polygon,
 .node[data-inputs-formalized="true"] a:focus ellipse, .node[data-inputs-formalized="true"] a:focus polygon { stroke-width: calc(var(--ready-stroke, 3px) * 1.15); }
 .edge { pointer-events: none; }
 .edge[data-cross-panel="true"] { opacity: 0.38; }
 .edge[data-cross-area="true"] { opacity: 0.28; }
 svg.has-node-focus .edge { opacity: 0.07; }
 svg.has-node-focus .edge.incident { opacity: 1; }
-.edge.incident path { stroke: #315f91; stroke-opacity: 1; stroke-width: 1.6; vector-effect: non-scaling-stroke; }
-.edge.incident polygon { fill: #315f91; stroke: #315f91; fill-opacity: 1; stroke-opacity: 1; }
+.edge.incoming { --arrow-color: var(--incoming-arrow); }
+.edge.outgoing { --arrow-color: var(--outgoing-arrow); }
+.edge.incident path { stroke: var(--arrow-color); stroke-opacity: 1; stroke-width: 1.6; vector-effect: non-scaling-stroke; }
+.edge.incident polygon { fill: var(--arrow-color); stroke: var(--arrow-color); fill-opacity: 1; stroke-opacity: 1; }
 dialog { width: min(560px, calc(100vw - 24px)); max-height: 80vh; padding: 16px 20px; border: 1px solid #777; overflow: auto; font: 14px/1.5 Georgia, serif; }
 dialog::backdrop { background: #0003; }
 dialog h2 { margin: 0 28px 8px 0; font-size: 19px; line-height: 1.2; }
@@ -67,7 +79,7 @@ dialog .math-references li { margin: 10px 0; }
 dialog .math-references p { margin: 2px 0; }
 dialog .reference-search { font-size: 12px; overflow-wrap: anywhere; }
 dialog .reference-note { color: #444; font-size: 12px; }
-@media print { header .controls, #area-nav { display: none; } #graph { overflow: visible; } }
+@media print { header .controls, #area-nav { display: none; } }
 </style>
 <header>
   <h1>Jain’s first conjecture</h1>
@@ -81,8 +93,11 @@ dialog .reference-note { color: #444; font-size: 12px; }
   </div>
   <nav id="area-nav" aria-label="Zoom to a proof area"></nav>
 </header>
-<main id="graph" aria-label="Proof dependency DAG. Arrows point from prerequisites to results. Drag to pan; scroll to zoom; click a node for its statement, mathematical references and Lean sources.">
+<main id="graph" aria-label="Proof dependency DAG. Arrows point from prerequisites to results. Highlight a node to show incoming arrows in blue and outgoing arrows in orange. Drag to pan; scroll to zoom; click a node for its statement, mathematical references and Lean sources.">
+<div id="camera">
 <!--BLUEPRINT_DAG-->
+</div>
+<canvas id="graph-canvas" aria-hidden="true"></canvas>
 </main>
 <dialog id="detail" aria-labelledby="detail-title">
   <button class="close" aria-label="Close result">×</button>
@@ -94,19 +109,152 @@ const nodes = new Map(data.nodes.map(n => [n.id, n]));
 const statusNames = {proved:'Formalized',partial:'Partial',open:'Open',conditional:'Conditional'};
 const graph = document.getElementById('graph');
 const svg = graph.querySelector('svg');
+const graphStyle = getComputedStyle(graph);
+const arrowColors = Object.fromEntries(['incoming','outgoing'].map(direction =>
+  [direction, graphStyle.getPropertyValue(`--${direction}-arrow`).trim()]));
 const initial = svg.getAttribute('viewBox').split(/\s+/).map(Number);
 let box = [...initial], drag = null, moved = false;
-function updateReadyOutlines() {
-  const matrix = svg.getScreenCTM();
-  if(!matrix) return;
-  const scale = Math.hypot(matrix.a, matrix.b);
-  if(!scale) return;
-  // Keep the overview legible without the old heavy fixed-width rings.
-  const screenWidth = Math.max(0.9, Math.min(2.4, 3 * scale));
-  svg.style.setProperty('--ready-stroke', `${screenWidth / scale}px`);
+let viewport = null, redrawFrame = null, pointer = null;
+let movingCamera = false, settleTimer = null;
+let hoveredId = null, focusedId = null, detailNodeId = null, pointerActivation = false;
+let tabFocusPending = false, tabFocusTimer = null;
+
+function clearTabFocus() {
+  tabFocusPending = false; clearTimeout(tabFocusTimer);
 }
-function redraw() { svg.setAttribute('viewBox', box.join(' ')); updateReadyOutlines(); }
-new ResizeObserver(updateReadyOutlines).observe(graph);
+// Only Tab's default keyboard focus action may reveal an offscreen node.
+// Browser/app focus restoration and dialog focus restoration leave the camera alone.
+document.addEventListener('keydown', e => {
+  clearTabFocus();
+  if(e.key === 'Tab' && !e.metaKey && !e.ctrlKey && !e.altKey) {
+    tabFocusPending = true;
+    tabFocusTimer = setTimeout(clearTabFocus, 0);
+  }
+}, true);
+document.addEventListener('pointerdown', clearTabFocus, true);
+
+// Measure the frozen geometry once. Rendering, navigation and hit testing then
+// share these bounds without reading browser layout during interactions.
+const svgToWorld = svg.getCTM().inverse();
+const scene = new Map([...svg.querySelectorAll('.node, .edge, .proof-area, .proof-panel')].map(element => {
+  const b = element.getBBox(), matrix = svgToWorld.multiply(element.getCTM());
+  const corners = [[b.x,b.y],[b.x+b.width,b.y],[b.x,b.y+b.height],[b.x+b.width,b.y+b.height]]
+    .map(([x,y]) => new DOMPoint(x,y).matrixTransform(matrix));
+  const x = Math.min(...corners.map(p=>p.x)), y = Math.min(...corners.map(p=>p.y));
+  return [element, {x,y,width:Math.max(...corners.map(p=>p.x))-x,
+    height:Math.max(...corners.map(p=>p.y))-y,matrix}];
+}));
+const canvas = document.getElementById('graph-canvas');
+const context = canvas.getContext('2d', {alpha:false});
+const hitContext = document.createElement('canvas').getContext('2d');
+// Reuse the frozen vector paths at every zoom. The SVG is never re-laid out or
+// re-rasterized while scrolling, nor restored between separated wheel notches.
+const drawing = [...scene].map(([element,bounds]) => {
+  const edge = element.classList.contains('edge'), node = element.classList.contains('node');
+  const id = node ? element.id.slice(5) : null;
+  const hitPath = node ? new Path2D() : null;
+  const shapes = [...element.querySelectorAll('path,polygon,ellipse,rect,text')].map(e => {
+    const number = name => Number(e.getAttribute(name) || 0), tag = e.tagName;
+    const shape = {fill:e.getAttribute('fill') || 'black',stroke:e.getAttribute('stroke') || 'none',
+      width:Number(e.getAttribute('stroke-width') ?? 1),fillAlpha:Number(e.getAttribute('fill-opacity') ?? 1),
+      strokeAlpha:Number(e.getAttribute('stroke-opacity') ?? 1)};
+    if(tag === 'text') return {...shape,text:e.textContent,x:number('x'),y:number('y'),
+      font:`${e.getAttribute('font-weight') || 'normal'} ${number('font-size')}px ${e.getAttribute('font-family') || 'serif'}`,
+      align:({middle:'center',end:'right'})[e.getAttribute('text-anchor')] || 'left'};
+    const path = new Path2D(tag === 'path' ? e.getAttribute('d') : undefined);
+    if(tag === 'ellipse') path.ellipse(number('cx'),number('cy'),number('rx'),number('ry'),0,0,Math.PI*2);
+    if(tag === 'rect') path.roundRect(number('x'),number('y'),number('width'),number('height'),number('rx'));
+    if(tag === 'polygon') {
+      const points = e.getAttribute('points').trim().split(/[ ,]+/).map(Number);
+      path.moveTo(points[0],points[1]);
+      for(let i=2;i<points.length;i+=2) path.lineTo(points[i],points[i+1]);
+      path.closePath();
+    }
+    if(hitPath && shape.fill !== 'none') hitPath.addPath(path,bounds.matrix);
+    return {...shape,path,tag};
+  });
+  return {element,bounds,id,edge,hitPath,shapes,ready:element.dataset.inputsFormalized === 'true',
+    alpha:edge ? (element.dataset.crossArea === 'true' ? .28 : element.dataset.crossPanel === 'true' ? .38 : .72) : 1};
+});
+const drawnNodes = drawing.filter(item=>item.id).reverse();
+const nodeElements = new Map(drawnNodes.map(item=>[item.id,item.element]));
+graph.classList.add('canvas-ready');
+function viewScale() {
+  viewport ||= graph.getBoundingClientRect();
+  // Preserve the original xMidYMid meet mapping, including letterboxed space.
+  return Math.min(viewport.width / box[2], viewport.height / box[3]);
+}
+function viewCamera() {
+  const scale = viewScale();
+  return {scale, x:(viewport.width-box[2]*scale)/2-box[0]*scale,
+    y:(viewport.height-box[3]*scale)/2-box[1]*scale};
+}
+function draw(current) {
+  const {scale,x,y} = current, dpr = devicePixelRatio || 1;
+  const width = Math.round(viewport.width*dpr), height = Math.round(viewport.height*dpr);
+  if(canvas.width !== width || canvas.height !== height) { canvas.width = width; canvas.height = height; }
+  const ctx = context;
+  ctx.setTransform(1,0,0,1,0,0); ctx.globalAlpha = 1; ctx.fillStyle = 'white'; ctx.fillRect(0,0,width,height);
+  ctx.miterLimit = 4; ctx.textBaseline = 'alphabetic';
+  const left = -x/scale, top = -y/scale, right = (viewport.width-x)/scale, bottom = (viewport.height-y)/scale;
+  const margin = 20/scale, readyWidth = Math.max(.9,Math.min(2.4,3*scale))/scale;
+  for(const item of drawing) {
+    const b = item.bounds;
+    if(b.x+b.width < left-margin || b.x > right+margin || b.y+b.height < top-margin || b.y > bottom+margin) continue;
+    const m = b.matrix;
+    ctx.setTransform(dpr*scale*m.a,dpr*scale*m.b,dpr*scale*m.c,dpr*scale*m.d,
+      dpr*(scale*m.e+x),dpr*(scale*m.f+y));
+    const direction = highlightedEdges.get(item.element);
+    const incident = Boolean(direction), highlightColor = arrowColors[direction];
+    const alpha = item.edge && highlightedEdges.size ? (incident ? 1 : .07) : item.alpha;
+    const hover = item.id && item.id === hoveredId && !movingCamera && !drag;
+    const focus = item.id && item.id === focusedId;
+    for(const shape of item.shapes) {
+      if(shape.text !== undefined) {
+        ctx.globalAlpha = alpha; ctx.fillStyle = shape.fill; ctx.font = shape.font; ctx.textAlign = shape.align;
+        ctx.fillText(shape.text,shape.x,shape.y); continue;
+      }
+      if(shape.fill !== 'none') {
+        ctx.globalAlpha = alpha*shape.fillAlpha; ctx.fillStyle = incident ? highlightColor : shape.fill; ctx.fill(shape.path);
+      }
+      if(shape.stroke !== 'none') {
+        ctx.globalAlpha = alpha*shape.strokeAlpha;
+        ctx.strokeStyle = incident ? highlightColor : hover || focus ? '#111' : shape.stroke;
+        ctx.lineWidth = item.ready ? readyWidth*(hover || focus ? 1.15 : 1) : focus ? 3 : hover ? 2 : shape.width;
+        if(incident && shape.tag === 'path') ctx.lineWidth = 1.6/(scale*Math.hypot(m.a,m.b));
+        ctx.stroke(shape.path);
+      }
+    }
+  }
+}
+function nodeAt(event) {
+  const p = localPoint(event);
+  return drawnNodes.find(item => {
+    const b = item.bounds;
+    return p.x >= b.x && p.x <= b.x+b.width && p.y >= b.y && p.y <= b.y+b.height &&
+      hitContext.isPointInPath(item.hitPath,p.x,p.y);
+  })?.id || null;
+}
+function requestDraw() {
+  if(redrawFrame !== null) return;
+  redrawFrame = requestAnimationFrame(() => {
+    redrawFrame = null;
+    const current = viewCamera();
+    if(current.scale) draw(current);
+  });
+}
+function redraw(interactive = false) {
+  clearTimeout(settleTimer);
+  if(movingCamera !== interactive) {
+    movingCamera = interactive;
+    if(interactive) updateHover(null);
+  }
+  if(interactive) settleTimer = setTimeout(() => { movingCamera = false; restoreHover(); requestDraw(); },140);
+  else restoreHover();
+  requestDraw();
+}
+new ResizeObserver(() => { viewport = null; redraw(); }).observe(graph);
+window.addEventListener('resize', () => { viewport = null; redraw(); });
 // The view is kept in the URL fragment, so that a link reproduces it: #area=<id>, #panel=<id>,
 // #view=<x>,<y>,<width>,<height> (after a free pan or zoom); #<action id> opens that action.
 let anchor = '', viewTimer = null;
@@ -122,36 +270,78 @@ function freeView() {
   viewTimer = setTimeout(() => setAnchor('view='+box.map(v => Math.round(v)).join(','), false), 250);
 }
 function fit() { box = [...initial]; selectArea(null); redraw(); }
-function zoom(factor, point) {
+function zoom(factor, point, interactive = false) {
   const newWidth = box[2] * factor;
   if (newWidth < 150 || newWidth > initial[2] * 2) return;
   const p = point || {x:box[0]+box[2]/2,y:box[1]+box[3]/2};
   box = [p.x+(box[0]-p.x)*factor, p.y+(box[1]-p.y)*factor, newWidth, box[3]*factor];
-  redraw(); freeView();
+  redraw(interactive); freeView();
 }
 function localPoint(event) {
-  return new DOMPoint(event.clientX,event.clientY).matrixTransform(svg.getScreenCTM().inverse());
+  const scale = viewScale();
+  // Use the pending box, which may be ahead of the last rendered frame.
+  return {
+    x: box[0] + (event.clientX - viewport.left - (viewport.width - box[2]*scale)/2) / scale,
+    y: box[1] + (event.clientY - viewport.top - (viewport.height - box[3]*scale)/2) / scale,
+  };
 }
 document.getElementById('fit').onclick = () => { fit(); setAnchor('', true); };
 document.getElementById('zoom-in').onclick = () => zoom(0.75);
 document.getElementById('zoom-out').onclick = () => zoom(1/0.75);
-graph.addEventListener('wheel', e => { e.preventDefault(); zoom(Math.exp(Math.max(-150,Math.min(150,e.deltaY))*0.003),localPoint(e)); }, {passive:false});
+graph.addEventListener('wheel', e => {
+  e.preventDefault(); pointer = {clientX:e.clientX,clientY:e.clientY};
+  const delta = e.deltaY*(e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? graph.clientHeight : 1);
+  zoom(Math.exp(Math.max(-150,Math.min(150,delta))*0.003),localPoint(e),true);
+}, {passive:false});
 graph.addEventListener('pointerdown', e => {
   if(e.button !== 0 || e.target.closest('#area-nav')) return;
+  e.preventDefault(); // Panning must not select labels or start a native link drag.
   moved = false;
-  drag = {x:e.clientX,y:e.clientY,box:[...box],matrix:svg.getScreenCTM().inverse()};
+  drag = {pointerId:e.pointerId,x:e.clientX,y:e.clientY,box:[...box],scale:viewScale()};
 });
+graph.addEventListener('dragstart', e => e.preventDefault());
+graph.addEventListener('pointerleave', () => { pointer = null; updateHover(null); });
 graph.addEventListener('pointermove', e => {
-  if(!drag) return;
-  if(Math.hypot(e.clientX-drag.x,e.clientY-drag.y) > 4) moved = true;
+  pointer = {clientX:e.clientX,clientY:e.clientY};
+  if(!drag) { if(!movingCamera) updateHover(nodeAt(e)); return; }
+  if(e.pointerId !== drag.pointerId) return;
+  if(!(e.buttons & 1) || moved && !graph.hasPointerCapture(e.pointerId)) { cancelInteraction(); return; }
+  if(!moved && Math.hypot(e.clientX-drag.x,e.clientY-drag.y) > 4) {
+    moved = true; highlightArrows(null); graph.classList.add('dragging');
+    graph.setPointerCapture(e.pointerId);
+  }
   if(!moved) return;
-  const p = new DOMPoint(e.clientX,e.clientY).matrixTransform(drag.matrix);
-  const q = new DOMPoint(drag.x,drag.y).matrixTransform(drag.matrix);
-  box = [drag.box[0]-(p.x-q.x),drag.box[1]-(p.y-q.y),drag.box[2],drag.box[3]];
-  graph.classList.add('dragging'); redraw();
+  box = [drag.box[0]-(e.clientX-drag.x)/drag.scale,
+    drag.box[1]-(e.clientY-drag.y)/drag.scale,drag.box[2],drag.box[3]];
+  redraw(true);
 });
-window.addEventListener('pointerup', () => { if(drag && moved) freeView(); drag = null; graph.classList.remove('dragging'); });
-window.addEventListener('pointercancel', () => { drag = null; graph.classList.remove('dragging'); });
+function stopDrag() {
+  const active = drag, panned = Boolean(active && moved);
+  drag = null; graph.classList.remove('dragging');
+  if(active && graph.hasPointerCapture(active.pointerId)) graph.releasePointerCapture(active.pointerId);
+  return panned;
+}
+function cancelInteraction() {
+  clearTabFocus();
+  // An interrupted pointer gesture must not resume when the app regains focus.
+  const panned = Boolean(drag && moved);
+  if(drag) moved = true;
+  stopDrag();
+  pointer = null;
+  clearTimeout(settleTimer); movingCamera = false;
+  if(panned) freeView();
+  updateHover(null); requestDraw();
+}
+window.addEventListener('pointerup', e => {
+  if(!drag || e.pointerId !== drag.pointerId) return;
+  const panned = stopDrag();
+  if(panned) freeView();
+  redraw();
+});
+window.addEventListener('pointercancel', cancelInteraction);
+graph.addEventListener('lostpointercapture', e => { if(drag?.pointerId === e.pointerId) cancelInteraction(); });
+window.addEventListener('blur', cancelInteraction);
+document.addEventListener('visibilitychange', () => { if(document.hidden) cancelInteraction(); });
 const dialog = document.getElementById('detail');
 const body = document.getElementById('detail-body');
 function element(tag,text,cls) { const e=document.createElement(tag); if(text)e.textContent=text; if(cls)e.className=cls; return e; }
@@ -178,6 +368,7 @@ function showMathReferences(n) {
 }
 function show(id) {
   const n = nodes.get(id); if(!n){showAlias(id);return;}
+  detailNodeId = id;
   body.replaceChildren();
   const h=element('h2',n.title); h.id='detail-title'; body.append(h);
   body.append(element('p',`${n.paperLabel} · ${statusNames[n.status]}`,'meta'));
@@ -203,6 +394,7 @@ function show(id) {
   if(sources.childElementCount){body.append(element('h3','Lean / project evidence'),sources);}
   history.replaceState(null,'','#'+id);
   if(!dialog.open)dialog.showModal();
+  highlightArrows(id);
 }
 function showAlias(id) {
   const archived=data.meta.archivedView;
@@ -228,19 +420,39 @@ function showAlias(id) {
   body.append(list); if(!dialog.open)dialog.showModal();
 }
 graph.addEventListener('click', e => {
-  const link=e.target.closest('a'); if(!link)return;
-  e.preventDefault(); if(moved){moved=false;return;}
-  show((link.getAttribute('href') || link.getAttribute('xlink:href')).slice(1));
+  // A captured drag can end on the graph; never consume keyboard activation.
+  if(moved && e.detail !== 0) { e.preventDefault(); moved = false; return; }
+  const link = e.target.closest('a');
+  const id = link ? (link.getAttribute('href') || link.getAttribute('xlink:href')).slice(1) : e.detail ? nodeAt(e) : null;
+  if(!id) return;
+  e.preventDefault();
+  pointerActivation = true;
+  try { nodeElements.get(id)?.querySelector('a').focus({preventScroll:true}); }
+  finally { pointerActivation = false; }
+  show(id);
 });
 dialog.querySelector('.close').onclick=()=>dialog.close();
-dialog.addEventListener('close',()=>history.replaceState(null,'',anchor ? '#'+anchor : location.pathname+location.search));
+dialog.addEventListener('close',()=>{
+  detailNodeId = null;
+  highlightArrows(hoveredId || focusedId);
+  history.replaceState(null,'',anchor ? '#'+anchor : location.pathname+location.search);
+});
 dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();}});
 for(const link of graph.querySelectorAll('.node a'))link.setAttribute('tabindex','0');
 const areaNav = document.getElementById('area-nav');
 const areaItems = new Map(), panelItems = new Map();
-function selectArea(areaId, panelId) {
-  for(const [id,item] of areaItems) item.dataset.selected = String(id === areaId);
-  for(const [id,entry] of panelItems) entry.button.setAttribute('aria-current', String(id === panelId));
+let selectedArea = null, selectedPanel = null;
+function selectArea(areaId, panelId = null) {
+  if(selectedArea !== areaId) {
+    if(areaItems.has(selectedArea)) areaItems.get(selectedArea).dataset.selected = 'false';
+    if(areaItems.has(areaId)) areaItems.get(areaId).dataset.selected = 'true';
+    selectedArea = areaId;
+  }
+  if(selectedPanel !== panelId) {
+    panelItems.get(selectedPanel)?.button.setAttribute('aria-current', 'false');
+    panelItems.get(panelId)?.button.setAttribute('aria-current', 'true');
+    selectedPanel = panelId;
+  }
 }
 function closeMenus(except) {
   for(const item of areaItems.values()) if(item !== except && item.classList.contains('open')) {
@@ -259,14 +471,7 @@ function openMenu(item, open) {
   if(itemLeft + width > windowWidth - 4) menu.style.left = Math.max(4 - itemLeft, windowWidth - 4 - width - itemLeft)+'px';
 }
 function focusBounds(target) {
-  const bounds = target.getBBox();
-  const matrix = svg.getScreenCTM().inverse().multiply(target.getScreenCTM());
-  const corners = [[bounds.x,bounds.y],[bounds.x+bounds.width,bounds.y],
-    [bounds.x,bounds.y+bounds.height],[bounds.x+bounds.width,bounds.y+bounds.height]]
-    .map(([x,y]) => new DOMPoint(x,y).matrixTransform(matrix));
-  const x = Math.min(...corners.map(p=>p.x)), y = Math.min(...corners.map(p=>p.y));
-  const width = Math.max(...corners.map(p=>p.x))-x;
-  const height = Math.max(...corners.map(p=>p.y))-y;
+  const {x,y,width,height} = scene.get(target);
   const padding = Math.max(30, Math.min(width,height)*0.035);
   box = [x-padding,y-padding,width+padding*2,height+padding*2];
   redraw();
@@ -294,6 +499,7 @@ for(const group of svg.querySelectorAll('.proof-area, .proof-panel')) {
   } else if(lastArea) {
     const id = group.id.replace(/^panel-/,''), title = group.querySelector('text')?.textContent || id;
     const button = element('button',title); button.type = 'button'; button.setAttribute('role','menuitem');
+    button.dataset.complete = group.dataset.complete;
     button.setAttribute('aria-current','false'); button.title = 'Zoom to '+title;
     button.onclick = () => { closeMenus(); focusPanel(id, true); };
     areaItems.get(lastArea).panels.push(button);
@@ -322,21 +528,52 @@ document.addEventListener('keydown', e => { if(e.key === 'Escape') closeMenus();
 const incidentEdges = new Map(data.nodes.map(node => [node.id, []]));
 for(const edge of svg.querySelectorAll('.edge')) {
   const [source,target] = edge.querySelector('title').textContent.split('->');
-  incidentEdges.get(source)?.push(edge); incidentEdges.get(target)?.push(edge);
+  incidentEdges.get(source)?.push({edge,direction:'outgoing'});
+  incidentEdges.get(target)?.push({edge,direction:'incoming'});
 }
-let highlightedEdges = [];
+let highlightedEdges = new Map(), highlightedId = null;
 function highlightArrows(id) {
-  for(const edge of highlightedEdges) edge.classList.remove('incident');
-  highlightedEdges = incidentEdges.get(id) || [];
-  for(const edge of highlightedEdges) edge.classList.add('incident');
-  svg.classList.toggle('has-node-focus',highlightedEdges.length > 0);
+  if(highlightedId === id) return;
+  highlightedId = id;
+  for(const edge of highlightedEdges.keys()) edge.classList.remove('incident','incoming','outgoing');
+  highlightedEdges = new Map((incidentEdges.get(id) || []).map(({edge,direction}) => [edge,direction]));
+  for(const [edge,direction] of highlightedEdges) edge.classList.add('incident',direction);
+  svg.classList.toggle('has-node-focus', highlightedEdges.size > 0);
+  requestDraw();
+}
+function updateHover(id) {
+  if(hoveredId !== id) {
+    hoveredId = id;
+    canvas.style.cursor = id ? 'pointer' : 'grab';
+    const n = nodes.get(id);
+    canvas.title = n ? `${n.title} — ${statusNames[n.status]} · ${n.paperLabel}` +
+      (nodeElements.get(id).dataset.inputsFormalized === 'true' ? ' · All inputs Formalized' : '') +
+      '\nBlue: incoming prerequisites · Orange: outgoing results' : '';
+    requestDraw();
+  }
+  highlightArrows(movingCamera || drag ? null : id || focusedId || detailNodeId);
+}
+function restoreHover() {
+  if(movingCamera || drag || dialog.open) return;
+  updateHover(pointer ? nodeAt(pointer) : null);
+}
+function revealNode(id) {
+  const b = scene.get(nodeElements.get(id)), c = viewCamera();
+  const left = -c.x/c.scale, top = -c.y/c.scale, margin = 4/c.scale;
+  if(b.x >= left+margin && b.x+b.width <= left+viewport.width/c.scale-margin &&
+    b.y >= top+margin && b.y+b.height <= top+viewport.height/c.scale-margin) return;
+  box = [b.x+b.width/2-box[2]/2,b.y+b.height/2-box[3]/2,box[2],box[3]];
+  redraw(); freeView();
 }
 for(const node of svg.querySelectorAll('.node')) {
   const id = node.id.slice(5);
-  node.addEventListener('mouseenter',()=>highlightArrows(id));
-  node.addEventListener('mouseleave',()=>highlightArrows(null));
-  node.addEventListener('focusin',()=>highlightArrows(id));
-  node.addEventListener('focusout',()=>highlightArrows(null));
+  node.addEventListener('focusin',()=>{
+    const reveal = tabFocusPending && !pointerActivation;
+    clearTabFocus(); focusedId = id;
+    if(reveal) revealNode(id);
+    highlightArrows(id); requestDraw();
+  });
+  node.addEventListener('focusout',()=>{ if(focusedId === id) focusedId = null; highlightArrows(hoveredId || detailNodeId); requestDraw(); });
 }
 function applyHash() {
   let value = location.hash.slice(1);

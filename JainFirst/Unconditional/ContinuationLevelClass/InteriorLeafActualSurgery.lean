@@ -35,7 +35,7 @@ local notation "Sq" => CI × CI
 local notation "CL" => Complex.equivRealProdCLM
 
 theorem signed_square_native_single_sphere_leaf_excision
-    {M E V : Type} [MetricSpace M] [CompactSpace M]
+    {M E V : Type} [MetricSpace M] [LocallyCompactSpace M]
     [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup V] [NormedSpace ℝ V]
     {lo hi : Set M} (ret : SquareNeighborhoodRetracts M E lo hi)
     (u : ℕ → C(Sq,M)) (hL : ∀ n s, u n (s,0) ∈ lo) (hH : ∀ n s, u n (s,1) ∈ hi)
@@ -63,7 +63,7 @@ theorem signed_square_native_single_sphere_leaf_excision
   let F (n : ℕ) (z : ℂ) := signedStripPhysicalMap (u n) (CL (c n+(r n:ℂ)*z))
   have hF : TendstoLocallyUniformlyOn F (fun z : ℂ ↦ g z) atTop univ := hConv
   obtain ⟨η,hη,hCompare⟩ := native_leaf_cap_homotopic_from_original_core ret
-    (isCompact_univ : IsCompact (univ : Set M)) g (subset_univ _) F hF
+    (isCompact_range g.continuous) g (subset_refl _) F hF
   let θ := min η ε
   have hθ : 0 < θ := lt_min hη hε
   obtain ⟨R,δ,hR,hδ,hK,hKθ,hTail,hSheet⟩ :=
@@ -165,7 +165,7 @@ theorem signed_square_native_single_sphere_leaf_excision
         refine ⟨?_,hLtD.trans (by linarith)⟩
         simpa only [mul_comm k] using (mul_le_mul_of_nonneg_left hz.le hk.le)
       exact hKη (hChart q hq hqShell)
-  have hHom : cap.Homotopic g := hComp' cap α (subset_univ _) hα hInf hCapCore hCapTail
+  have hHom : cap.Homotopic g := hComp' cap α hα hInf hCapCore hCapTail
   have hSame := ContinuousMap.singularHomologyMap_eq_of_homotopic ℤ 2 hHom
   have hEnds' (t : CI) : w (0,t) = u n (0,t) ∧ w (1,t) = u n (1,t) := by
     refine ⟨(hExterior 0 t (Or.inl ?_)).trans (hEnds t).1,

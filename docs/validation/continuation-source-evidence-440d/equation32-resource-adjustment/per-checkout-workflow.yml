@@ -1,0 +1,121 @@
+name: Source-only evidence reception (440d)
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+    paths:
+      - '.github/workflows/continuation-source-evidence-receive-440d.yml'
+      - 'docs/validation/continuation-source-evidence-440d/receive-source-checkpoint-440d.py'
+      - 'docs/validation/continuation-source-evidence-440d/hosted-source-transport-440d.py'
+      - 'docs/validation/continuation-source-evidence-440d/source-reception/**'
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: source-only-reception-440d-${{ github.ref }}-${{ github.sha }}
+  cancel-in-progress: false
+
+jobs:
+  receive:
+    if: github.event.pull_request.head.ref == 'codex/continuation-source-evidence-receive-440d' && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    outputs:
+      split: ${{ steps.prepare.outputs.split }}
+      remaining: ${{ steps.prepare.outputs.remaining }}
+    env:
+      EVIDENCE_DOCS: docs/validation/continuation-source-evidence-440d
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /docs/validation/continuation-source-evidence-440d/receive-source-checkpoint-440d.py
+            /docs/validation/continuation-source-evidence-440d/hosted-source-transport-440d.py
+            /docs/validation/continuation-source-evidence-440d/source-reception/
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify the reviewed consumer sources and transport selftest
+        run: |
+          python3 - <<'PY'
+          import hashlib
+          import os
+          import subprocess
+          import sys
+          from pathlib import Path
+          assert sys.version_info >= (3, 11)
+          directory = Path(os.environ["EVIDENCE_DOCS"])
+          receiver = (directory / "receive-source-checkpoint-440d.py").read_bytes()
+          assert hashlib.sha256(receiver).hexdigest() == "7971f3741dd2a537f6f1d7f30a14baaba00fad812227c1acbf60bf000d9bbb95"
+          path = directory / "hosted-source-transport-440d.py"
+          source = path.read_bytes()
+          blob = hashlib.sha1(b"blob " + str(len(source)).encode() + b"\0" + source).hexdigest()
+          assert blob == "f195ffebb1a3ee8c153083ab26b2f6ce13e1eee7"
+          subprocess.run(["python3", str(path), "selftest"], check=True)
+          PY
+      - name: Read the immutable completed producer artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 "$EVIDENCE_DOCS/hosted-source-transport-440d.py" download \
+            --inputs "$EVIDENCE_DOCS/source-reception" --zip producer-checkpoint.zip
+      - name: Verify the complete checkpoint and package owned evidence
+        id: prepare
+        run: |
+          python3 "$EVIDENCE_DOCS/hosted-source-transport-440d.py" prepare \
+            --inputs "$EVIDENCE_DOCS/source-reception" --zip producer-checkpoint.zip \
+            --out owned-transport
+      - name: Emit the first complete bounded evidence part
+        run: python3 "$EVIDENCE_DOCS/hosted-source-transport-440d.py" emit --out owned-transport --part 0
+      - name: Hand off remaining owned-only transport parts when necessary
+        if: steps.prepare.outputs.split == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: source-owned-text-440d-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            owned-transport/part-*.txt
+            owned-transport/transport.json
+            owned-transport/hosted-source-transport-440d.py
+          compression-level: 6
+          retention-days: 1
+          if-no-files-found: error
+
+  remaining:
+    needs: receive
+    if: needs.receive.outputs.split == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        index: ${{ fromJSON(needs.receive.outputs.remaining) }}
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: source-owned-text-440d-${{ github.run_id }}-${{ github.run_attempt }}
+          path: owned-transport
+      - name: Emit the next complete bounded evidence part
+        env:
+          PART_INDEX: ${{ matrix.index }}
+        run: |
+          python3 - <<'PY'
+          import hashlib
+          import os
+          import subprocess
+          import sys
+          from pathlib import Path
+          assert sys.version_info >= (3, 11)
+          helper = Path("owned-transport/hosted-source-transport-440d.py")
+          source = helper.read_bytes()
+          blob = hashlib.sha1(b"blob " + str(len(source)).encode() + b"\0" + source).hexdigest()
+          assert blob == "f195ffebb1a3ee8c153083ab26b2f6ce13e1eee7"
+          index = int(os.environ["PART_INDEX"])
+          assert 1 <= index < 32
+          subprocess.run(["python3", str(helper), "emit", "--out", "owned-transport", "--part", str(index)], check=True)
+          PY

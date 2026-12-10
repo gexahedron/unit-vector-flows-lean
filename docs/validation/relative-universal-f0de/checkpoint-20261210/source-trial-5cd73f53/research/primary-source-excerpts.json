@@ -1,0 +1,147 @@
+{
+  "schema": "relative-universal-hgeo-staging-primary-sources-v1",
+  "lean_tag": "v4.36.0",
+  "lean_commit": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+  "source_trial_only": true,
+  "proof_acceptance": false,
+  "sources": [
+    {
+      "key": "app",
+      "path": "src/Lean/Elab/App.lean",
+      "blob": "c35331ce504d1c15d309e735a49435bf249ff2d1",
+      "ranges": [
+        [
+          75,
+          79
+        ],
+        [
+          349,
+          370
+        ],
+        [
+          638,
+          657
+        ]
+      ],
+      "url": "https://github.com/leanprover/lean4/blob/611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9/src/Lean/Elab/App.lean",
+      "excerpts": [
+        {
+          "start": 75,
+          "end": 79,
+          "text": "def synthesizeAppInstMVars (instMVars : Array MVarId) (app : Expr) : TermElabM Unit :=\n  for mvarId in instMVars do\n    unless (← synthesizeInstMVarCore mvarId) do\n      registerSyntheticMVarWithCurrRef mvarId (.typeClass none)\n      registerMVarErrorImplicitArgInfo mvarId (← getRef) app\n"
+        },
+        {
+          "start": 349,
+          "end": 370,
+          "text": "  Try to synthesize metavariables are `instMVars` using type class resolution.\n  The ones that cannot be synthesized yet stay in the `instMVars` list.\n  Remark: we use this method\n    - before trying to apply coercions to function,\n    - before unifying the expected type.\n-/\ndef trySynthesizeAppInstMVars : M Unit := do\n  let instMVars ← (← get).instMVars.filterM fun instMVar => do\n    unless (← instantiateMVars (← inferType (.mvar instMVar))).isMVar do try\n      if (← synthesizeInstMVarCore instMVar) then\n        return false\n      catch _ => pure ()\n    return true\n  modify ({ · with instMVars })\n\n/--\n  Try to synthesize metavariables are `instMVars` using type class resolution.\n  The ones that cannot be synthesized yet are registered.\n-/\ndef synthesizeAppInstMVars : M Unit := do\n  Term.synthesizeAppInstMVars (← get).instMVars (← get).f\n  modify ({ · with instMVars := #[] })\n"
+        },
+        {
+          "start": 638,
+          "end": 657,
+          "text": "    if let some outParamMVarId := s.resultTypeOutParam? then\n      synthesizeAppInstMVars\n      /- If `eType != mkMVar outParamMVarId`, then the\n        function is partially applied, and we do not apply default instances. -/\n      if !(← outParamMVarId.isAssigned) && eType.isMVar && eType.mvarId! == outParamMVarId then\n        synthesizeSyntheticMVarsUsingDefault\n        return e\n      else\n        return e\n    if let some expectedType := s.expectedType? then\n      trySynthesizeAppInstMVars\n      -- Try to propagate expected type. Ignore if types are not definitionally equal, caller must handle it.\n      discard <| withTraceNodeBefore `Elab.app.finalize (fun _ => return m!\"propagating expected type: {expectedType} =?= {eType}\") do\n        if (← isDefEq expectedType eType) then\n          trace[Elab.app.finalize] \"propagated: {expectedType} =?= {eType}\"\n          return true\n        else\n          return false\n    synthesizeAppInstMVars\n    return e\n"
+        }
+      ]
+    },
+    {
+      "key": "binders",
+      "path": "src/Lean/Elab/Binders.lean",
+      "blob": "11f38a712a1b2233d5a315c2f28f444b04e00086",
+      "ranges": [
+        [
+          739,
+          779
+        ],
+        [
+          799,
+          810
+        ],
+        [
+          939,
+          943
+        ]
+      ],
+      "url": "https://github.com/leanprover/lean4/blob/611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9/src/Lean/Elab/Binders.lean",
+      "excerpts": [
+        {
+          "start": 739,
+          "end": 779,
+          "text": "\n/--\nThe default elaboration order is `binders`, `typeStx`, `valStx`, and `body`.\nIf `config.postponeValue == true`, then we use the order `binders`, `typeStx`, `body`, and `valStx`.\nIf `config.generalize == true`, then the value is abstracted from the expected type when elaborating the body.\n-/\ndef elabLetDeclAux (id : Syntax) (binders : Array Syntax) (typeStx : Syntax) (valStx : Syntax) (body : Syntax)\n    (expectedType? : Option Expr) (config : LetConfig) : TermElabM Expr := do\n  if config.generalize then\n    if config.postponeValue then\n      throwError \"`+postponeValue` and `+generalize` are incompatible\"\n    tryPostponeIfNoneOrMVar expectedType?\n  let (type, val, binders) ← elabBindersEx binders fun xs => do\n    let (binders, fvars) := xs.unzip\n    /-\n    We use `withSynthesize` to ensure that any postponed elaboration problem\n    and nested tactics in `type` are resolved before elaborating `val`.\n    Resolved: we want to avoid synthetic opaque metavariables in `type`.\n    Recall that this kind of metavariable is non-assignable, and `isDefEq`\n    may waste a lot of time unfolding declarations before failing.\n    See issue #4051 for an example.\n\n    Here is the analysis for issue #4051.\n    - Given `have x : type := value; body`, we were previously elaborating `value` even\n      if `type` contained postponed elaboration problems.\n    - Moreover, the metavariables in `type` corresponding to postponed elaboration\n      problems cannot be assigned by `isDefEq` since the elaborator is supposed to assign them.\n    - Then, when checking whether type of `value` is definitionally equal to `type`,\n      a very long-time was spent unfolding a bunch of declarations before it failed.\n      In #4051, it was unfolding `Array.swaps` which is defined by well-founded recursion.\n      After the failure, the elaborator inserted a postponed coercion\n      that would be resolved later as soon as the types don't have unassigned metavariables.\n\n    We use `postpone := .partial` to allow type class (TC) resolution problems to be postponed\n    Recall that TC resolution does **not** produce synthetic opaque metavariables.\n    -/\n    let type ← withSynthesize (postpone := .partial) <| elabType typeStx\n    let letMsg := if config.nondep then \"have\" else \"let\"\n    registerCustomErrorIfMVar type typeStx m!\"failed to infer `{letMsg}` declaration type\"\n    registerLevelMVarErrorExprInfo type typeStx m!\"failed to infer universe levels in `{letMsg}` declaration type\"\n    if config.postponeValue then\n"
+        },
+        {
+          "start": 799,
+          "end": 810,
+          "text": "          42\n        ```\n        -/\n        mkLambdaFVars fvars val (usedLetOnly := false)\n      let type ← mkForallFVars fvars type\n      pure (type, val, binders)\n  let kind := .ofBinderName id.getId\n  trace[Elab.let.decl] \"{id.getId} : {type} := {val}\"\n  let result ←\n    withLetDecl id.getId (kind := kind) type val (nondep := config.nondep) fun x => do\n      let elabBody : TermElabM Expr := do\n        let mut expectedType? := expectedType?\n"
+        },
+        {
+          "start": 939,
+          "end": 943,
+          "text": "@[builtin_term_elab «let»] def elabLetDecl : TermElab :=\n  fun stx expectedType? => elabLetDeclCore stx expectedType? {}\n\n@[builtin_term_elab «have»] def elabHaveDecl : TermElab :=\n  fun stx expectedType? => elabLetDeclCore stx expectedType? { nondep := true }\n"
+        }
+      ]
+    },
+    {
+      "key": "tacticterm",
+      "path": "src/Lean/Elab/Tactic/ElabTerm.lean",
+      "blob": "1e2238bc007de9a07b4d43da3cb1c0d489f2022f",
+      "ranges": [
+        [
+          24,
+          52
+        ],
+        [
+          200,
+          210
+        ],
+        [
+          225,
+          228
+        ]
+      ],
+      "url": "https://github.com/leanprover/lean4/blob/611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9/src/Lean/Elab/Tactic/ElabTerm.lean",
+      "excerpts": [
+        {
+          "start": 24,
+          "end": 52,
+          "text": "/--\nRuns a term elaborator inside a tactic, finalizing elaboration with `Term.synthesizeSyntheticMVars`.\n- `mayPostpone` controls the postponement behavior of `Term.synthesizeSyntheticMVars`.\n\nThis function ensures that term elaboration fails when backtracking,\ni.e., in `first| tac term | other`.\n-/\ndef runTermElab (k : TermElabM α) (mayPostpone := false) : TacticM α :=\n  -- We disable incrementality here so that nested tactics do not unexpectedly use and affect the\n  -- incrementality state of a calling incrementality-enabled tactic.\n  Term.withoutTacticIncrementality true do\n    /- If error recovery is disabled, we disable `Term.withoutErrToSorry` -/\n    if (← read).recover then\n      go\n    else\n      Term.withoutErrToSorry go\nwhere\n  go := k <* Term.synthesizeSyntheticMVars (postpone := .ofBool mayPostpone)\n\n/-- Elaborate `stx` in the current `MVarContext`. If given, the `expectedType` will be used to help\nelaboration but not enforced (use `elabTermEnsuringType` to enforce an expected type). -/\ndef elabTerm (stx : Syntax) (expectedType? : Option Expr) (mayPostpone := false) : TacticM Expr :=\n  withRef stx do instantiateMVars <| ← runTermElab (mayPostpone := mayPostpone) do\n    Term.elabTerm stx expectedType?\n\n/-- Elaborate `stx` in the current `MVarContext`. If given, the `expectedType` will be used to help\nelaboration and then a `TypeMismatchError` will be thrown if the elaborated type doesn't match.  -/\ndef elabTermEnsuringType (stx : Syntax) (expectedType? : Option Expr) (mayPostpone := false) : TacticM Expr := do\n  let e ← elabTerm stx expectedType? mayPostpone\n"
+        },
+        {
+          "start": 200,
+          "end": 210,
+          "text": "def elabTermWithHoles (stx : Syntax) (expectedType? : Option Expr) (tagSuffix : Name) (allowNaturalHoles := false) (parentTag? : Option Name := none) : TacticM (Expr × List MVarId) := do\n  withCollectingNewGoalsFrom (elabTermEnsuringType stx expectedType?) (← parentTag?.getDM getMainTag) tagSuffix allowNaturalHoles\n\n/-- If `allowNaturalHoles == true`, then we allow the resultant expression to contain unassigned \"natural\" metavariables.\n   Recall that \"natural\" metavariables are created for explicit holes `_` and implicit arguments. They are meant to be\n   filled by typing constraints.\n   \"Synthetic\" metavariables are meant to be filled by tactics and are usually created using the synthetic hole notation `?<hole-name>`. -/\ndef refineCore (stx : Syntax) (tagSuffix : Name) (allowNaturalHoles : Bool) : TacticM Unit := do\n  withMainContext do\n    let (val, mvarIds') ← elabTermWithHoles stx (← getMainTarget) tagSuffix allowNaturalHoles\n    let mvarId ← getMainGoal\n"
+        },
+        {
+          "start": 225,
+          "end": 228,
+          "text": "@[builtin_tactic «refine»] def evalRefine : Tactic := fun stx =>\n  match stx with\n  | `(tactic| refine $e) => refineCore e `refine (allowNaturalHoles := false)\n  | _                    => throwUnsupportedSyntax\n"
+        }
+      ]
+    },
+    {
+      "key": "initTactics",
+      "path": "src/Init/Tactics.lean",
+      "ranges": [
+        [
+          906,
+          912
+        ],
+        [
+          941,
+          943
+        ]
+      ],
+      "url": "https://github.com/leanprover/lean4/blob/611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9/src/Init/Tactics.lean",
+      "excerpts": [
+        {
+          "start": 906,
+          "end": 912,
+          "text": "* The `have` tactic is preferred for propositions, and `let` is preferred for non-propositions.\n* Sometimes `have` is used for non-propositions to ensure that the variable is never unfolded,\n  which may be important for performance reasons.\n    Consider using the equivalent `let +nondep` to indicate the intent.\n\n-/\nsyntax \"have\" letConfig letDecl : tactic\n"
+        },
+        {
+          "start": 941,
+          "end": 943,
+          "text": "      $tac)\n  | `(tactic| have $c:letConfig $d:letDecl) => `(tactic| refine_lift have $c:letConfig $d:letDecl; ?_)\n\n"
+        }
+      ]
+    }
+  ]
+}

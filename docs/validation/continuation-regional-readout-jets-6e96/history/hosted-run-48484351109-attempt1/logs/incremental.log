@@ -1,0 +1,60 @@
+✖ [16521/16523] Building JainFirst.Analysis.RegionalReadoutJets (7.4s)
+trace: .> LEAN_PATH=/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/Cli/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/batteries/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/Qq/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/aesop/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/importGraph/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/plausible/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/mathlib/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/TauCeti/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/build/lib/lean /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lean-ci/toolchains/46bc52e7df9951794fac271d46a5013a/bin/lean /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/JainFirst/Analysis/RegionalReadoutJets.lean -o /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/build/lib/lean/JainFirst/Analysis/RegionalReadoutJets.olean -i /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/build/lib/lean/JainFirst/Analysis/RegionalReadoutJets.ilean -c /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/build/ir/JainFirst/Analysis/RegionalReadoutJets.c --setup /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/build/ir/JainFirst/Analysis/RegionalReadoutJets.setup.json --json
+warning: JainFirst/Analysis/RegionalReadoutJets.lean:80:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: JainFirst/Analysis/RegionalReadoutJets.lean:81:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+error: JainFirst/Analysis/RegionalReadoutJets.lean:119:6: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  fderivWithin ℝ (R ∘ q) closedStrip z
+in the target expression
+  fderivWithin ℝ ξ closedStrip z =
+    cobordismFixedBoundary_smoothLeftInverse (fiberDerivative R (χ z, ξ z)) ∘SL
+      (fderivWithin ℝ (fun w => R (χ w, ξ w)) closedStrip z -
+        (fderiv ℝ R (χ z, ξ z) ∘SL ContinuousLinearMap.inl ℝ X E) ∘SL fderivWithin ℝ χ closedStrip z)
+
+E A X : Type
+inst✝⁷ : NormedAddCommGroup E
+inst✝⁶ : NormedSpace ℝ E
+inst✝⁵ : NormedAddCommGroup A
+inst✝⁴ : NormedSpace ℝ A
+inst✝³ : NormedAddCommGroup X
+inst✝² : NormedSpace ℝ X
+inst✝¹ : FiniteDimensional ℝ E
+inst✝ : FiniteDimensional ℝ A
+R : X × E → A
+hR : ContDiff ℝ ∞ R
+χ : ℝ × ℝ → X
+ξ : ℝ × ℝ → E
+hχ : ContDiffOn ℝ ∞ χ closedStrip
+hξ : ContDiffOn ℝ ∞ ξ closedStrip
+z : ℝ × ℝ
+hz : z ∈ closedStrip
+hInj : Injective ⇑(fiberDerivative R (χ z, ξ z))
+q : ℝ × ℝ → X × E := fun w => (χ w, ξ w)
+hχD : HasFDerivWithinAt χ (fderivWithin ℝ χ closedStrip z) closedStrip z
+hξD : HasFDerivWithinAt ξ (fderivWithin ℝ ξ closedStrip z) closedStrip z
+hD :
+  fderivWithin ℝ (R ∘ q) closedStrip z =
+    fderiv ℝ R (q z) ∘SL (fderivWithin ℝ χ closedStrip z).prod (fderivWithin ℝ ξ closedStrip z)
+⊢ fderivWithin ℝ ξ closedStrip z =
+    cobordismFixedBoundary_smoothLeftInverse (fiberDerivative R (χ z, ξ z)) ∘SL
+      (fderivWithin ℝ (fun w => R (χ w, ξ w)) closedStrip z -
+        (fderiv ℝ R (χ z, ξ z) ∘SL ContinuousLinearMap.inl ℝ X E) ∘SL fderivWithin ℝ χ closedStrip z)
+error: JainFirst/Analysis/RegionalReadoutJets.lean:225:53: Invalid projection: Projection operates on types of the form `C ...` where C is a constant. The expression
+  h
+has type `?m.617.1 x✝` which does not have the necessary form.
+Some required targets logged failures:
+- JainFirst.Analysis.RegionalReadoutJets
+error: build failed

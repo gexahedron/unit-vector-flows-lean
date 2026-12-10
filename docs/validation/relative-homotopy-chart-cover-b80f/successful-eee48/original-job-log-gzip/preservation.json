@@ -1,0 +1,71 @@
+{
+  "schema": "b80f-original-successful-job-log-preservation/v1",
+  "purpose": "Durable byte-preserving transport of the original complete decoded GitHub job log; no proof acceptance is performed here.",
+  "repository": "gexahedron/unit-vector-flows-lean",
+  "actual_producer": {
+    "commit": "eee48a87cfaa0058eb363337e95fc68340d22c84",
+    "run_id": 48494837910,
+    "attempt": 1,
+    "job_id": 148974438736,
+    "status": "completed",
+    "conclusion": "success",
+    "run_provider_blob": "07d45d7d6184b69b4d2e5711d784b70f1d18f004"
+  },
+  "source": {
+    "kind": "GitHub decoded original completed job log",
+    "original_bytes": 4209812,
+    "original_sha256": "e5f6018805a092fec6c3899185af57893e5264976eef08f866d867c4e6f79dc6",
+    "original_transfer_provenance_blob": "d6e632328c9b3e0735d897d821e4f6dbbad773b2",
+    "original_transfer_provenance_sha256": "69dbd37948499b9ae185480080c5049f81ef2d179591b5b956f0a7e4e71139a1",
+    "note": "The historical source-transfer record correctly records that the earlier oversized raw-log blob upload was unconfirmed. This preservation does not rely on that unconfirmed blob."
+  },
+  "compression": {
+    "format": "gzip",
+    "bytes": 733496,
+    "sha256": "bbbb0ee7352ead60ae6ede1467fa6cfc52e8f9b7fbfeb815d8a36c3fec836d6e",
+    "origin": "Reused root's existing deterministic gzip; did not regenerate or modify the original log.",
+    "roundtrip": {
+      "status": "pass",
+      "compressed_bytes": 733496,
+      "compressed_sha256": "bbbb0ee7352ead60ae6ede1467fa6cfc52e8f9b7fbfeb815d8a36c3fec836d6e",
+      "raw_bytes": 4209812,
+      "raw_sha256": "e5f6018805a092fec6c3899185af57893e5264976eef08f866d867c4e6f79dc6",
+      "compressed_byte_equality": true,
+      "decompressed_byte_equality": true,
+      "chunk_count": 23
+    }
+  },
+  "transport": {
+    "utility_blob": "294b4dce576a46ef0961014c8bd8d9ac228a97bc",
+    "utility_sha256": "a18254f63ad2ed5603d4f77613f3b8982e3198e4cc78cbb40dbac28c4c058ad5",
+    "chunk_bytes": 32768,
+    "chunk_count": 23,
+    "manifest_blob": "2eb15ecff432f917602afb7e2fca59d84cc98f56",
+    "manifest_sha256": "91af844cc700a17696bdef2fa6b8f06f43e00c9e456d38ed26aeacd3db9db5d7",
+    "descriptor_page_blob": "0e0cc6d6916fd71bf88e121f0608449d48e597b5",
+    "descriptor_page_sha256": "bea8b7321f58cc3a401ef6f542aee4a12c308ad826976ae33db78d1a9783ad2a",
+    "all_remote_created_blobs_match_local_git_object_ids": true,
+    "actual_join_output": {
+      "archive_bytes": 733496,
+      "archive_sha256": "bbbb0ee7352ead60ae6ede1467fa6cfc52e8f9b7fbfeb815d8a36c3fec836d6e",
+      "chunks_verified": 23,
+      "output": "/workspace/scratch/b80f3b2f73a1/eee48-reception/raw-job-preservation/reassembled-job.log.gz",
+      "pages_verified": 1,
+      "proof_acceptance": "not-performed-independent-review-required"
+    },
+    "packet_directory": "packet"
+  },
+  "recovery": {
+    "command": "python3 -B bounded-artifact-chunks.py join packet /tmp/eee48-original-job.log.gz",
+    "then": "Decompress the verified gzip and require the original byte count and SHA256 above.",
+    "complete_packet_inventory": "Only manifest.json, manifest-000.json and the23 described chunks belong inside packet; utility and provenance are adjacent."
+  },
+  "scope": {
+    "original_compact_checkpoint_receipts_received": false,
+    "original_Audit_log_binding": "Pending separate authenticated compact reception.",
+    "mathematical_acceptance": "not-performed-independent-review-required",
+    "graph_mutation": false,
+    "source_mutation": false,
+    "provider_identity_relabelled": false
+  }
+}

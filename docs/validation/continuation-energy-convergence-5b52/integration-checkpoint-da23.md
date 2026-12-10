@@ -1,0 +1,17 @@
+# Verified continuation-energy proof and updated integration checkpoint
+
+The proof at da23a27c39cb4e2a2973ffe811fcbc2f03f2256b passed the complete scoped check in [run 48490540851, attempt 1](https://github.com/gexahedron/unit-vector-flows-lean/actions/runs/48490540851). Its exact checked integration was 368457c7f74d0ed019f1e3ea74c804e300dc0c96, over base 12c328d9fde7d002071c04dbacc8672493899ad8.
+
+All 21 fresh roots passed with warnings as errors. The strict audit contains 91 public heads, 18 expanded definition bodies, 20 implementation origins and 378 actual-origin declarations, including private/generated declarations, with recursive axioms confined to propext, Classical.choice and Quot.sound.
+
+The unchanged authenticated hosted receiver [run 48493031496, attempt 1](https://github.com/gexahedron/unit-vector-flows-lean/actions/runs/48493031496) verified the complete original archive, all 30 source/control identities, 126 fresh output companions, the inherited-input bindings and the exhaustive audit before creating its immutable evidence blobs. The complete original and readable packet is preserved under accepted-da23/packet, with the exact receiver receipt and durable attachment manifest alongside it. No local binary unpack or independent replay of absent borrowed dependency binaries is claimed.
+
+Independent original-contract review passed. Its document and complete 91-type/18-body hash maps are preserved alongside the packet. Root separately fetched and rehashed those artifacts, all actual expressions, and the authentic receiver terminal seal. The result retains the same supplied correction family, original positive weight, all real neck lengths and original states, phase, full endpoints and boundary tracks, all nine paper constructors and both signs/directions. Smooth recovery and finite energy are constructed internally. The remaining mathematical suppliers are the original coherent corrections and their same-map physical equation.
+
+## Why the updated integration needs a fresh check
+
+The later main commits through 58abe02da7f225570adffc57046f083269e20a33 preserve every existing Lean/common-control file and have no overlap with this contribution. They add peer evidence snapshots ending in .lean outside JainFirst. The unchanged publication helper conservatively rejects any such source additions after the accepted checked integration. Accordingly this checkpoint saves the complete successful da23 evidence without changing the implementation and submits the normal pull-request integration with current main to the same compiler gates. The exact new checked merge, its ordered parents and actual base must be authenticated. All peer snapshots are retained in that integration; none is omitted and no guard is weakened. The earlier run is not treated as checking the later source tree.
+
+No implementation source, common Lean gate, compiler setting, owned source pin or warning policy changes in this checkpoint. The target action remains Open with its original statement, assumptions and five prerequisites. The planned accepted publication is Conditional on exactly the original coherent corrections and same-map physical equation, replacing five direct prerequisites with two without deleting the former predecessors from other consumers.
+
+The separate new integration run, its actual source/base identities, complete packet verification and matching mathematical review must be accepted before the normal blueprint publication. No manuscript error has been established by the current independent review.

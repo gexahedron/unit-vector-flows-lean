@@ -1,0 +1,766 @@
+{
+  "schema": "continuation-reduction-candidates/v1",
+  "status": "proposed-pending-independent-review",
+  "baseline": "b8a70fa9593ce6608692b0c32701b776537c02a9",
+  "baselineOpen": 155,
+  "proposedOpen": 151,
+  "newActions": [],
+  "retirements": [
+    {
+      "id": "continuation-homotopies--parameter-boundary-parity",
+      "original": {
+        "status": "open",
+        "legacyId": "continuation-homotopies",
+        "group": "Replacing one edge",
+        "paper": "s31",
+        "paperLabel": "§3.1",
+        "id": "continuation-homotopies--parameter-boundary-parity",
+        "title": "Derive the homotopy boundary parity",
+        "statement": "For every ordered pair (x, y) of complete chords of A, the sum, over the boundary points of the compactified parametric moduli of index-zero solutions of H from x to y, of the native weight of the collar strips at that point is zero in the chosen characteristic-two field.",
+        "needs": [
+          "continuation-homotopies--parameter-boundary-topology",
+          "continuation-homotopies--parameter-weight-constancy"
+        ],
+        "files": [
+          "JainFirst/Pairwise/HamiltonianImageContinuationWeights.lean"
+        ],
+        "evidence": "Open. Formed with the native continuation weight (compact model stageContinuationWeight, JainFirst/Pairwise/HamiltonianImageContinuationWeights.lean). The ordinary analogue ordinary-low-dimensional-compactification--boundary-parity is Open. Missing: the inputs.",
+        "assumptions": "Finite graph G with incidence enumeration φ, the fixed edge and the trace radius ϱ ∈ (0, 1/8); every proper stage s (edge ∉ s, the base stage ∅ included — one statement covers all of them, the published objects being the same retainedData hQ W p s b at every such stage, so there is no separate base-stage child); the retained cylindrical witnesses of cylindrical-test-curves--all-strip-regularity (height a, end paths Q(p*), families F(p*, s), member selections) and the selected member A = A*_s = F(p*, s)(b*_s) with its complete chord carriers over both test curves; the two selected moving comparison members K₁ and K₂ at A of continuation-regularity (members of the two opposite comparison families of cylindrical-test-curves--selected-comparison-endpoints, occupying the left and right windows of the round trip); the relative homotopy family H_{τ,c} of continuation-analysis--parameter-data (τ ≥ 0 the neck, c the relative parameter; H_{0,c} = ofStripData A for every c, and for τ ≥ 1 the two windows carry K₁ and K₂ at their selected parameters shifted by relativeScale(τ)·c), with its round-trip lower track and the fixed upper brane; the retained continuation weight δ of continuation-analysis--common-weight. The one relative parameter c* of continuation-analysis--parameter-regularity is used throughout, H_τ = H_{τ,c*}; the round trip is the one based at the test curve whose complex is the triangular complex (the homotopy of continuation-homotopies). Each compact component with boundary is an arc whose two ends carry the same weight (continuation-homotopies--parameter-weight-constancy); closed components have no boundary. Unit-valued weights in characteristic two. No identification of the terms is asserted. Nothing is reselected: no endpoint, chord path, member, comparison family, relative parameter, weight or coefficient. "
+      },
+      "replacementNeeds": [
+        "continuation-homotopies--parameter-boundary-topology",
+        "continuation-homotopies--parameter-weight-constancy"
+      ],
+      "consumers": [
+        {
+          "id": "continuation-homotopies--weighted-boundary",
+          "originalNeeds": [
+            "continuation-homotopies--parameter-compactification",
+            "continuation-homotopies--negative-bubble-remainder",
+            "continuation-homotopies--parameter-gluing",
+            "transverse-test-image--continuation-sewing-weight",
+            "capped-weights--continuation-broken-class",
+            "continuation-homotopies--identity-face-count",
+            "continuation-homotopies--parameter-weight-constancy",
+            "continuation-homotopies--parameter-boundary-topology",
+            "continuation-homotopies--parameter-boundary-parity",
+            "continuation-maps",
+            "continuation-homotopies--homotopy-count-finiteness",
+            "cylindrical-comparison--autonomous-continuation-weights",
+            "continuation-homotopies--end-breaking-collar",
+            "continuation-homotopies--end-breaking-coverage"
+          ],
+          "proposedNeeds": [
+            "continuation-homotopies--parameter-compactification",
+            "continuation-homotopies--negative-bubble-remainder",
+            "continuation-homotopies--parameter-gluing",
+            "transverse-test-image--continuation-sewing-weight",
+            "capped-weights--continuation-broken-class",
+            "continuation-homotopies--identity-face-count",
+            "continuation-homotopies--parameter-weight-constancy",
+            "continuation-homotopies--parameter-boundary-topology",
+            "continuation-maps",
+            "continuation-homotopies--homotopy-count-finiteness",
+            "cylindrical-comparison--autonomous-continuation-weights",
+            "continuation-homotopies--end-breaking-collar",
+            "continuation-homotopies--end-breaking-coverage"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "continuation-homotopies--negative-bubble-remainder",
+      "original": {
+        "id": "continuation-homotopies--negative-bubble-remainder",
+        "title": "Exclude bubbles in the continuation homotopy family",
+        "statement": "All negative-expected-dimension bubble remainders in the required low-dimensional fixed-K and selected H_tau families are absent.",
+        "status": "open",
+        "needs": [
+          "continuation-homotopies--bubble-negative-index",
+          "continuation-regularity",
+          "continuation-analysis--parameter-regularity"
+        ],
+        "files": [
+          "JainFirst/Pairwise/EdgeReplacement.lean"
+        ],
+        "evidence": "Open actual application. The cited supporting declarations do not establish this selected-data construction; exact source hypotheses are recorded in evidence/complete-source-audit.json.",
+        "legacyId": "continuation-homotopies",
+        "group": "Replacing one edge",
+        "paper": "s31",
+        "paperLabel": "§3.1",
+        "assumptions": "For each fixed graph instance retain the exact required ordered endpoint data, full chord paths, original boundary labels or prescribed moving tracks, coefficient field and characters. K_b denotes one retained admissible family; K is its one selected regular member. Never replace an endpoint or reselect the datum independently in a downstream action. For fixed K use its original regular state operator; for H_tau use the original regular state-plus-geometric-parameter operator. The same chosen K and H_tau are retained. This exclusion follows from numerical index loss and the appropriate regularity, without assuming the compactifications it later supports.",
+        "witnesses": {
+          "continuationData": "continuation-data",
+          "continuationWeight": "continuation-analysis--common-weight",
+          "continuationSection": "continuation-analysis--sections",
+          "continuationMember": "continuation-regularity",
+          "homotopyData": "continuation-analysis--parameter-data",
+          "homotopySection": "continuation-analysis--parameter-sections"
+        }
+      },
+      "replacementNeeds": [
+        "continuation-homotopies--bubble-negative-index",
+        "continuation-regularity",
+        "continuation-analysis--parameter-regularity"
+      ],
+      "consumers": [
+        {
+          "id": "continuation-homotopies",
+          "originalNeeds": [
+            "continuation-maps",
+            "continuation-homotopies--parameter-compactification",
+            "continuation-homotopies--negative-bubble-remainder",
+            "continuation-homotopies--weighted-boundary"
+          ],
+          "proposedNeeds": [
+            "continuation-maps",
+            "continuation-homotopies--parameter-compactification",
+            "continuation-homotopies--bubble-negative-index",
+            "continuation-regularity",
+            "continuation-analysis--parameter-regularity",
+            "continuation-homotopies--weighted-boundary"
+          ]
+        },
+        {
+          "id": "continuation-homotopies--index-minus-one-single-level",
+          "originalNeeds": [
+            "continuation-homotopies--parameter-ordered-levels",
+            "continuation-homotopies--parameter-level-chord-matching",
+            "continuation-homotopies--parameter-bubble-extraction",
+            "continuation-homotopies--parameter-limit-classes",
+            "continuation-homotopies--parameter-chain-index-identity",
+            "continuation-homotopies--negative-bubble-remainder",
+            "continuation-regularity",
+            "continuation-analysis--parameter-regularity",
+            "continuation-analysis--identity-face-regularity",
+            "cylindrical-test-curves--all-strip-regularity",
+            "continuation-analysis--parameter-index"
+          ],
+          "proposedNeeds": [
+            "continuation-homotopies--parameter-ordered-levels",
+            "continuation-homotopies--parameter-level-chord-matching",
+            "continuation-homotopies--parameter-bubble-extraction",
+            "continuation-homotopies--parameter-limit-classes",
+            "continuation-homotopies--parameter-chain-index-identity",
+            "continuation-homotopies--bubble-negative-index",
+            "continuation-regularity",
+            "continuation-analysis--parameter-regularity",
+            "continuation-analysis--identity-face-regularity",
+            "cylindrical-test-curves--all-strip-regularity",
+            "continuation-analysis--parameter-index"
+          ]
+        },
+        {
+          "id": "continuation-homotopies--index-zero-boundary-classification",
+          "originalNeeds": [
+            "continuation-homotopies--parameter-ordered-levels",
+            "continuation-homotopies--parameter-level-chord-matching",
+            "continuation-homotopies--parameter-bubble-extraction",
+            "continuation-homotopies--parameter-limit-classes",
+            "continuation-homotopies--parameter-chain-index-identity",
+            "continuation-homotopies--negative-bubble-remainder",
+            "continuation-regularity",
+            "continuation-analysis--parameter-regularity",
+            "continuation-analysis--identity-face-regularity",
+            "cylindrical-test-curves--all-strip-regularity",
+            "continuation-analysis--parameter-index"
+          ],
+          "proposedNeeds": [
+            "continuation-homotopies--parameter-ordered-levels",
+            "continuation-homotopies--parameter-level-chord-matching",
+            "continuation-homotopies--parameter-bubble-extraction",
+            "continuation-homotopies--parameter-limit-classes",
+            "continuation-homotopies--parameter-chain-index-identity",
+            "continuation-homotopies--bubble-negative-index",
+            "continuation-regularity",
+            "continuation-analysis--parameter-regularity",
+            "continuation-analysis--identity-face-regularity",
+            "cylindrical-test-curves--all-strip-regularity",
+            "continuation-analysis--parameter-index"
+          ]
+        },
+        {
+          "id": "continuation-homotopies--parameter-limit-energy",
+          "originalNeeds": [
+            "continuation-homotopies--parameter-limit-classes",
+            "continuation-homotopies--parameter-equation-passage",
+            "continuation-homotopies--negative-bubble-remainder",
+            "continuation-energy-identity",
+            "cylindrical-continuation-energy",
+            "continuation-analysis--parameter-data"
+          ],
+          "proposedNeeds": [
+            "continuation-homotopies--parameter-limit-classes",
+            "continuation-homotopies--parameter-equation-passage",
+            "continuation-homotopies--bubble-negative-index",
+            "continuation-regularity",
+            "continuation-analysis--parameter-regularity",
+            "continuation-energy-identity",
+            "cylindrical-continuation-energy",
+            "continuation-analysis--parameter-data"
+          ]
+        },
+        {
+          "id": "continuation-homotopies--weighted-boundary",
+          "originalNeeds": [
+            "continuation-homotopies--parameter-compactification",
+            "continuation-homotopies--negative-bubble-remainder",
+            "continuation-homotopies--parameter-gluing",
+            "transverse-test-image--continuation-sewing-weight",
+            "capped-weights--continuation-broken-class",
+            "continuation-homotopies--identity-face-count",
+            "continuation-homotopies--parameter-weight-constancy",
+            "continuation-homotopies--parameter-boundary-topology",
+            "continuation-homotopies--parameter-boundary-parity",
+            "continuation-maps",
+            "continuation-homotopies--homotopy-count-finiteness",
+            "cylindrical-comparison--autonomous-continuation-weights",
+            "continuation-homotopies--end-breaking-collar",
+            "continuation-homotopies--end-breaking-coverage"
+          ],
+          "proposedNeeds": [
+            "continuation-homotopies--parameter-compactification",
+            "continuation-homotopies--bubble-negative-index",
+            "continuation-regularity",
+            "continuation-analysis--parameter-regularity",
+            "continuation-homotopies--parameter-gluing",
+            "transverse-test-image--continuation-sewing-weight",
+            "capped-weights--continuation-broken-class",
+            "continuation-homotopies--identity-face-count",
+            "continuation-homotopies--parameter-weight-constancy",
+            "continuation-homotopies--parameter-boundary-topology",
+            "continuation-homotopies--parameter-boundary-parity",
+            "continuation-maps",
+            "continuation-homotopies--homotopy-count-finiteness",
+            "cylindrical-comparison--autonomous-continuation-weights",
+            "continuation-homotopies--end-breaking-collar",
+            "continuation-homotopies--end-breaking-coverage"
+          ]
+        },
+        {
+          "id": "continuation-maps--index-zero-single-level",
+          "originalNeeds": [
+            "continuation-maps--ordered-levels",
+            "continuation-maps--level-chord-matching",
+            "continuation-maps--level-class-conservation",
+            "continuation-maps--chain-index-identity",
+            "continuation-maps--fixed-index-energy",
+            "continuation-homotopies--negative-bubble-remainder",
+            "continuation-homotopies--bubble-negative-index",
+            "continuation-regularity",
+            "mixed-regularity",
+            "mixed-regularity--base-stage",
+            "mixed-regularity--translation-jet-nonzero",
+            "cylindrical-test-curves--all-strip-regularity",
+            "cylindrical-test-curves--end-data-regularity",
+            "end-blocks"
+          ],
+          "proposedNeeds": [
+            "continuation-maps--ordered-levels",
+            "continuation-maps--level-chord-matching",
+            "continuation-maps--level-class-conservation",
+            "continuation-maps--chain-index-identity",
+            "continuation-maps--fixed-index-energy",
+            "continuation-homotopies--bubble-negative-index",
+            "continuation-regularity",
+            "continuation-analysis--parameter-regularity",
+            "mixed-regularity",
+            "mixed-regularity--base-stage",
+            "mixed-regularity--translation-jet-nonzero",
+            "cylindrical-test-curves--all-strip-regularity",
+            "cylindrical-test-curves--end-data-regularity",
+            "end-blocks"
+          ]
+        },
+        {
+          "id": "continuation-maps--zero-dimensional-compactness",
+          "originalNeeds": [
+            "continuation-regularity",
+            "continuation-analysis--native-local-zeros",
+            "continuation-analysis--endpoint-compactness",
+            "continuation-maps--fixed-index-energy",
+            "cylindrical-comparison--actual-index-attachment",
+            "continuation-homotopies--negative-bubble-remainder",
+            "cylindrical-window",
+            "mixed-regularity--base-stage",
+            "continuation-maps--ordered-levels",
+            "continuation-maps--index-zero-single-level",
+            "continuation-maps--unbroken-limit-convergence",
+            "continuation-maps--bubble-extraction"
+          ],
+          "proposedNeeds": [
+            "continuation-regularity",
+            "continuation-analysis--native-local-zeros",
+            "continuation-analysis--endpoint-compactness",
+            "continuation-maps--fixed-index-energy",
+            "cylindrical-comparison--actual-index-attachment",
+            "continuation-homotopies--bubble-negative-index",
+            "continuation-analysis--parameter-regularity",
+            "cylindrical-window",
+            "mixed-regularity--base-stage",
+            "continuation-maps--ordered-levels",
+            "continuation-maps--index-zero-single-level",
+            "continuation-maps--unbroken-limit-convergence",
+            "continuation-maps--bubble-extraction"
+          ]
+        },
+        {
+          "id": "continuation-homotopies--parameter-gluing",
+          "originalNeeds": [
+            "continuation-homotopies--parameter-compactification",
+            "continuation-homotopies--negative-bubble-remainder",
+            "continuation-analysis--parameter-regularity",
+            "continuation-analysis--end-jets",
+            "continuation-homotopies--identity-collar",
+            "continuation-homotopies--composition-collar",
+            "continuation-homotopies--composition-coverage"
+          ],
+          "proposedNeeds": [
+            "continuation-homotopies--parameter-compactification",
+            "continuation-homotopies--bubble-negative-index",
+            "continuation-regularity",
+            "continuation-analysis--parameter-regularity",
+            "continuation-analysis--end-jets",
+            "continuation-homotopies--identity-collar",
+            "continuation-homotopies--composition-collar",
+            "continuation-homotopies--composition-coverage"
+          ]
+        },
+        {
+          "id": "continuation-maps--index-one-level-control",
+          "originalNeeds": [
+            "continuation-maps--ordered-levels",
+            "continuation-maps--level-chord-matching",
+            "continuation-maps--level-class-conservation",
+            "continuation-maps--chain-index-identity",
+            "continuation-maps--fixed-index-energy",
+            "continuation-homotopies--negative-bubble-remainder",
+            "continuation-homotopies--bubble-negative-index",
+            "continuation-regularity",
+            "mixed-regularity",
+            "mixed-regularity--base-stage",
+            "mixed-regularity--translation-jet-nonzero",
+            "strip-compactness--regular-quotient-isolation",
+            "strip-compactness--isolated-index-one",
+            "cylindrical-test-curves--all-strip-regularity",
+            "cylindrical-test-curves--end-data-regularity",
+            "end-blocks"
+          ],
+          "proposedNeeds": [
+            "continuation-maps--ordered-levels",
+            "continuation-maps--level-chord-matching",
+            "continuation-maps--level-class-conservation",
+            "continuation-maps--chain-index-identity",
+            "continuation-maps--fixed-index-energy",
+            "continuation-homotopies--bubble-negative-index",
+            "continuation-regularity",
+            "continuation-analysis--parameter-regularity",
+            "mixed-regularity",
+            "mixed-regularity--base-stage",
+            "mixed-regularity--translation-jet-nonzero",
+            "strip-compactness--regular-quotient-isolation",
+            "strip-compactness--isolated-index-one",
+            "cylindrical-test-curves--all-strip-regularity",
+            "cylindrical-test-curves--end-data-regularity",
+            "end-blocks"
+          ]
+        },
+        {
+          "id": "continuation-maps--one-dimensional-compactification",
+          "originalNeeds": [
+            "continuation-regularity",
+            "continuation-analysis--native-local-zeros",
+            "continuation-analysis--endpoint-compactness",
+            "continuation-maps--fixed-index-energy",
+            "cylindrical-comparison--actual-index-attachment",
+            "continuation-homotopies--negative-bubble-remainder",
+            "cylindrical-window",
+            "mixed-regularity--base-stage",
+            "continuation-maps--index-one-level-control",
+            "continuation-maps--index-one-broken-convergence",
+            "continuation-maps--breaking-carrier-finite",
+            "continuation-maps--ordered-levels",
+            "continuation-maps--unbroken-limit-convergence",
+            "continuation-maps--breaking-limit-uniqueness",
+            "continuation-maps--boundary-gluing"
+          ],
+          "proposedNeeds": [
+            "continuation-regularity",
+            "continuation-analysis--native-local-zeros",
+            "continuation-analysis--endpoint-compactness",
+            "continuation-maps--fixed-index-energy",
+            "cylindrical-comparison--actual-index-attachment",
+            "continuation-homotopies--bubble-negative-index",
+            "continuation-analysis--parameter-regularity",
+            "cylindrical-window",
+            "mixed-regularity--base-stage",
+            "continuation-maps--index-one-level-control",
+            "continuation-maps--index-one-broken-convergence",
+            "continuation-maps--breaking-carrier-finite",
+            "continuation-maps--ordered-levels",
+            "continuation-maps--unbroken-limit-convergence",
+            "continuation-maps--breaking-limit-uniqueness",
+            "continuation-maps--boundary-gluing"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "continuation-analysis--parameter-index",
+      "original": {
+        "id": "continuation-analysis--parameter-index",
+        "title": "Identify the continuation parameter index",
+        "statement": "At fixed c, the Fredholm index of the actual state-plus-homotopy derivative for H_tau,c equals its state index plus the dimension of the geometric parameter.",
+        "status": "open",
+        "needs": [
+          "continuation-analysis--parameter-fredholm",
+          "cylindrical-comparison--actual-index-attachment"
+        ],
+        "files": [
+          "JainFirst/Pairwise/HamiltonianImageContinuationWeightedParameter.lean",
+          "JainFirst/Pairwise/HamiltonianImageContinuationLocalRegularity.lean",
+          "JainFirst/Pairwise/HamiltonianImageContinuationParameterFredholm.lean"
+        ],
+        "assumptions": "For each fixed graph instance retain the exact required ordered endpoint data, full chord paths, original boundary labels or prescribed moving tracks, coefficient field and characters. K_b denotes one retained admissible family; K is its one selected regular member. Never replace an endpoint or reselect the datum independently in a downstream action. Use the identical total derivative from parameter-sections and its actual state block, with the original moving boundary tangent data. Boundary faces use their own actual parameter dimension. No ordinary translation subtraction is permitted.",
+        "evidence": "Open actual index attachment. The supplied-index premises in LocalRegularity:39/116 and exact derivative construction WeightedParameter:143/155 do not compute this arbitrary homotopy application. Reuse update, 6 Dec: The theorem fderiv_continuationStateFamily_index in HamiltonianImageContinuationParameterFredholm.lean computes state index plus n for the same finite Hamiltonian perturbation family at (0,0), including redundant columns. Its n is the perturbation dimension, not automatically the geometric homotopy dimension. The same actual H_tau,c derivative and face dimensions must still be identified.",
+        "legacyId": "continuation-homotopies",
+        "group": "Replacing one edge",
+        "paper": "s31",
+        "paperLabel": "§3.1",
+        "witnesses": {
+          "continuationData": "continuation-data",
+          "continuationWeight": "continuation-analysis--common-weight",
+          "continuationSection": "continuation-analysis--sections",
+          "continuationMember": "continuation-regularity",
+          "homotopyData": "continuation-analysis--parameter-data",
+          "homotopySection": "continuation-analysis--parameter-sections"
+        }
+      },
+      "replacementNeeds": [
+        "continuation-analysis--parameter-fredholm",
+        "cylindrical-comparison--actual-index-attachment"
+      ],
+      "consumers": [
+        {
+          "id": "continuation-homotopies--index-minus-one-single-level",
+          "originalNeeds": [
+            "continuation-homotopies--parameter-ordered-levels",
+            "continuation-homotopies--parameter-level-chord-matching",
+            "continuation-homotopies--parameter-bubble-extraction",
+            "continuation-homotopies--parameter-limit-classes",
+            "continuation-homotopies--parameter-chain-index-identity",
+            "continuation-homotopies--negative-bubble-remainder",
+            "continuation-regularity",
+            "continuation-analysis--parameter-regularity",
+            "continuation-analysis--identity-face-regularity",
+            "cylindrical-test-curves--all-strip-regularity",
+            "continuation-analysis--parameter-index"
+          ],
+          "proposedNeeds": [
+            "continuation-homotopies--parameter-ordered-levels",
+            "continuation-homotopies--parameter-level-chord-matching",
+            "continuation-homotopies--parameter-bubble-extraction",
+            "continuation-homotopies--parameter-limit-classes",
+            "continuation-homotopies--parameter-chain-index-identity",
+            "continuation-homotopies--negative-bubble-remainder",
+            "continuation-regularity",
+            "continuation-analysis--parameter-regularity",
+            "continuation-analysis--identity-face-regularity",
+            "cylindrical-test-curves--all-strip-regularity",
+            "continuation-analysis--parameter-fredholm",
+            "cylindrical-comparison--actual-index-attachment"
+          ]
+        },
+        {
+          "id": "continuation-homotopies--homotopy-count-finiteness",
+          "originalNeeds": [
+            "continuation-homotopies--index-minus-one-single-level",
+            "continuation-homotopies--parameter-unbroken-convergence",
+            "continuation-homotopies--parameter-ordered-levels",
+            "continuation-analysis--parameter-regularity",
+            "continuation-analysis--parameter-sections",
+            "continuation-analysis--parameter-index"
+          ],
+          "proposedNeeds": [
+            "continuation-homotopies--index-minus-one-single-level",
+            "continuation-homotopies--parameter-unbroken-convergence",
+            "continuation-homotopies--parameter-ordered-levels",
+            "continuation-analysis--parameter-regularity",
+            "continuation-analysis--parameter-sections",
+            "continuation-analysis--parameter-fredholm",
+            "cylindrical-comparison--actual-index-attachment"
+          ]
+        },
+        {
+          "id": "continuation-homotopies--index-zero-boundary-classification",
+          "originalNeeds": [
+            "continuation-homotopies--parameter-ordered-levels",
+            "continuation-homotopies--parameter-level-chord-matching",
+            "continuation-homotopies--parameter-bubble-extraction",
+            "continuation-homotopies--parameter-limit-classes",
+            "continuation-homotopies--parameter-chain-index-identity",
+            "continuation-homotopies--negative-bubble-remainder",
+            "continuation-regularity",
+            "continuation-analysis--parameter-regularity",
+            "continuation-analysis--identity-face-regularity",
+            "cylindrical-test-curves--all-strip-regularity",
+            "continuation-analysis--parameter-index"
+          ],
+          "proposedNeeds": [
+            "continuation-homotopies--parameter-ordered-levels",
+            "continuation-homotopies--parameter-level-chord-matching",
+            "continuation-homotopies--parameter-bubble-extraction",
+            "continuation-homotopies--parameter-limit-classes",
+            "continuation-homotopies--parameter-chain-index-identity",
+            "continuation-homotopies--negative-bubble-remainder",
+            "continuation-regularity",
+            "continuation-analysis--parameter-regularity",
+            "continuation-analysis--identity-face-regularity",
+            "cylindrical-test-curves--all-strip-regularity",
+            "continuation-analysis--parameter-fredholm",
+            "cylindrical-comparison--actual-index-attachment"
+          ]
+        },
+        {
+          "id": "continuation-homotopies--end-breaking-recovered-index",
+          "originalNeeds": [
+            "continuation-homotopies--end-breaking-coherent-corrections",
+            "continuation-homotopies--end-breaking-uniform-inverse",
+            "continuation-homotopies--end-breaking-smooth-recovery",
+            "continuation-analysis--parameter-index",
+            "continuation-analysis--fredholm"
+          ],
+          "proposedNeeds": [
+            "continuation-homotopies--end-breaking-coherent-corrections",
+            "continuation-homotopies--end-breaking-uniform-inverse",
+            "continuation-homotopies--end-breaking-smooth-recovery",
+            "continuation-analysis--parameter-fredholm",
+            "cylindrical-comparison--actual-index-attachment",
+            "continuation-analysis--fredholm"
+          ]
+        },
+        {
+          "id": "continuation-homotopies--end-breaking-local-fullness",
+          "originalNeeds": [
+            "continuation-homotopies--end-breaking-injectivity",
+            "continuation-homotopies--end-breaking-native-continuity",
+            "continuation-homotopies--end-breaking-recovered-index",
+            "continuation-analysis--parameter-regularity",
+            "continuation-analysis--parameter-sections",
+            "continuation-analysis--parameter-index"
+          ],
+          "proposedNeeds": [
+            "continuation-homotopies--end-breaking-injectivity",
+            "continuation-homotopies--end-breaking-native-continuity",
+            "continuation-homotopies--end-breaking-recovered-index",
+            "continuation-analysis--parameter-regularity",
+            "continuation-analysis--parameter-sections",
+            "continuation-analysis--parameter-fredholm",
+            "cylindrical-comparison--actual-index-attachment"
+          ]
+        },
+        {
+          "id": "continuation-homotopies--parameter-boundary-topology",
+          "originalNeeds": [
+            "continuation-homotopies--parameter-gluing",
+            "continuation-homotopies--end-breaking-collar",
+            "continuation-homotopies--end-breaking-coverage",
+            "continuation-homotopies--index-zero-boundary-classification",
+            "continuation-analysis--parameter-regularity",
+            "continuation-analysis--parameter-index",
+            "continuation-analysis--parameter-sections"
+          ],
+          "proposedNeeds": [
+            "continuation-homotopies--parameter-gluing",
+            "continuation-homotopies--end-breaking-collar",
+            "continuation-homotopies--end-breaking-coverage",
+            "continuation-homotopies--index-zero-boundary-classification",
+            "continuation-analysis--parameter-regularity",
+            "continuation-analysis--parameter-fredholm",
+            "cylindrical-comparison--actual-index-attachment",
+            "continuation-analysis--parameter-sections"
+          ]
+        },
+        {
+          "id": "continuation-homotopies--bubble-negative-index",
+          "originalNeeds": [
+            "continuation-analysis--parameter-index",
+            "cylindrical-comparison--actual-index-attachment",
+            "trace-maslov",
+            "trace-maslov--image-even-integers",
+            "degree-energy-bound--vertex-maslov-degree",
+            "degree-energy-bound--stage-maslov-degree",
+            "degree-energy-bound--compact-stage-class-area"
+          ],
+          "proposedNeeds": [
+            "continuation-analysis--parameter-fredholm",
+            "cylindrical-comparison--actual-index-attachment",
+            "trace-maslov",
+            "trace-maslov--image-even-integers",
+            "degree-energy-bound--vertex-maslov-degree",
+            "degree-energy-bound--stage-maslov-degree",
+            "degree-energy-bound--compact-stage-class-area"
+          ]
+        },
+        {
+          "id": "continuation-homotopies--composition-collar",
+          "originalNeeds": [
+            "continuation-homotopies--composition-native-continuity",
+            "continuation-homotopies--composition-physical-jets",
+            "continuation-homotopies--composition-total-energy",
+            "continuation-homotopies--composition-recovered-index",
+            "continuation-homotopies--composition-finite-energy",
+            "continuation-analysis--parameter-sections",
+            "continuation-analysis--parameter-index",
+            "continuation-homotopies--parameter-compactification"
+          ],
+          "proposedNeeds": [
+            "continuation-homotopies--composition-native-continuity",
+            "continuation-homotopies--composition-physical-jets",
+            "continuation-homotopies--composition-total-energy",
+            "continuation-homotopies--composition-recovered-index",
+            "continuation-homotopies--composition-finite-energy",
+            "continuation-analysis--parameter-sections",
+            "continuation-analysis--parameter-fredholm",
+            "cylindrical-comparison--actual-index-attachment",
+            "continuation-homotopies--parameter-compactification"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "continuation-homotopies--composition-total-energy",
+      "original": {
+        "status": "open",
+        "legacyId": "continuation-homotopies",
+        "group": "Replacing one edge",
+        "paper": "s31",
+        "paperLabel": "§3.1",
+        "id": "continuation-homotopies--composition-total-energy",
+        "title": "Converge the energies of the composition maps",
+        "statement": "For every composition pair b, the H_τ-energies of g_{b,τ} converge to E(u₁) + E(u₂) as τ → ∞ (E the energies for K₁ and K₂).",
+        "needs": [
+          "continuation-homotopies--composition-smooth-recovery",
+          "continuation-homotopies--composition-physical-equation",
+          "continuation-homotopies--composition-finite-energy",
+          "continuation-homotopies--composition-physical-jets",
+          "continuation-homotopies--composition-coherent-corrections"
+        ],
+        "files": [
+          "JainFirst/Floer/ContinuationCore.lean"
+        ],
+        "evidence": "Open. The family H_{τ,c} is the Open action continuation-analysis--parameter-data (held by another session); its published candidate is NativeRelativeContinuationMoving.translatedData (JainFirst/Pairwise/NativeRelativeContinuationMovingRelative.lean) with the track lowerTrack (JainFirst/Pairwise/NativeRelativeContinuationMovingTracks.lean). Available: the native continuation energy identity (continuation-energy-identity). Missing: the neck estimate of the energy density.",
+        "assumptions": "Finite graph G with incidence enumeration φ, the fixed edge and the trace radius ϱ ∈ (0, 1/8); every proper stage s (edge ∉ s, the base stage ∅ included — one statement covers all of them, the published objects being the same retainedData hQ W p s b at every such stage, so there is no separate base-stage child); the retained cylindrical witnesses of cylindrical-test-curves--all-strip-regularity (height a, end paths Q(p*), families F(p*, s), member selections) and the selected member A = A*_s = F(p*, s)(b*_s) with its complete chord carriers over both test curves; the two selected moving comparison members K₁ and K₂ at A of continuation-regularity (members of the two opposite comparison families of cylindrical-test-curves--selected-comparison-endpoints, occupying the left and right windows of the round trip); the relative homotopy family H_{τ,c} of continuation-analysis--parameter-data (τ ≥ 0 the neck, c the relative parameter; H_{0,c} = ofStripData A for every c, and for τ ≥ 1 the two windows carry K₁ and K₂ at their selected parameters shifted by relativeScale(τ)·c), with its round-trip lower track and the fixed upper brane; the retained continuation weight δ of continuation-analysis--common-weight. The one relative parameter c* of continuation-analysis--parameter-regularity is used throughout, H_τ = H_{τ,c*}; the round trip is the one based at the test curve whose complex is the triangular complex (the homotopy of continuation-homotopies). A composition pair b = (u₁, u₂) consists of a native solution u₁ of K₁ and a native solution u₂ of K₂, each of fixed index zero at the weight δ, whose common end is one complete chord z of the intermediate datum (A over the other test curve) and whose outer ends are the ends x, y of the fibre; the set of composition pairs is finite (continuation-maps--finite-counts). The components are continuation strips without translation symmetry: their positions are fixed by the two windows of H_τ, so the neck τ — the homotopy parameter itself — is the only gluing parameter; no phase slice and no translation are used. C is the coherent composition correction family of continuation-homotopies--composition-coherent-corrections (one choice, made once, of common constants, a threshold N and, for every composition pair b and every τ ≥ N, the inverse and the zero x_{b,τ}); g_{b,τ} is the restored map of x_{b,τ}. Only convergence is asserted: continuation energies contain a curvature term and are not determined by the class, unlike the zero-Hamiltonian ordinary case where equality holds. No class addition is used. Nothing is reselected: no endpoint, chord path, member, comparison family, relative parameter, weight or coefficient. "
+      },
+      "replacementNeeds": [
+        "continuation-homotopies--composition-recovered-index",
+        "continuation-homotopies--composition-physical-jets",
+        "continuation-homotopies--composition-finite-energy",
+        "continuation-homotopies--parameter-fixed-index-energy",
+        "continuation-homotopies--parameter-ordered-levels",
+        "continuation-homotopies--index-zero-boundary-classification",
+        "continuation-homotopies--parameter-limit-energy"
+      ],
+      "consumers": [
+        {
+          "id": "continuation-homotopies--composition-collar",
+          "originalNeeds": [
+            "continuation-homotopies--composition-native-continuity",
+            "continuation-homotopies--composition-physical-jets",
+            "continuation-homotopies--composition-total-energy",
+            "continuation-homotopies--composition-recovered-index",
+            "continuation-homotopies--composition-finite-energy",
+            "continuation-analysis--parameter-sections",
+            "continuation-analysis--parameter-index",
+            "continuation-homotopies--parameter-compactification"
+          ],
+          "proposedNeeds": [
+            "continuation-homotopies--composition-native-continuity",
+            "continuation-homotopies--composition-physical-jets",
+            "continuation-homotopies--composition-recovered-index",
+            "continuation-homotopies--composition-finite-energy",
+            "continuation-homotopies--parameter-fixed-index-energy",
+            "continuation-homotopies--parameter-ordered-levels",
+            "continuation-homotopies--index-zero-boundary-classification",
+            "continuation-homotopies--parameter-limit-energy",
+            "continuation-analysis--parameter-sections",
+            "continuation-analysis--parameter-index",
+            "continuation-homotopies--parameter-compactification"
+          ]
+        }
+      ]
+    }
+  ],
+  "sourceIdentityChecks": [
+    {
+      "path": "JainFirst/Pairwise/NativeCylindricalWeightBoundaryParity.lean",
+      "actualSha256": "0c0fa3521045bda4b3858f04e23b5a53944dabb03e2dfd4ebd5a6f65d8f8695c",
+      "acceptedSha256": "0c0fa3521045bda4b3858f04e23b5a53944dabb03e2dfd4ebd5a6f65d8f8695c",
+      "matches": true,
+      "acceptance": "blueprint/evidence/native-cylindrical-weighted-off-diagonal-identity.json"
+    },
+    {
+      "path": "JainFirst/Pairwise/NativeCylindricalWeightExtension.lean",
+      "actualSha256": "ca17b5626cc59740c863004e6f8db4575b84f03b10a3f12f89ed314d13d7a92b",
+      "acceptedSha256": "ca17b5626cc59740c863004e6f8db4575b84f03b10a3f12f89ed314d13d7a92b",
+      "matches": true,
+      "acceptance": "blueprint/evidence/native-cylindrical-weighted-off-diagonal-identity.json"
+    },
+    {
+      "path": "JainFirst/Floer/SplitProductIndex.lean",
+      "actualSha256": "0ca637fe59a6a4b96c5cbbfa9df143840b8a5bd6edac4d7e1905a7ef14f616e1",
+      "acceptedSha256": "0ca637fe59a6a4b96c5cbbfa9df143840b8a5bd6edac4d7e1905a7ef14f616e1",
+      "matches": true,
+      "acceptance": "blueprint/evidence/selected-cylindrical-broken-weights-project-source-closure.json",
+      "receiptSha256": "50992fb0899cf80979ac5f9b7bdaf1a73f0dd77c2b6c8d0a081fd3352e14e106"
+    },
+    {
+      "path": "JainFirst/Pairwise/NativeRelativeContinuationParameterFredholm.lean",
+      "actualSha256": "633e83b81116ebc425eb5dc3702aaee4f98967c73cfbc9f4e27ffbd076b161ca",
+      "acceptedSha256": "633e83b81116ebc425eb5dc3702aaee4f98967c73cfbc9f4e27ffbd076b161ca",
+      "matches": true,
+      "acceptance": "blueprint/evidence/relative-continuation-sections/compiler-47873926158/expected-sources.json",
+      "run": 47873926158
+    },
+    {
+      "path": "JainFirst/Pairwise/NativeRelativeContinuationSectionMoving.lean",
+      "actualSha256": "e0a70767218dcf844f83b3ccb5a194511313cd0dca095a8f79c441e7fecf7c25",
+      "acceptedSha256": "e0a70767218dcf844f83b3ccb5a194511313cd0dca095a8f79c441e7fecf7c25",
+      "matches": true,
+      "acceptance": "blueprint/evidence/relative-continuation-sections/compiler-47873926158/expected-sources.json",
+      "run": 47873926158
+    },
+    {
+      "path": "JainFirst/Pairwise/NativeRelativeContinuationSectionCompact.lean",
+      "actualSha256": "26e903c981f60ff7d771be3c3db91e71b816763e196ceb6a54ada7ccb468a61f",
+      "acceptedSha256": "26e903c981f60ff7d771be3c3db91e71b816763e196ceb6a54ada7ccb468a61f",
+      "matches": true,
+      "acceptance": "blueprint/evidence/relative-continuation-sections/compiler-47873926158/expected-sources.json",
+      "run": 47873926158
+    },
+    {
+      "path": "JainFirst/Unconditional/ContinuationLimitUniqueness/Central.lean",
+      "actualSha256": "83b20b3b48dfb236a264a9cecc0cf054f10516a3b7d2265546c600980a9dae71",
+      "acceptedSha256": "83b20b3b48dfb236a264a9cecc0cf054f10516a3b7d2265546c600980a9dae71",
+      "matches": true,
+      "acceptance": "docs/validation/continuation-limit-uniqueness-268b/hosted-48425471339-recovered-readable-v1/input-equivalence-new.json",
+      "run": 48425471339
+    }
+  ],
+  "combinedDagCheck": {
+    "nodesBefore": 779,
+    "nodesAfter": 775,
+    "missingDependencies": [],
+    "cycles": []
+  },
+  "compositionEnergyNoCycle": {
+    "compactificationConeContainsCompositionNodes": []
+  },
+  "notCredited": [
+    "continuation-homotopies--end-breaking-total-energy",
+    "continuation-homotopies--parameter-gluing",
+    "capped-weights--continuation-broken-class",
+    "continuation-maps--boundary-gluing"
+  ],
+  "compilerInvocations": 0
+}
