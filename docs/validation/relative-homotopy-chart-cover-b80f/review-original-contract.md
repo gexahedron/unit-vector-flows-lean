@@ -2,10 +2,11 @@
 
 Reviewer: `claims_review`, session `b80f3b2f73a1`, 10 December 2026.
 
-Status: **partial source review, before compilation**. The four generic modules
+Status: **partial source review, before compilation**. The first four generic modules
 listed below were read independently in the local checkout before its executor
-went offline. This document was reconstructed from that review for a remote
-checkpoint. The final native/selected-family attachment, compiler output,
+went offline. The native attachment and source reassociation were subsequently
+read from their exact repository blobs through the GitHub connector. This document was reconstructed from that review for a remote
+checkpoint. The final selected-family attachment, compiler output,
 exhaustive declaration/type/axiom records, final diff and publication have not
 yet been reviewed. This document does not accept a blueprint status change.
 
@@ -155,19 +156,47 @@ in full:
 These source-level deductions are mathematically sound. They do not prove
 the still-open local completed native-zero chart producer.
 
-A material attachment condition was raised to and accepted by the root:
-`JointZeroChart` owns its `sectionMap` and `physicalMap` fields, so using
-the correct weighted source type alone would not ensure these are the
-producer's actual residual and physical tube readout. The planned native
-wrapper must accept the original section and readout as given immutable
-inputs and tie the chart fields to them by literal equality. This attachment
-has not yet been reviewed. Its validity is an explicit acceptance condition.
+Two further modules were read in full from these exact Git blob identities:
+
+- `Reassociate.lean`, blob `7fcc9e936cb8ad283df82b9ab12cb6f80cb8e05e`:
+  `OriginalZeroChart` is externally indexed by the original section,
+  physical readout and source domain on `State × (ℝ × Parameter)`.
+  Its source-zero homeomorphism is transported by the canonical product
+  homeomorphism to `(State × ℝ) × Parameter`. The section and readout
+  are their literal composites, the domain is the literal preimage, and
+  both the forward native point and inverse original coordinates are
+  retained. There is no second local chart producer or section choice.
+- `Native.lean`, blob `a807fe54d46bd052b8eaf8c0006effb2fc0b1f1d`:
+  `OriginalWeightedCharts` binds those same immutable inputs to the
+  actual native carrier and `StripW1p δ (planes j) 4`, with the original
+  `StripLp (E := Fibre j) 4` target. Its countability theorem takes only
+  the stated pointwise local-chart coverage in addition to the concrete
+  target/parameter second countability. Its result exposes the selected
+  indices, source separability, positive-source openness, exact native
+  point, neck, relative parameter, membership in the original source
+  domain, vanishing of the original residual, and equality of the original
+  readout with the same native strip map.
+
+These two source-level deductions also pass mathematical review. They resolve
+the material attachment concern raised during the first review:
+`JointZeroChart` owning its section/readout fields did not alone tie those
+functions to the producer's actual choices. The new external indexing does
+tie them, before extraction, and the conclusion explicitly recovers them.
+
+The current upstream atlas handoff at PR #173 source
+`cdce14e4c799e9612f29cf095e6f989f68a40e2d` was additionally checked.
+It requires precisely the same original full compactified-map product
+topology, the source `X × (ℝ × (Λ × Λ))`, and the literal forward readout
+`(b,p) ↦ (p,(S p).map b)`. It explicitly keeps the completed local
+native homeomorphism unfinished. Thus source reassociation resolves a
+coordinate-grouping difference without assuming an additional analytic
+producer. It does not claim the upstream atlas is already constructed.
 
 ## Pending independent checks
 
-- Read the final native and retained-family modules and check every original
-  clause, including the exact section/readout equalities and actual original
-  weight, planes and state.
+- Read the final retained-family modules and check every original clause;
+  verify the already reviewed generic exact section/readout and weight/planes
+  attachment survives the final complete diff.
 - Confirm the full required finite stage/direction/complete-chord construction
   covers both compact and moving cases without reselecting retained data.
 - Check all exposed definition bodies as well as complete theorem types,
