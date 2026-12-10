@@ -95,7 +95,8 @@ def physicalPhaseExtension (R : Ici start) : StripW1p δ (planes R) 4 →L[ℝ] 
 /-- No physical functional is changed by the extension on its actual ray. -/
 @[simp] theorem physicalPhaseExtension_on_ray (R : Ici F.neck) :
     physicalPhaseExtension F (neckRayInclusion F.start_le R) = F.functional R := by
-  simp only [physicalPhaseExtension, neckRayInclusion, dif_pos R.property]
+  simp only [physicalPhaseExtension, neckRayInclusion]
+  exact dite_eq_left R.property
 
 /-- The original surjectivity is retained at every neck where the
 physical phase is defined. -/
@@ -201,7 +202,7 @@ theorem extendedFunctional_ne_zero (p : V.laterDomain N) :
     physicalPhaseExtension F (V.originalInclusion N p).val ≠ 0 := by
   intro hzero
   obtain ⟨x, hx⟩ := V.extendedFunctional_surjective N p (1 : ℝ)
-  have h : (0 : ℝ) = 1 := by simpa only [hzero, ContinuousLinearMap.zero_apply] using hx
+  have h : (0 : ℝ) = 1 := by simpa only [hzero, zero_apply] using hx
   exact zero_ne_one h
 
 end PhysicalPhaseGaugeNeighborhood
@@ -278,7 +279,7 @@ No phase-continuity or phase-nonzero hypothesis remains in the interface. -/
 theorem exists_continuous_original_phase_correctionAt
     {ordinary : ∀ i, StripData (form i)} {L₀ L₁ : ∀ i, Set (M i)}
     {x y : ∀ i, HamiltonianChord (ordinary i) (L₀ i) (L₁ i)}
-    {u : ∀ i, Strip (ordinary i) (x i) (y i)} {shift : ∀ i, ℝ → ℝ}
+    {u : ∀ i, Strip (ordinary i) (x i) (y i)} {shift : ∀ _i, ℝ → ℝ}
     (F : ∀ i, OriginalPhysicalPhaseSlice (u i)
       (fun R : Ici (T i).start ↦ ((T i).frames R.val R.property).tube) (shift i) hδ)
     {physicalInverse : ∀ i, FramedSliceInverse (T i) (physicalPhaseExtension (F i))}
