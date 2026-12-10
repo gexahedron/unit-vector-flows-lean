@@ -1,0 +1,127 @@
+{
+  "repository": "leanprover/lean4",
+  "commit": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+  "tag": "v4.36.0",
+  "purpose": "Pinned primary-source output-capture review for relative universal Audit memory diagnosis; not compiler acceptance.",
+  "sources": [
+    {
+      "path": "src/Lean/Elab/Command.lean",
+      "git_blob_sha": "b9e0e1752b68961d03e2c12ce95d4640bcf797e3",
+      "url": "https://github.com/leanprover/lean4/blob/611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9/src/Lean/Elab/Command.lean",
+      "excerpts": [
+        {
+          "first_line": 28,
+          "last_line": 32,
+          "text": "structure State where\n  env            : Environment\n  messages       : MessageLog := {}\n  scopes         : List Scope := [{ header := \"\" }]\n  usedQuotCtxts  : NameSet := {}"
+        },
+        {
+          "first_line": 319,
+          "last_line": 349,
+          "text": "def liftCoreM (x : CoreM α) : CommandElabM α := do\n  MonadExcept.ofExcept (← runCore (observing x))\n\n@[inline] def liftIO {α} (x : IO α) : CommandElabM α := do\n  let ctx ← read\n  IO.toEIO (fun (ex : IO.Error) => Exception.error ctx.ref ex.toString) x\n\ninstance : MonadLiftT IO CommandElabM where\n  monadLift := liftIO\n\n/-- Return the current scope. -/\ndef getScope : CommandElabM Scope := do pure (← get).scopes.head!\n\ninstance : MonadResolveName CommandElabM where\n  getCurrNamespace := return (← getScope).currNamespace\n  getOpenDecls     := return (← getScope).openDecls\n\ninstance : MonadLog CommandElabM where\n  getRef      := getRef\n  getFileMap  := return (← read).fileMap\n  getFileName := return (← read).fileName\n  hasErrors   := return (← get).messages.hasErrors\n  logMessage msg := do\n    if (← read).suppressElabErrors then\n      -- discard elaboration errors on parse error\n      unless msg.data.hasTag (· matches `trace) do\n        return\n    let currNamespace ← getCurrNamespace\n    let openDecls ← getOpenDecls\n    let msg := { msg with data := MessageData.withNamingContext { currNamespace := currNamespace, openDecls := openDecls } msg.data }\n    modify fun s => { s with messages := s.messages.add msg }"
+        }
+      ]
+    },
+    {
+      "path": "src/Lean/Log.lean",
+      "git_blob_sha": "3d40ada008ff57e9c82568661f3c4ecf928f9280",
+      "url": "https://github.com/leanprover/lean4/blob/611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9/src/Lean/Log.lean",
+      "excerpts": [
+        {
+          "first_line": 109,
+          "last_line": 126,
+          "text": "-/\ndef logAt (ref : Syntax) (msgData : MessageData)\n    (severity : MessageSeverity := MessageSeverity.error) (isSilent : Bool := false) : m Unit :=\n  unless severity == .error && msgData.hasSyntheticSorry do\n    let severity := if severity == .warning && warningAsError.get (← getOptions) then .error else severity\n    let ref    := replaceRef ref (← MonadLog.getRef)\n    let pos    := ref.getPos?.getD 0\n    let endPos := ref.getTailPos?.getD pos\n    let fileMap ← getFileMap\n    let msgData ← addMessageContext msgData.appendDescriptionWidgetIfNamed\n    logMessage {\n      fileName := (← getFileName)\n      pos := fileMap.toPosition pos\n      endPos := fileMap.toPosition endPos\n      data := msgData\n      severity\n      isSilent\n    }"
+        },
+        {
+          "first_line": 190,
+          "last_line": 192,
+          "text": "/-- Log a new information message using the given message data. The position is provided by `getRef`. -/\ndef logInfo (msgData : MessageData) : m Unit :=\n  log msgData MessageSeverity.information"
+        }
+      ]
+    },
+    {
+      "path": "src/Init/System/IO.lean",
+      "git_blob_sha": "0ba291b145184c80beb3e20d1a5548dc134d175f",
+      "url": "https://github.com/leanprover/lean4/blob/611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9/src/Init/System/IO.lean",
+      "excerpts": [
+        {
+          "first_line": 700,
+          "last_line": 719,
+          "text": "-/\nstructure FS.Stream where\n  /--\n  Flushes the stream's output buffers.\n  -/\n  flush   : IO Unit\n  /--\n  Reads up to the given number of bytes from the stream.\n\n  If the returned array is empty, an end-of-file marker (EOF) has been reached. An EOF does not\n  actually close a stream, so further reads may block and return more data.\n  -/\n  read    : USize → IO ByteArray\n  /--\n  Writes the provided bytes to the stream.\n\n  If the stream represents a physical output device such as a file on disk, then the results may be\n  buffered. Call `FS.Stream.flush` to synchronize their contents.\n  -/\n  write   : ByteArray → IO Unit"
+        },
+        {
+          "first_line": 741,
+          "last_line": 754,
+          "text": "-/\n@[extern \"lean_get_stdin\"] opaque getStdin  : BaseIO FS.Stream\n/--\nReturns the current thread's standard output stream.\n\nUse `IO.setStdout` to replace the current thread's standard output stream.\n-/\n@[extern \"lean_get_stdout\"] opaque getStdout : BaseIO FS.Stream\n/--\nReturns the current thread's standard error stream.\n\nUse `IO.setStderr` to replace the current thread's standard error stream.\n-/\n@[extern \"lean_get_stderr\"] opaque getStderr : BaseIO FS.Stream"
+        },
+        {
+          "first_line": 1063,
+          "last_line": 1067,
+          "text": "/--\nWrites the contents of the string to the stream, followed by a newline.\n-/\ndef Stream.putStrLn (strm : FS.Stream) (s : String) : IO Unit :=\n  strm.putStr (s.push '\\n')"
+        },
+        {
+          "first_line": 1264,
+          "last_line": 1277,
+          "text": "/--\nConverts `s` to a string using its `ToString α` instance, and prints it to the current standard\noutput (as determined by `IO.getStdout`).\n-/\ndef print [ToString α] (s : α) : IO Unit := do\n  let out ← getStdout\n  out.putStr <| toString s\n\n/--\nConverts `s` to a string using its `ToString α` instance, and prints it with a trailing newline to\nthe current standard output (as determined by `IO.getStdout`).\n-/\ndef println [ToString α] (s : α) : IO Unit :=\n  print ((toString s).push '\\n')"
+        },
+        {
+          "first_line": 1704,
+          "last_line": 1717,
+          "text": "\nThe resulting stream simulates a file, mutating the contents of the reference in response to writes\nand reading from it in response to reads. These streams can be used with `IO.withStdin`,\n`IO.setStdin`, and the corresponding operators for standard output and standard error to redirect\ninput and output.\n-/\ndef ofBuffer (r : Ref Buffer) : Stream where\n  flush   := pure ()\n  read    := fun n => r.modifyGet fun b =>\n    let data := b.data.extract b.pos (b.pos + n.toNat)\n    (data, { b with pos := b.pos + data.size })\n  write   := fun data => r.modify fun b =>\n    -- set `exact` to `false` so that repeatedly writing to the stream does not impose quadratic run time\n    { b with data := data.copySlice 0 b.data b.pos data.size false, pos := b.pos + data.size }"
+        },
+        {
+          "first_line": 1795,
+          "last_line": 1809,
+          "text": "/--\nRuns an action with `stdin` emptied and `stdout` and `stderr` captured into a `String`. If\n`isolateStderr` is `false`, only `stdout` is captured.\n-/\ndef withIsolatedStreams [Monad m] [MonadFinally m] [MonadLiftT BaseIO m] (x : m α)\n    (isolateStderr := true) : m (String × α) := do\n  let bIn ← mkRef { : Stream.Buffer }\n  let bOut ← mkRef { : Stream.Buffer }\n  let r ← withStdin (Stream.ofBuffer bIn) <|\n    withStdout (Stream.ofBuffer bOut) <|\n      (if isolateStderr then withStderr (Stream.ofBuffer bOut) else id) <|\n        x\n  let bOut ← liftM (m := BaseIO) bOut.get\n  let out := String.fromUTF8! bOut.data\n  pure (out, r)"
+        }
+      ]
+    },
+    {
+      "path": "src/Lean/CoreM.lean",
+      "git_blob_sha": "bd521cb0b878d111a0a7c5c29d0a01fdc3772aea",
+      "url": "https://github.com/leanprover/lean4/blob/611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9/src/Lean/CoreM.lean",
+      "excerpts": [
+        {
+          "first_line": 747,
+          "last_line": 751,
+          "text": "/-- Option for capturing output to stderr during elaboration. -/\nregister_builtin_option stderrAsMessages : Bool := {\n  defValue := true\n  descr    := \"(server) capture output to the Lean stderr channel (such as from `dbg_trace`) during elaboration of a command as a diagnostic message\"\n}"
+        }
+      ]
+    },
+    {
+      "path": "src/Lean/Language/Lean.lean",
+      "git_blob_sha": "85743c0766d90a69b2c25310648091dd600c997f",
+      "url": "https://github.com/leanprover/lean4/blob/611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9/src/Lean/Language/Lean.lean",
+      "excerpts": [
+        {
+          "first_line": 755,
+          "last_line": 792,
+          "text": "  doElab (stx : Syntax) (revCmds : List Syntax) (cmdState : Command.State) (beginPos : String.Pos.Raw)\n      (snap : SnapshotBundle DynamicSnapshot) (cancelTk : IO.CancelToken) :\n      LeanProcessingM Command.State := do\n    let ctx ← read\n    let scope := cmdState.scopes.head!\n    -- reset per-command state\n    let cmdStateRef ← IO.mkRef { cmdState with\n      messages := .empty, traceState := {}, snapshotTasks := #[], codeQualityEntryTasks := #[] }\n    let cmdCtx : Elab.Command.Context := { ctx with\n      cmdPos       := beginPos\n      snap?        := if internal.cmdlineSnapshots.get scope.opts then none else snap\n      cancelTk?    := some cancelTk\n    }\n    let act : Elab.Command.CommandElabM Unit := do\n      let _ ← getResetInfoTrees\n      Elab.Command.elabCommandTopLevel stx\n      if Parser.isTerminalCommand stx then\n        Elab.Command.runModuleLintersAsync revCmds.reverse.toArray\n    let (output, _) ←\n      IO.FS.withIsolatedStreams (isolateStderr := Core.stderrAsMessages.get scope.opts) do\n        EIO.toBaseIO do\n          withLoggingExceptions act cmdCtx cmdStateRef\n    let cmdState ← cmdStateRef.get\n    let mut messages := cmdState.messages\n    if !output.isEmpty then\n      messages := messages.add {\n        fileName := ctx.fileName\n        severity := MessageSeverity.information\n        pos      := ctx.fileMap.toPosition beginPos\n        data     := output\n      }\n    let cmdState : Command.State := { cmdState with messages }\n    -- definitely resolve eventually\n    snap.new.resolve <| .ofTyped { diagnostics := .empty : SnapshotLeaf }\n\n    -- The reported `cmdState` in the snapshot may be minimized as seen above, so we return the full\n    -- state here for further processing on the same thread\n    return cmdState"
+        }
+      ]
+    },
+    {
+      "path": "src/Lean/Elab/Frontend.lean",
+      "git_blob_sha": "2cc066851cb2b113fbf9d6f348343c3c18269d94",
+      "url": "https://github.com/leanprover/lean4/blob/611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9/src/Lean/Elab/Frontend.lean",
+      "excerpts": [
+        {
+          "first_line": 335,
+          "last_line": 343,
+          "text": "  let processor := Language.Lean.process\n  let snap ← processor setup old? ctx\n  let snaps := Language.toSnapshotTree snap\n  let severityOverrides := errorOnKinds.foldl (·.insert · .error) {}\n\n  -- reporting should be done before any early exit from the function\n  let hasErrors ← snaps.runAndReport opts jsonOutput severityOverrides\n\n  let some cmdState := Language.Lean.waitForFinalCmdState? snap"
+        }
+      ]
+    },
+    {
+      "path": "src/Lean/Shell.lean",
+      "git_blob_sha": "eda810d0d63b4ece906150f9a26462614991c25d",
+      "url": "https://github.com/leanprover/lean4/blob/611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9/src/Lean/Shell.lean",
+      "excerpts": [
+        {
+          "first_line": 541,
+          "last_line": 548,
+          "text": "    else\n      pure `_stdin\n  let env? ← Elab.runFrontend contents opts.leanOpts fileName mainModuleName\n    opts.trustLevel opts.oleanFileName? opts.ileanFileName? opts.jsonOutput opts.errorOnKinds\n    #[] opts.printStats setup?\n    (incrSaveFileName? := opts.incrSaveFileName?)\n    (incrLoadFileName? := opts.incrLoadFileName?)\n    (incrHeaderSaveFileName? := opts.incrHeaderSaveFileName?)"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,132 @@
+{
+  "compiler_commit": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+  "status": "pinned source/API feasibility only",
+  "sources": [
+    {
+      "path": "src/Lean/Data/Json/Basic.lean",
+      "git_blob_sha": "72a8a3069c7495306122dc16db118a8bfa033a58",
+      "url": "https://github.com/leanprover/lean4/blob/611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9/src/Lean/Data/Json/Basic.lean",
+      "excerpts": [
+        {
+          "from": 185,
+          "to": 192,
+          "text": "inductive Json where\n  | null\n  | bool (b : Bool)\n  | num (n : JsonNumber)\n  | str (s : String)\n  | arr (elems : Array Json)\n  | obj (kvPairs : Std.TreeMap.Raw String Json)\n  deriving Inhabited"
+        },
+        {
+          "from": 230,
+          "to": 275,
+          "text": "def mkObj (o : List (String × Json)) : Json :=\n  obj <| Std.TreeMap.Raw.ofList o\n\ninstance : Coe Nat Json := ⟨fun n => Json.num n⟩\ninstance : Coe Int Json := ⟨fun n => Json.num n⟩\ninstance : Coe String Json := ⟨Json.str⟩\ninstance : Coe Bool Json := ⟨Json.bool⟩\ninstance : OfNat Json n := ⟨Json.num n⟩\n\ndef isNull : Json -> Bool\n  | null => true\n  | _    => false\n\ndef getObj? : Json → Except String (Std.TreeMap.Raw String Json compare)\n  | obj kvs => return kvs\n  | _       => throw \"object expected\"\n\ndef getArr? : Json → Except String (Array Json)\n  | arr a => return a\n  | _     => throw \"array expected\"\n\ndef getStr? : Json → Except String String\n  | str s => return s\n  | _     => throw \"String expected\"\n\ndef getNat? : Json → Except String Nat\n  | (n : Nat) => return n\n  | _         => throw \"Natural number expected\"\n\ndef getInt? : Json → Except String Int\n  | (i : Int) => return i\n  | _         => throw \"Integer expected\"\n\ndef getBool? : Json → Except String Bool\n  | (b : Bool) => return b\n  | _          => throw \"Bool expected\"\n\ndef getNum? : Json → Except String JsonNumber\n  | num n => return n\n  | _     => throw \"number expected\"\n\ndef getObjVal? : Json → String → Except String Json\n  | obj kvs, k =>\n    match kvs.get? k with\n    | some v => return v\n    | none => throw s!\"property not found: {k}\""
+        }
+      ]
+    },
+    {
+      "path": "src/Lean/Data/Json/Parser.lean",
+      "git_blob_sha": "a1c3a3f2c8ed32a548f69e2875b9d710fabef68e",
+      "url": "https://github.com/leanprover/lean4/blob/611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9/src/Lean/Data/Json/Parser.lean",
+      "excerpts": [
+        {
+          "from": 288,
+          "to": 294,
+          "text": "namespace Json\n\n/-- Parses a JSON value, surrounded by optional whitespace. Objects with duplicate keys are rejected. -/\ndef parse (s : String) : Except String Lean.Json :=\n  Parser.run Json.Parser.any s\n\nend Json"
+        }
+      ]
+    },
+    {
+      "path": "src/Init/Control/StateRef.lean",
+      "git_blob_sha": "5150269359a0a65aeede44f84d2e8b24709af089",
+      "url": "https://github.com/leanprover/lean4/blob/611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9/src/Init/Control/StateRef.lean",
+      "excerpts": [
+        {
+          "from": 13,
+          "to": 47,
+          "text": "\npublic section\n\nset_option linter.missingDocs true\n\n/--\nA state monad that uses an actual mutable reference cell (i.e. an `ST.Ref ω σ`).\n\nThe macro `StateRefT σ m α` infers `ω` from `m`. It should normally be used instead.\n-/\n@[expose, instance_reducible] def StateRefT' (ω : Type) (σ : Type) (m : Type → Type) (α : Type) : Type := ReaderT (ST.Ref ω σ) m α\n\n/-! Recall that `StateRefT` is a macro that infers `ω` from the `m`. -/\n\n/--\nExecutes an action from a monad with added state in the underlying monad `m`. Given an initial\nstate, it returns a value paired with the final state.\n\nThe monad `m` must support `ST` effects in order to create and mutate reference cells.\n-/\n@[always_inline, inline]\ndef StateRefT'.run {ω σ : Type} {m : Type → Type} [Monad m] [MonadLiftT (ST ω) m] {α : Type} (x : StateRefT' ω σ m α) (s : σ) : m (α × σ) := do\n  let ref ← ST.mkRef s\n  let a ← x ref\n  let s ← ref.get\n  pure (a, s)\n\n/--\nExecutes an action from a monad with added state in the underlying monad `m`. Given an initial\nstate, it returns a value, discarding the final state.\n\nThe monad `m` must support `ST` effects in order to create and mutate reference cells.\n-/\n@[always_inline, inline]\ndef StateRefT'.run' {ω σ : Type} {m : Type → Type} [Monad m] [MonadLiftT (ST ω) m] {α : Type} (x : StateRefT' ω σ m α) (s : σ) : m α := do"
+        },
+        {
+          "from": 51,
+          "to": 105,
+          "text": "namespace StateRefT'\nvariable {ω σ : Type} {m : Type → Type} {α : Type}\n\n/--\nRuns an action from the underlying monad in the monad with state. The state is not modified.\n\nThis function is typically implicitly accessed via a `MonadLiftT` instance as part of [automatic\nlifting](lean-manual://section/monad-lifting).\n-/\n@[always_inline, inline]\nprotected def lift (x : m α) : StateRefT' ω σ m α :=\n  fun _ => x\n\ninstance [Monad m] : Monad (StateRefT' ω σ m) := inferInstanceAs (Monad (ReaderT _ _))\ninstance : MonadLift m (StateRefT' ω σ m) := ⟨StateRefT'.lift⟩\ninstance (σ m) : MonadFunctor m (StateRefT' ω σ m) := inferInstanceAs (MonadFunctor m (ReaderT _ _))\ninstance [Alternative m] [Monad m] : Alternative (StateRefT' ω σ m) := inferInstanceAs (Alternative (ReaderT _ _))\ninstance [Monad m] [MonadAttach m] : MonadAttach (StateRefT' ω σ m) := inferInstanceAs (MonadAttach (ReaderT _ _))\n\n/--\nRetrieves the current value of the monad's mutable state.\n\nThis increments the reference count of the state, which may inhibit in-place updates.\n-/\n@[inline]\nprotected def get [MonadLiftT (ST ω) m] : StateRefT' ω σ m σ :=\n  fun ref => ref.get\n\n/--\nReplaces the mutable state with a new value.\n-/\n@[inline]\nprotected def set [MonadLiftT (ST ω) m] (s : σ) : StateRefT' ω σ m PUnit :=\n  fun ref => ref.set s\n\n/--\nApplies a function to the current state that both computes a new state and a value. The new state\nreplaces the current state, and the value is returned.\n\nIt is equivalent to a `get` followed by a `set`. However, using `modifyGet` may lead to higher\nperformance because it doesn't add a new reference to the state value. Additional references can\ninhibit in-place updates of data.\n-/\n@[inline]\nprotected def modifyGet [MonadLiftT (ST ω) m] (f : σ → α × σ) : StateRefT' ω σ m α :=\n  fun ref => ref.modifyGet f\n\ninstance [MonadLiftT (ST ω) m] : MonadStateOf σ (StateRefT' ω σ m) where\n  get       := StateRefT'.get\n  set       := StateRefT'.set\n  modifyGet := StateRefT'.modifyGet\n\n@[always_inline]\ninstance (ε) [MonadExceptOf ε m] : MonadExceptOf ε (StateRefT' ω σ m) where\n  throw    := StateRefT'.lift ∘ throwThe ε"
+        }
+      ]
+    },
+    {
+      "path": "src/Init/Prelude.lean",
+      "git_blob_sha": "93cc20f0a801552ea7ca6ecfca2238c13ea48c5d",
+      "url": "https://github.com/leanprover/lean4/blob/611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9/src/Init/Prelude.lean",
+      "excerpts": [
+        {
+          "from": 4073,
+          "to": 4099,
+          "text": "class MonadLift (m : semiOutParam (Type u → Type v)) (n : Type u → Type w) where\n  /-- Translates an action from monad `m` into monad `n`. -/\n  monadLift : {α : Type u} → m α → n α\n\n/--\nComputations in the monad `m` can be run in the monad `n`. These translations are inserted\nautomatically by the compiler.\n\nUsually, `n` consists of some number of monad transformers applied to `m`, but this is not\nmandatory.\n\nThis is the reflexive, transitive closure of `MonadLift`. Clients that require one monad to be\nliftable into another should request an instance of `MonadLiftT`. New instances should instead be\ndefined for `MonadLift` itself.\n-/\n-- Corresponds to Haskell's [`MonadLift`].\n--\n--   [`MonadLift`]: https://hackage.haskell.org/package/layers-0.1/docs/Control-Monad-Layer.html#t:MonadLift\nclass MonadLiftT (m : Type u → Type v) (n : Type u → Type w) where\n  /-- Translates an action from monad `m` into monad `n`. -/\n  monadLift : {α : Type u} → m α → n α\n\nexport MonadLiftT (monadLift)\n\n@[inherit_doc monadLift]\nabbrev liftM := @monadLift\n"
+        }
+      ]
+    },
+    {
+      "path": "src/Init/Data/Array/Basic.lean",
+      "git_blob_sha": "844bbb65c0b2308bb761d762b360d7e2e32d1deb",
+      "url": "https://github.com/leanprover/lean4/blob/611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9/src/Init/Data/Array/Basic.lean",
+      "excerpts": [
+        {
+          "from": 200,
+          "to": 211,
+          "text": "Examples:\n* `#[1, 2, 3].pop = #[1, 2]`\n* `#[\"orange\", \"yellow\"].pop = #[\"orange\"]`\n* `(#[] : Array String).pop = #[]`\n-/\n@[extern \"lean_array_pop\", expose]\ndef pop (xs : Array α) : Array α where\n  toList := xs.toList.dropLast\n\n@[simp, grind =] theorem size_pop {xs : Array α} : xs.pop.size = xs.size - 1 := by\n  match xs with\n  | ⟨[]⟩ => rfl"
+        },
+        {
+          "from": 401,
+          "to": 414,
+          "text": "\n/--\nReturns the last element of an array, or panics if the array is empty.\n\nSafer alternatives include `Array.back`, which requires a proof the array is non-empty, and\n`Array.back?`, which returns an `Option`.\n-/\n@[inline, expose]\ndef back! [Inhabited α] (xs : Array α) : α :=\n  xs[xs.size - 1]!\n\n/--\nReturns the last element of an array, given a proof that the array is not empty.\n"
+        },
+        {
+          "from": 1576,
+          "to": 1593,
+          "text": "\nExamples:\n* `(#[] : Array Nat).reverse = #[]`\n* `#[0, 1].reverse = #[1, 0]`\n* `#[0, 1, 2].reverse = #[2, 1, 0]`\n-/\n@[expose]\ndef reverse (as : Array α) : Array α :=\n  if h : as.size ≤ 1 then\n    as\n  else\n    loop as 0 ⟨as.size - 1, Nat.pred_lt (mt (fun h : as.size = 0 => h ▸ by decide) h)⟩\nwhere\n  termination {i j : Nat} (h : i < j) : j - 1 - (i + 1) < j - i := by\n    rw [Nat.sub_sub, Nat.add_comm]\n    exact Nat.lt_of_le_of_lt (Nat.pred_le _) (Nat.sub_succ_lt_self _ _ h)\n  loop (as : Array α) (i : Nat) (j : Fin as.size) :=\n    if h : i < j then"
+        }
+      ]
+    },
+    {
+      "path": "src/Lean/Declaration.lean",
+      "git_blob_sha": "ed4c6fd541dbb550e50b6f86c4f9ce4f3925c69e",
+      "url": "https://github.com/leanprover/lean4/blob/611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9/src/Lean/Declaration.lean",
+      "excerpts": [
+        {
+          "from": 417,
+          "to": 456,
+          "text": "namespace ConstantInfo\n\ndef toConstantVal : ConstantInfo → ConstantVal\n  | .defnInfo     {toConstantVal := d, ..} => d\n  | .axiomInfo    {toConstantVal := d, ..} => d\n  | .thmInfo      {toConstantVal := d, ..} => d\n  | .opaqueInfo   {toConstantVal := d, ..} => d\n  | .quotInfo     {toConstantVal := d, ..} => d\n  | .inductInfo   {toConstantVal := d, ..} => d\n  | .ctorInfo     {toConstantVal := d, ..} => d\n  | .recInfo      {toConstantVal := d, ..} => d\n\ndef isUnsafe : ConstantInfo → Bool\n  | .defnInfo   v => v.safety == .unsafe\n  | .axiomInfo  v => v.isUnsafe\n  | .thmInfo    _ => false\n  | .opaqueInfo v => v.isUnsafe\n  | .quotInfo   _ => false\n  | .inductInfo v => v.isUnsafe\n  | .ctorInfo   v => v.isUnsafe\n  | .recInfo    v => v.isUnsafe\n\ndef isPartial : ConstantInfo → Bool\n  | .defnInfo v => v.safety == .partial\n  | _ => false\n\ndef name (d : ConstantInfo) : Name :=\n  d.toConstantVal.name\n\ndef levelParams (d : ConstantInfo) : List Name :=\n  d.toConstantVal.levelParams\n\ndef numLevelParams (d : ConstantInfo) : Nat :=\n  d.levelParams.length\n\ndef type (d : ConstantInfo) : Expr :=\n  d.toConstantVal.type\n\n/--\nReturns the value of a definition. With `allowOpaque := true`, values"
+        }
+      ]
+    },
+    {
+      "path": "src/Lean/Level.lean",
+      "git_blob_sha": "92ee15f08233fc420974e2cb1121fffac56baf17",
+      "url": "https://github.com/leanprover/lean4/blob/611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9/src/Lean/Level.lean",
+      "excerpts": [
+        {
+          "from": 90,
+          "to": 115,
+          "text": "inductive Level where\n  | zero   : Level\n  | succ   : Level → Level\n  | max    : Level → Level → Level\n  | imax   : Level → Level → Level\n  | param  : Name → Level\n  | mvar   : LMVarId → Level\nwith\n  @[computed_field] data : Level → Data\n    | .zero => mkData 2221 0 false false\n    | .mvar mvarId => mkData (mixHash 2237 <| hash mvarId) 0 true false\n    | .param name => mkData (mixHash 2239 <| hash name) 0 false true\n    | .succ u => mkData (mixHash 2243 <| u.data.hash) (u.data.depth.toNat + 1) u.data.hasMVar u.data.hasParam\n    | .max u v => mkData (mixHash 2251 <| mixHash (u.data.hash) (v.data.hash)) (Nat.max u.data.depth.toNat v.data.depth.toNat + 1)\n       (u.data.hasMVar || v.data.hasMVar) (u.data.hasParam || v.data.hasParam)\n    | .imax u v => mkData (mixHash 2267 <| mixHash (u.data.hash) (v.data.hash)) (Nat.max u.data.depth.toNat v.data.depth.toNat + 1)\n       (u.data.hasMVar || v.data.hasMVar) (u.data.hasParam || v.data.hasParam)\n\nderiving Inhabited, Repr\n\nnamespace Level\n\nprotected def hash (u : Level) : UInt64 :=\n  u.data.hash\n\ninstance : Hashable Level := ⟨Level.hash⟩"
+        },
+        {
+          "from": 250,
+          "to": 257,
+          "text": "  match lvl.getLevelOffset with\n  | zero   => lvl.getOffset\n  | _      => none\n\n@[extern \"lean_level_eq\"]\nprotected opaque beq (a : @& Level) (b : @& Level) : Bool\n\ninstance : BEq Level := ⟨Level.beq⟩"
+        }
+      ]
+    },
+    {
+      "path": "src/Lean/Expr.lean",
+      "git_blob_sha": "fed5307e77dafbc437a79f6c9a5803495764c64a",
+      "url": "https://github.com/leanprover/lean4/blob/611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9/src/Lean/Expr.lean",
+      "excerpts": [
+        {
+          "from": 803,
+          "to": 818,
+          "text": "/--\nReturn true iff `a` and `b` are alpha equivalent.\nBinder annotations are ignored.\n-/\n@[extern \"lean_expr_eqv\"]\nopaque eqv (a : @& Expr) (b : @& Expr) : Bool\n\ninstance : BEq Expr where\n  beq := Expr.eqv\n\n/--\nReturn `true` iff `a` and `b` are equal.\nBinder names and annotations are taken into account.\n-/\n@[extern \"lean_expr_equal\"]\nopaque equal (a : @& Expr) (b : @& Expr) : Bool"
+        },
+        {
+          "from": 1540,
+          "to": 1562,
+          "text": "/-- Auxiliary type for forcing `==` to be structural equality for `Expr` -/\nstructure ExprStructEq where\n  val : Expr\n  deriving Inhabited\n\ninstance : Coe Expr ExprStructEq := ⟨ExprStructEq.mk⟩\n\nnamespace ExprStructEq\n\nprotected def beq : ExprStructEq → ExprStructEq → Bool\n  | ⟨e₁⟩, ⟨e₂⟩ => Expr.equal e₁ e₂\n\nprotected def hash : ExprStructEq → UInt64\n  | ⟨e⟩ => e.hash\n\ninstance : BEq ExprStructEq := ⟨ExprStructEq.beq⟩\ninstance : Hashable ExprStructEq := ⟨ExprStructEq.hash⟩\ninstance : ToString ExprStructEq := ⟨fun e => toString e.val⟩\n\nend ExprStructEq\n\nabbrev ExprStructMap (α : Type) := Std.HashMap ExprStructEq α\nabbrev PersistentExprStructMap (α : Type) := PHashMap ExprStructEq α"
+        }
+      ]
+    }
+  ]
+}

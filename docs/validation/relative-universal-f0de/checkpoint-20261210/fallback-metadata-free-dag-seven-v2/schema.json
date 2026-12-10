@@ -1,0 +1,474 @@
+{
+  "schema": "relative-universal-kernel-expr-dag-metadata-free-v2",
+  "status": "inactive seven-origin source-only candidate; no elaboration or proof acceptance",
+  "source": {
+    "base_streaming_seven_sha256": "53b7a65e2c204778993f4db1cde0d6a30547d60e28a9f1968fd4febe8ef609e1",
+    "frozen_six_dag_v1_sha256": "5168729ebc21dc6e8fc8e8ce9909b48a363814b5ce200902985a341c91d7054f",
+    "candidate_sha256": "7d6fc3814510260980c8df3a2cad0ae7392578322a0a0aabdd125a007cd0a13f",
+    "candidate_git_blob_sha": "23470bf435d8e5c5f7d4b471be944b424f11a7d8",
+    "v1_helper_sha256": "0cd76fa06ec996797f17897aad510e0b9d77d62851482f12303521c87a28bff9",
+    "v2_helper_sha256": "d88e4a125fcd6d5c55e4cee6da3c87431913e6704b7ebb350b43d632b7991519"
+  },
+  "natural_encoding": {
+    "json_type": "string",
+    "pattern": "^(0|[1-9][0-9]*)$",
+    "unbounded": true
+  },
+  "table_ids": "Separate zero-based sequential IDs in string, name, level and expr tables; local to one payload. Referenced children must have already decoded in the referenced table.",
+  "node_record": {
+    "prefix": "RELATIVE_CONTINUATION_UNIVERSAL_DAG_NODE ",
+    "exact_fields": [
+      "schema",
+      "payload",
+      "table",
+      "id",
+      "value"
+    ],
+    "schema": "literal protocol identifier",
+    "payload": "canonical Nat string",
+    "table": [
+      "string",
+      "name",
+      "level",
+      "expr"
+    ],
+    "id": "canonical Nat string equal to the current table length"
+  },
+  "tables": {
+    "string": {
+      "value": "JSON string with exact Lean String contents"
+    },
+    "name": {
+      "anonymous": {
+        "tag": "anonymous"
+      },
+      "str": {
+        "tag": "str",
+        "parent": "NameID",
+        "string": "StringID"
+      },
+      "num": {
+        "tag": "num",
+        "parent": "NameID",
+        "number": "canonical Nat string"
+      }
+    },
+    "level": {
+      "zero": {
+        "tag": "zero"
+      },
+      "succ": {
+        "tag": "succ",
+        "level": "LevelID"
+      },
+      "max": {
+        "tag": "max",
+        "left": "LevelID",
+        "right": "LevelID"
+      },
+      "imax": {
+        "tag": "imax",
+        "left": "LevelID",
+        "right": "LevelID"
+      },
+      "param": {
+        "tag": "param",
+        "name": "NameID"
+      },
+      "mvar": {
+        "tag": "mvar",
+        "name": "LMVarId.name as NameID"
+      }
+    },
+    "expr": {
+      "bvar": {
+        "tag": "bvar",
+        "index": "canonical Nat string"
+      },
+      "fvar": {
+        "tag": "fvar",
+        "name": "FVarId.name as NameID"
+      },
+      "mvar": {
+        "tag": "mvar",
+        "name": "MVarId.name as NameID"
+      },
+      "sort": {
+        "tag": "sort",
+        "level": "LevelID"
+      },
+      "const": {
+        "tag": "const",
+        "name": "NameID",
+        "levels": "ordered array of LevelID strings"
+      },
+      "app": {
+        "tag": "app",
+        "fn": "ExprID",
+        "arg": "ExprID"
+      },
+      "lam": {
+        "tag": "lam",
+        "name": "NameID",
+        "domain": "ExprID",
+        "body": "ExprID",
+        "binder": "BinderInfo tag"
+      },
+      "forallE": {
+        "tag": "forallE",
+        "name": "NameID",
+        "domain": "ExprID",
+        "body": "ExprID",
+        "binder": "BinderInfo tag"
+      },
+      "letE": {
+        "tag": "letE",
+        "name": "NameID",
+        "type": "ExprID",
+        "value": "ExprID",
+        "body": "ExprID",
+        "nondep": "Boolean"
+      },
+      "natVal": {
+        "tag": "natVal",
+        "value": "canonical Nat string; decoded as Expr.lit (Literal.natVal value)"
+      },
+      "strVal": {
+        "tag": "strVal",
+        "string": "StringID; decoded as Expr.lit (Literal.strVal value)"
+      },
+      "proj": {
+        "tag": "proj",
+        "name": "NameID",
+        "index": "canonical Nat string",
+        "struct": "ExprID"
+      }
+    }
+  },
+  "binder_info": [
+    "default",
+    "implicit",
+    "strictImplicit",
+    "instImplicit"
+  ],
+  "rejected_metadata": "Every Expr.mdata is rejected by complete preflight before node emission, again by encoder child enumeration and by the encoder case; the decoder rejects the mdata tag including empty metadata. No metadata is silently removed.",
+  "root_record": {
+    "prefix": "RELATIVE_CONTINUATION_UNIVERSAL_DAG_ROOT ",
+    "exact_fields": [
+      "schema",
+      "payload",
+      "role",
+      "owner",
+      "declaration",
+      "level_params",
+      "root",
+      "counts",
+      "metadata_free",
+      "roundtrip"
+    ],
+    "role": [
+      "required_type",
+      "supplemental_type",
+      "definition_body"
+    ],
+    "owner": "NameID; decoded Name must equal the original owner",
+    "declaration": "NameID; decoded Name must equal the original declaration name",
+    "level_params": "ordered array of NameID strings; decoded list must equal ConstantInfo.levelParams",
+    "root": "ExprID",
+    "counts": {
+      "string": "canonical Nat string",
+      "name": "canonical Nat string",
+      "level": "canonical Nat string",
+      "expr": "canonical Nat string"
+    },
+    "metadata_free": true,
+    "roundtrip": "Expr.equal",
+    "role_check": "The independent decoder receives a typed expected role and requires the parsed serialized role string to equal its exact tag."
+  },
+  "serialization_readback": "Each row is compressed once, parsed with Json.parse, independently decoded, and only then emitted as exactly that same string. The final descriptor is parsed/decoded and the exact original Expr is compared using Expr.equal before DAG_ROOT is emitted.",
+  "decoder_rejection": [
+    "unknown schema/table/constructor/binder tags",
+    "missing or extra object fields",
+    "duplicate JSON object keys (Json.parse)",
+    "noncanonical natural strings",
+    "duplicate/out-of-order/non-next IDs",
+    "missing/forward/wrong-table references",
+    "wrong payload identifier or role",
+    "mdata",
+    "inconsistent table counts",
+    "false metadata_free or wrong roundtrip selector",
+    "owner/name/ordered universe-parameter mismatch",
+    "Expr.equal failure"
+  ],
+  "audit_integration": {
+    "required_type": "AXIOMS.required_type contains the completed required_type descriptor for each required head; all other declarations retain null.",
+    "supplemental_type": "SUPPLEMENTAL_TYPE.type contains the constructor's completed supplemental_type descriptor for the exact ConstantInfo.type.",
+    "definition_body": "DEFINITION_BODY.body contains the definition's completed definition_body descriptor for the exact DefinitionVal.value.",
+    "payload_numbering": "One counter assigns IDs 0 through 25; increments occur only after completed decoding, structural roundtrip and root emission. Required types precede supplemental type and body.",
+    "summary_additions": [
+      "expression_schema",
+      "serialized_required_types",
+      "serialized_supplemental_types",
+      "serialized_definition_bodies",
+      "serialized_payloads"
+    ],
+    "new_coverage_guard": "Role counters equal the original checked-head/constructor/body counts, their sum equals the global counter, and the global counter is exactly 26.",
+    "original_guards": "Exactly 7 origins, exactly 24 required heads, exactly one supplemental type and one definition body, with all original visibility/ownership/kind/closedness/axiom guards.",
+    "owners": [
+      "JainFirst.Unconditional.RelativeContinuationUniversal.TranslatedDirections",
+      "JainFirst.Unconditional.RelativeContinuationUniversal.ParameterDerivative",
+      "JainFirst.Unconditional.RelativeContinuationUniversal.Surjectivity",
+      "JainFirst.Unconditional.RelativeContinuationUniversal.Section",
+      "JainFirst.Unconditional.RelativeContinuationUniversal.Actual",
+      "JainFirst.Unconditional.RelativeContinuationUniversal.GeometricFredholm",
+      "JainFirst.Unconditional.RelativeContinuationUniversal.RetainedCoefficients"
+    ],
+    "required_heads": [
+      {
+        "owner": "JainFirst.Unconditional.RelativeContinuationUniversal.TranslatedDirections",
+        "name": "JainFirst.Pairwise.NativeRelativeContinuationUniversal.translatedDirectionSupport",
+        "kind": "definition",
+        "role": "required_type",
+        "source": "ConstantInfo.type",
+        "record": "AXIOMS",
+        "field": "required_type"
+      },
+      {
+        "owner": "JainFirst.Unconditional.RelativeContinuationUniversal.TranslatedDirections",
+        "name": "JainFirst.Pairwise.NativeRelativeContinuationUniversal.isCompact_translatedDirectionSupport",
+        "kind": "theorem",
+        "role": "required_type",
+        "source": "ConstantInfo.type",
+        "record": "AXIOMS",
+        "field": "required_type"
+      },
+      {
+        "owner": "JainFirst.Unconditional.RelativeContinuationUniversal.TranslatedDirections",
+        "name": "JainFirst.Pairwise.NativeRelativeContinuationUniversal.translatedDirectionSupport_subset_strip",
+        "kind": "theorem",
+        "role": "required_type",
+        "source": "ConstantInfo.type",
+        "record": "AXIOMS",
+        "field": "required_type"
+      },
+      {
+        "owner": "JainFirst.Unconditional.RelativeContinuationUniversal.TranslatedDirections",
+        "name": "JainFirst.Pairwise.NativeRelativeContinuationUniversal.mem_translatedDirectionSupport_of_core",
+        "kind": "theorem",
+        "role": "required_type",
+        "source": "ConstantInfo.type",
+        "record": "AXIOMS",
+        "field": "required_type"
+      },
+      {
+        "owner": "JainFirst.Unconditional.RelativeContinuationUniversal.TranslatedDirections",
+        "name": "JainFirst.Pairwise.NativeRelativeContinuationUniversal.effectiveDirection_eq_zero_off_support",
+        "kind": "theorem",
+        "role": "required_type",
+        "source": "ConstantInfo.type",
+        "record": "AXIOMS",
+        "field": "required_type"
+      },
+      {
+        "owner": "JainFirst.Unconditional.RelativeContinuationUniversal.TranslatedDirections",
+        "name": "JainFirst.Pairwise.NativeRelativeContinuationUniversal.exists_effectiveHamiltonianDirection_mem_closure_range",
+        "kind": "theorem",
+        "role": "required_type",
+        "source": "ConstantInfo.type",
+        "record": "AXIOMS",
+        "field": "required_type"
+      },
+      {
+        "owner": "JainFirst.Unconditional.RelativeContinuationUniversal.ParameterDerivative",
+        "name": "JainFirst.Unconditional.RelativeContinuationUniversal.fderiv_apply_of_affine_line",
+        "kind": "theorem",
+        "role": "required_type",
+        "source": "ConstantInfo.type",
+        "record": "AXIOMS",
+        "field": "required_type"
+      },
+      {
+        "owner": "JainFirst.Unconditional.RelativeContinuationUniversal.ParameterDerivative",
+        "name": "JainFirst.Unconditional.RelativeContinuationUniversal.translatedData_parameter_line",
+        "kind": "theorem",
+        "role": "required_type",
+        "source": "ConstantInfo.type",
+        "record": "AXIOMS",
+        "field": "required_type"
+      },
+      {
+        "owner": "JainFirst.Unconditional.RelativeContinuationUniversal.ParameterDerivative",
+        "name": "JainFirst.Unconditional.RelativeContinuationUniversal.translatedData_residual_parameter_line",
+        "kind": "theorem",
+        "role": "required_type",
+        "source": "ConstantInfo.type",
+        "record": "AXIOMS",
+        "field": "required_type"
+      },
+      {
+        "owner": "JainFirst.Unconditional.RelativeContinuationUniversal.ParameterDerivative",
+        "name": "JainFirst.Unconditional.RelativeContinuationUniversal.fderiv_neckGauge_relativeDirection",
+        "kind": "theorem",
+        "role": "required_type",
+        "source": "ConstantInfo.type",
+        "record": "AXIOMS",
+        "field": "required_type"
+      },
+      {
+        "owner": "JainFirst.Unconditional.RelativeContinuationUniversal.ParameterDerivative",
+        "name": "JainFirst.Unconditional.RelativeContinuationUniversal.differentiableAt_neckGaugeResidual_of_coefficients",
+        "kind": "theorem",
+        "role": "required_type",
+        "source": "ConstantInfo.type",
+        "record": "AXIOMS",
+        "field": "required_type"
+      },
+      {
+        "owner": "JainFirst.Unconditional.RelativeContinuationUniversal.ParameterDerivative",
+        "name": "JainFirst.Unconditional.RelativeContinuationUniversal.parameterBlock_relative_readout",
+        "kind": "theorem",
+        "role": "required_type",
+        "source": "ConstantInfo.type",
+        "record": "AXIOMS",
+        "field": "required_type"
+      },
+      {
+        "owner": "JainFirst.Unconditional.RelativeContinuationUniversal.ParameterDerivative",
+        "name": "JainFirst.Unconditional.RelativeContinuationUniversal.parameterBlock_relative_readout_of_spatialCoefficients",
+        "kind": "theorem",
+        "role": "required_type",
+        "source": "ConstantInfo.type",
+        "record": "AXIOMS",
+        "field": "required_type"
+      },
+      {
+        "owner": "JainFirst.Unconditional.RelativeContinuationUniversal.Surjectivity",
+        "name": "JainFirst.Pairwise.NativeRelativeContinuationUniversal.surjective_relativeContinuation_derivative",
+        "kind": "theorem",
+        "role": "required_type",
+        "source": "ConstantInfo.type",
+        "record": "AXIOMS",
+        "field": "required_type"
+      },
+      {
+        "owner": "JainFirst.Unconditional.RelativeContinuationUniversal.Surjectivity",
+        "name": "JainFirst.Pairwise.NativeRelativeContinuationUniversal.surjective_joint_of_relative",
+        "kind": "theorem",
+        "role": "required_type",
+        "source": "ConstantInfo.type",
+        "record": "AXIOMS",
+        "field": "required_type"
+      },
+      {
+        "owner": "JainFirst.Unconditional.RelativeContinuationUniversal.Surjectivity",
+        "name": "JainFirst.Pairwise.NativeRelativeContinuationUniversal.surjective_joint_fderiv_of_relative",
+        "kind": "theorem",
+        "role": "required_type",
+        "source": "ConstantInfo.type",
+        "record": "AXIOMS",
+        "field": "required_type"
+      },
+      {
+        "owner": "JainFirst.Unconditional.RelativeContinuationUniversal.Section",
+        "name": "JainFirst.Pairwise.NativeRelativeContinuationUniversal.moving_section_surjective_of_fredholm",
+        "kind": "theorem",
+        "role": "required_type",
+        "source": "ConstantInfo.type",
+        "record": "AXIOMS",
+        "field": "required_type"
+      },
+      {
+        "owner": "JainFirst.Unconditional.RelativeContinuationUniversal.Actual",
+        "name": "JainFirst.Pairwise.NativeRelativeContinuationUniversal.retained_moving_section_surjective_of_fredholm",
+        "kind": "theorem",
+        "role": "required_type",
+        "source": "ConstantInfo.type",
+        "record": "AXIOMS",
+        "field": "required_type"
+      },
+      {
+        "owner": "JainFirst.Unconditional.RelativeContinuationUniversal.GeometricFredholm",
+        "name": "JainFirst.Pairwise.NativeRelativeContinuationUniversal.isFredholm_of_coprod_finiteDimensional",
+        "kind": "theorem",
+        "role": "required_type",
+        "source": "ConstantInfo.type",
+        "record": "AXIOMS",
+        "field": "required_type"
+      },
+      {
+        "owner": "JainFirst.Unconditional.RelativeContinuationUniversal.GeometricFredholm",
+        "name": "JainFirst.Pairwise.NativeRelativeContinuationUniversal.retained_moving_section_surjective_of_geometricFredholm",
+        "kind": "theorem",
+        "role": "required_type",
+        "source": "ConstantInfo.type",
+        "record": "AXIOMS",
+        "field": "required_type"
+      },
+      {
+        "owner": "JainFirst.Unconditional.RelativeContinuationUniversal.RetainedCoefficients",
+        "name": "JainFirst.Pairwise.NativeRelativeContinuationUniversal.RetainedMovingCoefficientPacket",
+        "kind": "inductive",
+        "role": "required_type",
+        "source": "ConstantInfo.type",
+        "record": "AXIOMS",
+        "field": "required_type"
+      },
+      {
+        "owner": "JainFirst.Unconditional.RelativeContinuationUniversal.RetainedCoefficients",
+        "name": "JainFirst.Pairwise.NativeRelativeContinuationUniversal.RetainedMovingCoefficientPacket.sectionMap",
+        "kind": "definition",
+        "role": "required_type",
+        "source": "ConstantInfo.type",
+        "record": "AXIOMS",
+        "field": "required_type"
+      },
+      {
+        "owner": "JainFirst.Unconditional.RelativeContinuationUniversal.RetainedCoefficients",
+        "name": "JainFirst.Pairwise.NativeRelativeContinuationUniversal.RetainedMovingCoefficientPacket.section_onto_of_geometricFredholm",
+        "kind": "theorem",
+        "role": "required_type",
+        "source": "ConstantInfo.type",
+        "record": "AXIOMS",
+        "field": "required_type"
+      },
+      {
+        "owner": "JainFirst.Unconditional.RelativeContinuationUniversal.RetainedCoefficients",
+        "name": "JainFirst.Pairwise.NativeRelativeContinuationUniversal.exists_retained_coefficientPacket_native_and_conditionalOnto",
+        "kind": "theorem",
+        "role": "required_type",
+        "source": "ConstantInfo.type",
+        "record": "AXIOMS",
+        "field": "required_type"
+      }
+    ],
+    "supplemental_types": [
+      {
+        "owner": "JainFirst.Unconditional.RelativeContinuationUniversal.RetainedCoefficients",
+        "name": "JainFirst.Pairwise.NativeRelativeContinuationUniversal.RetainedMovingCoefficientPacket.mk",
+        "kind": "constructor",
+        "role": "supplemental_type",
+        "source": "ConstantInfo.type",
+        "record": "SUPPLEMENTAL_TYPE",
+        "field": "type",
+        "payload": "24"
+      }
+    ],
+    "definition_bodies": [
+      {
+        "owner": "JainFirst.Unconditional.RelativeContinuationUniversal.RetainedCoefficients",
+        "name": "JainFirst.Pairwise.NativeRelativeContinuationUniversal.RetainedMovingCoefficientPacket.sectionMap",
+        "kind": "definition",
+        "role": "definition_body",
+        "source": "DefinitionVal.value",
+        "record": "DEFINITION_BODY",
+        "field": "body",
+        "payload": "25"
+      }
+    ]
+  },
+  "completeness": "All node rows and completed descriptors must be retained in the authenticated full log. A descriptor/root ID or roundtrip flag alone is insufficient. No partial prefix, successful earlier payload, or missing global summary permits acceptance.",
+  "computed_fields": "Name.hash, Level.data and Expr.data are computed fields regenerated by literal constructors. The original physical allocation/sharing graph is not part of the preserved value.",
+  "no_activation": true,
+  "no_lean_run": true,
+  "v1_diagnostic_limit": "The frozen V1 codec diagnostic does not validate the V2 role extension. Exact role/schema changes require separate source review and fresh elaboration/role tests before activation."
+}
