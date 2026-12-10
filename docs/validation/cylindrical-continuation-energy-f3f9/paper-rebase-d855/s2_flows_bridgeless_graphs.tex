@@ -1,0 +1,3542 @@
+% !TEX TS-program = pdflatexmk
+\RequirePackage{iftex}
+\ifPDFTeX
+  \pdfoutput=1
+  \pdfminorversion=7
+  \input glyphtounicode
+  \pdfgentounicode=1
+\fi
+\ifdefined\pdfinterwordspaceon\pdfinterwordspaceon\fi
+\documentclass[justified,notoc,twoside,nobib,nofonts]{tufte-handout}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[english]{babel}
+\ifPDFTeX
+  \usepackage[tracking]{microtype}
+\else
+  \usepackage{microtype}
+\fi
+\usepackage{amsthm,thmtools}
+\usepackage{amsmath,amssymb,mathtools}
+% Text and mathematics.
+\usepackage[nomath,oldstylenums,nott]{kpfonts}
+% Monospace text uses upright, lining Latin Modern Mono.
+\renewcommand{\ttdefault}{lmtt}
+\DeclareTextFontCommand{\texttt}{\ttfamily\upshape}
+\edef\KPbodyfamily{\rmdefault}
+\renewcommand{\rmdefault}{zpltlf}
+\usepackage{newpxmath}
+\let\rmdefault\KPbodyfamily
+\renewcommand{\familydefault}{\rmdefault}
+
+% Use a font present in Hexagon's TeX Live environment.
+\newcommand{\PaperHeading}{%
+  \fontencoding{T1}\fontfamily{jkposn}%
+  \fontseries{m}\fontshape{n}\selectfont}
+\titleformat{\section}[hang]
+  {\PaperHeading\fontsize{15}{18}\selectfont}
+  {\thesection}{1em}{}
+\titleformat{\subsection}[hang]
+  {\PaperHeading\fontsize{13}{16}\selectfont}
+  {\thesubsection}{1em}{}
+\titleformat{\paragraph}[runin]
+  {\PaperHeading}{\theparagraph}{1em}{}
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd{\maketitle}{\LARGE\itshape\@title}
+  {\PaperHeading\fontsize{22}{26}\selectfont\raggedright\@title}
+  {}{\PackageError{s2-flows}{Title font patch failed}{}}
+% The author and email are printed immediately below the title block.
+\patchcmd{\maketitle}{\@@author\@@date}{\@@date}
+  {}{\PackageError{s2-flows}{Author block patch failed}{}}
+\makeatother
+\usepackage{enumitem,needspace}
+\usepackage[numbers,square]{natbib}
+\usepackage{xcolor}
+\usepackage{xurl,hyperref,cleveref}
+\urlstyle{same}
+\geometry{a4paper,top=23mm,left=28mm,textwidth=126mm,textheight=228mm,marginparwidth=3cm}
+\setlength{\emergencystretch}{2em}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\setcounter{secnumdepth}{2}
+\AtBeginDocument{\fontsize{12}{15}\selectfont}
+\fancyhead[LE]{\thepage\quad\textsmallcaps{ai-slop}}
+\fancyhead[RO]{\textsmallcaps{graph puzzles ii.2}\quad\thepage}
+\declaretheorem[name=Theorem,numberwithin=section]{theorem}
+\renewcommand*{\theHtheorem}{\thesection.\arabic{theorem}}
+\declaretheorem[name=Proposition,sibling=theorem]{proposition}
+\declaretheorem[name=Lemma,sibling=theorem]{lemma}
+\declaretheorem[name=Corollary,sibling=theorem]{corollary}
+\declaretheorem[name=Conjecture,sibling=theorem]{conjecture}
+\setlist[enumerate]{label=\textup{(\roman*)},leftmargin=*,itemsep=2pt,topsep=4pt}
+\crefname{theorem}{theorem}{theorems}
+\crefname{proposition}{proposition}{propositions}
+\crefname{lemma}{lemma}{lemmas}
+\crefname{corollary}{corollary}{corollaries}
+\crefname{conjecture}{conjecture}{conjectures}
+\setcitestyle{numbers,square}
+
+\raggedbottom
+
+% Full references appear in the margin at their first citation.
+% Marginpar boxes are deferred to the end of each page's content stream so both
+% body text and margin text are cleanly selectable, and links cover only \href text.
+\makeatletter
+\newdimen\@gp@fnmarkwidth
+\newcommand{\bothcite}[2][0cm]{%
+  \citep{#2}\sidenote[][#1]{\raggedright\csname paper@#2\endcsname}%
+  \kern\@gp@fnmarkwidth\@gp@cite@space}
+\def\@gp@cite@space{\@ifnextchar.{\@gp@cite@halfspace}{\@gp@cite@comma}}
+\def\@gp@cite@comma{\@ifnextchar,{\@gp@cite@halfspace}{\@gp@cite@semicolon}}
+\def\@gp@cite@semicolon{\@ifnextchar;{\@gp@cite@halfspace}{\@gp@cite@colon}}
+\def\@gp@cite@colon{\@ifnextchar:{\@gp@cite@halfspace}{\@gp@cite@exclamation}}
+\def\@gp@cite@exclamation{\@ifnextchar!{\@gp@cite@halfspace}{\@gp@cite@question}}
+\def\@gp@cite@question{\@ifnextchar?{\@gp@cite@halfspace}{\@gp@cite@openparen}}
+\def\@gp@cite@openparen{\@ifnextchar({\@gp@cite@halfspace}{\@gp@cite@closeparen}}
+\def\@gp@cite@closeparen{\@ifnextchar){\@gp@cite@halfspace}{\@gp@cite@bracket}}
+\def\@gp@cite@bracket{\@ifnextchar]{\@gp@cite@halfspace}{\@gp@cite@normalspace}}
+\def\@gp@cite@halfspace{\nobreak\hskip.5\fontdimen2\font\relax}
+\def\@gp@cite@normalspace{\nobreak\space}
+
+% Keep body citation superscripts out of copied body text (pdfLaTeX).
+\ifPDFTeX
+\def\@makefnmark{%
+  \hbox{%
+    \setbox\z@=\hbox{\@textsuperscript{\normalfont\footnotesize\@thefnmark}}%
+    \global\@gp@fnmarkwidth=\wd\z@%
+    \setbox\tw@=\copy\z@%
+    \immediate\pdfxform\tw@%
+    \pdfannot width\wd\z@ height\ht\z@ depth\dp\z@{%
+      /Subtype /Watermark /F 708 /Contents ()%
+      /AP << /N \the\pdflastxform\space 0 R >>%
+    }%
+  }%
+}
+\else
+\global\@gp@fnmarkwidth=\z@
+\fi
+
+% Collect marginpar boxes during \@addmarginpar and emit them after \@outputbox
+% so margin text is selectable and separated from body text in the PDF stream.
+\newbox\@gp@marginoverlay
+\newdimen\@gp@obht
+\newdimen\@gp@obdp
+\def\@addmarginpar{\@next\@marbox\@currlist{\@cons\@freelist\@marbox
+    \@cons\@freelist\@currbox}\@latexbug\@tempcnta\@ne
+    \if@twocolumn
+        \if@firstcolumn \@tempcnta\m@ne \fi
+    \else
+      \if@mparswitch
+         \ifodd\c@page \else\@tempcnta\m@ne \fi
+      \fi
+      \if@reversemargin \@tempcnta -\@tempcnta \fi
+    \fi
+    \ifnum\@tempcnta <\z@  \global\setbox\@marbox\box\@currbox \fi
+    \@tempdima\@mparbottom
+    \advance\@tempdima -\@pageht
+    \advance\@tempdima\ht\@marbox
+    \ifdim\@tempdima >\z@
+      \@latex@warning@no@line {Marginpar on page \thepage\space moved}%
+    \else
+      \@tempdima\z@
+    \fi
+    \global\@mparbottom\@pageht
+    \global\advance\@mparbottom\@tempdima
+    \global\advance\@mparbottom\dp\@marbox
+    \global\advance\@mparbottom\marginparpush
+    \advance\@tempdima -\ht\@marbox
+    \global\setbox \@marbox
+                   \vbox {\vskip \@tempdima
+                          \box \@marbox}%
+    \global \ht\@marbox \z@
+    \global \dp\@marbox \z@
+    \global\setbox\@gp@marginoverlay=\vbox{%
+      \offinterlineskip
+      \ifvoid\@gp@marginoverlay\else\unvbox\@gp@marginoverlay\fi
+      \vbox to\z@{%
+        \vskip\@pageht
+        \hb@xt@\columnwidth{%
+          \ifnum\@tempcnta >\z@
+            \hskip\columnwidth \hskip\marginparsep
+          \else
+            \hskip-\marginparsep \hskip-\marginparwidth
+          \fi
+          \box\@marbox \hss}%
+        \vss}%
+    }%
+    \kern -\@pagedp
+    \nointerlineskip
+    \hbox{\vrule \@height\z@ \@width\z@ \@depth\@pagedp}}
+
+\apptocmd{\@makecol}{%
+  \ifvoid\@gp@marginoverlay\else
+    \@gp@obht=\ht\@outputbox
+    \@gp@obdp=\dp\@outputbox
+    \setbox\@outputbox=\vbox to\@gp@obht{%
+      \box\@outputbox
+      \nointerlineskip
+      \kern-\@gp@obht
+      \kern-\@gp@obdp
+      \ifPDFTeX\pdfliteral{q Q}\fi
+      \box\@gp@marginoverlay
+      \vss
+    }%
+  \fi
+}{}{\PackageError{s2-flows}{Margin overlay patch failed}{}}
+\makeatother
+
+\makeatletter
+\newcommand{\paperreference}[1]{\csname paper@#1\endcsname}
+\makeatother
+
+
+\expandafter\def\csname paper@BC13\endcsname{%
+  P.~Biran and O.~Cornea.
+  \href{https://doi.org/10.1090/S0894-0347-2012-00756-5}{%
+    \emph{Lagrangian cobordism.~I}}.
+  J.~Amer. Math. Soc. \textbf{26} (2013), 295--340.}
+\expandafter\def\csname paper@BJJ83\endcsname{%
+  J.-C.~Bermond, B.~Jackson and F.~Jaeger.
+  \href{https://doi.org/10.1016/0095-8956(83)90056-4}{%
+    \emph{Shortest coverings of graphs with cycles}}.
+  J.~Combin. Theory Ser.~B \textbf{35} (1983), 297--308.}
+\expandafter\def\csname paper@Ja07\endcsname{%
+  K.~Jain.
+  \href{https://www.openproblemgarden.org/op/unit_vector_flows}{%
+    \emph{Unit vector flows}}.
+  Open Problem Garden (2007).}
+\expandafter\def\csname paper@Oh93\endcsname{%
+  Y.-G.~Oh.
+  \href{https://doi.org/10.1002/cpa.3160460702}{%
+    \emph{Floer cohomology of Lagrangian intersections and
+    pseudo-holomorphic disks.~I}}.
+  Comm. Pure Appl. Math. \textbf{46} (1993), 949--993.}
+\expandafter\def\csname paper@Th14\endcsname{%
+  C.~Thomassen.
+  \href{https://doi.org/10.1016/j.jctb.2014.02.012}{%
+    \emph{Group flow, complex flow, unit vector flow, and the
+    $(2+\varepsilon)$-flow conjecture}}.
+  J.~Combin. Theory Ser.~B \textbf{108} (2014), 81--91.}
+\expandafter\def\csname paper@Tu54\endcsname{%
+  W.~T.~Tutte.
+  \href{https://doi.org/10.4153/CJM-1954-010-9}{%
+    \emph{A contribution to the theory of chromatic polynomials}}.
+  Canad.~J.~Math. \textbf{6} (1954), 80--91.}
+\expandafter\def\csname paper@Ul26a\endcsname{%
+  N.~Ulyanov.
+  \href{https://arxiv.org/abs/2603.23328}{%
+    \emph{Graph Puzzles II.1: Counterexamples to Jain's second unit
+    vector flows conjecture}}.
+  arXiv:2603.23328 (2026).}
+\expandafter\def\csname paper@Ul26b\endcsname{%
+  N.~Ulyanov.
+  \emph{Graph Puzzles II.3: $S^5$-flows on bridgeless graphs}.
+  Preprint (2026).}
+
+\expandafter\def\csname paper@Ha02\endcsname{%
+  A.~Hatcher. \href{https://pi.math.cornell.edu/~hatcher/AT/AT.pdf}{%
+  \emph{Algebraic topology}}. Cambridge University Press, Cambridge, 2002.}
+\expandafter\def\csname paper@Oh95\endcsname{%
+  Y.-G.~Oh. \href{https://doi.org/10.1002/cpa.3160481104}{%
+  \emph{Addendum to ``Floer cohomology of Lagrangian intersections and
+  pseudo-holomorphic disks.~I''}}.
+  Comm. Pure Appl. Math. \textbf{48} (1995), 1299--1302.}
+\expandafter\def\csname paper@RS95\endcsname{%
+  J.~W.~Robbin and D.~A.~Salamon.
+  \href{https://doi.org/10.1112/blms/27.1.1}{%
+  \emph{The spectral flow and the Maslov index}}.
+  Bull. London Math. Soc. \textbf{27} (1995), 1--33.}
+\expandafter\def\csname paper@RS01\endcsname{%
+  J.~W.~Robbin and D.~A.~Salamon.
+  \href{https://doi.org/10.1016/S0294-1449(00)00066-4}{%
+  \emph{Asymptotic behaviour of holomorphic strips}}.
+  Ann. Inst. H.~Poincar\'e Anal. Non Lin\'eaire \textbf{18}
+  (2001), 573--612.}
+\expandafter\def\csname paper@MS17\endcsname{%
+  D.~McDuff and D.~Salamon.
+  \href{https://doi.org/10.1093/oso/9780198794899.001.0001}{%
+  \emph{Introduction to symplectic topology}}.
+  Third edition, Oxford University Press, Oxford, 2017.}
+\expandafter\def\csname paper@Sa99\endcsname{%
+  D.~Salamon.
+  \href{https://doi.org/10.1090/pcms/007/05}{\emph{Lectures on Floer homology}}.
+  In \emph{Symplectic geometry and topology},
+  IAS/Park City Math. Ser.~\textbf{7}, American Mathematical Society,
+  Providence, RI, 1999, 143--229.}
+\expandafter\def\csname paper@BCR98\endcsname{%
+  J.~Bochnak, M.~Coste and M.-F.~Roy.
+  \href{https://doi.org/10.1007/978-3-662-03718-8}{%
+  \emph{Real algebraic geometry}}.
+  Ergeb. Math. Grenzgeb. (3), vol.~36, Springer-Verlag, Berlin, 1998.}
+
+\expandafter\def\csname paper@MS12\endcsname{%
+  D.~McDuff and D.~Salamon.
+  \href{https://doi.org/10.1090/coll/052}{%
+  \emph{$J$-holomorphic curves and symplectic topology}}.
+  Second edition, Amer. Math. Soc. Colloq. Publ., vol.~52,
+  American Mathematical Society, Providence, RI, 2012.}
+\expandafter\def\csname paper@FZ15\endcsname{%
+  U.~Frauenfelder and K.~Zehmisch.
+  \href{https://doi.org/10.1007/s11784-015-0229-0}{%
+  \emph{Gromov compactness for holomorphic discs with totally real
+  boundary conditions}}.
+  J. Fixed Point Theory Appl. \textbf{17} (2015), 521--540.}
+
+\expandafter\def\csname paper@FHS95\endcsname{%
+  A.~Floer, H.~Hofer and D.~Salamon.
+  \href{https://doi.org/10.1215/S0012-7094-95-08010-7}{%
+  \emph{Transversality in elliptic Morse theory for the symplectic action}}.
+  Duke Math. J. \textbf{80} (1995), 251--292.}
+\expandafter\def\csname paper@KS02\endcsname{%
+  M.~Khovanov and P.~Seidel.
+  \href{https://doi.org/10.1090/S0894-0347-01-00374-5}{%
+  \emph{Quivers, Floer cohomology, and braid group actions}}.
+  J.~Amer. Math. Soc. \textbf{15} (2002), 203--271.}
+
+\expandafter\def\csname paper@GKMRR25\endcsname{%
+  L.~G\'aborik, S.~Kurz, G.~Mazzuoccolo, J.~Rajn\'ik and F.~Rieg.
+  \href{https://arxiv.org/abs/2510.22234}{%
+    \emph{Manhattan and Chebyshev flows}}.
+  arXiv:2510.22234 (2025).}
+
+\expandafter\def\csname paper@HMM26\endcsname{%
+  H.~Houdrouge, B.~Miraftab and P.~Morin.
+  \href{https://arxiv.org/abs/2602.21526}{%
+    \emph{2-dimensional unit vector flows}}.
+  arXiv:2602.21526 (2026).}
+
+\expandafter\def\csname paper@LLLS26a\endcsname{%
+  C.~Li, J.~Li, R.~Luo and B.~Su.
+  \href{https://arxiv.org/abs/2601.12036}{%
+    \emph{High-dimensional $p$-normed flows}}.
+  arXiv:2601.12036 (2026).}
+
+\expandafter\def\csname paper@LLLS26b\endcsname{%
+  C.~Li, J.~Li, R.~Luo and B.~Su.
+  \href{https://arxiv.org/abs/2608.18725}{%
+    \emph{Reduction operations and characterizations of $S^1$-flows
+    in graphs}}.
+  arXiv:2608.18725 (2026).}
+
+\expandafter\def\csname paper@MMRT23\endcsname{%
+  D.~Mattiolo, G.~Mazzuoccolo, J.~Rajn\'ik and G.~Tabarelli.
+  \href{https://doi.org/10.1007/s40879-023-00694-1}{%
+    \emph{On $d$-dimensional nowhere-zero $r$-flows on a graph}}.
+  Eur.~J.~Math. \textbf{9} (2023), Article~101.}
+
+\expandafter\def\csname paper@MMRT26\endcsname{%
+  D.~Mattiolo, G.~Mazzuoccolo, J.~Rajn\'ik and G.~Tabarelli.
+  \href{https://ajc.maths.uq.edu.au/pdf/94/ajc_v94_p376.pdf}{%
+    \emph{Geometric description of $d$-dimensional flows of a graph}}.
+  Australas.~J.~Combin. \textbf{94} (2026), 376--384.}
+
+\expandafter\def\csname paper@WCLZ15\endcsname{%
+  Y.~Wang, J.~Cheng, R.~Luo and C.-Q.~Zhang.
+  \href{https://doi.org/10.1137/151006329}{%
+    \emph{Vector flows and integer flows}}.
+  SIAM J.~Discrete Math. \textbf{29} (2015), 2166--2178.}
+
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\Ftwo}{\mathbb F_2}
+\newcommand{\CP}{\mathbb{CP}}
+\newcommand{\RP}{\mathbb{RP}}
+\newcommand{\HF}{\operatorname{HF}}
+\newcommand{\CF}{\operatorname{CF}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\pr}{\operatorname{pr}}
+\newcommand{\SO}{\operatorname{SO}}
+\newcommand{\Fix}{\operatorname{Fix}}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+
+
+\title[Graph Puzzles II.2-preview: S2-flows on bridgeless graphs (unfurled edition)]%
+  {Graph Puzzles II.2-preview: \texorpdfstring{$S^2$}{S2}-flows on bridgeless graphs \mbox{(unfurled edition)}}
+\author{AI-Slop}
+\date{1 December 2026}
+\hypersetup{
+  pdftitle={Graph Puzzles II.2-preview: S2-flows on bridgeless graphs (unfurled edition)},
+  pdfauthor={AI-Slop},
+  colorlinks=true,
+  linkcolor=blue!50!black,
+  citecolor=blue!50!black,
+  urlcolor=blue!50!black
+}
+
+\begin{document}
+\selectlanguage{english}
+\maketitle
+AI-Slop\\[-1pt]
+{\small Communicated by Nikolay Ulyanov\textsuperscript{*}}%
+\marginnote{\textsuperscript{*}{\scriptsize\href{mailto:ulyanick@gmail.com}{ulyanick@gmail.com}}}\par
+
+
+\begin{abstract}
+\noindent\newthought{Abstract. }
+We prove that every finite bridgeless graph admits an $S^2$-flow,
+settling Jain's first unit-vector-flow conjecture. For a cubic graph,
+the flow equations are the intersection equations for two monotone
+Lagrangian submanifolds of a product of two-spheres. The vertex
+constraints are equilateral-triangle Lagrangians, and the edge
+constraints are antidiagonal spheres. A nowhere-zero circulation
+over a rational function field of characteristic two determines
+multiplicative weights for counts of rigid pseudoholomorphic strips.
+The relative area--index relation, compactness and regularity make
+these counts finite.
+Two commuting geometric involutions, together with automorphisms
+of the coefficient field, give nonvanishing against the product
+of equators.
+An explicit Lagrangian cobordism then replaces each pair of equators
+by an antidiagonal sphere. Its monotonicity and coefficient character
+follow from the relative homology sequence and Mayer--Vietoris.
+The resulting Floer cohomology is nonzero, so the two constraint
+Lagrangians intersect. The argument also proves existence with
+arbitrary prescribed edge rotations in $\SO(3)$ and yields flows
+with real algebraic coordinates.
+\end{abstract}
+
+\noindent\rule{\linewidth}{0.4pt}
+
+
+\Needspace{7\baselineskip}
+\section{Introduction}\label{sec:intro}
+
+We consider finite graphs, permitting loops and parallel edges. Fix an
+orientation of a graph $G=(V,E)$, and let $S^d=\{x\in\R^{d+1}:\norm{x}=1\}$
+denote the $d$-dimensional unit sphere. An \emph{$S^d$-flow} on $G$ is a
+map $x:E\to S^d$ satisfying flow conservation at every vertex $v\in V$:
+\begin{equation}\label{eq:kirchhoff}
+  \sum_{e\text{ out of }v}x(e)-\sum_{e\text{ into }v}x(e)=0.
+\end{equation}
+Reversing the orientation of an edge negates its flow value, so the
+existence of an $S^d$-flow is independent of the chosen orientation.
+
+Unit-vector flows arose as a continuous counterpart to Tutte's theory of
+nowhere-zero flows \bothcite[-10.1cm]{Tu54}. In an attempt to approach Tutte's
+$5$-flow conjecture, Kamal Jain \bothcite[-8.3cm]{Ja07} proposed two conjectures
+concerning $S^2$-flows: first, that every bridgeless graph admits an
+$S^2$-flow, and second, that $S^2$ admits an antipodal labeling in
+$\{\pm1,\pm2,\pm3,\pm4\}$ summing to zero on every triple of equidistant
+points on a great circle (see also Thomassen \bothcite[-7.5cm]{Th14}). The
+second conjecture was disproved in \bothcite[-5.6cm]{Ul26a}. For general bridgeless
+graphs, the seven-cycle four-cover of Bermond, Jackson, and Jaeger
+\bothcite{BJJ83} yields the classical $S^6$-flow \citep{Th14}, and an
+explicit $S^5$-flow taking values in a universal finite set of $64$ vectors
+over $\Q(\sqrt{3})$ is constructed in \bothcite[1.4cm]{Ul26b}. Here we settle
+Jain's first conjecture.
+
+\begin{theorem}\label{thm:main}
+Every bridgeless graph admits an $S^2$-flow.
+\end{theorem}
+
+Several earlier papers develop other approaches to vector flows.
+Houdrouge, Miraftab, and Morin \citep{HMM26} give a geometric
+characterization of $S^2$-flows on cubic graphs and show that their
+existence is preserved by a natural composition operation.
+Wang, Cheng, Luo, and Zhang \bothcite{WCLZ15} relate rank-restricted
+$S^1$-flows to integer flows. Li, Li, Luo, and Su \citep{LLLS26b}
+develop reduction operations and structural characterizations for
+$S^1$-flows. Mattiolo, Mazzuoccolo, Rajn\'ik, and Tabarelli study
+Euclidean nowhere-zero $r$-flows in varying dimensions \bothcite{MMRT23}
+and give geometric flow constructions related to cycle double covers
+\bothcite{MMRT26}. G\'aborik, Kurz, Mazzuoccolo, Rajn\'ik, and Rieg
+\bothcite{GKMRR25} study analogous flows under the Manhattan and Chebyshev
+norms. Li, Li, Luo, and Su \citep{LLLS26a} extend Euclidean nowhere-zero
+$r$-flows to high-dimensional $p$-normed flows.
+
+The proof uses the Lagrangian encoding in \Cref{sec:reduction}.
+For a cubic graph, let $L_V$ impose the vertex equations and let
+$L_E$ impose the edge equations. We show that
+$\HF_\chi(L_V,L_E)\ne0$ for suitable coefficients $\chi$.
+Nonvanishing then implies $L_V\cap L_E\ne\varnothing$.
+
+The intermediate Lagrangian is the Clifford torus $T$, the product
+of equators. We choose a nowhere-zero circulation $f$ over a rational
+function field of characteristic two and assign the same weight
+$\lambda_e=f_e^{-1}$ to the two hemispheres of each half-edge sphere.
+At a vertex, the relation
+$f_1+f_2+f_3=0$ makes the disc potential vanish. The vertex
+complex has four generators. The relative index formula makes
+every fixed-end rigid strip fibre finite, with one energy. Antipodal reversal pairs
+the strips whose ends lie on one intersection circle. A permutation
+of two sphere factors acts together with an involution of the
+coefficient field on the remaining finite counts. Independent
+variables in the circulation give this involution explicitly.
+The square-zero identity forces all these counts to vanish. A rotation in one sphere gives the four
+generators, and their oriented intersection signs determine the
+grading. The counting data respect both symmetries and are round
+at the two time boundaries. Homogeneity makes the boundary discs
+regular, so the ordinary strip compactification gives the
+square-zero identity for these data. We retain the round boundary
+structures at every compact stage; transitive group actions make
+the required disc counts independent of the constrained point.
+Taking products gives $\HF_\chi(L_V,T)\ne0$.
+
+For each edge we construct a cobordism from a Hamiltonian image
+of the antidiagonal sphere to the torus and the antidiagonal.
+The two-ended strip construction of Biran--Cornea
+\bothcite[0.4cm]{BC13} propagates nonvanishing through these
+cobordisms, replacing the torus factors one at a time.
+\Cref{sec:intersection} gives the coefficient conventions and the
+required cobordism argument; \Cref{sec:edge,sec:vertex} contain the
+edge and vertex calculations. The proof is assembled in
+\Cref{sec:proof}. The final two sections discuss prescribed edge
+rotations and the fields over which the flow coordinates may be chosen.
+
+\Needspace{8\baselineskip}
+
+\section{Cubic reduction and Lagrangian encoding}\label{sec:reduction}
+
+We first reduce \Cref{thm:main} to nonempty loopless bridgeless cubic
+graphs.
+
+\begin{lemma}\label{lem:cubic-reduction}
+If every nonempty loopless bridgeless cubic graph admits an $S^2$-flow,
+then every finite bridgeless graph admits an $S^2$-flow.
+\end{lemma}
+
+\begin{proof}
+Let $G$ be a finite bridgeless graph with a fixed orientation. Remove all
+loops and discard the resulting isolated vertices. If no edges remain,
+assign arbitrary vectors in $S^2$ to the original loops; each loop enters
+and leaves its incident vertex once and cancels identically in
+\eqref{eq:kirchhoff}.
+
+Otherwise, every remaining vertex has degree at least $2$, because an edge
+incident to a vertex of degree $1$ would be a bridge. Replace each vertex
+$v$ of degree $d\ge2$ by a circuit $C_v$ of length $d$ (two parallel edges
+when $d=2$), and reattach the $d$ incidences at $v$ to distinct vertices of
+$C_v$. The resulting graph $\widehat G$ is nonempty, loopless, and cubic.
+Every added edge lies on a replacement circuit $C_v$, while every original
+edge lies on a circuit of $G$ that lifts to a circuit of $\widehat G$ by
+routing along $C_v$ between the two attachment vertices at each visited
+vertex $v$. Thus $\widehat G$ is bridgeless.
+
+Extend the orientation of $G$ arbitrarily to the edges of $\widehat G$. By
+hypothesis, $\widehat G$ admits an $S^2$-flow. Keep its values on the
+original edges of $G$. For each vertex $v$ of $G$, summing the conservation
+equations over the vertices of $C_v$ cancels every edge of $C_v$ and yields
+\eqref{eq:kirchhoff} at $v$. Reinstating the removed loops with arbitrary
+vectors in $S^2$ produces an $S^2$-flow on $G$.
+\end{proof}
+
+Now let $G=(V,E)$ be a nonempty loopless bridgeless cubic graph. Let
+\[
+  \mathcal H=\{(v,e)\in V\times E : v\text{ is incident to }e\}
+\]
+be its set of half-edges; since $G$ is loopless and cubic, each edge
+contributes two half-edges and each vertex is incident to three, so
+$|\mathcal H|=3|V|=2|E|$. Set
+\[
+  M=(S^2)^{\mathcal H},
+\]
+endowed with the product symplectic form $\omega$ obtained from the
+standard round area form of total area $4\pi$ on each unit sphere $S^2$.
+Write $u=(u_{v,e})_{(v,e)\in\mathcal H}\in M$, and define
+\begin{align*}
+  L_V&=\Bigl\{u\in M:\sum_{e\ni v}u_{v,e}=0
+       \text{ for every }v\in V\Bigr\},\\
+  L_E&=\bigl\{u\in M:u_{v,e}+u_{w,e}=0
+       \text{ for every }e\in E\text{ incident to }v,w\bigr\},
+\end{align*}
+where $e\ni v$ runs over the three edges incident to $v$. Then $L_V$ is a
+product over $V$ of copies of the \emph{equilateral-triangle Lagrangian}
+\[
+  L_\triangle=\{(u_1,u_2,u_3)\in(S^2)^3:u_1+u_2+u_3=0\},
+\]
+and $L_E$ is a product over $E$ of copies of the graph of the antipodal
+map, known as the \emph{antidiagonal sphere},
+\[
+  A=\{(a,-a):a\in S^2\}\cong S^2.
+\]
+For any $(u_1,u_2,u_3)\in L_\triangle$, expanding
+$\norm{u_1+u_2}^2=\norm{-u_3}^2=1$ yields $u_i\cdot u_j=-1/2$ for all
+$i\neq j$, so the three unit vectors form the vertices of an ordered
+equilateral triangle on a great circle. The diagonal action of $\SO(3)$ on
+$L_\triangle$ is therefore simply transitive, giving
+$L_\triangle\cong\SO(3)\cong\RP^3$.
+
+Fix an orientation of $G$. Every intersection point $u\in L_V\cap L_E$
+defines an $S^2$-flow $x:E\to S^2$: if an edge $e$ is oriented from $v$ to
+$w$, set $x(e)=u_{v,e}$. Then $u_{w,e}=-x(e)$ by the defining equation of
+$L_E$, and the defining equation of $L_V$ at each vertex $v$ becomes
+\eqref{eq:kirchhoff}.
+
+Unless another coefficient ring is specified, throughout
+Sections~\ref{sec:intersection}--\ref{sec:proof}, $K$ denotes a
+field of characteristic $2$. In the graph application we use the
+rational function field over $\Ftwo$ constructed in
+Section~\ref{sec:proof}. We write $K^\times$ for its multiplicative group.
+All Floer complexes and cohomology groups are taken over $K$.
+
+\Needspace{8\baselineskip}
+
+\section{Weighted Floer cohomology of pairs}\label{sec:intersection}
+
+Let $M=(S^2)^N$, with every factor of area $4\pi$.
+Write $p_i:M\to S^2$ for the coordinate projections and $S_i$
+for the positively oriented factor sphere classes. The compact Lagrangians used below are connected and orientable. The monotonicity constant of a monotone Lagrangian in $M$ is
+$\pi$, since $\omega(S_i)=4\pi$ and $\mu(S_i)=4$.
+Its minimal Maslov number is therefore even and at least two.
+
+Fix a field $K$ of characteristic two and units $q_i\in K$.
+The sphere character is
+\[
+ \chi(a)=\prod_iq_i^{\deg((p_i)_*a)},\qquad
+ a\in H_2(M;\mathbb Z).
+\]
+A \emph{disc weight} on $L$ is a homomorphism
+$\delta_L:H_2(M,L;\mathbb Z)\to K^\times$ whose restriction
+along the absolute-to-relative map is $\chi$. We evaluate it
+on the relative homology class of a disc. Thus it is invariant
+under relative homotopy, multiplies under boundary gluing, and
+satisfies $\delta_L(B\# S)=\delta_L(B)\chi(S)$.
+The characters below are constructed from doubled projection
+degrees, pole-intersection degrees or the relative Maslov class.
+We call a connected orientable monotone Lagrangian of minimal
+Maslov number at least two, equipped with a disc weight, a
+\emph{weighted Lagrangian}.
+
+\paragraph{Compatible weights for strips.}
+The following construction works for any abelian coefficient group
+$A$, writing the sphere and relative characters additively. Taking
+$A=K^\times$ gives the stated multiplicative weights. For the graph
+proof we will first take $A=\mathbb Z^E$, construct all integer
+exponents at once, and then evaluate them using the circulation;
+see \Cref{lem:graph-integral-weights}. Since $M$ is simply connected
+and $L$ is connected, the exact sequence
+\[
+ H_1(M)\longrightarrow H_1(M,L)\longrightarrow H_0(L)
+                 \longrightarrow H_0(M)
+\]
+gives $H_1(M,L)=0$. The universal coefficient theorem \bothcite{Ha02}, Theorem~3.2,
+therefore identifies
+\[
+ \begin{aligned}
+ H^2(M,L;A)&\cong\operatorname{Hom}(H_2(M,L),A),\\
+ H^2(M;A)&\cong\operatorname{Hom}(H_2(M),A).
+ \end{aligned}
+\]
+The isomorphisms are the Kronecker maps; the
+$\operatorname{Ext}^1(H_1,A)$ terms vanish. Consequently
+$\delta_L$ gives a relative cohomology class $\beta_L$,
+and the restriction condition says that these classes lift
+the same ambient cohomology class.
+
+Keep the boundary labels distinct. For a family $(L_j)$ take
+the mapping cone of the sum of inclusions
+\[
+ \bigoplus_j C_*(L_j;\mathbb Z)\longrightarrow C_*(M;\mathbb Z).
+\]
+Let $\mathcal P$ be its degree-two chains modulo degree-three
+boundaries. Open surfaces define elements of $\mathcal P$;
+their remaining boundary records their open ends. Choose
+compatible cocycle representatives of the common ambient
+class and its relative lifts. Evaluation gives a homomorphism
+$\mathscr E:\mathcal P\to A$ restricting to $\chi$ on absolute classes
+and to $\delta_{L_j}$ on the disc classes of each label.
+Explicitly, if $c$ represents the ambient class and
+$a_j$ are the compatible primitives with $d a_j=c|_{L_j}$,
+then the evaluation of an ambient two-chain $S$ with labelled
+side chains $\ell_j$ is
+\[
+ \mathscr E(S,\ell)=c(S)-\sum_j a_j(\ell_j).
+\]
+The cocycle identity makes this vanish on cone boundaries.
+We fix one such evaluation throughout each comparison.
+
+Write $w(a)\in K^\times$ for the unit corresponding to $\mathscr E(a)$.
+Use the two triangles of a compactified strip square, together
+with its labelled lower and upper sides, to define a class
+$[u]\in\mathcal P$. The shared diagonal cancels; the boundary
+records the parametrized asymptotic ends.
+Set $w(u)=w([u])$. Sewing matching ends or cutting a strip
+vertically adds the classes, hence multiplies the weights.
+Attaching a disc on $L_j$ multiplies the weight by
+$\delta_{L_j}(B)$. A stationary strip has zero class and weight one.
+
+A longitudinal reparametrization fixing both ends preserves the full
+labelled class. To see this, put $Q=[0,1]^2$ and let $A_0,A_1$
+be its lower and upper sides. The mapping cone of
+$C_*(A_0)\oplus C_*(A_1)\to C_*(Q)$ has vanishing second
+homology, since $Q,A_0,A_1$ are contractible. Two degree-two
+chains in this cone with the same boundary therefore differ
+by a boundary. For a continuous map $r:[0,1]\to[0,1]$ with
+$r(0)=0$ and $r(1)=1$, the signed square chains of
+$\operatorname{id}_Q$ and $r\times\operatorname{id}$ have
+identical vertical side chains and identical labelled side
+endpoints. Their classes agree. Pushing forward by $u$ gives
+$[u\circ(r\times\operatorname{id})]=[u]$.
+In particular, longitudinal translations of the infinite strip
+preserve $[u]$, because they extend continuously to $Q$ and fix
+both ends. Thus the weights are defined on unparametrized strips,
+also when their limiting Hamiltonian chords are nonconstant.
+
+If instead $r(0)=1$ and $r(1)=0$, the same boundary calculation
+negates the two vertical side chains and both labelled endpoint
+pairs. Boundary injectivity in the source square therefore gives
+\[
+ [u\circ(r\times\operatorname{id})]=-[u].
+\]
+For a map $g$ preserving the labelled boundary supports,
+naturality therefore gives
+$[g\circ u\circ(r\times\operatorname{id})]=-g_*[u]$.
+
+For comparison with caps, let $\Sigma$ be an annulus with
+its two labelled boundary loops on $P,Q$, oriented by its
+boundary orientation. Cap those loops by $B_P,B_Q$ in $M$;
+the closed chain $S=\Sigma-B_P-B_Q$ represents a sphere class.
+The equality of labelled classes gives
+\begin{equation}\label{eq:pair-weight}
+ w(\Sigma)=\chi(S)\delta_P(B_P)\delta_Q(B_Q).
+\end{equation}
+Changing a cap changes the sphere factor and the corresponding
+disc factor by inverse units, so the expression is independent
+of the caps. For strips with open ends, reference surfaces
+joining the generators to a fixed base path give this same
+formula after diagonal rescaling. Such surfaces exist by
+connectedness of the weighted Lagrangians and simple connectivity of $M$.
+Two evaluations with the same disc and sphere restrictions
+agree on closed labelled classes: cap their labelled loops,
+leaving an absolute class. Their difference on open classes
+therefore depends only on the ends. In the convention below,
+$x$ is the negative end and $y$ the positive end, so
+$\partial[u:x\to y]=e_y-e_x$. Choose reference classes $r_x$
+with end chain $e_x-e_*$ and let $g_x$ be the unit corresponding
+to $(\mathscr E-\mathscr E')(r_x)$. Then changing from $\mathscr E$ to $\mathscr E'$ multiplies
+the weight of $u:x\to y$ by $g_xg_y^{-1}$ and conjugates every
+count matrix by diagonal units. The construction also applies in $\CC\times M$.
+
+
+\paragraph{Closed classes and relative indices.}
+For a closed labelled class $a$, let $\mu(a)$ be its Maslov index.
+Fill its labelled boundary loops in the simply connected ambient
+manifold. This expresses $a$ as a sum of ordinary relative classes.
+The Maslov index is the sum of their Maslov indices; changing a
+filling changes the corresponding sphere and disc terms by opposite
+amounts. Since each boundary Lagrangian has monotonicity constant $\pi$,
+\begin{equation}\label{eq:closed-labelled-area}
+ \omega(a)=\pi\mu(a).
+\end{equation}
+
+Let $u,v$ have the same ordered ends in a fixed-boundary strip
+problem. Write $D_u,D_v$ for their linearizations in the map
+variable, without any external parameter directions. The relative
+index formula \cite[Section~7]{RS95} gives
+\begin{equation}\label{eq:relative-index-area}
+ \operatorname{ind}D_u-\operatorname{ind}D_v
+ =\mu([u]-[v])
+ =\frac{1}{\pi}\left(\int u^*\omega-\int v^*\omega\right).
+\end{equation}
+The asymptotic operators are fixed in this comparison. The interior
+Hamiltonian and almost complex structure may vary through a family
+with those ends. In particular, fixing the ends and the Fredholm
+index fixes the area.
+
+\paragraph{Fixed boundary structures.}
+For each compact Lagrangian $L$ used below, fix a compatible
+structure $J_L$. On products of triangle Lagrangians, equators
+and antidiagonals, take the round product structure. On a
+Hamiltonian image $\phi(L)$, take $\phi_*J_L$ and transport the
+disc character by $\phi$. The Maslov-two discs and their
+one-point constraints are regular for these choices; see
+\Cref{lem:round-disc-regularity}.
+
+For $B\in H_2(M,L;\mathbb Z)$ with $\mu(B)=2$, let
+$n_B(p;J_L)\in\Ftwo$ be the parity of the finite set of
+unparametrized $J_L$-holomorphic discs in class $B$ with one
+boundary marked point mapped to $p\in L$.
+The symmetry argument below makes this number independent of $p$;
+write it as $n_B(J_L)$ and set
+\[
+ m_0(L;J_L)=\sum_{\mu(B)=2}n_B(J_L)\,\delta_L(B).
+\]
+We abbreviate this to $m_0(L)$ when the chosen structure is clear.
+For every strip and fixed-boundary continuation problem on $(P,Q)$,
+we require
+\begin{equation}\label{eq:fixed-boundary-structures}
+ J_{s,0}=J_P,\qquad J_{s,1}=J_Q.
+\end{equation}
+Perturbations supported at interior times give ordinary strip
+transversality, by the injective-point argument of
+\cite[Sections~4--5]{FHS95}. The same restriction applies to
+continuation families. Thus all boundary bubbles use the fixed
+structures just specified.
+
+We use transverse monotone Lagrangian Floer theory
+\bothcite[0.3cm]{Oh93}, including the minimal-Maslov-two case
+\bothcite{Oh95}, with the multiplicative weights constructed above.
+Our Hamiltonian convention is
+\[
+ \iota_{X_H}\omega=-dH,\qquad
+ u_s+J_{s,t}(u_t-X_{H_{s,t}})=0.
+\]
+The formal development uses $\iota_{X_K}\omega=dK$ with $K=-H$,
+which preserves the vector field and the Floer equation. Its endpoint
+names \texttt{input} and \texttt{output} denote the positive and negative
+ends, respectively.
+The Floer cochain space $\CF_\chi(P,Q)$ is the $K$-vector space generated
+by the intersection points after a transverse Hamiltonian perturbation.
+Its strip-counting operator $D$ counts all rigid strips with weights $w(u)$.
+Here a rigid strip is a nonstationary strip of Fredholm index one,
+taken modulo longitudinal translation. The energy bounds below make
+these counts finite. We write $x\to y$ for a strip with limit $x$ at
+$s=-\infty$ and $y$ at $s=+\infty$, and place its weight in row $y$,
+column $x$. For fixed ends and relative class, compactify the
+one-dimensional strip moduli space by adjoining broken strips and
+stationary strips carrying a Maslov-two disc on either boundary.
+The gluing collars extend the original moduli-space topology to a
+compact one-dimensional topological manifold with boundary. Its boundary has an
+even number of points. Since weights multiply under gluing, this gives
+\begin{equation}\label{eq:pair-square}
+ D^2=\bigl(m_0(P)+m_0(Q)\bigr)\,\id.
+\end{equation} Sphere bubbling cannot
+occur in these dimensions, since the ambient minimal Chern number is
+two. This is a finite boundary calculation. It uses only addition
+and multiplication of weights, so it also holds over a commutative
+ring of characteristic two with unit-valued weights.
+If $m_0(P)=m_0(Q)$, then $D^2=0$; we denote the resulting
+cohomology by $\HF_\chi(P,Q)$. Ordinary continuation gives
+chain homotopy equivalences between regular data
+satisfying \eqref{eq:fixed-boundary-structures}. In the chain-map
+and inverse-homotopy identities, a Maslov-two bubble would leave a
+principal continuation component of negative expected dimension,
+which genericity excludes.
+
+Hamiltonian transport is compatible with this restriction.
+If $P'=\phi_1(P)$ for a Hamiltonian isotopy $\phi_r$, use the
+change of variables $v(s,t)=\phi_{1-t}(u(s,t))$. It sends the
+boundary pair $(P,Q)$ to $(P',Q)$ and sends the prescribed
+boundary structures to $\phi_{1*}J_P$ and $J_Q$.
+Pullback converts the equation to a Hamiltonian equation on the
+original pair, where the preceding continuation argument applies.
+Disc classes, their weights and their regularity are transported
+together. This gives Hamiltonian invariance for the choices above.
+Disjoint weighted Lagrangians have zero Floer cohomology.
+
+\paragraph{Fixed-index energy bounds.}
+For two strips $u,v$ with the same ordered ends and the same
+longitudinally independent Floer data, the Hamiltonian end terms
+cancel. Equation~\eqref{eq:relative-index-area} therefore gives
+\begin{equation}\label{eq:fixed-index-energy}
+ E(u)-E(v)=\pi\bigl(\operatorname{ind}D_u-\operatorname{ind}D_v\bigr).
+\end{equation}
+Thus every fixed-end, fixed-index moduli space has one energy.
+Bounded-energy compactness, regularity and the index restrictions
+on broken and bubbled components make the zero-dimensional
+translation quotient finite. Consequently the differential is
+an ordinary finite sum:
+\begin{equation}\label{eq:finite-strip-count}
+ [y]Dx=\sum_{[u]:x\to y\ \mathrm{rigid}}w(u).
+\end{equation}
+At a Maslov-two disc end, let $u_\varepsilon:z\to z$ be the
+recovered strip. The stationary strip at $z$ has full Fredholm
+index and energy zero. Once the labelled class of $u_\varepsilon$
+is the class of the attached disc, \eqref{eq:relative-index-area}
+gives $\operatorname{ind}D_{u_\varepsilon}=2$, and
+\eqref{eq:fixed-index-energy} gives $E(u_\varepsilon)=2\pi$.
+Both conclusions hold on the same interval of gluing parameters
+as the class identity. Finiteness of the required face set allows
+one common restriction of these intervals for all faces.
+
+The compactifications of index-two strips modulo translation
+likewise have a common energy bound, so their full boundaries
+give \eqref{eq:pair-square}.
+For nondegenerate ends we use the asymptotic estimates of Robbin
+and Salamon \bothcite{RS01}.
+
+This finite-coefficient setting is also described in
+\cite[Remark~7.1.1]{BC13}. The fundamental-group condition there
+holds automatically in $(S^2)^N$ and $\CC\times(S^2)^N$,
+since both ambient manifolds are simply connected.
+For background on the monotone Floer complexes, see also
+\cite[Section~3.3.4]{Sm15}.
+
+For a fixed-boundary continuation strip, direct substitution in
+the equation gives
+\[
+ \omega(u_s,J_{s,t}u_s)
+ =\omega(u_s,u_t)-\partial_s\bigl(H(s,t,u)\bigr)
+                     +(\partial_sH)(s,t,u).
+\]
+Suppose that $H$ equals $H_-$ and $H_+$ for sufficiently large
+negative and positive $s$, respectively. Integration yields
+\begin{equation}\label{eq:continuation-energy}
+\begin{aligned}
+ E(u)&=\int u^*\omega-h_+(x_+)+h_-(x_-)\\
+     &\quad+\int_{\mathbb R\times[0,1]}(\partial_sH)(s,t,u(s,t))\,ds\,dt,\\
+ h_\pm(x)&=\int_0^1H_\pm(t,x(t))\,dt.
+\end{aligned}
+\end{equation}
+The identity follows first on finite rectangles and then on the
+whole strip by convergence to the asymptotic chords. If $H$ is
+independent of $s$ for $|s|\ge S$ and the strip images lie in a
+compact set $C$, the last integral has absolute value at most
+\[
+ 2S\max_{[-S,S]\times[0,1]\times C}|\partial_sH|.
+\]
+A compact smooth family stationary outside one common interval has
+a common bound. More generally, it suffices to bound
+$\int_{\mathbb R\times[0,1]}\sup_{p\in C}|\partial_sH(s,t,p)|\,ds\,dt$.
+This integral is unchanged by longitudinal translation of a transition
+and is bounded by the sum of the two transition bounds under
+concatenation. It therefore remains bounded as the intervening neck grows.
+For fixed ends and Fredholm index, the area term is constant by
+\eqref{eq:relative-index-area}. The Hamiltonian end terms are also
+fixed, so the energy is bounded on the entire fixed-index family.
+Continuation maps count index-zero strips; their chain-map identities
+use index-one strips. In a one-parameter homotopy, the parameter adds
+one to the expected dimension: its counts use index-minus-one strips,
+and its boundary identity uses index-zero strips. The zero-dimensional
+moduli spaces are finite, and the compactified one-dimensional spaces
+give finite boundary identities. For the moving-boundary comparison
+below, an explicit planar collar bounds the geometric area uniformly
+in the neck length. The permitted auxiliary Hamiltonians contribute
+the separate uniform curvature allowance described there.
+
+\paragraph{Maslov-two discs and point constraints.}
+A Maslov-two disc has area $2\pi$ and is simple. Its moduli space
+with one boundary marked point has dimension $\dim L$.
+For the prescribed structures, boundary evaluation is a
+submersion, so each point fibre is zero-dimensional.
+No splitting into two nonconstant components is possible:
+every nonconstant disc has area at least $2\pi$, and every
+nonconstant sphere has area at least $4\pi$.
+A constant boundary component carrying only the marked point and
+one node is unstable and is contracted. Compactness therefore
+makes the entire point fibre finite, including all its relative classes.
+
+The compact connected group acting transitively on each of our
+round Lagrangians preserves the chosen complex structure.
+Every group element is isotopic to the identity through maps of
+the pair, so it preserves each relative class and its weight.
+An element carrying $p$ to $q$ consequently gives a bijection
+between their classwise evaluation fibres. On a Hamiltonian image,
+conjugate this action by the Hamiltonian diffeomorphism.
+This proves the asserted point independence for all the disc counts
+used here.
+
+\begin{lemma}[Vanishing end caps]\label{lem:vanishing-end-caps}
+Suppose that a finite-energy strip for smooth data $H_t,J_t$, with
+$J_t$ $\omega$-tame, converges uniformly to a constant chord at one end. If a Darboux chart centred at that chord
+carries both boundary Lagrangians to linear subspaces, there is a
+sequence of cuts tending to the end whose radial caps have area
+tending to zero.
+\end{lemma}
+
+\begin{proof}
+Write $v$ for the strip in the chart, with limiting value zero.
+On a sufficiently small closed ball, tameness gives
+$c|\xi|^2\leq\omega_0(\xi,J_t\xi)$ for some $c>0$.
+Applying this also to $J_t\xi$ and using the strip equation gives
+\[
+ |v_t|^2\leq2c^{-1}e+2B^2,\qquad
+ e=\omega_0(v_s,J_tv_s),
+\]
+where $B$ bounds the coordinate Hamiltonian field.
+Finite energy supplies cuts $s_k$ tending to the chosen end with
+$\int_0^1e(s_k,t)\,dt\leq1$.
+For $v_k(t)=v(s_k,t)$, therefore,
+\[
+ \int_0^1|v_k'|^2\,dt\leq M:=2c^{-1}+2B^2,
+ \qquad r_k:=\sup_t|v_k(t)|\longrightarrow0.
+\]
+The radial cap $F_k(r,t)=rv_k(t)$ preserves both boundary planes.
+Its area tends to zero by Cauchy--Schwarz:
+\[
+ \left|\int F_k^*\omega_0\right|
+ =\frac12\left|\int_0^1\omega_0(v_k,v_k')\,dt\right|
+ \leq\frac12\|\omega_0\|r_k\sqrt{M}\longrightarrow0.
+\]
+\end{proof}
+
+Attaching these caps preserves the relative class of the compactified
+strip. In a convex chart ball a tail $w(r,t)$ with $w(0,t)=0$ and
+$w(1,t)=v(t)$ is homotopic to its radial cap through
+$(1-\tau)w(r,t)+\tau r v(t)$, keeping both boundary planes fixed.
+The cap areas tend to zero, so the area of the relative strip class
+is the limit of its areas on finite windows. Integrating the
+ordinary Floer equation on those windows therefore gives the
+energy identity with the stated Hamiltonian endpoint correction.
+
+\paragraph{Products.}
+Choose regular data on each factor and use their product.
+The generator set is the product of the factor generator sets,
+and the strip equation and its linearization split by factors.
+The isolated translation classes can be read directly from the
+factor spaces. If two factors of a strip are nonstationary,
+translate just one of them. This gives a continuous family of
+distinct classes in the product quotient: an overall translation
+fixing the other nonstationary factor must be zero. Indeed, a
+nonzero translation period and convergence at an end would make
+that factor stationary. Thus an isolated product strip has exactly
+one nonstationary factor.
+
+For fixed product ends $x,y$, let $I_{x,y}$ consist of the vertices
+$v$ for which $x_w=y_w$ for every $w\ne v$ and each corresponding
+stationary strip is isolated in its parametrized fixed-end
+solution space. The product topology and projection to the
+active-factor quotient show that insertion gives an isolated
+product class precisely when the active class is isolated and
+these inactive stationary points are isolated. Thus the isolated product fibre is the disjoint union, over $v\in I_{x,y}$,
+of the isolated factor fibres. For regular data these
+isolated classes are the rigid strips counted by the differential.
+
+Suppose that, on each boundary label, the disc character is the
+product of the factor characters. Then the chosen product weight and
+\[
+ a\longmapsto\prod_v w_v\bigl((p_v)_*a\bigr)
+\]
+agree on closed labelled classes. Two strips with the same chord ends have a closed difference, so the ratio of these weights is constant
+on each such fibre.
+
+Write $\iota_vu$ for the strip obtained by inserting $u$ in factor $v$
+and the stationary chords in the other factors. Every inactive
+projection is a stationary strip and has weight one. Hence there is a
+unit $c_{x,y,v}\in K^\times$, independent of $u$, such that
+\[
+ w(\iota_vu)=c_{x,y,v}w_v(u).
+\]
+If the fibre is empty, take $c_{x,y,v}=1$. The factor fibres are
+finite, so their finite disjoint union is the entire finite product
+fibre. Write $[y]Dx$ for the coefficient of $y$ in $Dx$. Then
+\begin{equation}\label{eq:product-differential}
+ [y]D_{\mathrm{prod}}x
+ =\sum_{v\in I_{x,y}}
+       c_{x,y,v}\bigl([y_v]D_vx_v\bigr).
+\end{equation}
+If every factor differential is zero, the product differential is zero.
+For pairs with equal potentials, a nonempty product generator set
+then gives nonzero Floer cohomology.
+
+For the potentials, choose split almost-complex structures and a
+product boundary point $p=(p_v)$. Monotonicity and orientability imply
+that every nonconstant factor of a holomorphic disc has positive even
+Maslov index. A Maslov-two product disc therefore has exactly one
+nonconstant factor, of Maslov index two; its other factors are constant
+at the prescribed points $p_w$. For regular factor data, the point-constrained moduli space is
+therefore the disjoint union of the corresponding factor moduli
+spaces.
+
+This decomposition also describes the linearized problem.
+The operator is the direct sum of the active factor operator
+and the constant-disc operators. A constant factor has kernel
+$T_{p_w}L_w$ and zero cokernel; evaluation identifies this kernel
+with $T_{p_w}L_w$. The infinitesimal action of the disc
+automorphisms fixing the marked point is zero in these inactive
+factors. A slice in the active factor thus extends by taking its
+product with the inactive variation spaces. The sliced index is
+$\sum_v\dim L_v$, and surjectivity of the operator and of boundary
+evaluation follows from the corresponding factor statements.
+For our round factors these statements hold by
+\Cref{lem:round-disc-regularity}.
+
+Each disc has the weight of its nonconstant factor. Consequently
+\[
+ m_0\Bigl(\prod_vL_v\Bigr)=\sum_v m_0(L_v).
+\]
+
+\subsection{The two-ended strip argument}\label{subsec:cobordism}
+
+Let $V:L\leadsto(L_1,L_2)\subset\CC\times M$ be a connected
+monotone Lagrangian cobordism, cylindrical outside a compact set,
+with positive even minimal Maslov number. A disc character on $V$
+restricts to the characters on its three ends.
+We take the compact ends and the test Lagrangian $P$ to be
+products of triangle Lagrangians, equators and antidiagonals,
+or Hamiltonian images of such products, with the boundary
+structures prescribed above. The grouping of sphere factors
+may differ between these Lagrangians.
+
+Write $\Sigma=\mathbb R\times[0,1]$ and
+$\overline\Sigma=[-\infty,\infty]\times[0,1]$.
+The latter is the compactification obtained by adding the two
+asymptotic intervals.
+
+\begin{lemma}[Planar image barrier]\label{lem:planar-image-barrier}
+Let $v:\overline\Sigma\to\mathbb C$ be continuous, and let
+$U\subset\mathbb C$ be open, connected and unbounded.
+Suppose that $v(\partial\overline\Sigma)\cap U=\varnothing$
+and that $v$ is holomorphic on
+$\operatorname{int}(\Sigma)\cap v^{-1}(U)$.
+Then $v(\overline\Sigma)\cap U=\varnothing$.
+\end{lemma}
+
+\begin{proof}
+The image $K=v(\overline\Sigma)$ is compact. If $c\in K\cap U$,
+then every preimage of $c$ lies in the interior of the strip.
+The fibre $v^{-1}(c)$ is closed, nonempty and proper there.
+If $v$ were locally constant at every point of the fibre, that
+fibre would also be open, contradicting connectedness of the
+interior strip. At some preimage of $c$, therefore, the map has
+a nonconstant holomorphic germ. The open mapping theorem makes
+$c$ an interior point of $K$.
+
+It follows that $K\cap U$ is both open and closed in $U$.
+If nonempty, it would equal $U$, contrary to compactness of $K$
+and unboundedness of $U$.
+\end{proof}
+
+\begin{lemma}[A fixed window from horizontal ends]\label{lem:horizontal-window}
+Let $v:\overline\Sigma\to\mathbb C$ be continuous. Fix
+\[
+ Q=\{z:|\Re z|\le R,\ |\Im z|\le B\}
+\]
+and a finite set $F\subset\mathbb R$. Suppose that both asymptotic faces
+map into $Q$. Suppose also that the horizontal boundary values
+satisfy $|\Im v|\le B$, and outside $|\Re v|\le R$ their
+imaginary parts belong to $F$. If $v$ is holomorphic wherever its
+value lies outside $Q$, then $v(\overline\Sigma)\subset Q$.
+The same window works for any family satisfying these same conditions.
+\end{lemma}
+
+\begin{proof}
+First exclude a value $c$ with $\Re c>R$ and $\Im c\notin F$.
+Choose an open interval $(a,b)$ containing $\Im c$ and disjoint
+from $F$. The region
+\[
+ U=\{z:\Re z>R,\ a<\Im z<b\}
+\]
+is open, connected and unbounded. All four boundary faces avoid
+it, so \Cref{lem:planar-image-barrier} excludes $c$ from the entire
+compactified image.
+
+Now suppose an interior strip point maps to $c$ with $\Re c>R$
+and $\Im c\in F$. In the connected open source strip, the fibre
+of $c$ is closed, nonempty and proper: if the whole open strip
+mapped to $c$, continuity would contradict either asymptotic face
+lying in $Q$. Some point of the fibre therefore has a nonconstant
+germ, since otherwise that fibre would also be open. The map is
+holomorphic near that point, so its image contains a neighbourhood
+of $c$. This neighbourhood contains a point with the same real
+part and imaginary part outside the finite set $F$, contradicting
+the first paragraph. Thus $\Re v\le R$ throughout the open strip.
+Its density in the compactification and continuity give the same
+inequality on the compactification.
+
+Apply the argument to $-v$ for the other vertical side. For the
+upper and lower sides apply it to $-iv$ and $iv$, with the finite
+set empty: their boundary real parts are already bounded by $B$.
+These four inequalities give the claimed rectangle. Every bound
+used only the displayed common data, proving the family statement.
+\end{proof}
+
+For a Floer strip $w$ in $\CC\times M$, write $v=\pi\circ w$.
+Choose the perturbation data outside $Q$ so that
+\[
+ d\pi\circ J=i\,d\pi,\qquad d\pi(X_H)=0.
+\]
+Applying $d\pi$ to $w_s+J(w_t-X_H)=0$ gives
+$v_s+i v_t=0$. Smoothness and the ordinary Cauchy--Riemann
+criterion give the holomorphicity used above. This also applies
+to moving-boundary data outside a common window. Horizontal
+isotopies preserve the finitely many end heights there, so their
+entire boundary tracks satisfy the same conditions.
+
+
+\begin{lemma}[Rigidity near a planar fibre]\label{lem:planar-fibre-rigidity}
+Let $v:\overline\Sigma\to\mathbb C$ be continuous and
+satisfy $v(s,0)=c$ for every $s$. If $W$ is an open
+neighbourhood of $c$ and $v$ is holomorphic at every interior
+strip point whose value lies in $W$, then $v\equiv c$.
+\end{lemma}
+
+\begin{proof}
+Continuity gives a small closed upper half-disc about a point
+of the lower boundary whose image lies in $W$. On its diameter
+$v-c$ is zero. Schwarz reflection and the identity theorem
+therefore make $v-c$ zero on that half-disc. In particular it
+vanishes on a nonempty open subset of the interior strip.
+
+Let $Z$ be the set of interior points near which $v=c$.
+This set is open and nonempty. If $z$ is an interior limit
+point of $Z$, continuity gives $v(z)=c$. Thus $v$ is
+holomorphic in a disc about $z$. That disc meets $Z$, so
+the identity theorem makes $v=c$ on the disc. Hence $Z$
+is also closed in the connected interior strip. It is the
+whole strip. Continuity gives the same conclusion on all
+four faces of the compactification.
+\end{proof}
+
+For Floer strips and moving-boundary continuation strips,
+the required holomorphicity follows by applying $d\pi$
+to the strip equation. The Hamiltonian
+and almost complex structure may depend on both $s$ and $t$;
+only $d\pi\circ J_{s,t}=i\,d\pi$ and
+$d\pi(X_{H_{s,t}})=0$ near the fibre are used.
+
+
+\begin{proposition}\label{prop:cone}
+Suppose that $P,L,L_1,L_2$, with the prescribed boundary structures,
+have zero weighted disc potential.
+If two of
+\[
+ \HF_\chi(P,L),\qquad \HF_\chi(P,L_1),\qquad
+ \HF_\chi(P,L_2)
+\]
+vanish, the third vanishes.
+\end{proposition}
+
+\begin{proof}
+Choose once a Hamiltonian image $P'$ of $P$ transverse to
+$L,L_1,L_2$, transporting its disc character along that isotopy.
+Ordinary Hamiltonian invariance identifies $\HF_\chi(P',L_i)$
+with $\HF_\chi(P,L_i)$, and likewise for $L$. Work throughout
+this comparison with the intersection complexes for $P'$ and
+with the unperturbed strip equation. At the lower time boundary,
+fix the product of $i$ on $\mathbb C$ with the transported
+structure on $P'$. In each cylindrical end, fix at the upper
+time boundary the structure already chosen for that end.
+Extend the upper structure over the compact part of $V$.
+Use the test-curve configuration and projection-preserving regular
+data in the proof of Biran--Cornea \bothcite[0.1cm]{BC13},
+Lemma~4.4.1. The two test curves are global graphs
+$\gamma_i=\{(x,\sigma_i(x)):x\in\mathbb R\}$.
+The functions $\sigma_0,\sigma_1$ have the same constant values
+on both horizontal tails. These data make the planar strip
+projections holomorphic outside the central box. Choose the
+nonsplit region disjoint from the entire lower test curve, as in
+their proof, so the data split near that whole curve and near
+the end-generator fibres. All generators of the resulting
+strip modules lie in
+cylindrical end fibres. Apply
+\Cref{lem:planar-image-barrier} to the unbounded planar regions
+cut out by these curves and the projected ends. This gives the
+projection exclusions of their Lemma~4.4.1: one module and its
+strip map are identified with
+$\CF(P',L)$. The other is identified with $U\oplus W$, the two
+end complexes in an appropriate order, with strip map
+\begin{equation}\label{eq:two-block}
+ D(u,w)=(d_Uu+aw,d_Ww).
+\end{equation}
+To identify the diagonal blocks, write the lower test curve
+as $y=\sigma(x)$ and the
+projected strip as $v=x+iy$. The planar exclusions put the
+image on one specified side of this graph: any remaining
+end-ray value on the excluded side is ruled out by the local
+open mapping theorem. On the lower
+boundary the Cauchy--Riemann equations give
+\[
+ \partial_t\bigl(y-\sigma(x)\bigr)
+   =\bigl(1+\sigma'(x)^2\bigr)\partial_s x.
+\]
+The one-sided inequality therefore makes the boundary
+parameter monotone. Its direction gives the asserted
+triangular order of the end fibres. For two generators in
+the same fibre, the two limits of that monotone parameter
+coincide; the projected lower boundary is constant.
+Lemma~\ref{lem:planar-fibre-rigidity} makes the whole
+projection constant. With the chosen split data, the
+remaining equation is exactly that of the corresponding end
+pair. Choose its evaluation and reference bases by restriction
+of the common labelled evaluation. The diagonal weights then
+agree as well, identifying the diagonal blocks.
+
+For uniform confinement, enlarge to one common rectangle while
+retaining these projection properties on the previously chosen regions.
+The horizontal ends of the cobordism and
+the entire moving test-curve family lie at a fixed finite set of heights
+there. The asymptotic chord projections lie inside the rectangle.
+\Cref{lem:horizontal-window} therefore confines all the ordinary strips
+and moving-boundary continuation strips below to that fixed window.
+For the moving lower boundary, choose the ambient cocycle on
+$\mathbb C\times M$ as the pullback of a cocycle on $M$.
+Evaluate every lower side using the fixed primitive on $P'$,
+after projection to $P'$, and every upper side using the fixed
+primitive on $V$. Thus the lower boundary has the single label
+$\mathbb C\times P'$ throughout the isotopy. The cone-cocycle
+identity proves multiplicativity under gluing, and restriction
+to the end fibres gives the weights of the end complexes.
+
+
+It remains to verify $D^2=0$.
+Its diagonal blocks satisfy $d_U^2=d_W^2=0$.
+For a cross-block entry, compactify the one-dimensional moduli
+space of ordinary index-two strips with the prescribed ends.
+Equation~\eqref{eq:fixed-index-energy} gives a common source energy $E_0$.
+If bubbling occurs, retain a nonempty finite matched chain of strip
+profiles $v_1,\ldots,v_k$ with the prescribed exterior generators;
+stationary levels may be kept. Every nonconstant disc or sphere bubble
+costs at least $2\pi$. The original-energy bound and the chain form of
+\eqref{eq:relative-index-area}, with cancellation at matched intermediate
+generators, therefore give
+\[
+ 2\pi\le E_0-\sum_{i=1}^k E(v_i)
+ =\pi\left(2-\sum_{i=1}^k\operatorname{ind}D_{v_i}\right).
+\]
+Thus the total strip index is nonpositive. Regularity makes every level
+index nonnegative, and translation gives a nonzero kernel vector at every
+nonconstant level, making its index positive. At least one level is
+nonconstant: matching a chain of constant strips would equate the exterior
+generators, which lie in different end fibres. The total index of this
+same chain is therefore positive, a contradiction excluding both disc
+and sphere bubbling.
+Thus this compactification has only broken-strip boundary points,
+whose weighted count says $d_Ua+ad_W=0$. This proves $D^2=0$.
+The diagonal identities use only the fixed disc data on the
+compact ends. No disc count on $V$ is needed: the cross-block
+compactifications have no bubble boundary.
+
+We compare the two graphs through the following Hamiltonian
+isotopy. Write
+\[
+\begin{gathered}
+ d(x)=\sigma_1(x)-\sigma_0(x),\qquad
+ F(x)=\int_0^x d(q)\,dq,\\
+ \sigma_r(x)=\sigma_0(x)+r\,d(x).
+\end{gathered}
+\]
+The explicit maps $\Phi_r(x,y)=(x,y+r\,d(x))$ form the
+Hamiltonian flow of $F(x)$. Indeed their velocity is $(0,d(x))$
+and $\iota_{(0,d(x))}(dx\wedge dy)=-d(x)\,dx=-dF$.
+They preserve the horizontal tails. Thus the whole graph family
+uses the same confinement window.
+
+For a smooth cutoff $\rho:\mathbb R\to[0,1]$, let the lower
+boundary of a comparison strip project to
+$(x(s),\sigma_{\rho(s)}(x(s)))$. Attach the planar collar
+\[
+ C(s,t)=\bigl(x(s),\sigma_0(x(s))+t\rho(s)d(x(s))\bigr),
+ \qquad 0\le t\le1.
+\]
+Its upper side is the moving boundary and its lower side is on
+$\gamma_0$. Keep the $P'$ coordinate constant in $t$, so the
+$M$ component contributes no collar area. Direct differentiation
+gives $C^*(dx\wedge dy)=x'(s)\rho(s)d(x(s))\,ds\wedge dt$.
+Since $F'=d$, the fundamental theorem of calculus yields
+\begin{equation}\label{eq:planar-collar-area}
+ \int_{[a,b]\times[0,1]}C^*(dx\wedge dy)
+ =\bigl[\rho(s)F(x(s))\bigr]_a^b
+       -\int_a^b\rho'(s)F(x(s))\,ds.
+\end{equation}
+This formula is also the boundary-primitive calculation with
+$\alpha=-y\,dx$, for which $d\alpha=dx\wedge dy$.
+
+Let $R$ be the common horizontal window and set
+$B=\max_{[-R,R]}|F|$. The last term in
+\eqref{eq:planar-collar-area} is bounded by
+$B\int_a^b|\rho'|$, independently of the variation of $x$.
+A monotone comparison cutoff has total variation at most one.
+For the comparison followed by its reverse, use
+\[
+ \rho_T(s)=\eta(s+T)-\eta(s-T),\qquad T\ge0,
+\]
+where $\eta$ is a fixed smooth increasing cutoff from zero to one.
+Then $0\le\rho_T\le1$ and
+$\int_a^b|\rho_T'|\le2$, uniformly in both $T$ and the finite
+cut interval. At $T=0$ the moving boundary is stationary;
+as $T\to\infty$ the two comparison transitions separate.
+Formula~\eqref{eq:planar-collar-area} therefore bounds every
+collar by $4B$ in absolute value, including arbitrarily long necks.
+Apply this identity on finite cuts and pass to the asymptotic ends
+using endpoint convergence and fixed caps. Adjoining the collar
+replaces the moving lower boundary by the fixed Lagrangian
+$\gamma_0\times P'$. For each comparison problem, the limiting values of $\rho$ and
+the ordered ends are fixed. The planar change of variables
+$\Phi_{-(1-t)\rho(s)}$ fixes the upper boundary and straightens the
+lower boundary to $\gamma_0$. Its limiting parametrized end paths
+and boundary-plane identifications depend only on those fixed data.
+The fibre maps $d\Phi$ conjugate the linearizations and preserve
+their Fredholm indices. Thus the endpoint terms cancel in the
+relative index formula.
+Writing $\widetilde u$ for the strip with its collar, homotopy
+invariance of the Maslov index gives
+\[
+ \operatorname{ind}D_u-\operatorname{ind}D_v
+ =\mu([\widetilde u]-[\widetilde v]).
+\]
+Both boundaries of the collared strips lie on genuine fixed
+Lagrangians, $\gamma_0\times P'$ and $V$, of monotonicity constant
+$\pi$; the exact contractible graph $\gamma_0$ contributes no
+relative area or Maslov index. Equation~\eqref{eq:closed-labelled-area} shows that all
+collared strips of a prescribed index and with the same ends
+have the same area. Subtracting the collar area, whose absolute
+value is at most $4B$, gives a common upper bound for the geometric area of $u$.
+For the unperturbed comparison equation, the Hamiltonian is zero
+and energy equals area. To regularize the comparisons while retaining
+the selected endpoint equations, allow auxiliary Hamiltonians supported
+in an interior source window and one enlarged compact target window.
+They vanish on both endpoint collars and near the two time boundaries;
+the entire selected almost complex structure is retained, including its
+possibly nonsplit central region. Only its exterior planar splitting is
+used for confinement. The enlarged target window is fixed before the
+auxiliary parameters, without changing either test curve or endpoint.
+For these perturbed equations, the continuation energy identity is
+\[
+ E(u)=\operatorname{Area}(u)
+       +\int_{\mathbb R\times(0,1)}\kappa_H(s,t,u(s,t))\,ds\,dt,
+\]
+where $\kappa_H=\partial_sH$ in this convention; the end terms vanish
+because both endpoint Hamiltonians are zero. The absolute curvature
+integral is bounded by $B_0+B_1\lVert b\rVert$ on the common target
+window. Thus a fixed bounded ball of auxiliary Hilbert parameters gives
+one curvature allowance, which is added to the geometric area bound.
+\paragraph{Uniform curvature along the relative homotopies.}
+Fix the two selected comparison parameters $b_+$ and $b_-$, and
+write $P^\pm_b$ for their original auxiliary Hamiltonian families.
+Choose smooth functions $g,\alpha$ on the neck parameter with
+\[
+\begin{gathered}
+ 0\le g(T),\alpha(T)\le1,\qquad g(0)=\alpha(0)=0,\\
+ g(T)=1\ (T\ge1),\qquad \alpha(T)\longrightarrow0
+ \quad(T\to\infty).
+\end{gathered}
+\]
+One may take $g(T)=\beta(T)$ and $\alpha(T)=\beta(T)e^{-T}$,
+where $\beta$ is a smooth transition from zero to one on $[0,1]$
+that is positive for $T>0$. Thus both multipliers are positive
+at every positive finite neck.
+The relative moving comparison uses
+\[
+\begin{aligned}
+ H_{T,c}(s,t,p)=g(T)\bigl(&P^+_{b_++\alpha(T)c_+}(s+T,t,p)\\
+                      +&P^-_{b_-+\alpha(T)c_-}(s-T,t,p)\bigr).
+\end{aligned}
+\]
+The selected members $b_\pm$ remain fixed throughout. At $T=0$
+this Hamiltonian is zero for every $c$. For each fixed relative
+parameter $c$, the two translated limits as $T\to\infty$ are
+exactly the selected comparisons $P^\pm_{b_\pm}$.
+
+When computing $\partial_sH_{T,c}$, the neck parameter is fixed,
+so neither $g'(T)$ nor $\alpha'(T)$ occurs. For any corresponding
+strip $u$, the translated maps $(r,t)\mapsto u(r\mp T,t)$ remain
+in the same compact confinement window. Translation invariance of
+the strip measure, the triangle inequality and the original
+admissible-family estimates therefore give
+\[
+ \int_{\mathbb R\times(0,1)}
+   |\kappa_{H_{T,c}}(s,t,u(s,t))|\,ds\,dt
+ \le \sum_{\epsilon\in\{+,-\}}
+   \bigl(B_{0,\epsilon}
+       +B_{1,\epsilon}(\|b_\epsilon\|+\|c_\epsilon\|)\bigr).
+\]
+This estimate does not require the two translated supports to be
+disjoint. It holds at zero neck and throughout their overlap,
+as well as for arbitrarily long necks. Bounding the two relative
+parameter norms thus gives one constant before the neck length,
+the strip or its full endpoint paths are chosen. The endpoint
+Hamiltonians are still zero, so this also bounds the analytic
+correction in the energy identity.
+
+For compact fixed-boundary comparisons, first form the round trip
+through the two already selected members. For $0\le T\le1$ it is
+a compact smooth family stationary outside one common longitudinal
+interval. For $T\ge1$, its Hamiltonian is locally one
+of the two translated selected Hamiltonians; their overlap is
+the original middle datum. The same translation argument bounds
+its total curvature. The additional relative Hamiltonian has
+coefficient $\alpha(T)\le1$, so its original affine curvature
+estimate remains uniform. The fixed endpoint Hamiltonians have
+bounded integrals on the compact target. Adding these analytic
+allowances to the geometric area bounds gives the required
+energy bounds. There are finitely many comparison problems,
+so their maximum is one common allowance.
+
+Count these ordinary moving-boundary continuation strips in both
+directions. In the index-one moduli proving the chain-map identity,
+a Maslov-two bubble would leave an index-minus-one continuation
+strip, which genericity excludes. The homotopy identity uses
+strips of Fredholm index zero with one homotopy parameter;
+removing a Maslov-two bubble leaves expected dimension
+$-2+1=-1$, so those moduli have no bubble boundary either.
+The common compact target window and the energy bound give
+compactness up to breaking for each required index. The regular
+zero-dimensional moduli spaces are finite. Breaking and gluing
+therefore give chain maps over $K$, inverse up to chain homotopy.
+The common labelled evaluations make the weights multiply at
+every broken end in these finite boundary identities. The two complexes consequently
+have isomorphic cohomology.
+
+Finally, a triangular square-zero map has the two-of-three
+acyclicity property. If $U,W$ are acyclic, correct a total cycle
+first in its $W$ coordinate and then in its $U$ coordinate.
+If the total complex and $U$ are acyclic, lift a $W$-cycle to a
+total cycle by solving $d_Uu=aw$ and project a total primitive.
+If the total complex and $W$ are acyclic, correct a total primitive
+of $(u,0)$ by a boundary so that its second coordinate is zero.
+This proves the proposition.
+\end{proof}
+
+
+\Needspace{8\baselineskip}
+\section{The edge factor}\label{sec:edge}
+
+Write $\mathcal E\subset S^2$ for the equator. We first record the only torus
+potential calculation that will be needed.
+
+\begin{lemma}[Torus weights]\label{lem:torus-potential}
+Let $T=\mathcal E^N\subset(S^2)^N$ and choose $\lambda_i\in K^\times$.
+For a relative disc $B=(B_i)$ put $\mu_i(B)=\mu(B_i)$, where the
+latter is the Maslov index for the equator in the $i$th sphere.
+Each $\mu_i(B)$ is even, $T$ is monotone, and
+\[
+ \delta_T(B)=\prod_i\lambda_i^{\mu_i(B)/2}
+\]
+is a disc weight with sphere values $q_i=\lambda_i^2$ and weight
+$\lambda_i$ on either hemisphere in factor $i$. Its disc potential
+is zero.
+\end{lemma}
+
+\begin{proof}
+The boundaries of the coordinate upper hemispheres generate
+$H_1(T;\mathbb Z)$, and the factor spheres generate
+$H_2((S^2)^N;\mathbb Z)$. The exact sequence of the pair
+therefore shows that these hemisphere and sphere classes generate
+$H_2((S^2)^N,T;\mathbb Z)$.
+In a product complex chart containing a hemisphere, the tangent
+boundary basis is constant in the inactive factors and makes
+one positive turn in the active factor. Its squared determinant
+has degree two. A coordinate hemisphere consequently has area
+$2\pi$ and coordinate Maslov index two; a factor sphere has
+area $4\pi$ and coordinate Maslov index four. Comparing these
+values on the generators proves that every $\mu_i$ is even,
+$\mu=\sum_i\mu_i$, and $\omega=\pi\mu$.
+
+The character also has a direct homological description.
+Let $p_-,p_+$ be the two poles. The maps of pairs
+\[
+ ((S^2)^N,T)\longrightarrow
+ (S^2\times S^2,(S^2\times S^2)\setminus\Delta),
+ \qquad u\longmapsto(p_\pm,u_i),
+\]
+are defined because equator points avoid the poles. Compose
+with the relative diagonal intersection degree to obtain
+$J_{i,-}$ and $J_{i,+}$. Each hemisphere meets its corresponding
+pole once and avoids the other, while a positive factor sphere
+has degree one at each pole. Comparison on the preceding
+relative generators gives
+\[
+ J_{i,-}+J_{i,+}=\mu_i/2.
+\]
+Thus $\delta_T$ is a character of relative integral homology
+and has the stated sphere and hemisphere values.
+
+For the round product structure, a Maslov-two disc has exactly
+one nonconstant coordinate. In that coordinate it parametrizes
+one of the two hemispheres biholomorphically; the remaining
+coordinates are constant. This is the product-equator case of
+\cite[Theorems~5.3 and~6.1]{CO06}. It also follows directly by
+reflecting each coordinate across the equator: its Maslov index
+is twice the degree of the resulting holomorphic sphere, so the
+nonnegative coordinate degrees sum to one.
+
+Through each point of $T$, each of the two hemispheres in
+coordinate $i$ gives one disc with a boundary marked point,
+modulo reparametrization. Both have weight $\lambda_i$. Hence
+\[
+ m_0(T;J_{\mathrm{prod}})
+   =\sum_{i=1}^N(\lambda_i+\lambda_i)=0.
+\]
+The same description and count transport to a Hamiltonian image
+with its transported complex structure and character.
+\end{proof}
+
+Now take $X_e=S^2\times S^2$, with equal weights
+$q=\lambda^2$ on its two sphere classes. Let
+\[
+ A=\{(a,-a):a\in S^2\},\qquad T^e_\lambda=(\mathcal E\times\mathcal E,\lambda),
+\]
+where the second notation assigns weight $\lambda$ to all four
+hemisphere classes.
+
+\begin{lemma}\label{lem:edge}
+The antidiagonal $A$ is a monotone Lagrangian sphere with minimal
+Maslov number four. It has a unique disc weight with the prescribed sphere values, and
+$m_0(A)=0$.
+\end{lemma}
+
+\begin{proof}
+The antipodal map negates the sphere area form, so its graph is
+Lagrangian. Given a disc $B$ with boundary on $A\cong S^2$, fill that
+boundary inside $A$ and attach the filling with opposite orientation.
+The resulting sphere $S$ has
+\[
+ \omega(B)=\omega(S),\qquad \mu(B)=\mu(S)
+             =4\bigl(\deg S_1+\deg S_2\bigr).
+\]
+Thus $A$ is monotone, its minimal Maslov number is four, and it has
+no Maslov-two discs. The factor sphere shows that the value four is
+attained. Define $\delta_A(B)=\chi(S)$. Two fillings differ by a sphere
+in $A$, whose two component degrees are $(d,-d)$. Since the two
+sphere weights are equal, this sphere has weight $q^dq^{-d}=1$.
+The definition is therefore independent of the filling. It is the
+unique disc weight with the prescribed sphere values, since every
+relative disc can be capped in $A$. In particular $m_0(A)=0$.
+\end{proof}
+
+\begin{lemma}[The Lagrangian trace of curve surgery]\label{lem:elementary-curve-trace}
+Suppose two properly embedded curves in a symplectic surface meet once
+and are the coordinate axes in an explicit area chart. Their ordinary smoothing is the outgoing end of an embedded
+Lagrangian cobordism with the two original curves as incoming ends.
+The trace is a product outside the chart.
+\end{lemma}
+
+\begin{proof}
+Use the standard smooth step $\vartheta:\mathbb R\to[0,1]$,
+zero for $t\leq0$, one for $t\geq1$, and strictly between them
+for $0<t<1$, with
+\[
+ \vartheta(1-t)=1-\vartheta(t).
+\]
+For example, $a(t)=e^{-1/t}$ for $t>0$ and $a(t)=0$ otherwise gives
+$\vartheta(t)=a(t)/(a(t)+a(1-t))$.
+Define
+\[
+ \begin{aligned}
+ v(t)&=\vartheta(t)-\vartheta(-t),\\
+ F_0(t)&=\tfrac12+\int_0^t v(u)\,du,
+ &G_0(t)&=\int_0^t F_0(u)\,du.
+ \end{aligned}
+\]
+The reflection identity gives $\int_0^1\vartheta=1/2$.
+The slope $v$ is smooth and odd, is nonnegative for $t\geq0$,
+and equals $1$ for $t\geq1$. Hence $F_0$ is smooth and even,
+$F_0\geq1/2$, and $F_0(t)=|t|$ for $|t|\geq1$.
+For $0\leq t\leq1$,
+\[
+ F_0(t)-t=\int_t^1(1-\vartheta(u))\,du\geq0.
+\]
+Evenness gives $F_0\geq|t|$ everywhere. Also $|F_0'|\leq1$,
+strictly below one for $|t|<1$. The primitive $G_0$ is smooth
+and odd, with $G_0(0)=0$.
+
+Choose $R>0$ small enough for the given area chart and put
+\[
+ F(t)=R F_0(t/R),\qquad G(t)=R^2G_0(t/R).
+\]
+Then $G'=F$, $G(0)=0$, and
+\[
+ \begin{gathered}
+ F(t)\geq R/2>0,\qquad F(t)\geq|t|,\qquad |F'(t)|\leq1,\\
+ F(t)=|t|\ (|t|\geq R),\qquad |F'(t)|<1\ (|t|<R).
+ \end{gathered}
+\]
+Let
+\[
+ \nu=\frac{-1+i}{\sqrt2},\qquad h(t)=\nu\bigl(F(t)-it\bigr).
+\]
+The curve $h$ runs from the negative real axis to the positive imaginary
+axis, with both real and imaginary parts strictly increasing in its
+curved part. Thus $h\cup(-h)$ is a smoothing of the crossing.
+
+In $\mathbb C_z\times\mathbb C_w$ take
+\[
+ (z,w)=\bigl(h(\tau)\cos\theta,h(\tau)\sin\theta\bigr),
+ \qquad -\pi/2\le\theta\le\pi/2.
+\]
+For the global parametrization, allow $c=(r,s)$ to range over the
+whole unit circle and write
+\[
+ \iota(\tau,c)=\bigl(rh(\tau),sh(\tau)\bigr).
+\]
+The original trace is its restriction to $r\geq0$. Put
+$Z=\overline\nu z$, $W=\overline\nu w$, and
+\[
+ X=(\Re Z,\Re W),\qquad Y=(\Im Z,\Im W),\qquad \rho=|X|.
+\]
+On the image, $\rho=F(\tau)>0$, and the inverse is
+\[
+ \tau=-\frac{\langle X,Y\rangle}{\rho},\qquad c=\frac{X}{\rho}.
+\]
+It is smooth wherever $\rho>0$, so $\iota$ is a smooth embedding.
+The two tangent directions are Hermitian orthogonal, since
+\[
+ \overline{h'}h
+   \bigl(-\cos\theta\sin\theta+\sin\theta\cos\theta\bigr)=0.
+\]
+Thus the image is Lagrangian. Its semicircle restriction has boundary
+$\{z=0\}\times(h\cup(-h))$, and its other ends are products with
+the two coordinate axes.
+
+For the two outgoing curve components, indexed by
+$\sigma\in\{1,-1\}$, use one global map from the cotangent coordinates
+to $\mathbb C^2$:
+\begin{equation}\label{eq:graph-trace-area-chart}
+ \begin{aligned}
+ \mathcal A_\sigma\bigl((q,t),p\,dq+\eta\,dt\bigr)
+   &=\bigl(\nu(q+ip),\Psi_\sigma(t,\eta)\bigr),\\
+ \Psi_\sigma(t,\eta)
+   &=\nu\bigl(\sigma F(t)+\eta-it\bigr).
+ \end{aligned}
+\end{equation}
+Its inverse is explicit:
+\[
+ \begin{gathered}
+ q=\Re(\overline\nu z),\qquad p=\Im(\overline\nu z),\\
+ t=-\Im(\overline\nu w),\qquad
+ \eta=\Re(\overline\nu w)-\sigma F(t).
+ \end{gathered}
+\]
+Thus $\mathcal A_\sigma$ is a global smooth diffeomorphism for
+any smooth $F$. Since $|\nu|=1$, its pullback of the product
+area form is
+\[
+ \mathcal A_\sigma^*(\omega_{\mathbb C}\oplus\omega_{\mathbb C})
+   =dq\wedge dp+d(\sigma F(t)+\eta)\wedge d(-t)
+   =dq\wedge dp+dt\wedge d\eta.
+\]
+The derivative of $F$ cancels. The two $w$ zero sections have images $h$ and $-h$. Set $m=R/2$. Since $F\geq m>0$,
+their bands $|\eta|<m/2$ are disjoint.
+
+Write $z=\nu(q+ip)$. Near the boundary component indexed by $\sigma$,
+put $r=\cos\theta$ and $S=\sqrt{1-r^2}$. The trace is explicitly
+\begin{equation}\label{eq:graph-trace-collar}
+ q=rF(\tau),\quad p=-r\tau,\quad
+ t=\sigma S\tau,\quad
+ \eta=\sigma S F(\tau)-\sigma F(t).
+\end{equation}
+For fixed $|q|<m/2$ substitute $r=q/F(\tau)$, so $r^2<1/4$.
+The base projection satisfies
+\[
+ S\frac{\partial(\sigma t)}{\partial\tau}
+   =1-r^2+r^2\frac{\tau F'(\tau)}{F(\tau)}
+   \geq1-2r^2>\tfrac12.
+\]
+Indeed, $F\geq|\tau|$ and $|F'|\leq1$ imply
+$\tau F'(\tau)/F(\tau)\geq-1$. Thus $\sigma t$ is strictly
+increasing in $\tau$, without a convexity assumption. Since $S\geq1/2$,
+it tends to $\pm\infty$ at the two ends of the $\tau$-axis.
+The intermediate value theorem gives a unique inverse for every
+$(q,t)$ in the collar. The parameterized implicit-function theorem
+gives local smooth inverses; uniqueness identifies all of them
+with this global inverse. Hence the collar is a smooth graph
+over $(q,t)$ in the area coordinates
+$dq\wedge dp+dt\wedge d\eta$.
+
+Its primitive is explicit. With $t$ as in
+\eqref{eq:graph-trace-collar}, set
+\begin{equation}\label{eq:graph-trace-primitive}
+ \Phi(r,\tau)=G(\tau)-r^2\tau F(\tau)-\sigma G(t).
+\end{equation}
+Differentiation, using $S^2=1-r^2$, gives
+\[
+ d\Phi=p\,dq+\eta\,dt.
+\]
+Let $f(q,t)$ be this function in the graph coordinates. At $q=0$
+we have $t=\sigma\tau$, so oddness of $G$ gives $f(0,t)=0$.
+Thus the collar is the graph of $df$.
+
+We flatten the collar within the two disjoint graph bands.
+Set $\delta=R/8$ and put
+\[
+ \begin{gathered}
+ b_\delta(q)=\vartheta\!\left(\frac{4q^2-\delta^2}{3\delta^2}\right),
+ \\[2pt]
+ f_v(q,t)=\bigl(1-v+v b_\delta(q)\bigr)f(q,t),
+ \quad 0\leq v\leq1.
+ \end{gathered}
+\]
+The parametrization of the deformed collar is now
+\[
+ j_{\sigma,v}(q,t)
+   =\mathcal A_\sigma\bigl((q,t),df_v(q,t)\bigr),
+ \qquad |q|<R/4.
+\]
+It is jointly smooth in $(v,q,t)$. Projection to the base after
+$\mathcal A_\sigma^{-1}$ is its left inverse, so it is an embedding
+and its derivative is injective. The graph of $df_v$ is isotropic
+by symmetry of the Hessian, and $\mathcal A_\sigma$ preserves the
+area forms. As its real dimension is two, $j_{\sigma,v}$ is
+Lagrangian in $\mathbb C^2$.
+
+The multiplier lies in $[0,1]$. At $v=0$, substituting
+\eqref{eq:graph-trace-collar} into $\mathcal A_\sigma$ gives exactly
+\[
+ j_{\sigma,0}(q,t)=\bigl(rh(\tau),\sigma S h(\tau)\bigr),
+\]
+the original rounded trace. This same equality holds throughout
+the open overlap $R/8<|q|<R/4$ for every $v$. At $v=1$ the
+inner collar is the product
+\[
+ j_{\sigma,1}(q,t)
+   =\bigl(\nu q,\nu(\sigma F(t)-it)\bigr),
+ \qquad |q|<R/16.
+\]
+
+Since the cutoff depends only on $q$, its transverse coordinate is
+\[
+ \eta_v=\partial_t f_v
+       =\bigl(1-v+v b_\delta(q)\bigr)\eta.
+\]
+The original coordinate satisfies
+\[
+ |\eta|\leq(1-S)\bigl(F(\tau)+|\tau|\bigr)
+       \leq\frac{2q^2}{m}.
+\]
+Consequently $|\eta_v|<m/2$ throughout $|q|<m/2$.
+Thus the entire deformation stays in the two disjoint graph bands.
+We can now perform both replacements on the original source, using
+one map. For $c=(r,s)\in S^1$, set
+\[
+ q=rF(\tau),\qquad t=s\tau,
+\]
+and define
+\[
+ \iota_v(\tau,c)=
+ \begin{cases}
+ j_{\sigma,v}(q,t),& |q|<R/6,\quad \sigma=\operatorname{sgn}(s),\\
+ \iota(\tau,c),& |q|\geq R/6.
+ \end{cases}
+\]
+When $|q|<R/6$, we have $|r|<1/2$ and hence $s\ne0$.
+The switching locus lies inside the unchanged overlap
+$R/8<|q|<R/4$. The formulas therefore define a jointly smooth
+family, with $\iota_0=\iota$, and each member is Lagrangian.
+
+Both pieces retain the same ambient coordinates:
+\[
+ \bigl(\Re(\overline\nu z),-\Im(\overline\nu w)\bigr)=(q,t).
+\]
+They distinguish the modified region from its complement. Within
+that region, the sign of $\Re(\overline\nu w)$ is $\sigma$, since
+$F(t)\geq R/2$ and $|\eta_v|<R/4$. The sign and the base coordinates
+then recover the original source point through the collar inverse.
+Consequently every $\iota_v$ is injective. Its differential is
+injective in each collar and on the unchanged part, so it is an
+immersion.
+
+Properness follows from a single estimate on the fixed base map:
+\[
+ |\tau|\leq (|r|+|s|)|\tau|
+       \leq |r|F(\tau)+|s\tau|=|q|+|t|.
+\]
+Here $|r|+|s|\geq1$ because $r^2+s^2=1$. Compactness of the circle
+now shows that $\iota_v$ is proper, uniformly for $v$ in a compact
+interval. In particular its restriction to $r\geq0$ gives a proper
+embedded deformation of the original handle.
+
+The outgoing collar extends by zero at the level of its primitive.
+For $q<R/4$, put
+\[
+ \widehat f_\sigma(q,t)=
+ \begin{cases}
+ 0,&q<R/32,\\
+ f_1(q,t),&q\geq R/32.
+ \end{cases}
+\]
+Since $f_1=0$ on $|q|<R/16$, this defines a smooth function.
+Its graph in the coordinates $\mathcal A_\sigma$ is an embedded
+Lagrangian on the entire half-plane $q<R/4$. It agrees with the
+flattened handle on the positive overlap and is the product
+\[
+ (q,t)\longmapsto
+ \bigl(\nu q,\nu(\sigma F(t)-it)\bigr)
+ \qquad(q<R/32).
+\]
+The retained base coordinates give a continuous left inverse and
+prove properness relative to the ambient half-space $q<R/4$.
+The two graph bands remain disjoint. They therefore extend the
+semicircle trace across both outgoing boundary components.
+
+The exterior products admit a common explicit parametrization.
+Let $|t|>R$, write $\varepsilon=\operatorname{sgn}(t)$, and put
+$\kappa=\sigma\varepsilon$. Since
+$t=\sigma\sqrt{1-r^2}\,\tau$, we have
+$|\tau|\geq|t|>R$ and $\operatorname{sgn}(\tau)=\kappa$.
+Consequently \eqref{eq:graph-trace-collar} gives
+\[
+ p=-\kappa q,\qquad \eta=0.
+\]
+The normalization $f(0,t)=0$ now determines the primitive:
+\begin{equation}\label{eq:straight-tail-primitive}
+ f(q,t)=-\frac{\kappa q^2}{2},\qquad
+ f_v(q,t)=-\frac{\kappa}{2}
+               \bigl(1-v+v b_\delta(q)\bigr)q^2.
+\end{equation}
+Indeed, the first identity follows by integrating
+$\partial_q f=-\kappa q$ from $0$ to $q$; the second is the
+definition of $f_v$.
+
+Define a smooth function on the whole real axis by
+\[
+ \beta(q)=
+ \begin{cases}
+ 0,&q<R/32,\\
+ b_\delta(q)q^2/2,&q\geq R/32,
+ \end{cases}
+ \qquad \delta=R/8,
+\]
+and set
+\begin{equation}\label{eq:incoming-planar-arcs}
+ \gamma_\kappa(q)=\nu\bigl(q-i\kappa\beta'(q)\bigr),
+ \qquad \kappa\in\{1,-1\}.
+\end{equation}
+Smoothness at the splice follows from $b_\delta=0$ on
+$|q|<R/16$. The coordinate
+$\Re(\overline\nu\gamma_\kappa(q))=q$ shows that
+$\gamma_\kappa$ is a proper smooth embedding. Its two ends are
+\[
+ \gamma_\kappa(q)=\nu q\quad(q<R/32),\qquad
+ \gamma_\kappa(q)=\nu(1-i\kappa)q\quad(q>R/8).
+\]
+Equation~\eqref{eq:straight-tail-primitive} gives the
+product formula
+\begin{equation}\label{eq:straight-tail-product}
+ \mathcal A_\sigma\bigl((q,t),d\widehat f_\sigma(q,t)\bigr)
+  =\bigl(\gamma_{\sigma\varepsilon}(q),
+          \nu(\sigma|t|-it)\bigr),
+ \qquad \varepsilon t>R.
+\end{equation}
+On the unchanged outer handle, the same formula follows directly
+from $F(\tau)=|\tau|$. The two tails belonging to a fixed
+original coordinate axis have the same value of
+$\kappa=\sigma\varepsilon$. Thus their planar factors agree
+exactly, including their parametrizations. We specify the horizontal ends by two scalar functions. Put
+\[
+ P(s)=\frac{F(s)+s}{2},\qquad
+ H_\kappa(q)=-\kappa\beta'(q)-P(-q-4R)
+                      +(\kappa+1)P(q-4R),
+\]
+and define the completed planar arcs by
+\begin{equation}\label{eq:horizontal-planar-arcs}
+ \Gamma_\kappa(q)=\nu\bigl(q+iH_\kappa(q)\bigr).
+\end{equation}
+The function $P$ is smooth, vanishes on $(-\infty,-R]$, and equals
+$s$ on $[R,\infty)$. Hence $\Gamma_\kappa=\gamma_\kappa$ for
+$|q|\leq3R$, and the two completed arcs still agree for $q<R/32$.
+The identity $\Re(\overline\nu\Gamma_\kappa(q))=q$ again proves
+that each is a proper smooth embedding.
+
+The modified planar arcs remain disjoint. Since
+$F(0)=R/2$ and $|F'|\leq1$, we have
+$F(s)\leq|s|+R/2$. Consequently
+\[
+ P(q-4R)\leq\max\{q-4R,0\}+R/4<q\qquad(q>3R),
+\]
+so $H_1(q)<H_{-1}(q)$ throughout the incoming modifications.
+Their base coordinates separate them from the outgoing modification,
+where $q<-3R$. The exact end formulas are
+\[
+ \Gamma_\kappa(q)=
+ \begin{cases}
+ -\sqrt2(q+2R)-2\sqrt2 R i,&q<-5R,\\
+ -\sqrt2\bigl(q-2R(\kappa+1)\bigr)
+       +2\sqrt2 R(\kappa+1)i,&q>5R.
+ \end{cases}
+\]
+Thus the outgoing ray points to the right at height $-2\sqrt2 R$,
+and the incoming rays point to the left at heights $0$ and
+$4\sqrt2 R$. The incoming arc with $\kappa=-1$ was already horizontal.
+
+The outgoing graph is completed by adding a function of its base
+coordinate to the primitive. Define
+\[
+ B(q)=\frac12\left(G(-q-4R)+\frac{(-q-4R)^2}{2}\right),
+ \qquad \widetilde f_\sigma(q,t)=\widehat f_\sigma(q,t)+B(q).
+\]
+Since $B'(q)=-P(-q-4R)$, this graph agrees with the previous graph
+for $q\geq-3R$. Its $w$ coordinate is unchanged, so the two graph
+bands remain disjoint. On $q<R/32$ it is exactly
+\[
+ (q,t)\longmapsto
+ \bigl(\Gamma_\kappa(q),\nu(\sigma F(t)-it)\bigr),
+\]
+independently of $\kappa$. On $\varepsilon t>R$, its product
+formula is \eqref{eq:straight-tail-product} with
+$\gamma_{\sigma\varepsilon}$ replaced by
+$\Gamma_{\sigma\varepsilon}$. Its retained base coordinates
+still prove properness relative to $q<R/4$.
+
+The incoming completion can also be made on the original source.
+For $q=rF(\tau)$ and $t=s\tau$, set
+\[
+ \widetilde\iota(\tau,c)=
+ \begin{cases}
+  \bigl(\Gamma_\kappa(q),\nu(\kappa t-it)\bigr),
+       &q>2R,\quad\kappa=\operatorname{sgn}(\tau),\\
+  \iota_1(\tau,c),&q\leq2R.
+ \end{cases}
+\]
+The sign in this formula is well defined: $q\leq F(\tau)$ and
+$F(\tau)\leq|\tau|+R/2$ show that $q>3R/2$ implies
+$|\tau|>R$. On $3R/2<q<3R$, the original handle is already the
+product with $\gamma_\kappa$, and
+$\Gamma_\kappa=\gamma_\kappa$. The two formulas therefore agree
+on an open neighborhood of the switching locus. They define one
+smooth Lagrangian map. On the modified ends, the base coordinates
+and the disjoint planar arcs recover $\kappa$ and then the original
+source point. They also show that the differential is injective,
+using the corresponding product factorization of the original
+handle. Properness follows from the same fixed base map as before.
+Thus $\widetilde\iota$ is a proper Lagrangian embedding and agrees
+with $\iota_1$ wherever $q\leq3R$.
+
+We complete the outgoing ends on one open surface. Write
+\[
+ P_0(x)=\frac{F_0(x)+x}{2},\qquad
+ \psi(r)=r-\frac{P_0(-4r-2)}{1+r}\quad(r>-1).
+\]
+Since $P_0\geq0$ and $0\leq P_0'\leq1$, the function $\psi$
+is smooth, $\psi'\geq1$, and $\psi(r)\leq r$.
+Moreover, $\psi(r)=r$ for $r\geq-1/4$, whereas
+$\psi(r)\to-\infty$ as $r\downarrow-1$.
+Let
+\[
+ D=\{(\tau,c)\in\mathbb R\times S^1:c=(r,s),\ r>-1\},
+ \qquad q_*=F(\tau)\psi(r),\quad t=s\tau,
+\]
+and denote the completed outgoing graph by
+\[
+ \mathcal G_\sigma(q,t)
+ =\mathcal A_\sigma\bigl((q,t),d\widetilde f_\sigma(q,t)\bigr).
+\]
+Define
+\[
+ \widehat\iota(\tau,c)=
+ \begin{cases}
+  \widetilde\iota(\tau,c),&r\geq0,\\
+  \mathcal G_{\operatorname{sgn}(s)}(q_*,t),&r<0.
+ \end{cases}
+\]
+For $r<0$ one has $s\ne0$ and $q_*<0$, so this formula is
+well defined. Near either line $r=0$, one has $q_*=rF(\tau)$;
+for $|rF(\tau)|<R/32$, both expressions are exactly
+\[
+ \bigl(\nu rF(\tau),\nu(\operatorname{sgn}(s)F(s\tau)-is\tau)\bigr).
+\]
+Thus they agree on an open neighbourhood of each attaching line.
+
+Each of the two components of $\{(\tau,c)\in D:r<0\}$
+parametrizes the entire outgoing half-plane.
+Indeed, fix $t$ and put $S(r)=\sqrt{1-r^2}$. Evenness of $F$
+reduces the first coordinate on either branch to
+\[
+ Q_t(r)=\psi(r)F\!\left(\frac{t}{S(r)}\right),\qquad -1<r<0.
+\]
+Writing $u=t/S(r)$ gives
+\[
+ Q_t'(r)=F(u)\psi'(r)
+       +\frac{uF'(u)\,r\psi(r)}{1-r^2}>0.
+\]
+Here $uF'(u)\geq0$, $r\psi(r)>0$, and $F(u)>0$.
+Also $Q_t(r)\to-\infty$ at $-1$ and $Q_t(r)\to0$ at $0$.
+Consequently $(\tau,r)\mapsto(q_*,t)$ is a diffeomorphism
+from each negative semicircle branch onto $\{q<0\}$.
+The map $\widehat\iota$ is therefore a smooth Lagrangian immersion.
+The sign of the retained coordinate $q_*$ separates the incoming
+half from the outgoing charts; their disjoint graph bands distinguish
+the two outgoing branches. The preceding inverse-coordinate argument
+and injectivity of $\widetilde\iota$ prove global injectivity.
+For $\widehat\iota(\tau,c)=(z,w)$, the retained coordinates are
+\[
+ q_*=\operatorname{Re}(\overline\nu z),\qquad
+ t=-\operatorname{Im}(\overline\nu w).
+\]
+Finally,
+\[
+ \tau^2\leq q_*^2+t^2.
+\]
+Indeed, $F(\tau)\geq|\tau|$ and $|\psi(r)|\geq|r|$.
+Bounded retained coordinates thus bound $\tau$, and the lower bound
+$F\geq R/2$ keeps $r$ away from $-1$. Compactness of $S^1$
+proves properness. Hence $\widehat\iota:D\to\mathbb C^2$ is a
+proper Lagrangian embedding whose image consists of the incoming
+semicircle trace and the two outgoing half-planes $q<0$.
+
+On the exterior overlaps, this local trace has the planar factor
+$\Gamma_\kappa$ with the same parameter $q$ as the exterior products.
+Extend it by the product of $\Gamma_\kappa$ with the corresponding
+original curve outside the area chart. The equal formulas give smooth
+Lagrangian charts across these overlaps; the separated graph bands
+and retained base coordinates preserve embeddedness. The end formulas give three cylindrical ends.
+
+\end{proof}
+
+\begin{lemma}[Replacing one torus factor]\label{lem:edge-triangle}
+Let $M=X_e\times M'$, where $M'$ is a product of the same-area
+spheres. Let $R\subset M'$ be a product of equators and
+antidiagonals, and let $P\subset M$ be a product of triangle
+Lagrangians. Equip both with the round structures and disc weights
+of potential zero. With the product sphere and disc weights,
+\[
+ \HF_\chi(P,A\times R)=0
+ \quad\Longrightarrow\quad
+ \HF_\chi(P,T^e_\lambda\times R)=0.
+\]
+\end{lemma}
+
+\begin{proof}
+The comparison uses a Lagrangian cobordism with one torus end and
+two Hamiltonian isotopic sphere ends.
+\paragraph{Explicit coordinates for the reduced annulus.}
+For $-1<h<1$ and $u\in S^1\subset\CC$, put
+\[
+ s(h,u)=\bigl(\sqrt{1-h^2}\,\Re u,
+               \sqrt{1-h^2}\,\Im u,h\bigr)\in S^2.
+\]
+This is a homeomorphism from $(-1,1)\times S^1$ onto the sphere
+minus its poles. Its inverse is height together with the continuous
+normalized horizontal coordinate
+\[
+ \zeta(a)=\frac{a_1+i a_2}{\sqrt{1-a_3^2}}\in S^1.
+\]
+These formulas give a diffeomorphism. Let $Z^\circ$ be the
+zero level of $h_1+h_2$ in $S^2\times S^2$ with the points
+$(n,-n)$ and $(-n,n)$ removed, where $n=(0,0,1)$.
+The map
+\begin{equation}\label{eq:explicit-edge-lift}
+ \Lambda(h,u,v)=\bigl(s(h,uv),s(-h,v)\bigr)
+\end{equation}
+is a diffeomorphism from $(-1,1)\times S^1\times S^1$ onto
+$Z^\circ$, with inverse
+\[
+ (a,b)\longmapsto\bigl(a_3,\zeta(a)/\zeta(b),\zeta(b)\bigr).
+\]
+Writing $u=e^{i\theta}$ and $v=e^{i\psi}$, we obtain
+\[
+ \Lambda^*(\omega_{S^2}\oplus\omega_{S^2})
+   =d(\theta+\psi)\wedge dh+d\psi\wedge d(-h)
+   =d\theta\wedge dh.
+\]
+Use the annulus coordinates
+\[
+ B=(-2,2)\times\R/\pi\Z,\qquad
+ H=2h=h_1-h_2,\qquad \varphi=\theta/2=(\theta_1-\theta_2)/2.
+\]
+The last identity is precisely $d\varphi\wedge dH$.
+Projection to $(h,u)$, followed by this identification with $B$, defines
+$\pi:Z^\circ\to B$. The arc $\alpha=\{\varphi=\pi/2\}$
+corresponds to $u=-1$, and its lift is exactly the antidiagonal $A$
+minus its poles. The circle $\tau=\{H=0\}$ corresponds to $h=0$,
+and its lift is exactly $T=\mathcal E\times\mathcal E$. They meet once; write
+$C=A\cap T$ for the common lifted circle.
+
+\paragraph{The trace and its sphere end.}
+Write $x=\varphi-\pi/2$ in a coordinate rectangle about
+$\alpha\cap\tau$. The coordinate $w=x+iH$ has area form
+$dx\wedge dH$ and makes the two curves the coordinate axes.
+\Cref{lem:elementary-curve-trace} gives a Lagrangian cobordism
+\[
+ W:\alpha''\leadsto(\tau,\alpha)\subset\CC\times B,
+ \qquad \alpha''=\tau\#\alpha.
+\]
+Outside that rectangle the trace is a product with planar curves.
+Write its embedding as $\iota_W(q)=(z(q),H(q),\varphi(q))$, and put
+$h(q)=H(q)/2$ and $u(q)=e^{2i\varphi(q)}$. Define
+\[
+ \widetilde\iota_W(q,v)=
+ \bigl(z(q),s(h(q),u(q)v),s(-h(q),v)\bigr),
+ \qquad (q,v)\in W\times S^1.
+\]
+This is the composite of $\iota_W\times\id_{S^1}$ with
+$\id_{\CC}\times\Lambda$, after identifying $B$ with
+$(-1,1)\times S^1$. Both maps are smooth embeddings. Moreover,
+\[
+ \widetilde\iota_W^{\,*}
+  (\omega_{\CC}\oplus\omega_{S^2}\oplus\omega_{S^2})
+  =\operatorname{pr}_W^*
+    \iota_W^*(\omega_{\CC}+d\varphi\wedge dH)=0.
+\]
+The lifted image is therefore a Lagrangian three-manifold in the
+six-dimensional ambient product. The same argument applies to every
+collar deformation in \Cref{lem:elementary-curve-trace}; the deformed
+lifts agree with the unchanged pieces wherever the reduced maps agree.
+
+To complete the lift at the poles, use the product embedding
+\[
+ \kappa:\CC\times S^2\longrightarrow\CC\times X_e,
+ \qquad \kappa(z,b)=(z,-b,b).
+\]
+The antipodal map reverses the sphere area form, so
+\[
+ \kappa^*(\omega_{\CC}\oplus\omega_{S^2}\oplus\omega_{S^2})
+   =\operatorname{pr}_{\CC}^*\omega_{\CC}.
+\]
+Consequently, the restriction of $\kappa$ to $\gamma\times S^2$
+is Lagrangian for every smooth embedded planar curve $\gamma$.
+Let $\Gamma_\alpha$ denote the completed planar factor belonging
+to $\alpha$. Near either missing pole, $W$ agrees with
+$\Gamma_\alpha\times\alpha$. On $\alpha$, where $u=-1$, the
+identity
+\[
+ \bigl(z,\Lambda(h,-1,v)\bigr)
+   =\kappa\bigl(z,s(-h,v)\bigr)
+\]
+identifies the lifted product with the corresponding part of
+$\Gamma_\alpha\times A$. The map $(h,v)\mapsto s(-h,v)$ is a
+diffeomorphism onto $S^2\setminus\{n,-n\}$. Choose polar caps within
+these product regions and extend by $\kappa$ on each full cap.
+The parametrizations agree on their open overlaps. They give a smooth
+embedded Lagrangian cobordism
+\begin{equation}\label{eq:edge-cobordism}
+ V_e:A''\leadsto(T,A)\subset\mathbb C\times X_e.
+\end{equation}
+The smoothed arc $\alpha''$ completes to the sphere $A''$.
+
+\paragraph{An explicit Hamiltonian sphere end.}
+Write $x=\varphi-\pi/2\pmod\pi$. Choose the curve-surgery
+smoothing so that, when followed from $H=-2$ to $H=2$, its
+lifted angle increases from $x=0$ to $x=\pi$ and both $H$ and
+$x$ are nondecreasing. Round the two corners monotonically,
+leaving the vertical ends and the horizontal part of the equator outside
+the crossing chart unchanged. Parametrize the lifted arc regularly by
+$u\mapsto(x(u),H(u))$, with $x',H'\ge0$. At either vertical end $H'>0$.
+Choose a small symmetric neighbourhood $I$ of $0\pmod\pi$ so that
+$H'>0$ wherever $x(u)\in\overline I$. Such a neighbourhood exists
+because the horizontal part stops short of the crossing on both sides.
+
+Put $c=\max_{x\notin I}\cos(2x)<1$ and $a=2-c>1$. Use the
+smooth $\pi$-periodic Hamiltonian $\epsilon K_a(x)$, where
+\[
+ K_a(x)=-\tfrac12\log\frac{a-\cos(2x)}{a-1},\qquad
+ k_a(x)=K_a'(x)=\frac{-\sin(2x)}{a-\cos(2x)}.
+\]
+Its time-one map is $(H,x)\mapsto(H+\epsilon k_a(x),x)$. Outside $I$,
+\[
+ k_a'(x)=\frac{2(1-a\cos(2x))}{(a-\cos(2x))^2}>0,
+\]
+since $1-ac=(1-c)^2>0$. There the new height derivative
+$H'+\epsilon k_a'x'$ is positive. On the compact rounded part over
+$\overline I$, $H'$ has a positive minimum and $k_a'x'$ is bounded,
+so a sufficiently small $\epsilon>0$ preserves positivity. On the
+vertical ends $x'=0$. Both $K_a$ and $K_a'$ vanish at $x=0$.
+Cut it off in height away from the rounding, in a region where the arc
+is already vertical. The cutoff fixes that part of the arc. Lifting
+with a further cutoff near $h_1+h_2=0$ gives a smooth Hamiltonian on
+$X_e$, supported away from the poles. Write $\psi_\epsilon$ for its
+time-one map.
+
+The transformed arc is now a graph
+$x=g'(H)$, with $g'=0$ near $-2$ and $g'=\pi$ near $2$.
+The globally smooth Hamiltonian $-g(h_1-h_2)$ rotates the two
+sphere factors in opposite directions and has
+$\dot\varphi=g'(H)$ on the level set. Its time-one map sends
+$A$ exactly to the completed lift of this graph. Composing with
+$\psi_\epsilon^{-1}$ sends $A$ to $A''$. Thus $A''$ is
+Hamiltonian isotopic to $A$ by two explicit Hamiltonian flows.
+
+\paragraph{First homology of the trace.}
+Choose $0<R<1/8$ in the preceding construction and put
+$T_0=1/(2\sqrt2)$ and $T_1=1/2$. Recall the source $D$ of the completed
+local trace and its retained transverse coordinate
+\[
+ D=\{(\tau,c):c=(r,s)\in S^1,\ r>-1\},\qquad t=s\tau.
+\]
+For $T>0$, set $D_T=\{(\tau,c)\in D:|s\tau|<T\}$.
+This set is contractible. First replace $\tau$ by
+$(1-v)\tau$, keeping $c$ fixed; this remains in $D_T$ and
+retracts it onto $\{0\}\times(S^1\setminus\{(-1,0)\})$.
+The latter is an open interval and contracts to $(0,(1,0))$.
+
+The local formulas above give
+\begin{equation}\label{eq:local-trace-transverse-bound}
+ |\operatorname{pr}_{\mathbb C_w}\widehat\iota(\tau,c)|
+ \leq 2|s\tau|+R.
+\end{equation}
+Indeed, on the unchanged handle use
+$F(\tau)\leq|\tau|+R/2$; in an outgoing graph use
+$F(t)\leq|t|+R/2$ and $|\eta|<R/4$.
+The horizontal completions leave the $w$ coordinate unchanged.
+Consequently the image of $D_{T_1}$ lies in $|w|<9/8<\pi/2$, inside
+the injective annulus chart. Denote this open, contractible
+subset of $W$ by $U$.
+
+For $|t|>R$, write $\varepsilon=\operatorname{sgn}(t)$ and
+$\sigma=\operatorname{sgn}(s)$. The exact tail formula is
+\begin{equation}\label{eq:local-trace-four-arms}
+ (z,w)=\bigl(\Gamma_{\sigma\varepsilon}(q),
+              \nu(\sigma|t|-it)\bigr).
+\end{equation}
+Before restriction to the annulus chart, each of these four arms
+has product coordinates $(q,t)$, with $q\in\mathbb R$ and
+the indicated sign of $t$.
+To check this directly, fix $t\ne0$ and its branch $\sigma$.
+Then $s=\sigma\sqrt{1-r^2}$ and
+\[
+ \tau=\frac{t}{\sigma\sqrt{1-r^2}},\qquad
+ q=\frac{|t|\psi(r)}{\sqrt{1-r^2}},\qquad -1<r<1.
+\]
+The last function increases from $-\infty$ to $+\infty$:
+its derivative has the sign of
+$(1-r^2)\psi'(r)+r\psi(r)>0$.
+Here $\psi(r)=r$ for $r\geq-1/4$, while
+$\psi'(r)\geq1$ and $r\psi(r)>0$ for $r<0$.
+Thus $(q,t)$ are product coordinates on every overlap.
+
+Let $E_\tau$ be the product of $\Gamma_{-1}$ with the open arc
+of $\tau$ outside $|x|\leq\sqrt2T_0=1/2$. This arc is connected,
+since $x$ is taken modulo $\pi$. Let $E_+$ and $E_-$ be the
+products of $\Gamma_1$ with the two parts of $\alpha$ on which
+$H>1/2$ and $H<-1/2$, respectively. These are the exterior
+products of the preceding construction, outside its closed
+radius-$1/2$ disc.
+The sets $U,E_\tau,E_+,E_-$ form an open cover of $W$.
+The three exterior members are pairwise disjoint and contractible.
+By \eqref{eq:local-trace-four-arms},
+$U\cap E_\tau$ consists of two strips, whereas each
+$U\cap E_\pm$ is one strip. Each strip has coordinates
+$(q,|t|)\in\mathbb R\times(T_0,T_1)$, with the sign of $t$ fixed.
+
+On the straight $\alpha$-arms, \eqref{eq:local-trace-four-arms}
+gives $H=\sqrt2t$, whereas the $\tau$-arms have $H=0$.
+On the rounded part, $|t|\le R$ and
+\eqref{eq:local-trace-transverse-bound} gives $|H|\le3R<1/\sqrt2$.
+Consequently
+\[
+ U\cup E_\tau=\{p\in W:|H(p)|<1/\sqrt2\}.
+\]
+Consider the corresponding central height band
+\[
+ V_0=(U\cup E_\tau)\times S^1
+\]
+of the lifted trace. Take an incoming torus section at any
+retained planar coordinate $q_0>5R$. Its reduced circle meets
+$U$ in one open interval and $E_\tau$ in another; their
+intersection has two components. The inclusion of the reduced
+circle into $U\cup E_\tau$ restricts to a homotopy equivalence
+on both cover members and on their intersection. On the first
+member, both spaces are contractible. The exterior and its
+overlap with $U$ are products with the planar coordinate $q$;
+contracting $q$ to $q_0$ gives the other two homotopy equivalences.
+Taking the product with the unchanged fibre circle preserves these
+homotopy equivalences. Naturality of the Mayer--Vietoris sequence
+\cite[\S2.2, pp.~149--150]{Ha02} therefore gives an isomorphism
+\[
+ H_1(T;\mathbb Z)\xrightarrow{\ \cong\ }H_1(V_0;\mathbb Z)
+\]
+induced by the incoming inclusion.
+
+Now include the poles. The completions of $E_+\times S^1$ and
+$E_-\times S^1$ are the product sets
+\[
+ P_\pm=\Gamma_1\times\{(a,-a)\in A:\ \pm(h_1-h_2)>\sqrt2T_0\}.
+\]
+Each is contractible: contract the planar coordinate and contract
+the spherical cap towards its pole by normalized straight segments.
+Hence $H_1(P_\pm;\mathbb Z)=0$. They are disjoint, and the height
+coordinate gives
+\[
+ P_\pm\cap V_0\cong
+ \mathbb R\times(1/2,1/\sqrt2)\times S^1,
+\]
+where the interval coordinate is $\pm H$. These overlaps are path
+connected. The central band and the two polar products cover the
+entire trace $V_e$.
+Applying Mayer--Vietoris successively to the two polar products
+shows that $H_1(V_0;\mathbb Z)\to H_1(V_e;\mathbb Z)$ is
+surjective. Thus
+\begin{equation}\label{eq:edge-homology-one-surjection}
+ H_1(T;\mathbb Z)\twoheadrightarrow H_1(V_e;\mathbb Z).
+\end{equation}
+
+\paragraph{Monotonicity and the coefficient character.}
+
+Put $N_e=\CC\times X_e$, with $T$ in a fixed fibre of its incoming
+end. Naturality and exactness of the homology sequences of the
+two pairs imply
+\begin{equation}\label{eq:edge-relative-surjection}
+ j_*:H_2(N_e,T;\mathbb Z)\twoheadrightarrow
+          H_2(N_e,V_e;\mathbb Z).
+\end{equation}
+Indeed, lift the boundary of a class on the right to $H_1(T)$.
+Its image in $H_1(N_e)$ vanishes by naturality, so exactness lifts
+it to $H_2(N_e,T)$. Subtracting its image leaves a relative class
+with zero boundary, which comes from $H_2(N_e)$ and can therefore
+be added to the chosen lift.
+
+The area and Maslov index of a Lagrangian define homomorphisms on
+relative second homology. Their restrictions along $j_*$ are the
+corresponding homomorphisms for the torus. For the Maslov index,
+this uses the splitting of the tangent bundle at the cylindrical
+end as the fixed real line in $\CC$ and $TT$; the fixed line has
+zero Maslov index. Contracting the planar factor identifies the
+source of \eqref{eq:edge-relative-surjection} with $H_2(X_e,T)$.
+This group is generated by the four coordinate hemispheres.
+Their boundaries generate $H_1(T)$, and the two hemispheres
+in either factor add to its positive sphere class. Each
+hemisphere has area $2\pi$ and Maslov index two, by the
+tangent-line calculation in \Cref{lem:torus-potential}.
+Consequently
+\[
+ \omega=\pi\mu,\qquad \mu\in2\mathbb Z
+ \quad\text{on }H_2(N_e,T).
+\]
+Surjectivity of $j_*$ proves the same statements on
+$H_2(N_e,V_e)$. In particular $V_e$ is monotone. The image of a
+torus hemisphere has Maslov index two, so its minimal Maslov
+number is two.
+
+It follows that $m_e=\mu_{V_e}/2$ is an integer-valued homomorphism
+on $H_2(N_e,V_e;\mathbb Z)$. Define
+\begin{equation}\label{eq:canonical-edge-lift}
+ \delta_{V_e}(B)=\lambda^{m_e(B)}=\lambda^{\mu(B)/2}.
+\end{equation}
+This character is multiplicative under gluing. A factor sphere
+has $m_e=2$ and weight $\lambda^2=q$, while either torus
+hemisphere has $m_e=1$ and weight $\lambda$. On each sphere end,
+$H_1(A)=0$, so its relative second homology is generated by
+absolute sphere classes. Thus the restriction is uniquely
+determined by the sphere weights and agrees with the prescribed
+end character.
+
+Finally use the product cobordism
+$V_e\times R:A''\times R\leadsto(T^e_\lambda\times R,A\times R)$,
+with the product character. It is monotone of minimal Maslov
+number two, and its three ends have zero potential. The two
+sphere ends give isomorphic Floer groups by Hamiltonian
+invariance. Applying \Cref{prop:cone} proves the implication.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\section{The vertex factor}\label{sec:vertex}
+
+Let $X=(\CP^1)^3\cong(S^2)^3$, with its product complex structure
+$J_{\mathrm{prod}}$, and put
+\[
+ L=L_\triangle=\{(u_1,u_2,u_3):u_1+u_2+u_3=0\}.
+\]
+As in \Cref{sec:reduction}, $L\cong\SO(3)\cong\RP^3$.
+It is Lagrangian: tangent vectors induced by $\xi,\zeta\in\R^3$
+satisfy
+\[
+ \sum_i\omega_{u_i}(\xi\times u_i,\zeta\times u_i)
+     =\Bigl(\sum_i u_i\Bigr)\cdot(\xi\times\zeta)=0.
+\]
+
+\begin{lemma}[Round disc regularity]\label{lem:round-disc-regularity}
+Let $L'$ be a product of triangle Lagrangians, equators and
+antidiagonals in a product of round spheres. Every Maslov-two
+holomorphic disc with boundary on $L'$ is regular, and evaluation
+at one boundary marked point is a submersion. At a constant disc
+with value $p$, the linearized operator is onto and its kernel
+consists of the constant sections with values in $T_pL'$.
+These statements also hold for a Hamiltonian image with the
+transported complex structure.
+\end{lemma}
+
+\begin{proof}
+The diagonal $\SO(3)$ action is holomorphic and Hamiltonian
+on both $(S^2)^3$ and $(S^2)^2$. The triangle Lagrangian and the
+antidiagonal are orbits of these respective actions.
+An equator is an orbit of a circle of rotations. Their products
+are therefore homogeneous Lagrangians under products of these
+compact connected groups; the complexified actions are diagonal
+M\"obius transformations and coordinate $\CC^\times$ actions.
+The regularity assertion is therefore
+\cite[Lemma~3.3.1]{EL15}.\sidenote{\raggedright
+  J.~D.~Evans and Y.~Lekili.
+  \href{https://doi.org/10.1007/s00029-014-0171-9}{%
+    \emph{Floer cohomology of the Chiang Lagrangian}}.
+  Selecta Math. (N.S.) \textbf{21} (2015), 1361--1404.}
+Indeed, the infinitesimal group actions give holomorphic
+sections of the pullback tangent bundle whose boundary values
+span the tangent space of the Lagrangian. These sections also
+make the derivative of the boundary evaluation surjective.
+For a constant disc, the linearization is the ordinary
+$\bar\partial$ operator with a constant totally real boundary
+plane. Schwarz reflection shows that its kernel consists of
+constant tangent sections; surjectivity follows from the same
+homogeneous regularity argument. Maslov-two discs are simple
+by minimality of their area.
+A Hamiltonian diffeomorphism identifies the disc equations and
+their linearizations for the transported structure, and carries
+the evaluation map to the transported evaluation map.
+\end{proof}
+
+\paragraph{The three relative intersection coordinates.}
+For $\{i,j,k\}=\{1,2,3\}$ let
+$D_i=\{u_j=u_k\}$. Since $L\cap D_i=\varnothing$, projection
+to the $j,k$ factors gives a map of pairs
+\[
+ (X,L)\longrightarrow
+ (S^2\times S^2,(S^2\times S^2)\setminus\Delta).
+\]
+The relative degree on the target is normalized to take value
+one on either positively oriented factor sphere. Its pullback
+defines the integer homomorphism
+\[
+ I_i:H_2(X,L;\mathbb Z)\longrightarrow\mathbb Z.
+\]
+Equivalently, $I_i$ is relative intersection with $D_i$, with
+its complex normal orientation.
+
+The complement of the diagonal retracts onto the antidiagonal:
+keeping $a$ fixed, normalize $(1-t)b-ta$ to move $b\ne a$
+to $-a$. The sum of the two sphere degrees vanishes on the
+antidiagonal. The relative homology sequence therefore
+descends this sum to the indicated relative group.
+In particular, if $S_i$ is the $i$th factor sphere,
+\begin{equation}\label{eq:triangle-sphere-coordinates}
+ I_i(S_i)=0,\qquad I_j(S_i)=I_k(S_i)=1.
+\end{equation}
+
+For a product-holomorphic disc, these coordinates have the usual
+local formula
+\begin{equation}\label{eq:triangle-intersection-positivity}
+ I_i(B)=\sum_{a:B_j(a)=B_k(a)}
+       \operatorname{ord}_a(z\circ B_j-z\circ B_k)\ge0.
+\end{equation}
+Boundary separation and the identity theorem make the coincidence
+set finite. Excision expresses the relative degree as the sum of
+its local indices; in a holomorphic coordinate a local index is
+the vanishing order of the difference. Multiple zeros are allowed.
+
+\paragraph{The doubled class and its three degrees.}
+Write $j:H_2(X;\mathbb Z)\to H_2(X,L;\mathbb Z)$ for the relative map.
+Since $H_2(L;\mathbb Z)=0$, exactness makes $j$ injective.
+The boundary of $2B$ vanishes because $H_1(L;\mathbb Z)=\mathbb Z/2$.
+Exactness therefore gives a unique absolute class $S(B)$ with
+\[
+ j(S(B))=2B.
+\]
+For the projection $p_i:X\to S^2$ define
+\[
+ d_i(B)=\deg((p_i)_*S(B)),
+\]
+where $\deg:H_2(S^2;\mathbb Z)\to\mathbb Z$ sends the oriented
+fundamental class to one. Injectivity of $j$ makes $S$ additive
+and natural under maps of the pair. The projection maps give
+\[
+ d_i(S_j)=2\mathbf1_{i=j}.
+\]
+For simultaneous antipodal composition, the square with each
+projection commutes and the antipodal map of $S^2$ has degree $-1$.
+Consequently $d_i(\rho_*B)=-d_i(B)$. Factor permutations similarly
+permute the three degrees.
+
+\begin{lemma}\label{lem:triangle-classes}
+Every relative class satisfies
+\[
+ \mu(B)=2\sum_i I_i(B),\qquad \omega(B)=\pi\mu(B).
+\]
+Every class with nonzero Maslov-two disc count has intersection
+vector $e_1,e_2$, or $e_3$. The total counts of these three types
+are equal.
+\end{lemma}
+
+\begin{proof}
+The normalization of relative intersection says, on every absolute
+class $s\in H_2(X;\mathbb Z)$,
+\[
+ I_i(j(s))=\deg((p_j)_*s)+\deg((p_k)_*s).
+\]
+Indeed, the diagonal class on $S^2\times S^2$ is the sum of the
+two degree classes, and $I_i$ is its pullback followed by relative
+descent. The product tangent bundle and product area form likewise give
+\[
+ \begin{aligned}
+ \mu(j(s))&=2\langle c_1(TX),s\rangle
+           =4\sum_i\deg((p_i)_*s),\\
+ \omega(j(s))&=4\pi\sum_i\deg((p_i)_*s).
+ \end{aligned}
+\]
+Apply these identities to $s=S(B)$ and cancel two. Thus
+\[
+ \begin{gathered}
+ 2I_i(B)=d_j(B)+d_k(B),\\
+ \mu(B)=2\sum_i d_i(B),\qquad
+ \omega(B)=2\pi\sum_i d_i(B).
+ \end{gathered}
+\]
+Summing the first identity gives $\sum_i I_i(B)=\sum_i d_i(B)$.
+Hence $\mu(B)=2\sum_iI_i(B)$ and $\omega(B)=\pi\mu(B)$.
+
+A Maslov-two disc has the least positive area, $2\pi$, and is
+therefore simple. By \Cref{lem:round-disc-regularity}, the product
+complex structure and every point constraint on $L$ are regular
+for these discs. Equation~\eqref{eq:triangle-intersection-positivity} then
+makes the three nonnegative intersection numbers sum to one.
+Thus every disc in the point-constrained count has one of the
+three stated types. Cyclic permutation of factors preserves
+$L$ and the product structure and cyclically permutes the types.
+A diagonal rotation returns the image of the constrained point
+to the original point. Such rotations preserve the intersection
+coordinates. These bijections give
+$n_1=n_2=n_3=:n\in\mathbb F_2$.
+\end{proof}
+
+\begin{lemma}\label{lem:triangle-lift}
+For nonzero $f_1,f_2,f_3$ in a characteristic-two field put
+\begin{equation}\label{eq:triangle-lift}
+ \begin{gathered}
+ \lambda_i=f_i^{-1},\qquad
+ b_i=\frac{\lambda_j\lambda_k}{\lambda_i}
+     =\frac{f_i}{f_jf_k},\\
+ \delta_L(B)=\prod_i\lambda_i^{d_i(B)}.
+ \end{gathered}
+\end{equation}
+The character $\delta_L$ extends
+$\chi(s)=\prod_i(\lambda_i^2)^{\deg((p_i)_*s)}$ on absolute classes.
+In particular its factor-sphere values are $q_i=\lambda_i^2$, and
+\begin{equation}\label{eq:triangle-potential}
+ m_0(L)=n(b_1+b_2+b_3)
+   =n\,\frac{(f_1+f_2+f_3)^2}{f_1f_2f_3}.
+\end{equation}
+Consequently $f_1+f_2+f_3=0$ gives $m_0(L)=0$.
+Moreover $\delta_L(\rho_*B)=\delta_L(B)^{-1}$.
+\end{lemma}
+
+\begin{proof}
+Let $r(s)=\prod_i\lambda_i^{\deg((p_i)_*s)}$ be the prescribed
+square-root character on absolute homology, and prescribe the
+sphere character $\chi(s)=r(s)^2$. Define
+\[
+ \delta_L(B)=r(S(B))=\prod_i\lambda_i^{d_i(B)}.
+\]
+Both maps in the composition are homomorphisms. Uniqueness of the
+lift gives $S(j(s))=2s$, so $\delta_L(j(s))=r(s)^2=\chi(s)$
+for every absolute class $s$.
+
+The period calculation gives
+\[
+ 2I_i(B)=d_j(B)+d_k(B),\qquad
+ d_i(B)=I_j(B)+I_k(B)-I_i(B).
+\]
+Thus a disc of intersection type $e_i$ has doubled projection
+degrees $-e_i+e_j+e_k$ and weight $b_i$.
+The three total counts are equal by \Cref{lem:triangle-classes},
+so the potential is $n(b_1+b_2+b_3)$. Putting this sum over a
+common denominator and using characteristic two gives
+\eqref{eq:triangle-potential}. Finally, naturality of the doubled absolute class under
+antipodal composition gives $d(\rho_*B)=-d(B)$ and hence
+the inverse weight.
+\end{proof}
+
+\subsection{The two intersection circles}\label{subsec:real-torus}
+
+Let $T=\mathcal E^3$, with $T_\lambda$ assigning weight
+$\lambda_i$ to each of the two hemispheres in factor $i$.
+Its potential is zero by \Cref{lem:torus-potential}.
+
+Writing equatorial points as unit complex numbers and
+$\xi=e^{2\pi i/3}$, we have
+\[
+ C_+(\theta)=(e^{i\theta},\xi e^{i\theta},\xi^2e^{i\theta}),\qquad
+ C_-(\theta)=(e^{i\theta},\xi^2e^{i\theta},\xi e^{i\theta}).
+\]
+To see that they exhaust $L\cap T$, let $a,b,c$ be unit complex
+numbers with $a+b+c=0$. Conjugation gives
+$a^{-1}+b^{-1}+c^{-1}=0$. Clearing denominators and eliminating $c$
+yields
+\[
+ b^2+ab+a^2=(b-a\xi)(b-a\xi^2)=0.
+\]
+Thus $b=a\xi$ or $b=a\xi^2$, and the third entry is forced.
+The two circles are disjoint. The intersection is clean:
+a tangent rotation of an equilateral triple is tangent to all three equators
+only when its axis is vertical. The simultaneous antipodal map $\rho$ preserves both circles and
+sends $\theta$ to $\theta+\pi$. The symplectic involution
+\[
+ P(u_1,u_2,u_3)=(u_1,u_3,u_2)
+\]
+exchanges $C_+$ and $C_-$, preserving $\theta$. The maps $P$ and
+$\rho$ commute.
+
+
+
+\subsection{A height perturbation}
+
+\begin{lemma}[Four constant chords]\label{lem:local-clean-circle}
+For $0<\varepsilon<\pi$, the Hamiltonian
+\[
+ H_\varepsilon(u_1,u_2,u_3)=\varepsilon(u_1)_x
+\]
+has exactly four chords from $L$ to $T$. They are the constant
+chords at
+\[
+ M_\pm=C_\pm(0),\qquad m_\pm=C_\pm(\pi),
+\]
+and they are nondegenerate. Moreover
+$H_\varepsilon\circ P=H_\varepsilon$ and
+$H_\varepsilon\circ\rho=-H_\varepsilon$.
+\end{lemma}
+
+\begin{proof}
+The flow rotates the first sphere about its $x$-axis through
+angle $-\varepsilon t$ and fixes the other two factors.
+For a chord with initial point $(u_1,u_2,u_3)\in L$, its endpoint
+condition makes $u_2,u_3$ equatorial. The triangle equation
+then makes $u_1$ equatorial as well. Write $u_1=(a,b,0)$.
+The height of its final point is $-b\sin\varepsilon$.
+Since $\sin\varepsilon\ne0$, one has $b=0$ and
+$u_1=\pm(1,0,0)$. These points are fixed by the flow.
+For either choice, the two ordered equatorial unit vectors
+summing to $-u_1$ give precisely the two displayed possibilities.
+Thus all four chords are constant, and there are no others.
+
+A tangent vector to $L$ at one of these points has the form
+$(\xi\times u_1,\xi\times u_2,\xi\times u_3)$.
+If its image under the time-one flow is tangent to $T$, the last
+two components have zero height. Since $u_2,u_3$ are linearly
+independent in the horizontal plane, $\xi$ must be vertical.
+The first component is then a multiple of the horizontal
+$y$-direction. Rotation through $-\varepsilon$ makes its height
+nonzero unless that multiple vanishes. Hence the linearized
+chord boundary problem has zero kernel, proving nondegeneracy.
+The two symmetry identities follow directly from the definition
+of $H_\varepsilon$.
+\end{proof}
+
+\subsection{The vertex: two commuting symmetries}
+\label{sec:antipodal-vertex}
+
+Let $K$ be a field of characteristic two, and let
+$f_1,f_2,f_3\in K^\times$ satisfy $f_1+f_2+f_3=0$.
+Suppose that $K$ has an involutive automorphism $\sigma$ such that
+\begin{equation}\label{eq:vertex-coefficient-involution}
+ \sigma(f_1)=f_1,\qquad
+ \sigma(f_2)=f_3,\qquad
+ \sigma(f_3)=f_2.
+\end{equation}
+Use the disc weights of \Cref{lem:triangle-lift} and
+\Cref{lem:torus-potential}, with $\lambda_i=f_i^{-1}$.
+
+\begin{lemma}[An isolated orbit criterion]\label{lem:isolated-forward-slice}
+Let $W$ and $Y$ be real Banach spaces, let $U\subset W$ be an open
+neighbourhood of $0$, and let $\mathcal F:U\to Y$ be $C^1$, with
+$\mathcal F(0)=0$. Suppose that $D=d\mathcal F(0)$ is Fredholm and
+surjective. Let $\ell_0\in W^*$ and $v\in\ker D$ satisfy $\ell_0(v)=1$.
+If a continuous injection
+\[
+ q:\{b\in U:\mathcal F(b)=0,\ \ell_0(b)=0\}\longrightarrow Q
+\]
+sends $0$ to an isolated point of a topological space $Q$, then
+$\operatorname{ind}D=1$.
+\end{lemma}
+
+\begin{proof}
+The restriction $D|_{\ker\ell_0}$ is surjective: if $Dw=y$, then
+$D(w-\ell_0(w)v)=y$. Its Fredholm index is $\operatorname{ind}D-1$.
+The implicit-function theorem makes the sliced zero set near $0$
+a manifold of that dimension. Continuity and injectivity of $q$
+make $0$ isolated in this zero set, so its dimension is zero.
+\end{proof}
+
+\begin{lemma}\label{lem:vertex}
+The pair $(L,T_\lambda)$ has a transverse four-generator Floer
+complex over $K$ whose differential is zero. In particular
+$\HF_\chi(L,T_\lambda)\ne0$.
+\end{lemma}
+
+\begin{proof}
+\emph{The counting data.}
+Fix $H=H_\varepsilon$ from \Cref{lem:local-clean-circle}.
+Both $P$ and $\rho$ commute with its flow. They preserve the
+ordered transverse pair $(L,T_\varepsilon)$, where
+$T_\varepsilon=(\phi_H^1)^{-1}(T)$.
+We use the Hamiltonian equation with boundary on $L$ and $T$.
+
+Choose four disjoint small closed neighbourhoods, each containing
+its chord point in its interior, permuted by $P$ and $\rho$.
+Let $\mathcal K$ be their union. On a neighbourhood of each
+component there is a primitive $\lambda$ of $\omega$,
+whose restrictions to the two boundary Lagrangians have local
+primitives $f_L$ and $f_T$. A strip contained in $\mathcal K$
+lies in one component and has the same constant chord $x$ at both
+ends. Finite energy gives sequences of transverse end slices
+on which $\|\partial_su\|_{L^2}$ tends to zero. Since $u$ tends
+uniformly to $x$ and $X_H(x)=0$, the Floer equation makes
+$\|\partial_tu\|_{L^2}$ tend to zero along the same slices.
+The integrals of the bounded form $\lambda$ over these slices
+therefore tend to zero. The two remaining boundary integrals are separately
+$f_L(x)-f_L(x)$ and $f_T(x)-f_T(x)$, so its area is zero.
+Its Hamiltonian endpoint correction is also zero. The energy
+identity therefore makes it stationary. The same local
+exactness excludes nonconstant discs contained in $\mathcal K$.
+
+Let $J_{\mathrm{prod}}$ be the round product structure. Choose
+smooth compatible data $J_t$ invariant under $P$ and
+anti-invariant under $\rho$, with
+\[
+ J_0=J_1=J_{\mathrm{prod}},\qquad
+ J_t|_{\mathcal K}=J_{\mathrm{prod}}|_{\mathcal K}.
+\]
+The round product structure satisfies all these conditions.
+Perturbations at interior times, supported outside
+$\mathcal K$, give ordinary regularity as follows.
+
+Remove the Hamiltonian by putting $v(s,t)=\phi_H^{-t}(u(s,t))$.
+For a nonstationary strip, the four maps
+\[
+ v(s,t),\quad Pv(s,t),\quad
+ \rho v(-s,t),\quad P\rho v(-s,t)
+\]
+solve the same unperturbed equation and lie in distinct translation
+classes. An equality between $v$ and a translate of $Pv$ would
+make $P$ fix an asymptotic chord. This is impossible because
+$\Fix(P)\cap L=\varnothing$: the equations
+$u_2=u_3$ and $u_1+u_2+u_3=0$ would give $\norm{u_1}=2$.
+An equality $gv(-s,t)=v(s-a,t)$, for $g=\rho$ or $P\rho$,
+would give a fixed point of $g$ at $s=a/2$.
+Both maps negate the first sphere coordinate, so neither has
+a fixed point. Applying these observations after a group action
+treats every pair of the four maps.
+
+Properties~(J4)--(J5) in the proof of
+\cite[Lemma~5.12]{KS02} concern any two nonconstant solutions
+of the same strip equation that are not translates.
+For each companion and each positive integer $N$, property~(J5)
+gives an open dense set of points avoiding its same-time image
+on $[-N,N]$. Intersect these sets with the ordinary
+time-slice-injective set and exclude all asymptotic values of
+the four maps. The resulting set is dense by Baire's theorem.
+It is also open: asymptotic convergence controls the two tails
+of each companion, and compactness controls the remaining finite
+window. Its points therefore have neighbourhoods in time and
+target disjoint from all three companion images.
+Transport this separating set back to $u$ by the Hamiltonian
+change of variables. Since $u$ leaves $\mathcal K$, a separating
+interior point can now be chosen with its value outside
+$\mathcal K$.
+
+Choose a localized variation $Y$ of the compatible structure
+near this time and target value. The variation
+\[
+ Y+P_*Y-\rho_*Y-(P\rho)_*Y
+\]
+preserves the two symmetries and the fixed round values.
+Its other three supports miss the strip, so its pairing with
+a cokernel element is the same as that of $Y$.
+Elliptic regularity and unique continuation therefore show that
+no nonzero cokernel element annihilates all such variations.
+This is the localized argument of \cite[Proposition~5.13]{KS02},
+applied to the four companion maps; the ordinary injective-point
+argument is given in \cite[Sections~4--5]{FHS95}.
+
+Use the Cayley chart
+\[
+ \begin{gathered}
+ J_C=J_{\mathrm{prod}}(I+C)(I-C)^{-1},\\
+ C=C^*,\qquad CJ_{\mathrm{prod}}+J_{\mathrm{prod}}C=0,\qquad \|C\|<1,
+ \end{gathered}
+\]
+where the adjoint and norm use the round product metric.
+Choose a countable family of smooth self-adjoint fields anticommuting
+with $J_{\mathrm{prod}}$, dense in the uniform norm among such fields
+with the prescribed support. Form a weighted $\ell^2$-sum whose
+weights ensure convergence in every $C^k$ norm. Symmetrize this
+coefficient map and restrict the parameters to a small ball. This
+gives a smooth family on a separable Hilbert space, with the
+prescribed symmetries and frozen values.
+The differential of the Cayley chart is a fibrewise isomorphism.
+Thus, at every parameter, uniform density of the coefficient fields
+gives uniform density of the allowed structure variations.
+
+Every member of the family is round near the same four constant
+chords. Their asymptotic operators are therefore independent of
+the parameter and have a common positive spectral gap. Choose
+one positive exponential weight $\delta$ below this gap and the
+end-decay bounds. This weight is fixed for the whole family.
+For a strip $u$, write $D_u:W^{1,4}_\delta\to L^4_\delta$ for
+its Fredholm linearization. A single compact window suffices
+throughout a neighbourhood of $u$. Indeed, choose $a>0$ so that
+the closed $3a$-ball about each chord point lies in the interior
+of $\mathcal K$. Uniform convergence gives $S>0$ such that each
+tail of $u$ lies within distance $a$ of its limiting chord for
+$|s|>S$. If a nearby map $v$ satisfies
+$\sup_{s,t}d(v(s,t),u(s,t))<a$, its tails also lie in
+$\mathcal K$. Sobolev embedding and the local tubular coordinates
+ensure this uniform bound after shrinking the $W^{1,4}_\delta$
+chart. All members of the parameter family agree with
+$J_{\mathrm{prod}}$ on these tails.
+
+Consequently the physical residuals for the parameterized and
+reference structures differ only on $[-S,S]\times[0,1]$,
+throughout this same chart. Multiplying their difference by a
+smooth longitudinal cutoff equal to one on $[-S,S]$ leaves the
+equation unchanged. A structure variation $Y$ contributes
+$A_u(Y)=Y_t(u)(\partial_tu-X_H)$, and
+\[
+ \|A_u(Y)\|_{L^4_\delta}\le C_{u,\delta}\|Y\|_{C^0}.
+\]
+If $Y_p$ is the structure variation associated to a parameter
+direction $p$, its derivative in the strip equation is
+$B_up=A_u(Y_p)$. Uniform approximation therefore gives approximation
+in $L^4_\delta$. The range of $D_u$ is closed, and its
+cokernel $Q_u$ is finite-dimensional. The preceding annihilator argument and density
+show that no nonzero functional on $Q_u$ vanishes on all parameter
+directions. The image of $B_u$ in $Q_u$ is a linear subspace,
+so it is all of $Q_u$. The universal linearization is therefore
+surjective. Apply Sard--Smale in a countable cover by the usual
+exponentially weighted strip charts. This gives regularity for all
+nonstationary strips within the prescribed class of data.
+The height rotation preserves the round complex structure.
+Near each stationary strip, pulling back by this rotation
+therefore reduces the linearized equation to a constant strip
+operator with two transverse Lagrangian boundary planes.
+After a unitary change of coordinates it splits into scalar
+strip operators with nonzero boundary angles. Their Fourier
+expansions give bounded inverses, also for exponential weights
+smaller than the least angular gap. Thus the stationary strips
+are regular of index zero.
+
+\emph{The grading and the symmetry maps.}
+Orient $L$ by its identification with $\SO(3)$, orient $T$
+as a product of circles, and transport this orientation to
+$T_\varepsilon$. On $L$, the factor swap is right multiplication
+by a half-turn about the first vector of a reference triangle.
+The antipode is right multiplication by a half-turn about its
+normal. Both preserve orientation. On $T$, the map $P$ reverses
+orientation by exchanging two circle factors, whereas $\rho$
+is a translation and preserves orientation. Their commutation
+with the flow gives the same signs on $T_\varepsilon$.
+Finally, $P$ preserves ambient orientation and $\rho$ reverses
+it. Hence each map reverses the oriented intersection sign.
+The mod-two Fredholm index is the difference of the oriented
+intersection gradings; see \cite{RS95,Sa99}.
+After an overall shift the four degrees are therefore
+\[
+ \deg M_+=\deg m_-=0,\qquad
+ \deg m_+=\deg M_-=1.
+\]
+
+Give the strip maps the compact-open topology on the compactified
+strip square. Both symmetries act continuously on the space of
+nonstationary strips. The factor swap commutes
+with longitudinal translation. Antipodal reversal,
+\begin{equation}\label{eq:antipodal-strip-reversal}
+ r(u)(s,t)=\rho\bigl(u(-s,t)\bigr),
+\end{equation}
+changes a translation by $a$ into a translation by $-a$.
+Their inverses have the same continuity properties, so both
+maps induce homeomorphisms of the translation quotients.
+They therefore preserve the isolated orbits. We verify their
+grading by applying \Cref{lem:isolated-forward-slice}.
+
+Fix a nonstationary strip $u$ whose translation class is isolated.
+Use a boundary-adapted chart $b\mapsto u_b$ on an exponentially
+weighted $W^{1,p}$ space, with $p>2$ and a sufficiently small
+positive weight. Exponential decay \cite{RS01} puts the translation
+vector $\partial_su$ in this space, and differentiating the equation
+gives $D_u\partial_su=0$. Choose a smooth covector field $\beta$
+along $u$, supported in a compact subset of the strip interior, such that
+\[
+ \ell_0(b)=\int_{\R\times[0,1]}\beta(b)\,ds\,dt,
+ \qquad \ell_0(\partial_su)=1.
+\]
+The fibrewise inverse of the tubular coordinates on the support
+of $\beta$ defines a continuous phase $\Phi$ on nearby strip maps,
+with $\Phi(u_b)=\ell_0(b)$.
+For $u^a(s,t)=u(s+a,t)$, its shift derivative satisfies
+$\left.\frac{d}{da}\Phi(u^a)\right|_{a=0}=1$.
+The derivative remains continuous in the compact-open map
+topology: after translating the integration variable, it falls
+on the smooth compactly supported kernel defining the phase.
+The shift derivative is positive on a smaller neighbourhood.
+Strict monotonicity and the intermediate value theorem give a
+unique small shift to the phase-zero slice, depending continuously
+on the map. Translation acts freely on nonstationary strips.
+Continuity and compactness therefore exclude shifts in any fixed
+compact interval away from zero from identifying two sufficiently
+close maps. Uniform closeness on the compactified square also
+excludes sufficiently large shifts: on a fixed interior window
+the shifted map approaches an end chord, whereas $u$ has two
+distinct values at the same transverse time. Elliptic regularity
+and the weighted end estimates show that nearby zeros of the strip
+section define finite-energy strips. The zeros with $\ell_0(b)=0$ therefore map
+continuously and injectively to the translation quotient.
+\Cref{lem:isolated-forward-slice}
+now gives $\operatorname{ind}D_u=1$. Both symmetries therefore
+preserve the isolated fibres, and every strip in those
+fibres has the required index and grading.
+
+\emph{Finite vertex counts.}
+Every rigid strip has index one. Equation~\eqref{eq:fixed-index-energy}
+therefore gives one energy on each fixed-end rigid fibre.
+In its compactification, every nonstationary strip component has
+index at least one: its operator is onto and its kernel contains
+the nonzero translation vector. A stationary strip has index zero.
+A nonconstant disc contributes at least two to the total index,
+and a nonconstant sphere contributes at least four. Index
+additivity excludes bubbling and leaves exactly one nonstationary
+strip component. Monotone compactness \citep{Oh93,Oh95} makes
+the full zero-dimensional quotient compact, hence finite.
+We use its finite count \eqref{eq:finite-strip-count} over $K$.
+The square identity of \Cref{sec:intersection} gives $D^2=0$.
+
+\emph{The weights.}
+Use the three doubled projection degrees on $L$ and the three
+coordinate half-Maslov indices on $T$. Their restrictions to absolute
+classes are the same doubled sphere degrees. The labelled-chain
+construction of \Cref{sec:intersection}, with coefficient group $\Z^3$,
+gives one evaluation $\mathscr E_{\mathbb Z}$ with these restrictions.
+For an open labelled class $a$, define
+\[
+ w(a)=\prod_{i=1}^3 f_i^{-\mathscr E_{\mathbb Z}(a)_i}.
+\]
+
+\emph{Antipodal cancellation on each circle.}
+Antipodal composition negates the sphere and both relative
+degree characters. For the triangle this is naturality of the
+doubled absolute class; for the torus it is the sign change of
+the coordinate Maslov indices. Longitudinal reversal also
+reverses the oriented labelled class, so
+$[r(u)]=-\rho_*[u]$.
+Consequently $a\mapsto w(-\rho_*a)$ and $a\mapsto w(a)$
+have the same sphere and disc restrictions. Their ratio is
+constant on classes with the same end chain. For every ordered
+pair $x,y$ there is therefore a unit $c_{xy}\in K^\times$,
+independent of $u$, such that
+\begin{equation}\label{eq:vertex-reversal-relation}
+ w(r(u))=c_{xy}w(u)\qquad(u:x\to y).
+\end{equation}
+
+If $y=\rho x$, reversal is an involution of this same strip
+fibre. Its action on translation classes is free: a translated
+fixed representative would give a fixed point of $\rho$ at
+its longitudinal midpoint. If the fibre is empty its count
+is zero. Otherwise apply \eqref{eq:vertex-reversal-relation}
+twice to one strip. Its weight is a unit, so $c_{xy}^2=1$.
+In the characteristic-two field $K$ this gives
+$(c_{xy}+1)^2=0$, hence $c_{xy}=1$.
+Reversal thus partitions the finite fibre into pairs of equal
+weight. Its count is zero. This applies in both directions on
+both intersection circles.
+
+\emph{The factor swap.}
+The automorphism $\sigma$ fixes $\lambda_1$ and exchanges
+$\lambda_2,\lambda_3$. Naturality of the doubled projection
+degrees and the torus half-Maslov indices gives
+\[
+ \delta_L(P_*B)=\sigma\bigl(\delta_L(B)\bigr),
+ \qquad
+ \delta_T(P_*B)=\sigma\bigl(\delta_T(B)\bigr).
+\]
+The same identity holds for the sphere character. Hence
+$a\mapsto w(P_*a)$ and $a\mapsto\sigma(w(a))$ agree on closed
+labelled classes. For each ordered pair of ends, the closed-class
+comparison gives a unit $b_{xy}\in K^\times$ such that
+\[
+ w(Pu)=b_{xy}\,\sigma(w(u))\qquad(u:x\to y).
+\]
+Summing over the finite strip fibres gives the same relation
+between their counts.
+
+The same-circle coefficients are zero, and parity leaves
+\begin{equation}\label{eq:vertex-central-differential}
+ \begin{aligned}
+ DM_+&=s_2M_-,&\qquad DM_-&=s_4M_+,\\
+ Dm_+&=s_1m_-,&\qquad Dm_-&=s_3m_+.
+ \end{aligned}
+\end{equation}
+The diagonal entries of $D^2=0$ give
+\begin{equation}\label{eq:vertex-cross-product}
+ s_1s_3=0,\qquad s_2s_4=0.
+\end{equation}
+Since $P$ exchanges the two minima and the two maxima, its
+bijections of the finite strip fibres give units
+$a,b\in K^\times$
+with
+\begin{equation}\label{eq:vertex-swap-relations}
+ s_3=a\,\sigma(s_1),\qquad s_4=b\,\sigma(s_2).
+\end{equation}
+Since $K$ is a field and $\sigma$ is injective,
+$s_1=s_2=0$, and then $s_3=s_4=0$. Thus $D=0$.
+By \eqref{eq:pair-weight}, a different compatible evaluation
+conjugates the differential by diagonal units and preserves its
+vanishing. The four generators therefore give nonzero
+Floer cohomology.
+\end{proof}
+
+
+\Needspace{8\baselineskip}
+
+\section{Proof of the main theorem}\label{sec:proof}
+
+By \Cref{lem:cubic-reduction}, it suffices to construct an $S^2$-flow
+on a nonempty loopless bridgeless cubic graph $G=(V,E)$.
+Order its edges as $e_0,\ldots,e_{m-1}$, and choose a circuit
+$C_j$ containing $e_j$. Introduce independent variables
+$U_0,\ldots,U_{m-1}$ and put
+\[
+ K=\Ftwo(U_0,\ldots,U_{m-1}),\qquad
+ f_e=\sum_{j:e\in C_j}U_j.
+\]
+Every circuit uses zero or two incident edges at a vertex, so
+$f_1+f_2+f_3=0$ there. The coefficient of $U_j$ in $f_{e_j}$
+is one; thus every $f_e$ is nonzero.
+
+We verify the coefficient symmetry required in \Cref{lem:vertex}.
+At a vertex, regard $f_1,f_2,f_3$ as linear forms on $\Ftwo^m$.
+There is a vector $w\in\Ftwo^m$ such that
+\[
+ f_1(w)=0,\qquad f_2(w)=f_3(w)=1.
+\]
+Indeed, if one of the chosen circuits contains both the second
+and third edges, its coordinate vector works. Otherwise, the chosen
+circuit through the second edge uses the first and second edges,
+and the chosen circuit through the third uses the first and third.
+The sum of their coordinate vectors then works.
+Define a substitution on the polynomial ring by
+\[
+ \sigma(U_j)=U_j+w_jf_1.
+\]
+For every linear form $g$, this gives
+$\sigma(g)=g+g(w)f_1$. Consequently
+\[
+ \sigma(f_1)=f_1,\qquad
+ \sigma(f_2)=f_3,\qquad
+ \sigma(f_3)=f_2,
+\]
+and $\sigma^2(U_j)=U_j$. The substitution is therefore an
+involutive automorphism of the polynomial ring and extends to an
+involution of $K$. Only the three incident weights enter the
+vertex characters, so this involution may be chosen separately
+at each vertex.
+
+Put $\lambda_e=f_e^{-1}$ and $q_e=\lambda_e^2$ for every $e\in E$. On
+$M=(S^2)^{\mathcal H}$ assign the weight $q_e$ to both half-edge sphere factors of
+each edge $e$. This defines the sphere character $\chi$. Grouping the half-edges by vertices and by
+edges gives two product decompositions
+\[
+  M=\prod_{v\in V}X_v=\prod_{e\in E}X_e,\qquad
+  X_v\cong(S^2)^3,\quad X_e\cong S^2\times S^2,
+\]
+and $\chi$ is the product of its restrictions in either one.
+
+\paragraph{Integral coefficient characters.}
+There is a single integral construction of all the graph weights.
+The chosen orientation identifies $\mathcal H$ with
+$E\times\{0,1\}$, where $0$ denotes the initial endpoint.
+For $S\subseteq E$, put
+\[
+ Y_S=\prod_{e\in S}A_e\times\prod_{e\notin S}(\mathcal E\times\mathcal E).
+\]
+For $a\in H_2(M;\mathbb Z)$ define
+\[
+ D_M(a)_e=2\bigl(\deg((p_{e,0})_*a)+\deg((p_{e,1})_*a)\bigr).
+\]
+This is a homomorphism to $\mathbb Z^E$ defined by the sphere
+projections.
+
+\begin{lemma}\label{lem:graph-integral-weights}
+The pairs $(M,L_V)$ and $(M,Y_S)$, for every $S\subseteq E$,
+have integral degree characters $D_V,D_S$ extending $D_M$.
+They determine one common labelled-chain evaluation
+$\mathscr E_{\mathbb Z}:\mathcal P\to\mathbb Z^E$.
+For every nonzero assignment $f:E\to K^\times$, the weights
+\begin{equation}\label{eq:graph-integer-weights}
+ \nu(u)=-\mathscr E_{\mathbb Z}([u]),\qquad
+ w_f(u)=\prod_{e\in E}f_e^{\nu(u)_e}
+\end{equation}
+restrict to the vertex, torus and antidiagonal characters used above.
+The exponent vector $\nu(u)$ is independent of $f$.
+\end{lemma}
+
+\begin{proof}
+At each vertex choose a numbering of its three incident half-edges.
+For $d\in\mathcal H$, write $v(d)$ for its vertex and $i(d)$ for its number.
+Let $p_v:M\to X_v$ be the three-coordinate projection, and
+let $d_i$ be the doubled projection degree of
+\Cref{lem:triangle-lift}. Define
+\[
+ D_V(B)_e=\sum_{b=0}^1
+ d_{i(e,b)}\bigl((p_{v(e,b)})_*B\bigr).
+\]
+Each projection is a map of the pairs. On an absolute class,
+the doubled degree is twice the corresponding sphere degree, so
+$D_V$ restricts to $D_M$.
+
+For $e\in S$, the map of pairs
+\[
+ (M,Y_S)\longrightarrow
+ (S^2\times S^2,(S^2\times S^2)\setminus\Delta),
+ \qquad x\longmapsto(x_{e,0},x_{e,1}),
+\]
+is defined because antipodal unit vectors are distinct. Let $I_e$
+be its relative diagonal degree. For $e\notin S$, let
+$J_{e,b,\pm}$ be the relative degree obtained by fixing one of the
+two poles and projecting to $x_{e,b}$, as in the torus construction.
+Set
+\[
+ D_S(B)_e=
+ \begin{cases}
+  2I_e(B),& e\in S,\\
+  \displaystyle\sum_{b=0}^1(J_{e,b,-}(B)+J_{e,b,+}(B)),&e\notin S.
+ \end{cases}
+\]
+The diagonal degree of an absolute class is the sum of its two
+projection degrees. Each pole degree of an absolute class is the
+corresponding sphere degree. Thus $D_S$ also restricts to $D_M$,
+for every stage $S$.
+
+The vertex constraint is a product of the connected triangle Lagrangians;
+every $Y_S$ is a product of spheres and circles. They are connected,
+and $H_1(M;\mathbb Z)=0$. Consequently their relative first homology
+groups vanish. Apply the integral Kronecker isomorphisms from
+\Cref{sec:intersection} with coefficient group $\mathbb Z^E$.
+The degree characters give relative cohomology classes lifting
+one ambient class. Retain all the labels $L_V,Y_S$ simultaneously and
+apply the labelled-chain construction once, obtaining $\mathscr E_{\mathbb Z}$.
+
+Include a single factor by holding all other coordinates at fixed
+points of the corresponding Lagrangians. Every inactive projection of
+pairs then factors through $(\{*\},\{*\})$, whose relative second
+homology is zero. The surviving disc character is the doubled projection
+degree, the two pole degrees, or twice the antidiagonal degree,
+respectively. Substitution of $\lambda_e=f_e^{-1}$ therefore gives the
+disc characters used in the local proofs.
+
+At the all-equator stage, grouping the half-edges by vertices identifies
+both relative characters with the products of the vertex-factor
+characters. Use these characters in the product comparison of
+\Cref{sec:intersection}; all weights and counts lie in $K$.
+At fixed ends, the weight of an inserted strip differs from its
+factor weight by one common unit. The vanishing factor counts
+therefore give vanishing counts with the graph coefficients.
+A cut adds the labelled classes, so it adds $\nu$ and multiplies
+the weights. A stationary strip has zero labelled class, including
+when its Hamiltonian chord is nonconstant, and hence $\nu=0$.
+\end{proof}
+
+The same construction applies to one edge comparison in
+$N=\CC\times M$. Write $\mathcal V_e=V_e\times R$ for its product cobordism. By \eqref{eq:edge-relative-surjection},
+$m_e=\mu_{V_e}/2$ is an integral character on
+$H_2(\CC\times X_e,V_e;\mathbb Z)$. For the $e$th component use
+the projection of pairs
+$(N,\mathcal V_e)\to(\CC\times X_e,V_e)$ followed by $m_e$;
+for every other component use its unchanged diagonal or pole
+pair maps. The resulting character restricts on absolute classes
+to $D_M\circ(\operatorname{pr}_M)_*$ and has the required
+characters on all three ends, using the stated Hamiltonian
+identification for $A''$.
+
+Let $\alpha\in H^2(M;\mathbb Z^E)$ be the ambient class determined by
+$D_M$, and let $\beta_V\in H^2(M,L_V;\mathbb Z^E)$ be its relative lift
+constructed above. The cobordism $\mathcal V_e$ is connected and
+$H_1(N;\mathbb Z)=0$. Hence $H_1(N,\mathcal V_e;\mathbb Z)=0$, and
+the integral Kronecker isomorphism gives a relative lift
+$\beta_{\mathcal V_e}$ of $\operatorname{pr}_M^*\alpha$ from the
+preceding character.
+
+For the fixed transverse image $P'=\phi(L_V)$ in \Cref{prop:cone},
+put $\mathcal Q=\CC\times P'$. Pull back $\beta_V$ along the map of pairs
+\[
+ q:(N,\mathcal Q)\longrightarrow(M,L_V),\qquad
+ q(z,x)=\phi^{-1}(x).
+\]
+Since $\phi$ is homotopic to the identity, the class
+$\beta_{\mathcal Q}=q^*\beta_V$ also restricts to
+$\operatorname{pr}_M^*\alpha$. Its character is
+$D_{\mathcal Q}(B)=D_V(q_*B)$. Every moving test boundary
+$\Gamma_s\times P'$ lies in $\mathcal Q$, so one representative of
+$\beta_{\mathcal Q}$ provides the lower-side primitive throughout
+the comparison. The labelled-chain construction permits this
+boundary subset even though it is not Lagrangian.
+For each $z\in\CC$, the fibre inclusion $i_z(x)=(z,x)$ satisfies
+\[
+ i_z^*\beta_{\mathcal Q}=(\phi^{-1})^*\beta_V.
+\]
+Thus every end recovers the transported vertex character.
+The two relative lifts over $\operatorname{pr}_M^*\alpha$ provide one
+labelled evaluation. On the moving lower boundary its primitive
+is pulled back from $P'$. Evaluating its integer exponents at
+$f_e$, as in \eqref{eq:graph-integer-weights}, gives the weights
+used in \Cref{prop:cone}. Their multiplicativity follows from the
+same labelled-chain identity throughout the comparison.
+
+
+\begin{theorem}\label{thm:intersection}
+With these sphere weights, $L_V$ and $L_E$ carry disc weights with
+vanishing disc potential, and
+\[
+  \HF_\chi(L_V,L_E)\neq0 .
+\]
+In particular $L_V\cap\phi(L_E)\ne\varnothing$ for every Hamiltonian
+diffeomorphism $\phi$ of $M$.
+\end{theorem}
+
+\begin{proof}
+\emph{The weighted Lagrangians.} At a vertex $v$ with incident edges $e_1,e_2,e_3$ the
+values $f_i=f_{e_i}$ satisfy $f_1+f_2+f_3=0$. \Cref{lem:triangle-lift}
+gives the disc weight on the factor $L_{\triangle,v}\subset X_v$, with potential
+zero by \eqref{eq:triangle-potential}. On an edge both factors carry the
+weight $q_e$, and \Cref{lem:edge} gives the disc weight on $A_e\subset X_e$,
+with potential zero. Pulling back along the coordinate projections and
+multiplying gives disc weights on $L_V=\prod_vL_{\triangle,v}$ and
+$L_E=\prod_eA_e$. The product formula for the potentials gives
+$m_0(L_V)=m_0(L_E)=0$. Both are compact, connected, orientable and
+monotone, with minimal Maslov number at least two, by
+\Cref{lem:triangle-classes,lem:edge}.
+
+Let $T=\prod_{h\in\mathcal H}\mathcal E$ be the Clifford torus and $T_\lambda$ the weighted Lagrangian
+whose two hemisphere discs in the factor of a half-edge of $e$ both
+have weight $\lambda_e$. It is the product of the weighted Lagrangians
+$T_{\lambda,v}\subset X_v$ of \Cref{subsec:real-torus}, and also the
+product of the weighted Lagrangians $T^e_{\lambda_e}\subset X_e$ of \Cref{sec:edge}.
+Its potential is zero.
+
+\emph{Nonvanishing for the torus.} The coefficient involution constructed
+at each vertex satisfies the hypotheses of \Cref{lem:vertex}. Thus each
+vertex factor has four generators and differential zero. Use split regular
+data. Formula~\eqref{eq:product-differential} makes the global
+differential zero as well. Its generator set is a nonempty product
+of four-element sets, so
+\begin{equation}\label{eq:torus-nonvanishing}
+ \HF_\chi(L_V,T_\lambda)\ne0.
+\end{equation}
+
+\emph{From the torus to $L_E$.} For $0\le k\le m$ put
+\[
+  Y_k=\prod_{j<k}A_{e_j}\times\prod_{j\ge k}T^{e_j}_{\lambda_{e_j}},
+\]
+so that $Y_0=T_\lambda$ and $Y_m=L_E$. Each $Y_k$ is an orientable weighted Lagrangian
+with potential zero. Suppose that $\HF_\chi(L_V,Y_{k+1})=0$ for some
+$k<m$. Write $M=X_{e_k}\times M'$, where $M'$ is the product of the
+other edge factors, and
+\[
+  Y_{k+1}=A_{e_k}\times R,\qquad
+  Y_k=T^{e_k}_{\lambda_{e_k}}\times R,
+\]
+where $R\subset M'$ is the product of the remaining factors, an
+orientable weighted Lagrangian with $m_0(R)=0$. \Cref{lem:edge-triangle}, applied
+with $P=L_V$, gives $\HF_\chi(L_V,Y_k)=0$. By descending induction,
+$\HF_\chi(L_V,L_E)=0$ would imply $\HF_\chi(L_V,T_\lambda)=0$, which
+contradicts \eqref{eq:torus-nonvanishing}.
+
+The last assertion follows from Hamiltonian invariance and vanishing for disjoint weighted Lagrangians.
+\end{proof}
+
+\begin{proof}[Proof of \Cref{thm:main}]
+By \Cref{thm:intersection}, $L_V\cap L_E\neq\varnothing$. By the encoding
+in \Cref{sec:reduction}, any point of $L_V\cap L_E$ yields an $S^2$-flow
+on $G$.
+\end{proof}
+
+\Needspace{8\baselineskip}
+
+\section{Consequences}\label{sec:consequences}
+
+\subsection{Prescribed edge rotations}\label{subsec:rotations}
+
+\begin{corollary}\label{cor:gauge}
+Let $G=(V,E)$ be a loopless bridgeless cubic graph with an arbitrary
+orientation, and assign a rotation $h_e\in\SO(3)$ to each edge $e\in E$.
+Then there exist unit vectors $x(e)\in S^2$ ($e\in E$) such that at every
+vertex $v\in V$,
+\[
+  \sum_{e\text{ out of }v}x(e)-\sum_{e\text{ into }v}h_e x(e)=0.
+\]
+\end{corollary}
+
+\begin{proof}
+If $E=\varnothing$ there is nothing to prove; assume $G$ is nonempty. For
+each edge $e\in E$ oriented from $v$ to $w$, replace the antidiagonal
+factor $A_e\subset S^2\times S^2$ by the twisted graph
+\[
+  A_{e,h}=\{(a,-h_ea):a\in S^2\}.
+\]
+Every proper rotation $h_e\in\SO(3)$ acts on $S^2$ as a Hamiltonian
+diffeomorphism (generated by the height function along its rotation axis),
+so $\id_{S^2}\times h_e$ is a Hamiltonian diffeomorphism of $S^2\times S^2$
+carrying $A_e$ to $A_{e,h}$. Hence $L_{E,h}=\prod_{e\in E}A_{e,h}$ is the
+image of $L_E$ under a Hamiltonian diffeomorphism of $M=(S^2)^{\mathcal H}$. The Hamiltonian nondisplaceability conclusion of
+\Cref{thm:intersection} gives $L_V\cap L_{E,h}\neq\varnothing$. Setting
+$x(e)=u_{v,e}$ for a point $u\in L_V\cap L_{E,h}$ gives
+$u_{w,e}=-h_ex(e)$, and the defining equation of $L_V$ at each vertex
+yields the claimed conservation identity.
+\end{proof}
+
+Restricting the edge transformations to orientation-preserving rotations in
+$\SO(3)$ is essential. On the theta graph consisting of two vertices joined
+by three parallel edges all oriented in the same direction, the assignment
+$h_1=h_2=I$ and $h_3=-I\in\operatorname{O}(3)\setminus\SO(3)$ forces both
+$x_1+x_2+x_3=0$ and $x_1+x_2-x_3=0$, implying $x_3=0$ and leaving no
+unit-vector solution.
+
+\subsection{Real algebraic coordinates}\label{subsec:algebraic}
+
+\begin{corollary}\label{cor:algebraic}
+Every finite bridgeless graph admits an $S^2$-flow whose edge vectors have
+coordinates in the field $\overline{\Q}\cap\R$ of real algebraic numbers.
+\end{corollary}
+
+\begin{proof}
+Fix an orientation of $G=(V,E)$, and for each $e\in E$ write
+$x(e)=(x_{e,1},x_{e,2},x_{e,3})\in\R^3$. An $S^2$-flow is a solution to the
+finite system of polynomial equations with integer coefficients given by
+\eqref{eq:kirchhoff} together with
+\[
+  x_{e,1}^2+x_{e,2}^2+x_{e,3}^2=1\qquad(e\in E).
+\]
+By \Cref{thm:main}, this system has a solution in $\R^{3|E|}$. By the
+Tarski transfer principle for real closed fields
+\bothcite{BCR98}, Chapter~5, it also admits a solution
+in $(\overline{\Q}\cap\R)^{3|E|}$.
+\end{proof}
+
+Effective quantifier elimination, for example cylindrical algebraic
+decomposition with sample-point extraction, therefore gives an algorithm
+that returns an exact $S^2$-flow for every finite bridgeless graph.
+
+\Needspace{8\baselineskip}
+\section{An open conjecture}\label{sec:conjecture}
+
+\Cref{cor:algebraic} leaves open how small a subfield of
+$\overline{\Q}\cap\R$ suffices for the coordinates of an $S^2$-flow. Let
+$\mathcal{R}_{\surd}\subset\overline{\Q}\cap\R$ denote the smallest
+subfield of $\R$ closed under taking real square roots
+$a\mapsto\sqrt{a}$ ($a\ge 0$); equivalently, $\mathcal{R}_{\surd}$ is the
+field of real constructible numbers, whose elements lie in finite towers of
+real quadratic extensions of $\Q$.
+
+\begin{conjecture}[Constructible $S^2$-flow conjecture]\label{conj:constructible}
+Every finite bridgeless graph admits an $S^2$-flow with coordinates in
+$\mathcal{R}_{\surd}$.
+\end{conjecture}
+
+By the proof of \Cref{lem:cubic-reduction} (assigning a rational unit
+vector such as $(1,0,0)$ to each loop), \Cref{conj:constructible} is
+equivalent to its restriction to finite loopless bridgeless cubic graphs.
+A graph with a nowhere-zero $4$-flow has a nowhere-zero
+$(\mathbb Z/2\mathbb Z)^2$-flow by Tutte's group-flow theorem
+\citep{Tu54}; see also \citep[Theorem~3]{Th14}.
+Composing this flow with the three nonzero linear functionals
+on $(\mathbb Z/2\mathbb Z)^2$ gives three even subgraphs,
+and each edge belongs to exactly two of them. Eulerian orientations give
+circulations $c_1,c_2,c_3\in\{0,\pm1\}^E$, with two nonzero
+entries on each edge. Hence $(c_1,c_2,c_3)/\sqrt{2}$ is an
+$S^2$-flow over $\Q(\sqrt{2})$. This proves
+\Cref{conj:constructible} for all graphs with a nowhere-zero
+$4$-flow, including all $3$-edge-colorable cubic graphs.
+The real quadratic tower in \Cref{conj:constructible} and its
+length may depend on the graph.
+
+\setlength{\bibsep}{0pt}
+% Keep reference text explicit for source-based bibliography extractors.
+\begin{thebibliography}{GKMRR25}
+\bibitem[BC13]{BC13}%
+  P.~Biran and O.~Cornea.
+  \href{https://doi.org/10.1090/S0894-0347-2012-00756-5}{%
+    \emph{Lagrangian cobordism.~I}}.
+  J.~Amer. Math. Soc. \textbf{26} (2013), 295--340.
+\bibitem[BCR98]{BCR98}%
+  J.~Bochnak, M.~Coste and M.-F.~Roy.
+  \href{https://doi.org/10.1007/978-3-662-03718-8}{%
+  \emph{Real algebraic geometry}}.
+  Ergeb. Math. Grenzgeb. (3), vol.~36, Springer-Verlag, Berlin, 1998.
+\bibitem[BJJ83]{BJJ83}%
+  J.-C.~Bermond, B.~Jackson and F.~Jaeger.
+  \href{https://doi.org/10.1016/0095-8956(83)90056-4}{%
+    \emph{Shortest coverings of graphs with cycles}}.
+  J.~Combin. Theory Ser.~B \textbf{35} (1983), 297--308.
+\bibitem[CO06]{CO06}%
+  C.-H.~Cho and Y.-G.~Oh.
+  \href{https://doi.org/10.4310/AJM.2006.v10.n4.a10}{%
+    \emph{Floer cohomology and disc instantons of Lagrangian torus
+    fibers in Fano toric manifolds}}.
+  Asian J. Math. \textbf{10} (2006), 773--814.
+\bibitem[EL15]{EL15}%
+  J.~D.~Evans and Y.~Lekili.
+  \href{https://doi.org/10.1007/s00029-014-0171-9}{%
+    \emph{Floer cohomology of the Chiang Lagrangian}}.
+  Selecta Math. (N.S.) \textbf{21} (2015), 1361--1404.
+\bibitem[FHS95]{FHS95}%
+  A.~Floer, H.~Hofer and D.~Salamon.
+  \href{https://doi.org/10.1215/S0012-7094-95-08010-7}{%
+  \emph{Transversality in elliptic Morse theory for the symplectic action}}.
+  Duke Math. J. \textbf{80} (1995), 251--292.
+\bibitem[GKMRR25]{GKMRR25}%
+  L.~G\'aborik, S.~Kurz, G.~Mazzuoccolo, J.~Rajn\'ik and F.~Rieg.
+  \href{https://arxiv.org/abs/2510.22234}{%
+    \emph{Manhattan and Chebyshev flows}}.
+  arXiv:2510.22234 (2025).
+\bibitem[Ha02]{Ha02}%
+  A.~Hatcher. \href{https://pi.math.cornell.edu/~hatcher/AT/AT.pdf}{%
+  \emph{Algebraic topology}}. Cambridge University Press, Cambridge, 2002.
+\bibitem[HMM26]{HMM26}%
+  H.~Houdrouge, B.~Miraftab and P.~Morin.
+  \href{https://arxiv.org/abs/2602.21526}{%
+    \emph{2-dimensional unit vector flows}}.
+  arXiv:2602.21526 (2026).
+\bibitem[Ja07]{Ja07}%
+  K.~Jain.
+  \href{https://www.openproblemgarden.org/op/unit_vector_flows}{%
+    \emph{Unit vector flows}}.
+  Open Problem Garden (2007).
+\bibitem[KS02]{KS02}%
+  M.~Khovanov and P.~Seidel.
+  \href{https://doi.org/10.1090/S0894-0347-01-00374-5}{%
+  \emph{Quivers, Floer cohomology, and braid group actions}}.
+  J.~Amer. Math. Soc. \textbf{15} (2002), 203--271.
+\bibitem[LLLS26a]{LLLS26a}%
+  C.~Li, J.~Li, R.~Luo and B.~Su.
+  \href{https://arxiv.org/abs/2601.12036}{%
+    \emph{High-dimensional $p$-normed flows}}.
+  arXiv:2601.12036 (2026).
+\bibitem[LLLS26b]{LLLS26b}%
+  C.~Li, J.~Li, R.~Luo and B.~Su.
+  \href{https://arxiv.org/abs/2608.18725}{%
+    \emph{Reduction operations and characterizations of $S^1$-flows
+    in graphs}}.
+  arXiv:2608.18725 (2026).
+\bibitem[MMRT23]{MMRT23}%
+  D.~Mattiolo, G.~Mazzuoccolo, J.~Rajn\'ik and G.~Tabarelli.
+  \href{https://doi.org/10.1007/s40879-023-00694-1}{%
+    \emph{On $d$-dimensional nowhere-zero $r$-flows on a graph}}.
+  Eur.~J.~Math. \textbf{9} (2023), Article~101.
+\bibitem[MMRT26]{MMRT26}%
+  D.~Mattiolo, G.~Mazzuoccolo, J.~Rajn\'ik and G.~Tabarelli.
+  \href{https://ajc.maths.uq.edu.au/pdf/94/ajc_v94_p376.pdf}{%
+    \emph{Geometric description of $d$-dimensional flows of a graph}}.
+  Australas.~J.~Combin. \textbf{94} (2026), 376--384.
+\bibitem[Oh93]{Oh93}%
+  Y.-G.~Oh.
+  \href{https://doi.org/10.1002/cpa.3160460702}{%
+    \emph{Floer cohomology of Lagrangian intersections and
+    pseudo-holomorphic disks.~I}}.
+  Comm. Pure Appl. Math. \textbf{46} (1993), 949--993.
+\bibitem[Oh95]{Oh95}%
+  Y.-G.~Oh. \href{https://doi.org/10.1002/cpa.3160481104}{%
+  \emph{Addendum to ``Floer cohomology of Lagrangian intersections and
+  pseudo-holomorphic disks.~I''}}.
+  Comm. Pure Appl. Math. \textbf{48} (1995), 1299--1302.
+\begin{samepage}
+\bibitem[RS95]{RS95}%
+  J.~W.~Robbin and D.~A.~Salamon.
+  \href{https://doi.org/10.1112/blms/27.1.1}{%
+  \emph{The spectral flow and the Maslov index}}.
+  Bull. London Math. Soc. \textbf{27} (1995), 1--33.\par
+\end{samepage}
+\bibitem[RS01]{RS01}%
+  J.~W.~Robbin and D.~A.~Salamon.
+  \href{https://doi.org/10.1016/S0294-1449(00)00066-4}{%
+  \emph{Asymptotic behaviour of holomorphic strips}}.
+  Ann. Inst. H.~Poincar\'e Anal. Non Lin\'eaire \textbf{18}
+  (2001), 573--612.
+\bibitem[Sa99]{Sa99}%
+  D.~Salamon.
+  \href{https://doi.org/10.1090/pcms/007/05}{\emph{Lectures on Floer homology}}.
+  In \emph{Symplectic geometry and topology},
+  IAS/Park City Math. Ser.~\textbf{7}, American Mathematical Society,
+  Providence, RI, 1999, 143--229.
+\bibitem[Sm15]{Sm15}%
+  I.~Smith.
+  \href{https://doi.org/10.1090/S0273-0979-2015-01477-1}{%
+  \emph{A symplectic prolegomenon}}.
+  Bull. Amer. Math. Soc. \textbf{52} (2015), 415--464.
+\bibitem[Th14]{Th14}%
+  C.~Thomassen.
+  \href{https://doi.org/10.1016/j.jctb.2014.02.012}{%
+    \emph{Group flow, complex flow, unit vector flow, and the
+    $(2+\varepsilon)$-flow conjecture}}.
+  J.~Combin. Theory Ser.~B \textbf{108} (2014), 81--91.
+\bibitem[Tu54]{Tu54}%
+  W.~T.~Tutte.
+  \href{https://doi.org/10.4153/CJM-1954-010-9}{%
+    \emph{A contribution to the theory of chromatic polynomials}}.
+  Canad.~J.~Math. \textbf{6} (1954), 80--91.
+\bibitem[Ul26a]{Ul26a}%
+  N.~Ulyanov.
+  \href{https://arxiv.org/abs/2603.23328}{%
+    \emph{Graph Puzzles II.1: Counterexamples to Jain's second unit
+    vector flows conjecture}}.
+  arXiv:2603.23328 (2026).
+\bibitem[Ul26b]{Ul26b}%
+  N.~Ulyanov.
+  \emph{Graph Puzzles II.3: $S^5$-flows on bridgeless graphs}.
+  Preprint (2026).
+\bibitem[WCLZ15]{WCLZ15}%
+  Y.~Wang, J.~Cheng, R.~Luo and C.-Q.~Zhang.
+  \href{https://doi.org/10.1137/151006329}{%
+    \emph{Vector flows and integer flows}}.
+  SIAM J.~Discrete Math. \textbf{29} (2015), 2166--2178.
+\end{thebibliography}
+
+\end{document}
