@@ -2716,33 +2716,6 @@
         }
       ]
     },
-    "continuation-analysis--parameter-index": {
-      "nodeSha256": "738be0a3a52c3ae447710815c6c6077b82b2ae5f8bdab9f3284701483c16c056",
-      "reviewBasis": [
-        "integration-overrides/60-continuation-referee.json",
-        "formal-papers-reuse/followup-20261206/referee.md"
-      ],
-      "sourceChecks": [
-        {
-          "path": "JainFirst/Pairwise/HamiltonianImageContinuationWeightedParameter.lean",
-          "declaration": "hasFDerivAt_continuationStateFamily",
-          "line": 155,
-          "materialHypotheses": "Exact supplied-block total derivative; actual geometric state identification required before finite-dimensional index addition."
-        },
-        {
-          "path": "JainFirst/Pairwise/HamiltonianImageContinuationLocalRegularity.lean",
-          "declaration": "exists_open_indexZero_isolated_regularParameters",
-          "line": 39,
-          "materialHypotheses": "Index0 is an explicit input on the state block, not a computed generic continuation index."
-        },
-        {
-          "path": "JainFirst/Pairwise/HamiltonianImageContinuationParameterFredholm.lean",
-          "declaration": "fderiv_continuationStateFamily_index",
-          "line": 82,
-          "materialHypotheses": "Adds exactly the finite Hamiltonian parameter dimension at (0,0), including dependent columns; actual homotopy dimension and derivative still need identification."
-        }
-      ]
-    },
     "continuation-analysis--parameter-regularity": {
       "nodeSha256": "d3d34b6b0b18cd181db0e3067f54d5b2274943246c9d244e80d78dfef7ba71bb",
       "reviewBasis": [
@@ -3170,10 +3143,12 @@
       ]
     },
     "continuation-homotopies--bubble-negative-index": {
-      "nodeSha256": "a4302864af47b080f901071786b37aeb3705e98dd7e53bc17f4733dd1dd399f9",
+      "nodeSha256": "688d469f8e2fcf028d39fb242a8f2f68f1a7aef72f72abe04d15164bfddcfe7b",
       "reviewBasis": [
-        "edge_b",
-        "integration-overrides/60-continuation-referee.json"
+        "blueprint/evidence/native-proof-simplification-20261210/mathematics.md",
+        "blueprint/atomic/history/native-proof-simplification-20261210-before.json",
+        "docs/research/native-proof-simplification-20261210/agents/independent-referee/report.md",
+        "docs/research/native-proof-simplification-20261210/agents/algebra-referee/report.md"
       ],
       "sourceChecks": [
         {
@@ -3181,8 +3156,33 @@
           "declaration": "cylindricalTraceDisc_area_eq_pi_mul_maslov",
           "line": 234,
           "materialHypotheses": "Only geometric trace disc calibration for R in(0,1/8); actual one-parameter Fredholm/dimension and other factor bubble attachments remain required."
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeRelativeContinuationSectionCompact.lean",
+          "declaration": "compact_geometricDerivative_index",
+          "line": 311,
+          "materialHypotheses": "Same compact native section and actual state Fredholm block; original Hilbert parameter frozen."
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeRelativeContinuationSectionMoving.lean",
+          "declaration": "moving_geometricDerivative_index",
+          "line": 315,
+          "materialHypotheses": "Same translated native section, actual state Fredholm block and original weight; pair of Hilbert parameters frozen."
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeRelativeContinuationSectionCompact.lean",
+          "declaration": "compact_stateDerivative_native",
+          "line": 203,
+          "materialHypotheses": "Literal original state operator in the same section and completion."
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeRelativeContinuationSectionMoving.lean",
+          "declaration": "moving_stateDerivative_native",
+          "line": 206,
+          "materialHypotheses": "Literal original moving-boundary state operator in the same frame and completion."
         }
-      ]
+      ],
+      "previousReview": "blueprint/atomic/history/native-proof-simplification-20261210-before.json#/originalSourceReviews/continuation-homotopies--bubble-negative-index"
     },
     "continuation-homotopies--negative-bubble-remainder": {
       "nodeSha256": "864ca5ca3e548b22880acebd68ecde9728cdcc3d82fd5dddb72f4f9034062ede",
@@ -3221,28 +3221,13 @@
         }
       ]
     },
-    "continuation-homotopies--parameter-gluing": {
-      "nodeSha256": "9c1fe8cd04e0bbaeb2f4eeab7d088e9f70c1b86a45e2509d703e55c303d301c9",
-      "reviewBasis": [
-        "integration-overrides/60-continuation-referee.json",
-        "blueprintSplit025"
-      ],
-      "sourceChecks": [
-        {
-          "path": "JainFirst/NativeInterface/V2/Gluing.lean",
-          "declaration": "NativeEndGluingAcceptance",
-          "line": 36,
-          "materialHypotheses": "Full native recovery/collar contract for supplied geometry and original FullConverges; no actual parameterized continuation application constructed."
-        }
-      ]
-    },
     "continuation-homotopies--weighted-boundary": {
-      "nodeSha256": "d465e74f0c50c6f85d8c62302b56da0c61604901663ab9ae3f373910d1f2c84f",
+      "nodeSha256": "49c231da320537251fe24cd5d60082e53cbac2357f78d3414e7b728090e3347b",
       "reviewBasis": [
-        "edge_b",
-        "integration-overrides/60-continuation-referee.json",
-        "integration-overrides/90-final-disc-pruning.json",
-        "blueprintSplit025"
+        "blueprint/evidence/native-proof-simplification-20261210/mathematics.md",
+        "blueprint/atomic/history/native-proof-simplification-20261210-before.json",
+        "docs/research/native-proof-simplification-20261210/agents/independent-referee/report.md",
+        "docs/research/native-proof-simplification-20261210/agents/algebra-referee/report.md"
       ],
       "sourceChecks": [
         {
@@ -3257,7 +3242,8 @@
           "line": 36,
           "materialHypotheses": "Actual native polygon collars with uniform norm/recovery clauses; does not attach ordinary S/P collars to the moving continuation family."
         }
-      ]
+      ],
+      "previousReview": "blueprint/atomic/history/native-proof-simplification-20261210-before.json#/originalSourceReviews/continuation-homotopies--weighted-boundary"
     },
     "continuation-maps": {
       "nodeSha256": "075c6f90891b904ad2b68815a24f20fbdeba7d734669da268f4de2577768bb52",
@@ -4230,9 +4216,12 @@
       ]
     },
     "cylindrical-comparison": {
-      "nodeSha256": "bf4a6d450e1122405b0c4010f6bff07eea08bb126e774409cd7467f680661873",
+      "nodeSha256": "0c45ba5efe2eda9714cbf938efd6655b639ae66e75e8facec311a97f67df3a7e",
       "reviewBasis": [
-        "edge_a"
+        "blueprint/evidence/native-proof-simplification-20261210/mathematics.md",
+        "blueprint/atomic/history/native-proof-simplification-20261210-before.json",
+        "docs/research/native-proof-simplification-20261210/agents/independent-referee/report.md",
+        "docs/research/native-proof-simplification-20261210/agents/algebra-referee/report.md"
       ],
       "sourceChecks": [
         {
@@ -4252,8 +4241,15 @@
           "scope": "open contract; no proof certificate claimed",
           "originalPath": "research/agents/blueprint_complete_audit_2026_12_04/base-milestones.json",
           "role": "Historical obligation context only; no mathematical formalization."
+        },
+        {
+          "path": "JainFirst/Pairwise/GraphOrdinaryDiscPotential.lean",
+          "declaration": "boundaryPotentials_generic_cancel",
+          "line": 98,
+          "materialHypotheses": "The same OrdinaryStageFamily and fixed original generic circulation; both actual frozen boundary potentials."
         }
-      ]
+      ],
+      "previousReview": "blueprint/atomic/history/native-proof-simplification-20261210-before.json#/originalSourceReviews/cylindrical-comparison"
     },
     "cylindrical-comparison--actual-index-attachment": {
       "nodeSha256": "4d4607480245d53a255b64ee2207ab0175ce7e3be7268b1ca893fd9588285243",
@@ -9565,26 +9561,6 @@
           "line": 54,
           "materialHypotheses": "Exact split hH for the same P(∅) and nonempty local chord carriers; no hJ requirement.",
           "role": "proof"
-        }
-      ]
-    },
-    "joint--base-zero": {
-      "nodeSha256": "b0d479cece187266fab3691b358ab669417f6a6bd4ee6ab680801b9ad375483c",
-      "reviewBasis": [
-        "vertex_endpoint"
-      ],
-      "sourceChecks": [
-        {
-          "path": "JainFirst/Pairwise/FiniteStageCountEndpoint.lean",
-          "declaration": "FiniteCountWitness.baseZero",
-          "line": 55,
-          "materialHypotheses": "Exact endpoint field in one supplied W; actual stage(s), full native carriers and SAME Field 𝕜 with fixed f throughout. Its construction remains open."
-        },
-        {
-          "path": "JainFirst/Pairwise/GraphNativeFiniteCount.lean",
-          "declaration": "nativeBaseCounts_matrixOver_zero",
-          "line": 55,
-          "materialHypotheses": "Supports desired field for SAME chosen P(empty), exact split H,J, canonical exponents and entire local zero sums in exact same generic field. Open attachment is not inferred."
         }
       ]
     },
@@ -14900,29 +14876,6 @@
         }
       ]
     },
-    "pair-square": {
-      "nodeSha256": "8a20b4f4ef357a96746014ecd8f125f50df7a952a6247b2194db2baf54b130c8",
-      "reviewBasis": [
-        "ordinary_a",
-        "evidence/graph-ordinary-disc-potential.json",
-        "evidence/native-disc-graph-attachments-review.json"
-      ],
-      "sourceChecks": [
-        {
-          "path": "JainFirst/Pairwise/GraphEndpoint.lean",
-          "declaration": "GraphStripWitness",
-          "line": 145,
-          "materialHypotheses": "GraphStripWitness.square and FiniteCountWitness.square ASSUME exactly the desired stage square. Curvature plus actual compatible generic circulation cancellation must prove it for same P.",
-          "role": "consumer contract; square and coherent stage data are supplied fields, not proved here"
-        },
-        {
-          "path": "JainFirst/Pairwise/GraphOrdinaryDiscPotential.lean",
-          "declaration": "boundaryPotentials_generic_cancel",
-          "line": 98,
-          "materialHypotheses": "Same original ordinary family member at every stage and fixed characteristic-two generic circulation. The theorem supplies potential cancellation only, not the geometric curved strip identity."
-        }
-      ]
-    },
     "pair-square--boundary-weight-identity": {
       "nodeSha256": "ac8b365ad84913a0af6829ba76d408159734eb609f50560bd07eef233570293d",
       "reviewBasis": [
@@ -14998,47 +14951,6 @@
         }
       ],
       "previousReview": "blueprint/atomic/history/open-obligation-reduction-20261210-before.json#/originalSourceReviews/pair-square--local-height-curvature"
-    },
-    "pair-square--local-height-zero": {
-      "nodeSha256": "8ece9ae440ee6a76b3366d01771edbea6d7eb1131d59f195bd4f2ed348828f99",
-      "reviewBasis": [
-        "discs",
-        "integration-overrides/40-disc-referee.json",
-        "evidence/native-height-trine.json",
-        "evidence/native-disc-graph-attachments-review.json"
-      ],
-      "sourceChecks": [
-        {
-          "path": "JainFirst/Pairwise/FiniteStageCountEndpoint.lean",
-          "declaration": "FiniteCountWitness.square",
-          "line": 50,
-          "materialHypotheses": "Same actual count matrix over one fixed field and compatible units; not arbitrary independent edge coefficients."
-        },
-        {
-          "path": "JainFirst/Pairwise/GraphEndpoint.lean",
-          "declaration": "graphCirculation_vertex",
-          "line": 196,
-          "materialHypotheses": "Actual incident circulation satisfies the vertex sum relation."
-        },
-        {
-          "path": "JainFirst/Pairwise/NativeHeightTrineBoundaryPotentials.lean",
-          "declaration": "boundaryBackground_eq_original",
-          "line": 69,
-          "materialHypotheses": "The shared identity pullback background equals the unchanged original nativeAmbientBackground on the same ambient space."
-        },
-        {
-          "path": "JainFirst/Pairwise/NativeHeightTrineBoundaryPotentials.lean",
-          "declaration": "boundaryBranes_evaluate",
-          "line": 77,
-          "materialHypotheses": "Every full integral class at either original boundary; same nativeBranes and actual identity pair maps."
-        },
-        {
-          "path": "JainFirst/Pairwise/NativeHeightTrineBoundaryPotentials.lean",
-          "declaration": "selectedBoundaryPotentials_inverse_cancel",
-          "line": 134,
-          "materialHypotheses": "One unchanged F.data a, actual frozen boundary structures and native determinant indices, same fixed field and inverse circulation units. No curved strip identity, boundary compactification or gluing is assumed proved."
-        }
-      ]
     },
     "pair-square--same-family-potential-cancellation": {
       "nodeSha256": "28db668cd5f467b32fdcda00040c558bae7d0f6cee2f14b5bf039b39c00dcd8e",
@@ -19643,9 +19555,12 @@
       ]
     },
     "target": {
-      "nodeSha256": "b2a7146e8ef81c1a3468f289f97f195091908be6c9a5c63662eccfec699a88a3",
+      "nodeSha256": "dc2462f93918034dc2b611fd76ac8a8362cb53d398c1a3b9a56eaf2aae6fa119",
       "reviewBasis": [
-        "vertex_endpoint"
+        "blueprint/evidence/native-proof-simplification-20261210/mathematics.md",
+        "blueprint/atomic/history/native-proof-simplification-20261210-before.json",
+        "docs/research/native-proof-simplification-20261210/agents/independent-referee/report.md",
+        "docs/research/native-proof-simplification-20261210/agents/algebra-referee/report.md"
       ],
       "sourceChecks": [
         {
@@ -19659,8 +19574,33 @@
           "declaration": "GenericFiniteCountWitnessConstruction",
           "line": 21,
           "materialHypotheses": "Actual W must exist for all finite loopless cubic bridgeless graphs with nonempty E, in exact generic field; active open actions cover stage carriers and all six witness fields."
+        },
+        {
+          "path": "JainFirst/Pairwise/GraphOrdinaryDiscPotential.lean",
+          "declaration": "boundaryPotentials_generic_cancel",
+          "line": 98,
+          "materialHypotheses": "The same OrdinaryStageFamily and fixed original generic circulation; both actual frozen boundary potentials."
+        },
+        {
+          "path": "JainFirst/Pairwise/GraphNativeFiniteCount.lean",
+          "declaration": "nativeBaseCounts_matrixOver_zero",
+          "line": 55,
+          "materialHypotheses": "Actual product base datum with the retained Hamiltonian/J readbacks and zero whole local native sums."
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeGraphModuli.lean",
+          "declaration": "canonicalStageCounts_exponent",
+          "line": 84,
+          "materialHypotheses": "Original datum and exponent of the same entire isolated native fibre."
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeGraphModuli.lean",
+          "declaration": "canonicalStageCounts_matrix",
+          "line": 104,
+          "materialHypotheses": "Original complete finite weighted sum, independent of Fintype enumeration."
         }
-      ]
+      ],
+      "previousReview": "blueprint/atomic/history/native-proof-simplification-20261210-before.json#/originalSourceReviews/target"
     },
     "topology": {
       "nodeSha256": "d4ad843fd3427929a0635f6065e02e8d57701c28efc4831020ce330be4eb868a",
@@ -21350,20 +21290,6 @@
         }
       ]
     },
-    "vertex-model": {
-      "nodeSha256": "eda90789508540c5d3707d01e4065a416e2001af76af3930cd189c1582d7c493",
-      "reviewBasis": [
-        "vertex_endpoint"
-      ],
-      "sourceChecks": [
-        {
-          "path": "JainFirst/Pairwise/NativeHeightFiniteVertex.lean",
-          "declaration": "nativeHeightFiniteMatrix_eq_zero",
-          "line": 216,
-          "materialHypotheses": "Same K/λ/σ/D and hSquare as node vertex-zero; arbitrary other graph-edge values need not be fixed. Generic-incidence specialization still open."
-        }
-      ]
-    },
     "vertex-shape": {
       "nodeSha256": "f79c52331f3d454cb21aed02205dbe89b79ff02c8d2a10be9041b4e5626e6542",
       "reviewBasis": [
@@ -21419,9 +21345,12 @@
       ]
     },
     "vertex-zero": {
-      "nodeSha256": "db6f15af10977f5f5ff8d5abae4d00f35ae3f15c121d334ab6a32ed6fb1e3016",
+      "nodeSha256": "dfd133a1da6ce802da9147a04d315d3f4bbac2f0c5a5238ac4f7e03f45f10961",
       "reviewBasis": [
-        "vertex_endpoint"
+        "blueprint/evidence/native-proof-simplification-20261210/mathematics.md",
+        "blueprint/atomic/history/native-proof-simplification-20261210-before.json",
+        "docs/research/native-proof-simplification-20261210/agents/independent-referee/report.md",
+        "docs/research/native-proof-simplification-20261210/agents/algebra-referee/report.md"
       ],
       "sourceChecks": [
         {
@@ -21435,8 +21364,15 @@
           "declaration": "exists_trineKleinHilbertHeight_accepted_constructed_finite_vertex",
           "line": 37,
           "materialHypotheses": "Positive input cap β; one selected F,a,δ below β; same actual full finite fibre Fintypes internally constructed; λ covariance and same-matrix hSquare remain premises."
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeHeightTrineBoundaryPotentials.lean",
+          "declaration": "selectedBoundaryPotentials_inverse_cancel",
+          "line": 134,
+          "materialHypotheses": "The supplied F and aL, original native frozen structures and inverse incident circulation units."
         }
-      ]
+      ],
+      "previousReview": "blueprint/atomic/history/native-proof-simplification-20261210-before.json#/originalSourceReviews/vertex-zero"
     },
     "weights": {
       "nodeSha256": "73cda674a4f9117520054d3f71d76923bb3789943b73f7778e8b415215736de8",
@@ -22336,59 +22272,6 @@
         }
       ]
     },
-    "collar-coverage--disc-nonstationarity": {
-      "nodeSha256": "59fda172509285eb6433c10e8d1722c382fe1444ab2e1cc3db7d7cef5932a876",
-      "reviewBasis": [
-        "blueprint/evidence/open-obligation-reduction-20261210/mathematical-reconstruction.md",
-        "blueprint/atomic/history/open-obligation-reduction-20261210-before.json"
-      ],
-      "sourceChecks": [
-        {
-          "path": "JainFirst/Floer/StripCore.lean",
-          "declaration": "Strip.Nonstationary",
-          "line": 92,
-          "materialHypotheses": "Definition (the form of the statement): a strip that is not translation invariant.",
-          "role": "statement"
-        },
-        {
-          "path": "JainFirst/Pairwise/MixedStageSelectedEnergyDegree.lean",
-          "declaration": "mixedStage_energy_sub_eq_two_pi_mul_graphDegree",
-          "line": 354,
-          "materialHypotheses": "Two supplied same-ended strips of the same original nondegenerate datum, including empty stage; no extraction hypothesis."
-        },
-        {
-          "path": "JainFirst/Pairwise/NativeSelectedStageEnergyDegree.lean",
-          "declaration": "nativeSelectedStage_closedMaslov_eq_two_sum_graphDegree",
-          "line": 37,
-          "materialHypotheses": "Same closed native class difference and original graph degrees."
-        },
-        {
-          "path": "JainFirst/Unconditional/DiscFaceIndex/ClassIndexTwo.lean",
-          "declaration": "mixedStageClosedDeterminantMaslov_lowerFace",
-          "line": 78,
-          "materialHypotheses": "The class identity of the same supplied lower face and strip gives Maslov two."
-        },
-        {
-          "path": "JainFirst/Unconditional/DiscFaceIndex/ClassIndexTwo.lean",
-          "declaration": "mixedStageClosedDeterminantMaslov_upperFace",
-          "line": 88,
-          "materialHypotheses": "The class identity of the same supplied upper face and strip gives Maslov two."
-        },
-        {
-          "path": "JainFirst/Unconditional/DiscFaceIndex/SmoothingTrineIndex.lean",
-          "declaration": "trineSameEnd_classArea_eq_energy",
-          "line": 104,
-          "materialHypotheses": "Original first-height datum with 0<epsilonL<pi and same full ends."
-        },
-        {
-          "path": "JainFirst/Unconditional/DiscFaceIndex/SmoothingTrineIndex.lean",
-          "declaration": "trineFace_classArea",
-          "line": 114,
-          "materialHypotheses": "Original stationary-plus-attached-disc class has area 2*pi."
-        }
-      ],
-      "previousReview": "blueprint/atomic/history/open-obligation-reduction-20261210-before.json#/originalSourceReviews/collar-coverage--disc-nonstationarity"
-    },
     "collar-coverage--disc-native-continuity": {
       "nodeSha256": "0227ba3247a3661f0d60bdf0fdfd3b133c2aa8e3d65c0a0b2d75d060d61b6083",
       "reviewBasis": [
@@ -22434,9 +22317,12 @@
       ]
     },
     "collar-coverage--disc-injectivity": {
-      "nodeSha256": "73655895cba4be5ad49facc490de1ef4890dad57647436e07b1ecebe816b6420",
+      "nodeSha256": "85eb8506caa87bea3be3c898013593a239c868bf19de35d557f18351939ac339",
       "reviewBasis": [
-        "blueprintSplit025"
+        "blueprint/evidence/native-proof-simplification-20261210/mathematics.md",
+        "blueprint/atomic/history/native-proof-simplification-20261210-before.json",
+        "docs/research/native-proof-simplification-20261210/agents/independent-referee/report.md",
+        "docs/research/native-proof-simplification-20261210/agents/algebra-referee/report.md"
       ],
       "sourceChecks": [
         {
@@ -22452,8 +22338,51 @@
           "line": 192,
           "materialHypotheses": "The analogous broken-strip consumer, whose hypothesis hInjective is this injectivity.",
           "role": "statement"
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationCentralEquationPassage/ChargedEndpointExtraction.lean",
+          "declaration": "native_tail_nonstationary_of_energy_pos",
+          "line": 80,
+          "materialHypotheses": "The literal original strip has positive energy 2*pi at the unchanged class-addition threshold."
+        },
+        {
+          "path": "JainFirst/Pairwise/MixedStageSelectedEnergyDegree.lean",
+          "declaration": "mixedStage_energy_sub_eq_two_pi_mul_graphDegree",
+          "line": 354,
+          "materialHypotheses": "Same-ended original ordinary strips, including the empty stage, compared to the stationary strip."
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeSelectedStageEnergyDegree.lean",
+          "declaration": "nativeSelectedStage_closedMaslov_eq_two_sum_graphDegree",
+          "line": 37,
+          "materialHypotheses": "The same original class difference and graph degree sum."
+        },
+        {
+          "path": "JainFirst/Unconditional/DiscFaceIndex/ClassIndexTwo.lean",
+          "declaration": "mixedStageClosedDeterminantMaslov_lowerFace",
+          "line": 78,
+          "materialHypotheses": "The supplied lower face class, with unchanged recovered strip."
+        },
+        {
+          "path": "JainFirst/Unconditional/DiscFaceIndex/ClassIndexTwo.lean",
+          "declaration": "mixedStageClosedDeterminantMaslov_upperFace",
+          "line": 88,
+          "materialHypotheses": "The supplied upper face class, with unchanged recovered strip."
+        },
+        {
+          "path": "JainFirst/Unconditional/DiscFaceIndex/SmoothingTrineIndex.lean",
+          "declaration": "trineSameEnd_classArea_eq_energy",
+          "line": 104,
+          "materialHypotheses": "Original local-S datum, positive first height below pi and same full endpoints."
+        },
+        {
+          "path": "JainFirst/Unconditional/DiscFaceIndex/SmoothingTrineIndex.lean",
+          "declaration": "trineFace_classArea",
+          "line": 114,
+          "materialHypotheses": "Same selected trine face class has area 2*pi."
         }
-      ]
+      ],
+      "previousReview": "blueprint/atomic/history/native-proof-simplification-20261210-before.json#/originalSourceReviews/collar-coverage--disc-injectivity"
     },
     "collar-coverage--disc-local-fullness": {
       "nodeSha256": "9126ba1198c8cd20e78e507f7ef1ecf3cf0dbf12fb343840ae3d5cd5bfb236d7",
@@ -29172,23 +29101,115 @@
       ]
     },
     "continuation-maps--breaking-value-uniqueness": {
-      "nodeSha256": "d03c5eb39d81e8ca3e168a0391601a0eabf175c5bf11520fe45f47115f19b4dd",
+      "nodeSha256": "ed40720b46982712e3390f59ced2f9f32baaf7203866b6e59829e2351b9b5d33",
       "reviewBasis": [
-        "blueprintSplit025"
+        "blueprintSplit025",
+        "continuationBreakingValueUniqueness573d"
       ],
       "sourceChecks": [
         {
-          "path": "JainFirst/Unconditional/CollarValueUniqueness/Stage.lean",
-          "declaration": "exists_valueUniqueness",
-          "line": 92,
-          "materialHypotheses": "Template: value uniqueness for the coherent ordinary-stage family.",
+          "path": "JainFirst/Unconditional/ContinuationBreakingValueUniqueness/Core.lean",
+          "declaration": "norm_inverse_centre_le_of_quadratic",
+          "line": 76,
+          "materialHypotheses": "The same actual equation, centre derivative, retained right inverse and known zero in its range; use the existing quadratic remainder estimate to bound the projected centre defect. The original residual is not set to zero and no new residual-decay hypothesis is required.",
           "role": "statement"
         },
         {
-          "path": "JainFirst/Unconditional/StageCoherentCorrections/Interfaces.lean",
-          "declaration": "StageCoherentCorrectionFamily",
-          "line": 146,
-          "materialHypotheses": "Template: the family whose zeros absorb small-valued sliced zeros.",
+          "path": "JainFirst/Unconditional/ContinuationBreakingValueUniqueness/Core.lean",
+          "declaration": "norm_le_two_inverse_centre_of_value_remainder",
+          "line": 95,
+          "materialHypotheses": "Derive the intermediate source-norm bound for an unknown zero in the same inverse range from its value-form remainder bound. Source-norm smallness of that unknown zero is the conclusion of absorption, not a premise.",
+          "role": "statement"
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationBreakingValueUniqueness/Core.lean",
+          "declaration": "framed_section_remainder_le_value",
+          "line": 273,
+          "materialHypotheses": "The literal retained framed physical section and original tube region, with the fixed compact coefficient data and original StripW1p/StripLp norms. The full coordinate-value norm controls the remainder; no substitute equation or completion is used.",
+          "role": "statement"
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationBreakingValueUniqueness/Core.lean",
+          "declaration": "exists_fixed_value_absorption",
+          "line": 301,
+          "materialHypotheses": "A positive bound for the same right inverse and fixed original coefficient data give one positive value tolerance independent of the neck. Apply to the same restored section, phase range and original coordinate region.",
+          "role": "statement"
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationBreakingValueUniqueness/Family.lean",
+          "declaration": "SuppliedCorrections",
+          "line": 54,
+          "materialHypotheses": "Exactly the original threshold, inverse bound, supplied phase/inverse/correction, selected-zero equation/range membership and vanishing norm-majorant projections. Fifteen fields, six data and nine proof fields; no target uniqueness, unknown-zero source smallness or residual-decay field.",
+          "role": "statement"
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationBreakingValueUniqueness/Family.lean",
+          "declaration": "ValueUniqueAfter",
+          "line": 82,
+          "materialHypotheses": "Full original coordinate region, same physical phase kernel and literal section zero, continuous-value norm at most the tolerance, and equality to the exact supplied correction. Only the neck threshold is increased.",
+          "role": "statement"
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationBreakingValueUniqueness/Family.lean",
+          "declaration": "exists_value_uniqueness",
+          "line": 102,
+          "materialHypotheses": "An arbitrary supplied original frame family and its supplied correction projections, at the same nonnegative weight. Proves the per-breaking original conclusion; original positive packet weight is a later specialization. No finite global breaking-index assumption.",
+          "role": "statement"
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationBreakingValueUniqueness/Classes.lean",
+          "declaration": "compact_exists_value_uniqueness",
+          "line": 77,
+          "materialHypotheses": "For each supplied compact retained datum and each allowed negative or positive breaking, use precisely that breaking's supplied frames, phase and correction. No finiteness premise.",
+          "role": "statement"
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationBreakingValueUniqueness/Classes.lean",
+          "declaration": "moving_exists_value_uniqueness",
+          "line": 172,
+          "materialHypotheses": "For each original moving retained datum, either direction and either breaking sign, use the same planar-gauge frame/readout and supplied correction. No finiteness premise.",
+          "role": "statement"
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationBreakingValueUniqueness/Classes.lean",
+          "declaration": "CompactFiniteValueUniqueness",
+          "line": 98,
+          "materialHypotheses": "Additional assembly: quantify an arbitrary Finset of the existing BreakingIndex and its supplied corrections before one positive tolerance and later common threshold. Does not assume the whole BreakingIndex finite.",
+          "role": "statement"
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationBreakingValueUniqueness/Classes.lean",
+          "declaration": "MovingFiniteValueUniqueness",
+          "line": 193,
+          "materialHypotheses": "The same finite-carrier quantifier order for the original moving datum and direction, with exactly the supplied phases/inverses/corrections; no new family is chosen.",
+          "role": "statement"
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationBreakingValueUniqueness/Classes.lean",
+          "declaration": "compactFiniteValueUniqueness",
+          "line": 107,
+          "materialHypotheses": "Derive compact finite-carrier constants from the per-breaking result by monotonicity on the explicit supplied carrier, preserving every witness.",
+          "role": "statement"
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationBreakingValueUniqueness/Classes.lean",
+          "declaration": "movingFiniteValueUniqueness",
+          "line": 202,
+          "materialHypotheses": "Derive moving finite-carrier constants from the per-breaking result by monotonicity on the explicit supplied carrier, preserving every witness.",
+          "role": "statement"
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationBreakingValueUniqueness/Paper.lean",
+          "declaration": "PaperValueUniqueness",
+          "line": 71,
+          "materialHypotheses": "Complete contract dispatcher on the same RetainedPaperFrames: all nine original PaperContinuation constructors, with original compact/moving finite carriers and both breaking signs/directions.",
+          "role": "statement"
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationBreakingValueUniqueness/Paper.lean",
+          "declaration": "paperValueUniqueness",
+          "line": 107,
+          "materialHypotheses": "The unchanged OriginalPacketCylindricalWeight and exactly the supplied original problem/frame family; consume its positivity through nonnegativity. No new weight, perturbation, datum or correction family is selected.",
           "role": "statement"
         }
       ]
@@ -29972,9 +29993,12 @@
       ]
     },
     "continuation-homotopies--index-minus-one-single-level": {
-      "nodeSha256": "2f9271d3aeda98fdd4d274f6224ed2d5e5055882d9c200edb64b9ef0733f7872",
+      "nodeSha256": "6fa751f332b7b9864c49b266625136eb918275a68c53a328a03a2ae9bf06f351",
       "reviewBasis": [
-        "blueprintSplit025"
+        "blueprint/evidence/native-proof-simplification-20261210/mathematics.md",
+        "blueprint/atomic/history/native-proof-simplification-20261210-before.json",
+        "docs/research/native-proof-simplification-20261210/agents/independent-referee/report.md",
+        "docs/research/native-proof-simplification-20261210/agents/algebra-referee/report.md"
       ],
       "sourceChecks": [
         {
@@ -29990,8 +30014,33 @@
           "line": 89,
           "materialHypotheses": "Definition (the form of the statement): the published candidate of the relative homotopy family H_{τ,c} of continuation-analysis--parameter-data — the round trip whose two windows carry the selected comparison members shifted by relativeScale(τ)·c.",
           "role": "statement"
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeRelativeContinuationSectionCompact.lean",
+          "declaration": "compact_geometricDerivative_index",
+          "line": 311,
+          "materialHypotheses": "Same compact native section and actual state Fredholm block; original Hilbert parameter frozen."
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeRelativeContinuationSectionMoving.lean",
+          "declaration": "moving_geometricDerivative_index",
+          "line": 315,
+          "materialHypotheses": "Same translated native section, actual state Fredholm block and original weight; pair of Hilbert parameters frozen."
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeRelativeContinuationSectionCompact.lean",
+          "declaration": "compact_stateDerivative_native",
+          "line": 203,
+          "materialHypotheses": "Literal original state operator in the same section and completion."
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeRelativeContinuationSectionMoving.lean",
+          "declaration": "moving_stateDerivative_native",
+          "line": 206,
+          "materialHypotheses": "Literal original moving-boundary state operator in the same frame and completion."
         }
-      ]
+      ],
+      "previousReview": "blueprint/atomic/history/native-proof-simplification-20261210-before.json#/originalSourceReviews/continuation-homotopies--index-minus-one-single-level"
     },
     "continuation-homotopies--parameter-unbroken-convergence": {
       "nodeSha256": "fe1fbdd710ebc3ee76e6e7a6105d4a673e9887977810192f0adea97f160ae35f",
@@ -30009,9 +30058,12 @@
       ]
     },
     "continuation-homotopies--homotopy-count-finiteness": {
-      "nodeSha256": "41df0914b1c454f8eecb03c567416a6a32e2b9f6a1e8bc3e1b24bb426ed23253",
+      "nodeSha256": "60c7ea8bbc6a38f5034a84c2e6b0f59456d0e5de03cfadf7a19380e6480de027",
       "reviewBasis": [
-        "blueprintSplit025"
+        "blueprint/evidence/native-proof-simplification-20261210/mathematics.md",
+        "blueprint/atomic/history/native-proof-simplification-20261210-before.json",
+        "docs/research/native-proof-simplification-20261210/agents/independent-referee/report.md",
+        "docs/research/native-proof-simplification-20261210/agents/algebra-referee/report.md"
       ],
       "sourceChecks": [
         {
@@ -30027,8 +30079,33 @@
           "line": 57,
           "materialHypotheses": "Template: finiteness of a fixed-datum index-zero fibre from isolation and compactness.",
           "role": "statement"
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeRelativeContinuationSectionCompact.lean",
+          "declaration": "compact_geometricDerivative_index",
+          "line": 311,
+          "materialHypotheses": "Same compact native section and actual state Fredholm block; original Hilbert parameter frozen."
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeRelativeContinuationSectionMoving.lean",
+          "declaration": "moving_geometricDerivative_index",
+          "line": 315,
+          "materialHypotheses": "Same translated native section, actual state Fredholm block and original weight; pair of Hilbert parameters frozen."
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeRelativeContinuationSectionCompact.lean",
+          "declaration": "compact_stateDerivative_native",
+          "line": 203,
+          "materialHypotheses": "Literal original state operator in the same section and completion."
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeRelativeContinuationSectionMoving.lean",
+          "declaration": "moving_stateDerivative_native",
+          "line": 206,
+          "materialHypotheses": "Literal original moving-boundary state operator in the same frame and completion."
         }
-      ]
+      ],
+      "previousReview": "blueprint/atomic/history/native-proof-simplification-20261210-before.json#/originalSourceReviews/continuation-homotopies--homotopy-count-finiteness"
     },
     "continuation-homotopies--end-breaking-preglue-error": {
       "nodeSha256": "a29539d5e8be33e9de9234ef3f1ca82861919a6f35083562b2259155a48adae0",
@@ -30556,9 +30633,12 @@
       ]
     },
     "continuation-homotopies--index-zero-boundary-classification": {
-      "nodeSha256": "172a026e2abe89953752dba16617db8bfcb3c49293b5d9a3128e3e73fda361f6",
+      "nodeSha256": "1a367e4a13bb4c886cc9b48129314ed2ab6cd918edc03e42301d2ce8b37be95f",
       "reviewBasis": [
-        "blueprintSplit025"
+        "blueprint/evidence/native-proof-simplification-20261210/mathematics.md",
+        "blueprint/atomic/history/native-proof-simplification-20261210-before.json",
+        "docs/research/native-proof-simplification-20261210/agents/independent-referee/report.md",
+        "docs/research/native-proof-simplification-20261210/agents/algebra-referee/report.md"
       ],
       "sourceChecks": [
         {
@@ -30574,8 +30654,33 @@
           "line": 89,
           "materialHypotheses": "Definition (the form of the statement): the published candidate of the relative homotopy family H_{τ,c} of continuation-analysis--parameter-data — the round trip whose two windows carry the selected comparison members shifted by relativeScale(τ)·c.",
           "role": "statement"
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeRelativeContinuationSectionCompact.lean",
+          "declaration": "compact_geometricDerivative_index",
+          "line": 311,
+          "materialHypotheses": "Same compact native section and actual state Fredholm block; original Hilbert parameter frozen."
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeRelativeContinuationSectionMoving.lean",
+          "declaration": "moving_geometricDerivative_index",
+          "line": 315,
+          "materialHypotheses": "Same translated native section, actual state Fredholm block and original weight; pair of Hilbert parameters frozen."
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeRelativeContinuationSectionCompact.lean",
+          "declaration": "compact_stateDerivative_native",
+          "line": 203,
+          "materialHypotheses": "Literal original state operator in the same section and completion."
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeRelativeContinuationSectionMoving.lean",
+          "declaration": "moving_stateDerivative_native",
+          "line": 206,
+          "materialHypotheses": "Literal original moving-boundary state operator in the same frame and completion."
         }
-      ]
+      ],
+      "previousReview": "blueprint/atomic/history/native-proof-simplification-20261210-before.json#/originalSourceReviews/continuation-homotopies--index-zero-boundary-classification"
     },
     "continuation-homotopies--parameter-limit-energy": {
       "nodeSha256": "daed75092f9370bc8fd3830a2829a1f601a4ff03a0057444fc171b50c48fc66f",
@@ -30674,9 +30779,12 @@
       ]
     },
     "continuation-homotopies--composition-collar": {
-      "nodeSha256": "c4a648a97a0058743a185670645c7451628b44ebb37264c43a7f5cc1f7a0744f",
+      "nodeSha256": "16124f7ff8aaae8fc6df129f695cafecf1851783fb690780f64a8e9c090a7b5a",
       "reviewBasis": [
-        "blueprintSplit025"
+        "blueprint/evidence/native-proof-simplification-20261210/mathematics.md",
+        "blueprint/atomic/history/native-proof-simplification-20261210-before.json",
+        "docs/research/native-proof-simplification-20261210/agents/independent-referee/report.md",
+        "docs/research/native-proof-simplification-20261210/agents/algebra-referee/report.md"
       ],
       "sourceChecks": [
         {
@@ -30685,8 +30793,33 @@
           "line": 64,
           "materialHypotheses": "An input: the published construction of a collar from an open embedding of a half-line ray.",
           "role": "statement"
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeRelativeContinuationSectionCompact.lean",
+          "declaration": "compact_geometricDerivative_index",
+          "line": 311,
+          "materialHypotheses": "Same compact native section and actual state Fredholm block; original Hilbert parameter frozen."
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeRelativeContinuationSectionMoving.lean",
+          "declaration": "moving_geometricDerivative_index",
+          "line": 315,
+          "materialHypotheses": "Same translated native section, actual state Fredholm block and original weight; pair of Hilbert parameters frozen."
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeRelativeContinuationSectionCompact.lean",
+          "declaration": "compact_stateDerivative_native",
+          "line": 203,
+          "materialHypotheses": "Literal original state operator in the same section and completion."
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeRelativeContinuationSectionMoving.lean",
+          "declaration": "moving_stateDerivative_native",
+          "line": 206,
+          "materialHypotheses": "Literal original moving-boundary state operator in the same frame and completion."
         }
-      ]
+      ],
+      "previousReview": "blueprint/atomic/history/native-proof-simplification-20261210-before.json#/originalSourceReviews/continuation-homotopies--composition-collar"
     },
     "continuation-homotopies--composition-closeness": {
       "nodeSha256": "6fe6f874acf4db88c0c71855dee0c924e7b2cb4f52fba19f6214cf11e331b6aa",
@@ -30866,25 +30999,13 @@
         }
       ]
     },
-    "continuation-homotopies--end-breaking-recovered-index": {
-      "nodeSha256": "cbf043b9aefafbd8688e931668475a9e25bc5291923ee8a27cd4587c47127029",
-      "reviewBasis": [
-        "blueprintSplit025"
-      ],
-      "sourceChecks": [
-        {
-          "path": "JainFirst/Floer/ContinuationCore.lean",
-          "declaration": "ContinuationStrip",
-          "line": 75,
-          "materialHypotheses": "Definition (the form of the statement): the native finite-energy moving-boundary continuation strips, here of H_τ, whose maps, ends, boundary conditions and energies are asserted.",
-          "role": "statement"
-        }
-      ]
-    },
     "continuation-homotopies--end-breaking-local-fullness": {
-      "nodeSha256": "58e871c58ccf05bf3ae48ceb286cec7e755c0714064f69e9c87df7b34925ef99",
+      "nodeSha256": "95a9ca8745fe8776ce89ed3eb6fbe2bedbc3c6e8f72ed4f77841befe7c625ae0",
       "reviewBasis": [
-        "blueprintSplit025"
+        "blueprint/evidence/native-proof-simplification-20261210/mathematics.md",
+        "blueprint/atomic/history/native-proof-simplification-20261210-before.json",
+        "docs/research/native-proof-simplification-20261210/agents/independent-referee/report.md",
+        "docs/research/native-proof-simplification-20261210/agents/algebra-referee/report.md"
       ],
       "sourceChecks": [
         {
@@ -30893,8 +31014,33 @@
           "line": 119,
           "materialHypotheses": "An input: the published one-dimensional invariance-of-domain lemma that turns an injective continuous arc in a one-manifold into an open embedding.",
           "role": "statement"
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeRelativeContinuationSectionCompact.lean",
+          "declaration": "compact_geometricDerivative_index",
+          "line": 311,
+          "materialHypotheses": "Same compact native section and actual state Fredholm block; original Hilbert parameter frozen."
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeRelativeContinuationSectionMoving.lean",
+          "declaration": "moving_geometricDerivative_index",
+          "line": 315,
+          "materialHypotheses": "Same translated native section, actual state Fredholm block and original weight; pair of Hilbert parameters frozen."
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeRelativeContinuationSectionCompact.lean",
+          "declaration": "compact_stateDerivative_native",
+          "line": 203,
+          "materialHypotheses": "Literal original state operator in the same section and completion."
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeRelativeContinuationSectionMoving.lean",
+          "declaration": "moving_stateDerivative_native",
+          "line": 206,
+          "materialHypotheses": "Literal original moving-boundary state operator in the same frame and completion."
         }
-      ]
+      ],
+      "previousReview": "blueprint/atomic/history/native-proof-simplification-20261210-before.json#/originalSourceReviews/continuation-homotopies--end-breaking-local-fullness"
     },
     "continuation-homotopies--end-breaking-collar": {
       "nodeSha256": "4599e129f2686fae8b0d1761b6e6d6f93ae43be6087dcd5e7c429f14d0be281f",
@@ -31016,9 +31162,12 @@
       ]
     },
     "continuation-homotopies--parameter-boundary-topology": {
-      "nodeSha256": "9f74051bf7b9c38eefcc1997853e1d769ddcf421dc7c348173d337f4402e8b36",
+      "nodeSha256": "3baa0e218a5ba353224f6d282267dd71b6bdb83c10686876eb8e2176453e28a3",
       "reviewBasis": [
-        "blueprintSplit025"
+        "blueprint/evidence/native-proof-simplification-20261210/mathematics.md",
+        "blueprint/atomic/history/native-proof-simplification-20261210-before.json",
+        "docs/research/native-proof-simplification-20261210/agents/independent-referee/report.md",
+        "docs/research/native-proof-simplification-20261210/agents/algebra-referee/report.md"
       ],
       "sourceChecks": [
         {
@@ -31034,8 +31183,33 @@
           "line": 100,
           "materialHypotheses": "An input: the published assembly of face collars from open embeddings.",
           "role": "statement"
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeRelativeContinuationSectionCompact.lean",
+          "declaration": "compact_geometricDerivative_index",
+          "line": 311,
+          "materialHypotheses": "Same compact native section and actual state Fredholm block; original Hilbert parameter frozen."
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeRelativeContinuationSectionMoving.lean",
+          "declaration": "moving_geometricDerivative_index",
+          "line": 315,
+          "materialHypotheses": "Same translated native section, actual state Fredholm block and original weight; pair of Hilbert parameters frozen."
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeRelativeContinuationSectionCompact.lean",
+          "declaration": "compact_stateDerivative_native",
+          "line": 203,
+          "materialHypotheses": "Literal original state operator in the same section and completion."
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeRelativeContinuationSectionMoving.lean",
+          "declaration": "moving_stateDerivative_native",
+          "line": 206,
+          "materialHypotheses": "Literal original moving-boundary state operator in the same frame and completion."
         }
-      ]
+      ],
+      "previousReview": "blueprint/atomic/history/native-proof-simplification-20261210-before.json#/originalSourceReviews/continuation-homotopies--parameter-boundary-topology"
     },
     "continuation-homotopies--parameter-boundary-parity": {
       "nodeSha256": "9cd2fa05bee859549da9085342fe01affb0c00a835b6c351582f250efd1b952c",
@@ -31082,8 +31256,8 @@
       ]
     }
   },
-  "activeEdgeCount": 2207,
-  "activeNodeCount": 779,
+  "activeEdgeCount": 2122,
+  "activeNodeCount": 771,
   "actualContinuationEndpointAttachments19401": {
     "date": "2026-12-07",
     "actions": [
@@ -63170,7 +63344,18 @@
     "JainFirst/PSSClassCounts.lean": "2c16f1939844a75ea40ab724dcad43a05fb3da2d5e0f404d871d37d54c502bdb",
     "JainFirst/Unconditional/NativeClassFibreBrokenAcceptance/PositiveFaceMultiplicityCore.lean": "3f62bc93114f56929b483dcbafd4e96780969a5e7f400405f38573470c7eb3e6",
     "JainFirst/Pairwise/NativeRelativeContinuationCompactCorrectionBound.lean": "d628c0b092d87222db910ff483006f81a4cdde55784189e6efa20303db7aa9c9",
-    "JainFirst/Pairwise/NativeRelativeContinuationCompactRelative.lean": "d7fcefcadbb63e03d2986b5d0074a438e9d5fbe34e954dce6bb15a519927844b"
+    "JainFirst/Pairwise/NativeRelativeContinuationCompactRelative.lean": "d7fcefcadbb63e03d2986b5d0074a438e9d5fbe34e954dce6bb15a519927844b",
+    "JainFirst/Unconditional/ContinuationBreakingValueUniqueness/Audit.lean": "fbc39d5bac92b81dd1b2496e64cb5ec514e4bb682753f49e5e6f62cc8241d852",
+    "JainFirst/Unconditional/ContinuationBreakingValueUniqueness/Classes.lean": "30b8aba1b29b8cd0719d9e2be4e04fdaf16b88eb1d748b537e2c420f9dbb7eac",
+    "JainFirst/Unconditional/ContinuationBreakingValueUniqueness/Core.lean": "4c8a25f222e16753bc6fc156acbeb84da283c407113836d71fdaa086f8e1f5af",
+    "JainFirst/Unconditional/ContinuationBreakingValueUniqueness/Family.lean": "e23f1453c5263070a182308f2ad9440696bfceaa87677f331acce3a46c509630",
+    "JainFirst/Unconditional/ContinuationBreakingValueUniqueness/Paper.lean": "115c3e93523e922dbfdf237d14f5349c2dfc10d2b2ff23006b8954a84fcc644b",
+    "docs/validation/continuation-breaking-value-uniqueness-573d/hosted-48456081570/independent-verification-report.json": "c2868cc8e1a68d9d014940d09cd9a7bb632b84b4a237676b9b2fa01803472b3e",
+    "docs/validation/continuation-breaking-value-uniqueness-573d/hosted-48456081570/original-contract-acceptance.json": "c150a7b9e2747320f3d583e6482e74711329b59b14be8353a766781a7e3adb3f",
+    "docs/validation/continuation-breaking-value-uniqueness-573d/hosted-48456081570/original-contract-acceptance.md": "1f8b497d38e2d8059761e5ff6238f94207bb2e195d0c5e6c1357b96508587e69",
+    "docs/validation/continuation-breaking-value-uniqueness-573d/hosted-48456081570/readable/extraction-receipt.json": "3442cd2368a216198f63894096cd8d0df162ebfa47262c7c20906767779ad3d9",
+    "JainFirst/Pairwise/NativeRelativeContinuationSectionCompact.lean": "26e903c981f60ff7d771be3c3db91e71b816763e196ceb6a54ada7ccb468a61f",
+    "JainFirst/Pairwise/NativeRelativeContinuationSectionMoving.lean": "e0a70767218dcf844f83b3ccb5a194511313cd0dca095a8f79c441e7fecf7c25"
   },
   "stageCoherentCorrections": {
     "date": "2026-12-06",
@@ -63388,8 +63573,8 @@
   },
   "statusCounts": {
     "proved": 615,
-    "open": 155,
-    "conditional": 9
+    "open": 146,
+    "conditional": 10
   },
   "trineCoherentCorrections": {
     "date": "2026-12-06",
@@ -66196,6 +66381,71 @@
     "history": "blueprint/atomic/history/open-obligation-reduction-20261210-before.json",
     "review": "blueprint/evidence/open-obligation-reduction-20261210/mathematical-reconstruction.md",
     "newLeanSources": 0,
+    "freshCompilationClaimed": false
+  },
+  "continuationBreakingValueUniqueness573d": {
+    "action": "continuation-maps--breaking-value-uniqueness",
+    "status": "conditional",
+    "proofSourceCommit": "fb50f55a85b2e6f4a461f217dbe16df5e664679b",
+    "testedIntegrationCommit": "28ee962b4a0c28c12904d72dd20276d4ec85a9a6",
+    "integrationBase": "57f24704ded209067fedc2274e8fd002353759b1",
+    "metadataBaseCommit": "6065574c66934524c0000a56478c4b00d0681364",
+    "sourceSeedCommit": "237c7f895513704911945ebb72f99b1c70a4ae07",
+    "providerRun": 48456081570,
+    "providerAttempt": 1,
+    "providerArtifact": 16359503427,
+    "acceptance": "docs/validation/continuation-breaking-value-uniqueness-573d/hosted-48456081570/independent-verification-report.json",
+    "originalContractAcceptance": "docs/validation/continuation-breaking-value-uniqueness-573d/hosted-48456081570/original-contract-acceptance.json",
+    "originalActionHistory": "docs/validation/continuation-breaking-value-uniqueness-573d/original-contract.json",
+    "providerZipSha256": "9a9127393b8e9742b67e7d78801c2e38a41ec9042d4ca1c565e131bae91bada2",
+    "providerZipBytes": 7660370,
+    "innerArchiveSha256": "d110620b4f742f9869e58b89053c9108fc7a586732bdc142462bca9c65067885",
+    "freshRoots": 5,
+    "freshOutputFacetsRehashed": 30,
+    "auditedDeclarations": 123,
+    "privateDeclarations": 28,
+    "completePublicTypes": 95,
+    "completeDefinitionBodies": 56,
+    "proofProjectionBodies": 9,
+    "recursiveAxioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "originalPrerequisites": [
+      "continuation-maps--breaking-coherent-corrections",
+      "continuation-maps--breaking-nonlinear-remainder",
+      "continuation-maps--breaking-uniform-frames",
+      "continuation-maps--breaking-phase-slice",
+      "continuation-maps--breaking-equation-continuity"
+    ],
+    "conditionalInputs": [
+      "continuation-maps--breaking-coherent-corrections",
+      "continuation-maps--breaking-phase-slice",
+      "continuation-maps--breaking-equation-continuity"
+    ],
+    "remainingBoundary": "The same coherent corrections and uniformly bounded sliced inverse, physical phase realization, and neck-continuous equation/tube family remain the three original unfinished realization inputs. This checked deduction does not construct them or prove the whole Jain conjecture.",
+    "originalStatementAssumptionsAndNeedsPreserved": true,
+    "allOtherActionsPreserved": true,
+    "frozenStructureAndGeometryPreserved": true,
+    "evidenceBoundary": "The complete provider ZIP and all owned fresh output facets are retained. The physical hosted compiler and nonowned dependency bytes are represented by the unchanged native controller identities and stable-input checks, not claimed locally rehashed.",
+    "laterPublicationScope": "Evidence and target-only metadata. Fresh compilation remains bound to the exact tested integration above."
+  },
+  "nativeProofSimplification20261210": {
+    "baseCommit": "b8a70fa9593ce6608692b0c32701b776537c02a9",
+    "review": "blueprint/evidence/native-proof-simplification-20261210/mathematics.md",
+    "history": "blueprint/atomic/history/native-proof-simplification-20261210-before.json",
+    "removedOpen": [
+      "collar-coverage--disc-nonstationarity",
+      "continuation-analysis--parameter-index",
+      "continuation-homotopies--end-breaking-recovered-index",
+      "continuation-homotopies--parameter-gluing",
+      "pair-square",
+      "pair-square--local-height-zero",
+      "vertex-model",
+      "joint--base-zero"
+    ],
+    "newActions": [],
     "freshCompilationClaimed": false
   }
 }
