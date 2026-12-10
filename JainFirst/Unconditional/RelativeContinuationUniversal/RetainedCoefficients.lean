@@ -194,7 +194,9 @@ theorem section_onto_of_geometricFredholm (hT : 0 < p₀.1)
       ((0 : StripW1p δ P.reference.planes 4), p₀.1)).IsFredholm) :
     Surjective (fderiv ℝ P.sectionMap ((0 : StripW1p δ P.reference.planes 4), p₀)) := by
   dsimp only [RetainedMovingCoefficientPacket.sectionMap] at hGeo ⊢
-  have hOnto := retained_moving_section_surjective_of_geometricFredholm hQ W
+  have hOnto := retained_moving_section_surjective_of_geometricFredholm
+    (δ := δ) (planes := P.reference.planes)
+    (Z := ReferenceJet (RemainingDart edge)) hQ W
     Kplus Kminus bplus bminus P.reference.tube p₀ u P.reference.map_zero
     P.reference.background P.reference.backgroundDomain P.reference.backgroundDomain_open
     P.principal P.zeroth P.principal_smooth P.zeroth_smooth
