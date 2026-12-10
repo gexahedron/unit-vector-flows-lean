@@ -21,3 +21,23 @@ The implementation follows the production proof in JainFirst/Unconditional/Stage
 Candidate source SHA256: 242ad38d8819bd08b29f512d6d323e5a7f30173b1161f6da01d3034f7b63aae1.
 
 No Lean/Lake/compiler was launched. No production file, controller, workflow or contribution manifest is changed. Hosted residual-run monitoring remains a separate validation task.
+
+
+## Second working checkpoint: literal coefficient germs
+
+Two supporting modules now derive the physical-tube readback on the whole
+original fibre ball and identify the actual raw-jet derivatives with the
+literal preglue and original ordinary four-term coefficients. The ordinary
+bridge reuses production completedSection_coefficients_eq_pair directly.
+The preglue bridge uses the original continuation datum at a literal
+ExactOnStripData plateau; its equation is not assumed.
+
+The original Hamiltonian equality with mixedStageRoundData remains explicit.
+Translations are only affine maps of the source. No source completion,
+weighted translation isometry, enlarged overlap, or replacement tube is
+introduced.
+
+The concrete local source-germ covariance adapter and uniform bound for its
+combined two-reader correction are still being assembled. This checkpoint
+does not claim those unfinished conclusions. Every source remains
+UNCOMPILED, and independent review is pending.
