@@ -2,6 +2,8 @@ module
 
 public import JainFirst.Unconditional.RelativeContinuationUniversal.TranslatedDirections
 public import JainFirst.Pairwise.NativeSelectedContinuationUniversal
+import all JainFirst.Native.StripAnalysis.WeightedComplexTests
+import all JainFirst.StripComplexRealization
 
 /-!
 # Universal surjectivity for the actual relative continuation operator

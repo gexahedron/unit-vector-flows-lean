@@ -3,6 +3,7 @@ module
 public import JainFirst.Pairwise.NativeRelativeContinuationTranslatedDensity
 public import JainFirst.Pairwise.NativeSelectedContinuationUniversalDirections
 public import JainFirst.StripComplexRealization
+import all JainFirst.StripComplexRealization
 
 /-!
 # Translated relative Hamiltonian directions in the actual weighted target
@@ -50,12 +51,13 @@ theorem isCompact_translatedDirectionSupport (T : ℝ) :
     IsCompact (translatedDirectionSupport T) := by
   apply IsCompact.union
   · exact (Homeomorph.addRight (T : ℂ)).isCompact_preimage.mpr isCompact_closure_sourceCore
-  · simpa only [sub_eq_add_neg] using
+  · simpa only [Homeomorph.coe_addRight, sub_eq_add_neg] using
       (Homeomorph.addRight (-(T : ℂ))).isCompact_preimage.mpr isCompact_closure_sourceCore
 
 theorem translatedDirectionSupport_subset_strip (T : ℝ) :
     translatedDirectionSupport T ⊆ (Ω : Set ℂ) := by
   intro z hz
+  change z.im ∈ Ioo (0 : ℝ) 1
   rcases hz with hz | hz
   · have h := (closure_sourceCore_subset_band hz).2
     simpa only [Complex.add_im, Complex.ofReal_im, add_zero] using h
@@ -135,6 +137,7 @@ variable {E H M V : Type}
   (Kplus Kminus : AdmissibleContinuationFamily
     (ContinuationData.ofStripData A) A A O Ktarget)
 
+omit [FiniteDimensional ℝ E] in
 private theorem shiftedPerturbation_fibre_eq_zero
     (F : AdmissibleContinuationFamily (ContinuationData.ofStripData A) A A O Ktarget)
     (b : Λ) (a : ℝ) (z : ℂ) (hz : z + (a : ℂ) ∉ closure sourceCore) :

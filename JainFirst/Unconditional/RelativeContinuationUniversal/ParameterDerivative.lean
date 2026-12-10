@@ -59,13 +59,13 @@ theorem fderiv_apply_of_affine_line
     (hline : ∀ r : ℝ, f (x + r • v) = f x + r • w) :
     fderiv ℝ f x v = w := by
   have hcurve : HasDerivAt (fun r : ℝ ↦ x + r • v) v 0 := by
-    simpa only [one_smul] using ((hasDerivAt_id (0 : ℝ)).smul_const v).const_add x
+    simpa only [one_smul, id_eq] using ((hasDerivAt_id (0 : ℝ)).smul_const v).const_add x
   have hf' : HasFDerivAt f (fderiv ℝ f x) (x + (0 : ℝ) • v) := by
     simpa only [zero_smul, add_zero] using hf.hasFDerivAt
   have hcomp : HasDerivAt (fun r : ℝ ↦ f (x + r • v)) (fderiv ℝ f x v) 0 :=
     hf'.comp_hasDerivAt (0 : ℝ) hcurve
   have htarget : HasDerivAt (fun r : ℝ ↦ f x + r • w) w 0 := by
-    simpa only [one_smul] using ((hasDerivAt_id (0 : ℝ)).smul_const w).const_add (f x)
+    simpa only [one_smul, id_eq] using ((hasDerivAt_id (0 : ℝ)).smul_const w).const_add (f x)
   have heq : (fun r : ℝ ↦ f (x + r • v)) = fun r : ℝ ↦ f x + r • w :=
     funext hline
   rw [heq] at hcomp
@@ -144,6 +144,7 @@ theorem fderiv_neckGauge_relativeDirection
   simp only [Prod.fst_add, Prod.snd_add, Prod.smul_fst, Prod.smul_snd,
     smul_zero, add_zero]
   rw [translatedData_residual_parameter_line, map_add, map_smul]
+  simp only [smul_zero, add_zero]
 
 variable {Z : Type} [NormedAddCommGroup Z] [NormedSpace ℝ Z]
 
@@ -224,6 +225,7 @@ variable {E H M Z : Type}
   (bplus bminus : Λ)
   {δ : ℝ} {planes : Bool → ℝ → Submodule ℝ E}
 
+omit [ProperSpace E] [ProperSpace Z] in
 /-- The native coefficient readback of the supplied completed tube directly
 discharges the relative-parameter formula. The gauge may move the physical
 map and frame with the neck; both remain in the full differentiated residual.
