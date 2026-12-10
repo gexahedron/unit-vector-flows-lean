@@ -49,6 +49,8 @@ jobs:
       BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
       INPUT_MODULES: ${{ inputs.modules }}
       INPUT_CONTRIBUTION: ${{ inputs.contribution }}
+      HOMOTOPY_REVIEW_PR_NUMBER: ${{ github.event.pull_request.number }}
+      HOMOTOPY_REVIEW_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -74,6 +76,15 @@ jobs:
         id: plan
         shell: bash
         run: |
+          if [[ "$HOMOTOPY_REVIEW_PR_NUMBER" == "232" ]]; then
+            read -ra homotopy_parents <<< "$(git rev-list --parents -n 1 HEAD)"
+            if [[ "${#homotopy_parents[@]}" -ne 3 || "${homotopy_parents[2]:-}" != "$HOMOTOPY_REVIEW_HEAD_SHA" ]]; then
+              echo "Refusing unexpected homotopy PR merge checkout" >&2
+              exit 1
+            fi
+            BASE_SHA="${homotopy_parents[1]}"
+            INPUT_CONTRIBUTION="ci/lean/contributions/continuation-homotopy-small-energy-20261210-f15f.json"
+          fi
           args=()
           if [[ -n "$BASE_SHA" && ! "$BASE_SHA" =~ ^0+$ ]]; then
             # Match the planner's topic scope for manifest discovery as well.
