@@ -146,8 +146,9 @@ theorem eventually_fixedPairClosedDifference_eq_zero
     exists_native_polygonClass_neighborhood_of_regularAt v hRegular
   filter_upwards [hConverges.eventually (hU.mem_nhds hv)] with n hn
   apply Subtype.ext
-  simpa only [fixedPairClosedDifference_val] using
-    (sub_eq_zero.mpr (hClass (u n) hn).symm)
+  change (fixedPairClosedDifference (u n) v).val = 0
+  rw [fixedPairClosedDifference_val]
+  exact sub_eq_zero.mpr (hClass (u n) hn).symm
 
 /-- Conditional consumer of the original relative-index predecessor at the
 exact retained source and limit states. The geometric character is evaluated
@@ -234,10 +235,39 @@ theorem collared_retainedState_index_of_original_class_and_relative_law
   have hZero : actualCollaredClosedDifference W hclock hclock (u n) v L U
       hLower hUpper hLower hUpper rfl rfl = 0 := by
     apply Subtype.ext
-    simpa only [actualCollaredClosedDifference_val] using sub_eq_zero.mpr hn
+    change (actualCollaredClosedDifference W hclock hclock (u n) v L U
+      hLower hUpper hLower hUpper rfl rfl).val = 0
+    rw [actualCollaredClosedDifference_val]
+    exact sub_eq_zero.mpr hn
   have h := hRelativeIndex n
   rw [hZero, map_zero] at h
   exact (sub_eq_zero.mp h).symm.trans (hIndex n)
+
+/-- The original class-conservation predecessor is allowed one further
+strict refinement. Its late class equality determines the same retained
+limit derivative. This proof changes no whole-square convergence statement
+on the original sequence; the refinement is used only to compare one index. -/
+theorem collared_retainedState_index_of_original_class_refinement
+    (u : ℕ → ContinuationStrip (family.data a) lower upper input output)
+    (v : ContinuationStrip (family.data a) lower upper input output)
+    (wu : ∀ n, RetainedNativeState (Z := Z) family δ lowerBrane upperBrane (u n))
+    (wv : RetainedNativeState (Z := Z) family δ lowerBrane upperBrane v)
+    (maslov : (PolygonClass.boundary (X := TopCat.of Target) Labels).ker →+ ℤ)
+    (hClass : ∃ τ : ℕ → ℕ, StrictMono τ ∧
+      ∀ᶠ n in atTop,
+        actualCollaredClass W hclock (u (τ n)) L U hLower hUpper =
+          actualCollaredClass W hclock v L U hLower hUpper)
+    (hRelativeIndex : ∀ n,
+      (wu n).stateOperator.index - wv.stateOperator.index =
+        maslov (actualCollaredClosedDifference W hclock hclock (u n) v L U
+          hLower hUpper hLower hUpper rfl rfl))
+    {k : ℤ} (hIndex : ∀ n, (wu n).stateOperator.index = k) :
+    wv.stateOperator.index = k := by
+  obtain ⟨τ, _hτ, hClass⟩ := hClass
+  exact collared_retainedState_index_of_original_class_and_relative_law
+    W hclock L U hLower hUpper (fun n ↦ u (τ n)) v
+    (fun n ↦ wu (τ n)) wv maslov hClass
+    (fun n ↦ hRelativeIndex (τ n)) (fun n ↦ hIndex (τ n))
 
 /-- An actual-collared-class neighbourhood and whole-square convergence
 supply the singleton class-conservation input on the original sequence.
