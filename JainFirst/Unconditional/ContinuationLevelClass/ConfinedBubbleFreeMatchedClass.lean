@@ -4,6 +4,7 @@ public import JainFirst.Unconditional.ContinuationLevelClass.BubbleFreeClassRead
 public import JainFirst.Unconditional.ContinuationLevelClass.NativeNeckCloseness
 public import JainFirst.Unconditional.ContinuationMovingCoefficientLabels.NativeView
 import all JainFirst.Floer.CompactStripShift
+import all JainFirst.Floer.StripBreakPhysicalCuts
 import all JainFirst.Unconditional.ContinuationEndWindowPassage.ZeroLimit
 
 /-!
@@ -75,7 +76,7 @@ theorem compactified_range_subset_of_closed_of_physical
     (hf : ∀ z ∈ closedStrip, stripMap f z ∈ K) : range f ⊆ K := by
   rintro _ ⟨⟨s,t⟩,rfl⟩
   have hfinite (a : ℝ) : f (stripParameter a,t) ∈ K := by
-    simpa only [stripMap, projIcc_of_mem zero_le_one t.property] using hf (a,t) t.property
+    simpa only [stripMap, chordParameter, projIcc_of_mem zero_le_one t.property] using hf (a,t) t.property
   rcases param_cases s with rfl | rfl | ⟨a,rfl⟩
   · exact hK.mem_of_tendsto
       (f.continuous.continuousAt.tendsto.comp

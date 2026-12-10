@@ -1,6 +1,7 @@
 module
 
 public import JainFirst.Floer.CompactControlledSquareHomotopy
+public import JainFirst.Unconditional.ContinuationLevelClass.InteriorAmbientSphereComparison
 public import Mathlib.Topology.Compactness.LocallyCompact
 
 /-!
@@ -70,3 +71,43 @@ end JainFirst.Floer.SquareNeighborhoodRetracts
 /-- info: 'JainFirst.Floer.SquareNeighborhoodRetracts.exists_pos_fixed_end_homotopy_near_compact' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms JainFirst.Floer.SquareNeighborhoodRetracts.exists_pos_fixed_end_homotopy_near_compact
+
+namespace JainFirst.Unconditional.ContinuationLevelClass
+
+open Floer
+
+set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+
+/-- Only the actual reference image is confined. A nearby map automatically
+lies in a derived compact neighborhood, so the existing ambient retraction
+compares them while retaining every exactly shared marked value. -/
+theorem exists_uniform_ambient_homotopy_near_compact
+    {M F X : Type} [MetricSpace M] [LocallyCompactSpace M]
+    [NormedAddCommGroup F] [NormedSpace ℝ F] [TopologicalSpace X]
+    {lo hi K : Set M} (ret : SquareNeighborhoodRetracts M F lo hi)
+    (hK : IsCompact K) :
+    ∃ ε > 0, ∀ f g : C(X, M), range g ⊆ K →
+      (∀ z, dist (f z) (g z) < ε) →
+      ∃ H : f.Homotopy g,
+        ∀ z, f z = g z → ∀ t : ChordInterval, H (t, z) = f z := by
+  obtain ⟨K', hK', hKK'⟩ := exists_compact_superset hK
+  obtain ⟨δ, hδ, hδK⟩ := hK.exists_thickening_subset_open isOpen_interior hKK'
+  obtain ⟨ε, hε, hCompare⟩ :=
+    exists_uniform_ambient_homotopy_on_compact (X := X) ret hK'
+  refine ⟨min δ ε, lt_min hδ hε, ?_⟩
+  intro f g hg hfg
+  have hgK' : range g ⊆ K' := hg.trans (hKK'.trans interior_subset)
+  have hfK' : range f ⊆ K' := by
+    rintro _ ⟨z, rfl⟩
+    apply interior_subset
+    apply hδK
+    exact mem_thickening_iff.2 ⟨g z, hg ⟨z, rfl⟩,
+      (hfg z).trans_le (min_le_left δ ε)⟩
+  exact hCompare f g hfK' hgK' (fun z ↦ (hfg z).trans_le (min_le_right δ ε))
+
+end JainFirst.Unconditional.ContinuationLevelClass
+
+/-- info: 'JainFirst.Unconditional.ContinuationLevelClass.exists_uniform_ambient_homotopy_near_compact' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms JainFirst.Unconditional.ContinuationLevelClass.exists_uniform_ambient_homotopy_near_compact
