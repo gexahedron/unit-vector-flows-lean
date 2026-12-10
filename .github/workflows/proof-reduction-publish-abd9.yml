@@ -1,0 +1,24 @@
+name: Publish reviewed proof reduction abd9
+
+on:
+  push:
+    branches: [codex/proof-reduction-transport-20261210-abd9]
+    paths: [.github/workflows/proof-reduction-publish-abd9.yml]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: proof-reduction-publish-abd9
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - name: Reconstruct, check and publish the reviewed tree
+        run: python3 docs/validation/proof-reduction-transport-abd9/publish.py
