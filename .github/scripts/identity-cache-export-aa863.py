@@ -18,15 +18,15 @@ import zipfile
 
 REPOSITORY = "gexahedron/unit-vector-flows-lean"
 BRANCH = "codex/identity-cache-transport-20261210-aa863"
-SOURCE = "2e643d5d167c11de370b4cca5cc3dbfd63384245"
-DONOR_RUN = 48471044711
-DONOR_ARTIFACT = 16368332923
-DONOR_SOURCE = "926aef7c6c9e6d21f839f3ea452992e6cf49e163"
-DONOR_HELPER = "1bafec5712a6074fa3ae9e6a49c12112fb463d0b"
-DONOR_INNER_SHA = "db449b684b2f3fde1ddda2f12c3f8c6231edd6036504d092748a976d9f02209d"
-DONOR_INNER_BYTES = 3622347661
-DONOR_BYTES = 3622348019
-DONOR_SHA = "89e2c6db73e6d6a2eb94c8d87b36591112abe5ed9c551f90b3660edbbf3a9268"
+SOURCE = "9e6cc3f1308d2f65b5cab1ff145ea2fce3636e9b"
+DONOR_RUN = 48483109978
+DONOR_ARTIFACT = 16373070850
+DONOR_SOURCE = "2e643d5d167c11de370b4cca5cc3dbfd63384245"
+DONOR_HELPER = "a40ff3b9acaebe232d382e1533e3ddc200f11928"
+DONOR_INNER_SHA = "f97ffe5712c7cf2e05cdf3c480975408fb07a61dfb4411a99f60e32a3d3a4441"
+DONOR_INNER_BYTES = 3636607176
+DONOR_BYTES = 3636607534
+DONOR_SHA = "1bc9e03179de4d00fa9bc11cca52327281652d8180f482ce25eea62751fb8c80"
 COMPILER = "db7f559d05795e7af52e42bc966c90240a39dcb9712161c54c97afa546e20c00"
 ABI = "46bc52e7df9951794fac271d46a5013a"
 CONFIG = {
@@ -120,13 +120,13 @@ def artifact_names(value):
 
 
 def prepare_donor(source, work, output):
-    # The combined v7 checkpoint preserves both authenticated upstream restores
-    # and bounded native progress. Its failed proof diagnostics grant no acceptance.
+    # The combined v8 checkpoint preserves the authenticated native baseline
+    # and bounded progress. Its failed proof diagnostics grant no acceptance.
     donor = {
         "run": DONOR_RUN, "artifact": DONOR_ARTIFACT, "source": DONOR_SOURCE,
         "head": DONOR_HELPER, "branch": BRANCH,
         "workflow": ".github/workflows/identity-cache-export-aa863.yml",
-        "conclusion": "failure", "name": "identity-cache-aa863-native-checkpoint-48471044711-1",
+        "conclusion": "failure", "name": "identity-cache-aa863-native-checkpoint-48483109978-1",
         "bytes": DONOR_BYTES, "sha256": DONOR_SHA,
         "inner_bytes": DONOR_INNER_BYTES, "inner_sha256": DONOR_INNER_SHA,
     }
