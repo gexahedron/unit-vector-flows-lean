@@ -33,6 +33,7 @@ open JainFirst.Native.StripAnalysis
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 3200000
+set_option linter.unusedSectionVars false
 
 local notation "Point" => (ℝ × ℝ)
 local notation "IP" => 𝓘(ℝ, Point)
@@ -168,7 +169,8 @@ theorem physicalFunctional_eq_sourceFunctional_of_reference_tube
   intro w hw v hv
   have hwopen : w - (a₀, 0) ∈ Floer.openStrip := by
     change (w - (a₀, 0)).2 ∈ Ioo (0 : ℝ) 1
-    simpa only [Prod.snd_sub, sub_zero] using K.interior hw
+    have hi : w.2 ∈ Ioo (0 : ℝ) 1 := K.interior hw
+    simpa only [Prod.snd_sub, sub_zero] using hi
   have hnorm : e v ∈ ball (0 : E) S.radius := by
     simpa only [mem_ball, dist_zero_right, e.norm_map, hradius] using hv
   refine ⟨?_, ?_⟩
@@ -198,6 +200,8 @@ variable {E H M : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
   (hpullback : ∀ q x, x ∈ (T q).region →
     physicalPhase K C a₀ (ContinuousLinearEquiv.refl ℝ E)
       (shiftedPhysicalMap (a q) ((T q).map x)) = L q x)
+
+include hball hpullback
 
 /-- One bound for the same supplied physical functional over an arbitrary
 family of original tubes, trace planes, shifts and isometric comparisons.

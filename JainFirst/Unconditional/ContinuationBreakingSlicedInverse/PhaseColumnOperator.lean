@@ -85,8 +85,8 @@ theorem norm_scaled_phase_comp_physicalPatchedColumnMap_sub_id
       rw [ContinuousLinearMap.toSpanSingleton_apply_map_one]
     _ = ‖L 1‖ := ContinuousLinearMap.norm_toSpanSingleton _
     _ = _ := by
-      simp only [L, physicalPatchedColumnMap, ContinuousLinearMap.sub_apply,
-        ContinuousLinearMap.comp_apply, ContinuousLinearMap.smul_apply,
+      simp only [L, physicalPatchedColumnMap, sub_apply,
+        ContinuousLinearMap.comp_apply, smul_apply,
         ContinuousLinearMap.toSpanSingleton_apply, ContinuousLinearMap.id_apply,
         one_smul, smul_eq_mul, Real.norm_eq_abs]
 
