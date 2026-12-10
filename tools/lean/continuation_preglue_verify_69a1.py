@@ -34,7 +34,7 @@ MAX_AUDIT = 16 * 1024**2
 SHORT_HASHES = {
     "EnergyExhaustion": "35b17c458894fa4d11199407641135925b6480d9f40a4f8ebc3fa4f5816996e4",
     "NativeResidual": "5824edfa9a457a653f6a5de7cda52da39f24a762e242a3c1450b928d16b01197",
-    "Readings": "4fd7b251e0837a46f092b758c6f5279ff4d39c5ff5fa0d011ce442422608af6e",
+    "Readings": "40288e8ead6666436d91df4a56d5ef9bb230a323d799bec307fd2e5f1e2961f5",
     "TwoLevelControl": "3c41ecb6da663175fd606908ee397a54a583e557edfa0b79f969b83008bab9a2",
     "NativeControl": "c18c3244cda0d8a658df881ef80db9897ba4f0b51d8869fde3ae6194f4df111f",
     "NormalizedControl": "0d9641902dcb058821a9469d8b3b0c440144aa91a677c512e25ec2cd8fc33552",
