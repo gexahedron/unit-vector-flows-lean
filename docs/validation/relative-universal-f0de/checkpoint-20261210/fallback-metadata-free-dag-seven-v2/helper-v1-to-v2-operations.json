@@ -1,0 +1,37 @@
+[
+  {
+    "old": "  \"relative-universal-kernel-expr-dag-metadata-free-v1\"",
+    "new": "  \"relative-universal-kernel-expr-dag-metadata-free-v2\"",
+    "description": "Give the role-extended wire protocol its own explicit schema version"
+  },
+  {
+    "old": "private def relativeUniversalDagNat (n : Nat) : Json :=\n",
+    "new": "private inductive RelativeUniversalDagRole where\n  | requiredType\n  | supplementalType\n  | definitionBody\n\nprivate def relativeUniversalDagRoleTag : RelativeUniversalDagRole → String\n  | .requiredType => \"required_type\"\n  | .supplementalType => \"supplemental_type\"\n  | .definitionBody => \"definition_body\"\n\nprivate def relativeUniversalDagNat (n : Nat) : Json :=\n",
+    "description": "Introduce exactly three typed payload roles with fixed serialized tags"
+  },
+  {
+    "old": "private def relativeUniversalDagDecodeRoot (payload : Nat)\n",
+    "new": "private def relativeUniversalDagDecodeRoot (payload : Nat) (role : RelativeUniversalDagRole)\n",
+    "description": "Require an expected role in the independent root decoder"
+  },
+  {
+    "old": "  unless (← (← row.getObjVal? \"role\").getStr?) == \"required_type\" do\n",
+    "new": "  unless (← (← row.getObjVal? \"role\").getStr?) == relativeUniversalDagRoleTag role do\n",
+    "description": "Compare the actual parsed role with the caller's expected role"
+  },
+  {
+    "old": "private def relativeUniversalDagRequiredType (payload : Nat) (owner name : Name)\n",
+    "new": "private def relativeUniversalDagPayload (payload : Nat) (role : RelativeUniversalDagRole)\n    (owner name : Name)\n",
+    "description": "Generalize the completed payload wrapper to the three explicit roles"
+  },
+  {
+    "old": "      (\"role\", .str \"required_type\"), (\"owner\", relativeUniversalDagNat ownerId),\n",
+    "new": "      (\"role\", .str (relativeUniversalDagRoleTag role)), (\"owner\", relativeUniversalDagNat ownerId),\n",
+    "description": "Serialize the caller's role into the completed root descriptor"
+  },
+  {
+    "old": "    let decoded ← match relativeUniversalDagDecodeRoot payload s.decoded parsed with\n",
+    "new": "    let decoded ← match relativeUniversalDagDecodeRoot payload role s.decoded parsed with\n",
+    "description": "Decode the actual serialized root against the same expected role"
+  }
+]
