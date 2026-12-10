@@ -26,6 +26,7 @@ open JainFirst.Analysis JainFirst.Floer
   JainFirst.Pairwise.NativeRelativeContinuationMoving
   JainFirst.Pairwise.NativeCylindricalSelectedComparison
   JainFirst.Pairwise.NativeCylindricalReindex
+  JainFirst.Pairwise.NativeCylindricalGraph
   JainFirst.Pairwise.GraphTrace
   JainFirst.Pairwise.CylindricalGraphBraneAttachment
 
@@ -83,7 +84,7 @@ end Clocks
 
 section GenericSupport
 
-variable {F : Type} [Fintype F] {R : ℝ} {hR : 0 < R}
+variable {F : Type} {R : ℝ} {hR : 0 < R}
   (W : NativeCylindricalTestWindow hR)
 
 /-- The actual full-product lower support is the image of the original
@@ -103,8 +104,13 @@ theorem planarGaugeMotion_lower_image (r : ℝ)
     obtain ⟨⟨a,ha⟩,hp⟩ := hx
     refine ⟨((cobordismFixedPlanarParam W.outgoingProfile a,x.1.2),x.2),
       ⟨⟨a,rfl⟩,hp⟩,?_⟩
-    apply Prod.ext (Prod.ext ?_ rfl) rfl
-    exact (cylindricalTestComplexShear_graph W.C W.H r a).trans ha
+    change ((cylindricalTestComplexShear W.C W.H r
+      (cobordismFixedPlanarParam W.outgoingProfile a),x.1.2),x.2) = x
+    apply Prod.ext
+    · apply Prod.ext
+      · exact (cylindricalTestComplexShear_graph W.C W.H r a).trans ha
+      · rfl
+    · rfl
   · rintro ⟨x,hx,rfl⟩
     change (x.1.1 ∈ range (cobordismFixedPlanarParam W.outgoingProfile) ∧
       (x.1.2,x.2) ∈ P) at hx
@@ -136,7 +142,10 @@ theorem translatedData_left_source_reading {T : ℝ} (hT : 1 ≤ T)
       (affineMember Kfirst bfirst c.1 (relativeScale T)) (z+(-T,0)) z := by
   have hs : z.1-T ≤ T := by linarith
   have h := translatedData_left_affineMember Kfirst Ksecond bfirst bsecond c hT hs z.2
-  simpa only [Prod.mk_add_mk,add_zero,sub_add_cancel,sub_eq_add_neg] using h
+  have hp : (z.1-T,z.2) = z+(-T,0) := by ext <;> simp [sub_eq_add_neg]
+  have hz' : (z.1-T+T,z.2) = z := by ext <;> simp
+  rw [hp,hz'] at h
+  exact h
 
 /-- In the right source coordinate the identical original map is shifted
 by T and uses the original opposite-direction one-way coefficient. -/
@@ -146,13 +155,16 @@ theorem translatedData_right_source_reading {T : ℝ} (hT : 1 ≤ T)
       (affineMember Ksecond bsecond c.2 (relativeScale T)) (z+(T,0)) z := by
   have hs : 1-T ≤ z.1+T := by linarith
   have h := translatedData_right_affineMember Kfirst Ksecond bfirst bsecond c hT hs z.2
-  simpa only [Prod.mk_add_mk,add_zero,add_sub_cancel_right] using h
+  have hp : (z.1+T,z.2) = z+(T,0) := by ext <;> simp
+  have hz' : (z.1+T-T,z.2) = z := by ext <;> simp
+  rw [hp,hz'] at h
+  exact h
 
 end Coefficients
 
 section Tracks
 
-variable {V E : Type} [Fintype V] [Fintype E] [DecidableEq E]
+variable {V E : Type} [Fintype E] [DecidableEq E]
   (G : Graph V E) (edge : E)
   {Jref : SmoothAlmostComplexStructure (sphereProductModel (Dart E)) (Dart E → UnitSphere)}
   (hRef : (sphereProductForm (Dart E)).Compatible Jref)

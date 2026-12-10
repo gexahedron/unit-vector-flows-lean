@@ -150,16 +150,19 @@ theorem parameterGaugedStructure_horizontal (hf : form.IsNondegenerate)
   let Jp := continuationPhysicalGraphACS hf (D.data a)
   let Jg := parameterGaugedStructure W κ hκ hf D a
   have h := SmoothAlmostComplexStructure.mfderiv_pullback_apply G Jp p v
+  change mfderiv Ig Ig G p (Jg p v) = Jp (G p) (mfderiv Ig Ig G p v) at h
   have h₁ := congrArg Prod.fst h
   change (mfderiv Ig Ig G p (Jg p v)).1 =
     (Jp (G p) (mfderiv Ig Ig G p v)).1 at h₁
-  have hJ (q : R2 × M) (k : TangentSpace Ig q) :
-      (Jp q k).1 = (-k.1.2, k.1.1) := by
+  have hJ (q : R2 × M) (b : R2) (w : TangentSpace I q.2) :
+      (Jp q (b,w)).1 = (-b.2, b.1) := by
     change (physicalGraphEndomorphism ((AlmostComplexStructure.product ℝ).constSmooth)
-      (D.data a).complexStructure _ q k).1 = _
+      (D.data a).complexStructure _ q (b,w)).1 = _
     rw [physicalGraphEndomorphism_apply, AlmostComplexStructure.constSmooth_apply,
       AlmostComplexStructure.product_apply]
-  rw [parameterGauge_mfderiv_first, hJ, parameterGauge_mfderiv_first] at h₁
+  have he (k : TangentSpace Ig (G p)) : (Jp (G p) k).1 = (-k.1.2,k.1.1) :=
+    hJ (G p) k.1 k.2
+  rw [parameterGauge_mfderiv_first, he, parameterGauge_mfderiv_first] at h₁
   exact h₁
 
 /-- Positivity of the native vertical form is unchanged by the actual
@@ -176,9 +179,11 @@ theorem parameterGaugedStructure_vertical_tame (hf : form.IsNondegenerate)
   have h := SmoothAlmostComplexStructure.mfderiv_pullback_apply G Jp p (0,v)
   change mfderiv Ig Ig G p (Jg p (0,v)) = Jp (G p) (mfderiv Ig Ig G p (0,v)) at h
   have hh : (Jg p (0,v)).1 = 0 := by
+    change (parameterGaugedStructure W κ hκ hf D a p (0,v)).1 = ((0,0) : R2)
     simpa using parameterGaugedStructure_horizontal W κ hκ hf D a p (0,v)
   have hJg : Jg p (0,v) = (0, (Jg p (0,v)).2) := Prod.ext hh rfl
   erw [hJg, parameterGauge_mfderiv_vertical, parameterGauge_mfderiv_vertical] at h
+  have hp1 : (G p).2 = planarGaugeMotion W r p.2 := rfl
   have hV : L (Jg p (0,v)).2 = (D.data a).complexStructure.tangentEndomorphism (G p) (L v) := by
     have h' := congrArg Prod.snd h
     change _ = (physicalGraphEndomorphism ((AlmostComplexStructure.product ℝ).constSmooth)
@@ -199,7 +204,7 @@ theorem parameterGaugedStructure_vertical_tame (hf : form.IsNondegenerate)
   have hp := (D.data a).tame (G p).1 (G p).2 (L v) hn
   change 0 < form.eval₂ (G p).2 (L v)
     ((D.data a).complexStructure.tangentEndomorphism (G p) (L v)) at hp
-  rw [← hV] at hp
+  rw [← hV, hp1] at hp
   exact lt_of_lt_of_eq hp
     (planarGaugeMotion_preserves_native_form W r p.2 v (Jg p (0,v)).2)
 

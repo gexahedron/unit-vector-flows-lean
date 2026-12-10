@@ -95,10 +95,12 @@ theorem original_left_source_reading {T r : ℝ} (hT : 1 ≤ T) (hr : r ≤ 1/4)
     have hs : q.1+(-T) ≤ T := by simpa only [sub_eq_add_neg] using hqT q hq
     change cobordismFixedBoundaryLower
         (PlanarGraphContinuation.height W.outgoingProfile W.incomingProfile
-          (compactClock forward T (stripParameter (q.1+(-T))))) P = _
+          (compactClock forward T (stripParameter (q.1+(-T))))) P =
+      cobordismFixedBoundaryLower
+        (PlanarGraphContinuation.height W.outgoingProfile W.incomingProfile
+          (movingBoundaryClock forward (stripParameter q.1))) P
     rw [compactClock_left forward hs]
     simp only [add_assoc,neg_add_cancel,add_zero]
-    rfl
 
 /-- The opposite one-way window retains the original second parameter. -/
 theorem original_right_source_reading {T r : ℝ} (hT : 1 ≤ T) (hr : r ≤ 1/4)
@@ -118,9 +120,11 @@ theorem original_right_source_reading {T r : ℝ} (hT : 1 ≤ T) (hr : r ≤ 1/4
   · intro q hq
     change cobordismFixedBoundaryLower
         (PlanarGraphContinuation.height W.outgoingProfile W.incomingProfile
-          (compactClock forward T (stripParameter (q.1+T)))) P = _
+          (compactClock forward T (stripParameter (q.1+T)))) P =
+      cobordismFixedBoundaryLower
+        (PlanarGraphContinuation.height W.outgoingProfile W.incomingProfile
+          (movingBoundaryClock (!forward) (stripParameter q.1))) P
     rw [compactClock_right forward (hqT q hq),add_sub_cancel_right]
-    rfl
 
 /-- Every affine one-way source window has a central representative in
 the same member, with its exact original lower label. -/

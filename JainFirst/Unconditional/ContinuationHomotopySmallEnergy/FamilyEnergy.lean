@@ -138,8 +138,9 @@ theorem exists_uniform_family_graph_pairing (hf : form.IsNondegenerate)
   have h := hm ((a,0),p) hp' v
   have hJ : J ((a,0),p) (0,v) =
       (0,continuationPhysicalGraphACS hf (D.data a) p v) := by
-    simpa only [Prod.fst_zero, Prod.snd_zero, neg_zero, physicalGraphFamily_apply]
-      using frozenFamilyStructure_apply (physicalGraphFamily hf D) ((a,0),p) (0 : R2) v
+    refine (frozenFamilyStructure_apply (physicalGraphFamily hf D)
+      ((a,0),p) (0 : R2) v).trans ?_
+    exact Prod.ext (Prod.ext neg_zero rfl) (physicalGraphFamily_apply hf D ((a,0),p) v)
   rw [hJ] at h
   change Ωp.eval₂ ((a,0),p) (0,v)
       (0,continuationPhysicalGraphACS hf (D.data a) p v) ≤ _ at h
