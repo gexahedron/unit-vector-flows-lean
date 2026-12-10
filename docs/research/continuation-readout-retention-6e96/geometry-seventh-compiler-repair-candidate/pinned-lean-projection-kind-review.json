@@ -1,0 +1,37 @@
+{
+  "schema": "pinned-lean-projection-kind-review/v1",
+  "status": "PASS for safe source declarations; no compiler execution",
+  "lean_commit": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+  "source": {
+    "url": "https://github.com/leanprover/lean4/blob/611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9/src/Lean/Meta/Structure.lean",
+    "sha256": "194a1e7dc694103bf64fc3c90f3297a7df04c0d2a99ddc0a5acc26e21e213a2d",
+    "lines": [
+      50,
+      113
+    ]
+  },
+  "structure_elaborator": {
+    "url": "https://github.com/leanprover/lean4/blob/611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9/src/Lean/Elab/Structure.lean",
+    "sha256": "31355f0703fa886927216865ce891ec9a0cb2412d94552121ba330be04447f6a",
+    "lines": [
+      1276,
+      1286,
+      1410,
+      1434
+    ]
+  },
+  "findings": [
+    "The structure elaborator passes all fields represented in the constructor, including embedded parent projections, to Meta.mkProjections.",
+    "Meta.mkProjections computes Meta.isProp on the projection result type. For a safe structure, a proposition-valued projection is added with Declaration.thmDecl; a non-proposition-valued projection is added with Declaration.defnDecl.",
+    "Unsafe proposition-valued projections instead use opaqueDecl, so a blanket statement ignoring safety would be too broad. The owned safe declarations and exhaustive safety audit do not need this exception.",
+    "The separate copied-parent projection constructor applies the same Prop/unsafe distinction. The actual embedded parent ChartReadoutGeometry is Type-valued and uses the data-definition case."
+  ],
+  "observed_failure": {
+    "run": 48619584791,
+    "source": "f70fb9755d016169f520c32b501e8d16f3dccb73",
+    "log_sha256": "167b6651251636e84346844cbd7521be145c7bf7576694b9719db655835f9ef1",
+    "contract": "JainFirst.Pairwise.NativeSelectedContinuationReadoutDraft.ChartReadoutGeometry.readout_smooth",
+    "reason": "The current audit universally requires definition kind for direct structure projections; that is too restrictive for the actual safe Prop-valued projection."
+  },
+  "recommended_scope": "Retain exact declaration-kind checks with an explicit inventory of the six known proof-valued fields and the three known data/parent fields. Keep all full types, bodies, actual-origin, safety and recursive axiom checks; match the parser specialization to that same exact inventory."
+}
