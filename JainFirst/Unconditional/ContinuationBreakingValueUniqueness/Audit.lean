@@ -82,22 +82,25 @@ run_cmd do
       (`JainFirst.Unconditional.ContinuationBreakingValueUniqueness.PaperValueUniqueness, "definition"),
       (`JainFirst.Unconditional.ContinuationBreakingValueUniqueness.paperValueUniqueness_of_nonnegative, "theorem"),
       (`JainFirst.Unconditional.ContinuationBreakingValueUniqueness.paperValueUniqueness, "theorem")])]
-  let structureFields : Array Name := #[
-    `JainFirst.Unconditional.ContinuationBreakingValueUniqueness.SuppliedCorrections.threshold,
-    `JainFirst.Unconditional.ContinuationBreakingValueUniqueness.SuppliedCorrections.start_le,
-    `JainFirst.Unconditional.ContinuationBreakingValueUniqueness.SuppliedCorrections.inverseBound,
-    `JainFirst.Unconditional.ContinuationBreakingValueUniqueness.SuppliedCorrections.inverseBound_pos,
-    `JainFirst.Unconditional.ContinuationBreakingValueUniqueness.SuppliedCorrections.phase,
-    `JainFirst.Unconditional.ContinuationBreakingValueUniqueness.SuppliedCorrections.inverse,
-    `JainFirst.Unconditional.ContinuationBreakingValueUniqueness.SuppliedCorrections.derivative_comp_inverse,
-    `JainFirst.Unconditional.ContinuationBreakingValueUniqueness.SuppliedCorrections.norm_inverse_le,
-    `JainFirst.Unconditional.ContinuationBreakingValueUniqueness.SuppliedCorrections.inverse_range,
-    `JainFirst.Unconditional.ContinuationBreakingValueUniqueness.SuppliedCorrections.correction,
-    `JainFirst.Unconditional.ContinuationBreakingValueUniqueness.SuppliedCorrections.correction_range,
-    `JainFirst.Unconditional.ContinuationBreakingValueUniqueness.SuppliedCorrections.correction_zero,
-    `JainFirst.Unconditional.ContinuationBreakingValueUniqueness.SuppliedCorrections.normBound,
-    `JainFirst.Unconditional.ContinuationBreakingValueUniqueness.SuppliedCorrections.normBound_tendsto,
-    `JainFirst.Unconditional.ContinuationBreakingValueUniqueness.SuppliedCorrections.correction_norm_le]
+  let structureFields : Array (Name × String) := #[
+    (`JainFirst.Unconditional.ContinuationBreakingValueUniqueness.SuppliedCorrections.threshold, "definition"),
+    (`JainFirst.Unconditional.ContinuationBreakingValueUniqueness.SuppliedCorrections.start_le, "theorem"),
+    (`JainFirst.Unconditional.ContinuationBreakingValueUniqueness.SuppliedCorrections.inverseBound, "definition"),
+    (`JainFirst.Unconditional.ContinuationBreakingValueUniqueness.SuppliedCorrections.inverseBound_pos, "theorem"),
+    (`JainFirst.Unconditional.ContinuationBreakingValueUniqueness.SuppliedCorrections.phase, "definition"),
+    (`JainFirst.Unconditional.ContinuationBreakingValueUniqueness.SuppliedCorrections.inverse, "definition"),
+    (`JainFirst.Unconditional.ContinuationBreakingValueUniqueness.SuppliedCorrections.derivative_comp_inverse, "theorem"),
+    (`JainFirst.Unconditional.ContinuationBreakingValueUniqueness.SuppliedCorrections.norm_inverse_le, "theorem"),
+    (`JainFirst.Unconditional.ContinuationBreakingValueUniqueness.SuppliedCorrections.inverse_range, "theorem"),
+    (`JainFirst.Unconditional.ContinuationBreakingValueUniqueness.SuppliedCorrections.correction, "definition"),
+    (`JainFirst.Unconditional.ContinuationBreakingValueUniqueness.SuppliedCorrections.correction_range, "theorem"),
+    (`JainFirst.Unconditional.ContinuationBreakingValueUniqueness.SuppliedCorrections.correction_zero, "theorem"),
+    (`JainFirst.Unconditional.ContinuationBreakingValueUniqueness.SuppliedCorrections.normBound, "definition"),
+    (`JainFirst.Unconditional.ContinuationBreakingValueUniqueness.SuppliedCorrections.normBound_tendsto, "theorem"),
+    (`JainFirst.Unconditional.ContinuationBreakingValueUniqueness.SuppliedCorrections.correction_norm_le, "theorem")]
+  let structureFieldNames := structureFields.map Prod.fst
+  let dataFields := (structureFields.filter (fun field ↦ field.2 == "definition")).map Prod.fst
+  let proofFields := (structureFields.filter (fun field ↦ field.2 == "theorem")).map Prod.fst
   let contractDefinitions : Array Name := #[
     `JainFirst.Unconditional.ContinuationBreakingValueUniqueness.ValueUniqueAfter,
     `JainFirst.Unconditional.ContinuationBreakingValueUniqueness.FamilyValueUniqueness,
@@ -110,7 +113,8 @@ run_cmd do
     `JainFirst.Unconditional.ContinuationBreakingValueUniqueness.MovingValueUniqueAfter,
     `JainFirst.Unconditional.ContinuationBreakingValueUniqueness.MovingFiniteValueUniqueness,
     `JainFirst.Unconditional.ContinuationBreakingValueUniqueness.PaperValueUniqueness]
-  unless scopes.size == 4 && structureFields.size == 15 && contractDefinitions.size == 11 do
+  unless scopes.size == 4 && structureFields.size == 15 && dataFields.size == 6 &&
+      proofFields.size == 9 && contractDefinitions.size == 11 do
     throwError "Continuation value uniqueness: fixed inventory shape changed"
   let requiredCount := scopes.foldl (fun n row ↦ n + row.2.size) 0
   unless requiredCount == 35 do
@@ -139,14 +143,16 @@ run_cmd do
     if imp.module.toString.startsWith "JainFirst.Unconditional.ContinuationBreakingValueUniqueness." then
       unless owners.contains imp.module do
         throwError m!"Imported value-uniqueness source omitted from origin inventory: {imp.module}"
-  for name in structureFields do
+  for (name, expectedKind) in structureFields do
     unless publicEnv.contains name do
       throwError m!"Missing exported supplied-correction field: {name}"
     unless (namesByOrigin.getD
         `JainFirst.Unconditional.ContinuationBreakingValueUniqueness.Family #[]).contains name do
       throwError m!"Supplied-correction field has the wrong actual origin: {name}"
-    let some (.defnInfo _) := fullEnv.find? name
-      | throwError m!"Supplied-correction field is not a projection definition: {name}"
+    let some info := fullEnv.find? name
+      | throwError m!"Missing supplied-correction field declaration information: {name}"
+    unless kindOf info == expectedKind do
+      throwError m!"Wrong supplied-correction field kind for {name}: expected {expectedKind}, got {kindOf info}"
   for name in contractDefinitions do
     unless scopes.any (fun row ↦ row.2.any (fun head ↦
         head.1 == name && head.2 == "definition")) do
@@ -168,6 +174,7 @@ run_cmd do
   let mut checkedAll : Array Name := #[]
   let mut observedAxioms : Array Name := #[]
   let mut printedDefinitions : Array Name := #[]
+  let mut printedProjectionProofs : Array Name := #[]
   let mut printedPublic : Array Name := #[]
   for (owner, required) in scopes do
     if checkedOwners.contains owner then
@@ -234,7 +241,7 @@ run_cmd do
           ("module", toJson owner.toString),
           ("kind", toJson (kindOf info)),
           ("required_public", toJson (requiredNames.contains name)),
-          ("structure_field", toJson (structureFields.contains name)),
+          ("structure_field", toJson (structureFieldNames.contains name)),
           ("level_parameters", toJson (info.levelParams.map Name.toString)),
           ("type_fingerprint", toJson ((hash info.type).toNat)),
           ("type", toJson renderedType),
@@ -253,12 +260,29 @@ run_cmd do
           ("name", toJson name.toString),
           ("module", toJson owner.toString),
           ("contract", toJson (contractDefinitions.contains name)),
-          ("structure_field", toJson (structureFields.contains name)),
+          ("structure_field", toJson (structureFieldNames.contains name)),
           ("private", toJson (isPrivateName name)),
           ("body_fingerprint", toJson ((hash declaration.value).toNat)),
           ("body", toJson renderedBody),
           ("body_expr", toJson (raw declaration.value))]
         logInfo m!"CONTINUATION_VALUE_UNIQUENESS_DEFINITION {bodyRow.compress}"
+      | .thmInfo declaration =>
+        if proofFields.contains name then
+          if declaration.value.hasMVar || declaration.value.hasFVar ||
+              declaration.value.hasLooseBVars then
+            throwError m!"Open supplied-correction projection proof: {name}"
+          let renderedBody ← render declaration.value
+          if renderedBody.contains '⋯' then
+            throwError m!"Incomplete supplied-correction projection proof rendering: {name}"
+          printedProjectionProofs := printedProjectionProofs.push name
+          let bodyRow := Json.mkObj [
+            ("name", toJson name.toString),
+            ("module", toJson owner.toString),
+            ("structure_field", toJson true),
+            ("body_fingerprint", toJson ((hash declaration.value).toNat)),
+            ("body", toJson renderedBody),
+            ("body_expr", toJson (raw declaration.value))]
+          logInfo m!"CONTINUATION_VALUE_UNIQUENESS_PROJECTION_PROOF {bodyRow.compress}"
       | _ => pure ()
     let summary := Json.mkObj [
       ("module", toJson owner.toString),
@@ -271,9 +295,15 @@ run_cmd do
   for name in checkedPublic do
     unless printedPublic.contains name do
       throwError m!"Required value-uniqueness public type was not printed: {name}"
-  for name in structureFields ++ contractDefinitions do
+  for name in structureFieldNames do
+    unless printedPublic.contains name do
+      throwError m!"Required supplied-correction field type was not printed: {name}"
+  for name in dataFields ++ contractDefinitions do
     unless printedDefinitions.contains name do
       throwError m!"Required value-uniqueness semantic body was not printed: {name}"
+  for name in proofFields do
+    unless printedProjectionProofs.contains name do
+      throwError m!"Required supplied-correction projection proof was not printed: {name}"
   let summary := Json.mkObj [
     ("origins", toJson checkedOwners.size),
     ("declarations", toJson checkedAll.size),
@@ -281,8 +311,11 @@ run_cmd do
     ("exported", toJson printedPublic.size),
     ("required_public", toJson checkedPublic.size),
     ("printed_definition_bodies", toJson printedDefinitions.size),
+    ("printed_projection_proofs", toJson printedProjectionProofs.size),
     ("required_contract_definitions", toJson contractDefinitions.size),
     ("required_structure_fields", toJson structureFields.size),
+    ("required_data_fields", toJson dataFields.size),
+    ("required_proof_fields", toJson proofFields.size),
     ("allowed_axioms", toJson (allowed.map Name.toString)),
     ("distinct_axioms", toJson ((observedAxioms.qsort Name.quickLt).map Name.toString))]
   logInfo m!"CONTINUATION_VALUE_UNIQUENESS_TOTAL {summary.compress}"
