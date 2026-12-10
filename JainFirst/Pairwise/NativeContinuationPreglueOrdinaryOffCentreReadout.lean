@@ -5,6 +5,7 @@ public import JainFirst.Analysis.RegionalFiberDifferenceFirstJet
 public import JainFirst.Unconditional.ContinuationPreglueResidual.Norm
 public import JainFirst.Unconditional.StageGluing.RightInverse.Retained.Comparison.Coefficients
 import all JainFirst.Analysis.RegionalReadoutJets
+import all JainFirst.Floer.V4.PairExistence.CompactFiberDerivative
 import all JainFirst.Native.BlockF2ClosedCore
 
 /-!
@@ -58,21 +59,22 @@ local instance offCentreReadoutJetProper : ProperSpace (F × (Point →L[ℝ] F)
   let _ : FiniteDimensional ℝ (Point →L[ℝ] F) := ContinuousLinearMap.finiteDimensional
   exact FiniteDimensional.proper ℝ (F × (Point →L[ℝ] F))
 
-variable {P : StripData σ} {stage : Finset E}
+variable {P : StripData (sphereProductForm (Dart E))} {stage : Finset E}
   {i o : mixedStageChord G P stage} (u : Strip P i o) {δ : ℝ}
-  {K : ContinuationData σ}
-  {lower upper : ChordInterval → Set Pt}
-  {lowerBrane upperBrane : ChordInterval → BraneData Iₛ Pt}
-  {input output : C(ChordInterval, Pt)}
+  {K : ContinuationData (sphereProductForm (Dart E))}
+  {lower upper : ChordInterval → Set (Dart E → UnitSphere)}
+  {lowerBrane upperBrane : ChordInterval →
+    BraneData (sphereProductModel (Dart E)) (Dart E → UnitSphere)}
+  {input output : C(ChordInterval, Dart E → UnitSphere)}
 
 /-- The original ordinary vertical derivative at the displayed actual
 off-centre coordinate, read in the literal preglue centre frame. -/
-def ordinaryOffCentreToPreglueReadout
+def _root_.JainFirst.Pairwise.NativeSelectedContinuationReadoutDraft.ordinaryOffCentreToPreglueReadout
     (A : FixedCoefficients incl F) (C : CompletedPhysicalSection G φ axes u δ)
     {centre : C(Square, Pt)}
     (W : FramedSectionAt K δ lower upper lowerBrane upperBrane input output A centre)
-    (shift : ℝ) (ξ : Point → Fibre) (z : Point) : Fibre →L[ℝ] Fibre :=
-  (cobordismFixedBoundary_smoothLeftInverse
+    (shift : ℝ) (ξ : Point → Fibre) (z : Point) : Fibre →L[ℝ] Fibre := by
+  exact (cobordismFixedBoundary_smoothLeftInverse
     (fiberDerivative A.readout (stripMap W.features z, 0))).comp
       (fiberDerivative (mixedStageCompatibleCoreSpatialAmbient G φ axes (core u))
         (mixedStageCompatibleCoreSpatialFeatureMap G axes (core u) C.frame
@@ -80,12 +82,12 @@ def ordinaryOffCentreToPreglueReadout
 
 /-- The reverse finite field uses the original ordinary Gram reader
 at the same off-centre point. -/
-def preglueToOrdinaryOffCentreReadout
+def _root_.JainFirst.Pairwise.NativeSelectedContinuationReadoutDraft.preglueToOrdinaryOffCentreReadout
     (A : FixedCoefficients incl F) (C : CompletedPhysicalSection G φ axes u δ)
     {centre : C(Square, Pt)}
     (W : FramedSectionAt K δ lower upper lowerBrane upperBrane input output A centre)
-    (shift : ℝ) (ξ : Point → Fibre) (z : Point) : Fibre →L[ℝ] Fibre :=
-  (mixedStageCompatibleCoreSpatialRead G φ axes (core u)
+    (shift : ℝ) (ξ : Point → Fibre) (z : Point) : Fibre →L[ℝ] Fibre := by
+  exact (mixedStageCompatibleCoreSpatialRead G φ axes (core u)
     (mixedStageCompatibleCoreSpatialFeatureMap G axes (core u) C.frame
       (z + (shift, 0)), ξ z)).comp
         (fiberDerivative A.readout (stripMap W.features z, 0))
@@ -101,7 +103,7 @@ theorem exists_regional_preglue_ordinary_offCentre_readout_bounds
       ∀ (centre : C(Square, Pt))
         (W : FramedSectionAt K δ lower upper lowerBrane upperBrane input output A centre)
         (shift : ℝ) (ξ : Point → Fibre) (z : Point),
-        z ∈ openStrip → ContDiffAt ℝ ∞ ξ z → ‖ξ z‖ ≤ r →
+        z ∈ Floer.openStrip → ContDiffAt ℝ ∞ ξ z → ‖ξ z‖ ≤ r →
         let M := ordinaryOffCentreToPreglueReadout G φ axes u A C W shift ξ
         let N := preglueToOrdinaryOffCentreReadout G φ axes u A C W shift ξ
         let M₀ := ordinaryToPreglueReadout G φ axes u A C W shift
@@ -193,14 +195,14 @@ theorem exists_regional_preglue_ordinary_offCentre_readout_bounds
   let N := preglueToOrdinaryOffCentreReadout G φ axes u A C W shift ξ
   let M₀ := ordinaryToPreglueReadout G φ axes u A C W shift
   let N₀ := preglueToOrdinaryReadout G φ axes u A C W shift
-  have hzC : z ∈ closedStrip := Ioo_subset_Icc_self hz
-  have hShift (q : Point) (hq : q ∈ closedStrip) : q + (shift, 0) ∈ closedStrip := by
+  have hzC : z ∈ Floer.closedStrip := Ioo_subset_Icc_self hz
+  have hShift (q : Point) (hq : q ∈ Floer.closedStrip) : q + (shift, 0) ∈ Floer.closedStrip := by
     change (q + (shift, 0)).2 ∈ Icc (0 : ℝ) 1
     simpa only [Prod.snd_add, add_zero] using hq
-  have hzShift : z + (shift, 0) ∈ openStrip := by
+  have hzShift : z + (shift, 0) ∈ Floer.openStrip := by
     change (z + (shift, 0)).2 ∈ Ioo (0 : ℝ) 1
     simpa only [Prod.snd_add, add_zero] using hz
-  have hχShift : ContDiffOn ℝ ∞ (fun q ↦ χ (q + (shift, 0))) closedStrip :=
+  have hχShift : ContDiffOn ℝ ∞ (fun q ↦ χ (q + (shift, 0))) Floer.closedStrip :=
     (contDiffOn_mixedStageCompatibleCoreSpatialFeatureMap G axes (core u) C.frame).comp
       (contDiff_id.add contDiff_const).contDiffOn hShift
   have ha : ContDiffAt ℝ ∞ a z :=
@@ -264,15 +266,14 @@ theorem exists_regional_preglue_ordinary_offCentre_readout_bounds
 
 section ActualFrames
 
-variable (A : FixedCoefficients incl F) (C : CompletedPhysicalSection G φ axes u δ)
-  {centre : C(Square, Pt)}
-  (W : FramedSectionAt K δ lower upper lowerBrane upperBrane input output A centre)
-
 /-- At the recovered physical point the two finite expressions are the
 opposite actual frame compositions. The ordinary frame is the literal
 off-centre C.tube.tube_frame on the original radius ball. -/
 theorem ordinaryOffCentreReadout_eq_frames
-    (shift : ℝ) (ξ : Point → Fibre) {z : Point} (hz : z ∈ closedStrip)
+    (A : FixedCoefficients incl F) (C : CompletedPhysicalSection G φ axes u δ)
+    {centre : C(Square, Pt)}
+    (W : FramedSectionAt K δ lower upper lowerBrane upperBrane input output A centre)
+    (shift : ℝ) (ξ : Point → Fibre) {z : Point} (hz : z ∈ Floer.closedStrip)
     (hx : ξ z ∈ ball (0 : Fibre) C.tube.radius)
     (hPoint : C.tube.tube (z + (shift, 0), ξ z) = stripMap centre z) :
     ordinaryOffCentreToPreglueReadout G φ axes u A C W shift ξ z =
@@ -306,8 +307,10 @@ theorem ordinaryOffCentreReadout_eq_frames
           C.compactTube_eq (z + (shift, 0)) (ξ z) hx v
     rw [hVertical, hPoint, ← JainFirst.Unconditional.ContinuationPreglueResidual.readout_vertical_centre_frame
       W hz ((C.tube.tube_frame (z + (shift, 0)) (ξ z) hx).symm v)]
-    exact cobordismFixedBoundary_smoothLeftInverse_left _
-      (A.readout_injective _ (W.features_mem (stripParameter z.1, chordParameter z.2))) _
+    simpa only [fiberDerivative] using
+      (cobordismFixedBoundary_smoothLeftInverse_left _
+        (A.readout_injective _ (W.features_mem (stripParameter z.1, chordParameter z.2)))
+        (W.tube.frame 0 z ((C.tube.tube_frame (z + (shift, 0)) (ξ z) hx).symm v)))
   · apply ContinuousLinearMap.ext
     intro v
     change mixedStageCompatibleCoreSpatialRead G φ axes (core u)
@@ -317,7 +320,7 @@ theorem ordinaryOffCentreReadout_eq_frames
       C.tube.tube_frame (z + (shift, 0)) (ξ z) hx ((W.tube.frame 0 z).symm v)
     have hPre : fiberDerivative A.readout (stripMap W.features z, 0) v =
         mfderiv Iₛ 𝓘(ℝ, Ambient) incl (stripMap centre z) ((W.tube.frame 0 z).symm v) := by
-      simpa only [ContinuousLinearEquiv.apply_symm_apply] using
+      simpa only [fiberDerivative, ContinuousLinearEquiv.apply_symm_apply] using
         JainFirst.Unconditional.ContinuationPreglueResidual.readout_vertical_centre_frame
           W hz ((W.tube.frame 0 z).symm v)
     rw [hPre, ← hPoint]
@@ -329,7 +332,10 @@ theorem ordinaryOffCentreReadout_eq_frames
 /-- Actual frame compositions, rather than injectivity of two unrelated
 Gram expressions, prove both inverse identities at the physical point. -/
 theorem ordinaryOffCentreReadout_inverse
-    (shift : ℝ) (ξ : Point → Fibre) {z : Point} (hz : z ∈ closedStrip)
+    (A : FixedCoefficients incl F) (C : CompletedPhysicalSection G φ axes u δ)
+    {centre : C(Square, Pt)}
+    (W : FramedSectionAt K δ lower upper lowerBrane upperBrane input output A centre)
+    (shift : ℝ) (ξ : Point → Fibre) {z : Point} (hz : z ∈ Floer.closedStrip)
     (hx : ξ z ∈ ball (0 : Fibre) C.tube.radius)
     (hPoint : C.tube.tube (z + (shift, 0), ξ z) = stripMap centre z)
     (v : Fibre) :

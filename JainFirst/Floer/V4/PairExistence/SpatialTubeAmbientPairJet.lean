@@ -89,6 +89,7 @@ theorem vertical_ambientShift
   rw [mfderiv_eq_fderiv, ← T.tube_frame_symm (z + (shift, 0)) x hx v] at h
   exact h
 
+omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ W] [IsManifold I ∞ M] in
 theorem horizontal_ambientShift
     (hi : ContMDiff I 𝓘(ℝ, W) ∞ i)
     (shift : ℝ) {z : Point} (hz : z ∈ Floer.openStrip) {x : E}
@@ -123,6 +124,7 @@ theorem horizontal_ambientShift
 /-- The common-metric Gram reader returns the literal native frame on
 physical tangent vectors. The statement only uses the actual embedding
 differential and original tube frame. -/
+omit [IsManifold I ∞ M] in
 theorem ambientShift_reader_frame
     (hi : ContMDiff I 𝓘(ℝ, W) ∞ i)
     (hiInj : ∀ y, Injective (mfderiv I 𝓘(ℝ, W) i y))

@@ -1,0 +1,96 @@
+{
+  "parent": "03af23ae40047255d039c734ed2c040791de10a6",
+  "run": 48671907073,
+  "attempt": 1,
+  "job": 149599876479,
+  "producer": "ef9d1f761ed6f92912d4e9c28eb1ffbb1da59b41",
+  "original_full_job": {
+    "bytes": 173941,
+    "sha256": "9d798bc71fcd496ac62dc483eb43c0550fa8468ae33101d9fa37c859b9f00e9d"
+  },
+  "original_incremental": {
+    "bytes": 14524,
+    "sha256": "53745f5114114371edd47796cbfb177d6753e6ac316cd2a863ef75df690f5451",
+    "recovery": "Only Actions timestamp prefixes removed; exact original index hash matched; no native extraction."
+  },
+  "sources": [
+    {
+      "path": "JainFirst/Floer/V4/PairExistence/SpatialTubeAmbientPairJet.lean",
+      "old_bytes": 11678,
+      "old_sha256": "d636fb20709b01aa827545f33cabc35856c9beb19259cda0422724bd504130c7",
+      "bytes": 11788,
+      "sha256": "8fb73e636ce01eca8c35a3a24351307e2ffd81a78cb01e318963d471516909ee"
+    },
+    {
+      "path": "JainFirst/Pairwise/NativeContinuationPreglueOrdinaryOffCentreReadout.lean",
+      "old_bytes": 20622,
+      "old_sha256": "fdd9925c59f544d068f67b7d9e4bea23a48fd8a6661b98ede5733f30a6169a45",
+      "bytes": 21359,
+      "sha256": "d3009ab8d06656d605937726d73e7e073d1a5e196c60cdd72a36d9dc2171c0cf"
+    }
+  ],
+  "model_binders": {
+    "old": "variable {P : StripData σ} {stage : Finset E}\n  {i o : mixedStageChord G P stage} (u : Strip P i o) {δ : ℝ}\n  {K : ContinuationData σ}\n  {lower upper : ChordInterval → Set Pt}\n  {lowerBrane upperBrane : ChordInterval → BraneData Iₛ Pt}\n  {input output : C(ChordInterval, Pt)}",
+    "new": "variable {P : StripData (sphereProductForm (Dart E))} {stage : Finset E}\n  {i o : mixedStageChord G P stage} (u : Strip P i o) {δ : ℝ}\n  {K : ContinuationData (sphereProductForm (Dart E))}\n  {lower upper : ChordInterval → Set (Dart E → UnitSphere)}\n  {lowerBrane upperBrane : ChordInterval →\n    BraneData (sphereProductModel (Dart E)) (Dart E → UnitSphere)}\n  {input output : C(ChordInterval, Dart E → UnitSphere)}"
+  },
+  "definition_and_binder_edits": [
+    {
+      "old": "import all JainFirst.Analysis.RegionalReadoutJets\n",
+      "new": "import all JainFirst.Analysis.RegionalReadoutJets\nimport all JainFirst.Floer.V4.PairExistence.CompactFiberDerivative\n",
+      "count": 1
+    },
+    {
+      "old": "def ordinaryOffCentreToPreglueReadout\n",
+      "new": "def _root_.JainFirst.Pairwise.NativeSelectedContinuationReadoutDraft.ordinaryOffCentreToPreglueReadout\n",
+      "count": 1
+    },
+    {
+      "old": "def preglueToOrdinaryOffCentreReadout\n",
+      "new": "def _root_.JainFirst.Pairwise.NativeSelectedContinuationReadoutDraft.preglueToOrdinaryOffCentreReadout\n",
+      "count": 1
+    },
+    {
+      "old": ": Fibre →L[ℝ] Fibre :=\n  (",
+      "new": ": Fibre →L[ℝ] Fibre := by\n  exact (",
+      "count": 2
+    },
+    {
+      "old": "variable (A : FixedCoefficients incl F) (C : CompletedPhysicalSection G φ axes u δ)\n  {centre : C(Square, Pt)}\n  (W : FramedSectionAt K δ lower upper lowerBrane upperBrane input output A centre)\n\n",
+      "new": "",
+      "count": 1
+    },
+    {
+      "old": "theorem ordinaryOffCentreReadout_eq_frames\n",
+      "new": "theorem ordinaryOffCentreReadout_eq_frames\n    (A : FixedCoefficients incl F) (C : CompletedPhysicalSection G φ axes u δ)\n    {centre : C(Square, Pt)}\n    (W : FramedSectionAt K δ lower upper lowerBrane upperBrane input output A centre)\n",
+      "count": 1
+    },
+    {
+      "old": "theorem ordinaryOffCentreReadout_inverse\n",
+      "new": "theorem ordinaryOffCentreReadout_inverse\n    (A : FixedCoefficients incl F) (C : CompletedPhysicalSection G φ axes u δ)\n    {centre : C(Square, Pt)}\n    (W : FramedSectionAt K δ lower upper lowerBrane upperBrane input output A centre)\n",
+      "count": 1
+    }
+  ],
+  "derivative_edits": [
+    {
+      "old": "    exact cobordismFixedBoundary_smoothLeftInverse_left _\n      (A.readout_injective _ (W.features_mem (stripParameter z.1, chordParameter z.2))) _",
+      "new": "    simpa only [fiberDerivative] using\n      (cobordismFixedBoundary_smoothLeftInverse_left _\n        (A.readout_injective _ (W.features_mem (stripParameter z.1, chordParameter z.2)))\n        (W.tube.frame 0 z ((C.tube.tube_frame (z + (shift, 0)) (ξ z) hx).symm v)))"
+    },
+    {
+      "old": "      simpa only [ContinuousLinearEquiv.apply_symm_apply] using\n",
+      "new": "      simpa only [fiberDerivative, ContinuousLinearEquiv.apply_symm_apply] using\n"
+    }
+  ],
+  "strip_qualifications": [
+    {
+      "token": "closedStrip",
+      "count": 6
+    },
+    {
+      "token": "openStrip",
+      "count": 2
+    }
+  ],
+  "scope": "Two scoped public auxiliary unused-class omissions exactly as compiler diagnostics; original A/C/centre/W explicit, actual geometry/argument order retained. Same synchronous definition/model-binder pattern as built ReadoutUniform. Two proactive fibre-derivative conversions use exact API diagnosed in central lane, not reached in failed ordinary run.",
+  "unchanged": "Ten other owned roots, 12-root manifest/audit/parser, original comparison base c60df2aa0a2efcdb8dd458e29ba0ecc1c6442d76 and gates.",
+  "status": "Source repair only. Native workspace offline; no AST, Lean, archive extraction, generated counts or fresh acceptance claimed. Full action Open."
+}
