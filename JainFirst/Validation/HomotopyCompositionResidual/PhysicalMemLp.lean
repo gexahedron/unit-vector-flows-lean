@@ -163,7 +163,7 @@ theorem original_weightedPhysical_memLp_of_supported_closedStrip
     hG.aestronglyMeasurable_of_subset_isCompact hK hmS hSK
   have hFin : ν S ≠ (∞ : ℝ≥0∞) :=
     ((measure_mono hSK).trans_lt hK.measure_lt_top).ne
-  letI : IsFiniteMeasure (Measure.restrict ν S) := isFiniteMeasure_restrict.2 hFin
+  let : IsFiniteMeasure (Measure.restrict ν S) := isFiniteMeasure_restrict.2 hFin
   have hGmem : MemLp G 4 (Measure.restrict ν S) :=
     MemLp.of_bound hMeas B ((ae_restrict_mem hmS).mono fun z hz ↦ hB z (hSK hz))
   have hInd := (memLp_indicator_iff_restrict hmS.nullMeasurableSet).2 hGmem
