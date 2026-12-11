@@ -1,0 +1,23 @@
+# Bounded coefficient in the prescribed frame
+
+## Source candidate
+
+This owner constructs the literal coefficient N = A ∘ M ∘ J(B) in L-infinity from the original coefficient M, the forward frame's bounded value field A and the reverse frame's bounded full first-jet field J(B). It contains one public definition and three public theorems. It is uncompiled research source, not a discharged blueprint action.
+
+## Mathematical derivation
+
+The pinned TauCeti compL.holderL API composes two operator-valued L-infinity symbols on the same measure space. Applying it twice constructs N without a new target-bound hypothesis. Its actual coeFn_holder formula identifies the result almost everywhere as the composition of the three literal pointwise operators.
+
+The completed factorization is proved directly on representatives using stripJetOperator_ae, the reverse source map's full three-slot product-rule identity, and the forward target map's actual value identity. It keeps the same delta, exponent and two trace-plane fields. This algebra does not require the two frame maps to be inverse; no source-map isometry or weighted translation identity is used.
+
+For the geometric identification, suppose the original M represents the actual source raw jet J, the reverse geometric identity says J(J(B)j) = B(Kj), and A(Bv) = v. The same pointwise formula gives N j = A(M(J(B)j)) = A(B(Kj)) = K j. Thus the target geometric raw jet K is represented by the constructed essentially bounded symbol. This conclusion does not arise by inferring raw equality from equality of completed operators.
+
+## Application still required
+
+The three raw geometric premises are explicit in this generic helper. The prescribed-transport Hamiltonian candidate 212835c2 derives both physical jet directions and the actual inverse fields for a newly constructed tube using the same original Tu. A future caller must also identify its original M with the literal raw Hamiltonian jet. The source-only SpatialCoefficientFirstJetLp owner may supply that step after its own actual compilation and applicability review; its presence in main does not make it accepted evidence.
+
+This helper neither identifies a different nonlinear tube nor completes the neck alignment, phase slicing, kernel estimate, cutoff commutator or final nonlinear gluing. The full continuation-maps--breaking-sliced-inverse action remains Open.
+
+## Validation scope
+
+The complete candidate and pinned primary operator APIs were read. The source uses the existing public coeFn_holder/holderL_apply_apply/compL_apply signatures from exact TauCeti aa3, without dependency updates. Native Lean, Python and syntax execution are unavailable. Independent source review, exhaustive actual declaration audit and genuine fresh compilation remain mandatory. No original compiler record or archive is included in this research checkpoint.
