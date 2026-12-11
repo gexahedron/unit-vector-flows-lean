@@ -29,7 +29,9 @@ SELF = "tools/lean/relative_parameter_fredholm_publish_23c584.py"
 TARGET = "continuation-analysis--parameter-fredholm"
 CORE = {"blueprint/milestones.json", "blueprint/atomic/catalogue.json",
         "blueprint/evidence/complete-source-audit.json", "blueprint/index.html",
-        "blueprint/dependency_graph.svg", "blueprint/layout-audit.json"}
+        "blueprint/dependency_graph.svg", "blueprint/layout-audit.json",
+        "blueprint/frozen.json", "blueprint/frozen_layout.json",
+        "blueprint/frozen.lock.json"}
 COUNT_DOCS = {"README.md", "blueprint/README.md", "leftover_plan.md"}
 RECEIPT_PREFIX = "docs/validation/relative-continuation-fredholm-23c584/publication/"
 MAX_METADATA = 2 * 1024**2
