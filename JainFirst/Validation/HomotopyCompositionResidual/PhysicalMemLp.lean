@@ -61,10 +61,11 @@ def readTangent (i : M → V) (p : TangentBundle I M) : V :=
 private theorem continuous_readTangent (i : SmoothEmbedding I 𝓘(ℝ, V) ∞ M V) :
     Continuous (readTangent (I := I) i) := by
   have hT := i.contMDiff.continuous_tangentMap (by simp)
-  simpa only [readTangent, Function.comp_apply, tangentMap,
-    tangentBundleModelSpaceHomeomorph_coe] using
-    (continuous_snd.comp
-      ((tangentBundleModelSpaceHomeomorph (𝓘(ℝ, V))).continuous.comp hT))
+  have hRead : Continuous (fun p : TangentBundle I M ↦
+      ((tangentBundleModelSpaceHomeomorph (𝓘(ℝ, V)))
+        (tangentMap I 𝓘(ℝ, V) (i : M → V) p)).2) :=
+    continuous_snd.comp ((tangentBundleModelSpaceHomeomorph (𝓘(ℝ, V))).continuous.comp hT)
+  exact hRead.congr (fun p ↦ by rfl)
 
 private theorem continuousOn_native_withinBundle (U : C(Sq, M))
     (hU : ContMDiffOn IS I ∞ (stripMap U) closedStrip) (v : Pt) :
@@ -160,7 +161,7 @@ theorem original_weightedPhysical_memLp_of_supported_closedStrip
   obtain ⟨B, hB⟩ := hK.exists_bound_of_continuousOn hG
   have hMeas : AEStronglyMeasurable G (Measure.restrict ν S) :=
     hG.aestronglyMeasurable_of_subset_isCompact hK hmS hSK
-  have hFin : ν S ≠ ∞ :=
+  have hFin : ν S ≠ (∞ : ℝ≥0∞) :=
     ((measure_mono hSK).trans_lt hK.measure_lt_top).ne
   letI : IsFiniteMeasure (Measure.restrict ν S) := isFiniteMeasure_restrict.2 hFin
   have hGmem : MemLp G 4 (Measure.restrict ν S) :=
