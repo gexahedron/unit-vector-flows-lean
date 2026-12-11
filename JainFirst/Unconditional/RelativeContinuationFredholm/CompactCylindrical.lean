@@ -32,7 +32,7 @@ namespace JainFirst.Unconditional.RelativeContinuationFredholm
 open Floer Floer.V4 Analysis NativeInterface NativeInterface.V2
   Unconditional.ContinuationData Unconditional.ContinuationWeight
   Unconditional.ContinuationNearbyCoordinates Unconditional.OrdinaryStage
-  Pairwise Pairwise.GraphTrace Pairwise.NativeCylindricalOriginalEnds
+  _root_.JainFirst.Pairwise Pairwise.GraphTrace Pairwise.NativeCylindricalOriginalEnds
   Pairwise.NativeCylindricalReindex Pairwise.NativeSelectedContinuationFredholm
   Pairwise.NativeRelativeContinuation Pairwise.NativeRelativeContinuationSection
 
