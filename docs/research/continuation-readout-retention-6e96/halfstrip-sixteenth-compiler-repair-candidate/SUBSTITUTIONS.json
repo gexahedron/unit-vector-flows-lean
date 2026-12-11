@@ -1,0 +1,121 @@
+{
+  "schema": "halfstrip-sixteenth-source-substitutions/v1",
+  "base": "469b86fb09c2a59aa5b2446cf14936d16a49ddf0",
+  "ResidualCovariance": [
+    {
+      "label": "remove only the compiler-reported unused public DecidableEq instance",
+      "old": "/-- The actual physical preglue vertical derivative agrees with its\nfinite readout throughout the unchanged original fibre ball. -/\ntheorem preglueAmbientVertical_eq_readout",
+      "new": "omit [DecidableEq E] in\n/-- The actual physical preglue vertical derivative agrees with its\nfinite readout throughout the unchanged original fibre ball. -/\ntheorem preglueAmbientVertical_eq_readout",
+      "expected": 1
+    }
+  ],
+  "ReaderCorrectionBound": [
+    {
+      "label": "use the operator-norm scope already fixed by the feature/readout producers",
+      "old": "open scoped BoundedContinuousFunction ContDiff ENNReal Manifold",
+      "new": "open scoped BoundedContinuousFunction ContDiff ENNReal Manifold Matrix.Norms.Operator",
+      "expected": 1
+    },
+    {
+      "label": "spell the original ambient strip-data model and type explicitly",
+      "old": "variable {P : StripData σ} {δ : ℝ}",
+      "new": "variable {P : Floer.StripData\n    (I := sphereProductModel (Dart E)) (M := Dart E → UnitSphere)\n    (sphereProductForm (Dart E))} {δ : ℝ}",
+      "expected": 1
+    },
+    {
+      "label": "retain the same original P declaration-locally in the failed private helper",
+      "old": "private theorem heightTubeAmbientResidual_zero_eq_vertical\n    (hH : P.hamiltonian",
+      "new": "private theorem heightTubeAmbientResidual_zero_eq_vertical\n    {P : Floer.StripData\n      (I := sphereProductModel (Dart E)) (M := Dart E → UnitSphere)\n      (sphereProductForm (Dart E))}\n    (hH : P.hamiltonian",
+      "expected": 1
+    },
+    {
+      "label": "qualify the two intended original strip variable binders",
+      "old": "  (u : Strip P i o)",
+      "new": "  (u : Floer.Strip P i o)",
+      "expected": 2
+    },
+    {
+      "label": "expand captured aliases in the preglue ambient variable block",
+      "old": "variable {K : ContinuationData σ}\n  {lower upper : ChordInterval → Set Pt}\n  {lowerBrane upperBrane : ChordInterval → BraneData Iₛ Pt}\n  {input output : C(ChordInterval, Pt)}\n  (A : FixedCoefficients incl F) {centre : C(Square, Pt)}\n  (W : FramedSectionAt K δ lower upper lowerBrane upperBrane input output A centre)",
+      "new": "variable {K : ContinuationData\n    (I := sphereProductModel (Dart E)) (M := Dart E → UnitSphere)\n    (sphereProductForm (Dart E))}\n  {lower upper : ChordInterval → Set (Dart E → UnitSphere)}\n  {lowerBrane upperBrane : ChordInterval →\n    BraneData (sphereProductModel (Dart E)) (Dart E → UnitSphere)}\n  {input output : C(ChordInterval, Dart E → UnitSphere)}\n  (A : FixedCoefficients (cobordismFixedBoundary_sphereProductInclusion (Dart E)) F)\n  {centre : C(ChordInterval × ChordInterval, Dart E → UnitSphere)}\n  (W : FramedSectionAt K δ lower upper lowerBrane upperBrane input output A centre)",
+      "expected": 1
+    },
+    {
+      "label": "expand captured aliases in the comparison ambient variable block",
+      "old": "  {K : ContinuationData σ}\n  {lower upper : ChordInterval → Set Pt}\n  {lowerBrane upperBrane : ChordInterval → BraneData Iₛ Pt}\n  {input output : C(ChordInterval, Pt)}\n  (A : FixedCoefficients incl F) (C : CompletedPhysicalSection G φ axes u δ)\n  {centre : C(Square, Pt)}\n  (W : FramedSectionAt K δ lower upper lowerBrane upperBrane input output A centre)",
+      "new": "  {K : ContinuationData\n    (I := sphereProductModel (Dart E)) (M := Dart E → UnitSphere)\n    (sphereProductForm (Dart E))}\n  {lower upper : ChordInterval → Set (Dart E → UnitSphere)}\n  {lowerBrane upperBrane : ChordInterval →\n    BraneData (sphereProductModel (Dart E)) (Dart E → UnitSphere)}\n  {input output : C(ChordInterval, Dart E → UnitSphere)}\n  (A : FixedCoefficients (cobordismFixedBoundary_sphereProductInclusion (Dart E)) F)\n  (C : CompletedPhysicalSection G φ axes u δ)\n  {centre : C(ChordInterval × ChordInterval, Dart E → UnitSphere)}\n  (W : FramedSectionAt K δ lower upper lowerBrane upperBrane input output A centre)",
+      "expected": 1
+    }
+  ],
+  "checks": [
+    {
+      "key": "ResidualCovariance",
+      "logical_path": "JainFirst/Pairwise/NativeContinuationPreglueOrdinaryResidualCovariance.lean",
+      "bytes": 23638,
+      "sha256": "9a7b5d682531927e830f15d436dc80176e3e5ddc107c482a1d9d9e8aea27d287",
+      "git_blob": "3d7ec7903b2cfc497c8b56f8433a2f7523d54818",
+      "lf_lines": 413,
+      "groups": 1,
+      "positions": 1,
+      "forward_reverse": true,
+      "stages": [
+        {
+          "label": "remove only the compiler-reported unused public DecidableEq instance",
+          "occurrences": 1,
+          "before_sha256": "a2710cfabbb26563d92d4c6a505328266de102d72c60ec47adc1aa704ba53b5e",
+          "after_sha256": "9a7b5d682531927e830f15d436dc80176e3e5ddc107c482a1d9d9e8aea27d287"
+        }
+      ]
+    },
+    {
+      "key": "ReaderCorrectionBound",
+      "logical_path": "JainFirst/Pairwise/NativeContinuationPreglueOrdinaryReaderCorrectionBound.lean",
+      "bytes": 21912,
+      "sha256": "9de9a5c930243a7c087f5b0c1a5777ad41367ce9934a36819ebee5a8156b8a09",
+      "git_blob": "0d7dd84c8a606271155b181041be57c85a66b158",
+      "lf_lines": 392,
+      "groups": 6,
+      "positions": 7,
+      "forward_reverse": true,
+      "stages": [
+        {
+          "label": "use the operator-norm scope already fixed by the feature/readout producers",
+          "occurrences": 1,
+          "before_sha256": "0d925b1975903fea8d54fff1f5eea8d1a0d3e19a33286939812f7a8f3a4f00b6",
+          "after_sha256": "fd9b0b2d594082a0ec54bd0b8c0048a029c4d24a8bce265257a520e769456472"
+        },
+        {
+          "label": "spell the original ambient strip-data model and type explicitly",
+          "occurrences": 1,
+          "before_sha256": "fd9b0b2d594082a0ec54bd0b8c0048a029c4d24a8bce265257a520e769456472",
+          "after_sha256": "4765d7970299f32702df58c88dd0f44ff669b4b2f16525625fa3594f456a7a08"
+        },
+        {
+          "label": "retain the same original P declaration-locally in the failed private helper",
+          "occurrences": 1,
+          "before_sha256": "4765d7970299f32702df58c88dd0f44ff669b4b2f16525625fa3594f456a7a08",
+          "after_sha256": "f825b83774f1905fcf059e50f6e4b3ab92204ae2427ff03e08b5680f98b7ddc1"
+        },
+        {
+          "label": "qualify the two intended original strip variable binders",
+          "occurrences": 2,
+          "before_sha256": "f825b83774f1905fcf059e50f6e4b3ab92204ae2427ff03e08b5680f98b7ddc1",
+          "after_sha256": "e17378ebcdea7471a15f90af9940bc8512e57f393758e15eff21401fc9c47b00"
+        },
+        {
+          "label": "expand captured aliases in the preglue ambient variable block",
+          "occurrences": 1,
+          "before_sha256": "e17378ebcdea7471a15f90af9940bc8512e57f393758e15eff21401fc9c47b00",
+          "after_sha256": "7b4f71080d17253e73874799545b75ca615a61359977b999767cbdc89576c987"
+        },
+        {
+          "label": "expand captured aliases in the comparison ambient variable block",
+          "occurrences": 1,
+          "before_sha256": "7b4f71080d17253e73874799545b75ca615a61359977b999767cbdc89576c987",
+          "after_sha256": "9de9a5c930243a7c087f5b0c1a5777ad41367ce9934a36819ebee5a8156b8a09"
+        }
+      ]
+    }
+  ],
+  "public_signature_note": "Scoped omit intentionally generalizes one public theorem by removing only the reported unused DecidableEq instance."
+}
