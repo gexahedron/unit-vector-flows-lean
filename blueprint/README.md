@@ -28,14 +28,15 @@ structure, so a changed DAG cannot silently display an outdated tree.
 
 ## Current status
 
-Both views contain **647 actions and 1576 arrows: 609 Formalized, 37 Open and
-1 Conditional**. The full theorem remains Open. On 11 December, on the owner's
+Both views contain **650 actions and 1591 arrows: 609 Formalized, 38 Open and
+3 Conditional**. The full theorem remains Open. On 11 December, on the owner's
 explicit yes, twelve retired actions returned to the active graph as
 single-statement actions with their preserved statements and no status promotion;
 see [the audit record](evidence/complete-source-audit.md), section
 `singleStatementRestoration20261211`. The fixed-map halves of two actions that mixed
 the fixed continuation maps and the homotopy are actions of their own (section
-`fixedMapSplit20261211`). The proof-reduction records that preceded it
+`fixedMapSplit20261211`). Two vague statements were made explicit and the
+parameter sections were unbundled (section `statementSharpening20261211`). The proof-reduction records that preceded it
 are in [the final reconciliation](evidence/proof-reduction-20261211-b3c/reconciliation-0c2/).
 The view switch changes presentation only.
 

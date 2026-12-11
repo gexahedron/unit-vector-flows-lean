@@ -294,3 +294,18 @@ fixed-map consumers `continuation-maps--fixed-index-energy`, `continuation-maps-
 has the homotopy-only parameter sections among its prerequisites. No status and no Lean source changes. The active
 graph has 647 actions and 1576 arrows (+12 arrows): 609 Formalized, 37 Open and 1
 Conditional. Previous records: `blueprint/atomic/history/fixed-map-split-20261211-before.json`.
+
+## Statement sharpening, 11 December 2026
+
+On the owner's order (11 Dec 2026). `continuation-maps--fixed-index-energy` now states the bound: for every required
+fixed-K problem, every ordered pair of complete endpoint chords and every index k there is a constant E_k bounding
+the energy of every native solution of that index. `continuation-analysis--parameter-sections` is unbundled: it
+states the joint smoothness of the section of the relative family, in the wording of the Formalized
+`continuation-analysis--sections`; the checked deductions `continuation-analysis--identity-face-regularity` and
+`continuation-analysis--parameter-universal-onto` are active again as Conditional actions with their preserved
+records; the native zero correspondence is the new Open action `continuation-analysis--parameter-local-zeros`.
+`continuation-analysis--parameter-regularity` has its preserved inputs again, and
+`continuation-homotopies--end-breaking-uniform-inverse` has the identity-face regularity as an input. No status and
+no Lean source changes. The active graph has 650 actions and 1591 arrows (+15 arrows): 609
+Formalized, 38 Open and 3 Conditional. Previous records:
+`blueprint/atomic/history/statement-sharpening-20261211-before.json`.
