@@ -1,0 +1,75 @@
+{
+  "schema": "relative-parameter-fredholm-one-end-binder-mechanism-23c584/v1",
+  "action": "continuation-analysis--parameter-fredholm",
+  "candidate_commit": "d57fc9e10833c89efa8e28a1f82a151204d36eb6",
+  "candidate_git_blob": "f88bd7ae46b0480e2f2e20b47e0e196a22664d97",
+  "candidate_sha256": "17acaf04e949a6cad6734ed94bea23ce4a5735cf7b9fdc7916645df0ffc8eec8",
+  "failed_producer": {
+    "commit": "03c5ab97503f55cf6ec44ed09fef7db81dfd77dd",
+    "run": 48641018339,
+    "attempt": 1,
+    "job": 149490253983,
+    "diagnostic_artifact": 16455968127
+  },
+  "compiler_sha256": "db7f559d05795e7af52e42bc966c90240a39dcb9712161c54c97afa546e20c00",
+  "compiler_linter_source": {
+    "path": "src/lean/Lean/Elab/MutualDef.lean",
+    "sha256": "4a7931aa49ff563b97d5a062bb3e8202c56f411cec97b456e5ffe734e6afbce8"
+  },
+  "purpose": "Reproduce the exact unused automatically included section-instance mechanism and check same-premise explicit theorem instance binders under warning-as-error. No project module is imported or compiled.",
+  "result": {
+    "initial_256_mib": "Both runs encountered the conservative local kernel memory cap; not acceptance.",
+    "repeat_512_mib": {
+      "baseline_exit": 1,
+      "baseline_diagnostic": "Exactly the four unused automatically included section variables.",
+      "explicit_exit": 0,
+      "explicit_log_bytes": 0
+    },
+    "full_one_end_module_compiled": false,
+    "actual_project_gates_passed": false,
+    "blueprint_status_change": false
+  },
+  "files": [
+    {
+      "path": "baseline.lean.txt",
+      "bytes": 467,
+      "sha256": "48e17179a39060bfdb29dfbddb6abe462d58e4a1e536ac105d05949950380eb7"
+    },
+    {
+      "path": "explicit.lean.txt",
+      "bytes": 354,
+      "sha256": "e8e3e62bc996aa9f9d5d0ee968d578256ca64ba353e2547f64e852712ca1c64b"
+    },
+    {
+      "path": "baseline.log",
+      "bytes": 601,
+      "sha256": "6ea2b25d107743b9ae84c5d1883b8500299ded2921c4785ea45c3e45bb4de54e"
+    },
+    {
+      "path": "explicit.log",
+      "bytes": 115,
+      "sha256": "ccd9706d9cdda75e18a773718e335805e90444b76068e3ad4bbf3c0419af6864"
+    },
+    {
+      "path": "receipt.json",
+      "bytes": 1352,
+      "sha256": "53523f90afd604c9f3adcffbab9a429e21fc097b222c296a453df72808b02bd7"
+    },
+    {
+      "path": "baseline-512.log",
+      "bytes": 486,
+      "sha256": "199e325de6a321146fd2992c869f6e25155a903e4381abb3a772bdff106b3a52"
+    },
+    {
+      "path": "explicit-512.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "receipt-512.json",
+      "bytes": 1434,
+      "sha256": "2978ef7a94159ee4f8d33cd30416393ea17fd7bcbbd9a137f84bcb83578c3495"
+    }
+  ],
+  "contract_boundary": "The actual candidate retains all four original boundaryless/manifold premise types as direct anonymous instance binders. The source from {form ...} through EOF, including every remaining premise, conclusion and proof, is unchanged. Implicit binder order/names may relocate; byte-identical elaborated types are not claimed."
+}

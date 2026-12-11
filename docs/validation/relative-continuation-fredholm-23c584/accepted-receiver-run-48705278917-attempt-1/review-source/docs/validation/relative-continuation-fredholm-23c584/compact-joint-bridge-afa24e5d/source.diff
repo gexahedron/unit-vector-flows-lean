@@ -1,0 +1,94 @@
+--- a/JainFirst/Unconditional/RelativeContinuationFredholm/Compact.lean
++++ b/JainFirst/Unconditional/RelativeContinuationFredholm/Compact.lean
+@@ -44,6 +44,50 @@ private local instance compactFredholmStateNormedSpace (index : Type) [Fintype i
+     NormedSpace ℝ (StripW1p weight boundaryPlanes 4) :=
+   Submodule.normedSpace (𝕜 := ℝ) (R := ℝ) (StripW1p weight boundaryPlanes 4)
+ 
++/-- Restrict a joint derivative to its actual real parameter before
++instantiating the retained geometric packet. The parameter space P is held
++fixed and need not be finite dimensional. -/
++private theorem compactFredholm_fixedParameter_fredholm_index
++    {E Y P : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
++    [NormedAddCommGroup Y] [NormedSpace ℝ Y]
++    [NormedAddCommGroup P] [NormedSpace ℝ P]
++    (Ψ : E × (ℝ × P) → Y) (L : E →L[ℝ] Y) (B : (ℝ × P) →L[ℝ] Y)
++    (T : ℝ) (p : P) (hΨ : HasFDerivAt Ψ (L.coprod B) ((0 : E), (T, p)))
++    (hL : L.IsFredholm) :
++    (fderiv ℝ (fun q : E × ℝ ↦ Ψ (q.1, (q.2, p))) ((0 : E), T)).IsFredholm ∧
++      (fderiv ℝ (fun q : E × ℝ ↦ Ψ (q.1, (q.2, p))) ((0 : E), T)).index =
++        L.index + 1 := by
++  let ι : E × ℝ →L[ℝ] E × (ℝ × P) :=
++    (ContinuousLinearMap.fst ℝ E ℝ).prod
++      ((ContinuousLinearMap.inl ℝ ℝ P).comp (ContinuousLinearMap.snd ℝ E ℝ))
++  have hι₀ : HasFDerivAt
++      (fun q : E × ℝ ↦ ι q + ((0 : E), ((0 : ℝ), p))) ι ((0 : E), T) :=
++    (hasFDerivAt_add_const_iff (𝕜 := ℝ) (f := fun q : E × ℝ ↦ ι q)
++      (f' := ι) (x := ((0 : E), T)) ((0 : E), ((0 : ℝ), p))).2
++      (ι.hasFDerivAt (x := ((0 : E), T)))
++  have hι : HasFDerivAt (fun q : E × ℝ ↦ (q.1, (q.2, p))) ι ((0 : E), T) := by
++    simpa [ι] using hι₀
++  have he : (L.coprod B).comp ι =
++      L.coprod (B.comp (ContinuousLinearMap.inl ℝ ℝ P)) := by
++    apply ContinuousLinearMap.ext
++    intro q
++    simp [ι]
++  have h : HasFDerivAt (fun q : E × ℝ ↦ Ψ (q.1, (q.2, p)))
++      ((L.coprod B).comp ι) ((0 : E), T) :=
++    HasFDerivAt.comp (x := ((0 : E), T))
++      (f := fun q : E × ℝ ↦ (q.1, (q.2, p))) (f' := ι)
++      (g := Ψ) (g' := L.coprod B) hΨ hι
++  have hRestricted : HasFDerivAt (fun q : E × ℝ ↦ Ψ (q.1, (q.2, p)))
++      (L.coprod (B.comp (ContinuousLinearMap.inl ℝ ℝ P))) ((0 : E), T) :=
++    he ▸ h
++  constructor
++  · rw [hRestricted.fderiv]
++    exact hL.coprod_of_finiteDimensional (B.comp (ContinuousLinearMap.inl ℝ ℝ P))
++  · rw [hRestricted.fderiv]
++    have := hL.finite_ker
++    have := hL.finite_coker
++    simpa using L.index_coprod (B.comp (ContinuousLinearMap.inl ℝ ℝ P))
++
+ variable {Edge : Type} [Fintype Edge]
+   {B₀ B₁ H₀ H₁ N₀ N₁ : Type}
+   [NormedAddCommGroup B₀] [NormedSpace ℝ B₀] [FiniteDimensional ℝ B₀]
+@@ -73,12 +117,12 @@ theorem exists_retainedCompactSection_geometricFredholm
+     (output : HamiltonianChord A (range j₀) (range j₁))
+     (u : ContinuationStrip (selectedCompactRelativeData Qf Qr bf br p₀.1 p₀.2)
+       (fun _ ↦ range j₀) (fun _ ↦ range j₁) input.val output.val)
+-    (hWeightPlus : AdmissibleWeight δ gapPlus)
+-    (hWeightMinus : AdmissibleWeight δ gapMinus)
+-    (hSpecPlus : EndSpectralRealization A (cobordismFixedBoundary_embeddingBrane j₀)
+-      (cobordismFixedBoundary_embeddingBrane j₁) (chordFlow A 0) input gapPlus)
+-    (hSpecMinus : EndSpectralRealization A (cobordismFixedBoundary_embeddingBrane j₀)
+-      (cobordismFixedBoundary_embeddingBrane j₁) (chordFlow A 0) output gapMinus)
++    (hWeightPlus : JainFirst.NativeInterface.AdmissibleWeight δ gapPlus)
++    (hWeightMinus : JainFirst.NativeInterface.AdmissibleWeight δ gapMinus)
++    (hSpecPlus : EndSpectralRealization A (JainFirst.Pairwise.cobordismFixedBoundary_embeddingBrane j₀)
++      (JainFirst.Pairwise.cobordismFixedBoundary_embeddingBrane j₁) (chordFlow A 0) input gapPlus)
++    (hSpecMinus : EndSpectralRealization A (JainFirst.Pairwise.cobordismFixedBoundary_embeddingBrane j₀)
++      (JainFirst.Pairwise.cobordismFixedBoundary_embeddingBrane j₁) (chordFlow A 0) output gapMinus)
+     (hEnd : ContinuationStripFullEndJets u δ) :
+     ∃ C : CertifiedFixedSphereProductReadout j₀ j₁ u δ (|p₀.1| + 2),
+       ∃ P : RetainedCompactSectionConstruction Qf Qr bf br p₀ j₀ j₁ u δ,
+@@ -96,16 +140,10 @@ theorem exists_retainedCompactSection_geometricFredholm
+   obtain ⟨C, P, hP, hGeometry, hState, _, _⟩ :=
+     exists_retainedCompactSectionConstruction_fredholm
+       hj₀ hj₁ input output u hWeightPlus hWeightMinus hSpecPlus hSpecMinus hEnd
+-  refine ⟨C, P, hP, hGeometry, hState, ?_, ?_⟩
+-  · exact compact_geometricDerivative_isFredholm Qf Qr bf br
+-      P.reference.tube p₀ u P.reference.map_zero
+-      P.reference.background P.reference.backgroundDomain P.reference.backgroundDomain_open
+-      P.principal P.zeroth P.principal_smooth P.zeroth_smooth P.reference.background_mem
+-      P.principal_native P.zeroth_native hState
+-  · exact compact_geometricDerivative_index Qf Qr bf br
+-      P.reference.tube p₀ u P.reference.map_zero
+-      P.reference.background P.reference.backgroundDomain P.reference.backgroundDomain_open
+-      P.principal P.zeroth P.principal_smooth P.zeroth_smooth P.reference.background_mem
+-      P.principal_native P.zeroth_native hState
++  obtain ⟨Bparam, _, _, _, hJoint, _, _, _, _, _⟩ := P.nativeSection
++  obtain ⟨hGeom, hIndex⟩ :=
++    compactFredholm_fixedParameter_fredholm_index
++      P.sectionMap P.linearization Bparam p₀.1 p₀.2 hJoint hState
++  exact ⟨C, P, hP, hGeometry, hState, hGeom, hIndex⟩
+ 
+ end JainFirst.Unconditional.RelativeContinuationFredholm

@@ -13359,7 +13359,8 @@
         "continuation-homotopies--parameter-equation-passage",
         "cylindrical-continuation-energy",
         "cylindrical-comparison--actual-index-attachment",
-        "continuation-analysis--parameter-fredholm"
+        "continuation-analysis--parameter-fredholm",
+        "continuation-analysis--parameter-sections"
       ],
       "files": [
         "JainFirst/Floer/ContinuationCore.lean",
@@ -13404,7 +13405,8 @@
         "continuation-homotopies--parameter-small-energy",
         "cylindrical-continuation-energy",
         "cylindrical-comparison--actual-index-attachment",
-        "continuation-analysis--parameter-fredholm"
+        "continuation-analysis--parameter-fredholm",
+        "continuation-analysis--parameter-sections"
       ],
       "files": [
         "JainFirst/Floer/ContinuationCore.lean",
@@ -13914,7 +13916,8 @@
         "trace-maslov--image-even-integers",
         "degree-energy-bound--vertex-maslov-degree",
         "degree-energy-bound--stage-maslov-degree",
-        "degree-energy-bound--compact-stage-class-area"
+        "degree-energy-bound--compact-stage-class-area",
+        "continuation-analysis--parameter-sections"
       ],
       "files": [
         "JainFirst/Pairwise/NativeCylindricalTraceMonotonicity.lean",
@@ -13933,7 +13936,7 @@
         "continuationSection": "continuation-analysis--sections",
         "continuationMember": "continuation-regularity",
         "homotopyData": "continuation-analysis--parameter-data",
-        "homotopySection": "continuation-analysis--parameter-sections"
+        "homotopySection": "continuation-analysis--parameter-fredholm"
       }
     },
     {
@@ -17146,7 +17149,8 @@
       "statement": "The full native residual of H_tau,c is jointly smooth in the original state, geometric homotopy parameter and permitted relative perturbation parameter.",
       "status": "open",
       "needs": [
-        "continuation-analysis--parameter-data"
+        "continuation-analysis--parameter-data",
+        "continuation-analysis--parameter-fredholm"
       ],
       "files": [
         "JainFirst/Pairwise/HamiltonianImageContinuationWeightedParameter.lean",
@@ -17164,24 +17168,31 @@
         "continuationSection": "continuation-analysis--sections",
         "continuationMember": "continuation-regularity",
         "homotopyData": "continuation-analysis--parameter-data",
-        "homotopySection": "continuation-analysis--parameter-sections"
+        "homotopySection": "continuation-analysis--parameter-fredholm"
       }
     },
     {
       "id": "continuation-analysis--parameter-fredholm",
       "title": "Prove the full parameter derivative Fredholm",
       "statement": "At fixed c, the derivative in state and the actual homotopy parameter for H_tau,c is Fredholm on its retained original completion.",
-      "status": "open",
+      "status": "proved",
       "needs": [
-        "continuation-analysis--parameter-sections"
+        "continuation-analysis--parameter-data"
       ],
       "files": [
         "JainFirst/Pairwise/HamiltonianImageContinuationWeightedParameter.lean",
         "JainFirst/Native/StripAnalysis/StripEuclideanMovingBoundaryIndex.lean",
-        "JainFirst/Pairwise/HamiltonianImageContinuationParameterFredholm.lean"
+        "JainFirst/Pairwise/HamiltonianImageContinuationParameterFredholm.lean",
+        "JainFirst/Unconditional/RelativeContinuationFredholm/Compact.lean",
+        "JainFirst/Unconditional/RelativeContinuationFredholm/CompactSelected.lean",
+        "JainFirst/Unconditional/RelativeContinuationFredholm/CompactCylindrical.lean",
+        "JainFirst/Unconditional/RelativeContinuationFredholm/MovingProduction.lean",
+        "JainFirst/Unconditional/RelativeContinuationFredholm/MovingSelected.lean",
+        "JainFirst/Unconditional/RelativeContinuationFredholm/MovingAttachment.lean",
+        "JainFirst/Unconditional/RelativeContinuationFredholm/MovingRegularAttachment.lean"
       ],
       "assumptions": "For each fixed graph instance retain the exact required ordered endpoint data, full chord paths, original boundary labels or prescribed moving tracks, coefficient field and characters. K_b denotes one retained admissible family; K is its one selected regular member. Never replace an endpoint or reselect the datum independently in a downstream action. The fixed-parameter state block must be exactly the full continuation operator already identified for H_tau in the retained admissible family. Include the literal geometric parameter contribution and actual moving boundary variation, with the original weight. No zero-H ordinary operator may replace that block.",
-      "evidence": "Open actual operator attachment. Finite-dimensional parameter extension is algebraic only after the actual section and state block have been identified. Reuse update, 6 Dec: The theorems continuationStateFamilyLinearization_isFredholm and fderiv_continuationStateFamily_isFredholm in HamiltonianImageContinuationParameterFredholm.lean attach pinned TauCeti finite-domain stabilization to the literal finite Hamiltonian family at (0,0), retaining its original state space and columns. This supplies that reference-point instance; identifying the actual geometric homotopy derivative and moving-boundary state block remains required. Exact existing premise inherited from the retired checked application continuation-analysis--parameter-universal-onto: For that identical retained joint section Ψ, with both relative Hilbert coordinates fixed at c, the actual state-plus-real-neck derivative fderiv (fun (x,T) => Ψ(x,(T,c))) at the original native center is Fredholm on the same completion and target. No fixed comparison-family operator or independently chosen chart may replace it. The proof recovers the same state block internally and concludes surjectivity of the full state/neck/relative derivative.  The complete original conditional interface from continuation-analysis--parameter-universal-onto remains binding here. At each positive-neck centre use the same locally adopted RetainedMovingCoefficientPacket.sectionMap as parameter-sections. Its actual state-plus-real-neck fderiv, with the original relative pair fixed, is precisely hGeo in section_onto_of_geometricFredholm. Identifying and proving Fredholmness of this actual operator stays Open on the original weight, tracks and completion; no comparison operator or independent chart replaces it.",
+      "evidence": "Kernel-checked local operator attachment is proved for all nine original relative-family cases in §3.1 under their original endpoint, weight and selection hypotheses, retaining ordered endpoints, admissible families and selected members, full chord paths, original boundary labels or moving tracks, coefficient field and characters. Each compact ordinary, selected, cylindrical physical/final or incoming instance has one retained packet supplying the native section and its Fredholm conclusions. Its actual state-plus-real-neck derivative holds the single relative Hilbert coordinate fixed and retains the abstract index shift by one. The moving construction derives Fredholmness of its actual native frozen state block from the retained signed end data, using the full continuation Hamiltonian and original weighted completion. Its actual state-plus-real-neck derivative holds the relative Hilbert pair fixed. In both constructions the literal real-neck column is attached to that same Fredholm state block, without reselecting the section or reference and without a finite-dimensional Hilbert-parameter assumption. At positive-neck centres, exists_retainedMovingCoefficientPacket_native_fredholm_onto adopts one RetainedMovingCoefficientPacket from the constructed reference/coefficient witnesses and retains all nine native-section clauses. For precisely that P.sectionMap it proves Fredholmness of its actual fixed-pair geometric derivative on the same completion and target. This identical proof is passed as hGeo to P.section_onto_of_geometricFredholm, giving surjectivity of the full state/neck/relative derivative under the original positive-neck premise. No equality to an independently selected packet is inferred. At the cylindrical zero-neck identity face, the literal active retainedMovingSection_at_regularMember retains constructed state Fredholmness, the actual fixed-pair geometric Fredholm derivative and the original identity regularity certificate together. The separate downstream parameter-sections action consumes these same already constructed local packets and remains Open for the full completed native and relative-boundary atlas/zero-correspondence, including overlaps. No global section or continuous chart selector, whole-proof completion or numerical geometric index identification is claimed here.",
       "legacyId": "continuation-homotopies",
       "group": "Replacing one edge",
       "paper": "s31",
@@ -17192,7 +17203,7 @@
         "continuationSection": "continuation-analysis--sections",
         "continuationMember": "continuation-regularity",
         "homotopyData": "continuation-analysis--parameter-data",
-        "homotopySection": "continuation-analysis--parameter-sections"
+        "homotopySection": "continuation-analysis--parameter-fredholm"
       }
     },
     {
