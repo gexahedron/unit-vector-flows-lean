@@ -292,7 +292,10 @@ def view_links(view):
 
 
 def write_page(template, data, svg, view='grouped'):
-    payload = json.dumps(data, ensure_ascii=False).replace("<", "\\u003c")
+    layout_name = "dependency_tree_layout.json" if view == "tree" else "frozen_layout.json"
+    layout_key = hashlib.sha256((HERE / layout_name).read_bytes()).hexdigest()[:16]
+    payload_data = dict(data, meta=dict(data["meta"], viewLayout=layout_key))
+    payload = json.dumps(payload_data, ensure_ascii=False).replace("<", "\\u003c")
     status_counts = Counter(node["status"] for node in data["nodes"])
     legend = "\n".join(
         f'    <span><i class="key {status}"></i>{label} ({status_counts[status]})</span>'

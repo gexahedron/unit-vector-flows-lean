@@ -274,7 +274,7 @@ function setAnchor(value, push) {
 }
 function freeView() {
   selectArea(null); clearTimeout(viewTimer);
-  viewTimer = setTimeout(() => setAnchor('view='+box.map(v => Math.round(v)).join(','), false), 250);
+  viewTimer = setTimeout(() => setAnchor('view='+box.map(v => Math.round(v)).join(',')+'&layout='+data.meta.viewLayout, false), 250);
 }
 function fit() { box = [...initial]; selectArea(null); redraw(); }
 function zoom(factor, point, interactive = false) {
@@ -581,6 +581,12 @@ for(const node of svg.querySelectorAll('.node')) {
   });
   node.addEventListener('focusout',()=>{ if(focusedId === id) focusedId = null; requestDraw(); });
 }
+function restoredView(value, layout) {
+  const params = new URLSearchParams(value);
+  if(params.get('layout') !== layout) return null;
+  const view = (params.get('view') || '').split(',').map(Number);
+  return view.length === 4 && view.every(Number.isFinite) && view[2] > 0 && view[3] > 0 ? view : null;
+}
 function applyHash() {
   let value = location.hash.slice(1);
   try { value = decodeURIComponent(value); } catch(error) {}
@@ -590,8 +596,8 @@ function applyHash() {
   if(dialog.open) dialog.close();
   if(match?.[1] === 'area' && focusArea(match[2], false)) return;
   if(match?.[1] === 'panel' && focusPanel(match[2], false)) return;
-  const view = match?.[1] === 'view' ? match[2].split(',').map(Number) : [];
-  if(view.length === 4 && view.every(Number.isFinite) && view[2] > 0 && view[3] > 0) {
+  const view = match?.[1] === 'view' ? restoredView(value, data.meta.viewLayout) : null;
+  if(view) {
     box = view; selectArea(null); redraw(); return;
   }
   fit(); anchor = '';

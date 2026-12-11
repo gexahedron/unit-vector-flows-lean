@@ -14,6 +14,8 @@ The [11 December reconciliation](blueprint/evidence/finish-reconciliation-202612
 
 The earlier 24-Open and pasted 73-Open figures describe other proposed or historical inventories. The current registry and its complete chosen-proof closure govern this status. Source proofs and complete prior affected contracts are preserved. No new Lean compilation or full proof is claimed.
 
+The [layout correction](blueprint/evidence/layout-integration-20261211/README.md) places the new actions alongside their related analysis and gluing tasks.
+
 See the [actual blueprint](blueprint/index.html), [dependency tree](blueprint/dependency-tree.html) and [qualified manuscript](paper/v2_simplified_main/s2_flows_bridgeless_graphs.pdf).
 
 ## Earlier contribution notes
