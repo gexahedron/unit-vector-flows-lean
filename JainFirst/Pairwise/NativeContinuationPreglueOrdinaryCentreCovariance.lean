@@ -68,6 +68,7 @@ variable {P : Floer.StripData (I := Iₛ) (M := Pt) σ} {stage : Finset E}
   {input output : C(ChordInterval, Pt)}
   (A : FixedCoefficients incl F) (C : CompletedPhysicalSection G φ axes u δ)
 
+set_option Elab.async false in
 /-- Both comparison directions use the original ordinary centre symbol.
 The displayed norms of the actual frame and its full jet are retained;
 subsequent uniform estimates must bound those same fields. -/
