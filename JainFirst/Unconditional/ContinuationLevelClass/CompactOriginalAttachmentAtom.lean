@@ -126,7 +126,8 @@ theorem CompactActualForestPacking.descendant_of_original_attachment_atom
     change SelectedDiscClosure (hΩ).isNondegenerate (W.datum root.1) IdGraph
       (L (LInv root.2.val)) univ top
       (if top then Br₁.support else Br₀.support) (if top then L₁ else L₀)
-    simpa only [hRange₀,hRange₁] using h
+    intro Γ
+    simpa only [hRange₀,hRange₁] using (h (Γ := Γ))
 
 end JainFirst.Unconditional.ContinuationBubbles
 
