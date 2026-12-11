@@ -2,6 +2,8 @@ module
 
 public import JainFirst.Unconditional.ContinuationLevelClass.CompactOriginalNearestExtraction
 public import JainFirst.Unconditional.ContinuationChordMatching.Chain
+public import JainFirst.Pairwise.ContinuationNativeLabelledClass
+public import JainFirst.Unconditional.ContinuationBubbles.ContinuationBubblePaperClassData
 
 /-! The literal compact family class-conservation target. Its constants
 are chosen before the original sequence and energy bound. The output

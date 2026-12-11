@@ -94,10 +94,15 @@ theorem CompactOriginalAllSiteExtraction.exists_root_exterior_junctions_after
     hAtInner (hκ.tendsto_atTop.eventually hStrip)
     (hκ.tendsto_atTop.eventually (hOutside inner hInner hLabel))
     hClosest
+  have hFilled : W.filled (A.payload.root inner).1 (A.payload.root inner).2.val =
+      W.filled root.1 root.2.val := by
+    cases hLabel
+    rfl
+  rw [hFilled] at hLimit
   have hLimit' : Tendsto (fun n ↦ stripMap
       (u (A.packing.subsequence (sel (τ (κ n))))).map (L (probe (κ n))))
       atTop (𝓝 (W.filled root.1 root.2.val)) := by
-    simpa only [hLabel,sel,Function.comp_def] using hLimit
+    simpa only [sel,Function.comp_def] using hLimit
   obtain ⟨n,hn⟩ := (hLimit'.eventually_mem hU).exists
   exact hAvoid (ν n) hn
 

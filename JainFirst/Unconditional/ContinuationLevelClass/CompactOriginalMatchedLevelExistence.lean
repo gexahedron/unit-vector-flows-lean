@@ -101,9 +101,9 @@ theorem CompactForestLevelReadback.exists_same_original_matchedLevelChain
     intro w a ha A hA
     obtain ⟨σ,Z,v,hσ,-,-,hConc,hLimit⟩ := h hδ le_rfl w a ha hA
     exact ⟨σ,Z,v,hσ,hConc,hLimit⟩
-  · simpa only [compactForestSignedEnd] using
+  · simpa [compactForestSignedEnd] using
       compact_selected_exact_endpoint_ray (L₀ := L₀) (L₁ := L₁) F b false
-  · simpa only [compactForestSignedEnd] using
+  · simpa [compactForestSignedEnd] using
       compact_selected_exact_endpoint_ray (L₀ := L₀) (L₁ := L₁) F b true
   · cases positive
     · exact hFinN

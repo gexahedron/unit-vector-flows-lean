@@ -85,11 +85,11 @@ theorem exists_complete_fixed_pair_cut_state
     SmoothEmbedding.ofIsSmoothEmbedding (sphereProductInclusion (Dart E))
       compact_bubble_native_embedding
   have hr₀ : range jlo = L₀ := by
-    change Bl.support = L₀
-    exact hrL
+    simpa only [jlo, SmoothEmbedding.coe_ofIsSmoothEmbedding,
+      BraneData.support] using hrL
   have hr₁ : range jhi = L₁ := by
-    change Bu.support = L₁
-    exact hrU
+    simpa only [jhi, SmoothEmbedding.coe_ofIsSmoothEmbedding,
+      BraneData.support] using hrU
   have hLoNonempty : L₀.Nonempty := ⟨(u 0).map (0,0),(u 0).atLower 0⟩
   have hHiNonempty : L₁.Nonempty := ⟨(u 0).map (0,1),(u 0).atUpper 0⟩
   let : Nonempty Target := ⟨hLoNonempty.choose⟩
@@ -128,7 +128,9 @@ theorem exists_complete_fixed_pair_cut_state
     obtain ⟨η,hη,⟨S⟩⟩ := hState
     have hJunction : A.ParentExteriorJunctions X.trees.forest
         (commonClock ∘ extra ∘ η) :=
-      (hParent.refine extra hExtra).refine η hη
+      CompactActualForestPacking.ParentExteriorJunctions.refine A
+        (CompactActualForestPacking.ParentExteriorJunctions.refine A hParent extra hExtra)
+        η hη
     have hRead := A.ready_state_values_locally_uniform F b
       hLower hUpper hB X.trees hNearest hJunction S node hNode hReady
     obtain ⟨τ,hτ,hNext⟩ := coefficient_state_ready_node_update

@@ -257,7 +257,7 @@ theorem ready_state_values_locally_uniform
       obtain ⟨V,hV,hEvent⟩ := hOriginalAway U hU y hy
       exact ⟨V,hV,(hσ.comp hν).tendsto_atTop.eventually hEvent⟩
     have hLimit := hOriginalAway'.tendsto_comp
-      ((hCont q hq.1).mono diff_subset) ⟨hq.1,hRepresented⟩ hWithin
+      ((hCont q hq.1).mono sdiff_subset) ⟨hq.1,hRepresented⟩ hWithin
     simpa only [original,nativeOriginalPhysicalAffineMap] using hLimit
 
 end CompactActualForestPacking

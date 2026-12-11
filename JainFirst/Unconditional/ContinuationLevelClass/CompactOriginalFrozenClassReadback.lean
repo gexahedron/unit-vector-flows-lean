@@ -29,12 +29,12 @@ set_option maxHeartbeats 3000000
 
 variable {E : Type} [Fintype E]
 
-local notation "X" => (Dart E → UnitSphere)
+local notation "Ambient" => (Dart E → UnitSphere)
 local notation "Ω" => sphereProductForm (Dart E)
 local notation "R2" => (ℝ × ℝ)
 
 private theorem coefficientLabels_same_pair
-    {Dloc : ContinuationData Ω} {q : R2} {L₀ L₁ : Set X}
+    {Dloc : ContinuationData Ω} {q : R2} {L₀ L₁ : Set Ambient}
     (hL : L₀ ⊆ L₀) (hU : L₁ ⊆ L₁)
     (v : NativeFrozenBubblePayload Dloc q L₀ L₁) :
     v.coefficientLabels hL hU = v := by
@@ -45,7 +45,7 @@ private theorem coefficientLabels_same_pair
 
 private theorem frozenClass_eq_of_same_indexed_payload
     {ι : Type} {data : ι → ContinuationData Ω} {site : ι → R2}
-    {L₀ L₁ : Set X} {N : ℕ}
+    {L₀ L₁ : Set Ambient} {N : ℕ}
     {r₁ r₂ : Fin N → ι} (hr : r₁ = r₂)
     (v₁ : ∀ i,NativeFrozenBubblePayload (data (r₁ i)) (site (r₁ i)) L₀ L₁)
     (v₂ : ∀ i,NativeFrozenBubblePayload (data (r₂ i)) (site (r₂ i)) L₀ L₁)
