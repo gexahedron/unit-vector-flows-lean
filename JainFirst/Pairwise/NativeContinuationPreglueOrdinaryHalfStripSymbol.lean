@@ -279,7 +279,7 @@ theorem exists_negative_originalOrdinary_halfStrip_symbol_small
   have hMValue : ‖M z‖ ≤ B :=
     (le_add_of_nonneg_right (norm_nonneg (fderiv ℝ M z))).trans hMSize
   have hNValue : ‖N z‖ ≤ B :=
-    (le_add_of_nonneg_right (norm_nonneg _)).trans hNSize
+    (le_add_of_nonneg_right (norm_nonneg (fderiv ℝ N z))).trans hNSize
   have hJM : ‖stripFibreJetField M z‖ ≤ B := (norm_stripFibreJetField_le M z).trans hMSize
   have hJN : ‖stripFibreJetField N z‖ ≤ B := (norm_stripFibreJetField_le N z).trans hNSize
   have hPhysicalSmall : ‖e z‖ < ρ := heSmall.trans_lt (half_lt_self hρ)
@@ -439,7 +439,7 @@ theorem exists_positive_originalOrdinary_halfStrip_symbol_small
   have hMValue : ‖M z‖ ≤ B :=
     (le_add_of_nonneg_right (norm_nonneg (fderiv ℝ M z))).trans hMSize
   have hNValue : ‖N z‖ ≤ B :=
-    (le_add_of_nonneg_right (norm_nonneg _)).trans hNSize
+    (le_add_of_nonneg_right (norm_nonneg (fderiv ℝ N z))).trans hNSize
   have hJM : ‖stripFibreJetField M z‖ ≤ B := (norm_stripFibreJetField_le M z).trans hMSize
   have hJN : ‖stripFibreJetField N z‖ ≤ B := (norm_stripFibreJetField_le N z).trans hNSize
   have hPhysicalSmall : ‖e z‖ < ρ := heSmall.trans_lt (half_lt_self hρ)
