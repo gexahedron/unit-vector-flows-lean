@@ -2,7 +2,7 @@
 """Read-only replay of the exact prepared Fredholm blueprint artifact.
 
 Reuses the reviewed 520 native publisher's GET/JSON/path/hash primitives and
-runs the unchanged 520 comparator over the artifact's six complete outputs.
+runs the independently pinned comparator over the artifact's six complete outputs.
 The disabled request is checked before API access, output or checkout writes.
 No builder, Lean, Git index, commit, ref update or publication is performed.
 """
@@ -34,12 +34,12 @@ RECEIPTS = ("materialization-plan.json", "blueprint-build.log", "blueprint-build
     "materializer-driver.log", "preparation.json")
 CONTROLS = {
     "tools/lean/relative_parameter_fredholm_compare_23c584.py": {
-        "sha256": "8cb488d0c0951dd4d117258c6ac4b94897eca48e18a88595898edf344e460dd3",
-        "git_blob": "e5f757333febe736cb4643604f1409af09043f83"
+        "sha256": "ee682a4ee132e387309814535c5232321b5c7d57d3019b80625a1f7f15d406e2",
+        "git_blob": "6646fa4726f79a7ea53319d60645ee83727ebbce"
     },
     "tools/lean/relative_parameter_fredholm_materialize_23c584.py": {
-        "sha256": "27a757f6d64752b0395501c03dab7e68fde6c88a56980fd2d718b80cb3b2441d",
-        "git_blob": "8d2715f64461195c97fc5e67ca5d10639fa1c425"
+        "sha256": "ca2cbd5484f55b11caf5b03acdbea1627f0afcddc7b5e41dcfbaacff83286b1e",
+        "git_blob": "4181d8953aa0ff4984373f4b4bced4396d41f736"
     },
     "tools/lean/relative_parameter_fredholm_prepare_publication_23c584.py": {
         "sha256": "0652721d7d19839e563089551636a2b83d2735da5bfc2e7de5e17f1280ea25f4",
@@ -128,7 +128,7 @@ def main():
     os.environ.pop("PYTHONPATH", None)
     for name, pin in CONTROLS.items():
         raw = bounded(seed / name)
-        need(sha(raw) == pin["sha256"] and oid(raw) == pin["git_blob"], "Changed 520 controller: " + name)
+        need(sha(raw) == pin["sha256"] and oid(raw) == pin["git_blob"], "Changed reviewed controller: " + name)
     publisher_path = seed / "tools/lean/relative_parameter_fredholm_publish_23c584.py"
     spec = importlib.util.spec_from_file_location("reviewed_blueprint_transport", publisher_path)
     need(spec is not None and spec.loader is not None, "Cannot load reviewed transport primitives")

@@ -3,16 +3,21 @@
 This packet prepares a read-only review of the actual materialization artifact for
 `continuation-analysis--parameter-fredholm`. It does not accept a future artifact.
 
-The seed is the observed `bb7d57539d78bf991d2fac5d96b61fcdf0b88a9b`, over exact
-main `95449711ad52a8c5c64f0ab22c7f789d4c35f41e` and accepted proof
-`5c2b6c836dd548fc1d7125d48ca10e27bcd769c8`. All future producer, artifact,
-manifest and enabled materialization-request identities remain null. The request
+The corrected publication seed is deliberately unbound; previous seed
+`bb7d57539d78bf991d2fac5d96b61fcdf0b88a9b` remains historical. Exact main
+`95449711ad52a8c5c64f0ab22c7f789d4c35f41e` and accepted proof
+`5c2b6c836dd548fc1d7125d48ca10e27bcd769c8` remain fixed. All future seed,
+producer, artifact, manifest and enabled materialization-request identities remain null. The request
 is disabled. The workflow is outside `.github` and also has a false job guard.
 
 ## Reused controls
 
-The four production scripts at `520450cb8dec0c6d78e8f9d9758d938ad993b385`
-remain byte-identical. The wrapper hash-checks them before importing only the
+The native publisher and preparer remain byte-identical to
+`520450cb8dec0c6d78e8f9d9758d938ad993b385`. The comparator and materializer
+are pinned to accepted `fd20f174a9a14d84ac3cce8da68774ed92bc2ebb`, whose narrow
+repair rebinds exactly three current catalogue source-identity fields in the
+two independently reviewed retained routes. The builder and all route assertions
+remain unchanged. The wrapper hash-checks all four controls before importing only the
 native publisher's JSON, GET, path, hash and read-only Git primitives. It never
 calls the publisher main. Artifact authentication follows that publisher's
 prepared-artifact checks: exact successful run, attempt, job, workflow and
@@ -29,7 +34,7 @@ pinned Git file and the approved delta to the exact 74c/e74de3cc/a36e5a26 body.
 ## Independent complete comparison
 
 Only the six authenticated CORE bodies are overlaid in a disposable, clean
-checkout of the exact seed. The unchanged 520 comparator then independently
+checkout of the exact seed. The independently pinned comparator then independently
 checks the full HTML, SVG, embedded payload, target transition, all peer data,
 complete source fingerprints, 394 evidence files, frozen geometry, arrow
 subtrees, derived borders and layout-audit hashes. Its new complete receipt must
@@ -62,3 +67,27 @@ This packet was prepared while the local workspace was offline. It has not
 been executed or represented as runtime-validated. The exact actual provider
 and manifest must be observed and independently reviewed before filling the
 disabled template.
+
+## Pin-only successor
+
+Relative to accepted replay `f43562dde0f12295049419dbdbc68e7b00ba143f`,
+the Python source has exactly four source SHA/blob substitutions plus truthful
+docstring/error wording. Reversing those six literal substitutions recovers the
+entire original Python body. Its verification algorithm, bounds, six-output
+overlay, sixteen-file payload and receipt framing are unchanged.
+
+The disabled request refreshes its controller self-pin, clears the superseded
+seed, uses the exact renamed reviewed-controller guard step, and requires
+`Run all 46 focused publication tests` before materialization. The workflow
+keeps its false job guard and now has an explicit corrected-seed placeholder.
+No runtime result or future provider identity is predicted.
+
+The route-contract addendum is
+`bbd0a16672011d5352cb69816d4eecc6e0f5b9d3`; independent control review is
+`9087e428ff03fa31b4ea20677669be5707ae29e4`. Independently reconstructing the
+whole corrected catalogue from main954, the accepted target/owned evidence and
+only those three scalar repairs gives 3,372,026 bytes, Git blob
+`9d9da0c0b9c65c2970a57a364535c905731ecff0`, SHA-256
+`71d67cc549196aa27d01496433deefa87c0c99a3558c7764188f7062b4d72978`.
+That exact hash will be checked against the observed artifact during final
+independent acceptance.
