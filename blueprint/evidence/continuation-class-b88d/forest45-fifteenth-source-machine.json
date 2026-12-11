@@ -1,0 +1,101 @@
+{
+  "schema": "b88d-forest-fifteenth-scoped-raw-error-diagnostic-source/v1",
+  "status": "DIAGNOSTIC_ONLY_CANDIDATE; no missing class or proof repair claimed",
+  "source_path": "JainFirst/Unconditional/ContinuationLevelClass/OriginalCylindricalForestClassConservation.lean",
+  "before_blob": "8001d375786703fac5669136c99ba84dc9aa134a",
+  "after_blob": "3db4b48add7bb2b522efbe2537edb8dddf0453de",
+  "before_sha256": "cc0834866a07dd1edc592660aa5fb90f505411947464b12e9baeca2d5355ff6c",
+  "after_sha256": "19953af065935ef48902459dbb66fbfe85948e898db11666e3a9fd806338e60a",
+  "before_utf8_bytes": 9803,
+  "after_utf8_bytes": 9836,
+  "before_utf16_code_units": 9608,
+  "after_utf16_code_units": 9641,
+  "physical_lines_before": 181,
+  "physical_lines_after": 182,
+  "split_lf_before": 182,
+  "split_lf_after": 183,
+  "exact_edit": {
+    "insert_before": "/-- On one strict further selection of the given original maximum\n",
+    "insert": "set_option pp.rawOnError true in\n",
+    "inserted_line": 79,
+    "inserted_utf8_bytes": 33,
+    "unique_forward_and_complete_inverse": true
+  },
+  "theorem": {
+    "name": "JainFirst.Unconditional.ContinuationLevelClass.selectedMoving_original_forest_coefficient_conservation",
+    "line_before": 87,
+    "line_after": 88,
+    "header": "theorem selectedMoving_original_forest_coefficient_conservation\n    (K : CylFamily) (c : HilbertParameters) (he : edge ∉ s)\n    {i : HamiltonianChord Aret (Lret chordFinish) Uret}\n    {o : HamiltonianChord Aret (Lret chordStart) Uret}\n    (u : ℕ → ContinuationStrip (K.family.data c) Lret (fun _ ↦ Uret) i.val o.val)\n    {δc δe B χ : ℝ} (hB : ∀ n,(u n).energy ≤ B)\n    (A : CylindricalBubbleAllSiteLevelReadback hQ W s p b K c u δc δe B χ)\n    (P : CylindricalBubbleAllSitePacking hQ W s p b A)\n    (C : MatchedLevelChain (fun _ ↦ Aret)\n      (fun positive ↦ Lret (if positive then chordFinish else chordStart))\n      (fun _ ↦ Uret) (fun _ ↦ Bret) u A.ordered δc δe B χ\n        A.centralPunctures A.centralLimit)\n    (hMatch : C.Matched) :\n    ∃ X : CylindricalBubbleAllSiteExtraction hQ W s p b A,\n      X.chosen = P ∧ NativeForestNearestRows X.trees.forest ∧\n        HEq X.trees.forest.bubble (fun k ↦ (P.payload.terminal k).payload) ∧\n        ∃ σ : ℕ → ℕ,StrictMono σ ∧\n          StrictMono (X.chosen.packing.subsequence ∘ σ) ∧\n          ∀ᶠ n in atTop,\n            (coefficientView (fun q ↦ selectedTrack_subset_movingCoefficientLower\n              G edge hRef Up hUp a WB forward q)\n              (u (X.chosen.packing.subsequence (σ n)))).polygonClass =\n            ((∑ j : Fin (A.length+1),\n              signedSquareClass (stripLabels Low Uret) false true\n                (A.matchedLevelSquare C j)\n                (fun x ↦ (A.matchedLevelSquare_labels C j x).1)\n                (fun x ↦ (A.matchedLevelSquare_labels C j x).2)) :\n              PolygonClass (TopCat.of Target) (stripLabels Low Uret)) +\n            ∑ j,X.trees.coefficientNodeClass\n              (fun r ↦ selectedTrack_subset_movingCoefficientLower\n                G edge hRef Up hUp a WB forward\n                (cylindricalOrderedRootTime A.ordered.zeroIndex A.endSign r.1 r.2.val))\n              (fun _ ↦ Subset.rfl) j",
+    "header_sha256": "9c1b0d33c870d8ec0c076bbf82195f249f54c4f56f7ea13e1afff20fbd90709d",
+    "full_declaration_sha256": "16a7afd4e4d829baa68d6fb0909c0455acd679d4f588a6502b1009ecf225b1ae",
+    "complete_header_identical": true,
+    "complete_proof_identical": true,
+    "entire_declaration_identical": true
+  },
+  "material_local_instances": [
+    {
+      "line_before": 73,
+      "line_after": 73,
+      "full_source_declaration": "local instance : ChartedSpace ((ℝ × ℝ) × ℝ) (cylindricalTrace hR) :=\n  cylindricalTraceSmoothAtlas hR (Fact.out (p := R < 1 / 8))",
+      "sha256": "23eaee479d422c4d83007a4a2f4630255bc8486cc3a70bac34f220f985bc53ec"
+    },
+    {
+      "line_before": 76,
+      "line_after": 76,
+      "full_source_declaration": "local instance : IsManifold IT ∞ (cylindricalTrace hR) :=\n  cylindricalTraceSmoothAtlas_isManifold hR (Fact.out (p := R < 1 / 8))",
+      "sha256": "be55b2ed65efbdf426ff180f99d114a9f44c95fa9875a397cce229d95c20141d"
+    }
+  ],
+  "preserved": {
+    "all_imports": true,
+    "all_prior_options": true,
+    "heartbeats": true,
+    "variables_namespaces": true,
+    "guard_print_tail": true,
+    "all_other_bytes_after_exact_inverse": true,
+    "no_new_declarations_hypotheses_or_materials": true
+  },
+  "actual_failure": {
+    "source": "f80a79fcadecdedfc8d07fcbf636192ab8349f7f",
+    "run": 48855320717,
+    "job": 150231402469,
+    "attempt": 1,
+    "packet": "8c3ccb2d9e5e2eb22dc625b2f44c9a009cd19097",
+    "raw_sha256": "efbcc2cb45442efd6aff739603308d6861fb3cbe8bc3ec774bcf89f4c207a4d2",
+    "full_owner_raw_lines": [
+      2470,
+      2486
+    ],
+    "primary_source_line": 109,
+    "primary_column": 12,
+    "primary_message": "failed to synthesize instance of type class; failed to pretty print expression",
+    "previous_tlu_error_absent_from_complete_actual_block": true,
+    "missing_type_identity_known": false,
+    "strict_invocations": 0,
+    "audit_records": 0
+  },
+  "option_primary": {
+    "repository": "leanprover/lean4",
+    "ref": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+    "path": "src/Lean/Util/PPExt.lean",
+    "url": "https://api.github.com/repos/leanprover/lean4/contents/src/Lean/Util/PPExt.lean?ref=611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+    "computed_git_blob": "bf18da9fdfb1156bb3c29a81d50f5afa316a32bf",
+    "sha256": "75829f9aa1819a52c37e4c8d6e3d3ef6532dd32a099cc44f9836eeb5ee7fbf18",
+    "utf8_bytes": 5451,
+    "registration_lines": [
+      27,
+      30
+    ],
+    "fallback_lines": [
+      84,
+      90
+    ],
+    "meaning": "A diagnostic printer fallback used only if pretty printing throws; theorem resolution and proof acceptance are unchanged."
+  },
+  "previous_source_owner": "9206cf9234df13e33abd4e20c58f128851c0b3b4",
+  "previous_source_machine": "8677f09086e605865372a4974586e46bbd2c70f1",
+  "source_readback_exact": true,
+  "compilation_acceptance": false,
+  "action_status": "Open",
+  "refs_or_workflows_mutated": false
+}

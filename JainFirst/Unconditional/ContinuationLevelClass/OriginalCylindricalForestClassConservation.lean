@@ -76,6 +76,7 @@ local instance : ChartedSpace ((ℝ × ℝ) × ℝ) (cylindricalTrace hR) :=
 local instance : IsManifold IT ∞ (cylindricalTrace hR) :=
   cylindricalTraceSmoothAtlas_isManifold hR (Fact.out (p := R < 1 / 8))
 
+set_option pp.rawOnError true in
 /-- On one strict further selection of the given original maximum
 packing, the original coefficient class equals the classes of the same
 matched level maps plus the exact original frozen-node classes.
