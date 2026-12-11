@@ -53,7 +53,7 @@ local notation "ι" => sphereProductInclusion D
 local notation "incl" => cobordismFixedBoundary_sphereProductInclusion D
 local notation "core" u:max => MixedStageCompatibleCoreMap.ofStrip G u
 
-variable {P : StripData σ} {δ : ℝ}
+variable {P : StripData (sphereProductForm (Dart E))} {δ : ℝ}
 
 /-- The actual round ambient structure and the original height field are
 smooth at every physical sphere-product point. -/
@@ -109,6 +109,7 @@ theorem ordinaryAmbientFirstJet_eq_finite
   let w := z + (shift, 0)
   have hw : w ∈ openStrip := by
     change (z + (shift, 0)).2 ∈ Ioo (0 : ℝ) 1
+    change z.2 ∈ Ioo (0 : ℝ) 1 at hz
     simpa only [Prod.snd_add, add_zero] using hz
   have hmem : (C.background w, x) ∈ C.domain ×ˢ ball (0 : Fibre) C.tube.radius :=
     ⟨C.background_mem (subset_closure (mem_range_self w)), hx⟩
@@ -147,11 +148,13 @@ local instance ambientPairJetProper : ProperSpace (F × (Point →L[ℝ] F)) := 
   let _ : FiniteDimensional ℝ (Point →L[ℝ] F) := ContinuousLinearMap.finiteDimensional
   exact FiniteDimensional.proper ℝ (F × (Point →L[ℝ] F))
 
-variable {K : ContinuationData σ}
-  {lower upper : ChordInterval → Set Pt}
-  {lowerBrane upperBrane : ChordInterval → BraneData Iₛ Pt}
-  {input output : C(ChordInterval, Pt)}
-  (A : FixedCoefficients incl F) {centre : C(Square, Pt)}
+variable {K : ContinuationData (sphereProductForm (Dart E))}
+  {lower upper : ChordInterval → Set (Dart E → UnitSphere)}
+  {lowerBrane upperBrane : ChordInterval →
+    BraneData (sphereProductModel (Dart E)) (Dart E → UnitSphere)}
+  {input output : C(ChordInterval, Dart E → UnitSphere)}
+  (A : FixedCoefficients (cobordismFixedBoundary_sphereProductInclusion (Dart E)) F)
+  {centre : C(ChordInterval × ChordInterval, Dart E → UnitSphere)}
   (W : FramedSectionAt K δ lower upper lowerBrane upperBrane input output A centre)
 
 /-- At a literal continuation plateau, the actual preglue finite symbol
