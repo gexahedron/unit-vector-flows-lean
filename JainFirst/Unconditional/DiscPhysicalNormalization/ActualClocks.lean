@@ -20,11 +20,12 @@ its node/scale-dependent tubes are retained.
 @[expose] public noncomputable section
 
 open Function Manifold Metric Set TauCeti
-open scoped ContDiff Manifold Matrix.Norms.Operator
+open scoped ContDiff ENNReal Manifold Matrix.Norms.Operator
 
 namespace JainFirst.Unconditional.DiscPhysicalNormalization
 
-open Floer Floer.V4 Pairwise Pairwise.TrineAmbient NativeInterface.V2
+open Analysis Floer Floer.V4 _root_.JainFirst.Pairwise
+  _root_.JainFirst.Pairwise.TrineAmbient NativeInterface.V2
 open NativeDiscFacePreglue DiscNonlinear DiscNonlinear.TrineFace
 
 set_option autoImplicit false
@@ -75,7 +76,8 @@ theorem discClockFormula_eq_actual
       (TrineFace.preglue_spatial_midpoint_eq_original_chord hεL hπ b node hε).symm
   funext p
   unfold trineSpatialResidualAmbient
-  rw [trineSpatialAmbientFeature_eq_of_midpoint _ _ hm]
+  exact congrFun (trineSpatialAmbientFeature_eq_of_midpoint (discClockReference b)
+    (TrineFace.preglue b node hε) hm) (p.1, trineSpatialFibreEquiv p.2)
 
 variable (R : RetainedTrineDiscActualTransport b)
 
@@ -203,6 +205,8 @@ variable {δ : ℝ} {planes : Bool → ℝ → Submodule ℝ Fibre}
   (S : SpatialStripTube I₃ (M := TrineProduct) δ planes)
   (hTube : S.compactTube = trineSpatialCompactTube (TrineFace.preglue b node hε)
     (R.transport node ε hε))
+
+include hTube
 
 /-- The finite formula used by the clocks is the entire unchanged
 original tube at the point, not just its zero value. -/

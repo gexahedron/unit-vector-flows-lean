@@ -67,9 +67,10 @@ structure OriginalDiscCentre (b : TrineFaceFibre F a x side) where
     (mfderiv 𝓘(ℝ, ℂ) triangleModel (fibreDisc b).disc point)
 
 /-- Fix the regular point once per original face, before the node and scale. -/
-def originalDiscCentre (b : TrineFaceFibre F a x side) : OriginalDiscCentre b := by
-  obtain ⟨z, hz, hinj⟩ := exists_trineFibreDisc_immersed_point b
-  exact ⟨z, hz, hinj⟩
+def originalDiscCentre (b : TrineFaceFibre F a x side) : OriginalDiscCentre b where
+  point := (exists_trineFibreDisc_immersed_point b).choose
+  mem_open := (exists_trineFibreDisc_immersed_point b).choose_spec.1
+  injective := (exists_trineFibreDisc_immersed_point b).choose_spec.2
 
 theorem originalDiscCentre_mem_open (b : TrineFaceFibre F a x side) :
     (originalDiscCentre b).point ∈ openDisc :=

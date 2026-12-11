@@ -41,7 +41,7 @@ local notation "Pos" => Ioi (0 : ℝ)
 
 variable {E H M : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
-  [MetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+  [MetricSpace M] [ChartedSpace H M]
   {δ : ℝ} {planes : Bool → ℝ → Submodule ℝ E}
 
 /-- A physical coordinate is a continuous field vanishing at the original
@@ -123,7 +123,7 @@ theorem physicalPhase_continuous (T : SpatialStripTube I (M := M) δ planes)
 
 section Measured
 
-variable {form : SmoothTwoForm I M} {L₀ L₁ : Set M}
+variable [IsManifold I ∞ M] {form : SmoothTwoForm I M} {L₀ L₁ : Set M}
   {A : StripData form} {x : HamiltonianChord A L₀ L₁}
   {lower upper : BraneData I M} {centre : C(Square, M)}
   {side : Bool} {node ε : ℝ}
@@ -188,7 +188,7 @@ end Measured
 
 section Family
 
-variable [CompleteSpace E]
+variable [CompleteSpace E] [IsManifold I ∞ M]
   {form : SmoothTwoForm I M} {L₀ L₁ : Set M}
   {A : StripData form} {x : HamiltonianChord A L₀ L₁}
   {lower upper : BraneData I M} {centre : Pos → C(Square, M)}

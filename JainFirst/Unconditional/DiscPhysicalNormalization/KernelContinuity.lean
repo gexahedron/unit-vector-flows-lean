@@ -47,6 +47,7 @@ theorem continuous_kernelProjection [TopologicalSpace α]
     {Λ : α → X →L[ℝ] Y} {R : α → Y →L[ℝ] X}
     (hΛ : Continuous Λ) (hR : Continuous R) :
     Continuous (fun a ↦ sliceKernelProjection (Λ a) (R a)) := by
+  simp only [sliceKernelProjection]
   exact continuous_const.sub (hR.clm_comp hΛ)
 
 /-- One genuine right inverse at the reference parameter produces a
@@ -89,7 +90,7 @@ theorem exists_local_kernelProjection [TopologicalSpace α] [CompleteSpace Y]
   have hP : Continuous P :=
     continuous_kernelProjection (hΛ.comp continuous_subtype_val) hR
   refine ⟨U, hU, ha, R, P, ?_, hR, hP, ?_⟩
-  · change R₀.comp (Ring.inverse ((Λ a₀).comp R₀)) = R₀
+  · dsimp only [R, Floer.V5.NativeGluing.neumannRightInverse]
     rw [hR₀,
       show ContinuousLinearMap.id ℝ Y = (1 : Y →L[ℝ] Y) from rfl,
       Ring.inverse_one, ContinuousLinearMap.one_def, ContinuousLinearMap.comp_id]

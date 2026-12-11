@@ -72,11 +72,12 @@ end CompactClockField
 Its values on the original closed strip are unchanged. -/
 def physicalBoundedExtension : C₀(ClosedStripDomain, E) →L[ℝ] (Point →ᵇ E) :=
   (BoundedContinuousFunction.compContinuousCLM E ℝ stripValueProjection).comp
-    (LinearMap.mkContinuous
-      { toFun := fun v : C₀(ClosedStripDomain, E) ↦ v.toBCF
+    (({ toFun := fun v : C₀(ClosedStripDomain, E) ↦ v.toBCF
         map_add' := fun _ _ ↦ rfl
-        map_smul' := fun _ _ ↦ rfl }
+        map_smul' := fun _ _ ↦ rfl } :
+        C₀(ClosedStripDomain, E) →ₗ[ℝ] (ClosedStripDomain →ᵇ E)).mkContinuous
       1 (fun v ↦ by
+        change ‖v.toBCF‖ ≤ 1 * ‖v‖
         rw [one_mul, ZeroAtInftyContinuousMap.norm_toBCF_eq_norm]))
 
 @[simp] theorem physicalBoundedExtension_apply (v : C₀(ClosedStripDomain, E))
@@ -92,7 +93,9 @@ def clockMoment (J : E →L[ℝ] H) (A : CompactClockField E) :
 theorem clockMoment_apply (J : E →L[ℝ] H) (A : CompactClockField E)
     (v : C₀(ClosedStripDomain, E)) :
     clockMoment J A v = ∫ z in openStrip,
-      inner ℝ (J (A.field z)) (J (v (closedStripValuePoint z))) := rfl
+      inner ℝ (J (A.field z)) (J (v (closedStripValuePoint z))) := by
+  simp only [clockMoment, ContinuousLinearMap.comp_apply, SliceTestField.pairing_apply,
+    CompactClockField.dual_apply, physicalBoundedExtension_apply]
 
 /-- The two retained physical moments, in their original order. -/
 def clockObservation (J : E →L[ℝ] H) (A B : CompactClockField E) :
@@ -142,6 +145,8 @@ theorem clockGram_identity (J : E →L[ℝ] H) (A B : CompactClockField E)
     apply setIntegral_congr_fun (isOpen_Ioo.preimage continuous_snd).measurableSet
     intro z hz
     have hzClosed : z ∈ closedStrip := ⟨hz.1.le, hz.2.le⟩
+    change inner ℝ (J (T.field z)) (J (v (closedStripValuePoint z))) =
+      inner ℝ (J (T.field z)) (J (C z))
     rw [hv, closedStripValuePoint_coe hzClosed]
   rw [hRead A, hRead B, ← integral_const_mul, ← integral_const_mul,
     ← integral_add ((hInt A).const_mul r.1) ((hInt B).const_mul r.2)]

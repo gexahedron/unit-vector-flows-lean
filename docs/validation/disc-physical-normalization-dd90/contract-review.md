@@ -2,7 +2,10 @@
 
 ## Scope and source
 
-Reviewer: independent `contract_audit` agent in campaign `dd90`.
+Original-contract reviewer: `contract_audit` agent in campaign `dd90`. The
+agent subsequently contributed auxiliary implementation files; its review
+of those files is not independent implementation acceptance. The final
+review of that contribution belongs to another reviewer.
 
 Baseline: `795f192cdcfa3f100692009a84bef56660ba3236` on `main`, read through the GitHub connector on 11 December 2026. Claim: issue #325. This is an original-contract and implementation-plan review; it is **not** Lean acceptance or a claim that the action has been proved.
 
@@ -87,4 +90,72 @@ Original contract: recovered and checked against both current mathematical regis
 
 Implementation plan: averaged original physical tests are viable in principle, subject to the geometric binding, exact full-region pullback, positive-scale dual continuity and kernel-family points above.
 
-Lean implementation and compiler evidence: not yet reviewed by this report. The action must remain Open until the completed implementation and its exact original-contract coverage are independently checked.
+## Geometric implementation review, before compiler acceptance
+
+The following source review covers files authored by the separate
+`proof_plan` agent: `ActualClocks.lean`, `ActualClockTangents.lean`,
+`ActualClockRank.lean` and `OriginalClockRank.lean`. It checks their
+mathematical binding to the original action; the Lean compiler has not yet
+accepted these declarations at the time of this review.
+
+`discClockAmbientCentre_eq_actual` identifies the ambient centre with the
+literal original preglue at every node and positive scale. The reference
+preglue at node zero and scale one is used only to spell a finite ambient
+formula: `discClockFormula_eq_actual` proves that this formula is identical
+for every actual preglue because their retained midpoint is the same. In
+particular this is not a replacement marked representative.
+
+The first clock is the derivative with respect to the actual attaching
+node and the second is the derivative with respect to the actual scale,
+with the physical observation point held fixed. The native reader is the
+Gram inverse of the actual original tube differential.
+`discClockAmbient_tube_eq` identifies the entire fibre formula, and
+`discClock_fibreDerivative_eq_actual` identifies its derivative with the
+original tube. The reconstruction theorem proves that applying this
+reader and then the original vertical differential recovers every actual
+parameter velocity. Thus independence cannot be lost by reading a tangent
+through an arbitrary ambient projection.
+
+At a regular point of the same original marked disc, the Cayley-coordinate
+node and logarithmic-scale slopes are independent. `ActualClockRank.lean`
+passes that rank through the original disc differential, original
+Hamiltonian flow, ambient inclusion and original native reader. The
+parameter change `(alpha,beta) -> (node + epsilon*alpha,
+epsilon*exp(beta))` has derivative `epsilon * id`, so positive scale is
+enough to recover rank of the literal node-and-scale differential.
+No Cauchy--Riemann inverse or replacement disc enters this chain.
+
+`OriginalClockRank.lean` composes that result with the arbitrary-open-core
+regular-point result. The latter was implemented by this reviewer and
+therefore still requires a separate implementation review. Its intended
+mathematical input is positive area of the same original disc, hence
+nonconstancy, followed by the existing local unique-continuation theorem.
+The point used to witness positive Gram rank can be selected separately
+for each scale without choosing a different normalization: the actual
+clock fields and cutoff are fixed by their formulas, and the witness does
+not enter those formulas.
+
+There is a downstream reason to use a moving physical observation window.
+A fixed physical window samples closer and closer to the original marked
+boundary as `epsilon` tends to zero, so it alone supplies no useful inverse
+growth estimate. Multiplying a fixed compact reference core by
+`rho(epsilon) = epsilon/(1+epsilon)` keeps the window inside the physical
+core at every positive scale and samples a fixed source-scale region as
+the scale tends to zero. Multiplying both actual clock fields by
+`epsilon` preserves their rank. These are appropriate construction
+choices, but they do not prove the downstream analytic inverse estimate.
+Small Gram entries by themselves would not prove failure of the kernel:
+nonzero row rescaling changes a normalization's size without changing its
+kernel.
+
+The final producer must still instantiate the exact tube equality with
+the retained `W`, construct source lifts of both localized clocks in the
+original measured norm, prove the actual compact observations continuous,
+and export the same full-carrier family with exact physical pullback and
+continuous transported kernel projections. These points are not discharged
+by the four geometric files alone.
+
+Lean implementation and compiler evidence: pending. This report does not
+authorize status promotion. The completed implementation and its exact
+original-contract coverage require independent acceptance after compiler
+validation.
