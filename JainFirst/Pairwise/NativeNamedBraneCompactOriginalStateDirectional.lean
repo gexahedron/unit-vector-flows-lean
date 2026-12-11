@@ -161,10 +161,10 @@ theorem exists_namedBraneCompactOriginalState_directional_rightInverse
       ∀ {C' : RetainedNativeChart (Z := X × (Point →L[ℝ] X)) family δ
           (fun _ ↦ range ⇑j₀) (fun _ ↦ range ⇑j₁)
           (fun _ ↦ cobordismFixedBoundary_embeddingBrane j₀)
-          (fun _ ↦ cobordismFixedBoundary_embeddingBrane j₁) input'.val output'.val}
+          (fun _ ↦ cobordismFixedBoundary_embeddingBrane j₁) input.val output.val}
         {x' : StripW1p δ C'.planes 4},
         ChartReadoutGeometry (X := X) incl C' →
-        x' ∈ C'.tube.core → C'.tube.map x' = u'.map →
+        x' ∈ C'.tube.core → C'.tube.map x' = u.map →
         Surjective (fderiv ℝ (fun q ↦ C'.sectionMap (q,a)) x') →
         ∃ N : Lp ((Fibre × Fibre × Fibre) →L[ℝ] Fibre) ∞ ν,
           (∀ᵐ z ∂ν, ∀ j : Fibre × Fibre × Fibre,
@@ -187,7 +187,6 @@ theorem exists_namedBraneCompactOriginalState_directional_rightInverse
       hω family a j₀ j₁ hLow' hHigh' input' output' u'
       hWeightPlus hWeightMinus hSpecPlus' hSpecMinus' hEnd' hAllEnd'
       g' hx' hMap' hOnto'
-  dsimp only [input',output',u'] at hAttachment
   rw [hLowRange,hHighRange,hLowBrane,hHighBrane] at hAttachment
   exact hAttachment g hx hMap hOnto
 
