@@ -1,0 +1,135 @@
+--- a/d31c6eca/JainFirst/Pairwise/NativeCompactAutonomousRetainedFredholm.lean
++++ b/retained-packet/JainFirst/Pairwise/NativeCompactAutonomousRetainedFredholm.lean
+@@ -251,10 +251,47 @@
+ local notation "Jet" => CompactReadoutJet (Dart Edge)
+ local notation "hω" => sphereProductForm_isSymplectic (Dart Edge)
+ 
++/-- A single retained initial-choice target.  The full named branes,
++original physical map, retained physical geometry and literal completed
++operator equality are part of this predicate's conclusion. -/
++def RetainedAutonomousTargetAt
++    (low high : BraneData Model Target)
++    {A B : StripData Form}
++    (Qf : CompactContinuationFamily (E := Edge) A B)
++    (Qr : CompactContinuationFamily (E := Edge) B A)
++    (bf br c : HilbertParameters)
++    {L₀ L₁ : Set Target} {input output : HamiltonianChord A L₀ L₁}
++    (u : Strip A input output) (δ : ℝ) : Prop :=
++  ∃ (j₀ : SmoothEmbedding low.model Model ∞ low.carrier Target)
++    (j₁ : SmoothEmbedding high.model Model ∞ high.carrier Target)
++    (v : ContinuationStrip (selectedCompactRelativeData Qf Qr bf br 0 c)
++      (fun _ ↦ range j₀) (fun _ ↦ range j₁) input.val output.val)
++    (P : RetainedCompactSectionConstruction Qf Qr bf br (0, c) j₀ j₁ v δ)
++    (r : ℝ) (hr : 0 < r) (hrP : r ≤ P.reference.tube.radius),
++    let T := P.reference.tube.withSmallerRadius r hr hrP
++    let G : Jet × Fibre → Fibre →L[ℝ] Fibre := fun x ↦ P.principal ((0, c), x)
++    let F : Jet × Fibre → Fibre := fun x ↦ P.zeroth ((0, c), x)
++    let hG := (contDiffOn_coeff_freeze (0, c) P.principal_smooth).mono
++      (prod_mono le_rfl (ball_subset_ball hrP))
++    let hF := (contDiffOn_coeff_freeze (0, c) P.zeroth_smooth).mono
++      (prod_mono le_rfl (ball_subset_ball hrP))
++    selectedCompactRelativeData Qf Qr bf br 0 c = ContinuationData.ofStripData A ∧
++    cobordismFixedBoundary_embeddingBrane j₀ = low ∧
++    cobordismFixedBoundary_embeddingBrane j₁ = high ∧
++    v.map = u.map ∧
++    Nonempty (FixedSphereProductReadoutGeometry P.reference) ∧
++    (T.spatialSectionChart P.reference.background P.reference.backgroundDomain
++      P.reference.backgroundDomain_open G F hG hF A input output).SectionRealized
++        A input output low high ∧
++    T.map 0 = u.map ∧
++    T.spatialLinearization P.reference.background P.reference.backgroundDomain
++      P.reference.backgroundDomain_open G F hG hF = P.linearization ∧
++    P.linearization.IsFredholm
++
+ /-- Choose one genuine target before it is retained by a consumer.  The
+ original endpoint weights and spectra are used at the supplied δ; no
+ new spectral cap, weight, physical solution or brane is selected. -/
+-theorem exists_originalAutonomousSectionRealized_fredholm
++theorem exists_originalAutonomousRetainedPacket
+     (low high : BraneData Model Target)
+     [low.model.Boundaryless] [high.model.Boundaryless]
+     [IsManifold low.model ∞ low.carrier] [IsManifold high.model ∞ high.carrier]
+@@ -273,17 +310,7 @@
+     (hSpecPlus : EndSpectralRealization A low high (chordFlow A 0) input gapPlus)
+     (hSpecMinus : EndSpectralRealization A low high (chordFlow A 0) output gapMinus)
+     (hEndpoint : EndpointEndJets A L₀ L₁ δ) :
+-    ∃ (planes : Bool → ℝ → Submodule ℝ Fibre)
+-      (T : SpatialStripTube Model (M := Target) δ planes)
+-      (background : Point →ᵇ Jet) (U : Set Jet) (hU : IsOpen U)
+-      (G : Jet × Fibre → Fibre →L[ℝ] Fibre) (F : Jet × Fibre → Fibre)
+-      (hG : ContDiffOn ℝ ∞ G (U ×ˢ ball 0 T.radius))
+-      (hF : ContDiffOn ℝ ∞ F (U ×ˢ ball 0 T.radius)),
+-      background ∈ boundedCompositionDomain U ∧
+-      (T.spatialSectionChart background U hU G F hG hF A input output).SectionRealized
+-        A input output low high ∧
+-      T.map 0 = u.map ∧
+-      (T.spatialLinearization background U hU G F hG hF).IsFredholm := by
++    RetainedAutonomousTargetAt low high Qf Qr bf br c u δ := by
+   classical
+   let K := selectedCompactRelativeData Qf Qr bf br 0 c
+   have hK : K = ContinuationData.ofStripData A :=
+@@ -380,13 +407,58 @@
+     exact P.reference.tube.withSmallerRadius_spatialLinearization r hr hrP
+       P.reference.background P.reference.backgroundDomain P.reference.backgroundDomain_open
+       G F hG hF P.reference.background_mem
++  refine ⟨j₀, j₁, v', P, r, hr, hrP, hK, hLowBrane, hHighBrane,
++    rfl, ⟨geometry⟩, hReal, ?_, hLinearization, hFredholm⟩
++  exact (P.reference.tube.withSmallerRadius_map_eq r hr hrP T.zero_mem_region).trans
++    P.reference.map_zero
++
++/-- The same retained packet supplies the literal target tuple expected
++by the arbitrary-Hamiltonian spatial-chart independence consumer. -/
++theorem exists_originalAutonomousSectionRealized_fredholm
++    (low high : BraneData Model Target)
++    [low.model.Boundaryless] [high.model.Boundaryless]
++    [IsManifold low.model ∞ low.carrier] [IsManifold high.model ∞ high.carrier]
++    (hLow : (hω).isNondegenerate.IsLagrangianEmbedding low.model low.embedding)
++    (hHigh : (hω).isNondegenerate.IsLagrangianEmbedding high.model high.embedding)
++    {A B : StripData Form}
++    (Qf : CompactContinuationFamily (E := Edge) A B)
++    (Qr : CompactContinuationFamily (E := Edge) B A)
++    (bf br c : HilbertParameters)
++    {L₀ L₁ : Set Target} (hlow : low.support = L₀) (hhigh : high.support = L₁)
++    {input output : HamiltonianChord A L₀ L₁}
++    (u : Strip A input output)
++    {δ gapPlus gapMinus : ℝ}
++    (hWeightPlus : AdmissibleWeight δ gapPlus)
++    (hWeightMinus : AdmissibleWeight δ gapMinus)
++    (hSpecPlus : EndSpectralRealization A low high (chordFlow A 0) input gapPlus)
++    (hSpecMinus : EndSpectralRealization A low high (chordFlow A 0) output gapMinus)
++    (hEndpoint : EndpointEndJets A L₀ L₁ δ) :
++    ∃ (planes : Bool → ℝ → Submodule ℝ Fibre)
++      (T : SpatialStripTube Model (M := Target) δ planes)
++      (background : Point →ᵇ Jet) (U : Set Jet) (hU : IsOpen U)
++      (G : Jet × Fibre → Fibre →L[ℝ] Fibre) (F : Jet × Fibre → Fibre)
++      (hG : ContDiffOn ℝ ∞ G (U ×ˢ ball 0 T.radius))
++      (hF : ContDiffOn ℝ ∞ F (U ×ˢ ball 0 T.radius)),
++      background ∈ boundedCompositionDomain U ∧
++      (T.spatialSectionChart background U hU G F hG hF A input output).SectionRealized
++        A input output low high ∧
++      T.map 0 = u.map ∧
++      (T.spatialLinearization background U hU G F hG hF).IsFredholm := by
++  obtain ⟨j₀, j₁, v, P, r, hr, hrP, _, _, _, _, _, hReal, hMap, hLinearization, hFredholm⟩ :=
++    exists_originalAutonomousRetainedPacket low high hLow hHigh Qf Qr bf br c
++      hlow hhigh u hWeightPlus hWeightMinus hSpecPlus hSpecMinus hEndpoint
++  let T := P.reference.tube.withSmallerRadius r hr hrP
++  let G : Jet × Fibre → Fibre →L[ℝ] Fibre := fun x ↦ P.principal ((0, c), x)
++  let F : Jet × Fibre → Fibre := fun x ↦ P.zeroth ((0, c), x)
++  let hG := (contDiffOn_coeff_freeze (0, c) P.principal_smooth).mono
++    (prod_mono le_rfl (ball_subset_ball hrP))
++  let hF := (contDiffOn_coeff_freeze (0, c) P.zeroth_smooth).mono
++    (prod_mono le_rfl (ball_subset_ball hrP))
+   refine ⟨P.reference.planes, T, P.reference.background, P.reference.backgroundDomain,
+-    P.reference.backgroundDomain_open, G, F, hGs, hFs, P.reference.background_mem,
+-    hReal, ?_, ?_⟩
+-  · exact (P.reference.tube.withSmallerRadius_map_eq r hr hrP T.zero_mem_region).trans
+-      P.reference.map_zero
+-  · rw [hLinearization]
+-    exact hFredholm
++    P.reference.backgroundDomain_open, G, F, hG, hF, P.reference.background_mem,
++    hReal, hMap, ?_⟩
++  rw [hLinearization]
++  exact hFredholm
+ 
+ end OriginalChoice
+ 
