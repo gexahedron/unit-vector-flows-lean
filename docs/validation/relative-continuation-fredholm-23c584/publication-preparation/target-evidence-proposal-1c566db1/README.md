@@ -1,0 +1,9 @@
+# Pending publication proposal for the retained parameter Fredholm action
+
+This is a disabled preparation document, not a blueprint change or proof acceptance. It binds source 1c566db1343f5259ceed9ced0279dd3fc16955f5, corrected source review 57914eff3387f8df771e945f9dd0cff5cdff344b, current observed main bb4df67c3a8c4d4aa726b09c281c45eec1db7e19, and the actual current producer 48675933871 / attempt 1 / job 149613830563 at workflow 5d8eeacd62cc940e16a534473b4839e3c1d3eec2.
+
+The proposed evidence retains the same ten entrypoint files and the original nine relative-family cases. It explicitly fixes one Hilbert coordinate for the compact family and the ordered Hilbert pair for the moving family. It preserves the compact theorem's existing abstract index increment by one, the positive-neck onto result for the same locally adopted packet, and the active zero-neck packet's original identity certificate. It does not claim a global native atlas, a geometric numerical index formula, or equality to an independently selected packet.
+
+Every accepted-result field remains null. The original target statement, assumptions, witnesses and dependency on the open parameter-section construction must remain unchanged. Only after the exact successful fresh gate, full actual-record review, and immutable evidence storage may a separately reviewed request change this action from Open to Proved. The current 520 publication controls and their original comparison gates remain unchanged.
+
+The eventual publication must start from the then-current main. Its six complete generated blueprint outputs and exact frozen geometry must be reviewed; the historical geometry identities in the proposal are not publication preimages. Preserve all peer work and statuses, and advance PR #256 only with the complete accepted source, evidence and metadata result.
