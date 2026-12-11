@@ -110,6 +110,9 @@ theorem exists_same_original_matchedLevelChain
   have hf : (NativeCylindricalEdgeFirst.edgeForm RD).IsNondegenerate :=
     (cylindricalTraceAmbientForm_isSymplectic.prod
       (sphereProductForm_isSymplectic RD)).isNondegenerate
+  have hTrack :
+      JainFirst.Unconditional.ContinuationData.movingLowerTrack
+        G edge hRef upper hUpper WB a forward = Lret := rfl
   refine exists_matchedLevelChain hf Ends SignedLower Upper Carrier
     (ContinuationChordEnds.selectedMoving_levels hQ W s he p b forward K c)
     (selectedMoving_autonomous hQ W s he p b forward K)
@@ -125,9 +128,9 @@ theorem exists_same_original_matchedLevelChain
     (rN := 0) (rP := 1) ?_ ?_
     (fun positive ↦ retained_cylindrical_tail_finite_chords hQ W s p b K he positive)
     ⟨o,rfl⟩ ⟨i,rfl⟩ u hB A.ordered A.central A.residual hFilled
-  · simpa using selected_cylindrical_exact_endpoint_ray
+  · simpa [hTrack] using selected_cylindrical_exact_endpoint_ray
       G φ edge hRef upper hUpper hR WB s a Aret forward K c false
-  · simpa using selected_cylindrical_exact_endpoint_ray
+  · simpa [hTrack] using selected_cylindrical_exact_endpoint_ray
       G φ edge hRef upper hUpper hR WB s a Aret forward K c true
 
 end CylindricalBubbleAllSiteLevelReadback

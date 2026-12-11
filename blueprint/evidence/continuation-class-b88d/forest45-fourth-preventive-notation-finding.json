@@ -1,0 +1,226 @@
+{
+  "schema": "b88d-demonstrated-notation-hazard-propagation-finding-v1",
+  "status": "Preventive read-only source finding; no compiler failure attributed to this blocked consumer",
+  "repository": "gexahedron/unit-vector-flows-lean",
+  "reviewer": "build_environment",
+  "current_forest_source": "ad728249a69867f410833995c15ec3a96951f559",
+  "current_forest_inventory": "bfbba21aa6bd268471f5f5c687e425317e134649",
+  "module": "JainFirst.Unconditional.ContinuationLevelClass.OriginalCompleteFilledLevelConvergence",
+  "path": "JainFirst/Unconditional/ContinuationLevelClass/OriginalCompleteFilledLevelConvergence.lean",
+  "source_blob": "445c4175389702151abc638399411d20cc03fe6a",
+  "source_sha256": "16ff8b1b5a97eaa0a1f2f5f8b950039b77bc972409e796deadfec68758ae29ec",
+  "source_git_identity_rehashed": true,
+  "actual_demonstration": {
+    "executed_root_source": "ca001b0f72c5bdae877c48a149ba10f3f12da088",
+    "module": "JainFirst.Unconditional.ContinuationLevelClass.OriginalAllRootExteriorJunction",
+    "source_blob": "618c218ec91a8e33c0d6df26c9eb6335520bc3e5",
+    "diagnostic_packet": "773a04ee933a4a8c101da777b452595cfe3e5514",
+    "first_errors": "Unknown identifiers «P».packing.subsequence, «P».size and «Forest».parent, starting104.",
+    "execution_receipt": "8b45559cc9c9c0ba69246a9ce789e5f3364bfe9e"
+  },
+  "copied_pattern": {
+    "local_notation_declarations": [
+      {
+        "line": 95,
+        "text": "local notation \"P\" => X.chosen"
+      },
+      {
+        "line": 96,
+        "text": "local notation \"Forest\" => X.trees.forest"
+      }
+    ],
+    "projection_lines": [
+      {
+        "line": 109,
+        "text": "      StrictMono (P.packing.subsequence ∘ (initial ∘ sel)) ∧"
+      },
+      {
+        "line": 116,
+        "text": "      ∀ S : CoefficientForestCutState P.actual X.trees hLo hHi"
+      },
+      {
+        "line": 122,
+        "text": "              (P.τ (P.retains.select (initial (sel (τ n))))),0)))"
+      },
+      {
+        "line": 130,
+        "text": "  let shift (n : ℕ) := A.ordered.centre j (P.τ (P.retains.select (σ n)))"
+      },
+      {
+        "line": 132,
+        "text": "    stripMap (u (P.packing.subsequence (σ n))).map (x+(shift n,0))"
+      },
+      {
+        "line": 145,
+        "text": "  have hFront (k : Fin P.size) (hk : Forest.parent k = none) :"
+      },
+      {
+        "line": 146,
+        "text": "      k ∈ (Finset.univ : Finset (Fin P.size)) ∧"
+      },
+      {
+        "line": 147,
+        "text": "        ∀ parent,Forest.IsParent parent k →"
+      },
+      {
+        "line": 148,
+        "text": "          parent ∉ (Finset.univ : Finset (Fin P.size)) := by"
+      },
+      {
+        "line": 153,
+        "text": "  have hRoot (k : Fin P.size)"
+      },
+      {
+        "line": 154,
+        "text": "      (hk : k ∈ (Finset.univ : Finset (Fin P.size)) ∧"
+      },
+      {
+        "line": 155,
+        "text": "        ∀ parent,Forest.IsParent parent k →"
+      },
+      {
+        "line": 156,
+        "text": "          parent ∉ (Finset.univ : Finset (Fin P.size))) :"
+      },
+      {
+        "line": 157,
+        "text": "      Forest.parent k = none := by"
+      },
+      {
+        "line": 158,
+        "text": "    cases hParent : Forest.parent k with"
+      },
+      {
+        "line": 161,
+        "text": "  let Root := {k : Fin P.size // Forest.parent k = none ∧ (P.payload.root k).1 = j}"
+      },
+      {
+        "line": 162,
+        "text": "  let site (k : Root) : R2 := (P.payload.root k.val).2.val"
+      },
+      {
+        "line": 164,
+        "text": "    {x | (shift n:ℂ)+LInv x ∈ originalForestPhysicalCut P.actual σ S.radius k.val n}"
+      },
+      {
+        "line": 166,
+        "text": "    A.site_mem_closedStrip (P.payload.root k.val)"
+      },
+      {
+        "line": 170,
+        "text": "    exact P.complete_state_root_cut_shrinks_in_level S j k.val"
+      },
+      {
+        "line": 177,
+        "text": "    rw [hCoordinate,Forest.root_match k.val k.property.1,X.root_exact] at h"
+      },
+      {
+        "line": 179,
+        "text": "      (A.filledLevel (P.payload.root k.val).1 (site k)) ≤ S.error n at h"
+      },
+      {
+        "line": 186,
+        "text": "    have hOther := P.complete_state_other_level_cuts_avoid_bounded_test S j"
+      },
+      {
+        "line": 193,
+        "text": "      by_cases hkLevel : (P.payload.root k).1 = j"
+      },
+      {
+        "line": 197,
+        "text": "  have hCont := (P.filled_level_values_off_after_refinement σ S.clock_strict j).1"
+      },
+      {
+        "line": 198,
+        "text": "  have hAway := P.complete_state_level_values_away S j"
+      },
+      {
+        "line": 208,
+        "text": "        (P.τ (P.retains.select (initial (sel ((τ ∘ ν) n))))):ℂ))"
+      },
+      {
+        "line": 214,
+        "text": "  have hRadius : ∀ k,Forest.parent k = none → P.payload.root k = root →"
+      },
+      {
+        "line": 218,
+        "text": "  have hSlow : ∀ k,Forest.parent k = none → P.payload.root k = root →"
+      },
+      {
+        "line": 220,
+        "text": "        |P.packing.scale k (initial (sel ((τ ∘ ν) n)))|) atTop (𝓝 0) := by"
+      },
+      {
+        "line": 224,
+        "text": "  have hExterior : ∀ k,Forest.parent k = none → P.payload.root k = root →"
+      },
+      {
+        "line": 226,
+        "text": "      match (P.actual.shapes.shape k).edge with"
+      },
+      {
+        "line": 228,
+        "text": "          |P.packing.scale k (initial (sel ((τ ∘ ν) n)))| ≤"
+      },
+      {
+        "line": 229,
+        "text": "          interiorPhysicalRadius (P.packing.center k (initial (sel ((τ ∘ ν) n)))).re"
+      },
+      {
+        "line": 230,
+        "text": "            (P.packing.center k (initial (sel ((τ ∘ ν) n)))).im (L (probe n))"
+      },
+      {
+        "line": 233,
+        "text": "            (P.packing.center k (initial (sel ((τ ∘ ν) n)))).re"
+      },
+      {
+        "line": 234,
+        "text": "            |P.packing.scale k (initial (sel ((τ ∘ ν) n)))| (S.radius k (ν n))"
+      },
+      {
+        "line": 236,
+        "text": "            (P.packing.center k (initial (sel ((τ ∘ ν) n)))).re"
+      },
+      {
+        "line": 237,
+        "text": "            |P.packing.scale k (initial (sel ((τ ∘ ν) n)))| (S.radius k (ν n)) := by"
+      },
+      {
+        "line": 239,
+        "text": "    have hLevel : (P.payload.root k).1 = j :="
+      },
+      {
+        "line": 248,
+        "text": "      stripMap (u (P.packing.subsequence (σ (ν n)))).map (L (probe n)) ="
+      },
+      {
+        "line": 267,
+        "text": "      ∃ σ : ℕ → ℕ,StrictMono σ ∧ StrictMono (P.packing.subsequence ∘ σ) ∧"
+      },
+      {
+        "line": 268,
+        "text": "        ∃ S : CoefficientForestCutState P.actual X.trees hLo hHi"
+      },
+      {
+        "line": 273,
+        "text": "                (x+(A.ordered.centre j (P.τ (P.retains.select (σ n))),0)))"
+      },
+      {
+        "line": 276,
+        "text": "    P.exists_complete_coefficient_forest_cut_state hB X.trees X.root_exact hNearest"
+      },
+      {
+        "line": 282,
+        "text": "  have hOriginal : StrictMono (P.packing.subsequence ∘ σ) :="
+      }
+    ]
+  },
+  "assessment": "These P/Forest tokens are local term notations for X.chosen and X.trees.forest, not ordinary structure variables. The bare notation projections duplicate the exact already-demonstrated parsing/name-resolution hazard. A bounded parenthesization of those notation uses is a justified preventive repair, preserving the intended objects and theorem quantifiers.",
+  "scope": [
+    "No source, plan, branch or current run was modified.",
+    "The forest compiler has not supplied a diagnostic for this consumer; the finding is expressly preventive.",
+    "Other inspected cylindrical consumer P projections with genuine local variables are not flagged merely because they use field notation.",
+    "Any patch must be independently reviewed, rebound in the source inventory, and compiled under unchanged strict/audit gates."
+  ]
+}

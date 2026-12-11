@@ -36,7 +36,7 @@ namespace JainFirst.PolygonClass
 
 local notation "Zₘ" => ModuleCat.of ℤ ℤ
 local notation "Ch" => ChainComplex (ModuleCat ℤ) ℕ
-local notation "Cₛ" X => SSet.chainComplex (TopCat.toSSet.obj X) Zₘ
+local notation "Cₛ" X:max => SSet.chainComplex (TopCat.toSSet.obj X) Zₘ
 local notation "𝔐" f:max => SSet.chainComplexMap (TopCat.toSSet.map f) Zₘ
 
 private theorem quasiIso_sigma_map_of_quasiIso
@@ -44,7 +44,6 @@ private theorem quasiIso_sigma_map_of_quasiIso
     (hf : ∀ i,QuasiIso (f i)) :
     QuasiIso (Limits.Sigma.map f) := by
   classical
-  letI (i : ι) : QuasiIso (f i) := hf i
   refine ⟨fun n ↦ ?_⟩
   let G := HomologicalComplex.homologyFunctor (ModuleCat ℤ) (ComplexShape.down ℕ) n
   have hComparison :
@@ -54,9 +53,11 @@ private theorem quasiIso_sigma_map_of_quasiIso
     intro i
     rw [ι_comp_sigmaComparison_assoc,← G.map_comp,Sigma.ι_map,G.map_comp,
       Sigma.ι_map_assoc,ι_comp_sigmaComparison]
-  haveI (i : ι) : IsIso (G.map (f i)) := inferInstance
+  have (i : ι) : IsIso (G.map (f i)) := by
+    change IsIso (homologyMap (f i) n)
+    exact (quasiIsoAt_iff_isIso_homologyMap (f i) n).mp ((hf i).quasiIsoAt n)
   rw [quasiIsoAt_iff_isIso_homologyMap]
-  haveI : IsIso (sigmaComparison G K ≫ G.map (Limits.Sigma.map f)) := by
+  have : IsIso (sigmaComparison G K ≫ G.map (Limits.Sigma.map f)) := by
     rw [hComparison]
     infer_instance
   exact IsIso.of_isIso_comp_left (sigmaComparison G K) (G.map (Limits.Sigma.map f))

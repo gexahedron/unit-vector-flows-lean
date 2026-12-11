@@ -83,6 +83,7 @@ def Disc.coefficientBoundary (h : L ⊆ A) (d : Disc I L) : Disc I A where
   smooth := d.smooth
   boundary _z hz := h (d.boundary hz)
 
+omit [IsManifold I ∞ M] in
 /-- Relative homology uses precisely the inclusion of the original pair. -/
 theorem Disc.coefficientBoundary_relClass (h : L ⊆ A) (d : Disc I L) :
     TopPair.singularHomologyMap (TopPair.ofSubsetMap (𝟙 (TopCat.of M)) h)
@@ -160,26 +161,20 @@ theorem NativeFrozenBubblePayload.coefficientLabels_frozenClass
       exact PolygonClass.map_absolute_class_of_identity _ _ _ _
   | disc top hp d hn ha =>
       cases top
-      · have H := ConcreteCategory.congr_hom
-          (PolygonClass.map_disc (stripLabels lo hi) (stripLabels low high)
-            (𝟙 (TopCat.of M)) id (coefficientStripLabelInclusion hLo hHi) false)
-          d.val.relClass
-        change PolygonClass.map _ _ _ _ _
+      · change PolygonClass.map _ _ _ _ _
           (PolygonClass.disc (stripLabels lo hi) false d.val.relClass) =
             PolygonClass.disc (stripLabels low high) false
               (d.val.coefficientBoundary hLo).relClass
-        exact H.trans (congrArg (PolygonClass.disc (stripLabels low high) false)
-          (d.val.coefficientBoundary_relClass hLo))
-      · have H := ConcreteCategory.congr_hom
-          (PolygonClass.map_disc (stripLabels lo hi) (stripLabels low high)
-            (𝟙 (TopCat.of M)) id (coefficientStripLabelInclusion hLo hHi) true)
-          d.val.relClass
-        change PolygonClass.map _ _ _ _ _
+        rw [← ModuleCat.comp_apply, PolygonClass.map_disc, ModuleCat.comp_apply]
+        exact congrArg (PolygonClass.disc (stripLabels low high) false)
+          (d.val.coefficientBoundary_relClass hLo)
+      · change PolygonClass.map _ _ _ _ _
           (PolygonClass.disc (stripLabels lo hi) true d.val.relClass) =
             PolygonClass.disc (stripLabels low high) true
               (d.val.coefficientBoundary hHi).relClass
-        exact H.trans (congrArg (PolygonClass.disc (stripLabels low high) true)
-          (d.val.coefficientBoundary_relClass hHi))
+        rw [← ModuleCat.comp_apply, PolygonClass.map_disc, ModuleCat.comp_apply]
+        exact congrArg (PolygonClass.disc (stripLabels low high) true)
+          (d.val.coefficientBoundary_relClass hHi)
 
 variable {lower upper : ChordInterval → Set M}
   {input output : C(ChordInterval,M)}

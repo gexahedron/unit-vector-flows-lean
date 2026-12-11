@@ -65,7 +65,7 @@ theorem processed_state_induction
           simp only [Finset.mem_univ,iff_true]
           exact hAll i
         simpa only [hEq] using hs
-      · push_neg at hAll
+      · push Not at hAll
         obtain ⟨node,hNode,hReady⟩ :=
           F.exists_unprocessed_node_with_processed_children s hAll
         have hComplement :
