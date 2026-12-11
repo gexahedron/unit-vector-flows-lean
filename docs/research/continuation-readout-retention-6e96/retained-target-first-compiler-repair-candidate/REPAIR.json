@@ -1,0 +1,217 @@
+{
+  "schema": "retained-target-first-compiler-repair-author-review/v1",
+  "status": "source-only-diagnostic-bound-candidate-awaiting-independent-review-and-actual-compiler",
+  "author": "evidence_review",
+  "not_independent_review": true,
+  "proof": {
+    "commit": "a1c21b19ed535c90d3275627feb5b8dc00f8a412",
+    "tree": "21a400be36118a7bb8ef2691d5bd96ea253f6c63",
+    "parent": "94a881902930039e96e6d5ed204459e23ccf530f"
+  },
+  "diagnostic_anchor": {
+    "commit": "aa34acf723e4e39519811b9e292bc237b4b608c5",
+    "prefix": "docs/validation/continuation-compact-autonomous-retained-target-6e96/failed-run-48742857889-attempt1/",
+    "selected": {
+      "bytes": 2344,
+      "sha256": "25c484134135ba931c61ec3bbf61940d54108801562e28652cba577af12fe477",
+      "blob": "47bd3aad778ec103cbe6303d11f85a42105b32a6"
+    },
+    "binding": {
+      "bytes": 3935,
+      "sha256": "a99b92a298f932eaa30627bc8e3177f24d46af54962d6edbbf349d3dcb39b995",
+      "blob": "abf6d540361beb2e46a0f761160e27ea44065701"
+    }
+  },
+  "original_run": {
+    "run": 48742857889,
+    "attempt": 1,
+    "job": 149839117476,
+    "producer": "77c2b235ac5d121c3190c5c02ba04214b0a786ed",
+    "failed_step": 14,
+    "full_job_internal": {
+      "bytes": 173937,
+      "sha256": "8bb6c8672cb2c9c198dc5f8cd589cefc2812349022dffa3045813dd7dde45347"
+    },
+    "incremental_internal": {
+      "bytes": 7227,
+      "sha256": "03dd0ca1b582b1140805439b8711f9f8b0a5d20433c4cedc48814c1aa5ff0753",
+      "start_line": 958,
+      "end_line": 1017
+    },
+    "receipt_checker_invoked": false
+  },
+  "source": {
+    "path": "JainFirst/Floer/V4/PairExistence/SpatialStripTubeRadiusRestriction.lean",
+    "old": {
+      "bytes": 5408,
+      "sha256": "572584f7fecd2f0d321361afeb22af7a994ab7adfceee51f2bd781284a2735be",
+      "blob": "780297e12cd2b74e30473b057840622db24fbced"
+    },
+    "candidate": {
+      "bytes": 5491,
+      "sha256": "80df97de6f9c94cb357bea15208d339a3e7f8279aa7f866604fec52f6fd61295",
+      "blob": "67e8e213c5bbee6e69ad5454f01c4bff3dc92a01"
+    }
+  },
+  "exact_transformations": {
+    "groups": 2,
+    "positions": 3,
+    "edits": [
+      {
+        "label": "Explicitly expand the three pinned region/value definitions and the unchanged radius constructor",
+        "old": "    (T.withSmallerRadius r hr hrT).region = {b | ‖T.value b‖ < r} := rfl\n",
+        "new": "    (T.withSmallerRadius r hr hrT).region = {b | ‖T.value b‖ < r} := by\n  simp only [region, StripValueTube.region, valueTube, withSmallerRadius]\n",
+        "count": 1
+      },
+      {
+        "label": "Use the current Lean theorem for both positive conditionals",
+        "old": "if_pos",
+        "new": "ite_eq_left",
+        "count": 2
+      }
+    ],
+    "forward_and_reverse_full_bytes": true,
+    "diff": {
+      "bytes": 998,
+      "sha256": "0b7a739f18e6e489f127591768e61bcb827dce1ad21b36836ed3d2a961f853fa",
+      "blob": "6e3126f0bf982250a312068268cded011bf14aa4"
+    }
+  },
+  "derivation": [
+    "The original exported theorem at line 60 used a bare reflexivity term and the actual compiler rejected its definitional equality, citing imported definition exposure. The replacement spells out the original region/value definitions in its proof. It does not modify the imported definitions or their exposure.",
+    "SpatialStripTube.region is T.valueTube.region. The identity-chart valueTube retains the exact T.value and T.radius. StripValueTube.region is the set of b for which the original value norm is below its radius. withSmallerRadius retains T.value and sets the radius to r. Explicit simplification by these four named definitions therefore has exactly the unchanged asserted set equality as its target.",
+    "The two map-equality hypotheses already prove the positive conditions for both original conditionals. Pinned Lean v4.36.0 Init/Core defines ite_eq_left with this exact conditional equality and defines if_pos as its deprecated alias. Only the two alias spellings change.",
+    "The map proof continues to compare the same original compactTube and the same chosen compactification; no tube, value reader, state, frame, completed operator, trace plane, weight, radius assumption or existential witness is replaced."
+  ],
+  "preservation": {
+    "full_statement_headers": true,
+    "constructor_full_body": true,
+    "imports_options_includes_open_commands_local_instance_and_section_binders": true,
+    "remaining_five_theorem_declaration_blocks": true,
+    "no_new_premises": true,
+    "all_other_implementation_roots_audit_parser_manifest_controls_unchanged": true,
+    "source_admissions_added": false,
+    "heartbeat_or_recursion_budget_changes": false,
+    "checks": [
+      {
+        "name": "withSmallerRadius",
+        "kind": "def",
+        "unchanged_body": true,
+        "bytes": 925,
+        "sha256": "5f73ff2103d01eed2051881575f0cf5887d6950560bfd79e45f2032e134e4e43"
+      },
+      {
+        "name": "withSmallerRadius_region",
+        "kind": "theorem",
+        "header_sha256": "88bf1971701c22f75d6b5569ea1942b4eb13874ea926c5aee964e841fcf45678",
+        "header_bytes": 104,
+        "header_exact": true,
+        "unchanged_full_declaration": false
+      },
+      {
+        "name": "withSmallerRadius_region_subset",
+        "kind": "theorem",
+        "header_sha256": "a4001a5b826eb792abf2dce18512c3b4edd04cfcd0486d7e6703e592d1376329",
+        "header_bytes": 96,
+        "header_exact": true,
+        "unchanged_full_declaration": true
+      },
+      {
+        "name": "withSmallerRadius_core_subset",
+        "kind": "theorem",
+        "header_sha256": "a2e591f0b5eae55267cbc45b2ae31244eea67e2025257794320d29428c9adff9",
+        "header_bytes": 90,
+        "header_exact": true,
+        "unchanged_full_declaration": true
+      },
+      {
+        "name": "withSmallerRadius_map_eq",
+        "kind": "theorem",
+        "header_sha256": "7d7b58804c09c5a9cc489fe0bdfdd20eb1dd5ad3c8f5858c78f45ff29447e052",
+        "header_bytes": 167,
+        "header_exact": true,
+        "unchanged_full_declaration": false
+      },
+      {
+        "name": "withSmallerRadius_frame_eq",
+        "kind": "theorem",
+        "header_sha256": "e3c5c53dfc184ca167912bdf42904b03322573d6bd29c208a2d25b628dea4664",
+        "header_bytes": 271,
+        "header_exact": true,
+        "unchanged_full_declaration": true
+      },
+      {
+        "name": "withSmallerRadius_fullBoundedValue",
+        "kind": "theorem",
+        "header_sha256": "b3e76e71da5e52af8be7d6c025e9b96be711926cb378e3efdbe50a1c518eca01",
+        "header_bytes": 117,
+        "header_exact": true,
+        "unchanged_full_declaration": true
+      },
+      {
+        "name": "withSmallerRadius_spatialLinearization",
+        "kind": "theorem",
+        "header_sha256": "6cfc3306c67748b150ae4886b47711019f6f8cd53ee07abe5364d7414594e48e",
+        "header_bytes": 596,
+        "header_exact": true,
+        "unchanged_full_declaration": true
+      }
+    ],
+    "all_eight_written_public_declarations": true
+  },
+  "primary_inputs": [
+    {
+      "repository": "gexahedron/unit-vector-flows-lean",
+      "ref": "a1c21b19ed535c90d3275627feb5b8dc00f8a412",
+      "path": "JainFirst/Floer/V4/PairExistence/SpatialStripTube.lean",
+      "bytes": 14977,
+      "sha256": "4d3d9dc8686dd10add936f375756df464f1676b1bb9415f614706462e57e8828",
+      "blob": "619b8a8ad66453c57fb04cebc3b494ed4be683e9",
+      "read_scope": "Full source read; valueTube, region and the original value/radius fields used.",
+      "url": "https://github.com/gexahedron/unit-vector-flows-lean/blob/a1c21b19ed535c90d3275627feb5b8dc00f8a412/JainFirst/Floer/V4/PairExistence/SpatialStripTube.lean"
+    },
+    {
+      "repository": "gexahedron/unit-vector-flows-lean",
+      "ref": "a1c21b19ed535c90d3275627feb5b8dc00f8a412",
+      "path": "JainFirst/Floer/V4/PairExistence/StationaryStripTube.lean",
+      "bytes": 17890,
+      "sha256": "16defc97aa0135ef6ab0aaf315ad331d1783c0f211bb60a172830d36d382fc20",
+      "blob": "532ee09c4168413971a8a6b01d7915ee707dd540",
+      "read_scope": "Complete bytes pinned; exact StripValueTube.region and nearby core declarations read.",
+      "url": "https://github.com/gexahedron/unit-vector-flows-lean/blob/a1c21b19ed535c90d3275627feb5b8dc00f8a412/JainFirst/Floer/V4/PairExistence/StationaryStripTube.lean"
+    },
+    {
+      "repository": "leanprover/lean4",
+      "ref": "v4.36.0",
+      "path": "src/Init/Core.lean",
+      "bytes": 96268,
+      "sha256": "c59ce725905c3878be557a5569ccbda9fa7affedfb28b2b930429eb245c1263c",
+      "blob": "8e32158627177a2fa009755be2dd46b2e75f5319",
+      "read_scope": "Complete bytes pinned; exact ite_eq_left declaration and deprecated if_pos alias read.",
+      "url": "https://github.com/leanprover/lean4/blob/v4.36.0/src/Init/Core.lean"
+    },
+    {
+      "repository": "gexahedron/unit-vector-flows-lean",
+      "ref": "a1c21b19ed535c90d3275627feb5b8dc00f8a412",
+      "path": "lean-toolchain",
+      "bytes": 25,
+      "sha256": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a",
+      "blob": "00f848359b1cdaf7c12cd6b7acc5b4364752e154",
+      "read_scope": "Complete file read, selecting leanprover/lean4:v4.36.0.",
+      "url": "https://github.com/gexahedron/unit-vector-flows-lean/blob/a1c21b19ed535c90d3275627feb5b8dc00f8a412/lean-toolchain"
+    }
+  ],
+  "validation": {
+    "performed": "GitHub source reads, exact SHA256/Git-blob checks, counted whole-string forward/reverse transformations, all complete written statement comparisons, unchanged constructor-body comparison, full original/candidate source reading and pinned primary-definition inspection in the functions V8 environment.",
+    "not_performed": [
+      "No native command or Python/Lean parser execution.",
+      "No Lean/Lake compilation.",
+      "No fresh replay, original-receipt acceptance, hosted artifact restoration or binary replay.",
+      "No assertion that the next compiler run succeeds; elaboration and warning freedom require the original strict gate."
+    ],
+    "unchanged_known_limits": "This only repairs the two observed sites in the new radius owner. It neither validates unbuilt dependent roots nor changes the retained-target initial-choice scope into an arbitrary preselected-target result."
+  },
+  "publication_scope": "Only authored old/new source, exact small diff, this bounded review, primary pins and the already-public selected diagnostic/binding files are included. Original full job, complete incremental/index/archive, inherited inventory and checker payload remain internal.",
+  "action_status": "Open",
+  "production_or_workflow_mutation": false
+}
