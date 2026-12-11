@@ -1,0 +1,157 @@
+{
+  "schema": "b88d-collar-839058-owner-exact-delta-v1",
+  "status": "source-repair-only-uncompiled",
+  "repository": "gexahedron/unit-vector-flows-lean",
+  "path": "JainFirst/Unconditional/ContinuationLevelClass/CoefficientCollarClassTransport.lean",
+  "executed_source": "839058b2df8f750af2e4aea37d41b98f0eaab5ca",
+  "run_id": 48757037601,
+  "job_id": 149887032492,
+  "complete_diagnostic_blob": "2f3eb932b298ad050c054e08fe263cf5f1e283bd",
+  "old_blob": "7e18b1514117b698b6fcb78e5f86ae842a5dfc5a",
+  "new_blob": "cfd1bbedd73364d582b5211669183b9f4f3603e7",
+  "old_sha256": "b655c7a9897e8090756b1e0c1e5aee19603715a0d3942ce0bf6cb462c6de88c5",
+  "new_sha256": "97bc8dd7cdb49362f53d021fec9e07bc521ab1f0ca98ef31b6ca4605eddff6b3",
+  "reverse_complete_source_equal": true,
+  "blob_readback_equal": true,
+  "imports_unchanged": true,
+  "options_unchanged": true,
+  "guards_unchanged": true,
+  "public_theorems": 5,
+  "public_definitions": 1,
+  "public_headers": [
+    {
+      "name": "actualCoefficientCollarEndCorrection",
+      "kind": "def",
+      "header_exact": true,
+      "old_header_sha256": "476f385fb22d6b526b65c77d4d8dd1cc962579afeaa8437a779ff0968e2aa1ad",
+      "new_header_sha256": "476f385fb22d6b526b65c77d4d8dd1cc962579afeaa8437a779ff0968e2aa1ad"
+    },
+    {
+      "name": "actual_coefficientClass_eq_collared_add_endCorrections",
+      "kind": "theorem",
+      "header_exact": false,
+      "old_header_sha256": "cf893ef27ea048ed651abb42f9649ed465829687e1400aaac183e8fad99015b3",
+      "new_header_sha256": "5488c32cace981fde6d56126a6efb7532dd7585c60f8f734014963263733a80a"
+    },
+    {
+      "name": "actualCoefficientCollarEndCorrection_eq_of_slice_readback",
+      "kind": "theorem",
+      "header_exact": true,
+      "old_header_sha256": "08ae61c5752642eadcabfd8a592cb05cd6cd2b35a34bb731c4cdd8288ae49379",
+      "new_header_sha256": "08ae61c5752642eadcabfd8a592cb05cd6cd2b35a34bb731c4cdd8288ae49379"
+    },
+    {
+      "name": "actual_coefficientClass_sub_eq_collared_of_endClocks",
+      "kind": "theorem",
+      "header_exact": false,
+      "old_header_sha256": "f69fea4db47154c5eb68fd969f84268c9356f00df261ddfeb104776f62ce92b4",
+      "new_header_sha256": "ff3aac16bb1992eb1ce1471c4bb9351e3c25dafd7547fda55e50d9dff40f8298"
+    },
+    {
+      "name": "actual_coefficientClass_eq_iff_collared_of_endClocks",
+      "kind": "theorem",
+      "header_exact": false,
+      "old_header_sha256": "3c3945cc9c67061c3abc649499002d5480dad123a996fb3cd8948a69c40765b4",
+      "new_header_sha256": "86e25fdffa5706a5da8d4a200e5388e80efcccba3174685748afe1cc80c7db1d"
+    },
+    {
+      "name": "actual_coefficientClass_sum_eq_collared_of_matching_endClocks",
+      "kind": "theorem",
+      "header_exact": false,
+      "old_header_sha256": "9969ab1d809f6ee0a5e5aedefdbbfe4cfb106d25458eec28403ad399e5dce9f5",
+      "new_header_sha256": "58bda49e3c44c92d17a8f6a18c7492cc32297b3f7fb726467236a483c1e99e5b"
+    }
+  ],
+  "material_declarations": [
+    {
+      "name": "JainFirst.Unconditional.ContinuationLevelClass.collarShrinkParameter",
+      "private": true,
+      "exact_source_block": true,
+      "old_sha256": "f299f28e8c5b6c103be932ae1b667c427a44b28996b840a8189c036824251da5",
+      "new_sha256": "f299f28e8c5b6c103be932ae1b667c427a44b28996b840a8189c036824251da5"
+    },
+    {
+      "name": "JainFirst.Unconditional.ContinuationLevelClass.nativeCollarShrink",
+      "private": true,
+      "exact_source_block": true,
+      "old_sha256": "6c0d658789a4a80eb9f8e35542f808b57287c903ad23c260bdfbbe88335ce8d0",
+      "new_sha256": "6c0d658789a4a80eb9f8e35542f808b57287c903ad23c260bdfbbe88335ce8d0"
+    },
+    {
+      "name": "JainFirst.Unconditional.ContinuationLevelClass.actualCoefficientCollarEndCorrection",
+      "private": false,
+      "exact_source_block": false,
+      "old_sha256": "d939ca63823521b9c02a9a950a47daef5e1b087141c9aae56074fc66740c9030",
+      "new_sha256": "65243a26a8a0193e6e597803a236c6748abb33943751c3cc5c3faebae82b34dd"
+    }
+  ],
+  "changes": [
+    {
+      "label": "Generic dependent section binders",
+      "before": "variable {form : SmoothTwoForm I M} {D : ContinuationData form}\n  {lo up : CI → Set M} {input output : C(CI, M)}",
+      "after": "variable {form : SmoothTwoForm\n    (ModelWithCorners.prod\n      (ModelWithCorners.prod 𝓘(ℝ, ℂ) (ModelWithCorners.prod (𝓡 2) (𝓡 2)))\n      (sphereProductModel ι))\n    (CobordismFixedBoundaryAmbient (ι → UnitSphere))}\n  {D : ContinuationData form}\n  {lo up : CI → Set (CobordismFixedBoundaryAmbient (ι → UnitSphere))}\n  {input output : C(CI, CobordismFixedBoundaryAmbient (ι → UnitSphere))}",
+      "count": 1
+    },
+    {
+      "label": "Actual dependent section binders",
+      "before": "variable {D : ContinuationData Form} {lo : CI → Set Target}\n  {input output : C(CI, Target)} {clock : CI → ℝ} (hclock : Continuous clock)\n  (u : ContinuationStrip D lo (fun _ ↦ High) input output)\n  (hLower : ∀ c, lo c = Track\n    (PlanarGraphContinuation.height W.outgoingProfile W.incomingProfile (clock c)))",
+      "after": "variable {D : ContinuationData\n    (NativeCylindricalEdgeFirst.edgeForm (RemainingDart edge))}\n  {lo : CI → Set (CylindricalTarget edge)}\n  {input output : C(CI, CylindricalTarget edge)}\n  {clock : CI → ℝ} (hclock : Continuous clock)\n  (u : ContinuationStrip D lo\n    (fun _ ↦ JainFirst.NativeInterface.V2.BraneData.support (upperBrane edge hR s))\n    input output)\n  (hLower : ∀ c, lo c = cobordismFixedBoundaryLower\n    (PlanarGraphContinuation.height W.outgoingProfile W.incomingProfile (clock c))\n    (compactSupport edge (originalMovedLower G hRef upper hUpper a)))",
+      "count": 1
+    },
+    {
+      "label": "Retain actual lower-label certificate",
+      "before": "private theorem actualLowerCoefficientSubset : ∀ c, lo c ⊆ Low := by",
+      "after": "include hLower in\nprivate theorem actualLowerCoefficientSubset : ∀ c, lo c ⊆ Low := by",
+      "count": 1
+    },
+    {
+      "label": "Public end-correction material data and private proofs",
+      "before": "  signedSquareClass Labels false true\n    (squareHomotopyEnd (nativeCollarShrink W hclock u Support hLower).toContinuousMap e)\n    (fun τ ↦ actualCollarShrink_lower_mem G edge hRef upper hUpper a W s hclock u hLower τ e)\n    (fun τ ↦ actualCollarShrink_upper_mem G edge hRef upper hUpper a W s hclock u hLower τ e)",
+      "after": "  signedSquareClass Labels false true\n    { toFun q := actualCollaredSquare W hclock u Support hLower\n        (e, ⟨(1 - (q.1 : ℝ)) * (q.2 : ℝ) +\n          (q.1 : ℝ) * ((q.2 : ℝ) + 1) / 2, by\n            exact (collarShrinkParameter q).property⟩)\n      continuous_toFun := by\n        exact (squareHomotopyEnd\n          (nativeCollarShrink W hclock u Support hLower).toContinuousMap e).continuous }\n    (by\n      intro τ\n      exact actualCollarShrink_lower_mem G edge hRef upper hUpper a W s hclock u hLower τ e)\n    (by\n      intro τ\n      exact actualCollarShrink_upper_mem G edge hRef upper hUpper a W s hclock u hLower τ e)",
+      "count": 1
+    },
+    {
+      "label": "Private subset proof access (actualLowerCoefficientSubset G edge hRef upper hUpper a W hLower)",
+      "before": "(actualLowerCoefficientSubset G edge hRef upper hUpper a W hLower)",
+      "after": "(by exact actualLowerCoefficientSubset G edge hRef upper hUpper a W hLower)",
+      "count": 3
+    },
+    {
+      "label": "Private subset proof access (actualLowerCoefficientSubset G edge hRef upper hUpper a W hLower')",
+      "before": "(actualLowerCoefficientSubset G edge hRef upper hUpper a W hLower')",
+      "after": "(by exact actualLowerCoefficientSubset G edge hRef upper hUpper a W hLower')",
+      "count": 2
+    },
+    {
+      "label": "Private subset proof access (actualLowerCoefficientSubset G edge hRef upper hUpper a W (hLowerSeq j))",
+      "before": "(actualLowerCoefficientSubset G edge hRef upper hUpper a W (hLowerSeq j))",
+      "after": "(by exact actualLowerCoefficientSubset G edge hRef upper hUpper a W (hLowerSeq j))",
+      "count": 3
+    },
+    {
+      "label": "Explicit identity ambient in five polygon maps",
+      "before": "PolygonClass.map OriginalLabels Labels (𝟙 (TopCat.of Target)) id",
+      "after": "PolygonClass.map (X := TopCat.of Target) (Y := TopCat.of Target)\n        OriginalLabels Labels (𝟙 (TopCat.of Target)) id",
+      "count": 5
+    },
+    {
+      "label": "Pointwise identity MapsTo",
+      "before": "(physicalProfile_coefficientLabels_subset G edge hRef upper hUpper a hR s\n          W.outgoingProfile)",
+      "after": "(by\n          intro b z hz\n          change z ∈ Labels b\n          exact physicalProfile_coefficientLabels_subset\n            G edge hRef upper hUpper a hR s W.outgoingProfile b hz)",
+      "count": 4
+    },
+    {
+      "label": "Pointwise identity MapsTo",
+      "before": "(physicalProfile_coefficientLabels_subset G edge hRef upper hUpper a hR s\n        W.outgoingProfile)",
+      "after": "(by\n        intro b z hz\n        change z ∈ Labels b\n        exact physicalProfile_coefficientLabels_subset\n          G edge hRef upper hUpper a hR s W.outgoingProfile b hz)",
+      "count": 1
+    },
+    {
+      "label": "Pointwise identity MapsTo",
+      "before": "(physicalProfile_coefficientLabels_subset G edge hRef upper hUpper a hR s\n      W.outgoingProfile)",
+      "after": "(by\n      intro b z hz\n      change z ∈ Labels b\n      exact physicalProfile_coefficientLabels_subset\n        G edge hRef upper hUpper a hR s W.outgoingProfile b hz)",
+      "count": 1
+    }
+  ],
+  "scope_note": "Four public theorem header source blocks change only to proof-context private proof arguments and explicit ambient/pointwise identity-map witnesses. The public definition header and slice-readback theorem header are exact. Generic and actual section binders are literal expansions of the original aliases. include hLower retains the certificate already supplied by the original calls to the private helper. Public material value is the same endpoint map after delta reduction and proof irrelevance; no mathematical hypothesis or endpoint correction is added or removed."
+}

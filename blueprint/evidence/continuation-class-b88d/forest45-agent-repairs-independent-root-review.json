@@ -1,0 +1,311 @@
+{
+  "schema": "continuation-forest-e125-four-agent-repairs-independent-v1",
+  "reviewer": "/root",
+  "status": "PASS for exact source deltas and mathematical contracts; Lean rerun remains required.",
+  "failed_source": "e12597f392b5f4235799508cc89651f16f5b5a89",
+  "run": 48672293223,
+  "job": 149601224932,
+  "diagnostic_blob": "443a4a5c5b8f7be4ee5b8a642d4f0f65dc5c35de",
+  "root_complete_canonical_raw": {
+    "prefix": "forest45First",
+    "sameCanonical": true,
+    "chars": 359375,
+    "bytes": 360754,
+    "lines": 3066,
+    "sha256": "3c91b4220037e5cb6e6e9a091262daba5af1c4f2c9863524417eb2074a8b6397",
+    "BOM": true,
+    "parts": [
+      {
+        "part": 1,
+        "bytes": 200002,
+        "sha256": "bbc797e9e97af63d63521e1dbec92d92d05b05610c87351bfa484c44ddde0457",
+        "match": true
+      },
+      {
+        "part": 2,
+        "bytes": 160752,
+        "sha256": "07bffa05d493f0e951827f3a6a421ef8f003df9568e83fe4960e0a2400fb1398",
+        "match": true
+      }
+    ]
+  },
+  "owner_receipts": [
+    "52cdd2f8b326c4454bb4f137dda10068779d3f79",
+    "1a754732447bd4dcca21809db0555a0351f7ed12"
+  ],
+  "deltas": [
+    {
+      "name": "MovingCoefficientLabelHomotopy",
+      "sha": "9398c38b5401ac3adad4c4aa42512074fc8ca18b",
+      "diff": [
+        {
+          "old_line": 61,
+          "new_line": 61,
+          "old": [
+            "      e.toFun = ContinuousMap.inclusion (fun z hz ↦ (hA z).2 hz.2) ∧",
+            "      e.invFun.comp (ContinuousMap.inclusion (fun z hz ↦ (hA z).2 hz.2)) ="
+          ],
+          "new": [
+            "      e.toFun = ContinuousMap.inclusion",
+            "        (fun z (hz : z ∈ cobordismFixedBoundaryLower prof P) ↦ (hA z).2 hz.2) ∧",
+            "      e.invFun.comp (ContinuousMap.inclusion",
+            "        (fun z (hz : z ∈ cobordismFixedBoundaryLower prof P) ↦ (hA z).2 hz.2)) ="
+          ]
+        }
+      ],
+      "guard_lines_unchanged": true
+    },
+    {
+      "name": "OriginalFrozenCoefficientLabels",
+      "sha": "0edb7cc3fd7717f7d09d40a001db95f2194ff26d",
+      "diff": [
+        {
+          "old_line": 20,
+          "new_line": 20,
+          "old": [
+            "open HomologicalComplex HomologicalComplex.homotopyCofiber"
+          ],
+          "new": []
+        },
+        {
+          "old_line": 30,
+          "new_line": 29,
+          "old": [],
+          "new": [
+            "open HomologicalComplex HomologicalComplex.homotopyCofiber",
+            ""
+          ]
+        },
+        {
+          "old_line": 83,
+          "new_line": 84,
+          "old": [
+            "  boundary z hz := h (d.boundary hz)"
+          ],
+          "new": [
+            "  boundary _z hz := h (d.boundary hz)"
+          ]
+        },
+        {
+          "old_line": 91,
+          "new_line": 92,
+          "old": [
+            "    ext <;> rfl"
+          ],
+          "new": [
+            "    apply TopPair.hom_ext_of_fst _",
+            "    rw [TopPair.Hom.fst_comp, TopPair.ofSubsetMap_fst, Category.comp_id]",
+            "    rfl"
+          ]
+        },
+        {
+          "old_line": 109,
+          "new_line": 112,
+          "old": [
+            "def coefficientStripLabelInclusion (hLo : lo ⊆ low) (hHi : hi ⊆ high) :"
+          ],
+          "new": [
+            "abbrev coefficientStripLabelInclusion (hLo : lo ⊆ low) (hHi : hi ⊆ high) :"
+          ]
+        }
+      ],
+      "guard_lines_unchanged": true
+    },
+    {
+      "name": "PolygonClassInclusionCriterion",
+      "sha": "7cccea5d7363789a8912e5fbb047a1447190c98e",
+      "diff": [
+        {
+          "old_line": 53,
+          "new_line": 53,
+          "old": [
+            "      ← Category.assoc,S₁.liftHomology_ι,hx,zero_comp,zero_comp]"
+          ],
+          "new": [
+            "      ← Category.assoc,S₁.liftHomology_ι,hx,zero_comp]"
+          ]
+        },
+        {
+          "old_line": 76,
+          "new_line": 76,
+          "old": [],
+          "new": [
+            "  let α := Arrow.homMk' (labelledMap L A (𝟙 X) id h)",
+            "    (𝔐 (𝟙 X)) (labelledMap_comm L A (𝟙 X) id h)"
+          ]
+        },
+        {
+          "old_line": 77,
+          "new_line": 79,
+          "old": [
+            "    simp only [SSet.chainComplexMap,Functor.map_id]",
+            "  letI : QuasiIso (labelledMap L A (𝟙 X) id h) := hQuasi",
+            "  letI : Mono ((labelledMap L A (𝟙 X) id h).f 0) := hZero",
+            "  haveI : QuasiIso (𝔐 (𝟙 X)) := by"
+          ],
+          "new": [
+            "    simp only [SSet.chainComplexMap,CategoryTheory.Functor.map_id]",
+            "  have hLeftQuasi : QuasiIso α.left := by",
+            "    change QuasiIso (labelledMap L A (𝟙 X) id h)",
+            "    exact hQuasi",
+            "  have hLeftMono : Mono (α.left.f ((ComplexShape.down ℕ).next 1)) := by",
+            "    change Mono ((labelledMap L A (𝟙 X) id h).f 0)",
+            "    exact hZero",
+            "  have hRightQuasi : QuasiIso α.right := by",
+            "    change QuasiIso (𝔐 (𝟙 X))"
+          ]
+        },
+        {
+          "old_line": 83,
+          "new_line": 90,
+          "old": [
+            "  haveI : Mono ((𝔐 (𝟙 X)).f 1) := by"
+          ],
+          "new": [
+            "  have hRightMono : Mono (α.right.f 1) := by",
+            "    change Mono ((𝔐 (𝟙 X)).f 1)"
+          ]
+        },
+        {
+          "old_line": 86,
+          "new_line": 94,
+          "old": [
+            "  haveI : QuasiIso f := by",
+            "    dsimp only [f,mapComplex]",
+            "    apply quasiIso_mapArrowHom",
+            "  haveI : Mono (f.f 1) := by",
+            "    dsimp only [f,mapComplex]",
+            "    apply mono_mapArrowHom_f",
+            "  haveI : Mono (HomologicalComplex.homologyMap f 2) := inferInstance",
+            "  haveI : Mono (HomologicalComplex.opcyclesMap f 2) := by"
+          ],
+          "new": [
+            "  have hConeQuasi : QuasiIso f := by",
+            "    change QuasiIso (mapArrowHom (labelledInclusion X L) (labelledInclusion X A)",
+            "      (fun j ↦ ⟨j + 1,rfl⟩) α)",
+            "    exact quasiIso_mapArrowHom _ _ _ α",
+            "  have hConeMono : Mono (f.f 1) := by",
+            "    change Mono ((mapArrowHom (labelledInclusion X L) (labelledInclusion X A)",
+            "      (fun j ↦ ⟨j + 1,rfl⟩) α).f 1)",
+            "    exact mono_mapArrowHom_f _ _ _ α 1",
+            "  have hHomologyMono : Mono (HomologicalComplex.homologyMap f 2) := inferInstance",
+            "  have hBoundaryMono :",
+            "      Mono (((shortComplexFunctor (ModuleCat ℤ) (ComplexShape.down ℕ) 2).map f).τ₃) := by",
+            "    change Mono (f.f 1)",
+            "    exact hConeMono",
+            "  have hOpcyclesMono : Mono (HomologicalComplex.opcyclesMap f 2) := by"
+          ]
+        },
+        {
+          "old_line": 95,
+          "new_line": 109,
+          "old": [
+            "  exact (ModuleCat.mono_iff_injective (HomologicalComplex.opcyclesMap f 2)).1 inferInstance"
+          ],
+          "new": [
+            "  exact (ModuleCat.mono_iff_injective (HomologicalComplex.opcyclesMap f 2)).1 hOpcyclesMono"
+          ]
+        }
+      ],
+      "guard_lines_unchanged": true
+    },
+    {
+      "name": "SignedSquareEndCorrection",
+      "sha": "e69eaf60b52d43256df98832ea1f2f61350f1ce2",
+      "diff": [
+        {
+          "old_line": 81,
+          "new_line": 81,
+          "old": [],
+          "new": [
+            "  simp only [sub_eq_add_neg,neg_add_rev,neg_neg]"
+          ]
+        },
+        {
+          "old_line": 87,
+          "new_line": 88,
+          "old": [
+            "  H.comp (cubeEnd s)"
+          ],
+          "new": [
+            "  H.comp ⟨fun q ↦ (q.1,s,q.2),",
+            "    continuous_fst.prodMk (continuous_const.prodMk continuous_snd)⟩"
+          ]
+        },
+        {
+          "old_line": 128,
+          "new_line": 130,
+          "old": [
+            "  simpa only [h₀, h₁, squareHomotopyEnd] using h"
+          ],
+          "new": [
+            "  simpa only [h₀, h₁, squareHomotopyEnd,cubeEnd] using h"
+          ]
+        },
+        {
+          "old_line": 165,
+          "new_line": 167,
+          "old": [
+            "  rw [signedClass_congr L a b ho _ _ _ _, signedClass_congr L a b hi _ _ _ _]"
+          ],
+          "new": [
+            "  rw [signedClass_congr L a b ho",
+            "      (fun τ ↦ hLower τ 0) (fun τ ↦ hUpper τ 0)",
+            "      (fun τ ↦ hLower' τ 0) (fun τ ↦ hUpper' τ 0),",
+            "    signedClass_congr L a b hi",
+            "      (fun τ ↦ hLower τ 1) (fun τ ↦ hUpper τ 1)",
+            "      (fun τ ↦ hLower' τ 1) (fun τ ↦ hUpper' τ 1)]"
+          ]
+        }
+      ],
+      "guard_lines_unchanged": true
+    }
+  ],
+  "primary_reads": [
+    {
+      "repository": "TauCetiProject/TauCeti",
+      "commit": "aa3cfad1274c06cff25f2b58848498b3c3f68d0f",
+      "path": "TauCeti/Topology/Category/TopPair.lean",
+      "sha": "13891a648f691c15a67c6375fc618c86b2046489"
+    },
+    {
+      "repository": "leanprover/lean4",
+      "commit": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+      "path": "src/Lean/Linter/DefProp.lean",
+      "sha": "200f0b092745759f4c387a6a7c119d511d41e35a"
+    },
+    {
+      "repository": "TauCetiProject/TauCeti",
+      "commit": "aa3cfad1274c06cff25f2b58848498b3c3f68d0f",
+      "path": "TauCeti/Algebra/Homology/HomotopyCofiber.lean",
+      "sha": "b417ed72a2c91100d828483e6525f0d74378c787"
+    },
+    {
+      "repository": "leanprover-community/mathlib4",
+      "commit": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+      "path": "Mathlib/Algebra/Homology/ShortComplex/HomologicalComplex.lean",
+      "sha": "ea15957f26a785353eea7dc8b23652fb74d39891"
+    },
+    {
+      "repository": "gexahedron/unit-vector-flows-lean",
+      "path": "JainFirst/Floer/SignedSquareClassCore.lean",
+      "sha": "43292e6ac7e14d8fe3b0ed7792334f6ad85f42df"
+    }
+  ],
+  "reasoning": {
+    "MovingCoefficientLabelHomotopy": "Only the already intended domain type of two private inclusion witnesses is explicit. Original source and target, homotopy, every public contract, and public proof bodies are unchanged.",
+    "OriginalFrozenCoefficientLabels": "The exact ambient identity inclusion and original disc pair map are retained; TopPair.hom_ext_of_fst reduces equality to the same ambient map, with opaque pair constructors handled by exported projection lemmas. Namespace scoping prevents imported homological d constants being parsed as payload constructors. The inclusion certificate remains defnInfo with the same body and proposition; abbrev changes only its transparency hint and is explicitly supported by the pinned linter. No body audit may be removed.",
+    "PolygonClassInclusionCriterion": "Quasi-isomorphism and degree-zero monomorphism are still the original hypotheses. The same arrow is made explicit; its two exact components satisfy the previously required instances. The pinned cone theorem gives its quasi-isomorphism and degree-one monomorphism. The pinned short-complex functor identifies that degree-one map with tau3 of the degree-two complex. No injectivity assumption or extra premise is introduced. The redundant terminal zero rewrite only attempted to simplify an already reflexive goal.",
+    "SignedSquareEndCorrection": "The source cube, signed boundary formula, and all complete endpoint families are unchanged. Separate negative expansion performs the intended additive cancellation after map_sub/map_add. The exported end-family definition expands the exact private cubeEnd coordinate map; its material body is intentionally re-bound, not discarded. Four explicit existing label proofs resolve metavariables without changing endpoint maps or dropping a correction."
+  },
+  "invariants": {
+    "origins": 45,
+    "public_heads": 138,
+    "required_material_bodies": 34,
+    "generated_state_heads": 20,
+    "all_existing_guard_lines_unchanged": true,
+    "no_new_axiom_or_admission": true,
+    "auditor_manifest_validator_unchanged": true
+  },
+  "remaining": "This source review is not executable acceptance. Exact current source hashes, complete compiled public types, all-origin recursive axioms, material bodies, generated state heads and every actual fresh root must pass the unchanged gate. Six updated root prerequisites expand the actual planner scope and must be bound independently."
+}

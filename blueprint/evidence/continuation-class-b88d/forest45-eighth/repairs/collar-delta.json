@@ -1,0 +1,198 @@
+{
+  "schema": "b88d-forest-a349-collar-four-region-repair-v1",
+  "status": "Source-only candidate; actual retry compilation and complete strict acceptance pending.",
+  "module": "JainFirst.Unconditional.ContinuationLevelClass.CoefficientCollarClassTransport",
+  "path": "JainFirst/Unconditional/ContinuationLevelClass/CoefficientCollarClassTransport.lean",
+  "execution": {
+    "source_commit": "a3492f0be0d14dac68662aea4504881d12eef43b",
+    "run_id": 48766651866,
+    "job_id": 149919965743,
+    "diagnostic_packet": "8027ceaf02e696bdd6075361fa228a7465764601",
+    "context_sha256": "f96d85a4dfbc9990e733c30b9a731b1f6ec3d52634dc118de6a12c370aaf326b",
+    "canonical_raw_manifest": "57e0239447b2e86adc43b06b763200495d6f2ce0",
+    "raw_sha256": "1f3f741dc1c4cc5fe5092ee39df29897a33f31a6844612233695ca5f3efff3ac",
+    "normal_failed_owner": true,
+    "strict_phase_reached": false
+  },
+  "before": {
+    "blob": "cfd1bbedd73364d582b5211669183b9f4f3603e7",
+    "sha256": "97bc8dd7cdb49362f53d021fec9e07bc521ab1f0ca98ef31b6ca4605eddff6b3",
+    "utf8_bytes": 23788,
+    "lines": 475
+  },
+  "after": {
+    "blob": "3b592afd46d4719e4cf2101547def173272d05cc",
+    "sha256": "2d46d74e6c096a9e196573a28fcb390dd48bb8e90e4f4b99317e0b4a2e614801",
+    "utf8_bytes": 23909,
+    "lines": 479
+  },
+  "exact_edits": [
+    {
+      "label": "Explicit actual-square unfolding for the upper endpoint",
+      "before": "  simpa only [hOne] using collaredSquare_original\n",
+      "after": "  simpa only [actualCollaredSquare, hOne] using collaredSquare_original\n"
+    },
+    {
+      "label": "Omit the emitted unused private-section Fact",
+      "before": "include hLower in\nprivate theorem actualLowerCoefficientSubset",
+      "after": "include hLower in\nomit [Fact (R < 1 / 8)] in\nprivate theorem actualLowerCoefficientSubset"
+    },
+    {
+      "label": "Use one continuous-map extensionality step",
+      "before": "    ext q\n    exact nativeCollarShrink_slice_congr W hclock u Support hLower\n",
+      "after": "    apply ContinuousMap.ext\n    intro q\n    exact nativeCollarShrink_slice_congr W hclock u Support hLower\n"
+    },
+    {
+      "label": "Specify the existing fixed lower coefficient label in the iff header",
+      "before": "    (coefficientView (by exact actualLowerCoefficientSubset G edge hRef upper hUpper a W hLower) u).polygonClass =\n        (coefficientView (by exact actualLowerCoefficientSubset G edge hRef upper hUpper a W hLower') v).polygonClass ↔",
+      "after": "    (coefficientView (low := Low)\n      (by exact actualLowerCoefficientSubset G edge hRef upper hUpper a W hLower) u).polygonClass =\n        (coefficientView (low := Low)\n          (by exact actualLowerCoefficientSubset G edge hRef upper hUpper a W hLower') v).polygonClass ↔"
+    }
+  ],
+  "public_headers": [
+    {
+      "name": "JainFirst.Unconditional.ContinuationLevelClass.actualCoefficientCollarEndCorrection",
+      "kind": "def",
+      "old_sha256": "476f385fb22d6b526b65c77d4d8dd1cc962579afeaa8437a779ff0968e2aa1ad",
+      "new_sha256": "476f385fb22d6b526b65c77d4d8dd1cc962579afeaa8437a779ff0968e2aa1ad",
+      "unchanged": true,
+      "old_line": 246,
+      "new_line": 247
+    },
+    {
+      "name": "JainFirst.Unconditional.ContinuationLevelClass.actual_coefficientClass_eq_collared_add_endCorrections",
+      "kind": "theorem",
+      "old_sha256": "6004fdecf1cf77b89c8f5d385dd727c0a243fc2320a6707095daa13ca3295191",
+      "new_sha256": "6004fdecf1cf77b89c8f5d385dd727c0a243fc2320a6707095daa13ca3295191",
+      "unchanged": true,
+      "old_line": 266,
+      "new_line": 267
+    },
+    {
+      "name": "JainFirst.Unconditional.ContinuationLevelClass.actualCoefficientCollarEndCorrection_eq_of_slice_readback",
+      "kind": "theorem",
+      "old_sha256": "08ae61c5752642eadcabfd8a592cb05cd6cd2b35a34bb731c4cdd8288ae49379",
+      "new_sha256": "08ae61c5752642eadcabfd8a592cb05cd6cd2b35a34bb731c4cdd8288ae49379",
+      "unchanged": true,
+      "old_line": 311,
+      "new_line": 312
+    },
+    {
+      "name": "JainFirst.Unconditional.ContinuationLevelClass.actual_coefficientClass_sub_eq_collared_of_endClocks",
+      "kind": "theorem",
+      "old_sha256": "520d3e60a8461989adab7cc279aafdcf3c959f67faee6717fa67dfb6b4499160",
+      "new_sha256": "520d3e60a8461989adab7cc279aafdcf3c959f67faee6717fa67dfb6b4499160",
+      "unchanged": true,
+      "old_line": 334,
+      "new_line": 336
+    },
+    {
+      "name": "JainFirst.Unconditional.ContinuationLevelClass.actual_coefficientClass_eq_iff_collared_of_endClocks",
+      "kind": "theorem",
+      "old_sha256": "86e25fdffa5706a5da8d4a200e5388e80efcccba3174685748afe1cc80c7db1d",
+      "new_sha256": "c4329b1caec5d90d4f8ad9315dbcd6f4a0c93812bce7545a10e7b4fd4fc99710",
+      "unchanged": false,
+      "old_line": 370,
+      "new_line": 372,
+      "before": "theorem actual_coefficientClass_eq_iff_collared_of_endClocks\n    {D' : ContinuationData Form} {lo' : CI → Set Target}\n    {clock' : CI → ℝ} (hclock' : Continuous clock')\n    (v : ContinuationStrip D' lo' (fun _ ↦ High) input output)\n    (hLower' : ∀ c, lo' c = Track\n      (PlanarGraphContinuation.height W.outgoingProfile W.incomingProfile (clock' c)))\n    (hStart : clock chordStart = clock' chordStart)\n    (hFinish : clock chordFinish = clock' chordFinish) :\n    (coefficientView (by exact actualLowerCoefficientSubset G edge hRef upper hUpper a W hLower) u).polygonClass =\n        (coefficientView (by exact actualLowerCoefficientSubset G edge hRef upper hUpper a W hLower') v).polygonClass ↔\n      actualCollaredClass W hclock u Support High hLower (fun _ ↦ rfl) =\n        actualCollaredClass W hclock' v Support High hLower' (fun _ ↦ rfl)",
+      "after": "theorem actual_coefficientClass_eq_iff_collared_of_endClocks\n    {D' : ContinuationData Form} {lo' : CI → Set Target}\n    {clock' : CI → ℝ} (hclock' : Continuous clock')\n    (v : ContinuationStrip D' lo' (fun _ ↦ High) input output)\n    (hLower' : ∀ c, lo' c = Track\n      (PlanarGraphContinuation.height W.outgoingProfile W.incomingProfile (clock' c)))\n    (hStart : clock chordStart = clock' chordStart)\n    (hFinish : clock chordFinish = clock' chordFinish) :\n    (coefficientView (low := Low)\n      (by exact actualLowerCoefficientSubset G edge hRef upper hUpper a W hLower) u).polygonClass =\n        (coefficientView (low := Low)\n          (by exact actualLowerCoefficientSubset G edge hRef upper hUpper a W hLower') v).polygonClass ↔\n      actualCollaredClass W hclock u Support High hLower (fun _ ↦ rfl) =\n        actualCollaredClass W hclock' v Support High hLower' (fun _ ↦ rfl)"
+    },
+    {
+      "name": "JainFirst.Unconditional.ContinuationLevelClass.actual_coefficientClass_sum_eq_collared_of_matching_endClocks",
+      "kind": "theorem",
+      "old_sha256": "419ffe899660c506f05945f2991da3361f03b2fd51fdbed7f5c7129e76208f93",
+      "new_sha256": "419ffe899660c506f05945f2991da3361f03b2fd51fdbed7f5c7129e76208f93",
+      "unchanged": true,
+      "old_line": 399,
+      "new_line": 403
+    }
+  ],
+  "material_declarations": [
+    {
+      "name": "JainFirst.Unconditional.ContinuationLevelClass.actualCoefficientCollarEndCorrection",
+      "visibility": "public",
+      "full_source_declaration_sha256": "65243a26a8a0193e6e597803a236c6748abb33943751c3cc5c3faebae82b34dd",
+      "unchanged": true,
+      "old_line": 246,
+      "new_line": 247
+    },
+    {
+      "name": "JainFirst.Unconditional.ContinuationLevelClass.collarShrinkParameter",
+      "visibility": "private",
+      "full_source_declaration_sha256": "f299f28e8c5b6c103be932ae1b667c427a44b28996b840a8189c036824251da5",
+      "unchanged": true,
+      "old_line": 44,
+      "new_line": 44
+    },
+    {
+      "name": "JainFirst.Unconditional.ContinuationLevelClass.nativeCollarShrink",
+      "visibility": "private",
+      "full_source_declaration_sha256": "6c0d658789a4a80eb9f8e35542f808b57287c903ad23c260bdfbbe88335ce8d0",
+      "unchanged": true,
+      "old_line": 120,
+      "new_line": 120
+    }
+  ],
+  "private_implicit_parameter_change": {
+    "name": "actualLowerCoefficientSubset",
+    "change": "Omit only [Fact (R < 1 / 8)] reported unused at source224; source proposition and proof body unchanged.",
+    "no_public_premise_removed": true
+  },
+  "controls": {
+    "imports_exact": true,
+    "options_exact": true,
+    "axiom_prints_exact": true,
+    "axiom_prints": [
+      "#print axioms JainFirst.Unconditional.ContinuationLevelClass.actual_coefficientClass_eq_collared_add_endCorrections",
+      "#print axioms JainFirst.Unconditional.ContinuationLevelClass.actualCoefficientCollarEndCorrection_eq_of_slice_readback",
+      "#print axioms JainFirst.Unconditional.ContinuationLevelClass.actual_coefficientClass_sub_eq_collared_of_endClocks",
+      "#print axioms JainFirst.Unconditional.ContinuationLevelClass.actual_coefficientClass_eq_iff_collared_of_endClocks",
+      "#print axioms JainFirst.Unconditional.ContinuationLevelClass.actual_coefficientClass_sum_eq_collared_of_matching_endClocks"
+    ],
+    "public_declaration_names_and_kinds_exact": true,
+    "three_full_material_definitions_exact": true,
+    "whole_file_four_substitution_forward_and_inverse": true,
+    "heartbeat_limit_unchanged": true
+  },
+  "primaries": [
+    {
+      "path": "JainFirst/Unconditional/ContinuationMovingCoefficientLabels/NativeView.lean",
+      "blob": "e84f3ec294998e1c4ac69a5da8da4b9b4391a7a4",
+      "source_commit": "a3492f0be0d14dac68662aea4504881d12eef43b"
+    },
+    {
+      "path": "JainFirst/Unconditional/ContinuationCollaredClass/ActualTransverseCorrection.lean",
+      "blob": "72a6fef47467186f674404b72e0d88c0a4f46ac7",
+      "source_commit": "a3492f0be0d14dac68662aea4504881d12eef43b"
+    },
+    {
+      "path": "JainFirst/Unconditional/ContinuationLevelClass/SignedSquareEndCorrection.lean",
+      "blob": "8054680ac3ccc76def148b1f6d0243188b4384af",
+      "source_commit": "a3492f0be0d14dac68662aea4504881d12eef43b"
+    },
+    {
+      "path": "JainFirst/Pairwise/NativeContinuationBoundaryCollarCore.lean",
+      "blob": "ad40a3f977d63c0c9708f50cdea28022b90bb640",
+      "source_commit": "a3492f0be0d14dac68662aea4504881d12eef43b"
+    },
+    {
+      "path": "JainFirst/Pairwise/NativeContinuationBoundaryCollarSewing.lean",
+      "blob": "e53e1a55b84a7e2fa69c1011e50cda9fe0d7d64d",
+      "source_commit": "a3492f0be0d14dac68662aea4504881d12eef43b"
+    },
+    {
+      "path": "JainFirst/Pairwise/NativeContinuationEndpointActualSewing.lean",
+      "blob": "3ed016404a009205b6d248d89b438ae6eec991ce",
+      "source_commit": "a3492f0be0d14dac68662aea4504881d12eef43b"
+    }
+  ],
+  "preserved_semantics": [
+    "Same original maps, datum, full endpoint paths and clocks.",
+    "Same literal collar-shrinking parameter and homotopy.",
+    "Both full endpoint correction terms retained with identical orientation.",
+    "Same subtraction, iff and finite-chain telescoping conclusions.",
+    "No added conservation/state/image premise, no narrowed quantifier and no increased resource limit."
+  ],
+  "compiler_acceptance_claimed": false,
+  "refs_mutated": false,
+  "expanded_inventory_published": false
+}

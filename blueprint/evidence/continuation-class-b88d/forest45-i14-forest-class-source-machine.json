@@ -1,0 +1,146 @@
+{
+  "schema": "b88d-forest45-actual-i13-forest-class-consumer-repair-v1",
+  "repository": "gexahedron/unit-vector-flows-lean",
+  "module": "JainFirst.Unconditional.ContinuationLevelClass.OriginalCylindricalForestClassConservation",
+  "path": "JainFirst/Unconditional/ContinuationLevelClass/OriginalCylindricalForestClassConservation.lean",
+  "source_before": {
+    "git_blob": "51c241eb79cf3938e570eb190689355200d625f1",
+    "sha256": "643f462c938b05d7d7c39a7bbe3059c79ba846608a2e13415c7cdf3ece6c8773",
+    "utf8_bytes": 9222,
+    "utf16_code_units": 9035,
+    "split_lf_lines": 168,
+    "physical_lines": 167
+  },
+  "source_after": {
+    "git_blob": "8001d375786703fac5669136c99ba84dc9aa134a",
+    "sha256": "cc0834866a07dd1edc592660aa5fb90f505411947464b12e9baeca2d5355ff6c",
+    "utf8_bytes": 9803,
+    "utf16_code_units": 9608,
+    "split_lf_lines": 182,
+    "physical_lines": 181,
+    "readback_exact": true
+  },
+  "actual_execution": {
+    "source_commit": "433ed432389a3c7903c5d7037dca007e15ad916e",
+    "tree": "c0bde324b8b28753b964c3b78ba09d0a903a8f86",
+    "run": 48848373688,
+    "job": 150206849120,
+    "attempt": 1,
+    "conclusion": "failure",
+    "primary_packet": "e7b0fbbe5e4c3d6ae0b6182ab54dbd48b2fa29f9",
+    "raw_sha256": "c0b25391a4f710eccf48ca667fb8bc515f0682ca72ae41e6caa59ce0befa51c5",
+    "owner_first_line": 2392,
+    "owner_last_line": 2423,
+    "strict_invocations": 0,
+    "audit_rows": 0
+  },
+  "edits": [
+    {
+      "index": 1,
+      "before": "            (∑ j : Fin (A.length+1),\n              signedSquareClass (stripLabels Low Uret) false true\n                (A.matchedLevelSquare C j)\n                (fun x ↦ (A.matchedLevelSquare_labels C j x).1)\n                (fun x ↦ (A.matchedLevelSquare_labels C j x).2)) +",
+      "after": "            ((∑ j : Fin (A.length+1),\n              signedSquareClass (stripLabels Low Uret) false true\n                (A.matchedLevelSquare C j)\n                (fun x ↦ (A.matchedLevelSquare_labels C j x).1)\n                (fun x ↦ (A.matchedLevelSquare_labels C j x).2)) :\n              PolygonClass (TopCat.of Target) (stripLabels Low Uret)) +",
+      "unique_before_occurrences": 1,
+      "unique_after_occurrences": 1
+    },
+    {
+      "index": 2,
+      "before": "    simpa only [signedStripPhysicalMap,Prod.mk_add_mk,add_zero] using h",
+      "after": "    have hRead :\n        (fun n (z : R2) ↦ signedStripPhysicalMap (S.square n)\n          (z+(A.ordered.centre j\n            (X.chosen.τ (X.chosen.retains.select (σ n))),0))) =\n        (fun n (z : R2) ↦ stripMap (S.square n)\n          (z.1+A.ordered.centre j\n            (X.chosen.τ (X.chosen.retains.select (σ n))),z.2)) := by\n      funext n z\n      change stripMap (S.square n) _ = stripMap (S.square n) _\n      apply congrArg (stripMap (S.square n))\n      exact Prod.ext (Prod.fst_add _ _)\n        ((Prod.snd_add _ _).trans (add_zero _))\n    rw [hRead] at h\n    exact h",
+      "unique_before_occurrences": 1,
+      "unique_after_occurrences": 1
+    }
+  ],
+  "public_header": {
+    "name": "selectedMoving_original_forest_coefficient_conservation",
+    "line_before": 87,
+    "line_after": 87,
+    "extraction": "Complete theorem declaration from theorem keyword through proposition, excluding the trailing ' := by'.",
+    "before": "theorem selectedMoving_original_forest_coefficient_conservation\n    (K : CylFamily) (c : HilbertParameters) (he : edge ∉ s)\n    {i : HamiltonianChord Aret (Lret chordFinish) Uret}\n    {o : HamiltonianChord Aret (Lret chordStart) Uret}\n    (u : ℕ → ContinuationStrip (K.family.data c) Lret (fun _ ↦ Uret) i.val o.val)\n    {δc δe B χ : ℝ} (hB : ∀ n,(u n).energy ≤ B)\n    (A : CylindricalBubbleAllSiteLevelReadback hQ W s p b K c u δc δe B χ)\n    (P : CylindricalBubbleAllSitePacking hQ W s p b A)\n    (C : MatchedLevelChain (fun _ ↦ Aret)\n      (fun positive ↦ Lret (if positive then chordFinish else chordStart))\n      (fun _ ↦ Uret) (fun _ ↦ Bret) u A.ordered δc δe B χ\n        A.centralPunctures A.centralLimit)\n    (hMatch : C.Matched) :\n    ∃ X : CylindricalBubbleAllSiteExtraction hQ W s p b A,\n      X.chosen = P ∧ NativeForestNearestRows X.trees.forest ∧\n        HEq X.trees.forest.bubble (fun k ↦ (P.payload.terminal k).payload) ∧\n        ∃ σ : ℕ → ℕ,StrictMono σ ∧\n          StrictMono (X.chosen.packing.subsequence ∘ σ) ∧\n          ∀ᶠ n in atTop,\n            (coefficientView (fun q ↦ selectedTrack_subset_movingCoefficientLower\n              G edge hRef Up hUp a WB forward q)\n              (u (X.chosen.packing.subsequence (σ n)))).polygonClass =\n            (∑ j : Fin (A.length+1),\n              signedSquareClass (stripLabels Low Uret) false true\n                (A.matchedLevelSquare C j)\n                (fun x ↦ (A.matchedLevelSquare_labels C j x).1)\n                (fun x ↦ (A.matchedLevelSquare_labels C j x).2)) +\n            ∑ j,X.trees.coefficientNodeClass\n              (fun r ↦ selectedTrack_subset_movingCoefficientLower\n                G edge hRef Up hUp a WB forward\n                (cylindricalOrderedRootTime A.ordered.zeroIndex A.endSign r.1 r.2.val))\n              (fun _ ↦ Subset.rfl) j",
+    "after": "theorem selectedMoving_original_forest_coefficient_conservation\n    (K : CylFamily) (c : HilbertParameters) (he : edge ∉ s)\n    {i : HamiltonianChord Aret (Lret chordFinish) Uret}\n    {o : HamiltonianChord Aret (Lret chordStart) Uret}\n    (u : ℕ → ContinuationStrip (K.family.data c) Lret (fun _ ↦ Uret) i.val o.val)\n    {δc δe B χ : ℝ} (hB : ∀ n,(u n).energy ≤ B)\n    (A : CylindricalBubbleAllSiteLevelReadback hQ W s p b K c u δc δe B χ)\n    (P : CylindricalBubbleAllSitePacking hQ W s p b A)\n    (C : MatchedLevelChain (fun _ ↦ Aret)\n      (fun positive ↦ Lret (if positive then chordFinish else chordStart))\n      (fun _ ↦ Uret) (fun _ ↦ Bret) u A.ordered δc δe B χ\n        A.centralPunctures A.centralLimit)\n    (hMatch : C.Matched) :\n    ∃ X : CylindricalBubbleAllSiteExtraction hQ W s p b A,\n      X.chosen = P ∧ NativeForestNearestRows X.trees.forest ∧\n        HEq X.trees.forest.bubble (fun k ↦ (P.payload.terminal k).payload) ∧\n        ∃ σ : ℕ → ℕ,StrictMono σ ∧\n          StrictMono (X.chosen.packing.subsequence ∘ σ) ∧\n          ∀ᶠ n in atTop,\n            (coefficientView (fun q ↦ selectedTrack_subset_movingCoefficientLower\n              G edge hRef Up hUp a WB forward q)\n              (u (X.chosen.packing.subsequence (σ n)))).polygonClass =\n            ((∑ j : Fin (A.length+1),\n              signedSquareClass (stripLabels Low Uret) false true\n                (A.matchedLevelSquare C j)\n                (fun x ↦ (A.matchedLevelSquare_labels C j x).1)\n                (fun x ↦ (A.matchedLevelSquare_labels C j x).2)) :\n              PolygonClass (TopCat.of Target) (stripLabels Low Uret)) +\n            ∑ j,X.trees.coefficientNodeClass\n              (fun r ↦ selectedTrack_subset_movingCoefficientLower\n                G edge hRef Up hUp a WB forward\n                (cylindricalOrderedRootTime A.ordered.zeroIndex A.endSign r.1 r.2.val))\n              (fun _ ↦ Subset.rfl) j",
+    "before_sha256": "eaf03c4db909f12a13bef34b3523587f8a68aa9d40d97b818181609f528d1dea",
+    "after_sha256": "9c1b0d33c870d8ec0c076bbf82195f249f54c4f56f7ea13e1afff20fbd90709d",
+    "raw_bytes_unchanged": false,
+    "annotation_only_inverse_exact": true,
+    "logical_contract": "Same existing first sum and same explicit integral PolygonClass carrier; no new premise, label, map, index, selector, class equality, or quantifier."
+  },
+  "material_declarations": [
+    {
+      "kind": "local instance",
+      "line": 73,
+      "text": "local instance : ChartedSpace ((ℝ × ℝ) × ℝ) (cylindricalTrace hR) :=\n  cylindricalTraceSmoothAtlas hR (Fact.out (p := R < 1 / 8))",
+      "sha256": "23eaee479d422c4d83007a4a2f4630255bc8486cc3a70bac34f220f985bc53ec",
+      "before_after_exact": true
+    },
+    {
+      "kind": "local instance",
+      "line": 76,
+      "text": "local instance : IsManifold IT ∞ (cylindricalTrace hR) :=\n  cylindricalTraceSmoothAtlas_isManifold hR (Fact.out (p := R < 1 / 8))",
+      "sha256": "be55b2ed65efbdf426ff180f99d114a9f44c95fa9875a397cce229d95c20141d",
+      "before_after_exact": true
+    }
+  ],
+  "controls": {
+    "imports_options_guards_and_prints_before_after_exact": true,
+    "all_other_source_bytes_exact_by_inverse": true,
+    "whole_file_inverse_exact": true,
+    "guard_not_weakened": true,
+    "no_heartbeat_changes": true,
+    "private_declaration_count": 0,
+    "new_public_declarations": 0,
+    "new_material_declarations": 0
+  },
+  "primary_sources": [
+    {
+      "path": "JainFirst/Floer/SignedSquareClassCore.lean",
+      "blob": "43292e6ac7e14d8fe3b0ed7792334f6ad85f42df",
+      "lines": "55–57",
+      "role": "signedSquareClass returns exactly PolygonClass (TopCat.of Y) L"
+    },
+    {
+      "path": "JainFirst/RelativeEvaluationCore.lean",
+      "blob": "bd0bb2257d6534ed9ae069edb0be5d0c8f4d26ef",
+      "lines": "48–50",
+      "role": "PolygonClass is the existing integral ModuleCat degree-two opcycle object"
+    },
+    {
+      "repository": "leanprover-community/mathlib4",
+      "commit": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+      "path": "Mathlib/Algebra/Category/ModuleCat/Basic.lean",
+      "blob": "bda6e4028c193c5394d80d1181a65f6fe1c251de",
+      "lines": "59–75",
+      "role": "existing bundled integral additive group and carrier coercion"
+    },
+    {
+      "path": "JainFirst/Unconditional/ContinuationLevelClass/SignedStripPhysicalMiddle.lean",
+      "blob": "a81887e6499b7b37b9b1e0f01a3eefe34daa5795",
+      "lines": "38–40",
+      "role": "physical ContinuousMap has literal stripMap underlying function"
+    },
+    {
+      "repository": "leanprover-community/mathlib4",
+      "commit": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+      "path": "Mathlib/Algebra/Notation/Prod.lean",
+      "blob": "1aec94e029d2b38acc80d0938b320254627355f1",
+      "lines": "68–75",
+      "role": "to_additive creates exact Prod.fst_add and Prod.snd_add projection equalities"
+    },
+    {
+      "path": "JainFirst/Unconditional/ContinuationLevelClass/OriginalCoefficientForestClassSewing.lean",
+      "blob": "358a4062e5cb094cced2d3a3e81cfec58e29587d",
+      "role": "same integral sum and explicit translated physical-map input"
+    },
+    {
+      "path": "JainFirst/Unconditional/ContinuationLevelClass/OriginalCompleteFilledLevelConvergence.lean",
+      "blob": "5a0d322eaca067790efe7b3cfbd22ff8fd1db77f",
+      "role": "actual completed complement TLU on same shifted original level; normal build observed, fresh acceptance separate"
+    }
+  ],
+  "limits": {
+    "failed_instance_name": "Unprinted in actual log; not claimed identified.",
+    "candidate_compiled": false,
+    "normal_success_of_candidate": false,
+    "fresh_acceptance": false,
+    "branch_or_workflow_mutation": false,
+    "status_change": false
+  }
+}

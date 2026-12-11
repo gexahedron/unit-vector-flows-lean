@@ -1,0 +1,67 @@
+{
+  "schema": "independent-b88d-forest-ba0e-three-root-repairs-review-v1",
+  "reviewer": "build_environment",
+  "verdict": "PASS bounded source/contract review; executable proof acceptance remains pending",
+  "repository": "gexahedron/unit-vector-flows-lean",
+  "failed_execution": {
+    "head": "ba0e19ffb539dfad4abb4307d83c0ef9e495b6d6",
+    "run": 48683158709,
+    "job": 149638994659,
+    "diagnostics": "74151975da966800e7d3f83f18c79c8054e48cbb",
+    "raw_manifest": "38f2e5c992818d437d504360da17ea01d81e5968",
+    "raw_sha256": "fff02ea6c0b80efaa9f119ea0a83b916357d269b946ee8e7d88e89ae8066e58d"
+  },
+  "sources": [
+    {
+      "module": "JainFirst.Unconditional.ContinuationLevelClass.OriginalForestPostorderInduction",
+      "before": "151616c8b0e4592279578f332cd02504e515f346",
+      "after": "2fc00a0dd5f4ec8223bc900bbd35e07343a11a3b",
+      "before_sha256": "e88b75aa4157d267d0d9ecba2b24b106cad7803084142c5e5ac321fb184ffaec",
+      "after_sha256": "81385a049bd40e0a6465f8fc49b5f6b4173e1baa3996ebd4da5b1f856d5fb5ce",
+      "after_utf8_bytes": 4507,
+      "complete_both_sources_fetched": true
+    },
+    {
+      "module": "JainFirst.Unconditional.ContinuationLevelClass.OriginalReadyParentConvergence",
+      "before": "5e97e6a1eda3dd51028abd9642f63e3e433ebf33",
+      "after": "9c3f468fab79cdc5dea12b3b703992d3628a6f7a",
+      "before_sha256": "f41506c4edb37d7f2ee08c010e5588d3bdc1e99cfaa26bafe6bea4e2952510c8",
+      "after_sha256": "5242be59c13175d050f2a1485757bd1eca6476f4b5da3c76576f79eda4186e5c",
+      "after_utf8_bytes": 22306,
+      "complete_both_sources_fetched": true
+    },
+    {
+      "module": "JainFirst.Unconditional.ContinuationLevelClass.OriginalFrozenCoefficientLabels",
+      "before": "0edb7cc3fd7717f7d09d40a001db95f2194ff26d",
+      "after": "21ec4892df40dc1c00b6f23fc8a27b5c3ded8fd5",
+      "before_sha256": "5909b675a5dbdd8dae5faf613f8787026af4ad3109bb8e7fa6a2203e40e65f20",
+      "after_sha256": "55e6e046a14ba1163bbec00dacc846ecac11275a4ae3fe4ba8eb0985b2c0cb4c",
+      "after_utf8_bytes": 10332,
+      "complete_both_sources_fetched": true
+    }
+  ],
+  "exact_delta_checks": {
+    "postorder": "The complete new source equals the old source with exactly case h→ind in Nat.strong_induction_on and none-branch rfl→exact hp. No other byte changes.",
+    "ready_parent": "The complete new source equals the old source with exactly the two reported simpa-only lists extended by σ and Function.comp_def. No other byte changes.",
+    "frozen_labels": "The complete new source equals the old source with the two projection rewrites followed by exact Category.comp_id _, and a single local set_option maxHeartbeats16000000 in immediately before coefficientLabels_frozenClass. No other byte changes."
+  },
+  "reasoning": {
+    "postorder": "The actual compiler explicitly expects the ind branch. In the none case the complete goal is membership in {i | F.parent i = none}, and the recorded hp has exactly that equation; exact hp closes it by definitional reduction without asserting an unsupported reflexive equality. The finite complement-cardinality induction and original forest relation are unchanged.",
+    "ready_parent": "The source explicitly defines σ := sel ∘ τ at233. The two compiler contexts differ only between σ n and sel (τ n); unfolding σ and Function.comp_def in both sides of the existing simpa proves the same two shrinking estimates. No new sequence or clock is selected.",
+    "frozen_labels": "After the two pair-map projection equations, the source goal expresses composition of the original underlying map with the identity. coefficientBoundary changes only the boundary membership proof and retains the same underlying map. Applying Category.comp_id as a term preserves this identity while avoiding the rewrite matcher's reported implicit-transparency issue. The local heartbeat change responds to the logged1600000 heartbeat timeout in the single frozenClass theorem; it changes elaboration budget only, not its proposition, proof text, trusted kernel, axioms, or other declarations."
+  },
+  "preservation": {
+    "all_public_declaration_headers_unchanged": true,
+    "all_material_definition_bodies_unchanged": true,
+    "all_imports_and_guard_commands_unchanged": true,
+    "no_new_assumption_or_axiom": true,
+    "audit_manifest_validator_launcher_unchanged": true,
+    "forest_inventory": "45 origins/138 public/34 material bodies/20 generated members remains unchanged",
+    "coefficient_scope": "The frozen payload theorem remains a pushforward statement; this review does not infer injectivity of label inclusion or recovery of the stronger original/collared class equality."
+  },
+  "limits": [
+    "These exact candidate sources have not yet passed the next compiler/fresh audit.",
+    "The increased local heartbeat budget is finite and may still time out; no successful execution is inferred.",
+    "No branch, workflow, plan, or local cache was mutated by this reviewer."
+  ]
+}

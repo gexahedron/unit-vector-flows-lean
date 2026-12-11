@@ -1,0 +1,204 @@
+{
+  "schema": "b88d-forest7-cut-geometry-independent-review-v1",
+  "status": "Source review PASS; actual fresh compilation still required",
+  "failed_source": "839058b2df8f750af2e4aea37d41b98f0eaab5ca",
+  "primary_packet": "2f3eb932b298ad050c054e08fe263cf5f1e283bd",
+  "module": "JainFirst.Unconditional.ContinuationLevelClass.OriginalCoefficientCutStateGeometry",
+  "old_blob": "6438421d7c30a04fc27c23ede896a7ab9f55c412",
+  "new_blob": "0a4f8f3576dc867cd416e1639c11a45fec8b739d",
+  "new_sha256": "17807c429d532a0aeb1ce3541e141c93cc1a07e8c1f04ce5e3afba3b9e9c65dc",
+  "new_utf8_bytes": 12724,
+  "public_headers_unchanged": [
+    {
+      "name": "JainFirst.Unconditional.ContinuationLevelClass.originalNodeFullPhysicalCut_mem_strip",
+      "sha256": "99ed3aeb1e4c6eb9d54363d5aba30f5f7b5526ba9d6517cac8127a0938067350"
+    },
+    {
+      "name": "JainFirst.Unconditional.ContinuationLevelClass.originalNodeFullPhysicalCut_support",
+      "sha256": "142692c21fdc48d1251fb99912754f75b903007e6fde4501307f54dca188fad1"
+    },
+    {
+      "name": "JainFirst.Unconditional.ContinuationLevelClass.originalNodeFullPhysicalCut_contains_ball",
+      "sha256": "f23e964e61af1eefae9864afad4b92479488ba0073ee6c6092e65cb37a7405a1"
+    },
+    {
+      "name": "JainFirst.Unconditional.ContinuationLevelClass.originalNodeFullPhysicalCut_exterior",
+      "sha256": "007eaecf45ce6d60b23b0b537055e062aee49d4bf14bd18108e68c6f74659fac"
+    },
+    {
+      "name": "JainFirst.Unconditional.ContinuationLevelClass.CoefficientForestCutState.support",
+      "sha256": "5eb4444d43547053ada56ccc729080591a840db5cbb300f8abf924a91f8addff"
+    },
+    {
+      "name": "JainFirst.Unconditional.ContinuationLevelClass.CoefficientForestCutState.exterior_readback",
+      "sha256": "86f2fa4749f7c92b64f86f1c6b4ea0fbd3d95d453437ad181e94cad8de620f87"
+    }
+  ],
+  "imports_options_and_axiom_targets_unchanged": true,
+  "material_definitions_in_owner": 0,
+  "primary_diagnostics_reviewed": "Complete warning194 and dependent-match type mismatches234/238/240; all six printed axiom lines, including the already clean generic exterior/support lemmas.",
+  "reasoning": [
+    "The generic originalNodeFullPhysicalCut_exterior theorem already compiled in this same run. Its exact conclusion distinguishes the none, lower-disc and upper-disc full cuts and keeps seam points in the closed exterior.",
+    "The retry first cases on the same actual shape edge. It rewrites only the originalForestPhysicalCut alias and hEdge to obtain the matching literal cut-complement premise. It then instantiates the same compiled theorem at none/some false/some true. This avoids a result whose match depends on the still-general proof argument.",
+    "The none case converts physical radius to the native norm and uses dist_eq_norm. Lower and upper cases explicitly name the same native exteriors; only commuting radius and absolute scale remains. No radius, index, clock, cut, strip domain or exterior predicate changes.",
+    "The none support branch returns True.intro because the actual case split has already reduced its premise to True. The discarded hEdge simp was the exact emitted unused-argument warning.",
+    "No assumption, source declaration, proof obligation or audit target was added or removed; no heartbeat or linter option changed."
+  ],
+  "changed_lines": [
+    {
+      "kind": "+",
+      "new": 194,
+      "text": "      | none => exact Eventually.of_forall fun _ ↦ True.intro"
+    },
+    {
+      "kind": "-",
+      "old": 194,
+      "text": "      | none => exact Eventually.of_forall fun _ ↦ by simp only [hEdge]"
+    },
+    {
+      "kind": "-",
+      "old": 230,
+      "text": "  have h := originalNodeFullPhysicalCut_exterior (actual.shapes.shape j).edge"
+    },
+    {
+      "kind": "-",
+      "old": 231,
+      "text": "    (P.center j (σ n)) z (S.radius j n*|P.scale j (σ n)|) hStrip hOutside"
+    },
+    {
+      "kind": "+",
+      "new": 232,
+      "text": "    have hOutside' : z ∉ originalNodeFullPhysicalCut none"
+    },
+    {
+      "kind": "+",
+      "new": 233,
+      "text": "        (P.center j (σ n)) (S.radius j n*|P.scale j (σ n)|) := by"
+    },
+    {
+      "kind": "+",
+      "new": 234,
+      "text": "      simpa only [originalForestPhysicalCut,hEdge] using hOutside"
+    },
+    {
+      "kind": "+",
+      "new": 235,
+      "text": "    have h := originalNodeFullPhysicalCut_exterior none"
+    },
+    {
+      "kind": "+",
+      "new": 236,
+      "text": "      (P.center j (σ n)) z (S.radius j n*|P.scale j (σ n)|) hStrip hOutside'"
+    },
+    {
+      "kind": "+",
+      "new": 237,
+      "text": "    simpa only [interiorPhysicalRadius_eq_native_norm,dist_eq_norm] using h"
+    },
+    {
+      "kind": "-",
+      "old": 234,
+      "text": "    simpa only [hEdge,interiorPhysicalRadius_eq_native_norm,dist_eq_norm] using h"
+    },
+    {
+      "kind": "+",
+      "new": 241,
+      "text": "      have hOutside' : z ∉ originalNodeFullPhysicalCut (some false)"
+    },
+    {
+      "kind": "+",
+      "new": 242,
+      "text": "          (P.center j (σ n)) (S.radius j n*|P.scale j (σ n)|) := by"
+    },
+    {
+      "kind": "+",
+      "new": 243,
+      "text": "        simpa only [originalForestPhysicalCut,hEdge] using hOutside"
+    },
+    {
+      "kind": "+",
+      "new": 244,
+      "text": "      have h := originalNodeFullPhysicalCut_exterior (some false)"
+    },
+    {
+      "kind": "+",
+      "new": 245,
+      "text": "        (P.center j (σ n)) z (S.radius j n*|P.scale j (σ n)|) hStrip hOutside'"
+    },
+    {
+      "kind": "+",
+      "new": 246,
+      "text": "      change (stripParameter z.re,chordParameter z.im) ∈"
+    },
+    {
+      "kind": "+",
+      "new": 247,
+      "text": "        nativeLowerDiscExterior (P.center j (σ n)).re"
+    },
+    {
+      "kind": "+",
+      "new": 248,
+      "text": "          |P.scale j (σ n)| (S.radius j n)"
+    },
+    {
+      "kind": "+",
+      "new": 249,
+      "text": "      simpa only [nativeLowerDiscExterior,mul_comm] using h"
+    },
+    {
+      "kind": "-",
+      "old": 238,
+      "text": "      simpa only [hEdge,Bool.false_eq_true,ite_false,nativeLowerDiscExterior,mul_comm] using h"
+    },
+    {
+      "kind": "+",
+      "new": 251,
+      "text": "      have hOutside' : z ∉ originalNodeFullPhysicalCut (some true)"
+    },
+    {
+      "kind": "+",
+      "new": 252,
+      "text": "          (P.center j (σ n)) (S.radius j n*|P.scale j (σ n)|) := by"
+    },
+    {
+      "kind": "+",
+      "new": 253,
+      "text": "        simpa only [originalForestPhysicalCut,hEdge] using hOutside"
+    },
+    {
+      "kind": "+",
+      "new": 254,
+      "text": "      have h := originalNodeFullPhysicalCut_exterior (some true)"
+    },
+    {
+      "kind": "+",
+      "new": 255,
+      "text": "        (P.center j (σ n)) z (S.radius j n*|P.scale j (σ n)|) hStrip hOutside'"
+    },
+    {
+      "kind": "+",
+      "new": 256,
+      "text": "      change (stripParameter z.re,chordParameter z.im) ∈"
+    },
+    {
+      "kind": "+",
+      "new": 257,
+      "text": "        nativeUpperDiscExterior (P.center j (σ n)).re"
+    },
+    {
+      "kind": "+",
+      "new": 258,
+      "text": "          |P.scale j (σ n)| (S.radius j n)"
+    },
+    {
+      "kind": "+",
+      "new": 259,
+      "text": "      simpa only [nativeUpperDiscExterior,mul_comm] using h"
+    },
+    {
+      "kind": "-",
+      "old": 240,
+      "text": "      simpa only [hEdge,ite_true,nativeUpperDiscExterior,mul_comm] using h"
+    }
+  ]
+}

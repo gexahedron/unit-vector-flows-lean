@@ -1,0 +1,318 @@
+{
+  "schema": "continuation-class-b88d/original-complete-level-readback-tenth-repair/v1",
+  "repository": "gexahedron/unit-vector-flows-lean",
+  "module": "JainFirst.Unconditional.ContinuationLevelClass.OriginalCompleteLevelReadback",
+  "status": "source-only candidate; actual compiler acceptance pending",
+  "executed": {
+    "source_commit": "8bac776966062831ee3ad04f869807f1d99c05c0",
+    "source_tree": "d9579506102277f1b4dec5f3a286c46df064ea2b",
+    "run_id": 48823701584,
+    "job_id": 150119124322,
+    "event": "push",
+    "attempt": 1,
+    "diagnostic_packet": "a13f0d6e2877d18acd6de9267cb8582961a3e70d",
+    "canonical_manifest": "ef94f241f85f9b3082a665b6c8ae05cafd8deeb6",
+    "execution_receipt": "9881de6ba1b020f56d76395a5d91fdb6fb176c0f",
+    "raw_sha256": "ae246ab618a34ea670c7a7ff6cccf4ffbcdb1758c1d62cb6e3e7730e0924221f",
+    "raw_utf8_bytes": 420552,
+    "owner_block_lines": [
+      2506,
+      2559
+    ],
+    "strict_phase_reached": false
+  },
+  "source": {
+    "path": "JainFirst/Unconditional/ContinuationLevelClass/OriginalCompleteLevelReadback.lean",
+    "old_blob": "0444eb3b49904e14ecb24a550401fd608b753935",
+    "new_blob": "3b376bb4fc005047de0058327c5fc5487f837dff",
+    "old_sha256": "9ba61f90ab32e26c3a3487c8630adb6821332f821c7fdd62a07446b9114415ac",
+    "new_sha256": "15c10e084919b9e9be7e24fab44af821a08a0fc6aa4bcc6ad56ba8d0f51df13c",
+    "old_utf8_bytes": 17607,
+    "new_utf8_bytes": 17866,
+    "old_lines": 340,
+    "new_lines": 345,
+    "new_blob_readback_exact": true
+  },
+  "exact_edits": [
+    {
+      "id": "whole-window-function-readback",
+      "before": "      (Floer.closedStrip \\ (A.punctures j : Set R2)) := by\n  by_cases hj : j = A.ordered.zeroIndex",
+      "after": "      (Floer.closedStrip \\ (A.punctures j : Set R2)) := by\n  have hWindow (seq : ℕ → ℕ) (center : ℕ → ℝ) :\n      selectedBubbleWindowMap u seq center =\n        fun n x ↦ stripMap (u (seq n)).map (x+(center n,0)) := by\n    funext n x\n    exact selectedBubbleWindowMap_eq u seq center n x\n  by_cases hj : j = A.ordered.zeroIndex",
+      "old_line": 122
+    },
+    {
+      "id": "central-whole-function-use",
+      "before": "hj,dite_true,selectedBubbleWindowMap_eq,Function.comp_apply,",
+      "after": "hj,dite_true,hWindow,Function.comp_apply,",
+      "old_line": 132
+    },
+    {
+      "id": "signed-whole-function-use",
+      "before": "hj,dite_false,j',selectedBubbleWindowMap_eq,Function.comp_apply] using hValues",
+      "after": "hj,dite_false,j',hWindow,Function.comp_apply] using hValues",
+      "old_line": 143
+    },
+    {
+      "id": "current-edge-ambient-binder",
+      "before": "  {lo hi : Set Target}\n",
+      "after": "  {lo hi : Set (CobordismFixedBoundaryAmbient (RemainingDart edge → UnitSphere))}\n",
+      "old_line": 147
+    },
+    {
+      "id": "positive-ordered-composition",
+      "before": "          simpa only [Function.comp_apply,abs_sub_comm] using h",
+      "after": "          simpa only [Function.comp_def,abs_sub_comm] using h",
+      "old_line": 191
+    },
+    {
+      "id": "negative-ordered-composition",
+      "before": "          simpa only [Function.comp_apply] using h",
+      "after": "          simpa only [Function.comp_def] using h",
+      "old_line": 194
+    },
+    {
+      "id": "anchor-composition",
+      "before": "    simpa only [Function.comp_apply,hLevel,div_one] using",
+      "after": "    simpa only [Function.comp_def,hLevel,div_one] using",
+      "old_line": 223
+    }
+  ],
+  "source_checks": {
+    "exact_forward_and_reverse": true,
+    "privateRows": [
+      {
+        "name": "level_physical_translate",
+        "source_sha256": "006719d75f901da199e94e98ff32e630aeb1ae3e0de64be79dac668e7b721da1",
+        "old_line": 100,
+        "new_line": 100,
+        "exact_occurrences_old": 1,
+        "exact_occurrences_new": 1,
+        "includes_following_whitespace_comments": true
+      },
+      {
+        "name": "realProd_dist_le_complex_dist",
+        "source_sha256": "8cd48cdf9b0031f0c69c2a5f5907aba3e15f5b1ef81c89292d694d84f9fbf89a",
+        "old_line": 106,
+        "new_line": 106,
+        "exact_occurrences_old": 1,
+        "exact_occurrences_new": 1,
+        "includes_following_whitespace_comments": true
+      },
+      {
+        "name": "complete_root_frontier",
+        "source_sha256": "06e332b2546ad4101e1f9a6184d6db3619ee15901baff9854cb2a25b5715d506",
+        "old_line": 160,
+        "new_line": 165,
+        "exact_occurrences_old": 1,
+        "exact_occurrences_new": 1,
+        "includes_following_whitespace_comments": true
+      },
+      {
+        "name": "complete_frontier_root",
+        "source_sha256": "a4a91dead1165a0b2a513a37c7e5d3a87bb206b6eca3c87416fe78683fb9004e",
+        "old_line": 265,
+        "new_line": 270,
+        "exact_occurrences_old": 1,
+        "exact_occurrences_new": 1,
+        "includes_following_whitespace_comments": true
+      }
+    ],
+    "imports_sha256": "9239449f029728e8c7d2934c6c9c27d7ebd30c802c8791e8202c9ee4307886b0",
+    "options_sha256": "0ea7f9e774f1998cb3aa8d81b5471c3e3240508acdabd6e9dc4ca4c784ebc64a",
+    "axiom_print_tail_sha256": "6c016f59fd929972ae6b0710fb25cabeb8e0498b4a1a599024887bf363ff5c7d",
+    "imports_equal": true,
+    "options_equal": true,
+    "axiom_print_tail_equal": true,
+    "enclosing_variable_block_exact_except_single_current_parameter_alias": true,
+    "public_header_count": 6,
+    "private_theorem_count": 4,
+    "material_count": 0,
+    "all_six_complete_public_headers_exact": true,
+    "new_top_level_declarations": 0,
+    "new_analytic_hypotheses": 0,
+    "heartbeat_increase": false,
+    "branch_workflow_control_mutations": false
+  },
+  "public_header_bindings": [
+    {
+      "name": "JainFirst.Unconditional.ContinuationBubbles.CylindricalBubbleAllSitePacking.filled_level_values_off_after_refinement",
+      "kind": "theorem",
+      "old_line": 115,
+      "new_line": 115,
+      "source_header_sha256": "1f14fde329415f33e4f37cf72ef5b6b79345687a607587200deb343f7f5fd6b6",
+      "complete_header_exact": true
+    },
+    {
+      "name": "JainFirst.Unconditional.ContinuationBubbles.CylindricalBubbleAllSitePacking.complete_state_other_level_cuts_avoid_bounded_test",
+      "kind": "theorem",
+      "old_line": 172,
+      "new_line": 177,
+      "source_header_sha256": "c01de885facf0baf07679826523fee5a449533bab1d0a7f14e09122a333a3903",
+      "complete_header_exact": true
+    },
+    {
+      "name": "JainFirst.Unconditional.ContinuationBubbles.CylindricalBubbleAllSitePacking.complete_state_root_cut_shrinks_in_level",
+      "kind": "theorem",
+      "old_line": 213,
+      "new_line": 218,
+      "source_header_sha256": "c3c529ccef5fb4f24d806e26593c03703f8d9243c5089f983777cd959fd53e4d",
+      "complete_header_exact": true
+    },
+    {
+      "name": "JainFirst.Unconditional.ContinuationBubbles.CylindricalBubbleAllSitePacking.complete_state_root_cuts_avoid_compact_test",
+      "kind": "theorem",
+      "old_line": 243,
+      "new_line": 248,
+      "source_header_sha256": "4f8c3d015bed50448f9eea60294afa1be9f3ec2a2007e56fdf7e5ce7c7e7542c",
+      "complete_header_exact": true
+    },
+    {
+      "name": "JainFirst.Unconditional.ContinuationBubbles.CylindricalBubbleAllSitePacking.complete_state_compact_level_readback",
+      "kind": "theorem",
+      "old_line": 276,
+      "new_line": 281,
+      "source_header_sha256": "1b559f205c03dd9663c5355833c43e9912d00af2a459b80cbda8d5708d9f6124",
+      "complete_header_exact": true
+    },
+    {
+      "name": "JainFirst.Unconditional.ContinuationBubbles.CylindricalBubbleAllSitePacking.complete_state_level_values_away",
+      "kind": "theorem",
+      "old_line": 306,
+      "new_line": 311,
+      "source_header_sha256": "1036cd28c2b46622aafdff881a03aebcba55da8d8b14ea1287b6f7d251e52e99",
+      "complete_header_exact": true
+    }
+  ],
+  "primary_bindings": [
+    {
+      "repository": "gexahedron/unit-vector-flows-lean",
+      "source_commit": "8bac776966062831ee3ad04f869807f1d99c05c0",
+      "path": "JainFirst/Unconditional/ContinuationBubbles/SelectedWindowsCore.lean",
+      "blob": "cadf4892e8d33ec0b7a89ae2d625d900623e2c9a",
+      "sha256": "efe2efa2f5359380835858287fe2b43a433de16f5b4f4f8a675dca1536b1db20",
+      "declarations": [
+        "selectedBubbleWindowMap",
+        "selectedBubbleWindowMap_eq",
+        "NativeSelectedBubbleWindows.values_off",
+        "NativeSelectedBubbleWindows.refine"
+      ],
+      "reviewed_lines": [
+        [
+          41,
+          49
+        ],
+        [
+          123,
+          157
+        ]
+      ]
+    },
+    {
+      "repository": "gexahedron/unit-vector-flows-lean",
+      "path": "JainFirst/Unconditional/ContinuationBubbles/CylindricalBubbleAllSiteReadout.lean",
+      "blob": "0152bf08546883f2e25340b2e4e59c52f2a69c0a",
+      "sha256": "d01a91bc1404af781deea88580086f9cbfdd210ea1b88df0169fef1e3bd2ffb8",
+      "declarations": [
+        "CylindricalBubbleAllSitePacking.central_window_exact",
+        "CylindricalBubbleAllSitePacking.signed_window_exact"
+      ]
+    },
+    {
+      "repository": "gexahedron/unit-vector-flows-lean",
+      "source_commit": "8bac776966062831ee3ad04f869807f1d99c05c0",
+      "path": "JainFirst/Unconditional/ContinuationBubbles/CylindricalBubbleAllSitePacking.lean",
+      "blob": "6f710588d9bb39b610dcbcbeba871fa68eed4cd9",
+      "sha256": "92008d63cd236ab49b8977c76a34b91a322486ff27c9cf5dbf10cd59dc21d4b3",
+      "declarations": [
+        "CylindricalBubbleAllSitePacking.site_premises"
+      ],
+      "reviewed_lines": [
+        [
+          165,
+          170
+        ]
+      ]
+    },
+    {
+      "repository": "gexahedron/unit-vector-flows-lean",
+      "source_commit": "8bac776966062831ee3ad04f869807f1d99c05c0",
+      "path": "JainFirst/Unconditional/ContinuationBubbles/FrozenPayloadAnchoredMaximalGeometry.lean",
+      "blob": "49cbb287acf959d7723d7c7dce930cd62330900e",
+      "sha256": "81a1e8e3099f41f081ec5282334ddd98e33b1b86b5597fc7dd1ac20850f78636",
+      "declarations": [
+        "NativeAffineRootAnchor",
+        "NativeAffineRootAnchor.refine"
+      ],
+      "reviewed_lines": [
+        [
+          26,
+          32
+        ]
+      ]
+    },
+    {
+      "repository": "leanprover/lean4",
+      "source_commit": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+      "path": "src/Init/Core.lean",
+      "blob": "8e32158627177a2fa009755be2dd46b2e75f5319",
+      "sha256": "c59ce725905c3878be557a5569ccbda9fa7affedfb28b2b930429eb245c1263c",
+      "declarations": [
+        "Function.comp_apply",
+        "Function.comp_def"
+      ],
+      "reviewed_lines": [
+        [
+          68,
+          70
+        ]
+      ]
+    }
+  ],
+  "observed_repairs": [
+    {
+      "source_lines": [
+        130,
+        141
+      ],
+      "reason": "The actual TLU input remains the unapplied selectedBubbleWindowMap. A proof-local extensional equality upgrades the existing pointwise readback to exactly the whole function; both existing simplifications use it."
+    },
+    {
+      "source_lines": [
+        147
+      ],
+      "reason": "Expand only lo/hi's Set Target into the literal current-edge CobordismFixedBoundaryAmbient (RemainingDart edge → UnitSphere), eliminating the emitted stale edge notation capture."
+    }
+  ],
+  "narrowly_preventive_repairs": {
+    "source_lines": [
+      191,
+      194,
+      223
+    ],
+    "reason": "Each term is a Tendsto.comp conclusion with an unapplied composite function. Function.comp_def rewrites that function to the displayed target lambda; Function.comp_apply is only pointwise.",
+    "prior_actual_evidence": {
+      "packet": "97fd7991408899682d2483a3c4a0989012c5926f",
+      "module": "JainFirst.Unconditional.ContinuationLevelClass.OriginalRootCutLevelWindows",
+      "old_source": "9f8635cc22d9930d177c7b0fade0e5f7d8e8385c",
+      "diagnostic_source_line": 133,
+      "new_source": "3b0830d4a0fa221781e4d7af6cc01661650fe80e",
+      "now_built_record": {
+        "line": 2414,
+        "text": "ℹ [24907/24927] Built JainFirst.Unconditional.ContinuationLevelClass.OriginalRootCutLevelWindows (21s)"
+      }
+    },
+    "limits": "These three later sites were blocked by the variable-binder failure, so no emitted CompleteLevel diagnostic at those positions is claimed."
+  },
+  "semantic_preservation": [
+    "same original sequence and strict supplied clock",
+    "same literal central and signed filled levels and exact puncture sets",
+    "same actual packing, forest, payload root indices and anchors",
+    "all final root cuts and full signed rectangle seams retained",
+    "no added convergence, no-atom, small-image, no-puncture, or class premise"
+  ],
+  "limits": [
+    "No local or hosted compiler success for this candidate is asserted.",
+    "No full inventory was published or altered.",
+    "No branch, workflow, audit, manifest, pin, guard, axiom-print, or status mutation."
+  ]
+}

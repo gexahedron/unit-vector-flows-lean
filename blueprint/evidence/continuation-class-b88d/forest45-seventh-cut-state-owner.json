@@ -1,0 +1,50 @@
+{
+  "schema": "b88d-cut-state-geometry-dependent-match-repair-v1",
+  "status": "Source repair only; not compiled",
+  "repository": "gexahedron/unit-vector-flows-lean",
+  "path": "JainFirst/Unconditional/ContinuationLevelClass/OriginalCoefficientCutStateGeometry.lean",
+  "before": {
+    "blob": "6438421d7c30a04fc27c23ede896a7ab9f55c412",
+    "sha256": "ef37acd57ad8d30ed224af7ae09a4402aebe3ef9e8e49aad5ccf49a010ac309e",
+    "utf8_bytes": 11591
+  },
+  "after": {
+    "blob": "0a4f8f3576dc867cd416e1639c11a45fec8b739d",
+    "sha256": "17807c429d532a0aeb1ce3541e141c93cc1a07e8c1f04ce5e3afba3b9e9c65dc",
+    "utf8_bytes": 12724
+  },
+  "executed": {
+    "source": "839058b2df8f750af2e4aea37d41b98f0eaab5ca",
+    "run_id": 48757037601,
+    "job_id": 149887032492,
+    "primary_packet": "2f3eb932b298ad050c054e08fe263cf5f1e283bd",
+    "raw_manifest": "19457a6f1268bae7f8d35ded5b653d8c09eae9c3",
+    "raw_sha256": "a417110089987e6e952420f7b890954d01916b5c95b3b30c96e57d293dd2ee52"
+  },
+  "diagnosis": [
+    "Compiler reported an unused hEdge simplifier in the none case at line194.",
+    "The exterior proof retained a dependent match indexed by the original shape edge; simplifying the index after constructing h did not make the physical-cut hypothesis and conclusion agree in the three branches."
+  ],
+  "changes": [
+    {
+      "before": "      | none => exact Eventually.of_forall fun _ ↦ by simp only [hEdge]",
+      "after": "      | none => exact Eventually.of_forall fun _ ↦ True.intro"
+    },
+    {
+      "before": "  have h := originalNodeFullPhysicalCut_exterior (actual.shapes.shape j).edge\n    (P.center j (σ n)) z (S.radius j n*|P.scale j (σ n)|) hStrip hOutside\n  cases hEdge : (actual.shapes.shape j).edge with\n  | none =>\n    simpa only [hEdge,interiorPhysicalRadius_eq_native_norm,dist_eq_norm] using h\n  | some top =>\n    cases top with\n    | false =>\n      simpa only [hEdge,Bool.false_eq_true,ite_false,nativeLowerDiscExterior,mul_comm] using h\n    | true =>\n      simpa only [hEdge,ite_true,nativeUpperDiscExterior,mul_comm] using h",
+      "after": "  cases hEdge : (actual.shapes.shape j).edge with\n  | none =>\n    have hOutside' : z ∉ originalNodeFullPhysicalCut none\n        (P.center j (σ n)) (S.radius j n*|P.scale j (σ n)|) := by\n      simpa only [originalForestPhysicalCut,hEdge] using hOutside\n    have h := originalNodeFullPhysicalCut_exterior none\n      (P.center j (σ n)) z (S.radius j n*|P.scale j (σ n)|) hStrip hOutside'\n    simpa only [interiorPhysicalRadius_eq_native_norm,dist_eq_norm] using h\n  | some top =>\n    cases top with\n    | false =>\n      have hOutside' : z ∉ originalNodeFullPhysicalCut (some false)\n          (P.center j (σ n)) (S.radius j n*|P.scale j (σ n)|) := by\n        simpa only [originalForestPhysicalCut,hEdge] using hOutside\n      have h := originalNodeFullPhysicalCut_exterior (some false)\n        (P.center j (σ n)) z (S.radius j n*|P.scale j (σ n)|) hStrip hOutside'\n      change (stripParameter z.re,chordParameter z.im) ∈\n        nativeLowerDiscExterior (P.center j (σ n)).re\n          |P.scale j (σ n)| (S.radius j n)\n      simpa only [nativeLowerDiscExterior,mul_comm] using h\n    | true =>\n      have hOutside' : z ∉ originalNodeFullPhysicalCut (some true)\n          (P.center j (σ n)) (S.radius j n*|P.scale j (σ n)|) := by\n        simpa only [originalForestPhysicalCut,hEdge] using hOutside\n      have h := originalNodeFullPhysicalCut_exterior (some true)\n        (P.center j (σ n)) z (S.radius j n*|P.scale j (σ n)|) hStrip hOutside'\n      change (stripParameter z.re,chordParameter z.im) ∈\n        nativeUpperDiscExterior (P.center j (σ n)).re\n          |P.scale j (σ n)| (S.radius j n)\n      simpa only [nativeUpperDiscExterior,mul_comm] using h"
+    }
+  ],
+  "source_contract_checks": {
+    "exact_forward_replay": true,
+    "regions": 2,
+    "all_six_public_headers_unchanged": true,
+    "imports_options_axiom_print_targets_unchanged": true,
+    "no_material_definition_change": true,
+    "no_new_assumption_or_guard": true
+  },
+  "reasoning": "Specialize originalNodeFullPhysicalCut_exterior only after case analysis. Each branch converts the existing same-cut hOutside hypothesis using the defining originalForestPhysicalCut equation, then invokes the theorem at the literal none/some false/some true index. Lower and upper targets are exposed explicitly before the existing exterior simplification.",
+  "primary_definition_blob": "b90be5eec8878408a1147674c8a132bc7b6806da",
+  "independent_review": "4a9884b4b2e5e25e821492e10c72ff37f26b9a8a",
+  "limits": "No compile success claimed; the next unchanged forest fresh/audit pipeline must validate this candidate. No branch/controller mutation in this receipt."
+}

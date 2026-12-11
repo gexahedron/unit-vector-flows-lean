@@ -1,0 +1,257 @@
+{
+  "schema": "b88d-frozen-graph-ninth-explicit-disc-ambient-repair-v1",
+  "status": "Uncompiled candidate; same mathematical terms with explicit already-fixed ambient parameter",
+  "module": "JainFirst.Unconditional.ContinuationLevelClass.FrozenGraphClassTransport",
+  "source_path": "JainFirst/Unconditional/ContinuationLevelClass/FrozenGraphClassTransport.lean",
+  "before": {
+    "blob": "c8ebce91003338a34881121c4f9cf76b8cde7f1e",
+    "sha256": "44f44db377e9f2501891702af26a79de78f6f544c46610c2608c33865cda4ab5",
+    "utf8_bytes": 18304,
+    "lines": 361
+  },
+  "after": {
+    "blob": "d9acb678586c8c6155c86b3569febc1f5babafc2",
+    "sha256": "96a7adb741b0e716d08a6da466bc136961c64e8536e1ac2569ccf69f29aff530",
+    "utf8_bytes": 18352,
+    "lines": 361
+  },
+  "actual_execution": {
+    "source": "b0a800abe6e1b2c3c1fd749360422e09edc43395",
+    "run": "48817534888",
+    "job": "150097177199",
+    "attempt": 1,
+    "packet": "97fd7991408899682d2483a3c4a0989012c5926f",
+    "raw_sha256": "3a7d4e3030ab851f842f769e84762df6ceb83ee1403b0f74844ed5ed682cc61e",
+    "raw_utf8_bytes": 408762,
+    "owner_raw_lines": [
+      2490,
+      2525
+    ],
+    "phase": "Normal build; no strict or audit reached"
+  },
+  "reported_errors": [
+    {
+      "line": 248,
+      "column": 26,
+      "kind": "isDefEq timeout",
+      "maxHeartbeats": 2200000
+    },
+    {
+      "line": 231,
+      "column": 24,
+      "kind": "tactic execution timeout",
+      "maxHeartbeats": 2200000
+    },
+    {
+      "line": 248,
+      "column": 54,
+      "kind": "pending MVars timeout",
+      "maxHeartbeats": 2200000
+    }
+  ],
+  "exact_edits": [
+    {
+      "before": "congrArg (PolygonClass.disc Labels false) hRel",
+      "after": "congrArg (PolygonClass.disc (X := TopCat.of Target) Labels false) hRel",
+      "old_line": 248
+    },
+    {
+      "before": "congrArg (PolygonClass.disc Labels true)",
+      "after": "congrArg (PolygonClass.disc (X := TopCat.of Target) Labels true)",
+      "old_line": 258
+    }
+  ],
+  "rationale": "The first diagnostic is located at the lower final congrArg call, whose PolygonClass.disc ambient X is still implicit. Both map_disc applications already fix X and Y to TopCat.of Target. Make the two disc congrArg applications equally explicit, as in the existing OriginalFrozenCoefficientLabels coefficientLabels_frozenClass proof. This avoids inferring X through the relative homology/labelled complex type; no runtime success is assumed.",
+  "upper_site_classification": "The upper-disc call has the identical omitted-X form in the same proof. It is a bounded same-pattern correction, not a separately reported upper-disc failure.",
+  "defining_primaries": [
+    {
+      "path": "JainFirst/RelativeEvaluationCore.lean",
+      "blob": "bd0bb2257d6534ed9ae069edb0be5d0c8f4d26ef",
+      "at_source": "b0a800abe6e1b2c3c1fd749360422e09edc43395",
+      "lines": [
+        56,
+        139
+      ],
+      "read": "PolygonClass namespace carries implicit {X : TopCat}; disc maps ordinary pair homology into PolygonClass X L."
+    },
+    {
+      "path": "JainFirst/Floer/Cards/PolygonMapDisc.lean",
+      "blob": "1d3d9b8a84ab9fd29fb6178e1c57fafb23ba9232",
+      "at_source": "b0a800abe6e1b2c3c1fd749360422e09edc43395",
+      "lines": [
+        65,
+        70
+      ],
+      "read": "map_disc uses the same explicitly fixed ambient X/Y and target labelled pair."
+    },
+    {
+      "path": "JainFirst/Unconditional/ContinuationLevelClass/OriginalFrozenCoefficientLabels.lean",
+      "blob": "7b5f474ae593177da8dc81b867f040f594eb62b5",
+      "lines": [
+        162,
+        173
+      ],
+      "read": "Existing lower/upper congrArg disc calls explicitly fix X := TopCat.of M."
+    },
+    {
+      "path": "JainFirst/Unconditional/ContinuationBubbles/ContinuationBubblePaperClassData.lean",
+      "blob": "470b5c5f1cf9d9d20485f7a59e3097f08ae13e39",
+      "lines": [
+        40,
+        59
+      ],
+      "read": "Original frozen disc class retains its original side and actual relative class."
+    }
+  ],
+  "checks": {
+    "full_actual_owner_context_read": true,
+    "full_source_read": true,
+    "exact_two_unique_forward_replacements": true,
+    "exact_reverse_whole_file_identity": true,
+    "old_and_new_git_blob_hashes_recomputed": true,
+    "all_9_public_headers_exact": true,
+    "all_5_private_headers_exact": true,
+    "all_6_material_definitions_exact": true,
+    "all_declaration_names_and_kinds_exact": true,
+    "imports_options_axiom_prints_and_guards_exact": true,
+    "variable_blocks_exact": true,
+    "actual_maps_shears_payloads_relative_classes_and_labels_exact": true,
+    "hypotheses_added": false,
+    "conclusions_weakened": false,
+    "heartbeat_limit_changed": false,
+    "admitted_proof_added": false,
+    "refs_or_workflows_changed": false,
+    "compiled_acceptance_claimed": false
+  },
+  "public_header_checks": [
+    {
+      "name": "JainFirst.Unconditional.ContinuationLevelClass.frozenGraphShear",
+      "kind": "def",
+      "source_header_sha256": "7ec76c02f75192c96f8a72733d8fa3c115fedff352c1be5cb244d3a185c10a93",
+      "exact": true
+    },
+    {
+      "name": "JainFirst.Unconditional.ContinuationLevelClass.frozenLowerGraphPairMap",
+      "kind": "def",
+      "source_header_sha256": "9a3cb19c0fd3f561cc3846e714a758b3aab46b62a1bd261e9d76c9faaf7adf15",
+      "exact": true
+    },
+    {
+      "name": "JainFirst.Unconditional.ContinuationLevelClass.frozenLowerGraphPairMap_coefficient_homology",
+      "kind": "theorem",
+      "source_header_sha256": "6b93edd8111f00cdc4cef4c0ceca9da2dfd99a4edcbaf012696e6c7b52ab1d18",
+      "exact": true
+    },
+    {
+      "name": "JainFirst.Unconditional.ContinuationLevelClass.frozenOutgoingGraphClass",
+      "kind": "def",
+      "source_header_sha256": "b7fd0a87589bfbc3ab4fb378013120e41fc08d248ce011a64ed080c42151cd25",
+      "exact": true
+    },
+    {
+      "name": "JainFirst.Unconditional.ContinuationLevelClass.frozenOutgoingGraphClass_coefficient_readback",
+      "kind": "theorem",
+      "source_header_sha256": "6a08eb33763d787a8c349332fa6ee9f00263ff65ed7f4616e07cc3741074c125",
+      "exact": true
+    },
+    {
+      "name": "JainFirst.Unconditional.ContinuationLevelClass.frozenOutgoingGraphClass_eq_iff_coefficient",
+      "kind": "theorem",
+      "source_header_sha256": "0511709c52b537ff45abf2da56f98fbf2260702c0cb9ed29946691d68a5e4356",
+      "exact": true
+    },
+    {
+      "name": "JainFirst.Unconditional.ContinuationLevelClass.originalOutgoingGraphNodeClass",
+      "kind": "def",
+      "source_header_sha256": "a7b5dc4ba85ca73a5abd4c48883416602d72aba660b91f2d0ac9c96eea020416",
+      "exact": true
+    },
+    {
+      "name": "JainFirst.Unconditional.ContinuationLevelClass.originalOutgoingGraphNodeClass_coefficient_readback",
+      "kind": "theorem",
+      "source_header_sha256": "c5fbe63229e001cda1890541b3c488e242213bdeb3233e98a90b2d271afa206e",
+      "exact": true
+    },
+    {
+      "name": "JainFirst.Unconditional.ContinuationLevelClass.originalOutgoingGraphNodeClass_eq_iff_coefficient",
+      "kind": "theorem",
+      "source_header_sha256": "708c7797e613cedfd36e3959ad8f5361be8825083277249ed4b000378c868f42",
+      "exact": true
+    }
+  ],
+  "private_header_checks": [
+    {
+      "name": "verticalGraphShift",
+      "kind": "def",
+      "header_sha256": "3a4bb5caac278db493f3d08c27ad324b15935c890bc288d67cfbf5ac54db8d8a",
+      "exact": true
+    },
+    {
+      "name": "continuous_verticalGraphShift",
+      "kind": "theorem",
+      "header_sha256": "06b7f6e796ae00699aab2e792360d83a5023daa808ca452ffe8b7ff4a554f6bd",
+      "exact": true
+    },
+    {
+      "name": "frozenGraphShear_graph",
+      "kind": "theorem",
+      "header_sha256": "b0f991c8bc16da0ed82f4dec68c9891fe8988a97d109ab54704a118489a8368b",
+      "exact": true
+    },
+    {
+      "name": "frozenGraphShearHomotopy",
+      "kind": "def",
+      "header_sha256": "5b4ec2d97183d0a730de4610b15834da10aa0185a3022811c8ef102a9239b248",
+      "exact": true
+    },
+    {
+      "name": "frozenGraphShearHomotopy_coefficient",
+      "kind": "theorem",
+      "header_sha256": "ef4d66e5940ae5c37be94e1684acbbea767d34aebbfaa018f3a01db307f25c54",
+      "exact": true
+    }
+  ],
+  "material_definition_checks": [
+    {
+      "name": "JainFirst.Unconditional.ContinuationLevelClass.frozenGraphShear",
+      "kind": "def",
+      "full_declaration_sha256": "113fb8f7fb97b81a46b679655028da960931a1b88da620e4f06145b4593df426",
+      "exact": true
+    },
+    {
+      "name": "JainFirst.Unconditional.ContinuationLevelClass.frozenLowerGraphPairMap",
+      "kind": "def",
+      "full_declaration_sha256": "81dd967287e5b5a009f076e7d2d9c8b741b27d9ccfd3f45793feb9b5529ef769",
+      "exact": true
+    },
+    {
+      "name": "JainFirst.Unconditional.ContinuationLevelClass.frozenOutgoingGraphClass",
+      "kind": "def",
+      "full_declaration_sha256": "08dd7e51e939f8e6e587ed9c2fc77cdc3e8488c9ecc672eb6b51dc412ea00e1f",
+      "exact": true
+    },
+    {
+      "name": "JainFirst.Unconditional.ContinuationLevelClass.originalOutgoingGraphNodeClass",
+      "kind": "def",
+      "full_declaration_sha256": "596541a4210b8b8d4b89e519c190dc3302177b7c5e5c60a01e285c3387ea509e",
+      "exact": true
+    },
+    {
+      "name": "JainFirst.Unconditional.ContinuationLevelClass.verticalGraphShift",
+      "kind": "def",
+      "full_declaration_sha256": "92604ccb86c073b99b2a916fa1953c2cca77433929dc6b3abc60da08a854a803",
+      "exact": true
+    },
+    {
+      "name": "JainFirst.Unconditional.ContinuationLevelClass.frozenGraphShearHomotopy",
+      "kind": "def",
+      "full_declaration_sha256": "0f36ebee03736a4adb3fccee789b22e63bea11971132c658cab286a31bdc2b5b",
+      "exact": true
+    }
+  ],
+  "source_inventory_input": {
+    "effective_I8_sha256": "68030200ee4b8999ccfdb06bcfbf3f495387b8e53bff9f2b199e4d473810d4e9",
+    "scope": "45 owners / 138 public / 34 material bodies / 20 generated members / 46 fresh roots; unchanged"
+  },
+  "required_next": "Independent paired source review and actual compiler rerun; preserve the existing complete strict/public/material/private-origin and recursive axiom acceptance gates."
+}

@@ -1,0 +1,139 @@
+{
+  "schema": "continuation-forest45-e125-five-targeted-repair-owner-v1",
+  "failed_source": "e12597f392b5f4235799508cc89651f16f5b5a89",
+  "run": 48672293223,
+  "job": 149601224932,
+  "diagnostics": "443a4a5c5b8f7be4ee5b8a642d4f0f65dc5c35de",
+  "raw_manifest": "6bec4be9cbd046fb97e8ef685a43d3702a1a5e28",
+  "execution_receipt": "974a6a3c5b436c61fea58db5158b76b3c900c3f1",
+  "root_direct_raw_verification": {
+    "prefix": "forest45First",
+    "sameCanonical": true,
+    "chars": 359375,
+    "bytes": 360754,
+    "lines": 3066,
+    "sha256": "3c91b4220037e5cb6e6e9a091262daba5af1c4f2c9863524417eb2074a8b6397",
+    "BOM": true,
+    "parts": [
+      {
+        "part": 1,
+        "bytes": 200002,
+        "sha256": "bbc797e9e97af63d63521e1dbec92d92d05b05610c87351bfa484c44ddde0457",
+        "match": true
+      },
+      {
+        "part": 2,
+        "bytes": 160752,
+        "sha256": "07bffa05d493f0e951827f3a6a421ef8f003df9568e83fe4960e0a2400fb1398",
+        "match": true
+      }
+    ]
+  },
+  "edits": [
+    {
+      "name": "OriginalForestPostorderFrontier",
+      "module": "JainFirst.Unconditional.ContinuationLevelClass.OriginalForestPostorderFrontier",
+      "old": "97edf15444029f5fcfbb996dd58054d8ba176df2",
+      "sha": "62b5374b313781bb476f7790d949acac60f97f46",
+      "edits": [
+        [
+          "  · rintro (rfl | ⟨hi,hNotChild⟩)\n    · refine ⟨Finset.mem_insert_self _ _,?_⟩",
+          "  · rintro (hEq | ⟨hi,hNotChild⟩)\n    · subst i\n      refine ⟨Finset.mem_insert_self _ _,?_⟩",
+          1
+        ],
+        [
+          "      rcases Finset.mem_insert.mp hMem with rfl | hMem\n      · exact F.parent_wellFounded.irrefl node hParent\n      · exact hNode (hClosed parent hMem node hParent)",
+          "      rcases Finset.mem_insert.mp hMem with hEq | hMem\n      · have hSelf : F.IsParent node node := by simpa only [hEq] using hParent\n        exact F.parent_wellFounded.irrefl.irrefl node hSelf\n      · exact hNode (hClosed parent hMem node hParent)",
+          1
+        ],
+        [
+          "push_neg at hReady",
+          "push Not at hReady",
+          1
+        ]
+      ],
+      "reverseExact": true,
+      "previous_candidate": "a59b14f6922948d1ee29d15d244e14ca267c4fbb"
+    },
+    {
+      "name": "OriginalCutDiagonalAllCharts",
+      "module": "JainFirst.Unconditional.ContinuationLevelClass.OriginalCutDiagonalAllCharts",
+      "old": "a079246c50c5e80bd49be2811db2744e15b8855f",
+      "sha": "28076b2894af534bedde7639341da5a8249cc0b6",
+      "edits": [
+        [
+          "variable {ρ : Type*} {u : ℕ → ContinuationStrip D lower upper input output}",
+          "variable {ρ : Type} {u : ℕ → ContinuationStrip D lower upper input output}",
+          1
+        ]
+      ],
+      "reverseExact": true
+    },
+    {
+      "name": "ContinuousComplementCutReadings",
+      "module": "JainFirst.Unconditional.ContinuationLevelClass.ContinuousComplementCutReadings",
+      "old": "0a4122b1fdff2df03b7a0891abaf2d64adfd7778",
+      "sha": "458e69d80fe39a1a95ab00b42a71a295fdd04807",
+      "edits": [
+        [
+          "hc (show (0 : Fin (N+1)) ≤ k by omega)",
+          "hc (Fin.zero_le k)",
+          1
+        ],
+        [
+          "  · have hjk : j.succ ≤ k := by omega",
+          "  · have hjk : j.succ ≤ k := by\n      change j.val+1 ≤ k.val\n      change ¬ k.val ≤ j.val at hk\n      omega",
+          1
+        ]
+      ],
+      "reverseExact": true
+    },
+    {
+      "name": "OriginalMatchedFilledLevelSquares",
+      "module": "JainFirst.Unconditional.ContinuationLevelClass.OriginalMatchedFilledLevelSquares",
+      "old": "1fd3a9e7e1ecab064e244b7b933c215266ddb27f",
+      "sha": "7b316b9a17636d31b00d654c97fece191081c2e7",
+      "edits": [
+        [
+          "set_option autoImplicit false\n",
+          "set_option autoImplicit false\nset_option quotPrecheck false\n",
+          1
+        ]
+      ],
+      "reverseExact": true
+    },
+    {
+      "name": "OriginalMatchedLevelExistence",
+      "module": "JainFirst.Unconditional.ContinuationLevelClass.OriginalMatchedLevelExistence",
+      "old": "c459ca2d566741323d0c97f65170dac035041f58",
+      "sha": "15b818dded0db819afd259b89f4427c747a525b8",
+      "edits": [
+        [
+          "set_option autoImplicit false\n",
+          "set_option autoImplicit false\nset_option quotPrecheck false\n",
+          1
+        ],
+        [
+          "  JainFirst.Unconditional.CylindricalEndData JainFirst.Unconditional.CylindricalAlignedMembers",
+          "  JainFirst.Unconditional.CylindricalEndData JainFirst.Unconditional.CylindricalEndData.Boundary\n  JainFirst.Unconditional.CylindricalAlignedMembers",
+          1
+        ]
+      ],
+      "reverseExact": true
+    }
+  ],
+  "qualification": "OriginalCutDiagonalAllCharts root-label universe is Type0, exactly the existing NativeForestNearestRows interface and all actual finite-site consumers. The former Type* parameter could not elaborate against that interface. No analytic hypotheses or conclusion are weakened. All explicit theorem statements, heads, guards, other owner body code, and validation controls remain unchanged.",
+  "primary_support": {
+    "matching_paper": "cebc23e555712acf98110e37a00c3aac8b18f2fb",
+    "native_nearest_rows": "559c8167febbe7e7098a20576b9ba539b8c72e41",
+    "lean_irrefl": {
+      "repository": "leanprover/lean4",
+      "commit": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+      "path": "src/Init/Core.lean",
+      "blob": "8e32158627177a2fa009755be2dd46b2e75f5319",
+      "definition": "Std.Irrefl.irrefl : ∀ a, ¬ r a a"
+    }
+  },
+  "status": "Awaiting independent source review and new exact fresh execution.",
+  "review_requested_warning_fix": "The complete failed run explicitly warned push_neg deprecated. Independent reviewer requested the exact push Not replacement before strict validation. Same logical normalization and public contract."
+}

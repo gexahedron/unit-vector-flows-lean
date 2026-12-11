@@ -1,0 +1,46 @@
+{
+  "schema": "b88d-source-compiler-repair-v1",
+  "status": "Source-only candidate; no executable acceptance",
+  "owner": "NativeContinuousCoefficientNodeExcision",
+  "source_before": "be9d07602baeab7f811dd41fcdcae0727cccc47d",
+  "source_after": "b9fee7770b900a85e5241bb38144a66790099759",
+  "source_commit": "f79afbcc305c8995080001ab5367a6dd44412d5c",
+  "run_id": 48751640647,
+  "job_id": 149868595054,
+  "primary_diagnostics": "522f34c30317c16696cf111942c60e6af6f6d52e",
+  "canonical_raw_manifest": "dcc2a07c6fb1986e8799bd479d49622464737ea1",
+  "raw_sha256": "f7cee056c674009e4a6a43a4e57e34d38f5eb728c24ad6f15ab387f22700495d",
+  "source_checks": {
+    "before_sha256": "958bae247d495d3a55453a270502fc141973f937f2f5d26be3bb063f82951aa2",
+    "after_sha256": "a0a4e580316de3a981279f9514c58fcdb281cccaf05eb879efc9d6aaffbb8ffb",
+    "after_utf8_bytes": 20507
+  },
+  "exact_unique_reversible_replacements": [
+    {
+      "before": "    simpa only [neg_zero] using hScale.neg",
+      "after": "    simpa only [Function.comp_apply,neg_zero] using hScale.neg"
+    },
+    {
+      "before": "    intro n z _\n    rw [planeRescale,Complex.real_smul])",
+      "after": "    intro n z _\n    change stripMap (w n)\n      (L (planeRescale (P.center i (σ n)) (P.scale i (σ n)) z)) =\n        stripMap (w n) (L (P.center i (σ n)+(P.scale i (σ n):ℂ)*z))\n    rw [planeRescale,Complex.real_smul])"
+    }
+  ],
+  "primary_bindings": [
+    {
+      "source": "JainFirst/StableExtraction3PlaneRescaling.lean",
+      "blob": "f765bd8a5569b713b3801be9d154c11fc37ac001",
+      "fact": "Existing import-all supplies the exposed definition planeRescale c ε z := c + ε • z."
+    },
+    {
+      "source": "JainFirst/Unconditional/ContinuationLevelClass/NativeInteriorGraphLeafExcision.lean",
+      "blob": "c962366dc25fc0909e2d0b0d93e11751320b14a8",
+      "fact": "Accepted original sphere leaf proof changes the two signedStripPhysicalMap applications into literal stripMap applications before rewriting planeRescale and Complex.real_smul; the second replacement uses the same readback for arbitrary w and strict clock σ."
+    }
+  ],
+  "preserved": [
+    "All three public theorem statements, quantifiers and actual original maps/centers/scales.",
+    "Every import, namespace, section binder, axiom guard and option.",
+    "All common CI/audit/material/fresh gates; no new premises or source substitutions."
+  ],
+  "interpretation": "Line250 is function-composition normalization in a negative-scale limit. Line346 is target readback through signedStripPhysicalMap before the existing affine rewrite. Neither change alters excision geometry or class operands. The hosted retry must establish compilation."
+}

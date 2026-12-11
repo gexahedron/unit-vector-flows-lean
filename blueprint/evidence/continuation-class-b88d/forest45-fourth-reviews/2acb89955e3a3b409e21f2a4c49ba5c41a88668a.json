@@ -1,0 +1,69 @@
+{
+  "schema": "b88d-exact-compiler-owner-delta-v1",
+  "status": "Source-only compiler repair; fresh strict/audit acceptance remains pending",
+  "repository": "gexahedron/unit-vector-flows-lean",
+  "author": "paper_audit",
+  "path": "JainFirst/Unconditional/ContinuationLevelClass/PolygonClassLabelRetraction.lean",
+  "before_blob": "7b42d0f640ff414fbb253d516f22006735608c2f",
+  "after_blob": "48d5468ba5b4e2260e46ed794484bb470f3610b8",
+  "before_sha256": "1ef3dc5c08852761bbfe314d8951046ab4761df2b0ce7f6590c62850ab1b9c83",
+  "after_sha256": "c6c71e90d786e610e51b95bce90681178b8c58cb628aac37f6ca44f89a9fd36c",
+  "execution": {
+    "head": "ad728249a69867f410833995c15ec3a96951f559",
+    "run_id": 48688853531,
+    "job_id": 149658701086,
+    "attempt": 1,
+    "diagnostic_packet": "736dca1a3dd1c258d81127698341af16d99041d9",
+    "raw": {
+      "utf16_code_units": 320082,
+      "utf8_bytes": 320557,
+      "split_lines": 2648,
+      "has_bom": true,
+      "sha256": "219fa8121a903e64d1628b8e45c2f03fdea4c34aa507b5c007c2f672691a5676",
+      "unsplit_git_blob_computed": "3ba59824d270401c47ec0e174422e6d34ee6ae29"
+    }
+  },
+  "diagnostics_addressed": [
+    "47:2 letI style warning; the now-unneeded local family instance is removed because the new term reads hf directly.",
+    "57:41 missing IsIso(G.map(f i)); explicitly change to homologyMap and use the pinned quasiIsoAt_iff_isIso_homologyMap on (hf i).quasiIsoAt n.",
+    "57:2 and59:2 haveI style warnings; use have for the proposition-valued local instances.",
+    "76:41 malformed chain-complex arrow caused by Cₛ notation argument consuming too much syntax; add the binding power X:max to that private local notation.",
+    "78:2 no-goals diagnostic and sorryAx print are downstream elaboration cascades, not admitted evidence."
+  ],
+  "exact_edits": [
+    {
+      "before": "local notation \"Cₛ\" X =>",
+      "after": "local notation \"Cₛ\" X:max =>"
+    },
+    {
+      "before": "  letI (i : ι) : QuasiIso (f i) := hf i\n",
+      "after": ""
+    },
+    {
+      "before": "  haveI (i : ι) : IsIso (G.map (f i)) := inferInstance",
+      "after": "  have (i : ι) : IsIso (G.map (f i)) := by\n    change IsIso (homologyMap (f i) n)\n    exact (quasiIsoAt_iff_isIso_homologyMap (f i) n).mp ((hf i).quasiIsoAt n)"
+    },
+    {
+      "before": "  haveI : IsIso (sigmaComparison G K ≫ G.map (Limits.Sigma.map f)) := by",
+      "after": "  have : IsIso (sigmaComparison G K ≫ G.map (Limits.Sigma.map f)) := by"
+    }
+  ],
+  "primary_api": {
+    "repo": "leanprover-community/mathlib4",
+    "ref": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+    "path": "Mathlib/Algebra/Homology/QuasiIso.lean",
+    "sha": "ebc4ac40e3b6b2ca20e3816c7e1c4e4b0a681d1f"
+  },
+  "api_readback": [
+    "quasiIsoAt_iff_isIso_homologyMap (f : K ⟶ L) (i : ι) : QuasiIsoAt f i ↔ IsIso (homologyMap f i)",
+    "QuasiIso.quasiIsoAt : ∀ i, QuasiIsoAt f i; the proof explicitly takes the projection from the supplied hf i."
+  ],
+  "mechanical_checks": {
+    "whole_file_equals_exact_edit_sequence": true,
+    "public_header_byte_identical": true,
+    "axiom_print_byte_identical": true,
+    "imports_options_unchanged": true
+  },
+  "preservation": "The literal label inclusion, actual continuous retraction/homotopy equivalence, arbitrary full polygon classes, degree-zero split chain map, coproduct comparison and mapping-cone criterion remain exactly the intended original argument. No extra class/homology/PDE/regularity premise is introduced.",
+  "scope": "One immutable source blob. No branch, manifest, inventory, audit or compiler-control mutation."
+}
