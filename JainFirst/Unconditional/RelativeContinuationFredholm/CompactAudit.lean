@@ -41,17 +41,54 @@ elaborated type is emitted for independent original-contract review. -/
 
 open Lean Elab Command
 
-private def compactFredholmAuditEraseIndent : Std.Format → Std.Format
-  | .nil => .nil
-  | .line => .line
-  | .align force => .align force
-  | .text s => .text s
-  | .nest _ f => compactFredholmAuditEraseIndent f
-  | .append f g => .append (compactFredholmAuditEraseIndent f) (compactFredholmAuditEraseIndent g)
-  | .group f behavior => .group (compactFredholmAuditEraseIndent f) behavior
-  | .tag n f => .tag n (compactFredholmAuditEraseIndent f)
+/-- Explicit post-order tasks for the original indentation-erasure operation. -/
+private inductive CompactFredholmAuditEraseTask where
+  | visit (format : Std.Format)
+  | append
+  | group (behavior : Std.Format.FlattenBehavior)
+  | tag (value : Nat)
+
+/-- Preserve every original constructor and child order except `nest`.
+The worklist avoids recursive traversal; malformed reconstruction fails closed. -/
+private def compactFredholmAuditEraseIndent (format : Std.Format) :
+    Except String Std.Format := Id.run do
+  let mut tasks : List CompactFredholmAuditEraseTask := [.visit format]
+  let mut values : List Std.Format := []
+  while !tasks.isEmpty do
+    let task :: rest := tasks
+      | return .error "Indentation erasure has an empty active task stack"
+    tasks := rest
+    match task with
+    | .visit current =>
+        match current with
+        | .nil => values := .nil :: values
+        | .line => values := .line :: values
+        | .align force => values := .align force :: values
+        | .text text => values := .text text :: values
+        | .nest _ inner => tasks := .visit inner :: tasks
+        | .append left right =>
+            tasks := .visit left :: .visit right :: .append :: tasks
+        | .group inner behavior => tasks := .visit inner :: .group behavior :: tasks
+        | .tag value inner => tasks := .visit inner :: .tag value :: tasks
+    | .append =>
+        let right :: left :: rest := values
+          | return .error "Indentation erasure append reconstruction underflow"
+        values := .append left right :: rest
+    | .group behavior =>
+        let inner :: rest := values
+          | return .error "Indentation erasure group reconstruction underflow"
+        values := .group inner behavior :: rest
+    | .tag value =>
+        let inner :: rest := values
+          | return .error "Indentation erasure tag reconstruction underflow"
+        values := .tag value inner :: rest
+  match values with
+  | [result] => return .ok result
+  | _ => return .error "Indentation erasure did not produce exactly one result"
 
 run_cmd do
+  -- Open the Linux process descriptor directly: Lean isolates ordinary stdout streams.
+  let stdout ← IO.FS.Handle.mk "/dev/stdout" .append
   let env ← getEnv
   let fullEnv := env.setExporting false
   let publicEnv := env.setExporting true
@@ -110,7 +147,8 @@ run_cmd do
         ("module", toJson owner.toString),
         ("private", toJson (isPrivateName name)),
         ("axioms", toJson (axioms.map Name.toString))]
-      logInfo m!"RELATIVE_COMPACT_FREDHOLM_AXIOMS {row.compress}"
+      stdout.putStrLn s!"RELATIVE_COMPACT_FREDHOLM_AXIOMS {row.compress}"
+      stdout.flush
       if name == required then
         unless owner == requiredOwner && publicEnv.contains name && !isPrivateName name do
           throwError "Compact terminal head has wrong origin or visibility"
@@ -118,10 +156,15 @@ run_cmd do
           | throwError "Compact terminal head is not a theorem"
         if info.type.hasSorry || info.type.hasMVar || info.type.hasFVar then
           throwError "Compact terminal type is not closed and sorry-free"
-        logInfo m!"RELATIVE_COMPACT_FREDHOLM_TYPE {(compactFredholmAuditEraseIndent (repr info.type)).pretty}"
+        let format ← match compactFredholmAuditEraseIndent (repr info.type) with
+          | .ok format => pure format
+          | .error message => throwError "{message}"
+        stdout.putStrLn s!"RELATIVE_COMPACT_FREDHOLM_TYPE {format.pretty}"
+        stdout.flush
         foundRequired := true
     total := total + names.size
-    logInfo m!"RELATIVE_COMPACT_FREDHOLM_ORIGIN {owner}: {names.size}"
+    stdout.putStrLn s!"RELATIVE_COMPACT_FREDHOLM_ORIGIN {owner}: {names.size}"
+    stdout.flush
   unless foundRequired do
     throwError "Missing required compact terminal theorem"
   let summary := Json.mkObj [
@@ -129,4 +172,5 @@ run_cmd do
     ("declarations", toJson total),
     ("required_public", toJson (1 : Nat)),
     ("distinct_axioms", toJson ((observedAxioms.qsort Name.quickLt).map Name.toString))]
-  logInfo m!"RELATIVE_COMPACT_FREDHOLM_SUMMARY {summary.compress}"
+  stdout.putStrLn s!"RELATIVE_COMPACT_FREDHOLM_SUMMARY {summary.compress}"
+  stdout.flush

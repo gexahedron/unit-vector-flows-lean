@@ -41,19 +41,54 @@ spectral-rate certificates construct the same section and its derivatives. -/
 
 open Lean Elab Command
 
-/-- Remove indentation directives while retaining every representation text fragment. -/
-private def relativeMovingSectionAuditEraseIndent : Std.Format → Std.Format
-  | .nil => .nil
-  | .line => .line
-  | .align force => .align force
-  | .text s => .text s
-  | .nest _ f => relativeMovingSectionAuditEraseIndent f
-  | .append f g =>
-      .append (relativeMovingSectionAuditEraseIndent f) (relativeMovingSectionAuditEraseIndent g)
-  | .group f behavior => .group (relativeMovingSectionAuditEraseIndent f) behavior
-  | .tag n f => .tag n (relativeMovingSectionAuditEraseIndent f)
+/-- Explicit post-order tasks for the original indentation-erasure operation. -/
+private inductive RelativeMovingSectionAuditEraseTask where
+  | visit (format : Std.Format)
+  | append
+  | group (behavior : Std.Format.FlattenBehavior)
+  | tag (value : Nat)
+
+/-- Preserve every original constructor and child order except `nest`.
+The worklist avoids recursive traversal; malformed reconstruction fails closed. -/
+private def relativeMovingSectionAuditEraseIndent (format : Std.Format) :
+    Except String Std.Format := Id.run do
+  let mut tasks : List RelativeMovingSectionAuditEraseTask := [.visit format]
+  let mut values : List Std.Format := []
+  while !tasks.isEmpty do
+    let task :: rest := tasks
+      | return .error "Indentation erasure has an empty active task stack"
+    tasks := rest
+    match task with
+    | .visit current =>
+        match current with
+        | .nil => values := .nil :: values
+        | .line => values := .line :: values
+        | .align force => values := .align force :: values
+        | .text text => values := .text text :: values
+        | .nest _ inner => tasks := .visit inner :: tasks
+        | .append left right =>
+            tasks := .visit left :: .visit right :: .append :: tasks
+        | .group inner behavior => tasks := .visit inner :: .group behavior :: tasks
+        | .tag value inner => tasks := .visit inner :: .tag value :: tasks
+    | .append =>
+        let right :: left :: rest := values
+          | return .error "Indentation erasure append reconstruction underflow"
+        values := .append left right :: rest
+    | .group behavior =>
+        let inner :: rest := values
+          | return .error "Indentation erasure group reconstruction underflow"
+        values := .group inner behavior :: rest
+    | .tag value =>
+        let inner :: rest := values
+          | return .error "Indentation erasure tag reconstruction underflow"
+        values := .tag value inner :: rest
+  match values with
+  | [result] => return .ok result
+  | _ => return .error "Indentation erasure did not produce exactly one result"
 
 run_cmd do
+  -- Open the Linux process descriptor directly: Lean isolates ordinary stdout streams.
+  let stdout ← IO.FS.Handle.mk "/dev/stdout" .append
   let env ← getEnv
   let fullEnv := env.setExporting false
   let publicEnv := env.setExporting true
@@ -167,15 +202,23 @@ run_cmd do
           throwError m!"Unexpected recursive moving section axiom in {name}: {axiomName}"
         unless observedAxioms.contains axiomName do
           observedAxioms := observedAxioms.push axiomName
+      let requiredType ← if requiredNames.contains name then do
+        let format ← match relativeMovingSectionAuditEraseIndent (repr info.type) with
+          | .ok format => pure format
+          | .error message => throwError "{message}"
+        pure (toJson format.pretty)
+      else
+        pure Json.null
       let row := Json.mkObj [
         ("name", toJson name.toString),
         ("module", toJson owner.toString),
         ("private", toJson (isPrivateName name)),
         ("required_public", toJson (requiredNames.contains name)),
         ("kind", toJson (kindOf info)),
-        ("required_type", if requiredNames.contains name then toJson ((relativeMovingSectionAuditEraseIndent (repr info.type)).pretty) else Json.null),
+        ("required_type", requiredType),
         ("axioms", toJson (axioms.map Name.toString))]
-      logInfo m!"RELATIVE_MOVING_SECTION_AXIOMS {row.compress}"
+      stdout.putStrLn s!"RELATIVE_MOVING_SECTION_AXIOMS {row.compress}"
+      stdout.flush
     let originPrivate := (names.filter isPrivateName).size
     declarationCount := declarationCount + names.size
     privateCount := privateCount + originPrivate
@@ -184,13 +227,15 @@ run_cmd do
       ("declarations", toJson names.size),
       ("private", toJson originPrivate),
       ("required_public", toJson required.size)]
-    logInfo m!"RELATIVE_MOVING_SECTION_ORIGIN {originSummary.compress}"
-  unless checkedPublic.size == 29 do
-    throwError "Moving section must audit exactly 29 required public heads"
+    stdout.putStrLn s!"RELATIVE_MOVING_SECTION_ORIGIN {originSummary.compress}"
+    stdout.flush
+  unless checkedPublic.size == 30 do
+    throwError "Moving section must audit exactly 30 required public heads"
   let summary := Json.mkObj [
     ("origins", toJson checkedOwners.size),
     ("declarations", toJson declarationCount),
     ("private", toJson privateCount),
     ("required_public", toJson checkedPublic.size),
     ("distinct_axioms", toJson ((observedAxioms.qsort Name.quickLt).map Name.toString))]
-  logInfo m!"RELATIVE_MOVING_SECTION_SUMMARY {summary.compress}"
+  stdout.putStrLn s!"RELATIVE_MOVING_SECTION_SUMMARY {summary.compress}"
+  stdout.flush
