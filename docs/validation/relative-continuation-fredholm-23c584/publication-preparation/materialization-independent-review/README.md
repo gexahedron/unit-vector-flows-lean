@@ -5,7 +5,7 @@ This packet prepares a read-only review of the actual materialization artifact f
 
 The corrected publication seed is deliberately unbound; previous seed
 `bb7d57539d78bf991d2fac5d96b61fcdf0b88a9b` remains historical. Exact main
-`95449711ad52a8c5c64f0ab22c7f789d4c35f41e` and accepted proof
+`9079c649d814ab40ba55617a5706a31fef08f791` and accepted proof
 `5c2b6c836dd548fc1d7125d48ca10e27bcd769c8` remain fixed. All future seed,
 producer, artifact, manifest and enabled materialization-request identities remain null. The request
 is disabled. The workflow is outside `.github` and also has a false job guard.
@@ -91,3 +91,20 @@ only those three scalar repairs gives 3,372,026 bytes, Git blob
 `71d67cc549196aa27d01496433deefa87c0c99a3558c7764188f7062b4d72978`.
 That exact hash will be checked against the observed artifact during final
 independent acceptance.
+
+## Current-main pin successor
+
+Root and the builder independently verified that main
+`9079c649d814ab40ba55617a5706a31fef08f791` preserves the complete blueprint
+subtree, all twelve publication preimages, and both the original target and
+Open parameter-sections records from main954. The new main adds files and does
+not modify existing source or controls. The expected full corrected catalogue
+identity above therefore remains unchanged.
+
+Relative to `c37372d4b6a2bcfbc26cb6701040af5a9a4f2f4b`, this successor changes
+only the Python `BASE` literal, the disabled request's matching base and resulting
+controller self-pin, and this README. The workflow and all six required
+successful-step names are unchanged. The corrected seed, provider, artifact,
+manifest and bound materialization-request fields remain null. Claims' separate
+new-module consumer review remains a prerequisite for final source integration;
+this inactive pin preparation does not assert that review or any runtime result.
