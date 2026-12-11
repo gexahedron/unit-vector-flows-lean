@@ -3,13 +3,13 @@ name: Prescribed transport geometry validation from authenticated portable progr
 # Prepared from the failed geometry producer's preserved checkpoint; it supplies progress.
 # Activation remains a separate reviewed step.
 # The workflow commit is the orchestration producer. Checkout/plan and fresh
-# proof evidence identify the immutable 3f8ba34 source explicitly.
+# proof evidence identify the immutable ccb3845 source explicitly.
 # The exact first geometry portable producer is authenticated before unchanged restore.
 # Terminal conclusions and archive measurements are pinned to the original completed records.
 # Pinned proof controllers and fresh gates are unchanged; progress grants no acceptance.
 on:
   push:
-    branches: ['validation/continuation-prescribed-transport-geometry-repair2-6e96']
+    branches: ['validation/continuation-prescribed-transport-geometry-repair3-6e96']
 
 permissions:
   contents: read
@@ -30,14 +30,14 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: '3f8ba3471fcc62360ad218da46f3f54ad71aac51'
-          fetch-depth: 4
+          ref: 'ccb3845654dec7d5825731309cc894670155189b'
+          fetch-depth: 5
           persist-credentials: false
       - name: Verify the immutable proof checkout
         shell: bash
         run: |
-          test "$(git rev-parse HEAD)" = '3f8ba3471fcc62360ad218da46f3f54ad71aac51'
-          test "$(git rev-parse HEAD^)" = '6a981a076d15e4f75b30cd0a207fd0969b02f3c1'
+          test "$(git rev-parse HEAD)" = 'ccb3845654dec7d5825731309cc894670155189b'
+          test "$(git rev-parse HEAD^)" = '3f8ba3471fcc62360ad218da46f3f54ad71aac51'
           git diff --exit-code
       - uses: actions/setup-python@v5
         with:
@@ -280,7 +280,7 @@ jobs:
           producers = [json.loads(p.read_text())["source_commit"] for p in Path(".lean-ci/runs").glob("*/plan.json")]
           assert producers and set(producers) == {"a297c7e01b829da7e8dd852ad5779bed25a5e444"}
           plan = json.loads(Path(".lean-ci/plan.json").read_text())
-          assert plan["source_commit"] == "3f8ba3471fcc62360ad218da46f3f54ad71aac51"
+          assert plan["source_commit"] == "ccb3845654dec7d5825731309cc894670155189b"
           assert plan["roots"] == ["JainFirst.Native.StripAnalysis.ExactFibreGaugeFredholm","JainFirst.Native.StripAnalysis.FibreGaugeTransportedSymbol","JainFirst.Pairwise.CobordismFixedBoundaryAmbientFrameGauge","JainFirst.Pairwise.NativePrescribedTransportCompletedOperator","JainFirst.Pairwise.NativePrescribedTransportFrameGauge","JainFirst.Pairwise.NativePrescribedTransportGeometryAudit","JainFirst.Pairwise.NativePrescribedTransportHamiltonianGauge","JainFirst.Pairwise.NativePrescribedTransportNeckAlignment"]
           assert plan["audits"] == ["JainFirst.Pairwise.NativePrescribedTransportGeometryAudit"]
           print("Restored exact portable producer and eight-root consumer plan verified.")
@@ -316,17 +316,17 @@ jobs:
           python3 - <<'PYRECORDS'
           import hashlib, json, os, subprocess
           from pathlib import Path
-          source = "3f8ba3471fcc62360ad218da46f3f54ad71aac51"
+          source = "ccb3845654dec7d5825731309cc894670155189b"
           audit = "JainFirst.Pairwise.NativePrescribedTransportGeometryAudit"
           expected = {
               "JainFirst.Native.StripAnalysis.ExactFibreGaugeFredholm": "9a7fe8819c4d06f659052a51ae10adcba4e9ac4f2cbaf70b85e5506372abf4a7",
               "JainFirst.Native.StripAnalysis.FibreGaugeTransportedSymbol": "bc26072bebb91c7327668de460a2a74618e893bf4ad5a36c55d18eb5da7b1442",
               "JainFirst.Pairwise.CobordismFixedBoundaryAmbientFrameGauge": "7862349259c0503447b151aa907e290e24a7121e3882490ce7e50f416221d051",
               "JainFirst.Pairwise.NativePrescribedTransportCompletedOperator": "ab5bba4fa2c8d62bc7b1d2443dfea8c4b77fc6886ab2066e3a3f9843d73c0e13",
-              "JainFirst.Pairwise.NativePrescribedTransportFrameGauge": "f5eb8e78388dd46520dbdb9b7a6f5ddd2e476fd58141391486be835cec99edcc",
+              "JainFirst.Pairwise.NativePrescribedTransportFrameGauge": "93035a378c86c1024705b1aad470199c17bb5b3783c04105b5e30c9b344a46e4",
               "JainFirst.Pairwise.NativePrescribedTransportGeometryAudit": "bf0de1a9df6bdb122af6fdd1498a5cdd655ad388972263bc97f5a4e50202abab",
-              "JainFirst.Pairwise.NativePrescribedTransportHamiltonianGauge": "1ea2441847edcb29205aa85480c499f2262dc6346beb09a4b284873024d52e7f",
-              "JainFirst.Pairwise.NativePrescribedTransportNeckAlignment": "56bde0dd90ec38c026ab4588a92f61ac5b18df7a63c63df09cd6bbb96c88eb81"
+              "JainFirst.Pairwise.NativePrescribedTransportHamiltonianGauge": "b29677a2cad8dbef14df3805e65f87c8d2aa81b2ca3821bab237a4d2e8a7e7f2",
+              "JainFirst.Pairwise.NativePrescribedTransportNeckAlignment": "52ecb9b77bbb4b1e2e6654bad5d08a8ae562625cd79d3e077d82238747290b5d"
           }
           manifest = "ci/lean/contributions/continuation-prescribed-transport-geometry-20261211-6e96.json"
           record_parser = "docs/validation/continuation-prescribed-transport-geometry-6e96/source-promotion/verify_prescribed_transport_geometry_audit_records.py"
