@@ -17,7 +17,7 @@ reselected. The actual nonzero continuation residual is retained.
 @[expose] public noncomputable section
 
 open Filter Function Manifold Metric Set TauCeti Topology
-open scoped BoundedContinuousFunction ContDiff ENNReal Manifold
+open scoped BoundedContinuousFunction ContDiff ENNReal Manifold Matrix.Norms.Operator
 
 namespace JainFirst.Pairwise.NativeSelectedContinuationReadoutDraft
 
@@ -54,12 +54,17 @@ local notation "ι" => sphereProductInclusion D
 local notation "incl" => cobordismFixedBoundary_sphereProductInclusion D
 local notation "core" u:max => MixedStageCompatibleCoreMap.ofStrip G u
 
-variable {P : StripData σ} {δ : ℝ}
+variable {P : Floer.StripData
+    (I := sphereProductModel (Dart E)) (M := Dart E → UnitSphere)
+    (sphereProductForm (Dart E))} {δ : ℝ}
 
 /-- At zero displacement the full ambient residual lies in the actual
 vertical tangent image. This is a consequence of the original geometric
 Hamiltonian equation's formula, without assuming its value is zero. -/
 private theorem heightTubeAmbientResidual_zero_eq_vertical
+    {P : Floer.StripData
+      (I := sphereProductModel (Dart E)) (M := Dart E → UnitSphere)
+      (sphereProductForm (Dart E))}
     (hH : P.hamiltonian = (mixedStageRoundData axes).hamiltonian)
     {planes : Bool → ℝ → Submodule ℝ Fibre}
     (S : SpatialStripTube Iₛ (M := Pt) δ planes)
@@ -98,7 +103,7 @@ private theorem heightTubeAmbientResidual_zero_eq_vertical
 section Ordinary
 
 variable {stage : Finset E} {i o : mixedStageChord G P stage}
-  (u : Strip P i o)
+  (u : Floer.Strip P i o)
 
 /-- The common-metric auxiliary ambient reader. Its action on physical
 tangents is the original native frame. Its ambient extension need not
@@ -174,11 +179,15 @@ local instance actualReaderBoundProper : ProperSpace (F × (Point →L[ℝ] F)) 
   let _ : FiniteDimensional ℝ (Point →L[ℝ] F) := ContinuousLinearMap.finiteDimensional
   exact FiniteDimensional.proper ℝ (F × (Point →L[ℝ] F))
 
-variable {K : ContinuationData σ}
-  {lower upper : ChordInterval → Set Pt}
-  {lowerBrane upperBrane : ChordInterval → BraneData Iₛ Pt}
-  {input output : C(ChordInterval, Pt)}
-  (A : FixedCoefficients incl F) {centre : C(Square, Pt)}
+variable {K : ContinuationData
+    (I := sphereProductModel (Dart E)) (M := Dart E → UnitSphere)
+    (sphereProductForm (Dart E))}
+  {lower upper : ChordInterval → Set (Dart E → UnitSphere)}
+  {lowerBrane upperBrane : ChordInterval →
+    BraneData (sphereProductModel (Dart E)) (Dart E → UnitSphere)}
+  {input output : C(ChordInterval, Dart E → UnitSphere)}
+  (A : FixedCoefficients (cobordismFixedBoundary_sphereProductInclusion (Dart E)) F)
+  {centre : C(ChordInterval × ChordInterval, Dart E → UnitSphere)}
   (W : FramedSectionAt K δ lower upper lowerBrane upperBrane input output A centre)
 
 /-- The ambient term in the actual covariance formula is the literal
@@ -228,13 +237,17 @@ local instance covarianceReaderBoundProper : ProperSpace (F × (Point →L[ℝ] 
   exact FiniteDimensional.proper ℝ (F × (Point →L[ℝ] F))
 
 variable {stage : Finset E} {i o : mixedStageChord G P stage}
-  (u : Strip P i o)
-  {K : ContinuationData σ}
-  {lower upper : ChordInterval → Set Pt}
-  {lowerBrane upperBrane : ChordInterval → BraneData Iₛ Pt}
-  {input output : C(ChordInterval, Pt)}
-  (A : FixedCoefficients incl F) (C : CompletedPhysicalSection G φ axes u δ)
-  {centre : C(Square, Pt)}
+  (u : Floer.Strip P i o)
+  {K : ContinuationData
+    (I := sphereProductModel (Dart E)) (M := Dart E → UnitSphere)
+    (sphereProductForm (Dart E))}
+  {lower upper : ChordInterval → Set (Dart E → UnitSphere)}
+  {lowerBrane upperBrane : ChordInterval →
+    BraneData (sphereProductModel (Dart E)) (Dart E → UnitSphere)}
+  {input output : C(ChordInterval, Dart E → UnitSphere)}
+  (A : FixedCoefficients (cobordismFixedBoundary_sphereProductInclusion (Dart E)) F)
+  (C : CompletedPhysicalSection G φ axes u δ)
+  {centre : C(ChordInterval × ChordInterval, Dart E → UnitSphere)}
   (W : FramedSectionAt K δ lower upper lowerBrane upperBrane input output A centre)
 
 /-- The ordinary ambient residual at the recovered full jet equals the

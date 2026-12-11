@@ -95,6 +95,7 @@ def ordinaryOffCentreAmbientReaderCorrection
     (fun q : ℝ × Ambient ↦ spatialAmbientHeightField D axes q.2)
     (C.tube.ambientShift ι shift) z (pointJet ξ z)
 
+omit [DecidableEq E] in
 /-- The actual physical preglue vertical derivative agrees with its
 finite readout throughout the unchanged original fibre ball. -/
 theorem preglueAmbientVertical_eq_readout
