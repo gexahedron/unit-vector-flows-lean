@@ -1,0 +1,129 @@
+{
+  "schema": "pinned-instance-visibility-and-kind-v1",
+  "toolchain": "leanprover/lean4:v4.36.0",
+  "lean_commit": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+  "pins": [
+    {
+      "repository": "leanprover/lean4",
+      "ref": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+      "path": "src/Lean/Elab/DeclModifiers.lean",
+      "bytes": 15188,
+      "sha256": "1b6bc712a99ac2282a97f1e05d3a685a81d04a6276cbeaed94e30006e061af7e",
+      "git_blob": "d506099abc16c8fd95aeee1fac23a99bdd0a4a64",
+      "tag": "v4.36.0"
+    },
+    {
+      "repository": "leanprover/lean4",
+      "ref": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+      "path": "src/Lean/Elab/Declaration.lean",
+      "bytes": 16173,
+      "sha256": "88d46c4d24bff00043c9c4cc019c633e2c0d6b9bf25ec5ba6d7a83648cb7ef8b",
+      "git_blob": "2b85bccd611a741d99f7cb886c531b832aa7447f",
+      "tag": "v4.36.0"
+    },
+    {
+      "repository": "leanprover/lean4",
+      "ref": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+      "path": "src/Lean/Elab/DefView.lean",
+      "bytes": 10986,
+      "sha256": "cde03097a238b437031c9d00ca437e3fc4f10a6f51667b0eb7b851d09cb412c6",
+      "git_blob": "2257a4e77cfc1dda38427df20acc14147b394210",
+      "tag": "v4.36.0"
+    },
+    {
+      "repository": "leanprover/lean4",
+      "ref": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+      "path": "src/Lean/Elab/MutualDef.lean",
+      "bytes": 77749,
+      "sha256": "4a7931aa49ff563b97d5a062bb3e8202c56f411cec97b456e5ffe734e6afbce8",
+      "git_blob": "697b30d7fe1e618413bb486c33a669e158c16983",
+      "tag": "v4.36.0"
+    },
+    {
+      "repository": "leanprover/lean4",
+      "ref": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+      "path": "src/Lean/Elab/PreDefinition/Basic.lean",
+      "bytes": 15686,
+      "sha256": "44501571eeb51e3104469864f568f7fad02f66a5fea9e1ae94b9500fc249cb74",
+      "git_blob": "e6c592b64d5bc9a76de33518c22f31b56ac340a2"
+    },
+    {
+      "repository": "leanprover-community/mathlib4",
+      "ref": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+      "path": "Mathlib/Basic/Logic/Basic.lean",
+      "bytes": 45344,
+      "sha256": "c624cb92c71d803cfc58d634693f4f63b5b077f3b0b3e4ba0bab7ac4bde922e9",
+      "git_blob": "18849816900f6c9523cd2ef9d4b40c1f829c53bc"
+    },
+    {
+      "repository": "leanprover-community/mathlib4",
+      "ref": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+      "path": "Mathlib/Analysis/Normed/Module/Basic.lean",
+      "bytes": 38851,
+      "sha256": "baf2ee5eff94a393c746cd5694ec824bc337aa14c0600a39f98386c31363d0fd",
+      "git_blob": "0350660fc7cd3bf23a319af0ca91ca4dbbbafb32"
+    }
+  ],
+  "reasoning": [
+    "Declaration.elabDeclaration initializes exporting from the enclosing public section.",
+    "DefView.mkDefViewOfInstance reads local/scoped/global as the instance attribute kind and preserves the declaration visibility modifier and explicitly supplied identifier.",
+    "DeclModifiers.Visibility.isInferredPublic and applyVisibility therefore keep explicitly named non-private instances public within these public sections; explicit private instances receive private names.",
+    "PreDefinition.Basic.addNonRecAux emits a DefKind.instance as a theorem if its type is Prop, and as a definition otherwise.",
+    "The pinned Fact declaration explicitly lives in Prop. The pinned NormedSpace class extends the data-bearing Module structure and has Type-valued instances.",
+    "Both public Fact commands are required public theorem contracts; the private Fact is a required private theorem contract. All three private NormedSpace commands are required private definition contracts, including full definition bodies.",
+    "This is a source/API expectation. The actual fresh audit verifies declaration kinds and visibility and will reject any mismatch; there is no compiler acceptance claim."
+  ],
+  "named_instances": [
+    {
+      "name": "JainFirst.Unconditional.ContinuationBreakingFrames.prescribedFrameGaugeFactFour",
+      "owner": "JainFirst.Pairwise.NativePrescribedTransportFrameGauge",
+      "private": false,
+      "kind": "theorem",
+      "header": "local instance prescribedFrameGaugeFactFour : Fact ((1 : ℝ≥0∞) ≤ 4)"
+    },
+    {
+      "name": "JainFirst.Unconditional.ContinuationBreakingFrames.prescribedHamiltonianGaugeFactFour",
+      "owner": "JainFirst.Pairwise.NativePrescribedTransportHamiltonianGauge",
+      "private": false,
+      "kind": "theorem",
+      "header": "local instance prescribedHamiltonianGaugeFactFour : Fact ((1 : ℝ≥0∞) ≤ 4)"
+    },
+    {
+      "name": "JainFirst.Unconditional.ContinuationBreakingFrames.prescribedCompletedFactFour",
+      "owner": "JainFirst.Pairwise.NativePrescribedTransportCompletedOperator",
+      "private": true,
+      "kind": "theorem",
+      "header": "private local instance prescribedCompletedFactFour : Fact ((1 : ℝ≥0∞) ≤ 4)"
+    },
+    {
+      "name": "JainFirst.Unconditional.ContinuationBreakingFrames.prescribedCompletedJetNormedSpace",
+      "owner": "JainFirst.Pairwise.NativePrescribedTransportCompletedOperator",
+      "private": true,
+      "kind": "definition",
+      "header": "private local instance prescribedCompletedJetNormedSpace\n    (index : Type) [Fintype index] : NormedSpace ℝ (CompactReadoutJet index)"
+    },
+    {
+      "name": "JainFirst.Unconditional.ContinuationBreakingFrames.prescribedCompletedJetFibreNormedSpace",
+      "owner": "JainFirst.Pairwise.NativePrescribedTransportCompletedOperator",
+      "private": true,
+      "kind": "definition",
+      "header": "private local instance prescribedCompletedJetFibreNormedSpace\n    (index : Type) [Fintype index] :\n    NormedSpace ℝ (CompactReadoutJet index × (index → R²))"
+    },
+    {
+      "name": "JainFirst.Unconditional.ContinuationBreakingFrames.prescribedCompletedStateNormedSpace",
+      "owner": "JainFirst.Pairwise.NativePrescribedTransportCompletedOperator",
+      "private": true,
+      "kind": "definition",
+      "header": "private local instance prescribedCompletedStateNormedSpace\n    (index : Type) [Fintype index] (weight : ℝ)\n    (planes : Bool → ℝ → Submodule ℝ (index → R²)) :\n    NormedSpace ℝ (StripW1p weight planes 4)"
+    }
+  ],
+  "source_written_counts": {
+    "local_commands": 6,
+    "private_commands": 4,
+    "public_commands": 2,
+    "expected_public_theorem_instances": 2,
+    "expected_private_theorem_instances": 1,
+    "expected_private_definition_instances": 3
+  },
+  "full_actual_origin_policy": "Other generated declarations and all proof-local instances remain in the exhaustive origin scan without a predicted name/count."
+}

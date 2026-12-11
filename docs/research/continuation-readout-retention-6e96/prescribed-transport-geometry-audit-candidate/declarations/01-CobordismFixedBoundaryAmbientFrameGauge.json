@@ -1,0 +1,149 @@
+{
+  "schema": "complete-written-owner-contracts-v1",
+  "qualification": "Source-written inventory and complete written headers, not emitted Lean types. The fresh actual-origin audit prints the complete elaborated types and all explicitly required definition bodies.",
+  "module": "JainFirst.Pairwise.CobordismFixedBoundaryAmbientFrameGauge",
+  "imports": [
+    {
+      "module": "JainFirst.Pairwise.CobordismFixedBoundaryAmbientFrame",
+      "line": 3,
+      "command": "public import JainFirst.Pairwise.CobordismFixedBoundaryAmbientFrame"
+    },
+    {
+      "module": "JainFirst.Analysis.RegionalReadoutJets",
+      "line": 4,
+      "command": "public import JainFirst.Analysis.RegionalReadoutJets"
+    },
+    {
+      "module": "JainFirst.Native.StripAnalysis.FibreGaugeConjugacy",
+      "line": 5,
+      "command": "public import JainFirst.Native.StripAnalysis.FibreGaugeConjugacy"
+    },
+    {
+      "module": "JainFirst.Native.StripAnalysis.FibrePartition",
+      "line": 6,
+      "command": "import all JainFirst.Native.StripAnalysis.FibrePartition"
+    }
+  ],
+  "declarations": [
+    {
+      "name": "JainFirst.Pairwise.ambientFrameEvaluation_fiberDerivative",
+      "owner": "JainFirst.Pairwise.CobordismFixedBoundaryAmbientFrameGauge",
+      "kind": "theorem",
+      "private": true,
+      "source_command_kind": "theorem",
+      "local_attribute": false,
+      "line": 49,
+      "header": "private theorem ambientFrameEvaluation_fiberDerivative (p : (E →L[ℝ] W) × E) :\n    fiberDerivative (fun q : (E →L[ℝ] W) × E ↦ q.1 q.2) p = p.1",
+      "header_sha256": "b3d0024b44f4dc7dba84495f0098efbb63fd7fc2bd52f42c1d1993a746e248e6",
+      "complete_command_sha256": "b5768e4c9f2ed84e7ad9418dd9cd8c5726cda8691e749b81062f04873ba35655"
+    },
+    {
+      "name": "JainFirst.Pairwise.CobordismFixedBoundaryAmbientFrame.matrix_injective",
+      "owner": "JainFirst.Pairwise.CobordismFixedBoundaryAmbientFrameGauge",
+      "kind": "theorem",
+      "private": false,
+      "source_command_kind": "theorem",
+      "local_attribute": false,
+      "line": 70,
+      "header": "theorem CobordismFixedBoundaryAmbientFrame.matrix_injective\n    (F : CobordismFixedBoundaryAmbientFrame i u) (q : Square) :\n    Injective (F.matrix q)",
+      "header_sha256": "6989e06131bb2666a9d20a2516dfd07fdb922bd23243b019c01d43bb5f7ae3a1",
+      "complete_command_sha256": "777c12a34c30287b3abf2c8241ba5852f7d587e9a2050457fc7491d50e05e904"
+    },
+    {
+      "name": "JainFirst.Pairwise.ambientFrameChange",
+      "owner": "JainFirst.Pairwise.CobordismFixedBoundaryAmbientFrameGauge",
+      "kind": "definition",
+      "private": false,
+      "source_command_kind": "def",
+      "local_attribute": false,
+      "line": 82,
+      "header": "def ambientFrameChange\n    (F G : CobordismFixedBoundaryAmbientFrame i u) (z : Point) : E →L[ℝ] E",
+      "header_sha256": "7c7a0c7633f157fec0046ef26b9895815cf19e2c0ab459fb17f56ffc978c0fdd",
+      "complete_command_sha256": "546ef9d8bffe79e13f7653549a0c4a14888e19deecda782cc22c8c8ae7f68d8e",
+      "definition_command": "def ambientFrameChange\n    (F G : CobordismFixedBoundaryAmbientFrame i u) (z : Point) : E →L[ℝ] E :=\n  (cobordismFixedBoundary_smoothLeftInverse (stripMap G.matrix z)).comp\n    (stripMap F.matrix z)\n\n/-- The ambient Gram expression is exactly the change of the two original\ntangent frames on the same physical fibre. -/\n"
+    },
+    {
+      "name": "JainFirst.Pairwise.ambientFrameChange_apply",
+      "owner": "JainFirst.Pairwise.CobordismFixedBoundaryAmbientFrameGauge",
+      "kind": "theorem",
+      "private": false,
+      "source_command_kind": "theorem",
+      "local_attribute": false,
+      "line": 89,
+      "header": "theorem ambientFrameChange_apply\n    (F G : CobordismFixedBoundaryAmbientFrame i u) (z : Point) (v : E) :\n    ambientFrameChange F G z v =\n      (G.frame (stripParameter z.1, chordParameter z.2)).symm\n        (F.frame (stripParameter z.1, chordParameter z.2) v)",
+      "header_sha256": "0fd300b63769d952d45247c7b8ad58f91b38c2c355d9b4da3eaeaef8b98983fa",
+      "complete_command_sha256": "fb73322635350605816093f27bdd0fc186d9b133818dffe31b95549de9137efb"
+    },
+    {
+      "name": "JainFirst.Pairwise.ambientFrameChange_leftInverse",
+      "owner": "JainFirst.Pairwise.CobordismFixedBoundaryAmbientFrameGauge",
+      "kind": "theorem",
+      "private": false,
+      "source_command_kind": "theorem",
+      "local_attribute": false,
+      "line": 104,
+      "header": "theorem ambientFrameChange_leftInverse\n    (F G : CobordismFixedBoundaryAmbientFrame i u) (z : Point) (v : E) :\n    ambientFrameChange G F z (ambientFrameChange F G z v) = v",
+      "header_sha256": "e78c37dac6eb7e8a59db30e329aee40717058a9cea05c7615868c3d21ab51206",
+      "complete_command_sha256": "9661c112f22837e08287fe152ee998f939dd6ee65b261986d918cfadf297b7f6"
+    },
+    {
+      "name": "JainFirst.Pairwise.ambientFrameChange_memLp",
+      "owner": "JainFirst.Pairwise.CobordismFixedBoundaryAmbientFrameGauge",
+      "kind": "theorem",
+      "private": false,
+      "source_command_kind": "theorem",
+      "local_attribute": false,
+      "line": 114,
+      "header": "theorem ambientFrameChange_memLp\n    (F G : CobordismFixedBoundaryAmbientFrame i u) (BF BG : ℝ)\n    (hF : ∀ z ∈ Floer.closedStrip,\n      ‖fderivWithin ℝ (stripMap F.matrix) Floer.closedStrip z‖ ≤ BF)\n    (hG : ∀ z ∈ Floer.closedStrip,\n      ‖fderivWithin ℝ (stripMap G.matrix) Floer.closedStrip z‖ ≤ BG) :\n    ContDiffOn ℝ ∞ (ambientFrameChange F G) Floer.closedStrip ∧\n      MemLp (ambientFrameChange F G) ∞ μStrip ∧\n      MemLp (stripFibreJetField (ambientFrameChange F G)) ∞ μStrip",
+      "header_sha256": "227d6d442a10555a3232fa12b3141c0afc0edfcb339e6e0722da2070c9fb7f0e",
+      "complete_command_sha256": "ec490e324cf68abb9e9389f3892198c22d64e54437b07686d12abb5eabe22571"
+    },
+    {
+      "name": "JainFirst.Pairwise.ambientFrameChange_mem_tracePlane",
+      "owner": "JainFirst.Pairwise.CobordismFixedBoundaryAmbientFrameGauge",
+      "kind": "theorem",
+      "private": false,
+      "source_command_kind": "theorem",
+      "local_attribute": false,
+      "line": 173,
+      "header": "theorem ambientFrameChange_mem_tracePlane\n    (j₀ : SmoothEmbedding I₀ I ∞ N₀ M) (j₁ : SmoothEmbedding I₁ I ∞ N₁ M)\n    (h₀ : ∀ s, u (s, chordStart) ∈ range j₀)\n    (h₁ : ∀ s, u (s, chordFinish) ∈ range j₁)\n    (F G : CobordismFixedBoundaryAmbientFrame i u)\n    (side : Bool) (s : ℝ) (v : E) :\n    ambientFrameChange F G (s, if side then 1 else 0) v ∈\n        cobordismFixedBoundaryTracePlanes j₀ j₁ u G.frame h₀ h₁ side s ↔\n      v ∈ cobordismFixedBoundaryTracePlanes j₀ j₁ u F.frame h₀ h₁ side s",
+      "header_sha256": "4a05a18c1369c7a58ff2ef1817cece15f6138003377ea54ff1f36b9d3b2c9bb6",
+      "complete_command_sha256": "64064bce2d5d3d66517292c921677739455a7f5288038d1852451b30fc530dd5"
+    },
+    {
+      "name": "JainFirst.Pairwise.ambientFrameFibreMap",
+      "owner": "JainFirst.Pairwise.CobordismFixedBoundaryAmbientFrameGauge",
+      "kind": "definition",
+      "private": false,
+      "source_command_kind": "def",
+      "local_attribute": false,
+      "line": 200,
+      "header": "def ambientFrameFibreMap\n    (j₀ : SmoothEmbedding I₀ I ∞ N₀ M) (j₁ : SmoothEmbedding I₁ I ∞ N₁ M)\n    (h₀ : ∀ s, u (s, chordStart) ∈ range j₀)\n    (h₁ : ∀ s, u (s, chordFinish) ∈ range j₁)\n    (F G : CobordismFixedBoundaryAmbientFrame i u) (BF BG : ℝ)\n    (hF : ∀ z ∈ Floer.closedStrip,\n      ‖fderivWithin ℝ (stripMap F.matrix) Floer.closedStrip z‖ ≤ BF)\n    (hG : ∀ z ∈ Floer.closedStrip,\n      ‖fderivWithin ℝ (stripMap G.matrix) Floer.closedStrip z‖ ≤ BG) :\n    StripFibreMap (cobordismFixedBoundaryTracePlanes j₀ j₁ u F.frame h₀ h₁)\n      (cobordismFixedBoundaryTracePlanes j₀ j₁ u G.frame h₀ h₁)",
+      "header_sha256": "8d70bad59916549bfe9d6272d31774a7b0dbf002298a55b2bf5e50363939cdb7",
+      "complete_command_sha256": "07103fcb8e6ebcd988dc42b0204fe67c69601d2080c028bf74db64e386965412",
+      "definition_command": "def ambientFrameFibreMap\n    (j₀ : SmoothEmbedding I₀ I ∞ N₀ M) (j₁ : SmoothEmbedding I₁ I ∞ N₁ M)\n    (h₀ : ∀ s, u (s, chordStart) ∈ range j₀)\n    (h₁ : ∀ s, u (s, chordFinish) ∈ range j₁)\n    (F G : CobordismFixedBoundaryAmbientFrame i u) (BF BG : ℝ)\n    (hF : ∀ z ∈ Floer.closedStrip,\n      ‖fderivWithin ℝ (stripMap F.matrix) Floer.closedStrip z‖ ≤ BF)\n    (hG : ∀ z ∈ Floer.closedStrip,\n      ‖fderivWithin ℝ (stripMap G.matrix) Floer.closedStrip z‖ ≤ BG) :\n    StripFibreMap (cobordismFixedBoundaryTracePlanes j₀ j₁ u F.frame h₀ h₁)\n      (cobordismFixedBoundaryTracePlanes j₀ j₁ u G.frame h₀ h₁) where\n  toFun := ambientFrameChange F G\n  smooth := (ambientFrameChange_memLp F G BF BG hF hG).1\n  valueBound := (ambientFrameChange_memLp F G BF BG hF hG).2.1\n  jetBound := (ambientFrameChange_memLp F G BF BG hF hG).2.2\n  mapsPlanes := fun s ↦ ⟨\n    fun _ hv ↦ (ambientFrameChange_mem_tracePlane j₀ j₁ h₀ h₁ F G false s _).2 hv,\n    fun _ hv ↦ (ambientFrameChange_mem_tracePlane j₀ j₁ h₀ h₁ F G true s _).2 hv⟩\n\n/-- Actual inverse maps on the original weighted completions, with the\nunchanged weight and exact full product-rule jet action.  The two matrix\nfirst-jet bounds are geometric inputs, not gauge or inverse premises. -/\n"
+    },
+    {
+      "name": "JainFirst.Pairwise.exists_ambientFrame_completedEquivalences",
+      "owner": "JainFirst.Pairwise.CobordismFixedBoundaryAmbientFrameGauge",
+      "kind": "theorem",
+      "private": false,
+      "source_command_kind": "theorem",
+      "local_attribute": false,
+      "line": 222,
+      "header": "theorem exists_ambientFrame_completedEquivalences\n    (j₀ : SmoothEmbedding I₀ I ∞ N₀ M) (j₁ : SmoothEmbedding I₁ I ∞ N₁ M)\n    (h₀ : ∀ s, u (s, chordStart) ∈ range j₀)\n    (h₁ : ∀ s, u (s, chordFinish) ∈ range j₁)\n    (F G : CobordismFixedBoundaryAmbientFrame i u) (BF BG : ℝ)\n    (hF : ∀ z ∈ Floer.closedStrip,\n      ‖fderivWithin ℝ (stripMap F.matrix) Floer.closedStrip z‖ ≤ BF)\n    (hG : ∀ z ∈ Floer.closedStrip,\n      ‖fderivWithin ℝ (stripMap G.matrix) Floer.closedStrip z‖ ≤ BG)\n    (δ : ℝ) (hδ : 0 ≤ δ) (p : ℝ≥0∞) [Fact (1 ≤ p)] :\n    let P := cobordismFixedBoundaryTracePlanes j₀ j₁ u F.frame h₀ h₁\n    let Q := cobordismFixedBoundaryTracePlanes j₀ j₁ u G.frame h₀ h₁\n    ∃ (A : StripFibreMap P Q) (B : StripFibreMap Q P)\n      (e : StripW1p δ P p ≃L[ℝ] StripW1p δ Q p)\n      (t : StripLp (E := E) p ≃L[ℝ] StripLp (E := E) p),\n      A.toFun = ambientFrameChange F G ∧ B.toFun = ambientFrameChange G F ∧\n      e.toContinuousLinearMap = A.sourceMap δ p ∧\n      e.symm.toContinuousLinearMap = B.sourceMap δ p ∧\n      t.toContinuousLinearMap = A.targetMap p ∧\n      t.symm.toContinuousLinearMap = B.targetMap p ∧\n      (∀ v : StripW1p δ P p, (e v).val =ᵐ[μStrip] fun z ↦\n        stripFibreJetField (ambientFrameChange F G) z (v.val z)) ∧\n      (∀ f : StripLp (E := E) p, t f =ᵐ[μStrip] fun z ↦\n        ambientFrameChange F G z (f z))",
+      "header_sha256": "b566bcefa3832f4a38de39cf4fbef36cdd4e10b56aa4b403983406b30dae2b79",
+      "complete_command_sha256": "91e9c21b29dc1e995e21835fecc26f06ab1e1c4e280abc12e4e755a38c27b73b"
+    }
+  ],
+  "proof_local_instance_bindings": [
+    {
+      "line": 123,
+      "source": "  letI : FiniteDimensional ℝ (E →L[ℝ] W) := ContinuousLinearMap.finiteDimensional"
+    },
+    {
+      "line": 246,
+      "source": "  letI : CompleteSpace E := FiniteDimensional.completeSpace ℝ E"
+    }
+  ]
+}

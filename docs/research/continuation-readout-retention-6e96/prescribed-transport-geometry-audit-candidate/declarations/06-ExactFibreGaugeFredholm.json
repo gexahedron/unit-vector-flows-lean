@@ -1,0 +1,36 @@
+{
+  "schema": "complete-written-owner-contracts-v1",
+  "qualification": "Source-written inventory and complete written headers, not emitted Lean types. The fresh actual-origin audit prints the complete elaborated types and all explicitly required definition bodies.",
+  "module": "JainFirst.Native.StripAnalysis.ExactFibreGaugeFredholm",
+  "imports": [
+    {
+      "module": "JainFirst.Native.StripAnalysis.FibreGaugeConjugacy",
+      "line": 3,
+      "command": "public import JainFirst.Native.StripAnalysis.FibreGaugeConjugacy"
+    }
+  ],
+  "declarations": [
+    {
+      "name": "JainFirst.Native.StripAnalysis.fredholm_index_stripJetOperator_of_exact_fibreGauge",
+      "owner": "JainFirst.Native.StripAnalysis.ExactFibreGaugeFredholm",
+      "kind": "theorem",
+      "private": false,
+      "source_command_kind": "theorem",
+      "local_attribute": false,
+      "line": 39,
+      "header": "theorem fredholm_index_stripJetOperator_of_exact_fibreGauge\n    (δ : ℝ) (hδ : 0 ≤ δ) (P Q : Bool → ℝ → Submodule ℝ V)\n    (p : ℝ≥0∞) [Fact (1 ≤ p)]\n    (A : StripFibreMap P Q) (B : StripFibreMap Q P)\n    (hBA : ∀ᵐ z ∂μStrip, ∀ v, B.toFun z (A.toFun z v) = v)\n    (hAB : ∀ᵐ z ∂μStrip, ∀ v, A.toFun z (B.toFun z v) = v)\n    (M M' : Lp Coefficient ∞ μStrip)\n    (h : ∀ᵐ z ∂μStrip, ∀ v : V × V × V,\n      M' z (stripFibreJetField A.toFun z v) = A.toFun z (M z v))\n    (hFred : (stripJetOperator δ P p M).IsFredholm) :\n    (stripJetOperator δ Q p M').IsFredholm ∧\n      (stripJetOperator δ Q p M').index = (stripJetOperator δ P p M).index",
+      "header_sha256": "1eab101c53904060a4d6e44425764c9e7fa0226702a6c8a6ca0a3d3d0948f513",
+      "complete_command_sha256": "2e33148459bcc3d6f0d2d66ef211f22fad4aea144a4830d5ed9f77ccc9fd4ce3"
+    }
+  ],
+  "proof_local_instance_bindings": [
+    {
+      "line": 51,
+      "source": "  let : CompleteSpace (StripW1p δ P p) := Submodule.topologicalClosure.completeSpace _"
+    },
+    {
+      "line": 52,
+      "source": "  let : CompleteSpace (StripW1p δ Q p) := Submodule.topologicalClosure.completeSpace _"
+    }
+  ]
+}

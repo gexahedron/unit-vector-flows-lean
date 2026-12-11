@@ -1,0 +1,91 @@
+{
+  "schema": "complete-written-owner-contracts-v1",
+  "qualification": "Source-written inventory and complete written headers, not emitted Lean types. The fresh actual-origin audit prints the complete elaborated types and all explicitly required definition bodies.",
+  "module": "JainFirst.Pairwise.NativePrescribedTransportFrameGauge",
+  "imports": [
+    {
+      "module": "JainFirst.Pairwise.CobordismFixedBoundaryAmbientFrameGauge",
+      "line": 3,
+      "command": "public import JainFirst.Pairwise.CobordismFixedBoundaryAmbientFrameGauge"
+    },
+    {
+      "module": "JainFirst.Unconditional.ContinuationBreakingFrames.BreakingSplice",
+      "line": 4,
+      "command": "public import JainFirst.Unconditional.ContinuationBreakingFrames.BreakingSplice"
+    },
+    {
+      "module": "JainFirst.Pairwise.NativeRelativeContinuationSectionCompactGeometryAttachment",
+      "line": 5,
+      "command": "public import JainFirst.Pairwise.NativeRelativeContinuationSectionCompactGeometryAttachment"
+    },
+    {
+      "module": "JainFirst.Floer.StripDomain",
+      "line": 6,
+      "command": "import all JainFirst.Floer.StripDomain"
+    }
+  ],
+  "declarations": [
+    {
+      "name": "JainFirst.Unconditional.ContinuationBreakingFrames.ChordRotationFlow.prescribedPhysicalRotationField",
+      "owner": "JainFirst.Pairwise.NativePrescribedTransportFrameGauge",
+      "kind": "definition",
+      "private": false,
+      "source_command_kind": "def",
+      "local_attribute": false,
+      "line": 62,
+      "header": "def ChordRotationFlow.prescribedPhysicalRotationField\n    (F : ChordRotationFlow C) (m : C(Square, D → UnitSphere))\n    (Tu : ∀ d, SphereStripTransport (stripSphereCoordinate (C.straightC m) d)) :\n    RotationField m",
+      "header_sha256": "828cd368687982d98bbd99b7e66ee668e5ce168ff618dcd18f37ec7ab433a527",
+      "complete_command_sha256": "ead0524873d4863337f9110b3b0c458e0a55fd1fc340b3b4e079a289382a70cd",
+      "definition_command": "def ChordRotationFlow.prescribedPhysicalRotationField\n    (F : ChordRotationFlow C) (m : C(Square, D → UnitSphere))\n    (Tu : ∀ d, SphereStripTransport (stripSphereCoordinate (C.straightC m) d)) :\n    RotationField m where\n  matrix d := ⟨\n    fun q ↦ F.rot d (q.2 : ℝ) * (Tu d).matrix q * (F.rot d (mid : ℝ))ᵀ,\n    (((F.smooth d).continuous.comp\n      (continuous_subtype_val.comp continuous_snd)).mul (Tu d).matrix.continuous).mul\n        continuous_const⟩\n  orthogonal d q := Submonoid.mul_mem _\n    (Submonoid.mul_mem _ (F.mem d _) ((Tu d).orthogonal q))\n    (transpose_mem_of_mem (F.mem d _))\n  transport d q := by\n    have hTu := (Tu d).transport q\n    rw [stripSphereCoordinate_apply_eq, stripSphereCoordinate_apply_eq] at hTu\n    have hCancel (x : Fin 3 → ℝ) :\n        (F.rot d (mid : ℝ))ᵀ *ᵥ (F.rot d (mid : ℝ) *ᵥ x) = x := by\n      rw [Matrix.mulVec_mulVec, transpose_mul_self_of_mem (F.mem d _), Matrix.one_mulVec]\n    change (F.rot d (q.2 : ℝ) * (Tu d).matrix q * (F.rot d (mid : ℝ))ᵀ) *ᵥ\n      rawPt (m (mid, mid) d) = rawPt (m q d)\n    rw [F.raw_straightC m (mid, mid) d]\n    simp only [← Matrix.mulVec_mulVec, hCancel]\n    rw [hTu]\n    exact (F.raw_straightC m q d).symm\n  smooth d := by\n    have h := (((F.smooth d).comp contDiff_snd).contDiffOn.mul (Tu d).smooth).mul\n      (contDiffOn_const (c := (F.rot d (mid : ℝ))ᵀ))\n    exact h.congr fun z hz ↦ by\n      change F.rot d (chordParameter z.2 : ℝ) *\n          (Tu d).matrix (stripParameter z.1, chordParameter z.2) *\n          (F.rot d (mid : ℝ))ᵀ =\n        F.rot d z.2 * stripMap (Tu d).matrix z * (F.rot d (mid : ℝ))ᵀ\n      rw [show (chordParameter z.2 : ℝ) = z.2 from\n        congrArg Subtype.val (projIcc_of_mem zero_le_one hz)]\n\n/-- The original certified transports and original map bound give the\nmatrix-derivative bound of the prescribed physical frame.  No transport\nor frame is chosen again. -/\n"
+    },
+    {
+      "name": "JainFirst.Unconditional.ContinuationBreakingFrames.ChordRotationFlow.prescribedPhysicalFrame_firstJetBound",
+      "owner": "JainFirst.Pairwise.NativePrescribedTransportFrameGauge",
+      "kind": "theorem",
+      "private": false,
+      "source_command_kind": "theorem",
+      "local_attribute": false,
+      "line": 100,
+      "header": "theorem ChordRotationFlow.prescribedPhysicalFrame_firstJetBound\n    (F : ChordRotationFlow C) (m : C(Square, D → UnitSphere))\n    (hm : ContMDiffOn 𝓘(ℝ, Point) (sphereProductModel D) ∞ (stripMap m) Floer.closedStrip)\n    (Tu : ∀ d, SphereStripTransport (stripSphereCoordinate (C.straightC m) d))\n    (hTu : ∀ d, SphereStripCertifiedTails\n      (stripSphereCoordinate (C.straightC m) d) (Tu d).matrix)\n    {B : ℝ}\n    (hB : ∀ z ∈ Floer.closedStrip,\n      ‖fderivWithin ℝ (fun w ↦ cobordismFixedBoundary_sphereProductInclusion D\n        (stripMap m w)) Floer.closedStrip z‖ ≤ B) :\n    ∃ BF ≥ (0 : ℝ), ∀ z ∈ Floer.closedStrip,\n      ‖fderivWithin ℝ (stripMap (F.prescribedPhysicalRotationField m Tu).ambientFrame.matrix)\n        Floer.closedStrip z‖ ≤ BF",
+      "header_sha256": "f9e350fe89460a2283d0690bde48da1957e7b422a2179afa4ab629f874f67f94",
+      "complete_command_sha256": "2a3c8d53339199bc6f573f48ab8dfd0d5bf5bf14c237e5ff6eaca4c2bba3959c"
+    },
+    {
+      "name": "JainFirst.Unconditional.ContinuationBreakingFrames.retainedPhysicalGeometry_matrix_firstJetBound",
+      "owner": "JainFirst.Pairwise.NativePrescribedTransportFrameGauge",
+      "kind": "theorem",
+      "private": false,
+      "source_command_kind": "theorem",
+      "local_attribute": false,
+      "line": 198,
+      "header": "theorem retainedPhysicalGeometry_matrix_firstJetBound\n    {C : FixedSphereProductReadout j₀ j₁ u δ R}\n    (g : FixedSphereProductReadoutGeometry C) :\n    ∃ B ≥ (0 : ℝ), ∀ z ∈ Floer.closedStrip,\n      ‖fderivWithin ℝ (stripMap g.ambientFrame.matrix) Floer.closedStrip z‖ ≤ B",
+      "header_sha256": "7ba7ef57685c0afc63aedddda87081fc47538a35f524378ad338600c907f106c",
+      "complete_command_sha256": "8ab21f9db1f6ccfeace79bd14a6fa01ac6c180bb581123103291e52bf71940a3"
+    },
+    {
+      "name": "JainFirst.Unconditional.ContinuationBreakingFrames.prescribedFrameGaugeFactFour",
+      "owner": "JainFirst.Pairwise.NativePrescribedTransportFrameGauge",
+      "kind": "theorem",
+      "private": false,
+      "source_command_kind": "instance",
+      "local_attribute": true,
+      "line": 221,
+      "header": "local instance prescribedFrameGaugeFactFour : Fact ((1 : ℝ≥0∞) ≤ 4)",
+      "header_sha256": "83bf15ce460b0c7ef874b2913cf0557b9f177ade5bb1715630c4533e6ddf59ee",
+      "complete_command_sha256": "93a5af568a91c7ee032b1a9a8924443c3c968aedfc698ce1bbe193c9584821f9"
+    },
+    {
+      "name": "JainFirst.Unconditional.ContinuationBreakingFrames.exists_retained_to_prescribedTransport_completedEquivalences",
+      "owner": "JainFirst.Pairwise.NativePrescribedTransportFrameGauge",
+      "kind": "theorem",
+      "private": false,
+      "source_command_kind": "theorem",
+      "local_attribute": false,
+      "line": 227,
+      "header": "theorem exists_retained_to_prescribedTransport_completedEquivalences\n    {A₀ : StripData form} {L₀ L₁ : Set (D → UnitSphere)}\n    {γ : C(ChordInterval, D → UnitSphere)}\n    {V : Type} [NormedAddCommGroup V] [NormedSpace ℝ V]\n    {coordinates : ChordFlowCoordinates A₀ L₀ L₁ γ V}\n    (flow : ChordRotationFlow coordinates)\n    {C : FixedSphereProductReadout j₀ j₁ u δ R}\n    (g : FixedSphereProductReadoutGeometry C)\n    (Tu : ∀ d, SphereStripTransport (stripSphereCoordinate (coordinates.straightC u.map) d))\n    (hTu : ∀ d, SphereStripCertifiedTails\n      (stripSphereCoordinate (coordinates.straightC u.map) d) (Tu d).matrix)\n    (hEnd : ContinuationStripFullEndJets u δ) (hδ : 0 ≤ δ) :\n    let F := (flow.prescribedPhysicalRotationField u.map Tu).ambientFrame\n    let Q := cobordismFixedBoundaryTracePlanes j₀ j₁ u.map F.frame u.atLower u.atUpper\n    ∃ (forward : StripFibreMap C.planes Q) (reverse : StripFibreMap Q C.planes)\n      (e : StripW1p δ C.planes 4 ≃L[ℝ] StripW1p δ Q 4)\n      (t : StripLp (E := D → R²) 4 ≃L[ℝ] StripLp (E := D → R²) 4),\n      forward.toFun = ambientFrameChange g.ambientFrame F ∧\n      reverse.toFun = ambientFrameChange F g.ambientFrame ∧\n      e.toContinuousLinearMap = forward.sourceMap δ 4 ∧\n      e.symm.toContinuousLinearMap = reverse.sourceMap δ 4 ∧\n      t.toContinuousLinearMap = forward.targetMap 4 ∧\n      t.symm.toContinuousLinearMap = reverse.targetMap 4 ∧\n      (∀ v : StripW1p δ C.planes 4, (e v).val =ᵐ[μStrip] fun z ↦\n        stripFibreJetField (ambientFrameChange g.ambientFrame F) z (v.val z)) ∧\n      (∀ f : StripLp (E := D → R²) 4, t f =ᵐ[μStrip] fun z ↦\n        ambientFrameChange g.ambientFrame F z (f z))",
+      "header_sha256": "29cc412308879226b0d6494461de9d4a52ab48b282a3e585f2acfa9b246dda3f",
+      "complete_command_sha256": "19d3d3d6c1265f2102a4cdf03fe823a70a00bffe88a5ab385670c1562305efda"
+    }
+  ],
+  "proof_local_instance_bindings": []
+}

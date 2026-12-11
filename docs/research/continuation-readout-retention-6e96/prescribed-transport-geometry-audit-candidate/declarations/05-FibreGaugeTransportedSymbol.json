@@ -1,0 +1,74 @@
+{
+  "schema": "complete-written-owner-contracts-v1",
+  "qualification": "Source-written inventory and complete written headers, not emitted Lean types. The fresh actual-origin audit prints the complete elaborated types and all explicitly required definition bodies.",
+  "module": "JainFirst.Native.StripAnalysis.FibreGaugeTransportedSymbol",
+  "imports": [
+    {
+      "module": "JainFirst.Native.StripAnalysis.FibreGaugeConjugacy",
+      "line": 3,
+      "command": "public import JainFirst.Native.StripAnalysis.FibreGaugeConjugacy"
+    },
+    {
+      "module": "TauCeti.MeasureTheory.Function.Lp.Operator.LpMultiplication",
+      "line": 4,
+      "command": "public import TauCeti.MeasureTheory.Function.Lp.Operator.LpMultiplication"
+    },
+    {
+      "module": "JainFirst.Native.StripAnalysis.FibrePartition",
+      "line": 5,
+      "command": "import all JainFirst.Native.StripAnalysis.FibrePartition"
+    }
+  ],
+  "declarations": [
+    {
+      "name": "JainFirst.Native.StripAnalysis.StripFibreMap.transportedSymbol",
+      "owner": "JainFirst.Native.StripAnalysis.FibreGaugeTransportedSymbol",
+      "kind": "definition",
+      "private": false,
+      "source_command_kind": "def",
+      "local_attribute": false,
+      "line": 49,
+      "header": "def transportedSymbol (M : Lp Coefficient ∞ μStrip) : Lp Coefficient ∞ μStrip",
+      "header_sha256": "cf71efbc4bae95a12450b6cbfed1c00e8f047758f042a65a3d670084f13b4204",
+      "complete_command_sha256": "64720cc359a00a78d7e7bb2166661837e0eb30239851240705542991ae8ef916",
+      "definition_command": "def transportedSymbol (M : Lp Coefficient ∞ μStrip) : Lp Coefficient ∞ μStrip :=\n  (ContinuousLinearMap.compL ℝ Jet V V).holderL μStrip ∞ ∞ ∞\n    (A.valueBound.toLp A.toFun)\n    ((ContinuousLinearMap.compL ℝ Jet Jet V).holderL μStrip ∞ ∞ ∞ M\n      (B.jetBound.toLp (stripFibreJetField B.toFun)))\n\n/-- The constructed L-infinity symbol has the exact raw product-rule\nformula, not only an equality on the smooth core. -/\n"
+    },
+    {
+      "name": "JainFirst.Native.StripAnalysis.StripFibreMap.transportedSymbol_ae",
+      "owner": "JainFirst.Native.StripAnalysis.FibreGaugeTransportedSymbol",
+      "kind": "theorem",
+      "private": false,
+      "source_command_kind": "theorem",
+      "local_attribute": false,
+      "line": 57,
+      "header": "theorem transportedSymbol_ae (M : Lp Coefficient ∞ μStrip) :\n    A.transportedSymbol B M =ᵐ[μStrip] fun z ↦\n      (A.toFun z).comp ((M z).comp (stripFibreJetField B.toFun z))",
+      "header_sha256": "e830994180d8c62b0fed2f548d04b6056ebd23459cc7b4a1d930dce159deec52",
+      "complete_command_sha256": "850215205c6feb22cbcb7827139abbcdc91c4964cdb9d6eb91de58e4c3955bef"
+    },
+    {
+      "name": "JainFirst.Native.StripAnalysis.StripFibreMap.transportedSymbol_eq_geometricJet",
+      "owner": "JainFirst.Native.StripAnalysis.FibreGaugeTransportedSymbol",
+      "kind": "theorem",
+      "private": false,
+      "source_command_kind": "theorem",
+      "local_attribute": false,
+      "line": 82,
+      "header": "theorem transportedSymbol_eq_geometricJet\n    (M : Lp Coefficient ∞ μStrip) (J K : Point → Jet → V)\n    (hM : ∀ᵐ z ∂μStrip, ∀ j : Jet, M z j = J z j)\n    (hReverse : ∀ᵐ z ∂μStrip, ∀ j : Jet,\n      J z (stripFibreJetField B.toFun z j) = B.toFun z (K z j))\n    (hAB : ∀ᵐ z ∂μStrip, ∀ v : V, A.toFun z (B.toFun z v) = v) :\n    ∀ᵐ z ∂μStrip, ∀ j : Jet, A.transportedSymbol B M z j = K z j",
+      "header_sha256": "8667b3e20529d3497e665e1f8ccf650931d328129cbfa88cde169f911acb4e53",
+      "complete_command_sha256": "c784cef6d2f8e30176882a9bcff78a852bf4424b81895837d9c4e5094fa00225"
+    },
+    {
+      "name": "JainFirst.Native.StripAnalysis.stripJetOperator_transportedSymbol",
+      "owner": "JainFirst.Native.StripAnalysis.FibreGaugeTransportedSymbol",
+      "kind": "theorem",
+      "private": false,
+      "source_command_kind": "theorem",
+      "local_attribute": false,
+      "line": 96,
+      "header": "theorem stripJetOperator_transportedSymbol\n    (δ : ℝ) (P Q : Bool → ℝ → Submodule ℝ V)\n    (p : ℝ≥0∞) [Fact (1 ≤ p)]\n    (A : StripFibreMap P Q) (B : StripFibreMap Q P)\n    (M : Lp Coefficient ∞ μStrip) :\n    stripJetOperator δ Q p (A.transportedSymbol B M) =\n      (A.targetMap p).comp\n        ((stripJetOperator δ P p M).comp (B.sourceMap δ p))",
+      "header_sha256": "07978cbf00cb2a5782b4c4c071e2d25ceb0184008d8242c9494c60a14a9f5c31",
+      "complete_command_sha256": "1c41313094bf1d1904e3091f3a03c95f34c370b1837d5fb8666fe98c66e49dfd"
+    }
+  ],
+  "proof_local_instance_bindings": []
+}

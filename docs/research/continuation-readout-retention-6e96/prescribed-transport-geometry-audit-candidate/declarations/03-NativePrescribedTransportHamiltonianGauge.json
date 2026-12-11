@@ -1,0 +1,108 @@
+{
+  "schema": "complete-written-owner-contracts-v1",
+  "qualification": "Source-written inventory and complete written headers, not emitted Lean types. The fresh actual-origin audit prints the complete elaborated types and all explicitly required definition bodies.",
+  "module": "JainFirst.Pairwise.NativePrescribedTransportHamiltonianGauge",
+  "imports": [
+    {
+      "module": "JainFirst.Pairwise.NativePrescribedTransportFrameGauge",
+      "line": 3,
+      "command": "public import JainFirst.Pairwise.NativePrescribedTransportFrameGauge"
+    },
+    {
+      "module": "JainFirst.Floer.V4.PairExistence.SpatialTubeHamiltonianIntertwining",
+      "line": 4,
+      "command": "public import JainFirst.Floer.V4.PairExistence.SpatialTubeHamiltonianIntertwining"
+    },
+    {
+      "module": "JainFirst.Pairwise.HamiltonianImageContinuationWeightedChain",
+      "line": 5,
+      "command": "public import JainFirst.Pairwise.HamiltonianImageContinuationWeightedChain"
+    },
+    {
+      "module": "JainFirst.Pairwise.CobordismFixedBoundaryNativeTube",
+      "line": 6,
+      "command": "import all JainFirst.Pairwise.CobordismFixedBoundaryNativeTube"
+    },
+    {
+      "module": "JainFirst.Pairwise.HamiltonianImageContinuationWeightedChain",
+      "line": 7,
+      "command": "import all JainFirst.Pairwise.HamiltonianImageContinuationWeightedChain"
+    },
+    {
+      "module": "JainFirst.Floer.ContinuationCore",
+      "line": 8,
+      "command": "import all JainFirst.Floer.ContinuationCore"
+    },
+    {
+      "module": "JainFirst.Floer.V4.PairExistence.SpatialTubeShiftedHamiltonian",
+      "line": 9,
+      "command": "import all JainFirst.Floer.V4.PairExistence.SpatialTubeShiftedHamiltonian"
+    },
+    {
+      "module": "JainFirst.Floer.V4.PairExistence.SpatialStripFirstChainRule",
+      "line": 10,
+      "command": "import all JainFirst.Floer.V4.PairExistence.SpatialStripFirstChainRule"
+    },
+    {
+      "module": "JainFirst.Floer.StripDomain",
+      "line": 11,
+      "command": "import all JainFirst.Floer.StripDomain"
+    },
+    {
+      "module": "TauCeti.Geometry.Symplectic.Manifold.AlmostComplex.Family",
+      "line": 12,
+      "command": "import all TauCeti.Geometry.Symplectic.Manifold.AlmostComplex.Family"
+    }
+  ],
+  "declarations": [
+    {
+      "name": "JainFirst.Unconditional.ContinuationBreakingFrames.prescribedHamiltonianGaugeFactFour",
+      "owner": "JainFirst.Pairwise.NativePrescribedTransportHamiltonianGauge",
+      "kind": "theorem",
+      "private": false,
+      "source_command_kind": "instance",
+      "local_attribute": true,
+      "line": 56,
+      "header": "local instance prescribedHamiltonianGaugeFactFour : Fact ((1 : ℝ≥0∞) ≤ 4)",
+      "header_sha256": "fc24bc7893c01536466b8e9fd945734a2675d07e7874649e3fa8b8a8f1414dac",
+      "complete_command_sha256": "b37dbd17b2a405c03a8b85d25f1f82a29933ff1a1c69d16285b0ad6ee2b8f61e"
+    },
+    {
+      "name": "JainFirst.Unconditional.ContinuationBreakingFrames.shiftedPairResidual_zero_of_autonomousStrip",
+      "owner": "JainFirst.Pairwise.NativePrescribedTransportHamiltonianGauge",
+      "kind": "theorem",
+      "private": true,
+      "source_command_kind": "theorem",
+      "local_attribute": false,
+      "line": 69,
+      "header": "private theorem shiftedPairResidual_zero_of_autonomousStrip\n    (T : SpatialStripTube I (M := M) δ planes)\n    {A : StripData form} {K : ContinuationData form}\n    {L₀ L₁ : Set M} {input output : C(ChordInterval, M)}\n    (u : ContinuationStrip K (fun _ ↦ L₀) (fun _ ↦ L₁) input output)\n    (hK : K = ContinuationData.ofStripData A) (hmap : T.map 0 = u.map)\n    {z : Point} (hz : z ∈ Floer.openStrip) :\n    T.shiftedPairResidual (fun _ : Point ↦ (0 : E)) A z 0 = 0",
+      "header_sha256": "94b258e17f7b1dbf5babc9d9cfc24a44a1fb3f71c116ade6c915365be80b6cf3",
+      "complete_command_sha256": "bae05c027b8d82f2878937f4ee30e619baea7d4f8e103bbbd480605aad2dd604"
+    },
+    {
+      "name": "JainFirst.Unconditional.ContinuationBreakingFrames.ambientFrameChange_eq_zeroTubeFrames",
+      "owner": "JainFirst.Pairwise.NativePrescribedTransportHamiltonianGauge",
+      "kind": "theorem",
+      "private": true,
+      "source_command_kind": "theorem",
+      "local_attribute": false,
+      "line": 108,
+      "header": "private theorem ambientFrameChange_eq_zeroTubeFrames\n    (F G : CobordismFixedBoundaryAmbientFrame i m)\n    (T : SpatialStripTube I (M := M) δ planes)\n    (T' : SpatialStripTube I (M := M) δ planes')\n    (hF : ∀ w v (h0 : (0 : E) ∈ ball 0 T.radius),\n      ((T.tube_frame w 0 h0).symm v : E) =\n        (F.frame (stripParameter w.1, chordParameter w.2) v : E))\n    (hG : ∀ w v (h0 : (0 : E) ∈ ball 0 T'.radius),\n      ((T'.tube_frame w 0 h0).symm v : E) =\n        (G.frame (stripParameter w.1, chordParameter w.2) v : E))\n    (z : Point) (h0 : (0 : E) ∈ ball 0 T.radius)\n    (h0' : (0 : E) ∈ ball 0 T'.radius) :\n    ambientFrameChange F G z =\n      (T'.tube_frame z 0 h0' : E ≃L[ℝ] E).toContinuousLinearMap.comp\n        (T.tube_frame z 0 h0 : E ≃L[ℝ] E).symm.toContinuousLinearMap",
+      "header_sha256": "a93e6b84f0d4e3a70b4db6614d9555274fef164ec4a754124e918851fd7cc20f",
+      "complete_command_sha256": "39a053e1efac9a749584a92c3fcdc7db41dc7fcb0a42c24bcac670c2e1badc1b"
+    },
+    {
+      "name": "JainFirst.Unconditional.ContinuationBreakingFrames.exists_retained_to_prescribedTransport_hamiltonianGauge",
+      "owner": "JainFirst.Pairwise.NativePrescribedTransportHamiltonianGauge",
+      "kind": "theorem",
+      "private": false,
+      "source_command_kind": "theorem",
+      "local_attribute": false,
+      "line": 159,
+      "header": "theorem exists_retained_to_prescribedTransport_hamiltonianGauge\n    {A : StripData form} (hK : K = ContinuationData.ofStripData A)\n    (hσ : form.IsNondegenerate)\n    {A₀ : StripData form} {L₀ L₁ : Set (D → UnitSphere)}\n    {γ : C(ChordInterval, D → UnitSphere)}\n    {V : Type} [NormedAddCommGroup V] [NormedSpace ℝ V]\n    {coordinates : ChordFlowCoordinates A₀ L₀ L₁ γ V}\n    (flow : ChordRotationFlow coordinates)\n    {C : FixedSphereProductReadout j₀ j₁ u δ R}\n    (g : FixedSphereProductReadoutGeometry C)\n    (Tu : ∀ d, SphereStripTransport (stripSphereCoordinate (coordinates.straightC u.map) d))\n    (hTu : ∀ d, SphereStripCertifiedTails\n      (stripSphereCoordinate (coordinates.straightC u.map) d) (Tu d).matrix)\n    (hEnd : ContinuationStripFullEndJets u δ) (hδ : 0 ≤ δ) :\n    let F := (flow.prescribedPhysicalRotationField u.map Tu).ambientFrame\n    let Q := cobordismFixedBoundaryTracePlanes j₀ j₁ u.map F.frame u.atLower u.atUpper\n    ∃ (S : SpatialStripTube (sphereProductModel D) (M := D → UnitSphere) δ Q)\n      (forward : StripFibreMap C.planes Q) (reverse : StripFibreMap Q C.planes)\n      (e : StripW1p δ C.planes 4 ≃L[ℝ] StripW1p δ Q 4)\n      (t : StripLp (E := D → R²) 4 ≃L[ℝ] StripLp (E := D → R²) 4),\n      S.map 0 = u.map ∧\n      (∀ z v (h0 : (0 : D → R²) ∈ ball 0 S.radius),\n        ((S.tube_frame z 0 h0).symm v : D → R²) =\n          (F.frame (stripParameter z.1, chordParameter z.2) v : D → R²)) ∧\n      (∀ b s, S.map b (chordStart, s) = output s ∧\n        S.map b (chordFinish, s) = input s) ∧\n      (∀ b ∈ S.region, ∀ s,\n        S.map b (stripParameter s, chordStart) ∈ range j₀ ∧\n        S.map b (stripParameter s, chordFinish) ∈ range j₁) ∧\n      forward.toFun = ambientFrameChange g.ambientFrame F ∧\n      reverse.toFun = ambientFrameChange F g.ambientFrame ∧\n      e.toContinuousLinearMap = forward.sourceMap δ 4 ∧\n      e.symm.toContinuousLinearMap = reverse.sourceMap δ 4 ∧\n      t.toContinuousLinearMap = forward.targetMap 4 ∧\n      t.symm.toContinuousLinearMap = reverse.targetMap 4 ∧\n      (∀ z v, reverse.toFun z (forward.toFun z v) = v) ∧\n      (∀ z v, forward.toFun z (reverse.toFun z v) = v) ∧\n      (∀ v : StripW1p δ C.planes 4, (e v).val =ᵐ[μStrip] fun z ↦\n        stripFibreJetField forward.toFun z (v.val z)) ∧\n      (∀ f : StripLp (E := D → R²) 4, t f =ᵐ[μStrip] fun z ↦\n        forward.toFun z (f z)) ∧\n      (∀ z ∈ Floer.openStrip, ∀ j : (D → R²) × (D → R²) × (D → R²),\n        S.shiftedPairFirstJet A (fun _ : Point ↦ (0 : D → R²)) z\n            (stripFibreJetField forward.toFun z j) =\n          forward.toFun z\n            (C.tube.shiftedPairFirstJet A (fun _ : Point ↦ (0 : D → R²)) z j)) ∧\n      (∀ z ∈ Floer.openStrip, ∀ j : (D → R²) × (D → R²) × (D → R²),\n        C.tube.shiftedPairFirstJet A (fun _ : Point ↦ (0 : D → R²)) z\n            (stripFibreJetField reverse.toFun z j) =\n          reverse.toFun z\n            (S.shiftedPairFirstJet A (fun _ : Point ↦ (0 : D → R²)) z j))",
+      "header_sha256": "aed4c56802b65519ee4beb5659576b426330abac112af1ac327b17594a0948d3",
+      "complete_command_sha256": "edc81be621848b1c08f470306d703ef7c9e244f21eb1209f8ea93a0e4a99fe9f"
+    }
+  ],
+  "proof_local_instance_bindings": []
+}
