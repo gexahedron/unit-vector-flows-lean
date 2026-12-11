@@ -1,0 +1,150 @@
+{
+  "schema": "halfstrip-twentyfirst-compiler-repair-v1",
+  "status": "SOURCE_ONLY_MINIMAL_ACTUAL_DIAGNOSTIC_REPAIR",
+  "source_base": {
+    "commit": "c8eecb2464688a168bdfb3d65c7046772f6a4099",
+    "tree": "ec58ae94e7c4080086588ac41d0710ea08d1b7fc",
+    "parent": "b2985e75acd284e18759810d23cbf71e447f5caa"
+  },
+  "original": {
+    "path": "JainFirst/Pairwise/NativeContinuationPreglueOrdinaryCentreCovariance.lean",
+    "bytes": 11113,
+    "sha256": "c494be513ba13c7c3bc130ec3018701a7a27b3b077f3d774f4ce0581ad2699b5",
+    "git_blob": "01ef2db7f2b07dae5add8bb8dcceb896902c5957"
+  },
+  "revised": {
+    "path": "JainFirst/Pairwise/NativeContinuationPreglueOrdinaryCentreCovariance.lean",
+    "bytes": 11159,
+    "sha256": "246068e868e4806b6b9055d1f068b5184c762d21a5690b473748348c58e45a2c",
+    "git_blob": "e35d09124212c82001ef15a7663fc42e607268e6"
+  },
+  "diagnostic": {
+    "commit": "b631285ef6da8f6e9f572fc11cd0710b593c730d",
+    "prefix": "docs/validation/continuation-ordinary-halfstrip-symbol-6e96/failed-run-48755010679-attempt1/",
+    "selected": {
+      "path": "SELECTED-DIAGNOSTICS.md",
+      "bytes": 2304,
+      "sha256": "4d1946d09435d5ed3052890d92014e429c62c341ad35485186de6584bd478939",
+      "git_blob": "f30d98aa8663f69bce9f1d659f076d43ecdabc64"
+    },
+    "binding": {
+      "path": "ORIGINAL-FAILURE-BINDING.json",
+      "bytes": 4930,
+      "sha256": "c610b7a753bab1b205b61033dd358c32c6eaa8e887d5e3f69851426839a6801d",
+      "git_blob": "53f00ff829bbdadffe004a2cdadfe356075d8125"
+    },
+    "run": 48755010679,
+    "attempt": 1,
+    "job": 149880089601,
+    "original_job_acquisition_by_this_review": false,
+    "original_payload_exported": false
+  },
+  "observed_failure": "The sole failed owner first reports unknown private stripClosed_mem_nhds in a selective open command, followed by four unknown stripFibreJetField uses in the theorem statement. ReaderCorrectionBound built successfully in the same actual run. No further diagnosis is inferred from unexecuted source.",
+  "substitutions": [
+    {
+      "before": "public import JainFirst.Native.StripAnalysis.StripChartLocalInverse\n",
+      "after": "public import JainFirst.Native.StripAnalysis.StripChartLocalInverse\nimport all JainFirst.Native.BlockF2ClosedCore\n",
+      "count": 1,
+      "positions": [
+        96
+      ],
+      "after_positions": [
+        96
+      ],
+      "purpose": "Directly import all the actual private-helper owner, using the same import/open pattern as the Reader owner that just built."
+    }
+  ],
+  "static_checks": {
+    "whole_forward": true,
+    "whole_inverse": true,
+    "one_line_added": true,
+    "all_existing_bytes_preserved_in_order": true,
+    "public_theorem_header_identical": true,
+    "entire_theorem_and_proof_tail_identical": true,
+    "section_binders_identical": true,
+    "local_instances_identical": true,
+    "options_identical": true,
+    "namespace_and_selective_open_identical": true,
+    "added_project_dependency_already_transitively_imported": true
+  },
+  "primary_sources": [
+    {
+      "path": "JainFirst/Native/BlockF2ClosedCore.lean",
+      "bytes": 11049,
+      "sha256": "cea92d018f3834abf8791ace1eaf150281712d0fff7e59c681c2e9061a429171",
+      "git_blob": "fbc8b1a6264952fe7bb14c33799757e8c6234573"
+    },
+    {
+      "path": "JainFirst/Native/BlockF2FibreFieldTransport.lean",
+      "bytes": 6127,
+      "sha256": "1c3927e701d025527b8e21616ed8c455a6b06fdae729f19739b0bef98541c02c",
+      "git_blob": "3916fd09102fa859c96bc5e5f519f082319a9a7f"
+    },
+    {
+      "path": "JainFirst/Native/StripAnalysis/StripChartLocalInverse.lean",
+      "bytes": 3634,
+      "sha256": "8e492fd971558bc958c5bad50b808f400fc71366035a41a328cc914fade701f6",
+      "git_blob": "c8ceefb7ee8d4780cede030e0d26700728ecf67e"
+    },
+    {
+      "path": "JainFirst/Pairwise/NativeContinuationPreglueOrdinaryReaderCorrectionBound.lean",
+      "bytes": 22784,
+      "sha256": "a85d507b1981598a9d87430f4c74740fe4eb30e778511e3c02faad2871c345df",
+      "git_blob": "6702b7caf02a731278ff036c1dd06b16a6b5addc"
+    },
+    {
+      "path": "JainFirst/Floer/StripDomain.lean",
+      "bytes": 2554,
+      "sha256": "838141116f23eb85b7ba97d6c3c346008fd9a7091818b65c5b822a1e88d22b93",
+      "git_blob": "62cb92abf9466078052440dff701bfe872ce5452"
+    }
+  ],
+  "api_findings": [
+    "At the exact source proof, Native/BlockF2ClosedCore.lean declares private theorem stripClosed_mem_nhds in JainFirst.Native.Slice.Block, with premise z in Floer.openStrip and conclusion Floer.closedStrip in nhds z. The original caller uses precisely that domain and conclusion to retain local inverse identities.",
+    "BlockF2FibreFieldTransport.lean publicly defines @[expose] stripFibreJetField in the same namespace, with the original three-slot derivative product rule. The target owner's existing public import StripChartLocalInverse publicly imports BlockF2FibreFieldTransport.",
+    "BlockF2FibreFieldTransport and the already-built ReaderCorrectionBound each directly import all BlockF2ClosedCore. CentreCovariance previously imported these ancestors but lacked its own direct import-all visibility for the private short name.",
+    "The repair adds only that direct import-all. It leaves the selective open list intact, so both the private neighborhood lemma and public full-jet field can resolve through their actual defining owner. This is an API/visibility correction supported by the actual failed open command, not a change of raw jets or norm estimates.",
+    "BlockF2ClosedCore is already in the original recursive import closure through both the Reader and StripChartLocalInverse -> BlockF2FibreFieldTransport paths. No new logical mathematical dependency, axiom or premise is introduced."
+  ],
+  "contract_scope": {
+    "exact_public_name": "JainFirst.Pairwise.NativeSelectedContinuationReadoutDraft.exists_originalOrdinary_centreCovariance_bound",
+    "preserved": [
+      "same original P/u, G/phi/axes, fixed coefficient A and original ordinary C",
+      "same original weight delta and tube radius",
+      "same effective W/K/full-brane/centre inputs under the universal binder",
+      "same physical germ, exact signed shift and exact-on-strip-data region",
+      "both nonzero physical residual corrections and all full-jet norm factors",
+      "one radius and bound chosen before every centre/W/shift/recovery/point",
+      "all assumptions and proof expressions byte-identical"
+    ],
+    "effective_telescope_change": "None intended or written. Unlike the earlier Reader repair, this repair adds no include/omit and makes no claim about a newly observed elaborated type; the unchanged theorem still requires a genuine fresh compile and contract audit.",
+    "no_conclusion_upgrade": true,
+    "source_command_census": {
+      "explicit_theorem_commands": 1,
+      "explicit_def_commands": 0,
+      "explicit_private_theorem_commands": 0,
+      "named_local_instance_commands": 1,
+      "anonymous_local_instance_commands": 1,
+      "generated_constant_visibility_or_count": "Unchanged source; no generated-count forecast. Existing exhaustive audit remains authoritative."
+    }
+  },
+  "validation": {
+    "javascript_byte_and_hash_checks": true,
+    "native_syntax_or_compiler_execution": false,
+    "fresh_audit_execution": false,
+    "actual_generated_origin_count_known": false,
+    "new_production_owner_change": false,
+    "controller_activation": false
+  },
+  "limits": [
+    "Only the permitted bounded selected diagnostics and their bounded binding are copied. Full original logs, index, archive and raw receipt/audit output remain internal.",
+    "The existing UNCOMPILED RESEARCH CANDIDATE comment is preserved byte-for-byte. This checkpoint does not claim fresh acceptance or full action completion.",
+    "Other eleven halfstrip implementation/audit roots, manifest, parser and all build controls are unchanged and outside this one-owner repair."
+  ],
+  "diff": {
+    "path": "SOURCE-DIFF.patch",
+    "bytes": 469,
+    "sha256": "922ae34296a8d0b4a69cd73a536b0d8d5d4a63ef7cbf5d629396ada6ca02076c",
+    "git_blob": "7929b53561f74515a27b939c9e60db7f2c610769"
+  }
+}

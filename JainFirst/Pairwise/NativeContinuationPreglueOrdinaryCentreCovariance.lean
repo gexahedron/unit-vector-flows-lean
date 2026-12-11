@@ -2,6 +2,7 @@ module
 
 public import JainFirst.Pairwise.NativeContinuationPreglueOrdinaryReaderCorrectionBound
 public import JainFirst.Native.StripAnalysis.StripChartLocalInverse
+import all JainFirst.Native.BlockF2ClosedCore
 
 /-!
 # Comparison with the original ordinary centre coefficient in both directions
