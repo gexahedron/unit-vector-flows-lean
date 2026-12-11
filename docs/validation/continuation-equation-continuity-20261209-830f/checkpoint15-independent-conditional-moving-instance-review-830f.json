@@ -1,0 +1,84 @@
+{
+  "actual_origin_audit_note": "The two properness replacements remove redundant local declarations; the actual-origin audit enumerates private/generated declarations dynamically. Required public head inventory remains365, with no public source header changes.",
+  "author_reports_sha256": {
+    "checkpoint15-moving-jet-proper-recurrence-candidate-830f.json": "69ef5c250b2faa4d231b094c30a326f359e507c92b73ffb46d3d58c0ff335a40",
+    "checkpoint15-moving-original-instance-alignment-candidate-830f.json": "d1f54c0b3c8b7dc3ff316721914e492ba18334a56c6d76f3cce218741ab69b16"
+  },
+  "candidates": [
+    {
+      "all_other_bytes_identical": true,
+      "all_theorem_proof_body_bytes_identical": true,
+      "application_condition": "Apply this individual candidate only if another proof checkpoint is needed and the authoritative checkpoint14 result has not already accepted this module. Preserve an accepted original module even if another module fails.",
+      "applied": false,
+      "candidate_path": "/home/agent/jain-830f/review/candidates/checkpoint15-moving-jet-proper/MovingEquationContinuity.lean",
+      "candidate_sha256": "2996697a63987097ef6d2b469699950a617f989e6ef88b636437c68184e64e93",
+      "diff": "--- frozen\n+++ scratch-candidate\n@@ -49,11 +49,7 @@\n local notation \"Feature\" => Point \u00d7 (\u211d \u00d7 Base)\n local notation \"Jet\" => Feature \u00d7 (Point \u2192L[\u211d] Feature)\n \n-local instance : ProperSpace Jet := by\n-  let _ : FiniteDimensional \u211d (Fibre \u2192L[\u211d] Amb) := ContinuousLinearMap.finiteDimensional\n-  let _ : FiniteDimensional \u211d Feature := inferInstance\n-  let _ : FiniteDimensional \u211d (Point \u2192L[\u211d] Feature) := ContinuousLinearMap.finiteDimensional\n-  exact FiniteDimensional.proper \u211d Jet\n+attribute [local instance] JainFirst.Unconditional.ContinuationBreakingFrames.movingAssemblyJetProper\n \n variable {r : \u211d} {hr : 0 < r} {W : NativeCylindricalTestWindow hr} {forward : Bool}\n   {form : SmoothTwoForm\n",
+      "frozen_before_sha256": "4dcb15a76fe7bec68b155168241dd3df186ab88f1409a4b7749fd2adf90e46f8",
+      "single_exact_replacement_verified": true,
+      "source": "JainFirst/Unconditional/ContinuationEquationContinuity/MovingEquationContinuity.lean",
+      "written_declaration_headers_identical": 4
+    },
+    {
+      "all_other_bytes_identical": true,
+      "all_theorem_proof_body_bytes_identical": true,
+      "application_condition": "Apply this individual candidate only if another proof checkpoint is needed and the authoritative checkpoint14 result has not already accepted this module. Preserve an accepted original module even if another module fails.",
+      "applied": false,
+      "candidate_path": "/home/agent/jain-830f/review/candidates/checkpoint15-moving-jet-proper/MovingClass.lean",
+      "candidate_sha256": "48d42787957c6dedd1fb529dbe99c15588a698d4e8ed581cb18b0db643d75a2f",
+      "diff": "--- frozen\n+++ scratch-candidate\n@@ -45,11 +45,7 @@\n local notation \"Feature\" => Point \u00d7 (\u211d \u00d7 Base)\n local notation \"Jet\" => Feature \u00d7 (Point \u2192L[\u211d] Feature)\n \n-local instance : ProperSpace Jet := by\n-  let _ : FiniteDimensional \u211d (Fibre \u2192L[\u211d] Amb) := ContinuousLinearMap.finiteDimensional\n-  let _ : FiniteDimensional \u211d Feature := inferInstance\n-  let _ : FiniteDimensional \u211d (Point \u2192L[\u211d] Feature) := ContinuousLinearMap.finiteDimensional\n-  exact FiniteDimensional.proper \u211d Jet\n+attribute [local instance] JainFirst.Unconditional.ContinuationBreakingFrames.movingAssemblyJetProper\n \n variable {rW : \u211d} {hrW : 0 < rW}\n \n",
+      "frozen_before_sha256": "ebeabe1dc64d282b040c2bd7d8023f2e41a78997a18f8b12cda447a70d6c7309",
+      "single_exact_replacement_verified": true,
+      "source": "JainFirst/Unconditional/ContinuationEquationContinuity/MovingClass.lean",
+      "written_declaration_headers_identical": 2
+    },
+    {
+      "all_other_bytes_identical": true,
+      "all_theorem_proof_body_bytes_identical": true,
+      "application_condition": "Apply only if checkpoint14 again reports kernel memory consumption at the signed pointwise MovingContinuity identities. A passed module or a different diagnostic does not activate this candidate.",
+      "applied": false,
+      "candidate_path": "/home/agent/jain-830f/review/candidates/checkpoint15-moving-original-instances/MovingContinuity.lean",
+      "candidate_sha256": "4b32207c98b5766d24cfd40585cee2089f73902749bc8a6ab7721685a32b388d",
+      "diff": "--- frozen\n+++ scratch-candidate\n@@ -97,7 +97,13 @@\n local notation \"Feature\" => (Point \u00d7 (\u211d \u00d7 Base))\n local notation \"incl\" => cobordismFixedBoundary_fullAmbientInclusion D\n \n-attribute [local instance] JainFirst.Unconditional.ContinuationBreakingFrames.movingAssemblyJetProper\n+attribute [local instance]\n+  JainFirst.Unconditional.ContinuationBreakingFrames.movingAssemblyBaseNormedGroup\n+  JainFirst.Unconditional.ContinuationBreakingFrames.movingAssemblyBaseNormedSpace\n+  JainFirst.Unconditional.ContinuationBreakingFrames.movingAssemblyFeatureNormedSpace\n+  JainFirst.Unconditional.ContinuationBreakingFrames.movingAssemblyFeatureDerivativeNormedSpace\n+  JainFirst.Unconditional.ContinuationBreakingFrames.movingAssemblyJetNormedSpace\n+  JainFirst.Unconditional.ContinuationBreakingFrames.movingAssemblyJetProper\n \n variable {r : \u211d} {hr : 0 < r} {W : NativeCylindricalTestWindow hr} {forward : Bool}\n   {form : SmoothTwoForm\n",
+      "frozen_before_sha256": "0efde52f98e147b6a4248b41392797343b165ac550e97813db8957a38ea6e7e7",
+      "single_exact_replacement_verified": true,
+      "source": "JainFirst/Unconditional/ContinuationEquationContinuity/MovingContinuity.lean",
+      "written_declaration_headers_identical": 12
+    }
+  ],
+  "checking_run": 48274830151,
+  "elaboration_qualification": {
+    "elaborated_closed_type_identity_verified": false,
+    "reason": "Activating original normed structures can change the instance expressions inserted during elaboration even with byte-identical written headers/proofs. This source review establishes reuse of the original standard structures, not equality of uncompiled elaborated expressions or type fingerprints.",
+    "required_if_applied": "Run the unchanged fresh compiler/audit gates and inspect the resulting complete closed public types and actual-origin axiom output. Preserve original retained family, original weights, planes and physical coordinates.",
+    "source_header_identity_verified": true
+  },
+  "frozen_head": "9a8d1826c43c246a946c948f3aa67218eea7159a",
+  "frozen_repository_unchanged": true,
+  "lean_executed": false,
+  "mathematical_acceptance": false,
+  "original_support_source_sha256": {
+    "JainFirst/Pairwise/CobordismFixedBoundaryRetraction.lean": "0421bec9c983359be1474a373a68601525ea691435cef3fdff64cb8a71be5825",
+    "JainFirst/Unconditional/ContinuationBreakingFrames/Audit.lean": "7d07b94c6440560b61d446925ecbaefe4251cc587b42492742090d29927e6ae0",
+    "JainFirst/Unconditional/ContinuationBreakingFrames/MovingAssembly.lean": "68a8885d2726744befe7db0db59f7c10a370baebad0a80fe772429f53034dc59",
+    "docs/validation/continuation-equation-continuity-20261209-830f/checkpoint11-moving-continuity-repairs.json": "d968b720b058bdc5fa916ceccbd8f08376a1c550390bad1507b45593625bef18"
+  },
+  "original_type_analysis": {
+    "ambient": "((\u2102 \u00d7 (Vec3 \u00d7 Vec3)) \u00d7 (D \u2192 Vec3))",
+    "base": "\u211d \u00d7 (Amb \u00d7 (Fibre \u2192L[\u211d] Amb))",
+    "feature": "(\u211d \u00d7 \u211d) \u00d7 (\u211d \u00d7 Base)",
+    "fibre": "((\u2102 \u00d7 (EuclideanSpace \u211d (Fin 2) \u00d7 EuclideanSpace \u211d (Fin 2))) \u00d7 (D \u2192 EuclideanSpace \u211d (Fin 2)))",
+    "findings": [
+      "The scratch aliases expand to the same original MovingAssembly Base, Feature, Jet, Fibre and Amb, with the same D and Fintype parameters.",
+      "The original Base normed-group and normed-space instances unfold CobordismFixedBoundaryFeatures and infer its existing product/continuous-linear-map structures.",
+      "The original Feature and Jet normed-space instances use Prod.normedSpace. The derivative instance uses ContinuousLinearMap.toNormedSpace with smulCommClass_self; it introduces no rescaling or alternative norm.",
+      "The original movingAssemblyJetProper proves finite-dimensional properness of this exact jet. The two duplicate candidates merely replace newly repeated local proofs by activation of that original existing declaration.",
+      "All six fully qualified names already exist in the original MovingAssembly source and its audit catalogue. The activation adds no mathematical premise, new instance definition, or new public theorem."
+    ],
+    "jet": "Feature \u00d7 ((\u211d \u00d7 \u211d) \u2192L[\u211d] Feature)"
+  },
+  "resource_qualification": "The broad local-instance alignment is a conditional hypothesis about reducing definitional-conversion work. No memory cause, performance improvement, elaboration success or kernel acceptance is established by this review.",
+  "review_result": "Conditional source-level review passes with the stated per-module application conditions and elaboration qualification. No candidate is authorized for unconditional application.",
+  "reviewer": "gap_scout",
+  "schema": "independent-conditional-moving-instance-candidates-review-830f/v1",
+  "source_edits": false
+}

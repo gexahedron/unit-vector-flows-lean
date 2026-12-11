@@ -1,0 +1,100 @@
+{
+  "schema": "diagnosed-compact-explicit-joint-candidate-830f/v1",
+  "author": "gap_scout",
+  "status": "scratch-only candidate, not applied or compiled",
+  "source": "JainFirst/Unconditional/ContinuationEquationContinuity/FramesJetsCompact.lean",
+  "frozen_commit": "61d423b172266fc3e35bd93e93825df144fa6d38",
+  "before_sha256": "7239827a7076e4d193c47f480d1c77aa87b5163aa76b50e42f430e17ed5b4b03",
+  "candidate_path": "/home/agent/jain-830f/review/candidates/checkpoint16-compact-explicit-joint/FramesJetsCompact.lean",
+  "candidate_sha256": "9f6d14513ee378755a20abbd60167b8647039d9b1bc8c2cde5ef9ebede8df9b2",
+  "diagnostic": {
+    "run_id": 48280138139,
+    "log_path": "/home/agent/jain-830f/hosted/run-48280138139/unpacked/run/logs/incremental.log",
+    "log_sha256": "9f46a074cdafe1163b39eee0a5c058553a3b7d121b439a2871fafc67e7a498fe",
+    "errors": [
+      {
+        "line": 208,
+        "column": 9,
+        "kind": "deterministic timeout at isDefEq"
+      },
+      {
+        "line": 211,
+        "column": 2,
+        "kind": "deterministic timeout at tactic execution"
+      },
+      {
+        "line": 311,
+        "column": 9,
+        "kind": "deterministic timeout at whnf"
+      },
+      {
+        "line": 314,
+        "column": 2,
+        "kind": "deterministic timeout at tactic execution"
+      }
+    ],
+    "unchanged_max_heartbeats": 6200000,
+    "earlier_recursive_ext_error": "not present in this run"
+  },
+  "source_analysis": "The first reported timeout in each signed proof is at hT.good within jointSplicedMatrix_eq instantiated with six anonymous data metavariables. The following Prod.ext timeout may reflect the exhausted declaration budget; this is a source-location-based hypothesis, not a proven causal diagnosis.",
+  "repair": "Instantiate exact Y,κ,Tu,Tv,c,ρ and implicit endpoint maps a,b,neck R,strip point z. Materialize the resulting original joint equality as a goal-free hJoint before composing with the evaluated retained matrix_eq via h.trans hJoint. Leave later tuple/readout proof unchanged.",
+  "coordination": "Root independently identified the first failing dependent Good argument and suggested explicit six-data instantiation / separate hJoint. This candidate follows that suggestion and additionally fixes the existing implicit a,b,R,z to the same original values.",
+  "unchanged_declaration_headers": [
+    "tendstoUniformlyOn_of_exteriors",
+    "tendstoUniformlyOn_featureJet_prodMk_fixed",
+    "negativeCompactBaseJoint",
+    "contDiffOn_negativeCompactBaseJoint",
+    "negativeCompactBaseJoint_eq",
+    "contDiffOn_negativeCompactBaseFeatures",
+    "tendstoUniformlyOn_negativeCompactBaseFeatureJet",
+    "tendstoUniformlyOn_negativeCompactFeatureJet",
+    "positiveCompactBaseJoint",
+    "contDiffOn_positiveCompactBaseJoint",
+    "positiveCompactBaseJoint_eq",
+    "contDiffOn_positiveCompactBaseFeatures",
+    "tendstoUniformlyOn_positiveCompactBaseFeatureJet",
+    "tendstoUniformlyOn_positiveCompactFeatureJet"
+  ],
+  "changed_proof_bodies": [
+    "negativeCompactBaseJoint_eq",
+    "positiveCompactBaseJoint_eq"
+  ],
+  "unchanged_data_definitions": [
+    "negativeCompactBaseJoint",
+    "positiveCompactBaseJoint"
+  ],
+  "unchanged": [
+    "all theorem hypotheses and conclusions",
+    "all14 written declaration headers",
+    "both data definitions",
+    "all imports, options, instances and resource settings",
+    "all common gates",
+    "original neck/fixed/good proof witnesses",
+    "negative straight u/w with κ=-R/2 and Tu/Tw",
+    "positive straight w/u with κ=R/2 and Tw/Tu",
+    "original T.flow, chordStart point, midpoint equality and readMap",
+    "public-head inventory"
+  ],
+  "support_bindings": [
+    {
+      "path": "JainFirst/Unconditional/ContinuationEquationContinuity/FrameJointSmooth.lean",
+      "sha256": "386056cf1fad37b3cbd666803df732162087358ac55cf8e1ec6d597105865648"
+    },
+    {
+      "path": "JainFirst/Unconditional/ContinuationEquationContinuity/FramesCanonical.lean",
+      "sha256": "f33b53fd39d5b5f4b131488f30dd00e81e6416308b4d53fe46473c9a24490315"
+    },
+    {
+      "path": "JainFirst/Unconditional/ContinuationBreakingFrames/Assembly.lean",
+      "sha256": "fa5dbcd6e1a93374f5f7664812c373a58fa21cab3411d5c410490e56580496e5"
+    }
+  ],
+  "exact_diff": "--- a/JainFirst/Unconditional/ContinuationEquationContinuity/FramesJetsCompact.lean\n+++ b/JainFirst/Unconditional/ContinuationEquationContinuity/FramesJetsCompact.lean\n@@ -202,10 +202,13 @@\n     funext d\n     have h := DFunLike.congr_fun (hT.matrix_eq R (T.spliced_le R R.property) d)\n       (stripParameter z.1, chordParameter z.2)\n-    simpa only [RotationField.matrixMap, ContinuousMap.coe_mk] using\n-      h.trans (jointSplicedMatrix_eq _ _ _ _ _ _\n-        (hT.neck R (T.spliced_le R R.property)) hT.fixed\n-        (hT.good R (T.spliced_le R R.property)) d hz)\n+    have hJoint := jointSplicedMatrix_eq\n+      (a := C.straightC u.map) (b := C.straightC w.map)\n+      (fun r ↦ C.straightC (negativeBreakingPreglue C w u r)) (fun r ↦ -(r / 2))\n+      T.spliced.Tu T.spliced.Tw (x.val chordStart) T.flow.toRotationFamily\n+      (R := (R : ℝ)) (hT.neck R (T.spliced_le R R.property)) hT.fixed\n+      (hT.good R (T.spliced_le R R.property)) d (z := z) hz\n+    simpa only [RotationField.matrixMap, ContinuousMap.coe_mk] using h.trans hJoint\n   simp only [negativeCompactBaseFeatures, stripMap, cobordismFixedBoundaryFeature,\n     ContinuousMap.coe_mk, negativeCompactBaseJoint]\n   apply Prod.ext\n@@ -305,10 +308,13 @@\n     funext d\n     have h := DFunLike.congr_fun (hT.matrix_eq R (T.spliced_le R R.property) d)\n       (stripParameter z.1, chordParameter z.2)\n-    simpa only [RotationField.matrixMap, ContinuousMap.coe_mk] using\n-      h.trans (jointSplicedMatrix_eq _ _ _ _ _ _\n-        (hT.neck R (T.spliced_le R R.property)) hT.fixed\n-        (hT.good R (T.spliced_le R R.property)) d hz)\n+    have hJoint := jointSplicedMatrix_eq\n+      (a := C.straightC w.map) (b := C.straightC u.map)\n+      (fun r ↦ C.straightC (positiveBreakingPreglue C w u r)) (fun r ↦ r / 2)\n+      T.spliced.Tw T.spliced.Tu (x.val chordStart) T.flow.toRotationFamily\n+      (R := (R : ℝ)) (hT.neck R (T.spliced_le R R.property)) hT.fixed\n+      (hT.good R (T.spliced_le R R.property)) d (z := z) hz\n+    simpa only [RotationField.matrixMap, ContinuousMap.coe_mk] using h.trans hJoint\n   simp only [positiveCompactBaseFeatures, stripMap, cobordismFixedBoundaryFeature,\n     ContinuousMap.coe_mk, positiveCompactBaseJoint]\n   apply Prod.ext\n",
+  "validation": {
+    "no_repo_source_mutation": true,
+    "headers_and_definition_bodies_checked": true,
+    "lean_executed": false,
+    "memory_or_timeout_improvement_claimed": false,
+    "mathematical_acceptance": false
+  }
+}

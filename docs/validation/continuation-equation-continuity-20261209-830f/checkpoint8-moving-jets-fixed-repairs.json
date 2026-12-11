@@ -1,0 +1,68 @@
+{
+  "checkpoint_candidate": 8,
+  "immutable_hosted_checkpoint7": "cd867431d9c20548f24f2960dfebad2f3dadefa7",
+  "review_kind": "Two authorized exact duplicate-defect repairs; no speculative source changes",
+  "path": "JainFirst/Unconditional/ContinuationEquationContinuity/MovingJetsFixed.lean",
+  "before_sha256": "e699216dbe1d4fc0c851262f8889f79e63c53033ee2c14707aecaf917e200cfd",
+  "after_sha256": "e7d1bdfb1de52079fe4366a0ac4d09dde95336af06a37f85fc49f554ea3d86f6",
+  "repairs": [
+    {
+      "original_lines": [
+        41,
+        144,
+        153,
+        161,
+        182,
+        185
+      ],
+      "change": "Remove the parameterized tail notation and expand exactly five uses to (if positive = true then (atTop : Filter ℝ) else atBot).",
+      "duplicated_compiler_cause": {
+        "run_id": 48237676889,
+        "module": "FramesJetsFixed",
+        "line": 46,
+        "diagnostic": "no macro or [quot_precheck] instance for syntax kind Lean.Parser.Term.letMVar found; later tail notation elaboration failures",
+        "fixed_reference": "Current reviewed FramesJetsFixed uses the literal same if-filter."
+      },
+      "semantics": "Only notation expansion; same signed end filters and all original rates/end-jet inputs."
+    },
+    {
+      "original_lines": [
+        196,
+        197,
+        198,
+        199,
+        200
+      ],
+      "change": "Introduce hTs with the literal stripMap T.matrixMap differentiability type, then form the same product derivative using hTs.hasFDerivWithinAt.",
+      "duplicated_compiler_cause": {
+        "run_id": 48237676889,
+        "module": "MovingJetsBound",
+        "line": 103,
+        "diagnostic": "rewrite failed: hD used T.matrixMap (stripParameter x.1,chordParameter x.2) while target used stripMap T.matrixMap",
+        "fixed_reference": "MovingJetsBound checkpoint6 4a25307d7987f6eca93ca5f3aa7f4066d600cecaaf2ea1feb2c4833533366148 compiled in run48240365687; current FramesJetsFixed uses the exact hTs normalization."
+      },
+      "semantics": "Same actual matrix derivative and product norm estimate; no additional smoothness premise."
+    }
+  ],
+  "preservation": {
+    "public_heads": [
+      "exists_zeroHStripEndJets",
+      "zeroHChord_readoutProfile",
+      "movingTransportFeatures_derivative_tails",
+      "movingTransportFeatures_jet_translation",
+      "movingTransportFeatures_jet_bound"
+    ],
+    "public_heads_unchanged": true,
+    "public_conclusions_unchanged_modulo_literal_notation_expansion": true,
+    "all_geometric_inputs_unchanged": true,
+    "only_authorized_exact_replacements": true,
+    "no_import_change": true,
+    "no_linter_suppression": true
+  },
+  "validation": {
+    "no_Lean_process_started": true,
+    "fresh_compilation_required": true,
+    "all_origin_audit_required": true,
+    "action_acceptance_claimed": false
+  }
+}

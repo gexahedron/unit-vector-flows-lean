@@ -1,0 +1,37 @@
+{
+  "created_utc": "2026-12-09T06:39:25.846054+00:00",
+  "author": "/root/gap_scout",
+  "file": "JainFirst/Unconditional/ContinuationEquationContinuity/FramesJetsReadout.lean",
+  "checked_checkpoint": "bae032619fd52564aa03a4fef530fd3e12ccb38a",
+  "checked_run": "48244414883",
+  "before_sha256": "b9a4971df12740f55bca79ae4c6aeb0196b1c2a52df3bf83423eecea8e90ff30",
+  "after_sha256": "7457ceb8094db955c2f84973f71f1e5fef0193709d53f16b6509bb3abfc5d11d",
+  "declaration_headers_unchanged": true,
+  "declaration_count": 11,
+  "changes": [
+    {
+      "diagnostic_line": 52,
+      "diagnostic": "recursive ext generated multiple component/basis goals and did not consume z",
+      "repair": "Use explicit ContinuousLinearMap.ext followed by intro z and the original simp; this proves the same full operator equality pointwise."
+    },
+    {
+      "diagnostic_line": 89,
+      "diagnostic": "hasFDerivAt_const z q takes q as source point",
+      "repair": "Use hasFDerivAt_const q z, matching pinned Mathlib/Analysis/Calculus/FDeriv/Const.lean112: constant value first, source point second."
+    },
+    {
+      "diagnostic_line": 138,
+      "diagnostic": "ha already has dist < rho, so mem_ball rewrite finds no membership",
+      "repair": "Rewrite only Real.dist_eq before taking the non-strict bound."
+    },
+    {
+      "diagnostic_line": 189,
+      "diagnostic": "unused variable z warning in proof lambda",
+      "repair": "Replace that unused binder with _."
+    }
+  ],
+  "mathematical_change": false,
+  "lean_executed": false,
+  "validation_boundary": "Exact hosted-diagnostic repairs only; pending subsequent hosted elaboration. All readout function definitions, theorem hypotheses and full derivative conclusions unchanged.",
+  "diff": "--- checkpoint8/JainFirst/Unconditional/ContinuationEquationContinuity/FramesJetsReadout.lean\n+++ checkpoint9/JainFirst/Unconditional/ContinuationEquationContinuity/FramesJetsReadout.lean\n@@ -50,7 +50,8 @@\n theorem readoutInputDerivative_eq (L : Point \u2192L[\u211d] X) :\n     readoutInputDerivative (Q := Q) L =\n       (0 : Point \u2192L[\u211d] Q).prod ((ContinuousLinearMap.snd \u211d \u211d \u211d).prod L) := by\n-  ext z\n+  apply ContinuousLinearMap.ext\n+  intro z\n   simp [readoutInputDerivative]\n \n theorem continuous_readoutInputDerivative :\n@@ -85,7 +86,7 @@\n   have hz' : ((z.1 + c, z.2) : Point) \u2208 Floer.closedStrip := hz\n   have hd := hasFDerivWithinAt_translate c\n     (((hf.differentiableOn (by simp)) (z.1 + c, z.2) hz'))\n-  have hInput := (hasFDerivAt_const z q).hasFDerivWithinAt.prodMk\n+  have hInput := (hasFDerivAt_const q z).hasFDerivWithinAt.prodMk\n     (hasFDerivAt_snd.hasFDerivWithinAt.prodMk hd)\n   have hD := ((hH.differentiable (by simp))\n     (q, z.2, stripMap f (z.1 + c, z.2))).hasFDerivAt.comp_hasFDerivWithinAt z hInput\n@@ -135,7 +136,7 @@\n   have he := (hc.tendsto a).eventually (Metric.ball_mem_nhds (c a) h\u03c1)\n   filter_upwards [he] with a' ha' z hz\n   have hdist : |c a' - c a| \u2264 \u03c1 := by\n-    rw [mem_ball, Real.dist_eq] at ha'\n+    rw [Real.dist_eq] at ha'\n     exact ha'.le\n   have h := hsmall (c a' - c a) hdist (z.1 + c a, z.2) hz\n   have hshift : ((z.1 + c a, z.2) : Point) + (c a' - c a, 0) = (z.1 + c a', z.2) := by\n@@ -186,7 +187,7 @@\n     TendstoUniformlyOn (fun a' z \u21a6 readoutFirstJet H (q a', z.2, J (z.1 + c a', z.2)))\n       (fun z \u21a6 readoutFirstJet H (q a, z.2, J (z.1 + c a, z.2))) (\ud835\udcdd a) Floer.closedStrip :=\n   tendstoUniformlyOn_readoutFirstJet H hH q hq\n-    (fun a' z \u21a6 J (z.1 + c a', z.2)) (fun _ z hz \u21a6 hB _ hz) a\n+    (fun a' z \u21a6 J (z.1 + c a', z.2)) (fun _ _ hz \u21a6 hB _ hz) a\n     (tendstoUniformlyOn_translatedJet J hJ c hc a)\n \n /-- The unshifted continuation exterior needs only its existing jet bound.\n"
+}
