@@ -3,11 +3,12 @@
 This packet prepares a read-only review of the actual materialization artifact for
 `continuation-analysis--parameter-fredholm`. It does not accept a future artifact.
 
-The corrected publication seed is deliberately unbound; previous seed
+The corrected publication seed is the observed
+`72f4ba03def2f7c0684eb0ce12c7e5cb2abacd1c`; previous seed
 `bb7d57539d78bf991d2fac5d96b61fcdf0b88a9b` remains historical. Exact main
 `9079c649d814ab40ba55617a5706a31fef08f791` and accepted proof
-`5c2b6c836dd548fc1d7125d48ca10e27bcd769c8` remain fixed. All future seed,
-producer, artifact, manifest and enabled materialization-request identities remain null. The request
+`5c2b6c836dd548fc1d7125d48ca10e27bcd769c8` remain fixed. All future producer,
+artifact, manifest and enabled materialization-request identities remain null. The request
 is disabled. The workflow is outside `.github` and also has a false job guard.
 
 ## Reused controls
@@ -108,3 +109,19 @@ successful-step names are unchanged. The corrected seed, provider, artifact,
 manifest and bound materialization-request fields remain null. Claims' separate
 new-module consumer review remains a prerequisite for final source integration;
 this inactive pin preparation does not assert that review or any runtime result.
+
+## Observed corrected seed
+
+The request and inactive workflow now bind root's accepted corrected seed
+`72f4ba03def2f7c0684eb0ce12c7e5cb2abacd1c`, tree
+`c5837f06f1e1ab48584fd8a73a8a4ec17da2e553`, on the ordinary publication branch.
+The exact 391-file accepted evidence storage commit remains
+`0c92a28dc55d7823a0a2bd5de23031219b13cd63`; no evidence bytes or mathematical
+acceptance have changed. Claims' completed current-main consumer compatibility
+is preserved separately at `010d0553145ca0fefca625df930444d0b7559577`.
+
+Relative to c71, this checkpoint changes only the disabled request's seed,
+the inactive workflow's literal seed checkout and this README. The Python source,
+all algorithm/resource gates, six successful-step names and false job guard
+remain unchanged. Actual provider, enabled materialization-request, artifact
+and manifest fields remain unbound until the successful observed materialization.
