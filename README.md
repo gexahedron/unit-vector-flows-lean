@@ -6,11 +6,25 @@ Licensed under the [Apache License, Version 2.0](LICENSE).
 
 Lean formalization of *S²-flows on bridgeless graphs*.
 
+## Current proof status
+
+The active blueprint has **649 actions and 1568 arrows: 609 Formalized, 40 Open and 0 Conditional**. The full theorem remains Open.
+
+The recovered and extended reduction series takes the current integration baseline from **52 to 40 Open actions**, with no new actions. [PR #310](https://github.com/gexahedron/unit-vector-flows-lean/pull/310) preserves eight reviewed deductions and accepts Quadradot's proper-ray proof. [PR #311](https://github.com/gexahedron/unit-vector-flows-lean/pull/311) derives the original composition preglue; [PR #312](https://github.com/gexahedron/unit-vector-flows-lean/pull/312) derives actual homotopy equation passage. The [bubble-extraction deduction](blueprint/evidence/proof-reduction-3282-bubble/README.md) supplies actual nonconstant physical sphere/disc extraction for the same selected relative family, including both boundary cases.
+
+The eleven retired mathematical tasks use existing results with their complete original applications recorded. They are distinct from the one newly accepted proper-ray action; no new specialized homotopy-wrapper compilation is claimed. Original full contracts are archived, and every surviving contract, selected witness and prerequisite closure is preserved. The paper explicitly fixes the initial weight and concentration-threshold choices; complete energy, class, index and global-extraction work remains Open. The [recovered-index audit](blueprint/evidence/proof-reduction-3282-index-review/recovered-index-review.md) and [ordered-level audit](blueprint/evidence/proof-reduction-3282-bubble/ordered-levels-residual-review.md) explain why two further shortcuts were not counted.
+
+The [revised manuscript](paper/v2_simplified_main/s2_flows_bridgeless_graphs.pdf), active blueprint, complete original records, source bindings and independent build/review evidence are included. Action counts measure the active proof plan, not a percentage of mathematical completion.
+
+## Earlier contribution notes
+
+The following entries retain their original integration dates, counts and acceptance scope; references to a then-current graph are historical.
+
 Supplementary [independent identity-face review and input-replay documentation](blueprint/evidence/identity-face-count-969b/README.md) records the unchanged original accepted proof inputs and preserves the earlier integration packets. It leaves the active proof graph and its geometry unchanged.
 
 The [same-family raw disc convergence deduction](docs/validation/disc-raw-full-convergence-ea06/README.md) is now **Conditional** for the same selected local S and its complete face carrier, before choosing a collar. It retains the same P/W/C, physical scale, both sides, node and marked disc. Physical jets and the separately supplied full signed labelled class remain explicit; the existing local same-zero theorems supply native recovery and integrability. Neither jets nor integrability supplies class equality. All five current prerequisites and peer reductions are unchanged; ordinary-stage heads are supporting only.
 
-The current active blueprint has **678 actions and 1654 arrows: 606 Formalized, 71 Open and 1 Conditional**. The [ten-action proof reduction](blueprint/evidence/proof-reduction-7cbd/README.md) removes **6 Open and 4 Conditional actions**, reducing the immediate integration baseline from **82 to 72 unfinished actions**. All five original conditional clauses remain verbatim with their existing Open producers; no new action or status promotion is added. The parallel end-breaking preglue proof is preserved and credited separately. Three freshly checked topology theorems support the exact original compactification deduction; the remaining reductions apply existing results on the original data. The revised paper, complete original contracts, declaration bindings and independent integration checks are recorded in the reduction report.
+At the ten-action reduction checkpoint, the active blueprint had **678 actions and 1654 arrows: 606 Formalized, 71 Open and 1 Conditional**. The [ten-action proof reduction](blueprint/evidence/proof-reduction-7cbd/README.md) removes **6 Open and 4 Conditional actions**, reducing the immediate integration baseline from **82 to 72 unfinished actions**. All five original conditional clauses remain verbatim with their existing Open producers; no new action or status promotion is added. The parallel end-breaking preglue proof is preserved and credited separately. Three freshly checked topology theorems support the exact original compactification deduction; the remaining reductions apply existing results on the original data. The revised paper, complete original contracts, declaration bindings and independent integration checks are recorded in the reduction report.
 
 Earlier, the [nine-obligation continuation reduction](blueprint/evidence/proof-reduction-920f/README.md)
 removes **2 Open and 7 Conditional actions**, taking the fresh main integration
