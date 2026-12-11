@@ -7,7 +7,7 @@ public import JainFirst.Unconditional.DiscScaleFrames.Main
 /-!
 # The selected physical position and scale normalizations
 
-Each row retains two compact averages against the actual node and scale
+Each row retains two compact moments against the actual node and scale
 velocities. Their physical domain consists of maps with a continuous
 inverse field in the original full tube. Their exact pullbacks are
 continuous linear maps on the original measured source. The same chosen

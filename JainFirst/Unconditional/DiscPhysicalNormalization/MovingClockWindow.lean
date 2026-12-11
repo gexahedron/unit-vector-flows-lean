@@ -41,14 +41,14 @@ local notation "Pos" => Ioi (0 : ℝ)
 def discClockWindowScale (a : Pos) : ℝ := a.val / (1 + a.val)
 
 theorem discClockWindowScale_pos (a : Pos) : 0 < discClockWindowScale a :=
-  div_pos a.property (by linarith [a.property])
+  div_pos a.property (add_pos zero_lt_one a.property)
 
 theorem discClockWindowScale_le_one (a : Pos) : discClockWindowScale a ≤ 1 :=
-  (div_le_one (show 0 < 1 + a.val by linarith [a.property])).2 (by linarith)
+  (div_le_one (add_pos zero_lt_one a.property)).2 (by linarith)
 
 theorem continuous_discClockWindowScale : Continuous discClockWindowScale :=
   continuous_subtype_val.div (continuous_const.add continuous_subtype_val)
-    (fun a ↦ ne_of_gt (by linarith [a.property] : 0 < 1 + a.val))
+    (fun a ↦ ne_of_gt (add_pos zero_lt_one a.property))
 
 /-- Physical dilation about the actual attaching point on its original
 boundary edge. It is defined on the whole physical plane. -/
@@ -57,10 +57,10 @@ def discClockDilation (side : Bool) (node r : ℝ) (hr : 0 < r) : Point ≃ₜ P
   invFun p := (node, if side then 1 else 0) + r⁻¹ • (p - (node, if side then 1 else 0))
   left_inv p := by
     simp only [add_sub_cancel_left, smul_smul, inv_mul_cancel₀ hr.ne', one_smul,
-      add_sub_cancel] <;> abel
+      add_sub_cancel]
   right_inv p := by
     simp only [add_sub_cancel_left, smul_smul, mul_inv_cancel₀ hr.ne', one_smul,
-      add_sub_cancel] <;> abel
+      add_sub_cancel]
   continuous_toFun := by fun_prop
   continuous_invFun := by fun_prop
 
@@ -107,7 +107,12 @@ theorem discClockCore_subset_windowBound (side : Bool) (node : ℝ) :
   have hr := Complex.abs_re_le_norm (sideCoordinate side node p)
   have hx : |p.1 - node| < 1 := by
     have h := hr.trans_lt hp.2
-    cases side <;> simp [sideCoordinate_re] at h <;> linarith
+    cases side
+    · simp [sideCoordinate_re] at h
+      linarith
+    · simp [sideCoordinate_re] at h
+      rw [abs_sub_comm node p.1] at h
+      linarith
   refine ⟨?_, hp.1.1.le, hp.1.2.le⟩
   have hh := abs_lt.mp hx
   constructor <;> linarith
@@ -138,7 +143,9 @@ theorem movingDiscCutoff_core (a : Pos) :
     tsupport_comp_subset_preimage (C.bump : Point → ℝ) D.symm.continuous hp
   have hh := discClockDilation_mem_core side node (discClockWindowScale a)
     (discClockWindowScale_pos a) (discClockWindowScale_le_one a) (C.tsupport_core h)
-  simpa only [D.apply_symm_apply] using hh
+  change D (D.symm p) ∈ discClockCore side node at hh
+  rw [D.apply_symm_apply] at hh
+  exact hh
 
 theorem movingDiscCutoff_interior (a : Pos) :
     tsupport (movingDiscCutoff C a) ⊆ openStrip := fun _ hp ↦ (movingDiscCutoff_core C a hp).1
@@ -212,11 +219,18 @@ theorem movingDiscClock_uniformSupport (a : Pos) (j : Fin 2) :
 
 theorem movingDiscClock_smooth (hεL : 0 < εL) (hπ : εL < Real.pi) (a : Pos) (j : Fin 2) :
     ContDiff ℝ ∞ (movingDiscClock C R a j) := by
+  have hEmbed : ContDiffOn ℝ ∞
+      (fun p : Point ↦ ((node, a.val), p)) openStrip :=
+    (contDiff_const.prodMk contDiff_id).contDiffOn
+  have hClock : ContDiffOn ℝ ∞
+      (fun p : Point ↦ discClockField R j ((node, a.val), p)) openStrip :=
+    (contDiffOn_discClockField R hεL hπ j).comp hEmbed
+      (fun _ hp ↦ ⟨⟨mem_univ node, a.property⟩, hp⟩)
+  have hScalar : ContDiffOn ℝ ∞ (fun _ : Point ↦ a.val) openStrip :=
+    contDiffOn_const
   have hField : ContDiffOn ℝ ∞
-      (fun p : Point ↦ a.val • discClockField R j ((node, a.val), p)) openStrip :=
-    contDiffOn_const.smul ((contDiffOn_discClockField R hεL hπ j).comp
-      (contDiff_const.prodMk contDiff_id).contDiffOn
-      (fun _ hp ↦ ⟨⟨mem_univ _, a.property⟩, hp⟩))
+      (fun p : Point ↦ a.val • discClockField R j ((node, a.val), p)) openStrip := by
+    simpa only [Pi.smul_def] using hScalar.smul hClock
   exact hField.contDiff_smul_of_tsupport_subset
     (isOpen_Ioo.preimage continuous_snd) (movingDiscCutoff_smooth C a).contDiffOn
       (movingDiscCutoff_interior C a)
@@ -241,7 +255,9 @@ theorem continuous_movingDiscClock (hεL : 0 < εL) (hπ : εL < Real.pi) (j : F
   by_cases hp : D.symm p.2 ∈ tsupport (C.bump : Point → ℝ)
   · have hpCore := discClockDilation_mem_core side node (discClockWindowScale p.1)
       (discClockWindowScale_pos p.1) (discClockWindowScale_le_one p.1) (C.tsupport_core hp)
-    have hpStrip : p.2 ∈ openStrip := by simpa only [D.apply_symm_apply] using hpCore.1
+    change D (D.symm p.2) ∈ discClockCore side node at hpCore
+    rw [D.apply_symm_apply] at hpCore
+    have hpStrip : p.2 ∈ openStrip := hpCore.1
     have hDomain : ((node, p.1.val), p.2) ∈ discClockDomain :=
       ⟨⟨mem_univ _, p.1.property⟩, hpStrip⟩
     have hClock : ContinuousAt (discClockField R j) ((node, p.1.val), p.2) :=
