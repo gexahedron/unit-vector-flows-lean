@@ -226,16 +226,16 @@ run_cmd do
     seenPrivateRequired := seenPrivateRequired.push sourceName
     unless owners.contains owner do
       throwError m!"Unknown compact geometry private-head owner: {owner}"
-    let matches := fullEnv.constants.fold (init := #[]) fun acc name _ =>
+    let resolvedNames := fullEnv.constants.fold (init := #[]) fun acc name _ =>
       if privateToUserName name == sourceName then
         match fullEnv.getModuleIdxFor? name with
         | some idx =>
           if fullEnv.header.moduleNames[idx.toNat]! == owner then acc.push name else acc
         | none => acc
       else acc
-    unless matches.size == 1 do
+    unless resolvedNames.size == 1 do
       throwError m!"Compact geometry private head must have one actual origin: {sourceName}"
-    let name := matches[0]!
+    let name := resolvedNames[0]!
     unless isPrivateName name do
       throwError m!"Compact geometry named private head is not private: {name}"
     let info := (fullEnv.find? name).get!
@@ -351,16 +351,16 @@ run_cmd do
   for (sourceName, owner) in materialPrivate do
     unless owners.contains owner do
       throwError m!"Unknown compact geometry private-body owner: {owner}"
-    let matches := fullEnv.constants.fold (init := #[]) fun acc name _ =>
+    let resolvedNames := fullEnv.constants.fold (init := #[]) fun acc name _ =>
       if privateToUserName name == sourceName then
         match fullEnv.getModuleIdxFor? name with
         | some idx =>
           if fullEnv.header.moduleNames[idx.toNat]! == owner then acc.push name else acc
         | none => acc
       else acc
-    unless matches.size == 1 do
+    unless resolvedNames.size == 1 do
       throwError m!"Compact geometry private body must have one actual origin: {sourceName}"
-    let name := matches[0]!
+    let name := resolvedNames[0]!
     unless isPrivateName name do
       throwError m!"Compact geometry named private body is not private: {name}"
     if seenContractNames.contains name then
