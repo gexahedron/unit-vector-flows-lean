@@ -106,11 +106,12 @@ theorem selectedMoving_original_forest_coefficient_conservation
             (coefficientView (fun q ↦ selectedTrack_subset_movingCoefficientLower
               G edge hRef Up hUp a WB forward q)
               (u (X.chosen.packing.subsequence (σ n)))).polygonClass =
-            (∑ j : Fin (A.length+1),
+            ((∑ j : Fin (A.length+1),
               signedSquareClass (stripLabels Low Uret) false true
                 (A.matchedLevelSquare C j)
                 (fun x ↦ (A.matchedLevelSquare_labels C j x).1)
-                (fun x ↦ (A.matchedLevelSquare_labels C j x).2)) +
+                (fun x ↦ (A.matchedLevelSquare_labels C j x).2)) :
+              PolygonClass (TopCat.of Target) (stripLabels Low Uret)) +
             ∑ j,X.trees.coefficientNodeClass
               (fun r ↦ selectedTrack_subset_movingCoefficientLower
                 G edge hRef Up hUp a WB forward
@@ -150,7 +151,20 @@ theorem selectedMoving_original_forest_coefficient_conservation
         (stripMap (A.matchedLevelSquare C j)) atTop Floer.closedStrip := by
     intro j
     have h := (hWhole j).congr_right (A.filledLevel_eq_matchedLevelSquare C j)
-    simpa only [signedStripPhysicalMap,Prod.mk_add_mk,add_zero] using h
+    have hRead :
+        (fun n (z : R2) ↦ signedStripPhysicalMap (S.square n)
+          (z+(A.ordered.centre j
+            (X.chosen.τ (X.chosen.retains.select (σ n))),0))) =
+        (fun n (z : R2) ↦ stripMap (S.square n)
+          (z.1+A.ordered.centre j
+            (X.chosen.τ (X.chosen.retains.select (σ n))),z.2)) := by
+      funext n z
+      change stripMap (S.square n) _ = stripMap (S.square n) _
+      apply congrArg (stripMap (S.square n))
+      exact Prod.ext (Prod.fst_add _ _)
+        ((Prod.snd_add _ _).trans (add_zero _))
+    rw [hRead] at h
+    exact h
   obtain ⟨τ,hτ,hClass⟩ :=
     S.original_class_eq_levels_add_nodes_on_strict_refinement
       ret hClosedLo hClosedHi (A.matchedLevelChords C) hOut hIn
