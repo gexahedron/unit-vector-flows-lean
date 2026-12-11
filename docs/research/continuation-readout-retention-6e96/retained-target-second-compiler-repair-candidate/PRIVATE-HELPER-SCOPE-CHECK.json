@@ -1,0 +1,50 @@
+{
+  "schema": "retained-target-repair2-private-helper-scope-check/v1",
+  "status": "PASS bounded source/name-resolution check; no compiler claim",
+  "candidate": "8da5c292dc6376a6bf799bf61f03c39bb8a464a4",
+  "source": {
+    "path": "JainFirst/Pairwise/NativeCompactAutonomousRetainedFredholm.lean",
+    "bytes": 25684,
+    "sha256": "52dea1816cdd5f68c5d59b6191dd198749be42d788a78097c0366b2eaa6d386c",
+    "blob": "04ac6df25c61c507e2434c076c07fe9ebae11a54"
+  },
+  "unchanged_helper": "JainFirst.Pairwise.NativeCompactAutonomousRetainedTarget.exists_restrictedAutonomousRealization",
+  "original_positions": {
+    "namespace": 46,
+    "section_FixedReadout": 90,
+    "private_declaration": 131,
+    "end_FixedReadout": 242,
+    "section_OriginalChoice": 244,
+    "call_in_public_theorem_proof": 395,
+    "end_OriginalChoice": 463,
+    "end_namespace": 465
+  },
+  "facts": [
+    "Declaration and call use the identical spelling in the same module and namespace. The two intervening constructs are sections, not distinct namespaces.",
+    "The helper is called in a theorem proof body, not a public statement. No import is needed to refer to a preceding declaration in this same module.",
+    "Pinned ResolveName.resolveQualifiedName tries the surrounding namespace then resolvePrivateName; the latter checks mkPrivateName of the current module before any imported module. isInaccessiblePrivateName explicitly permits private-scope accesses in the current module.",
+    "Pinned MutualDef elaborates ordinary theorem bodies without the exporting context. The async theorem route also calls that same finishElab path. The surrounding expose section exposes definitions, not ordinary theorem proof bodies.",
+    "The observed unknown helper is consistent with the earlier invalid section-variable elaboration. No independent spelling, import or section-lifetime defect was found. The source candidate therefore leaves its statement and proof wholly unchanged."
+  ],
+  "primary_inputs": [
+    {
+      "repository": "leanprover/lean4",
+      "ref": "v4.36.0",
+      "path": "src/Lean/ResolveName.lean",
+      "bytes": 30755,
+      "sha256": "df2c3c071b53b550ea1fa683a3f1e5c801e6c5be2f8fc7510295ac256ae3d2c0",
+      "git_blob": "8d19be30be0ae2fb224f6cd0b809331cc1cd74d4"
+    },
+    {
+      "repository": "leanprover/lean4",
+      "ref": "v4.36.0",
+      "path": "src/Lean/Elab/MutualDef.lean",
+      "bytes": 77749,
+      "sha256": "4a7931aa49ff563b97d5a062bb3e8202c56f411cec97b456e5ffe734e6afbce8",
+      "git_blob": "697b30d7fe1e618413bb486c33a669e158c16983"
+    }
+  ],
+  "read_scope": "Relevant primary implementation sections read; complete files fetched and hash-bound. No local Lean reproduction or newly emitted declaration information.",
+  "qualification": "This rules out the inspected independent name-scope explanations; it does not prove that every subsequent proof elaborates. The real strict fresh retry remains necessary.",
+  "source_or_controller_changes": false
+}
