@@ -1,0 +1,42 @@
+{
+  "schema": "cylindrical-selected-allstrips-projection-repair-v1",
+  "status": "Source/API correction from exact production definition; no reproduced Lean diagnostic and no compiler acceptance",
+  "old": {
+    "commit": "d292ee2bf31a11125e62b75bb0913118f08ab328",
+    "bundle": "ba52b1596a45169fdeceb68b318e42e35716a048",
+    "bytes": 13089,
+    "lf_lines": 218,
+    "sha256": "53128520891b4d61568faaa50fa8581c3d6371aab26b87e3bcc37476095bee0e",
+    "git_blob": "6e8634d99691fe574fe4feca297eb837005c1f82"
+  },
+  "new": {
+    "bytes": 13105,
+    "lf_lines": 218,
+    "sha256": "07f1c7623df775555a8f6ef80a4910efa43e51bf04a58f2d9fc858501064c25d",
+    "git_blob": "95c08634eb8cd32503c04efd6475bbf5582efb95"
+  },
+  "substitutions": [
+    {
+      "from": "    (Or.inl rfl) (S.outSelect s bCyl) u hRegular.1",
+      "to": "    (Or.inl rfl) (S.outSelect s bCyl) u (hRegular.1.2.2 u)"
+    },
+    {
+      "from": "    (Or.inr ⟨rfl, he⟩) (S.inSelect s he bCyl) u (hRegular.2 he)",
+      "to": "    (Or.inr ⟨rfl, he⟩) (S.inSelect s he bCyl) u ((hRegular.2 he).2.2 u)"
+    }
+  ],
+  "exact_reverse": true,
+  "all_three_public_headers_exact": true,
+  "all_other_source_bytes_exact": true,
+  "production_contract": {
+    "commit": "5ceb6c9142e135eea4224b002142c639a39c1206",
+    "path": "JainFirst/Unconditional/CrossBlock/Interface.lean",
+    "git_blob": "9dfc1130ff1d4b78b4b3354b81ebeff5ddc4502f",
+    "sha256": "4c3f7751921ddfa07e9bc7d1f5626d8a3739370b0c5415b895a1ad20ff1d784c",
+    "definition": "AllStripsRegular δ = 0 < δ ∧ δ < η ∧ ∀ u, LevelRegular ... δ u"
+  },
+  "retained": "Same original u, selected family, original weight and all supplied C/certificate arguments. No new hypotheses, fields, selections or directional inverse assumptions.",
+  "audit_inventory_unchanged": true,
+  "diagnosis_by": "root",
+  "candidate_independent_delta_review": "pending"
+}
