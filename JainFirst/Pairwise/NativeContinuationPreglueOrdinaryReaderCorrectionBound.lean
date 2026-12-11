@@ -77,12 +77,12 @@ private theorem heightTubeAmbientResidual_zero_eq_vertical
       vertical (S.ambientShift ι 0) z 0 (S.pairZerothResidualInFrame P z 0) := by
   have h0 : (0 : Fibre) ∈ ball 0 S.radius := mem_ball_self S.radius_pos
   let y := S.tube (z, 0)
-  let B := S.tube_frame z 0 h0
+  let B : Fibre ≃L[ℝ] Fibre := S.tube_frame z 0 h0
   let L : Fibre →L[ℝ] Ambient := mfderiv Iₛ 𝓘(ℝ, Ambient) ι y
-  let a := mfderiv 𝓘(ℝ, Point) Iₛ (fun q : Point ↦ S.tube (q, 0)) z (1, 0)
-  let b := mfderiv 𝓘(ℝ, Point) Iₛ (fun q : Point ↦ S.tube (q, 0)) z (0, 1)
-  let H₀ := chordVectorField P z.2 y
-  let J := P.complexStructure.tangentEndomorphism (z.2, y)
+  let a : Fibre := mfderiv 𝓘(ℝ, Point) Iₛ (fun q : Point ↦ S.tube (q, 0)) z (1, 0)
+  let b : Fibre := mfderiv 𝓘(ℝ, Point) Iₛ (fun q : Point ↦ S.tube (q, 0)) z (0, 1)
+  let H₀ : Fibre := chordVectorField P z.2 y
+  let J : Fibre →L[ℝ] Fibre := P.complexStructure.tangentEndomorphism (z.2, y)
   have hX : spatialAmbientHeightField D axes (ι y) = L H₀ := by
     rw [spatialAmbientHeightField_eq]
     exact congrArg L ((congrFun (congrFun
@@ -219,6 +219,7 @@ theorem preglueAmbientResidual_eq_native
   rw [← hZ, ← W.zeroth_native z hz 0 (mem_ball_self A.radius_pos)]
   exact preglue_zeroth_vertical_eq_ambientResidual A W hz
 
+omit [DecidableEq E] in
 /-- The preglue correction in the covariance identity is exactly the
 already retained physical reader-residual coefficient. -/
 theorem preglueAmbientReaderCorrection_eq_physical
@@ -293,7 +294,7 @@ theorem actualOffCentreAmbientResidual_eq_native
     simp only [τ₀, τ₁, SpatialStripTube.ambientShift, hq0, hCentre q hq, hqMap]
   have hD₀ (v : Point) : fderiv ℝ (fun q ↦ τ₀ (q, (0 : Fibre))) z v =
       horizontal τ₀ z 0 v := by
-    simpa only [fderiv_const_apply, ContinuousLinearMap.zero_apply, map_zero, add_zero] using
+    simpa only [fderiv_const_apply, zero_apply, map_zero, add_zero] using
       fderiv_tube_section_apply (y := fun _ : Point ↦ (0 : Fibre)) hτ₀
         (differentiableAt_const (0 : Fibre)) v
   have hD₁ (v : Point) : fderiv ℝ (fun q ↦ τ₁ (q, ξ q)) z v =

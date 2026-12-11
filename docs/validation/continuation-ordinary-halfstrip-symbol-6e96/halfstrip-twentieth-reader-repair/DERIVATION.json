@@ -1,0 +1,133 @@
+{
+  "schema": "halfstrip20-reader-exact-source-repair/v1",
+  "status": "UNCOMPILED-source-only-awaiting-independent-review",
+  "author": "root",
+  "original": {
+    "proof": "b2985e75acd284e18759810d23cbf71e447f5caa",
+    "tree": "cadf00d5815eb52e1c7b49947c3e00f9cde07caf",
+    "path": "JainFirst/Pairwise/NativeContinuationPreglueOrdinaryReaderCorrectionBound.lean",
+    "bytes": 22708,
+    "sha256": "bc4393521cd2a6ceab60ba7be09554c90e4ad556e0603689ec40d9b77bde1dfe",
+    "git_blob": "c95b2f5d1383ed773376532ea0aec3b7a17feca7"
+  },
+  "candidate": {
+    "path": "JainFirst/Pairwise/NativeContinuationPreglueOrdinaryReaderCorrectionBound.lean",
+    "bytes": 22784,
+    "sha256": "a85d507b1981598a9d87430f4c74740fe4eb30e778511e3c02faad2871c345df"
+  },
+  "actual_failure": {
+    "selected_checkpoint": "d83f0728d84180ad90591b824c37bd38681ad3b3",
+    "run": 48748032026,
+    "attempt": 1,
+    "job": 149856497887,
+    "producer": "490c593cc81cbd4af7fe2c40ce227b471476ee89",
+    "original_job": {
+      "bytes": 181520,
+      "sha256": "eea7dfa7fc137cd9f9852bd1bc7ee908d685dac921ff402188f2b6e68dbe3bbb"
+    },
+    "original_incremental": {
+      "bytes": 5537,
+      "sha256": "1ec4a7fada2e7e3b83dfff2bae56b7f6bbd6d5615d40e7506625068e8a4eefed",
+      "start_line": 912,
+      "end_line": 969
+    },
+    "selected_contexts": [
+      {
+        "name": "Exact reported rewrite target",
+        "bytes": 311,
+        "sha256": "892419cb2c4d0c9f424d26659a880e6b2fbcaadfa5ca83ee34c93547574b601c",
+        "match": true
+      },
+      {
+        "name": "Exact dependent local types and transparency error",
+        "bytes": 1404,
+        "sha256": "01c5fc686976cf87d72022f8da8f5c1209932729095ff88b1f4101a9c295ffa6",
+        "match": true
+      },
+      {
+        "name": "Exact fatal unused-instance and deprecated-alias warnings",
+        "bytes": 831,
+        "sha256": "75bdd4a1caff061fa61fada08665b7441a6fe715e329777428b88c6d1f96ed2f",
+        "match": true
+      }
+    ]
+  },
+  "exact_transform": {
+    "groups": 7,
+    "positions": 7,
+    "whole_forward_inverse": true,
+    "edits": [
+      {
+        "old": "  let B := S.tube_frame z 0 h0\n",
+        "new": "  let B : Fibre ≃L[ℝ] Fibre := S.tube_frame z 0 h0\n",
+        "scope": "Give the private local frame the literal fixed model domain/codomain.",
+        "count": 1
+      },
+      {
+        "old": "  let a := mfderiv 𝓘(ℝ, Point) Iₛ (fun q : Point ↦ S.tube (q, 0)) z (1, 0)\n",
+        "new": "  let a : Fibre := mfderiv 𝓘(ℝ, Point) Iₛ (fun q : Point ↦ S.tube (q, 0)) z (1, 0)\n",
+        "scope": "Give the private longitudinal vector the literal fixed model type.",
+        "count": 1
+      },
+      {
+        "old": "  let b := mfderiv 𝓘(ℝ, Point) Iₛ (fun q : Point ↦ S.tube (q, 0)) z (0, 1)\n",
+        "new": "  let b : Fibre := mfderiv 𝓘(ℝ, Point) Iₛ (fun q : Point ↦ S.tube (q, 0)) z (0, 1)\n",
+        "scope": "Give the private transverse vector the literal fixed model type.",
+        "count": 1
+      },
+      {
+        "old": "  let H₀ := chordVectorField P z.2 y\n",
+        "new": "  let H₀ : Fibre := chordVectorField P z.2 y\n",
+        "scope": "Give the same original Hamiltonian vector the literal fixed model type.",
+        "count": 1
+      },
+      {
+        "old": "  let J := P.complexStructure.tangentEndomorphism (z.2, y)\n",
+        "new": "  let J : Fibre →L[ℝ] Fibre := P.complexStructure.tangentEndomorphism (z.2, y)\n",
+        "scope": "Give the same original complex endomorphism the literal fixed model domain/codomain.",
+        "count": 1
+      },
+      {
+        "old": "/-- The preglue correction in the covariance identity is exactly the\n",
+        "new": "omit [DecidableEq E] in\n/-- The preglue correction in the covariance identity is exactly the\n",
+        "scope": "Scope away the compiler-reported unused automatically included class binder, leaving the written theorem and proof unchanged.",
+        "count": 1
+      },
+      {
+        "old": "[fderiv_const_apply, ContinuousLinearMap.zero_apply, map_zero, add_zero]",
+        "new": "[fderiv_const_apply, zero_apply, map_zero, add_zero]",
+        "scope": "Use the compiler-requested nondeprecated zero-map application lemma.",
+        "count": 1
+      }
+    ]
+  },
+  "reasoning": [
+    "The original private residual proof explicitly types L over the literal model Fibre, but its inferred local a, b, H0, J and B retain semireducible TangentSpace spellings. The compiler reports its rewrite target is not type-correct at implicit transparency, even though earlier full elaboration accepted the same model identification.",
+    "Give those five private local lets the literal fixed model Fibre domain/codomain used by L. Every right-hand-side expression is unchanged, including the original Hamiltonian and complex structure. This changes no physical vector or map and adds no equality, inverse, regularity or equation hypothesis.",
+    "Scope omit [DecidableEq E] to the single compiler-identified public reader equality. The written declaration and proof are untouched; its previously automatically included unused class binder is intentionally removed. No linter option is disabled.",
+    "Replace the deprecated ContinuousLinearMap.zero_apply alias at the actual zero-section derivative simplification with the compiler-requested zero_apply name; no derivative formula is changed."
+  ],
+  "preserved": {
+    "all_seven_written_declaration_contracts": true,
+    "public_definitions": 1,
+    "public_theorems": 5,
+    "private_theorems": 1,
+    "ordinaryCommonMetricReader_body": true,
+    "all_imports_and_options": true,
+    "all_other_owners_audit_parser_manifest_build_controls": true,
+    "original_C_T_W_axes_Hamiltonian_weight_planes_radius_states_and_quantifiers": true,
+    "new_assumption": false,
+    "sorry_or_new_axiom": false,
+    "source_delta": "Five private local type annotations, one scoped unused-class omission, and one proof simplifier alias only."
+  },
+  "validation": {
+    "counted_literal_occurrences": true,
+    "complete_inverse_recreates_original": true,
+    "selected_original_contexts_independently_rehashed": true,
+    "native_execution": false,
+    "Lean_compilation": false,
+    "elaborated_contract_audit": false,
+    "current_acceptance": false,
+    "whole_action": "Open"
+  }
+}
