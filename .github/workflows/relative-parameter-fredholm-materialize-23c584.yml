@@ -74,6 +74,71 @@ jobs:
             --request "$GITHUB_WORKSPACE/publication-control/$REQUEST_RELATIVE_PATH" \
             --request-sha256 "$REQUEST_SHA256" \
             --output "$RUNNER_TEMP/relative-fredholm-blueprint-preparation"
+      - name: Export complete bounded failure diagnostics
+        id: failure_diagnostics
+        if: ${{ failure() }}
+        shell: bash
+        run: |
+          python -B - <<'PY'
+          import base64, hashlib, json, os, pathlib
+          root = pathlib.Path(os.environ['RUNNER_TEMP']) / 'relative-fredholm-blueprint-preparation'
+          names = ('_materializer-driver.log', '_materialization/blueprint-build.log',
+                   '_materialization/comparison.log')
+          info = {'acceptance': 'none', 'files': {}, 'absent': [], 'overflow': [], 'invalid': []}
+          bodies = {}
+          for name in names:
+              path = root / name
+              if not path.exists():
+                  info['absent'].append(name)
+                  continue
+              if path.is_symlink() or not path.is_file() or not path.resolve().is_relative_to(root.resolve()):
+                  info['invalid'].append(name)
+                  continue
+              size = path.stat().st_size
+              if size > 2 * 1024**2:
+                  info['overflow'].append({'path': name, 'bytes': size, 'maximum': 2 * 1024**2})
+                  continue
+              raw = path.read_bytes()
+              if len(raw) != size or path.stat().st_size != size:
+                  info['invalid'].append(name)
+                  continue
+              bodies[name] = raw
+              info['files'][name] = {'bytes': len(raw), 'sha256': hashlib.sha256(raw).hexdigest()}
+          if info['overflow'] or info['invalid'] or not bodies:
+              print('FREDHOLM_MATERIALIZATION_FAILURE_REPORT ' + json.dumps(info, sort_keys=True))
+              raise SystemExit(1)
+          frames = ['FREDHOLM_MATERIALIZATION_FAILURE_BEGIN ' + json.dumps(info, sort_keys=True)]
+          for name, raw in bodies.items():
+              for offset in range(0, len(raw), 8192):
+                  chunk = raw[offset:offset + 8192]
+                  frames.append('FREDHOLM_MATERIALIZATION_FAILURE_CHUNK ' + json.dumps({
+                      'path': name, 'offset': offset, 'bytes': len(chunk),
+                      'sha256': hashlib.sha256(chunk).hexdigest(),
+                      'base64': base64.b64encode(chunk).decode()}, sort_keys=True))
+          frames.append('FREDHOLM_MATERIALIZATION_FAILURE_END ' + json.dumps({
+              'files': info['files'], 'absent': info['absent'],
+              'complete_present_files': True, 'acceptance': 'none'}, sort_keys=True))
+          framed = '\n'.join(frames) + '\n'
+          if len(framed.encode()) > 4 * 1024**2:
+              info['overflow'].append({'path': 'complete-console-export',
+                                       'bytes': len(framed.encode()), 'maximum': 4 * 1024**2})
+              print('FREDHOLM_MATERIALIZATION_FAILURE_REPORT ' + json.dumps(info, sort_keys=True))
+              raise SystemExit(1)
+          print(framed, end='')
+          PY
+      - name: Retain the same complete failure diagnostics
+        if: ${{ failure() && steps.failure_diagnostics.outcome == 'success' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: relative-fredholm-blueprint-failure-diagnostics-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/relative-fredholm-blueprint-preparation/_materializer-driver.log
+            ${{ runner.temp }}/relative-fredholm-blueprint-preparation/_materialization/blueprint-build.log
+            ${{ runner.temp }}/relative-fredholm-blueprint-preparation/_materialization/comparison.log
+          if-no-files-found: error
+          include-hidden-files: true
+          compression-level: 6
+          retention-days: 7
       - name: Retain complete bytes for independent publication review
         uses: actions/upload-artifact@v4
         with:
