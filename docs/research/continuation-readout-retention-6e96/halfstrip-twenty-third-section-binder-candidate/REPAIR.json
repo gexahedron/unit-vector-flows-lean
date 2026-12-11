@@ -1,0 +1,178 @@
+{
+  "schema": "jain-halfstrip-section-binder-hygiene-candidate/v1",
+  "status": "SOURCE-BASED DIAGNOSIS AND MINIMAL REPAIR CANDIDATE; HOSTED RETRY REQUIRED",
+  "authorship": "evidence_review authored this candidate. This is not an independent review of its own source change.",
+  "proof_parent": "be884fb1a713734dfc59db85e86a78aec301ebfe",
+  "parent_tree": "ae55f3fc8efbb09b1c3cdac75f769fd6a9d7e5bc",
+  "logical_owner": "JainFirst/Pairwise/NativeContinuationPreglueOrdinaryCentreCovariance.lean",
+  "old_source": {
+    "bytes": 11190,
+    "sha256": "43e03b9343e2ceff9a5cfdcbd6a7ff491ccdf3246a35ecc7c54277e339b8d12f",
+    "blob": "c221a181215f05a1cbe95e9e9806a6d00398ce96"
+  },
+  "candidate_source": {
+    "bytes": 11474,
+    "sha256": "6fb312430591e84ab041389b58231bc8cef725274d802d0eae4a51c33cb5e1f9",
+    "blob": "b06a64b717446b167f6adb958e05ddef0a39bb4b"
+  },
+  "original_run": {
+    "run_id": 48769313810,
+    "attempt": 1,
+    "job_id": 149929049755,
+    "producer": "4ed81c29d982fd847014dab066309aaacac183e1",
+    "status": "terminal failure",
+    "evidence_ref": "4ca4584a25cf528b5e69b23a75129b7ef9cfc521",
+    "selected_diagnostics": {
+      "bytes": 4106,
+      "sha256": "8859cce28f540c595b7c4be500d347709c6ad98241c556a0ba524987af890c6d",
+      "blob": "062e6899bc0f890745467b9dc5a13b5111e70633"
+    },
+    "binding": {
+      "bytes": 10572,
+      "sha256": "cf36abfab740f7ff4c8f02abe690a91258fc661c6531cd9b8e94bf7bcc2d71d2",
+      "blob": "e6b1aa91df701f88bd980291e9ed90e6d30fbd44"
+    },
+    "full_originals": "Retained internally by compile_monitor. No duplicate full-job acquisition or raw payload export by this investigation."
+  },
+  "actual_observations": [
+    "Exact indexed CentreCovariance source matched the immutable proof/workflow hash.",
+    "The owner produced hH-unused and never-executed warnings across its entire proof. The only four ordinary Lean errors were downstream unknown-name/rcases failures in HalfStripSymbol.",
+    "The exact scoped Elab.async false insertion was present. Repeating it cannot by itself explain or cure a section-binder replay defect.",
+    "Monitor inspected its retained original command: -o/-i/-c/--setup/--json, no --incr-save or --incr-load, and no killed/signal/unexpected exit report in the indexed incremental. This investigation did not inspect the uncopied setup JSON."
+  ],
+  "established_pinned_mechanisms": [
+    {
+      "path": "src/Lean/Elab/Command.lean",
+      "lines": "1047–1064",
+      "finding": "runTermElabM first elaborates ALL scope.varDecls, only afterward populates sectionFVars from varUIds, then calls Core.resetMessageLog before entering the declaration elaborator."
+    },
+    {
+      "path": "src/Lean/Elab/Term/TermElabM.lean",
+      "lines": "2199–2221",
+      "finding": "Captured section identifiers are resolved through ctx.sectionFVars before falling back to global constants."
+    },
+    {
+      "path": "src/Lean/Elab/BuiltinCommand.lean",
+      "lines": "417–431",
+      "finding": "A variable command checks its new binders in the existing scope and later appends their syntax/unique ids. Thus its original check and a later replay do not have the same already-populated sectionFVars context."
+    },
+    {
+      "path": "src/Lean/Elab/MutualDef.lean",
+      "lines": "1522–1575",
+      "finding": "Declaration elaboration calls runTermElabM before the theorem-header/body pipeline, so the replay issue precedes the async/sync split at1236–1243."
+    },
+    {
+      "path": "src/Lean/Elab/Command.lean",
+      "lines": "475–483",
+      "finding": "Abort exceptions are intentionally not logged. The absence of an ordinary visible error is not evidence that all declaration processing completed."
+    },
+    {
+      "path": "Mathlib/Tactic/Linter/UnusedTactic.lean",
+      "lines": "258–292,319–345",
+      "finding": "The unused-tactic linter compares source tactic positions with recorded tactic InfoTree nodes; a missing body tree produces the never-executed diagnosis. It is not a causal diagnosis of async scheduling."
+    },
+    {
+      "path": "src/Lean/Linter/UnusedVariables.lean",
+      "lines": "478–588",
+      "finding": "Variable-use findings derive from recorded references and do not override the absence of a completed declaration."
+    }
+  ],
+  "upstream_primary_reports": [
+    {
+      "url": "https://github.com/leanprover/lean4/issues/2257",
+      "number": 2257,
+      "title": "Declaration silently not added to environment when using local notation",
+      "state_when_fetched": "open",
+      "created_at": "2023-06-05T21:06:48Z",
+      "updated_at": "2025-02-11T14:42:58Z",
+      "scope": "Upstream primary bug report and reproducer. Not a local reproduction under this pinned compiler."
+    },
+    {
+      "url": "https://github.com/leanprover/lean4/issues/2535",
+      "number": 2535,
+      "title": "variable-notation-variable chain breaks hygiene tracking",
+      "state_when_fetched": "open",
+      "created_at": "2023-09-13T13:03:18Z",
+      "updated_at": "2025-01-14T14:36:44Z",
+      "scope": "Upstream primary bug report and reproducer. Not a local reproduction under this pinned compiler."
+    }
+  ],
+  "source_specific_match": {
+    "chain": "variable E → local notation D/Pt/Iₛ/σ/incl capturing E → later section variable block using those aliases",
+    "affected_block_lines": "63–69",
+    "actual_alias_definitions": [
+      "local notation \"D\" => Dart E",
+      "local notation \"Pt\" => (D → UnitSphere)",
+      "local notation \"Iₛ\" => sphereProductModel D",
+      "local notation \"Fibre\" => (D → EuclideanSpace ℝ (Fin 2))",
+      "local notation \"Ambient\" => (D → Vec3)",
+      "local notation \"σ\" => sphereProductForm D",
+      "local notation \"Point\" => (ℝ × ℝ)",
+      "local notation \"Square\" => (ChordInterval × ChordInterval)",
+      "local notation \"ι\" => sphereProductInclusion D",
+      "local notation \"incl\" => cobordismFixedBoundary_sphereProductInclusion D"
+    ],
+    "reasoning": "This is the exact structural class documented in Lean#2535; Lean#2257 documents silent declaration omission for it. The pinned4.36 source still uses the same all-binders-before-registration order. This is strong source evidence, not a new executed reproducer or proof that no further proof errors remain.",
+    "why_retain_aliases_in_theorem": "The normal declaration-header/body callback runs only after sectionFVars has been populated. The patch removes captured notation from the replayed variable declarations, not from ordinary theorem terms."
+  },
+  "exact_change": {
+    "contiguous_blocks": 1,
+    "literal_alias_groups": 4,
+    "literal_alias_positions": 11,
+    "substitutions": [
+      {
+        "old": "Iₛ",
+        "new": "(sphereProductModel (Dart E))",
+        "count": 3
+      },
+      {
+        "old": "Pt",
+        "new": "(Dart E → UnitSphere)",
+        "count": 5
+      },
+      {
+        "old": "σ",
+        "new": "(sphereProductForm (Dart E))",
+        "count": 2
+      },
+      {
+        "old": "incl",
+        "new": "(cobordismFixedBoundary_sphereProductInclusion (Dart E))",
+        "count": 1
+      }
+    ],
+    "old_block": "variable {P : Floer.StripData (I := Iₛ) (M := Pt) σ} {stage : Finset E}\n  {i o : mixedStageChord G P stage} (u : Floer.Strip P i o) {δ : ℝ}\n  {K : Floer.ContinuationData (I := Iₛ) (M := Pt) σ}\n  {lower upper : ChordInterval → Set Pt}\n  {lowerBrane upperBrane : ChordInterval → BraneData Iₛ Pt}\n  {input output : C(ChordInterval, Pt)}\n  (A : FixedCoefficients incl F) (C : CompletedPhysicalSection G φ axes u δ)",
+    "new_block": "variable {P : Floer.StripData (I := (sphereProductModel (Dart E))) (M := (Dart E → UnitSphere)) (sphereProductForm (Dart E))} {stage : Finset E}\n  {i o : mixedStageChord G P stage} (u : Floer.Strip P i o) {δ : ℝ}\n  {K : Floer.ContinuationData (I := (sphereProductModel (Dart E))) (M := (Dart E → UnitSphere)) (sphereProductForm (Dart E))}\n  {lower upper : ChordInterval → Set (Dart E → UnitSphere)}\n  {lowerBrane upperBrane : ChordInterval → BraneData (sphereProductModel (Dart E)) (Dart E → UnitSphere)}\n  {input output : C(ChordInterval, (Dart E → UnitSphere))}\n  (A : FixedCoefficients (cobordismFixedBoundary_sphereProductInclusion (Dart E)) F) (C : CompletedPhysicalSection G φ axes u δ)",
+    "forward_and_reverse": "Executed in JavaScript/V8 against the complete immutable source; exact equality in both directions.",
+    "prefix_suffix_unchanged": true,
+    "theorem_declaration_and_entire_proof_unchanged": {
+      "bytes": 7816,
+      "sha256": "bdd5ed1e91610faa18db84d1cc6efc0af031fcc19c8d98d4d3b34adf4e19d368",
+      "blob": "fda04fc9a8e69c2324421a8fbc6bd83e40506346",
+      "equal": true
+    },
+    "imports_options_local_notations_instances_unchanged": true,
+    "written_named_declaration_heads_unchanged": [
+      "centreCovarianceJetProper",
+      "exists_originalOrdinary_centreCovariance_bound"
+    ],
+    "no_new_premise_or_omitted_binder": true
+  },
+  "mathematical_scope": [
+    "Same original G, φ, axes, P, u, δ, K, lower/upper sets and complete BraneData records, input/output chords, A and C.",
+    "Same hH Hamiltonian equality, one r/B before all actual members/shift/recovery, full forward/reverse jets and residual correction norms.",
+    "No change to any theorem header or proof token; no extra FiniteDimensional, completeness, inverse, Fredholm, residual-zero or desired-bound premise.",
+    "No modification of the imported modules, audit, parser, manifest, controller or donor."
+  ],
+  "gate_scope": {
+    "retain": "The same12 mandatory roots, --wfail incremental build, full owned fresh compilation, exhaustive actual-origin/type/body/axiom audit and receipt validation remain necessary.",
+    "candidate_is_not_acceptance": true,
+    "runtime_decision": "A real retry must establish whether the theorem now elaborates and expose any actual body diagnostics. A green incremental line alone is insufficient for acceptance.",
+    "no_native_execution": true,
+    "no_lean_invocation": true,
+    "no_new_controller": true,
+    "no_activation": true
+  },
+  "payload_scope": "Seven research files only: corrected source, exact diff, authored diagnosis, pinned-primary metadata, README, and the two unchanged already-public bounded diagnostic documents. No full job/incremental/index/audit/archive/checker stdout.",
+  "independent_review_required": "Root owns source review, production promotion, inactive-controller review and any activation."
+}

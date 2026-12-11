@@ -1,0 +1,22 @@
+--- JainFirst/Pairwise/NativeContinuationPreglueOrdinaryCentreCovariance.lean
++++ JainFirst/Pairwise/NativeContinuationPreglueOrdinaryCentreCovariance.lean
+@@ -60,13 +60,13 @@
+   let _ : FiniteDimensional ℝ (Point →L[ℝ] F) := ContinuousLinearMap.finiteDimensional
+   exact FiniteDimensional.proper ℝ (F × (Point →L[ℝ] F))
+ 
+-variable {P : Floer.StripData (I := Iₛ) (M := Pt) σ} {stage : Finset E}
++variable {P : Floer.StripData (I := (sphereProductModel (Dart E))) (M := (Dart E → UnitSphere)) (sphereProductForm (Dart E))} {stage : Finset E}
+   {i o : mixedStageChord G P stage} (u : Floer.Strip P i o) {δ : ℝ}
+-  {K : Floer.ContinuationData (I := Iₛ) (M := Pt) σ}
+-  {lower upper : ChordInterval → Set Pt}
+-  {lowerBrane upperBrane : ChordInterval → BraneData Iₛ Pt}
+-  {input output : C(ChordInterval, Pt)}
+-  (A : FixedCoefficients incl F) (C : CompletedPhysicalSection G φ axes u δ)
++  {K : Floer.ContinuationData (I := (sphereProductModel (Dart E))) (M := (Dart E → UnitSphere)) (sphereProductForm (Dart E))}
++  {lower upper : ChordInterval → Set (Dart E → UnitSphere)}
++  {lowerBrane upperBrane : ChordInterval → BraneData (sphereProductModel (Dart E)) (Dart E → UnitSphere)}
++  {input output : C(ChordInterval, (Dart E → UnitSphere))}
++  (A : FixedCoefficients (cobordismFixedBoundary_sphereProductInclusion (Dart E)) F) (C : CompletedPhysicalSection G φ axes u δ)
+ 
+ set_option Elab.async false in
+ /-- Both comparison directions use the original ordinary centre symbol.
