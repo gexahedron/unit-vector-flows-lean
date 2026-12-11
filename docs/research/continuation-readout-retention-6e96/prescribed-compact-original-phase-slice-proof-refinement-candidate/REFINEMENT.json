@@ -1,0 +1,65 @@
+{
+  "schema": 1,
+  "status": "PROSPECTIVE_PROOF_REFINEMENT_SOURCE_ONLY",
+  "prepared_utc": "2026-12-11 12:23:52 UTC",
+  "parent": "a509fdfb4ec905da78cbc7c59b6f921644ffe6d3",
+  "parent_tree": "6d1a63a143173cd82b9a9a47392d8fe3f1d4c4a6",
+  "original": {
+    "path": "JainFirst/Pairwise/NativeSelectedCompactPrescribedEndpointOriginalPhaseSlice.lean",
+    "bytes": 23570,
+    "sha256": "8fcdb2cdf01cf06b91fe2f7b3b8f2c822bc4d9393bd8fecdff04e725cfe5bc9f",
+    "git_blob": "657cce9ba62cda16685fd78e9ebe6e4433066cf1",
+    "lines": 437
+  },
+  "candidate": {
+    "path": "JainFirst/Pairwise/NativeSelectedCompactPrescribedEndpointOriginalPhaseSlice.lean",
+    "bytes": 23580,
+    "sha256": "443a1fdeac4e2dca302d97f1d07d0a4245f909442f0261a0afbba2af9964ce8e",
+    "git_blob": "fc642564d21c1a74f654807d39e49cd8c8f93f7a",
+    "lines": 436
+  },
+  "edits": [
+    {
+      "occurrences": 1,
+      "before": "  have hZero : (D.comp phase.ker.subtypeL).index = 0 := by\n    rw [hSliceIndex, hIndex]\n    norm_num\n",
+      "after": "  have hZero : (D.comp phase.ker.subtypeL).index = 0 := by\n    simpa only [hIndex, sub_self] using hSliceIndex\n",
+      "reason": "Close the already derived restricted-index-zero goal directly by simplifying the exact hSliceIndex equality. The earlier rw sequence could itself discharge integer 1-1=0, making the following norm_num redundant under the fresh warning gate. This is a prospective static proof refinement, not an observed compiler diagnostic."
+    }
+  ],
+  "exact_checks": {
+    "whole_forward": true,
+    "whole_inverse": true,
+    "public_headers": [
+      {
+        "name": "NegativeCompactFrames.exists_selectedCompact_prescribedEndpoint_originalPhaseSlice",
+        "bytes": 2535,
+        "sha256": "39893eb4c74dd9dc9600e93a59c81e88285131a37992bbe1f2ef248da2ba5b3c",
+        "git_blob": "38686df80a02bb27ee34feb247c0793a6ad1a8c0",
+        "unchanged": true
+      },
+      {
+        "name": "PositiveCompactFrames.exists_selectedCompact_prescribedEndpoint_originalPhaseSlice",
+        "bytes": 2539,
+        "sha256": "0d11e4bd0f319c074fbf1c6ee6d69df689d510041add785f4f58e9f54dbe41e5",
+        "git_blob": "5a25aabbb3757879bc5a9cd8cf94deec824fd01b",
+        "unchanged": true
+      }
+    ],
+    "public_predicate_body_unchanged": true,
+    "all_imports_options_instances_private_helper_header_unchanged": true,
+    "all_other_source_bytes_unchanged": true
+  },
+  "mathematics": "Identical same-tuple original-phase restriction, slice CLE and inverse. hSliceIndex says restricted index = D.index-1 and hIndex says D.index=1; simp only [hIndex,sub_self] gives index zero. No premise/conclusion/witness changes.",
+  "inherited_provenance": {
+    "ref": "a509fdfb4ec905da78cbc7c59b6f921644ffe6d3",
+    "path": "docs/research/continuation-readout-retention-6e96/prescribed-compact-original-phase-slice-candidate/PROVENANCE.json",
+    "sha256": "d6d3ce36cd3891b1304a73db8fe84de06ea91a3272ad39a24d83de33b33726a4",
+    "latest_completed_zero_recovery": "38be4c82f3c3302fccf0ffcb21d5db4b297901c6"
+  },
+  "limits": [
+    "Original a509 checkpoint remains immutable.",
+    "No Lean/native execution or actual failure reproduction; no warning/kernel/audit option changes.",
+    "No production/controller/trigger/cache/receipt action.",
+    "Actual generated origin inventory remains for a future fresh audit."
+  ]
+}
