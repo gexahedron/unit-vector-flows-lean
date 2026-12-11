@@ -1,0 +1,42 @@
+--- a/JainFirst/Pairwise/NativeRetainedCompactHalfStripRecovery.lean
++++ b/JainFirst/Pairwise/NativeRetainedCompactHalfStripRecovery.lean
+@@ -140,8 +140,9 @@
+   have hEq : (fun q : Point ↦ Q (a q, e q) - Q (a q, 0)) =
+       retainedCompactRecoveryCoordinates g Q shift e := by
+     funext q
+-    have h0 : Q (a q, 0) = 0 :=
+-      hZero (stripParameter (q + (shift, 0)).1, chordParameter (q + (shift, 0)).2)
++    have h0 : Q (a q, 0) = 0 := by
++      dsimp only [a, χ, cobordismFixedBoundary_physicalFeatures]
++      exact hZero _
+     rw [h0, sub_zero]
+     rfl
+   change ‖(fun q : Point ↦ Q (a q, e q) - Q (a q, 0)) z‖ +
+@@ -175,9 +176,9 @@
+     ContDiffAt ℝ ∞
+       (fun q : Point ↦ incl (stripMap m q) - incl (stripMap n (q + (shift, 0)))) z := by
+   have hmA : ContDiffOn ℝ ∞ (incl ∘ stripMap m) Floer.closedStrip :=
+-    (incl.contMDiff.comp_contMDiffOn hm).contDiffOn
++    ((cobordismFixedBoundary_sphereProductInclusion D).contMDiff.comp_contMDiffOn hm).contDiffOn
+   have hnA : ContDiffOn ℝ ∞ (incl ∘ stripMap n) Floer.closedStrip :=
+-    (incl.contMDiff.comp_contMDiffOn hn).contDiffOn
++    ((cobordismFixedBoundary_sphereProductInclusion D).contMDiff.comp_contMDiffOn hn).contDiffOn
+   have hShift (q : Point) (hq : q ∈ Floer.closedStrip) :
+       q + (shift, 0) ∈ Floer.closedStrip := by
+     change q.2 ∈ Icc (0 : ℝ) 1 at hq
+@@ -188,12 +189,12 @@
+ 
+ section Breakings
+ 
+-variable {A : StripData form} {L₀ L₁ : Set Target}
++variable {A : StripData form} {L₀ L₁ : Set (D → UnitSphere)}
+   {V : Type} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
+   {middle outer : HamiltonianChord A L₀ L₁}
+   {coordinates : ChordFlowCoordinates A L₀ L₁ middle.val V}
+-  {K : ContinuationData form} {lower upper : ChordInterval → Set Target}
+-  {lowerBrane upperBrane : ChordInterval → BraneData (sphereProductModel D) Target}
++  {K : ContinuationData form} {lower upper : ChordInterval → Set (D → UnitSphere)}
++  {lowerBrane upperBrane : ChordInterval → BraneData (sphereProductModel D) (D → UnitSphere)}
+ 
+ /-- Recover the actual negative preglue in the original retained endpoint
+ tube on the whole half-strip s ≤ -R/4.  The rate exceeds the unchanged
