@@ -1,0 +1,161 @@
+--- 63b69/.github/workflows/initial-readout-selection-reviewed-cache-6e96.yml
++++ candidate/.github/workflows/original-cylindrical-directional-reviewed-cache-6e96.yml
+@@ -1,22 +1,22 @@
+-name: Initial readout selection validation from authenticated portable progress 6e96
++name: Original cylindrical directional validation from authenticated portable progress 6e96
+ 
+ # Prepared from the failed central producer's preserved checkpoint; it supplies progress.
+ # Activation remains a separate reviewed step.
+ # The workflow commit is the orchestration producer. Checkout/plan and fresh
+-# proof evidence identify the immutable 2aef552 source explicitly.
++# proof evidence identify the immutable cdc5211 source explicitly.
+ # The exact central portable producer is authenticated before unchanged restore.
+ # Terminal conclusions and archive measurements are pinned to the original completed records.
+ # Pinned proof controllers and fresh gates are unchanged; progress grants no acceptance.
+ on:
+   push:
+-    branches: ['validation/continuation-initial-readout-selection-6e96']
++    branches: ['validation/continuation-original-cylindrical-directional-6e96']
+ 
+ permissions:
+   contents: read
+   actions: read
+ 
+ concurrency:
+-  group: initial-readout-selection-reviewed-cache-6e96-${{ github.ref }}
++  group: original-cylindrical-directional-reviewed-cache-6e96-${{ github.ref }}
+   cancel-in-progress: false
+ 
+ jobs:
+@@ -26,17 +26,17 @@
+     env:
+       BASE_SHA: '5ceb6c9142e135eea4224b002142c639a39c1206'
+       INPUT_MODULES: ''
+-      INPUT_CONTRIBUTION: 'ci/lean/contributions/continuation-initial-readout-selection-20261211-6e96.json'
++      INPUT_CONTRIBUTION: 'ci/lean/contributions/continuation-original-cylindrical-directional-20261211-6e96.json'
+     steps:
+       - uses: actions/checkout@v4
+         with:
+-          ref: '2aef552629013e1b14ecb2326714e190bc2d3071'
++          ref: 'cdc521106baeafee358887912fb117771f082a5a'
+           fetch-depth: 2
+           persist-credentials: false
+       - name: Verify the immutable proof checkout
+         shell: bash
+         run: |
+-          test "$(git rev-parse HEAD)" = '2aef552629013e1b14ecb2326714e190bc2d3071'
++          test "$(git rev-parse HEAD)" = 'cdc521106baeafee358887912fb117771f082a5a'
+           test "$(git rev-parse HEAD^)" = '5ceb6c9142e135eea4224b002142c639a39c1206'
+           git diff --exit-code
+       - uses: actions/setup-python@v5
+@@ -280,10 +280,10 @@
+           producers = [json.loads(p.read_text())["source_commit"] for p in Path(".lean-ci/runs").glob("*/plan.json")]
+           assert producers and set(producers) == {"5cdc32f0f225d0a49e8c075f48a25482bbd55143"}
+           plan = json.loads(Path(".lean-ci/plan.json").read_text())
+-          assert plan["source_commit"] == "2aef552629013e1b14ecb2326714e190bc2d3071"
+-          assert plan["roots"] == ["JainFirst.Pairwise.NativeSelectedContinuationCompactEndsReadoutSelection","JainFirst.Pairwise.NativeSelectedContinuationCompactReadoutCasesSelection","JainFirst.Pairwise.NativeSelectedContinuationIncomingToOrdinaryReadoutSelection","JainFirst.Pairwise.NativeSelectedContinuationInitialReadoutPaperSelection","JainFirst.Pairwise.NativeSelectedContinuationInitialReadoutResidual","JainFirst.Pairwise.NativeSelectedContinuationInitialReadoutSelectionAudit","JainFirst.Pairwise.NativeSelectedContinuationMovingReadoutSelection","JainFirst.Pairwise.NativeSelectedContinuationOrdinaryReadoutSelection","JainFirst.Pairwise.NativeSelectedContinuationOrdinaryToIncomingReadoutSelection","JainFirst.Pairwise.NativeSelectedContinuationSelectedCompactReadoutSelection"]
+-          assert plan["audits"] == ["JainFirst.Pairwise.NativeSelectedContinuationInitialReadoutSelectionAudit"]
+-          print("Restored exact portable producer and ten-root consumer plan verified.")
++          assert plan["source_commit"] == "cdc521106baeafee358887912fb117771f082a5a"
++          assert plan["roots"] == ["JainFirst.Pairwise.NativeCylindricalOriginalDirectionalAudit","JainFirst.Pairwise.NativeCylindricalOriginalDirectionalFredholm","JainFirst.Pairwise.NativeCylindricalOriginalSpectralEnds","JainFirst.Pairwise.NativeSelectedCylindricalDirectionalWitness","JainFirst.Pairwise.NativeSelectedCylindricalOriginalDirectional"]
++          assert plan["audits"] == ["JainFirst.Pairwise.NativeCylindricalOriginalDirectionalAudit"]
++          print("Restored exact portable producer and five-root consumer plan verified.")
+           
+           receipt = json.loads(Path(".lean-ci/portable-input/archive-authentication.json").read_text())
+           assert receipt["source_commit"] == "5cdc32f0f225d0a49e8c075f48a25482bbd55143"
+@@ -308,7 +308,7 @@
+           if [[ "$FRESH" == true ]]; then args+=(--fresh); fi
+           python3 tools/lean/ci.py build --plan .lean-ci/plan.json \
+             --jobs 1 --memory-mib 10000 "${args[@]}"
+-      - name: Collect this hosted run's readable initial-readout-selection evidence
++      - name: Collect this hosted run's readable original-cylindrical-directional evidence
+         id: readable-evidence
+         if: always() && steps.restored-checkpoint.outcome == 'success' && steps.progress-cache-admitted.outcome == 'success'
+         shell: bash
+@@ -316,22 +316,17 @@
+           python3 - <<'PYRECORDS'
+           import hashlib, json, os, subprocess
+           from pathlib import Path
+-          source = "2aef552629013e1b14ecb2326714e190bc2d3071"
+-          audit = "JainFirst.Pairwise.NativeSelectedContinuationInitialReadoutSelectionAudit"
++          source = "cdc521106baeafee358887912fb117771f082a5a"
++          audit = "JainFirst.Pairwise.NativeCylindricalOriginalDirectionalAudit"
+           expected = {
+-              "JainFirst.Pairwise.NativeSelectedContinuationCompactEndsReadoutSelection": "d114379edfab6e5637ad507efe8b4bac4e45b65b03c9b6473ecef6647a562d1b",
+-              "JainFirst.Pairwise.NativeSelectedContinuationCompactReadoutCasesSelection": "3088052ca964a2d2357f740a7b3e6af1685aef3dd4c513d9b409381354615f17",
+-              "JainFirst.Pairwise.NativeSelectedContinuationIncomingToOrdinaryReadoutSelection": "af4341ea29c464c9601ce43578d1d10e6956cbf9a29e40a246bb4f2f4406d1c3",
+-              "JainFirst.Pairwise.NativeSelectedContinuationInitialReadoutPaperSelection": "cd81876af5af5bfdb338d3c8e18ecee625dada5460e963a4a693d448e8571a57",
+-              "JainFirst.Pairwise.NativeSelectedContinuationInitialReadoutResidual": "76e7adefb4796a48f5207256e40393f6560090db375f7212e69bfbc104daf3f2",
+-              "JainFirst.Pairwise.NativeSelectedContinuationInitialReadoutSelectionAudit": "546c5020c752032d385feb42b2d8a84ae10a7aabecb69c8800cbd2b588cc40ab",
+-              "JainFirst.Pairwise.NativeSelectedContinuationMovingReadoutSelection": "6cbc01ec9d715b001bf57b5d87747fcc559d0158955211c02d565ffe79fb59e0",
+-              "JainFirst.Pairwise.NativeSelectedContinuationOrdinaryReadoutSelection": "c2762327e250b691f7c4951b9da9a3647ea54b62b563a94cc575b14db6b5a5cf",
+-              "JainFirst.Pairwise.NativeSelectedContinuationOrdinaryToIncomingReadoutSelection": "4af8a3dae322ee79feff057b1bca9b6f470b182aff63d9240342106b16a267d0",
+-              "JainFirst.Pairwise.NativeSelectedContinuationSelectedCompactReadoutSelection": "5429ef6a1afea9bb1ce11d1c3e67a0d8387ec21f8296c4855805610fdc8ea034"
++              "JainFirst.Pairwise.NativeCylindricalOriginalDirectionalAudit": "29f9b720433b445488e76c242f1cd8c33c156d35c57debe3e48140c6e2e497b6",
++              "JainFirst.Pairwise.NativeCylindricalOriginalDirectionalFredholm": "2cee9fe7dc3d757078eb21884a38b37fca3e1175d6b116f538cec94bd71efd4a",
++              "JainFirst.Pairwise.NativeCylindricalOriginalSpectralEnds": "f0b19b300eed90a4614078cb8f23814bbef0408c8936a861acc3bb2a2b04f99b",
++              "JainFirst.Pairwise.NativeSelectedCylindricalDirectionalWitness": "07f1c7623df775555a8f6ef80a4910efa43e51bf04a58f2d9fc858501064c25d",
++              "JainFirst.Pairwise.NativeSelectedCylindricalOriginalDirectional": "e8a90273ccfbdbd5dd3388c2bbc8b0ded4461d7d9b0cde71e72fa20a44fe0cf6"
+           }
+-          manifest = "ci/lean/contributions/continuation-initial-readout-selection-20261211-6e96.json"
+-          record_parser = "docs/validation/continuation-initial-readout-selection-6e96/source-promotion/verify_initial_readout_selection_audit_records.py"
++          manifest = "ci/lean/contributions/continuation-original-cylindrical-directional-20261211-6e96.json"
++          record_parser = "docs/validation/continuation-original-cylindrical-directional-6e96/source-promotion/verify_original_cylindrical_directional_audit_records.py"
+           assert subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip() == source
+           selected = []
+           for path in sorted(Path(".lean-ci/runs").glob("*/plan.json")):
+@@ -342,7 +337,7 @@
+               assert plan["source_sha256"] == expected and plan["whole_project"] is False
+               selected.append(path.parent)
+           assert len(selected) <= 1, "More than one new consumer run; review required"
+-          destination = Path(".lean-ci/initial-readout-selection-readable")
++          destination = Path(".lean-ci/original-cylindrical-directional-readable")
+           destination.mkdir(exist_ok=False)
+           inventory = {}
+           def copy_text(path, relative):
+@@ -362,9 +357,9 @@
+               contents = copy_text(path, "source/" + path.as_posix())
+               assert hashlib.sha256(contents).hexdigest() == digest
+           contents = copy_text(Path(manifest), "source/" + manifest)
+-          assert hashlib.sha256(contents).hexdigest() == "1b28fda6356aa823b0d1a6e9c0d31cc11a573216f138bf6acbe7b2b003c8c7ca"
++          assert hashlib.sha256(contents).hexdigest() == "f4a0c975070ce3cd224d477a455dbdc51059b62e196b7d66751f4828c517bbae"
+           contents = copy_text(Path(record_parser), "source/" + record_parser)
+-          assert hashlib.sha256(contents).hexdigest() == "176696a6da381cb97777523f5626c853c7d3463c1970d99b73abde01622496e1"
++          assert hashlib.sha256(contents).hexdigest() == "d5087a9b30d678f3fc640bfa3d22c399f1dfb729d74b0cd451cee2f0b14e9139"
+           pins = {
+               "lean-toolchain": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a",
+               "lakefile.toml": "112ee4e83d9cdc8449ab3b20da586d1cb88d2836e49e399a5b8eb448a65ed19d",
+@@ -384,9 +379,9 @@
+                   relative = "run/" + name
+                   contents = copy_text(path, relative)
+                   if name in displayed:
+-                      print("INITIAL_READOUT_READABLE_FILE_BEGIN " + relative + " " + inventory[relative]["sha256"])
++                      print("ORIGINAL_CYLINDRICAL_DIRECTIONAL_READABLE_FILE_BEGIN " + relative + " " + inventory[relative]["sha256"])
+                       print(contents.decode("utf-8"), end="" if contents.endswith(b"\n") else "\n")
+-                      print("INITIAL_READOUT_READABLE_FILE_END " + relative)
++                      print("ORIGINAL_CYLINDRICAL_DIRECTIONAL_READABLE_FILE_END " + relative)
+           index = {
+               "kind": "derived file inventory; copied source files and compiler records remain unmodified",
+               "source_commit": source,
+@@ -400,16 +395,16 @@
+           }
+           text = json.dumps(index, indent=2, sort_keys=True) + "\n"
+           (destination / "index.json").write_text(text)
+-          print("INITIAL_READOUT_READABLE_INDEX_BEGIN")
++          print("ORIGINAL_CYLINDRICAL_DIRECTIONAL_READABLE_INDEX_BEGIN")
+           print(text, end="")
+-          print("INITIAL_READOUT_READABLE_INDEX_END")
++          print("ORIGINAL_CYLINDRICAL_DIRECTIONAL_READABLE_INDEX_END")
+           PYRECORDS
+-      - name: Upload this hosted run's readable initial-readout-selection evidence
++      - name: Upload this hosted run's readable original-cylindrical-directional evidence
+         if: always() && steps.readable-evidence.outcome == 'success'
+         uses: actions/upload-artifact@v4
+         with:
+-          name: initial-readout-selection-readable-${{ github.run_attempt }}
+-          path: .lean-ci/initial-readout-selection-readable
++          name: original-cylindrical-directional-readable-${{ github.run_attempt }}
++          path: .lean-ci/original-cylindrical-directional-readable
+           include-hidden-files: true
+           compression-level: 6
+           retention-days: 14
