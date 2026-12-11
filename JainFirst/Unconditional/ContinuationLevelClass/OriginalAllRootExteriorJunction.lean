@@ -156,7 +156,7 @@ theorem exists_all_site_root_exterior_junction_clock_after
       (A.ordered.centre ((P).payload.root inner).1
         ((P).τ ((P).retains.select (sel (τ (κ n))))):ℂ))
       atTop (𝓝 (LInv ((P).payload.root inner).2.val)) := by
-    simpa only [hLabel,Function.comp_apply] using hAt.comp hκ.tendsto_atTop
+    simpa only [hLabel,sel,Function.comp_def] using hAt.comp hκ.tendsto_atTop
   have hLimit := hCommon inner hInner (τ ∘ κ) (hτ.comp hκ)
     (probe ∘ κ) (rad inner ∘ κ)
     ((hRad inner hInner hLabel).comp hκ.tendsto_atTop)
@@ -167,7 +167,7 @@ theorem exists_all_site_root_exterior_junction_clock_after
   have hLimit' : Tendsto (fun n ↦ stripMap
       (u ((P).packing.subsequence (sel (τ (κ n))))).map (L (probe (κ n))))
       atTop (𝓝 ((A.roots root).filledValue)) := by
-    simpa only [hLabel,Function.comp_apply] using hLimit
+    simpa only [hLabel,sel,Function.comp_def] using hLimit
   obtain ⟨n,hn⟩ := (hLimit'.eventually_mem hU).exists
   exact hAvoid (ν n) hn
 
