@@ -4,8 +4,8 @@
 
 ## Current status
 
-The current active blueprint has **660 actions and 1600 arrows: 608 Formalized,
-52 Open and 0 Conditional**. The [final five proof deductions](evidence/proof-reduction-0afad-final/README.md)
+The current active blueprint has **660 actions and 1600 arrows: 609 Formalized,
+51 Open and 0 Conditional**. The [final five proof deductions](evidence/proof-reduction-0afad-final/README.md)
 remove five Open applications from the actual integration parent, reducing
 **57 to 52 unfinished actions**. They derive the original homotopy physical-map
 continuity and three complete collar-coverage conclusions from the original

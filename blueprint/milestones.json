@@ -4835,16 +4835,23 @@
       "id": "generic-topology--proper-ray",
       "title": "Extract a proper native ray with exact cofinal tails",
       "statement": "For continuous c:[0,infinity)->Y, Y Hausdorff and locally homeomorphic to open real subsets, assume c eventually leaves every compact. Construct a continuous injective proper gamma:[0,infinity)->Y and old times t_n with t_(n+1)>=t_n+1 such that gamma((n,infinity))=c((t_n,infinity)) for every integer n>=0; its positive ray is an open embedding. One may choose pointwise theta with gamma(r)=c(theta(r)), theta(n)=t_n and theta(r) in [t_n,t_n+1] when n<r<n+1. Hence theta is bounded on bounded new prefixes, tends to infinity at infinity, and for arbitrary sequences r_j, r_j tends to infinity iff theta(r_j) does.",
-      "status": "open",
+      "status": "proved",
       "needs": [
         "generic-topology--compact-path-arcs"
       ],
       "files": [
         "JainFirst/Unconditional/Gluing/CollarGluing.lean",
-        "JainFirst/Analysis/NativeCurveLocalFullness.lean"
+        "JainFirst/Analysis/NativeCurveLocalFullness.lean",
+        "JainFirst/Topology/ProperRayLastHits.lean",
+        "JainFirst/Topology/ProperRayArcBarrier.lean",
+        "JainFirst/Topology/ProperRayFinitePrefixes.lean",
+        "JainFirst/Topology/ProperRaySlabs.lean",
+        "JainFirst/Topology/ProperRayClosedPasting.lean",
+        "JainFirst/Topology/ProperRay.lean",
+        "JainFirst/Topology/ProperRayAudit.lean"
       ],
       "assumptions": "All compactness/closed-image arguments are in the stated Hausdorff locally-real target (or its corresponding open native locus), before any desired collar compactification. Theta need not be continuous/smooth. No eventual injection of the old c, physical inverse, decay rate in the new parameter, class addition or coverage is concluded.",
-      "evidence": "Open exact-tail construction from compact path arcs, last old visits, locally-real arc barriers and locally finite concatenation. Properness, exact tails and pointwise readback describe the SAME ray construction. All THREE generic actions remain separately charged Open.",
+      "evidence": "Accepted in proof-only PR #271. ProperRay.exists_exactProperRay gives the single exact construction: proper embedded positive ray, strict tail equalities, time separation, and pointwise old-time readback with the stronger literal window [t_n, t_n+1], hence bounded prefixes and both directions of sequential cofinality. See blueprint/evidence/proper-ray-270-status.md. No actual collar application, class addition or coverage is inferred.",
       "legacyId": "collar-coverage",
       "group": "Ordinary strips and minimal discs",
       "paper": "s3",
