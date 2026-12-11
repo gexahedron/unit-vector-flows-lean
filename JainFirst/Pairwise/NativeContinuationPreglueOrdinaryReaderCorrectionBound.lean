@@ -98,6 +98,7 @@ private theorem heightTubeAmbientResidual_zero_eq_vertical
   have hz0 : z + ((0, 0) : Point) = z := add_zero z
   simp only [SpatialStripTube.ambientShift, SpatialStripTube.pairZerothResidualInFrame,
     hz0, dite_eq_left h0]
+  rw [hz0]
   change L a + roundSpatialAmbientStructure D P.complexStructure (z.2, ι y)
     (L b - spatialAmbientHeightField D axes (ι y)) =
       L (B.symm (B (a + J (b - H₀))))
@@ -199,6 +200,7 @@ variable {K : ContinuationData
   {centre : C(ChordInterval × ChordInterval, Dart E → UnitSphere)}
   (W : FramedSectionAt K δ lower upper lowerBrane upperBrane input output A centre)
 
+omit [DecidableEq E] in
 /-- The ambient term in the actual covariance formula is the literal
 continuation residual at the same preglue. Exact plateau data and the
 original height Hamiltonian identity are used only for this identification. -/
@@ -291,7 +293,7 @@ theorem actualOffCentreAmbientResidual_eq_native
     simp only [τ₀, τ₁, SpatialStripTube.ambientShift, hq0, hCentre q hq, hqMap]
   have hD₀ (v : Point) : fderiv ℝ (fun q ↦ τ₀ (q, (0 : Fibre))) z v =
       horizontal τ₀ z 0 v := by
-    simpa only [fderiv_const, zero_apply, map_zero, add_zero] using
+    simpa only [fderiv_const_apply, ContinuousLinearMap.zero_apply, map_zero, add_zero] using
       fderiv_tube_section_apply (y := fun _ : Point ↦ (0 : Fibre)) hτ₀
         (differentiableAt_const (0 : Fibre)) v
   have hD₁ (v : Point) : fderiv ℝ (fun q ↦ τ₁ (q, ξ q)) z v =
