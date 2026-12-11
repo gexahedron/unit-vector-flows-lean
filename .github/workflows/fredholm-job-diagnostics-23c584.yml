@@ -146,6 +146,29 @@ jobs:
               logs = [entry for entry in report["logs"] if entry["path"] == "incremental.log"]
               assert len(logs) == 1
               receipt = logs[0]
+              if not (isinstance(receipt["bytes"], int) and 0 < receipt["bytes"] <= MAX_INCREMENTAL):
+                  # Preliminary authenticated packet only; no incremental-log validation.
+                  preliminary = []
+                  for name in ("diagnostics.json", "summary.json"):
+                      data = bodies[name]
+                      assert len(data) <= 1024**2, "Preliminary file exceeds its existing bounded export"
+                      preliminary.append("FINAL42_PRELIMINARY_FILE " + json.dumps({
+                          "filename": name, "bytes": len(data),
+                          "sha256": hashlib.sha256(data).hexdigest(),
+                          "base64": base64.b64encode(data).decode("ascii"),
+                          "status": "authenticated-tiny-packet-only; no incremental or proof acceptance"},
+                          sort_keys=True, separators=(",", ":")))
+                  preliminary.append("FINAL42_PRELIMINARY_RECEIPT " + json.dumps({
+                      "source_commit": SOURCE, "run_id": RUN_ID, "attempt": ATTEMPT,
+                      "diagnostic_artifact_id": ARTIFACT_ID,
+                      "path": receipt.get("path"), "bytes": receipt.get("bytes"),
+                      "bytes_type": type(receipt.get("bytes")).__name__,
+                      "sha256": receipt.get("sha256"), "maximum_incremental_bytes": MAX_INCREMENTAL,
+                      "incremental_receipt_validated": False, "acceptance": "none"},
+                      sort_keys=True, separators=(",", ":")))
+                  assert sum(len(line.encode("utf-8")) + 1 for line in preliminary) <= 4 * 1024**2
+                  for line in preliminary:
+                      print(line, flush=True)
               assert isinstance(receipt["bytes"], int) and 0 < receipt["bytes"] <= MAX_INCREMENTAL
               assert re.fullmatch(r"[0-9a-f]{64}", receipt["sha256"])
               command = "+ lake --no-ansi --wfail build " + " ".join(
