@@ -58,11 +58,11 @@ local notation "Parameter" => ℝ × HilbertParameters
 section Cylindrical
 
 variable (edge : E)
-  {Jref : SmoothAlmostComplexStructure Model Target}
-  (hRef : (Form).Compatible Jref)
-  (upper : Finset E × Bool → SmoothAlmostComplexStructure Model Target)
-  (hUpper : ∀ i, (Form).Compatible (upper i))
-  {R : ℝ} (hR : 0 < R) [Fact (R < 1 / 8)] (a : D → Vec3)
+  {Jref : SmoothAlmostComplexStructure (sphereProductModel (Dart E)) (Dart E → UnitSphere)}
+  (hRef : (sphereProductForm (Dart E)).Compatible Jref)
+  (upper : Finset E × Bool → SmoothAlmostComplexStructure (sphereProductModel (Dart E)) (Dart E → UnitSphere))
+  (hUpper : ∀ i, (sphereProductForm (Dart E)).Compatible (upper i))
+  {R : ℝ} (hR : 0 < R) [Fact (R < 1 / 8)] (a : Dart E → Vec3)
   (i : Finset E × Bool) {δ : ℝ}
   (hCyl : CylindricalCompactEndsAdmissible G φ edge hRef upper hUpper hR a δ)
 
