@@ -77,6 +77,7 @@ theorem matchedLevelCoordinate_data :
     W.matchedLevelCoordinate C (Fin.last W.length) chordFinish = chordFinish := by
   refine ⟨?_,?_,?_,?_⟩
   · intro j
+    change Continuous (fun q : CI ↦ W.matchedLevelCoordinate C j q)
     by_cases hj : j = W.ordered.zeroIndex
     · simpa only [matchedLevelCoordinate,dite_eq_left hj] using
         (continuous_id : Continuous (fun q : CI ↦ q))
@@ -86,11 +87,19 @@ theorem matchedLevelCoordinate_data :
   · intro j
     rw [W.matchedLevelCoordinate_order_readback C,
       W.matchedLevelCoordinate_order_readback C]
-    split_ifs <;> first | rfl | (exfalso; omega)
+    simp only [Fin.ext_iff,Fin.lt_def,Fin.val_castSucc,Fin.val_succ]
+    split_ifs <;> first | rfl | omega
   · rw [W.matchedLevelCoordinate_order_readback C]
-    split_ifs <;> first | rfl | (exfalso; omega)
+    simp only [Fin.ext_iff,Fin.lt_def]
+    change (if (0:ℕ) = W.ordered.zeroIndex.val then chordStart
+      else if W.ordered.zeroIndex.val < 0 then chordFinish else chordStart) = chordStart
+    split_ifs <;> first | rfl | omega
   · rw [W.matchedLevelCoordinate_order_readback C]
-    split_ifs <;> first | rfl | (exfalso; omega)
+    have hBound : W.ordered.zeroIndex.val < W.length+1 := W.ordered.zeroIndex.isLt
+    simp only [Fin.ext_iff,Fin.lt_def]
+    change (if W.length = W.ordered.zeroIndex.val then chordFinish
+      else if W.ordered.zeroIndex.val < W.length then chordFinish else chordStart) = chordFinish
+    split_ifs <;> first | rfl | omega
 
 private def sameFullPaths
     {D' : ContinuationData Ω} {x y x' y' : C(CI,X)}
@@ -125,24 +134,45 @@ def matchedLevelContinuationPiece (j : Fin (W.length+1)) :
     Σ D' : ContinuationData Ω,
       ContinuationStrip D' (fun _ ↦ L₀) (fun _ ↦ L₁) (C.inPath j) (C.outPath j) :=
   if h : j = W.ordered.zeroIndex then
-    ⟨D,sameFullPaths C.central.strip
-      (by simp only [MatchedLevelChain.inPath,dite_eq_left h])
-      (by simp only [MatchedLevelChain.outPath,dite_eq_left h])⟩
+    ⟨D,{
+      map := C.central.strip.map
+      atOutput := by
+        intro t
+        simpa only [MatchedLevelChain.outPath,dite_eq_left h] using C.central.strip.atOutput t
+      atInput := by
+        intro t
+        simpa only [MatchedLevelChain.inPath,dite_eq_left h] using C.central.strip.atInput t
+      atLower := C.central.strip.atLower
+      atUpper := C.central.strip.atUpper
+      smooth := C.central.strip.smooth
+      equation := C.central.strip.equation
+      finiteEnergy := C.central.strip.finiteEnergy }⟩
   else
     ⟨ContinuationData.ofStripData
-        (compactForestSignedEnd Pminus Pplus (C.level ⟨j,h⟩).sign),
-      sameFullPaths (C.level ⟨j,h⟩).strip.toContinuation
-        (by simp only [MatchedLevelChain.inPath,dite_eq_right h])
-        (by simp only [MatchedLevelChain.outPath,dite_eq_right h])⟩
+        (compactForestSignedEnd Pminus Pplus (C.level ⟨j,h⟩).sign),{
+        map := (C.level ⟨j,h⟩).strip.toContinuation.map
+        atOutput := by
+          intro t
+          simpa only [MatchedLevelChain.outPath,dite_eq_right h] using
+            (C.level ⟨j,h⟩).strip.toContinuation.atOutput t
+        atInput := by
+          intro t
+          simpa only [MatchedLevelChain.inPath,dite_eq_right h] using
+            (C.level ⟨j,h⟩).strip.toContinuation.atInput t
+        atLower := (C.level ⟨j,h⟩).strip.toContinuation.atLower
+        atUpper := (C.level ⟨j,h⟩).strip.toContinuation.atUpper
+        smooth := (C.level ⟨j,h⟩).strip.toContinuation.smooth
+        equation := (C.level ⟨j,h⟩).strip.toContinuation.equation
+        finiteEnergy := (C.level ⟨j,h⟩).strip.toContinuation.finiteEnergy }⟩
 
 /-- The dependent packaging leaves the exact compactified map unchanged. -/
 theorem matchedLevelContinuationPiece_map (j : Fin (W.length+1)) :
     (W.matchedLevelContinuationPiece C j).2.map = W.matchedLevelSquare C j := by
   by_cases hj : j = W.ordered.zeroIndex
   · simp only [matchedLevelContinuationPiece,matchedLevelSquare,
-      dite_eq_left hj,sameFullPaths_map]
+      dite_eq_left hj]
   · simp only [matchedLevelContinuationPiece,matchedLevelSquare,
-      dite_eq_right hj,sameFullPaths_map,Strip.toContinuation_map]
+      dite_eq_right hj,Strip.toContinuation_map]
 
 /-- Its class is exactly the original completed central or autonomous
 strip class in the unchanged compact pair. -/
@@ -150,10 +180,9 @@ theorem matchedLevelContinuationPiece_polygonClass (j : Fin (W.length+1)) :
     (W.matchedLevelContinuationPiece C j).2.polygonClass =
       if h : j = W.ordered.zeroIndex then C.central.strip.polygonClass
       else (C.level ⟨j,h⟩).strip.polygonClass := by
-  by_cases hj : j = W.ordered.zeroIndex
-  · simp only [matchedLevelContinuationPiece,dite_eq_left hj,sameFullPaths_polygonClass]
-  · simp only [matchedLevelContinuationPiece,dite_eq_right hj,sameFullPaths_polygonClass,
-      Strip.toContinuation_polygonClass]
+  rw [ContinuationLevelClass.continuation_polygonClass_eq_signedSquareClass]
+  simpa only [W.matchedLevelContinuationPiece_map C j] using
+    (W.matchedLevelSquare_polygon_class C j)
 
 end CompactForestLevelReadback
 end JainFirst.Unconditional.ContinuationBubbles
