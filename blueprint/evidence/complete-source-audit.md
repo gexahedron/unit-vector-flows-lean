@@ -281,3 +281,16 @@ inherited arrows they carried for these actions. Pointers to actions that stay r
 calling `continuation-analysis--parameter-data` Open, are repaired in five further Open records. The active graph
 has 645 actions and 1564 arrows (+6 arrows): 609 Formalized, 35 Open and 1
 Conditional. Previous records: `blueprint/atomic/history/single-statement-restoration-20261211-before.json`.
+
+## Fixed-map split, 11 December 2026
+
+On the owner's yes (11 Dec 2026), `continuation-homotopies--bubble-negative-index` and
+`cylindrical-comparison--actual-index-attachment` are now their homotopy halves, and the fixed-map halves are the new
+Open actions `continuation-maps--bubble-negative-index` and `continuation-maps--actual-index-attachment`. The
+fixed-map consumers `continuation-maps--fixed-index-energy`, `continuation-maps--chain-index-identity`,
+`continuation-maps--index-one-broken-convergence`, `continuation-maps--breaking-sliced-inverse` and
+`continuation-homotopies--composition-preglue-error` point at the fixed-map halves;
+`continuation-homotopies--parameter-chain-index-identity` uses both index attachments. The fixed-map chain no longer
+has the homotopy-only parameter sections among its prerequisites. No status and no Lean source changes. The active
+graph has 647 actions and 1576 arrows (+12 arrows): 609 Formalized, 37 Open and 1
+Conditional. Previous records: `blueprint/atomic/history/fixed-map-split-20261211-before.json`.

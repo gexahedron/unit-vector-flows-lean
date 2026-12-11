@@ -2194,6 +2194,31 @@
       "newLeanAcceptance": false,
       "history": "blueprint/atomic/history/single-statement-restoration-20261211-before.json",
       "note": "Returned actions keep their preserved statements, assumptions and statuses. The proof-reduction reviews that had retired them stay cited as evidence. continuation-maps--breaking-sliced-inverse (claimed by another session) is not edited; its statement still names the retired action continuation-maps--breaking-phase-slice."
+    },
+    "fixedMapSplit20261211": {
+      "date": "2026-12-11",
+      "request": "Owner, 11 Dec 2026: to \"Split the fixed-map half out of the two actions that mix fixed maps and the homotopy?\" — \"Yes, split\".",
+      "newActions": [
+        "continuation-maps--actual-index-attachment",
+        "continuation-maps--bubble-negative-index"
+      ],
+      "homotopyHalves": [
+        "cylindrical-comparison--actual-index-attachment",
+        "continuation-homotopies--bubble-negative-index"
+      ],
+      "repointedConsumers": [
+        "continuation-maps--fixed-index-energy",
+        "continuation-maps--chain-index-identity",
+        "continuation-homotopies--parameter-chain-index-identity",
+        "continuation-maps--index-one-broken-convergence",
+        "continuation-homotopies--composition-preglue-error",
+        "continuation-maps--one-dimensional-compactification",
+        "continuation-maps--breaking-sliced-inverse"
+      ],
+      "statusPromotions": [],
+      "newLeanAcceptance": false,
+      "history": "blueprint/atomic/history/fixed-map-split-20261211-before.json",
+      "note": "continuation-maps--breaking-sliced-inverse is claimed by another session; only its input arrow from the former bundle to the fixed-map half changed."
     }
   },
   "nodes": [
@@ -7468,8 +7493,8 @@
       "needs": [
         "continuation-regularity",
         "continuation-analysis--fredholm",
-        "cylindrical-comparison--actual-index-attachment",
-        "cylindrical-continuation-energy"
+        "cylindrical-continuation-energy",
+        "continuation-maps--actual-index-attachment"
       ],
       "files": [
         "JainFirst/Pairwise/EdgeReplacement.lean"
@@ -12494,7 +12519,7 @@
     {
       "id": "cylindrical-comparison--actual-index-attachment",
       "title": "Attach the actual cylindrical moving-boundary index",
-      "statement": "For every required member of K_b and the relative candidate family H_tau,c, the index of its original fixed-parameter continuation state operator equals the geometric relative Maslov index used in the comparison.",
+      "statement": "For the relative candidate family H_tau,c, the index of its original fixed-parameter continuation state operator equals the geometric relative Maslov index used in the comparison.",
       "status": "open",
       "needs": [
         "continuation-analysis--fredholm",
@@ -12506,7 +12531,7 @@
       "files": [
         "JainFirst/Native/StripAnalysis/StripEuclideanMovingBoundaryIndex.lean"
       ],
-      "evidence": "The literal-product baseline and compact-end spectral data do not prove this full actual index attachment.",
+      "evidence": "The literal-product baseline and compact-end spectral data do not prove this full actual index attachment. On 11 Dec 2026, on the owner's yes, the K_b half of this action became continuation-maps--actual-index-attachment; this action is now the H_tau,c half, with unchanged inputs. Neither half is recorded as an input of the other.",
       "legacyId": "cylindrical-comparison",
       "group": "Replacing one edge",
       "paper": "s31",
@@ -12518,6 +12543,34 @@
         "continuationSection": "continuation-analysis--sections",
         "continuationMember": "continuation-regularity",
         "homotopyData": "continuation-analysis--parameter-data"
+      }
+    },
+    {
+      "id": "continuation-maps--actual-index-attachment",
+      "legacyId": "cylindrical-comparison",
+      "title": "Attach the actual index of the selected continuation members",
+      "group": "Ordinary strips and minimal discs",
+      "paper": "s3",
+      "paperLabel": "§3",
+      "status": "open",
+      "statement": "For every required member of K_b, the index of its original continuation state operator equals the geometric relative Maslov index used in the comparison.",
+      "assumptions": "For each fixed graph instance retain the exact required ordered endpoint data, full chord paths, original boundary labels or prescribed moving tracks, coefficient field and characters. K_b denotes one retained admissible family; K is its one selected regular member. Never replace an endpoint or reselect the datum independently in a downstream action. Identify the index of the identical state block L=fderiv_state at fixed family/neck parameter with its actual collared/capped Maslov class. Do not substitute an ordinary, same-height, trine, or independently selected index witness.",
+      "evidence": "Open. Split out on 11 Dec 2026, on the owner's yes, from cylindrical-comparison--actual-index-attachment, whose statement covered the members of K_b and the relative family H_tau,c together; this is the K_b half, with the same inputs. The literal-product baseline and compact-end spectral data do not prove this full actual index attachment. Neither half is recorded as an input of the other.",
+      "needs": [
+        "continuation-analysis--fredholm",
+        "cylindrical-test-curves--actual-brane-attachment",
+        "moving-boundary-index",
+        "cylindrical-continuation-energy--class-identification",
+        "cylindrical-continuation-energy--collared-maslov"
+      ],
+      "files": [
+        "JainFirst/Native/StripAnalysis/StripEuclideanMovingBoundaryIndex.lean"
+      ],
+      "witnesses": {
+        "continuationData": "continuation-data",
+        "continuationWeight": "continuation-analysis--common-weight",
+        "continuationSection": "continuation-analysis--sections",
+        "continuationMember": "continuation-regularity"
       }
     },
     {
@@ -13788,14 +13841,15 @@
         "cylindrical-comparison--actual-index-attachment",
         "cross-block-bubbles--relative-chain-energy-index",
         "end-blocks",
-        "continuation-analysis--fredholm"
+        "continuation-analysis--fredholm",
+        "continuation-maps--actual-index-attachment"
       ],
       "files": [
         "JainFirst/Pairwise/NativeSelectedContinuationRegularityData.lean",
         "JainFirst/Unconditional/CrossBlock/Interface.lean"
       ],
       "evidence": "Open. Formed with the state linearization of the retained charts (NativeRegularAt, JainFirst/Pairwise/NativeSelectedContinuationRegularityData.lean) and the cylindrical chain index (chainIndex, JainFirst/Unconditional/CrossBlock/Interface.lean). Missing: the identity for chains with continuation levels, which needs the actual moving-boundary index attachment (Open).",
-      "assumptions": "Finite graph G with incidence enumeration φ, the fixed edge and the trace radius ϱ ∈ (0, 1/8); every proper stage s (edge ∉ s, the base stage ∅ included — one statement covers all of them, the published objects being the same retainedData hQ W p s b at every such stage, so there is no separate base-stage child); the retained cylindrical witnesses of cylindrical-test-curves--all-strip-regularity (height a, end paths Q(p*), families F(p*, s), member selections) and the selected member A = A*_s = F(p*, s)(b*_s) with its complete chord carriers over both test curves; the two selected moving comparison members K₁ and K₂ at A of continuation-regularity (members of the two opposite comparison families of cylindrical-test-curves--selected-comparison-endpoints, occupying the left and right windows of the round trip); the relative homotopy family H_{τ,c} of continuation-analysis--parameter-data (τ ≥ 0 the neck, c the relative parameter; H_{0,c} = ofStripData A for every c, and for τ ≥ 1 the two windows carry K₁ and K₂ at their selected parameters shifted by relativeScale(τ)·c), with its round-trip lower track and the fixed upper brane; the retained continuation weight δ of continuation-analysis--common-weight. The one relative parameter c* of continuation-analysis--parameter-regularity is used throughout, H_τ = H_{τ,c*}; the round trip is the one based at the test curve whose complex is the triangular complex (the homotopy of continuation-homotopies). Indices are those of the original fixed-parameter state operators at the weight δ (cylindrical-comparison--actual-index-attachment for K₁, K₂ and H_{τ,c}; the cylindrical chain index of cross-block-bubbles--relative-chain-energy-index for autonomous strips). No limit statement is asserted. Nothing is reselected: no endpoint, chord path, member, comparison family, relative parameter, weight or coefficient. "
+      "assumptions": "Finite graph G with incidence enumeration φ, the fixed edge and the trace radius ϱ ∈ (0, 1/8); every proper stage s (edge ∉ s, the base stage ∅ included — one statement covers all of them, the published objects being the same retainedData hQ W p s b at every such stage, so there is no separate base-stage child); the retained cylindrical witnesses of cylindrical-test-curves--all-strip-regularity (height a, end paths Q(p*), families F(p*, s), member selections) and the selected member A = A*_s = F(p*, s)(b*_s) with its complete chord carriers over both test curves; the two selected moving comparison members K₁ and K₂ at A of continuation-regularity (members of the two opposite comparison families of cylindrical-test-curves--selected-comparison-endpoints, occupying the left and right windows of the round trip); the relative homotopy family H_{τ,c} of continuation-analysis--parameter-data (τ ≥ 0 the neck, c the relative parameter; H_{0,c} = ofStripData A for every c, and for τ ≥ 1 the two windows carry K₁ and K₂ at their selected parameters shifted by relativeScale(τ)·c), with its round-trip lower track and the fixed upper brane; the retained continuation weight δ of continuation-analysis--common-weight. The one relative parameter c* of continuation-analysis--parameter-regularity is used throughout, H_τ = H_{τ,c*}; the round trip is the one based at the test curve whose complex is the triangular complex (the homotopy of continuation-homotopies). Indices are those of the original fixed-parameter state operators at the weight δ (continuation-maps--actual-index-attachment for K₁ and K₂, cylindrical-comparison--actual-index-attachment for H_{τ,c}; the cylindrical chain index of cross-block-bubbles--relative-chain-energy-index for autonomous strips). No limit statement is asserted. Nothing is reselected: no endpoint, chord path, member, comparison family, relative parameter, weight or coefficient. "
     },
     {
       "status": "open",
@@ -13975,7 +14029,7 @@
     {
       "id": "continuation-homotopies--bubble-negative-index",
       "title": "The actual homotopy bubble remainder has negative index",
-      "statement": "For every required fixed-K or selected H_tau continuation family of total expected dimension at most one, each nonconstant-bubble remainder has negative expected dimension.",
+      "statement": "For every selected H_tau continuation family of total expected dimension at most one, each nonconstant-bubble remainder has negative expected dimension.",
       "status": "open",
       "needs": [
         "continuation-analysis--parameter-fredholm",
@@ -13992,12 +14046,12 @@
         "JainFirst/Pairwise/NativeRelativeContinuationSectionCompact.lean",
         "JainFirst/Pairwise/NativeRelativeContinuationSectionMoving.lean"
       ],
-      "evidence": "Open actual application. The cited supporting declarations do not establish this selected-data construction; exact source hypotheses are recorded in evidence/complete-source-audit.json. Direct corollary substitutions retain the same witnesses and all unfinished native producers; see blueprint/evidence/native-proof-simplification-20261210/mathematics.md.",
+      "evidence": "Open actual application. The cited supporting declarations do not establish this selected-data construction; exact source hypotheses are recorded in evidence/complete-source-audit.json. Direct corollary substitutions retain the same witnesses and all unfinished native producers; see blueprint/evidence/native-proof-simplification-20261210/mathematics.md. On 11 Dec 2026, on the owner's yes, the fixed-K half of this action became continuation-maps--bubble-negative-index; this action is now the H_tau half, with unchanged inputs.",
       "legacyId": "continuation-homotopies",
       "group": "Replacing one edge",
       "paper": "s31",
       "paperLabel": "§3.1",
-      "assumptions": "For each fixed graph instance retain the exact required ordered endpoint data, full chord paths, original boundary labels or prescribed moving tracks, coefficient field and characters. K_b denotes one retained admissible family; K is its one selected regular member. Never replace an endpoint or reselect the datum independently in a downstream action. Prove index loss at least two for every allowed sphere, upper-trace disc and lower-factor disc in the identical selected family. For fixed K use its state operator; for H_tau include its actual geometric parameter contribution. Retain the original area/Maslov calibrations and trace evenness. This numerical result is independent of compactification existence.",
+      "assumptions": "For each fixed graph instance retain the exact required ordered endpoint data, full chord paths, original boundary labels or prescribed moving tracks, coefficient field and characters. K_b denotes one retained admissible family; K is its one selected regular member. Never replace an endpoint or reselect the datum independently in a downstream action. Prove index loss at least two for every allowed sphere, upper-trace disc and lower-factor disc in the identical selected family. For H_tau include its actual geometric parameter contribution; the fixed-K case is the action continuation-maps--bubble-negative-index. Retain the original area/Maslov calibrations and trace evenness. This numerical result is independent of compactification existence.",
       "witnesses": {
         "continuationData": "continuation-data",
         "continuationWeight": "continuation-analysis--common-weight",
@@ -14005,6 +14059,35 @@
         "continuationMember": "continuation-regularity",
         "homotopyData": "continuation-analysis--parameter-data",
         "homotopySection": "continuation-analysis--parameter-fredholm"
+      }
+    },
+    {
+      "id": "continuation-maps--bubble-negative-index",
+      "legacyId": "continuation-homotopies",
+      "title": "The fixed continuation bubble remainder has negative index",
+      "group": "Ordinary strips and minimal discs",
+      "paper": "s3",
+      "paperLabel": "§3",
+      "status": "open",
+      "statement": "For every required fixed-K continuation problem of total expected dimension at most one, each nonconstant-bubble remainder has negative expected dimension.",
+      "assumptions": "For each fixed graph instance retain the exact required ordered endpoint data, full chord paths, original boundary labels or prescribed moving tracks, coefficient field and characters. K_b denotes one retained admissible family; K is its one selected regular member. Never replace an endpoint or reselect the datum independently in a downstream action. Prove index loss at least two for every allowed sphere, upper-trace disc and lower-factor disc in the identical selected problem. Use the state operator of the fixed K. Retain the original area/Maslov calibrations and trace evenness. This numerical result is independent of compactification existence.",
+      "evidence": "Open. Split out on 11 Dec 2026, on the owner's yes, from continuation-homotopies--bubble-negative-index, whose statement covered the fixed-K problems and the selected H_tau family together; this is the fixed-K half. Its inputs are the index attachment of the members of K_b (continuation-maps--actual-index-attachment) and the trace and degree calibrations of the original record; it has none of the homotopy-only inputs. The cited supporting declarations do not establish this selected-data construction.",
+      "needs": [
+        "continuation-maps--actual-index-attachment",
+        "trace-maslov",
+        "trace-maslov--image-even-integers",
+        "degree-energy-bound--vertex-maslov-degree",
+        "degree-energy-bound--stage-maslov-degree",
+        "degree-energy-bound--compact-stage-class-area"
+      ],
+      "files": [
+        "JainFirst/Pairwise/NativeCylindricalTraceMonotonicity.lean"
+      ],
+      "witnesses": {
+        "continuationData": "continuation-data",
+        "continuationWeight": "continuation-analysis--common-weight",
+        "continuationSection": "continuation-analysis--sections",
+        "continuationMember": "continuation-regularity"
       }
     },
     {
@@ -16366,18 +16449,18 @@
       "title": "Add the indices along a continuation chain",
       "statement": "For a required fixed-K problem, a native K-strip v and a matched chain with the same full outer chords consisting of one K-strip w and autonomous endpoint strips u_i, ind(v)-ind(w)-Σ_i ind(u_i) equals the Maslov index of their relative-class difference. Use the original relative class for compact fixed-boundary data and the retained collared/capped relative class for moving data; matched intermediate cap contributions cancel.",
       "needs": [
-        "cylindrical-comparison--actual-index-attachment",
         "local-index-gluing--proper-stage",
         "local-index-gluing--base-stage",
         "cross-block-bubbles--relative-chain-energy-index",
         "end-blocks",
-        "continuation-analysis--fredholm"
+        "continuation-analysis--fredholm",
+        "continuation-maps--actual-index-attachment"
       ],
       "files": [
         "JainFirst/Pairwise/NativeSelectedContinuationRegularityData.lean",
         "JainFirst/Unconditional/CrossBlock/Interface.lean"
       ],
-      "evidence": "Open. The continuation index is that of RetainedNativeChart.stateLinearization (JainFirst/Pairwise/NativeSelectedContinuationRegularityData.lean); the cylindrical chain index is chainIndex (JainFirst/Unconditional/CrossBlock/Interface.lean). Available: the proper-stage and base-stage relative index attachments and the cylindrical chain energy–index identity. Missing: the identity for chains with one continuation level, which needs the actual moving-boundary index attachment (cylindrical-comparison--actual-index-attachment, Open).",
+      "evidence": "Open. The continuation index is that of RetainedNativeChart.stateLinearization (JainFirst/Pairwise/NativeSelectedContinuationRegularityData.lean); the cylindrical chain index is chainIndex (JainFirst/Unconditional/CrossBlock/Interface.lean). Available: the proper-stage and base-stage relative index attachments and the cylindrical chain energy–index identity. Missing: the identity for chains with one continuation level, which needs the actual moving-boundary index attachment (continuation-maps--actual-index-attachment, Open).",
       "assumptions": "Use the required selected comparison problems and retained data specified in continuation-analysis--end-window-passage. Every index is that of the retained state operator at the same δ. The actual-index-attachment contract must be instantiated for the compact problems as well as the moving problems; no index is inferred from onto-ness alone."
     },
     {
@@ -17461,7 +17544,7 @@
         "continuation-maps--level-class-conservation",
         "continuation-maps--chain-index-identity",
         "continuation-maps--fixed-index-energy",
-        "continuation-homotopies--bubble-negative-index"
+        "continuation-maps--bubble-negative-index"
       ],
       "files": [
         "JainFirst/StripGluingPreglue.lean",
@@ -17522,9 +17605,9 @@
         "continuation-maps--level-class-conservation",
         "continuation-maps--chain-index-identity",
         "continuation-maps--fixed-index-energy",
-        "continuation-homotopies--bubble-negative-index",
         "strip-compactness--regular-quotient-isolation",
-        "strip-compactness--isolated-index-one"
+        "strip-compactness--isolated-index-one",
+        "continuation-maps--bubble-negative-index"
       ],
       "files": [
         "JainFirst/Unconditional/Gluing/StripBrokenConvergence.lean",
@@ -17779,9 +17862,9 @@
         "continuation-maps--level-class-conservation",
         "continuation-maps--chain-index-identity",
         "continuation-maps--fixed-index-energy",
-        "continuation-homotopies--bubble-negative-index",
         "strip-compactness--isolated-index-one",
-        "mixed-regularity--hamiltonian-chart-transfer"
+        "mixed-regularity--hamiltonian-chart-transfer",
+        "continuation-maps--bubble-negative-index"
       ],
       "files": [
         "JainFirst/Pairwise/NativeSelectedContinuationRegularityData.lean",
@@ -17942,7 +18025,7 @@
         "JainFirst/Pairwise/HamiltonianImageContinuationChartEnergy.lean"
       ],
       "assumptions": "For each fixed graph instance retain the exact required ordered endpoint data, full chord paths, original boundary labels or prescribed moving tracks, coefficient field and characters. K_b denotes one retained admissible family; K is its one selected regular member. Never replace an endpoint or reselect the datum independently in a downstream action. This is a fixed-K fibre, without quotient by translation. Prove actual extraction, matching and exclusion of unwanted bubbles or breakings using the same full continuation index and actual regular endpoint operators.",
-      "evidence": "Open full continuation one-dimensional compactification. Zero-dimensional finiteness alone gives no chain-map equation. Update, 4–5 Dec (base stage): mixed-regularity is Formalized for the stages s ≠ ∅ only. Native regularity of the base stage P(∅) — where it is a regular endpoint of this action — is the action mixed-regularity--base-stage (Formalized since) (product nondegeneracy, product end gap above the retained weight, a product section chart with onto derivative), now an input here. Reuse update, 6 Dec: HamiltonianImageContinuationChartEnergy proves locally uniform original continuation-density convergence and integral convergence on compact interior subsets from the same ChartC1 subsequence and limit. It retains the original smooth two-form and fixed continuation Hamiltonian; the limit is literally the inverse-chart readback of that same v. Its finite-dimensional self-model scope is the same as ChartC1. It does not construct endpoint/boundary extension, pass a varying continuation datum, or prove concentration, neck or escaping-end mass control. Apply FaceCollars.exists_compactification to the same native index-one fibre, finite breaking carrier, recovery collars with their convergence identity, unique limits and extracted subsequences; the result includes the compact Hausdorff one-manifold and its exact boundary. The reconciled direct deduction preserves every current same-data prerequisite and every surviving contract, including PR233's checked-application interfaces. See evidence/proof-reduction-abd9/reconciled-summary.md. Returned to the active graph on 11 Dec 2026 on the owner's explicit yes (single-statement restoration): this action — the compactified index-one continuation fibres — had been retired as a reviewed deduction from its suppliers while its conclusion for the selected data was not Formalized. Statement, assumptions and status are those of the preserved record; the inputs are the preserved inputs, each still-retired input replaced by that input's own active inputs. Its homotopy-section witness label follows the current records (continuation-analysis--parameter-fredholm).",
+      "evidence": "Open full continuation one-dimensional compactification. Zero-dimensional finiteness alone gives no chain-map equation. Update, 4–5 Dec (base stage): mixed-regularity is Formalized for the stages s ≠ ∅ only. Native regularity of the base stage P(∅) — where it is a regular endpoint of this action — is the action mixed-regularity--base-stage (Formalized since) (product nondegeneracy, product end gap above the retained weight, a product section chart with onto derivative), now an input here. Reuse update, 6 Dec: HamiltonianImageContinuationChartEnergy proves locally uniform original continuation-density convergence and integral convergence on compact interior subsets from the same ChartC1 subsequence and limit. It retains the original smooth two-form and fixed continuation Hamiltonian; the limit is literally the inverse-chart readback of that same v. Its finite-dimensional self-model scope is the same as ChartC1. It does not construct endpoint/boundary extension, pass a varying continuation datum, or prove concentration, neck or escaping-end mass control. Apply FaceCollars.exists_compactification to the same native index-one fibre, finite breaking carrier, recovery collars with their convergence identity, unique limits and extracted subsequences; the result includes the compact Hausdorff one-manifold and its exact boundary. The reconciled direct deduction preserves every current same-data prerequisite and every surviving contract, including PR233's checked-application interfaces. See evidence/proof-reduction-abd9/reconciled-summary.md. Returned to the active graph on 11 Dec 2026 on the owner's explicit yes (single-statement restoration): this action — the compactified index-one continuation fibres — had been retired as a reviewed deduction from its suppliers while its conclusion for the selected data was not Formalized. Statement, assumptions and status are those of the preserved record; the inputs are the preserved inputs, each still-retired input replaced by that input's own active inputs. Its homotopy-section witness label follows the current records (continuation-analysis--parameter-fredholm). On 11 Dec 2026, on the owner's yes, the fixed-map chain lost its homotopy-only prerequisites (fixed-map split), so the homotopy-section witness label of this record was removed; nothing else changed.",
       "legacyId": "continuation-regularity",
       "group": "Ordinary strips and minimal discs",
       "paper": "s3",
@@ -17952,8 +18035,7 @@
         "continuationWeight": "continuation-analysis--common-weight",
         "continuationSection": "continuation-analysis--sections",
         "continuationMember": "continuation-regularity",
-        "homotopyData": "continuation-analysis--parameter-data",
-        "homotopySection": "continuation-analysis--parameter-fredholm"
+        "homotopyData": "continuation-analysis--parameter-data"
       }
     },
     {
