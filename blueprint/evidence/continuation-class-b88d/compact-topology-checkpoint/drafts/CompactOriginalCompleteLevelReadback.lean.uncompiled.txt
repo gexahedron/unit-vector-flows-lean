@@ -218,7 +218,7 @@ theorem complete_state_root_cuts_avoid_compact_test
     · have hNot : (A.payload.root k).2.val ∉ C := by
         intro hx
         apply (hCF hx).2
-        simpa only [hLevel] using (A.payload.root k).2.property
+        simpa only [Finset.mem_coe,hLevel] using (A.payload.root k).2.property
       obtain ⟨δ,hδ,hδC⟩ :=
         Metric.mem_nhds_iff.1 (hC.isClosed.isOpen_compl.mem_nhds hNot)
       have hShrink := A.complete_state_root_cut_shrinks_in_level S j k hRoot hLevel δ hδ
