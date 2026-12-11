@@ -120,7 +120,7 @@ theorem ambientFrameChange_memLp
     ContDiffOn ℝ ∞ (ambientFrameChange F G) Floer.closedStrip ∧
       MemLp (ambientFrameChange F G) ∞ μStrip ∧
       MemLp (stripFibreJetField (ambientFrameChange F G)) ∞ μStrip := by
-  letI : FiniteDimensional ℝ (E →L[ℝ] W) := ContinuousLinearMap.finiteDimensional
+  let _ : FiniteDimensional ℝ (E →L[ℝ] W) := ContinuousLinearMap.finiteDimensional
   let R (p : (E →L[ℝ] W) × E) : W := p.1 p.2
   have hR : ContDiff ℝ ∞ R := contDiff_fst.clm_apply contDiff_snd
   let KF : Set ((E →L[ℝ] W) × E) := range F.matrix ×ˢ {(0 : E)}
@@ -129,9 +129,11 @@ theorem ambientFrameChange_memLp
   have hKG : IsCompact KG := (isCompact_range G.matrix.continuous).prod isCompact_singleton
   have hIF : KF ⊆ {p | Injective (fiberDerivative R p)} := by
     rintro ⟨A, v⟩ ⟨⟨q, rfl⟩, _⟩
+    change Injective (fiberDerivative R (F.matrix q, v))
     simpa only [R, ambientFrameEvaluation_fiberDerivative] using F.matrix_injective q
   have hIG : KG ⊆ {p | Injective (fiberDerivative R p)} := by
     rintro ⟨A, v⟩ ⟨⟨q, rfl⟩, _⟩
+    change Injective (fiberDerivative R (G.matrix q, v))
     simpa only [R, ambientFrameEvaluation_fiberDerivative] using G.matrix_injective q
   have hRangeF : MapsTo (fun z : Point ↦ (stripMap F.matrix z, (0 : E)))
       Floer.closedStrip KF := by
@@ -156,7 +158,12 @@ theorem ambientFrameChange_memLp
     (fun _ : Point ↦ (0 : E)) (fun _ : Point ↦ (0 : E))
     F.matrix_smooth G.matrix_smooth contDiffOn_const contDiffOn_const
     hKF hKG hIF hIG hRangeF hRangeG BF BG 0 0 hF hG hZeroF hZeroG
-  simpa only [ambientFrameChange, R, ambientFrameEvaluation_fiberDerivative] using h
+  have hChange : ambientFrameChange F G =
+      (fun z : Point ↦
+        (cobordismFixedBoundary_smoothLeftInverse (stripMap G.matrix z)).comp
+          (stripMap F.matrix z)) := rfl
+  rw [hChange]
+  simpa only [R, ambientFrameEvaluation_fiberDerivative] using h
 
 section Boundary
 
@@ -186,14 +193,12 @@ theorem ambientFrameChange_mem_tracePlane
         (mfderiv I₀ I j₀ (h₀ (stripParameter s)).choose).range ↔
       F.frame (stripParameter s, chordStart) v ∈
         (mfderiv I₀ I j₀ (h₀ (stripParameter s)).choose).range
-    rw [ambientFrameChange_apply]
-    simp only [hStart, ContinuousLinearEquiv.apply_symm_apply]
+    rw [ambientFrameChange_apply, hStart, ContinuousLinearEquiv.apply_symm_apply]
   · change G.frame (stripParameter s, chordFinish) (ambientFrameChange F G (s, 1) v) ∈
         (mfderiv I₁ I j₁ (h₁ (stripParameter s)).choose).range ↔
       F.frame (stripParameter s, chordFinish) v ∈
         (mfderiv I₁ I j₁ (h₁ (stripParameter s)).choose).range
-    rw [ambientFrameChange_apply]
-    simp only [hFinish, ContinuousLinearEquiv.apply_symm_apply]
+    rw [ambientFrameChange_apply, hFinish, ContinuousLinearEquiv.apply_symm_apply]
 
 /-- The genuine smooth bounded fibre map obtained from the prescribed
 frames, including both boundary components and the actual first jet. -/
@@ -243,7 +248,7 @@ theorem exists_ambientFrame_completedEquivalences
         stripFibreJetField (ambientFrameChange F G) z (v.val z)) ∧
       (∀ f : StripLp (E := E) p, t f =ᵐ[μStrip] fun z ↦
         ambientFrameChange F G z (f z)) := by
-  letI : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   dsimp only
   let A := ambientFrameFibreMap j₀ j₁ h₀ h₁ F G BF BG hF hG
   let B := ambientFrameFibreMap j₀ j₁ h₀ h₁ G F BG BF hG hF
