@@ -1,0 +1,90 @@
+{
+  "schema": "b88d-reserved-local-audit-identifier-preventive-scan-v1",
+  "status": "Read-only exact-source findings; no source change or run inference",
+  "trigger": {
+    "executed_geometry_source": "58d9dd9983e7d26b893c20f12d30f7d631b7780e",
+    "audit_blob": "112017732c4f93707cdd39f516e80d2e4f4b36cb",
+    "diagnostic": "fc14de319b8c5f346a7a7bd4105b65272a24de5c",
+    "actual_error": "Audit line 229:7: unexpected token 'matches'."
+  },
+  "scanned": [
+    {
+      "stage": "topology",
+      "git_blob": "f1ab8c928d749589a4c34e370a4e4464c7208638",
+      "sha256": "c2dc9e16ded66eb20bf2ccea6d6a0e321ace846c8baddb8fff7b6dc8e473f4e7",
+      "split_lines": 405,
+      "exact_word_occurrences": 6,
+      "code_lines": [
+        {
+          "line": 187,
+          "text": "    let matches := fullEnv.constants.fold (init := #[]) fun acc name _ =>"
+        },
+        {
+          "line": 194,
+          "text": "    unless matches.size == 1 do"
+        },
+        {
+          "line": 196,
+          "text": "    let name := matches[0]!"
+        },
+        {
+          "line": 312,
+          "text": "    let matches := fullEnv.constants.fold (init := #[]) fun acc name _ =>"
+        },
+        {
+          "line": 319,
+          "text": "    unless matches.size == 1 do"
+        },
+        {
+          "line": 321,
+          "text": "    let name := matches[0]!"
+        }
+      ],
+      "classification": "Every occurrence is a local bound identifier or its use; none is in a string or comment."
+    },
+    {
+      "stage": "forest",
+      "git_blob": "084b21b43e2e46aa9eec42567d56bfadff6f9bb2",
+      "sha256": "c089649722b82c31dd901724f970c93b4837e0d210516c9e7977cf6f1ab0fd91",
+      "split_lines": 682,
+      "exact_word_occurrences": 8,
+      "code_lines": [
+        {
+          "line": 556,
+          "text": "    let matches := fullEnv.constants.fold (init := #[]) fun acc name _ =>"
+        },
+        {
+          "line": 563,
+          "text": "    unless matches.size == 1 do"
+        },
+        {
+          "line": 565,
+          "text": "    let name := matches[0]!"
+        },
+        {
+          "line": 585,
+          "text": "    let mut matches : Array Name := #[]"
+        },
+        {
+          "line": 594,
+          "text": "        if matchesClass then matches := matches.push name"
+        },
+        {
+          "line": 596,
+          "text": "    unless matches.size == 1 do"
+        },
+        {
+          "line": 598,
+          "text": "    let name := matches[0]!"
+        }
+      ],
+      "classification": "Every occurrence is a local bound identifier or its use; none is in a string or comment."
+    }
+  ],
+  "scope_notes": [
+    "Topology is prepared and unactivated; its two analogous private-name resolution loops contain six code tokens.",
+    "Forest is actively executing; its named-private body lookup and mutable anonymous-instance candidate collection contain eight code tokens across seven lines.",
+    "The distinct identifier matchesClass is unchanged and is not an occurrence of the word matches.",
+    "The actual forest run remains authoritative. This report claims no observed forest/topology compiler error, performs no speculative run, and changes no branch, source, status or control."
+  ]
+}
