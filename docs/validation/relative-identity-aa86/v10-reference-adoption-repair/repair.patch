@@ -1,0 +1,92 @@
+--- a/JainFirst/Unconditional/RelativeIdentityRegularity/ReferenceAdoption.lean
++++ b/JainFirst/Unconditional/RelativeIdentityRegularity/ReferenceAdoption.lean
+@@ -97,8 +97,14 @@
+ def certifiedReference_as_movingReference (hδ : 0 ≤ δ) :
+     MovingReferenceReadout W forward j₀ j₁ K₀ 0 u δ := by
+   let Fr₀ : CobordismFixedBoundaryAmbientFrame incl
+-      (sectionGaugePhysicalMap W forward 0 0 u.map) := by
+-    simpa only [sectionGaugePhysicalMap_reference] using Fr
++      (sectionGaugePhysicalMap W forward 0 0 u.map) := {
++    frame := Fr.frame
++    matrix := Fr.matrix
++    matrix_eq := by
++      intro q v
++      simpa only [sectionGaugePhysicalMap_reference] using Fr.matrix_eq q v
++    matrix_smooth := Fr.matrix_smooth
++  }
+   let hLo₀ : ∀ c, sectionGaugePhysicalMap W forward 0 0 u.map
+       (c,chordStart) ∈ range j₀ := by
+     simpa only [sectionGaugePhysicalMap_reference] using h₀
+@@ -106,8 +112,30 @@
+       (c,chordFinish) ∈ range j₁ := by
+     simpa only [sectionGaugePhysicalMap_reference] using h₁
+   let Tc₀ : CobordismFixedBoundaryCompactTube incl j₀ j₁
+-      (sectionGaugePhysicalMap W forward 0 0 u.map) Fr₀.matrix := by
+-    simpa only [Fr₀, sectionGaugePhysicalMap_reference] using T
++      (sectionGaugePhysicalMap W forward 0 0 u.map) Fr₀.matrix := {
++    radius := T.radius
++    radius_pos := T.radius_pos
++    tube := T.tube
++    smoothReadout := T.smoothReadout
++    readout_smooth := T.readout_smooth
++    tube_continuous := T.tube_continuous
++    fiber_smooth := T.fiber_smooth
++    physical_smooth := by
++      simpa only [sectionGaugePhysicalMap_reference] using T.physical_smooth
++    center_eq := by
++      simpa only [sectionGaugePhysicalMap_reference] using T.center_eq
++    exact_readout := by
++      simpa only [sectionGaugePhysicalMap_reference] using T.exact_readout
++    center_deriv := by
++      simpa only [sectionGaugePhysicalMap_reference] using T.center_deriv
++    fiber_injective := T.fiber_injective
++    readout_deriv_injective := by
++      simpa only [sectionGaugePhysicalMap_reference] using T.readout_deriv_injective
++    lower_exact := by
++      simpa only [sectionGaugePhysicalMap_reference] using T.lower_exact
++    upper_exact := by
++      simpa only [sectionGaugePhysicalMap_reference] using T.upper_exact
++  }
+   have hCompact : Q.restrictedTube.compactTube = T.tube :=
+     Q.restrictedTube_compactTube.trans C.compactTube_eq
+   have hTangents := cobordismFixedBoundary_movingWeightedTube_sideTangents
+@@ -129,7 +157,7 @@
+     feature := stripMap Q.compactFeature
+     feature_smooth := Q.feature_smooth
+     readout := certifiedReferenceFiniteReadout T
+-    readout_smooth := contDiff_certifiedReferenceFiniteReadout T
++    readout_smooth := contDiff_certifiedReferenceFiniteReadout (T := T)
+     clock := certifiedReferenceSourceClock
+     clock_smooth := contDiff_certifiedReferenceSourceClock
+     clock_eq := ?_
+@@ -164,18 +192,23 @@
+     exact ⟨(hj₀ (stripParameter s)) ▸ h.1,h.2⟩
+   · intro z hz
+     simpa only [abs_zero,zero_add] using Q.clock_eq z hz
+-  · simp only [Fr₀,hLo₀,hHi₀,sectionGaugePhysicalMap_reference]
+-  · refine ⟨‖C.background‖,norm_nonneg _,?_⟩
++  · change cobordismFixedBoundaryTracePlanes j₀ j₁ u.map Fr.frame h₀ h₁ =
++      cobordismFixedBoundaryTracePlanes j₀ j₁
++        (sectionGaugePhysicalMap W forward 0 0 u.map) Fr.frame hLo₀ hHi₀
++    simp only [sectionGaugePhysicalMap_reference]
++  · letI : NormedAddCommGroup (CobordismFixedBoundarySpatialJets Fibre Ambient) := by
++      unfold CobordismFixedBoundarySpatialJets
++      infer_instance
++    refine ⟨‖C.background‖,norm_nonneg _,?_⟩
+     intro z hz
+-    simpa only [Fr₀,sectionGaugePhysicalMap_reference,
++    simpa only [sectionGaugePhysicalMap_reference,
+       cobordismFixedBoundary_physicalFeatures] using
+       certifiedReference_physicalFeature_firstJetBound C z hz
+-  · simpa only [Tc₀,Fr₀,sectionGaugePhysicalMap_reference] using hCompact
+-  · simpa only [Tc₀,Fr₀,sectionGaugePhysicalMap_reference] using Q.radius_le_compact
++  · exact hCompact
++  · exact Q.radius_le_compact
+   · simpa only [sectionGaugePhysicalMap_reference] using Q.restrictedTube_map_zero
+   · intro z ξ h0
+-    simpa only [CertifiedReferenceReadout.restrictedTube,SpatialStripTube.shrink,
+-      Fr₀,sectionGaugePhysicalMap_reference] using
++    simpa only [CertifiedReferenceReadout.restrictedTube,SpatialStripTube.shrink] using
+       C.centreFrame z ξ (ball_subset_ball Q.radius_le_original h0)
+ 
+ @[simp] theorem certifiedReference_as_movingReference_planes (hδ : 0 ≤ δ) :

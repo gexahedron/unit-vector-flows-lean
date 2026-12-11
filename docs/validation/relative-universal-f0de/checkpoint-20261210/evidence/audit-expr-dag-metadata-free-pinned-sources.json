@@ -1,0 +1,322 @@
+{
+  "schema": "relative-universal-pinned-source-excerpts-v1",
+  "purpose": "Inactive source-only metadata-free Expr DAG fallback feasibility; no implementation or compiler acceptance.",
+  "repository": "leanprover/lean4",
+  "compiler_tag": "v4.36.0",
+  "commit": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+  "active_audit_sha256": "9746a546954c4337877f5d029c5c2ad803b147cde1fecf239d8d55f186663a31",
+  "sources": [
+    {
+      "path": "src/Lean/Expr.lean",
+      "git_blob_sha": "fed5307e77dafbc437a79f6c9a5803495764c64a",
+      "url": "https://github.com/leanprover/lean4/blob/611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9/src/Lean/Expr.lean",
+      "excerpts": [
+        {
+          "from": 18,
+          "to": 23,
+          "text": "inductive Literal where\n  /-- Natural number literal -/\n  | natVal (val : Nat)\n  /-- String literal -/\n  | strVal (val : String)\n  deriving Inhabited, BEq, Repr"
+        },
+        {
+          "from": 71,
+          "to": 80,
+          "text": "inductive BinderInfo where\n  /-- Default binder annotation, e.g. `(x : α)` -/\n  | default\n  /-- Implicit binder annotation, e.g., `{x : α}` -/\n  | implicit\n  /-- Strict implicit binder annotation, e.g., `⦃x : α⦄` -/\n  | strictImplicit\n  /-- Local instance binder annotation, e.g., `[Decidable α]` -/\n  | instImplicit\n  deriving Inhabited, BEq, Repr"
+        },
+        {
+          "from": 209,
+          "to": 214,
+          "text": "structure FVarId where\n  name : Name\n  deriving Inhabited, BEq, Hashable\n\ninstance : Repr FVarId where\n  reprPrec n p := reprPrec n.name p"
+        },
+        {
+          "from": 257,
+          "to": 262,
+          "text": "structure MVarId where\n  name : Name\n  deriving Inhabited, BEq, Hashable\n\ninstance : Repr MVarId where\n  reprPrec n p := reprPrec n.name p"
+        },
+        {
+          "from": 298,
+          "to": 302,
+          "text": "inductive Expr where\n  /--\n  The `bvar` constructor represents bound variables, i.e. occurrences\n  of a variable in the expression where there is a variable binder\n  above it (i.e. introduced by a `lam`, `forallE`, or `letE`)."
+        },
+        {
+          "from": 348,
+          "to": 372,
+          "text": "  - `Prop` is represented as `.sort .zero`,\n  - `Sort u` as ``.sort (.param `u)``, and\n  - `Type u` as ``.sort (.succ (.param `u))``\n  -/\n  | sort (u : Level)\n\n  /--\n  A (universe polymorphic) constant that has been defined earlier in the module or\n  by another imported module. For example, `@Eq.{1}` is represented\n  as ``Expr.const `Eq [.succ .zero]``, and `@Array.map.{0, 0}` is represented\n  as ``Expr.const `Array.map [.zero, .zero]``.\n  -/\n  | const (declName : Name) (us : List Level)\n\n  /--\n  A function application.\n\n  For example, the natural number one, i.e. `Nat.succ Nat.zero` is represented as\n  ``Expr.app (.const `Nat.succ []) (.const `Nat.zero [])``.\n  Note that multiple arguments are represented using partial application.\n\n  For example, the two argument application `f x y` is represented as\n  `Expr.app (.app f x) y`.\n  -/\n  | app (fn : Expr) (arg : Expr)"
+        },
+        {
+          "from": 382,
+          "to": 400,
+          "text": "  -/\n  | lam (binderName : Name) (binderType : Expr) (body : Expr) (binderInfo : BinderInfo)\n\n  /--\n  A dependent arrow `(a : α) → β)` (aka forall-expression) where `β` may depend\n  on `a`. Note that this constructor is also used to represent non-dependent arrows\n  where `β` does not depend on `a`.\n\n  For example:\n  - `forall x : Prop, x ∧ x`:\n    ```lean\n    Expr.forallE `x (.sort .zero)\n      (.app (.app (.const `And []) (.bvar 0)) (.bvar 0)) .default\n    ```\n  - `Nat → Bool`:\n    ```lean\n    Expr.forallE `a (.const `Nat [])\n      (.const `Bool []) .default\n    ```"
+        },
+        {
+          "from": 419,
+          "to": 446,
+          "text": "  The kernel does not verify `nondep` when type checking. This is an elaborator feature.\n  -/\n  | letE (declName : Name) (type : Expr) (value : Expr) (body : Expr) (nondep : Bool)\n\n  /--\n  Natural number and string literal values.\n\n  They are not really needed, but provide a more compact representation in memory\n  for these two kinds of literals, and are used to implement efficient reduction\n  in the elaborator and kernel. The \"raw\" natural number `2` can be represented\n  as `Expr.lit (.natVal 2)`. Note that, it is definitionally equal to:\n  ```lean\n  Expr.app (.const `Nat.succ []) (.app (.const `Nat.succ []) (.const `Nat.zero []))\n  ```\n  -/\n  | lit : Literal → Expr\n\n  /--\n  Metadata (aka annotations).\n\n  We use annotations to provide hints to the pretty-printer,\n  store references to `Syntax` nodes, position information, and save information for\n  elaboration procedures (e.g., we use the `inaccessible` annotation during elaboration to\n  mark `Expr`s that correspond to inaccessible patterns).\n\n  Note that `Expr.mdata data e` is definitionally equal to `e`.\n  -/\n  | mdata (data : MData) (expr : Expr)"
+        },
+        {
+          "from": 469,
+          "to": 514,
+          "text": "  | proj (typeName : Name) (idx : Nat) (struct : Expr)\nwith\n  @[computed_field, extern \"lean_expr_data\"]\n  data : @& Expr → Data\n    | .const n lvls => mkData (mixHash 5 <| mixHash (hash n) (hash lvls)) 0 0 false false (lvls.any Level.hasMVar) (lvls.any Level.hasParam)\n    | .bvar idx => mkData (mixHash 7 <| hash idx) (idx+1)\n    | .sort lvl => mkData (mixHash 11 <| hash lvl) 0 0 false false lvl.hasMVar lvl.hasParam\n    | .fvar fvarId => mkData (mixHash 13 <| hash fvarId) 0 0 true\n    | .mvar fvarId => mkData (mixHash 17 <| hash fvarId) 0 0 false true\n    | .mdata _m e =>\n      let d := e.data.approxDepth.toUInt32+1\n      mkData (mixHash d.toUInt64 <| e.data.hash) e.data.looseBVarRange.toNat d e.data.hasFVar e.data.hasExprMVar e.data.hasLevelMVar e.data.hasLevelParam\n    | .proj s i e =>\n      let d := e.data.approxDepth.toUInt32+1\n      mkData (mixHash d.toUInt64 <| mixHash (hash s) <| mixHash (hash i) e.data.hash)\n          e.data.looseBVarRange.toNat d e.data.hasFVar e.data.hasExprMVar e.data.hasLevelMVar e.data.hasLevelParam\n    | .app f a => mkAppData f.data a.data\n    | .lam _ t b _ =>\n      let d := (max t.data.approxDepth.toUInt32 b.data.approxDepth.toUInt32) + 1\n      mkDataForBinder (mixHash d.toUInt64 <| mixHash t.data.hash b.data.hash)\n        (max t.data.looseBVarRange.toNat (b.data.looseBVarRange.toNat - 1))\n        d\n        (t.data.hasFVar || b.data.hasFVar)\n        (t.data.hasExprMVar || b.data.hasExprMVar)\n        (t.data.hasLevelMVar || b.data.hasLevelMVar)\n        (t.data.hasLevelParam || b.data.hasLevelParam)\n    | .forallE _ t b _ =>\n      let d := (max t.data.approxDepth.toUInt32 b.data.approxDepth.toUInt32) + 1\n      mkDataForBinder (mixHash d.toUInt64 <| mixHash t.data.hash b.data.hash)\n        (max t.data.looseBVarRange.toNat (b.data.looseBVarRange.toNat - 1))\n        d\n        (t.data.hasFVar || b.data.hasFVar)\n        (t.data.hasExprMVar || b.data.hasExprMVar)\n        (t.data.hasLevelMVar || b.data.hasLevelMVar)\n        (t.data.hasLevelParam || b.data.hasLevelParam)\n    | .letE _ t v b _ =>\n      let d := (max (max t.data.approxDepth.toUInt32 v.data.approxDepth.toUInt32) b.data.approxDepth.toUInt32) + 1\n      mkDataForLet (mixHash d.toUInt64 <| mixHash t.data.hash <| mixHash v.data.hash b.data.hash)\n        (max (max t.data.looseBVarRange.toNat v.data.looseBVarRange.toNat) (b.data.looseBVarRange.toNat - 1))\n        d\n        (t.data.hasFVar || v.data.hasFVar || b.data.hasFVar)\n        (t.data.hasExprMVar || v.data.hasExprMVar || b.data.hasExprMVar)\n        (t.data.hasLevelMVar || v.data.hasLevelMVar || b.data.hasLevelMVar)\n        (t.data.hasLevelParam || v.data.hasLevelParam || b.data.hasLevelParam)\n    | .lit l => mkData (mixHash 3 (hash l))\nderiving Repr"
+        },
+        {
+          "from": 803,
+          "to": 818,
+          "text": "/--\nReturn true iff `a` and `b` are alpha equivalent.\nBinder annotations are ignored.\n-/\n@[extern \"lean_expr_eqv\"]\nopaque eqv (a : @& Expr) (b : @& Expr) : Bool\n\ninstance : BEq Expr where\n  beq := Expr.eqv\n\n/--\nReturn `true` iff `a` and `b` are equal.\nBinder names and annotations are taken into account.\n-/\n@[extern \"lean_expr_equal\"]\nopaque equal (a : @& Expr) (b : @& Expr) : Bool"
+        },
+        {
+          "from": 1540,
+          "to": 1562,
+          "text": "/-- Auxiliary type for forcing `==` to be structural equality for `Expr` -/\nstructure ExprStructEq where\n  val : Expr\n  deriving Inhabited\n\ninstance : Coe Expr ExprStructEq := ⟨ExprStructEq.mk⟩\n\nnamespace ExprStructEq\n\nprotected def beq : ExprStructEq → ExprStructEq → Bool\n  | ⟨e₁⟩, ⟨e₂⟩ => Expr.equal e₁ e₂\n\nprotected def hash : ExprStructEq → UInt64\n  | ⟨e⟩ => e.hash\n\ninstance : BEq ExprStructEq := ⟨ExprStructEq.beq⟩\ninstance : Hashable ExprStructEq := ⟨ExprStructEq.hash⟩\ninstance : ToString ExprStructEq := ⟨fun e => toString e.val⟩\n\nend ExprStructEq\n\nabbrev ExprStructMap (α : Type) := Std.HashMap ExprStructEq α\nabbrev PersistentExprStructMap (α : Type) := PHashMap ExprStructEq α"
+        }
+      ]
+    },
+    {
+      "path": "src/Lean/Level.lean",
+      "git_blob_sha": "92ee15f08233fc420974e2cb1121fffac56baf17",
+      "url": "https://github.com/leanprover/lean4/blob/611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9/src/Lean/Level.lean",
+      "excerpts": [
+        {
+          "from": 65,
+          "to": 74,
+          "text": "/-- Universe level metavariable Id   -/\nstructure LevelMVarId where\n  name : Name\n  deriving Inhabited, BEq, Hashable, Repr\n\n/-- Short for `LevelMVarId` -/\nabbrev LMVarId := LevelMVarId\n\ninstance : Repr LMVarId where\n  reprPrec n p := reprPrec n.name p"
+        },
+        {
+          "from": 90,
+          "to": 108,
+          "text": "inductive Level where\n  | zero   : Level\n  | succ   : Level → Level\n  | max    : Level → Level → Level\n  | imax   : Level → Level → Level\n  | param  : Name → Level\n  | mvar   : LMVarId → Level\nwith\n  @[computed_field] data : Level → Data\n    | .zero => mkData 2221 0 false false\n    | .mvar mvarId => mkData (mixHash 2237 <| hash mvarId) 0 true false\n    | .param name => mkData (mixHash 2239 <| hash name) 0 false true\n    | .succ u => mkData (mixHash 2243 <| u.data.hash) (u.data.depth.toNat + 1) u.data.hasMVar u.data.hasParam\n    | .max u v => mkData (mixHash 2251 <| mixHash (u.data.hash) (v.data.hash)) (Nat.max u.data.depth.toNat v.data.depth.toNat + 1)\n       (u.data.hasMVar || v.data.hasMVar) (u.data.hasParam || v.data.hasParam)\n    | .imax u v => mkData (mixHash 2267 <| mixHash (u.data.hash) (v.data.hash)) (Nat.max u.data.depth.toNat v.data.depth.toNat + 1)\n       (u.data.hasMVar || v.data.hasMVar) (u.data.hasParam || v.data.hasParam)\n\nderiving Inhabited, Repr"
+        },
+        {
+          "from": 250,
+          "to": 258,
+          "text": "  match lvl.getLevelOffset with\n  | zero   => lvl.getOffset\n  | _      => none\n\n@[extern \"lean_level_eq\"]\nprotected opaque beq (a : @& Level) (b : @& Level) : Bool\n\ninstance : BEq Level := ⟨Level.beq⟩\n"
+        }
+      ]
+    },
+    {
+      "path": "src/Init/Prelude.lean",
+      "git_blob_sha": "93cc20f0a801552ea7ca6ecfca2238c13ea48c5d",
+      "url": "https://github.com/leanprover/lean4/blob/611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9/src/Init/Prelude.lean",
+      "excerpts": [
+        {
+          "from": 4874,
+          "to": 4898,
+          "text": "inductive Name where\n  /-- The \"anonymous\" name. -/\n  | anonymous : Name\n  /--\n  A string name. The name `Lean.Meta.run` is represented as\n  ```lean\n  .str (.str (.str .anonymous \"Lean\") \"Meta\") \"run\"\n  ```\n  -/\n  | str (pre : Name) (str : String)\n  /--\n  A numerical name. This kind of name is used, for example, to create hierarchical names for\n  free variables and metavariables. The identifier `_uniq.231` is represented as\n  ```lean\n  .num (.str .anonymous \"_uniq\") 231\n  ```\n  -/\n  | num (pre : Name) (i : Nat)\nwith\n  /-- A hash function for names, which is stored inside the name itself as a\n  computed field. -/\n  @[computed_field, inline] hash : Name → UInt64\n    | .anonymous => .ofNatLT 1723 (of_decide_eq_true rfl)\n    | .str p s => mixHash p.hash s.hash\n    | .num p v => mixHash p.hash (dite (LT.lt v UInt64.size) (fun h => UInt64.ofNatLT v h) (fun _ => UInt64.ofNatLT 17 (of_decide_eq_true rfl)))"
+        },
+        {
+          "from": 4965,
+          "to": 4975,
+          "text": "/-- (Boolean) equality comparator for names. -/\n@[extern \"lean_name_eq\"]\nprotected def beq : (@& Name) → (@& Name) → Bool\n  | anonymous, anonymous => true\n  | str p₁ s₁, str p₂ s₂ => and (BEq.beq s₁ s₂) (Name.beq p₁ p₂)\n  | num p₁ n₁, num p₂ n₂ => and (BEq.beq n₁ n₂) (Name.beq p₁ p₂)\n  | _,         _         => false\n\ninstance : BEq Name where\n  beq := Name.beq\n"
+        }
+      ]
+    },
+    {
+      "path": "src/kernel/expr_eq_fn.cpp",
+      "git_blob_sha": "13758f26ed448f9f246e8672d7ad32e7da32a983",
+      "url": "https://github.com/leanprover/lean4/blob/611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9/src/kernel/expr_eq_fn.cpp",
+      "excerpts": [
+        {
+          "from": 44,
+          "to": 110,
+          "text": "    bool apply(expr const & a, expr const & b, bool root = false) {\n        if (is_eqp(a, b))          return true;\n        if (hash(a) != hash(b))    return false;\n        if (a.kind() != b.kind())  return false;\n        switch (a.kind()) {\n        case expr_kind::BVar: return bvar_idx(a) == bvar_idx(b);\n        case expr_kind::Lit:  return lit_value(a) == lit_value(b);\n        case expr_kind::MVar: return mvar_name(a) == mvar_name(b);\n        case expr_kind::FVar: return fvar_name(a) == fvar_name(b);\n        case expr_kind::Sort: return sort_level(a) == sort_level(b);\n        default: break;\n        }\n        if (!root && check_cache(a, b)) {\n            return true;\n        }\n        /*\n           We increase the number of heartbeats here because some code (e.g., `simp`) may spend a lot of time comparing\n           `Expr`s (e.g., checking a cache with many collisions) without allocating any significant amount of memory.\n           We use the counter to invoke `add_heartbeats` later. Reason: heartbeat is a thread local storage, and morexpensive to update.\n         */\n        m_counter++;\n        switch (a.kind()) {\n        case expr_kind::BVar:\n        case expr_kind::Lit:\n        case expr_kind::MVar:\n        case expr_kind::FVar:\n        case expr_kind::Sort:\n            lean_unreachable(); // LCOV_EXCL_LINE\n        case expr_kind::MData:\n            return\n                apply(mdata_expr(a), mdata_expr(b)) &&\n                mdata_data(a) == mdata_data(b);\n        case expr_kind::Proj:\n            return\n                apply(proj_expr(a), proj_expr(b)) &&\n                proj_sname(a) == proj_sname(b) &&\n                proj_idx(a) == proj_idx(b);\n        case expr_kind::Const:\n            return\n                const_name(a) == const_name(b) &&\n                compare(const_levels(a), const_levels(b), [](level const & l1, level const & l2) { return l1 == l2; });\n        case expr_kind::App: {\n            if (!apply(app_arg(a), app_arg(b))) return false;\n            expr const * curr_a = &app_fn(a);\n            expr const * curr_b = &app_fn(b);\n            while (true) {\n                if (!is_app(*curr_a)) break;\n                if (!is_app(*curr_b)) return false;\n                if (!apply(app_arg(*curr_a), app_arg(*curr_b))) return false;\n                curr_a = &app_fn(*curr_a);\n                curr_b = &app_fn(*curr_b);\n            }\n            return apply(*curr_a, *curr_b);\n        }\n        case expr_kind::Lambda: case expr_kind::Pi:\n            return\n                apply(binding_domain(a), binding_domain(b)) &&\n                apply(binding_body(a), binding_body(b)) &&\n                (!CompareBinderInfo || binding_name(a) == binding_name(b)) &&\n                (!CompareBinderInfo || binding_info(a) == binding_info(b));\n        case expr_kind::Let:\n            return\n                apply(let_type(a), let_type(b)) &&\n                apply(let_value(a), let_value(b)) &&\n                apply(let_body(a), let_body(b)) &&\n                let_nondep(a) == let_nondep(b) &&\n                (!CompareBinderInfo || let_name(a) == let_name(b));"
+        },
+        {
+          "from": 127,
+          "to": 132,
+          "text": "extern \"C\" LEAN_EXPORT uint8 lean_expr_eqv(b_obj_arg a, b_obj_arg b) {\n    return expr_eq_fn<false>()(TO_REF(expr, a), TO_REF(expr, b));\n}\n\nextern \"C\" LEAN_EXPORT uint8 lean_expr_equal(b_obj_arg a, b_obj_arg b) {\n    return expr_eq_fn<true>()(TO_REF(expr, a), TO_REF(expr, b));"
+        }
+      ]
+    },
+    {
+      "path": "src/kernel/level.cpp",
+      "git_blob_sha": "8a0dc80e691ff0e43b411b5824ae243d6975e8f1",
+      "url": "https://github.com/leanprover/lean4/blob/611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9/src/kernel/level.cpp",
+      "excerpts": [
+        {
+          "from": 118,
+          "to": 147,
+          "text": "bool operator==(level const & l1, level const & l2) {\n    if (kind(l1) != kind(l2)) return false;\n    if (hash(l1) != hash(l2)) return false;\n    if (is_eqp(l1, l2))       return true;\n    switch (kind(l1)) {\n    case level_kind::Zero:\n        return true;\n    case level_kind::Param: case level_kind::MVar:\n        return level_id(l1) == level_id(l2);\n    case level_kind::Max: case level_kind::IMax: case level_kind::Succ:\n        if (get_depth(l1) != get_depth(l2))\n            return false;\n        break;\n    }\n    switch (kind(l1)) {\n    case level_kind::Zero: case level_kind::Param: case level_kind::MVar:\n        lean_unreachable(); // LCOV_EXCL_LINE\n    case level_kind::Max: case level_kind::IMax:\n        return\n            level_lhs(l1) == level_lhs(l2) &&\n            level_rhs(l1) == level_rhs(l2);\n    case level_kind::Succ:\n        return succ_of(l1) == succ_of(l2);\n    }\n    lean_unreachable(); // LCOV_EXCL_LINE\n}\n\nextern \"C\" LEAN_EXPORT uint8 lean_level_eq(object * l1, object * l2) {\n    return TO_REF(level, l1) == TO_REF(level, l2);\n}"
+        }
+      ]
+    },
+    {
+      "path": "src/Init/Meta/Defs.lean",
+      "git_blob_sha": "4c8e79d7e1a412238565bb08c23ec9f19b5dd0e7",
+      "url": "https://github.com/leanprover/lean4/blob/611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9/src/Init/Meta/Defs.lean",
+      "excerpts": [
+        {
+          "from": 514,
+          "to": 530,
+          "text": "/-\nThe annotations are necessary because this calls the bootstrapping helper for Substring which does\nnot have borrowing annotations.\n-/\n/-- Compare syntax structures modulo source info. -/\npartial def structEq : @&Syntax → @&Syntax → Bool\n  | Syntax.missing, Syntax.missing => true\n  | Syntax.node _ k args, Syntax.node _ k' args' => k == k' && args.isEqv args' structEq\n  | Syntax.atom _ val, Syntax.atom _ val' => val == val'\n  | Syntax.ident _ rawVal val preresolved, Syntax.ident _ rawVal' val' preresolved' => Substring.Raw.Internal.beq rawVal rawVal' && val == val' && preresolved == preresolved'\n  | _, _ => false\n\ninstance : BEq Lean.Syntax := ⟨structEq⟩\ninstance : BEq (Lean.TSyntax k) := ⟨(·.raw == ·.raw)⟩\n\n/--\nFinds the first `SourceInfo` from the back of `stx` or `none` if no `SourceInfo` can be found."
+        }
+      ]
+    },
+    {
+      "path": "src/Lean/Data/KVMap.lean",
+      "git_blob_sha": "9c449bba790386875b4137a0a87c63af99d8a979",
+      "url": "https://github.com/leanprover/lean4/blob/611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9/src/Lean/Data/KVMap.lean",
+      "excerpts": [
+        {
+          "from": 18,
+          "to": 27,
+          "text": "inductive DataValue where\n  | ofString (v : String)\n  | ofBool   (v : Bool)\n  | ofName   (v : Name)\n  | ofNat    (v : Nat)\n  | ofInt    (v : Int)\n  | ofSyntax (v : Syntax)\n  deriving Inhabited, BEq, Repr\n\n@[export lean_data_value_beq]"
+        },
+        {
+          "from": 70,
+          "to": 72,
+          "text": "structure KVMap where\n  entries : List (Name × DataValue) := []\n  deriving Inhabited, Repr"
+        }
+      ]
+    },
+    {
+      "path": "src/Lean/Meta/Closure.lean",
+      "git_blob_sha": "b0bc7f05f63f0998a2835a62e87aa24660a750b5",
+      "url": "https://github.com/leanprover/lean4/blob/611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9/src/Lean/Meta/Closure.lean",
+      "excerpts": [
+        {
+          "from": 143,
+          "to": 153,
+          "text": "@[inline] def visitExpr (f : Expr → ClosureM Expr) (e : Expr) : ClosureM Expr := do\n  if !e.hasLevelParam && !e.hasFVar && !e.hasMVar then\n    pure e\n  else\n    let s ← get\n    match s.visitedExpr.get? e with\n    | some r => pure r\n    | none   =>\n      let r ← f e\n      modify fun s => { s with visitedExpr := s.visitedExpr.insert e r }\n      pure r"
+        }
+      ]
+    },
+    {
+      "path": "src/kernel/type_checker.cpp",
+      "git_blob_sha": "544c70925b73fe6225b7ace7d813d1c052d80bfb",
+      "url": "https://github.com/leanprover/lean4/blob/611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9/src/kernel/type_checker.cpp",
+      "excerpts": [
+        {
+          "from": 324,
+          "to": 342,
+          "text": "    \\pre closed(e) */\nexpr type_checker::infer_type_core(expr const & e, bool infer_only) {\n    if (has_loose_bvars(e))\n        throw kernel_exception(env(), \"type checker does not support loose bound variables, replace them with free variables before invoking it\");\n\n    scope_rec_depth guard;\n    check_system(\"type checker\", /* do_check_interrupted */ true);\n\n    auto it = m_st->m_infer_type[infer_only].find(e);\n    if (it != m_st->m_infer_type[infer_only].end())\n        return it->second;\n\n    expr r;\n    switch (e.kind()) {\n    case expr_kind::Lit:      r = infer_lit(e); break;\n    case expr_kind::MData:    r = infer_type_core(mdata_expr(e), infer_only); break;\n    case expr_kind::Proj:     r = infer_proj(e, infer_only); break;\n    case expr_kind::FVar:     r = infer_fvar(e);  break;\n    case expr_kind::MVar:     throw kernel_exception(env(), \"kernel type checker does not support meta variables\");"
+        }
+      ]
+    },
+    {
+      "path": "src/kernel/environment.cpp",
+      "git_blob_sha": "f5dd8c2a6df80cfb587595c1d8f3935e3bb123b9",
+      "url": "https://github.com/leanprover/lean4/blob/611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9/src/kernel/environment.cpp",
+      "excerpts": [
+        {
+          "from": 126,
+          "to": 156,
+          "text": "static void check_constant_val(environment const & env, constant_val const & v, type_checker & checker) {\n    check_name(env, v.get_name());\n    check_duplicated_univ_params(env, v.get_lparams());\n    check_no_metavar_no_fvar(env, v.get_name(), v.get_type());\n    expr sort = checker.check(v.get_type(), v.get_lparams());\n    checker.ensure_sort(sort, v.get_type());\n}\n\nstatic void check_constant_val(environment const & env, constant_val const & v, diagnostics * diag, definition_safety ds) {\n    type_checker checker(env, diag, ds);\n    check_constant_val(env, v, checker);\n}\n\nstatic void check_constant_val(environment const & env, constant_val const & v, diagnostics * diag, bool safe_only) {\n    check_constant_val(env, v, diag, safe_only ? definition_safety::safe : definition_safety::unsafe);\n}\n\nvoid environment::add_core(constant_info const & info) {\n    m_obj = lean_environment_add(m_obj, info.to_obj_arg());\n}\n\nenvironment environment::add(constant_info const & info) const {\n    return environment(lean_environment_add(to_obj_arg(), info.to_obj_arg()));\n}\n\nenvironment environment::add_axiom(declaration const & d, bool check) const {\n    scoped_diagnostics diag(*this, check);\n    axiom_val const & v = d.to_axiom_val();\n    if (check)\n        check_constant_val(*this, v.to_constant_val(), diag.get(), !d.is_unsafe());\n    return diag.update(add(constant_info(d)));"
+        },
+        {
+          "from": 159,
+          "to": 221,
+          "text": "environment environment::add_definition(declaration const & d, bool check) const {\n    scoped_diagnostics diag(*this, check);\n    definition_val const & v = d.to_definition_val();\n    if (v.is_unsafe()) {\n        /* Meta definition can be recursive.\n           So, we check the header, add, and then type check the body. */\n        if (check) {\n            type_checker checker(*this, diag.get(), definition_safety::unsafe);\n            check_constant_val(*this, v.to_constant_val(), checker);\n        }\n        environment new_env = add(constant_info(d));\n        if (check) {\n            type_checker checker(new_env, diag.get(), definition_safety::unsafe);\n            check_no_metavar_no_fvar(new_env, v.get_name(), v.get_value());\n            expr val_type = checker.check(v.get_value(), v.get_lparams());\n            if (!checker.is_def_eq(val_type, v.get_type()))\n                throw definition_type_mismatch_exception(new_env, d, val_type);\n        }\n        return diag.update(new_env);\n    } else {\n        if (check) {\n            type_checker checker(*this, diag.get());\n            check_constant_val(*this, v.to_constant_val(), checker);\n            check_no_metavar_no_fvar(*this, v.get_name(), v.get_value());\n            expr val_type = checker.check(v.get_value(), v.get_lparams());\n            if (!checker.is_def_eq(val_type, v.get_type()))\n                throw definition_type_mismatch_exception(*this, d, val_type);\n        }\n        return diag.update(add(constant_info(d)));\n    }\n}\n\nenvironment environment::add_theorem(declaration const & d, bool check) const {\n    scoped_diagnostics diag(*this, check);\n    theorem_val const & v = d.to_theorem_val();\n    if (check) {\n        type_checker checker(*this, diag.get());\n        sharecommon_persistent_fn share;\n        expr val(share(v.get_value().raw()));\n        expr type(share(v.get_type().raw()));\n        check_constant_val(*this, v.to_constant_val(), checker);\n        if (!checker.is_prop(type))\n            throw theorem_type_is_not_prop(*this, v.get_name(), type);\n        check_no_metavar_no_fvar(*this, v.get_name(), val);\n        expr val_type = checker.check(val, v.get_lparams());\n        if (!checker.is_def_eq(val_type, type))\n            throw definition_type_mismatch_exception(*this, d, val_type);\n    }\n    return diag.update(add(constant_info(d)));\n}\n\nenvironment environment::add_opaque(declaration const & d, bool check) const {\n    scoped_diagnostics diag(*this, check);\n    opaque_val const & v = d.to_opaque_val();\n    if (check) {\n        type_checker checker(*this, diag.get());\n        check_constant_val(*this, v.to_constant_val(), checker);\n        check_no_metavar_no_fvar(*this, v.get_name(), v.get_value());\n        expr val_type = checker.check(v.get_value(), v.get_lparams());\n        if (!checker.is_def_eq(val_type, v.get_type()))\n            throw definition_type_mismatch_exception(*this, d, val_type);\n    }\n    return diag.update(add(constant_info(d)));"
+        }
+      ]
+    },
+    {
+      "path": "src/Lean/AddDecl.lean",
+      "git_blob_sha": "e097e9a8db2cc56c555308ad2cfb74b71fe4166b",
+      "url": "https://github.com/leanprover/lean4/blob/611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9/src/Lean/AddDecl.lean",
+      "excerpts": [
+        {
+          "from": 111,
+          "to": 138,
+          "text": "private def addDeclCore (decl : Declaration) (forceExpose : Bool) : CoreM Unit :=\n  withTraceNode `addDecl (fun _ => return m!\"adding declarations {decl.getNames}\") do\n  -- register namespaces for newly added constants; this used to be done by the kernel itself\n  -- but that is incompatible with moving it to a separate task\n  -- NOTE: we do not use `getTopLevelNames` here so that inductive types are registered as\n  -- namespaces\n  modifyEnv (decl.getNames.foldl registerNamePrefixes)\n\n  -- convert `Declaration` to `ConstantInfo` to use as a preliminary value in the environment until\n  -- kernel checking has finished; not all cases are supported yet\n  let mut exportedInfo? := none\n  let (name, info, kind) ← match decl with\n    | .thmDecl thm =>\n      if !forceExpose && (← getEnv).header.isModule then\n        trace[addDecl] \"exporting theorem {thm.name} as axiom\"\n        exportedInfo? := some <| .axiomInfo { thm with isUnsafe := false }\n      pure (thm.name, .thmInfo thm, .thm)\n    | .defnDecl defn | .mutualDefnDecl [defn] =>\n      if !forceExpose && (← getEnv).header.isModule && !(← getEnv).isExporting then\n        trace[addDecl] \"exporting definition {defn.name} as axiom\"\n        exportedInfo? := some <| .axiomInfo { defn with isUnsafe := defn.safety != .safe }\n      pure (defn.name, .defnInfo defn, .defn)\n    | .opaqueDecl op =>\n      if !forceExpose && (← getEnv).header.isModule && !(← getEnv).isExporting then\n        trace[addDecl] \"exporting opaque {op.name} as axiom\"\n        exportedInfo? := some <| .axiomInfo { op with }\n      pure (op.name, .opaqueInfo op, .opaque)\n    | .axiomDecl ax => pure (ax.name, .axiomInfo ax, .axiom)"
+        },
+        {
+          "from": 195,
+          "to": 202,
+          "text": "  doAdd := do\n    profileitM Exception \"type checking\" (← getOptions) do\n      withTraceNode `Kernel (fun _ => return m!\"typechecking declarations {decl.getTopLevelNames}\") do\n        warnIfUsesSorry decl\n        try\n          let env ← (← getEnv).addDeclAux (← getOptions) decl (← read).cancelTk?\n            |> ofExceptKernelException\n          setEnv env"
+        },
+        {
+          "from": 235,
+          "to": 243,
+          "text": "/--\nAdds the given declaration to the environment's private scope, deriving a suitable presentation in\nthe public scope if under the module system and if the declaration is not private. If `forceExpose`\nis true, exposes the declaration body, i.e. preserves the full representation in the public scope,\nindependently of `Environment.isExporting` and even for theorems.\n-/\ndef addDecl (decl : Declaration) (forceExpose := false) : CoreM Unit := do\n  addDeclCore decl forceExpose\n  discard <| decl.getTopLevelNames.mapM snapshotEnvLinterOptions"
+        }
+      ]
+    },
+    {
+      "path": "src/Lean/Environment.lean",
+      "git_blob_sha": "1dc15fcc135f8898ece3bf5e31cad04235268585",
+      "url": "https://github.com/leanprover/lean4/blob/611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9/src/Lean/Environment.lean",
+      "excerpts": [
+        {
+          "from": 2201,
+          "to": 2227,
+          "text": "def mkModuleData (env : Environment) (level : OLeanLevel := .private)\n    (extEntries? : Option (OLeanEntries (Array (Name × Array EnvExtensionEntry))) := none) :\n    IO ModuleData := do\n  let env := env.setExporting (level != .private)\n  let entries ← match extEntries? with\n    | some ee => pure (ee.get level)\n    | none => do\n      let ee ← computeExtEntries env\n      pure (ee.get level)\n  let kenv := env.toKernelEnv\n  let constNames := kenv.constants.foldStage2 (fun names name _ => names.push name) #[]\n  -- not all kernel constants may be exported at `level < .private`\n  let constants := if level == .private then\n    -- (this branch makes very sure all kernel constants are exported eventually)\n    kenv.constants.foldStage2 (fun cs _ c => cs.push c) #[]\n  else\n    constNames.filterMap (fun n =>\n        env.find? n)\n      -- While `constants.foldStage2` itself results in a deterministic ordering, then filtering out\n      -- some elements leaves the order of remaining dependent on those filtered elements, which\n      -- would make `.olean` output dependent on `.olean.private`, so we re-sort them here.\n      |>.qsort (lt := fun c₁ c₂ => c₁.name.quickCmp c₂.name == .lt)\n  let constNames := constants.map (·.name)\n  return { env.header with\n    extraConstNames := getIRExtraConstNames env level\n    constNames, constants, entries\n  }"
+        },
+        {
+          "from": 2672,
+          "to": 2709,
+          "text": "def finalizeImport (s : ImportState) (imports : Array Import) (opts : Options) (trustLevel : UInt32 := 0)\n    (leakEnv loadExts : Bool) (level := OLeanLevel.private) (isModule := level != .private)\n    -- If true, prefer loading `.ir.sig` over `.ir` unless `import all`ed; used by leanir\n    (loadIRSig := false) :\n    IO Environment := do\n  let modules := s.moduleNames.filterMap (s.moduleNameMap[·]?)\n  let moduleData ← modules.mapM fun mod => do\n    let some data := mod.mainModule? |\n      throw <| IO.userError s!\"missing data file for module {mod.module}\"\n    return data\n  let irData ← modules.mapM fun mod => do\n    let some data := mod.irData? loadIRSig |\n      throw <| IO.userError s!\"missing IR data file for module {mod.module}\"\n    return data\n  let numPrivateConsts := moduleData.foldl (init := 0) fun numPrivateConsts data =>\n    numPrivateConsts + data.constants.size\n  let numExtraConsts := irData.foldl (init := 0) fun numExtraConsts data =>\n    numExtraConsts + data.extraConstNames.size\n  let numPublicConsts := modules.foldl (init := 0) fun numPublicConsts mod => Id.run do\n    if !mod.isExported then numPublicConsts else\n      let some data := mod.publicModule? | numPublicConsts\n      numPublicConsts + data.constants.size\n  let mut const2ModIdx : Std.HashMap Name ModuleIdx := Std.HashMap.emptyWithCapacity (capacity := numPrivateConsts + numExtraConsts)\n  let mut privateConstantMap : Std.HashMap Name ConstantInfo := Std.HashMap.emptyWithCapacity (capacity := numPrivateConsts)\n  let mut publicConstantMap : Std.HashMap Name ConstantInfo := Std.HashMap.emptyWithCapacity (capacity := numPublicConsts)\n  for h : modIdx in *...moduleData.size do\n    let data := moduleData[modIdx]\n    for cname in data.constNames, cinfo in data.constants do\n      match privateConstantMap.getThenInsertIfNew? cname cinfo with\n      | (cinfoPrev?, constantMap') =>\n        privateConstantMap := constantMap'\n        if let some cinfoPrev := cinfoPrev? then\n          -- Recall that the map has not been modified when `cinfoPrev? = some _`.\n          if subsumesInfo privateConstantMap cinfo cinfoPrev then\n            privateConstantMap := privateConstantMap.insert cname cinfo\n          else if !subsumesInfo privateConstantMap cinfoPrev cinfo then\n            throwAlreadyImported s const2ModIdx modIdx cname\n      const2ModIdx := const2ModIdx.insertIfNew cname modIdx"
+        }
+      ]
+    },
+    {
+      "path": "src/Lean/Elab/PreDefinition/Basic.lean",
+      "git_blob_sha": "e6c592b64d5bc9a76de33518c22f31b56ac340a2",
+      "url": "https://github.com/leanprover/lean4/blob/611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9/src/Lean/Elab/PreDefinition/Basic.lean",
+      "excerpts": [
+        {
+          "from": 179,
+          "to": 214,
+          "text": "private def addNonRecAux (docCtx : LocalContext × LocalInstances) (preDef : PreDefinition) (compile : Bool)\n    (all : List Name) (applyAttrAfterCompilation := true) (cacheProofs := true) (cleanupValue := false)\n    (isRecursive := false) (abstractProofs := true) : TermElabM Unit :=\n  withRef preDef.ref do\n    let preDef ← if abstractProofs then abstractNestedProofs (cache := cacheProofs) preDef else pure preDef\n    let preDef ← letToHaveType preDef\n    let preDef ← if cleanupValue then letToHaveValue preDef else pure preDef\n    let mkDefDecl : TermElabM Declaration :=\n      return Declaration.defnDecl {\n          name := preDef.declName, levelParams := preDef.levelParams, type := preDef.type, value := preDef.value\n          hints := ReducibilityHints.regular (getMaxHeight (← getEnv) preDef.value + 1)\n          safety := if preDef.modifiers.isUnsafe then DefinitionSafety.unsafe else DefinitionSafety.safe,\n          all }\n    let mkThmDecl : TermElabM Declaration := do\n      let d := {\n        name := preDef.declName, levelParams := preDef.levelParams, type := preDef.type, value := preDef.value, all\n      }\n      reportTheoremDiag d\n      return Declaration.thmDecl d\n    let decl ←\n      match preDef.kind with\n      | DefKind.«theorem» => mkThmDecl\n      | DefKind.«opaque»  =>\n        pure <| Declaration.opaqueDecl {\n          name := preDef.declName, levelParams := preDef.levelParams, type := preDef.type, value := preDef.value\n          isUnsafe := preDef.modifiers.isUnsafe, all\n        }\n      | DefKind.«abbrev»  =>\n        pure <| Declaration.defnDecl {\n          name := preDef.declName, levelParams := preDef.levelParams, type := preDef.type, value := preDef.value\n          hints := ReducibilityHints.«abbrev»\n          safety := if preDef.modifiers.isUnsafe then DefinitionSafety.unsafe else DefinitionSafety.safe,\n          all }\n      | DefKind.def | DefKind.example => mkDefDecl\n      | DefKind.«instance» => if ← Meta.isProp preDef.type then mkThmDecl else mkDefDecl\n    addDecl decl"
+        },
+        {
+          "from": 248,
+          "to": 258,
+          "text": "/--\n  Eliminate recursive application annotations containing syntax. These annotations are used by the well-founded recursion module\n  to produce better error messages. -/\ndef eraseRecAppSyntaxExpr (e : Expr) : CoreM Expr := do\n  if e.find? hasRecAppSyntax |>.isSome then\n    Core.transform e (post := fun e => pure <| TransformStep.done <| if hasRecAppSyntax e then e.mdataExpr! else e)\n  else\n    return e\n\ndef eraseRecAppSyntax (preDef : PreDefinition) : CoreM PreDefinition :=\n  return { preDef with value := (← eraseRecAppSyntaxExpr preDef.value) }"
+        }
+      ]
+    },
+    {
+      "path": "src/LeanExport/Basic.lean",
+      "git_blob_sha": "0eee0d073c926ee2877b111470a5e5fb020025d1",
+      "url": "https://github.com/leanprover/lean4/blob/611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9/src/LeanExport/Basic.lean",
+      "excerpts": [
+        {
+          "from": 48,
+          "to": 59,
+          "text": "\npublic structure Context where\n  env : Environment\n\npublic structure State where\n  visitedNames : HashMap Name Nat := HashMap.emptyWithCapacity 200000 |>.insert .anonymous 0\n  visitedLevels : HashMap Level Nat := HashMap.emptyWithCapacity 1000 |>.insert .zero 0\n  visitedExprs : HashMap Expr Nat := HashMap.emptyWithCapacity 10000000\n  visitedConstants : NameHashSet := {}\n  noMDataExprs : HashMap Expr Expr := HashMap.emptyWithCapacity 100000\n  exportMData : Bool := false\n  exportUnsafe : Bool := false"
+        },
+        {
+          "from": 147,
+          "to": 170,
+          "text": "def removeMData (e : Expr) : M Expr := do\n  if let some x := (← get).noMDataExprs[e]? then\n    return x\n  let e' ← match e with\n  | .mdata _ e' => removeMData e'\n  | .fvar .. | .mvar ..=> unreachable!\n  | .bvar .. | .sort .. | .const .. | .lit _ => pure e\n  | .app f a =>\n    pure <| e.updateApp! (← removeMData f) (← removeMData a)\n  | .lam _ d b _ =>\n    pure <| e.updateLambdaE! (← removeMData d) (← removeMData b)\n  | .letE _ d v b _ =>\n    -- Normalize `nonDep` to `false` to avoid duplicate expression indices.\n    -- Lean's `BEq` for `Expr` considers the `nonDep` flag, but external type checkers\n    -- (e.g., nanoda_lib) treat expressions as identical regardless of this optimization hint.\n    -- Without normalization, the same expression can get different indices, causing parse errors.\n    -- See: https://github.com/ammkrn/lean4export/commit/eb023e5\n    pure <| e.updateLet! (← removeMData d) (← removeMData v) (← removeMData b) false\n  | .forallE _ d b _ =>\n    pure <| e.updateForallE! (← removeMData d) (← removeMData b)\n  | .proj _ _ e2 =>\n    pure <| e.updateProj! (← removeMData e2)\n  modify (fun st => { st with noMDataExprs := st.noMDataExprs.insert e e' })\n  pure e'"
+        },
+        {
+          "from": 174,
+          "to": 232,
+          "text": "public partial def dumpExprAux (e : Expr) : M Nat := do\n  getIdx e \"ie\" (·.visitedExprs) ({ · with visitedExprs := · }) do\n    match e with\n    | .fvar .. | .mvar .. => panic! \"cannot export free variables or metavariables\"\n    | .mdata a e' =>\n      return .mkObj [\n        (\"mdata\", .mkObj [\n            (\"data\", a.toJson),\n            (\"expr\", ← dumpExprAux e')\n        ])\n      ]\n    | .bvar i => return .mkObj [(\"bvar\", i)]\n    | .lit (.natVal i) => dumpNatDeps; return .mkObj [(\"natVal\", s!\"{i}\")]\n    | .lit (.strVal s) => dumpStrDeps; return .mkObj [(\"strVal\", s)]\n    | .sort l => return .mkObj [(\"sort\", ← dumpLevel l)]\n    | .const n us => return .mkObj [\n      (\"const\", .mkObj [\n        (\"name\", ← dumpName n),\n        (\"us\", (← us.mapM dumpLevel).toJson)\n      ])\n    ]\n    | .app f a => return .mkObj [\n      (\"app\", .mkObj [\n        (\"fn\", ← dumpExprAux f),\n        (\"arg\", ← dumpExprAux a)\n      ])\n    ]\n    | .lam n d b bi => return .mkObj [\n      (\"lam\", .mkObj [\n        (\"name\", ← dumpName n),\n        (\"type\", ← dumpExprAux d),\n        (\"body\", ← dumpExprAux b),\n        (\"binderInfo\", bi.toJson)\n      ])\n    ]\n    | .forallE n d b bi => return .mkObj [\n      (\"forallE\", .mkObj [\n        (\"name\", ← dumpName n),\n        (\"type\", ← dumpExprAux d),\n        (\"body\", ← dumpExprAux b),\n        (\"binderInfo\", bi.toJson)\n      ])\n    ]\n    | .letE n d v b nondep => return .mkObj [\n      (\"letE\", .mkObj [\n        (\"name\", ← dumpName n),\n        (\"type\", ← dumpExprAux d),\n        (\"value\", ← dumpExprAux v),\n        (\"body\", ← dumpExprAux b),\n        (\"nondep\", nondep)\n      ])\n    ]\n    | .proj s i e => return .mkObj [\n      (\"proj\", .mkObj [\n        (\"typeName\", ← dumpName s),\n        (\"idx\", i),\n        (\"struct\", ← dumpExprAux e)\n      ])\n    ]"
+        },
+        {
+          "from": 246,
+          "to": 250,
+          "text": "public partial def dumpExpr (e : Expr) : M Nat := do\n    let aux (e : Expr) : M Expr := do\n      modify (fun st => { st with noMDataExprs := HashMap.emptyWithCapacity })\n      removeMData e\n    dumpExprAux <| ← if (← get).exportMData then pure e else aux e"
+        }
+      ]
+    },
+    {
+      "path": "src/LeanExport/Parse.lean",
+      "git_blob_sha": "2432cfc41d7430b8ae7b19df7397a3cb69435730",
+      "url": "https://github.com/leanprover/lean4/blob/611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9/src/LeanExport/Parse.lean",
+      "excerpts": [
+        {
+          "from": 175,
+          "to": 224,
+          "text": "def parseBinderInfo (info : String) : M BinderInfo :=\n  match info with\n  | \"default\" => return .default\n  | \"implicit\" => return .implicit\n  | \"strictImplicit\" => return .strictImplicit\n  | \"instImplicit\" => return .instImplicit\n  | _ => fail s!\"Invalid binder info: {info}\"\n\ndef parseExprLam (json : Json) : M Expr := do\n  let .obj data := json | fail s!\"Expr.lam invalid\"\n  let some (.num (binderNameIdx : Nat)) := data[\"name\"]? | fail s!\"Expr.lam invalid\"\n  let some (.num (binderTypeIdx : Nat)) := data[\"type\"]? | fail s!\"Expr.lam invalid\"\n  let some (.num (bodyIdx : Nat)) := data[\"body\"]? | fail s!\"Expr.lam invalid\"\n  let some (.str binderInfoStr) := data[\"binderInfo\"]? | fail s!\"Expr.lam invalid\"\n\n  let binderName ← getName binderNameIdx\n  let binderType ← getExpr binderTypeIdx\n  let body ← getExpr bodyIdx\n  let binderInfo ← parseBinderInfo binderInfoStr\n\n  return .lam binderName binderType body binderInfo\n\ndef parseExprForallE (json : Json) : M Expr := do\n  let .obj data := json | fail s!\"Expr.forallE invalid\"\n  let some (.num (binderNameIdx : Nat)) := data[\"name\"]? | fail s!\"Expr.forallE invalid\"\n  let some (.num (binderTypeIdx : Nat)) := data[\"type\"]? | fail s!\"Expr.forallE invalid\"\n  let some (.num (bodyIdx : Nat)) := data[\"body\"]? | fail s!\"Expr.forallE invalid\"\n  let some (.str binderInfoStr) := data[\"binderInfo\"]? | fail s!\"Expr.forallE invalid\"\n\n  let binderName ← getName binderNameIdx\n  let binderType ← getExpr binderTypeIdx\n  let body ← getExpr bodyIdx\n  let binderInfo ← parseBinderInfo binderInfoStr\n\n  return .forallE binderName binderType body binderInfo\n\ndef parseExprLetE (json : Json) : M Expr := do\n  let .obj data := json | fail s!\"Expr.letE invalid\"\n  let some (.num (binderNameIdx : Nat)) := data[\"name\"]? | fail s!\"Expr.letE invalid\"\n  let some (.num (binderTypeIdx : Nat)) := data[\"type\"]? | fail s!\"Expr.letE invalid\"\n  let some (.num (valueIdx : Nat)) := data[\"value\"]? | fail s!\"Expr.letE invalid\"\n  let some (.num (bodyIdx : Nat)) := data[\"body\"]? | fail s!\"Expr.letE invalid\"\n  let some (.bool nondep) := data[\"nondep\"]? | fail s!\"Expr.letE invalid\"\n\n  let binderName ← getName binderNameIdx\n  let binderType ← getExpr binderTypeIdx\n  let value ← getExpr valueIdx\n  let body ← getExpr bodyIdx\n\n  return .letE binderName binderType value body nondep"
+        },
+        {
+          "from": 247,
+          "to": 254,
+          "text": "def parseExprMdata (json : Json) : M Expr := do\n  let .obj data := json | fail s!\"Expr.mdata invalid\"\n  let some (.num (exprIdx : Nat)) := data[\"expr\"]? | fail s!\"Expr.mdata invalid\"\n  let some (.obj _dataObj) := data[\"data\"]? | fail s!\"Expr.mdata invalid\"\n  let expr ← getExpr exprIdx\n\n  -- TODO: Unclear how to perfectly recover with the current output format\n  return .mdata {} expr"
+        }
+      ]
+    },
+    {
+      "path": "src/Lean/Data/Json/Parser.lean",
+      "git_blob_sha": "a1c3a3f2c8ed32a548f69e2875b9d710fabef68e",
+      "url": "https://github.com/leanprover/lean4/blob/611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9/src/Lean/Data/Json/Parser.lean",
+      "excerpts": [
+        {
+          "from": 288,
+          "to": 294,
+          "text": "namespace Json\n\n/-- Parses a JSON value, surrounded by optional whitespace. Objects with duplicate keys are rejected. -/\ndef parse (s : String) : Except String Lean.Json :=\n  Parser.run Json.Parser.any s\n\nend Json"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+--- a/JainFirst/Unconditional/RelativeIdentityRegularity/SelectedIdentityAdoption.lean
++++ b/JainFirst/Unconditional/RelativeIdentityRegularity/SelectedIdentityAdoption.lean
+@@ -94,14 +94,14 @@
+ local notation "Jet" => ReferenceJet RD
+ 
+ -- These are the original finite product structures of the retained readout.
+-private local instance identityFredholmFeatureNormedSpace : NormedSpace ℝ Feature := by
++public local instance identityFredholmFeatureNormedSpace : NormedSpace ℝ Feature := by
+   unfold ReferenceFeature CobordismFixedBoundaryFeatures
+   infer_instance
+-private local instance identityFredholmDerivativeNormedSpace :
++public local instance identityFredholmDerivativeNormedSpace :
+     NormedSpace ℝ (Point →L[ℝ] Feature) := by
+   let _ : SMulCommClass ℝ ℝ Feature := smulCommClass_self ℝ Feature
+   exact ContinuousLinearMap.toNormedSpace
+-private local instance identityFredholmJetNormedSpace : NormedSpace ℝ Jet := Prod.normedSpace
++public local instance identityFredholmJetNormedSpace : NormedSpace ℝ Jet := Prod.normedSpace
+ -- Register the same scalar projections for the two finite-dimensional targets.
+ public local instance identityFredholmDerivativeModule : Module ℝ (Point →L[ℝ] Feature) :=
+   (identityFredholmDerivativeNormedSpace (edge := edge)).toModule
+@@ -208,13 +208,13 @@
+ reference supplied by the actual Fredholm construction. The prescribed-reference
+ producer may select its own finite presentation, but its displayed state formula
+ identifies its operator with the Fredholm operator on this identical completion. -/
+-theorem genericChosen {δ : ℝ} (hδ : 0 ≤ δ)
++theorem genericChosen {δ : ℝ} (_hδ : 0 ≤ δ)
+     (outgoing : EdgeMemberSpectralRateWeight hQ W s
+       (contDiff_cylindricalTestProfile (WB).H ((WB).C + 1)) δ)
+     (incoming : EdgeMemberSpectralRateWeight hQ W s
+       (contDiff_cylindricalTestProfile (WB).H (-(WB).C - 2)) δ) :
+     Nonempty (NativeSectionChosen hQ W s p b Kplus Kminus bplus bminus p₀ u δ) := by
+-  clear hδ
++  clear _hδ
+   obtain ⟨C,Gcoef,Fcoef,hG,hF,hGn,hFn,_,_,_,hFred,_⟩ :=
+     JainFirst.Unconditional.RelativeContinuationFredholm.exists_retainedMovingRelativeSection_fredholm
+       hQ W s p b Kplus Kminus bplus bminus p₀ u outgoing incoming

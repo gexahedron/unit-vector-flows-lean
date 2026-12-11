@@ -1,0 +1,78 @@
+{
+  "schema": "diagnostic-source-repair-review-830f/v1",
+  "checkpoint": "11 candidate",
+  "reviewer": "/root/equation_transport",
+  "review_date_utc": "2026-12-09T07:11:53.373389+00:00",
+  "source": "JainFirst/Unconditional/ContinuationEquationContinuity/MovingContinuity.lean",
+  "before_sha256": "f97c5aa450ab508ed04d1998a7a8b9cf74aa3de9780ccc3b31136959968d0c3b",
+  "after_sha256": "800ba8757aa07b828cc7883bd876821c9b6edb24ba3dd5d8dfa817e86e3a95bf",
+  "hosted_run": 48248859971,
+  "checked_head": "51ca4f10cf949829713301c7c1119cd9629e70a9",
+  "log_sha256": "7aae23a7bcd9b37d096fcaf15715312cfabbe797fc64c71582d43a7e377e378e",
+  "diagnostics": {
+    "source_sha256": "f97c5aa450ab508ed04d1998a7a8b9cf74aa3de9780ccc3b31136959968d0c3b",
+    "source_in_owned_plan": true,
+    "errors": [
+      {
+        "line": 103,
+        "column": 10,
+        "message": "failed to synthesize instance of type class"
+      },
+      {
+        "line": 104,
+        "column": 8,
+        "message": "failed to synthesize instance of type class"
+      },
+      {
+        "line": 186,
+        "column": 6,
+        "message": "Tactic `rewrite` failed: Did not find an occurrence of the pattern"
+      },
+      {
+        "line": 256,
+        "column": 6,
+        "message": "Tactic `rewrite` failed: Did not find an occurrence of the pattern"
+      }
+    ],
+    "warnings": []
+  },
+  "repairs": [
+    {
+      "cause": "The newly derived ProperSpace proof fails when synthesizing Module for the continuous-linear-map slot and NormedSpace of the full product under the original concrete normed structures.",
+      "repair": "Remove that duplicate local declaration and activate the already proved fully qualified original ContinuationBreakingFrames.movingAssemblyJetProper as a local instance. This retains the original concrete normed structures and adds no premise."
+    },
+    {
+      "cause": "The target remains Function.uncurry applied to the parameter pair, hiding the concrete T.frames ... .features occurrence from the existing rewrite.",
+      "repair": "Normalize Function.uncurry pointwise in both signed proofs before the same features_frame/features_eq steps. The feature expression and final matrix equality are unchanged."
+    }
+  ],
+  "original_instance_source": {
+    "path": "JainFirst/Unconditional/ContinuationBreakingFrames/MovingAssembly.lean",
+    "sha256": "68a8885d2726744befe7db0db59f7c10a370baebad0a80fe772429f53034dc59",
+    "declaration": "JainFirst.Unconditional.ContinuationBreakingFrames.movingAssemblyJetProper"
+  },
+  "checks": {
+    "all_existing_public_theorem_headers_unchanged": true,
+    "public_theorem_heads": [
+      "continuous_formulaRotationMatrix",
+      "continuous_formulaRotationMatrixMap",
+      "continuous_formulaRotationAlignments",
+      "continuous_negativeMovingMatrixMap",
+      "continuous_negativeMovingAlignments",
+      "continuous_negativeMovingFeatures",
+      "continuous_positiveMovingMatrixMap",
+      "continuous_positiveMovingAlignments",
+      "continuous_positiveMovingFeatures"
+    ],
+    "all_imports_unchanged": true,
+    "same_original_frames_and_normed_structures": true,
+    "same_original_geometric_inputs_and_conclusions": true,
+    "no_new_hypotheses": true,
+    "removed_auxiliary_declaration": "movingContinuityJetProper",
+    "new_declarations": [],
+    "lean_invoked": false,
+    "compiler_acceptance": "Pending checkpoint11 hosted check.",
+    "action_accepted": false
+  },
+  "diff": "--- MovingContinuity.checkpoint10.lean\n+++ MovingContinuity.checkpoint11.lean\n@@ -97,11 +97,7 @@\n local notation \"Feature\" => (Point × (ℝ × Base))\n local notation \"incl\" => cobordismFixedBoundary_fullAmbientInclusion D\n \n-local instance movingContinuityJetProper : ProperSpace (Feature × (Point →L[ℝ] Feature)) := by\n-  let _ : FiniteDimensional ℝ (Fibre →L[ℝ] Amb) := ContinuousLinearMap.finiteDimensional\n-  let _ : FiniteDimensional ℝ Feature := inferInstance\n-  let _ : FiniteDimensional ℝ (Point →L[ℝ] Feature) := ContinuousLinearMap.finiteDimensional\n-  exact FiniteDimensional.proper ℝ (Feature × (Point →L[ℝ] Feature))\n+attribute [local instance] JainFirst.Unconditional.ContinuationBreakingFrames.movingAssemblyJetProper\n \n variable {r : ℝ} {hr : 0 < r} {W : NativeCylindricalTestWindow hr} {forward : Bool}\n   {form : SmoothTwoForm\n@@ -182,6 +178,7 @@\n   apply ContinuousMap.continuous_of_continuous_uncurry\n   apply hFeature.congr\n   intro p\n+  dsimp only [Function.uncurry]\n   have hm := T.features_frame p.1 p.1.property p.2\n   rw [T.features_eq p.1 p.1.property] at hm ⊢\n   exact Prod.ext rfl (Prod.ext rfl (Prod.ext rfl (Prod.ext rfl hm.symm)))\n@@ -252,6 +249,7 @@\n   apply ContinuousMap.continuous_of_continuous_uncurry\n   apply hFeature.congr\n   intro p\n+  dsimp only [Function.uncurry]\n   have hm := T.features_frame p.1 p.1.property p.2\n   rw [T.features_eq p.1 p.1.property] at hm ⊢\n   exact Prod.ext rfl (Prod.ext rfl (Prod.ext rfl (Prod.ext rfl hm.symm)))\n"
+}

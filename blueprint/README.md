@@ -1,14 +1,110 @@
 # Jain’s first conjecture blueprint
 
-[Open the current blueprint](index.html) · [Paper](../paper/v2_simplified_main/s2_flows_bridgeless_graphs.pdf).
+[Open the current blueprint](index.html) · [Dependency tree](dependency-tree.html) · [Paper](../paper/v2_simplified_main/s2_flows_bridgeless_graphs.pdf).
+
+## Views and builds
+
+The first-line header switch opens either the **Grouped** view (`index.html`,
+the default) or the **Dependency tree** (`dependency-tree.html`). Both show the
+same complete mathematical DAG, node details, status legend, hover colors and
+zoom controls. The dependency tree uses one top-down layout without area or
+panel boxes; it retains every dependency, including shared prerequisites.
+
+Ordinary builds reuse both frozen layouts:
+
+```sh
+python3 blueprint/build.py
+```
+
+Generate or explicitly refresh the global tree layout with:
+
+```sh
+python3 blueprint/build.py --refresh-tree-layout 'Describe the authorized layout revision'
+```
+
+This never repositions the grouped view. Status and evidence updates need only
+an ordinary build. The separate tree cache is checked against the mathematical
+structure, so a changed DAG cannot silently display an outdated tree.
+
+## Current status
+
+Both views contain **633 actions and 1558 arrows: 609 Formalized, 24 Open and
+0 Conditional**. The full theorem remains Open. The current proof-reduction
+records are in [the final reconciliation](evidence/proof-reduction-20261211-b3c/reconciliation-0c2/).
+The view switch changes presentation only.
+
+## Earlier proof checkpoint
+
+The following checkpoint is historical; its counts are not the current census.
+
+
+The current active blueprint has **660 actions and 1600 arrows: 608 Formalized,
+52 Open and 0 Conditional**. The [final five proof deductions](evidence/proof-reduction-0afad-final/README.md)
+remove five Open applications from the actual integration parent, reducing
+**57 to 52 unfinished actions**. They derive the original homotopy physical-map
+continuity and three complete collar-coverage conclusions from the original
+coordinate and uniqueness inputs. Every original geometric hypothesis and
+surviving prerequisite closure remains; no new action or status promotion
+is added.
+
+PRs #303 and #306 had already adopted the first five deductions from the
+published checkpoint. Across both stages, the ten reviewed deductions take
+**61 Open + 1 Conditional to 52 Open + 0 Conditional**. The earlier
+parameter-Fredholm promotion and the newer supporting endpoint proofs are
+preserved and credited separately. Both complete former K phase hypotheses
+are carried verbatim from current K coverage to end-complex identification.
+
+The revised paper includes the deductions, corrects the relative boundary
+shear sign and updates all 88 manuscript reference searches. Exact source
+bindings, complete archived contracts and independent integration and visual
+reviews accompany the reduction. This is a proof-plan reduction using accepted
+results, not a new Lean build or a claim that the remaining 52 obligations
+are complete.
+
+## Previous contribution records
+
+The entries below record states and counts at their own integrations. The
+current counts and inherited hypotheses are governed by the active blueprint
+and the final reduction report above.
+
+Supplementary [independent identity-face review and input-replay documentation](evidence/identity-face-count-969b/README.md) records the unchanged original accepted proof inputs and preserves the earlier integration packets. It leaves the active proof graph and its geometry unchanged.
+
+The [same-family raw disc convergence deduction](../docs/validation/disc-raw-full-convergence-ea06/README.md) is now **Conditional** for the same selected local S and its complete face carrier, before choosing a collar. It retains the same P/W/C, physical scale, both sides, node and marked disc. Physical jets and the separately supplied full signed labelled class remain explicit; the existing local same-zero theorems supply native recovery and integrability. Neither jets nor integrability supplies class equality. All five current prerequisites and peer reductions are unchanged; ordinary-stage heads are supporting only.
+
+At the 7cbd integration, the active blueprint had **678 actions and 1654 arrows: 606 Formalized, 71 Open and 1 Conditional**. The [ten-action proof reduction](evidence/proof-reduction-7cbd/README.md) removes **6 Open and 4 Conditional actions**, reducing the immediate integration baseline from **82 to 72 unfinished actions**. All five original conditional clauses remain verbatim with their existing Open producers; no new action or status promotion is added. The parallel end-breaking preglue proof is preserved and credited separately. Three freshly checked topology theorems support the exact original compactification deduction; the remaining reductions apply existing results on the original data. The revised paper, complete original contracts, declaration bindings and independent integration checks are recorded in the reduction report.
+
+Earlier, the [nine-obligation continuation reduction](evidence/proof-reduction-920f/README.md)
+removes **2 Open and 7 Conditional actions**, taking the fresh main integration
+baseline from **92 to 83 unfinished actions**. It derives the physical continuation
+equation from the same completed zero, proves homotopy-weight constancy by two
+explicit labelled homotopies, and applies seven accepted same-data theorems directly.
+Every surviving mathematical contract and prerequisite closure is preserved;
+no new action or status promotion is introduced. The recovered-index shortcut was
+rejected because its two relative-class carriers are not yet compared, and the
+original index action remains Open. The paper and the active graph are updated;
+this is a proof-plan reduction, not a new Lean compilation or a proof of the full theorem.
 
 Each active node states one self-contained mathematical action, with its own status. The graph contains only the prerequisites of the full theorem. Completed and unfinished tasks outside that proof route are preserved separately. Node counts are not a measure of mathematical completion.
 
 Formalized means the full stated theorem has its recorded proof evidence, including any explicitly stated generic hypotheses. Open means the construction or selected-data application has not been established. Conditional means a checked deduction still needs the geometric inputs linked by its `conditionalOn` arrows. Those inputs and their statuses appear in the node details; a conditional action cannot have no inputs or only formalized premise inputs.
 
-The [complete source audit](evidence/complete-source-audit.md) reviewed all 536 previously active actions and their inputs and consumers after pulling main through `65f9f04`. The current graph contains 791 actions and 2337 arrows: 605 Formalized, 180 Open and 6 Conditional. Exact hypotheses, source declarations, selected witnesses and final dispositions are recorded for every action. Thirteen unnecessary or superseded records remain preserved outside the active proof. This was a source/dependency audit, not a fresh whole-project Lean replay. Earlier contribution paragraphs retain their original checkpoint counts and scopes.
+At the uniform-energy integration, the blueprint had **733 actions and 1875 arrows: 613 Formalized, 108 Open and 12 Conditional**. The [uniform cylindrical continuation energy bound](../docs/validation/cylindrical-continuation-energy-f3f9/README.md) is now Formalized with its original statement and all five prerequisites.
+
+The [further eleven-obligation reduction](evidence/further-proof-reduction-7257/README.md) removes **11 additional Open actions: 108 → 97**, and reduces all unfinished actions **120 → 109**. At that historical checkpoint, the blueprint had **722 actions and 1814 arrows: 614 Formalized, 96 Open and 12 Conditional**. No action is added or promoted. All surviving prerequisite closures, selected witnesses and Conditional records are preserved; three explicit common-domain continuity/source-gauge corrections remain Open. The revised manuscript and all 88 manuscript reference searches are checked. The [preceding fifteen-action reduction](evidence/proof-reduction-abd9/reconciled-summary.md) and parallel progress are preserved without duplicate credit.
+
+The [compact-escape implication](evidence/compact-escape-20261210/mathematics.md) is now Formalized with its original first-countability and same-map subsequence-exclusion hypotheses. The accepted hosted proof adds no Open adapter; native exclusion, arc/ray constructions and collars retain their own obligations. The latest energy-convergence Conditional result and frozen geometry are preserved.
+
+The [whole-strip continuation preglue-closeness implication](../docs/validation/continuation-preglue-closeness-69a1/README.md) is now **Conditional** for both signs and all nine original paper families. Residual-window vanishing and complete neck/tail confinement are derived from the original total-energy limit, retaining the same selected representatives and normalized necks. Its original broken-convergence and phase-normalization producers remain Open. This contribution adds no action and leaves Open plus Conditional unchanged.
+
+The full theorem remains Open. [Earlier count summaries](evidence/initial-choice-simplification-20261210/prior-readme-summaries.md) and the contribution notes below retain their historical scope; action counts do not measure mathematical completion.
 
 The nearby continuation-coordinate action is now formalized for all nine original paper constructors and both breaking directions, using the same positive weight, complete endpoint paths, preglue and retained frames. The proof recovers a state in the original weighted source, tube region and core, with exact compactified-map equality and the original coordinate-value bound. All 19 roots passed fresh strict compilation; the exhaustive audit covers 199 declarations, including 121 private declarations and all 41 required public heads, with only the standard three recursive axioms. The [mathematical report](evidence/continuation-nearby-coordinates-5f89.md) records the source, independent reviews and durably published original build evidence. This promotes one action; phase-slice, gluing and final-conjecture obligations retain their separate statuses.
+
+<!-- BEGIN homotopy-end-breaking-preglue-158e -->
+The §3.1 end-breaking preglue is **Formalized** for the actual retained round-trip homotopy, both attaching ends and every proper stage. The construction keeps the central continuation map and selected data fixed, translates only the autonomous strip, and proves smoothness, both complete outer chord paths and both boundary conditions for every sufficiently large gluing neck. Thresholds are pointwise in the configuration; the supplied finite family has a common threshold by the existing finite-bound and monotonicity lemmas.
+
+Three fresh warning-as-error roots passed. The exhaustive audit covers 76 declarations (34 private), all 21 required public heads, complete types and definition bodies, using only the standard three axioms. The independently hosted receiver and full original-contract reviews passed. [Exact acceptance](evidence/homotopy-end-breaking-preglue-158e/acceptance.json) · [Compiled contract review](../docs/validation/homotopy-end-breaking-preglue-158e/compiled-contract-review.md) · [Independent executed review](../docs/validation/homotopy-end-breaking-preglue-158e/independent-executed-contract-review.md). The current-source review rechecks all 3,036 transitive project modules against the accepted producer. Three unnecessary analytic prerequisites are replaced by the two original, still-active Proved geometric-data inputs; all other action records and consumers remain. Regular parameter selection, error estimates, correction, gluing coverage and the final conjecture retain their separate obligations. No manuscript amendment is required.
+<!-- END homotopy-end-breaking-preglue-158e -->
 
 <!-- BEGIN disc-slice-coordinates56 accepted publication -->
 The original [weighted disc-face coordinates](evidence/disc-slice-coordinates56/proof-report.md) action is Formalized. One positive physical tolerance and value bound apply to every ordinary stage, including the empty stage, and every original local-S face, node and sufficiently small scale in the same retained tube and positive weight. The recovered state belongs to the actual completed source and original region and gives the literal native map. Eight fresh strict checks, the exhaustive seven-origin/67-declaration/43-private/15-public-head standard-three-axiom audit, independent contract and complete-artifact reviews, and exact current-source compatibility passed. All 2923 transitive project sources and build configurations are unchanged from the successful producer. [Acceptance](evidence/disc-slice-coordinates56/acceptance.json) records the source, run and bounded evidence scope; corrections, PDE inverses, collars and compactification retain their separate statuses. Frozen positions, panels and header are unchanged.
@@ -176,7 +272,7 @@ The compact-window jet contribution proves all physical derivatives of the same 
 
 The [retained cylindrical profile-mass construction](evidence/retained-cylindrical-profile-mass.json) now formalizes `cross-block-bubbles--profile-bubble-mass`, `cross-block-bubbles--residual-chain-index` and `cross-block-bubbles`. Concentration in an original full-index-two fixed-ended sequence on a retained outgoing or required incoming member supplies one strict original subsequence and one finite matched profile chain with the original full chords, physical convergence, compact-mass readback and original-energy +2π bound. Claude’s retained-member energy–index theorem and the selected regularity/translation argument give opposite total-index bounds on that same chain. One call of the original selector retains all original parameters and selections, with no standalone hEI/hMass/hReg premise. The finite full-chord prerequisite is explicit. Supporting original coefficient consumers retain their actual profile/order/complement-mass inputs; the full broken-end weight action stays Open. Full compactification, collars, the weighted boundary identity and continuation bubbling remain separate. Six now-unused proved trine translation features remain available only in the preserved catalogue/history. The exact R53 source and real-coordinate implications keep their accepted scopes.
 
-The active proof requires coherent homeomorphic native collars, full geometric coverage, parameter convergence equivalent to `FullConverges`, and Sobolev realization in the original norm. Taking that same original frame twice makes the native frame/jet comparison the identity with constant one; separate frame-comparison chores are unnecessary. The stronger C∞ neck-parameter endpoint remains outside the active graph. The original-cap conditions are recorded in [the contract](evidence/minimal-collar-contract.json).
+The active proof uses the original homeomorphic native collars, geometric coverage and the equivalence between collar tails and convergence to their designated faces. The internal weighted correction sources and frames retain their original norms. The direct classwise boundary count consumes these native collars; the additional polygon Sobolev realization belongs to a stronger preserved acceptance interface. See the [reconstructed mathematical argument](evidence/open-obligation-reduction-20261210/mathematical-reconstruction.md). The stronger C∞ neck-parameter endpoint remains outside the active graph.
 
 ## Preserved work
 
@@ -295,3 +391,43 @@ For the required retained fixed problems, one subsequence has its original centr
 ## Removable continuation punctures
 
 The actual retained limit maps extend over their finite interior and boundary punctures. Both native boundary tracks, the original equation, and the limiting map’s physical energy are preserved. The selected family is not re-extracted. [Strict verification](evidence/native-continuation-removable-punctures.json).
+
+## Unique limits in the original continuation fibre
+
+The [accepted continuation limit-uniqueness proof](../docs/validation/continuation-limit-uniqueness-268b/hosted-48425471339-recovered-readable-v1/mechanical-acceptance.json) identifies limits of the same original native continuation sequence, retaining the supplied family member, full chords and literal central component. Only the original nonstationary autonomous factor is quotiented by translation. The proof covers same-end, opposite-end and interior/broken comparisons; the central component may have zero energy. The universal actual-family theorem applies directly to the nine stored paper families; no separately compiled nine-constructor eliminator is claimed. This one action is **Conditional** on its two unchanged original convergence producers. Existence, extraction, index preservation and compactification retain their separate obligations. The original statement, assumptions, arrows and frozen geometry are preserved.
+
+## Continuation physical phase 0b33: accepted conditional deduction
+
+**Conditional.** `paperPhaseContract` and `nonempty_paperPhaseContract` in `JainFirst/Unconditional/ContinuationPhysicalPhase/PaperPhaseContract.lean` prove the complete unchanged phase-slice conclusion for every supplied original `RetainedPaperFrames` value satisfying its `PaperPhasePredecessor` certificate. The construction covers all nine original paper problems, every stored member and both breaking signs. It constructs one fixed normalized smooth compact physical covector and continuous phase, nonzero and surjective functionals on the literal original weighted sources, whole-region signed pullback, closed codimension-one kernels and dual-norm continuity through the same original equation gauges. The retained problem, preglue, weight, full ends, trace planes and full tube radius are preserved; only thresholds increase.
+
+The primary deduction is bound to source `22ae26adfe77c13985f3ca9af270aec517201d19`. The separately compiled integration at `e781f88e356706c1aa09a6e30b2601e0ef811de2` contains `paperRetainedIsContinuous_phasePredecessor`, which transfers the original full-fibre readout law and projects the same native/C1 gauge witness to C0, and `equationRetainedPaperPhaseContract`, which applies the deduction to the literal `continuousRetainedPaperFrames` certified by predecessor `ce64be11f681e2d7f4a14d503af8c8fc723df174`. That adapter and selected-family application are integration-only; they are not included in the primary-only main payload, and no equality with an earlier arbitrary retained selector is asserted.
+
+Exact producer run `48425272066`, attempt `1`, job `148737072694`, and its accepted original-artifact, fresh-receipt, source/output/input and complete audit reviews provide the executable evidence. The integration audit covers 34 owners, 265 required public heads, 57 expanded definition bodies and exhaustive actual-origin recursive standard-three-axiom checking. The equation-continuity prerequisite remains Open. This records the complete checked deduction from that prerequisite, without claiming its construction or an unconditional selected-family application on main.
+
+Accepted complete evidence: blueprint/evidence/continuation-physical-phase-20261209-0b33/acceptance/primary-publication-archive-preservation-d053b6bc-20261210.json.
+
+OriginalPacketCylindricalWeight remains a separate premise of paperNearbyCoordinates_of_retained; it is neither a phase premise nor discharged here. The accepted integration covers the exact primary implementation subset; no separate fresh primary Audit receipt is asserted.
+
+Immutable integration-only references: https://github.com/gexahedron/unit-vector-flows-lean/blob/e781f88e356706c1aa09a6e30b2601e0ef811de2/JainFirst/Unconditional/ContinuationPhysicalPhase/EquationPredecessor.lean ; https://github.com/gexahedron/unit-vector-flows-lean/blob/ce64be11f681e2d7f4a14d503af8c8fc723df174/JainFirst/Unconditional/ContinuationEquationContinuity/Retained.lean
+
+
+<!-- BEGIN continuation-local-fullness-4f58 -->
+## Accepted native local-fullness theorem
+
+The [accepted continuation local-fullness theorem](../docs/validation/continuation-local-fullness-4f58/verification-82ac107a.json) proves the original native conclusion under its injectivity, continuity and same-derivative index-one witnesses. Its exact Conditional action, guards, sources and accepted evidence are preserved in the [cofinal-route before-history](atomic/history/proper-ray-native-simplification-20261210-before.json). This chosen route archives the stronger physical-parameter action. The correction, actual index attachment, native continuity and coverage constructions retain their separate obligations; the accepted theorem and all nine original continuation cases remain available as source formalizations.
+<!-- END continuation-local-fullness-4f58 -->
+
+
+<!-- BEGIN continuation-energy-convergence-5b52 -->
+## Energy convergence for the original continuation recoveries
+
+The [accepted energy-convergence proof](evidence/continuation-energy-convergence-5b52/accepted-d1fe/acceptance.json) proves convergence of the energies of the original corrected continuation maps to the sum of the two broken-level energies. It remains conditional on the original coherent correction family and the physical Floer equation for those same maps. The supplied family, original positive weight, common threshold, literal correction states, phase, full endpoint paths and boundary tracks are retained for all nine paper constructors, both signs and the entire real-neck tail.
+
+The original weighted correction bound gives unweighted L2 control of the longitudinal velocity error. Literal preglue convergence, compact coefficient continuity and quadratic integral comparison then give the energy limit. Smooth recovery and finite energy are constructed internally for the same maps. Neither the corrected-energy limit nor continuity of the state selector is assumed. The [independent original-contract review](evidence/continuation-energy-convergence-5b52/accepted-d1fe/independent-review.md) binds all 91 checked public types and 18 complete definition bodies to the successful hosted proof.
+
+Only `continuation-maps--breaking-energy-convergence` moves from Open to Conditional. Its five direct prerequisite arrows are replaced by the two original geometric suppliers; no action is added or removed. The old predecessors retain their other consumers. Construction of the coherent corrections and proof of their same-map physical equation remain separate Open obligations, and the full Jain theorem remains Open.
+<!-- END continuation-energy-convergence-5b52 -->
+
+## Original homotopy small-energy estimate (2026-12-10, f15f)
+
+The action continuation-homotopies--parameter-small-energy is proved by ContinuationHomotopySmallEnergy.retained_homotopy_small_energy. Its original statement, assumptions and three prerequisites are preserved. The fresh hosted build of source 0993efcbd2c0ee1918477c676b6c6db4fd7bb5b6 passed all 22 owned roots; the complete compiled audit and independent reviews cover 21 implementation origins, 135 required public heads and 433 declarations (234 private), using only the standard three recursive axioms. This update changes exactly one Open action to Proved, adds no action or arrow, and preserves the current frozen geometry and every peer action. See [accepted evidence](../docs/validation/continuation-homotopy-small-energy-f15f/accepted-s2/acceptance.json) and [metadata review](../docs/validation/continuation-homotopy-small-energy-f15f/accepted-s2/metadata-review.json). The compiled estimate uses product-domain max-norm balls; the Euclidean-disc consequence with a doubled constant, the same target norm and derivative operator norm is documented in the contract review. Another target or derivative norm adds its fixed norm-equivalence factor. This conversion is not a separate compiled theorem.

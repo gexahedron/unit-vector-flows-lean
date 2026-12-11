@@ -1,0 +1,216 @@
+--- Audit.lean (732abeac)
++++ Audit.dag.lean (proposed lossless DAG)
+@@ -22,23 +22,126 @@
+ are restricted to propext, Classical.choice and Quot.sound.
+ Complete JSON rows use one operating-system stdout handle in append mode,
+ bypassing Lean's isolated-stream buffer. Every full row is flushed immediately.
++Raw expressions are lossless shared node tables, with a root for every required
++type and body. Exact pointer identity preserves binder names and metadata;
++all child references precede their parent. Human-readable output is unchanged.
+ 
+ This audit does not construct the upstream coherent family or its inverse.
+ -/
+ 
+ open Lean Elab Command
+ 
+-/-- Preserve every expression fragment while removing indentation overhead. -/
+-private def continuationValueAuditEraseIndent : Std.Format → Std.Format
+-  | .nil => .nil
+-  | .line => .line
+-  | .align force => .align force
+-  | .text s => .text s
+-  | .nest _ f => continuationValueAuditEraseIndent f
+-  | .append f g =>
+-      .append (continuationValueAuditEraseIndent f) (continuationValueAuditEraseIndent g)
+-  | .group f behavior => .group (continuationValueAuditEraseIndent f) behavior
+-  | .tag n f => .tag n (continuationValueAuditEraseIndent f)
++/-! Complete raw expression serialization with exact object sharing.
++Only expression-node interning is unsafe: Lean.PtrMap retains strong references
++and compares object identity. It never uses alpha equivalence or hashes alone.
++Every mathematical constructor field is serialized explicitly. Computed caches
++are reproducible implementation data, not constructor arguments.
++-/
++
++private def continuationValueAuditName : Name → Json
++  | .anonymous => Json.arr #[toJson "anonymous"]
++  | .str p s => Json.arr #[toJson "str", continuationValueAuditName p, toJson s]
++  | .num p n => Json.arr #[toJson "num", continuationValueAuditName p, toJson (toString n)]
++
++private def continuationValueAuditLevel : Level → Json
++  | .zero => Json.arr #[toJson "zero"]
++  | .succ u => Json.arr #[toJson "succ", continuationValueAuditLevel u]
++  | .max u v => Json.arr #[toJson "max", continuationValueAuditLevel u, continuationValueAuditLevel v]
++  | .imax u v => Json.arr #[toJson "imax", continuationValueAuditLevel u, continuationValueAuditLevel v]
++  | .param n => Json.arr #[toJson "param", continuationValueAuditName n]
++  | .mvar id => Json.arr #[toJson "mvar", continuationValueAuditName id.name]
++
++private def continuationValueAuditSubstring (s : Substring.Raw) : Json :=
++  Json.arr #[toJson s.str, toJson (toString s.startPos.byteIdx), toJson (toString s.stopPos.byteIdx)]
++
++private def continuationValueAuditSourceInfo : SourceInfo → Json
++  | .none => Json.arr #[toJson "none"]
++  | .synthetic p q c => Json.arr #[toJson "synthetic", toJson (toString p.byteIdx),
++      toJson (toString q.byteIdx), toJson c]
++  | .original l p t q => Json.arr #[toJson "original", continuationValueAuditSubstring l,
++      toJson (toString p.byteIdx), continuationValueAuditSubstring t, toJson (toString q.byteIdx)]
++
++private def continuationValueAuditPreresolved : Syntax.Preresolved → Json
++  | .namespace n => Json.arr #[toJson "namespace", continuationValueAuditName n]
++  | .decl n fs => Json.arr #[toJson "decl", continuationValueAuditName n, toJson fs]
++
++private partial def continuationValueAuditSyntax : Syntax → Json
++  | .missing => Json.arr #[toJson "missing"]
++  | .node i k args => Json.arr #[toJson "node", continuationValueAuditSourceInfo i,
++      continuationValueAuditName k, Json.arr (args.map continuationValueAuditSyntax)]
++  | .atom i v => Json.arr #[toJson "atom", continuationValueAuditSourceInfo i, toJson v]
++  | .ident i r v ps => Json.arr #[toJson "ident", continuationValueAuditSourceInfo i,
++      continuationValueAuditSubstring r, continuationValueAuditName v,
++      Json.arr (ps.toArray.map continuationValueAuditPreresolved)]
++
++private def continuationValueAuditDataValue : DataValue → Json
++  | .ofString s => Json.arr #[toJson "ofString", toJson s]
++  | .ofBool b => Json.arr #[toJson "ofBool", toJson b]
++  | .ofName n => Json.arr #[toJson "ofName", continuationValueAuditName n]
++  | .ofNat n => Json.arr #[toJson "ofNat", toJson (toString n)]
++  | .ofInt i => Json.arr #[toJson "ofInt", toJson (toString i)]
++  | .ofSyntax s => Json.arr #[toJson "ofSyntax", continuationValueAuditSyntax s]
++
++private def continuationValueAuditMetadata (d : MData) : Json :=
++  Json.arr (d.entries.toArray.map fun (k, v) ↦
++    Json.arr #[continuationValueAuditName k, continuationValueAuditDataValue v])
++
++private def continuationValueAuditBinderInfo : BinderInfo → Json
++  | .default => toJson "default"
++  | .implicit => toJson "implicit"
++  | .strictImplicit => toJson "strictImplicit"
++  | .instImplicit => toJson "instImplicit"
++
++/-- Stream postorder nodes. Every child reference is less than its parent id;
++the memo holds the actual Expr object, so no pointer address is reused. -/
++private unsafe def continuationValueAuditEmitExpr
++    (output : IO.FS.Handle) (seen : IO.Ref (PtrMap Expr Nat)) (next : IO.Ref Nat)
++    (e : Expr) : IO Nat := do
++  if let some id := (← seen.get).find? e then
++    return id
++  let (tag, fields) ← match e with
++    | .bvar i => pure ("bvar", [("index", toJson (toString i))])
++    | .fvar id => pure ("fvar", [("name", continuationValueAuditName id.name)])
++    | .mvar id => pure ("mvar", [("name", continuationValueAuditName id.name)])
++    | .sort u => pure ("sort", [("level", continuationValueAuditLevel u)])
++    | .const n us => pure ("const", [("name", continuationValueAuditName n),
++        ("levels", Json.arr (us.toArray.map continuationValueAuditLevel))])
++    | .app f a => do
++      let fn ← continuationValueAuditEmitExpr output seen next f
++      let arg ← continuationValueAuditEmitExpr output seen next a
++      pure ("app", [("fn", toJson fn), ("arg", toJson arg)])
++    | .lam n t b bi => do
++      let ty ← continuationValueAuditEmitExpr output seen next t
++      let body ← continuationValueAuditEmitExpr output seen next b
++      pure ("lam", [("name", continuationValueAuditName n), ("type", toJson ty),
++        ("body", toJson body), ("binder_info", continuationValueAuditBinderInfo bi)])
++    | .forallE n t b bi => do
++      let ty ← continuationValueAuditEmitExpr output seen next t
++      let body ← continuationValueAuditEmitExpr output seen next b
++      pure ("forallE", [("name", continuationValueAuditName n), ("type", toJson ty),
++        ("body", toJson body), ("binder_info", continuationValueAuditBinderInfo bi)])
++    | .letE n t v b nd => do
++      let ty ← continuationValueAuditEmitExpr output seen next t
++      let value ← continuationValueAuditEmitExpr output seen next v
++      let body ← continuationValueAuditEmitExpr output seen next b
++      pure ("letE", [("name", continuationValueAuditName n), ("type", toJson ty),
++        ("value", toJson value), ("body", toJson body), ("nondep", toJson nd)])
++    | .lit (.natVal n) => pure ("lit", [("literal", Json.arr #[toJson "natVal", toJson (toString n)])])
++    | .lit (.strVal s) => pure ("lit", [("literal", Json.arr #[toJson "strVal", toJson s])])
++    | .mdata d b => do
++      let body ← continuationValueAuditEmitExpr output seen next b
++      pure ("mdata", [("metadata", continuationValueAuditMetadata d), ("body", toJson body)])
++    | .proj n i s => do
++      let struct ← continuationValueAuditEmitExpr output seen next s
++      pure ("proj", [("type_name", continuationValueAuditName n),
++        ("index", toJson (toString i)), ("struct", toJson struct)])
++  let id ← next.get
++  next.set (id + 1)
++  seen.modify fun cache ↦ cache.insert e id
++  let row := Json.mkObj ([("id", toJson id), ("ctor", toJson tag)] ++ fields)
++  output.putStrLn ("CONTINUATION_VALUE_UNIQUENESS_EXPR_NODE " ++ row.compress)
++  output.flush
++  return id
+ 
+ run_cmd do
+   let env ← getEnv
+@@ -173,8 +276,11 @@
+           let opts := opts.setBool `pp.funBinderTypes true
+           opts.setBool `pp.letVarTypes true) do
+         return (← Meta.ppExpr e).pretty (width := 1000000)
+-  let raw (e : Expr) : String :=
+-    (continuationValueAuditEraseIndent (repr e)).pretty (width := 1000000)
++  let dagSeen ← liftIO (IO.mkRef (mkPtrMap (α := Expr) (β := Nat)))
++  let dagNext ← liftIO (IO.mkRef (0 : Nat))
++  let raw (e : Expr) : CommandElabM Json := do
++    let root ← liftIO (continuationValueAuditEmitExpr auditOutput dagSeen dagNext e)
++    return Json.mkObj [("format", toJson "lean-expr-dag-v1"), ("root", toJson root)]
+   let allowed : Array Name := #[`propext, `Classical.choice, `Quot.sound]
+   let mut checkedOwners : Array Name := #[]
+   let mut checkedPublic : Array Name := #[]
+@@ -243,6 +349,7 @@
+         if renderedType.contains '⋯' then
+           throwError m!"Incomplete value-uniqueness public type rendering: {name}"
+         printedPublic := printedPublic.push name
++        let rawType ← raw info.type
+         let typeRow := Json.mkObj [
+           ("name", toJson name.toString),
+           ("module", toJson owner.toString),
+@@ -252,7 +359,7 @@
+           ("level_parameters", toJson (info.levelParams.map Name.toString)),
+           ("type_fingerprint", toJson ((hash info.type).toNat)),
+           ("type", toJson renderedType),
+-          ("type_expr", toJson (raw info.type))]
++          ("type_expr", rawType)]
+         emit "CONTINUATION_VALUE_UNIQUENESS_PUBLIC" typeRow
+       match info with
+       | .defnInfo declaration =>
+@@ -263,6 +370,7 @@
+         if renderedBody.contains '⋯' then
+           throwError m!"Incomplete value-uniqueness definition rendering: {name}"
+         printedDefinitions := printedDefinitions.push name
++        let rawBody ← raw declaration.value
+         let bodyRow := Json.mkObj [
+           ("name", toJson name.toString),
+           ("module", toJson owner.toString),
+@@ -271,7 +379,7 @@
+           ("private", toJson (isPrivateName name)),
+           ("body_fingerprint", toJson ((hash declaration.value).toNat)),
+           ("body", toJson renderedBody),
+-          ("body_expr", toJson (raw declaration.value))]
++          ("body_expr", rawBody)]
+         emit "CONTINUATION_VALUE_UNIQUENESS_DEFINITION" bodyRow
+       | .thmInfo declaration =>
+         if proofFields.contains name then
+@@ -282,13 +390,14 @@
+           if renderedBody.contains '⋯' then
+             throwError m!"Incomplete supplied-correction projection proof rendering: {name}"
+           printedProjectionProofs := printedProjectionProofs.push name
++          let rawBody ← raw declaration.value
+           let bodyRow := Json.mkObj [
+             ("name", toJson name.toString),
+             ("module", toJson owner.toString),
+             ("structure_field", toJson true),
+             ("body_fingerprint", toJson ((hash declaration.value).toNat)),
+             ("body", toJson renderedBody),
+-            ("body_expr", toJson (raw declaration.value))]
++            ("body_expr", rawBody)]
+           emit "CONTINUATION_VALUE_UNIQUENESS_PROJECTION_PROOF" bodyRow
+       | _ => pure ()
+     let summary := Json.mkObj [
+@@ -311,7 +420,11 @@
+   for name in proofFields do
+     unless printedProjectionProofs.contains name do
+       throwError m!"Required supplied-correction projection proof was not printed: {name}"
++  let dagNodeCount ← liftIO dagNext.get
+   let summary := Json.mkObj [
++    ("raw_expression_format", toJson "lean-expr-dag-v1"),
++    ("expr_dag_nodes", toJson dagNodeCount),
++    ("expr_dag_roots", toJson (printedPublic.size + printedDefinitions.size + printedProjectionProofs.size)),
+     ("origins", toJson checkedOwners.size),
+     ("declarations", toJson checkedAll.size),
+     ("private", toJson ((checkedAll.filter isPrivateName).size)),

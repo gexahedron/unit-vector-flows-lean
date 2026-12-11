@@ -1,0 +1,777 @@
+[
+  {
+    "kind": "definition",
+    "level_parameters": [],
+    "module": "JainFirst.Unconditional.ContinuationEnergyConvergence.Consumer",
+    "name": "JainFirst.Unconditional.ContinuationEnergyConvergence.NegativeFamilyEnergyConvergenceFromEquation",
+    "type": "{X H M : Type} \u2192 [inst : NormedAddCommGroup X] \u2192 [inst_1 : NormedSpace \u211d X] \u2192 [inst_2 : TopologicalSpace H] \u2192 {I : ModelWithCorners \u211d X H} \u2192 [inst_3 : MetricSpace M] \u2192 [inst_4 : ChartedSpace H M] \u2192 [inst_5 : IsManifold I (\u2191\u22a4) M] \u2192 [inst_6 : ProperSpace X] \u2192 {Amb F V : Type} \u2192 [inst_7 : NormedAddCommGroup Amb] \u2192 [inst_8 : NormedSpace \u211d Amb] \u2192 [inst_9 : NormedAddCommGroup F] \u2192 [inst_10 : NormedSpace \u211d F] \u2192 [inst_11 : ProperSpace (F \u00d7 (\u211d \u00d7 \u211d \u2192L[\u211d] F))] \u2192 [inst_12 : NormedAddCommGroup V] \u2192 [inst_13 : NormedSpace \u211d V] \u2192 {form : TauCeti.SmoothTwoForm I M} \u2192 {K : JainFirst.Floer.ContinuationData form} \u2192 {\u03b4 : \u211d} \u2192 {lower upper : JainFirst.Floer.ChordInterval \u2192 Set M} \u2192 {lowerBrane upperBrane : JainFirst.Floer.ChordInterval \u2192 JainFirst.NativeInterface.V2.BraneData I M} \u2192 {incl : TauCeti.SmoothEmbedding I (modelWithCornersSelf \u211d Amb) (\u2191\u22a4) M Amb} \u2192 {P : JainFirst.Floer.StripData form} \u2192 {L\u2080 L\u2081 : Set M} \u2192 {x y : JainFirst.Floer.HamiltonianChord P L\u2080 L\u2081} \u2192 {C : JainFirst.Unconditional.ContinuationBreakingPreglue.ChordFlowCoordinates P L\u2080 L\u2081 (\u2191x) V} \u2192 {input : C(JainFirst.Floer.ChordInterval, M)} \u2192 {w : JainFirst.Floer.ContinuationStrip K lower upper input \u2191x} \u2192 {u : JainFirst.Floer.Strip P x y} \u2192 JainFirst.Unconditional.ContinuationBreakingFrames.NegativeBreakingFrames incl F lowerBrane upperBrane \u03b4 C w u \u2192 Prop",
+    "type_fingerprint": 4234296054
+  },
+  {
+    "kind": "theorem",
+    "level_parameters": [],
+    "module": "JainFirst.Unconditional.ContinuationEnergyConvergence.Consumer",
+    "name": "JainFirst.Unconditional.ContinuationEnergyConvergence.negativeFamilyEnergyConvergence_from_equation",
+    "type": "\u2200 {X H M : Type} [inst : NormedAddCommGroup X] [inst_1 : NormedSpace \u211d X] [inst_2 : TopologicalSpace H] {I : ModelWithCorners \u211d X H} [inst_3 : MetricSpace M] [inst_4 : ChartedSpace H M] [inst_5 : IsManifold I (\u2191\u22a4) M] [inst_6 : ProperSpace X] {Amb F V : Type} [inst_7 : NormedAddCommGroup Amb] [inst_8 : NormedSpace \u211d Amb] [inst_9 : NormedAddCommGroup F] [inst_10 : NormedSpace \u211d F] [inst_11 : ProperSpace (F \u00d7 (\u211d \u00d7 \u211d \u2192L[\u211d] F))] [inst_12 : NormedAddCommGroup V] [inst_13 : NormedSpace \u211d V] {form : TauCeti.SmoothTwoForm I M} {K : JainFirst.Floer.ContinuationData form} {\u03b4 : \u211d} {lower upper : JainFirst.Floer.ChordInterval \u2192 Set M} {lowerBrane upperBrane : JainFirst.Floer.ChordInterval \u2192 JainFirst.NativeInterface.V2.BraneData I M} {incl : TauCeti.SmoothEmbedding I (modelWithCornersSelf \u211d Amb) (\u2191\u22a4) M Amb} {P : JainFirst.Floer.StripData form} {L\u2080 L\u2081 : Set M} {x y : JainFirst.Floer.HamiltonianChord P L\u2080 L\u2081} {C : JainFirst.Unconditional.ContinuationBreakingPreglue.ChordFlowCoordinates P L\u2080 L\u2081 (\u2191x) V} {input : C(JainFirst.Floer.ChordInterval, M)} {w : JainFirst.Floer.ContinuationStrip K lower upper input \u2191x} {u : JainFirst.Floer.Strip P x y} (T : JainFirst.Unconditional.ContinuationBreakingFrames.NegativeBreakingFrames incl F lowerBrane upperBrane \u03b4 C w u), JainFirst.Unconditional.ContinuationEnergyConvergence.NegativeFamilyEnergyConvergence T \u2192 JainFirst.Unconditional.ContinuationSmoothRecovery.FamilySmoothRecovery T.toBreakingFrameFamily \u2192 (\u2200 (R : \u211d) (hR : T.start \u2264 R), \u2200 b \u2208 (T.frames R hR).tube.region, ContMDiffOn (modelWithCornersSelf \u211d (\u211d \u00d7 \u211d)) I (\u2191\u22a4) (JainFirst.Floer.stripMap ((T.frames R hR).tube.map b)) JainFirst.Floer.closedStrip \u2192 (\u2200 z \u2208 JainFirst.Floer.openStrip, (mfderiv% (JainFirst.Floer.stripMap ((T.frames R hR).tube.map b)) z) (1, 0) + (K.complexStructure.tangentEndomorphism (z, JainFirst.Floer.stripMap ((T.frames R hR).tube.map b) z)) (JainFirst.Floer.continuationTimeDerivative K ((T.frames R hR).tube.map b) z) = 0) \u2192 MeasureTheory.IntegrableOn (JainFirst.Floer.continuationDensity K ((T.frames R hR).tube.map b)) JainFirst.Floer.openStrip MeasureTheory.volume) \u2192 JainFirst.Unconditional.ContinuationEnergyConvergence.NegativeFamilyEnergyConvergenceFromEquation T",
+    "type_fingerprint": 1210291466
+  },
+  {
+    "kind": "definition",
+    "level_parameters": [],
+    "module": "JainFirst.Unconditional.ContinuationEnergyConvergence.Consumer",
+    "name": "JainFirst.Unconditional.ContinuationEnergyConvergence.PositiveFamilyEnergyConvergenceFromEquation",
+    "type": "{X H M : Type} \u2192 [inst : NormedAddCommGroup X] \u2192 [inst_1 : NormedSpace \u211d X] \u2192 [inst_2 : TopologicalSpace H] \u2192 {I : ModelWithCorners \u211d X H} \u2192 [inst_3 : MetricSpace M] \u2192 [inst_4 : ChartedSpace H M] \u2192 [inst_5 : IsManifold I (\u2191\u22a4) M] \u2192 [inst_6 : ProperSpace X] \u2192 {Amb F V : Type} \u2192 [inst_7 : NormedAddCommGroup Amb] \u2192 [inst_8 : NormedSpace \u211d Amb] \u2192 [inst_9 : NormedAddCommGroup F] \u2192 [inst_10 : NormedSpace \u211d F] \u2192 [inst_11 : ProperSpace (F \u00d7 (\u211d \u00d7 \u211d \u2192L[\u211d] F))] \u2192 [inst_12 : NormedAddCommGroup V] \u2192 [inst_13 : NormedSpace \u211d V] \u2192 {form : TauCeti.SmoothTwoForm I M} \u2192 {K : JainFirst.Floer.ContinuationData form} \u2192 {\u03b4 : \u211d} \u2192 {lower upper : JainFirst.Floer.ChordInterval \u2192 Set M} \u2192 {lowerBrane upperBrane : JainFirst.Floer.ChordInterval \u2192 JainFirst.NativeInterface.V2.BraneData I M} \u2192 {incl : TauCeti.SmoothEmbedding I (modelWithCornersSelf \u211d Amb) (\u2191\u22a4) M Amb} \u2192 {P : JainFirst.Floer.StripData form} \u2192 {L\u2080 L\u2081 : Set M} \u2192 {x y : JainFirst.Floer.HamiltonianChord P L\u2080 L\u2081} \u2192 {C : JainFirst.Unconditional.ContinuationBreakingPreglue.ChordFlowCoordinates P L\u2080 L\u2081 (\u2191x) V} \u2192 {output : C(JainFirst.Floer.ChordInterval, M)} \u2192 {w : JainFirst.Floer.ContinuationStrip K lower upper (\u2191x) output} \u2192 {u : JainFirst.Floer.Strip P y x} \u2192 JainFirst.Unconditional.ContinuationBreakingFrames.PositiveBreakingFrames incl F lowerBrane upperBrane \u03b4 C w u \u2192 Prop",
+    "type_fingerprint": 1795009904
+  },
+  {
+    "kind": "theorem",
+    "level_parameters": [],
+    "module": "JainFirst.Unconditional.ContinuationEnergyConvergence.Consumer",
+    "name": "JainFirst.Unconditional.ContinuationEnergyConvergence.positiveFamilyEnergyConvergence_from_equation",
+    "type": "\u2200 {X H M : Type} [inst : NormedAddCommGroup X] [inst_1 : NormedSpace \u211d X] [inst_2 : TopologicalSpace H] {I : ModelWithCorners \u211d X H} [inst_3 : MetricSpace M] [inst_4 : ChartedSpace H M] [inst_5 : IsManifold I (\u2191\u22a4) M] [inst_6 : ProperSpace X] {Amb F V : Type} [inst_7 : NormedAddCommGroup Amb] [inst_8 : NormedSpace \u211d Amb] [inst_9 : NormedAddCommGroup F] [inst_10 : NormedSpace \u211d F] [inst_11 : ProperSpace (F \u00d7 (\u211d \u00d7 \u211d \u2192L[\u211d] F))] [inst_12 : NormedAddCommGroup V] [inst_13 : NormedSpace \u211d V] {form : TauCeti.SmoothTwoForm I M} {K : JainFirst.Floer.ContinuationData form} {\u03b4 : \u211d} {lower upper : JainFirst.Floer.ChordInterval \u2192 Set M} {lowerBrane upperBrane : JainFirst.Floer.ChordInterval \u2192 JainFirst.NativeInterface.V2.BraneData I M} {incl : TauCeti.SmoothEmbedding I (modelWithCornersSelf \u211d Amb) (\u2191\u22a4) M Amb} {P : JainFirst.Floer.StripData form} {L\u2080 L\u2081 : Set M} {x y : JainFirst.Floer.HamiltonianChord P L\u2080 L\u2081} {C : JainFirst.Unconditional.ContinuationBreakingPreglue.ChordFlowCoordinates P L\u2080 L\u2081 (\u2191x) V} {output : C(JainFirst.Floer.ChordInterval, M)} {w : JainFirst.Floer.ContinuationStrip K lower upper (\u2191x) output} {u : JainFirst.Floer.Strip P y x} (T : JainFirst.Unconditional.ContinuationBreakingFrames.PositiveBreakingFrames incl F lowerBrane upperBrane \u03b4 C w u), JainFirst.Unconditional.ContinuationEnergyConvergence.PositiveFamilyEnergyConvergence T \u2192 JainFirst.Unconditional.ContinuationSmoothRecovery.FamilySmoothRecovery T.toBreakingFrameFamily \u2192 (\u2200 (R : \u211d) (hR : T.start \u2264 R), \u2200 b \u2208 (T.frames R hR).tube.region, ContMDiffOn (modelWithCornersSelf \u211d (\u211d \u00d7 \u211d)) I (\u2191\u22a4) (JainFirst.Floer.stripMap ((T.frames R hR).tube.map b)) JainFirst.Floer.closedStrip \u2192 (\u2200 z \u2208 JainFirst.Floer.openStrip, (mfderiv% (JainFirst.Floer.stripMap ((T.frames R hR).tube.map b)) z) (1, 0) + (K.complexStructure.tangentEndomorphism (z, JainFirst.Floer.stripMap ((T.frames R hR).tube.map b) z)) (JainFirst.Floer.continuationTimeDerivative K ((T.frames R hR).tube.map b) z) = 0) \u2192 MeasureTheory.IntegrableOn (JainFirst.Floer.continuationDensity K ((T.frames R hR).tube.map b)) JainFirst.Floer.openStrip MeasureTheory.volume) \u2192 JainFirst.Unconditional.ContinuationEnergyConvergence.PositiveFamilyEnergyConvergenceFromEquation T",
+    "type_fingerprint": 4258944039
+  },
+  {
+    "kind": "definition",
+    "level_parameters": [],
+    "module": "JainFirst.Unconditional.ContinuationEnergyConvergence.Consumer",
+    "name": "JainFirst.Unconditional.ContinuationEnergyConvergence.CompactEnergyConvergenceFromEquation",
+    "type": "{D : Type} \u2192 [inst : Fintype D] \u2192 {form : TauCeti.SmoothTwoForm (JainFirst.Floer.sphereProductModel D) (D \u2192 \u2191JainFirst.UnitSphere)} \u2192 {K : JainFirst.Floer.ContinuationData form} \u2192 {lower upper : JainFirst.Floer.ChordInterval \u2192 Set (D \u2192 \u2191JainFirst.UnitSphere)} \u2192 {lowerBrane upperBrane : JainFirst.Floer.ChordInterval \u2192 JainFirst.NativeInterface.V2.BraneData (JainFirst.Floer.sphereProductModel D) (D \u2192 \u2191JainFirst.UnitSphere)} \u2192 {\u03b4 : \u211d} \u2192 {Pm Pp : JainFirst.Floer.StripData form} \u2192 {L\u2080m L\u2081m L\u2080p L\u2081p : Set (D \u2192 \u2191JainFirst.UnitSphere)} \u2192 {Wm Wp : Type} \u2192 [inst_1 : NormedAddCommGroup Wm] \u2192 [inst_2 : NormedSpace \u211d Wm] \u2192 [inst_3 : NormedAddCommGroup Wp] \u2192 [inst_4 : NormedSpace \u211d Wp] \u2192 {Cm : (x : JainFirst.Floer.HamiltonianChord Pm L\u2080m L\u2081m) \u2192 JainFirst.Unconditional.ContinuationBreakingPreglue.ChordFlowCoordinates Pm L\u2080m L\u2081m (\u2191x) Wm} \u2192 {Cp : (x : JainFirst.Floer.HamiltonianChord Pp L\u2080p L\u2081p) \u2192 JainFirst.Unconditional.ContinuationBreakingPreglue.ChordFlowCoordinates Pp L\u2080p L\u2081p (\u2191x) Wp} \u2192 JainFirst.Unconditional.ContinuationBreakingFrames.RetainedCompactBreakingFrames K lower upper lowerBrane upperBrane \u03b4 Pm Pp L\u2080m L\u2081m L\u2080p L\u2081p Cm Cp \u2192 Prop",
+    "type_fingerprint": 911530874
+  },
+  {
+    "kind": "theorem",
+    "level_parameters": [],
+    "module": "JainFirst.Unconditional.ContinuationEnergyConvergence.Consumer",
+    "name": "JainFirst.Unconditional.ContinuationEnergyConvergence.compactEnergyConvergence_from_equation",
+    "type": "\u2200 {D : Type} [inst : Fintype D] {form : TauCeti.SmoothTwoForm (JainFirst.Floer.sphereProductModel D) (D \u2192 \u2191JainFirst.UnitSphere)} {K : JainFirst.Floer.ContinuationData form} {lower upper : JainFirst.Floer.ChordInterval \u2192 Set (D \u2192 \u2191JainFirst.UnitSphere)} {lowerBrane upperBrane : JainFirst.Floer.ChordInterval \u2192 JainFirst.NativeInterface.V2.BraneData (JainFirst.Floer.sphereProductModel D) (D \u2192 \u2191JainFirst.UnitSphere)} {\u03b4 : \u211d} {Pm Pp : JainFirst.Floer.StripData form} {L\u2080m L\u2081m L\u2080p L\u2081p : Set (D \u2192 \u2191JainFirst.UnitSphere)} {Wm Wp : Type} [inst_1 : NormedAddCommGroup Wm] [inst_2 : NormedSpace \u211d Wm] [inst_3 : NormedAddCommGroup Wp] [inst_4 : NormedSpace \u211d Wp] {Cm : (x : JainFirst.Floer.HamiltonianChord Pm L\u2080m L\u2081m) \u2192 JainFirst.Unconditional.ContinuationBreakingPreglue.ChordFlowCoordinates Pm L\u2080m L\u2081m (\u2191x) Wm} {Cp : (x : JainFirst.Floer.HamiltonianChord Pp L\u2080p L\u2081p) \u2192 JainFirst.Unconditional.ContinuationBreakingPreglue.ChordFlowCoordinates Pp L\u2080p L\u2081p (\u2191x) Wp} (T : JainFirst.Unconditional.ContinuationBreakingFrames.RetainedCompactBreakingFrames K lower upper lowerBrane upperBrane \u03b4 Pm Pp L\u2080m L\u2081m L\u2080p L\u2081p Cm Cp), JainFirst.Unconditional.ContinuationEnergyConvergence.CompactEnergyConvergence T \u2192 JainFirst.Unconditional.ContinuationSmoothRecovery.CompactSmoothRecovery T \u2192 JainFirst.Unconditional.ContinuationFiniteEnergy.CompactFiniteEnergy T \u2192 JainFirst.Unconditional.ContinuationEnergyConvergence.CompactEnergyConvergenceFromEquation T",
+    "type_fingerprint": 2910011672
+  },
+  {
+    "kind": "definition",
+    "level_parameters": [],
+    "module": "JainFirst.Unconditional.ContinuationEnergyConvergence.Consumer",
+    "name": "JainFirst.Unconditional.ContinuationEnergyConvergence.MovingEnergyConvergenceFromEquation",
+    "type": "{D : Type} \u2192 [inst : Fintype D] \u2192 {rW : \u211d} \u2192 {hrW : 0 < rW} \u2192 {W : JainFirst.Pairwise.NativeCylindricalTestWindow hrW} \u2192 {forward : Bool} \u2192 {form : TauCeti.SmoothTwoForm (((modelWithCornersSelf \u211d \u2102).prod ((modelWithCornersSelf \u211d (EuclideanSpace \u211d (Fin 2))).prod (modelWithCornersSelf \u211d (EuclideanSpace \u211d (Fin 2))))).prod (JainFirst.Floer.sphereProductModel D)) (JainFirst.Pairwise.CobordismFixedBoundaryAmbient (D \u2192 \u2191JainFirst.UnitSphere))} \u2192 {K : JainFirst.Floer.ContinuationData form} \u2192 {lower upper : JainFirst.Floer.ChordInterval \u2192 Set (JainFirst.Pairwise.CobordismFixedBoundaryAmbient (D \u2192 \u2191JainFirst.UnitSphere))} \u2192 {lowerBrane upperBrane : JainFirst.Floer.ChordInterval \u2192 JainFirst.NativeInterface.V2.BraneData (((modelWithCornersSelf \u211d \u2102).prod ((modelWithCornersSelf \u211d (EuclideanSpace \u211d (Fin 2))).prod (modelWithCornersSelf \u211d (EuclideanSpace \u211d (Fin 2))))).prod (JainFirst.Floer.sphereProductModel D)) (JainFirst.Pairwise.CobordismFixedBoundaryAmbient (D \u2192 \u2191JainFirst.UnitSphere))} \u2192 {\u03b4 : \u211d} \u2192 {Pm Pp : JainFirst.Floer.StripData form} \u2192 {L\u2080m L\u2081m L\u2080p L\u2081p : Set (JainFirst.Pairwise.CobordismFixedBoundaryAmbient (D \u2192 \u2191JainFirst.UnitSphere))} \u2192 {Wm Wp : Type} \u2192 [inst_1 : NormedAddCommGroup Wm] \u2192 [inst_2 : NormedSpace \u211d Wm] \u2192 [inst_3 : NormedAddCommGroup Wp] \u2192 [inst_4 : NormedSpace \u211d Wp] \u2192 {Cm : (x : JainFirst.Floer.HamiltonianChord Pm L\u2080m L\u2081m) \u2192 JainFirst.Unconditional.ContinuationBreakingPreglue.ChordFlowCoordinates Pm L\u2080m L\u2081m (\u2191x) Wm} \u2192 {Cp : (x : JainFirst.Floer.HamiltonianChord Pp L\u2080p L\u2081p) \u2192 JainFirst.Unconditional.ContinuationBreakingPreglue.ChordFlowCoordinates Pp L\u2080p L\u2081p (\u2191x) Wp} \u2192 JainFirst.Unconditional.ContinuationBreakingFrames.RetainedMovingBreakingFrames W forward K lower upper lowerBrane upperBrane \u03b4 Pm Pp L\u2080m L\u2081m L\u2080p L\u2081p Cm Cp \u2192 Prop",
+    "type_fingerprint": 905907363
+  },
+  {
+    "kind": "theorem",
+    "level_parameters": [],
+    "module": "JainFirst.Unconditional.ContinuationEnergyConvergence.Consumer",
+    "name": "JainFirst.Unconditional.ContinuationEnergyConvergence.movingEnergyConvergence_from_equation",
+    "type": "\u2200 {D : Type} [inst : Fintype D] {rW : \u211d} {hrW : 0 < rW} {W : JainFirst.Pairwise.NativeCylindricalTestWindow hrW} {forward : Bool} {form : TauCeti.SmoothTwoForm (((modelWithCornersSelf \u211d \u2102).prod ((modelWithCornersSelf \u211d (EuclideanSpace \u211d (Fin 2))).prod (modelWithCornersSelf \u211d (EuclideanSpace \u211d (Fin 2))))).prod (JainFirst.Floer.sphereProductModel D)) (JainFirst.Pairwise.CobordismFixedBoundaryAmbient (D \u2192 \u2191JainFirst.UnitSphere))} {K : JainFirst.Floer.ContinuationData form} {lower upper : JainFirst.Floer.ChordInterval \u2192 Set (JainFirst.Pairwise.CobordismFixedBoundaryAmbient (D \u2192 \u2191JainFirst.UnitSphere))} {lowerBrane upperBrane : JainFirst.Floer.ChordInterval \u2192 JainFirst.NativeInterface.V2.BraneData (((modelWithCornersSelf \u211d \u2102).prod ((modelWithCornersSelf \u211d (EuclideanSpace \u211d (Fin 2))).prod (modelWithCornersSelf \u211d (EuclideanSpace \u211d (Fin 2))))).prod (JainFirst.Floer.sphereProductModel D)) (JainFirst.Pairwise.CobordismFixedBoundaryAmbient (D \u2192 \u2191JainFirst.UnitSphere))} {\u03b4 : \u211d} {Pm Pp : JainFirst.Floer.StripData form} {L\u2080m L\u2081m L\u2080p L\u2081p : Set (JainFirst.Pairwise.CobordismFixedBoundaryAmbient (D \u2192 \u2191JainFirst.UnitSphere))} {Wm Wp : Type} [inst_1 : NormedAddCommGroup Wm] [inst_2 : NormedSpace \u211d Wm] [inst_3 : NormedAddCommGroup Wp] [inst_4 : NormedSpace \u211d Wp] {Cm : (x : JainFirst.Floer.HamiltonianChord Pm L\u2080m L\u2081m) \u2192 JainFirst.Unconditional.ContinuationBreakingPreglue.ChordFlowCoordinates Pm L\u2080m L\u2081m (\u2191x) Wm} {Cp : (x : JainFirst.Floer.HamiltonianChord Pp L\u2080p L\u2081p) \u2192 JainFirst.Unconditional.ContinuationBreakingPreglue.ChordFlowCoordinates Pp L\u2080p L\u2081p (\u2191x) Wp} (T : JainFirst.Unconditional.ContinuationBreakingFrames.RetainedMovingBreakingFrames W forward K lower upper lowerBrane upperBrane \u03b4 Pm Pp L\u2080m L\u2081m L\u2080p L\u2081p Cm Cp), JainFirst.Unconditional.ContinuationEnergyConvergence.MovingEnergyConvergence T \u2192 JainFirst.Unconditional.ContinuationSmoothRecovery.MovingSmoothRecovery T \u2192 JainFirst.Unconditional.ContinuationFiniteEnergy.MovingFiniteEnergy T \u2192 JainFirst.Unconditional.ContinuationEnergyConvergence.MovingEnergyConvergenceFromEquation T",
+    "type_fingerprint": 2360095078
+  },
+  {
+    "kind": "definition",
+    "level_parameters": [],
+    "module": "JainFirst.Unconditional.ContinuationEnergyConvergence.Consumer",
+    "name": "JainFirst.Unconditional.ContinuationEnergyConvergence.PaperEnergyConvergenceFromEquation",
+    "type": "{V E : Type} \u2192 [inst : Fintype V] \u2192 [inst_1 : Fintype E] \u2192 [inst_2 : DecidableEq E] \u2192 {G : JainFirst.Graph V E} \u2192 {\u03c6 : (v : V) \u2192 Fin 3 \u2243 G.Incident v} \u2192 {edge : E} \u2192 {R : \u211d} \u2192 {hR : 0 < R} \u2192 [inst_3 : Fact (R < 1 / 8)] \u2192 {a : JainFirst.Dart E \u2192 JainFirst.Vec3} \u2192 {U : Set (JainFirst.Dart E \u2192 \u2191JainFirst.UnitSphere)} \u2192 {Q : JainFirst.Unconditional.CylindricalEndData.EndFamily (JainFirst.Native.Slice.Block.productStructure_compatible (JainFirst.Dart E)) (JainFirst.Unconditional.CylindricalEndData.Boundary.manuscriptUpper hR edge) (JainFirst.Unconditional.CylindricalEndData.Boundary.manuscriptUpper_compatible hR edge) a U} \u2192 (hQ : JainFirst.Unconditional.CylindricalEndData.EndMembers G \u03c6 edge (JainFirst.Native.Slice.Block.productStructure_compatible (JainFirst.Dart E)) (JainFirst.Unconditional.CylindricalEndData.Boundary.manuscriptUpper hR edge) (JainFirst.Unconditional.CylindricalEndData.Boundary.manuscriptUpper_compatible hR edge) hR a U Q) \u2192 (W : JainFirst.Pairwise.NativeCylindricalTestWindow hR) \u2192 (ordinaryAxes : JainFirst.Dart E \u2192 JainFirst.Vec3) \u2192 {\u03b5 : \u211d} \u2192 (F : JainFirst.Pairwise.TrineAmbient.TrineKleinHilbertHeightFamily \u03b5) \u2192 (aL : \u21a5JainFirst.Analysis.HilbertParameters) \u2192 (\u03b4 : \u211d) \u2192 (problem : JainFirst.Pairwise.NativeSelectedContinuationRegularity.PaperContinuation hQ W ordinaryAxes F aL) \u2192 JainFirst.Unconditional.ContinuationBreakingFrames.RetainedPaperFrames hQ W ordinaryAxes F aL \u03b4 problem \u2192 Prop",
+    "type_fingerprint": 2867093959
+  },
+  {
+    "kind": "theorem",
+    "level_parameters": [],
+    "module": "JainFirst.Unconditional.ContinuationEnergyConvergence.Consumer",
+    "name": "JainFirst.Unconditional.ContinuationEnergyConvergence.paperEnergyConvergence_from_equation",
+    "type": "\u2200 {V E : Type} [inst : Fintype V] [inst_1 : Fintype E] [inst_2 : DecidableEq E] {G : JainFirst.Graph V E} {\u03c6 : (v : V) \u2192 Fin 3 \u2243 G.Incident v} {edge : E} {R : \u211d} {hR : 0 < R} [inst_3 : Fact (R < 1 / 8)] {a : JainFirst.Dart E \u2192 JainFirst.Vec3} {U : Set (JainFirst.Dart E \u2192 \u2191JainFirst.UnitSphere)} {Q : JainFirst.Unconditional.CylindricalEndData.EndFamily (JainFirst.Native.Slice.Block.productStructure_compatible (JainFirst.Dart E)) (JainFirst.Unconditional.CylindricalEndData.Boundary.manuscriptUpper hR edge) (JainFirst.Unconditional.CylindricalEndData.Boundary.manuscriptUpper_compatible hR edge) a U} (hQ : JainFirst.Unconditional.CylindricalEndData.EndMembers G \u03c6 edge (JainFirst.Native.Slice.Block.productStructure_compatible (JainFirst.Dart E)) (JainFirst.Unconditional.CylindricalEndData.Boundary.manuscriptUpper hR edge) (JainFirst.Unconditional.CylindricalEndData.Boundary.manuscriptUpper_compatible hR edge) hR a U Q) (W : JainFirst.Pairwise.NativeCylindricalTestWindow hR) (ordinaryAxes : JainFirst.Dart E \u2192 JainFirst.Vec3) {\u03b5 : \u211d} (F : JainFirst.Pairwise.TrineAmbient.TrineKleinHilbertHeightFamily \u03b5) (aL : \u21a5JainFirst.Analysis.HilbertParameters) {\u03b4 : \u211d}, JainFirst.Pairwise.NativeCylindricalCommonWeightPicker.OriginalPacketCylindricalWeight hQ W ordinaryAxes F aL \u03b4 \u2192 \u2200 (problem : JainFirst.Pairwise.NativeSelectedContinuationRegularity.PaperContinuation hQ W ordinaryAxes F aL) (T : JainFirst.Unconditional.ContinuationBreakingFrames.RetainedPaperFrames hQ W ordinaryAxes F aL \u03b4 problem), JainFirst.Unconditional.ContinuationEnergyConvergence.PaperEnergyConvergenceFromEquation hQ W ordinaryAxes F aL \u03b4 problem T",
+    "type_fingerprint": 2296610917
+  },
+  {
+    "kind": "theorem",
+    "level_parameters": [],
+    "module": "JainFirst.Unconditional.ContinuationEnergyConvergence.CoefficientCompact",
+    "name": "JainFirst.Unconditional.ContinuationEnergyConvergence.ambientTameBilinear_eq_boundedLength",
+    "type": "\u2200 {E H M W : Type} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace \u211d E] [inst_2 : TopologicalSpace H] {I : ModelWithCorners \u211d E H} [inst_3 : MetricSpace M] [inst_4 : ChartedSpace H M] [inst_5 : IsManifold I (\u2191\u22a4) M] [inst_6 : NormedAddCommGroup W] [inst_7 : NormedSpace \u211d W] {form : TauCeti.SmoothTwoForm I M} (D : JainFirst.Floer.ContinuationData form) (i : M \u2192 W) (normalize : W \u2192 M) {Pminus Pplus : JainFirst.Floer.StripData form}, D.ExactOnStripData Pminus (Set.Iic 0) \u2192 D.ExactOnStripData Pplus (Set.Ici 1) \u2192 \u2200 (z : \u211d \u00d7 \u211d) (y : W), JainFirst.Unconditional.ContinuationEnergyConvergence.ambientTameBilinear D i normalize ((JainFirst.Floer.continuationBoundedLength 1 z.1, z.2), y) = JainFirst.Unconditional.ContinuationEnergyConvergence.ambientTameBilinear D i normalize (z, y)",
+    "type_fingerprint": 2262228333
+  },
+  {
+    "kind": "theorem",
+    "level_parameters": [],
+    "module": "JainFirst.Unconditional.ContinuationEnergyConvergence.CoefficientCompact",
+    "name": "JainFirst.Unconditional.ContinuationEnergyConvergence.exists_ambientTameBilinear_controls",
+    "type": "\u2200 {E H M W : Type} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace \u211d E] [inst_2 : TopologicalSpace H] {I : ModelWithCorners \u211d E H} [inst_3 : MetricSpace M] [inst_4 : ChartedSpace H M] [inst_5 : IsManifold I (\u2191\u22a4) M] [inst_6 : NormedAddCommGroup W] [inst_7 : NormedSpace \u211d W] {form : TauCeti.SmoothTwoForm I M} (D : JainFirst.Floer.ContinuationData form) (i : M \u2192 W) (normalize : W \u2192 M) {Pminus Pplus : JainFirst.Floer.StripData form}, D.ExactOnStripData Pminus (Set.Iic 0) \u2192 D.ExactOnStripData Pplus (Set.Ici 1) \u2192 \u2200 [FiniteDimensional \u211d W] {O : Set W}, IsOpen O \u2192 ContMDiff I (modelWithCornersSelf \u211d W) (\u2191\u22a4) i \u2192 ContMDiffOn (modelWithCornersSelf \u211d W) I (\u2191\u22a4) normalize O \u2192 Set.range i \u2286 O \u2192 \u2200 {K : Set M}, IsCompact K \u2192 \u2203 L \u2265 0, (\u2200 (z : \u211d \u00d7 \u211d), z.2 \u2208 Set.Icc 0 1 \u2192 \u2200 x \u2208 K, \u2016JainFirst.Unconditional.ContinuationEnergyConvergence.ambientTameBilinear D i normalize (z, i x)\u2016 \u2264 L) \u2227 \u2200 \u03b5 > 0, \u2203 d > 0, \u2200 (z : \u211d \u00d7 \u211d), z.2 \u2208 Set.Icc 0 1 \u2192 \u2200 x \u2208 K, \u2200 y \u2208 K, \u2016i x - i y\u2016 < d \u2192 \u2016JainFirst.Unconditional.ContinuationEnergyConvergence.ambientTameBilinear D i normalize (z, i x) - JainFirst.Unconditional.ContinuationEnergyConvergence.ambientTameBilinear D i normalize (z, i y)\u2016 \u2264 \u03b5",
+    "type_fingerprint": 2392970998
+  },
+  {
+    "kind": "theorem",
+    "level_parameters": [],
+    "module": "JainFirst.Unconditional.ContinuationEnergyConvergence.CoefficientCompact",
+    "name": "JainFirst.Unconditional.ContinuationEnergyConvergence.aestronglyMeasurable_ambientTameBilinear",
+    "type": "\u2200 {E H M W : Type} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace \u211d E] [inst_2 : TopologicalSpace H] {I : ModelWithCorners \u211d E H} [inst_3 : MetricSpace M] [inst_4 : ChartedSpace H M] [inst_5 : IsManifold I (\u2191\u22a4) M] [inst_6 : NormedAddCommGroup W] [inst_7 : NormedSpace \u211d W] {form : TauCeti.SmoothTwoForm I M} (D : JainFirst.Floer.ContinuationData form) (i : M \u2192 W) (normalize : W \u2192 M) [FiniteDimensional \u211d W] {O : Set W}, IsOpen O \u2192 ContMDiff I (modelWithCornersSelf \u211d W) (\u2191\u22a4) i \u2192 ContMDiffOn (modelWithCornersSelf \u211d W) I (\u2191\u22a4) normalize O \u2192 Set.range i \u2286 O \u2192 \u2200 (q : C(JainFirst.Floer.ChordInterval \u00d7 JainFirst.Floer.ChordInterval, M)), MeasureTheory.AEStronglyMeasurable (fun (z : \u211d \u00d7 \u211d) => JainFirst.Unconditional.ContinuationEnergyConvergence.ambientTameBilinear D i normalize (z, i (JainFirst.Floer.stripMap q z))) (MeasureTheory.volume.restrict JainFirst.Floer.openStrip)",
+    "type_fingerprint": 1977289590
+  },
+  {
+    "kind": "definition",
+    "level_parameters": [],
+    "module": "JainFirst.Unconditional.ContinuationEnergyConvergence.CompactImage",
+    "name": "JainFirst.Unconditional.ContinuationEnergyConvergence.fixedReadoutImage",
+    "type": "{X H M Amb F : Type} \u2192 [inst : NormedAddCommGroup X] \u2192 [inst_1 : NormedSpace \u211d X] \u2192 [inst_2 : NormedAddCommGroup Amb] \u2192 [inst_3 : NormedSpace \u211d Amb] \u2192 [inst_4 : NormedAddCommGroup F] \u2192 [inst_5 : NormedSpace \u211d F] \u2192 [inst_6 : TopologicalSpace H] \u2192 {I : ModelWithCorners \u211d X H} \u2192 [inst_7 : MetricSpace M] \u2192 [inst_8 : ChartedSpace H M] \u2192 {incl : TauCeti.SmoothEmbedding I (modelWithCornersSelf \u211d Amb) (\u2191\u22a4) M Amb} \u2192 JainFirst.Unconditional.ContinuationBreakingFrames.FixedCoefficients incl F \u2192 Set Amb",
+    "type_fingerprint": 3965651607
+  },
+  {
+    "kind": "theorem",
+    "level_parameters": [],
+    "module": "JainFirst.Unconditional.ContinuationEnergyConvergence.CompactImage",
+    "name": "JainFirst.Unconditional.ContinuationEnergyConvergence.isCompact_fixedReadoutImage",
+    "type": "\u2200 {X H M Amb F : Type} [inst : NormedAddCommGroup X] [inst_1 : NormedSpace \u211d X] [ProperSpace X] [inst_3 : NormedAddCommGroup Amb] [inst_4 : NormedSpace \u211d Amb] [inst_5 : NormedAddCommGroup F] [inst_6 : NormedSpace \u211d F] [inst_7 : TopologicalSpace H] {I : ModelWithCorners \u211d X H} [inst_8 : MetricSpace M] [inst_9 : ChartedSpace H M] {incl : TauCeti.SmoothEmbedding I (modelWithCornersSelf \u211d Amb) (\u2191\u22a4) M Amb} (A : JainFirst.Unconditional.ContinuationBreakingFrames.FixedCoefficients incl F), IsCompact (JainFirst.Unconditional.ContinuationEnergyConvergence.fixedReadoutImage A)",
+    "type_fingerprint": 2380384191
+  },
+  {
+    "kind": "theorem",
+    "level_parameters": [],
+    "module": "JainFirst.Unconditional.ContinuationEnergyConvergence.CompactImage",
+    "name": "JainFirst.Unconditional.ContinuationEnergyConvergence.range_incl_tubeMap_subset_fixedReadoutImage",
+    "type": "\u2200 {X H M Amb F : Type} [inst : NormedAddCommGroup X] [inst_1 : NormedSpace \u211d X] [inst_2 : ProperSpace X] [inst_3 : NormedAddCommGroup Amb] [inst_4 : NormedSpace \u211d Amb] [inst_5 : NormedAddCommGroup F] [inst_6 : NormedSpace \u211d F] [inst_7 : ProperSpace (F \u00d7 (\u211d \u00d7 \u211d \u2192L[\u211d] F))] [inst_8 : TopologicalSpace H] {I : ModelWithCorners \u211d X H} [inst_9 : MetricSpace M] [inst_10 : ChartedSpace H M] [inst_11 : IsManifold I (\u2191\u22a4) M] {form : TauCeti.SmoothTwoForm I M} {K : JainFirst.Floer.ContinuationData form} {\u03b4 : \u211d} {lower upper : JainFirst.Floer.ChordInterval \u2192 Set M} {lowerBrane upperBrane : JainFirst.Floer.ChordInterval \u2192 JainFirst.NativeInterface.V2.BraneData I M} {input output : C(JainFirst.Floer.ChordInterval, M)} {incl : TauCeti.SmoothEmbedding I (modelWithCornersSelf \u211d Amb) (\u2191\u22a4) M Amb} (A : JainFirst.Unconditional.ContinuationBreakingFrames.FixedCoefficients incl F) {centre : C(JainFirst.Floer.ChordInterval \u00d7 JainFirst.Floer.ChordInterval, M)} (S : JainFirst.Unconditional.ContinuationBreakingFrames.FramedSectionAt K \u03b4 lower upper lowerBrane upperBrane input output A centre), \u2200 b \u2208 S.tube.region, Set.range (\u21d1incl \u2218 \u21d1(S.tube.map b)) \u2286 JainFirst.Unconditional.ContinuationEnergyConvergence.fixedReadoutImage A",
+    "type_fingerprint": 2780025798
+  },
+  {
+    "kind": "theorem",
+    "level_parameters": [],
+    "module": "JainFirst.Unconditional.ContinuationEnergyConvergence.CompactImage",
+    "name": "JainFirst.Unconditional.ContinuationEnergyConvergence.range_incl_centre_subset_fixedReadoutImage",
+    "type": "\u2200 {X H M Amb F : Type} [inst : NormedAddCommGroup X] [inst_1 : NormedSpace \u211d X] [inst_2 : ProperSpace X] [inst_3 : NormedAddCommGroup Amb] [inst_4 : NormedSpace \u211d Amb] [inst_5 : NormedAddCommGroup F] [inst_6 : NormedSpace \u211d F] [inst_7 : ProperSpace (F \u00d7 (\u211d \u00d7 \u211d \u2192L[\u211d] F))] [inst_8 : TopologicalSpace H] {I : ModelWithCorners \u211d X H} [inst_9 : MetricSpace M] [inst_10 : ChartedSpace H M] [inst_11 : IsManifold I (\u2191\u22a4) M] {form : TauCeti.SmoothTwoForm I M} {K : JainFirst.Floer.ContinuationData form} {\u03b4 : \u211d} {lower upper : JainFirst.Floer.ChordInterval \u2192 Set M} {lowerBrane upperBrane : JainFirst.Floer.ChordInterval \u2192 JainFirst.NativeInterface.V2.BraneData I M} {input output : C(JainFirst.Floer.ChordInterval, M)} {incl : TauCeti.SmoothEmbedding I (modelWithCornersSelf \u211d Amb) (\u2191\u22a4) M Amb} (A : JainFirst.Unconditional.ContinuationBreakingFrames.FixedCoefficients incl F) {centre : C(JainFirst.Floer.ChordInterval \u00d7 JainFirst.Floer.ChordInterval, M)} (S : JainFirst.Unconditional.ContinuationBreakingFrames.FramedSectionAt K \u03b4 lower upper lowerBrane upperBrane input output A centre), Set.range (\u21d1incl \u2218 \u21d1centre) \u2286 JainFirst.Unconditional.ContinuationEnergyConvergence.fixedReadoutImage A",
+    "type_fingerprint": 4228371427
+  },
+  {
+    "kind": "theorem",
+    "level_parameters": [],
+    "module": "JainFirst.Unconditional.ContinuationEnergyConvergence.CompactImage",
+    "name": "JainFirst.Unconditional.ContinuationEnergyConvergence.exists_uniform_framed_compact_image",
+    "type": "\u2200 {X H M Amb F : Type} [inst : NormedAddCommGroup X] [inst_1 : NormedSpace \u211d X] [inst_2 : ProperSpace X] [inst_3 : NormedAddCommGroup Amb] [inst_4 : NormedSpace \u211d Amb] [inst_5 : NormedAddCommGroup F] [inst_6 : NormedSpace \u211d F] [inst_7 : ProperSpace (F \u00d7 (\u211d \u00d7 \u211d \u2192L[\u211d] F))] [inst_8 : TopologicalSpace H] {I : ModelWithCorners \u211d X H} [inst_9 : MetricSpace M] [inst_10 : ChartedSpace H M] [inst_11 : IsManifold I (\u2191\u22a4) M] {form : TauCeti.SmoothTwoForm I M} {K : JainFirst.Floer.ContinuationData form} {\u03b4 : \u211d} {lower upper : JainFirst.Floer.ChordInterval \u2192 Set M} {lowerBrane upperBrane : JainFirst.Floer.ChordInterval \u2192 JainFirst.NativeInterface.V2.BraneData I M} {input output : C(JainFirst.Floer.ChordInterval, M)} {incl : TauCeti.SmoothEmbedding I (modelWithCornersSelf \u211d Amb) (\u2191\u22a4) M Amb} [ProperSpace M] [Nonempty M] (A : JainFirst.Unconditional.ContinuationBreakingFrames.FixedCoefficients incl F), Isometry \u21d1incl \u2192 \u2203 (C : Set M), IsCompact C \u2227 \u2200 {centre : C(JainFirst.Floer.ChordInterval \u00d7 JainFirst.Floer.ChordInterval, M)} (S : JainFirst.Unconditional.ContinuationBreakingFrames.FramedSectionAt K \u03b4 lower upper lowerBrane upperBrane input output A centre), Set.range \u21d1centre \u2286 C \u2227 \u2200 b \u2208 S.tube.region, Set.range \u21d1(S.tube.map b) \u2286 C",
+    "type_fingerprint": 2277466304
+  },
+  {
+    "kind": "theorem",
+    "level_parameters": [
+      "u_1"
+    ],
+    "module": "JainFirst.Unconditional.ContinuationEnergyConvergence.Curvature",
+    "name": "JainFirst.Unconditional.ContinuationEnergyConvergence.curvature_tendstoUniformlyOn",
+    "type": "\u2200 {E H M : Type} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace \u211d E] [inst_2 : TopologicalSpace H] {I : ModelWithCorners \u211d E H} [inst_3 : MetricSpace M] [inst_4 : ChartedSpace H M] [inst_5 : IsManifold I (\u2191\u22a4) M] {form : TauCeti.SmoothTwoForm I M} (D : JainFirst.Floer.ContinuationData form) {\u03b9 : Type u_1} {p : Filter \u03b9} (v : \u03b9 \u2192 C(JainFirst.Floer.ChordInterval \u00d7 JainFirst.Floer.ChordInterval, M)) (u : C(JainFirst.Floer.ChordInterval \u00d7 JainFirst.Floer.ChordInterval, M)) {A : Set (\u211d \u00d7 \u211d)}, IsCompact A \u2192 TendstoUniformlyOn (fun (n : \u03b9) => JainFirst.Floer.stripMap (v n)) (JainFirst.Floer.stripMap u) p A \u2192 TendstoUniformlyOn (fun (n : \u03b9) (z : \u211d \u00d7 \u211d) => D.curvature z (JainFirst.Floer.stripMap (v n) z)) (fun (z : \u211d \u00d7 \u211d) => D.curvature z (JainFirst.Floer.stripMap u z)) p A",
+    "type_fingerprint": 1887128743
+  },
+  {
+    "kind": "theorem",
+    "level_parameters": [
+      "u_1"
+    ],
+    "module": "JainFirst.Unconditional.ContinuationEnergyConvergence.Curvature",
+    "name": "JainFirst.Unconditional.ContinuationEnergyConvergence.curvature_integral_tendsto_of_uniformOn",
+    "type": "\u2200 {E H M : Type} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace \u211d E] [inst_2 : TopologicalSpace H] {I : ModelWithCorners \u211d E H} [inst_3 : MetricSpace M] [inst_4 : ChartedSpace H M] [inst_5 : IsManifold I (\u2191\u22a4) M] {form : TauCeti.SmoothTwoForm I M} (D : JainFirst.Floer.ContinuationData form) {\u03b9 : Type u_1} {p : Filter \u03b9} [p.IsCountablyGenerated] {R : \u211d} {Hminus Hplus : \u211d \u2192 M \u2192 \u211d}, D.CylindricalEnds R Hminus Hplus \u2192 \u2200 (v : \u03b9 \u2192 C(JainFirst.Floer.ChordInterval \u00d7 JainFirst.Floer.ChordInterval, M)) (u : C(JainFirst.Floer.ChordInterval \u00d7 JainFirst.Floer.ChordInterval, M)), TendstoUniformlyOn (fun (n : \u03b9) => JainFirst.Floer.stripMap (v n)) (JainFirst.Floer.stripMap u) p (Set.Icc (-R) R \u00d7\u02e2 Set.Icc 0 1) \u2192 Filter.Tendsto (fun (n : \u03b9) => \u222b (z : \u211d \u00d7 \u211d) in JainFirst.Floer.openStrip, D.curvature z (JainFirst.Floer.stripMap (v n) z)) p (nhds (\u222b (z : \u211d \u00d7 \u211d) in JainFirst.Floer.openStrip, D.curvature z (JainFirst.Floer.stripMap u z)))",
+    "type_fingerprint": 1439742915
+  },
+  {
+    "kind": "theorem",
+    "level_parameters": [
+      "u_1"
+    ],
+    "module": "JainFirst.Unconditional.ContinuationEnergyConvergence.Curvature",
+    "name": "JainFirst.Unconditional.ContinuationEnergyConvergence.curvature_integral_tendsto_of_locallyUniform",
+    "type": "\u2200 {E H M : Type} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace \u211d E] [inst_2 : TopologicalSpace H] {I : ModelWithCorners \u211d E H} [inst_3 : MetricSpace M] [inst_4 : ChartedSpace H M] [inst_5 : IsManifold I (\u2191\u22a4) M] {form : TauCeti.SmoothTwoForm I M} (D : JainFirst.Floer.ContinuationData form) {\u03b9 : Type u_1} {p : Filter \u03b9} [p.IsCountablyGenerated] {R : \u211d} {Hminus Hplus : \u211d \u2192 M \u2192 \u211d}, D.CylindricalEnds R Hminus Hplus \u2192 \u2200 (v : \u03b9 \u2192 C(JainFirst.Floer.ChordInterval \u00d7 JainFirst.Floer.ChordInterval, M)) (u : C(JainFirst.Floer.ChordInterval \u00d7 JainFirst.Floer.ChordInterval, M)), TendstoLocallyUniformlyOn (fun (n : \u03b9) => JainFirst.Floer.stripMap (v n)) (JainFirst.Floer.stripMap u) p JainFirst.Floer.closedStrip \u2192 Filter.Tendsto (fun (n : \u03b9) => \u222b (z : \u211d \u00d7 \u211d) in JainFirst.Floer.openStrip, D.curvature z (JainFirst.Floer.stripMap (v n) z)) p (nhds (\u222b (z : \u211d \u00d7 \u211d) in JainFirst.Floer.openStrip, D.curvature z (JainFirst.Floer.stripMap u z)))",
+    "type_fingerprint": 2904208803
+  },
+  {
+    "kind": "theorem",
+    "level_parameters": [
+      "u_1"
+    ],
+    "module": "JainFirst.Unconditional.ContinuationEnergyConvergence.DensityComparison",
+    "name": "JainFirst.Unconditional.ContinuationEnergyConvergence.abs_bilinear_apply_le",
+    "type": "\u2200 {W : Type u_1} [inst : NormedAddCommGroup W] [inst_1 : NormedSpace \u211d W] (B : W \u2192L[\u211d] W \u2192L[\u211d] \u211d) (v w : W), |(B v) w| \u2264 \u2016B\u2016 * \u2016v\u2016 * \u2016w\u2016",
+    "type_fingerprint": 2489987123
+  },
+  {
+    "kind": "theorem",
+    "level_parameters": [
+      "u_1"
+    ],
+    "module": "JainFirst.Unconditional.ContinuationEnergyConvergence.DensityComparison",
+    "name": "JainFirst.Unconditional.ContinuationEnergyConvergence.abs_quadratic_sub_le",
+    "type": "\u2200 {W : Type u_1} [inst : NormedAddCommGroup W] [inst_1 : NormedSpace \u211d W] (B C : W \u2192L[\u211d] W \u2192L[\u211d] \u211d) (v w : W) {L \u03b7 : \u211d}, \u2016B\u2016 \u2264 L \u2192 \u2016B - C\u2016 \u2264 \u03b7 \u2192 |(B v) v - (C w) w| \u2264 L * \u2016v - w\u2016 ^ 2 + 2 * L * (\u2016v - w\u2016 * \u2016w\u2016) + \u03b7 * \u2016w\u2016 ^ 2",
+    "type_fingerprint": 3632242041
+  },
+  {
+    "kind": "theorem",
+    "level_parameters": [
+      "u_1",
+      "u_2"
+    ],
+    "module": "JainFirst.Unconditional.ContinuationEnergyConvergence.DensityComparison",
+    "name": "JainFirst.Unconditional.ContinuationEnergyConvergence.integral_norm_mul_le_sqrt",
+    "type": "\u2200 {W : Type u_1} [inst : NormedAddCommGroup W] {X : Type u_2} [inst_1 : MeasurableSpace X] {\u03bc : MeasureTheory.Measure X} {f g : X \u2192 W}, MeasureTheory.MemLp f 2 \u03bc \u2192 MeasureTheory.MemLp g 2 \u03bc \u2192 \u222b (x : X), \u2016f x\u2016 * \u2016g x\u2016 \u2202\u03bc \u2264 \u221a(\u222b (x : X), \u2016f x\u2016 ^ 2 \u2202\u03bc) * \u221a(\u222b (x : X), \u2016g x\u2016 ^ 2 \u2202\u03bc)",
+    "type_fingerprint": 622829887
+  },
+  {
+    "kind": "theorem",
+    "level_parameters": [
+      "u_1",
+      "u_2"
+    ],
+    "module": "JainFirst.Unconditional.ContinuationEnergyConvergence.DensityComparison",
+    "name": "JainFirst.Unconditional.ContinuationEnergyConvergence.integrable_quadratic_of_bound",
+    "type": "\u2200 {W : Type u_1} [inst : NormedAddCommGroup W] [inst_1 : NormedSpace \u211d W] {X : Type u_2} [inst_2 : MeasurableSpace X] {\u03bc : MeasureTheory.Measure X} (B : X \u2192 W \u2192L[\u211d] W \u2192L[\u211d] \u211d) (v : X \u2192 W), MeasureTheory.AEStronglyMeasurable B \u03bc \u2192 MeasureTheory.MemLp v 2 \u03bc \u2192 \u2200 {L : \u211d}, (\u2200\u1d50 (x : X) \u2202\u03bc, \u2016B x\u2016 \u2264 L) \u2192 MeasureTheory.Integrable (fun (x : X) => ((B x) (v x)) (v x)) \u03bc",
+    "type_fingerprint": 3735280392
+  },
+  {
+    "kind": "theorem",
+    "level_parameters": [
+      "u_1",
+      "u_2"
+    ],
+    "module": "JainFirst.Unconditional.ContinuationEnergyConvergence.DensityComparison",
+    "name": "JainFirst.Unconditional.ContinuationEnergyConvergence.integral_quadratic_difference_bound",
+    "type": "\u2200 {W : Type u_1} [inst : NormedAddCommGroup W] [inst_1 : NormedSpace \u211d W] {X : Type u_2} [inst_2 : MeasurableSpace X] {\u03bc : MeasureTheory.Measure X} (B C : X \u2192 W \u2192L[\u211d] W \u2192L[\u211d] \u211d) (v w : X \u2192 W), MeasureTheory.AEStronglyMeasurable B \u03bc \u2192 MeasureTheory.AEStronglyMeasurable C \u03bc \u2192 MeasureTheory.MemLp v 2 \u03bc \u2192 MeasureTheory.MemLp w 2 \u03bc \u2192 \u2200 {L \u03b7 : \u211d}, 0 \u2264 L \u2192 0 \u2264 \u03b7 \u2192 (\u2200\u1d50 (x : X) \u2202\u03bc, \u2016B x\u2016 \u2264 L) \u2192 (\u2200\u1d50 (x : X) \u2202\u03bc, \u2016B x - C x\u2016 \u2264 \u03b7) \u2192 |\u222b (x : X), ((B x) (v x)) (v x) \u2202\u03bc - \u222b (x : X), ((C x) (w x)) (w x) \u2202\u03bc| \u2264 L * \u222b (x : X), \u2016v x - w x\u2016 ^ 2 \u2202\u03bc + 2 * L * (\u221a(\u222b (x : X), \u2016v x - w x\u2016 ^ 2 \u2202\u03bc) * \u221a(\u222b (x : X), \u2016w x\u2016 ^ 2 \u2202\u03bc)) + \u03b7 * \u222b (x : X), \u2016w x\u2016 ^ 2 \u2202\u03bc",
+    "type_fingerprint": 74488117
+  },
+  {
+    "kind": "theorem",
+    "level_parameters": [
+      "u_1",
+      "u_2",
+      "u_3"
+    ],
+    "module": "JainFirst.Unconditional.ContinuationEnergyConvergence.DensityComparison",
+    "name": "JainFirst.Unconditional.ContinuationEnergyConvergence.tendsto_integral_quadratic_difference",
+    "type": "\u2200 {W : Type u_1} [inst : NormedAddCommGroup W] [inst_1 : NormedSpace \u211d W] {X : Type u_2} [inst_2 : MeasurableSpace X] {\u03bc : MeasureTheory.Measure X} {\u03b9 : Type u_3} {p : Filter \u03b9} (B C : \u03b9 \u2192 X \u2192 W \u2192L[\u211d] W \u2192L[\u211d] \u211d) (v w : \u03b9 \u2192 X \u2192 W), (\u2200\u1da0 (n : \u03b9) in p, MeasureTheory.AEStronglyMeasurable (B n) \u03bc) \u2192 (\u2200\u1da0 (n : \u03b9) in p, MeasureTheory.AEStronglyMeasurable (C n) \u03bc) \u2192 (\u2200\u1da0 (n : \u03b9) in p, MeasureTheory.MemLp (v n) 2 \u03bc) \u2192 (\u2200\u1da0 (n : \u03b9) in p, MeasureTheory.MemLp (w n) 2 \u03bc) \u2192 (\u2203 L \u2265 0, \u2200\u1da0 (n : \u03b9) in p, \u2200\u1d50 (x : X) \u2202\u03bc, \u2016B n x\u2016 \u2264 L) \u2192 (\u2200 \u03b5 > 0, \u2200\u1da0 (n : \u03b9) in p, \u2200\u1d50 (x : X) \u2202\u03bc, \u2016B n x - C n x\u2016 \u2264 \u03b5) \u2192 (\u2203 S \u2265 0, \u2200\u1da0 (n : \u03b9) in p, \u222b (x : X), \u2016w n x\u2016 ^ 2 \u2202\u03bc \u2264 S) \u2192 Filter.Tendsto (fun (n : \u03b9) => \u222b (x : X), \u2016v n x - w n x\u2016 ^ 2 \u2202\u03bc) p (nhds 0) \u2192 Filter.Tendsto (fun (n : \u03b9) => \u222b (x : X), ((B n x) (v n x)) (v n x) \u2202\u03bc - \u222b (x : X), ((C n x) (w n x)) (w n x) \u2202\u03bc) p (nhds 0)",
+    "type_fingerprint": 2619766494
+  },
+  {
+    "kind": "theorem",
+    "level_parameters": [
+      "u_1"
+    ],
+    "module": "JainFirst.Unconditional.ContinuationEnergyConvergence.EnergyComparison",
+    "name": "JainFirst.Unconditional.ContinuationEnergyConvergence.tendsto_tameDensity_integral_difference",
+    "type": "\u2200 {E H M W : Type} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace \u211d E] [inst_2 : TopologicalSpace H] {I : ModelWithCorners \u211d E H} [inst_3 : MetricSpace M] [inst_4 : ChartedSpace H M] [inst_5 : IsManifold I (\u2191\u22a4) M] [inst_6 : NormedAddCommGroup W] [inst_7 : NormedSpace \u211d W] [FiniteDimensional \u211d W] {form : TauCeti.SmoothTwoForm I M} (D : JainFirst.Floer.ContinuationData form) (i : M \u2192 W) (normalize : W \u2192 M) {O : Set W}, IsOpen O \u2192 ContMDiff I (modelWithCornersSelf \u211d W) (\u2191\u22a4) i \u2192 ContMDiffOn (modelWithCornersSelf \u211d W) I (\u2191\u22a4) normalize O \u2192 Set.range i \u2286 O \u2192 Function.LeftInverse normalize i \u2192 \u2200 {Pminus Pplus : JainFirst.Floer.StripData form}, D.ExactOnStripData Pminus (Set.Iic 0) \u2192 D.ExactOnStripData Pplus (Set.Ici 1) \u2192 \u2200 {\u03b9 : Type u_1} {p : Filter \u03b9} (v w : \u03b9 \u2192 C(JainFirst.Floer.ChordInterval \u00d7 JainFirst.Floer.ChordInterval, M)), (\u2200\u1da0 (n : \u03b9) in p, ContMDiffOn (modelWithCornersSelf \u211d (\u211d \u00d7 \u211d)) I (\u2191\u22a4) (JainFirst.Floer.stripMap (v n)) JainFirst.Floer.closedStrip) \u2192 (\u2200\u1da0 (n : \u03b9) in p, ContMDiffOn (modelWithCornersSelf \u211d (\u211d \u00d7 \u211d)) I (\u2191\u22a4) (JainFirst.Floer.stripMap (w n)) JainFirst.Floer.closedStrip) \u2192 (\u2200\u1da0 (n : \u03b9) in p, MeasureTheory.MemLp (fun (z : \u211d \u00d7 \u211d) => (fderiv \u211d (i \u2218 JainFirst.Floer.stripMap (v n)) z) (1, 0)) 2 (MeasureTheory.volume.restrict JainFirst.Floer.openStrip)) \u2192 (\u2200\u1da0 (n : \u03b9) in p, MeasureTheory.MemLp (fun (z : \u211d \u00d7 \u211d) => (fderiv \u211d (i \u2218 JainFirst.Floer.stripMap (w n)) z) (1, 0)) 2 (MeasureTheory.volume.restrict JainFirst.Floer.openStrip)) \u2192 (\u2203 (K : Set M), IsCompact K \u2227 \u2200\u1da0 (n : \u03b9) in p, Set.range \u21d1(v n) \u2286 K \u2227 Set.range \u21d1(w n) \u2286 K) \u2192 (\u2200 \u03b5 > 0, \u2200\u1da0 (n : \u03b9) in p, \u2200 z \u2208 JainFirst.Floer.closedStrip, \u2016i (JainFirst.Floer.stripMap (v n) z) - i (JainFirst.Floer.stripMap (w n) z)\u2016 < \u03b5) \u2192 (\u2203 S \u2265 0, \u2200\u1da0 (n : \u03b9) in p, \u222b (z : \u211d \u00d7 \u211d) in JainFirst.Floer.openStrip, \u2016(fderiv \u211d (i \u2218 JainFirst.Floer.stripMap (w n)) z) (1, 0)\u2016 ^ 2 \u2264 S) \u2192 Filter.Tendsto (fun (n : \u03b9) => \u222b (z : \u211d \u00d7 \u211d) in JainFirst.Floer.openStrip, \u2016(fderiv \u211d (i \u2218 JainFirst.Floer.stripMap (v n)) z) (1, 0) - (fderiv \u211d (i \u2218 JainFirst.Floer.stripMap (w n)) z) (1, 0)\u2016 ^ 2) p (nhds 0) \u2192 Filter.Tendsto (fun (n : \u03b9) => (\u222b (z : \u211d \u00d7 \u211d) in JainFirst.Floer.openStrip, JainFirst.Unconditional.ContinuationEnergyConvergence.tameDensity D (v n) z) - \u222b (z : \u211d \u00d7 \u211d) in JainFirst.Floer.openStrip, JainFirst.Unconditional.ContinuationEnergyConvergence.tameDensity D (w n) z) p (nhds 0)",
+    "type_fingerprint": 77445704
+  },
+  {
+    "kind": "definition",
+    "level_parameters": [],
+    "module": "JainFirst.Unconditional.ContinuationEnergyConvergence.EnergyQuadratic",
+    "name": "JainFirst.Unconditional.ContinuationEnergyConvergence.tameDensity",
+    "type": "{E H M : Type} \u2192 [inst : NormedAddCommGroup E] \u2192 [inst_1 : NormedSpace \u211d E] \u2192 [inst_2 : TopologicalSpace H] \u2192 {I : ModelWithCorners \u211d E H} \u2192 [inst_3 : MetricSpace M] \u2192 [inst_4 : ChartedSpace H M] \u2192 [inst_5 : IsManifold I (\u2191\u22a4) M] \u2192 {form : TauCeti.SmoothTwoForm I M} \u2192 JainFirst.Floer.ContinuationData form \u2192 C(JainFirst.Floer.ChordInterval \u00d7 JainFirst.Floer.ChordInterval, M) \u2192 \u211d \u00d7 \u211d \u2192 \u211d",
+    "type_fingerprint": 2466945991
+  },
+  {
+    "kind": "theorem",
+    "level_parameters": [],
+    "module": "JainFirst.Unconditional.ContinuationEnergyConvergence.EnergyQuadratic",
+    "name": "JainFirst.Unconditional.ContinuationEnergyConvergence.continuationDensity_eq_tameDensity",
+    "type": "\u2200 {E H M : Type} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace \u211d E] [inst_2 : TopologicalSpace H] {I : ModelWithCorners \u211d E H} [inst_3 : MetricSpace M] [inst_4 : ChartedSpace H M] [inst_5 : IsManifold I (\u2191\u22a4) M] {form : TauCeti.SmoothTwoForm I M} (D : JainFirst.Floer.ContinuationData form) (q : C(JainFirst.Floer.ChordInterval \u00d7 JainFirst.Floer.ChordInterval, M)) (z : \u211d \u00d7 \u211d), (mfderiv% (JainFirst.Floer.stripMap q) z) (1, 0) + (D.complexStructure.tangentEndomorphism (z, JainFirst.Floer.stripMap q z)) (JainFirst.Floer.continuationTimeDerivative D q z) = 0 \u2192 JainFirst.Floer.continuationDensity D q z = JainFirst.Unconditional.ContinuationEnergyConvergence.tameDensity D q z",
+    "type_fingerprint": 226708097
+  },
+  {
+    "kind": "theorem",
+    "level_parameters": [],
+    "module": "JainFirst.Unconditional.ContinuationEnergyConvergence.EnergyQuadratic",
+    "name": "JainFirst.Unconditional.ContinuationEnergyConvergence.tameDensity_eq_of_complexStructure",
+    "type": "\u2200 {E H M : Type} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace \u211d E] [inst_2 : TopologicalSpace H] {I : ModelWithCorners \u211d E H} [inst_3 : MetricSpace M] [inst_4 : ChartedSpace H M] [inst_5 : IsManifold I (\u2191\u22a4) M] {form : TauCeti.SmoothTwoForm I M} (D D' : JainFirst.Floer.ContinuationData form) (q : C(JainFirst.Floer.ChordInterval \u00d7 JainFirst.Floer.ChordInterval, M)) (z : \u211d \u00d7 \u211d), D.complexStructure.tangentEndomorphism (z, JainFirst.Floer.stripMap q z) = D'.complexStructure.tangentEndomorphism (z, JainFirst.Floer.stripMap q z) \u2192 JainFirst.Unconditional.ContinuationEnergyConvergence.tameDensity D q z = JainFirst.Unconditional.ContinuationEnergyConvergence.tameDensity D' q z",
+    "type_fingerprint": 601506217
+  },
+  {
+    "kind": "theorem",
+    "level_parameters": [],
+    "module": "JainFirst.Unconditional.ContinuationEnergyConvergence.EnergyQuadratic",
+    "name": "JainFirst.Unconditional.ContinuationEnergyConvergence.tameDensity_eq_of_germ",
+    "type": "\u2200 {E H M : Type} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace \u211d E] [inst_2 : TopologicalSpace H] {I : ModelWithCorners \u211d E H} [inst_3 : MetricSpace M] [inst_4 : ChartedSpace H M] [inst_5 : IsManifold I (\u2191\u22a4) M] {form : TauCeti.SmoothTwoForm I M} (D : JainFirst.Floer.ContinuationData form) (q q' : C(JainFirst.Floer.ChordInterval \u00d7 JainFirst.Floer.ChordInterval, M)) {z : \u211d \u00d7 \u211d}, JainFirst.Floer.stripMap q =\u1da0[nhds z] JainFirst.Floer.stripMap q' \u2192 JainFirst.Unconditional.ContinuationEnergyConvergence.tameDensity D q z = JainFirst.Unconditional.ContinuationEnergyConvergence.tameDensity D q' z",
+    "type_fingerprint": 4150337413
+  },
+  {
+    "kind": "theorem",
+    "level_parameters": [],
+    "module": "JainFirst.Unconditional.ContinuationEnergyConvergence.EnergyQuadratic",
+    "name": "JainFirst.Unconditional.ContinuationEnergyConvergence.tameDensity_continuousOn",
+    "type": "\u2200 {E H M : Type} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace \u211d E] [inst_2 : TopologicalSpace H] {I : ModelWithCorners \u211d E H} [inst_3 : MetricSpace M] [inst_4 : ChartedSpace H M] [inst_5 : IsManifold I (\u2191\u22a4) M] {form : TauCeti.SmoothTwoForm I M} (D : JainFirst.Floer.ContinuationData form) (q : C(JainFirst.Floer.ChordInterval \u00d7 JainFirst.Floer.ChordInterval, M)), ContMDiffOn (modelWithCornersSelf \u211d (\u211d \u00d7 \u211d)) I (\u2191\u22a4) (JainFirst.Floer.stripMap q) JainFirst.Floer.closedStrip \u2192 ContinuousOn (JainFirst.Unconditional.ContinuationEnergyConvergence.tameDensity D q) JainFirst.Floer.openStrip",
+    "type_fingerprint": 1954237992
+  },
+  {
+    "kind": "definition",
+    "level_parameters": [],
+    "module": "JainFirst.Unconditional.ContinuationEnergyConvergence.EnergyQuadratic",
+    "name": "JainFirst.Unconditional.ContinuationEnergyConvergence.twoFormBilinear",
+    "type": "{W : Type} \u2192 [inst : NormedAddCommGroup W] \u2192 [inst_1 : NormedSpace \u211d W] \u2192 W [\u22c0^Fin 2]\u2192L[\u211d] \u211d \u2192 W \u2192L[\u211d] W \u2192L[\u211d] \u211d",
+    "type_fingerprint": 3517175312
+  },
+  {
+    "kind": "theorem",
+    "level_parameters": [],
+    "module": "JainFirst.Unconditional.ContinuationEnergyConvergence.EnergyQuadratic",
+    "name": "JainFirst.Unconditional.ContinuationEnergyConvergence.twoFormBilinear_apply",
+    "type": "\u2200 {W : Type} [inst : NormedAddCommGroup W] [inst_1 : NormedSpace \u211d W] (\u03b1 : W [\u22c0^Fin 2]\u2192L[\u211d] \u211d) (v w : W), ((JainFirst.Unconditional.ContinuationEnergyConvergence.twoFormBilinear \u03b1) v) w = \u03b1 ![v, w]",
+    "type_fingerprint": 2082620683
+  },
+  {
+    "kind": "theorem",
+    "level_parameters": [],
+    "module": "JainFirst.Unconditional.ContinuationEnergyConvergence.EnergyQuadratic",
+    "name": "JainFirst.Unconditional.ContinuationEnergyConvergence.continuous_twoFormBilinear",
+    "type": "\u2200 {W : Type} [inst : NormedAddCommGroup W] [inst_1 : NormedSpace \u211d W], Continuous JainFirst.Unconditional.ContinuationEnergyConvergence.twoFormBilinear",
+    "type_fingerprint": 2793736822
+  },
+  {
+    "kind": "definition",
+    "level_parameters": [],
+    "module": "JainFirst.Unconditional.ContinuationEnergyConvergence.EnergyQuadratic",
+    "name": "JainFirst.Unconditional.ContinuationEnergyConvergence.ambientTameBilinear",
+    "type": "{E H M W : Type} \u2192 [inst : NormedAddCommGroup E] \u2192 [inst_1 : NormedSpace \u211d E] \u2192 [inst_2 : TopologicalSpace H] \u2192 {I : ModelWithCorners \u211d E H} \u2192 [inst_3 : MetricSpace M] \u2192 [inst_4 : ChartedSpace H M] \u2192 [inst_5 : IsManifold I (\u2191\u22a4) M] \u2192 [inst_6 : NormedAddCommGroup W] \u2192 [inst_7 : NormedSpace \u211d W] \u2192 {form : TauCeti.SmoothTwoForm I M} \u2192 JainFirst.Floer.ContinuationData form \u2192 (M \u2192 W) \u2192 (W \u2192 M) \u2192 (\u211d \u00d7 \u211d) \u00d7 W \u2192 W \u2192L[\u211d] W \u2192L[\u211d] \u211d",
+    "type_fingerprint": 1827572035
+  },
+  {
+    "kind": "theorem",
+    "level_parameters": [],
+    "module": "JainFirst.Unconditional.ContinuationEnergyConvergence.EnergyQuadratic",
+    "name": "JainFirst.Unconditional.ContinuationEnergyConvergence.ambientTameBilinear_apply",
+    "type": "\u2200 {E H M W : Type} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace \u211d E] [inst_2 : TopologicalSpace H] {I : ModelWithCorners \u211d E H} [inst_3 : MetricSpace M] [inst_4 : ChartedSpace H M] [inst_5 : IsManifold I (\u2191\u22a4) M] [inst_6 : NormedAddCommGroup W] [inst_7 : NormedSpace \u211d W] {form : TauCeti.SmoothTwoForm I M} (D : JainFirst.Floer.ContinuationData form) (i : M \u2192 W) (normalize : W \u2192 M) (q : (\u211d \u00d7 \u211d) \u00d7 W) (v w : W), ((JainFirst.Unconditional.ContinuationEnergyConvergence.ambientTameBilinear D i normalize q) v) w = (TauCeti.mpullback (modelWithCornersSelf \u211d W) I normalize (\u2191form) q.2) ![v, (JainFirst.Floer.V4.continuationSpatialAmbientStructure i normalize D.complexStructure q) w]",
+    "type_fingerprint": 2218038463
+  },
+  {
+    "kind": "theorem",
+    "level_parameters": [],
+    "module": "JainFirst.Unconditional.ContinuationEnergyConvergence.EnergyQuadratic",
+    "name": "JainFirst.Unconditional.ContinuationEnergyConvergence.continuousOn_ambientTameBilinear",
+    "type": "\u2200 {E H M W : Type} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace \u211d E] [inst_2 : TopologicalSpace H] {I : ModelWithCorners \u211d E H} [inst_3 : MetricSpace M] [inst_4 : ChartedSpace H M] [inst_5 : IsManifold I (\u2191\u22a4) M] [inst_6 : NormedAddCommGroup W] [inst_7 : NormedSpace \u211d W] {form : TauCeti.SmoothTwoForm I M} (D : JainFirst.Floer.ContinuationData form) (i : M \u2192 W) (normalize : W \u2192 M) [FiniteDimensional \u211d W] {O : Set W}, IsOpen O \u2192 ContMDiff I (modelWithCornersSelf \u211d W) (\u2191\u22a4) i \u2192 ContMDiffOn (modelWithCornersSelf \u211d W) I (\u2191\u22a4) normalize O \u2192 ContinuousOn (JainFirst.Unconditional.ContinuationEnergyConvergence.ambientTameBilinear D i normalize) (Set.univ \u00d7\u02e2 O)",
+    "type_fingerprint": 757542675
+  },
+  {
+    "kind": "theorem",
+    "level_parameters": [],
+    "module": "JainFirst.Unconditional.ContinuationEnergyConvergence.EnergyQuadratic",
+    "name": "JainFirst.Unconditional.ContinuationEnergyConvergence.ambientTameBilinear_apply_inclusion",
+    "type": "\u2200 {E H M W : Type} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace \u211d E] [inst_2 : TopologicalSpace H] {I : ModelWithCorners \u211d E H} [inst_3 : MetricSpace M] [inst_4 : ChartedSpace H M] [inst_5 : IsManifold I (\u2191\u22a4) M] [inst_6 : NormedAddCommGroup W] [inst_7 : NormedSpace \u211d W] {form : TauCeti.SmoothTwoForm I M} (D : JainFirst.Floer.ContinuationData form) (i : M \u2192 W) (normalize : W \u2192 M) {O : Set W}, IsOpen O \u2192 ContMDiff I (modelWithCornersSelf \u211d W) (\u2191\u22a4) i \u2192 ContMDiffOn (modelWithCornersSelf \u211d W) I (\u2191\u22a4) normalize O \u2192 Set.range i \u2286 O \u2192 Function.LeftInverse normalize i \u2192 \u2200 (z : \u211d \u00d7 \u211d) (x : M) (v w : TangentSpace I x), ((JainFirst.Unconditional.ContinuationEnergyConvergence.ambientTameBilinear D i normalize (z, i x)) ((mfderiv% i x) v)) ((mfderiv% i x) w) = TauCeti.SmoothBundleForm.eval\u2082 form x v ((D.complexStructure.tangentEndomorphism (z, x)) w)",
+    "type_fingerprint": 3954212834
+  },
+  {
+    "kind": "theorem",
+    "level_parameters": [],
+    "module": "JainFirst.Unconditional.ContinuationEnergyConvergence.EnergyQuadratic",
+    "name": "JainFirst.Unconditional.ContinuationEnergyConvergence.tameDensity_eq_ambient",
+    "type": "\u2200 {E H M W : Type} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace \u211d E] [inst_2 : TopologicalSpace H] {I : ModelWithCorners \u211d E H} [inst_3 : MetricSpace M] [inst_4 : ChartedSpace H M] [inst_5 : IsManifold I (\u2191\u22a4) M] [inst_6 : NormedAddCommGroup W] [inst_7 : NormedSpace \u211d W] {form : TauCeti.SmoothTwoForm I M} (D : JainFirst.Floer.ContinuationData form) (i : M \u2192 W) (normalize : W \u2192 M) {O : Set W}, IsOpen O \u2192 ContMDiff I (modelWithCornersSelf \u211d W) (\u2191\u22a4) i \u2192 ContMDiffOn (modelWithCornersSelf \u211d W) I (\u2191\u22a4) normalize O \u2192 Set.range i \u2286 O \u2192 Function.LeftInverse normalize i \u2192 \u2200 (q : C(JainFirst.Floer.ChordInterval \u00d7 JainFirst.Floer.ChordInterval, M)) (z : \u211d \u00d7 \u211d), MDiffAt (JainFirst.Floer.stripMap q) z \u2192 JainFirst.Unconditional.ContinuationEnergyConvergence.tameDensity D q z = ((JainFirst.Unconditional.ContinuationEnergyConvergence.ambientTameBilinear D i normalize (z, i (JainFirst.Floer.stripMap q z))) ((fderiv \u211d (i \u2218 JainFirst.Floer.stripMap q) z) (1, 0))) ((fderiv \u211d (i \u2218 JainFirst.Floer.stripMap q) z) (1, 0))",
+    "type_fingerprint": 2738327824
+  },
+  {
+    "kind": "theorem",
+    "level_parameters": [],
+    "module": "JainFirst.Unconditional.ContinuationEnergyConvergence.Family",
+    "name": "JainFirst.Unconditional.ContinuationEnergyConvergence.negativeFamilyEnergyConvergence",
+    "type": "\u2200 {X H M Amb F V : Type} [inst : NormedAddCommGroup X] [inst_1 : NormedSpace \u211d X] [FiniteDimensional \u211d X] [inst_3 : ProperSpace X] [inst_4 : TopologicalSpace H] {I : ModelWithCorners \u211d X H} [I.Boundaryless] [inst_6 : MetricSpace M] [ProperSpace M] [inst_8 : ChartedSpace H M] [inst_9 : IsManifold I (\u2191\u22a4) M] [inst_10 : NormedAddCommGroup Amb] [inst_11 : NormedSpace \u211d Amb] [FiniteDimensional \u211d Amb] [inst_13 : NormedAddCommGroup F] [inst_14 : NormedSpace \u211d F] [FiniteDimensional \u211d F] [inst_16 : ProperSpace (F \u00d7 (\u211d \u00d7 \u211d \u2192L[\u211d] F))] [inst_17 : NormedAddCommGroup V] [inst_18 : NormedSpace \u211d V] [FiniteDimensional \u211d V] {form : TauCeti.SmoothTwoForm I M} {K : JainFirst.Floer.ContinuationData form} {\u03b4 : \u211d} {lower upper : JainFirst.Floer.ChordInterval \u2192 Set M} {lowerBrane upperBrane : JainFirst.Floer.ChordInterval \u2192 JainFirst.NativeInterface.V2.BraneData I M} {incl : TauCeti.SmoothEmbedding I (modelWithCornersSelf \u211d Amb) (\u2191\u22a4) M Amb} {Pm Pp : JainFirst.Floer.StripData form} {L\u2080m L\u2081m L\u2080p L\u2081p : Set M} {input : C(JainFirst.Floer.ChordInterval, M)} {x y : JainFirst.Floer.HamiltonianChord Pm L\u2080m L\u2081m} {C : JainFirst.Unconditional.ContinuationBreakingPreglue.ChordFlowCoordinates Pm L\u2080m L\u2081m (\u2191x) V} {w : JainFirst.Floer.ContinuationStrip K lower upper input \u2191x} {u : JainFirst.Floer.Strip Pm x y} (T : JainFirst.Unconditional.ContinuationBreakingFrames.NegativeBreakingFrames incl F lowerBrane upperBrane \u03b4 C w u), 0 < \u03b4 \u2192 Isometry \u21d1incl \u2192 JainFirst.Unconditional.ContinuationPreglueResidual.BreakingRateSuppliers Pm Pp L\u2080m L\u2081m L\u2080p L\u2081p \u03b4 \u2192 JainFirst.Unconditional.ContinuationChordEnds.LimitLevelsComplete K lower upper Pm Pp L\u2080m L\u2081m L\u2080p L\u2081p \u2192 JainFirst.Unconditional.ContinuationBreakingPreglue.NegativeExactCollar K lower upper Pm L\u2080m L\u2081m \u2192 JainFirst.Unconditional.ContinuationBreakingPreglue.PositiveExactCollar K lower upper Pp L\u2080p L\u2081p \u2192 JainFirst.Unconditional.ContinuationEnergyConvergence.NegativeFamilyEnergyConvergence T",
+    "type_fingerprint": 4254890702
+  },
+  {
+    "kind": "theorem",
+    "level_parameters": [],
+    "module": "JainFirst.Unconditional.ContinuationEnergyConvergence.Family",
+    "name": "JainFirst.Unconditional.ContinuationEnergyConvergence.positiveFamilyEnergyConvergence",
+    "type": "\u2200 {X H M Amb F V : Type} [inst : NormedAddCommGroup X] [inst_1 : NormedSpace \u211d X] [FiniteDimensional \u211d X] [inst_3 : ProperSpace X] [inst_4 : TopologicalSpace H] {I : ModelWithCorners \u211d X H} [I.Boundaryless] [inst_6 : MetricSpace M] [ProperSpace M] [inst_8 : ChartedSpace H M] [inst_9 : IsManifold I (\u2191\u22a4) M] [inst_10 : NormedAddCommGroup Amb] [inst_11 : NormedSpace \u211d Amb] [FiniteDimensional \u211d Amb] [inst_13 : NormedAddCommGroup F] [inst_14 : NormedSpace \u211d F] [FiniteDimensional \u211d F] [inst_16 : ProperSpace (F \u00d7 (\u211d \u00d7 \u211d \u2192L[\u211d] F))] [inst_17 : NormedAddCommGroup V] [inst_18 : NormedSpace \u211d V] [FiniteDimensional \u211d V] {form : TauCeti.SmoothTwoForm I M} {K : JainFirst.Floer.ContinuationData form} {\u03b4 : \u211d} {lower upper : JainFirst.Floer.ChordInterval \u2192 Set M} {lowerBrane upperBrane : JainFirst.Floer.ChordInterval \u2192 JainFirst.NativeInterface.V2.BraneData I M} {incl : TauCeti.SmoothEmbedding I (modelWithCornersSelf \u211d Amb) (\u2191\u22a4) M Amb} {Pm Pp : JainFirst.Floer.StripData form} {L\u2080m L\u2081m L\u2080p L\u2081p : Set M} {output : C(JainFirst.Floer.ChordInterval, M)} {x y : JainFirst.Floer.HamiltonianChord Pp L\u2080p L\u2081p} {C : JainFirst.Unconditional.ContinuationBreakingPreglue.ChordFlowCoordinates Pp L\u2080p L\u2081p (\u2191x) V} {w : JainFirst.Floer.ContinuationStrip K lower upper (\u2191x) output} {u : JainFirst.Floer.Strip Pp y x} (T : JainFirst.Unconditional.ContinuationBreakingFrames.PositiveBreakingFrames incl F lowerBrane upperBrane \u03b4 C w u), 0 < \u03b4 \u2192 Isometry \u21d1incl \u2192 JainFirst.Unconditional.ContinuationPreglueResidual.BreakingRateSuppliers Pm Pp L\u2080m L\u2081m L\u2080p L\u2081p \u03b4 \u2192 JainFirst.Unconditional.ContinuationChordEnds.LimitLevelsComplete K lower upper Pm Pp L\u2080m L\u2081m L\u2080p L\u2081p \u2192 JainFirst.Unconditional.ContinuationBreakingPreglue.NegativeExactCollar K lower upper Pm L\u2080m L\u2081m \u2192 JainFirst.Unconditional.ContinuationBreakingPreglue.PositiveExactCollar K lower upper Pp L\u2080p L\u2081p \u2192 JainFirst.Unconditional.ContinuationEnergyConvergence.PositiveFamilyEnergyConvergence T",
+    "type_fingerprint": 3373168899
+  },
+  {
+    "kind": "definition",
+    "level_parameters": [],
+    "module": "JainFirst.Unconditional.ContinuationEnergyConvergence.FamilyContract",
+    "name": "JainFirst.Unconditional.ContinuationEnergyConvergence.NegativeFamilyEnergyConvergence",
+    "type": "{X H M : Type} \u2192 [inst : NormedAddCommGroup X] \u2192 [inst_1 : NormedSpace \u211d X] \u2192 [inst_2 : TopologicalSpace H] \u2192 {I : ModelWithCorners \u211d X H} \u2192 [inst_3 : MetricSpace M] \u2192 [inst_4 : ChartedSpace H M] \u2192 [inst_5 : IsManifold I (\u2191\u22a4) M] \u2192 [inst_6 : ProperSpace X] \u2192 {Amb F V : Type} \u2192 [inst_7 : NormedAddCommGroup Amb] \u2192 [inst_8 : NormedSpace \u211d Amb] \u2192 [inst_9 : NormedAddCommGroup F] \u2192 [inst_10 : NormedSpace \u211d F] \u2192 [inst_11 : ProperSpace (F \u00d7 (\u211d \u00d7 \u211d \u2192L[\u211d] F))] \u2192 [inst_12 : NormedAddCommGroup V] \u2192 [inst_13 : NormedSpace \u211d V] \u2192 {form : TauCeti.SmoothTwoForm I M} \u2192 {K : JainFirst.Floer.ContinuationData form} \u2192 {\u03b4 : \u211d} \u2192 {lower upper : JainFirst.Floer.ChordInterval \u2192 Set M} \u2192 {lowerBrane upperBrane : JainFirst.Floer.ChordInterval \u2192 JainFirst.NativeInterface.V2.BraneData I M} \u2192 {incl : TauCeti.SmoothEmbedding I (modelWithCornersSelf \u211d Amb) (\u2191\u22a4) M Amb} \u2192 {P : JainFirst.Floer.StripData form} \u2192 {L\u2080 L\u2081 : Set M} \u2192 {x y : JainFirst.Floer.HamiltonianChord P L\u2080 L\u2081} \u2192 {C : JainFirst.Unconditional.ContinuationBreakingPreglue.ChordFlowCoordinates P L\u2080 L\u2081 (\u2191x) V} \u2192 {input : C(JainFirst.Floer.ChordInterval, M)} \u2192 {w : JainFirst.Floer.ContinuationStrip K lower upper input \u2191x} \u2192 {u : JainFirst.Floer.Strip P x y} \u2192 JainFirst.Unconditional.ContinuationBreakingFrames.NegativeBreakingFrames incl F lowerBrane upperBrane \u03b4 C w u \u2192 Prop",
+    "type_fingerprint": 4234296054
+  },
+  {
+    "kind": "definition",
+    "level_parameters": [],
+    "module": "JainFirst.Unconditional.ContinuationEnergyConvergence.FamilyContract",
+    "name": "JainFirst.Unconditional.ContinuationEnergyConvergence.PositiveFamilyEnergyConvergence",
+    "type": "{X H M : Type} \u2192 [inst : NormedAddCommGroup X] \u2192 [inst_1 : NormedSpace \u211d X] \u2192 [inst_2 : TopologicalSpace H] \u2192 {I : ModelWithCorners \u211d X H} \u2192 [inst_3 : MetricSpace M] \u2192 [inst_4 : ChartedSpace H M] \u2192 [inst_5 : IsManifold I (\u2191\u22a4) M] \u2192 [inst_6 : ProperSpace X] \u2192 {Amb F V : Type} \u2192 [inst_7 : NormedAddCommGroup Amb] \u2192 [inst_8 : NormedSpace \u211d Amb] \u2192 [inst_9 : NormedAddCommGroup F] \u2192 [inst_10 : NormedSpace \u211d F] \u2192 [inst_11 : ProperSpace (F \u00d7 (\u211d \u00d7 \u211d \u2192L[\u211d] F))] \u2192 [inst_12 : NormedAddCommGroup V] \u2192 [inst_13 : NormedSpace \u211d V] \u2192 {form : TauCeti.SmoothTwoForm I M} \u2192 {K : JainFirst.Floer.ContinuationData form} \u2192 {\u03b4 : \u211d} \u2192 {lower upper : JainFirst.Floer.ChordInterval \u2192 Set M} \u2192 {lowerBrane upperBrane : JainFirst.Floer.ChordInterval \u2192 JainFirst.NativeInterface.V2.BraneData I M} \u2192 {incl : TauCeti.SmoothEmbedding I (modelWithCornersSelf \u211d Amb) (\u2191\u22a4) M Amb} \u2192 {P : JainFirst.Floer.StripData form} \u2192 {L\u2080 L\u2081 : Set M} \u2192 {x y : JainFirst.Floer.HamiltonianChord P L\u2080 L\u2081} \u2192 {C : JainFirst.Unconditional.ContinuationBreakingPreglue.ChordFlowCoordinates P L\u2080 L\u2081 (\u2191x) V} \u2192 {output : C(JainFirst.Floer.ChordInterval, M)} \u2192 {w : JainFirst.Floer.ContinuationStrip K lower upper (\u2191x) output} \u2192 {u : JainFirst.Floer.Strip P y x} \u2192 JainFirst.Unconditional.ContinuationBreakingFrames.PositiveBreakingFrames incl F lowerBrane upperBrane \u03b4 C w u \u2192 Prop",
+    "type_fingerprint": 1795009904
+  },
+  {
+    "kind": "theorem",
+    "level_parameters": [],
+    "module": "JainFirst.Unconditional.ContinuationEnergyConvergence.FramedEnergyComparison",
+    "name": "JainFirst.Unconditional.ContinuationEnergyConvergence.framed_tameEnergy_difference_tendsto",
+    "type": "\u2200 {X H M Amb F : Type} [inst : NormedAddCommGroup X] [inst_1 : NormedSpace \u211d X] [inst_2 : ProperSpace X] [FiniteDimensional \u211d X] [inst_4 : NormedAddCommGroup Amb] [inst_5 : NormedSpace \u211d Amb] [FiniteDimensional \u211d Amb] [inst_7 : NormedAddCommGroup F] [inst_8 : NormedSpace \u211d F] [inst_9 : FiniteDimensional \u211d F] [inst_10 : TopologicalSpace H] {I : ModelWithCorners \u211d X H} [inst_11 : MetricSpace M] [ProperSpace M] [inst_13 : ChartedSpace H M] [inst_14 : IsManifold I (\u2191\u22a4) M] {form : TauCeti.SmoothTwoForm I M} {K : JainFirst.Floer.ContinuationData form} {\u03b4 : \u211d} {lower upper : JainFirst.Floer.ChordInterval \u2192 Set M} {lowerBrane upperBrane : JainFirst.Floer.ChordInterval \u2192 JainFirst.NativeInterface.V2.BraneData I M} {input output : C(JainFirst.Floer.ChordInterval, M)} {incl : TauCeti.SmoothEmbedding I (modelWithCornersSelf \u211d Amb) (\u2191\u22a4) M Amb} {Pminus Pplus : JainFirst.Floer.StripData form} (A : JainFirst.Unconditional.ContinuationBreakingFrames.FixedCoefficients incl F), 0 < \u03b4 \u2192 Isometry \u21d1incl \u2192 \u2200 (normalize : Amb \u2192 M) {O : Set Amb}, IsOpen O \u2192 ContMDiffOn (modelWithCornersSelf \u211d Amb) I (\u2191\u22a4) normalize O \u2192 Set.range \u21d1incl \u2286 O \u2192 Function.LeftInverse normalize \u21d1incl \u2192 K.ExactOnStripData Pminus (Set.Iic 0) \u2192 K.ExactOnStripData Pplus (Set.Ici 1) \u2192 \u2200 (centre : \u2115 \u2192 C(JainFirst.Floer.ChordInterval \u00d7 JainFirst.Floer.ChordInterval, M)) (S : (n : \u2115) \u2192 JainFirst.Unconditional.ContinuationBreakingFrames.FramedSectionAt K \u03b4 lower upper lowerBrane upperBrane input output A (centre n)) (b : (n : \u2115) \u2192 \u21a5(JainFirst.NativeInterface.V2.StripW1p \u03b4 (S n).planes 4)), (\u2200 (n : \u2115), b n \u2208 (S n).tube.region) \u2192 (\u2200 (n : \u2115), ContMDiffOn (modelWithCornersSelf \u211d (\u211d \u00d7 \u211d)) I (\u2191\u22a4) (JainFirst.Floer.stripMap ((S n).tube.map (b n))) JainFirst.Floer.closedStrip) \u2192 (\u2200 (n : \u2115), ContMDiffOn (modelWithCornersSelf \u211d (\u211d \u00d7 \u211d)) I (\u2191\u22a4) (JainFirst.Floer.stripMap (centre n)) JainFirst.Floer.closedStrip) \u2192 (\u2200 (n : \u2115), MeasureTheory.MemLp (fun (z : \u211d \u00d7 \u211d) => (fderiv \u211d (\u21d1incl \u2218 JainFirst.Floer.stripMap (centre n)) z) (1, 0)) 2 (MeasureTheory.volume.restrict JainFirst.Floer.openStrip)) \u2192 (\u2203 B \u2265 0, \u2200\u1da0 (n : \u2115) in Filter.atTop, \u222b (z : \u211d \u00d7 \u211d) in JainFirst.Floer.openStrip, \u2016(fderiv \u211d (\u21d1incl \u2218 JainFirst.Floer.stripMap (centre n)) z) (1, 0)\u2016 ^ 2 \u2264 B) \u2192 Filter.Tendsto (fun (n : \u2115) => \u2016b n\u2016) Filter.atTop (nhds 0) \u2192 Filter.Tendsto (fun (n : \u2115) => (\u222b (z : \u211d \u00d7 \u211d) in JainFirst.Floer.openStrip, JainFirst.Unconditional.ContinuationEnergyConvergence.tameDensity K ((S n).tube.map (b n)) z) - \u222b (z : \u211d \u00d7 \u211d) in JainFirst.Floer.openStrip, JainFirst.Unconditional.ContinuationEnergyConvergence.tameDensity K (centre n) z) Filter.atTop (nhds 0)",
+    "type_fingerprint": 2783929527
+  },
+  {
+    "kind": "theorem",
+    "level_parameters": [],
+    "module": "JainFirst.Unconditional.ContinuationEnergyConvergence.FramedEnergyComparison",
+    "name": "JainFirst.Unconditional.ContinuationEnergyConvergence.framed_tameEnergy_difference_tendsto_of_exactEnds",
+    "type": "\u2200 {X H M Amb F : Type} [inst : NormedAddCommGroup X] [inst_1 : NormedSpace \u211d X] [inst_2 : ProperSpace X] [FiniteDimensional \u211d X] [inst_4 : NormedAddCommGroup Amb] [inst_5 : NormedSpace \u211d Amb] [FiniteDimensional \u211d Amb] [inst_7 : NormedAddCommGroup F] [inst_8 : NormedSpace \u211d F] [inst_9 : FiniteDimensional \u211d F] [inst_10 : TopologicalSpace H] {I : ModelWithCorners \u211d X H} [inst_11 : MetricSpace M] [ProperSpace M] [inst_13 : ChartedSpace H M] [inst_14 : IsManifold I (\u2191\u22a4) M] {form : TauCeti.SmoothTwoForm I M} {K : JainFirst.Floer.ContinuationData form} {\u03b4 : \u211d} {lower upper : JainFirst.Floer.ChordInterval \u2192 Set M} {lowerBrane upperBrane : JainFirst.Floer.ChordInterval \u2192 JainFirst.NativeInterface.V2.BraneData I M} {input output : C(JainFirst.Floer.ChordInterval, M)} {incl : TauCeti.SmoothEmbedding I (modelWithCornersSelf \u211d Amb) (\u2191\u22a4) M Amb} {Pminus Pplus : JainFirst.Floer.StripData form} [I.Boundaryless] (A : JainFirst.Unconditional.ContinuationBreakingFrames.FixedCoefficients incl F), 0 < \u03b4 \u2192 Isometry \u21d1incl \u2192 K.ExactOnStripData Pminus (Set.Iic 0) \u2192 K.ExactOnStripData Pplus (Set.Ici 1) \u2192 \u2200 (centre : \u2115 \u2192 C(JainFirst.Floer.ChordInterval \u00d7 JainFirst.Floer.ChordInterval, M)) (S : (n : \u2115) \u2192 JainFirst.Unconditional.ContinuationBreakingFrames.FramedSectionAt K \u03b4 lower upper lowerBrane upperBrane input output A (centre n)) (b : (n : \u2115) \u2192 \u21a5(JainFirst.NativeInterface.V2.StripW1p \u03b4 (S n).planes 4)), (\u2200 (n : \u2115), b n \u2208 (S n).tube.region) \u2192 (\u2200 (n : \u2115), ContMDiffOn (modelWithCornersSelf \u211d (\u211d \u00d7 \u211d)) I (\u2191\u22a4) (JainFirst.Floer.stripMap ((S n).tube.map (b n))) JainFirst.Floer.closedStrip) \u2192 (\u2200 (n : \u2115), ContMDiffOn (modelWithCornersSelf \u211d (\u211d \u00d7 \u211d)) I (\u2191\u22a4) (JainFirst.Floer.stripMap (centre n)) JainFirst.Floer.closedStrip) \u2192 (\u2200 (n : \u2115), MeasureTheory.MemLp (fun (z : \u211d \u00d7 \u211d) => (fderiv \u211d (\u21d1incl \u2218 JainFirst.Floer.stripMap (centre n)) z) (1, 0)) 2 (MeasureTheory.volume.restrict JainFirst.Floer.openStrip)) \u2192 (\u2203 B \u2265 0, \u2200\u1da0 (n : \u2115) in Filter.atTop, \u222b (z : \u211d \u00d7 \u211d) in JainFirst.Floer.openStrip, \u2016(fderiv \u211d (\u21d1incl \u2218 JainFirst.Floer.stripMap (centre n)) z) (1, 0)\u2016 ^ 2 \u2264 B) \u2192 Filter.Tendsto (fun (n : \u2115) => \u2016b n\u2016) Filter.atTop (nhds 0) \u2192 Filter.Tendsto (fun (n : \u2115) => (\u222b (z : \u211d \u00d7 \u211d) in JainFirst.Floer.openStrip, JainFirst.Unconditional.ContinuationEnergyConvergence.tameDensity K ((S n).tube.map (b n)) z) - \u222b (z : \u211d \u00d7 \u211d) in JainFirst.Floer.openStrip, JainFirst.Unconditional.ContinuationEnergyConvergence.tameDensity K (centre n) z) Filter.atTop (nhds 0)",
+    "type_fingerprint": 3000164714
+  },
+  {
+    "kind": "theorem",
+    "level_parameters": [],
+    "module": "JainFirst.Unconditional.ContinuationEnergyConvergence.FramedEnergyComparison",
+    "name": "JainFirst.Unconditional.ContinuationEnergyConvergence.framed_continuationEnergy_sub_tameEnergy_tendsto",
+    "type": "\u2200 {X H M Amb F : Type} [inst : NormedAddCommGroup X] [inst_1 : NormedSpace \u211d X] [inst_2 : ProperSpace X] [FiniteDimensional \u211d X] [inst_4 : NormedAddCommGroup Amb] [inst_5 : NormedSpace \u211d Amb] [FiniteDimensional \u211d Amb] [inst_7 : NormedAddCommGroup F] [inst_8 : NormedSpace \u211d F] [inst_9 : FiniteDimensional \u211d F] [inst_10 : TopologicalSpace H] {I : ModelWithCorners \u211d X H} [inst_11 : MetricSpace M] [ProperSpace M] [inst_13 : ChartedSpace H M] [inst_14 : IsManifold I (\u2191\u22a4) M] {form : TauCeti.SmoothTwoForm I M} {K : JainFirst.Floer.ContinuationData form} {\u03b4 : \u211d} {lower upper : JainFirst.Floer.ChordInterval \u2192 Set M} {lowerBrane upperBrane : JainFirst.Floer.ChordInterval \u2192 JainFirst.NativeInterface.V2.BraneData I M} {input output : C(JainFirst.Floer.ChordInterval, M)} {incl : TauCeti.SmoothEmbedding I (modelWithCornersSelf \u211d Amb) (\u2191\u22a4) M Amb} {Pminus Pplus : JainFirst.Floer.StripData form} [I.Boundaryless] (A : JainFirst.Unconditional.ContinuationBreakingFrames.FixedCoefficients incl F), 0 < \u03b4 \u2192 Isometry \u21d1incl \u2192 K.ExactOnStripData Pminus (Set.Iic 0) \u2192 K.ExactOnStripData Pplus (Set.Ici 1) \u2192 \u2200 (centre : \u2115 \u2192 C(JainFirst.Floer.ChordInterval \u00d7 JainFirst.Floer.ChordInterval, M)) (S : (n : \u2115) \u2192 JainFirst.Unconditional.ContinuationBreakingFrames.FramedSectionAt K \u03b4 lower upper lowerBrane upperBrane input output A (centre n)) (b : (n : \u2115) \u2192 \u21a5(JainFirst.NativeInterface.V2.StripW1p \u03b4 (S n).planes 4)), (\u2200 (n : \u2115), b n \u2208 (S n).tube.region) \u2192 (\u2200 (n : \u2115), ContMDiffOn (modelWithCornersSelf \u211d (\u211d \u00d7 \u211d)) I (\u2191\u22a4) (JainFirst.Floer.stripMap ((S n).tube.map (b n))) JainFirst.Floer.closedStrip) \u2192 (\u2200 (n : \u2115), \u2200 z \u2208 JainFirst.Floer.openStrip, (mfderiv% (JainFirst.Floer.stripMap ((S n).tube.map (b n))) z) (1, 0) + (K.complexStructure.tangentEndomorphism (z, JainFirst.Floer.stripMap ((S n).tube.map (b n)) z)) (JainFirst.Floer.continuationTimeDerivative K ((S n).tube.map (b n)) z) = 0) \u2192 (\u2200 (n : \u2115), ContMDiffOn (modelWithCornersSelf \u211d (\u211d \u00d7 \u211d)) I (\u2191\u22a4) (JainFirst.Floer.stripMap (centre n)) JainFirst.Floer.closedStrip) \u2192 (\u2200 (n : \u2115), MeasureTheory.MemLp (fun (z : \u211d \u00d7 \u211d) => (fderiv \u211d (\u21d1incl \u2218 JainFirst.Floer.stripMap (centre n)) z) (1, 0)) 2 (MeasureTheory.volume.restrict JainFirst.Floer.openStrip)) \u2192 (\u2203 B \u2265 0, \u2200\u1da0 (n : \u2115) in Filter.atTop, \u222b (z : \u211d \u00d7 \u211d) in JainFirst.Floer.openStrip, \u2016(fderiv \u211d (\u21d1incl \u2218 JainFirst.Floer.stripMap (centre n)) z) (1, 0)\u2016 ^ 2 \u2264 B) \u2192 Filter.Tendsto (fun (n : \u2115) => \u2016b n\u2016) Filter.atTop (nhds 0) \u2192 Filter.Tendsto (fun (n : \u2115) => (\u222b (z : \u211d \u00d7 \u211d) in JainFirst.Floer.openStrip, JainFirst.Floer.continuationDensity K ((S n).tube.map (b n)) z) - \u222b (z : \u211d \u00d7 \u211d) in JainFirst.Floer.openStrip, JainFirst.Unconditional.ContinuationEnergyConvergence.tameDensity K (centre n) z) Filter.atTop (nhds 0)",
+    "type_fingerprint": 707775758
+  },
+  {
+    "kind": "theorem",
+    "level_parameters": [
+      "u_1"
+    ],
+    "module": "JainFirst.Unconditional.ContinuationEnergyConvergence.NeckLimit",
+    "name": "JainFirst.Unconditional.ContinuationEnergyConvergence.tendsto_on_neck_tail_of_forall_sequences",
+    "type": "\u2200 {Y : Type u_1} [inst : TopologicalSpace Y] (N : \u211d) (f : \u2191(Set.Ici N) \u2192 Y) (limit : Y), (\u2200 (length : \u2115 \u2192 \u211d), Filter.Tendsto length Filter.atTop Filter.atTop \u2192 \u2200 (hNeck : \u2200 (n : \u2115), N \u2264 length n), Filter.Tendsto (fun (n : \u2115) => f \u27e8length n, hNeck n\u27e9) Filter.atTop (nhds limit)) \u2192 Filter.Tendsto f (Filter.comap (fun (R : \u2191(Set.Ici N)) => \u2191R) Filter.atTop) (nhds limit)",
+    "type_fingerprint": 2479088729
+  },
+  {
+    "kind": "theorem",
+    "level_parameters": [
+      "u_1"
+    ],
+    "module": "JainFirst.Unconditional.ContinuationEnergyConvergence.NeckLimit",
+    "name": "JainFirst.Unconditional.ContinuationEnergyConvergence.tendsto_on_neck_tail_comp_sequence",
+    "type": "\u2200 {Y : Type u_1} [inst : TopologicalSpace Y] {N : \u211d} {f : \u2191(Set.Ici N) \u2192 Y} {limit : Y}, Filter.Tendsto f (Filter.comap (fun (R : \u2191(Set.Ici N)) => \u2191R) Filter.atTop) (nhds limit) \u2192 \u2200 (length : \u2115 \u2192 \u211d), Filter.Tendsto length Filter.atTop Filter.atTop \u2192 \u2200 (hNeck : \u2200 (n : \u2115), N \u2264 length n), Filter.Tendsto (fun (n : \u2115) => f \u27e8length n, hNeck n\u27e9) Filter.atTop (nhds limit)",
+    "type_fingerprint": 1774314748
+  },
+  {
+    "kind": "definition",
+    "level_parameters": [],
+    "module": "JainFirst.Unconditional.ContinuationEnergyConvergence.Paper",
+    "name": "JainFirst.Unconditional.ContinuationEnergyConvergence.PaperEnergyConvergence",
+    "type": "{V E : Type} \u2192 [inst : Fintype V] \u2192 [inst_1 : Fintype E] \u2192 [inst_2 : DecidableEq E] \u2192 {G : JainFirst.Graph V E} \u2192 {\u03c6 : (v : V) \u2192 Fin 3 \u2243 G.Incident v} \u2192 {edge : E} \u2192 {R : \u211d} \u2192 {hR : 0 < R} \u2192 [inst_3 : Fact (R < 1 / 8)] \u2192 {a : JainFirst.Dart E \u2192 JainFirst.Vec3} \u2192 {U : Set (JainFirst.Dart E \u2192 \u2191JainFirst.UnitSphere)} \u2192 {Q : JainFirst.Unconditional.CylindricalEndData.EndFamily (JainFirst.Native.Slice.Block.productStructure_compatible (JainFirst.Dart E)) (JainFirst.Unconditional.CylindricalEndData.Boundary.manuscriptUpper hR edge) (JainFirst.Unconditional.CylindricalEndData.Boundary.manuscriptUpper_compatible hR edge) a U} \u2192 (hQ : JainFirst.Unconditional.CylindricalEndData.EndMembers G \u03c6 edge (JainFirst.Native.Slice.Block.productStructure_compatible (JainFirst.Dart E)) (JainFirst.Unconditional.CylindricalEndData.Boundary.manuscriptUpper hR edge) (JainFirst.Unconditional.CylindricalEndData.Boundary.manuscriptUpper_compatible hR edge) hR a U Q) \u2192 (W : JainFirst.Pairwise.NativeCylindricalTestWindow hR) \u2192 (ordinaryAxes : JainFirst.Dart E \u2192 JainFirst.Vec3) \u2192 {\u03b5 : \u211d} \u2192 (F : JainFirst.Pairwise.TrineAmbient.TrineKleinHilbertHeightFamily \u03b5) \u2192 (aL : \u21a5JainFirst.Analysis.HilbertParameters) \u2192 (\u03b4 : \u211d) \u2192 (problem : JainFirst.Pairwise.NativeSelectedContinuationRegularity.PaperContinuation hQ W ordinaryAxes F aL) \u2192 JainFirst.Unconditional.ContinuationBreakingFrames.RetainedPaperFrames hQ W ordinaryAxes F aL \u03b4 problem \u2192 Prop",
+    "type_fingerprint": 2867093959
+  },
+  {
+    "kind": "theorem",
+    "level_parameters": [],
+    "module": "JainFirst.Unconditional.ContinuationEnergyConvergence.Paper",
+    "name": "JainFirst.Unconditional.ContinuationEnergyConvergence.paperEnergyConvergence",
+    "type": "\u2200 {V E : Type} [inst : Fintype V] [inst_1 : Fintype E] [inst_2 : DecidableEq E] {G : JainFirst.Graph V E} {\u03c6 : (v : V) \u2192 Fin 3 \u2243 G.Incident v} {edge : E} {R : \u211d} {hR : 0 < R} [inst_3 : Fact (R < 1 / 8)] {a : JainFirst.Dart E \u2192 JainFirst.Vec3} {U : Set (JainFirst.Dart E \u2192 \u2191JainFirst.UnitSphere)} {Q : JainFirst.Unconditional.CylindricalEndData.EndFamily (JainFirst.Native.Slice.Block.productStructure_compatible (JainFirst.Dart E)) (JainFirst.Unconditional.CylindricalEndData.Boundary.manuscriptUpper hR edge) (JainFirst.Unconditional.CylindricalEndData.Boundary.manuscriptUpper_compatible hR edge) a U} (hQ : JainFirst.Unconditional.CylindricalEndData.EndMembers G \u03c6 edge (JainFirst.Native.Slice.Block.productStructure_compatible (JainFirst.Dart E)) (JainFirst.Unconditional.CylindricalEndData.Boundary.manuscriptUpper hR edge) (JainFirst.Unconditional.CylindricalEndData.Boundary.manuscriptUpper_compatible hR edge) hR a U Q) (W : JainFirst.Pairwise.NativeCylindricalTestWindow hR) (ordinaryAxes : JainFirst.Dart E \u2192 JainFirst.Vec3) {\u03b5 : \u211d} (F : JainFirst.Pairwise.TrineAmbient.TrineKleinHilbertHeightFamily \u03b5) (aL : \u21a5JainFirst.Analysis.HilbertParameters) {\u03b4 : \u211d}, JainFirst.Pairwise.NativeCylindricalCommonWeightPicker.OriginalPacketCylindricalWeight hQ W ordinaryAxes F aL \u03b4 \u2192 \u2200 (problem : JainFirst.Pairwise.NativeSelectedContinuationRegularity.PaperContinuation hQ W ordinaryAxes F aL) (T : JainFirst.Unconditional.ContinuationBreakingFrames.RetainedPaperFrames hQ W ordinaryAxes F aL \u03b4 problem), JainFirst.Unconditional.ContinuationEnergyConvergence.PaperEnergyConvergence hQ W ordinaryAxes F aL \u03b4 problem T",
+    "type_fingerprint": 2334363442
+  },
+  {
+    "kind": "theorem",
+    "level_parameters": [],
+    "module": "JainFirst.Unconditional.ContinuationEnergyConvergence.Paper",
+    "name": "JainFirst.Unconditional.ContinuationEnergyConvergence.retainedPaperEnergyConvergence",
+    "type": "\u2200 {V E : Type} [inst : Fintype V] [inst_1 : Fintype E] [inst_2 : DecidableEq E] {G : JainFirst.Graph V E} {\u03c6 : (v : V) \u2192 Fin 3 \u2243 G.Incident v} {edge : E} {R : \u211d} {hR : 0 < R} [inst_3 : Fact (R < 1 / 8)] {a : JainFirst.Dart E \u2192 JainFirst.Vec3} {U : Set (JainFirst.Dart E \u2192 \u2191JainFirst.UnitSphere)} {Q : JainFirst.Unconditional.CylindricalEndData.EndFamily (JainFirst.Native.Slice.Block.productStructure_compatible (JainFirst.Dart E)) (JainFirst.Unconditional.CylindricalEndData.Boundary.manuscriptUpper hR edge) (JainFirst.Unconditional.CylindricalEndData.Boundary.manuscriptUpper_compatible hR edge) a U} (hQ : JainFirst.Unconditional.CylindricalEndData.EndMembers G \u03c6 edge (JainFirst.Native.Slice.Block.productStructure_compatible (JainFirst.Dart E)) (JainFirst.Unconditional.CylindricalEndData.Boundary.manuscriptUpper hR edge) (JainFirst.Unconditional.CylindricalEndData.Boundary.manuscriptUpper_compatible hR edge) hR a U Q) (W : JainFirst.Pairwise.NativeCylindricalTestWindow hR) (ordinaryAxes : JainFirst.Dart E \u2192 JainFirst.Vec3) {\u03b5 : \u211d} (F : JainFirst.Pairwise.TrineAmbient.TrineKleinHilbertHeightFamily \u03b5) (aL : \u21a5JainFirst.Analysis.HilbertParameters) {\u03b4 : \u211d} (hWeight : JainFirst.Pairwise.NativeCylindricalCommonWeightPicker.OriginalPacketCylindricalWeight hQ W ordinaryAxes F aL \u03b4) (problem : JainFirst.Pairwise.NativeSelectedContinuationRegularity.PaperContinuation hQ W ordinaryAxes F aL), JainFirst.Unconditional.ContinuationEnergyConvergence.PaperEnergyConvergence hQ W ordinaryAxes F aL \u03b4 problem (JainFirst.Unconditional.ContinuationBreakingFrames.retainedPaperFrames hQ W ordinaryAxes F aL (LT.lt.le hWeight.left.left.left) problem)",
+    "type_fingerprint": 1167922245
+  },
+  {
+    "kind": "definition",
+    "level_parameters": [],
+    "module": "JainFirst.Unconditional.ContinuationEnergyConvergence.Preglue",
+    "name": "JainFirst.Unconditional.ContinuationEnergyConvergence.ambientLongitudinalQuadratic",
+    "type": "{M A : Type} \u2192 [inst : MetricSpace M] \u2192 [inst_1 : NormedAddCommGroup A] \u2192 [inst_2 : NormedSpace \u211d A] \u2192 (M \u2192 A) \u2192 (\u211d \u00d7 A \u2192 A \u2192L[\u211d] A \u2192L[\u211d] \u211d) \u2192 C(JainFirst.Floer.ChordInterval \u00d7 JainFirst.Floer.ChordInterval, M) \u2192 \u211d \u00d7 \u211d \u2192 \u211d",
+    "type_fingerprint": 2610842087
+  },
+  {
+    "kind": "theorem",
+    "level_parameters": [],
+    "module": "JainFirst.Unconditional.ContinuationEnergyConvergence.Preglue",
+    "name": "JainFirst.Unconditional.ContinuationEnergyConvergence.ambient_longitudinal_eq_chart_derivative",
+    "type": "\u2200 {E H M V A : Type} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace \u211d E] [inst_2 : TopologicalSpace H] {I : ModelWithCorners \u211d E H} [inst_3 : MetricSpace M] [inst_4 : ChartedSpace H M] [inst_5 : IsManifold I (\u2191\u22a4) M] [inst_6 : NormedAddCommGroup V] [inst_7 : NormedSpace \u211d V] [inst_8 : NormedAddCommGroup A] [inst_9 : NormedSpace \u211d A] {form : TauCeti.SmoothTwoForm I M} {P : JainFirst.Floer.StripData form} {L\u2080 L\u2081 : Set M} {\u03b3 : C(JainFirst.Floer.ChordInterval, M)} (i : TauCeti.SmoothEmbedding I (modelWithCornersSelf \u211d A) (\u2191\u22a4) M A) (C : JainFirst.Unconditional.ContinuationBreakingPreglue.ChordFlowCoordinates P L\u2080 L\u2081 \u03b3 V) (m : C(JainFirst.Floer.ChordInterval \u00d7 JainFirst.Floer.ChordInterval, M)) (\u03be : \u211d \u00d7 \u211d \u2192 V) {z : \u211d \u00d7 \u211d}, DifferentiableAt \u211d \u03be z \u2192 \u03be z \u2208 C.chart.target \u2192 (JainFirst.Floer.stripMap m =\u1da0[nhds z] fun (q : \u211d \u00d7 \u211d) => C.flow q.2 (\u2191C.chart.symm.toPartialEquiv (\u03be q))) \u2192 (fderiv \u211d (\u21d1i \u2218 JainFirst.Floer.stripMap m) z) (1, 0) = (fderiv \u211d (JainFirst.Unconditional.ContinuationPreglueResidual.ambientChordTube (\u21d1i) C) (z.2, \u03be z)) (0, (fderiv \u211d \u03be z) (1, 0))",
+    "type_fingerprint": 2561919363
+  },
+  {
+    "kind": "theorem",
+    "level_parameters": [],
+    "module": "JainFirst.Unconditional.ContinuationEnergyConvergence.Preglue",
+    "name": "JainFirst.Unconditional.ContinuationEnergyConvergence.exists_ambient_quadratic_chart_bound",
+    "type": "\u2200 {E H M V A : Type} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace \u211d E] [inst_2 : TopologicalSpace H] {I : ModelWithCorners \u211d E H} [inst_3 : MetricSpace M] [inst_4 : ChartedSpace H M] [inst_5 : IsManifold I (\u2191\u22a4) M] [inst_6 : NormedAddCommGroup V] [inst_7 : NormedSpace \u211d V] [inst_8 : NormedAddCommGroup A] [inst_9 : NormedSpace \u211d A] {form : TauCeti.SmoothTwoForm I M} {P : JainFirst.Floer.StripData form} {L\u2080 L\u2081 : Set M} {\u03b3 : C(JainFirst.Floer.ChordInterval, M)} [FiniteDimensional \u211d V] (i : TauCeti.SmoothEmbedding I (modelWithCornersSelf \u211d A) (\u2191\u22a4) M A) (C : JainFirst.Unconditional.ContinuationBreakingPreglue.ChordFlowCoordinates P L\u2080 L\u2081 \u03b3 V) (Q : \u211d \u00d7 A \u2192 A \u2192L[\u211d] A \u2192L[\u211d] \u211d), ContinuousOn (fun (p : \u211d \u00d7 V) => Q (p.1, JainFirst.Unconditional.ContinuationPreglueResidual.ambientChordTube (\u21d1i) C p)) (Set.univ \u00d7\u02e2 C.chart.target) \u2192 \u2203 r > 0, Metric.closedBall 0 r \u2286 C.chart.target \u2227 \u2203 B \u2265 0, \u2200 (m : C(JainFirst.Floer.ChordInterval \u00d7 JainFirst.Floer.ChordInterval, M)) (\u03be : \u211d \u00d7 \u211d \u2192 V), \u2200 z \u2208 JainFirst.Floer.openStrip, DifferentiableAt \u211d \u03be z \u2192 \u2016\u03be z\u2016 \u2264 r \u2192 (JainFirst.Floer.stripMap m =\u1da0[nhds z] fun (q : \u211d \u00d7 \u211d) => C.flow q.2 (\u2191C.chart.symm.toPartialEquiv (\u03be q))) \u2192 \u2016JainFirst.Unconditional.ContinuationEnergyConvergence.ambientLongitudinalQuadratic (\u21d1i) Q m z\u2016 \u2264 B * \u2016fderiv \u211d \u03be z\u2016 ^ 2",
+    "type_fingerprint": 4241393592
+  },
+  {
+    "kind": "theorem",
+    "level_parameters": [],
+    "module": "JainFirst.Unconditional.ContinuationEnergyConvergence.Preglue",
+    "name": "JainFirst.Unconditional.ContinuationEnergyConvergence.exists_negative_preglue_quadratic_exp",
+    "type": "\u2200 {E H M V A : Type} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace \u211d E] [inst_2 : TopologicalSpace H] {I : ModelWithCorners \u211d E H} [inst_3 : MetricSpace M] [inst_4 : ChartedSpace H M] [inst_5 : IsManifold I (\u2191\u22a4) M] [inst_6 : NormedAddCommGroup V] [inst_7 : NormedSpace \u211d V] [inst_8 : NormedAddCommGroup A] [inst_9 : NormedSpace \u211d A] {form : TauCeti.SmoothTwoForm I M} {P : JainFirst.Floer.StripData form} {L\u2080 L\u2081 : Set M} {K : JainFirst.Floer.ContinuationData form} {lower upper : JainFirst.Floer.ChordInterval \u2192 Set M} {input : C(JainFirst.Floer.ChordInterval, M)} {x y : JainFirst.Floer.HamiltonianChord P L\u2080 L\u2081} (C : JainFirst.Unconditional.ContinuationBreakingPreglue.ChordFlowCoordinates P L\u2080 L\u2081 (\u2191x) V) (w : JainFirst.Floer.ContinuationStrip K lower upper input \u2191x) (u : JainFirst.Floer.Strip P x y) [FiniteDimensional \u211d V] (i : TauCeti.SmoothEmbedding I (modelWithCornersSelf \u211d A) (\u2191\u22a4) M A) (Q : \u211d \u00d7 A \u2192 A \u2192L[\u211d] A \u2192L[\u211d] \u211d), ContinuousOn (fun (p : \u211d \u00d7 V) => Q (p.1, JainFirst.Unconditional.ContinuationPreglueResidual.ambientChordTube (\u21d1i) C p)) (Set.univ \u00d7\u02e2 C.chart.target) \u2192 \u2200 {R\u2080 : \u211d}, JainFirst.Unconditional.ContinuationBreakingPreglue.NegativeBreakingPreglueAt C w u R\u2080 \u2192 \u2200 {rate B : \u211d}, 0 < rate \u2192 0 < B \u2192 (\u2200\u1da0 (s : \u211d) in Filter.atTop, \u2200 t \u2208 Set.Icc 0 1, C.straight u.map (s, t) \u2208 C.chart.source \u2227 \u2016\u2191C.chart.toPartialEquiv (C.straight u.map (s, t))\u2016 + \u2016fderivWithin \u211d (\u2191C.chart.toPartialEquiv \u2218 C.straight u.map) JainFirst.Floer.closedStrip (s, t)\u2016 \u2264 B * Real.exp (-(rate * s))) \u2192 (\u2200\u1da0 (s : \u211d) in Filter.atBot, \u2200 t \u2208 Set.Icc 0 1, C.straight w.map (s, t) \u2208 C.chart.source \u2227 \u2016\u2191C.chart.toPartialEquiv (C.straight w.map (s, t))\u2016 + \u2016fderivWithin \u211d (\u2191C.chart.toPartialEquiv \u2218 C.straight w.map) JainFirst.Floer.closedStrip (s, t)\u2016 \u2264 B * Real.exp (rate * s)) \u2192 \u2203 M\u2080 > 0, \u2200\u1da0 (R : \u211d) in Filter.atTop, \u2200 z \u2208 JainFirst.Floer.openStrip, |z.1 + R / 2| \u2264 1 \u2192 \u2016JainFirst.Unconditional.ContinuationEnergyConvergence.ambientLongitudinalQuadratic (\u21d1i) Q (JainFirst.Unconditional.ContinuationBreakingPreglue.negativeBreakingPreglue C w u R) z\u2016 \u2264 M\u2080 * Real.exp (-(rate * (R / 2))) ^ 2",
+    "type_fingerprint": 4204332457
+  },
+  {
+    "kind": "theorem",
+    "level_parameters": [],
+    "module": "JainFirst.Unconditional.ContinuationEnergyConvergence.Preglue",
+    "name": "JainFirst.Unconditional.ContinuationEnergyConvergence.exists_positive_preglue_quadratic_exp",
+    "type": "\u2200 {E H M V A : Type} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace \u211d E] [inst_2 : TopologicalSpace H] {I : ModelWithCorners \u211d E H} [inst_3 : MetricSpace M] [inst_4 : ChartedSpace H M] [inst_5 : IsManifold I (\u2191\u22a4) M] [inst_6 : NormedAddCommGroup V] [inst_7 : NormedSpace \u211d V] [inst_8 : NormedAddCommGroup A] [inst_9 : NormedSpace \u211d A] {form : TauCeti.SmoothTwoForm I M} {P : JainFirst.Floer.StripData form} {L\u2080 L\u2081 : Set M} {K : JainFirst.Floer.ContinuationData form} {lower upper : JainFirst.Floer.ChordInterval \u2192 Set M} {output : C(JainFirst.Floer.ChordInterval, M)} {x y : JainFirst.Floer.HamiltonianChord P L\u2080 L\u2081} (C : JainFirst.Unconditional.ContinuationBreakingPreglue.ChordFlowCoordinates P L\u2080 L\u2081 (\u2191x) V) (w : JainFirst.Floer.ContinuationStrip K lower upper (\u2191x) output) (u : JainFirst.Floer.Strip P y x) [FiniteDimensional \u211d V] (i : TauCeti.SmoothEmbedding I (modelWithCornersSelf \u211d A) (\u2191\u22a4) M A) (Q : \u211d \u00d7 A \u2192 A \u2192L[\u211d] A \u2192L[\u211d] \u211d), ContinuousOn (fun (p : \u211d \u00d7 V) => Q (p.1, JainFirst.Unconditional.ContinuationPreglueResidual.ambientChordTube (\u21d1i) C p)) (Set.univ \u00d7\u02e2 C.chart.target) \u2192 \u2200 {R\u2080 : \u211d}, JainFirst.Unconditional.ContinuationBreakingPreglue.PositiveBreakingPreglueAt C w u R\u2080 \u2192 \u2200 {rate B : \u211d}, 0 < rate \u2192 0 < B \u2192 (\u2200\u1da0 (s : \u211d) in Filter.atTop, \u2200 t \u2208 Set.Icc 0 1, C.straight w.map (s, t) \u2208 C.chart.source \u2227 \u2016\u2191C.chart.toPartialEquiv (C.straight w.map (s, t))\u2016 + \u2016fderivWithin \u211d (\u2191C.chart.toPartialEquiv \u2218 C.straight w.map) JainFirst.Floer.closedStrip (s, t)\u2016 \u2264 B * Real.exp (-(rate * s))) \u2192 (\u2200\u1da0 (s : \u211d) in Filter.atBot, \u2200 t \u2208 Set.Icc 0 1, C.straight u.map (s, t) \u2208 C.chart.source \u2227 \u2016\u2191C.chart.toPartialEquiv (C.straight u.map (s, t))\u2016 + \u2016fderivWithin \u211d (\u2191C.chart.toPartialEquiv \u2218 C.straight u.map) JainFirst.Floer.closedStrip (s, t)\u2016 \u2264 B * Real.exp (rate * s)) \u2192 \u2203 M\u2080 > 0, \u2200\u1da0 (R : \u211d) in Filter.atTop, \u2200 z \u2208 JainFirst.Floer.openStrip, |z.1 - R / 2| \u2264 1 \u2192 \u2016JainFirst.Unconditional.ContinuationEnergyConvergence.ambientLongitudinalQuadratic (\u21d1i) Q (JainFirst.Unconditional.ContinuationBreakingPreglue.positiveBreakingPreglue C w u R) z\u2016 \u2264 M\u2080 * Real.exp (-(rate * (R / 2))) ^ 2",
+    "type_fingerprint": 3280732693
+  },
+  {
+    "kind": "theorem",
+    "level_parameters": [],
+    "module": "JainFirst.Unconditional.ContinuationEnergyConvergence.PreglueBound",
+    "name": "JainFirst.Unconditional.ContinuationEnergyConvergence.continuationStructure_eq_boundedLength",
+    "type": "\u2200 {E H M : Type} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace \u211d E] [inst_2 : TopologicalSpace H] {I : ModelWithCorners \u211d E H} [inst_3 : MetricSpace M] [inst_4 : ChartedSpace H M] [inst_5 : IsManifold I (\u2191\u22a4) M] {form : TauCeti.SmoothTwoForm I M} (D : JainFirst.Floer.ContinuationData form) {Pminus Pplus : JainFirst.Floer.StripData form}, D.ExactOnStripData Pminus (Set.Iic 0) \u2192 D.ExactOnStripData Pplus (Set.Ici 1) \u2192 \u2200 (z : \u211d \u00d7 \u211d) (x : M), D.complexStructure.tangentEndomorphism ((JainFirst.Floer.continuationBoundedLength 1 z.1, z.2), x) = D.complexStructure.tangentEndomorphism (z, x)",
+    "type_fingerprint": 3359454064
+  },
+  {
+    "kind": "theorem",
+    "level_parameters": [],
+    "module": "JainFirst.Unconditional.ContinuationEnergyConvergence.PreglueBound",
+    "name": "JainFirst.Unconditional.ContinuationEnergyConvergence.exists_uniform_tame_tangent_domination",
+    "type": "\u2200 {E H M A : Type} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace \u211d E] [FiniteDimensional \u211d E] [inst_3 : TopologicalSpace H] {I : ModelWithCorners \u211d E H} [inst_4 : MetricSpace M] [inst_5 : ChartedSpace H M] [inst_6 : IsManifold I (\u2191\u22a4) M] [inst_7 : NormedAddCommGroup A] [inst_8 : NormedSpace \u211d A] {form : TauCeti.SmoothTwoForm I M} (D : JainFirst.Floer.ContinuationData form) (i : TauCeti.SmoothEmbedding I (modelWithCornersSelf \u211d A) (\u2191\u22a4) M A) {Pminus Pplus : JainFirst.Floer.StripData form},\n  D.ExactOnStripData Pminus (Set.Iic 0) \u2192\n    D.ExactOnStripData Pplus (Set.Ici 1) \u2192\n      \u2200 {C : Set M},\n        IsCompact C \u2192\n          \u2203 B > 0,\n            \u2200 (z : \u211d \u00d7 \u211d),\n              z.2 \u2208 Set.Icc 0 1 \u2192\n                \u2200 x \u2208 C,\n                  \u2200 (v : TangentSpace I x),\n                    \u2016have this : A := (mfderiv% \u21d1i x) v;\n                          this\u2016 ^\n                        2 \u2264\n                      B * TauCeti.SmoothBundleForm.eval\u2082 form x v ((D.complexStructure.tangentEndomorphism (z, x)) v)",
+    "type_fingerprint": 1498314114
+  },
+  {
+    "kind": "theorem",
+    "level_parameters": [],
+    "module": "JainFirst.Unconditional.ContinuationEnergyConvergence.PreglueBound",
+    "name": "JainFirst.Unconditional.ContinuationEnergyConvergence.integrable_tameDensity_of_longitudinal_memLp",
+    "type": "\u2200 {E H M A : Type} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace \u211d E] [FiniteDimensional \u211d E] [inst_3 : TopologicalSpace H] {I : ModelWithCorners \u211d E H} [inst_4 : MetricSpace M] [inst_5 : ChartedSpace H M] [inst_6 : IsManifold I (\u2191\u22a4) M] [inst_7 : NormedAddCommGroup A] [inst_8 : NormedSpace \u211d A] [FiniteDimensional \u211d A] {form : TauCeti.SmoothTwoForm I M} (D : JainFirst.Floer.ContinuationData form) (i : TauCeti.SmoothEmbedding I (modelWithCornersSelf \u211d A) (\u2191\u22a4) M A) {Pminus Pplus : JainFirst.Floer.StripData form}, D.ExactOnStripData Pminus (Set.Iic 0) \u2192 D.ExactOnStripData Pplus (Set.Ici 1) \u2192 \u2200 [I.Boundaryless] (q : C(JainFirst.Floer.ChordInterval \u00d7 JainFirst.Floer.ChordInterval, M)), ContMDiffOn (modelWithCornersSelf \u211d (\u211d \u00d7 \u211d)) I (\u2191\u22a4) (JainFirst.Floer.stripMap q) JainFirst.Floer.closedStrip \u2192 MeasureTheory.MemLp (fun (z : \u211d \u00d7 \u211d) => (fderiv \u211d (\u21d1i \u2218 JainFirst.Floer.stripMap q) z) (1, 0)) 2 (MeasureTheory.volume.restrict JainFirst.Floer.openStrip) \u2192 MeasureTheory.IntegrableOn (JainFirst.Unconditional.ContinuationEnergyConvergence.tameDensity D q) JainFirst.Floer.openStrip MeasureTheory.volume",
+    "type_fingerprint": 3120071010
+  },
+  {
+    "kind": "theorem",
+    "level_parameters": [],
+    "module": "JainFirst.Unconditional.ContinuationEnergyConvergence.PreglueBound",
+    "name": "JainFirst.Unconditional.ContinuationEnergyConvergence.exists_uniform_longitudinal_integral_domination",
+    "type": "\u2200 {E H M A : Type} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace \u211d E] [FiniteDimensional \u211d E] [inst_3 : TopologicalSpace H] {I : ModelWithCorners \u211d E H} [inst_4 : MetricSpace M] [inst_5 : ChartedSpace H M] [inst_6 : IsManifold I (\u2191\u22a4) M] [inst_7 : NormedAddCommGroup A] [inst_8 : NormedSpace \u211d A] [FiniteDimensional \u211d A] {form : TauCeti.SmoothTwoForm I M} (D : JainFirst.Floer.ContinuationData form) (i : TauCeti.SmoothEmbedding I (modelWithCornersSelf \u211d A) (\u2191\u22a4) M A) {Pminus Pplus : JainFirst.Floer.StripData form}, D.ExactOnStripData Pminus (Set.Iic 0) \u2192 D.ExactOnStripData Pplus (Set.Ici 1) \u2192 \u2200 [I.Boundaryless] {C : Set M}, IsCompact C \u2192 \u2203 B > 0, \u2200 (q : C(JainFirst.Floer.ChordInterval \u00d7 JainFirst.Floer.ChordInterval, M)), Set.range \u21d1q \u2286 C \u2192 ContMDiffOn (modelWithCornersSelf \u211d (\u211d \u00d7 \u211d)) I (\u2191\u22a4) (JainFirst.Floer.stripMap q) JainFirst.Floer.closedStrip \u2192 MeasureTheory.MemLp (fun (z : \u211d \u00d7 \u211d) => (fderiv \u211d (\u21d1i \u2218 JainFirst.Floer.stripMap q) z) (1, 0)) 2 (MeasureTheory.volume.restrict JainFirst.Floer.openStrip) \u2192 \u222b (z : \u211d \u00d7 \u211d) in JainFirst.Floer.openStrip, \u2016(fderiv \u211d (\u21d1i \u2218 JainFirst.Floer.stripMap q) z) (1, 0)\u2016 ^ 2 \u2264 B * \u222b (z : \u211d \u00d7 \u211d) in JainFirst.Floer.openStrip, JainFirst.Unconditional.ContinuationEnergyConvergence.tameDensity D q z",
+    "type_fingerprint": 684074730
+  },
+  {
+    "kind": "theorem",
+    "level_parameters": [
+      "u_1"
+    ],
+    "module": "JainFirst.Unconditional.ContinuationEnergyConvergence.PreglueBound",
+    "name": "JainFirst.Unconditional.ContinuationEnergyConvergence.exists_eventually_longitudinal_square_integral_bound",
+    "type": "\u2200 {E H M A : Type} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace \u211d E] [FiniteDimensional \u211d E] [inst_3 : TopologicalSpace H] {I : ModelWithCorners \u211d E H} [inst_4 : MetricSpace M] [inst_5 : ChartedSpace H M] [inst_6 : IsManifold I (\u2191\u22a4) M] [inst_7 : NormedAddCommGroup A] [inst_8 : NormedSpace \u211d A] [FiniteDimensional \u211d A] {form : TauCeti.SmoothTwoForm I M} (D : JainFirst.Floer.ContinuationData form) (i : TauCeti.SmoothEmbedding I (modelWithCornersSelf \u211d A) (\u2191\u22a4) M A) {Pminus Pplus : JainFirst.Floer.StripData form}, D.ExactOnStripData Pminus (Set.Iic 0) \u2192 D.ExactOnStripData Pplus (Set.Ici 1) \u2192 \u2200 [I.Boundaryless] {\u03b9 : Type u_1} {p : Filter \u03b9} (q : \u03b9 \u2192 C(JainFirst.Floer.ChordInterval \u00d7 JainFirst.Floer.ChordInterval, M)), (\u2200\u1da0 (n : \u03b9) in p, ContMDiffOn (modelWithCornersSelf \u211d (\u211d \u00d7 \u211d)) I (\u2191\u22a4) (JainFirst.Floer.stripMap (q n)) JainFirst.Floer.closedStrip) \u2192 (\u2200\u1da0 (n : \u03b9) in p, MeasureTheory.MemLp (fun (z : \u211d \u00d7 \u211d) => (fderiv \u211d (\u21d1i \u2218 JainFirst.Floer.stripMap (q n)) z) (1, 0)) 2 (MeasureTheory.volume.restrict JainFirst.Floer.openStrip)) \u2192 (\u2203 (C : Set M), IsCompact C \u2227 \u2200\u1da0 (n : \u03b9) in p, Set.range \u21d1(q n) \u2286 C) \u2192 \u2200 {energy : \u211d}, Filter.Tendsto (fun (n : \u03b9) => \u222b (z : \u211d \u00d7 \u211d) in JainFirst.Floer.openStrip, JainFirst.Unconditional.ContinuationEnergyConvergence.tameDensity D (q n) z) p (nhds energy) \u2192 \u2203 S \u2265 0, \u2200\u1da0 (n : \u03b9) in p, \u222b (z : \u211d \u00d7 \u211d) in JainFirst.Floer.openStrip, \u2016(fderiv \u211d (\u21d1i \u2218 JainFirst.Floer.stripMap (q n)) z) (1, 0)\u2016 ^ 2 \u2264 S",
+    "type_fingerprint": 1673308862
+  },
+  {
+    "kind": "theorem",
+    "level_parameters": [],
+    "module": "JainFirst.Unconditional.ContinuationEnergyConvergence.PreglueEnergy",
+    "name": "JainFirst.Unconditional.ContinuationEnergyConvergence.tameDensity_eq_of_translation_germ",
+    "type": "\u2200 {E H M : Type} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace \u211d E] [inst_2 : TopologicalSpace H] {I : ModelWithCorners \u211d E H} [inst_3 : MetricSpace M] [inst_4 : ChartedSpace H M] [inst_5 : IsManifold I (\u2191\u22a4) M] {form : TauCeti.SmoothTwoForm I M} (D D' : JainFirst.Floer.ContinuationData form) (m n : C(JainFirst.Floer.ChordInterval \u00d7 JainFirst.Floer.ChordInterval, M)) (a : \u211d) (z : \u211d \u00d7 \u211d), MDiffAt (JainFirst.Floer.stripMap n) (z + (a, 0)) \u2192 (JainFirst.Floer.stripMap m =\u1da0[nhds z] fun (q : \u211d \u00d7 \u211d) => JainFirst.Floer.stripMap n (q + (a, 0))) \u2192 (\u2200 (x : M), D.complexStructure.tangentEndomorphism (z, x) = D'.complexStructure.tangentEndomorphism (z + (a, 0), x)) \u2192 JainFirst.Unconditional.ContinuationEnergyConvergence.tameDensity D m z = JainFirst.Unconditional.ContinuationEnergyConvergence.tameDensity D' n (z + (a, 0))",
+    "type_fingerprint": 739271116
+  },
+  {
+    "kind": "theorem",
+    "level_parameters": [],
+    "module": "JainFirst.Unconditional.ContinuationEnergyConvergence.PreglueEnergy",
+    "name": "JainFirst.Unconditional.ContinuationEnergyConvergence.ambientTameBilinear_ofStripData_clock",
+    "type": "\u2200 {E H M A : Type} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace \u211d E] [inst_2 : TopologicalSpace H] {I : ModelWithCorners \u211d E H} [inst_3 : MetricSpace M] [inst_4 : ChartedSpace H M] [inst_5 : IsManifold I (\u2191\u22a4) M] [inst_6 : NormedAddCommGroup A] [inst_7 : NormedSpace \u211d A] {form : TauCeti.SmoothTwoForm I M} {P : JainFirst.Floer.StripData form} (i : M \u2192 A) (normalize : A \u2192 M) (s t r : \u211d) (x : A), JainFirst.Unconditional.ContinuationEnergyConvergence.ambientTameBilinear (JainFirst.Floer.ContinuationData.ofStripData P) i normalize ((s, t), x) = JainFirst.Unconditional.ContinuationEnergyConvergence.ambientTameBilinear (JainFirst.Floer.ContinuationData.ofStripData P) i normalize ((r, t), x)",
+    "type_fingerprint": 1368564491
+  },
+  {
+    "kind": "theorem",
+    "level_parameters": [],
+    "module": "JainFirst.Unconditional.ContinuationEnergyConvergence.PreglueEnergy",
+    "name": "JainFirst.Unconditional.ContinuationEnergyConvergence.tameDensity_eq_autonomousAmbient",
+    "type": "\u2200 {E H M A : Type} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace \u211d E] [inst_2 : TopologicalSpace H] {I : ModelWithCorners \u211d E H} [inst_3 : MetricSpace M] [inst_4 : ChartedSpace H M] [inst_5 : IsManifold I (\u2191\u22a4) M] [inst_6 : NormedAddCommGroup A] [inst_7 : NormedSpace \u211d A] {form : TauCeti.SmoothTwoForm I M} {P : JainFirst.Floer.StripData form} {K : JainFirst.Floer.ContinuationData form} (i : TauCeti.SmoothEmbedding I (modelWithCornersSelf \u211d A) (\u2191\u22a4) M A) (normalize : A \u2192 M) {O : Set A}, IsOpen O \u2192 ContMDiffOn (modelWithCornersSelf \u211d A) I (\u2191\u22a4) normalize O \u2192 Set.range \u21d1i \u2286 O \u2192 Function.LeftInverse normalize \u21d1i \u2192 \u2200 (m : C(JainFirst.Floer.ChordInterval \u00d7 JainFirst.Floer.ChordInterval, M)) (z : \u211d \u00d7 \u211d), MDiffAt (JainFirst.Floer.stripMap m) z \u2192 (\u2200 (x : M), K.complexStructure.tangentEndomorphism (z, x) = P.complexStructure.tangentEndomorphism (z.2, x)) \u2192 JainFirst.Unconditional.ContinuationEnergyConvergence.tameDensity K m z = JainFirst.Unconditional.ContinuationEnergyConvergence.ambientLongitudinalQuadratic (\u21d1i) (fun (p : \u211d \u00d7 A) => JainFirst.Unconditional.ContinuationEnergyConvergence.ambientTameBilinear (JainFirst.Floer.ContinuationData.ofStripData P) (\u21d1i) normalize ((0, p.1), p.2)) m z",
+    "type_fingerprint": 364540635
+  },
+  {
+    "kind": "theorem",
+    "level_parameters": [],
+    "module": "JainFirst.Unconditional.ContinuationEnergyConvergence.PreglueEnergy",
+    "name": "JainFirst.Unconditional.ContinuationEnergyConvergence.negative_preglue_tame_energy_tendsto",
+    "type": "\u2200 {E H M V A : Type} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace \u211d E] [inst_2 : TopologicalSpace H] {I : ModelWithCorners \u211d E H} [inst_3 : MetricSpace M] [inst_4 : ChartedSpace H M] [inst_5 : IsManifold I (\u2191\u22a4) M] [inst_6 : NormedAddCommGroup V] [inst_7 : NormedSpace \u211d V] [inst_8 : NormedAddCommGroup A] [inst_9 : NormedSpace \u211d A] {form : TauCeti.SmoothTwoForm I M} {P : JainFirst.Floer.StripData form} {L\u2080 L\u2081 : Set M} {K : JainFirst.Floer.ContinuationData form} {lower upper : JainFirst.Floer.ChordInterval \u2192 Set M} [FiniteDimensional \u211d E] [I.Boundaryless] [FiniteDimensional \u211d V] [FiniteDimensional \u211d A] {input : C(JainFirst.Floer.ChordInterval, M)} {x y : JainFirst.Floer.HamiltonianChord P L\u2080 L\u2081} (C : JainFirst.Unconditional.ContinuationBreakingPreglue.ChordFlowCoordinates P L\u2080 L\u2081 (\u2191x) V) (w : JainFirst.Floer.ContinuationStrip K lower upper input \u2191x) (u : JainFirst.Floer.Strip P x y) (i : TauCeti.SmoothEmbedding I (modelWithCornersSelf \u211d A) (\u2191\u22a4) M A) {R\u2080 \u03b4 : \u211d}, JainFirst.Unconditional.ContinuationBreakingPreglue.NegativeBreakingPreglueAt C w u R\u2080 \u2192 JainFirst.Unconditional.ContinuationPreglueResidual.EndpointRateSupplier P L\u2080 L\u2081 \u03b4 \u2192 JainFirst.Unconditional.ContinuationBreakingPreglue.NegativeExactCollar K lower upper P L\u2080 L\u2081 \u2192 Filter.Tendsto (fun (R : \u211d) => \u222b (z : \u211d \u00d7 \u211d) in JainFirst.Floer.openStrip, JainFirst.Unconditional.ContinuationEnergyConvergence.tameDensity K (JainFirst.Unconditional.ContinuationBreakingPreglue.negativeBreakingPreglue C w u R) z) Filter.atTop (nhds (u.toContinuation.energy + w.energy))",
+    "type_fingerprint": 2434601293
+  },
+  {
+    "kind": "theorem",
+    "level_parameters": [],
+    "module": "JainFirst.Unconditional.ContinuationEnergyConvergence.PreglueEnergy",
+    "name": "JainFirst.Unconditional.ContinuationEnergyConvergence.positive_preglue_tame_energy_tendsto",
+    "type": "\u2200 {E H M V A : Type} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace \u211d E] [inst_2 : TopologicalSpace H] {I : ModelWithCorners \u211d E H} [inst_3 : MetricSpace M] [inst_4 : ChartedSpace H M] [inst_5 : IsManifold I (\u2191\u22a4) M] [inst_6 : NormedAddCommGroup V] [inst_7 : NormedSpace \u211d V] [inst_8 : NormedAddCommGroup A] [inst_9 : NormedSpace \u211d A] {form : TauCeti.SmoothTwoForm I M} {P : JainFirst.Floer.StripData form} {L\u2080 L\u2081 : Set M} {K : JainFirst.Floer.ContinuationData form} {lower upper : JainFirst.Floer.ChordInterval \u2192 Set M} [FiniteDimensional \u211d E] [I.Boundaryless] [FiniteDimensional \u211d V] [FiniteDimensional \u211d A] {output : C(JainFirst.Floer.ChordInterval, M)} {x y : JainFirst.Floer.HamiltonianChord P L\u2080 L\u2081} (C : JainFirst.Unconditional.ContinuationBreakingPreglue.ChordFlowCoordinates P L\u2080 L\u2081 (\u2191x) V) (w : JainFirst.Floer.ContinuationStrip K lower upper (\u2191x) output) (u : JainFirst.Floer.Strip P y x) (i : TauCeti.SmoothEmbedding I (modelWithCornersSelf \u211d A) (\u2191\u22a4) M A) {R\u2080 \u03b4 : \u211d}, JainFirst.Unconditional.ContinuationBreakingPreglue.PositiveBreakingPreglueAt C w u R\u2080 \u2192 JainFirst.Unconditional.ContinuationPreglueResidual.EndpointRateSupplier P L\u2080 L\u2081 \u03b4 \u2192 JainFirst.Unconditional.ContinuationBreakingPreglue.PositiveExactCollar K lower upper P L\u2080 L\u2081 \u2192 Filter.Tendsto (fun (R : \u211d) => \u222b (z : \u211d \u00d7 \u211d) in JainFirst.Floer.openStrip, JainFirst.Unconditional.ContinuationEnergyConvergence.tameDensity K (JainFirst.Unconditional.ContinuationBreakingPreglue.positiveBreakingPreglue C w u R) z) Filter.atTop (nhds (w.energy + u.toContinuation.energy))",
+    "type_fingerprint": 4271327959
+  },
+  {
+    "kind": "theorem",
+    "level_parameters": [
+      "u_1",
+      "u_2",
+      "u_3"
+    ],
+    "module": "JainFirst.Unconditional.ContinuationEnergyConvergence.Readout",
+    "name": "JainFirst.Unconditional.ContinuationEnergyConvergence.readout_velocity_error_le",
+    "type": "\u2200 {Z : Type u_1} {X : Type u_2} {A : Type u_3} [inst : NormedAddCommGroup Z] [inst_1 : NormedSpace \u211d Z] [inst_2 : NormedAddCommGroup X] [inst_3 : NormedSpace \u211d X] [FiniteDimensional \u211d X] [inst_5 : NormedAddCommGroup A] [inst_6 : NormedSpace \u211d A] (readout : Z \u00d7 X \u2192 A), ContDiff \u211d (\u2191\u22a4) readout \u2192 \u2200 (\u03c7 : \u211d \u00d7 \u211d \u2192 Z) (\u03be : \u211d \u00d7 \u211d \u2192 X) {z : \u211d \u00d7 \u211d}, DifferentiableAt \u211d \u03c7 z \u2192 DifferentiableAt \u211d \u03be z \u2192 \u2200 {L B : \u211d}, 0 \u2264 L \u2192 0 \u2264 B \u2192 \u2016fderiv \u211d readout (\u03c7 z, \u03be z)\u2016 \u2264 L \u2192 \u2016fderiv \u211d readout (\u03c7 z, \u03be z) - fderiv \u211d readout (\u03c7 z, 0)\u2016 \u2264 L * \u2016\u03be z\u2016 \u2192 \u2016(fderiv \u211d \u03c7 z) (1, 0)\u2016 \u2264 B \u2192 \u2016(fderiv \u211d (fun (w : \u211d \u00d7 \u211d) => readout (\u03c7 w, \u03be w)) z) (1, 0) - (fderiv \u211d (fun (w : \u211d \u00d7 \u211d) => readout (\u03c7 w, 0)) z) (1, 0)\u2016 \u2264 L * B * \u2016\u03be z\u2016 + L * \u2016(fderiv \u211d \u03be z) (1, 0)\u2016",
+    "type_fingerprint": 2008903539
+  },
+  {
+    "kind": "theorem",
+    "level_parameters": [],
+    "module": "JainFirst.Unconditional.ContinuationEnergyConvergence.Readout",
+    "name": "JainFirst.Unconditional.ContinuationEnergyConvergence.exists_framed_velocity_error_bound",
+    "type": "\u2200 {X H M Amb F : Type} [inst : NormedAddCommGroup X] [inst_1 : NormedSpace \u211d X] [inst_2 : ProperSpace X] [FiniteDimensional \u211d X] [inst_4 : NormedAddCommGroup Amb] [inst_5 : NormedSpace \u211d Amb] [inst_6 : NormedAddCommGroup F] [inst_7 : NormedSpace \u211d F] [inst_8 : ProperSpace (F \u00d7 (\u211d \u00d7 \u211d \u2192L[\u211d] F))] [inst_9 : TopologicalSpace H] {I : ModelWithCorners \u211d X H} [inst_10 : MetricSpace M] [inst_11 : ChartedSpace H M] [inst_12 : IsManifold I (\u2191\u22a4) M] {form : TauCeti.SmoothTwoForm I M} {K : JainFirst.Floer.ContinuationData form} {\u03b4 : \u211d} {lower upper : JainFirst.Floer.ChordInterval \u2192 Set M} {lowerBrane upperBrane : JainFirst.Floer.ChordInterval \u2192 JainFirst.NativeInterface.V2.BraneData I M} {input output : C(JainFirst.Floer.ChordInterval, M)} {incl : TauCeti.SmoothEmbedding I (modelWithCornersSelf \u211d Amb) (\u2191\u22a4) M Amb} (A : JainFirst.Unconditional.ContinuationBreakingFrames.FixedCoefficients incl F), 0 \u2264 \u03b4 \u2192 \u2203 C \u2265 0, \u2200 {centre : C(JainFirst.Floer.ChordInterval \u00d7 JainFirst.Floer.ChordInterval, M)} (S : JainFirst.Unconditional.ContinuationBreakingFrames.FramedSectionAt K \u03b4 lower upper lowerBrane upperBrane input output A centre), \u2200 b \u2208 S.tube.region, ContMDiffOn (modelWithCornersSelf \u211d (\u211d \u00d7 \u211d)) I (\u2191\u22a4) (JainFirst.Floer.stripMap (S.tube.map b)) JainFirst.Floer.closedStrip \u2192 \u2200\u1d50 (z : \u211d \u00d7 \u211d) \u2202MeasureTheory.volume.restrict JainFirst.Floer.openStrip, \u2016(fderiv \u211d (\u21d1incl \u2218 JainFirst.Floer.stripMap (S.tube.map b)) z) (1, 0) - (fderiv \u211d (\u21d1incl \u2218 JainFirst.Floer.stripMap centre) z) (1, 0)\u2016 \u2264 C * \u2016Real.exp (-\u03b4 * |z.1|) \u2022 \u2191\u2191\u2191b z\u2016",
+    "type_fingerprint": 1745457845
+  },
+  {
+    "kind": "definition",
+    "level_parameters": [],
+    "module": "JainFirst.Unconditional.ContinuationEnergyConvergence.RetainedFamilies",
+    "name": "JainFirst.Unconditional.ContinuationEnergyConvergence.CompactEnergyConvergence",
+    "type": "{D : Type} \u2192 [inst : Fintype D] \u2192 {form : TauCeti.SmoothTwoForm (JainFirst.Floer.sphereProductModel D) (D \u2192 \u2191JainFirst.UnitSphere)} \u2192 {K : JainFirst.Floer.ContinuationData form} \u2192 {lower upper : JainFirst.Floer.ChordInterval \u2192 Set (D \u2192 \u2191JainFirst.UnitSphere)} \u2192 {lowerBrane upperBrane : JainFirst.Floer.ChordInterval \u2192 JainFirst.NativeInterface.V2.BraneData (JainFirst.Floer.sphereProductModel D) (D \u2192 \u2191JainFirst.UnitSphere)} \u2192 {\u03b4 : \u211d} \u2192 {Pm Pp : JainFirst.Floer.StripData form} \u2192 {L\u2080m L\u2081m L\u2080p L\u2081p : Set (D \u2192 \u2191JainFirst.UnitSphere)} \u2192 {Wm Wp : Type} \u2192 [inst_1 : NormedAddCommGroup Wm] \u2192 [inst_2 : NormedSpace \u211d Wm] \u2192 [inst_3 : NormedAddCommGroup Wp] \u2192 [inst_4 : NormedSpace \u211d Wp] \u2192 {Cm : (x : JainFirst.Floer.HamiltonianChord Pm L\u2080m L\u2081m) \u2192 JainFirst.Unconditional.ContinuationBreakingPreglue.ChordFlowCoordinates Pm L\u2080m L\u2081m (\u2191x) Wm} \u2192 {Cp : (x : JainFirst.Floer.HamiltonianChord Pp L\u2080p L\u2081p) \u2192 JainFirst.Unconditional.ContinuationBreakingPreglue.ChordFlowCoordinates Pp L\u2080p L\u2081p (\u2191x) Wp} \u2192 JainFirst.Unconditional.ContinuationBreakingFrames.RetainedCompactBreakingFrames K lower upper lowerBrane upperBrane \u03b4 Pm Pp L\u2080m L\u2081m L\u2080p L\u2081p Cm Cp \u2192 Prop",
+    "type_fingerprint": 911530874
+  },
+  {
+    "kind": "theorem",
+    "level_parameters": [],
+    "module": "JainFirst.Unconditional.ContinuationEnergyConvergence.RetainedFamilies",
+    "name": "JainFirst.Unconditional.ContinuationEnergyConvergence.compactEnergyConvergence",
+    "type": "\u2200 {D : Type} [inst : Fintype D] {form : TauCeti.SmoothTwoForm (JainFirst.Floer.sphereProductModel D) (D \u2192 \u2191JainFirst.UnitSphere)} {K : JainFirst.Floer.ContinuationData form} {lower upper : JainFirst.Floer.ChordInterval \u2192 Set (D \u2192 \u2191JainFirst.UnitSphere)} {lowerBrane upperBrane : JainFirst.Floer.ChordInterval \u2192 JainFirst.NativeInterface.V2.BraneData (JainFirst.Floer.sphereProductModel D) (D \u2192 \u2191JainFirst.UnitSphere)} {\u03b4 : \u211d} {Pm Pp : JainFirst.Floer.StripData form} {L\u2080m L\u2081m L\u2080p L\u2081p : Set (D \u2192 \u2191JainFirst.UnitSphere)} {Wm Wp : Type} [inst_1 : NormedAddCommGroup Wm] [inst_2 : NormedSpace \u211d Wm] [inst_3 : NormedAddCommGroup Wp] [inst_4 : NormedSpace \u211d Wp] {Cm : (x : JainFirst.Floer.HamiltonianChord Pm L\u2080m L\u2081m) \u2192 JainFirst.Unconditional.ContinuationBreakingPreglue.ChordFlowCoordinates Pm L\u2080m L\u2081m (\u2191x) Wm} {Cp : (x : JainFirst.Floer.HamiltonianChord Pp L\u2080p L\u2081p) \u2192 JainFirst.Unconditional.ContinuationBreakingPreglue.ChordFlowCoordinates Pp L\u2080p L\u2081p (\u2191x) Wp} [FiniteDimensional \u211d Wm] [FiniteDimensional \u211d Wp] (T : JainFirst.Unconditional.ContinuationBreakingFrames.RetainedCompactBreakingFrames K lower upper lowerBrane upperBrane \u03b4 Pm Pp L\u2080m L\u2081m L\u2080p L\u2081p Cm Cp), 0 < \u03b4 \u2192 JainFirst.Unconditional.ContinuationPreglueResidual.BreakingRateSuppliers Pm Pp L\u2080m L\u2081m L\u2080p L\u2081p \u03b4 \u2192 JainFirst.Unconditional.ContinuationChordEnds.LimitLevelsComplete K lower upper Pm Pp L\u2080m L\u2081m L\u2080p L\u2081p \u2192 JainFirst.Unconditional.ContinuationBreakingPreglue.NegativeExactCollar K lower upper Pm L\u2080m L\u2081m \u2192 JainFirst.Unconditional.ContinuationBreakingPreglue.PositiveExactCollar K lower upper Pp L\u2080p L\u2081p \u2192 JainFirst.Unconditional.ContinuationEnergyConvergence.CompactEnergyConvergence T",
+    "type_fingerprint": 2338656183
+  },
+  {
+    "kind": "definition",
+    "level_parameters": [],
+    "module": "JainFirst.Unconditional.ContinuationEnergyConvergence.RetainedFamilies",
+    "name": "JainFirst.Unconditional.ContinuationEnergyConvergence.MovingEnergyConvergence",
+    "type": "{D : Type} \u2192 [inst : Fintype D] \u2192 {rW : \u211d} \u2192 {hrW : 0 < rW} \u2192 {W : JainFirst.Pairwise.NativeCylindricalTestWindow hrW} \u2192 {forward : Bool} \u2192 {form : TauCeti.SmoothTwoForm (((modelWithCornersSelf \u211d \u2102).prod ((modelWithCornersSelf \u211d (EuclideanSpace \u211d (Fin 2))).prod (modelWithCornersSelf \u211d (EuclideanSpace \u211d (Fin 2))))).prod (JainFirst.Floer.sphereProductModel D)) (JainFirst.Pairwise.CobordismFixedBoundaryAmbient (D \u2192 \u2191JainFirst.UnitSphere))} \u2192 {K : JainFirst.Floer.ContinuationData form} \u2192 {lower upper : JainFirst.Floer.ChordInterval \u2192 Set (JainFirst.Pairwise.CobordismFixedBoundaryAmbient (D \u2192 \u2191JainFirst.UnitSphere))} \u2192 {lowerBrane upperBrane : JainFirst.Floer.ChordInterval \u2192 JainFirst.NativeInterface.V2.BraneData (((modelWithCornersSelf \u211d \u2102).prod ((modelWithCornersSelf \u211d (EuclideanSpace \u211d (Fin 2))).prod (modelWithCornersSelf \u211d (EuclideanSpace \u211d (Fin 2))))).prod (JainFirst.Floer.sphereProductModel D)) (JainFirst.Pairwise.CobordismFixedBoundaryAmbient (D \u2192 \u2191JainFirst.UnitSphere))} \u2192 {\u03b4 : \u211d} \u2192 {Pm Pp : JainFirst.Floer.StripData form} \u2192 {L\u2080m L\u2081m L\u2080p L\u2081p : Set (JainFirst.Pairwise.CobordismFixedBoundaryAmbient (D \u2192 \u2191JainFirst.UnitSphere))} \u2192 {Wm Wp : Type} \u2192 [inst_1 : NormedAddCommGroup Wm] \u2192 [inst_2 : NormedSpace \u211d Wm] \u2192 [inst_3 : NormedAddCommGroup Wp] \u2192 [inst_4 : NormedSpace \u211d Wp] \u2192 {Cm : (x : JainFirst.Floer.HamiltonianChord Pm L\u2080m L\u2081m) \u2192 JainFirst.Unconditional.ContinuationBreakingPreglue.ChordFlowCoordinates Pm L\u2080m L\u2081m (\u2191x) Wm} \u2192 {Cp : (x : JainFirst.Floer.HamiltonianChord Pp L\u2080p L\u2081p) \u2192 JainFirst.Unconditional.ContinuationBreakingPreglue.ChordFlowCoordinates Pp L\u2080p L\u2081p (\u2191x) Wp} \u2192 JainFirst.Unconditional.ContinuationBreakingFrames.RetainedMovingBreakingFrames W forward K lower upper lowerBrane upperBrane \u03b4 Pm Pp L\u2080m L\u2081m L\u2080p L\u2081p Cm Cp \u2192 Prop",
+    "type_fingerprint": 905907363
+  },
+  {
+    "kind": "theorem",
+    "level_parameters": [],
+    "module": "JainFirst.Unconditional.ContinuationEnergyConvergence.RetainedFamilies",
+    "name": "JainFirst.Unconditional.ContinuationEnergyConvergence.movingEnergyConvergence",
+    "type": "\u2200 {D : Type} [inst : Fintype D] {rW : \u211d} {hrW : 0 < rW} {W : JainFirst.Pairwise.NativeCylindricalTestWindow hrW} {forward : Bool} {form : TauCeti.SmoothTwoForm (((modelWithCornersSelf \u211d \u2102).prod ((modelWithCornersSelf \u211d (EuclideanSpace \u211d (Fin 2))).prod (modelWithCornersSelf \u211d (EuclideanSpace \u211d (Fin 2))))).prod (JainFirst.Floer.sphereProductModel D)) (JainFirst.Pairwise.CobordismFixedBoundaryAmbient (D \u2192 \u2191JainFirst.UnitSphere))} {K : JainFirst.Floer.ContinuationData form} {lower upper : JainFirst.Floer.ChordInterval \u2192 Set (JainFirst.Pairwise.CobordismFixedBoundaryAmbient (D \u2192 \u2191JainFirst.UnitSphere))} {lowerBrane upperBrane : JainFirst.Floer.ChordInterval \u2192 JainFirst.NativeInterface.V2.BraneData (((modelWithCornersSelf \u211d \u2102).prod ((modelWithCornersSelf \u211d (EuclideanSpace \u211d (Fin 2))).prod (modelWithCornersSelf \u211d (EuclideanSpace \u211d (Fin 2))))).prod (JainFirst.Floer.sphereProductModel D)) (JainFirst.Pairwise.CobordismFixedBoundaryAmbient (D \u2192 \u2191JainFirst.UnitSphere))} {\u03b4 : \u211d} {Pm Pp : JainFirst.Floer.StripData form} {L\u2080m L\u2081m L\u2080p L\u2081p : Set (JainFirst.Pairwise.CobordismFixedBoundaryAmbient (D \u2192 \u2191JainFirst.UnitSphere))} {Wm Wp : Type} [inst_1 : NormedAddCommGroup Wm] [inst_2 : NormedSpace \u211d Wm] [inst_3 : NormedAddCommGroup Wp] [inst_4 : NormedSpace \u211d Wp] {Cm : (x : JainFirst.Floer.HamiltonianChord Pm L\u2080m L\u2081m) \u2192 JainFirst.Unconditional.ContinuationBreakingPreglue.ChordFlowCoordinates Pm L\u2080m L\u2081m (\u2191x) Wm} {Cp : (x : JainFirst.Floer.HamiltonianChord Pp L\u2080p L\u2081p) \u2192 JainFirst.Unconditional.ContinuationBreakingPreglue.ChordFlowCoordinates Pp L\u2080p L\u2081p (\u2191x) Wp} [FiniteDimensional \u211d Wm] [FiniteDimensional \u211d Wp] (T : JainFirst.Unconditional.ContinuationBreakingFrames.RetainedMovingBreakingFrames W forward K lower upper lowerBrane upperBrane \u03b4 Pm Pp L\u2080m L\u2081m L\u2080p L\u2081p Cm Cp), 0 < \u03b4 \u2192 JainFirst.Unconditional.ContinuationPreglueResidual.BreakingRateSuppliers Pm Pp L\u2080m L\u2081m L\u2080p L\u2081p \u03b4 \u2192 JainFirst.Unconditional.ContinuationChordEnds.LimitLevelsComplete K lower upper Pm Pp L\u2080m L\u2081m L\u2080p L\u2081p \u2192 JainFirst.Unconditional.ContinuationBreakingPreglue.NegativeExactCollar K lower upper Pm L\u2080m L\u2081m \u2192 JainFirst.Unconditional.ContinuationBreakingPreglue.PositiveExactCollar K lower upper Pp L\u2080p L\u2081p \u2192 JainFirst.Unconditional.ContinuationEnergyConvergence.MovingEnergyConvergence T",
+    "type_fingerprint": 550698556
+  },
+  {
+    "kind": "definition",
+    "level_parameters": [],
+    "module": "JainFirst.Unconditional.ContinuationEnergyConvergence.SpliceIntegral",
+    "name": "JainFirst.Unconditional.ContinuationEnergyConvergence.leftTruncation",
+    "type": "(\u211d \u00d7 \u211d \u2192 \u211d) \u2192 \u211d \u2192 \u211d \u00d7 \u211d \u2192 \u211d",
+    "type_fingerprint": 2822220699
+  },
+  {
+    "kind": "definition",
+    "level_parameters": [],
+    "module": "JainFirst.Unconditional.ContinuationEnergyConvergence.SpliceIntegral",
+    "name": "JainFirst.Unconditional.ContinuationEnergyConvergence.rightTruncation",
+    "type": "(\u211d \u00d7 \u211d \u2192 \u211d) \u2192 \u211d \u2192 \u211d \u00d7 \u211d \u2192 \u211d",
+    "type_fingerprint": 2822220699
+  },
+  {
+    "kind": "theorem",
+    "level_parameters": [
+      "u_1"
+    ],
+    "module": "JainFirst.Unconditional.ContinuationEnergyConvergence.SpliceIntegral",
+    "name": "JainFirst.Unconditional.ContinuationEnergyConvergence.integral_leftTruncation_tendsto",
+    "type": "\u2200 {\u03b9 : Type u_1} {p : Filter \u03b9} [p.IsCountablyGenerated] {f : \u211d \u00d7 \u211d \u2192 \u211d}, MeasureTheory.Integrable f (MeasureTheory.volume.restrict JainFirst.Floer.openStrip) \u2192 \u2200 {b : \u03b9 \u2192 \u211d}, Filter.Tendsto b p Filter.atTop \u2192 Filter.Tendsto (fun (n : \u03b9) => \u222b (z : \u211d \u00d7 \u211d) in JainFirst.Floer.openStrip, JainFirst.Unconditional.ContinuationEnergyConvergence.leftTruncation f (b n) z) p (nhds (\u222b (z : \u211d \u00d7 \u211d) in JainFirst.Floer.openStrip, f z))",
+    "type_fingerprint": 1417375449
+  },
+  {
+    "kind": "theorem",
+    "level_parameters": [
+      "u_1"
+    ],
+    "module": "JainFirst.Unconditional.ContinuationEnergyConvergence.SpliceIntegral",
+    "name": "JainFirst.Unconditional.ContinuationEnergyConvergence.integral_rightTruncation_tendsto",
+    "type": "\u2200 {\u03b9 : Type u_1} {p : Filter \u03b9} [p.IsCountablyGenerated] {f : \u211d \u00d7 \u211d \u2192 \u211d}, MeasureTheory.Integrable f (MeasureTheory.volume.restrict JainFirst.Floer.openStrip) \u2192 \u2200 {b : \u03b9 \u2192 \u211d}, Filter.Tendsto b p Filter.atBot \u2192 Filter.Tendsto (fun (n : \u03b9) => \u222b (z : \u211d \u00d7 \u211d) in JainFirst.Floer.openStrip, JainFirst.Unconditional.ContinuationEnergyConvergence.rightTruncation f (b n) z) p (nhds (\u222b (z : \u211d \u00d7 \u211d) in JainFirst.Floer.openStrip, f z))",
+    "type_fingerprint": 1157541997
+  },
+  {
+    "kind": "theorem",
+    "level_parameters": [],
+    "module": "JainFirst.Unconditional.ContinuationEnergyConvergence.SpliceIntegral",
+    "name": "JainFirst.Unconditional.ContinuationEnergyConvergence.integrable_of_moving_splice",
+    "type": "\u2200 {f left right : \u211d \u00d7 \u211d \u2192 \u211d}, MeasureTheory.AEStronglyMeasurable f (MeasureTheory.volume.restrict JainFirst.Floer.openStrip) \u2192 MeasureTheory.Integrable left (MeasureTheory.volume.restrict JainFirst.Floer.openStrip) \u2192 MeasureTheory.Integrable right (MeasureTheory.volume.restrict JainFirst.Floer.openStrip) \u2192 \u2200 (a b c B : \u211d), (\u2200 z \u2208 JainFirst.Floer.openStrip, z.1 < c - 1 \u2192 f z = left (z + (a, 0))) \u2192 (\u2200 z \u2208 JainFirst.Floer.openStrip, c + 1 < z.1 \u2192 f z = right (z + (b, 0))) \u2192 (\u2200 z \u2208 JainFirst.Unconditional.ContinuationPreglueResidual.residualWindow c, \u2016f z\u2016 \u2264 B) \u2192 MeasureTheory.Integrable f (MeasureTheory.volume.restrict JainFirst.Floer.openStrip)",
+    "type_fingerprint": 2031711515
+  },
+  {
+    "kind": "theorem",
+    "level_parameters": [
+      "u_1"
+    ],
+    "module": "JainFirst.Unconditional.ContinuationEnergyConvergence.SpliceIntegral",
+    "name": "JainFirst.Unconditional.ContinuationEnergyConvergence.integral_tendsto_of_moving_splice",
+    "type": "\u2200 {\u03b9 : Type u_1} {p : Filter \u03b9} [p.IsCountablyGenerated] {f : \u03b9 \u2192 \u211d \u00d7 \u211d \u2192 \u211d} {left right : \u211d \u00d7 \u211d \u2192 \u211d}, MeasureTheory.Integrable left (MeasureTheory.volume.restrict JainFirst.Floer.openStrip) \u2192 MeasureTheory.Integrable right (MeasureTheory.volume.restrict JainFirst.Floer.openStrip) \u2192 \u2200 (a b c \u03b5 : \u03b9 \u2192 \u211d), Filter.Tendsto (fun (n : \u03b9) => c n - 1 + a n) p Filter.atTop \u2192 Filter.Tendsto (fun (n : \u03b9) => c n + 1 + b n) p Filter.atBot \u2192 Filter.Tendsto \u03b5 p (nhds 0) \u2192 (\u2200\u1da0 (n : \u03b9) in p, MeasureTheory.AEStronglyMeasurable (f n) (MeasureTheory.volume.restrict JainFirst.Floer.openStrip)) \u2192 (\u2200\u1da0 (n : \u03b9) in p, \u2200 z \u2208 JainFirst.Floer.openStrip, z.1 < c n - 1 \u2192 f n z = left (z + (a n, 0))) \u2192 (\u2200\u1da0 (n : \u03b9) in p, \u2200 z \u2208 JainFirst.Floer.openStrip, c n + 1 < z.1 \u2192 f n z = right (z + (b n, 0))) \u2192 (\u2200\u1da0 (n : \u03b9) in p, \u2200 z \u2208 JainFirst.Unconditional.ContinuationPreglueResidual.residualWindow (c n), \u2016f n z\u2016 \u2264 \u03b5 n) \u2192 Filter.Tendsto (fun (n : \u03b9) => \u222b (z : \u211d \u00d7 \u211d) in JainFirst.Floer.openStrip, f n z) p (nhds ((\u222b (z : \u211d \u00d7 \u211d) in JainFirst.Floer.openStrip, left z) + \u222b (z : \u211d \u00d7 \u211d) in JainFirst.Floer.openStrip, right z))",
+    "type_fingerprint": 3595266927
+  },
+  {
+    "kind": "definition",
+    "level_parameters": [],
+    "module": "JainFirst.Unconditional.ContinuationEnergyConvergence.VelocityL2",
+    "name": "JainFirst.Unconditional.ContinuationEnergyConvergence.velocityErrorSq",
+    "type": "{X H M Amb : Type} \u2192 [inst : NormedAddCommGroup X] \u2192 [inst_1 : NormedSpace \u211d X] \u2192 [inst_2 : NormedAddCommGroup Amb] \u2192 [inst_3 : NormedSpace \u211d Amb] \u2192 [inst_4 : TopologicalSpace H] \u2192 {I : ModelWithCorners \u211d X H} \u2192 [inst_5 : MetricSpace M] \u2192 [inst_6 : ChartedSpace H M] \u2192 {incl : TauCeti.SmoothEmbedding I (modelWithCornersSelf \u211d Amb) (\u2191\u22a4) M Amb} \u2192 C(JainFirst.Floer.ChordInterval \u00d7 JainFirst.Floer.ChordInterval, M) \u2192 C(JainFirst.Floer.ChordInterval \u00d7 JainFirst.Floer.ChordInterval, M) \u2192 \u211d \u00d7 \u211d \u2192 \u211d",
+    "type_fingerprint": 537761587
+  },
+  {
+    "kind": "theorem",
+    "level_parameters": [],
+    "module": "JainFirst.Unconditional.ContinuationEnergyConvergence.VelocityL2",
+    "name": "JainFirst.Unconditional.ContinuationEnergyConvergence.velocityErrorSq_aestronglyMeasurable",
+    "type": "\u2200 {X H M Amb : Type} [inst : NormedAddCommGroup X] [inst_1 : NormedSpace \u211d X] [inst_2 : NormedAddCommGroup Amb] [inst_3 : NormedSpace \u211d Amb] [inst_4 : TopologicalSpace H] {I : ModelWithCorners \u211d X H} [inst_5 : MetricSpace M] [inst_6 : ChartedSpace H M] {incl : TauCeti.SmoothEmbedding I (modelWithCornersSelf \u211d Amb) (\u2191\u22a4) M Amb} (q p : C(JainFirst.Floer.ChordInterval \u00d7 JainFirst.Floer.ChordInterval, M)), ContMDiffOn (modelWithCornersSelf \u211d (\u211d \u00d7 \u211d)) I (\u2191\u22a4) (JainFirst.Floer.stripMap q) JainFirst.Floer.closedStrip \u2192 ContMDiffOn (modelWithCornersSelf \u211d (\u211d \u00d7 \u211d)) I (\u2191\u22a4) (JainFirst.Floer.stripMap p) JainFirst.Floer.closedStrip \u2192 MeasureTheory.AEStronglyMeasurable (JainFirst.Unconditional.ContinuationEnergyConvergence.velocityErrorSq q p) (MeasureTheory.volume.restrict JainFirst.Floer.openStrip)",
+    "type_fingerprint": 3997178278
+  },
+  {
+    "kind": "theorem",
+    "level_parameters": [],
+    "module": "JainFirst.Unconditional.ContinuationEnergyConvergence.VelocityL2",
+    "name": "JainFirst.Unconditional.ContinuationEnergyConvergence.exists_integrated_velocity_error_bound",
+    "type": "\u2200 {X H M Amb F : Type} [inst : NormedAddCommGroup X] [inst_1 : NormedSpace \u211d X] [inst_2 : ProperSpace X] [FiniteDimensional \u211d X] [inst_4 : NormedAddCommGroup Amb] [inst_5 : NormedSpace \u211d Amb] [inst_6 : NormedAddCommGroup F] [inst_7 : NormedSpace \u211d F] [inst_8 : ProperSpace (F \u00d7 (\u211d \u00d7 \u211d \u2192L[\u211d] F))] [inst_9 : TopologicalSpace H] {I : ModelWithCorners \u211d X H} [inst_10 : MetricSpace M] [inst_11 : ChartedSpace H M] [inst_12 : IsManifold I (\u2191\u22a4) M] {form : TauCeti.SmoothTwoForm I M} {K : JainFirst.Floer.ContinuationData form} {\u03b4 : \u211d} {lower upper : JainFirst.Floer.ChordInterval \u2192 Set M} {lowerBrane upperBrane : JainFirst.Floer.ChordInterval \u2192 JainFirst.NativeInterface.V2.BraneData I M} {input output : C(JainFirst.Floer.ChordInterval, M)} {incl : TauCeti.SmoothEmbedding I (modelWithCornersSelf \u211d Amb) (\u2191\u22a4) M Amb} (A : JainFirst.Unconditional.ContinuationBreakingFrames.FixedCoefficients incl F), 0 < \u03b4 \u2192 \u2203 C \u2265 0, \u2200 {centre : C(JainFirst.Floer.ChordInterval \u00d7 JainFirst.Floer.ChordInterval, M)} (S : JainFirst.Unconditional.ContinuationBreakingFrames.FramedSectionAt K \u03b4 lower upper lowerBrane upperBrane input output A centre), \u2200 b \u2208 S.tube.region, ContMDiffOn (modelWithCornersSelf \u211d (\u211d \u00d7 \u211d)) I (\u2191\u22a4) (JainFirst.Floer.stripMap (S.tube.map b)) JainFirst.Floer.closedStrip \u2192 ContMDiffOn (modelWithCornersSelf \u211d (\u211d \u00d7 \u211d)) I (\u2191\u22a4) (JainFirst.Floer.stripMap centre) JainFirst.Floer.closedStrip \u2192 MeasureTheory.Integrable (JainFirst.Unconditional.ContinuationEnergyConvergence.velocityErrorSq (S.tube.map b) centre) (MeasureTheory.volume.restrict JainFirst.Floer.openStrip) \u2227 \u222b (z : \u211d \u00d7 \u211d) in JainFirst.Floer.openStrip, JainFirst.Unconditional.ContinuationEnergyConvergence.velocityErrorSq (S.tube.map b) centre z \u2264 C * \u222b (z : \u211d \u00d7 \u211d) in JainFirst.Floer.openStrip, \u2016Real.exp (-\u03b4 * |z.1|) \u2022 \u2191\u2191\u2191b z\u2016 ^ 2",
+    "type_fingerprint": 3868954828
+  },
+  {
+    "kind": "theorem",
+    "level_parameters": [],
+    "module": "JainFirst.Unconditional.ContinuationEnergyConvergence.VelocityL2",
+    "name": "JainFirst.Unconditional.ContinuationEnergyConvergence.tendsto_integrated_velocity_error_zero",
+    "type": "\u2200 {X H M Amb F : Type} [inst : NormedAddCommGroup X] [inst_1 : NormedSpace \u211d X] [inst_2 : ProperSpace X] [FiniteDimensional \u211d X] [inst_4 : NormedAddCommGroup Amb] [inst_5 : NormedSpace \u211d Amb] [inst_6 : NormedAddCommGroup F] [inst_7 : NormedSpace \u211d F] [inst_8 : ProperSpace (F \u00d7 (\u211d \u00d7 \u211d \u2192L[\u211d] F))] [inst_9 : TopologicalSpace H] {I : ModelWithCorners \u211d X H} [inst_10 : MetricSpace M] [inst_11 : ChartedSpace H M] [inst_12 : IsManifold I (\u2191\u22a4) M] {form : TauCeti.SmoothTwoForm I M} {K : JainFirst.Floer.ContinuationData form} {\u03b4 : \u211d} {lower upper : JainFirst.Floer.ChordInterval \u2192 Set M} {lowerBrane upperBrane : JainFirst.Floer.ChordInterval \u2192 JainFirst.NativeInterface.V2.BraneData I M} {input output : C(JainFirst.Floer.ChordInterval, M)} {incl : TauCeti.SmoothEmbedding I (modelWithCornersSelf \u211d Amb) (\u2191\u22a4) M Amb} (A : JainFirst.Unconditional.ContinuationBreakingFrames.FixedCoefficients incl F), 0 < \u03b4 \u2192 \u2200 (centre : \u2115 \u2192 C(JainFirst.Floer.ChordInterval \u00d7 JainFirst.Floer.ChordInterval, M)) (S : (n : \u2115) \u2192 JainFirst.Unconditional.ContinuationBreakingFrames.FramedSectionAt K \u03b4 lower upper lowerBrane upperBrane input output A (centre n)) (b : (n : \u2115) \u2192 \u21a5(JainFirst.NativeInterface.V2.StripW1p \u03b4 (S n).planes 4)), (\u2200 (n : \u2115), b n \u2208 (S n).tube.region) \u2192 (\u2200 (n : \u2115), ContMDiffOn (modelWithCornersSelf \u211d (\u211d \u00d7 \u211d)) I (\u2191\u22a4) (JainFirst.Floer.stripMap ((S n).tube.map (b n))) JainFirst.Floer.closedStrip) \u2192 (\u2200 (n : \u2115), ContMDiffOn (modelWithCornersSelf \u211d (\u211d \u00d7 \u211d)) I (\u2191\u22a4) (JainFirst.Floer.stripMap (centre n)) JainFirst.Floer.closedStrip) \u2192 Filter.Tendsto (fun (n : \u2115) => \u2016b n\u2016) Filter.atTop (nhds 0) \u2192 Filter.Tendsto (fun (n : \u2115) => \u222b (z : \u211d \u00d7 \u211d) in JainFirst.Floer.openStrip, JainFirst.Unconditional.ContinuationEnergyConvergence.velocityErrorSq ((S n).tube.map (b n)) (centre n) z) Filter.atTop (nhds 0)",
+    "type_fingerprint": 1744450853
+  },
+  {
+    "kind": "theorem",
+    "level_parameters": [
+      "u_1",
+      "u_2"
+    ],
+    "module": "JainFirst.Unconditional.ContinuationEnergyConvergence.WeightedL2",
+    "name": "JainFirst.Unconditional.ContinuationEnergyConvergence.lpNorm_smul_four_four_two",
+    "type": "\u2200 {\u03b1 : Type u_1} {V : Type u_2} [inst : MeasurableSpace \u03b1] {\u03bc : MeasureTheory.Measure \u03b1} [inst_1 : NormedAddCommGroup V] [inst_2 : NormedSpace \u211d V] {a : \u03b1 \u2192 \u211d} {f : \u03b1 \u2192 V}, MeasureTheory.MemLp a 4 \u03bc \u2192 MeasureTheory.MemLp f 4 \u03bc \u2192 MeasureTheory.lpNorm (fun (z : \u03b1) => a z \u2022 f z) 2 \u03bc \u2264 MeasureTheory.lpNorm a 4 \u03bc * MeasureTheory.lpNorm f 4 \u03bc",
+    "type_fingerprint": 3025314529
+  },
+  {
+    "kind": "theorem",
+    "level_parameters": [
+      "u_1",
+      "u_2"
+    ],
+    "module": "JainFirst.Unconditional.ContinuationEnergyConvergence.WeightedL2",
+    "name": "JainFirst.Unconditional.ContinuationEnergyConvergence.integral_sq_norm_eq_lpNorm_sq",
+    "type": "\u2200 {\u03b1 : Type u_1} {V : Type u_2} [inst : MeasurableSpace \u03b1] {\u03bc : MeasureTheory.Measure \u03b1} [inst_1 : NormedAddCommGroup V] {f : \u03b1 \u2192 V}, MeasureTheory.MemLp f 2 \u03bc \u2192 \u222b (z : \u03b1), \u2016f z\u2016 ^ 2 \u2202\u03bc = MeasureTheory.lpNorm f 2 \u03bc ^ 2",
+    "type_fingerprint": 3358905145
+  },
+  {
+    "kind": "theorem",
+    "level_parameters": [],
+    "module": "JainFirst.Unconditional.ContinuationEnergyConvergence.WeightedL2",
+    "name": "JainFirst.Unconditional.ContinuationEnergyConvergence.inverseWeight_memLp_four",
+    "type": "\u2200 {\u03b4 : \u211d}, 0 < \u03b4 \u2192 MeasureTheory.MemLp (fun (z : \u211d \u00d7 \u211d) => Real.exp (-\u03b4 * |z.1|)) 4 (MeasureTheory.volume.restrict JainFirst.Floer.openStrip)",
+    "type_fingerprint": 932195108
+  },
+  {
+    "kind": "theorem",
+    "level_parameters": [],
+    "module": "JainFirst.Unconditional.ContinuationEnergyConvergence.WeightedL2",
+    "name": "JainFirst.Unconditional.ContinuationEnergyConvergence.unweightedStripJet_lpNorm_le",
+    "type": "\u2200 {V : Type} [inst : NormedAddCommGroup V] [inst_1 : NormedSpace \u211d V] {\u03b4 : \u211d}, 0 < \u03b4 \u2192 \u2200 (planes : Bool \u2192 \u211d \u2192 Submodule \u211d V) (b : \u21a5(JainFirst.NativeInterface.V2.StripW1p \u03b4 planes 4)), MeasureTheory.lpNorm (fun (z : \u211d \u00d7 \u211d) => Real.exp (-\u03b4 * |z.1|) \u2022 \u2191\u2191\u2191b z) 2 (MeasureTheory.volume.restrict JainFirst.Floer.openStrip) \u2264 MeasureTheory.lpNorm (fun (z : \u211d \u00d7 \u211d) => Real.exp (-\u03b4 * |z.1|)) 4 (MeasureTheory.volume.restrict JainFirst.Floer.openStrip) * \u2016b\u2016",
+    "type_fingerprint": 1197566393
+  },
+  {
+    "kind": "theorem",
+    "level_parameters": [],
+    "module": "JainFirst.Unconditional.ContinuationEnergyConvergence.WeightedL2",
+    "name": "JainFirst.Unconditional.ContinuationEnergyConvergence.exists_unweightedStripJet_lpNorm_le",
+    "type": "\u2200 {V : Type} [inst : NormedAddCommGroup V] [inst_1 : NormedSpace \u211d V] {\u03b4 : \u211d}, 0 < \u03b4 \u2192 \u2203 C > 0, \u2200 (planes : Bool \u2192 \u211d \u2192 Submodule \u211d V) (b : \u21a5(JainFirst.NativeInterface.V2.StripW1p \u03b4 planes 4)), MeasureTheory.lpNorm (fun (z : \u211d \u00d7 \u211d) => Real.exp (-\u03b4 * |z.1|) \u2022 \u2191\u2191\u2191b z) 2 (MeasureTheory.volume.restrict JainFirst.Floer.openStrip) \u2264 C * \u2016b\u2016",
+    "type_fingerprint": 2661888407
+  },
+  {
+    "kind": "theorem",
+    "level_parameters": [],
+    "module": "JainFirst.Unconditional.ContinuationEnergyConvergence.WeightedL2",
+    "name": "JainFirst.Unconditional.ContinuationEnergyConvergence.tendsto_unweightedStripJet_lpNorm_zero",
+    "type": "\u2200 {V : Type} [inst : NormedAddCommGroup V] [inst_1 : NormedSpace \u211d V] {\u03b4 : \u211d}, 0 < \u03b4 \u2192 \u2200 (planes : \u2115 \u2192 Bool \u2192 \u211d \u2192 Submodule \u211d V) (b : (n : \u2115) \u2192 \u21a5(JainFirst.NativeInterface.V2.StripW1p \u03b4 (planes n) 4)), Filter.Tendsto (fun (n : \u2115) => \u2016b n\u2016) Filter.atTop (nhds 0) \u2192 Filter.Tendsto (fun (n : \u2115) => MeasureTheory.lpNorm (fun (z : \u211d \u00d7 \u211d) => Real.exp (-\u03b4 * |z.1|) \u2022 \u2191\u2191\u2191(b n) z) 2 (MeasureTheory.volume.restrict JainFirst.Floer.openStrip)) Filter.atTop (nhds 0)",
+    "type_fingerprint": 2529088183
+  },
+  {
+    "kind": "theorem",
+    "level_parameters": [],
+    "module": "JainFirst.Unconditional.ContinuationEnergyConvergence.WeightedL2",
+    "name": "JainFirst.Unconditional.ContinuationEnergyConvergence.tendsto_unweightedStripJet_sq_zero",
+    "type": "\u2200 {V : Type} [inst : NormedAddCommGroup V] [inst_1 : NormedSpace \u211d V] {\u03b4 : \u211d}, 0 < \u03b4 \u2192 \u2200 (planes : \u2115 \u2192 Bool \u2192 \u211d \u2192 Submodule \u211d V) (b : (n : \u2115) \u2192 \u21a5(JainFirst.NativeInterface.V2.StripW1p \u03b4 (planes n) 4)), Filter.Tendsto (fun (n : \u2115) => \u2016b n\u2016) Filter.atTop (nhds 0) \u2192 Filter.Tendsto (fun (n : \u2115) => \u222b (z : \u211d \u00d7 \u211d) in JainFirst.Floer.openStrip, \u2016Real.exp (-\u03b4 * |z.1|) \u2022 \u2191\u2191\u2191(b n) z\u2016 ^ 2) Filter.atTop (nhds 0)",
+    "type_fingerprint": 1238080327
+  }
+]

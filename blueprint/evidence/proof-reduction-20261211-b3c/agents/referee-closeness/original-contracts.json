@@ -1,0 +1,113 @@
+{
+  "continuation-homotopies--parameter-equation-passage": {
+    "status": "open",
+    "legacyId": "continuation-homotopies",
+    "group": "Replacing one edge",
+    "paper": "s31",
+    "paperLabel": "§3.1",
+    "id": "continuation-homotopies--parameter-equation-passage",
+    "title": "Pass the homotopy equation to its limits",
+    "statement": "For every sequence (τ_k, u_k) of native solutions of H_τ between fixed complete chords with bounded energy, every sequence of shifts a_k along which the shifted data H_{τ_k}(· + a_k) converge to a limit datum, and every finite set Z ⊂ ℂ off which the shifted maps eventually have energy below ħ on some disc around every point: some subsequence of the shifted maps converges locally uniformly on the closed strip minus Z, and every such limit is smooth there up to both boundary lines, satisfies the Floer equation and the boundary conditions of the limit datum off Z, and is the limit in all chart derivatives locally uniformly off Z.",
+    "needs": [
+      "continuation-homotopies--parameter-small-energy",
+      "continuation-homotopies--parameter-confinement",
+      "continuation-analysis--parameter-data",
+      "continuation-regularity"
+    ],
+    "files": [
+      "JainFirst/Floer/ContinuationCore.lean",
+      "JainFirst/Pairwise/NativeRelativeContinuationMovingJets.lean",
+      "JainFirst/Pairwise/NativeRelativeContinuationMovingRelative.lean",
+      "JainFirst/Pairwise/HamiltonianImageContinuationChartCompactness.lean",
+      "JainFirst/Pairwise/HamiltonianImageContinuationEndWindows.lean"
+    ],
+    "evidence": "Open. Formed with ContinuationStrip (JainFirst/Floer/ContinuationCore.lean) of H_τ. The family H_{τ,c} is the Open action continuation-analysis--parameter-data (held by another session); its published candidate is NativeRelativeContinuationMoving.translatedData (JainFirst/Pairwise/NativeRelativeContinuationMovingRelative.lean) with the track lowerTrack (JainFirst/Pairwise/NativeRelativeContinuationMovingTracks.lean). Available: uniform convergence of all local Hamiltonian jets on both translated windows to the selected members (translatedData_left_uniform_jets, translatedData_right_uniform_jets, JainFirst/Pairwise/NativeRelativeContinuationMovingJets.lean); the exact autonomous middle and tails (translatedData_exact_middle, translatedData_exact_tails, JainFirst/Pairwise/NativeRelativeContinuationMovingRelative.lean); interior chart subsequences for one fixed datum (exists_continuationChart_subseq_off_finset, JainFirst/Pairwise/HamiltonianImageContinuationChartCompactness.lean); exact ordinary middle windows of the baseline round trip (eventually_cylindricalContinuationRoundTrip_ordinary_middle_window, JainFirst/Pairwise/HamiltonianImageContinuationEndWindows.lean). Missing: the passage for the varying data H_{τ_k} up to the moving boundary.",
+    "assumptions": "Retain the selected H_{τ,c*}, its full tracks, endpoints and compact confinement window. Convergence of shifted data means local smooth convergence of the equation coefficients and the actual boundary slices, with their local straightening charts. If τ_k tends to a finite τ∞ and a_k tends to a finite a, the shifted limit datum is H_{τ∞}(s+a,t), with the correspondingly shifted track. At infinite neck, bounded offsets from the two windows give the correspondingly translated selected K₁ or K₂. Recenter these limit maps by the same offsets before calling them native H_{τ∞}, K₁ or K₂ strips. Shifts diverging from both transition windows give the exact intermediate or exterior autonomous datum. Use the extracted subsequence throughout; no whole-sequence convergence or replacement datum is asserted."
+  },
+  "continuation-homotopies--parameter-convergence-topology": {
+    "status": "open",
+    "legacyId": "continuation-homotopies",
+    "group": "Replacing one edge",
+    "paper": "s31",
+    "paperLabel": "§3.1",
+    "id": "continuation-homotopies--parameter-convergence-topology",
+    "title": "Realize the homotopy convergence relation topologically",
+    "statement": "On the set of unbroken index-zero parametric solutions with τ ≥ 0, together with the composition and interior end-breaking configurations, construct a metrizable topology extending the native topology of the unbroken solutions whose convergence to each listed point is exactly the retained strip-level convergence, with the prescribed parameter limits, canonically recentered component maps, energy convergence and original class attachment.",
+    "needs": [
+      "continuation-homotopies--parameter-chain-index-identity",
+      "continuation-homotopies--parameter-unbroken-convergence",
+      "continuation-homotopies--parameter-limit-energy",
+      "continuation-analysis--endpoint-compactness",
+      "continuation-maps--level-class-conservation",
+      "continuation-maps--chain-index-identity",
+      "continuation-maps--fixed-index-energy"
+    ],
+    "files": [
+      "JainFirst/Floer/ContinuationCore.lean",
+      "JainFirst/Pairwise/NativeSelectedContinuationRegularityData.lean"
+    ],
+    "evidence": "Open. ContinuationStrip in JainFirst/Floer/ContinuationCore.lean supplies the native solutions, and RetainedNativeChart in JainFirst/Pairwise/NativeSelectedContinuationRegularityData.lean exhibits the fixed-family native map topology through local zero homeomorphisms. No cited declaration constructs the homotopy compactification topology. A list of extracted levels and sequential limit types does not alone give that topology or Hausdorffness. The reconciled direct deduction preserves every current same-data prerequisite and every surviving contract, including PR233's checked-application interfaces. See evidence/proof-reduction-abd9/reconciled-summary.md. Exact deductions on the original supplied objects replace the retired applications: continuation-maps--unbroken-limit-convergence. Every original unproved supplier remains; no witness, weight, norm, full chord carrier or actual operator is replaced. See evidence/proof-reduction-7cbd/README.md and the archived complete original contracts. Use the exact original finite index budget: central index is nonnegative, every retained nonstationary autonomous level has positive index, and the unchanged original bubble-exclusion/class/index inputs force a single index-zero central level. The original extraction, actual-index attachment, full collared class conservation and energy suppliers remain. See blueprint/evidence/proof-reduction-0afad/direct-review.md.",
+    "assumptions": "Use precisely the carrier classified by continuation-homotopies--index-zero-boundary-classification. Quotient only the autonomous component of an end-breaking configuration by its translation, or use its already fixed representative with proved representative independence. Do not quotient continuation components or translate an entire H_tau strip. Prove uniqueness of the represented limit and the agreement with the native interior topology. This action does not assume recovery collars or a manifold-with-boundary structure; those occur downstream."
+  },
+  "continuation-homotopies--end-breaking-uniform-frames": {
+    "status": "open",
+    "legacyId": "continuation-homotopies",
+    "group": "Replacing one edge",
+    "paper": "s31",
+    "paperLabel": "§3.1",
+    "id": "continuation-homotopies--end-breaking-uniform-frames",
+    "title": "Frame the end-breaking preglues uniformly in the neck",
+    "statement": "For each retained end-breaking configuration e=(v,w,τ₀), construct, for all sufficiently large R, a restored equation F_{e,R}: X_{e,R} × (-η_e,η_e) → Y_{e,R} on a fixed state source for that R, with η_e > 0 independent of R and τ₀+σ > 0. Its physical readback is the H_{τ₀+σ} residual of T_{e,R,σ}(x), where T_{e,R,σ} is a boundary-compatible tube and T_{e,R,0}(0)=U_{e,R}. The retained frame and tube bounds are uniform in R and σ.",
+    "needs": [
+      "continuation-homotopies--end-breaking-preglue-error"
+    ],
+    "files": [
+      "JainFirst/Pairwise/NativeRelativeContinuationMovingRelative.lean",
+      "JainFirst/Pairwise/NativeRelativeContinuationMovingTracks.lean"
+    ],
+    "evidence": "Open. The relative family H_{τ,c} is supplied by the Proved action continuation-analysis--parameter-data; its retained moving constructor is NativeRelativeContinuationMoving.translatedData (JainFirst/Pairwise/NativeRelativeContinuationMovingRelative.lean) with the track lowerTrack (JainFirst/Pairwise/NativeRelativeContinuationMovingTracks.lean). The ordinary-stage version is strip-gluing--stage-uniform-frames. Missing: parametric restored equations at the end-breaking preglues. Construct the still-Open sigma tube exactly as relativeMovingTube W forward S_R tau0 (tau0+sigma), with 0<eta<=min(1/2,tau0/2), using the original sigma-zero FramedSectionAt at the original preglue. Retain its source completion, trace planes, reader, radius, regional set and exp(delta*abs(s)) norm. Its inverse frame is the actual gauge chain rule. Use the generic original-readout coefficients and relative section plus the original nonzero centre residual, without a centre-solution premise. The gauge and inverse are identity for every target point near abs(s)>=abs(tau0)+3; smoothness on their fixed compact source/profile support gives all finite-order bounds independent of R. Increase the already permitted R threshold to place the original translated compact phase test in this identity region. All original frame, inverse, remainder, continuity, phase and uniformity requirements remain. This fixes a witness of an unconstructed existential; it does not identify an arbitrary supplied tube with this gauge. See blueprint/evidence/proof-reduction-980c/end-breaking-energy-review.md. The preceding witness choice uses the existing generic nonsolution-centre relative tube and coefficient constructions. No original frame estimate, phase condition, source norm or uniformity requirement is removed. See blueprint/evidence/proof-reduction-980c/end-breaking-energy-review.md. In this existing existential construction, choose one positive tubular radius and one smooth physical readout by exists_uniformCompactNativeTube_natural BEFORE every neck and before selecting C. Use the original compact feature set, actual spliced transports, original boundary embeddings and prescribed planar shear. The same original weighted completion, source/target norms, all region and boundary laws and every required uniform estimate remain this action's obligations; no continuity conclusion is added as a premise. Keep the actual nonzero preglue residual in the restored equation. All later constructions use this one chosen tube family. At sigma zero use that common-readout tube S_R; retain the previously specified relativeMovingTube W forward S_R tau0 (tau0+sigma), its original sigma interval, core, region and exact map. This does not replace an already selected tube or correction. With this explicit initial witness choice, the original continuous frame and weighted source-gauge estimates imply physical-map continuity by the existing generic readout argument. Those estimates and the original nonlinear residual construction remain Open. See blueprint/evidence/proof-reduction-0afad-final/native-continuity-review.md.",
+    "assumptions": "Retain the selected H, weight δ, configuration, autonomous representative and preglue. The σ-dependent moving boundary must be trivialized into X_{e,R} before differentiating in (x,σ); a family of different source spaces is not a map on X_{e,R} × ℝ. The trivialization is fixed near the phase-test support on the autonomous tail. Use the original completion and weighted-residual conventions of continuation-analysis--parameter-sections, explicitly recording the weight multiplier and every norm transport. All subsequent restored maps mean T_{e,R,σ}(x), including their σ dependence."
+  },
+  "continuation-homotopies--end-breaking-preglue-closeness": {
+    "status": "open",
+    "legacyId": "continuation-homotopies",
+    "group": "Replacing one edge",
+    "paper": "s31",
+    "paperLabel": "§3.1",
+    "id": "continuation-homotopies--end-breaking-preglue-closeness",
+    "title": "Compare normalized end limits with their retained tubes",
+    "statement": "For every sequence converging to a retained end-breaking configuration e, with the necks R_k supplied by continuation-homotopies--end-breaking-slice-closeness and σ_k=τ_k-τ₀, the supremum distance on the compactified square between its native map w_k and T_{e,R_k,σ_k}(0) tends to zero.",
+    "needs": [
+      "continuation-homotopies--end-breaking-phase-slice",
+      "transverse-test-image--continuation-weight",
+      "continuation-homotopies--parameter-convergence-topology"
+    ],
+    "files": [
+      "JainFirst/Pairwise/NativeRelativeContinuationMovingRelative.lean",
+      "JainFirst/Pairwise/NativeRelativeContinuationMovingTracks.lean"
+    ],
+    "evidence": "Open. translatedData and lowerTrack in JainFirst/Pairwise/NativeRelativeContinuationMovingRelative.lean and JainFirst/Pairwise/NativeRelativeContinuationMovingTracks.lean determine the actual varying equation and boundary slices. Local convergence to the two levels does not itself give the required supremum estimate on the whole compactified strip. Same-witness direct deductions and unchanged unfinished producers: blueprint/evidence/native-proof-simplification-round2-20261210/mathematics.md. Apply the accepted raw-map normalization to the same original H sequence and fixed physical phase supplied by its unchanged phase-slice action. The theorem needs only compact end-window value convergence, so varying tau causes no new premise and sigma_k=tau_k-tau_0 is unchanged. Phase zero and the original phase domain hold eventually, which is exactly what this limiting supremum statement and every later asymptotic consumer uses. No assertion is made for an arbitrary finite prefix. The phase construction, topology and this whole-strip estimate remain Open. See blueprint/evidence/proof-reduction-0afad/direct-review.md.",
+    "assumptions": "Use the same H, configuration, phase-normalized necks and σ-dependent tube family. Establish control across the splice, the entire separating neck and both outer tails. The central continuation component is not translated. Weighted coordinate membership is a separate conclusion. Use the SAME metrizable topology of parameter-convergence-topology. Compactness is the retained-extraction/finite-tagged-face deduction in blueprint/evidence/native-proof-simplification-round2-20261210/mathematics.md. Early density or a boundary atlas is not assumed; the required actual endpoint collars and parameter-boundary-topology supply those later. No topology or extraction producer is enlarged."
+  },
+  "continuation-homotopies--composition-closeness": {
+    "status": "open",
+    "legacyId": "continuation-homotopies",
+    "group": "Replacing one edge",
+    "paper": "s31",
+    "paperLabel": "§3.1",
+    "id": "continuation-homotopies--composition-closeness",
+    "title": "Compare composition limits with the retained preglues",
+    "statement": "For every composition pair b and every sequence (τ_k,w_k) converging to b in the retained compactification, τ_k tends to infinity and the supremum distance on the compactified square between w_k and the literal retained preglue U_{b,τ_k} tends to zero.",
+    "needs": [
+      "continuation-homotopies--composition-uniform-frames",
+      "transverse-test-image--continuation-weight",
+      "continuation-homotopies--parameter-convergence-topology"
+    ],
+    "files": [
+      "JainFirst/Floer/ContinuationCore.lean",
+      "JainFirst/Pairwise/NativeRelativeContinuationMovingRelative.lean"
+    ],
+    "evidence": "Open. The physical preglues are those of continuation-homotopies--composition-preglue over translatedData and lowerTrack in JainFirst/Pairwise/NativeRelativeContinuationMovingRelative.lean and JainFirst/Pairwise/NativeRelativeContinuationMovingTracks.lean. Local convergence on fixed windows does not yet prove this global supremum estimate. Same-witness direct deductions and unchanged unfinished producers: blueprint/evidence/native-proof-simplification-round2-20261210/mathematics.md. The reconciled direct deduction preserves every current same-data prerequisite and every surviving contract, including PR233's checked-application interfaces. See evidence/proof-reduction-abd9/reconciled-summary.md.",
+    "assumptions": "Use the same H_{τ,c*}, preglues and physical window placements. No translation of the full strip or adjustment of τ_k is allowed. Prove control on both transition regions, the entire intervening neck and both outer tails. Weighted coordinate membership and the converse equation are separate inputs. Use the SAME metrizable topology of parameter-convergence-topology. Compactness is the retained-extraction/finite-tagged-face deduction in blueprint/evidence/native-proof-simplification-round2-20261210/mathematics.md. Early density or a boundary atlas is not assumed; the required actual endpoint collars and parameter-boundary-topology supply those later. No topology or extraction producer is enlarged."
+  }
+}

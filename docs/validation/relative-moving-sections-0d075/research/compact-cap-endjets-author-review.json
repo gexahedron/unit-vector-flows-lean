@@ -1,0 +1,123 @@
+{
+  "schema": "jain-relative-moving-sections-source-author-review-v1",
+  "status": "Uncompiled research source; outside active manifest; no Fredholm acceptance or exact-L certificate claimed.",
+  "path": "docs/validation/relative-moving-sections-0d075/research/compact-cap-endjets-author-review.json",
+  "source": {
+    "path": "docs/validation/relative-moving-sections-0d075/research/NativeRelativeContinuationSectionCompactCapEndJets.lean",
+    "canonical_module": "JainFirst.Pairwise.NativeRelativeContinuationSectionCompactCapEndJets",
+    "git_sha": "eb4eb60f58288f2a5b4cd260365ca3e5061dd906",
+    "sha256": "5a20a18c10dc821e1928f2dc239d6f2206039d38126da0490055b6ef1b472d34",
+    "utf8_bytes": 7941,
+    "line_count": 145,
+    "upload_readback_exact": true
+  },
+  "purpose": "Remove the concrete fixed-cap restriction from the full physical feature/end-background estimate, retaining the cap R actually selected before construction of the compact relative chart.",
+  "public_api": [
+    {
+      "kind": "definition",
+      "name": "compactContinuationFrozenFeatureAt",
+      "contract": "The original entire frozen physical feature with first coordinate -(R+1) on the negative/output end and R+1 on the positive/input end; the transverse coordinate, full physical endpoint and full frame matrix are unchanged."
+    },
+    {
+      "kind": "theorem",
+      "name": "compactContinuation_fullFeatureJet_at",
+      "contract": "For any R>=0 and the original compactified length realizing continuationBoundedLength R, original strip end jets and actual frame end jets imply smoothness and FullChordJet convergence of the complete actual feature to the same-cap frozen feature."
+    },
+    {
+      "kind": "theorem",
+      "name": "compactContinuation_background_closed_at",
+      "contract": "The actual coefficient background, if it is the same feature and its full within derivative on the closed strip, converges on the full closed width [0,1] to closedFrozenFeatureJet of the same-cap frozen profile."
+    }
+  ],
+  "exact_proof_reuse": {
+    "original_source": {
+      "git_sha": "d047afa72cad051120cc3f036b9d33358078b3b8",
+      "sha256": "4f89d49f5de7d637bb94138e4ebc802d8c579f7c060f175baec6c66fc68490dd",
+      "bytes": 9168,
+      "declaration": "compactContinuation_fullFeatureJet"
+    },
+    "generic_clock_supplier": {
+      "git_sha": "0bee08ba1d29e2e312797c7723838c2a489f9839",
+      "sha256": "5cffd51cf67eff044945067ff0cc8b71fe6591a778ba5c1dff9835516bbf046f",
+      "bytes": 2216,
+      "declaration": "fullChordJet_continuationBoundedLength"
+    },
+    "comparison": {
+      "exact_old_proof_after_reversing_scoped_cap_generalization": true,
+      "old_theorem_bytes": 3685,
+      "old_theorem_sha256": "1bcedcf4ae0f12f230deacbde7e966c41845fc48f4e0f54a3e64150954a0131c",
+      "no_sorry_admit_axiom": true
+    },
+    "scoped_changes": [
+      "Add R and hR : 0 <= R.",
+      "Replace continuationBoundedLength1 by continuationBoundedLengthR.",
+      "Replace frozen first clock values +/-2 by +/-(R+1).",
+      "Use the already arbitrary-R clock jet theorem and remove the special arithmetic simplification1+1=2.",
+      "Rename the new frozen feature and full-feature declaration to avoid mutating the original sources."
+    ],
+    "invariant_body": "All original transverse-clock, full-chord, ambient-map and frame-matrix product-jet proof steps are unchanged.",
+    "background_supplier": "The third declaration directly applies existing FullChordJet.background_closed_eventually_norm_le to the new complete feature jet and unchanged actual background identity."
+  },
+  "preserved_mathematics": {
+    "original_map_and_endpoints": true,
+    "full_transverse_derivative": true,
+    "original_frame": true,
+    "original_end_rate": true,
+    "no_new_decay_rate_or_estimate_assumed": true,
+    "no_new_weight": true,
+    "no_Hamiltonian_or_equation_change": true,
+    "arbitrary_ContinuationData": true,
+    "no_stationary_or_boundary_embedding_regularizer_assumed": true
+  },
+  "relation_to_remaining_gap": {
+    "actual_relative_cap": "R = |p0.1| + 2; this theorem accepts that exact nonnegative cap.",
+    "frozen_endpoint_clocks": "-(|p0.1|+3) and |p0.1|+3, lying on the already established exact source tails.",
+    "current_attachment_limit": "The new theorem still takes the actual frame end jets. Existing compactRetainedFrameJet_of_nativeEnd supplies them from the original retained certified transport; that transport must still be retained at the richer compact producer before it is erased.",
+    "other_unfinished_items": [
+      "Arbitrary-source-clock normalized frozen coefficient/end attachment for the same G/F.",
+      "The frozen single-ContinuationData coefficient interface into the existing signed-frame Fredholm engine.",
+      "The final proof of closed range and finite-dimensional kernel of the literal P.linearization."
+    ],
+    "report_pin": {
+      "git_sha": "7a22c7ec6ba8a7020d2285a574d768865d74bc12",
+      "sha256": "5e691b77f8718e9769edc3d0240b642ba23d04ea592acb06266b3b5f15a94849"
+    },
+    "no_conditional_atlas_used_as_operator_proof": true
+  },
+  "direct_imports": [
+    {
+      "canonical_module": "JainFirst.Pairwise.NativeSelectedContinuationFredholmCompactFeatureJet",
+      "git_sha": "d047afa72cad051120cc3f036b9d33358078b3b8",
+      "sha256": "4f89d49f5de7d637bb94138e4ebc802d8c579f7c060f175baec6c66fc68490dd",
+      "bytes": 9168
+    },
+    {
+      "canonical_module": "JainFirst.Native.StripAnalysis.TailC1Composition",
+      "git_sha": "d012891f6a53bfa2e41b01ce2ba50cefb7647d2c",
+      "sha256": "85a15c3f0513bdc0c29144a6a2b7038e66debf66748b9e18fcc8dd2ff220af3c",
+      "bytes": 7789
+    },
+    {
+      "canonical_module": "JainFirst.Floer.StripDomain",
+      "git_sha": "62cb92abf9466078052440dff701bfe872ce5452",
+      "sha256": "838141116f23eb85b7ba97d6c3c346008fd9a7091818b65c5b822a1e88d22b93",
+      "bytes": 2554
+    }
+  ],
+  "dependency_status": "Source identities are pinned. No physical cache qualification, compiler invocation or receipt for this new root is claimed.",
+  "validation": {
+    "raw_git_sha_and_sha256_readback_exact": true,
+    "source_comparison": {
+      "exact_old_proof_after_reversing_scoped_cap_generalization": true,
+      "old_theorem_bytes": 3685,
+      "old_theorem_sha256": "1bcedcf4ae0f12f230deacbde7e966c41845fc48f4e0f54a3e64150954a0131c",
+      "no_sorry_admit_axiom": true
+    },
+    "no_compiler_run": true,
+    "independent_review": "Exact candidate sent to claims_scout; pending at author-report creation.",
+    "active_sources_changed": false,
+    "peer_sources_changed": false,
+    "refs_or_manifests_changed": false
+  },
+  "paper_scope": "No paper mismatch found. This closes a source-level arbitrary-cap jet adapter only; the entire parameter-sections action remains Open."
+}

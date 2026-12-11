@@ -1,0 +1,99 @@
+{
+  "schema": "b88d-original-frozen-coefficient-labels-independent-source-review-v1",
+  "verdict": "PASS_FORWARD_TRANSPORT_MATHEMATICS_AND_SOURCE_API_REVIEW_ONLY",
+  "candidate_blob": "24cd545910a56b6228ff47cd43a1a2e63e9101d9",
+  "intended_origin": "JainFirst.Unconditional.ContinuationLevelClass.OriginalFrozenCoefficientLabels",
+  "scope": {
+    "public_theorems": 6,
+    "public_definitions": 4,
+    "transport_direction": "Forward inclusion pushforward only.",
+    "stronger_original_contract_proved": false,
+    "injectivity_or_inverse_of_label_inclusion_proved": false,
+    "current_parent24_scope_modified": false
+  },
+  "principal_qualification": "This file identifies the common-coefficient class with the pushforward of the original frozen class while preserving the original maps. Arbitrary inclusion of boundary labels need not induce an injective homology/opcycle map. Equality after this pushforward alone does not recover the action's required original/collared relative-class equality. An exact compatible collar/index-class identification or other justified recovery remains a separate requirement.",
+  "primary_sources": [
+    {
+      "blob": "1d3d9b8a84ab9fd29fb6178e1c57fafb23ba9232",
+      "path": "JainFirst/Floer/Cards/PolygonMapDisc.lean",
+      "use": "The exact map_disc naturality square already identifies polygon disc pushforward with the ordinary relative-homology pair map."
+    },
+    {
+      "blob": "b24d2a28e22c9a354cccfceef9a2d8463409dd1e",
+      "path": "JainFirst/Floer/Cards/PolygonMapCore.lean",
+      "use": "map is opcyclesMap of the actual mapArrowHom cone morphism. Its private mapComplex is accessible through the explicit import all, and map_ofChains uses the exact same inrX_mapArrowHom_f equation."
+    },
+    {
+      "blob": "bd0bb2257d6534ed9ae069edb0be5d0c8f4d26ef",
+      "path": "JainFirst/RelativeEvaluationCore.lean",
+      "use": "PolygonClass is degree-two opcycles of the labelled cone; absolute is homologyMap(inr) followed by homologyι, and disc uses the same actual pair comparison. Explicit import all provides the relevant bodies/private helpers."
+    },
+    {
+      "blob": "940653ddac07fb7783a6bc071c1b116d7805a19a",
+      "path": "JainFirst/RelativeLineWindingNaturality.lean",
+      "use": "Confirmed the existing TopPair.singularHomologyMap_comp API and compositional direction from a compiled repository use."
+    },
+    {
+      "blob": "c8a679248bca889695154ad2851c839c56ef8e69",
+      "path": "JainFirst/Floer/Disc.lean",
+      "use": "Disc fields, exposed pairMap and relClass definitions, complexOrientedDiskClass, area and IsHolomorphic. Boundary-label membership does not enter the underlying map, differential equation, area or nonconstant witness."
+    },
+    {
+      "blob": "bb89ef1fc3329b5706a106cf8f4b340461d60140",
+      "path": "JainFirst/Unconditional/ContinuationBubbles/NativeBubblePayload.lean",
+      "use": "Original sphere/disc constructors retain the same D,p,map,nonconstant/positive-area witnesses; attachmentValue is sphere infinity or disc1."
+    },
+    {
+      "blob": "b2f22258c72bdc6fc4568ff683efb997a4f196a3",
+      "path": "JainFirst/Unconditional/ContinuationBubbles/FrozenPayloadGapRebase.lean",
+      "use": "Affine sphere/Cayley-disc maps and native domains are literal functions of the original payload, so readback is unchanged by boundary membership widening."
+    },
+    {
+      "blob": "470b5c5f1cf9d9d20485f7a59e3097f08ae13e39",
+      "path": "JainFirst/Unconditional/ContinuationBubbles/ContinuationBubblePaperClassData.lean",
+      "use": "Exact frozenLabelledClass cases and frozenNodeClass definition. Disc sides keep their Boolean label; the original sphere class enters through the established lower-relative projection."
+    },
+    {
+      "blob": "c50d39cbc0b6dffb7fa24c6c051497a74c5565c1",
+      "path": "JainFirst/Unconditional/ContinuationLevelClass/InteriorNativeSpherePayloadClass.lean",
+      "use": "Already established equality between the original native sphere class and the literal absolute class of the same oriented physical sphere."
+    }
+  ],
+  "proof_review": {
+    "absolute_naturality": "The chain-level square inr(L) followed by mapComplex equals ambient chainComplexMap(f) followed by inr(A). Its component equation is the exact primary inrX_mapArrowHom_f used in PolygonMapCore. Applying homology functoriality and homologyι_naturality gives the stated square in PolygonClass. The direction of the homologyMap_comp rewrites is correct on the displayed calc expressions.",
+    "identity_absolute": "Specializing the ambient map and label function to identity retains the same ambient homology element. Functorial identity simplification removes chainComplexMap/id and homologyMap/id; it asserts only equality of their images in the enlarged coefficient target.",
+    "disc_definition": "coefficientBoundary copies toFun and smooth verbatim and composes the original boundary proof with L⊆A. It does not apply a target retraction or source reparametrization.",
+    "disc_class": "The same oriented disk pairMap composed with the inclusion of pairs equals the widened disc's pairMap, by extensionality of the identical maps. The relative class therefore follows by TopPair.singularHomologyMap_comp and evaluation on the unchanged complexOrientedDiskClass. The exposed Disc definitions support the requested unfolding.",
+    "boolean_labels": "coefficientStripLabelInclusion is the identity on the two Boolean labels with separate lower/upper set inclusions. It does not identify the labels, even if their underlying subsets coincide.",
+    "payload_definition": "The sphere branch retains s,hn,ha exactly. Each disc branch retains top,hp,the underlying smooth map,holomorphic proof,nonconstant witness and positive-area witness, changing only the boundary-membership field. The frozen equation still uses the same D and p.",
+    "readback": "The four readback equalities are definitional on each constructor: identical affineMap,affineDomain,attachmentValue and area. These preserve the original physical payload data, without asserting an analytic forest with new root labels has been constructed.",
+    "frozen_class": "For spheres, the existing literal-absolute theorem reduces both labelled classes to the same sphere homology element, then absolute naturality applies. For each disc side, existing map_disc naturality followed by coefficientBoundary_relClass gives the exact same-side class. No orientation sign is changed or guessed.",
+    "node_definition_and_theorem": "coefficientNodeClass reads T.forest.bubble at the unchanged T.forest.root index, widens only its coefficient membership and takes its class. The final theorem is the symmetric instance of the payload class pushforward identity, using the exact original frozenNodeClass definition. It constructs neither a replacement packing nor a relabelled analytic forest."
+  },
+  "lean_api_posture": {
+    "explicit_private_body_access": "import all PolygonMapCore and RelativeEvaluationCore match the bodies used by the chain-level proof.",
+    "disc_payload_bodies_exposed": true,
+    "noncompiling_source_review_only": true,
+    "source_axiom_commands": "The draft currently has six #print axioms commands, not a completed executable acceptance audit. On promotion, all10 public heads must be inventoried; the four public definition bodies must also be emitted and independently checked by the actual-origin audit."
+  },
+  "definition_heads": [
+    "JainFirst.Floer.Disc.coefficientBoundary",
+    "JainFirst.Unconditional.ContinuationBubbles.coefficientStripLabelInclusion",
+    "JainFirst.Unconditional.ContinuationBubbles.NativeFrozenBubblePayload.coefficientLabels",
+    "JainFirst.Unconditional.ContinuationBubbles.OriginalRescaledMatchedBubbleTrees.coefficientNodeClass"
+  ],
+  "theorem_heads": [
+    "JainFirst.PolygonClass.map_absolute_class",
+    "JainFirst.PolygonClass.map_absolute_class_of_identity",
+    "JainFirst.Floer.Disc.coefficientBoundary_relClass",
+    "JainFirst.Unconditional.ContinuationBubbles.NativeFrozenBubblePayload.coefficientLabels_readback",
+    "JainFirst.Unconditional.ContinuationBubbles.NativeFrozenBubblePayload.coefficientLabels_frozenClass",
+    "JainFirst.Unconditional.ContinuationBubbles.OriginalRescaledMatchedBubbleTrees.coefficientNodeClass_eq_pushforward"
+  ],
+  "limits": [
+    "No Lean elaboration, warning-clean or fresh compiled acceptance is claimed for24cd.",
+    "No injectivity, inverse transport, original/collared relative-class conservation, Maslov/area conservation or global action closure follows from forward coefficient inclusion alone.",
+    "This report verifies source mathematics and available primary APIs; possible elaboration/tactic-normalization issues must be resolved by the future standard compiler run.",
+    "The active parent24 run and its audit/manifest remain unchanged."
+  ]
+}

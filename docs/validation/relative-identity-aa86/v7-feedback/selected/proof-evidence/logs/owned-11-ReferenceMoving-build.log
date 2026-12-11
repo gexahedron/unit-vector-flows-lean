@@ -1,0 +1,67 @@
+Lean artifact cache: /home/runner/work/_temp/identity-cache-aa863/cache
++ lake --no-ansi --wfail build +JainFirst.Unconditional.RelativeIdentityRegularity.ReferenceMoving:olean
+✖ [19321/19321] Building JainFirst.Unconditional.RelativeIdentityRegularity.ReferenceMoving (15s)
+trace: .> LEAN_PATH=/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/source/.lake/packages/Cli/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/source/.lake/packages/batteries/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/source/.lake/packages/Qq/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/source/.lake/packages/aesop/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/source/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/source/.lake/packages/importGraph/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/source/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/source/.lake/packages/plausible/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/source/.lake/packages/mathlib/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/source/.lake/packages/TauCeti/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/source/.lake/build/lib/lean /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/identity-cache-aa863/proof-evidence/state/toolchains/46bc52e7df9951794fac271d46a5013a/bin/lean /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/source/JainFirst/Unconditional/RelativeIdentityRegularity/ReferenceMoving.lean -o /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/source/.lake/build/lib/lean/JainFirst/Unconditional/RelativeIdentityRegularity/ReferenceMoving.olean -i /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/source/.lake/build/lib/lean/JainFirst/Unconditional/RelativeIdentityRegularity/ReferenceMoving.ilean -c /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/source/.lake/build/ir/JainFirst/Unconditional/RelativeIdentityRegularity/ReferenceMoving.c --setup /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/source/.lake/build/ir/JainFirst/Unconditional/RelativeIdentityRegularity/ReferenceMoving.setup.json --json
+error: JainFirst/Unconditional/RelativeIdentityRegularity/ReferenceMoving.lean:132:26: Ambiguous term
+  closedStrip
+Possible interpretations:
+  Pairwise.closedStrip : Set (ℝ × ℝ)
+  
+  Floer.closedStrip : Set (ℝ × ℝ)
+error: JainFirst/Unconditional/RelativeIdentityRegularity/ReferenceMoving.lean:138:71: unsolved goals
+D : Type
+inst✝¹⁰ : Fintype D
+B₀ B₁ H₀ H₁ N₀ N₁ : Type
+inst✝⁹ : NormedAddCommGroup B₀
+inst✝⁸ : NormedSpace ℝ B₀
+inst✝⁷ : NormedAddCommGroup B₁
+inst✝⁶ : NormedSpace ℝ B₁
+inst✝⁵ : TopologicalSpace H₀
+I₀ : ModelWithCorners ℝ B₀ H₀
+inst✝⁴ : TopologicalSpace H₁
+I₁ : ModelWithCorners ℝ B₁ H₁
+inst✝³ : TopologicalSpace N₀
+inst✝² : ChartedSpace H₀ N₀
+inst✝¹ : TopologicalSpace N₁
+inst✝ : ChartedSpace H₁ N₁
+j₀ :
+  SmoothEmbedding I₀ ((𝓘(ℝ, ℂ).prod ((𝓡 2).prod (𝓡 2))).prod (sphereProductModel D)) ∞ N₀
+    (CobordismFixedBoundaryAmbient (D → ↑UnitSphere))
+j₁ :
+  SmoothEmbedding I₁ ((𝓘(ℝ, ℂ).prod ((𝓡 2).prod (𝓡 2))).prod (sphereProductModel D)) ∞ N₁
+    (CobordismFixedBoundaryAmbient (D → ↑UnitSphere))
+u₀ : C(ChordInterval × ChordInterval, CobordismFixedBoundaryAmbient (D → ↑UnitSphere))
+F : CobordismFixedBoundaryAmbientFrame incl u₀
+form :
+  SmoothTwoForm ((𝓘(ℝ, ℂ).prod ((𝓡 2).prod (𝓡 2))).prod (sphereProductModel D))
+    (CobordismFixedBoundaryAmbient (D → ↑UnitSphere))
+A : StripData form
+T : CobordismFixedBoundaryCompactTube incl j₀ j₁ u₀ F.matrix
+δ : ℝ
+planes : Bool → ℝ → Submodule ℝ ((ℂ × R² × R²) × (D → R²))
+R : ℝ
+hR : 0 < R
+W : NativeCylindricalTestWindow hR
+forward : Bool
+T₀ : ℝ
+C : CobordismFixedBoundarySpatialSectionData A T δ planes
+Q : CertifiedReferenceReadout C (|T₀| + 2) ambientSphereOpen
+neck : ℝ
+hneck : neck ∈ Ioo (T₀ - 1) (T₀ + 1)
+z : ℝ × ℝ
+hz : z ∈ sorry
+x : (ℂ × R² × R²) × (D → R²)
+hx : x ∈ ball 0 Q.radius
+⊢ planarGaugeAmbientMotion W
+      (relativeFiniteClock forward T₀ (neck, certifiedReferenceSourceClock (stripMap Q.compactFeature z)))
+      (certifiedReferenceFiniteReadout T (stripMap Q.compactFeature z, x)) =
+    incl ((relativeMovingTube W forward C.S T₀ neck).tube (z, x))
+error: JainFirst/Unconditional/RelativeIdentityRegularity/ReferenceMoving.lean:158:26: Ambiguous term
+  closedStrip
+Possible interpretations:
+  Pairwise.closedStrip : Set (ℝ × ℝ)
+  
+  Floer.closedStrip : Set (ℝ × ℝ)
+Some required targets logged failures:
+- JainFirst.Unconditional.RelativeIdentityRegularity.ReferenceMoving
+error: build failed

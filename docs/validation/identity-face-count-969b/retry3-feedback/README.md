@@ -1,0 +1,13 @@
+# Third retry compiler feedback: proof source fd29d01c
+
+[Run 48555161614, attempt 1](https://github.com/gexahedron/unit-vector-flows-lean/actions/runs/48555161614) completed with **failure** on source `fd29d01c2f44941901e83f1fdf1ac4c22f588936`, using helper `6ab83bfa2e0b92bad4ba5002a22695adb16e6c72`. The pinned compiler and authenticated V2 dependency checkpoint restored successfully. This directory preserves diagnostic evidence; it does not certify the full contribution.
+
+All 32 bounded dependency roots passed. Eight owned roots passed incremental checks: `FrameGauge`, `Index`, `NativeWeight`, `PrescribedNormalizer`, `SameCompactTube`, `Selected`, `Stationary`, and `Weights`. `Count` and `ExactConjugacy` failed. `RetainedComparison` and `NativeCount` were blocked by their failed imports. **The full fresh twelve-root check and exhaustive Audit did not run.**
+
+`Count` reported unknown `input` identifiers after endpoint substitution, followed by expected axiom-guard rejections of the resulting elaboration errors. The complete `ExactConjugacy` log reports an extra point argument to `ContinuousLinearMap.hasFDerivAt`, missing `stripClosed_mem_nhds` resolution, and missing norm instances on bounded continuous spatial-jet functions. Its large unsolved goals follow those errors. The complete log is retained, including the primary messages that fell outside the hosted stdout tail.
+
+The evidence artifact is `16410942126`, 9,878,751 bytes, SHA256 `9865cc0fcc6a4c83f668b8c93122b25315817bb4d886ddda82d32bd49f092d1a`. Reception checked its exact bytes, all 96 ZIP entries, the frozen control, all 45 source hash/blob maps, compiler identity, every plan/build log and boundary probe. The authenticated final status artifact repeats the identical guard; checkpoint packing succeeded. The native checkpoint is progress only and was not downloaded locally. Exact artifact IDs, hashes, sizes and pack status are recorded in `transport.json`.
+
+The local executor temporarily disconnected after the artifact upload. The immutable source/helper and hosted evidence remained available. Recovery used a fresh isolated checkout and authenticated artifact bytes; no other checkout or shared build state was changed. A proposed read-only diagnostic reader was not published or dispatched because direct recovery became available.
+
+`guard.json` is the unmodified hosted guard. `summary.json` records every owned result and hashes every retained diagnostic file. The ten build logs include both failed roots and all eight incremental passes. A subsequent repaired source must receive a new exact control binding and pass all twelve owned roots plus Audit freshly before acceptance.

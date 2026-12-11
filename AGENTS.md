@@ -6,6 +6,10 @@
 ## Lean build cache and handoffs
 
 - Use the common build/checkpoint tooling described in docs/build-cache.md in an isolated checkout. Check for a compatible Linux checkpoint before starting a large dependency rebuild.
+- For local builds/checkpoints, use `tools/lean/local_ci.py`; it selects one artifact cache for related Git worktrees while keeping plans, logs and strict outputs private. Keep pinned `ci.py` and `lean_gate.py` unchanged unless a separately reviewed controller update requires it.
+- Seed a fresh Mac worktree only through `tools/lean/provision.py` after coordinating an idle producer. Never use an ad hoc full `.lake` byte copy or share a mutable `.lake/build` directory. Project seeds are unqualified diagnostic progress, not proof acceptance.
+- A packages-only seed contains no project outputs. A new shared cache does not recover old manual native progress: identify a compatible project artifact baseline before building, or stop and report it rather than starting an accidental large cold rebuild.
+- Before cache cleanup, inspect APFS private/shared allocation. `du` totals include shared clone blocks and do not establish recoverable disk space.
 - Keep independent contributions in separate PRs, with one action and explicit implementation/audit roots in a uniquely named ci/lean/contributions JSON manifest.
 - Preserve the source commit, CI run/attempt, checkpoint URL and remaining failing root in handoffs. Successful dependency progress from a failed run may be reused after input verification.
 - Cache hits and compiler receipts do not grant mathematical acceptance. Keep the existing fresh owned-root checks, exhaustive axiom audits and independent original-contract/evidence review.
@@ -34,4 +38,7 @@
 - Keep those borders visible at Fit zoom with a restrained adaptive width; do not use either a thick fixed-width ring or an outline that disappears in the overview.
 - Use softly tinted pill buttons for the header's proof-area navigation.
 - Inside every visual panel, place prerequisites above their results. Do not switch individual panels to a left-to-right layout for compactness.
+- Every dependency arrow must exit below its source node and enter its target node from above, including links between panels.
+- Use one shared snark-atlas quadratic bend geometry for every arrow, with the same SVG path consumed by Canvas; do not mix Graphviz splines with sharp orthogonal links.
+- Keep opposing arrow travel in separate routing lanes; shared segments may bundle arrows only when they travel in the same direction. For arrow-only changes, use `--relayout ... --routes-only` to preserve every node, panel and area position.
 - Use `blueprint/build.py --relayout` for an explicitly requested visual reorganization; it must reject changes to the mathematical structure.

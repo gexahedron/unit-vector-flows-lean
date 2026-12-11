@@ -1,0 +1,351 @@
+{
+  "schema": "relative-parameter-fredholm-current-main-paper-compatibility-23c584/v1",
+  "reviewer": "paper_gap_audit",
+  "repository": "gexahedron/unit-vector-flows-lean",
+  "action": "continuation-analysis--parameter-fredholm",
+  "status": "source_contract_and_integration_compatible_compiler_pending",
+  "proof_source": "f66bbe0ce2429ab27d00c86a27c86a46d8e9bf97",
+  "current_main": {
+    "commit": "f983ea012673ad8cb7857c61e0e7ad12d7efe39e",
+    "tree": "62edfdccc5c5aad06ca3fc657b9ae6c51f89d8da",
+    "previous": "ddf9be6c554ab60181fd0a97709930fd7aa34159",
+    "complete_changed_path_count": 58,
+    "no_lean_config_or_build_controller_changes": true
+  },
+  "integration": {
+    "commit": "e4ca1f30a3e0445efbc53e262721bf5f4af73b12",
+    "tree": "23c381d1cc3e0d51ca95e14c3d238d5bf93f55a1",
+    "ordered_parents": [
+      "f66bbe0ce2429ab27d00c86a27c86a46d8e9bf97",
+      "f983ea012673ad8cb7857c61e0e7ad12d7efe39e"
+    ],
+    "proof_delta_count": 62,
+    "peer_delta_count": 58,
+    "exact_proof_delta": true,
+    "exact_peer_delta": true,
+    "no_overlap": true,
+    "all_fifty_guarded_sources_unchanged": true,
+    "method": "Complete SHA-pruned Git-tree comparisons in both parent directions, with exact old/new blobs and no truncated compare response."
+  },
+  "target": {
+    "path": "blueprint/milestones.json",
+    "current_blob": "63b490ba5968ed7379299699afe31695cd92819c",
+    "verified_range": {
+      "start_line": 17100,
+      "end_line": 17979,
+      "target_id_line": 17487
+    },
+    "value": {
+      "id": "continuation-analysis--parameter-fredholm",
+      "title": "Prove the full parameter derivative Fredholm",
+      "statement": "At fixed c, the derivative in state and the actual homotopy parameter for H_tau,c is Fredholm on its retained original completion.",
+      "status": "open",
+      "needs": [
+        "continuation-analysis--parameter-sections",
+        "continuation-analysis--fredholm"
+      ],
+      "files": [
+        "JainFirst/Pairwise/HamiltonianImageContinuationWeightedParameter.lean",
+        "JainFirst/Native/StripAnalysis/StripEuclideanMovingBoundaryIndex.lean",
+        "JainFirst/Pairwise/HamiltonianImageContinuationParameterFredholm.lean"
+      ],
+      "assumptions": "For each fixed graph instance retain the exact required ordered endpoint data, full chord paths, original boundary labels or prescribed moving tracks, coefficient field and characters. K_b denotes one retained admissible family; K is its one selected regular member. Never replace an endpoint or reselect the datum independently in a downstream action. The fixed-parameter state block must be exactly the full continuation operator already identified for H_tau in the retained admissible family. Include the literal geometric parameter contribution and actual moving boundary variation, with the original weight. No zero-H ordinary operator may replace that block.",
+      "evidence": "Open actual operator attachment. Finite-dimensional parameter extension is algebraic only after the actual section and state block have been identified. Reuse update, 6 Dec: The theorems continuationStateFamilyLinearization_isFredholm and fderiv_continuationStateFamily_isFredholm in HamiltonianImageContinuationParameterFredholm.lean attach pinned TauCeti finite-domain stabilization to the literal finite Hamiltonian family at (0,0), retaining its original state space and columns. This supplies that reference-point instance; identifying the actual geometric homotopy derivative and moving-boundary state block remains required.",
+      "legacyId": "continuation-homotopies",
+      "group": "Replacing one edge",
+      "paper": "s31",
+      "paperLabel": "§3.1",
+      "witnesses": {
+        "continuationData": "continuation-data",
+        "continuationWeight": "continuation-analysis--common-weight",
+        "continuationSection": "continuation-analysis--sections",
+        "continuationMember": "continuation-regularity",
+        "homotopyData": "continuation-analysis--parameter-data",
+        "homotopySection": "continuation-analysis--parameter-sections"
+      }
+    },
+    "exact_json_equality_with_previous_review": true,
+    "canonical_sorted_json_sha256": "331d0f7e6150f5c4ad565a79922117ab629b7706b2b25e209be6f103b4512096"
+  },
+  "paper": {
+    "path": "paper/v2_simplified_main/s2_flows_bridgeless_graphs.tex",
+    "old_blob": "e3e8e195aaad7acdf6435d6756e567a9e123a809",
+    "new_blob": "f45cc5b957231a1cbf03122d6fd88180cb00fda1",
+    "old_sha256": "0a4f287a926ddbcde635d8ac37c9f9dc98960d878d59f4d8cdca87545f61791d",
+    "new_sha256": "fc34c1a2eed9c08cf40a82e631c748e394d896abd9922115f92bd0551e7929dd",
+    "old_bytes": 168617,
+    "new_bytes": 180997,
+    "complete_diff_hunks": 61,
+    "added_lines": 495,
+    "removed_lines": 213,
+    "unchanged_relative_family_block": {
+      "equal": true,
+      "sha256": "04e7976295df814fcf13e7d3245091a21560a92a7b9d95f955817e4dada7d8b1",
+      "bytes": 2830,
+      "old_line": 1601,
+      "new_line": 1688,
+      "new_end_line": 1749
+    },
+    "reviewed_changes": [
+      {
+        "new_lines": [
+          797,
+          887
+        ],
+        "topic": "Kernel-image condition and operator retract identities replace unnecessary global square-zero/homology use; the local vertex square identity remains.",
+        "effect_on_this_action": "No change to the actual section, operator, parameter or endpoints. Fredholmness is an analytic input to the retained comparison constructions and does not require the global square-zero identity."
+      },
+      {
+        "new_lines": [
+          1048,
+          1084
+        ],
+        "topic": "Full preglue residual, weak/native equation equivalence, moving-boundary straightening and recovery at the actual homotopy displacement.",
+        "effect_on_this_action": "Consistent with the retained full residual and actual parameter readback. This action does not claim the downstream gluing or global chart coverage from those paragraphs."
+      },
+      {
+        "new_lines": [
+          1688,
+          1749
+        ],
+        "topic": "Literal moving H_(T,c), both selected b_plus/b_minus fixed, and the compact round-trip family.",
+        "effect_on_this_action": "The entire 2830-byte block is identical to the preceding reviewed manuscript. No new or altered family is substituted."
+      },
+      {
+        "new_lines": [
+          1750,
+          1780
+        ],
+        "topic": "Low-index broken configurations; state index k at fixed neck and k+1 with the real parameter.",
+        "effect_on_this_action": "Consistent with the fixed-c state-plus-real-neck Fredholm statement. Regularity/surjectivity, numerical Maslov index identification, index additivity, bubbling and classification remain separate inputs; they are not consequences asserted by this action."
+      },
+      {
+        "new_lines": [
+          1801,
+          1863
+        ],
+        "topic": "Corrected composition strips retain the positive weighted W1,4 space, original chords/caps/weight, finite energy and state-index-zero class.",
+        "effect_on_this_action": "Agrees with the exponent-four retained Banach completion used here. Energy recovery, relative class/index and openness of glued collars are neighboring results, not claimed by this attachment."
+      },
+      {
+        "new_lines": [
+          3785,
+          3928
+        ],
+        "topic": "Global induction uses the kernel-image condition; cohomology and prescribed rotations have explicit extra hypotheses.",
+        "effect_on_this_action": "Preserved as peer work. This limited review does not certify every new global paper assertion or extend the Fredholm action to a new family."
+      }
+    ],
+    "mismatch_relevant_to_action": false,
+    "paper_amendment_required_for_this_contribution": false
+  },
+  "mathematical_statement": {
+    "state_space": "X_delta = StripW1p delta P.reference.planes 4, the original exponent-four weighted first-jet/Sobolev state completion with its actual Lagrangian boundary-plane conditions.",
+    "target_space": "Y = StripLp (E := Fibre) 4. The retained section represents exp(delta*abs(s)) times the actual framed physical continuation residual in this L4 target.",
+    "parameters": "p0 = (tau0,c0). The moving case has c0 in Lambda x Lambda and fixes both original selected members b_plus/b_minus; the compact case has its retained Hilbert relative parameter. Only the state and the actual real neck coordinate are varied in the Fredholm conclusion.",
+    "claim": "For the same retained section Psi and native solution represented by zero, L = D_x Psi(0,p0): X_delta -> Y and A = D_(x,tau)[Psi(x,(tau,c0))](0,tau0): X_delta x R -> Y are Fredholm. In particular A is L plus the actual geometric neck column, not an arbitrary stabilization of a substituted operator.",
+    "meaning": "Each actual operator has finite-dimensional kernel and cokernel and closed range. This is the analytic reduction needed before a regular zero set can be treated as finite-dimensional.",
+    "actual_column": "The section carries a joint derivative and an almost-everywhere formula for its original native parameter residual, including moving-boundary variation. Restricting that derivative to the real neck supplies the literal additional column.",
+    "same_witness": "The active NativeSectionChosen contains a proved stateFredholm field. Generic and identity branches construct it; the original indexed-zero constructor transfers its original certificate through hL. No Fredholm hypothesis is added to the selector and no independently chosen reference is equated to it.",
+    "remaining_inputs": [
+      "The original finite graph/cylindrical or compact geometric data and genuine Lagrangian endpoint/boundary data.",
+      "The already retained admissible forward/backward families and their fixed selected members; actual full ordered Hamiltonian chords.",
+      "The original common admissible weight and endpoint spectral/rate or ordinary/cylindrical certificates; terminal wrappers derive the required full end jets from these suppliers.",
+      "An actual native solution of that very relative datum at the chosen parameter. The theorem does not prove that such a solution exists.",
+      "For the simultaneous identity-regular active selector, the original retained selection windows, selected-stage regularity and incoming-stage side condition already required by that selector."
+    ],
+    "eliminated_as_separate_assumptions": [
+      "Fredholmness of the actual chosen state operator.",
+      "An independently supplied signed-end normalization or full-end-jet premise at the final selected wrappers.",
+      "Arbitrary extra lower/upper Lagrangian geometry at the final original-data wrappers.",
+      "Equality with a separately selected section or reference."
+    ],
+    "original_cases": [
+      {
+        "case": "ordinary",
+        "outer": "Pminus.data s or Pplus.data s",
+        "adapters": [
+          "exists_ordinaryRelative_geometricFredholm"
+        ],
+        "retention": "Use the actual outer ordinary datum and pass the other original datum as arbitrary middle B; both Qf/Qr orientations and original bf/br are arguments.",
+        "inputs": "Original OrdinaryStageAllStagesAdmissible packet; original endpoint spectra and EndpointEndJets, including the empty stage and chord-carrier full-stage case."
+      },
+      {
+        "case": "compactPhysical",
+        "outer": "originalHeightData hRef upper hUpper a i",
+        "adapters": [
+          "exists_cylindricalPhysicalRelative_geometricFredholm"
+        ],
+        "retention": "Actual physical lower/trace-end branes, full input/output and u.map; middle B and both selected members are unchanged.",
+        "inputs": "Original hCyl.2 i endpoint spectrum/weight fields and cylindricalPhysicalEndpointEndJets."
+      },
+      {
+        "case": "compactFinal",
+        "outer": "literal originalFinalData hRef upper hUpper a i",
+        "adapters": [
+          "exists_cylindricalFinalRelative_geometricFredholm"
+        ],
+        "retention": "Its own chordFinalLowerBrane, actual final datum and full original final chords; no physical lower-brane substitution.",
+        "inputs": "Original hCyl via retainedCompactCylindricalFinalSpectra and cylindricalFinalEndpointEndJets; original Hamiltonian-flow Lagrangian proof."
+      },
+      {
+        "case": "ordinaryToIncoming",
+        "outer": "ordinary P.data s or physical incoming originalHeightData ...(s,false)",
+        "adapters": [
+          "exists_ordinaryIncomingRelative_geometricFredholm",
+          "exists_cylindricalPhysicalRelative_geometricFredholm"
+        ],
+        "retention": "The actual outer datum determines the wrapper in each orientation. The incoming presentation casts only carrier membership by the proved trace-end/native-stage brane equality.",
+        "inputs": "Original ordinary all-stages and cylindrical compact endpoint fields; no end-jet or state-Fredholm premise is added."
+      },
+      {
+        "case": "incomingToOrdinary",
+        "outer": "physical incoming originalHeightData ...(s,false) or ordinary P.data s",
+        "adapters": [
+          "exists_cylindricalPhysicalRelative_geometricFredholm",
+          "exists_ordinaryIncomingRelative_geometricFredholm"
+        ],
+        "retention": "Reverse orientation changes which original datum is outer; it does not identify distinct endpoints. Both complete chord maps and u.map survive incoming casts.",
+        "inputs": "Same original ordinary/cylindrical packets as the opposite constructor."
+      },
+      {
+        "case": "selectedCompact",
+        "outer": "exact Q.data pminus i or Q.data pplus i",
+        "adapters": [
+          "exists_selectedCompactRelative_geometricFredholm"
+        ],
+        "retention": "The caller's selected outer p is unchanged; the other actual Q.data p i is middle B. No second choice of cylindrical member.",
+        "inputs": "Existing CompactMemberSpectralWeight and CompactMemberRateWeight at the original common delta; selectedCompactEndpointEndJets supplies full jets."
+      },
+      {
+        "case": "ordinaryToSelectedIncoming",
+        "outer": "ordinary P.data s or exact Q.data p (s,false)",
+        "adapters": [
+          "exists_ordinaryIncomingRelative_geometricFredholm",
+          "exists_selectedCompactRelative_geometricFredholm"
+        ],
+        "retention": "Actual ordinary/selected outer datum according to orientation; identical incoming brane presentation is transported only in proof fields.",
+        "inputs": "Original ordinary all-stages packet and selected compact spectrum/rate fields."
+      },
+      {
+        "case": "selectedIncomingToOrdinary",
+        "outer": "exact Q.data p (s,false) or ordinary P.data s",
+        "adapters": [
+          "exists_selectedCompactRelative_geometricFredholm",
+          "exists_ordinaryIncomingRelative_geometricFredholm"
+        ],
+        "retention": "Same original data and members in the reversed order; both full endpoint paths remain literal.",
+        "inputs": "Same original packet fields as the opposite constructor."
+      },
+      {
+        "case": "selectedMoving",
+        "outer": "retainedData hQ W p s b, both forward Bool cases",
+        "adapters": [
+          "exists_retainedMovingNativeSection_fredholm",
+          "retainedMovingSection_at_regularMember_fredholm_and_identity"
+        ],
+        "retention": "Literal Kplus/Kminus, bplus/bminus, neck p0.1, both fixed Hilbert coordinates p0.2, moving lower track, upper brane, selected member p/b, full chords and common delta.",
+        "inputs": "Existing outgoing/incoming EdgeMemberSpectralRateWeight; actual Lagrangian geometry, complete jets and normalized ends are derived. The existing active selector also uses its original RetainedSelectionWindows and SelectedStageParameterRegular."
+      }
+    ],
+    "explicit_nonclaims": [
+      "Fredholmness for unrestricted infinite-dimensional Hilbert parameter variation.",
+      "Positive-neck surjectivity or generic parameter selection.",
+      "A new complete numerical Maslov/index theorem; the compact wrapper does include the algebraic one-real-column index shift.",
+      "Global native/weighted chart coverage, neck collars, compactification, finite counts or the whole Jain theorem's unconditionality.",
+      "Proof acceptance before the exact fresh compiler and complete six-audit output are accepted."
+    ]
+  },
+  "adjacent_current_actions": [
+    {
+      "id": "continuation-analysis--parameter-sections",
+      "status": "open",
+      "statement": "The full native residual of H_tau,c is jointly smooth in the original state, geometric homotopy parameter and permitted relative perturbation parameter.",
+      "needs": [
+        "continuation-analysis--parameter-data",
+        "continuation-analysis--sections",
+        "continuation-analysis--native-local-zeros"
+      ],
+      "witnesses": {
+        "continuationData": "continuation-data",
+        "continuationWeight": "continuation-analysis--common-weight",
+        "continuationSection": "continuation-analysis--sections",
+        "continuationMember": "continuation-regularity",
+        "homotopyData": "continuation-analysis--parameter-data",
+        "homotopySection": "continuation-analysis--parameter-sections"
+      }
+    },
+    {
+      "id": "continuation-analysis--fredholm",
+      "status": "proved",
+      "statement": "At every actual solution for K_b, the derivative in the state variable at fixed b of its retained original continuation section is Fredholm.",
+      "needs": [
+        "continuation-analysis--sections",
+        "continuation-analysis--common-weight",
+        "continuation-analysis--end-jets"
+      ],
+      "witnesses": {
+        "continuationData": "continuation-data",
+        "continuationWeight": "continuation-analysis--common-weight",
+        "continuationSection": "continuation-analysis--sections"
+      }
+    },
+    {
+      "id": "continuation-analysis--identity-face-regularity",
+      "status": "conditional",
+      "statement": "For every ordered pair of complete chords of A and every native solution u of the identity datum H_0 = ofStripData A (on the round-trip lower track at τ = 0, which is the stationary starting test graph), the state derivative at u of the joint section of continuation-analysis--parameter-sections at τ = 0, at the weight δ, is surjective.",
+      "needs": [
+        "cylindrical-test-curves--all-strip-regularity",
+        "continuation-analysis--parameter-data",
+        "continuation-analysis--parameter-sections",
+        "continuation-analysis--common-weight",
+        "cylindrical-test-curves--selected-comparison-endpoints"
+      ],
+      "witnesses": null
+    },
+    {
+      "id": "continuation-analysis--parameter-universal-onto",
+      "status": "conditional",
+      "statement": "At every native solution u of H_{τ,c} with τ > 0, for every relative parameter c and every ordered pair of complete chords of A, the derivative of the joint section of continuation-analysis--parameter-sections in the state, the homotopy parameter τ and the relative parameter c, taken at (u, τ, c), is surjective onto its retained weight-δ target.",
+      "needs": [
+        "continuation-analysis--parameter-data",
+        "continuation-analysis--parameter-sections",
+        "continuation-analysis--universal-onto",
+        "continuation-analysis--parameter-fredholm"
+      ],
+      "witnesses": null
+    }
+  ],
+  "mathematical_source_references": [
+    {
+      "id": "native-weighted-section",
+      "source": "JainFirst/Unconditional/RelativeContinuationFredholm/MovingSelected.lean",
+      "summary": "RetainedMovingFredholmSectionAt gives one C/G/F, exact exp(delta*abs(s))-weighted native residual, parameter-column readback, L.IsFredholm and actual state-plus-neck fderiv, on StripW1p(delta,planes,4) and StripLp(4).",
+      "git_blob": "92a9f6eb532ac60c8ad706cb8aeb226849aa5511"
+    },
+    {
+      "id": "active-selector",
+      "source": "JainFirst/Unconditional/RelativeContinuationFredholm/MovingRegularAttachment.lean",
+      "summary": "The actual retainedMovingSection_at_regularMember yields state Fredholm, real-neck Fredholm and identity-state surjectivity for the identical P.",
+      "git_blob": "0475127d2758006ea2a60d3c14e007d074baa818"
+    },
+    {
+      "id": "compact-packet",
+      "source": "JainFirst/Unconditional/RelativeContinuationFredholm/Compact.lean",
+      "summary": "The compact C/P packet owns its native section, state Fredholm, real-neck Fredholm and the one-dimensional algebraic index shift.",
+      "git_blob": "b004c7a7289a23b9c5ebad88c73c24104bec20a1"
+    },
+    {
+      "id": "original-suppliers",
+      "source": "JainFirst/Unconditional/RelativeContinuationFredholm/CompactSelected.lean",
+      "summary": "Original endpoint supplier and exact common tails derive full end jets; terminal ordinary and selected compact wrappers do not assume actual state Fredholmness.",
+      "git_blob": "5919dc765682fc2980180de6399e6713d2fcfccf"
+    }
+  ],
+  "prior_full_review": {
+    "commit": "e620678f4d0806f86bd9755e5e82d45ee6347e34",
+    "successor_review": "9713e8787a0b2f0066f38ea494b0ce3961e6772e"
+  },
+  "publication_requirement": "Use f983 or a later separately checked current-main publication base and preserve every peer blueprint/manuscript/layout change. Do not copy the historical blueprint tree from the disabled control branches.",
+  "compiler_boundary": "The running proof source is f66 under workflow b840. Actual compiler diagnostics are being repaired separately; this review supplies no positive kernel or axiom-audit acceptance. No source/workflow/blueprint mutation was performed."
+}

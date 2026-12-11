@@ -1,0 +1,958 @@
+{
+  "baseline": "82ac107abaf37ef4eb8740863f12d5bd90cf1bfd",
+  "baseline_milestones_sha256": "4c3563b5bb1d0c413071eb5e0bd9efdbf01a9a0f04a7c7ca4f96453c325a9638",
+  "counts": {
+    "proved": 610,
+    "open": 132,
+    "conditional": 9
+  },
+  "canonical_changes_applied": false,
+  "original_contracts": {
+    "collar-coverage--disc-collar": {
+      "id": "collar-coverage--disc-collar",
+      "title": "Construct minimal-disc quotient collars",
+      "statement": "Construct a homeomorphic collar in the original native quotient for each required marked minimal-disc face, using the same chosen native disc correction maps.",
+      "status": "open",
+      "needs": [
+        "collar-coverage--disc-local-fullness"
+      ],
+      "files": [
+        "JainFirst/NativeInterface/V2/Gluing.lean",
+        "JainFirst/Unconditional/DiscFaceIndex/SmoothingBaseIndex.lean",
+        "JainFirst/Unconditional/DiscFaceIndex/SmoothingTrineIndex.lean",
+        "JainFirst/Pairwise/MixedStageSelectedEnergyDegree.lean",
+        "JainFirst/Pairwise/NativeSelectedStageEnergyDegree.lean",
+        "JainFirst/Unconditional/DiscFaceIndex/ClassIndexTwo.lean",
+        "JainFirst/Unconditional/OrderedLevels/Nondegenerate.lean",
+        "JainFirst/Floer/HamiltonianStationaryStripCore.lean"
+      ],
+      "evidence": "Open construction of the same actual native disc curve as a homeomorphic collar in the original quotient. Its genuine continuity, quotient injectivity and local fullness remain the existing required inputs. The original disc class already gives full index two, energy2pi and nonstationarity at the same common class-addition threshold, retaining the original packet, admissible weight and supplied base charts. The exact conversion of the current local-fullness statement to an open embedding remains part of this action; no uncompiled topological adapter is counted as a completed reduction. The generic ClassFibreCollar.ofStrip transport is already available once that collar is supplied. Full physical native convergence, quantitative disc coverage and the class-preserving counted-end/multiplicity equivalence remain separate. No extra polygon SobolevRealization is required.",
+      "legacyId": "collar-coverage",
+      "group": "Nonlinear gluing",
+      "paper": "foundations",
+      "paperLabel": "Analytic foundations",
+      "assumptions": "Q is the fixed local trine datum S or an ordinary stage P(s), with its original datum, positive weight, full carriers and chosen corrections."
+    },
+    "collar-coverage--disc-injectivity": {
+      "status": "open",
+      "legacyId": "collar-coverage",
+      "group": "Nonlinear gluing",
+      "paper": "foundations",
+      "paperLabel": "Analytic foundations",
+      "id": "collar-coverage--disc-injectivity",
+      "title": "Prove injectivity of the disc gluing in the scale",
+      "statement": "For every required pair Q and every face of its complete face carrier there is a scale ε_inj > 0, below the threshold of C and of collar-coverage--disc-class-addition, such that for all 0 < ε, ε' < ε_inj, if the native recoveries g_ε and g_ε' have the same class in the native translation quotient of nonstationary strips of Q from z to z, then ε = ε'.",
+      "needs": [
+        "collar-coverage--disc-class-addition",
+        "collar-coverage--disc-physical-jets",
+        "face-pregluing--disc-coherent-finite-energy"
+      ],
+      "files": [
+        "JainFirst/Floer/StripCore.lean",
+        "JainFirst/Pairwise/NativeOrdinaryCoherentCollar.lean",
+        "JainFirst/Unconditional/ContinuationCentralEquationPassage/ChargedEndpointExtraction.lean",
+        "JainFirst/Pairwise/MixedStageSelectedEnergyDegree.lean",
+        "JainFirst/Pairwise/NativeSelectedStageEnergyDegree.lean",
+        "JainFirst/Unconditional/DiscFaceIndex/ClassIndexTwo.lean",
+        "JainFirst/Unconditional/DiscFaceIndex/SmoothingTrineIndex.lean",
+        "JainFirst/Unconditional/DiscFiniteEnergy/Consumer.lean"
+      ],
+      "evidence": "Open. stripTranslation in JainFirst/Floer/StripCore.lean is the actual equivalence relation. The broken-strip hypothesis hInjective used by exists_collarFamily in JainFirst/Pairwise/NativeOrdinaryCoherentCollar.lean illustrates the distinct required conclusion. Neither C0 smoothing nor Newton uniqueness proves scale injectivity; the disc argument on the retained maps remains required. Direct corollary substitutions retain the same witnesses and all unfinished native producers; see blueprint/evidence/native-proof-simplification-20261210/mathematics.md. Native StripModuli membership uses the unchanged same-family finite-energy action; class-addition and local jet conclusions use the same maps.",
+      "assumptions": "Use the same C, W and retained physical normalization of face-pregluing--disc-slice-inverse. Compare the original translation classes of the actual recovered strips. Prove that equality of those classes forces equality of the gluing scales; do not identify this with uniqueness in one fixed source slice. No particular dilation readout or scale-independent covector formula is prescribed. Form the original nonstationary subtype by the pointwise energy 2*pi consequence of that same class identity and native_tail_nonstationary_of_energy_pos; this introduces no smaller common scale."
+    },
+    "collar-coverage--disc-local-fullness": {
+      "status": "open",
+      "legacyId": "collar-coverage",
+      "group": "Nonlinear gluing",
+      "paper": "foundations",
+      "paperLabel": "Analytic foundations",
+      "id": "collar-coverage--disc-local-fullness",
+      "title": "Make the disc gluing locally full in the native quotient",
+      "statement": "For every required pair and face, after one common restriction below the correction, injectivity and class-addition thresholds, every open parameter interval J containing epsilon has recovered translation classes containing a neighbourhood of the class of g_epsilon in the original native quotient.",
+      "needs": [
+        "collar-coverage--disc-injectivity",
+        "mixed-regularity--native-quotient-coverage",
+        "mixed-regularity--base-native-quotient-coverage",
+        "varying-vertex-data--native-quotient-coverage"
+      ],
+      "files": [
+        "JainFirst/Analysis/NativeCurveLocalFullness.lean",
+        "JainFirst/Floer/StripCore.lean",
+        "JainFirst/Unconditional/DiscFaceIndex/SmoothingBaseIndex.lean",
+        "JainFirst/Unconditional/DiscFaceIndex/SmoothingTrineIndex.lean",
+        "JainFirst/Unconditional/DiscScaleFrames/LocalChart.lean",
+        "JainFirst/Unconditional/DiscScaleFrames/Main.lean"
+      ],
+      "evidence": "Open. Formed with the native translation quotient (stripTranslation, JainFirst/Floer/StripCore.lean). Available: the generic local-fullness engine isOpenEmbedding_of_realCoordinates (JainFirst/Analysis/NativeCurveLocalFullness.lean) used by the broken-strip lanes, and the native quotient charts of the three coverage actions. The selected-family local-fullness application and its actual native real-coordinate readback remain Open, retaining scale injectivity. The discarded separate index obligation is a pointwise consequence of the same disc-class-addition identity below its existing common threshold, with the original packet, delta, supplied base charts and relative law retained. No re-selection or additional scale restriction is used. See blueprint/evidence/open-obligation-reduction-20261210/mathematical-reconstruction.md. Energy2pi and nonstationarity also hold at that exact class-addition threshold, so there is no separate nonstationarity restriction. The native-map continuity of this same C is the direct accepted DiscScaleFrameFamily.map_continuous readback on its regional zeros in the retained local source identifications, with the original compactified maps and full ends. The theorem uses actual region membership, not an auxiliary common source-ball premise. No new W, frame, correction state, node assignment, parameterization or datum is selected. See blueprint/evidence/native-proof-simplification-round2-20261210/mathematics.md.",
+      "assumptions": "Use exactly the same recovered C and the original quotient charts: mixed-regularity--native-quotient-coverage for nonempty stages, mixed-regularity--base-native-quotient-coverage at the base, and varying-vertex-data--native-quotient-coverage for S. The scale restriction retains all witnesses. This is local openness at positive scales, not coverage of arbitrary disc-convergent sequences or convergence at the missing endpoint."
+    },
+    "continuation-homotopies--end-breaking-collar": {
+      "status": "open",
+      "legacyId": "continuation-homotopies",
+      "group": "Replacing one edge",
+      "paper": "s31",
+      "paperLabel": "§3.1",
+      "id": "continuation-homotopies--end-breaking-collar",
+      "title": "Construct the end-breaking collars",
+      "statement": "For every retained end-breaking configuration e, after increasing its threshold to N_e, the map R ↦ (τ_{e,R},g_{e,R}) on R > N_e is an open embedding into the native index-zero parametric moduli and extends, with ∞ mapped to e, to an embedding of (N_e,∞] into the retained compactification. Coverage at e is continuation-homotopies--end-breaking-coverage.",
+      "needs": [
+        "continuation-homotopies--end-breaking-total-energy",
+        "continuation-homotopies--end-breaking-local-fullness",
+        "continuation-maps",
+        "continuation-homotopies--parameter-convergence-topology"
+      ],
+      "files": [
+        "JainFirst/Pairwise/NativeCoherentBrokenCollar.lean"
+      ],
+      "evidence": "Open. The family H_{τ,c} is the Open action continuation-analysis--parameter-data (held by another session); its published candidate is NativeRelativeContinuationMoving.translatedData (JainFirst/Pairwise/NativeRelativeContinuationMovingRelative.lean) with the track lowerTrack (JainFirst/Pairwise/NativeRelativeContinuationMovingTracks.lean). Available: collarOfOpenEmbedding (JainFirst/Pairwise/NativeCoherentBrokenCollar.lean). Same-witness direct deductions and unchanged unfinished producers: blueprint/evidence/native-proof-simplification-round2-20261210/mathematics.md.",
+      "assumptions": "Finite graph G with incidence enumeration φ, the fixed edge and the trace radius ϱ ∈ (0, 1/8); every proper stage s (edge ∉ s, the base stage ∅ included — one statement covers all of them, the published objects being the same retainedData hQ W p s b at every such stage, so there is no separate base-stage child); the retained cylindrical witnesses of cylindrical-test-curves--all-strip-regularity (height a, end paths Q(p*), families F(p*, s), member selections) and the selected member A = A*_s = F(p*, s)(b*_s) with its complete chord carriers over both test curves; the two selected moving comparison members K₁ and K₂ at A of continuation-regularity (members of the two opposite comparison families of cylindrical-test-curves--selected-comparison-endpoints, occupying the left and right windows of the round trip); the relative homotopy family H_{τ,c} of continuation-analysis--parameter-data (τ ≥ 0 the neck, c the relative parameter; H_{0,c} = ofStripData A for every c, and for τ ≥ 1 the two windows carry K₁ and K₂ at their selected parameters shifted by relativeScale(τ)·c), with its round-trip lower track and the fixed upper brane; the retained continuation weight δ of continuation-analysis--common-weight. The one relative parameter c* of continuation-analysis--parameter-regularity is used throughout, H_τ = H_{τ,c*}; the round trip is the one based at the test curve whose complex is the triangular complex (the homotopy of continuation-homotopies). An end-breaking configuration e = (v, w, τ₀) consists of τ₀ ∈ (0, ∞), a native solution w of H_{τ₀} of fixed-τ index −1 at the weight δ — isolated in the parametric moduli, its state-plus-τ derivative being onto (continuation-analysis--parameter-regularity) and of index zero, hence invertible — and a nonstationary autonomous strip v of A of index one (one fixed representative of its translation class), attached at the output end or at the input end of w along their common complete chord of A; one statement covers both ends. The set of end-breaking configurations is finite (continuation-homotopies--homotopy-count-finiteness and the finite index-one translation quotients of A, end-blocks). The unknowns are the state and the homotopy parameter τ near τ₀ (τ is not fixed by the configuration); the translation of v is the neck R, normalized by one physical phase of v (a one-phase slice); w carries no phase. C is the coherent end-breaking correction family of continuation-homotopies--end-breaking-coherent-corrections (one choice, made once, of common constants, a threshold N and, for every configuration e and every R ≥ N, the inverse and the zero (x_{e,R}, σ_{e,R})); τ_{e,R} = τ₀ + σ_{e,R} and g_{e,R} is the restored map of x_{e,R}. Coverage of a neighbourhood of e is the separate action continuation-homotopies--end-breaking-coverage. Nothing is reselected: no endpoint, chord path, member, comparison family, relative parameter, weight or coefficient.  Use the SAME metrizable topology of parameter-convergence-topology. Compactness is the retained-extraction/finite-tagged-face deduction in blueprint/evidence/native-proof-simplification-round2-20261210/mathematics.md. Early density or a boundary atlas is not assumed; the required actual endpoint collars and parameter-boundary-topology supply those later. No topology or extraction producer is enlarged."
+    },
+    "continuation-homotopies--end-breaking-injectivity": {
+      "status": "open",
+      "legacyId": "continuation-homotopies",
+      "group": "Replacing one edge",
+      "paper": "s31",
+      "paperLabel": "§3.1",
+      "id": "continuation-homotopies--end-breaking-injectivity",
+      "title": "Prove injectivity of the end-breaking gluing in the neck",
+      "statement": "For every end-breaking configuration e there is N_e ≥ N such that for R, R′ ≥ N_e, if (τ_{e,R}, g_{e,R}) = (τ_{e,R′}, g_{e,R′}) then R = R′.",
+      "needs": [
+        "continuation-homotopies--end-breaking-coherent-corrections",
+        "continuation-homotopies--end-breaking-phase-slice",
+        "continuation-homotopies--end-breaking-smooth-recovery",
+        "continuation-homotopies--end-breaking-physical-jets"
+      ],
+      "files": [
+        "JainFirst/Floer/ContinuationCore.lean"
+      ],
+      "evidence": "Open. The family H_{τ,c} is the Open action continuation-analysis--parameter-data (held by another session); its published candidate is NativeRelativeContinuationMoving.translatedData (JainFirst/Pairwise/NativeRelativeContinuationMovingRelative.lean) with the track lowerTrack (JainFirst/Pairwise/NativeRelativeContinuationMovingTracks.lean). The ordinary-stage version is gluing-uniqueness.",
+      "assumptions": "Finite graph G with incidence enumeration φ, the fixed edge and the trace radius ϱ ∈ (0, 1/8); every proper stage s (edge ∉ s, the base stage ∅ included — one statement covers all of them, the published objects being the same retainedData hQ W p s b at every such stage, so there is no separate base-stage child); the retained cylindrical witnesses of cylindrical-test-curves--all-strip-regularity (height a, end paths Q(p*), families F(p*, s), member selections) and the selected member A = A*_s = F(p*, s)(b*_s) with its complete chord carriers over both test curves; the two selected moving comparison members K₁ and K₂ at A of continuation-regularity (members of the two opposite comparison families of cylindrical-test-curves--selected-comparison-endpoints, occupying the left and right windows of the round trip); the relative homotopy family H_{τ,c} of continuation-analysis--parameter-data (τ ≥ 0 the neck, c the relative parameter; H_{0,c} = ofStripData A for every c, and for τ ≥ 1 the two windows carry K₁ and K₂ at their selected parameters shifted by relativeScale(τ)·c), with its round-trip lower track and the fixed upper brane; the retained continuation weight δ of continuation-analysis--common-weight. The one relative parameter c* of continuation-analysis--parameter-regularity is used throughout, H_τ = H_{τ,c*}; the round trip is the one based at the test curve whose complex is the triangular complex (the homotopy of continuation-homotopies). An end-breaking configuration e = (v, w, τ₀) consists of τ₀ ∈ (0, ∞), a native solution w of H_{τ₀} of fixed-τ index −1 at the weight δ — isolated in the parametric moduli, its state-plus-τ derivative being onto (continuation-analysis--parameter-regularity) and of index zero, hence invertible — and a nonstationary autonomous strip v of A of index one (one fixed representative of its translation class), attached at the output end or at the input end of w along their common complete chord of A; one statement covers both ends. The set of end-breaking configurations is finite (continuation-homotopies--homotopy-count-finiteness and the finite index-one translation quotients of A, end-blocks). The unknowns are the state and the homotopy parameter τ near τ₀ (τ is not fixed by the configuration); the translation of v is the neck R, normalized by one physical phase of v (a one-phase slice); w carries no phase. C is the coherent end-breaking correction family of continuation-homotopies--end-breaking-coherent-corrections (one choice, made once, of common constants, a threshold N and, for every configuration e and every R ≥ N, the inverse and the zero (x_{e,R}, σ_{e,R})); τ_{e,R} = τ₀ + σ_{e,R} and g_{e,R} is the restored map of x_{e,R}. The parametric moduli has no translation quotient; the neck is detected by the phase of the autonomous component. Nothing is reselected: no endpoint, chord path, member, comparison family, relative parameter, weight or coefficient. "
+    },
+    "continuation-homotopies--end-breaking-local-fullness": {
+      "status": "open",
+      "legacyId": "continuation-homotopies",
+      "group": "Replacing one edge",
+      "paper": "s31",
+      "paperLabel": "§3.1",
+      "id": "continuation-homotopies--end-breaking-local-fullness",
+      "title": "Make the end-breaking arcs locally full",
+      "statement": "For every end-breaking configuration e, every R > N_e and every open interval J ∋ R in (N_e, ∞), the points (τ_{e,r}, g_{e,r}), r ∈ J, contain a neighbourhood of (τ_{e,R}, g_{e,R}) in the native parametric moduli of index-zero solutions of H.",
+      "needs": [
+        "continuation-homotopies--end-breaking-injectivity",
+        "continuation-homotopies--end-breaking-native-continuity",
+        "capped-weights--continuation-parameter-class-addition"
+      ],
+      "files": [
+        "JainFirst/Analysis/NativeCurveLocalFullness.lean",
+        "JainFirst/Pairwise/NativeRelativeContinuationSectionCompact.lean",
+        "JainFirst/Pairwise/NativeRelativeContinuationSectionMoving.lean"
+      ],
+      "evidence": "Open. The family H_{τ,c} is the Open action continuation-analysis--parameter-data (held by another session); its published candidate is NativeRelativeContinuationMoving.translatedData (JainFirst/Pairwise/NativeRelativeContinuationMovingRelative.lean) with the track lowerTrack (JainFirst/Pairwise/NativeRelativeContinuationMovingTracks.lean). Available: isOpenEmbedding_of_realCoordinates (JainFirst/Analysis/NativeCurveLocalFullness.lean). Direct corollary substitutions retain the same witnesses and all unfinished native producers; see blueprint/evidence/native-proof-simplification-20261210/mathematics.md.",
+      "assumptions": "Finite graph G with incidence enumeration φ, the fixed edge and the trace radius ϱ ∈ (0, 1/8); every proper stage s (edge ∉ s, the base stage ∅ included — one statement covers all of them, the published objects being the same retainedData hQ W p s b at every such stage, so there is no separate base-stage child); the retained cylindrical witnesses of cylindrical-test-curves--all-strip-regularity (height a, end paths Q(p*), families F(p*, s), member selections) and the selected member A = A*_s = F(p*, s)(b*_s) with its complete chord carriers over both test curves; the two selected moving comparison members K₁ and K₂ at A of continuation-regularity (members of the two opposite comparison families of cylindrical-test-curves--selected-comparison-endpoints, occupying the left and right windows of the round trip); the relative homotopy family H_{τ,c} of continuation-analysis--parameter-data (τ ≥ 0 the neck, c the relative parameter; H_{0,c} = ofStripData A for every c, and for τ ≥ 1 the two windows carry K₁ and K₂ at their selected parameters shifted by relativeScale(τ)·c), with its round-trip lower track and the fixed upper brane; the retained continuation weight δ of continuation-analysis--common-weight. The one relative parameter c* of continuation-analysis--parameter-regularity is used throughout, H_τ = H_{τ,c*}; the round trip is the one based at the test curve whose complex is the triangular complex (the homotopy of continuation-homotopies). An end-breaking configuration e = (v, w, τ₀) consists of τ₀ ∈ (0, ∞), a native solution w of H_{τ₀} of fixed-τ index −1 at the weight δ — isolated in the parametric moduli, its state-plus-τ derivative being onto (continuation-analysis--parameter-regularity) and of index zero, hence invertible — and a nonstationary autonomous strip v of A of index one (one fixed representative of its translation class), attached at the output end or at the input end of w along their common complete chord of A; one statement covers both ends. The set of end-breaking configurations is finite (continuation-homotopies--homotopy-count-finiteness and the finite index-one translation quotients of A, end-blocks). The unknowns are the state and the homotopy parameter τ near τ₀ (τ is not fixed by the configuration); the translation of v is the neck R, normalized by one physical phase of v (a one-phase slice); w carries no phase. C is the coherent end-breaking correction family of continuation-homotopies--end-breaking-coherent-corrections (one choice, made once, of common constants, a threshold N and, for every configuration e and every R ≥ N, the inverse and the zero (x_{e,R}, σ_{e,R})); τ_{e,R} = τ₀ + σ_{e,R} and g_{e,R} is the restored map of x_{e,R}. Nothing is reselected: no endpoint, chord path, member, comparison family, relative parameter, weight or coefficient. "
+    },
+    "continuation-maps--breaking-collar": {
+      "status": "open",
+      "legacyId": "continuation-regularity",
+      "group": "Ordinary strips and minimal discs",
+      "paper": "s3",
+      "paperLabel": "§3",
+      "id": "continuation-maps--breaking-collar",
+      "title": "Construct the continuation breaking collars",
+      "statement": "For each required selected K and full outer chord pair, the retained recovery maps R↦g_b,R, after increasing their thresholds and using a reciprocal-neck parameter, define FaceCollars for the native index-one fibre and its finite allowed breaking carrier. Thus each punctured collar is an open embedding, and its extension by its own breaking is the canonical half-interval collar in this same FaceCollars.Space.",
+      "needs": [
+        "continuation-maps--breaking-local-fullness",
+        "continuation-maps--breaking-native-continuity",
+        "continuation-maps--breaking-carrier-finite"
+      ],
+      "files": [
+        "JainFirst/Pairwise/NativeCoherentBrokenCollar.lean",
+        "JainFirst/Analysis/NativeCurveLocalFullness.lean"
+      ],
+      "evidence": "Open. FaceCollars and FaceCollars.closedCollar in JainFirst/Unconditional/Gluing/CollarAssembly.lean construct the collar space from actual open interval parametrizations. The continuation punctured collars must first be established from the same recovered maps.",
+      "assumptions": "Retain the selected problem and allowed breaking b specified in continuation-maps--breaking-preglue, the original δ, and the same preglue, frames, phase and correction family; only thresholds may increase. FaceCollars.Space is formed from these actual open collars; this action does not assume the compactification parent. Identification with strip-level convergence is breaking-coverage and global compactness is the compactification parent's assembly."
+    },
+    "continuation-maps--breaking-injectivity": {
+      "status": "open",
+      "legacyId": "continuation-regularity",
+      "group": "Ordinary strips and minimal discs",
+      "paper": "s3",
+      "paperLabel": "§3",
+      "id": "continuation-maps--breaking-injectivity",
+      "title": "Prove injectivity of the coherent continuation gluing in the neck length",
+      "statement": "Let C be the coherent continuation correction family of continuation-maps--breaking-coherent-corrections: one choice, made once, of common constants, a neck threshold N and, for every allowed breaking b of the finite carrier and every R ≥ N, of the right inverse with range in the one-phase slice and a zero x_{b,R} of the retained restored completed continuation equation of the preglue of b at R, with the correction clause; g_{b,R} is the literal restored map of x_{b,R}. For every allowed breaking b there is a neck N_b ≥ N such that for all R, R′ ≥ N_b, if the native recoveries of x_{b,R} and x_{b,R′} have the same map, then R = R′.",
+      "needs": [
+        "continuation-maps--breaking-coherent-corrections",
+        "continuation-maps--breaking-phase-slice",
+        "continuation-maps--breaking-smooth-recovery",
+        "continuation-maps--breaking-physical-jets"
+      ],
+      "files": [
+        "JainFirst/Pairwise/NativeOrdinaryCoherentInjectivityApplication.lean",
+        "JainFirst/Pairwise/NativeOrdinaryPhysicalPhaseSlices.lean"
+      ],
+      "evidence": "Open. Template: exists_recoveredQuotient_neck_injective (JainFirst/Pairwise/NativeOrdinaryCoherentInjectivityApplication.lean, action gluing-uniqueness). Missing: the neck readout for the continuation recoveries.",
+      "assumptions": "Retain the selected problem and allowed breaking b specified in continuation-maps--breaking-preglue, the original δ, and the same preglue, frames, phase and correction family; only thresholds may increase."
+    },
+    "continuation-maps--breaking-local-fullness": {
+      "status": "open",
+      "legacyId": "continuation-regularity",
+      "group": "Ordinary strips and minimal discs",
+      "paper": "s3",
+      "paperLabel": "§3",
+      "id": "continuation-maps--breaking-local-fullness",
+      "title": "Make the coherent continuation gluing locally full in the fibre",
+      "statement": "Let C be the coherent continuation correction family of continuation-maps--breaking-coherent-corrections: one choice, made once, of common constants, a neck threshold N and, for every allowed breaking b of the finite carrier and every R ≥ N, of the right inverse with range in the one-phase slice and a zero x_{b,R} of the retained restored completed continuation equation of the preglue of b at R, with the correction clause; g_{b,R} is the literal restored map of x_{b,R}. For every allowed breaking b, with N_b of continuation-maps--breaking-injectivity: for every R > N_b and every open interval J ⊂ (N_b, ∞) containing R, the native recoveries of x_{b,r}, r ∈ J, contain a neighbourhood of the recovery at R in the index-one fibre of K from x to y with its native topology.",
+      "needs": [
+        "continuation-maps--breaking-injectivity",
+        "continuation-maps--breaking-native-continuity",
+        "continuation-maps--breaking-recovered-index-one",
+        "continuation-analysis--native-local-zeros",
+        "continuation-regularity"
+      ],
+      "files": [
+        "JainFirst/Analysis/NativeCurveLocalFullness.lean",
+        "JainFirst/Pairwise/NativeSelectedContinuationZeroChartsSelectedHomeomorph.lean"
+      ],
+      "evidence": "Open. Generic tool: isOpenEmbedding_of_realCoordinates (JainFirst/Analysis/NativeCurveLocalFullness.lean). Template: gluing-uniqueness--local-fullness. Missing: the application to the continuation recoveries.",
+      "assumptions": "Retain the selected problem and allowed breaking b specified in continuation-maps--breaking-preglue, the original δ, and the same preglue, frames, phase and correction family; only thresholds may increase."
+    },
+    "ordinary-low-dimensional-compactification--native-geometry": {
+      "status": "proved",
+      "legacyId": "ordinary-low-dimensional-compactification",
+      "group": "Ordinary strips and minimal discs",
+      "paper": "s3",
+      "paperLabel": "§3",
+      "id": "ordinary-low-dimensional-compactification--native-geometry",
+      "title": "Identify retained strips with native unary configurations",
+      "statement": "For each required retained pair Q, construct a native unary realization D_Q with designated boundary labels whose pair datum is literally Q, whose unary marked data are the explicit strip data of their pair data (UnaryMarkedStripData), and whose label structures and Maslov functions are the actual frozen boundary structures and native determinant Maslov functions of Q; the resulting unaryConfigurationModuliHomeomorph identifies its native unary moduli with the original translation quotient of Q, preserving the original map, energy and integral class under the explicit boundary-label inclusion.",
+      "needs": [
+        "ordinary-stage-data",
+        "varying-vertex-data"
+      ],
+      "files": [
+        "JainFirst/Unconditional/EquationPassage/ConsumerFit.lean",
+        "JainFirst/Unconditional/EquationData/ConsumerFit.lean",
+        "JainFirst/Unconditional/DiscWindowData/ConsumerFit.lean",
+        "JainFirst/Floer/GeometricCounts.lean",
+        "JainFirst/Unconditional/Extraction/UnaryStability.lean",
+        "JainFirst/NativeInterface/V2/UnaryStripRealizationGeometry.lean",
+        "JainFirst/NativeInterface/V2/SelectedGraphUnaryRealization.lean",
+        "JainFirst/Pairwise/MixedStageDiscClassDifference.lean",
+        "JainFirst/Pairwise/TrineHeightCriticalDiscIndex.lean",
+        "JainFirst/Unconditional/NativeRetainedUnaryGeometry/Audit.lean",
+        "JainFirst/Unconditional/NativeRetainedUnaryGeometry/Consumer.lean",
+        "JainFirst/Unconditional/NativeRetainedUnaryGeometry/Core.lean",
+        "JainFirst/Unconditional/NativeRetainedUnaryGeometry/Stage.lean",
+        "JainFirst/Unconditional/NativeRetainedUnaryGeometry/Trine.lean"
+      ],
+      "evidence": "Formalized by NativeRetainedUnaryGeometry.Core/Stage/Trine on the same retained Q. The stage construction covers every P.data s, including the empty stage, with the original mixedStageLabels, round boundary structures and native determinant Maslov functions. The local construction keeps F.data aL and its trine/equator supports. Marked-strip data, unary realization and component stability are proved; the named quotient homeomorphism preserves the original physical map, energy and full signed integral class. Stage class transport is the explicit mixedStagePairClassMap; local Maslov evaluation transports the same full class along equality of two Boolean label presentations. Auxiliary pair and higher-arity data and zero degree have only the freedom allowed by this original action. Exact proof f1fcd301b87de447b7443ea20cfeda11ec55df67 passed hosted run 47956577981, attempt 1: five fresh roots, exhaustive audit of 57 actual-origin declarations with 43 required public heads and four private declarations, and the three independent original-contract Consumer checks, using only propext, Classical.choice and Quot.sound. The exact original artifact and independent evidence/contract reviews are preserved under blueprint/evidence/retained-unary-geometry-f409/. The unchanged action is accepted; compactification, count assembly and the full conjecture remain separate obligations.",
+      "assumptions": "Q is the same local datum S or stage P(s), including the empty stage, retained by the common initial selection and every downstream consumer. No cardinality of the auxiliary label type, choice of unused ordered-pair data, higher-arity perturbation, or parity is prescribed. If auxiliary data are needed to inhabit FloerGeometry, they have no mathematical obligation beyond the required unary realization. The same realization is used for extraction, collars, face buildings and counts; changes of label carrier require explicit class transport. Boundary Maslov compatibility is with the literal functions already published, not a separately calibrated index."
+    },
+    "ordinary-low-dimensional-compactification--boundary-interior-identity": {
+      "status": "proved",
+      "legacyId": "ordinary-low-dimensional-compactification",
+      "group": "Ordinary strips and minimal discs",
+      "paper": "s3",
+      "paperLabel": "§3",
+      "id": "ordinary-low-dimensional-compactification--boundary-interior-identity",
+      "title": "Identify interior native convergence with quotient convergence",
+      "statement": "For every required pair Q with its native geometry D_Q (ordinary-low-dimensional-compactification--native-geometry), all chords x, y of Q, every sequence (u_m) of unary configurations of D_Q from x to y and every unary configuration v of D_Q from x to y: (u_m) FullConverges to the one-component building of v (its one-level strip-chain building) if and only if the points of the u_m converge to the point of v in the native moduli D_Q.Moduli, that is in the original native quotient topology.",
+      "needs": [
+        "ordinary-low-dimensional-compactification--native-geometry",
+        "ordinary-low-dimensional-compactification--chain-native-convergence",
+        "equation-convergence",
+        "ordinary-low-dimensional-compactification--trine-equation-passage",
+        "mixed-regularity--selected-weight",
+        "mixed-regularity--base-stage",
+        "height-chords--nondegenerate"
+      ],
+      "files": [
+        "JainFirst/NativeInterface/V2/Boundary.lean",
+        "JainFirst/Floer/GeometricCounts.lean",
+        "JainFirst/Unconditional/Extraction/StripChainExtraction.lean",
+        "JainFirst/Unconditional/Gluing/CollarAcceptance.lean",
+        "JainFirst/Unconditional/Gluing/CollarAssembly.lean",
+        "JainFirst/Unconditional/NativeInteriorLimitIdentity/BodyValues.lean",
+        "JainFirst/Unconditional/NativeInteriorLimitIdentity/ClassStability.lean",
+        "JainFirst/Unconditional/NativeInteriorLimitIdentity/Equivalence.lean",
+        "JainFirst/Unconditional/NativeInteriorLimitIdentity/ExteriorEscape.lean",
+        "JainFirst/Unconditional/NativeInteriorLimitIdentity/FibreReadback.lean",
+        "JainFirst/Unconditional/NativeInteriorLimitIdentity/GlobalForward.lean",
+        "JainFirst/Unconditional/NativeInteriorLimitIdentity/NativeForward.lean",
+        "JainFirst/Unconditional/NativeInteriorLimitIdentity/NativeReverse.lean",
+        "JainFirst/Unconditional/NativeInteriorLimitIdentity/OneLevelReadback.lean",
+        "JainFirst/Unconditional/NativeInteriorLimitIdentity/Paper.lean",
+        "JainFirst/Unconditional/NativeInteriorLimitIdentity/QuotientLift.lean",
+        "JainFirst/Unconditional/NativeInteriorLimitIdentity/RetainedEnergy.lean",
+        "JainFirst/Unconditional/NativeInteriorLimitIdentity/RetainedStage.lean",
+        "JainFirst/Unconditional/NativeInteriorLimitIdentity/RetainedTrine.lean",
+        "JainFirst/Unconditional/NativeInteriorLimitIdentity/TailMass.lean"
+      ],
+      "evidence": "For the original local-S and every ordinary-stage configuration, including the empty stage, with the original full input and output chords, native FullConverges to the genuine one-level building is equivalent to convergence in the actual native unary quotient topology. The forward proof uses original end confinement with native body and total energy. The reverse lifts the quotient to original shifts and proves body jets, no concentration, and eventual equality of signed class and energy. The compatible assembled class-fibre consumer is supplied; this does not assert uniqueness of arbitrary building limits or convergence at faces. See evidence/native-one-level-interior-identity.json.",
+      "assumptions": "Q is S or P(s), every stage s, ∅ included, with the retained data; its chords are nondegenerate (the retained weight lies below the realized end gaps for s ≠ ∅, mixed-regularity--selected-weight; mixed-regularity--base-stage for ∅; height-chords--nondegenerate for S). Through unaryConfigurationModuliHomeomorph the native moduli are the strip quotients of Q. Only one-component buildings: convergence to faces is the collar actions."
+    },
+    "ordinary-low-dimensional-compactification--boundary-interior-charts": {
+      "status": "proved",
+      "legacyId": "ordinary-low-dimensional-compactification",
+      "group": "Ordinary strips and minimal discs",
+      "paper": "s3",
+      "paperLabel": "§3",
+      "id": "ordinary-low-dimensional-compactification--boundary-interior-charts",
+      "title": "Identify the native one-dimensional stratum",
+      "statement": "For every required Q and integral class B, the retained unary quotient identification carries exactly the class-B nonstationary strips whose original full derivative has index two onto D_Q.OneDimensionalPolygons of class B, with its original subspace topology.",
+      "needs": [
+        "ordinary-low-dimensional-compactification--native-geometry",
+        "mixed-regularity--native-quotient-coverage",
+        "mixed-regularity--base-native-quotient-coverage",
+        "varying-vertex-data--native-quotient-coverage",
+        "local-index-gluing--proper-stage",
+        "local-index-gluing--base-stage"
+      ],
+      "files": [
+        "JainFirst/Floer/PolygonGluing.lean",
+        "JainFirst/NativeInterface/V2/Boundary.lean",
+        "JainFirst/Pairwise/NativeSelectedStageNativeQuotientCoverage.lean",
+        "JainFirst/Analysis/RegularZeroCoordinates.lean",
+        "JainFirst/Pairwise/NativeBaseStageRealizedQuotient.lean",
+        "JainFirst/Pairwise/TrineHeightRelativeChainIndex.lean",
+        "JainFirst/Pairwise/NativeCylindricalIndexTwoBoundaryForwardQuotientRealChart.lean",
+        "JainFirst/Unconditional/NativeInteriorCharts/AuditD032.lean",
+        "JainFirst/Unconditional/NativeInteriorCharts/BaseForwardPhysicalCore.lean",
+        "JainFirst/Unconditional/NativeInteriorCharts/BaseRank.lean",
+        "JainFirst/Unconditional/NativeInteriorCharts/BaseRankUpper.lean",
+        "JainFirst/Unconditional/NativeInteriorCharts/BaseSlice.lean",
+        "JainFirst/Unconditional/NativeInteriorCharts/BaseStratum.lean",
+        "JainFirst/Unconditional/NativeInteriorCharts/ChartIndex.lean",
+        "JainFirst/Unconditional/NativeInteriorCharts/ClassOpen.lean",
+        "JainFirst/Unconditional/NativeInteriorCharts/ConsumerD032.lean",
+        "JainFirst/Unconditional/NativeInteriorCharts/LocalDimension.lean",
+        "JainFirst/Unconditional/NativeInteriorCharts/OpenChart.lean",
+        "JainFirst/Unconditional/NativeInteriorCharts/Ordinary.lean",
+        "JainFirst/Unconditional/NativeInteriorCharts/ProperSlice.lean",
+        "JainFirst/Unconditional/NativeInteriorCharts/ProperStratum.lean",
+        "JainFirst/Unconditional/NativeInteriorCharts/RetainedTrineChart.lean",
+        "JainFirst/Unconditional/NativeInteriorCharts/RetainedTrineStratum.lean",
+        "JainFirst/Unconditional/NativeInteriorCharts/Selected.lean",
+        "JainFirst/Unconditional/NativeInteriorCharts/StageClass.lean",
+        "JainFirst/Unconditional/NativeInteriorCharts/StratumTransport.lean"
+      ],
+      "evidence": "retainedSelectedInteriorHomeomorphisms identifies the original class-B full-index-two strata with OneDimensionalPolygons at every proper stage, the empty stage and the same local datum. Its exact inputs are the retained P, StageWeight, supplied Qbase, AllStripsRegular, complete OriginalLocalPacket and original base-model cap. The local-datum factor needs hPacket alone; neither it nor the ordinary/base factors need selected-chain or critical-alternative caps or a local relative-chain law. The proper selectedSection, supplied base product derivative and certified local index use the same original weight. ConsumerD032 exposes the original global class transport and both original unary quotient directions. The original accepted implementations, exhaustive audit and source bindings in evidence/native-interior-charts-d032/acceptance.json remain unchanged. The former three-cap guard is removed because it is stronger than these exact accepted input types. Apply the existing initial selector once, choose P once by mixedRegularityAll within that fixed F/aL/delta family, and use the same named Qbase throughout.",
+      "assumptions": "Use the same P, S, original weight, base product choices and source charts as the other children. At proper stages the index is that of selectedSection, at empty the shared retained product derivative, and at S the certified native derivative at the common retained weight. Prove both directions of the stratum identification and class constancy in the local chart; equality of indices within a class alone does not identify the native one-dimensional stratum. Interval neighbourhoods in the forward direction come from the regular zero coordinates on those same realized slice charts."
+    },
+    "ordinary-low-dimensional-compactification--limit-uniqueness": {
+      "status": "proved",
+      "legacyId": "ordinary-low-dimensional-compactification",
+      "group": "Ordinary strips and minimal discs",
+      "paper": "s3",
+      "paperLabel": "§3",
+      "id": "ordinary-low-dimensional-compactification--limit-uniqueness",
+      "title": "Prove uniqueness of the designated native limits",
+      "statement": "For every required pair Q with its native geometry D_Q (ordinary-low-dimensional-compactification--native-geometry), all chords x, y of Q and every sequence (u_m) of unary configurations of D_Q from x to y: if (u_m) FullConverges to the full building assigned to a point c and to the full building assigned to a point c′ of the compactified index-two set of Q from x to y — to an index-two quotient point its one-level strip-chain building, to a rigid broken pair its positive face building (positiveFaceBuilding), to a minimal-disc face its building of ordinary-low-dimensional-compactification--disc-face-buildings — then c = c′.",
+      "needs": [
+        "ordinary-low-dimensional-compactification--native-geometry",
+        "ordinary-low-dimensional-compactification--disc-face-buildings",
+        "collar-coverage--disc-native-convergence",
+        "collar-coverage--stage-slice-closeness",
+        "collar-coverage--trine-slice-closeness"
+      ],
+      "files": [
+        "JainFirst/Unconditional/NativeLimitUniqueness/Main.lean",
+        "JainFirst/Unconditional/NativeLimitUniqueness/FamilyConsumers.lean",
+        "JainFirst/Unconditional/NativeLimitUniqueness/Assembly.lean",
+        "JainFirst/Unconditional/NativeLimitUniqueness/Consumer.lean",
+        "JainFirst/Unconditional/NativeLimitUniqueness/Audit.lean",
+        "JainFirst/NativeInterface/V2/Boundary.lean",
+        "JainFirst/Unconditional/Extraction/StripChain.lean",
+        "JainFirst/Unconditional/Extraction/PositiveFaceBuildings.lean",
+        "JainFirst/Unconditional/Gluing/CollarAcceptance.lean",
+        "JainFirst/Unconditional/Gluing/CollarAssembly.lean"
+      ],
+      "evidence": "Formalized for every retained ordinary stage, including the empty stage, and the original local-trine family. Main.stage_limit_uniqueness, base_limit_uniqueness and trine_limit_uniqueness prove the full designated FullConverges statement; their direct corollaries retain the original configurations, complete chords, integral class and published assembled assignments. Consumer.nativeConv_unique and FamilyConsumers.stage_nativeConv_uniqueness, base_nativeConv_uniqueness and trine_nativeConv_uniqueness also compare the different configuration lifts allowed by the actual nativeConv consumer through original physical source translations. The six geometric comparisons cover all nine ordered cases, and the closed contracts construct carrier nonemptiness from the first source point. Exact proof 48d2cf79ff4e0394e1ade73797eb36e80d83b733 passed all 29 fresh strict roots and the exhaustive 28-origin audit (114 required public heads; 183 declarations, including 61 private declarations; only propext, Classical.choice and Quot.sound). The separate hosted evidence review and independent original-contract review accepted this exact proof. Evidence and source bindings: evidence/native-limit-uniqueness-ba51/acceptance.json. This establishes the uniqueness conjunct; extraction, existence of limits and the remaining compactification obligations retain their own statuses.",
+      "assumptions": "Q is S or P(s), every stage s, ∅ included, with the retained data; the assignment of buildings is the one of the parent (the published positive face buildings, the stationary ones of --disc-face-buildings). The statement is the uniqueness hypothesis of FaceCollars.exists_compactification on the points of the compactified set: it contains the uniqueness of native limits and the injectivity of the assignment on buildings that are limits of some sequence, but not the injectivity on buildings that are no limit (a separate clause of CompactificationFibreAcceptance). No existence of limits is claimed."
+    },
+    "face-pregluing--disc-scale-continuous-frames": {
+      "status": "proved",
+      "legacyId": "face-pregluing",
+      "group": "Nonlinear gluing",
+      "paper": "foundations",
+      "paperLabel": "Analytic foundations",
+      "id": "face-pregluing--disc-scale-continuous-frames",
+      "title": "Trivialize the retained face sections locally in scale",
+      "statement": "For the same retained W, at every face, fixed node and positive base scale epsilon1, construct local bounded linear source and target identifications g_{epsilon1,epsilon} and h_{epsilon1,epsilon}, equal to the identity at epsilon1, under which W's tubes and physical value realizations vary continuously with epsilon. The identifications preserve the actual boundary traces and completed source and target structures, and their operator norms and inverse norms are locally bounded. Retain these identifications for every subsequent equation and correction statement.",
+      "needs": [
+        "nonlinear-estimates--disc-uniform-frames"
+      ],
+      "files": [
+        "JainFirst/Unconditional/DiscScaleFrames/Main.lean",
+        "JainFirst/Unconditional/DiscScaleFrames/LocalChart.lean",
+        "JainFirst/Unconditional/DiscScaleFrames/Audit.lean"
+      ],
+      "evidence": "The same retained W and original weight have named local source and target identifications on every ordinary stage (including the empty stage) and original local-S face, at every fixed node and positive base scale. They preserve the actual completed spaces and boundary traces, are the identity at the reference scale, and have locally bounded forward and inverse norms. The actual physical-value operators and compactified tubes vary continuously; one fixed positive source ball lies in the original regions on a common scale window. The named maps are retained for subsequent consumers. All 16 owned roots passed fresh checks at source 7c543751 with an exhaustive 15-origin/397-declaration/152-private/120-public-head Std3 audit and independent original-contract and raw-evidence acceptance. Merge c920366c preserves the exact proof sources; no new Lean run is claimed for this metadata publication. See evidence/disc-scale-frames-accepted-31c2/acceptance.json and evidence/disc-scale-frames-accepted-31c2/README.md.",
+      "assumptions": "Use the W already fixed by nonlinear-estimates--disc-face-sections and controlled by nonlinear-estimates--disc-uniform-frames. This constructs local trivializations of that family, not a second choice of sections. No uniform equivalence as epsilon tends to zero is inferred from local equivalence at a positive base scale."
+    },
+    "face-pregluing--disc-coherent-corrections": {
+      "status": "open",
+      "legacyId": "face-pregluing",
+      "group": "Nonlinear gluing",
+      "paper": "foundations",
+      "paperLabel": "Analytic foundations",
+      "id": "face-pregluing--disc-coherent-corrections",
+      "title": "Select one scale-continuous family of disc-face corrections",
+      "statement": "For each required Q and a fixed assignment of nodes to its complete face carrier, construct one retained coherent correction family C: common positive constants rho, M and epsilon_C, and zeros x_{f,epsilon} of the same F_{f,epsilon}, lying in K_{f,epsilon} and the closed rho-ball, for every 0 < epsilon <= epsilon_C. Each zero is the unique zero in that ball and K, satisfies norm(x_{f,epsilon}) <= 2 M norm(F_{f,epsilon}(0)), and varies continuously under the retained local source identifications.",
+      "needs": [
+        "face-pregluing--disc-centre-residual",
+        "face-pregluing--disc-equation-continuity",
+        "face-pregluing--disc-slice-inverse",
+        "nonlinear-estimates"
+      ],
+      "files": [
+        "JainFirst/Unconditional/StageCoherentCorrections/Interfaces.lean",
+        "JainFirst/Unconditional/StageGluing/Nonlinear/ConsumerFit.lean",
+        "JainFirst/Unconditional/TrineCoherentCorrections/Newton.lean"
+      ],
+      "evidence": "Open. StageCoherentCorrectionFamily in JainFirst/Unconditional/StageCoherentCorrections/Interfaces.lean is an analogous retained-family interface. exists_zero_of_remainderEstimateAt in JainFirst/Unconditional/StageGluing/Nonlinear/ConsumerFit.lean and continuousAt_symm_sliceZero in JainFirst/Unconditional/TrineCoherentCorrections/Newton.lean provide support on their stated spaces. Their application to W, or the required same-norm argument, remains to be proved from the centre residual, normalized inverse and nonlinear estimates.",
+      "assumptions": "Use the same W, local identifications, physical normalizations and normalized inverses of the preceding children. The closed rho-ball is contained in the actual coordinate region. Select C once; every later restriction decreases its parameter range without replacing its zeros. Here g_{f,epsilon} denotes only the literal tube map of x_{f,epsilon}; native Strip membership is assembled after smoothness, equation and finite energy are established."
+    },
+    "face-pregluing--disc-coherent-smooth-recovery": {
+      "status": "open",
+      "legacyId": "face-pregluing",
+      "group": "Nonlinear gluing",
+      "paper": "foundations",
+      "paperLabel": "Analytic foundations",
+      "id": "face-pregluing--disc-coherent-smooth-recovery",
+      "title": "Recover smooth disc-face corrections",
+      "statement": "For the coherent disc correction family C of face-pregluing--disc-coherent-corrections, for every face of the complete face carrier of Q and every 0 < ε ≤ ε_C, the tube map g_ε of the zero x_ε is smooth on the closed strip, boundary lines included.",
+      "needs": [
+        "face-pregluing--disc-coherent-corrections",
+        "nonlinear-estimates--disc-physical-coefficients"
+      ],
+      "files": [
+        "JainFirst/Floer/StripCore.lean",
+        "JainFirst/Unconditional/StageGluing/Recovery/General.lean"
+      ],
+      "evidence": "Open. smoothRecoveryAt in JainFirst/Unconditional/StageGluing/Recovery/General.lean is the analogous broken-strip recovery. Elliptic regularity up to both boundary lines must be established for the literal zeros of W in its actual completed coordinates. A conformal coordinate construction is not assumed.",
+      "assumptions": "Use exactly W and C of face-pregluing--disc-coherent-corrections, with their original datum, positive weight, face representative and literal tube maps g. Do not assume g is already a native Strip. Boundary and full-end values are supplied by the face-section construction; smoothness, the pointwise equation and finite energy are separate conclusions."
+    },
+    "face-pregluing--disc-coherent-physical-equation": {
+      "status": "conditional",
+      "legacyId": "face-pregluing",
+      "group": "Nonlinear gluing",
+      "paper": "foundations",
+      "paperLabel": "Analytic foundations",
+      "id": "face-pregluing--disc-coherent-physical-equation",
+      "title": "Prove the physical equation of the disc-face corrections",
+      "statement": "For the coherent disc correction family C, for every face of the complete face carrier of Q and every 0 < ε ≤ ε_C, the tube map g_ε of the zero x_ε satisfies the original Hamiltonian-perturbed Cauchy–Riemann equation of the datum of Q at every point of the open strip.",
+      "needs": [
+        "face-pregluing--disc-coherent-corrections",
+        "face-pregluing--disc-coherent-smooth-recovery",
+        "nonlinear-estimates--disc-physical-coefficients"
+      ],
+      "files": [
+        "JainFirst/NativeInterface/V2/Strips.lean",
+        "JainFirst/Floer/StripCore.lean",
+        "JainFirst/Unconditional/DiscNonlinear/CompletedTrineFaceWMeasuredZeroRegularity.lean",
+        "JainFirst/Unconditional/DiscPhysicalEquation/Audit.lean",
+        "JainFirst/Unconditional/DiscPhysicalEquation/Consumer.lean",
+        "JainFirst/Unconditional/DiscPhysicalEquation/Ordinary.lean",
+        "JainFirst/Unconditional/DiscPhysicalEquation/OrdinaryGeometry.lean",
+        "JainFirst/Unconditional/DiscPhysicalEquation/OrdinaryNative.lean",
+        "JainFirst/Unconditional/DiscPhysicalEquation/Trine.lean"
+      ],
+      "evidence": "Conditional on the unchanged coherent correction-family and closed-strip smooth-recovery inputs. Freshly checked original ordinary and local-S consumers prove the original pointwise Hamiltonian-perturbed Cauchy–Riemann equation for every face, every 0 < ε ≤ ε_C, and every stage including the empty stage, using the same supplied measured zeros and literal tube maps. The ordinary proof recovers coordinate smoothness from the actual physical map and uses the full coefficient residual including the preglue centre term. The local-S case reuses the credited existing regularity theorem. Seven fresh roots, six actual origins, eleven complete exported theorem types and the exhaustive recursive standard-three axiom audit were independently checked against the original artifact and original action. Original evidence: blueprint/evidence/disc-physical-equation-1da18/verification.json; independent original-contract acceptance: blueprint/evidence/disc-physical-equation-1da18/contract-acceptance.json.",
+      "assumptions": "Use the literal tube maps of the same C and W, now smooth by face-pregluing--disc-coherent-smooth-recovery. The residual realization is that of nonlinear-estimates--disc-face-sections for the original datum and Hamiltonian. Native Strip membership is not a premise; no map, weight, frame or representative is reselected.",
+      "conditionalOn": [
+        {
+          "node": "face-pregluing--disc-coherent-corrections",
+          "hypothesis": "One fixed coherent correction family C for the original W and datum Q, with its original common positive scale bound, fixed attaching nodes and regional measured zeros on every face of the complete original carrier. Every conclusion uses those same states and literal tube maps; no zero, representative, weight or frame is reselected."
+        },
+        {
+          "node": "face-pregluing--disc-coherent-smooth-recovery",
+          "hypothesis": "For every member of that same C and every 0 < ε ≤ ε_C, its literal original W tube map is smooth on the closed strip, including both boundary lines, retaining the original datum, positive weight, face representative and full chord paths."
+        }
+      ]
+    },
+    "face-pregluing--disc-coherent-finite-energy": {
+      "status": "conditional",
+      "legacyId": "face-pregluing",
+      "group": "Nonlinear gluing",
+      "paper": "foundations",
+      "paperLabel": "Analytic foundations",
+      "id": "face-pregluing--disc-coherent-finite-energy",
+      "title": "Prove finite energy of the disc-face corrections",
+      "statement": "For the coherent disc correction family C, for every face of the complete face carrier of Q and every 0 < ε ≤ ε_C, the original energy density of the tube map g_ε of the zero x_ε is integrable on the open strip.",
+      "needs": [
+        "face-pregluing--disc-coherent-corrections",
+        "face-pregluing--disc-coherent-smooth-recovery",
+        "face-pregluing--disc-coherent-physical-equation"
+      ],
+      "files": [
+        "JainFirst/Floer/StripCore.lean",
+        "JainFirst/Unconditional/DiscFiniteEnergy/OrdinaryCentre.lean",
+        "JainFirst/Unconditional/DiscFiniteEnergy/OrdinaryGeometry.lean",
+        "JainFirst/Unconditional/DiscFiniteEnergy/OrdinaryEnergy.lean",
+        "JainFirst/Unconditional/DiscFiniteEnergy/Family.lean",
+        "JainFirst/Unconditional/DiscFiniteEnergy/Consumer.lean",
+        "JainFirst/Unconditional/DiscNonlinear/CompletedTrineFaceWMeasuredZeroFiniteEnergy.lean",
+        "JainFirst/Unconditional/DiscFiniteEnergy/Audit.lean"
+      ],
+      "evidence": "For each face and every 0 < ε ≤ ε_C of the same supplied correction family, ordinaryFamily_finiteEnergy and trineFamily_finiteEnergy give integrability of the original stripDensity of its literal W tube map. All ordinary stages, including the empty stage, are covered. The new ordinary proof derives longitudinal L2 from the unchanged positive-weight W1,4 state, the actual preglue tails and original tube readout, then applies the supplied original equation. The local-S case reuses the unchanged existing measured-zero theorem. Each datum retains its own original scale and fixed attaching nodes. Native Strip membership, coordinate smoothness, finite energy and a different completion are not additional premises. Application remains Conditional on the three unchanged original inputs below. Original-contract and source review: docs/validation/disc-finite-energy-400c/source-review.md. Exact compiler, original-artifact and complete elaborated-contract acceptance: evidence/disc-finite-energy-400c/verification.json.",
+      "assumptions": "Use the same literal tube maps of C, with the smoothness and original physical equation supplied by the two recovery children, the original positive end-weight rate and both full chord paths. Integrability is for the original stripDensity. Native Strip membership, finite energy and a different completion are not additional premises.",
+      "conditionalOn": [
+        {
+          "node": "face-pregluing--disc-coherent-corrections",
+          "hypothesis": "One fixed retained coherent correction family C for the original W and datum Q, with its original common positive scale bound, fixed attaching-node assignment and regional zeros in the same measured sources on every face of the complete original carrier. Every conclusion uses those same states and literal tube maps; restrictions of the scale retain C."
+        },
+        {
+          "node": "face-pregluing--disc-coherent-smooth-recovery",
+          "hypothesis": "For every member of that same C and every 0 < ε ≤ ε_C, its literal original W tube map is smooth on the closed strip, including both boundary lines, with the original datum, positive weight, face representative and full chord paths retained."
+        },
+        {
+          "node": "face-pregluing--disc-coherent-physical-equation",
+          "hypothesis": "For every member of that same C and every 0 < ε ≤ ε_C, its literal tube map satisfies the original Hamiltonian-perturbed Cauchy–Riemann equation pointwise on the open strip for the datum of Q, with no change of map, weight, frame or representative."
+        }
+      ]
+    },
+    "collar-coverage--disc-class-addition": {
+      "status": "open",
+      "legacyId": "collar-coverage",
+      "group": "Nonlinear gluing",
+      "paper": "foundations",
+      "paperLabel": "Analytic foundations",
+      "id": "collar-coverage--disc-class-addition",
+      "title": "Add the disc class to the class of the disc recoveries",
+      "statement": "For every required pair Q there is a scale ε' > 0, common to its complete face carrier, such that for every face and every 0 < ε < ε' the integral class of the native recovery g_ε equals the class of the stationary strip at the chord z, which is zero, plus the boundary-labelled class of the face's disc on its side: PolygonClass.disc (stripLabels G.vertexConstraint (edgeStage s)) side of the class of a at a stage P(s), and (trineNativeBoundaryClosedClass side b).val for S.",
+      "needs": [
+        "face-pregluing--disc-coherent-smooth-recovery"
+      ],
+      "files": [
+        "JainFirst/Unconditional/DiscClassSurgery/Ordinary.lean",
+        "JainFirst/Unconditional/DiscClassSurgery/Trine.lean",
+        "JainFirst/Floer/HamiltonianStationaryClassCore.lean",
+        "JainFirst/Unconditional/DiscNonlinear/RetainedJointOriginalDiscWUniformFrames.lean",
+        "JainFirst/Unconditional/DiscNonlinear/RetainedJointOriginalDiscWOrdinaryUniformFramePacket.lean",
+        "JainFirst/Unconditional/DiscNonlinear/CompletedTrineFaceWAmbientBiLipschitzLiteral.lean",
+        "JainFirst/Unconditional/DiscNonlinear/RetainedNativeDiscMeasuredData.lean",
+        "JainFirst/Unconditional/DiscFiniteEnergy/Consumer.lean",
+        "JainFirst/Unconditional/DiscPhysicalEquation/Ordinary.lean",
+        "JainFirst/Unconditional/DiscPhysicalEquation/Trine.lean"
+      ],
+      "evidence": "Open. Formed with the native polygon class and the class theorems of local-index-gluing--disc-face-index: exists_ordinaryLowerSmoothing_class_nhd (JainFirst/Unconditional/DiscClassSurgery/Ordinary.lean), exists_trineSmoothing_class_nhd (JainFirst/Unconditional/DiscClassSurgery/Trine.lean) and the stationary class chordStationaryStrip_polygonClass_zero (JainFirst/Floer/HamiltonianStationaryClassCore.lean). Available: the class identity for every native strip within sup-distance r of the preglue at scales below ε₁ (both sides, every stage including ∅, and S). The actual coherent correction and smooth-recovery inputs remain unconstructed; once supplied, the accepted forward tube bounds give the same-map smoothing comparison. Apply the existing class-neighbourhood theorem to that same family. Same-witness direct deductions and unchanged unfinished producers: blueprint/evidence/native-proof-simplification-round2-20261210/mathematics.md. Apply the already checked same-state physical-equation/finite-energy consumer implications directly from their unchanged prerequisites; the Conditional application records remain unchanged and are used at the native quotient interface.",
+      "assumptions": "Use exactly the native recoveries of C and the genuine-smoothing comparison of the same-map smoothing deduction from the uniform forward tube bounds. Keep the original signed labelled classes, side, full chord z, fibreDisc representative and node. Apply the published class-neighbourhood theorem after a common finite-carrier threshold; no new family or norm is selected."
+    },
+    "collar-coverage--disc-physical-jets": {
+      "status": "open",
+      "legacyId": "collar-coverage",
+      "group": "Nonlinear gluing",
+      "paper": "foundations",
+      "paperLabel": "Analytic foundations",
+      "id": "collar-coverage--disc-physical-jets",
+      "title": "Converge the physical jets of the disc recoveries",
+      "statement": "For each face and fixed node, the same native recoveries g_epsilon converge as epsilon tends to zero in C-infinity on compact subsets away from the node to the stationary strip, and their physical side-coordinate rescalings at that node and scale converge in C-infinity on compact subsets of the closed half-plane to the same marked representative fibreDisc a in the insertion coordinate. Boundary portions away from the node are included, and the same scales and representatives are used in both readings.",
+      "needs": [
+        "face-pregluing--disc-coherent-physical-equation"
+      ],
+      "files": [
+        "JainFirst/Native/NativeDiscFacePreglueCutoff.lean",
+        "JainFirst/NativeInterface/V2/Boundary.lean",
+        "JainFirst/Unconditional/DiscNonlinear/RetainedJointOriginalDiscWUniformFrames.lean",
+        "JainFirst/Unconditional/DiscNonlinear/RetainedJointOriginalDiscWOrdinaryUniformFramePacket.lean",
+        "JainFirst/Unconditional/DiscNonlinear/CompletedTrineFaceWAmbientBiLipschitzLiteral.lean",
+        "JainFirst/Unconditional/DiscNonlinear/RetainedNativeDiscMeasuredData.lean",
+        "JainFirst/Unconditional/DiscFiniteEnergy/Consumer.lean"
+      ],
+      "evidence": "Open. discCoordinate_rescaled_core in JainFirst/Native/NativeDiscFacePreglueCutoff.lean identifies the preglue's rescaled core. ParametrizedConverges in JainFirst/NativeInterface/V2/Boundary.lean requires all spatial derivative orders on smooth component loci. C0-smallness of the correction does not itself supply those derivative conclusions; the original equation and boundary elliptic estimates must do so. Same-witness direct deductions and unchanged unfinished producers: blueprint/evidence/native-proof-simplification-round2-20261210/mathematics.md. Apply the already checked same-state physical-equation/finite-energy consumer implications directly from their unchanged prerequisites; the Conditional application records remain unchanged and are used at the native quotient interface.",
+      "assumptions": "Use the literal native recoveries of C, the original Q and boundary structures, and the C0 smoothing comparison with the published preglue. This is spatial-jet convergence, not differentiation with respect to the gluing parameter, injectivity, or full-building convergence."
+    },
+    "collar-coverage--disc-collar-full-convergence": {
+      "status": "open",
+      "legacyId": "collar-coverage",
+      "group": "Nonlinear gluing",
+      "paper": "foundations",
+      "paperLabel": "Analytic foundations",
+      "id": "collar-coverage--disc-collar-full-convergence",
+      "title": "Converge disc-collar configurations to the stationary-bubble building",
+      "statement": "For every required pair Q, every minimal-disc face of Q — a stationary strip at a chord x with a Maslov-two disc of the evaluation fibre at x(0) on the first boundary label or at x(1) on the second — and every sequence of parameters t_m → 0 of its disc collar (collar-coverage--disc-collar), the native configurations of the collar points FullConverge to the full building of that face, the stationary strip at x with that disc attached at the chord endpoint.",
+      "needs": [
+        "collar-coverage--disc-collar",
+        "ordinary-low-dimensional-compactification--disc-face-buildings",
+        "ordinary-low-dimensional-compactification--disc-gauge-clauses",
+        "ordinary-low-dimensional-compactification--disc-vertex-map-clauses",
+        "equation-convergence--punctured-level-clauses"
+      ],
+      "files": [
+        "JainFirst/Native/NativeDiscFacePreglueOrdinary.lean",
+        "JainFirst/Native/NativeDiscFacePreglueConvergence.lean",
+        "JainFirst/NativeInterface/V2/Boundary.lean",
+        "JainFirst/Pairwise/MixedStageSelectedEnergyDegree.lean",
+        "JainFirst/Pairwise/NativeSelectedStageEnergyDegree.lean",
+        "JainFirst/Unconditional/DiscFaceIndex/ClassIndexTwo.lean",
+        "JainFirst/Unconditional/DiscFaceIndex/SmoothingTrineIndex.lean",
+        "JainFirst/Unconditional/OrderedLevels/Nondegenerate.lean",
+        "JainFirst/Floer/HamiltonianStationaryStripCore.lean"
+      ],
+      "evidence": "Open. Assemble the corrected-map physical jets, the shared domain/landing/node/end gauge clauses, the original root and disc-window equation clauses, the exact total energy and the eventual original class into ParametrizedConverges, hence FullConverges. NativeDiscFacePreglueConvergence.lean supplies C0 convergence of preglues, not this assertion about all derivatives of corrected maps. No correction norm controlling every derivative is assumed; the missing derivative convergence is the separate collar-coverage--disc-physical-jets action. The discarded separate energy obligation is a pointwise consequence of the same disc-class-addition identity below its existing common threshold, with the original packet, delta, supplied base charts and relative law retained. No re-selection or additional scale restriction is used. See blueprint/evidence/open-obligation-reduction-20261210/mathematical-reconstruction.md.",
+      "assumptions": "Q is the originally selected S or P(s), including the base stage, with the native geometry of ordinary-low-dimensional-compactification--native-geometry. Use the SAME corrected maps, face, retained node and marked-disc representative as the disc collar. Its target is the common building of ordinary-low-dimensional-compactification--disc-face-buildings, with the actual disc mark or its explicitly normalized representative. No new representative, norm or limiting subsequence is selected. The passage from the physical insertion coordinates of collar-coverage--disc-physical-jets to the root level gauge and the boundary-window gauges of the building (AllChartMapConverges) is part of this action; it uses the shared disc-vertex map clauses and is not assumed to be a coordinate equality."
+    },
+    "collar-coverage--disc-coverage": {
+      "id": "collar-coverage--disc-coverage",
+      "title": "Cover strips near a disc face",
+      "statement": "For every required pair Q, each actual minimal-disc face and each positive bound on its retained gluing scale, every original native strip sequence FullConverging to that designated face is eventually represented by the same chosen disc gluing collar below that bound.",
+      "status": "open",
+      "needs": [
+        "collar-coverage--disc-collar",
+        "collar-coverage--disc-slice-closeness",
+        "collar-coverage--disc-value-uniqueness"
+      ],
+      "files": [
+        "JainFirst/NativeInterface/V2/Gluing.lean"
+      ],
+      "evidence": "Unmet obligation in the original record; supporting references do not establish this claim. Native convergence, the assembled sliced-coordinate conclusion and value uniqueness identify every sufficiently close strip with the same correction family and hence its disc collar; normalization, global closeness, reverse traces and weighted membership are explicit upstream obligations. The arbitrary positive scale bound is the same quantitative clause formerly stated in the parameter-limit action, supplied by the existing retained normalized scales tending to zero and value-uniqueness. This action remains Open for those actual geometric producers; the abstract convergence of an injective collar parameter is an existing theorem.",
+      "legacyId": "collar-coverage",
+      "group": "Nonlinear gluing",
+      "paper": "foundations",
+      "paperLabel": "Analytic foundations",
+      "assumptions": "Q is the fixed local trine datum S or an ordinary stage P(s), with its original datum, positive weight, full carriers and chosen corrections. Retain the quantitative same-family clause already required by the original parameter-limit contract. The original slice-closeness input supplies literal zero coordinates at retained scales epsilon_m tending to zero, and value-uniqueness identifies those zeros with the same correction family. Use the original scale, or its already recorded reparametrization with an exact tending-to-zero equivalence. No new geometric producer or scale selection is added."
+    }
+  },
+  "upstream_no_old_nine_ancestors": {
+    "ordinary-low-dimensional-compactification--native-geometry": [],
+    "ordinary-low-dimensional-compactification--boundary-interior-identity": [],
+    "ordinary-low-dimensional-compactification--boundary-interior-charts": [],
+    "ordinary-low-dimensional-compactification--limit-uniqueness": [],
+    "face-pregluing--disc-scale-continuous-frames": []
+  },
+  "current_disc_forward_collar_cycle": [
+    "collar-coverage--disc-collar",
+    "collar-coverage--disc-collar-full-convergence",
+    "collar-coverage--disc-collar"
+  ],
+  "source_and_evidence_bindings": {
+    "JainFirst/Floer/PolygonGluing.lean": {
+      "sha256": "94dc75da6fc28da42eeb7318c55514bf3866d3030735866c1af34ae68b93cebd",
+      "current_equals_baseline": true,
+      "existing_global_pin": "94dc75da6fc28da42eeb7318c55514bf3866d3030735866c1af34ae68b93cebd"
+    },
+    "JainFirst/Floer/StripTopologyCore.lean": {
+      "sha256": "29699522fdd20dc2f81c18773378a64f105c20d1a413868cb999fe3e08fcd9c3",
+      "current_equals_baseline": true,
+      "existing_global_pin": null
+    },
+    "JainFirst/Native/StripShiftQuotientTopology.lean": {
+      "sha256": "6154b058a6529e9311f489de480676ffa4f703af59284f7c433839ef944145f9",
+      "current_equals_baseline": true,
+      "existing_global_pin": null
+    },
+    "JainFirst/NativeInterface/V2/UnaryConfigurationStripTopology.lean": {
+      "sha256": "ef53aab9aff6c97de8ba21b5446fdb28f87386cca071114f33d1ec613916aac3",
+      "current_equals_baseline": true,
+      "existing_global_pin": "ef53aab9aff6c97de8ba21b5446fdb28f87386cca071114f33d1ec613916aac3"
+    },
+    "JainFirst/Unconditional/Gluing/CollarAssembly.lean": {
+      "sha256": "ccda0621377dfc19fdf7c9329afb6a388d0cd08a84e43ba9cdd5b1d72a304fa9",
+      "current_equals_baseline": true,
+      "existing_global_pin": "ccda0621377dfc19fdf7c9329afb6a388d0cd08a84e43ba9cdd5b1d72a304fa9"
+    },
+    "JainFirst/Unconditional/Gluing/CollarAcceptance.lean": {
+      "sha256": "35d2917f6fd279dd8cfe390fed5d8527a94f6352127e2739827509db30ab1767",
+      "current_equals_baseline": true,
+      "existing_global_pin": "35d2917f6fd279dd8cfe390fed5d8527a94f6352127e2739827509db30ab1767"
+    },
+    "JainFirst/Unconditional/NativeInteriorLimitIdentity/Paper.lean": {
+      "sha256": "580e74c3bc7d68404a33dc6a207dff48e877d3c80ce997ecd7a19a624101f198",
+      "current_equals_baseline": true,
+      "existing_global_pin": "580e74c3bc7d68404a33dc6a207dff48e877d3c80ce997ecd7a19a624101f198"
+    },
+    "JainFirst/Unconditional/NativeInteriorLimitIdentity/FibreReadback.lean": {
+      "sha256": "816757dba79cfb571eff8341fb00a18b8626072f8ad7f1527306aab41cc3ef24",
+      "current_equals_baseline": true,
+      "existing_global_pin": "816757dba79cfb571eff8341fb00a18b8626072f8ad7f1527306aab41cc3ef24"
+    },
+    "JainFirst/Unconditional/NativeInteriorLimitIdentity/Equivalence.lean": {
+      "sha256": "de80054aa9246ae3be23bf79eff7be2b4157ee082777acf85d95d7e0e7735e2c",
+      "current_equals_baseline": true,
+      "existing_global_pin": "de80054aa9246ae3be23bf79eff7be2b4157ee082777acf85d95d7e0e7735e2c"
+    },
+    "JainFirst/Unconditional/NativeInteriorLimitIdentity/QuotientLift.lean": {
+      "sha256": "63edf1a7cc9f314008033b4964f92a3490b4d05b6df8cdf6d6ebd9fea114c4c8",
+      "current_equals_baseline": true,
+      "existing_global_pin": "63edf1a7cc9f314008033b4964f92a3490b4d05b6df8cdf6d6ebd9fea114c4c8"
+    },
+    "JainFirst/Unconditional/NativeInteriorLimitIdentity/NativeReverse.lean": {
+      "sha256": "2f60e220b9a8284b98b95ca8d96be68d2e8bb991b11b2ab0d7d9759ec1dea833",
+      "current_equals_baseline": true,
+      "existing_global_pin": "2f60e220b9a8284b98b95ca8d96be68d2e8bb991b11b2ab0d7d9759ec1dea833"
+    },
+    "JainFirst/Unconditional/NativeInteriorCharts/Selected.lean": {
+      "sha256": "5766ef495460f1cc867d6d3ff1b7b6d9780abf505a051e829a3069c0c055c16b",
+      "current_equals_baseline": true,
+      "existing_global_pin": "5766ef495460f1cc867d6d3ff1b7b6d9780abf505a051e829a3069c0c055c16b"
+    },
+    "JainFirst/Unconditional/NativeInteriorCharts/ConsumerD032.lean": {
+      "sha256": "a2201fb2b4fffe6a20e040026a83530f03a901cdc2c01a1f7ff9706eea3cd226",
+      "current_equals_baseline": true,
+      "existing_global_pin": "a2201fb2b4fffe6a20e040026a83530f03a901cdc2c01a1f7ff9706eea3cd226"
+    },
+    "JainFirst/Unconditional/NativeLimitUniqueness/Main.lean": {
+      "sha256": "9d5f59ff7abf48a0f983afde2bfd331412facc84fb6534d052aa352c2b741bb2",
+      "current_equals_baseline": true,
+      "existing_global_pin": "9d5f59ff7abf48a0f983afde2bfd331412facc84fb6534d052aa352c2b741bb2"
+    },
+    "JainFirst/Unconditional/NativeLimitUniqueness/FamilyConsumers.lean": {
+      "sha256": "99f3afc055b9c0cea704e0f3758e208c1128c31a42669ae05247e5cd1d4386e1",
+      "current_equals_baseline": true,
+      "existing_global_pin": "99f3afc055b9c0cea704e0f3758e208c1128c31a42669ae05247e5cd1d4386e1"
+    },
+    "JainFirst/Unconditional/NativeLimitUniqueness/Consumer.lean": {
+      "sha256": "057453aa639b35457ce5247c880b591a695a2f1d69325ef8f525f7c471b24ba3",
+      "current_equals_baseline": true,
+      "existing_global_pin": "057453aa639b35457ce5247c880b591a695a2f1d69325ef8f525f7c471b24ba3"
+    },
+    "JainFirst/Unconditional/NativeLimitUniqueness/Audit.lean": {
+      "sha256": "619bbc78a08d013f4d4d921d297b292fec79af518f336f59e3dd613c93c9dae4",
+      "current_equals_baseline": true,
+      "existing_global_pin": "619bbc78a08d013f4d4d921d297b292fec79af518f336f59e3dd613c93c9dae4"
+    },
+    "JainFirst/Unconditional/NativeRetainedUnaryGeometry/Stage.lean": {
+      "sha256": "d8967df0282d70efc3b7d8079c5f103d7cb57fac3bdbf3084addf8bc161910c6",
+      "current_equals_baseline": true,
+      "existing_global_pin": "d8967df0282d70efc3b7d8079c5f103d7cb57fac3bdbf3084addf8bc161910c6"
+    },
+    "JainFirst/Unconditional/NativeRetainedUnaryGeometry/Trine.lean": {
+      "sha256": "eef3a815a9cea90a9da60b324877258c76f54139c9d2694c8e494a7c6317ebe5",
+      "current_equals_baseline": true,
+      "existing_global_pin": "eef3a815a9cea90a9da60b324877258c76f54139c9d2694c8e494a7c6317ebe5"
+    },
+    "JainFirst/Unconditional/DiscScaleFrames/LocalChart.lean": {
+      "sha256": "430e71aa47d314289fbe53fb8092be80dab9f7b728e9bb628ce237331fe43757",
+      "current_equals_baseline": true,
+      "existing_global_pin": "430e71aa47d314289fbe53fb8092be80dab9f7b728e9bb628ce237331fe43757"
+    },
+    "JainFirst/Unconditional/DiscScaleFrames/Main.lean": {
+      "sha256": "f4c2237029d5e627726b543a29944dadd43f6c6b8f8c75cc214ccdccdb35ba1a",
+      "current_equals_baseline": true,
+      "existing_global_pin": "f4c2237029d5e627726b543a29944dadd43f6c6b8f8c75cc214ccdccdb35ba1a"
+    },
+    "JainFirst/Unconditional/DiscScaleFrames/Audit.lean": {
+      "sha256": "95c6058a3efa7e29ad73b6b0e71e85c92b73dbef09123e42f5013ebeed803240",
+      "current_equals_baseline": true,
+      "existing_global_pin": "95c6058a3efa7e29ad73b6b0e71e85c92b73dbef09123e42f5013ebeed803240"
+    },
+    "JainFirst/Unconditional/NativeClassFibreBrokenAcceptance/Cofinal.lean": {
+      "sha256": "4a3983fc544b7b84a68329b8167e94463f0e0f2c4da722d5cdcf243224daf81b",
+      "current_equals_baseline": true,
+      "existing_global_pin": null
+    },
+    "blueprint/evidence/native-one-level-interior-identity.json": {
+      "sha256": "48b61386626fe07eac63a56f06787b4b0078c6aadf218626ff2932ca3562a994",
+      "current_equals_baseline": true,
+      "existing_global_pin": null
+    },
+    "blueprint/evidence/native-interior-charts-d032/acceptance.json": {
+      "sha256": "e594ec81dfaae9a8d9b3c246220bfabf12ef4536334b1768d0259a802aea1974",
+      "current_equals_baseline": true,
+      "existing_global_pin": null
+    },
+    "blueprint/evidence/native-limit-uniqueness-ba51/acceptance.json": {
+      "sha256": "385094b701ee83e455558621456993bb1b1039041ca5a0c4ce6501eb7a4b82f8",
+      "current_equals_baseline": true,
+      "existing_global_pin": null
+    },
+    "blueprint/evidence/native-limit-uniqueness-ba51/compiled-source-sha256.json": {
+      "sha256": "6f186aa557e30e57b4ff59fdec5425ab9e3dd077fc85d8f72220c7f514d2733c",
+      "current_equals_baseline": true,
+      "existing_global_pin": null
+    },
+    "blueprint/evidence/disc-scale-frames-accepted-31c2/acceptance.json": {
+      "sha256": "43cd5a1464ee1938e70c3f26cb2676a08db1290dfb159a4729ca43999ec38049",
+      "current_equals_baseline": true,
+      "existing_global_pin": null
+    },
+    "blueprint/evidence/native-proof-simplification-round2-20261210/mathematics.md": {
+      "sha256": "cb5b8e98980c5d5e781c1daedb75718f73a3422e3c459dc9e7d1c7f128a5955b",
+      "current_equals_baseline": true,
+      "existing_global_pin": null
+    },
+    "docs/research/boundary-weight-simplification-20261210/agents/proper-ray-referee/report.md": {
+      "sha256": "884b5e3af8d14c3febbfa691b726cee1008b2e27bf1f3abe956cf1fa9fb7e26c",
+      "current_equals_baseline": true,
+      "existing_global_pin": null
+    },
+    "docs/research/boundary-weight-simplification-20261210/agents/proper-ray-referee/dependency-inventory.json": {
+      "sha256": "8b47efc590deea199be12d3aa190ae3dea129f366a4ce81c3516fe768db17c65",
+      "current_equals_baseline": true,
+      "existing_global_pin": null
+    }
+  },
+  "accepted_sources": {
+    "one_level_interior_identity": {
+      "owned_sources_checked": 15,
+      "all_recorded_hashes_match": true,
+      "source_sha256": {
+        "JainFirst/Unconditional/NativeInteriorLimitIdentity/BodyValues.lean": "d5c2c68a7e7624a9a2d1975adc2d539e6409a7fce892b4cf8e6f35b2429d19bd",
+        "JainFirst/Unconditional/NativeInteriorLimitIdentity/ClassStability.lean": "3422d77d5de8469fa677b50d7daa48e607209ad96b054b774467b6737fb46066",
+        "JainFirst/Unconditional/NativeInteriorLimitIdentity/Equivalence.lean": "de80054aa9246ae3be23bf79eff7be2b4157ee082777acf85d95d7e0e7735e2c",
+        "JainFirst/Unconditional/NativeInteriorLimitIdentity/ExteriorEscape.lean": "132e970230f98b600f738e475e1976878d50e838399936e0f4ac7cf06dff4657",
+        "JainFirst/Unconditional/NativeInteriorLimitIdentity/FibreReadback.lean": "816757dba79cfb571eff8341fb00a18b8626072f8ad7f1527306aab41cc3ef24",
+        "JainFirst/Unconditional/NativeInteriorLimitIdentity/GlobalForward.lean": "8dbe6e713dd49f517bece1744187869f349a0bb4194be3c4e20f670973d29453",
+        "JainFirst/Unconditional/NativeInteriorLimitIdentity/NativeForward.lean": "5b4fbb25278c4cadf101a63338845a61ff875a212964ba288802e6fb14b04705",
+        "JainFirst/Unconditional/NativeInteriorLimitIdentity/NativeReverse.lean": "2f60e220b9a8284b98b95ca8d96be68d2e8bb991b11b2ab0d7d9759ec1dea833",
+        "JainFirst/Unconditional/NativeInteriorLimitIdentity/OneLevelReadback.lean": "775f73ac8c6ccca5c31ce7e29230b9bf85b8657f314ba54dc9bd8d6a70f0a5c4",
+        "JainFirst/Unconditional/NativeInteriorLimitIdentity/Paper.lean": "580e74c3bc7d68404a33dc6a207dff48e877d3c80ce997ecd7a19a624101f198",
+        "JainFirst/Unconditional/NativeInteriorLimitIdentity/QuotientLift.lean": "63edf1a7cc9f314008033b4964f92a3490b4d05b6df8cdf6d6ebd9fea114c4c8",
+        "JainFirst/Unconditional/NativeInteriorLimitIdentity/RetainedEnergy.lean": "ff2248726bbf5107e73a85a5660b31d386a8ae53d6a4c81f6fb11bf818f9c159",
+        "JainFirst/Unconditional/NativeInteriorLimitIdentity/RetainedStage.lean": "4da5b13cb2f8930f78501cc2479772f78aa36a46bc7ad40870ec73d2831c5d6b",
+        "JainFirst/Unconditional/NativeInteriorLimitIdentity/RetainedTrine.lean": "d00d7a739e38bf40fe667502b59d2a48d39d42e5128f340c4a047f944df0dcc7",
+        "JainFirst/Unconditional/NativeInteriorLimitIdentity/TailMass.lean": "0d3884e49fb12d1e20ce8a7f9de3f3766fd7b43b8a87b3120491de357d376a6d"
+      },
+      "status": "proved",
+      "verifiedSourceCommit": "f17ed81711a84df6e27ae8ed13b269fd9ebf2a49",
+      "verification": {
+        "warningAsError": true,
+        "exactAxioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "method": "Strict guarded Lean verification with checked dependencies; not a whole-repository clean build.",
+        "matchedTransitiveLeanSources": 2580
+      }
+    },
+    "native_interior_charts": {
+      "owned_sources_checked": 19,
+      "all_recorded_hashes_match": true,
+      "source_sha256": {
+        "JainFirst/Unconditional/NativeInteriorCharts/AuditD032.lean": "38b7b4db406f3338ebd52d1f125eeb5c645f7f5f427445cc71aa8c0a73d6aa2e",
+        "JainFirst/Unconditional/NativeInteriorCharts/BaseForwardPhysicalCore.lean": "50a1b8e4dae09f5d9c0f01b1eb96d001df484835f575e996870cf1eee58407e0",
+        "JainFirst/Unconditional/NativeInteriorCharts/BaseRank.lean": "0bba43e28c2eb6d86467503a2fa1897f82600bb815ecd17d2a1ceaddf6ed46c4",
+        "JainFirst/Unconditional/NativeInteriorCharts/BaseRankUpper.lean": "ca7f52cd7b2a233a457092d7b22d0659076c5bd7a1b0c8f8e9130178c37ae4a8",
+        "JainFirst/Unconditional/NativeInteriorCharts/BaseSlice.lean": "883d2f879a7eb9129a9cdbc0bba6f6b3829c839e8e886ccc758fb27c999050d5",
+        "JainFirst/Unconditional/NativeInteriorCharts/BaseStratum.lean": "646cf0fd44a02194ccab83f50a436ccc4ab54e11b14c2cbade41e05273de819a",
+        "JainFirst/Unconditional/NativeInteriorCharts/ChartIndex.lean": "be5f16156f5c04a6f6f2b7608a3dd38b662ca83ea9d3f3a87c5a1471edb33d14",
+        "JainFirst/Unconditional/NativeInteriorCharts/ClassOpen.lean": "0fcef573eb0a753ca40b78fe07e03c84b4bbccfa80031e23c48145881b2ac9f1",
+        "JainFirst/Unconditional/NativeInteriorCharts/ConsumerD032.lean": "a2201fb2b4fffe6a20e040026a83530f03a901cdc2c01a1f7ff9706eea3cd226",
+        "JainFirst/Unconditional/NativeInteriorCharts/LocalDimension.lean": "8083a8234f7f403e039d1b402e62ebee8a66e4fa0628ca1c61a4dedf755f1fd9",
+        "JainFirst/Unconditional/NativeInteriorCharts/OpenChart.lean": "45ce4039a487bc921cfa699562ef076138292a3cbb2663f6b40aa99310b7397c",
+        "JainFirst/Unconditional/NativeInteriorCharts/Ordinary.lean": "84e1ee8ec7e361a9b3383603266476b9f229f4978f1b30f3e7934b0088cf019a",
+        "JainFirst/Unconditional/NativeInteriorCharts/ProperSlice.lean": "cb925c7c885deb571e6c0411bd70236a8fef1c5bbe1dc8c92d54a320f0b45d78",
+        "JainFirst/Unconditional/NativeInteriorCharts/ProperStratum.lean": "b3d56895ca5ed65021f71ed73c3299331b74653a2d8afc9a81545c77e44cc4cf",
+        "JainFirst/Unconditional/NativeInteriorCharts/RetainedTrineChart.lean": "0b966313e8c38091474d2caaf5e1db0af05ae0e9eb358960f63a63ae00426a95",
+        "JainFirst/Unconditional/NativeInteriorCharts/RetainedTrineStratum.lean": "0dd90c010b3d90c83e046bf28989bc754e3d2dfd157c3a390fa1d2345c44328d",
+        "JainFirst/Unconditional/NativeInteriorCharts/Selected.lean": "5766ef495460f1cc867d6d3ff1b7b6d9780abf505a051e829a3069c0c055c16b",
+        "JainFirst/Unconditional/NativeInteriorCharts/StageClass.lean": "d9b209fcdf75790a0444537c15254d1b6be151cdf66873f3cf22caf6c8160300",
+        "JainFirst/Unconditional/NativeInteriorCharts/StratumTransport.lean": "5bb8c12d942ad330a3d84c04622d80354c408f4c2d3cf60ef383db4f49f38c9d"
+      },
+      "status": "conditional",
+      "accepted_scope": "The original interior-stratum identification on its unchanged supplied data and assumptions. The unresolved original joint selected-packet application is explicit; no selector/global-conjecture acceptance.",
+      "conditionalOn": [
+        {
+          "node": "ordinary-low-dimensional-compactification--trine-compactness-selection",
+          "hypothesis": "One common initial ordinary packet is supplied at the fixed graph, generic axes and local parameter: the same F, aL, rate and original positive delta meet the original height/base bounds and all three datum-independent local-S compactness caps, retain the full OriginalLocalPacket, local index system S, selected-chain, critical concentration-alternative and relative-chain conclusions, and retain the universal ordinary-stage/base conclusions with the same gap, hAcc and hOff. Choose the ordinary member P once within that fixed F/aL/delta family using the existing all-strip regularity result; retain its StageWeight and AllStripsRegular witnesses and the exact products Qbase i o u = retainedBaseProductChoice G phi F aL P hAcc hOff i o u. All downstream consumers use this same P, S, F, aL, delta, retained products and original source charts. No later datum/weight/member reselection or new base-chart choice is included in this premise."
+        }
+      ],
+      "limits": [
+        "The successful one-run nineteen-root evidence is complete; earlier partial/failed packets are not used to fill missing roots.",
+        "All 3,446 project sources agree, but only nineteen owned roots are claimed freshly compiled.",
+        "Borrowed/external binary bodies are absent from the scoped packet; their stable input records and authenticated unchanged Lake phase remain the stated dependency evidence, without an independent physical replay claim.",
+        "Final transport review 8dfb7a82 supersedes the interim transport wording; its independently checked materialization 71c08c3a and both provider captures are bound here."
+      ],
+      "scope_correction": "Use exact accepted Selected/ConsumerD032 source types; supplied original packet, same P/delta/Qbase remain hypotheses. No stronger three-cap guard is required by these types."
+    },
+    "native_limit_uniqueness": {
+      "owned_sources_checked": 29,
+      "all_recorded_hashes_match": true,
+      "source_sha256": {
+        "JainFirst/Unconditional/NativeLimitUniqueness/Accounting.lean": "c263dd75a4e95413ab1095a9e48f2bbcf167b5dd53e03f07aab78ee3a99800bd",
+        "JainFirst/Unconditional/NativeLimitUniqueness/Assembly.lean": "2eb3e81f6163bcef2da8aa6649f0f141749e29ba03e4dfe83bd0e1597a77c09a",
+        "JainFirst/Unconditional/NativeLimitUniqueness/Audit.lean": "619bbc78a08d013f4d4d921d297b292fec79af518f336f59e3dd613c93c9dae4",
+        "JainFirst/Unconditional/NativeLimitUniqueness/Consumer.lean": "057453aa639b35457ce5247c880b591a695a2f1d69325ef8f525f7c471b24ba3",
+        "JainFirst/Unconditional/NativeLimitUniqueness/Density.lean": "bd52ffa5fc839822621a9ea88ec5c9372a7a89e932930d553050681b29b24d1a",
+        "JainFirst/Unconditional/NativeLimitUniqueness/DiscArea.lean": "f632411200a99f80dcdded5fe573d81f2ee3b7f1fc19a2791668d814b91ded7e",
+        "JainFirst/Unconditional/NativeLimitUniqueness/DiscAreaCore.lean": "f78f548888943c50a771804a750e5e98773a00e72135fd592b91f0ae3eef42de",
+        "JainFirst/Unconditional/NativeLimitUniqueness/DiscCompactConvergence.lean": "a77e31f953d727fbd671ea36100b86237e79d0624560c5a20903b548e8e84a10",
+        "JainFirst/Unconditional/NativeLimitUniqueness/DiscCompare.lean": "757d1e8e01707bac3010395d9f242cd511958e5e6c11eb9ae771fc791b9b0988",
+        "JainFirst/Unconditional/NativeLimitUniqueness/DiscCompareCore.lean": "1a0b4823ae0d4db8b7ba13ccc4d8bc3b515ffb8d9523cc70f074d3063bbc02f2",
+        "JainFirst/Unconditional/NativeLimitUniqueness/DiscEnergy.lean": "520d1daf851baa71aaa607df3db26e804222d6065b0d475acb49ba926c1b7519",
+        "JainFirst/Unconditional/NativeLimitUniqueness/DiscEnergyCore.lean": "21b50e438584a9e7d8db36bdaf19404ab81ade5834dbc910f5c10219d35e8e42",
+        "JainFirst/Unconditional/NativeLimitUniqueness/DiscFaces.lean": "d2c74c5839f15317a042b3952409e9bdc78c97613a3b76626f8e8b547170f70a",
+        "JainFirst/Unconditional/NativeLimitUniqueness/DiscNative.lean": "c478814f59d660ee0c9be093914ace20a00ad68489a1c5ad1edffd773e4ac4d6",
+        "JainFirst/Unconditional/NativeLimitUniqueness/DiscNativeLifts.lean": "43dc193f7e0eecaafd7884b7061d2ede1373824badaac6543f5db3ea89e1a010",
+        "JainFirst/Unconditional/NativeLimitUniqueness/DiscOverlap.lean": "ca76e18468e4648ff7e11879c1d9b687e67457ba5a1c9d9839470c13b04b25dc",
+        "JainFirst/Unconditional/NativeLimitUniqueness/DiscSourceTranslation.lean": "9006186621a9c146f199ed25ad0a60c6f0370a902f4ce2db51fd96e7b8354a8f",
+        "JainFirst/Unconditional/NativeLimitUniqueness/DiscStrip.lean": "8d84fa421b174de87f07f0bceaa34e7806d8af3cc13e422c285d547e4d5f465a",
+        "JainFirst/Unconditional/NativeLimitUniqueness/DiscStripExclusion.lean": "f2dad60053bf0d270e4f5c8e32fb6606b628df6eedaa0fdb3dddf3c2ff30da5a",
+        "JainFirst/Unconditional/NativeLimitUniqueness/FamilyConsumers.lean": "99f3afc055b9c0cea704e0f3758e208c1128c31a42669ae05247e5cd1d4386e1",
+        "JainFirst/Unconditional/NativeLimitUniqueness/Main.lean": "9d5f59ff7abf48a0f983afde2bfd331412facc84fb6534d052aa352c2b741bb2",
+        "JainFirst/Unconditional/NativeLimitUniqueness/MixedNative.lean": "c56360cf28dd1f7da380c247de520af2b26d0760697572926d10475a2eddaf27",
+        "JainFirst/Unconditional/NativeLimitUniqueness/MixedNativeLifts.lean": "32f521223aa76a6bea1287734229cbac91150f53d9a047dcf1370d3c70b5ab6c",
+        "JainFirst/Unconditional/NativeLimitUniqueness/Reading.lean": "fd522908afc500238ea6870f91e73b76c1a6a61782de7259143e400ec52f3116",
+        "JainFirst/Unconditional/NativeLimitUniqueness/SourceTranslationCore.lean": "fb7b63b4e41e6c8276b7c3583008f9c9b161831d56dfb897f59157dae27a2619",
+        "JainFirst/Unconditional/NativeLimitUniqueness/SourceTranslations.lean": "dd793a3e34fe29f002a407303f053dcaccdcf53be03557229aefcf710289736f",
+        "JainFirst/Unconditional/NativeLimitUniqueness/StripNative.lean": "22dcdf3a5aa453c15a87419402b10dc9e6d95d6d62ed5859688e6aba8440b5d1",
+        "JainFirst/Unconditional/NativeLimitUniqueness/StripNativeLifts.lean": "f01c15c7057d131c80ffd28a7e3d51cda710b2115b60ce551ca0d50f4e8070b8",
+        "JainFirst/Unconditional/NativeLimitUniqueness/StripUniqueness.lean": "70363708839e41b2eea19823c973a76cb7847e0e7c6680b0bf16523f8e3b5522"
+      },
+      "status": "accepted-exact-proof-and-original-mathematical-contract",
+      "proofCommit": "48d2cf79ff4e0394e1ade73797eb36e80d83b733",
+      "freshRoots": 29,
+      "implementationOrigins": 28,
+      "requiredPublicHeads": 114,
+      "allOriginDeclarations": 183,
+      "privateDeclarations": 61,
+      "distinctRecursiveAxioms": [
+        "Quot.sound",
+        "Classical.choice",
+        "propext"
+      ],
+      "scope": "The complete original designated FullConverges uniqueness action and the literal nativeConv uniqueness consumer for every ordinary stage, including the empty stage, and the retained local-trine family. Original data, source lifts, complete chords, integral class and assigned buildings are retained.",
+      "scopeLimits": "No extraction, existence of limits, end exhaustion, no-sphere bubbling, gluing/collar coverage, finiteness, full compactification, arbitrary full-building uniqueness or proof of the whole Jain conjecture is asserted."
+    },
+    "disc_scale_frames": {
+      "owned_sources_checked": 16,
+      "all_recorded_hashes_match": true,
+      "source_sha256": {
+        "JainFirst/Unconditional/DiscScaleFrames/Audit.lean": "95c6058a3efa7e29ad73b6b0e71e85c92b73dbef09123e42f5013ebeed803240",
+        "JainFirst/Unconditional/DiscScaleFrames/CompactCoordinate.lean": "e606f7282b3e296787f49f24fea8629a037b068c9249563434ee4830c85e1148",
+        "JainFirst/Unconditional/DiscScaleFrames/LocalChart.lean": "430e71aa47d314289fbe53fb8092be80dab9f7b728e9bb628ce237331fe43757",
+        "JainFirst/Unconditional/DiscScaleFrames/Main.lean": "f4c2237029d5e627726b543a29944dadd43f6c6b8f8c75cc214ccdccdb35ba1a",
+        "JainFirst/Unconditional/DiscScaleFrames/OrdinaryFeatures.lean": "cdaed3cab67c87d7ed56595e53aefd7b2f0bb1045acf079c597a8e2943f2c051",
+        "JainFirst/Unconditional/DiscScaleFrames/OrdinaryProjection.lean": "03d76ee0e20a7251cff019163a3d06b3d896952168da7c5ac95ed157e5b27c35",
+        "JainFirst/Unconditional/DiscScaleFrames/OrdinaryProjectionSmooth.lean": "0df0260d445e29b4c65d041736fb379e9e2e5629551f02b51ce023717d802e20",
+        "JainFirst/Unconditional/DiscScaleFrames/OrdinarySourceGauge.lean": "461c4eace14e203ca0284b9db794382b6a44984e957173b8dccff101491cc23f",
+        "JainFirst/Unconditional/DiscScaleFrames/PhysicalTubeOrdinary.lean": "bd54155919d72628e3bcf8a6b8bfff22e6043bcc94c78c72185055e8f6cf3938",
+        "JainFirst/Unconditional/DiscScaleFrames/PhysicalValues.lean": "1b2198c72809780f36a99f6c8a0d1b49630c71b46e33bd3b04c0aa1e7e15b0a7",
+        "JainFirst/Unconditional/DiscScaleFrames/SourceActual.lean": "a6d91a2dfaea45377c1e20bf99ea32043ba8d299723232d18f9f663a55be272a",
+        "JainFirst/Unconditional/DiscScaleFrames/SourceDiagonal.lean": "de3b9cd3a68893c093df71d290f184b50cf1815be117e082d229606a131589b3",
+        "JainFirst/Unconditional/DiscScaleFrames/SourceFamily.lean": "3892129da7a99fa349a138a7d01637e2a9cb0ce3f4d92c976535a6e3c9cbed0e",
+        "JainFirst/Unconditional/DiscScaleFrames/SourceTransport.lean": "24f6958b2c9cf1d7d03cb2b3790caded3b5f1ebce1f9bbe9ec48380f916ac17b",
+        "JainFirst/Unconditional/DiscScaleFrames/TargetTransport.lean": "0a448a05813b5a9251fd88e8303d6c89bb44545b20b5a22918bf58f667127b29",
+        "JainFirst/Unconditional/DiscScaleFrames/TubeTrine.lean": "cfdb2dd3e0c9e7a8dfc5cc04313d9e2b90fbd36caae641a7c23b4c4f737c0eca"
+      },
+      "action": "face-pregluing--disc-scale-continuous-frames",
+      "proofSourceCommit": "7c5437510c8e23d97f8fcff31157587dfa9e7c5c",
+      "run": 48146402132,
+      "attempt": 1,
+      "acceptance": "evidence/disc-scale-frames-accepted-31c2/acceptance.json",
+      "acceptanceSha256": "43cd5a1464ee1938e70c3f26cb2676a08db1290dfb159a4729ca43999ec38049",
+      "independentReviews": {
+        "originalFullContract": "reviews/disc-scale-continuous-frames-20261208-2b0b-contract-review.md",
+        "finalSourceIncrementAndRawPacket": "reviews/prerequisite-119-review.md",
+        "completedIndependentProvenanceAndOriginReview": "reviews/prerequisite-119-provenance-review.md",
+        "machineReadableProvenanceReview": "reviews/prerequisite-119-provenance/verification.json"
+      },
+      "scope": "Publish the already independently accepted original same-W positive-scale frame action; no new mathematical source or Lean execution."
+    }
+  },
+  "verdict": "ESTABLISHED_T2_SOURCE_SUPPORTED_ORDINARY_APPLICATION; no fresh Lean acceptance",
+  "independent_new_ordinary_topology_bridge_charge": 0,
+  "independent_new_disc_continuity_charge": 0,
+  "raw_disc_forward_slot": "Existing Open collar-coverage--disc-collar-full-convergence must be retargeted to original raw epsilon-sequences before constructing collar; no status promotion or premise credit.",
+  "implementation_scope": "Proof/readout only; no generic proper-ray/escape source implementation claimed. Retain three charged shared topological actions and unchanged native collar applications.",
+  "campaign_ledger_ordinary_scope_only": {
+    "retired_physical_injectivity_and_fullness_Open_slots": 6,
+    "new_shared_topological_Open_actions": 3,
+    "extra_native_ordinary_bridges": 0,
+    "extra_disc_continuity": 0,
+    "net_provisional_reduction": 3,
+    "K_and_H_native_scope_referee": "outside this report; no blanket campaign approval"
+  }
+}

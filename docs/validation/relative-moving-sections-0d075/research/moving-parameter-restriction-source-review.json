@@ -1,0 +1,123 @@
+{
+  "schema": "jain-0d075-parameter-subset-restriction-source-review/v1",
+  "author": "paper_repair",
+  "source_status": "New uncompiled research drafts, outside the active contribution manifest.",
+  "source_artifacts": [
+    {
+      "module": "JainFirst.Pairwise.NativeRelativeContinuationSectionMovingParameterRestriction",
+      "path": "docs/validation/relative-moving-sections-0d075/research/NativeRelativeContinuationSectionMovingParameterRestriction.lean",
+      "git_blob_sha1": "e9632557439d80b7ce99f7a934c111fb95a024e7",
+      "sha256": "b98b090d582ac349c2a71050a4536409d47a8d133156b0a14e005bc7b66179c4",
+      "bytes": 5921,
+      "lines": 140,
+      "byte_exact_provider_readback": true
+    },
+    {
+      "module": "JainFirst.Pairwise.NativeRelativeContinuationSectionMovingPacketRestriction",
+      "path": "docs/validation/relative-moving-sections-0d075/research/NativeRelativeContinuationSectionMovingPacketRestriction.lean",
+      "git_blob_sha1": "7984a171c37eee939fdf13693558e91add82f145",
+      "sha256": "b765a61304ddeba63fac55f1da017559aec2e11bffa45998d5160f5e3c17ad62",
+      "bytes": 12177,
+      "lines": 220,
+      "byte_exact_provider_readback": true
+    }
+  ],
+  "frozen_packet_suppliers": [
+    {
+      "module": "JainFirst.Pairwise.NativeRelativeContinuationSectionMovingProducer",
+      "git_blob_sha1": "036ea1a7f0916f1261ba1b06026b46a5aec152c1",
+      "sha256": "02921866a792ee38a05c8cd9b6f41e4413083c87ff4af9b01af3aa5b745b7bc1",
+      "path": "docs/validation/relative-moving-sections-0d075/research/NativeRelativeContinuationSectionMovingProducer.rev2.lean"
+    },
+    {
+      "module": "JainFirst.Pairwise.NativeRelativeContinuationSectionMovingPacketAtlas",
+      "git_blob_sha1": "dd2dcf1e882be7775cf3cc9ad4bde8c81c238724",
+      "sha256": "9e6e555f8d66de779386a82dbd1540f0a646161b878443fc39f53c56494e7c14",
+      "path": "docs/validation/relative-moving-sections-0d075/research/NativeRelativeContinuationSectionMovingPacketAtlas.rev2.lean"
+    }
+  ],
+  "pinned_mathlib_apis": [
+    {
+      "repository": "leanprover-community/mathlib4",
+      "ref": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+      "path": "Mathlib/Topology/Homeomorph/Defs.lean",
+      "git_blob_sha": "d8dbf3de7ddc72b71e55f8b2bc6fad37d8b42eb0",
+      "sha256": "a3e55cfd3ce027cb1cce726efd72580bf7d9dbfa042aceb2f90291cd55de8df1",
+      "used": "Homeomorph constructor fields; continuity of the forward and inverse maps; apply_symm_apply and symm_apply_apply."
+    },
+    {
+      "repository": "leanprover-community/mathlib4",
+      "ref": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+      "path": "Mathlib/Topology/Constructions.lean",
+      "computed_git_blob_sha1": "c785d9e1a929c536608850dc2e9c642056fe0ac6",
+      "sha256": "df2c42ead7d3ab360f12c6cc3c48f49cdb1732073a7586f8e1e4f100eb216be0",
+      "used": "Continuous.subtype_mk and inherited product/subtype topology."
+    }
+  ],
+  "generic_contract": {
+    "theorem": "JainFirst.Pairwise.NativeRelativeContinuationMoving.parameterSubset_homeomorph",
+    "hypotheses": "Arbitrary topological spaces X, P and M; arbitrary zero/native predicates; original ambient open neighborhoods and their centers; an already given homeomorphism of the local zero sets whose first coordinate is the original parameter; arbitrary K subset P containing p0.",
+    "output": "The exact inclusion-preimage neighborhoods NK in X times K and OK in K times M, open for their ordinary product/subtype topologies, with centers and a homeomorphism of the correspondingly restricted zero sets.",
+    "parameter_relation": "The restricted map returns the original subtype parameter x.val.2 exactly, and its physical component equals the second component of the supplied ambient e applied to the same ambient state/parameter.",
+    "inverse_argument": "Inverse parameter preservation follows from the existing forward preservation and e.apply_symm_apply. The ambient inclusion identities b(f x)=e(a x) and a(g y)=e.symm(b y), together with injective inclusions, prove the two inverse identities.",
+    "continuity_argument": "Both maps use only product projections, subtype inclusions and the already continuous e/e.symm. No extension, new inverse estimate or compactness argument occurs.",
+    "absent_assumptions": [
+      "K open",
+      "K closed",
+      "Finite-dimensional parameter space",
+      "Normed parameter space",
+      "Differentiability",
+      "Fredholmness",
+      "New native recovery or energy premise"
+    ]
+  },
+  "packet_contract": {
+    "arbitrary_subset": "nativeAtlas_on_parameter_subset applies the frozen packet's nativeAtlas, takes the exact first-coordinate equality, and invokes the generic restriction. It returns the same original native ContinuationStrip predicate and the full relativeMovingTube physical map.",
+    "nonnegative_neck": "nativeAtlas_nonnegative_neck uses K = {q | 0 <= q.1}, with base membership 0 <= p0.1. Its state neighborhood is open in the fixed completed state times this parameter subtype; its physical neighborhood is open in this subtype times the original compact-open map space.",
+    "zero_neck": "nativeAtlas_zero_neck uses K = {q | q.1 = 0}, with p0.1 = 0. The forward physical map simplifies to P.reference.tube.map on the same completed state.",
+    "identity_justification": "On the zero face, candidate and reference necks are both zero. relativeMovingTube_map_reference applies to their equal-neck relative gauge for either orientation. No claim that the reverse absolute compact clock is zero is used.",
+    "analytic_inputs": "Exactly the prior IsClosed(P.linearization.range) and FiniteDimensional Real P.linearization.ker hypotheses. No new analytic or finite-dimensional-parameter assumption is introduced.",
+    "geometric_inputs": "The base point must belong to the chosen parameter subset so a relative neighborhood can contain it. This is a domain-membership condition, not a new analytic estimate.",
+    "retained_objects": [
+      "Same packet P",
+      "Same reference C",
+      "Same state completion and trace planes",
+      "Same original delta",
+      "Same full coefficient attachment and literal section/linearization",
+      "Same original full Hamiltonian chords",
+      "Same original translatedData family",
+      "Same physical map"
+    ]
+  },
+  "paper_alignment": {
+    "improvement": "Adds the nonnegative-neck restriction and identity-face restriction missing from the previously ambient-real-parameter native zero-set homeomorphism.",
+    "remaining": "The compact branch is still absent. These statements do not establish a global atlas, a manifold-with-corners structure, a boundary transversality result, or closure of the full paper action.",
+    "same_frame_boundary": "The previous packet existence chooses one reference chart. It does not certify an arbitrary packet against peer PR168's separately supplied frame/operator. This restriction transports the same supplied P and leaves its literal-L hypotheses explicit; no independently selected certification is identified."
+  },
+  "source_checks": {
+    "no_source_placeholders_or_axioms": true,
+    "generic_contains_no_finite_dimensional_class": true,
+    "packet_contains_no_parameter_finite_dimensional_class": true,
+    "packet_literal_linearization_hypothesis_occurrences": 3,
+    "frozen_producer_and_packet_atlas_modified": false,
+    "refs_modified": false,
+    "local_compiler_invoked": false
+  },
+  "import_boundary": {
+    "generic_direct": [
+      "public import Mathlib.Topology.Homeomorph.Defs",
+      "public import Mathlib.Topology.Constructions"
+    ],
+    "packet_direct": [
+      "public import JainFirst.Pairwise.NativeRelativeContinuationSectionMovingPacketAtlas",
+      "public import JainFirst.Pairwise.NativeRelativeContinuationSectionMovingParameterRestriction"
+    ],
+    "physical_cache_status": "Not requalified offline. Build_scout could not retrieve the unavailable pre-outage 2438-module map; the large published inherited map exceeded connector limits. No artifact-cohort membership is inferred merely from source imports.",
+    "future_gate": "Before compilation, reverify exact current source/configuration/compiler and inherited artifact families, reuse the qualified cohort where compatible, and run fresh strict checks plus exhaustive audit."
+  },
+  "independent_review": "Requested from claims_scout; this report is the author's source analysis, not an independent acceptance record.",
+  "original_action_status": "Open",
+  "active_manifest_changed": false,
+  "blueprint_or_paper_changed": false,
+  "acceptance": "Research source only. Fresh compilation, exhaustive axiom audit and independent contract/evidence review remain required."
+}

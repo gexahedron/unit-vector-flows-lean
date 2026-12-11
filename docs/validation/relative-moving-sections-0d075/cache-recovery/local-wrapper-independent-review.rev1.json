@@ -1,0 +1,49 @@
+{
+  "common_worker_sha256": "8acf5bb0d143e712ac10061b4020c562c4ace0e749f4c41df753af29580335be",
+  "compiler_invoked": false,
+  "findings": [
+    {
+      "id": "gate-identity",
+      "issue": "The wrapper copies and executes tools/lean/lean_gate.py without a pinned digest, without adding it to frozen source inputs and without recording its copied bytes. The compiler_command field alone does not authenticate the executable worker that actually receives the arguments.",
+      "priority": "fix-before-execution",
+      "requested_fix": "Pin the independently reviewed gate digest, verify source and copied worker bytes, include both in before/after integrity checks and recorded execution evidence."
+    },
+    {
+      "id": "positive-time-bound",
+      "issue": "--timeout-seconds accepts 0, and signal.alarm(0) disables the purported bounded-engine timeout. Negative values also are not rejected by argument validation.",
+      "priority": "fix-before-execution",
+      "requested_fix": "Require a positive duration with an explicit reasonable upper bound before preparing or invoking the engine."
+    },
+    {
+      "id": "failure-cleanup",
+      "issue": "An exception in the postcheck subprocess (including timeout) or borrowed-link verification skips wrapper-result persistence and the cleanup loop. This fails closed and does not create false acceptance, but leaves the result incomplete and borrowed links behind.",
+      "priority": "robustness-fix",
+      "requested_fix": "Use nested try/finally so postcheck exceptions and missing links are recorded as unstable, final result metadata is written where possible, and only the previously created private borrowed links are always cleaned up."
+    }
+  ],
+  "limits": [
+    "This review is static; no local Lean target was run.",
+    "The resource flag is Lean's memory cap, not a separately enforced operating-system RSS limit. The shared system memory observation is not a measured cgroup hard limit.",
+    "The repaired wrapper still needs an updated exact-byte review. Hosted round four is active, so a redundant local run is not requested.",
+    "All compiler outcomes remain distinct from the independent exhaustive audit/original-contract acceptance, and the original action remains Open."
+  ],
+  "positive_checks": [
+    "The actual common ci.py file is SHA-pinned and imported unchanged. The engine call is ci._strict_check_seeded, with no monkeypatch or changed proof flags.",
+    "The common planner must return exactly the original 11 implementation roots plus the exhaustive audit, with each reviewed source hash. Every requested owned root is freshly elaborated by the engine.",
+    "The fresh project namespace is created exclusively and contains only symlinks to the authenticated inherited project families. All owned basename families are excluded and absence is checked before the engine.",
+    "The separate before and after phases rehash the complete qualified source/import/artifact collection and all installed authenticated runtime members. Identical input file identities, sizes, modification times and change times are required across execution.",
+    "The after phase separately validates every borrowed strict-namespace link and rehashes its bytes. It marks any failed postcheck as unstable and fails the wrapper result.",
+    "No inherited artifact bodies are copied. The only copied files are small frozen owned sources, configuration files and execution scripts.",
+    "For the normal invocation, cleanup targets only link paths created under this private run namespace; unlinking those links does not alter retained dependency bodies.",
+    "The engine uses one process slot and a Lean memory cap between 512 and 2400 MiB, requiring another 512 MiB of observed available memory. The heavy qualification processes exit before Lean starts.",
+    "The current gate forwards all supplied proof options unchanged and appends only -j1 and the same -M resource cap. The runtime omissions are retained explicitly; no native C build is attempted."
+  ],
+  "python_syntax_parsed_without_execution": true,
+  "reviewed_gate_sha256": "83bc9b2addcfe870bc211e0727cc0b376c7d6cdfa4e7a26ea908e1b41579bd3e",
+  "reviewer": "claims_scout",
+  "schema": "jain-0d075-local-wrapper-independent-review/v1",
+  "status": "source_review_complete_narrow_execution_fixes_requested_before_use",
+  "wrapper": "/tmp/jain-0d075/build/validate_local_recovered.py",
+  "wrapper_bytes": 13006,
+  "wrapper_sha256": "a0d1e3352924b19c49575a37ae00c07aa8d609c5c889b66c4f8d51a058761b1a"
+}

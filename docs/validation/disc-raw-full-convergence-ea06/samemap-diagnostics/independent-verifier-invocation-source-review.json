@@ -1,0 +1,36 @@
+{
+  "schema": "ea06-disc-raw-packet-invocation-source-review/v1",
+  "result": "source cleared; no actual packet invocation or proof acceptance",
+  "repository": "gexahedron/unit-vector-flows-lean",
+  "driver": {
+    "path": "run_samemap_packet_verification_once.py",
+    "bytes": 5597,
+    "sha256": "8e5de823751b8d50f98495cf8a80969f12a420d908e63bb527530e9df1d1b6d2",
+    "git_blob": "9244c2229232e8eb3d31abdc929e6894c145ab88"
+  },
+  "pins": {
+    "proof_commit": "b16e565dcfd96800a8d0958e3277662a0ba11c66",
+    "controller_commit": "73ab19d6fe54cac02db49102597651e06beec029",
+    "run_id": 48570163175,
+    "run_attempt": 1,
+    "checker_sha256": "c9a1c507ecf4d5ebe4fb95eb263a5ec45465fee7578538efcc7465a2ad87567e",
+    "finite_reader_sha256": "b6bb57c7aa9147ec1714d711c78a2e005921b5b660d2d2d7a3f5e38a1c815b44",
+    "finite_criteria_sha256": "e845496b58f52a2603e2311986ca4d7ba3029ca3b5730c298e436a286129f7a8"
+  },
+  "independent_checks": [
+    "Read the complete actual local driver and independently verified its byte count and SHA256.",
+    "The driver pins the unchanged checker, finite reader and criteria before launching exactly one checker process.",
+    "The complete eight-file before map has the same inputs and absolute path keys as the checker's immutable_input_files_sha256 map; exact report-map equality is mandatory.",
+    "The report schema, proof, controller, run, attempt, checker hash and stable-input flag must match actual checker output.",
+    "The finite_ledger_report_sha256 and streamed_member_index_sha256 field names match the unchanged complete checker output exactly.",
+    "The driver records the actual child exit code, elapsed time, Linux child peak RSS, exact command, stdout hash and report hash.",
+    "All eight inputs and the driver itself are hashed before and after execution. The driver returns success only for child exit0, stable inputs/self and the matching report identity.",
+    "The output directory must be new. The wrapper changes no checker predicate and performs no network, Git mutation, Lean compilation or repository publication."
+  ],
+  "limits": [
+    "This is a source review of an observational wrapper, not an actual invocation result.",
+    "Side-output identities are taken from the pinned checker's complete authenticated report; their content predicates remain the checker's responsibility and are not replaced by this wrapper.",
+    "The wrapper grants no mathematical or action acceptance. Independent original-contract review and final integration review remain separate.",
+    "The source Git object ID is its computed identity; this review used exact local bytes because the object was not yet remotely retrievable at review time."
+  ]
+}

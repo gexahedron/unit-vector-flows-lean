@@ -1,0 +1,51 @@
+{
+  "after_sha256": "80296867222681ec91c898148a1eb36c367f57a2bbc7c50f70f49d3ab5c8325a",
+  "before_sha256": "b6a439e3083bcc4b1ebeb4ba303302800ee53de5fa873857b7cf468ee52f681b",
+  "changed_proof_bodies": [
+    "negativeBaseFeatures_beyond",
+    "negativeBaseFeatures_central",
+    "positiveBaseFeatures_central",
+    "positiveBaseFeatures_beyond"
+  ],
+  "changes": [
+    {
+      "cause": "Both sides still contained applications of literal ContinuousMap constructors after the existing explicit unfolding. The compiler displayed identical tuple/matrix formulas behind those unevaluated applications.",
+      "locations": [
+        98,
+        116,
+        229,
+        248
+      ],
+      "repair": "Add the already public ContinuousMap.coe_mk evaluation lemma to the four existing simpa-only lists."
+    },
+    {
+      "cause": "simp recursively used sub_eq_add_neg inside the pair before Prod.fst_sub could match, leaving (z + -(R,0)).1 and an unused Prod.fst_sub argument.",
+      "locations": [
+        242
+      ],
+      "repair": "Use ordered rw [Prod.fst_sub, sub_eq_add_neg] so pair projection is rewritten before scalar subtraction."
+    }
+  ],
+  "checked_head": "6739f28c5aee07235e460cfea0b3ad13e0669916",
+  "checked_integration": "28b635f4db11a2605fd989efbcf50fa2b81f3e0a",
+  "diagnostic_log_sha256": "fafe4973cd70fd0d051f1a0ed58d05afd0a7bbca895a52365c249cf20db8760a",
+  "diff": "--- before\n+++ after\n@@ -95,7 +95,7 @@\n       (T.preglue_at.at_length R R.property).beyond z hz hfar\n   \u00b7 have h := T.features_frame_beyond R R.property z hz hfar\n     rw [T.features_eq R R.property] at h\n-    simpa only [stripMap, StripProductTransport.matrixMap, ContinuousMap.prod_eval,\n+    simpa only [stripMap, StripProductTransport.matrixMap, ContinuousMap.prod_eval, ContinuousMap.coe_mk,\n       cobordismFixedBoundaryFeature] using h\n \n theorem negativeBaseFeatures_central (R : Ici T.start) {z : Point}\n@@ -113,7 +113,7 @@\n   \u00b7 exact (T.preglue_at.at_length R R.property).central z hz hfar\n   \u00b7 have h := T.features_frame_central R R.property z hz hfar\n     rw [T.features_eq R R.property] at h\n-    simpa only [stripMap, StripProductTransport.matrixMap, ContinuousMap.prod_eval,\n+    simpa only [stripMap, StripProductTransport.matrixMap, ContinuousMap.prod_eval, ContinuousMap.coe_mk,\n       cobordismFixedBoundaryFeature] using h\n \n /-- The actual full jet agrees with the beyond formula on the open exterior. -/\n@@ -226,7 +226,7 @@\n   \u00b7 exact (T.preglue_at.at_length R R.property).central z hz hfar\n   \u00b7 have h := T.features_frame_central R R.property z hz hfar\n     rw [T.features_eq R R.property] at h\n-    simpa only [stripMap, StripProductTransport.matrixMap, ContinuousMap.prod_eval,\n+    simpa only [stripMap, StripProductTransport.matrixMap, ContinuousMap.prod_eval, ContinuousMap.coe_mk,\n       cobordismFixedBoundaryFeature] using h\n \n theorem positiveBaseFeatures_beyond (R : Ici T.start) {z : Point}\n@@ -239,13 +239,13 @@\n     \u27e8T.spliced.Tu\u27e9 _ _ _ (-(R : \u211d)) hz\n   \u00b7 have hshift : z - ((R : \u211d), 0) = (z.1 + -(R : \u211d), z.2) := by\n       apply Prod.ext\n-      \u00b7 simp only [Prod.fst_sub, sub_eq_add_neg]\n+      \u00b7 rw [Prod.fst_sub, sub_eq_add_neg]\n       \u00b7 simp only [Prod.snd_sub, sub_zero]\n     simpa only [hshift] using\n       (T.preglue_at.at_length R R.property).beyond z hz hfar\n   \u00b7 have h := T.features_frame_beyond R R.property z hz hfar\n     rw [T.features_eq R R.property] at h\n-    simpa only [stripMap, StripProductTransport.matrixMap, ContinuousMap.prod_eval,\n+    simpa only [stripMap, StripProductTransport.matrixMap, ContinuousMap.prod_eval, ContinuousMap.coe_mk,\n       cobordismFixedBoundaryFeature, sub_eq_add_neg] using h\n \n theorem positiveFeatureJet_central (R : Ici T.start) {z : Point}\n",
+  "fresh_acceptance": false,
+  "imports_unchanged": true,
+  "lean_executed": false,
+  "mathematical_statement_change": false,
+  "moving_exterior_review": "No exact recurrence of the changed pair-subtraction tactic: its positive shift uses Prod.fst_sub without sub_eq_add_neg. Its four bare matrix exact branches remain a separately recorded import/exposure concern; no new diagnostic reaches them and they are unchanged.",
+  "options_unchanged": true,
+  "producer_run_id": 48267813059,
+  "schema": "checkpoint14-frames-jets-exterior-repair-830f/v1",
+  "source_path": "JainFirst/Unconditional/ContinuationEquationContinuity/FramesJetsExterior.lean",
+  "support_sources": {
+    "JainFirst/Floer/V4/PairExistence/StripProductTransport.lean": "60b6ed3d0a3e5e763d8d4ff57406ff5473b412a930582012530ff092901a3b21",
+    "JainFirst/Pairwise/CobordismFixedBoundaryCompactTube.lean": "6438265d1755a602ac7f780df94a2575e668a8b64bafae84e68bca863fd20d56",
+    "JainFirst/Unconditional/ContinuationBreakingFrames/Assembly.lean": "fa5dbcd6e1a93374f5f7664812c373a58fa21cab3411d5c410490e56580496e5",
+    "JainFirst/Unconditional/ContinuationEquationContinuity/FramesJetsMovingExterior.lean": "fd7cea0bdd88ee0e36fbf94605151370c55153ace6e8cdcf130f1f03331d5af5",
+    "JainFirst/Unconditional/ContinuationEquationContinuity/Preglue.lean": "36e137504dedb2ee4e657d74e5fd7d0f2d41744f964fdc83ec0bc1ba054faeec"
+  },
+  "unchanged_data_definitions": 6,
+  "unchanged_declaration_headers": 22
+}

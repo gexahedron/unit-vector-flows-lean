@@ -1,0 +1,153 @@
+{
+  "schema": "jain-relative-parameter-fredholm-independent-source-review-v1",
+  "reviewer": "claims_audit",
+  "reviewed_at_utc": "2026-12-11T00:27:28.727Z",
+  "verdict": "Source-level repair accepted; required fresh compiler and exhaustive audit acceptance remain pending.",
+  "source": {
+    "commit": "27a08420f3f26cc8d4e8678342b33aff3901bb51",
+    "tree": "611d45b087049e0639c93464d28de03c97441662",
+    "parent": "412a47285c00545e6465bea7daef159215c4c9a7",
+    "original_proof": "1c566db1343f5259ceed9ced0279dd3fc16955f5",
+    "first_repair": "412a47285c00545e6465bea7daef159215c4c9a7"
+  },
+  "scope": {
+    "changed_files": 2,
+    "paths": [
+      {
+        "path": "JainFirst/Unconditional/RelativeContinuationFredholm/CompactSelected.lean",
+        "before": {
+          "bytes": 16240,
+          "sha256": "0eac432e37515aad61e1c6c00e31ed9461bd502d3ec231d17bc41ee327411e60",
+          "git_blob": "72c257a8a63debd3053f7fba52b9de12eb4ed82e"
+        },
+        "after": {
+          "bytes": 16435,
+          "sha256": "fc7c50ddb453a9ee1da384d2d209dda985256b493f11976ade702d04d221393b",
+          "git_blob": "0cdb2fdfc8e76cf531f1d9d1d1f1023c9d948bba"
+        }
+      },
+      {
+        "path": "JainFirst/Unconditional/RelativeContinuationFredholm/CompactCylindrical.lean",
+        "before": {
+          "bytes": 9712,
+          "sha256": "0f1258faabe17e5237e9bd81619fd4e41238b86e2c06aac62bd732abdfcbe72c",
+          "git_blob": "657b8fa2ba1bbba9658122f4db5d158dd5223594"
+        },
+        "after": {
+          "bytes": 9781,
+          "sha256": "50abadff5ae78e9aaf0b0caef17e7770a7f26f4c8e7032f75bf28fb471632d0b",
+          "git_blob": "e5db1c454ce1ba94d1c70b095cb6e2d4f39460d4"
+        }
+      }
+    ],
+    "complete_api_comparison": true,
+    "complete_source_bodies_read": true,
+    "git_blob_and_sha256_recomputed": true,
+    "full_literal_inverse_recovers_both_original_files": true
+  },
+  "diagnostic_basis": {
+    "commit": "103dba8cc2db6bdc0f3c8cc6d9c5d0089383db61",
+    "prefix": "docs/validation/relative-continuation-fredholm-23c584/failed-run48675933871-decoded",
+    "run": 48675933871,
+    "attempt": 1,
+    "job": 149613830563,
+    "recipe": "5d8eeacd62cc940e16a534473b4839e3c1d3eec2",
+    "phase": "incremental build; fresh driver not reached",
+    "complete_decoded_job": {
+      "bytes": 491653,
+      "sha256": "0f394bc787cc387301e6f17453bc4d0c79abf1de3fffc0fa7f2b372507215b79"
+    },
+    "reconstructed_production_span": {
+      "bytes": 289962,
+      "sha256": "e7b373aa3f656a982ca309e092aef4ccbdb1ff8cde5efba3c9c271976a942b63",
+      "original_incremental_receipt_compared": false
+    },
+    "selected_observed_failures": [
+      {
+        "line": "198:29",
+        "kind": "application type mismatch",
+        "detail": "rfl did not establish the underlying-map equality of the retained ofIsSmoothEmbedding witness; the compiler identified the non-exposed definition."
+      },
+      {
+        "line": "204:5",
+        "kind": "warning",
+        "detail": "Pairwise resolved ambiguously between JainFirst.Pairwise and Set.Pairwise."
+      },
+      {
+        "line": "243:41 and 276:41",
+        "kind": "kernel declaration type mismatch",
+        "detail": "A Boundaryless witness for the literal vertex ModelPi was compared against (graphBranes G φ vertex).model.Boundaryless."
+      }
+    ],
+    "cylindrical_scope": "Dependent module was blocked before a distinct compiler result; its existing concrete graph model and identical unqualified namespace make these two bounded visibility/name repairs a direct propagation, not an observed successful compilation.",
+    "raw_diagnostic_zip_decoded": false,
+    "limitation": "The offline review uses the complete provider-decoded job log. It does not claim independent rehashing of the raw diagnostic ZIP or equality with the original incremental-log member."
+  },
+  "changes": [
+    "Import all the exact existing Application owner in each file to expose graphBranes for reduction of the unchanged graph vertex model.",
+    "Replace only the two selected embedding rfl proofs with simp only using the corresponding retained j0/j1 definitions and the existing SmoothEmbedding.coe_ofIsSmoothEmbedding lemma.",
+    "Qualify only the ambiguous Pairwise open in each file as _root_.JainFirst.Pairwise."
+  ],
+  "existing_owner": {
+    "path": "JainFirst/NativeInterface/V2/Application.lean",
+    "git_blob": "9006387789bf0ff693efc4a1ca05f01afaaa310b",
+    "sha256": "308a6738d850b432e67af1361db615fd00060091b13b5de3b1c15533fa747dcb",
+    "bytes": 16044,
+    "source_commit": "1c566db1343f5259ceed9ced0279dd3fc16955f5",
+    "declaration": "JainFirst.NativeInterface.V2.graphBranes",
+    "attribute": "@[no_expose]",
+    "definition_line": 150,
+    "vertex_model": "ModelWithCorners.pi (fun _ : V ↦ 𝓘(ℝ, Fin 3 → ℝ))",
+    "reason": "This is the actual graph vertex model appearing in the compiler mismatch; no replacement brane, chart, model, or equality axiom is introduced."
+  },
+  "coercion_api": {
+    "name": "SmoothEmbedding.coe_ofIsSmoothEmbedding",
+    "existing_uses_in_original_selected_body": 6,
+    "argument_witnesses": "Exactly the original j₀ and j₁; the original u', P, third rfl and all four Fredholm/index witnesses are retained."
+  },
+  "contract_checks": {
+    "all_public_source_headers_unchanged": true,
+    "all_hypotheses_unchanged": true,
+    "original_maps_chords_and_brane_witnesses_retained": true,
+    "original_selected_sections_and_parameter_freezing_retained": true,
+    "all_other_proof_bytes_unchanged": true,
+    "no_new_axiom_or_sorry": true,
+    "no_budget_or_option_change": true,
+    "no_auditor_manifest_or_controller_change": true,
+    "no_blueprint_or_peer_source_change": true,
+    "new_public_required_head": false,
+    "scope_unchanged": {
+      "roots": 43,
+      "implementation_roots": 37,
+      "audits": 6,
+      "required_checks": 70,
+      "distinct_required_heads": 67,
+      "origin_checks": 38,
+      "distinct_origins": 37,
+      "full_selected_definition_bodies": 3,
+      "guard_inputs": 50
+    }
+  },
+  "verification_method": "Read-only immutable GitHub objects and complete source bodies, pure JavaScript UTF-8 SHA256 and Git-blob recomputation, and exact inverse substitutions. No local Lean or runtime test was available or claimed.",
+  "acceptance": {
+    "source": true,
+    "compiled": false,
+    "fresh_gate": false,
+    "complete_type_axiom_output": false,
+    "action_promotion": false
+  },
+  "patches": [
+    {
+      "path": "JainFirst/Unconditional/RelativeContinuationFredholm/CompactCylindrical.lean",
+      "sha": "e5db1c454ce1ba94d1c70b095cb6e2d4f39460d4",
+      "status": "modified",
+      "patch": "@@ -5,6 +5,7 @@ public import JainFirst.Pairwise.NativeSelectedContinuationFredholmCompactCylind\n public import JainFirst.Pairwise.NativeSelectedContinuationRegularityIncoming\n import all JainFirst.Floer.ContinuationCore\n import all JainFirst.NativeInterface.V2.Strips\n+import all JainFirst.NativeInterface.V2.Application\n \n /-!\n # Original cylindrical compact cases of relative Fredholmness\n@@ -31,7 +32,7 @@ namespace JainFirst.Unconditional.RelativeContinuationFredholm\n open Floer Floer.V4 Analysis NativeInterface NativeInterface.V2\n   Unconditional.ContinuationData Unconditional.ContinuationWeight\n   Unconditional.ContinuationNearbyCoordinates Unconditional.OrdinaryStage\n-  Pairwise Pairwise.GraphTrace Pairwise.NativeCylindricalOriginalEnds\n+  _root_.JainFirst.Pairwise Pairwise.GraphTrace Pairwise.NativeCylindricalOriginalEnds\n   Pairwise.NativeCylindricalReindex Pairwise.NativeSelectedContinuationFredholm\n   Pairwise.NativeRelativeContinuation Pairwise.NativeRelativeContinuationSection\n "
+    },
+    {
+      "path": "JainFirst/Unconditional/RelativeContinuationFredholm/CompactSelected.lean",
+      "sha": "0cdb2fdfc8e76cf531f1d9d1d1f1023c9d948bba",
+      "status": "modified",
+      "patch": "@@ -5,6 +5,7 @@ public import JainFirst.Unconditional.ContinuationNearbyCoordinates.JetSelectedE\n public import JainFirst.Pairwise.NativeSelectedContinuationFredholmCompactCases\n import all JainFirst.Floer.ContinuationCore\n import all JainFirst.NativeInterface.V2.Strips\n+import all JainFirst.NativeInterface.V2.Application\n \n /-!\n # Compact relative Fredholmness from the retained original endpoint packet\n@@ -195,13 +196,16 @@ theorem exists_originalCompactRelativeFredholm_of_endpointSupplier\n     exists_retainedCompactSection_geometricFredholm\n       (Qf := Qf) (Qr := Qr) (bf := bf) (br := br) (p₀ := p₀)\n       hLow' hHigh' input' output' u' hWeightPlus hWeightMinus hSpecPlus' hSpecMinus' hEnd'\n-  exact ⟨j₀, j₁, u', P, rfl, rfl, rfl, hGeometry, hState, hNeck, hIndex⟩\n+  exact ⟨j₀, j₁, u', P,\n+    by simp only [j₀, SmoothEmbedding.coe_ofIsSmoothEmbedding],\n+    by simp only [j₁, SmoothEmbedding.coe_ofIsSmoothEmbedding],\n+    rfl, hGeometry, hState, hNeck, hIndex⟩\n \n end Compact\n \n section Graph\n \n-open Pairwise Pairwise.GraphTrace Pairwise.CylindricalGraphBraneAttachment\n+open _root_.JainFirst.Pairwise Pairwise.GraphTrace Pairwise.CylindricalGraphBraneAttachment\n   Pairwise.NativeCylindricalGraph Pairwise.NativeCylindricalOriginalEnds\n   Pairwise.NativeCylindricalReindex Pairwise.NativeCylindricalMemberCapAssembly\n   Unconditional.ContinuationWeight Unconditional.OrdinaryStage"
+    }
+  ]
+}

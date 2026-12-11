@@ -1,0 +1,61 @@
+--- review_hosted_evidence_a822_v4.py
++++ review_hosted_evidence_a822_v4_projection_view.py
+@@ -47,6 +47,27 @@
+ CONFIGS = ["lean-toolchain", "lakefile.toml", "lake-manifest.json"]
+ FACETS = (".olean", ".olean.private", ".olean.server", ".ilean", ".ir", ".ir.sig")
+ STD3 = {"propext", "Classical.choice", "Quot.sound"}
++# Lean 4.36 generates Prop-valued structure projections as theorems and
++# exports their normal module view as axiomInfo. These twelve dependency
++# views are separate from the exhaustive owned-declaration axiom gate.
++DEPENDENCY_FIELD_KINDS = {
++    "JainFirst.Unconditional.ContinuationSmoothRecovery.RecoveredMap.smooth": "axiom",
++    "JainFirst.Unconditional.ContinuationSmoothRecovery.RecoveredMap.boundary": "axiom",
++    "JainFirst.Unconditional.ContinuationSmoothRecovery.RecoveredMap.ends": "axiom",
++    "JainFirst.Unconditional.ContinuationSmoothRecovery.RecoveredMap.limits": "axiom",
++    "JainFirst.Floer.ContinuationStrip.map": "definition",
++    "JainFirst.Floer.ContinuationStrip.atOutput": "axiom",
++    "JainFirst.Floer.ContinuationStrip.atInput": "axiom",
++    "JainFirst.Floer.ContinuationStrip.atLower": "axiom",
++    "JainFirst.Floer.ContinuationStrip.atUpper": "axiom",
++    "JainFirst.Floer.ContinuationStrip.smooth": "axiom",
++    "JainFirst.Floer.ContinuationStrip.equation": "axiom",
++    "JainFirst.Floer.ContinuationStrip.finiteEnergy": "axiom"
++}
++DEPENDENCY_PROJECTION_SOURCES = {
++    "JainFirst/Unconditional/ContinuationSmoothRecovery/Interfaces.lean": "0a39045d0061d40e3a1eb712d28db8bdcc6c62a30fe8a78a2213375ae41aa908",
++    "JainFirst/Floer/ContinuationCore.lean": "c2294d791b65eaff5c7777537f5ffac9c66f037791c9866258ea1909648012a6"
++}
+ MARKER = "CONTINUATION_PHYSICAL_JETS_APPLICATION_"
+ SHA = re.compile(r"[0-9a-f]{64}\Z")
+ MOD = re.compile(r"[A-Za-z_][A-Za-z0-9_'.]*\Z")
+@@ -281,6 +302,10 @@
+     dependency_fields = re.findall(tick + r"([A-Za-z0-9_.]+)", dep_section)
+     require(len(dependency_fields) == len(set(dependency_fields)) == 12,
+             "Expected twelve dependency fields")
++    require(set(dependency_fields) == set(DEPENDENCY_FIELD_KINDS),
++            "Exact imported projection view inventory changed")
++    for path, digest in DEPENDENCY_PROJECTION_SOURCES.items():
++        require(git.sha(PROOF, path) == digest, "Original projection structure source changed: " + path)
+     tree = git.command("rev-parse", PROOF + "^{tree}").decode().strip()
+     tracked = set(git.command("ls-tree", "-r", "--name-only", "-z", PROOF).decode().split("\0"))
+     tracked.discard("")
+@@ -411,8 +436,8 @@
+                         "Unexpected/duplicate dependency field")
+                 owner = ("JainFirst.Unconditional.ContinuationSmoothRecovery.Interfaces"
+                          if ".RecoveredMap." in name else "JainFirst.Floer.ContinuationCore")
+-                require(row["module"] == owner and row["kind"] == "definition",
+-                        "Dependency field owner/kind mismatch")
++                require(row["module"] == owner and row["kind"] == DEPENDENCY_FIELD_KINDS[name],
++                        "Dependency field owner/exact imported-view kind mismatch")
+                 fields[name] = row
+             elif kind == "AXIOMS":
+                 name = row["name"]
+@@ -737,7 +762,7 @@
+     finally:
+         git.close()
+     report["review_helper_sha256"] = digest_bytes(Path(__file__).read_bytes())
+-    report["reviewer_revision"] = "v4-exact-e5c73b8-48356443837"
++    report["reviewer_revision"] = "v4-exact-e5c73b8-48356443837-projection-view-correction"
+     args.out.parent.mkdir(parents=True, exist_ok=True)
+     args.out.write_text(json.dumps(report, indent=2, sort_keys=True) + "\n")
+     print(json.dumps({k: report[k] for k in ("status", "proof_commit", "error", "pending_roots")

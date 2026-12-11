@@ -1,0 +1,11 @@
+# Current-main reconciliation after PR314
+
+The final parent is 0c258c123bd967353161a9765d81e59d5897c792. The same sixteen independently reviewed deductions retire sixteen additional Open actions: 649/609/40 becomes 633/609/24, with 1558 arrows, no new actions and no status changes. The peer bubble-extraction action remains retired, with its complete five-supplier closure.
+
+The sole textual conflict is parameter-limit-classes evidence. Its incoming bubble proof is retained verbatim; the existing same-extraction full-chord matching explanation and original hypotheses are appended verbatim from the reviewed 092363d20 candidate. The signed full class, energy, full tree realization and actual-index constructions remain separate original Open duties. No coefficient class is identified with a geometric index.
+
+The new paper inserts the peer bubble argument after local equation passage and before matching, and states explicitly that algebraic parameter classification and rescaling apply to an arbitrary bounded-energy concentrating sequence. They do not assume off-concentration convergence, a finite concentration set or the previous local gradient estimate. The FZ15 citation is retained in the peer's bibliography order. The current exact TeX is 538efd249e01166b0ffd8e8d8cc89e719c2b63ed826644c2969b8f802b5385e7.
+
+All source and operator proofs from the earlier candidates remain applicable because the Lean and controller sources are unchanged. The fixed-K historical ledger's 31 non-manuscript entries still match; its sole changed entry is the later reviewed manuscript. Previous receipts, including their 25-Open census and rectangle-copy regression, are historical candidates and are not rewritten. Native PDF rectangle/link probes do not prove ordinary full-body-drag copy isolation. The existing preamble remains unchanged.
+
+Publication ownership is coordinated with the other local paper thread and the management thread. The former has no pending canonical patch; this thread owns PR313, while the management thread owns preserving the actual checkout sync. No actual user UI files or 47 untracked Lean drafts have been changed by this thread. Actual origin/main must be fetched immediately before final merge; the earlier GitHub PR base was stale.

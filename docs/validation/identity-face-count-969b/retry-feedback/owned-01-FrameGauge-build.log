@@ -1,0 +1,47 @@
+Lean artifact cache: /home/runner/work/_temp/identity-face-969b/cache
++ lake --no-ansi --wfail build +JainFirst.Unconditional.ContinuationIdentityFace.FrameGauge:olean
+✖ [17473/17473] Building JainFirst.Unconditional.ContinuationIdentityFace.FrameGauge (6.5s)
+trace: .> LEAN_PATH=/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/source/.lake/packages/Cli/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/source/.lake/packages/batteries/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/source/.lake/packages/Qq/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/source/.lake/packages/aesop/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/source/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/source/.lake/packages/importGraph/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/source/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/source/.lake/packages/plausible/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/source/.lake/packages/mathlib/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/source/.lake/packages/TauCeti/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/source/.lake/build/lib/lean /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/identity-face-969b/proof-evidence/state/toolchains/46bc52e7df9951794fac271d46a5013a/bin/lean /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/source/JainFirst/Unconditional/ContinuationIdentityFace/FrameGauge.lean -o /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/source/.lake/build/lib/lean/JainFirst/Unconditional/ContinuationIdentityFace/FrameGauge.olean -i /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/source/.lake/build/lib/lean/JainFirst/Unconditional/ContinuationIdentityFace/FrameGauge.ilean -c /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/source/.lake/build/ir/JainFirst/Unconditional/ContinuationIdentityFace/FrameGauge.c --setup /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/source/.lake/build/ir/JainFirst/Unconditional/ContinuationIdentityFace/FrameGauge.setup.json --json
+error: JainFirst/Unconditional/ContinuationIdentityFace/FrameGauge.lean:114:64: Application type mismatch: The argument
+  Continuous.continuousOn hDerivative
+has type
+  @ContinuousOn (ChordInterval × ChordInterval) ((E →L[ℝ] W) × (E →L[ℝ] W) →L[ℝ] E →L[ℝ] E) instTopologicalSpaceProd
+    ContinuousLinearMap.topologicalSpace (fderiv ℝ Φ ∘ a) ?m.637
+but is expected to have type
+  @ContinuousOn ?m.626 ?m.627 ?m.629 PseudoMetricSpace.toUniformSpace.toTopologicalSpace ?m.631 univ
+in the application
+  IsCompact.exists_bound_of_continuousOn isCompact_univ (Continuous.continuousOn hDerivative)
+
+Note: The following definitions were not unfolded because their definition is not exposed:
+  Real.instOne ↦ 12
+  Real.instZero ↦ 144
+  nhds ↦ 72
+error: JainFirst/Unconditional/ContinuationIdentityFace/FrameGauge.lean:215:63: Application type mismatch: The argument
+  hB z hz
+has type
+  ‖ambientFrameGauge F G z‖ +
+      @norm (ℝ × ℝ →L[ℝ] E →L[ℝ] E) ContinuousLinearMap.hasOpNorm (fderiv ℝ (ambientFrameGauge F G) z) ≤
+    hBounds.choose
+but is expected to have type
+  ‖ambientFrameGauge F G z‖ + @norm ?m.547 SeminormedAddGroup.toNorm ?m.549 ≤ B
+in the application
+  LE.le.trans (le_add_of_nonneg_right (norm_nonneg ?m.549)) (hB z hz)
+
+Note: The following definitions were not unfolded because their definition is not exposed:
+  Real.instAdd ↦ 2
+  Real.instOne ↦ 12
+  Real.instZero ↦ 144
+  Real.instLE ↦ 4
+error: JainFirst/Unconditional/ContinuationIdentityFace/FrameGauge.lean:218:0: Not a definitional equality: the left-hand side
+  (ambientFrameFibreMap F G j₀ j₁ h₀ h₁ hF hG).toFun
+is not definitionally equal to the right-hand side
+  ambientFrameGauge F G
+error: JainFirst/Unconditional/ContinuationIdentityFace/FrameGauge.lean:219:82: Type mismatch
+  rfl
+has type
+  ?m.271 = ?m.271
+but is expected to have type
+  (ambientFrameFibreMap F G j₀ j₁ h₀ h₁ hF hG).toFun = ambientFrameGauge F G
+Some required targets logged failures:
+- JainFirst.Unconditional.ContinuationIdentityFace.FrameGauge
+error: build failed

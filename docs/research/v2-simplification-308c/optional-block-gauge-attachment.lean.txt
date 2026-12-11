@@ -1,0 +1,210 @@
+-- Unchecked research attachment: the three RetainedBlocks wrappers below are not in the checked contribution.
+-- The full earlier source is preserved only for exact reconstruction of those wrappers.
+module
+
+public import JainFirst.Pairwise.HamiltonianImageContinuationWeights
+public import JainFirst.Unconditional.CylindricalEndBlocks.Characters
+import all JainFirst.Floer.StripQuotientClass
+
+/-!
+# Compact autonomous weights in the original coefficient systems
+
+Embedding an autonomous strip into continuation data preserves its literal
+signed, labelled polygon class.  The ordinary-stage weight therefore agrees
+with the already defined `stageContinuationWeight`.  On an enlarged native
+end, the continuation weight below uses the original global end evaluation,
+including the inverse-circulation sign of the outgoing end matrix.
+
+The final three theorems retain the actual selected end data and the existing
+endpoint gauges.  They identify the continuation weights with the weights in
+the outgoing block and both incoming blocks.  No equality between independent
+mixed evaluations, new endpoint, regularity, finiteness or square-zero identity
+is assumed.  These are coefficient identities, not constructions of counted
+continuation maps or homotopies.
+-/
+
+@[expose] public noncomputable section
+
+open AlgebraicTopology CategoryTheory Function Set TauCeti
+open scoped BigOperators ContDiff Manifold Topology
+
+namespace JainFirst.Pairwise.CompactAutonomousWeights
+
+open Floer Floer.V4 GraphCoefficients
+
+set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option maxHeartbeats 1500000
+
+section Labelled
+
+variable {E H M Z K : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+  [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+  {form : SmoothTwoForm I M} {D : StripData form} {L₀ L₁ : Set M}
+  [AddCommGroup Z] [CommRing K]
+
+/-- Any retained labelled evaluation and character read the same original
+class before and after the autonomous continuation embedding. -/
+theorem evaluated_toContinuation
+    (eval : PolygonClass (TopCat.of M) (stripLabels L₀ L₁) →ₗ[ℤ] Z)
+    (χ : Multiplicative Z →* Kˣ)
+    {x y : HamiltonianChord D L₀ L₁} (u : Strip D x y) :
+    χ (Multiplicative.ofAdd (eval u.toContinuation.polygonClass)) =
+      χ (Multiplicative.ofAdd (eval u.polygonClass)) := by
+  rw [Strip.toContinuation_polygonClass]
+
+end Labelled
+
+section CompactEnds
+
+variable {V E K : Type} [Fintype E] [DecidableEq E] [Field K]
+  (G : Graph V E) (φ : ∀ v, Fin 3 ≃ G.Incident v)
+  {R : ℝ} (hR : 0 < R) (hsmall : R < 1 / 8) (edge : E)
+
+local notation "σ" => sphereProductForm (Dart E)
+local notation "EndSup" i:max => nativeTraceEndUpperSupport hR hsmall edge i
+
+/-- The original ordinary coefficient identity, for any actual stage datum;
+this includes the protected split base and the zero-Hamiltonian final datum. -/
+theorem ordinary_toContinuation {s : Finset E} {P : StripData σ}
+    {x y : HamiltonianChord P G.vertexConstraint (edgeStage s)}
+    (u : Strip P x y) (f : E → Kˣ) :
+    stageContinuationWeight G φ f u.toContinuation = stageStripWeight G φ f u :=
+  stageContinuationWeight_toContinuation G φ u f
+
+/-- Evaluate an actual compact continuation in the original enlarged end
+coefficient system.  The minus sign is the one in `dEndNat`, not a newly
+chosen normalization.  The index may be false or true. -/
+def nativeEndContinuationExponent (i : Finset E × Bool)
+    {D : ContinuationData σ} {input output : C(ChordInterval, Ambient E)}
+    (u : ContinuationStrip D (fun _ ↦ G.vertexConstraint) (fun _ ↦ EndSup i)
+      input output) : E → ℤ :=
+  -nativeTraceEndPolygonDegrees G φ hR hsmall edge
+    (nativeTraceEndPairClassMap G hR hsmall edge i u.polygonClass)
+
+/-- The same original edge units specialize the actual continuation class. -/
+def nativeEndContinuationWeight (i : Finset E × Bool) (f : E → Kˣ)
+    {D : ContinuationData σ} {input output : C(ChordInterval, Ambient E)}
+    (u : ContinuationStrip D (fun _ ↦ G.vertexConstraint) (fun _ ↦ EndSup i)
+      input output) : Kˣ :=
+  stripWeight f (nativeEndContinuationExponent G φ hR hsmall edge i u)
+
+/-- The signed native end evaluation is unchanged on the literal strip. -/
+theorem nativeEndContinuationExponent_toContinuation (i : Finset E × Bool)
+    {P : StripData σ} {x y : HamiltonianChord P G.vertexConstraint (EndSup i)}
+    (u : Strip P x y) :
+    nativeEndContinuationExponent G φ hR hsmall edge i u.toContinuation =
+      -nativeTraceEndPolygonDegrees G φ hR hsmall edge
+        (nativeTraceEndPairClassMap G hR hsmall edge i u.polygonClass) := by
+  rw [nativeEndContinuationExponent, Strip.toContinuation_polygonClass]
+
+/-- The native compact end weight agrees before and after the autonomous
+embedding, with the original inverse-circulation convention. -/
+theorem nativeEndContinuationWeight_toContinuation (i : Finset E × Bool)
+    {P : StripData σ} {x y : HamiltonianChord P G.vertexConstraint (EndSup i)}
+    (u : Strip P x y) (f : E → Kˣ) :
+    nativeEndContinuationWeight G φ hR hsmall edge i f u.toContinuation =
+      stripWeight f (-nativeTraceEndPolygonDegrees G φ hR hsmall edge
+        (nativeTraceEndPairClassMap G hR hsmall edge i u.polygonClass)) := by
+  rw [nativeEndContinuationWeight, nativeEndContinuationExponent_toContinuation]
+
+/-- This is exactly the coefficient of the original native end matrix on
+the represented translation orbit, including the actual outgoing true end. -/
+theorem nativeEndContinuationWeight_quotient (i : Finset E × Bool)
+    {P : StripData σ} {x y : HamiltonianChord P G.vertexConstraint (EndSup i)}
+    (u : Strip P x y) (hu : u.Nonstationary) (f : E → Kˣ) :
+    nativeEndContinuationWeight G φ hR hsmall edge i f u.toContinuation =
+      stripWeight f (-nativeTraceEndModuliEvaluation G φ hR hsmall edge P i
+        (Quotient.mk _ ⟨u, hu⟩)) := by
+  rw [nativeEndContinuationWeight_toContinuation, nativeTraceEndModuliEvaluation,
+    StripModuli.polygonClass_mk]
+
+/-- A stationary original end strip has coefficient one, also when its
+Hamiltonian chord is not a constant path.  No index normalization is used. -/
+theorem nativeEndContinuationWeight_stationary (i : Finset E × Bool)
+    {P : StripData σ} {x y : HamiltonianChord P G.vertexConstraint (EndSup i)}
+    (u : Strip P x y) (hu : SplitProduct.StationaryStrip P u) (f : E → Kˣ) :
+    nativeEndContinuationWeight G φ hR hsmall edge i f u.toContinuation = 1 := by
+  rw [nativeEndContinuationWeight_toContinuation, stationaryStrip_polygonClass_zero u hu,
+    map_zero, map_zero, neg_zero]
+  simp [stripWeight]
+
+end CompactEnds
+
+section RetainedBlocks
+
+open Analysis NativeCylindricalOriginalEnds
+  Unconditional.CylindricalEndData Unconditional.CylindricalEndBlocks
+
+variable {V E K : Type} [Fintype V] [Fintype E] [DecidableEq E] [Field K]
+  {G : Graph V E} {φ : ∀ v, Fin 3 ≃ G.Incident v} {edge : E}
+  {Jref : SmoothAlmostComplexStructure (sphereProductModel (Dart E)) (Dart E → UnitSphere)}
+  {hRef : (sphereProductForm (Dart E)).Compatible Jref}
+  {upper : Finset E × Bool →
+    SmoothAlmostComplexStructure (sphereProductModel (Dart E)) (Dart E → UnitSphere)}
+  {hUpper : ∀ i, (sphereProductForm (Dart E)).Compatible (upper i)}
+  {R : ℝ} {hR : 0 < R} [Fact (R < 1 / 8)]
+  {a : Dart E → Vec3} {U : Set (Dart E → UnitSphere)}
+  {Q : EndFamily hRef upper hUpper a U}
+  (hQ : EndMembers G φ edge hRef upper hUpper hR a U Q)
+  (W : NativeCylindricalTestWindow hR)
+
+local notation "hSmall" => Fact.out (p := R < 1 / 8)
+local notation "WB" => NativeCylindricalAdmissible.bufferedWindow W
+local notation "EndSup" i:max => nativeTraceEndUpperSupport hR hSmall edge i
+
+/-- The actual outgoing cylindrical block retains its proved endpoint
+gauge and uses the autonomous continuation weight at the selected true end. -/
+theorem outgoing_block_toContinuation
+    (p : HilbertParameters) (s : Finset E) (b : HilbertParameters) (f : E → Kˣ)
+    {x y : HamiltonianChord (Q.data p (endIndex edge s 0)) G.vertexConstraint
+      (EndSup (endIndex edge s 0))}
+    (u : Strip (Q.data p (endIndex edge s 0)) x y) (hu : u.Nonstationary) :
+    retainedMovingWeight (G := G) (φ := φ) (edge := edge) (hRef := hRef)
+        (upper := upper) (hUpper := hUpper) (hR := hR) (a := a) s (WB).outgoingProfile f
+        (outgoingFullModuliHomeomorph hQ W p s b (Quotient.mk _ ⟨u, hu⟩)).polygonClass =
+      stripWeight f (outgoingNativeTraceEndGauge hQ W p s y) *
+        nativeEndContinuationWeight G φ hR hSmall edge (endIndex edge s 0) f u.toContinuation *
+        (stripWeight f (outgoingNativeTraceEndGauge hQ W p s x))⁻¹ := by
+  rw [nativeEndContinuationWeight_quotient _ _ _ _ _ _ u hu]
+  exact outgoingFullModuli_weight_eq_nativeTraceEnd hQ W p s b f (Quotient.mk _ ⟨u, hu⟩)
+
+/-- The incoming torus block uses the original graph-stage continuation
+weight, with its already constructed endpoint gauge. -/
+theorem incoming_torus_block_toContinuation
+    (p : HilbertParameters) (s : Finset E) (he : edge ∉ s) (b : HilbertParameters)
+    (f : E → Kˣ)
+    {x y : HamiltonianChord (Q.data p (s, false)) G.vertexConstraint (edgeStage s)}
+    (u : Strip (Q.data p (s, false)) x y) (hu : u.Nonstationary) :
+    retainedMovingWeight (G := G) (φ := φ) (edge := edge) (hRef := hRef)
+        (upper := upper) (hUpper := hUpper) (hR := hR) (a := a) s (WB).incomingProfile f
+        (incomingFullModuliHomeomorph hQ W p s he b 0 (Quotient.mk _ ⟨u, hu⟩)).polygonClass =
+      stripWeight f (incomingTorusGraphGauge hQ W p s he y) *
+        stageContinuationWeight G φ f u.toContinuation *
+        (stripWeight f (incomingTorusGraphGauge hQ W p s he x))⁻¹ := by
+  simpa only [stageContinuationWeight_toContinuation, stageStripWeight,
+    stageStripExponent, StripModuli.polygonClass_mk] using
+    incomingTorus_weight_eq_stageExponent hQ W p s he b f (Quotient.mk _ ⟨u, hu⟩)
+
+/-- The incoming antidiagonal block uses the same original graph-stage
+continuation evaluation; no independently normalized exponent is identified. -/
+theorem incoming_sphere_block_toContinuation
+    (p : HilbertParameters) (s : Finset E) (he : edge ∉ s) (b : HilbertParameters)
+    (f : E → Kˣ)
+    {x y : HamiltonianChord (Q.data p (insert edge s, false)) G.vertexConstraint
+      (edgeStage (insert edge s))}
+    (u : Strip (Q.data p (insert edge s, false)) x y) (hu : u.Nonstationary) :
+    retainedMovingWeight (G := G) (φ := φ) (edge := edge) (hRef := hRef)
+        (upper := upper) (hUpper := hUpper) (hR := hR) (a := a) s (WB).incomingProfile f
+        (incomingFullModuliHomeomorph hQ W p s he b 1 (Quotient.mk _ ⟨u, hu⟩)).polygonClass =
+      stripWeight f (incomingAntiGraphGauge hQ W p s he y) *
+        stageContinuationWeight G φ f u.toContinuation *
+        (stripWeight f (incomingAntiGraphGauge hQ W p s he x))⁻¹ := by
+  simpa only [stageContinuationWeight_toContinuation, stageStripWeight,
+    stageStripExponent, StripModuli.polygonClass_mk] using
+    incomingAnti_weight_eq_stageExponent hQ W p s he b f (Quotient.mk _ ⟨u, hu⟩)
+
+end RetainedBlocks
+
+end JainFirst.Pairwise.CompactAutonomousWeights

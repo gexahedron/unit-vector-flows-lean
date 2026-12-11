@@ -1,0 +1,474 @@
+name: Native interior old-cohort cache transfer d032
+
+on:
+  push:
+    branches:
+      - codex/paper-frontier-20261209-d032
+    paths:
+      - '.github/workflows/native-interior-cache-extract-d032.yml'
+      - 'tools/lean/native_interior_cache_extract_d032.py'
+      - 'ci/lean/native-interior-cache-extract-d032.json'
+      - 'ci/lean/native-interior-cache-extract-d032.control.json.gz'
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: native-interior-cache-extract-d032-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  transfer:
+    if: github.repository == 'gexahedron/unit-vector-flows-lean' && github.ref == 'refs/heads/codex/paper-frontier-20261209-d032'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Authenticate and transfer the pinned dependency cohort
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PYTHONDONTWRITEBYTECODE: '1'
+        run: python3 tools/lean/native_interior_cache_extract_d032.py
+
+      - name: Upload bounded transfer part01
+        if: ${{ success() && hashFiles('native-interior-cache-extract-d032/part01/part.json') != '' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: native-interior-cache-d032-part01
+          path: native-interior-cache-extract-d032/part01/
+          compression-level: 6
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Upload bounded transfer part02
+        if: ${{ success() && hashFiles('native-interior-cache-extract-d032/part02/part.json') != '' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: native-interior-cache-d032-part02
+          path: native-interior-cache-extract-d032/part02/
+          compression-level: 6
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Upload bounded transfer part03
+        if: ${{ success() && hashFiles('native-interior-cache-extract-d032/part03/part.json') != '' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: native-interior-cache-d032-part03
+          path: native-interior-cache-extract-d032/part03/
+          compression-level: 6
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Upload bounded transfer part04
+        if: ${{ success() && hashFiles('native-interior-cache-extract-d032/part04/part.json') != '' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: native-interior-cache-d032-part04
+          path: native-interior-cache-extract-d032/part04/
+          compression-level: 6
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Upload bounded transfer part05
+        if: ${{ success() && hashFiles('native-interior-cache-extract-d032/part05/part.json') != '' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: native-interior-cache-d032-part05
+          path: native-interior-cache-extract-d032/part05/
+          compression-level: 6
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Upload bounded transfer part06
+        if: ${{ success() && hashFiles('native-interior-cache-extract-d032/part06/part.json') != '' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: native-interior-cache-d032-part06
+          path: native-interior-cache-extract-d032/part06/
+          compression-level: 6
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Upload bounded transfer part07
+        if: ${{ success() && hashFiles('native-interior-cache-extract-d032/part07/part.json') != '' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: native-interior-cache-d032-part07
+          path: native-interior-cache-extract-d032/part07/
+          compression-level: 6
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Upload bounded transfer part08
+        if: ${{ success() && hashFiles('native-interior-cache-extract-d032/part08/part.json') != '' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: native-interior-cache-d032-part08
+          path: native-interior-cache-extract-d032/part08/
+          compression-level: 6
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Upload bounded transfer part09
+        if: ${{ success() && hashFiles('native-interior-cache-extract-d032/part09/part.json') != '' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: native-interior-cache-d032-part09
+          path: native-interior-cache-extract-d032/part09/
+          compression-level: 6
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Upload bounded transfer part10
+        if: ${{ success() && hashFiles('native-interior-cache-extract-d032/part10/part.json') != '' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: native-interior-cache-d032-part10
+          path: native-interior-cache-extract-d032/part10/
+          compression-level: 6
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Upload bounded transfer part11
+        if: ${{ success() && hashFiles('native-interior-cache-extract-d032/part11/part.json') != '' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: native-interior-cache-d032-part11
+          path: native-interior-cache-extract-d032/part11/
+          compression-level: 6
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Upload bounded transfer part12
+        if: ${{ success() && hashFiles('native-interior-cache-extract-d032/part12/part.json') != '' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: native-interior-cache-d032-part12
+          path: native-interior-cache-extract-d032/part12/
+          compression-level: 6
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Upload bounded transfer part13
+        if: ${{ success() && hashFiles('native-interior-cache-extract-d032/part13/part.json') != '' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: native-interior-cache-d032-part13
+          path: native-interior-cache-extract-d032/part13/
+          compression-level: 6
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Upload bounded transfer part14
+        if: ${{ success() && hashFiles('native-interior-cache-extract-d032/part14/part.json') != '' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: native-interior-cache-d032-part14
+          path: native-interior-cache-extract-d032/part14/
+          compression-level: 6
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Upload bounded transfer part15
+        if: ${{ success() && hashFiles('native-interior-cache-extract-d032/part15/part.json') != '' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: native-interior-cache-d032-part15
+          path: native-interior-cache-extract-d032/part15/
+          compression-level: 6
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Upload bounded transfer part16
+        if: ${{ success() && hashFiles('native-interior-cache-extract-d032/part16/part.json') != '' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: native-interior-cache-d032-part16
+          path: native-interior-cache-extract-d032/part16/
+          compression-level: 6
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Upload bounded transfer part17
+        if: ${{ success() && hashFiles('native-interior-cache-extract-d032/part17/part.json') != '' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: native-interior-cache-d032-part17
+          path: native-interior-cache-extract-d032/part17/
+          compression-level: 6
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Upload bounded transfer part18
+        if: ${{ success() && hashFiles('native-interior-cache-extract-d032/part18/part.json') != '' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: native-interior-cache-d032-part18
+          path: native-interior-cache-extract-d032/part18/
+          compression-level: 6
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Upload bounded transfer part19
+        if: ${{ success() && hashFiles('native-interior-cache-extract-d032/part19/part.json') != '' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: native-interior-cache-d032-part19
+          path: native-interior-cache-extract-d032/part19/
+          compression-level: 6
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Upload bounded transfer part20
+        if: ${{ success() && hashFiles('native-interior-cache-extract-d032/part20/part.json') != '' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: native-interior-cache-d032-part20
+          path: native-interior-cache-extract-d032/part20/
+          compression-level: 6
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Upload bounded transfer part21
+        if: ${{ success() && hashFiles('native-interior-cache-extract-d032/part21/part.json') != '' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: native-interior-cache-d032-part21
+          path: native-interior-cache-extract-d032/part21/
+          compression-level: 6
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Upload bounded transfer part22
+        if: ${{ success() && hashFiles('native-interior-cache-extract-d032/part22/part.json') != '' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: native-interior-cache-d032-part22
+          path: native-interior-cache-extract-d032/part22/
+          compression-level: 6
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Upload bounded transfer part23
+        if: ${{ success() && hashFiles('native-interior-cache-extract-d032/part23/part.json') != '' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: native-interior-cache-d032-part23
+          path: native-interior-cache-extract-d032/part23/
+          compression-level: 6
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Upload bounded transfer part24
+        if: ${{ success() && hashFiles('native-interior-cache-extract-d032/part24/part.json') != '' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: native-interior-cache-d032-part24
+          path: native-interior-cache-extract-d032/part24/
+          compression-level: 6
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Upload bounded transfer part25
+        if: ${{ success() && hashFiles('native-interior-cache-extract-d032/part25/part.json') != '' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: native-interior-cache-d032-part25
+          path: native-interior-cache-extract-d032/part25/
+          compression-level: 6
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Upload bounded transfer part26
+        if: ${{ success() && hashFiles('native-interior-cache-extract-d032/part26/part.json') != '' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: native-interior-cache-d032-part26
+          path: native-interior-cache-extract-d032/part26/
+          compression-level: 6
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Upload bounded transfer part27
+        if: ${{ success() && hashFiles('native-interior-cache-extract-d032/part27/part.json') != '' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: native-interior-cache-d032-part27
+          path: native-interior-cache-extract-d032/part27/
+          compression-level: 6
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Upload bounded transfer part28
+        if: ${{ success() && hashFiles('native-interior-cache-extract-d032/part28/part.json') != '' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: native-interior-cache-d032-part28
+          path: native-interior-cache-extract-d032/part28/
+          compression-level: 6
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Upload bounded transfer part29
+        if: ${{ success() && hashFiles('native-interior-cache-extract-d032/part29/part.json') != '' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: native-interior-cache-d032-part29
+          path: native-interior-cache-extract-d032/part29/
+          compression-level: 6
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Upload bounded transfer part30
+        if: ${{ success() && hashFiles('native-interior-cache-extract-d032/part30/part.json') != '' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: native-interior-cache-d032-part30
+          path: native-interior-cache-extract-d032/part30/
+          compression-level: 6
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Upload bounded transfer part31
+        if: ${{ success() && hashFiles('native-interior-cache-extract-d032/part31/part.json') != '' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: native-interior-cache-d032-part31
+          path: native-interior-cache-extract-d032/part31/
+          compression-level: 6
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Upload bounded transfer part32
+        if: ${{ success() && hashFiles('native-interior-cache-extract-d032/part32/part.json') != '' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: native-interior-cache-d032-part32
+          path: native-interior-cache-extract-d032/part32/
+          compression-level: 6
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Upload bounded transfer part33
+        if: ${{ success() && hashFiles('native-interior-cache-extract-d032/part33/part.json') != '' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: native-interior-cache-d032-part33
+          path: native-interior-cache-extract-d032/part33/
+          compression-level: 6
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Upload bounded transfer part34
+        if: ${{ success() && hashFiles('native-interior-cache-extract-d032/part34/part.json') != '' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: native-interior-cache-d032-part34
+          path: native-interior-cache-extract-d032/part34/
+          compression-level: 6
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Upload bounded transfer part35
+        if: ${{ success() && hashFiles('native-interior-cache-extract-d032/part35/part.json') != '' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: native-interior-cache-d032-part35
+          path: native-interior-cache-extract-d032/part35/
+          compression-level: 6
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Upload bounded transfer part36
+        if: ${{ success() && hashFiles('native-interior-cache-extract-d032/part36/part.json') != '' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: native-interior-cache-d032-part36
+          path: native-interior-cache-extract-d032/part36/
+          compression-level: 6
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Upload bounded transfer part37
+        if: ${{ success() && hashFiles('native-interior-cache-extract-d032/part37/part.json') != '' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: native-interior-cache-d032-part37
+          path: native-interior-cache-extract-d032/part37/
+          compression-level: 6
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Upload bounded transfer part38
+        if: ${{ success() && hashFiles('native-interior-cache-extract-d032/part38/part.json') != '' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: native-interior-cache-d032-part38
+          path: native-interior-cache-extract-d032/part38/
+          compression-level: 6
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Upload bounded transfer part39
+        if: ${{ success() && hashFiles('native-interior-cache-extract-d032/part39/part.json') != '' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: native-interior-cache-d032-part39
+          path: native-interior-cache-extract-d032/part39/
+          compression-level: 6
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Upload bounded transfer part40
+        if: ${{ success() && hashFiles('native-interior-cache-extract-d032/part40/part.json') != '' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: native-interior-cache-d032-part40
+          path: native-interior-cache-extract-d032/part40/
+          compression-level: 6
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 14

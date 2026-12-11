@@ -1,0 +1,379 @@
+--- a/relative_universal_blueprint_export_f0de.py
++++ b/relative_universal_blueprint_export_f0de.py
+@@ -34,7 +34,6 @@
+ SECTIONS = "continuation-analysis--parameter-sections"
+ DATA = "continuation-analysis--parameter-data"
+ EDGE = FREDHOLM + "->" + ACTION
+-EDGE_ID = "edge-relative-universal-geometric-fredholm-f0de-f37"
+ EVIDENCE_PREFIX = "blueprint/evidence/relative-universal-f0de/"
+ DIRECTORY = "relative-universal-blueprint-publication-f0de"
+ REQUEST_SCHEMA = "relative-universal-blueprint-publication-request-f0de/v1"
+@@ -238,6 +237,91 @@
+             require(title is not None and title.text not in edges, "Duplicate/unnamed rendered arrow")
+             edges[title.text] = group
+     return root, nodes, edges
++
++def span(text, route):
++    """Find one actual JSON value; never replace a matching substring globally."""
++    decoder = json.JSONDecoder()
++    def ws(i):
++        while i < len(text) and text[i].isspace():
++            i += 1
++        return i
++    def visit(i, keys):
++        i = ws(i)
++        if not keys:
++            return i, decoder.raw_decode(text, i)[1]
++        key, rest = keys[0], keys[1:]
++        if isinstance(key, str):
++            require(text[i] == "{", "Expected object while locating " + repr(route))
++            i = ws(i + 1)
++            while text[i] != "}":
++                name, end = decoder.raw_decode(text, i)
++                i = ws(end)
++                require(text[i] == ":", "Bad object separator")
++                i = ws(i + 1)
++                if name == key:
++                    return visit(i, rest)
++                i = ws(decoder.raw_decode(text, i)[1])
++                if text[i] == ",":
++                    i = ws(i + 1)
++                else:
++                    break
++        else:
++            require(type(key) is int and key >= 0 and text[i] == "[", "Expected array")
++            i = ws(i + 1)
++            for index in range(key + 1):
++                require(text[i] != "]", "Missing array value")
++                if index == key:
++                    return visit(i, rest)
++                i = ws(decoder.raw_decode(text, i)[1])
++                require(text[i] == ",", "Missing array separator")
++                i = ws(i + 1)
++        raise ValueError("JSON route absent: " + repr(route))
++    return visit(0, route)
++
++def child_values(text, route):
++    """Index raw immediate values in one pass, without expanding shared work."""
++    start, end = span(text, route)
++    decoder = json.JSONDecoder()
++    opening = text[start]
++    require(opening in "{[", "Expected object/array child inventory")
++    result = {}
++    i, index = start + 1, 0
++    while True:
++        while i < end and text[i].isspace():
++            i += 1
++        if text[i] in "}]":
++            break
++        if opening == "{":
++            key, i = decoder.raw_decode(text, i)
++            while text[i].isspace():
++                i += 1
++            require(text[i] == ":", "Bad child object separator")
++            i += 1
++            while text[i].isspace():
++                i += 1
++        else:
++            key = index
++        stop = decoder.raw_decode(text, i)[1]
++        require(key not in result, "Duplicate child key")
++        result[key] = text[i:stop]
++        i, index = stop, index + 1
++        while text[i].isspace():
++            i += 1
++        if text[i] == ",":
++            i += 1
++        else:
++            require(text[i] in "}]", "Bad child separator")
++            break
++    return result
++
++def check_peer_records(before, after, field="nodes"):
++    old, new = decode(before), decode(after)
++    require(len(old[field]) == len(new[field]), "Node count changed")
++    old_raw, new_raw = child_values(before, [field]), child_values(after, [field])
++    for i, (x, y) in enumerate(zip(old[field], new[field])):
++        require(x["id"] == y["id"], "Node order or identity changed")
++        if x["id"] != ACTION:
++            require(old_raw[i] == new_raw[i], "Peer node bytes changed: " + x["id"])
+ 
+ EXPECTED_OWNERS = ['JainFirst.Unconditional.RelativeContinuationUniversal.TranslatedDirections',
+  'JainFirst.Unconditional.RelativeContinuationUniversal.ParameterDerivative',
+@@ -308,10 +392,11 @@
+         "schema": REQUEST_SCHEMA, "enabled": False, "repository": REPOSITORY,
+         "branch": BRANCH, "action": ACTION, "checkpoint": CHECKPOINT,
+         "controller_parent": None, "helper_sha256": None, "workflow_sha256": None,
+-        "baseline": {"commit": None, "tree": None},
+-        "proof": {"commit": "0ef1a49f1dea74d2c352736c9ea0cff7a90f1a2b",
+-                  "tree": "c2c3dc0e8c9d8262238ee057734985556ccba90e"},
+-        "acceptance": None, "verification": None,
++        "baseline": {"commit": None, "tree": None,
++                     "predecessor_contract_sha256": {DATA: None, SECTIONS: None, FREDHOLM: None}},
++        "proof": {"commit": "d2755c0c92e57565419fd87610e7736228d4597c",
++                  "tree": "24709530f94bfb27567c09c48598bea166ccfa30"},
++        "acceptance": None, "verification": None, "source_mapping": None, "geometry": None,
+         "output": EVIDENCE_PREFIX + "publication-seven-origin",
+     }
+ 
+@@ -342,16 +427,24 @@
+     for key in ("helper_sha256", "workflow_sha256"):
+         require(hex_hash(request[key]), "Exact reviewed control hash is required: " + key)
+     for key in ("baseline", "proof"):
+-        exact_keys(request[key], ("commit", "tree"), "Exact source commit and tree are required")
++        fields = ("commit", "tree", "predecessor_contract_sha256") if key == "baseline" else ("commit", "tree")
++        exact_keys(request[key], fields, "Exact source commit, tree and baseline contracts are required")
+         require(all(hex_hash(request[key][x], 40) for x in ("commit", "tree")),
+                 "Invalid immutable source identity: " + key)
++    predecessors = request["baseline"]["predecessor_contract_sha256"]
++    exact_keys(predecessors, (DATA, SECTIONS, FREDHOLM), "All three complete predecessor contracts are required")
++    require(all(hex_hash(value) for value in predecessors.values()),
++            "Each complete predecessor record requires its independently reviewed SHA256")
+     binding(request["acceptance"])
+     binding(request["verification"])
++    binding(request["source_mapping"])
++    binding(request["geometry"])
+     output = relative(request["output"])
+     require(re.fullmatch(re.escape(EVIDENCE_PREFIX) + r"[A-Za-z0-9][A-Za-z0-9._-]*", output)
+             is not None, "Output must be one new owned evidence subdirectory")
+-    require(not request["acceptance"]["path"].startswith(output + "/"),
+-            "Acceptance cannot be a generated output")
++    require(all(not request[key]["path"].startswith(output + "/")
++                for key in ("acceptance", "verification", "source_mapping", "geometry")),
++            "Reviewed inputs cannot be generated publication outputs")
+     return request
+ 
+ 
+@@ -380,12 +473,79 @@
+     return tracked(repo, head, name, row["sha256"], limit)
+ 
+ 
++def bind_current_mapping(repo, request, head, references):
++    original = references["mapping"]
++    current = decode(evidence_input(repo, head, request["controller_parent"], request["source_mapping"]))
++    require(current.get("schema") == original["schema"] and current.get("target") == ACTION
++            and current.get("proof_acceptance") is False and
++            current.get("sourceCommit") == request["proof"]["commit"] and
++            current.get("sourceTree") == request["proof"]["tree"] and
++            current.get("originalTargetEntry") == original["originalTargetEntry"] and
++            set(current.get("sourceSha256Additions", {})) == set(original["sourceSha256Additions"]),
++            "Final reviewed source mapping must bind the exact current proof and original action")
++    # Refresh source identities/line locators after a reviewed compiler repair;
++    # do not authorize any different mathematical hypothesis or section witness.
++    def contract(value):
++        if isinstance(value, dict):
++            return {k: contract(v) for k, v in value.items()
++                    if k not in {"line", "sourceGitBlob", "sourceSha256", "visibilityCheck"}}
++        if isinstance(value, list):
++            return [contract(x) for x in value]
++        return value
++    old = original["targetEntry"]["sourceChecks"]
++    new = current.get("targetEntry", {}).get("sourceChecks")
++    require(type(new) is list and len(new) == 10 and contract(new) == contract(old),
++            "Current source mapping changes the original mathematical deductions or witness boundary")
++    require([(x["path"], x["declaration"], x["line"]) for x in new[:3]] ==
++            [(x["path"], x["declaration"], x["line"]) for x in old[:3]],
++            "Original input/background source checks changed")
++    references["mapping"] = current
++
++
++def bind_current_geometry(repo, request, head, references):
++    geometry = decode(evidence_input(repo, head, request["controller_parent"], request["geometry"]))
++    historical = references["reference"]
++    require(geometry.get("schema") == "relative-universal-reviewed-local-geometry-f0de/v1"
++            and geometry.get("action") == ACTION and geometry.get("fredholm") == FREDHOLM
++            and geometry.get("baseline") == {k: request["baseline"][k] for k in ("commit", "tree")}
++            and geometry.get("proof_acceptance") is False,
++            "Reviewed local geometry must bind the exact current baseline and original action")
++    require(geometry.get("node_groups") == historical["node_groups"],
++            "Current target/Fredholm geometry needs a new bounded source review")
++    capsule = geometry.get("replay_capsule", {})
++    old_capsule = historical["replay_capsule"]
++    require(capsule.get("node_replacements") == old_capsule["node_replacements"]
++            and set(capsule.get("new_edges", {})) == {EDGE},
++            "Only the original reviewed target offset and Fredholm edge are authorized")
++    added = capsule["new_edges"][EDGE]
++    edge_id = added.get("attributes", {}).get("id")
++    require(type(edge_id) is str and re.fullmatch(
++            r"edge-relative-universal-geometric-fredholm-f0de(?:-[A-Za-z0-9]+)*", edge_id) is not None,
++            "The reviewed new edge needs its own exact scoped SVG identity")
++    expected = copy.deepcopy(old_capsule["new_edges"][EDGE])
++    expected["attributes"]["id"] = edge_id
++    require(added == expected, "The reviewed Fredholm edge geometry changed")
++    incident = geometry.get("incident_edge_groups", {})
++    require(type(incident) is dict and incident and all(ACTION in key.split("->") for key in incident)
++            and set(capsule.get("edge_replacements", {})) == set(incident),
++            "The reviewed current incident routes need complete exact replacements")
++    # Incoming prerequisite routes are unchanged; current outgoing routes may
++    # replace a pruned historical parent, but only the separately reviewed file
++    # can authorize their precise prefix repairs and preserved composed suffixes.
++    incoming = {key for key in historical["incident_edge_groups"] if key.endswith("->" + ACTION)}
++    require({key for key in incident if key.endswith("->" + ACTION)} == incoming and
++            all(incident[key] == historical["incident_edge_groups"][key] and
++                capsule["edge_replacements"][key] == old_capsule["edge_replacements"][key]
++                for key in incoming), "Original incoming prerequisite routes changed")
++    references["geometry"] = geometry
++
++
+ def acceptance_guard(repo, request, head, references):
+     parent = request["controller_parent"]
+     raw = evidence_input(repo, head, parent, request["acceptance"])
+     accepted = decode(raw)
+     expected = ("schema", "result", "proof_acceptance", "independent_review_completed",
+-                "action", "original_action_sha256", "proof", "run", "artifact",
++                "action", "original_action_sha256", "baseline", "proof", "source_mapping", "geometry", "run", "artifact",
+                 "source_sha256", "dag_readback", "build_readback", "independent_review",
+                 "original_zip", "evidence_text")
+     exact_keys(accepted, expected, "Complete accepted seven-origin publication binding is required")
+@@ -394,6 +554,10 @@
+             accepted["independent_review_completed"] is True and accepted["action"] == ACTION,
+             "Actual independent seven-origin acceptance is required; source review is insufficient")
+     mapping, reference = references["mapping"], references["reference"]
++    require(accepted["baseline"] == request["baseline"] and
++            accepted["source_mapping"] == request["source_mapping"] and
++            accepted["geometry"] == request["geometry"],
++            "Final independent review must bind the exact baseline contracts, source mapping and local geometry")
+     require(accepted["build_readback"] == request["verification"],
+             "Successful build readback differs from the exact publication request")
+     require(accepted["proof"] == request["proof"] and
+@@ -496,6 +660,8 @@
+         require(tree_record(repo, CHECKPOINT, name) == tree_record(repo, head, name) ==
+                 tree_record(repo, parent, name), "Branch-backed reference changed: " + name)
+         references[key] = decode(tracked(repo, head, name, digest))
++    bind_current_mapping(repo, request, head, references)
++    bind_current_geometry(repo, request, head, references)
+     reconstruction = references["reconstruction"]
+     require(reconstruction["builder_sha256"] == BUILDER_SHA256 and
+             sha(tracked(repo, head, "blueprint/build.py")) == BUILDER_SHA256,
+@@ -516,11 +682,17 @@
+         if name == "JainFirst.lean" or (name.startswith("JainFirst/") and name.endswith(".lean")) or name in COMMON:
+             require(head_tree.get(name) == entry, "Accepted source/configuration changed: " + name)
+     git(repo, "merge-base", "--is-ancestor", proof, parent)
++    for name in META[:2]:
++        # The immutable baseline remains readable after the permitted output edits.
++        raw = git(repo, "show", main + ":" + name)
++        require(len(raw) <= MAX_JSON, "Baseline predecessor inventory exceeds its bound")
++        predecessor_contracts(decode(raw), request)
+     accepted = acceptance_guard(repo, request, head, references)
+     return {"head": head, "tree": git(repo, "rev-parse", "HEAD^{tree}").decode().strip(),
+             "controller_parent": parent, "baseline": request["baseline"], "proof": request["proof"],
+             "control_files": controls, "activation_paths": sorted(names),
+             "refs_sha256": refs_digest(repo), "acceptance": request["acceptance"],
++            "source_mapping": request["source_mapping"], "geometry": request["geometry"],
+             "acceptance_sha256": sha(encoded(accepted)),
+             "run": {key: os.environ[key] for key in ("GITHUB_RUN_ID", "GITHUB_RUN_ATTEMPT",
+                      "GITHUB_SHA", "GITHUB_WORKFLOW_SHA", "GITHUB_WORKFLOW_REF", "GITHUB_REF",
+@@ -537,6 +709,16 @@
+     return (json.dumps(value, ensure_ascii=False, indent=2) + "\n").encode()
+ 
+ 
++def predecessor_contracts(data, request):
++    """Hash every field of each whole record; no generated/contract fields are omitted."""
++    nodes = data.get("nodes")
++    require(type(nodes) is list, "Predecessor node inventory is absent")
++    for name, expected in request["baseline"]["predecessor_contract_sha256"].items():
++        found = [node for node in nodes if node.get("id") == name]
++        require(len(found) == 1 and sha(encoded(found[0])) == expected,
++                "Complete independently reviewed predecessor contract differs: " + name)
++
++
+ def payload_paths(request):
+     paths = set(CHANGED) | {request["output"] + "/" + name for name in OWNED}
+     require(len(paths) == 12, "Exactly eight blueprint files and four owned receipts are required")
+@@ -546,8 +728,11 @@
+ def prepare_metadata(before, references, accepted, request):
+     reference, proposal, mapping = (references[k] for k in ("reference", "proposal", "mapping"))
+     data = {name: decode(before[name]) for name in META + FROZEN}
++    require(all(blueprint_encode(data[name]) == before[name] for name in META + FROZEN),
++            "Baseline JSON formatting differs; unrelated byte normalization is forbidden")
+     original = reference["target"]
+     for name in META[:2]:
++        predecessor_contracts(data[name], request)
+         matches = [n for n in data[name]["nodes"] if n["id"] == ACTION]
+         require(matches == [original], "Original target changed since independent source review")
+     nodes = {n["id"]: n for n in data[META[0]]["nodes"]}
+@@ -594,16 +779,17 @@
+     layout = data[FROZEN[1]]
+     old_nodes, old_edges = groups(layout)
+     incident = {key for key in old_edges if ACTION in key.split("->")}
+-    capsule = reference["replay_capsule"]
+-    require(len(incident) == 4 and incident == set(reference["incident_edge_groups"])
+-            and old_nodes[ACTION] == reference["node_groups"][ACTION]
+-            and old_nodes[FREDHOLM] == reference["node_groups"][FREDHOLM]
+-            and all(old_edges[k] == reference["incident_edge_groups"][k] for k in incident)
++    geometry = references["geometry"]
++    capsule = geometry["replay_capsule"]
++    require(incident == set(geometry["incident_edge_groups"])
++            and old_nodes[ACTION] == geometry["node_groups"][ACTION]
++            and old_nodes[FREDHOLM] == geometry["node_groups"][FREDHOLM]
++            and all(old_edges[k] == geometry["incident_edge_groups"][k] for k in incident)
+             and EDGE not in old_edges, "The reviewed local geometry is no longer applicable")
+     replacement_nodes = capsule["node_replacements"]
+     replacement_edges = capsule["edge_replacements"]
+     added = copy.deepcopy(capsule["new_edges"][EDGE])
+-    added["attributes"]["id"] = EDGE_ID
++    edge_id = added["attributes"]["id"]
+     counters = {"node": 0, "edge": 0, "inserted": 0}
+     def replace(element):
+         for i, child in enumerate(element.get("children", [])):
+@@ -630,7 +816,7 @@
+             insert(child)
+     replace(layout)
+     insert(layout)
+-    require(counters == {"node": 1, "edge": 4, "inserted": 1}, "Local geometry replacement count differs")
++    require(counters == {"node": 1, "edge": len(incident), "inserted": 1}, "Local geometry replacement count differs")
+     new_nodes, new_edges = groups(layout)
+     require(set(new_nodes) == set(old_nodes) and set(new_edges) == set(old_edges) | {EDGE}
+             and {k for k in old_nodes if old_nodes[k] != new_nodes[k]} == {ACTION}
+@@ -655,7 +841,7 @@
+     lock = data[FROZEN[2]]
+     lock["reason"] += (" Reviewed f0de target-only revision: retain the original cylindrical action; "
+                        "add its existing geometric-Fredholm prerequisite, move only that target by the "
+-                       "reviewed +12 vertical offset and repair its four incident routes. " + request["acceptance"]["path"])
++                       "reviewed +12 vertical offset and repair only its current incident routes. " + request["acceptance"]["path"])
+     lock["nodes"], lock["edges"] = len(new_nodes), len(new_edges)
+     lock["files"] = {"frozen.json": sha(planned[FROZEN[0]]),
+                      "frozen_layout.json": sha(planned[FROZEN[1]]),
+@@ -665,8 +851,8 @@
+                      "nodes_before": len(old_nodes), "nodes_after": len(new_nodes),
+                      "edges_before": len(old_edges), "edges_after": len(new_edges),
+                      "preserved_other_nodes": len(old_nodes) - 1,
+-                     "preserved_other_edges": len(old_edges) - 4,
+-                     "only_added_edge": EDGE, "edge_id": EDGE_ID,
++                     "preserved_other_edges": len(old_edges) - len(incident),
++                     "only_added_edge": EDGE, "edge_id": edge_id,
+                      "original_statement_assumptions_and_selected_witnesses_preserved": True,
+                      "all_peer_nodes_routes_panels_and_viewport_preserved": True}
+ 
+@@ -759,13 +945,16 @@
+     directory = workspace(repo, create=True)
+     refs = {key: decode(tracked(repo, context["head"], path, digest))
+             for key, (path, digest) in REFERENCE_FILES.items()}
++    bind_current_mapping(repo, request, context["head"], refs)
++    bind_current_geometry(repo, request, context["head"], refs)
+     accepted = acceptance_guard(repo, request, context["head"], refs)
+     before = {name: tracked(repo, context["head"], name, limit=MAX_FILE)
+               for name in set(CHANGED) | set(PRESERVE) | set(COMMON)}
+     planned, structural = prepare_metadata(before, refs, accepted, request)
+     require(set(planned) == set(META + FROZEN), "Unexpected metadata output scope")
+-    # Every unrelated metadata object must remain exact, including peer source evidence.
++    # Every unrelated metadata object and raw peer record must remain exact.
+     for name in META[:2]:
++        check_peer_records(before[name].decode(), planned[name].decode())
+         a, b = decode(before[name]), decode(planned[name])
+         a["nodes"] = [x for x in a["nodes"] if x["id"] != ACTION]
+         b["nodes"] = [x for x in b["nodes"] if x["id"] != ACTION]
+@@ -775,6 +964,13 @@
+     for name in refs["mapping"]["sourceSha256Additions"]:
+         a["sourceSha256"].pop(name, None); b["sourceSha256"].pop(name, None)
+     require(a == b, "Unrelated active source-audit contracts or metadata changed")
++    for field, omitted in (("activeContracts", {ACTION}),
++                           ("sourceSha256", set(refs["mapping"]["sourceSha256Additions"]))):
++        old = child_values(before[META[2]].decode(), [field])
++        new = child_values(planned[META[2]].decode(), [field])
++        require({k: v for k, v in old.items() if k not in omitted} ==
++                {k: v for k, v in new.items() if k not in omitted},
++                "Unrelated raw source-audit bytes changed: " + field)
+     for name, raw in planned.items():
+         require((repo / name).read_bytes() == before[name], "Input changed before bounded write")
+         (repo / name).write_bytes(raw)

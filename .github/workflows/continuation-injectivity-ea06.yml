@@ -1,0 +1,81 @@
+name: Continuation injectivity scoped fresh checks ea06
+
+on:
+  push:
+    branches: [codex/continuation-injectivity-ea06]
+    paths:
+      - '.github/workflows/continuation-injectivity-ea06.yml'
+      - 'tools/lean/continuation_injectivity_ea06_hosted.py'
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: continuation-injectivity-ea06-hosted
+  cancel-in-progress: false
+
+jobs:
+  strict:
+    if: github.repository == 'gexahedron/unit-vector-flows-lean' && github.ref == 'refs/heads/codex/continuation-injectivity-ea06'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          path: controller
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 464dd537240853d278e3bb76c383ebbff0ecc14e
+          path: proof
+          fetch-depth: 1
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install the original pinned Lean toolchain
+        run: |
+          runtimeArchive="$RUNNER_TEMP/lean-4.36.0-linux.tar.zst"
+          runtimeParent="$RUNNER_TEMP/jain-ea06-runtime"
+          curl --proto '=https' --tlsv1.2 -fL https://github.com/leanprover/lean4/releases/download/v4.36.0/lean-4.36.0-linux.tar.zst -o "$runtimeArchive"
+          echo "2b7ab1ed8b92d2e6abfaf41344823b510064dbc9c0260cac73eb496ab2dea6eb  $runtimeArchive" | sha256sum --check --status
+          mkdir -p "$runtimeParent"
+          tar --zstd --no-same-owner --same-permissions -xf "$runtimeArchive" -C "$runtimeParent"
+          export JAIN_INJECTIVITY_RUNTIME_ARCHIVE="$runtimeArchive"
+          export JAIN_INJECTIVITY_RUNTIME_ROOT="$runtimeParent/lean-4.36.0-linux"
+          python3 controller/tools/lean/continuation_injectivity_ea06_hosted.py --repo proof --output export runtime
+          echo "$JAIN_INJECTIVITY_RUNTIME_ROOT/bin" >> "$GITHUB_PATH"
+          echo "JAIN_INJECTIVITY_RUNTIME_ARCHIVE=$runtimeArchive" >> "$GITHUB_ENV"
+          echo "JAIN_INJECTIVITY_RUNTIME_ROOT=$JAIN_INJECTIVITY_RUNTIME_ROOT" >> "$GITHUB_ENV"
+          echo "JAIN_INJECTIVITY_RUNTIME_QUAL_SHA256=$(sha256sum export/runtime-qualification.json | cut -d ' ' -f 1)" >> "$GITHUB_ENV"
+      - name: Restore the authenticated original main donor
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 controller/tools/lean/continuation_injectivity_ea06_hosted.py --repo proof --output export fetch
+      - name: Restore locked package sources and official mathlib cache
+        working-directory: proof
+        run: |
+          lake --keep-toolchain env true
+          lake exe cache get
+          git diff --exit-code -- lean-toolchain lakefile.toml lake-manifest.json
+      - name: Require complete native hydration and check only the reviewed scope
+        timeout-minutes: 110
+        run: python3 controller/tools/lean/continuation_injectivity_ea06_hosted.py --repo proof --output export check
+      - name: Preserve exact raw evidence on success or failure
+        if: always()
+        run: python3 controller/tools/lean/continuation_injectivity_ea06_hosted.py --repo proof --output export pack
+      - name: Publish raw evidence and failure diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: continuation-injectivity-ea06-raw-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            export/*.json
+            export/*.log
+            export/prerequisite-logs/*
+            export/packet/*
+          compression-level: 0
+          retention-days: 30
+          if-no-files-found: warn

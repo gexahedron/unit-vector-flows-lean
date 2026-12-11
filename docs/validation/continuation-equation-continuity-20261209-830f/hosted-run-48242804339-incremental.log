@@ -1,0 +1,319 @@
+✖ [22748/22784] Building JainFirst.Unconditional.ContinuationEquationContinuity.Preglue (4.2s)
+trace: .> LEAN_PATH=/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/Cli/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/batteries/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/Qq/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/aesop/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/importGraph/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/plausible/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/mathlib/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/TauCeti/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/build/lib/lean /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lean-ci/toolchains/46bc52e7df9951794fac271d46a5013a/bin/lean /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/JainFirst/Unconditional/ContinuationEquationContinuity/Preglue.lean -o /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/build/lib/lean/JainFirst/Unconditional/ContinuationEquationContinuity/Preglue.olean -i /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/build/lib/lean/JainFirst/Unconditional/ContinuationEquationContinuity/Preglue.ilean -c /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/build/ir/JainFirst/Unconditional/ContinuationEquationContinuity/Preglue.c --setup /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/build/ir/JainFirst/Unconditional/ContinuationEquationContinuity/Preglue.setup.json --json
+error: JainFirst/Unconditional/ContinuationEquationContinuity/Preglue.lean:44:28: Unknown identifier `SpatialStripTube.continuous_stripMap`
+error: JainFirst/Unconditional/ContinuationEquationContinuity/Preglue.lean:111:6: Tactic `rfl` failed: The left-hand side
+  stripMap u.map (z + (↑R, 0))
+is not definitionally equal to the right-hand side
+  stripMap u.map (z.1 + ↑R, z.2)
+
+E H M V : Type
+inst✝⁷ : NormedAddCommGroup E
+inst✝⁶ : NormedSpace ℝ E
+inst✝⁵ : TopologicalSpace H
+I : ModelWithCorners ℝ E H
+inst✝⁴ : MetricSpace M
+inst✝³ : ChartedSpace H M
+inst✝² : IsManifold I ∞ M
+inst✝¹ : NormedAddCommGroup V
+inst✝ : NormedSpace ℝ V
+form : SmoothTwoForm I M
+K : ContinuationData form
+P : StripData form
+L₀ L₁ : Set M
+lower upper : ChordInterval → Set M
+input : C(ChordInterval, M)
+x y : HamiltonianChord P L₀ L₁
+C : ChordFlowCoordinates P L₀ L₁ (↑x) V
+w : ContinuationStrip K lower upper input ↑x
+u : Strip P x y
+N : ℝ
+B : NegativeBreakingPreglueAt C w u N
+hshift : Continuous fun R => compactStripShift (↑R) u.map
+R : ↑(Ici N)
+z : ℝ × ℝ
+x✝ : z ∈ closedStrip
+hz : z.1 ≤ -(↑R / 2) - 1
+⊢ stripMap u.map (z + (↑R, 0)) = stripMap u.map (z.1 + ↑R, z.2)
+error: JainFirst/Unconditional/ContinuationEquationContinuity/Preglue.lean:96:68: unsolved goals
+E H M V : Type
+inst✝⁷ : NormedAddCommGroup E
+inst✝⁶ : NormedSpace ℝ E
+inst✝⁵ : TopologicalSpace H
+I : ModelWithCorners ℝ E H
+inst✝⁴ : MetricSpace M
+inst✝³ : ChartedSpace H M
+inst✝² : IsManifold I ∞ M
+inst✝¹ : NormedAddCommGroup V
+inst✝ : NormedSpace ℝ V
+form : SmoothTwoForm I M
+K : ContinuationData form
+P : StripData form
+L₀ L₁ : Set M
+lower upper : ChordInterval → Set M
+input : C(ChordInterval, M)
+x y : HamiltonianChord P L₀ L₁
+C : ChordFlowCoordinates P L₀ L₁ (↑x) V
+w : ContinuationStrip K lower upper input ↑x
+u : Strip P x y
+N : ℝ
+B : NegativeBreakingPreglueAt C w u N
+hshift : Continuous fun R => compactStripShift (↑R) u.map
+h :
+  Continuous[_, PseudoMetricSpace.toUniformSpace.toTopologicalSpace] fun p =>
+    compactifyStrip (C.negativeFormula w.map u.map ↑p.1) (compactStripShift (↑p.1) u.map) w.map p.2
+p : ↑(Ici N) × ChordInterval × ChordInterval
+hc : Continuous[_, PseudoMetricSpace.toUniformSpace.toTopologicalSpace] (negativeRaw C w u ↑p.1)
+⊢ compactifyStrip (C.negativeFormula w.map u.map ↑p.1) (compactStripShift (↑p.1) u.map) w.map p.2 =
+    uncurry
+      (fun x_1 y_1 =>
+        (if h :
+              Continuous[_, PseudoMetricSpace.toUniformSpace.toTopologicalSpace]
+                (compactifyStrip (C.negativeFormula w.map u.map ↑x_1) (compactStripShift (↑x_1) u.map) w.map) then
+            { toFun := compactifyStrip (C.negativeFormula w.map u.map ↑x_1) (compactStripShift (↑x_1) u.map) w.map,
+              continuous_toFun := ⋯ }
+          else w.map)
+          y_1)
+      p
+warning: JainFirst/Unconditional/ContinuationEquationContinuity/Preglue.lean:116:38: This simp argument is unused:
+  hc
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [negativeBreakingPreglue, ↓reduceDIte, ContinuousMap.coe_mk, negativeRaw]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: JainFirst/Unconditional/ContinuationEquationContinuity/Preglue.lean:116:42: This simp argument is unused:
+  ↓reduceDIte
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [negativeBreakingPreglue, hc, ContinuousMap.coe_mk, negativeRaw]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: JainFirst/Unconditional/ContinuationEquationContinuity/Preglue.lean:116:55: This simp argument is unused:
+  ContinuousMap.coe_mk
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [negativeBreakingPreglue, hc, ↓reduceDIte, negativeRaw]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+error: JainFirst/Unconditional/ContinuationEquationContinuity/Preglue.lean:170:68: unsolved goals
+E H M V : Type
+inst✝⁷ : NormedAddCommGroup E
+inst✝⁶ : NormedSpace ℝ E
+inst✝⁵ : TopologicalSpace H
+I : ModelWithCorners ℝ E H
+inst✝⁴ : MetricSpace M
+inst✝³ : ChartedSpace H M
+inst✝² : IsManifold I ∞ M
+inst✝¹ : NormedAddCommGroup V
+inst✝ : NormedSpace ℝ V
+form : SmoothTwoForm I M
+K : ContinuationData form
+P : StripData form
+L₀ L₁ : Set M
+lower upper : ChordInterval → Set M
+output : C(ChordInterval, M)
+x y : HamiltonianChord P L₀ L₁
+C : ChordFlowCoordinates P L₀ L₁ (↑x) V
+w : ContinuationStrip K lower upper (↑x) output
+u : Strip P y x
+N : ℝ
+B : PositiveBreakingPreglueAt C w u N
+hshift : Continuous fun R => compactStripShift (-↑R) u.map
+h :
+  Continuous[_, PseudoMetricSpace.toUniformSpace.toTopologicalSpace] fun p =>
+    compactifyStrip (C.positiveFormula w.map u.map ↑p.1) w.map (compactStripShift (-↑p.1) u.map) p.2
+p : ↑(Ici N) × ChordInterval × ChordInterval
+hc : Continuous[_, PseudoMetricSpace.toUniformSpace.toTopologicalSpace] (positiveRaw C w u ↑p.1)
+⊢ compactifyStrip (C.positiveFormula w.map u.map ↑p.1) w.map (compactStripShift (-↑p.1) u.map) p.2 =
+    uncurry
+      (fun x_1 y_1 =>
+        (if h :
+              Continuous[_, PseudoMetricSpace.toUniformSpace.toTopologicalSpace]
+                (compactifyStrip (C.positiveFormula w.map u.map ↑x_1) w.map (compactStripShift (-↑x_1) u.map)) then
+            { toFun := compactifyStrip (C.positiveFormula w.map u.map ↑x_1) w.map (compactStripShift (-↑x_1) u.map),
+              continuous_toFun := ⋯ }
+          else w.map)
+          y_1)
+      p
+warning: JainFirst/Unconditional/ContinuationEquationContinuity/Preglue.lean:191:38: This simp argument is unused:
+  hc
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [positiveBreakingPreglue, ↓reduceDIte, ContinuousMap.coe_mk, positiveRaw]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: JainFirst/Unconditional/ContinuationEquationContinuity/Preglue.lean:191:42: This simp argument is unused:
+  ↓reduceDIte
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [positiveBreakingPreglue, hc, ContinuousMap.coe_mk, positiveRaw]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: JainFirst/Unconditional/ContinuationEquationContinuity/Preglue.lean:191:55: This simp argument is unused:
+  ContinuousMap.coe_mk
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [positiveBreakingPreglue, hc, ↓reduceDIte, positiveRaw]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+✖ [22760/22812] Building JainFirst.Unconditional.ContinuationEquationContinuity.FrameJointSmooth (6.6s)
+trace: .> LEAN_PATH=/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/Cli/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/batteries/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/Qq/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/aesop/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/importGraph/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/plausible/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/mathlib/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/TauCeti/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/build/lib/lean /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lean-ci/toolchains/46bc52e7df9951794fac271d46a5013a/bin/lean /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/JainFirst/Unconditional/ContinuationEquationContinuity/FrameJointSmooth.lean -o /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/build/lib/lean/JainFirst/Unconditional/ContinuationEquationContinuity/FrameJointSmooth.olean -i /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/build/lib/lean/JainFirst/Unconditional/ContinuationEquationContinuity/FrameJointSmooth.ilean -c /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/build/ir/JainFirst/Unconditional/ContinuationEquationContinuity/FrameJointSmooth.c --setup /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/build/ir/JainFirst/Unconditional/ContinuationEquationContinuity/FrameJointSmooth.setup.json --json
+error: JainFirst/Unconditional/ContinuationEquationContinuity/FrameJointSmooth.lean:169:13: Unknown identifier `transposeCLM.contDiff`
+error: JainFirst/Unconditional/ContinuationEquationContinuity/FrameJointSmooth.lean:170:4: No goals to be solved
+✔ [22774/22820] Built JainFirst.Unconditional.ContinuationEquationContinuity.FramesProjectionProfiles (11s)
+✔ [22782/22820] Built JainFirst.Unconditional.ContinuationEquationContinuity.EquationGaugeReaders (8.1s)
+✖ [22786/22822] Building JainFirst.Unconditional.ContinuationEquationContinuity.CompactSourceGauge (10s)
+trace: .> LEAN_PATH=/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/Cli/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/batteries/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/Qq/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/aesop/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/importGraph/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/plausible/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/mathlib/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/TauCeti/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/build/lib/lean /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lean-ci/toolchains/46bc52e7df9951794fac271d46a5013a/bin/lean /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/JainFirst/Unconditional/ContinuationEquationContinuity/CompactSourceGauge.lean -o /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/build/lib/lean/JainFirst/Unconditional/ContinuationEquationContinuity/CompactSourceGauge.olean -i /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/build/lib/lean/JainFirst/Unconditional/ContinuationEquationContinuity/CompactSourceGauge.ilean -c /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/build/ir/JainFirst/Unconditional/ContinuationEquationContinuity/CompactSourceGauge.c --setup /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/build/ir/JainFirst/Unconditional/ContinuationEquationContinuity/CompactSourceGauge.setup.json --json
+error: JainFirst/Unconditional/ContinuationEquationContinuity/CompactSourceGauge.lean:120:19: Application type mismatch: The argument
+  h.right.right
+has type
+  ∀ (v : D → EuclideanSpace ℝ (Fin 2)),
+    (projector0 ((cobordismFixedBoundaryFeature incl (P ↑R) (Fr ↑R ⋯).matrix) (stripParameter s, chordStart))) v = v ↔
+      v ∈ Submodule.comap (↑↑((Fr ↑R ⋯).frame (stripParameter s, chordStart))) (↑(mfderiv% ⇑j₀ (Exists.choose ⋯))).range
+but is expected to have type
+  ∀ (v : D → EuclideanSpace ℝ (Fin 2)),
+    (projector false ((f R) (stripParameter s, projectorWidth false))) v = v ↔
+      v ∈ cobordismFixedBoundaryTracePlanes j₀ j₁ (P ↑R) (Fr ↑R ⋯).frame h₀ h₁ false s
+in the application
+  ⟨h.right.left, h.right.right⟩
+
+Note: The following definitions were not unfolded because their definition is not exposed:
+  Real.instAdd ↦ 7
+  Real.instZero ↦ 2
+error: JainFirst/Unconditional/ContinuationEquationContinuity/CompactSourceGauge.lean:128:19: Application type mismatch: The argument
+  h.right.right
+has type
+  ∀ (v : D → EuclideanSpace ℝ (Fin 2)),
+    (projector1 ((cobordismFixedBoundaryFeature incl (P ↑R) (Fr ↑R ⋯).matrix) (stripParameter s, chordFinish))) v = v ↔
+      v ∈
+        Submodule.comap (↑↑((Fr ↑R ⋯).frame (stripParameter s, chordFinish))) (↑(mfderiv% ⇑j₁ (Exists.choose ⋯))).range
+but is expected to have type
+  ∀ (v : D → EuclideanSpace ℝ (Fin 2)),
+    (projector true ((f R) (stripParameter s, projectorWidth true))) v = v ↔
+      v ∈ cobordismFixedBoundaryTracePlanes j₀ j₁ (P ↑R) (Fr ↑R ⋯).frame h₀ h₁ true s
+in the application
+  ⟨h.right.left, h.right.right⟩
+
+Note: The following definitions were not unfolded because their definition is not exposed:
+  Real.instAdd ↦ 7
+  Real.instZero ↦ 2
+✔ [22792/22830] Built JainFirst.Unconditional.ContinuationEquationContinuity.PreglueJointSmooth (23s)
+✔ [22796/22856] Built JainFirst.Unconditional.ContinuationEquationContinuity.NativeTube (11s)
+✖ [22815/22883] Building JainFirst.Unconditional.ContinuationEquationContinuity.PreglueSmooth (5.6s)
+trace: .> LEAN_PATH=/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/Cli/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/batteries/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/Qq/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/aesop/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/importGraph/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/plausible/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/mathlib/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/TauCeti/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/build/lib/lean /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lean-ci/toolchains/46bc52e7df9951794fac271d46a5013a/bin/lean /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/JainFirst/Unconditional/ContinuationEquationContinuity/PreglueSmooth.lean -o /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/build/lib/lean/JainFirst/Unconditional/ContinuationEquationContinuity/PreglueSmooth.olean -i /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/build/lib/lean/JainFirst/Unconditional/ContinuationEquationContinuity/PreglueSmooth.ilean -c /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/build/ir/JainFirst/Unconditional/ContinuationEquationContinuity/PreglueSmooth.c --setup /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/build/ir/JainFirst/Unconditional/ContinuationEquationContinuity/PreglueSmooth.setup.json --json
+error: JainFirst/Unconditional/ContinuationEquationContinuity/PreglueSmooth.lean:64:8: Type mismatch: After simplification, term
+  hp.right
+ has type
+  p.2 ∈ closedStrip
+but is expected to have type
+  p.2.2 ∈ Icc 0 1
+error: JainFirst/Unconditional/ContinuationEquationContinuity/PreglueSmooth.lean:69:34: Type mismatch: After simplification, term
+  hp.right
+ has type
+  p.2 ∈ closedStrip
+but is expected to have type
+  p.2.2 ∈ Icc 0 1
+error: JainFirst/Unconditional/ContinuationEquationContinuity/PreglueSmooth.lean:126:34: Type mismatch: After simplification, term
+  hp.right
+ has type
+  p.2 ∈ closedStrip
+but is expected to have type
+  p.2.2 ∈ Icc 0 1
+error: JainFirst/Unconditional/ContinuationEquationContinuity/PreglueSmooth.lean:133:8: Type mismatch: After simplification, term
+  hp.right
+ has type
+  p.2 ∈ closedStrip
+but is expected to have type
+  p.2.2 ∈ Icc 0 1
+✖ [22837/22883] Building JainFirst.Unconditional.ContinuationEquationContinuity.MovingSourceGauge (15s)
+trace: .> LEAN_PATH=/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/Cli/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/batteries/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/Qq/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/aesop/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/importGraph/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/plausible/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/mathlib/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/TauCeti/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/build/lib/lean /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lean-ci/toolchains/46bc52e7df9951794fac271d46a5013a/bin/lean /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/JainFirst/Unconditional/ContinuationEquationContinuity/MovingSourceGauge.lean -o /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/build/lib/lean/JainFirst/Unconditional/ContinuationEquationContinuity/MovingSourceGauge.olean -i /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/build/lib/lean/JainFirst/Unconditional/ContinuationEquationContinuity/MovingSourceGauge.ilean -c /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/build/ir/JainFirst/Unconditional/ContinuationEquationContinuity/MovingSourceGauge.c --setup /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/build/ir/JainFirst/Unconditional/ContinuationEquationContinuity/MovingSourceGauge.setup.json --json
+error: JainFirst/Unconditional/ContinuationEquationContinuity/MovingSourceGauge.lean:119:20: Application type mismatch: The argument
+  h.right.right
+has type
+  ∀ (v_1 : (ℂ × R² × R²) × (D → R²)),
+    (projector0 ((cobordismFixedBoundaryFeature incl (v ↑R) (Fr ↑R ⋯).matrix) (stripParameter s, chordStart))) v_1 =
+        v_1 ↔
+      v_1 ∈
+        Submodule.comap (↑↑((Fr ↑R ⋯).frame (stripParameter s, chordStart))) (↑(mfderiv% ⇑j₀ (Exists.choose ⋯))).range
+but is expected to have type
+  ∀ (w : (ℂ × R² × R²) × (D → R²)),
+    (projector false ((f R) (stripParameter s, projectorWidth false))) w = w ↔
+      w ∈ cobordismFixedBoundaryTracePlanes j₀ j₁ (v ↑R) (Fr ↑R ⋯).frame h₀ h₁ false s
+in the application
+  ⟨h.right.left, h.right.right⟩
+
+Note: The following definitions were not unfolded because their definition is not exposed:
+  Real.instAdd ↦ 7
+  Real.instZero ↦ 2
+error: JainFirst/Unconditional/ContinuationEquationContinuity/MovingSourceGauge.lean:127:20: Application type mismatch: The argument
+  h.right.right
+has type
+  ∀ (v_1 : (ℂ × R² × R²) × (D → R²)),
+    (projector1 ((cobordismFixedBoundaryFeature incl (v ↑R) (Fr ↑R ⋯).matrix) (stripParameter s, chordFinish))) v_1 =
+        v_1 ↔
+      v_1 ∈
+        Submodule.comap (↑↑((Fr ↑R ⋯).frame (stripParameter s, chordFinish))) (↑(mfderiv% ⇑j₁ (Exists.choose ⋯))).range
+but is expected to have type
+  ∀ (w : (ℂ × R² × R²) × (D → R²)),
+    (projector true ((f R) (stripParameter s, projectorWidth true))) w = w ↔
+      w ∈ cobordismFixedBoundaryTracePlanes j₀ j₁ (v ↑R) (Fr ↑R ⋯).frame h₀ h₁ true s
+in the application
+  ⟨h.right.left, h.right.right⟩
+
+Note: The following definitions were not unfolded because their definition is not exposed:
+  Real.instAdd ↦ 7
+  Real.instZero ↦ 2
+✖ [22839/22883] Building JainFirst.Unconditional.ContinuationEquationContinuity.FramesJetsFixed (72s)
+trace: .> LEAN_PATH=/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/Cli/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/batteries/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/Qq/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/aesop/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/importGraph/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/plausible/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/mathlib/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/TauCeti/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/build/lib/lean /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lean-ci/toolchains/46bc52e7df9951794fac271d46a5013a/bin/lean /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/JainFirst/Unconditional/ContinuationEquationContinuity/FramesJetsFixed.lean -o /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/build/lib/lean/JainFirst/Unconditional/ContinuationEquationContinuity/FramesJetsFixed.olean -i /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/build/lib/lean/JainFirst/Unconditional/ContinuationEquationContinuity/FramesJetsFixed.ilean -c /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/build/ir/JainFirst/Unconditional/ContinuationEquationContinuity/FramesJetsFixed.c --setup /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/build/ir/JainFirst/Unconditional/ContinuationEquationContinuity/FramesJetsFixed.setup.json --json
+error: JainFirst/Unconditional/ContinuationEquationContinuity/FramesJetsFixed.lean:175:65: unsolved goals
+E : Type
+inst✝² : Fintype E
+P : StripData (sphereProductForm (Dart E))
+L₀ L₁ : Set (Dart E → ↑UnitSphere)
+V : Type
+inst✝¹ : NormedAddCommGroup V
+inst✝ : NormedSpace ℝ V
+γ : C(ChordInterval, Dart E → ↑UnitSphere)
+C : ChordFlowCoordinates P L₀ L₁ γ V
+endD : NondegenerateEnd P L₀ L₁
+x y : HamiltonianChord P L₀ L₁
+u : Strip P x y
+out : Bool
+this✝² : endD.low.model.Boundaryless
+this✝¹ : endD.high.model.Boundaryless
+this✝ : IsManifold endD.low.model ∞ endD.low.carrier
+this : IsManifold endD.high.model ∞ endD.high.carrier
+g : HamiltonianChord P L₀ L₁ := if out = true then y else x
+p : (chordFinalLowerBrane P endD.low).carrier
+q : endD.high.carrier
+hp : (chordFinalLowerBrane P endD.low).embedding p = ↑g chordFinish
+hq : endD.high.embedding q = ↑g chordFinish
+W :
+  ZeroHEndRateWitness (finrank ℝ (chordFinalLowerBrane P endD.low).modelSpace) (chordFinalFrameData P ⋯)
+    (chordFinalLowerBrane P endD.low).embedding endD.high.embedding out p q
+hEnd : (if out = true then ↑y else ↑x) = ↑g
+hJets :
+  ∀ (k : ℕ),
+    ∃ B ≥ 0,
+      ∀ᶠ (s : ℝ) in if out = true then atBot else atTop,
+        ∀ t ∈ Icc 0 1,
+          ‖iteratedFDerivWithin ℝ k (↑W.ψ.toPartialEquiv ∘ stripMap (chordToFinalMap P ⋯ u.toContinuation.map))
+                (univ.prod (Icc 0 1)) (s, t)‖ ≤
+            B * Real.exp (-W.rate * |s|)
+vMap : C(ChordInterval × ChordInterval, Dart E → ↑UnitSphere) := chordToFinalMap P ⋯ u.map
+hv : ContMDiffOn 𝓘(ℝ, ℝ × ℝ) (sphereProductModel (Dart E)) ∞ (stripMap vMap) Floer.closedStrip
+hFace : ∀ (t : ChordInterval), u.map (if out = true then chordStart else chordFinish, t) = ↑g t
+hvFace : ∀ (t : ChordInterval), vMap (if out = true then chordStart else chordFinish, t) = ↑g chordFinish
+hSource : ∀ᶠ (s : ℝ) in if out = true then atBot else atTop, ∀ t ∈ Icc 0 1, stripMap vMap (s, t) ∈ W.ψ.source
+z : ℝ × ℝ
+⊢ z ∈ univ.prod (Icc 0 1) ↔ 0 ≤ z.2 ∧ z.2 ≤ 1
+✔ [22861/22883] Built JainFirst.Unconditional.ContinuationEquationContinuity.EquationGaugeContinuity (58s)
+✔ [22863/22883] Built JainFirst.Unconditional.ContinuationEquationContinuity.EquationNativeContinuity (4.0s)
+Some required targets logged failures:
+- JainFirst.Unconditional.ContinuationEquationContinuity.Preglue
+- JainFirst.Unconditional.ContinuationEquationContinuity.FrameJointSmooth
+- JainFirst.Unconditional.ContinuationEquationContinuity.CompactSourceGauge
+- JainFirst.Unconditional.ContinuationEquationContinuity.PreglueSmooth
+- JainFirst.Unconditional.ContinuationEquationContinuity.MovingSourceGauge
+- JainFirst.Unconditional.ContinuationEquationContinuity.FramesJetsFixed
+error: build failed

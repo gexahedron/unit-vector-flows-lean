@@ -1,0 +1,13 @@
+# Independent runtime review of the text publication controller
+
+**Approved for the isolated text-candidate launch**, at workflow SHA-256 `39f4ff21d1c73d1ffae382731fa8262ff6f5fe68d018da387744dd18abd8c556` and publisher SHA-256 `2411908c2e2252ce7fa32cce6c130e703b2edd45288be5461c0b3e80f46757bc`.
+
+The full checker/replayer/payload/context/publisher/workflow sources were reviewed. The refreshed checker preserves its original exact source gate: 3,314 native imports with commitment `d65e1f4858b66d69c9556b75012de13b24c05a6211060b2b746576bd3f9a24c2`, unchanged core, public/audit/manifest/config identities, every main entry, 213 prior additions, three exact durability records and only five blueprint edits. The two peer-modified disc modules are outside that recovered closure.
+
+Actual local candidate `45cf3496d26e71fa563a9066cec4f1cd460eb5be`, tree `7dfb98d7b98629b295f26a7d1c752192d9ef6e0b`, has exactly one parent `50f2ea3f66a0060104d62bc20ee336ff7e37d478`. All five committed output sizes, SHA-256 hashes and Git blob IDs were independently recomputed and matched both reports. All three report identities, the 221-entry main delta, 790 active peers and 1,292 catalogue peers agree. Historical accepted reconstruction, current exact before/after-storage maps, all four original conditions, the unchanged builder and the real commit-based scope/geometry guard remain enforced.
+
+The original broad checkout was corrected. Embedded, tested and applied noncone patterns are byte-identical (SHA-256 `8b7fb0d4e7379708b58eede41ddb557d9188fe56abcc74692e3b4e5958b14342`). The actual index selects 11,211 paths and zero compiler-facet, ZIP, tar, binary-part or raw-part filename candidates. Two explicitly required, already-public gzip JSON records match existing fingerprints and were decompressed and inspected: 2,777 and 2,837 entries, all text values and no compiled-facet/archive member names. The manuscript PDF is a required builder input. The unchanged builder passes on this narrow checkout, and Git is clean.
+
+The publisher checks the effective destination under the same sanitized environment used for the push. Authentication is scoped to the exact repository and never printed or placed in argv. The isolated branch must still equal the reviewed input; publication is one normal nonforce update followed by readback. The workflow preserves only top-level JSON/log diagnostics.
+
+The actual hosted result and any later main integration remain separate final identity checks. No new Lean run or unconditional mathematics is claimed. The successful attempt-04 raw Git replica remains unaccepted and is not published by this controller.

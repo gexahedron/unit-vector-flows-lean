@@ -1,0 +1,243 @@
+module
+
+public import JainFirst.Unconditional.ContinuationBubbles.CylindricalBubbleAllSitePackedPlanarMarks
+public import JainFirst.Unconditional.ContinuationBubbles.CylindricalBubbleAllSiteGeometryRefine
+public import JainFirst.Unconditional.ContinuationLevelClass.OriginalCylindricalPlaneJunction
+public import JainFirst.Unconditional.ContinuationLevelClass.OriginalDiscParentInteriorJunction
+public import JainFirst.Unconditional.ContinuationLevelClass.OriginalForestNearestRefinement
+import all JainFirst.Unconditional.ContinuationBubbles.DescendantNeckFiniteRefinement
+
+/-! One original clock for every actual interior forest junction.
+
+The finite induction invokes the actual cylindrical packet producer on
+each current refinement. Site geometry, the original maximal packing,
+the real nearest forest and all previous probe estimates are retained.
+No independently chosen clocks are intersected, and no junction estimate
+is an input. Boundary-height disc junctions remain outside this theorem. -/
+
+@[expose] public noncomputable section
+
+open Complex Filter Function Manifold MeasureTheory Metric Set TauCeti Topology
+open scoped ContDiff Manifold Topology
+
+namespace JainFirst.Unconditional.ContinuationBubbles
+
+open Floer StripCompactness EquationPassage ContinuationCentralEquationPassage ContinuationRemovable
+
+set_option autoImplicit false
+set_option Elab.async false
+set_option quotPrecheck false
+set_option backward.isDefEq.respectTransparency false
+set_option maxHeartbeats 10700000
+set_option maxRecDepth 8192
+set_option synthInstance.maxHeartbeats 850000
+
+local notation "R2" => (ℝ × ℝ)
+local notation "L" => Complex.equivRealProdCLM
+local notation "LInv" => Complex.equivRealProdCLM.symm
+
+section RetainedCylinder
+
+open Floer.V4 JainFirst.Analysis JainFirst.Pairwise
+  JainFirst.Pairwise.GraphTrace JainFirst.Pairwise.CylindricalGraphBraneAttachment
+  JainFirst.Pairwise.NativeCylindricalGraph JainFirst.Pairwise.NativeCylindricalSelectedComparison
+  JainFirst.Unconditional.CylindricalEndData JainFirst.Unconditional.CylindricalAlignedMembers
+  JainFirst.Pairwise.NativeCylindricalOriginalEnds JainFirst.Pairwise.NativeCylindricalReindex
+  JainFirst.Pairwise.NativeFloerConfinement JainFirst.Pairwise.GraphCoefficients.NativeVertexSupport
+
+variable {V E : Type} [Fintype V] [Fintype E] [DecidableEq E]
+  {G : Graph V E} {φ : ∀ v, Fin 3 ≃ G.Incident v} {edge : E}
+  {Jref : SmoothAlmostComplexStructure (sphereProductModel (Dart E)) (Dart E → UnitSphere)}
+  {hRef : (sphereProductForm (Dart E)).Compatible Jref}
+  {upper : Finset E × Bool → SmoothAlmostComplexStructure
+    (sphereProductModel (Dart E)) (Dart E → UnitSphere)}
+  {hUpper : ∀ i, (sphereProductForm (Dart E)).Compatible (upper i)}
+  {R : ℝ} {hR : 0 < R} [Fact (R < 1 / 8)]
+  {a : Dart E → Vec3} {Uref : Set (Dart E → UnitSphere)}
+  {Q : EndFamily hRef upper hUpper a Uref}
+  (hQ : EndMembers G φ edge hRef upper hUpper hR a Uref Q)
+  (W : NativeCylindricalTestWindow hR) (s : Finset E) (p b : HilbertParameters)
+  {forward : Bool}
+
+local notation "RD" => RemainingDart edge
+local notation "Target" => CobordismFixedBoundaryAmbient (RD → UnitSphere)
+local notation "WB" => NativeCylindricalAdmissible.bufferedWindow W
+local notation "Aret" => retainedData hQ W p s b
+local notation "Lret" => NativeCylindricalSelectedComparison.movingLowerTrack G edge hRef upper hUpper WB a forward
+local notation "Uret" => (NativeInterface.V2.BraneData.support (upperBrane edge hR s))
+local notation "Bret" => NativeCylindricalSelectedComparison.cylindricalCompactPerturbationRegion edge WB
+local notation "CylFamily" => Family G φ edge hRef upper hUpper hR WB s a Aret forward
+
+local notation "Ω" => NativeCylindricalEdgeFirst.edgeForm RD
+local notation "Ends" => (fun _ : Bool ↦ Aret)
+local notation "SignedLower" => (fun plus : Bool ↦ Lret (if plus then chordFinish else chordStart))
+local notation "Upper" => (fun _ : Bool ↦ Uret)
+local notation "Carrier" => (fun _ : Bool ↦ Bret)
+
+variable {K : Family G φ edge hRef upper hUpper hR
+    (NativeCylindricalAdmissible.bufferedWindow W) s a (retainedData hQ W p s b) forward}
+  {c : HilbertParameters}
+  {i : HamiltonianChord (retainedData hQ W p s b)
+    (NativeCylindricalSelectedComparison.movingLowerTrack G edge hRef upper hUpper
+      (NativeCylindricalAdmissible.bufferedWindow W) a forward chordFinish) (NativeInterface.V2.BraneData.support (upperBrane edge hR s))}
+  {o : HamiltonianChord (retainedData hQ W p s b)
+    (NativeCylindricalSelectedComparison.movingLowerTrack G edge hRef upper hUpper
+      (NativeCylindricalAdmissible.bufferedWindow W) a forward chordStart) (NativeInterface.V2.BraneData.support (upperBrane edge hR s))}
+  {u : ℕ → ContinuationStrip (K.family.data c)
+    (NativeCylindricalSelectedComparison.movingLowerTrack G edge hRef upper hUpper
+      (NativeCylindricalAdmissible.bufferedWindow W) a forward) (fun _ ↦ (NativeInterface.V2.BraneData.support (upperBrane edge hR s))) i.val o.val}
+  {δc δe B χ : ℝ}
+
+namespace CylindricalBubbleAllSitePacking
+
+variable {hQ W s p b}
+  {A : CylindricalBubbleAllSiteLevelReadback hQ W s p b K c u δc δe B χ}
+  (P : CylindricalBubbleAllSitePacking hQ W s p b A)
+
+local notation "e" => (cobordismFixedBoundary_fullAmbientInclusion RD)
+
+/-- Every plane-parent edge and every positive-height disc-parent edge
+has its original exterior-probe estimate on one common strict selection.
+The actual site geometry and maximality produce each packet internally.
+The statement remains valid after every later strict refinement. -/
+theorem exists_common_interior_edge_junction_clock
+    (hB : ∀ n, (u n).energy ≤ B)
+    {β : Type} {roots : β → NativeBubbleRootDatum Ω}
+    (forest : MatchedNativeBubbleForest P.packing roots)
+    (hNearest : NativeForestNearestRows forest) :
+    ∃ sel : ℕ → ℕ, StrictMono sel ∧ StrictMono (P.packing.subsequence ∘ sel) ∧
+      ∀ (child parent : Fin P.size) (q : ℂ),
+        forest.parent child = some (parent,q) →
+        ((P.actual.shapes.shape parent).edge = none ∨ 0 < q.im) →
+      ∀ (τ : ℕ → ℕ), StrictMono τ → ∀ (probe : ℕ → ℂ) (rad : ℕ → ℝ),
+        Tendsto rad atTop atTop →
+        Tendsto (fun n ↦
+          (probe n-P.packing.center parent (sel (τ n)))/
+            (P.packing.scale parent (sel (τ n)):ℂ)) atTop (𝓝 q) →
+        (∀ᶠ n in atTop,rad n*|P.packing.scale child (sel (τ n))| ≤
+          ContinuationLevelClass.interiorPhysicalRadius
+            (P.packing.center child (sel (τ n))).re
+            (P.packing.center child (sel (τ n))).im (L (probe n))) →
+        (∀ j, forest.parent j = some (parent,q) → ∀ᶠ n in atTop,
+          dist (probe n) (P.packing.center child (sel (τ n))) ≤
+            dist (probe n) (P.packing.center j (sel (τ n)))) →
+        Tendsto (fun n ↦ stripMap
+          (u (P.packing.subsequence (sel (τ n)))).map (L (probe n)))
+          atTop (𝓝 (P.packing.map parent q)) := by
+  classical
+  let Good (child : Fin P.size) (sel : ℕ → ℕ) : Prop :=
+    ∀ (parent : Fin P.size) (q : ℂ),
+      forest.parent child = some (parent,q) →
+      ((P.actual.shapes.shape parent).edge = none ∨ 0 < q.im) →
+      ∀ (τ : ℕ → ℕ), StrictMono τ → ∀ (probe : ℕ → ℂ) (rad : ℕ → ℝ),
+        Tendsto rad atTop atTop →
+        Tendsto (fun n ↦
+          (probe n-P.packing.center parent (sel (τ n)))/
+            (P.packing.scale parent (sel (τ n)):ℂ)) atTop (𝓝 q) →
+        (∀ᶠ n in atTop,rad n*|P.packing.scale child (sel (τ n))| ≤
+          ContinuationLevelClass.interiorPhysicalRadius
+            (P.packing.center child (sel (τ n))).re
+            (P.packing.center child (sel (τ n))).im (L (probe n))) →
+        (∀ j, forest.parent j = some (parent,q) → ∀ᶠ n in atTop,
+          dist (probe n) (P.packing.center child (sel (τ n))) ≤
+            dist (probe n) (P.packing.center j (sel (τ n)))) →
+        Tendsto (fun n ↦ stripMap
+          (u (P.packing.subsequence (sel (τ n)))).map (L (probe n)))
+          atTop (𝓝 (P.packing.map parent q))
+  change ∃ sel : ℕ → ℕ, StrictMono sel ∧ StrictMono (P.packing.subsequence ∘ sel) ∧
+    ∀ child, Good child sel
+  obtain ⟨_hOnto,hOrder,hUnique⟩ := P.site_premises
+  have he := CrossBlock.Confined.cobordismFixedBoundary_fullAmbientInclusion_isometry RD
+  have heG := source_graph_embedding_isometry he
+  have hEG := (retained_cylindrical_bubble_graph_embedding (edge := edge)).isImmersion
+  have hClamp := retained_cylindrical_selected_hamiltonian_eq_at_clamp hQ W s p b K c
+  have hPreserve (child : Fin P.size) (ψ ν : ℕ → ℕ)
+      (hν : StrictMono ν) (h : Good child ψ) : Good child (ψ ∘ ν) := by
+    intro parent q hParent hKind τ hτ probe rad hRad hAt hOutside hClosest
+    exact h parent q hParent hKind (ν ∘ τ) (hν.comp hτ) probe rad
+      hRad hAt hOutside hClosest
+  have hStep (child : Fin P.size) (ψ : ℕ → ℕ) (hψ : StrictMono ψ) :
+      ∃ ν : ℕ → ℕ, StrictMono ν ∧ Good child (ψ ∘ ν) := by
+    by_cases hRelevant : ∃ (parent : Fin P.size) (q : ℂ),
+        forest.parent child = some (parent,q) ∧
+        ((P.actual.shapes.shape parent).edge = none ∨ 0 < q.im)
+    · obtain ⟨parent,q,hParent,hKind⟩ := hRelevant
+      have hNear := hNearest.nearest child parent q hParent
+      have hSite := forest.parent_site hParent
+      have hCase :
+          (P.actual.shapes.shape parent).edge = none ∨
+          ((P.actual.shapes.shape child).edge = none ∧
+            ∃ top, (P.actual.shapes.shape parent).edge = some top ∧ 0 < q.im) := by
+        rcases native_physical_attachment_cases
+            (P.actual.shapes.shape child) (P.actual.shapes.shape parent)
+            (P.packing.scale_nonzero parent) (P.actual.shapes.anchors.anchor parent).2
+            hNear.1 hSite.2.1 hSite.2.2.2.1 with
+          ⟨_hChild,hOuter⟩ | ⟨top,_hChild,hOuter,hZero⟩ |
+            ⟨top,hChild,hOuter,hPositive⟩ | ⟨top,_hChild,hOuter,hZero⟩
+        · exact Or.inl hOuter
+        · rcases hKind with hPlane | hPositive
+          · simp only [hOuter,Option.some_ne_none] at hPlane
+          · rw [hZero] at hPositive
+            exact (lt_irrefl (0:ℝ) hPositive).elim
+        · exact Or.inr ⟨hChild,top,hOuter,hPositive⟩
+        · rcases hKind with hPlane | hPositive
+          · simp only [hOuter,Option.some_ne_none] at hPlane
+          · rw [hZero] at hPositive
+            exact (lt_irrefl (0:ℝ) hPositive).elim
+      obtain ⟨J⟩ := P.site_geometry (P.payload.root child)
+      let Jψ := J.refineOriginal hψ
+      let Qψ := P.payload.refineOriginal ψ hψ
+      let Rψ := P.retains.refineOriginal ψ hψ
+      let actualψ := P.actual.refineOriginal hψ
+      obtain ⟨Fψ,_hRoot,_hBubble,hParents,hRows⟩ :=
+        hNearest.exists_original_refinement ψ hψ
+      have hParentψ : Fψ.parent child = some (parent,q) := by
+        rw [hParents]
+        exact hParent
+      rcases hCase with hPlane | ⟨hChild,top,hDisc,hPositive⟩
+      · obtain ⟨ν,hν,_hOrigin,hLimit⟩ :=
+          cylindrical_actual_plane_parent_junction_from_growing_cuts
+            P.gap Qψ Rψ P.maximal actualψ hOrder hUnique child parent hPlane
+            Jψ.compact Jψ.confined Jψ.graph
+            (Eventually.of_forall fun n ↦ hB (P.packing.subsequence (ψ n)))
+            he.isEmbedding (e).isImmersion heG hEG Jψ.smoothRead
+            Jψ.lowerLag Jψ.upperLag Jψ.lowerClosed Jψ.upperClosed
+            hClamp Jψ.graph_first Jψ.physicalRead Jψ.trace_ball Jψ.finish
+            Fψ hRows hParentψ
+        refine ⟨ν,hν,?_⟩
+        intro parent' q' hParent' _hKind' τ hτ probe rad hRad hAt hOutside hClosest
+        have hPair : (parent,q) = (parent',q') := Option.some.inj (hParent.symm.trans hParent')
+        rcases Prod.mk.inj hPair with ⟨rfl,rfl⟩
+        exact hLimit τ hτ probe rad hRad hAt hOutside
+          (fun j hj ↦ hClosest j (by rw [← hParents]; exact hj))
+      · obtain ⟨ν,hν,_hOrigin,hLimit⟩ :=
+          cylindrical_actual_disc_parent_interior_junction_from_growing_cuts
+            P.gap Qψ Rψ P.maximal actualψ hOrder hUnique child parent hChild hDisc
+            Jψ.compact Jψ.confined Jψ.graph
+            (Eventually.of_forall fun n ↦ hB (P.packing.subsequence (ψ n)))
+            he.isEmbedding (e).isImmersion heG hEG Jψ.smoothRead
+            Jψ.lowerLag Jψ.upperLag Jψ.lowerClosed Jψ.upperClosed
+            hClamp Jψ.graph_first Jψ.physicalRead Jψ.trace_ball Jψ.finish
+            Fψ hRows hParentψ hPositive
+        refine ⟨ν,hν,?_⟩
+        intro parent' q' hParent' _hKind' τ hτ probe rad hRad hAt hOutside hClosest
+        have hPair : (parent,q) = (parent',q') := Option.some.inj (hParent.symm.trans hParent')
+        rcases Prod.mk.inj hPair with ⟨rfl,rfl⟩
+        exact hLimit τ hτ probe rad hRad hAt hOutside
+          (fun j hj ↦ hClosest j (by rw [← hParents]; exact hj))
+    · refine ⟨id,strictMono_id,?_⟩
+      intro parent q hParent hKind
+      exact (hRelevant ⟨parent,q,hParent,hKind⟩).elim
+  obtain ⟨sel,hSel,hAll⟩ := simultaneous_strict_refinement
+    (s := (Finset.univ : Finset (Fin P.size))) (P := Good)
+    (fun child _ ψ hψ ↦ hStep child ψ hψ)
+    (fun child _ ψ ν hν h ↦ hPreserve child ψ ν hν h)
+  exact ⟨sel,hSel,P.packing.strict.comp hSel,fun child ↦ hAll child (Finset.mem_univ child)⟩
+
+end CylindricalBubbleAllSitePacking
+end RetainedCylinder
+end JainFirst.Unconditional.ContinuationBubbles
+
+/-- info: 'JainFirst.Unconditional.ContinuationBubbles.CylindricalBubbleAllSitePacking.exists_common_interior_edge_junction_clock' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms JainFirst.Unconditional.ContinuationBubbles.CylindricalBubbleAllSitePacking.exists_common_interior_edge_junction_clock

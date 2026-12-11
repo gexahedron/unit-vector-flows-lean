@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "title": "CompactConstruction revision 2: literal post-structure binders",
+  "status": "SOURCE-ONLY FOCUSED REPAIR; fresh strict compilation and independent review pending",
+  "author": "paper_repair",
+  "canonical_module": "JainFirst.Pairwise.NativeRelativeContinuationSectionCompactConstruction",
+  "original": {
+    "git_blob": "3e406d03fca24f41c81938d4d53dbada1b32e0b3",
+    "sha256": "d0816bce6231fd88eb63cb4b291ac7b53bbfc7114e88d11f1ed077ee0e871d21",
+    "bytes": 14295
+  },
+  "candidate": {
+    "git_blob": "200757a7d62780f44104fcc51f868daab1b7bd22",
+    "sha256": "66a4185c53582fa87b6a0c2492d0515762449283d2abadebd70f7624ccfd27f9",
+    "bytes": 14407,
+    "snapshot_path": "docs/validation/relative-moving-sections-0d075/research/NativeRelativeContinuationSectionCompactConstruction.rev2.lean"
+  },
+  "diagnostic": {
+    "run_id": 48449911444,
+    "job_id": 148823173368,
+    "full_job_log_git_blob": "726a16ca40427289c0645cc4893d3524df1e0ab2",
+    "full_job_log_sha256": "8fc3920c23cf3a1ff7e2c753807116917072f28c62087438e64e33aa6e35fb4e",
+    "unique_diagnostics": [
+      "NativeRelativeContinuationSectionCompactConstruction.lean:114:27: error(lean.unknownIdentifier): Unknown constant `Edge✝`",
+      "NativeRelativeContinuationSectionCompactConstruction.lean:114:38: error(lean.unknownIdentifier): Unknown constant `Edge✝`",
+      "NativeRelativeContinuationSectionCompactConstruction.lean:115:27: error(lean.unknownIdentifier): Unknown constant `Edge✝`",
+      "NativeRelativeContinuationSectionCompactConstruction.lean:115:38: error(lean.unknownIdentifier): Unknown constant `Edge✝`",
+      "NativeRelativeContinuationSectionCompactConstruction.lean:116:35: error(lean.unknownIdentifier): Unknown constant `Edge✝`"
+    ],
+    "scope": "This report uses the exact full hosted job log. It does not independently authenticate the strict receipts."
+  },
+  "change": {
+    "location": "Post-structure variable block, original lines114-116",
+    "before": "  {j₀ : SmoothEmbedding I₀ Model ∞ N₀ Target}\n  {j₁ : SmoothEmbedding I₁ Model ∞ N₁ Target}\n  {input output : C(ChordInterval, Target)}",
+    "after": "  {j₀ : SmoothEmbedding I₀ (sphereProductModel (Dart Edge)) ∞ N₀ (Dart Edge → UnitSphere)}\n  {j₁ : SmoothEmbedding I₁ (sphereProductModel (Dart Edge)) ∞ N₁ (Dart Edge → UnitSphere)}\n  {input output : C(ChordInterval, Dart Edge → UnitSphere)}",
+    "description": "Expand the captured local Model and Target aliases to their identical literal expressions using the current Edge binder. Leave Lambda/Parameter and every other byte unchanged."
+  },
+  "checks": {
+    "readback_exact": true,
+    "whole_file_equality_after_reversing_sole_block": true,
+    "structure_fields_unchanged": true,
+    "all_proof_bodies_unchanged": true,
+    "all_imports_and_options_unchanged": true,
+    "no_new_hypotheses": true,
+    "no_new_sorry_axiom_or_lint_suppression": true
+  },
+  "mathematics": "Model is sphereProductModel (Dart Edge) and Target is Dart Edge -> UnitSphere. The replacement exactly repeats the already literal j0/j1/input/output binders in the retained structure declaration. It changes no actual brane, weight, datum, source completion, G/F, section, derivative, or tuple contract.",
+  "provenance": "The actual failure is Unknown constant Edge-dagger while elaborating the three post-structure binder lines. The proposed repair makes those same types explicit. No claim is made that later declarations have passed after this repair until a new strict invocation finishes.",
+  "preserved_scope": [
+    "All nine compact sources retain their reviewed original-contract limits",
+    "No peer PR168 file, active eleven-root source, blueprint or manuscript was changed",
+    "No local compiler run was attempted; root owns checkpoint and validation"
+  ]
+}

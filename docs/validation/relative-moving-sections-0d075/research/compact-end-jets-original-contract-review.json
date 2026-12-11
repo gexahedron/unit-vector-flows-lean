@@ -1,0 +1,110 @@
+{
+  "schema": "jain-compact-relative-end-jets-original-contract-v1",
+  "task": "relative-moving-sections-0d075",
+  "status": "frozen uncompiled research; independent source review requested",
+  "source": {
+    "path": "docs/validation/relative-moving-sections-0d075/research/NativeRelativeContinuationSectionCompactEndJets.lean",
+    "canonical_module": "JainFirst.Pairwise.NativeRelativeContinuationSectionCompactEndJets",
+    "git_blob": "912bed3dec577d1396d92e0d1bef202e21a319db",
+    "sha256": "5df0dbbc658fcbf5d696a4b716fd95c81ca288512087c5e49719bca0d01fcdb2",
+    "bytes": 10666,
+    "readback_verified": true
+  },
+  "public_declaration_heads": [
+    "JainFirst.Pairwise.NativeRelativeContinuationSection.compactRelative_exact_endRays",
+    "JainFirst.Unconditional.ContinuationEndJets.compactRelative_ordinary_fullEndJets",
+    "JainFirst.Unconditional.ContinuationEndJets.compactRelative_ordinaryFinal_fullEndJets",
+    "JainFirst.Unconditional.ContinuationEndJets.compactRelative_cylindricalPhysical_fullEndJets",
+    "JainFirst.Unconditional.ContinuationEndJets.compactRelative_cylindricalFinal_fullEndJets"
+  ],
+  "imports": [
+    "public import JainFirst.Pairwise.NativeRelativeContinuationSectionTails",
+    "public import JainFirst.Unconditional.ContinuationEndJets.CompactContinuation",
+    "import all JainFirst.Unconditional.ContinuationEndJets.CompactContinuation"
+  ],
+  "suppliers": [
+    {
+      "path": "JainFirst/Pairwise/NativeRelativeContinuationSectionTails.lean",
+      "commit": "49ab0de87f1a644e132a9e6dedb37ce2897f1921",
+      "git_blob": "c828bfadec02a7b3c2d519b475223367aa728800",
+      "sha256": "8b3e9051c32d9e3beec665b654ebb6819fd5a6d5223b552f888885a11d1213d1",
+      "theorems": [
+        "compact_exact_common_tails"
+      ]
+    },
+    {
+      "path": "JainFirst/Unconditional/ContinuationEndJets/CompactContinuation.lean",
+      "commit": "49ab0de87f1a644e132a9e6dedb37ce2897f1921",
+      "git_blob": "0c535fc5104e894c344204825cccc28489f057ba",
+      "sha256": "e333c837b9f3ced6ffe9fa6847c004966fd6514074ae9bfddba27572d94a2f06",
+      "theorems": [
+        "ordinaryStage_endJetsAt",
+        "ordinaryStage_finalFrame_endJetsAt",
+        "cylindricalCompact_physical_endJetsAt",
+        "cylindricalCompact_final_endJetsAt",
+        "continuationGlobalClosedStripJets_of_twoEnds"
+      ],
+      "private_access": "import all of the original supplier, without editing its declarations or proofs"
+    }
+  ],
+  "original_contract": {
+    "family": "literal selectedCompactRelativeData Qf Qr bf br T c",
+    "T": "all finite real T, including identity and the smooth extension to T≤0",
+    "parameter": "the entire original relative Hilbert parameter c",
+    "selected_members": "the same Qf/Qr and bf/br",
+    "tails": "original A on positive ray [|T|+2,∞) and negative ray (-∞,-(|T|+2)]",
+    "cutoff_proof": "T+1 ≤ |T|+2 follows from T ≤ |T|; both rays are the original common sourceTails set",
+    "endpoints": "the same complete original input/output HamiltonianChord paths",
+    "weight": "same retained δ; no new weight chosen"
+  },
+  "cases": [
+    {
+      "name": "ordinary",
+      "rate_input": "OrdinaryStageAllStagesAdmissible G φ P δ",
+      "endpoint": "P.data s",
+      "lower": "G.vertexConstraint",
+      "upper": "edgeStage s",
+      "scope": "all stages, including protected ∅; existing supplier handles chordless full stage"
+    },
+    {
+      "name": "ordinary final",
+      "rate_input": "same OrdinaryStageAllStagesAdmissible",
+      "endpoint": "chordFinalFrameData (P.data s) hσ",
+      "lower": "chordFinalLower (P.data s) G.vertexConstraint",
+      "upper": "edgeStage s"
+    },
+    {
+      "name": "cylindrical compact physical",
+      "rate_input": "CylindricalCompactEndsAdmissible G φ edge hRef upper hUpper hR a_cyl δ",
+      "endpoint": "originalHeightData hRef upper hUpper a_cyl i",
+      "lower": "G.vertexConstraint",
+      "upper": "the same nativeTraceEndStageBrane support"
+    },
+    {
+      "name": "cylindrical compact final",
+      "rate_input": "same CylindricalCompactEndsAdmissible",
+      "endpoint": "originalFinalData hRef upper hUpper a_cyl i",
+      "lower": "chordFinalLower (originalHeightData … i) G.vertexConstraint",
+      "upper": "the same nativeTraceEndStageBrane support"
+    }
+  ],
+  "reductions": {
+    "per_candidate_decay_assumption_removed": true,
+    "original_rate_certificates_reused": true,
+    "proof": "Each public case applies the original one-tail supplier twice to the newly proved actual relative-data rays, then uses continuationGlobalClosedStripJets_of_twoEnds with the original chord smoothness fields.",
+    "no_selected_member_rechoice": true,
+    "no_spectral_certificate_construction": true,
+    "no_new_hamiltonian_tail_assumption": true,
+    "no_fredholm_or_index_assertion": true,
+    "no_native_atlas_or_coverage_input": true
+  },
+  "scope_limits": [
+    "This supplies full end jets and global closed-strip jet bounds, not a uniform energy constant.",
+    "It does not alone prove completed-zero smooth recovery, native chart coverage or inverse continuity.",
+    "The subsequent same-chart native construction must retain the raw geometry at selection time; no raw geometry is recovered from an arbitrary old packet.",
+    "No compiler or exhaustive axiom audit has run for this draft; import closure and physical caches must be qualified before validation."
+  ],
+  "active11_unchanged": true,
+  "paper_blueprint_refs_unchanged": true,
+  "action_status": "Open"
+}

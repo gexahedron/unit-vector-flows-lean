@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "review_kind": "independent source-only review",
+  "reviewer": "claims_scout",
+  "repository": "gexahedron/unit-vector-flows-lean",
+  "action": "continuation-analysis--parameter-sections",
+  "action_status": "Open",
+  "claim_issue": 170,
+  "base_source_commit": "6e2c4d2df363d4a3f933c4f61548be97f104e86b",
+  "preceding_run": 48427760795,
+  "module": "JainFirst.Pairwise.NativeRelativeContinuationSectionMovingReferenceSelected",
+  "source_path": "JainFirst/Pairwise/NativeRelativeContinuationSectionMovingReferenceSelected.lean",
+  "original": {
+    "git_blob": "85862f76809e54a5758c475da8345b80b68acaf1",
+    "sha256": "715a87eba9f7a8f70418761811c0edfd94c652a4b2cec864140eb635e14aefbc",
+    "bytes": 9967
+  },
+  "candidate": {
+    "git_blob": "8c65834bed244b0e3db3507297a4aadbf3536b13",
+    "sha256": "073e51a8c499117c3430c18f1069de9d86b28c8c82db6c9d7f4e88654e4b403c",
+    "bytes": 12926,
+    "suggested_snapshot": "source-review-snapshot/NativeRelativeContinuationSectionMovingReferenceSelected.rev3.lean"
+  },
+  "superseded_unpublished_candidate": {
+    "git_blob": "5e92fd8e78f52fad2eaba695387b668bd8c4c8ca",
+    "sha256": "8babd11821462dcfb1145e0ab1bb485a870ffd8751e0edf9f4a4cc51f20e28e6",
+    "reason": "Two new gauge annotations incorrectly used Index; corrected to the supplier's actual parameter D before approval."
+  },
+  "observed_diagnostics": {
+    "raw_job_log_git_blob": "12717ba9052960ddb98ad3304336dd229651ad48",
+    "raw_job_log_sha256": "0d2665e6838872dae26006212d554fc3705777ab3e671761ee385d4cf47e7590",
+    "errors": [
+      "Lines75 and105: Fintype of an undetermined metavariable in locally untyped d.",
+      "Line127: declaration uses sorry; no independent detailed RHS error is present in the raw log.",
+      "Calls at137,149,166 expect the first explicit argument to be real, rejecting hQ; later missing section variables and Nonempty sorry cascade."
+    ],
+    "causal_limit": "The raw log does not isolate whether captured aliases, implicit telescope inference, or an earlier elaboration failure produced the collapsed abbreviation. This review does not claim aliases alone caused it."
+  },
+  "change_review": [
+    "Two local d terms explicitly instantiate relativeContinuationTubeGauge at D := RemainingDart edge.",
+    "The family/strip section-variable block expands the same original aliases into their literal terms.",
+    "The abbrev explicitly binds its intended original hQ,W,s,p,b,forward,Kplus,Kminus,bplus,bminus,p0,input,output,u,delta telescope. Every dependent binder references the preceding new binder; Q remains the original implicit EndFamily.",
+    "The RHS expands the original buffered window, original lower height data, original upper embedding and compact support, and fixes MovingReferenceReadout's D to RemainingDart edge.",
+    "No new mathematical premise, alternative native solution, weight, frame, map, boundary brane or selected chart is introduced. The intended retained-reference API is made explicit; no kernel-level type equality with the failed old declaration is claimed."
+  ],
+  "supplier_verification": {
+    "path": "JainFirst/Pairwise/NativeRelativeContinuationSectionMovingTube.lean",
+    "commit": "6e2c4d2df363d4a3f933c4f61548be97f104e86b",
+    "git_blob": "d9c651352264cb326e1121ba8c9c972e08acfd56",
+    "sha256": "548e90c733385a33ec3cb07ead01a0fc86f90e6e759fdd26cf13d91a305834e1",
+    "finding": "variable {D : Type} [Fintype D] precedes def relativeContinuationTubeGauge; its target explicitly contains D. Existing accepted Moving calls also use D := Index."
+  },
+  "mechanical_checks": {
+    "sha256": "073e51a8c499117c3430c18f1069de9d86b28c8c82db6c9d7f4e88654e4b403c",
+    "git": "8c65834bed244b0e3db3507297a4aadbf3536b13",
+    "bytes": 12926,
+    "exactTwoCorrection": true,
+    "prefixOnlyTwoLetAnnotations": true,
+    "downstreamByteIdentical": true,
+    "forbiddenTokens": [],
+    "capturedAliasesInAbbrev": [],
+    "supplierGit": "d9c651352264cb326e1121ba8c9c972e08acfd56",
+    "supplierSha256": "548e90c733385a33ec3cb07ead01a0fc86f90e6e759fdd26cf13d91a305834e1"
+  },
+  "acceptance_boundary": {
+    "source_review": "pass",
+    "compiler_invoked_by_reviewer": false,
+    "new_compiler_result": false,
+    "requires": "Fresh strict elaboration of all eleven active implementation roots and the unchanged exhaustive audit, then original-origin source/snapshot and audit-log reconciliation.",
+    "audit_public_heads": 50,
+    "audit_expanded_bodies": 13,
+    "axiom_allowlist": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "original_contract": "unchanged; completed native atlas and exact same-L attachment are not established by this repair",
+    "publication": "review blob only; no ref mutation by reviewer"
+  }
+}

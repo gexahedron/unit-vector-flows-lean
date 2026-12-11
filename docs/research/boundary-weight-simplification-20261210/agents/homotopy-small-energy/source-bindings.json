@@ -1,0 +1,221 @@
+{
+  "schema": 1,
+  "kind": "source-only mathematical audit; no compiler or artifact acceptance",
+  "reviewer": "/root/build_basis",
+  "baseline": "58abe02da7f225570adffc57046f083269e20a33",
+  "node": {
+    "status": "open",
+    "legacyId": "continuation-homotopies",
+    "group": "Replacing one edge",
+    "paper": "s31",
+    "paperLabel": "§3.1",
+    "id": "continuation-homotopies--parameter-small-energy",
+    "title": "Bound homotopy strip derivatives by small energy",
+    "statement": "There are one threshold ħ > 0 and one constant C ≥ 0 such that for every τ ≥ 0, every native solution v of H_τ between complete chords of A, every point z of the closed strip and every 0 < r ≤ 1/4, with m = r² + the H_τ-energy of v on the disc of radius r about z within the closed strip: if m < ħ then r²·|d(ι ∘ v)(z)|² ≤ C·m, ι the fixed ambient embedding of the cylindrical comparison ambient.",
+    "needs": [
+      "continuation-homotopies--parameter-confinement",
+      "continuation-analysis--parameter-data",
+      "strip-small-energy"
+    ],
+    "files": [
+      "JainFirst/Floer/ContinuationCore.lean",
+      "JainFirst/Unconditional/Extraction/SmallEnergy/StripSmallEnergy.lean",
+      "JainFirst/Pairwise/HamiltonianImageContinuationConcentration.lean"
+    ],
+    "evidence": "Open. Formed with ContinuationStrip and continuationDensity (JainFirst/Floer/ContinuationCore.lean) of H_τ. The family H_{τ,c} is the Open action continuation-analysis--parameter-data (held by another session); its published candidate is NativeRelativeContinuationMoving.translatedData (JainFirst/Pairwise/NativeRelativeContinuationMovingRelative.lean) with the track lowerTrack (JainFirst/Pairwise/NativeRelativeContinuationMovingTracks.lean). Available: the generic closed-strip bound under supplied chart hypotheses (exists_smallEnergy_strip, JainFirst/Unconditional/Extraction/SmallEnergy/StripSmallEnergy.lean) and the comparison of the continuation density with the embedded gradient (exists_continuationDensity_le_embeddedGradient_on_compact, JainFirst/Pairwise/HamiltonianImageContinuationConcentration.lean). Missing: chart hypotheses uniform in τ for the round-trip data and moving track.",
+    "assumptions": "Retain the selected H_{τ,c*}, its exact moving Lagrangian slices, fixed upper brane, complete endpoints and the compact target window of continuation-homotopies--parameter-confinement. The constants must be proved uniform over τ ≥ 0 using the translated data and track geometry of continuation-analysis--parameter-data. Uniform local chart, taming and boundary-straightening bounds are part of proving this estimate, not additional assumed conclusions. No uniformity over unbounded relative parameters is claimed."
+  },
+  "parents": [
+    {
+      "status": "proved",
+      "legacyId": "continuation-homotopies",
+      "group": "Replacing one edge",
+      "paper": "s31",
+      "paperLabel": "§3.1",
+      "id": "continuation-homotopies--parameter-confinement",
+      "title": "Confine the homotopy strips to one planar window",
+      "statement": "There is one compact planar window, fixed before the neck, the relative parameter and the strip, which contains the planar projection of every native solution of H_{τ,c}, for every τ ≥ 0, every relative parameter c and every ordered pair of complete chords of A.",
+      "needs": [
+        "continuation-analysis--parameter-data",
+        "cylindrical-window",
+        "cylindrical-test-curves--selected-comparison-endpoints"
+      ],
+      "files": [
+        "JainFirst/Pairwise/NativeRelativeContinuationMovingRelativeGeometry.lean",
+        "JainFirst/Pairwise/NativeRelativeContinuationMovingConfinement.lean",
+        "JainFirst/Pairwise/NativeRelativeContinuationMovingRelative.lean"
+      ],
+      "evidence": "The same supplied constructors and their existing accepted proofs apply after the explicit identity-face contract correction. See blueprint/evidence/open-obligation-reduction-20261210/mathematical-reconstruction.md and source-bindings.json. The original record and earlier qualification are preserved at blueprint/atomic/history/open-obligation-reduction-20261210-before.json. No new source, compiler receipt, regular selection, compactification or gluing acceptance is claimed.",
+      "assumptions": "Finite graph G with incidence enumeration φ, the fixed edge and the trace radius ϱ ∈ (0, 1/8); every proper stage s (edge ∉ s, the base stage ∅ included — one statement covers all of them, the published objects being the same retainedData hQ W p s b at every such stage, so there is no separate base-stage child); the retained cylindrical witnesses of cylindrical-test-curves--all-strip-regularity (height a, end paths Q(p*), families F(p*, s), member selections) and the selected member A = A*_s = F(p*, s)(b*_s) with its complete chord carriers over both test curves; the two selected moving comparison members K₁ and K₂ at A of continuation-regularity (members of the two opposite comparison families of cylindrical-test-curves--selected-comparison-endpoints, occupying the left and right windows of the round trip); the relative homotopy family H_{τ,c} of continuation-analysis--parameter-data (τ ≥ 0 the neck, c the relative parameter; H_{0,c} = ofStripData A for every c, and for τ ≥ 1 the two windows carry K₁ and K₂ at their selected parameters shifted by relativeScale(τ)·c), with its round-trip lower track and the fixed upper brane; the retained continuation weight δ of continuation-analysis--common-weight. The window may be the enlarged target rectangle of cylindrical-test-curves--selected-comparison-endpoints; it is not the window of cylindrical-window, which concerns members and continuations within one family without the auxiliary Hamiltonians. No energy bound or compactness is asserted. Nothing is reselected: no endpoint, chord path, member, comparison family, relative parameter, weight or coefficient. "
+    },
+    {
+      "id": "continuation-analysis--parameter-data",
+      "title": "Construct the relative continuation homotopies",
+      "statement": "Construct the relative inverse homotopy H_{T,c} on every nonnegative neck, with the literal original identity datum at T=0 and the same two selected comparisons at the broken T→∞ end.",
+      "status": "proved",
+      "needs": [
+        "continuation-regularity"
+      ],
+      "files": [
+        "JainFirst/Pairwise/HamiltonianImageContinuationRoundTrip.lean",
+        "JainFirst/Pairwise/HamiltonianImageContinuationData.lean",
+        "JainFirst/Pairwise/NativeRelativeContinuationCompactRelative.lean",
+        "JainFirst/Pairwise/NativeRelativeContinuationMovingRelative.lean",
+        "JainFirst/Pairwise/NativeRelativeContinuationMovingTracks.lean",
+        "JainFirst/Pairwise/NativeRelativeContinuationMovingJets.lean"
+      ],
+      "assumptions": "For each fixed graph instance retain the exact required ordered endpoint data, full chord paths, original boundary labels or prescribed moving tracks, coefficient field and characters. K_b denotes one retained admissible family; K is its one selected regular member. Never replace an endpoint or reselect the datum independently in a downstream action. Let H_tau,c denote this retained candidate family, where tau is the geometric homotopy/neck parameter and c is the permitted relative perturbation parameter. The regularity action chooses one c* and thereafter H_tau means H_tau,c*. Include every required neck length. Its finite geometric boundary is the literal identity datum at T=0. Its infinite-neck limits are the ordered broken buildings of the same already selected forward and reverse comparison members. No additional finite comparison-map face is required. The relative perturbation vanishes at zero neck and in the broken limit; the original endpoint data and both selected comparison parameters remain fixed. Every candidate is relative to these faces and retains the same full endpoints, tracks and admissible family K_b; later selection of c* must not reselect the original selected comparison limits.",
+      "evidence": "The same supplied constructors and their existing accepted proofs apply after the explicit identity-face contract correction. See blueprint/evidence/open-obligation-reduction-20261210/mathematical-reconstruction.md and source-bindings.json. The original record and earlier qualification are preserved at blueprint/atomic/history/open-obligation-reduction-20261210-before.json. No new source, compiler receipt, regular selection, compactification or gluing acceptance is claimed.",
+      "legacyId": "continuation-homotopies",
+      "group": "Replacing one edge",
+      "paper": "s31",
+      "paperLabel": "§3.1",
+      "witnesses": {
+        "continuationData": "continuation-data",
+        "continuationWeight": "continuation-analysis--common-weight",
+        "continuationSection": "continuation-analysis--sections",
+        "continuationMember": "continuation-regularity",
+        "homotopyData": "continuation-analysis--parameter-data"
+      }
+    },
+    {
+      "id": "strip-small-energy",
+      "title": "Bound the closed-strip derivative",
+      "statement": "Bound the derivative uniformly on the closed strip for families satisfying the interior and boundary chart hypotheses.",
+      "status": "proved",
+      "needs": [
+        "interior-small-energy",
+        "boundary-small-energy"
+      ],
+      "files": [
+        "JainFirst/Unconditional/Extraction/SmallEnergy/StripSmallEnergy.lean"
+      ],
+      "evidence": "Existing exact source-backed subclaim in the original record; the original verification boundary is retained.",
+      "legacyId": "strip-small-energy",
+      "group": "Stable extraction",
+      "paper": "foundations",
+      "paperLabel": "Analytic foundations",
+      "assumptions": "Compact embedded Lagrangian boundaries, nondegenerate form and smooth ambient embedding; one tame J0 is shared at both strip edges and the actual lower/upper HalfChartDataConvergeWithin conditions hold. The uniform estimate is for eventual members of that same OnePoint-indexed family, all 0<r≤1/4, with r²+local original energy below its threshold."
+    }
+  ],
+  "direct_consumers": [
+    {
+      "id": "continuation-homotopies--parameter-equation-passage",
+      "status": "open",
+      "statement": "For every sequence (τ_k, u_k) of native solutions of H_τ between fixed complete chords with bounded energy, every sequence of shifts a_k along which the shifted data H_{τ_k}(· + a_k) converge to a limit datum, and every finite set Z ⊂ ℂ off which the shifted maps eventually have energy below ħ on some disc around every point: some subsequence of the shifted maps converges locally uniformly on the closed strip minus Z, and every such limit is smooth there up to both boundary lines, satisfies the Floer equation and the boundary conditions of the limit datum off Z, and is the limit in all chart derivatives locally uniformly off Z."
+    },
+    {
+      "id": "continuation-homotopies--parameter-bubble-extraction",
+      "status": "open",
+      "statement": "If a sequence (τ_k, u_k) of native solutions of H_τ with fixed complete end chords and bounded energy has, after shifts, a point of the closed strip in every neighbourhood of which energy at least ħ (continuation-homotopies--parameter-small-energy) eventually concentrates, then rescaling at blow-up points gives, after passing to a subsequence, a nonconstant holomorphic sphere in the cylindrical ambient or a nonconstant holomorphic disc with boundary on the lower boundary Lagrangian or on the upper Lagrangian V, for the almost complex structure of the limit datum at that point."
+    }
+  ],
+  "sources": [
+    {
+      "path": "JainFirst/Floer/ContinuationCore.lean",
+      "git_blob": "e65f6344b036750dd06539531eedc7ee6d75d755",
+      "sha256": "c2294d791b65eaff5c7777537f5ffac9c66f037791c9866258ea1909648012a6",
+      "bytes": 5564,
+      "working_bytes_equal_baseline": true
+    },
+    {
+      "path": "JainFirst/Unconditional/Extraction/SmallEnergy/StripSmallEnergy.lean",
+      "git_blob": "954988715e9e72af0f30052aba66047ace599bf4",
+      "sha256": "8570e4b80aeb4a6efeb9d9dabc0f56c181600577c4f9da011c44219cb8d4ad4f",
+      "bytes": 27553,
+      "working_bytes_equal_baseline": true
+    },
+    {
+      "path": "JainFirst/Unconditional/Extraction/SmallEnergy/BoundaryOneSided.lean",
+      "git_blob": "103f9325674564e56d1de597210d5d8869bba7a6",
+      "sha256": "c86511883cea467cf6f3aa3ad4d86d4645a77224e0d9539f016e3e08eea31bcc",
+      "bytes": 7961,
+      "working_bytes_equal_baseline": true
+    },
+    {
+      "path": "JainFirst/Unconditional/Extraction/SmallEnergy/HalfChartReflect.lean",
+      "git_blob": "4607bbaed83c95ea23b9129037a65ebc8ec9e577",
+      "sha256": "aa89570ac63470c69660269206025ab9ef110bf2bcf6aa4bba1cf97df18a38bb",
+      "bytes": 13419,
+      "working_bytes_equal_baseline": true
+    },
+    {
+      "path": "JainFirst/Unconditional/Extraction/SmallEnergy/EquationHamiltonianConvergence.lean",
+      "git_blob": "36ffab8a282211331c1ac83a6b9324ac278145d9",
+      "sha256": "01d903324c20758a5853867aa0625a7012a95ed7b266f32f40beb6f5fb261580",
+      "bytes": 17889,
+      "working_bytes_equal_baseline": true
+    },
+    {
+      "path": "JainFirst/Pairwise/HamiltonianImageContinuationConcentration.lean",
+      "git_blob": "518af62d07c1371dc30b23ae9236cfd9b707dd43",
+      "sha256": "0b45b582b7e4c69ffb4fd58a0431584f2502394e2fbf041c3d6a0b796e2f27bb",
+      "bytes": 7358,
+      "working_bytes_equal_baseline": true
+    },
+    {
+      "path": "JainFirst/Pairwise/NativeRelativeContinuationScale.lean",
+      "git_blob": "39051ef1f7072047ef8b7715aa10a4d8f64c1577",
+      "sha256": "f6641cb2da049f80ec687c75d8dfe62a98d117426b882502d76424eddafb4769",
+      "bytes": 3385,
+      "working_bytes_equal_baseline": true
+    },
+    {
+      "path": "JainFirst/Pairwise/NativeRelativeContinuationMovingClock.lean",
+      "git_blob": "fbf22478034af35945f357b1381265a3558c3951",
+      "sha256": "a11b887e34138f6cebb5990b54773cbe1f343b4d5adddb79d6bb3063bb757509",
+      "bytes": 4773,
+      "working_bytes_equal_baseline": true
+    },
+    {
+      "path": "JainFirst/Pairwise/NativeRelativeContinuationMovingData.lean",
+      "git_blob": "93b06ba3234a2c6de07dbe404a679c40bda1cc62",
+      "sha256": "1d377178efeaa54cabd9716ae5068b01b74b5ac298f5d66b27d4ac9464766400",
+      "bytes": 13385,
+      "working_bytes_equal_baseline": true
+    },
+    {
+      "path": "JainFirst/Pairwise/NativeRelativeContinuationMovingRelative.lean",
+      "git_blob": "5d6f7e84ec282f4962b2522ff47738cb36ae4ab7",
+      "sha256": "4d5a1c0101b8fa5848c64ca3eb8174686c685a45600561273f96b72e18027f51",
+      "bytes": 15023,
+      "working_bytes_equal_baseline": true
+    },
+    {
+      "path": "JainFirst/Pairwise/NativeRelativeContinuationMovingJets.lean",
+      "git_blob": "c4370ca38a7bc54a735bd6623b2477cb9e6d06ac",
+      "sha256": "31e72106114dc7abf9d494e13565d4e64264e67679ebafb7edc00aa7853acd51",
+      "bytes": 6080,
+      "working_bytes_equal_baseline": true
+    },
+    {
+      "path": "JainFirst/Pairwise/NativeRelativeContinuationMovingTracks.lean",
+      "git_blob": "c581bee957f9bff77cdb737319b006672359b42e",
+      "sha256": "77be5f90b5cfef990542add5043b7142ef7446819c181d56698d531f780b367c",
+      "bytes": 11371,
+      "working_bytes_equal_baseline": true
+    },
+    {
+      "path": "JainFirst/Pairwise/NativeRelativeContinuationMovingRelativeGeometry.lean",
+      "git_blob": "6e1a3b5d474bea1a46b7508bab26de842dd51d10",
+      "sha256": "f836eab7f1528feacad9eaa09769926c457cf6a651a06d3a20b45b85fa4902d0",
+      "bytes": 18881,
+      "working_bytes_equal_baseline": true
+    },
+    {
+      "path": "JainFirst/Pairwise/NativeRelativeContinuationMovingConfinement.lean",
+      "git_blob": "9eee23894393020ded97b4cd364afcfb7469a85d",
+      "sha256": "8192dac86278976beb1e7a77f569942626ed72639f77b6690abafa42c92c0877",
+      "bytes": 8235,
+      "working_bytes_equal_baseline": true
+    },
+    {
+      "path": "JainFirst/Pairwise/ScalarHalfChartConvergence.lean",
+      "git_blob": "209f0582f5f1b0768b12d490eab09c55a1a94975",
+      "sha256": "2a0a97efd148b5185462b9fd25c3fdd511ce61f333e3ff9e91b896bff296f9b6",
+      "bytes": 3423,
+      "working_bytes_equal_baseline": true
+    }
+  ],
+  "all_working_source_bytes_equal_baseline": true
+}

@@ -1,0 +1,423 @@
+--- original/receive-hosted-checkpoint.py
++++ v2/receive-hosted-checkpoint-v2.py
+@@ -32,7 +32,54 @@
+ UPSTREAM_PREFIX = "JainFirst.Unconditional.ContinuationEquationContinuity."
+ OWNED = {OWN_PREFIX + n for n in (
+     "Core", "Interfaces", "Families", "Paper", "EquationAdapter",
+-    "RetainedAdapter", "PaperAdapter", "Audit")}
++    "RetainedAdapter", "PaperAdapter", "CoherentAdapter", "Audit")}
++# Exact dependency module names from reviewed Git blob fa670feae761236250f7d42f1429328ca5de2f98.
++ADDED_ROOTS = {
++    "JainFirst.Unconditional.ContinuationCoherentCorrections.Continuity",
++    "JainFirst.Unconditional.ContinuationCoherentCorrections.Finite",
++    "JainFirst.Unconditional.ContinuationCoherentCorrections.Framed",
++    "JainFirst.Unconditional.ContinuationCoherentCorrections.FramedFinite",
++    "JainFirst.Unconditional.ContinuationCoherentCorrections.FramedFiniteContinuity",
++    "JainFirst.Unconditional.ContinuationCoherentCorrections.GaugeContinuity",
++    "JainFirst.Unconditional.ContinuationCoherentCorrections.Newton",
++    "JainFirst.Unconditional.ContinuationCoherentCorrections.OriginalContinuity",
++    "JainFirst.Unconditional.ContinuationCoherentCorrections.PhaseContinuity",
++    "JainFirst.Unconditional.ContinuationCoherentCorrections.PhaseFinite",
++    "JainFirst.Unconditional.ContinuationCoherentCorrections.RegionalContinuity",
++    "JainFirst.Unconditional.ContinuationPhysicalPhase.CompactAlignment",
++    "JainFirst.Unconditional.ContinuationPhysicalPhase.CompactContinuity",
++    "JainFirst.Unconditional.ContinuationPhysicalPhase.CompactNativeContinuity",
++    "JainFirst.Unconditional.ContinuationPhysicalPhase.CompactPhase",
++    "JainFirst.Unconditional.ContinuationPhysicalPhase.CompactReference",
++    "JainFirst.Unconditional.ContinuationPhysicalPhase.CompactTube",
++    "JainFirst.Unconditional.ContinuationPhysicalPhase.ComparisonContinuity",
++    "JainFirst.Unconditional.ContinuationPhysicalPhase.ComponentDerivative",
++    "JainFirst.Unconditional.ContinuationPhysicalPhase.ComponentTest",
++    "JainFirst.Unconditional.ContinuationPhysicalPhase.DualContinuity",
++    "JainFirst.Unconditional.ContinuationPhysicalPhase.FiniteProbeContinuity",
++    "JainFirst.Unconditional.ContinuationPhysicalPhase.LinearSlice",
++    "JainFirst.Unconditional.ContinuationPhysicalPhase.MovingAlignment",
++    "JainFirst.Unconditional.ContinuationPhysicalPhase.MovingContinuity",
++    "JainFirst.Unconditional.ContinuationPhysicalPhase.MovingNativeContinuity",
++    "JainFirst.Unconditional.ContinuationPhysicalPhase.MovingPhase",
++    "JainFirst.Unconditional.ContinuationPhysicalPhase.MovingReference",
++    "JainFirst.Unconditional.ContinuationPhysicalPhase.MovingTube",
++    "JainFirst.Unconditional.ContinuationPhysicalPhase.NativeContract",
++    "JainFirst.Unconditional.ContinuationPhysicalPhase.NativeParameterPullback",
++    "JainFirst.Unconditional.ContinuationPhysicalPhase.NativePhaseContinuity",
++    "JainFirst.Unconditional.ContinuationPhysicalPhase.NativeProbeContinuity",
++    "JainFirst.Unconditional.ContinuationPhysicalPhase.PaperPhaseContract",
++    "JainFirst.Unconditional.ContinuationPhysicalPhase.PaperReferences",
++    "JainFirst.Unconditional.ContinuationPhysicalPhase.PhysicalPullback",
++    "JainFirst.Unconditional.ContinuationPhysicalPhase.Ray",
++    "JainFirst.Unconditional.ContinuationPhysicalPhase.Readout",
++    "JainFirst.Unconditional.ContinuationPhysicalPhase.ReferenceComponentTest",
++    "JainFirst.Unconditional.ContinuationPhysicalPhase.ReferenceCovector",
++    "JainFirst.Unconditional.ContinuationPhysicalPhase.ReferenceFrame",
++    "JainFirst.Unconditional.ContinuationPhysicalPhase.ReferencePhase",
++    "JainFirst.Unconditional.ContinuationPhysicalPhase.RotationAlignment",
++    "JainFirst.Unconditional.ContinuationPhysicalPhase.SourceProbes",
++}
+ FACETS = (".olean", ".olean.private", ".olean.server", ".ilean", ".ir", ".ir.sig")
+ HEX = re.compile(r"[0-9a-f]{64}")
+ COMMIT = re.compile(r"[0-9a-f]{40}")
+@@ -288,9 +335,11 @@
+     for key in ("head_sha", "integration_commit", "owned_source_commit", "validation_tree", "integration_tree"):
+         require(COMMIT.fullmatch(pins[key] or ""), "Invalid expected Git pin")
+     sources = pins["source_sha256"]
+-    require(isinstance(sources, dict) and len(sources) == 65 and OWNED <= sources.keys(), "Expected scope must contain all65 roots and owned8")
++    require(isinstance(sources, dict) and len(sources) == 110 and OWNED | ADDED_ROOTS <= sources.keys(),
++            "Expected scope must contain all 110 roots, owned 9, and the exact 44 added dependencies")
+     require(all(MODULE.fullmatch(m) and HEX.fullmatch(h or "") for m, h in sources.items()), "Invalid source-binding map")
+-    require(all(m.startswith(UPSTREAM_PREFIX) for m in sources.keys() - OWNED), "Unexpected upstream root namespace")
++    require(all(m.startswith(UPSTREAM_PREFIX) for m in sources.keys() - OWNED - ADDED_ROOTS),
++            "Unexpected root outside the owned, Equation, or exact added-dependency scope")
+     require(run["id"] == pins["run_id"] and run["run_attempt"] == pins["run_attempt"]
+             and run["head_sha"] == pins["head_sha"] and run["event"] == "pull_request"
+             and run["path"] == ".github/workflows/lean-ci.yml"
+@@ -322,9 +371,9 @@
+             and plan["action"] == ACTION and plan["whole_project"] is False,
+             "Standard plan provenance/action mismatch")
+     roots = set(pins["source_sha256"])
+-    require(len(plan["roots"]) == 65 and set(plan["roots"]) == roots
++    require(len(plan["roots"]) == 110 and set(plan["roots"]) == roots
+             and plan["source_sha256"] == pins["source_sha256"]
+-            and plan["audits"] == [OWN_PREFIX + "Audit"], "Actual standard65-root plan differs from expected pins")
++            and plan["audits"] == [OWN_PREFIX + "Audit"], "Actual standard 110-root plan differs from expected pins")
+     summary = read("summary.json")
+     require(summary["schema"] == SCHEMA and summary["identity"] == marker["identity"]
+             and summary["plan"] == plan, "Control summary identity/plan mismatch")
+@@ -354,18 +403,18 @@
+     if results:
+         require(results["audits"] == plan["audits"], "Compiler audit-list mismatch")
+     if inherited:
+-        require(len(inherited["owned_roots"]) == 65 and set(inherited["owned_roots"]) == roots,
+-                "Inherited-input scope differs from actual65 roots")
++        require(len(inherited["owned_roots"]) == 110 and set(inherited["owned_roots"]) == roots,
++                "Inherited-input scope differs from actual 110 roots")
+         for path, info in inherited["borrowed"].items():
+             require("/strict/" in path and HEX.fullmatch(info["sha256"] or ""), "Invalid inherited facet record")
+             relative = path.split("/strict/", 1)[1]; safe_name(relative)
+             require(not any(relative.startswith(m.replace(".", "/") + ".") for m in roots),
+                     "Owned cached facet recorded as inherited")
+-    reported_pass = (len(records) == 65 and all(r["status"] == "passed" for r in records)
++    reported_pass = (len(records) == 110 and all(r["status"] == "passed" for r in records)
+         and inherited is not None and inherited["inputs_stable"] is True
+         and summary["status"] == "strict-roots-passed-review-required" and summary["exit_code"] == 0)
+-    require(mode != "final" or reported_pass, "Final mode requires the complete reported65-root fresh pass")
+-    return {"actual_gate_roots": plan["roots"], "actual_gate_root_count": 65,
++    require(mode != "final" or reported_pass, "Final mode requires the complete reported 110-root fresh pass")
++    return {"actual_gate_roots": plan["roots"], "actual_gate_root_count": 110,
+         "actual_audits": plan["audits"], "reported_record_count": len(records),
+         "reported_complete_fresh_pass": reported_pass, "control_status": summary["status"]}
+ 
+@@ -531,7 +580,7 @@
+             "range_block_bytes": source.block_size, "range_block_count": len(source.blocks),
+             "range_block_hashes_sha256": sha(json.dumps(source.blocks).encode()),
+             "read_requests": source.requests, "read_bytes_including_reverification": source.transferred,
+-            "intended_owned_roots": sorted(OWNED), "intended_owned_root_count": 8,
++            "intended_owned_roots": sorted(OWNED), "intended_owned_root_count": 9,
+             "exported_owned_roots": actual_roots, "exported_owned_root_count": len(actual_roots),
+             "complete_owned_roots": complete_roots, "complete_owned_root_count": len(complete_roots),
+             "exported_owned_log_count": log_count, "exported_owned_facet_count": facet_count,
+--- original/hosted-log-transport.py
++++ v2/hosted-log-transport-v2.py
+@@ -13,7 +13,7 @@
+ import tarfile
+ import tempfile
+ 
+-RECEIVER_SHA = "6650a7173ae8ba6602030ad5fb9b0eb9a03d5d9060805749783ca1ab8a444572"
++RECEIVER_SHA = "963eac162777b8fa7af381b612fde3d1546cfce7edc5b3bbdd6b546059420162"
+ BUDGET = 2_490_000  # plus small framing; below observed 3,250,278-byte connector result
+ MAX_PARTS = 32
+ MAX_ARCHIVE = 16 * 1024**2
+@@ -34,7 +34,7 @@
+     Path(path).write_text(json.dumps(value, sort_keys=True, indent=2, ensure_ascii=False, allow_nan=False) + "\n", encoding="utf-8")
+ 
+ def receiver():
+-    path = Path(__file__).with_name("receive-hosted-checkpoint.py")
++    path = Path(__file__).with_name("receive-hosted-checkpoint-v2.py")
+     require(digest(path) == RECEIVER_SHA, "Reviewed receiver bytes differ")
+     spec = importlib.util.spec_from_file_location("reviewed_receiver", path)
+     module = importlib.util.module_from_spec(spec)
+@@ -135,9 +135,9 @@
+     result = r.receive(*paths, verified, local_zip=Path(zip_path), mode="final")
+     Path(zip_path).unlink()
+     require(result["receiver_sha256"] == RECEIVER_SHA and result["reported_complete_fresh_pass"]
+-            and result["actual_gate_root_count"] == 65 and result["complete_owned_root_count"] == 8
+-            and result["exported_owned_log_count"] == 8 and result["exported_owned_facet_count"] == 48,
+-            "Complete original65 gate or owned8 output scope differs")
++            and result["actual_gate_root_count"] == 110 and result["complete_owned_root_count"] == 9
++            and result["exported_owned_log_count"] == 9 and result["exported_owned_facet_count"] == 54,
++            "Complete original 110-root gate or owned 9-module output scope differs")
+     files = {}
+     for path in verified.rglob("*"):
+         require(not path.is_symlink(), "Receiver output contains a link")
+@@ -177,7 +177,7 @@
+     ] + ["provider/artifact.json", "provider/run.json", "expected-pins.json"]
+     other_logs = sorted(name for name in files if name.startswith(prefix + "/logs/") and name != audit)
+     text_names = [audit, *metadata, *other_logs]
+-    require(len(other_logs) == 7 and all((verified / name).is_file() for name in text_names), "Required complete text evidence is missing")
++    require(len(other_logs) == 8 and all((verified / name).is_file() for name in text_names), "Required complete text evidence is missing")
+     parts, payload_hash, payload_bytes = split_payload(protocol(verified, text_names, archive, archive_info), destination)
+     for name, row in files.items():
+         require((verified / name).stat().st_size == row["bytes"] and digest(verified / name) == row["sha256"], "Verified evidence changed during packaging")
+@@ -185,11 +185,11 @@
+         "payload_sha256": payload_hash, "payload_bytes": payload_bytes, "parts": parts,
+         "part_count": len(parts), "text_files": [{"path": name, "bytes": (verified / name).stat().st_size,
+             "sha256": digest(verified / name)} for name in text_names],
+-        "actual_gate_roots": 65, "owned_roots": 8, "proof_acceptance": "independent-review-required",
++        "actual_gate_roots": 110, "owned_roots": 9, "proof_acceptance": "independent-review-required",
+         "observed_connector_bytes": 3250278, "body_weight_budget": BUDGET,
+         "limit_note": "Empirical successful response, not a documented connector ceiling; all markers and hashes must verify."}
+     write_json(destination / "transport.json", report)
+-    shutil.copyfile(__file__, destination / "hosted-log-transport.py")
++    shutil.copyfile(__file__, destination / "hosted-log-transport-v2.py")
+     if "GITHUB_OUTPUT" in os.environ:
+         with Path(os.environ["GITHUB_OUTPUT"]).open("a") as output:
+             output.write("split=" + ("true" if len(parts) > 1 else "false") + "\n")
+--- original/hosted-log-parser.js
++++ v2/hosted-log-parser-v2.js
+@@ -106,7 +106,7 @@
+   requireEvidence(common.consumer&&Object.keys(common.consumer).length===4&&keys.every(k=>common.consumer[k]===expected.consumer[k]),"Consumer differs from independently pinned run/integration");
+   requireEvidence(parts.get(0)?.job_id===expected.receive_job_id&&ready.length===1&&ready[0].job_id===expected.receive_job_id,"Part0/ready marker is not from the pinned receiving job");
+   const anchor=ready[0].value;
+-  requireEvidence(["archive_bytes","archive_sha256","payload_bytes","payload_sha256","part_count"].every(k=>anchor[k]===common[k])&&anchor.actual_gate_roots===65&&anchor.owned_roots===8,"Receiving-job transport anchor differs");
++  requireEvidence(["archive_bytes","archive_sha256","payload_bytes","payload_sha256","part_count"].every(k=>anchor[k]===common[k])&&anchor.actual_gate_roots===110&&anchor.owned_roots===9,"Receiving-job transport anchor differs");
+   const ordered=Array.from({length:common.part_count},(_,i)=>{requireEvidence(parts.has(i),"Missing part sequence");return parts.get(i);});
+   const raw=ordered.map(x=>x.text).join(""); const rawBytes=utf8Bytes(raw);
+   requireEvidence(rawBytes.length===common.payload_bytes&&sha256Bytes(rawBytes)===common.payload_sha256,"Complete payload digest mismatch");
+@@ -182,7 +182,7 @@
+     const text=rows.join("\n")+"\n", bytes=utf8Bytes(text);
+     const part={index,path:"part-"+String(index).padStart(3,"0")+".txt",bytes:bytes.length,lines:rows.length,weighted_log_bytes:bytes.length+64*rows.length,sha256:sha256Bytes(bytes)};
+     const frame=JSON.stringify({...common,part});
+-    const ready={...ainfo,payload_bytes:common.payload_bytes,payload_sha256:common.payload_sha256,part_count:2,actual_gate_roots:65,owned_roots:8};
++    const ready={...ainfo,payload_bytes:common.payload_bytes,payload_sha256:common.payload_sha256,part_count:2,actual_gate_roots:110,owned_roots:9};
+     const log=["ordinary log",...(index===0?["JAIN440D_TRANSPORT_READY "+JSON.stringify(ready)]:[]),"JAIN440D_EXPORT_BEGIN "+frame,...rows,"JAIN440D_EXPORT_END "+frame,"post job"];
+     return {job_id:1000+index,content:log.map(s=>"2026-12-10T00:00:00.1234567Z "+s).join("\r\n")+"\r\n"};
+   });
+@@ -190,6 +190,8 @@
+   requireEvidence(result.files[info.path].text===original && result.archive_base64===b64&&result.parts.length===2,"Complete fixture roundtrip failed");
+   const negative=[
+     logs.slice(0,1),
++    [{...logs[0],content:logs[0].content.replace('"actual_gate_roots":110','"actual_gate_roots":65')},logs[1]],
++    [{...logs[0],content:logs[0].content.replace('"owned_roots":9','"owned_roots":8')},logs[1]],
+     [logs[0],logs[0]],
+     [logs[0],{...logs[1],content:logs[1].content.replace("JAIN440D_TEXT 1","JAIN440D_TEXT 9")}],
+     [logs[0],{...logs[1],content:logs[1].content.replace("JAIN440D_EXPORT_END ","JAIN440D_MISSING_END ")}],
+@@ -203,7 +205,7 @@
+   requireEvidence(sha256Bytes(utf8Bytes("abc"))==="ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad","SHA abc vector mismatch");
+   requireEvidence(sha256Bytes(utf8Bytes("abcdbcdecdefdefgefghfghighijhijkijkljklmklmnlmnomnopnopq"))==="248d6a61d20638b8e5c026930c3e6039a33ce45964ff2167f6ecedd419db06c1","SHA multiblock vector mismatch");
+   requireEvidence(bytesHex(utf8Bytes("∀α→β😀"))==="e28880ceb1e28692ceb2f09f9880","UTF8 vector mismatch");
+-  return {complete_unicode_text_and_binary_fixture:"passed",split_parts:2,malformed_transport_cases:5,foreign_consumer_cases:2,malformed_base64_cases:5,sha256_standard_vectors:3,utf8_vector:"passed",actual_producer_evidence:"not-received"};
++  return {complete_unicode_text_and_binary_fixture:"passed",split_parts:2,malformed_transport_cases:7,foreign_consumer_cases:2,malformed_base64_cases:5,sha256_standard_vectors:3,utf8_vector:"passed",actual_producer_evidence:"not-received"};
+ }
+ if (typeof module !== "undefined" && module.exports) module.exports={parseHostedEvidenceLogs,selftestHostedEvidenceParser};
+ if (typeof process !== "undefined" && process.argv.includes("--selftest")) console.log(JSON.stringify(selftestHostedEvidenceParser()));
+--- original/test_receive_hosted_checkpoint.py
++++ v2/test_receive_hosted_checkpoint_v2.py
+@@ -14,7 +14,7 @@
+ import zipfile
+ 
+ HERE = Path(__file__).resolve().parent
+-SPEC = importlib.util.spec_from_file_location("hosted_receiver", HERE / "receive-hosted-checkpoint.py")
++SPEC = importlib.util.spec_from_file_location("hosted_receiver", HERE / "receive-hosted-checkpoint-v2.py")
+ receiver = importlib.util.module_from_spec(SPEC)
+ SPEC.loader.exec_module(receiver)
+ 
+@@ -27,9 +27,16 @@
+     def __init__(self, directory, mutation=None):
+         self.directory = Path(directory)
+         self.prefix = "runs/1796850000000000000"
+-        names = json.loads((HERE / "validation-inputs.json").read_bytes())["unchanged_upstream_sources"]
+-        self.roots = sorted(receiver.OWNED | {r["path"][:-5].replace("/", ".") for r in names})
+-        self.sources = {m: receiver.sha((m + " source").encode()) for m in self.roots}
++        source_fixture = json.loads((HERE / "hosted-v2-source-fixture.json").read_bytes())
++        self.sources = dict(source_fixture["source_sha256"])
++        if mutation == "missing-added-root":
++            missing = sorted(receiver.ADDED_ROOTS)[0]
++            self.sources[missing + ".UnreviewedReplacement"] = self.sources.pop(missing)
++        if mutation == "old65":
++            self.sources = {m: h for m, h in self.sources.items()
++                if m.startswith(receiver.UPSTREAM_PREFIX) or
++                    (m in receiver.OWNED and m != receiver.OWN_PREFIX + "CoherentAdapter")}
++        self.roots = sorted(self.sources)
+         self.identity = {"schema": receiver.SCHEMA, "platform": "Linux", "architecture": "x86_64",
+             "compiler_version": "synthetic offline compiler", "lake_version": "synthetic offline Lake",
+             "compiler_sha256": "c" * 64, "configuration": {"lean-toolchain": "d" * 64}}
+@@ -62,7 +69,7 @@
+             "status": "strict-roots-passed-review-required", "exit_code": 0}
+         self.results = {"records": records, "audits": self.plan["audits"]}
+         self.inherited = {"owned_roots": self.roots, "borrowed": {}, "inputs_stable": True}
+-        if mutation == "scope8":
++        if mutation == "scope9":
+             self.plan["roots"] = sorted(receiver.OWNED)
+             self.plan["source_sha256"] = {m: self.sources[m] for m in receiver.OWNED}
+         if mutation == "progress":
+@@ -164,27 +171,32 @@
+ 
+ 
+ class ReceiverTests(unittest.TestCase):
+-    def test_safe_subset_preserves_complete65_records(self):
++    def test_safe_subset_preserves_complete110_records(self):
+         with tempfile.TemporaryDirectory() as directory:
+             fixture = Fixture(directory); report = fixture.receive(); target = Path(directory) / "result"
+-            self.assertEqual(report["actual_gate_root_count"], 65)
+-            self.assertEqual(report["exported_owned_root_count"], 8)
+-            self.assertEqual(report["complete_owned_root_count"], 8)
+-            self.assertEqual(report["exported_owned_log_count"], 8)
+-            self.assertEqual(report["exported_owned_facet_count"], 48)
++            self.assertEqual(report["actual_gate_root_count"], 110)
++            self.assertEqual(report["exported_owned_root_count"], 9)
++            self.assertEqual(report["complete_owned_root_count"], 9)
++            self.assertEqual(report["exported_owned_log_count"], 9)
++            self.assertEqual(report["exported_owned_facet_count"], 54)
+             self.assertEqual(report["proof_acceptance"], "not-performed-independent-review-required")
+             self.assertTrue(report["reported_complete_fresh_pass"])
+-            self.assertEqual(len(list((target / fixture.prefix / "strict").rglob("*.*"))), 48)
+-            self.assertEqual(len(list((target / fixture.prefix / "logs").iterdir())), 8)
++            self.assertEqual(len(list((target / fixture.prefix / "strict").rglob("*.*"))), 54)
++            self.assertEqual(len(list((target / fixture.prefix / "logs").iterdir())), 9)
+             self.assertFalse((target / "cache").exists())
+             self.assertEqual((target / fixture.prefix / "strict-results.json").read_bytes(), encoded(fixture.results))
+             self.assertEqual((target / fixture.prefix / "strict-inherited.json").read_bytes(), encoded(fixture.inherited))
+ 
+     def test_malformed_inputs_leave_no_output(self):
+         for case in ("outer-hash", "member-hash", "gzip-hash", "provider-hash", "truncated-zip", "truncated-tar", "missing-end-padding", "path",
+-                     "duplicate-tar", "duplicate-zip", "link", "pax-size", "pax-link", "nul-zip", "scope8"):
++                     "duplicate-tar", "duplicate-zip", "link", "pax-size", "pax-link", "nul-zip", "scope9", "missing-added-root", "old65"):
+             with self.subTest(case=case), tempfile.TemporaryDirectory() as directory:
+                 fixture = Fixture(directory, case)
++                if case == "missing-added-root":
++                    self.assertEqual(len(fixture.sources), 110)
++                    self.assertEqual(len(receiver.ADDED_ROOTS - fixture.sources.keys()), 1)
++                if case == "old65":
++                    self.assertEqual(len(fixture.sources), 65)
+                 with self.assertRaises(Exception):
+                     fixture.receive()
+                 self.assertFalse((Path(directory) / "result").exists())
+@@ -204,8 +216,8 @@
+             report = fixture.receive("progress")
+             self.assertFalse(report["reported_complete_fresh_pass"])
+             self.assertEqual(report["reported_record_count"], 2)
+-            self.assertEqual(report["actual_gate_root_count"], 65)
+-            self.assertEqual(report["intended_owned_root_count"], 8)
++            self.assertEqual(report["actual_gate_root_count"], 110)
++            self.assertEqual(report["intended_owned_root_count"], 9)
+             self.assertEqual(report["exported_owned_root_count"], 0)
+             self.assertEqual(report["complete_owned_root_count"], 0)
+ 
+--- original/lean-ci-receive-440d.yml
++++ v2/lean-ci-receive-440d-v2.yml
+@@ -1,25 +1,25 @@
+-name: Native continuity evidence reception (440d)
++name: Native continuity evidence reception (440d V2)
+ 
+ on:
+   pull_request:
+     types: [opened, synchronize, reopened]
+     paths:
+-      - '.github/workflows/continuation-native-evidence-receive-440d.yml'
+-      - 'docs/validation/continuation-native-continuity-440d/receive-hosted-checkpoint.py'
+-      - 'docs/validation/continuation-native-continuity-440d/hosted-log-transport.py'
+-      - 'docs/validation/continuation-native-continuity-440d/hosted-reception/**'
++      - '.github/workflows/continuation-native-evidence-receive-440d-v2.yml'
++      - 'docs/validation/continuation-native-continuity-440d/receive-hosted-checkpoint-v2.py'
++      - 'docs/validation/continuation-native-continuity-440d/hosted-log-transport-v2.py'
++      - 'docs/validation/continuation-native-continuity-440d/hosted-reception-v2/**'
+ 
+ permissions:
+   contents: read
+   actions: read
+ 
+ concurrency:
+-  group: native-continuity-reception-440d-${{ github.ref }}
++  group: native-continuity-reception-440d-v2-${{ github.ref }}
+   cancel-in-progress: false
+ 
+ jobs:
+   receive:
+-    if: github.event.pull_request.head.ref == 'codex/continuation-native-evidence-receive-440d' && github.event.pull_request.head.repo.full_name == github.repository
++    if: github.event.pull_request.head.ref == 'codex/continuation-native-evidence-receive-440d-v2' && github.event.pull_request.head.repo.full_name == github.repository
+     runs-on: ubuntu-24.04
+     timeout-minutes: 30
+     outputs:
+@@ -34,9 +34,9 @@
+           persist-credentials: false
+           sparse-checkout-cone-mode: false
+           sparse-checkout: |
+-            /docs/validation/continuation-native-continuity-440d/receive-hosted-checkpoint.py
+-            /docs/validation/continuation-native-continuity-440d/hosted-log-transport.py
+-            /docs/validation/continuation-native-continuity-440d/hosted-reception/
++            /docs/validation/continuation-native-continuity-440d/receive-hosted-checkpoint-v2.py
++            /docs/validation/continuation-native-continuity-440d/hosted-log-transport-v2.py
++            /docs/validation/continuation-native-continuity-440d/hosted-reception-v2/
+       - uses: actions/setup-python@v5
+         with:
+           python-version: '3.12'
+@@ -50,37 +50,37 @@
+           from pathlib import Path
+           assert sys.version_info >= (3, 11)
+           directory = Path(os.environ["EVIDENCE_DOCS"])
+-          receiver = (directory / "receive-hosted-checkpoint.py").read_bytes()
+-          assert hashlib.sha256(receiver).hexdigest() == "6650a7173ae8ba6602030ad5fb9b0eb9a03d5d9060805749783ca1ab8a444572"
+-          path = directory / "hosted-log-transport.py"
++          receiver = (directory / "receive-hosted-checkpoint-v2.py").read_bytes()
++          assert hashlib.sha256(receiver).hexdigest() == "963eac162777b8fa7af381b612fde3d1546cfce7edc5b3bbdd6b546059420162"
++          path = directory / "hosted-log-transport-v2.py"
+           source = path.read_bytes()
+           blob = hashlib.sha1(b"blob " + str(len(source)).encode() + b"\0" + source).hexdigest()
+-          assert blob == "696a257a512a34e69b1c019c9d440ba4dfbc7f30"
++          assert blob == "d7a86d40fabea51106eb5e2a2e258185df880391"
+           subprocess.run(["python3", str(path), "selftest"], check=True)
+           PY
+       - name: Read the immutable completed producer artifact
+         env:
+           GH_TOKEN: ${{ github.token }}
+         run: |
+-          python3 "$EVIDENCE_DOCS/hosted-log-transport.py" download \
+-            --inputs "$EVIDENCE_DOCS/hosted-reception" --zip producer-checkpoint.zip
++          python3 "$EVIDENCE_DOCS/hosted-log-transport-v2.py" download \
++            --inputs "$EVIDENCE_DOCS/hosted-reception-v2" --zip producer-checkpoint.zip
+       - name: Verify the complete checkpoint and package owned evidence
+         id: prepare
+         run: |
+-          python3 "$EVIDENCE_DOCS/hosted-log-transport.py" prepare \
+-            --inputs "$EVIDENCE_DOCS/hosted-reception" --zip producer-checkpoint.zip \
++          python3 "$EVIDENCE_DOCS/hosted-log-transport-v2.py" prepare \
++            --inputs "$EVIDENCE_DOCS/hosted-reception-v2" --zip producer-checkpoint.zip \
+             --out owned-transport
+       - name: Emit the first complete bounded evidence part
+-        run: python3 "$EVIDENCE_DOCS/hosted-log-transport.py" emit --out owned-transport --part 0
++        run: python3 "$EVIDENCE_DOCS/hosted-log-transport-v2.py" emit --out owned-transport --part 0
+       - name: Hand off remaining owned-only transport parts when necessary
+         if: steps.prepare.outputs.split == 'true'
+         uses: actions/upload-artifact@v4
+         with:
+-          name: native-owned-text-440d-${{ github.run_id }}-${{ github.run_attempt }}
++          name: native-owned-text-440d-v2-${{ github.run_id }}-${{ github.run_attempt }}
+           path: |
+             owned-transport/part-*.txt
+             owned-transport/transport.json
+-            owned-transport/hosted-log-transport.py
++            owned-transport/hosted-log-transport-v2.py
+           compression-level: 6
+           retention-days: 1
+           if-no-files-found: error
+@@ -98,7 +98,7 @@
+     steps:
+       - uses: actions/download-artifact@v4
+         with:
+-          name: native-owned-text-440d-${{ github.run_id }}-${{ github.run_attempt }}
++          name: native-owned-text-440d-v2-${{ github.run_id }}-${{ github.run_attempt }}
+           path: owned-transport
+       - name: Emit the next complete bounded evidence part
+         env:
+@@ -111,10 +111,10 @@
+           import sys
+           from pathlib import Path
+           assert sys.version_info >= (3, 11)
+-          helper = Path("owned-transport/hosted-log-transport.py")
++          helper = Path("owned-transport/hosted-log-transport-v2.py")
+           source = helper.read_bytes()
+           blob = hashlib.sha1(b"blob " + str(len(source)).encode() + b"\0" + source).hexdigest()
+-          assert blob == "696a257a512a34e69b1c019c9d440ba4dfbc7f30"
++          assert blob == "d7a86d40fabea51106eb5e2a2e258185df880391"
+           index = int(os.environ["PART_INDEX"])
+           assert 1 <= index < 32
+           subprocess.run(["python3", str(helper), "emit", "--out", "owned-transport", "--part", str(index)], check=True)

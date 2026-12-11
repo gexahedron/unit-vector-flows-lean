@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "date": "2026-12-10",
+  "reviewers": [
+    "proof_elimination",
+    "external_reuse"
+  ],
+  "baseline": "717b24503cb7d36351ad7780c12c8680666de581",
+  "retirement": "collar-coverage--disc-collar-parameter-limit",
+  "recommendation": "retire while preserving explicit quantitative same-family disc coverage",
+  "source": "JainFirst/Pairwise/NativeBrokenCollarParameterLimit.lean",
+  "declaration": "JainFirst.Analysis.NativeCoherentBrokenCollar.tendsto_parameter_zero_of_cofinal_neck",
+  "line": 21,
+  "sourceSha256": "19ee5846bc3547741d0a29f036364e299fd2ebe4024fe0585a38c9b50a170028",
+  "acceptedEvidence": "blueprint/evidence/native-breaking-face-parameter-limit.json",
+  "acceptedEvidenceSha256": "8ae6931f69c568f6a9f610d7dbf6fd0422285378ec379897ff65a6b4f3a57b8b",
+  "verifiedSourceCommit": "1219599e5a2abf3b1339738130dc332d3d501bd3",
+  "acceptedModuleRecord": {
+    "sourceSha256": "19ee5846bc3547741d0a29f036364e299fd2ebe4024fe0585a38c9b50a170028",
+    "receiptSha256": "a7e0ced4af8af197ddbe939866f55a3050af725ccd08b952be0005f9637f53ba",
+    "seconds": 2.2949057539990463,
+    "artifactSha256": {
+      "NativeBrokenCollarParameterLimit.olean": "558369d04aa1daeb55790e0a5af3c7c50ec332171485b1695f394876ca23972f",
+      "NativeBrokenCollarParameterLimit.olean.private": "cff8c2b84481b36f73ebdab6c4fa58491970c5c9277f728a5df91f5723f49d97",
+      "NativeBrokenCollarParameterLimit.olean.server": "bd93e8a951d1aebfad17272d14fc401497ca312bafface967e9f7518d00faaed",
+      "NativeBrokenCollarParameterLimit.ilean": "184276bbeede9f715a0d3c6f854a8426b40a9be20d3c57608db1d7a64e16fa35",
+      "NativeBrokenCollarParameterLimit.ir": "c43de5bda5a147c7aa20474ab13cf8006db80a437c6b2011825e67c33ae919fa",
+      "NativeBrokenCollarParameterLimit.ir.sig": "4e12714a7bcd1fb704e4038b7b4856a572d08bc134e86aa1dceb8cad64fb0685"
+    },
+    "guardedDeclarations": [
+      "JainFirst.Analysis.NativeCoherentBrokenCollar.tendsto_parameter_zero_of_cofinal_neck"
+    ]
+  },
+  "exactInputs": [
+    "arbitrary type X; no topology or geometry on X",
+    "positive N and same g : Ioo 0 (1/N) -> X",
+    "injectivity of g",
+    "every fixed reciprocal-parameter lower bound is eventually realized by the same g and the same sequence"
+  ],
+  "intervalApplication": "For original positive scale cutoff epsilon0 set N = 1/epsilon0. Rewrite 1/(1/epsilon0) = epsilon0; this is the same literal scale interval and not a new collar.",
+  "coverageApplication": "For R>0 request the existing same-family coverage below min(epsilon0,1/R). Injectivity identifies its parameter with the given one and reciprocalNeckHomeomorph_apply gives R<1/t. For R<=0 positivity of t gives R<1/t.",
+  "preservedQuantifier": "For every positive scale bound, each sequence FullConverging to the same face is eventually represented by the same chosen correction family below that bound, modulo the recorded original translation.",
+  "existingSourceOfQuantifier": "The original retired action already requires this quantitative form. Disc-native-convergence supplies retained nodes/scales; disc-slice-closeness produces retained epsilon_m tending to zero and literal zero coordinates; disc-value-uniqueness identifies these zeros with the same correction family. No new analytic input is introduced.",
+  "requiredNodePatch": "Make quantitative SAME-family coverage explicit in collar-coverage--disc-coverage and cite the generic theorem in collar-coverage--parameter-full-convergence. Preserve the same chosen collar and corrected physical scale. If an alternative recorded parameter is used, retain its existing exact iff-to-zero certificate.",
+  "soleDirectConsumer": "collar-coverage--parameter-full-convergence",
+  "requiredPreservedInputs": [
+    "collar-coverage--disc-collar",
+    "collar-coverage--disc-coverage",
+    "collar-coverage--disc-native-convergence",
+    "collar-coverage--disc-slice-closeness",
+    "collar-coverage--disc-value-uniqueness"
+  ],
+  "newLeanModule": false,
+  "newOpenAction": false,
+  "freshCompilerRun": false,
+  "verificationBoundary": "Reuses existing strictly compiled, explicitly guarded generic theorem at identical source hash. The existing analytic coverage and gluing inputs remain Open; this review only removes their already formalized abstract consequence."
+}

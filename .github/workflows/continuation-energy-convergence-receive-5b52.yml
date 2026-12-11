@@ -1,0 +1,65 @@
+name: Preserve verified continuation energy evidence (5b52)
+
+# This receiver is inert without the separately reviewed complete enabled request.
+# It preserves original artifact bytes and creates immutable blobs only.
+# The proof workflow and common checking gates are unchanged.
+on:
+  push:
+    branches: [codex/continuation-energy-convergence-20261209-5b52]
+    paths:
+      - '.github/workflows/continuation-energy-convergence-receive-5b52.yml'
+      - 'tools/lean/continuation_energy_convergence_receive_5b52.py'
+      - 'ci/lean/continuation-energy-convergence-receive-5b52.json'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: continuation-energy-convergence-receive-5b52
+  cancel-in-progress: false
+
+jobs:
+  verify-and-create-unreferenced-blobs:
+    if: github.repository == 'gexahedron/unit-vector-flows-lean' && github.ref == 'refs/heads/codex/continuation-energy-convergence-20261209-5b52' && github.event_name == 'push'
+    permissions:
+      contents: write
+      actions: read
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - name: Check out only the exact receiver controls and Git history
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          filter: blob:none
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/workflows/continuation-energy-convergence-receive-5b52.yml
+            /tools/lean/continuation_energy_convergence_receive_5b52.py
+            /ci/lean/continuation-energy-convergence-receive-5b52.json
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Check the reviewed receiver syntax
+        run: python3 -m py_compile tools/lean/continuation_energy_convergence_receive_5b52.py
+      - name: Verify the exact successful packet and create immutable blobs only
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 tools/lean/continuation_energy_convergence_receive_5b52.py
+      - name: Preserve exact provider bytes and complete verification/transport diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: continuation-energy-convergence-receive-5b52-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            .continuation-energy-convergence-receive-5b52/*.json
+            .continuation-energy-convergence-receive-5b52/*.sha256
+            .continuation-energy-convergence-receive-5b52/original-artifact.zip
+            .continuation-energy-convergence-receive-5b52/evidence.tar.gz
+            .continuation-energy-convergence-receive-5b52/readable/
+          include-hidden-files: true
+          compression-level: 0
+          retention-days: 30
+          if-no-files-found: warn

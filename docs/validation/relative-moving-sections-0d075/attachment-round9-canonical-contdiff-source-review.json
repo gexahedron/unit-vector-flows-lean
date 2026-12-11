@@ -1,0 +1,75 @@
+{
+  "schema": "jain-exact-canonical-instance-repair-v1",
+  "task": "relative-moving-sections-0d075",
+  "status": "source-only; fresh hosted strict compilation and exhaustive audit pending",
+  "original": {
+    "path": "JainFirst/Pairwise/NativeRelativeContinuationSectionMovingAttachment.lean",
+    "git_blob": "1c4e56bceff3239ea4760197cfacce1f35febfd6",
+    "sha256": "1e9e8f22d48b95c241d27090f7f248ed97aae41f9afc4748d743797ebaab8095",
+    "bytes": 11518
+  },
+  "candidate": {
+    "path": "JainFirst/Pairwise/NativeRelativeContinuationSectionMovingAttachment.lean",
+    "git_blob": "ef80048bcd57012e9fc7eff55fb47b3eced98017",
+    "sha256": "e0041ea2d86e1138c6a7c23264e756916d73478988f299222dfd827e5e575db2",
+    "bytes": 11786,
+    "source_readback_verified": true
+  },
+  "diagnostic": {
+    "run": 48443628469,
+    "raw_log_git_blob": "080c5895379c41bbc2322e7aef398c5955fa1c48",
+    "raw_log_sha256": "316abc5757178701f7ddb6acdc3cd50a8d280906dcbbcf8981cb5fc753677f26",
+    "line": 116,
+    "column": 6,
+    "error": "NormedSpace ℝ (StripW1p δ C.planes 4 × ℝ × HilbertParameters × HilbertParameters)",
+    "scope": "The first ContDiffOn clause in the existential conclusion; no diagnostic is inferred at other sites."
+  },
+  "edit": {
+    "before": "      ContDiffOn ℝ ∞ Ψ (C.tube.region ×ˢ (univ : Set Parameter)) ∧",
+    "after": "      @ContDiffOn ℝ _ (StripW1p δ C.planes 4 × Parameter) _\n        (by\n          letI : NormedSpace ℝ (StripW1p δ C.planes 4) :=\n            Submodule.normedSpace (𝕜 := ℝ) (R := ℝ) (StripW1p δ C.planes 4)\n          exact Prod.normedSpace) TargetLp _ _ (∞ : ℕ∞ω)\n        Ψ (C.tube.region ×ˢ (univ : Set Parameter)) ∧",
+    "all_other_bytes_unchanged": true,
+    "proof_body_unchanged": true,
+    "imports_unchanged": true,
+    "existing_private_instance_block_unchanged": true
+  },
+  "supplier_comparison": {
+    "path": "JainFirst/Pairwise/NativeRelativeContinuationSectionMoving.lean",
+    "git_blob": "eedb393cb9953791699cb0e2708baa990114b11e",
+    "sha256": "e0a70767218dcf844f83b3ccb5a194511313cd0dca095a8f79c441e7fecf7c25",
+    "theorem": "JainFirst.Pairwise.NativeRelativeContinuationSection.moving_section_realizes",
+    "exact_fragment": "    @ContDiffOn ℝ _ (State × Parameter) _\n      (by\n        letI : NormedSpace ℝ State :=\n          Submodule.normedSpace (𝕜 := ℝ) (R := ℝ) (StripW1p δ planes 4)\n        exact Prod.normedSpace) TargetLpOf(Index) _ _ (∞ : ℕ∞ω)\n      Ψ (S.region ×ˢ (univ : Set Parameter)) ∧",
+    "same_canonical_dictionary": true,
+    "substitutions": {
+      "State": "StripW1p δ C.planes 4",
+      "planes": "C.planes",
+      "S": "C.tube",
+      "TargetLpOf(Index)": "TargetLp"
+    },
+    "explanation": "Both terms bind the existing restricted normed-space instance with Submodule.normedSpace (𝕜 := ℝ) (R := ℝ), then use the existing product instance Prod.normedSpace. The explicit @ContDiffOn application supplies exactly this dictionary at the failed elaboration site."
+  },
+  "mathematical_preservation": {
+    "same_domain_and_norm": true,
+    "same_open_region": true,
+    "same_smoothness_order": true,
+    "same_section_and_target": true,
+    "all_public_mathematical_premises_unchanged": true,
+    "no_extra_NormedSpace_hypothesis": true,
+    "no_new_norm_or_scalar_action": true,
+    "no_new_analytic_assumption": true,
+    "remaining_nine_conjunct_terms_unchanged": true,
+    "no_axiom_sorry_admit_or_linter_suppression_added": true
+  },
+  "limitations": {
+    "compiler_invoked": false,
+    "independent_source_review": "requested",
+    "elaborated_type_acceptance": "pending actual fresh compiler; source comparison is not a compile receipt",
+    "no_paper_mismatch_identified": true
+  },
+  "collaboration": {
+    "parent_authorized_exact_site_edit": true,
+    "no_other_active_root_changed": true,
+    "selected_attachment_no_speculative_edit": true,
+    "research_sources_frozen": true,
+    "no_refs_or_blueprint_mutation": true
+  }
+}

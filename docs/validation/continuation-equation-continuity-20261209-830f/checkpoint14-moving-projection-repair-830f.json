@@ -1,0 +1,40 @@
+{
+  "after_sha256": "0efde52f98e147b6a4248b41392797343b165ac550e97813db8957a38ea6e7e7",
+  "before_sha256": "f0bc878c69dadac882b1940dd34c8d14ece4e4df79834c6db10ec08b1d1d8c40",
+  "cause": "The actual diagnostic expected congrArg Prod.fst he to receive equality to the entire desired tuple, including the final assembled frame; this is stricter than the coordinate goal. The goal-free intermediate facts prevent that expected-type constraint from reaching congrArg.",
+  "checkpoint": 14,
+  "exact_repairs": [
+    "Compute all four congrArg coordinate projections in goal-free have-bindings, then give those already elaborated projected equalities to the four product goals.",
+    "Reduce only the two literal original feature-reader definitions and ContinuousMap.coe_mk before checking the projected goal.",
+    "Keep the complete frame coordinate exactly T.features_frame R hR q."
+  ],
+  "exact_unified_diff": "--- checkpoint13/MovingContinuity.lean\n+++ checkpoint14/MovingContinuity.lean\n@@ -149,14 +149,20 @@\n           (negativeBreakingPreglue C w u R) q),\n           movingAssemble (sphereCoords (w.map (mid, mid))) ((T.field R hR).matrixMap q)))) := by\n   have he := DFunLike.congr_fun (T.features_eq R hR) q\n-  apply Prod.ext\n-  \u00b7 exact congrArg Prod.fst he\n-  apply Prod.ext\n-  \u00b7 exact congrArg (fun v \u21a6 v.2.1) he\n-  apply Prod.ext\n-  \u00b7 exact congrArg (fun v \u21a6 v.2.2.1) he\n-  apply Prod.ext\n-  \u00b7 exact congrArg (fun v \u21a6 v.2.2.2.1) he\n+  have hClock := congrArg Prod.fst he\n+  have hTaper := congrArg (fun v \u21a6 v.2.1) he\n+  have hTime := congrArg (fun v \u21a6 v.2.2.1) he\n+  have hPosition := congrArg (fun v \u21a6 v.2.2.2.1) he\n+  apply Prod.ext\n+  \u00b7 simpa only [compactContinuationPhysicalFeature, ContinuousMap.coe_mk] using hClock\n+  apply Prod.ext\n+  \u00b7 simpa only [compactContinuationPhysicalFeature, ContinuousMap.coe_mk] using hTaper\n+  apply Prod.ext\n+  \u00b7 simpa only [compactContinuationPhysicalFeature, cobordismFixedBoundaryFeature,\n+      ContinuousMap.coe_mk] using hTime\n+  apply Prod.ext\n+  \u00b7 simpa only [compactContinuationPhysicalFeature, cobordismFixedBoundaryFeature,\n+      ContinuousMap.coe_mk] using hPosition\n   exact T.features_frame R hR q\n \n include hFormula\n@@ -217,14 +223,20 @@\n           (positiveBreakingPreglue C w u R) q),\n           movingAssemble (sphereCoords (w.map (mid, mid))) ((T.field R hR).matrixMap q)))) := by\n   have he := DFunLike.congr_fun (T.features_eq R hR) q\n-  apply Prod.ext\n-  \u00b7 exact congrArg Prod.fst he\n-  apply Prod.ext\n-  \u00b7 exact congrArg (fun v \u21a6 v.2.1) he\n-  apply Prod.ext\n-  \u00b7 exact congrArg (fun v \u21a6 v.2.2.1) he\n-  apply Prod.ext\n-  \u00b7 exact congrArg (fun v \u21a6 v.2.2.2.1) he\n+  have hClock := congrArg Prod.fst he\n+  have hTaper := congrArg (fun v \u21a6 v.2.1) he\n+  have hTime := congrArg (fun v \u21a6 v.2.2.1) he\n+  have hPosition := congrArg (fun v \u21a6 v.2.2.2.1) he\n+  apply Prod.ext\n+  \u00b7 simpa only [compactContinuationPhysicalFeature, ContinuousMap.coe_mk] using hClock\n+  apply Prod.ext\n+  \u00b7 simpa only [compactContinuationPhysicalFeature, ContinuousMap.coe_mk] using hTaper\n+  apply Prod.ext\n+  \u00b7 simpa only [compactContinuationPhysicalFeature, cobordismFixedBoundaryFeature,\n+      ContinuousMap.coe_mk] using hTime\n+  apply Prod.ext\n+  \u00b7 simpa only [compactContinuationPhysicalFeature, cobordismFixedBoundaryFeature,\n+      ContinuousMap.coe_mk] using hPosition\n   exact T.features_frame R hR q\n \n include hFormula\n",
+  "no_lean_or_remote_mutation": true,
+  "original_diagnostics": {
+    "argument_mismatch_lines": [
+      153,
+      221
+    ],
+    "configured_memory_mib": 10000,
+    "host_oom_claimed": false,
+    "kernel_memory_lines": [
+      145,
+      213
+    ],
+    "log_sha256": "fafe4973cd70fd0d051f1a0ed58d05afd0a7bbca895a52365c249cf20db8760a",
+    "run_id": 48267813059
+  },
+  "resource_qualification": "This candidate addresses the concrete argument mismatches. Memory behavior is untested; no memory improvement or compile success is claimed. Original named norm-instance fallback is not activated in this first candidate.",
+  "root": "JainFirst.Unconditional.ContinuationEquationContinuity.MovingContinuity",
+  "schema": "source-bound-moving-continuity-projection-repair-830f/v1",
+  "status": "source-repair-candidate-not-compiled",
+  "unchanged": {
+    "all_bytes_outside_two_private_proof_bodies": true,
+    "all_declaration_headers": 12,
+    "imports_options_instances": true,
+    "original_physical_coordinates_and_matrix_identity": true,
+    "private_headers": 3,
+    "public_headers": 9,
+    "public_hypotheses_conclusions": true
+  }
+}

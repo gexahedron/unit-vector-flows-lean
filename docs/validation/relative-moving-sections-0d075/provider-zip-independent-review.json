@@ -1,0 +1,51 @@
+{
+  "artifact_id": 16344001650,
+  "build_agent_fixture_report": {
+    "path": "provider-zip-tool-checks.json",
+    "sha256": "cf7b35a219bab5980740e91687e113f2a757dbddd7c0cd4bad64f6fe18b1bf93",
+    "status": "Read and source-reconciled; build agent separately executed normal reassembly, both optimized-mode refusals, concurrent-destination and foreign-partial fixtures."
+  },
+  "checks": [
+    "Independently rehashed every frozen publication-file record, including raw SHA256, byte count and Git blob SHA1/SHA256; all 75 records match.",
+    "Independently streamed all 63 ordered parts into the full raw ZIP hash; exact 16,331,001 provider bytes and SHA256 match.",
+    "Independently opened the original authenticated ZIP, verified its exact two-member inventory, streamed the inner TAR hash and checked the companion SHA file.",
+    "Copied public assembler bytes equal the reviewed current script exactly.",
+    "Both scripts explicitly reject optimized Python before integrity assertions can be removed.",
+    "Assembler validates sequential part indices and simple filenames, each part identity, full ZIP identity, exact ZIP membership and inner TAR identity before publication.",
+    "Exclusive partial creation plus atomic same-directory os.link prevents replacing an existing/concurrently created final destination, including a dangling symlink. Exception cleanup checks the actual inode owned by this invocation before removing its partial file.",
+    "Splitter reads 256KiB chunks without recompression, reconciles original inode/size/mtime/ctime and provider/recovery hashes, and scans selected uncompressed sidecars for private credential data using the existing evidence scanner.",
+    "The publication states six passed, two failed, four blocked and audit not executed; separate incomplete-local-archive status remains explicit. No new proof acceptance is inferred."
+  ],
+  "compiler_invoked": false,
+  "findings_fixed": [
+    "Earlier assert-only tools could skip authentication under -O/PYTHONOPTIMIZE; hardened entry now rejects that mode.",
+    "Earlier final rename could replace a raced destination; hardened atomic no-replace hard link preserves it.",
+    "Earlier unconditional cleanup could delete another writer partial after exclusive-open failure; hardened cleanup requires the own inode."
+  ],
+  "helper_commit": "5992225a429ccb6e93d1079410f999fdabab10c2",
+  "implementation_edits_by_reviewer": false,
+  "inner_tar_sha256": "22d98dccee9ca4fd6b82bfa6e16a91e4317e8a40275de929e685491f32665a67",
+  "manifest_sha256": "d50322de27f5bd963032b70fed358b5df60aa56a5e3089f5bdacdba3d8a91993",
+  "max_part_bytes": 262144,
+  "original_action_status": "Open",
+  "parts": 63,
+  "proof_source_commit": "ef8e08d8f6918e0fa2285c1ad0713dc47acfab21",
+  "provider_zip_bytes": 16331001,
+  "provider_zip_sha256": "170049e4993b9fa26daeecca298374df8ffcf1660eb4f0d500773531e620b0ef",
+  "publication_file_records_verified": 75,
+  "publication_inventory_sha256": "5cce5cfb80d4bc1507a8c6c1d7ef90dae3b400ed7c13ac1bf5dd62b7c79d342c",
+  "reviewer": "claims_scout",
+  "run_id": 48416602614,
+  "schema": "jain-0d075-provider-zip-independent-review/v1",
+  "scope_limits": [
+    "No extract/repack/recompression changes the original hosted archive.",
+    "Publication inventory intentionally excludes its own digest; mutable upload-receipt subdirectory is not part of the frozen 75 regular-file transport index.",
+    "The exact original artifact and its independent compiler-evidence review remain the authority for source/status/origin claims; transport checks do not upgrade those statuses.",
+    "The four reported paths/results are private execution state; parent owns publication/ref changes."
+  ],
+  "status": "Independent source and exact publication-byte review passed for the hardened tools. Transport preservation only; no compiler or mathematical acceptance.",
+  "tool_sha256": {
+    "assemble-provider-zip.py": "90383cdf2fb5bc42222909d7580be7fc616fc261646d156a1afcd7f25a8faa90",
+    "split-provider-zip.py": "2eb4e243ab6d77a5d9ad4633c8d0b873d5c9452a20a1ff31f4e0e433c6588111"
+  }
+}

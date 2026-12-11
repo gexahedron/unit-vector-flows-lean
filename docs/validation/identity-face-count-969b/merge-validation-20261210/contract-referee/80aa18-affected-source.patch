@@ -1,0 +1,24 @@
+diff --git a/JainFirst/Unconditional/ContinuationIdentityFace/NativeCount.lean b/JainFirst/Unconditional/ContinuationIdentityFace/NativeCount.lean
+index 1fbf0fb10..2a74ae5b9 100644
+--- a/JainFirst/Unconditional/ContinuationIdentityFace/NativeCount.lean
++++ b/JainFirst/Unconditional/ContinuationIdentityFace/NativeCount.lean
+@@ -239,8 +239,7 @@ theorem nativeStarting_stationary_levelIndex_zero
+     have hxy' : lowerEmbedding G φ edge P₀
+         (contDiff_cylindricalTestProfile (WB).H (-(WB).C - 2)) x =
+           upperEmbedding edge hR s y := by simpa only [hp] using hxy
+-    rw [hp]
+-    exact retained_incoming_tangent_isCompl
++    simpa only [TangentSpace, hp] using retained_incoming_tangent_isCompl
+       G φ edge hR WB hRef Up hUp a (retained_seed_endpoints hQ)
+         s (hIncoming rfl) x y hxy'
+   · have hp : profile WB true 0 chordStart =
+@@ -251,8 +250,7 @@ theorem nativeStarting_stationary_levelIndex_zero
+     have hxy' : lowerEmbedding G φ edge P₀
+         (contDiff_cylindricalTestProfile (WB).H ((WB).C + 1)) x =
+           upperEmbedding edge hR s y := by simpa only [hp] using hxy
+-    rw [hp]
+-    exact retained_outgoing_tangent_isCompl
++    simpa only [TangentSpace, hp] using retained_outgoing_tangent_isCompl
+       G φ edge hR WB hRef Up hUp a (retained_seed_endpoints hQ) s x y hxy'
+ 
+ /-- The actual derivative of every originally supplied native packet has

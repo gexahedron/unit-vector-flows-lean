@@ -1,0 +1,67 @@
+--- frozen-v1/helper
++++ inactive-seven-v2/helper
+@@ -14,7 +14,17 @@
+ original kernel expression. The active source and evidence format are unchanged. -/
+ 
+ private def relativeUniversalDagSchema : String :=
+-  "relative-universal-kernel-expr-dag-metadata-free-v1"
++  "relative-universal-kernel-expr-dag-metadata-free-v2"
++
++private inductive RelativeUniversalDagRole where
++  | requiredType
++  | supplementalType
++  | definitionBody
++
++private def relativeUniversalDagRoleTag : RelativeUniversalDagRole → String
++  | .requiredType => "required_type"
++  | .supplementalType => "supplemental_type"
++  | .definitionBody => "definition_body"
+ 
+ private def relativeUniversalDagNat (n : Nat) : Json :=
+   .str (toString n)
+@@ -214,7 +224,7 @@
+   levelParams : List Name
+   expr : Expr
+ 
+-private def relativeUniversalDagDecodeRoot (payload : Nat)
++private def relativeUniversalDagDecodeRoot (payload : Nat) (role : RelativeUniversalDagRole)
+     (s : RelativeUniversalDagDecoded) (row : Json) :
+     Except String RelativeUniversalDagRoot := do
+   relativeUniversalDagFields row
+@@ -224,7 +234,7 @@
+     throw "DAG root schema does not match"
+   unless (← relativeUniversalDagReadNat (← row.getObjVal? "payload")) == payload do
+     throw "DAG root payload identifier does not match"
+-  unless (← (← row.getObjVal? "role").getStr?) == "required_type" do
++  unless (← (← row.getObjVal? "role").getStr?) == relativeUniversalDagRoleTag role do
+     throw "DAG root has the wrong payload role"
+   unless (← (← row.getObjVal? "metadata_free").getBool?) do
+     throw "DAG root lacks its metadata-free check"
+@@ -489,7 +499,8 @@
+           pending := pending.push (child, false)
+   relativeUniversalDagExprId root
+ 
+-private def relativeUniversalDagRequiredType (payload : Nat) (owner name : Name)
++private def relativeUniversalDagPayload (payload : Nat) (role : RelativeUniversalDagRole)
++    (owner name : Name)
+     (levelParams : List Name) (original : Expr) : CommandElabM Json := do
+   relativeUniversalAuditEmit "PHASE" (Json.mkObj [
+     ("phase", .str "metadata_free_check"), ("module", .str owner.toString),
+@@ -506,7 +517,7 @@
+     let s ← get
+     let descriptor := Json.mkObj [
+       ("schema", .str relativeUniversalDagSchema), ("payload", relativeUniversalDagNat payload),
+-      ("role", .str "required_type"), ("owner", relativeUniversalDagNat ownerId),
++      ("role", .str (relativeUniversalDagRoleTag role)), ("owner", relativeUniversalDagNat ownerId),
+       ("declaration", relativeUniversalDagNat nameId),
+       ("level_params", .arr (parameterIds.toArray.map relativeUniversalDagNat)),
+       ("root", relativeUniversalDagNat rootId),
+@@ -519,7 +530,7 @@
+     let parsed ← match Json.parse serialized with
+       | .ok parsed => pure parsed
+       | .error message => throwError "DAG root JSON failed to parse: {message}"
+-    let decoded ← match relativeUniversalDagDecodeRoot payload s.decoded parsed with
++    let decoded ← match relativeUniversalDagDecodeRoot payload role s.decoded parsed with
+       | .ok decoded => pure decoded
+       | .error message => throwError "DAG root failed to decode: {message}"
+     unless decoded.owner == owner && decoded.declaration == name &&

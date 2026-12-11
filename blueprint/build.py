@@ -96,11 +96,42 @@ def layout_element(data):
     return element
 
 
-def freeze(data, reason):
+def rerouted_frozen_graph(data):
+    """Change arrow paths only, retaining the exact saved scene geometry."""
+    lock = json.loads((HERE / 'frozen.lock.json').read_text())
+    for name,digest in lock['files'].items():
+        assert hashlib.sha256((HERE/name).read_bytes()).hexdigest() == digest, \
+            f'Frozen blueprint changed: {name}'
+    assert structure(data) == json.loads((HERE/'frozen.json').read_text()), \
+        'A route-only change cannot change the mathematical structure'
+    svg = layout_element(json.loads((HERE/'frozen_layout.json').read_text()))
+    graph = svg.find(f'{{{SVG_NS}}}g')
+    transform = re.fullmatch(r'translate\(0 ([\d.]+)\)',graph.get('transform',''))
+    assert transform, 'Unexpected frozen graph transform'
+    # The viewBox is rounded for presentation; use the exact saved translation
+    # to retain attachment to the immutable node boundaries.
+    height = float(transform.group(1))
+    width = float(svg.get('viewBox').split()[2])
+    before = [layout_data(g) for g in graph if g.get('class') != 'edge']
+    from route_layout import route_edges
+    classification = json.loads((HERE/'layout_areas.json').read_text())
+    route_edges(graph,classification['areas'],width,height)
+    assert before == [layout_data(g) for g in graph if g.get('class') != 'edge'], \
+        'A route-only change moved a node, panel or area'
+    return svg
+
+
+def freeze(data, reason, routes_only=False):
     """Explicit structural revision, used only for a user-authorized refreeze."""
     assert reason.strip(), 'Record the explicit user request authorizing this freeze'
+    svg = rerouted_frozen_graph(data) if routes_only else ET.fromstring(dependency_graph(data))
+    area_file = HERE / 'layout_areas.json'
+    if area_file.exists():
+        from geometry import assert_geometry
+        assert_geometry(svg, data, json.loads(area_file.read_text()))
+    # Validate the candidate before replacing any frozen files.
     (HERE / 'frozen.json').write_text(json.dumps(structure(data), ensure_ascii=False, indent=2) + '\n')
-    layout = layout_data(ET.fromstring(dependency_graph(data)))
+    layout = layout_data(svg)
     (HERE / 'frozen_layout.json').write_text(json.dumps(layout, ensure_ascii=False, indent=2) + '\n')
     lock = dict(date=data['meta']['freezeDate'], reason=reason,
                 nodes=len(data['nodes']), edges=sum(len(n['needs']) for n in data['nodes']),
@@ -110,14 +141,51 @@ def freeze(data, reason):
     (HERE / 'frozen.lock.json').write_text(json.dumps(lock, indent=2) + '\n')
 
 
+def refresh_tree_layout(data, reason):
+    """Explicitly generate the alternate layout, retaining grouped geometry."""
+    assert reason.strip(), 'Record the user request authorizing the global layout'
+    assert structure(data) == json.loads((HERE / 'frozen.json').read_text()), \
+        'Generating another view cannot change the mathematical structure'
+    from global_tree import render
+    from geometry import assert_geometry
+    svg, metrics = render(data)
+    assert_geometry(svg, data)
+    name = 'dependency_tree_layout.json'
+    (HERE / name).write_text(json.dumps(layout_data(svg), ensure_ascii=False, indent=2) + '\n')
+    lock = dict(date=data['meta']['freezeDate'], reason=reason,
+                nodes=len(data['nodes']), edges=sum(len(n['needs']) for n in data['nodes']),
+                mode='ungrouped', metrics=metrics,
+                files={p:hashlib.sha256((HERE/p).read_bytes()).hexdigest()
+                       for p in ('frozen.json', name)})
+    (HERE / 'dependency_tree.lock.json').write_text(json.dumps(lock, indent=2) + '\n')
+
+
 def open_with_formalized_inputs(node, nodes):
     return node['status'] == 'open' and all(nodes[key]['status'] == 'proved'
                                           for key in node['needs'])
 
 
-def fixed_graph(data):
+def normalize_paint_order(svg):
+    """Paint backgrounds first, arrows next and nodes last, without moving them."""
+    graph = svg.find(f'{{{SVG_NS}}}g')
+    assert graph is not None, 'Missing SVG graph'
+    def layer(child):
+        roles = child.get('class', '').split()
+        return 2 if 'node' in roles else 1 if 'edge' in roles else 0
+    # Python's stable sort retains order within each layer and reuses the
+    # original objects: coordinates, labels, links and saved paths stay exact.
+    graph[:] = sorted(graph, key=layer)
+
+
+def fixed_graph(data, view='grouped'):
     """Render the locked layout data with current status styling."""
-    lock = json.loads((HERE / "frozen.lock.json").read_text())
+    assert view in ('grouped', 'tree'), 'Unknown blueprint view'
+    tree = view == 'tree'
+    lock_name = 'dependency_tree.lock.json' if tree else 'frozen.lock.json'
+    layout_name = 'dependency_tree_layout.json' if tree else 'frozen_layout.json'
+    assert (HERE / lock_name).exists(), \
+        'Missing dependency-tree cache; generate it explicitly with --refresh-tree-layout USER_REQUEST'
+    lock = json.loads((HERE / lock_name).read_text())
     for name, digest in lock["files"].items():
         assert hashlib.sha256((HERE / name).read_bytes()).hexdigest() == digest, \
             f"Frozen blueprint changed: {name}"
@@ -128,13 +196,16 @@ def fixed_graph(data):
     assert len(frozen) == len(inventory["nodes"]) == lock["nodes"]
     assert sum(len(node["needs"]) for node in frozen.values()) == lock["edges"]
     live = {node["id"]: node for node in data["nodes"]}
-    svg = layout_element(json.loads((HERE / "frozen_layout.json").read_text()))
+    svg = layout_element(json.loads((HERE / layout_name).read_text()))
     groups = svg.findall(f".//{{{SVG_NS}}}g")
     svg_nodes = {group.attrib["id"].removeprefix("node-"): group
                  for group in groups if group.get("class") == "node"}
     assert svg_nodes.keys() == frozen.keys(), "Frozen SVG node mismatch"
     area_file = HERE / 'layout_areas.json'
-    if area_file.exists():
+    if tree:
+        assert not any(g.get('class') in ('proof-area', 'proof-panel') for g in groups), \
+            'The ungrouped view must contain no area or panel frames'
+    elif area_file.exists():
         areas = json.loads(area_file.read_text())['areas']
         memberships = [(key, area['id']) for area in areas
                        for panel in area['panels'] for key in panel['nodeIds']]
@@ -166,6 +237,14 @@ def fixed_graph(data):
         area_groups = {group.get('data-area-id'): group for group in groups
                        if group.get('class') == 'proof-area'}
         assert area_groups.keys() == {area['id'] for area in areas}, 'Frozen visual areas changed'
+        panels = {panel['id']: panel for area in areas for panel in area['panels']}
+        panel_groups = {group.get('id').removeprefix('panel-'): group for group in groups
+                        if group.get('class') == 'proof-panel'}
+        assert panel_groups.keys() == panels.keys(), 'Frozen visual panels changed'
+        for key, panel in panels.items():
+            complete = bool(panel['nodeIds']) and all(live[node_id]['status'] == 'proved'
+                                                     for node_id in panel['nodeIds'])
+            panel_groups[key].set('data-complete', str(complete).lower())
     edges = {group.find(f"{{{SVG_NS}}}title").text
              for group in groups if group.get("class") == "edge"}
     expected_edges = {f'{dep}->{node["id"]}'
@@ -186,11 +265,33 @@ def fixed_graph(data):
             link.set(f"{{{XLINK_NS}}}title",
                      f'{node["title"]} — {STATUS_NAMES[node["status"]]} · {node["paperLabel"]}' +
                      (' · All inputs Formalized' if inputs_formalized else ''))
+    normalize_paint_order(svg)
     rendered = ET.tostring(svg, encoding="unicode") + "\n"
+    if tree or area_file.exists():
+        from geometry import assert_geometry
+        report = assert_geometry(svg, data, None if tree else json.loads(area_file.read_text()))
+        svg_name = 'dependency_tree.svg' if tree else 'dependency_graph.svg'
+        report['files'] = {
+            'milestones.json': hashlib.sha256((HERE / 'milestones.json').read_bytes()).hexdigest(),
+            layout_name: hashlib.sha256((HERE / layout_name).read_bytes()).hexdigest(),
+            svg_name: hashlib.sha256(rendered.encode()).hexdigest(),
+        }
+        if not tree:
+            report['files']['layout_areas.json'] = hashlib.sha256(area_file.read_bytes()).hexdigest()
+        report_name = 'tree-layout-audit.json' if tree else 'layout-audit.json'
+        (HERE / report_name).write_text(json.dumps(report, indent=2) + '\n')
     return rendered
 
 
-def write_page(template, data, svg):
+def view_links(view):
+    return '\n'.join(
+        f'<a class="view-option" href="{path}"' +
+        (' aria-current="page"' if view == key else '') + f'>{label}</a>'
+        for key, path, label in (('grouped', 'index.html', 'Grouped'),
+                                 ('tree', 'dependency-tree.html', 'Dependency tree')))
+
+
+def write_page(template, data, svg, view='grouped'):
     payload = json.dumps(data, ensure_ascii=False).replace("<", "\\u003c")
     status_counts = Counter(node["status"] for node in data["nodes"])
     legend = "\n".join(
@@ -205,8 +306,11 @@ def write_page(template, data, svg):
     page = template.replace("/*BLUEPRINT_DATA*/", payload)
     page = page.replace("<!--BLUEPRINT_DAG-->", svg)
     page = page.replace("<!--BLUEPRINT_LEGEND-->", legend)
-    (HERE / "index.html").write_text(page)
-    (HERE / "dependency_graph.svg").write_text(svg)
+    page = page.replace('<!--BLUEPRINT_VIEWS-->', view_links(view))
+    page_name, svg_name = (('index.html', 'dependency_graph.svg') if view == 'grouped'
+                          else ('dependency-tree.html', 'dependency_tree.svg'))
+    (HERE / page_name).write_text(page)
+    (HERE / svg_name).write_text(svg)
 
 
 def preserved_routes(data):
@@ -360,6 +464,7 @@ def write_bundled_history(data):
         node['mathContext'] = binding['context']
         node['mathReferenceNote'] = binding.get('note', '')
     template = (HERE / 'archive_template.html').read_text()
+    template = template.replace('<!--BLUEPRINT_VIEWS-->', '')
     template = template.replace('Archived proof routes', 'Preserved bundled records')
     template = template.replace('archived.html', 'bundled.html')
     template = template.replace('href="archived.json"', 'href="atomic/before-milestones.json"')
@@ -392,6 +497,7 @@ def write_archive(data, archive):
         node["mathContext"] = binding["context"]
         node["mathReferenceNote"] = binding.get("note", "")
     template = (HERE / "archive_template.html").read_text()
+    template = template.replace('<!--BLUEPRINT_VIEWS-->', '')
     assert template.count("/*ARCHIVED_DATA*/") == 1
     page = template.replace("/*ARCHIVED_DATA*/", json.dumps(payload, ensure_ascii=False).replace("<", "\\u003c"))
     (HERE / "archived.html").write_text(page)
@@ -569,9 +675,15 @@ def main():
                         help='Explicitly replace the locked structure/layout after a user-authorized revision')
     revision.add_argument('--relayout', metavar='USER_REQUEST',
                         help='Replace only the visual layout; the mathematical structure must be unchanged')
+    revision.add_argument('--refresh-tree-layout', metavar='USER_REQUEST',
+                        help='Explicitly generate the cached complete ungrouped DAG without moving grouped nodes')
+    parser.add_argument('--routes-only', action='store_true',
+                        help='With --relayout, reroute arrows while preserving every saved node/panel/area position')
     parser.add_argument('--reference-dir', type=Path,
                         help='Optionally recheck the external PDF editions in this local directory')
     args = parser.parse_args()
+    if args.routes_only and args.relayout is None:
+        parser.error('--routes-only requires --relayout with the explicit user request')
     data = json.loads((HERE / "milestones.json").read_text())
     if (HERE / 'atomic/manifest.json').exists():
         assert data['meta'].get('atomicPlan'), 'An older bundled revision cannot replace the single-action blueprint'
@@ -622,14 +734,19 @@ def main():
     assert template.count("/*BLUEPRINT_DATA*/") == 1
     assert template.count("<!--BLUEPRINT_DAG-->") == 1
     assert template.count("<!--BLUEPRINT_LEGEND-->") == 1
+    assert template.count('<!--BLUEPRINT_VIEWS-->') == 1
     if args.relayout is not None:
         assert structure(data) == json.loads((HERE / 'frozen.json').read_text()), \
             'A layout-only change cannot change nodes, titles, groups or dependencies'
-        freeze(data, args.relayout)
+        freeze(data, args.relayout, routes_only=args.routes_only)
     elif args.freeze is not None:
         freeze(data, args.freeze)
+    elif args.refresh_tree_layout is not None:
+        refresh_tree_layout(data, args.refresh_tree_layout)
     svg = fixed_graph(data)
+    tree_svg = fixed_graph(data, 'tree')
     write_page(template, data, svg)
+    write_page(template, data, tree_svg, 'tree')
     write_archive(data, archive)
     if data['meta'].get('atomicPlan'):
         write_bundled_history(data)

@@ -1,0 +1,42 @@
+diff --git a/JainFirst/Unconditional/ContinuationIdentityFace/NativeCount.lean b/JainFirst/Unconditional/ContinuationIdentityFace/NativeCount.lean
+index f4a6507ef..1fbf0fb10 100644
+--- a/JainFirst/Unconditional/ContinuationIdentityFace/NativeCount.lean
++++ b/JainFirst/Unconditional/ContinuationIdentityFace/NativeCount.lean
+@@ -55,6 +55,7 @@ set_option maxHeartbeats 3200000
+ set_option synthInstance.maxHeartbeats 180000
+ set_option maxRecDepth 4096
+ 
++local instance : Fact ((1 : ℝ≥0∞) ≤ 4) := ⟨by norm_num⟩
+ local instance : Fact (Module.finrank ℝ Vec3 = 2 + 1) := ⟨by simp [Vec3]⟩
+ local instance : IsManifold (𝓡 2) ω UnitSphere :=
+   EuclideanSpace.instIsManifoldSphere (n := 2) (E := Vec3)
+@@ -201,7 +202,8 @@ theorem zeroNeckStationary_endpoints (u : Native[input,output])
+   have h := SplitProduct.stationaryStrip_endpoints Datum ordinary[u]
+     (stationaryStrip_of_not_nonstationary Datum ordinary[u] hu)
+   apply Subtype.ext
+-  exact congrArg Subtype.val h.symm
++  have hPath := congrArg Subtype.val h.symm
++  simpa only [zeroNeckChord] using hPath
+ 
+ /-- Every stationary native solution with the same original full paths
+ is equal as a continuation solution, including all its native fields. -/
+@@ -237,7 +239,8 @@ theorem nativeStarting_stationary_levelIndex_zero
+     have hxy' : lowerEmbedding G φ edge P₀
+         (contDiff_cylindricalTestProfile (WB).H (-(WB).C - 2)) x =
+           upperEmbedding edge hR s y := by simpa only [hp] using hxy
+-    simpa only [hp] using retained_incoming_tangent_isCompl
++    rw [hp]
++    exact retained_incoming_tangent_isCompl
+       G φ edge hR WB hRef Up hUp a (retained_seed_endpoints hQ)
+         s (hIncoming rfl) x y hxy'
+   · have hp : profile WB true 0 chordStart =
+@@ -248,7 +251,8 @@ theorem nativeStarting_stationary_levelIndex_zero
+     have hxy' : lowerEmbedding G φ edge P₀
+         (contDiff_cylindricalTestProfile (WB).H ((WB).C + 1)) x =
+           upperEmbedding edge hR s y := by simpa only [hp] using hxy
+-    simpa only [hp] using retained_outgoing_tangent_isCompl
++    rw [hp]
++    exact retained_outgoing_tangent_isCompl
+       G φ edge hR WB hRef Up hUp a (retained_seed_endpoints hQ) s x y hxy'
+ 
+ /-- The actual derivative of every originally supplied native packet has

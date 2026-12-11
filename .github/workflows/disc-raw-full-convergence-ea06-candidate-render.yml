@@ -1,0 +1,83 @@
+name: Reviewed raw-disc candidate render
+on:
+  push:
+    branches:
+      - codex/ea06-disc-candidate-render
+    paths:
+      - .github/workflows/disc-raw-full-convergence-ea06-candidate-render.yml
+      - tools/blueprint/disc_raw_full_convergence_ea06_candidate_hosted.py
+      - docs/validation/disc-raw-full-convergence-ea06/research/hosted-candidate/sealed-request.json
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ea06-disc-candidate-render
+  cancel-in-progress: false
+
+jobs:
+  candidate:
+    if: github.repository == 'gexahedron/unit-vector-flows-lean' && github.event_name == 'push' && github.ref == 'refs/heads/codex/ea06-disc-candidate-render'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - name: Check out the immutable reviewed transport controller
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          fetch-depth: 1
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/workflows/disc-raw-full-convergence-ea06-candidate-render.yml
+            /tools/blueprint/disc_raw_full_convergence_ea06_candidate_hosted.py
+            /docs/validation/disc-raw-full-convergence-ea06/research/hosted-candidate/sealed-request.json
+
+      - name: Materialize exact admitted inputs and compare the complete candidate render
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PYTHONNOUSERSITE: "1"
+          PYTHONDONTWRITEBYTECODE: "1"
+          PYTHONUNBUFFERED: "1"
+        run: |
+          python3 -B tools/blueprint/disc_raw_full_convergence_ea06_candidate_hosted.py \
+            --phase build --control-dir "$GITHUB_WORKSPACE" \
+            --workdir "$RUNNER_TEMP/ea06-disc-candidate"
+
+      - name: Export the exact successful candidate as detached Git blobs
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PYTHONNOUSERSITE: "1"
+          PYTHONDONTWRITEBYTECODE: "1"
+          PYTHONUNBUFFERED: "1"
+        run: |
+          python3 -B tools/blueprint/disc_raw_full_convergence_ea06_candidate_hosted.py \
+            --phase export --control-dir "$GITHUB_WORKSPACE" \
+            --workdir "$RUNNER_TEMP/ea06-disc-candidate"
+
+      - name: Preserve complete candidate observations and failure diagnostics
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: disc-raw-ea06-candidate-${{ github.run_id }}-${{ github.run_attempt }}
+          retention-days: 30
+          compression-level: 6
+          include-hidden-files: true
+          if-no-files-found: warn
+          path: |
+            ${{ runner.temp }}/ea06-disc-candidate/controller/
+            ${{ runner.temp }}/ea06-disc-candidate/inputs/
+            ${{ runner.temp }}/ea06-disc-candidate/accepted-evidence/
+            ${{ runner.temp }}/ea06-disc-candidate/render/
+            ${{ runner.temp }}/ea06-disc-candidate/*.json
+            ${{ runner.temp }}/ea06-disc-candidate/*.log
+            ${{ runner.temp }}/ea06-disc-candidate/candidate/blueprint/milestones.json
+            ${{ runner.temp }}/ea06-disc-candidate/candidate/blueprint/atomic/catalogue.json
+            ${{ runner.temp }}/ea06-disc-candidate/candidate/blueprint/evidence/complete-source-audit.json
+            ${{ runner.temp }}/ea06-disc-candidate/candidate/blueprint/index.html
+            ${{ runner.temp }}/ea06-disc-candidate/candidate/blueprint/dependency_graph.svg
+            ${{ runner.temp }}/ea06-disc-candidate/candidate/blueprint/archived.html
+            ${{ runner.temp }}/ea06-disc-candidate/candidate/README.md
+            ${{ runner.temp }}/ea06-disc-candidate/candidate/blueprint/README.md
+            ${{ runner.temp }}/ea06-disc-candidate/candidate/leftover_plan.md

@@ -1,0 +1,59 @@
+{
+  "status": "source_review_pass_compiler_and_exhaustive_audit_pending",
+  "reviewer": "/root/paper_repair",
+  "draft": "NativeRelativeContinuationSectionMovingTopology.lean",
+  "draft_sha256": "60bc905ea29a3e10cc770fd904bd98b04cb85045689e367b5a55b1fc474a37bf",
+  "implementation_edited": false,
+  "compiler_attempted": false,
+  "active_manifest_modified": false,
+  "mathematical_findings": {
+    "common_tail_identity": "The private bounded-clock lemma uses only the same local real-neck neighborhood and the exact absolute-clock common-tail theorem. Both tails have if forward then 0 else 1, including forward=false.",
+    "endpoint_values": "The bounded compactification has values -(abs(q.1)+3) and abs(q.1)+3. These lie in the common tails beyond cutoff abs(q.1)+2. Both compactified endpoints match the original exact compactClock values for every nearby real neck.",
+    "interior_identity": "Every remaining compactified coordinate lies in Ioo 0 1 and is exactly stripParameter(finiteStripParameter c); the compactification identity and private bounded-clock identity identify the local continuous presentation with the original clock.",
+    "local_to_joint": "For each arbitrary (T,c), the real-neck neighborhood Ioo(T-1,T+1) is a neighborhood. Equality of the local presentation on its product pullback suffices for continuity at that point. No global uniform cutoff is assumed.",
+    "relative_clock": "The product projections give precisely (1-t)*(compactClock forward T c - compactClock forward T0 c), in the original new-minus-reference order.",
+    "physical_map": "Uncurrying gives the literal planarGaugeMotion evaluated at the jointly continuous relative clock and evaluation of the same compactified map at the same source point.",
+    "topology": "ContinuousMap carries the original compact-open topology. Joint evaluation is valid because Square is the product of two compact real intervals and is locally compact; no target compactness is imposed.",
+    "scope": "Proves continuity only. It does not replace smooth finite-energy recovery, weighted coverage, inverse readback, or the completed native atlas. The physical identity face remains a separate relative-topology restriction.",
+    "new_mathematical_assumptions": false,
+    "paper_mismatch_found": false
+  },
+  "verified_suppliers": [
+    "moving_compactClock_local_tails: all real nearby necks, both tails, original orientation",
+    "continuationBoundedLength_le_left / le_continuationBoundedLength_right / eq_of_mem",
+    "exists_continuationBoundedLength_compactification: exact finite-source values and both endpoint constants",
+    "compactClock_chordStart / compactClock_chordFinish",
+    "contDiff_compactClock_stripParameter",
+    "stripParameter_finiteStripParameter",
+    "sectionGaugeClock / sectionGaugePhysicalMap / sectionGaugeMotion definitions",
+    "contMDiff_planarGaugeMotion",
+    "ContinuousAt.congr_of_eventuallyEq: expects new_function = eventually old_function, as used",
+    "ContinuousMap.continuous_of_continuous_uncurry and joint continuous_eval"
+  ],
+  "mathlib_source_commit": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+  "import_review": {
+    "qualified_map_run": 48411989599,
+    "qualified_map_sha256": "95ce37419dd9a6d2781008576ecc40f971b2f54c1bd7be14741df064794af03c",
+    "direct_imports": [
+      "JainFirst.Pairwise.NativeRelativeContinuationSectionMovingReadout"
+    ],
+    "project_source_closure_count": 1445,
+    "all_project_sources_in_qualified_map": true,
+    "all_project_source_hashes_match": true,
+    "new_direct_external_boundaries": [],
+    "method": "Static import-line closure and exact SHA256 comparison, not a Lean run or fresh physical binary qualification."
+  },
+  "public_heads": [
+    "JainFirst.Pairwise.NativeRelativeContinuationMoving.continuous_compactClock_joint",
+    "JainFirst.Pairwise.NativeRelativeContinuationMoving.continuous_sectionGaugeClock_joint",
+    "JainFirst.Pairwise.NativeRelativeContinuationMoving.continuous_sectionGaugePhysicalMap_joint"
+  ],
+  "private_helpers": [
+    "compactClock_at_boundedLength_local"
+  ],
+  "remaining_acceptance": [
+    "Fresh strict compiler check",
+    "Exhaustive actual-origin/full-type/recursive-axiom audit",
+    "Review of actual elaborated theorem types and evidence"
+  ]
+}

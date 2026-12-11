@@ -1,0 +1,25 @@
+{
+  "schema": "compact-atom-known-support-conversion/v1",
+  "status": "Prevent the concrete range/support mismatch demonstrated in the graph source; atom itself was blocked by dependency failure and has no direct error log yet",
+  "diagnostic_origin": "d4ff6678b789d6359a72876dfed565fe8d2891a2",
+  "old_blob": "19e733ba500975d98932ebfbb049d38626f29711",
+  "new_blob": "593331824c7e9e147e3a1a83d5d2e376675f56fd",
+  "edits": [
+    [
+      "change selectedBubbleWindowMap u A.packing.subsequence s n (L z) ∈ range Br₀.embedding",
+      "change selectedBubbleWindowMap u A.packing.subsequence s n (L z) ∈ Br₀.support"
+    ],
+    [
+      "change selectedBubbleWindowMap u A.packing.subsequence s n (L z) ∈ range Br₁.embedding",
+      "change selectedBubbleWindowMap u A.packing.subsequence s n (L z) ∈ Br₁.support"
+    ],
+    [
+      "    simpa only [hRange₀,hRange₁] using h",
+      "    change SelectedDiscClosure (hΩ).isNondegenerate (W.datum root.1) IdGraph\n      (L (LInv root.2.val)) univ top\n      (if top then Br₁.support else Br₀.support) (if top then L₁ else L₀)\n    simpa only [hRange₀,hRange₁] using h"
+    ]
+  ],
+  "reverse_exact": true,
+  "explanation": "The same CompactRemovalBraneAt certificate has hRange:Br.support=L, while trace and closure goals contain range Br.embedding. Expose the definitional Br.support in exactly these existing goals before applying hRange. This is the same verified actual brane support, without changing branes, selectors or hypotheses.",
+  "public_header_and_guards_unchanged": true,
+  "no_controls_changed": true
+}

@@ -1,0 +1,68 @@
+{
+  "schema": "jain-0d075-reference-selected-round7-source-repair/v1",
+  "author": "paper_repair",
+  "module": "JainFirst.Pairwise.NativeRelativeContinuationSectionMovingReferenceSelected",
+  "original": {
+    "proof_source_commit": "6e2c4d2df363d4a3f933c4f61548be97f104e86b",
+    "git_blob_sha1": "85862f76809e54a5758c475da8345b80b68acaf1",
+    "sha256": "715a87eba9f7a8f70418761811c0edfd94c652a4b2cec864140eb635e14aefbc",
+    "bytes": 9967
+  },
+  "candidate": {
+    "git_blob_sha1": "8c65834bed244b0e3db3507297a4aadbf3536b13",
+    "sha256": "073e51a8c499117c3430c18f1069de9d86b28c8c82db6c9d7f4e88654e4b403c",
+    "bytes": 12926,
+    "provider_readback_byte_exact": true,
+    "suggested_revision": "rev3"
+  },
+  "evidence": {
+    "run_id": 48427760795,
+    "job_id": 148745868712,
+    "raw_job_log_git_blob": "12717ba9052960ddb98ad3304336dd229651ad48",
+    "raw_job_log_sha256": "0d2665e6838872dae26006212d554fc3705777ab3e671761ee385d4cf47e7590"
+  },
+  "diagnostics": {
+    "primary_local_gauge_errors": "Original lines75:12 and105:12: stuck Fintype metavariables on locally untyped gauge actions.",
+    "abbreviation_error": "Original line127:7: declaration uses a compiler-generated sorry; later RetainedMovingReferenceReadout calls report hQ where an argument of type Real is expected.",
+    "cascading_errors": "Unknown forward/p/b/family/parameter/strip identifiers and residual goals occur after the failed abbreviated signature. They are not repaired by deleting caller parameters.",
+    "causality_limit": "The run6 log alone does not isolate whether captured aliases independently caused the failed abbreviation. The explicit original telescope avoids relying on the failed inferred telescope while preserving the intended public contract."
+  },
+  "changes": [
+    {
+      "kind": "Type inference",
+      "before": "let d := (relativeContinuationTubeGauge WB forward 0 T).action",
+      "after": "let d := (relativeContinuationTubeGauge (D := RemainingDart edge) WB forward 0 T).action",
+      "occurrences": 2,
+      "named_argument_supplier": "Already compiled NativeRelativeContinuationSectionMoving.lean at proof6e2c4d2df363d4a3f933c4f61548be97f104e86b, lines191,197,250,256, uses relativeContinuationTubeGauge (D := Index)."
+    },
+    {
+      "kind": "Section binder hygiene",
+      "before": "variable {forward : Bool}\n  (Kplus : Family G φ edge hRef Up hUp hR WB s a Datum forward)\n  (Kminus : Family G φ edge hRef Up hUp hR WB s a Datum (!forward))\n  (bplus bminus : Λ) (p₀ : Parameter)\n  {input output : HamiltonianChord Datum\n    (NativeCylindricalSelectedComparison.movingLowerTrack G edge hRef Up hUp WB a forward chordStart)\n    (upperBrane edge hR s).support}\n  (u : ContinuationStrip\n    (translatedData Kplus.family Kminus.family bplus bminus p₀.1 p₀.2)\n    (lowerTrack G edge hRef Up hUp WB a forward p₀.1)\n    (fun _ ↦ (upperBrane edge hR s).support) input.val output.val)",
+      "after": "variable {forward : Bool}\n  (Kplus : Family G φ edge (Native.Slice.Block.productStructure_compatible (Dart E))\n    (manuscriptUpper hR edge) (manuscriptUpper_compatible hR edge) hR\n    (NativeCylindricalAdmissible.bufferedWindow W) s a (retainedData hQ W p s b) forward)\n  (Kminus : Family G φ edge (Native.Slice.Block.productStructure_compatible (Dart E))\n    (manuscriptUpper hR edge) (manuscriptUpper_compatible hR edge) hR\n    (NativeCylindricalAdmissible.bufferedWindow W) s a (retainedData hQ W p s b) (!forward))\n  (bplus bminus : HilbertParameters) (p₀ : ℝ × (HilbertParameters × HilbertParameters))\n  {input output : HamiltonianChord (retainedData hQ W p s b)\n    (NativeCylindricalSelectedComparison.movingLowerTrack G edge\n      (Native.Slice.Block.productStructure_compatible (Dart E))\n      (manuscriptUpper hR edge) (manuscriptUpper_compatible hR edge)\n      (NativeCylindricalAdmissible.bufferedWindow W) a forward chordStart)\n    (upperBrane edge hR s).support}\n  (u : ContinuationStrip\n    (translatedData Kplus.family Kminus.family bplus bminus p₀.1 p₀.2)\n    (lowerTrack G edge (Native.Slice.Block.productStructure_compatible (Dart E))\n      (manuscriptUpper hR edge) (manuscriptUpper_compatible hR edge)\n      (NativeCylindricalAdmissible.bufferedWindow W) a forward p₀.1)\n    (fun _ ↦ (upperBrane edge hR s).support) input.val output.val)"
+    },
+    {
+      "kind": "Explicit original reference-readout telescope",
+      "before": "abbrev RetainedMovingReferenceReadout (δ : ℝ) :=\n  MovingReferenceReadout WB forward\n    (lowerEmbedding G φ edge P₀ (profile_smooth WB forward 0 chordStart))\n    (upperEmbedding edge hR s) K₀ p₀.1 u δ",
+      "after": "abbrev RetainedMovingReferenceReadout\n    (hQ : EndMembers G φ edge (Native.Slice.Block.productStructure_compatible (Dart E))\n      (manuscriptUpper hR edge) (manuscriptUpper_compatible hR edge) hR a U Q)\n    (W : NativeCylindricalTestWindow hR) (s : Finset E) (p b : HilbertParameters)\n    {forward : Bool}\n    (Kplus : Family G φ edge (Native.Slice.Block.productStructure_compatible (Dart E))\n      (manuscriptUpper hR edge) (manuscriptUpper_compatible hR edge) hR\n      (NativeCylindricalAdmissible.bufferedWindow W) s a (retainedData hQ W p s b) forward)\n    (Kminus : Family G φ edge (Native.Slice.Block.productStructure_compatible (Dart E))\n      (manuscriptUpper hR edge) (manuscriptUpper_compatible hR edge) hR\n      (NativeCylindricalAdmissible.bufferedWindow W) s a (retainedData hQ W p s b) (!forward))\n    (bplus bminus : HilbertParameters) (p₀ : ℝ × (HilbertParameters × HilbertParameters))\n    {input output : HamiltonianChord (retainedData hQ W p s b)\n      (NativeCylindricalSelectedComparison.movingLowerTrack G edge\n        (Native.Slice.Block.productStructure_compatible (Dart E))\n        (manuscriptUpper hR edge) (manuscriptUpper_compatible hR edge)\n        (NativeCylindricalAdmissible.bufferedWindow W) a forward chordStart)\n      (upperBrane edge hR s).support}\n    (u : ContinuationStrip\n      (translatedData Kplus.family Kminus.family bplus bminus p₀.1 p₀.2)\n      (lowerTrack G edge (Native.Slice.Block.productStructure_compatible (Dart E))\n        (manuscriptUpper hR edge) (manuscriptUpper_compatible hR edge)\n        (NativeCylindricalAdmissible.bufferedWindow W) a forward p₀.1)\n      (fun _ ↦ (upperBrane edge hR s).support) input.val output.val)\n    (δ : ℝ) :=\n  MovingReferenceReadout (D := RemainingDart edge)\n    (NativeCylindricalAdmissible.bufferedWindow W) forward\n    (lowerEmbedding G φ edge\n      (originalHeightData (Native.Slice.Block.productStructure_compatible (Dart E))\n        (manuscriptUpper hR edge) (manuscriptUpper_compatible hR edge) a (∅, false))\n      (profile_smooth (NativeCylindricalAdmissible.bufferedWindow W) forward 0 chordStart))\n    (upperEmbedding edge hR s)\n    (compactSupport edge (originalMovedLower G\n      (Native.Slice.Block.productStructure_compatible (Dart E))\n      (manuscriptUpper hR edge) (manuscriptUpper_compatible hR edge) a))\n    p₀.1 u δ"
+    }
+  ],
+  "checks": {
+    "exact_inverse_edit_recovers_original": true,
+    "section_binder_alias_expansion_ordered_token_comparison": true,
+    "readout_rhs_alias_expansion_ordered_token_comparison": true,
+    "comparison_normalization": "The two alias-expansion token checks ignore whitespace and parentheses only; the explicit D argument is removed from the RHS comparison. These are source checks, not Lean definitional-equality receipts.",
+    "downstream_tangent_and_existence_theorems_byte_identical": true,
+    "imports_identical": true,
+    "added_imports": [],
+    "no_source_sorry_axiom_admit": true
+  },
+  "mathematical_scope": "Same retained hQ, buffered window, end family, forward/reverse families, Hilbert parameters, original Hamiltonian chords, native ContinuationStrip, original lower and upper embeddings, raw/readout tube and weight delta. No independently selected chart, new PDE/decay/energy premise, changed tangent statement, or witness erasure.",
+  "superseded_candidate": {
+    "git_blob_sha1": "5e92fd8e78f52fad2eaba695387b668bd8c4c8ca",
+    "sha256": "8babd11821462dcfb1145e0ab1bb485a870ffd8751e0edf9f4a4cc51f20e28e6",
+    "reason": "Its two new annotations incorrectly named Index instead of the supplier's actual named argument D. This was corrected before integration."
+  },
+  "compiler_invoked": false,
+  "acceptance": "Source-level repair only. Fresh strict compilation and the unchanged exhaustive contribution audit remain required. Independent claims_scout review is separate.",
+  "ref_mutations": false
+}

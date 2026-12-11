@@ -1,0 +1,44 @@
+/home/agent/jain-268b/repo/JainFirst/Unconditional/ContinuationLimitUniqueness/Convergence.lean:94:44: error: Application type mismatch: The argument
+  uniqueDiffWithinAt_of_mem_nhds hN
+has type
+  @UniqueDiffWithinAt ?m.232 (ℝ × ℝ) DivisionSemiring.toSemiring Prod.instAddCommGroup ?m.236 instTopologicalSpaceProd
+    closedStrip q
+but is expected to have type
+  @UniqueDiffWithinAt ?m.221 ?m.223 Field.toSemifield.toSemiring NormedAddCommGroup.toAddCommGroup NormedSpace.toModule
+    PseudoMetricSpace.toUniformSpace.toTopologicalSpace ?m.229 ?m.231
+in the application
+  iteratedFDerivWithin_one_apply (uniqueDiffWithinAt_of_mem_nhds hN)
+/home/agent/jain-268b/repo/JainFirst/Unconditional/ContinuationLimitUniqueness/Convergence.lean:91:69: error: unsolved goals
+E H M : Type
+inst✝⁵ : NormedAddCommGroup E
+inst✝⁴ : NormedSpace ℝ E
+inst✝³ : TopologicalSpace H
+I : ModelWithCorners ℝ E H
+inst✝² : MetricSpace M
+inst✝¹ : ChartedSpace H M
+inst✝ : IsManifold I ∞ M
+w : ℕ → C(ChordInterval × ChordInterval, M)
+a : ℕ → ℝ
+v : C(ChordInterval × ChordInterval, M)
+h : SmoothReading w a v
+q : ℝ × ℝ
+hq : q ∈ openStrip
+hN : closedStrip ∈ 𝓝 q
+hqC : q ∈ closedStrip
+hj :
+  Tendsto
+    (fun n =>
+      iteratedFDerivWithin ℝ 1 (↑(extChartAt I (stripMap v q)) ∘ stripMap (compactStripShift (a n) (w n))) closedStrip
+        q)
+    atTop (𝓝 (iteratedFDerivWithin ℝ 1 (↑(extChartAt I (stripMap v q)) ∘ stripMap v) closedStrip q))
+C : (ℝ × ℝ [×1]→L[ℝ] E) ≃ₗᵢ[ℝ] ℝ × ℝ →L[ℝ] E := continuousMultilinearCurryFin1 ℝ (ℝ × ℝ) E
+f : ℝ × ℝ → E
+b : ℝ × ℝ
+⊢ (iteratedFDerivWithin ℝ 1 f closedStrip q) ![b] = (fderiv ℝ f q) b
+/home/agent/jain-268b/repo/JainFirst/Unconditional/ContinuationLimitUniqueness/Convergence.lean:95:6: error: This simp argument is unused:
+  fderivWithin_of_mem_nhds hN
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [C, iteratedFDerivWithin_one_apply (uniqueDiffWithinAt_of_mem_nhds hN)]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

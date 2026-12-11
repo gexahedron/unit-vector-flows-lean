@@ -1,0 +1,333 @@
+name: Continuation breaking-limit uniqueness scoped check 268b
+
+on:
+  push:
+    branches: [codex/validate-continuation-limit-uniqueness-268b]
+    # No paths filter: an unskipped same-tree controller commit launches this
+    # lane without triggering generic pull-request CI on the proof branch.
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: continuation-limit-uniqueness-268b-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  scoped-proof-check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 330
+    env:
+      CONTRIBUTION: ci/lean/contributions/continuation-limit-uniqueness-20261209-268b.json
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install the pinned Lean toolchain
+        run: |
+          curl --proto '=https' --tlsv1.2 -sSf \
+            https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh \
+            -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/elan" toolchain install "$(cat lean-toolchain)"
+      - name: Verify the unchanged common build gates
+        run: python3 -m unittest discover -s tools/lean -p 'test_*.py' -v
+      - name: Compute the standard compatible cache key
+        id: cache-key
+        run: echo "key=$(python3 tools/lean/ci.py key)" >> "$GITHUB_OUTPUT"
+      - name: Plan and bind the complete implementation and exhaustive audit
+        id: plan
+        run: |
+          checked_base="$(git merge-base HEAD origin/main)"
+          git merge-base --is-ancestor "$checked_base" HEAD
+          echo "CHECKED_BASE_SHA=$checked_base" >> "$GITHUB_ENV"
+          python3 tools/lean/ci.py plan --base "$checked_base" --contribution "$CONTRIBUTION"
+          python3 - <<'PY'
+          import json, os, subprocess
+          from pathlib import Path
+          expected = {
+              "action": "continuation-maps--breaking-limit-uniqueness",
+              "roots": [
+                  "JainFirst.Unconditional.ContinuationLimitUniqueness.Convergence",
+                  "JainFirst.Unconditional.ContinuationLimitUniqueness.Central",
+                  "JainFirst.Unconditional.ContinuationLimitUniqueness.EndAccounting",
+                  "JainFirst.Unconditional.ContinuationLimitUniqueness.EndComparison",
+                  "JainFirst.Unconditional.ContinuationLimitUniqueness.Density",
+                  "JainFirst.Unconditional.ContinuationLimitUniqueness.Native",
+                  "JainFirst.Unconditional.ContinuationLimitUniqueness.Paper",
+              ],
+              "audits": ["JainFirst.Unconditional.ContinuationLimitUniqueness.Audit"],
+          }
+          specification = json.loads(Path(os.environ["CONTRIBUTION"]).read_text())
+          plan = json.loads(Path(".lean-ci/plan.json").read_text())
+          source = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
+          assert set(specification) == set(expected), "Contribution keys differ"
+          assert specification["action"] == expected["action"]
+          assert sorted(specification["roots"]) == sorted(expected["roots"]), "Implementation scope differs"
+          assert specification["audits"] == expected["audits"], "Audit scope differs"
+          assert plan["roots"] == sorted(expected["roots"] + expected["audits"])
+          assert plan["audits"] == expected["audits"] and plan["source_commit"] == source
+          assert os.environ["GITHUB_SHA"] == source
+          assert os.environ["GITHUB_EVENT_NAME"] == "push"
+          assert subprocess.check_output(["git", "rev-parse", "HEAD^{tree}"], text=True) == subprocess.check_output(["git", "rev-parse", "HEAD^1^{tree}"], text=True), "Controller must have exactly the proof parent tree"
+          assert os.environ["GITHUB_REF"] == "refs/heads/codex/validate-continuation-limit-uniqueness-268b"
+          Path(".lean-ci/limit-uniqueness-source-268b.json").write_text(json.dumps({
+              "schema": "continuation-limit-uniqueness-source-268b/v1",
+              "source_commit": source, "source_tree": subprocess.check_output(["git", "rev-parse", "HEAD^{tree}"], text=True).strip(),
+              "proof_parent": subprocess.check_output(["git", "rev-parse", "HEAD^"], text=True).strip(),
+              "proof_parent_tree": subprocess.check_output(["git", "rev-parse", "HEAD^1^{tree}"], text=True).strip(),
+              "contribution": expected,
+              "producer": {key: os.environ.get(key) for key in (
+                  "GITHUB_REPOSITORY", "GITHUB_RUN_ID", "GITHUB_RUN_ATTEMPT",
+                  "GITHUB_SHA", "GITHUB_WORKFLOW_SHA", "GITHUB_WORKFLOW_REF",
+                  "GITHUB_REF", "GITHUB_EVENT_NAME")},
+              "acceptance": "scope binding only; fresh compiler and independent audit required",
+          }, indent=2) + "\n")
+          PY
+      - name: Restore compatible shared incremental artifacts
+        id: cache
+        uses: actions/cache/restore@v4
+        with:
+          path: .lean-ci/cache
+          key: lean-v1-${{ steps.cache-key.outputs.key }}-limit268b-${{ github.sha }}-${{ github.run_attempt }}
+          restore-keys: |
+            lean-v1-${{ steps.cache-key.outputs.key }}-limit268b-
+            lean-v1-46bc52e7df9951794fac271d46a5013a-8dff0128950400292d98f16e584be93e058ac31e-1
+      - name: Restore the pinned successful main checkpoint on a cache miss
+        id: portable
+        if: steps.cache.outputs.cache-matched-key == ''
+        timeout-minutes: 30
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RESTORED_ACTIONS_CACHE_KEY: ${{ steps.cache.outputs.cache-matched-key }}
+        # Unchanged helper authenticates run 48169698680, artifact 16223281123,
+        # archive SHA 3d6f3eb2457059362a4cea43697333472e2b4df61c75aff7db2b14aab979b051,
+        # compiler/configuration identity and every member through ci.py restore.
+        run: python3 tools/lean/continuation_class_constancy_577a_bootstrap.py
+      - name: Restore locked package sources and official mathlib cache
+        run: |
+          lake --keep-toolchain env true
+          lake exe cache get
+          git diff --exit-code -- lean-toolchain lakefile.toml lake-manifest.json
+      - name: Reserve swap for the serialized proof worker
+        run: |
+          python3 - <<'PY'
+          import json, shutil
+          from pathlib import Path
+          free = shutil.disk_usage("/mnt").free
+          report = {"swap_bytes": 8 * 1024**3, "future_headroom_bytes": 6 * 1024**3,
+                    "mnt_free_bytes": free, "meminfo": Path("/proc/meminfo").read_text()}
+          Path(".lean-ci/resources-before-build-268b.json").write_text(json.dumps(report, indent=2) + "\n")
+          assert free >= report["swap_bytes"] + report["future_headroom_bytes"], "Insufficient disk for swap and proof headroom"
+          PY
+          test ! -e /mnt/jain-limit-uniqueness-swap-268b
+          sudo fallocate -l 8G /mnt/jain-limit-uniqueness-swap-268b
+          sudo chmod 600 /mnt/jain-limit-uniqueness-swap-268b
+          sudo mkswap /mnt/jain-limit-uniqueness-swap-268b
+          sudo swapon /mnt/jain-limit-uniqueness-swap-268b
+      - name: Incremental dependencies and fresh owned-root checks
+        id: build
+        timeout-minutes: 270
+        run: |
+          build_exit=0
+          python3 tools/lean/ci.py build --plan .lean-ci/plan.json \
+            --fresh --jobs 1 --memory-mib 10000 \
+            > .lean-ci/hosted-console-268b.log 2>&1 || build_exit=$?
+          python3 - "$build_exit" <<'PY'
+          import hashlib, json, sys
+          from pathlib import Path
+          log = Path(".lean-ci/hosted-console-268b.log")
+          with log.open("rb") as stream:
+              digest = hashlib.file_digest(stream, "sha256").hexdigest()
+          result = {"exit_code": int(sys.argv[1]), "path": str(log),
+                    "bytes": log.stat().st_size, "sha256": digest,
+                    "command": ["python3", "tools/lean/ci.py", "build", "--plan", ".lean-ci/plan.json",
+                                "--fresh", "--jobs", "1", "--memory-mib", "10000"]}
+          log.with_suffix(".json").write_text(json.dumps(result, indent=2) + "\n")
+          print("CONTINUATION_LIMIT_UNIQUENESS_BUILD_268B " + json.dumps(result), flush=True)
+          if result["exit_code"]:
+              with log.open("rb") as stream:
+                  stream.seek(max(0, log.stat().st_size - 8192))
+                  print("CONTINUATION_LIMIT_UNIQUENESS_FAILURE_TAIL_268B " + json.dumps(stream.read().decode(errors="replace")), flush=True)
+          PY
+          exit "$build_exit"
+      - name: Check the complete exhaustive audit transcript
+        id: audit-scan
+        if: always() && steps.build.outcome != 'skipped'
+        run: |
+          python3 - <<'PYSCAN'
+          import json, os, subprocess
+          from pathlib import Path
+          source = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
+          specification = json.loads(Path(os.environ["CONTRIBUTION"]).read_text())
+          owned = sorted(specification["roots"] + specification["audits"])
+          candidates = []
+          for plan_path in Path(".lean-ci/runs").glob("*/plan.json"):
+              plan = json.loads(plan_path.read_text())
+              if (plan.get("source_commit") == source and plan.get("roots") == owned
+                      and plan.get("audits") == specification["audits"]):
+                  candidates.append(plan_path.parent)
+          output = Path(".lean-ci/owned-audit-scan-268b.json")
+          if len(candidates) != 1:
+              output.write_text(json.dumps({"status": "incomplete-no-unique-current-run", "accepted": False}) + "\n")
+              raise SystemExit(2)
+          log = candidates[0] / "logs/JainFirst.Unconditional.ContinuationLimitUniqueness.Audit.log"
+          if not log.is_file():
+              output.write_text(json.dumps({"status": "incomplete-no-owned-audit-log", "accepted": False}) + "\n")
+              raise SystemExit(2)
+          subprocess.run(["python3", "tools/lean/continuation_limit_uniqueness_audit_268b.py",
+                          str(log), "--repo", ".", "--output", str(output)], check=True)
+          PYSCAN
+      - name: Collect exact source and bounded owned compiler evidence
+        id: evidence
+        if: always() && steps.plan.outcome == 'success'
+        env:
+          RESTORED_ACTIONS_CACHE_KEY: ${{ steps.cache.outputs.cache-matched-key }}
+          PORTABLE_RESTORE_OUTCOME: ${{ steps.portable.outcome }}
+          BUILD_OUTCOME: ${{ steps.build.outcome }}
+          AUDIT_SCAN_OUTCOME: ${{ steps.audit-scan.outcome }}
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, os, shutil, subprocess
+          from pathlib import Path
+          repo = Path.cwd().resolve()
+          state = repo / ".lean-ci"
+          destination = state / "limit-evidence-268b"
+          destination.mkdir(exist_ok=False)
+          source = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
+          assert source == os.environ["GITHUB_SHA"]
+          specification = json.loads(Path(os.environ["CONTRIBUTION"]).read_text())
+          owned = sorted(specification["roots"] + specification["audits"])
+          assert owned == ['JainFirst.Unconditional.ContinuationLimitUniqueness.Audit', 'JainFirst.Unconditional.ContinuationLimitUniqueness.Central', 'JainFirst.Unconditional.ContinuationLimitUniqueness.Convergence', 'JainFirst.Unconditional.ContinuationLimitUniqueness.Density', 'JainFirst.Unconditional.ContinuationLimitUniqueness.EndAccounting', 'JainFirst.Unconditional.ContinuationLimitUniqueness.EndComparison', 'JainFirst.Unconditional.ContinuationLimitUniqueness.Native', 'JainFirst.Unconditional.ContinuationLimitUniqueness.Paper']
+          files = {}
+          source_names = [m.replace(".", "/") + ".lean" for m in owned] + [
+              os.environ["CONTRIBUTION"], "lean-toolchain", "lakefile.toml", "lake-manifest.json",
+              "tools/lean/ci.py", "tools/lean/lean_gate.py",
+              "tools/lean/continuation_class_constancy_577a_bootstrap.py",
+              "tools/lean/continuation_limit_uniqueness_audit_268b.py",
+              ".github/workflows/continuation-limit-uniqueness-268b.yml"]
+          def digest(path):
+              with path.open("rb") as stream:
+                  return hashlib.file_digest(stream, "sha256").hexdigest()
+          for name in source_names:
+              path = repo / name
+              frozen = subprocess.check_output(["git", "show", source + ":" + name])
+              assert hashlib.sha256(frozen).hexdigest() == digest(path), "Source differs from frozen commit"
+              files["source/" + name] = path
+          for name in ("plan.json", "latest.json", "limit-uniqueness-source-268b.json",
+                       "hosted-console-268b.log", "hosted-console-268b.json", "resources-before-build-268b.json",
+                       "owned-audit-scan-268b.json"):
+              if (state / name).is_file():
+                  files["control/" + name] = state / name
+          for path in (state / "portable-bootstrap-577a").glob("*"):
+              if path.is_file():
+                  files["portable-bootstrap/" + path.name] = path
+          # A killed/timed-out ci.py process may never write latest.json.
+          # Select only a unique run bound to this exact source and owned scope;
+          # restored historical baseline runs cannot become current evidence.
+          current_runs = []
+          for candidate in (state / "runs").glob("*"):
+              if candidate.is_dir() and not candidate.is_symlink() and (candidate / "plan.json").is_file():
+                  candidate_plan = json.loads((candidate / "plan.json").read_text())
+                  if (candidate_plan.get("source_commit") == source and candidate_plan.get("roots") == owned
+                          and candidate_plan.get("audits") == specification["audits"]):
+                      current_runs.append((candidate.resolve(), candidate_plan))
+          assert len(current_runs) <= 1, "Ambiguous current-source build runs"
+          build_status = "no-current-build-receipt"
+          selected_run = None
+          if current_runs:
+              run, plan = current_runs[0]
+              assert run.parent == state / "runs"
+              selected_run = str(run)
+              build_status = "incomplete-no-summary"
+              if (run / "summary.json").is_file():
+                  summary = json.loads((run / "summary.json").read_text())
+                  assert summary["plan"] == plan
+                  build_status = summary["status"]
+                  if build_status in ("running", "interrupted-or-invalidated"):
+                      build_status = "incomplete-" + build_status
+              for path in run.iterdir():
+                  if path.is_file() and path.suffix == ".json":
+                      files["run/" + path.name] = path
+              for path in (run / "logs").rglob("*"):
+                  if path.is_file():
+                      files["run/" + path.relative_to(run).as_posix()] = path
+              for module in owned:
+                  stem = run / "strict" / module.replace(".", "/")
+                  for suffix in (".olean", ".olean.private", ".olean.server", ".ilean", ".ir", ".ir.sig"):
+                      path = Path(str(stem) + suffix)
+                      if path.is_file():
+                          files["run/" + path.relative_to(run).as_posix()] = path
+          assert sum(path.stat().st_size for path in files.values()) <= 2 * 1024**3, "Scoped evidence exceeds its bound"
+          inventory = {}
+          for name, path in sorted(files.items()):
+              assert path.is_file() and not path.is_symlink(), "Evidence member must be a regular file"
+              original = path.stat()
+              expected = digest(path)
+              target = destination / name
+              target.parent.mkdir(parents=True, exist_ok=True)
+              shutil.copy2(path, target)
+              assert digest(target) == expected == digest(path), "Evidence changed while copying"
+              inventory[name] = {"sha256": expected, "bytes": original.st_size, "mtime_ns": original.st_mtime_ns}
+          manifest = {
+              "schema": "continuation-limit-uniqueness-raw-evidence-268b/v1",
+              "source_commit": source, "contribution": specification, "owned_roots": owned,
+              "build_status": build_status, "build_step_outcome": os.environ.get("BUILD_OUTCOME"),
+              "audit_scan_outcome": os.environ.get("AUDIT_SCAN_OUTCOME"),
+              "source_tree": subprocess.check_output(["git", "rev-parse", "HEAD^{tree}"], text=True).strip(),
+              "proof_parent": subprocess.check_output(["git", "rev-parse", "HEAD^"], text=True).strip(),
+              "proof_parent_tree": subprocess.check_output(["git", "rev-parse", "HEAD^1^{tree}"], text=True).strip(),
+              "selected_run": selected_run, "selection": "unique exact-source and owned-plan match, independent of latest.json",
+              "checked_base": os.environ.get("CHECKED_BASE_SHA"),
+              "restored_actions_cache_key": os.environ.get("RESTORED_ACTIONS_CACHE_KEY"),
+              "portable_restore_outcome": os.environ.get("PORTABLE_RESTORE_OUTCOME"),
+              "producer": {key: os.environ.get(key) for key in (
+                  "GITHUB_REPOSITORY", "GITHUB_RUN_ID", "GITHUB_RUN_ATTEMPT", "GITHUB_SHA",
+                  "GITHUB_WORKFLOW_SHA", "GITHUB_WORKFLOW_REF", "GITHUB_REF", "GITHUB_EVENT_NAME")},
+              "files": inventory, "borrowed_binary_files_included": False,
+              "acceptance": "Raw compiler evidence only; independent declaration-origin, recursive-axiom and original-contract review required",
+          }
+          (destination / "manifest.json").write_text(json.dumps(manifest, indent=2, sort_keys=True) + "\n")
+          print(json.dumps({"path": str(destination), "files": len(inventory), "build_status": build_status}), flush=True)
+          PY
+      # Save the small complete owned packet before any large cache transfer.
+      - name: Upload bounded owned evidence on success or failure
+        if: always() && steps.evidence.outcome == 'success'
+        uses: actions/upload-artifact@v4
+        with:
+          name: continuation-limit-uniqueness-268b-${{ github.run_id }}-${{ github.run_attempt }}
+          path: .lean-ci/limit-evidence-268b
+          include-hidden-files: true
+          compression-level: 6
+          retention-days: 30
+          if-no-files-found: error
+      - name: Preserve incremental progress after evidence upload
+        if: always() && steps.cache-key.outcome == 'success' && steps.build.outcome != 'skipped'
+        uses: actions/cache/save@v4
+        with:
+          path: .lean-ci/cache
+          key: lean-v1-${{ steps.cache-key.outputs.key }}-limit268b-${{ github.sha }}-${{ github.run_attempt }}
+      - name: Package a standard portable checkpoint
+        if: always() && steps.cache-key.outcome == 'success' && steps.build.outcome != 'skipped'
+        run: |
+          python3 tools/lean/ci.py pack .lean-ci/checkpoint.tar.gz
+          cd .lean-ci
+          sha256sum checkpoint.tar.gz > checkpoint.sha256
+      - name: Upload the standard checkpoint after bounded evidence
+        if: always() && steps.cache-key.outcome == 'success' && steps.build.outcome != 'skipped'
+        uses: actions/upload-artifact@v4
+        with:
+          name: lean-checkpoint-${{ github.run_attempt }}
+          path: |
+            .lean-ci/checkpoint.tar.gz
+            .lean-ci/checkpoint.sha256
+          include-hidden-files: true
+          compression-level: 0
+          retention-days: 14
+          if-no-files-found: error

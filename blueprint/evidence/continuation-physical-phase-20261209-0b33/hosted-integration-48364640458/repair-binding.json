@@ -1,0 +1,70 @@
+{
+  "base_source_commit": "55298c78c94b60b89939cfc04d63422f65ec45b4",
+  "path": "JainFirst/Unconditional/ContinuationPhysicalPhase/PhysicalPullback.lean",
+  "old_blob_sha": "64e54bf01365b5d12a6e5c13cea10f73e62a03ad",
+  "old_source_sha256": "c2c2305e29e4d64aa8ec8b6325288f5fcca56b4f78d5bb458e4eff3d95fd3120",
+  "new_source_sha256": "d907b97730310a8b00def7f4919370c1ba9296fdf5633b8c676ed950ea4f5831",
+  "changes": [
+    "Retain the original declared hsource and hgraph certificate parameters with include, since Lean otherwise omits proof-only section variables.",
+    "Unfold the original Floer.openStrip definition in the three shift-height conversions.",
+    "Expose the original C.symm integrand before rewriting its actual C.left_inv identity at fibre zero."
+  ],
+  "heads": [
+    {
+      "name": "reference_centre_in_phaseDomain",
+      "header_sha256": "bd81621955cae709d8626a2b419405ec1282b54c86362e15aaaa72ba5dead1a3"
+    },
+    {
+      "name": "reference_physicalPhase_at_centre",
+      "header_sha256": "17740ace8830e31b49287565de771e3f869a4680c412c978c1aeae584962416c"
+    },
+    {
+      "name": "reference_physicalPhase_continuous_near_centre",
+      "header_sha256": "8664383e2ccb893b6c22d2ddccea03073372c5b6a5fba7b2aa9485ae0b0dab99"
+    },
+    {
+      "name": "physicalPhase_pullback_of_reference_tube",
+      "header_sha256": "e6a90abd18b023a0687ea48c1f44ecc7afcad7b041e047b7b7992e4386df5c73"
+    }
+  ],
+  "textual_headers_identical": true,
+  "imports_identical": true,
+  "new_heads": [],
+  "removed_heads": [],
+  "explicit_scope_change": "include hsource hgraph restores the two previously declared chart-certificate parameters, needed by proof bodies and already supplied by current callers; no equality claim is made to an earlier failed elaborated signature.",
+  "original_certificates": [
+    "hsource : C.source = Floer.openStrip ×ˢ ball (0 : E) S.radius",
+    "hgraph : (C : Point × E → Point × M) = augmentedTube S"
+  ],
+  "existing_external_callers": {
+    "path": "JainFirst/Unconditional/ContinuationPhysicalPhase/ReferencePhase.lean",
+    "source_commit": "55298c78c94b60b89939cfc04d63422f65ec45b4",
+    "blob_sha": "3d8d9a4718bbedfb115b98dba854fb247c9a068c",
+    "source_sha256": "fac4805bbfb80c8459366010df8d08985b221ae9179193476014868107ec6cfb",
+    "sites": [
+      {
+        "line": 97,
+        "text": "  apply reference_centre_in_phaseDomain D.test S D.chart\n    D.chart_source D.chart_graph a₀\n  intro z hz"
+      },
+      {
+        "line": 104,
+        "text": "  apply reference_physicalPhase_at_centre D.test S D.chart\n    D.chart_source D.chart_graph a₀\n  intro z hz"
+      },
+      {
+        "line": 154,
+        "text": "  physicalPhase_pullback_of_reference_tube D.test S D.chart D.chart_source D.chart_graph a₀\n    hδ T a e hradius (fun z hz ↦ hplateau z (D.test_support hz)) x hx\n"
+      }
+    ]
+  },
+  "existing_internal_caller": "reference_physicalPhase_continuous_near_centre already applies reference_centre_in_phaseDomain K S C hsource hgraph a₀ m hcentre.",
+  "mathematical_scope": [
+    "The chart is still the actual full-radius reference augmented-tube chart.",
+    "The phase domain, phase function, shifts, radius equality, whole-ball comparison and quantification over every x in T.region are unchanged.",
+    "The pullback still equals K.sourceFunctional hδ a e.toContinuousLinearEquiv x on the original weighted source.",
+    "The final paper contract and its producer hypotheses are unchanged; these chart certificates are already contained in the original reference record and are supplied at its helper applications."
+  ],
+  "status": "Source-only repair proposal; no Lean run, fresh acceptance or audit acceptance is claimed.",
+  "local_file": "/workspace/scratch/0b330a20fc20/physical-pullback-repair/PhysicalPullback.lean",
+  "compiler_ownership": "Parent/build agent; this worker did not run a compiler.",
+  "ref_policy": "Prepared immutable helper commit only; no branch ref is updated by this save."
+}

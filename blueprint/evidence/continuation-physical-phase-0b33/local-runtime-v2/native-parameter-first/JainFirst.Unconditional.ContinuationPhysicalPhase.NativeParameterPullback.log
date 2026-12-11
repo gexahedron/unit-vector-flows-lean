@@ -1,0 +1,37 @@
+/home/agent/jain-0b33-validation/source/JainFirst/Unconditional/ContinuationPhysicalPhase/NativeParameterPullback.lean:118:77: error: Invalid field notation: Identifier or numeral expected
+/home/agent/jain-0b33-validation/source/JainFirst/Unconditional/ContinuationPhysicalPhase/NativeParameterPullback.lean:112:59: error: unsolved goals
+α β E : Type
+inst✝⁸ : TopologicalSpace α
+inst✝⁷ : TopologicalSpace β
+inst✝⁶ : NormedAddCommGroup E
+inst✝⁵ : NormedSpace ℝ E
+inst✝⁴ : CompleteSpace E
+planes : α → Bool → ℝ → Submodule ℝ E
+f : β → α
+hf : Continuous[inst✝⁷, inst✝⁸] f
+b : β
+G : ContinuousWeightedSourceGaugeFamily planes (f b)
+H M : Type
+inst✝³ : TopologicalSpace H
+I : ModelWithCorners ℝ E H
+inst✝² : MetricSpace M
+inst✝¹ : ChartedSpace H M
+inst✝ : IsManifold I ∞ M
+δ : ℝ
+T : (a : α) → SpatialStripTube I δ (planes a)
+hδ : 0 ≤ δ
+N : Set ↑G.neighborhood
+ρ : ℝ
+hnative : ContinuousOn (fun p => (T ↑p.1).map (((G.gauge p.1).sourceEquiv δ hδ 4) p.2)) (N ×ˢ closedBall 0 ρ)
+k : ↑(ContinuousWeightedSourceGaugeFamily.pullbackParameters f hf b G).neighborhood × ↥(StripW1p δ (planes (f b)) 4) →
+  ↑G.neighborhood × ↥(StripW1p δ (planes (f b)) 4) :=
+  fun p => (nativeGaugeParameterInclusion f hf b G p.1, p.2)
+hk : Continuous[instTopologicalSpaceProd, instTopologicalSpaceProd] k
+hmaps : MapsTo k ((nativeGaugeParameterInclusion f hf b G ⁻¹' N) ×ˢ closedBall 0 ρ) (N ×ˢ closedBall 0 ρ)
+h :
+  ContinuousOn ((fun p => (T ↑p.1).map (((G.gauge p.1).sourceEquiv δ hδ 4) p.2)) ∘ k)
+    ((nativeGaugeParameterInclusion f hf b G ⁻¹' N) ×ˢ closedBall 0 ρ)
+p : ↑(ContinuousWeightedSourceGaugeFamily.pullbackParameters f hf b G).neighborhood × ↥(StripW1p δ (planes (f b)) 4)
+_hp : p ∈ (nativeGaugeParameterInclusion f hf b G ⁻¹' N) ×ˢ closedBall 0 ρ
+⊢ (T (f ↑p.1)).map (((G.gauge (nativeGaugeParameterInclusion f hf b G p.1)).sourceEquiv δ hδ 4) p.2) =
+    (T (f ↑p.1)).map (((G.gauge (nativeGaugeParameterInclusion f hf b G p.1)).sourceEquiv δ hδ 4) p.2)

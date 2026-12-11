@@ -1,0 +1,95 @@
+{
+  "actual_corrected_review_executed": false,
+  "changed_requirement": "Replace mistaken all-dependency-fields-definition expectation with twelve exact source-justified imported-view kinds; retain each owner/name/type/coverage check and add source hashes/inventory equality.",
+  "defining_project_sources_sha256": {
+    "JainFirst/Floer/ContinuationCore.lean": "c2294d791b65eaff5c7777537f5ffac9c66f037791c9866258ea1909648012a6",
+    "JainFirst/Unconditional/ContinuationSmoothRecovery/Interfaces.lean": "0a39045d0061d40e3a1eb712d28db8bdcc6c62a30fe8a78a2213375ae41aa908"
+  },
+  "emitted_field_record_sha256": "f8a88dee32848f2adb2cbd0d9d075032655dc533e5a5c8ba866c789715f78b36",
+  "exact_dependency_field_view_kinds": {
+    "JainFirst.Floer.ContinuationStrip.atInput": "axiom",
+    "JainFirst.Floer.ContinuationStrip.atLower": "axiom",
+    "JainFirst.Floer.ContinuationStrip.atOutput": "axiom",
+    "JainFirst.Floer.ContinuationStrip.atUpper": "axiom",
+    "JainFirst.Floer.ContinuationStrip.equation": "axiom",
+    "JainFirst.Floer.ContinuationStrip.finiteEnergy": "axiom",
+    "JainFirst.Floer.ContinuationStrip.map": "definition",
+    "JainFirst.Floer.ContinuationStrip.smooth": "axiom",
+    "JainFirst.Unconditional.ContinuationSmoothRecovery.RecoveredMap.boundary": "axiom",
+    "JainFirst.Unconditional.ContinuationSmoothRecovery.RecoveredMap.ends": "axiom",
+    "JainFirst.Unconditional.ContinuationSmoothRecovery.RecoveredMap.limits": "axiom",
+    "JainFirst.Unconditional.ContinuationSmoothRecovery.RecoveredMap.smooth": "axiom"
+  },
+  "exact_diff_sha256": "2a6e2f161817cf51e8149e421bca7d4a0144f19ffa12b4c62013b6bdd28176f5",
+  "field_definition_lines": {
+    "JainFirst.Floer.ContinuationStrip.atInput": 79,
+    "JainFirst.Floer.ContinuationStrip.atLower": 80,
+    "JainFirst.Floer.ContinuationStrip.atOutput": 78,
+    "JainFirst.Floer.ContinuationStrip.atUpper": 81,
+    "JainFirst.Floer.ContinuationStrip.equation": 83,
+    "JainFirst.Floer.ContinuationStrip.finiteEnergy": 87,
+    "JainFirst.Floer.ContinuationStrip.map": 77,
+    "JainFirst.Floer.ContinuationStrip.smooth": 82,
+    "JainFirst.Unconditional.ContinuationSmoothRecovery.RecoveredMap.boundary": 44,
+    "JainFirst.Unconditional.ContinuationSmoothRecovery.RecoveredMap.ends": 45,
+    "JainFirst.Unconditional.ContinuationSmoothRecovery.RecoveredMap.limits": 46,
+    "JainFirst.Unconditional.ContinuationSmoothRecovery.RecoveredMap.smooth": 43
+  },
+  "original_declaration_kind_rule": "Prop-valued structure fields are generated thmDecl; the single map data field is generated defnDecl. Normal imported theorem signatures are represented by axiomInfo under module visibility.",
+  "original_frozen_reviewer_sha256": "79ec6fd7e6a0bb636a12f2afb723b211b87581aea512a6d10d021697bbfa8613",
+  "owned_audit_observation": {
+    "declarations": 217,
+    "kind_counts": {
+      "definition": 138,
+      "theorem": 79
+    },
+    "recursive_axiom_union": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "preserved_initial_rejection_sha256": "bae5128086169729d5c8c0b35b47f56faf552424d6c00c10d0e5d23a430e8d71",
+  "primary_lean_sources": {
+    "Lean/AddDecl.lean": {
+      "excerpt": "101: /--\n102: Records that `declName` is about to be added as a declaration of kind `kind` that is exported as a\n103: different kind; see `getOriginalConstKind?`. `addDecl` does this by itself, so this function is\n104: needed only where `addDecl` is run on a different environment branch, in order to make the\n105: information available on the current branch early.\n106: -/\n107: def recordOriginalConstKind (env : Environment) (declName : Name) (kind : ConstantKind) :\n108:     Environment :=\n109:   privateConstKindsExt.insert env declName kind\n110: \n111: private def addDeclCore (decl : Declaration) (forceExpose : Bool) : CoreM Unit :=\n112:   withTraceNode `addDecl (fun _ => return m!\"adding declarations {decl.getNames}\") do\n113:   -- register namespaces for newly added constants; this used to be done by the kernel itself\n114:   -- but that is incompatible with moving it to a separate task\n115:   -- NOTE: we do not use `getTopLevelNames` here so that inductive types are registered as\n116:   -- namespaces\n117:   modifyEnv (decl.getNames.foldl registerNamePrefixes)\n118: \n119:   -- convert `Declaration` to `ConstantInfo` to use as a preliminary value in the environment until\n120:   -- kernel checking has finished; not all cases are supported yet\n121:   let mut exportedInfo? := none\n122:   let (name, info, kind) \u2190 match decl with\n123:     | .thmDecl thm =>\n124:       if !forceExpose && (\u2190 getEnv).header.isModule then\n125:         trace[addDecl] \"exporting theorem {thm.name} as axiom\"\n126:         exportedInfo? := some <| .axiomInfo { thm with isUnsafe := false }\n127:       pure (thm.name, .thmInfo thm, .thm)\n128:     | .defnDecl defn | .mutualDefnDecl [defn] =>\n129:       if !forceExpose && (\u2190 getEnv).header.isModule && !(\u2190 getEnv).isExporting then\n130:         trace[addDecl] \"exporting definition {defn.name} as axiom\"\n131:         exportedInfo? := some <| .axiomInfo { defn with isUnsafe := defn.safety != .safe }\n132:       pure (defn.name, .defnInfo defn, .defn)\n133:     | .opaqueDecl op =>\n134:       if !forceExpose && (\u2190 getEnv).header.isModule && !(\u2190 getEnv).isExporting then\n135:         trace[addDecl] \"exporting opaque {op.name} as axiom\"\n136:         exportedInfo? := some <| .axiomInfo { op with }\n137:       pure (op.name, .opaqueInfo op, .opaque)\n138:     | .axiomDecl ax => pure (ax.name, .axiomInfo ax, .axiom)",
+      "line_range_inclusive": [
+        101,
+        138
+      ],
+      "path": "/home/agent/jain-0b33-toolchain/src/lean/Lean/AddDecl.lean",
+      "sha256": "3f2b3533d8cb6bf37ec3d8de79cc0b187c1aa12742aaad1903d231429fe8b676"
+    },
+    "Lean/Meta/Structure.lean": {
+      "excerpt": "89:             let resultType := ctorType.bindingDomain!.consumeTypeAnnotations\n90:             let isProp \u2190 isProp resultType\n91:             if isPredicate && !isProp then\n92:               throwErrorAt ref \"\\\n93:                 failed to generate projection `{projName}` for the 'Prop'-valued type `{.ofConstName n}`, \\\n94:                 field must be a proof, but it has type\\\n95:                 {indentExpr resultType}\"\n96:             let projType := lctx.mkForall projArgs resultType\n97:             let projType := projType.inferImplicit indVal.numParams (considerRange := true)\n98:             let projType := projType.updateForallBinderInfos paramInfoOverrides\n99:             let projVal := lctx.mkLambda projArgs <| Expr.proj n i self\n100:             let cval : ConstantVal := { name := projName, levelParams := indVal.levelParams, type := projType }\n101:             withRef ref do\n102:               if isProp then\n103:                 let env \u2190 getEnv\n104:                 addDecl <|\n105:                   if env.hasUnsafe projType || env.hasUnsafe projVal then\n106:                     -- Theorems cannot be unsafe, using opaque instead.\n107:                     Declaration.opaqueDecl { cval with value := projVal, isUnsafe := true }\n108:                   else\n109:                     Declaration.thmDecl { cval with value := projVal }\n110:               else\n111:                 let decl \u2190 mkDefinitionValInferringUnsafe projName indVal.levelParams projType projVal ReducibilityHints.abbrev\n112:                 -- Projections have special compiler support. No need to compile.\n113:                 addDecl <| Declaration.defnDecl decl\n114:                 -- Recall: we want instance projections to be in \"reducible canonical form\"\n115:                 if !instImplicit then\n116:                   setReducibleAttribute projName\n117:             modifyEnv fun env => addProjectionFnInfo env projName ctorVal.name indVal.numParams i instImplicit",
+      "line_range_inclusive": [
+        89,
+        117
+      ],
+      "path": "/home/agent/jain-0b33-toolchain/src/lean/Lean/Meta/Structure.lean",
+      "sha256": "194a1e7dc694103bf64fc3c90f3297a7df04c0d2a99ddc0a5acc26e21e213a2d"
+    },
+    "Lean/Util/CollectAxioms.lean": {
+      "excerpt": "30: Collect axioms reachable from constant `c`, using `extFind?` to look up pre-computed axioms\n31: for imported declarations. Results are cached in `State.seen`.\n32: \n33: When processing a constant not found in `extFind?` or the cache, the function temporarily\n34: clears the axiom accumulator, recurses into the constant's dependencies, caches the result\n35: in `seen`, and merges the collected axioms back.\n36: -/\n37: partial def collect\n38:     (extFind? : Environment \u2192 Name \u2192 Option (Array Name))\n39:     (c : Name) : M Unit := do\n40:   let env \u2190 read\n41:   -- Check extension for pre-computed axioms (imported declarations)\n42:   if let some axs := extFind? env c then\n43:     modify fun s => { s with axioms := insertArray s.axioms axs, seen := s.seen.insert c axs }\n44:     return\n45:   -- Check local cache\n46:   let s \u2190 get\n47:   if let some axs := s.seen.find? c then\n48:     modify fun s => { s with axioms := insertArray s.axioms axs }\n49:     return\n50:   -- Recurse: temporarily clear axioms to isolate this constant's contribution.\n51:   -- Insert sentinel to prevent infinite recursion (e.g., inductives \u2194 constructors).\n52:   let savedAxioms := s.axioms\n53:   modify fun s => { s with axioms := {}, seen := s.seen.insert c #[] }\n54:   let collectExpr (e : Expr) : M Unit := e.getUsedConstants.forM (collect extFind?)\n55:   -- Take constants from the kernel env, which may differ from the elab env for (async) errors.\n56:   match env.checked.get.find? c with\n57:   | some (.axiomInfo v)  =>\n58:       modify fun s => { s with axioms := s.axioms.insert c }\n59:       collectExpr v.type\n60:   | some (.defnInfo v)   => collectExpr v.type *> collectExpr v.value\n61:   | some (.thmInfo v)    => collectExpr v.type *> collectExpr v.value\n62:   | some (.opaqueInfo v) => collectExpr v.type *> collectExpr v.value\n63:   | some (.quotInfo _)   => pure ()\n64:   | some (.ctorInfo v)   => collectExpr v.type\n65:   | some (.recInfo v)    => collectExpr v.type\n66:   | some (.inductInfo v) => collectExpr v.type *> v.ctors.forM (collect extFind?)",
+      "line_range_inclusive": [
+        30,
+        66
+      ],
+      "path": "/home/agent/jain-0b33-toolchain/src/lean/Lean/Util/CollectAxioms.lean",
+      "sha256": "b39bd22253a76816ee6d24284e69674d0b491be343fd71f9ee9376833d1485f6"
+    }
+  },
+  "proposed_reviewer": "review_hosted_evidence_a822_v4_projection_view.py",
+  "proposed_reviewer_sha256": "956bbcc5466972cf7f6f750b6aebc06dddc8b28a63196bdac6cdb89e8324f9f2",
+  "publication_or_compiler_execution": false,
+  "schema": "jain-a822-imported-projection-reviewer-correction-v4",
+  "status": "proposed-narrow-correction-pending-independent-review",
+  "unchanged_requirements": [
+    "every owned-origin declaration rejects kind axiom",
+    "every owned declaration recursive axioms subset propext/Classical.choice/Quot.sound",
+    "all13 fresh receipts",
+    "unchanged source,actual-import and output inventories",
+    "44public/10contract/12field/12origin exactcoverage and actualrenderings",
+    "all summary count and fingerprint checks"
+  ]
+}

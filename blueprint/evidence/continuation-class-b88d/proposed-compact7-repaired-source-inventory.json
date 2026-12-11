@@ -1,0 +1,1296 @@
+{
+  "schema": "b88d-compact7-f1b-repaired-source-inventory-v1",
+  "status": "SOURCE-ONLY third compact7 candidate after two section-context repairs; strict retry required",
+  "repository": "gexahedron/unit-vector-flows-lean",
+  "action": "continuation-maps--level-class-conservation",
+  "base_source_commit": "f1b112ff9d56ec244607516f6e6c9db3b263b97c",
+  "base_source_tree": "4882f8ab20d8b9272c28ef81f2e0e04de975e6ba",
+  "accepted_boundary_reference": "7bd8abac044f4008f488a1380500a4e2936aa608",
+  "counts": {
+    "implementation_origins": 7,
+    "required_public_theorems": 18,
+    "required_public_definitions": 0,
+    "required_public_inductives": 0,
+    "private_source_theorems": 2,
+    "private_source_definitions": 0,
+    "requested_fresh_roots_including_audit": 8,
+    "source_utf8_bytes": 97744,
+    "direct_repository_boundary_imports": 22,
+    "direct_package_imports": 0
+  },
+  "topological_order": [
+    "JainFirst.Unconditional.ContinuationLevelClass.OriginalCompactPlaneOccupiedUniform",
+    "JainFirst.Unconditional.ContinuationLevelClass.CompactOriginalSignedOccupiedUniform",
+    "JainFirst.Unconditional.ContinuationLevelClass.CompactOriginalPlaneReadoutSources",
+    "JainFirst.Unconditional.ContinuationLevelClass.CompactOriginalGraphInput",
+    "JainFirst.Unconditional.ContinuationLevelClass.CompactOriginalPlaneVacantWholeMark",
+    "JainFirst.Unconditional.ContinuationLevelClass.CompactOriginalAttachmentAtom",
+    "JainFirst.Unconditional.ContinuationLevelClass.CompactOriginalSignedVacantWholeMark"
+  ],
+  "modules": [
+    {
+      "module": "JainFirst.Unconditional.ContinuationLevelClass.OriginalCompactPlaneOccupiedUniform",
+      "path": "JainFirst/Unconditional/ContinuationLevelClass/OriginalCompactPlaneOccupiedUniform.lean",
+      "draft_path": "blueprint/evidence/continuation-class-b88d/drafts/OriginalCompactPlaneOccupiedUniform.uncompiled.lean.txt",
+      "sha": "3b46c2495089f092fe7949bfc0f485cc2bde7d9e",
+      "source_sha256": "4275c54af8559bf362d68b552b428a7c0306ffd24be10557d8fd733fda6f8425",
+      "source_bytes": 13038,
+      "lines": 254,
+      "public_heads": [
+        "JainFirst.Unconditional.ContinuationBubbles.compact_local_datum_native_plane_open_windows",
+        "JainFirst.Unconditional.ContinuationBubbles.compact_selected_ordered_plane_ghosts_locally_uniform",
+        "JainFirst.Unconditional.ContinuationBubbles.compact_actual_ordered_plane_ghosts_locally_uniform"
+      ],
+      "public_declarations": [
+        {
+          "private": false,
+          "kind": "theorem",
+          "name": "JainFirst.Unconditional.ContinuationBubbles.compact_local_datum_native_plane_open_windows",
+          "line": 50,
+          "source_header": "theorem compact_local_datum_native_plane_open_windows\n    {σ : ℕ → ℕ} {s : ℕ → ℝ} {Dloc : ContinuationData Ω} {q : R2}\n    (hData : CompactBubbleLocalDatum u σ s Dloc q)\n    {c : ℕ → ℂ} {ρ : ℕ → ℝ}\n    (hc : Tendsto c atTop (𝓝 (LInv q)))\n    (hρ₀ : Tendsto ρ atTop (𝓝 0))\n    (hClear : ∀ᶠ n in atTop, ball (c n) (ρ n) ⊆ OpenC) :\n    Nonempty (NativePackedPlaneOpenWindows Dloc u σ s q univ c ρ)"
+        },
+        {
+          "private": false,
+          "kind": "theorem",
+          "name": "JainFirst.Unconditional.ContinuationBubbles.compact_selected_ordered_plane_ghosts_locally_uniform",
+          "line": 121,
+          "source_header": "theorem compact_selected_ordered_plane_ghosts_locally_uniform\n    {σ : ℕ → ℕ} {s : ℕ → ℝ} {Dloc : ContinuationData Ω} {q : R2}\n    (hData : CompactBubbleLocalDatum u σ s Dloc q)\n    {c : ℕ → ℂ} (hc : Tendsto c atTop (𝓝 (LInv q)))\n    {m : ℕ} (w : Fin (m+1) → ℕ → ℝ)\n    (hw : ∀ i n, 0 < w i n)\n    (hw₀ : ∀ i, Tendsto (w i) atTop (𝓝 0))\n    (hRadial : ∀ i j, i < j → RadialBelow (w i) (w j))\n    (hClear : ∀ᶠ n in atTop, ball (c n) (w (Fin.last m) n) ⊆ OpenC)\n    (F : InteriorNeckMiddleIndex m → Finset ℂ) {x y : X}\n    (R : NativeInteriorOrderedMarkReadout\n      (selectedBubbleWindowMap u σ s) c w univ x y F)\n    (hMass : ∀ (i : InteriorNeckMiddleIndex m) T,\n      IsCompact T → T ⊆ (F i : Set ℂ)ᶜ →\n      Tendsto (fun n ↦ ∫ z in T, (w i.1 n)^2 *\n        selectedShiftedBubbleDensity u σ s n\n          (planeRescale (c n) (w i.1 n) z)) atTop (𝓝 0)) :\n    ∀ i : InteriorNeckMiddleIndex m,\n      TendstoLocallyUniformlyOn\n        (fun n z ↦ selectedBubbleWindowMap u σ s n\n          (L (planeRescale (c n) (w i.1 n) z)))\n        (fun _ ↦ R.mark i.1) atTop (F i : Set ℂ)ᶜ"
+        },
+        {
+          "private": false,
+          "kind": "theorem",
+          "name": "JainFirst.Unconditional.ContinuationBubbles.compact_actual_ordered_plane_ghosts_locally_uniform",
+          "line": 169,
+          "source_header": "theorem compact_actual_ordered_plane_ghosts_locally_uniform\n    (g : FrozenPayloadRootGap D' p (fun _ ↦ L₀) (fun _ ↦ L₁) (fun _ ↦ univ))\n    {P : PhysicalAffinePacking u g.η N}\n    (Q : FrozenPayloadPackingTrimmed D' p (fun _ ↦ L₀) (fun _ ↦ L₁) (fun _ ↦ univ) P)\n    (R : FrozenPayloadTrimmedPackingRetains Q₀ Q)\n    {level : ι → Fin nLevels} {a : Fin nLevels → ℕ → ℝ}\n    (hMax : FrozenPayloadActualMapPackingCardMaximal Q₀ g level a N)\n    (hActual : FrozenPayloadPackingActualMaps level a R)\n    {loCut hiCut : ℝ} (hCut : loCut ≤ hiCut) {Pminus Pplus : StripData Ω}\n    (hNeg : D.ExactOnStripData Pminus (Iic loCut))\n    (hPos : D.ExactOnStripData Pplus (Ici hiCut))\n    (inner : Fin N) {m : ℕ}\n    (w : Fin (m+1) → ℕ → ℝ) (hw : ∀ i n, 0 < w i n)\n    (hw₀ : ∀ i, Tendsto (w i) atTop (𝓝 0))\n    (hRadial : ∀ i j, i < j → RadialBelow (w i) (w j))\n    (hW0 : w 0 = fun n ↦ |P.scale inner n|)\n    (F : InteriorNeckMiddleIndex m → Finset ℂ) (hF0 : ∀ i, (0 : ℂ) ∈ F i)\n    (hAd : ∀ (i : InteriorNeckMiddleIndex m) j q, q ∈ P.attachment j →\n      Tendsto (fun n ↦ (P.center inner n-P.center j n)/(P.scale j n : ℂ)) atTop (𝓝 q) →\n      Tendsto (fun n ↦ P.scale inner n/P.scale j n) atTop (𝓝 0) →\n      Tendsto (fun n ↦ w i.1 n/P.scale j n) atTop (𝓝 0))\n    (hLens : ∀ (i : InteriorNeckMiddleIndex m) T,\n      IsCompact T → Disjoint T (F i : Set ℂ) → ∀ k : ℕ,\n      ∀ᶠ n in atTop, Disjoint\n        (physicalBubbleFootprint (P.center inner n) (w i.1 n) T)\n        (oldNativeTrimUnion P.center P.scale P.domain P.attachment n k))\n    (hClear : ∀ᶠ n in atTop,\n      ball (P.center inner n-((a (level (Q.root inner)) ∘ R.select) n : ℂ))\n        (w (Fin.last m) n) ⊆ OpenC)\n    (hData : CompactBubbleLocalDatum u P.subsequence\n      (a (level (Q.root inner)) ∘ R.select) (D' (Q.root inner)) (p (Q.root inner)))\n    {B : ℝ} (hB : ∀ᶠ n in atTop, (u (P.subsequence n)).energy ≤ B)\n    {x y : X}\n    (Rmark : NativeInteriorOrderedMarkReadout\n      (selectedBubbleWindowMap u P.subsequence (a (level (Q.root inner)) ∘ R.select))\n      (fun n ↦ P.center inner n-((a (level (Q.root inner)) ∘ R.select) n : ℂ))\n      w univ x y F) :\n    ∀ i : InteriorNeckMiddleIndex m,\n      TendstoLocallyUniformlyOn\n        (fun n z ↦ selectedBubbleWindowMap u P.subsequence\n          (a (level (Q.root inner)) ∘ R.select) n\n          (L (planeRescale\n            (P.center inner n-((a (level (Q.root inner)) ∘ R.select) n : ℂ))\n            (w i.1 n) z)))\n        (fun _ ↦ Rmark.mark i.1) atTop (F i : Set ℂ)ᶜ"
+        }
+      ],
+      "private_declarations": [],
+      "imports": [
+        {
+          "module": "JainFirst.Unconditional.ContinuationLevelClass.OriginalMovingPlaneOccupiedUniform",
+          "public": true,
+          "all": false
+        },
+        {
+          "module": "JainFirst.Unconditional.ContinuationBubbles.CompactBubbleOrderedGhostFencedReadout",
+          "public": true,
+          "all": false
+        },
+        {
+          "module": "JainFirst.Unconditional.ContinuationBubbles.CompactBubbleExtractionCases",
+          "public": false,
+          "all": true
+        }
+      ],
+      "guarded_axiom_heads": [
+        "JainFirst.Unconditional.ContinuationBubbles.compact_local_datum_native_plane_open_windows",
+        "JainFirst.Unconditional.ContinuationBubbles.compact_selected_ordered_plane_ghosts_locally_uniform",
+        "JainFirst.Unconditional.ContinuationBubbles.compact_actual_ordered_plane_ghosts_locally_uniform"
+      ],
+      "source_only": true,
+      "owner_dependencies": [],
+      "boundary_dependencies": [
+        "JainFirst.Unconditional.ContinuationLevelClass.OriginalMovingPlaneOccupiedUniform",
+        "JainFirst.Unconditional.ContinuationBubbles.CompactBubbleOrderedGhostFencedReadout",
+        "JainFirst.Unconditional.ContinuationBubbles.CompactBubbleExtractionCases"
+      ]
+    },
+    {
+      "module": "JainFirst.Unconditional.ContinuationLevelClass.CompactOriginalSignedOccupiedUniform",
+      "path": "JainFirst/Unconditional/ContinuationLevelClass/CompactOriginalSignedOccupiedUniform.lean",
+      "draft_path": "blueprint/evidence/continuation-class-b88d/drafts/CompactOriginalSignedOccupiedUniform.uncompiled.lean.txt",
+      "sha": "6ebd5a233e43b7ae4ac58e0e02ae85753ec286bc",
+      "source_sha256": "ecbc3659dd90e15336756952dbf4dbb75e2032ff2aea1969361ec6e7c9e496bc",
+      "source_bytes": 17897,
+      "lines": 318,
+      "public_heads": [
+        "JainFirst.Unconditional.ContinuationBubbles.compact_selected_occupied_boundary_lens_locally_uniform",
+        "JainFirst.Unconditional.ContinuationBubbles.compact_selected_ordered_boundary_ghosts_locally_uniform",
+        "JainFirst.Unconditional.ContinuationBubbles.CompactOriginalSignedRootCleanBands.ghosts_locally_uniform"
+      ],
+      "public_declarations": [
+        {
+          "private": false,
+          "kind": "theorem",
+          "name": "JainFirst.Unconditional.ContinuationBubbles.compact_selected_occupied_boundary_lens_locally_uniform",
+          "line": 51,
+          "source_header": "theorem compact_selected_occupied_boundary_lens_locally_uniform\n    (u : ℕ → ContinuationStrip D (fun _ ↦ L₀) (fun _ ↦ L₁) input output)\n    (σ : ℕ → ℕ) (shift : ℕ → ℝ) (D' : ContinuationData Ω) (top : Bool)\n    (hBrane : CompactRemovalBraneAt (if top then L₁ else L₀)) {p : R2}\n    (hp : p.2 = if top then 1 else 0)\n    (hData : CompactBubbleLocalDatum u σ shift D' p)\n    {c : ℕ → ℂ} (hc : Tendsto c atTop (𝓝 0))\n    (hcR : ∀ n, (c n).im = 0)\n    {d : ℕ → ℝ} (hd : ∀ n, 0 < d n) (hd₀ : Tendsto d atTop (𝓝 0))\n    (Z : Finset ℂ) {x : X}\n    (hVoid : ∀ T : Set ℂ, IsCompact T → T ⊆ HP \\ (Z : Set ℂ) →\n      Tendsto (fun n ↦ ∫ z in originalNeckProbeFootprint (boundarySourceAffine top p) (shift n)\n        (planeRescale (c n) (d n) '' T), continuationDensity D (u (σ n)).map z) atTop (𝓝 0))\n    (hVal : ∀ z ∈ HP \\ (Z : Set ℂ),\n      Tendsto (fun n ↦ selectedBubbleWindowMap u σ shift n\n        (boundarySourceAffine top p (planeRescale (c n) (d n) z))) atTop (𝓝 x)) :\n    TendstoLocallyUniformlyOn\n      (fun n z ↦ selectedBubbleWindowMap u σ shift n\n        (boundarySourceAffine top p (planeRescale (c n) (d n) z)))\n      (fun _ ↦ x) atTop (HP \\ (Z : Set ℂ))"
+        },
+        {
+          "private": false,
+          "kind": "theorem",
+          "name": "JainFirst.Unconditional.ContinuationBubbles.compact_selected_ordered_boundary_ghosts_locally_uniform",
+          "line": 243,
+          "source_header": "theorem compact_selected_ordered_boundary_ghosts_locally_uniform\n    (u : ℕ → ContinuationStrip D (fun _ ↦ L₀) (fun _ ↦ L₁) input output)\n    (σ : ℕ → ℕ) (shift : ℕ → ℝ) (D' : ContinuationData Ω) (top : Bool)\n    (hBrane : CompactRemovalBraneAt (if top then L₁ else L₀)) {p : R2}\n    (hp : p.2 = if top then 1 else 0)\n    (hData : CompactBubbleLocalDatum u σ shift D' p)\n    {c : ℕ → ℂ} (hc : Tendsto c atTop (𝓝 0)) (hcR : ∀ n, (c n).im = 0)\n    {m : ℕ} (width : Fin (m+1) → ℕ → ℝ)\n    (hw : ∀ k n, 0 < width k n) (hw₀ : ∀ k, Tendsto (width k) atTop (𝓝 0))\n    (Z : SignedBoundaryNeckMiddleIndex m → Finset ℂ) {x y : X}\n    (R : NativeSignedBoundaryOrderedMarkReadout (boundarySourceAffine top p)\n      (selectedBubbleWindowMap u σ shift) c width univ (if top then L₁ else L₀) x y Z)\n    (hVoid : ∀ k T, IsCompact T → T ⊆ HP \\ (Z k : Set ℂ) →\n      Tendsto (fun n ↦ ∫ z in originalNeckProbeFootprint (boundarySourceAffine top p) (shift n)\n        (planeRescale (c n) (width k.1 n) '' T),\n          continuationDensity D (u (σ n)).map z) atTop (𝓝 0)) :\n    ∀ k : SignedBoundaryNeckMiddleIndex m,\n      TendstoLocallyUniformlyOn\n        (fun n z ↦ selectedBubbleWindowMap u σ shift n\n          (boundarySourceAffine top p (planeRescale (c n) (width k.1 n) z)))\n        (fun _ ↦ R.mark k.1) atTop (HP \\ (Z k : Set ℂ))"
+        },
+        {
+          "private": false,
+          "kind": "theorem",
+          "name": "JainFirst.Unconditional.ContinuationBubbles.CompactOriginalSignedRootCleanBands.ghosts_locally_uniform",
+          "line": 273,
+          "source_header": "theorem CompactOriginalSignedRootCleanBands.ghosts_locally_uniform\n    {u : ℕ → ContinuationStrip D (fun _ ↦ L₀) (fun _ ↦ L₁) input output}\n    {δ : ℝ} {N : ℕ} {P : PhysicalAffinePacking u δ N}\n    {top : Bool} {p : R2} {shift : ℕ → ℝ} {c : ℕ → ℂ} {ε ρ : ℕ → ℝ}\n    (C : CompactOriginalSignedRootCleanBands P top p shift c ε ρ)\n    (D' : ContinuationData Ω)\n    (hBrane : CompactRemovalBraneAt (if top then L₁ else L₀))\n    (hp : p.2 = if top then 1 else 0)\n    (hData : CompactBubbleLocalDatum u P.subsequence shift D' p)\n    (hc : Tendsto c atTop (𝓝 0)) (hcR : ∀ n, (c n).im = 0)\n    (τ : ℕ → ℕ) (hτ : StrictMono τ) {x y : X}\n    (R : NativeSignedBoundaryOrderedMarkReadout (boundarySourceAffine top p)\n      (selectedBubbleWindowMap u (P.subsequence ∘ C.select ∘ τ) (shift ∘ C.select ∘ τ))\n      (c ∘ C.select ∘ τ) (fun k ↦ C.width k ∘ τ) univ (if top then L₁ else L₀) x y C.F) :\n    ∀ k : SignedBoundaryNeckMiddleIndex C.m,\n      TendstoLocallyUniformlyOn\n        (fun n z ↦ selectedBubbleWindowMap u (P.subsequence ∘ C.select ∘ τ)\n          (shift ∘ C.select ∘ τ) n\n          (boundarySourceAffine top p\n            (planeRescale (c (C.select (τ n))) (C.width k.1 (τ n)) z)))\n        (fun _ ↦ R.mark k.1) atTop (HP \\ (C.F k : Set ℂ))"
+        }
+      ],
+      "private_declarations": [],
+      "imports": [
+        {
+          "module": "JainFirst.Unconditional.ContinuationBubbles.BoundaryNeckBypassCompactOrderedZero",
+          "public": true,
+          "all": false
+        },
+        {
+          "module": "JainFirst.Unconditional.ContinuationBubbles.CompactBubbleOriginalRootOccupiedSignedData",
+          "public": true,
+          "all": false
+        },
+        {
+          "module": "JainFirst.Unconditional.ContinuationLevelClass.OriginalNativeSignedHalfDiscWholeMark",
+          "public": true,
+          "all": false
+        },
+        {
+          "module": "JainFirst.Unconditional.ContinuationLevelClass.OriginalRelativeHalfBallsAffine",
+          "public": true,
+          "all": false
+        },
+        {
+          "module": "JainFirst.StripBubble2Separation",
+          "public": false,
+          "all": true
+        }
+      ],
+      "guarded_axiom_heads": [
+        "JainFirst.Unconditional.ContinuationBubbles.compact_selected_occupied_boundary_lens_locally_uniform",
+        "JainFirst.Unconditional.ContinuationBubbles.compact_selected_ordered_boundary_ghosts_locally_uniform",
+        "JainFirst.Unconditional.ContinuationBubbles.CompactOriginalSignedRootCleanBands.ghosts_locally_uniform"
+      ],
+      "source_only": true,
+      "owner_dependencies": [],
+      "boundary_dependencies": [
+        "JainFirst.Unconditional.ContinuationBubbles.BoundaryNeckBypassCompactOrderedZero",
+        "JainFirst.Unconditional.ContinuationBubbles.CompactBubbleOriginalRootOccupiedSignedData",
+        "JainFirst.Unconditional.ContinuationLevelClass.OriginalNativeSignedHalfDiscWholeMark",
+        "JainFirst.Unconditional.ContinuationLevelClass.OriginalRelativeHalfBallsAffine",
+        "JainFirst.StripBubble2Separation"
+      ]
+    },
+    {
+      "module": "JainFirst.Unconditional.ContinuationLevelClass.CompactOriginalPlaneReadoutSources",
+      "path": "JainFirst/Unconditional/ContinuationLevelClass/CompactOriginalPlaneReadoutSources.lean",
+      "draft_path": "blueprint/evidence/continuation-class-b88d/drafts/CompactOriginalPlaneReadoutSources.uncompiled.lean.txt",
+      "sha": "26e3dbd6a34beb68a4b00c11e97579d237ffbde6",
+      "source_sha256": "578e4ea777da80937b60d480bf669e613b3a496318898f5223211d12d6852521",
+      "source_bytes": 17137,
+      "lines": 304,
+      "public_heads": [
+        "JainFirst.Unconditional.ContinuationBubbles.compact_original_plane_readout_with_sources_of_actual_maximality"
+      ],
+      "public_declarations": [
+        {
+          "private": false,
+          "kind": "theorem",
+          "name": "JainFirst.Unconditional.ContinuationBubbles.compact_original_plane_readout_with_sources_of_actual_maximality",
+          "line": 48,
+          "source_header": "theorem compact_original_plane_readout_with_sources_of_actual_maximality\n    (g : FrozenPayloadRootGap D' p (fun _ ↦ L₀) (fun _ ↦ L₁) (fun _ ↦ univ))\n    {P : PhysicalAffinePacking u g.η N}\n    (Q : FrozenPayloadPackingTrimmed D' p (fun _ ↦ L₀) (fun _ ↦ L₁) (fun _ ↦ univ) P)\n    (R : FrozenPayloadTrimmedPackingRetains Q₀ Q)\n    {level : ι → Fin nLevels} {a : Fin nLevels → ℕ → ℝ}\n    (hMax : FrozenPayloadActualMapPackingCardMaximal Q₀ g level a N)\n    (hActual : FrozenPayloadPackingActualMaps level a R)\n    {loCut hiCut : ℝ} (hCut : loCut ≤ hiCut) {Pminus Pplus : StripData Ω}\n    (hNeg : D.ExactOnStripData Pminus (Iic loCut)) (hPos : D.ExactOnStripData Pplus (Ici hiCut))\n    (inner : Fin N) {ρ : ℕ → ℝ} (hρ : ∀ᶠ n in atTop,0 < ρ n)\n    (hρ₀ : Tendsto ρ atTop (𝓝 0))\n    (hRatio : RadialBelow (fun n ↦ |P.scale inner n|) ρ)\n    (hHierarchy :\n      (¬ ∃ j, NativeAffineParent P.center P.scale P.attachment inner j) ∨\n      ∃ j, immediateNativeAncestor P inner j ∧\n        ∃ U : ℝ, ∀ᶠ n in atTop, ρ n ≤ U * |P.scale j n|)\n    (hClear : let s := a (level (Q.root inner)) ∘ R.select\n      ∀ᶠ n in atTop, ball (P.center inner n-(s n:ℂ)) (ρ n) ⊆ OpenC)\n    (hData : CompactBubbleLocalDatum u P.subsequence\n      (a (level (Q.root inner)) ∘ R.select) (D' (Q.root inner)) (p (Q.root inner)))\n    {B : ℝ} (hB : ∀ᶠ n in atTop,(u (P.subsequence n)).energy ≤ B)\n    {x y : X} {parent child : ℝ → X}\n    (hParent : Tendsto parent (𝓝[>] (0:ℝ)) (𝓝 x)) (hChild : Tendsto child atTop (𝓝 y))\n    {rParent rChild : ℝ} (hrParent : 0 < rParent)\n    (hOut : ∀ t ∈ Ioo (0:ℝ) rParent,\n      let s := a (level (Q.root inner)) ∘ R.select\n      Tendsto (fun n ↦ selectedBubbleWindowMap u P.subsequence s n\n        (L (P.center inner n-(s n:ℂ)+((ρ n*t:ℝ):ℂ)))) atTop (𝓝 (parent t)))\n    (hIn : ∀ t ≥ rChild,\n      let s := a (level (Q.root inner)) ∘ R.select\n      Tendsto (fun n ↦ selectedBubbleWindowMap u P.subsequence s n\n        (L (P.center inner n-(s n:ℂ)+((|P.scale inner n| * t:ℝ):ℂ)))) atTop (𝓝 (child t))) :\n    let root := Q.root inner\n    let s := a (level root) ∘ R.select\n    let c (n : ℕ) := P.center inner n-(s n:ℂ)\n    ∃ (sel : ℕ → ℕ) (m : ℕ) (width : Fin (m+1) → ℕ → ℝ)\n      (points : InteriorNeckMiddleIndex m → Fin N → Option ℂ)\n      (F : InteriorNeckMiddleIndex m → Finset ℂ),\n      StrictMono sel ∧ StrictMono (P.subsequence ∘ sel) ∧ 0 < m ∧\n      (∀ i n,0 < width i n) ∧\n      (∀ i,Tendsto (width i) atTop (𝓝 0)) ∧\n      (∀ i j,i < j → RadialBelow (width i) (width j)) ∧\n      width 0 = (fun n ↦ |P.scale inner (sel n)|) ∧\n      width (Fin.last m) = ρ ∘ sel ∧\n      (∀ i j,IntermediateLensOldChart (P.center inner ∘ sel) (P.center j ∘ sel)\n        (width i.1) (P.scale j ∘ sel) (P.attachment j) (points i j)) ∧\n      (∀ i z,z ∈ F i ↔ z = 0 ∨ ∃ j,points i j = some z) ∧\n      (∀ i T,IsCompact T → Disjoint T (F i : Set ℂ) → ∀ k : ℕ,∀ᶠ n in atTop,\n        Disjoint (physicalBubbleFootprint (P.center inner (sel n)) (width i.1 n) T)\n          (oldNativeTrimUnion P.center P.scale P.domain P.attachment (sel n) k)) ∧\n      (∀ i : InteriorNeckMiddleIndex m,\n        Tendsto (fun n ↦ P.scale inner (sel n)/width i.1 n) atTop (𝓝 0)) ∧\n      (∀ (i : InteriorNeckMiddleIndex m) j z,z ∈ P.attachment j →\n        Tendsto (fun n ↦ (P.center inner (sel n)-P.center j (sel n))/\n          (P.scale j (sel n):ℂ)) atTop (𝓝 z) →\n        Tendsto (fun n ↦ P.scale inner (sel n)/P.scale j (sel n)) atTop (𝓝 0) →\n        Tendsto (fun n ↦ width i.1 n/P.scale j (sel n)) atTop (𝓝 0)) ∧\n      (∀ (i : Fin m) (d : ℕ → ℝ),(∀ᶠ n in atTop,d n ≠ 0) →\n        RadialBelow (width i.castSucc) d → RadialBelow d (width i.succ) →\n        ∀ j,RadialBelow (nativeRadialDistance (fun j ↦ P.center j ∘ sel) inner j\n          (fun n ↦ |P.scale inner (sel n)|)) d ∨\n          RadialBelow d (nativeRadialDistance (fun j ↦ P.center j ∘ sel) inner j\n            (fun n ↦ |P.scale inner (sel n)|))) ∧\n      CompactBubbleLocalDatum u (P.subsequence ∘ sel) (s ∘ sel) (D' root) (p root) ∧\n      (∀ i,∀ᶠ n in atTop,MapsTo L (ball (c (sel n)) (width i n))\n        (L '' (OpenC ∩ ball (LInv (p root)) 1))) ∧\n      (∀ i T,IsCompact T → T ⊆ (F i : Set ℂ)ᶜ →\n        Tendsto (fun n ↦ ∫ z in T,(width i.1 n)^2 *\n          selectedShiftedBubbleDensity u (P.subsequence ∘ sel) (s ∘ sel) n\n            (planeRescale (c (sel n)) (width i.1 n) z)) atTop (𝓝 0)) ∧\n      ∃ mark : NativeInteriorOrderedMarkReadout\n        (selectedBubbleWindowMap u (P.subsequence ∘ sel) (s ∘ sel))\n        (c ∘ sel) width univ x y F,\n        ∀ i,mark.mark i = x"
+        }
+      ],
+      "private_declarations": [],
+      "imports": [
+        {
+          "module": "JainFirst.Unconditional.ContinuationBubbles.CompactBubbleOrderedGhostInteriorPhysicalChain",
+          "public": true,
+          "all": false
+        },
+        {
+          "module": "JainFirst.Unconditional.ContinuationLevelClass.OriginalOccupiedExceptionSources",
+          "public": true,
+          "all": false
+        }
+      ],
+      "guarded_axiom_heads": [
+        "JainFirst.Unconditional.ContinuationBubbles.compact_original_plane_readout_with_sources_of_actual_maximality"
+      ],
+      "source_only": true,
+      "owner_dependencies": [],
+      "boundary_dependencies": [
+        "JainFirst.Unconditional.ContinuationBubbles.CompactBubbleOrderedGhostInteriorPhysicalChain",
+        "JainFirst.Unconditional.ContinuationLevelClass.OriginalOccupiedExceptionSources"
+      ]
+    },
+    {
+      "module": "JainFirst.Unconditional.ContinuationLevelClass.CompactOriginalGraphInput",
+      "path": "JainFirst/Unconditional/ContinuationLevelClass/CompactOriginalGraphInput.lean",
+      "draft_path": "blueprint/evidence/continuation-class-b88d/drafts/CompactOriginalGraphInput.uncompiled.lean.txt",
+      "sha": "89c85976df9a62260d23841615fb520471aaf24f",
+      "source_sha256": "0d1e9bc8e9a32c1fd1429aea01a86f493a70ec30566ad4c5095930d175d2aa73",
+      "source_bytes": 11024,
+      "lines": 204,
+      "public_heads": [
+        "JainFirst.Unconditional.ContinuationBubbles.compact_central_identity_graph_input",
+        "JainFirst.Unconditional.ContinuationBubbles.compact_signed_identity_graph_input",
+        "JainFirst.Unconditional.ContinuationBubbles.compact_all_site_identity_graph_input",
+        "JainFirst.Unconditional.ContinuationBubbles.CompactActualForestPacking.identity_graph_input",
+        "JainFirst.Unconditional.ContinuationBubbles.compact_identity_selected_disc_closure"
+      ],
+      "public_declarations": [
+        {
+          "private": false,
+          "kind": "theorem",
+          "name": "JainFirst.Unconditional.ContinuationBubbles.compact_central_identity_graph_input",
+          "line": 69,
+          "source_header": "theorem compact_central_identity_graph_input\n    (u : ℕ → ContinuationStrip D (fun _ ↦ L₀) (fun _ ↦ L₁) input output)\n    (σ : ℕ → ℕ) (q : R2) :\n    SelectedBubbleGraphInput (hΩ).isNondegenerate D IdGraph\n      u σ (fun _ ↦ 0) (closedBall q 1) univ"
+        },
+        {
+          "private": false,
+          "kind": "theorem",
+          "name": "JainFirst.Unconditional.ContinuationBubbles.compact_signed_identity_graph_input",
+          "line": 81,
+          "source_header": "theorem compact_signed_identity_graph_input\n    {Pneg Ppos : StripData Ω} (F : CompactContinuationFamily (E := E) Pneg Ppos)\n    (b : HilbertParameters)\n    (u : ℕ → ContinuationStrip (F.family.data b) (fun _ ↦ L₀) (fun _ ↦ L₁) input output)\n    (σ : ℕ → ℕ) (a : ℕ → ℝ) (positive : Bool)\n    (ha : Tendsto a atTop (if positive then atTop else atBot)) (q : R2) :\n    SelectedBubbleGraphInput (hΩ).isNondegenerate\n      (ContinuationData.ofStripData (if positive then Ppos else Pneg)) IdGraph\n      u σ a (closedBall q 1) univ"
+        },
+        {
+          "private": false,
+          "kind": "theorem",
+          "name": "JainFirst.Unconditional.ContinuationBubbles.compact_all_site_identity_graph_input",
+          "line": 111,
+          "source_header": "theorem compact_all_site_identity_graph_input\n    {Pminus Pplus : StripData Ω}\n    (F : CompactContinuationFamily (E := E) Pminus Pplus) (b : HilbertParameters)\n    (u : ℕ → ContinuationStrip (F.family.data b) (fun _ ↦ L₀) (fun _ ↦ L₁) input output)\n    {δc δe B χ : ℝ}\n    (W : CompactForestLevelReadback Pminus Pplus u δc δe B χ)\n    (i : Fin (W.length+1)) (q : R2) :\n    SelectedBubbleGraphInput (hΩ).isNondegenerate (W.datum i) IdGraph\n      u W.ordered.subsequence (W.ordered.centre i) (closedBall q 1) univ"
+        },
+        {
+          "private": false,
+          "kind": "theorem",
+          "name": "JainFirst.Unconditional.ContinuationBubbles.CompactActualForestPacking.identity_graph_input",
+          "line": 133,
+          "source_header": "theorem CompactActualForestPacking.identity_graph_input\n    {Pminus Pplus : StripData Ω}\n    {u : ℕ → ContinuationStrip D (fun _ ↦ L₀) (fun _ ↦ L₁) input output}\n    {δc δe B χ : ℝ}\n    {W : CompactForestLevelReadback Pminus Pplus u δc δe B χ}\n    (A : CompactActualForestPacking W)\n    (F : CompactContinuationFamily (E := E) Pminus Pplus) (b : HilbertParameters)\n    (hD : D = F.family.data b) (i : Fin (W.length+1)) (q : R2) :\n    SelectedBubbleGraphInput (hΩ).isNondegenerate (W.datum i) IdGraph\n      u A.packing.subsequence (W.ordered.centre i ∘ A.τ ∘ A.retains.select)\n      (closedBall q 1) univ"
+        },
+        {
+          "private": false,
+          "kind": "theorem",
+          "name": "JainFirst.Unconditional.ContinuationBubbles.compact_identity_selected_disc_closure",
+          "line": 152,
+          "source_header": "theorem compact_identity_selected_disc_closure\n    (Dloc : ContinuationData Ω) {K : Set X} (hK : IsCompact K)\n    {q : R2} (top : Bool) {B : Set X} (hBrane : CompactRemovalBraneAt B) :\n    SelectedDiscClosure (hΩ).isNondegenerate Dloc IdGraph q K top B B"
+        }
+      ],
+      "private_declarations": [
+        {
+          "private": true,
+          "kind": "theorem",
+          "name": "JainFirst.Unconditional.ContinuationBubbles.compact_identity_graph_input_from_real_window",
+          "line": 50,
+          "source_header": "private theorem compact_identity_graph_input_from_real_window\n    (u : ℕ → ContinuationStrip D (fun _ ↦ L₀) (fun _ ↦ L₁) input output)\n    (σ : ℕ → ℕ) (a : ℕ → ℝ) (Dloc : ContinuationData Ω) (q : R2)\n    (hNative : ∀ᶠ n in atTop, ∀ z ∈ OpenC ∩ L ⁻¹' closedBall q 1,\n      LocalContinuationEquation Dloc (selectedBubbleWindowMap u σ a n) (L z) ∧\n        selectedShiftedBubbleDensity u σ a n z =\n          localContinuationDensity Dloc (selectedBubbleWindowMap u σ a n) (L z)) :\n    SelectedBubbleGraphInput (hΩ).isNondegenerate Dloc IdGraph\n      u σ a (closedBall q 1) univ"
+        }
+      ],
+      "imports": [
+        {
+          "module": "JainFirst.Unconditional.ContinuationBubbles.CompactBubbleAllSiteExtraction",
+          "public": true,
+          "all": false
+        },
+        {
+          "module": "JainFirst.Unconditional.ContinuationBubbles.PhysicalForestCylindricalPackedPlaneOrdered",
+          "public": true,
+          "all": false
+        },
+        {
+          "module": "JainFirst.Unconditional.ContinuationBubbles.CylindricalBubbleExtractionPhysicalCore",
+          "public": true,
+          "all": false
+        },
+        {
+          "module": "JainFirst.Unconditional.ContinuationBubbles.BoundaryFixedDisc",
+          "public": true,
+          "all": false
+        },
+        {
+          "module": "JainFirst.Unconditional.ContinuationBubbles.CompactBubbleExtractionCases",
+          "public": false,
+          "all": true
+        }
+      ],
+      "guarded_axiom_heads": [
+        "JainFirst.Unconditional.ContinuationBubbles.compact_central_identity_graph_input",
+        "JainFirst.Unconditional.ContinuationBubbles.compact_signed_identity_graph_input",
+        "JainFirst.Unconditional.ContinuationBubbles.compact_all_site_identity_graph_input",
+        "JainFirst.Unconditional.ContinuationBubbles.CompactActualForestPacking.identity_graph_input",
+        "JainFirst.Unconditional.ContinuationBubbles.compact_identity_selected_disc_closure"
+      ],
+      "source_only": true,
+      "owner_dependencies": [],
+      "boundary_dependencies": [
+        "JainFirst.Unconditional.ContinuationBubbles.CompactBubbleAllSiteExtraction",
+        "JainFirst.Unconditional.ContinuationBubbles.PhysicalForestCylindricalPackedPlaneOrdered",
+        "JainFirst.Unconditional.ContinuationBubbles.CylindricalBubbleExtractionPhysicalCore",
+        "JainFirst.Unconditional.ContinuationBubbles.BoundaryFixedDisc",
+        "JainFirst.Unconditional.ContinuationBubbles.CompactBubbleExtractionCases"
+      ]
+    },
+    {
+      "module": "JainFirst.Unconditional.ContinuationLevelClass.CompactOriginalPlaneVacantWholeMark",
+      "path": "JainFirst/Unconditional/ContinuationLevelClass/CompactOriginalPlaneVacantWholeMark.lean",
+      "draft_path": "blueprint/evidence/continuation-class-b88d/drafts/CompactOriginalPlaneVacantWholeMark.uncompiled.lean.txt",
+      "sha": "ac4c91224721f152f931d824c8d5eabc0467a9dd",
+      "source_sha256": "e383e24838bb699be0c17af341e6796878bb89704c1f7266246dc7a22b179490",
+      "source_bytes": 12119,
+      "lines": 215,
+      "public_heads": [
+        "JainFirst.Unconditional.ContinuationBubbles.compact_selected_ordered_plane_vacant_whole_mark",
+        "JainFirst.Unconditional.ContinuationBubbles.compact_actual_native_packed_plane_fixed_clean_mass",
+        "JainFirst.Unconditional.ContinuationBubbles.compact_actual_ordered_plane_vacant_whole_mark"
+      ],
+      "public_declarations": [
+        {
+          "private": false,
+          "kind": "theorem",
+          "name": "JainFirst.Unconditional.ContinuationBubbles.compact_selected_ordered_plane_vacant_whole_mark",
+          "line": 46,
+          "source_header": "theorem compact_selected_ordered_plane_vacant_whole_mark\n    {σ : ℕ → ℕ} {s : ℕ → ℝ} {Dloc : ContinuationData Ω} {q : R2}\n    (hData : CompactBubbleLocalDatum u σ s Dloc q)\n    {c : ℕ → ℂ} (hc : Tendsto c atTop (𝓝 (LInv q)))\n    {m : ℕ} (width : Fin (m+1) → ℕ → ℝ)\n    (hw : ∀ i n,0 < width i n)\n    (hw₀ : ∀ i,Tendsto (width i) atTop (𝓝 0))\n    (hRadial : ∀ i j,i < j → RadialBelow (width i) (width j))\n    (hClear : ∀ᶠ n in atTop,ball (c n) (width (Fin.last m) n) ⊆ OpenC)\n    (Z : InteriorNeckMiddleIndex m → Finset ℂ) {x y : X}\n    (R : NativeInteriorOrderedMarkReadout\n      (selectedBubbleWindowMap u σ s) c width univ x y Z)\n    (hClean : ∀ (k : Fin m) (τ : ℕ → ℕ) (d : ℕ → ℝ),\n      StrictMono τ → (∀ n,0 < d n) → Tendsto d atTop (𝓝 0) →\n      RadialBelow (width k.castSucc ∘ τ) d → RadialBelow d (width k.succ ∘ τ) →\n      ∃ κ : ℕ → ℕ,StrictMono κ ∧\n        Tendsto (fun n ↦ ∫ z in planeRescale (c (τ (κ n))) (d (κ n)) '' nativeInteriorProbeRing,\n          selectedShiftedBubbleDensity u σ s (τ (κ n)) z) atTop (𝓝 0)) :\n    ∀ (k : Fin m) (U : Set X),U ∈ 𝓝 (R.mark k.succ) →\n      ∃ A₀ > 0,∃ b₀ > 0,∀ A ≥ A₀,∀ b ∈ Ioo (0 : ℝ) b₀,∀ᶠ n in atTop,\n        MapsTo (fun z ↦ selectedBubbleWindowMap u σ s n (L z))\n          (interiorNeckAnnulus (c n) (width k.castSucc n*A) (width k.succ n*b)) U"
+        },
+        {
+          "private": false,
+          "kind": "theorem",
+          "name": "JainFirst.Unconditional.ContinuationBubbles.compact_actual_native_packed_plane_fixed_clean_mass",
+          "line": 103,
+          "source_header": "theorem compact_actual_native_packed_plane_fixed_clean_mass\n    (g : FrozenPayloadRootGap D' p (fun _ ↦ L₀) (fun _ ↦ L₁) (fun _ ↦ univ))\n    {P : PhysicalAffinePacking u g.η N}\n    (Q : FrozenPayloadPackingTrimmed D' p (fun _ ↦ L₀) (fun _ ↦ L₁) (fun _ ↦ univ) P)\n    (R : FrozenPayloadTrimmedPackingRetains Q₀ Q)\n    {level : ι → Fin nLevels} {a : Fin nLevels → ℕ → ℝ}\n    (hMax : FrozenPayloadActualMapPackingCardMaximal Q₀ g level a N)\n    (hActual : FrozenPayloadPackingActualMaps level a R)\n    {loCut hiCut : ℝ} (hCut : loCut ≤ hiCut) {Pminus Pplus : StripData Ω}\n    (hNeg : D.ExactOnStripData Pminus (Iic loCut))\n    (hPos : D.ExactOnStripData Pplus (Ici hiCut))\n    (inner : Fin N)\n    (hData : CompactBubbleLocalDatum u P.subsequence\n      (a (level (Q.root inner)) ∘ R.select) (D' (Q.root inner)) (p (Q.root inner)))\n    {B : ℝ} (hB : ∀ᶠ n in atTop,(u (P.subsequence n)).energy ≤ B) :\n    NativePackedPlaneFixedCleanMass P (a (level (Q.root inner)) ∘ R.select) inner"
+        },
+        {
+          "private": false,
+          "kind": "theorem",
+          "name": "JainFirst.Unconditional.ContinuationBubbles.compact_actual_ordered_plane_vacant_whole_mark",
+          "line": 129,
+          "source_header": "theorem compact_actual_ordered_plane_vacant_whole_mark\n    (g : FrozenPayloadRootGap D' p (fun _ ↦ L₀) (fun _ ↦ L₁) (fun _ ↦ univ))\n    {P : PhysicalAffinePacking u g.η N}\n    (Q : FrozenPayloadPackingTrimmed D' p (fun _ ↦ L₀) (fun _ ↦ L₁) (fun _ ↦ univ) P)\n    (R : FrozenPayloadTrimmedPackingRetains Q₀ Q)\n    {level : ι → Fin nLevels} {a : Fin nLevels → ℕ → ℝ}\n    (hMax : FrozenPayloadActualMapPackingCardMaximal Q₀ g level a N)\n    (hActual : FrozenPayloadPackingActualMaps level a R)\n    {loCut hiCut : ℝ} (hCut : loCut ≤ hiCut) {Pminus Pplus : StripData Ω}\n    (hNeg : D.ExactOnStripData Pminus (Iic loCut))\n    (hPos : D.ExactOnStripData Pplus (Ici hiCut))\n    (inner : Fin N)\n    {m : ℕ} (w : Fin (m+1) → ℕ → ℝ)\n    (hw : ∀ i n,0 < w i n) (hw₀ : ∀ i,Tendsto (w i) atTop (𝓝 0))\n    (hRadial : ∀ i j,i < j → RadialBelow (w i) (w j))\n    (hW0 : w 0 = fun n ↦ |P.scale inner n|)\n    (hHierarchy :\n      (¬ ∃ j,NativeAffineParent P.center P.scale P.attachment inner j) ∨\n      ∃ j,immediateNativeAncestor P inner j ∧\n        ∃ U : ℝ,∀ᶠ n in atTop,w (Fin.last m) n ≤ U * |P.scale j n|)\n    (hGap : ∀ (i : Fin m) (d : ℕ → ℝ),(∀ᶠ n in atTop,d n ≠ 0) →\n      RadialBelow (w i.castSucc) d → RadialBelow d (w i.succ) →\n      ∀ j,RadialBelow (nativeRadialDistance P.center inner j\n        (fun n ↦ |P.scale inner n|)) d ∨\n        RadialBelow d (nativeRadialDistance P.center inner j\n          (fun n ↦ |P.scale inner n|)))\n    (hClear : let s := a (level (Q.root inner)) ∘ R.select\n      ∀ᶠ n in atTop,ball (P.center inner n-(s n:ℂ)) (w (Fin.last m) n) ⊆ OpenC)\n    (hData : CompactBubbleLocalDatum u P.subsequence\n      (a (level (Q.root inner)) ∘ R.select) (D' (Q.root inner)) (p (Q.root inner)))\n    {B : ℝ} (hB : ∀ᶠ n in atTop,(u (P.subsequence n)).energy ≤ B)\n    {x y : X} {F : InteriorNeckMiddleIndex m → Finset ℂ}\n    (Rmark : NativeInteriorOrderedMarkReadout\n      (selectedBubbleWindowMap u P.subsequence (a (level (Q.root inner)) ∘ R.select))\n      (fun n ↦ P.center inner n-((a (level (Q.root inner)) ∘ R.select) n:ℂ))\n      w univ x y F) :\n    ∀ (k : Fin m) (U : Set X),U ∈ 𝓝 (Rmark.mark k.succ) →\n      ∃ A₀ > 0,∃ b₀ > 0,∀ A ≥ A₀,∀ b ∈ Ioo (0 : ℝ) b₀,∀ᶠ n in atTop,\n        MapsTo (fun z ↦ selectedBubbleWindowMap u P.subsequence\n          (a (level (Q.root inner)) ∘ R.select) n (L z))\n          (interiorNeckAnnulus\n            (P.center inner n-((a (level (Q.root inner)) ∘ R.select) n:ℂ))\n            (w k.castSucc n*A) (w k.succ n*b)) U"
+        }
+      ],
+      "private_declarations": [],
+      "imports": [
+        {
+          "module": "JainFirst.Unconditional.ContinuationLevelClass.OriginalCompactPlaneOccupiedUniform",
+          "public": true,
+          "all": false
+        },
+        {
+          "module": "JainFirst.Unconditional.ContinuationLevelClass.OriginalPackedPlaneVacantWholeMark",
+          "public": true,
+          "all": false
+        },
+        {
+          "module": "JainFirst.Unconditional.ContinuationBubbles.CompactBubbleAttachmentResidualInterior",
+          "public": true,
+          "all": false
+        },
+        {
+          "module": "JainFirst.Unconditional.ContinuationBubbles.PhysicalForestCylindricalPackedPlaneCleanMassInput",
+          "public": false,
+          "all": true
+        }
+      ],
+      "guarded_axiom_heads": [
+        "JainFirst.Unconditional.ContinuationBubbles.compact_selected_ordered_plane_vacant_whole_mark",
+        "JainFirst.Unconditional.ContinuationBubbles.compact_actual_native_packed_plane_fixed_clean_mass",
+        "JainFirst.Unconditional.ContinuationBubbles.compact_actual_ordered_plane_vacant_whole_mark"
+      ],
+      "source_only": true,
+      "owner_dependencies": [
+        "JainFirst.Unconditional.ContinuationLevelClass.OriginalCompactPlaneOccupiedUniform"
+      ],
+      "boundary_dependencies": [
+        "JainFirst.Unconditional.ContinuationLevelClass.OriginalPackedPlaneVacantWholeMark",
+        "JainFirst.Unconditional.ContinuationBubbles.CompactBubbleAttachmentResidualInterior",
+        "JainFirst.Unconditional.ContinuationBubbles.PhysicalForestCylindricalPackedPlaneCleanMassInput"
+      ]
+    },
+    {
+      "module": "JainFirst.Unconditional.ContinuationLevelClass.CompactOriginalAttachmentAtom",
+      "path": "JainFirst/Unconditional/ContinuationLevelClass/CompactOriginalAttachmentAtom.lean",
+      "draft_path": "blueprint/evidence/continuation-class-b88d/drafts/CompactOriginalAttachmentAtom.uncompiled.lean.txt",
+      "sha": "70aee31252a0dcf1b79f8f59ece864b91d3db8b6",
+      "source_sha256": "0f9d4464f0aae386de26202bd352875c5e56c440252673e20dda6db27d383fde",
+      "source_bytes": 6651,
+      "lines": 137,
+      "public_heads": [
+        "JainFirst.Unconditional.ContinuationBubbles.CompactActualForestPacking.descendant_of_original_attachment_atom"
+      ],
+      "public_declarations": [
+        {
+          "private": false,
+          "kind": "theorem",
+          "name": "JainFirst.Unconditional.ContinuationBubbles.CompactActualForestPacking.descendant_of_original_attachment_atom",
+          "line": 48,
+          "source_header": "theorem CompactActualForestPacking.descendant_of_original_attachment_atom\n    {Pminus Pplus : StripData Ω}\n    (F : CompactContinuationFamily (E := E) Pminus Pplus) (b : HilbertParameters)\n    {L₀ L₁ : Set X} {input output : C(ChordInterval,X)}\n    {u : ℕ → ContinuationStrip (F.family.data b)\n      (fun _ ↦ L₀) (fun _ ↦ L₁) input output}\n    {δc δe B χ : ℝ}\n    {W : CompactForestLevelReadback Pminus Pplus u δc δe B χ}\n    (A : CompactActualForestPacking W)\n    (hL : CompactRemovalBraneAt L₀) (hU : CompactRemovalBraneAt L₁)\n    (parent : Fin A.size) {site : ℂ} (hSite : site ∈ A.packing.attachment parent)\n    (ρ₀ : ℕ → ℕ) (hρ₀ : StrictMono ρ₀)\n    (hB : ∀ᶠ n in atTop, (u (A.packing.subsequence n)).energy ≤ B)\n    {η : ℝ} (hη : 0 < η)\n    (hAtom : ∀ r > 0, ∀ᶠ n in atTop,\n      η ≤ ∫ z in ball site r,\n        affineDensityPullback (A.packing.center parent (ρ₀ n))\n          (A.packing.scale parent (ρ₀ n))\n          (continuationBubbleComplexDensity (u (A.packing.subsequence (ρ₀ n)))) z) :\n    ∃ child : Fin A.size, child ≠ parent ∧\n      Tendsto (fun n ↦ (A.packing.center child n-A.packing.center parent n)/\n        (A.packing.scale parent n : ℂ)) atTop (𝓝 site) ∧\n      Tendsto (fun n ↦ A.packing.scale child n/A.packing.scale parent n)\n        atTop (𝓝 0)"
+        }
+      ],
+      "private_declarations": [],
+      "imports": [
+        {
+          "module": "JainFirst.Unconditional.ContinuationLevelClass.CompactOriginalGraphInput",
+          "public": true,
+          "all": false
+        },
+        {
+          "module": "JainFirst.Unconditional.ContinuationLevelClass.OriginalMaximalAttachmentAtom",
+          "public": true,
+          "all": false
+        },
+        {
+          "module": "JainFirst.Unconditional.ContinuationBubbles.CompactSelectedWindowsSource",
+          "public": true,
+          "all": false
+        },
+        {
+          "module": "JainFirst.Unconditional.ContinuationBubbles.CompactBubbleExtractionData",
+          "public": false,
+          "all": true
+        }
+      ],
+      "guarded_axiom_heads": [
+        "JainFirst.Unconditional.ContinuationBubbles.CompactActualForestPacking.descendant_of_original_attachment_atom"
+      ],
+      "source_only": true,
+      "owner_dependencies": [
+        "JainFirst.Unconditional.ContinuationLevelClass.CompactOriginalGraphInput"
+      ],
+      "boundary_dependencies": [
+        "JainFirst.Unconditional.ContinuationLevelClass.OriginalMaximalAttachmentAtom",
+        "JainFirst.Unconditional.ContinuationBubbles.CompactSelectedWindowsSource",
+        "JainFirst.Unconditional.ContinuationBubbles.CompactBubbleExtractionData"
+      ]
+    },
+    {
+      "module": "JainFirst.Unconditional.ContinuationLevelClass.CompactOriginalSignedVacantWholeMark",
+      "path": "JainFirst/Unconditional/ContinuationLevelClass/CompactOriginalSignedVacantWholeMark.lean",
+      "draft_path": "blueprint/evidence/continuation-class-b88d/drafts/CompactOriginalSignedVacantWholeMark.uncompiled.lean.txt",
+      "sha": "1ad61c03b47ca28bc3fd891bac07241b2b54ba8e",
+      "source_sha256": "d400b7a080be1b8d8fde119fd1451a919dd656a76348028b006ab97f01d098d6",
+      "source_bytes": 19878,
+      "lines": 347,
+      "public_heads": [
+        "JainFirst.Unconditional.ContinuationBubbles.compact_selected_vacant_half_annuli_whole_mark",
+        "JainFirst.Unconditional.ContinuationBubbles.CompactOriginalSignedRootCleanBands.vacant_half_annuli_whole_mark"
+      ],
+      "public_declarations": [
+        {
+          "private": false,
+          "kind": "theorem",
+          "name": "JainFirst.Unconditional.ContinuationBubbles.compact_selected_vacant_half_annuli_whole_mark",
+          "line": 114,
+          "source_header": "theorem compact_selected_vacant_half_annuli_whole_mark\n    (u : ℕ → ContinuationStrip D (fun _ ↦ L₀) (fun _ ↦ L₁) input output)\n    (σ : ℕ → ℕ) (shift : ℕ → ℝ) (D' : ContinuationData Ω) (top : Bool)\n    (hBrane : CompactRemovalBraneAt (if top then L₁ else L₀)) {p : R2}\n    (hp : p.2 = if top then 1 else 0)\n    (hData : CompactBubbleLocalDatum u σ shift D' p) {x : X}\n    (hx : x ∈ (if top then L₁ else L₀))\n    {c : ℕ → ℂ} {ε ρ : ℕ → ℝ} (hc : Tendsto c atTop (𝓝 0))\n    (hε : ∀ n, 0 < ε n) (hρ : ∀ n, 0 < ρ n) (hρ₀ : Tendsto ρ atTop (𝓝 0))\n    (hRatio : Tendsto (fun n ↦ ε n/ρ n) atTop (𝓝 0))\n    (hReal : ∀ n, (c n).im = 0)\n    {parent : ℝ → X} (hParent : Tendsto parent (𝓝[>] (0 : ℝ)) (𝓝 x))\n    {rParent : ℝ} (hrParent : 0 < rParent)\n    (hOut : ∀ t ∈ Ioo (0 : ℝ) rParent,\n      Tendsto (fun n ↦ selectedBubbleWindowMap u σ shift n\n        (boundarySourceAffine top p (c n + ((ρ n*t : ℝ) : ℂ)))) atTop (𝓝 (parent t)))\n    (hClean : ∀ (τ : ℕ → ℕ) (d : ℕ → ℝ), StrictMono τ → (∀ n, 0 < d n) →\n      Tendsto d atTop (𝓝 0) →\n      Tendsto (fun n ↦ ε (τ n)/d n) atTop (𝓝 0) →\n      Tendsto (fun n ↦ d n/ρ (τ n)) atTop (𝓝 0) →\n      ∃ κ : ℕ → ℕ, StrictMono κ ∧\n        let W (n : ℕ) := originalNeckProbeFootprint (boundarySourceAffine top p) (shift (τ (κ n)))\n          (planeRescale (c (τ (κ n))) (d (κ n)) '' nativeBoundaryProbeRing)\n        (∀ᶠ n in atTop, W n ⊆ closedStrip) ∧ Tendsto (fun n ↦\n          ∫ z in W n, continuationDensity D (u (σ (τ (κ n)))).map z) atTop (𝓝 0))\n    {Vmark : Set X} (hMark : Vmark ∈ 𝓝 x) :\n    ∃ A₀ > 0, ∃ b₀ > 0, ∀ A ≥ A₀, ∀ b ∈ Ioo 0 b₀, ∀ᶠ n in atTop,\n      MapsTo (selectedBubbleWindowMap u σ shift n ∘ boundarySourceAffine top p)\n        (boundaryNeckHalfAnnulus (c n) (ε n*A) (ρ n*b)) Vmark"
+        },
+        {
+          "private": false,
+          "kind": "theorem",
+          "name": "JainFirst.Unconditional.ContinuationBubbles.CompactOriginalSignedRootCleanBands.vacant_half_annuli_whole_mark",
+          "line": 300,
+          "source_header": "theorem CompactOriginalSignedRootCleanBands.vacant_half_annuli_whole_mark\n    {u : ℕ → ContinuationStrip D (fun _ ↦ L₀) (fun _ ↦ L₁) input output}\n    {δ : ℝ} {N : ℕ} {P : PhysicalAffinePacking u δ N}\n    {top : Bool} {p : R2} {shift : ℕ → ℝ} {c : ℕ → ℂ} {ε ρ : ℕ → ℝ}\n    (C : CompactOriginalSignedRootCleanBands P top p shift c ε ρ)\n    (D' : ContinuationData Ω)\n    (hBrane : CompactRemovalBraneAt (if top then L₁ else L₀))\n    (hp : p.2 = if top then 1 else 0)\n    (hData : CompactBubbleLocalDatum u P.subsequence shift D' p)\n    (hc : Tendsto c atTop (𝓝 0)) (hReal : ∀ n, (c n).im = 0)\n    (τ : ℕ → ℕ) (hτ : StrictMono τ) {x y : X}\n    (R : NativeSignedBoundaryOrderedMarkReadout (boundarySourceAffine top p)\n      (selectedBubbleWindowMap u (P.subsequence ∘ C.select ∘ τ) (shift ∘ C.select ∘ τ))\n      (c ∘ C.select ∘ τ) (fun k ↦ C.width k ∘ τ) univ (if top then L₁ else L₀) x y C.F) :\n    ∀ (k : Fin C.m) (Vmark : Set X), Vmark ∈ 𝓝 (R.mark k.succ) →\n      ∃ A₀ > 0, ∃ b₀ > 0, ∀ A ≥ A₀, ∀ b ∈ Ioo 0 b₀, ∀ᶠ n in atTop,\n        MapsTo\n          (selectedBubbleWindowMap u (P.subsequence ∘ C.select ∘ τ)\n            (shift ∘ C.select ∘ τ) n ∘ boundarySourceAffine top p)\n          (boundaryNeckHalfAnnulus (c (C.select (τ n)))\n            (C.width k.castSucc (τ n)*A) (C.width k.succ (τ n)*b)) Vmark"
+        }
+      ],
+      "private_declarations": [
+        {
+          "private": true,
+          "kind": "theorem",
+          "name": "JainFirst.Unconditional.ContinuationBubbles.compact_signed_padded_mass_of_clean_rings",
+          "line": 45,
+          "source_header": "private theorem compact_signed_padded_mass_of_clean_rings\n    (u : ℕ → ContinuationStrip D (fun _ ↦ L₀) (fun _ ↦ L₁) input output)\n    (σ : ℕ → ℕ) (shift : ℕ → ℝ) (D' : ContinuationData Ω) (top : Bool)\n    (hBrane : CompactRemovalBraneAt (if top then L₁ else L₀)) {p : R2}\n    (hp : p.2 = if top then 1 else 0)\n    (hData : CompactBubbleLocalDatum u σ shift D' p) {x : X}\n    (hx : x ∈ (if top then L₁ else L₀))\n    {c : ℕ → ℂ} {ε ρ : ℕ → ℝ} (hc : Tendsto c atTop (𝓝 0))\n    (hε : ∀ n, 0 < ε n) (hρ : ∀ n, 0 < ρ n) (hρ₀ : Tendsto ρ atTop (𝓝 0))\n    (hRatio : Tendsto (fun n ↦ ε n/ρ n) atTop (𝓝 0))\n    (hReal : ∀ n, (c n).im = 0)\n    {parent : ℝ → X} (hParent : Tendsto parent (𝓝[>] (0 : ℝ)) (𝓝 x))\n    {rParent : ℝ} (hrParent : 0 < rParent)\n    (hOut : ∀ t ∈ Ioo (0 : ℝ) rParent,\n      Tendsto (fun n ↦ selectedBubbleWindowMap u σ shift n\n        (boundarySourceAffine top p (c n + ((ρ n*t : ℝ) : ℂ)))) atTop (𝓝 (parent t)))\n    (hClean : ∀ (τ : ℕ → ℕ) (d : ℕ → ℝ), StrictMono τ → (∀ n, 0 < d n) →\n      Tendsto d atTop (𝓝 0) →\n      Tendsto (fun n ↦ ε (τ n)/d n) atTop (𝓝 0) →\n      Tendsto (fun n ↦ d n/ρ (τ n)) atTop (𝓝 0) →\n      ∃ κ : ℕ → ℕ, StrictMono κ ∧\n        let W (n : ℕ) := originalNeckProbeFootprint (boundarySourceAffine top p) (shift (τ (κ n)))\n          (planeRescale (c (τ (κ n))) (d (κ n)) '' nativeBoundaryProbeRing)\n        (∀ᶠ n in atTop, W n ⊆ closedStrip) ∧ Tendsto (fun n ↦\n          ∫ z in W n, continuationDensity D (u (σ (τ (κ n)))).map z) atTop (𝓝 0))\n    {θ : ℝ} (hθ : 0 < θ) :\n    ∃ a₀ > 0, ∃ b₀ > 0, ∀ A ≥ a₀, ∀ b ∈ Ioo 0 b₀, ∀ᶠ n in atTop,\n      let T := boundaryNeckHalfAnnulus (c n) (ε n*A/2) (2*(ρ n*b))\n      let W := originalNeckProbeFootprint (boundarySourceAffine top p) (shift n) T\n      W ⊆ closedStrip ∧ volume.real T +\n        (∫ z in W, continuationDensity D (u (σ n)).map z) < θ"
+        }
+      ],
+      "imports": [
+        {
+          "module": "JainFirst.Unconditional.ContinuationLevelClass.CompactOriginalSignedOccupiedUniform",
+          "public": true,
+          "all": false
+        },
+        {
+          "module": "JainFirst.Unconditional.ContinuationLevelClass.CompactBoundaryPaddedChoice",
+          "public": true,
+          "all": false
+        },
+        {
+          "module": "JainFirst.Unconditional.ContinuationLevelClass.OriginalNativeBoundaryNeckWholeMark",
+          "public": true,
+          "all": false
+        }
+      ],
+      "guarded_axiom_heads": [
+        "JainFirst.Unconditional.ContinuationBubbles.compact_selected_vacant_half_annuli_whole_mark",
+        "JainFirst.Unconditional.ContinuationBubbles.CompactOriginalSignedRootCleanBands.vacant_half_annuli_whole_mark"
+      ],
+      "source_only": true,
+      "owner_dependencies": [
+        "JainFirst.Unconditional.ContinuationLevelClass.CompactOriginalSignedOccupiedUniform"
+      ],
+      "boundary_dependencies": [
+        "JainFirst.Unconditional.ContinuationLevelClass.CompactBoundaryPaddedChoice",
+        "JainFirst.Unconditional.ContinuationLevelClass.OriginalNativeBoundaryNeckWholeMark"
+      ]
+    }
+  ],
+  "required_public_heads": [
+    {
+      "name": "JainFirst.Unconditional.ContinuationBubbles.compact_local_datum_native_plane_open_windows",
+      "owner": "JainFirst.Unconditional.ContinuationLevelClass.OriginalCompactPlaneOccupiedUniform",
+      "kind": "theorem",
+      "source_statement": "theorem compact_local_datum_native_plane_open_windows\n    {σ : ℕ → ℕ} {s : ℕ → ℝ} {Dloc : ContinuationData Ω} {q : R2}\n    (hData : CompactBubbleLocalDatum u σ s Dloc q)\n    {c : ℕ → ℂ} {ρ : ℕ → ℝ}\n    (hc : Tendsto c atTop (𝓝 (LInv q)))\n    (hρ₀ : Tendsto ρ atTop (𝓝 0))\n    (hClear : ∀ᶠ n in atTop, ball (c n) (ρ n) ⊆ OpenC) :\n    Nonempty (NativePackedPlaneOpenWindows Dloc u σ s q univ c ρ)",
+      "source_statement_sha256": "bb6fa1afe5215241dab3c40855d5602eb31b1d3e285830e6d9cbcc77312e17a8"
+    },
+    {
+      "name": "JainFirst.Unconditional.ContinuationBubbles.compact_selected_ordered_plane_ghosts_locally_uniform",
+      "owner": "JainFirst.Unconditional.ContinuationLevelClass.OriginalCompactPlaneOccupiedUniform",
+      "kind": "theorem",
+      "source_statement": "theorem compact_selected_ordered_plane_ghosts_locally_uniform\n    {σ : ℕ → ℕ} {s : ℕ → ℝ} {Dloc : ContinuationData Ω} {q : R2}\n    (hData : CompactBubbleLocalDatum u σ s Dloc q)\n    {c : ℕ → ℂ} (hc : Tendsto c atTop (𝓝 (LInv q)))\n    {m : ℕ} (w : Fin (m+1) → ℕ → ℝ)\n    (hw : ∀ i n, 0 < w i n)\n    (hw₀ : ∀ i, Tendsto (w i) atTop (𝓝 0))\n    (hRadial : ∀ i j, i < j → RadialBelow (w i) (w j))\n    (hClear : ∀ᶠ n in atTop, ball (c n) (w (Fin.last m) n) ⊆ OpenC)\n    (F : InteriorNeckMiddleIndex m → Finset ℂ) {x y : X}\n    (R : NativeInteriorOrderedMarkReadout\n      (selectedBubbleWindowMap u σ s) c w univ x y F)\n    (hMass : ∀ (i : InteriorNeckMiddleIndex m) T,\n      IsCompact T → T ⊆ (F i : Set ℂ)ᶜ →\n      Tendsto (fun n ↦ ∫ z in T, (w i.1 n)^2 *\n        selectedShiftedBubbleDensity u σ s n\n          (planeRescale (c n) (w i.1 n) z)) atTop (𝓝 0)) :\n    ∀ i : InteriorNeckMiddleIndex m,\n      TendstoLocallyUniformlyOn\n        (fun n z ↦ selectedBubbleWindowMap u σ s n\n          (L (planeRescale (c n) (w i.1 n) z)))\n        (fun _ ↦ R.mark i.1) atTop (F i : Set ℂ)ᶜ",
+      "source_statement_sha256": "c507359c9a8a056d20d3d6f32b45d7d88320bff740139312e11b63b992d3d31f"
+    },
+    {
+      "name": "JainFirst.Unconditional.ContinuationBubbles.compact_actual_ordered_plane_ghosts_locally_uniform",
+      "owner": "JainFirst.Unconditional.ContinuationLevelClass.OriginalCompactPlaneOccupiedUniform",
+      "kind": "theorem",
+      "source_statement": "theorem compact_actual_ordered_plane_ghosts_locally_uniform\n    (g : FrozenPayloadRootGap D' p (fun _ ↦ L₀) (fun _ ↦ L₁) (fun _ ↦ univ))\n    {P : PhysicalAffinePacking u g.η N}\n    (Q : FrozenPayloadPackingTrimmed D' p (fun _ ↦ L₀) (fun _ ↦ L₁) (fun _ ↦ univ) P)\n    (R : FrozenPayloadTrimmedPackingRetains Q₀ Q)\n    {level : ι → Fin nLevels} {a : Fin nLevels → ℕ → ℝ}\n    (hMax : FrozenPayloadActualMapPackingCardMaximal Q₀ g level a N)\n    (hActual : FrozenPayloadPackingActualMaps level a R)\n    {loCut hiCut : ℝ} (hCut : loCut ≤ hiCut) {Pminus Pplus : StripData Ω}\n    (hNeg : D.ExactOnStripData Pminus (Iic loCut))\n    (hPos : D.ExactOnStripData Pplus (Ici hiCut))\n    (inner : Fin N) {m : ℕ}\n    (w : Fin (m+1) → ℕ → ℝ) (hw : ∀ i n, 0 < w i n)\n    (hw₀ : ∀ i, Tendsto (w i) atTop (𝓝 0))\n    (hRadial : ∀ i j, i < j → RadialBelow (w i) (w j))\n    (hW0 : w 0 = fun n ↦ |P.scale inner n|)\n    (F : InteriorNeckMiddleIndex m → Finset ℂ) (hF0 : ∀ i, (0 : ℂ) ∈ F i)\n    (hAd : ∀ (i : InteriorNeckMiddleIndex m) j q, q ∈ P.attachment j →\n      Tendsto (fun n ↦ (P.center inner n-P.center j n)/(P.scale j n : ℂ)) atTop (𝓝 q) →\n      Tendsto (fun n ↦ P.scale inner n/P.scale j n) atTop (𝓝 0) →\n      Tendsto (fun n ↦ w i.1 n/P.scale j n) atTop (𝓝 0))\n    (hLens : ∀ (i : InteriorNeckMiddleIndex m) T,\n      IsCompact T → Disjoint T (F i : Set ℂ) → ∀ k : ℕ,\n      ∀ᶠ n in atTop, Disjoint\n        (physicalBubbleFootprint (P.center inner n) (w i.1 n) T)\n        (oldNativeTrimUnion P.center P.scale P.domain P.attachment n k))\n    (hClear : ∀ᶠ n in atTop,\n      ball (P.center inner n-((a (level (Q.root inner)) ∘ R.select) n : ℂ))\n        (w (Fin.last m) n) ⊆ OpenC)\n    (hData : CompactBubbleLocalDatum u P.subsequence\n      (a (level (Q.root inner)) ∘ R.select) (D' (Q.root inner)) (p (Q.root inner)))\n    {B : ℝ} (hB : ∀ᶠ n in atTop, (u (P.subsequence n)).energy ≤ B)\n    {x y : X}\n    (Rmark : NativeInteriorOrderedMarkReadout\n      (selectedBubbleWindowMap u P.subsequence (a (level (Q.root inner)) ∘ R.select))\n      (fun n ↦ P.center inner n-((a (level (Q.root inner)) ∘ R.select) n : ℂ))\n      w univ x y F) :\n    ∀ i : InteriorNeckMiddleIndex m,\n      TendstoLocallyUniformlyOn\n        (fun n z ↦ selectedBubbleWindowMap u P.subsequence\n          (a (level (Q.root inner)) ∘ R.select) n\n          (L (planeRescale\n            (P.center inner n-((a (level (Q.root inner)) ∘ R.select) n : ℂ))\n            (w i.1 n) z)))\n        (fun _ ↦ Rmark.mark i.1) atTop (F i : Set ℂ)ᶜ",
+      "source_statement_sha256": "654ac22c15b3ff70a321f1e6adc07cb22568acb30ee1aee3642c767de5151c1f"
+    },
+    {
+      "name": "JainFirst.Unconditional.ContinuationBubbles.compact_selected_occupied_boundary_lens_locally_uniform",
+      "owner": "JainFirst.Unconditional.ContinuationLevelClass.CompactOriginalSignedOccupiedUniform",
+      "kind": "theorem",
+      "source_statement": "theorem compact_selected_occupied_boundary_lens_locally_uniform\n    (u : ℕ → ContinuationStrip D (fun _ ↦ L₀) (fun _ ↦ L₁) input output)\n    (σ : ℕ → ℕ) (shift : ℕ → ℝ) (D' : ContinuationData Ω) (top : Bool)\n    (hBrane : CompactRemovalBraneAt (if top then L₁ else L₀)) {p : R2}\n    (hp : p.2 = if top then 1 else 0)\n    (hData : CompactBubbleLocalDatum u σ shift D' p)\n    {c : ℕ → ℂ} (hc : Tendsto c atTop (𝓝 0))\n    (hcR : ∀ n, (c n).im = 0)\n    {d : ℕ → ℝ} (hd : ∀ n, 0 < d n) (hd₀ : Tendsto d atTop (𝓝 0))\n    (Z : Finset ℂ) {x : X}\n    (hVoid : ∀ T : Set ℂ, IsCompact T → T ⊆ HP \\ (Z : Set ℂ) →\n      Tendsto (fun n ↦ ∫ z in originalNeckProbeFootprint (boundarySourceAffine top p) (shift n)\n        (planeRescale (c n) (d n) '' T), continuationDensity D (u (σ n)).map z) atTop (𝓝 0))\n    (hVal : ∀ z ∈ HP \\ (Z : Set ℂ),\n      Tendsto (fun n ↦ selectedBubbleWindowMap u σ shift n\n        (boundarySourceAffine top p (planeRescale (c n) (d n) z))) atTop (𝓝 x)) :\n    TendstoLocallyUniformlyOn\n      (fun n z ↦ selectedBubbleWindowMap u σ shift n\n        (boundarySourceAffine top p (planeRescale (c n) (d n) z)))\n      (fun _ ↦ x) atTop (HP \\ (Z : Set ℂ))",
+      "source_statement_sha256": "0677fb79394ecfc045eac94bc344018c8d62c8591a570c7ef5459f8f83c76fd9"
+    },
+    {
+      "name": "JainFirst.Unconditional.ContinuationBubbles.compact_selected_ordered_boundary_ghosts_locally_uniform",
+      "owner": "JainFirst.Unconditional.ContinuationLevelClass.CompactOriginalSignedOccupiedUniform",
+      "kind": "theorem",
+      "source_statement": "theorem compact_selected_ordered_boundary_ghosts_locally_uniform\n    (u : ℕ → ContinuationStrip D (fun _ ↦ L₀) (fun _ ↦ L₁) input output)\n    (σ : ℕ → ℕ) (shift : ℕ → ℝ) (D' : ContinuationData Ω) (top : Bool)\n    (hBrane : CompactRemovalBraneAt (if top then L₁ else L₀)) {p : R2}\n    (hp : p.2 = if top then 1 else 0)\n    (hData : CompactBubbleLocalDatum u σ shift D' p)\n    {c : ℕ → ℂ} (hc : Tendsto c atTop (𝓝 0)) (hcR : ∀ n, (c n).im = 0)\n    {m : ℕ} (width : Fin (m+1) → ℕ → ℝ)\n    (hw : ∀ k n, 0 < width k n) (hw₀ : ∀ k, Tendsto (width k) atTop (𝓝 0))\n    (Z : SignedBoundaryNeckMiddleIndex m → Finset ℂ) {x y : X}\n    (R : NativeSignedBoundaryOrderedMarkReadout (boundarySourceAffine top p)\n      (selectedBubbleWindowMap u σ shift) c width univ (if top then L₁ else L₀) x y Z)\n    (hVoid : ∀ k T, IsCompact T → T ⊆ HP \\ (Z k : Set ℂ) →\n      Tendsto (fun n ↦ ∫ z in originalNeckProbeFootprint (boundarySourceAffine top p) (shift n)\n        (planeRescale (c n) (width k.1 n) '' T),\n          continuationDensity D (u (σ n)).map z) atTop (𝓝 0)) :\n    ∀ k : SignedBoundaryNeckMiddleIndex m,\n      TendstoLocallyUniformlyOn\n        (fun n z ↦ selectedBubbleWindowMap u σ shift n\n          (boundarySourceAffine top p (planeRescale (c n) (width k.1 n) z)))\n        (fun _ ↦ R.mark k.1) atTop (HP \\ (Z k : Set ℂ))",
+      "source_statement_sha256": "04612ceeef0c40dd08fde47792379f039ea756051f2903706928ebe4ef1a5760"
+    },
+    {
+      "name": "JainFirst.Unconditional.ContinuationBubbles.CompactOriginalSignedRootCleanBands.ghosts_locally_uniform",
+      "owner": "JainFirst.Unconditional.ContinuationLevelClass.CompactOriginalSignedOccupiedUniform",
+      "kind": "theorem",
+      "source_statement": "theorem CompactOriginalSignedRootCleanBands.ghosts_locally_uniform\n    {u : ℕ → ContinuationStrip D (fun _ ↦ L₀) (fun _ ↦ L₁) input output}\n    {δ : ℝ} {N : ℕ} {P : PhysicalAffinePacking u δ N}\n    {top : Bool} {p : R2} {shift : ℕ → ℝ} {c : ℕ → ℂ} {ε ρ : ℕ → ℝ}\n    (C : CompactOriginalSignedRootCleanBands P top p shift c ε ρ)\n    (D' : ContinuationData Ω)\n    (hBrane : CompactRemovalBraneAt (if top then L₁ else L₀))\n    (hp : p.2 = if top then 1 else 0)\n    (hData : CompactBubbleLocalDatum u P.subsequence shift D' p)\n    (hc : Tendsto c atTop (𝓝 0)) (hcR : ∀ n, (c n).im = 0)\n    (τ : ℕ → ℕ) (hτ : StrictMono τ) {x y : X}\n    (R : NativeSignedBoundaryOrderedMarkReadout (boundarySourceAffine top p)\n      (selectedBubbleWindowMap u (P.subsequence ∘ C.select ∘ τ) (shift ∘ C.select ∘ τ))\n      (c ∘ C.select ∘ τ) (fun k ↦ C.width k ∘ τ) univ (if top then L₁ else L₀) x y C.F) :\n    ∀ k : SignedBoundaryNeckMiddleIndex C.m,\n      TendstoLocallyUniformlyOn\n        (fun n z ↦ selectedBubbleWindowMap u (P.subsequence ∘ C.select ∘ τ)\n          (shift ∘ C.select ∘ τ) n\n          (boundarySourceAffine top p\n            (planeRescale (c (C.select (τ n))) (C.width k.1 (τ n)) z)))\n        (fun _ ↦ R.mark k.1) atTop (HP \\ (C.F k : Set ℂ))",
+      "source_statement_sha256": "ef8b3ad7b65f7518c4b02b750e51754413500420c4b6c41c576259520861ee97"
+    },
+    {
+      "name": "JainFirst.Unconditional.ContinuationBubbles.compact_original_plane_readout_with_sources_of_actual_maximality",
+      "owner": "JainFirst.Unconditional.ContinuationLevelClass.CompactOriginalPlaneReadoutSources",
+      "kind": "theorem",
+      "source_statement": "theorem compact_original_plane_readout_with_sources_of_actual_maximality\n    (g : FrozenPayloadRootGap D' p (fun _ ↦ L₀) (fun _ ↦ L₁) (fun _ ↦ univ))\n    {P : PhysicalAffinePacking u g.η N}\n    (Q : FrozenPayloadPackingTrimmed D' p (fun _ ↦ L₀) (fun _ ↦ L₁) (fun _ ↦ univ) P)\n    (R : FrozenPayloadTrimmedPackingRetains Q₀ Q)\n    {level : ι → Fin nLevels} {a : Fin nLevels → ℕ → ℝ}\n    (hMax : FrozenPayloadActualMapPackingCardMaximal Q₀ g level a N)\n    (hActual : FrozenPayloadPackingActualMaps level a R)\n    {loCut hiCut : ℝ} (hCut : loCut ≤ hiCut) {Pminus Pplus : StripData Ω}\n    (hNeg : D.ExactOnStripData Pminus (Iic loCut)) (hPos : D.ExactOnStripData Pplus (Ici hiCut))\n    (inner : Fin N) {ρ : ℕ → ℝ} (hρ : ∀ᶠ n in atTop,0 < ρ n)\n    (hρ₀ : Tendsto ρ atTop (𝓝 0))\n    (hRatio : RadialBelow (fun n ↦ |P.scale inner n|) ρ)\n    (hHierarchy :\n      (¬ ∃ j, NativeAffineParent P.center P.scale P.attachment inner j) ∨\n      ∃ j, immediateNativeAncestor P inner j ∧\n        ∃ U : ℝ, ∀ᶠ n in atTop, ρ n ≤ U * |P.scale j n|)\n    (hClear : let s := a (level (Q.root inner)) ∘ R.select\n      ∀ᶠ n in atTop, ball (P.center inner n-(s n:ℂ)) (ρ n) ⊆ OpenC)\n    (hData : CompactBubbleLocalDatum u P.subsequence\n      (a (level (Q.root inner)) ∘ R.select) (D' (Q.root inner)) (p (Q.root inner)))\n    {B : ℝ} (hB : ∀ᶠ n in atTop,(u (P.subsequence n)).energy ≤ B)\n    {x y : X} {parent child : ℝ → X}\n    (hParent : Tendsto parent (𝓝[>] (0:ℝ)) (𝓝 x)) (hChild : Tendsto child atTop (𝓝 y))\n    {rParent rChild : ℝ} (hrParent : 0 < rParent)\n    (hOut : ∀ t ∈ Ioo (0:ℝ) rParent,\n      let s := a (level (Q.root inner)) ∘ R.select\n      Tendsto (fun n ↦ selectedBubbleWindowMap u P.subsequence s n\n        (L (P.center inner n-(s n:ℂ)+((ρ n*t:ℝ):ℂ)))) atTop (𝓝 (parent t)))\n    (hIn : ∀ t ≥ rChild,\n      let s := a (level (Q.root inner)) ∘ R.select\n      Tendsto (fun n ↦ selectedBubbleWindowMap u P.subsequence s n\n        (L (P.center inner n-(s n:ℂ)+((|P.scale inner n| * t:ℝ):ℂ)))) atTop (𝓝 (child t))) :\n    let root := Q.root inner\n    let s := a (level root) ∘ R.select\n    let c (n : ℕ) := P.center inner n-(s n:ℂ)\n    ∃ (sel : ℕ → ℕ) (m : ℕ) (width : Fin (m+1) → ℕ → ℝ)\n      (points : InteriorNeckMiddleIndex m → Fin N → Option ℂ)\n      (F : InteriorNeckMiddleIndex m → Finset ℂ),\n      StrictMono sel ∧ StrictMono (P.subsequence ∘ sel) ∧ 0 < m ∧\n      (∀ i n,0 < width i n) ∧\n      (∀ i,Tendsto (width i) atTop (𝓝 0)) ∧\n      (∀ i j,i < j → RadialBelow (width i) (width j)) ∧\n      width 0 = (fun n ↦ |P.scale inner (sel n)|) ∧\n      width (Fin.last m) = ρ ∘ sel ∧\n      (∀ i j,IntermediateLensOldChart (P.center inner ∘ sel) (P.center j ∘ sel)\n        (width i.1) (P.scale j ∘ sel) (P.attachment j) (points i j)) ∧\n      (∀ i z,z ∈ F i ↔ z = 0 ∨ ∃ j,points i j = some z) ∧\n      (∀ i T,IsCompact T → Disjoint T (F i : Set ℂ) → ∀ k : ℕ,∀ᶠ n in atTop,\n        Disjoint (physicalBubbleFootprint (P.center inner (sel n)) (width i.1 n) T)\n          (oldNativeTrimUnion P.center P.scale P.domain P.attachment (sel n) k)) ∧\n      (∀ i : InteriorNeckMiddleIndex m,\n        Tendsto (fun n ↦ P.scale inner (sel n)/width i.1 n) atTop (𝓝 0)) ∧\n      (∀ (i : InteriorNeckMiddleIndex m) j z,z ∈ P.attachment j →\n        Tendsto (fun n ↦ (P.center inner (sel n)-P.center j (sel n))/\n          (P.scale j (sel n):ℂ)) atTop (𝓝 z) →\n        Tendsto (fun n ↦ P.scale inner (sel n)/P.scale j (sel n)) atTop (𝓝 0) →\n        Tendsto (fun n ↦ width i.1 n/P.scale j (sel n)) atTop (𝓝 0)) ∧\n      (∀ (i : Fin m) (d : ℕ → ℝ),(∀ᶠ n in atTop,d n ≠ 0) →\n        RadialBelow (width i.castSucc) d → RadialBelow d (width i.succ) →\n        ∀ j,RadialBelow (nativeRadialDistance (fun j ↦ P.center j ∘ sel) inner j\n          (fun n ↦ |P.scale inner (sel n)|)) d ∨\n          RadialBelow d (nativeRadialDistance (fun j ↦ P.center j ∘ sel) inner j\n            (fun n ↦ |P.scale inner (sel n)|))) ∧\n      CompactBubbleLocalDatum u (P.subsequence ∘ sel) (s ∘ sel) (D' root) (p root) ∧\n      (∀ i,∀ᶠ n in atTop,MapsTo L (ball (c (sel n)) (width i n))\n        (L '' (OpenC ∩ ball (LInv (p root)) 1))) ∧\n      (∀ i T,IsCompact T → T ⊆ (F i : Set ℂ)ᶜ →\n        Tendsto (fun n ↦ ∫ z in T,(width i.1 n)^2 *\n          selectedShiftedBubbleDensity u (P.subsequence ∘ sel) (s ∘ sel) n\n            (planeRescale (c (sel n)) (width i.1 n) z)) atTop (𝓝 0)) ∧\n      ∃ mark : NativeInteriorOrderedMarkReadout\n        (selectedBubbleWindowMap u (P.subsequence ∘ sel) (s ∘ sel))\n        (c ∘ sel) width univ x y F,\n        ∀ i,mark.mark i = x",
+      "source_statement_sha256": "213e171d108b506bb27b7e0adbecce57ab05c8c547d4ac89dd63ae300ed2dbb1"
+    },
+    {
+      "name": "JainFirst.Unconditional.ContinuationBubbles.compact_central_identity_graph_input",
+      "owner": "JainFirst.Unconditional.ContinuationLevelClass.CompactOriginalGraphInput",
+      "kind": "theorem",
+      "source_statement": "theorem compact_central_identity_graph_input\n    (u : ℕ → ContinuationStrip D (fun _ ↦ L₀) (fun _ ↦ L₁) input output)\n    (σ : ℕ → ℕ) (q : R2) :\n    SelectedBubbleGraphInput (hΩ).isNondegenerate D IdGraph\n      u σ (fun _ ↦ 0) (closedBall q 1) univ",
+      "source_statement_sha256": "349c9f669a8c906fb00833d26fd22a5948790c03fc9ac84107a79ddf1dbaa867"
+    },
+    {
+      "name": "JainFirst.Unconditional.ContinuationBubbles.compact_signed_identity_graph_input",
+      "owner": "JainFirst.Unconditional.ContinuationLevelClass.CompactOriginalGraphInput",
+      "kind": "theorem",
+      "source_statement": "theorem compact_signed_identity_graph_input\n    {Pneg Ppos : StripData Ω} (F : CompactContinuationFamily (E := E) Pneg Ppos)\n    (b : HilbertParameters)\n    (u : ℕ → ContinuationStrip (F.family.data b) (fun _ ↦ L₀) (fun _ ↦ L₁) input output)\n    (σ : ℕ → ℕ) (a : ℕ → ℝ) (positive : Bool)\n    (ha : Tendsto a atTop (if positive then atTop else atBot)) (q : R2) :\n    SelectedBubbleGraphInput (hΩ).isNondegenerate\n      (ContinuationData.ofStripData (if positive then Ppos else Pneg)) IdGraph\n      u σ a (closedBall q 1) univ",
+      "source_statement_sha256": "da0053458d2adc31d0cf759a1b639961af58cf2978b86b23db8ddd7e3d04abba"
+    },
+    {
+      "name": "JainFirst.Unconditional.ContinuationBubbles.compact_all_site_identity_graph_input",
+      "owner": "JainFirst.Unconditional.ContinuationLevelClass.CompactOriginalGraphInput",
+      "kind": "theorem",
+      "source_statement": "theorem compact_all_site_identity_graph_input\n    {Pminus Pplus : StripData Ω}\n    (F : CompactContinuationFamily (E := E) Pminus Pplus) (b : HilbertParameters)\n    (u : ℕ → ContinuationStrip (F.family.data b) (fun _ ↦ L₀) (fun _ ↦ L₁) input output)\n    {δc δe B χ : ℝ}\n    (W : CompactForestLevelReadback Pminus Pplus u δc δe B χ)\n    (i : Fin (W.length+1)) (q : R2) :\n    SelectedBubbleGraphInput (hΩ).isNondegenerate (W.datum i) IdGraph\n      u W.ordered.subsequence (W.ordered.centre i) (closedBall q 1) univ",
+      "source_statement_sha256": "ed77fca6485d30adb46cb7dc7cec905775eee8b44c7673de428429416913304f"
+    },
+    {
+      "name": "JainFirst.Unconditional.ContinuationBubbles.CompactActualForestPacking.identity_graph_input",
+      "owner": "JainFirst.Unconditional.ContinuationLevelClass.CompactOriginalGraphInput",
+      "kind": "theorem",
+      "source_statement": "theorem CompactActualForestPacking.identity_graph_input\n    {Pminus Pplus : StripData Ω}\n    {u : ℕ → ContinuationStrip D (fun _ ↦ L₀) (fun _ ↦ L₁) input output}\n    {δc δe B χ : ℝ}\n    {W : CompactForestLevelReadback Pminus Pplus u δc δe B χ}\n    (A : CompactActualForestPacking W)\n    (F : CompactContinuationFamily (E := E) Pminus Pplus) (b : HilbertParameters)\n    (hD : D = F.family.data b) (i : Fin (W.length+1)) (q : R2) :\n    SelectedBubbleGraphInput (hΩ).isNondegenerate (W.datum i) IdGraph\n      u A.packing.subsequence (W.ordered.centre i ∘ A.τ ∘ A.retains.select)\n      (closedBall q 1) univ",
+      "source_statement_sha256": "0a38c451186e5d4568e4196b0e9f4f2fc39e67db03bd7976da752290eb39373b"
+    },
+    {
+      "name": "JainFirst.Unconditional.ContinuationBubbles.compact_identity_selected_disc_closure",
+      "owner": "JainFirst.Unconditional.ContinuationLevelClass.CompactOriginalGraphInput",
+      "kind": "theorem",
+      "source_statement": "theorem compact_identity_selected_disc_closure\n    (Dloc : ContinuationData Ω) {K : Set X} (hK : IsCompact K)\n    {q : R2} (top : Bool) {B : Set X} (hBrane : CompactRemovalBraneAt B) :\n    SelectedDiscClosure (hΩ).isNondegenerate Dloc IdGraph q K top B B",
+      "source_statement_sha256": "c724d6529e9588bb53cbc542f500089e6be2e6b2ad7bfc5576e779fea214202d"
+    },
+    {
+      "name": "JainFirst.Unconditional.ContinuationBubbles.compact_selected_ordered_plane_vacant_whole_mark",
+      "owner": "JainFirst.Unconditional.ContinuationLevelClass.CompactOriginalPlaneVacantWholeMark",
+      "kind": "theorem",
+      "source_statement": "theorem compact_selected_ordered_plane_vacant_whole_mark\n    {σ : ℕ → ℕ} {s : ℕ → ℝ} {Dloc : ContinuationData Ω} {q : R2}\n    (hData : CompactBubbleLocalDatum u σ s Dloc q)\n    {c : ℕ → ℂ} (hc : Tendsto c atTop (𝓝 (LInv q)))\n    {m : ℕ} (width : Fin (m+1) → ℕ → ℝ)\n    (hw : ∀ i n,0 < width i n)\n    (hw₀ : ∀ i,Tendsto (width i) atTop (𝓝 0))\n    (hRadial : ∀ i j,i < j → RadialBelow (width i) (width j))\n    (hClear : ∀ᶠ n in atTop,ball (c n) (width (Fin.last m) n) ⊆ OpenC)\n    (Z : InteriorNeckMiddleIndex m → Finset ℂ) {x y : X}\n    (R : NativeInteriorOrderedMarkReadout\n      (selectedBubbleWindowMap u σ s) c width univ x y Z)\n    (hClean : ∀ (k : Fin m) (τ : ℕ → ℕ) (d : ℕ → ℝ),\n      StrictMono τ → (∀ n,0 < d n) → Tendsto d atTop (𝓝 0) →\n      RadialBelow (width k.castSucc ∘ τ) d → RadialBelow d (width k.succ ∘ τ) →\n      ∃ κ : ℕ → ℕ,StrictMono κ ∧\n        Tendsto (fun n ↦ ∫ z in planeRescale (c (τ (κ n))) (d (κ n)) '' nativeInteriorProbeRing,\n          selectedShiftedBubbleDensity u σ s (τ (κ n)) z) atTop (𝓝 0)) :\n    ∀ (k : Fin m) (U : Set X),U ∈ 𝓝 (R.mark k.succ) →\n      ∃ A₀ > 0,∃ b₀ > 0,∀ A ≥ A₀,∀ b ∈ Ioo (0 : ℝ) b₀,∀ᶠ n in atTop,\n        MapsTo (fun z ↦ selectedBubbleWindowMap u σ s n (L z))\n          (interiorNeckAnnulus (c n) (width k.castSucc n*A) (width k.succ n*b)) U",
+      "source_statement_sha256": "ef23045b72eb7c5408cd16e31c0ee8e452f248dcb66162b27b22759c8a64b697"
+    },
+    {
+      "name": "JainFirst.Unconditional.ContinuationBubbles.compact_actual_native_packed_plane_fixed_clean_mass",
+      "owner": "JainFirst.Unconditional.ContinuationLevelClass.CompactOriginalPlaneVacantWholeMark",
+      "kind": "theorem",
+      "source_statement": "theorem compact_actual_native_packed_plane_fixed_clean_mass\n    (g : FrozenPayloadRootGap D' p (fun _ ↦ L₀) (fun _ ↦ L₁) (fun _ ↦ univ))\n    {P : PhysicalAffinePacking u g.η N}\n    (Q : FrozenPayloadPackingTrimmed D' p (fun _ ↦ L₀) (fun _ ↦ L₁) (fun _ ↦ univ) P)\n    (R : FrozenPayloadTrimmedPackingRetains Q₀ Q)\n    {level : ι → Fin nLevels} {a : Fin nLevels → ℕ → ℝ}\n    (hMax : FrozenPayloadActualMapPackingCardMaximal Q₀ g level a N)\n    (hActual : FrozenPayloadPackingActualMaps level a R)\n    {loCut hiCut : ℝ} (hCut : loCut ≤ hiCut) {Pminus Pplus : StripData Ω}\n    (hNeg : D.ExactOnStripData Pminus (Iic loCut))\n    (hPos : D.ExactOnStripData Pplus (Ici hiCut))\n    (inner : Fin N)\n    (hData : CompactBubbleLocalDatum u P.subsequence\n      (a (level (Q.root inner)) ∘ R.select) (D' (Q.root inner)) (p (Q.root inner)))\n    {B : ℝ} (hB : ∀ᶠ n in atTop,(u (P.subsequence n)).energy ≤ B) :\n    NativePackedPlaneFixedCleanMass P (a (level (Q.root inner)) ∘ R.select) inner",
+      "source_statement_sha256": "6103c8f65576c85d9e6b94c663787be6fde25ca050103bf5a0b91c7a32ad455e"
+    },
+    {
+      "name": "JainFirst.Unconditional.ContinuationBubbles.compact_actual_ordered_plane_vacant_whole_mark",
+      "owner": "JainFirst.Unconditional.ContinuationLevelClass.CompactOriginalPlaneVacantWholeMark",
+      "kind": "theorem",
+      "source_statement": "theorem compact_actual_ordered_plane_vacant_whole_mark\n    (g : FrozenPayloadRootGap D' p (fun _ ↦ L₀) (fun _ ↦ L₁) (fun _ ↦ univ))\n    {P : PhysicalAffinePacking u g.η N}\n    (Q : FrozenPayloadPackingTrimmed D' p (fun _ ↦ L₀) (fun _ ↦ L₁) (fun _ ↦ univ) P)\n    (R : FrozenPayloadTrimmedPackingRetains Q₀ Q)\n    {level : ι → Fin nLevels} {a : Fin nLevels → ℕ → ℝ}\n    (hMax : FrozenPayloadActualMapPackingCardMaximal Q₀ g level a N)\n    (hActual : FrozenPayloadPackingActualMaps level a R)\n    {loCut hiCut : ℝ} (hCut : loCut ≤ hiCut) {Pminus Pplus : StripData Ω}\n    (hNeg : D.ExactOnStripData Pminus (Iic loCut))\n    (hPos : D.ExactOnStripData Pplus (Ici hiCut))\n    (inner : Fin N)\n    {m : ℕ} (w : Fin (m+1) → ℕ → ℝ)\n    (hw : ∀ i n,0 < w i n) (hw₀ : ∀ i,Tendsto (w i) atTop (𝓝 0))\n    (hRadial : ∀ i j,i < j → RadialBelow (w i) (w j))\n    (hW0 : w 0 = fun n ↦ |P.scale inner n|)\n    (hHierarchy :\n      (¬ ∃ j,NativeAffineParent P.center P.scale P.attachment inner j) ∨\n      ∃ j,immediateNativeAncestor P inner j ∧\n        ∃ U : ℝ,∀ᶠ n in atTop,w (Fin.last m) n ≤ U * |P.scale j n|)\n    (hGap : ∀ (i : Fin m) (d : ℕ → ℝ),(∀ᶠ n in atTop,d n ≠ 0) →\n      RadialBelow (w i.castSucc) d → RadialBelow d (w i.succ) →\n      ∀ j,RadialBelow (nativeRadialDistance P.center inner j\n        (fun n ↦ |P.scale inner n|)) d ∨\n        RadialBelow d (nativeRadialDistance P.center inner j\n          (fun n ↦ |P.scale inner n|)))\n    (hClear : let s := a (level (Q.root inner)) ∘ R.select\n      ∀ᶠ n in atTop,ball (P.center inner n-(s n:ℂ)) (w (Fin.last m) n) ⊆ OpenC)\n    (hData : CompactBubbleLocalDatum u P.subsequence\n      (a (level (Q.root inner)) ∘ R.select) (D' (Q.root inner)) (p (Q.root inner)))\n    {B : ℝ} (hB : ∀ᶠ n in atTop,(u (P.subsequence n)).energy ≤ B)\n    {x y : X} {F : InteriorNeckMiddleIndex m → Finset ℂ}\n    (Rmark : NativeInteriorOrderedMarkReadout\n      (selectedBubbleWindowMap u P.subsequence (a (level (Q.root inner)) ∘ R.select))\n      (fun n ↦ P.center inner n-((a (level (Q.root inner)) ∘ R.select) n:ℂ))\n      w univ x y F) :\n    ∀ (k : Fin m) (U : Set X),U ∈ 𝓝 (Rmark.mark k.succ) →\n      ∃ A₀ > 0,∃ b₀ > 0,∀ A ≥ A₀,∀ b ∈ Ioo (0 : ℝ) b₀,∀ᶠ n in atTop,\n        MapsTo (fun z ↦ selectedBubbleWindowMap u P.subsequence\n          (a (level (Q.root inner)) ∘ R.select) n (L z))\n          (interiorNeckAnnulus\n            (P.center inner n-((a (level (Q.root inner)) ∘ R.select) n:ℂ))\n            (w k.castSucc n*A) (w k.succ n*b)) U",
+      "source_statement_sha256": "1af0e3c755ffdf0576ad73683edfe78bac9c0cdd0fb8d2874fe3d15bbe7f8946"
+    },
+    {
+      "name": "JainFirst.Unconditional.ContinuationBubbles.CompactActualForestPacking.descendant_of_original_attachment_atom",
+      "owner": "JainFirst.Unconditional.ContinuationLevelClass.CompactOriginalAttachmentAtom",
+      "kind": "theorem",
+      "source_statement": "theorem CompactActualForestPacking.descendant_of_original_attachment_atom\n    {Pminus Pplus : StripData Ω}\n    (F : CompactContinuationFamily (E := E) Pminus Pplus) (b : HilbertParameters)\n    {L₀ L₁ : Set X} {input output : C(ChordInterval,X)}\n    {u : ℕ → ContinuationStrip (F.family.data b)\n      (fun _ ↦ L₀) (fun _ ↦ L₁) input output}\n    {δc δe B χ : ℝ}\n    {W : CompactForestLevelReadback Pminus Pplus u δc δe B χ}\n    (A : CompactActualForestPacking W)\n    (hL : CompactRemovalBraneAt L₀) (hU : CompactRemovalBraneAt L₁)\n    (parent : Fin A.size) {site : ℂ} (hSite : site ∈ A.packing.attachment parent)\n    (ρ₀ : ℕ → ℕ) (hρ₀ : StrictMono ρ₀)\n    (hB : ∀ᶠ n in atTop, (u (A.packing.subsequence n)).energy ≤ B)\n    {η : ℝ} (hη : 0 < η)\n    (hAtom : ∀ r > 0, ∀ᶠ n in atTop,\n      η ≤ ∫ z in ball site r,\n        affineDensityPullback (A.packing.center parent (ρ₀ n))\n          (A.packing.scale parent (ρ₀ n))\n          (continuationBubbleComplexDensity (u (A.packing.subsequence (ρ₀ n)))) z) :\n    ∃ child : Fin A.size, child ≠ parent ∧\n      Tendsto (fun n ↦ (A.packing.center child n-A.packing.center parent n)/\n        (A.packing.scale parent n : ℂ)) atTop (𝓝 site) ∧\n      Tendsto (fun n ↦ A.packing.scale child n/A.packing.scale parent n)\n        atTop (𝓝 0)",
+      "source_statement_sha256": "6a37cd008f8e621ea46ef5e8c010a4cd308634126e3353af81050dd9c1c74403"
+    },
+    {
+      "name": "JainFirst.Unconditional.ContinuationBubbles.compact_selected_vacant_half_annuli_whole_mark",
+      "owner": "JainFirst.Unconditional.ContinuationLevelClass.CompactOriginalSignedVacantWholeMark",
+      "kind": "theorem",
+      "source_statement": "theorem compact_selected_vacant_half_annuli_whole_mark\n    (u : ℕ → ContinuationStrip D (fun _ ↦ L₀) (fun _ ↦ L₁) input output)\n    (σ : ℕ → ℕ) (shift : ℕ → ℝ) (D' : ContinuationData Ω) (top : Bool)\n    (hBrane : CompactRemovalBraneAt (if top then L₁ else L₀)) {p : R2}\n    (hp : p.2 = if top then 1 else 0)\n    (hData : CompactBubbleLocalDatum u σ shift D' p) {x : X}\n    (hx : x ∈ (if top then L₁ else L₀))\n    {c : ℕ → ℂ} {ε ρ : ℕ → ℝ} (hc : Tendsto c atTop (𝓝 0))\n    (hε : ∀ n, 0 < ε n) (hρ : ∀ n, 0 < ρ n) (hρ₀ : Tendsto ρ atTop (𝓝 0))\n    (hRatio : Tendsto (fun n ↦ ε n/ρ n) atTop (𝓝 0))\n    (hReal : ∀ n, (c n).im = 0)\n    {parent : ℝ → X} (hParent : Tendsto parent (𝓝[>] (0 : ℝ)) (𝓝 x))\n    {rParent : ℝ} (hrParent : 0 < rParent)\n    (hOut : ∀ t ∈ Ioo (0 : ℝ) rParent,\n      Tendsto (fun n ↦ selectedBubbleWindowMap u σ shift n\n        (boundarySourceAffine top p (c n + ((ρ n*t : ℝ) : ℂ)))) atTop (𝓝 (parent t)))\n    (hClean : ∀ (τ : ℕ → ℕ) (d : ℕ → ℝ), StrictMono τ → (∀ n, 0 < d n) →\n      Tendsto d atTop (𝓝 0) →\n      Tendsto (fun n ↦ ε (τ n)/d n) atTop (𝓝 0) →\n      Tendsto (fun n ↦ d n/ρ (τ n)) atTop (𝓝 0) →\n      ∃ κ : ℕ → ℕ, StrictMono κ ∧\n        let W (n : ℕ) := originalNeckProbeFootprint (boundarySourceAffine top p) (shift (τ (κ n)))\n          (planeRescale (c (τ (κ n))) (d (κ n)) '' nativeBoundaryProbeRing)\n        (∀ᶠ n in atTop, W n ⊆ closedStrip) ∧ Tendsto (fun n ↦\n          ∫ z in W n, continuationDensity D (u (σ (τ (κ n)))).map z) atTop (𝓝 0))\n    {Vmark : Set X} (hMark : Vmark ∈ 𝓝 x) :\n    ∃ A₀ > 0, ∃ b₀ > 0, ∀ A ≥ A₀, ∀ b ∈ Ioo 0 b₀, ∀ᶠ n in atTop,\n      MapsTo (selectedBubbleWindowMap u σ shift n ∘ boundarySourceAffine top p)\n        (boundaryNeckHalfAnnulus (c n) (ε n*A) (ρ n*b)) Vmark",
+      "source_statement_sha256": "3093bce95631194f785a067c1ce631f54a859645842d5ef916be54619e339e86"
+    },
+    {
+      "name": "JainFirst.Unconditional.ContinuationBubbles.CompactOriginalSignedRootCleanBands.vacant_half_annuli_whole_mark",
+      "owner": "JainFirst.Unconditional.ContinuationLevelClass.CompactOriginalSignedVacantWholeMark",
+      "kind": "theorem",
+      "source_statement": "theorem CompactOriginalSignedRootCleanBands.vacant_half_annuli_whole_mark\n    {u : ℕ → ContinuationStrip D (fun _ ↦ L₀) (fun _ ↦ L₁) input output}\n    {δ : ℝ} {N : ℕ} {P : PhysicalAffinePacking u δ N}\n    {top : Bool} {p : R2} {shift : ℕ → ℝ} {c : ℕ → ℂ} {ε ρ : ℕ → ℝ}\n    (C : CompactOriginalSignedRootCleanBands P top p shift c ε ρ)\n    (D' : ContinuationData Ω)\n    (hBrane : CompactRemovalBraneAt (if top then L₁ else L₀))\n    (hp : p.2 = if top then 1 else 0)\n    (hData : CompactBubbleLocalDatum u P.subsequence shift D' p)\n    (hc : Tendsto c atTop (𝓝 0)) (hReal : ∀ n, (c n).im = 0)\n    (τ : ℕ → ℕ) (hτ : StrictMono τ) {x y : X}\n    (R : NativeSignedBoundaryOrderedMarkReadout (boundarySourceAffine top p)\n      (selectedBubbleWindowMap u (P.subsequence ∘ C.select ∘ τ) (shift ∘ C.select ∘ τ))\n      (c ∘ C.select ∘ τ) (fun k ↦ C.width k ∘ τ) univ (if top then L₁ else L₀) x y C.F) :\n    ∀ (k : Fin C.m) (Vmark : Set X), Vmark ∈ 𝓝 (R.mark k.succ) →\n      ∃ A₀ > 0, ∃ b₀ > 0, ∀ A ≥ A₀, ∀ b ∈ Ioo 0 b₀, ∀ᶠ n in atTop,\n        MapsTo\n          (selectedBubbleWindowMap u (P.subsequence ∘ C.select ∘ τ)\n            (shift ∘ C.select ∘ τ) n ∘ boundarySourceAffine top p)\n          (boundaryNeckHalfAnnulus (c (C.select (τ n)))\n            (C.width k.castSucc (τ n)*A) (C.width k.succ (τ n)*b)) Vmark",
+      "source_statement_sha256": "7cc3d535cba6c8d8787e520a93473b70286d497a81ec4722b215e70836498d3c"
+    }
+  ],
+  "existing_boundary_imports": [
+    {
+      "module": "JainFirst.StripBubble2Separation",
+      "path": "JainFirst/StripBubble2Separation.lean",
+      "sha": "efb7ff963b980266a6d1325eaf5d2a88310c17d9",
+      "mode": "100644",
+      "base_source": "bb4df67c3a8c4d4aa726b09c281c45eec1db7e19",
+      "same_at_accepted_parent_main": "7bd8abac044f4008f488a1380500a4e2936aa608"
+    },
+    {
+      "module": "JainFirst.Unconditional.ContinuationBubbles.BoundaryFixedDisc",
+      "path": "JainFirst/Unconditional/ContinuationBubbles/BoundaryFixedDisc.lean",
+      "sha": "4f324a8697243e08996f2033251ad1d323f72801",
+      "mode": "100644",
+      "base_source": "bb4df67c3a8c4d4aa726b09c281c45eec1db7e19",
+      "same_at_accepted_parent_main": "7bd8abac044f4008f488a1380500a4e2936aa608"
+    },
+    {
+      "module": "JainFirst.Unconditional.ContinuationBubbles.BoundaryNeckBypassCompactOrderedZero",
+      "path": "JainFirst/Unconditional/ContinuationBubbles/BoundaryNeckBypassCompactOrderedZero.lean",
+      "sha": "00572796da09c24ef44ad2f0b4ff0d81d655fdf6",
+      "mode": "100644",
+      "base_source": "bb4df67c3a8c4d4aa726b09c281c45eec1db7e19",
+      "same_at_accepted_parent_main": "7bd8abac044f4008f488a1380500a4e2936aa608"
+    },
+    {
+      "module": "JainFirst.Unconditional.ContinuationBubbles.CompactBubbleAllSiteExtraction",
+      "path": "JainFirst/Unconditional/ContinuationBubbles/CompactBubbleAllSiteExtraction.lean",
+      "sha": "c4576d7722bea16608b7243b91a9d577f17dbece",
+      "mode": "100644",
+      "base_source": "bb4df67c3a8c4d4aa726b09c281c45eec1db7e19",
+      "same_at_accepted_parent_main": "7bd8abac044f4008f488a1380500a4e2936aa608"
+    },
+    {
+      "module": "JainFirst.Unconditional.ContinuationBubbles.CompactBubbleAttachmentResidualInterior",
+      "path": "JainFirst/Unconditional/ContinuationBubbles/CompactBubbleAttachmentResidualInterior.lean",
+      "sha": "75a0c4eeae696ed9dda19a9522ef8373d6fff737",
+      "mode": "100644",
+      "base_source": "bb4df67c3a8c4d4aa726b09c281c45eec1db7e19",
+      "same_at_accepted_parent_main": "7bd8abac044f4008f488a1380500a4e2936aa608"
+    },
+    {
+      "module": "JainFirst.Unconditional.ContinuationBubbles.CompactBubbleExtractionCases",
+      "path": "JainFirst/Unconditional/ContinuationBubbles/CompactBubbleExtractionCases.lean",
+      "sha": "e7c04206262eba548bee41313c4685299418b49a",
+      "mode": "100644",
+      "base_source": "bb4df67c3a8c4d4aa726b09c281c45eec1db7e19",
+      "same_at_accepted_parent_main": "7bd8abac044f4008f488a1380500a4e2936aa608"
+    },
+    {
+      "module": "JainFirst.Unconditional.ContinuationBubbles.CompactBubbleExtractionData",
+      "path": "JainFirst/Unconditional/ContinuationBubbles/CompactBubbleExtractionData.lean",
+      "sha": "290ec02f7b3d5d1bad2509f7d325fec883aeb5e6",
+      "mode": "100644",
+      "base_source": "bb4df67c3a8c4d4aa726b09c281c45eec1db7e19",
+      "same_at_accepted_parent_main": "7bd8abac044f4008f488a1380500a4e2936aa608"
+    },
+    {
+      "module": "JainFirst.Unconditional.ContinuationBubbles.CompactBubbleOrderedGhostFencedReadout",
+      "path": "JainFirst/Unconditional/ContinuationBubbles/CompactBubbleOrderedGhostFencedReadout.lean",
+      "sha": "31ec7692d0f990158b510c0b6e80a29f74258e30",
+      "mode": "100644",
+      "base_source": "bb4df67c3a8c4d4aa726b09c281c45eec1db7e19",
+      "same_at_accepted_parent_main": "7bd8abac044f4008f488a1380500a4e2936aa608"
+    },
+    {
+      "module": "JainFirst.Unconditional.ContinuationBubbles.CompactBubbleOrderedGhostInteriorPhysicalChain",
+      "path": "JainFirst/Unconditional/ContinuationBubbles/CompactBubbleOrderedGhostInteriorPhysicalChain.lean",
+      "sha": "52f0619047229538f2a10f7d1880617e440a5f37",
+      "mode": "100644",
+      "base_source": "bb4df67c3a8c4d4aa726b09c281c45eec1db7e19",
+      "same_at_accepted_parent_main": "7bd8abac044f4008f488a1380500a4e2936aa608"
+    },
+    {
+      "module": "JainFirst.Unconditional.ContinuationBubbles.CompactBubbleOriginalRootOccupiedSignedData",
+      "path": "JainFirst/Unconditional/ContinuationBubbles/CompactBubbleOriginalRootOccupiedSignedData.lean",
+      "sha": "1e16f07b5236b20de684255be3405e4c76a7c61e",
+      "mode": "100644",
+      "base_source": "bb4df67c3a8c4d4aa726b09c281c45eec1db7e19",
+      "same_at_accepted_parent_main": "7bd8abac044f4008f488a1380500a4e2936aa608"
+    },
+    {
+      "module": "JainFirst.Unconditional.ContinuationBubbles.CompactSelectedWindowsSource",
+      "path": "JainFirst/Unconditional/ContinuationBubbles/CompactSelectedWindowsSource.lean",
+      "sha": "0ce6e3bdfd6ae8fa1edc08a9a5c85fd97bfe1ee1",
+      "mode": "100644",
+      "base_source": "bb4df67c3a8c4d4aa726b09c281c45eec1db7e19",
+      "same_at_accepted_parent_main": "7bd8abac044f4008f488a1380500a4e2936aa608"
+    },
+    {
+      "module": "JainFirst.Unconditional.ContinuationBubbles.CylindricalBubbleExtractionPhysicalCore",
+      "path": "JainFirst/Unconditional/ContinuationBubbles/CylindricalBubbleExtractionPhysicalCore.lean",
+      "sha": "45667d0867c209098492ec91a5e84d6d8daacbd4",
+      "mode": "100644",
+      "base_source": "bb4df67c3a8c4d4aa726b09c281c45eec1db7e19",
+      "same_at_accepted_parent_main": "7bd8abac044f4008f488a1380500a4e2936aa608"
+    },
+    {
+      "module": "JainFirst.Unconditional.ContinuationBubbles.PhysicalForestCylindricalPackedPlaneCleanMassInput",
+      "path": "JainFirst/Unconditional/ContinuationBubbles/PhysicalForestCylindricalPackedPlaneCleanMassInput.lean",
+      "sha": "1d204412c8929ce5ca0f244008194f8bcfd5afb5",
+      "mode": "100644",
+      "base_source": "bb4df67c3a8c4d4aa726b09c281c45eec1db7e19",
+      "same_at_accepted_parent_main": "7bd8abac044f4008f488a1380500a4e2936aa608"
+    },
+    {
+      "module": "JainFirst.Unconditional.ContinuationBubbles.PhysicalForestCylindricalPackedPlaneOrdered",
+      "path": "JainFirst/Unconditional/ContinuationBubbles/PhysicalForestCylindricalPackedPlaneOrdered.lean",
+      "sha": "f7e52edca689288a8bedbdf25651cc40148a615b",
+      "mode": "100644",
+      "base_source": "bb4df67c3a8c4d4aa726b09c281c45eec1db7e19",
+      "same_at_accepted_parent_main": "7bd8abac044f4008f488a1380500a4e2936aa608"
+    },
+    {
+      "module": "JainFirst.Unconditional.ContinuationLevelClass.CompactBoundaryPaddedChoice",
+      "path": "JainFirst/Unconditional/ContinuationLevelClass/CompactBoundaryPaddedChoice.lean",
+      "sha": "18ccb6faa933d92b29e7f06fdf882662c7477fea",
+      "mode": "100644",
+      "base_source": "bb4df67c3a8c4d4aa726b09c281c45eec1db7e19",
+      "same_at_accepted_parent_main": "7bd8abac044f4008f488a1380500a4e2936aa608"
+    },
+    {
+      "module": "JainFirst.Unconditional.ContinuationLevelClass.OriginalMaximalAttachmentAtom",
+      "path": "JainFirst/Unconditional/ContinuationLevelClass/OriginalMaximalAttachmentAtom.lean",
+      "sha": "939e8e4a8081c8faebf4b0d6b86044edddbc9079",
+      "mode": "100644",
+      "base_source": "bb4df67c3a8c4d4aa726b09c281c45eec1db7e19",
+      "same_at_accepted_parent_main": "7bd8abac044f4008f488a1380500a4e2936aa608"
+    },
+    {
+      "module": "JainFirst.Unconditional.ContinuationLevelClass.OriginalMovingPlaneOccupiedUniform",
+      "path": "JainFirst/Unconditional/ContinuationLevelClass/OriginalMovingPlaneOccupiedUniform.lean",
+      "sha": "0ad1951e9285e1209fd9095ddd89306203bf81c7",
+      "mode": "100644",
+      "base_source": "bb4df67c3a8c4d4aa726b09c281c45eec1db7e19",
+      "same_at_accepted_parent_main": "7bd8abac044f4008f488a1380500a4e2936aa608"
+    },
+    {
+      "module": "JainFirst.Unconditional.ContinuationLevelClass.OriginalNativeBoundaryNeckWholeMark",
+      "path": "JainFirst/Unconditional/ContinuationLevelClass/OriginalNativeBoundaryNeckWholeMark.lean",
+      "sha": "8cbc968f07f53bb5a435de523a9105ee14ef1cfa",
+      "mode": "100644",
+      "base_source": "bb4df67c3a8c4d4aa726b09c281c45eec1db7e19",
+      "same_at_accepted_parent_main": "7bd8abac044f4008f488a1380500a4e2936aa608"
+    },
+    {
+      "module": "JainFirst.Unconditional.ContinuationLevelClass.OriginalNativeSignedHalfDiscWholeMark",
+      "path": "JainFirst/Unconditional/ContinuationLevelClass/OriginalNativeSignedHalfDiscWholeMark.lean",
+      "sha": "29934a1befb3649716806f1001ccc015fc5ccfc7",
+      "mode": "100644",
+      "base_source": "bb4df67c3a8c4d4aa726b09c281c45eec1db7e19",
+      "same_at_accepted_parent_main": "7bd8abac044f4008f488a1380500a4e2936aa608"
+    },
+    {
+      "module": "JainFirst.Unconditional.ContinuationLevelClass.OriginalOccupiedExceptionSources",
+      "path": "JainFirst/Unconditional/ContinuationLevelClass/OriginalOccupiedExceptionSources.lean",
+      "sha": "874151f4cc44a71b2f41c8509501bc4f5d18ec55",
+      "mode": "100644",
+      "base_source": "bb4df67c3a8c4d4aa726b09c281c45eec1db7e19",
+      "same_at_accepted_parent_main": "7bd8abac044f4008f488a1380500a4e2936aa608"
+    },
+    {
+      "module": "JainFirst.Unconditional.ContinuationLevelClass.OriginalPackedPlaneVacantWholeMark",
+      "path": "JainFirst/Unconditional/ContinuationLevelClass/OriginalPackedPlaneVacantWholeMark.lean",
+      "sha": "fe40f51eb4bf349b8da35797afaf4e0a57d98c24",
+      "mode": "100644",
+      "base_source": "bb4df67c3a8c4d4aa726b09c281c45eec1db7e19",
+      "same_at_accepted_parent_main": "7bd8abac044f4008f488a1380500a4e2936aa608"
+    },
+    {
+      "module": "JainFirst.Unconditional.ContinuationLevelClass.OriginalRelativeHalfBallsAffine",
+      "path": "JainFirst/Unconditional/ContinuationLevelClass/OriginalRelativeHalfBallsAffine.lean",
+      "sha": "40db8f26d4b474c4d2ac2cc730117103c1dc1327",
+      "mode": "100644",
+      "base_source": "bb4df67c3a8c4d4aa726b09c281c45eec1db7e19",
+      "same_at_accepted_parent_main": "7bd8abac044f4008f488a1380500a4e2936aa608"
+    }
+  ],
+  "pin_and_controller_bindings": [
+    {
+      "path": "AGENTS.md",
+      "sha": "a8036760936e5fe6947bde3efeb742a02bde4b90",
+      "mode": "100644"
+    },
+    {
+      "path": "lean-toolchain",
+      "sha": "00f848359b1cdaf7c12cd6b7acc5b4364752e154",
+      "mode": "100644"
+    },
+    {
+      "path": "lakefile.toml",
+      "sha": "8ca984471b85e5b56644f7aa12d55f988beb7f58",
+      "mode": "100644"
+    },
+    {
+      "path": "lake-manifest.json",
+      "sha": "91cb985e775b02a98ea5f72c4c696893702c6e03",
+      "mode": "100644"
+    },
+    {
+      "path": ".github/workflows/lean-ci.yml",
+      "sha": "9e81e5fcfde86b1f6cfe5fe24a2a33f241cc1e3d",
+      "mode": "100644"
+    },
+    {
+      "path": "tools/lean/ci.py",
+      "sha": "e54aab6a61d786c96d0ea94301f92240e4296ae5",
+      "mode": "100644"
+    },
+    {
+      "path": "tools/lean/lean_gate.py",
+      "sha": "6ca3bf0ddf9629f721a4c1c494534d33da641d4b",
+      "mode": "100644"
+    }
+  ],
+  "controls": {
+    "audit": {
+      "path": "JainFirst/Unconditional/ContinuationLevelClass/ConservationCompactB88dAudit.lean",
+      "blob": "fad9d6b7490550c43666f84527816711a474f4f9",
+      "sha256": "67eb6d54e7e1cc298593cf5d84d8672890d6ddc8db8f3d1ac8bd287cea0d159c"
+    },
+    "manifest": {
+      "path": "ci/lean/contributions/continuation-class-compact-b88d.json",
+      "blob": "6918553fa2c0ad2c83ea8c13e91918f428612dfc"
+    },
+    "validator": {
+      "path": "blueprint/evidence/continuation-class-b88d/validate-fresh-compact-audit.js",
+      "blob": "0b030eae56460175dde0e0f3ce1a68f47bf969da"
+    }
+  },
+  "independence": {
+    "no_direct_root26_or_forest45_imports": true,
+    "all22_direct_boundaries_have_identical_blobs_at_accepted_main7bd_and_current_mainbb4": true,
+    "boundary_method": "Every direct external module was resolved through complete nontruncated Git trees at both exact main commits. No generic root26 or forest45 draft source is imported by these seven modules."
+  },
+  "source_inventory_method": "Fetched all seven exact Git blobs; recomputed Git blob identity, SHA256 and UTF8 length. Parsed all explicit public/private declarations and exact namespace/guard names. Full theorem source statements terminate at the outermost theorem := by, retaining target-level let bindings while ignoring nested arguments, comments and strings. These statements are source text, not compiled elaborated types.",
+  "source_reviews": {
+    "graph": "ce2719f08ccd1198176e1c0cddd5375feefb8d8e",
+    "atom": "40e389e9bfbe6c015340eace9aeb2570e4d5c6d4",
+    "vacant_plane": "a4ca817c2a94e8c37a245feb1b27b6b8f115e3b6",
+    "signed_vacant": "0f032c37085e70bb181613f5072b93fd824d8839",
+    "note": "The inventory binds sources. Additional independent mathematical owner reviews remain separately maintained by root."
+  },
+  "audit_mechanism": {
+    "template": "ae3adbec293f775aa6d77711c57a4cb06228fb5d",
+    "validator_template": "d8424fc33568fe7f971fa52c6a045421439438f0",
+    "actual_origin_body_after_contractDefinitions_byte_identical_after_marker_normalization": true,
+    "validator_only_function_marker_schema_names_changed": true,
+    "marker": "CONTINUATION_LEVEL_CLASS_COMPACT_B88D_",
+    "contract_bodies": 0,
+    "all_private_generated_declarations_enumerated": true,
+    "allowed_recursive_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "limits": [
+    "No new launcher is generated or activated by this inventory; root owns the reviewed branch/ref/fallback controls.",
+    "This compact comparison batch supplies paper-facing analytic adapters; it does not itself prove final forest class assembly or close the Open action.",
+    "All new source/private/generated declarations still require warning-as-error fresh compilation and complete actual-origin and compiled-type review.",
+    "Source binding is direct-import provenance. Actual standalone build closure is checked by the standard planner/compiler, not inferred solely from catalogue status."
+  ],
+  "inventory_correction": {
+    "rejected_audit_blob": "3fb2351d1ce922082a0c90033c68cbb4f00cbc9a",
+    "rejected_inventory_blob": "4fede7a4b0501d48465097bd3339b3dc9f66bda7",
+    "caught_before_launch": true,
+    "audit_issue": "Initial generator silently failed to replace owners/required arrays because the template closes arrays on the final item line; old ROOT26/44 rows remained. Corrected via exact bounded sections and independently parsed emitted 7/18 arrays.",
+    "header_issue": "Initial scanner stopped at the first outermost :=, truncating two theorem target lets. Corrected scanner terminates only at outermost theorem := by, retaining all target lets, while ignoring nested binders, comments and strings.",
+    "parsed_owners": [
+      "JainFirst.Unconditional.ContinuationLevelClass.OriginalCompactPlaneOccupiedUniform",
+      "JainFirst.Unconditional.ContinuationLevelClass.CompactOriginalSignedOccupiedUniform",
+      "JainFirst.Unconditional.ContinuationLevelClass.CompactOriginalPlaneReadoutSources",
+      "JainFirst.Unconditional.ContinuationLevelClass.CompactOriginalGraphInput",
+      "JainFirst.Unconditional.ContinuationLevelClass.CompactOriginalPlaneVacantWholeMark",
+      "JainFirst.Unconditional.ContinuationLevelClass.CompactOriginalAttachmentAtom",
+      "JainFirst.Unconditional.ContinuationLevelClass.CompactOriginalSignedVacantWholeMark"
+    ],
+    "parsed_required": [
+      {
+        "name": "JainFirst.Unconditional.ContinuationBubbles.compact_local_datum_native_plane_open_windows",
+        "owner": "JainFirst.Unconditional.ContinuationLevelClass.OriginalCompactPlaneOccupiedUniform",
+        "kind": "theorem"
+      },
+      {
+        "name": "JainFirst.Unconditional.ContinuationBubbles.compact_selected_ordered_plane_ghosts_locally_uniform",
+        "owner": "JainFirst.Unconditional.ContinuationLevelClass.OriginalCompactPlaneOccupiedUniform",
+        "kind": "theorem"
+      },
+      {
+        "name": "JainFirst.Unconditional.ContinuationBubbles.compact_actual_ordered_plane_ghosts_locally_uniform",
+        "owner": "JainFirst.Unconditional.ContinuationLevelClass.OriginalCompactPlaneOccupiedUniform",
+        "kind": "theorem"
+      },
+      {
+        "name": "JainFirst.Unconditional.ContinuationBubbles.compact_selected_occupied_boundary_lens_locally_uniform",
+        "owner": "JainFirst.Unconditional.ContinuationLevelClass.CompactOriginalSignedOccupiedUniform",
+        "kind": "theorem"
+      },
+      {
+        "name": "JainFirst.Unconditional.ContinuationBubbles.compact_selected_ordered_boundary_ghosts_locally_uniform",
+        "owner": "JainFirst.Unconditional.ContinuationLevelClass.CompactOriginalSignedOccupiedUniform",
+        "kind": "theorem"
+      },
+      {
+        "name": "JainFirst.Unconditional.ContinuationBubbles.CompactOriginalSignedRootCleanBands.ghosts_locally_uniform",
+        "owner": "JainFirst.Unconditional.ContinuationLevelClass.CompactOriginalSignedOccupiedUniform",
+        "kind": "theorem"
+      },
+      {
+        "name": "JainFirst.Unconditional.ContinuationBubbles.compact_original_plane_readout_with_sources_of_actual_maximality",
+        "owner": "JainFirst.Unconditional.ContinuationLevelClass.CompactOriginalPlaneReadoutSources",
+        "kind": "theorem"
+      },
+      {
+        "name": "JainFirst.Unconditional.ContinuationBubbles.compact_central_identity_graph_input",
+        "owner": "JainFirst.Unconditional.ContinuationLevelClass.CompactOriginalGraphInput",
+        "kind": "theorem"
+      },
+      {
+        "name": "JainFirst.Unconditional.ContinuationBubbles.compact_signed_identity_graph_input",
+        "owner": "JainFirst.Unconditional.ContinuationLevelClass.CompactOriginalGraphInput",
+        "kind": "theorem"
+      },
+      {
+        "name": "JainFirst.Unconditional.ContinuationBubbles.compact_all_site_identity_graph_input",
+        "owner": "JainFirst.Unconditional.ContinuationLevelClass.CompactOriginalGraphInput",
+        "kind": "theorem"
+      },
+      {
+        "name": "JainFirst.Unconditional.ContinuationBubbles.CompactActualForestPacking.identity_graph_input",
+        "owner": "JainFirst.Unconditional.ContinuationLevelClass.CompactOriginalGraphInput",
+        "kind": "theorem"
+      },
+      {
+        "name": "JainFirst.Unconditional.ContinuationBubbles.compact_identity_selected_disc_closure",
+        "owner": "JainFirst.Unconditional.ContinuationLevelClass.CompactOriginalGraphInput",
+        "kind": "theorem"
+      },
+      {
+        "name": "JainFirst.Unconditional.ContinuationBubbles.compact_selected_ordered_plane_vacant_whole_mark",
+        "owner": "JainFirst.Unconditional.ContinuationLevelClass.CompactOriginalPlaneVacantWholeMark",
+        "kind": "theorem"
+      },
+      {
+        "name": "JainFirst.Unconditional.ContinuationBubbles.compact_actual_native_packed_plane_fixed_clean_mass",
+        "owner": "JainFirst.Unconditional.ContinuationLevelClass.CompactOriginalPlaneVacantWholeMark",
+        "kind": "theorem"
+      },
+      {
+        "name": "JainFirst.Unconditional.ContinuationBubbles.compact_actual_ordered_plane_vacant_whole_mark",
+        "owner": "JainFirst.Unconditional.ContinuationLevelClass.CompactOriginalPlaneVacantWholeMark",
+        "kind": "theorem"
+      },
+      {
+        "name": "JainFirst.Unconditional.ContinuationBubbles.CompactActualForestPacking.descendant_of_original_attachment_atom",
+        "owner": "JainFirst.Unconditional.ContinuationLevelClass.CompactOriginalAttachmentAtom",
+        "kind": "theorem"
+      },
+      {
+        "name": "JainFirst.Unconditional.ContinuationBubbles.compact_selected_vacant_half_annuli_whole_mark",
+        "owner": "JainFirst.Unconditional.ContinuationLevelClass.CompactOriginalSignedVacantWholeMark",
+        "kind": "theorem"
+      },
+      {
+        "name": "JainFirst.Unconditional.ContinuationBubbles.CompactOriginalSignedRootCleanBands.vacant_half_annuli_whole_mark",
+        "owner": "JainFirst.Unconditional.ContinuationLevelClass.CompactOriginalSignedVacantWholeMark",
+        "kind": "theorem"
+      }
+    ],
+    "changed_headers": [
+      {
+        "name": "JainFirst.Unconditional.ContinuationBubbles.compact_original_plane_readout_with_sources_of_actual_maximality",
+        "before": "theorem compact_original_plane_readout_with_sources_of_actual_maximality\n    (g : FrozenPayloadRootGap D' p (fun _ ↦ L₀) (fun _ ↦ L₁) (fun _ ↦ univ))\n    {P : PhysicalAffinePacking u g.η N}\n    (Q : FrozenPayloadPackingTrimmed D' p (fun _ ↦ L₀) (fun _ ↦ L₁) (fun _ ↦ univ) P)\n    (R : FrozenPayloadTrimmedPackingRetains Q₀ Q)\n    {level : ι → Fin nLevels} {a : Fin nLevels → ℕ → ℝ}\n    (hMax : FrozenPayloadActualMapPackingCardMaximal Q₀ g level a N)\n    (hActual : FrozenPayloadPackingActualMaps level a R)\n    {loCut hiCut : ℝ} (hCut : loCut ≤ hiCut) {Pminus Pplus : StripData Ω}\n    (hNeg : D.ExactOnStripData Pminus (Iic loCut)) (hPos : D.ExactOnStripData Pplus (Ici hiCut))\n    (inner : Fin N) {ρ : ℕ → ℝ} (hρ : ∀ᶠ n in atTop,0 < ρ n)\n    (hρ₀ : Tendsto ρ atTop (𝓝 0))\n    (hRatio : RadialBelow (fun n ↦ |P.scale inner n|) ρ)\n    (hHierarchy :\n      (¬ ∃ j, NativeAffineParent P.center P.scale P.attachment inner j) ∨\n      ∃ j, immediateNativeAncestor P inner j ∧\n        ∃ U : ℝ, ∀ᶠ n in atTop, ρ n ≤ U * |P.scale j n|)\n    (hClear : let s := a (level (Q.root inner)) ∘ R.select\n      ∀ᶠ n in atTop, ball (P.center inner n-(s n:ℂ)) (ρ n) ⊆ OpenC)\n    (hData : CompactBubbleLocalDatum u P.subsequence\n      (a (level (Q.root inner)) ∘ R.select) (D' (Q.root inner)) (p (Q.root inner)))\n    {B : ℝ} (hB : ∀ᶠ n in atTop,(u (P.subsequence n)).energy ≤ B)\n    {x y : X} {parent child : ℝ → X}\n    (hParent : Tendsto parent (𝓝[>] (0:ℝ)) (𝓝 x)) (hChild : Tendsto child atTop (𝓝 y))\n    {rParent rChild : ℝ} (hrParent : 0 < rParent)\n    (hOut : ∀ t ∈ Ioo (0:ℝ) rParent,\n      let s := a (level (Q.root inner)) ∘ R.select\n      Tendsto (fun n ↦ selectedBubbleWindowMap u P.subsequence s n\n        (L (P.center inner n-(s n:ℂ)+((ρ n*t:ℝ):ℂ)))) atTop (𝓝 (parent t)))\n    (hIn : ∀ t ≥ rChild,\n      let s := a (level (Q.root inner)) ∘ R.select\n      Tendsto (fun n ↦ selectedBubbleWindowMap u P.subsequence s n\n        (L (P.center inner n-(s n:ℂ)+((|P.scale inner n| * t:ℝ):ℂ)))) atTop (𝓝 (child t))) :\n    let root",
+        "after": "theorem compact_original_plane_readout_with_sources_of_actual_maximality\n    (g : FrozenPayloadRootGap D' p (fun _ ↦ L₀) (fun _ ↦ L₁) (fun _ ↦ univ))\n    {P : PhysicalAffinePacking u g.η N}\n    (Q : FrozenPayloadPackingTrimmed D' p (fun _ ↦ L₀) (fun _ ↦ L₁) (fun _ ↦ univ) P)\n    (R : FrozenPayloadTrimmedPackingRetains Q₀ Q)\n    {level : ι → Fin nLevels} {a : Fin nLevels → ℕ → ℝ}\n    (hMax : FrozenPayloadActualMapPackingCardMaximal Q₀ g level a N)\n    (hActual : FrozenPayloadPackingActualMaps level a R)\n    {loCut hiCut : ℝ} (hCut : loCut ≤ hiCut) {Pminus Pplus : StripData Ω}\n    (hNeg : D.ExactOnStripData Pminus (Iic loCut)) (hPos : D.ExactOnStripData Pplus (Ici hiCut))\n    (inner : Fin N) {ρ : ℕ → ℝ} (hρ : ∀ᶠ n in atTop,0 < ρ n)\n    (hρ₀ : Tendsto ρ atTop (𝓝 0))\n    (hRatio : RadialBelow (fun n ↦ |P.scale inner n|) ρ)\n    (hHierarchy :\n      (¬ ∃ j, NativeAffineParent P.center P.scale P.attachment inner j) ∨\n      ∃ j, immediateNativeAncestor P inner j ∧\n        ∃ U : ℝ, ∀ᶠ n in atTop, ρ n ≤ U * |P.scale j n|)\n    (hClear : let s := a (level (Q.root inner)) ∘ R.select\n      ∀ᶠ n in atTop, ball (P.center inner n-(s n:ℂ)) (ρ n) ⊆ OpenC)\n    (hData : CompactBubbleLocalDatum u P.subsequence\n      (a (level (Q.root inner)) ∘ R.select) (D' (Q.root inner)) (p (Q.root inner)))\n    {B : ℝ} (hB : ∀ᶠ n in atTop,(u (P.subsequence n)).energy ≤ B)\n    {x y : X} {parent child : ℝ → X}\n    (hParent : Tendsto parent (𝓝[>] (0:ℝ)) (𝓝 x)) (hChild : Tendsto child atTop (𝓝 y))\n    {rParent rChild : ℝ} (hrParent : 0 < rParent)\n    (hOut : ∀ t ∈ Ioo (0:ℝ) rParent,\n      let s := a (level (Q.root inner)) ∘ R.select\n      Tendsto (fun n ↦ selectedBubbleWindowMap u P.subsequence s n\n        (L (P.center inner n-(s n:ℂ)+((ρ n*t:ℝ):ℂ)))) atTop (𝓝 (parent t)))\n    (hIn : ∀ t ≥ rChild,\n      let s := a (level (Q.root inner)) ∘ R.select\n      Tendsto (fun n ↦ selectedBubbleWindowMap u P.subsequence s n\n        (L (P.center inner n-(s n:ℂ)+((|P.scale inner n| * t:ℝ):ℂ)))) atTop (𝓝 (child t))) :\n    let root := Q.root inner\n    let s := a (level root) ∘ R.select\n    let c (n : ℕ) := P.center inner n-(s n:ℂ)\n    ∃ (sel : ℕ → ℕ) (m : ℕ) (width : Fin (m+1) → ℕ → ℝ)\n      (points : InteriorNeckMiddleIndex m → Fin N → Option ℂ)\n      (F : InteriorNeckMiddleIndex m → Finset ℂ),\n      StrictMono sel ∧ StrictMono (P.subsequence ∘ sel) ∧ 0 < m ∧\n      (∀ i n,0 < width i n) ∧\n      (∀ i,Tendsto (width i) atTop (𝓝 0)) ∧\n      (∀ i j,i < j → RadialBelow (width i) (width j)) ∧\n      width 0 = (fun n ↦ |P.scale inner (sel n)|) ∧\n      width (Fin.last m) = ρ ∘ sel ∧\n      (∀ i j,IntermediateLensOldChart (P.center inner ∘ sel) (P.center j ∘ sel)\n        (width i.1) (P.scale j ∘ sel) (P.attachment j) (points i j)) ∧\n      (∀ i z,z ∈ F i ↔ z = 0 ∨ ∃ j,points i j = some z) ∧\n      (∀ i T,IsCompact T → Disjoint T (F i : Set ℂ) → ∀ k : ℕ,∀ᶠ n in atTop,\n        Disjoint (physicalBubbleFootprint (P.center inner (sel n)) (width i.1 n) T)\n          (oldNativeTrimUnion P.center P.scale P.domain P.attachment (sel n) k)) ∧\n      (∀ i : InteriorNeckMiddleIndex m,\n        Tendsto (fun n ↦ P.scale inner (sel n)/width i.1 n) atTop (𝓝 0)) ∧\n      (∀ (i : InteriorNeckMiddleIndex m) j z,z ∈ P.attachment j →\n        Tendsto (fun n ↦ (P.center inner (sel n)-P.center j (sel n))/\n          (P.scale j (sel n):ℂ)) atTop (𝓝 z) →\n        Tendsto (fun n ↦ P.scale inner (sel n)/P.scale j (sel n)) atTop (𝓝 0) →\n        Tendsto (fun n ↦ width i.1 n/P.scale j (sel n)) atTop (𝓝 0)) ∧\n      (∀ (i : Fin m) (d : ℕ → ℝ),(∀ᶠ n in atTop,d n ≠ 0) →\n        RadialBelow (width i.castSucc) d → RadialBelow d (width i.succ) →\n        ∀ j,RadialBelow (nativeRadialDistance (fun j ↦ P.center j ∘ sel) inner j\n          (fun n ↦ |P.scale inner (sel n)|)) d ∨\n          RadialBelow d (nativeRadialDistance (fun j ↦ P.center j ∘ sel) inner j\n            (fun n ↦ |P.scale inner (sel n)|))) ∧\n      CompactBubbleLocalDatum u (P.subsequence ∘ sel) (s ∘ sel) (D' root) (p root) ∧\n      (∀ i,∀ᶠ n in atTop,MapsTo L (ball (c (sel n)) (width i n))\n        (L '' (OpenC ∩ ball (LInv (p root)) 1))) ∧\n      (∀ i T,IsCompact T → T ⊆ (F i : Set ℂ)ᶜ →\n        Tendsto (fun n ↦ ∫ z in T,(width i.1 n)^2 *\n          selectedShiftedBubbleDensity u (P.subsequence ∘ sel) (s ∘ sel) n\n            (planeRescale (c (sel n)) (width i.1 n) z)) atTop (𝓝 0)) ∧\n      ∃ mark : NativeInteriorOrderedMarkReadout\n        (selectedBubbleWindowMap u (P.subsequence ∘ sel) (s ∘ sel))\n        (c ∘ sel) width univ x y F,\n        ∀ i,mark.mark i = x"
+      },
+      {
+        "name": "JainFirst.Unconditional.ContinuationBubbles.compact_signed_padded_mass_of_clean_rings",
+        "before": "private theorem compact_signed_padded_mass_of_clean_rings\n    (u : ℕ → ContinuationStrip D (fun _ ↦ L₀) (fun _ ↦ L₁) input output)\n    (σ : ℕ → ℕ) (shift : ℕ → ℝ) (D' : ContinuationData Ω) (top : Bool)\n    (hBrane : CompactRemovalBraneAt (if top then L₁ else L₀)) {p : R2}\n    (hp : p.2 = if top then 1 else 0)\n    (hData : CompactBubbleLocalDatum u σ shift D' p) {x : X}\n    (hx : x ∈ (if top then L₁ else L₀))\n    {c : ℕ → ℂ} {ε ρ : ℕ → ℝ} (hc : Tendsto c atTop (𝓝 0))\n    (hε : ∀ n, 0 < ε n) (hρ : ∀ n, 0 < ρ n) (hρ₀ : Tendsto ρ atTop (𝓝 0))\n    (hRatio : Tendsto (fun n ↦ ε n/ρ n) atTop (𝓝 0))\n    (hReal : ∀ n, (c n).im = 0)\n    {parent : ℝ → X} (hParent : Tendsto parent (𝓝[>] (0 : ℝ)) (𝓝 x))\n    {rParent : ℝ} (hrParent : 0 < rParent)\n    (hOut : ∀ t ∈ Ioo (0 : ℝ) rParent,\n      Tendsto (fun n ↦ selectedBubbleWindowMap u σ shift n\n        (boundarySourceAffine top p (c n + ((ρ n*t : ℝ) : ℂ)))) atTop (𝓝 (parent t)))\n    (hClean : ∀ (τ : ℕ → ℕ) (d : ℕ → ℝ), StrictMono τ → (∀ n, 0 < d n) →\n      Tendsto d atTop (𝓝 0) →\n      Tendsto (fun n ↦ ε (τ n)/d n) atTop (𝓝 0) →\n      Tendsto (fun n ↦ d n/ρ (τ n)) atTop (𝓝 0) →\n      ∃ κ : ℕ → ℕ, StrictMono κ ∧\n        let W (n : ℕ) := originalNeckProbeFootprint (boundarySourceAffine top p) (shift (τ (κ n)))\n          (planeRescale (c (τ (κ n))) (d (κ n)) '' nativeBoundaryProbeRing)\n        (∀ᶠ n in atTop, W n ⊆ closedStrip) ∧ Tendsto (fun n ↦\n          ∫ z in W n, continuationDensity D (u (σ (τ (κ n)))).map z) atTop (𝓝 0))\n    {θ : ℝ} (hθ : 0 < θ) :\n    ∃ a₀ > 0, ∃ b₀ > 0, ∀ A ≥ a₀, ∀ b ∈ Ioo 0 b₀, ∀ᶠ n in atTop,\n      let T",
+        "after": "private theorem compact_signed_padded_mass_of_clean_rings\n    (u : ℕ → ContinuationStrip D (fun _ ↦ L₀) (fun _ ↦ L₁) input output)\n    (σ : ℕ → ℕ) (shift : ℕ → ℝ) (D' : ContinuationData Ω) (top : Bool)\n    (hBrane : CompactRemovalBraneAt (if top then L₁ else L₀)) {p : R2}\n    (hp : p.2 = if top then 1 else 0)\n    (hData : CompactBubbleLocalDatum u σ shift D' p) {x : X}\n    (hx : x ∈ (if top then L₁ else L₀))\n    {c : ℕ → ℂ} {ε ρ : ℕ → ℝ} (hc : Tendsto c atTop (𝓝 0))\n    (hε : ∀ n, 0 < ε n) (hρ : ∀ n, 0 < ρ n) (hρ₀ : Tendsto ρ atTop (𝓝 0))\n    (hRatio : Tendsto (fun n ↦ ε n/ρ n) atTop (𝓝 0))\n    (hReal : ∀ n, (c n).im = 0)\n    {parent : ℝ → X} (hParent : Tendsto parent (𝓝[>] (0 : ℝ)) (𝓝 x))\n    {rParent : ℝ} (hrParent : 0 < rParent)\n    (hOut : ∀ t ∈ Ioo (0 : ℝ) rParent,\n      Tendsto (fun n ↦ selectedBubbleWindowMap u σ shift n\n        (boundarySourceAffine top p (c n + ((ρ n*t : ℝ) : ℂ)))) atTop (𝓝 (parent t)))\n    (hClean : ∀ (τ : ℕ → ℕ) (d : ℕ → ℝ), StrictMono τ → (∀ n, 0 < d n) →\n      Tendsto d atTop (𝓝 0) →\n      Tendsto (fun n ↦ ε (τ n)/d n) atTop (𝓝 0) →\n      Tendsto (fun n ↦ d n/ρ (τ n)) atTop (𝓝 0) →\n      ∃ κ : ℕ → ℕ, StrictMono κ ∧\n        let W (n : ℕ) := originalNeckProbeFootprint (boundarySourceAffine top p) (shift (τ (κ n)))\n          (planeRescale (c (τ (κ n))) (d (κ n)) '' nativeBoundaryProbeRing)\n        (∀ᶠ n in atTop, W n ⊆ closedStrip) ∧ Tendsto (fun n ↦\n          ∫ z in W n, continuationDensity D (u (σ (τ (κ n)))).map z) atTop (𝓝 0))\n    {θ : ℝ} (hθ : 0 < θ) :\n    ∃ a₀ > 0, ∃ b₀ > 0, ∀ A ≥ a₀, ∀ b ∈ Ioo 0 b₀, ∀ᶠ n in atTop,\n      let T := boundaryNeckHalfAnnulus (c n) (ε n*A/2) (2*(ρ n*b))\n      let W := originalNeckProbeFootprint (boundarySourceAffine top p) (shift n) T\n      W ⊆ closedStrip ∧ volume.real T +\n        (∫ z in W, continuationDensity D (u (σ n)).map z) < θ"
+      }
+    ],
+    "unchanged_auditor_logic_after_contractDefinitions": true,
+    "unchanged_source_bytes": true,
+    "unchanged_manifest_and_validator": true
+  },
+  "prior_inventory_blob": "df8ce31a35d570a8758c4cdf2d08b1f93c5e9172",
+  "first_failed_execution": {
+    "head": "788e01182fa038916f563af9a0a753e4ee7c67e3",
+    "run": 48679212120,
+    "job": 149625271046,
+    "source_binding": "18af6ae154feb44e3fb115dea30bb864b58de7da",
+    "diagnostics": "d4ff6678b789d6359a72876dfed565fe8d2891a2",
+    "raw_manifest": "cd648b207428c872ae9147a2c915d5ad0fbbd485",
+    "execution_receipt": "aa39888bcdaaeacbaa723e11d773895bffba02c7"
+  },
+  "first_compiler_repairs": {
+    "replacements": [
+      {
+        "module": "JainFirst.Unconditional.ContinuationLevelClass.OriginalCompactPlaneOccupiedUniform",
+        "path": "JainFirst/Unconditional/ContinuationLevelClass/OriginalCompactPlaneOccupiedUniform.lean",
+        "before": "4e3688f348bf6ec3a59138197cd1d02b7b10c049",
+        "after": "3b46c2495089f092fe7949bfc0f485cc2bde7d9e",
+        "source_sha256": "4275c54af8559bf362d68b552b428a7c0306ffd24be10557d8fd733fda6f8425",
+        "source_utf8_bytes": 13038,
+        "full_source_header_changes": [],
+        "import_additions": [],
+        "import_removals": [],
+        "guard_commands_unchanged": true,
+        "diagnostic_status": "Reported failed owner in complete788e packet"
+      },
+      {
+        "module": "JainFirst.Unconditional.ContinuationLevelClass.CompactOriginalGraphInput",
+        "path": "JainFirst/Unconditional/ContinuationLevelClass/CompactOriginalGraphInput.lean",
+        "before": "ac8e4c161556c6d62b06c781a9f2e45b0a6e3066",
+        "after": "9ea3aeb982fe170929c5f44ded4d8456a709737f",
+        "source_sha256": "3e2926e3bf6e8b0949379192d2d4b0358ad4d78ff8bb7ce2a48de94a65c89372",
+        "source_utf8_bytes": 10956,
+        "full_source_header_changes": [
+          {
+            "name": "JainFirst.Unconditional.ContinuationBubbles.compact_central_identity_graph_input",
+            "before": "theorem compact_central_identity_graph_input\n    (u : ℕ → ContinuationStrip D (fun _ ↦ L₀) (fun _ ↦ L₁) input output)\n    (σ : ℕ → ℕ) (q : R2) :\n    SelectedBubbleGraphInput hΩ.isNondegenerate D IdGraph\n      u σ (fun _ ↦ 0) (closedBall q 1) univ",
+            "after": "theorem compact_central_identity_graph_input\n    (u : ℕ → ContinuationStrip D (fun _ ↦ L₀) (fun _ ↦ L₁) input output)\n    (σ : ℕ → ℕ) (q : R2) :\n    SelectedBubbleGraphInput (hΩ).isNondegenerate D IdGraph\n      u σ (fun _ ↦ 0) (closedBall q 1) univ"
+          },
+          {
+            "name": "JainFirst.Unconditional.ContinuationBubbles.compact_signed_identity_graph_input",
+            "before": "theorem compact_signed_identity_graph_input\n    {Pneg Ppos : StripData Ω} (F : CompactContinuationFamily (E := E) Pneg Ppos)\n    (b : HilbertParameters)\n    (u : ℕ → ContinuationStrip (F.family.data b) (fun _ ↦ L₀) (fun _ ↦ L₁) input output)\n    (σ : ℕ → ℕ) (a : ℕ → ℝ) (positive : Bool)\n    (ha : Tendsto a atTop (if positive then atTop else atBot)) (q : R2) :\n    SelectedBubbleGraphInput hΩ.isNondegenerate\n      (ContinuationData.ofStripData (if positive then Ppos else Pneg)) IdGraph\n      u σ a (closedBall q 1) univ",
+            "after": "theorem compact_signed_identity_graph_input\n    {Pneg Ppos : StripData Ω} (F : CompactContinuationFamily (E := E) Pneg Ppos)\n    (b : HilbertParameters)\n    (u : ℕ → ContinuationStrip (F.family.data b) (fun _ ↦ L₀) (fun _ ↦ L₁) input output)\n    (σ : ℕ → ℕ) (a : ℕ → ℝ) (positive : Bool)\n    (ha : Tendsto a atTop (if positive then atTop else atBot)) (q : R2) :\n    SelectedBubbleGraphInput (hΩ).isNondegenerate\n      (ContinuationData.ofStripData (if positive then Ppos else Pneg)) IdGraph\n      u σ a (closedBall q 1) univ"
+          },
+          {
+            "name": "JainFirst.Unconditional.ContinuationBubbles.compact_all_site_identity_graph_input",
+            "before": "theorem compact_all_site_identity_graph_input\n    {Pminus Pplus : StripData Ω}\n    (F : CompactContinuationFamily (E := E) Pminus Pplus) (b : HilbertParameters)\n    (u : ℕ → ContinuationStrip (F.family.data b) (fun _ ↦ L₀) (fun _ ↦ L₁) input output)\n    {δc δe B χ : ℝ}\n    (W : CompactForestLevelReadback Pminus Pplus u δc δe B χ)\n    (i : Fin (W.length+1)) (q : R2) :\n    SelectedBubbleGraphInput hΩ.isNondegenerate (W.datum i) IdGraph\n      u W.ordered.subsequence (W.ordered.centre i) (closedBall q 1) univ",
+            "after": "theorem compact_all_site_identity_graph_input\n    {Pminus Pplus : StripData Ω}\n    (F : CompactContinuationFamily (E := E) Pminus Pplus) (b : HilbertParameters)\n    (u : ℕ → ContinuationStrip (F.family.data b) (fun _ ↦ L₀) (fun _ ↦ L₁) input output)\n    {δc δe B χ : ℝ}\n    (W : CompactForestLevelReadback Pminus Pplus u δc δe B χ)\n    (i : Fin (W.length+1)) (q : R2) :\n    SelectedBubbleGraphInput (hΩ).isNondegenerate (W.datum i) IdGraph\n      u W.ordered.subsequence (W.ordered.centre i) (closedBall q 1) univ"
+          },
+          {
+            "name": "JainFirst.Unconditional.ContinuationBubbles.CompactActualForestPacking.identity_graph_input",
+            "before": "theorem CompactActualForestPacking.identity_graph_input\n    {Pminus Pplus : StripData Ω}\n    {u : ℕ → ContinuationStrip D (fun _ ↦ L₀) (fun _ ↦ L₁) input output}\n    {δc δe B χ : ℝ}\n    {W : CompactForestLevelReadback Pminus Pplus u δc δe B χ}\n    (A : CompactActualForestPacking W)\n    (F : CompactContinuationFamily (E := E) Pminus Pplus) (b : HilbertParameters)\n    (hD : D = F.family.data b) (i : Fin (W.length+1)) (q : R2) :\n    SelectedBubbleGraphInput hΩ.isNondegenerate (W.datum i) IdGraph\n      u A.packing.subsequence (W.ordered.centre i ∘ A.τ ∘ A.retains.select)\n      (closedBall q 1) univ",
+            "after": "theorem CompactActualForestPacking.identity_graph_input\n    {Pminus Pplus : StripData Ω}\n    {u : ℕ → ContinuationStrip D (fun _ ↦ L₀) (fun _ ↦ L₁) input output}\n    {δc δe B χ : ℝ}\n    {W : CompactForestLevelReadback Pminus Pplus u δc δe B χ}\n    (A : CompactActualForestPacking W)\n    (F : CompactContinuationFamily (E := E) Pminus Pplus) (b : HilbertParameters)\n    (hD : D = F.family.data b) (i : Fin (W.length+1)) (q : R2) :\n    SelectedBubbleGraphInput (hΩ).isNondegenerate (W.datum i) IdGraph\n      u A.packing.subsequence (W.ordered.centre i ∘ A.τ ∘ A.retains.select)\n      (closedBall q 1) univ"
+          },
+          {
+            "name": "JainFirst.Unconditional.ContinuationBubbles.compact_identity_selected_disc_closure",
+            "before": "theorem compact_identity_selected_disc_closure\n    (Dloc : ContinuationData Ω) {K : Set X} (hK : IsCompact K)\n    {q : R2} (top : Bool) {B : Set X} (hBrane : CompactRemovalBraneAt B) :\n    SelectedDiscClosure hΩ.isNondegenerate Dloc IdGraph q K top B B",
+            "after": "theorem compact_identity_selected_disc_closure\n    (Dloc : ContinuationData Ω) {K : Set X} (hK : IsCompact K)\n    {q : R2} (top : Bool) {B : Set X} (hBrane : CompactRemovalBraneAt B) :\n    SelectedDiscClosure (hΩ).isNondegenerate Dloc IdGraph q K top B B"
+          },
+          {
+            "name": "JainFirst.Unconditional.ContinuationBubbles.compact_identity_graph_input_from_real_window",
+            "before": "private theorem compact_identity_graph_input_from_real_window\n    (u : ℕ → ContinuationStrip D (fun _ ↦ L₀) (fun _ ↦ L₁) input output)\n    (σ : ℕ → ℕ) (a : ℕ → ℝ) (Dloc : ContinuationData Ω) (q : R2)\n    (hNative : ∀ᶠ n in atTop, ∀ z ∈ OpenC ∩ L ⁻¹' closedBall q 1,\n      LocalContinuationEquation Dloc (selectedBubbleWindowMap u σ a n) (L z) ∧\n        selectedShiftedBubbleDensity u σ a n z =\n          localContinuationDensity Dloc (selectedBubbleWindowMap u σ a n) (L z)) :\n    SelectedBubbleGraphInput hΩ.isNondegenerate Dloc IdGraph\n      u σ a (closedBall q 1) univ",
+            "after": "private theorem compact_identity_graph_input_from_real_window\n    (u : ℕ → ContinuationStrip D (fun _ ↦ L₀) (fun _ ↦ L₁) input output)\n    (σ : ℕ → ℕ) (a : ℕ → ℝ) (Dloc : ContinuationData Ω) (q : R2)\n    (hNative : ∀ᶠ n in atTop, ∀ z ∈ OpenC ∩ L ⁻¹' closedBall q 1,\n      LocalContinuationEquation Dloc (selectedBubbleWindowMap u σ a n) (L z) ∧\n        selectedShiftedBubbleDensity u σ a n z =\n          localContinuationDensity Dloc (selectedBubbleWindowMap u σ a n) (L z)) :\n    SelectedBubbleGraphInput (hΩ).isNondegenerate Dloc IdGraph\n      u σ a (closedBall q 1) univ"
+          }
+        ],
+        "import_additions": [],
+        "import_removals": [],
+        "guard_commands_unchanged": true,
+        "diagnostic_status": "Reported failed owner in complete788e packet"
+      },
+      {
+        "module": "JainFirst.Unconditional.ContinuationLevelClass.CompactOriginalAttachmentAtom",
+        "path": "JainFirst/Unconditional/ContinuationLevelClass/CompactOriginalAttachmentAtom.lean",
+        "before": "19e733ba500975d98932ebfbb049d38626f29711",
+        "after": "593331824c7e9e147e3a1a83d5d2e376675f56fd",
+        "source_sha256": "789518a4d759b8922efba3df1c773093d57f30fd23ae02ab11b79d5ab9635405",
+        "source_utf8_bytes": 6451,
+        "full_source_header_changes": [],
+        "import_additions": [],
+        "import_removals": [],
+        "guard_commands_unchanged": true,
+        "diagnostic_status": "Preventive propagation of the observed GraphInput support-rewrite mismatch; this owner was not reported failed by788e"
+      },
+      {
+        "module": "JainFirst.Unconditional.ContinuationLevelClass.CompactOriginalSignedVacantWholeMark",
+        "path": "JainFirst/Unconditional/ContinuationLevelClass/CompactOriginalSignedVacantWholeMark.lean",
+        "before": "b6a05ad623b556dff6c811ee5092c65aa447ee2d",
+        "after": "1ad61c03b47ca28bc3fd891bac07241b2b54ba8e",
+        "source_sha256": "d400b7a080be1b8d8fde119fd1451a919dd656a76348028b006ab97f01d098d6",
+        "source_utf8_bytes": 19878,
+        "full_source_header_changes": [],
+        "import_additions": [],
+        "import_removals": [],
+        "guard_commands_unchanged": true,
+        "diagnostic_status": "Reported failed owner in complete788e packet"
+      }
+    ],
+    "observed_failed_owners": 3,
+    "preventive_owner": "JainFirst.Unconditional.ContinuationLevelClass.CompactOriginalAttachmentAtom",
+    "prevention_basis": "The same explicit graph-support rewrite issue observed in GraphInput;788e did not report this blocked owner as failed.",
+    "all_public_names_kinds_and_guard_commands_unchanged": true,
+    "all_direct_imports_unchanged": true,
+    "complete_source_headers_rebound": true,
+    "review_receipts": {
+      "plane": "c614938bc62a6bba6bab18c962e0b3594454f42a",
+      "graph_and_signed_vacant": "7735028ec0fe628d25ee9c9de9346ef1b274d5f1",
+      "atom": "179050c594ccaff50903c2983a4a755a7402f195",
+      "signed_vacant_additional": "e04d772b6fb5c147ab8f181b694a834208ab9d10",
+      "graph_owner": "50bcba7fa6e5ddff74b9cc8c29d2bd682813ef8b"
+    },
+    "all_math_reviews_are_source_only": true
+  },
+  "boundary_rebinding": {
+    "source_binding": "18af6ae154feb44e3fb115dea30bb864b58de7da",
+    "reference_commit": "788e01182fa038916f563af9a0a753e4ee7c67e3",
+    "reference_tree": "36401819691cacb66c3a058a1388c96cd7b78be5",
+    "direct_repository_inputs": 22,
+    "all_exact_blobs_match_original_accepted7bd_and_current788e": true,
+    "added_boundaries": [],
+    "removed_boundaries": [],
+    "duplicate_boundaries": [],
+    "source_import_union_checked": true
+  },
+  "controls_unchanged": {
+    "audit": "fad9d6b7490550c43666f84527816711a474f4f9",
+    "manifest": "6918553fa2c0ad2c83ea8c13e91918f428612dfc",
+    "validator": "0b030eae56460175dde0e0f3ce1a68f47bf969da",
+    "emitted_audit_owners_and_required_arrays_reparsed_equal": true,
+    "independent_initial_control_review": "4a744f05a5294617b86d3aea475ec9e15b45f703"
+  },
+  "second_failed_execution": {
+    "source_commit": "f1b112ff9d56ec244607516f6e6c9db3b263b97c",
+    "source_tree": "4882f8ab20d8b9272c28ef81f2e0e04de975e6ba",
+    "run": 48683353014,
+    "job": 149639680087,
+    "diagnostics": "9c9564f982cb83b55aa00bc9f4f607d690fc1527",
+    "raw_manifest": "f3e4e2067e19c33974f2a331ae468d9a64766622",
+    "failed_owned_origins": 2,
+    "strict_phase_ran": false
+  },
+  "second_compiler_repairs": {
+    "owner_receipt": "a9b33979e05e0f5a65fcb023a9a4cfe516aefebd",
+    "independent_review": "6e698285cd93c51ed13e93f4091bfd84bb1e7899",
+    "rows": [
+      {
+        "module": "JainFirst.Unconditional.ContinuationLevelClass.CompactOriginalGraphInput",
+        "before": "9ea3aeb982fe170929c5f44ded4d8456a709737f",
+        "after": "89c85976df9a62260d23841615fb520471aaf24f",
+        "exact_complete_source_delta": [
+          [
+            "variable {D : Floer.ContinuationData Ω}",
+            "variable {D : Floer.ContinuationData (sphereProductForm (Dart E))}"
+          ],
+          [
+            "{L₀ L₁ : Set X} {input output : C(ChordInterval,X)}",
+            "{L₀ L₁ : Set (Dart E → UnitSphere)} {input output : C(ChordInterval,Dart E → UnitSphere)}"
+          ]
+        ],
+        "all_source_headers_proofs_imports_and_guards_unchanged": true,
+        "source_sha256": "0d1e9bc8e9a32c1fd1429aea01a86f493a70ec30566ad4c5095930d175d2aa73",
+        "utf8_bytes": 11024
+      },
+      {
+        "module": "JainFirst.Unconditional.ContinuationLevelClass.CompactOriginalPlaneVacantWholeMark",
+        "before": "be3dc91ceb505399f0a67b83b14c6711fce4b023",
+        "after": "ac4c91224721f152f931d824c8d5eabc0467a9dd",
+        "exact_complete_source_delta": [
+          [
+            "variable {D : ContinuationData Ω}",
+            "variable {D : ContinuationData (sphereProductForm (Dart E))}"
+          ],
+          [
+            "{L₀ L₁ : Set X} {input output : C(ChordInterval,X)}",
+            "{L₀ L₁ : Set (Dart E → UnitSphere)} {input output : C(ChordInterval,Dart E → UnitSphere)}"
+          ],
+          [
+            "{D' : ι → ContinuationData Ω}",
+            "{D' : ι → ContinuationData (sphereProductForm (Dart E))}"
+          ]
+        ],
+        "all_source_headers_proofs_imports_and_guards_unchanged": true,
+        "source_sha256": "e383e24838bb699be0c17af341e6796878bb89704c1f7266246dc7a22b179490",
+        "utf8_bytes": 12119
+      }
+    ],
+    "all_controls_and_direct_imports_unchanged": true,
+    "all_required_source_headers_and_proof_bodies_unchanged": true
+  },
+  "third_failed_execution": {
+    "head": "5ac71a855ddd951bd5086c196a012c6a08f0daa0",
+    "tree": "30e95e5c6103682b13cd3485a0a316d401c53b37",
+    "run": 48687933795,
+    "job": 149655510984,
+    "diagnostic_packet": "86f5e866bbd6125c4010a0fa00f246bf38e0f970",
+    "raw_manifest": "44dd49e0c6633df144637a781311b47755cbaaf9",
+    "execution_receipt": "cf41698cb24fbd9405784a28306a1811325c28f9",
+    "actual_plan_roots": 8,
+    "strict_fresh_commands": 0,
+    "status": "Failed incremental compilation; no fresh acceptance"
+  },
+  "third_compiler_repair": {
+    "module": "JainFirst.Unconditional.ContinuationLevelClass.CompactOriginalAttachmentAtom",
+    "before": "593331824c7e9e147e3a1a83d5d2e376675f56fd",
+    "after": "b8d1a49e28b1f5373470ca764ed47b02ebb2cf3f",
+    "owner_receipt": "b0be413d688962abe2ae5e0d9c3691489702dc03",
+    "independent_review": "8ec88d6b256af6c5414638b3f1b94b25e7db5a4e",
+    "all_public_contracts_imports_and_guards_unchanged": true,
+    "only_proof_local_certificate_type_changed": true
+  },
+  "launcher_progress_update": {
+    "path": ".github/workflows/continuation-class-compact-b88d.yml",
+    "before": "ed3423da4094dd2b92936991a721968f9e969c1e",
+    "after": "f7ff4123e6bf863df81d81de620db91c4365aee8",
+    "proposal": "451d9426ab3287d927fd9063b1ac8d5b6f4b1c3b",
+    "independent_review": "eca41d1e45a13dec56836a2a063ce14cd808c664",
+    "status": "Failed producer cache progress only; unchanged freshness and full audit gates"
+  },
+  "latest_evidence_only_checkpoint": {
+    "commit": "c1d5f6733ab0fbc3ad9959e07dad88f089cc198f",
+    "tree": "0c7acbeb33259c7decc3c508dd0acdc4b6eeb50b",
+    "manifest": "c546fce624728c017c65f53fd46a4be677fda3e4",
+    "base": "5ac71a855ddd951bd5086c196a012c6a08f0daa0"
+  },
+  "fourth_failed_execution": {
+    "source_commit": "9d0c0b82ed1537c0ca2dd6ff42f300e44f68c4ed",
+    "source_tree": "2316638bdb7bd43338cb5b7b44a28255cead39c0",
+    "run": 48690407396,
+    "job": 149664045129,
+    "attempt": 1,
+    "diagnostic_blob": "9f793a2c9662221d0733c2afb49534621929e95a",
+    "manifest_blob": "d638058b3df5f441394350aad114c2117b82a752",
+    "receipt_blob": "52d9481e324787b533eeb1d4075bf7ef37d4de04",
+    "source_binding_blob": "0587b48891c5f0ebddfba89385b385944ec939ee",
+    "raw_independent": {
+      "canonical_equal": true,
+      "sha256": "16ba9c4ba3284ec7b74b56c630b6fc91ce6cab0afed5296a4027c93eae2d87d2",
+      "utf8_bytes": 256762,
+      "lines": 2244,
+      "has_bom": true,
+      "parts": [
+        {
+          "blob": "dbbe9b197ddabefa5e2048ab873fbc6c2bf703c3",
+          "verified": true
+        },
+        {
+          "blob": "8ee5feb159637934dc9960ae04e7603c848d28e5",
+          "verified": true
+        }
+      ]
+    },
+    "fresh_acceptance": false
+  },
+  "fourth_compiler_repair": {
+    "module": "JainFirst.Unconditional.ContinuationLevelClass.CompactOriginalAttachmentAtom",
+    "before": "b8d1a49e28b1f5373470ca764ed47b02ebb2cf3f",
+    "after": "70aee31252a0dcf1b79f8f59ece864b91d3db8b6",
+    "owner": "75960e6b3ad1db4c96c3b1a268c56afdf8efd57f",
+    "independent_review": "3f3ac797ce64ab11e759873c5838c201192deb4a",
+    "complete_public_private_headers_imports_guards_unchanged": true
+  }
+}

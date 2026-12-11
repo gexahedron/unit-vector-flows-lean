@@ -1,0 +1,11 @@
+# Independent audit-source crosscheck
+
+**PASS_SOURCE_PENDING_EXECUTABLE.** Reviewed the new audit at SHA256 `7da299554862c061fd166df3085c3b4558ac69503a8470b0f1ac3e6b2db76052` and unchanged implementation at `f0be22fb3016aa099cc42e1444ec5bcffa9d8cdf3fe8bcba8c4869d8251a2758`. The unique manifest requests exactly those implementation/audit roots for the initial local relative-law action. This reviewer did not author either source. No compiler, native worker, CI or download was run.
+
+All seven source-declared exported heads are represented exactly: one definition and six theorems. The audit requires direct public and `import all` imports, checks required actual ownership, full/public visibility, nonprivate naming and declaration kinds, and rejects duplicate or missing owners/heads. Closed elaborated types are checked for metavariables, free variables and loose bound variables before logging level parameters, a structural fingerprint and a pretty type view.
+
+The full-environment constant inventory selects declarations by their actual module index, with no declaration-name prefix filter. Thus private/generated helpers and any names outside the implementation namespace remain covered. Recursive `collectAxioms` checks every originating constant against only `propext`, `Classical.choice` and `Quot.sound`. Per-origin and total rows expose all counts, required kinds, flags and axiom unions for an independent executed-transcript check. The installed pinned Lean 4.36 source confirms that the collector switches to a nonexporting view and uses imported axiom metadata or checked kernel bodies, so it is not limited to the public display view.
+
+No blocking source-mechanics flaw was found. Pretty type views may be abbreviated; structural fingerprints are not a lossless cryptographic kernel-type rendering. Exact complete source and actual fresh compilation remain necessary. Actual declaration/private/generated counts, the full original selector and same-witness contract, inherited namespace/artifact qualification and final publication acceptance are separate pending gates. The selector at implementation line 184 was not modified or mathematically promoted by this review.
+
+[Exact source checks and hashes](independent-audit-source-review.json).

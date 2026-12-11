@@ -1,0 +1,13 @@
+# Independent bounded source review: inert final-native cache seed
+
+Recorded 2026-12-10 09:40 UTC. PASS for candidate 186c34c2bead09c8adf9e9be1f5faa44e8cddb3a, 9,042 UTF-8 bytes, SHA256 9b9ed53ba7f85a8664707d38037c3f46980c7c81a54796612ae08f999f4af73d.
+
+The candidate was independently fetched alongside reviewed source-only seed 9ae847d0cc08a1533d60d6142f45d3f0e6aecfac and standard workflow d752b461f36e8ae883fd45f6b03cb2c743ed498a. Both seed workflows contain 199 lines. Their complete delta is exactly seven lines: the inserted step label; its sole selected branch; two truthful donor provenance comments; artifact id; outer SHA256; and outer byte count. Every other byte remains identical. Removing the entire inserted seed step from the candidate reconstructs standard d752b461 byte-for-byte.
+
+The final condition is exactly pull_request event, head_ref codex/paper-gap-20261209-440d and has-roots=true. The known full donor is seeded even if the ordinary compatible cache restore matched, as in the reviewed baseline. Main pushes, dispatches, other head branch names and empty plans do not activate the inserted step. No planner, manifest discovery, fresh selection, compiler gate, strict flag, cache prefix, permission, job resource, package-restore, save, packaging or upload behavior is otherwise changed.
+
+The artifact-list endpoint for successful native run 48491437790 was independently re-read at 09:39:32 UTC. Its sole artifact is 16380563896, lean-checkpoint-1, 3,730,918,717 bytes, SHA256 3a9f7166e4b743a9730fd8912fd6a44dcd27e3d8cbead19d486675e2578bda70, expired=false, expiry 2026-12-24T08:09:09Z, with exact provider run/head binding 48491437790 / 206143bd1b3f29489196de7ed6fd1befb40ff8f9. These equal the candidate's pins and comments. The independently preserved original completed native log additionally observes actual integration/workflow commit c41f1b3bddb5087bc5145c50afadb8eab9560af4, FRESH=true, the exact 110-source plan and 110 distinct strict compiler invocations. Provider completion is success. This source review does not turn that donor into acceptance of a different final-native integration.
+
+The ZIP/member/checksum checks and the common exact-identity, inventory, member-hash and conflicting-file rejection in restore are unchanged. No original blocked peer archive is referenced. The existing comment explicitly separates restoration from proof acceptance.
+
+This is an inert preparation review only. No source/ref/workflow activation, Lean build, or artifact download was performed by the reviewer. A final #190 integration must still bind its actual current source/base and complete its own observed fresh nine-root validation, original receipts and semantic acceptance; no action status is changed by this review.

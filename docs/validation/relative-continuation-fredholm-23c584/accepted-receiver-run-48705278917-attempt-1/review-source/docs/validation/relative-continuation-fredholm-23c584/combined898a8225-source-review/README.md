@@ -1,0 +1,17 @@
+# Combined source review: 898a8225
+
+Source `898a8225f4e8de89e8f091da928815b45788493f` is accepted for the unchanged full validation gate at source level. Compiler, complete audit output, theorem-type and definition-body acceptance remain pending.
+
+The complete two immutable comparisons show exactly current main `bb4df67c3a8c4d4aa726b09c281c45eec1db7e19` plus the original 62 contribution paths. Relative to reviewed proof `1c566db1343f5259ceed9ced0279dd3fc16955f5`, only five guarded Lean files and an append to the existing repair history changed. All paper, active blueprint, peer files, common controllers/configuration and global workflow are preserved. The dedicated validation workflow is absent from this source tree.
+
+The two compact wrappers retain their original endpoint supplier, branes, full chords and solution map. They expose the existing graph-brane implementation, name the intended Pairwise namespace and prove the two unchanged embedding-coercion equalities using the existing lemma. The actual selected moving derivative uses the identical pointwise CLM equality with rfl. Whole-file inverse checks recover every prior byte outside those exact substitutions; all 13 public declaration headers across these three modules are unchanged.
+
+The audit changes preserve full types, constructors, order, tags, private/generated origin coverage and recursive Std3 checks. They replace recursive indentation erasure with an equivalent explicit stack and emit every complete record through a flushed OS stdout handle. The final Moving assertion now matches its existing 30-head table. I authored these two auditor changes; their independent source-design review is builder's `7e3d4ed0f3eeec4ca1c59018c3062d67f5f1ac45`, not a self-review presented as independent. Per-record repr/pretty resource success is unproved until the full gate runs.
+
+The scope remains 37 implementations plus six audits, 50 guards with exactly five changed source blobs, 70 checks over 67 distinct heads, 38 origin observations over 37 implementation origins, and three complete definition bodies. All 15 reused compact peer rows match the actual source: seven original and eight explicitly repaired.
+
+The original nine paper cases remain covered by unchanged statements. Compact holds one original Hilbert coordinate fixed; Moving holds its ordered pair fixed. In each case the actual state and real neck vary. The original weights, boundary data or tracks, full chords, selected members, completion, section and state block remain attached. At positive necks, hGeo is passed to the same locally adopted coefficient packet. At zero necks, the actual active selected packet retains its state Fredholm proof and identity certificate together. No equality to an independently chosen packet is inferred. The compact real-dimension index increment is unchanged; no separate numerical Maslov identification is claimed.
+
+The prerequisite `continuation-analysis--parameter-sections`, “Realize the parameterized continuation section,” remains Open for the completed native/relative-boundary atlas, overlaps and zero-correspondence. This local action does not close that atlas or the whole conjecture. Current main's counts remain 606 Proved, 71 Open and one Conditional.
+
+The failed 5d producer is preserved as negative evidence. No prior pending request becomes eligible for activation through this source review. Future publication must preserve the latest main and wait for complete, authenticated, successful fresh evidence and independent mathematical output review.

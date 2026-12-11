@@ -1,0 +1,153 @@
+name: Relative chart cover validation b80f
+
+on:
+  push:
+    branches: [codex/relative-homotopy-chart-cover-validate-b80f]
+    paths:
+      - '.github/workflows/relative-chart-cover-validation-b80f.yml'
+
+permissions:
+  contents: read
+  actions: read
+
+# This owned validation branch has an independent queue. Standard checkpoint
+# metadata records the genuine producer child; its only change from the reviewed
+# proof base is this owned workflow, checked before any package restoration.
+concurrency:
+  group: relative-chart-cover-validation-b80f-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  lean:
+    if: github.repository == 'gexahedron/unit-vector-flows-lean' && github.ref == 'refs/heads/codex/relative-homotopy-chart-cover-validate-b80f'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    env:
+      BASE_SHA: ''
+      INPUT_MODULES: ''
+      INPUT_CONTRIBUTION: ci/lean/contributions/relative-homotopy-chart-cover-b80f.json
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Verify exact proof-source equivalence
+        shell: bash
+        run: |
+          git diff --exit-code
+          git diff --exit-code ab311672072bebaedd21519c75c714dcd384c08d -- \
+            JainFirst JainFirst.lean tools/lean lean-toolchain lakefile.toml lake-manifest.json ci/lean
+          python3 - <<'PY'
+          import json, os, subprocess
+          expected = "ab311672072bebaedd21519c75c714dcd384c08d"
+          owned_workflow = ".github/workflows/relative-chart-cover-validation-b80f.yml"
+          actual = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
+          assert actual == os.environ["GITHUB_SHA"] == os.environ["GITHUB_WORKFLOW_SHA"]
+          subprocess.run(["git", "merge-base", "--is-ancestor", expected, "HEAD"], check=True)
+          expected_tree = subprocess.check_output(["git", "rev-parse", expected + "^{tree}"], text=True).strip()
+          assert expected_tree == "440880e533384c65b29b0213c18e57471527ab13"
+          changed = subprocess.check_output(["git", "diff", "--no-renames", "--name-only", "-z", expected, "HEAD"]).split(b"\0")
+          assert {p.decode() for p in changed if p} == {owned_workflow}
+          print(json.dumps({
+              "proof_source_base": expected,
+              "proof_source_base_tree": expected_tree,
+              "only_difference_from_base": owned_workflow,
+              "compiled_source": actual,
+              "compiled_tree": subprocess.check_output(["git", "rev-parse", "HEAD^{tree}"], text=True).strip(),
+              "provider_head": os.environ["GITHUB_SHA"],
+              "provider_workflow_sha": os.environ["GITHUB_WORKFLOW_SHA"],
+              "qualification": "All mathematical source and controller bytes equal the reviewed base; fresh compiler and independent audit review remain required."
+          }, indent=2))
+          PY
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install the pinned Lean toolchain
+        run: |
+          curl --proto '=https' --tlsv1.2 -sSf \
+            https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh \
+            -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/elan" toolchain install "$(cat lean-toolchain)"
+      - name: Test build infrastructure
+        run: python3 -m unittest discover -s tools/lean -p 'test_*.py' -v
+      - name: Compute compatible cache key
+        id: cache-key
+        run: echo "key=$(python3 tools/lean/ci.py key)" >> "$GITHUB_OUTPUT"
+      - name: Plan the exact eleven-root contribution
+        id: plan
+        shell: bash
+        run: |
+          python3 tools/lean/ci.py plan --contribution "$INPUT_CONTRIBUTION"
+          python3 - <<'PY'
+          import json
+          contribution = json.load(open("ci/lean/contributions/relative-homotopy-chart-cover-b80f.json"))
+          plan = json.load(open(".lean-ci/plan.json"))
+          expected = contribution["roots"] + contribution["audits"]
+          assert len(expected) == len(set(expected)) == 11
+          assert set(plan["roots"]) == set(expected)
+          assert plan["audits"] == contribution["audits"]
+          assert contribution["action"] == "continuation-analysis--parameter-chart-cover"
+          PY
+          echo 'has-roots=true' >> "$GITHUB_OUTPUT"
+      - name: Restore the pinned compatible prior validation cache
+        id: prior-cache
+        if: steps.plan.outputs.has-roots == 'true'
+        uses: actions/cache/restore@v4
+        with:
+          path: .lean-ci/cache
+          key: lean-v1-${{ steps.cache-key.outputs.key }}-8e09a2017d32ce5eee3be01acf4755045c5a68b1-1
+      - name: Restore the original normal-PR checkpoint when cache storage misses
+        if: steps.plan.outputs.has-roots == 'true' && steps.prior-cache.outputs.cache-hit != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 tools/lean/ci.py fetch --repository gexahedron/unit-vector-flows-lean \
+            --run 48452364555 --attempt 1 --allow-pr
+      - name: Restore locked package sources and official mathlib cache
+        if: steps.plan.outputs.has-roots == 'true'
+        run: |
+          lake --keep-toolchain env true
+          lake exe cache get
+          git diff --exit-code -- lean-toolchain lakefile.toml lake-manifest.json
+      - name: Incremental build and exact eleven-root fresh checks
+        id: fresh
+        if: steps.plan.outputs.has-roots == 'true'
+        timeout-minutes: 90
+        run: |
+          python3 tools/lean/ci.py build --plan .lean-ci/plan.json \
+            --jobs 1 --memory-mib 10000 --fresh
+      - if: failure() && steps.fresh.outcome == 'failure'
+        uses: actions/upload-artifact@v4
+        with:
+          name: relative-chart-cover-failed-gate-b80f-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            .lean-ci/runs/*/logs/*.log
+            .lean-ci/runs/*/plan.json
+            .lean-ci/runs/*/summary.json
+          include-hidden-files: true
+      - name: Preserve incremental progress, including failed builds
+        if: always() && steps.cache-key.outcome == 'success' && steps.plan.outputs.has-roots == 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: .lean-ci/cache
+          key: lean-v1-${{ steps.cache-key.outputs.key }}-${{ github.sha }}-${{ github.run_attempt }}
+      - name: Package a portable checkpoint and complete logs
+        if: always() && steps.cache-key.outcome == 'success' && steps.plan.outputs.has-roots == 'true'
+        run: |
+          python3 tools/lean/ci.py pack .lean-ci/checkpoint.tar.gz
+          cd .lean-ci
+          sha256sum checkpoint.tar.gz > checkpoint.sha256
+      - name: Upload checkpoint
+        if: always() && steps.cache-key.outcome == 'success' && steps.plan.outputs.has-roots == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: lean-checkpoint-${{ github.run_attempt }}
+          path: |
+            .lean-ci/checkpoint.tar.gz
+            .lean-ci/checkpoint.sha256
+          compression-level: 0
+          retention-days: 14
+          if-no-files-found: error
