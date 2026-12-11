@@ -1,0 +1,67 @@
+name: Store reviewed Fredholm evidence 23c584 (DISABLED TEMPLATE)
+
+# Preparation only, outside .github/workflows. A separately reviewed filled
+# request and actual successful receiver artifact are required before activation.
+on:
+  push:
+    branches:
+      - codex/23c584-fredholm-evidence-publication-control
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: relative-parameter-fredholm-evidence-publication-23c584
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: ${{ false }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - name: Check out the exact reviewed control head
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          path: control
+          persist-credentials: false
+          fetch-depth: 1
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            tools/lean/relative_parameter_fredholm_evidence_publish_23c584.py
+            tools/lean/relative_parameter_fredholm_evidence_23c584.py
+            ci/lean/relative-parameter-fredholm-evidence-publication-23c584.template.json
+            .github/workflows/relative-parameter-fredholm-evidence-publish-23c584.yml
+      - name: Check out the separately seeded current-main evidence branch
+        uses: actions/checkout@v4
+        with:
+          ref: REPLACE_WITH_EXACT_REVIEWED_MAIN_AND_SEED
+          path: publication-repo
+          persist-credentials: false
+          fetch-depth: 1
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            README.md
+      - name: Authenticate and preserve the complete already-reviewed evidence
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: >-
+          python3 -B control/tools/lean/relative_parameter_fredholm_evidence_publish_23c584.py
+          --request control/ci/lean/relative-parameter-fredholm-evidence-publication-23c584.template.json
+          --request-sha256 REPLACE_WITH_REVIEWED_FILLED_REQUEST_SHA256
+          --control-root "$GITHUB_WORKSPACE/control"
+          --repo "$GITHUB_WORKSPACE/publication-repo"
+          --receipt "$RUNNER_TEMP/fredholm-evidence-publication/receipt.json"
+      - name: Preserve the native Git publication receipt
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: relative-parameter-fredholm-evidence-publication-receipt-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/fredholm-evidence-publication
+          compression-level: 6
+          retention-days: 14
+          if-no-files-found: warn
