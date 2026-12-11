@@ -2,6 +2,7 @@ module
 
 public import JainFirst.Pairwise.NativeRetainedContinuationStateCoefficient
 public import JainFirst.Native.StripAnalysis.StripSmoothWeightSplice
+public import JainFirst.Native.BlockF2WeightGauge
 public import TauCeti.Analysis.Fredholm.Basic
 
 /-!
@@ -85,8 +86,8 @@ theorem originalRetainedState_smoothCoefficient_isInvertible
   have hInv : D.IsInvertible :=
     ContinuousLinearMap.isInvertible_iff_isFredholm_and_bijective.mpr ⟨hFred, hBij⟩
   let Dzero := stripJetOperator 0 C.planes 4 (stripSmoothWeightSpliceSymbol N δ)
-  let G := stripWeightGauge δ 0 C.planes 4
-  let T := stripWeightTargetGauge (V := E) δ 4
+  let G := JainFirst.Native.Slice.Block.stripWeightGauge δ 0 C.planes 4
+  let T := JainFirst.Native.Slice.Block.stripWeightTargetGauge (V := E) δ 4
   have hGauge := stripJetOperator_smoothWeightSplice_gauge C.planes 4 N δ hLong
   rw [← hN] at hGauge
   change Dzero.comp G.toContinuousLinearMap = T.toContinuousLinearMap.comp D at hGauge
