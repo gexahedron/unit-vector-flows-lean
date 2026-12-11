@@ -1,0 +1,61 @@
+--- reviewed-3dc.yml
++++ inactive-compact-repair2.yml
+@@ -3,13 +3,13 @@
+ # Prepared from the failed central producer's preserved checkpoint; it supplies progress.
+ # Activation remains a separate reviewed step.
+ # The workflow commit is the orchestration producer. Checkout/plan and fresh
+-# proof evidence identify the immutable ee0022a source explicitly.
++# proof evidence identify the immutable 52c4ea1 source explicitly.
+ # The exact central portable producer is authenticated before unchanged restore.
+ # Terminal conclusions and archive measurements are pinned to the original completed records.
+ # Pinned proof controllers and fresh gates are unchanged; progress grants no acceptance.
+ on:
+   push:
+-    branches: ['validation/continuation-compact-original-state-directional-repair1-6e96']
++    branches: ['validation/continuation-compact-original-state-directional-repair2-6e96']
+ 
+ permissions:
+   contents: read
+@@ -30,14 +30,14 @@
+     steps:
+       - uses: actions/checkout@v4
+         with:
+-          ref: 'ee0022a222a5f25048acbe174eaf6150b6433605'
+-          fetch-depth: 3
++          ref: '52c4ea172d9aab82de7ec55ddd614f9b74a1ea9c'
++          fetch-depth: 4
+           persist-credentials: false
+       - name: Verify the immutable proof checkout
+         shell: bash
+         run: |
+-          test "$(git rev-parse HEAD)" = 'ee0022a222a5f25048acbe174eaf6150b6433605'
+-          test "$(git rev-parse HEAD^)" = '13a796f54bb3cc4a5eb61b3a704219020ef6acbc'
++          test "$(git rev-parse HEAD)" = '52c4ea172d9aab82de7ec55ddd614f9b74a1ea9c'
++          test "$(git rev-parse HEAD^)" = 'ee0022a222a5f25048acbe174eaf6150b6433605'
+           git diff --exit-code
+       - uses: actions/setup-python@v5
+         with:
+@@ -274,7 +274,7 @@
+           producers = [json.loads(p.read_text())["source_commit"] for p in Path(".lean-ci/runs").glob("*/plan.json")]
+           assert producers and set(producers) == {"5cdc32f0f225d0a49e8c075f48a25482bbd55143"}
+           plan = json.loads(Path(".lean-ci/plan.json").read_text())
+-          assert plan["source_commit"] == "ee0022a222a5f25048acbe174eaf6150b6433605"
++          assert plan["source_commit"] == "52c4ea172d9aab82de7ec55ddd614f9b74a1ea9c"
+           assert plan["roots"] == ["JainFirst.Pairwise.NativeCompactOriginalStateDirectionalAudit","JainFirst.Pairwise.NativeCompactPhysicalOriginalDirectional","JainFirst.Pairwise.NativeCompactPhysicalOriginalStateDirectional","JainFirst.Pairwise.NativeNamedBraneCompactOriginalStateDirectional","JainFirst.Pairwise.NativeSelectedContinuationReadoutDirectionalConjugacy"]
+           assert plan["audits"] == ["JainFirst.Pairwise.NativeCompactOriginalStateDirectionalAudit"]
+           print("Restored exact portable producer and five-root consumer plan verified.")
+@@ -310,12 +310,12 @@
+           python3 - <<'PYRECORDS'
+           import hashlib, json, os, subprocess
+           from pathlib import Path
+-          source = "ee0022a222a5f25048acbe174eaf6150b6433605"
++          source = "52c4ea172d9aab82de7ec55ddd614f9b74a1ea9c"
+           audit = "JainFirst.Pairwise.NativeCompactOriginalStateDirectionalAudit"
+           expected = {
+               "JainFirst.Pairwise.NativeCompactOriginalStateDirectionalAudit": "7343caa13114cd2251981c3ade3b5ada9b5bf368ad7f7fca8c6c071fe0f40750",
+               "JainFirst.Pairwise.NativeCompactPhysicalOriginalDirectional": "69c56a9af2c72847d0beca5d60f88d6bad3d23153549c6cbb5a869f66b83833d",
+-              "JainFirst.Pairwise.NativeCompactPhysicalOriginalStateDirectional": "0f86968a8ec811e2234b5c1935c43dbc6e48c586222ff63a546390daf26158cb",
++              "JainFirst.Pairwise.NativeCompactPhysicalOriginalStateDirectional": "444b0045a51b1c360618bc43be6d218d149f71cb24f043f31da3be45c1636826",
+               "JainFirst.Pairwise.NativeNamedBraneCompactOriginalStateDirectional": "ec35c68962a10f9d266185e17aa946b9013eedfb0e764a2dee6bfd55af9aef60",
+               "JainFirst.Pairwise.NativeSelectedContinuationReadoutDirectionalConjugacy": "259db697f857bca73f2f44c7aa155f63b3d27e25d2057cb1cf7408d830a99f15"
+           }
