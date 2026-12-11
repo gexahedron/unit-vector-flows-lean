@@ -1,0 +1,462 @@
+{
+  "kind": "Mathematical proof-plan reduction and exact source-interface checks; no new Lean acceptance",
+  "date": "2026-12-11",
+  "retiredAction": "continuation-homotopies--parameter-convergence-topology",
+  "originalAction": {
+    "status": "open",
+    "legacyId": "continuation-homotopies",
+    "group": "Replacing one edge",
+    "paper": "s31",
+    "paperLabel": "§3.1",
+    "id": "continuation-homotopies--parameter-convergence-topology",
+    "title": "Realize the homotopy convergence relation topologically",
+    "statement": "On the set of unbroken index-zero parametric solutions with τ ≥ 0, together with the composition and interior end-breaking configurations, construct a metrizable topology extending the native topology of the unbroken solutions whose convergence to each listed point is exactly the retained strip-level convergence, with the prescribed parameter limits, canonically recentered component maps, energy convergence and original class attachment.",
+    "needs": [
+      "continuation-homotopies--parameter-chain-index-identity",
+      "continuation-homotopies--parameter-unbroken-convergence",
+      "continuation-homotopies--parameter-limit-energy",
+      "continuation-analysis--endpoint-compactness",
+      "continuation-maps--level-class-conservation",
+      "continuation-maps--chain-index-identity",
+      "continuation-maps--fixed-index-energy"
+    ],
+    "files": [
+      "JainFirst/Floer/ContinuationCore.lean",
+      "JainFirst/Pairwise/NativeSelectedContinuationRegularityData.lean"
+    ],
+    "evidence": "Open. ContinuationStrip in JainFirst/Floer/ContinuationCore.lean supplies the native solutions, and RetainedNativeChart in JainFirst/Pairwise/NativeSelectedContinuationRegularityData.lean exhibits the fixed-family native map topology through local zero homeomorphisms. No cited declaration constructs the homotopy compactification topology. A list of extracted levels and sequential limit types does not alone give that topology or Hausdorffness. The reconciled direct deduction preserves every current same-data prerequisite and every surviving contract, including PR233's checked-application interfaces. See evidence/proof-reduction-abd9/reconciled-summary.md. Exact deductions on the original supplied objects replace the retired applications: continuation-maps--unbroken-limit-convergence. Every original unproved supplier remains; no witness, weight, norm, full chord carrier or actual operator is replaced. See evidence/proof-reduction-7cbd/README.md and the archived complete original contracts. Use the exact original finite index budget: central index is nonnegative, every retained nonstationary autonomous level has positive index, and the unchanged original bubble-exclusion/class/index inputs force a single index-zero central level. The original extraction, actual-index attachment, full collared class conservation and energy suppliers remain. See blueprint/evidence/proof-reduction-0afad/direct-review.md.",
+    "assumptions": "Use precisely the carrier classified by continuation-homotopies--index-zero-boundary-classification. Quotient only the autonomous component of an end-breaking configuration by its translation, or use its already fixed representative with proved representative independence. Do not quotient continuation components or translate an entire H_tau strip. Prove uniqueness of the represented limit and the agreement with the native interior topology. This action does not assume recovery collars or a manifold-with-boundary structure; those occur downstream."
+  },
+  "sourceChecks": [
+    {
+      "path": "JainFirst/Unconditional/Gluing/CollarAssembly.lean",
+      "gitBlob": "7128fa3359b1f685b472cd7726de3f353942b71a",
+      "sha256": "ccda0621377dfc19fdf7c9329afb6a388d0cd08a84e43ba9cdd5b1d72a304fa9",
+      "declarations": [
+        {
+          "name": "FaceCollars",
+          "line": 45,
+          "signature": "structure FaceCollars (I F : Type*) [TopologicalSpace I] where\n  /-- Length of the collar parameter interval. -/\n  radius : F → ℝ\n  radius_pos : ∀ f, 0 < radius f\n  /-- The image of the collar in the interior. -/\n  image : F → Set I\n  isOpen_image : ∀ f, IsOpen (image f)\n  /-- The collar homeomorphism. -/\n  chart : ∀ f, Ioo (0 : ℝ) (radius f) ≃ₜ image f"
+        },
+        {
+          "name": "topology",
+          "line": 92,
+          "signature": "protected def topology : TopologicalSpace (I ⊕ F) where"
+        },
+        {
+          "name": "isOpenEmbedding_inl",
+          "line": 140,
+          "signature": "theorem isOpenEmbedding_inl : IsOpenEmbedding κ.inl"
+        },
+        {
+          "name": "firstCountableTopology",
+          "line": 194,
+          "signature": "theorem firstCountableTopology [FirstCountableTopology I] :\n    FirstCountableTopology κ.Space"
+        },
+        {
+          "name": "tendsto_iff_conv",
+          "line": 359,
+          "signature": "theorem tendsto_iff_conv\n    (hinl : ∀ seq v, conv seq (Sum.inl v) ↔ Tendsto seq atTop (𝓝 v))\n    (hinr : ∀ seq f, conv seq (Sum.inr f) ↔ ∀ δ, 0 < δ → ∀ᶠ m in atTop, seq m ∈ κ.tail f δ)\n    (seq : ℕ → I) (c : κ.Space) : Tendsto (κ.inl ∘ seq) atTop (𝓝 c) ↔ conv seq c"
+        },
+        {
+          "name": "t2Space",
+          "line": 370,
+          "signature": "theorem t2Space [FirstCountableTopology I]\n    (htc : ∀ (seq : ℕ → I) (c : κ.Space), Tendsto (κ.inl ∘ seq) atTop (𝓝 c) ↔ conv seq c)\n    (huniq : ∀ seq c c', conv seq c → conv seq c' → c = c') : T2Space κ.Space"
+        },
+        {
+          "name": "seqCompactSpace",
+          "line": 402,
+          "signature": "theorem seqCompactSpace [Finite F]\n    (htc : ∀ (seq : ℕ → I) (c : κ.Space), Tendsto (κ.inl ∘ seq) atTop (𝓝 c) ↔ conv seq c)\n    (hseq : ∀ seq : ℕ → I, ∃ (sub : ℕ → ℕ) (c : I ⊕ F), StrictMono sub ∧ conv (seq ∘ sub) c) :\n    SeqCompactSpace κ.Space"
+        },
+        {
+          "name": "compactSpace",
+          "line": 443,
+          "signature": "theorem compactSpace [LindelofSpace I] [Finite F] [SeqCompactSpace κ.Space] :\n    CompactSpace κ.Space"
+        },
+        {
+          "name": "isOpenEmbedding_closedCollar",
+          "line": 316,
+          "signature": "theorem isOpenEmbedding_closedCollar (f : F) : IsOpenEmbedding (κ.closedCollar f)"
+        },
+        {
+          "name": "exists_compactification",
+          "line": 466,
+          "signature": "theorem exists_compactification [Finite F] [LindelofSpace I]\n    (hloc : ∀ v : I, ∃ W : Set I, IsOpen W ∧ v ∈ W ∧ ∃ φ : W → ℝ, IsOpenEmbedding φ)\n    (hinl : ∀ seq v, conv seq (Sum.inl v) ↔ Tendsto seq atTop (𝓝 v))\n    (hinr : ∀ seq f, conv seq (Sum.inr f) ↔ ∀ δ, 0 < δ → ∀ᶠ m in atTop, seq m ∈ κ.tail f δ)\n    (huniq : ∀ seq c c', conv seq c → conv seq c' → c = c')\n    (hseq : ∀ seq : ℕ → I, ∃ (sub : ℕ → ℕ) (c : I ⊕ F), StrictMono sub ∧ conv (seq ∘ sub) c) :\n    ∃ top : TopologicalSpace (I ⊕ F), letI := top\n      ∃ charts : ChartedSpace (EuclideanHalfSpace 1) (I ⊕ F), letI := charts\n        CompactSpace (I ⊕ F) ∧ T2Space (I ⊕ F) ∧ FirstCountableTopology (I ⊕ F) ∧\n        IsOpenEmbedding (Sum.inl : I → I ⊕ F) ∧ DenseRange (Sum.inl : I → I ⊕ F) ∧\n        (𝓡∂ 1).boundary (I ⊕ F) = range (Sum.inr : F → I ⊕ F) ∧\n        ∀ (seq : ℕ → I) (c : I ⊕ F), Tendsto (Sum.inl ∘ seq) atTop (𝓝 c) ↔ conv seq c"
+        },
+        {
+          "name": "isOpen_setOf_locallyReal",
+          "line": 513,
+          "signature": "theorem isOpen_setOf_locallyReal :\n    IsOpen {y : Y | ∃ U : Set Y, U ∈ 𝓝 y ∧ ∃ V : Set ℝ, IsOpen V ∧ Nonempty (U ≃ₜ V)}"
+        },
+        {
+          "name": "exists_isOpenEmbedding_real_of_locallyReal",
+          "line": 522,
+          "signature": "theorem exists_isOpenEmbedding_real_of_locallyReal\n    (v : {y : Y // ∃ U : Set Y, U ∈ 𝓝 y ∧ ∃ V : Set ℝ, IsOpen V ∧ Nonempty (U ≃ₜ V)}) :\n    ∃ W : Set {y : Y // ∃ U : Set Y, U ∈ 𝓝 y ∧ ∃ V : Set ℝ, IsOpen V ∧ Nonempty (U ≃ₜ V)},\n      IsOpen W ∧ v ∈ W ∧ ∃ φ : W → ℝ, IsOpenEmbedding φ"
+        }
+      ],
+      "materialHypotheses": [
+        "Actual open native punctured-collar images and interval homeomorphisms.",
+        "Both native-interior and every-tail face equivalences.",
+        "Proved physical-limit uniqueness, not assumed Hausdorffness.",
+        "Finite F, original Lindelof I, and strictly increasing physical sublimit extraction for every I-sequence.",
+        "Use component theorems: convenience exists_compactification also requires locally-real I, which is not asserted at tau=0.",
+        "End proper ray uses the open locally-real locus of all positive-tau native solutions; exact raw output codrestricts to index-zero I, so no open index-stratum premise is needed."
+      ]
+    },
+    {
+      "path": "JainFirst/Analysis/NativeCurveLocalFullness.lean",
+      "gitBlob": "7f02788f1d659413c31d5e499d8e0209021a3803",
+      "sha256": "69f227b948aadd07ebd51cea770978b9ea679ce1a2810be09bbe29b3e203b244",
+      "declarations": [
+        {
+          "name": "isOpenEmbedding_of_realCoordinates",
+          "line": 119,
+          "signature": "theorem isOpenEmbedding_of_realCoordinates\n    {U : Set ℝ} (hU : IsOpen U) {f : U → X}\n    (hf : Continuous f) (hinj : Injective f)\n    (hChart : ∀ x : U, ∃ e : OpenPartialHomeomorph X ℝ, f x ∈ e.source) :\n    IsOpenEmbedding f"
+        }
+      ],
+      "materialHypotheses": [
+        "Original continuous injective curve on open real parameter interval.",
+        "Original real native zero-chart coordinate at every positive-tau image point.",
+        "Codrestrict to original index-zero fibre; no globally open index stratum is assumed."
+      ]
+    },
+    {
+      "path": "JainFirst/Unconditional/ContinuationLimitUniqueness/Central.lean",
+      "gitBlob": "2a1645478d0c2babfd41dc3bf853a3318caec023",
+      "sha256": "83b20b3b48dfb236a264a9cecc0cf054f10516a3b7d2265546c600980a9dae71",
+      "declarations": [
+        {
+          "name": "central_map_unique",
+          "line": 39,
+          "signature": "theorem central_map_unique\n    (w : ℕ → C(Square, M)) (u v : C(Square, M))\n    (hu : CompactReading w (fun _ ↦ 0) u)\n    (hv : CompactReading w (fun _ ↦ 0) v) : u = v"
+        },
+        {
+          "name": "central_full_ends_eq",
+          "line": 52,
+          "signature": "theorem central_full_ends_eq\n    {i₀ o₀ i₁ o₁ : C(ChordInterval, M)}\n    (u : ContinuationStrip D lower upper i₀ o₀)\n    (v : ContinuationStrip D lower upper i₁ o₁) (hm : u.map = v.map) :\n    i₀ = i₁ ∧ o₀ = o₁"
+        },
+        {
+          "name": "continuation_eq_of_map_eq",
+          "line": 69,
+          "signature": "theorem continuation_eq_of_map_eq\n    {input output : C(ChordInterval, M)}\n    (u v : ContinuationStrip D lower upper input output) (hm : u.map = v.map) : u = v"
+        },
+        {
+          "name": "not_interior_and_negative_reading",
+          "line": 82,
+          "signature": "theorem not_interior_and_negative_reading\n    (w : ℕ → C(Square, M)) (v : C(Square, M)) (u : Strip A input output)\n    (a : ℕ → ℝ) (ha : Tendsto a atTop atBot)\n    (hInterior : Tendsto w atTop (𝓝 v)) (hEnd : CompactReading w a u.map)\n    (hu : u.Nonstationary) : False"
+        },
+        {
+          "name": "not_interior_and_positive_reading",
+          "line": 105,
+          "signature": "theorem not_interior_and_positive_reading\n    (w : ℕ → C(Square, M)) (v : C(Square, M)) (u : Strip A input output)\n    (a : ℕ → ℝ) (ha : Tendsto a atTop atTop)\n    (hInterior : Tendsto w atTop (𝓝 v)) (hEnd : CompactReading w a u.map)\n    (hu : u.Nonstationary) : False"
+        }
+      ],
+      "materialHypotheses": [
+        "Source is arbitrary compactified-map sequence in central uniqueness and interior/end exclusion; varying H is allowed.",
+        "Interior exclusion needs actual global native C(Square,M) convergence, escaping compact reading and nonstationarity.",
+        "Limit-strip equality is applied only after limiting tau and native datum coincide."
+      ]
+    },
+    {
+      "path": "JainFirst/Unconditional/ContinuationLimitUniqueness/EndComparison.lean",
+      "gitBlob": "c77c43a4b6cc31e9e38a4e035394340d29ffb791",
+      "sha256": "6e72e548f818ca313cd25a289e9b9167d13dfc0f0943b453fd9a67c174b51734",
+      "declarations": [
+        {
+          "name": "map_eq_shift_of_bounded_centres",
+          "line": 43,
+          "signature": "theorem map_eq_shift_of_bounded_centres\n    {i₀ o₀ i₁ o₁ : HamiltonianChord A L₀ L₁}\n    (w : ℕ → C(ChordInterval × ChordInterval, M)) (u : Strip A i₀ o₀) (v : Strip A i₁ o₁)\n    (a b : ℕ → ℝ) (M : ℝ)\n    (hBound : ∀ᶠ n in atTop, |b n-a n| ≤ M)\n    (hA : ∀ K : Set Point, IsCompact K → K ⊆ closedStrip →\n      TendstoUniformlyOn (fun n z ↦ stripMap (w n) (z+(a n,0))) (stripMap u.map) atTop K)\n    (hB : ∀ K : Set Point, IsCompact K → K ⊆ closedStrip →\n      TendstoUniformlyOn (fun n z ↦ stripMap (w n) (z+(b n,0))) (stripMap v.map) atTop K) :\n    ∃ d : ℝ, v.map = (u.longitudinalShift d).map"
+        },
+        {
+          "name": "map_eq_shift_of_frequently_bounded_centres",
+          "line": 103,
+          "signature": "theorem map_eq_shift_of_frequently_bounded_centres\n    {i₀ o₀ i₁ o₁ : HamiltonianChord A L₀ L₁}\n    (w : ℕ → C(ChordInterval × ChordInterval, M)) (u : Strip A i₀ o₀) (v : Strip A i₁ o₁)\n    (a b : ℕ → ℝ) (R : ℝ)\n    (hBound : ∃ᶠ n in atTop, |b n-a n| ≤ R)\n    (hA : ∀ K : Set Point, IsCompact K → K ⊆ closedStrip →\n      TendstoUniformlyOn (fun n z ↦ stripMap (w n) (z+(a n,0))) (stripMap u.map) atTop K)\n    (hB : ∀ K : Set Point, IsCompact K → K ⊆ closedStrip →\n      TendstoUniformlyOn (fun n z ↦ stripMap (w n) (z+(b n,0))) (stripMap v.map) atTop K) :\n    ∃ d : ℝ, v.map = (u.longitudinalShift d).map"
+        },
+        {
+          "name": "full_chords_eq_of_map_eq_shift",
+          "line": 121,
+          "signature": "theorem full_chords_eq_of_map_eq_shift\n    {i₀ o₀ i₁ o₁ : HamiltonianChord A L₀ L₁}\n    (u : Strip A i₀ o₀) (v : Strip A i₁ o₁) {d : ℝ}\n    (h : v.map = (u.longitudinalShift d).map) : i₁ = i₀ ∧ o₁ = o₀"
+        },
+        {
+          "name": "stripPoint_eq_of_frequently_bounded_centres",
+          "line": 145,
+          "signature": "theorem stripPoint_eq_of_frequently_bounded_centres\n    {input output : HamiltonianChord A L₀ L₁}\n    (w : ℕ → C(ChordInterval × ChordInterval, M))\n    (u v : {s : Strip A input output // s.Nonstationary})\n    (a b : ℕ → ℝ) (R : ℝ)\n    (hBound : ∃ᶠ n in atTop, |b n - a n| ≤ R)\n    (hA : ∀ K : Set Point, IsCompact K → K ⊆ closedStrip →\n      TendstoUniformlyOn (fun n z ↦ stripMap (w n) (z + (a n,0)))\n        (stripMap u.val.map) atTop K)\n    (hB : ∀ K : Set Point, IsCompact K → K ⊆ closedStrip →\n      TendstoUniformlyOn (fun n z ↦ stripMap (w n) (z + (b n,0)))\n        (stripMap v.val.map) atTop K) :\n    stripPoint A input output v = stripPoint A input output u"
+        }
+      ],
+      "materialHypotheses": [
+        "Arbitrary source maps; two true compact autonomous readings on same original endpoint datum.",
+        "Frequent boundedness of relative centres must be proved; report derives it from exact preglue comparison, not a fixed-D density wrapper.",
+        "Only autonomous component is quotiented; full chord equality is a separate actual conclusion."
+      ]
+    },
+    {
+      "path": "JainFirst/Unconditional/ContinuationPreglueCloseness/Windows.lean",
+      "gitBlob": "f6f70a1390e71b0e13d36f81d181a7d2a4d8e337",
+      "sha256": "d90989ccc30c8fddcf414e75b3307afaeaea1e330966555a39a7b84c834e3135",
+      "declarations": [
+        {
+          "name": "twoLevel_comparison",
+          "line": 34,
+          "signature": "theorem twoLevel_comparison\n    (p : ℕ → ℝ → X) (left right : ℝ → X) (a b : ℕ → ℝ)\n    (out middle inp : X)\n    (hGap : Tendsto (fun n ↦ b n - a n) atTop atTop)\n    (hLeft : ∀ T : ℝ, TendstoUniformlyOn (fun n s ↦ p n (a n + s)) left\n      atTop (Icc (-T) T))\n    (hRight : ∀ T : ℝ, TendstoUniformlyOn (fun n s ↦ p n (b n + s)) right\n      atTop (Icc (-T) T))\n    (hOut : Tendsto left atBot (𝓝 out))\n    (hLeftMiddle : Tendsto left atTop (𝓝 middle))\n    (hRightMiddle : Tendsto right atBot (𝓝 middle))\n    (hIn : Tendsto right atTop (𝓝 inp))\n    (hControl : ∀ θ > (0 : ℝ), ∃ T₀ > (0 : ℝ), ∀ T ≥ T₀,\n      ∀ᶠ n in atTop,\n        (∀ s ≤ a n - T, dist (p n s) out < θ) ∧\n        (∀ s ≥ b n + T, dist (p n s) inp < θ) ∧\n        (∀ s ∈ Icc (a n + T) (b n - T), dist (p n s) middle < θ))\n    (ε : ℝ) (hε : 0 < ε) :\n    ∀ᶠ n in atTop,\n      (∀ s ≤ (a n + b n) / 2 - 1, dist (p n s) (left (s - a n)) < ε) ∧\n      (∀ s ≥ (a n + b n) / 2 + 1, dist (p n s) (right (s - b n)) < ε) ∧\n      (∀ s : ℝ, |s - (a n + b n) / 2| ≤ 1 → dist (p n s) middle < ε)"
+        }
+      ],
+      "materialHypotheses": [
+        "Arbitrary pseudometric target and original two centres with diverging gap.",
+        "Both compact component readings, endpoint chord limits and uniform complementary-region chord control are explicit.",
+        "H application uses original full energy convergence for chord control, not mere unit-window exhaustion."
+      ]
+    },
+    {
+      "path": "JainFirst/Unconditional/ContinuationPreglueCloseness/PreglueValues.lean",
+      "gitBlob": "feb1bb5e8dd42240bc61caeaeca9de81a5fe3c31",
+      "sha256": "85e340a863d9b8596113fd2e22b36997060e80719d0e9ea5976f0e6ed9e84c51",
+      "declarations": [
+        {
+          "name": "eventually_flowedSplice_close_chord",
+          "line": 50,
+          "signature": "theorem eventually_flowedSplice_close_chord\n    (C : ChordFlowCoordinates P L₀ L₁ middle.val V)\n    (left right : C(Square, M))\n    (hLeft : ∀ t, left (chordFinish, t) = middle.val t)\n    (hRight : ∀ t, right (chordStart, t) = middle.val t)\n    (ε : ℝ) (hε : 0 < ε) :\n    ∀ᶠ R : ℝ in atTop, ∀ s ∈ Icc (-1 : ℝ) 1, ∀ t : CI,\n      dist (C.flow t.val (StripGluing.chartPreglue C.chart.toOpenPartialHomeomorph\n        (C.straight left) (C.straight right) R (s, t.val))) (middle.val t) < ε"
+        }
+      ],
+      "materialHypotheses": [
+        "Actual chord-flow coordinates and arbitrary compactified maps sharing original full face.",
+        "No fixed-boundary or fixed-source-datum premise.",
+        "Only controls original fixed-width splice; exact exteriors remain original frame/preglue inputs."
+      ]
+    },
+    {
+      "path": "JainFirst/Pairwise/NativeRelativeContinuationSectionMovingTube.lean",
+      "gitBlob": "d9c651352264cb326e1121ba8c9c972e08acfd56",
+      "sha256": "548e90c733385a33ec3cb07ead01a0fc86f90e6e759fdd26cf13d91a305834e1",
+      "declarations": [
+        {
+          "name": "relativeMovingTube",
+          "line": 84,
+          "signature": "def relativeMovingTube (T₀ T : ℝ) : SpatialStripTube Model(D) (M := Target(D)) δ planes"
+        },
+        {
+          "name": "relativeMovingTube_map_apply",
+          "line": 106,
+          "signature": "@[simp] theorem relativeMovingTube_map_apply (T₀ T : ℝ)\n    (b : StripW1p δ planes 4) (q : Square) :\n    (relativeMovingTube W forward S T₀ T).map b q =\n      sectionGaugeMotion W forward T₀ T q (S.map b q)"
+        },
+        {
+          "name": "relativeMovingTube_map_reference",
+          "line": 118,
+          "signature": "@[simp] theorem relativeMovingTube_map_reference (T : ℝ) (b : StripW1p δ planes 4) :\n    (relativeMovingTube W forward S T T).map b = S.map b"
+        },
+        {
+          "name": "relativeMovingTube_local_tails",
+          "line": 153,
+          "signature": "theorem relativeMovingTube_local_tails (T₀ : ℝ) {T s : ℝ}\n    (hT : T ∈ Ioo (T₀ - 1) (T₀ + 1))\n    (hs : s ∈ sourceTails (|T₀| + 2))\n    (b : StripW1p δ planes 4) (t : ChordInterval) :\n    (relativeMovingTube W forward S T₀ T).map b (stripParameter s, t) =\n      S.map b (stripParameter s, t)"
+        }
+      ],
+      "materialHypotheses": [
+        "Original frame evidence selects this exact relativeMovingTube.",
+        "local_tails requires current T within one of T0 and source in sourceTails(abs(T0)+2); valid for every completed state and all t.",
+        "For sigma_n tending to zero and escaping windows hypotheses are eventual; abs(s)>=abs(T0)+3 suffices.",
+        "Exact all-state physical identity, with no equation-zero restriction."
+      ]
+    },
+    {
+      "path": "JainFirst/Topology/ProperRay.lean",
+      "gitBlob": "c6620640cf50420369d27499daf7bd54b884e62c",
+      "sha256": "d7d1608e7583f4a295427e7ae6c9fe803a8f7ee3c5d2ce0d8f401c6fb3443420",
+      "declarations": [
+        {
+          "name": "ExactProperRay",
+          "line": 199,
+          "signature": "structure ExactProperRay (c : HalfRay → Y) where\n  gamma : HalfRay → Y\n  times : ℕ → HalfRay\n  theta : HalfRay → HalfRay\n  gamma_continuous : Continuous gamma\n  gamma_injective : Injective gamma\n  gamma_proper : IsProperMap gamma\n  gamma_positive_open : IsOpenEmbedding (gamma ∘ aboveRayInclusion 0)\n  times_step : ∀ n, (times n).val + 1 ≤ (times (n + 1)).val\n  strict_tails : ∀ n, gamma '' rayAbove n = oldTail c (times n)\n  reader_value : ∀ r, gamma r = c (theta r)\n  reader_integer : ∀ n, theta (rayNat n) = times n\n  reader_slab : ∀ (n : ℕ) (r : HalfRay), (n : ℝ) < r.val → r.val < (n : ℝ) + 1 →\n    theta r ∈ oldWindow (times n)\n  reader_prefix_bounded : ∀ R : ℝ, ∃ M : ℝ, ∀ r : HalfRay, r.val ≤ R → (theta r).val ≤ M\n  reader_tends_to_infinity : Tendsto (fun r : HalfRay ↦ (theta r).val) atTop atTop\n  reader_sequence_iff : ∀ r : ℕ → HalfRay,\n    Tendsto (fun j ↦ (r j).val) atTop atTop ↔\n      Tendsto (fun j ↦ (theta (r j)).val) atTop atTop"
+        },
+        {
+          "name": "exists_exactProperRay",
+          "line": 221,
+          "signature": "theorem exists_exactProperRay (hloc : LocallyReal Y)\n    (c : HalfRay → Y) (hc : Continuous c) (he : EscapesCompacts c) :\n    Nonempty (ExactProperRay c)"
+        }
+      ],
+      "materialHypotheses": [
+        "Native target locally real; identical raw curve continuous and escaping every native compact set.",
+        "Full exact-tail/readback contract, including open positive ray, injectivity, two-way strict tails and arbitrary-sequence divergence.",
+        "Separately owned acceptance remains unchanged; source existence is not acceptance of current Open action."
+      ]
+    }
+  ],
+  "externalSourceChecks": [
+    {
+      "repository": "leanprover-community/mathlib4",
+      "commit": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+      "tag": "v4.36.0",
+      "path": "Mathlib/Topology/ContinuousMap/SecondCountableSpace.lean",
+      "gitBlob": "0d97ffcd43dc9350c40012def14328cd026ea498",
+      "declaration": "ContinuousMap.instSecondCountableTopology",
+      "materialHypotheses": [
+        "SecondCountableTopology X",
+        "LocallyCompactSpace X",
+        "SecondCountableTopology Y"
+      ],
+      "use": "Native map-space second countability",
+      "url": "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Topology/ContinuousMap/SecondCountableSpace.lean",
+      "verification": "Locked declaration and blob independently checked by literature_paper agent.",
+      "line": 86
+    },
+    {
+      "repository": "leanprover-community/mathlib4",
+      "commit": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+      "tag": "v4.36.0",
+      "path": "Mathlib/Topology/Bases.lean",
+      "gitBlob": "c535bd7472c2a2d751f1e28f91282c89ca32c389",
+      "declaration": "TopologicalSpace.secondCountableTopology_of_countable_cover",
+      "materialHypotheses": [
+        "Countable index",
+        "Open second-countable members",
+        "Union is univ"
+      ],
+      "use": "Native range and finitely many closedCollar open ranges",
+      "url": "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Topology/Bases.lean",
+      "verification": "Locked declaration and blob independently checked by literature_paper agent.",
+      "line": 927
+    },
+    {
+      "repository": "leanprover-community/mathlib4",
+      "commit": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+      "tag": "v4.36.0",
+      "path": "Mathlib/Topology/Metrizable/Urysohn.lean",
+      "gitBlob": "095ef7048e71abfc6ab3dd28f40c0e358f2c2e52",
+      "declaration": "TopologicalSpace.metrizableSpace_of_t3_secondCountable",
+      "materialHypotheses": [
+        "T3Space",
+        "SecondCountableTopology"
+      ],
+      "use": "Compact Hausdorff regularity and countable cover imply metrizability",
+      "url": "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Topology/Metrizable/Urysohn.lean",
+      "verification": "Locked declaration and blob independently checked by literature_paper agent.",
+      "line": 128
+    }
+  ],
+  "elementaryArgumentsNotClaimedAsCompiledHTheorems": [
+    "Physical clauses used before topology retain parameter, jets, canonical centres, energy and original class.",
+    "Native compact escape follows from existing arbitrary-map interior/end exclusion.",
+    "Wrong preglue at separated centre becomes stationary; frequent boundedness plus existing map comparison gives autonomous quotient equality.",
+    "Both unbroken physical/native implications preserve original extracted-subsequence scope, via every-subsequence extraction.",
+    "Lower-level FaceCollars APIs keep tau=0 native; existing countable-cover and metrization APIs give full topology."
+  ],
+  "baselineMigrationSimulation": {
+    "before": {
+      "total": 665,
+      "statuses": {
+        "proved": 608,
+        "open": 57
+      },
+      "edges": 1618
+    },
+    "after": {
+      "total": 664,
+      "statuses": {
+        "proved": 608,
+        "open": 56
+      },
+      "edges": 1632
+    },
+    "retirements": [
+      "continuation-homotopies--parameter-convergence-topology"
+    ],
+    "newActions": [],
+    "survivingStatusChanges": [],
+    "closenessConsumers": [
+      "continuation-homotopies--composition-closeness",
+      "continuation-homotopies--end-breaking-preglue-closeness"
+    ],
+    "forwardOriginalTopologyNeeds": [
+      "continuation-homotopies--parameter-chain-index-identity",
+      "continuation-homotopies--parameter-unbroken-convergence",
+      "continuation-homotopies--parameter-limit-energy",
+      "continuation-analysis--endpoint-compactness",
+      "continuation-maps--level-class-conservation",
+      "continuation-maps--chain-index-identity",
+      "continuation-maps--fixed-index-energy"
+    ],
+    "coverageConsumersIfStillActive": [
+      "continuation-homotopies--composition-coverage",
+      "continuation-homotopies--end-breaking-coverage"
+    ],
+    "commonRawSupplierUnion": [
+      "continuation-homotopies--composition-native-continuity",
+      "continuation-homotopies--composition-closeness",
+      "continuation-homotopies--composition-coordinates",
+      "continuation-homotopies--composition-value-uniqueness",
+      "capped-weights--continuation-parameter-class-addition",
+      "continuation-homotopies--end-breaking-native-continuity",
+      "generic-topology--proper-ray",
+      "continuation-homotopies--end-breaking-preglue-closeness",
+      "continuation-homotopies--end-breaking-coordinates",
+      "continuation-homotopies--end-breaking-value-uniqueness"
+    ],
+    "survivingCommonConsumerAfterPeerRetirements": "cylindrical-comparison--identify-end-complexes",
+    "missingDependencies": [],
+    "cycles": [],
+    "targetClosureBefore": 665,
+    "targetClosureAfter": 664,
+    "lostTargetAncestors": [
+      "continuation-homotopies--parameter-convergence-topology"
+    ],
+    "retainedOriginalUnfinishedSuppliers": {
+      "continuation-homotopies--parameter-equation-passage": {
+        "statusBefore": "open",
+        "statusAfter": "open",
+        "stillInTargetClosure": true
+      },
+      "continuation-homotopies--parameter-ordered-levels": {
+        "statusBefore": "open",
+        "statusAfter": "open",
+        "stillInTargetClosure": true
+      },
+      "continuation-homotopies--parameter-bubble-extraction": {
+        "statusBefore": "open",
+        "statusAfter": "open",
+        "stillInTargetClosure": true
+      },
+      "continuation-homotopies--parameter-limit-classes": {
+        "statusBefore": "open",
+        "statusAfter": "open",
+        "stillInTargetClosure": true
+      },
+      "continuation-homotopies--parameter-chain-index-identity": {
+        "statusBefore": "open",
+        "statusAfter": "open",
+        "stillInTargetClosure": true
+      },
+      "continuation-homotopies--parameter-limit-energy": {
+        "statusBefore": "open",
+        "statusAfter": "open",
+        "stillInTargetClosure": true
+      },
+      "continuation-homotopies--bubble-negative-index": {
+        "statusBefore": "open",
+        "statusAfter": "open",
+        "stillInTargetClosure": true
+      },
+      "capped-weights--continuation-parameter-class-addition": {
+        "statusBefore": "open",
+        "statusAfter": "open",
+        "stillInTargetClosure": true
+      },
+      "continuation-analysis--parameter-sections": {
+        "statusBefore": "open",
+        "statusAfter": "open",
+        "stillInTargetClosure": true
+      },
+      "continuation-maps--fixed-index-energy": {
+        "statusBefore": "open",
+        "statusAfter": "open",
+        "stillInTargetClosure": true
+      },
+      "cylindrical-comparison--actual-index-attachment": {
+        "statusBefore": "open",
+        "statusAfter": "open",
+        "stillInTargetClosure": true
+      }
+    },
+    "warning": "Simulation only; this file does not mutate milestones or peer trees. Recompute recursive substitutions after integrating independently owned retirements."
+  },
+  "reviewBaseline": "87902d293203e075fdf8d377aa7db3c0acc51da7",
+  "sourceSnapshotCommit": "251e0bbd11e44749f617f16e44f7c83b5f45b31d",
+  "sourceSnapshotNote": "The source snapshot includes root evidence-only commits after the review baseline. Every bound Lean source blob is verified identical to the review baseline."
+}
