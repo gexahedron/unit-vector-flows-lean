@@ -166,6 +166,40 @@ private theorem withSmallerRadius_frameNorm
   rw [← hFrameNorm, hModelNorm] at hw
   exact hw
 
+/-- Assemble the production realization clauses over an abstract original
+tube and abstract finite coefficients. Specializing the source spaces here
+keeps the large retained-readout projections out of this elaboration. -/
+private theorem restrictedAutonomousRealization_of_clauses
+    {δ : ℝ} {planes : Bool → ℝ → Submodule ℝ Fibre}
+    (S : SpatialStripTube Model (M := Target) δ planes)
+    (background : Point →ᵇ Jet) (U : Set Jet) (hU : IsOpen U)
+    (G : Jet × Fibre → Fibre →L[ℝ] Fibre) (F : Jet × Fibre → Fibre)
+    (hG : ContDiffOn ℝ ∞ G (U ×ˢ ball 0 S.radius))
+    (hF : ContDiffOn ℝ ∞ F (U ×ˢ ball 0 S.radius))
+    (A : StripData Form) {L₀ L₁ : Set Target}
+    (input output : HamiltonianChord A L₀ L₁)
+    (low high : BraneData Model Target)
+    (hL₀ : low.support = L₀) (hL₁ : high.support = L₁) (hδ : 0 < δ)
+    (hbackground : background ∈ boundedCompositionDomain U)
+    (hResidual : ∀ b ∈ S.core,
+      (S.spatialSection background U hU G F hG hF b : Point → Fibre) =ᵐ[volume.restrict Floer.openStrip]
+        fun z ↦ Real.exp (δ * |z.1|) • S.frame b z (stripResidual A (S.map b) z))
+    (hLower : ∀ b ∈ S.core, ∀ s w,
+      S.frame b (s, 0) w ∈ planes false s ↔
+        low.TangentAt (stripMap (S.map b) (s, 0)) w)
+    (hUpper : ∀ b ∈ S.core, ∀ s w,
+      S.frame b (s, 1) w ∈ planes true s ↔
+        high.TangentAt (stripMap (S.map b) (s, 1)) w)
+    (hNorm : ∃ B : ℝ, 0 < B ∧ ∀ b ∈ S.region, ∀ z ∈ Floer.closedStrip,
+      ∀ w : TangentSpace Model (stripMap (S.map b) z),
+        ‖S.frame b z w‖ ≤ B * ‖tangentSpaceCastModel Model (stripMap (S.map b) z) w‖ ∧
+          ‖tangentSpaceCastModel Model (stripMap (S.map b) z) w‖ ≤ B * ‖S.frame b z w‖) :
+    (S.spatialSectionChart background U hU G F hG hF A input output).SectionRealized
+      A input output low high := by
+  exact S.spatialSectionChart_realized_of_residual
+    background U hU G F hG hF A input output low high hL₀ hL₁ hδ
+    hbackground hResidual hLower hUpper hNorm
+
 variable {B₀ B₁ H₀ H₁ N₀ N₁ : Type}
   [NormedAddCommGroup B₀] [NormedSpace ℝ B₀] [FiniteDimensional ℝ B₀]
   [NormedAddCommGroup B₁] [NormedSpace ℝ B₁] [FiniteDimensional ℝ B₁]
@@ -281,6 +315,37 @@ private theorem restrictedAutonomousTangents
   exact ⟨hLower, hUpper⟩
 
 omit [I₀.Boundaryless] [I₁.Boundaryless] [IsManifold I₀ ∞ N₀] [IsManifold I₁ ∞ N₁] in
+/-- Choose the radius and two-sided norm certificate from the supplied
+physical geometry before assembling any nonlinear section realization.
+The same restricted tube supplies the whole certificate. -/
+private theorem exists_restrictedAutonomousFrameNorm
+    (C : FixedSphereProductReadout j₀ j₁ v δ R)
+    (geometry : FixedSphereProductReadoutGeometry C) :
+    ∃ (r : ℝ) (hr : 0 < r) (hrC : r ≤ C.tube.radius),
+      let S := C.tube.withSmallerRadius r hr hrC
+      ∃ B : ℝ, 0 < B ∧ ∀ b ∈ S.region, ∀ z ∈ Floer.closedStrip,
+        ∀ w : TangentSpace Model (stripMap (S.map b) z),
+          ‖S.frame b z w‖ ≤
+              B * ‖tangentSpaceCastModel Model (stripMap (S.map b) z) w‖ ∧
+            ‖tangentSpaceCastModel Model (stripMap (S.map b) z) w‖ ≤
+              B * ‖S.frame b z w‖ := by
+  have hi : ∀ (x : Target) (w : TangentSpace Model x),
+      ‖mvfderiv Model (cobordismFixedBoundary_sphereProductInclusion D) x w‖ =
+        ‖tangentSpaceCastModel Model x w‖ := by
+    intro x w
+    have he : ⇑(cobordismFixedBoundary_sphereProductInclusion D) =
+        sphereProductInclusion D := by
+      rw [cobordismFixedBoundary_sphereProductInclusion,
+        SmoothEmbedding.coe_ofIsSmoothEmbedding]
+    rw [he]
+    exact norm_mvfderiv_sphereProductInclusion D x w
+  obtain ⟨r, hr, hrC, B, hB, hBounds⟩ :=
+    geometry.physicalCompactTube.exists_uniform_weightedFrameNorm
+      hi C.tube geometry.tube_compact_eq
+  refine ⟨r, hr, hrC, B, hB, ?_⟩
+  exact withSmallerRadius_frameNorm C.tube r hr hrC B hBounds
+
+omit [I₀.Boundaryless] [I₁.Boundaryless] [IsManifold I₀ ∞ N₀] [IsManifold I₁ ∞ N₁] in
 /-- Physical geometry and the actual finite coefficient identities supply
 all realization clauses on a smaller region of this very same readout. -/
 private theorem exists_restrictedAutonomousRealization
@@ -304,35 +369,21 @@ private theorem exists_restrictedAutonomousRealization
         (hG.mono (prod_mono le_rfl (ball_subset_ball hrC)))
         (hF.mono (prod_mono le_rfl (ball_subset_ball hrC)))
         A input output).SectionRealized A input output low high := by
-  have hi : ∀ (x : Target) (w : TangentSpace Model x),
-      ‖mvfderiv Model (cobordismFixedBoundary_sphereProductInclusion D) x w‖ =
-        ‖tangentSpaceCastModel Model x w‖ := by
-    intro x w
-    have he : ⇑(cobordismFixedBoundary_sphereProductInclusion D) =
-        sphereProductInclusion D := by
-      rw [cobordismFixedBoundary_sphereProductInclusion,
-        SmoothEmbedding.coe_ofIsSmoothEmbedding]
-    rw [he]
-    exact norm_mvfderiv_sphereProductInclusion D x w
-  obtain ⟨r, hr, hrC, B, hB, hBounds⟩ :=
-    geometry.physicalCompactTube.exists_uniform_weightedFrameNorm
-      hi C.tube geometry.tube_compact_eq
+  obtain ⟨r, hr, hrC, hNorm⟩ :=
+    exists_restrictedAutonomousFrameNorm C geometry
   let S := C.tube.withSmallerRadius r hr hrC
   have hGs : ContDiffOn ℝ ∞ G (C.backgroundDomain ×ˢ ball 0 S.radius) :=
     hG.mono (prod_mono le_rfl (ball_subset_ball hrC))
   have hFs : ContDiffOn ℝ ∞ F (C.backgroundDomain ×ˢ ball 0 S.radius) :=
     hF.mono (prod_mono le_rfl (ball_subset_ball hrC))
-  have hResidual := restrictedAutonomousResidual C hK G F hG hF
-    hGnative hFnative r hr hrC
-  obtain ⟨hLower, hUpper⟩ :=
-    restrictedAutonomousTangents C low high hLowBrane hHighBrane r hr hrC
-  have hNorm : ∃ B : ℝ, 0 < B ∧ ∀ b ∈ S.region, ∀ z ∈ Floer.closedStrip, ∀ w,
-      ‖S.frame b z w‖ ≤ B * ‖tangentSpaceCastModel Model (stripMap (S.map b) z) w‖ ∧
-        ‖tangentSpaceCastModel Model (stripMap (S.map b) z) w‖ ≤ B * ‖S.frame b z w‖ :=
-    ⟨B, hB, withSmallerRadius_frameNorm C.tube r hr hrC B hBounds⟩
-  exact ⟨r, hr, hrC, S.spatialSectionChart_realized_of_residual
+  refine ⟨r, hr, hrC, ?_⟩
+  refine restrictedAutonomousRealization_of_clauses S
     C.background C.backgroundDomain C.backgroundDomain_open G F hGs hFs
-    A input output low high hL₀ hL₁ hδ C.background_mem hResidual hLower hUpper hNorm⟩
+    A input output low high hL₀ hL₁ hδ C.background_mem ?_ ?_ ?_ hNorm
+  · exact restrictedAutonomousResidual C hK G F hG hF
+      hGnative hFnative r hr hrC
+  · exact (restrictedAutonomousTangents C low high hLowBrane hHighBrane r hr hrC).1
+  · exact (restrictedAutonomousTangents C low high hLowBrane hHighBrane r hr hrC).2
 
 end FixedReadout
 

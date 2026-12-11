@@ -12,7 +12,7 @@ import hashlib
 import json
 import re
 
-AUDIT_SHA256 = 'e50627c332c43adc9f3a884e98c76ad6dad1ccb503f94c89fa3714c5a85acd12'
+AUDIT_SHA256 = '9d22081cf5aeb9f95a918d09fda18b773ebf041542ff69ce386aefead83bb39a'
 ALLOWED = {'propext', 'Classical.choice', 'Quot.sound'}
 PREFIX = 'AUTONOMOUS_RETAINED_TARGET_'
 TAGS = ['PUBLIC', 'PRIVATE', 'CONTRACT', 'STRUCTURE', 'STRUCTURE_CTOR',
@@ -66,11 +66,11 @@ def inventory(source):
     structures = {}
     require(source.count('  let structureContracts : Array (Name × Name × Array Name × Array Name) := #[]\n') == 1,
             'Unexpected structure contract inventory')
-    require(len(owners) == len(set(owners)) == 4 and len(public) == 21 and len(private) == 13,
+    require(len(owners) == len(set(owners)) == 4 and len(public) == 21 and len(private) == 15,
             'Explicit source inventory size differs')
     require(Counter(r['kind'] for r in public.values()) == {'theorem': 18, 'definition': 3},
             'Public source kinds differ')
-    require(Counter(r['kind'] for r in private.values()) == {'theorem': 7, 'definition': 6},
+    require(Counter(r['kind'] for r in private.values()) == {'theorem': 9, 'definition': 6},
             'Private source kinds differ')
     require(public_bodies == [
         'JainFirst.NativeInterface.V2.SpatialStripTube.withSmallerRadius',
@@ -93,6 +93,8 @@ def inventory(source):
         'JainFirst.Pairwise.NativeCompactAutonomousRetainedTarget.withSmallerRadius_frameNorm': {'module': 'JainFirst.Pairwise.NativeCompactAutonomousRetainedFredholm', 'kind': 'theorem'},
         'JainFirst.Pairwise.NativeCompactAutonomousRetainedTarget.restrictedAutonomousResidual': {'module': 'JainFirst.Pairwise.NativeCompactAutonomousRetainedFredholm', 'kind': 'theorem'},
         'JainFirst.Pairwise.NativeCompactAutonomousRetainedTarget.restrictedAutonomousTangents': {'module': 'JainFirst.Pairwise.NativeCompactAutonomousRetainedFredholm', 'kind': 'theorem'},
+        'JainFirst.Pairwise.NativeCompactAutonomousRetainedTarget.restrictedAutonomousRealization_of_clauses': {'module': 'JainFirst.Pairwise.NativeCompactAutonomousRetainedFredholm', 'kind': 'theorem'},
+        'JainFirst.Pairwise.NativeCompactAutonomousRetainedTarget.exists_restrictedAutonomousFrameNorm': {'module': 'JainFirst.Pairwise.NativeCompactAutonomousRetainedFredholm', 'kind': 'theorem'},
         'JainFirst.Pairwise.NativeCompactAutonomousRetainedTarget.exists_restrictedAutonomousRealization': {'module': 'JainFirst.Pairwise.NativeCompactAutonomousRetainedFredholm', 'kind': 'theorem'},
         'JainFirst.Pairwise.NativeCompactAutonomousRetainedTarget.retainedAutonomousTarget_onto_of_originalHeight': {'module': 'JainFirst.Pairwise.NativeCompactAutonomousRetainedOnto', 'kind': 'theorem'},
         'JainFirst.Pairwise.NativeCompactAutonomousRetainedTarget.retainedAutonomousJetNormedSpace': {'module': 'JainFirst.Pairwise.NativeCompactAutonomousRetainedFredholm', 'kind': 'definition'},

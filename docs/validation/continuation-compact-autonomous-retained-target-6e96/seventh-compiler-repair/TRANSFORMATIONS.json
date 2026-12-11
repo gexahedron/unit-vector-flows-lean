@@ -1,0 +1,223 @@
+{
+  "schema": "retained-target-seventh-source-audit-transformations/v1",
+  "status": "Static V8 literal forward/reverse checks only; no native parser or Lean execution",
+  "baseline": "8067050feeb75d5d8d24169067009da09490b031",
+  "source": {
+    "old": {
+      "bytes": 31219,
+      "sha256": "14b0c70d92729bcf394ca5dbbd28bf5e533fb988b70378c61e81dbb9325e3e39",
+      "blob": "46a7d49b03e3283b963e1ce4394314158d3b21ca"
+    },
+    "new": {
+      "bytes": 34132,
+      "sha256": "683063ad41204d593ff7914ed53f1ef8d77ea9226aa661d946c565c651b60314",
+      "blob": "2d6f5de9e193fa2f14e273225473de64c9e84432"
+    },
+    "groups": [
+      {
+        "id": "abstract-same-space-realization-assembly",
+        "from": "variable {B₀ B₁ H₀ H₁ N₀ N₁ : Type}",
+        "to": "/-- Assemble the production realization clauses over an abstract original\ntube and abstract finite coefficients. Specializing the source spaces here\nkeeps the large retained-readout projections out of this elaboration. -/\nprivate theorem restrictedAutonomousRealization_of_clauses\n    {δ : ℝ} {planes : Bool → ℝ → Submodule ℝ Fibre}\n    (S : SpatialStripTube Model (M := Target) δ planes)\n    (background : Point →ᵇ Jet) (U : Set Jet) (hU : IsOpen U)\n    (G : Jet × Fibre → Fibre →L[ℝ] Fibre) (F : Jet × Fibre → Fibre)\n    (hG : ContDiffOn ℝ ∞ G (U ×ˢ ball 0 S.radius))\n    (hF : ContDiffOn ℝ ∞ F (U ×ˢ ball 0 S.radius))\n    (A : StripData Form) {L₀ L₁ : Set Target}\n    (input output : HamiltonianChord A L₀ L₁)\n    (low high : BraneData Model Target)\n    (hL₀ : low.support = L₀) (hL₁ : high.support = L₁) (hδ : 0 < δ)\n    (hbackground : background ∈ boundedCompositionDomain U)\n    (hResidual : ∀ b ∈ S.core,\n      (S.spatialSection background U hU G F hG hF b : Point → Fibre) =ᵐ[volume.restrict Floer.openStrip]\n        fun z ↦ Real.exp (δ * |z.1|) • S.frame b z (stripResidual A (S.map b) z))\n    (hLower : ∀ b ∈ S.core, ∀ s w,\n      S.frame b (s, 0) w ∈ planes false s ↔\n        low.TangentAt (stripMap (S.map b) (s, 0)) w)\n    (hUpper : ∀ b ∈ S.core, ∀ s w,\n      S.frame b (s, 1) w ∈ planes true s ↔\n        high.TangentAt (stripMap (S.map b) (s, 1)) w)\n    (hNorm : ∃ B : ℝ, 0 < B ∧ ∀ b ∈ S.region, ∀ z ∈ Floer.closedStrip,\n      ∀ w : TangentSpace Model (stripMap (S.map b) z),\n        ‖S.frame b z w‖ ≤ B * ‖tangentSpaceCastModel Model (stripMap (S.map b) z) w‖ ∧\n          ‖tangentSpaceCastModel Model (stripMap (S.map b) z) w‖ ≤ B * ‖S.frame b z w‖) :\n    (S.spatialSectionChart background U hU G F hG hF A input output).SectionRealized\n      A input output low high := by\n  exact S.spatialSectionChart_realized_of_residual\n    background U hU G F hG hF A input output low high hL₀ hL₁ hδ\n    hbackground hResidual hLower hUpper hNorm\n\nvariable {B₀ B₁ H₀ H₁ N₀ N₁ : Type}",
+        "count": 1,
+        "positions": [
+          8475
+        ],
+        "after_positions": [
+          8475
+        ]
+      },
+      {
+        "id": "factor-original-frame-certificate",
+        "from": "omit [I₀.Boundaryless] [I₁.Boundaryless] [IsManifold I₀ ∞ N₀] [IsManifold I₁ ∞ N₁] in\n/-- Physical geometry and the actual finite coefficient identities supply\nall realization clauses on a smaller region of this very same readout. -/",
+        "to": "omit [I₀.Boundaryless] [I₁.Boundaryless] [IsManifold I₀ ∞ N₀] [IsManifold I₁ ∞ N₁] in\n/-- Choose the radius and two-sided norm certificate from the supplied\nphysical geometry before assembling any nonlinear section realization.\nThe same restricted tube supplies the whole certificate. -/\nprivate theorem exists_restrictedAutonomousFrameNorm\n    (C : FixedSphereProductReadout j₀ j₁ v δ R)\n    (geometry : FixedSphereProductReadoutGeometry C) :\n    ∃ (r : ℝ) (hr : 0 < r) (hrC : r ≤ C.tube.radius),\n      let S := C.tube.withSmallerRadius r hr hrC\n      ∃ B : ℝ, 0 < B ∧ ∀ b ∈ S.region, ∀ z ∈ Floer.closedStrip,\n        ∀ w : TangentSpace Model (stripMap (S.map b) z),\n          ‖S.frame b z w‖ ≤\n              B * ‖tangentSpaceCastModel Model (stripMap (S.map b) z) w‖ ∧\n            ‖tangentSpaceCastModel Model (stripMap (S.map b) z) w‖ ≤\n              B * ‖S.frame b z w‖ := by\n  have hi : ∀ (x : Target) (w : TangentSpace Model x),\n      ‖mvfderiv Model (cobordismFixedBoundary_sphereProductInclusion D) x w‖ =\n        ‖tangentSpaceCastModel Model x w‖ := by\n    intro x w\n    have he : ⇑(cobordismFixedBoundary_sphereProductInclusion D) =\n        sphereProductInclusion D := by\n      rw [cobordismFixedBoundary_sphereProductInclusion,\n        SmoothEmbedding.coe_ofIsSmoothEmbedding]\n    rw [he]\n    exact norm_mvfderiv_sphereProductInclusion D x w\n  obtain ⟨r, hr, hrC, B, hB, hBounds⟩ :=\n    geometry.physicalCompactTube.exists_uniform_weightedFrameNorm\n      hi C.tube geometry.tube_compact_eq\n  refine ⟨r, hr, hrC, B, hB, ?_⟩\n  exact withSmallerRadius_frameNorm C.tube r hr hrC B hBounds\n\nomit [I₀.Boundaryless] [I₁.Boundaryless] [IsManifold I₀ ∞ N₀] [IsManifold I₁ ∞ N₁] in\n/-- Physical geometry and the actual finite coefficient identities supply\nall realization clauses on a smaller region of this very same readout. -/",
+        "count": 1,
+        "positions": [
+          16840
+        ],
+        "after_positions": [
+          16840
+        ]
+      },
+      {
+        "id": "separate-explicit-realization-subgoals",
+        "from": " by\n  have hi : ∀ (x : Target) (w : TangentSpace Model x),\n      ‖mvfderiv Model (cobordismFixedBoundary_sphereProductInclusion D) x w‖ =\n        ‖tangentSpaceCastModel Model x w‖ := by\n    intro x w\n    have he : ⇑(cobordismFixedBoundary_sphereProductInclusion D) =\n        sphereProductInclusion D := by\n      rw [cobordismFixedBoundary_sphereProductInclusion,\n        SmoothEmbedding.coe_ofIsSmoothEmbedding]\n    rw [he]\n    exact norm_mvfderiv_sphereProductInclusion D x w\n  obtain ⟨r, hr, hrC, B, hB, hBounds⟩ :=\n    geometry.physicalCompactTube.exists_uniform_weightedFrameNorm\n      hi C.tube geometry.tube_compact_eq\n  let S := C.tube.withSmallerRadius r hr hrC\n  have hGs : ContDiffOn ℝ ∞ G (C.backgroundDomain ×ˢ ball 0 S.radius) :=\n    hG.mono (prod_mono le_rfl (ball_subset_ball hrC))\n  have hFs : ContDiffOn ℝ ∞ F (C.backgroundDomain ×ˢ ball 0 S.radius) :=\n    hF.mono (prod_mono le_rfl (ball_subset_ball hrC))\n  have hResidual := restrictedAutonomousResidual C hK G F hG hF\n    hGnative hFnative r hr hrC\n  obtain ⟨hLower, hUpper⟩ :=\n    restrictedAutonomousTangents C low high hLowBrane hHighBrane r hr hrC\n  have hNorm : ∃ B : ℝ, 0 < B ∧ ∀ b ∈ S.region, ∀ z ∈ Floer.closedStrip, ∀ w,\n      ‖S.frame b z w‖ ≤ B * ‖tangentSpaceCastModel Model (stripMap (S.map b) z) w‖ ∧\n        ‖tangentSpaceCastModel Model (stripMap (S.map b) z) w‖ ≤ B * ‖S.frame b z w‖ :=\n    ⟨B, hB, withSmallerRadius_frameNorm C.tube r hr hrC B hBounds⟩\n  exact ⟨r, hr, hrC, S.spatialSectionChart_realized_of_residual\n    C.background C.backgroundDomain C.backgroundDomain_open G F hGs hFs\n    A input output low high hL₀ hL₁ hδ C.background_mem hResidual hLower hUpper hNorm⟩",
+        "to": " by\n  obtain ⟨r, hr, hrC, hNorm⟩ :=\n    exists_restrictedAutonomousFrameNorm C geometry\n  let S := C.tube.withSmallerRadius r hr hrC\n  have hGs : ContDiffOn ℝ ∞ G (C.backgroundDomain ×ˢ ball 0 S.radius) :=\n    hG.mono (prod_mono le_rfl (ball_subset_ball hrC))\n  have hFs : ContDiffOn ℝ ∞ F (C.backgroundDomain ×ˢ ball 0 S.radius) :=\n    hF.mono (prod_mono le_rfl (ball_subset_ball hrC))\n  refine ⟨r, hr, hrC, ?_⟩\n  refine restrictedAutonomousRealization_of_clauses S\n    C.background C.backgroundDomain C.backgroundDomain_open G F hGs hFs\n    A input output low high hL₀ hL₁ hδ C.background_mem ?_ ?_ ?_ hNorm\n  · exact restrictedAutonomousResidual C hK G F hG hF\n      hGnative hFnative r hr hrC\n  · exact (restrictedAutonomousTangents C low high hLowBrane hHighBrane r hr hrC).1\n  · exact (restrictedAutonomousTangents C low high hLowBrane hHighBrane r hr hrC).2",
+        "count": 1,
+        "positions": [
+          19985
+        ],
+        "after_positions": [
+          19985
+        ]
+      }
+    ],
+    "group_count": 3,
+    "position_count": 3,
+    "whole_forward_reverse_exact": true
+  },
+  "audit": {
+    "old": {
+      "bytes": 29548,
+      "sha256": "e50627c332c43adc9f3a884e98c76ad6dad1ccb503f94c89fa3714c5a85acd12",
+      "blob": "e074d25fcfd6ba8f885f86bdae783b6c002e1cc7"
+    },
+    "new": {
+      "bytes": 29899,
+      "sha256": "9d22081cf5aeb9f95a918d09fda18b773ebf041542ff69ce386aefead83bb39a",
+      "blob": "a7167616f1c4445fe729d960a96e23b64ee2ce2c"
+    },
+    "groups": [
+      {
+        "id": "private-census-prose",
+        "from": "Thirteen private contracts comprise seven theorems and six named NormedSpace",
+        "to": "Fifteen private contracts comprise nine theorems and six named NormedSpace",
+        "count": 1,
+        "positions": [
+          815
+        ],
+        "after_positions": [
+          815
+        ]
+      },
+      {
+        "id": "two-private-contracts",
+        "from": "    (`JainFirst.Pairwise.NativeCompactAutonomousRetainedTarget.exists_restrictedAutonomousRealization, `JainFirst.Pairwise.NativeCompactAutonomousRetainedFredholm, \"theorem\"),",
+        "to": "    (`JainFirst.Pairwise.NativeCompactAutonomousRetainedTarget.restrictedAutonomousRealization_of_clauses, `JainFirst.Pairwise.NativeCompactAutonomousRetainedFredholm, \"theorem\"),\n    (`JainFirst.Pairwise.NativeCompactAutonomousRetainedTarget.exists_restrictedAutonomousFrameNorm, `JainFirst.Pairwise.NativeCompactAutonomousRetainedFredholm, \"theorem\"),\n    (`JainFirst.Pairwise.NativeCompactAutonomousRetainedTarget.exists_restrictedAutonomousRealization, `JainFirst.Pairwise.NativeCompactAutonomousRetainedFredholm, \"theorem\"),",
+        "count": 1,
+        "positions": [
+          7072
+        ],
+        "after_positions": [
+          7072
+        ]
+      },
+      {
+        "id": "private-contract-count",
+        "from": "requiredPrivate.size == 13",
+        "to": "requiredPrivate.size == 15",
+        "count": 1,
+        "positions": [
+          9635
+        ],
+        "after_positions": [
+          9635
+        ]
+      },
+      {
+        "id": "private-theorem-count",
+        "from": "(requiredPrivate.filter (fun row ↦ row.2.2 == \"theorem\")).size == 7",
+        "to": "(requiredPrivate.filter (fun row ↦ row.2.2 == \"theorem\")).size == 9",
+        "count": 1,
+        "positions": [
+          9965
+        ],
+        "after_positions": [
+          9965
+        ]
+      },
+      {
+        "id": "private-contract-prose",
+        "from": "-- Seven explicit private theorem contracts;",
+        "to": "-- Nine explicit private theorem contracts;",
+        "count": 1,
+        "positions": [
+          22220
+        ],
+        "after_positions": [
+          22220
+        ]
+      }
+    ],
+    "group_count": 5,
+    "position_count": 5,
+    "whole_forward_reverse_exact": true
+  },
+  "parser": {
+    "old": {
+      "bytes": 19435,
+      "sha256": "70290f15be26d50acc6eb0429f1eed9692bbe7761363b99681a50acea5f9a9ee",
+      "blob": "b8c8e68139158b1b479ee079d1126d16fa41d8c6"
+    },
+    "new": {
+      "bytes": 19837,
+      "sha256": "f2d1896b5e4d82aeac089fe75f9003e36c6f129799b7f1e555008c3717b0347e",
+      "blob": "416b6defd46ea0191af5e86c8db96e7a19652c45"
+    },
+    "groups": [
+      {
+        "id": "audit-pin",
+        "from": "e50627c332c43adc9f3a884e98c76ad6dad1ccb503f94c89fa3714c5a85acd12",
+        "to": "9d22081cf5aeb9f95a918d09fda18b773ebf041542ff69ce386aefead83bb39a",
+        "count": 1,
+        "positions": [
+          479
+        ],
+        "after_positions": [
+          479
+        ]
+      },
+      {
+        "id": "private-contract-count",
+        "from": "len(private) == 13",
+        "to": "len(private) == 15",
+        "count": 1,
+        "positions": [
+          3215
+        ],
+        "after_positions": [
+          3215
+        ]
+      },
+      {
+        "id": "private-kind-count",
+        "from": "Counter(r['kind'] for r in private.values()) == {'theorem': 7, 'definition': 6}",
+        "to": "Counter(r['kind'] for r in private.values()) == {'theorem': 9, 'definition': 6}",
+        "count": 1,
+        "positions": [
+          3436
+        ],
+        "after_positions": [
+          3436
+        ]
+      },
+      {
+        "id": "two-private-owner-kinds",
+        "from": "        'JainFirst.Pairwise.NativeCompactAutonomousRetainedTarget.exists_restrictedAutonomousRealization': {'module': 'JainFirst.Pairwise.NativeCompactAutonomousRetainedFredholm', 'kind': 'theorem'},",
+        "to": "        'JainFirst.Pairwise.NativeCompactAutonomousRetainedTarget.restrictedAutonomousRealization_of_clauses': {'module': 'JainFirst.Pairwise.NativeCompactAutonomousRetainedFredholm', 'kind': 'theorem'},\n        'JainFirst.Pairwise.NativeCompactAutonomousRetainedTarget.exists_restrictedAutonomousFrameNorm': {'module': 'JainFirst.Pairwise.NativeCompactAutonomousRetainedFredholm', 'kind': 'theorem'},\n        'JainFirst.Pairwise.NativeCompactAutonomousRetainedTarget.exists_restrictedAutonomousRealization': {'module': 'JainFirst.Pairwise.NativeCompactAutonomousRetainedFredholm', 'kind': 'theorem'},",
+        "count": 1,
+        "positions": [
+          5741
+        ],
+        "after_positions": [
+          5741
+        ]
+      }
+    ],
+    "group_count": 4,
+    "position_count": 4,
+    "whole_forward_reverse_exact": true
+  },
+  "operating_guard_preservation": {
+    "audit_tail_equal_after_one_comment_normalization": true,
+    "old_audit_tail": {
+      "bytes": 19696,
+      "sha256": "640edcdf2e316fd1639277ef9b9336c7b7ca1ed52e4461dadbfde424f6407477",
+      "blob": "32c91cd82ec2a83eb4a30e6533e413c5fd5931cc"
+    },
+    "new_audit_tail": {
+      "bytes": 19695,
+      "sha256": "04b6b3ecf6c28a5482876e35ebf9123efb873be4991b9808f1cf6b5926224c10",
+      "blob": "b550eb43fcfb65cdb0ebb87e6f5ca9413c9995a3"
+    },
+    "parser_verify_suffix_equal": true,
+    "parser_suffix": {
+      "bytes": 11613,
+      "sha256": "b66e537d4c14549c58d0a8482baf16d51926b863d35dc5688ba87b4a0e1c72b8",
+      "blob": "2021e530771e1a8d41ed966b8d4f5bc745a994b7"
+    },
+    "audit_groups": 5,
+    "audit_positions": 5,
+    "parser_groups": 4,
+    "parser_positions": 4
+  }
+}
