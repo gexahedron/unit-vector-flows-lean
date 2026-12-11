@@ -1,0 +1,131 @@
+{
+  "schema": "ordinary-halfstrip-goal-let-binder-repair24/v1",
+  "status": "Uncompiled minimal source repair; independent review and genuine hosted retry required",
+  "author": "root",
+  "original": {
+    "proof": "8dddffece033baa3b6cf47bc745d049c7b8df4d6",
+    "tree": "080e4dd59bd5840deaf4d2bb3a5d814684dad62f",
+    "owner": "JainFirst/Pairwise/NativeContinuationPreglueOrdinaryHalfStripSymbol.lean",
+    "bytes": 27141,
+    "sha256": "a09470ac09e06a28483209d3e31dc3f16ce59f33d9eae1125ade0f969814a04e"
+  },
+  "candidate": {
+    "owner": "JainFirst/Pairwise/NativeContinuationPreglueOrdinaryHalfStripSymbol.lean",
+    "bytes": 27183,
+    "sha256": "79fa6e0e3a1e86b468ad3a05990eeea7ae7e7e9980d0488257de2eaa4fc54cc6"
+  },
+  "original_failure": {
+    "checkpoint": "8b414ed25167ece6f9903d418bb274d0adf36fed",
+    "run": 48777892860,
+    "attempt": 1,
+    "job": 149958414169,
+    "controller": "db1185ff17bc50fdc5777ca67b43e3b01187a7e6",
+    "actual_failed_step": {
+      "number": 14,
+      "name": "Incremental build and scoped fresh checks",
+      "started_at": "2026-12-11T12:06:26Z",
+      "completed_at": "2026-12-11T12:08:23Z",
+      "conclusion": "failure"
+    },
+    "source_errors": 50,
+    "source_warnings": 0,
+    "selected": {
+      "path": "docs/validation/continuation-ordinary-halfstrip-symbol-6e96/failed-run-48777892860-attempt1/SELECTED-DIAGNOSTICS.md",
+      "bytes": 3788,
+      "sha256": "b7334f059c582a89e496f0d1ecc49555baf012cca8008ad5c7a1f16c0155e88e"
+    },
+    "binding": {
+      "path": "docs/validation/continuation-ordinary-halfstrip-symbol-6e96/failed-run-48777892860-attempt1/ORIGINAL-FAILURE-BINDING.json",
+      "bytes": 6500,
+      "sha256": "e6bebecb30f0a7f3bbeff535b2593b374fd528a27e829c2ea7eca6971be9e488"
+    },
+    "original_internal_records": {
+      "job": {
+        "bytes": 222016,
+        "sha256": "57ea28ec00fc82830229b1a934c7d2a796a22e40196a982610bd9adcb02a8122"
+      },
+      "index": {
+        "bytes": 4482,
+        "sha256": "2851b9ad1dfc44f6e2f95b67b586ad3279873e5b82977e4bee5dbf192f416ba1"
+      },
+      "incremental": {
+        "bytes": 20727,
+        "sha256": "fa2a1d5bca9a2f64fdfa38fea11e5702ce60a290bc6ef06718bb1476e3804235"
+      }
+    },
+    "root_read_scope": "Root fetched both complete bounded diagnostic documents and the exact logical owner. Compile monitor acquired/authenticated the original records internally; root does not claim a second raw-original acquisition."
+  },
+  "diagnosis": {
+    "observed": "Both signed proofs bind z as the retained FramedSectionAt object, and hz as the recovered coordinate function, rather than as a point and its open-strip membership.",
+    "source_location": "Immediately after the eventual neck extraction, each target has forall hR followed by four local lets W, xi, M and N, then forall z/hz/hSide.",
+    "primary_semantics": "Pinned Lean Meta.Tactic.Intro.introNImp consumes a letE as one requested introduction and creates a local let declaration (lines32–47). Thus the prior multi-intro consumes goal lets using names intended for later quantified variables.",
+    "repair": "Introduce hR alone, reduce the target's local lets with dsimp only, then introduce z/hz/hSide. Existing local W/e/xi/M/N definitions and the complete remainder of both proofs stay literal.",
+    "scope": "This directly addresses the observed incorrect binder identities. Later elaboration errors may still surface; no compiler success or all-errors-removed claim."
+  },
+  "exact_change": {
+    "groups": 1,
+    "positions": [
+      12526,
+      21354
+    ],
+    "old": "  intro hR z hz hSide\n",
+    "replacement": "  intro hR\n  dsimp only\n  intro z hz hSide\n",
+    "whole_forward_and_inverse": true,
+    "full_public_headers_unchanged": [
+      {
+        "name": "exists_negative_originalOrdinary_halfStrip_symbol_small",
+        "bytes": 1964,
+        "sha256": "0e9933253e2def7237690188d9a39d62cbc49cd3a3c5c509d04607c3f9a9a6de",
+        "unchanged": true
+      },
+      {
+        "name": "exists_positive_originalOrdinary_halfStrip_symbol_small",
+        "bytes": 1974,
+        "sha256": "b59ce41b1230d92b6295a7036af5d815745244f25d511cd91258176ba5d52f48",
+        "unchanged": true
+      }
+    ],
+    "every_other_source_byte_identical": true,
+    "no_new_import_option_instance_helper_or_budget": true,
+    "all_math_data_predicates_and_quantifiers_unchanged": true
+  },
+  "primary_inputs": [
+    {
+      "repository": "leanprover/lean4",
+      "ref": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+      "path": "src/Lean/Meta/Tactic/Intro.lean",
+      "bytes": 9053,
+      "sha256": "bfaa570ed00789ce9fb256154eaed7869420e3086bd6bb34ada207b0b7a84487"
+    },
+    {
+      "repository": "leanprover/lean4",
+      "ref": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+      "path": "src/Lean/Elab/Tactic/Simp.lean",
+      "bytes": 36471,
+      "sha256": "d412beabbb6edfa6d201c9026b4d5b8293e0040f5149521502181136a6d48686"
+    },
+    {
+      "repository": "leanprover/lean4",
+      "ref": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+      "path": "src/Lean/Meta/Tactic/Simp/Types.lean",
+      "bytes": 38847,
+      "sha256": "e2b51b0c728cc1143aab68d9a58a5a1cf8420f4a9f11d3012584fe7a84f143c5"
+    }
+  ],
+  "unchanged_validation": {
+    "mandatory_fresh_roots": 12,
+    "audit_parser_and_manifest_unchanged": true,
+    "actual_complete_public_private_types_bodies_and_axioms_required": true,
+    "no_relaxed_warning_kernel_or_fresh_gate": true,
+    "no_generated_count_predicted": true
+  },
+  "limits": {
+    "Lean": false,
+    "native": false,
+    "compiler_acceptance": false,
+    "receipt": false,
+    "action_213": "Open",
+    "cache": "Current source repair is independent of donor selection. A newly sealed HALF23 donor is under separate qualification; no cache fact is assumed here."
+  },
+  "publication": "Authored source, narrow diff and bounded reasoning only. Existing permitted selected diagnostics are referenced; no original complete job/incremental/index/raw audit/archive is republished."
+}

@@ -239,7 +239,9 @@ theorem exists_negative_originalOrdinary_halfStrip_symbol_small
     hqbound.eventually (Iio_mem_nhds (lt_min hrframe (lt_min hrcov zero_lt_one))),
     herror.eventually (Iio_mem_nhds hε), eventually_ge_atTop (4 : ℝ)]
       with R hAmbientR hResidualR hsmallA hsmallQ hsmallError hRfour
-  intro hR z hz hSide
+  intro hR
+  dsimp only
+  intro z hz hSide
   let W := TN.frames R hR
   let e := negativeOrdinaryAmbientDifference coordinates w u ι R
   let ξ := ordinaryRecoveryCoordinates G φ axes u C Q R e
@@ -393,7 +395,9 @@ theorem exists_positive_originalOrdinary_halfStrip_symbol_small
     hqbound.eventually (Iio_mem_nhds (lt_min hrframe (lt_min hrcov zero_lt_one))),
     herror.eventually (Iio_mem_nhds hε), eventually_ge_atTop (4 : ℝ)]
       with R hAmbientR hResidualR hsmallA hsmallQ hsmallError hRfour
-  intro hR z hz hSide
+  intro hR
+  dsimp only
+  intro z hz hSide
   let W := TP.frames R hR
   let e := positiveOrdinaryAmbientDifference coordinates w u ι R
   let ξ := ordinaryRecoveryCoordinates G φ axes u C Q (-R) e
