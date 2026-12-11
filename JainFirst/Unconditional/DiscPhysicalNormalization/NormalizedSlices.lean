@@ -74,6 +74,10 @@ theorem trineClockCombination_independent (a : Pos) :
     rw [movingDiscClock_eq_actual C R a 0 hp, movingDiscClock_eq_actual C R a 1 hp,
       smul_add, smul_comm r.1 a.val, smul_comm r.2 a.val]
   refine ⟨p, fun r s hrs ↦ hRank ?_⟩
+  change clockCombination (movingCompactDiscClock C R hεL hπ a 0)
+      (movingCompactDiscClock C R hεL hπ a 1) r p =
+    clockCombination (movingCompactDiscClock C R hεL hπ a 0)
+      (movingCompactDiscClock C R hεL hπ a 1) s p at hrs
   rw [hCombination, hCombination] at hrs
   have h := congrArg (fun v : Fibre ↦ a.val⁻¹ • v) hrs
   simpa only [smul_smul, inv_mul_cancel₀ a.property.ne', one_smul] using h
