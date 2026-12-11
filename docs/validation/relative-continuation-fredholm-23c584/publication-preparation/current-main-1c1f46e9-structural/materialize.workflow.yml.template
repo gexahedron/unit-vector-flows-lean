@@ -1,0 +1,155 @@
+# INACTIVE TEMPLATE: bind the accepted seed and enabled request only after independent review.
+# This performs exact materialization and retains bytes for a separate publication review.
+name: Relative Fredholm blueprint preparation
+on:
+  push:
+    branches:
+      - FILL_REVIEWED_PREPARATION_BRANCH
+permissions:
+  contents: read
+concurrency:
+  group: relative-fredholm-blueprint-preparation-23c584
+  cancel-in-progress: false
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+      EXPECTED_SEED: FILL_EXACT_PUBLICATION_SEED_COMMIT
+      REQUEST_SHA256: FILL_EXACT_ENABLED_REQUEST_SHA256
+      REQUEST_RELATIVE_PATH: docs/validation/relative-continuation-fredholm-23c584/publication-preparation/current-main-95449711/materialization-request.enabled.json
+    steps:
+      - name: Check out the exact accepted publication seed
+        uses: actions/checkout@v4
+        with:
+          ref: FILL_EXACT_PUBLICATION_SEED_COMMIT
+          path: publication-seed
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Check out the separately reviewed request
+        uses: actions/checkout@v4
+        with:
+          ref: FILL_EXACT_REQUEST_COMMIT
+          path: publication-control
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            docs/validation/relative-continuation-fredholm-23c584/publication-preparation/current-main-95449711/materialization-request.enabled.json
+      - name: Check exact seed, request and reviewed controllers
+        shell: bash
+        run: |
+          python -B - <<'PY'
+          import hashlib, json, os, pathlib, re, subprocess
+          workspace = pathlib.Path(os.environ['GITHUB_WORKSPACE'])
+          seed = workspace / 'publication-seed'
+          control = workspace / 'publication-control'
+          expected = os.environ['EXPECTED_SEED']
+          request_sha = os.environ['REQUEST_SHA256']
+          assert re.fullmatch(r'[0-9a-f]{40}', expected)
+          assert re.fullmatch(r'[0-9a-f]{64}', request_sha)
+          assert subprocess.check_output(['git', '-C', str(seed), 'rev-parse', 'HEAD'], text=True).strip() == expected
+          request_path = control / os.environ['REQUEST_RELATIVE_PATH']
+          assert request_path.is_file() and not request_path.is_symlink()
+          raw = request_path.read_bytes()
+          assert hashlib.sha256(raw).hexdigest() == request_sha
+          request = json.loads(raw)
+          assert request['enabled'] is True
+          assert request['expected_publication_branch_head'] == expected
+          assert request['publication_base_commit'] == '1c1f46e94649df35e9b462dad988173527a1a065'
+          assert request['accepted']['proof_source_commit'] == '5c2b6c836dd548fc1d7125d48ca10e27bcd769c8'
+          controls = {"tools/lean/relative_parameter_fredholm_compare_23c584.py":"9cf4572c3d11d83c81ed55ecab439b22acb8b50d7e8b3f8fc69c37f1452496ec","tools/lean/relative_parameter_fredholm_materialize_23c584.py":"12c62754ece86166c1b5e2965c6b54bc5f8b42ad2a2904d4b1d903133bcec06c","tools/lean/relative_parameter_fredholm_prepare_publication_23c584.py":"60b88fb4508e959b8543dfb3f00350afb9eaa556e71bcd7c03c51b3c41313ef5","tools/lean/relative_parameter_fredholm_publish_23c584.py":"c1aaf0a47ad3d3dfe4b29d8b118e1bde1e44cb91966a40d4b7dcbd5b4724c4fb","tools/lean/test_relative_parameter_fredholm_blueprint_23c584.py":"74de76285874c1be20341f938bdf1e49c5d348bee82b729687d384601538dd43"}
+          for name, digest in controls.items():
+              path = seed / name
+              assert path.is_file() and not path.is_symlink()
+              assert hashlib.sha256(path.read_bytes()).hexdigest() == digest, name
+          print(json.dumps({'seed': expected, 'request_sha256': request_sha, 'controllers': controls, 'materialization_started': False}, sort_keys=True))
+          PY
+      - name: Run all 62 focused structural publication tests
+        shell: bash
+        working-directory: publication-seed
+        run: |
+          python -B -m unittest discover -s tools/lean -p test_relative_parameter_fredholm_blueprint_23c584.py
+      - name: Materialize and compare the complete blueprint
+        shell: bash
+        run: |
+          python -B "$GITHUB_WORKSPACE/publication-seed/tools/lean/relative_parameter_fredholm_prepare_publication_23c584.py" \
+            --repository "$GITHUB_WORKSPACE/publication-seed" \
+            --request "$GITHUB_WORKSPACE/publication-control/$REQUEST_RELATIVE_PATH" \
+            --request-sha256 "$REQUEST_SHA256" \
+            --output "$RUNNER_TEMP/relative-fredholm-blueprint-preparation"
+      - name: Export complete bounded failure diagnostics
+        id: failure_diagnostics
+        if: ${{ failure() }}
+        shell: bash
+        run: |
+          python -B - <<'PY'
+          import base64, hashlib, json, os, pathlib
+          root = pathlib.Path(os.environ['RUNNER_TEMP']) / 'relative-fredholm-blueprint-preparation'
+          names = ('_materializer-driver.log', '_materialization/blueprint-build.log',
+                   '_materialization/comparison.log')
+          info = {'acceptance': 'none', 'files': {}, 'absent': [], 'overflow': [], 'invalid': []}
+          bodies = {}
+          for name in names:
+              path = root / name
+              if not path.exists():
+                  info['absent'].append(name)
+                  continue
+              if path.is_symlink() or not path.is_file() or not path.resolve().is_relative_to(root.resolve()):
+                  info['invalid'].append(name)
+                  continue
+              size = path.stat().st_size
+              if size > 2 * 1024**2:
+                  info['overflow'].append({'path': name, 'bytes': size, 'maximum': 2 * 1024**2})
+                  continue
+              raw = path.read_bytes()
+              if len(raw) != size or path.stat().st_size != size:
+                  info['invalid'].append(name)
+                  continue
+              bodies[name] = raw
+              info['files'][name] = {'bytes': len(raw), 'sha256': hashlib.sha256(raw).hexdigest()}
+          if info['overflow'] or info['invalid'] or not bodies:
+              print('FREDHOLM_MATERIALIZATION_FAILURE_REPORT ' + json.dumps(info, sort_keys=True))
+              raise SystemExit(1)
+          frames = ['FREDHOLM_MATERIALIZATION_FAILURE_BEGIN ' + json.dumps(info, sort_keys=True)]
+          for name, raw in bodies.items():
+              for offset in range(0, len(raw), 8192):
+                  chunk = raw[offset:offset + 8192]
+                  frames.append('FREDHOLM_MATERIALIZATION_FAILURE_CHUNK ' + json.dumps({
+                      'path': name, 'offset': offset, 'bytes': len(chunk),
+                      'sha256': hashlib.sha256(chunk).hexdigest(),
+                      'base64': base64.b64encode(chunk).decode()}, sort_keys=True))
+          frames.append('FREDHOLM_MATERIALIZATION_FAILURE_END ' + json.dumps({
+              'files': info['files'], 'absent': info['absent'],
+              'complete_present_files': True, 'acceptance': 'none'}, sort_keys=True))
+          framed = '\n'.join(frames) + '\n'
+          if len(framed.encode()) > 4 * 1024**2:
+              info['overflow'].append({'path': 'complete-console-export',
+                                       'bytes': len(framed.encode()), 'maximum': 4 * 1024**2})
+              print('FREDHOLM_MATERIALIZATION_FAILURE_REPORT ' + json.dumps(info, sort_keys=True))
+              raise SystemExit(1)
+          print(framed, end='')
+          PY
+      - name: Retain the same complete failure diagnostics
+        if: ${{ failure() && steps.failure_diagnostics.outcome == 'success' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: relative-fredholm-blueprint-failure-diagnostics-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/relative-fredholm-blueprint-preparation/_materializer-driver.log
+            ${{ runner.temp }}/relative-fredholm-blueprint-preparation/_materialization/blueprint-build.log
+            ${{ runner.temp }}/relative-fredholm-blueprint-preparation/_materialization/comparison.log
+          if-no-files-found: error
+          include-hidden-files: true
+          compression-level: 6
+          retention-days: 7
+      - name: Retain complete bytes for independent publication review
+        uses: actions/upload-artifact@v4
+        with:
+          name: relative-fredholm-blueprint-prepared-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/relative-fredholm-blueprint-preparation/artifact
+          if-no-files-found: error
+          include-hidden-files: true
+          compression-level: 6
+          retention-days: 7
