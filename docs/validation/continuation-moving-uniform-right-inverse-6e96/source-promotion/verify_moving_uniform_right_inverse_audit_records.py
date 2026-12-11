@@ -12,7 +12,7 @@ import hashlib
 import json
 import re
 
-AUDIT_SHA256 = 'f59586d5cec5f32eb92e0fc8198f96239d9e9bdfcfbf63fce762ab428922e752'
+AUDIT_SHA256 = '478b938d81337f10c259fa1fb33fdde2a17464074651d66b0bae44945b3786d6'
 ALLOWED = {'propext', 'Classical.choice', 'Quot.sound'}
 PREFIX = 'MOVING_UNIFORM_RIGHT_INVERSE_'
 TAGS = ['PUBLIC', 'PRIVATE', 'CONTRACT', 'STRUCTURE', 'STRUCTURE_CTOR',
