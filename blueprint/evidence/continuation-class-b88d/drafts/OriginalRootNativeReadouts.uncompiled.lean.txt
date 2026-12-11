@@ -66,7 +66,7 @@ theorem OriginalMovingRootOrderedTelescope.interior_readout_of_native_maximal_te
     (hω : form.IsSymplectic) (D' : ContinuationData form) {G : Gauge}
     (hK : IsCompact K)
     (hData : SelectedBubbleGraphInput hω.isNondegenerate D' G u P.subsequence a (closedBall q 1) K)
-    (hConf : ∀ n, MapsTo (selectedBubbleWindowMap u P.subsequence a n) closedStrip K)
+    (hConf : ∀ n, MapsTo (selectedBubbleWindowMap u P.subsequence a n) Floer.closedStrip K)
     {e : R2 × M → W} (he : IsSmoothEmbedding IG 𝓘(ℝ,W) ∞ e)
     (hMass : NativePackedPlaneFixedCleanMass P a inner) :
     let sel := C.preselect ∘ C.bands.select

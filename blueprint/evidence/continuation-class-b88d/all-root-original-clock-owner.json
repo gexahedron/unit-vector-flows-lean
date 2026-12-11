@@ -1,0 +1,60 @@
+{
+  "schema": "b88d-original-clock-readback-simp-owner-delta-v1",
+  "repository": "gexahedron/unit-vector-flows-lean",
+  "author": "paper_audit",
+  "status": "Source-only repair; no successful rerun asserted",
+  "execution": {
+    "head": "e75cfae1dfb6ad0851e8c223217de4e360bc8653",
+    "run_id": 48693140614,
+    "job_id": 149673418820,
+    "attempt": 1,
+    "raw": {
+      "utf16_code_units": 270036,
+      "utf8_bytes": 270174,
+      "split_lines": 2338,
+      "has_bom": true,
+      "sha256": "e7e10b715569e0d119518110c24e6ca1168771a6d9088fa50e8f775fbd889dcd",
+      "unsplit_git_blob_computed": "662c1ceb5adc4d9ba697dd4a427461c6b9c1296c"
+    },
+    "diagnostic_packet": "20d14a9a24f9d06dac1fd18fc71757c169ceda54"
+  },
+  "exact_diagnosis": "At159 the composed hAt retains an unapplied function composition, while the expected term uses the local sel=initial∘extra. At170 the original strip clock is initial(extra(...)) while the goal spells sel(...). Both are literal definitional readbacks, with no mathematical discrepancy.",
+  "exact_edit": {
+    "before": "simpa only [hLabel,Function.comp_apply] using",
+    "after": "simpa only [hLabel,sel,Function.comp_def] using",
+    "occurrences_per_file": 2
+  },
+  "sources": [
+    {
+      "path": "JainFirst/Unconditional/ContinuationLevelClass/OriginalAllRootExteriorJunction.lean",
+      "before_blob": "ce98229ca114852b9e623e24f43083287182cc1f",
+      "after_blob": "7fd6550873878554ca45f1c1b2da50ca63ab080d",
+      "status": "Observed sole active owner; exact compiler repair",
+      "before_sha256": "4e0acc8fbf3d9396d02e38bc69968690aa2862ce36b43521a98ab62960d33b73",
+      "after_sha256": "7876c9351872ce246d18c412adceaabe933ed568b8395f404e2469082484ebcc",
+      "whole_file_equals_exact_replacements": true,
+      "public_headers_unchanged": "Only the two identified proof-local simp lists changed; every public declaration header is byte-identical.",
+      "guards_equal": true
+    },
+    {
+      "path": "JainFirst/Unconditional/ContinuationLevelClass/CompactOriginalAllRootExteriorJunction.lean",
+      "before_blob": "ad7875b282a2995a96eccd84ab69e4f83e263f4f",
+      "after_blob": "bc0e4eec8403c89df40db9a2056602b05cd412ae",
+      "status": "Preventive exact copied failure; isolated uncompiled compact draft",
+      "before_sha256": "10dc23a2fdaf3a50dc273e222b5c455a414ba41cc64847b9b37e2125e403583a",
+      "after_sha256": "476f9f0b21f04cd5fd7aa1faaeb77486fcf96f67ac9828c9ec8e287cfacd6c6c",
+      "whole_file_equals_exact_replacements": true,
+      "public_headers_unchanged": "Only the two identified proof-local simp lists changed; every public declaration header is byte-identical.",
+      "guards_equal": true
+    }
+  ],
+  "support": {
+    "successfully_compiled_root_label_source": "bcbb646981110325685055c1d4368ba375abd626",
+    "path": "JainFirst/Unconditional/ContinuationLevelClass/OriginalRootLabelNearest.lean",
+    "read_at_head": "e75cfae1dfb6ad0851e8c223217de4e360bc8653",
+    "observation": "Its exists_strict_nearest_root_at_label proof already uses simpa only [hInner.2,Function.comp_def] to read the same original limit on the composed strict clock."
+  },
+  "preservation": "Same original extraction, every original site, exact chosen root label, all-root nearest comparisons, full circular/rectangular cuts, original clock and filled target. No hypotheses, selections, guards, controls, or imports changed.",
+  "compact_prior_independent_review": "87a421b7a83380626524ca6aff5ca5da718d91fd",
+  "scope": "Immutable blobs only; original active scope and later compact source inventory must be rebound after independent review. No branch mutation."
+}

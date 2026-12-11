@@ -1,0 +1,86 @@
+{
+  "schema": "root26-four-primary-repairs-owner-v1",
+  "repository": "gexahedron/unit-vector-flows-lean",
+  "executed_source": "f52bc0e7e3a1c437eb21ec5588a88833c439e128",
+  "run": 48663593732,
+  "job": 149570715958,
+  "primary_packets": [
+    "b2536e01d879db017f4eac529490a06e9d8b6dde",
+    "ce2bdcd54613266ec7f11f2c9ad3fb388ea0845d"
+  ],
+  "complete_raw_sha256": "51beec660e462add01eafe21f06ce62e2d687ea2a3c3140263074fb983ca5c03",
+  "complete_raw_utf8_bytes": 271090,
+  "records": [
+    {
+      "path": "JainFirst/Unconditional/ContinuationLevelClass/OriginalRootOuterAnnulus.lean",
+      "old_blob": "b89e97800a3b7bb0293cb0f0c5687017837dbba5",
+      "new_blob": "30868f23d182354b42529cbb655d964ab581b8c6",
+      "old_sha256": "5dacbad7c95582223fb7c39270215679ddd0f70d33995ff9d88b0fafdb69c7d9",
+      "new_sha256": "0d11471fd37d37279133043484676d87b827571f0fef599fc74753d2f9b505b4",
+      "old_utf8_bytes": 6482,
+      "new_utf8_bytes": 6557,
+      "exact_delta": {
+        "before": "    dsimp only [κ]\n    rw [div_right_comm,mul_div_cancel_left₀ _ (hρ n).ne']",
+        "after": "    exact ((div_right_comm (ρ n * δ n) 4 (ρ n)).trans\n      (congrArg (fun t : ℝ ↦ t / 4)\n        (mul_div_cancel_left₀ (δ n) (hρ n).ne'))).symm"
+      },
+      "reverse_replacement_exact": true
+    },
+    {
+      "path": "JainFirst/Unconditional/ContinuationLevelClass/OriginalRootLabelNearest.lean",
+      "old_blob": "ed4b1cbfeb617d959bf28f9ba17f9d994b12fa70",
+      "new_blob": "bcbb646981110325685055c1d4368ba375abd626",
+      "old_sha256": "84d39c00d001c7ee22f45eb283f4077b736d33488cc252991b83272271bef7a4",
+      "new_sha256": "a5d2184b70abee6db76a6a7362c4cd56234a477d6eccee9bb9e9c7821428d66b",
+      "old_utf8_bytes": 8935,
+      "new_utf8_bytes": 8933,
+      "exact_delta": {
+        "before": "  · simpa only [hInner.2,Function.comp_apply] using hAt.comp hτ.tendsto_atTop",
+        "after": "  · simpa only [hInner.2,Function.comp_def] using hAt.comp hτ.tendsto_atTop"
+      },
+      "reverse_replacement_exact": true
+    },
+    {
+      "path": "JainFirst/Unconditional/ContinuationLevelClass/OriginalRootProbeRefinement.lean",
+      "old_blob": "0e4fadc00ace79a39381699c006f1a0749b83717",
+      "new_blob": "d986f18736e0955b035ea9b6c29a0d585d1ed3ce",
+      "old_sha256": "71e8e672075c122f6a547c87ce45c0a627470c55f856a6ddf3153b5247982ea2",
+      "new_sha256": "1b5a09631d3080f75644a38f8e0df6194b5cf858c33b97a9e86b28fc1f8d2f85",
+      "old_utf8_bytes": 7344,
+      "new_utf8_bytes": 7426,
+      "exact_delta": {
+        "before": "public import JainFirst.Unconditional.ContinuationLevelClass.OriginalNearestProbeGeometry\n",
+        "after": "public import JainFirst.Unconditional.ContinuationLevelClass.OriginalNearestProbeGeometry\nimport all JainFirst.Unconditional.ContinuationLevelClass.NativeForestNearestRows\n"
+      },
+      "reverse_replacement_exact": true
+    },
+    {
+      "path": "JainFirst/Unconditional/ContinuationLevelClass/OriginalRootNativeReadouts.lean",
+      "old_blob": "8fc85b02dc1921d805ce2df974d255f57d923b9e",
+      "new_blob": "7d3a9500aaa1f3e7f8ccf89daf9db9aeb7a38dd3",
+      "old_sha256": "7dbd45aaaefde67335ce819ce16ac135a608e158175e757273eb00f74f2ee18e",
+      "new_sha256": "dc4fd17e8f58d21869c8db5ad28e43c3577518679a8c08792b0b8897d477932b",
+      "old_utf8_bytes": 11747,
+      "new_utf8_bytes": 11753,
+      "exact_delta": {
+        "before": "    (hConf : ∀ n, MapsTo (selectedBubbleWindowMap u P.subsequence a n) closedStrip K)",
+        "after": "    (hConf : ∀ n, MapsTo (selectedBubbleWindowMap u P.subsequence a n) Floer.closedStrip K)"
+      },
+      "reverse_replacement_exact": true
+    }
+  ],
+  "reasoning": [
+    "OuterAnnulus: the original rewrite selected a reducible division inside δ instead of the intended right-side quotient. The replacement constructs ((ρ*δ/4)/ρ)=(ρ*δ/ρ)/4=δ/4 with explicitly instantiated div_right_comm and mul_div_cancel_left₀, then reverses it for Tendsto.congr. Positivity already supplied by hρ gives the same nonzero denominator. κ, δ, ρ and the selected τ are unchanged.",
+    "RootLabelNearest: Function.comp_def normalizes the entire composed function in the Tendsto type, whereas comp_apply only rewrote explicit applications. The original hAt.comp hτ.tendsto_atTop and all-root nearest conclusion are unchanged.",
+    "RootProbeRefinement: NativeForestNearestRows blob559c8167febbe7e7098a20576b9ba539b8c72e41 defines original_relative_centre_via_smaller_chart privately. Its exact signed-scale/relative-centre contract was read. A direct narrow import all exposes that same existing proof; no proof body or proposition changed.",
+    "RootNativeReadouts: the source opened both Pairwise and Floer and closedStrip was ambiguous. Floer.closedStrip explicitly names the existing physical closed strip, matching the other readout and original selected-window contracts. This one public hypothesis changes source bytes by namespace qualification only; it does not add or remove a premise."
+  ],
+  "preservation": {
+    "every_guard_block_exact": true,
+    "first_three_files_public_headers_byte_identical": true,
+    "fourth_file_only_public_header_change": "closedStrip → Floer.closedStrip in hConf of interior_readout_of_native_maximal_tests",
+    "every_other_source_byte_unchanged": true,
+    "no_new_assumption_selector_or_image_control": true,
+    "no_branch_or_proof_control_mutation": true
+  },
+  "status": "Source-only proposed compiler repairs. All four old owners failed incrementally; guard sorryAx output is an elaboration consequence and no successful fresh audit is claimed. Recompilation is required."
+}

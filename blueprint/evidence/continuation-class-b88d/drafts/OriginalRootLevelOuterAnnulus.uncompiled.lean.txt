@@ -155,7 +155,9 @@ theorem exists_native_filled_level_outer_neck_annulus
       exact hn
     have hOutside' : ∀ᶠ n in atTop, κ (ν n) ≤ dist (z' n) q := by
       simpa only [z',hADist] using hOutside
-    have hv := compact_neck_outer_annulus_probe_tendsto hd hwq hClose hν hz' hzB hOutside'
+    have hv := compact_neck_outer_annulus_probe_tendsto
+      (u := fun n ↦ selectedBubbleWindowMap u σ a n ∘ A) (τ := τ)
+      hd hwq hClose hν hz' hzB hOutside'
     simpa only [z',Function.comp_def,A.apply_symm_apply,hq,selectedBubbleWindowMap_eq] using hv
   have hden (f : ℕ → ℝ) (hf₀ : ∀ n, 0 ≤ f n) (hf : ∀ n, f n ≤ e n) :
       Tendsto (fun n ↦ f (τ n) / ρ n) atTop (𝓝 0) :=

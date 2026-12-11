@@ -136,7 +136,7 @@ theorem FrozenPayloadPackingNativeAnchors.exists_strict_nearest_root_at_label
   refine ⟨inner,hInner.1,hInner.2,τ,hτ,?_⟩
   apply h.nearest_at_same_root_is_nearest_all hOrder hUnique Forest inner (σ ∘ τ)
     (hσ.comp hτ) (probe ∘ τ)
-  · simpa only [hInner.2,Function.comp_apply] using hAt.comp hτ.tendsto_atTop
+  · simpa only [hInner.2,Function.comp_def] using hAt.comp hτ.tendsto_atTop
   · intro j hj hSame
     exact Eventually.of_forall (hClosest j ⟨hj,hSame.trans hInner.2⟩)
 

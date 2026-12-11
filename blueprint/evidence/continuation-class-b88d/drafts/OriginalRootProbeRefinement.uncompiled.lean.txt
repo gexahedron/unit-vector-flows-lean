@@ -1,6 +1,7 @@
 module
 
 public import JainFirst.Unconditional.ContinuationLevelClass.OriginalNearestProbeGeometry
+import all JainFirst.Unconditional.ContinuationLevelClass.NativeForestNearestRows
 
 /-! The accepted actual-root nearest-probe exclusion persists on every
 later strict original clock. The actual original forest supplies root coverage on that same clock;
