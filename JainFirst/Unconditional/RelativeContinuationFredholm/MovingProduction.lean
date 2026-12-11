@@ -209,6 +209,16 @@ theorem exists_actualRelativeMovingSection_fredholm
     (C.feature_smooth.prodMk
       (C.feature_smooth.fderivWithin (m := ∞) uniqueDiffOn_closedStrip (by simp))).congr
         C.background_jet
+  -- Name the literal public section and frozen state operator before
+  -- converting the auxiliary coefficient record.  Their definitions keep
+  -- the original retained C, G, F and all original completed-space data.
+  let Ψ : StripW1p δ C.planes 4 × Parameter → TargetLp :=
+    C.tube.spatialRelativeSection C.background C.backgroundDomain
+      C.backgroundDomain_open p₀ G F hG hF (|p₀.1| + 3)
+  let L : StripW1p δ C.planes 4 →L[ℝ] TargetLp :=
+    C.tube.spatialLinearization C.background C.backgroundDomain
+      C.backgroundDomain_open (fun x ↦ G (p₀,x)) (fun x ↦ F (p₀,x))
+      (contDiffOn_coeff_freeze p₀ hG) (contDiffOn_coeff_freeze p₀ hF)
   let Meta : SpatialCoefficients (Z := Jet) C.tube :=
     { background := C.background
       domain := C.backgroundDomain
@@ -221,22 +231,48 @@ theorem exists_actualRelativeMovingSection_fredholm
       zeroth_smooth := contDiffOn_coeff_freeze p₀ hF }
   have hp₀ : p₀ ∈ movingNeckNeighborhood p₀.1 :=
     mem_of_mem_nhds (movingNeckNeighborhood_mem_nhds p₀)
-  have hFred : Meta.stateOperator.IsFredholm :=
+  have hFredMeta : Meta.stateOperator.IsFredholm :=
     actualRelativeMovingState_isFredholm W forward hω Kplus Kminus bplus bminus p₀
       j₀ j₁ K₀ hLower hUpper hLag₀ hLag₁ hZero input output u
-      hWeightPlus hWeightMinus hSpecPlus hSpecMinus hEnd C Meta rfl
+      hWeightPlus hWeightMinus hSpecPlus hSpecMinus hEnd C Meta
+      (by dsimp only [Meta])
       hRotation c hc hFeature hClock hReadout (hGn p₀ hp₀)
-      (by change (fun x ↦ G (p₀,x)) = _; rw [hGformula])
-      (by change (fun x ↦ F (p₀,x)) = _; rw [hFformula])
+      (by
+        change (fun x ↦ G (p₀,x)) = _
+        exact congrArg (fun H ↦ fun x ↦ H (p₀,x)) hGformula)
+      (by
+        change (fun x ↦ F (p₀,x)) = _
+        exact congrArg (fun H ↦ fun x ↦ H (p₀,x)) hFformula)
+  -- Reduce only the auxiliary record and its operator once; in particular,
+  -- do not unfold the retained physical background while comparing them.
+  have hMetaOperator : Meta.stateOperator = L := by
+    dsimp only [SpatialCoefficients.stateOperator, Meta, L]
+  have hFred : L.IsFredholm := hMetaOperator ▸ hFredMeta
   obtain ⟨hSmooth,hL,hCore,_,_⟩ :=
     moving_section_realizes W forward Kplus Kminus bplus bminus C.tube p₀ u C.map_zero
       C.background C.backgroundDomain C.backgroundDomain_open G F hG hF C.background_mem hGn hFn
   obtain ⟨hZeroSection,Bparam,hTotal,hParam⟩ :=
     moving_section_jointAtCenter W forward Kplus Kminus bplus bminus C.tube p₀ u C.map_zero
       C.background C.backgroundDomain C.backgroundDomain_open G F hG hF C.background_mem hGn hFn
-  have hGeom := moving_geometricDerivative_isFredholm W forward Kplus Kminus bplus bminus
-    C.tube p₀ u C.map_zero C.background C.backgroundDomain C.backgroundDomain_open
-    G F hG hF C.background_mem hGn hFn hFred
-  exact ⟨C,G,F,hG,hF,hGn,hFn,hSmooth,hZeroSection,hL,hFred,hGeom,Bparam,hTotal,hParam,hCore⟩
+  have hStateDerivative :
+      HasFDerivAt (fun x : StripW1p δ C.planes 4 ↦ Ψ (x,p₀)) L 0 := hL
+  have hCenterZero : Ψ ((0 : StripW1p δ C.planes 4),p₀) = 0 := hZeroSection
+  have hJointDerivative :
+      HasFDerivAt Ψ (L.coprod Bparam) ((0 : StripW1p δ C.planes 4),p₀) := hTotal
+  have hGeom :
+      (fderiv ℝ (fun q : StripW1p δ C.planes 4 × ℝ ↦ Ψ (q.1,(q.2,p₀.2)))
+        ((0 : StripW1p δ C.planes 4),p₀.1)).IsFredholm :=
+    moving_geometricDerivative_isFredholm W forward Kplus Kminus bplus bminus
+      C.tube p₀ u C.map_zero C.background C.backgroundDomain C.backgroundDomain_open
+      G F hG hF C.background_mem hGn hFn hFred
+  refine ⟨C,G,F,hG,hF,hGn,hFn,?_,?_,?_,?_,?_,Bparam,?_,?_,?_⟩
+  · exact hSmooth
+  · exact hCenterZero
+  · exact hStateDerivative
+  · exact hFred
+  · exact hGeom
+  · exact hJointDerivative
+  · exact hParam
+  · exact hCore
 
 end JainFirst.Unconditional.RelativeContinuationFredholm
