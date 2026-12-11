@@ -1,0 +1,33 @@
+# Independent reconciliation onto main 955a0083
+
+**APPROVE the dependency/contract reconciliation on `955a0083379ff33fa7b0405ab27ae731784b13f3`, subject to the parent's explicit evidence string merge described below.** The current main baseline is **652 nodes, 609 Formalized, 43 Open**. This campaign contributes **17 additional Open retirements, zero new actions and zero status promotions**, leaving **635 nodes, 609 Formalized, 26 Open**. Current dependency edges change from 1583 to 1576. Earlier main already removed four of our proposed actions and promoted proper-ray; those are not counted again.
+
+This proposal was reconstructed directly from `git show` of the pinned new main's milestones, source audit, catalogue, decisions, manifest, mathematical references and frozen layout. It does not substitute the campaign's older complete metadata. `current-snapshot/` and `reconciliation.json` preserve exact current input bytes and SHA256 fingerprints. All Lean sources and pinned `ci.py`/`lean_gate.py` are byte-identical between the campaign's original base and this main. No compiler or cache work is needed for this metadata reconciliation.
+
+## Independent dependency verification
+
+The 17 remaining retirement IDs are the intersection of the independently reviewed 21-action set with current main. Each retirement's suppliers are taken from its **current** `needs`, rather than the older explicit lists. The sole intentional supplier exclusion is the already independently reviewed equation-continuity refinement from the two physical-jet and two value-uniqueness actions. Current equation-continuity suppliers are the peer's original uniform-frame producers. Current closeness prerequisites preserve the peer's extraction, energy, index and strip-level convergence dependencies rather than restoring the retired topology or phase nodes.
+
+I independently recomputed the entire proposed graph, detected no cycle or missing input, checked action/witness rules using the unchanged builder's pure validator, and verified exact target prerequisite closure. All surviving IDs, titles, statements (except the explicitly reviewed ordered-exhaustion precision), hypotheses (except the explicitly reviewed broad equation-passage clarification), statuses, witnesses and conditional premises retain their current scope. Every lost ancestor is one of these 17 explicit retirements. **No surviving prerequisite is gained or lost.** The complete approved 11-record `expectedAncestorDeltas` map is supplied separately and agrees with `plan.json`.
+
+No old proper-ray promotion, deleted peer-node patch or older explicit `needs` list is applied. The peer's end uniform inverse, composition/end frame choices, complete phase construction, coordinate deductions and topology deductions remain exactly their current contributions. The still-Open broad equation-passage, extraction, class/energy/index and parameter-section obligations retain their original costs. Strict compact endpoint comparisons remain at the unchanged original strict endpoint-identification target. None is newly claimed as solved by the moving round-trip deductions.
+
+## Exact text conflict and inherited witnesses
+
+There is **one actual field conflict**: `cylindrical-comparison--identify-end-complexes.evidence`. `conflicts.json` contains the exact old base, peer and campaign strings. The proposed `spec.json` deliberately retains the **peer** value until the parent performs the precise mathematical string merge. It must preserve every peer fixed-K/H phase, same-tube coordinate and topology deduction, plus the campaign's previously independently accepted frozen-tube continuity, full same-map numerical-index, all-nine fixed-K and compact-scope explanations. The merge must keep the original fixed-K conditional premises verbatim and cannot revive retired source/phase/coordinate/topology producers.
+
+The peer also changed `end-breaking-uniform-frames.evidence`; it is **not** a true field conflict because the campaign patch changed only its old dependency list. This proposal takes its current evidence without modification, including the peer's exact original phase/witness construction. Automatic substitution expands only its now-retired physical residual supplier.
+
+Other old campaign text patches are carried forward only where the corresponding current field still equals the old pinned field. If the peer had already made the exact same change it would be left alone; any genuine overlap is reported rather than silently overwritten. The full signed-disc-class/common-range/one-C premise remains at target, with no class inference from jets or energy. The chosen original same-map/index/phase witnesses are not replaced.
+
+## Metadata and frozen geometry
+
+The proposal starts from **current** `derivedWitnessBindings`, expands only the 17 newly retired input pointers, and resolves newly retired consumer pointers along the current reverse dependency graph to the first surviving consumers. It preserves all other current choices and witness data. Its generic status annotations are synchronized to the already-existing current node statuses; this makes no new acceptance claim. The obsolete raw-disc-convergence Open annotation is replaced by the already reviewed same-C jet versus separate signed-class scope description. No other peer metadata is replaced. The migration archives the entire current `oldMeta` before applying these bounded substitutions.
+
+All surviving node positions, panel/area frames, viewport and current frozen reference inputs must be retained from `955a0083`. A read-only check on that exact layout finds **zero** same-panel prerequisite clearance defects in the reconciled graph. There are no new nodes or offsets. Actual arrow routing, independent geometry validation and the actual blueprint rebuild remain the parent's single coordinated worker.
+
+## Application boundary
+
+Copy this review to `blueprint/evidence/proof-reduction-20261211-b3c/reconciliation-955/review.md`, perform the explicit one-field evidence merge, then run the guarded helper against the cleanly updated current checkout and this reconciled specification. The graph delta map remains valid for an evidence-only merge; any mathematical statement, hypothesis, witness or dependency change requires a new plan/review.
+
+This packet was written only under `/private/tmp/reconciliation-b3c-955/`. No canonical files, branches, source/controller bytes, compiled caches or hosted state were changed. No Lean execution, routing or build was performed. Previous compiler and mathematical acceptance boundaries remain exactly their supplied scopes; this review contributes no new source acceptance.

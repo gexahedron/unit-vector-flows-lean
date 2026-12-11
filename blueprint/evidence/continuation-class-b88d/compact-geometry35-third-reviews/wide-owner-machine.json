@@ -1,0 +1,52 @@
+{
+  "schema": "geometry35-third-root-mixed-parent-wide-repair-v1",
+  "status": "source repair only; requires fresh Lean validation",
+  "source_commit": "035be677e113bfc8c5a4f16e5f58c9438787feaa",
+  "run_id": 48763347533,
+  "job_id": 149908658688,
+  "primary_diagnostics": "3d68cf987d88e9dbf2df7a99b56e4e503c3c9d1e",
+  "canonical_raw_manifest": "30292f62ca204c7eb3b13e382f1d0e8917d04c57",
+  "raw_sha256": "54519c41c33be76cf251ee1602211ba678c27fa0c568c2a066b9efafdefd151d",
+  "module": "JainFirst.Unconditional.ContinuationLevelClass.CompactOriginalMixedParentWideProbeLimit",
+  "path": "JainFirst/Unconditional/ContinuationLevelClass/CompactOriginalMixedParentWideProbeLimit.lean",
+  "old_blob": "3902d0242b3729d383be28748905023a054fe6d6",
+  "new_blob": "fde82dd3a4994dd4e3b3ee5a4440ae633c866c63",
+  "old_source_sha256": "030b4c254824a536d8b5530b525571b9e9c966ed7ec90ec36e7547fad085e8c7",
+  "new_source_sha256": "e4d9f6692210d172eb40f6a8d71b70c14d994c33b648f20bcef6f48245d28740",
+  "old_utf8_bytes": 17459,
+  "new_utf8_bytes": 17610,
+  "old_lines": 290,
+  "new_lines": 293,
+  "changes": [
+    {
+      "label": "Expose the selected clock in the original clearance equality",
+      "old": "    filter_upwards [hEta.tendsto_atTop.eventually hClear] with n hn\n    cases top <;> simpa [localCentre,cylindricalSphereClearance] using hn",
+      "replacement": "    filter_upwards [hEta.tendsto_atTop.eventually hClear] with n hn\n    change d (eta n) = cylindricalSphereClearance top (P.center inner (clock n)) at hn\n    cases top <;> simpa [localCentre,cylindricalSphereClearance] using hn"
+    },
+    {
+      "label": "Expose the applied boundary-offset embedding before ring simplification",
+      "old": "    simpa only [compactMixedBoundaryOffsetEmbedding,zero_add,add_zero] using hSigned z",
+      "replacement": "    have hz := hSigned z\n    change z ∈ F ↔ (0:ℂ)+compactBoundaryPhysicalOffset top z ∈ F₀ at hz\n    simpa only [zero_add,add_zero] using hz"
+    }
+  ],
+  "full_forward_and_reverse_text_identity": true,
+  "public_header_exact": true,
+  "public_header_sha256": "22455aa05173d3a72b2a7de680b271f228c7af41553bbdcde922cd1ca2889cdb",
+  "public_heads": 1,
+  "private_source_declarations": 0,
+  "material_definitions": 0,
+  "imports_options_and_guard_lines_exact": true,
+  "normal_build_comparator": {
+    "module": "JainFirst.Unconditional.ContinuationLevelClass.CompactOriginalMixedRootWideProbeLimit",
+    "blob": "f6179761f22c7972ae1095809eca28748a91bf7c",
+    "actual_log_record": {
+      "line": 3412,
+      "text": "✔ [22397/22437] Built JainFirst.Unconditional.ContinuationLevelClass.CompactOriginalMixedRootWideProbeLimit (53s)"
+    },
+    "same_two_proof_patterns_reused": true,
+    "not_fresh_acceptance": true
+  },
+  "semantic_effect": "Expose the same selected clock in the existing clearance equality and expose the application of the existing zero-pivot embedding before rewriting zero additions. No different selection, geometric input, signed convention, class target or public hypothesis is introduced.",
+  "compiler_acceptance_claimed": false,
+  "refs_changed": false
+}

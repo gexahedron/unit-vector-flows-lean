@@ -1,0 +1,113 @@
+{
+  "schema": "b88d-geometry35-third-progress-cache-proposal-v1",
+  "status": "isolated proposal; no branch or workflow mutation",
+  "repository": "gexahedron/unit-vector-flows-lean",
+  "path": ".github/workflows/continuation-class-compact-geometry-b88d.yml",
+  "before": {
+    "source": "035be677e113bfc8c5a4f16e5f58c9438787feaa",
+    "blob": "fb0a73cce5abb2557758e626b236ce18087762c3",
+    "sha256": "921a2ebc4e2568bbb944d1cd97213fd5988ad565b6a52b0f217342cf5ce43706"
+  },
+  "candidate": {
+    "blob": "4fcc1a7f9fe99a6c9a9b88283842ca030552b87d",
+    "sha256": "2c3b408d9d36f18786090a5b1eb4195deb375440c6043f79143dd918f52f9782"
+  },
+  "exact_delta": {
+    "seven_literal_progress_pin_changes": [
+      {
+        "before": "producer_run = 48755586644",
+        "after": "producer_run = 48763347533"
+      },
+      {
+        "before": "producer_head = \"ea34355dbb5e1af253a024a25629740c6eb83e20\"",
+        "after": "producer_head = \"035be677e113bfc8c5a4f16e5f58c9438787feaa\""
+      },
+      {
+        "before": "artifact_id = 16510055395",
+        "after": "artifact_id = 16518509096"
+      },
+      {
+        "before": "zip_bytes = 4035559489",
+        "after": "zip_bytes = 3344863831"
+      },
+      {
+        "before": "zip_sha = \"76b58461dc07503a37ece9ae16580355364860ba72021157a664d412bf7c70fc\"",
+        "after": "zip_sha = \"02e0fc1ef716712edfe3b2543eef952f595dcf1ff901adb057396bf3b31ae27a\""
+      },
+      {
+        "before": "checkpoint_bytes = 4035559131",
+        "after": "checkpoint_bytes = 3344863473"
+      },
+      {
+        "before": "checkpoint_sha = \"d1895ddc264dd5ce0fb6efc21b1c7b337c209879d8514e8718cd6accb903d656\"",
+        "after": "checkpoint_sha = \"7b46ae3810c5c725747b98c34c93d51652b6425d90702fba522b148fc84c3d9d\""
+      }
+    ],
+    "native_restore_block": {
+      "before": "          key: lean-v1-${{ steps.cache-key.outputs.key }}-${{ github.sha }}-${{ github.run_attempt }}\n          restore-keys: |\n            lean-v1-${{ steps.cache-key.outputs.key }}-\n",
+      "after": "          key: lean-v1-${{ steps.cache-key.outputs.key }}-035be677e113bfc8c5a4f16e5f58c9438787feaa-1\n"
+    },
+    "forward_and_reverse_exact": true,
+    "other_bytes_identical": true
+  },
+  "evidence": {
+    "run_id": 48763347533,
+    "job_id": 149908658688,
+    "source_commit": "035be677e113bfc8c5a4f16e5f58c9438787feaa",
+    "outcome": "completed/failure",
+    "attempt": 1,
+    "raw_manifest": "30292f62ca204c7eb3b13e382f1d0e8917d04c57",
+    "execution_receipt": "eed8d27712a2bd09391abcd7d98c19791e321b9a",
+    "old_generic_cache_hit": {
+      "line": 1998,
+      "key": "lean-v1-46bc52e7df9951794fac271d46a5013a-3457495a14692575cef443df1410c23c4cba1e09-1"
+    },
+    "native_cache_saved": {
+      "line": 3544,
+      "step13_completed": "2026-12-11T12:00:03Z",
+      "key": "lean-v1-46bc52e7df9951794fac271d46a5013a-035be677e113bfc8c5a4f16e5f58c9438787feaa-1"
+    },
+    "artifact": {
+      "id": 16518509096,
+      "expired": false,
+      "outer_bytes": 3344863831,
+      "outer_sha256": "02e0fc1ef716712edfe3b2543eef952f595dcf1ff901adb057396bf3b31ae27a",
+      "inner_bytes": 3344863473,
+      "inner_sha256": "7b46ae3810c5c725747b98c34c93d51652b6425d90702fba522b148fc84c3d9d",
+      "inner_files": 94612,
+      "inner_production_log_line": 3561
+    }
+  },
+  "rationale": "The previous generic ABI-prefix hit came from another source producer and suppressed the owned pinned checkpoint. Restoring only the exact verified producer cache allows a fast native hit; on a miss, the unchanged native-absent guard selects the exact same producer's pinned archive. It prevents an older prefix candidate from blocking the intended progress source.",
+  "unchanged_condition": "if: github.event_name == 'push' && github.ref == 'refs/heads/codex/continuation-level-compact-geometry-b88d' && env.INPUT_CONTRIBUTION == 'ci/lean/contributions/continuation-level-class-compact-geometry-b88d.json' && steps.plan.outputs.has-roots == 'true' && steps.incremental-cache.outputs.cache-matched-key == ''",
+  "restore_semantics": {
+    "source": "tools/lean/ci.py",
+    "blob": "e54aab6a61d786c96d0ea94301f92240e4296ae5",
+    "lines": "443–498",
+    "checks": [
+      "expected outer checkpoint SHA256",
+      "exact schema/toolchain/platform/configuration identity",
+      "complete member inventory without duplicates",
+      "bounded size and safe non-executable file paths",
+      "per-member SHA256 authentication before cache mutation",
+      "reject symlink destinations",
+      "reject conflicting existing file bytes"
+    ],
+    "install": "Only absent authenticated destinations are installed after every member has been checked.",
+    "interpretation": "An unconditional overlay is unnecessary and could collide with a different native producer. The proposal preserves the existing absent-cache fallback and selects one known native producer instead."
+  },
+  "preserved": {
+    "producer_identity_and_failed_status_gate": true,
+    "outer_zip_digest_size_and_member_gate": true,
+    "inner_digest_size_and_common_restore": true,
+    "normal_planner_and_source_stability": true,
+    "fresh_flag_and_compiler_audits": true,
+    "current_commit_cache_save": true,
+    "save_pack_upload_bytes_identical": true,
+    "ci_py_unchanged": true,
+    "lean_gate_unchanged": true,
+    "protected_workflow_unchanged": true,
+    "permissions_unchanged": true
+  },
+  "limits": "This proposes reuse of failed-build progress only. Neither native cache nor checkpoint restoration grants proof acceptance. Cache availability on the next runner is not guaranteed. Archive bytes were not downloaded or independently rehashed by this review; exact API metadata and actual producer log pins were checked."
+}

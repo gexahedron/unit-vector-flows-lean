@@ -1,0 +1,1108 @@
+tSignedNeckCenter top p (P.center inner n - ↑(shift n))) atTop (𝓝 0)
+2026-12-11T09:52:03.9345457Z hReal : ∀ (n : ℕ), ((fun n => compactSignedNeckCenter top p (P.center inner n - ↑(shift n))) n).im = 0
+2026-12-11T09:52:03.9345850Z hε : ∀ (n : ℕ), 0 < actualPackedBoundaryWidth (P.scale inner) n
+2026-12-11T09:52:03.9346192Z hε₀ : Tendsto (actualPackedBoundaryWidth (P.scale inner)) atTop (𝓝 0)
+2026-12-11T09:52:03.9346464Z hCentre :
+2026-12-11T09:52:03.9346627Z   ∀ᶠ (n : ℕ) in atTop,
+2026-12-11T09:52:03.9347008Z     L.symm (boundarySourceAffine top p ((fun n => compactSignedNeckCenter top p (P.center inner n - ↑(shift n))) n)) +
+2026-12-11T09:52:03.9347439Z         ↑(shift n) =
+2026-12-11T09:52:03.9347602Z       P.center inner n
+2026-12-11T09:52:03.9347755Z hSign :
+2026-12-11T09:52:03.9347914Z   ∀ᶠ (n : ℕ) in atTop,
+2026-12-11T09:52:03.9348163Z     actualPackedBoundaryWidth (P.scale inner) n = |P.scale inner n| ∧
+2026-12-11T09:52:03.9348474Z       (if top = true then -actualPackedBoundaryWidth (P.scale inner) n
+2026-12-11T09:52:03.9348762Z         else actualPackedBoundaryWidth (P.scale inner) n) =
+2026-12-11T09:52:03.9349001Z         P.scale inner n
+2026-12-11T09:52:03.9349161Z hUniform :
+2026-12-11T09:52:03.9349359Z   ∀ (k : SignedBoundaryNeckMiddleIndex C.m),
+2026-12-11T09:52:03.9349583Z     TendstoLocallyUniformlyOn
+2026-12-11T09:52:03.9349759Z       (fun n z =>
+2026-12-11T09:52:03.9350059Z         selectedBubbleWindowMap u (P.subsequence ∘ C.select ∘ τ) (shift ∘ C.select ∘ τ) n
+2026-12-11T09:52:03.9350377Z           (boundarySourceAffine top p
+2026-12-11T09:52:03.9350792Z             (planeRescale (compactSignedNeckCenter top p (P.center inner (C.select (τ n)) - ↑(shift (C.select (τ n)))))
+2026-12-11T09:52:03.9351171Z               (C.width (↑k) (τ n)) z)))
+2026-12-11T09:52:03.9351422Z       (fun x_1 => R.mark ↑k) atTop (HP \ ↑(C.F k))
+2026-12-11T09:52:03.9351626Z hControl :
+2026-12-11T09:52:03.9351785Z   ∀ (k : Fin C.m),
+2026-12-11T09:52:03.9351974Z     ∀ Vmark ∈ 𝓝 (R.mark k.succ),
+2026-12-11T09:52:03.9352167Z       ∃ A₀ > 0,
+2026-12-11T09:52:03.9352331Z         ∃ b₀ > 0,
+2026-12-11T09:52:03.9352496Z           ∀ A ≥ A₀,
+2026-12-11T09:52:03.9352673Z             ∀ b ∈ Ioo 0 b₀,
+2026-12-11T09:52:03.9352872Z               ∀ᶠ (n : ℕ) in atTop,
+2026-12-11T09:52:03.9353047Z                 MapsTo
+2026-12-11T09:52:03.9353493Z                   (selectedBubbleWindowMap u (P.subsequence ∘ C.select ∘ τ) (shift ∘ C.select ∘ τ) n ∘
+2026-12-11T09:52:03.9353837Z                     boundarySourceAffine top p)
+2026-12-11T09:52:03.9354057Z                   (boundaryNeckHalfAnnulus
+2026-12-11T09:52:03.9354450Z                     (compactSignedNeckCenter top p (P.center inner (C.select (τ n)) - ↑(shift (C.select (τ n)))))
+2026-12-11T09:52:03.9354861Z                     (C.width k.castSucc (τ n) * A) (C.width k.succ (τ n) * b))
+2026-12-11T09:52:03.9355098Z                   Vmark
+2026-12-11T09:52:03.9355450Z hBase : ∀ᶠ (n : ℕ) in atTop, L.symm (boundarySourceAffine top p (c n)) + ↑(shift (sel n)) = P.center inner (sel n)
+2026-12-11T09:52:03.9355903Z hLiteral : ∀ᶠ (n : ℕ) in atTop, (P.center inner (sel n)).im = if top = true then 1 else 0
+2026-12-11T09:52:03.9356282Z hFirstWidth : ∀ᶠ (n : ℕ) in atTop, C.width 0 n = |P.scale inner (C.select n)|
+2026-12-11T09:52:03.9356540Z hInner :
+2026-12-11T09:52:03.9356898Z   ∀ (i : SignedBoundaryNeckMiddleIndex C.m), Tendsto (fun n => P.scale inner (C.select n) / C.width (↑i) n) atTop (𝓝 0)
+2026-12-11T09:52:03.9357317Z hOccupied :
+2026-12-11T09:52:03.9357478Z   ∀ (κ : ℕ → ℕ),
+2026-12-11T09:52:03.9357648Z     StrictMono κ →
+2026-12-11T09:52:03.9357909Z       ∀ (k : SignedBoundaryNeckMiddleIndex C.m) (probe : ℕ → ℂ) (v : ℂ),
+2026-12-11T09:52:03.9358189Z         v ≠ 0 →
+2026-12-11T09:52:03.9358399Z           (∀ᶠ (n : ℕ) in atTop, (probe n).im ∈ Icc 0 1) →
+2026-12-11T09:52:03.9358783Z             Tendsto (fun n => (probe n - P.center inner (sel (κ n))) / ↑(C.width (↑k) (τ (κ n)))) atTop (𝓝 v) →
+2026-12-11T09:52:03.9359121Z               (∀ (j : Fin N),
+2026-12-11T09:52:03.9359322Z                   Forest.parent j = none →
+2026-12-11T09:52:03.9359544Z                     ∀ᶠ (n : ℕ) in atTop,
+2026-12-11T09:52:03.9359887Z                       dist (probe n) (P.center inner (sel (κ n))) ≤ dist (probe n) (P.center j (sel (κ n)))) →
+2026-12-11T09:52:03.9360349Z                 Tendsto (fun n => stripMap (u (P.subsequence (sel (κ n)))).map (L (probe n))) atTop (𝓝 x)
+2026-12-11T09:52:03.9360656Z κ : ℕ → ℕ
+2026-12-11T09:52:03.9360828Z hκ : StrictMono κ
+2026-12-11T09:52:03.9360979Z k : Fin C.m
+2026-12-11T09:52:03.9361140Z probe : ℕ → ℂ
+2026-12-11T09:52:03.9361361Z hStrip : ∀ᶠ (n : ℕ) in atTop, (probe n).im ∈ Icc 0 1
+2026-12-11T09:52:03.9361732Z hPos : ∀ᶠ (n : ℕ) in atTop, 0 < dist (probe n) (P.center inner (sel (κ n)))
+2026-12-11T09:52:03.9362181Z hSmall : Tendsto (fun n => C.width k.castSucc (τ (κ n)) / dist (probe n) (P.center inner (sel (κ n)))) atTop (𝓝 0)
+2026-12-11T09:52:03.9362680Z hLarge : Tendsto (fun n => dist (probe n) (P.center inner (sel (κ n))) / C.width k.succ (τ (κ n))) atTop (𝓝 0)
+2026-12-11T09:52:03.9363158Z ξ : ℕ → ℂ := fun n => compactBoundaryPhysicalOffset top (probe n - P.center inner (sel (κ n)))
+2026-12-11T09:52:03.9363660Z z : ℕ → ℂ := fun n => planeRescale (c (κ n)) 1 (ξ n)
+2026-12-11T09:52:03.9363948Z d : ℕ → ℝ := fun n => dist (probe n) (P.center inner (sel (κ n)))
+2026-12-11T09:52:03.9364210Z hHP : ∀ᶠ (n : ℕ) in atTop, z n ∈ HP
+2026-12-11T09:52:03.9364450Z hNorm : ∀ (n : ℕ), ‖z n - c (κ n)‖ = d n
+2026-12-11T09:52:03.9364690Z V : Set (Dart E → ↑UnitSphere)
+2026-12-11T09:52:03.9364887Z hV : V ∈ 𝓝 x
+2026-12-11T09:52:03.9365040Z A : ℝ
+2026-12-11T09:52:03.9365181Z _hA : A > 0
+2026-12-11T09:52:03.9365331Z b₀ : ℝ
+2026-12-11T09:52:03.9365495Z hb₀ : b₀ > 0
+2026-12-11T09:52:03.9365639Z hImage :
+2026-12-11T09:52:03.9365793Z   ∀ A_1 ≥ A,
+2026-12-11T09:52:03.9365956Z     ∀ b ∈ Ioo 0 b₀,
+2026-12-11T09:52:03.9366138Z       ∀ᶠ (n : ℕ) in atTop,
+2026-12-11T09:52:03.9366311Z         MapsTo
+2026-12-11T09:52:03.9366632Z           (selectedBubbleWindowMap u (P.subsequence ∘ C.select ∘ τ) (shift ∘ C.select ∘ τ) n ∘
+2026-12-11T09:52:03.9366951Z             boundarySourceAffine top p)
+2026-12-11T09:52:03.9367165Z           (boundaryNeckHalfAnnulus
+2026-12-11T09:52:03.9367535Z             (compactSignedNeckCenter top p (P.center inner (C.select (τ n)) - ↑(shift (C.select (τ n)))))
+2026-12-11T09:52:03.9367942Z             (C.width k.castSucc (τ n) * A_1) (C.width k.succ (τ n) * b))
+2026-12-11T09:52:03.9368180Z           V
+2026-12-11T09:52:03.9368352Z b : ℝ := b₀ / 2
+2026-12-11T09:52:03.9368496Z hb : 0 < b
+2026-12-11T09:52:03.9368637Z hbb : b < b₀
+2026-12-11T09:52:03.9368880Z hBelow : ∀ᶠ (n : ℕ) in atTop, C.width k.castSucc (τ (κ n)) * A ≤ d n
+2026-12-11T09:52:03.9369206Z hAbove : ∀ᶠ (n : ℕ) in atTop, d n ≤ C.width k.succ (τ (κ n)) * b
+2026-12-11T09:52:03.9369435Z n : ℕ
+2026-12-11T09:52:03.9369568Z hn :
+2026-12-11T09:52:03.9369703Z   MapsTo
+2026-12-11T09:52:03.9370072Z     (selectedBubbleWindowMap u (P.subsequence ∘ C.select ∘ τ) (shift ∘ C.select ∘ τ) (κ n) ∘ boundarySourceAffine top p)
+2026-12-11T09:52:03.9370435Z     (boundaryNeckHalfAnnulus
+2026-12-11T09:52:03.9370797Z       (compactSignedNeckCenter top p (P.center inner (C.select (τ (κ n))) - ↑(shift (C.select (τ (κ n))))))
+2026-12-11T09:52:03.9371208Z       (C.width k.castSucc (τ (κ n)) * A) (C.width k.succ (τ (κ n)) * b))
+2026-12-11T09:52:03.9371443Z     V
+2026-12-11T09:52:03.9371603Z hz : z n ∈ HP
+2026-12-11T09:52:03.9371795Z hLo : C.width k.castSucc (τ (κ n)) * A ≤ d n
+2026-12-11T09:52:03.9372120Z hHi : d n ≤ C.width k.succ (τ (κ n)) * b
+2026-12-11T09:52:03.9372516Z ⊢ ‖z n - compactSignedNeckCenter top p (P.center inner (C.select (τ (κ n))) - ↑(shift (C.select (τ (κ n)))))‖ ≤
+2026-12-11T09:52:03.9372888Z     C.width k.succ (τ (κ n)) * b
+2026-12-11T09:52:03.9373766Z info: JainFirst/Unconditional/ContinuationLevelClass/CompactOriginalSignedRootProbeLimit.lean:265:0: 'JainFirst.Unconditional.ContinuationBubbles.CompactOriginalSignedRootCleanBands.nearest_root_probe_limit_of_endpoint_ratios' depends on axioms: [propext,
+2026-12-11T09:52:03.9374542Z  sorryAx,
+2026-12-11T09:52:03.9374694Z  Classical.choice,
+2026-12-11T09:52:03.9374863Z  Quot.sound]
+2026-12-11T09:52:03.9375497Z error: JainFirst/Unconditional/ContinuationLevelClass/CompactOriginalSignedRootProbeLimit.lean:264:0: ❌️ Docstring on `#guard_msgs` does not match generated message:
+2026-12-11T09:52:03.9375920Z 
+2026-12-11T09:52:03.9376381Z - info: 'JainFirst.Unconditional.ContinuationBubbles.CompactOriginalSignedRootCleanBands.nearest_root_probe_limit_of_endpoint_ratios' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-11T09:52:03.9377348Z + info: 'JainFirst.Unconditional.ContinuationBubbles.CompactOriginalSignedRootCleanBands.nearest_root_probe_limit_of_endpoint_ratios' depends on axioms: [propext,
+2026-12-11T09:52:03.9377927Z +  sorryAx,
+2026-12-11T09:52:03.9378088Z +  Classical.choice,
+2026-12-11T09:52:03.9378251Z +  Quot.sound]
+2026-12-11T09:52:11.0306284Z ✔ [22381/22437] Built JainFirst.Unconditional.ContinuationBubbles.CompactBubbleOriginalRootOccupiedSigned (19s)
+2026-12-11T09:52:17.3370172Z ✔ [22383/22437] Built JainFirst.Unconditional.ContinuationBubbles.BoundaryNeckBypassCompactNearestClean (19s)
+2026-12-11T09:52:29.1485110Z ✔ [22385/22437] Built JainFirst.Unconditional.ContinuationBubbles.CompactBubbleBoundaryRootMixedIntermediary (57s)
+2026-12-11T09:52:34.8545918Z ✖ [22387/22437] Building JainFirst.Unconditional.ContinuationLevelClass.CompactOriginalSignedRootReadoutSources (30s)
+2026-12-11T09:52:34.8555429Z trace: .> LEAN_PATH=/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/Cli/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/batteries/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/Qq/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/aesop/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/importGraph/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/plausible/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/mathlib/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/TauCeti/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/build/lib/lean /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lean-ci/toolchains/46bc52e7df9951794fac271d46a5013a/bin/lean /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/JainFirst/Unconditional/ContinuationLevelClass/CompactOriginalSignedRootReadoutSources.lean -o /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/build/lib/lean/JainFirst/Unconditional/ContinuationLevelClass/CompactOriginalSignedRootReadoutSources.olean -i /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/build/lib/lean/JainFirst/Unconditional/ContinuationLevelClass/CompactOriginalSignedRootReadoutSources.ilean -c /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/build/ir/JainFirst/Unconditional/ContinuationLevelClass/CompactOriginalSignedRootReadoutSources.c --setup /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/build/ir/JainFirst/Unconditional/ContinuationLevelClass/CompactOriginalSignedRootReadoutSources.setup.json --json
+2026-12-11T09:52:34.8561378Z error: JainFirst/Unconditional/ContinuationLevelClass/CompactOriginalSignedRootReadoutSources.lean:83:25: Application type mismatch: The argument
+2026-12-11T09:52:34.8561826Z   Rmark.first
+2026-12-11T09:52:34.8561979Z has type
+2026-12-11T09:52:34.8562125Z   Rmark.mark 0 = y
+2026-12-11T09:52:34.8562299Z but is expected to have type
+2026-12-11T09:52:34.8562475Z   Rmark.mark 0 = x
+2026-12-11T09:52:34.8562628Z in the application
+2026-12-11T09:52:34.8562796Z   Eq.trans (hMarks k) Rmark.first
+2026-12-11T09:52:34.8563683Z info: JainFirst/Unconditional/ContinuationLevelClass/CompactOriginalSignedRootReadoutSources.lean:200:0: 'JainFirst.Unconditional.ContinuationBubbles.CompactOriginalSignedRootCleanBands.marks_eq_of_original_gap_mass' depends on axioms: [propext,
+2026-12-11T09:52:34.8564413Z  sorryAx,
+2026-12-11T09:52:34.8564562Z  Classical.choice,
+2026-12-11T09:52:34.8564713Z  Quot.sound]
+2026-12-11T09:52:34.8565489Z error: JainFirst/Unconditional/ContinuationLevelClass/CompactOriginalSignedRootReadoutSources.lean:199:0: ❌️ Docstring on `#guard_msgs` does not match generated message:
+2026-12-11T09:52:34.8565922Z 
+2026-12-11T09:52:34.8566345Z - info: 'JainFirst.Unconditional.ContinuationBubbles.CompactOriginalSignedRootCleanBands.marks_eq_of_original_gap_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-11T09:52:34.8567176Z + info: 'JainFirst.Unconditional.ContinuationBubbles.CompactOriginalSignedRootCleanBands.marks_eq_of_original_gap_mass' depends on axioms: [propext,
+2026-12-11T09:52:34.8567656Z +  sorryAx,
+2026-12-11T09:52:34.8567807Z +  Classical.choice,
+2026-12-11T09:52:34.8567967Z +  Quot.sound]
+2026-12-11T09:52:34.8568575Z info: JainFirst/Unconditional/ContinuationLevelClass/CompactOriginalSignedRootReadoutSources.lean:204:0: 'JainFirst.Unconditional.ContinuationBubbles.compact_original_signed_disc_root_readout_with_sources' depends on axioms: [propext,
+2026-12-11T09:52:34.8569214Z  sorryAx,
+2026-12-11T09:52:34.8569358Z  Classical.choice,
+2026-12-11T09:52:34.8569508Z  Quot.sound]
+2026-12-11T09:52:34.8570079Z error: JainFirst/Unconditional/ContinuationLevelClass/CompactOriginalSignedRootReadoutSources.lean:203:0: ❌️ Docstring on `#guard_msgs` does not match generated message:
+2026-12-11T09:52:34.8570497Z 
+2026-12-11T09:52:34.8570851Z - info: 'JainFirst.Unconditional.ContinuationBubbles.compact_original_signed_disc_root_readout_with_sources' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-11T09:52:34.8571540Z + info: 'JainFirst.Unconditional.ContinuationBubbles.compact_original_signed_disc_root_readout_with_sources' depends on axioms: [propext,
+2026-12-11T09:52:34.8571941Z +  sorryAx,
+2026-12-11T09:52:34.8572083Z +  Classical.choice,
+2026-12-11T09:52:34.8572237Z +  Quot.sound]
+2026-12-11T09:52:41.4599729Z ✔ [22395/22437] Built JainFirst.Unconditional.ContinuationBubbles.CompactBubbleBoundaryRootMixedWideReadout (12s)
+2026-12-11T09:52:46.6659905Z ✔ [22397/22437] Built JainFirst.Unconditional.ContinuationLevelClass.CompactOriginalMixedRootReadout (17s)
+2026-12-11T09:52:55.7757467Z ✔ [22399/22437] Built JainFirst.Unconditional.ContinuationBubbles.CompactBubbleBoundaryRootMixedWideChain (14s)
+2026-12-11T09:53:00.5843087Z ✔ [22403/22437] Built JainFirst.Unconditional.ContinuationLevelClass.CompactOriginalMixedAncestorReadout (13s)
+2026-12-11T09:53:07.3933722Z ✔ [22405/22437] Built JainFirst.Unconditional.ContinuationLevelClass.CompactOriginalMixedRootPacket (11s)
+2026-12-11T09:53:13.7005700Z ✖ [22407/22437] Building JainFirst.Unconditional.ContinuationLevelClass.CompactOriginalMixedRootWideProbeLimit (17s)
+2026-12-11T09:53:13.7011760Z trace: .> LEAN_PATH=/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/Cli/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/batteries/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/Qq/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/aesop/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/importGraph/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/plausible/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/mathlib/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/TauCeti/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/build/lib/lean /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lean-ci/toolchains/46bc52e7df9951794fac271d46a5013a/bin/lean /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/JainFirst/Unconditional/ContinuationLevelClass/CompactOriginalMixedRootWideProbeLimit.lean -o /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/build/lib/lean/JainFirst/Unconditional/ContinuationLevelClass/CompactOriginalMixedRootWideProbeLimit.olean -i /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/build/lib/lean/JainFirst/Unconditional/ContinuationLevelClass/CompactOriginalMixedRootWideProbeLimit.ilean -c /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/build/ir/JainFirst/Unconditional/ContinuationLevelClass/CompactOriginalMixedRootWideProbeLimit.c --setup /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/build/ir/JainFirst/Unconditional/ContinuationLevelClass/CompactOriginalMixedRootWideProbeLimit.setup.json --json
+2026-12-11T09:53:13.7018166Z error: JainFirst/Unconditional/ContinuationLevelClass/CompactOriginalMixedRootWideProbeLimit.lean:156:18: Type mismatch: After simplification, term
+2026-12-11T09:53:13.7018688Z   hn
+2026-12-11T09:53:13.7018836Z  has type
+2026-12-11T09:53:13.7019089Z   @Eq ℝ (d (eta n)) (P.center inner (σ (eta n))).im
+2026-12-11T09:53:13.7019331Z but is expected to have type
+2026-12-11T09:53:13.7019575Z   @Eq ℝ (d (eta n)) (P.center inner (clock n)).im
+2026-12-11T09:53:13.7020083Z error: JainFirst/Unconditional/ContinuationLevelClass/CompactOriginalMixedRootWideProbeLimit.lean:156:18: Type mismatch: After simplification, term
+2026-12-11T09:53:13.7020567Z   hn
+2026-12-11T09:53:13.7020705Z  has type
+2026-12-11T09:53:13.7020926Z   @Eq ℝ (d (eta n)) (1 - (P.center inner (σ (eta n))).im)
+2026-12-11T09:53:13.7021161Z but is expected to have type
+2026-12-11T09:53:13.7021408Z   @Eq ℝ (d (eta n)) (1 - (P.center inner (clock n)).im)
+2026-12-11T09:53:13.7021576Z 
+2026-12-11T09:53:13.7021761Z Note: The following definitions were not unfolded because their definition is not exposed:
+2026-12-11T09:53:13.7022122Z   Real.instAdd ↦ 1
+2026-12-11T09:53:13.7022604Z error: JainFirst/Unconditional/ContinuationLevelClass/CompactOriginalMixedRootWideProbeLimit.lean:254:4: Type mismatch: After simplification, term
+2026-12-11T09:53:13.7023100Z   hSigned z
+2026-12-11T09:53:13.7023422Z  has type
+2026-12-11T09:53:13.7023757Z   Iff (z ∈ F) ({ toFun := fun z => compactBoundaryPhysicalOffset top z, inj' := ⋯ } z ∈ F₀)
+2026-12-11T09:53:13.7024061Z but is expected to have type
+2026-12-11T09:53:13.7024326Z   Iff (z ∈ F) (compactBoundaryPhysicalOffset top z ∈ F₀)
+2026-12-11T09:53:13.7025087Z info: JainFirst/Unconditional/ContinuationLevelClass/CompactOriginalMixedRootWideProbeLimit.lean:268:0: 'JainFirst.Unconditional.ContinuationBubbles.compact_actual_mixed_root_wide_nearest_probe_subsequence' depends on axioms: [propext,
+2026-12-11T09:53:13.7025778Z  sorryAx,
+2026-12-11T09:53:13.7025926Z  Classical.choice,
+2026-12-11T09:53:13.7026090Z  Quot.sound]
+2026-12-11T09:53:13.7026648Z error: JainFirst/Unconditional/ContinuationLevelClass/CompactOriginalMixedRootWideProbeLimit.lean:267:0: ❌️ Docstring on `#guard_msgs` does not match generated message:
+2026-12-11T09:53:13.7027203Z 
+2026-12-11T09:53:13.7027605Z - info: 'JainFirst.Unconditional.ContinuationBubbles.compact_actual_mixed_root_wide_nearest_probe_subsequence' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-11T09:53:13.7028401Z + info: 'JainFirst.Unconditional.ContinuationBubbles.compact_actual_mixed_root_wide_nearest_probe_subsequence' depends on axioms: [propext,
+2026-12-11T09:53:13.7028856Z +  sorryAx,
+2026-12-11T09:53:13.7029011Z +  Classical.choice,
+2026-12-11T09:53:13.7029178Z +  Quot.sound]
+2026-12-11T09:53:19.2069203Z ✔ [22413/22437] Built JainFirst.Unconditional.ContinuationBubbles.CompactBubbleBoundaryRootMixedNativeMatch (23s)
+2026-12-11T09:53:24.6156409Z ✔ [22415/22437] Built JainFirst.Unconditional.ContinuationBubbles.CompactBubbleBoundaryRootMixedPackedDisc (5.4s)
+2026-12-11T09:53:29.4190527Z ✔ [22417/22437] Built JainFirst.Unconditional.ContinuationBubbles.CompactBubbleBoundaryRootMixedOriginal (10s)
+2026-12-11T09:53:37.2309864Z ✖ [22419/22437] Building JainFirst.Unconditional.ContinuationLevelClass.CompactOriginalMixedParentPacket (12s)
+2026-12-11T09:53:37.2328050Z trace: .> LEAN_PATH=/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/Cli/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/batteries/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/Qq/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/aesop/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/importGraph/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/plausible/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/mathlib/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/TauCeti/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/build/lib/lean /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lean-ci/toolchains/46bc52e7df9951794fac271d46a5013a/bin/lean /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/JainFirst/Unconditional/ContinuationLevelClass/CompactOriginalMixedParentPacket.lean -o /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/build/lib/lean/JainFirst/Unconditional/ContinuationLevelClass/CompactOriginalMixedParentPacket.olean -i /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/build/lib/lean/JainFirst/Unconditional/ContinuationLevelClass/CompactOriginalMixedParentPacket.ilean -c /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/build/ir/JainFirst/Unconditional/ContinuationLevelClass/CompactOriginalMixedParentPacket.c --setup /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/build/ir/JainFirst/Unconditional/ContinuationLevelClass/CompactOriginalMixedParentPacket.setup.json --json
+2026-12-11T09:53:37.2337927Z info: JainFirst/Unconditional/ContinuationLevelClass/CompactOriginalMixedParentPacket.lean:107:4: Try this:
+2026-12-11T09:53:37.2338568Z   [apply] abel_nf
+2026-12-11T09:53:37.2339184Z error: JainFirst/Unconditional/ContinuationLevelClass/CompactOriginalMixedParentPacket.lean:103:23: unsolved goals
+2026-12-11T09:53:37.2339822Z E : Type
+2026-12-11T09:53:37.2340300Z inst✝ : Fintype E
+2026-12-11T09:53:37.2340574Z Pminus Pplus : StripData Ω
+2026-12-11T09:53:37.2340862Z F : CompactContinuationFamily Pminus Pplus
+2026-12-11T09:53:37.2341240Z b : ↥HilbertParameters
+2026-12-11T09:53:37.2341560Z L₀ L₁ : Set (Dart E → ↑UnitSphere)
+2026-12-11T09:53:37.2341945Z input output : C(ChordInterval, Dart E → ↑UnitSphere)
+2026-12-11T09:53:37.2342786Z u : ℕ → ContinuationStrip (F.family.data b) (fun x => L₀) (fun x => L₁) input output
+2026-12-11T09:53:37.2344939Z δc δe B χ : ℝ
+2026-12-11T09:53:37.2345320Z W : CompactForestLevelReadback Pminus Pplus u δc δe B χ
+2026-12-11T09:53:37.2345709Z A : CompactActualForestPacking W
+2026-12-11T09:53:37.2346034Z hL : CompactRemovalBraneAt L₀
+2026-12-11T09:53:37.2346302Z hU : CompactRemovalBraneAt L₁
+2026-12-11T09:53:37.2346635Z hB : ∀ (n : ℕ), (u n).energy ≤ B
+2026-12-11T09:53:37.2346919Z inner parent : Fin A.size
+2026-12-11T09:53:37.2347276Z hNear : immediateNativeAncestor A.packing inner parent
+2026-12-11T09:53:37.2347705Z hPlane : (A.actual.shapes.shape inner).edge = none
+2026-12-11T09:53:37.2348088Z top : Bool
+2026-12-11T09:53:37.2348374Z hDisc : (A.actual.shapes.shape parent).edge = some top
+2026-12-11T09:53:37.2348742Z site : ℂ
+2026-12-11T09:53:37.2348956Z hHeight : site.im = 0
+2026-12-11T09:53:37.2349979Z hAt :
+2026-12-11T09:53:37.2351384Z   Tendsto (fun n => (A.packing.center inner n - A.packing.center parent n) / ↑(A.packing.scale parent n)) atTop (𝓝 site)
+2026-12-11T09:53:37.2352230Z root : W.Site := A.payload.root inner
+2026-12-11T09:53:37.2353609Z s : ℕ → ℝ := W.ordered.centre root.fst ∘ A.τ ∘ A.retains.select
+2026-12-11T09:53:37.2354205Z q : ℝ × ℝ := ↑root.snd
+2026-12-11T09:53:37.2354697Z c₀ : ℕ → ℂ := fun n => A.packing.center inner n - ↑(s n)
+2026-12-11T09:53:37.2355121Z hOrder :
+2026-12-11T09:53:37.2355515Z   ∀ (i j : Fin (W.length + 1)),
+2026-12-11T09:53:37.2356122Z     i < j → Tendsto (fun n => W.ordered.centre j (A.τ n) - W.ordered.centre i (A.τ n)) atTop atTop
+2026-12-11T09:53:37.2356691Z hRoot : A.payload.root parent = A.payload.root inner
+2026-12-11T09:53:37.2357190Z c : ℕ → ℂ
+2026-12-11T09:53:37.2357509Z d : ℕ → ℝ
+2026-12-11T09:53:37.2358170Z hC : A.packing.center inner = fun n => ↑((W.ordered.centre (A.payload.root inner).fst ∘ A.τ) (A.retains.select n)) + c n
+2026-12-11T09:53:37.2359011Z _hc : Tendsto c atTop (𝓝 (L.symm ↑(A.payload.root inner).snd))
+2026-12-11T09:53:37.2359703Z hSide : (↑(A.payload.root inner).snd).2 = if top = true then 1 else 0
+2026-12-11T09:53:37.2360217Z hd : ∀ (n : ℕ), 0 < d n
+2026-12-11T09:53:37.2360647Z hd₀ : Tendsto d atTop (𝓝 0)
+2026-12-11T09:53:37.2361193Z hClear : ∀ᶠ (n : ℕ) in atTop, d n = cylindricalSphereClearance top (c n)
+2026-12-11T09:53:37.2361805Z hSmall : Tendsto (fun n => A.packing.scale inner n / d n) atTop (𝓝 0)
+2026-12-11T09:53:37.2362346Z hBelow : Tendsto (fun n => d n / A.packing.scale parent n) atTop (𝓝 0)
+2026-12-11T09:53:37.2362727Z _hAncestor :
+2026-12-11T09:53:37.2362975Z   ∀ (j : Fin A.size),
+2026-12-11T09:53:37.2363484Z     ∀ q ∈ A.packing.attachment j,
+2026-12-11T09:53:37.2364108Z       Tendsto (fun n => (A.packing.center inner n - A.packing.center j n) / ↑(A.packing.scale j n)) atTop (𝓝 q) →
+2026-12-11T09:53:37.2364833Z         Tendsto (fun n => A.packing.scale inner n / A.packing.scale j n) atTop (𝓝 0) →
+2026-12-11T09:53:37.2365382Z           Tendsto (fun n => d n / A.packing.scale j n) atTop (𝓝 0)
+2026-12-11T09:53:37.2365945Z n : ℕ
+2026-12-11T09:53:37.2366482Z ⊢ ↑((W.ordered.centre (A.payload.root inner).fst ∘ A.τ) (A.retains.select n)) + (c n + -1 • ↑(s n)) = c n
+2026-12-11T09:53:37.2367440Z error: JainFirst/Unconditional/ContinuationLevelClass/CompactOriginalMixedParentPacket.lean:146:4: Type mismatch: After simplification, term
+2026-12-11T09:53:37.2368382Z   Tendsto.div_const (Tendsto.comp hd₀ (StrictMono.tendsto_atTop hξ)) 4
+2026-12-11T09:53:37.2368762Z  has type
+2026-12-11T09:53:37.2369048Z   @Tendsto ℕ ℝ (fun a => (d ∘ ξ) a / 4) atTop (𝓝 0)
+2026-12-11T09:53:37.2369370Z but is expected to have type
+2026-12-11T09:53:37.2369659Z   @Tendsto ℕ ℝ ρ atTop (𝓝 0)
+2026-12-11T09:53:37.2369826Z 
+2026-12-11T09:53:37.2370094Z Note: The following definitions were not unfolded because their definition is not exposed:
+2026-12-11T09:53:37.2370566Z   nhds ↦ 4
+2026-12-11T09:53:37.2371081Z error: JainFirst/Unconditional/ContinuationLevelClass/CompactOriginalMixedParentPacket.lean:182:52: unsolved goals
+2026-12-11T09:53:37.2371686Z E : Type
+2026-12-11T09:53:37.2371908Z inst✝ : Fintype E
+2026-12-11T09:53:37.2372152Z Pminus Pplus : StripData Ω
+2026-12-11T09:53:37.2372433Z F : CompactContinuationFamily Pminus Pplus
+2026-12-11T09:53:37.2372853Z b : ↥HilbertParameters
+2026-12-11T09:53:37.2373137Z L₀ L₁ : Set (Dart E → ↑UnitSphere)
+2026-12-11T09:53:37.2373669Z input output : C(ChordInterval, Dart E → ↑UnitSphere)
+2026-12-11T09:53:37.2374208Z u : ℕ → ContinuationStrip (F.family.data b) (fun x => L₀) (fun x => L₁) input output
+2026-12-11T09:53:37.2374649Z δc δe B χ : ℝ
+2026-12-11T09:53:37.2374975Z W : CompactForestLevelReadback Pminus Pplus u δc δe B χ
+2026-12-11T09:53:37.2375438Z A : CompactActualForestPacking W
+2026-12-11T09:53:37.2375766Z hL : CompactRemovalBraneAt L₀
+2026-12-11T09:53:37.2376058Z hU : CompactRemovalBraneAt L₁
+2026-12-11T09:53:37.2376361Z hB : ∀ (n : ℕ), (u n).energy ≤ B
+2026-12-11T09:53:37.2376622Z inner parent : Fin A.size
+2026-12-11T09:53:37.2376931Z hNear : immediateNativeAncestor A.packing inner parent
+2026-12-11T09:53:37.2377338Z hPlane : (A.actual.shapes.shape inner).edge = none
+2026-12-11T09:53:37.2377652Z top : Bool
+2026-12-11T09:53:37.2377910Z hDisc : (A.actual.shapes.shape parent).edge = some top
+2026-12-11T09:53:37.2378256Z site : ℂ
+2026-12-11T09:53:37.2378459Z hHeight : site.im = 0
+2026-12-11T09:53:37.2378684Z hAt :
+2026-12-11T09:53:37.2379287Z   Tendsto (fun n => (A.packing.center inner n - A.packing.center parent n) / ↑(A.packing.scale parent n)) atTop (𝓝 site)
+2026-12-11T09:53:37.2379864Z root : W.Site := A.payload.root inner
+2026-12-11T09:53:37.2380274Z s : ℕ → ℝ := W.ordered.centre root.fst ∘ A.τ ∘ A.retains.select
+2026-12-11T09:53:37.2380646Z q : ℝ × ℝ := ↑root.snd
+2026-12-11T09:53:37.2380970Z c₀ : ℕ → ℂ := fun n => A.packing.center inner n - ↑(s n)
+2026-12-11T09:53:37.2381290Z hOrder :
+2026-12-11T09:53:37.2381535Z   ∀ (i j : Fin (W.length + 1)),
+2026-12-11T09:53:37.2382046Z     i < j → Tendsto (fun n => W.ordered.centre j (A.τ n) - W.ordered.centre i (A.τ n)) atTop atTop
+2026-12-11T09:53:37.2382587Z hRoot : A.payload.root parent = A.payload.root inner
+2026-12-11T09:53:37.2382923Z c : ℕ → ℂ
+2026-12-11T09:53:37.2383128Z d : ℕ → ℝ
+2026-12-11T09:53:37.2383864Z hC : A.packing.center inner = fun n => ↑((W.ordered.centre (A.payload.root inner).fst ∘ A.τ) (A.retains.select n)) + c n
+2026-12-11T09:53:37.2384551Z _hc : Tendsto c atTop (𝓝 (L.symm ↑(A.payload.root inner).snd))
+2026-12-11T09:53:37.2385061Z hSide : (↑(A.payload.root inner).snd).2 = if top = true then 1 else 0
+2026-12-11T09:53:37.2385460Z hd : ∀ (n : ℕ), 0 < d n
+2026-12-11T09:53:37.2385730Z hd₀ : Tendsto d atTop (𝓝 0)
+2026-12-11T09:53:37.2386152Z hClear : ∀ᶠ (n : ℕ) in atTop, d n = cylindricalSphereClearance top (c n)
+2026-12-11T09:53:37.2386699Z hSmall : Tendsto (fun n => A.packing.scale inner n / d n) atTop (𝓝 0)
+2026-12-11T09:53:37.2387235Z hBelow : Tendsto (fun n => d n / A.packing.scale parent n) atTop (𝓝 0)
+2026-12-11T09:53:37.2387611Z _hAncestor :
+2026-12-11T09:53:37.2387844Z   ∀ (j : Fin A.size),
+2026-12-11T09:53:37.2388288Z     ∀ q ∈ A.packing.attachment j,
+2026-12-11T09:53:37.2388886Z       Tendsto (fun n => (A.packing.center inner n - A.packing.center j n) / ↑(A.packing.scale j n)) atTop (𝓝 q) →
+2026-12-11T09:53:37.2389629Z         Tendsto (fun n => A.packing.scale inner n / A.packing.scale j n) atTop (𝓝 0) →
+2026-12-11T09:53:37.2390183Z           Tendsto (fun n => d n / A.packing.scale j n) atTop (𝓝 0)
+2026-12-11T09:53:37.2390554Z hC₀ : c₀ = c
+2026-12-11T09:53:37.2390989Z hD : ∀ᶠ (n : ℕ) in atTop, d n = cylindricalSphereClearance top (A.packing.center inner n)
+2026-12-11T09:53:37.2391583Z hD₀ : ∀ᶠ (n : ℕ) in atTop, d n = cylindricalSphereClearance top (c₀ n)
+2026-12-11T09:53:37.2391931Z hData :
+2026-12-11T09:53:37.2392450Z   CompactBubbleLocalDatum u A.packing.subsequence (W.ordered.centre root.fst ∘ A.τ ∘ A.retains.select)
+2026-12-11T09:53:37.2392977Z     (W.datum root.fst) q
+2026-12-11T09:53:37.2393500Z hEnergy : ∀ᶠ (n : ℕ) in atTop, (u (A.packing.subsequence n)).energy ≤ B
+2026-12-11T09:53:37.2393909Z sel : ℕ → ℕ
+2026-12-11T09:53:37.2394154Z points : Fin A.size → Option ℂ
+2026-12-11T09:53:37.2394427Z F₀ Z : Finset ℂ
+2026-12-11T09:53:37.2394668Z m : Dart E → ↑UnitSphere
+2026-12-11T09:53:37.2394908Z hSel : StrictMono sel
+2026-12-11T09:53:37.2395372Z hOriginal : StrictMono (A.packing.subsequence ∘ sel)
+2026-12-11T09:53:37.2395707Z hSources :
+2026-12-11T09:53:37.2395929Z   ∀ (j : Fin A.size),
+2026-12-11T09:53:37.2396454Z     IntermediateLensOldChart (A.packing.center inner ∘ sel) (A.packing.center j ∘ sel) (d ∘ sel)
+2026-12-11T09:53:37.2397113Z       (A.packing.scale j ∘ sel) (A.packing.attachment j) (points j)
+2026-12-11T09:53:37.2397571Z hPhysical : ∀ (z : ℂ), z ∈ F₀ ↔ ∃ j, points j = some z
+2026-12-11T09:53:37.2398210Z hSigned : ∀ (z : ℂ), z ∈ Z ↔ (compactMixedBoundaryOffsetEmbedding top (if top = true then I else -I)) z ∈ F₀
+2026-12-11T09:53:37.2398740Z hZ : ↑Z ⊆ HP
+2026-12-11T09:53:37.2399005Z hm : m ∈ if top = true then L₁ else L₀
+2026-12-11T09:53:37.2399269Z hOld :
+2026-12-11T09:53:37.2399481Z   ∀ (T : Set ℂ),
+2026-12-11T09:53:37.2399713Z     IsCompact T →
+2026-12-11T09:53:37.2399956Z       Disjoint T ↑F₀ →
+2026-12-11T09:53:37.2400199Z         ∀ (k : ℕ),
+2026-12-11T09:53:37.2400446Z           ∀ᶠ (n : ℕ) in atTop,
+2026-12-11T09:53:37.2400886Z             Disjoint (physicalBubbleFootprint (A.packing.center inner (sel n)) (d (sel n)) T)
+2026-12-11T09:53:37.2401612Z               (oldNativeTrimUnion A.packing.center A.packing.scale A.packing.domain A.packing.attachment (sel n) k)
+2026-12-11T09:53:37.2402151Z hUniform :
+2026-12-11T09:53:37.2402370Z   TendstoLocallyUniformlyOn
+2026-12-11T09:53:37.2402612Z     (fun n z =>
+2026-12-11T09:53:37.2402958Z       selectedBubbleWindowMap u (A.packing.subsequence ∘ sel)
+2026-12-11T09:53:37.2403694Z         (((W.ordered.centre (A.payload.root inner).fst ∘ A.τ) ∘ A.retains.select) ∘ sel) n
+2026-12-11T09:53:37.2404259Z         (boundarySourceAffine top (↑(A.payload.root inner).snd)
+2026-12-11T09:53:37.2404608Z           (planeRescale
+2026-12-11T09:53:37.2404988Z             (compactSignedNeckCenter top (↑(A.payload.root inner).snd)
+2026-12-11T09:53:37.2405394Z               (A.packing.center inner (sel n) -
+2026-12-11T09:53:37.2405945Z                 ↑(((W.ordered.centre (A.payload.root inner).fst ∘ A.τ) ∘ A.retains.select) (sel n))))
+2026-12-11T09:53:37.2406407Z             (d (sel n)) z)))
+2026-12-11T09:53:37.2406688Z     (fun x => m) atTop (HP \ ↑Z)
+2026-12-11T09:53:37.2406952Z ν : ℕ → ℕ
+2026-12-11T09:53:37.2407151Z r₀ : ℝ
+2026-12-11T09:53:37.2407394Z _midChild : ℝ → Dart E → ↑UnitSphere
+2026-12-11T09:53:37.2407689Z hν : StrictMono ν
+2026-12-11T09:53:37.2407915Z hr₀ : 0 < r₀
+2026-12-11T09:53:37.2408176Z _hMid : Tendsto _midChild atTop (𝓝 m)
+2026-12-11T09:53:37.2408441Z hNarrow :
+2026-12-11T09:53:37.2408650Z   ∀ t ∈ Ioo 0 r₀,
+2026-12-11T09:53:37.2408851Z     Tendsto
+2026-12-11T09:53:37.2409044Z       (fun n =>
+2026-12-11T09:53:37.2409475Z         selectedBubbleWindowMap u ((A.packing.subsequence ∘ sel) ∘ ν) ((s ∘ sel) ∘ ν) n
+2026-12-11T09:53:37.2410002Z           (L ((c₀ ∘ sel) (ν n) + ↑(d (sel (ν n)) / 4 * t))))
+2026-12-11T09:53:37.2410505Z       atTop (𝓝 m)
+2026-12-11T09:53:37.2410714Z _hWide :
+2026-12-11T09:53:37.2410915Z   ∀ t > 0,
+2026-12-11T09:53:37.2411103Z     Tendsto
+2026-12-11T09:53:37.2411291Z       (fun n =>
+2026-12-11T09:53:37.2411738Z         selectedBubbleWindowMap u ((A.packing.subsequence ∘ sel) ∘ ν) ((s ∘ sel) ∘ ν) n
+2026-12-11T09:53:37.2412309Z           (boundarySourceAffine top (↑(A.payload.root inner).snd)
+2026-12-11T09:53:37.2412986Z             (compactSignedNeckCenter top (↑(A.payload.root inner).snd) ((c₀ ∘ sel) (ν n)) + ↑(d (sel (ν n)) * t))))
+2026-12-11T09:53:37.2413668Z       atTop (𝓝 (_midChild t))
+2026-12-11T09:53:37.2413947Z ξ₀ : ℕ → ℕ := sel ∘ ν
+2026-12-11T09:53:37.2414188Z hξ₀ : StrictMono ξ₀
+2026-12-11T09:53:37.2414420Z κ : ℕ → ℕ
+2026-12-11T09:53:37.2414628Z k : Unit → ℝ
+2026-12-11T09:53:37.2414851Z hκ : StrictMono κ
+2026-12-11T09:53:37.2415183Z _hStrict : StrictMono ((A.packing.subsequence ∘ ξ₀) ∘ κ)
+2026-12-11T09:53:37.2415682Z hk : ∀ (i : Unit), k i = 1 ∨ k i = -1
+2026-12-11T09:53:37.2415972Z hSign :
+2026-12-11T09:53:37.2416491Z   ∀ (i : Unit), ∀ᶠ (n : ℕ) in atTop, |(A.packing.scale inner ∘ ξ₀) (κ n)| = k i * (A.packing.scale inner ∘ ξ₀) (κ n)
+2026-12-11T09:53:37.2417127Z ξ : ℕ → ℕ := ξ₀ ∘ κ
+2026-12-11T09:53:37.2417366Z hξ : StrictMono ξ
+2026-12-11T09:53:37.2417610Z hDom : A.packing.domain inner = univ
+2026-12-11T09:53:37.2418265Z hChild : Tendsto (fun t => A.packing.map inner ↑(k () * t)) atTop (𝓝 (A.payload.terminal inner).payload.attachmentValue)
+2026-12-11T09:53:37.2418797Z rChild : ℝ
+2026-12-11T09:53:37.2418981Z hIn :
+2026-12-11T09:53:37.2419186Z   ∀ R ≥ rChild,
+2026-12-11T09:53:37.2419380Z     Tendsto
+2026-12-11T09:53:37.2419567Z       (fun n =>
+2026-12-11T09:53:37.2419953Z         selectedBubbleWindowMap u (A.packing.subsequence ∘ ξ) (s ∘ ξ) n
+2026-12-11T09:53:37.2420331Z           (L
+2026-12-11T09:53:37.2420630Z             ((A.packing.center inner ∘ ξ) n - ↑((s ∘ ξ) n) +
+2026-12-11T09:53:37.2421131Z               ↑(actualPackedBoundaryWidth (A.packing.scale inner ∘ ξ) n * R))))
+2026-12-11T09:53:37.2421627Z       atTop (𝓝 (A.packing.map inner ↑(k () * R)))
+2026-12-11T09:53:37.2422291Z Qx : FrozenPayloadPackingTrimmed (fun j => W.datum j.fst) (fun j => ↑j.snd) (fun x => L₀) (fun x => L₁) (fun x => univ)
+2026-12-11T09:53:37.2422885Z   (A.packing.refineOriginal ξ hξ) :=
+2026-12-11T09:53:37.2423336Z   A.payload.refineOriginal ξ hξ
+2026-12-11T09:53:37.2423828Z Rx : FrozenPayloadTrimmedPackingRetains (FrozenPayloadPackingTrimmed.ofFull A.seedPayload)
+2026-12-11T09:53:37.2424398Z   (A.payload.refineOriginal ξ hξ) :=
+2026-12-11T09:53:37.2424724Z   A.retains.refineOriginal ξ hξ
+2026-12-11T09:53:37.2425199Z Px : PhysicalAffinePacking u A.gap.η A.size := A.packing.refineOriginal ξ hξ
+2026-12-11T09:53:37.2425660Z ρ : ℕ → ℝ := fun n => d (ξ n) / 4
+2026-12-11T09:53:37.2425965Z hρ : ∀ (n : ℕ), 0 < ρ n
+2026-12-11T09:53:37.2426230Z hρ₀ : Tendsto ρ atTop (𝓝 0)
+2026-12-11T09:53:37.2426657Z hAbs : Tendsto (fun n => |A.packing.scale inner (ξ n)| / d (ξ n)) atTop (𝓝 0)
+2026-12-11T09:53:37.2427132Z hRatio : RadialBelow (fun n => |Px.scale inner n|) ρ
+2026-12-11T09:53:37.2427656Z hParentRatio : Tendsto (fun n => d (ξ n) / |A.packing.scale parent (ξ n)|) atTop (𝓝 0)
+2026-12-11T09:53:37.2428203Z hCap : ∀ᶠ (n : ℕ) in atTop, ρ n ≤ 1 * |Px.scale parent n|
+2026-12-11T09:53:37.2428567Z hNearX : immediateNativeAncestor Px inner parent
+2026-12-11T09:53:37.2429017Z hBall : ∀ᶠ (n : ℕ) in atTop, ball (c₀ (ξ n)) (ρ n) ⊆ im ⁻¹' Ioo 0 1
+2026-12-11T09:53:37.2429355Z t : ℝ
+2026-12-11T09:53:37.2429565Z ht : rChild ≤ t
+2026-12-11T09:53:37.2429768Z n : ℕ
+2026-12-11T09:53:37.2430009Z hn : A.packing.scale inner (ξ n) ≠ 0
+2026-12-11T09:53:37.2430446Z ⊢ selectedBubbleWindowMap u (A.packing.subsequence ∘ ξ) (s ∘ ξ) n
+2026-12-11T09:53:37.2431037Z       (L (A.packing.center inner (ξ n) - ↑(s (ξ n)) + ↑(|A.packing.scale inner (ξ n)| * t))) =
+2026-12-11T09:53:37.2431629Z     selectedBubbleWindowMap u (A.packing.subsequence ∘ ξ) (s ∘ ξ) n
+2026-12-11T09:53:37.2432097Z       (L (c₀ (ξ n) + ↑(|A.packing.scale inner (ξ n)| * t)))
+2026-12-11T09:53:37.2433599Z info: JainFirst/Unconditional/ContinuationLevelClass/CompactOriginalMixedParentPacket.lean:209:0: 'JainFirst.Unconditional.ContinuationBubbles.CompactActualForestPacking.exists_mixed_parent_clearance_packet' depends on axioms: [propext,
+2026-12-11T09:53:37.2434880Z  sorryAx,
+2026-12-11T09:53:37.2435083Z  Classical.choice,
+2026-12-11T09:53:37.2435303Z  Quot.sound]
+2026-12-11T09:53:37.2436142Z error: JainFirst/Unconditional/ContinuationLevelClass/CompactOriginalMixedParentPacket.lean:208:0: ❌️ Docstring on `#guard_msgs` does not match generated message:
+2026-12-11T09:53:37.2436822Z 
+2026-12-11T09:53:37.2437514Z - info: 'JainFirst.Unconditional.ContinuationBubbles.CompactActualForestPacking.exists_mixed_parent_clearance_packet' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-11T09:53:37.2438862Z + info: 'JainFirst.Unconditional.ContinuationBubbles.CompactActualForestPacking.exists_mixed_parent_clearance_packet' depends on axioms: [propext,
+2026-12-11T09:53:37.2439614Z +  sorryAx,
+2026-12-11T09:53:37.2439810Z +  Classical.choice,
+2026-12-11T09:53:37.2440025Z +  Quot.sound]
+2026-12-11T09:53:41.9362312Z ✔ [22429/22437] Built JainFirst.Unconditional.ContinuationBubbles.CompactBubbleAllSiteEdgeMarks (17s)
+2026-12-11T09:53:47.0422321Z ✔ [22431/22437] Built JainFirst.Unconditional.ContinuationBubbles.CompactBubbleAllSitePlanarRoots (17s)
+2026-12-11T09:53:51.3473747Z ✔ [22433/22437] Built JainFirst.Unconditional.ContinuationBubbles.CompactBubbleAllSiteRootMarks (4.3s)
+2026-12-11T09:53:57.8543503Z ✖ [22435/22437] Building JainFirst.Unconditional.ContinuationLevelClass.CompactOriginalNearestExtraction (6.6s)
+2026-12-11T09:53:57.8550081Z trace: .> LEAN_PATH=/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/Cli/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/batteries/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/Qq/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/aesop/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/importGraph/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/plausible/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/mathlib/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/TauCeti/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/build/lib/lean /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lean-ci/toolchains/46bc52e7df9951794fac271d46a5013a/bin/lean /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/JainFirst/Unconditional/ContinuationLevelClass/CompactOriginalNearestExtraction.lean -o /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/build/lib/lean/JainFirst/Unconditional/ContinuationLevelClass/CompactOriginalNearestExtraction.olean -i /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/build/lib/lean/JainFirst/Unconditional/ContinuationLevelClass/CompactOriginalNearestExtraction.ilean -c /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/build/ir/JainFirst/Unconditional/ContinuationLevelClass/CompactOriginalNearestExtraction.c --setup /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/build/ir/JainFirst/Unconditional/ContinuationLevelClass/CompactOriginalNearestExtraction.setup.json --json
+2026-12-11T09:53:57.8556820Z error: JainFirst/Unconditional/ContinuationLevelClass/CompactOriginalNearestExtraction.lean:69:8: Tactic `rewrite` failed: motive is not type correct:
+2026-12-11T09:53:57.8557964Z   fun _a => NativeForestNearestRows _a
+2026-12-11T09:53:57.8558335Z Error: Application type mismatch: The argument
+2026-12-11T09:53:57.8558697Z   hT
+2026-12-11T09:53:57.8558942Z has type
+2026-12-11T09:53:57.8559353Z   T.forest = Forest
+2026-12-11T09:53:57.8559796Z but is expected to have type
+2026-12-11T09:53:57.8560186Z   _a = Forest
+2026-12-11T09:53:57.8560462Z in the application
+2026-12-11T09:53:57.8560749Z   congrArg (fun _a => _a.root = A.payload.root) hT
+2026-12-11T09:53:57.8560990Z 
+2026-12-11T09:53:57.8562431Z Explanation: The rewrite tactic rewrites an expression 'e' using an equality 'a = b' by the following process. First, it looks for all 'a' in 'e'. Second, it tries to abstract these occurrences of 'a' to create a function 'm := fun _a => ...', called the *motive*, with the property that 'm a' is definitionally equal to 'e'. Third, we observe that 'congrArg' implies that 'm a = m b', which can be used with lemmas such as 'Eq.mpr' to change the goal. However, if 'e' depends on specific properties of 'a', then the motive 'm' might not typecheck.
+2026-12-11T09:53:57.8563804Z 
+2026-12-11T09:53:57.8565171Z Possible solutions: use rewrite's 'occs' configuration option to limit which occurrences are rewritten, or use 'simp' or 'conv' mode, which have strategies for certain kinds of dependencies (these tactics can handle proofs and 'Decidable' instances whose types depend on the rewritten term, and 'simp' can apply user-defined '@[congr]' theorems as well).
+2026-12-11T09:53:57.8565979Z 
+2026-12-11T09:53:57.8566046Z case refine_3
+2026-12-11T09:53:57.8566199Z E : Type
+2026-12-11T09:53:57.8566484Z inst✝ : Fintype E
+2026-12-11T09:53:57.8566698Z L₀ L₁ : Set (Dart E → ↑UnitSphere)
+2026-12-11T09:53:57.8566966Z input output : C(ChordInterval, Dart E → ↑UnitSphere)
+2026-12-11T09:53:57.8567208Z δc δe B χ : ℝ
+2026-12-11T09:53:57.8567384Z Pminus Pplus : StripData Ω
+2026-12-11T09:53:57.8567688Z F : CompactContinuationFamily Pminus Pplus
+2026-12-11T09:53:57.8567942Z b : ↥HilbertParameters
+2026-12-11T09:53:57.8568274Z u : ℕ → ContinuationStrip (F.family.data b) (fun x => L₀) (fun x => L₁) input output
+2026-12-11T09:53:57.8568644Z W : CompactForestLevelReadback Pminus Pplus u δc δe B χ
+2026-12-11T09:53:57.8568895Z A : CompactActualForestPacking W
+2026-12-11T09:53:57.8569130Z hL : CompactRemovalBraneAt L₀
+2026-12-11T09:53:57.8569333Z hU : CompactRemovalBraneAt L₁
+2026-12-11T09:53:57.8569709Z hB : ∀ (n : ℕ), (u n).energy ≤ B
+2026-12-11T09:53:57.8569884Z hOrder :
+2026-12-11T09:53:57.8570069Z   ∀ (i j : Fin (W.length + 1)),
+2026-12-11T09:53:57.8570452Z     i < j → Tendsto (fun n => W.ordered.centre j (A.τ n) - W.ordered.centre i (A.τ n)) atTop atTop
+2026-12-11T09:53:57.8570751Z Forest :
+2026-12-11T09:53:57.8570929Z   MatchedNativeBubbleForest A.packing fun i =>
+2026-12-11T09:53:57.8571350Z     { datum := W.datum i.fst, site := ↑i.snd, lower := L₀, upper := L₁, filledValue := W.filled i.fst ↑i.snd }
+2026-12-11T09:53:57.8571683Z hForest : Forest.root = A.payload.root
+2026-12-11T09:53:57.8571981Z hPayload : Forest.bubble ≍ fun i => (A.payload.terminal i).payload
+2026-12-11T09:53:57.8572271Z hNearest : NativeForestNearestRows Forest
+2026-12-11T09:53:57.8572562Z hSeed : Surjective (FrozenPayloadPackingTrimmed.ofFull A.seedPayload).root
+2026-12-11T09:53:57.8572883Z T :
+2026-12-11T09:53:57.8573083Z   OriginalRescaledMatchedBubbleTrees A.packing fun i =>
+2026-12-11T09:53:57.8573641Z     { datum := W.datum i.fst, site := ↑i.snd, lower := L₀, upper := L₁, filledValue := W.filled i.fst ↑i.snd }
+2026-12-11T09:53:57.8573945Z hT : T.forest = Forest
+2026-12-11T09:53:57.8574239Z right✝ : A.packing.subsequence = A.seed.subsequence ∘ A.retains.select
+2026-12-11T09:53:57.8574533Z ⊢ NativeForestNearestRows
+2026-12-11T09:53:57.8574874Z     { chosen := A, trees := T, root_exact := ⋯, payload_exact := ⋯, original_indices := ⋯ }.trees.forest
+2026-12-11T09:53:57.8575101Z 
+2026-12-11T09:53:57.8575821Z Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+2026-12-11T09:53:57.8576726Z Full error:
+2026-12-11T09:53:57.8576900Z   Application type mismatch: The argument
+2026-12-11T09:53:57.8577113Z     T
+2026-12-11T09:53:57.8577252Z   has type
+2026-12-11T09:53:57.8577462Z     OriginalRescaledMatchedBubbleTrees A.packing fun i =>
+2026-12-11T09:53:57.8577916Z       { datum := W.datum i.fst, site := ↑i.snd, lower := L₀, upper := L₁, filledValue := W.filled i.fst ↑i.snd }
+2026-12-11T09:53:57.8578234Z   but is expected to have type
+2026-12-11T09:53:57.8578465Z     OriginalRescaledMatchedBubbleTrees A.packing W.roots
+2026-12-11T09:53:57.8578700Z   in the application
+2026-12-11T09:53:57.8578885Z     CompactOriginalAllSiteExtraction.mk A T
+2026-12-11T09:53:57.8579550Z info: JainFirst/Unconditional/ContinuationLevelClass/CompactOriginalNearestExtraction.lean:98:0: 'JainFirst.Unconditional.ContinuationBubbles.exists_compact_original_all_site_extraction_with_nearest_rows' depends on axioms: [propext,
+2026-12-11T09:53:57.8580193Z  sorryAx,
+2026-12-11T09:53:57.8580372Z  Classical.choice,
+2026-12-11T09:53:57.8580582Z  Quot.sound]
+2026-12-11T09:53:57.8581205Z error: JainFirst/Unconditional/ContinuationLevelClass/CompactOriginalNearestExtraction.lean:97:0: ❌️ Docstring on `#guard_msgs` does not match generated message:
+2026-12-11T09:53:57.8581605Z 
+2026-12-11T09:53:57.8581990Z - info: 'JainFirst.Unconditional.ContinuationBubbles.exists_compact_original_all_site_extraction_with_nearest_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-11T09:53:57.8582730Z + info: 'JainFirst.Unconditional.ContinuationBubbles.exists_compact_original_all_site_extraction_with_nearest_rows' depends on axioms: [propext,
+2026-12-11T09:53:57.8583153Z +  sorryAx,
+2026-12-11T09:53:57.8583493Z +  Classical.choice,
+2026-12-11T09:53:57.8583669Z +  Quot.sound]
+2026-12-11T09:53:57.8584290Z info: JainFirst/Unconditional/ContinuationLevelClass/CompactOriginalNearestExtraction.lean:102:0: 'JainFirst.Unconditional.ContinuationBubbles.compact_original_all_site_extraction_with_nearest_rows_for' depends on axioms: [propext,
+2026-12-11T09:53:57.8584938Z  sorryAx,
+2026-12-11T09:53:57.8585094Z  Classical.choice,
+2026-12-11T09:53:57.8585254Z  Quot.sound]
+2026-12-11T09:53:57.8585773Z error: JainFirst/Unconditional/ContinuationLevelClass/CompactOriginalNearestExtraction.lean:101:0: ❌️ Docstring on `#guard_msgs` does not match generated message:
+2026-12-11T09:53:57.8586193Z 
+2026-12-11T09:53:57.8586558Z - info: 'JainFirst.Unconditional.ContinuationBubbles.compact_original_all_site_extraction_with_nearest_rows_for' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-11T09:53:57.8587302Z + info: 'JainFirst.Unconditional.ContinuationBubbles.compact_original_all_site_extraction_with_nearest_rows_for' depends on axioms: [propext,
+2026-12-11T09:53:57.8587836Z +  sorryAx,
+2026-12-11T09:53:57.8587987Z +  Classical.choice,
+2026-12-11T09:53:57.8588150Z +  Quot.sound]
+2026-12-11T09:53:57.8588318Z Some required targets logged failures:
+2026-12-11T09:53:57.8588687Z - JainFirst.Unconditional.ContinuationLevelClass.CompactOriginalMixedParentNarrowProbeLimit
+2026-12-11T09:53:57.8589200Z - JainFirst.Unconditional.ContinuationLevelClass.OriginalMixedParentTrueSourcesProbe
+2026-12-11T09:53:57.8589688Z - JainFirst.Unconditional.ContinuationLevelClass.CompactOriginalMixedRootNarrowProbeLimit
+2026-12-11T09:53:57.8590185Z - JainFirst.Unconditional.ContinuationLevelClass.CompactOriginalParentJunctionCertificate
+2026-12-11T09:53:57.8590687Z - JainFirst.Unconditional.ContinuationLevelClass.CompactOriginalInternalSignedProbeLimit
+2026-12-11T09:53:57.8591159Z - JainFirst.Unconditional.ContinuationLevelClass.CompactOriginalSignedRootProbeLimit
+2026-12-11T09:53:57.8591628Z - JainFirst.Unconditional.ContinuationLevelClass.CompactOriginalSignedRootReadoutSources
+2026-12-11T09:53:57.8592105Z - JainFirst.Unconditional.ContinuationLevelClass.CompactOriginalMixedRootWideProbeLimit
+2026-12-11T09:53:57.8592673Z - JainFirst.Unconditional.ContinuationLevelClass.CompactOriginalMixedParentPacket
+2026-12-11T09:53:57.8593144Z - JainFirst.Unconditional.ContinuationLevelClass.CompactOriginalNearestExtraction
+2026-12-11T09:53:57.8593670Z error: build failed
+2026-12-11T09:53:58.2632724Z ##[error]Process completed with exit code 1.
+2026-12-11T09:53:58.2687621Z ##[group]Run actions/cache/save@v4
+2026-12-11T09:53:58.2687822Z with:
+2026-12-11T09:53:58.2687974Z   path: .lean-ci/cache
+2026-12-11T09:53:58.2688265Z   key: lean-v1-46bc52e7df9951794fac271d46a5013a-ea34355dbb5e1af253a024a25629740c6eb83e20-1
+2026-12-11T09:53:58.2688602Z   enableCrossOsArchive: false
+2026-12-11T09:53:58.2688779Z env:
+2026-12-11T09:53:58.2688975Z   BASE_SHA: fb67993e9cb3465be2cb4dca9731d294fedc5431
+2026-12-11T09:53:58.2689188Z   INPUT_MODULES: 
+2026-12-11T09:53:58.2689492Z   INPUT_CONTRIBUTION: ci/lean/contributions/continuation-level-class-compact-geometry-b88d.json
+2026-12-11T09:53:58.2689879Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-11T09:53:58.2690191Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-11T09:53:58.2690483Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-11T09:53:58.2690751Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-11T09:53:58.2691086Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-11T09:53:58.2691354Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-11T09:53:58.2691582Z ##[endgroup]
+2026-12-11T09:53:58.3556277Z (node:5526) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-11T09:53:58.3556795Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-11T09:53:58.3718966Z [command]/usr/bin/tar --posix -cf cache.tzst --exclude cache.tzst -P -C /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean --files-from manifest.txt --use-compress-program zstdmt
+2026-12-11T09:54:31.9666573Z (node:5526) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-11T09:54:32.9548573Z Sent 0 of 3423074848 (0.0%), 0.0 MBs/sec
+2026-12-11T09:54:33.9588753Z Sent 0 of 3423074848 (0.0%), 0.0 MBs/sec
+2026-12-11T09:54:34.9574616Z Sent 536870912 of 3423074848 (15.7%), 170.6 MBs/sec
+2026-12-11T09:54:35.9557127Z Sent 738197504 of 3423074848 (21.6%), 175.9 MBs/sec
+2026-12-11T09:54:36.9573166Z Sent 1073741824 of 3423074848 (31.4%), 204.7 MBs/sec
+2026-12-11T09:54:37.9608260Z Sent 1476395008 of 3423074848 (43.1%), 234.5 MBs/sec
+2026-12-11T09:54:38.9605695Z Sent 1543503872 of 3423074848 (45.1%), 210.2 MBs/sec
+2026-12-11T09:54:39.9605731Z Sent 2080374784 of 3423074848 (60.8%), 247.8 MBs/sec
+2026-12-11T09:54:40.9588936Z Sent 2415919104 of 3423074848 (70.6%), 255.9 MBs/sec
+2026-12-11T09:54:41.9589633Z Sent 2550136832 of 3423074848 (74.5%), 243.1 MBs/sec
+2026-12-11T09:54:42.9624449Z Sent 3019898880 of 3423074848 (88.2%), 261.7 MBs/sec
+2026-12-11T09:54:43.9599245Z Sent 3288857120 of 3423074848 (96.1%), 261.2 MBs/sec
+2026-12-11T09:54:44.9607997Z Sent 3355965984 of 3423074848 (98.0%), 246.1 MBs/sec
+2026-12-11T09:54:45.9611022Z Sent 3355965984 of 3423074848 (98.0%), 228.5 MBs/sec
+2026-12-11T09:54:46.8495139Z Sent 3423074848 of 3423074848 (100.0%), 219.2 MBs/sec
+2026-12-11T09:54:47.3346411Z Cache saved with key: lean-v1-46bc52e7df9951794fac271d46a5013a-ea34355dbb5e1af253a024a25629740c6eb83e20-1
+2026-12-11T09:54:47.3489516Z ##[group]Run python3 tools/lean/ci.py pack .lean-ci/checkpoint.tar.gz
+2026-12-11T09:54:47.3490108Z [36;1mpython3 tools/lean/ci.py pack .lean-ci/checkpoint.tar.gz[0m
+2026-12-11T09:54:47.3490511Z [36;1mcd .lean-ci[0m
+2026-12-11T09:54:47.3490833Z [36;1msha256sum checkpoint.tar.gz > checkpoint.sha256[0m
+2026-12-11T09:54:47.4063694Z shell: /usr/bin/bash -e {0}
+2026-12-11T09:54:47.4063938Z env:
+2026-12-11T09:54:47.4064151Z   BASE_SHA: fb67993e9cb3465be2cb4dca9731d294fedc5431
+2026-12-11T09:54:47.4064536Z   INPUT_MODULES: 
+2026-12-11T09:54:47.4064871Z   INPUT_CONTRIBUTION: ci/lean/contributions/continuation-level-class-compact-geometry-b88d.json
+2026-12-11T09:54:47.4065272Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-11T09:54:47.4065585Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-11T09:54:47.4065888Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-11T09:54:47.4066334Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-11T09:54:47.4066673Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-11T09:54:47.4067010Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-11T09:54:47.4067325Z ##[endgroup]
+2026-12-11T09:57:45.0046241Z {"archive": "/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lean-ci/checkpoint.tar.gz", "sha256": "d1895ddc264dd5ce0fb6efc21b1c7b337c209879d8514e8718cd6accb903d656", "bytes": 4035559131, "files": 109338}
+2026-12-11T09:57:47.7074294Z ##[group]Run actions/upload-artifact@v4
+2026-12-11T09:57:47.7074538Z with:
+2026-12-11T09:57:47.7074707Z   name: lean-checkpoint-1
+2026-12-11T09:57:47.7074959Z   path: .lean-ci/checkpoint.tar.gz
+.lean-ci/checkpoint.sha256
+
+2026-12-11T09:57:47.7075225Z   compression-level: 0
+2026-12-11T09:57:47.7075406Z   retention-days: 14
+2026-12-11T09:57:47.7075585Z   if-no-files-found: error
+2026-12-11T09:57:47.7075774Z   overwrite: false
+2026-12-11T09:57:47.7075946Z   include-hidden-files: false
+2026-12-11T09:57:47.7076127Z env:
+2026-12-11T09:57:47.7076319Z   BASE_SHA: fb67993e9cb3465be2cb4dca9731d294fedc5431
+2026-12-11T09:57:47.7076550Z   INPUT_MODULES: 
+2026-12-11T09:57:47.7076884Z   INPUT_CONTRIBUTION: ci/lean/contributions/continuation-level-class-compact-geometry-b88d.json
+2026-12-11T09:57:47.7077273Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-11T09:57:47.7077594Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-11T09:57:47.7077945Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-11T09:57:47.7078225Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-11T09:57:47.7078503Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-11T09:57:47.7078790Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-11T09:57:47.7079025Z ##[endgroup]
+2026-12-11T09:57:47.8429571Z (node:5588) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-11T09:57:47.8430360Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-11T09:57:47.8469784Z Multiple search paths detected. Calculating the least common ancestor of all paths
+2026-12-11T09:57:47.8471337Z The least common ancestor is /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lean-ci. This will be the root directory of the artifact
+2026-12-11T09:57:47.8472195Z With the provided path, there will be 2 files uploaded
+2026-12-11T09:57:47.8474780Z Artifact name is valid!
+2026-12-11T09:57:47.8475369Z Root directory input is valid!
+2026-12-11T09:57:48.3656242Z Beginning upload of artifact content to blob storage
+2026-12-11T09:57:48.4031818Z (node:5588) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-11T09:57:49.5523755Z Uploaded bytes 8388608
+2026-12-11T09:57:49.5749252Z Uploaded bytes 16777216
+2026-12-11T09:57:49.5840825Z Uploaded bytes 25165824
+2026-12-11T09:57:49.8269574Z Uploaded bytes 33554432
+2026-12-11T09:57:49.9256718Z Uploaded bytes 41943040
+2026-12-11T09:57:49.9341071Z Uploaded bytes 50331648
+2026-12-11T09:57:49.9835523Z Uploaded bytes 58720256
+2026-12-11T09:57:50.1634804Z Uploaded bytes 67108864
+2026-12-11T09:57:50.2721379Z Uploaded bytes 75497472
+2026-12-11T09:57:50.2918143Z Uploaded bytes 83886080
+2026-12-11T09:57:50.3754754Z Uploaded bytes 92274688
+2026-12-11T09:57:50.4834097Z Uploaded bytes 100663296
+2026-12-11T09:57:50.6569855Z Uploaded bytes 109051904
+2026-12-11T09:57:50.6736046Z Uploaded bytes 117440512
+2026-12-11T09:57:50.7688686Z Uploaded bytes 125829120
+2026-12-11T09:57:50.9468883Z Uploaded bytes 134217728
+2026-12-11T09:57:51.0162418Z Uploaded bytes 142606336
+2026-12-11T09:57:51.0744158Z Uploaded bytes 150994944
+2026-12-11T09:57:51.1637112Z Uploaded bytes 159383552
+2026-12-11T09:57:51.2687407Z Uploaded bytes 167772160
+2026-12-11T09:57:51.4830871Z Uploaded bytes 176160768
+2026-12-11T09:57:51.5130503Z Uploaded bytes 184549376
+2026-12-11T09:57:51.5965642Z Uploaded bytes 192937984
+2026-12-11T09:57:51.6698363Z Uploaded bytes 201326592
+2026-12-11T09:57:51.8436364Z Uploaded bytes 209715200
+2026-12-11T09:57:51.8540382Z Uploaded bytes 218103808
+2026-12-11T09:57:52.1530395Z Uploaded bytes 226492416
+2026-12-11T09:57:52.1672337Z Uploaded bytes 234881024
+2026-12-11T09:57:52.2045006Z Uploaded bytes 243269632
+2026-12-11T09:57:52.2256171Z Uploaded bytes 251658240
+2026-12-11T09:57:52.5043101Z Uploaded bytes 260046848
+2026-12-11T09:57:52.5236905Z Uploaded bytes 268435456
+2026-12-11T09:57:52.5345505Z Uploaded bytes 276824064
+2026-12-11T09:57:52.5559501Z Uploaded bytes 285212672
+2026-12-11T09:57:52.8565104Z Uploaded bytes 293601280
+2026-12-11T09:57:52.8727644Z Uploaded bytes 301989888
+2026-12-11T09:57:52.8874144Z Uploaded bytes 310378496
+2026-12-11T09:57:52.9781213Z Uploaded bytes 318767104
+2026-12-11T09:57:53.2185479Z Uploaded bytes 327155712
+2026-12-11T09:57:53.2294855Z Uploaded bytes 335544320
+2026-12-11T09:57:53.3414556Z Uploaded bytes 343932928
+2026-12-11T09:57:53.5946070Z Uploaded bytes 352321536
+2026-12-11T09:57:53.8585046Z Uploaded bytes 360710144
+2026-12-11T09:57:53.9492694Z Uploaded bytes 369098752
+2026-12-11T09:57:53.9786221Z Uploaded bytes 377487360
+2026-12-11T09:57:54.0060436Z Uploaded bytes 385875968
+2026-12-11T09:57:54.2398444Z Uploaded bytes 394264576
+2026-12-11T09:57:54.2829384Z Uploaded bytes 402653184
+2026-12-11T09:57:54.4034764Z Uploaded bytes 411041792
+2026-12-11T09:57:54.5303959Z Uploaded bytes 419430400
+2026-12-11T09:57:54.6791931Z Uploaded bytes 427819008
+2026-12-11T09:57:54.7310954Z Uploaded bytes 436207616
+2026-12-11T09:57:54.9245057Z Uploaded bytes 444596224
+2026-12-11T09:57:55.1136449Z Uploaded bytes 452984832
+2026-12-11T09:57:55.2480466Z Uploaded bytes 461373440
+2026-12-11T09:57:55.3195207Z Uploaded bytes 469762048
+2026-12-11T09:57:55.4570916Z Uploaded bytes 478150656
+2026-12-11T09:57:55.6374564Z Uploaded bytes 486539264
+2026-12-11T09:57:55.7126923Z Uploaded bytes 494927872
+2026-12-11T09:57:55.7660438Z Uploaded bytes 503316480
+2026-12-11T09:57:55.9491683Z Uploaded bytes 511705088
+2026-12-11T09:57:55.9640220Z Uploaded bytes 520093696
+2026-12-11T09:57:56.2519326Z Uploaded bytes 528482304
+2026-12-11T09:57:56.3602428Z Uploaded bytes 536870912
+2026-12-11T09:57:56.3859455Z Uploaded bytes 545259520
+2026-12-11T09:57:56.4039165Z Uploaded bytes 553648128
+2026-12-11T09:57:56.7597308Z Uploaded bytes 562036736
+2026-12-11T09:57:56.7738358Z Uploaded bytes 570425344
+2026-12-11T09:57:56.8115663Z Uploaded bytes 578813952
+2026-12-11T09:57:56.9891954Z Uploaded bytes 587202560
+2026-12-11T09:57:57.1856460Z Uploaded bytes 595591168
+2026-12-11T09:57:57.2499597Z Uploaded bytes 603979776
+2026-12-11T09:57:57.2940919Z Uploaded bytes 612368384
+2026-12-11T09:57:57.5329370Z Uploaded bytes 620756992
+2026-12-11T09:57:57.5422607Z Uploaded bytes 629145600
+2026-12-11T09:57:57.7012025Z Uploaded bytes 637534208
+2026-12-11T09:57:57.7100905Z Uploaded bytes 645922816
+2026-12-11T09:57:57.9730533Z Uploaded bytes 654311424
+2026-12-11T09:57:58.1315083Z Uploaded bytes 662700032
+2026-12-11T09:57:58.3345083Z Uploaded bytes 671088640
+2026-12-11T09:57:58.3640301Z Uploaded bytes 679477248
+2026-12-11T09:57:58.4815262Z Uploaded bytes 687865856
+2026-12-11T09:57:58.8552978Z Uploaded bytes 696254464
+2026-12-11T09:57:58.9532558Z Uploaded bytes 704643072
+2026-12-11T09:57:59.0821063Z Uploaded bytes 713031680
+2026-12-11T09:57:59.3926171Z Uploaded bytes 721420288
+2026-12-11T09:57:59.4135397Z Uploaded bytes 729808896
+2026-12-11T09:57:59.5011934Z Uploaded bytes 738197504
+2026-12-11T09:57:59.8791692Z Uploaded bytes 746586112
+2026-12-11T09:57:59.9165819Z Uploaded bytes 754974720
+2026-12-11T09:58:00.1272991Z Uploaded bytes 763363328
+2026-12-11T09:58:00.3300897Z Uploaded bytes 771751936
+2026-12-11T09:58:00.3455174Z Uploaded bytes 780140544
+2026-12-11T09:58:00.7255213Z Uploaded bytes 788529152
+2026-12-11T09:58:00.7404859Z Uploaded bytes 796917760
+2026-12-11T09:58:00.8734184Z Uploaded bytes 805306368
+2026-12-11T09:58:01.1404561Z Uploaded bytes 813694976
+2026-12-11T09:58:01.2404473Z Uploaded bytes 822083584
+2026-12-11T09:58:01.5104901Z Uploaded bytes 830472192
+2026-12-11T09:58:01.5774515Z Uploaded bytes 838860800
+2026-12-11T09:58:01.5924553Z Uploaded bytes 847249408
+2026-12-11T09:58:02.0775856Z Uploaded bytes 855638016
+2026-12-11T09:58:02.1475830Z Uploaded bytes 864026624
+2026-12-11T09:58:02.1604722Z Uploaded bytes 872415232
+2026-12-11T09:58:02.2991254Z Uploaded bytes 880803840
+2026-12-11T09:58:02.4742179Z Uploaded bytes 889192448
+2026-12-11T09:58:02.7993116Z Uploaded bytes 897581056
+2026-12-11T09:58:03.0083890Z Uploaded bytes 905969664
+2026-12-11T09:58:03.0311041Z Uploaded bytes 914358272
+2026-12-11T09:58:03.1037013Z Uploaded bytes 922746880
+2026-12-11T09:58:03.4513419Z Uploaded bytes 931135488
+2026-12-11T09:58:03.5501028Z Uploaded bytes 939524096
+2026-12-11T09:58:03.7118783Z Uploaded bytes 947912704
+2026-12-11T09:58:03.9561889Z Uploaded bytes 956301312
+2026-12-11T09:58:03.9657281Z Uploaded bytes 964689920
+2026-12-11T09:58:04.1466512Z Uploaded bytes 973078528
+2026-12-11T09:58:04.3574942Z Uploaded bytes 981467136
+2026-12-11T09:58:04.3665341Z Uploaded bytes 989855744
+2026-12-11T09:58:04.7762752Z Uploaded bytes 998244352
+2026-12-11T09:58:04.7884739Z Uploaded bytes 1006632960
+2026-12-11T09:58:04.8951366Z Uploaded bytes 1015021568
+2026-12-11T09:58:05.0162972Z Uploaded bytes 1023410176
+2026-12-11T09:58:05.1796905Z Uploaded bytes 1031798784
+2026-12-11T09:58:05.4221975Z Uploaded bytes 1040187392
+2026-12-11T09:58:05.6302404Z Uploaded bytes 1048576000
+2026-12-11T09:58:05.6574291Z Uploaded bytes 1056964608
+2026-12-11T09:58:05.6945151Z Uploaded bytes 1065353216
+2026-12-11T09:58:06.0415117Z Uploaded bytes 1073741824
+2026-12-11T09:58:06.0511986Z Uploaded bytes 1082130432
+2026-12-11T09:58:06.3898197Z Uploaded bytes 1090519040
+2026-12-11T09:58:06.5241430Z Uploaded bytes 1098907648
+2026-12-11T09:58:06.6072007Z Uploaded bytes 1107296256
+2026-12-11T09:58:06.6756186Z Uploaded bytes 1115684864
+2026-12-11T09:58:07.0103004Z Uploaded bytes 1124073472
+2026-12-11T09:58:07.0449976Z Uploaded bytes 1132462080
+2026-12-11T09:58:07.3157101Z Uploaded bytes 1140850688
+2026-12-11T09:58:07.4522681Z Uploaded bytes 1149239296
+2026-12-11T09:58:07.5716542Z Uploaded bytes 1157627904
+2026-12-11T09:58:07.7213408Z Uploaded bytes 1166016512
+2026-12-11T09:58:07.8676838Z Uploaded bytes 1174405120
+2026-12-11T09:58:07.9793684Z Uploaded bytes 1182793728
+2026-12-11T09:58:08.3358655Z Uploaded bytes 1191182336
+2026-12-11T09:58:08.3474792Z Uploaded bytes 1199570944
+2026-12-11T09:58:08.4298724Z Uploaded bytes 1207959552
+2026-12-11T09:58:08.7334471Z Uploaded bytes 1216348160
+2026-12-11T09:58:08.7599082Z Uploaded bytes 1224736768
+2026-12-11T09:58:09.1345182Z Uploaded bytes 1233125376
+2026-12-11T09:58:09.1454962Z Uploaded bytes 1241513984
+2026-12-11T09:58:09.2191661Z Uploaded bytes 1249902592
+2026-12-11T09:58:09.3722577Z Uploaded bytes 1258291200
+2026-12-11T09:58:09.6373119Z Uploaded bytes 1266679808
+2026-12-11T09:58:09.7444122Z Uploaded bytes 1275068416
+2026-12-11T09:58:09.9582051Z Uploaded bytes 1283457024
+2026-12-11T09:58:10.0202278Z Uploaded bytes 1291845632
+2026-12-11T09:58:10.1484207Z Uploaded bytes 1300234240
+2026-12-11T09:58:10.4405537Z Uploaded bytes 1308622848
+2026-12-11T09:58:10.5482216Z Uploaded bytes 1317011456
+2026-12-11T09:58:10.6433519Z Uploaded bytes 1325400064
+2026-12-11T09:58:10.7795882Z Uploaded bytes 1333788672
+2026-12-11T09:58:10.9561947Z Uploaded bytes 1342177280
+2026-12-11T09:58:11.0944353Z Uploaded bytes 1350565888
+2026-12-11T09:58:11.2777182Z Uploaded bytes 1358954496
+2026-12-11T09:58:11.4607918Z Uploaded bytes 1367343104
+2026-12-11T09:58:11.6074382Z Uploaded bytes 1375731712
+2026-12-11T09:58:11.7433016Z Uploaded bytes 1384120320
+2026-12-11T09:58:11.8731128Z Uploaded bytes 1392508928
+2026-12-11T09:58:11.9179871Z Uploaded bytes 1400897536
+2026-12-11T09:58:12.3000183Z Uploaded bytes 1409286144
+2026-12-11T09:58:12.4006497Z Uploaded bytes 1417674752
+2026-12-11T09:58:12.4479736Z Uploaded bytes 1426063360
+2026-12-11T09:58:12.6073358Z Uploaded bytes 1434451968
+2026-12-11T09:58:12.7421486Z Uploaded bytes 1442840576
+2026-12-11T09:58:12.9858916Z Uploaded bytes 1451229184
+2026-12-11T09:58:13.1362280Z Uploaded bytes 1459617792
+2026-12-11T09:58:13.2410471Z Uploaded bytes 1468006400
+2026-12-11T09:58:13.2532103Z Uploaded bytes 1476395008
+2026-12-11T09:58:13.5271301Z Uploaded bytes 1484783616
+2026-12-11T09:58:13.6514255Z Uploaded bytes 1493172224
+2026-12-11T09:58:13.9408207Z Uploaded bytes 1501560832
+2026-12-11T09:58:13.9751311Z Uploaded bytes 1509949440
+2026-12-11T09:58:14.1414343Z Uploaded bytes 1518338048
+2026-12-11T09:58:14.3660571Z Uploaded bytes 1526726656
+2026-12-11T09:58:14.3924030Z Uploaded bytes 1535115264
+2026-12-11T09:58:14.5971340Z Uploaded bytes 1543503872
+2026-12-11T09:58:14.8440235Z Uploaded bytes 1551892480
+2026-12-11T09:58:14.9614945Z Uploaded bytes 1560281088
+2026-12-11T09:58:14.9853071Z Uploaded bytes 1568669696
+2026-12-11T09:58:15.2772275Z Uploaded bytes 1577058304
+2026-12-11T09:58:15.3250690Z Uploaded bytes 1585446912
+2026-12-11T09:58:15.6086573Z Uploaded bytes 1593835520
+2026-12-11T09:58:15.7188363Z Uploaded bytes 1602224128
+2026-12-11T09:58:15.7324319Z Uploaded bytes 1610612736
+2026-12-11T09:58:15.9785676Z Uploaded bytes 1619001344
+2026-12-11T09:58:16.1703635Z Uploaded bytes 1627389952
+2026-12-11T09:58:16.2462074Z Uploaded bytes 1635778560
+2026-12-11T09:58:16.4604825Z Uploaded bytes 1644167168
+2026-12-11T09:58:16.5431190Z Uploaded bytes 1652555776
+2026-12-11T09:58:16.5824821Z Uploaded bytes 1660944384
+2026-12-11T09:58:16.8879040Z Uploaded bytes 1669332992
+2026-12-11T09:58:17.0117938Z Uploaded bytes 1677721600
+2026-12-11T09:58:17.1299392Z Uploaded bytes 1686110208
+2026-12-11T09:58:17.2333894Z Uploaded bytes 1694498816
+2026-12-11T09:58:17.4665744Z Uploaded bytes 1702887424
+2026-12-11T09:58:17.4764942Z Uploaded bytes 1711276032
+2026-12-11T09:58:17.7139681Z Uploaded bytes 1719664640
+2026-12-11T09:58:17.8654449Z Uploaded bytes 1728053248
+2026-12-11T09:58:17.8916598Z Uploaded bytes 1736441856
+2026-12-11T09:58:18.0296020Z Uploaded bytes 1744830464
+2026-12-11T09:58:18.2744737Z Uploaded bytes 1753219072
+2026-12-11T09:58:18.3328260Z Uploaded bytes 1761607680
+2026-12-11T09:58:18.5586063Z Uploaded bytes 1769996288
+2026-12-11T09:58:18.6057430Z Uploaded bytes 1778384896
+2026-12-11T09:58:18.7247986Z Uploaded bytes 1786773504
+2026-12-11T09:58:18.8711442Z Uploaded bytes 1795162112
+2026-12-11T09:58:19.1361318Z Uploaded bytes 1803550720
+2026-12-11T09:58:19.1673636Z Uploaded bytes 1811939328
+2026-12-11T09:58:19.2386670Z Uploaded bytes 1820327936
+2026-12-11T09:58:19.4144021Z Uploaded bytes 1828716544
+2026-12-11T09:58:19.5302911Z Uploaded bytes 1837105152
+2026-12-11T09:58:19.8132879Z Uploaded bytes 1845493760
+2026-12-11T09:58:19.8897374Z Uploaded bytes 1853882368
+2026-12-11T09:58:19.9108929Z Uploaded bytes 1862270976
+2026-12-11T09:58:19.9814503Z Uploaded bytes 1870659584
+2026-12-11T09:58:20.3520382Z Uploaded bytes 1879048192
+2026-12-11T09:58:20.3726027Z Uploaded bytes 1887436800
+2026-12-11T09:58:20.4870355Z Uploaded bytes 1895825408
+2026-12-11T09:58:20.5740541Z Uploaded bytes 1904214016
+2026-12-11T09:58:20.7712103Z Uploaded bytes 1912602624
+2026-12-11T09:58:21.0481444Z Uploaded bytes 1920991232
+2026-12-11T09:58:21.0806086Z Uploaded bytes 1929379840
+2026-12-11T09:58:21.1240266Z Uploaded bytes 1937768448
+2026-12-11T09:58:21.1749451Z Uploaded bytes 1946157056
+2026-12-11T09:58:21.5575017Z Uploaded bytes 1954545664
+2026-12-11T09:58:21.6050332Z Uploaded bytes 1962934272
+2026-12-11T09:58:21.6153975Z Uploaded bytes 1971322880
+2026-12-11T09:58:21.6461132Z Uploaded bytes 1979711488
+2026-12-11T09:58:22.0045058Z Uploaded bytes 1988100096
+2026-12-11T09:58:22.1031257Z Uploaded bytes 1996488704
+2026-12-11T09:58:22.1401089Z Uploaded bytes 2004877312
+2026-12-11T09:58:22.2940411Z Uploaded bytes 2013265920
+2026-12-11T09:58:22.4219886Z Uploaded bytes 2021654528
+2026-12-11T09:58:22.5685023Z Uploaded bytes 2030043136
+2026-12-11T09:58:22.6704603Z Uploaded bytes 2038431744
+2026-12-11T09:58:22.8056615Z Uploaded bytes 2046820352
+2026-12-11T09:58:22.8433399Z Uploaded bytes 2055208960
+2026-12-11T09:58:23.1032123Z Uploaded bytes 2063597568
+2026-12-11T09:58:23.2388327Z Uploaded bytes 2071986176
+2026-12-11T09:58:23.3048040Z Uploaded bytes 2080374784
+2026-12-11T09:58:23.3492299Z Uploaded bytes 2088763392
+2026-12-11T09:58:23.6126924Z Uploaded bytes 2097152000
+2026-12-11T09:58:23.7242940Z Uploaded bytes 2105540608
+2026-12-11T09:58:23.8073410Z Uploaded bytes 2113929216
+2026-12-11T09:58:23.8619879Z Uploaded bytes 2122317824
+2026-12-11T09:58:24.1115485Z Uploaded bytes 2130706432
+2026-12-11T09:58:24.1284606Z Uploaded bytes 2139095040
+2026-12-11T09:58:24.3195301Z Uploaded bytes 2147483648
+2026-12-11T09:58:24.3361421Z Uploaded bytes 2155872256
+2026-12-11T09:58:24.5234085Z Uploaded bytes 2164260864
+2026-12-11T09:58:24.6501421Z Uploaded bytes 2172649472
+2026-12-11T09:58:24.8325080Z Uploaded bytes 2181038080
+2026-12-11T09:58:24.8474182Z Uploaded bytes 2189426688
+2026-12-11T09:58:24.9524530Z Uploaded bytes 2197815296
+2026-12-11T09:58:25.1266648Z Uploaded bytes 2206203904
+2026-12-11T09:58:25.3158556Z Uploaded bytes 2214592512
+2026-12-11T09:58:25.3366015Z Uploaded bytes 2222981120
+2026-12-11T09:58:25.3908537Z Uploaded bytes 2231369728
+2026-12-11T09:58:25.5959312Z Uploaded bytes 2239758336
+2026-12-11T09:58:25.8050459Z Uploaded bytes 2248146944
+2026-12-11T09:58:25.8174413Z Uploaded bytes 2256535552
+2026-12-11T09:58:25.8277779Z Uploaded bytes 2264924160
+2026-12-11T09:58:26.0282789Z Uploaded bytes 2273312768
+2026-12-11T09:58:26.2252193Z Uploaded bytes 2281701376
+2026-12-11T09:58:26.2813909Z Uploaded bytes 2290089984
+2026-12-11T09:58:26.3939340Z Uploaded bytes 2298478592
+2026-12-11T09:58:26.5152150Z Uploaded bytes 2306867200
+2026-12-11T09:58:26.6130911Z Uploaded bytes 2315255808
+2026-12-11T09:58:26.7033153Z Uploaded bytes 2323644416
+2026-12-11T09:58:26.9370108Z Uploaded bytes 2332033024
+2026-12-11T09:58:26.9662182Z Uploaded bytes 2340421632
+2026-12-11T09:58:27.0078266Z Uploaded bytes 2348810240
+2026-12-11T09:58:27.1275048Z Uploaded bytes 2357198848
+2026-12-11T09:58:27.4310541Z Uploaded bytes 2365587456
+2026-12-11T09:58:27.4865666Z Uploaded bytes 2373976064
+2026-12-11T09:58:27.6123734Z Uploaded bytes 2382364672
+2026-12-11T09:58:27.6612085Z Uploaded bytes 2390753280
+2026-12-11T09:58:27.8552654Z Uploaded bytes 2399141888
+2026-12-11T09:58:27.8692164Z Uploaded bytes 2407530496
+2026-12-11T09:58:28.0254472Z Uploaded bytes 2415919104
+2026-12-11T09:58:28.2540947Z Uploaded bytes 2424307712
+2026-12-11T09:58:28.2676757Z Uploaded bytes 2432696320
+2026-12-11T09:58:28.3493524Z Uploaded bytes 2441084928
+2026-12-11T09:58:28.5148207Z Uploaded bytes 2449473536
+2026-12-11T09:58:28.7237297Z Uploaded bytes 2457862144
+2026-12-11T09:58:28.8304943Z Uploaded bytes 2466250752
+2026-12-11T09:58:28.9030554Z Uploaded bytes 2474639360
+2026-12-11T09:58:28.9243550Z Uploaded bytes 2483027968
+2026-12-11T09:58:29.1635131Z Uploaded bytes 2491416576
+2026-12-11T09:58:29.2465524Z Uploaded bytes 2499805184
+2026-12-11T09:58:29.3508670Z Uploaded bytes 2508193792
+2026-12-11T09:58:29.5695690Z Uploaded bytes 2516582400
+2026-12-11T09:58:29.6134218Z Uploaded bytes 2524971008
+2026-12-11T09:58:29.6872283Z Uploaded bytes 2533359616
+2026-12-11T09:58:29.7547200Z Uploaded bytes 2541748224
+2026-12-11T09:58:30.0290668Z Uploaded bytes 2550136832
+2026-12-11T09:58:30.2456642Z Uploaded bytes 2558525440
+2026-12-11T09:58:30.2766309Z Uploaded bytes 2566914048
+2026-12-11T09:58:30.2898591Z Uploaded bytes 2575302656
+2026-12-11T09:58:30.3507170Z Uploaded bytes 2583691264
+2026-12-11T09:58:30.6566518Z Uploaded bytes 2592079872
+2026-12-11T09:58:30.7178050Z Uploaded bytes 2600468480
+2026-12-11T09:58:30.8013792Z Uploaded bytes 2608857088
+2026-12-11T09:58:30.8763697Z Uploaded bytes 2617245696
+2026-12-11T09:58:31.0570460Z Uploaded bytes 2625634304
+2026-12-11T09:58:31.1118730Z Uploaded bytes 2634022912
+2026-12-11T09:58:31.2859957Z Uploaded bytes 2642411520
+2026-12-11T09:58:31.4121118Z Uploaded bytes 2650800128
+2026-12-11T09:58:31.4310038Z Uploaded bytes 2659188736
+2026-12-11T09:58:31.5240094Z Uploaded bytes 2667577344
+2026-12-11T09:58:31.6239444Z Uploaded bytes 2675965952
+2026-12-11T09:58:31.8174015Z Uploaded bytes 2684354560
+2026-12-11T09:58:31.8572174Z Uploaded bytes 2692743168
+2026-12-11T09:58:31.9962962Z Uploaded bytes 2701131776
+2026-12-11T09:58:32.2312785Z Uploaded bytes 2709520384
+2026-12-11T09:58:32.2432863Z Uploaded bytes 2717908992
+2026-12-11T09:58:32.3087912Z Uploaded bytes 2726297600
+2026-12-11T09:58:32.3890107Z Uploaded bytes 2734686208
+2026-12-11T09:58:32.6374008Z Uploaded bytes 2743074816
+2026-12-11T09:58:32.6748601Z Uploaded bytes 2751463424
+2026-12-11T09:58:32.7256861Z Uploaded bytes 2759852032
+2026-12-11T09:58:32.7948204Z Uploaded bytes 2768240640
+2026-12-11T09:58:33.0121062Z Uploaded bytes 2776629248
+2026-12-11T09:58:33.0538937Z Uploaded bytes 2785017856
+2026-12-11T09:58:33.2728252Z Uploaded bytes 2793406464
+2026-12-11T09:58:33.3644010Z Uploaded bytes 2801795072
+2026-12-11T09:58:33.4240590Z Uploaded bytes 2810183680
+2026-12-11T09:58:33.4556721Z Uploaded bytes 2818572288
+2026-12-11T09:58:33.7881932Z Uploaded bytes 2826960896
+2026-12-11T09:58:33.8368863Z Uploaded bytes 2835349504
+2026-12-11T09:58:33.9165849Z Uploaded bytes 2843738112
+2026-12-11T09:58:33.9874092Z Uploaded bytes 2852126720
+2026-12-11T09:58:34.2645870Z Uploaded bytes 2860515328
+2026-12-11T09:58:34.3589429Z Uploaded bytes 2868903936
+2026-12-11T09:58:34.3708333Z Uploaded bytes 2877292544
+2026-12-11T09:58:34.5941977Z Uploaded bytes 2885681152
+2026-12-11T09:58:34.6064762Z Uploaded bytes 2894069760
+2026-12-11T09:58:34.7398998Z Uploaded bytes 2902458368
+2026-12-11T09:58:34.9219995Z Uploaded bytes 2910846976
+2026-12-11T09:58:34.9427304Z Uploaded bytes 2919235584
+2026-12-11T09:58:35.1368996Z Uploaded bytes 2927624192
+2026-12-11T09:58:35.1700497Z Uploaded bytes 2936012800
+2026-12-11T09:58:35.3580475Z Uploaded bytes 2944401408
+2026-12-11T09:58:35.4127474Z Uploaded bytes 2952790016
+2026-12-11T09:58:35.5095825Z Uploaded bytes 2961178624
+2026-12-11T09:58:35.7222385Z Uploaded bytes 2969567232
+2026-12-11T09:58:35.7902418Z Uploaded bytes 2977955840
+2026-12-11T09:58:35.8828090Z Uploaded bytes 2986344448
+2026-12-11T09:58:35.8924052Z Uploaded bytes 2994733056
+2026-12-11T09:58:36.2329045Z Uploaded bytes 3003121664
+2026-12-11T09:58:36.2547814Z Uploaded bytes 3011510272
+2026-12-11T09:58:36.2845259Z Uploaded bytes 3019898880
+2026-12-11T09:58:36.3422326Z Uploaded bytes 3028287488
+2026-12-11T09:58:36.6433673Z Uploaded bytes 3036676096
+2026-12-11T09:58:36.6568576Z Uploaded bytes 3045064704
+2026-12-11T09:58:36.7784293Z Uploaded bytes 3053453312
+2026-12-11T09:58:36.8699715Z Uploaded bytes 3061841920
+2026-12-11T09:58:37.0244992Z Uploaded bytes 3070230528
+2026-12-11T09:58:37.0364187Z Uploaded bytes 3078619136
+2026-12-11T09:58:37.2094029Z Uploaded bytes 3087007744
+2026-12-11T09:58:37.3718566Z Uploaded bytes 3095396352
+2026-12-11T09:58:37.3970262Z Uploaded bytes 3103784960
+2026-12-11T09:58:37.5266099Z Uploaded bytes 3112173568
+2026-12-11T09:58:37.6314577Z Uploaded bytes 3120562176
+2026-12-11T09:58:37.7503638Z Uploaded bytes 3128950784
+2026-12-11T09:58:37.7834479Z Uploaded bytes 3137339392
+2026-12-11T09:58:38.0242309Z Uploaded bytes 3145728000
+2026-12-11T09:58:38.1206202Z Uploaded bytes 3154116608
+2026-12-11T09:58:38.1640466Z Uploaded bytes 3162505216
+2026-12-11T09:58:38.2027710Z Uploaded bytes 3170893824
+2026-12-11T09:58:38.4144332Z Uploaded bytes 3179282432
+2026-12-11T09:58:38.5609785Z Uploaded bytes 3187671040
+2026-12-11T09:58:38.5755061Z Uploaded bytes 3196059648
+2026-12-11T09:58:38.7514176Z Uploaded bytes 3204448256
+2026-12-11T09:58:38.8280211Z Uploaded bytes 3212836864
+2026-12-11T09:58:38.9000595Z Uploaded bytes 3221225472
+2026-12-11T09:58:38.9273068Z Uploaded bytes 3229614080
+2026-12-11T09:58:39.1950635Z Uploaded bytes 3238002688
+2026-12-11T09:58:39.2472217Z Uploaded bytes 3246391296
+2026-12-11T09:58:39.2787721Z Uploaded bytes 3254779904
+2026-12-11T09:58:39.3303599Z Uploaded bytes 3263168512
+2026-12-11T09:58:39.5883516Z Uploaded bytes 3271557120
+2026-12-11T09:58:39.5974367Z Uploaded bytes 3279945728
+2026-12-11T09:58:39.6839161Z Uploaded bytes 3288334336
+2026-12-11T09:58:39.8713614Z Uploaded bytes 3296722944
+2026-12-11T09:58:39.9320768Z Uploaded bytes 3305111552
+2026-12-11T09:58:39.9555366Z Uploaded bytes 3313500160
+2026-12-11T09:58:40.0870082Z Uploaded bytes 3321888768
+2026-12-11T09:58:40.2680393Z Uploaded bytes 3330277376
+2026-12-11T09:58:40.2897285Z Uploaded bytes 3338665984
+2026-12-11T09:58:40.4561661Z Uploaded bytes 3347054592
+2026-12-11T09:58:40.4894564Z Uploaded bytes 3355443200
+2026-12-11T09:58:40.5896464Z Uploaded bytes 3363831808
+2026-12-11T09:58:40.6261229Z Uploaded bytes 3372220416
+2026-12-11T09:58:40.9155958Z Uploaded bytes 3380609024
+2026-12-11T09:58:40.9557600Z Uploaded bytes 3388997632
+2026-12-11T09:58:40.9966723Z Uploaded bytes 3397386240
+2026-12-11T09:58:41.1606363Z Uploaded bytes 3405774848
+2026-12-11T09:58:41.3258011Z Uploaded bytes 3414163456
+2026-12-11T09:58:41.4257151Z Uploaded bytes 3422552064
+2026-12-11T09:58:41.4475547Z Uploaded bytes 3430940672
+2026-12-11T09:58:41.7905379Z Uploaded bytes 3439329280
+2026-12-11T09:58:41.7981855Z Uploaded bytes 3447717888
+2026-12-11T09:58:41.8063018Z Uploaded bytes 3456106496
+2026-12-11T09:58:41.8149010Z Uploaded bytes 3464495104
+2026-12-11T09:58:42.1434865Z Uploaded bytes 3472883712
+2026-12-11T09:58:42.1554235Z Uploaded bytes 3481272320
+2026-12-11T09:58:42.1605091Z Uploaded bytes 3489660928
+2026-12-11T09:58:42.4103521Z Uploaded bytes 3498049536
+2026-12-11T09:58:42.4925596Z Uploaded bytes 3506438144
+2026-12-11T09:58:42.5011707Z Uploaded bytes 3514826752
+2026-12-11T09:58:42.5560717Z Uploaded bytes 3523215360
+2026-12-11T09:58:42.8801751Z Uploaded bytes 3531603968
+2026-12-11T09:58:42.9562301Z Uploaded bytes 3539992576
+2026-12-11T09:58:43.0086329Z Uploaded bytes 3548381184
+2026-12-11T09:58:43.0595732Z Uploaded bytes 3556769792
+2026-12-11T09:58:43.1864678Z Uploaded bytes 3565158400
+2026-12-11T09:58:43.2933550Z Uploaded bytes 3573547008
+2026-12-11T09:58:43.4132265Z Uploaded bytes 3581935616
+2026-12-11T09:58:43.5382324Z Uploaded bytes 3590324224
+2026-12-11T09:58:43.6196972Z Uploaded bytes 3598712832
+2026-12-11T09:58:43.6772420Z Uploaded bytes 3607101440
+2026-12-11T09:58:43.8154623Z Uploaded bytes 3615490048
+2026-12-11T09:58:43.9204010Z Uploaded bytes 3623878656
+2026-12-11T09:58:43.9642247Z Uploaded bytes 3632267264
+2026-12-11T09:58:44.2149450Z Uploaded bytes 3640655872
+2026-12-11T09:58:44.2522358Z Uploaded bytes 3649044480
+2026-12-11T09:58:44.3229660Z Uploaded bytes 3657433088
+2026-12-11T09:58:44.3870832Z Uploaded bytes 3665821696
+2026-12-11T09:58:44.6336674Z Uploaded bytes 3674210304
+2026-12-11T09:58:44.7298239Z Uploaded bytes 3682598912
+2026-12-11T09:58:44.8185027Z Uploaded bytes 3690987520
+2026-12-11T09:58:44.8334800Z Uploaded bytes 3699376128
+2026-12-11T09:58:44.9875550Z Uploaded bytes 3707764736
+2026-12-11T09:58:45.2329100Z Uploaded bytes 3716153344
+2026-12-11T09:58:45.2517355Z Uploaded bytes 3724541952
+2026-12-11T09:58:45.3371621Z Uploaded bytes 3732930560
+2026-12-11T09:58:45.4633825Z Uploaded bytes 3741319168
+2026-12-11T09:58:45.6055881Z Uploaded bytes 3749707776
+2026-12-11T09:58:45.6200899Z Uploaded bytes 3758096384
+2026-12-11T09:58:45.7400712Z Uploaded bytes 3766484992
+2026-12-11T09:58:45.9776338Z Uploaded bytes 3774873600
+2026-12-11T09:58:45.9863419Z Uploaded bytes 3783262208
+2026-12-11T09:58:46.0289925Z Uploaded bytes 3791650816
+2026-12-11T09:58:46.0701932Z Uploaded bytes 3800039424
+2026-12-11T09:58:46.3493078Z Uploaded bytes 3808428032
+2026-12-11T09:58:46.3705598Z Uploaded bytes 3816816640
+2026-12-11T09:58:46.4697700Z Uploaded bytes 3825205248
+2026-12-11T09:58:46.5705071Z Uploaded bytes 3833593856
+2026-12-11T09:58:46.6952598Z Uploaded bytes 3841982464
+2026-12-11T09:58:46.7675157Z Uploaded bytes 3850371072
+2026-12-11T09:58:46.8403008Z Uploaded bytes 3858759680
+2026-12-11T09:58:47.0607829Z Uploaded bytes 3867148288
+2026-12-11T09:58:47.2019921Z Uploaded bytes 3875536896
+2026-12-11T09:58:47.2290741Z Uploaded bytes 3883925504
+2026-12-11T09:58:47.2421758Z Uploaded bytes 3892314112
+2026-12-11T09:58:47.4064272Z Uploaded bytes 3900702720
+2026-12-11T09:58:47.5863545Z Uploaded bytes 3909091328
+2026-12-11T09:58:47.6236638Z Uploaded bytes 3917479936
+2026-12-11T09:58:47.7373548Z Uploaded bytes 3925868544
+2026-12-11T09:58:47.8765237Z Uploaded bytes 3934257152
+2026-12-11T09:58:48.1206112Z Uploaded bytes 3942645760
+2026-12-11T09:58:48.1841177Z Uploaded bytes 3951034368
+2026-12-11T09:58:48.2091426Z Uploaded bytes 3959422976
+2026-12-11T09:58:48.4189337Z Uploaded bytes 3967811584
+2026-12-11T09:58:48.4817163Z Uploaded bytes 3976200192
+2026-12-11T09:58:48.5795896Z Uploaded bytes 3984588800
+2026-12-11T09:58:48.6486225Z Uploaded bytes 3992977408
+2026-12-11T09:58:48.8117769Z Uploaded bytes 4001366016
+2026-12-11T09:58:48.9222275Z Uploaded bytes 4009754624
+2026-12-11T09:58:48.9676033Z Uploaded bytes 4018143232
+2026-12-11T09:58:49.0057691Z Uploaded bytes 4026531840
+2026-12-11T09:58:49.1955310Z Uploaded bytes 4034920448
+2026-12-11T09:58:49.3082155Z Uploaded bytes 4035559489
+2026-12-11T09:58:49.4075548Z Finished uploading artifact content to blob storage!
+2026-12-11T09:58:49.4077771Z SHA256 digest of uploaded artifact zip is 76b58461dc07503a37ece9ae16580355364860ba72021157a664d412bf7c70fc
+2026-12-11T09:58:49.4078994Z Finalizing artifact upload
+2026-12-11T09:58:49.9742170Z Artifact lean-checkpoint-1.zip successfully finalized. Artifact ID 16510055395
+2026-12-11T09:58:49.9743499Z Artifact lean-checkpoint-1 has been successfully uploaded! Final size is 4035559489 bytes. Artifact ID is 16510055395
+2026-12-11T09:58:49.9748963Z Artifact download URL: https://github.com/gexahedron/unit-vector-flows-lean/actions/runs/48755586644/artifacts/16510055395
+2026-12-11T09:58:50.0007546Z Post job cleanup.
+2026-12-11T09:58:50.0723973Z [command]/usr/bin/git version
+2026-12-11T09:58:50.0757619Z git version 2.56.1
+2026-12-11T09:58:50.0784133Z Temporarily overriding HOME='/home/runner/work/_temp/22adfe56-a470-4e07-9e87-ab7f9c85fa7c' before making global git config changes
+2026-12-11T09:58:50.0784989Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-11T09:58:50.0788265Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean
+2026-12-11T09:58:50.0820956Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-11T09:58:50.0848076Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-11T09:58:50.1089940Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-11T09:58:50.1116914Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-11T09:58:50.1371295Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-11T09:58:50.1398296Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-11T09:58:50.1744070Z Cleaning up orphan processes
+2026-12-11T09:58:50.1946967Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/cache/restore@v4, actions/cache/save@v4, actions/checkout@v4, actions/setup-python@v5, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

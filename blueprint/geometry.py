@@ -388,14 +388,19 @@ def _opposing_routes(edges):
             'minimum_overlap_points':SHARED_ROUTE_MINIMUM},straight_issues,curve_issues
 
 
-def audit_geometry(svgRoot, data, classification):
+def audit_geometry(svgRoot, data, classification=None):
     """Return counts, exact issue records and endpoint maxima without mutation.
 
     ``svgRoot`` is an ElementTree SVG root. ``data`` is milestones.json's decoded
-    object; ``classification`` is layout_areas.json's decoded object. No status,
+    object; ``classification`` is layout_areas.json's decoded object, or None
+    for one genuinely ungrouped DAG. Ungrouped validation requires zero frames
+    and applies prerequisite ordering to the entire graph. No status,
     evidence, mathematical statement or dependency is rewritten.
     """
     issues = collections.defaultdict(list)
+    ungrouped = classification is None
+    if ungrouped:
+        classification = {'areas': []}
     report = {"counts": {}, "issues": issues, "endpoint_maxima": {"start_gap": 0., "arrow_gap": 0.}}
     report['direction_checks'] = dict(bottom_exits=0, top_entries=0,
                                       downward_departures=0, downward_arrivals=0)
@@ -432,6 +437,8 @@ def audit_geometry(svgRoot, data, classification):
                    for p in a["panels"] for node in p["nodeIds"]]
     panel_of = {node: panel for node, panel, area in memberships}
     area_of = {node: area for node, panel, area in memberships}
+    if ungrouped:
+        panel_of = {key: 'global' for key in records}
     expected_panels = {p["id"] for a in classification["areas"] for p in a["panels"]}
     expected_areas = {a["id"] for a in classification["areas"]}
     expected_edges = {(dep, n["id"]) for n in records.values() for dep in n["needs"]}
@@ -449,7 +456,7 @@ def audit_geometry(svgRoot, data, classification):
                                         "extra": sorted(actual - expected), "duplicates": count - unique_count})
     if len(records) != len(data["nodes"]):
         issues["inventory"].append({"kind": "mathematical nodes", "duplicates": len(data["nodes"]) - len(records)})
-    if len(memberships) != len(panel_of) or set(panel_of) != set(records):
+    if not ungrouped and (len(memberships) != len(panel_of) or set(panel_of) != set(records)):
         issues["inventory"].append({"kind": "panel membership", "duplicates": len(memberships) - len(panel_of),
                                     "missing": sorted(set(records) - set(panel_of)), "extra": sorted(set(panel_of) - set(records))})
     for name, entries in groups.items():
@@ -472,13 +479,14 @@ def audit_geometry(svgRoot, data, classification):
     view = (vx, vy, vx + width, vy + height)
     for key, node in nodes.items():
         bounds = node["shape"]["bounds"]
-        panel = panels[panel_of[key]]["shape"]["bounds"]
-        overflow = [max(0, panel[0] - bounds[0]), max(0, panel[1] - bounds[1]),
-                    max(0, bounds[2] - panel[2]), max(0, bounds[3] - panel[3])]
-        if max(overflow) > 1:
-            issues["node_outside_panel"].append({"node": key, "panel": panel_of[key], "overflow": overflow})
-        if bounds[1] < panel[1] + 36:
-            issues["node_in_panel_heading"].append({"node": key, "panel": panel_of[key]})
+        if not ungrouped:
+            panel = panels[panel_of[key]]["shape"]["bounds"]
+            overflow = [max(0, panel[0] - bounds[0]), max(0, panel[1] - bounds[1]),
+                        max(0, bounds[2] - panel[2]), max(0, bounds[3] - panel[3])]
+            if max(overflow) > 1:
+                issues["node_outside_panel"].append({"node": key, "panel": panel_of[key], "overflow": overflow})
+            if bounds[1] < panel[1] + 36:
+                issues["node_in_panel_heading"].append({"node": key, "panel": panel_of[key]})
         if bounds[0] < view[0] or bounds[1] < view[1] or bounds[2] > view[2] or bounds[3] > view[3]:
             issues["node_outside_viewbox"].append({"node": key})
     for name, group in (("node", nodes), ("panel", panels), ("area", areas)):
@@ -624,7 +632,7 @@ def audit_geometry(svgRoot, data, classification):
     return report
 
 
-def assert_geometry(svgRoot, data, classification):
+def assert_geometry(svgRoot, data, classification=None):
     """Return the audit report or raise GeometryError with precise first cases."""
     report = audit_geometry(svgRoot, data, classification)
     if report["issue_counts"]:
