@@ -4,6 +4,7 @@ public import JainFirst.Pairwise.NativeContinuationPreglueOrdinaryResidualCovari
 public import JainFirst.Pairwise.NativeContinuationPreglueReadoutResidualBound
 import all JainFirst.Analysis.RegionalReadoutJets
 import all JainFirst.Native.BlockF2ClosedCore
+import all JainFirst.Pairwise.MixedStageCompatibleCoreSpatialCoefficientDomain
 
 /-!
 # The two actual reader corrections are controlled by the physical residual
@@ -76,7 +77,7 @@ private theorem heightTubeAmbientResidual_zero_eq_vertical
   have h0 : (0 : Fibre) ∈ ball 0 S.radius := mem_ball_self S.radius_pos
   let y := S.tube (z, 0)
   let B := S.tube_frame z 0 h0
-  let L := mfderiv Iₛ 𝓘(ℝ, Ambient) ι y
+  let L : Fibre →L[ℝ] Ambient := mfderiv Iₛ 𝓘(ℝ, Ambient) ι y
   let a := mfderiv 𝓘(ℝ, Point) Iₛ (fun q : Point ↦ S.tube (q, 0)) z (1, 0)
   let b := mfderiv 𝓘(ℝ, Point) Iₛ (fun q : Point ↦ S.tube (q, 0)) z (0, 1)
   let H₀ := chordVectorField P z.2 y
@@ -92,7 +93,7 @@ private theorem heightTubeAmbientResidual_zero_eq_vertical
   rw [S.horizontal_ambientShift ι (sphereProductInclusion_contMDiff D) 0 hz h0,
     S.horizontal_ambientShift ι (sphereProductInclusion_contMDiff D) 0 hz h0,
     S.vertical_ambientShift ι (sphereProductInclusion_contMDiff D) 0 hz h0]
-  simp only [add_zero, SpatialStripTube.ambientShift, SpatialStripTube.pairZerothResidualInFrame,
+  simp only [SpatialStripTube.ambientShift, SpatialStripTube.pairZerothResidualInFrame,
     dite_eq_left h0]
   change L a + roundSpatialAmbientStructure D P.complexStructure (z.2, ι y)
     (L b - spatialAmbientHeightField D axes (ι y)) =
@@ -135,6 +136,9 @@ theorem exists_uniform_originalOrdinary_commonReader_fibre_deriv_bound
       (fiberDerivative (mixedStageCompatibleCoreSpatialAmbient G φ axes (core u))) Ω
       {L : Fibre →L[ℝ] Ambient | Injective L} := by
     intro q hq
+    change Injective
+        (fiberDerivative (mixedStageCompatibleCoreSpatialAmbient G φ axes (core u)) q) ∧
+      mixedStageCompatibleCoreSpatialAmbient G φ axes (core u) q ∈ sphereProductAmbientOpen D at hq
     exact hq.1
   have hReader : ContDiffOn ℝ ∞ (ordinaryCommonMetricReader G φ axes u) Ω :=
     contDiffOn_cobordismFixedBoundary_smoothLeftInverse.comp hVOn hVRange
@@ -162,6 +166,8 @@ theorem exists_uniform_originalOrdinary_commonReader_fibre_deriv_bound
   have hDeriv := (hAt.hasFDerivAt.comp x hArg).fderiv
   apply ContinuousLinearMap.opNorm_le_bound _ (le_max_left _ _)
   intro v
+  change ‖(fderiv ℝ (ordinaryCommonMetricReader G φ axes u ∘ Prod.mk (χ z)) x) v‖ ≤
+    max 0 BD * ‖v‖
   rw [hDeriv]
   change ‖fderiv ℝ (ordinaryCommonMetricReader G φ axes u) (χ z, x) (0, v)‖ ≤
     max 0 BD * ‖v‖
@@ -250,6 +256,7 @@ variable {stage : Finset E} {i o : mixedStageChord G P stage}
   {centre : C(ChordInterval × ChordInterval, Dart E → UnitSphere)}
   (W : FramedSectionAt K δ lower upper lowerBrane upperBrane input output A centre)
 
+include W in
 /-- The ordinary ambient residual at the recovered full jet equals the
 same physical continuation residual. The equality uses the full source
 germ, and does not constrain neighbouring points to the splice window. -/
@@ -350,6 +357,7 @@ theorem exists_uniform_actualOffCentre_readerCorrection_bound
   have hD₁ : ‖D₁‖ ≤ B₁ := hBound₁ (z + (shift, 0)) (ξ z) hsmall
   have hE₁eq : E₁ = D₁.flip rphys := by
     unfold E₁ ordinaryOffCentreAmbientReaderCorrection tubeReaderResidualCoefficient
+    rw [show (pointJet ξ z).1 = ξ z from rfl]
     rw [hEq.fderiv_eq, actualOffCentreAmbientResidual_eq_native G φ axes u A C W
       hH hExact shift ξ hz hzS hξ hx hGerm]
     rfl
