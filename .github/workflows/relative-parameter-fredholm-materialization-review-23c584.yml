@@ -1,0 +1,62 @@
+# Read-only replay of the successful, independently bound W3 materialization.
+# Exact artifact, manifest and request identities are fixed in the checked-out control commit.
+name: Independent complete Fredholm materialization review
+on:
+  push:
+    branches:
+      - codex/23c584-fredholm-materialization-review
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: relative-fredholm-materialization-review-23c584
+  cancel-in-progress: false
+jobs:
+  review:
+    if: ${{ true }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PYTHONDONTWRITEBYTECODE: '1'
+      GIT_OPTIONAL_LOCKS: '0'
+      GIT_NO_REPLACE_OBJECTS: '1'
+      GIT_NO_LAZY_FETCH: '1'
+      REQUEST_SHA256: ce9d2b6999c5e7efff30688eb955986fad9d0c807bb716b0da7dc580b5c917e8
+      REQUEST_PATH: docs/validation/relative-continuation-fredholm-23c584/publication-preparation/materialization-independent-review/review-request.enabled.json
+    steps:
+      - name: Check out the independently reviewed review controls
+        uses: actions/checkout@v4
+        with:
+          ref: 6aec8c220b61153f07f3076a935f3b506efaa6e6
+          path: review-control
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            docs/validation/relative-continuation-fredholm-23c584/publication-preparation/materialization-independent-review/review_materialization.py
+            docs/validation/relative-continuation-fredholm-23c584/publication-preparation/materialization-independent-review/review-request.enabled.json
+      - name: Check out the exact accepted publication seed
+        uses: actions/checkout@v4
+        with:
+          ref: e54f4c6e7618128f5191d07f74380e1c7a2fe545
+          path: publication-seed
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Authenticate full artifact and replay reviewed structural comparator
+        shell: bash
+        run: |
+          python -B "$GITHUB_WORKSPACE/review-control/docs/validation/relative-continuation-fredholm-23c584/publication-preparation/materialization-independent-review/review_materialization.py" \
+            --request "$GITHUB_WORKSPACE/review-control/$REQUEST_PATH" \
+            --request-sha256 "$REQUEST_SHA256" \
+            --seed "$GITHUB_WORKSPACE/publication-seed" \
+            --output "$RUNNER_TEMP/relative-fredholm-independent-materialization-review"
+      - name: Preserve complete independent review receipts
+        uses: actions/upload-artifact@v4
+        with:
+          name: relative-fredholm-materialization-review-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/relative-fredholm-independent-materialization-review
+          if-no-files-found: error
+          include-hidden-files: true
+          compression-level: 6
+          retention-days: 7
