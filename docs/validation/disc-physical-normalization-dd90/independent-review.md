@@ -500,3 +500,65 @@ run and attempt, checked commit, complete fresh-root receipts, inherited
 input provenance and exhaustive axiom transcript remain to be checked as
 specified in the earlier evidence section. Any additional source changes
 after the current fingerprints also require review.
+
+## Pending addendum: source `1a37992` and consumer README
+
+The source set recorded by `publication-state.json` as
+`1a379926a85687113606a197180c05b306cbc93e` was reviewed after the
+`1dcd30b` source review. Fourteen of the seventeen Lean files still match
+the `1dcd30b` fingerprints above. The three changed files are:
+
+```text
+321f831a9b82ca71a2e609e1cb98dccdb5394e7598f8296ed42ed88a3bbcf096  ClockCutoff.lean
+2e87f94c84e09079e62d22d769e0fb895942220878e180b2e1bacc70620965ef  ClockObservation.lean
+f62176c0750905ff621c594f46133ced7f00fc6def7eeb9bf13af0977beb1fa1  MovingClockWindow.lean
+```
+
+In `ClockCutoff`, the only change replaces the smoothness-order argument
+`(n := ∞)` by `(n := 0)` when deriving continuity of the bump. Reversing
+that single change reproduces its preceding SHA-256 exactly. This uses
+only the regularity needed by that continuity step; the actual localized
+clock's smoothness theorem remains unchanged.
+
+In `ClockObservation`, replacing "compact averages" by "compact moments"
+is the only change, also verified by reversing that text replacement and
+recovering the preceding SHA-256. "Moments" describes the unnormalized
+physical integrals more precisely. No definition or theorem changes.
+
+I reread the complete updated `MovingClockWindow`. Its repairs give
+positivity of `1 + ε` directly, remove redundant post-simplification
+tactics in the dilation inverse laws, explicitly reverse the upper-side
+absolute difference, and expose the same inverse-dilation reductions in
+the support and continuity proofs. The smooth-clock proof now types its
+embedding, clock composition and constant scalar separately before
+combining them. Its bump-continuity step also uses `(n := 0)`. These
+changes preserve the actual dilation, cutoff, scale-multiplied fields,
+support bounds, all-positive-scale quantifiers and conclusions. They do
+not weaken smoothness of the fields used for source lifts or add a
+continuity premise.
+
+I also reviewed the new pending `README.md`, with SHA-256
+`ba39f36960d01dfd9f1c00501b49af9eb5c087307edf447a95e20733979899b9` at
+the time of this reading. Its consumer table names the same selected
+definitions; its continuity description correctly uses the retained
+source identifications and exact transported kernels. It explicitly
+keeps the restricted Floer inverse/growth, approaching-strip gauges,
+exact-coordinate and quantitative-entry obligations separate. It does
+not use the optional generic physical-domain continuity lemma as an
+instantiated theorem for `W`, and it accurately marks final compiler and
+evidence acceptance as pending.
+
+One minor wording correction was requested from the coordinator: the
+sentence saying that every original regional "state" belongs to the
+physical domain should refer to the **physical map of** every such state,
+because `physicalDomain` is a domain of maps. This does not expose a
+mathematical implementation gap; the exact map-membership theorem is
+already proved.
+
+This addendum preserves mathematical source acceptance only. The
+coordinator reports that the ninth hosted run
+`48865980899`, job `150269266565`, still failed downstream and was
+packaging its diagnostics. This reviewer has not accepted that failed
+run or any raw compiler/audit packet. Final fresh-root and raw-evidence
+acceptance remains pending, and subsequent repairs require their own
+source check.

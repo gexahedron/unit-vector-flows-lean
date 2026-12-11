@@ -230,7 +230,7 @@ theorem movingDiscClock_smooth (hεL : 0 < εL) (hπ : εL < Real.pi) (a : Pos) 
     contDiffOn_const
   have hField : ContDiffOn ℝ ∞
       (fun p : Point ↦ a.val • discClockField R j ((node, a.val), p)) openStrip := by
-    simpa only [Pi.smul_def] using hScalar.smul hClock
+    simpa only [Pi.smul_def'] using hScalar.smul hClock
   exact hField.contDiff_smul_of_tsupport_subset
     (isOpen_Ioo.preimage continuous_snd) (movingDiscCutoff_smooth C a).contDiffOn
       (movingDiscCutoff_interior C a)
