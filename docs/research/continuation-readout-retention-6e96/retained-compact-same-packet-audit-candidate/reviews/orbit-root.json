@@ -1,0 +1,135 @@
+{
+  "schema": "same-retained-translation-orbit-root-source-review-v1",
+  "reviewer": "root",
+  "author": "witness_geometry",
+  "verdict": "SOURCE_AND_PRIMARY_API_REVIEW_PASS; uncompiled source proposal",
+  "native_execution": false,
+  "emitted_contract_acceptance": false,
+  "compiler_acceptance": false,
+  "action_status": "Open",
+  "source": {
+    "ref": "a3720e42bd98344d16ae4b76ace19eafbea5067d",
+    "path": "docs/research/continuation-readout-retention-6e96/retained-compact-translation-orbit-candidate/JainFirst/Pairwise/NativeRetainedCompactTranslationOrbit.lean",
+    "bytes": 9304,
+    "sha256": "88e241faa712c8bfac01bfe88ed91438c770f60f2a9a1e2f760e04e561574ca0"
+  },
+  "provenance": {
+    "ref": "a3720e42bd98344d16ae4b76ace19eafbea5067d",
+    "path": "docs/research/continuation-readout-retention-6e96/retained-compact-translation-orbit-candidate/PROVENANCE.json",
+    "bytes": 10771,
+    "sha256": "910ff197f10fbf800af6e363bfabee228e89709c2685fdec5563b40966cf8e89"
+  },
+  "full_source_read": true,
+  "headers": [
+    {
+      "name": "FixedSphereProductReadoutGeometry.exists_actualLongitudinalDecay",
+      "source_text": "theorem FixedSphereProductReadoutGeometry.exists_actualLongitudinalDecay\n    {C : FixedSphereProductReadout j₀ j₁ v δ cutoff}\n    (g : FixedSphereProductReadoutGeometry C)\n    (hEnd : ContinuationStripFullEndJets v δ) :\n    ∃ rate > δ, ∃ B > (0 : ℝ), ∀ z ∈ Floer.closedStrip,\n      ‖(cobordismFixedBoundary_longitudinalField v.map g.ambientFrame.frame z,\n        fderivWithin ℝ\n          (cobordismFixedBoundary_longitudinalField v.map g.ambientFrame.frame)\n          Floer.closedStrip z (1, 0),\n        fderivWithin ℝ\n          (cobordismFixedBoundary_longitudinalField v.map g.ambientFrame.frame)\n          Floer.closedStrip z (0, 1))‖ ≤\n        B * Real.exp (-(rate * |z.1|))",
+      "bytes": 705,
+      "sha256": "7cadbd64ca2a5d39eac69902776a7ce36f76630319f7167a91cd2a8ce8f123d9"
+    },
+    {
+      "name": "FixedSphereProductReadoutGeometry.exists_weightedPhysicalTranslation",
+      "source_text": "theorem FixedSphereProductReadoutGeometry.exists_weightedPhysicalTranslation\n    {C : FixedSphereProductReadout j₀ j₁ v δ cutoff}\n    (g : FixedSphereProductReadoutGeometry C)\n    (u : Strip A input output) (hPhysical : v.map = u.map)\n    (hu : u.Nonstationary) (hEnd : ContinuationStripFullEndJets v δ) :\n    ∃ (orbit : StripW1p δ C.planes 4)\n      (slice : StripW1p δ C.planes 4 →L[ℝ] ℝ),\n      (orbit.val : Point → Fibre × Fibre × Fibre) =ᵐ[μStrip]\n        stripJet δ (fun z ↦\n          (g.ambientFrame.frame (stripParameter z.1, chordParameter z.2)).symm\n            (mfderiv 𝓘(ℝ, Point) (sphereProductModel D) (stripMap v.map) z (1, 0))) ∧\n      orbit ≠ 0 ∧ slice orbit = 1",
+      "bytes": 715,
+      "sha256": "4e64905388ba02c40c11325beb4f3d7af5839a80602715db01cfca5877d864f7"
+    }
+  ],
+  "primary_inputs": [
+    {
+      "path": "JainFirst/Native/StripAnalysis/StripLongitudinalTailBounds.lean",
+      "ref": "87902d293203e075fdf8d377aa7db3c0acc51da7",
+      "bytes": 7930,
+      "sha256": "38b1b2e9f7459dd085abb8d4ed7dee2657f83fc9f69f19b39b9d1587ffa31046"
+    },
+    {
+      "path": "JainFirst/Native/StripAnalysis/StripLongitudinalJet.lean",
+      "ref": "87902d293203e075fdf8d377aa7db3c0acc51da7",
+      "bytes": 7157,
+      "sha256": "54c8f8e5817c25f10000942b2e9c982818601665d6348e84c17ee50fa122310f"
+    },
+    {
+      "path": "JainFirst/Pairwise/CobordismFixedBoundaryTranslationDecay.lean",
+      "ref": "87902d293203e075fdf8d377aa7db3c0acc51da7",
+      "bytes": 7671,
+      "sha256": "5e7188dc7e862093836cb75f0770c4ae84dda37ffb4e3fb9c589259a7d468f36"
+    },
+    {
+      "path": "JainFirst/Pairwise/CobordismFixedBoundaryTranslation.lean",
+      "ref": "87902d293203e075fdf8d377aa7db3c0acc51da7",
+      "bytes": 14406,
+      "sha256": "75d5e7a373ee704c3f6ecb20a96c6848cbd52b7bd9326e9bc1374c3353c48a4d"
+    },
+    {
+      "path": "JainFirst/Native/StripAnalysis/Translation.lean",
+      "ref": "87902d293203e075fdf8d377aa7db3c0acc51da7",
+      "bytes": 5328,
+      "sha256": "afb52c19dfa22e04761b20ee2c4a8ff4f47ecc48506acbad6e46aedd3d05e540"
+    },
+    {
+      "path": "JainFirst/Unconditional/ContinuationEndJets/Interfaces.lean",
+      "ref": "87902d293203e075fdf8d377aa7db3c0acc51da7",
+      "bytes": 18149,
+      "sha256": "1b92e2cce30a9082efa99a60f8a1802335a02ecc9f8009407c4fc1e0d6038ad8"
+    },
+    {
+      "path": "JainFirst/Pairwise/NativeRelativeContinuationSectionCompactGeometryAttachment.lean",
+      "ref": "87902d293203e075fdf8d377aa7db3c0acc51da7",
+      "bytes": 7893,
+      "sha256": "8d8a44894994536396eac2f60df95c746ba53e25a24aeb54a121d82916f97fb8"
+    },
+    {
+      "path": "JainFirst/Floer/StripCore.lean",
+      "ref": "87902d293203e075fdf8d377aa7db3c0acc51da7",
+      "bytes": 5460,
+      "sha256": "02334ef0142cf7d7355080aa10bc31cb69a382b2f0ba86961f65f84803debc56"
+    },
+    {
+      "path": "JainFirst/Floer/ContinuationCore.lean",
+      "ref": "87902d293203e075fdf8d377aa7db3c0acc51da7",
+      "bytes": 5564,
+      "sha256": "c2294d791b65eaff5c7777537f5ffac9c66f037791c9866258ea1909648012a6"
+    },
+    {
+      "path": "JainFirst/Pairwise/NativePrescribedTransportFrameGauge.lean",
+      "ref": "6a981a076d15e4f75b30cd0a207fd0969b02f3c1",
+      "bytes": 14604,
+      "sha256": "3cdd7cf9d599e65a6430688fcc6ad7eb24211e3a6ac3f1cc6371af8896939cdf"
+    }
+  ],
+  "inventory": {
+    "public_theorems": 2,
+    "private_Fact_instance": "retainedTranslationFactFour",
+    "private_definition_bodies": 0,
+    "generated_origins": "Not predicted; exhaustive compiler-origin audit remains required."
+  },
+  "findings": [
+    [
+      "Full original chord jets",
+      "The production end-jet definition matches the candidate's positive input/negative output split. The minimum positive rate remains strictly above original delta. Complete time-dependent chords are retained until longitudinal differentiation removes their contributions."
+    ],
+    [
+      "Same actual frame bounds",
+      "The retained g.physicalFeature_firstJetBound yields the derivative of the same frame matrix by a fixed linear projection. Production ambient-velocity/frame product rules then derive both velocity and first-jet decay. No target frame bound or native decay is assumed."
+    ],
+    [
+      "Same completed source",
+      "The production weighted-translation constructor uses the original delta and g.planes_eq_original with the same full embeddings, physical map and branes. Nonstationarity gives a nonzero vector and only an auxiliary normalized bounded functional."
+    ],
+    [
+      "No replacement choices",
+      "No weighted-translation isometry, smaller weight, new compact readout, zero-Hamiltonian assumption or replacement reference is used."
+    ]
+  ],
+  "pending_geometry": {
+    "path": "JainFirst/Pairwise/NativePrescribedTransportFrameGauge.lean",
+    "ref": "6a981a076d15e4f75b30cd0a207fd0969b02f3c1",
+    "bytes": 14604,
+    "sha256": "3cdd7cf9d599e65a6430688fcc6ad7eb24211e3a6ac3f1cc6371af8896939cdf",
+    "compiler_acceptance": false
+  },
+  "limits": [
+    "Vector/decay construction only; kernel membership is a separate successor.",
+    "No index, paper-phase attachment, uniform inverse or action closure.",
+    "Named Fact instance is expected to be theorem-valued; actual kinds, origins, bodies and recursive axioms still require compiler inspection."
+  ]
+}

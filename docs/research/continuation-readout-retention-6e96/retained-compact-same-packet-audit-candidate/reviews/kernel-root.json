@@ -1,0 +1,180 @@
+{
+  "schema": "same-retained-translation-kernel-root-source-review-v1",
+  "reviewer": "root",
+  "author": "witness_geometry",
+  "verdict": "SOURCE_AND_PRIMARY_API_REVIEW_PASS; uncompiled source proposal",
+  "native_execution": false,
+  "emitted_contract_acceptance": false,
+  "compiler_acceptance": false,
+  "action_status": "Open",
+  "source": {
+    "ref": "694c7c528e2c700b6e50886bc2f5547dc637ab58",
+    "path": "docs/research/continuation-readout-retention-6e96/retained-compact-translation-kernel-candidate/JainFirst/Pairwise/NativeRetainedCompactTranslationKernel.lean",
+    "bytes": 22004,
+    "sha256": "44df615123d612e2daafcf8d7c8abdeb6ff3840ee1765bfb59dc3a497088be8d"
+  },
+  "provenance": {
+    "ref": "694c7c528e2c700b6e50886bc2f5547dc637ab58",
+    "path": "docs/research/continuation-readout-retention-6e96/retained-compact-translation-kernel-candidate/PROVENANCE.json",
+    "bytes": 15460,
+    "sha256": "7e4e7ff4b680c19dbe36ca71f3e8313eb2f351781dbd9d4704d30e4c1d6b8f1c"
+  },
+  "full_source_read": true,
+  "headers": [
+    {
+      "name": "FixedSphereProductReadoutGeometry.actualLongitudinal_kernel_eq_zero",
+      "source_text": "theorem FixedSphereProductReadoutGeometry.actualLongitudinal_kernel_eq_zero\n    {C : FixedSphereProductReadout j₀ j₁ v δ cutoff}\n    (g : FixedSphereProductReadoutGeometry C)\n    (hform : form.IsNondegenerate) (hK : K = ContinuationData.ofStripData A)\n    {z : Point} (hz : z ∈ Floer.openStrip) :\n    let ξ := cobordismFixedBoundary_longitudinalField v.map g.ambientFrame.frame\n    fderivWithin ℝ ξ Floer.closedStrip z (1, 0) +\n      C.tube.continuationPrincipalInFrame K z 0\n        (fderivWithin ℝ ξ Floer.closedStrip z (0, 1)) +\n      fderiv ℝ (C.tube.continuationZerothResidualInFrame K z) 0 (ξ z) = 0",
+      "bytes": 622,
+      "sha256": "8dc9d16afef42a5cd1e3796539d7073c7926dfd40ba2f18db5619410b3ef18cb"
+    },
+    {
+      "name": "RetainedCompactSectionConstruction.exists_actualWeightedTranslationKernel",
+      "source_text": "theorem RetainedCompactSectionConstruction.exists_actualWeightedTranslationKernel\n    (P : RetainedCompactSectionConstruction Qf Qr bf br p₀ j₀ j₁ v δ)\n    (g : FixedSphereProductReadoutGeometry P.reference)\n    (hData : selectedCompactRelativeData Qf Qr bf br p₀.1 p₀.2 =\n      ContinuationData.ofStripData H)\n    (u : Strip H input output) (hPhysical : v.map = u.map)\n    (hu : u.Nonstationary) (hEnd : ContinuationStripFullEndJets v δ) :\n    ∃ (orbit : StripW1p δ P.reference.planes 4)\n      (slice : StripW1p δ P.reference.planes 4 →L[ℝ] ℝ),\n      (orbit.val : Point → Fibre × Fibre × Fibre) =ᵐ[μStrip]\n        stripJet δ (fun z ↦\n          (g.ambientFrame.frame (stripParameter z.1, chordParameter z.2)).symm\n            (mfderiv 𝓘(ℝ, Point) Model (stripMap v.map) z (1, 0))) ∧\n      orbit ≠ 0 ∧ slice orbit = 1 ∧ P.linearization orbit = 0",
+      "bytes": 889,
+      "sha256": "e031cdd5ac2b13d0a375bec71cee079ecdbd9692e762995bdd9707d143065d9b"
+    }
+  ],
+  "primary_inputs": [
+    {
+      "path": "JainFirst/Analysis/SpatialChartTranslationKernel.lean",
+      "ref": "87902d293203e075fdf8d377aa7db3c0acc51da7",
+      "bytes": 6666,
+      "sha256": "4b3a28505f9a51e95831214ee562b9253e23ecbd5e54ae2ed4f7ace64dd11e48"
+    },
+    {
+      "path": "JainFirst/Analysis/SpatialChartMixedDifferential.lean",
+      "ref": "87902d293203e075fdf8d377aa7db3c0acc51da7",
+      "bytes": 4908,
+      "sha256": "2ae109d69729a7a5f11b2c81e2dab132cf418e89ddfd7ab235718adf99cb45e1"
+    },
+    {
+      "path": "JainFirst/Analysis/SpatialChartHamiltonianDifferential.lean",
+      "ref": "87902d293203e075fdf8d377aa7db3c0acc51da7",
+      "bytes": 3976,
+      "sha256": "35e5d77f213697122a7cd1321b1ae328962ba94535e34b595948000220f40a08"
+    },
+    {
+      "path": "JainFirst/Pairwise/HamiltonianImageContinuationAmbientCoefficients.lean",
+      "ref": "87902d293203e075fdf8d377aa7db3c0acc51da7",
+      "bytes": 8202,
+      "sha256": "143e8642701d0127ea1d8e02de770f2679c64466dfdb46743ec7eb008644fc85"
+    },
+    {
+      "path": "JainFirst/Pairwise/HamiltonianImageContinuationWeightedChain.lean",
+      "ref": "87902d293203e075fdf8d377aa7db3c0acc51da7",
+      "bytes": 7185,
+      "sha256": "6f58e41c850f25cca87c1a2728677019f9015126aeb0b75ccedeb8e7e598d7df"
+    },
+    {
+      "path": "JainFirst/Pairwise/NativeSelectedContinuationSectionCoefficients.lean",
+      "ref": "87902d293203e075fdf8d377aa7db3c0acc51da7",
+      "bytes": 16335,
+      "sha256": "3721632355ad97d85af365833a7f89c29d5fae15cda96126ebced0402632b9f3"
+    },
+    {
+      "path": "JainFirst/Pairwise/CobordismFixedBoundaryAmbientLeftInverse.lean",
+      "ref": "87902d293203e075fdf8d377aa7db3c0acc51da7",
+      "bytes": 6991,
+      "sha256": "92c7bd01571ce259641a077d8a807567717feed6800fdd707c6c726542e55f8b"
+    },
+    {
+      "path": "JainFirst/Pairwise/CobordismFixedBoundaryGlobalReadout.lean",
+      "ref": "87902d293203e075fdf8d377aa7db3c0acc51da7",
+      "bytes": 5685,
+      "sha256": "2910717a2e444827b68b98eb74873a696a24f59f466673e8d11d2d236e6d2260"
+    },
+    {
+      "path": "JainFirst/Pairwise/CobordismFixedBoundaryTranslation.lean",
+      "ref": "87902d293203e075fdf8d377aa7db3c0acc51da7",
+      "bytes": 14406,
+      "sha256": "75d5e7a373ee704c3f6ecb20a96c6848cbd52b7bd9326e9bc1374c3353c48a4d"
+    },
+    {
+      "path": "JainFirst/Pairwise/NativeRelativeContinuationSectionCompactConstruction.lean",
+      "ref": "87902d293203e075fdf8d377aa7db3c0acc51da7",
+      "bytes": 14611,
+      "sha256": "75f68604ca279de08b9910631542905a2a813de984183e1b0d69fbeb5b2348e8"
+    },
+    {
+      "path": "JainFirst/Pairwise/NativeRelativeContinuationSectionCompactGeometryAttachment.lean",
+      "ref": "87902d293203e075fdf8d377aa7db3c0acc51da7",
+      "bytes": 7893,
+      "sha256": "8d8a44894994536396eac2f60df95c746ba53e25a24aeb54a121d82916f97fb8"
+    },
+    {
+      "path": "JainFirst/Pairwise/NativeRelativeContinuationSectionCompactReadout.lean",
+      "ref": "87902d293203e075fdf8d377aa7db3c0acc51da7",
+      "bytes": 15873,
+      "sha256": "ce97ac475f3778e750e657421ac54a3afa0a863ffa35b69ff8bbf9668f7eb619"
+    },
+    {
+      "path": "JainFirst/Floer/ContinuationCore.lean",
+      "ref": "87902d293203e075fdf8d377aa7db3c0acc51da7",
+      "bytes": 5564,
+      "sha256": "c2294d791b65eaff5c7777537f5ffac9c66f037791c9866258ea1909648012a6"
+    },
+    {
+      "path": "JainFirst/Floer/StripDomain.lean",
+      "ref": "87902d293203e075fdf8d377aa7db3c0acc51da7",
+      "bytes": 2554,
+      "sha256": "838141116f23eb85b7ba97d6c3c346008fd9a7091818b65c5b822a1e88d22b93"
+    },
+    {
+      "path": "JainFirst/NativeInterface/V2/StripSpaces.lean",
+      "ref": "87902d293203e075fdf8d377aa7db3c0acc51da7",
+      "bytes": 1849,
+      "sha256": "58f99553fd3f7d54ab8e19f0268226af9bcd304d338f5e953207a7741a7372d2"
+    },
+    {
+      "path": "TauCeti/Geometry/Symplectic/Manifold/AlmostComplex/Family.lean",
+      "ref": "aa3cfad1274c06cff25f2b58848498b3c3f68d0f",
+      "bytes": 16947,
+      "sha256": "704147fe31e770e62df67325cac48afc2793563f770cbaeb2fecf83e40135eb9"
+    }
+  ],
+  "orbit_dependency": {
+    "ref": "a3720e42bd98344d16ae4b76ace19eafbea5067d",
+    "path": "docs/research/continuation-readout-retention-6e96/retained-compact-translation-orbit-candidate/JainFirst/Pairwise/NativeRetainedCompactTranslationOrbit.lean",
+    "bytes": 9304,
+    "sha256": "88e241faa712c8bfac01bfe88ed91438c770f60f2a9a1e2f760e04e561574ca0"
+  },
+  "inventory": {
+    "public_theorems": 2,
+    "private_Fact_instance": "retainedKernelFactFour",
+    "private_NormedSpace_definition": "retainedKernelStateNormedSpace",
+    "private_body": "Existing Submodule.normedSpace on the literal weighted source",
+    "generated_origins": "Not predicted."
+  },
+  "findings": [
+    [
+      "Same readout and autonomy",
+      "Phi is exactly C.readout(C.feature z,x). Its actual Gram left inverse uses injectivity derived from C.coefficientDomain and C.background_jet on the same radius. hK removes source-length dependence of the original J/H; H itself is arbitrary."
+    ],
+    [
+      "Full Hamiltonian derivative",
+      "The ambient J and X come from the actual K at source coordinate (0,t). Primary identities prove their on-image values and joint differentiability. A full fibre-neighborhood residual identity retains the derivative of the Hamiltonian vector field. The generic spatialChartPerturbedCR_translation_eq_zero proof was read in full and retains this term."
+    ],
+    [
+      "Derived velocity and solution germs",
+      "g.tube_frame_zero and the original centre-map equality prove the actual velocity germ. v.equation proves the physical zero germ. Neither generic-calculus premise is assumed under a target-shaped name."
+    ],
+    [
+      "Literal completed derivative",
+      "P.nativeSection's ten-field destructuring selects the actual state-derivative AE formula. The open-strip representative is transported by a germ equality to the smooth within-derivative field. The unchanged exponential weight factors through all three linear terms; Lp.ext proves P.linearization orbit=0."
+    ],
+    [
+      "Correct helper visibility",
+      "The actual private vertical_matches_frame, horizontal_matches_frame and inverse_matches_frame owners are directly imported with import all; argument order, domains and full-radius conditions match."
+    ],
+    [
+      "No circular target premises",
+      "No kernel-membership, Fredholm, onto, index, kernel-rank, desired coefficient estimate or fixed-paper-phase conclusion appears in the premises. The literal P/g, autonomy identity, original nonstationarity and full end jets are explicit."
+    ]
+  ],
+  "limits": [
+    "Orbit and kernel sources remain uncompiled.",
+    "A nonzero kernel vector alone gives neither kernel rank one nor index one.",
+    "The auxiliary functional is not identified with the fixed paper phase.",
+    "No family-uniform inverse or final splice is claimed."
+  ]
+}

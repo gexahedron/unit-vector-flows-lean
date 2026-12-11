@@ -1,0 +1,157 @@
+{
+  "schema": "same-retained-auxiliary-physical-phase-root-source-review-v1",
+  "reviewer": "root",
+  "author": "witness_geometry",
+  "verdict": "SOURCE_AND_PRIMARY_API_REVIEW_PASS; uncompiled source proposal",
+  "native_execution": false,
+  "emitted_contract_acceptance": false,
+  "compiler_acceptance": false,
+  "action_status": "Open",
+  "source": {
+    "ref": "66dd63166277bf11759b4baf789629ff28ed1985",
+    "path": "docs/research/continuation-readout-retention-6e96/retained-compact-auxiliary-phase-candidate/JainFirst/Pairwise/NativeRetainedCompactAuxiliaryPhase.lean",
+    "bytes": 11472,
+    "sha256": "8d8d189d84ff52b4ebc6977374bd4bd97c5f41775d4bd56a416b87621c98dd22"
+  },
+  "provenance": {
+    "ref": "66dd63166277bf11759b4baf789629ff28ed1985",
+    "path": "docs/research/continuation-readout-retention-6e96/retained-compact-auxiliary-phase-candidate/PROVENANCE.json",
+    "bytes": 7723,
+    "sha256": "7aaf20de4b45b4d7e145dfa6802ab06054f5d26daf07d7b985c46c7e55f9707f"
+  },
+  "full_source_read": true,
+  "headers": [
+    {
+      "name": "SpatialStripTube.exists_sameTube_auxiliaryPhysicalPhase",
+      "source_text": "theorem SpatialStripTube.exists_sameTube_auxiliaryPhysicalPhase\n    (S : SpatialStripTube I (M := M) δ planes)\n    (i : SmoothEmbedding I 𝓘(ℝ, A) ∞ M A)\n    (u : Strip K input output) (hu : u.Nonstationary)\n    (hMap : S.map 0 = u.map) (hδ : 0 ≤ δ) :\n    ∃ D : OriginalReferencePhase u S 0,\n      (∀ b ∈ S.region,\n        D.phase (shiftedPhysicalMap 0 (S.map b)) =\n          D.functional hδ 0 (LinearIsometryEquiv.refl ℝ E) b) ∧\n      HasDerivAt (fun a : ℝ ↦ D.phase\n        (physicalTranslate (-a) (physicalReadback u.map))) 1 0",
+      "bytes": 556,
+      "sha256": "8730eecb24c8b92be91d287b2999353eca9d3489e4f1655ceb620c3b80c79fbf"
+    },
+    {
+      "name": "RetainedCompactSectionConstruction.exists_actualKernel_auxiliaryPhysicalPhase",
+      "source_text": "theorem RetainedCompactSectionConstruction.exists_actualKernel_auxiliaryPhysicalPhase\n    (P : RetainedCompactSectionConstruction Qf Qr bf br p₀ j₀ j₁ v δ)\n    (g : FixedSphereProductReadoutGeometry P.reference)\n    (hData : selectedCompactRelativeData Qf Qr bf br p₀.1 p₀.2 =\n      ContinuationData.ofStripData H)\n    (u : Strip H input output) (hPhysical : v.map = u.map)\n    (hu : u.Nonstationary) (hEnd : ContinuationStripFullEndJets v δ)\n    (hδ : 0 ≤ δ) :\n    ∃ (orbit : StripW1p δ P.reference.planes 4)\n      (D : OriginalReferencePhase u P.reference.tube 0),\n      (orbit.val : Point → Fibre × Fibre × Fibre) =ᵐ[μStrip]\n        stripJet δ (fun z ↦\n          (g.ambientFrame.frame (stripParameter z.1, chordParameter z.2)).symm\n            (mfderiv 𝓘(ℝ, Point) Model (stripMap v.map) z (1, 0))) ∧\n      orbit ≠ 0 ∧\n      D.functional hδ 0 (LinearIsometryEquiv.refl ℝ Fibre) orbit = 1 ∧\n      P.linearization orbit = 0 ∧\n      (∀ b ∈ P.reference.tube.region,\n        D.phase (shiftedPhysicalMap 0 (P.reference.tube.map b)) =\n          D.functional hδ 0 (LinearIsometryEquiv.refl ℝ Fibre) b) ∧\n      HasDerivAt (fun a : ℝ ↦ D.phase\n        (physicalTranslate (-a) (physicalReadback u.map))) 1 0",
+      "bytes": 1259,
+      "sha256": "0f38b83a53a73262c6c8ee9ef2f2529063c2942994c09bd7b0316a01a0ca5574"
+    }
+  ],
+  "primary_inputs": [
+    {
+      "ref": "87902d293203e075fdf8d377aa7db3c0acc51da7",
+      "path": "JainFirst/Unconditional/ContinuationPhysicalPhase/ReferencePhase.lean",
+      "bytes": 8581,
+      "sha256": "4a1f6ec3191c16a1f3fbb1423aa3f18f0d74de40969dea4bc86dac4a2cd97221"
+    },
+    {
+      "ref": "87902d293203e075fdf8d377aa7db3c0acc51da7",
+      "path": "JainFirst/Unconditional/ContinuationPhysicalPhase/ReferenceComponentTest.lean",
+      "bytes": 8129,
+      "sha256": "31583aa18e7f990ec65b68964a13ab6c8a77516d4f95838825add7d15e3b69ea"
+    },
+    {
+      "ref": "87902d293203e075fdf8d377aa7db3c0acc51da7",
+      "path": "JainFirst/Pairwise/NativeTrinePhysicalPhaseSlicesGraph.lean",
+      "bytes": 5472,
+      "sha256": "5d91af1b049797b89d48143168fb131f825d1319d6877d0a37ec6ce4b819cb30"
+    },
+    {
+      "ref": "87902d293203e075fdf8d377aa7db3c0acc51da7",
+      "path": "JainFirst/Unconditional/ContinuationPhysicalPhase/PhysicalPullback.lean",
+      "bytes": 8913,
+      "sha256": "aa9cf176bc4e421dadf8bcc6d40430608d83f12416a2ce6ab94f7660b0a4c369"
+    },
+    {
+      "ref": "87902d293203e075fdf8d377aa7db3c0acc51da7",
+      "path": "JainFirst/Unconditional/ContinuationPhaseNormalization/ReferenceIntegral.lean",
+      "bytes": 9290,
+      "sha256": "3af3724ec4e1c027ad45e129fbd36c2d2c0ca90cf424928eb6b65df6f877f90b"
+    },
+    {
+      "ref": "87902d293203e075fdf8d377aa7db3c0acc51da7",
+      "path": "JainFirst/Pairwise/NativeTrinePhysicalPhaseSlicesAmbient.lean",
+      "bytes": 10324,
+      "sha256": "63ff409fdc20508ef50764635f591e948608ba3c0713649fb74be92d0c6ab87a"
+    },
+    {
+      "ref": "87902d293203e075fdf8d377aa7db3c0acc51da7",
+      "path": "JainFirst/Pairwise/NativeTrinePhysicalPhaseSlicesIndependence.lean",
+      "bytes": 8352,
+      "sha256": "3ffa0a7a15f709afab4464efcfde119b70f3bd5c6558762f049c4b73a8a5f68b"
+    },
+    {
+      "ref": "87902d293203e075fdf8d377aa7db3c0acc51da7",
+      "path": "JainFirst/Pairwise/NativeRelativeContinuationSectionCompactGeometryAttachment.lean",
+      "bytes": 7893,
+      "sha256": "8d8a44894994536396eac2f60df95c746ba53e25a24aeb54a121d82916f97fb8"
+    },
+    {
+      "ref": "87902d293203e075fdf8d377aa7db3c0acc51da7",
+      "path": "JainFirst/Floer/V4/PairExistence/SpatialStripTube.lean",
+      "bytes": 14977,
+      "sha256": "4d3d9dc8686dd10add936f375756df464f1676b1bb9415f614706462e57e8828"
+    },
+    {
+      "ref": "87902d293203e075fdf8d377aa7db3c0acc51da7",
+      "path": "JainFirst/Unconditional/ContinuationPhaseNormalization/Domain.lean",
+      "bytes": 7986,
+      "sha256": "2d520d7a521e34e3c3b7c5ea4ca9224aeb593a05c8dd844c9264de9381a3b007"
+    },
+    {
+      "ref": "87902d293203e075fdf8d377aa7db3c0acc51da7",
+      "path": "JainFirst/Pairwise/NativeTrinePhysicalPhaseSlicesPhysical.lean",
+      "bytes": 9768,
+      "sha256": "1d6b36f36afaff87f8a8ed0ae0d347d3d1b4718639b6547f360d462c4ff1f177"
+    }
+  ],
+  "kernel_dependency": {
+    "ref": "694c7c528e2c700b6e50886bc2f5547dc637ab58",
+    "path": "docs/research/continuation-readout-retention-6e96/retained-compact-translation-kernel-candidate/JainFirst/Pairwise/NativeRetainedCompactTranslationKernel.lean",
+    "bytes": 22004,
+    "sha256": "44df615123d612e2daafcf8d7c8abdeb6ff3840ee1765bfb59dc3a497088be8d"
+  },
+  "inventory": {
+    "public_theorems": 2,
+    "private_Fact_instance": "retainedAuxiliaryPhaseFactFour",
+    "private_NormedSpace_definition": "retainedAuxiliaryPhaseStateNormedSpace",
+    "private_body": "Existing Submodule.normedSpace on the literal weighted source",
+    "generated_origins": "Not predicted."
+  },
+  "findings": [
+    [
+      "Actual same-tube physical phase",
+      "Nonstationarity gives a point where original longitudinal velocity is nonzero. The normalized test and full-radius augmented chart are constructed from the supplied S, inclusion and exact original centre. The complete OriginalReferencePhase record retains smooth covector and normalization."
+    ],
+    [
+      "Whole-region linear pullback",
+      "OriginalReferencePhase.pullback compares S with itself at zero shift and identity isometry. Radius and whole-ball tube identities are reflexive, so every regional state has the literal linear readback. No relation between independently selected frames is assumed."
+    ],
+    [
+      "Derivative on original orbit",
+      "reference_phase_hasDerivAt proves derivative one along physicalTranslate(-a)(physicalReadback u.map). Its source uses z+(a,0), matching the positive physical longitudinal derivative. No joint-parameter phase derivative or local quotient inverse is assumed."
+    ],
+    [
+      "Same kernel vector normalized",
+      "The kernel predecessor provides the same orbit. g.tube_frame_zero and frame_eq_tubeFrame identify its physical value with the component-test integrand. ambientFunctional_apply_smoothJet cancels the original weight; compact interior support converts the restricted integral to D.normalized."
+    ],
+    [
+      "Acyclic auxiliary construction",
+      "Tube geometry, nonstationarity, compact integration and original equation differentiation suffice. No endpoint index, rank, target inverse or quotient local chart is used."
+    ],
+    [
+      "Fixed-paper-phase boundary",
+      "The auxiliary phase is explicitly separate from the already fixed paper phase. It is suitable for the subsequent isolated-level index argument, but does not discharge the final fixed-phase sliced inverse."
+    ]
+  ],
+  "topology_supplier": {
+    "ref": "87902d293203e075fdf8d377aa7db3c0acc51da7",
+    "path": "JainFirst/Floer/V4/PairExistence/SpatialStripRepresentationTopology.lean",
+    "bytes": 3916,
+    "sha256": "71dddf50b3da83d104fc55edf545d907150b4a954d2d969488cc939e268f3416",
+    "finding": "Existing same-tube representation theorem derives native continuity, injectivity, nonstationarity and centre identity from exact completed-zero recovery, without an index or inverse hypothesis."
+  },
+  "limits": [
+    "All new dependencies and this phase source require genuine compilation and emitted-contract review.",
+    "The two phase theorems alone do not prove index/rank one.",
+    "No equality with the original fixed paper phase or family-uniform inverse is claimed.",
+    "P, delta, complete branes/chords, tube, radius, Hamiltonian and physical strip remain literal."
+  ]
+}
