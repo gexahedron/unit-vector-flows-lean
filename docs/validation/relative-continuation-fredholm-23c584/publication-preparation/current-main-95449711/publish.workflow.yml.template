@@ -1,0 +1,62 @@
+# INACTIVE TEMPLATE: bind the complete materialization artifact and independent review before activation.
+# The unchanged520 controller enforces the exact event checkout and one ordinary feature-branch push.
+name: Relative Fredholm blueprint publication
+on:
+  push:
+    branches:
+      - codex/23c584-parameter-fredholm-publish-control
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: relative-fredholm-blueprint-publication-23c584
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+      REQUEST_SHA256: FILL_EXACT_REVIEWED_NATIVE_REQUEST_SHA256
+    steps:
+      - name: Check out the exact control event head
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: true
+      - name: Bind canonical repository origin and unchanged publisher
+        shell: bash
+        run: |
+          git remote set-url origin https://github.com/gexahedron/unit-vector-flows-lean.git
+          python -B - <<'PY'
+          import hashlib, os, pathlib, re, subprocess
+          source = pathlib.Path('tools/lean/relative_parameter_fredholm_publish_23c584.py')
+          assert source.is_file() and not source.is_symlink()
+          assert hashlib.sha256(source.read_bytes()).hexdigest() == '97f1247dc5bd8b1927212957b1d975ba8b22fbfaa5e53b84d8b93c2a50914a23'
+          assert subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip() == os.environ['GITHUB_SHA']
+          assert subprocess.check_output(['git', 'remote', 'get-url', 'origin'], text=True).strip() == 'https://github.com/gexahedron/unit-vector-flows-lean.git'
+          assert re.fullmatch(r'[0-9a-f]{64}', os.environ['REQUEST_SHA256'])
+          request = pathlib.Path('docs/validation/relative-continuation-fredholm-23c584/publication-preparation/current-main-95449711/native-publication-request.enabled.json')
+          assert request.is_file() and not request.is_symlink()
+          assert hashlib.sha256(request.read_bytes()).hexdigest() == os.environ['REQUEST_SHA256']
+          PY
+      - name: Publish only the independently reviewed blueprint bytes
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python -B tools/lean/relative_parameter_fredholm_publish_23c584.py \
+            --request "docs/validation/relative-continuation-fredholm-23c584/publication-preparation/current-main-95449711/native-publication-request.enabled.json" \
+            --request-sha256 "$REQUEST_SHA256" \
+            --output "$RUNNER_TEMP/relative-fredholm-blueprint-publication"
+      - name: Retain the exact pre-push and publication receipts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: relative-fredholm-blueprint-publication-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/relative-fredholm-blueprint-publication
+          if-no-files-found: warn
+          include-hidden-files: true
+          compression-level: 6
+          retention-days: 7
