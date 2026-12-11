@@ -59,7 +59,8 @@ variable (T : SpatialStripTube I (M := M) δ planes)
 
 /-- The smaller region is a literal ball for the original value reader. -/
 theorem withSmallerRadius_region :
-    (T.withSmallerRadius r hr hrT).region = {b | ‖T.value b‖ < r} := rfl
+    (T.withSmallerRadius r hr hrT).region = {b | ‖T.value b‖ < r} := by
+  simp only [region, StripValueTube.region, valueTube, withSmallerRadius]
 
 theorem withSmallerRadius_region_subset :
     (T.withSmallerRadius r hr hrT).region ⊆ T.region := by
@@ -84,7 +85,7 @@ theorem withSmallerRadius_map_eq {b : StripW1p δ planes 4}
     T.compactTube
       (q, (if ‖T.value b‖ < T.radius then
         (exists_stripValueCompactification (T.value b)).choose else 0) q)
-  rw [if_pos hb', if_pos hbT]
+  rw [ite_eq_left hb', ite_eq_left hbT]
 
 /-- At every point of the closed strip the model-linear frames coincide. -/
 theorem withSmallerRadius_frame_eq {b : StripW1p δ planes 4}

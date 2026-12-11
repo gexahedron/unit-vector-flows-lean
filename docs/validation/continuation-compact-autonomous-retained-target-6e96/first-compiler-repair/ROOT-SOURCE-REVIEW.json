@@ -1,0 +1,105 @@
+{
+  "schema": "retained-target-repair1-root-independent-source-review/v1",
+  "decision": "PASS-source-repair; fresh compilation still required",
+  "reviewer": "root",
+  "candidate": {
+    "commit": "11464fcff1d0482edfdce42708329083d8744759",
+    "tree": "1fa29aad5e51d26374b15c06d248b83e7688e41a",
+    "direct_parent": "a1c21b19ed535c90d3275627feb5b8dc00f8a412",
+    "source": {
+      "path": "JainFirst/Floer/V4/PairExistence/SpatialStripTubeRadiusRestriction.lean",
+      "old": {
+        "bytes": 5408,
+        "sha256": "572584f7fecd2f0d321361afeb22af7a994ab7adfceee51f2bd781284a2735be",
+        "blob": "780297e12cd2b74e30473b057840622db24fbced"
+      },
+      "candidate": {
+        "bytes": 5491,
+        "sha256": "80df97de6f9c94cb357bea15208d339a3e7f8279aa7f866604fec52f6fd61295",
+        "blob": "67e8e213c5bbee6e69ad5454f01c4bff3dc92a01"
+      }
+    }
+  },
+  "original_failure": {
+    "run": 48742857889,
+    "attempt": 1,
+    "job": 149839117476,
+    "producer": "77c2b235ac5d121c3190c5c02ba04214b0a786ed",
+    "terminal_APIs_independently_fetched": true,
+    "original_job_independently_fetched_and_rehashed": true,
+    "job_bytes": 173937,
+    "job_sha256": "8bb6c8672cb2c9c198dc5f8cd589cefc2812349022dffa3045813dd7dde45347",
+    "incremental_bytes": 7227,
+    "incremental_sha256": "03dd0ca1b582b1140805439b8711f9f8b0a5d20433c4cedc48814c1aa5ff0753",
+    "unique_contiguous_recovery": [
+      958,
+      1017
+    ],
+    "index_bytes": 3073,
+    "index_sha256": "e2b2a35ed426fe18cdad72a2f316e4d759d81bb321f59164caaebd743de37c42",
+    "both_selected_contexts_rehashed_against_original": true,
+    "checker_invocations": 0
+  },
+  "source_review": {
+    "complete_old_and_new_owner_read": true,
+    "all_seven_research_files_retrieved_rehashed": true,
+    "whole_forward_inverse_independently_replayed": true,
+    "substitution_groups": 2,
+    "substitution_positions": 3,
+    "all_eight_written_public_contracts_unchanged": true,
+    "entire_withSmallerRadius_constructor_unchanged": true,
+    "all_other_bytes_unchanged": true
+  },
+  "findings": [
+    "The compiler's sole error is the exported region equality's bare reflexivity term. The new proof explicitly unfolds only the exact imported region/valueTube definitions and the existing radius constructor.",
+    "SpatialStripTube.region is valueTube.region; valueTube retains the original value and radius; StripValueTube.region tests norm(value b)<radius. The unchanged withSmallerRadius retains value and replaces only radius by r. These definitions prove precisely the original asserted set equality.",
+    "The imported definitions and exposure annotations are not altered. The original constructor, radius inequality, physical tube and compactified map, first jets, trace planes, original weight and completed linearization remain unchanged.",
+    "Both old if_pos terms are the deprecated alias of the exact pinned Lean ite_eq_left theorem. The original positive hypotheses hb' and hbT still discharge the same two conditional rewrites.",
+    "This repair adds no premise, no surrogate witness and no change to audit/parser/manifest, warnings, budgets or other roots. It does not validate dependent owners that were not reached by the failed build."
+  ],
+  "primary_inputs": [
+    {
+      "repository": "gexahedron/unit-vector-flows-lean",
+      "ref": "a1c21b19ed535c90d3275627feb5b8dc00f8a412",
+      "path": "JainFirst/Floer/V4/PairExistence/SpatialStripTube.lean",
+      "bytes": 14977,
+      "sha256": "4d3d9dc8686dd10add936f375756df464f1676b1bb9415f614706462e57e8828",
+      "blob": "619b8a8ad66453c57fb04cebc3b494ed4be683e9"
+    },
+    {
+      "repository": "gexahedron/unit-vector-flows-lean",
+      "ref": "a1c21b19ed535c90d3275627feb5b8dc00f8a412",
+      "path": "JainFirst/Floer/V4/PairExistence/StationaryStripTube.lean",
+      "bytes": 17890,
+      "sha256": "16defc97aa0135ef6ab0aaf315ad331d1783c0f211bb60a172830d36d382fc20",
+      "blob": "532ee09c4168413971a8a6b01d7915ee707dd540"
+    },
+    {
+      "repository": "leanprover/lean4",
+      "ref": "v4.36.0",
+      "path": "src/Init/Core.lean",
+      "bytes": 96268,
+      "sha256": "c59ce725905c3878be557a5569ccbda9fa7affedfb28b2b930429eb245c1263c",
+      "blob": "8e32158627177a2fa009755be2dd46b2e75f5319"
+    },
+    {
+      "repository": "gexahedron/unit-vector-flows-lean",
+      "ref": "a1c21b19ed535c90d3275627feb5b8dc00f8a412",
+      "path": "lean-toolchain",
+      "bytes": 25,
+      "sha256": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a",
+      "blob": "00f848359b1cdaf7c12cd6b7acc5b4364752e154"
+    }
+  ],
+  "limits": {
+    "native_commands": false,
+    "Lean_or_Lake_execution": false,
+    "Python_or_YAML_AST": false,
+    "compiler_acceptance": false,
+    "cache_restore": false,
+    "production_or_workflow_activation": false,
+    "full_action": "continuation-maps--breaking-sliced-inverse remains Open"
+  },
+  "next": "Promote the exact source as a direct child of a1c21; derive and independently review a scoped retry controller. All five roots and the unchanged exhaustive audit/parser require genuine fresh evidence.",
+  "publication": "Authored bounded findings, source pins and selected original-context hashes only; full original records remain internal."
+}
