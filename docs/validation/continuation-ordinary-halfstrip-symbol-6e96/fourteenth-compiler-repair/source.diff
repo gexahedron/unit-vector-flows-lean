@@ -1,0 +1,133 @@
+--- a/JainFirst/Pairwise/NativeContinuationPreglueOrdinaryResidualCovariance.lean
++++ b/JainFirst/Pairwise/NativeContinuationPreglueOrdinaryResidualCovariance.lean
+@@ -3,6 +3,10 @@
+ public import JainFirst.Pairwise.NativeContinuationPreglueOrdinaryAmbientJet
+ public import JainFirst.Native.BlockF2FibreFieldTransport
+ import all JainFirst.Analysis.RegionalReadoutJets
++import all JainFirst.Floer.V4.PairExistence.CompactFiberDerivative
++import all JainFirst.Floer.V4.PairExistence.StationarySphereFrameNorm
++import all TauCeti.Geometry.Manifold.SmoothEmbedding.Basic
++import all JainFirst.Floer.StripDomain
+ import all JainFirst.Native.BlockF2ClosedCore
+ 
+ /-!
+@@ -17,7 +21,7 @@
+ @[expose] public noncomputable section
+ 
+ open Filter Function Manifold Metric Set TauCeti Topology
++open scoped BoundedContinuousFunction ContDiff ENNReal Manifold Matrix.Norms.Operator
+-open scoped BoundedContinuousFunction ContDiff ENNReal Manifold
+ 
+ namespace JainFirst.Pairwise.NativeSelectedContinuationReadoutDraft
+ 
+@@ -97,7 +101,7 @@
+     (hx : x ∈ ball (0 : Fibre) W.tube.radius) :
+     vertical (W.tube.ambientShift ι 0) z x =
+       fiberDerivative A.readout (stripMap W.features z, x) := by
++  have hRead : ∀ q ∈ Floer.closedStrip, ∀ v ∈ ball (0 : Fibre) W.tube.radius,
+-  have hRead : ∀ q ∈ closedStrip, ∀ v ∈ ball (0 : Fibre) W.tube.radius,
+       A.readout (stripMap W.features q, v) = incl (W.tube.tube (q, v)) := by
+     intro q hq v hv
+     exact W.readout_tube q hq v (by simpa only [W.tube_radius] using hv)
+@@ -107,7 +111,8 @@
+   have h := readout_vertical_tube_frame W.tube incl (stripMap W.features)
+     A.readout A.readout_smooth hRead (Ioo_subset_Icc_self hz) hx
+     ((W.tube.tube_frame z x hx).symm v)
++  simpa only [show ((0 : ℝ), (0 : ℝ)) = (0 : Point) from rfl, add_zero,
++    fiberDerivative, ContinuousLinearEquiv.apply_symm_apply,
+-  simpa only [add_zero, ContinuousLinearEquiv.apply_symm_apply,
+     cobordismFixedBoundary_sphereProductInclusion, SmoothEmbedding.coe_ofIsSmoothEmbedding]
+       using h.symm
+ 
+@@ -135,10 +140,11 @@
+       ContDiffAt ℝ ∞ (preglueToOrdinaryOffCentreReadout G φ axes u A C W shift ξ) z := by
+   let χ := mixedStageCompatibleCoreSpatialFeatureMap G axes (core u) C.frame
+   let V₀ := fun q : Point ↦ fiberDerivative A.readout (stripMap W.features q, (0 : Fibre))
++  have hShift (q : Point) (hq : q ∈ Floer.closedStrip) : q + (shift, 0) ∈ Floer.closedStrip := by
+-  have hShift (q : Point) (hq : q ∈ closedStrip) : q + (shift, 0) ∈ closedStrip := by
+     change (q + (shift, 0)).2 ∈ Icc (0 : ℝ) 1
++    change q.2 ∈ Icc (0 : ℝ) 1 at hq
+     simpa only [Prod.snd_add, add_zero] using hq
++  have hχShift : ContDiffOn ℝ ∞ (fun q ↦ χ (q + (shift, 0))) Floer.closedStrip :=
+-  have hχShift : ContDiffOn ℝ ∞ (fun q ↦ χ (q + (shift, 0))) closedStrip :=
+     (contDiffOn_mixedStageCompatibleCoreSpatialFeatureMap G axes (core u) C.frame).comp
+       (contDiff_id.add contDiff_const).contDiffOn hShift
+   have hPair : ContDiffAt ℝ ∞ (fun q ↦ (χ (q + (shift, 0)), ξ q)) z :=
+@@ -179,7 +185,7 @@
+       vertical (C.tube.ambientShift ι shift) z (ξ z) v := by
+   let M := ordinaryOffCentreToPreglueReadout G φ axes u A C W shift ξ
+   let N := preglueToOrdinaryOffCentreReadout G φ axes u A C W shift ξ
++  have hzC : z ∈ Floer.closedStrip := Ioo_subset_Icc_self hz
+-  have hzC : z ∈ closedStrip := Ioo_subset_Icc_self hz
+   have hV₀ := preglueAmbientVertical_eq_readout A W hz (mem_ball_self W.tube.radius_pos)
+   have hV₁ := ordinaryAmbientVertical_eq_readout G φ axes u C shift hz hx
+   obtain ⟨hM, hN⟩ := ordinaryOffCentreReadout_eq_frames G φ axes u A C W shift ξ hzC hx hPoint
+@@ -194,7 +200,7 @@
+       fiberDerivative A.readout (stripMap W.features z, 0) a
+     rw [ContinuousLinearEquiv.symm_apply_apply, hPoint]
+     have h := readout_vertical_centre_frame W hzC ((W.tube.frame 0 z).symm a)
++    simpa only [fiberDerivative, ContinuousLinearEquiv.apply_symm_apply,
+-    simpa only [ContinuousLinearEquiv.apply_symm_apply,
+       cobordismFixedBoundary_sphereProductInclusion, SmoothEmbedding.coe_ofIsSmoothEmbedding]
+         using h.symm
+   refine ⟨hReverse v, ?_⟩
+@@ -204,13 +210,14 @@
+       (hReverse (M z v)).symm
+     _ = _ := congrArg (vertical (C.tube.ambientShift ι shift) z (ξ z)) hInv
+ 
++omit [DecidableEq E] in
+ private theorem pointJet_clm_apply
+     {N : Point → Fibre →L[ℝ] Fibre} {η : Point → Fibre} {z : Point}
+     (hN : DifferentiableAt ℝ N z) (hη : DifferentiableAt ℝ η z) :
+     pointJet (fun q ↦ N q (η q)) z = stripFibreJetField N z (pointJet η z) := by
+   have hD := (hN.hasFDerivAt.clm_apply hη.hasFDerivAt).fderiv
+   simp only [pointJet, stripFibreJetField_apply, hD, add_apply,
++    ContinuousLinearMap.comp_apply, ContinuousLinearMap.flip_apply]
+-    ContinuousLinearMap.comp_apply, ContinuousLinearMap.flip_apply, add_comm]
+ 
+ /-- The full literal coefficient covariance at the original recovered
+ state. The local physical source germ is exactly the certificate supplied
+@@ -242,9 +249,13 @@
+   have hη : ContDiff ℝ ∞ η :=
+     (contDiff_const.add ((contDiff_fst.sub contDiff_const).smul contDiff_const)).add
+       ((contDiff_snd.sub contDiff_const).smul contDiff_const)
++  have hFst : HasFDerivAt (fun q : Point ↦ q.1) (ContinuousLinearMap.fst ℝ ℝ ℝ) z :=
++    hasFDerivAt_fst
++  have hSnd : HasFDerivAt (fun q : Point ↦ q.2) (ContinuousLinearMap.snd ℝ ℝ ℝ) z :=
++    hasFDerivAt_snd
+   have hηD := ((hasFDerivAt_const j.1 z).add
++    ((hFst.sub_const z.1).smul_const j.2.1)).add
++      ((hSnd.sub_const z.2).smul_const j.2.2)
+-    (((hasFDerivAt_id z).fst.sub_const z.1).smul_const j.2.1)).add
+-      (((hasFDerivAt_id z).snd.sub_const z.2).smul_const j.2.2)
+   have hηJet : pointJet η z = j := by
+     simp [pointJet, hηD.fderiv, η, ContinuousLinearMap.smulRight_apply]
+   obtain ⟨hM, hN⟩ := actualOffCentreReadout_contDiffAt G φ axes u A C W shift ξ hz hξ hx
+@@ -277,12 +288,13 @@
+       exact ⟨N z v, (hCompatible v).1⟩
+     · rintro ⟨v, rfl⟩
+       exact ⟨M z v, (hCompatible v).2⟩
++  have hCentre (q : Point) (hq : q ∈ Floer.closedStrip) :
+-  have hCentre (q : Point) (hq : q ∈ closedStrip) :
+       W.tube.tube (q, 0) = stripMap centre q := by
+     simpa [W.centre_map] using (W.tube.stripMap_eq_tube W.tube.zero_mem_region hq).symm
++  have hPairZero : ((0 : ℝ), (0 : ℝ)) = (0 : Point) := rfl
+   have hmap : (fun q ↦ τ₀ (q, (0 : Fibre))) =ᶠ[𝓝 z] fun q ↦ τ₁ (q, ξ q) := by
+     filter_upwards [stripClosed_mem_nhds hz, hGerm] with q hq hqMap
++    simp only [τ₀, τ₁, SpatialStripTube.ambientShift, hPairZero, add_zero, hCentre q hq, hqMap]
+-    simp only [τ₀, τ₁, SpatialStripTube.ambientShift, add_zero, hCentre q hq, hqMap]
+   have hBall : ∀ᶠ q in 𝓝 z, ξ q ∈ ball (0 : Fibre) C.tube.radius :=
+     hξ.continuousAt.preimage_mem_nhds (isOpen_ball.mem_nhds hx)
+   have hvar : (fun q ↦ vertical τ₀ q 0 (η q)) =ᶠ[𝓝 z]
+@@ -296,9 +308,9 @@
+   obtain ⟨hJ₁, hX₁⟩ := ordinaryAmbientData_contDiffAt axes (P := P) z.2
+     (C.tube.tube (z + (shift, 0), ξ z))
+   have hJ₀' : ContDiffAt ℝ ∞ Jt (z.2, τ₀ (z, 0)) := by
++    simpa only [Jt, τ₀, SpatialStripTube.ambientShift, hPairZero, add_zero] using hJ₀
+-    simpa only [Jt, τ₀, SpatialStripTube.ambientShift, add_zero] using hJ₀
+   have hX₀' : ContDiffAt ℝ ∞ X (z.2, τ₀ (z, 0)) := by
++    simpa only [X, τ₀, SpatialStripTube.ambientShift, hPairZero, add_zero] using hX₀
+-    simpa only [X, τ₀, SpatialStripTube.ambientShift, add_zero] using hX₀
+   have hD₀ := ((contDiffAt_tubeResidualH (Jt := Jt) (X := X)
+     (hτ₀.of_le (by simp)) (hJ₀'.of_le (by simp)) (hX₀'.of_le (by simp)) hinj₀
+     ((0 : Fibre), (0 : Fibre))).differentiableAt (by norm_num)).hasFDerivAt

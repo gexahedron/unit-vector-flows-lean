@@ -1,0 +1,105 @@
+{
+  "schema": "half14-authored-literal-repair-v1",
+  "source_commit": "77f871aff890354c0b691696bc41299c0db4b0ba",
+  "old": {
+    "bytes": 19276,
+    "sha256": "87d13a145ef3916663444f9434111e557ee9eda360283b0530e020fb02dd49d3",
+    "blob": "4d65dbb3ae658bd6d8094f5201c018c7041c7c0d"
+  },
+  "candidate": {
+    "bytes": 20000,
+    "lf": 347,
+    "sha256": "e2f852bc00c7d1f4e5d4548d2c76b6a3c9d49708345919d0791ff442210234f1",
+    "groups": 12,
+    "positions": 18,
+    "exact_inverse": true
+  },
+  "replacements": [
+    {
+      "label": "direct defining-owner visibility",
+      "scope": "observed diagnostic",
+      "old": "import all JainFirst.Analysis.RegionalReadoutJets\nimport all JainFirst.Native.BlockF2ClosedCore\n",
+      "new": "import all JainFirst.Analysis.RegionalReadoutJets\nimport all JainFirst.Floer.V4.PairExistence.CompactFiberDerivative\nimport all JainFirst.Floer.V4.PairExistence.StationarySphereFrameNorm\nimport all TauCeti.Geometry.Manifold.SmoothEmbedding.Basic\nimport all JainFirst.Floer.StripDomain\nimport all JainFirst.Native.BlockF2ClosedCore\n",
+      "occurrences": 1
+    },
+    {
+      "label": "matrix operator norm scope",
+      "scope": "observed diagnostic",
+      "old": "open scoped BoundedContinuousFunction ContDiff ENNReal Manifold\n",
+      "new": "open scoped BoundedContinuousFunction ContDiff ENNReal Manifold Matrix.Norms.Operator\n",
+      "occurrences": 1
+    },
+    {
+      "label": "literal Floer closed-strip domain",
+      "scope": "observed diagnostic",
+      "old": "closedStrip",
+      "new": "Floer.closedStrip",
+      "occurrences": 6
+    },
+    {
+      "label": "actual preglue vertical readback",
+      "scope": "observed diagnostic",
+      "old": "  simpa only [add_zero, ContinuousLinearEquiv.apply_symm_apply,\n    cobordismFixedBoundary_sphereProductInclusion, SmoothEmbedding.coe_ofIsSmoothEmbedding]\n      using h.symm\n",
+      "new": "  simpa only [show ((0 : ℝ), (0 : ℝ)) = (0 : Point) from rfl, add_zero,\n    fiberDerivative, ContinuousLinearEquiv.apply_symm_apply,\n    cobordismFixedBoundary_sphereProductInclusion, SmoothEmbedding.coe_ofIsSmoothEmbedding]\n      using h.symm\n",
+      "occurrences": 1
+    },
+    {
+      "label": "shifted closed-strip input membership",
+      "scope": "observed diagnostic",
+      "old": "    change (q + (shift, 0)).2 ∈ Icc (0 : ℝ) 1\n    simpa only [Prod.snd_add, add_zero] using hq\n",
+      "new": "    change (q + (shift, 0)).2 ∈ Icc (0 : ℝ) 1\n    change q.2 ∈ Icc (0 : ℝ) 1 at hq\n    simpa only [Prod.snd_add, add_zero] using hq\n",
+      "occurrences": 1
+    },
+    {
+      "label": "same fibre derivative normalization in reverse compatibility",
+      "scope": "static propagation of the same observed derivative-notation mismatch to the identical centre-frame readback",
+      "old": "    simpa only [ContinuousLinearEquiv.apply_symm_apply,\n      cobordismFixedBoundary_sphereProductInclusion, SmoothEmbedding.coe_ofIsSmoothEmbedding]\n        using h.symm\n",
+      "new": "    simpa only [fiberDerivative, ContinuousLinearEquiv.apply_symm_apply,\n      cobordismFixedBoundary_sphereProductInclusion, SmoothEmbedding.coe_ofIsSmoothEmbedding]\n        using h.symm\n",
+      "occurrences": 1
+    },
+    {
+      "label": "unused DecidableEq private helper",
+      "scope": "observed diagnostic",
+      "old": "private theorem pointJet_clm_apply\n",
+      "new": "omit [DecidableEq E] in\nprivate theorem pointJet_clm_apply\n",
+      "occurrences": 1
+    },
+    {
+      "label": "reported unused commutativity simp",
+      "scope": "observed diagnostic",
+      "old": "    ContinuousLinearMap.comp_apply, ContinuousLinearMap.flip_apply, add_comm]\n",
+      "new": "    ContinuousLinearMap.comp_apply, ContinuousLinearMap.flip_apply]\n",
+      "occurrences": 1
+    },
+    {
+      "label": "typed real projection derivatives",
+      "scope": "observed diagnostic",
+      "old": "  have hηD := ((hasFDerivAt_const j.1 z).add\n    (((hasFDerivAt_id z).fst.sub_const z.1).smul_const j.2.1)).add\n      (((hasFDerivAt_id z).snd.sub_const z.2).smul_const j.2.2)\n",
+      "new": "  have hFst : HasFDerivAt (fun q : Point ↦ q.1) (ContinuousLinearMap.fst ℝ ℝ ℝ) z :=\n    hasFDerivAt_fst\n  have hSnd : HasFDerivAt (fun q : Point ↦ q.2) (ContinuousLinearMap.snd ℝ ℝ ℝ) z :=\n    hasFDerivAt_snd\n  have hηD := ((hasFDerivAt_const j.1 z).add\n    ((hFst.sub_const z.1).smul_const j.2.1)).add\n      ((hSnd.sub_const z.2).smul_const j.2.2)\n",
+      "occurrences": 1
+    },
+    {
+      "label": "literal zero-shift witness for later physical germ",
+      "scope": "static propagation of the observed literal zero-pair normalization; later proof not reached past the derivative error",
+      "old": "  have hmap : (fun q ↦ τ₀ (q, (0 : Fibre))) =ᶠ[𝓝 z] fun q ↦ τ₁ (q, ξ q) := by\n",
+      "new": "  have hPairZero : ((0 : ℝ), (0 : ℝ)) = (0 : Point) := rfl\n  have hmap : (fun q ↦ τ₀ (q, (0 : Fibre))) =ᶠ[𝓝 z] fun q ↦ τ₁ (q, ξ q) := by\n",
+      "occurrences": 1
+    },
+    {
+      "label": "zero-shift germ simplification",
+      "scope": "static propagation of the observed zero-pair normalization",
+      "old": "    simp only [τ₀, τ₁, SpatialStripTube.ambientShift, add_zero, hCentre q hq, hqMap]\n",
+      "new": "    simp only [τ₀, τ₁, SpatialStripTube.ambientShift, hPairZero, add_zero, hCentre q hq, hqMap]\n",
+      "occurrences": 1
+    },
+    {
+      "label": "zero-shift J and X evaluation",
+      "scope": "static propagation of the observed zero-pair normalization",
+      "old": "SpatialStripTube.ambientShift, add_zero] using h",
+      "new": "SpatialStripTube.ambientShift, hPairZero, add_zero] using h",
+      "occurrences": 2
+    }
+  ],
+  "forward_exact": true,
+  "reverse_exact": true
+}
