@@ -1,0 +1,51 @@
+--- a/verify-hosted-ordinary-halfstrip-symbol-readable-5ff8e4b0-48795161242.py
++++ b/verify-hosted-ordinary-halfstrip-symbol-readable-5ff8e4b0-48795161242.py
+@@ -19,21 +19,21 @@
+ 
+ HERE = Path(__file__).resolve().parent
+ AUDIT_PARSER_SHA = 'ea80109e5e2d05c63b0a3e04299f3597c94a554c27f848880516587598ae26e9'
++PRODUCER = '610f9a34ca4b290b7acb41783a9c5dfc35aeba6d'
++WORKFLOW_SHA = 'c3b9eec4e44171de8c9e906661744fd992c84dfd663c2f5b3fce97eaf23e7642'
++RUN = 48795161242  # Fail closed until the actual activated run is independently bound.
+-PRODUCER = 'debdf82f314eda84a49b9f4a0521d1a100caf8db'
+-WORKFLOW_SHA = 'aa311db346c6c95434a528fb834af4833f03c75b53421020a84586cf2c2d330f'
+-RUN = 48677937545  # Fail closed until the actual activated run is independently bound.
+ ABI = '46bc52e7df9951794fac271d46a5013a'
+ SOURCES = {
+     "JainFirst.Analysis.TubeHamiltonianResidualCovariance": "242ad38d8819bd08b29f512d6d323e5a7f30173b1161f6da01d3034f7b63aae1",
+     "JainFirst.Floer.V4.PairExistence.SpatialTubeAmbientPairJet": "b6e60d610426ebe7ffc6f982475ad42aae7d3863c2d92b160b7948f73225b7fd",
++    "JainFirst.Pairwise.NativeContinuationPreglueOrdinaryAmbientJet": "9b1f95fa9c716bbf212db3f6a4f5e4b6f8f47f40d825d838fe7f19e1d39cd8a9",
++    "JainFirst.Pairwise.NativeContinuationPreglueOrdinaryCentreCovariance": "6fb312430591e84ab041389b58231bc8cef725274d802d0eae4a51c33cb5e1f9",
++    "JainFirst.Pairwise.NativeContinuationPreglueOrdinaryHalfStripSymbol": "d11a7b8f9cb4502ce316a1d3b2682d13780e239304c979b3053b8791627f142c",
+-    "JainFirst.Pairwise.NativeContinuationPreglueOrdinaryAmbientJet": "3aabbf6473b6e73471286f62e50cdcdecc068a0eaa43cbba8ffafd7428f48c2f",
+-    "JainFirst.Pairwise.NativeContinuationPreglueOrdinaryCentreCovariance": "c494be513ba13c7c3bc130ec3018701a7a27b3b077f3d774f4ce0581ad2699b5",
+-    "JainFirst.Pairwise.NativeContinuationPreglueOrdinaryHalfStripSymbol": "a09470ac09e06a28483209d3e31dc3f16ce59f33d9eae1125ade0f969814a04e",
+     "JainFirst.Pairwise.NativeContinuationPreglueOrdinaryHalfStripSymbolAudit": "01b5a9df32c2ec3d20db47afc2a19fa12124c1511523e4ba0bf8a320cdc65f30",
++    "JainFirst.Pairwise.NativeContinuationPreglueOrdinaryOffCentreReadout": "d2c8f0c974f39092add6d57a0a09cb563744d4cc38c18225ba6634f02d014c49",
++    "JainFirst.Pairwise.NativeContinuationPreglueOrdinaryReaderCorrectionBound": "a85d507b1981598a9d87430f4c74740fe4eb30e778511e3c02faad2871c345df",
+-    "JainFirst.Pairwise.NativeContinuationPreglueOrdinaryOffCentreReadout": "a434cd20c10a9111ce807feec2bf2a7c811437b2323a72bd8af01ef9a26b1ebe",
+-    "JainFirst.Pairwise.NativeContinuationPreglueOrdinaryReaderCorrectionBound": "0d925b1975903fea8d54fff1f5eea8d1a0d3e19a33286939812f7a8f3a4f00b6",
+     "JainFirst.Pairwise.NativeContinuationPreglueOrdinaryReadoutUniform": "c7fe8307bd250d161b04c49a017face758eea276e02e064be6d07bc490fc68ed",
++    "JainFirst.Pairwise.NativeContinuationPreglueOrdinaryResidualCovariance": "9a7b5d682531927e830f15d436dc80176e3e5ddc107c482a1d9d9e8aea27d287",
+-    "JainFirst.Pairwise.NativeContinuationPreglueOrdinaryResidualCovariance": "8ff5e22e0d3f8a7f3cf92eeebf5600f7eebd9740e130f87340afbf15f90d00d7",
+     "JainFirst.Pairwise.NativeContinuationPreglueReadoutUniformJets": "3eefb1120061f1a60ddd15544ea3a0161dd2ae5e3a303d15f474bd39369082c7",
+     "JainFirst.Unconditional.ContinuationPreglueResidual.AmbientGlobal": "4055a50f89889f691dbbe7f19d5d23ce6f6230fb64488182b7c54197fcabeafa"
+ }
+@@ -82,7 +82,7 @@
+     packet, readable = args.packet, args.packet / 'readable'
+     require(sha(args.audit_parser.read_bytes()) == AUDIT_PARSER_SHA, 'Reviewed audit-record parser changed')
+     v = SimpleNamespace(
++        REVIEWED_SOURCE_COMMIT='5ff8e4b0e27da44a0a147ed3616de62ec55fe62c',
+-        REVIEWED_SOURCE_COMMIT='c9e91740ee7d8ba7255d7e2e293b13a9de96ba6c',
+         COMPILER='db7f559d05795e7af52e42bc966c90240a39dcb9712161c54c97afa546e20c00',
+         DRIVERS={p: h for p, h in CONTROLS.items() if p.startswith('tools/') or p.startswith('.github/')},
+         CONFIG={p: h for p, h in CONTROLS.items() if p in ('lean-toolchain', 'lakefile.toml', 'lake-manifest.json')},
+@@ -117,7 +117,7 @@
+     original_api = json.loads((packet / 'run-api.json').read_bytes())
+     runs = [original_api] if original_api.get('id') == RUN else []
+     require(len(runs) == 1 and runs[0]['head_sha'] == PRODUCER and runs[0]['run_attempt'] == 1 and runs[0]['event'] == 'push', 'Original API producer disagrees')
++    require(runs[0]['path'] == '.github/workflows/ordinary-halfstrip-symbol-reviewed-cache-6e96.yml' and runs[0]['head_branch'] == 'validation/continuation-ordinary-halfstrip-symbol-repair26-6e96', 'Wrong workflow or branch')
+-    require(runs[0]['path'] == '.github/workflows/ordinary-halfstrip-symbol-reviewed-cache-6e96.yml' and runs[0]['head_branch'] == 'validation/continuation-ordinary-halfstrip-symbol-repair4-6e96', 'Wrong workflow or branch')
+     expected_sources = SOURCES
+     audit = v.AUDIT
+     pins = {**v.DRIVERS, **v.CONFIG, v.MANIFEST: v.MANIFEST_SHA,
