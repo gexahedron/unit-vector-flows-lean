@@ -1,0 +1,64 @@
+name: Publish reviewed proof-reduction transport anchor (0afad final)
+
+# Temporary bootstrap workflow. Retained unchanged in the transport anchor;
+# removed separately by the coordinator to recover the exact reviewed tree.
+on:
+  push:
+    branches:
+      - codex/proof-reduction-final-20261211-0afad
+    paths:
+      - '.github/workflows/publish-proof-reduction-final-0afad.yml'
+      - '.github/proof-reduction-final-0afad-transfer/**'
+
+permissions: {}
+
+concurrency:
+  group: proof-reduction-final-0afad-exact-tree-publication
+  cancel-in-progress: false
+
+jobs:
+  publish-owned-branch:
+    if: github.repository == 'gexahedron/unit-vector-flows-lean' && github.ref == 'refs/heads/codex/proof-reduction-final-20261211-0afad' && github.event_name == 'push' && github.event.deleted == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: write
+    env:
+      MANIFEST_SHA256: '5940bdafded699b194b7f9da64b66857ba554ae37903184173c49100d756536e'
+      REVIEWED_CANDIDATE_COMMIT: 'b16c2c832ef4414d91ea55a55a408eabcee743f5'
+      REVIEWED_TREE: 'ccce9307849da76d37fe93ba7d80b6dabf84b3c0'
+      PUBLISHER_SHA256: '40ad6e107fed98cdab06941ee723df5879f8cca8cd34bd4781ec5c034e38c255'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - name: Check out the immutable trusted bootstrap event
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2, already used by the repository's scoped publisher
+        with:
+          repository: gexahedron/unit-vector-flows-lean
+          ref: ${{ github.sha }}
+          fetch-depth: 2
+          persist-credentials: true
+          submodules: false
+          lfs: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/workflows/publish-proof-reduction-final-0afad.yml
+            /.github/proof-reduction-final-0afad-transfer/
+      - name: Authenticate the pinned publisher
+        shell: bash
+        run: |
+          python3 -B - <<'PY'
+          import hashlib
+          import os
+          from pathlib import Path
+          import re
+          import stat
+          path = Path('.github/proof-reduction-final-0afad-transfer/publish.py')
+          expected = os.environ['PUBLISHER_SHA256']
+          if (not re.fullmatch('[0-9a-f]{64}', expected)
+              or path.is_symlink() or not stat.S_ISREG(path.stat().st_mode)
+              or hashlib.sha256(path.read_bytes()).hexdigest() != expected):
+              raise SystemExit('Reviewed publisher source differs')
+          PY
+      - name: Verify the exact bundle and publish only the owned transport anchor
+        shell: bash
+        run: python3 -B .github/proof-reduction-final-0afad-transfer/publish.py
