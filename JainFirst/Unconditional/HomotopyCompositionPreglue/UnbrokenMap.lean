@@ -287,7 +287,8 @@ theorem selectedOrderedPacket_uniformlyConverges
       ((Nat.lt_one_iff.mp i.isLt).trans (Nat.lt_one_iff.mp j.isLt).symm)⟩
   have hCentre (j : Fin (P.count + 1)) (n : ℕ) :
       P.refinement.centre j n = 0 := by
-    have hj : j = P.refinement.zeroIndex := Subsingleton.elim _ _
+    have hj : j = P.refinement.zeroIndex :=
+      Subsingleton.elim (α := Fin (P.count + 1)) j P.refinement.zeroIndex
     rw [hj]
     exact P.refinement.literal_zero n
   obtain ⟨C, hMatched⟩ := cylindrical_exists_matchedLevelChain hQ W s p b K c he
@@ -295,9 +296,9 @@ theorem selectedOrderedPacket_uniformlyConverges
     (selectedMoving_autonomous hQ W s he p b forward K)
     u hB P.refinement P.central P.residual P.budget
   have hZero : (0 : Fin (P.count + 1)) = P.refinement.zeroIndex :=
-    Subsingleton.elim _ _
+    Subsingleton.elim (α := Fin (P.count + 1)) (0 : Fin (P.count + 1)) P.refinement.zeroIndex
   have hLast : Fin.last P.count = P.refinement.zeroIndex :=
-    Subsingleton.elim _ _
+    Subsingleton.elim (α := Fin (P.count + 1)) (Fin.last P.count) P.refinement.zeroIndex
   have hOutput : C.central.outChord.val = o.val := by
     simpa only [MatchedLevelChain.outPath, dif_pos hZero] using hMatched.1
   have hInput : C.central.inChord.val = i.val := by
