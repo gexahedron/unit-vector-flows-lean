@@ -1,0 +1,86 @@
+{
+  "schema": "exact-literal-module-inversion-v1",
+  "base": "1c566db1343f5259ceed9ced0279dd3fc16955f5",
+  "candidate": "10066233164c58fdcd22dc9ab9a2fa473f9743dc",
+  "files": [
+    {
+      "path": "JainFirst/Unconditional/RelativeContinuationFredholm/MovingAudit.lean",
+      "bytes": 15224,
+      "sha256": "8fac000c7ffe7ca87b85db7746a515edecf043705b543ccb1944af3d35364f84",
+      "blob": "c9405f4cc546d1a1dff304fe4a65e3a289c8c78e",
+      "before_blob": "30cdde145a503562403739ab88344f95e9ae03a0",
+      "replacement_count": 8,
+      "inverse_exact": true,
+      "substitutions": [
+        {
+          "old": "/-- Remove indentation directives while retaining every representation text fragment. -/\nprivate def relativeMovingSectionAuditEraseIndent : Std.Format → Std.Format\n  | .nil => .nil\n  | .line => .line\n  | .align force => .align force\n  | .text s => .text s\n  | .nest _ f => relativeMovingSectionAuditEraseIndent f\n  | .append f g =>\n      .append (relativeMovingSectionAuditEraseIndent f) (relativeMovingSectionAuditEraseIndent g)\n  | .group f behavior => .group (relativeMovingSectionAuditEraseIndent f) behavior\n  | .tag n f => .tag n (relativeMovingSectionAuditEraseIndent f)\n",
+          "new": "/-- Explicit post-order tasks for the original indentation-erasure operation. -/\nprivate inductive RelativeMovingSectionAuditEraseTask where\n  | visit (format : Std.Format)\n  | append\n  | group (behavior : Std.Format.FlattenBehavior)\n  | tag (value : Nat)\n\n/-- Preserve every original constructor and child order except `nest`.\nThe worklist avoids recursive traversal; malformed reconstruction fails closed. -/\nprivate def relativeMovingSectionAuditEraseIndent (format : Std.Format) :\n    Except String Std.Format := Id.run do\n  let mut tasks : List RelativeMovingSectionAuditEraseTask := [.visit format]\n  let mut values : List Std.Format := []\n  while !tasks.isEmpty do\n    let task :: rest := tasks\n      | return .error \"Indentation erasure has an empty active task stack\"\n    tasks := rest\n    match task with\n    | .visit current =>\n        match current with\n        | .nil => values := .nil :: values\n        | .line => values := .line :: values\n        | .align force => values := .align force :: values\n        | .text text => values := .text text :: values\n        | .nest _ inner => tasks := .visit inner :: tasks\n        | .append left right =>\n            tasks := .visit left :: .visit right :: .append :: tasks\n        | .group inner behavior => tasks := .visit inner :: .group behavior :: tasks\n        | .tag value inner => tasks := .visit inner :: .tag value :: tasks\n    | .append =>\n        let right :: left :: rest := values\n          | return .error \"Indentation erasure append reconstruction underflow\"\n        values := .append left right :: rest\n    | .group behavior =>\n        let inner :: rest := values\n          | return .error \"Indentation erasure group reconstruction underflow\"\n        values := .group inner behavior :: rest\n    | .tag value =>\n        let inner :: rest := values\n          | return .error \"Indentation erasure tag reconstruction underflow\"\n        values := .tag value inner :: rest\n  match values with\n  | [result] => return .ok result\n  | _ => return .error \"Indentation erasure did not produce exactly one result\"\n"
+        },
+        {
+          "old": "run_cmd do\n  let env ← getEnv",
+          "new": "run_cmd do\n  -- Open the Linux process descriptor directly: Lean isolates ordinary stdout streams.\n  let stdout ← IO.FS.Handle.mk \"/dev/stdout\" .append\n  let env ← getEnv"
+        },
+        {
+          "old": "      let row := Json.mkObj [",
+          "new": "      let requiredType ← if requiredNames.contains name then do\n        let format ← match relativeMovingSectionAuditEraseIndent (repr info.type) with\n          | .ok format => pure format\n          | .error message => throwError \"{message}\"\n        pure (toJson format.pretty)\n      else\n        pure Json.null\n      let row := Json.mkObj ["
+        },
+        {
+          "old": "(\"required_type\", if requiredNames.contains name then toJson ((relativeMovingSectionAuditEraseIndent (repr info.type)).pretty) else Json.null)",
+          "new": "(\"required_type\", requiredType)"
+        },
+        {
+          "old": "      logInfo m!\"RELATIVE_MOVING_SECTION_AXIOMS {row.compress}\"",
+          "new": "      stdout.putStrLn s!\"RELATIVE_MOVING_SECTION_AXIOMS {row.compress}\"\n      stdout.flush"
+        },
+        {
+          "old": "    logInfo m!\"RELATIVE_MOVING_SECTION_ORIGIN {originSummary.compress}\"",
+          "new": "    stdout.putStrLn s!\"RELATIVE_MOVING_SECTION_ORIGIN {originSummary.compress}\"\n    stdout.flush"
+        },
+        {
+          "old": "  unless checkedPublic.size == 29 do\n    throwError \"Moving section must audit exactly 29 required public heads\"",
+          "new": "  unless checkedPublic.size == 30 do\n    throwError \"Moving section must audit exactly 30 required public heads\""
+        },
+        {
+          "old": "  logInfo m!\"RELATIVE_MOVING_SECTION_SUMMARY {summary.compress}\"",
+          "new": "  stdout.putStrLn s!\"RELATIVE_MOVING_SECTION_SUMMARY {summary.compress}\"\n  stdout.flush"
+        }
+      ]
+    },
+    {
+      "path": "JainFirst/Unconditional/RelativeContinuationFredholm/CompactAudit.lean",
+      "bytes": 10096,
+      "sha256": "5a3add796a124282fcb83ed0ee7ee7686bbef55eb2aa6a57f833cd38c697d7c8",
+      "blob": "073b6229e43e7898b42024962909f1e4f271ce88",
+      "before_blob": "96c9d2a66f0aece67490d591d5e557d6adcd7f68",
+      "replacement_count": 6,
+      "inverse_exact": true,
+      "substitutions": [
+        {
+          "old": "private def compactFredholmAuditEraseIndent : Std.Format → Std.Format\n  | .nil => .nil\n  | .line => .line\n  | .align force => .align force\n  | .text s => .text s\n  | .nest _ f => compactFredholmAuditEraseIndent f\n  | .append f g => .append (compactFredholmAuditEraseIndent f) (compactFredholmAuditEraseIndent g)\n  | .group f behavior => .group (compactFredholmAuditEraseIndent f) behavior\n  | .tag n f => .tag n (compactFredholmAuditEraseIndent f)\n",
+          "new": "/-- Explicit post-order tasks for the original indentation-erasure operation. -/\nprivate inductive CompactFredholmAuditEraseTask where\n  | visit (format : Std.Format)\n  | append\n  | group (behavior : Std.Format.FlattenBehavior)\n  | tag (value : Nat)\n\n/-- Preserve every original constructor and child order except `nest`.\nThe worklist avoids recursive traversal; malformed reconstruction fails closed. -/\nprivate def compactFredholmAuditEraseIndent (format : Std.Format) :\n    Except String Std.Format := Id.run do\n  let mut tasks : List CompactFredholmAuditEraseTask := [.visit format]\n  let mut values : List Std.Format := []\n  while !tasks.isEmpty do\n    let task :: rest := tasks\n      | return .error \"Indentation erasure has an empty active task stack\"\n    tasks := rest\n    match task with\n    | .visit current =>\n        match current with\n        | .nil => values := .nil :: values\n        | .line => values := .line :: values\n        | .align force => values := .align force :: values\n        | .text text => values := .text text :: values\n        | .nest _ inner => tasks := .visit inner :: tasks\n        | .append left right =>\n            tasks := .visit left :: .visit right :: .append :: tasks\n        | .group inner behavior => tasks := .visit inner :: .group behavior :: tasks\n        | .tag value inner => tasks := .visit inner :: .tag value :: tasks\n    | .append =>\n        let right :: left :: rest := values\n          | return .error \"Indentation erasure append reconstruction underflow\"\n        values := .append left right :: rest\n    | .group behavior =>\n        let inner :: rest := values\n          | return .error \"Indentation erasure group reconstruction underflow\"\n        values := .group inner behavior :: rest\n    | .tag value =>\n        let inner :: rest := values\n          | return .error \"Indentation erasure tag reconstruction underflow\"\n        values := .tag value inner :: rest\n  match values with\n  | [result] => return .ok result\n  | _ => return .error \"Indentation erasure did not produce exactly one result\"\n"
+        },
+        {
+          "old": "run_cmd do\n  let env ← getEnv",
+          "new": "run_cmd do\n  -- Open the Linux process descriptor directly: Lean isolates ordinary stdout streams.\n  let stdout ← IO.FS.Handle.mk \"/dev/stdout\" .append\n  let env ← getEnv"
+        },
+        {
+          "old": "      logInfo m!\"RELATIVE_COMPACT_FREDHOLM_AXIOMS {row.compress}\"",
+          "new": "      stdout.putStrLn s!\"RELATIVE_COMPACT_FREDHOLM_AXIOMS {row.compress}\"\n      stdout.flush"
+        },
+        {
+          "old": "        logInfo m!\"RELATIVE_COMPACT_FREDHOLM_TYPE {(compactFredholmAuditEraseIndent (repr info.type)).pretty}\"",
+          "new": "        let format ← match compactFredholmAuditEraseIndent (repr info.type) with\n          | .ok format => pure format\n          | .error message => throwError \"{message}\"\n        stdout.putStrLn s!\"RELATIVE_COMPACT_FREDHOLM_TYPE {format.pretty}\"\n        stdout.flush"
+        },
+        {
+          "old": "    logInfo m!\"RELATIVE_COMPACT_FREDHOLM_ORIGIN {owner}: {names.size}\"",
+          "new": "    stdout.putStrLn s!\"RELATIVE_COMPACT_FREDHOLM_ORIGIN {owner}: {names.size}\"\n    stdout.flush"
+        },
+        {
+          "old": "  logInfo m!\"RELATIVE_COMPACT_FREDHOLM_SUMMARY {summary.compress}\"",
+          "new": "  stdout.putStrLn s!\"RELATIVE_COMPACT_FREDHOLM_SUMMARY {summary.compress}\"\n  stdout.flush"
+        }
+      ]
+    }
+  ],
+  "result": "Applying every replacement in reverse order reproduces each complete original module exactly, including whitespace."
+}

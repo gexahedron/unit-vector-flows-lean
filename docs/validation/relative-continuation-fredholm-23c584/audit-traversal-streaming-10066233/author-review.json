@@ -1,0 +1,172 @@
+{
+  "schema": "relative-parameter-fredholm-audit-algorithm-source-review-v1",
+  "status": "source_candidate_pending_independent_review_and_full_execution",
+  "repository": "gexahedron/unit-vector-flows-lean",
+  "original_proof": "1c566db1343f5259ceed9ced0279dd3fc16955f5",
+  "candidate": "10066233164c58fdcd22dc9ab9a2fa473f9743dc",
+  "candidate_tree": "08e619cd5815c5701e67e9a6e69f09f89ebd8d0f",
+  "author_role": "implementation author; independent source review assigned to build_environment",
+  "actual_failure": {
+    "recipe": "5d8eeacd62cc940e16a534473b4839e3c1d3eec2",
+    "run": 48675933871,
+    "attempt": 1,
+    "job": 149613830563,
+    "phase": "incremental; fresh gate not reached",
+    "evidence_commit": "103dba8cc2db6bdc0f3c8cc6d9c5d0089383db61",
+    "moving": "Exit 250 after 173 seconds; no emitted audit records before interpreter memory_exception.",
+    "compact": "Exit 250 after 528 seconds; 604 complete axiom rows and 15 origin rows, no TYPE/SUMMARY; stack overflow. Last 142-character partial JSON does not identify the throwing declaration."
+  },
+  "files": [
+    {
+      "path": "JainFirst/Unconditional/RelativeContinuationFredholm/MovingAudit.lean",
+      "bytes": 15224,
+      "sha256": "8fac000c7ffe7ca87b85db7746a515edecf043705b543ccb1944af3d35364f84",
+      "blob": "c9405f4cc546d1a1dff304fe4a65e3a289c8c78e",
+      "before_blob": "30cdde145a503562403739ab88344f95e9ae03a0",
+      "replacement_count": 8,
+      "inverse_exact": true
+    },
+    {
+      "path": "JainFirst/Unconditional/RelativeContinuationFredholm/CompactAudit.lean",
+      "bytes": 10096,
+      "sha256": "5a3add796a124282fcb83ed0ee7ee7686bbef55eb2aa6a57f833cd38c697d7c8",
+      "blob": "073b6229e43e7898b42024962909f1e4f271ce88",
+      "before_blob": "96c9d2a66f0aece67490d591d5e557d6adcd7f68",
+      "replacement_count": 6,
+      "inverse_exact": true
+    }
+  ],
+  "checks": {
+    "whole_module_inverses": [
+      {
+        "module": "MovingAudit",
+        "exact": true
+      },
+      {
+        "module": "CompactAudit",
+        "exact": true
+      }
+    ],
+    "moving_scope_table_identical": true,
+    "moving_actual_required_heads": 30,
+    "compact_owner_table_identical": true,
+    "no_success_logInfo_remaining": true,
+    "no_added_options": true,
+    "success_record_write_and_flush_counts": [
+      {
+        "module": "MovingAudit",
+        "putStrLn": 3,
+        "flush": 3
+      },
+      {
+        "module": "CompactAudit",
+        "putStrLn": 4,
+        "flush": 4
+      }
+    ],
+    "exactly_one_explicit_stdout_handle_each": true,
+    "all_existing_repr_and_pretty_calls_retained": true,
+    "no_proof_source_controller_manifest_or_receiver_change": true
+  },
+  "traversal": {
+    "input": "The same repr info.type Format value as before.",
+    "output": "On success, the identical constructor tree produced by the former recursive eraseIndent; only nest constructors are erased.",
+    "frame_semantics": [
+      "visit leaf pushes the unchanged leaf, preserving nil/line/align force/text bytes.",
+      "visit nest schedules only its inner Format, exactly dropping the original indent node.",
+      "visit append schedules left, then right, then append; the value stack therefore contains right above left, and reconstruction pushes append left right.",
+      "visit group schedules its child then a frame retaining exactly the FlattenBehavior; reconstruction preserves it.",
+      "visit tag schedules its child then a frame retaining exactly the Nat; reconstruction preserves it."
+    ],
+    "invariant": "Every completed value is the old erasure of its completed input subtree. The task list is a post-order continuation for unfinished subtrees; its reconstruction frames consume exactly those completed children in original order.",
+    "termination_argument": "For finite Format, assign weight 2*nodeCount(f) to visit f and weight 1 to each reconstruction frame. Every loop step decreases total pending weight by at least 1. No recursion through Format is performed by the new erasure loop.",
+    "failure": "Any empty active stack, reconstruction underflow, or non-singleton final value stack returns Except.error and is converted to throwError. There is no default, panic, fallback or truncated value.",
+    "rendering": "repr and the existing Std.Format.pretty implementation and defaults remain unchanged. Thus repeated RawSection/Moving complete type strings retain their original bytes; RawSectionAudit is unmodified."
+  },
+  "transport": {
+    "path": "/dev/stdout",
+    "mode": "append",
+    "scope": "A single OS handle inside each current Linux run_cmd.",
+    "records": "Every former successful logInfo record is written with the same tag and payload using putStrLn, then flushed. No success logInfo remains.",
+    "errors": "All original throwError checks remain; IO open/write/flush failure propagates. No fallback to a suppressed/truncated audit.",
+    "effects": "Only the process stdout handle is opened. No source, cache, artifact, metadata, or other file path is written.",
+    "why_not_getStdout": "run_cmd and language command evaluation isolate normal stdout into in-memory buffers; a direct OS file handle bypasses those Stream substitutions.",
+    "downstream": "Pinned Lake accepts non-JSON stdout as info; native strict ci.py retains bare output lines; unchanged receiver accepts bare tags and complete multiline Compact TYPE. The native strict log remains the acceptance source."
+  },
+  "scope": {
+    "implementation_roots": 37,
+    "audits": 6,
+    "total_roots": 43,
+    "origin_checks": 38,
+    "distinct_origins": 37,
+    "required_checks": 70,
+    "distinct_required_heads": 67,
+    "definition_bodies": 3,
+    "moving_required_heads": 30,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "correction": "Only MovingAudit final size guard and matching diagnostic text change 29 to 30, matching its already-existing 30-head table and 70-check accepted inventory."
+  },
+  "source_references": [
+    {
+      "repository": "leanprover/lean4",
+      "ref": "v4.36.0",
+      "path": "src/Init/Data/Format/Basic.lean",
+      "blob": "310cea7dfdad9f9bd709caf781450a2e16770c94",
+      "use": "Exact eight constructors and unchanged pretty renderer."
+    },
+    {
+      "repository": "leanprover/lean4",
+      "ref": "v4.36.0",
+      "path": "src/Init/While.lean",
+      "blob": "be7b52dd90ca46b86f84ba0b2d9b1aca6b81bd44",
+      "use": "Id monad worklist loop semantics; independently read by builder."
+    },
+    {
+      "repository": "leanprover/lean4",
+      "ref": "v4.36.0",
+      "path": "src/Lean/Elab/BuiltinEvalCommand.lean",
+      "blob": "2ec9947250df88e78330210acb37f9e960cb8d45",
+      "use": "run_cmd isolated Stream capture."
+    },
+    {
+      "repository": "leanprover/lean4",
+      "ref": "v4.36.0",
+      "path": "src/Init/System/IO.lean",
+      "blob": "0ba291b145184c80beb3e20d1a5548dc134d175f",
+      "use": "OS file handle primitives and normal stdout isolation."
+    },
+    {
+      "repository": "leanprover/lean4",
+      "ref": "v4.36.0",
+      "path": "src/runtime/io.cpp",
+      "blob": "0ef8192cada32852635c5a0ca721271a15a12fea",
+      "use": "Handle.mk opens named OS path, separately from Lean current Stream."
+    },
+    {
+      "repository": "leanprover/lean4",
+      "ref": "v4.36.0",
+      "path": "src/lake/Lake/Build/Actions.lean",
+      "blob": "9fe2e99cfb41def3c5a62223f5f582dae63b3e6f",
+      "use": "Non-JSON stdout accepted; no mixed logInfo success output."
+    },
+    {
+      "repository": "leanprover/lean4",
+      "ref": "v4.36.0",
+      "path": "src/Lean/Util/CollectAxioms.lean",
+      "blob": "e789f33849debe5cc1f1d9bc60aa3e54a56df0d9",
+      "use": "Existing complete recursive/cache-aware axiom collection remains unchanged."
+    }
+  ],
+  "limits": [
+    "No local compilation or execution was performed; the workspace is unavailable.",
+    "The full required native fresh gate remains mandatory before any acceptance.",
+    "The exact resource fault could include repr or pretty internals, which this minimal repair deliberately retains; this is not a claim that the whole audit now finishes.",
+    "Plain complete records improve progress retention but partial output, a failed process, missing summaries, or missing type/body records still cannot satisfy acceptance.",
+    "No memory, stack, heartbeat, warning, origin, axiom, type/body or declaration coverage restriction is relaxed."
+  ],
+  "accepted_result": null
+}

@@ -1,0 +1,154 @@
+{
+  "schema": 1,
+  "decision": "source-design-accepted-compiler-pending",
+  "reviewer_role": "independent build-environment reviewer; source authored by paper_gap_audit",
+  "candidate": {
+    "commit": "10066233164c58fdcd22dc9ab9a2fa473f9743dc",
+    "parent": "1c566db1343f5259ceed9ced0279dd3fc16955f5",
+    "tree": "08e619cd5815c5701e67e9a6e69f09f89ebd8d0f",
+    "files": [
+      {
+        "path": "JainFirst/Unconditional/RelativeContinuationFredholm/CompactAudit.lean",
+        "bytes": 10096,
+        "sha256": "5a3add796a124282fcb83ed0ee7ee7686bbef55eb2aa6a57f833cd38c697d7c8",
+        "blob": "073b6229e43e7898b42024962909f1e4f271ce88",
+        "old_blob": "96c9d2a66f0aece67490d591d5e557d6adcd7f68"
+      },
+      {
+        "path": "JainFirst/Unconditional/RelativeContinuationFredholm/MovingAudit.lean",
+        "bytes": 15224,
+        "sha256": "8fac000c7ffe7ca87b85db7746a515edecf043705b543ccb1944af3d35364f84",
+        "blob": "c9405f4cc546d1a1dff304fe4a65e3a289c8c78e",
+        "old_blob": "30cdde145a503562403739ab88344f95e9ae03a0"
+      }
+    ]
+  },
+  "static_checks": {
+    "exact_two_file_scope": true,
+    "sole_frozen_proof_parent": true,
+    "complete_remote_sources_rehashed": true,
+    "complete_inverse_recovers_both_original_files": true,
+    "helpers_equal_after_private_name_renaming": true,
+    "imports_and_options_unchanged": true,
+    "all_original_origin_visibility_kind_and_recursive_axiom_checks_unchanged": true,
+    "owner_lists_and_required_head_lists_byte_identical": true,
+    "compact_owner_count": 16,
+    "compact_required_head_count": 1,
+    "moving_owner_count": 15,
+    "moving_required_head_count": 30,
+    "moving_stale_final_guard_corrected_from": 29,
+    "full_action_scope": {
+      "implementation_roots": 37,
+      "audit_roots": 6,
+      "required_checks": 70,
+      "distinct_heads": 67,
+      "origin_checks": 38,
+      "distinct_origins": 37,
+      "required_definition_bodies": 3
+    },
+    "exactly_seven_complete_write_and_flush_sites": true,
+    "no_logInfo_success_records_remain": true,
+    "no_panic_default_truncation_or_resource_limit_added": true
+  },
+  "traversal": {
+    "invariant": "For an initial value stack V and continuation task list T, evaluating visit f before T produces eraseIndent_original(f) :: V before continuing T. Reconstruction tasks preserve any lower values in V.",
+    "leaves": "nil, line, align force and text text push exactly the original constructor and payload.",
+    "nest": "Only the nest constructor and its indentation are dropped, exactly as before; its child is visited.",
+    "append": "Visit left, then right, then append reconstruction. The value stack is right_result :: left_result :: V, and reconstruction pushes append left_result right_result.",
+    "group_tag": "Visit the sole child, then restore group with its original FlattenBehavior or tag with its original Nat.",
+    "termination": "Give visit f weight 2 * nodeCount(f) and each reconstruction task weight 1. Every loop iteration strictly decreases the finite sum of task weights.",
+    "final_shape": "Exactly one result is required after the tasks are exhausted.",
+    "error_paths": "Empty active task stack, append/group/tag underflow, or a non-singleton final result returns Except.error. Each caller turns an error into throwError. No partial format is returned as success.",
+    "rendering": "The input remains repr info.type. The returned Format is structurally the original indentation-erased Format. The same default .pretty is applied; text, names, levels, tags, grouping and constructor order are neither replaced nor clipped."
+  },
+  "output": {
+    "handle": "One IO.FS.Handle.mk \"/dev/stdout\" .append per audit run_cmd.",
+    "records": "Every original tag and JSON field remains; every success record uses putStrLn followed by flush. Compact's full multiline TYPE and Moving's full JSON required_type remain complete.",
+    "failures": "CommandElabM's existing IO lift converts open/write/flush errors into command errors. No catch converts IO or serializer failure into success. A partial output cannot yield successful controller/audit acceptance.",
+    "lean_capture": "Ordinary run_cmd stdout is buffered by elabEvalCore and the command frontend. The explicit OS file handle bypasses those thread-local Stream buffers on the Linux producer.",
+    "lake": "Pinned Lake allows non-SerialMessage stdout and reports it as information. It still retains whole process output, so this source review does not assert bounded end-to-end memory.",
+    "native": "The unchanged fresh controller runs bare Lean and captures every line. The unchanged receiver accepts bare RELATIVE tags and retains all Compact TYPE continuation lines.",
+    "platform": "Explicit stdout handle is for the existing Linux producer and fails closed if the descriptor path cannot be opened."
+  },
+  "pinned_lean": {
+    "repository": "leanprover/lean4",
+    "revision": "v4.36.0",
+    "toolchain_blob": "00f848359b1cdaf7c12cd6b7acc5b4364752e154",
+    "sources": [
+      {
+        "path": "src/Init/Data/Format/Basic.lean",
+        "blob": "310cea7dfdad9f9bd709caf781450a2e16770c94",
+        "locations": "Format constructors55–106; prettyM252–346; pretty415–417"
+      },
+      {
+        "path": "src/Init/While.lean",
+        "blob": "be7b52dd90ca46b86f84ba0b2d9b1aca6b81bd44",
+        "locations": "repeatM and Loop.forIn"
+      },
+      {
+        "path": "src/Lean/Elab/BuiltinDo/Repeat.lean",
+        "blob": "8440719aa311fd296e6025d6867a5b97e8508bfa",
+        "locations": "while expansion41–44"
+      },
+      {
+        "path": "src/Lean/Elab/Do/Control.lean",
+        "blob": "e93239baf5cf952d41e8754d758869e9303d284f",
+        "locations": "EarlyReturnT127–128"
+      },
+      {
+        "path": "src/Lean/Elab/Command.lean",
+        "blob": "b9e0e1752b68961d03e2c12ce95d4640bcf797e3",
+        "locations": "IO lift322–327"
+      },
+      {
+        "path": "src/Lean/Elab/BuiltinEvalCommand.lean",
+        "blob": "2ec9947250df88e78330210acb37f9e960cb8d45",
+        "locations": "capture228–251; run_cmd274–279"
+      },
+      {
+        "path": "src/Lean/Language/Lean.lean",
+        "blob": "85743c0766d90a69b2c25310648091dd600c997f",
+        "locations": "command capture773–786"
+      },
+      {
+        "path": "src/Init/System/IO.lean",
+        "blob": "0ba291b145184c80beb3e20d1a5548dc134d175f",
+        "locations": "Handle.mk795; putStr869; putStrLn976–977; isolated streams1799–1808"
+      },
+      {
+        "path": "src/runtime/io.cpp",
+        "blob": "0ef8192cada32852635c5a0ca721271a15a12fea",
+        "locations": "thread Stream125–147; OS handle400–416"
+      },
+      {
+        "path": "src/lake/Lake/Build/Actions.lean",
+        "blob": "9fe2e99cfb41def3c5a62223f5f582dae63b3e6f",
+        "locations": "--json69; stdout fallback80–93; errors101–105"
+      }
+    ]
+  },
+  "unchanged_controls": [
+    {
+      "path": "tools/lean/ci.py",
+      "commit": "1c566db1343f5259ceed9ced0279dd3fc16955f5",
+      "blob": "e54aab6a61d786c96d0ea94301f92240e4296ae5",
+      "locations": "full capture153–160; native fresh command290–299"
+    },
+    {
+      "path": "tools/lean/relative_parameter_fredholm_evidence_23c584.py",
+      "commit": "167cfb150c7b2ee850d2767a4b2e33024b0be360",
+      "blob": "296a88514e75f6fb9f6e761670251d20deaf5326",
+      "locations": "optional info prefix49; full record recognition300–304; Compact continuation305–311"
+    }
+  ],
+  "limitations": {
+    "lean_execution_performed": false,
+    "tests_executed": false,
+    "actual_resource_fix_proven": false,
+    "full_fresh_acceptance": false,
+    "mathematical_acceptance": false,
+    "producer_triggered": false,
+    "controller_or_resource_change": false,
+    "reason": "Execution host unavailable. Complete exact-source review and deterministic hash/inverse checks were performed through GitHub and pure code-mode computations. Actual compilation, full records and unchanged fresh/audit gates remain required."
+  }
+}
