@@ -5,7 +5,7 @@
   "lean_source": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
   "public_api": "public unsafe def JainFirst.Unconditional.RelativeContinuationFredholm.AuditExpr.encodeClosedExpr (expr : Lean.Expr) (maxWork : Nat := 1000000) : Lean.Elab.Command.CommandElabM String",
   "location": "JainFirst/Unconditional/RelativeContinuationFredholm/RawSectionAudit.lean",
-  "adapter_import": "meta import JainFirst.Unconditional.RelativeContinuationFredholm.RawSectionAudit",
+  "adapter_import": "meta import all JainFirst.Unconditional.RelativeContinuationFredholm.RawSectionAudit",
   "wire_field": "Complete Json.compress String in every existing type/body field; Compact TYPE carries the same whole string.",
   "envelope": {
     "keys": [
@@ -281,7 +281,7 @@
     "sharing": "Exact rows interned once after children. Deterministic left-to-right DFS postorder, first occurrence; pointer sharing is not serialized. Every node reachable from root; no duplicate identical rows, cycles, forward references or hidden payload.",
     "no_normalization": "No alpha-equivalence, beta/delta reduction, metadata erasure, binder-name or let-flag normalization, substring copying, omitted proofs or printer fallback.",
     "canonical_json": "Producer uses Lean Json.compress. Consumers validate full parsed graph and deterministic node order, without assuming a different JSON encoder has byte-identical Unicode escaping or key order. Duplicate object keys are rejected.",
-    "closedness": "Reject Expr.fvar, Expr.mvar, Level.mvar and sorryAx constants in accepted closed expression graphs.",
+    "closedness": "Reject Expr.fvar, Expr.mvar, Level.mvar and sorryAx constants in accepted closed expression graphs. Reject loose bound variables at the root; properly bound indices inside shared subterms remain representable.",
     "literal_text": "Strings containing ellipsis characters are retained as literal data; there is no pretty-printer truncation marker."
   },
   "work_budget": {
@@ -294,7 +294,7 @@
     "encoder_cost": "One per visit or build transition, including memo hits.",
     "decoder_cost": "One per node plus one per referenced child.",
     "consumer_necessary_bound": "nodes plus child-reference edges must not exceed 1000000; all complete record/log/evidence byte limits remain unchanged.",
-    "failure": "Budget exhaustion, malformed stack, unknown tag, wrong arity/type, pointer-cache inconsistency or roundtrip mismatch throws; no partial record is returned."
+    "failure": "Budget exhaustion, malformed stack, unknown tag, wrong arity/type, pointer-cache inconsistency or roundtrip mismatch throws; no partial record is returned. Requests above1000000 are rejected."
   },
   "mandatory_roundtrip": "Parse the complete emitted JSON, decode all tagged constructors, compare Expr.equal with original and re-encode using the same remaining budget; exact canonical JSON/graph must agree before roundtrip=true is returned.",
   "acceptance_counts": {
@@ -320,5 +320,6 @@
     ],
     "roundtrip": true
   },
-  "acceptance": false
+  "acceptance": false,
+  "decode_api": "public unsafe def JainFirst.Unconditional.RelativeContinuationFredholm.AuditExpr.decodeClosedExpr (text : String) (maxWork : Nat := 1000000) : Except String Lean.Expr"
 }

@@ -30,6 +30,7 @@ public import JainFirst.Unconditional.RelativeContinuationFredholm.MovingSelecte
 import all JainFirst.Unconditional.RelativeContinuationFredholm.MovingSelected
 public import JainFirst.Unconditional.RelativeContinuationFredholm.MovingAttachment
 import all JainFirst.Unconditional.RelativeContinuationFredholm.MovingAttachment
+meta import all JainFirst.Unconditional.RelativeContinuationFredholm.RawSectionAudit
 import Lean
 
 /-! Exhaustive actual-origin audit of the relative section's signed-end
@@ -40,51 +41,6 @@ The retained entry point is audited with its full type: the original
 spectral-rate certificates construct the same section and its derivatives. -/
 
 open Lean Elab Command
-
-/-- Explicit post-order tasks for the original indentation-erasure operation. -/
-private inductive RelativeMovingSectionAuditEraseTask where
-  | visit (format : Std.Format)
-  | append
-  | group (behavior : Std.Format.FlattenBehavior)
-  | tag (value : Nat)
-
-/-- Preserve every original constructor and child order except `nest`.
-The worklist avoids recursive traversal; malformed reconstruction fails closed. -/
-private def relativeMovingSectionAuditEraseIndent (format : Std.Format) :
-    Except String Std.Format := Id.run do
-  let mut tasks : List RelativeMovingSectionAuditEraseTask := [.visit format]
-  let mut values : List Std.Format := []
-  while !tasks.isEmpty do
-    let task :: rest := tasks
-      | return .error "Indentation erasure has an empty active task stack"
-    tasks := rest
-    match task with
-    | .visit current =>
-        match current with
-        | .nil => values := .nil :: values
-        | .line => values := .line :: values
-        | .align force => values := .align force :: values
-        | .text text => values := .text text :: values
-        | .nest _ inner => tasks := .visit inner :: tasks
-        | .append left right =>
-            tasks := .visit left :: .visit right :: .append :: tasks
-        | .group inner behavior => tasks := .visit inner :: .group behavior :: tasks
-        | .tag value inner => tasks := .visit inner :: .tag value :: tasks
-    | .append =>
-        let right :: left :: rest := values
-          | return .error "Indentation erasure append reconstruction underflow"
-        values := .append left right :: rest
-    | .group behavior =>
-        let inner :: rest := values
-          | return .error "Indentation erasure group reconstruction underflow"
-        values := .group inner behavior :: rest
-    | .tag value =>
-        let inner :: rest := values
-          | return .error "Indentation erasure tag reconstruction underflow"
-        values := .tag value inner :: rest
-  match values with
-  | [result] => return .ok result
-  | _ => return .error "Indentation erasure did not produce exactly one result"
 
 run_cmd do
   -- Open the Linux process descriptor directly: Lean isolates ordinary stdout streams.
@@ -154,7 +110,8 @@ run_cmd do
   let owners := scopes.map Prod.fst
   for imp in env.imports do
     if imp.module.toString.startsWith "JainFirst.Unconditional.RelativeContinuationFredholm." then
-      unless owners.contains imp.module do
+      unless owners.contains imp.module ||
+          imp.module == `JainFirst.Unconditional.RelativeContinuationFredholm.RawSectionAudit do
         throwError m!"Imported moving section source missing from origin inventory: {imp.module}"
   let mut observedAxioms : Array Name := #[]
   let mut checkedOwners : Array Name := #[]
@@ -203,10 +160,7 @@ run_cmd do
         unless observedAxioms.contains axiomName do
           observedAxioms := observedAxioms.push axiomName
       let requiredType ← if requiredNames.contains name then do
-        let format ← match relativeMovingSectionAuditEraseIndent (repr info.type) with
-          | .ok format => pure format
-          | .error message => throwError "{message}"
-        pure (toJson format.pretty)
+        pure (toJson (← JainFirst.Unconditional.RelativeContinuationFredholm.AuditExpr.encodeClosedExpr info.type 1000000))
       else
         pure Json.null
       let row := Json.mkObj [
