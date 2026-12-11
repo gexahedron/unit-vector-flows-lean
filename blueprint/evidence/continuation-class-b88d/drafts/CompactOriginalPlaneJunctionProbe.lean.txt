@@ -39,9 +39,9 @@ local notation "R2" => (ℝ × ℝ)
 local notation "L" => Complex.equivRealProdCLM
 local notation "OpenC" => (Complex.im ⁻¹' Ioo (0 : ℝ) 1)
 
-variable {Pminus Pplus : StripData Ω}
+variable {Pminus Pplus : StripData (sphereProductForm (Dart E))}
   (F : CompactContinuationFamily (E := E) Pminus Pplus) (b : HilbertParameters)
-  {L₀ L₁ : Set X} {input output : C(ChordInterval,X)}
+  {L₀ L₁ : Set (Dart E → UnitSphere)} {input output : C(ChordInterval,Dart E → UnitSphere)}
   {u : ℕ → ContinuationStrip (F.family.data b) (fun _ ↦ L₀) (fun _ ↦ L₁) input output}
   {δc δe B χ : ℝ}
   (W : CompactForestLevelReadback Pminus Pplus u δc δe B χ)
