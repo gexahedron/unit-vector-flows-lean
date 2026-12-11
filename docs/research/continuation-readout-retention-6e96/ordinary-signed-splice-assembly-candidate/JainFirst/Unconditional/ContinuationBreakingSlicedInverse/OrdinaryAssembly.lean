@@ -203,4 +203,219 @@ theorem exists_accuracy_eventually_signedSplice_budgets
   · exact hColumn.trans (by norm_num)
   · linarith only [hPhase', hResponse]
 
+section WeightedAssembly
+
+variable {V : Type} [NormedAddCommGroup V] [NormedSpace ℝ V] [CompleteSpace V]
+
+local instance : Fact ((1 : ℝ≥0∞) ≤ 4) := ⟨by norm_num⟩
+local notation "Point" => (ℝ × ℝ)
+local notation "ν" => (volume.restrict Floer.openStrip : Measure Point)
+local notation "Y" => StripLp (E := V) 4
+
+/-- Assemble the genuine weighted one-phase inverse from two actual fibre
+patches. This lemma derives both partitions and the two different gauge
+factors, then invokes the production component-cut splice theorem. The
+geometric caller below supplies every displayed commutator and phase bound. -/
+theorem exists_weighted_onePhaseInverse_of_actual_twoPatch
+    (PO PK PW : Bool → ℝ → Submodule ℝ V) (δ shift : ℝ)
+    (L : Lp ((V × V × V) →L[ℝ] V) ∞ ν)
+    (hLong : ∀ᵐ z ∂ν, ∀ v : V, L z (0, v, 0) = v)
+    (DO : StripW1p 0 PO 4 →L[ℝ] Y) (DK : StripW1p 0 PK 4 →L[ℝ] Y)
+    (QO : Y →L[ℝ] StripW1p 0 PO 4) (QK : Y →L[ℝ] StripW1p 0 PK 4)
+    (hQO : DO.comp QO = ContinuousLinearMap.id ℝ Y)
+    (hQK : DK.comp QK = ContinuousLinearMap.id ℝ Y)
+    (hFiniteO : FiniteDimensional ℝ DO.ker) (hFiniteK : FiniteDimensional ℝ DK.ker)
+    (hRankO : Module.finrank ℝ DO.ker ≤ 1) (hRankK : Module.finrank ℝ DK.ker = 0)
+    (AO : StripFibreMap (shiftedStripPlanes PO shift) PW)
+    (CO : StripFibreMap PW (shiftedStripPlanes PO shift))
+    (AK : StripFibreMap PK PW) (CK : StripFibreMap PW PK)
+    (χ : Point → ℝ)
+    (hPartitionO : ∀ z ∈ Floer.closedStrip, ∀ v : V,
+      AO.toFun z (CO.toFun z v) = χ z • v)
+    (hPartitionK : ∀ z ∈ Floer.closedStrip, ∀ v : V,
+      AK.toFun z (CK.toFun z v) = (1 - χ z) • v)
+    (B H eo ek : ℝ) (hB : 0 ≤ B) (hH : 0 ≤ H) (heo : 0 ≤ eo) (hek : 0 ≤ ek)
+    (hPutO : ‖nativeFibrePatch 4 shift AO‖ ≤ B)
+    (hCutO : ‖nativeFibreCut 4 shift CO‖ ≤ B)
+    (hPutK : ‖AK.sourceMap 0 4‖ ≤ B) (hCutK : ‖CK.targetMap 4‖ ≤ B)
+    (hNormQO : ‖QO‖ ≤ H) (hNormQK : ‖QK‖ ≤ H)
+    (hForwardO :
+      ‖(stripJetOperator 0 PW 4 (stripSmoothWeightSpliceSymbol L δ)).comp
+          (nativeFibrePatch 4 shift AO) - (nativeFibreMerge 4 shift AO).comp DO‖ ≤ eo)
+    (hReverseO :
+      ‖DO.comp (nativeFibreSourceCut 4 shift CO) - (nativeFibreCut 4 shift CO).comp
+          (stripJetOperator 0 PW 4 (stripSmoothWeightSpliceSymbol L δ))‖ ≤ eo)
+    (hForwardK :
+      ‖(stripJetOperator 0 PW 4 (stripSmoothWeightSpliceSymbol L δ)).comp
+          (AK.sourceMap 0 4) - (AK.targetMap 4).comp DK‖ ≤ ek)
+    (hReverseK :
+      ‖DK.comp (CK.sourceMap 0 4) - (CK.targetMap 4).comp
+          (stripJetOperator 0 PW 4 (stripSmoothWeightSpliceSymbol L δ))‖ ≤ ek)
+    (hForwardSmall : H * B * (Real.exp |δ|) ^ 2 * (eo + ek) ≤ 1 / 2)
+    (hReverseSmall : H * B * (Real.exp |δ| * (1 + |δ|)) ^ 2 * (eo + ek) < 1)
+    (phase : StripW1p δ PW 4 →L[ℝ] ℝ)
+    (column : ℝ →L[ℝ] StripW1p δ PW 4) (c Bphase Ccolumn : ℝ)
+    (hc : c ≠ 0) (hBphase : 0 ≤ Bphase)
+    (hPhase : ‖c • phase‖ ≤ Bphase) (hColumn : ‖column‖ ≤ Ccolumn)
+    (hColumnDefect : ‖(stripJetOperator δ PW 4 L).comp column‖ ≤ 1)
+    (hPhaseSmall :
+      let A := 2 * (Real.exp |δ| * (1 + |δ|)) * Real.exp |δ| * B ^ 2 * H
+      ‖(c • phase).comp column - ContinuousLinearMap.id ℝ ℝ‖ +
+        Bphase * ((2 * A) * ‖(stripJetOperator δ PW 4 L).comp column‖) ≤ 1 / 2) :
+    let A := 2 * (Real.exp |δ| * (1 + |δ|)) * Real.exp |δ| * B ^ 2 * H
+    ∃ Q : Y →L[ℝ] StripW1p δ PW 4,
+      (stripJetOperator δ PW 4 L).comp Q = ContinuousLinearMap.id ℝ Y ∧
+      Q.range = phase.ker ∧
+      InjOn (stripJetOperator δ PW 4 L) (phase.ker : Set (StripW1p δ PW 4)) ∧
+      ((stripJetOperator δ PW 4 L).prod phase).IsInvertible ∧
+      Module.finrank ℝ (stripJetOperator δ PW 4 L).ker = 1 ∧
+      ‖Q‖ ≤ (1 + 2 * (Ccolumn + 2 * A) * Bphase) * (2 * A) := by
+  classical
+  let g := Real.exp |δ| * (1 + |δ|)
+  let t := Real.exp |δ|
+  have hg : 0 ≤ g := by dsimp [g]; positivity
+  have ht : 0 ≤ t := (Real.exp_pos _).le
+  let A := 2 * g * t * B ^ 2 * H
+  have hA : 0 ≤ A := by dsimp [A]; positivity
+  let localSource : Bool → Type := fun b ↦ if b then StripW1p 0 PK 4 else StripW1p 0 PO 4
+  letI : ∀ b, NormedAddCommGroup (localSource b) := fun b ↦ by cases b <;> infer_instance
+  letI : ∀ b, NormedSpace ℝ (localSource b) := fun b ↦ by cases b <;> infer_instance
+  let localD : ∀ b, localSource b →L[ℝ] Y
+    | false => DO
+    | true => DK
+  let localInverse : ∀ b, Y →L[ℝ] localSource b
+    | false => QO
+    | true => QK
+  let cut₀ : ∀ b, StripW1p 0 PW 4 →L[ℝ] localSource b
+    | false => nativeFibreSourceCut 4 shift CO
+    | true => CK.sourceMap 0 4
+  let put₀ : ∀ b, localSource b →L[ℝ] StripW1p 0 PW 4
+    | false => nativeFibrePatch 4 shift AO
+    | true => AK.sourceMap 0 4
+  let targetCut₀ : Bool → Y →L[ℝ] Y
+    | false => nativeFibreCut 4 shift CO
+    | true => CK.targetMap 4
+  let targetPut₀ : Bool → Y →L[ℝ] Y
+    | false => nativeFibreMerge 4 shift AO
+    | true => AK.targetMap 4
+  obtain ⟨hSource₀, hTarget₀⟩ :=
+    native_signed_twoPatch_partitions PO PK PW 4 shift χ AO CO AK CK hPartitionO hPartitionK
+  have hSourceSum : (∑ b, (put₀ b).comp (cut₀ b)) =
+      ContinuousLinearMap.id ℝ (StripW1p 0 PW 4) := by
+    simpa only [Fintype.sum_bool] using hSource₀
+  have hTargetSum : (∑ b, (targetPut₀ b).comp (targetCut₀ b)) =
+      ContinuousLinearMap.id ℝ Y := by
+    simpa only [Fintype.sum_bool] using hTarget₀
+  let G := stripWeightGauge δ 0 PW 4
+  let T := stripWeightTargetGauge (V := V) δ 4
+  let D := stripJetOperator δ PW 4 L
+  let D₀ := stripJetOperator 0 PW 4 (stripSmoothWeightSpliceSymbol L δ)
+  let cut := fun b ↦ (cut₀ b).comp G.toContinuousLinearMap
+  let put := fun b ↦ G.symm.toContinuousLinearMap.comp (put₀ b)
+  let targetCut := fun b ↦ (targetCut₀ b).comp T.toContinuousLinearMap
+  let targetPut := fun b ↦ T.symm.toContinuousLinearMap.comp (targetPut₀ b)
+  obtain ⟨hSource, hTarget, hDefect⟩ :=
+    native_component_cuts_smoothWeightGauge_transport PW 4 L δ hLong
+      localD cut₀ put₀ targetCut₀ targetPut₀ hSourceSum hTargetSum
+  obtain ⟨_hG, hGinv, hT, _hTinv⟩ := native_component_cut_gauge_norms PW 4 δ
+  let error : Bool → ℝ := fun b ↦ if b then ek else eo
+  have hError (b : Bool) : 0 ≤ error b := by
+    cases b
+    · exact heo
+    · exact hek
+  have hPut₀ (b : Bool) : ‖put₀ b‖ ≤ B := by
+    cases b
+    · exact hPutO
+    · exact hPutK
+  have hCut₀ (b : Bool) : ‖targetCut₀ b‖ ≤ B := by
+    cases b
+    · exact hCutO
+    · exact hCutK
+  have hInverse (b : Bool) : (localD b).comp (localInverse b) =
+      ContinuousLinearMap.id ℝ Y := by
+    cases b
+    · exact hQO
+    · exact hQK
+  have hInverseNorm (b : Bool) : ‖localInverse b‖ ≤ H := by
+    cases b
+    · exact hNormQO
+    · exact hNormQK
+  have hForward₀ (b : Bool) :
+      ‖D₀.comp (put₀ b) - (targetPut₀ b).comp (localD b)‖ ≤ error b := by
+    cases b
+    · exact hForwardO
+    · exact hForwardK
+  have hReverse₀ (b : Bool) :
+      ‖(localD b).comp (cut₀ b) - (targetCut₀ b).comp D₀‖ ≤ error b := by
+    cases b
+    · exact hReverseO
+    · exact hReverseK
+  have hPut (b : Bool) : ‖put b‖ ≤ g * B :=
+    (ContinuousLinearMap.opNorm_comp_le _ _).trans
+      (mul_le_mul hGinv (hPut₀ b) (norm_nonneg _) hg)
+  have hTargetCut (b : Bool) : ‖targetCut b‖ ≤ B * t :=
+    (ContinuousLinearMap.opNorm_comp_le _ _).trans
+      (mul_le_mul (hCut₀ b) hT (norm_nonneg _) hB)
+  have hForward (b : Bool) :
+      ‖D.comp (put b) - (targetPut b).comp (localD b)‖ ≤ t * error b :=
+    (hDefect b).2.2.1.trans (mul_le_mul_of_nonneg_left (hForward₀ b) ht)
+  have hReverse (b : Bool) :
+      ‖(localD b).comp (cut b) - (targetCut b).comp D‖ ≤ error b * g :=
+    (hDefect b).2.2.2.trans (mul_le_mul_of_nonneg_right (hReverse₀ b) hg)
+  have hQT (b : Bool) :
+      ‖localInverse b‖ * ‖targetCut b‖ ≤ H * (B * t) :=
+    mul_le_mul (hInverseNorm b) (hTargetCut b) (norm_nonneg _) hH
+  have hPQ (b : Bool) :
+      ‖put b‖ * ‖localInverse b‖ ≤ (g * B) * H :=
+    mul_le_mul (hPut b) (hInverseNorm b) (norm_nonneg _) (mul_nonneg hg hB)
+  have hForwardBudget :
+      (∑ b, (t * error b) * (‖localInverse b‖ * ‖targetCut b‖)) ≤ 1 / 2 := by
+    calc
+      _ ≤ ∑ b, (t * error b) * (H * (B * t)) := by
+        exact Finset.sum_le_sum (fun b _ ↦
+          mul_le_mul_of_nonneg_left (hQT b) (mul_nonneg ht (hError b)))
+      _ = H * B * t ^ 2 * (eo + ek) := by
+        simp only [Fintype.sum_bool]
+        change (t * ek) * (H * (B * t)) + (t * eo) * (H * (B * t)) = _
+        ring
+      _ ≤ 1 / 2 := hForwardSmall
+  have hReverseBudget :
+      (∑ b, ‖put b‖ * (‖localInverse b‖ * (error b * g))) < 1 := by
+    calc
+      _ ≤ ∑ b, ((g * B) * H) * (error b * g) := by
+        apply Finset.sum_le_sum
+        intro b _
+        rw [← mul_assoc]
+        exact mul_le_mul_of_nonneg_right (hPQ b) (mul_nonneg (hError b) hg)
+      _ = H * B * g ^ 2 * (eo + ek) := by
+        simp only [Fintype.sum_bool]
+        change ((g * B) * H) * (ek * g) + ((g * B) * H) * (eo * g) = _
+        ring
+      _ < 1 := hReverseSmall
+  have hSpliceBound :
+      (∑ b, ‖put b‖ * (‖localInverse b‖ * ‖targetCut b‖)) ≤ A := by
+    calc
+      _ ≤ ∑ _b : Bool, ((g * B) * H) * (B * t) := by
+        apply Finset.sum_le_sum
+        intro b _
+        rw [← mul_assoc]
+        exact mul_le_mul (hPQ b) (hTargetCut b) (norm_nonneg _)
+          (mul_nonneg (mul_nonneg hg hB) hH)
+      _ = A := by simp only [Fintype.sum_bool]; dsimp [A]; ring
+  have hFinite (b : Bool) : FiniteDimensional ℝ (localD b).ker := by
+    cases b
+    · exact hFiniteO
+    · exact hFiniteK
+  have hOther (b : Bool) (hb : b ≠ false) : Module.finrank ℝ (localD b).ker = 0 := by
+    cases b
+    · exact (hb rfl).elim
+    · exact hRankK
+  exact exists_onePhaseInverse_of_component_cuts D localD cut put targetCut targetPut
+    localInverse hInverse hSource hTarget (fun b ↦ t * error b) (fun b ↦ error b * g)
+    hForward hReverse hForwardBudget hReverseBudget hFinite false hRankO hOther
+    phase column c A Bphase Ccolumn hc hA hBphase hSpliceBound
+    hPhase hColumn hColumnDefect hPhaseSmall
+
+end WeightedAssembly
+
 end JainFirst.Unconditional.ContinuationBreakingSlicedInverse
