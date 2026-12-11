@@ -1,0 +1,11 @@
+# Retained-target original receipt checker candidate
+
+This inactive source specialization is bound to proof `a1c21b19ed535c90d3275627feb5b8dc00f8a412`, orchestration producer `77c2b235ac5d121c3190c5c02ba04214b0a786ed`, and actual run `48742857889/1` (job `149839117476`). At 08:32:49 UTC on 11 December 2026 the original producer remained in step 14. No completed compilation or acceptance is claimed.
+
+The unchanged Moving5 receipt engine has exactly 17 groups of identity, source-inventory, parser and label substitutions at 19 positions. Position-bound reversal recovers every byte of the actually executed 15,353-byte baseline `1fc29e6c2c1438a20bf32746a5e4841f9902b634c460fb052dd0a5b2547b556e`. All seven control pins, compiler/ABI pins and verification conditions remain unchanged. All 14 current proof/source/manifest/parser/control inputs were independently fetched from the immutable proof and checked by full bytes, SHA256 and canonical Git blob identity.
+
+The exact scope is four implementation owners and one exhaustive audit root. `OWNER` only locates the original repository from a compiler command. It does not restrict the accepted root set: the engine requires all five fresh receipts, all four fresh imports in the audit, the exact manifest/plan, every original indexed archive member, all inherited namespace exclusions, and complete output/import receipt consistency. The adjacent parser is the exact reviewed production parser and is also checked against the immutable proof. No generated-origin total is predicted.
+
+Root must independently review this candidate before use. Invocation additionally requires genuine terminal-success original records and exact source-object prerequisites. A hosted invocation needs its own reviewed controller retaining the 8 MiB ZIP ceiling, 5 MiB reserve and existing three-file derived result allowlist. The native environment is unavailable; no native syntax, Lean, cache, compiler or receipt execution is claimed here.
+
+This packet contains authored checker source, its unchanged parser, exact substitutions/diff and bounded binding only. It contains no original archive, full job, complete artifact index, audit payload, inherited inventory, source graph or full checker stdout. Mathematical review of the actual emitted contracts remains a separate gate. The full action remains Open.
