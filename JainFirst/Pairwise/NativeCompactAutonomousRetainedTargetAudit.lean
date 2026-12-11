@@ -15,7 +15,7 @@ import Lean
 
 The four implementation owners have twenty-one public contracts: eighteen
 theorems (including three named Fact instances) and three definitions.
-Nine private contracts comprise three theorems and six named NormedSpace
+Ten private contracts comprise four theorems and six named NormedSpace
 definitions. All nine explicit definition bodies are rendered in full.
 The nine named source-local instances have explicit type/kind/owner contracts;
 twenty proof-local class bindings and every actual generated declaration
@@ -65,6 +65,7 @@ run_cmd do
   let contractDefinitions : Array Name := #[`JainFirst.NativeInterface.V2.SpatialStripTube.withSmallerRadius, `JainFirst.Pairwise.NativeCompactAutonomousRetainedTarget.RetainedAutonomousTargetAt, `JainFirst.Pairwise.NativeCompactAutonomousRetainedTarget.RetainedAutonomousOntoTargetAt]
   let requiredPrivate : Array (Name × Name × String) := #[
     (`JainFirst.Pairwise.NativeCompactAutonomousRetainedTarget.continuationResidual_ofStripData, `JainFirst.Pairwise.NativeCompactAutonomousRetainedFredholm, "theorem"),
+    (`JainFirst.Pairwise.NativeCompactAutonomousRetainedTarget.withSmallerRadius_continuationCoefficients, `JainFirst.Pairwise.NativeCompactAutonomousRetainedFredholm, "theorem"),
     (`JainFirst.Pairwise.NativeCompactAutonomousRetainedTarget.exists_restrictedAutonomousRealization, `JainFirst.Pairwise.NativeCompactAutonomousRetainedFredholm, "theorem"),
     (`JainFirst.Pairwise.NativeCompactAutonomousRetainedTarget.retainedAutonomousTarget_onto_of_originalHeight, `JainFirst.Pairwise.NativeCompactAutonomousRetainedOnto, "theorem"),
     (`JainFirst.Pairwise.NativeCompactAutonomousRetainedTarget.retainedAutonomousJetNormedSpace, `JainFirst.Pairwise.NativeCompactAutonomousRetainedFredholm, "definition"),
@@ -76,12 +77,12 @@ run_cmd do
   let privateContractDefinitions : Array Name := #[`JainFirst.Pairwise.NativeCompactAutonomousRetainedTarget.retainedAutonomousJetNormedSpace, `JainFirst.Pairwise.NativeCompactAutonomousRetainedTarget.retainedAutonomousJetFibreNormedSpace, `JainFirst.Pairwise.NativeCompactAutonomousRetainedTarget.retainedAutonomousStateNormedSpace, `JainFirst.Pairwise.NativeCompactAutonomousRetainedTarget.retainedAutonomousOntoJetNormedSpace, `JainFirst.Pairwise.NativeCompactAutonomousRetainedTarget.retainedAutonomousOntoJetFibreNormedSpace, `JainFirst.Pairwise.NativeCompactAutonomousRetainedTarget.retainedAutonomousOntoStateNormedSpace]
   let structureContracts : Array (Name × Name × Array Name × Array Name) := #[]
   unless owners.size == 4 && required.size == 21 && contractDefinitions.size == 3 &&
-      requiredPrivate.size == 9 && privateContractDefinitions.size == 6 &&
+      requiredPrivate.size == 10 && privateContractDefinitions.size == 6 &&
       structureContracts.size == 0 &&
       (required.filter (fun row ↦ row.2.2 == "theorem")).size == 18 &&
       (required.filter (fun row ↦ row.2.2 == "definition")).size == 3 &&
       (required.filter (fun row ↦ row.2.2 == "inductive")).size == 0 &&
-      (requiredPrivate.filter (fun row ↦ row.2.2 == "theorem")).size == 3 &&
+      (requiredPrivate.filter (fun row ↦ row.2.2 == "theorem")).size == 4 &&
       (requiredPrivate.filter (fun row ↦ row.2.2 == "definition")).size == 6 do
     throwError "Autonomous retained-target source inventory changed"
   let kindOf : ConstantInfo → String := fun info ↦ match info with
@@ -283,7 +284,7 @@ run_cmd do
   let mut resolvedPrivate : Array Name := #[]
   let mut printedPrivateBodies : Array Name := #[]
   -- Each private contract is resolved ONLY inside its own actual-owner bucket.
-  -- Three explicit private theorem contracts; generated origins are still exhaustive.
+  -- Four explicit private theorem contracts; generated origins are still exhaustive.
   for (userName, owner, expectedKind) in requiredPrivate do
     if seenPrivateUsers.contains userName then
       throwError m!"Duplicate autonomous-retained-target private contract: {userName}"
