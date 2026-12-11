@@ -10,7 +10,7 @@ The source transfers onto-ness from the explicit original regular chart C and po
 
 The target T's complete SectionRealized evidence and independently established component Fredholmness remain explicit premises. They are not proved by this audit. There is no all-slope, directional-rank, translation, phase, cutoff, full inverse or full-action claim.
 
-Root has completed independent mathematical/API review of the original source. The original author report and nineteen-file primary pin record are copied unchanged; the durable independent review is supplied separately.
+Root's independent mathematical/API review is pinned at `d6c7c952f5d6d924c25397feea932cc95616a56b` and copied unchanged as `ROOT-SOURCE-REVIEW.json` (4,587 bytes, SHA256 `8b07f88218963cc922279a5a605f39e35bfe780b128754fbfd272cf85b96e403`). The original author report and nineteen-file primary pin record are also copied unchanged.
 
 ## Exact accepted checker
 
