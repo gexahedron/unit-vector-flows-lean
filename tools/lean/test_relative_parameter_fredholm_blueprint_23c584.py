@@ -26,6 +26,8 @@ SCRIPT_PATHS = {name: PREFIX + name + "_23c584.py" for name in
 TEMPLATE = "ci/lean/relative-parameter-fredholm-publication-23c584.template.json"
 NATIVE_TEMPLATE = "ci/lean/relative-parameter-fredholm-native-publication-23c584.template.json"
 SOURCE_BYTES = {name: (ROOT / path).read_bytes() for name, path in SCRIPT_PATHS.items()}
+BLUEPRINT_SOURCES = {"blueprint/" + name + ".py": (ROOT / ("blueprint/" + name + ".py")).read_bytes()
+                     for name in ("build", "geometry", "route_layout", "arrow_geometry")}
 TEMPLATE_BYTES = (ROOT / TEMPLATE).read_bytes()
 NATIVE_TEMPLATE_BYTES = (ROOT / NATIVE_TEMPLATE).read_bytes()
 
@@ -40,10 +42,11 @@ def load_module(name, path):
 MODULES = {name: load_module("blueprint_test_" + name, ROOT / path)
            for name, path in SCRIPT_PATHS.items()}
 C = MODULES["compare"]
+B = load_module("blueprint_fixture_native_build", ROOT / "blueprint/build.py")
 
 
 class Fixture:
-    """Complete three-node page and 43-root synthetic admission fixture."""
+    """Complete 670-node synthetic structural scope and 43-root admission fixture."""
 
     def __init__(self):
         self.tmp = tempfile.TemporaryDirectory(prefix="fredholm-blueprint-fixture-")
@@ -74,16 +77,32 @@ class Fixture:
         self.inventory = {"files": {p: {"sha256": C.sha(self.read(p)),
                                        "git_blob": C.blob(self.read(p))}
                                     for p in sorted(self.owned)}}
-        self.before = {"meta": {"fixture": True}, "nodes": [
-            self.node("prerequisite", "proved", [], [self.changed[1]]),
-            self.node(C.TARGET, "open", ["prerequisite"], [self.changed[0]]),
-            self.node("downstream", "open", [C.TARGET], []),
+        self.before = {"meta": {"fixture": True, "groups": ["fixture"]}, "nodes": [
+            self.node(C.DATA, "proved", [], [self.changed[1]]),
+            self.node(C.TARGET, "open", [C.SECTIONS], [self.changed[0]]),
+            self.node(C.SECTIONS, "open", [C.DATA], []),
+            *[self.node(key, "open", [C.TARGET], []) for key in C.CONSUMERS],
+            *[self.node("section-consumer-" + str(i), "open", [C.SECTIONS, key], [])
+              for i, key in enumerate(C.CONSUMERS)],
         ]}
+        # Fixed 670/1620 shape, including the three other old sections edges.
+        # These independent padding nodes never change in the proposed revision.
+        remaining = 1620 - len(C.edges(self.before))
+        padding = []
+        for i in range(661):
+            key = "unrelated-node-" + str(i).zfill(3)
+            parents = padding[-min(3, remaining):] if remaining else []
+            remaining -= len(parents)
+            self.before["nodes"].append(self.node(key, "proved", parents, [self.changed[1]]))
+            padding.append(key)
+        assert remaining == 0 and len(C.edges(self.before)) == 1620
+        for key in (C.TARGET, C.SECTIONS, C.CONSUMERS[2]):
+            C.nodes(self.before)[key]["witnesses"] = {"homotopySection": C.SECTIONS}
         original = C.nodes(self.before)[C.TARGET]
         self.target = copy.deepcopy(original)
-        self.target.update(status="proved", evidence="Synthetic fixture only.")
+        self.target.update(status="proved", evidence="Synthetic accepted local packet.",
+                           needs=[C.DATA], witnesses={"homotopySection": C.TARGET})
         self.target["files"].append("JainFirst/TestSource0.lean")
-        self.after = C.replace_target(self.before, self.target)
         self.before_review = {"nodeSha256": C.node_digest(original),
                               "reviewBasis": ["retained prior synthetic review"],
                               "sourceChecks": [{"prior": True}]}
@@ -92,9 +111,27 @@ class Fixture:
         self.target_review["reviewBasis"].append("synthetic extension")
         self.target_review["sourceChecks"].append({"path": "JainFirst/TestSource0.lean",
             "declaration": "synthetic_head", "materialHypotheses": "synthetic assumptions"})
+        peer_actions, peer_reviews = {}, {}
+        self.before_reviews = {node["id"]: dict(copy.deepcopy(self.before_review),
+                                  nodeSha256=C.node_digest(node)) for node in self.before["nodes"]}
+        for key in C.DEPENDENCY_ACTIONS:
+            prior = C.nodes(self.before)[key]
+            node = copy.deepcopy(prior)
+            node["needs"].append(C.TARGET if key == C.SECTIONS else C.SECTIONS)
+            if key in (C.SECTIONS, C.CONSUMERS[2]):
+                node["witnesses"]["homotopySection"] = C.TARGET
+            node["evidence"] += " Retain the same local packet and the Open atlas prerequisite."
+            peer_actions[key] = node
+            row = copy.deepcopy(self.before_reviews[key])
+            row["nodeSha256"] = C.node_digest(node)
+            row["reviewBasis"].append("synthetic exact dependency review")
+            row["sourceChecks"].append(copy.deepcopy(self.target_review["sourceChecks"][-1]))
+            peer_reviews[key] = row
         self.approved = {"target": self.target, "targetReview": self.target_review,
                          "catalogueEvidence": {"fixture": True},
-                         "auditEvidence": {"fixture": True}, "evidenceFiles": {}}
+                         "auditEvidence": {"fixture": True}, "evidenceFiles": {},
+                         "dependencyActions": peer_actions, "dependencyReviews": peer_reviews}
+        self.after = C.revised_actions(self.before, self.approved)
         current_records = [
             {"path": self.changed[0], "sourceSha256": C.sha(self.old_sources[self.changed[0]]),
              "gitBlob": C.blob(self.old_sources[self.changed[0]]), "activeSupport": ["prior-target"]},
@@ -111,53 +148,74 @@ class Fixture:
                                  "records": copy.deepcopy(current_records)},
             "currentWithoutRecords": {"current": True, "source": "retained"},
         })
-        self.catalogue_after = C.replace_target(self.catalogue_before, self.target)
+        self.catalogue_after = C.replace_revised_actions(self.catalogue_before, self.approved)
         expected_records = self.catalogue_after["sourceEvidence"]["currentPacket"]["records"]
         expected_records[0].update(sourceSha256=C.sha(self.read(self.changed[0])),
                                    gitBlob=C.blob(self.read(self.changed[0])))
         expected_records[1]["sourceSha256"] = C.sha(self.read(self.changed[1]))
         self.catalogue_after["sourceEvidence"][C.OWN_KEY] = self.approved["catalogueEvidence"]
-        self.audit_before = {"activeContracts": {C.TARGET: self.before_review,
-                                                "peer": {"unchanged": True}},
+        self.audit_before = {"activeContracts": dict(copy.deepcopy(self.before_reviews),
+                                                    peer={"unchanged": True}),
             "sourceSha256": {p: C.sha(v) for p, v in self.old_sources.items()},
+            "activeNodeCount": 670, "activeEdgeCount": 1620,
             "statusCounts": dict(Counter(n["status"] for n in self.before["nodes"]))}
         self.audit_after = copy.deepcopy(self.audit_before)
         self.audit_after["activeContracts"][C.TARGET] = self.target_review
+        self.audit_after["activeContracts"].update(self.approved["dependencyReviews"])
         self.audit_after["sourceSha256"].update({p: C.sha(self.read(p)) for p in self.changed})
+        self.audit_after["activeEdgeCount"] = 1624
         self.audit_after["statusCounts"] = dict(Counter(n["status"] for n in self.after["nodes"]))
         self.audit_after[C.OWN_KEY] = self.approved["auditEvidence"]
         self.template = ("<html><header>Project title\n<!--BLUEPRINT_LEGEND--></header>"
                          "<main><!--BLUEPRINT_DAG--></main><script>const data = /*BLUEPRINT_DATA*/;\n"
                          "const nodes = data.nodes;</script></html>\n").encode()
         self.write("blueprint/template.html", self.template)
-        self.write("blueprint/build.py", b"# synthetic builder; never executed\n")
-        for path in C.FROZEN:
-            self.write(path, C.encoded({"frozen": path, "position": [12, 34]}))
+        for path, raw in BLUEPRINT_SOURCES.items():
+            self.write(path, raw)
+        self.classification = {"areas": [{"id": "edge", "panels": [{
+            "id": "edge-continuation", "nodeIds": [n["id"] for n in self.before["nodes"]]}]}]}
+        classification_raw = C.encoded(self.classification)
+        self.write("blueprint/layout_areas.json", classification_raw)
         old_svg = self.make_svg(self.before)
+        frozen = {"blueprint/frozen.json": C.encoded(B.structure(self.before)),
+                  "blueprint/frozen_layout.json": C.encoded(B.layout_data(ET.fromstring(old_svg)))}
+        old_lock = {"date": "2026-12-05", "reason": "retained synthetic baseline",
+                    "nodes": 670, "edges": 1620, "files": {
+                        "frozen.json": C.sha(frozen["blueprint/frozen.json"]),
+                        "frozen_layout.json": C.sha(frozen["blueprint/frozen_layout.json"]),
+                        "layout_areas.json": C.sha(classification_raw)}}
+        frozen["blueprint/frozen.lock.json"] = C.encoded(old_lock)
+        for path, raw in frozen.items():
+            self.write(path, raw)
         self.old = {C.MILESTONES: C.encoded(self.before),
                     C.CATALOGUE: C.encoded(self.catalogue_before),
                     C.AUDIT: C.encoded(self.audit_before), C.SVG: old_svg}
         old_payload = self.make_payload(self.before, self.old[C.MILESTONES], old=True)
         self.old[C.PAGE] = C.render(self.template.decode(), old_payload, old_svg.decode())
-        layout_before = {"counts": {"nodes": 3, "edges": 1, "panels": 1},
-            "issues": {}, "issue_counts": {}, "endpoint_maxima": {"start_gap": 0.001},
-            "route_sharing": {"opposing_edge_pairs": 0},
-            "files": {"milestones.json": C.sha(self.old[C.MILESTONES]),
-                      "layout_areas.json": C.sha(self.read("blueprint/layout_areas.json")),
-                      "dependency_graph.svg": C.sha(old_svg)}}
+        layout_before = self.geometry_report(ET.fromstring(old_svg), self.before, self.classification)
+        layout_before["files"] = {"milestones.json": C.sha(self.old[C.MILESTONES]),
+            "layout_areas.json": C.sha(classification_raw), "dependency_graph.svg": C.sha(old_svg)}
         self.old[C.LAYOUT_AUDIT] = (json.dumps(layout_before, indent=2) + "\n").encode()
-        new_svg = C.expected_svg(old_svg, self.before, self.after)[0]
+        revised, _ = C.layout_revision_skeleton(ET.fromstring(old_svg), self.classification)
+        # Unit fixtures isolate native collision detection. The actual run must
+        # execute the unchanged geometry module over all 670 real nodes/1624 edges.
+        new_svg = C.expected_svg((ET.tostring(revised, encoding="unicode") + "\n").encode(),
+                                 self.before, self.after)[0]
         new_raw = C.encoded(self.after)
         self.new = {C.MILESTONES: new_raw, C.CATALOGUE: C.encoded(self.catalogue_after),
                     C.AUDIT: C.encoded(self.audit_after), C.SVG: new_svg,
                     C.PAGE: C.render(self.template.decode(),
-                                    self.make_payload(self.after, new_raw), new_svg.decode())}
-        layout_after = copy.deepcopy(layout_before)
+                                    self.make_payload(self.after, new_raw), new_svg.decode()),
+                    "blueprint/frozen.json": C.encoded(B.structure(self.after)),
+                    "blueprint/frozen_layout.json": C.encoded(B.layout_data(revised))}
+        self.revision = {"freeze_date": "2026-12-11", "freeze_reason": C.REVISION_REASON}
+        self.new["blueprint/frozen.lock.json"] = C.encoded(C.revised_lock(
+            old_lock, self.after, self.new, classification_raw, self.revision))
+        layout_after = self.geometry_report(ET.fromstring(new_svg), self.after, self.classification)
         layout_after["files"] = {"milestones.json": C.sha(new_raw),
-            "layout_areas.json": C.sha(self.read("blueprint/layout_areas.json")),
-            "dependency_graph.svg": C.sha(new_svg)}
+            "layout_areas.json": C.sha(classification_raw), "dependency_graph.svg": C.sha(new_svg)}
         self.new[C.LAYOUT_AUDIT] = (json.dumps(layout_after, indent=2) + "\n").encode()
-        self.old.update({p: self.read(p) for p in C.FROZEN | {"blueprint/template.html", "blueprint/build.py"}})
+        self.old.update({p: self.read(p) for p in C.FROZEN | {"blueprint/template.html", "blueprint/build.py"} | C.LAYOUT_HELPERS})
         self.old.update(self.old_sources)
         for path, raw in self.new.items():
             self.write(path, raw)
@@ -187,7 +245,10 @@ class Fixture:
         metadata.update(target_before_reviewed_action_digest=C.node_digest(original),
             approved_target_delta=self.reference("delta", self.approved),
             frozen_preimage_sha256={p: C.sha(self.old[p]) for p in C.FROZEN},
-            metadata_preimage_sha256={p: C.sha(self.old[p]) for p in C.CORE},
+            metadata_preimage_sha256={p: C.sha(self.old[p]) for p in C.METADATA},
+            structural_revision=self.revision,
+            layout_helpers={p: {"path": p, "sha256": C.sha(self.read(p)), "git_blob": C.blob(self.read(p))}
+                            for p in C.LAYOUT_HELPERS},
             approved_new_source_fingerprints={},
             approved_existing_source_fingerprint_updates={p: {"before": C.sha(self.old_sources[p]),
                 "after": C.sha(self.read(p))} for p in self.changed},
@@ -226,7 +287,7 @@ class Fixture:
         return {"id": key, "title": key, "paperLabel": "synthetic",
                 "status": status, "needs": needs, "files": files,
                 "evidence": "prior fixture", "statement": "retained statement",
-                "hypotheses": ["retained hypothesis"], "witnesses": ["retained witness"]}
+                "hypotheses": ["retained hypothesis"], "witnesses": {}, "group": "fixture"}
 
     def make_payload(self, data, raw, old=False):
         result = copy.deepcopy(data)
@@ -240,26 +301,42 @@ class Fixture:
     @staticmethod
     def make_svg(data):
         ns = "{" + C.SVG_NS + "}"
-        root = ET.Element(ns + "svg", {"viewBox": "0 0 300 400"})
-        panel = ET.SubElement(root, ns + "g", {"class": "proof-panel", "id": "panel-fixture",
+        root = ET.Element(ns + "svg", {"viewBox": "0 0 12888.70 10543.91"})
+        graph = ET.SubElement(root, ns + "g", {"class": "graph", "transform": "translate(0 10543.91)"})
+        panel = ET.SubElement(graph, ns + "g", {"class": "proof-panel", "id": "panel-edge-continuation",
                                                "data-complete": "false"})
         ET.SubElement(panel, ns + "rect", {"x": "0", "y": "0", "width": "200", "height": "350"})
-        edge = ET.SubElement(root, ns + "g", {"class": "edge", "id": "original-arrow"})
-        ET.SubElement(edge, ns + "path", {"d": "M10,20 L30,40", "stroke": "#555"})
+        for i, (source, target) in enumerate(sorted(C.edges(data))):
+            edge = ET.SubElement(graph, ns + "g", {"class": "edge", "id": "synthetic-arrow-" + str(i),
+                                                   "opacity": ".72", "data-cross-area": "false",
+                                                   "data-cross-panel": "false"})
+            ET.SubElement(edge, ns + "title").text = source + "->" + target
+            ET.SubElement(edge, ns + "path", {"d": "M10,20 L30,40", "stroke": "#555"})
+            ET.SubElement(edge, ns + "polygon", {"points": "28,35 30,40 32,35"})
         by_id = C.nodes(data)
         for index, node in enumerate(data["nodes"]):
             ready = C.ready(node, by_id)
-            group = ET.SubElement(root, ns + "g", {"class": "node", "id": "node-" + node["id"],
-                         "data-inputs-formalized": str(ready).lower(), "transform": f"translate(0,{index * 100})"})
+            group = ET.SubElement(graph, ns + "g", {"class": "node", "id": "node-" + node["id"],
+                         "data-inputs-formalized": str(ready).lower()})
             title = f'{node["title"]} — {C.LABELS[node["status"]]} · {node["paperLabel"]}'
             if ready:
                 title += " · All inputs Formalized"
             link = ET.SubElement(group, ns + "a", {"{" + C.XLINK_NS + "}title": title})
             fill, stroke = C.COLORS[node["status"]]
-            ET.SubElement(link, ns + "ellipse", {"cx": "20", "cy": "30", "rx": "10", "ry": "5",
+            cy = C.Y_REVISION[node["id"]][0] if node["id"] in C.Y_REVISION else format(index * 100, ".2f")
+            ET.SubElement(link, ns + "ellipse", {"cx": "20", "cy": cy, "rx": "10", "ry": "5",
                 "fill": fill, "stroke": "#263341" if ready else stroke,
                 "stroke-width": "3" if ready else "1"})
+            text = ET.SubElement(link, ns + "text", {"x": "20", "y": cy})
+            text.text = node["title"]
         return (ET.tostring(root, encoding="unicode") + "\n").encode()
+
+    @staticmethod
+    def geometry_report(_svg, data, _classification):
+        return {"counts": {"nodes": len(data["nodes"]), "edges": len(C.edges(data)),
+                           "panels": 1, "areas": 1}, "issues": {}, "issue_counts": {},
+                "endpoint_maxima": {"start_gap": 0.001},
+                "route_sharing": {"opposing_edge_pairs": 0}}
 
     def git(self, repo, *args):
         assert repo == self.repo
@@ -296,8 +373,14 @@ class Fixture:
                 self.inventory if inventory is None else inventory, self.base)
 
     def compare(self):
+        native_loader = self.c.load_blueprint_apis
+        def fixture_apis(repo, base, metadata):
+            apis = native_loader(repo, base, metadata)
+            apis["geometry"].assert_geometry = self.geometry_report
+            return apis
         with mock.patch.object(self.c, "git", side_effect=self.git), \
-             mock.patch.object(self.c.subprocess, "run", side_effect=AssertionError("No subprocess allowed")):
+             mock.patch.object(self.c.subprocess, "run", side_effect=AssertionError("No subprocess allowed")), \
+             mock.patch.object(self.c, "load_blueprint_apis", side_effect=fixture_apis):
             return self.c.compare(self.repo, self.request_path, self.write_request())
 
 
@@ -409,9 +492,9 @@ class AdmissionAndCompleteComparisonTests(unittest.TestCase):
         result = self.f.compare()
         self.assertEqual(result["owned_root_count"], 43)
         self.assertEqual(result["approved_existing_source_updates"], self.f.changed)
-        self.assertEqual(result["changed_svg_node_styles"], sorted([C.TARGET, "downstream"]))
+        self.assertEqual(result["changed_svg_node_styles"], [C.TARGET])
         self.assertTrue(result["complete_html_compared"] and result["complete_svg_compared"])
-        self.assertTrue(result["layout_audit_preserved_except_exact_file_hashes"])
+        self.assertTrue(result["complete_native_geometry_audit_recomputed"])
         self.assertEqual(result["candidate_layout_audit_sha256"], C.sha(self.f.read(C.LAYOUT_AUDIT)))
         self.assertFalse(result["mathematical_acceptance_granted"] or result["repository_mutation"])
 
@@ -515,12 +598,17 @@ class AdmissionAndCompleteComparisonTests(unittest.TestCase):
     def test_target_hypothesis_change_rejected(self):
         self.f.approved["target"]["hypotheses"] = ["new hypothesis"]
         self.f.request["metadata"]["approved_target_delta"] = self.f.reference("delta", self.f.approved)
-        with self.assertRaisesRegex(ValueError, "Target statement, hypotheses, witnesses or needs changed"):
+        with self.assertRaisesRegex(ValueError, "Unapproved statement, hypothesis, witness, dependency or peer status change"):
             self.f.compare()
 
     def test_frozen_position_change_rejected(self):
-        self.f.write("blueprint/frozen_layout.json", b"changed position\n")
-        with self.assertRaisesRegex(ValueError, "Frozen layout or structure changed"):
+        data = C.parse(self.f.read("blueprint/frozen_layout.json"))
+        root = B.layout_element(data)
+        group = next(g for g in root.iter("{" + C.SVG_NS + "}g")
+                     if g.get("id") == "node-" + C.DATA)
+        group.find(".//{" + C.SVG_NS + "}ellipse").set("cx", "21")
+        self.f.write("blueprint/frozen_layout.json", C.encoded(B.layout_data(root)))
+        with self.assertRaisesRegex(ValueError, "Frozen layout changed outside"):
             self.f.compare()
 
     def test_arrow_geometry_change_rejected(self):
@@ -549,14 +637,19 @@ class AdmissionAndCompleteComparisonTests(unittest.TestCase):
 
     def test_duplicate_svg_node_rejected(self):
         svg = ET.fromstring(self.f.old[C.SVG])
-        group = next(g for g in svg if g.get("class") == "node")
-        svg.append(copy.deepcopy(group))
+        graph = svg.find("{" + C.SVG_NS + "}g")
+        group = next(g for g in graph if g.get("class") == "node")
+        graph.append(copy.deepcopy(group))
         raw = (ET.tostring(svg, encoding="unicode") + "\n").encode()
         with self.assertRaisesRegex(ValueError, "SVG node inventory differs"):
             C.expected_svg(raw, self.f.before, self.f.after)
 
     def test_stale_original_ready_border_rejected(self):
-        raw = self.f.old[C.SVG].replace(b'data-inputs-formalized="true"', b'data-inputs-formalized="false"', 1)
+        root = ET.fromstring(self.f.old[C.SVG])
+        group = next(g for g in root.iter("{" + C.SVG_NS + "}g")
+                     if g.get("id") == "node-" + C.TARGET)
+        group.set("data-inputs-formalized", "true")
+        raw = (ET.tostring(root, encoding="unicode") + "\n").encode()
         with self.assertRaisesRegex(ValueError, "Original ready border is stale"):
             C.expected_svg(raw, self.f.before, self.f.after)
 
@@ -582,21 +675,21 @@ class AdmissionAndCompleteComparisonTests(unittest.TestCase):
         data = json.loads(self.f.read(C.LAYOUT_AUDIT))
         data["endpoint_maxima"]["start_gap"] = 0.002
         self.f.write(C.LAYOUT_AUDIT, C.encoded(data))
-        with self.assertRaisesRegex(ValueError, "Layout audit changed beyond"):
+        with self.assertRaisesRegex(ValueError, "Layout audit differs from the complete native geometry result"):
             self.f.compare()
 
     def test_layout_audit_stale_file_hash_rejected(self):
         data = json.loads(self.f.read(C.LAYOUT_AUDIT))
         data["files"]["dependency_graph.svg"] = "0" * 64
         self.f.write(C.LAYOUT_AUDIT, C.encoded(data))
-        with self.assertRaisesRegex(ValueError, "Layout audit changed beyond"):
+        with self.assertRaisesRegex(ValueError, "Layout audit differs from the complete native geometry result"):
             self.f.compare()
 
     def test_layout_audit_unknown_field_addition_rejected(self):
         data = json.loads(self.f.read(C.LAYOUT_AUDIT))
         data["unreviewed"] = True
         self.f.write(C.LAYOUT_AUDIT, C.encoded(data))
-        with self.assertRaisesRegex(ValueError, "Layout audit changed beyond"):
+        with self.assertRaisesRegex(ValueError, "Layout audit differs from the complete native geometry result"):
             self.f.compare()
 
     def test_layout_audit_original_file_binding_rejected(self):
@@ -620,9 +713,124 @@ class AdmissionAndCompleteComparisonTests(unittest.TestCase):
 
     def test_paint_order_change_rejected(self):
         svg = ET.fromstring(self.f.read(C.SVG))
-        svg[:] = list(svg)[1:] + list(svg)[:1]
+        graph = svg.find("{" + C.SVG_NS + "}g")
+        graph[:] = list(graph)[1:] + list(graph)[:1]
         self.f.write(C.SVG, (ET.tostring(svg, encoding="unicode") + "\n").encode())
         with self.assertRaisesRegex(ValueError, "Complete SVG changed"):
+            self.f.compare()
+
+
+    def test_conservative_revision_has_exact_edges_and_all_other_ancestors(self):
+        after = C.revised_actions(self.f.before, self.f.approved)
+        self.assertEqual((len(after["nodes"]), len(C.edges(after))), (670, 1624))
+        self.assertEqual(C.edges(after) - C.edges(self.f.before), set(C.ADDED_EDGES))
+        self.assertEqual(C.edges(self.f.before) - C.edges(after), {C.REMOVED_EDGE})
+        old, new = C.ancestors(self.f.before), C.ancestors(after)
+        for key in old:
+            if key not in {C.TARGET, C.SECTIONS}:
+                self.assertEqual(new[key], old[key])
+        self.assertEqual(new[C.TARGET], old[C.TARGET] - {C.SECTIONS})
+        self.assertEqual(new[C.SECTIONS], old[C.SECTIONS] | {C.TARGET})
+
+    def test_omitted_downstream_atlas_prerequisite_rejected(self):
+        bad = copy.deepcopy(self.f.approved)
+        bad["dependencyActions"][C.CONSUMERS[0]]["needs"].remove(C.SECTIONS)
+        with self.assertRaisesRegex(ValueError, "Unapproved statement"):
+            C.revised_actions(self.f.before, bad)
+
+    def test_sections_must_keep_original_data_prerequisite(self):
+        bad = copy.deepcopy(self.f.approved)
+        bad["dependencyActions"][C.SECTIONS]["needs"].remove(C.DATA)
+        with self.assertRaisesRegex(ValueError, "Unapproved statement"):
+            C.revised_actions(self.f.before, bad)
+
+    def test_only_three_homotopy_supplier_tags_may_change(self):
+        bad = copy.deepcopy(self.f.approved)
+        bad["dependencyActions"][C.CONSUMERS[0]]["witnesses"]["homotopySection"] = C.TARGET
+        with self.assertRaisesRegex(ValueError, "Unapproved statement"):
+            C.revised_actions(self.f.before, bad)
+
+    def test_atlas_and_consumer_statuses_cannot_be_promoted(self):
+        for key in C.DEPENDENCY_ACTIONS:
+            with self.subTest(action=key):
+                bad = copy.deepcopy(self.f.approved)
+                bad["dependencyActions"][key]["status"] = "proved"
+                with self.assertRaisesRegex(ValueError, "Unapproved statement"):
+                    C.revised_actions(self.f.before, bad)
+
+    def test_peer_evidence_prefix_cannot_be_removed(self):
+        bad = copy.deepcopy(self.f.approved)
+        bad["dependencyActions"][C.SECTIONS]["evidence"] = "Replacement of historical evidence."
+        with self.assertRaisesRegex(ValueError, "Prior peer evidence was removed"):
+            C.revised_actions(self.f.before, bad)
+
+    def test_dependency_review_must_bind_exact_revised_contract(self):
+        self.f.approved["dependencyReviews"][C.SECTIONS]["nodeSha256"] = "0" * 64
+        self.f.request["metadata"]["approved_target_delta"] = self.f.reference("delta", self.f.approved)
+        with self.assertRaisesRegex(ValueError, "does not bind the exact contract"):
+            self.f.compare()
+
+    def test_dependency_review_must_retain_prior_source_check_prefix(self):
+        self.f.approved["dependencyReviews"][C.CONSUMERS[2]]["sourceChecks"].pop(0)
+        self.f.request["metadata"]["approved_target_delta"] = self.f.reference("delta", self.f.approved)
+        with self.assertRaisesRegex(ValueError, "Original review information was removed"):
+            self.f.compare()
+
+    def test_active_source_audit_edge_count_must_be_1624(self):
+        bad = copy.deepcopy(self.f.audit_after)
+        bad["activeEdgeCount"] = 1620
+        self.f.write(C.AUDIT, C.encoded(bad))
+        with self.assertRaisesRegex(ValueError, "Peer review, fingerprint or audit metadata changed"):
+            self.f.compare()
+
+    def test_revised_lock_must_bind_all_three_exact_frozen_inputs(self):
+        bad = C.parse(self.f.read("blueprint/frozen.lock.json"))
+        bad["files"]["frozen_layout.json"] = "0" * 64
+        self.f.write("blueprint/frozen.lock.json", C.encoded(bad))
+        with self.assertRaisesRegex(ValueError, "Revised frozen structure or lock differs"):
+            self.f.compare()
+
+    def test_nonincident_frozen_arrow_cannot_be_rerouted(self):
+        root = B.layout_element(C.parse(self.f.read("blueprint/frozen_layout.json")))
+        _, arrows = C.edge_groups(root)
+        key = next(k for k in arrows if not ({C.TARGET, C.SECTIONS} & set(k.split("->"))))
+        C.arrow_coordinates(arrows[key])[0].set("d", "M10,20 L31,40")
+        self.f.write("blueprint/frozen_layout.json", C.encoded(B.layout_data(root)))
+        with self.assertRaisesRegex(ValueError, "Frozen layout changed outside"):
+            self.f.compare()
+
+    def test_missing_new_frozen_relation_is_rejected(self):
+        root = B.layout_element(C.parse(self.f.read("blueprint/frozen_layout.json")))
+        graph, arrows = C.edge_groups(root)
+        graph.remove(arrows["->".join(C.ADDED_EDGES[0])])
+        self.f.write("blueprint/frozen_layout.json", C.encoded(B.layout_data(root)))
+        with self.assertRaisesRegex(ValueError, "Candidate arrow relations differ"):
+            self.f.compare()
+
+    def test_two_node_translation_cannot_exceed_the_exact_old_ranks(self):
+        root = B.layout_element(C.parse(self.f.read("blueprint/frozen_layout.json")))
+        group = next(g for g in root.iter("{" + C.SVG_NS + "}g")
+                     if g.get("id") == "node-" + C.TARGET)
+        group.find(".//{" + C.SVG_NS + "}ellipse").set("cy", "-3527.44")
+        self.f.write("blueprint/frozen_layout.json", C.encoded(B.layout_data(root)))
+        with self.assertRaisesRegex(ValueError, "Frozen layout changed outside"):
+            self.f.compare()
+
+    def test_native_routing_helper_must_match_its_pinned_baseline(self):
+        self.f.write("blueprint/arrow_geometry.py", b"# unapproved replacement\n")
+        with self.assertRaisesRegex(ValueError, "Pinned file changed"):
+            self.f.compare()
+
+    def test_native_geometry_failure_is_not_converted_to_acceptance(self):
+        original = {name: self.f.read(name) for name in C.CORE}
+        self.f.geometry_report = mock.Mock(side_effect=RuntimeError("native geometry rejected an opposing lane"))
+        with self.assertRaisesRegex(RuntimeError, "native geometry rejected"):
+            self.f.compare()
+        self.assertEqual(original, {name: self.f.read(name) for name in C.CORE})
+
+    def test_new_frozen_output_cannot_be_omitted_from_exact_scope(self):
+        self.f.request["metadata"]["exact_allowed_changed_paths"].remove("blueprint/frozen.json")
+        with self.assertRaisesRegex(ValueError, "Allowed path inventory is not exact"):
             self.f.compare()
 
 

@@ -131,6 +131,9 @@ def main():
     for name, row in updates.items():
         need(audit["sourceSha256"].get(name) == row["before"], "Existing source fingerprint preimage differs")
         audit["sourceSha256"][name] = row["after"]
+    need(audit["activeNodeCount"] == 670 and audit["activeEdgeCount"] == 1620,
+         "Original source-audit graph counts differ")
+    audit["activeEdgeCount"] = len(review.edges(milestones))
     audit["statusCounts"] = dict(Counter(n["status"] for n in milestones["nodes"]))
     audit[review.OWN_KEY] = copy.deepcopy(approved["auditEvidence"])
     apis = review.load_blueprint_apis(repo, base, metadata)

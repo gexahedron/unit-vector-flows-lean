@@ -755,6 +755,9 @@ def compare(repo, request_path, request_sha):
              "Existing owned source update is not exactly bound")
         expected_audit["sourceSha256"][name] = row["after"]
     need(OWN_KEY not in expected_audit, "Owned evidence packet already exists")
+    need(old_audit["activeNodeCount"] == 670 and old_audit["activeEdgeCount"] == 1620,
+         "Original source-audit graph counts differ")
+    expected_audit["activeEdgeCount"] = len(edges(after))
     expected_audit["statusCounts"] = dict(counts_after)
     expected_audit[OWN_KEY] = approved["auditEvidence"]
     need(audit == expected_audit, "Peer review, fingerprint or audit metadata changed")
