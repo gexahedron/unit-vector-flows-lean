@@ -165,6 +165,8 @@ theorem matchedLevelSquare_full_chord_readback (hMatch : C.Matched) :
       W.matchedLevelChords C j.castSucc t) ∧
     (∀ j t,W.matchedLevelSquare C j (1,t) =
       W.matchedLevelChords C j.succ t) := by
+  have hStart : chordStart = (0 : CI) := Subtype.ext rfl
+  have hFinish : chordFinish = (1 : CI) := Subtype.ext rfl
   have hIn (j : Fin (W.length+1)) :
       W.matchedLevelChords C j.succ = C.inPath j := rfl
   have hOut (j : Fin (W.length+1)) :
@@ -175,16 +177,16 @@ theorem matchedLevelSquare_full_chord_readback (hMatch : C.Matched) :
   have hMapOut (j : Fin (W.length+1)) (t : CI) :
       W.matchedLevelSquare C j (0,t) = C.outPath j t := by
     by_cases hj : j = W.ordered.zeroIndex
-    · simpa only [matchedLevelSquare,MatchedLevelChain.outPath,dite_eq_left hj]
+    · simpa only [matchedLevelSquare,MatchedLevelChain.outPath,dite_eq_left hj,hStart]
         using C.central.strip.atOutput t
-    · simpa only [matchedLevelSquare,MatchedLevelChain.outPath,dite_eq_right hj]
+    · simpa only [matchedLevelSquare,MatchedLevelChain.outPath,dite_eq_right hj,hStart]
         using (C.level ⟨j,hj⟩).strip.atOutput t
   have hMapIn (j : Fin (W.length+1)) (t : CI) :
       W.matchedLevelSquare C j (1,t) = C.inPath j t := by
     by_cases hj : j = W.ordered.zeroIndex
-    · simpa only [matchedLevelSquare,MatchedLevelChain.inPath,dite_eq_left hj]
+    · simpa only [matchedLevelSquare,MatchedLevelChain.inPath,dite_eq_left hj,hFinish]
         using C.central.strip.atInput t
-    · simpa only [matchedLevelSquare,MatchedLevelChain.inPath,dite_eq_right hj]
+    · simpa only [matchedLevelSquare,MatchedLevelChain.inPath,dite_eq_right hj,hFinish]
         using (C.level ⟨j,hj⟩).strip.atInput t
   exact ⟨rfl,(hIn (Fin.last W.length)).trans hMatch.2.1,
     fun j x ↦ (W.matchedLevelSquare_labels C j x).1,

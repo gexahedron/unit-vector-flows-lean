@@ -91,27 +91,30 @@ theorem compact_original_eventually_necks
   have hc₁ : IsClosed L₁ := by
     rw [← hru]
     exact (isCompact_range hLagu.isImmersion.contMDiff.continuous).isClosed
-  apply matchedChain_eventually_original_neck_closeness (hΩ).isNondegenerate
+  exact matchedChain_eventually_original_neck_closeness (hΩ).isNondegenerate
     (compactForestSignedEnd Pminus Pplus) (fun _ ↦ L₀) (fun _ ↦ L₁) (fun _ ↦ univ)
-    (fun positive ↦ ?_) (fun _ ↦ isCompact_univ) (fun positive ↦ ?_)
-    (rN := 0) (rP := 1) ?_ ?_ (fun positive ↦ ?_)
+    (fun positive ↦ by
+      cases positive
+      · exact hLLN
+      · exact hLLP)
+    (fun _ ↦ isCompact_univ)
+    (fun positive ↦ by
+      obtain ⟨δ,hδ,h⟩ :=
+        compact_selected_escaping_limits F b hLagl hLagu hc₀ hc₁ hrl hru positive
+      refine ⟨δ,hδ,?_⟩
+      intro w a ha A hA
+      obtain ⟨σ,Z,v,hσ,-,-,hconc,hlim⟩ := h hδ le_rfl w a ha hA
+      exact ⟨σ,Z,v,hσ,hconc,hlim⟩)
+    (rN := 0) (rP := 1)
+    (by simpa only [compactForestSignedEnd] using
+      compact_selected_exact_endpoint_ray (L₀ := L₀) (L₁ := L₁) F b false)
+    (by simpa only [compactForestSignedEnd] using
+      compact_selected_exact_endpoint_ray (L₀ := L₀) (L₁ := L₁) F b true)
+    (fun positive ↦ by
+      cases positive
+      · exact hFinN
+      · exact hFinP)
     u hB W.ordered W.escapingResidual C hMatch ε hε
-  · cases positive
-    · exact hLLN
-    · exact hLLP
-  · obtain ⟨δ,hδ,h⟩ :=
-      compact_selected_escaping_limits F b hLagl hLagu hc₀ hc₁ hrl hru positive
-    refine ⟨δ,hδ,?_⟩
-    intro w a ha A hA
-    obtain ⟨σ,Z,v,hσ,-,-,hconc,hlim⟩ := h hδ le_rfl w a ha hA
-    exact ⟨σ,Z,v,hσ,hconc,hlim⟩
-  · simpa only [compactForestSignedEnd] using
-      compact_selected_exact_endpoint_ray (L₀ := L₀) (L₁ := L₁) F b false
-  · simpa only [compactForestSignedEnd] using
-      compact_selected_exact_endpoint_ray (L₀ := L₀) (L₁ := L₁) F b true
-  · cases positive
-    · exact hFinN
-    · exact hFinP
 
 /-- The same complete-chord estimates on the exact actual packing clock,
 including any further strict forest or root-junction selection. -/

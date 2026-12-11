@@ -67,7 +67,7 @@ theorem CompactActualForestPacking.exists_interior_root_junction_clock
     (hNearest : NativeForestNearestRows Forest)
     (inner : Fin A.size) (hRoot : Forest.parent inner = none)
     (hInterior : (A.payload.root inner).2.val ∈ Floer.openStrip) :
-    ∃ sel : ℕ → ℕ,StrictMono sel ∧ StrictMono (P.subsequence ∘ sel) ∧
+    ∃ sel : ℕ → ℕ,StrictMono sel ∧ StrictMono ((P).subsequence ∘ sel) ∧
       ∀ (τ : ℕ → ℕ),StrictMono τ → ∀ (probe : ℕ → ℂ) (rad : ℕ → ℝ),
         Tendsto rad atTop atTop →
         Tendsto (fun n ↦ probe n-
@@ -75,13 +75,13 @@ theorem CompactActualForestPacking.exists_interior_root_junction_clock
             (A.τ (A.retains.select (sel (τ n)))):ℂ))
           atTop (𝓝 (LInv (A.payload.root inner).2.val)) →
         (∀ᶠ n in atTop,L (probe n) ∈ Floer.closedStrip) →
-        (∀ᶠ n in atTop,rad n*|P.scale inner (sel (τ n))| ≤
+        (∀ᶠ n in atTop,rad n*|(P).scale inner (sel (τ n))| ≤
           ContinuationLevelClass.interiorPhysicalRadius
-            (P.center inner (sel (τ n))).re (P.center inner (sel (τ n))).im (L (probe n))) →
+            ((P).center inner (sel (τ n))).re ((P).center inner (sel (τ n))).im (L (probe n))) →
         (∀ j,Forest.parent j = none → ∀ᶠ n in atTop,
-          dist (probe n) (P.center inner (sel (τ n))) ≤
-            dist (probe n) (P.center j (sel (τ n)))) →
-        Tendsto (fun n ↦ stripMap (u (P.subsequence (sel (τ n)))).map (L (probe n)))
+          dist (probe n) ((P).center inner (sel (τ n))) ≤
+            dist (probe n) ((P).center j (sel (τ n)))) →
+        Tendsto (fun n ↦ stripMap (u ((P).subsequence (sel (τ n)))).map (L (probe n)))
           atTop (𝓝 (W.filled (A.payload.root inner).1 (A.payload.root inner).2.val)) := by
   classical
   let root := A.payload.root inner
@@ -103,17 +103,17 @@ theorem CompactActualForestPacking.exists_interior_root_junction_clock
       · have hz : q.2 = 1 := by
           simpa only [ite_true] using hq
         exact False.elim ((ne_of_lt hqI.2) hz)
-  have hDom : P.domain inner = (univ : Set ℂ) := by
+  have hDom : (P).domain inner = (univ : Set ℂ) := by
     simpa only [hEdgeNone,compactRootDomain] using shape.domain_eq
-  let shape' : NativePhysicalChartShape (P.center inner) (P.scale inner) (univ : Set ℂ) :=
+  let shape' : NativePhysicalChartShape ((P).center inner) ((P).scale inner) (univ : Set ℂ) :=
     ⟨shape.edge,hDom.symm.trans shape.domain_eq,shape.planeClearance,shape.literalEdge,shape.signedEdge⟩
-  let T : FrozenPayloadOnChart (W.datum root.1) q L₀ L₁ univ (P.map inner) univ :=
+  let T : FrozenPayloadOnChart (W.datum root.1) q L₀ L₁ univ ((P).map inner) univ :=
     hDom ▸ A.payload.terminal inner
-  have hMap : NativePhysicalAffineMapReadback u P.subsequence (P.center inner) (P.scale inner)
-      (P.map inner) univ (P.attachment inner) := hDom ▸ A.actual.maps inner
+  have hMap : NativePhysicalAffineMapReadback u (P).subsequence ((P).center inner) ((P).scale inner)
+      ((P).map inner) univ ((P).attachment inner) := hDom ▸ A.actual.maps inner
   have hLocal := A.local_datum F b rfl root.1 q
-  have hEnergy : ∀ᶠ n in atTop,(u (P.subsequence n)).energy ≤ B :=
-    Eventually.of_forall fun n ↦ hB (P.subsequence n)
+  have hEnergy : ∀ᶠ n in atTop,(u ((P).subsequence n)).energy ≤ B :=
+    Eventually.of_forall fun n ↦ hB ((P).subsequence n)
   have hMass := compact_actual_native_packed_plane_fixed_clean_mass
     A.gap A.payload A.retains A.maximal A.actual (show (0:ℝ) ≤ 1 by norm_num)
     (F.family.exact_negative b) (F.family.exact_positive b) inner hLocal hEnergy
@@ -135,19 +135,19 @@ theorem CompactActualForestPacking.exists_interior_root_junction_clock
   obtain ⟨ν,ρ,hole,χ,hν,_,_hχ,hρ,hρ₀,_hHole,_hHole₀,hHoleRatio,
       _hε,hε₀,hRatio,hCenter,hcν,hRays,hOuter⟩ :=
     hWin.exists_original_cylindrical_sphere_root_ray_pair_with_annulus hFilled root.2.property
-      (A.actual.shapes.anchors.anchor inner) shape' (P.scale_nonzero inner) T hMap
-  let Pν := P.refineOriginal ν hν
+      (A.actual.shapes.anchors.anchor inner) shape' ((P).scale_nonzero inner) T hMap
+  let Pν := (P).refineOriginal ν hν
   have hRootν : ¬∃ j,NativeAffineParent Pν.center Pν.scale Pν.attachment inner j := by
     rintro ⟨j,hj⟩
     exact hNoAncestor ⟨j,nativeAffineParent_of_strict_refine
-      P.scale_nonzero (P.pair inner j) hν hj⟩
-  have hClear : ∀ᶠ n in atTop,ball (P.center inner (ν n)-(s (ν n):ℂ)) (ρ n) ⊆ OpenC :=
+      (P).scale_nonzero ((P).pair inner j) hν hj⟩
+  have hClear : ∀ᶠ n in atTop,ball ((P).center inner (ν n)-(s (ν n):ℂ)) (ρ n) ⊆ OpenC :=
     compact_original_shrinking_interior_ball_eventually_clear hInterior hcν hρ₀
   have hNativeRays : NativePackedPlaneInteriorRays
       (selectedBubbleWindowMap u Pν.subsequence (s ∘ ν))
       (fun n ↦ Pν.center inner n-(s (ν n):ℂ))
       (fun n ↦ |Pν.scale inner n|) ρ (univ : Set X) (W.filled root.1 q) T.payload.attachmentValue := by
-    refine ⟨fun _ ↦ W.filled root.1 q,(fun t ↦ P.map inner ((χ*t:ℝ):ℂ)),
+    refine ⟨fun _ ↦ W.filled root.1 q,(fun t ↦ (P).map inner ((χ*t:ℝ):ℂ)),
       ⟨hRays.outer_mem,hRays.mark_mem⟩,(fun _ ↦ hRays.outer_mem),
       (fun t ↦ hRays.inner_mem (mem_univ t)),tendsto_const_nhds,hRays.mark_limit,
       ⟨1,one_pos,fun t ht ↦ hRays.outer t ⟨ht.1,ht.2.le⟩⟩,hRays.inner⟩
@@ -160,18 +160,18 @@ theorem CompactActualForestPacking.exists_interior_root_junction_clock
       hε₀ hρ₀ hRatio (Or.inl hRootν) hClear hNativeRays
   let sel := ν ∘ ψ
   have hSel : StrictMono sel := hν.comp hψ
-  have hWFirst : width 0 = fun n ↦ |P.scale inner (sel n)| := hW0
+  have hWFirst : width 0 = fun n ↦ |(P).scale inner (sel n)| := hW0
   have hLast : width (Fin.last m) = ρ ∘ ψ := hWLast
-  have hc : Tendsto (fun n ↦ P.center inner (sel n)-(s (sel n):ℂ))
+  have hc : Tendsto (fun n ↦ (P).center inner (sel n)-(s (sel n):ℂ))
       atTop (𝓝 (LInv q)) := hcν.comp hψ.tendsto_atTop
   refine ⟨sel,hSel,hOrig,?_⟩
   intro τ hτ probe rad hRad hAt hStrip hOutside hClosest
-  let distance (n : ℕ) := dist (probe n) (P.center inner (sel (τ n)))
-  have hScalePos : ∀ᶠ n in atTop,0 < |P.scale inner (sel (τ n))| := by
-    filter_upwards [(hSel.comp hτ).tendsto_atTop.eventually (P.scale_nonzero inner)] with n hn
+  let distance (n : ℕ) := dist (probe n) ((P).center inner (sel (τ n)))
+  have hScalePos : ∀ᶠ n in atTop,0 < |(P).scale inner (sel (τ n))| := by
+    filter_upwards [(hSel.comp hτ).tendsto_atTop.eventually ((P).scale_nonzero inner)] with n hn
     exact abs_pos.2 hn
   have hRadPos : ∀ᶠ n in atTop,0 < rad n := hRad.eventually_gt_atTop 0
-  have hBound : ∀ᶠ n in atTop,|P.scale inner (sel (τ n))| * rad n ≤ distance n := by
+  have hBound : ∀ᶠ n in atTop,|(P).scale inner (sel (τ n))| * rad n ≤ distance n := by
     filter_upwards [hOutside] with n hn
     simpa only [ContinuationLevelClass.interiorPhysicalRadius_eq_native_norm,
       distance,dist_eq_norm,mul_comm] using hn
@@ -181,7 +181,7 @@ theorem CompactActualForestPacking.exists_interior_root_junction_clock
   have hLow : RadialBelow (width 0 ∘ τ) distance := by
     change Tendsto (fun n ↦ width 0 (τ n)/distance n) atTop (𝓝 0)
     rw [hWFirst]
-    have hUpper : ∀ᶠ n in atTop,|P.scale inner (sel (τ n))|/distance n ≤ 1/rad n := by
+    have hUpper : ∀ᶠ n in atTop,|(P).scale inner (sel (τ n))|/distance n ≤ 1/rad n := by
       filter_upwards [hPositive,hRadPos,hBound] with n hpn hrn hn
       exact (div_le_div_iff₀ hpn hrn).2 (by simpa only [one_mul] using hn)
     refine squeeze_zero' (Eventually.of_forall fun _ ↦ div_nonneg (abs_nonneg _) dist_nonneg)
@@ -194,8 +194,8 @@ theorem CompactActualForestPacking.exists_interior_root_junction_clock
     change (probe n-(s (sel (τ n)):ℂ)).im ∈ Icc (0:ℝ) 1
     simpa only [Complex.sub_im,Complex.ofReal_im,sub_zero] using hn
   apply root_probe_limit_from_inner_and_outer
-    (fun n ↦ stripMap (u (P.subsequence (sel (τ n)))).map (L (probe n))) (W.filled root.1 q)
-    x (fun n ↦ P.center inner (sel (τ n))-(s (sel (τ n)):ℂ)) (LInv q)
+    (fun n ↦ stripMap (u ((P).subsequence (sel (τ n)))).map (L (probe n))) (W.filled root.1 q)
+    x (fun n ↦ (P).center inner (sel (τ n))-(s (sel (τ n)):ℂ)) (LInv q)
     (ρ ∘ ψ ∘ τ) (hole ∘ ψ ∘ τ) (fun n ↦ hρ (ψ (τ n)))
     (hHoleRatio.comp (hψ.comp hτ).tendsto_atTop)
     (hCenter.comp (hψ.comp hτ).tendsto_atTop)
@@ -203,7 +203,7 @@ theorem CompactActualForestPacking.exists_interior_root_junction_clock
     have hLimit := hOuter (ψ ∘ τ ∘ κ) (hψ.comp (hτ.comp hκ)) (x ∘ κ)
       (hAt.comp hκ.tendsto_atTop) (hκ.tendsto_atTop.eventually hxStrip) hOut
     refine hLimit.congr fun n ↦ ?_
-    apply congrArg (stripMap (u (P.subsequence (sel (τ (κ n))))).map)
+    apply congrArg (stripMap (u ((P).subsequence (sel (τ (κ n))))).map)
     have hReal : L (s (sel (τ (κ n))):ℂ) = (s (sel (τ (κ n))),0) := by
       ext <;> simp only [Complex.equivRealProdCLM_apply,Complex.ofReal_re,Complex.ofReal_im]
     change L (probe (κ n)-(s (sel (τ (κ n))):ℂ))+
@@ -211,9 +211,9 @@ theorem CompactActualForestPacking.exists_interior_root_junction_clock
     rw [map_sub,hReal,sub_add_cancel]
   · intro κ hκ hHighLocal
     have hHigh : RadialBelow
-        (fun n ↦ dist (probe (κ n)) (P.center inner (sel (τ (κ n)))))
+        (fun n ↦ dist (probe (κ n)) ((P).center inner (sel (τ (κ n)))))
         (width (Fin.last m) ∘ (τ ∘ κ)) := by
-      change Tendsto (fun n ↦ dist (probe (κ n)) (P.center inner (sel (τ (κ n))))/
+      change Tendsto (fun n ↦ dist (probe (κ n)) ((P).center inner (sel (τ (κ n))))/
         width (Fin.last m) (τ (κ n))) atTop (𝓝 0)
       rw [hLast]
       simpa only [x,Function.comp_apply,dist_sub_right] using hHighLocal

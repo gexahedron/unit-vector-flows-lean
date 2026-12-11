@@ -53,19 +53,19 @@ theorem CompactActualForestPacking.exists_plane_parent_junction_clock
     (hParent : Forest.parent inner = some (parent,site))
     (hPlane : (A.actual.shapes.shape inner).edge = none)
     (hParentPlane : (A.actual.shapes.shape parent).edge = none) :
-    ∃ sel : ℕ → ℕ,StrictMono sel ∧ StrictMono (P.subsequence ∘ sel) ∧
+    ∃ sel : ℕ → ℕ,StrictMono sel ∧ StrictMono ((P).subsequence ∘ sel) ∧
       ∀ (τ : ℕ → ℕ),StrictMono τ → ∀ (probe : ℕ → ℂ) (rad : ℕ → ℝ),
         Tendsto rad atTop atTop →
-        Tendsto (fun n ↦ (probe n-P.center parent (sel (τ n)))/
-          (P.scale parent (sel (τ n)):ℂ)) atTop (𝓝 site) →
-        (∀ᶠ n in atTop,rad n*|P.scale inner (sel (τ n))| ≤
+        Tendsto (fun n ↦ (probe n-(P).center parent (sel (τ n)))/
+          ((P).scale parent (sel (τ n)):ℂ)) atTop (𝓝 site) →
+        (∀ᶠ n in atTop,rad n*|(P).scale inner (sel (τ n))| ≤
           ContinuationLevelClass.interiorPhysicalRadius
-            (P.center inner (sel (τ n))).re (P.center inner (sel (τ n))).im (L (probe n))) →
+            ((P).center inner (sel (τ n))).re ((P).center inner (sel (τ n))).im (L (probe n))) →
         (∀ j,Forest.parent j = some (parent,site) → ∀ᶠ n in atTop,
-          dist (probe n) (P.center inner (sel (τ n))) ≤
-            dist (probe n) (P.center j (sel (τ n)))) →
-        Tendsto (fun n ↦ stripMap (u (P.subsequence (sel (τ n)))).map (L (probe n)))
-          atTop (𝓝 (P.map parent site)) := by
+          dist (probe n) ((P).center inner (sel (τ n))) ≤
+            dist (probe n) ((P).center j (sel (τ n)))) →
+        Tendsto (fun n ↦ stripMap (u ((P).subsequence (sel (τ n)))).map (L (probe n)))
+          atTop (𝓝 ((P).map parent site)) := by
   have hOrder (i j : Fin (W.length+1)) (hij : i < j) :
       Tendsto (fun n ↦ W.ordered.centre j (A.τ n)-W.ordered.centre i (A.τ n))
         atTop atTop :=
@@ -78,7 +78,7 @@ theorem CompactActualForestPacking.exists_plane_parent_junction_clock
       inner parent hNear hPlane hParentPlane hAt
   obtain ⟨ψ,hψ,hOrig,hProbe⟩ :=
     A.exists_refined_plane_nearest_probe_clock F b W hB Forest hNearest
-      inner parent hParent ν hν (fun n ↦ |P.scale parent (ν n)|)
+      inner parent hParent ν hν (fun n ↦ |(P).scale parent (ν n)|)
       hρ hρ₀ hRatio ⟨1,Eventually.of_forall fun _ ↦ by rw [one_mul]⟩ hClear hRays
   let sel := ν ∘ ψ
   have hSel : StrictMono sel := hν.comp hψ
@@ -102,19 +102,19 @@ theorem CompactActualForestPacking.exists_interior_disc_parent_junction_clock
     (hPlane : (A.actual.shapes.shape inner).edge = none)
     {top : Bool} (hParentDisc : (A.actual.shapes.shape parent).edge = some top)
     (hHeight : 0 < site.im) :
-    ∃ sel : ℕ → ℕ,StrictMono sel ∧ StrictMono (P.subsequence ∘ sel) ∧
+    ∃ sel : ℕ → ℕ,StrictMono sel ∧ StrictMono ((P).subsequence ∘ sel) ∧
       ∀ (τ : ℕ → ℕ),StrictMono τ → ∀ (probe : ℕ → ℂ) (rad : ℕ → ℝ),
         Tendsto rad atTop atTop →
-        Tendsto (fun n ↦ (probe n-P.center parent (sel (τ n)))/
-          (P.scale parent (sel (τ n)):ℂ)) atTop (𝓝 site) →
-        (∀ᶠ n in atTop,rad n*|P.scale inner (sel (τ n))| ≤
+        Tendsto (fun n ↦ (probe n-(P).center parent (sel (τ n)))/
+          ((P).scale parent (sel (τ n)):ℂ)) atTop (𝓝 site) →
+        (∀ᶠ n in atTop,rad n*|(P).scale inner (sel (τ n))| ≤
           ContinuationLevelClass.interiorPhysicalRadius
-            (P.center inner (sel (τ n))).re (P.center inner (sel (τ n))).im (L (probe n))) →
+            ((P).center inner (sel (τ n))).re ((P).center inner (sel (τ n))).im (L (probe n))) →
         (∀ j,Forest.parent j = some (parent,site) → ∀ᶠ n in atTop,
-          dist (probe n) (P.center inner (sel (τ n))) ≤
-            dist (probe n) (P.center j (sel (τ n)))) →
-        Tendsto (fun n ↦ stripMap (u (P.subsequence (sel (τ n)))).map (L (probe n)))
-          atTop (𝓝 (P.map parent site)) := by
+          dist (probe n) ((P).center inner (sel (τ n))) ≤
+            dist (probe n) ((P).center j (sel (τ n)))) →
+        Tendsto (fun n ↦ stripMap (u ((P).subsequence (sel (τ n)))).map (L (probe n)))
+          atTop (𝓝 ((P).map parent site)) := by
   have hOrder (i j : Fin (W.length+1)) (hij : i < j) :
       Tendsto (fun n ↦ W.ordered.centre j (A.τ n)-W.ordered.centre i (A.τ n))
         atTop atTop :=
@@ -127,7 +127,7 @@ theorem CompactActualForestPacking.exists_interior_disc_parent_junction_clock
       inner parent hNear hPlane hParentDisc hHeight hAt
   obtain ⟨ψ,hψ,hOrig,hProbe⟩ :=
     A.exists_refined_plane_nearest_probe_clock F b W hB Forest hNearest
-      inner parent hParent ν hν (fun n ↦ (site.im/4)*|P.scale parent (ν n)|)
+      inner parent hParent ν hν (fun n ↦ (site.im/4)*|(P).scale parent (ν n)|)
       hρ hρ₀ hRatio ⟨site.im/4,Eventually.of_forall fun _ ↦ le_rfl⟩ hClear hRays
   let sel := ν ∘ ψ
   have hSel : StrictMono sel := hν.comp hψ
@@ -136,16 +136,16 @@ theorem CompactActualForestPacking.exists_interior_disc_parent_junction_clock
   have hRates := original_plane_probe_endpoint_ratios_from_growing_cuts
     P Forest hParent (sel ∘ τ) (hSel.comp hτ) rad hRad probe hProbeAt hOutside
   have hHigh : RadialBelow
-      (fun n ↦ dist (probe n) (P.center inner (sel (τ n))))
-      (fun n ↦ (site.im/4)*|P.scale parent (sel (τ n))|) := by
+      (fun n ↦ dist (probe n) ((P).center inner (sel (τ n))))
+      (fun n ↦ (site.im/4)*|(P).scale parent (sel (τ n))|) := by
     have h := hRates.2.2.div_const (site.im/4)
     rw [zero_div] at h
     refine h.congr fun n ↦ ?_
-    change (dist (probe n) (P.center inner (sel (τ n)))/
-      |P.scale parent (sel (τ n))|)/(site.im/4) =
-        dist (probe n) (P.center inner (sel (τ n)))/
-          ((site.im/4)*|P.scale parent (sel (τ n))|)
-    rw [div_div,mul_comm (|P.scale parent (sel (τ n))|) (site.im/4)]
+    change (dist (probe n) ((P).center inner (sel (τ n)))/
+      |(P).scale parent (sel (τ n))|)/(site.im/4) =
+        dist (probe n) ((P).center inner (sel (τ n)))/
+          ((site.im/4)*|(P).scale parent (sel (τ n))|)
+    rw [div_div,mul_comm (|(P).scale parent (sel (τ n))|) (site.im/4)]
   exact hProbe τ hτ probe hRates.1 hRates.2.1 hHigh hClosest
 
 end JainFirst.Unconditional.ContinuationBubbles
