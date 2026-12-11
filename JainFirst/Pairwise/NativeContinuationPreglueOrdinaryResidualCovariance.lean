@@ -8,6 +8,7 @@ import all JainFirst.Floer.V4.PairExistence.StationarySphereFrameNorm
 import all TauCeti.Geometry.Manifold.SmoothEmbedding.Basic
 import all JainFirst.Floer.StripDomain
 import all JainFirst.Native.BlockF2ClosedCore
+import all JainFirst.Pairwise.MixedStageCompatibleCoreSpatialCoefficientDomain
 
 /-!
 # Residual-aware covariance at the same actual recovered ordinary state
@@ -105,16 +106,31 @@ theorem preglueAmbientVertical_eq_readout
       A.readout (stripMap W.features q, v) = incl (W.tube.tube (q, v)) := by
     intro q hq v hv
     exact W.readout_tube q hq v (by simpa only [W.tube_radius] using hv)
+  have hInclFun : (incl : Pt → Ambient) = ι := by
+    rw [cobordismFixedBoundary_sphereProductInclusion, SmoothEmbedding.coe_ofIsSmoothEmbedding]
+  have hPairZero : ((0 : ℝ), (0 : ℝ)) = (0 : Point) := rfl
   apply ContinuousLinearMap.ext
   intro v
-  rw [W.tube.vertical_ambientShift ι (sphereProductInclusion_contMDiff D) 0 hz hx]
-  have h := readout_vertical_tube_frame W.tube incl (stripMap W.features)
-    A.readout A.readout_smooth hRead (Ioo_subset_Icc_self hz) hx
-    ((W.tube.tube_frame z x hx).symm v)
-  simpa only [show ((0 : ℝ), (0 : ℝ)) = (0 : Point) from rfl, add_zero,
-    fiberDerivative, ContinuousLinearEquiv.apply_symm_apply,
-    cobordismFixedBoundary_sphereProductInclusion, SmoothEmbedding.coe_ofIsSmoothEmbedding]
-      using h.symm
+  have hVertical := W.tube.vertical_ambientShift ι
+    (sphereProductInclusion_contMDiff D) 0 hz hx v
+  change vertical (W.tube.ambientShift ι 0) z x v =
+    (mfderiv Iₛ 𝓘(ℝ, Ambient) (ι : Pt → Ambient)
+      (W.tube.tube (z + (0, 0), x)) : Fibre →L[ℝ] Ambient)
+        ((W.tube.tube_frame (z + (0, 0)) x hx).symm v) at hVertical
+  rw [hPairZero, add_zero] at hVertical
+  have h := readout_vertical_tube_frame
+    (X := Fibre) (M := Pt) (I := Iₛ) (Amb := Ambient) (F := F)
+    W.tube incl (stripMap W.features) A.readout A.readout_smooth hRead
+    (Ioo_subset_Icc_self hz) hx ((W.tube.tube_frame z x hx).symm v)
+  change fiberDerivative A.readout (stripMap W.features z, x)
+      (W.tube.tube_frame z x hx ((W.tube.tube_frame z x hx).symm v)) =
+    (mfderiv Iₛ 𝓘(ℝ, Ambient) (incl : Pt → Ambient)
+      (W.tube.tube (z, x)) : Fibre →L[ℝ] Ambient)
+        ((W.tube.tube_frame z x hx).symm v) at h
+  rw [hInclFun] at h
+  exact hVertical.trans (h.symm.trans
+    (congrArg (fiberDerivative A.readout (stripMap W.features z, x))
+      ((W.tube.tube_frame z x hx).apply_symm_apply v)))
 
 /-- The ordinary vertical derivative is the original finite derivative
 at the same feature and same fibre coordinate. -/
@@ -192,17 +208,52 @@ theorem actualOffCentreAmbientVertical_compatibility
   have hReverse (a : Fibre) :
       vertical (C.tube.ambientShift ι shift) z (ξ z) (N z a) =
         vertical (W.tube.ambientShift ι 0) z 0 a := by
-    rw [C.tube.vertical_ambientShift ι (sphereProductInclusion_contMDiff D) shift hz hx,
-      hV₀, hN]
-    change mfderiv Iₛ 𝓘(ℝ, Ambient) ι (C.tube.tube (z + (shift, 0), ξ z))
-        ((C.tube.tube_frame (z + (shift, 0)) (ξ z) hx).symm
-          (C.tube.tube_frame (z + (shift, 0)) (ξ z) hx ((W.tube.frame 0 z).symm a))) =
+    let FO : Fibre ≃L[ℝ] Fibre := C.tube.tube_frame (z + (shift, 0)) (ξ z) hx
+    let FP : Fibre ≃L[ℝ] Fibre := W.tube.frame 0 z
+    let DIncl : Pt → Fibre →L[ℝ] Ambient := fun p ↦
+      mfderiv Iₛ 𝓘(ℝ, Ambient) (incl : Pt → Ambient) p
+    have hInclFun : (incl : Pt → Ambient) = ι := by
+      rw [cobordismFixedBoundary_sphereProductInclusion, SmoothEmbedding.coe_ofIsSmoothEmbedding]
+    have hDIncl (p : Pt) :
+        DIncl p = (mfderiv Iₛ 𝓘(ℝ, Ambient) (ι : Pt → Ambient) p :
+          Fibre →L[ℝ] Ambient) := by
+      change (mfderiv Iₛ 𝓘(ℝ, Ambient) (incl : Pt → Ambient) p :
+        Fibre →L[ℝ] Ambient) =
+          (mfderiv Iₛ 𝓘(ℝ, Ambient) (ι : Pt → Ambient) p : Fibre →L[ℝ] Ambient)
+      rw [hInclFun]
+    have hPointD : DIncl (C.tube.tube (z + (shift, 0), ξ z)) =
+        DIncl (stripMap centre z) := congrArg DIncl hPoint
+    have hCentre (w : Fibre) :
+        fiberDerivative A.readout (stripMap W.features z, (0 : Fibre)) (FP w) =
+          DIncl (stripMap centre z) w := by
+      change ((fderiv ℝ A.readout (stripMap W.features z, (0 : Fibre))).comp
+          (ContinuousLinearMap.inr ℝ F Fibre)) (W.tube.frame 0 z w) =
+        (mfderiv Iₛ 𝓘(ℝ, Ambient) (incl : Pt → Ambient)
+          (stripMap centre z) : Fibre →L[ℝ] Ambient) w
+      exact readout_vertical_centre_frame
+        (X := Fibre) (M := Pt) (I := Iₛ) (Amb := Ambient) (F := F)
+        («incl» := incl) (A := A) W hzC w
+    have hN0 : N z = FO.toContinuousLinearMap.comp FP.symm.toContinuousLinearMap := hN
+    rw [hV₁, hV₀, hN0]
+    change fiberDerivative (mixedStageCompatibleCoreSpatialAmbient G φ axes (core u))
+        (mixedStageCompatibleCoreSpatialFeatureMap G axes (core u) C.frame
+          (z + (shift, 0)), ξ z) (FO (FP.symm a)) =
       fiberDerivative A.readout (stripMap W.features z, 0) a
-    rw [ContinuousLinearEquiv.symm_apply_apply, hPoint]
-    have h := readout_vertical_centre_frame W hzC ((W.tube.frame 0 z).symm a)
-    simpa only [fiberDerivative, ContinuousLinearEquiv.apply_symm_apply,
-      cobordismFixedBoundary_sphereProductInclusion, SmoothEmbedding.coe_ofIsSmoothEmbedding]
-        using h.symm
+    calc
+      _ = DIncl (C.tube.tube (z + (shift, 0), ξ z))
+          (FO.symm (FO (FP.symm a))) := by
+        rw [hDIncl]
+        exact mixedStageCompatibleCoreSpatialVertical_eq_tube G φ axes (core u)
+          C.frame C.tube C.compactTube_eq (z + (shift, 0)) (ξ z) hx (FO (FP.symm a))
+      _ = DIncl (C.tube.tube (z + (shift, 0), ξ z)) (FP.symm a) :=
+        congrArg (DIncl (C.tube.tube (z + (shift, 0), ξ z)))
+          (FO.symm_apply_apply (FP.symm a))
+      _ = DIncl (stripMap centre z) (FP.symm a) :=
+        congrArg (fun L : Fibre →L[ℝ] Ambient ↦ L (FP.symm a)) hPointD
+      _ = fiberDerivative A.readout (stripMap W.features z, 0) (FP (FP.symm a)) :=
+        (hCentre (FP.symm a)).symm
+      _ = _ := congrArg (fiberDerivative A.readout (stripMap W.features z, 0))
+        (FP.apply_symm_apply a)
   refine ⟨hReverse v, ?_⟩
   have hInv := (ordinaryOffCentreReadout_inverse G φ axes u A C W shift ξ hzC hx hPoint v).1
   calc
@@ -253,11 +304,21 @@ theorem actualOffCentreFirstJet_covariance_with_residual
     hasFDerivAt_fst
   have hSnd : HasFDerivAt (fun q : Point ↦ q.2) (ContinuousLinearMap.snd ℝ ℝ ℝ) z :=
     hasFDerivAt_snd
-  have hηD := ((hasFDerivAt_const j.1 z).add
-    ((hFst.sub_const z.1).smul_const j.2.1)).add
-      ((hSnd.sub_const z.2).smul_const j.2.2)
+  have hηD : HasFDerivAt η
+      (0 + (ContinuousLinearMap.fst ℝ ℝ ℝ).smulRight j.2.1 +
+        (ContinuousLinearMap.snd ℝ ℝ ℝ).smulRight j.2.2) z := by
+    simpa only [η, Pi.add_def] using
+      (((hasFDerivAt_const j.1 z).add
+        ((hFst.sub_const z.1).smul_const j.2.1)).add
+          ((hSnd.sub_const z.2).smul_const j.2.2))
   have hηJet : pointJet η z = j := by
-    simp [pointJet, hηD.fderiv, η, ContinuousLinearMap.smulRight_apply]
+    change (η z, fderiv ℝ η z (1, 0), fderiv ℝ η z (0, 1)) = j
+    rw [hηD.fderiv]
+    change
+      (j.1 + (z.1 - z.1) • j.2.1 + (z.2 - z.2) • j.2.2,
+        (0 : Fibre) + (1 : ℝ) • j.2.1 + (0 : ℝ) • j.2.2,
+        (0 : Fibre) + (0 : ℝ) • j.2.1 + (1 : ℝ) • j.2.2) = j
+    simp only [sub_self, zero_smul, one_smul, zero_add, add_zero]
   obtain ⟨hM, hN⟩ := actualOffCentreReadout_contDiffAt G φ axes u A C W shift ξ hz hξ hx
   have hη₂ : ContDiffAt ℝ ∞ (fun q ↦ N q (η q)) z := hN.clm_apply hη.contDiffAt
   have hη₂Jet : pointJet (fun q ↦ N q (η q)) z = stripFibreJetField N z j := by
@@ -275,8 +336,12 @@ theorem actualOffCentreFirstJet_covariance_with_residual
     exact A.readout_injective _ (W.features_mem (stripParameter z.1, chordParameter z.2))
   have hinj₁ : Injective (vertical τ₁ z (ξ z)) := by
     rw [hV₁]
-    exact (mem_coefficientDomain_of_tube G φ axes (core u) C.frame
-      C.tube C.compactTube_eq (z + (shift, 0)) (ξ z) hx).1
+    have hDomain := mem_coefficientDomain_of_tube G φ axes (core u) C.frame
+      C.tube C.compactTube_eq (z + (shift, 0)) (ξ z) hx
+    change Injective (fiberDerivative (mixedStageCompatibleCoreSpatialAmbient G φ axes (core u))
+      (mixedStageCompatibleCoreSpatialFeatureMap G axes (core u) C.frame
+        (z + (shift, 0)), ξ z)) ∧ _ at hDomain
+    exact hDomain.1
   have hPoint := hGerm.self_of_nhds
   have hCompatible := actualOffCentreAmbientVertical_compatibility G φ axes u A C W
     shift ξ hz hx hPoint
