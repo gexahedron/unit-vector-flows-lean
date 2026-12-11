@@ -208,6 +208,7 @@ theorem negative_central_framedCentre_eventuallyEq_component
     exact Ioo_subset_Icc_self hqStrip
   exact negative_framedCentre_eq_component_on_central T hMap R hR hqClosed hq.le
 
+omit [FiniteDimensional ℝ Amb] in
 /-- Ambient first derivatives agree on the strict central region because
 the actual physical source germs agree there. This is not the full
 fibre-variation covariance identity of the two framed linearizations. -/
@@ -366,6 +367,7 @@ theorem positive_central_framedCentre_eventuallyEq_component
     exact Ioo_subset_Icc_self hqStrip
   exact positive_framedCentre_eq_component_on_central T hMap R hR hqClosed hq.le
 
+omit [FiniteDimensional ℝ Amb] in
 /-- Ambient first derivatives agree on the strict central region because
 the actual physical source germs agree there. This is not the full
 fibre-variation covariance identity of the two framed linearizations. -/

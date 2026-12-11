@@ -33,6 +33,7 @@ open JainFirst.Floer JainFirst.Floer.V4 JainFirst.Analysis JainFirst.NativeInter
 open JainFirst.Unconditional.ContinuationData
 open JainFirst.Unconditional.ContinuationEndJets
 open JainFirst.Unconditional.ContinuationBreakingFrames
+open JainFirst.Unconditional.ContinuationBreakingPreglue (ChordFlowCoordinates)
 open JainFirst.Unconditional.ContinuationBreakingSlicedInverse.MovingFrameWeight
 open JainFirst.Pairwise.NativeSelectedContinuationRegularity
 open JainFirst.Native.StripAnalysis
