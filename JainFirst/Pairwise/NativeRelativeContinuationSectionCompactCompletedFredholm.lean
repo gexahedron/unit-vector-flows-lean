@@ -120,9 +120,11 @@ theorem statePrincipal_eq_native_on_closedStrip
     (contDiff_vertical C.readout C.readout_smooth).comp_contDiffOn
       (C.feature_smooth.prodMk contDiffOn_const)
   have hIn (z : Point) (hz : z ∈ Floer.closedStrip) : Injective (V z) := by
-    have h := (C.coefficientDomain
+    have hMem : (C.background z, (0 : Fibre)) ∈
+        C.backgroundDomain ×ˢ ball (0 : Fibre) C.tube.radius :=
       ⟨C.background_mem (subset_closure (mem_range_self z)),
-        mem_ball_self S.radius_pos⟩).1
+        mem_ball_self S.radius_pos⟩
+    have h := (C.coefficientDomain hMem).1
     rw [C.background_jet z hz] at h
     exact h
   let Ja := continuationSpatialAmbientStructure incl C.normalize D.complexStructure

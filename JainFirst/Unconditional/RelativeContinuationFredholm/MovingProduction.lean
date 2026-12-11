@@ -10,6 +10,11 @@ public import JainFirst.Pairwise.NativeSelectedContinuationFredholmTraceEndpoint
 public import JainFirst.Pairwise.NativeSelectedContinuationFredholmCommonDecayRate
 public import JainFirst.Pairwise.NativeSelectedContinuationFredholmMovingActual
 import all JainFirst.Native.BlockF2TraceBound
+import all JainFirst.Pairwise.NativeRelativeContinuationSectionMoving
+import all Mathlib.Basic.Real.Basic
+import all Mathlib.Basic.Complex.Basic
+import all TauCeti.MeasureTheory.Function.Lp.Operator.LpMultiplication
+import all JainFirst.Native.SpatialRelativeSection
 
 /-! Construction of the actual moving relative section and its Fredholm
 state and state-plus-neck derivatives in one existential packet. The
