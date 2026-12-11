@@ -1,0 +1,15 @@
+# PR216 final private-candidate mechanical acceptance
+
+**ACCEPTED** at input Git tree `2bd130cfa6370d3908e225a89c8497adf07201ba`, based on main `bb4df67c3a8c4d4aa726b09c281c45eec1db7e19` and preserved PR tip `0a7e7698bcaefb4cacda78dd50e2c5aff3d954d1`. No mechanical source, metadata or layout blocker remains. This report is an appendix to that input tree, avoiding self-reference.
+
+All **nine owned sources**, the contribution manifest, complete **450-module** source closure (**441 inherited modules**, **543 external fringe names**) and **six pinned configurations** retain accepted source parity. Every pre-existing main path is unchanged except the six intended blueprint metadata/generated outputs. There are **72 changed paths** in total. No live workflow/helper is merged; three exact executed helper snapshots are preserved only under scoped documentation. Paper, AGENTS, live tools and unrelated peer files remain exact.
+
+The candidate's original provider ZIP is byte-identical to the inspected artifact: **9,619,207 bytes**, SHA256 `6949f9de9ce3b0faf5d0bbc706ab98c575d96e1ce52861ddaf514bdf4a734680`. The 98-member audit was not repeated. The freshly preserved provider job snapshot confirms run **48483137875**, job **148935403610**, completed **success**; the original receipts and independent reviews retain attempt **1**, source **e94b1060**, executed merge **26fe60ff**, and the nine-root fresh acceptance. No failing root remains.
+
+The blueprint node exactly equals the independent current-graph recommendation: **Open → Conditional**, with the two current prerequisites unchanged, the eventual phase-zero clarification and the full same-family certificate retained. No retired node is reintroduced. All other **677 mathematical records** and rendered SVG nodes are exact. The original before-node and complete new independent projection review are preserved. Corrected raw-Audit/subreferee links now resolve to exact copies; the old 85-path/retired-prerequisite README text is labeled historical.
+
+All frozen structure/layout/lock files, node/panel/area positions, viewport, builder and template remain byte-identical. All **1,654 actual arrow subtrees** are exact. Independent geometry passes for **678 nodes and 1,654 arrows**, with zero crossings/excursions/opposing overlaps, proper bottom/top ports and shared quadratic geometry. DAG/final-target reachability, actual HTML/SVG/layout-audit bindings, Conditional rendering, header policy and all **seven Open-ready borders** pass.
+
+This mechanical verdict does **not** authorize publication or override the earlier automatic rejection. The root reports renewed review requires exact human archive approval. Remaining work is that approval, unchanged archive publication and immutable public readback, followed by expected-head merge and a draft-preserving pull. No Lean compilation, full ZIP re-audit, root write or external action was performed here.
+
+Full receipts: `pr216-final-candidate-review.json`; read-only verifier: `verify_pr216_candidate.py`. JSON SHA256 `9e8da9f96e91348169ce3467fb6bdb5da18e0d19f81796cb1a77f7ac546504f5`.
