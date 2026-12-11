@@ -2,7 +2,7 @@ module
 
 public import JainFirst.Unconditional.RelativeContinuationFredholm.RawSection
 import all JainFirst.Unconditional.RelativeContinuationFredholm.RawSection
-import Lean
+public import Lean
 
 /-! Exhaustive actual-origin audit of the literal retained state derivative.
 Includes every public, private and generated declaration and recursively checks
@@ -407,7 +407,7 @@ private def decodeRow (values : Array Value) (j : Json) : Except String Value :=
       return .level (.mvar ⟨← nameRef values (← arg 1)⟩)
   | "substring.raw" => do
       unless fields.size == 4 do throw "Wrong Expr DAG row arity: substring.raw"
-      return .substring { str := ← stringRef values (← arg 1),
+      return .substring { str := (← stringRef values (← arg 1)),
         startPos := ⟨← natString (← arg 2)⟩, stopPos := ⟨← natString (← arg 3)⟩ }
   | "source.none" => do
       unless fields.size == 1 do throw "Wrong Expr DAG row arity: source.none"
@@ -423,21 +423,21 @@ private def decodeRow (values : Array Value) (j : Json) : Except String Value :=
         ⟨← natString (← arg 2)⟩ (← (← arg 3).getBool?))
   | "syntax.missing" => do
       unless fields.size == 1 do throw "Wrong Expr DAG row arity: syntax.missing"
-      return .syntax .missing
+      return Value.syntax .missing
   | "syntax.node" => do
       unless fields.size == 4 do throw "Wrong Expr DAG row arity: syntax.node"
-      return .syntax (.node (← sourceRef values (← arg 1)) (← nameRef values (← arg 2))
+      return Value.syntax (.node (← sourceRef values (← arg 1)) (← nameRef values (← arg 2))
         (← referenceArray values (← arg 3) syntaxRef))
   | "syntax.atom" => do
       unless fields.size == 3 do throw "Wrong Expr DAG row arity: syntax.atom"
-      return .syntax (.atom (← sourceRef values (← arg 1)) (← stringRef values (← arg 2)))
+      return Value.syntax (.atom (← sourceRef values (← arg 1)) (← stringRef values (← arg 2)))
   | "syntax.ident" => do
       unless fields.size == 5 do throw "Wrong Expr DAG row arity: syntax.ident"
-      return .syntax (.ident (← sourceRef values (← arg 1)) (← substringRef values (← arg 2))
+      return Value.syntax (.ident (← sourceRef values (← arg 1)) (← substringRef values (← arg 2))
         (← nameRef values (← arg 3)) (← referenceArray values (← arg 4) preresolvedRef).toList)
   | "preresolved.namespace" => do
       unless fields.size == 2 do throw "Wrong Expr DAG row arity: preresolved.namespace"
-      return .preresolved (.namespace (← nameRef values (← arg 1)))
+      return .preresolved (Syntax.Preresolved.«namespace» (← nameRef values (← arg 1)))
   | "preresolved.decl" => do
       unless fields.size == 3 do throw "Wrong Expr DAG row arity: preresolved.decl"
       return .preresolved (.decl (← nameRef values (← arg 1))
