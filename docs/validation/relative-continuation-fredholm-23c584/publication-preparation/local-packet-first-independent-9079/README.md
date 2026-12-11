@@ -1,0 +1,9 @@
+# Active graph and peer coordination review
+
+This is a read-only review of main 9079 and the exact conservative dependency proposal. The complete active graph has 670 nodes and 1,620 arrows. Replacing only the target's atlas prerequisite with parameter-data, adding the target to the still Open atlas, retaining that atlas explicitly at all three immediate target consumers, and rebinding exactly three homotopySection tags gives 1,624 arrows. All 136 witness bindings and all complete ancestor relations remain valid; only the target loses the atlas ancestor. Actual graph generation, frozen layout changes and controller execution require separate review.
+
+The accepted 43-root proof 5c2/a1d already supplies the positive-neck same-P native/Fredholm/onto contract and the active zero-neck packet. The separate 45-root run labelled PR256 constructs a named version of the same local packet on older source and audit inputs. Its source is not a mathematical objection to the accepted same-P theorem, and no peer run was canceled or duplicated. The complete merged PR256 timeline contains only the three historical comments from session 23c584.
+
+Issue 170 remains owned and Open. PR220 and certified candidate 13a8 retain a generic compact atlas candidate reviewed only in source. The terminal source contains a same-P native local-homeomorphism construction, but its own contract disclaims nonnegative-neck and zero-face corners and original action closure. This review does not claim its fresh acceptance or take over that work.
+
+The JSON records immutable source hashes, the exact five active structural changes, all graph-check outcomes, the actual materializer failure, accepted proof and evidence identities, observed peer-run identities, and the ownership and atlas boundary. No source, graph, workflow, branch, PR or action status is altered by this documentation.
