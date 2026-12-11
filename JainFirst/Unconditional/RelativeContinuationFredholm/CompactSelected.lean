@@ -5,6 +5,7 @@ public import JainFirst.Unconditional.ContinuationNearbyCoordinates.JetSelectedE
 public import JainFirst.Pairwise.NativeSelectedContinuationFredholmCompactCases
 import all JainFirst.Floer.ContinuationCore
 import all JainFirst.NativeInterface.V2.Strips
+import all JainFirst.NativeInterface.V2.Application
 
 /-!
 # Compact relative Fredholmness from the retained original endpoint packet
@@ -195,13 +196,16 @@ theorem exists_originalCompactRelativeFredholm_of_endpointSupplier
     exists_retainedCompactSection_geometricFredholm
       (Qf := Qf) (Qr := Qr) (bf := bf) (br := br) (p₀ := p₀)
       hLow' hHigh' input' output' u' hWeightPlus hWeightMinus hSpecPlus' hSpecMinus' hEnd'
-  exact ⟨j₀, j₁, u', P, rfl, rfl, rfl, hGeometry, hState, hNeck, hIndex⟩
+  exact ⟨j₀, j₁, u', P,
+    by simp only [j₀, SmoothEmbedding.coe_ofIsSmoothEmbedding],
+    by simp only [j₁, SmoothEmbedding.coe_ofIsSmoothEmbedding],
+    rfl, hGeometry, hState, hNeck, hIndex⟩
 
 end Compact
 
 section Graph
 
-open Pairwise Pairwise.GraphTrace Pairwise.CylindricalGraphBraneAttachment
+open _root_.JainFirst.Pairwise Pairwise.GraphTrace Pairwise.CylindricalGraphBraneAttachment
   Pairwise.NativeCylindricalGraph Pairwise.NativeCylindricalOriginalEnds
   Pairwise.NativeCylindricalReindex Pairwise.NativeCylindricalMemberCapAssembly
   Unconditional.ContinuationWeight Unconditional.OrdinaryStage

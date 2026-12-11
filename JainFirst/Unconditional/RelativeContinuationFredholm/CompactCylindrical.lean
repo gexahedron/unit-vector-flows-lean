@@ -5,6 +5,7 @@ public import JainFirst.Pairwise.NativeSelectedContinuationFredholmCompactCylind
 public import JainFirst.Pairwise.NativeSelectedContinuationRegularityIncoming
 import all JainFirst.Floer.ContinuationCore
 import all JainFirst.NativeInterface.V2.Strips
+import all JainFirst.NativeInterface.V2.Application
 
 /-!
 # Original cylindrical compact cases of relative Fredholmness
