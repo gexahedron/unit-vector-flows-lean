@@ -322,15 +322,15 @@ theorem exists_actualCompactOriginalState_directional_rightInverse
       fderivWithin ℝ
         (fun q : Point ↦ C'.tube.fullBoundedValue (0 : StripW1p δ C'.planes 4) q)
         Floer.closedStrip z = 0 := by
-    simp only [hValueZero,fderivWithin_const]
+    rw [hValueZero]
+    exact fderivWithin_const_apply (0 : Fibre)
   have hActualCoefficient : N' = M₀ := by
     apply Lp.ext
     filter_upwards [hN',hM₀] with z hn hm
     apply ContinuousLinearMap.ext
     intro j
-    rw [hn,hm]
-    simp only [spatialCoefficientFirstJet,hValue,hDerivativeZero,
-      ContinuousLinearMap.zero_apply,map_zero,add_zero,
+    rw [hn,hm,hDerivativeZero z,hValue z]
+    simp only [spatialCoefficientFirstJet,zero_apply,map_zero,add_zero,
       ContinuationSectionCoefficients.statePrincipal,
       ContinuationSectionCoefficients.statePotential,hParameter]
   have hOntoN : Surjective (stripJetOperator δ C.planes 4 N) := by
