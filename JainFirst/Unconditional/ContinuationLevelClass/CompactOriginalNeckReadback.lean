@@ -106,9 +106,9 @@ theorem compact_original_eventually_necks
       obtain ⟨σ,Z,v,hσ,-,-,hconc,hlim⟩ := h hδ le_rfl w a ha hA
       exact ⟨σ,Z,v,hσ,hconc,hlim⟩)
     (rN := 0) (rP := 1)
-    (by simpa only [compactForestSignedEnd] using
+    (by simpa [compactForestSignedEnd] using
       compact_selected_exact_endpoint_ray (L₀ := L₀) (L₁ := L₁) F b false)
-    (by simpa only [compactForestSignedEnd] using
+    (by simpa [compactForestSignedEnd] using
       compact_selected_exact_endpoint_ray (L₀ := L₀) (L₁ := L₁) F b true)
     (fun positive ↦ by
       cases positive

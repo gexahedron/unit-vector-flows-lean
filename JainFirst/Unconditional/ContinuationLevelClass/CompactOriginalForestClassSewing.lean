@@ -76,11 +76,11 @@ private theorem compact_fixed_pair_square_retracts
     SmoothEmbedding.ofIsSmoothEmbedding (sphereProductInclusion (Dart E))
       compact_bubble_native_embedding
   have hr₀ : range j₀ = L₀ := by
-    change Bl.support = L₀
-    exact hrL
+    simpa only [j₀, SmoothEmbedding.coe_ofIsSmoothEmbedding,
+      BraneData.support] using hrL
   have hr₁ : range j₁ = L₁ := by
-    change Bu.support = L₁
-    exact hrU
+    simpa only [j₁, SmoothEmbedding.coe_ofIsSmoothEmbedding,
+      BraneData.support] using hrU
   let : Nonempty Target := ⟨hLo.choose⟩
   let : Nonempty Bl.carrier := range_nonempty_iff_nonempty.mp (hr₀.symm ▸ hLo)
   let : Nonempty Bu.carrier := range_nonempty_iff_nonempty.mp (hr₁.symm ▸ hHi)
@@ -156,7 +156,20 @@ theorem compact_complete_state_fixed_pair_class_conservation
     intro j
     have hWhole := X.complete_state_whole_filled_levels hJunction S j
     have h := hWhole.congr_right (W.filled_eq_matchedLevelSquare C j)
-    simpa only [signedStripPhysicalMap,Prod.mk_add_mk,add_zero] using h
+    have hRead :
+        (fun n (z : R2) ↦ signedStripPhysicalMap (S.square n)
+          (z+(W.ordered.centre j
+            (X.chosen.τ (X.chosen.retains.select (σ n))),0))) =
+        (fun n (z : R2) ↦ stripMap (S.square n)
+          (z.1+W.ordered.centre j
+            (X.chosen.τ (X.chosen.retains.select (σ n))),z.2)) := by
+      funext n z
+      change stripMap (S.square n) _ = stripMap (S.square n) _
+      apply congrArg (stripMap (S.square n))
+      exact Prod.ext (Prod.fst_add _ _)
+        ((Prod.snd_add _ _).trans (add_zero _))
+    rw [hRead] at h
+    exact h
   obtain ⟨τ,hτ,hClass⟩ :=
     S.original_class_eq_levels_add_nodes_on_strict_refinement
       ret hClosedLo hClosedHi (W.matchedLevelChords C) hOut hIn

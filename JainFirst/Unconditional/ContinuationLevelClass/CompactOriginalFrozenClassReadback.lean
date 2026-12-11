@@ -81,7 +81,8 @@ theorem coefficientNodeClass_eq_original_payload
     X.trees.coefficientNodeClass (fun _ _ hz ↦ hz) (fun _ _ hz ↦ hz) i =
       (X.chosen.payload.terminal i).payload.frozenLabelledClass := by
   rw [OriginalRescaledMatchedBubbleTrees.coefficientNodeClass,coefficientLabels_same_pair]
-  exact frozenClass_eq_of_same_indexed_payload X.root_exact
+  exact frozenClass_eq_of_same_indexed_payload
+    (data := fun j : W.Site ↦ W.datum j.1) (site := fun j : W.Site ↦ j.2.val) X.root_exact
     X.trees.forest.bubble (fun j ↦ (X.chosen.payload.terminal j).payload) X.payload_exact i
 
 /-- The complete node sum stays in the original fixed labelled group. -/

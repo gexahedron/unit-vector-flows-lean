@@ -63,7 +63,8 @@ theorem exists_completed_state_with_root_junctions
   obtain ⟨final,hFinal,hState⟩ :=
     exists_complete_fixed_pair_cut_state F b hL hU hB X hNearest
       hCommon hParent extra hExtra
-  exact ⟨extra ∘ final,hExtra.comp hFinal,hRoot.refine final hFinal,hState⟩
+  exact ⟨extra ∘ final,hExtra.comp hFinal,
+    RootExteriorJunctions.refine X hRoot final hFinal,hState⟩
 
 end ContinuationBubbles.CompactOriginalAllSiteExtraction
 

@@ -1,0 +1,87 @@
+{
+  "schema": "b88d-compact-topology-third-root-refinement-source-derived-readiness-v1",
+  "status": "Source-derived candidate; no emitted ConstructedForest failure or compilation acceptance claimed",
+  "path": "JainFirst/Unconditional/ContinuationLevelClass/CompactOriginalConstructedForestConservation.lean",
+  "source_before": {
+    "git_blob": "75e3024ca1d9654f0cc7f36a2218fbf3c34e938d",
+    "sha256": "8cfdd77e0bbfe40d5e10aa724b73d07d6fbec89a3b33c93213f3394852914cb7",
+    "utf8_bytes": 6516,
+    "utf16_code_units": 6303,
+    "physical_lines": 121,
+    "split_lf_entries": 122
+  },
+  "source_after": {
+    "git_blob": "8a2ed3b331152e34b629151d57af33d3ef351e62",
+    "sha256": "12d0011dfb61296c69774b6be0b9571cd010159b9fbcb17539704d1b089ad410",
+    "utf8_bytes": 6545,
+    "utf16_code_units": 6332,
+    "physical_lines": 122,
+    "split_lf_entries": 123
+  },
+  "exact_edit": {
+    "before": "  exact ⟨extra ∘ final,hExtra.comp hFinal,hRoot.refine final hFinal,hState⟩",
+    "after": "  exact ⟨extra ∘ final,hExtra.comp hFinal,\n    RootExteriorJunctions.refine X hRoot final hFinal,hState⟩"
+  },
+  "preserved": {
+    "whole_file_forward_and_inverse": true,
+    "all_imports_options_variables": true,
+    "all_axiom_print_strings": true,
+    "original_maps_clocks_labels": true,
+    "no_new_hypotheses": true,
+    "no_new_declarations": true,
+    "no_scope_change": true
+  },
+  "public_headers": [
+    {
+      "name": "JainFirst.Unconditional.ContinuationBubbles.CompactOriginalAllSiteExtraction.exists_completed_state_with_root_junctions",
+      "full_header": "theorem exists_completed_state_with_root_junctions\n    (hL : CompactRemovalBraneAt L₀) (hU : CompactRemovalBraneAt L₁)\n    (hB : ∀ n,(u n).energy ≤ B)\n    (X : CompactOriginalAllSiteExtraction W)\n    (hNearest : NativeForestNearestRows X.trees.forest)\n    {commonClock : ℕ → ℕ} (hCommon : StrictMono commonClock)\n    (hParent : X.chosen.ParentExteriorJunctions X.trees.forest commonClock) :\n    ∃ τ : ℕ → ℕ,StrictMono τ ∧\n      X.RootExteriorJunctions (commonClock ∘ τ) ∧\n      Nonempty (CoefficientForestCutState (lo := L₀) (hi := L₁)\n        X.chosen.actual X.trees (fun _ ↦ Subset.rfl) (fun _ ↦ Subset.rfl)\n        (fun n ↦ (u n).atLower) (fun n ↦ (u n).atUpper)\n        Finset.univ (commonClock ∘ τ))",
+      "sha256": "e10d12f40c2b5166de971e73bb6bb79b2500ec81c0a0af7f631d04c22d5c20e0",
+      "before_line": 48,
+      "after_line": 48,
+      "unchanged": true
+    },
+    {
+      "name": "JainFirst.Unconditional.ContinuationLevelClass.compact_forest_class_conservation_of_parent_junctions",
+      "full_header": "theorem compact_forest_class_conservation_of_parent_junctions\n    (hL : CompactRemovalBraneAt L₀) (hU : CompactRemovalBraneAt L₁)\n    (hLLN : LimitLevelsComplete (ContinuationData.ofStripData Pminus)\n      (fun _ ↦ L₀) (fun _ ↦ L₁) Pminus Pminus L₀ L₁ L₀ L₁)\n    (hLLP : LimitLevelsComplete (ContinuationData.ofStripData Pplus)\n      (fun _ ↦ L₀) (fun _ ↦ L₁) Pplus Pplus L₀ L₁ L₀ L₁)\n    (hFinN : Finite (HamiltonianChord Pminus L₀ L₁))\n    (hFinP : Finite (HamiltonianChord Pplus L₀ L₁))\n    (hB : ∀ n,(u n).energy ≤ B)\n    (X : CompactOriginalAllSiteExtraction W)\n    (hNearest : NativeForestNearestRows X.trees.forest)\n    (C : MatchedLevelChain (compactForestSignedEnd Pminus Pplus)\n      (fun _ ↦ L₀) (fun _ ↦ L₁) (fun _ ↦ univ)\n      u W.ordered δc δe B χ W.centralPunctures W.centralLimit)\n    (hMatch : C.Matched)\n    {commonClock : ℕ → ℕ} (hCommon : StrictMono commonClock)\n    (hParent : X.chosen.ParentExteriorJunctions X.trees.forest commonClock) :\n    ∃ τ : ℕ → ℕ,StrictMono τ ∧\n      StrictMono (X.chosen.packing.subsequence ∘ (commonClock ∘ τ)) ∧\n      ∀ᶠ n in atTop,\n        (u (X.chosen.packing.subsequence (commonClock (τ n)))).polygonClass =\n          (∑ j : Fin (W.length+1),\n            if h : j = W.ordered.zeroIndex then C.central.strip.polygonClass\n            else (C.level ⟨j,h⟩).strip.polygonClass) +\n          X.trees.fixedPairBubbleClasses (fun _ ↦ rfl) (fun _ ↦ rfl)",
+      "sha256": "4798c66efcc4e03592f2203d5cf1d91c96147f74de1d1f0bc044b41a3d530aef",
+      "before_line": 77,
+      "after_line": 78,
+      "unchanged": true
+    }
+  ],
+  "private_declarations": 0,
+  "material_definitions": 0,
+  "direct_callee": {
+    "blob": "6a5c6bb0d908676063aec93271aad76e048e3dae",
+    "path": "JainFirst/Unconditional/ContinuationLevelClass/CompactOriginalCompleteFilledLevels.lean",
+    "explicit_owner_variable_line": 55,
+    "explicit_owner_variable": "variable (X : CompactOriginalAllSiteExtraction W)",
+    "full_decl": "theorem RootExteriorJunctions.refine {σ : ℕ → ℕ}\n    (h : X.RootExteriorJunctions σ) (τ : ℕ → ℕ) (hτ : StrictMono τ) :\n    X.RootExteriorJunctions (σ ∘ τ) := by\n  intro root ν hν probe rad hGrow hSlow hAt hStrip hExterior\n  exact h root (τ ∘ ν) (hτ.comp hν) probe rad\n    hGrow hSlow hAt hStrip hExterior",
+    "full_decl_sha256": "3f438b82dcda0b344dbe123d25e50cbf5440c3fe267febec73726fdba3f3e263",
+    "corrected_application": "RootExteriorJunctions.refine X hRoot final hFinal"
+  },
+  "analogous_actual_evidence": {
+    "packet": "3489d825a722ccf6a7fe3af0ea428104834ef70d",
+    "source": "24dc2bc8595664d8b47c0912dedc7cabe0395ac6",
+    "run": 48847050555,
+    "job": 150202207852,
+    "raw_sha256": "2549b1f8b1dd37bcb2d52000f325d1f5d364c91a7b560923db01cc942f07793f",
+    "owner_lines": [
+      2563,
+      2592
+    ],
+    "failed_source_line": 131,
+    "exact_prior_failure": "extra : ℕ → ℕ supplied where CompactActualForestPacking was expected",
+    "parent_certificate": {
+      "computed_blob": "bde6faa225dce3fcef67d0ce5a16b45c68352f23",
+      "sha256": "184cfd75257db7c5249c3e2243b07a130a00e7b548fc2908dc912ffd75364b96",
+      "explicit_owner": "variable (A : CompactActualForestPacking W)"
+    },
+    "normally_built_repaired_consumer": "da2983ff780ec965e86942fcdf33f4bce7410b87",
+    "later_normal_built_raw_line": 2549
+  },
+  "full_clock": "(commonClock ∘ extra) ∘ final, definitionally the returned commonClock ∘ (extra ∘ final)",
+  "source_readback_exact": true,
+  "no_ref_or_inventory_mutation": true,
+  "action_status": "Open"
+}
