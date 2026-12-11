@@ -1,0 +1,9 @@
+# Actual selected compact endpoint operator in the prescribed breaking frame
+
+This source-only proposal gives two concrete callers for the original negative and positive compact frame packages. Each caller receives the original selected autonomous member, source chart `C`, represented state `x`, full branes and fixed weight. It obtains one retained packet from the existing spectral/rate and arbitrary-Hamiltonian onto construction, then transports that same packet's completed operator to the literal `T.spliced.Tu`.
+
+The result includes the original packet's restricted realization and operator equality, its Fredholmness and onto property, both actual full-jet frame maps, the constructed L-infinity symbol, exact completed conjugacy and target Fredholmness/onto. Equality of the physical map transports only the type index of the given `Tu`; a private substitution proof preserves both its ambient matrix and its actual frame. Both chord anchors use the original full endpoint paths.
+
+This is an initial companion-packet construction for a prescribed transport. It does not upgrade an independently selected weak packet. The source index is retained as `P.linearization.index`; neither index one, a one-dimensional translation kernel, the existing phase's normalization nor a uniform inverse bound is inferred. Exact plane compatibility with the glued section still requires the original full-collar tangent certificates and the separately reviewed neck alignment.
+
+All seven prescribed-gauge owners and the retained-target chain remain separately compiler-pending. The new file is outside the frozen eight-root bundle and has no compiler, audit, production or controller activation. `PROVENANCE.json` gives the exact same-data construction, explicit remaining obligations and immutable primary source pins.
