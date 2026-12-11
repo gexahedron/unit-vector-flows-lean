@@ -321,7 +321,7 @@ theorem NegativeCompactFrames.exists_selectedCompact_prescribedEndpoint_operator
       (nativeTraceEndStageBrane hR₀ (Fact.out (p := R₀ < 1 / 8)) edge i)
       Qf Qr bf br c u δ T.flow T.spliced.Tu := by
   let _ : (Vertex).model.Boundaryless := inferInstanceAs (VertexModel).Boundaryless
-  let _ : IsManifold (Vertex).model ∞ (Vertex).carrier := (graphBranes_valid G φ _).1
+  let _ : IsManifold (Vertex).model ∞ (Vertex).carrier := (Floer.V4.graphBranes_valid G φ _).1
   let _ : (nativeTraceEndStageBrane hR₀ (Fact.out (p := R₀ < 1 / 8)) edge i).model.Boundaryless :=
     inferInstanceAs (nativeStageModel i.1).Boundaryless
   let _ : IsManifold (nativeTraceEndStageBrane hR₀ (Fact.out (p := R₀ < 1 / 8)) edge i).model ∞
@@ -373,7 +373,7 @@ theorem PositiveCompactFrames.exists_selectedCompact_prescribedEndpoint_operator
       (nativeTraceEndStageBrane hR₀ (Fact.out (p := R₀ < 1 / 8)) edge i)
       Qf Qr bf br c u δ T.flow T.spliced.Tu := by
   let _ : (Vertex).model.Boundaryless := inferInstanceAs (VertexModel).Boundaryless
-  let _ : IsManifold (Vertex).model ∞ (Vertex).carrier := (graphBranes_valid G φ _).1
+  let _ : IsManifold (Vertex).model ∞ (Vertex).carrier := (Floer.V4.graphBranes_valid G φ _).1
   let _ : (nativeTraceEndStageBrane hR₀ (Fact.out (p := R₀ < 1 / 8)) edge i).model.Boundaryless :=
     inferInstanceAs (nativeStageModel i.1).Boundaryless
   let _ : IsManifold (nativeTraceEndStageBrane hR₀ (Fact.out (p := R₀ < 1 / 8)) edge i).model ∞

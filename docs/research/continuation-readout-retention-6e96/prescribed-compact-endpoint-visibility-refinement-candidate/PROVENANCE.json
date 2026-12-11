@@ -1,6 +1,6 @@
 {
   "schema": "selected-compact-prescribed-endpoint-visibility-refinement/v1",
-  "status": "Prospective source visibility refinement; no reproduced compiler diagnostic or compiler acceptance",
+  "status": "Prospective source visibility and exact theorem-name refinements; no reproduced compiler diagnostic or compiler acceptance",
   "parent": {
     "commit": "8a69e1fd07883091ca558fe468b9b6d68133f576",
     "tree": "eb6323e43443cba076bf89e64458b9c2e53875b9",
@@ -15,18 +15,18 @@
   },
   "revised": {
     "path": "JainFirst/Pairwise/NativeSelectedCompactPrescribedEndpointOperator.lean",
-    "bytes": 21850,
-    "sha256": "4c0cc7cfd8be3095cb6ea2c799b96624f3c2a00f2cfdb545523a3348699b2019",
-    "git_blob": "317116844d6320590548ec39e166930ff2b934cf"
+    "bytes": 21868,
+    "sha256": "c006cbe3eae35424e6af9f9eb07535a50af23e534a14468829f1862fa19d3598",
+    "git_blob": "8a1a3310f92ba862d2943efb1eefe3cfe2a41c0a"
   },
   "change": {
     "added_line": "import all JainFirst.NativeInterface.V2.Application",
     "after": "import all JainFirst.Floer.ContinuationCore",
-    "groups": 1,
-    "positions": 1,
-    "all_original_bytes_unchanged": true,
+    "groups": 2,
+    "positions": 3,
     "whole_inverse": true,
-    "written_contracts_proofs_binders_options_instances_unchanged": true
+    "written_contracts_binders_options_instances_unchanged": true,
+    "proof_changes": "Only two explicit references to the already intended Floer.V4.graphBranes_valid theorem; all other proof bytes unchanged."
   },
   "findings": [
     {
@@ -58,6 +58,12 @@
       "status": "No source change needed",
       "primary": "JainFirst/Pairwise/StageBraneGeometry.lean",
       "evidence": "StageBraneGeometry has @[expose] public noncomputable section at line16. nativeStageModel is the abbreviation at38; nativeStageBrane at283 sets exactly that model and NativeStageCarrier. The upper-model Boundaryless reduction is therefore exposed."
+    },
+    {
+      "topic": "Named graph-brane validity theorem",
+      "status": "Explicit qualification at two proof-only sites",
+      "primary": "JainFirst/Floer/V4/PairExistence/GraphLagrangians.lean",
+      "evidence": "Floer.V4.graphBranes_valid at line189 has the direct Valid conclusion, constructed from graphLagrangianObligation. NativeInterface.V2.graphBranes_valid instead takes an explicit GraphLagrangianObligation before the label. Both namespaces are open in the caller. Qualifying the direct theorem matches EndpointTargets and removes reliance on expected-type overload resolution; no new geometric premise is introduced. This is a prospective resolution refinement, not a claim that the prior source was compiled or necessarily failed."
     }
   ],
   "source_preservation": {
@@ -106,17 +112,34 @@
       "bytes": 9903,
       "sha256": "ed0b9198025c02404f1ba7df8b8916f0c98a8036935e8100020b387dfff7cade",
       "git_blob": "4a5a0102695d8f4ce6aa4b0c8f1ddcb1350ab4fe"
+    },
+    {
+      "ref": "87902d293203e075fdf8d377aa7db3c0acc51da7",
+      "path": "JainFirst/Floer/V4/PairExistence/GraphLagrangians.lean",
+      "bytes": 9720,
+      "sha256": "c6252aaeadf049a211c54a569454576cc9a73484ceace3176cca13128b087bb4",
+      "git_blob": "90dcfb4992fa3f614a7ca658e8ae437cc3537b9c"
     }
   ],
   "prior_mathematical_scope": "The complete original13-pin source provenance at8a69 remains the mathematical dependency record. This successor changes only visibility; the seven-owner prescribed transport bundle is untouched, as are the separately pending retained-target owners.",
   "validation": {
     "source_full_read": true,
     "exact_forward_inverse": true,
-    "full_original_statement_and_proof_tail_byte_identity": true,
     "native_execution": false,
     "Lean_execution": false,
     "production_edits": false,
     "workflow_activation": false,
-    "whole_action": "Open"
+    "whole_action": "Open",
+    "full_original_statement_tail_after_name_reversal_identity": true
+  },
+  "visibility_parent": {
+    "commit": "2773a2902c7d57918fae924b6c5517e46acd3be2",
+    "tree": "3e5662db05534b099825819bbdf5e86c16a474ee",
+    "source": {
+      "bytes": 21850,
+      "sha256": "4c0cc7cfd8be3095cb6ea2c799b96624f3c2a00f2cfdb545523a3348699b2019",
+      "git_blob": "317116844d6320590548ec39e166930ff2b934cf"
+    },
+    "scope": "Prior one-import source remains immutable at2773. This successor qualifies only two proof references; all public statements are unchanged."
   }
 }
