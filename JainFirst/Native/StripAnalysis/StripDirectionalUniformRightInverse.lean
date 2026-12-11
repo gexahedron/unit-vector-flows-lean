@@ -32,10 +32,16 @@ identity, with the symbol and trace planes fixed. -/
 theorem continuous_stripJetOperator_directional_slope
     (P : Planes) (p : ℝ≥0∞) [Fact (1 ≤ p)] (A : Symbol) :
     Continuous (fun α : ℝ ↦ stripJetOperator 0 P p (stripDirectionalSymbol A α)) := by
-  simpa only [stripJetOperator_directional_eq_sub] using
-    (continuous_const.sub (continuous_id.smul continuous_const) :
-      Continuous (fun α : ℝ ↦
-        stripJetOperator 0 P p A - α • stripGrowingValueL 0 P p))
+  have hBase : Continuous (fun _ : ℝ ↦ stripJetOperator 0 P p A) :=
+    continuous_const
+  have hGrowing : Continuous (fun _ : ℝ ↦ stripGrowingValueL 0 P p) :=
+    continuous_const
+  have hSlope : Continuous (fun α : ℝ ↦ α • stripGrowingValueL 0 P p) :=
+    continuous_id.smul hGrowing
+  have hAffine : Continuous (fun α : ℝ ↦
+      stripJetOperator 0 P p A - α • stripGrowingValueL 0 P p) :=
+    hBase.sub hSlope
+  simpa only [stripJetOperator_directional_eq_sub] using hAffine
 
 /-- One bound works at every slope in the unchanged interval, for the
 literal directional operator on the same native completion and planes.
