@@ -1,0 +1,223 @@
+{
+  "schema": "relative-parameter-fredholm-selected-identity-visibility-review/v1",
+  "decision": "independently source accepted; compiler and full fresh output acceptance pending",
+  "reviewed_at_utc": "2026-12-10 22:39:54 UTC",
+  "candidate": "27c8d2d6d9324f68a64a100d88e7b35532c49afb",
+  "tree": "8a20a514f085c0deb2493fa76ac4874046e9c214",
+  "sole_parent": "76346cdf54ba0aabcb6d44825fd600c2ab84a3be",
+  "path": "JainFirst/Unconditional/RelativeIdentityRegularity/SelectedIdentityAdoption.lean",
+  "before": {
+    "git_blob": "cd41906534243e33ea4d155ec28f20edc8031845",
+    "bytes": 26570,
+    "sha256": "5f970e352beeeb57d31a0e4dae888911261abc277659ba7a58bdbafed968f4c9"
+  },
+  "after": {
+    "git_blob": "6277c8c484c2daef37df704d92ce4118f86fb28a",
+    "bytes": 26569,
+    "sha256": "2e9537140af47092bdb7230265843dfb94fc3e8eea1530ebb329d27ac06b68d5"
+  },
+  "exact_delta": {
+    "old_blob": "cd41906534243e33ea4d155ec28f20edc8031845",
+    "new_blob": "6277c8c484c2daef37df704d92ce4118f86fb28a",
+    "whole_file_inverse_exact": true,
+    "instance_values_and_types_unchanged": true,
+    "local_activation_preserved": true,
+    "public_heads_and_record_fields_unchanged": true,
+    "new_premises": 0,
+    "removed_premises": 0,
+    "rename_preserves_position_and_type": true,
+    "public_binder_name_change": {
+      "theorem": "genericChosen",
+      "old": "hδ",
+      "new": "_hδ"
+    },
+    "manifest_and_audit_unchanged": true
+  },
+  "visibility": {
+    "declarations": [
+      "identityFredholmFeatureNormedSpace",
+      "identityFredholmDerivativeNormedSpace",
+      "identityFredholmJetNormedSpace"
+    ],
+    "change": "private local instance to public local instance",
+    "canonical_types_and_values_byte_identical": true,
+    "instance_activation_remains_local": true,
+    "reason": "The actual compiler rejects direct access to the private derivative/Jet providers from the already-public Module aliases. Feature visibility is the same necessary provider-chain adjustment when the derivative and Jet NormedSpace declarations are public.",
+    "no_new_scalar_structure_or_analytic_assumption": true
+  },
+  "premise": {
+    "theorem": "genericChosen",
+    "type": "0 ≤ δ",
+    "original_name": "hδ",
+    "new_name": "_hδ",
+    "retained": true,
+    "original_position_preserved": true,
+    "proof_delta": "clear hδ becomes clear _hδ; all remaining proof text is byte-identical",
+    "global_linter_option_added": false
+  },
+  "caller_inventory": {
+    "method": "Complete read-only git grep -n -w genericChosen at immutable763 across *.lean, with GIT_NO_LAZY_FETCH=1; exit0; archived documentation candidates separated from active JainFirst modules.",
+    "active_declarations": 1,
+    "active_callers": 2,
+    "active_audit_references": 2,
+    "all_calls_positional": true,
+    "complete_call_contexts": [
+      {
+        "path": "JainFirst/Pairwise/NativeRelativeContinuationSectionMovingSelectedAttachment.lean",
+        "lines": [
+          {
+            "number": 178,
+            "text": "      (contDiff_cylindricalTestProfile (WB).H ((WB).C + 1)) δ)"
+          },
+          {
+            "number": 179,
+            "text": "    (incoming : EdgeMemberSpectralRateWeight hQ W s"
+          },
+          {
+            "number": 180,
+            "text": "      (contDiff_cylindricalTestProfile (WB).H (-(WB).C - 2)) δ) :"
+          },
+          {
+            "number": 181,
+            "text": "    RetainedMovingNativeSectionAt hQ W s p b"
+          },
+          {
+            "number": 182,
+            "text": "      Kplus Kminus bplus bminus p₀ u δ := by"
+          },
+          {
+            "number": 183,
+            "text": "  obtain ⟨P⟩ := genericChosen hQ W s p b"
+          },
+          {
+            "number": 184,
+            "text": "    Kplus Kminus bplus bminus p₀ u hδ outgoing incoming"
+          },
+          {
+            "number": 185,
+            "text": "  exact ⟨P.reference,P.sectionMap,P.stateDerivative,P.parameterDerivative,P.properties⟩"
+          },
+          {
+            "number": 186,
+            "text": ""
+          },
+          {
+            "number": 187,
+            "text": "variable {δ : ℝ} (S : RetainedSelectionWindows hQ W p δ)"
+          },
+          {
+            "number": 188,
+            "text": "  (hStage : SelectedStageParameterRegular hQ W S s b)"
+          }
+        ]
+      },
+      {
+        "path": "JainFirst/Unconditional/RelativeIdentityRegularity/SelectedIdentityAdoption.lean",
+        "lines": [
+          {
+            "number": 377,
+            "text": "  rcases p₀ with ⟨τ,c⟩"
+          },
+          {
+            "number": 378,
+            "text": "  by_cases hτ : τ = 0"
+          },
+          {
+            "number": 379,
+            "text": "  · subst τ"
+          },
+          {
+            "number": 380,
+            "text": "    obtain ⟨P,hP⟩ :="
+          },
+          {
+            "number": 381,
+            "text": "      zeroChosen hQ W s p b Kplus Kminus bplus bminus c u sel hReg hδ"
+          },
+          {
+            "number": 382,
+            "text": "    exact ⟨P,fun _ ↦ hP⟩"
+          },
+          {
+            "number": 383,
+            "text": "  · obtain ⟨P⟩ :="
+          },
+          {
+            "number": 384,
+            "text": "      genericChosen hQ W s p b Kplus Kminus bplus bminus (τ,c) u"
+          },
+          {
+            "number": 385,
+            "text": "        hδ outgoing incoming"
+          },
+          {
+            "number": 386,
+            "text": "    exact ⟨P,fun h ↦ (hτ h).elim⟩"
+          },
+          {
+            "number": 387,
+            "text": ""
+          },
+          {
+            "number": 388,
+            "text": "/-- Transport the original profile equality, retaining exactly S.outSelect"
+          },
+          {
+            "number": 389,
+            "text": "or S.inSelect, including its original radius and limit. -/"
+          },
+          {
+            "number": 390,
+            "text": "theorem exists_startingProfileRegular {δ : ℝ}"
+          },
+          {
+            "number": 391,
+            "text": "    (S : RetainedSelectionWindows hQ W p δ)"
+          }
+        ]
+      }
+    ],
+    "archived_documentation_matches": 8,
+    "no_existing_named_hdelta_call_found": true
+  },
+  "actual_diagnostics": {
+    "run": 48659997632,
+    "attempt": 1,
+    "job": 149558040694,
+    "workflow_checkout": "cb18358d3f78ed2cba31d4d5fd7fcca33b2d49bb",
+    "diagnostic_artifact": 16463841870,
+    "packet_sha256": "2f6138ce9b09d2e19ce0a69546fb820df1811b6b12deb937fe8a9e2d8fb9b5fc",
+    "messages": [
+      "107:3 private identityFredholmDerivativeNormedSpace cannot be accessed from this public declaration",
+      "109:3 private identityFredholmJetNormedSpace cannot be accessed from this public declaration",
+      "111:55 ContinuousLinearMap.finiteDimensional Module mismatch following the failed provider aliases",
+      "211:31 original nonnegative-weight binder name is unused"
+    ],
+    "contexts_reported_truncated": false
+  },
+  "mathematical_contract": {
+    "NativeSectionChosen_record_fields_and_all_nine_native_properties_unchanged": true,
+    "stateFredholm_constructed_from_existing_same_reference_Fredholm_supplier_unchanged": true,
+    "zero_identity_certificate_transfer_unchanged": true,
+    "active_selection_and_original_endpoint_chords_members_unchanged": true,
+    "weight_boundary_tracks_and_Hilbert_pair_unchanged": true,
+    "positive_neck_same_coefficient_packet_attachment_unmodified": true,
+    "new_premises": 0,
+    "removed_premises": 0,
+    "new_axioms": 0,
+    "new_mathematical_declarations": 0,
+    "public_theorem_names_unchanged": true
+  },
+  "audit_coverage": {
+    "origin": "JainFirst.Unconditional.RelativeIdentityRegularity.SelectedIdentityAdoption",
+    "audit": "JainFirst.Unconditional.RelativeContinuationFredholm.MovingRegularAttachmentAudit",
+    "mechanism": "Exhaustive actual-origin/private/generated enumeration; provider visibility changes alter actual names rather than the static required-head list.",
+    "roots": 43,
+    "audits": 6,
+    "required_checks": 70,
+    "distinct_required_heads": 67,
+    "selected_definition_bodies": 3,
+    "manifest_audit_and_options_byte_identical": true
+  },
+  "limitation": "The exact private-access errors and unused-name warning justify these edits. Disappearance of the subsequent finite-dimensional Module mismatch remains an actual future compiler question; this source review does not assert successful elaboration. No Lean process or producer was run by this reviewer."
+}

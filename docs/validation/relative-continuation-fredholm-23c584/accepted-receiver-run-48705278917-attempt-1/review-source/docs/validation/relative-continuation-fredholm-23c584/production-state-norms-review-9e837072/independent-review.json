@@ -1,0 +1,139 @@
+{
+  "schema": "fredholm-production-canonical-norms-independent-review-v1",
+  "reviewed_on": "2026-12-10",
+  "verdict": "source-and-contract-accepted-as-uncompiled-candidate",
+  "candidate": "9e8370722271788f8b6fcf9faa491846ec8f10b2",
+  "tree": "81829dc41929cc9111cbd2df63c484c9e7366acb",
+  "sole_parent": "3407bd78eb57402ce7494bef59ce6c4c443e9353",
+  "changed_file": "JainFirst/Unconditional/RelativeContinuationFredholm/MovingProduction.lean",
+  "before": {
+    "bytes": 13323,
+    "git_blob": "3b413a383057935e9c6c2554f8203edf045a75f7",
+    "sha256": "affbcf8d929c79f0c1b2e7cfcfc39376d2d39bb7616df6acf77a3cd82d8165b9"
+  },
+  "after": {
+    "bytes": 14407,
+    "git_blob": "e2b3d49a2f36c632689d661e701c2edb4eba75b4",
+    "sha256": "40f0588cfd6340f30f9fc166834a5ff5d19e358edd36744e1285844270a85769"
+  },
+  "complete_remote_delta": {
+    "commits": 1,
+    "changed_files": 1,
+    "status": "modified"
+  },
+  "byte_checks": {
+    "removing_only_three_instance_block_and_diagnostics_recovers_whole_original_file": true,
+    "complete_public_theorem_header_and_proof_unchanged": true,
+    "all_imports_unchanged": true,
+    "all_original_hypothesis_types_and_binder_order_unchanged": true,
+    "maxHeartbeats": 17000000,
+    "synthInstance_maxHeartbeats": 240000
+  },
+  "new_definitions": [
+    {
+      "name": "relativeProductionStateNormedSpace",
+      "domain": "StripW1p weight boundaryPlanes 4",
+      "value": "Submodule.normedSpace (𝕜 := ℝ) (R := ℝ) (StripW1p weight boundaryPlanes 4)",
+      "effect": "A local name for the original restricted scalar structure; no new geometric or analytic premise."
+    },
+    {
+      "name": "relativeProductionStateParameterNormedSpace",
+      "domain": "StripW1p weight boundaryPlanes 4 × Parameter",
+      "value": "Prod.normedSpace",
+      "effect": "The original product scalar structure on state plus the real neck and two Hilbert parameter coordinates."
+    },
+    {
+      "name": "relativeProductionStateNeckNormedSpace",
+      "domain": "StripW1p weight boundaryPlanes 4 × ℝ",
+      "value": "Prod.normedSpace",
+      "effect": "The original product scalar structure on the already-present state-plus-real-neck derivative domain."
+    }
+  ],
+  "value_preservation": {
+    "canonical_only": true,
+    "activation": "local",
+    "definition_visibility": "public through the existing exposed public noncomputable section",
+    "supplier_path": "JainFirst/Pairwise/NativeRelativeContinuationSectionMovingAttachment.lean",
+    "supplier_blob": "ae95ac4149ed370a9b7e77589761ff67eb75a1ee",
+    "supplier_evidence": "Existing movingAttachmentStateNormedSpace and movingAttachmentStateParameterNormedSpace use the exact same Submodule.normedSpace and Prod.normedSpace values. The new third alias applies the same product construction to the theorem's existing real-neck domain.",
+    "explicit_public_smoothness_structure": "The theorem already explicitly supplies Submodule.normedSpace followed by Prod.normedSpace in its @ContDiffOn clause. The aliases make these same canonical values available throughout the rest of the statement."
+  },
+  "mathematical_contract": {
+    "theorem": "JainFirst.Unconditional.RelativeContinuationFredholm.exists_actualRelativeMovingSection_fredholm",
+    "same_C_G_F_hG_hF": true,
+    "same_weight_delta": true,
+    "same_full_chords_and_original_families": true,
+    "same_completed_state": "StripW1p δ C.planes 4",
+    "same_codomain": "StripLp (E := Fibre) 4",
+    "actual_state_operator": "The exact C.tube.spatialLinearization of frozen G/F from the same existential reference packet.",
+    "actual_neck_operator": "fderiv ℝ of q ↦ Ψ(q.1,(q.2,p₀.2)); the original Hilbert pair p₀.2 stays fixed.",
+    "no_extra_Fredholm_premise": true,
+    "no_zero_Hamiltonian_substitution_of_actual_translated_family": true,
+    "no_reselection_or_reference_identification": true,
+    "assembly_basis": {
+      "raw_state_operator_path": "JainFirst/Unconditional/RelativeContinuationFredholm/RawSection.lean",
+      "raw_state_operator_blob": "7080d5d067373a653894081c12b884ef64374bee",
+      "fact": "Meta.stateOperator unfolds literally to the public L because Meta contains the same background/domain/frozen G/F and smoothness proofs.",
+      "geometric_supplier_path": "JainFirst/Pairwise/NativeRelativeContinuationSectionMoving.lean",
+      "geometric_supplier_blob": "eedb393cb9953791699cb0e2708baa990114b11e",
+      "fact2": "moving_geometricDerivative_isFredholm identifies the actual fixed-p₀.2 neck derivative and applies the finite-dimensional real-column result to that same L."
+    }
+  },
+  "diagnostics_option": {
+    "change": "set_option diagnostics true",
+    "effect": "Collection/reporting of elaborator/kernel diagnostic counters and optional proof statistics via logInfo.",
+    "no_heartbeat_or_synthesis_limit_change": true,
+    "no_linter_suppression": true,
+    "primary_source_context": "Supplied exact Lean 4.36 runtime source; runtime compiler SHA remains db7f559d05795e7af52e42bc966c90240a39dcb9712161c54c97afa546e20c00.",
+    "sources": [
+      {
+        "path": "Lean/CoreM.lean",
+        "git_blob": "bd521cb0b878d111a0a7c5c29d0a01fdc3772aea",
+        "sha256": "d73fb229b840ac4311a740f971dfb68de90e27a200aa04d9bd8c3b39daf3d480",
+        "read": "diagnostics Bool registration and separate resource-limit registration; isDiagnosticsEnabled"
+      },
+      {
+        "path": "Lean/Meta/Diagnostics.lean",
+        "git_blob": "8536d46c81400029caf2d4fb084353beb5d59a8b",
+        "sha256": "3d6309e4c641d951468b0e9891b046738f5ce9299c7ae7b985f2f1cf322f5030",
+        "read": "reportDiag builds counter summaries, emits logInfo and resets diagnostic state"
+      },
+      {
+        "path": "Lean/Elab/PreDefinition/Basic.lean",
+        "git_blob": "e6c592b64d5bc9a76de33518c22f31b56ac340a2",
+        "sha256": "44501571eeb51e3104469864f568f7fad02f66a5fea9e1ae94b9500fc249cb74",
+        "read": "reportTheoremDiag emits proof statistics via logInfo"
+      }
+    ]
+  },
+  "audit_coverage": {
+    "path": "JainFirst/Unconditional/RelativeContinuationFredholm/MovingAudit.lean",
+    "git_blob": "6292ca53b6194e1f56ade62f43c40d12f41fc99a",
+    "unchanged": true,
+    "actual_origin": "JainFirst.Unconditional.RelativeContinuationFredholm.MovingProduction",
+    "required_public_head": "JainFirst.Unconditional.RelativeContinuationFredholm.exists_actualRelativeMovingSection_fredholm",
+    "coverage": "Direct public import plus import-all; enumeration of every declaration by actual originating module; recursive collectAxioms for every name, including generated/private declarations. All three new aliases are therefore in scope without adding a required-head entry.",
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "declaration_count": "Dynamic; no prior declaration count is frozen.",
+    "unchanged_total_roots": 43,
+    "unchanged_total_audits": 6
+  },
+  "limitations": [
+    "No local Lean run reached the theorem/header boundary; the externally killed import probe supplies no success or timeout-repair evidence.",
+    "This review does not assert that the aliases resolve the timeout or that the candidate compiles.",
+    "Final elaborated type and all actual-origin declarations must be checked by the existing exact-source fresh gate and complete audit evidence.",
+    "No new hypothesis, dependency, memory/heartbeat budget, linter policy or audit framework is introduced.",
+    "The target action remains Open and compiler-pending."
+  ],
+  "reviewer_actions": {
+    "source_edits": false,
+    "lean_execution": false,
+    "tests": false,
+    "workflow_triggers": false
+  },
+  "proof_acceptance": false
+}

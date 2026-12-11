@@ -1,0 +1,162 @@
+{
+  "review_id": "retained-selection-contract-830f",
+  "reviewer": "/root/equation_transport",
+  "date": "2026-12-09",
+  "scope": "Independent semantic acceptance review of the exact retained-family contract; no source, selector, or blueprint changes and no Lean execution.",
+  "verdict": "The explicit coherent projection is a permitted once-chosen retained family under the current upstream exception. No additional equality to, replacement of, or continuity proof for the old arbitrary selector is needed to satisfy this continuity action. All subsequent combined consumers must use the exact projected family.",
+  "compiler_status": "This review is not compiler evidence. Final acceptance still requires the source-bound strict/fresh/audit gates managed by the parent; no result of those gates is inferred here.",
+  "repository_head_at_review": "054935b9013b735650ef02c839026e3c6024fa95",
+  "source_sha256": {
+    "JainFirst/Unconditional/ContinuationEquationContinuity/original-action.json": "596ef6ffcc1cc9c77b72c3e91129651fa7dedb81b4dcab45ea4526223d4fc287",
+    "JainFirst/Unconditional/ContinuationEquationContinuity/Retained.lean": "cb07ce0f525010d82acb61653d4a2b7c3930968b1726fe2235fb7521fc5dd9cc",
+    "JainFirst/Unconditional/ContinuationBreakingFrames/Paper.lean": "3e6b137d1954fb301e3a1480b8c6a5383a56b214023326625dae8136c8314dbd",
+    "JainFirst/Unconditional/ContinuationBreakingNonlinear/Paper.lean": "b4e7a3c42ffe60b3b515b07f7f71d7719cc815409c7683365e55acabe7124c6c",
+    "JainFirst/Unconditional/ContinuationBreakingNonlinear/Classes.lean": "bea6bfc0022b8fd9563e66731d36bfa4ccd5818a6dfe4914ca9537056a251f8d",
+    "JainFirst/Unconditional/ContinuationBreakingTraces/Paper.lean": "662342c601d308bf229f28b383a9a3e5158b545389aa7bdadd0e96bb6eb415a4",
+    "JainFirst/Unconditional/ContinuationBreakingZeroReadback/Paper.lean": "e7874a91ee92cb9253e45b32fec8586faa1d8986c2630563cbf4d192ff30b6b0",
+    "blueprint/milestones.json": "a961bd6202dd65dea6f00caaff9bf344636b43cdfeabfd404e24748082cc2598"
+  },
+  "contract_records": {
+    "continuation-maps--breaking-preglue": {
+      "canonical_json_sha256": "7d9f76a36afa33c750f26a3935dd3edd51d4b201008945c86ec02a397c8fe823",
+      "status": "proved",
+      "statement": "For every required selected continuation problem and allowed breaking b, choose once boundary-compatible chord-flow coordinates at its matched full chord and a smooth cutoff. For all sufficiently large R these define a continuous compactified preglue U_b,R with the original outer chords and boundary conditions, equal to the fixed K-component w on its central region and to u(s+R,t) at a negative breaking or u(s-R,t) at a positive breaking beyond the splice. The splice lies entirely in K's identical autonomous end collar; off it the map solves K's equation.",
+      "assumptions": "Use the required selected comparison problems and retained data specified in continuation-analysis--end-window-passage: in Lean, every problem of the type PaperContinuation (the nine constructors on which continuation-regularity selects) and every member of its stored family, the selected regular member included. Fix a breaking b: a K-strip w matched, at its negative or positive exact collar, with a fixed representative u of an autonomous endpoint strip. Only u is translated. The construction is proved for every matched pair: every K-strip w whose output (negative) or input (positive) chord is a chord x of the exact end datum with the collar boundary sets, and every strip u of that end datum matched at x. It therefore holds for every allowed breaking; index zero of w, index one, nonstationarity and isolation of the class of u are not used and are carried by the consumers. The coordinates are chosen from the end datum, its boundary sets and the matched chord alone, before w, u and R; they accommodate the full time-dependent matched chord and both boundary branes through the Hamiltonian flow of the end datum and ONE chart at the chord start, and no chart is assumed to cover the chord. The retained coordinates are, per constructor: stageCoordinates (ordinary); stageCoordinatesOn at the support identification compactIncoming_support_eq (the ordinary end of the incoming constructors); cylCompactCoordinates at paperEnd hQ i (physical ends) and at the end certificate of hQ p i (selected ends); cylFinalCoordinates (final ends); movingCollarCoordinates at chordStart and chordFinish (selected moving). A consumer must use exactly these: re-deriving coordinates gives a different family. The cutoff is the fixed TauCeti pregluingCutoff. The retained family is negativeBreakingPreglue / positiveBreakingPreglue at those coordinates, w and u, one compactified map for every R; only its values for R at or beyond the threshold carry information; the threshold R₀ ≥ 4 is existential and may be increased without reselecting anything. Continuity in R and bounds uniform in R are not part of this action. Use the one retained preglue, frames, phase and correction family throughout."
+    },
+    "continuation-maps--breaking-uniform-frames": {
+      "canonical_json_sha256": "d367aa46652322b14b2642d08a6b971e20eb9f40116bf9209ea0fac8be8e5157",
+      "status": "proved",
+      "statement": "For each allowed breaking, retain one family of boundary-compatible spatial tubes and framed physical sections F_b,R about the preglues, with tube radius and background bounds fixed before R. The source is the published StripW1p δ planes 4 on the original s-coordinate and the target is StripLp 4; on smooth states the section is exp(δ|s|) times the framed original K residual. The full endpoint paths and physical boundary tracks are those of K.",
+      "assumptions": "Retain the selected problem and allowed breaking b specified in continuation-maps--breaking-preglue, the original δ, and the same preglue, frames, phase and correction family; only thresholds may increase. The weight is centred at the fixed original s=0, as in RetainedNativeChart.physical_residual. Any alternative neck-dependent norm requires proved transport back to this completion; no such equivalence is assumed. The theorem holds for every δ ≥ 0; consumers instantiate it at the original retained weight. One admissible family is retained per breaking; its member at each neck length is a per-R choice and no continuity in R is asserted (continuation-maps--breaking-equation-continuity may re-select a neck-continuous member of the same admissible types). For the selected moving problem the retained frame is that of the planar-gauge pullback of the preglue, read through the published physical readout. The same chosen family is used in the continuity, inverse and nonlinear estimates."
+    },
+    "continuation-maps--breaking-equation-continuity": {
+      "canonical_json_sha256": "136a1a1ac76b872332c64114533dbc59775827ff94a837302248c80de80a7850",
+      "status": "open",
+      "statement": "For each allowed breaking and each base neck a, the same retained tube/section family admits local bounded source and target trivializations g_a,R and h_a,R, equal to the identity at a, in which the physical tube readout is continuous in the native compactified-map topology and h_a,R⁻¹ F_b,R g_a,R varies continuously in C¹ on a fixed source ball. The trivializations preserve the boundary trace spaces and the original weight, with fibre maps, inverses and first source derivatives continuous in the bounded-function norm.",
+      "assumptions": "Retain the selected problem and allowed breaking b specified in continuation-maps--breaking-preglue, the original δ, and the same preglue, frames, phase and correction family; only thresholds may increase."
+    },
+    "continuation-maps--breaking-nonlinear-remainder": {
+      "canonical_json_sha256": "67b10265847fcceb077617b3d1d7a410888ac801e9ab0f8a27f3352c2375d2ec",
+      "status": "proved",
+      "statement": "For each required selected K there are ρ>0 and C≥0 such that, for every allowed breaking b and sufficiently large R, the retained section F_b,R is defined on the closed source ball of radius ρ and its remainder N_b,R(x)=F_b,R(x)-F_b,R(0)-DF_b,R(0)x satisfies ‖N_b,R(x)-N_b,R(y)‖≤C(‖x‖+‖y‖)‖x-y‖ there. The constants are uniform over the finite retained breaking carrier and neck lengths.",
+      "assumptions": "Retain the selected problem and allowed breaking b specified in continuation-maps--breaking-preglue, the original δ, and the same preglue, frames, phase and correction family; only thresholds may increase. Norms and value readout are those of breaking-uniform-frames. This is a theorem for the actual retained tubes and physical coefficients, not for arbitrary nonlinear tubes controlled only by their centre first jets. Uniformity over the carrier is proved in this form: for every finite set of matched pairs (w, u) of one member, negative and positive breakings together, there are one ρ > 0, one C ≥ 0 and one neck threshold. The per-pair ρ and C are named functions of that pair's fixed coefficient data of breaking-uniform-frames and of δ, hence independent of R. The finiteness of the retained breaking carrier is continuation-maps--breaking-carrier-finite, and the consumers instantiate it. Uniformity across several problems or members is not part of this action. The estimate holds for every δ ≥ 0 and for every member of the admissible frame types, so also for a neck-continuous member re-selected by continuation-maps--breaking-equation-continuity, with that member's constants."
+    },
+    "continuation-maps--breaking-phase-slice": {
+      "canonical_json_sha256": "a907a1ff0683e74b082be337ddba7db2815eeaac760d11f3cdfecb4ec66d930f",
+      "status": "open",
+      "statement": "For every allowed breaking b of a required continuation problem, with end level u, there are, fixed before the neck length, a physical phase of u — a smooth covector field β along u, compactly supported in the open strip, with ∫β(∂_s u)=1, defining through the tubular coordinates of u a continuous phase Φ on strip maps near u — and a neck N such that for every R≥N there is a nonzero continuous linear functional λ_R on the source of the retained restored equation: for every state in its coordinate region, Φ of its map translated back by the shift of u, by −R at the negative end or +R at the positive end, equals λ_R of the state. The kernel K_R is closed of codimension one, and λ_R composed with the local gauges of continuation-maps--breaking-equation-continuity varies continuously in the dual norm.",
+      "assumptions": "Retain the selected problem and allowed breaking b specified in continuation-maps--breaking-preglue, the original δ, and the same preglue, frames, phase and correction family; only thresholds may increase."
+    },
+    "continuation-maps--breaking-sliced-inverse": {
+      "canonical_json_sha256": "2864db05ccabb7e6a4a81d22c92c67a05e90ec24aee9f465155c7ace24fba22d",
+      "status": "open",
+      "statement": "There are one bound M > 0 and one neck N′, common to the finite carriers of allowed breakings of all required continuation problems, such that for every allowed breaking b and every R ≥ N′ the derivative at the centre of the retained restored completed continuation equation of b at R, restricted to the one-phase slice K_R of continuation-maps--breaking-phase-slice, is an isomorphism of K_R onto the L⁴ target with inverse of norm at most M.",
+      "assumptions": "Retain the selected problem and allowed breaking b specified in continuation-maps--breaking-preglue, the original δ, and the same preglue, frames, phase and correction family; only thresholds may increase. Use the original endpoint operator at the same δ and prove its compatibility with the spliced operator. The K-component is regular of index zero; the endpoint component is regular of index one with geometric translation kernel. mixed-regularity--hamiltonian-chart-transfer proves onto-ness only, and cylindrical-test-curves--selection-conjugacy is directional; neither supplies an unproved index or arbitrary inverse conjugacy."
+    },
+    "continuation-maps--breaking-coherent-corrections": {
+      "canonical_json_sha256": "34b6e304dfa037a8c85ba3e1e6ced8571aedc2fae77514f42a40190f7a4c2423",
+      "status": "open",
+      "statement": "There is one choice, made once — the coherent continuation correction family C — of a rate κ > 0, a bound M > 0, a constant C₀ ≥ 0, a radius r > 0 and a neck threshold N, common to the finite carriers of allowed breakings of all required continuation problems, and for every allowed breaking b and every R ≥ N of the inverse Q_{b,R} of continuation-maps--breaking-sliced-inverse and a zero x_{b,R} of the retained restored completed continuation equation of b at R, such that: the closed ball of radius r lies in the coordinate region of the tube, x_{b,R} lies in that ball and in the one-phase slice, ‖x_{b,R}‖ ≤ C₀·e^{−κR}, x_{b,R} is the only zero of the equation in that ball and that slice, and for every base neck a ≥ N the points g_{a,R}⁻¹x_{b,R} of the fixed source at a depend continuously on R near a.",
+      "assumptions": "Retain the selected problem and allowed breaking b specified in continuation-maps--breaking-preglue, the original δ, and the same preglue, frames, phase and correction family; only thresholds may increase."
+    }
+  },
+  "saved_and_current_blueprint_records_equal": true,
+  "original_action_equals_current_blueprint_record": true,
+  "upstream_original_sources_byte_unchanged_from_4d3ba2": {
+    "JainFirst/Unconditional/ContinuationBreakingFrames/Paper.lean": true,
+    "JainFirst/Unconditional/ContinuationBreakingNonlinear/Paper.lean": true,
+    "JainFirst/Unconditional/ContinuationBreakingNonlinear/Classes.lean": true,
+    "JainFirst/Unconditional/ContinuationBreakingTraces/Paper.lean": true,
+    "JainFirst/Unconditional/ContinuationBreakingZeroReadback/Paper.lean": true
+  },
+  "contract_interpretation": [
+    "The continuity record requires the same retained family and only threshold increases. It is not read in isolation from its named uniform-frames prerequisite.",
+    "The original, unchanged uniform-frames assumptions explicitly authorize this particular continuity action to re-select a neck-continuous member of the same admissible types. The original frames Paper.lean independently states the same permission.",
+    "This is one allowed selection of an admissible family, after which the same family must be retained for continuity, inverse, nonlinear and correction constructions. It does not authorize choosing a different family per base neck, property, or consumer.",
+    "The original coordinates, literal preglue, datum, tracks, ends and original delta remain fixed. The original family type carries them as indices and the new projection has that literal type."
+  ],
+  "selection_checks": {
+    "branches": [
+      "ordinary",
+      "compactPhysical",
+      "compactFinal",
+      "ordinaryToIncoming",
+      "incomingToOrdinary",
+      "selectedCompact",
+      "ordinaryToSelectedIncoming",
+      "selectedIncomingToOrdinary",
+      "selectedMoving"
+    ],
+    "compact_and_moving_choice": "retainCompactContinuousFrames / retainMovingContinuousFrames use the witness of the stronger existential directly and choose_spec of that identical witness.",
+    "quantifier_order": "For each problem/member/signed matched pair: choose S once, then for every base a in Ici S.start choose a local source gauge G and prove HasLocalGaugeNativeC1 of S.frames. The family is outside the base-neck quantifier.",
+    "paper_choice": "retainedPaperFramesWithContinuity returns a subtype over the literal original RetainedPaperFrames. In every branch its value and certificate are projections of the same selected subtype.",
+    "public_projection": "continuousRetainedPaperFrames is exactly subtype.val.",
+    "public_certificate": "continuousRetainedPaperFrames_continuous is exactly the same subtype.property and names continuousRetainedPaperFrames in its conclusion.",
+    "preglue_attachment": "continuousRetainedPaperFrames_toPreglue uses original RetainedPaperFrames.toFrames and PaperBreakingFrames.toPreglue on this exact value.",
+    "no_unrelated_choice_identification": true,
+    "old_selector_unchanged": true,
+    "old_selector_continuity_or_equality_proved": false
+  },
+  "consumer_analysis": [
+    {
+      "consumer": "Uniform frames / preglue",
+      "existing_generic_interface": [
+        "RetainedPaperFrames.toAdmissible",
+        "RetainedPaperFrames.toFrames",
+        "PaperBreakingFrames.toPreglue"
+      ],
+      "result": "Directly accepts the projected original-type datum; the preglue wrapper for the new selection is already written."
+    },
+    {
+      "consumer": "Nonlinear remainder",
+      "existing_generic_interface": [
+        "negativeCompactRemainderBound",
+        "positiveCompactRemainderBound",
+        "negativeMovingRemainderBound",
+        "positiveMovingRemainderBound",
+        "compactRemainderBounds",
+        "movingRemainderBounds",
+        "compact_exists_uniform_of_finite",
+        "moving_exists_uniform_of_finite"
+      ],
+      "result": "Each accepts arbitrary original retained family data. Instantiate with the new projected family and use its coefficient-dependent constants. The old paperNonlinearRemainder / paperRemainderBounds are specialized to the old selector and are not themselves a theorem about the new value. The generic interfaces provide the necessary same-family estimates without an equality of choices."
+    },
+    {
+      "consumer": "Native zero readback",
+      "existing_generic_interface": [
+        "paperZeroReadback"
+      ],
+      "result": "Already universally quantified over original RetainedPaperFrames; directly instantiate with continuousRetainedPaperFrames."
+    },
+    {
+      "consumer": "Boundary traces",
+      "existing_generic_interface": [
+        "compactBoundaryTracesOf_of_end",
+        "compactBoundaryTracesOf_of_branes",
+        "movingBoundaryTracesOf_of_embeddings"
+      ],
+      "result": "Each accepts arbitrary original retained family data with the published brane inputs. The all-nine old paperBoundaryTraces proof only supplies those geometric inputs, so its branch suppliers apply to the new value as well. A named new all-nine convenience wrapper is absent but is not a missing mathematical premise of continuity."
+    },
+    {
+      "consumer": "Phase / sliced inverse / coherent corrections",
+      "contract_status": "open for all three in current and saved records",
+      "result": "No closed contract witness of these constructions is being replaced by the reselection. Their eventual producers must be constructed on this exact selected family and its local gauges."
+    }
+  ],
+  "concrete_limits": [
+    "A claim that the old arbitrary retainedPaperFrames itself is continuous would exceed the proof.",
+    "One cannot combine the continuity theorem for the new value with selector-specialized nonlinear/trace facts for the old value without re-instantiating the generic suppliers.",
+    "The old constants, old trace witnesses, or any future old-family correction cannot be silently identified with the new family's corresponding data by proof irrelevance or merely because their types have the same indices.",
+    "There is no requirement in this node to mutate the upstream selector or publish an equality between two different classical choices. Doing so would be unjustified.",
+    "No concrete mismatch with the exact continuity action was found on this retained-choice point. The closure evidence should explicitly identify continuousRetainedPaperFrames as the once-reselected retained family."
+  ],
+  "additional_code_required_for_this_semantic_point": false,
+  "future_consumer_obligation": "Fix T := continuousRetainedPaperFrames ... once; pass T and its same matched-pair frames to every generic estimate and every later phase/inverse/correction construction, with that member's constants. Further threshold increases retain T.",
+  "prior_review_used": {
+    "path": "/home/agent/jain-830f/review/checkpoint4-original-contract-review.json",
+    "sha256": "55f550f741397bbfdfb00f7e412bd3133d4c79e459e11417642db5c208610fa0",
+    "scope": "Prior nine-branch and original-predicate correspondence only. Current Retained.lean choice/projection chain and original contracts reread independently in this review."
+  },
+  "source_edits": [],
+  "lean_processes_started": 0
+}

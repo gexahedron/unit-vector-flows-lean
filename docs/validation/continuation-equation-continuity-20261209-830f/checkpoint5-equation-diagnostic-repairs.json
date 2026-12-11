@@ -1,0 +1,51 @@
+{
+  "schema": "jain-hosted-diagnostic-repair-v1",
+  "author": "/root/equation_transport",
+  "date_utc": "2026-12-09T05:37:43.770639+00:00",
+  "hosted_run": "48235011349",
+  "diagnosed_source_checkpoint": "38bd36d",
+  "log": "/home/agent/jain-830f/hosted/run-48235011349/unpacked/run/logs/incremental.log",
+  "log_sha256": "4b15c21b582f64d1751ad7f144c624789440d4a31bd686cb5d5dde838bdcfa7c",
+  "changes": [
+    {
+      "path": "JainFirst/Unconditional/ContinuationEquationContinuity/EquationModel.lean",
+      "before_sha256": "b18196d67f2c50931ee64374092c3b853bd54386966d239d40a3c8a3a48e2ce5",
+      "after_sha256": "a54412b06fad171ec007c976082858134c28142c14bce08cf91d217b1b08d655"
+    },
+    {
+      "path": "JainFirst/Unconditional/ContinuationEquationContinuity/EquationRepresentative.lean",
+      "before_sha256": "33d78fdcc2f7c0dacdb9b78063aa5455dbc2e4e8087ca135d8505db83b669696",
+      "after_sha256": "3ca2e38e58fa4efeb36a200b85d2cf4d1988886ca6afa331dcbf82d8b791ce36"
+    },
+    {
+      "path": "JainFirst/Unconditional/ContinuationEquationContinuity/MovingSourceGauge.lean",
+      "before_sha256": "60edf42a249b7f56d27ef4d3e6938a9102548eda9d25218ea447d8f0752492f7",
+      "after_sha256": "aece374f7424f0029ce78813e8fa14e0e55fb329c9c6b0f154ef2e1f236ec204"
+    }
+  ],
+  "repairs": [
+    {
+      "module": "EquationModel",
+      "diagnostic": "Line157 rw could not match the NativeTrineRestoredEquation.equation AE lhs against restoredBanachEquation in the goal.",
+      "repair": "Make the existing change at hmz explicitly name restoredBanachEquation at the identical original parameter and state. This is definitionally the same AE equality. The raw-slot substitutions and final abel permutation of the generally nonzero original offset remain unchanged."
+    },
+    {
+      "module": "EquationRepresentative",
+      "diagnostic": "The downstream proof contains the same exact wrapper mismatch in both original/representative AE hypotheses. Its build was blocked by EquationModel.",
+      "repair": "Apply the same explicit definitional normalization to ho and hr before the existing rw. The section, actual parameter, faithful representative condition and complete theorem statement are unchanged."
+    },
+    {
+      "module": "MovingSourceGauge",
+      "diagnostic": "Bare Π is a reserved parser token, as diagnosed by the hosted FramesProjection failure and identified in this dependent source.",
+      "repair": "Alpha-rename only the four occurrences of this local variable to projector. Keep Π₀/Π₁ and all geometry unchanged."
+    }
+  ],
+  "public_heads_unchanged": true,
+  "peer_sources_edited": false,
+  "lean_invocations": 0,
+  "validation": "source repairs only; await next warm hosted build and fresh strict/audit evidence",
+  "root_hints": [
+    "PreglueJoint and PreglueJointSmooth require exposed access to TauCeti preglue; the original StripGluingPreglue imports all TauCeti.Geometry.Symplectic.Floer.Pregluing. Alternatively use exported preglue_sub at x=0.",
+    "OffsetSupport abs_add is the renamed abs_add_le; both identified lines have the unchanged triangle-inequality proof."
+  ]
+}

@@ -1,0 +1,44 @@
+--- a/JainFirst/Unconditional/RelativeContinuationFredholm/MovingAttachment.lean
++++ b/JainFirst/Unconditional/RelativeContinuationFredholm/MovingAttachment.lean
+@@ -270,6 +270,21 @@ theorem exists_retainedMovingNativeSection_fredholm
+         hGn hFn (|p₀.1| + 3) hFreeze hv q hq hzero
+   exact ⟨C,Gcoef,Fcoef,hG,hF,hGn,hFn,Bparam,hNative,hFred,hGeom⟩
+ 
++/-- Package the full native clauses while the four original witnesses are
++abstract. Concrete coefficient expressions enter only after this conversion. -/
++private theorem retainedMovingNativeSectionAt_of_fixedWitnesses
++    {δ : ℝ}
++    (C : RetainedMovingReferenceReadout hQ W s p b
++      Kplus Kminus bplus bminus p₀ u δ)
++    (Ψ : StripW1p δ C.planes 4 × Parameter → TargetLp)
++    (L : StripW1p δ C.planes 4 →L[ℝ] TargetLp)
++    (Bparam : Parameter →L[ℝ] TargetLp)
++    (hNative : RetainedMovingNativeSectionFor hQ W s p b
++      Kplus Kminus bplus bminus p₀ u C Ψ L Bparam) :
++    RetainedMovingNativeSectionAt hQ W s p b
++      Kplus Kminus bplus bminus p₀ u δ := by
++  exact ⟨C,Ψ,L,Bparam,hNative⟩
++
+ /-- Forget only the added coefficients and Fredholm conclusions. The
+ original section API receives the same witnesses that were proved
+ Fredholm; this proof makes no second reference or section selection. -/
+@@ -280,13 +295,15 @@ theorem retainedMovingNativeSection_of_fredholmConstruction
+     RetainedMovingNativeSectionAt hQ W s p b
+       Kplus Kminus bplus bminus p₀ u δ := by
+   obtain ⟨C,Gcoef,Fcoef,hG,hF,_,_,Bparam,hNative,_,_⟩ := h
+-  exact ⟨C,
++  let Ψ : StripW1p δ C.planes 4 × Parameter → TargetLp :=
+     C.tube.spatialRelativeSection C.background C.backgroundDomain
+-      C.backgroundDomain_open p₀ Gcoef Fcoef hG hF (|p₀.1| + 3),
++      C.backgroundDomain_open p₀ Gcoef Fcoef hG hF (|p₀.1| + 3)
++  let L : StripW1p δ C.planes 4 →L[ℝ] TargetLp :=
+     C.tube.spatialLinearization C.background C.backgroundDomain C.backgroundDomain_open
+       (fun x ↦ Gcoef (p₀,x)) (fun x ↦ Fcoef (p₀,x))
+-      (contDiffOn_coeff_freeze p₀ hG) (contDiffOn_coeff_freeze p₀ hF),
+-    Bparam,hNative⟩
++      (contDiffOn_coeff_freeze p₀ hG) (contDiffOn_coeff_freeze p₀ hF)
++  exact retainedMovingNativeSectionAt_of_fixedWitnesses hQ W s p b
++    Kplus Kminus bplus bminus p₀ u C Ψ L Bparam hNative
+ 
+ /-- Adopt the native and Fredholm construction as the exact retained coefficient
+ packet consumed by the positive-neck universal theorem. The reference, section,

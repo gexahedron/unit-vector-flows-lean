@@ -193,6 +193,9 @@ theorem exists_indexedZeroSection
     stateDerivative := L
     parameterDerivative := B
     properties := ⟨hSmooth,hZero,hSlice,hJoint,hState,hParam,hCore,hCoreZero,hWeak⟩
+    stateFredholm := by
+      rw [hL]
+      exact hCertificate.fredholm
   },?_,?_,?_⟩
   · change Surjective L
     rw [hL]

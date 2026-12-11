@@ -1,0 +1,105 @@
+{
+  "reviewer": "/root/gap_scout",
+  "review_kind": "independent source-level mathematical and proof-structure review; no Lean execution",
+  "root": "/home/agent/jain-830f/repo/JainFirst/Unconditional/ContinuationEquationContinuity/MovingContinuity.lean",
+  "before_sha256": "800ba8757aa07b828cc7883bd876821c9b6edb24ba3dd5d8dfa817e86e3a95bf",
+  "after_sha256": "0e65ab8473ede30c9f225b1548587d83e53b2e2849b58c7261adb9d9f8ef31e4",
+  "before_source_record": "/home/agent/jain-830f/review/checkpoint12-before-moving-continuity-830f.json",
+  "before_source_record_sha256": "fd8cf70f6220a46210a5245d897391fe5c75db40ff4a50a46a0c4b7a3877245b",
+  "diagnostic_run": "48250234027",
+  "diagnostics": [
+    "MovingContinuity.lean:155:8 (kernel) excessive memory consumption detected",
+    "MovingContinuity.lean:226:8 (kernel) excessive memory consumption detected"
+  ],
+  "unchanged_gate": "Parent verified effective hosted Lean gate -j1 -M10000; this source repair changes no resource option or build gate.",
+  "observed_scope": "Both errors occur at the signed full-feature continuity theorems. Earlier matrix and alignment theorems in the same source have no reported error. The log does not profile which term caused memory use.",
+  "diagnosis": "The former proof rewrites the complete dependent features_eq into both the already-derived matrix identity and the final nested product equality. Factoring these identities avoids that broad Eq-rec/definitional-normalization workload. This is a plausible targeted optimization, not a measured attribution of every allocation.",
+  "private_helpers": [
+    "continuous_movingFeatureTuple",
+    "negativeMovingFeatures_apply",
+    "positiveMovingFeatures_apply"
+  ],
+  "public_headers_unchanged": [
+    "continuous_formulaRotationMatrix",
+    "continuous_formulaRotationMatrixMap",
+    "continuous_formulaRotationAlignments",
+    "continuous_negativeMovingMatrixMap",
+    "continuous_negativeMovingAlignments",
+    "continuous_negativeMovingFeatures",
+    "continuous_positiveMovingMatrixMap",
+    "continuous_positiveMovingAlignments",
+    "continuous_positiveMovingFeatures"
+  ],
+  "other_public_bodies_byte_identical": [
+    "continuous_formulaRotationMatrix",
+    "continuous_formulaRotationMatrixMap",
+    "continuous_formulaRotationAlignments",
+    "continuous_negativeMovingMatrixMap",
+    "continuous_negativeMovingAlignments",
+    "continuous_positiveMovingMatrixMap",
+    "continuous_positiveMovingAlignments"
+  ],
+  "imports_byte_identical": true,
+  "set_options_byte_identical": true,
+  "local_instance_attributes_byte_identical": true,
+  "norms": "No normed structure or instance declaration was introduced, removed, or altered. Existing original ContinuationBreakingFrames.movingAssemblyJetProper remains active. Other original norm instances were inspected but are not newly activated; the present diagnostic supplies no evidence that doing so is needed.",
+  "coordinate_review": [
+    {
+      "coordinate": ".1",
+      "formula": "(T.clock q.1, (q.2 : ℝ))",
+      "evidence": "First typed congrArg projection of the literal original features_eq, reduced through compactContinuationPhysicalFeature."
+    },
+    {
+      "coordinate": ".2.1",
+      "formula": "taperedGaugeClock forward q",
+      "evidence": "Second typed congrArg projection of the same original feature equality."
+    },
+    {
+      "coordinate": ".2.2.1",
+      "formula": "(q.2 : ℝ)",
+      "evidence": "Third typed congrArg projection, through cobordismFixedBoundaryFeature."
+    },
+    {
+      "coordinate": ".2.2.2.1",
+      "formula": "full ambient inclusion of planarGaugePullbackCenter W forward of the same signed preglue at q",
+      "evidence": "Fourth typed congrArg projection. The planar factor and W/forward pullback are retained."
+    },
+    {
+      "coordinate": ".2.2.2.2",
+      "formula": "movingAssemble at sphereCoords(w.map(mid,mid)) of the same (T.field R hR).matrixMap q",
+      "evidence": "Original signed T.features_frame directly; no rewrite into the dependent ambient-frame construction."
+    }
+  ],
+  "generic_helper_review": "continuous_movingFeatureTuple carries only the arbitrary parameter topology, fixed W/forward/clock/midpoint, continuous actual centre maps and continuous actual matrices. It proves exactly the prior tuple continuity by the same pullback, inclusion, assembly, evaluation, and product-continuity theorems. Public proofs discharge hY with the original signed preglue continuity and hQ with the original signed matrix continuity.",
+  "congruence_orientation": "Verified pinned Mathlib/Topology/Continuous.lean: Continuous.congr takes ∀x, old x = new x. The signed pointwise helpers state actual retained feature = literal tuple, so using .symm in each final proof is correct.",
+  "same_family_contract": "Both public proofs use the same T.frames, T.clock, T.field, original W/forward and signed preglue at the same parameter. No reselection, weight change, plane change, threshold change, or new geometric premise.",
+  "assessment": "Source review passes. Recommend the unchanged hosted gate test this factored candidate before any further norm-instance activation or resource change.",
+  "validation_limit": "No compiler acceptance, theorem credit, full fresh build, action closure, or final axiom-audit success is inferred from this review.",
+  "source_bindings": [
+    {
+      "path": "/home/agent/jain-830f/repo/JainFirst/Unconditional/ContinuationBreakingFrames/MovingAssembly.lean",
+      "sha256": "68a8885d2726744befe7db0db59f7c10a370baebad0a80fe772429f53034dc59"
+    },
+    {
+      "path": "/home/agent/jain-830f/repo/JainFirst/Unconditional/ContinuationBreakingFrames/MovingFrame.lean",
+      "sha256": "c94be1d7e55013468ce53274d6ab4e24e627e1f3e5525a42d567b3c874ec6194"
+    },
+    {
+      "path": "/home/agent/jain-830f/repo/JainFirst/Pairwise/NativeSelectedContinuationSectionReadout.lean",
+      "sha256": "a932d20d9151e43dae7ab31d1693efda00b4a429b0abd75c21278db736f8b0be"
+    },
+    {
+      "path": "/home/agent/jain-830f/repo/JainFirst/Pairwise/CobordismFixedBoundaryCompactTube.lean",
+      "sha256": "6438265d1755a602ac7f780df94a2575e668a8b64bafae84e68bca863fd20d56"
+    },
+    {
+      "path": "/workspace/scratch/c70ead4e90cf/jain-paper-gap/.lake/packages/mathlib/Mathlib/Topology/Continuous.lean",
+      "sha256": "14b6c26b5d22be63134a1bed41bcd9ae7720b1b3fc1c0798a42d71e33feb615c"
+    },
+    {
+      "path": "/home/agent/jain-830f/hosted/run-48250234027/unpacked/run/logs/incremental.log",
+      "sha256": "a8636f847f212d6447a0d9ee3cd80d6cf0221f07858c329bb646d1144ed094d1"
+    }
+  ],
+  "diff": "--- checkpoint11/MovingContinuity.lean\n+++ checkpoint12/MovingContinuity.lean\n@@ -114,12 +114,50 @@\n   {V : Type} [NormedAddCommGroup V] [NormedSpace ℝ V]\n   {x y : HamiltonianChord P L₀ L₁} {C : ChordFlowCoordinates P L₀ L₁ x.val V}\n \n+private theorem continuous_movingFeatureTuple {A : Type} [TopologicalSpace A]\n+    (clock : C(ChordInterval, ℝ)) (p₀ : Bool ⊕ D → UnitSphere)\n+    (Y : A → C(Square, Target)) (Q : A → C(Square, Bool ⊕ D → M₃))\n+    (hY : Continuous Y) (hQ : Continuous Q) :\n+    Continuous (fun p : A × Square ↦\n+      ((clock p.2.1, (p.2.2 : ℝ)), (taperedGaugeClock forward p.2,\n+        ((p.2.2 : ℝ), incl (planarGaugePullbackCenter W forward (Y p.1) p.2),\n+          movingAssemble p₀ (Q p.1 p.2))))) := by\n+  have hPull := (continuous_planarGaugePullbackCenter W forward).comp hY\n+  have hPos : Continuous (fun p : A × Square ↦\n+      incl (planarGaugePullbackCenter W forward (Y p.1) p.2)) :=\n+    (cobordismFixedBoundary_fullAmbientInclusion D).contMDiff.continuous.comp\n+      (continuous_eval.comp ((hPull.comp continuous_fst).prodMk continuous_snd))\n+  have hMat : Continuous (fun p : A × Square ↦ movingAssemble p₀ (Q p.1 p.2)) :=\n+    (contDiff_movingAssemble p₀).continuous.comp\n+      (continuous_eval.comp ((hQ.comp continuous_fst).prodMk continuous_snd))\n+  exact ((clock.continuous.comp continuous_snd.fst).prodMk\n+    (continuous_subtype_val.comp continuous_snd.snd)).prodMk\n+    (((continuous_taperedGaugeClock forward).comp continuous_snd).prodMk\n+      ((continuous_subtype_val.comp continuous_snd.snd).prodMk (hPos.prodMk hMat)))\n+\n section Negative\n \n variable {input : C(ChordInterval, CobordismFixedBoundaryAmbient (D → UnitSphere))}\n   {w : ContinuationStrip K lower upper input x.val} {u : Strip P x y}\n   (T : NegativeMovingFrames W forward lowerBrane upperBrane δ C w u)\n   (hFormula : NegativeMovingFormula W forward T)\n+\n+private theorem negativeMovingFeatures_apply (R : ℝ) (hR : T.start ≤ R) (q : Square) :\n+    (T.frames R hR).features q =\n+      ((T.clock q.1, (q.2 : ℝ)), (taperedGaugeClock forward q,\n+        ((q.2 : ℝ), incl (planarGaugePullbackCenter W forward\n+          (negativeBreakingPreglue C w u R) q),\n+          movingAssemble (sphereCoords (w.map (mid, mid))) ((T.field R hR).matrixMap q)))) := by\n+  have he := T.features_eq R hR\n+  apply Prod.ext\n+  · exact congrArg (fun f : C(Square, Feature) ↦ (f q).1) he\n+  apply Prod.ext\n+  · exact congrArg (fun f : C(Square, Feature) ↦ (f q).2.1) he\n+  apply Prod.ext\n+  · exact congrArg (fun f : C(Square, Feature) ↦ (f q).2.2.1) he\n+  apply Prod.ext\n+  · exact congrArg (fun f : C(Square, Feature) ↦ (f q).2.2.2.1) he\n+  exact T.features_frame R hR q\n \n include hFormula\n \n@@ -154,34 +192,14 @@\n all those of the original construction. -/\n theorem continuous_negativeMovingFeatures :\n     Continuous (fun q : Ici T.start ↦ (T.frames q q.property).features) := by\n-  have hPreg := continuous_negativeBreakingPreglue C w u T.preglue_at\n-  have hPull := (continuous_planarGaugePullbackCenter W forward).comp hPreg\n-  have hPos : Continuous (fun p : Ici T.start × Square ↦\n-      incl (planarGaugePullbackCenter W forward (negativeBreakingPreglue C w u p.1) p.2)) :=\n-    (cobordismFixedBoundary_fullAmbientInclusion D).contMDiff.continuous.comp\n-      (continuous_eval.comp ((hPull.comp continuous_fst).prodMk continuous_snd))\n-  have hMat : Continuous (fun p : Ici T.start × Square ↦\n-      movingAssemble (sphereCoords (w.map (mid, mid))) ((T.field p.1 p.1.property).matrixMap p.2)) :=\n-    (contDiff_movingAssemble (sphereCoords (w.map (mid, mid)))).continuous.comp\n-      (continuous_eval.comp\n-        (((continuous_negativeMovingMatrixMap T hFormula).comp continuous_fst).prodMk continuous_snd))\n-  have hFeature : Continuous (fun p : Ici T.start × Square ↦\n-      ((T.clock p.2.1, (p.2.2 : ℝ)), (taperedGaugeClock forward p.2,\n-        ((p.2.2 : ℝ), incl (planarGaugePullbackCenter W forward\n-          (negativeBreakingPreglue C w u p.1) p.2),\n-          movingAssemble (sphereCoords (w.map (mid, mid)))\n-            ((T.field p.1 p.1.property).matrixMap p.2))))) :=\n-    ((T.clock.continuous.comp continuous_snd.fst).prodMk\n-      (continuous_subtype_val.comp continuous_snd.snd)).prodMk\n-      (((continuous_taperedGaugeClock forward).comp continuous_snd).prodMk\n-        ((continuous_subtype_val.comp continuous_snd.snd).prodMk (hPos.prodMk hMat)))\n   apply ContinuousMap.continuous_of_continuous_uncurry\n-  apply hFeature.congr\n-  intro p\n-  dsimp only [Function.uncurry]\n-  have hm := T.features_frame p.1 p.1.property p.2\n-  rw [T.features_eq p.1 p.1.property] at hm ⊢\n-  exact Prod.ext rfl (Prod.ext rfl (Prod.ext rfl (Prod.ext rfl hm.symm)))\n+  have h := continuous_movingFeatureTuple (W := W) (forward := forward) T.clock\n+    (sphereCoords (w.map (mid, mid)))\n+    (fun q : Ici T.start ↦ negativeBreakingPreglue C w u q)\n+    (fun q : Ici T.start ↦ (T.field q q.property).matrixMap)\n+    (continuous_negativeBreakingPreglue C w u T.preglue_at)\n+    (continuous_negativeMovingMatrixMap T hFormula)\n+  exact h.congr fun p ↦ (negativeMovingFeatures_apply T p.1 p.1.property p.2).symm\n \n end Negative\n \n@@ -191,6 +209,23 @@\n   {w : ContinuationStrip K lower upper x.val output} {u : Strip P y x}\n   (T : PositiveMovingFrames W forward lowerBrane upperBrane δ C w u)\n   (hFormula : PositiveMovingFormula W forward T)\n+\n+private theorem positiveMovingFeatures_apply (R : ℝ) (hR : T.start ≤ R) (q : Square) :\n+    (T.frames R hR).features q =\n+      ((T.clock q.1, (q.2 : ℝ)), (taperedGaugeClock forward q,\n+        ((q.2 : ℝ), incl (planarGaugePullbackCenter W forward\n+          (positiveBreakingPreglue C w u R) q),\n+          movingAssemble (sphereCoords (w.map (mid, mid))) ((T.field R hR).matrixMap q)))) := by\n+  have he := T.features_eq R hR\n+  apply Prod.ext\n+  · exact congrArg (fun f : C(Square, Feature) ↦ (f q).1) he\n+  apply Prod.ext\n+  · exact congrArg (fun f : C(Square, Feature) ↦ (f q).2.1) he\n+  apply Prod.ext\n+  · exact congrArg (fun f : C(Square, Feature) ↦ (f q).2.2.1) he\n+  apply Prod.ext\n+  · exact congrArg (fun f : C(Square, Feature) ↦ (f q).2.2.2.1) he\n+  exact T.features_frame R hR q\n \n include hFormula\n \n@@ -225,34 +260,14 @@\n all those of the original construction. -/\n theorem continuous_positiveMovingFeatures :\n     Continuous (fun q : Ici T.start ↦ (T.frames q q.property).features) := by\n-  have hPreg := continuous_positiveBreakingPreglue C w u T.preglue_at\n-  have hPull := (continuous_planarGaugePullbackCenter W forward).comp hPreg\n-  have hPos : Continuous (fun p : Ici T.start × Square ↦\n-      incl (planarGaugePullbackCenter W forward (positiveBreakingPreglue C w u p.1) p.2)) :=\n-    (cobordismFixedBoundary_fullAmbientInclusion D).contMDiff.continuous.comp\n-      (continuous_eval.comp ((hPull.comp continuous_fst).prodMk continuous_snd))\n-  have hMat : Continuous (fun p : Ici T.start × Square ↦\n-      movingAssemble (sphereCoords (w.map (mid, mid))) ((T.field p.1 p.1.property).matrixMap p.2)) :=\n-    (contDiff_movingAssemble (sphereCoords (w.map (mid, mid)))).continuous.comp\n-      (continuous_eval.comp\n-        (((continuous_positiveMovingMatrixMap T hFormula).comp continuous_fst).prodMk continuous_snd))\n-  have hFeature : Continuous (fun p : Ici T.start × Square ↦\n-      ((T.clock p.2.1, (p.2.2 : ℝ)), (taperedGaugeClock forward p.2,\n-        ((p.2.2 : ℝ), incl (planarGaugePullbackCenter W forward\n-          (positiveBreakingPreglue C w u p.1) p.2),\n-          movingAssemble (sphereCoords (w.map (mid, mid)))\n-            ((T.field p.1 p.1.property).matrixMap p.2))))) :=\n-    ((T.clock.continuous.comp continuous_snd.fst).prodMk\n-      (continuous_subtype_val.comp continuous_snd.snd)).prodMk\n-      (((continuous_taperedGaugeClock forward).comp continuous_snd).prodMk\n-        ((continuous_subtype_val.comp continuous_snd.snd).prodMk (hPos.prodMk hMat)))\n   apply ContinuousMap.continuous_of_continuous_uncurry\n-  apply hFeature.congr\n-  intro p\n-  dsimp only [Function.uncurry]\n-  have hm := T.features_frame p.1 p.1.property p.2\n-  rw [T.features_eq p.1 p.1.property] at hm ⊢\n-  exact Prod.ext rfl (Prod.ext rfl (Prod.ext rfl (Prod.ext rfl hm.symm)))\n+  have h := continuous_movingFeatureTuple (W := W) (forward := forward) T.clock\n+    (sphereCoords (w.map (mid, mid)))\n+    (fun q : Ici T.start ↦ positiveBreakingPreglue C w u q)\n+    (fun q : Ici T.start ↦ (T.field q q.property).matrixMap)\n+    (continuous_positiveBreakingPreglue C w u T.preglue_at)\n+    (continuous_positiveMovingMatrixMap T hFormula)\n+  exact h.congr fun p ↦ (positiveMovingFeatures_apply T p.1 p.1.property p.2).symm\n \n end Positive\n \n"
+}

@@ -1,0 +1,122 @@
+{
+  "schema": "independent-compact-class-instance-notation-review-830f/v1",
+  "reviewer": "/root/gap_scout",
+  "author": "/root/equation_transport",
+  "status": "source-review-passed-scratch-candidate-not-applied-not-compiled",
+  "frozen_before_head": "6afe4668c9a802aa0e28a7c72cac3462828fc101",
+  "source": "JainFirst/Unconditional/ContinuationEquationContinuity/CompactClass.lean",
+  "before_sha256": "7cc7fbf5709a3291539b5b8fb41179e024df4caea18848225ef63a2543468fd0",
+  "candidate_path": "/home/agent/jain-830f/review/candidates/checkpoint17-compact-class/CompactClass.lean",
+  "candidate_sha256": "1c4289a2888cd57e7cf9ff596febe7094e38afedfb0cb0dadb0e4a3e13925be7",
+  "author_report": {
+    "path": "/home/agent/jain-830f/review/checkpoint17-compact-class-author-candidate-830f.json",
+    "sha256": "fbb1392b1c2e0286f2614774c4e68a959cc64f5e4387ac120ceef215427c664f"
+  },
+  "trigger": {
+    "original_run_id": 48285794507,
+    "original_log_sha256": "0b2e3c36c4b4f39198349320daedfdd164428ee0ca3f57d9d3b6e1d33a63e2a2",
+    "diagnostic_count": 49,
+    "first_actual_proper_space_failure": "error: JainFirst/Unconditional/ContinuationEquationContinuity/CompactClass.lean:66:28: failed to synthesize instance of type class\n  ProperSpace\n    ((ℝ × CobordismFixedBoundaryFeatures (D → EuclideanSpace ℝ (Fin 2)) (D → Vec3)) ×\n      (ℝ × ℝ →L[ℝ] ℝ × CobordismFixedBoundaryFeatures (D → EuclideanSpace ℝ (Fin 2)) (D → Vec3)))\n\nHint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.",
+    "unknown_lagrangian_identifier_failures": [
+      {
+        "column": 12,
+        "full_block": "error: JainFirst/Unconditional/ContinuationEquationContinuity/CompactClass.lean:185:12: Unknown identifier `«hσ».isNondegenerate.IsLagrangianEmbedding`",
+        "line": 185,
+        "message": "Unknown identifier `«hσ».isNondegenerate.IsLagrangianEmbedding`",
+        "path": "JainFirst/Unconditional/ContinuationEquationContinuity/CompactClass.lean",
+        "severity": "error",
+        "source_sha256": "7cc7fbf5709a3291539b5b8fb41179e024df4caea18848225ef63a2543468fd0"
+      },
+      {
+        "column": 13,
+        "full_block": "error: JainFirst/Unconditional/ContinuationEquationContinuity/CompactClass.lean:186:13: Unknown identifier `«hσ».isNondegenerate.IsLagrangianEmbedding`",
+        "line": 186,
+        "message": "Unknown identifier `«hσ».isNondegenerate.IsLagrangianEmbedding`",
+        "path": "JainFirst/Unconditional/ContinuationEquationContinuity/CompactClass.lean",
+        "severity": "error",
+        "source_sha256": "7cc7fbf5709a3291539b5b8fb41179e024df4caea18848225ef63a2543468fd0"
+      },
+      {
+        "column": 12,
+        "full_block": "error: JainFirst/Unconditional/ContinuationEquationContinuity/CompactClass.lean:225:12: Unknown identifier `«hσ».isNondegenerate.IsLagrangianEmbedding`",
+        "line": 225,
+        "message": "Unknown identifier `«hσ».isNondegenerate.IsLagrangianEmbedding`",
+        "path": "JainFirst/Unconditional/ContinuationEquationContinuity/CompactClass.lean",
+        "severity": "error",
+        "source_sha256": "7cc7fbf5709a3291539b5b8fb41179e024df4caea18848225ef63a2543468fd0"
+      },
+      {
+        "column": 13,
+        "full_block": "error: JainFirst/Unconditional/ContinuationEquationContinuity/CompactClass.lean:226:13: Unknown identifier `«hσ».isNondegenerate.IsLagrangianEmbedding`",
+        "line": 226,
+        "message": "Unknown identifier `«hσ».isNondegenerate.IsLagrangianEmbedding`",
+        "path": "JainFirst/Unconditional/ContinuationEquationContinuity/CompactClass.lean",
+        "severity": "error",
+        "source_sha256": "7cc7fbf5709a3291539b5b8fb41179e024df4caea18848225ef63a2543468fd0"
+      }
+    ]
+  },
+  "mechanical_checks": {
+    "before_matches_immutable_git_object": true,
+    "exact_scope": "One original local-instance activation plus six parenthesized hσ receiver occurrences; reversing these substitutions recovers every baseline byte.",
+    "public_names_unchanged": [
+      "CompactContinuousFramesOf",
+      "CompactContinuousFramesOf.toAdmissible",
+      "exists_negativeContinuousCompactFrames_ofSets",
+      "exists_positiveContinuousCompactFrames_ofSets",
+      "exists_negativeContinuousCompactFrames_branes",
+      "exists_positiveContinuousCompactFrames_branes",
+      "compactFamilyContinuousFrames"
+    ],
+    "existing_written_headers_byte_identical": 5,
+    "existing_written_headers_changed_syntax_only": [
+      "exists_negativeContinuousCompactFrames_branes",
+      "exists_positiveContinuousCompactFrames_branes"
+    ],
+    "headers_identical_modulo_receiver_parentheses": true,
+    "entire_joint_predicate_definition_body_unchanged": true,
+    "imports_options_all_other_source_bytes_unchanged": true
+  },
+  "mathematical_findings": [
+    {
+      "check": "exact-original-proper-space",
+      "finding": "Assembly.lean425–441 defines assemblyJetProper for arbitrary finite D on exactly (real × CobordismFixedBoundaryFeatures (D→R2) (D→Vec3)) × (Point→L[real] (real × CobordismFixedBoundaryFeatures (D→R2) (D→Vec3))). This is the type printed by the first real diagnostic. Its existing proof derives finite-dimensional CLM and product spaces and then FiniteDimensional.proper. Activation is local to this file and valid both in the generic D section and in the later D=Dart E specialization."
+    },
+    {
+      "check": "no-new-norm-or-premise",
+      "finding": "The candidate adds only a local instance attribute pointing at the existing original ProperSpace proof. It defines no new metric, norm, topology, vector-space structure or theorem, and adds no ProperSpace assumption to any declaration. All recorded weights, planes and norm bounds remain unchanged."
+    },
+    {
+      "check": "actual-symplectic-receiver",
+      "finding": "The unchanged local notation hσ expands to sphereProductForm_isSymplectic (Dart E). Parenthesizing that term forces field lookup on its existing isNondegenerate proof rather than treating hσ.isNondegenerate.IsLagrangianEmbedding as an unresolved qualified identifier. The four hypotheses become exactly the original Lagrangian-embedding propositions of that sphere-product form; two proof supplier uses pass the identical nondegeneracy proof."
+    },
+    {
+      "check": "original-contract-precedents",
+      "finding": "ClassGeneric.Non-degenerateEnd uses (hσ).isNondegenerate with the actual chordFlow, and compactFamilyBreakingFrames passes that exact proof to both signed original brane constructors. Original Branes.lean takes hω.IsLagrangianEmbedding low.model low.embedding and the corresponding high proposition. ImageEnd/Embeddings.lean69/98 uses the same parenthesized chain verbatim. No different form, embedding, endpoint supplier or smoothness hypothesis is introduced."
+    },
+    {
+      "check": "same-witness-joint-conclusion",
+      "finding": "CompactContinuousFramesOf and all naturality/continuity bodies are byte-identical. The same chosen T precedes CompactReadoutNatural T.coefficients and every base neck a; its actual planes supply G and its actual frames enter HasLocalGaugeNativeC1. The source gauge remains selected before the proof of weight nonnegativity in the generic predicate."
+    },
+    {
+      "check": "cascade-handling",
+      "finding": "The rcases errors after the failed predicate definition and No-goals error at284 are left untouched. Treating them as downstream cascades is a candidate diagnosis only; the next original compiler run must decide whether any independent error remains."
+    }
+  ],
+  "support_sources_sha256": {
+    "JainFirst/Unconditional/ContinuationBreakingFrames/Assembly.lean": "fa5dbcd6e1a93374f5f7664812c373a58fa21cab3411d5c410490e56580496e5",
+    "JainFirst/Unconditional/ContinuationBreakingFrames/ClassGeneric.lean": "d427279b65cba5139f5262541d382adf62bd2f492a47ac21beac261c0c50c3a6",
+    "JainFirst/Unconditional/ContinuationBreakingFrames/Branes.lean": "46170878896131002ade1510779b98c1853d96c5234257b67f8acf95fa77126a",
+    "JainFirst/Unconditional/CylindricalEndData/ImageEnd/Embeddings.lean": "22199889dd93ee39685d4e30b4151c1c16e362967cd029f8159e9514b234eeb7"
+  },
+  "exact_diff": "--- a/JainFirst/Unconditional/ContinuationEquationContinuity/CompactClass.lean\n+++ b/JainFirst/Unconditional/ContinuationEquationContinuity/CompactClass.lean\n@@ -41,6 +41,8 @@\n \n local notation \"Point\" => (ℝ × ℝ)\n local notation \"Λ\" => HilbertParameters\n+\n+attribute [local instance] JainFirst.Unconditional.ContinuationBreakingFrames.assemblyJetProper\n \n section Definition\n \n@@ -140,7 +142,7 @@\n         (fun R : Ici T.start ↦ (T.frames R R.property).planes) a,\n         HasLocalGaugeNativeC1 (fun R : Ici T.start ↦ T.frames R R.property) G hδ := by\n   subst h₀ h₁\n-  obtain ⟨T,hT,hNatural,hTrace⟩ := exists_negativeCanonicalCompactFrames j₀ j₁ hσ.isNondegenerate\n+  obtain ⟨T,hT,hNatural,hTrace⟩ := exists_negativeCanonicalCompactFrames j₀ j₁ (hσ).isNondegenerate\n     family b hcol C w u F (exists_endpointStrip_firstJet_bound endD u) hBw hδ\n   exact ⟨T,hNatural,fun a ↦ negative_compact_hasLocalNativeC1 j₀ j₁ T hT hTrace endD hBw hδ a⟩\n \n@@ -167,7 +169,7 @@\n         (fun R : Ici T.start ↦ (T.frames R R.property).planes) a,\n         HasLocalGaugeNativeC1 (fun R : Ici T.start ↦ T.frames R R.property) G hδ := by\n   subst h₀ h₁\n-  obtain ⟨T,hT,hNatural,hTrace⟩ := exists_positiveCanonicalCompactFrames j₀ j₁ hσ.isNondegenerate\n+  obtain ⟨T,hT,hNatural,hTrace⟩ := exists_positiveCanonicalCompactFrames j₀ j₁ (hσ).isNondegenerate\n     family b hcol C w u F (exists_endpointStrip_firstJet_bound endD u) hBw hδ\n   exact ⟨T,hNatural,fun a ↦ positive_compact_hasLocalNativeC1 j₀ j₁ T hT hTrace endD hBw hδ a⟩\n \n@@ -182,8 +184,8 @@\n     (low high : BraneData IM M)\n     [low.model.Boundaryless] [high.model.Boundaryless]\n     [IsManifold low.model ∞ low.carrier] [IsManifold high.model ∞ high.carrier]\n-    (hLow : hσ.isNondegenerate.IsLagrangianEmbedding low.model low.embedding)\n-    (hHigh : hσ.isNondegenerate.IsLagrangianEmbedding high.model high.embedding)\n+    (hLow : (hσ).isNondegenerate.IsLagrangianEmbedding low.model low.embedding)\n+    (hHigh : (hσ).isNondegenerate.IsLagrangianEmbedding high.model high.embedding)\n     {L₀ L₁ : Set M} (hl : low.support = L₀) (hh : high.support = L₁)\n     {D₀ : ContinuationData σ} {Pm Pp : StripData σ} {O K' : Set M}\n     (family : AdmissibleContinuationFamily D₀ Pm Pp O K') (b : Λ) {P : StripData σ}\n@@ -222,8 +224,8 @@\n     (low high : BraneData IM M)\n     [low.model.Boundaryless] [high.model.Boundaryless]\n     [IsManifold low.model ∞ low.carrier] [IsManifold high.model ∞ high.carrier]\n-    (hLow : hσ.isNondegenerate.IsLagrangianEmbedding low.model low.embedding)\n-    (hHigh : hσ.isNondegenerate.IsLagrangianEmbedding high.model high.embedding)\n+    (hLow : (hσ).isNondegenerate.IsLagrangianEmbedding low.model low.embedding)\n+    (hHigh : (hσ).isNondegenerate.IsLagrangianEmbedding high.model high.embedding)\n     {L₀ L₁ : Set M} (hl : low.support = L₀) (hh : high.support = L₁)\n     {D₀ : ContinuationData σ} {Pm Pp : StripData σ} {O K' : Set M}\n     (family : AdmissibleContinuationFamily D₀ Pm Pp O K') (b : Λ) {P : StripData σ}\n",
+  "limitations": [
+    "No Lean execution, kernel acceptance or mathematical action closure is claimed.",
+    "Five written headers are byte-identical; two written brane headers have explicit receiver-parenthesis syntax changes. This is not a claim that the previously invalid headers had successfully elaborated closed types.",
+    "The exact closed types, unused-variable warnings and complete original-action acceptance remain subject to the unchanged fresh/audit/evidence gates."
+  ],
+  "source_edits_applied": false,
+  "lean_executed": false,
+  "compiler_acceptance": false,
+  "mathematical_acceptance": false
+}
