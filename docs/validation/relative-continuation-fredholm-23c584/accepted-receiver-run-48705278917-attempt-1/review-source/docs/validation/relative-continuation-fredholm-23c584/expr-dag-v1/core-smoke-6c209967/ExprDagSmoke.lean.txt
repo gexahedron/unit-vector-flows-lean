@@ -1,0 +1,175 @@
+module
+meta import all ExprDagCodec
+import Lean
+
+open Lean Elab Command
+open JainFirst.Unconditional.RelativeContinuationFredholm.AuditExpr
+
+run_cmd do
+  let stdout ← IO.FS.Handle.mk "/dev/stdout" .append
+  let nat : Expr := .const (Name.str .anonymous "Nat") []
+  let n := Name.str .anonymous "fixture"
+  let huge : Nat := 1267650600228229401496703205499
+  let numbered := Name.num (Name.str .anonymous "Ω") huge
+  let rawA : Substring.Raw := ⟨" aΩz ", ⟨1⟩, ⟨4⟩⟩
+  let rawB : Substring.Raw := ⟨"prefix aΩz suffix", ⟨7⟩, ⟨10⟩⟩
+  let original : SourceInfo := .original rawA ⟨huge⟩ rawB ⟨huge + 17⟩
+  let synA : SourceInfo := .synthetic ⟨3⟩ ⟨5⟩ false
+  let synB : SourceInfo := .synthetic ⟨7⟩ ⟨11⟩ true
+  let stxValue : Syntax := .node original numbered #[
+    .missing, .atom .none "literal ⋯\n\"\\",
+    .ident synA rawA numbered [.«namespace» n, .decl numbered ["field", "Ω"]],
+    .atom synB "same"]
+  let metadata : MData := ⟨[(n, .ofString "literal ⋯"), (n, .ofBool false),
+    (n, .ofBool true), (numbered, .ofName numbered), (n, .ofNat huge),
+    (n, .ofInt (-(Int.ofNat huge))), (n, .ofInt 0), (n, .ofSyntax stxValue)]⟩
+  let level : Level := .imax (.max .zero (.succ (.param numbered))) (.succ .zero)
+  let roundtrip : String → Expr → CommandElabM String := fun label expr => do
+    let text ← encodeClosedExpr expr 1000000
+    let .ok decoded := decodeClosedExpr text 1000000
+      | throwError "Smoke decode failed for {label}"
+    unless Expr.equal expr decoded do throwError "Smoke Expr.equal mismatch for {label}"
+    let again ← encodeClosedExpr decoded 1000000
+    unless text == again do throwError "Smoke canonical roundtrip mismatch for {label}"
+    return text
+  let mut records : Array (String × String) := #[]
+  let fixtures : Array (String × Expr) := #[
+    ("sort-zero", .sort .zero), ("levels-and-name-number", .sort level),
+    ("constant-levels", .const numbered [.zero, level]),
+    ("application", .app nat (.lit (.natVal huge))),
+    ("let-false", .letE n nat nat nat false), ("let-true", .letE n nat nat nat true),
+    ("let-bound-variable", .letE n nat (.lit (.natVal huge)) (.bvar 0) false),
+    ("literal-zero", .lit (.natVal 0)), ("literal-large", .lit (.natVal huge)),
+    ("literal-string", .lit (.strVal ("Ω ⋯\n\"\\" ++ String.singleton (Char.ofNat 0)))),
+    ("metadata-all-fields", .mdata metadata nat), ("projection", .proj numbered huge nat)]
+  for (label, expr) in fixtures do
+    records := records.push (label, ← roundtrip label expr)
+  for (label, bi) in (#[
+      ("default", BinderInfo.default), ("implicit", BinderInfo.implicit),
+      ("strictImplicit", BinderInfo.strictImplicit), ("instImplicit", BinderInfo.instImplicit)] :
+      Array (String × BinderInfo)) do
+    records := records.push ("lambda-" ++ label,
+      ← roundtrip ("lambda-" ++ label) (.lam n nat (.bvar 0) bi))
+    records := records.push ("forall-" ++ label,
+      ← roundtrip ("forall-" ++ label) (.forallE n nat (.bvar 0) bi))
+  let wrapped := fun (s : SourceInfo) =>
+    Expr.mdata ⟨[(n, .ofSyntax (.atom s "same"))]⟩ nat
+  let sourceText ← roundtrip "source-info-only-distinction" (.app (wrapped synA) (wrapped synB))
+  let .ok (.app (.mdata left _) (.mdata right _)) := decodeClosedExpr sourceText
+    | throwError "Smoke SourceInfo pair shape changed"
+  match left.entries, right.entries with
+  | [(_, .ofSyntax (.atom (.synthetic p e c) value))],
+      [(_, .ofSyntax (.atom (.synthetic p' e' c') value'))] =>
+    unless p.byteIdx == 3 && e.byteIdx == 5 && !c && value == "same" &&
+        p'.byteIdx == 7 && e'.byteIdx == 11 && c' && value' == "same" do
+      throwError "Smoke lost SourceInfo data ignored by Syntax.structEq"
+  | _, _ => throwError "Smoke SourceInfo metadata structure changed"
+  records := records.push ("source-info-only-distinction", sourceText)
+  let leftOrder : MData := ⟨[(n, .ofNat 1), (n, .ofNat 2)]⟩
+  let rightOrder : MData := ⟨[(n, .ofNat 2), (n, .ofNat 1)]⟩
+  let orderText ← roundtrip "ordered-duplicate-metadata"
+    (.app (.mdata leftOrder nat) (.mdata rightOrder nat))
+  let .ok (.app (.mdata left _) (.mdata right _)) := decodeClosedExpr orderText
+    | throwError "Smoke metadata pair shape changed"
+  match left.entries, right.entries with
+  | [(_, .ofNat 1), (_, .ofNat 2)], [(_, .ofNat 2), (_, .ofNat 1)] => pure ()
+  | _, _ => throwError "Smoke changed metadata order or duplicate keys"
+  records := records.push ("ordered-duplicate-metadata", orderText)
+  let rawText ← roundtrip "full-substring-carriers"
+    (.mdata ⟨[(n, .ofSyntax (.ident original rawA numbered []))]⟩ nat)
+  let .ok (.mdata md _) := decodeClosedExpr rawText
+    | throwError "Smoke original SourceInfo wrapper changed"
+  match md.entries with
+  | [(_, .ofSyntax (.ident (.original lead pos trail endPos) raw val []))] =>
+    unless lead.str == rawA.str && lead.startPos.byteIdx == 1 && lead.stopPos.byteIdx == 4 &&
+        trail.str == rawB.str && trail.startPos.byteIdx == 7 && trail.stopPos.byteIdx == 10 &&
+        pos.byteIdx == huge && endPos.byteIdx == huge + 17 &&
+        raw.str == rawA.str && raw.startPos.byteIdx == 1 && raw.stopPos.byteIdx == 4 &&
+        val == numbered do
+      throwError "Smoke lost substring carrier, offset, or source position"
+  | _ => throwError "Smoke original SourceInfo structure changed"
+  records := records.push ("full-substring-carriers", rawText)
+  let nameA ← roundtrip "name-string-segment" (.const (Name.str n "1") [])
+  let nameB ← roundtrip "name-number-segment" (.const (Name.num n 1) [])
+  unless nameA != nameB do throwError "Smoke merged numeric and string Name segments"
+  records := records.push ("name-string-segment", nameA)
+  records := records.push ("name-number-segment", nameB)
+  let letA ← roundtrip "let-false-check" (.letE n nat nat nat false)
+  let letB ← roundtrip "let-true-check" (.letE n nat nat nat true)
+  unless letA != letB do throwError "Smoke merged let nonDep flags"
+  let mut shared : Expr := nat
+  for _ in [:10000] do shared := .app shared shared
+  let sharedText ← roundtrip "ten-thousand-shared-dag" shared
+  let .ok sharedDoc := Json.parse sharedText | throwError "Smoke shared JSON parse failed"
+  let .ok sharedNodes := sharedDoc.getObjValAs? (Array Json) "nodes"
+    | throwError "Smoke shared nodes missing"
+  unless sharedNodes.size < 10020 do throwError "Smoke expanded the shared DAG"
+  records := records.push ("ten-thousand-shared-dag", sharedText)
+  let mut deep : Expr := nat
+  for _ in [:300] do deep := .app deep nat
+  records := records.push ("three-hundred-deep-spine", ← roundtrip "deep-spine" deep)
+  let mut tags : Array String := #[]
+  for (label, text) in records do
+    let .ok doc := Json.parse text | throwError "Smoke JSON parse failed for {label}"
+    let .ok nodes := doc.getObjValAs? (Array Json) "nodes"
+      | throwError "Smoke nodes missing for {label}"
+    for row in nodes do
+      let .ok fields := row.getArr? | throwError "Smoke row is not an array"
+      let some tagValue := fields[0]? | throwError "Smoke row is empty"
+      let .ok tag := tagValue.getStr? | throwError "Smoke tag is not a string"
+      unless tags.contains tag do tags := tags.push tag
+    stdout.putStrLn ("EXPR_DAG_CORE_CASE " ++
+      (Json.mkObj [("label", toJson label), ("dag", toJson text)]).compress)
+    stdout.flush
+  for tag in (#["string", "name.anonymous", "name.str", "name.num",
+      "level.zero", "level.succ", "level.max", "level.imax", "level.param",
+      "substring.raw", "source.none", "source.original", "source.synthetic",
+      "syntax.missing", "syntax.node", "syntax.atom", "syntax.ident",
+      "preresolved.namespace", "preresolved.decl", "data.string", "data.bool",
+      "data.name", "data.nat", "data.int", "data.syntax", "metadata",
+      "expr.bvar", "expr.sort", "expr.const", "expr.app", "expr.lam",
+      "expr.forallE", "expr.letE", "expr.litNat", "expr.litStr", "expr.mdata",
+      "expr.proj"] : Array String) do
+    unless tags.contains tag do throwError "Smoke missed constructor {tag}"
+  let wireText ← IO.FS.readFile "independent-fixtures.json"
+  let .ok wireDoc := Json.parse wireText | throwError "Fixture JSON parse failed"
+  let .ok wires := wireDoc.getObjValAs? (Array Json) "fixtures"
+    | throwError "Fixture rows missing"
+  let mut accepted := 0
+  let mut rejected := 0
+  for fixture in wires do
+    let .ok label := fixture.getObjValAs? String "label" | throwError "Fixture label missing"
+    let .ok text := fixture.getObjValAs? String "text" | throwError "Fixture text missing"
+    let .ok expected := fixture.getObjValAs? Bool "accept" | throwError "Fixture expectation missing"
+    match decodeClosedExpr text 1000000 with
+    | .ok expr =>
+      unless expected do throwError "Accepted independent negative fixture {label}"
+      let encoded ← encodeClosedExpr expr 1000000
+      accepted := accepted + 1
+      stdout.putStrLn ("EXPR_DAG_CORE_WIRE " ++
+        (Json.mkObj [("label", toJson label), ("accepted", toJson true),
+          ("dag", toJson encoded)]).compress)
+      stdout.flush
+    | .error message =>
+      if expected then throwError "Rejected independent positive fixture {label}: {message}"
+      rejected := rejected + 1
+      stdout.putStrLn ("EXPR_DAG_CORE_WIRE " ++
+        (Json.mkObj [("label", toJson label), ("accepted", toJson false),
+          ("message", toJson message)]).compress)
+      stdout.flush
+  unless accepted == 54 && rejected == 32 do throwError "Not all 86 wire fixtures were executed"
+  let tiny ← roundtrip "budget-fixture" (.sort .zero)
+  match decodeClosedExpr tiny 1 with
+  | .ok _ => throwError "Decoder ignored the supplied work limit"
+  | .error _ => pure ()
+  let exhausted ← try
+    let _ ← encodeClosedExpr (.sort .zero) 1
+    pure false
+  catch _ => pure true
+  unless exhausted do throwError "Encoder ignored the supplied work limit"
+  stdout.putStrLn ("EXPR_DAG_CORE_SUMMARY " ++
+    (Json.mkObj [("status", toJson "diagnostic-only-passed"),
+      ("roundtrip_cases", toJson records.size), ("constructor_tags", toJson tags),
+      ("wire_accepted", toJson accepted), ("wire_rejected", toJson rejected),
+      ("budget_rejections", toJson (2 : Nat)), ("project_proof_acceptance", toJson false)]).compress)
+  stdout.flush
