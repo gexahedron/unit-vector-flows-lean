@@ -281,9 +281,10 @@ theorem selectedOrderedPacket_uniformlyConverges
       (∀ z ∈ JainFirst.Floer.closedStrip, stripMap v.map z = P.centralMap z) ∧
       TendstoUniformly (fun n t ↦ (u (P.refinement.subsequence n)).map t)
         (fun t ↦ v.map t) atTop := by
-  letI : Subsingleton (Fin (P.count + 1)) := by
+  let : Subsingleton (Fin (P.count + 1)) := by
     rw [hCount]
-    infer_instance
+    exact ⟨fun i j ↦ Fin.ext
+      ((Nat.lt_one_iff.mp i.isLt).trans (Nat.lt_one_iff.mp j.isLt).symm)⟩
   have hCentre (j : Fin (P.count + 1)) (n : ℕ) :
       P.refinement.centre j n = 0 := by
     have hj : j = P.refinement.zeroIndex := Subsingleton.elim _ _
@@ -361,11 +362,11 @@ theorem selectedOrderedPacket_uniformlyConverges
   let FP : Set C(ChordInterval, Target) :=
     range (fun x : HamiltonianChord A (Track forward chordFinish) Upper ↦ x.val)
   have hFN : FN.Finite := by
-    letI : Finite (HamiltonianChord A (Track forward chordStart) Upper) :=
+    let : Finite (HamiltonianChord A (Track forward chordStart) Upper) :=
       retained_cylindrical_tail_finite_chords hQ W s p b K he false
     exact Set.finite_range _
   have hFP : FP.Finite := by
-    letI : Finite (HamiltonianChord A (Track forward chordFinish) Upper) :=
+    let : Finite (HamiltonianChord A (Track forward chordFinish) Upper) :=
       retained_cylindrical_tail_finite_chords hQ W s p b K he true
     exact Set.finite_range _
   have hNearN : ∀ ε > 0, ∃ R₀ : ℝ, ∀ᶠ n in atTop, ∀ r : ℝ,
