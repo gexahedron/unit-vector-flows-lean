@@ -1,0 +1,350 @@
+✔ [21269/21277] Built JainFirst.Pairwise.NativeCompactPhysicalOriginalDirectional (65s)
+✔ [21271/21277] Built JainFirst.Pairwise.NativeSelectedContinuationReadoutDirectionalConjugacy (74s)
+✖ [21273/21277] Building JainFirst.Pairwise.NativeCompactPhysicalOriginalStateDirectional (134s)
+trace: .> LEAN_PATH=/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/Cli/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/batteries/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/Qq/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/aesop/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/importGraph/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/plausible/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/mathlib/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/TauCeti/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/build/lib/lean /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lean-ci/toolchains/46bc52e7df9951794fac271d46a5013a/bin/lean /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/JainFirst/Pairwise/NativeCompactPhysicalOriginalStateDirectional.lean -o /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/build/lib/lean/JainFirst/Pairwise/NativeCompactPhysicalOriginalStateDirectional.olean -i /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/build/lib/lean/JainFirst/Pairwise/NativeCompactPhysicalOriginalStateDirectional.ilean -c /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/build/ir/JainFirst/Pairwise/NativeCompactPhysicalOriginalStateDirectional.c --setup /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/build/ir/JainFirst/Pairwise/NativeCompactPhysicalOriginalStateDirectional.setup.json --json
+error: JainFirst/Pairwise/NativeCompactPhysicalOriginalStateDirectional.lean:324:35: unsolved goals
+D : Type
+inst✝¹⁹ : Fintype D
+B₀ B₁ H₀ H₁ N₀ N₁ : Type
+inst✝¹⁸ : NormedAddCommGroup B₀
+inst✝¹⁷ : NormedSpace ℝ B₀
+inst✝¹⁶ : FiniteDimensional ℝ B₀
+inst✝¹⁵ : NormedAddCommGroup B₁
+inst✝¹⁴ : NormedSpace ℝ B₁
+inst✝¹³ : FiniteDimensional ℝ B₁
+inst✝¹² : TopologicalSpace H₀
+I₀ : ModelWithCorners ℝ B₀ H₀
+inst✝¹¹ : I₀.Boundaryless
+inst✝¹⁰ : TopologicalSpace H₁
+I₁ : ModelWithCorners ℝ B₁ H₁
+inst✝⁹ : I₁.Boundaryless
+inst✝⁸ : TopologicalSpace N₀
+inst✝⁷ : ChartedSpace H₀ N₀
+inst✝⁶ : IsManifold I₀ ∞ N₀
+inst✝⁵ : TopologicalSpace N₁
+inst✝⁴ : ChartedSpace H₁ N₁
+inst✝³ : IsManifold I₁ ∞ N₁
+form : SmoothTwoForm I (D → ↑UnitSphere)
+D₀ : ContinuationData form
+Pminus Pplus : StripData form
+K : Set (D → ↑UnitSphere)
+X : Type
+inst✝² : NormedAddCommGroup X
+inst✝¹ : NormedSpace ℝ X
+inst✝ : FiniteDimensional ℝ X
+hω : form.IsSymplectic
+family : AdmissibleContinuationFamily D₀ Pminus Pplus univ K
+a : ↥HilbertParameters
+j₀ : SmoothEmbedding I₀ I ∞ N₀ (D → ↑UnitSphere)
+j₁ : SmoothEmbedding I₁ I ∞ N₁ (D → ↑UnitSphere)
+hLag₀ : SmoothTwoForm.IsNondegenerate.IsLagrangianEmbedding I₀ ⋯ ⇑j₀
+hLag₁ : SmoothTwoForm.IsNondegenerate.IsLagrangianEmbedding I₁ ⋯ ⇑j₁
+input : HamiltonianChord Pplus (range ⇑j₀) (range ⇑j₁)
+output : HamiltonianChord Pminus (range ⇑j₀) (range ⇑j₁)
+u : ContinuationStrip (family.data a) (fun x => range ⇑j₀) (fun x => range ⇑j₁) ↑input ↑output
+δ gapPos gapNeg : ℝ
+hPos : AdmissibleWeight δ gapPos
+hNeg : AdmissibleWeight δ gapNeg
+hSpecPos :
+  EndSpectralRealization Pplus (cobordismFixedBoundary_embeddingBrane j₀) (cobordismFixedBoundary_embeddingBrane j₁)
+    (chordFlow Pplus 0) input gapPos
+hSpecNeg :
+  EndSpectralRealization Pminus (cobordismFixedBoundary_embeddingBrane j₀) (cobordismFixedBoundary_embeddingBrane j₁)
+    (chordFlow Pminus 0) output gapNeg
+hEnd : ContinuationStripFullEndJets u δ
+hAllEnd :
+  ∀ (a' : ↥HilbertParameters)
+    (v : ContinuationStrip (family.data a') (fun x => range ⇑j₀) (fun x => range ⇑j₁) ↑input ↑output),
+    ContinuationStripFullEndJets v δ
+C :
+  RetainedNativeChart family δ (fun x => range ⇑j₀) (fun x => range ⇑j₁)
+    (fun x => cobordismFixedBoundary_embeddingBrane j₀) (fun x => cobordismFixedBoundary_embeddingBrane j₁) ↑input
+    ↑output
+x : ↥(StripW1p δ C.planes 4)
+g : ChartReadoutGeometry incl C
+hx : x ∈ C.tube.core
+hMap : C.tube.map x = u.map
+hOnto : Surjective ⇑(fderiv ℝ (fun q => C.sectionMap (q, a)) x)
+C' :
+  RetainedNativeChart family δ (fun x => range ⇑j₀) (fun x => range ⇑j₁)
+    (fun x => cobordismFixedBoundary_embeddingBrane j₀) (fun x => cobordismFixedBoundary_embeddingBrane j₁) ↑input
+    ↑output
+hParameter : C'.centreParameter = a
+hCentre : C'.centre.map = u.map
+hReference :
+  Surjective ⇑C'.stateLinearization →
+    ∃ N,
+      (∀ᵐ (z : ℝ × ℝ) ∂volume.restrict openStrip,
+          ∀ (j : (D → R²) × (D → R²) × (D → R²)),
+            (↑↑N z) j = j.2.1 + (C'.coefficients.statePrincipal z) j.2.2 + (C'.coefficients.statePotential z) j.1) ∧
+        stripJetOperator δ C'.planes 4 N = C'.stateLinearization ∧
+          (∀ᵐ (z : ℝ × ℝ) ∂volume.restrict openStrip, ∀ (v : D → R²), (↑↑N z) (0, v, 0) = v) ∧
+            ∀ (α : ℝ),
+              |α| ≤ δ →
+                (stripJetOperator 0 C'.planes 4 (stripDirectionalSymbol N α)).IsFredholm ∧
+                  ∃ Q,
+                    stripJetOperator 0 C'.planes 4 (stripDirectionalSymbol N α) ∘SL Q =
+                      ContinuousLinearMap.id ℝ ↥(StripLp 4)
+g' : ChartReadoutGeometry incl C'
+hMap' : C'.tube.map 0 = u.map
+hOnto' : Surjective ⇑C'.stateLinearization
+M₀ : ↥(Lp ((D → R²) × (D → R²) × (D → R²) →L[ℝ] D → R²) ∞ (volume.restrict openStrip))
+hM₀ :
+  ∀ᵐ (z : ℝ × ℝ) ∂volume.restrict openStrip,
+    ∀ (j : (D → R²) × (D → R²) × (D → R²)),
+      (↑↑M₀ z) j = j.2.1 + (C'.coefficients.statePrincipal z) j.2.2 + (C'.coefficients.statePotential z) j.1
+left✝³ : stripJetOperator δ C'.planes 4 M₀ = C'.stateLinearization
+left✝² : ∀ᵐ (z : ℝ × ℝ) ∂volume.restrict openStrip, ∀ (v : D → R²), (↑↑M₀ z) (0, v, 0) = v
+hReferenceAll :
+  ∀ (α : ℝ),
+    |α| ≤ δ →
+      (stripJetOperator 0 C'.planes 4 (stripDirectionalSymbol M₀ α)).IsFredholm ∧
+        ∃ Q, stripJetOperator 0 C'.planes 4 (stripDirectionalSymbol M₀ α) ∘SL Q = ContinuousLinearMap.id ℝ ↥(StripLp 4)
+N N' : ↥(Lp ((D → R²) × (D → R²) × (D → R²) →L[ℝ] D → R²) ∞ (volume.restrict openStrip))
+hN :
+  ∀ᵐ (z : ℝ × ℝ) ∂volume.restrict openStrip,
+    ∀ (j : (D → R²) × (D → R²) × (D → R²)),
+      (↑↑N z) j =
+        spatialCoefficientFirstJet (fun p => C.coefficients.principal (a, p)) (fun p => C.coefficients.zeroth (a, p))
+          (C.coefficients.background z) ((C.tube.fullBoundedValue x) z)
+          ((fderivWithin ℝ (fun q => (C.tube.fullBoundedValue x) q) Floer.closedStrip z) (0, 1)) j
+hN' :
+  ∀ᵐ (z : ℝ × ℝ) ∂volume.restrict openStrip,
+    ∀ (j : (D → R²) × (D → R²) × (D → R²)),
+      (↑↑N' z) j =
+        spatialCoefficientFirstJet (fun p => C'.coefficients.principal (a, p)) (fun p => C'.coefficients.zeroth (a, p))
+          (C'.coefficients.background z) ((C'.tube.fullBoundedValue 0) z)
+          ((fderivWithin ℝ (fun q => (C'.tube.fullBoundedValue 0) q) Floer.closedStrip z) (0, 1)) j
+hD : fderiv ℝ (fun q => C.sectionMap (q, a)) x = stripJetOperator δ C.planes 4 N
+left✝¹ : fderiv ℝ (fun q => C'.sectionMap (q, a)) 0 = stripJetOperator δ C'.planes 4 N'
+hLong : ∀ᵐ (z : ℝ × ℝ) ∂volume.restrict openStrip, ∀ (w : D → R²), (↑↑N z) (0, w, 0) = w
+left✝ : ∀ᵐ (z : ℝ × ℝ) ∂volume.restrict openStrip, ∀ (w : D → R²), (↑↑N' z) (0, w, 0) = w
+hCompare :
+  ∀ (α : ℝ),
+    (∀ᵐ (z : ℝ × ℝ) ∂volume.restrict openStrip,
+        ∀ (j : (D → R²) × (D → R²) × (D → R²)),
+          (↑↑(stripDirectionalSymbol N' α) z)
+              ((Native.Slice.Block.stripFibreJetField
+                  (retainedReadoutFibreMap (g.atNativeSolution hx u hMap hEnd) (g'.atNativeSolution ⋯ u hMap' hEnd)
+                      ⋯).toFun
+                  z)
+                j) =
+            ((retainedReadoutFibreMap (g.atNativeSolution hx u hMap hEnd) (g'.atNativeSolution ⋯ u hMap' hEnd) ⋯).toFun
+                z)
+              ((↑↑(stripDirectionalSymbol N α) z) j)) ∧
+      stripJetOperator 0 C'.planes 4 (stripDirectionalSymbol N' α) ∘SL
+            (retainedReadoutFibreMap (g.atNativeSolution hx u hMap hEnd) (g'.atNativeSolution ⋯ u hMap' hEnd)
+                  ⋯).sourceMap
+              0 4 =
+          (retainedReadoutFibreMap (g.atNativeSolution hx u hMap hEnd) (g'.atNativeSolution ⋯ u hMap' hEnd) ⋯).targetMap
+              4 ∘SL
+            stripJetOperator 0 C.planes 4 (stripDirectionalSymbol N α) ∧
+        ((stripJetOperator 0 C'.planes 4 (stripDirectionalSymbol N' α)).IsFredholm ↔
+            (stripJetOperator 0 C.planes 4 (stripDirectionalSymbol N α)).IsFredholm) ∧
+          (Surjective ⇑(stripJetOperator 0 C'.planes 4 (stripDirectionalSymbol N' α)) ↔
+            Surjective ⇑(stripJetOperator 0 C.planes 4 (stripDirectionalSymbol N α)))
+hValueZero : (fun q => (C'.tube.fullBoundedValue 0) q) = fun x => 0
+hValue : ∀ (z : ℝ × ℝ), (C'.tube.fullBoundedValue 0) z = 0
+z : ℝ × ℝ
+⊢ fderivWithin ℝ (fun q => 0) Floer.closedStrip z = 0
+warning: JainFirst/Pairwise/NativeCompactPhysicalOriginalStateDirectional.lean:333:6: `ContinuousLinearMap.zero_apply` has been deprecated: Use `zero_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.zero_apply` to `zero_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵zero_apply
+error: JainFirst/Pairwise/NativeCompactPhysicalOriginalStateDirectional.lean:326:39: unsolved goals
+D : Type
+inst✝¹⁹ : Fintype D
+B₀ B₁ H₀ H₁ N₀ N₁ : Type
+inst✝¹⁸ : NormedAddCommGroup B₀
+inst✝¹⁷ : NormedSpace ℝ B₀
+inst✝¹⁶ : FiniteDimensional ℝ B₀
+inst✝¹⁵ : NormedAddCommGroup B₁
+inst✝¹⁴ : NormedSpace ℝ B₁
+inst✝¹³ : FiniteDimensional ℝ B₁
+inst✝¹² : TopologicalSpace H₀
+I₀ : ModelWithCorners ℝ B₀ H₀
+inst✝¹¹ : I₀.Boundaryless
+inst✝¹⁰ : TopologicalSpace H₁
+I₁ : ModelWithCorners ℝ B₁ H₁
+inst✝⁹ : I₁.Boundaryless
+inst✝⁸ : TopologicalSpace N₀
+inst✝⁷ : ChartedSpace H₀ N₀
+inst✝⁶ : IsManifold I₀ ∞ N₀
+inst✝⁵ : TopologicalSpace N₁
+inst✝⁴ : ChartedSpace H₁ N₁
+inst✝³ : IsManifold I₁ ∞ N₁
+form : SmoothTwoForm I (D → ↑UnitSphere)
+D₀ : ContinuationData form
+Pminus Pplus : StripData form
+K : Set (D → ↑UnitSphere)
+X : Type
+inst✝² : NormedAddCommGroup X
+inst✝¹ : NormedSpace ℝ X
+inst✝ : FiniteDimensional ℝ X
+hω : form.IsSymplectic
+family : AdmissibleContinuationFamily D₀ Pminus Pplus univ K
+a : ↥HilbertParameters
+j₀ : SmoothEmbedding I₀ I ∞ N₀ (D → ↑UnitSphere)
+j₁ : SmoothEmbedding I₁ I ∞ N₁ (D → ↑UnitSphere)
+hLag₀ : SmoothTwoForm.IsNondegenerate.IsLagrangianEmbedding I₀ ⋯ ⇑j₀
+hLag₁ : SmoothTwoForm.IsNondegenerate.IsLagrangianEmbedding I₁ ⋯ ⇑j₁
+input : HamiltonianChord Pplus (range ⇑j₀) (range ⇑j₁)
+output : HamiltonianChord Pminus (range ⇑j₀) (range ⇑j₁)
+u : ContinuationStrip (family.data a) (fun x => range ⇑j₀) (fun x => range ⇑j₁) ↑input ↑output
+δ gapPos gapNeg : ℝ
+hPos : AdmissibleWeight δ gapPos
+hNeg : AdmissibleWeight δ gapNeg
+hSpecPos :
+  EndSpectralRealization Pplus (cobordismFixedBoundary_embeddingBrane j₀) (cobordismFixedBoundary_embeddingBrane j₁)
+    (chordFlow Pplus 0) input gapPos
+hSpecNeg :
+  EndSpectralRealization Pminus (cobordismFixedBoundary_embeddingBrane j₀) (cobordismFixedBoundary_embeddingBrane j₁)
+    (chordFlow Pminus 0) output gapNeg
+hEnd : ContinuationStripFullEndJets u δ
+hAllEnd :
+  ∀ (a' : ↥HilbertParameters)
+    (v : ContinuationStrip (family.data a') (fun x => range ⇑j₀) (fun x => range ⇑j₁) ↑input ↑output),
+    ContinuationStripFullEndJets v δ
+C :
+  RetainedNativeChart family δ (fun x => range ⇑j₀) (fun x => range ⇑j₁)
+    (fun x => cobordismFixedBoundary_embeddingBrane j₀) (fun x => cobordismFixedBoundary_embeddingBrane j₁) ↑input
+    ↑output
+x : ↥(StripW1p δ C.planes 4)
+g : ChartReadoutGeometry incl C
+hx : x ∈ C.tube.core
+hMap : C.tube.map x = u.map
+hOnto : Surjective ⇑(fderiv ℝ (fun q => C.sectionMap (q, a)) x)
+C' :
+  RetainedNativeChart family δ (fun x => range ⇑j₀) (fun x => range ⇑j₁)
+    (fun x => cobordismFixedBoundary_embeddingBrane j₀) (fun x => cobordismFixedBoundary_embeddingBrane j₁) ↑input
+    ↑output
+hParameter : C'.centreParameter = a
+hCentre : C'.centre.map = u.map
+hReference :
+  Surjective ⇑C'.stateLinearization →
+    ∃ N,
+      (∀ᵐ (z : ℝ × ℝ) ∂volume.restrict openStrip,
+          ∀ (j : (D → R²) × (D → R²) × (D → R²)),
+            (↑↑N z) j = j.2.1 + (C'.coefficients.statePrincipal z) j.2.2 + (C'.coefficients.statePotential z) j.1) ∧
+        stripJetOperator δ C'.planes 4 N = C'.stateLinearization ∧
+          (∀ᵐ (z : ℝ × ℝ) ∂volume.restrict openStrip, ∀ (v : D → R²), (↑↑N z) (0, v, 0) = v) ∧
+            ∀ (α : ℝ),
+              |α| ≤ δ →
+                (stripJetOperator 0 C'.planes 4 (stripDirectionalSymbol N α)).IsFredholm ∧
+                  ∃ Q,
+                    stripJetOperator 0 C'.planes 4 (stripDirectionalSymbol N α) ∘SL Q =
+                      ContinuousLinearMap.id ℝ ↥(StripLp 4)
+g' : ChartReadoutGeometry incl C'
+hMap' : C'.tube.map 0 = u.map
+hOnto' : Surjective ⇑C'.stateLinearization
+M₀ : ↥(Lp ((D → R²) × (D → R²) × (D → R²) →L[ℝ] D → R²) ∞ (volume.restrict openStrip))
+hM₀ :
+  ∀ᵐ (z : ℝ × ℝ) ∂volume.restrict openStrip,
+    ∀ (j : (D → R²) × (D → R²) × (D → R²)),
+      (↑↑M₀ z) j = j.2.1 + (C'.coefficients.statePrincipal z) j.2.2 + (C'.coefficients.statePotential z) j.1
+left✝³ : stripJetOperator δ C'.planes 4 M₀ = C'.stateLinearization
+left✝² : ∀ᵐ (z : ℝ × ℝ) ∂volume.restrict openStrip, ∀ (v : D → R²), (↑↑M₀ z) (0, v, 0) = v
+hReferenceAll :
+  ∀ (α : ℝ),
+    |α| ≤ δ →
+      (stripJetOperator 0 C'.planes 4 (stripDirectionalSymbol M₀ α)).IsFredholm ∧
+        ∃ Q, stripJetOperator 0 C'.planes 4 (stripDirectionalSymbol M₀ α) ∘SL Q = ContinuousLinearMap.id ℝ ↥(StripLp 4)
+N N' : ↥(Lp ((D → R²) × (D → R²) × (D → R²) →L[ℝ] D → R²) ∞ (volume.restrict openStrip))
+hN :
+  ∀ᵐ (z : ℝ × ℝ) ∂volume.restrict openStrip,
+    ∀ (j : (D → R²) × (D → R²) × (D → R²)),
+      (↑↑N z) j =
+        spatialCoefficientFirstJet (fun p => C.coefficients.principal (a, p)) (fun p => C.coefficients.zeroth (a, p))
+          (C.coefficients.background z) ((C.tube.fullBoundedValue x) z)
+          ((fderivWithin ℝ (fun q => (C.tube.fullBoundedValue x) q) Floer.closedStrip z) (0, 1)) j
+hN' :
+  ∀ᵐ (z : ℝ × ℝ) ∂volume.restrict openStrip,
+    ∀ (j : (D → R²) × (D → R²) × (D → R²)),
+      (↑↑N' z) j =
+        spatialCoefficientFirstJet (fun p => C'.coefficients.principal (a, p)) (fun p => C'.coefficients.zeroth (a, p))
+          (C'.coefficients.background z) ((C'.tube.fullBoundedValue 0) z)
+          ((fderivWithin ℝ (fun q => (C'.tube.fullBoundedValue 0) q) Floer.closedStrip z) (0, 1)) j
+hD : fderiv ℝ (fun q => C.sectionMap (q, a)) x = stripJetOperator δ C.planes 4 N
+left✝¹ : fderiv ℝ (fun q => C'.sectionMap (q, a)) 0 = stripJetOperator δ C'.planes 4 N'
+hLong : ∀ᵐ (z : ℝ × ℝ) ∂volume.restrict openStrip, ∀ (w : D → R²), (↑↑N z) (0, w, 0) = w
+left✝ : ∀ᵐ (z : ℝ × ℝ) ∂volume.restrict openStrip, ∀ (w : D → R²), (↑↑N' z) (0, w, 0) = w
+hCompare :
+  ∀ (α : ℝ),
+    (∀ᵐ (z : ℝ × ℝ) ∂volume.restrict openStrip,
+        ∀ (j : (D → R²) × (D → R²) × (D → R²)),
+          (↑↑(stripDirectionalSymbol N' α) z)
+              ((Native.Slice.Block.stripFibreJetField
+                  (retainedReadoutFibreMap (g.atNativeSolution hx u hMap hEnd) (g'.atNativeSolution ⋯ u hMap' hEnd)
+                      ⋯).toFun
+                  z)
+                j) =
+            ((retainedReadoutFibreMap (g.atNativeSolution hx u hMap hEnd) (g'.atNativeSolution ⋯ u hMap' hEnd) ⋯).toFun
+                z)
+              ((↑↑(stripDirectionalSymbol N α) z) j)) ∧
+      stripJetOperator 0 C'.planes 4 (stripDirectionalSymbol N' α) ∘SL
+            (retainedReadoutFibreMap (g.atNativeSolution hx u hMap hEnd) (g'.atNativeSolution ⋯ u hMap' hEnd)
+                  ⋯).sourceMap
+              0 4 =
+          (retainedReadoutFibreMap (g.atNativeSolution hx u hMap hEnd) (g'.atNativeSolution ⋯ u hMap' hEnd) ⋯).targetMap
+              4 ∘SL
+            stripJetOperator 0 C.planes 4 (stripDirectionalSymbol N α) ∧
+        ((stripJetOperator 0 C'.planes 4 (stripDirectionalSymbol N' α)).IsFredholm ↔
+            (stripJetOperator 0 C.planes 4 (stripDirectionalSymbol N α)).IsFredholm) ∧
+          (Surjective ⇑(stripJetOperator 0 C'.planes 4 (stripDirectionalSymbol N' α)) ↔
+            Surjective ⇑(stripJetOperator 0 C.planes 4 (stripDirectionalSymbol N α)))
+hValueZero : (fun q => (C'.tube.fullBoundedValue 0) q) = fun x => 0
+hValue : ∀ (z : ℝ × ℝ), (C'.tube.fullBoundedValue 0) z = 0
+hDerivativeZero : ∀ (z : ℝ × ℝ), fderivWithin ℝ (fun q => (C'.tube.fullBoundedValue 0) q) Floer.closedStrip z = 0
+z : ℝ × ℝ
+hn :
+  ∀ (j : (D → R²) × (D → R²) × (D → R²)),
+    (↑↑N' z) j =
+      spatialCoefficientFirstJet (fun p => C'.coefficients.principal (a, p)) (fun p => C'.coefficients.zeroth (a, p))
+        (C'.coefficients.background z) ((C'.tube.fullBoundedValue 0) z)
+        ((fderivWithin ℝ (fun q => (C'.tube.fullBoundedValue 0) q) Floer.closedStrip z) (0, 1)) j
+hm :
+  ∀ (j : (D → R²) × (D → R²) × (D → R²)),
+    (↑↑M₀ z) j = j.2.1 + (C'.coefficients.statePrincipal z) j.2.2 + (C'.coefficients.statePotential z) j.1
+j : (D → R²) × (D → R²) × (D → R²)
+⊢ j.2.1 + (C'.coefficients.principal (a, C'.coefficients.background z, 0)) j.2.2 +
+        ((fderiv ℝ (fun p => C'.coefficients.principal (a, p)) (C'.coefficients.background z, 0)) (0, j.1))
+          ((fderivWithin ℝ (fun q => 0) Floer.closedStrip z) (0, 1)) +
+      (fderiv ℝ (fun y => C'.coefficients.zeroth (a, C'.coefficients.background z, y)) 0) j.1 =
+    j.2.1 + (C'.coefficients.principal (a, C'.coefficients.background z, 0)) j.2.2 +
+      (fderiv ℝ (fun x => C'.coefficients.zeroth (a, C'.coefficients.background z, x)) 0) j.1
+warning: JainFirst/Pairwise/NativeCompactPhysicalOriginalStateDirectional.lean:325:26: This simp argument is unused:
+  fderivWithin_const
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [hValueZero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: JainFirst/Pairwise/NativeCompactPhysicalOriginalStateDirectional.lean:332:42: This simp argument is unused:
+  hValue
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [spatialCoefficientFirstJet, hDerivativeZero, ContinuousLinearMap.zero_apply, map_zero, add_zero,
+    ContinuationSectionCoefficients.statePrincipal, ContinuationSectionCoefficients.statePotential, hParameter]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: JainFirst/Pairwise/NativeCompactPhysicalOriginalStateDirectional.lean:332:49: This simp argument is unused:
+  hDerivativeZero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [spatialCoefficientFirstJet, hValue, ContinuousLinearMap.zero_apply, map_zero, add_zero,
+    ContinuationSectionCoefficients.statePrincipal, ContinuationSectionCoefficients.statePotential, hParameter]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: JainFirst/Pairwise/NativeCompactPhysicalOriginalStateDirectional.lean:333:46: This simp argument is unused:
+  add_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [spatialCoefficientFirstJet, hValue, hDerivativeZero, ContinuousLinearMap.zero_apply, map_zero,
+    ContinuationSectionCoefficients.statePrincipal, ContinuationSectionCoefficients.statePotential, hParameter]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Some required targets logged failures:
+- JainFirst.Pairwise.NativeCompactPhysicalOriginalStateDirectional
+error: build failed

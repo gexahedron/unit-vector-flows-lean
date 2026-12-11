@@ -1,0 +1,16 @@
+{
+  "groups": [
+    {
+      "label": "Use the actual pointwise constant-derivative theorem",
+      "old": "    simp only [hValueZero,fderivWithin_const]\n",
+      "new": "    rw [hValueZero]\n    exact fderivWithin_const_apply (0 : Fibre)\n"
+    },
+    {
+      "label": "Rewrite the two proved zero identities before expanding the raw four-term symbol; use the current zero application lemma",
+      "old": "    rw [hn,hm]\n    simp only [spatialCoefficientFirstJet,hValue,hDerivativeZero,\n      ContinuousLinearMap.zero_apply,map_zero,add_zero,\n",
+      "new": "    rw [hn,hm,hDerivativeZero z,hValue z]\n    simp only [spatialCoefficientFirstJet,zero_apply,map_zero,add_zero,\n"
+    }
+  ],
+  "each_old_and_new_occurs_once": true,
+  "full_forward_inverse_exact": true
+}
