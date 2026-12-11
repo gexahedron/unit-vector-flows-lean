@@ -20841,7 +20841,8 @@
         "continuation-homotopies--parameter-equation-passage",
         "cylindrical-continuation-energy",
         "cylindrical-comparison--actual-index-attachment",
-        "continuation-analysis--parameter-fredholm"
+        "continuation-analysis--parameter-fredholm",
+        "continuation-analysis--parameter-sections"
       ],
       "files": [
         "JainFirst/Floer/ContinuationCore.lean",
@@ -20886,7 +20887,8 @@
         "continuation-homotopies--parameter-small-energy",
         "cylindrical-continuation-energy",
         "cylindrical-comparison--actual-index-attachment",
-        "continuation-analysis--parameter-fredholm"
+        "continuation-analysis--parameter-fredholm",
+        "continuation-analysis--parameter-sections"
       ],
       "files": [
         "JainFirst/Floer/ContinuationCore.lean",
@@ -21850,7 +21852,8 @@
         "trace-maslov--image-even-integers",
         "degree-energy-bound--vertex-maslov-degree",
         "degree-energy-bound--stage-maslov-degree",
-        "degree-energy-bound--compact-stage-class-area"
+        "degree-energy-bound--compact-stage-class-area",
+        "continuation-analysis--parameter-sections"
       ],
       "files": [
         "JainFirst/Pairwise/NativeCylindricalTraceMonotonicity.lean",
@@ -21869,7 +21872,7 @@
         "continuationSection": "continuation-analysis--sections",
         "continuationMember": "continuation-regularity",
         "homotopyData": "continuation-analysis--parameter-data",
-        "homotopySection": "continuation-analysis--parameter-sections"
+        "homotopySection": "continuation-analysis--parameter-fredholm"
       }
     },
     {
@@ -26910,7 +26913,8 @@
       "statement": "The full native residual of H_tau,c is jointly smooth in the original state, geometric homotopy parameter and permitted relative perturbation parameter.",
       "status": "open",
       "needs": [
-        "continuation-analysis--parameter-data"
+        "continuation-analysis--parameter-data",
+        "continuation-analysis--parameter-fredholm"
       ],
       "files": [
         "JainFirst/Pairwise/HamiltonianImageContinuationWeightedParameter.lean",
@@ -26928,24 +26932,31 @@
         "continuationSection": "continuation-analysis--sections",
         "continuationMember": "continuation-regularity",
         "homotopyData": "continuation-analysis--parameter-data",
-        "homotopySection": "continuation-analysis--parameter-sections"
+        "homotopySection": "continuation-analysis--parameter-fredholm"
       }
     },
     {
       "id": "continuation-analysis--parameter-fredholm",
       "title": "Prove the full parameter derivative Fredholm",
       "statement": "At fixed c, the derivative in state and the actual homotopy parameter for H_tau,c is Fredholm on its retained original completion.",
-      "status": "open",
+      "status": "proved",
       "needs": [
-        "continuation-analysis--parameter-sections"
+        "continuation-analysis--parameter-data"
       ],
       "files": [
         "JainFirst/Pairwise/HamiltonianImageContinuationWeightedParameter.lean",
         "JainFirst/Native/StripAnalysis/StripEuclideanMovingBoundaryIndex.lean",
-        "JainFirst/Pairwise/HamiltonianImageContinuationParameterFredholm.lean"
+        "JainFirst/Pairwise/HamiltonianImageContinuationParameterFredholm.lean",
+        "JainFirst/Unconditional/RelativeContinuationFredholm/Compact.lean",
+        "JainFirst/Unconditional/RelativeContinuationFredholm/CompactSelected.lean",
+        "JainFirst/Unconditional/RelativeContinuationFredholm/CompactCylindrical.lean",
+        "JainFirst/Unconditional/RelativeContinuationFredholm/MovingProduction.lean",
+        "JainFirst/Unconditional/RelativeContinuationFredholm/MovingSelected.lean",
+        "JainFirst/Unconditional/RelativeContinuationFredholm/MovingAttachment.lean",
+        "JainFirst/Unconditional/RelativeContinuationFredholm/MovingRegularAttachment.lean"
       ],
       "assumptions": "For each fixed graph instance retain the exact required ordered endpoint data, full chord paths, original boundary labels or prescribed moving tracks, coefficient field and characters. K_b denotes one retained admissible family; K is its one selected regular member. Never replace an endpoint or reselect the datum independently in a downstream action. The fixed-parameter state block must be exactly the full continuation operator already identified for H_tau in the retained admissible family. Include the literal geometric parameter contribution and actual moving boundary variation, with the original weight. No zero-H ordinary operator may replace that block.",
-      "evidence": "Open actual operator attachment. Finite-dimensional parameter extension is algebraic only after the actual section and state block have been identified. Reuse update, 6 Dec: The theorems continuationStateFamilyLinearization_isFredholm and fderiv_continuationStateFamily_isFredholm in HamiltonianImageContinuationParameterFredholm.lean attach pinned TauCeti finite-domain stabilization to the literal finite Hamiltonian family at (0,0), retaining its original state space and columns. This supplies that reference-point instance; identifying the actual geometric homotopy derivative and moving-boundary state block remains required. Exact existing premise inherited from the retired checked application continuation-analysis--parameter-universal-onto: For that identical retained joint section Ψ, with both relative Hilbert coordinates fixed at c, the actual state-plus-real-neck derivative fderiv (fun (x,T) => Ψ(x,(T,c))) at the original native center is Fredholm on the same completion and target. No fixed comparison-family operator or independently chosen chart may replace it. The proof recovers the same state block internally and concludes surjectivity of the full state/neck/relative derivative.  The complete original conditional interface from continuation-analysis--parameter-universal-onto remains binding here. At each positive-neck centre use the same locally adopted RetainedMovingCoefficientPacket.sectionMap as parameter-sections. Its actual state-plus-real-neck fderiv, with the original relative pair fixed, is precisely hGeo in section_onto_of_geometricFredholm. Identifying and proving Fredholmness of this actual operator stays Open on the original weight, tracks and completion; no comparison operator or independent chart replaces it.",
+      "evidence": "Kernel-checked local operator attachment is proved for all nine original relative-family cases in §3.1 under their original endpoint, weight and selection hypotheses, retaining ordered endpoints, admissible families and selected members, full chord paths, original boundary labels or moving tracks, coefficient field and characters. Each compact ordinary, selected, cylindrical physical/final or incoming instance has one retained packet supplying the native section and its Fredholm conclusions. Its actual state-plus-real-neck derivative holds the single relative Hilbert coordinate fixed and retains the abstract index shift by one. The moving construction derives Fredholmness of its actual native frozen state block from the retained signed end data, using the full continuation Hamiltonian and original weighted completion. Its actual state-plus-real-neck derivative holds the relative Hilbert pair fixed. In both constructions the literal real-neck column is attached to that same Fredholm state block, without reselecting the section or reference and without a finite-dimensional Hilbert-parameter assumption. At positive-neck centres, exists_retainedMovingCoefficientPacket_native_fredholm_onto adopts one RetainedMovingCoefficientPacket from the constructed reference/coefficient witnesses and retains all nine native-section clauses. For precisely that P.sectionMap it proves Fredholmness of its actual fixed-pair geometric derivative on the same completion and target. This identical proof is passed as hGeo to P.section_onto_of_geometricFredholm, giving surjectivity of the full state/neck/relative derivative under the original positive-neck premise. No equality to an independently selected packet is inferred. At the cylindrical zero-neck identity face, the literal active retainedMovingSection_at_regularMember retains constructed state Fredholmness, the actual fixed-pair geometric Fredholm derivative and the original identity regularity certificate together. The separate downstream parameter-sections action consumes these same already constructed local packets and remains Open for the full completed native and relative-boundary atlas/zero-correspondence, including overlaps. No global section or continuous chart selector, whole-proof completion or numerical geometric index identification is claimed here.",
       "legacyId": "continuation-homotopies",
       "group": "Replacing one edge",
       "paper": "s31",
@@ -26956,7 +26967,7 @@
         "continuationSection": "continuation-analysis--sections",
         "continuationMember": "continuation-regularity",
         "homotopyData": "continuation-analysis--parameter-data",
-        "homotopySection": "continuation-analysis--parameter-sections"
+        "homotopySection": "continuation-analysis--parameter-fredholm"
       }
     },
     {
@@ -44380,7 +44391,7 @@
         },
         {
           "path": "JainFirst/Unconditional/RelativeIdentityRegularity/SelectedIdentityAdoption.lean",
-          "sourceSha256": "e647a533f2205985b7ea7f010c5090671754a01bedfede149390dbdfce763351",
+          "sourceSha256": "2e9537140af47092bdb7230265843dfb94fc3e8eea1530ebb329d27ac06b68d5",
           "activeSupport": []
         },
         {
@@ -44667,8 +44678,8 @@
         },
         {
           "path": "JainFirst/Unconditional/ContinuationIdentityFace/Selected.lean",
-          "gitBlob": "54e2109ce9aceb7494219047463b81a0c3f0c6c0",
-          "sourceSha256": "ea1f54051983514f81944aa9a63aec5c9205ca4bad1771aaee0143f5010302aa",
+          "gitBlob": "5e260612522b652c2383ad5a0e034b57f4d3771d",
+          "sourceSha256": "127c1ef357fc779a75b98bc36b886df680f733f10d9f87a7355067fab8ddc9e4",
           "activeSupport": [
             "continuation-homotopies--identity-face-count"
           ]
@@ -45307,6 +45318,270 @@
           ]
         }
       ]
+    },
+    "relativeParameterFredholm23c584": {
+      "action": "continuation-analysis--parameter-fredholm",
+      "decision": "accepted local original contract",
+      "proofSourceCommit": "5c2b6c836dd548fc1d7125d48ca10e27bcd769c8",
+      "compiledCheckout": "a1d5d8eeb9c57cfc1bbf33697a0355c5d53b63e7",
+      "proofProvider": {
+        "run_id": 48696852128,
+        "run_attempt": 1,
+        "job_id": 149686138968,
+        "artifact_id": 16482064346,
+        "artifact_sha256": "70c7fa4de67fadd31ec61f37cfe8d3c95eaf4059bc792ae28d5e11cebd481bde"
+      },
+      "receiverProvider": {
+        "run_id": 48705278917,
+        "run_attempt": 1,
+        "job_id": 149714751021,
+        "job_name": "verify",
+        "workflow_id": 449277284,
+        "event": "push",
+        "branch": "codex/23c584-a1d5-evidence-receiver",
+        "workflow_path": ".github/workflows/relative-parameter-fredholm-evidence-23c584.yml",
+        "workflow_commit": "9a774902621207637bf892b25801eb968c62061b",
+        "workflow_git_blob": "54e71ad6aa864d073cc34c0b08cdf0f866eda0f6",
+        "required_successful_steps": [
+          "Check focused parser and provenance rejection cases",
+          "Verify the reviewed readback source and transport tests",
+          "Verify the reviewed exact successful artifact",
+          "Export complete receiver inventory for pending independent review",
+          "Preserve complete records and bounded diagnostics separately"
+        ],
+        "artifact_id": 16482894542,
+        "artifact_name": "relative-parameter-fredholm-evidence-23c584-1",
+        "artifact_bytes": 19820008,
+        "artifact_sha256": "4e51950d02ab746d1abf2ebc014049157410ba877921e6177328607bfca159eb"
+      },
+      "verifiedScope": {
+        "fresh_roots_verified": 43,
+        "audits_verified": 6,
+        "origin_checks": 38,
+        "distinct_origins": 37,
+        "required_checks_verified": 70,
+        "distinct_heads_verified": 67
+      },
+      "definitionBodies": 3,
+      "originalCases": 9,
+      "completeFileInventory": {
+        "path": "docs/validation/relative-continuation-fredholm-23c584/accepted-receiver-run-48705278917-attempt-1/evidence-files.json",
+        "bytes": 87880,
+        "sha256": "9e08c464f1024f90a551c1d8d0f83ed9043ae875041ff7805619f17e76338532",
+        "git_blob": "e4ff402939ae96956ccb0d46b3e7b04300a6a100"
+      },
+      "auditSummary": {
+        "path": "docs/validation/relative-continuation-fredholm-23c584/accepted-receiver-run-48705278917-attempt-1/audit-summary.json",
+        "bytes": 1559,
+        "sha256": "eea6fbb5ea41e39f527dd03b621f9ce867bfc8f86a953f63a541e9b51894dd2b",
+        "git_blob": "cdd50040bb78adb60d9c8d7f439e016ac6b81070"
+      },
+      "completeAudits": [
+        {
+          "audit": "JainFirst.Unconditional.RelativeContinuationFredholm.CompactAudit",
+          "declarations": 617,
+          "private_declarations": 384,
+          "origin_observations": 16,
+          "recursive_axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "complete_audit": {
+            "path": "docs/validation/relative-continuation-fredholm-23c584/accepted-receiver-run-48705278917-attempt-1/audits/CompactAudit.json",
+            "bytes": 601032,
+            "sha256": "20bcb6ba3242185fd968ee2dd9c243f372792f039e4ac5011b7e3d31f8021aa5",
+            "git_blob": "7df30e295295796fdb4ec5c3fc3bc2147c78e84a"
+          },
+          "original_native_log": {
+            "path": "docs/validation/relative-continuation-fredholm-23c584/accepted-receiver-run-48705278917-attempt-1/progress/logs/JainFirst.Unconditional.RelativeContinuationFredholm.CompactAudit.log",
+            "bytes": 421705,
+            "sha256": "efb9dd140487801415e57a6226fd9b1206cacc173754864382768bd39fdbf5ae",
+            "git_blob": "a002b738be6904e1af6b3d98b33b9c9dc91fac3e"
+          }
+        },
+        {
+          "audit": "JainFirst.Unconditional.RelativeContinuationFredholm.CompactCylindricalAudit",
+          "declarations": 46,
+          "private_declarations": 41,
+          "origin_observations": 1,
+          "recursive_axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "complete_audit": {
+            "path": "docs/validation/relative-continuation-fredholm-23c584/accepted-receiver-run-48705278917-attempt-1/audits/CompactCylindricalAudit.json",
+            "bytes": 338836,
+            "sha256": "13602643c4800a3d6aaaead9373d6115dd8bfe51b57edb01835b4d6edc722a59",
+            "git_blob": "2bea5141b496fd55c063dee17a3dc460aa1dcd25"
+          },
+          "original_native_log": {
+            "path": "docs/validation/relative-continuation-fredholm-23c584/accepted-receiver-run-48705278917-attempt-1/progress/logs/JainFirst.Unconditional.RelativeContinuationFredholm.CompactCylindricalAudit.log",
+            "bytes": 325174,
+            "sha256": "ce39527517ad76436a34394dce24be15d1c5ad74ae802431867c586367d099f7",
+            "git_blob": "526fa70fb8a6eb6e977c4bd970792d32356bdb81"
+          }
+        },
+        {
+          "audit": "JainFirst.Unconditional.RelativeContinuationFredholm.CompactSelectedAudit",
+          "declarations": 58,
+          "private_declarations": 39,
+          "origin_observations": 1,
+          "recursive_axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "complete_audit": {
+            "path": "docs/validation/relative-continuation-fredholm-23c584/accepted-receiver-run-48705278917-attempt-1/audits/CompactSelectedAudit.json",
+            "bytes": 578574,
+            "sha256": "59de0711862055cbe6700e2e39acf5f0315f706a08c2998e0483ba24a105149d",
+            "git_blob": "bfe385364aa6c8a65722e4247c98d0320c2b3425"
+          },
+          "original_native_log": {
+            "path": "docs/validation/relative-continuation-fredholm-23c584/accepted-receiver-run-48705278917-attempt-1/progress/logs/JainFirst.Unconditional.RelativeContinuationFredholm.CompactSelectedAudit.log",
+            "bytes": 560746,
+            "sha256": "9c4907c43251df887bd290ac6045ae138af9b332cbb56a35f42dcef9e4155885",
+            "git_blob": "15582f231e2e1a9abcf743191f96dabe95e2f71b"
+          }
+        },
+        {
+          "audit": "JainFirst.Unconditional.RelativeContinuationFredholm.MovingAudit",
+          "declarations": 686,
+          "private_declarations": 430,
+          "origin_observations": 15,
+          "recursive_axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "complete_audit": {
+            "path": "docs/validation/relative-continuation-fredholm-23c584/accepted-receiver-run-48705278917-attempt-1/audits/MovingAudit.json",
+            "bytes": 4145316,
+            "sha256": "9c54024ae926552ec6cd76708d8970ba0c640a13668d2455324172350ce70cf5",
+            "git_blob": "c1fa37bf38941116daad87a75a3dc7611b8c81be"
+          },
+          "original_native_log": {
+            "path": "docs/validation/relative-continuation-fredholm-23c584/accepted-receiver-run-48705278917-attempt-1/progress/logs/JainFirst.Unconditional.RelativeContinuationFredholm.MovingAudit.log",
+            "bytes": 3951928,
+            "sha256": "fdf931becc955bc9c827866adec42fc8f8f8da58287cee059032d476047ae21c",
+            "git_blob": "ddc6ebb36b7074d198f5e2da49dd007eb417b9a7"
+          }
+        },
+        {
+          "audit": "JainFirst.Unconditional.RelativeContinuationFredholm.MovingRegularAttachmentAudit",
+          "declarations": 388,
+          "private_declarations": 248,
+          "origin_observations": 4,
+          "recursive_axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "complete_audit": {
+            "path": "docs/validation/relative-continuation-fredholm-23c584/accepted-receiver-run-48705278917-attempt-1/audits/MovingRegularAttachmentAudit.json",
+            "bytes": 15410623,
+            "sha256": "c452ed7ba408df8ad978357f6241d086272faf58abbff1df86d1b8b5409a28b4",
+            "git_blob": "af719cb1ed42dbacaf6c75bada862f63548a38ed"
+          },
+          "original_native_log": {
+            "path": "docs/validation/relative-continuation-fredholm-23c584/accepted-receiver-run-48705278917-attempt-1/progress/logs/JainFirst.Unconditional.RelativeContinuationFredholm.MovingRegularAttachmentAudit.log",
+            "bytes": 15291142,
+            "sha256": "4de3b0ab9caa6032c45ef16a9aab0ac8fc5dabbf56d56a82b2a11a13cb700828",
+            "git_blob": "233ec750d128164f6a848351fce1d5aee4dadddc"
+          }
+        },
+        {
+          "audit": "JainFirst.Unconditional.RelativeContinuationFredholm.RawSectionAudit",
+          "declarations": 43,
+          "private_declarations": 6,
+          "origin_observations": 1,
+          "recursive_axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "complete_audit": {
+            "path": "docs/validation/relative-continuation-fredholm-23c584/accepted-receiver-run-48705278917-attempt-1/audits/RawSectionAudit.json",
+            "bytes": 346770,
+            "sha256": "364038902ca15294443d6442cde4c4e682b9f0b81720faad37a98a5cc74de98e",
+            "git_blob": "16c57601576ee409363ac6fc7e3d494d4dbc2361"
+          },
+          "original_native_log": {
+            "path": "docs/validation/relative-continuation-fredholm-23c584/accepted-receiver-run-48705278917-attempt-1/progress/logs/JainFirst.Unconditional.RelativeContinuationFredholm.RawSectionAudit.log",
+            "bytes": 333806,
+            "sha256": "1c86eefc24f7cf602fedad25080aa3758f9647bcad549aa900c91276b873e8ba",
+            "git_blob": "e9843a40288f8280a695b2d7d82371e60ef2e53b"
+          }
+        }
+      ],
+      "independentMathematicalReview": {
+        "source_commit": "2410b4c2126bff2a49a192c826f2ace395ffe62a",
+        "path": "docs/validation/relative-continuation-fredholm-23c584/actual-a1d-mathematical-acceptance/accepted-mathematical-review.json",
+        "bytes": 140850,
+        "sha256": "8f84b04f4e692bbcb51cf07d834030becbf6da7bae284f1cfef8b4d96c1b0929",
+        "git_blob": "9351ec72d630624c7eddaf8e9000275292807a8e"
+      },
+      "independentAllOriginAxiomReview": {
+        "source_commit": "60886b9726ecd889b3ce8d15725c5bc6e6f54ae1",
+        "path": "docs/validation/relative-continuation-fredholm-23c584/actual-a1d-root-independent/actual-record-span-and-axiom-review.partial-upload.json",
+        "sha256": "4cd610443798046c5602b3372d9f1bd2261c2df8dd44e0784734a45c4e3631be",
+        "completeArtifactRebind": {
+          "path": "docs/validation/relative-continuation-fredholm-23c584/actual-a1d-root-independent/complete-artifact-root-rebind.json",
+          "git_blob": "3d86e45130312681cbf49b6891ee50f7408dc625"
+        }
+      },
+      "axiomScope": "Complete recursive origin inventories, including private/generated declarations, with axiom sets contained in propext/Classical.choice/Quot.sound. The file inventory indexes the full records and does not replace their independent review.",
+      "parameterSections": {
+        "id": "continuation-analysis--parameter-sections",
+        "title": "Realize the parameterized continuation section",
+        "status": "open",
+        "remaining": "Full completed native and relative-boundary atlas/zero-correspondence, including overlaps.",
+        "localPacketSupplier": "continuation-analysis--parameter-fredholm",
+        "relationship": "Separate downstream atlas action consuming the identical proved local packets; completed native/relative-boundary zero-correspondence and overlaps remain Open."
+      },
+      "dependencyFactorization": {
+        "decision": "accepted conservative local-section dependency factorization",
+        "review": {
+          "path": "docs/validation/relative-continuation-fredholm-23c584/publication-preparation/local-section-dependency-factorization-5c2b6c83/mathematical-dependency-review.json",
+          "bytes": 192433,
+          "sha256": "c1a640935ea159fee7ee552916252a14505ea8afb6942cfe6afb68d6830fa97d",
+          "git_blob": "7b11675ddc6dc89660953ecf1662390c03cd2a72"
+        },
+        "local_packet_supplier": "continuation-analysis--parameter-fredholm",
+        "open_atlas_consumer": "continuation-analysis--parameter-sections",
+        "added_edges": [
+          {
+            "source": "continuation-analysis--parameter-data",
+            "target": "continuation-analysis--parameter-fredholm"
+          },
+          {
+            "source": "continuation-analysis--parameter-fredholm",
+            "target": "continuation-analysis--parameter-sections"
+          },
+          {
+            "source": "continuation-analysis--parameter-sections",
+            "target": "continuation-homotopies--parameter-ordered-levels"
+          },
+          {
+            "source": "continuation-analysis--parameter-sections",
+            "target": "continuation-homotopies--parameter-bubble-extraction"
+          },
+          {
+            "source": "continuation-analysis--parameter-sections",
+            "target": "continuation-homotopies--bubble-negative-index"
+          }
+        ],
+        "removed_edges": [
+          {
+            "source": "continuation-analysis--parameter-sections",
+            "target": "continuation-analysis--parameter-fredholm"
+          }
+        ],
+        "previous_downstream_atlas_dependencies": "all preserved",
+        "prior_mathematical_acceptance": "2410b4c2126bff2a49a192c826f2ace395ffe62a"
+      }
     }
   }
 }
