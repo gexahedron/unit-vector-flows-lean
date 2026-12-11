@@ -334,6 +334,76 @@ jobs:
               finish()
               return records
           
+          def observational_progress_index(path, roots, receipt, byte_limit):
+              # Only the already hash-verified incremental file is observed here.
+              root_pattern = re.compile(r"(?<![A-Za-z0-9_.])(" +
+                  "|".join(re.escape(root) for root in sorted(roots, key=len, reverse=True)) +
+                  r")(?=$|[^A-Za-z0-9_.])")
+              progress_pattern = re.compile(r"^[✔⚠✖ℹ]\s+\[[^\]]+\]")
+              crash_pattern = re.compile(
+                  r"(?:^|\s)(?:libc\+\+abi:|Stack overflow detected\.|lean::memory_exception|"
+                  r"excessive memory consumption|uncaught exception|Aborting\.|segmentation fault|SIGSEGV|SIGABRT)", re.I)
+              progress, contexts, seen_context, seen_modules = [], [], set(), set()
+              previous, following = deque(maxlen=BEFORE), 0
+              used, progress_seen, crash_seen, clipped = 0, 0, 0, 0
+              progress_overflow, context_overflow = False, False
+              current_modules = []
+              def retain(row, target):
+                  nonlocal used
+                  size = len(json.dumps(row, ensure_ascii=False, separators=(",", ":")).encode("utf-8")) + 1
+                  if used + size > byte_limit:
+                      return False
+                  target.append(row)
+                  used += size
+                  return True
+              def retain_context(row):
+                  nonlocal context_overflow, clipped
+                  if row["line"] not in seen_context:
+                      if retain(row, contexts):
+                          seen_context.add(row["line"])
+                          clipped += int(row["prefix_truncated"])
+                      else:
+                          context_overflow = True
+              with path.open("rb") as source:
+                  for number, raw in enumerate(source, 1):
+                      text = raw.decode("utf-8")
+                      plain = ANSI.sub("", text).rstrip("\r\n")
+                      if progress_pattern.match(plain):
+                          current_modules = sorted({match.group(1) for match in root_pattern.finditer(plain)})
+                          if current_modules:
+                              progress_seen += 1
+                              seen_modules.update(current_modules)
+                              if not retain({"line": number, "modules": current_modules,
+                                             "raw_line_bytes": len(raw), "text": text}, progress):
+                                  progress_overflow = True
+                      row = {"line": number, "modules": current_modules, "raw_line_bytes": len(raw),
+                             "prefix_truncated": len(raw) > MAX_LINE_PREFIX,
+                             "text": raw[:MAX_LINE_PREFIX].decode("utf-8", errors="replace")}
+                      if crash_pattern.search(plain[:MAX_LINE_PREFIX]):
+                          crash_seen += 1
+                          for prior in previous:
+                              retain_context(prior)
+                          retain_context(row)
+                          following = AFTER
+                      elif following:
+                          retain_context(row)
+                          following -= 1
+                      previous.append(row)
+              return {"source": "incremental.log", "source_receipt": receipt,
+                  "scope": "observed scoped progress lines and matched bounded crash windows only; fresh logs are not reconstructed",
+                  "byte_budget": byte_limit, "retained_row_bytes": used,
+                  "scoped_progress_lines_seen": progress_seen, "scoped_progress_lines": progress,
+                  "scoped_progress_lines_complete": not progress_overflow,
+                  "progress_overflow": progress_overflow,
+                  "modules_without_observed_progress": sorted(set(roots) - seen_modules),
+                  "crash_pattern_matches": crash_seen, "crash_contexts": contexts,
+                  "crash_window_before": BEFORE, "crash_window_after": AFTER,
+                  "crash_prefix_limit": MAX_LINE_PREFIX, "crash_prefix_truncations": clipped,
+                  "crash_context_overflow": context_overflow,
+                  "matched_crash_windows_complete": not context_overflow and clipped == 0,
+                  "no_crash_absence_or_all_stage_completeness_claim": True}
+          
+          
           assert os.environ["GITHUB_REPOSITORY"] == REPOSITORY
           run = api(f"actions/runs/{RUN_ID}/attempts/{ATTEMPT}")
           job = api(f"actions/jobs/{JOB_ID}")
@@ -467,6 +537,24 @@ jobs:
           report["complete"] = (report["log_recovery_complete"]
               and report["compiler_header_count_matches_collector"]
               and report["compiler_body_error"] is None)
+          report["observational_index_error"] = None
+          report["observational_index"] = None
+          if result["incremental_recovery"]["verified"]:
+              try:
+                  base_report_bytes = len(json.dumps(report, ensure_ascii=False, separators=(",", ":")).encode("utf-8"))
+                  index_budget = min(MAX_CAPTURE, max(0, 3 * 1024**2 - base_report_bytes - 65536))
+                  roots = json.loads((output_directory / "requested-plan.json").read_bytes())["roots"]
+                  report["observational_index"] = observational_progress_index(
+                      output_directory / "incremental.log", roots, incremental_receipt, index_budget)
+              except Exception as exc:
+                  report["observational_index_error"] = f"{type(exc).__name__}: {str(exc)[:500]}"
+          else:
+              report["observational_index_error"] = "Incremental bytes were not verified"
+          report["collector_scope_is_incremental_only"] = report["collector_log_paths"] == ["incremental.log"]
+          report["complete"] = (report["complete"] and report["observational_index_error"] is None
+              and report["observational_index"]["scoped_progress_lines_complete"]
+              and report["observational_index"]["matched_crash_windows_complete"]
+              and report["collector_scope_is_incremental_only"])
           # Persist a failure report before any final assertion, so partial diagnostics
           # cannot be mistaken for an absent result.
           destination = output_directory / "reader-report.json"
