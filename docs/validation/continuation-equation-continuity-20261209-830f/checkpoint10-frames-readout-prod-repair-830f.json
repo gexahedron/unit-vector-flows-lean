@@ -1,0 +1,17 @@
+{
+  "author": "/root/gap_scout",
+  "created_utc": "2026-12-09T06:54:18.096654+00:00",
+  "source": "JainFirst/Unconditional/ContinuationEquationContinuity/FramesJetsReadout.lean",
+  "diagnostic_run": "48246463769",
+  "diagnostic_line": 93,
+  "before_sha256": "7457ceb8094db955c2f84973f71f1e5fef0193709d53f16b6509bb3abfc5d11d",
+  "after_sha256": "d3d03bd1b153f592b94b0287b88359c642935d69b4c917ed70aa0fc387948892",
+  "diagnostic": "Partial application Prod.ext rfl elaborated both products as the same metavariable before matching the goal.",
+  "repair": "Apply Prod.ext first, then discharge the exact value equality by rfl and use the unchanged full derivative chain-rule proof in the second branch.",
+  "all_11_declaration_headers_unchanged": true,
+  "all_definitions_unchanged": true,
+  "mathematical_change": false,
+  "lean_executed": false,
+  "compiler_acceptance": "Pending next hosted run.",
+  "diff": "--- FramesJetsReadout.checkpoint9a.lean\n+++ FramesJetsReadout.checkpoint10.lean\n@@ -90,9 +90,10 @@\n     (hasFDerivAt_snd.hasFDerivWithinAt.prodMk hd)\n   have hD := ((hH.differentiable (by simp))\n     (q, z.2, stripMap f (z.1 + c, z.2))).hasFDerivAt.comp_hasFDerivWithinAt z hInput\n-  apply Prod.ext rfl\n-  rw [readoutFirstJet, readoutInputDerivative_eq]\n-  exact (hD.fderivWithin (uniqueDiffOn_closedStrip_sections z hz)).symm\n+  apply Prod.ext\n+  \u00b7 rfl\n+  \u00b7 rw [readoutFirstJet, readoutInputDerivative_eq]\n+    exact (hD.fderivWithin (uniqueDiffOn_closedStrip_sections z hz)).symm\n \n /-- An exact exterior identity on an open region identifies the full actual\n jet with the explicit smooth-readout jet, not merely its value. -/\n"
+}

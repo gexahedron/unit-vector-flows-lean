@@ -1,0 +1,76 @@
+{
+  "schema": "independent-moving-frame-evaluation-candidate-review-830f/v1",
+  "reviewer": "equation_transport",
+  "status": "source-level review passed; candidates not applied or compiled",
+  "frozen_commit": "6afe4668c9a802aa0e28a7c72cac3462828fc101",
+  "author_report": {
+    "path": "/home/agent/jain-830f/review/checkpoint17-moving-frame-evaluation-author-candidate-830f.json",
+    "sha256": "1f493cf69d0beb26409e6966f978baaa24e1a00633487d4197c7a730543c61b3"
+  },
+  "diagnostic_binding": {
+    "run_id": 48285794507,
+    "original_log_path": "/home/agent/jain-830f/hosted/run-48285794507/unpacked/run/logs/incremental.log",
+    "original_log_sha256": "0b2e3c36c4b4f39198349320daedfdd164428ee0ca3f57d9d3b6e1d33a63e2a2",
+    "all_four_author_full_diagnostic_blocks_found_exactly": true
+  },
+  "candidate_checks": [
+    {
+      "source": "JainFirst/Unconditional/ContinuationEquationContinuity/FramesJetsMovingReadout.lean",
+      "before_sha256": "0872cbb36893eadeb4870b2e25180f12a96783406f4483258c43735af32b639f",
+      "candidate_path": "/home/agent/jain-830f/review/candidates/checkpoint17-moving-frame-evaluation/FramesJetsMovingReadout.lean",
+      "candidate_sha256": "4bdba2caacb45c60b2efa12252ce31575b6df61b065bfadab7adb8353e7a62a2",
+      "all_written_headers_identical": 9,
+      "data_definition_bodies_identical": 2,
+      "exact_replacements_independently_reproduced": true,
+      "every_other_source_byte_unchanged": true
+    },
+    {
+      "source": "JainFirst/Unconditional/ContinuationEquationContinuity/FramesJetsMovingExterior.lean",
+      "before_sha256": "4913701f73da33aa0bf65890700ef26daef93a199b821caf5a6dea46b4b6c311",
+      "candidate_path": "/home/agent/jain-830f/review/candidates/checkpoint17-moving-frame-evaluation/FramesJetsMovingExterior.lean",
+      "candidate_sha256": "1a9e5b66ff43c7a86b228aedd418272cc7204d27f0523734b8c3f3cfa0d4a94a",
+      "all_written_headers_identical": 20,
+      "data_definition_bodies_identical": 7,
+      "exact_replacements_independently_reproduced": true,
+      "every_other_source_byte_unchanged": true
+    }
+  ],
+  "findings": [
+    {
+      "site": "FramesJetsMovingReadout.exists_featureJet_prodMk_bound",
+      "assessment": "The original norm_fderivWithin_stripMap_prodMk_le theorem has precisely the bundled stripMap(f.prodMk g) full continuous-linear-map derivative conclusion and maximum bound needed here. It takes the unchanged f,g,hf,hg,hz and both derivative bounds obtained from the unchanged featureJet norm bounds. Its own proof uses HasFDerivWithinAt, the original closed-strip unique derivative, ContinuousLinearMap.opNorm_prod and Prod.norm_def. Reusing it keeps the full operator norm; no coordinatewise or Pi surrogate is introduced. Removing the now-unused hD is exact proof reuse."
+    },
+    {
+      "site": "FramesJetsMovingExterior.negativeMovingCore_beyond and positiveMovingCore_beyond",
+      "assessment": "The actual diagnostics differ only between stripMap and compactified-map evaluation. stripMap is exactly u(stripParameter z.1,chordParameter z.2). Adding it to the existing targeted simp list converts the unchanged original beyond equality to the expected equality before congrArg incl. The negative plus-R and positive minus-R shifts, corresponding left/right alignments, and all matrix identities remain unchanged."
+    },
+    {
+      "site": "FramesJetsMovingExterior.tendstoUniformlyOn_positiveMovingBeyondJet",
+      "assessment": "The stored positiveMovingBeyondJet definition has full featureJet at (z.1-R,z.2) with the original right alignment. The same translated-readout theorem is instantiated at c(R)=-R. Explicitly unfolding the named target family and normalizing subtraction to addition of the negative produces this identical formula. The full value and full state derivative slots, closed-strip domain, original filter and retained T are preserved."
+    }
+  ],
+  "support_source_sha256": {
+    "JainFirst/Unconditional/ContinuationBreakingFrames/UniformSections.lean": "01b9745c989c9a21e51fb61f9fc04b987486c8302b93e87399a30456a5eb55e1",
+    "JainFirst/Floer/StripDomain.lean": "838141116f23eb85b7ba97d6c3c346008fd9a7091818b65c5b822a1e88d22b93",
+    "JainFirst/Unconditional/ContinuationEquationContinuity/FramesJetsReadout.lean": "d3d03bd1b153f592b94b0287b88359c642935d69b4c917ed70aa0fc387948892",
+    "JainFirst/Unconditional/ContinuationEquationContinuity/MovingJetsBound.lean": "4a25307d7987f6eca93ca5f3aa7f4066d600cecaaf2ea1feb2c4833533366148",
+    "JainFirst/Unconditional/ContinuationEquationContinuity/Audit.lean": "9dc9d817602cca07b8a4bacd074d35c608a9f149685855aa5708e8052d8e0ca5",
+    "tools/lean/ci.py": "8acf5bb0d143e712ac10061b4020c562c4ace0e749f4c41df753af29580335be",
+    "tools/lean/lean_gate.py": "83bc9b2addcfe870bc211e0727cc0b376c7d6cdfa4e7a26ea908e1b41579bd3e"
+  },
+  "scope": {
+    "all29_headers_unchanged": true,
+    "all9_data_definitions_unchanged": true,
+    "imports_options_instances_and_shared_gates_unchanged": true,
+    "new_hypotheses_or_weakened_conclusions": false,
+    "original_weight_planes_tubes_frames_and_jets_preserved": true,
+    "no_new_module_or_public_head": true
+  },
+  "limits": {
+    "source_or_index_edited": false,
+    "lean_executed": false,
+    "compiler_acceptance_claimed": false,
+    "resource_improvement_claimed": false,
+    "full_action_acceptance_claimed": false
+  }
+}

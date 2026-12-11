@@ -1,0 +1,84 @@
+{
+  "schema": "diagnostic-source-repair-review-830f/v1",
+  "checkpoint": "9 candidate",
+  "reviewer": "/root/equation_transport",
+  "review_date_utc": "2026-12-09T06:40:44.721730+00:00",
+  "source": "JainFirst/Unconditional/ContinuationEquationContinuity/MovingJetsFixed.lean",
+  "before_sha256": "e7d1bdfb1de52079fe4366a0ac4d09dde95336af06a37f85fc49f554ea3d86f6",
+  "after_sha256": "19f5d0c6136e819d562e16a8c595d2b651aadb41551abd7ece90bc1320182e48",
+  "diagnostic": {
+    "run_id": 48244414883,
+    "checked_head": "bae032619fd52564aa03a4fef530fd3e12ccb38a",
+    "index_path": "/home/agent/jain-830f/review/hosted-diagnostics-48244414883.json",
+    "index_sha256": "316aa35e08405c9530de45822f6bf048cbad14f7d021c51127e984fdf6ef1c80",
+    "log_sha256": "11fda844529de88c1612db963042751730ee6f8a9444db531218d2088e6f2cd3",
+    "errors": {
+      "source_sha256": "e7d1bdfb1de52079fe4366a0ac4d09dde95336af06a37f85fc49f554ea3d86f6",
+      "source_in_owned_plan": true,
+      "errors": [
+        {
+          "line": 81,
+          "column": 69,
+          "message": "unexpected token 'omit'; expected 'lemma'"
+        },
+        {
+          "line": 128,
+          "column": 31,
+          "message": "Unknown constant `D✝`"
+        },
+        {
+          "line": 128,
+          "column": 34,
+          "message": "Unknown constant `D✝`"
+        },
+        {
+          "line": 128,
+          "column": 76,
+          "message": "Unknown constant `D✝`"
+        }
+      ],
+      "warnings": [
+        {
+          "line": 83,
+          "column": 0,
+          "message": "automatically included section variable(s) unused in theorem `JainFirst.Unconditional.ContinuationEquationContinuity.zeroHChord_readoutProfile`:"
+        }
+      ]
+    }
+  },
+  "changes": [
+    {
+      "cause": "Documentation comment must immediately precede the theorem declaration, not the omit command.",
+      "repair": "Move the existing omit command before the documentation comment."
+    },
+    {
+      "cause": "The hosted unused-section-variable warning identifies FiniteDimensional R E in zeroHChord_readoutProfile.",
+      "repair": "Add exactly that unused ambient-model instance to omit. The already-omitted Boundaryless instance remains omitted; no linter suppression is added.",
+      "interface_note": "This removes an unused automatically included typeclass argument from the generic helper. All explicit written inputs and conclusions are unchanged, and the geometric endpoint supplier still retains its original finite-dimensional hypotheses."
+    },
+    {
+      "cause": "Captured Target/IM aliases in the moving section variable declaration produce the diagnosed unknown D dagger constants.",
+      "repair": "Write the exact existing product model, target and boundary-set types directly in the variable declaration. Remove the now-unneeded local type aliases and spell out the same fullAmbientInclusion in its eight proof occurrences. This is the same definition-expansion repair used for the compact fixed-jet module."
+    }
+  ],
+  "checks": {
+    "all_five_written_theorem_headers_unchanged": true,
+    "public_heads": [
+      "exists_zeroHStripEndJets",
+      "zeroHChord_readoutProfile",
+      "movingTransportFeatures_derivative_tails",
+      "movingTransportFeatures_jet_translation",
+      "movingTransportFeatures_jet_bound"
+    ],
+    "zeroH_section_otherwise_byte_identical": true,
+    "hH_hCert_hEnds_include_unchanged": true,
+    "same_original_strip_and_transports": true,
+    "same_full_operator_norm_conclusions": true,
+    "same_filter_directions": true,
+    "new_axiom_or_sorry": false,
+    "lean_invoked": false,
+    "compiler_acceptance": "Pending hosted checkpoint9.",
+    "action_accepted": false
+  },
+  "diff": "--- MovingJetsFixed.before.lean\n+++ MovingJetsFixed.lean\n@@ -76,10 +76,10 @@\n     (fun _ _ ↦ rfl) (fun _ _ ↦ rfl) u.toContinuation g hEnd hp hq W\n   exact ⟨W.rate, W.rate_pos, hEnd.symm ▸ hJets⟩\n \n+omit [I.Boundaryless] [FiniteDimensional ℝ E] in\n /-- Extract the complete first-jet profile of any smooth finite-dimensional\n ambient readout. The actual end chord is constant because its Hamiltonian is\n zero; consequently its full physical derivative is literally zero. -/\n-omit [I.Boundaryless] in\n theorem zeroHChord_readoutProfile\n     (hH : ∀ t y, P.hamiltonian (t, y) = 0)\n     {K : ContinuationData form} {lower upper : ChordInterval → Set M}\n@@ -119,13 +119,11 @@\n section Moving\n \n variable {D : Type} [Fintype D]\n-local notation \"Target\" => CobordismFixedBoundaryAmbient (D → UnitSphere)\n-local notation \"Amb\" => ((ℂ × (Vec3 × Vec3)) × (D → Vec3))\n-local notation \"incl\" => cobordismFixedBoundary_fullAmbientInclusion D\n-local notation \"IM\" => (ModelWithCorners.prod\n-  (ModelWithCorners.prod 𝓘(ℝ, ℂ) (ModelWithCorners.prod (𝓡 2) (𝓡 2))) (sphereProductModel D))\n-\n-variable {form : SmoothTwoForm IM Target} {P : StripData form} {L₀ L₁ : Set Target}\n+  {form : SmoothTwoForm\n+    (ModelWithCorners.prod\n+      (ModelWithCorners.prod 𝓘(ℝ, ℂ) (ModelWithCorners.prod (𝓡 2) (𝓡 2))) (sphereProductModel D))\n+    (CobordismFixedBoundaryAmbient (D → UnitSphere))}\n+  {P : StripData form} {L₀ L₁ : Set (CobordismFixedBoundaryAmbient (D → UnitSphere))}\n   (hH : ∀ t y, P.hamiltonian (t, y) = 0)\n   {x y : HamiltonianChord P L₀ L₁} (u : Strip P x y)\n   (T : StripProductTransport (sphereCoordsC u.map))\n@@ -148,11 +146,15 @@\n   have hJets : ContinuationEndJetsAt u.toContinuation (!positive) g.val rate := by\n     cases positive <;> simpa [g] using hEnd\n   have hAmbient := zeroHChord_readoutProfile hH u.toContinuation g (!positive) hJets\n-    incl (cobordismFixedBoundary_fullAmbientInclusion D).contMDiff\n+    (cobordismFixedBoundary_fullAmbientInclusion D)\n+    (cobordismFixedBoundary_fullAmbientInclusion D).contMDiff\n   have hAmbient' : ∃ A > (0 : ℝ), ∀ᶠ s in (if positive = true then (atTop : Filter ℝ) else atBot), ∀ t ∈ Width,\n-      DifferentiableWithinAt ℝ (fun z ↦ incl (stripMap u.map z)) S₀ (s, t) ∧\n-      ‖incl (stripMap u.map (s, t)) - incl (g.val chordStart)‖ +\n-        ‖fderivWithin ℝ (fun z ↦ incl (stripMap u.map z)) S₀ (s, t)‖ ≤\n+      DifferentiableWithinAt ℝ (fun z ↦\n+        (cobordismFixedBoundary_fullAmbientInclusion D) (stripMap u.map z)) S₀ (s, t) ∧\n+      ‖(cobordismFixedBoundary_fullAmbientInclusion D) (stripMap u.map (s, t)) -\n+        (cobordismFixedBoundary_fullAmbientInclusion D) (g.val chordStart)‖ +\n+        ‖fderivWithin ℝ (fun z ↦\n+          (cobordismFixedBoundary_fullAmbientInclusion D) (stripMap u.map z)) S₀ (s, t)‖ ≤\n           A * Real.exp (-rate * |s|) := by\n     cases positive <;> simpa using hAmbient\n   obtain ⟨A, hA, hAmb⟩ := hAmbient'\n@@ -164,7 +166,7 @@\n         ‖fderivWithin ℝ (fun z ↦ ofLp (stripMap (sphereCoordsC u.map) z i : Vec3)) S₀ (s, t)‖ ≤\n           B * Real.exp (-rate * |s|) := by\n     have h := zeroHChord_readoutProfile hH u.toContinuation g (!positive) hJets\n-      (fun q ↦ sphereProj i (incl q))\n+      (fun q ↦ sphereProj i ((cobordismFixedBoundary_fullAmbientInclusion D) q))\n       ((sphereProj i).contDiff.contMDiff.comp (cobordismFixedBoundary_fullAmbientInclusion D).contMDiff)\n     cases positive <;> simpa only [Bool.not_false, Bool.not_true, Bool.false_eq_true,\n       if_false, if_true, Function.comp_apply, sphereProj_incl, sphereCoordsC_apply,\n@@ -186,7 +188,8 @@\n     rw [mul_zero] at h\n     exact (tendsto_order.1 h).2 ε hε\n   filter_upwards [hAmb, hMatrix, hsmall] with s hs hM hsmall t ht\n-  have hAd : ‖fderivWithin ℝ (fun z ↦ incl (stripMap u.map z)) S₀ (s, t)‖ ≤\n+  have hAd : ‖fderivWithin ℝ (fun z ↦\n+      (cobordismFixedBoundary_fullAmbientInclusion D) (stripMap u.map z)) S₀ (s, t)‖ ≤\n       A * Real.exp (-rate * |s|) :=\n     (le_add_of_nonneg_left (norm_nonneg _)).trans (hs t ht).2\n   have hTd : ‖fderivWithin ℝ (stripMap T.matrixMap) S₀ (s, t)‖ ≤\n@@ -196,7 +199,9 @@\n     (T.matrixMap_smooth.differentiableOn (by simp)) (s, t) ht\n   have hD := ((hs t ht).1.hasFDerivWithinAt.prodMk hTs.hasFDerivWithinAt).fderivWithin\n     (uniqueDiffOn_closedStrip_sections _ ht)\n-  change ‖fderivWithin ℝ (fun z ↦ (incl (stripMap u.map z), stripMap T.matrixMap z)) S₀ (s, t)‖ ≤ ε\n+  change ‖fderivWithin ℝ (fun z ↦\n+    ((cobordismFixedBoundary_fullAmbientInclusion D) (stripMap u.map z), stripMap T.matrixMap z))\n+      S₀ (s, t)‖ ≤ ε\n   rw [hD, ContinuousLinearMap.opNorm_prod, Prod.norm_def]\n   exact max_le (by nlinarith [Real.exp_nonneg (-rate * |s|)])\n     (by nlinarith [Real.exp_nonneg (-rate * |s|)])\n"
+}

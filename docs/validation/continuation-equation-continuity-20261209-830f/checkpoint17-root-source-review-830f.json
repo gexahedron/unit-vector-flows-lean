@@ -1,0 +1,71 @@
+{
+  "authorship": "CompactClass authored by equation_transport and independently reviewed by gap_scout. Frame candidates authored by gap_scout and independently reviewed by equation_transport. Root read both exact diffs and original supporting definitions/theorems; no source authored in this checkpoint.",
+  "baseline_commit": "6afe4668c9a802aa0e28a7c72cac3462828fc101",
+  "candidate_application": false,
+  "candidates": {
+    "CompactClass": {
+      "before_matches_immutable_parent": true,
+      "before_sha256": "7cc7fbf5709a3291539b5b8fb41179e024df4caea18848225ef63a2543468fd0",
+      "candidate_path": "/home/agent/jain-830f/review/candidates/checkpoint17-compact-class/CompactClass.lean",
+      "candidate_sha256": "1c4289a2888cd57e7cf9ff596febe7094e38afedfb0cb0dadb0e4a3e13925be7",
+      "exact_diff": "--- before/CompactClass\n+++ candidate/CompactClass\n@@ -41,6 +41,8 @@\n \n local notation \"Point\" => (ℝ × ℝ)\n local notation \"Λ\" => HilbertParameters\n+\n+attribute [local instance] JainFirst.Unconditional.ContinuationBreakingFrames.assemblyJetProper\n \n section Definition\n \n@@ -140,7 +142,7 @@\n         (fun R : Ici T.start ↦ (T.frames R R.property).planes) a,\n         HasLocalGaugeNativeC1 (fun R : Ici T.start ↦ T.frames R R.property) G hδ := by\n   subst h₀ h₁\n-  obtain ⟨T,hT,hNatural,hTrace⟩ := exists_negativeCanonicalCompactFrames j₀ j₁ hσ.isNondegenerate\n+  obtain ⟨T,hT,hNatural,hTrace⟩ := exists_negativeCanonicalCompactFrames j₀ j₁ (hσ).isNondegenerate\n     family b hcol C w u F (exists_endpointStrip_firstJet_bound endD u) hBw hδ\n   exact ⟨T,hNatural,fun a ↦ negative_compact_hasLocalNativeC1 j₀ j₁ T hT hTrace endD hBw hδ a⟩\n \n@@ -167,7 +169,7 @@\n         (fun R : Ici T.start ↦ (T.frames R R.property).planes) a,\n         HasLocalGaugeNativeC1 (fun R : Ici T.start ↦ T.frames R R.property) G hδ := by\n   subst h₀ h₁\n-  obtain ⟨T,hT,hNatural,hTrace⟩ := exists_positiveCanonicalCompactFrames j₀ j₁ hσ.isNondegenerate\n+  obtain ⟨T,hT,hNatural,hTrace⟩ := exists_positiveCanonicalCompactFrames j₀ j₁ (hσ).isNondegenerate\n     family b hcol C w u F (exists_endpointStrip_firstJet_bound endD u) hBw hδ\n   exact ⟨T,hNatural,fun a ↦ positive_compact_hasLocalNativeC1 j₀ j₁ T hT hTrace endD hBw hδ a⟩\n \n@@ -182,8 +184,8 @@\n     (low high : BraneData IM M)\n     [low.model.Boundaryless] [high.model.Boundaryless]\n     [IsManifold low.model ∞ low.carrier] [IsManifold high.model ∞ high.carrier]\n-    (hLow : hσ.isNondegenerate.IsLagrangianEmbedding low.model low.embedding)\n-    (hHigh : hσ.isNondegenerate.IsLagrangianEmbedding high.model high.embedding)\n+    (hLow : (hσ).isNondegenerate.IsLagrangianEmbedding low.model low.embedding)\n+    (hHigh : (hσ).isNondegenerate.IsLagrangianEmbedding high.model high.embedding)\n     {L₀ L₁ : Set M} (hl : low.support = L₀) (hh : high.support = L₁)\n     {D₀ : ContinuationData σ} {Pm Pp : StripData σ} {O K' : Set M}\n     (family : AdmissibleContinuationFamily D₀ Pm Pp O K') (b : Λ) {P : StripData σ}\n@@ -222,8 +224,8 @@\n     (low high : BraneData IM M)\n     [low.model.Boundaryless] [high.model.Boundaryless]\n     [IsManifold low.model ∞ low.carrier] [IsManifold high.model ∞ high.carrier]\n-    (hLow : hσ.isNondegenerate.IsLagrangianEmbedding low.model low.embedding)\n-    (hHigh : hσ.isNondegenerate.IsLagrangianEmbedding high.model high.embedding)\n+    (hLow : (hσ).isNondegenerate.IsLagrangianEmbedding low.model low.embedding)\n+    (hHigh : (hσ).isNondegenerate.IsLagrangianEmbedding high.model high.embedding)\n     {L₀ L₁ : Set M} (hl : low.support = L₀) (hh : high.support = L₁)\n     {D₀ : ContinuationData σ} {Pm Pp : StripData σ} {O K' : Set M}\n     (family : AdmissibleContinuationFamily D₀ Pm Pp O K') (b : Λ) {P : StripData σ}\n",
+      "path": "JainFirst/Unconditional/ContinuationEquationContinuity/CompactClass.lean"
+    },
+    "FramesJetsMovingExterior": {
+      "before_matches_immutable_parent": true,
+      "before_sha256": "4913701f73da33aa0bf65890700ef26daef93a199b821caf5a6dea46b4b6c311",
+      "candidate_path": "/home/agent/jain-830f/review/candidates/checkpoint17-moving-frame-evaluation/FramesJetsMovingExterior.lean",
+      "candidate_sha256": "1a9e5b66ff43c7a86b228aedd418272cc7204d27f0523734b8c3f3cfa0d4a94a",
+      "exact_diff": "--- before/FramesJetsMovingExterior\n+++ candidate/FramesJetsMovingExterior\n@@ -113,7 +113,7 @@\n       apply Prod.ext\n       · simp only [Prod.fst_add]\n       · simp only [Prod.snd_add, add_zero]\n-    exact congrArg incl (by simpa only [hshift] using h)\n+    exact congrArg incl (by simpa only [hshift, stripMap] using h)\n   · funext i\n     change stripMap (T.field R R.property).matrixMap z i =\n       stripMap (⟨T.Tu⟩ : StripProductTransport (sphereCoordsC u.map)).matrixMap\n@@ -235,7 +235,7 @@\n       apply Prod.ext\n       · simp only [Prod.fst_sub]\n       · simp only [Prod.snd_sub, sub_zero]\n-    exact congrArg incl (by simpa only [hshift] using h)\n+    exact congrArg incl (by simpa only [hshift, stripMap] using h)\n   · funext i\n     change stripMap (T.field R R.property).matrixMap z i =\n       stripMap (⟨T.Tu⟩ : StripProductTransport (sphereCoordsC u.map)).matrixMap\n@@ -291,7 +291,8 @@\n   have h := tendstoUniformlyOn_readoutFirstJet_translated movingExteriorReadout\n     contDiff_movingExteriorReadout _ (continuous_positiveMovingAlignments T hT).2\n     (fun R : Ici T.start ↦ -(R : ℝ)) continuous_subtype_val.neg _ hB hJu a\n-  simpa only [← sub_eq_add_neg, positiveMovingBeyondJet] using h\n+  unfold positiveMovingBeyondJet\n+  simpa only [sub_eq_add_neg] using h\n \n end Positive\n \n",
+      "path": "JainFirst/Unconditional/ContinuationEquationContinuity/FramesJetsMovingExterior.lean"
+    },
+    "FramesJetsMovingReadout": {
+      "before_matches_immutable_parent": true,
+      "before_sha256": "0872cbb36893eadeb4870b2e25180f12a96783406f4483258c43735af32b639f",
+      "candidate_path": "/home/agent/jain-830f/review/candidates/checkpoint17-moving-frame-evaluation/FramesJetsMovingReadout.lean",
+      "candidate_sha256": "4bdba2caacb45c60b2efa12252ce31575b6df61b065bfadab7adb8353e7a62a2",
+      "exact_diff": "--- before/FramesJetsMovingReadout\n+++ candidate/FramesJetsMovingReadout\n@@ -127,17 +127,13 @@\n   obtain ⟨Bf,hBf⟩ := hBf\n   obtain ⟨Bg,hBg⟩ := hBg\n   refine ⟨max Bf Bg, fun z hz ↦ ?_⟩\n-  have hD := (((hf.differentiableOn (by simp)) z hz).hasFDerivWithinAt.prodMk\n-    (((hg.differentiableOn (by simp)) z hz).hasFDerivWithinAt)).fderivWithin\n-      (uniqueDiffOn_closedStrip_sections z hz)\n   have hf' := norm_prod_le_iff.1 (hBf z hz)\n   have hg' := norm_prod_le_iff.1 (hBg z hz)\n   apply norm_prod_le_iff.2\n   constructor\n   · exact norm_prod_le_iff.2 ⟨hf'.1.trans (le_max_left _ _), hg'.1.trans (le_max_right _ _)⟩\n   · change ‖fderivWithin ℝ (stripMap (f.prodMk g)) Floer.closedStrip z‖ ≤ _\n-    rw [hD, ContinuousLinearMap.opNorm_prod, Prod.norm_def]\n-    exact max_le_max hf'.2 hg'.2\n+    exact norm_fderivWithin_stripMap_prodMk_le f g hf hg hz hf'.2 hg'.2\n \n /-- A fixed exterior alignment and a bounded actual input jet have bounded\n full readout jet by compactness, without requiring global derivative bounds\n",
+      "path": "JainFirst/Unconditional/ContinuationEquationContinuity/FramesJetsMovingReadout.lean"
+    }
+  },
+  "diagnostic": {
+    "log_sha256": "0b2e3c36c4b4f39198349320daedfdd164428ee0ca3f57d9d3b6e1d33a63e2a2",
+    "run_id": 48285794507
+  },
+  "findings": {
+    "CompactClass": "Original assemblyJetProper proves exactly the finite-dimensional compact full-jet product ProperSpace missing in the first diagnostic, for arbitrary finite D and therefore Dart E. Its local registration introduces no new premise/norm/data structure. Six hσ receivers are parenthesized so the unchanged local notation expands to the original sphereProductForm_isSymplectic before projection. Two written brane theorem headers change syntactically; intended original Lagrangian-embedding hypotheses are preserved. Five other headers and all joint naturality/continuity predicate bodies remain unchanged. Later rcases/no-goals sites are preserved pending elimination of earlier failures.",
+    "FramesJetsMovingExterior": "Two extra stripMap reductions identify literal compactified evaluation with the same original preglue certificate, retaining negative +R and positive -R shifts. Unfolding positiveMovingBeyondJet before sub_eq_add_neg exposes the actual named family and compares exactly the same translated input jet with c(R)=-R, right alignment and full derivative. No endpoint/strip domain/carrier change.",
+    "FramesJetsMovingReadout": "Reuse the existing norm_fderivWithin_stripMap_prodMk_le with exactly f,g,hf,hg,hz and the derivative-slot bounds extracted from the same featureJet bounds. Its conclusion is the full operator norm bound for the literal stripMap(f.prodMk g) by max Bf Bg. This removes a redundant local derivative derivation and the failed rewrite without changing the product norm, bound or theorem assumptions.",
+    "scope": "Exactly three implementation modules are candidates. No new imports, data definitions, public declarations, assumptions, resource options or common gates. Original action, joint selected-family contract and all nine paper cases unchanged. No manuscript edit indicated."
+  },
+  "lean_executed": false,
+  "limits": "Written source review does not certify fresh elaborated types, including implicit local instance arguments. Complete fresh owned-root checks, actual-origin exhaustive audit, original-artifact/contract acceptance and prospective merge reconciliation remain mandatory.",
+  "mathematical_acceptance": false,
+  "previous_incremental_successes_preserved": [
+    "FramesJetsCompact",
+    "MovingContinuity",
+    "CompactContinuity"
+  ],
+  "reviewer": "root",
+  "reviews": {
+    "checkpoint17-compact-class-author-candidate-830f.json": "fbb1392b1c2e0286f2614774c4e68a959cc64f5e4387ac120ceef215427c664f",
+    "checkpoint17-independent-compact-class-review-830f.json": "c1794d7ffb250e5100a0016004ddddc71cea70ff8b02ac7ade8293e9e92568e7",
+    "checkpoint17-independent-moving-frame-evaluation-review-830f.json": "e8120b0686e1aaa085d04161faa400415839dfa2112187688d5c524080b065e1",
+    "checkpoint17-moving-frame-evaluation-author-candidate-830f.json": "1f493cf69d0beb26409e6966f978baaa24e1a00633487d4197c7a730543c61b3"
+  },
+  "schema": "checkpoint17-root-candidate-source-review-830f/v1",
+  "status": "source-reviewed scratch candidates; compiler acceptance pending",
+  "support_and_policy_sha256": {
+    ".github/workflows/continuation-equation-continuity-check-830f.yml": "2c08c104efe7c8ad86523c8381942a9900029da3f1abe87b78be9855f44350a8",
+    "JainFirst/Floer/StripDomain.lean": "838141116f23eb85b7ba97d6c3c346008fd9a7091818b65c5b822a1e88d22b93",
+    "JainFirst/Unconditional/ContinuationBreakingFrames/Assembly.lean": "fa5dbcd6e1a93374f5f7664812c373a58fa21cab3411d5c410490e56580496e5",
+    "JainFirst/Unconditional/ContinuationBreakingFrames/ClassGeneric.lean": "d427279b65cba5139f5262541d382adf62bd2f492a47ac21beac261c0c50c3a6",
+    "JainFirst/Unconditional/ContinuationBreakingFrames/UniformSections.lean": "01b9745c989c9a21e51fb61f9fc04b987486c8302b93e87399a30456a5eb55e1",
+    "JainFirst/Unconditional/ContinuationEquationContinuity/Audit.lean": "9dc9d817602cca07b8a4bacd074d35c608a9f149685855aa5708e8052d8e0ca5",
+    "JainFirst/Unconditional/ContinuationEquationContinuity/CONTRACT.md": "f55fce1a5109678929db4072ad8b34dac34b55bbac5fbea68ab08936cad956a4",
+    "JainFirst/Unconditional/ContinuationEquationContinuity/original-action.json": "596ef6ffcc1cc9c77b72c3e91129651fa7dedb81b4dcab45ea4526223d4fc287",
+    "ci/lean/contributions/continuation-equation-continuity-20261209-830f.json": "b5598fa1a1fe5d11d4ce566c14136d1430ae215611bcc5a46eb2947ab79634cc",
+    "tools/lean/ci.py": "8acf5bb0d143e712ac10061b4020c562c4ace0e749f4c41df753af29580335be",
+    "tools/lean/lean_gate.py": "83bc9b2addcfe870bc211e0727cc0b376c7d6cdfa4e7a26ea908e1b41579bd3e"
+  }
+}
