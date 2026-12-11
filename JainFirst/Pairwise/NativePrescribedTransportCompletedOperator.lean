@@ -193,7 +193,7 @@ theorem exists_retainedCompact_zeroState_coefficient
     rw [fderivWithin_const_apply, norm_zero]
   have hBackground :
       closure (range P.reference.background) ⊆ P.reference.backgroundDomain := by
-    simpa only [boundedCompositionDomain, Set.mem_setOf_eq] using P.reference.background_mem
+    simpa only [boundedCompositionDomain, Set.mem_ofPred_eq] using P.reference.background_mem
   obtain ⟨M, hM⟩ := exists_spatialCoefficientFirstJet_lp
     P.reference.background P.reference.backgroundDomain P.reference.backgroundDomain_open
     P.reference.tube.radius hBackground G F hG hF

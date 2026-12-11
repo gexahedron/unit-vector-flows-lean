@@ -359,7 +359,7 @@ theorem exists_prescribedTransport_neckAlignment
     rw [RotationField.ambientFrame_matrix, T.preglue_mid R hR, ← RotationField.readMap_apply]
     congr 1
     funext d
-    simpa only [RG, RotationField.matrixMap, M, L, stripMap,
+    simpa only [RG, RotationField.matrixMap, ContinuousMap.coe_mk, M, L, stripMap,
       Prod.fst_add, Prod.snd_add, add_zero] using
       T.frame_beyond R hR d z hz hzR
   have hUAnchor :
@@ -540,7 +540,7 @@ theorem exists_prescribedTransport_neckAlignment
     rw [RotationField.ambientFrame_matrix, T.preglue_mid R hR, ← RotationField.readMap_apply]
     congr 1
     funext d
-    simpa only [RG, RotationField.matrixMap, M, L, stripMap,
+    simpa only [RG, RotationField.matrixMap, ContinuousMap.coe_mk, M, L, stripMap,
       Prod.fst_add, Prod.snd_add, add_zero, sub_eq_add_neg] using
       T.frame_beyond R hR d z hz hzR
   have hUAnchor :
