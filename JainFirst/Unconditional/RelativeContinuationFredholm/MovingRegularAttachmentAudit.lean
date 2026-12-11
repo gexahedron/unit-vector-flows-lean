@@ -8,6 +8,7 @@ public import JainFirst.Unconditional.RelativeContinuationFredholm.MovingRegular
 import all JainFirst.Unconditional.RelativeContinuationFredholm.MovingRegularAttachment
 public import JainFirst.Unconditional.ContinuationIdentityFace.Selected
 import all JainFirst.Unconditional.ContinuationIdentityFace.Selected
+meta import all JainFirst.Unconditional.RelativeContinuationFredholm.RawSectionAudit
 import Lean
 
 /-!
@@ -31,6 +32,7 @@ set_option pp.proofs true
 set_option maxHeartbeats 4200000
 
 run_cmd do
+  let auditOutput ← IO.FS.Handle.mk "/dev/stdout" .append
   let env ← getEnv
   let fullEnv := env.setExporting false
   let publicEnv := env.setExporting true
@@ -118,32 +120,18 @@ run_cmd do
           throwError m!"Unexpected recursive active moving axiom in {name}: {axiomName}"
         unless observedAxioms.contains axiomName do
           observedAxioms := observedAxioms.push axiomName
-      let renderedType ← liftTermElabM do
-        withOptions (fun opts =>
-            let opts := opts.setBool `pp.deepTerms true
-            let opts := opts.set `pp.maxSteps (1000000 : Nat)
-            let opts := opts.setBool `pp.proofs true
-            let opts := opts.setBool `pp.funBinderTypes true
-            opts.setBool `pp.letVarTypes true) do
-          return (← Meta.ppExpr info.type).pretty (width := 1000000)
-      if renderedType.contains '⋯' then
-        throwError m!"Incomplete active moving type rendering: {name}"
+      let renderedType ←
+        JainFirst.Unconditional.RelativeContinuationFredholm.AuditExpr.encodeClosedExpr
+          info.type 1000000
       let mut bodyFields : List (String × Json) := []
       if requiredNames.contains name then
         match info with
         | .defnInfo defn =>
           if defn.value.hasMVar || defn.value.hasFVar || defn.value.hasLooseBVars then
             throwError m!"Active moving required definition has an open body: {name}"
-          let renderedBody ← liftTermElabM do
-            withOptions (fun opts =>
-                let opts := opts.setBool `pp.deepTerms true
-                let opts := opts.set `pp.maxSteps (1000000 : Nat)
-                let opts := opts.setBool `pp.proofs true
-                let opts := opts.setBool `pp.funBinderTypes true
-                opts.setBool `pp.letVarTypes true) do
-              return (← Meta.ppExpr defn.value).pretty (width := 1000000)
-          if renderedBody.contains '⋯' then
-            throwError m!"Incomplete active moving definition rendering: {name}"
+          let renderedBody ←
+            JainFirst.Unconditional.RelativeContinuationFredholm.AuditExpr.encodeClosedExpr
+              defn.value 1000000
           bodyFields := [("definition_body",toJson renderedBody)]
         | _ => pure ()
       let row := Json.mkObj ([
@@ -157,13 +145,15 @@ run_cmd do
         ("type_fingerprint", toJson ((hash info.type).toNat)),
         ("type", toJson renderedType),
         ("axioms", toJson ((axioms.qsort Name.quickLt).map Name.toString))] ++ bodyFields)
-      logInfo m!"RELATIVE_ACTIVE_MOVING_DECLARATION {row.compress}"
+      auditOutput.putStrLn s!"RELATIVE_ACTIVE_MOVING_DECLARATION {row.compress}"
+      auditOutput.flush
     let moduleSummary := Json.mkObj [
       ("module",toJson owner.toString),
       ("declarations",toJson names.size),
       ("private",toJson ((names.filter isPrivateName).size)),
       ("exported",toJson ((names.filter publicEnv.contains).size))]
-    logInfo m!"RELATIVE_ACTIVE_MOVING_ORIGIN {moduleSummary.compress}"
+    auditOutput.putStrLn s!"RELATIVE_ACTIVE_MOVING_ORIGIN {moduleSummary.compress}"
+    auditOutput.flush
   let summary := Json.mkObj [
     ("modules", toJson owners.size),
     ("declarations", toJson allNames.size),
@@ -172,4 +162,5 @@ run_cmd do
     ("required_public", toJson required.size),
     ("allowed_axioms", toJson (allowed.map Name.toString)),
     ("distinct_axioms", toJson ((observedAxioms.qsort Name.quickLt).map Name.toString))]
-  logInfo m!"RELATIVE_ACTIVE_MOVING_SUMMARY {summary.compress}"
+  auditOutput.putStrLn s!"RELATIVE_ACTIVE_MOVING_SUMMARY {summary.compress}"
+  auditOutput.flush
