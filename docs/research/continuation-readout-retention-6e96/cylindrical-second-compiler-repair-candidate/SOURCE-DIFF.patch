@@ -1,0 +1,23 @@
+--- a/JainFirst/Pairwise/NativeCylindricalOriginalSpectralEnds.lean
++++ b/JainFirst/Pairwise/NativeCylindricalOriginalSpectralEnds.lean
+@@ -158,7 +158,7 @@
+   have hBN : ∀ᵐ z ∂ν, ∀ v : Jet,
+       B z v = v.2.1 + J z.2 v.2.2 := by
+     filter_upwards [hB] with z hz v
+-    simpa only [Pi.zero_apply, ContinuousLinearMap.zero_apply, add_zero, J₀,
++    simpa only [Pi.zero_apply, zero_apply, add_zero, J₀,
+       LinearMap.coe_toContinuousLinearMap'] using hz v
+   have hBT : ∀ᵐ z ∂ν, ∀ v : Jet,
+       B z v = v.2.1 +
+
+--- a/JainFirst/Pairwise/NativeCylindricalOriginalDirectionalFredholm.lean
++++ b/JainFirst/Pairwise/NativeCylindricalOriginalDirectionalFredholm.lean
+@@ -207,7 +207,7 @@
+         (cobordismFixedBoundary_limitBackground i u F b t, v)) 0 = 0 :=
+     cobordismFixedBoundary_limitZerothResidual_fderiv_zero
+       C b t ht (hFace b) (hF b).1
+-  obtain ⟨c, hCoreInv⟩ := exists_continuation_coreModel_of_one_actual_plane
++  obtain ⟨c, hCoreInv⟩ := exists_continuation_coreModel_of_one_actual_plane (V := E)
+     actualForm (J (0, 0)) (P false 0) (hComp (0, 0)) (hLag false 0)
+   have hExactSymbol : ∀ᵐ z ∂ν, ∀ v : Jet,
+       C.centreSymbol z v = v.2.1 + Jp z v.2.2 + S z v.1 := by
