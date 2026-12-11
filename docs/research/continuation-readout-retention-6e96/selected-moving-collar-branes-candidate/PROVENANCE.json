@@ -1,0 +1,142 @@
+{
+  "schema": 1,
+  "status": "SOURCE_ONLY_UNCOMPILED",
+  "owned_action": "continuation-maps--breaking-sliced-inverse",
+  "base": {
+    "commit": "dbff243b168ee8f94f9964bcc8647b0c804b9418",
+    "tree": "93f7b0163d5635e89d0774f9c13da42339227d14"
+  },
+  "source": {
+    "path": "JainFirst/Pairwise/NativeSelectedMovingCollarBranes.lean",
+    "bytes": 6506,
+    "sha256": "46d320869a72fa018e0b66e7006e059778d40cf4b47c314fb8af1889aaa5ec90",
+    "blob": "e254d582a43f326595590c193cb499ba8bee98c4"
+  },
+  "primary_sources": [
+    {
+      "ref": "dbff243b168ee8f94f9964bcc8647b0c804b9418",
+      "path": "JainFirst/Pairwise/NativeSelectedMovingEndpointBranes.lean",
+      "bytes": 6100,
+      "sha256": "ff23ea70fdd936e267cc86ce657ee461c34372c044ae04f3ad6b60dd83c015e4",
+      "blob": "3639e71e84a64c48ea34af661bc360a5cc09cec5"
+    },
+    {
+      "ref": "dbff243b168ee8f94f9964bcc8647b0c804b9418",
+      "path": "JainFirst/Pairwise/NativeCylindricalSelectedComparisonGeometry.lean",
+      "bytes": 16813,
+      "sha256": "ca802d8db98f18cd6d9ec50fa2b15f64a66bb734b6e761cc65ca019fb65f80d9",
+      "blob": "e1b3f82a3b3585f94ee2426461fcb57e0479ca19"
+    },
+    {
+      "ref": "dbff243b168ee8f94f9964bcc8647b0c804b9418",
+      "path": "JainFirst/Pairwise/NativeSelectedContinuationSectionSelectedTangents.lean",
+      "bytes": 4694,
+      "sha256": "20e708d3576e100d3aa67752e052149ef3f9758c83730ae09c1c0793f96ba43c",
+      "blob": "5f7e82f709db1788158609d41e96d10b21655dcb"
+    },
+    {
+      "ref": "dbff243b168ee8f94f9964bcc8647b0c804b9418",
+      "path": "JainFirst/Pairwise/NativeSelectedContinuationRegularityMovingSelected.lean",
+      "bytes": 27203,
+      "sha256": "ba661dcb6f63a298ad33a1ee433303ad59ec448e7591df366adf4ecc6928dc5f",
+      "blob": "975e40c78f7a747ade1bd8401c677bc9932c49a9"
+    },
+    {
+      "ref": "dbff243b168ee8f94f9964bcc8647b0c804b9418",
+      "path": "JainFirst/Unconditional/ContinuationBreakingFrames/Assembly.lean",
+      "bytes": 54697,
+      "sha256": "fa5dbcd6e1a93374f5f7664812c373a58fa21cab3411d5c410490e56580496e5",
+      "blob": "37a47cf84ae19f056ea10f42585a3921ef0038a6"
+    },
+    {
+      "ref": "dbff243b168ee8f94f9964bcc8647b0c804b9418",
+      "path": "JainFirst/Unconditional/ContinuationBreakingFrames/Interfaces.lean",
+      "bytes": 38746,
+      "sha256": "04f4bdb0a04c9dc6ab9d2c74dd3386af1197c75d10a0d850a31817c57d85aeee",
+      "blob": "211f77a8006aa61664a9e69bfe470d4b260bb789"
+    }
+  ],
+  "genuine_inputs": [
+    "The same original graph G, ordering φ, edge, height data hRef/Up/hUp/a, test window W, and forward flag.",
+    "Only the literal original real collar inequalities s ≤ 0 or 1 ≤ s are added.",
+    "No choice of a new family parameter, frame, tube, phase, weight, cap, or boundary record."
+  ],
+  "derivation": [
+    {
+      "result": "movingProfile_nonpos_eq",
+      "supplier": "movingBoundaryClock_nonpos",
+      "owner": "JainFirst/Pairwise/NativeCylindricalSelectedComparisonGeometry.lean",
+      "construction": "Unfold the original movingProfile and use the exact original clock; the two Bool cases simplify PlanarGraphContinuation.height."
+    },
+    {
+      "result": "movingProfile_one_le_eq",
+      "supplier": "movingBoundaryClock_one_le",
+      "owner": "JainFirst/Pairwise/NativeCylindricalSelectedComparisonGeometry.lean",
+      "construction": "The same positive-collar calculation."
+    },
+    {
+      "result": "movingLowerBrane_nonpos_eq / movingLowerBrane_one_le_eq",
+      "supplier": "gaugeImage_outgoingLower_eq_movingLower",
+      "owner": "JainFirst/Pairwise/NativeSelectedContinuationSectionSelectedTangents.lean",
+      "construction": "Use the full brane-record factory at the same stripParameter s; equality of profiles identifies its literal lower embedding, with the unchanged originalHeightData."
+    },
+    {
+      "result": "upper collar record",
+      "supplier": "movingUpperBrane_eq",
+      "owner": "JainFirst/Pairwise/NativeSelectedMovingEndpointBranes.lean",
+      "construction": "Already holds for every compactified coordinate and is reused unchanged; no duplicate theorem is introduced."
+    }
+  ],
+  "scope": {
+    "global_track": "regularityMovingLowerBrane is unchanged away from both collars. No global constant-brane requirement.",
+    "cases": [
+      {
+        "forward": true,
+        "negative": "original outgoing lower brane",
+        "positive": "original incoming lower brane",
+        "upper": "original upperBrane edge hR stage at every coordinate"
+      },
+      {
+        "forward": false,
+        "negative": "original incoming lower brane",
+        "positive": "original outgoing lower brane",
+        "upper": "original upperBrane edge hR stage at every coordinate"
+      }
+    ],
+    "selected_family": "Universal W permits the exact bufferedWindow W used in selectedMoving; no equality of independent choices is claimed.",
+    "target": "CobordismFixedBoundaryAmbient (RemainingDart edge → UnitSphere), with its original product model.",
+    "compact_branch_distinction": "The separate retainedCompactGramChange theorem 9e03 and strong recovery 6eb use a sphere-product target. This cylindrical brane supplier alone does not instantiate those sphere-product APIs.",
+    "fixed_compact_factory": "Assembly.nonempty_negativeCompactFrames and nonempty_positiveCompactFrames return globally fixed embedding branes for their fixed-boundary sphere-product families. This is distinct from the moving cylindrical factory."
+  },
+  "census": {
+    "public_math_theorems": [
+      "movingProfile_nonpos_eq",
+      "movingProfile_one_le_eq",
+      "movingLowerBrane_nonpos_eq",
+      "movingLowerBrane_one_le_eq"
+    ],
+    "private_theorems": [
+      "collar_lowerBrane_congr_profiles"
+    ],
+    "public_definitions": [],
+    "private_definitions": [],
+    "named_instances": [],
+    "proof_local_instance_sites": 0,
+    "generated_origin_count": "unknown until actual fresh exhaustive audit"
+  },
+  "validation": {
+    "performed": "Complete primary sources/defining contracts read; new source text and hashes computed in V8. Exact public readback, parent/tree/delta and branch binding recorded after save.",
+    "not_performed": [
+      "Lean elaboration or compilation",
+      "native script, shell or YAML execution",
+      "exhaustive actual-origin audit"
+    ],
+    "runtime": "Native executor unavailable; source-only checkpoint."
+  },
+  "output_boundary": "Only authored Lean and bounded provenance/README. No original job, archive, index, raw audit, inherited payload, or workflow.",
+  "remaining": [
+    "Independent source/API review and fresh compiler/actual-contract acceptance.",
+    "For compact T: either local full-brane records or a proved intrinsic tangent congruence from valid embedded supports.",
+    "For actual cylindrical moving Gram maps: the corresponding target/frame/recovery adapter, without replacing its original tube."
+  ]
+}
