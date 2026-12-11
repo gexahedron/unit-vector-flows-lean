@@ -1,0 +1,17 @@
+--- a/JainFirst/Pairwise/CobordismFixedBoundaryAmbientFrameGauge.lean
++++ b/JainFirst/Pairwise/CobordismFixedBoundaryAmbientFrameGauge.lean
+@@ -145,12 +145,12 @@
+       ‖fderivWithin ℝ (fun w : Point ↦ R (stripMap F.matrix w, 0))
+         Floer.closedStrip z‖ ≤ 0 := by
+     intro z _
++    simp only [R, map_zero, fderivWithin_const_apply, norm_zero, le_refl]
+-    simp only [R, map_zero, fderivWithin_const, norm_zero, le_refl]
+   have hZeroG : ∀ z ∈ Floer.closedStrip,
+       ‖fderivWithin ℝ (fun w : Point ↦ R (stripMap G.matrix w, 0))
+         Floer.closedStrip z‖ ≤ 0 := by
+     intro z _
++    simp only [R, map_zero, fderivWithin_const_apply, norm_zero, le_refl]
+-    simp only [R, map_zero, fderivWithin_const, norm_zero, le_refl]
+   have h := JainFirst.Analysis.RegionalReadoutJets.readout_frameChange_memLp
+     R R hR hR (stripMap F.matrix) (stripMap G.matrix)
+     (fun _ : Point ↦ (0 : E)) (fun _ : Point ↦ (0 : E))
