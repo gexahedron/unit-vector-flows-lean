@@ -1,0 +1,85 @@
+# INACTIVE TEMPLATE: bind the accepted seed and enabled request only after independent review.
+# This performs exact materialization and retains bytes for a separate publication review.
+name: Relative Fredholm blueprint preparation
+on:
+  push:
+    branches:
+      - FILL_REVIEWED_PREPARATION_BRANCH
+permissions:
+  contents: read
+concurrency:
+  group: relative-fredholm-blueprint-preparation-23c584
+  cancel-in-progress: false
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+      EXPECTED_SEED: FILL_EXACT_PUBLICATION_SEED_COMMIT
+      REQUEST_SHA256: FILL_EXACT_ENABLED_REQUEST_SHA256
+      REQUEST_RELATIVE_PATH: docs/validation/relative-continuation-fredholm-23c584/publication-preparation/current-main-95449711/materialization-request.enabled.json
+    steps:
+      - name: Check out the exact accepted publication seed
+        uses: actions/checkout@v4
+        with:
+          ref: FILL_EXACT_PUBLICATION_SEED_COMMIT
+          path: publication-seed
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Check out the separately reviewed request
+        uses: actions/checkout@v4
+        with:
+          ref: FILL_EXACT_REQUEST_COMMIT
+          path: publication-control
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            docs/validation/relative-continuation-fredholm-23c584/publication-preparation/current-main-95449711/materialization-request.enabled.json
+      - name: Check exact seed, request and unchanged controllers
+        shell: bash
+        run: |
+          python -B - <<'PY'
+          import hashlib, json, os, pathlib, re, subprocess
+          workspace = pathlib.Path(os.environ['GITHUB_WORKSPACE'])
+          seed = workspace / 'publication-seed'
+          control = workspace / 'publication-control'
+          expected = os.environ['EXPECTED_SEED']
+          request_sha = os.environ['REQUEST_SHA256']
+          assert re.fullmatch(r'[0-9a-f]{40}', expected)
+          assert re.fullmatch(r'[0-9a-f]{64}', request_sha)
+          assert subprocess.check_output(['git', '-C', str(seed), 'rev-parse', 'HEAD'], text=True).strip() == expected
+          request_path = control / os.environ['REQUEST_RELATIVE_PATH']
+          assert request_path.is_file() and not request_path.is_symlink()
+          raw = request_path.read_bytes()
+          assert hashlib.sha256(raw).hexdigest() == request_sha
+          request = json.loads(raw)
+          assert request['enabled'] is True
+          assert request['expected_publication_branch_head'] == expected
+          assert request['publication_base_commit'] == '95449711ad52a8c5c64f0ab22c7f789d4c35f41e'
+          assert request['accepted']['proof_source_commit'] == '5c2b6c836dd548fc1d7125d48ca10e27bcd769c8'
+          controls = {"tools/lean/relative_parameter_fredholm_compare_23c584.py":"8cb488d0c0951dd4d117258c6ac4b94897eca48e18a88595898edf344e460dd3","tools/lean/relative_parameter_fredholm_materialize_23c584.py":"27a757f6d64752b0395501c03dab7e68fde6c88a56980fd2d718b80cb3b2441d","tools/lean/relative_parameter_fredholm_prepare_publication_23c584.py":"0652721d7d19839e563089551636a2b83d2735da5bfc2e7de5e17f1280ea25f4","tools/lean/relative_parameter_fredholm_publish_23c584.py":"97f1247dc5bd8b1927212957b1d975ba8b22fbfaa5e53b84d8b93c2a50914a23"}
+          for name, digest in controls.items():
+              path = seed / name
+              assert path.is_file() and not path.is_symlink()
+              assert hashlib.sha256(path.read_bytes()).hexdigest() == digest, name
+          print(json.dumps({'seed': expected, 'request_sha256': request_sha, 'controllers': controls, 'materialization_started': False}, sort_keys=True))
+          PY
+      - name: Materialize and compare the complete blueprint
+        shell: bash
+        run: |
+          python -B "$GITHUB_WORKSPACE/publication-seed/tools/lean/relative_parameter_fredholm_prepare_publication_23c584.py" \
+            --repository "$GITHUB_WORKSPACE/publication-seed" \
+            --request "$GITHUB_WORKSPACE/publication-control/$REQUEST_RELATIVE_PATH" \
+            --request-sha256 "$REQUEST_SHA256" \
+            --output "$RUNNER_TEMP/relative-fredholm-blueprint-preparation"
+      - name: Retain complete bytes for independent publication review
+        uses: actions/upload-artifact@v4
+        with:
+          name: relative-fredholm-blueprint-prepared-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/relative-fredholm-blueprint-preparation/artifact
+          if-no-files-found: error
+          include-hidden-files: true
+          compression-level: 6
+          retention-days: 7
