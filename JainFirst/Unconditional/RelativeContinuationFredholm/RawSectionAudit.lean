@@ -205,9 +205,9 @@ private def row (value : Value) (ids : Array Nat) : Except String Json := do
       return .arr #[.str "expr.litNat", .str (toString n)]
   | .expr (.lit (.strVal _)) =>
       return .arr #[.str "expr.litStr", ← r 0]
-  | .expr (.mdata _ e) =>
+  | .expr (.mdata _ _) =>
       return .arr #[.str "expr.mdata", ← r 0, ← r 1]
-  | .expr (.proj _ index e) =>
+  | .expr (.proj _ index _) =>
       return .arr #[.str "expr.proj", ← r 0, .str (toString index), ← r 1]
 
 private def validateValue : Value → Except String Unit
