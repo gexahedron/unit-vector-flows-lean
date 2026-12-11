@@ -1,0 +1,130 @@
+{
+  "schema": "independent-intrinsic-brane-tangent-source-review/v1",
+  "reviewer": "root, separate from witness_geometry author",
+  "status": "PASS — independent mathematical source/API review only; fresh compilation pending",
+  "action": "continuation-maps--breaking-sliced-inverse",
+  "action_status": "Open",
+  "reviewed_source": {
+    "repository": "gexahedron/unit-vector-flows-lean",
+    "commit": "9ec2978010178fd48c1a746b2d4b3acccbb3f364",
+    "tree": "65c3c3a4447f1cd5f9496e75cc2547b400cec3aa",
+    "parent": "dbff243b168ee8f94f9964bcc8647b0c804b9418",
+    "path": "docs/research/continuation-readout-retention-6e96/intrinsic-brane-support-tangent-candidate/JainFirst/NativeInterface/V2/BraneSupportTangent.lean",
+    "logical_path": "JainFirst/NativeInterface/V2/BraneSupportTangent.lean",
+    "bytes": 4489,
+    "sha256": "390a0951f30f279ef5c9539d240c371d1106fbef9f02095c9ab478d7984fc91a",
+    "git_blob": "5a76035156d99a4d5aec8b06f1d3c19f36008b25"
+  },
+  "scope": {
+    "complete_source": "All three complete declarations, their statements and proofs were read. The public local and global equivalences preserve both actual BraneData records and the same physical point.",
+    "genuine_hypotheses": "Both original embedding functions satisfy IsSmoothEmbedding. The local theorem additionally uses equality of their actual supports on an open neighborhood containing x; the global theorem specializes with univ. No desired tangent identity, boundary MapsTo conclusion, Fredholm condition or inverse is a premise.",
+    "not_replaced": "No carrier, model, brane record, parametrization or physical point is replaced. The local lift tau is an auxiliary proof construction."
+  },
+  "mathematical_checks": [
+    {
+      "name": "Actual preimages",
+      "finding": "The input tangent predicate gives a preimage a in the first brane. Local support inclusion produces a preimage b in the second with B1.embedding b = B0.embedding a. Their equality witnesses compose to the unchanged x."
+    },
+    {
+      "name": "Neighborhood image inclusion",
+      "finding": "Continuity of the first actual smooth embedding pulls the specified open set U back to a neighborhood of a. The support inclusion therefore gives eventual membership in the range of the second original embedding."
+    },
+    {
+      "name": "Local factorization API",
+      "finding": "At the pinned TauCeti revision, IsImmersionAt.exists_contMDiffAt_comp_eventuallyEq explicitly appears under omit [I.Boundaryless]. It accepts any source manifold with the listed charted-space structure, a smooth map at its source point, exact image-point equality and eventual range membership. No IsManifold, compactness or boundaryless premise is hidden in the surrounding local variable declarations."
+    },
+    {
+      "name": "Derivative of the same germ",
+      "finding": "The returned equality is B1.embedding composed with tau = eventually B0.embedding at a, with tau a = b. The mfderiv_comp proof uses actual smoothness of both maps and this exact value identity. Applying the resulting derivative equality to the original tangent witness transports it into the second actual derivative range."
+    },
+    {
+      "name": "Tangent fibre transport",
+      "finding": "The two TangentAt map expressions reduce to the actual tangentSpaceCast on the common ambient model. The explicit LinearMap.id normalization agrees with the already-accepted ChordEndRealization tangentAt_iff_mem_tangent proof; it does not identify the brane's own model spaces."
+    },
+    {
+      "name": "Reverse and global directions",
+      "finding": "The local public theorem invokes the one-way helper twice with the two unchanged records exchanged. The global theorem specializes U to univ and rewrites only the supplied equality of supports."
+    },
+    {
+      "name": "Visibility and classes",
+      "finding": "The defining Data owner is directly imported with import all for support, tangent and TangentAt reductions. The source introduces no local class instances or new geometric axioms. No compiler synthesis claim is made."
+    }
+  ],
+  "primary_bindings": [
+    {
+      "ref": "dbff243b168ee8f94f9964bcc8647b0c804b9418",
+      "path": "JainFirst/NativeInterface/V2/Data.lean",
+      "bytes": 3066,
+      "sha256": "3c18f7601d9a994607d2cec7db4dd2cc8b338a4b9569d99d261f78baa97e9df4",
+      "blob": "892debbd5d2d239c59f8b0adb28b7dbc04dc31dc",
+      "repo": "gexahedron/unit-vector-flows-lean"
+    },
+    {
+      "ref": "dbff243b168ee8f94f9964bcc8647b0c804b9418",
+      "path": "JainFirst/Floer/V4/PairExistence/SpatialFiberBoundary.lean",
+      "bytes": 4855,
+      "sha256": "0881fc2983500e20a33e35e8b3f4376b1b98e0799307d930515021f15dbac8df",
+      "blob": "a22d9f777690253265047611ecdd575d721d15d5",
+      "repo": "gexahedron/unit-vector-flows-lean"
+    },
+    {
+      "ref": "dbff243b168ee8f94f9964bcc8647b0c804b9418",
+      "path": "JainFirst/Floer/V4/PairExistence/ChordEndRealization.lean",
+      "bytes": 7120,
+      "sha256": "b9a9bb6519e87e6f4f3e808dcdbe0b37c7cab9c3c6278838c9fb74333eee966f",
+      "blob": "d24d15a1bf8dc6a2a8522522a3a4cf8295c70c4b",
+      "repo": "gexahedron/unit-vector-flows-lean"
+    },
+    {
+      "repo": "TauCetiProject/TauCeti",
+      "ref": "aa3cfad1274c06cff25f2b58848498b3c3f68d0f",
+      "path": "TauCeti/Geometry/Manifold/SmoothEmbedding/Extension.lean",
+      "bytes": 16974,
+      "sha256": "a2139e5d450ce7a2fd10097d92360c601178dbc2f0908cef0883c3ff7ff5f8d0",
+      "blob": "b425ad45f834cfa9300b7a602b70328ec120ab2d"
+    },
+    {
+      "repo": "TauCetiProject/TauCeti",
+      "ref": "aa3cfad1274c06cff25f2b58848498b3c3f68d0f",
+      "path": "TauCeti/Geometry/Manifold/SmoothEmbedding/Basic.lean",
+      "bytes": 15090,
+      "sha256": "455b144fc75bdb91f438b4bf890959132b854472f78b144f4c55e66d911e8727",
+      "blob": "04571d35cba8bc9f993177653ebe555aba0345e6"
+    }
+  ],
+  "written_census": {
+    "public_mathematical_theorems": [
+      "JainFirst.NativeInterface.V2.BraneData.tangentAt_iff_of_support_eqOn",
+      "JainFirst.NativeInterface.V2.BraneData.tangentAt_iff_of_support_eq"
+    ],
+    "private_theorems": [
+      "tangentAt_imp_of_support_subsetOn"
+    ],
+    "definitions": 0,
+    "named_instances": 0,
+    "proof_local_instance_sites": 0,
+    "generated_origin_census": "Requires a future fresh exhaustive audit; not predicted."
+  },
+  "publication_checks": {
+    "complete_source_readback": true,
+    "provenance": {
+      "bytes": 6468,
+      "sha256": "4cdd114fbdc73e240f25fc83b37d0e0210dbc5566ac4d1e0063bab6db774a145",
+      "git_blob": "dab3543e47327d9d3aad244cb55003dd3b833acf"
+    },
+    "readme": {
+      "bytes": 1304,
+      "sha256": "f6bb4a6b9f2731f659e10d32ff9fb01fe681eb356d0c8102bb74e4baa7b6e5b3",
+      "git_blob": "272ff2c4a8284c19b9f8827574b47c6f72ee854f"
+    },
+    "source_commit_parent_and_tree_verified": true,
+    "exact_change_set": "Three research additions only: authored source, PROVENANCE.json and README.md."
+  },
+  "application_limitations": [
+    "FramedSectionAt by itself does not provide smooth embeddedness of its arbitrary BraneData records. An application must prove those certificates from the actual constructor or require them explicitly.",
+    "The selected moving factory's cylindrical target differs from the sphere-product compact Gram target; this intrinsic theorem does not provide a target adapter.",
+    "This source establishes tangent equality only. Boundary-plane transport and completed weighted cutoff estimates are not inferred without their remaining geometric and analytic inputs.",
+    "No Lean execution, compiler logs, emitted types, actual-origin audit, receipt acceptance or full-action closure is claimed."
+  ],
+  "boundary": "Authored-source review with bounded primary bindings only. No raw original or incremental compiler/audit records are republished."
+}
