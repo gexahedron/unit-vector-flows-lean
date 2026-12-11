@@ -1,0 +1,96 @@
+--- a/verify-hosted-original-cylindrical-directional-readable-6540fc04-48724606793.py
++++ b/verify-hosted-moving-endpoint-directional-readable-9bf89bf8-48730832707.py
+@@ -18,17 +18,15 @@
+ import zipfile
+ 
+ HERE = Path(__file__).resolve().parent
+-AUDIT_PARSER_SHA = 'd5087a9b30d678f3fc640bfa3d22c399f1dfb729d74b0cd451cee2f0b14e9139'
+-PRODUCER = '1333ba145e126994574cb17a7ac01a3687eb0570'
+-WORKFLOW_SHA = '36021964b5afb1c4ae4de1f9e1f1ddf49dd63dcd725e37589e98def46f22d40b'
+-RUN = 48724606793  # Fail closed until the actual activated run is independently bound.
++AUDIT_PARSER_SHA = 'cfd1f306578c5cfb0f9fd4621fd1294dfe07343ee24bfa6719649ec796798d6a'
++PRODUCER = 'febe5fcda95ab08639410ea8ef8c64de1f1061b7'
++WORKFLOW_SHA = '3c5acfc12186d055a9d8c91ef57fb688e97d8d2fee2365a11596003dd904872d'
++RUN = 48730832707  # Fail closed until the actual activated run is independently bound.
+ ABI = '46bc52e7df9951794fac271d46a5013a'
+ SOURCES = {
+-    "JainFirst.Pairwise.NativeCylindricalOriginalDirectionalAudit": "29f9b720433b445488e76c242f1cd8c33c156d35c57debe3e48140c6e2e497b6",
+-    "JainFirst.Pairwise.NativeCylindricalOriginalDirectionalFredholm": "628e94044217d4937f8d9a9071b1ea03145f74ae8d42a3a0f369251e0a98f9a7",
+-    "JainFirst.Pairwise.NativeCylindricalOriginalSpectralEnds": "d64f227a71d4214165ad95f7847dd16ca9bc21cae5415c1d924e598100eba730",
+-    "JainFirst.Pairwise.NativeSelectedCylindricalDirectionalWitness": "07f1c7623df775555a8f6ef80a4910efa43e51bf04a58f2d9fc858501064c25d",
+-    "JainFirst.Pairwise.NativeSelectedCylindricalOriginalDirectional": "e8a90273ccfbdbd5dd3388c2bbc8b0ded4461d7d9b0cde71e72fa20a44fe0cf6"
++    "JainFirst.Pairwise.NativeSelectedMovingEndpointAudit": "6a04d8e910bb5459b4694fb410582b1a4f2096af6c199e25f596ad6c93cc7881",
++    "JainFirst.Pairwise.NativeSelectedMovingEndpointBranes": "b2d9afee914423b7c20ec44384f5d6051a06ac83c9edf5dbc52d05bbf5591918",
++    "JainFirst.Pairwise.NativeSelectedMovingEndpointDirectional": "d3d4e6105ef44c39dd587a8a12c7a47cd69531e00e811aced5a420768363b7cb"
+ }
+ CONTROLS = {
+     "tools/lean/ci.py": "8acf5bb0d143e712ac10061b4020c562c4ace0e749f4c41df753af29580335be",
+@@ -70,27 +68,27 @@
+     parser = argparse.ArgumentParser(description=__doc__)
+     parser.add_argument('--packet', type=Path, default=HERE / f'hosted-run-{RUN}-attempt1')
+     parser.add_argument('--git-repo', type=Path, default=HERE.parent / 'regional-readout-source')
+-    parser.add_argument('--audit-parser', type=Path, default=HERE / 'verify_original_cylindrical_directional_audit_records.py')
++    parser.add_argument('--audit-parser', type=Path, default=HERE / 'verify_moving_endpoint_directional_audit_records.py')
+     args = parser.parse_args()
+     packet, readable = args.packet, args.packet / 'readable'
+     require(sha(args.audit_parser.read_bytes()) == AUDIT_PARSER_SHA, 'Reviewed audit-record parser changed')
+     v = SimpleNamespace(
+-        REVIEWED_SOURCE_COMMIT='6540fc04d579afebb498ac37bb09cf26bb2c489b',
++        REVIEWED_SOURCE_COMMIT='9bf89bf87b134806f9429be52403450c8ac39522',
+         COMPILER='db7f559d05795e7af52e42bc966c90240a39dcb9712161c54c97afa546e20c00',
+         DRIVERS={p: h for p, h in CONTROLS.items() if p.startswith('tools/') or p.startswith('.github/')},
+         CONFIG={p: h for p, h in CONTROLS.items() if p in ('lean-toolchain', 'lakefile.toml', 'lake-manifest.json')},
+-        MANIFEST='ci/lean/contributions/continuation-original-cylindrical-directional-20261211-6e96.json',
+-        MANIFEST_SHA='f4a0c975070ce3cd224d477a455dbdc51059b62e196b7d66751f4828c517bbae',
+-        OWNER='JainFirst.Pairwise.NativeCylindricalOriginalDirectionalFredholm',
+-        AUDIT='JainFirst.Pairwise.NativeCylindricalOriginalDirectionalAudit')
++        MANIFEST='ci/lean/contributions/continuation-moving-endpoint-directional-20261211-6e96.json',
++        MANIFEST_SHA='79ecbb97ffbe0af769f208be8f4aa471e31596a3b137d8eba729a641f4fd37da',
++        OWNER='JainFirst.Pairwise.NativeSelectedMovingEndpointDirectional',
++        AUDIT='JainFirst.Pairwise.NativeSelectedMovingEndpointAudit')
+ 
+     meta = json.loads((packet / 'artifact-api.json').read_bytes())
+-    archive = (packet / f'original-cylindrical-directional-readable-{RUN}-1.zip').read_bytes()
++    archive = (packet / f'moving-endpoint-directional-readable-{RUN}-1.zip').read_bytes()
+     require(len(archive) == meta['size_in_bytes'] and sha(archive) == meta['digest'].removeprefix('sha256:'), 'Original ZIP identity differs')
+-    require(meta['name'] == 'original-cylindrical-directional-readable-1' and meta['workflow_run']['id'] == RUN and meta['workflow_run']['head_sha'] == PRODUCER, 'Wrong artifact producer')
++    require(meta['name'] == 'moving-endpoint-directional-readable-1' and meta['workflow_run']['id'] == RUN and meta['workflow_run']['head_sha'] == PRODUCER, 'Wrong artifact producer')
+     require(meta['workflow_run']['repository_id'] == meta['workflow_run']['head_repository_id'] == 1477884363, 'Wrong artifact repository')
+     index = json.loads((readable / 'index.json').read_bytes())
+-    with zipfile.ZipFile(packet / f'original-cylindrical-directional-readable-{RUN}-1.zip') as z:
++    with zipfile.ZipFile(packet / f'moving-endpoint-directional-readable-{RUN}-1.zip') as z:
+         names = z.namelist()
+         require(len(names) == len(set(names)) and set(names) == set(index['files']) | {'index.json'}, 'ZIP member inventory differs')
+         for item in z.infolist():
+@@ -110,11 +108,11 @@
+     original_api = json.loads((packet / 'run-api.json').read_bytes())
+     runs = [original_api] if original_api.get('id') == RUN else []
+     require(len(runs) == 1 and runs[0]['head_sha'] == PRODUCER and runs[0]['run_attempt'] == 1 and runs[0]['event'] == 'push', 'Original API producer disagrees')
+-    require(runs[0]['path'] == '.github/workflows/original-cylindrical-directional-reviewed-cache-6e96.yml' and runs[0]['head_branch'] == 'validation/continuation-original-cylindrical-directional-repair3-6e96', 'Wrong workflow or branch')
++    require(runs[0]['path'] == '.github/workflows/moving-endpoint-directional-reviewed-cache-6e96.yml' and runs[0]['head_branch'] == 'validation/continuation-moving-endpoint-directional-6e96', 'Wrong workflow or branch')
+     expected_sources = SOURCES
+     audit = v.AUDIT
+     pins = {**v.DRIVERS, **v.CONFIG, v.MANIFEST: v.MANIFEST_SHA,
+-        'docs/validation/continuation-original-cylindrical-directional-6e96/source-promotion/verify_original_cylindrical_directional_audit_records.py': AUDIT_PARSER_SHA,
++        'docs/validation/continuation-moving-endpoint-directional-6e96/source-promotion/verify_moving_endpoint_directional_audit_records.py': AUDIT_PARSER_SHA,
+         **{m.replace('.', '/') + '.lean': h for m, h in expected_sources.items()}}
+     for path, expected in pins.items():
+         data = subprocess.check_output(['git', 'show', v.REVIEWED_SOURCE_COMMIT + ':' + path], cwd=args.git_repo,
+@@ -130,7 +128,7 @@
+     require(summary['plan'] == plan and plan['source_commit'] == v.REVIEWED_SOURCE_COMMIT and
+         plan['roots'] == sorted(expected_sources) and plan['audits'] == [audit] and plan['source_sha256'] == expected_sources and
+         plan['action'] == manifest['action'] and plan['whole_project'] is False, 'Plan/source scope differs')
+-    require(plan['base'] == plan['comparison_base'] == '5ceb6c9142e135eea4224b002142c639a39c1206', 'Reviewed comparison base differs')
++    require(plan['base'] == plan['comparison_base'] == '6540fc04d579afebb498ac37bb09cf26bb2c489b', 'Reviewed comparison base differs')
+     require(summary['status'] == 'strict-roots-passed-review-required' and summary['exit_code'] == 0, 'Fresh gate did not pass')
+     require(summary['identity']['compiler_sha256'] == v.COMPILER and summary['identity']['configuration'] == v.CONFIG and
+         summary['identity']['platform'] == 'Linux' and summary['identity']['architecture'] == 'x86_64', 'Compiler/config identity differs')
+@@ -193,7 +191,7 @@
+         '--audit-source', str(audit_source), '--log', str(audit_log)],
+         env={**os.environ, 'PYTHONDONTWRITEBYTECODE': '1'}))
+     require(actual['status'] == 'PASS-audit-record-consistency', 'Audit record parser did not pass')
+-    print(json.dumps({'schema': 'original-cylindrical-directional-hosted-readable-review/v1',
++    print(json.dumps({'schema': 'moving-endpoint-directional-hosted-readable-review/v1',
+         'status': 'PASS-readable-receipt-and-audit-record-consistency-mathematical-review-required',
+         'producer_commit': PRODUCER, 'run_id': RUN, 'attempt': 1, 'source_commit': v.REVIEWED_SOURCE_COMMIT,
+         'source_sha256': expected_sources, 'artifact_id': meta['id'], 'artifact_zip_sha256': sha(archive),
