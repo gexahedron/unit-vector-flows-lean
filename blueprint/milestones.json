@@ -2,7 +2,7 @@
   "meta": {
     "title": "Jain’s first conjecture",
     "target": "A unit-vector flow on every finite bridgeless multigraph",
-    "snapshot": "2026-12-04",
+    "snapshot": "2026-12-11",
     "freezeDate": "2026-12-05",
     "groups": [
       "Graph and coefficients",
@@ -666,7 +666,9 @@
         "joint--base-complex-structure",
         "weights--cubic-sum",
         "joint--final-hamiltonian",
-        "joint--edge-comparison"
+        "cylindrical-comparison--identify-end-complexes",
+        "compact-comparisons--chain-map-identities",
+        "compact-comparisons--based-homotopy-identities"
       ],
       "local-index-gluing": [
         "local-index-gluing--trine-coherent-recovered-index-two",
@@ -841,7 +843,14 @@
       "raw-count-endpoint": [
         "stage-induction",
         "final-route",
-        "joint--edge-comparison"
+        "cylindrical-comparison--identify-end-complexes",
+        "compact-comparisons--chain-map-identities",
+        "compact-comparisons--based-homotopy-identities"
+      ],
+      "joint--edge-comparison": [
+        "cylindrical-comparison--identify-end-complexes",
+        "compact-comparisons--chain-map-identities",
+        "compact-comparisons--based-homotopy-identities"
       ]
     },
     "proofRoot": "target",
@@ -2237,6 +2246,53 @@
       "statusPromotions": [],
       "newLeanAcceptance": false,
       "history": "blueprint/atomic/history/statement-sharpening-20261211-before.json"
+    },
+    "reconciliation20261211": {
+      "report": "blueprint/evidence/finish-reconciliation-20261211/README.md",
+      "strictificationRemoved": true,
+      "threeUnusedBasedDirectionsRemoved": true,
+      "noNewLeanExecution": true,
+      "newOpenActions": [
+        "collar-coverage--disc-quantitative-entry",
+        "compact-comparisons--autonomous-weights",
+        "compact-comparisons--based-homotopy-identities",
+        "compact-comparisons--chain-map-identities",
+        "compact-comparisons--identity-face-count",
+        "compact-comparisons--identity-face-regularity",
+        "compact-comparisons--parameter-bubble-extraction",
+        "compact-comparisons--parameter-bubble-negative-index",
+        "compact-comparisons--parameter-chain-index-identity",
+        "compact-comparisons--parameter-equation-passage",
+        "compact-comparisons--parameter-fixed-index-energy",
+        "compact-comparisons--parameter-index-attachment",
+        "compact-comparisons--parameter-level-chord-matching",
+        "compact-comparisons--parameter-limit-classes",
+        "compact-comparisons--parameter-limit-energy",
+        "compact-comparisons--parameter-local-zeros",
+        "compact-comparisons--parameter-ordered-levels",
+        "compact-comparisons--parameter-regularity",
+        "compact-comparisons--parameter-small-energy",
+        "compact-comparisons--parameter-universal-onto",
+        "compact-homotopies--composition-coverage",
+        "compact-homotopies--composition-nonlinear-remainder",
+        "compact-homotopies--composition-preglue-error",
+        "compact-homotopies--composition-uniform-frames",
+        "compact-homotopies--composition-uniform-inverse",
+        "compact-homotopies--composition-value-remainder",
+        "compact-homotopies--end-breaking-coverage",
+        "compact-homotopies--end-breaking-nonlinear-remainder",
+        "compact-homotopies--end-breaking-physical-phase",
+        "compact-homotopies--end-breaking-preglue-error",
+        "compact-homotopies--end-breaking-uniform-frames",
+        "compact-homotopies--end-breaking-uniform-inverse",
+        "compact-homotopies--end-breaking-value-remainder",
+        "compact-homotopies--parameter-boundary-topology",
+        "compact-homotopies--parameter-class-addition",
+        "compact-homotopies--parameter-count-finiteness",
+        "continuation-homotopies--composition-nonlinear-remainder",
+        "continuation-homotopies--end-breaking-nonlinear-remainder",
+        "face-pregluing--disc-physical-normalization"
+      ]
     }
   },
   "nodes": [
@@ -3889,9 +3945,10 @@
       "paper": "foundations",
       "paperLabel": "Analytic foundations",
       "id": "face-pregluing--disc-slice-inverse",
-      "title": "Construct uniformly bounded normalized face inverses",
-      "statement": "For the retained W restricted to the same originally selected local trine datum S = F.data aL, construct one family of physical normalizations of attaching position and scale whose pullback to tube coordinates has a closed linear kernel K_{f,epsilon}, together with inverses of DF_{f,epsilon}(0) restricted to K_{f,epsilon}. These restricted operators are isomorphisms onto W's actual local-S targets, with one inverse bound before the sufficiently small scale and the complete finite local-S face carrier. The normalizations and subspaces vary continuously under the retained local identifications. The same normalizations, K and inverses are used for corrections and coverage.",
+      "title": "Bound normalized disc inverses with admissible scale growth",
+      "statement": "For the same originally selected local trine datum S = F.data aL, retained W, complete original face carrier and the one physical normalization selected by face-pregluing--disc-physical-normalization, after fixing the finite assignment of attaching nodes, prove that each actual centre derivative DF_{f,epsilon}(0) restricted to the same inherited-norm kernel K_{f,epsilon} is an isomorphism onto W's original measured local-S target, and choose one common bound M(epsilon) >= 1 for the norms of its included inverses such that M(epsilon)^2 sqrt(epsilon) tends to zero as epsilon tends to zero. Retain these unique slice inverses and this bound for all subsequent corrections and coverage.",
       "needs": [
+        "face-pregluing--disc-physical-normalization",
         "face-pregluing--disc-scale-continuous-frames",
         "uniform-right-inverse--trine-disc-nodal-inverse"
       ],
@@ -3900,8 +3957,9 @@
         "JainFirst/Native/GluingNodalMatchingNorm.lean",
         "JainFirst/Unconditional/DiscCollarPreglueCloseness/PaperApplication.lean"
       ],
-      "evidence": "Open. sliceRightInverse_spec and eq_of_ker_of_finrank_two in JainFirst/Unconditional/Gluing/SliceCoverage.lean are conditional linear tools, not proofs of the required disc kernel or normalization. eventually_exists_uniform_rightInverse_of_nodal_splice in JainFirst/Native/GluingNodalMatchingNorm.lean also requires actual splice inputs. The normalized inverse construction on W is missing. Same-witness direct deductions and unchanged unfinished producers: blueprint/evidence/native-proof-simplification-round2-20261210/mathematics.md. The discarded stronger all-node intermediate is not marked proved. The recorded fixed-node measured-row obstruction remains; this pruning supplies no scale-uniform inverse on that row. Only the unused ordinary-stage index-two/disc scope is removed. All normalizations, original norms, full chords, classes, energy-convergence and same-family requirements remain. Local measured-zero regularity and finite energy apply directly to this identical W.trineMeasured regional zero. See blueprint/evidence/proof-reduction-963e/raw-local-review.md.",
-      "assumptions": "All quantifiers here are restricted to the same originally selected S = F.data aL and its complete original face carrier. Use the same retained W and local trivializations. For each fixed finite assignment of attaching nodes, construct the physical normalizations and the actual restricted inverse with common constants before scale. Use the original mixed regularity and nodal component inverses as available inputs; no full preglue inverse, completed-source/representative transport or small splice commutator is supplied. Every needed geometric kernel, normalization, splicing, transversality and source/frame readback must still be proved in this unchanged normalized-inverse construction. Do not exchange the fixed-assignment quantifiers for a bound before all unbounded nodes, change the original norm or treat weighted translation as an isometry. The normalization may depend on epsilon."
+      "evidence": "Open. This replaces the previously requested uniform inverse by a weaker sufficient bound for the chosen proof route; it does not prove the former contract. The original source-ball remainder and centre residual estimates imply small Newton corrections if M(epsilon)^2 sqrt(epsilon) tends to zero, with radius 2 A M(epsilon) sqrt(epsilon), but no such actual inverse upper bound has been constructed. The compiled ordinaryW measured-row no-uniform-inverse theorem is ordinary-face scoped; the proposed local-S extension still needs actual coefficient and boundary-trace adapters. No local-S refutation, norm change, uniform source-ball uniqueness or collar coverage is claimed. Preserve the full previous record in history. See blueprint/evidence/finish-reconciliation-20261211/README.md",
+      "assumptions": "Use the same W, normalization, positive original weight, marked representatives, full ends and retained local trivializations. The target and inherited source norms are unchanged; no uniform equivalence as epsilon tends to zero and no weighted translation isometry is assumed. Constants are chosen after the fixed finite node assignment and before the varying scale. The upper growth bound and the actual restricted inverse are unproved. Their continuity at a positive base scale is the existing local C1 equation and finite-normalization block-inverse deduction; it gives no scale-zero uniform bound.",
+      "label": "Bound normalized face inverse growth"
     },
     {
       "id": "uniform-right-inverse--disc-nodal-inverse",
@@ -5237,16 +5295,16 @@
       "paperLabel": "Analytic foundations",
       "id": "collar-coverage--disc-slice-normalization",
       "title": "Normalize the node and scale of disc-convergent strips",
-      "statement": "For every sequence for the same originally selected local trine datum S = F.data aL with the strip-level disc convergence of collar-coverage--disc-native-convergence, choose one sequence of translations and positive scales tending to zero for which the retained physical normalization of face-pregluing--disc-slice-inverse vanishes and the translated and rescaled maps still converge to the same stationary component and marked representative. These choices are retained in every subsequent closeness and coordinate statement.",
+      "statement": "For every sequence for the same originally selected local trine datum S = F.data aL with the strip-level disc convergence of collar-coverage--disc-native-convergence, choose one sequence of translations and positive scales tending to zero for which the retained physical normalization of face-pregluing--disc-physical-normalization vanishes and the translated and rescaled maps still converge to the same stationary component and marked representative. These choices are retained in every subsequent closeness and coordinate statement.",
       "needs": [
         "collar-coverage--disc-native-convergence",
-        "face-pregluing--disc-slice-inverse"
+        "face-pregluing--disc-physical-normalization"
       ],
       "files": [
         "JainFirst/Pairwise/NativeOrdinaryPhysicalPhaseSlicesAllStages.lean",
         "JainFirst/Unconditional/Gluing/StripBrokenConvergence.lean"
       ],
-      "evidence": "Open. nonempty_allStagePhysicalPhaseSlices in JainFirst/Pairwise/NativeOrdinaryPhysicalPhaseSlicesAllStages.lean illustrates retained physical normalizations for broken strips. SliceCloseness in JainFirst/Unconditional/Gluing/StripBrokenConvergence.lean requires actual normalization of the nearby maps. Neither theorem provides the disc node-and-scale normalization. Only the unused ordinary-stage index-two/disc scope is removed. All normalizations, original norms, full chords, classes, energy-convergence and same-family requirements remain. Local measured-zero regularity and finite energy apply directly to this identical W.trineMeasured regional zero. See blueprint/evidence/proof-reduction-963e/raw-local-review.md.",
+      "evidence": "Open. nonempty_allStagePhysicalPhaseSlices in JainFirst/Pairwise/NativeOrdinaryPhysicalPhaseSlicesAllStages.lean illustrates retained physical normalizations for broken strips. SliceCloseness in JainFirst/Unconditional/Gluing/StripBrokenConvergence.lean requires actual normalization of the nearby maps. Neither theorem provides the disc node-and-scale normalization. Only the unused ordinary-stage index-two/disc scope is removed. All normalizations, original norms, full chords, classes, energy-convergence and same-family requirements remain. Local measured-zero regularity and finite energy apply directly to this identical W.trineMeasured regional zero. See blueprint/evidence/proof-reduction-963e/raw-local-review.md. See blueprint/evidence/finish-reconciliation-20261211/README.md",
       "assumptions": "All quantifiers here are restricted to the same originally selected S = F.data aL and its complete original face carrier. Use exactly W and its retained position-and-scale normalization, the fixed face representative and the supplied disc-convergent sequence. No small completed-source norm or existence of a sliced source state is assumed."
     },
     {
@@ -12593,15 +12651,12 @@
     },
     {
       "id": "cylindrical-comparison--identify-end-complexes",
-      "title": "Identify actual continuation maps with the end complexes",
-      "statement": "Identify the finite actual cylindrical continuation maps with the isolated-end complex maps.",
+      "title": "Attach the outgoing compact boundary pair",
+      "statement": "For every retained graph edge comparison, identify the ordered physical boundary pair of the outgoing compact comparison with the Hamiltonian-transported ordered pair of the same originally selected ordinary sphere-stage datum.",
       "status": "open",
       "needs": [
-        "transverse-test-image--continuation-class-local-constancy",
-        "canonical-stage-count",
-        "cross-block-equation",
-        "continuation-maps--one-dimensional-compactification",
-        "continuation-homotopies"
+        "continuation-data",
+        "cylindrical-test-curves--selected-comparison-endpoints"
       ],
       "files": [
         "JainFirst/Pairwise/EdgeReplacement.lean",
@@ -12610,11 +12665,13 @@
         "JainFirst/Native/SpatialRelativeSection.lean",
         "JainFirst/Unconditional/ContinuationBreakingValueUniqueness/Core.lean"
       ],
-      "evidence": "The identification is a remaining geometric obligation, distinct from same-Hamiltonian coefficient conjugacy. Update, 5 Dec (statement referee of cylindrical-test-curves--all-strip-fredholm): the moving-boundary cylindrical comparison families of continuation-data item (3) join the baseline actualSharedData at both collars (CylindricalContinuationFamily, JainFirst/Unconditional/ContinuationData/Interfaces.lean), while the cylindrical counts, regularity and cross-block actions use the selected member of cylindrical-test-curves--all-strip-regularity. The new Open action cylindrical-test-curves--selected-comparison-endpoints (the comparison families with collars equal to the selected member) is added as an input; this action's status and statement are unchanged. The independent-data continuation equation and original triangular homotopy are direct applications of the checked complete-carrier boundary and conjugation theorems. On the same compact parameter topology, original complete tags and installed character, the existing weight extension and parity theorem give the actual weighted boundary. Both independent endpoint comparisons and their geometry/class/index requirements remain. See blueprint/evidence/proof-reduction-980c/finite-count-application-review.md, blueprint/evidence/proof-reduction-980c/homotopy-weighted-boundary-review.md. The strict original end-comparison identification remains Open. Independent compact endpoint comparisons remain required by this SAME original strict endpoint-identification construction. They were not newly transferred here or declared solved by moving triangular-round-trip deductions. No unused second inverse identity is introduced. See blueprint/evidence/proof-reduction-20261211-b3c/agents/full-scope/FINAL-INTEGRATION.md. On 11 Dec 2026 (single-statement restoration, on the owner's explicit yes) the paragraphs that this record carried for retired actions went back to those actions, which are active again: continuation-maps--breaking-coverage, continuation-homotopies--composition-coverage, continuation-homotopies--end-breaking-coverage and continuation-homotopies--parameter-boundary-topology. The compactified continuation fibres and the homotopy identity enter through the inputs continuation-maps--one-dimensional-compactification and continuation-homotopies; the strict end-comparison identification itself stays this action's obligation.",
+      "evidence": "Open exact geometric boundary attachment. The complete former omnibus record is preserved in before-actions.json. Compact relative analytic statements, six chain identities and three based identities now have their own actions. Same-datum final-frame conjugacy does not establish a boundary-pair equality for a different Hamiltonian. See blueprint/evidence/finish-reconciliation-20261211/README.md",
       "legacyId": "cylindrical-comparison",
       "group": "Replacing one edge",
       "paper": "s31",
-      "paperLabel": "§3.1"
+      "paperLabel": "§3.1",
+      "label": "Attach outgoing compact boundary pair",
+      "assumptions": "Choose the outgoing ordinary datum as the deterministic Hamiltonian transport of the original selected sphere-stage datum, with its same full ends and coefficient character. Retain the actual selected outgoing cylindrical datum and compact comparison. This is an equality of their physical boundary pairs under the specified change of variables, not equality of independently selected count operators."
     },
     {
       "status": "proved",
@@ -14033,17 +14090,19 @@
         "collar-coverage--disc-slice-coordinates",
         "face-pregluing--disc-centre-residual",
         "face-pregluing--disc-equation-continuity",
-        "nonlinear-estimates"
+        "nonlinear-estimates",
+        "face-pregluing--disc-slice-inverse",
+        "collar-coverage--disc-quantitative-entry"
       ],
       "files": [
         "JainFirst/NativeInterface/V2/Gluing.lean"
       ],
-      "evidence": "Unmet obligation in the original record; supporting references do not establish this claim. Native convergence, the assembled sliced-coordinate conclusion and value uniqueness identify every sufficiently close strip with the same correction family and hence its disc collar; normalization, global closeness, reverse traces and weighted membership are explicit upstream obligations. The arbitrary positive scale bound is the same quantitative clause formerly stated in the parameter-limit action, supplied by the existing retained normalized scales tending to zero and value-uniqueness. This action remains Open for those actual geometric producers; the abstract convergence of an injective collar parameter is an existing theorem. The arbitrary positive bound remains a bound on ORIGINAL physical epsilon, with the original normalized source coordinates and literal C. Pointwise prefix-bounded/cofinal theta gives the exact equivalence between approaching the NEW collar endpoint and physical epsilon tending to zero. Quantitative same-family coordinates and value uniqueness still supply every approaching sequence below every scale bound; one image inclusion is insufficient. The reconciled direct deduction preserves every current same-data prerequisite and every surviving contract, including PR233's checked-application interfaces. See evidence/proof-reduction-abd9/reconciled-summary.md. Only the unused ordinary-stage index-two/disc scope is removed. All normalizations, original norms, full chords, classes, energy-convergence and same-family requirements remain. Local measured-zero regularity and finite energy apply directly to this identical W.trineMeasured regional zero. See blueprint/evidence/proof-reduction-963e/raw-local-review.md. Exact existing premise inherited from the retired checked application collar-coverage--disc-raw-full-convergence: For the same originally selected local trine datum S = F.data aL, retain the original P, W, positive weight, one coherent correction family C, its existing common positive scale range and fixed attaching-node assignment on the complete original local face carrier. Supply C-infinity convergence of those same literal corrected maps away from the original node to the stationary full-chord strip, and of their physical side-coordinate rescalings at the original epsilon to the same marked disc on the closed half-plane, including both physical boundary sides and all spatial derivative orders. Separately retain the original explicit hclass/classAddition input on the common class range: each raw recovery has the full signed boundary-labelled class of that stationary full-chord strip plus the same original face disc on its original side, node and mark. This class equality is consumed, not deduced from physical jets or finite energy. The unchanged local same-regional-zero regularity and finite-energy theorems supply smoothness, the original physical equation, boundary and full end paths, and integrability; P.local_pos and P.local_lt_pi are the existing local-height bounds. No ordinary-stage correction or inverse family, replacement datum or disc, extraction subsequence, altered scale, native convergence, collar or coverage is assumed. Apply the accepted trine raw theorem to this same correction before constructing the collar. Its complete physical-jet AND signed labelled-class premise is inherited verbatim; it assumes no coverage. See blueprint/evidence/proof-reduction-980c/local-compactification-review.md. Returned to the active graph on 11 Dec 2026 on the owner's explicit yes (single-statement restoration): this action — the coverage of the strips near a minimal-disc face of the local vertex datum — had been retired as a reviewed deduction from its suppliers while its conclusion for the selected data was not Formalized. Statement, assumptions and status are those of the preserved record; the inputs are the preserved inputs, each still-retired input replaced by that input's own active inputs. Text that target carried for this action while it was retired, returned here unchanged (sentences already present in this record are not repeated): Direct deduction of collar-coverage--disc-coverage from its unchanged original suppliers: Direct same-state coordinate/core residual readback, value absorption and exact original proper-ray tails recover the identical chosen collar below every original positive physical-scale bound. Its full original assumptions remain binding: All quantifiers here are restricted to the same originally selected S = F.data aL and its complete original face carrier. Its complete original contract and source bindings are preserved in blueprint/atomic/history/proof-reduction-20261211-b3c-before.json; see the independent campaign referee reports. Inherited original disc coverage scope (verbatim): Unmet obligation in the original record; supporting references do not establish this claim. The deduction retains Completion's identical completed state and pointwise readValue witness before public packaging, gives core membership and reverse full residual readback, then absorbs small coordinate VALUES without assuming small source norm. Exact strict old/new ray tails bound the chosen lift's own epsilon even when the raw gluing curve repeats values.",
+      "evidence": "Open full original converse-coverage conclusion. Under the separate original geometric producers, the admissible inverse-growth construction and the new quantitative-entry input, the source-level absorption calculation yields same-family coverage at the same retained scales. None of the unproved producers is promoted. The generic proper-ray topology does not establish this quantitative analytic entry condition. See blueprint/evidence/finish-reconciliation-20261211/README.md",
       "legacyId": "collar-coverage",
       "group": "Nonlinear gluing",
       "paper": "foundations",
       "paperLabel": "Analytic foundations",
-      "assumptions": "All quantifiers here are restricted to the same originally selected S = F.data aL and its complete original face carrier. Q is restricted to the same originally selected local trine datum S = F.data aL, with its original datum, positive weight, full carriers and chosen corrections. Retain the quantitative same-family clause already required by the original parameter-limit contract. The original slice-closeness input supplies literal zero coordinates at retained scales epsilon_m tending to zero, and value-uniqueness identifies those zeros with the same correction family. Use the original scale, or its already recorded reparametrization with an exact tending-to-zero equivalence. No new geometric producer or scale selection is added."
+      "assumptions": "Use the same originally selected local trine datum S = F.data aL, retained W, positive weight, complete carrier, full ends, one physical normalization, included slice inverse, bound M and correction family. The separate quantitative-entry input gives M(epsilon_m)||V y_m|| tending to zero in the existing retained normalized coordinates. The actual regional-zero remainder estimate then places y_m in the same shrinking Newton ball and its uniqueness identifies it with the selected correction. The normalized scales already tend to zero, so every prescribed positive scale bound is met. No new scale, disc, subsequence, normalization, inverse or correction selection is made."
     },
     {
       "id": "continuation-homotopies--bubble-negative-index",
@@ -15037,7 +15096,7 @@
     {
       "id": "final-route",
       "title": "Derive unit flows from finite count witnesses",
-      "statement": "RawGenericFiniteCountWitnessConstruction implies JainFirstConjecture.",
+      "statement": "RetractedGenericFiniteCountWitnessConstruction implies JainFirstConjecture.",
       "status": "proved",
       "needs": [
         "reduction",
@@ -15046,11 +15105,11 @@
         "stage-induction"
       ],
       "files": [
-        "JainFirst/Pairwise/RawGenericFiniteEndpoint.lean",
-        "JainFirst/Pairwise/RawFiniteStageCountEndpoint.lean"
+        "JainFirst/Pairwise/RetractedFiniteStageCountEndpoint.lean",
+        "JainFirst/Pairwise/RetractedEdgeComparison.lean"
       ],
       "assumptions": "",
-      "evidence": "Accepted jainFirstConjecture_of_rawGenericFiniteCountWitnesses; this proves the unchanged graph theorem from the reduced original finite-count construction, whose exact geometric fields remain to be supplied. See blueprint/evidence/proof-reduction-963e/raw-local-review.md.",
+      "evidence": "Existing checked jainFirstConjecture_of_retractedGenericFiniteCountWitnesses derives the unchanged graph theorem from original ordinary counts and the four oriented retractions. No strict triangle on ordinary stages is required. Source hashes are unchanged; no fresh Lean execution is claimed. See blueprint/evidence/finish-reconciliation-20261211/README.md",
       "legacyId": "final-route",
       "group": "The graph theorem",
       "paper": "s6",
@@ -15059,17 +15118,17 @@
     {
       "id": "stage-induction",
       "title": "Propagate failure of ker d ⊆ range d",
-      "statement": "For any RawFiniteCountWitness W, the original strip-count operator of W.stage s fails ker d ⊆ range d for every finite edge subset s.",
+      "statement": "For any RetractedFiniteCountWitness W, the original strip-count operator of W.stage s fails ker d ⊆ range d for every finite edge subset s.",
       "status": "proved",
       "needs": [
         "triangular-algebra"
       ],
       "files": [
-        "JainFirst/Pairwise/RawFiniteStageCountEndpoint.lean",
-        "JainFirst/Pairwise/RawStripExactness.lean"
+        "JainFirst/Pairwise/RetractedFiniteStageCountEndpoint.lean",
+        "JainFirst/Pairwise/RetractedEdgeComparison.lean"
       ],
-      "assumptions": "W supplies the original stage counts, nonempty base carrier, zero base matrix, exact EdgeComparison at each edge, and terminal Hamiltonian convention. Only the unused global square-zero field has been omitted.",
-      "evidence": "Accepted RawFiniteCountWitness.stage_nonacyclic applies to the same stage objects and exact edge comparisons. It constructs no missing geometric input. See blueprint/evidence/proof-reduction-963e/raw-local-review.md.",
+      "assumptions": "W supplies the same ordinary stage counts, nonempty base carrier, zero base matrix, auxiliary native triangles with four oriented one-sided retracts, and terminal Hamiltonian convention.",
+      "evidence": "Existing checked RetractedFiniteCountWitness.stage_nonacyclic applies to the same ordinary stage operators. Its torus_acyclic edge step uses the actual auxiliary triangle and four retractions; it constructs no geometric suppliers and assumes no operator-square identities. See blueprint/evidence/finish-reconciliation-20261211/README.md",
       "legacyId": "stage-induction",
       "group": "The graph theorem",
       "paper": "s6",
@@ -15122,28 +15181,6 @@
       "paperLabel": "§6"
     },
     {
-      "id": "joint--edge-comparison",
-      "title": "Compare each pair of adjacent selected stages",
-      "statement": "For every e outside s, construct the original EdgeComparison from the full-stage strip-count operator at s∪{e} to the same selected-family strip-count operator at s.",
-      "status": "open",
-      "needs": [
-        "cylindrical-comparison--identify-end-complexes",
-        "end-blocks--triangular-order",
-        "cylindrical-comparison--comparison-chain-maps"
-      ],
-      "files": [
-        "JainFirst/Pairwise/FiniteStageCountEndpoint.lean",
-        "JainFirst/Pairwise/EdgeReplacement.lean",
-        "JainFirst/Pairwise/RawFiniteStageCountEndpoint.lean"
-      ],
-      "assumptions": "Both strip-count operators belong to the same coherent P and use the original generic-field weights.",
-      "evidence": "FiniteCountWitness.replaceEdge is an actual EdgeComparison; an abstract acyclicity implication alone does not construct this field. The identical replaceEdge field is retained in RawFiniteCountWitness. Intertwining or continuation equivalence between independently chosen cylindrical and ordinary data does not make their count matrices equal; the exact attachment remains required. Exact deductions on the original supplied objects replace the retired applications: cylindrical-comparison. Every original unproved supplier remains; no witness, weight, norm, full chord carrier or actual operator is replaced. See evidence/proof-reduction-7cbd/README.md and the archived complete original contracts. For each same selected moving K apply the checked rectangular count identity to all original native fibres. Full boundary, original sewing and autonomous weight readback supply its hypotheses. Transpose every operator together and use the same end-block intertwining. No square-zero assumption or single-carrier surrogate occurs. See blueprint/evidence/proof-reduction-980c/finite-count-application-review.md. On 11 Dec 2026 (single-statement restoration, on the owner's explicit yes) the chain-map identity of the two selected comparison members is again the action cylindrical-comparison--comparison-chain-maps, an input of this action; the homotopy identity is again continuation-homotopies, an input of cylindrical-comparison--identify-end-complexes.",
-      "legacyId": "joint",
-      "group": "The graph theorem",
-      "paper": "s6",
-      "paperLabel": "§6"
-    },
-    {
       "id": "target",
       "title": "Jain’s first conjecture",
       "statement": "Every finite bridgeless multigraph has a unit-vector flow.",
@@ -15155,9 +15192,16 @@
         "weights--fixed-first",
         "weights--swap-other-two",
         "joint--base-complex-structure",
-        "joint--edge-comparison",
         "joint--final-hamiltonian",
-        "vertex-zero"
+        "vertex-zero",
+        "cylindrical-comparison--identify-end-complexes",
+        "end-blocks--triangular-order",
+        "cylindrical-comparison--comparison-chain-maps",
+        "canonical-stage-count",
+        "cross-block-equation",
+        "continuation-homotopies",
+        "compact-comparisons--chain-map-identities",
+        "compact-comparisons--based-homotopy-identities"
       ],
       "files": [
         "JainFirst/Graph.lean",
@@ -15170,10 +15214,12 @@
         "JainFirst/Pairwise/RawFiniteStageCountEndpoint.lean",
         "JainFirst/Unconditional/DiscNonlinear/RetainedNativeDiscMeasuredOperator.lean",
         "JainFirst/Unconditional/DiscSliceCoordinates/Completion.lean",
-        "JainFirst/Unconditional/ContinuationJets/C0SmoothOpen.lean"
+        "JainFirst/Unconditional/ContinuationJets/C0SmoothOpen.lean",
+        "JainFirst/Pairwise/RetractedFiniteStageCountEndpoint.lean",
+        "JainFirst/Pairwise/RetractedEdgeComparison.lean"
       ],
       "assumptions": "",
-      "evidence": "The graph implication is proved by jainFirstConjecture_of_rawGenericFiniteCountWitnesses. The actual coherent raw finite-count witness, including the exact original selected-stage EdgeComparison, remains unconstructed. The theorem statement and all selected geometric data and weights are unchanged. On 11 Dec 2026 (single-statement restoration, on the owner's explicit yes) the paragraphs that this record carried for retired actions went back to those actions, which are active again: vertex-zero, pair-square--local-height-curvature and collar-coverage--disc-coverage. The vertex cancellation enters through the input vertex-zero; the coherent raw finite-count witness and the strict original EdgeComparison stay required.",
+      "evidence": "The unchanged graph statement remains Open. The existing retracted finite-count endpoint supplies the final implication. The actual compact and moving counted maps, three compact based homotopies, moving triangular homotopy, outgoing selected geometric/weight transport, ordinary counts and original weights remain explicit prerequisites. The stronger strict EdgeComparison construction is unnecessary and preserved outside the active proof. See blueprint/evidence/finish-reconciliation-20261211/README.md",
       "legacyId": "target",
       "group": "The graph theorem",
       "paper": "s1",
@@ -16743,12 +16789,13 @@
         "capped-weights--continuation-parameter-class-addition",
         "generic-topology--proper-ray",
         "transverse-test-image--continuation-weight",
-        "continuation-homotopies--parameter-limit-energy"
+        "continuation-homotopies--parameter-limit-energy",
+        "continuation-homotopies--end-breaking-nonlinear-remainder"
       ],
       "files": [
         "JainFirst/Pairwise/NativeCoherentBrokenCollar.lean"
       ],
-      "evidence": "Open. The relative family H_{τ,c} is supplied by the Proved action continuation-analysis--parameter-data; its retained moving constructor is NativeRelativeContinuationMoving.translatedData (JainFirst/Pairwise/NativeRelativeContinuationMovingRelative.lean) with the track lowerTrack (JainFirst/Pairwise/NativeRelativeContinuationMovingTracks.lean). Missing: the inputs and their assembly. Same-witness direct deductions and unchanged unfinished producers: blueprint/evidence/native-proof-simplification-round2-20261210/mathematics.md. Preserve this original native-neighborhood conclusion. For EVERY old physical bound M, delete the compact finite raw prefix c([N,M]) from its covering neighborhood in the SAME retained Hausdorff metric topology. Raw continuity makes that prefix compact/closed and it misses the tagged boundary e. The resulting neighborhood is covered at R>M; raw forward convergence gives the converse, and ray cofinality transfers to every new tail. Properness alone proves no coverage; original quantitative coordinate/converse-equation/value-uniqueness obligations remain. Returned to the active graph on 11 Dec 2026 on the owner's explicit yes (single-statement restoration): this action — the coverage of the homotopy strips near an end breaking — had been retired as a reviewed deduction from its suppliers while its conclusion for the selected data was not Formalized. Statement, assumptions and status are those of the preserved record; the inputs are the preserved inputs, each still-retired input replaced by that input's own active inputs. Text that cylindrical-comparison--identify-end-complexes carried for this action while it was retired, returned here unchanged (sentences already present in this record are not repeated): Original scope retained from continuation-homotopies--end-breaking-coverage, except for the explicitly updated topology proof-order clause (full original preserved in topology history/catalogue): The set of end-breaking configurations is finite (continuation-homotopies--homotopy-count-finiteness and the finite index-one translation quotients of A, end-blocks). C is the coherent end-breaking correction family of continuation-homotopies--end-breaking-coherent-corrections (one choice, made once, of common constants, a threshold N and, for every configuration e and every R ≥ N, the inverse and the zero (x_{e,R}, σ_{e,R})); τ_{e,R} = τ₀ + σ_{e,R} and g_{e,R} is the restored map of x_{e,R}. Use the identical original strip-level convergence predicate, including the prescribed parameter limits, canonically recentered actual component maps and physical jets, total-energy convergence and full original class attachment. The exact metrizable topology on the same carrier is derived after physical reconstruction from the original punctured collars, as proved in blueprint/evidence/proof-reduction-6309/homotopy-topology-review.md. The whole native nonnegative-parameter stratum, including tau=0, retains its original topology. Original extraction, energy, class, index and analytic supplier statements are unchanged. The original K collar coverage and both original H collar coverages are direct quantitative applications of the preserved original closeness, weighted-coordinate, full restored residual and small-value-uniqueness inputs. They recover the identical C and actual parameter in every old physical tail. The unchanged metrizable topology gives covering neighborhoods; exact cofinal ray tails and original full forward convergence give every new tail and the converse, including total energy and full class. Both moving-H continuity conclusions follow by freezing the literal tube at each corrected point, constructing the offset-aware relative equation on its actual OPEN coefficient domain, and recovering EVERY local completed zero as an actual native strip. The compact physical phase is the extra equation at end breaking with ACTUAL tau unknown. Quantitative d/3 comparison, original coordinate recovery and value-form uniqueness identify SAME C; radii/tolerances precede the common late threshold. No across-neck source/frame/equation continuity is asserted. See blueprint/evidence/proof-reduction-20261211-b3c/agents/referee-native-branch/frozen-referee-report.md. Reviews of the retired coverage deductions: blueprint/evidence/proof-reduction-0afad-final/native-continuity-review.md, homotopy-coverage-review.md and fixed-k-coverage-review.md. Original scope and requirements from continuation-homotopies--end-breaking-coordinates, now discharged by the reviewed deduction or preserved through its unchanged original suppliers (verbatim; not an additional premise): Use the fixed-source σ trivialization, tubes, trace planes and original weighted completion of continuation-homotopies--end-breaking-uniform-frames. Establish the converse boundary traces and weighted membership of the inverse coordinates. Retain the actual σ of the native strip. The phase pullback then determines slice membership; it is not a new selection of a solution. Original scope and requirements from continuation-homotopies--end-breaking-source-identifications, now discharged by the reviewed deduction or preserved through its unchanged original suppliers (verbatim; not an additional premise): The same gauges are used by every later action of the end-breaking series. Original scope and requirements from continuation-homotopies--end-breaking-phase-slice, now discharged by the reviewed deduction or preserved through its unchanged original suppliers (verbatim; not an additional premise): Use the tube trivialization of continuation-homotopies--end-breaking-uniform-frames, fixed on the phase-test support, and the same representative v. The slice is ker λ_R in the state source. The homotopy parameter σ and the continuation component w are not phase-normalized. The seven original H coordinate/frame/gauge/phase applications have the explicit same-object deductions in blueprint/evidence/proof-reduction-6309/. Every original unproved supplier remains; the surviving statement, assumptions, weight, full chords, native residual and selected witnesses are unchanged. The composition frame uses the fixed matching chord, not its varying midpoint. Full matrix jets, all six gauge profiles, reverse traces and whole-radius phase equality are proved by the listed generic formulas, not assumed in the uniform-frame action. All later uses retain the one originally constructed tube and gauge family. No full-H wrapper compilation or status promotion is claimed by this deduction. Recovered original native indices instead use the explicit one-map weighted frame proof at identical corrected solutions. Actual vertical readouts/output frames give bounded C1 inverse fibre matrices preserving original trace planes/delta; the full raw-jet product rule intertwines completed operators. At a genuine zero the frame-derivative residual term vanishes. Composition transfers corrected inverse/index0. End uses gluing joint index1, fixed-state frame comparison and one-real-column index shift at ACTUAL tau0+sigma. No coefficient-to-geometric-class inference or nonlinear gluing-chart zero homeomorphism is used. Original native atlas/Maslov work remains Open. See blueprint/evidence/proof-reduction-20261211-b3c/agents/referee-native-branch/recovered-index-referee-report.md.",
+      "evidence": "Open original every-tail coverage conclusion on the same retained correction family. The original contract, all former evidence and quantitative coordinate/phase requirements are preserved in before-actions.json. The restored nonlinear remainder is an explicit prerequisite; the exact Newton, coordinate recovery, original value-form uniqueness and physical reconstruction deductions remain conditional on their unchanged original analytic producers. See blueprint/evidence/finish-reconciliation-20261211/README.md",
       "assumptions": "Finite graph G with incidence enumeration φ, the fixed edge and the trace radius ϱ ∈ (0, 1/8); every proper stage s (edge ∉ s, the base stage ∅ included — one statement covers all of them, the published objects being the same retainedData hQ W p s b at every such stage, so there is no separate base-stage child); the retained cylindrical witnesses of cylindrical-test-curves--all-strip-regularity (height a, end paths Q(p*), families F(p*, s), member selections) and the selected member A = A*_s = F(p*, s)(b*_s) with its complete chord carriers over both test curves; the two selected moving comparison members K₁ and K₂ at A of continuation-regularity (members of the two opposite comparison families of cylindrical-test-curves--selected-comparison-endpoints, occupying the left and right windows of the round trip); the relative homotopy family H_{τ,c} of continuation-analysis--parameter-data (τ ≥ 0 the neck, c the relative parameter; H_{0,c} = ofStripData A for every c, and for τ ≥ 1 the two windows carry K₁ and K₂ at their selected parameters shifted by relativeScale(τ)·c), with its round-trip lower track and the fixed upper brane; the retained continuation weight δ of continuation-analysis--common-weight. The one relative parameter c* of continuation-analysis--parameter-regularity is used throughout, H_τ = H_{τ,c*}; the round trip is the one based at the test curve whose complex is the triangular complex (the homotopy of continuation-homotopies). An end-breaking configuration e = (v, w, τ₀) consists of τ₀ ∈ (0, ∞), a native solution w of H_{τ₀} of fixed-τ index −1 at the weight δ — isolated in the parametric moduli, its state-plus-τ derivative being onto (continuation-analysis--parameter-regularity) and of index zero, hence invertible — and a nonstationary autonomous strip v of A of index one (one fixed representative of its translation class), attached at the output end or at the input end of w along their common complete chord of A; one statement covers both ends. The set of end-breaking configurations is finite (the finiteness of the index −1 parametric solutions — formerly the retired action continuation-homotopies--homotopy-count-finiteness, derived in continuation-homotopies--end-breaking-uniform-inverse — and the finite index-one translation quotients of A, end-blocks). The unknowns are the state and the homotopy parameter τ near τ₀ (τ is not fixed by the configuration); the translation of v is the neck R, normalized by one physical phase of v (a one-phase slice); w carries no phase. C is the coherent end-breaking correction family of the retired action continuation-homotopies--end-breaking-coherent-corrections, that is, the retained end-breaking recovery family of capped-weights--continuation-parameter-class-addition (one choice, made once, of common constants, a threshold N and, for every configuration e and every R ≥ N, the inverse and the zero (x_{e,R}, σ_{e,R})); τ_{e,R} = τ₀ + σ_{e,R} and g_{e,R} is the restored map of x_{e,R}. Nothing is reselected: no endpoint, chord path, member, comparison family, relative parameter, weight or coefficient.  Use the SAME metrizable topology of parameter-convergence-topology. Compactness is the retained-extraction/finite-tagged-face deduction in blueprint/evidence/native-proof-simplification-round2-20261210/mathematics.md. Early density or a boundary atlas is not assumed; the required actual endpoint collars and parameter-boundary-topology supply those later. No topology or extraction producer is enlarged."
     },
     {
@@ -16763,12 +16810,13 @@
       "needs": [
         "capped-weights--continuation-parameter-class-addition",
         "transverse-test-image--continuation-weight",
-        "continuation-homotopies--parameter-limit-energy"
+        "continuation-homotopies--parameter-limit-energy",
+        "continuation-homotopies--composition-nonlinear-remainder"
       ],
       "files": [
         "JainFirst/Pairwise/NativeCoherentBrokenCollar.lean"
       ],
-      "evidence": "Open. The relative family H_{τ,c} is supplied by the Proved action continuation-analysis--parameter-data; its retained moving constructor is NativeRelativeContinuationMoving.translatedData (JainFirst/Pairwise/NativeRelativeContinuationMovingRelative.lean) with the track lowerTrack (JainFirst/Pairwise/NativeRelativeContinuationMovingTracks.lean). Missing: the inputs and their assembly. Same-witness direct deductions and unchanged unfinished producers: blueprint/evidence/native-proof-simplification-round2-20261210/mathematics.md. Class addition and the original chain-index formula give index zero for these identical recoveries. Joint real coordinates only along the full native curve and literal τ-injectivity give an open embedding by NativeCurveLocalFullness.isOpenEmbedding_of_realCoordinates, then IsOpenMap.subtype_mk codrestricts it to the original index-zero fibre. No fixed-τ inverse or global openness of that index stratum is used. Coverage and all original analytic producers remain Open. See blueprint/evidence/proof-reduction-963e/composition-index-review.md. Returned to the active graph on 11 Dec 2026 on the owner's explicit yes (single-statement restoration): this action — the coverage of the homotopy strips near a composition pair — had been retired as a reviewed deduction from its suppliers while its conclusion for the selected data was not Formalized. Statement, assumptions and status are those of the preserved record; the inputs are the preserved inputs, each still-retired input replaced by that input's own active inputs. Text that cylindrical-comparison--identify-end-complexes carried for this action while it was retired, returned here unchanged (sentences already present in this record are not repeated): Original scope retained from continuation-homotopies--composition-coverage, except for the explicitly updated topology proof-order clause (full original preserved in topology history/catalogue): A composition pair b = (u₁, u₂) consists of a native solution u₁ of K₁ and a native solution u₂ of K₂, each of fixed index zero at the weight δ, whose common end is one complete chord z of the intermediate datum (A over the other test curve) and whose outer ends are the ends x, y of the fibre; the set of composition pairs is finite (continuation-maps--finite-counts). C is the coherent composition correction family of continuation-homotopies--composition-coherent-corrections (one choice, made once, of common constants, a threshold N and, for every composition pair b and every τ ≥ N, the inverse and the zero x_{b,τ}); g_{b,τ} is the restored map of x_{b,τ}. Use the identical original strip-level convergence predicate, including the prescribed parameter limits, canonically recentered actual component maps and physical jets, total-energy convergence and full original class attachment. The exact metrizable topology on the same carrier is derived after physical reconstruction from the original punctured collars, as proved in blueprint/evidence/proof-reduction-6309/homotopy-topology-review.md. The whole native nonnegative-parameter stratum, including tau=0, retains its original topology. Original extraction, energy, class, index and analytic supplier statements are unchanged. The original K collar coverage and both original H collar coverages are direct quantitative applications of the preserved original closeness, weighted-coordinate, full restored residual and small-value-uniqueness inputs. They recover the identical C and actual parameter in every old physical tail. The unchanged metrizable topology gives covering neighborhoods; exact cofinal ray tails and original full forward convergence give every new tail and the converse, including total energy and full class. Both moving-H continuity conclusions follow by freezing the literal tube at each corrected point, constructing the offset-aware relative equation on its actual OPEN coefficient domain, and recovering EVERY local completed zero as an actual native strip. The compact physical phase is the extra equation at end breaking with ACTUAL tau unknown. Quantitative d/3 comparison, original coordinate recovery and value-form uniqueness identify SAME C; radii/tolerances precede the common late threshold. No across-neck source/frame/equation continuity is asserted. See blueprint/evidence/proof-reduction-20261211-b3c/agents/referee-native-branch/frozen-referee-report.md. Reviews of the retired coverage deductions: blueprint/evidence/proof-reduction-0afad-final/native-continuity-review.md, homotopy-coverage-review.md and fixed-k-coverage-review.md. Original scope and requirements from continuation-homotopies--composition-coordinates, now discharged by the reviewed deduction or preserved through its unchanged original suppliers (verbatim; not an additional premise): Use the same tubes, trace planes, weight and completion as continuation-homotopies--composition-uniform-frames. Prove the inverse tube coordinates, their correct boundary traces and weighted membership from the native strip and its actual ends. Constants precede the neck. No small weighted Sobolev norm or equation-zero property is assumed. Original scope and requirements from continuation-homotopies--composition-neck-continuous-frames, now discharged by the reviewed deduction or preserved through its unchanged original suppliers (verbatim; not an additional premise): The data H_τ themselves vary with τ (Hamiltonian, relative addition, moving track); their continuity in τ is part of the statement. Original scope and requirements from continuation-homotopies--composition-source-identifications, now discharged by the reviewed deduction or preserved through its unchanged original suppliers (verbatim; not an additional premise): The same gauges are used by every later action of the composition series. The seven original H coordinate/frame/gauge/phase applications have the explicit same-object deductions in blueprint/evidence/proof-reduction-6309/. Every original unproved supplier remains; the surviving statement, assumptions, weight, full chords, native residual and selected witnesses are unchanged. The composition frame uses the fixed matching chord, not its varying midpoint. Full matrix jets, all six gauge profiles, reverse traces and whole-radius phase equality are proved by the listed generic formulas, not assumed in the uniform-frame action. All later uses retain the one originally constructed tube and gauge family. No full-H wrapper compilation or status promotion is claimed by this deduction. Recovered original native indices instead use the explicit one-map weighted frame proof at identical corrected solutions. Actual vertical readouts/output frames give bounded C1 inverse fibre matrices preserving original trace planes/delta; the full raw-jet product rule intertwines completed operators. At a genuine zero the frame-derivative residual term vanishes. Composition transfers corrected inverse/index0. End uses gluing joint index1, fixed-state frame comparison and one-real-column index shift at ACTUAL tau0+sigma. No coefficient-to-geometric-class inference or nonlinear gluing-chart zero homeomorphism is used. Original native atlas/Maslov work remains Open. See blueprint/evidence/proof-reduction-20261211-b3c/agents/referee-native-branch/recovered-index-referee-report.md.",
+      "evidence": "Open original every-tail coverage conclusion on the same retained correction family. The original contract, all former evidence and quantitative coordinate/phase requirements are preserved in before-actions.json. The restored nonlinear remainder is an explicit prerequisite; the exact Newton, coordinate recovery, original value-form uniqueness and physical reconstruction deductions remain conditional on their unchanged original analytic producers. See blueprint/evidence/finish-reconciliation-20261211/README.md",
       "assumptions": "Finite graph G with incidence enumeration φ, the fixed edge and the trace radius ϱ ∈ (0, 1/8); every proper stage s (edge ∉ s, the base stage ∅ included — one statement covers all of them, the published objects being the same retainedData hQ W p s b at every such stage, so there is no separate base-stage child); the retained cylindrical witnesses of cylindrical-test-curves--all-strip-regularity (height a, end paths Q(p*), families F(p*, s), member selections) and the selected member A = A*_s = F(p*, s)(b*_s) with its complete chord carriers over both test curves; the two selected moving comparison members K₁ and K₂ at A of continuation-regularity (members of the two opposite comparison families of cylindrical-test-curves--selected-comparison-endpoints, occupying the left and right windows of the round trip); the relative homotopy family H_{τ,c} of continuation-analysis--parameter-data (τ ≥ 0 the neck, c the relative parameter; H_{0,c} = ofStripData A for every c, and for τ ≥ 1 the two windows carry K₁ and K₂ at their selected parameters shifted by relativeScale(τ)·c), with its round-trip lower track and the fixed upper brane; the retained continuation weight δ of continuation-analysis--common-weight. The one relative parameter c* of continuation-analysis--parameter-regularity is used throughout, H_τ = H_{τ,c*}; the round trip is the one based at the test curve whose complex is the triangular complex (the homotopy of continuation-homotopies). A composition pair b = (u₁, u₂) consists of a native solution u₁ of K₁ and a native solution u₂ of K₂, each of fixed index zero at the weight δ, whose common end is one complete chord z of the intermediate datum (A over the other test curve) and whose outer ends are the ends x, y of the fibre; the set of composition pairs is finite (formerly the retired action continuation-maps--finite-counts; the finiteness is derived from the compactness inputs of continuation-homotopies--composition-preglue-error). The components are continuation strips without translation symmetry: their positions are fixed by the two windows of H_τ, so the neck τ — the homotopy parameter itself — is the only gluing parameter; no phase slice and no translation are used. C is the coherent composition correction family of the retired action continuation-homotopies--composition-coherent-corrections, that is, the retained composition recovery family of capped-weights--continuation-parameter-class-addition (one choice, made once, of common constants, a threshold N and, for every composition pair b and every τ ≥ N, the inverse and the zero x_{b,τ}); g_{b,τ} is the restored map of x_{b,τ}. Nothing is reselected: no endpoint, chord path, member, comparison family, relative parameter, weight or coefficient.  Use the SAME metrizable topology of parameter-convergence-topology. Compactness is the retained-extraction/finite-tagged-face deduction in blueprint/evidence/native-proof-simplification-round2-20261210/mathematics.md. Early density or a boundary atlas is not assumed; the required actual endpoint collars and parameter-boundary-topology supply those later. No topology or extraction producer is enlarged."
     },
     {
@@ -18270,6 +18318,902 @@
       "paper": "s31",
       "paperLabel": "§3.1",
       "legacyId": "cross-block-equation"
+    },
+    {
+      "status": "open",
+      "legacyId": "continuation-homotopies",
+      "group": "Replacing one edge",
+      "paper": "s31",
+      "paperLabel": "§3.1",
+      "id": "continuation-homotopies--composition-nonlinear-remainder",
+      "title": "Bound the composition nonlinear remainder",
+      "statement": "For every composition pair b and the frame bounds of continuation-homotopies--composition-uniform-frames there are ρ > 0 and K ≥ 0 such that for every τ ≥ τ₀ the closed ρ-ball of the weight-δ source of F_{b,τ} lies in its coordinate region and the remainder N(x) = F(x) − F(0) − DF(0)x satisfies ‖N(x) − N(y)‖ ≤ K(‖x‖ + ‖y‖)‖x − y‖ on that ball; ρ and K do not depend on τ.",
+      "needs": [
+        "continuation-homotopies--composition-uniform-frames",
+        "continuation-homotopies--composition-preglue-error"
+      ],
+      "files": [
+        "JainFirst/StripGluingNewton.lean",
+        "JainFirst/Pairwise/NativeRelativeContinuationMovingRelative.lean"
+      ],
+      "evidence": "Open selected moving-family application. Restored from the complete original contract: the compact-feature or joint weighted Hessian implementation plan is not a checked application on the actual retained equation. The original source, weight, frame, relative parameter and nonzero offset remain unchanged. The literal composition preglue is supplied by the existing exact same-data splice deduction; its independent residual and frames remain prerequisites. See blueprint/evidence/finish-reconciliation-20261211/README.md",
+      "assumptions": "Finite graph G with incidence enumeration φ, the fixed edge and the trace radius ϱ ∈ (0, 1/8); every proper stage s (edge ∉ s, the base stage ∅ included — one statement covers all of them, the published objects being the same retainedData hQ W p s b at every such stage, so there is no separate base-stage child); the retained cylindrical witnesses of cylindrical-test-curves--all-strip-regularity (height a, end paths Q(p*), families F(p*, s), member selections) and the selected member A = A*_s = F(p*, s)(b*_s) with its complete chord carriers over both test curves; the two selected moving comparison members K₁ and K₂ at A of continuation-regularity (members of the two opposite comparison families of cylindrical-test-curves--selected-comparison-endpoints, occupying the left and right windows of the round trip); the relative homotopy family H_{τ,c} of continuation-analysis--parameter-data (τ ≥ 0 the neck, c the relative parameter; H_{0,c} = ofStripData A for every c, and for τ ≥ 1 the two windows carry K₁ and K₂ at their selected parameters shifted by relativeScale(τ)·c), with its round-trip lower track and the fixed upper brane; the retained continuation weight δ of continuation-analysis--common-weight. The one relative parameter c* of continuation-analysis--parameter-regularity is used throughout, H_τ = H_{τ,c*}; the round trip is the one based at the test curve whose complex is the triangular complex (the homotopy of continuation-homotopies). A composition pair b = (u₁, u₂) consists of a native solution u₁ of K₁ and a native solution u₂ of K₂, each of fixed index zero at the weight δ, whose common end is one complete chord z of the intermediate datum (A over the other test curve) and whose outer ends are the ends x, y of the fibre; the set of composition pairs is finite (continuation-maps--finite-counts). The components are continuation strips without translation symmetry: their positions are fixed by the two windows of H_τ, so the neck τ — the homotopy parameter itself — is the only gluing parameter; no phase slice and no translation are used. No regularity or inverse is used. Nothing is reselected: no endpoint, chord path, member, comparison family, relative parameter, weight or coefficient. "
+    },
+    {
+      "status": "open",
+      "legacyId": "continuation-homotopies",
+      "group": "Replacing one edge",
+      "paper": "s31",
+      "paperLabel": "§3.1",
+      "id": "continuation-homotopies--end-breaking-nonlinear-remainder",
+      "title": "Bound the end-breaking nonlinear remainder",
+      "statement": "For each retained e there are ρ > 0 and K ≥ 0 independent of R such that the closed ρ-ball about (0,0) in X_{e,R} × ℝ lies in the coordinate region of F_{e,R}, and the joint remainder N(p)=F_{e,R}(p)-F_{e,R}(0)-DF_{e,R}(0)p satisfies ‖N(p)-N(q)‖ ≤ K(‖p‖+‖q‖)‖p-q‖ on that ball.",
+      "needs": [
+        "continuation-homotopies--end-breaking-preglue",
+        "continuation-homotopies--end-breaking-uniform-frames"
+      ],
+      "files": [
+        "JainFirst/StripGluingNewton.lean"
+      ],
+      "evidence": "Open selected moving-family application. Restored from the complete original contract: the compact-feature or joint weighted Hessian implementation plan is not a checked application on the actual retained equation. The original source, weight, frame, relative parameter and nonzero offset remain unchanged. The literal composition preglue is supplied by the existing exact same-data splice deduction; its independent residual and frames remain prerequisites. See blueprint/evidence/finish-reconciliation-20261211/README.md",
+      "assumptions": "Finite graph G with incidence enumeration φ, the fixed edge and the trace radius ϱ ∈ (0, 1/8); every proper stage s (edge ∉ s, the base stage ∅ included — one statement covers all of them, the published objects being the same retainedData hQ W p s b at every such stage, so there is no separate base-stage child); the retained cylindrical witnesses of cylindrical-test-curves--all-strip-regularity (height a, end paths Q(p*), families F(p*, s), member selections) and the selected member A = A*_s = F(p*, s)(b*_s) with its complete chord carriers over both test curves; the two selected moving comparison members K₁ and K₂ at A of continuation-regularity (members of the two opposite comparison families of cylindrical-test-curves--selected-comparison-endpoints, occupying the left and right windows of the round trip); the relative homotopy family H_{τ,c} of continuation-analysis--parameter-data (τ ≥ 0 the neck, c the relative parameter; H_{0,c} = ofStripData A for every c, and for τ ≥ 1 the two windows carry K₁ and K₂ at their selected parameters shifted by relativeScale(τ)·c), with its round-trip lower track and the fixed upper brane; the retained continuation weight δ of continuation-analysis--common-weight. The one relative parameter c* of continuation-analysis--parameter-regularity is used throughout, H_τ = H_{τ,c*}; the round trip is the one based at the test curve whose complex is the triangular complex (the homotopy of continuation-homotopies). An end-breaking configuration e = (v, w, τ₀) consists of τ₀ ∈ (0, ∞), a native solution w of H_{τ₀} of fixed-τ index −1 at the weight δ — isolated in the parametric moduli, its state-plus-τ derivative being onto (continuation-analysis--parameter-regularity) and of index zero, hence invertible — and a nonstationary autonomous strip v of A of index one (one fixed representative of its translation class), attached at the output end or at the input end of w along their common complete chord of A; one statement covers both ends. The set of end-breaking configurations is finite (continuation-homotopies--homotopy-count-finiteness and the finite index-one translation quotients of A, end-blocks). The unknowns are the state and the homotopy parameter τ near τ₀ (τ is not fixed by the configuration); the translation of v is the neck R, normalized by one physical phase of v (a one-phase slice); w carries no phase. Nothing is reselected: no endpoint, chord path, member, comparison family, relative parameter, weight or coefficient. "
+    },
+    {
+      "id": "compact-comparisons--parameter-local-zeros",
+      "title": "Identify the compact homotopy native zero charts",
+      "statement": "Near every native solution of each retained compact relative family H^j_(tau,c), including tau=0, the native parameterized solution carrier is homeomorphic to the zero set of its same retained joint compact section on a jointly open neighborhood, preserving tau, c and the literal physical map.",
+      "status": "open",
+      "needs": [
+        "continuation-analysis--parameter-data",
+        "continuation-analysis--parameter-fredholm",
+        "continuation-analysis--native-local-zeros"
+      ],
+      "files": [
+        "JainFirst/Pairwise/NativeRelativeContinuationSectionCompactConstruction.lean",
+        "JainFirst/Unconditional/RelativeContinuationFredholm/CompactSelected.lean",
+        "JainFirst/Unconditional/RelativeHomotopyChartCover/Selected.lean"
+      ],
+      "assumptions": "For each fixed graph, proper stage and replaced edge, retain the same three compact endpoint pairs underlying sphereIncoming, sphereOutgoing and torusIncoming. Retain all six already-selected directed compact comparison members from continuation-regularity. Use only the three required based round trips: the incoming auxiliary sphere U, the outgoing auxiliary sphere O, and the ordinary torus T. Each is the literal selectedCompactRelativeData of its ordered forward/reverse compact families and their original fixed parameters; its base datum, full chords, two fixed branes, original coefficient character and reference caps are unchanged. Fix the one positive weight delta before selecting any member or neck, with delta<1 and below the same endpoint spectral/rate cap. The selected relative parameter tuple c_* lies in one prescribed positive-radius finite-product ball and is retained in every later action; no member, section packet, endpoint, representative, cap or weight is independently reselected. The physical outgoing-sphere attachment is not inferred from same-datum final-frame conjugacy and remains a separate geometric input. Use the actual completed source, original-region zeros and overlap maps. Smooth-core pointwise zero recognition and weak residual identities alone do not prove this native homeomorphism. The local smooth section supplied by the already retained compact Fredholm packet is reused; no separate global-section or continuous packet-selector obligation is introduced.",
+      "evidence": "Open original selected-compact application. Existing compact data, local smooth-section and Fredholm constructors do not establish this conclusion. This is exposed work from the strict endpoint-identification scope; it is not a new task introduced by the retracted endpoint. See blueprint/evidence/finish-reconciliation-20261211/README.md",
+      "legacyId": "continuation-homotopies",
+      "group": "Replacing one edge",
+      "paper": "s31",
+      "paperLabel": "§3.1",
+      "label": "Compact native zero atlas"
+    },
+    {
+      "id": "compact-comparisons--parameter-universal-onto",
+      "title": "Realize the compact relative perturbation directions",
+      "statement": "At every native solution of each retained compact H^j_(tau,c) with tau>0, the actual joint section derivative in the state, real neck tau and its permitted relative Hilbert parameter is surjective onto the original weight-delta target.",
+      "status": "open",
+      "needs": [
+        "continuation-analysis--parameter-data",
+        "continuation-analysis--parameter-fredholm",
+        "compact-comparisons--parameter-local-zeros",
+        "continuation-analysis--universal-onto"
+      ],
+      "files": [
+        "JainFirst/Pairwise/NativeRelativeContinuationCompactRelative.lean",
+        "JainFirst/Pairwise/NativeRelativeContinuationSectionCompactConstruction.lean",
+        "JainFirst/Pairwise/NativeRelativeContinuationScale.lean"
+      ],
+      "assumptions": "For each fixed graph, proper stage and replaced edge, retain the same three compact endpoint pairs underlying sphereIncoming, sphereOutgoing and torusIncoming. Retain all six already-selected directed compact comparison members from continuation-regularity. Use only the three required based round trips: the incoming auxiliary sphere U, the outgoing auxiliary sphere O, and the ordinary torus T. Each is the literal selectedCompactRelativeData of its ordered forward/reverse compact families and their original fixed parameters; its base datum, full chords, two fixed branes, original coefficient character and reference caps are unchanged. Fix the one positive weight delta before selecting any member or neck, with delta<1 and below the same endpoint spectral/rate cap. The selected relative parameter tuple c_* lies in one prescribed positive-radius finite-product ball and is retained in every later action; no member, section packet, endpoint, representative, cap or weight is independently reselected. The physical outgoing-sphere attachment is not inferred from same-datum final-frame conjugacy and remains a separate geometric input. Attach the actual compact relative coefficient and parameter derivative to the existing permitted Hamiltonian directions. Positivity of relativeScale(tau) supplies only an algebraic surjective parameter multiplier; it does not by itself prove the required same-section joint onto statement. The positive-neck restriction does not cover tau=0.",
+      "evidence": "Open original selected-compact application. Existing compact data, local smooth-section and Fredholm constructors do not establish this conclusion. This is exposed work from the strict endpoint-identification scope; it is not a new task introduced by the retracted endpoint. See blueprint/evidence/finish-reconciliation-20261211/README.md",
+      "legacyId": "continuation-homotopies",
+      "group": "Replacing one edge",
+      "paper": "s31",
+      "paperLabel": "§3.1",
+      "label": "Compact universal onto"
+    },
+    {
+      "id": "compact-comparisons--identity-face-regularity",
+      "title": "Identify regular compact identity-face operators",
+      "statement": "At every native solution of each retained compact identity datum H^j_(0,c)=ofStripData(B_j), the state derivative of that same compact joint section at the retained weight delta is surjective.",
+      "status": "open",
+      "needs": [
+        "continuation-analysis--parameter-data",
+        "continuation-analysis--parameter-fredholm",
+        "compact-comparisons--parameter-local-zeros",
+        "mixed-regularity",
+        "cylindrical-test-curves--all-strip-regularity"
+      ],
+      "files": [
+        "JainFirst/Pairwise/NativeRelativeContinuationCompactRelative.lean",
+        "JainFirst/Unconditional/RelativeContinuationFredholm/CompactSelected.lean"
+      ],
+      "assumptions": "For each fixed graph, proper stage and replaced edge, retain the same three compact endpoint pairs underlying sphereIncoming, sphereOutgoing and torusIncoming. Retain all six already-selected directed compact comparison members from continuation-regularity. Use only the three required based round trips: the incoming auxiliary sphere U, the outgoing auxiliary sphere O, and the ordinary torus T. Each is the literal selectedCompactRelativeData of its ordered forward/reverse compact families and their original fixed parameters; its base datum, full chords, two fixed branes, original coefficient character and reference caps are unchanged. Fix the one positive weight delta before selecting any member or neck, with delta<1 and below the same endpoint spectral/rate cap. The selected relative parameter tuple c_* lies in one prescribed positive-radius finite-product ball and is retained in every later action; no member, section packet, endpoint, representative, cap or weight is independently reselected. The physical outgoing-sphere attachment is not inferred from same-datum final-frame conjugacy and remains a separate geometric input. Transfer the already selected base operator regularity to the literal retained compact section derivative at the identical weight and full chords. No new regular datum or admissible weight may be selected to supply this transfer.",
+      "evidence": "Open original selected-compact application. Existing compact data, local smooth-section and Fredholm constructors do not establish this conclusion. This is exposed work from the strict endpoint-identification scope; it is not a new task introduced by the retracted endpoint. See blueprint/evidence/finish-reconciliation-20261211/README.md",
+      "legacyId": "continuation-homotopies",
+      "group": "Replacing one edge",
+      "paper": "s31",
+      "paperLabel": "§3.1",
+      "label": "Regular compact identity"
+    },
+    {
+      "id": "compact-comparisons--parameter-regularity",
+      "title": "Select regular compact relative homotopies",
+      "statement": "Select one relative parameter tuple c_* in the prescribed positive-radius product ball such that every required native zero of each of the three compact H^j_(tau,c_*) has surjective state-plus-real-neck derivative.",
+      "status": "open",
+      "needs": [
+        "compact-comparisons--parameter-local-zeros",
+        "compact-comparisons--parameter-universal-onto",
+        "compact-comparisons--identity-face-regularity",
+        "continuation-analysis--parameter-fredholm"
+      ],
+      "files": [
+        "JainFirst/Unconditional/RelativeHomotopyChartCover/Selected.lean",
+        "JainFirst/ParametricTransversality.lean"
+      ],
+      "assumptions": "For each fixed graph, proper stage and replaced edge, retain the same three compact endpoint pairs underlying sphereIncoming, sphereOutgoing and torusIncoming. Retain all six already-selected directed compact comparison members from continuation-regularity. Use only the three required based round trips: the incoming auxiliary sphere U, the outgoing auxiliary sphere O, and the ordinary torus T. Each is the literal selectedCompactRelativeData of its ordered forward/reverse compact families and their original fixed parameters; its base datum, full chords, two fixed branes, original coefficient character and reference caps are unchanged. Fix the one positive weight delta before selecting any member or neck, with delta<1 and below the same endpoint spectral/rate cap. The selected relative parameter tuple c_* lies in one prescribed positive-radius finite-product ball and is retained in every later action; no member, section packet, endpoint, representative, cap or weight is independently reselected. The physical outgoing-sphere attachment is not inferred from same-datum final-frame conjugacy and remains a separate geometric input. Use the exact compact positive-neck chart family and its derived countable cover; take the finite intersection before choosing c_*. The identity face is supplied separately and the selected broken limits remain the original six fixed members. Fixed-K regularity does not supply relative-family regularity.",
+      "evidence": "Open original selected-compact application. Existing compact data, local smooth-section and Fredholm constructors do not establish this conclusion. This is exposed work from the strict endpoint-identification scope; it is not a new task introduced by the retracted endpoint. See blueprint/evidence/finish-reconciliation-20261211/README.md",
+      "legacyId": "continuation-homotopies",
+      "group": "Replacing one edge",
+      "paper": "s31",
+      "paperLabel": "§3.1",
+      "label": "Select regular compact H"
+    },
+    {
+      "id": "compact-comparisons--parameter-index-attachment",
+      "title": "Attach compact homotopy state indices to their classes",
+      "statement": "For every two same-ended native solutions of retained compact relative problems, the difference of the indices of their actual fixed-parameter state derivatives at delta equals the Maslov evaluation of their signed capped relative class difference, with the retained endpoint trivializations.",
+      "status": "open",
+      "needs": [
+        "continuation-analysis--parameter-fredholm",
+        "moving-boundary-index",
+        "degree-energy-bound--compact-stage-class-area"
+      ],
+      "files": [
+        "JainFirst/Native/StripAnalysis/FibreGaugeIndex.lean",
+        "JainFirst/Native/StripAnalysis/StripEuclideanMovingBoundaryIndex.lean",
+        "JainFirst/Unconditional/RelativeContinuationFredholm/CompactSelected.lean"
+      ],
+      "assumptions": "For each fixed graph, proper stage and replaced edge, retain the same three compact endpoint pairs underlying sphereIncoming, sphereOutgoing and torusIncoming. Retain all six already-selected directed compact comparison members from continuation-regularity. Use only the three required based round trips: the incoming auxiliary sphere U, the outgoing auxiliary sphere O, and the ordinary torus T. Each is the literal selectedCompactRelativeData of its ordered forward/reverse compact families and their original fixed parameters; its base datum, full chords, two fixed branes, original coefficient character and reference caps are unchanged. Fix the one positive weight delta before selecting any member or neck, with delta<1 and below the same endpoint spectral/rate cap. The selected relative parameter tuple c_* lies in one prescribed positive-radius finite-product ball and is retained in every later action; no member, section packet, endpoint, representative, cap or weight is independently reselected. The physical outgoing-sphere attachment is not inferred from same-datum final-frame conjugacy and remains a separate geometric input. Allow different finite necks with the same base datum and endpoints. The state-plus-neck derivative has index one larger by the accepted compact Fredholm packet; this action identifies the geometric state-index difference and does not infer a class equality from a coefficient character.",
+      "evidence": "Open original selected-compact application. Existing compact data, local smooth-section and Fredholm constructors do not establish this conclusion. This is exposed work from the strict endpoint-identification scope; it is not a new task introduced by the retracted endpoint. See blueprint/evidence/finish-reconciliation-20261211/README.md",
+      "legacyId": "continuation-homotopies",
+      "group": "Replacing one edge",
+      "paper": "s31",
+      "paperLabel": "§3.1",
+      "label": "Compact state index"
+    },
+    {
+      "id": "compact-comparisons--parameter-fixed-index-energy",
+      "title": "Bound compact homotopy energy at fixed state index",
+      "statement": "For every integer k and ordered complete endpoint pair of a required compact base datum, one constant E_(k,x,y) bounds the original continuation energy of every native H^j_(tau,c_*) solution of state index k, uniformly over tau>=0.",
+      "status": "open",
+      "needs": [
+        "compact-comparisons--parameter-regularity",
+        "compact-comparisons--parameter-index-attachment",
+        "degree-energy-bound--compact-stage-class-area",
+        "continuation-analysis--parameter-data"
+      ],
+      "files": [
+        "JainFirst/Pairwise/NativeRelativeContinuationCompactCurvature.lean",
+        "JainFirst/Pairwise/NativeRelativeContinuationCompactCorrectionBound.lean",
+        "JainFirst/Floer/ContinuationEnds.lean"
+      ],
+      "assumptions": "For each fixed graph, proper stage and replaced edge, retain the same three compact endpoint pairs underlying sphereIncoming, sphereOutgoing and torusIncoming. Retain all six already-selected directed compact comparison members from continuation-regularity. Use only the three required based round trips: the incoming auxiliary sphere U, the outgoing auxiliary sphere O, and the ordinary torus T. Each is the literal selectedCompactRelativeData of its ordered forward/reverse compact families and their original fixed parameters; its base datum, full chords, two fixed branes, original coefficient character and reference caps are unchanged. Fix the one positive weight delta before selecting any member or neck, with delta<1 and below the same endpoint spectral/rate cap. The selected relative parameter tuple c_* lies in one prescribed positive-radius finite-product ball and is retained in every later action; no member, section packet, endpoint, representative, cap or weight is independently reselected. The physical outgoing-sphere attachment is not inferred from same-datum final-frame conjugacy and remains a separate geometric input. Use the compact-target area calibration, actual endpoint terms and a curvature allowance on the initially prescribed relative parameter ball. A bound for the moving cylinder or for fixed K is not this all-neck compact relative bound.",
+      "evidence": "Open original selected-compact application. Existing compact data, local smooth-section and Fredholm constructors do not establish this conclusion. This is exposed work from the strict endpoint-identification scope; it is not a new task introduced by the retracted endpoint. See blueprint/evidence/finish-reconciliation-20261211/README.md",
+      "legacyId": "continuation-homotopies",
+      "group": "Replacing one edge",
+      "paper": "s31",
+      "paperLabel": "§3.1",
+      "label": "Compact energy bound"
+    },
+    {
+      "id": "compact-comparisons--parameter-small-energy",
+      "title": "Bound compact homotopy derivatives by small energy",
+      "statement": "There are one positive mass threshold and one derivative constant such that every native strip of every retained compact H^j_(tau,c_*) satisfies the original closed-strip small-energy gradient estimate at every source point and radius 0<r<=1/4, uniformly over tau>=0.",
+      "status": "open",
+      "needs": [
+        "compact-comparisons--parameter-regularity",
+        "continuation-analysis--parameter-data",
+        "interior-small-energy",
+        "boundary-small-energy"
+      ],
+      "files": [
+        "JainFirst/Unconditional/ContinuationHomotopySmallEnergy/CompactFamilyGradient.lean",
+        "JainFirst/Pairwise/NativeRelativeContinuationCompactRelative.lean"
+      ],
+      "assumptions": "For each fixed graph, proper stage and replaced edge, retain the same three compact endpoint pairs underlying sphereIncoming, sphereOutgoing and torusIncoming. Retain all six already-selected directed compact comparison members from continuation-regularity. Use only the three required based round trips: the incoming auxiliary sphere U, the outgoing auxiliary sphere O, and the ordinary torus T. Each is the literal selectedCompactRelativeData of its ordered forward/reverse compact families and their original fixed parameters; its base datum, full chords, two fixed branes, original coefficient character and reference caps are unchanged. Fix the one positive weight delta before selecting any member or neck, with delta<1 and below the same endpoint spectral/rate cap. The selected relative parameter tuple c_* lies in one prescribed positive-radius finite-product ball and is retained in every later action; no member, section packet, endpoint, representative, cap or weight is independently reselected. The physical outgoing-sphere attachment is not inferred from same-datum final-frame conjugacy and remains a separate geometric input. The target is the original compact sphere product and both actual fixed branes are retained. The generic compact-family graph estimate is a supplier; its actual all-neck compact relative parameter/readout attachment must be established. No moving lower-track theorem is silently enlarged.",
+      "evidence": "Open original selected-compact application. Existing compact data, local smooth-section and Fredholm constructors do not establish this conclusion. This is exposed work from the strict endpoint-identification scope; it is not a new task introduced by the retracted endpoint. See blueprint/evidence/finish-reconciliation-20261211/README.md",
+      "legacyId": "continuation-homotopies",
+      "group": "Replacing one edge",
+      "paper": "s31",
+      "paperLabel": "§3.1",
+      "label": "Compact small energy"
+    },
+    {
+      "id": "compact-comparisons--parameter-equation-passage",
+      "title": "Pass compact relative equations to local limits",
+      "statement": "For any bounded-energy sequence of the retained compact relative strips and any finite-neck or canonically recentered infinite-neck coefficient limit, a subsequence converges in every physical chart derivative on compact subsets of the closed strip outside its finite concentration set to a solution of that actual limit equation with both original boundary labels.",
+      "status": "open",
+      "needs": [
+        "compact-comparisons--parameter-small-energy",
+        "continuation-analysis--parameter-data",
+        "equation-convergence"
+      ],
+      "files": [
+        "JainFirst/Pairwise/NativeRelativeContinuationCompactRelative.lean",
+        "JainFirst/Pairwise/NativeRelativeContinuationSectionCompactLimitReadout.lean"
+      ],
+      "assumptions": "For each fixed graph, proper stage and replaced edge, retain the same three compact endpoint pairs underlying sphereIncoming, sphereOutgoing and torusIncoming. Retain all six already-selected directed compact comparison members from continuation-regularity. Use only the three required based round trips: the incoming auxiliary sphere U, the outgoing auxiliary sphere O, and the ordinary torus T. Each is the literal selectedCompactRelativeData of its ordered forward/reverse compact families and their original fixed parameters; its base datum, full chords, two fixed branes, original coefficient character and reference caps are unchanged. Fix the one positive weight delta before selecting any member or neck, with delta<1 and below the same endpoint spectral/rate cap. The selected relative parameter tuple c_* lies in one prescribed positive-radius finite-product ball and is retained in every later action; no member, section packet, endpoint, representative, cap or weight is independently reselected. The physical outgoing-sphere attachment is not inferred from same-datum final-frame conjugacy and remains a separate geometric input. At finite neck retain the limiting H^j datum; at infinite neck retain the original selected forward/reverse windows or autonomous endpoint datum. The centers remain source shifts. Do not apply a fixed-K passage theorem before proving the actual varying-coefficient attachment.",
+      "evidence": "Open original selected-compact application. Existing compact data, local smooth-section and Fredholm constructors do not establish this conclusion. This is exposed work from the strict endpoint-identification scope; it is not a new task introduced by the retracted endpoint. See blueprint/evidence/finish-reconciliation-20261211/README.md",
+      "legacyId": "continuation-homotopies",
+      "group": "Replacing one edge",
+      "paper": "s31",
+      "paperLabel": "§3.1",
+      "label": "Compact local limits"
+    },
+    {
+      "id": "compact-comparisons--parameter-ordered-levels",
+      "title": "Order the levels of compact homotopy sequences",
+      "statement": "Every bounded-energy fixed-state-index -1 or 0 sequence of retained compact H^j_(tau,c_*) strips, with tau converging in [0,infinity], has one subsequence with a finite ordered level extraction exhausting every remaining unit-scale energy concentration; autonomous centers separate from one another and the retained central or comparison windows.",
+      "status": "open",
+      "needs": [
+        "compact-comparisons--parameter-small-energy",
+        "compact-comparisons--parameter-equation-passage",
+        "compact-comparisons--parameter-fixed-index-energy"
+      ],
+      "files": [
+        "JainFirst/Unconditional/OrderedLevels/Interfaces.lean",
+        "JainFirst/Pairwise/NativeRelativeContinuationCompactRelative.lean"
+      ],
+      "assumptions": "For each fixed graph, proper stage and replaced edge, retain the same three compact endpoint pairs underlying sphereIncoming, sphereOutgoing and torusIncoming. Retain all six already-selected directed compact comparison members from continuation-regularity. Use only the three required based round trips: the incoming auxiliary sphere U, the outgoing auxiliary sphere O, and the ordinary torus T. Each is the literal selectedCompactRelativeData of its ordered forward/reverse compact families and their original fixed parameters; its base datum, full chords, two fixed branes, original coefficient character and reference caps are unchanged. Fix the one positive weight delta before selecting any member or neck, with delta<1 and below the same endpoint spectral/rate cap. The selected relative parameter tuple c_* lies in one prescribed positive-radius finite-product ball and is retained in every later action; no member, section packet, endpoint, representative, cap or weight is independently reselected. The physical outgoing-sphere attachment is not inferred from same-datum final-frame conjugacy and remains a separate geometric input. Choose the subsequence, centers, levels and punctures jointly. Retain finite-neck central levels and both infinite-neck comparison windows even when stationary. Autonomous nonstationary levels have one positive energy cost; unit-scale exhaustion does not assert vanishing total mass on a growing complementary neck.",
+      "evidence": "Open original selected-compact application. Existing compact data, local smooth-section and Fredholm constructors do not establish this conclusion. This is exposed work from the strict endpoint-identification scope; it is not a new task introduced by the retracted endpoint. See blueprint/evidence/finish-reconciliation-20261211/README.md",
+      "legacyId": "continuation-homotopies",
+      "group": "Replacing one edge",
+      "paper": "s31",
+      "paperLabel": "§3.1",
+      "label": "Order compact levels"
+    },
+    {
+      "id": "compact-comparisons--parameter-bubble-extraction",
+      "title": "Extract bubbles of compact relative sequences",
+      "statement": "Every concentration point in the retained compact relative extraction admits an original physical rescaling subsequence converging to a nonconstant finite-energy sphere or disc on the actual frozen lower or upper compact brane, with its native class and original symplectic area.",
+      "status": "open",
+      "needs": [
+        "compact-comparisons--parameter-small-energy",
+        "compact-comparisons--parameter-equation-passage",
+        "compact-comparisons--parameter-ordered-levels",
+        "continuation-maps--central-removable-singularities"
+      ],
+      "files": [
+        "JainFirst/Pairwise/HamiltonianImageContinuationRescaling.lean",
+        "JainFirst/Unconditional/ContinuationRemovable/CompactLimitInput.lean"
+      ],
+      "assumptions": "For each fixed graph, proper stage and replaced edge, retain the same three compact endpoint pairs underlying sphereIncoming, sphereOutgoing and torusIncoming. Retain all six already-selected directed compact comparison members from continuation-regularity. Use only the three required based round trips: the incoming auxiliary sphere U, the outgoing auxiliary sphere O, and the ordinary torus T. Each is the literal selectedCompactRelativeData of its ordered forward/reverse compact families and their original fixed parameters; its base datum, full chords, two fixed branes, original coefficient character and reference caps are unchanged. Fix the one positive weight delta before selecting any member or neck, with delta<1 and below the same endpoint spectral/rate cap. The selected relative parameter tuple c_* lies in one prescribed positive-radius finite-product ball and is retained in every later action; no member, section packet, endpoint, representative, cap or weight is independently reselected. The physical outgoing-sphere attachment is not inferred from same-datum final-frame conjugacy and remains a separate geometric input. Use the same physical sequence and actual limiting datum. A coefficient class, graph-map nonconstancy or a bubble for a different selected datum is insufficient. Iteration and complete class bookkeeping are part of parameter-limit-classes, not assumed in extracting one bubble.",
+      "evidence": "Open original selected-compact application. Existing compact data, local smooth-section and Fredholm constructors do not establish this conclusion. This is exposed work from the strict endpoint-identification scope; it is not a new task introduced by the retracted endpoint. See blueprint/evidence/finish-reconciliation-20261211/README.md",
+      "legacyId": "continuation-homotopies",
+      "group": "Replacing one edge",
+      "paper": "s31",
+      "paperLabel": "§3.1",
+      "label": "Extract compact bubbles"
+    },
+    {
+      "id": "compact-comparisons--parameter-level-chord-matching",
+      "title": "Match compact homotopy levels at their full chords",
+      "statement": "The same selected compact relative extraction can be completed across its punctures and at its ends so that consecutive levels have identical full chord paths and its exterior chords are the prescribed original input and output.",
+      "status": "open",
+      "needs": [
+        "compact-comparisons--parameter-ordered-levels",
+        "continuation-maps--central-removable-singularities",
+        "continuation-maps--central-level-chord-ends",
+        "continuation-maps--level-chord-matching"
+      ],
+      "files": [
+        "JainFirst/Unconditional/ContinuationChordMatching/Chain.lean",
+        "JainFirst/Unconditional/ContinuationChordMatching/Producers.lean",
+        "JainFirst/Pairwise/NativeRelativeContinuationCompactRelative.lean"
+      ],
+      "assumptions": "For each fixed graph, proper stage and replaced edge, retain the same three compact endpoint pairs underlying sphereIncoming, sphereOutgoing and torusIncoming. Retain all six already-selected directed compact comparison members from continuation-regularity. Use only the three required based round trips: the incoming auxiliary sphere U, the outgoing auxiliary sphere O, and the ordinary torus T. Each is the literal selectedCompactRelativeData of its ordered forward/reverse compact families and their original fixed parameters; its base datum, full chords, two fixed branes, original coefficient character and reference caps are unchanged. Fix the one positive weight delta before selecting any member or neck, with delta<1 and below the same endpoint spectral/rate cap. The selected relative parameter tuple c_* lies in one prescribed positive-radius finite-product ball and is retained in every later action; no member, section packet, endpoint, representative, cap or weight is independently reselected. The physical outgoing-sphere attachment is not inferred from same-datum final-frame conjugacy and remains a separate geometric input. Retain the same subsequence, centers and physical limits. Apply the generic same-level matching argument to the exact compact relative window classification; the existing PaperContinuation fixed-K producer does not itself quantify varying compact necks. No new total-energy conclusion is included.",
+      "evidence": "Open original selected-compact application. Existing compact data, local smooth-section and Fredholm constructors do not establish this conclusion. This is exposed work from the strict endpoint-identification scope; it is not a new task introduced by the retracted endpoint. See blueprint/evidence/finish-reconciliation-20261211/README.md",
+      "legacyId": "continuation-homotopies",
+      "group": "Replacing one edge",
+      "paper": "s31",
+      "paperLabel": "§3.1",
+      "label": "Match compact chords"
+    },
+    {
+      "id": "compact-comparisons--parameter-limit-classes",
+      "title": "Conserve classes in compact homotopy limits",
+      "statement": "After a further subsequence retaining the same compact matched levels, the original signed relative class of each source strip eventually equals the sum of those level classes and of a finite extracted bubble collection accounting for all concentration loss.",
+      "status": "open",
+      "needs": [
+        "compact-comparisons--parameter-level-chord-matching",
+        "compact-comparisons--parameter-bubble-extraction",
+        "signed-classes"
+      ],
+      "files": [
+        "JainFirst/StripCompactnessRelativeCycles.lean",
+        "JainFirst/Unconditional/ContinuationChordMatching/Chain.lean"
+      ],
+      "assumptions": "For each fixed graph, proper stage and replaced edge, retain the same three compact endpoint pairs underlying sphereIncoming, sphereOutgoing and torusIncoming. Retain all six already-selected directed compact comparison members from continuation-regularity. Use only the three required based round trips: the incoming auxiliary sphere U, the outgoing auxiliary sphere O, and the ordinary torus T. Each is the literal selectedCompactRelativeData of its ordered forward/reverse compact families and their original fixed parameters; its base datum, full chords, two fixed branes, original coefficient character and reference caps are unchanged. Fix the one positive weight delta before selecting any member or neck, with delta<1 and below the same endpoint spectral/rate cap. The selected relative parameter tuple c_* lies in one prescribed positive-radius finite-product ball and is retained in every later action; no member, section packet, endpoint, representative, cap or weight is independently reselected. The physical outgoing-sphere attachment is not inferred from same-datum final-frame conjugacy and remains a separate geometric input. Keep the original compact brane labels, full endpoints, caps and selected extraction under restriction. Establish completeness of the bubble collection and absence of an unrecorded complementary neck class; scalar area or Maslov convergence does not substitute for the signed integral class equality.",
+      "evidence": "Open original selected-compact application. Existing compact data, local smooth-section and Fredholm constructors do not establish this conclusion. This is exposed work from the strict endpoint-identification scope; it is not a new task introduced by the retracted endpoint. See blueprint/evidence/finish-reconciliation-20261211/README.md",
+      "legacyId": "continuation-homotopies",
+      "group": "Replacing one edge",
+      "paper": "s31",
+      "paperLabel": "§3.1",
+      "label": "Conserve compact classes"
+    },
+    {
+      "id": "compact-comparisons--parameter-chain-index-identity",
+      "title": "Add state indices along compact homotopy chains",
+      "statement": "For a retained compact relative source strip and any same-ended matched chain of its finite-neck or infinite-neck limit equations and autonomous end strips, its state index minus the sum of the level indices equals the Maslov evaluation of the signed source class minus the sum of the level classes.",
+      "status": "open",
+      "needs": [
+        "compact-comparisons--parameter-index-attachment",
+        "continuation-maps--actual-index-attachment",
+        "local-index-gluing--proper-stage",
+        "local-index-gluing--base-stage",
+        "moving-boundary-index"
+      ],
+      "files": [
+        "JainFirst/Native/StripAnalysis/FibreGaugeIndex.lean",
+        "JainFirst/Unconditional/RelativeContinuationFredholm/CompactSelected.lean"
+      ],
+      "assumptions": "For each fixed graph, proper stage and replaced edge, retain the same three compact endpoint pairs underlying sphereIncoming, sphereOutgoing and torusIncoming. Retain all six already-selected directed compact comparison members from continuation-regularity. Use only the three required based round trips: the incoming auxiliary sphere U, the outgoing auxiliary sphere O, and the ordinary torus T. Each is the literal selectedCompactRelativeData of its ordered forward/reverse compact families and their original fixed parameters; its base datum, full chords, two fixed branes, original coefficient character and reference caps are unchanged. Fix the one positive weight delta before selecting any member or neck, with delta<1 and below the same endpoint spectral/rate cap. The selected relative parameter tuple c_* lies in one prescribed positive-radius finite-product ball and is retained in every later action; no member, section packet, endpoint, representative, cap or weight is independently reselected. The physical outgoing-sphere attachment is not inferred from same-datum final-frame conjugacy and remains a separate geometric input. Use exact complete-chord cancellation and the same original operator at every level. This is a numerical identity for any supplied matched chain and does not assert extraction, class conservation or compactification.",
+      "evidence": "Open original selected-compact application. Existing compact data, local smooth-section and Fredholm constructors do not establish this conclusion. This is exposed work from the strict endpoint-identification scope; it is not a new task introduced by the retracted endpoint. See blueprint/evidence/finish-reconciliation-20261211/README.md",
+      "legacyId": "continuation-homotopies",
+      "group": "Replacing one edge",
+      "paper": "s31",
+      "paperLabel": "§3.1",
+      "label": "Add compact indices"
+    },
+    {
+      "id": "compact-comparisons--parameter-bubble-negative-index",
+      "title": "Exclude low-dimensional compact homotopy bubble remainders",
+      "statement": "For a retained compact relative problem of total expected dimension at most one, every nonconstant-bubble remainder has negative expected dimension.",
+      "status": "open",
+      "needs": [
+        "compact-comparisons--parameter-chain-index-identity",
+        "degree-energy-bound--compact-stage-class-area",
+        "compact-comparisons--parameter-regularity",
+        "compact-comparisons--parameter-limit-classes"
+      ],
+      "files": [
+        "JainFirst/Native/StripAnalysis/FibreGaugeIndex.lean",
+        "JainFirst/Unconditional/RelativeContinuationFredholm/CompactSelected.lean"
+      ],
+      "assumptions": "For each fixed graph, proper stage and replaced edge, retain the same three compact endpoint pairs underlying sphereIncoming, sphereOutgoing and torusIncoming. Retain all six already-selected directed compact comparison members from continuation-regularity. Use only the three required based round trips: the incoming auxiliary sphere U, the outgoing auxiliary sphere O, and the ordinary torus T. Each is the literal selectedCompactRelativeData of its ordered forward/reverse compact families and their original fixed parameters; its base datum, full chords, two fixed branes, original coefficient character and reference caps are unchanged. Fix the one positive weight delta before selecting any member or neck, with delta<1 and below the same endpoint spectral/rate cap. The selected relative parameter tuple c_* lies in one prescribed positive-radius finite-product ball and is retained in every later action; no member, section packet, endpoint, representative, cap or weight is independently reselected. The physical outgoing-sphere attachment is not inferred from same-datum final-frame conjugacy and remains a separate geometric input. Apply the actual compact fixed-brane monotonicity and sphere/disc Maslov bounds, including the one geometric neck parameter. The regularity supplier then rules out such remainders; the scalar index-loss claim is separate from existence of a compactification.",
+      "evidence": "Open original selected-compact application. Existing compact data, local smooth-section and Fredholm constructors do not establish this conclusion. This is exposed work from the strict endpoint-identification scope; it is not a new task introduced by the retracted endpoint. See blueprint/evidence/finish-reconciliation-20261211/README.md",
+      "legacyId": "continuation-homotopies",
+      "group": "Replacing one edge",
+      "paper": "s31",
+      "paperLabel": "§3.1",
+      "label": "Exclude compact bubbles"
+    },
+    {
+      "id": "compact-comparisons--parameter-limit-energy",
+      "title": "Conserve energy in compact homotopy limits",
+      "statement": "After bubble exclusion, energies along the retained compact relative extraction subsequence converge to the sum of the energies of its matched native levels, each evaluated for its own actual limit datum.",
+      "status": "open",
+      "needs": [
+        "compact-comparisons--parameter-limit-classes",
+        "compact-comparisons--parameter-bubble-negative-index",
+        "compact-comparisons--parameter-fixed-index-energy"
+      ],
+      "files": [
+        "JainFirst/Pairwise/NativeRelativeContinuationCompactCurvature.lean",
+        "JainFirst/Floer/ContinuationEnds.lean"
+      ],
+      "assumptions": "For each fixed graph, proper stage and replaced edge, retain the same three compact endpoint pairs underlying sphereIncoming, sphereOutgoing and torusIncoming. Retain all six already-selected directed compact comparison members from continuation-regularity. Use only the three required based round trips: the incoming auxiliary sphere U, the outgoing auxiliary sphere O, and the ordinary torus T. Each is the literal selectedCompactRelativeData of its ordered forward/reverse compact families and their original fixed parameters; its base datum, full chords, two fixed branes, original coefficient character and reference caps are unchanged. Fix the one positive weight delta before selecting any member or neck, with delta<1 and below the same endpoint spectral/rate cap. The selected relative parameter tuple c_* lies in one prescribed positive-radius finite-product ball and is retained in every later action; no member, section packet, endpoint, representative, cap or weight is independently reselected. The physical outgoing-sphere attachment is not inferred from same-datum final-frame conjugacy and remains a separate geometric input. Include finite-neck and infinite-neck cases and establish disappearance of all complementary neck and tail energy. A common upper bound, local smooth convergence, or unit-scale exhaustion alone is not this equality; the actual Hamiltonian curvature/end contributions must converge.",
+      "evidence": "Open original selected-compact application. Existing compact data, local smooth-section and Fredholm constructors do not establish this conclusion. This is exposed work from the strict endpoint-identification scope; it is not a new task introduced by the retracted endpoint. See blueprint/evidence/finish-reconciliation-20261211/README.md",
+      "legacyId": "continuation-homotopies",
+      "group": "Replacing one edge",
+      "paper": "s31",
+      "paperLabel": "§3.1",
+      "label": "Conserve compact energy"
+    },
+    {
+      "id": "compact-homotopies--parameter-count-finiteness",
+      "title": "Make the compact homotopy counts finite",
+      "statement": "For each of the three retained based compact round trips and each full ordered outer chord pair, the native parameterized solutions of fixed-state index -1 form a finite set.",
+      "status": "open",
+      "needs": [
+        "compact-comparisons--parameter-regularity",
+        "compact-comparisons--parameter-local-zeros",
+        "compact-comparisons--parameter-ordered-levels",
+        "compact-comparisons--parameter-limit-classes",
+        "compact-comparisons--parameter-chain-index-identity",
+        "compact-comparisons--parameter-bubble-negative-index",
+        "compact-comparisons--parameter-limit-energy",
+        "compact-comparisons--parameter-fixed-index-energy"
+      ],
+      "assumptions": "For each graph instance retain the SAME finite indexed list of six directed compact fixed-boundary comparisons and only the three required based round trips (based at the actual incoming sphere, actual outgoing sphere, and ordinary torus). Use the same selected forward/reverse members, relative parameter c*, original positive weight delta, full parametrized chords, boundary branes, coefficient field and characters. No moving cylindrical theorem is enlarged to this compact list. At composition the neck tau is the only gluing parameter; at interior end breaking the genuine parameter increment sigma is an unknown and only the autonomous component is phase-normalized. All later actions use the identical preglues, frames, phase and corrections chosen upstream.",
+      "files": [
+        "JainFirst/Pairwise/NativeRelativeContinuationCompactRelative.lean",
+        "JainFirst/Unconditional/RelativeContinuationFredholm/CompactSelected.lean"
+      ],
+      "evidence": "The current moving inverse assumption carries this finiteness implicitly. For compact H it must follow from same-data extraction plus exclusion of all broken/identity limits at state index -1, then isolation in the actual native zero charts. The finite counts are not consequences of compactness of the target alone. See blueprint/evidence/finish-reconciliation-20261211/README.md",
+      "group": "Replacing one edge",
+      "paper": "s31",
+      "paperLabel": "§3.1",
+      "legacyId": "continuation-homotopies",
+      "label": "Finite compact H counts"
+    },
+    {
+      "id": "compact-homotopies--composition-preglue-error",
+      "title": "Bound the compact composition residual",
+      "statement": "For the literal chord-flow chart splice U_b,tau of every retained matched index-zero compact comparison pair, the norm of its actual H_tau residual in the original weighted L4 target tends to zero as tau tends to infinity, uniformly over the finite retained pair carrier.",
+      "status": "open",
+      "needs": [
+        "continuation-analysis--end-jets",
+        "continuation-maps--one-dimensional-compactification",
+        "compact-comparisons--parameter-regularity"
+      ],
+      "assumptions": "For each graph instance retain the SAME finite indexed list of six directed compact fixed-boundary comparisons and only the three required based round trips (based at the actual incoming sphere, actual outgoing sphere, and ordinary torus). Use the same selected forward/reverse members, relative parameter c*, original positive weight delta, full parametrized chords, boundary branes, coefficient field and characters. No moving cylindrical theorem is enlarged to this compact list. At composition the neck tau is the only gluing parameter; at interior end breaking the genuine parameter increment sigma is an unknown and only the autonomous component is phase-normalized. All later actions use the identical preglues, frames, phase and corrections chosen upstream.",
+      "files": [
+        "JainFirst/Pairwise/NativeRelativeContinuationCompactRelative.lean",
+        "JainFirst/Unconditional/RelativeContinuationFredholm/CompactSelected.lean",
+        "JainFirst/StripGluingPreglue.lean"
+      ],
+      "evidence": "Paper composition pregluing at lines 2456ff explicitly restores a possibly nonconstant compact matching chord. The moving-only active residual contract uses zero-H intermediate chords and cannot be substituted. Compact middle relative perturbation decays but is not exactly zero at finite neck: NativeRelativeContinuationCompactRelative.selectedCompactRelativeData_middle_hamiltonian_tendsto. See blueprint/evidence/finish-reconciliation-20261211/README.md",
+      "group": "Replacing one edge",
+      "paper": "s31",
+      "paperLabel": "§3.1",
+      "legacyId": "continuation-homotopies"
+    },
+    {
+      "id": "compact-homotopies--composition-uniform-frames",
+      "title": "Frame the compact composition equations",
+      "statement": "For every retained compact composition pair, construct one family of boundary-compatible restored tube equations F_b,tau on the original weighted completed sources, with a common tube radius and frame first-jet bounds independent of sufficiently large tau.",
+      "status": "open",
+      "needs": [
+        "compact-homotopies--composition-preglue-error"
+      ],
+      "assumptions": "For each graph instance retain the SAME finite indexed list of six directed compact fixed-boundary comparisons and only the three required based round trips (based at the actual incoming sphere, actual outgoing sphere, and ordinary torus). Use the same selected forward/reverse members, relative parameter c*, original positive weight delta, full parametrized chords, boundary branes, coefficient field and characters. No moving cylindrical theorem is enlarged to this compact list. At composition the neck tau is the only gluing parameter; at interior end breaking the genuine parameter increment sigma is an unknown and only the autonomous component is phase-normalized. All later actions use the identical preglues, frames, phase and corrections chosen upstream.",
+      "files": [
+        "JainFirst/Pairwise/NativeRelativeContinuationCompactRelative.lean",
+        "JainFirst/Unconditional/RelativeContinuationFredholm/CompactSelected.lean",
+        "JainFirst/Unconditional/ContinuationBreakingFrames/UniformTube.lean"
+      ],
+      "evidence": "A single equation family is the witness, used thereafter without reselection. Actual weighted target measure, source multiplier and transports are part of its definition; an auxiliary recentered norm requires proved transport back. The current composition-uniform-frames record fixes moving H. See blueprint/evidence/finish-reconciliation-20261211/README.md",
+      "group": "Replacing one edge",
+      "paper": "s31",
+      "paperLabel": "§3.1",
+      "legacyId": "continuation-homotopies"
+    },
+    {
+      "id": "compact-homotopies--composition-uniform-inverse",
+      "title": "Invert the compact composition derivatives",
+      "statement": "The centre state derivative of each retained compact composition equation is an isomorphism onto its original weighted L4 target, with one inverse norm bound for all sufficiently late necks and all pairs of the finite retained carrier.",
+      "status": "open",
+      "needs": [
+        "compact-homotopies--composition-uniform-frames",
+        "compact-comparisons--parameter-regularity",
+        "continuation-regularity"
+      ],
+      "assumptions": "For each graph instance retain the SAME finite indexed list of six directed compact fixed-boundary comparisons and only the three required based round trips (based at the actual incoming sphere, actual outgoing sphere, and ordinary torus). Use the same selected forward/reverse members, relative parameter c*, original positive weight delta, full parametrized chords, boundary branes, coefficient field and characters. No moving cylindrical theorem is enlarged to this compact list. At composition the neck tau is the only gluing parameter; at interior end breaking the genuine parameter increment sigma is an unknown and only the autonomous component is phase-normalized. All later actions use the identical preglues, frames, phase and corrections chosen upstream.",
+      "files": [
+        "JainFirst/Pairwise/NativeRelativeContinuationCompactRelative.lean",
+        "JainFirst/Unconditional/RelativeContinuationFredholm/CompactSelected.lean"
+      ],
+      "evidence": "The existing moving composition inverse is Open and its assumptions explicitly fix the two moving members. Compact families may have nonconstant chord-flow end data and varying compatible structure. Neither compact Fredholmness nor component surjectivity supplies the required uniform inverse. See blueprint/evidence/finish-reconciliation-20261211/README.md",
+      "group": "Replacing one edge",
+      "paper": "s31",
+      "paperLabel": "§3.1",
+      "legacyId": "continuation-homotopies"
+    },
+    {
+      "id": "compact-homotopies--composition-nonlinear-remainder",
+      "title": "Bound the compact composition remainder",
+      "statement": "There are rho>0 and L>=0, independent of sufficiently late tau and the finite retained compact composition carrier, such that N_b,tau(x)=F_b,tau(x)-F_b,tau(0)-DF_b,tau(0)x satisfies ||N_b,tau(x)-N_b,tau(y)|| <= L(||x||+||y||)||x-y|| on the original closed rho-ball. The same closed rho-ball lies in the actual coordinate region of that retained restored equation.",
+      "status": "open",
+      "needs": [
+        "compact-homotopies--composition-uniform-frames"
+      ],
+      "assumptions": "For each graph instance retain the SAME finite indexed list of six directed compact fixed-boundary comparisons and only the three required based round trips (based at the actual incoming sphere, actual outgoing sphere, and ordinary torus). Use the same selected forward/reverse members, relative parameter c*, original positive weight delta, full parametrized chords, boundary branes, coefficient field and characters. No moving cylindrical theorem is enlarged to this compact list. At composition the neck tau is the only gluing parameter; at interior end breaking the genuine parameter increment sigma is an unknown and only the autonomous component is phase-normalized. All later actions use the identical preglues, frames, phase and corrections chosen upstream.",
+      "files": [
+        "JainFirst/Pairwise/NativeRelativeContinuationCompactRelative.lean",
+        "JainFirst/Unconditional/RelativeContinuationFredholm/CompactSelected.lean",
+        "JainFirst/Unconditional/ContinuationBreakingNonlinear/Core.lean"
+      ],
+      "evidence": "exists_fixedRemainderConstants is a reusable analytic theorem after an actual bounded-feature FixedCoefficients construction and exact same-equation attachment. Those compact specializations are not supplied by the moving remainder discussion. See blueprint/evidence/finish-reconciliation-20261211/README.md",
+      "group": "Replacing one edge",
+      "paper": "s31",
+      "paperLabel": "§3.1",
+      "legacyId": "continuation-homotopies"
+    },
+    {
+      "id": "compact-homotopies--composition-value-remainder",
+      "title": "Bound compact composition remainders by values",
+      "statement": "For every state y in the actual regional domain of a retained compact composition equation, ||N_b,tau(y)|| <= K ||V_b,tau y||_infinity ||y|| with one K independent of sufficiently late tau and the finite carrier, whenever its coordinate values lie in one common smaller tube radius.",
+      "status": "open",
+      "needs": [
+        "compact-homotopies--composition-uniform-frames"
+      ],
+      "assumptions": "For each graph instance retain the SAME finite indexed list of six directed compact fixed-boundary comparisons and only the three required based round trips (based at the actual incoming sphere, actual outgoing sphere, and ordinary torus). Use the same selected forward/reverse members, relative parameter c*, original positive weight delta, full parametrized chords, boundary branes, coefficient field and characters. No moving cylindrical theorem is enlarged to this compact list. At composition the neck tau is the only gluing parameter; at interior end breaking the genuine parameter increment sigma is an unknown and only the autonomous component is phase-normalized. All later actions use the identical preglues, frames, phase and corrections chosen upstream.",
+      "files": [
+        "JainFirst/Pairwise/NativeRelativeContinuationCompactRelative.lean",
+        "JainFirst/Unconditional/RelativeContinuationFredholm/CompactSelected.lean",
+        "JainFirst/Unconditional/ContinuationBreakingValueUniqueness/Core.lean"
+      ],
+      "evidence": "The generic norm_spatial_remainder_le_value / norm_spatial_offset_remainder_le_value support this exact application. The original source-norm quadratic estimate alone does not imply it, so this conclusion must not be hidden in coverage. If an exact shared FixedCoefficients supplier is made explicit, this node may instead be retired by a saved direct theorem application. See blueprint/evidence/finish-reconciliation-20261211/README.md",
+      "group": "Replacing one edge",
+      "paper": "s31",
+      "paperLabel": "§3.1",
+      "legacyId": "continuation-homotopies"
+    },
+    {
+      "id": "compact-homotopies--end-breaking-preglue-error",
+      "title": "Bound the compact end-breaking residual",
+      "statement": "For every retained interior compact end-breaking configuration e=(v,w,tau0), the original weighted L4 residual of its literal physical preglue U_e,R for H_tau0 tends to zero as R tends to infinity, uniformly over the finite retained configuration carrier.",
+      "status": "open",
+      "needs": [
+        "compact-homotopies--parameter-count-finiteness",
+        "continuation-analysis--end-jets"
+      ],
+      "assumptions": "For each graph instance retain the SAME finite indexed list of six directed compact fixed-boundary comparisons and only the three required based round trips (based at the actual incoming sphere, actual outgoing sphere, and ordinary torus). Use the same selected forward/reverse members, relative parameter c*, original positive weight delta, full parametrized chords, boundary branes, coefficient field and characters. No moving cylindrical theorem is enlarged to this compact list. At composition the neck tau is the only gluing parameter; at interior end breaking the genuine parameter increment sigma is an unknown and only the autonomous component is phase-normalized. All later actions use the identical preglues, frames, phase and corrections chosen upstream.",
+      "files": [
+        "JainFirst/Pairwise/NativeRelativeContinuationCompactRelative.lean",
+        "JainFirst/Unconditional/RelativeContinuationFredholm/CompactSelected.lean",
+        "JainFirst/Unconditional/HomotopyEndBreakingPreglue/Generic.lean"
+      ],
+      "evidence": "The generic exact-tail splice supplies maps, not a weighted error estimate. The current end-breaking preglue theorem is specialized to NativeRelativeContinuationMoving.translatedData, whereas the compact H structure can vary on its original fixed compact window. See blueprint/evidence/finish-reconciliation-20261211/README.md",
+      "group": "Replacing one edge",
+      "paper": "s31",
+      "paperLabel": "§3.1",
+      "legacyId": "continuation-homotopies"
+    },
+    {
+      "id": "compact-homotopies--end-breaking-uniform-frames",
+      "title": "Frame the compact end-breaking equations",
+      "statement": "For each retained compact end-breaking configuration e, construct a restored equation F_e,R(x,sigma) on X_e,R times one interval (-eta_e,eta_e), with eta_e>0 independent of sufficiently large R, whose physical residual is the literal H_(tau0+sigma) equation and whose tube and first-jet frame bounds are uniform in R and sigma.",
+      "status": "open",
+      "needs": [
+        "compact-homotopies--end-breaking-preglue-error",
+        "compact-comparisons--parameter-local-zeros"
+      ],
+      "assumptions": "For each graph instance retain the SAME finite indexed list of six directed compact fixed-boundary comparisons and only the three required based round trips (based at the actual incoming sphere, actual outgoing sphere, and ordinary torus). Use the same selected forward/reverse members, relative parameter c*, original positive weight delta, full parametrized chords, boundary branes, coefficient field and characters. No moving cylindrical theorem is enlarged to this compact list. At composition the neck tau is the only gluing parameter; at interior end breaking the genuine parameter increment sigma is an unknown and only the autonomous component is phase-normalized. All later actions use the identical preglues, frames, phase and corrections chosen upstream.",
+      "files": [
+        "JainFirst/Pairwise/NativeRelativeContinuationCompactRelative.lean",
+        "JainFirst/Unconditional/RelativeContinuationFredholm/CompactSelected.lean"
+      ],
+      "evidence": "The same X_e,R and original weight are retained before differentiating in sigma. Compact fixed boundaries need no moving shear, but their actual coefficients and parameter derivatives are still part of the full equation. The current moving frame record does not construct this compact family. See blueprint/evidence/finish-reconciliation-20261211/README.md",
+      "group": "Replacing one edge",
+      "paper": "s31",
+      "paperLabel": "§3.1",
+      "legacyId": "continuation-homotopies"
+    },
+    {
+      "id": "compact-homotopies--end-breaking-physical-phase",
+      "title": "Construct the compact end-breaking phase",
+      "statement": "For every retained compact end-breaking configuration, there is one physical translation test of its nonstationary autonomous component whose pullback along every sufficiently late retained tube is a nonzero continuous linear functional lambda_e,R on the original weighted source, independent of sigma on its permitted interval.",
+      "status": "open",
+      "needs": [
+        "compact-homotopies--end-breaking-uniform-frames"
+      ],
+      "assumptions": "For each graph instance retain the SAME finite indexed list of six directed compact fixed-boundary comparisons and only the three required based round trips (based at the actual incoming sphere, actual outgoing sphere, and ordinary torus). Use the same selected forward/reverse members, relative parameter c*, original positive weight delta, full parametrized chords, boundary branes, coefficient field and characters. No moving cylindrical theorem is enlarged to this compact list. At composition the neck tau is the only gluing parameter; at interior end breaking the genuine parameter increment sigma is an unknown and only the autonomous component is phase-normalized. All later actions use the identical preglues, frames, phase and corrections chosen upstream.",
+      "files": [
+        "JainFirst/Pairwise/NativeRelativeContinuationCompactRelative.lean",
+        "JainFirst/Unconditional/RelativeContinuationFredholm/CompactSelected.lean",
+        "JainFirst/Unconditional/Gluing/SliceCoverage.lean"
+      ],
+      "evidence": "This is the actual full-ball physical normalization needed to choose the same slice before inverse and coverage. Nonstationarity gives a compactly supported test; the literal tube naturality and constant tail frame isometry must attach it to the retained compact family. It must not be replaced by an arbitrary complement of a linear kernel. See blueprint/evidence/finish-reconciliation-20261211/README.md",
+      "group": "Replacing one edge",
+      "paper": "s31",
+      "paperLabel": "§3.1",
+      "legacyId": "continuation-homotopies"
+    },
+    {
+      "id": "compact-homotopies--end-breaking-uniform-inverse",
+      "title": "Invert the compact end-breaking slice operators",
+      "statement": "The centre derivative of each retained compact end-breaking equation in (x,sigma), restricted to ker(lambda_e,R) times Real, is an isomorphism onto the original L4 target, with one inverse norm bound for all sufficiently late R and the finite retained configuration carrier.",
+      "status": "open",
+      "needs": [
+        "compact-homotopies--end-breaking-uniform-frames",
+        "compact-homotopies--end-breaking-physical-phase",
+        "compact-homotopies--parameter-count-finiteness",
+        "compact-comparisons--parameter-regularity",
+        "compact-comparisons--identity-face-regularity"
+      ],
+      "assumptions": "For each graph instance retain the SAME finite indexed list of six directed compact fixed-boundary comparisons and only the three required based round trips (based at the actual incoming sphere, actual outgoing sphere, and ordinary torus). Use the same selected forward/reverse members, relative parameter c*, original positive weight delta, full parametrized chords, boundary branes, coefficient field and characters. No moving cylindrical theorem is enlarged to this compact list. At composition the neck tau is the only gluing parameter; at interior end breaking the genuine parameter increment sigma is an unknown and only the autonomous component is phase-normalized. All later actions use the identical preglues, frames, phase and corrections chosen upstream.",
+      "files": [
+        "JainFirst/Pairwise/NativeRelativeContinuationCompactRelative.lean",
+        "JainFirst/Unconditional/RelativeContinuationFredholm/CompactSelected.lean"
+      ],
+      "evidence": "The state-plus-sigma derivative is the one inverted; fixing sigma would change the index. The endpoint component has actual index one and the central parametric component index zero. Neither current moving inverse nor fixed-K breaking inverse supplies this compact relative joint inverse. See blueprint/evidence/finish-reconciliation-20261211/README.md",
+      "group": "Replacing one edge",
+      "paper": "s31",
+      "paperLabel": "§3.1",
+      "legacyId": "continuation-homotopies"
+    },
+    {
+      "id": "compact-homotopies--end-breaking-nonlinear-remainder",
+      "title": "Bound the compact joint end-breaking remainder",
+      "statement": "There are rho>0 and L>=0, independent of sufficiently late R and the finite retained compact end-breaking carrier, such that the full joint remainder N_e,R(p)=F_e,R(p)-F_e,R(0)-DF_e,R(0)p obeys ||N_e,R(p)-N_e,R(q)|| <= L(||p||+||q||)||p-q|| on the original closed rho-ball in X_e,R times Real. The same closed rho-ball lies in the actual coordinate region of that retained restored equation.",
+      "status": "open",
+      "needs": [
+        "compact-homotopies--end-breaking-uniform-frames"
+      ],
+      "assumptions": "For each graph instance retain the SAME finite indexed list of six directed compact fixed-boundary comparisons and only the three required based round trips (based at the actual incoming sphere, actual outgoing sphere, and ordinary torus). Use the same selected forward/reverse members, relative parameter c*, original positive weight delta, full parametrized chords, boundary branes, coefficient field and characters. No moving cylindrical theorem is enlarged to this compact list. At composition the neck tau is the only gluing parameter; at interior end breaking the genuine parameter increment sigma is an unknown and only the autonomous component is phase-normalized. All later actions use the identical preglues, frames, phase and corrections chosen upstream.",
+      "files": [
+        "JainFirst/Pairwise/NativeRelativeContinuationCompactRelative.lean",
+        "JainFirst/Unconditional/RelativeContinuationFredholm/CompactSelected.lean",
+        "JainFirst/StripGluingNewton.lean",
+        "JainFirst/Unconditional/ContinuationBreakingNonlinear/Core.lean"
+      ],
+      "evidence": "The real variable sigma moves the genuine homotopy parameter. Its sigma-sigma and mixed state/sigma derivatives and weighted L4 change of centre residual must be controlled, using fixed physical support near the chosen finite tau0. Applying a state-only remainder theorem to a product type does not establish this. See blueprint/evidence/finish-reconciliation-20261211/README.md",
+      "group": "Replacing one edge",
+      "paper": "s31",
+      "paperLabel": "§3.1",
+      "legacyId": "continuation-homotopies"
+    },
+    {
+      "id": "compact-homotopies--end-breaking-value-remainder",
+      "title": "Bound compact joint remainders by values",
+      "statement": "For every regional state-and-parameter point p=(y,sigma) in a retained compact end-breaking equation, ||N_e,R(p)|| <= K (||V_e,R y||_infinity+|sigma|) ||p||, with one K independent of sufficiently late R and the finite carrier whenever the values and increment lie in one common smaller radius.",
+      "status": "open",
+      "needs": [
+        "compact-homotopies--end-breaking-uniform-frames"
+      ],
+      "assumptions": "For each graph instance retain the SAME finite indexed list of six directed compact fixed-boundary comparisons and only the three required based round trips (based at the actual incoming sphere, actual outgoing sphere, and ordinary torus). Use the same selected forward/reverse members, relative parameter c*, original positive weight delta, full parametrized chords, boundary branes, coefficient field and characters. No moving cylindrical theorem is enlarged to this compact list. At composition the neck tau is the only gluing parameter; at interior end breaking the genuine parameter increment sigma is an unknown and only the autonomous component is phase-normalized. All later actions use the identical preglues, frames, phase and corrections chosen upstream.",
+      "files": [
+        "JainFirst/Pairwise/NativeRelativeContinuationCompactRelative.lean",
+        "JainFirst/Unconditional/RelativeContinuationFredholm/CompactSelected.lean",
+        "JainFirst/Unconditional/ContinuationBreakingValueUniqueness/Core.lean"
+      ],
+      "evidence": "This is the joint value-form estimate required by the absorption argument for converse gluing. The sigma contribution includes the actual derivative of the zeroth coefficient at the nonzero pregluing centre. It does not follow from the Sobolev-norm quadratic estimate alone. See blueprint/evidence/finish-reconciliation-20261211/README.md",
+      "group": "Replacing one edge",
+      "paper": "s31",
+      "paperLabel": "§3.1",
+      "legacyId": "continuation-homotopies"
+    },
+    {
+      "id": "compact-homotopies--parameter-class-addition",
+      "title": "Add classes in the same compact recovery families",
+      "statement": "For each of the three retained compact round trips, every sufficiently late native recovery in its chosen composition or interior end-breaking correction family has original labelled relative class equal to the sum of the classes of its matched components.",
+      "status": "open",
+      "needs": [
+        "compact-homotopies--composition-preglue-error",
+        "compact-homotopies--composition-uniform-inverse",
+        "compact-homotopies--composition-nonlinear-remainder",
+        "compact-homotopies--end-breaking-preglue-error",
+        "compact-homotopies--end-breaking-uniform-inverse",
+        "compact-homotopies--end-breaking-nonlinear-remainder",
+        "compact-comparisons--parameter-limit-classes"
+      ],
+      "assumptions": "For each graph instance retain the SAME finite indexed list of six directed compact fixed-boundary comparisons and only the three required based round trips (based at the actual incoming sphere, actual outgoing sphere, and ordinary torus). Use the same selected forward/reverse members, relative parameter c*, original positive weight delta, full parametrized chords, boundary branes, coefficient field and characters. No moving cylindrical theorem is enlarged to this compact list. At composition the neck tau is the only gluing parameter; at interior end breaking the genuine parameter increment sigma is an unknown and only the autonomous component is phase-normalized. All later actions use the identical preglues, frames, phase and corrections chosen upstream.",
+      "files": [
+        "JainFirst/Pairwise/NativeRelativeContinuationCompactRelative.lean",
+        "JainFirst/Unconditional/RelativeContinuationFredholm/CompactSelected.lean",
+        "JainFirst/Pairwise/ContinuationNativeLabelledClass.lean",
+        "JainFirst/Pairwise/HamiltonianImageContinuationWeights.lean"
+      ],
+      "evidence": "Newton existence and coherent zeros are direct applications of the saved same-family error/inverse/remainder inputs. This node states one class equality on those fixed corrections; it asserts no collar or topology. Current parameter class-addition statement is broad but its suppliers and actual retained recovery families are moving-only. Do not silently enlarge it. See blueprint/evidence/finish-reconciliation-20261211/README.md",
+      "group": "Replacing one edge",
+      "paper": "s31",
+      "paperLabel": "§3.1",
+      "legacyId": "continuation-homotopies",
+      "label": "Add compact classes"
+    },
+    {
+      "id": "compact-homotopies--composition-coverage",
+      "title": "Cover compact homotopy composition limits",
+      "statement": "For every retained compact composition face and every native state-index-zero sequence of the same selected compact round trip, convergence to that face in the original parameter, component-jet, total-energy and relative-class sense is equivalent to eventual membership in every sufficiently late tail of its identical chosen correction curve.",
+      "status": "open",
+      "needs": [
+        "compact-homotopies--parameter-class-addition",
+        "compact-homotopies--composition-value-remainder",
+        "compact-comparisons--parameter-limit-energy",
+        "compact-comparisons--parameter-local-zeros",
+        "generic-topology--proper-ray",
+        "generic-topology--escape-from-unique-limits"
+      ],
+      "assumptions": "For each graph instance retain the SAME finite indexed list of six directed compact fixed-boundary comparisons and only the three required based round trips (based at the actual incoming sphere, actual outgoing sphere, and ordinary torus). Use the same selected forward/reverse members, relative parameter c*, original positive weight delta, full parametrized chords, boundary branes, coefficient field and characters. No moving cylindrical theorem is enlarged to this compact list. At composition the neck tau is the only gluing parameter; at interior end breaking the genuine parameter increment sigma is an unknown and only the autonomous component is phase-normalized. All later actions use the identical preglues, frames, phase and corrections chosen upstream.",
+      "files": [
+        "JainFirst/Pairwise/NativeRelativeContinuationCompactRelative.lean",
+        "JainFirst/Unconditional/RelativeContinuationFredholm/CompactSelected.lean",
+        "JainFirst/Analysis/NativeCurveLocalFullness.lean",
+        "JainFirst/Pairwise/NativeCoherentBrokenCollar.lean",
+        "JainFirst/Unconditional/ContinuationJets/C0SmoothOpen.lean"
+      ],
+      "evidence": "Use original-value coordinates plus original end decay, the value-form absorption estimate and Newton uniqueness to recover the same corrected state at its actual tau. At each corrected point the native joint chart and parameter injectivity supply an open punctured collar. FaceCollars then realizes physical every-tail convergence; this does not require an early compactification topology. See blueprint/evidence/finish-reconciliation-20261211/README.md",
+      "group": "Replacing one edge",
+      "paper": "s31",
+      "paperLabel": "§3.1",
+      "legacyId": "continuation-homotopies"
+    },
+    {
+      "id": "compact-homotopies--end-breaking-coverage",
+      "title": "Cover compact homotopy end-breaking limits",
+      "statement": "For every retained compact interior end-breaking face and every native state-index-zero sequence of the same selected compact round trip, convergence to that face in the original parameter, component-jet, total-energy and relative-class sense is equivalent to eventual membership in every sufficiently late tail of its identical chosen one-phase correction curve.",
+      "status": "open",
+      "needs": [
+        "compact-homotopies--parameter-class-addition",
+        "compact-homotopies--end-breaking-value-remainder",
+        "compact-homotopies--end-breaking-physical-phase",
+        "compact-comparisons--parameter-limit-energy",
+        "compact-comparisons--parameter-local-zeros",
+        "generic-topology--proper-ray",
+        "generic-topology--escape-from-unique-limits"
+      ],
+      "assumptions": "For each graph instance retain the SAME finite indexed list of six directed compact fixed-boundary comparisons and only the three required based round trips (based at the actual incoming sphere, actual outgoing sphere, and ordinary torus). Use the same selected forward/reverse members, relative parameter c*, original positive weight delta, full parametrized chords, boundary branes, coefficient field and characters. No moving cylindrical theorem is enlarged to this compact list. At composition the neck tau is the only gluing parameter; at interior end breaking the genuine parameter increment sigma is an unknown and only the autonomous component is phase-normalized. All later actions use the identical preglues, frames, phase and corrections chosen upstream.",
+      "files": [
+        "JainFirst/Pairwise/NativeRelativeContinuationCompactRelative.lean",
+        "JainFirst/Unconditional/RelativeContinuationFredholm/CompactSelected.lean",
+        "JainFirst/Analysis/NativeCurveLocalFullness.lean",
+        "JainFirst/Pairwise/NativeCoherentBrokenCollar.lean",
+        "JainFirst/Unconditional/ContinuationJets/C0SmoothOpen.lean"
+      ],
+      "evidence": "The physical phase fixes only the autonomous translation, while the actual tau0+sigma remains unknown. Recover that same increment and state from native maps before using any collar topology. Coverage in a single neighborhood is weaker than the stated every-tail conclusion. See blueprint/evidence/finish-reconciliation-20261211/README.md",
+      "group": "Replacing one edge",
+      "paper": "s31",
+      "paperLabel": "§3.1",
+      "legacyId": "continuation-homotopies"
+    },
+    {
+      "id": "compact-homotopies--parameter-boundary-topology",
+      "title": "Give the compact homotopy fibres boundary charts",
+      "statement": "For each required compact round trip and fixed full outer chords, its retained index-zero parameter compactification is a compact one-manifold with boundary exactly its identity solutions, composition pairs and interior end-breaking configurations.",
+      "status": "open",
+      "needs": [
+        "compact-homotopies--composition-coverage",
+        "compact-homotopies--end-breaking-coverage",
+        "compact-homotopies--parameter-count-finiteness",
+        "compact-comparisons--parameter-local-zeros",
+        "compact-comparisons--parameter-regularity",
+        "compact-comparisons--identity-face-regularity",
+        "compact-comparisons--parameter-ordered-levels",
+        "compact-comparisons--parameter-limit-energy"
+      ],
+      "assumptions": "For each graph instance retain the SAME finite indexed list of six directed compact fixed-boundary comparisons and only the three required based round trips (based at the actual incoming sphere, actual outgoing sphere, and ordinary torus). Use the same selected forward/reverse members, relative parameter c*, original positive weight delta, full parametrized chords, boundary branes, coefficient field and characters. No moving cylindrical theorem is enlarged to this compact list. At composition the neck tau is the only gluing parameter; at interior end breaking the genuine parameter increment sigma is an unknown and only the autonomous component is phase-normalized. All later actions use the identical preglues, frames, phase and corrections chosen upstream.",
+      "files": [
+        "JainFirst/Pairwise/NativeRelativeContinuationCompactRelative.lean",
+        "JainFirst/Unconditional/RelativeContinuationFredholm/CompactSelected.lean",
+        "JainFirst/Pairwise/NativeCoherentBrokenCollar.lean"
+      ],
+      "evidence": "The generic FaceCollars construction supplies a topology after physical reconstruction; compactness follows from same-data extraction and full every-tail coverage. The actual compact H interior and identity-face charts, and their assembly with both collar types, remain selected-data work. No separate generic topology invention is necessary. See blueprint/evidence/finish-reconciliation-20261211/README.md",
+      "group": "Replacing one edge",
+      "paper": "s31",
+      "paperLabel": "§3.1",
+      "legacyId": "continuation-homotopies",
+      "label": "Compact boundary charts"
+    },
+    {
+      "id": "compact-comparisons--chain-map-identities",
+      "title": "Intertwine the six compact comparison counts",
+      "statement": "For each of the six retained directed compact comparisons K, its finite native weighted continuation count satisfies Phi_K composed with D_in = D_out composed with Phi_K on the identical original full endpoint chord spaces.",
+      "status": "open",
+      "needs": [
+        "continuation-maps--one-dimensional-compactification",
+        "capped-weights--continuation-coherent-class-addition",
+        "transverse-test-image--continuation-sewing-weight",
+        "transverse-test-image--continuation-class-local-constancy",
+        "compact-comparisons--autonomous-weights"
+      ],
+      "assumptions": "For each graph instance retain the SAME finite indexed list of six directed compact fixed-boundary comparisons and only the three required based round trips (based at the actual incoming sphere, actual outgoing sphere, and ordinary torus). Use the same selected forward/reverse members, relative parameter c*, original positive weight delta, full parametrized chords, boundary branes, coefficient field and characters. No moving cylindrical theorem is enlarged to this compact list. At composition the neck tau is the only gluing parameter; at interior end breaking the genuine parameter increment sigma is an unknown and only the autonomous component is phase-normalized. All later actions use the identical preglues, frames, phase and corrections chosen upstream.",
+      "files": [
+        "JainFirst/Pairwise/NativeRelativeContinuationCompactRelative.lean",
+        "JainFirst/Unconditional/RelativeContinuationFredholm/CompactSelected.lean",
+        "JainFirst/Pairwise/NativeContinuationCountColumns.lean",
+        "JainFirst/Pairwise/HamiltonianImageContinuationWeights.lean"
+      ],
+      "evidence": "The generic finite rectangular weighted boundary formula gives this identity once its actual complete compact fixed-K boundary and original coefficient attachments are supplied. The current active comparison-chain-maps record explicitly quantifies only the two moving comparisons. See blueprint/evidence/finish-reconciliation-20261211/README.md",
+      "group": "Replacing one edge",
+      "paper": "s31",
+      "paperLabel": "§3.1",
+      "legacyId": "continuation-homotopies",
+      "label": "Prove compact chain maps"
+    },
+    {
+      "id": "compact-comparisons--based-homotopy-identities",
+      "title": "Prove the three required compact based homotopies",
+      "statement": "For each of the three retained compact based round trips B (actual incoming sphere, actual outgoing sphere, ordinary torus), its actual finite native weighted maps satisfy id_B = Phi_reverse composed with Phi_forward + d_B composed with h_B + h_B composed with d_B.",
+      "status": "open",
+      "needs": [
+        "compact-homotopies--parameter-boundary-topology",
+        "compact-homotopies--parameter-class-addition",
+        "compact-homotopies--parameter-count-finiteness",
+        "compact-comparisons--chain-map-identities",
+        "transverse-test-image--continuation-sewing-weight",
+        "compact-comparisons--autonomous-weights",
+        "compact-comparisons--identity-face-count"
+      ],
+      "assumptions": "For each graph instance retain the SAME finite indexed list of six directed compact fixed-boundary comparisons and only the three required based round trips (based at the actual incoming sphere, actual outgoing sphere, and ordinary torus). Use the same selected forward/reverse members, relative parameter c*, original positive weight delta, full parametrized chords, boundary branes, coefficient field and characters. No moving cylindrical theorem is enlarged to this compact list. At composition the neck tau is the only gluing parameter; at interior end breaking the genuine parameter increment sigma is an unknown and only the autonomous component is phase-normalized. All later actions use the identical preglues, frames, phase and corrections chosen upstream.",
+      "files": [
+        "JainFirst/Pairwise/NativeRelativeContinuationCompactRelative.lean",
+        "JainFirst/Unconditional/RelativeContinuationFredholm/CompactSelected.lean",
+        "JainFirst/Pairwise/RetractedEdgeComparison.lean",
+        "JainFirst/Pairwise/NativeContinuationCountColumns.lean",
+        "JainFirst/Unconditional/ContinuationIdentityFace/Count.lean"
+      ],
+      "evidence": "Use the generic finite four-tag weighted boundary formula on the same compact one-manifold. Exactly these three based compact identities are used by the retracted endpoint; the other three inverse directions are unnecessary and should not be active tasks. See blueprint/evidence/finish-reconciliation-20261211/README.md",
+      "group": "Replacing one edge",
+      "paper": "s31",
+      "paperLabel": "§3.1",
+      "legacyId": "continuation-homotopies",
+      "label": "Prove compact homotopy"
+    },
+    {
+      "id": "compact-comparisons--autonomous-weights",
+      "title": "Read compact autonomous endpoint weights",
+      "statement": "For every native autonomous endpoint strip of each retained compact comparison, its native continuation inclusion has weight equal to that strip’s original installed ordinary or cylindrical weight, including the actual endpoint cap and diagonal gauge factors.",
+      "status": "open",
+      "needs": [
+        "continuation-data",
+        "transverse-test-image--continuation-weight",
+        "quotient-exponents",
+        "cylindrical-comparison--identify-end-complexes"
+      ],
+      "files": [
+        "JainFirst/Unconditional/AutonomousContinuationWeights/Consumer.lean",
+        "JainFirst/Pairwise/HamiltonianImageNativeCounts.lean"
+      ],
+      "assumptions": "For the same retained six directed compact comparisons and exactly three based round trips (incoming auxiliary sphere U, outgoing auxiliary sphere O, ordinary torus T), keep the original ordinary and cylindrical members, complete chord carriers, positive common weight, reference caps, labelled classes and installed character. No member, weight, relative parameter or endpoint is reselected.",
+      "evidence": "Open exact selected compact application. The corresponding moving-family theorem does not prove this scope. See blueprint/evidence/finish-reconciliation-20261211/README.md",
+      "legacyId": "continuation-homotopies",
+      "group": "Replacing one edge",
+      "paper": "s31",
+      "paperLabel": "§3.1",
+      "label": "Read autonomous weights"
+    },
+    {
+      "id": "compact-comparisons--identity-face-count",
+      "title": "Count the compact homotopy identity face",
+      "statement": "For every full outer chord pair of each of the three retained compact based round trips, its state-index-zero identity-face native weighted count is the identity matrix on that exact base carrier.",
+      "status": "open",
+      "needs": [
+        "compact-comparisons--identity-face-regularity",
+        "compact-comparisons--parameter-local-zeros",
+        "compact-comparisons--parameter-index-attachment",
+        "compact-comparisons--autonomous-weights"
+      ],
+      "files": [
+        "JainFirst/Unconditional/ContinuationIdentityFace/Count.lean",
+        "JainFirst/Unconditional/ContinuationIdentityFace/Index.lean"
+      ],
+      "assumptions": "For the same retained six directed compact comparisons and exactly three based round trips (incoming auxiliary sphere U, outgoing auxiliary sphere O, ordinary torus T), keep the original ordinary and cylindrical members, complete chord carriers, positive common weight, reference caps, labelled classes and installed character. No member, weight, relative parameter or endpoint is reselected.",
+      "evidence": "Open exact selected compact application. The corresponding moving-family theorem does not prove this scope. See blueprint/evidence/finish-reconciliation-20261211/README.md",
+      "legacyId": "continuation-homotopies",
+      "group": "Replacing one edge",
+      "paper": "s31",
+      "paperLabel": "§3.1",
+      "label": "Count identity face"
+    },
+    {
+      "legacyId": "face-pregluing",
+      "group": "Nonlinear gluing",
+      "paper": "foundations",
+      "paperLabel": "Analytic foundations",
+      "files": [
+        "JainFirst/Unconditional/Gluing/SliceCoverage.lean",
+        "JainFirst/Native/GluingNodalMatchingNorm.lean",
+        "JainFirst/Unconditional/DiscCollarPreglueCloseness/PaperApplication.lean"
+      ],
+      "id": "face-pregluing--disc-physical-normalization",
+      "title": "Choose physical disc position and scale normalizations",
+      "status": "open",
+      "needs": [
+        "face-pregluing--disc-scale-continuous-frames"
+      ],
+      "statement": "For the same originally selected local trine datum S = F.data aL, retained W and complete original face carrier, after fixing a finite assignment of attaching nodes, choose one family of physical position-and-scale normalizations whose exact pullbacks to W tube coordinates are continuous linear maps Lambda_{f,epsilon} into R^2. Their closed kernels K_{f,epsilon} and normalizations are retained for the inverse, corrections and normalization of approaching strips, and vary continuously under the original local identifications at every positive base scale.",
+      "assumptions": "Keep the same W, original source and target norms, weight, datum, marked representatives and full ends. The two functionals need not be independent. No inverse or existence of normalized approaching-strip gauges is assumed; the latter remains collar-coverage--disc-slice-normalization.",
+      "evidence": "Open geometric normalization construction, split from the previous disc-slice-inverse record. Generic slice and block-inverse tools do not choose its actual physical normalization. The previous complete record must be archived with its source provenance. No status promotion or completed normalization is claimed.",
+      "label": "Normalize disc faces"
+    },
+    {
+      "group": "Nonlinear gluing",
+      "paper": "foundations",
+      "paperLabel": "Analytic foundations",
+      "legacyId": "collar-coverage",
+      "files": [
+        "JainFirst/Pairwise/NativeOrdinaryPhysicalPhaseSlicesAllStages.lean",
+        "JainFirst/Unconditional/Gluing/StripBrokenConvergence.lean"
+      ],
+      "id": "collar-coverage--disc-quantitative-entry",
+      "title": "Control normalized disc coordinate values at the inverse scale",
+      "status": "open",
+      "needs": [
+        "face-pregluing--disc-slice-inverse",
+        "collar-coverage--disc-slice-normalization",
+        "collar-coverage--disc-slice-preglue-closeness",
+        "collar-coverage--disc-slice-coordinates"
+      ],
+      "statement": "For every original native strip sequence for the same originally selected local trine datum S = F.data aL that FullConverges to a designated original disc face, use exactly the translations, positive scales epsilon_m tending to zero, node assignment and marked representative retained by collar-coverage--disc-slice-normalization. Its exact regional tube coordinates y_m in the same K_{f,epsilon_m}, representing those strips and solving W's actual equation, satisfy M(epsilon_m) ||V_{epsilon_m} y_m||_infinity tending to zero for the very same inverse bound M selected by face-pregluing--disc-slice-inverse.",
+      "assumptions": "Keep the same W, datum, original positive weight and norms, full external chords, face, physical normalization, inverse family and bound. The coordinate state is the literal state from the existing inverse-tube-coordinate construction; the actual normalization gives slice membership, and original PDE readback gives the zero equation. No small completed-source norm is assumed. Qualitative compactified-square closeness gives only ||V y_m|| tending to zero and does not establish this rate.",
+      "evidence": "Open independent quantitative converse-gluing input. With the accepted actual value-dependent remainder estimate, this product limit permits absorption and bounds ||y_m|| by 2 M(epsilon_m) ||F_{epsilon_m}(0)||, placing it in the same shrinking Newton ball. Uniqueness there then identifies it with the previously selected correction at the same retained scale. No argument proving this product rate has been located. Inverse growth sufficient for existence does not supply it.",
+      "label": "Quantitative disc entry"
     }
   ]
 }

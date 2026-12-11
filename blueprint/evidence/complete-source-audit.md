@@ -316,3 +316,8 @@ On the owner's order ("fix it anyway"), the statement of `continuation-maps--bre
 pointer to the retired action `continuation-maps--breaking-phase-slice` as such. Nothing else in the record changes.
 The active graph has 650 actions and 1591 arrows (+0 arrows): 609 Formalized, 38 Open and
 3 Conditional.
+
+
+## Finish reconciliation, 11 December 2026
+
+Current inventory: 688 actions and 1739 arrows: 609 Formalized, 76 Open and 3 Conditional. The [reviewed reconciliation](finish-reconciliation-20261211/README.md) preserves prior source records and rebinding boundaries, exposes unfinished selected compact and nonlinear applications, and removes only unnecessary strictification. D1/D2 and the physical normalization remain Open; no new Lean validation or status promotion is claimed.
