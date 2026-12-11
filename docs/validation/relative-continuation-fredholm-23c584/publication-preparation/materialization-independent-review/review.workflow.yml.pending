@@ -40,11 +40,11 @@ jobs:
       - name: Check out the exact accepted publication seed
         uses: actions/checkout@v4
         with:
-          ref: 72f4ba03def2f7c0684eb0ce12c7e5cb2abacd1c
+          ref: FILL_IMMUTABLE_S3_PUBLICATION_SEED
           path: publication-seed
           fetch-depth: 0
           persist-credentials: false
-      - name: Authenticate full artifact and replay unchanged comparator
+      - name: Authenticate full artifact and replay reviewed structural comparator
         shell: bash
         run: |
           python -B "$GITHUB_WORKSPACE/review-control/docs/validation/relative-continuation-fredholm-23c584/publication-preparation/materialization-independent-review/review_materialization.py" \

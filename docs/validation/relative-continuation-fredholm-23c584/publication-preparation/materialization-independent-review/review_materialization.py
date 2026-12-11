@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Read-only replay of the exact prepared Fredholm blueprint artifact.
 
-Reuses the reviewed 520 native publisher's GET/JSON/path/hash primitives and
-runs the independently pinned comparator over the artifact's six complete outputs.
+Reuses the reviewed native publisher's GET/JSON/path/hash primitives and
+runs the independently pinned structural comparator over nine complete outputs.
 The disabled request is checked before API access, output or checkout writes.
 No builder, Lean, Git index, commit, ref update or publication is performed.
 """
@@ -24,7 +24,7 @@ import zipfile
 sys.dont_write_bytecode = True
 REPO = "gexahedron/unit-vector-flows-lean"
 REPO_ID = 1477884363
-BASE = "9079c649d814ab40ba55617a5706a31fef08f791"
+BASE = "1c1f46e94649df35e9b462dad988173527a1a065"
 PROOF = "5c2b6c836dd548fc1d7125d48ca10e27bcd769c8"
 TARGET = "continuation-analysis--parameter-fredholm"
 PREFIX = "docs/validation/relative-continuation-fredholm-23c584/publication/"
@@ -34,25 +34,130 @@ RECEIPTS = ("materialization-plan.json", "blueprint-build.log", "blueprint-build
     "materializer-driver.log", "preparation.json")
 CONTROLS = {
     "tools/lean/relative_parameter_fredholm_compare_23c584.py": {
-        "sha256": "ee682a4ee132e387309814535c5232321b5c7d57d3019b80625a1f7f15d406e2",
-        "git_blob": "6646fa4726f79a7ea53319d60645ee83727ebbce"
+        "sha256": "9cf4572c3d11d83c81ed55ecab439b22acb8b50d7e8b3f8fc69c37f1452496ec",
+        "git_blob": "09398638d3f087afb3acb328592fc4eb3e289667"
     },
     "tools/lean/relative_parameter_fredholm_materialize_23c584.py": {
-        "sha256": "ca2cbd5484f55b11caf5b03acdbea1627f0afcddc7b5e41dcfbaacff83286b1e",
-        "git_blob": "4181d8953aa0ff4984373f4b4bced4396d41f736"
+        "sha256": "12c62754ece86166c1b5e2965c6b54bc5f8b42ad2a2904d4b1d903133bcec06c",
+        "git_blob": "60450d5294ad70139212ec31dd0fcff6ba6a598e"
     },
     "tools/lean/relative_parameter_fredholm_prepare_publication_23c584.py": {
-        "sha256": "0652721d7d19839e563089551636a2b83d2735da5bfc2e7de5e17f1280ea25f4",
-        "git_blob": "3e94b3387a9af069870023f56213892a3f359e9d"
+        "sha256": "60b88fb4508e959b8543dfb3f00350afb9eaa556e71bcd7c03c51b3c41313ef5",
+        "git_blob": "a00d5812547e8ed2ec9bf4a5bdc18ce1bd36b46a"
     },
     "tools/lean/relative_parameter_fredholm_publish_23c584.py": {
-        "sha256": "97f1247dc5bd8b1927212957b1d975ba8b22fbfaa5e53b84d8b93c2a50914a23",
-        "git_blob": "fd8438a1d5241f316e2c4415ac02b28a28823664"
+        "sha256": "c1aaf0a47ad3d3dfe4b29d8b118e1bde1e44cb91966a40d4b7dcbd5b4724c4fb",
+        "git_blob": "46119df002c0534ada236abc142638e37ac81361"
+    },
+    "tools/lean/test_relative_parameter_fredholm_blueprint_23c584.py": {
+        "sha256": "74de76285874c1be20341f938bdf1e49c5d348bee82b729687d384601538dd43",
+        "git_blob": "e275661f6aedd737f82b97e5c0c69d48928ee009"
+    },
+    "blueprint/geometry.py": {
+        "sha256": "2a77cb11dd89a1b0dcd90537dce3511cc3715ea6bc9a2875d089c5e9497e7a07",
+        "git_blob": "1743da59c3ee8d1f7cca0f34c6d18810771dc53c"
+    },
+    "blueprint/route_layout.py": {
+        "sha256": "5fa4d15884fdece6391d612722eb811b7e82ba15d895223d3f73d0bb5f78d168",
+        "git_blob": "b3997e36a3c4e10656ed6f58953592c6f0edb2f8"
+    },
+    "blueprint/arrow_geometry.py": {
+        "sha256": "41a575f34788e3632cea2df357d525488fe03ea6ae1f68947425f2c94ac078b1",
+        "git_blob": "b195dac5188f8280a65e1e2632eabb3cb2f88904"
+    },
+    "blueprint/build.py": {
+        "sha256": "1c63b6186cec1839127b77a60b1dcc733f2db9164975c8f35efab80e139e5c22",
+        "git_blob": "1bc256b7d383668c855748a0b674c34716f8972c"
     }
 }
-APPROVED = {"path": "docs/validation/relative-continuation-fredholm-23c584/publication-preparation/current-main-95449711/approved-target-delta.json",
-    "sha256": "a36e5a26d615c3c575668e30ce8ea61498e07a5780c6859d14a798ddfd801211",
-    "git_blob": "e74de3cc7bce0f9e8cf772f481d735d67ec1c637"}
+APPROVED = {
+    "path": "docs/validation/relative-continuation-fredholm-23c584/publication-preparation/local-section-dependency-factorization-5c2b6c83/approved-five-record-delta.json",
+    "sha256": "9e1ac72c77ed99214d5b3d142330f573d6976c4e2bc438861277688c126d6839",
+    "git_blob": "4b3985eb6bc4acded767a0d4a4889a094dd877ec"
+}
+EXPECTED_CORE = frozenset([
+    "blueprint/milestones.json",
+    "blueprint/atomic/catalogue.json",
+    "blueprint/evidence/complete-source-audit.json",
+    "blueprint/dependency_graph.svg",
+    "blueprint/index.html",
+    "blueprint/layout-audit.json",
+    "blueprint/frozen.json",
+    "blueprint/frozen_layout.json",
+    "blueprint/frozen.lock.json"
+])
+REVISED_FROZEN = frozenset([
+    "blueprint/frozen.json",
+    "blueprint/frozen_layout.json",
+    "blueprint/frozen.lock.json"
+])
+COMPARISON_SCHEMA = "relative-parameter-fredholm-render-review-23c584/v2"
+COMPARISON_RESULT = "accepted_exact_local_section_dependency_revision_and_complete_rendered_delta"
+EXPECTED_CATALOGUE = {
+    "path": "blueprint/atomic/catalogue.json",
+    "bytes": 3374436,
+    "sha256": "24c3fcb679741666a87ab389eb97e3b75f247248182d919e0157952f03c1b04a",
+    "git_blob": "3b43676331b0bacbe02f293cfe468d64b607f31e"
+}
+EXPECTED_REVISED_RECORDS = [
+    "continuation-analysis--parameter-fredholm",
+    "continuation-analysis--parameter-sections",
+    "continuation-homotopies--bubble-negative-index",
+    "continuation-homotopies--parameter-bubble-extraction",
+    "continuation-homotopies--parameter-ordered-levels"
+]
+EXPECTED_ADDED_ARROWS = [
+    [
+        "continuation-analysis--parameter-data",
+        "continuation-analysis--parameter-fredholm"
+    ],
+    [
+        "continuation-analysis--parameter-fredholm",
+        "continuation-analysis--parameter-sections"
+    ],
+    [
+        "continuation-analysis--parameter-sections",
+        "continuation-homotopies--parameter-ordered-levels"
+    ],
+    [
+        "continuation-analysis--parameter-sections",
+        "continuation-homotopies--parameter-bubble-extraction"
+    ],
+    [
+        "continuation-analysis--parameter-sections",
+        "continuation-homotopies--bubble-negative-index"
+    ]
+]
+EXPECTED_REMOVED_ARROWS = [
+    [
+        "continuation-analysis--parameter-sections",
+        "continuation-analysis--parameter-fredholm"
+    ]
+]
+EXPECTED_Y_REVISION = {
+    "continuation-analysis--parameter-fredholm": [
+        "-3418.19",
+        "-3526.44"
+    ],
+    "continuation-analysis--parameter-sections": [
+        "-3526.44",
+        "-3418.19"
+    ]
+}
+EXPECTED_MUTABLE_ARROWS = [
+    "continuation-analysis--parameter-data->continuation-analysis--parameter-fredholm",
+    "continuation-analysis--parameter-data->continuation-analysis--parameter-sections",
+    "continuation-analysis--parameter-fredholm->continuation-analysis--parameter-sections",
+    "continuation-analysis--parameter-fredholm->continuation-homotopies--bubble-negative-index",
+    "continuation-analysis--parameter-fredholm->continuation-homotopies--parameter-bubble-extraction",
+    "continuation-analysis--parameter-fredholm->continuation-homotopies--parameter-ordered-levels",
+    "continuation-analysis--parameter-sections->continuation-homotopies--bubble-negative-index",
+    "continuation-analysis--parameter-sections->continuation-homotopies--composition-coordinates",
+    "continuation-analysis--parameter-sections->continuation-homotopies--end-breaking-coordinates",
+    "continuation-analysis--parameter-sections->continuation-homotopies--parameter-bubble-extraction",
+    "continuation-analysis--parameter-sections->continuation-homotopies--parameter-ordered-levels",
+    "continuation-analysis--parameter-sections->continuation-homotopies--parameter-unbroken-convergence"
+]
 MAX_METADATA = 2 * 1024**2
 MAX_EXPORT = 4 * 1024**2
 
@@ -107,7 +212,7 @@ def main():
     need(re.fullmatch(r"[0-9a-f]{64}", args.request_sha256)
          and sha(request_raw) == args.request_sha256, "Review request is not independently pinned")
     request = parse(request_raw)
-    # Must precede credentials, GETs, directory creation and the six-output overlay.
+    # Must precede credentials, GETs, directory creation and the nine-output overlay.
     need(request.get("enabled") is True, "Materialization review request is disabled")
     need(request["schema"] == "relative-fredholm-materialization-review-23c584/v1"
          and request["repository"] == {"full_name": REPO, "id": REPO_ID}
@@ -134,6 +239,7 @@ def main():
     need(spec is not None and spec.loader is not None, "Cannot load reviewed transport primitives")
     p = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(p)  # Import only; the native publisher main is never called.
+    need(p.CORE == EXPECTED_CORE and len(p.CORE) == 9, "Reviewed native publication scope differs")
     need(p.git(seed, "rev-parse", "HEAD").decode().strip() == head
          and p.git(seed, "rev-parse", "--show-toplevel").decode().strip() == str(seed)
          and not p.git(seed, "status", "--porcelain", "-z", "--untracked-files=all"),
@@ -192,7 +298,7 @@ def main():
          and materialization_request["metadata"]["approved_document_count_spans"] == []
          and materialization_request["metadata"]["approved_target_delta"] ==
              {key: APPROVED[key] for key in ("path", "sha256")},
-         "Materialization request is not the exact reviewed six-output scope")
+         "Materialization request is not the exact reviewed nine-output structural scope")
     approved_raw = p.regular(seed / APPROVED["path"])
     need(sha(approved_raw) == APPROVED["sha256"] and oid(approved_raw) == APPROVED["git_blob"],
          "Approved target delta differs from the accepted immutable body")
@@ -212,7 +318,7 @@ def main():
         with zipfile.ZipFile(outer) as archive:
             infos = archive.infolist()
             names = [entry.filename for entry in infos]
-            need(len(names) == len(set(names)) == 17 and "publication-files.json" in names
+            need(len(names) == len(set(names)) == 20 and "publication-files.json" in names
                  and all(entry.filename == entry.orig_filename and "\0" not in entry.filename
                          and not entry.is_dir() and not stat.S_ISLNK(entry.external_attr >> 16)
                          and not entry.flag_bits & 1 and entry.file_size <= p.MAX_MEMBER for entry in infos)
@@ -227,7 +333,7 @@ def main():
                  and manifest["materialization_request_sha256"] == sha(original_request), "Manifest scope differs")
             files = manifest["files"]
             need(set(files) == p.CORE | {PREFIX + name for name in RECEIPTS}
-                 and len(files) == 16 and set(names) == {"publication-files.json"} |
+                 and len(files) == 19 and set(names) == {"publication-files.json"} |
                  {row["archive_member"] for row in files.values()}, "Incomplete or extra prepared payload")
             bodies = {}
             for name, row in files.items():
@@ -248,6 +354,11 @@ def main():
                 bodies[name] = raw
             need(type(manifest["payload_bytes"]) is int
                  and manifest["payload_bytes"] == sum(len(raw) for raw in bodies.values()), "Payload total differs")
+        catalogue_raw = bodies[EXPECTED_CATALOGUE["path"]]
+        need(len(catalogue_raw) == EXPECTED_CATALOGUE["bytes"]
+             and sha(catalogue_raw) == EXPECTED_CATALOGUE["sha256"]
+             and oid(catalogue_raw) == EXPECTED_CATALOGUE["git_blob"],
+             "Complete catalogue differs from independent exact reconstruction")
         raw_receipts = {name: bodies[PREFIX + name] for name in RECEIPTS}
         need(raw_receipts["materialization-request.json"] == original_request, "Embedded request differs from Git")
         receipts = {name: p.parse(raw) for name, raw in raw_receipts.items() if name.endswith(".json")}
@@ -256,6 +367,50 @@ def main():
         prepared = receipts["preparation.json"]
         plan = receipts["materialization-plan.json"]
         compare_sha = sha(raw_receipts["complete-render-review.json"])
+        need(original_comparison["schema"] == COMPARISON_SCHEMA
+             and original_comparison["result"] == COMPARISON_RESULT
+             and original_comparison["baseline_commit"] == BASE
+             and original_comparison["checkout_commit"] == head
+             and original_comparison["proof_commit"] == PROOF
+             and original_comparison["request_sha256"] == sha(original_request)
+             and original_comparison["comparison_source_sha256"] ==
+                 CONTROLS["tools/lean/relative_parameter_fredholm_compare_23c584.py"]["sha256"]
+             and original_comparison["nodes"] == 670 and original_comparison["arrows"] == 1624
+             and original_comparison["status_counts_before"] == {"proved": 607, "open": 62, "conditional": 1}
+             and original_comparison["status_counts_after"] == {"proved": 608, "open": 61, "conditional": 1}
+             and original_comparison["exact_revised_records"] == EXPECTED_REVISED_RECORDS
+             and original_comparison["added_arrows"] == EXPECTED_ADDED_ARROWS
+             and original_comparison["removed_arrows"] == EXPECTED_REMOVED_ARROWS
+             and original_comparison["exact_node_y_revision"] == EXPECTED_Y_REVISION
+             and original_comparison["mutable_incident_arrows"] == EXPECTED_MUTABLE_ARROWS
+             and original_comparison["owned_root_count"] == 43,
+             "Original structural comparison scope differs")
+        for field in ("complete_html_compared", "complete_svg_compared",
+                      "all_statements_hypotheses_titles_and_peer_statuses_preserved",
+                      "all_prior_ancestors_preserved_except_target",
+                      "other_node_panel_area_and_nonincident_arrow_subtrees_preserved",
+                      "complete_native_geometry_audit_recomputed"):
+            need(original_comparison[field] is True, "Incomplete structural or geometry review: " + field)
+        for field in ("mathematical_acceptance_granted", "lean_or_builder_execution",
+                      "repository_mutation", "network_or_publication"):
+            need(original_comparison[field] is False, "Unexpected comparator effect: " + field)
+        need(original_comparison["revised_frozen_files"] ==
+                 {name: sha(bodies[name]) for name in sorted(REVISED_FROZEN)}
+             and original_comparison["candidate_page_sha256"] == sha(bodies["blueprint/index.html"])
+             and original_comparison["candidate_svg_sha256"] == sha(bodies["blueprint/dependency_graph.svg"])
+             and original_comparison["candidate_layout_audit_sha256"] == sha(bodies["blueprint/layout-audit.json"]),
+             "Complete structural/rendered output hashes differ")
+        source_audit = p.parse(bodies["blueprint/evidence/complete-source-audit.json"])
+        frozen_lock = p.parse(bodies["blueprint/frozen.lock.json"])
+        need(source_audit["activeNodeCount"] == 670 and source_audit["activeEdgeCount"] == 1624
+             and source_audit["statusCounts"] == {"proved": 608, "open": 61, "conditional": 1}
+             and original_comparison["source_fingerprints_checked"] == len(source_audit["sourceSha256"])
+             and frozen_lock["nodes"] == 670 and frozen_lock["edges"] == 1624
+             and frozen_lock["files"] ==
+                 {"frozen.json": sha(bodies["blueprint/frozen.json"]),
+                  "frozen_layout.json": sha(bodies["blueprint/frozen_layout.json"]),
+                  "layout_areas.json": sha(p.regular(seed / "blueprint/layout_areas.json"))},
+             "Derived source-audit or frozen-lock structural metadata is stale")
         need(manifest["complete_render_review_sha256"] == compare_sha
              and materialized["schema"] == "relative-parameter-fredholm-materialization-result-23c584/v1"
              and materialized["result"] == "passed" and materialized["seed_head"] == head
@@ -266,7 +421,7 @@ def main():
              and materialized["mathematical_acceptance_granted"] is False
              and materialized["lean_execution"] is False
              and materialized["git_index_commit_ref_or_push_mutation"] is False,
-             "Materialization receipt does not bind all six complete files")
+             "Materialization receipt does not bind all nine complete files")
         for key, receipt_name, log_name in (
             ("builder", "blueprint-build-receipt.json", "blueprint-build.log"),
             ("comparison", "comparison-receipt.json", "comparison.log")):
@@ -280,8 +435,13 @@ def main():
              and plan["materializer_sha256"] == CONTROLS["tools/lean/relative_parameter_fredholm_materialize_23c584.py"]["sha256"]
              and plan["comparator_sha256"] == CONTROLS["tools/lean/relative_parameter_fredholm_compare_23c584.py"]["sha256"]
              and plan["originals"] == dict(metadata["metadata_preimage_sha256"], **metadata["frozen_preimage_sha256"])
-             and set(plan["planned_metadata_paths"]) == {"blueprint/milestones.json", "blueprint/atomic/catalogue.json",
-                                                        "blueprint/evidence/complete-source-audit.json"},
+             and plan["schema"] == "relative-parameter-fredholm-materialization-plan-23c584/v1"
+             and plan["mathematical_acceptance_granted"] is False
+             and plan["remote_publication"] is False
+             and len(plan["planned_metadata_paths"]) == 6
+             and set(plan["planned_metadata_paths"]) ==
+                 {"blueprint/milestones.json", "blueprint/atomic/catalogue.json",
+                  "blueprint/evidence/complete-source-audit.json"} | REVISED_FROZEN,
              "Original materialization plan differs")
         need(prepared["schema"] == "relative-fredholm-publication-preparation-23c584/v1"
              and prepared["publication_base_commit"] == BASE and prepared["publication_seed_commit"] == head
@@ -295,12 +455,12 @@ def main():
              and prepared["actual_generated_utc"] == materialized["actual_generated_utc"] ==
                  original_comparison["actual_generated_utc"], "Original preparation receipt differs")
         need(p.parse(raw_receipts["comparison.log"]) ==
-             {"result": "accepted_target_only_metadata_and_complete_rendered_delta", "receipt_sha256": compare_sha}
+             {"result": COMPARISON_RESULT, "receipt_sha256": compare_sha}
              and p.parse(raw_receipts["materializer-driver.log"]) ==
-             {"result": "materialized_and_compared", "files": 6,
+             {"result": "materialized_and_compared", "files": 9,
               "receipt_sha256": sha(raw_receipts["materialization-receipt.json"])},
              "Complete original successful command output differs")
-        # Only these six files are written, solely in the disposable exact seed checkout.
+        # Only these nine files are written, solely in the disposable exact seed checkout.
         for name in sorted(p.CORE):
             destination = seed / name
             need(destination.resolve().is_relative_to(seed) and not destination.is_symlink(),
@@ -324,7 +484,7 @@ def main():
              and not p.git(seed, "ls-files", "--others", "--exclude-standard", "-z")
              and p.git(seed, "rev-parse", "HEAD").decode().strip() == head
              and p.git(seed, "rev-parse", "HEAD^{tree}").decode().strip() == seed_tree,
-             "Replay changed the index, seed or any path beyond the six outputs")
+             "Replay changed the index, seed or any path beyond the nine outputs")
         for name, pin in CONTROLS.items():
             need(sha(bounded(seed / name)) == pin["sha256"], "Controller changed during review")
         need(sha(bounded(request_path)) == args.request_sha256
@@ -341,12 +501,14 @@ def main():
             "review_controller_sha256": sha(source), "prepared_provider": provider,
             "artifact_id": provider["artifact_id"], "artifact_sha256": provider["sha256"],
             "manifest_sha256": sha(manifest_raw), "files": files, "payload_bytes": manifest["payload_bytes"],
-            "all_17_archive_members_authenticated": True, "all_16_payload_files_read_completely": True,
+            "all_20_archive_members_authenticated": True, "all_19_payload_files_read_completely": True,
             "complete_original_receipt_json": receipts, "complete_original_log_identities":
                 {name: {"bytes": len(raw), "sha256": sha(raw)} for name, raw in raw_receipts.items() if name.endswith(".log")},
             "replayed_comparison": p.parse(replayed_raw), "replayed_comparison_sha256": sha(replayed_raw),
             "original_and_replayed_comparison_byte_identical": True,
-            "complete_six_outputs_and_frozen_peer_preservation_checked": True,
+            "complete_nine_outputs_and_exact_structural_geometry_preservation_checked": True,
+             "strict_structural_receipt_fields_checked": True,
+             "independently_reconstructed_catalogue": EXPECTED_CATALOGUE,
             "lean_or_builder_execution": False, "git_index_commit_ref_or_push_mutation": False,
             "new_mathematical_acceptance_granted": False}
         retained = {"artifact-review.json": encoded(result), "publication-files.json": manifest_raw,
