@@ -1,0 +1,153 @@
+--- 7d600e1e25eec107e50e433389e2e1396d2e4ba5
++++ 95449711ad52a8c5c64f0ab22c7f789d4c35f41e
+@@ -390,8 +390,8 @@
+ of the coefficient field, make the strip-counting operator vanish
+ on the four-generator vertex factor.
+ An explicit Lagrangian cobordism replaces each pair of equators
+-by an antidiagonal sphere. Its triangular strip operator and continuation
+-homotopies transport the failure of $\ker d\subseteq\operatorname{im}d$
++by an antidiagonal sphere. Finite weighted continuation counts and their
++boundary identities transport the failure of $\ker d\subseteq\operatorname{im}d$
+ through the replacements. Only the local vertex calculation requires
+ a square-zero identity. The final generator space is nonzero, giving
+ the required intersection. The argument also yields flows with real
+@@ -796,9 +796,42 @@
+ $s=-\infty$ and $y$ at $s=+\infty$, and place its weight in row $y$,
+ column $x$. Reversing this endpoint convention transposes the finite
+ matrices and reverses the order of composition.
++In particular, one must transpose every operator in a comparison
++identity, including both endpoint strip operators. For a round trip,
++the two continuation maps exchange roles under this convention change.
+ The comparison argument uses the underlying ungraded vector spaces,
+ as in \cite[Remark~4.4.2]{BC13}; the mod-two grading will be used
+ only in the local vertex calculation.
++
++\paragraph{Finite weighted boundary identities.}
++The two generator sets in a continuation problem need not coincide.
++For their full finite sets $I$ and $O$, define the continuation
++operator by its matrix entries
++\[
++ (\Phi_{\mathcal K})_{yx}
++   =\sum_{u\in\mathcal M^0_{\mathcal K}(x,y)}w(u),
++ \qquad x\in I,\quad y\in O.
++\]
++Here $\mathcal M^0_{\mathcal K}(x,y)$ is the entire index-zero
++fibre for the selected datum $\mathcal K$, with its original full
++chord paths and weights. If $A:K^I\to K^O$ and $B:K^O\to K^P$ are
++two such counts, then
++\[
++ (BA)_{zx}
++   =\sum_{y\in O}\ \sum_{u\in\mathcal M_A(x,y)}
++                      \sum_{v\in\mathcal M_B(y,z)}w(v)w(u).
++\]
++Thus a weight-preserving identification of the complete boundary
++with the two types of broken strip reads its zero weighted count
++as $\Phi_{\mathcal K}D_I=D_O\Phi_{\mathcal K}$.
++For a based homotopy, retain four distinct boundary types:
++identity solutions, pairs of continuation strips, and breakings at
++either end. The identity fibre is empty off the diagonal and has
++one solution of weight one on the diagonal. The same calculation
++therefore gives $\id=pi+dh+hd$, where $h$ counts the full
++zero-dimensional parameterized fibres. Both calculations use the
++original intermediate chord sets and the sewing weights. They
++require no square-zero identity for the strip operators.
+ 
+ \paragraph{The kernel-image condition.}
+ The graph argument uses the statement
+@@ -907,6 +940,33 @@
+ For the local vertex pair, the compactifications of index-two strips
+ modulo translation likewise have a common energy bound, so their
+ full boundaries give \eqref{eq:pair-square}.
++To identify a concentrating limit with its designated disc face,
++retain the extracted subsequence, root translations $c_n$, physical
++disc centres $z_n\to z_0$ and positive scales $\varepsilon_n\to0$.
++The low-index alternative gives a stationary principal strip and
++one marked Maslov-two disc, with source energy and disc area both
++$2\pi$. Away from $z_0$, the limiting energy density of the
++principal strip is zero. Energy on each compact half-ball there
++therefore tends to zero; the punctured equation-convergence and
++boundary regularity estimates give convergence of all derivatives
++to that same stationary strip. At the disc, use the original
++physical rescalings, including their moving centres. Their smooth
++limit is the original marked disc on its original boundary side.
++
++These are compatible gauges for one stable configuration: the
++root uses $c_n$, while the disc uses $c_n+\operatorname{Re}z_n$;
++their relative centre tends to $\operatorname{Re}z_0$ and the
++disc width tends to zero. In the strip-domain normalization of
++width $\pi$, this disc-window width is $\pi\varepsilon_n$.
++The strip equation converges in the
++root gauge, and the disc equation converges to the fixed boundary
++complex structure in the shrinking gauge. The marked attachment,
++the eventual equality of the full signed relative class with the disc
++class, and the common energy $2\pi$ supply the remaining stable
++convergence conditions. Thus this same subsequence converges to
++the assigned stationary-strip--disc face, with its original mark
++and multiplicity. Together with the unbroken and two-level limits,
++this gives the designated subsequence compactness used above.
+ For nondegenerate ends we use the asymptotic estimates of Robbin
+ and Salamon \bothcite{RS01}.
+ 
+@@ -1303,9 +1363,19 @@
+ tends to zero exactly when $a$ tends to zero. All derivative estimates
+ remain statements in the original source variables and physical
+ scale; no regularity of $\theta$ is used. Cofinality preserves every
+-tail condition in converse gluing. The original stable convergence
+-and converse gluing therefore extend this punctured collar to the
+-required boundary chart.
++tail condition in converse gluing. More explicitly, suppose a
++sequence $\gamma(r_j)$ converges to the designated disc face.
++For each fixed $n$, quantitative converse gluing represents all
++sufficiently late terms by original corrections at physical scales
++less than $\varepsilon_0/(t_n+1)$. Their old times are therefore
++greater than $t_n$, so exact equality of the open tail images puts
++them in $\gamma((n,\infty))$. Injectivity of $\gamma$ gives
++$r_j>n$. Hence $r_j\to\infty$ and $a_j\to0$. Conversely,
++$r_j\to\infty$ implies $\theta(r_j)\to\infty$; convergence of
++the original corrected maps then gives the same disc face.
++This establishes the boundary chart using only the new ray's
++injectivity. It does not require the original physical scale to
++parametrize the quotient injectively.
+ 
+ \begin{lemma}[Vanishing end caps]\label{lem:vanishing-end-caps}
+ Suppose that a finite-energy strip for smooth data $H_t,J_t$, with
+@@ -1969,7 +2039,38 @@
+ For an interior end breaking, fix the prescribed pair $(v,w)$,
+ where $v$ is an autonomous strip of index one and $w$ is a strip
+ of $H_{\tau_0}$ of fixed-parameter index $-1$, with $\tau_0>0$.
+-Write $(\tau_R,g_R)$ for its corrected family. The class identity
++Choose the parameter-dependent tube by applying the relative
++boundary shear to the original tube at $\tau_0$. With
++$|\sigma|<\eta\le\min(1/2,\tau_0/2)$, its planar part is
++\[
++ (x,y)\longmapsto
++ \bigl(x,y+(1-t)(\rho_{\tau_0+\sigma}(s)-\rho_{\tau_0}(s))
++                    (\sigma_0(x)-\sigma_1(x))\bigr).
++\]
++It fixes the sphere coordinates, the upper boundary and both
++full chord paths. The original completed source, its weight
++$e^{\delta|s|}$ and its radius are unchanged. The inverse shear
++has the opposite sign. On this fixed parameter interval both
++shears are the identity for $|s|\ge|\tau_0|+2$; smoothness on
++the remaining compact source and profile intervals gives uniform
++derivative bounds independent of $R$. Increasing the lower bound
++on $R$ puts the translated autonomous phase test in the identity
++region, so its original normalization is retained.
++
++Write $(\tau_R,g_R)$ for the correction in this tube, and let
++$f_R$ be the physical map of its same state in the tube at
++$\tau_0$. The inverse shear makes $f_R$ smooth. The preglue has
++square-integrable longitudinal derivative by the end estimates
++for $v$ and $w$ and its compact splice. The original positive
++weight therefore gives $\partial_s(\iota\circ f_R)\in L^2$,
++by the same weighted estimate used for composition above.
++Since $g_R=f_R$ on both exterior regions and $g_R$ is smooth
++on the compact middle, $\partial_s(\iota\circ g_R)\in L^2$.
++The equation uses the same $J_A(t)$, so the preceding compact-image
++bound proves finite energy of this very map $g_R$. Thus it is a
++strip for the original datum $H_{\tau_R}$.
++
++The class identity
+ for the corrected strips and the relative index formula give
+ fixed-parameter index $(-1)+1=0$, so the same uniform energy
+ bound applies before extraction. The unshifted corrected maps
