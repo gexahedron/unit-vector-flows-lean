@@ -5,6 +5,7 @@ public import JainFirst.Unconditional.ContinuationBreakingFrames.Assembly
 public import JainFirst.Floer.V4.PairExistence.StationarySphereFrameNorm
 import all JainFirst.Unconditional.ContinuationBreakingFrames.Assembly
 import all JainFirst.Unconditional.ContinuationBreakingFrames.UniformTube
+import all JainFirst.Unconditional.ContinuationBreakingFrames.RotationFrame
 import all JainFirst.Pairwise.NativeSelectedContinuationFredholmCertifiedFrame
 import all JainFirst.Floer.StripDomain
 import all JainFirst.Native.BlockF2ClosedCore
@@ -28,7 +29,7 @@ exterior region, not merely equality at one point.
 @[expose] public noncomputable section
 
 open Filter Function Manifold Matrix MeasureTheory Metric Set TauCeti WithLp
-open scoped ContDiff ENNReal Manifold Matrix.Norms.Operator
+open scoped ContDiff ENNReal Manifold Matrix.Norms.Operator Topology
 
 namespace JainFirst.Unconditional.ContinuationBreakingFrames
 
@@ -214,7 +215,7 @@ private theorem prescribedPhysicalFrame_matrix_strip
     flow.rot d z.2 * stripMap (Tu d).matrix z * (flow.rot d (mid : ℝ))ᵀ
   change z.2 ∈ Icc (0 : ℝ) 1 at hz
   rw [show (chordParameter z.2 : ℝ) = z.2 from
-    congrArg Subtype.val (projIcc_of_mem zero_le_one hz)]
+    congrArg Subtype.val (projIcc_of_mem zero_le_one hz), stripMap]
 
 end PrescribedMatrix
 
@@ -283,10 +284,10 @@ theorem exists_prescribedTransport_neckAlignment
   let toPreglue := (cobordismFixedBoundary_smoothLeftInverse (G.matrix qAnchor)).comp
     (U.matrix (mid, mid))
   have hMid : chordParameter (mid : ℝ) = mid :=
-    projIcc_of_mem zero_le_one mid.property
+    projIcc_of_mem zero_le_one (mid : ChordInterval).property
   have hAnchorClosed : anchor ∈ Floer.closedStrip := by
     change (mid : ℝ) ∈ Icc (0 : ℝ) 1
-    exact mid.property
+    exact (mid : ChordInterval).property
   have hR4 : 4 ≤ R := T.preglue_at.four_le.trans hR
   have hAnchorRegion : anchor.1 ≤ -(R / 2) - 1 := by
     dsimp only [anchor]
@@ -334,8 +335,9 @@ theorem exists_prescribedTransport_neckAlignment
   let M₀ := M anchor
   have hM₀ (d : D) : M₀ d ∈ SO₃ :=
     Submonoid.mul_mem _ (T.flow.mem d anchor.2)
-      ((T.spliced.Tu d).orthogonal
-        (stripParameter (anchor + (R, 0)).1, chordParameter (anchor + (R, 0)).2))
+      (by simpa only [stripMap] using
+        (T.spliced.Tu d).orthogonal
+          (stripParameter (anchor + (R, 0)).1, chordParameter (anchor + (R, 0)).2))
   have hUMatrix (z : Point) (hz : z ∈ Floer.closedStrip) :
       stripMap U.matrix (z + (R, 0)) =
         RotationField.readMap (u.map (mid, mid)) (fun d ↦ M z d * A₀ d) := by
@@ -356,12 +358,8 @@ theorem exists_prescribedTransport_neckAlignment
     rw [RotationField.ambientFrame_matrix, T.preglue_mid R hR, ← RotationField.readMap_apply]
     congr 1
     funext d
-    change (T.spliced.field R (T.spliced_le R hR)).matrix d
-      (stripParameter z.1, chordParameter z.2) =
-        T.flow.rot d z.2 * (T.spliced.Tu d).matrix
-          (stripParameter (z.1 + R), chordParameter z.2) *
-          T.spliced.leftAlign R (T.spliced_le R hR) d
-    exact
+    simpa only [RG, RotationField.matrixMap, M, L, stripMap,
+      Prod.fst_add, Prod.snd_add, add_zero] using
       T.frame_beyond R hR d z hz hzR
   have hUAnchor :
       U.matrix (mid, mid) =
@@ -396,7 +394,9 @@ theorem exists_prescribedTransport_neckAlignment
   refine ⟨toEndpoint, toPreglue, rfl, rfl, hInv, hInv', hToEnd, hToPreglue, hMatrices, ?_⟩
   intro z hz hzR
   have hNear : ∀ᶠ q : Point in 𝓝 z, q.1 < -(R / 2) - 1 :=
-    (isOpen_lt continuous_fst continuous_const).mem_nhds hzR
+    (isOpen_lt
+      (continuous_fst : Continuous (fun q : Point ↦ q.1))
+      (continuous_const : Continuous (fun _ : Point ↦ -(R / 2) - 1))).mem_nhds hzR
   have hForward :
       (fun q : Point ↦ stripMap G.matrix q) =ᶠ[𝓝 z]
         fun q ↦ (stripMap U.matrix (q + (R, 0))).comp toEndpoint := by
@@ -464,18 +464,18 @@ theorem exists_prescribedTransport_neckAlignment
   let toPreglue := (cobordismFixedBoundary_smoothLeftInverse (G.matrix qAnchor)).comp
     (U.matrix (mid, mid))
   have hMid : chordParameter (mid : ℝ) = mid :=
-    projIcc_of_mem zero_le_one mid.property
+    projIcc_of_mem zero_le_one (mid : ChordInterval).property
   have hAnchorClosed : anchor ∈ Floer.closedStrip := by
     change (mid : ℝ) ∈ Icc (0 : ℝ) 1
-    exact mid.property
+    exact (mid : ChordInterval).property
   have hR4 : 4 ≤ R := T.preglue_at.four_le.trans hR
   have hAnchorRegion : R / 2 + 1 ≤ anchor.1 := by
     dsimp only [anchor]
     linarith
   have hPoint : positiveBreakingPreglue coordinates w u R qAnchor = u.map (mid, mid) := by
     have h := (T.preglue_at.at_length R hR).beyond anchor hAnchorClosed hAnchorRegion
-    simpa only [stripMap, qAnchor, anchor, Prod.fst_sub, Prod.snd_sub, sub_zero, sub_eq_add_neg,
-      Prod.fst_add, Prod.snd_add, add_neg_cancel, add_zero, stripParameter_zero, hMid] using h
+    simpa only [stripMap, qAnchor, anchor, Prod.fst_sub, Prod.snd_sub,
+      sub_self, sub_zero, stripParameter_zero, hMid] using h
   obtain ⟨hEndAnchor, hPreglueAnchor, hInv, hInv'⟩ :=
     ambientAnchor_changes U G (mid, mid) qAnchor hPoint.symm
   have hU (v : D → R²) :
@@ -515,8 +515,9 @@ theorem exists_prescribedTransport_neckAlignment
   let M₀ := M anchor
   have hM₀ (d : D) : M₀ d ∈ SO₃ :=
     Submonoid.mul_mem _ (T.flow.mem d anchor.2)
-      ((T.spliced.Tu d).orthogonal
-        (stripParameter (anchor + (-R, 0)).1, chordParameter (anchor + (-R, 0)).2))
+      (by simpa only [stripMap] using
+        (T.spliced.Tu d).orthogonal
+          (stripParameter (anchor + (-R, 0)).1, chordParameter (anchor + (-R, 0)).2))
   have hUMatrix (z : Point) (hz : z ∈ Floer.closedStrip) :
       stripMap U.matrix (z + (-R, 0)) =
         RotationField.readMap (u.map (mid, mid)) (fun d ↦ M z d * A₀ d) := by
@@ -537,12 +538,8 @@ theorem exists_prescribedTransport_neckAlignment
     rw [RotationField.ambientFrame_matrix, T.preglue_mid R hR, ← RotationField.readMap_apply]
     congr 1
     funext d
-    change (T.spliced.field R (T.spliced_le R hR)).matrix d
-      (stripParameter z.1, chordParameter z.2) =
-        T.flow.rot d z.2 * (T.spliced.Tu d).matrix
-          (stripParameter (z.1 + (-R)), chordParameter z.2) *
-          T.spliced.rightAlign R (T.spliced_le R hR) d
-    simpa only [stripMap, sub_eq_add_neg] using
+    simpa only [RG, RotationField.matrixMap, M, L, stripMap,
+      Prod.fst_add, Prod.snd_add, add_zero, sub_eq_add_neg] using
       T.frame_beyond R hR d z hz hzR
   have hUAnchor :
       U.matrix (mid, mid) =
@@ -577,7 +574,9 @@ theorem exists_prescribedTransport_neckAlignment
   refine ⟨toEndpoint, toPreglue, rfl, rfl, hInv, hInv', hToEnd, hToPreglue, hMatrices, ?_⟩
   intro z hz hzR
   have hNear : ∀ᶠ q : Point in 𝓝 z, R / 2 + 1 < q.1 :=
-    (isOpen_lt continuous_const continuous_fst).mem_nhds hzR
+    (isOpen_lt
+      (continuous_const : Continuous (fun _ : Point ↦ R / 2 + 1))
+      (continuous_fst : Continuous (fun q : Point ↦ q.1))).mem_nhds hzR
   have hForward :
       (fun q : Point ↦ stripMap G.matrix q) =ᶠ[𝓝 z]
         fun q ↦ (stripMap U.matrix (q + (-R, 0))).comp toEndpoint := by

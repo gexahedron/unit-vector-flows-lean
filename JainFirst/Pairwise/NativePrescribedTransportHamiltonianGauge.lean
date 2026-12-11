@@ -103,6 +103,7 @@ variable {E W H M : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {m : C(Square, M)} {δ : ℝ}
   {planes planes' : Bool → ℝ → Submodule ℝ E}
 
+omit [IsManifold I ∞ M] in
 /-- The Gram field is the actual zero-frame composition; the inputs are
 the concrete zero-frame certificates, not an intertwining assumption. -/
 private theorem ambientFrameChange_eq_zeroTubeFrames
@@ -216,10 +217,10 @@ theorem exists_retained_to_prescribedTransport_hamiltonianGauge
     exists_cobordismFixedBoundary_nativeWeightedTube
       (cobordismFixedBoundary_sphereProductInclusion D) j₀ j₁ u.map
       F.matrix F.frame F.matrix_eq u.atLower u.atUpper u.smooth F.matrix_smooth δ hδ
-  have hC0 : (0 : D → R²) ∈ ball 0 C.tube.radius :=
-    mem_ball_zero_iff.mpr C.tube.radius_pos
-  have hS0 : (0 : D → R²) ∈ ball 0 S.radius :=
-    mem_ball_zero_iff.mpr S.radius_pos
+  have hC0 : (0 : D → R²) ∈ ball 0 C.tube.radius := by
+    simpa only [mem_ball_zero_iff, norm_zero] using C.tube.radius_pos
+  have hS0 : (0 : D → R²) ∈ ball 0 S.radius := by
+    simpa only [mem_ball_zero_iff, norm_zero] using S.radius_pos
   have hTube (z : Point) :
       C.tube.tube (z, 0) = S.tube (z, 0) := by
     calc

@@ -200,6 +200,7 @@ variable {D : Type} [Fintype D]
   {u : ContinuationStrip K (fun _ ↦ range j₀) (fun _ ↦ range j₁) input output}
   {δ R : ℝ}
 
+omit [I₀.Boundaryless] [I₁.Boundaryless] [IsManifold I₀ ∞ N₀] [IsManifold I₁ ∞ N₁] in
 /-- The retained physical-feature first jet already contains the actual
 frame matrix first jet.  Projecting it does not add a frame-bound premise. -/
 theorem retainedPhysicalGeometry_matrix_firstJetBound
