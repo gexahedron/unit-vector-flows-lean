@@ -1,0 +1,103 @@
+{
+  "schema": 1,
+  "status": "source/design accepted for transport; runtime tests and actual evidence remain pending",
+  "reviewed_commit": "01dbf67fd829a42d4cc73a33e9241d8b45a38ee9",
+  "parent": "167cfb150c7b2ee850d2767a4b2e33024b0be360",
+  "tree": "53fdeb88244cc1f96612b00892533188bdb351f3",
+  "reviewed_at": "2026-12-11T00:06:13.163Z",
+  "files": [
+    {
+      "path": "docs/validation/relative-continuation-fredholm-23c584/evidence-readback/README.md",
+      "bytes": 5273,
+      "sha256": "87b931dfce2efacced3e54ef91b1f604de84c1317565928e7314033d6855164b",
+      "git_blob": "6e5fa2b00d4410cecdbfeb1d6fe75557b5619440"
+    },
+    {
+      "path": "docs/validation/relative-continuation-fredholm-23c584/evidence-readback/readback-request.template.json",
+      "bytes": 165,
+      "sha256": "ef7b5618c7284eb1f7def3445dfb4133ca88b88092f693fb938acd513f965ca7",
+      "git_blob": "ab4b1d3368b29dce57575271a0e578e44c82320b"
+    },
+    {
+      "path": "tools/lean/relative_parameter_fredholm_readback_23c584.py",
+      "bytes": 5605,
+      "sha256": "eb627b453daa125a8664c56b7a85780f71f0f52865bc9283c2ad54acb4e8ee0a",
+      "git_blob": "8c4908991ebc40036267a5d6b955f06c31ce4043"
+    },
+    {
+      "path": "tools/lean/test_relative_parameter_fredholm_readback_23c584.py",
+      "bytes": 7818,
+      "sha256": "dbd12afc9d1339bb7834339390d755709a1362824c17c399f3769c8753260650",
+      "git_blob": "368b07b7c11f931e4e8e1b2e5584ec6381229cc6"
+    }
+  ],
+  "complete_scope": {
+    "added_files": 4,
+    "modified_files": 0,
+    "removed_files": 0,
+    "workflow_changes": 0,
+    "receiver_changes": 0,
+    "publication_gate_changes": 0
+  },
+  "receiver_schema_crosscheck": {
+    "commit": "167cfb150c7b2ee850d2767a4b2e33024b0be360",
+    "path": "tools/lean/relative_parameter_fredholm_evidence_23c584.py",
+    "git_blob": "296a88514e75f6fb9f6e761670251d20deaf5326",
+    "sha256": "b63157098aa3380827d7c03102174cc6edbe7f90a3fe888c1166a2507ec23d44",
+    "findings": [
+      "EvidenceStore records exactly each retained path's byte count and SHA256.",
+      "verification.json and evidence-files.json are written outside EvidenceStore and do not conflict with its retained-file index.",
+      "The accepted receiver-consistency status and all required boolean fields match the actual receiver output.",
+      "The receiver itself bounds verification status to64KiB and evidence inventory to1MiB."
+    ]
+  },
+  "transport_checks": [
+    "Request has exactly the fixed five fields and rejects duplicate JSON keys.",
+    "Pinned metadata bytes and cross-bound verification digest are required before any BEGIN frame.",
+    "Root must be a directory and not itself a symlink; every selected relative path component below it is canonical and checked against symlinks.",
+    "Every selected path is unique, is in the original retained inventory or the two explicitly pinned metadata files, and matches full actual length/SHA before output.",
+    "Exact integer intervals cannot label a partial range as a whole file.",
+    "Chunks preserve exact original bytes in base64 with path, contiguous byte offset, byte count and SHA256.",
+    "All selected full files and both metadata bodies are rehashed before END.",
+    "BEGIN and END bind the same request digest, metadata pins, full selection manifest and exact raw-byte count; END additionally records chunk count.",
+    "There is no truncation success path, no subprocess/Lean/network/cache restore or explicit filesystem write, and every frame retains mathematical acceptance as pending."
+  ],
+  "bounds": {
+    "request_bytes": 2097152,
+    "metadata_file_bytes": 1048576,
+    "source_file_bytes": 94371840,
+    "max_raw_export_bytes": 4194304,
+    "template_raw_export_bytes": 1048576,
+    "max_selected_files": 64,
+    "chunk_bytes": 8192
+  },
+  "consumer_requirements": [
+    "Require matching BEGIN/END, exact chunk count, no unrequested frames, contiguous complete interval coverage and all chunk length/SHA checks.",
+    "A complete whole-file review additionally requires assembled full length/SHA equality with the authenticated original inventory; pre/post file hashing is not an atomic filesystem snapshot and END alone is not an accepted whole-file record.",
+    "Partial ranges become a complete file only after all original bytes are assembled exactly once and the original full-file hash matches.",
+    "Tie the readback metadata and request back to the independently authenticated exact receiver/proof provider before mathematical review."
+  ],
+  "tests": {
+    "source_inspected": 8,
+    "executed": false,
+    "reason": "Execution environment unavailable",
+    "required_before_use": true,
+    "cases": [
+      "test_complete_roundtrip_and_metadata_bootstrap",
+      "test_exact_partial_range_roundtrip",
+      "test_missing_or_tampered_file_emits_no_frames",
+      "test_unsafe_path_and_symlink_emits_no_frames",
+      "test_range_gap_and_limit_emits_no_frames",
+      "test_wrong_metadata_or_incomplete_receiver_emits_no_frames",
+      "test_mid_export_tamper_never_emits_complete_end",
+      "test_readback_requires_every_contiguous_frame"
+    ]
+  },
+  "activation": {
+    "workflow_present": false,
+    "template_metadata_hashes": null,
+    "template_selection": [],
+    "execution_triggered": false,
+    "mathematical_acceptance": false
+  }
+}
