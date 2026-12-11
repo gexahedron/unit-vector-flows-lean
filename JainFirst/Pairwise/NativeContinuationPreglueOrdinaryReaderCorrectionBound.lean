@@ -59,6 +59,7 @@ variable {P : Floer.StripData
     (I := sphereProductModel (Dart E)) (M := Dart E → UnitSphere)
     (sphereProductForm (Dart E))} {δ : ℝ}
 
+omit [DecidableEq E] in
 /-- At zero displacement the full ambient residual lies in the actual
 vertical tangent image. This is a consequence of the original geometric
 Hamiltonian equation's formula, without assuming its value is zero. -/
@@ -83,8 +84,9 @@ private theorem heightTubeAmbientResidual_zero_eq_vertical
   let H₀ := chordVectorField P z.2 y
   let J := P.complexStructure.tangentEndomorphism (z.2, y)
   have hX : spatialAmbientHeightField D axes (ι y) = L H₀ := by
-    simpa only [L, H₀, mixedStageCompatibleCore_chordVectorField axes hH] using
-      spatialAmbientHeightField_eq D axes y
+    rw [spatialAmbientHeightField_eq]
+    exact congrArg L ((congrFun (congrFun
+      (mixedStageCompatibleCore_chordVectorField axes hH) z.2) y).symm)
   have hJ (v : Fibre) :
       roundSpatialAmbientStructure D P.complexStructure (z.2, ι y) (L v) = L (J v) :=
     roundSpatialAmbientStructure_apply_inclusion D P.complexStructure z.2 y v
@@ -93,8 +95,9 @@ private theorem heightTubeAmbientResidual_zero_eq_vertical
   rw [S.horizontal_ambientShift ι (sphereProductInclusion_contMDiff D) 0 hz h0,
     S.horizontal_ambientShift ι (sphereProductInclusion_contMDiff D) 0 hz h0,
     S.vertical_ambientShift ι (sphereProductInclusion_contMDiff D) 0 hz h0]
+  have hz0 : z + ((0, 0) : Point) = z := add_zero z
   simp only [SpatialStripTube.ambientShift, SpatialStripTube.pairZerothResidualInFrame,
-    dite_eq_left h0]
+    hz0, dite_eq_left h0]
   change L a + roundSpatialAmbientStructure D P.complexStructure (z.2, ι y)
     (L b - spatialAmbientHeightField D axes (ι y)) =
       L (B.symm (B (a + J (b - H₀))))
@@ -172,7 +175,7 @@ theorem exists_uniform_originalOrdinary_commonReader_fibre_deriv_bound
   change ‖fderiv ℝ (ordinaryCommonMetricReader G φ axes u) (χ z, x) (0, v)‖ ≤
     max 0 BD * ‖v‖
   have hb := ((fderiv ℝ (ordinaryCommonMetricReader G φ axes u) (χ z, x)).le_opNorm (0, v)).trans
-    (mul_le_mul_of_nonneg_right ((hBD _ hpK).trans (le_max_right _ _)) (norm_nonneg (0, v)))
+    (mul_le_mul_of_nonneg_right ((hBD _ hpK).trans (le_max_right (0 : ℝ) BD)) (norm_nonneg (0, v)))
   simpa only [Prod.norm_def, norm_zero, max_eq_right (norm_nonneg v)] using hb
 
 end Ordinary
@@ -279,25 +282,27 @@ theorem actualOffCentreAmbientResidual_eq_native
     0 hz (mem_ball_self W.tube.radius_pos)).differentiableAt (by simp)
   have hτ₁ := (C.tube.contDiffAt_ambientShift ι (sphereProductInclusion_contMDiff D)
     shift hz hx).differentiableAt (by simp)
-  have hCentre (q : Point) (hq : q ∈ closedStrip) :
+  have hCentre (q : Point) (hq : q ∈ Floer.closedStrip) :
       W.tube.tube (q, 0) = stripMap centre q := by
     simpa [W.centre_map] using (W.tube.stripMap_eq_tube W.tube.zero_mem_region hq).symm
   have hmap : (fun q ↦ τ₁ (q, ξ q)) =ᶠ[𝓝 z] fun q ↦ τ₀ (q, (0 : Fibre)) := by
     filter_upwards [stripClosed_mem_nhds hz, hGerm] with q hq hqMap
-    simp only [τ₀, τ₁, SpatialStripTube.ambientShift, add_zero, hCentre q hq, hqMap]
+    have hq0 : q + ((0, 0) : Point) = q := add_zero q
+    simp only [τ₀, τ₁, SpatialStripTube.ambientShift, hq0, hCentre q hq, hqMap]
   have hD₀ (v : Point) : fderiv ℝ (fun q ↦ τ₀ (q, (0 : Fibre))) z v =
       horizontal τ₀ z 0 v := by
     simpa only [fderiv_const, zero_apply, map_zero, add_zero] using
       fderiv_tube_section_apply (y := fun _ : Point ↦ (0 : Fibre)) hτ₀
-        differentiableAt_const v
+        (differentiableAt_const (0 : Fibre)) v
   have hD₁ (v : Point) : fderiv ℝ (fun q ↦ τ₁ (q, ξ q)) z v =
       horizontal τ₁ z (ξ z) v + vertical τ₁ z (ξ z) (fderiv ℝ ξ z v) :=
     fderiv_tube_section_apply hτ₁ (hξ.differentiableAt (by simp)) v
+  have hValue : τ₁ (z, ξ z) = τ₀ (z, (0 : Fibre)) := hmap.self_of_nhds
   have hResidual : tubeAmbientResidualH Jt X τ₁ z (pointJet ξ z) =
       tubeAmbientResidualH Jt X τ₀ z (0, 0, 0) := by
     simp only [tubeAmbientResidualH, pointJet, map_zero, add_zero]
     rw [← hD₁ (1, 0), ← hD₁ (0, 1), ← hD₀ (1, 0), ← hD₀ (0, 1),
-      hmap.fderiv_eq, hmap.self_of_nhds]
+      hmap.fderiv_eq, hValue]
   exact hResidual.trans (preglueAmbientResidual_eq_native axes A W hH hExact hz hzS)
 
 /-- The combined correction is bounded by the original physical residual.
@@ -360,7 +365,6 @@ theorem exists_uniform_actualOffCentre_readerCorrection_bound
     rw [show (pointJet ξ z).1 = ξ z from rfl]
     rw [hEq.fderiv_eq, actualOffCentreAmbientResidual_eq_native G φ axes u A C W
       hH hExact shift ξ hz hzS hξ hx hGerm]
-    rfl
   have hE₁ : ‖E₁‖ ≤ B₁ * ‖rphys‖ := by
     rw [hE₁eq]
     apply ContinuousLinearMap.opNorm_le_bound _ (mul_nonneg hB₁ (norm_nonneg rphys))
