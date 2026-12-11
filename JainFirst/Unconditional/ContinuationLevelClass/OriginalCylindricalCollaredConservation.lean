@@ -131,7 +131,7 @@ theorem selectedMoving_original_forest_collared_conservation
   filter_upwards [hCoefficient] with n hn
   apply (actual_collared_forest_conservation_iff_coefficient
     G edge hRef Up hUp a WB s
-    (movingBoundaryClock forward) (continuous_movingBoundaryClock forward)
+    (NativeCylindricalSelectedComparison.movingBoundaryClock forward) (continuous_movingBoundaryClock forward)
     (fun _ ↦ rfl) u
     (fun r : A.Site ↦ A.siteDatum r.1) (fun r : A.Site ↦ r.2.val)
     (fun r : A.Site ↦ NativeCylindricalSelectedComparison.movingProfile
