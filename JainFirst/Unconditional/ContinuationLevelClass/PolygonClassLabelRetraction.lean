@@ -100,7 +100,8 @@ theorem inclusion_map_injective_of_label_retractions
       rw [hRetraction i]
       rfl
     dsimp only [f,g,SSet.chainComplexMap]
-    rw [← Functor.map_comp,← Functor.map_comp,hTop,Functor.map_id,Functor.map_id]
+    rw [← Functor.map_comp,← Functor.map_comp,hTop,
+      CategoryTheory.Functor.map_id,CategoryTheory.Functor.map_id]
   have hSplit : labelledMap L A (𝟙 X) id h ≫ Limits.Sigma.map g =
       𝟙 (labelledChains X L) := by
     rw [hLabelled,Sigma.map_comp_map]

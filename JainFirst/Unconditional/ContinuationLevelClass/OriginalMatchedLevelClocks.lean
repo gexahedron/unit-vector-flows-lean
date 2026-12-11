@@ -68,7 +68,7 @@ local notation "CylFamily" => Family G φ edge hRef upper hUpper hR WB s a Aret 
 
 local notation "Ω" => NativeCylindricalEdgeFirst.edgeForm RD
 local notation "Ends" => (fun _ : Bool ↦ Aret)
-local notation "SignedLower" => (fun plus : Bool ↦ Lret (if plus then chordFinish else chordStart))
+local notation "SignedLower" => (fun plus : Bool ↦ Lret (ite (plus = true) chordFinish chordStart))
 local notation "Upper" => (fun _ : Bool ↦ Uret)
 local notation "Carrier" => (fun _ : Bool ↦ Bret)
 
@@ -113,8 +113,8 @@ private theorem matchedLevelCoordinate_order_readback
       if j = A.ordered.zeroIndex then q
       else if A.ordered.zeroIndex < j then chordFinish else chordStart := by
   by_cases hj : j = A.ordered.zeroIndex
-  · simp only [matchedLevelCoordinate,dite_eq_left hj,if_pos hj]
-  · simp only [matchedLevelCoordinate,dite_eq_right hj,if_neg hj,
+  · simp only [matchedLevelCoordinate,dite_eq_left hj,ite_eq_left hj]
+  · simp only [matchedLevelCoordinate,dite_eq_right hj,ite_eq_right hj,
       C.level_sign,decide_eq_true_eq]
 
 /-- Continuity and all consecutive/exterior compactified endpoint

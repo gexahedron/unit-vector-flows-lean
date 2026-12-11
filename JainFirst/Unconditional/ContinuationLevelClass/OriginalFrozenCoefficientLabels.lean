@@ -161,19 +161,15 @@ theorem NativeFrozenBubblePayload.coefficientLabels_frozenClass
       exact PolygonClass.map_absolute_class_of_identity _ _ _ _
   | disc top hp d hn ha =>
       cases top
-      · change PolygonClass.map _ _ _ _ _
-          (PolygonClass.disc (stripLabels lo hi) false d.val.relClass) =
-            PolygonClass.disc (stripLabels low high) false
-              (d.val.coefficientBoundary hLo).relClass
+      · dsimp only [NativeFrozenBubblePayload.coefficientLabels,
+          NativeFrozenBubblePayload.frozenLabelledClass]
         rw [← ModuleCat.comp_apply, PolygonClass.map_disc, ModuleCat.comp_apply]
-        exact congrArg (PolygonClass.disc (stripLabels low high) false)
+        exact congrArg (PolygonClass.disc (X := TopCat.of M) (stripLabels low high) false)
           (d.val.coefficientBoundary_relClass hLo)
-      · change PolygonClass.map _ _ _ _ _
-          (PolygonClass.disc (stripLabels lo hi) true d.val.relClass) =
-            PolygonClass.disc (stripLabels low high) true
-              (d.val.coefficientBoundary hHi).relClass
+      · dsimp only [NativeFrozenBubblePayload.coefficientLabels,
+          NativeFrozenBubblePayload.frozenLabelledClass]
         rw [← ModuleCat.comp_apply, PolygonClass.map_disc, ModuleCat.comp_apply]
-        exact congrArg (PolygonClass.disc (stripLabels low high) true)
+        exact congrArg (PolygonClass.disc (X := TopCat.of M) (stripLabels low high) true)
           (d.val.coefficientBoundary_relClass hHi)
 
 variable {lower upper : ChordInterval → Set M}
