@@ -1,0 +1,11 @@
+# First cylindrical spectral-end compiler repair
+
+The original run 48710376423/attempt1, job149731880647, failed in NativeCylindricalOriginalSpectralEnds. The exact6239-byte incremental diagnostic is preserved here (ad1c0943e06379afd4cbe3f8bfa9db06ecaef5f06d81f13d775792736cc188cd). It reports invalid dotted-name notation, anonymous .transport/.congr/.IsLagrangian terms, and the resulting local σ being inferred as a real number. No fresh root acceptance occurred.
+
+The repair joins ten newline-leading projections directly to their existing parenthesized receiver. The reported sites are the public end-symbol projection and local transport, comparison and Lagrangian expressions. Three additional occurrences in the same owner have exactly the same syntactic pattern and are normalized in the same way. Eight sites are in the actually failed SpectralEnds owner. A root-requested bounded scan found two further occurrences of the identical pattern in DirectionalFredholm, at its original lines111 and277. These are prospective parser repairs, not claimed downstream diagnostics. The other two implementation owners and the audit contain no newline-leading field projections and are unchanged.
+
+All non-whitespace characters in each of the two complete changed sources are identical. Exact positional forward/reverse substitutions recover every original byte.
+
+The source contract still quantifies the supplied original C, full chord g, original symplectic/brane/frame data and the original spectral gap. One actual B remains before every allowed slope. No cap, weight, plane, frame, tube or section is changed. No numerical budget or compiler control is changed. Since the original declaration did not compile, this is an intended-contract-preserving parser/elaboration repair, not a comparison of two already elaborated exported types.
+
+Pinned production sources use the exact attached forms for transport, continuous-linear coercions, ContDiffOn congruence and Lagrangian predicates. The source remains uncompiled. Native execution is offline; all reported checks are V8 textual/hash checks and immutable public readbacks. Root independent review and a real hosted retry are required before acceptance. No original archive or full job log is exported.
