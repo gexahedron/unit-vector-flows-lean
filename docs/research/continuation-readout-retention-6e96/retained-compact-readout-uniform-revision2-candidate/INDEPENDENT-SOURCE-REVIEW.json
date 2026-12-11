@@ -1,0 +1,442 @@
+{
+  "schema": "retained-compact-readout-uniform-independent-source-review/v1",
+  "reviewer": "/root/evidence_review",
+  "review_kind": "Independent mathematical source and pinned-API review",
+  "created_utc": "2026-12-11T15:08:08Z",
+  "action": "continuation-maps--breaking-sliced-inverse",
+  "action_status": "Open",
+  "execution": {
+    "native_runtime": false,
+    "lean_or_lake": false,
+    "python_ast": false,
+    "compiler_acceptance": false,
+    "actual_emitted_contract_audit": false,
+    "receipt_execution": false,
+    "controller_activation": false
+  },
+  "publication_scope": "Authored-source findings and bounded source/checksum metadata only. No original job, incremental log, archive, complete index, emitted audit, inherited inventory or checker stdout is included.",
+  "decision": {
+    "result": "PASS, bounded source mathematics and pinned API review of the exact ba0bdb proof revision",
+    "compiler_status": "UNCOMPILED. Source review is not an elaboration, kernel, actual-origin or receipt claim.",
+    "remaining_source_blockers_found": [],
+    "resolved_finding": "The original 9c hqD rewrite used opNorm_prod as though its conclusion were a maximum. The exact revised proof explicitly normalizes product norms with Prod.norm_def. This was a prospective source finding, not a reproduced compiler error."
+  },
+  "subject": {
+    "commit": "ba0bdb73276c73c771a0f5a1fb438741b47a68b1",
+    "tree": "9fc4ab3a33d9fad5a38463003de23972a7bc7f99",
+    "direct_parent": "9c2ac1db23c9909efe7fabb79db57e26cca57cbc",
+    "path": "docs/research/continuation-readout-retention-6e96/retained-compact-readout-uniform-revision2-candidate/JainFirst/Pairwise/NativeRetainedCompactReadoutUniform.lean",
+    "logical_path": "JainFirst/Pairwise/NativeRetainedCompactReadoutUniform.lean",
+    "bytes": 21941,
+    "sha256": "5dc8b720a3aa7ada386d6bbfb1165ac23ed95afa6d0f230df9e9ff529db72cdc",
+    "blob": "e47c88a41135933a873bb4120b329d32755579f9"
+  },
+  "source_read": {
+    "complete_original_source": true,
+    "complete_revision_delta": true,
+    "complete_new_source_reconstructed_and_read": true,
+    "complete_revision_provenance_derivation_readme": true,
+    "all_eight_declared_primary_files_fetched_and_hashmatched": true,
+    "read_scope": "The entire owner and all five private proofs were read. Supporting files were fetched in full and hashed; complete relevant declarations/proof bodies were read. This does not claim a full audit of every unrelated declaration in large supporting files."
+  },
+  "revision": {
+    "pass": true,
+    "old": {
+      "bytes": 21983,
+      "sha256": "99e8dae6ef9f91fbeb9f4d1cac6cfc5fa95344cc7ee0e428cb999a1136a7b1ac",
+      "blob": "a3796144450892d5e641879115980a4efa5feb39"
+    },
+    "new": {
+      "bytes": 21941,
+      "sha256": "5dc8b720a3aa7ada386d6bbfb1165ac23ed95afa6d0f230df9e9ff529db72cdc",
+      "blob": "e47c88a41135933a873bb4120b329d32755579f9"
+    },
+    "group": 1,
+    "positions": 1,
+    "headers_preserved": true,
+    "description": "Exactly one proof-only substitution inside hqD. All eight written declaration headers, all other source bytes, imports, options, local instances, original parameters and public quantifier order are preserved.",
+    "original_source": {
+      "bytes": 21983,
+      "sha256": "99e8dae6ef9f91fbeb9f4d1cac6cfc5fa95344cc7ee0e428cb999a1136a7b1ac",
+      "blob": "a3796144450892d5e641879115980a4efa5feb39"
+    },
+    "static_api": "At pinned mathlib fc4f59e, ContinuousLinearMap.opNorm_prod gives norm(f.prod g)=norm(f,g). Prod.norm_def then gives the nested maximum required by the existing max_le_max proof.",
+    "checked_new_block": "rw [hd.fderiv]; simp only [ContinuousLinearMap.opNorm_prod, Prod.norm_def, norm_zero]; the existing max_le_max argument follows.",
+    "new_budget_or_assumption": false
+  },
+  "contract": {
+    "fixed_data": "The supplied FixedSphereProductReadout C, actual original tube, full embeddings/branes/chords, delta, Rcut and original continuation datum remain fixed. FixedCoefficients A is supplied once; W is quantified rather than reconstructed.",
+    "quantifier_order": "For the original C and supplied A, choose r>0 with r<C.tube.radius and B>0; only then quantify centre, FramedSectionAt W, source shift, displacement xi and source point z.",
+    "actual_local_premises": [
+      "z lies in Floer.openStrip",
+      "xi is smooth at z",
+      "norm(xi z) <= r",
+      "norm(fderiv xi z) <= 1"
+    ],
+    "conclusions": [
+      "Both literal retainedCompactGramChange fields are smooth at z.",
+      "Each actual field has value norm plus full source derivative norm at most B.",
+      "The actual Gram-reader fibre derivative in the W tube at zero has norm at most B.",
+      "The actual Gram-reader fibre derivative in the original shifted C tube at xi z has norm at most B."
+    ],
+    "not_concluded": "The theorem alone does not identify two physical points, prove the two Gram fields inverse, identify an endpoint coefficient, set a residual to zero, transport a trace plane, or construct a completed cut map/right inverse."
+  },
+  "mathematical_checks": [
+    {
+      "id": "original-radius",
+      "finding": "r=C.tube.radius/2 uses the original positive radius and is only an estimation region. No SpatialStripTube, weight, datum, brane or trace-plane record is changed.",
+      "evidence": [
+        "source theorem proof r/hr/hrC",
+        "FixedSphereProductReadout.tube"
+      ]
+    },
+    {
+      "id": "compact-domains",
+      "finding": "A.featureSet times singleton zero is compact. The component domain is Prod.fst '' closure(range C.background) times closedBall zero r. Boundedness plus the finite-dimensional proper-space instance makes the background closure compact; continuous projection retains it.",
+      "evidence": [
+        "FixedCoefficients.featureSet_compact",
+        "FixedSphereProductReadout.background",
+        "retainedUniformFeatureJetProper",
+        "Mathlib/Topology/MetricSpace/ProperSpace.lean"
+      ]
+    },
+    {
+      "id": "injectivity",
+      "finding": "A.readout_injective supplies injectivity at the preglue zero fibre. On the component compact set, background_mem and coefficientDomain supply injectivity for the same original readout at every fibre in the smaller closed ball, which lies strictly inside the original radius ball.",
+      "evidence": [
+        "ContinuationBreakingFrames/Interfaces.lean",
+        "NativeRelativeContinuationSectionCompactReadout.lean",
+        "NativeSelectedContinuationSectionCoefficients.lean"
+      ]
+    },
+    {
+      "id": "smooth-gram",
+      "finding": "The actual canonical Gram left inverse is smooth on the open injectivity locus of fibre derivatives. The finite-dimensional hypotheses are exactly the existing source spaces; no isometry of a selected Euclidean basis and no new norm/completeness hypothesis is assumed.",
+      "evidence": [
+        "CobordismFixedBoundaryAmbientLeftInverse.lean",
+        "RegionalReadoutJets.contDiff_readout_fiberDerivative"
+      ]
+    },
+    {
+      "id": "finite-full-derivative",
+      "finding": "The first private lemma bounds both a smooth finite map and its complete derivative on a compact subset of an open smoothness domain. Local composition costs the given derivative bound D. max-with-zero choices keep every multiplier nonnegative, including degenerate spaces.",
+      "evidence": [
+        "retained_uniform_compact_map_firstJet",
+        "ContDiffOn.continuousOn_fderiv_of_isOpen",
+        "ContinuousLinearMap.opNorm_comp_le"
+      ]
+    },
+    {
+      "id": "reader-fibre-derivative",
+      "finding": "The second private lemma differentiates the smooth Gram reader in the fibre direction by the actual inr map. Its norm is bounded by the complete derivative on the same compact domain, using norm(0,v)=norm v. No second derivative of a varying background is needed.",
+      "evidence": [
+        "retained_uniform_reader_fibre_deriv",
+        "hasFDerivAt_fiberDerivative",
+        "Mathlib/Analysis/Normed/Operator/Prod.lean"
+      ]
+    },
+    {
+      "id": "first-jet-only",
+      "finding": "The parameter map q contains W.features, zero, the shifted C.feature and xi. Its derivative is controlled by A.jetBound, norm(C.background) and the assumed norm(D xi)<=1. C.background_jet already stores the first derivative of C.feature, so the proof never differentiates C.background or takes a second source derivative of C.feature.",
+      "evidence": [
+        "FramedSectionAt.features_deriv_le",
+        "FixedSphereProductReadout.background_jet",
+        "fderiv_comp_add_right",
+        "hqD"
+      ]
+    },
+    {
+      "id": "actual-tube-identification",
+      "finding": "Readout equality on each original fibre ball is differentiated at the displayed actual fibre, yielding equality of literal vertical maps. An eventual equality of these maps also yields equality of the fibre-reader derivatives. The inclusion coercion is bridged by the actual public smooth-embedding theorem.",
+      "evidence": [
+        "retained_uniform_shifted_vertical_eq",
+        "retained_uniform_shifted_reader_deriv_eq",
+        "retained_uniform_inclusion_eq",
+        "TauCeti SmoothEmbedding.coe_ofIsSmoothEmbedding"
+      ]
+    },
+    {
+      "id": "full-source-jet",
+      "finding": "The actual M/N fields agree with the finite Gram formulas near z. The proof transfers both local smoothness and full fderiv by eventual equality. It does not replace a variable Gram field by a constant, retain only one derivative direction or discard product-rule terms.",
+      "evidence": [
+        "hBoth",
+        "hMEq/hNEq",
+        "ContDiffAt.congr_of_eventuallyEq",
+        "Filter.EventuallyEq.fderiv_eq"
+      ]
+    },
+    {
+      "id": "uniform-order",
+      "finding": "The finite bounds and B=max(2 BM,max(2 BN,max BP BC))+1 are chosen before every W, shift, xi and z. All strict positivity is obtained algebraically; no division by an operator norm and no reduction of delta occurs.",
+      "evidence": [
+        "hMbound/hNbound/hPbound/hCbound",
+        "B/hB/hMB/hNB/hPB/hCB"
+      ]
+    }
+  ],
+  "written_inventory": {
+    "public_theorem_heads": 3,
+    "private_theorem_heads": 5,
+    "public_definitions": 0,
+    "private_definitions": 0,
+    "full_definition_bodies": 0,
+    "named_local_instances": 2,
+    "proof_local_instance_bindings": 1,
+    "public_mathematical_theorem": "JainFirst.Pairwise.NativeRelativeContinuationSection.exists_retainedCompact_readout_uniform_bounds",
+    "public_proposition_instances": [
+      "retainedUniformExponent",
+      "retainedUniformFeatureJetProper"
+    ],
+    "private_helpers": [
+      "retained_uniform_compact_map_firstJet",
+      "retained_uniform_reader_fibre_deriv",
+      "retained_uniform_inclusion_eq",
+      "retained_uniform_shifted_vertical_eq",
+      "retained_uniform_shifted_reader_deriv_eq"
+    ],
+    "proof_local_binding": "FiniteDimensional R (Point ->L[R] F), in the ProperSpace proof",
+    "classification_basis": "Both Fact and ProperSpace are Prop classes at the pinned toolchain/dependencies; each named public instance must therefore be a required public theorem head. The generic textual scanner's initial ProperSpace-as-definition guess was explicitly corrected from the primary class declaration.",
+    "generated_origins": "Not predicted. Every emitted owner declaration and stored body must be reconciled by the exhaustive original-contract audit."
+  },
+  "instance_visibility": {
+    "rule": "Pinned Lean SynthInstance excludes private constant instances from exporting header search regardless of whether the instance is proof- or data-valued. These two instances are declared local in an explicitly public section, without private; local controls the attribute scope, not declaration visibility.",
+    "no_private_workaround_or_norm_change": true,
+    "primary_semantics": [
+      {
+        "repository": "leanprover/lean4",
+        "ref": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+        "path": "src/Lean/Elab/PreDefinition/Basic.lean",
+        "bytes": 15686,
+        "sha256": "44501571eeb51e3104469864f568f7fad02f66a5fea9e1ae94b9500fc249cb74",
+        "blob": "e6c592b64d5bc9a76de33518c22f31b56ac340a2"
+      },
+      {
+        "repository": "leanprover-community/mathlib4",
+        "ref": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+        "path": "Mathlib/Basic/Logic/Basic.lean",
+        "bytes": 45344,
+        "sha256": "c624cb92c71d803cfc58d634693f4f63b5b077f3b0b3e4ba0bab7ac4bde922e9",
+        "blob": "18849816900f6c9523cd2ef9d4b40c1f829c53bc"
+      },
+      {
+        "repository": "leanprover/lean4",
+        "ref": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+        "path": "src/Lean/Meta/SynthInstance.lean",
+        "bytes": 69135,
+        "sha256": "d09fa49878c8fa82d7b69fed0783f818cd29c8366ab57a7c39b6a3a25eb40d67",
+        "blob": "43581c3b42a3ad1c9222ddb355f691c73a67f4b6"
+      },
+      {
+        "repo": "leanprover-community/mathlib4",
+        "path": "Mathlib/Topology/MetricSpace/ProperSpace.lean",
+        "ref": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+        "bytes": 6932,
+        "sha256": "4cf4d819700fa2053f9be5fb2b34fb8f088d58403c5dc5a6d4ff9c31d2070a7b",
+        "blob": "be0907a885c981fc0b20b3f058ee0ad1e3c1bb47",
+        "git_blob_equal": true
+      }
+    ],
+    "headers_complete_and_unchanged": true
+  },
+  "primary_inputs": [
+    {
+      "path": "JainFirst/Analysis/RegionalReadoutJets.lean",
+      "ref": "5ff8e4b0e27da44a0a147ed3616de62ec55fe62c",
+      "bytes": 14909,
+      "sha256": "a4fd6db12a10b2cd9125d5e6358b0078d744aeb0d4f04d0a0aac51637e6c266d",
+      "blob": "bb6f6f06a9360c78a9463a12ff5582ef9e4790c3",
+      "matches": true
+    },
+    {
+      "path": "JainFirst/Unconditional/ContinuationBreakingFrames/Interfaces.lean",
+      "ref": "45d00a0e0cefcfea5cf6035dda0264f8a481bb1c",
+      "bytes": 38746,
+      "sha256": "04f4bdb0a04c9dc6ab9d2c74dd3386af1197c75d10a0d850a31817c57d85aeee",
+      "blob": "211f77a8006aa61664a9e69bfe470d4b260bb789",
+      "matches": true
+    },
+    {
+      "path": "JainFirst/Floer/V4/PairExistence/CompactFiberDerivative.lean",
+      "ref": "5ff8e4b0e27da44a0a147ed3616de62ec55fe62c",
+      "bytes": 6001,
+      "sha256": "09e11a45ae413acee780d969f027db5c453f8df8c6baac5bd8a7e30f4de0b31b",
+      "blob": "6d8ea24eef4b77515581e48c875278e8e5e57630",
+      "matches": true
+    },
+    {
+      "path": "JainFirst/Unconditional/CylindricalRegularity/Conjugacy/TubeResidual.lean",
+      "ref": "45d00a0e0cefcfea5cf6035dda0264f8a481bb1c",
+      "bytes": 26096,
+      "sha256": "7225c05d0dad83e475896dae0a16d69551a6ef2972828958ee47be918b076b48",
+      "blob": "9968e734efc8577a397609b507403069741ed4d0",
+      "matches": true
+    },
+    {
+      "path": "JainFirst/Unconditional/CylindricalRegularity/Conjugacy/TubeSmooth.lean",
+      "ref": "45d00a0e0cefcfea5cf6035dda0264f8a481bb1c",
+      "bytes": 7495,
+      "sha256": "f0d5a96c3c623530ec77f946efb4d09d78f793e650c8a54ec3675057514e49a8",
+      "blob": "2459566d82934842ffbb09933265d39a2d2bedc6",
+      "matches": true
+    },
+    {
+      "path": "JainFirst/Pairwise/NativeSelectedContinuationSectionCoefficients.lean",
+      "ref": "5ff8e4b0e27da44a0a147ed3616de62ec55fe62c",
+      "bytes": 16335,
+      "sha256": "3721632355ad97d85af365833a7f89c29d5fae15cda96126ebced0402632b9f3",
+      "blob": "a514e6d7f0a94d34ce2722ad795bbdde9c8cc751",
+      "matches": true
+    },
+    {
+      "path": "docs/research/continuation-readout-retention-6e96/retained-compact-offcentre-covariance-candidate/JainFirst/Pairwise/NativeRetainedCompactOffCentreCovariance.lean",
+      "ref": "060e5d4a48bdf7f896ce28453f9138ceea383187",
+      "bytes": 31054,
+      "sha256": "fe1ed7f6f583e3eaf814bac2034e5e858ca66b700699e4a578d772427113874e",
+      "blob": "d8409f2290eabf529430a34bd3dc673112156908",
+      "matches": true
+    },
+    {
+      "path": "JainFirst/Pairwise/NativeRelativeContinuationSectionCompactReadout.lean",
+      "ref": "45d00a0e0cefcfea5cf6035dda0264f8a481bb1c",
+      "bytes": 15873,
+      "sha256": "ce97ac475f3778e750e657421ac54a3afa0a863ffa35b69ff8bbf9668f7eb619",
+      "blob": "de1fea7715af8b45fe6160f69f54ab747bbf17f9",
+      "matches": true
+    }
+  ],
+  "additional_pinned_api_checks": [
+    {
+      "repository": "gexahedron/unit-vector-flows-lean",
+      "ref": "ffb7b137f159e4f1660dc8c8b0a0b7422484a747",
+      "path": "JainFirst/Pairwise/CobordismFixedBoundaryAmbientLeftInverse.lean",
+      "bytes": 6991,
+      "sha256": "92c7bd01571ce259641a077d8a807567717feed6800fdd707c6c726542e55f8b",
+      "blob": "c2ca5b076d94d7df9248a962cf60188c1fe54422"
+    },
+    {
+      "repo": "gexahedron/unit-vector-flows-lean",
+      "path": "JainFirst/Analysis/BoundedOpenComposition.lean",
+      "ref": "ffb7b137f159e4f1660dc8c8b0a0b7422484a747",
+      "bytes": 4176,
+      "sha256": "121bd4b5f77de382092fc41578fcb448a696fe512b3104cb4855c1fb615dc8ea",
+      "blob": "6a9f479dcb62ca47881365c1498be91e97ba2c19",
+      "git_blob_equal": true
+    },
+    {
+      "repo": "gexahedron/unit-vector-flows-lean",
+      "path": "JainFirst/Floer/StripDomain.lean",
+      "ref": "ffb7b137f159e4f1660dc8c8b0a0b7422484a747",
+      "bytes": 2554,
+      "sha256": "838141116f23eb85b7ba97d6c3c346008fd9a7091818b65c5b822a1e88d22b93",
+      "blob": "62cb92abf9466078052440dff701bfe872ce5452",
+      "git_blob_equal": true
+    },
+    {
+      "repo": "gexahedron/unit-vector-flows-lean",
+      "path": "JainFirst/Native/StripAnalysis/StripSourceTranslation.lean",
+      "ref": "ffb7b137f159e4f1660dc8c8b0a0b7422484a747",
+      "bytes": 6754,
+      "sha256": "5487925a5b7364c0102fa8159e4be7196f11d0a9ede567c30fdaaff9dfe4d470",
+      "blob": "db5526ca6bf1e4c101d4e8b8ccc0e618aab4fdad",
+      "git_blob_equal": true
+    },
+    {
+      "repo": "gexahedron/unit-vector-flows-lean",
+      "path": "JainFirst/Unconditional/ContinuationBreakingFrames/Restored.lean",
+      "ref": "ffb7b137f159e4f1660dc8c8b0a0b7422484a747",
+      "bytes": 18958,
+      "sha256": "19df4ecf4166be8ee4665e7de7d646772e1d966a239697529016a0ab71826d05",
+      "blob": "5d489532d8173c861b5a837d5986624fb11a2282",
+      "git_blob_equal": true
+    },
+    {
+      "repo": "leanprover-community/mathlib4",
+      "path": "Mathlib/Topology/MetricSpace/ProperSpace.lean",
+      "ref": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+      "bytes": 6932,
+      "sha256": "4cf4d819700fa2053f9be5fb2b34fb8f088d58403c5dc5a6d4ff9c31d2070a7b",
+      "blob": "be0907a885c981fc0b20b3f058ee0ad1e3c1bb47",
+      "git_blob_equal": true
+    },
+    {
+      "path": "Mathlib/Analysis/Normed/Operator/Prod.lean",
+      "ref": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+      "repository": "leanprover-community/mathlib4",
+      "bytes": 7342,
+      "sha256": "ee2b24b9d9fb4882358e3baa6f49b52731ccc775ed309708ebfe0d6df3b0b0b6",
+      "blob": "7cd6d5bfe8cd6e11bec25f62a50b71ead379eb00"
+    },
+    {
+      "path": "Mathlib/Analysis/Calculus/FDeriv/Add.lean",
+      "ref": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+      "repository": "leanprover-community/mathlib4",
+      "bytes": 36536,
+      "sha256": "86be6346861130e39c34d477b5936ee8198bdb4eeb1796633d5dc6a938bf0efd",
+      "blob": "214c5e9bcb7bcdb6e137e9871b0ad2deb28e6dda"
+    },
+    {
+      "path": "Mathlib/Analysis/Calculus/ContDiff/Defs.lean",
+      "ref": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+      "repository": "leanprover-community/mathlib4",
+      "bytes": 64696,
+      "sha256": "9456d037f62f55a47370838f885d9055a14541c982a46d7059262493c9294c27",
+      "blob": "426212fb975cd2e4d445e2112ee533229bb94c83"
+    },
+    {
+      "repository": "TauCetiProject/TauCeti",
+      "ref": "aa3cfad1274c06cff25f2b58848498b3c3f68d0f",
+      "path": "TauCeti/Geometry/Manifold/SmoothEmbedding/Basic.lean",
+      "bytes": 15090,
+      "sha256": "455b144fc75bdb91f438b4bf890959132b854472f78b144f4c55e66d911e8727",
+      "blob": "04571d35cba8bc9f993177653ebe555aba0345e6"
+    }
+  ],
+  "current_prerequisite_readback": {
+    "ref": "b9ccb0f231ba0e50b730d7dfc50ff08dd13a7855",
+    "scope": "Direct readback only; no transitive source-closure or compiler acceptance is inferred.",
+    "pins": [
+      {
+        "k": "current:JainFirst/Analysis/TubeHamiltonianResidualCovariance.lean",
+        "ref": "b9ccb0f231ba0e50b730d7dfc50ff08dd13a7855",
+        "path": "JainFirst/Analysis/TubeHamiltonianResidualCovariance.lean",
+        "bytes": 11014,
+        "sha256": "242ad38d8819bd08b29f512d6d323e5a7f30173b1161f6da01d3034f7b63aae1",
+        "blob": "f158ed311ef5b257200509bc60c21a5c650fd1e4",
+        "api_blob": "f158ed311ef5b257200509bc60c21a5c650fd1e4"
+      },
+      {
+        "k": "current:JainFirst/Floer/V4/PairExistence/SpatialTubeAmbientPairJet.lean",
+        "ref": "b9ccb0f231ba0e50b730d7dfc50ff08dd13a7855",
+        "path": "JainFirst/Floer/V4/PairExistence/SpatialTubeAmbientPairJet.lean",
+        "bytes": 11788,
+        "sha256": "b6e60d610426ebe7ffc6f982475ad42aae7d3863c2d92b160b7948f73225b7fd",
+        "blob": "0dd337136e037bb0bae426d15124466a82bcb4c9",
+        "api_blob": "0dd337136e037bb0bae426d15124466a82bcb4c9"
+      },
+      {
+        "k": "current:JainFirst/Native/BlockF2FibreFieldTransport.lean",
+        "ref": "b9ccb0f231ba0e50b730d7dfc50ff08dd13a7855",
+        "path": "JainFirst/Native/BlockF2FibreFieldTransport.lean",
+        "bytes": 6127,
+        "sha256": "1c3927e701d025527b8e21616ed8c455a6b06fdae729f19739b0bef98541c02c",
+        "blob": "3916fd09102fa859c96bc5e5f519f082319a9a7f",
+        "api_blob": "3916fd09102fa859c96bc5e5f519f082319a9a7f"
+      }
+    ]
+  },
+  "git_binding": {
+    "four_revision_files_fully_readback": true,
+    "all_api_blob_oids_equal": true,
+    "direct_parent_tree_verified": true,
+    "compare_ahead": 1,
+    "compare_behind": 0,
+    "exact_added_paths": 4,
+    "no_existing_path_modified": true
+  },
+  "remaining": [
+    "Stage this exact revised owner with its unchanged covariance and recovery dependencies.",
+    "Run genuine scoped compilation and exhaustive public/private/type/body/axiom/origin verification without weakening any existing gate.",
+    "Use the actual signed recovery only after preserving the same retained C and proving its local smallness conditions for the fixed physical family.",
+    "Attach true residual decay, same-P coefficient comparison, boundary-plane transport, completed cut maps, original phase and corrected patched columns separately. The action remains Open."
+  ]
+}
