@@ -1,0 +1,68 @@
+{
+  "schema": "moving-uniform-first-compiler-repair-v1",
+  "status": "root-authored source only; independent review and compiler acceptance pending",
+  "parent": "5dbe9aaaebcaa16051dc85b6b47bf03be6245569",
+  "owner": "JainFirst/Native/StripAnalysis/StripDirectionalUniformRightInverse.lean",
+  "old_source": {
+    "bytes": 2694,
+    "sha256": "edd9f0cbffcedade3332f898d260f503e8926b94634ac42774d9a481c99af83a"
+  },
+  "new_source": {
+    "bytes": 2970,
+    "sha256": "db7d1e7763033f53e557f49a2250d2458779e06c06fdc9e2161fa8df96032768"
+  },
+  "actual_failure": {
+    "run": 48753954830,
+    "attempt": 1,
+    "job": 149876459203,
+    "producer": "e7c0b8cf3d6d985bd8e8a49d62c67df91661b1a8",
+    "original_job_bytes": 161592,
+    "original_job_sha256": "e44dcfe20562964bafdcfa6c569019cca9823a8fab0ebaacf33cf878d320506c",
+    "selected_context": {
+      "first_original_line": 939,
+      "last_original_line": 949,
+      "bytes": 608,
+      "sha256": "fbd17bf66011a00223f63a439e73c5c206a11fd7991bd2ab31654a898b32241f",
+      "root_independently_rehashed": true
+    },
+    "observed_progress": "CompactRightInverseBound built10s, then this owner failed before any fresh acceptance."
+  },
+  "exact_edit": {
+    "groups": 1,
+    "positions": 1,
+    "old": "  simpa only [stripJetOperator_directional_eq_sub] using\n    (continuous_const.sub (continuous_id.smul continuous_const) :\n      Continuous (fun α : ℝ ↦\n        stripJetOperator 0 P p A - α • stripGrowingValueL 0 P p))",
+    "new": "  have hBase : Continuous (fun _ : ℝ ↦ stripJetOperator 0 P p A) :=\n    continuous_const\n  have hGrowing : Continuous (fun _ : ℝ ↦ stripGrowingValueL 0 P p) :=\n    continuous_const\n  have hSlope : Continuous (fun α : ℝ ↦ α • stripGrowingValueL 0 P p) :=\n    continuous_id.smul hGrowing\n  have hAffine : Continuous (fun α : ℝ ↦\n      stripJetOperator 0 P p A - α • stripGrowingValueL 0 P p) :=\n    hBase.sub hSlope\n  simpa only [stripJetOperator_directional_eq_sub] using hAffine",
+    "whole_forward_inverse": true
+  },
+  "reasoning": "The original combined Continuous.sub/smul expression leaves unresolved function/operator topology metavariables. Four explicitly typed local continuity proofs fix the already intended functions before combination. They use the same continuous_const, Continuous.smul, Continuous.sub and exact directional affine identity. No definition is unfolded or exposed. Successful elaboration is not asserted before the real retry.",
+  "preserved": {
+    "both_written_theorem_headers": true,
+    "second_theorem_body": true,
+    "same_symbol_planes_p_zero_weight_and_real_slope": true,
+    "no_finite_dimensional_or_extra_complete_space_assumption": true,
+    "original_entire_closed_interval": true,
+    "all_imports_options_instances": true,
+    "audit_parser_manifest_controls": true
+  },
+  "primary": {
+    "repository": "gexahedron/unit-vector-flows-lean",
+    "ref": "d79557c08144c0e9a3b114d245c3c787594a9e0e",
+    "path": "JainFirst/Native/StripAnalysis/StripDirectionalParametrix.lean",
+    "bytes": 9905,
+    "sha256": "c64015220c1841eb93d4f045d800c74394eb10cc7c864c870b0f8cc7a421e1dd",
+    "git_blob": "e5b3cb0b1d3bb61e602a01766dc8615b009fff15",
+    "returned_git_blob": "e5b3cb0b1d3bb61e602a01766dc8615b009fff15",
+    "declarations": [
+      "JainFirst.Native.StripAnalysis.stripJetOperator_directional_eq_sub"
+    ],
+    "inspection": "Complete source read; this theorem explicitly omits finite dimensionality and retains the same trace space.",
+    "url": "https://github.com/gexahedron/unit-vector-flows-lean/blob/d79557c08144c0e9a3b114d245c3c787594a9e0e/JainFirst/Native/StripAnalysis/StripDirectionalParametrix.lean"
+  },
+  "limits": {
+    "native_execution": false,
+    "new_compilation": false,
+    "acceptance": false,
+    "action": "Open",
+    "publication": "Bounded authored source/edit and selected original diagnostics only; no full job/index/incremental/raw audit."
+  }
+}
