@@ -234,6 +234,7 @@ theorem retainedPhysicalGeometry_matrix_firstJetBound
 
 local instance prescribedFrameGaugeFactFour : Fact ((1 : ℝ≥0∞) ≤ 4) := ⟨by norm_num⟩
 
+omit [I₀.Boundaryless] [I₁.Boundaryless] [IsManifold I₀ ∞ N₀] [IsManifold I₁ ∞ N₁] in
 /-- For the actual original component and prescribed certified transport,
 both geometric bounds are derived.  The resulting gauge keeps C, its
 weight, the same component, the same embeddings and every transport

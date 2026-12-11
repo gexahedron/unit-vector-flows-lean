@@ -335,9 +335,10 @@ theorem exists_prescribedTransport_neckAlignment
   let M₀ := M anchor
   have hM₀ (d : D) : M₀ d ∈ SO₃ :=
     Submonoid.mul_mem _ (T.flow.mem d anchor.2)
-      (by simpa only [stripMap] using
-        (T.spliced.Tu d).orthogonal
-          (stripParameter (anchor + (R, 0)).1, chordParameter (anchor + (R, 0)).2))
+      (by
+        simpa only [stripMap] using
+          ((T.spliced.Tu d).orthogonal
+            (stripParameter (anchor + (R, 0)).1, chordParameter (anchor + (R, 0)).2)))
   have hUMatrix (z : Point) (hz : z ∈ Floer.closedStrip) :
       stripMap U.matrix (z + (R, 0)) =
         RotationField.readMap (u.map (mid, mid)) (fun d ↦ M z d * A₀ d) := by
@@ -515,9 +516,10 @@ theorem exists_prescribedTransport_neckAlignment
   let M₀ := M anchor
   have hM₀ (d : D) : M₀ d ∈ SO₃ :=
     Submonoid.mul_mem _ (T.flow.mem d anchor.2)
-      (by simpa only [stripMap] using
-        (T.spliced.Tu d).orthogonal
-          (stripParameter (anchor + (-R, 0)).1, chordParameter (anchor + (-R, 0)).2))
+      (by
+        simpa only [stripMap] using
+          ((T.spliced.Tu d).orthogonal
+            (stripParameter (anchor + (-R, 0)).1, chordParameter (anchor + (-R, 0)).2)))
   have hUMatrix (z : Point) (hz : z ∈ Floer.closedStrip) :
       stripMap U.matrix (z + (-R, 0)) =
         RotationField.readMap (u.map (mid, mid)) (fun d ↦ M z d * A₀ d) := by

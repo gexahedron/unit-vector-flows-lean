@@ -55,7 +55,7 @@ local notation "Point" => ℝ × ℝ
 local notation "R²" => EuclideanSpace ℝ (Fin 2)
 local notation "μStrip" => (volume.restrict Floer.openStrip : Measure Point)
 
-private local instance prescribedCompletedFactFour : Fact ((1 : ℝ≥0∞) ≤ 4) :=
+local instance prescribedCompletedFactFour : Fact ((1 : ℝ≥0∞) ≤ 4) :=
   ⟨by norm_num⟩
 
 /-- Use the original finite-feature normed structures. -/
@@ -91,7 +91,6 @@ variable {E H M : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {form : SmoothTwoForm I M} {δ : ℝ}
   {planes : Bool → ℝ → Submodule ℝ E}
 
-omit [IsManifold I ∞ M] in
 /-- At zero displacement the full continuation jet is the full pair jet
 for the literal autonomous datum. The Hamiltonian is not set to zero. -/
 private theorem autonomous_zeroJet_readback
@@ -192,15 +191,18 @@ theorem exists_retainedCompact_zeroState_coefficient
   have hZeroDerivative (z : Point) (_hz : z ∈ Floer.closedStrip) :
       ‖fderivWithin ℝ (fun _ : Point ↦ (0 : Fibre)) Floer.closedStrip z‖ ≤ 0 := by
     rw [fderivWithin_const_apply, norm_zero]
+  have hBackground :
+      closure (range P.reference.background) ⊆ P.reference.backgroundDomain := by
+    simpa only [boundedCompositionDomain, Set.mem_setOf_eq] using P.reference.background_mem
   obtain ⟨M, hM⟩ := exists_spatialCoefficientFirstJet_lp
     P.reference.background P.reference.backgroundDomain P.reference.backgroundDomain_open
-    P.reference.tube.radius P.reference.background_mem G F hG hF
+    P.reference.tube.radius hBackground G F hG hF
     (0 : Point →ᵇ Fibre) contDiffOn_const hMargin 0 le_rfl hZeroDerivative
   have hp : p₀ ∈ compactNeckNeighborhood p₀.1 := by
     change p₀.1 ∈ Ioo (p₀.1 - 1) (p₀.1 + 1)
     constructor <;> linarith
-  have h0 : (0 : Fibre) ∈ ball 0 P.reference.tube.radius :=
-    mem_ball_zero_iff.mpr P.reference.tube.radius_pos
+  have h0 : (0 : Fibre) ∈ ball 0 P.reference.tube.radius := by
+    simpa only [mem_ball_zero_iff, norm_zero] using P.reference.tube.radius_pos
   have hRaw : ∀ᵐ z ∂μStrip, ∀ j : Fibre × Fibre × Fibre,
       M z j = j.2.1 +
         P.reference.tube.continuationPrincipalInFrame
@@ -344,7 +346,8 @@ theorem exists_retainedCompact_prescribedTransport_operator
       _ = forward.toFun z (M z j) := congrArg (forward.toFun z) (hMz j).symm
   have hFactor : stripJetOperator δ Q 4 N =
       t.toContinuousLinearMap.comp (P.linearization.comp e.symm.toContinuousLinearMap) := by
-    simpa only [N, hOperator, ht, heInv] using
+    rw [ht, heInv]
+    exact hOperator ▸
       stripJetOperator_transportedSymbol δ P.reference.planes Q 4 forward reverse M
   have hFredholm : P.linearization.IsFredholm →
       (stripJetOperator δ Q 4 N).IsFredholm ∧
@@ -361,7 +364,7 @@ theorem exists_retainedCompact_prescribedTransport_operator
       Surjective (stripJetOperator δ Q 4 N) ↔ Surjective P.linearization := by
     have h := surjective_stripJetOperator_iff_of_fibreGauge
       δ hδ P.reference.planes Q 4 forward reverse hBAae hABae M N hIntertwines
-    simpa only [hOperator] using h
+    exact hOperator ▸ h
   exact ⟨M, S, forward, reverse, e, t, hOperator, hMGeometry,
     hMap, hFrame, hEnds, hSides, hForward, hReverse,
     he, heInv, ht, htInv, hBA, hAB, hNGeometry, hFactor, hFredholm, hSurjective⟩

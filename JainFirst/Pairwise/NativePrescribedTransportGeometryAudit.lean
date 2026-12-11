@@ -21,12 +21,12 @@ import Lean
 
 The seven frozen implementation owners contain eighteen written public theorems,
 four public definitions, eight private theorem helpers and six explicitly named
-local instance commands. Pinned Lean instance elaboration makes the two public
-Fact instances theorem heads, the private Fact instance a private theorem head,
-and the three private NormedSpace instances private definition heads.
+local instance commands. Pinned Lean instance elaboration makes the three public
+Fact instances theorem heads and the three private NormedSpace instances
+private definition heads.
 
-Accordingly this audit requires twenty public theorem types, four public
-definition types and bodies, nine private theorem types, and three private
+Accordingly this audit requires twenty-one public theorem types, four public
+definition types and bodies, eight private theorem types, and three private
 definition types and bodies. All actual declarations, stored bodies, recursor
 rules, safety flags and recursive axioms are checked by their compiler origin.
 No generated declaration count or generated name is predicted.
@@ -75,6 +75,7 @@ run_cmd do
     (`JainFirst.Native.StripAnalysis.StripFibreMap.transportedSymbol_eq_geometricJet, `JainFirst.Native.StripAnalysis.FibreGaugeTransportedSymbol, "theorem"),
     (`JainFirst.Native.StripAnalysis.stripJetOperator_transportedSymbol, `JainFirst.Native.StripAnalysis.FibreGaugeTransportedSymbol, "theorem"),
     (`JainFirst.Native.StripAnalysis.fredholm_index_stripJetOperator_of_exact_fibreGauge, `JainFirst.Native.StripAnalysis.ExactFibreGaugeFredholm, "theorem"),
+    (`JainFirst.Unconditional.ContinuationBreakingFrames.prescribedCompletedFactFour, `JainFirst.Pairwise.NativePrescribedTransportCompletedOperator, "theorem"),
     (`JainFirst.Unconditional.ContinuationBreakingFrames.exists_retainedCompact_zeroState_coefficient, `JainFirst.Pairwise.NativePrescribedTransportCompletedOperator, "theorem"),
     (`JainFirst.Unconditional.ContinuationBreakingFrames.exists_retainedCompact_prescribedTransport_operator, `JainFirst.Pairwise.NativePrescribedTransportCompletedOperator, "theorem")]
   let contractDefinitions : Array Name := #[`JainFirst.Pairwise.ambientFrameChange, `JainFirst.Pairwise.ambientFrameFibreMap, `JainFirst.Unconditional.ContinuationBreakingFrames.ChordRotationFlow.prescribedPhysicalRotationField, `JainFirst.Native.StripAnalysis.StripFibreMap.transportedSymbol]
@@ -86,20 +87,19 @@ run_cmd do
     (`JainFirst.Unconditional.ContinuationBreakingFrames.ambientAnchor_changes, `JainFirst.Pairwise.NativePrescribedTransportNeckAlignment, "theorem"),
     (`JainFirst.Unconditional.ContinuationBreakingFrames.rotationReadout_change_leftFactor, `JainFirst.Pairwise.NativePrescribedTransportNeckAlignment, "theorem"),
     (`JainFirst.Unconditional.ContinuationBreakingFrames.prescribedPhysicalFrame_matrix_strip, `JainFirst.Pairwise.NativePrescribedTransportNeckAlignment, "theorem"),
-    (`JainFirst.Unconditional.ContinuationBreakingFrames.prescribedCompletedFactFour, `JainFirst.Pairwise.NativePrescribedTransportCompletedOperator, "theorem"),
     (`JainFirst.Unconditional.ContinuationBreakingFrames.prescribedCompletedJetNormedSpace, `JainFirst.Pairwise.NativePrescribedTransportCompletedOperator, "definition"),
     (`JainFirst.Unconditional.ContinuationBreakingFrames.prescribedCompletedJetFibreNormedSpace, `JainFirst.Pairwise.NativePrescribedTransportCompletedOperator, "definition"),
     (`JainFirst.Unconditional.ContinuationBreakingFrames.prescribedCompletedStateNormedSpace, `JainFirst.Pairwise.NativePrescribedTransportCompletedOperator, "definition"),
     (`JainFirst.Unconditional.ContinuationBreakingFrames.autonomous_zeroJet_readback, `JainFirst.Pairwise.NativePrescribedTransportCompletedOperator, "theorem")]
   let privateContractDefinitions : Array Name := #[`JainFirst.Unconditional.ContinuationBreakingFrames.prescribedCompletedJetNormedSpace, `JainFirst.Unconditional.ContinuationBreakingFrames.prescribedCompletedJetFibreNormedSpace, `JainFirst.Unconditional.ContinuationBreakingFrames.prescribedCompletedStateNormedSpace]
   let structureContracts : Array (Name × Name × Array Name × Array Name) := #[]
-  unless owners.size == 7 && required.size == 24 && contractDefinitions.size == 4 &&
-      requiredPrivate.size == 12 && privateContractDefinitions.size == 3 &&
+  unless owners.size == 7 && required.size == 25 && contractDefinitions.size == 4 &&
+      requiredPrivate.size == 11 && privateContractDefinitions.size == 3 &&
       structureContracts.size == 0 &&
-      (required.filter (fun row ↦ row.2.2 == "theorem")).size == 20 &&
+      (required.filter (fun row ↦ row.2.2 == "theorem")).size == 21 &&
       (required.filter (fun row ↦ row.2.2 == "definition")).size == 4 &&
       (required.filter (fun row ↦ row.2.2 == "inductive")).size == 0 &&
-      (requiredPrivate.filter (fun row ↦ row.2.2 == "theorem")).size == 9 &&
+      (requiredPrivate.filter (fun row ↦ row.2.2 == "theorem")).size == 8 &&
       (requiredPrivate.filter (fun row ↦ row.2.2 == "definition")).size == 3 do
     throwError "Prescribed transport geometry source inventory changed"
   let kindOf : ConstantInfo → String := fun info ↦ match info with
@@ -301,7 +301,7 @@ run_cmd do
   let mut resolvedPrivate : Array Name := #[]
   let mut printedPrivateBodies : Array Name := #[]
   -- Each private contract is resolved ONLY inside its own actual-owner bucket.
-  -- Nine private theorem contracts and three private definition contracts are resolved;
+  -- Eight private theorem contracts and three private definition contracts are resolved;
   -- every other actual origin is still checked exhaustively.
   for (userName, owner, expectedKind) in requiredPrivate do
     if seenPrivateUsers.contains userName then

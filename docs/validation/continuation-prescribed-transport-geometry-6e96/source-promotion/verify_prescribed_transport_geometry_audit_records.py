@@ -12,7 +12,7 @@ import hashlib
 import json
 import re
 
-AUDIT_SHA256 = 'bf0de1a9df6bdb122af6fdd1498a5cdd655ad388972263bc97f5a4e50202abab'
+AUDIT_SHA256 = '95818c99e456a69a9743cdf0312c29787c7f0ac4db30f9250e96600e00714bd1'
 ALLOWED = {'propext', 'Classical.choice', 'Quot.sound'}
 PREFIX = 'PRESCRIBED_TRANSPORT_GEOMETRY_'
 TAGS = ['PUBLIC', 'PRIVATE', 'CONTRACT', 'STRUCTURE', 'STRUCTURE_CTOR',
@@ -67,11 +67,11 @@ def inventory(source):
     require(source.count('  let privateContractDefinitions : Array Name := #[`JainFirst.Unconditional.ContinuationBreakingFrames.prescribedCompletedJetNormedSpace, `JainFirst.Unconditional.ContinuationBreakingFrames.prescribedCompletedJetFibreNormedSpace, `JainFirst.Unconditional.ContinuationBreakingFrames.prescribedCompletedStateNormedSpace]\n') == 1 and
             source.count('  let structureContracts : Array (Name × Name × Array Name × Array Name) := #[]\n') == 1,
             'Unexpected private-definition or structure contract inventory')
-    require(len(owners) == len(set(owners)) == 7 and len(public) == 24 and len(private) == 12,
+    require(len(owners) == len(set(owners)) == 7 and len(public) == 25 and len(private) == 11,
             'Explicit source inventory size differs')
-    require(Counter(r['kind'] for r in public.values()) == {'theorem': 20, 'definition': 4},
+    require(Counter(r['kind'] for r in public.values()) == {'theorem': 21, 'definition': 4},
             'Public source kinds differ')
-    require(Counter(r['kind'] for r in private.values()) == {'theorem': 9, 'definition': 3},
+    require(Counter(r['kind'] for r in private.values()) == {'theorem': 8, 'definition': 3},
             'Private source kinds differ')
     require(public_bodies == [
         'JainFirst.Pairwise.ambientFrameChange',
@@ -92,7 +92,6 @@ def inventory(source):
         'JainFirst.Unconditional.ContinuationBreakingFrames.ambientAnchor_changes': {'module': 'JainFirst.Pairwise.NativePrescribedTransportNeckAlignment', 'kind': 'theorem'},
         'JainFirst.Unconditional.ContinuationBreakingFrames.rotationReadout_change_leftFactor': {'module': 'JainFirst.Pairwise.NativePrescribedTransportNeckAlignment', 'kind': 'theorem'},
         'JainFirst.Unconditional.ContinuationBreakingFrames.prescribedPhysicalFrame_matrix_strip': {'module': 'JainFirst.Pairwise.NativePrescribedTransportNeckAlignment', 'kind': 'theorem'},
-        'JainFirst.Unconditional.ContinuationBreakingFrames.prescribedCompletedFactFour': {'module': 'JainFirst.Pairwise.NativePrescribedTransportCompletedOperator', 'kind': 'theorem'},
         'JainFirst.Unconditional.ContinuationBreakingFrames.prescribedCompletedJetNormedSpace': {'module': 'JainFirst.Pairwise.NativePrescribedTransportCompletedOperator', 'kind': 'definition'},
         'JainFirst.Unconditional.ContinuationBreakingFrames.prescribedCompletedJetFibreNormedSpace': {'module': 'JainFirst.Pairwise.NativePrescribedTransportCompletedOperator', 'kind': 'definition'},
         'JainFirst.Unconditional.ContinuationBreakingFrames.prescribedCompletedStateNormedSpace': {'module': 'JainFirst.Pairwise.NativePrescribedTransportCompletedOperator', 'kind': 'definition'},
