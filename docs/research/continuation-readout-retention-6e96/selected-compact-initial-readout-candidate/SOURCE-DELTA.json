@@ -1,0 +1,94 @@
+{
+  "status": "exact source transformation from historical f969; not compiler evidence",
+  "historical_source": {
+    "ref": "f9691f0cf20b22a9636b25900da09c86de7cd0a0",
+    "path": "docs/research/continuation-readout-retention-6e96/selection-candidate/JainFirst/Pairwise/NativeSelectedContinuationRegularityReadoutCompactSelected.lean",
+    "bytes": 18637,
+    "lines": 336,
+    "sha256": "5c121bbbe3f6508866db91760b543395b148dc2c4b347c8b2f68328f04204851",
+    "git_blob": "06a5ea9d792a46e3962df4ba8a38090b891d786f"
+  },
+  "new_source": {
+    "bytes": 20680,
+    "lines": 368,
+    "sha256": "5429ef6a1afea9bb1ce11d1c3e67a0d8387ec21f8296c4855805610fdc8ea034",
+    "git_blob": "587597e7b77bdb45d0783a1bcdb0b6801f40874a"
+  },
+  "substitutions": {
+    "oldImports": "public import JainFirst.Pairwise.NativeSelectedContinuationRegularityReadoutIncoming\n",
+    "newImports": "public import JainFirst.Pairwise.NativeSelectedContinuationOrdinaryToIncomingReadoutSelection\nimport all JainFirst.Pairwise.NativeSelectedContinuationOrdinaryToIncomingReadoutSelection\n",
+    "oldDoc": "/-!\n# Same-witness readout family adapter\n\nUNCOMPILED SOURCE CANDIDATE. Outside production and active contribution manifests.\nDerived from the original API at 12c328d9fde7d002071c04dbacc8672493899ad8.\nEvery geometry property belongs to the same existential regularity chart and state.\nNo family, endpoint, weight, selected member, or parameter is replaced.\nNo parameter-selection call is introduced.\n\n\n# Regularity with the actual retained compact end members\n\nThe compact endpoints here are the literal data `Q.data p i`, with their\nselected complex structures and unchanged original Hamiltonians. The packet's\nmember spectral and rate witnesses supply the two physical end operators and\nthe full end jets of every continuation solution at its original weight.\n\nThe complete native carriers include different end-family parameters on the\nsame original fixed pair, and both ordinary/selected-incoming directions.\nFiniteness is read from the same `EndMembers` witness. No end datum is replaced\nby its seed after a regular end tuple has been selected.\n-/\n",
+    "newDoc": "/-!\n# Initial readout selection for the actual selected compact members\n\nUNCOMPILED research source. This owner adapts the frozen f969 selected-compact\nfamily proofs to the production APIs at main 5ceb6c9. It reuses the f0ca initial\nnamed-chart factory through a direct import-all instead of copying that\nconstruction or importing the entire historical family-wrapper chain.\n\nBoth supplied Q.data parameters, the original packet weight, actual boundary\nbranes, full endpoint paths and continuation family stay fixed. The same\nchart/readout property enters Sard before parameter selection and remains\nwith the final arbitrary C/x witness. No weak selected witness is enriched,\nand no second parameter or replacement endpoint member is chosen here.\n-/\n",
+    "helper": "/-- Shared initial construction for the literal compact trace branes.\nThe caller supplies the actual endpoint spectra and all-parameter end jets;\nthe readout certificate is constructed on C before property-preserving Sard. -/\nprivate theorem selectedCompact_initialResidual\n    (i : Finset E × Bool)\n    {Pminus Pplus : StripData (sphereProductForm (Dart E))}\n    (K : CompactContinuationFamily Pminus Pplus)\n    {input : HamiltonianChord Pplus G.vertexConstraint (Y i).support}\n    {output : HamiltonianChord Pminus G.vertexConstraint (Y i).support}\n    {δ gapPlus gapMinus : ℝ}\n    (hWeightPlus : AdmissibleWeight δ gapPlus)\n    (hWeightMinus : AdmissibleWeight δ gapMinus)\n    (hSpecPlus : EndSpectralRealization Pplus X (Y i) (chordFlow Pplus 0) input gapPlus)\n    (hSpecMinus : EndSpectralRealization Pminus X (Y i) (chordFlow Pminus 0) output gapMinus)\n    (hAllEnd : ∀ c (u : ContinuationStrip (K.family.data c)\n      (fun _ ↦ G.vertexConstraint) (fun _ ↦ (Y i).support) input.val output.val),\n      ContinuationStripFullEndJets u δ) :\n    ∀ᶠ c in residual Λ,\n      ∀ u : ContinuationStrip (K.family.data c) (fun _ ↦ G.vertexConstraint)\n        (fun _ ↦ (Y i).support) input.val output.val,\n        NativeRegularAtWithChart (Z := Jet) K.family δ (fun _ ↦ G.vertexConstraint)\n          (fun _ ↦ (Y i).support) (fun _ ↦ X) (fun _ ↦ Y i)\n          input.val output.val\n            (fun C ↦ Nonempty (ChartReadoutGeometry incl C)) (c,u.map) := by\n  let _ : (X).model.Boundaryless :=\n    inferInstanceAs (ModelWithCorners.pi (fun _ : V ↦ 𝓘(ℝ, Fin 3 → ℝ))).Boundaryless\n  let _ : IsManifold (X).model ∞ (X).carrier := (Floer.V4.graphBranes_valid G φ _).1\n  let _ : (Y i).model.Boundaryless := inferInstanceAs (nativeStageModel i.1).Boundaryless\n  let _ : IsManifold (Y i).model ∞ (Y i).carrier :=\n    (nativeTraceEndStageBrane_valid hR small edge i).1\n  apply residual_nativeRegularAtWithChart_of_retainedCharts\n    (fun C ↦ Nonempty (ChartReadoutGeometry incl C))\n  intro c u\n  exact ordinaryIncoming_initial_namedChart X (Y i)\n    (Floer.V4.graphBranes_valid G φ _).2.1\n    (nativeTraceEndStageBrane_valid hR small edge i).2.1\n    K.family c (graphBranes_support G φ Floer.V2.Label.vertex) rfl\n    u hWeightPlus hWeightMinus hSpecPlus hSpecMinus (hAllEnd c u) hAllEnd\n\n",
+    "callOld": "residual_compactTraceEndPhysical_regular_withReadoutGeometry G φ edge hR small",
+    "callNew": "selectedCompact_initialResidual G φ edge (hR := hR)",
+    "callCount": 3,
+    "fullReverse": true
+  },
+  "reverse_recovers_all_historical_bytes": true,
+  "current_production_erasure_checks": [
+    {
+      "name": "SelectedCompactFamilyRegularWithReadout",
+      "exact_after_geometry_erasure": true,
+      "old_bytes": 728,
+      "current_bytes": 647,
+      "current_sha256": "d2bcb7fe0b44ae4c10dcb30eb015399854343fac157be36878f30709f4ebaa5a"
+    },
+    {
+      "name": "OrdinaryToSelectedIncomingFamilyRegularWithReadout",
+      "exact_after_geometry_erasure": true,
+      "old_bytes": 614,
+      "current_bytes": 533,
+      "current_sha256": "a721d503253df6ac0871084cf2d3a658cc39ef606606f5d1742aba483c16cf55"
+    },
+    {
+      "name": "SelectedIncomingToOrdinaryFamilyRegularWithReadout",
+      "exact_after_geometry_erasure": true,
+      "old_bytes": 614,
+      "current_bytes": 533,
+      "current_sha256": "ddd52e5ba63894e3d2292dce827a91830bb37fb7fcb6db25d4b6bf078d7d7fdf"
+    },
+    {
+      "name": "residual_selectedCompactFixedPair_regular_withReadoutGeometry",
+      "exact_after_geometry_erasure": true,
+      "old_bytes": 1790,
+      "current_bytes": 1678,
+      "current_sha256": "c2c38dc8e7be6e70b58ab7a3f07902ca26e2c64100905750217b37f91fb26343"
+    },
+    {
+      "name": "residual_ordinaryToSelectedIncomingFixedPair_regular_withReadoutGeometry",
+      "exact_after_geometry_erasure": true,
+      "old_bytes": 2078,
+      "current_bytes": 1966,
+      "current_sha256": "3aa3663e50625d145c8e0f36a2bd9e3ea67a820152cf6de05b9bef73b0be5ad8"
+    },
+    {
+      "name": "residual_selectedIncomingToOrdinaryFixedPair_regular_withReadoutGeometry",
+      "exact_after_geometry_erasure": true,
+      "old_bytes": 2069,
+      "current_bytes": 1957,
+      "current_sha256": "28d0e2cb1e7be6de92e802b7945f9c9e030a12c05ed30194d3c52f2559a20b16"
+    },
+    {
+      "name": "residual_SelectedCompactFamilyRegularWithReadout",
+      "exact_after_geometry_erasure": true,
+      "old_bytes": 1128,
+      "current_bytes": 1086,
+      "current_sha256": "ef5c1cb6667cf76162b37f888893a75ba1c077e0535e7fa7471f8ae116bda1b3"
+    },
+    {
+      "name": "residual_OrdinaryToSelectedIncomingFamilyRegularWithReadout",
+      "exact_after_geometry_erasure": true,
+      "old_bytes": 973,
+      "current_bytes": 931,
+      "current_sha256": "855f4f3b925bca57371422fa9c79a46bd1af8cab8c4485384a27de9adfa82ef1"
+    },
+    {
+      "name": "residual_SelectedIncomingToOrdinaryFamilyRegularWithReadout",
+      "exact_after_geometry_erasure": true,
+      "old_bytes": 973,
+      "current_bytes": 931,
+      "current_sha256": "a1562a0c8471dfbfc90225236360440f3b8576bafbb7a627182b8052c74257e8"
+    }
+  ]
+}
