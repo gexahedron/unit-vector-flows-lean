@@ -3,13 +3,13 @@ name: Original cylindrical directional validation from authenticated portable pr
 # Prepared from the failed central producer's preserved checkpoint; it supplies progress.
 # Activation remains a separate reviewed step.
 # The workflow commit is the orchestration producer. Checkout/plan and fresh
-# proof evidence identify the immutable cdc5211 source explicitly.
+# proof evidence identify the immutable 7271c1d source explicitly.
 # The exact central portable producer is authenticated before unchanged restore.
 # Terminal conclusions and archive measurements are pinned to the original completed records.
 # Pinned proof controllers and fresh gates are unchanged; progress grants no acceptance.
 on:
   push:
-    branches: ['validation/continuation-original-cylindrical-directional-6e96']
+    branches: ['validation/continuation-original-cylindrical-directional-repair1-6e96']
 
 permissions:
   contents: read
@@ -30,14 +30,14 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 'cdc521106baeafee358887912fb117771f082a5a'
-          fetch-depth: 2
+          ref: '7271c1d17b0f91810d5ff93eed3e5f8b83171700'
+          fetch-depth: 3
           persist-credentials: false
       - name: Verify the immutable proof checkout
         shell: bash
         run: |
-          test "$(git rev-parse HEAD)" = 'cdc521106baeafee358887912fb117771f082a5a'
-          test "$(git rev-parse HEAD^)" = '5ceb6c9142e135eea4224b002142c639a39c1206'
+          test "$(git rev-parse HEAD)" = '7271c1d17b0f91810d5ff93eed3e5f8b83171700'
+          test "$(git rev-parse HEAD^)" = 'cdc521106baeafee358887912fb117771f082a5a'
           git diff --exit-code
       - uses: actions/setup-python@v5
         with:
@@ -280,7 +280,7 @@ jobs:
           producers = [json.loads(p.read_text())["source_commit"] for p in Path(".lean-ci/runs").glob("*/plan.json")]
           assert producers and set(producers) == {"5cdc32f0f225d0a49e8c075f48a25482bbd55143"}
           plan = json.loads(Path(".lean-ci/plan.json").read_text())
-          assert plan["source_commit"] == "cdc521106baeafee358887912fb117771f082a5a"
+          assert plan["source_commit"] == "7271c1d17b0f91810d5ff93eed3e5f8b83171700"
           assert plan["roots"] == ["JainFirst.Pairwise.NativeCylindricalOriginalDirectionalAudit","JainFirst.Pairwise.NativeCylindricalOriginalDirectionalFredholm","JainFirst.Pairwise.NativeCylindricalOriginalSpectralEnds","JainFirst.Pairwise.NativeSelectedCylindricalDirectionalWitness","JainFirst.Pairwise.NativeSelectedCylindricalOriginalDirectional"]
           assert plan["audits"] == ["JainFirst.Pairwise.NativeCylindricalOriginalDirectionalAudit"]
           print("Restored exact portable producer and five-root consumer plan verified.")
@@ -316,12 +316,12 @@ jobs:
           python3 - <<'PYRECORDS'
           import hashlib, json, os, subprocess
           from pathlib import Path
-          source = "cdc521106baeafee358887912fb117771f082a5a"
+          source = "7271c1d17b0f91810d5ff93eed3e5f8b83171700"
           audit = "JainFirst.Pairwise.NativeCylindricalOriginalDirectionalAudit"
           expected = {
               "JainFirst.Pairwise.NativeCylindricalOriginalDirectionalAudit": "29f9b720433b445488e76c242f1cd8c33c156d35c57debe3e48140c6e2e497b6",
-              "JainFirst.Pairwise.NativeCylindricalOriginalDirectionalFredholm": "2cee9fe7dc3d757078eb21884a38b37fca3e1175d6b116f538cec94bd71efd4a",
-              "JainFirst.Pairwise.NativeCylindricalOriginalSpectralEnds": "f0b19b300eed90a4614078cb8f23814bbef0408c8936a861acc3bb2a2b04f99b",
+              "JainFirst.Pairwise.NativeCylindricalOriginalDirectionalFredholm": "99a202976b3ab44b72ae3726a6e891609ffc1f2e6a493899f057ffc5556c6573",
+              "JainFirst.Pairwise.NativeCylindricalOriginalSpectralEnds": "52a4c9abd1ecee5a987e941894e43b73c3fbda894f7ea97916b0384006cb10f6",
               "JainFirst.Pairwise.NativeSelectedCylindricalDirectionalWitness": "07f1c7623df775555a8f6ef80a4910efa43e51bf04a58f2d9fc858501064c25d",
               "JainFirst.Pairwise.NativeSelectedCylindricalOriginalDirectional": "e8a90273ccfbdbd5dd3388c2bbc8b0ded4461d7d9b0cde71e72fa20a44fe0cf6"
           }
