@@ -1,0 +1,128 @@
+{
+  "schema": "relative-fredholm-offline-decoder-independent-review/v1",
+  "verdict": "accepted for bounded byte reconstruction only; no mathematical or runtime evidence acceptance",
+  "reviewer": "build_environment",
+  "source": {
+    "commit": "d33e7f6289e52c3177b14f1934d8ad86c55769bf",
+    "sole_parent": "898a8225f4e8de89e8f091da928815b45788493f",
+    "tree": "4bb2d67fe477fd4c29b72c8de72d2962641c8b07",
+    "exact_added_files": 4,
+    "decoder": {
+      "git_blob": "1770e4af4aec72af7a1e2bcdc449802c432fcffb",
+      "bytes": 8033,
+      "sha256": "4fc96fe86d310966ba7bcb95d29b4e95060d4c8f8d0fac28166b58065faf0dbe"
+    },
+    "tests": {
+      "git_blob": "6484d8f58d4ff530d5cbc72240d5b4cb5ec07e90",
+      "bytes": 6068,
+      "sha256": "05dfec971160118cd45e05730251ec8e42efbd4d616416d2569ea56812fae18f"
+    },
+    "readme": {
+      "git_blob": "37aa8b7893f7d0c8cdfb51df680f4332892dcd43",
+      "bytes": 2701,
+      "sha256": "461f905d92841b2cabd2f2ff00a91096b2f46b537347c096a0d2456d8874014c"
+    },
+    "author_test_receipt": {
+      "git_blob": "63ebd66e7dfadc40170e6abdce35da295372e27d",
+      "bytes": 1724,
+      "sha256": "37c3dd9e97f622dce58c58fca894c71da899be96a3f3181be49088c196a1daf8"
+    }
+  },
+  "exporter": {
+    "commit": "01dbf67fd829a42d4cc73a33e9241d8b45a38ee9",
+    "path": "tools/lean/relative_parameter_fredholm_readback_23c584.py",
+    "git_blob": "8c4908991ebc40036267a5d6b955f06c31ce4043",
+    "bytes": 5605,
+    "sha256": "eb627b453daa125a8664c56b7a85780f71f0f52865bc9283c2ad54acb4e8ee0a"
+  },
+  "trusted_hash_helper": {
+    "commit": "dd9b7baf6de208c77a4c7f8bb02ad607566ca54f",
+    "path": "docs/validation/relative-continuation-fredholm-23c584/offline-code-mode-hash-helpers.js",
+    "git_blob": "bdc3f27de0ae4fa7d6df14240ffe76c07f776bfb",
+    "bytes": 3133,
+    "sha256": "7796b60866b5e965f7adb796a90e8ac5ceb081b6a14c933b80d0ce6f7d432b4b"
+  },
+  "source_checks": [
+    {
+      "check": "Exact scope and identities",
+      "result": "Four remotely fetched added files and sole proof parent match; every fetched body independently recomputes its Git blob and SHA256."
+    },
+    {
+      "check": "Exporter compatibility",
+      "result": "BEGIN/CHUNK/END tag names, exact field sets, schema, pending-review label, sorted compact ASCII JSON, 8192-byte chunks, original-file hashes, and end chunk count match the exact reviewed exporter."
+    },
+    {
+      "check": "Canonical frame parsing",
+      "result": "Optional exact GitHub timestamps and unrelated log lines are handled without modifying payload bytes. Canonical reserialization rejects duplicate keys or alternate JSON spellings; extra valid sessions or unexpected parsed framing fail."
+    },
+    {
+      "check": "Path and manifest binding",
+      "result": "Each selected ASCII relative path is canonical and unique; traversal/absolute/empty components are rejected. BEGIN and END contain identical schema/request/metadata/files/export-byte/acceptance fields. Known request, metadata and complete selection can be required by the caller."
+    },
+    {
+      "check": "Content reconstruction",
+      "result": "Chunks must follow manifest file order, start at the exact next offset, use min(8192, remaining) bytes, match canonical base64 and their SHA256, and cover every selected interval. The total chunk count and exported byte count must agree."
+    },
+    {
+      "check": "Complete files and partial ranges",
+      "result": "Whole-file rows recompute the original-file SHA256 immediately. Partial rows stay marked partial. Assembly requires one exact path/length/hash identity, contiguous full coverage with no overlap/gap and a final whole-file SHA256 before returning text."
+    },
+    {
+      "check": "UTF-8",
+      "result": "Strict scalar decoding rejects invalid leads/continuations, truncation, overlong encodings, surrogate scalars and values above U+10FFFF. Split multibyte sequences are decoded only after whole-file assembly; no replacement or normalization occurs."
+    },
+    {
+      "check": "Bounds and failure behavior",
+      "result": "Limits remain 64 rows, 4 MiB selected raw bytes, 90 MiB per original file and 8192 bytes per chunk, plus a 16 MiB input log. Violations and inconsistent framing/hash/ranges throw; no truncation or partial-success path marks a file complete."
+    },
+    {
+      "check": "Acceptance separation",
+      "result": "The decoder has no filesystem, network, Lean, publisher, or receiver-control calls. Its mathematical_acceptance result is always false; bootstrap hashes remain observations until bound to the authenticated provider and reconstructed receiver inventory."
+    }
+  ],
+  "independent_execution": {
+    "passed": 23,
+    "results": [
+      "known hash and base64 vectors",
+      "whole UTF-8 file with exact timestamps",
+      "empty complete file",
+      "missing begin",
+      "missing end",
+      "duplicate begin",
+      "missing chunk",
+      "duplicate chunk",
+      "reordered chunks",
+      "changed chunk hash",
+      "changed bytes with old chunk digest",
+      "complete file digest checked",
+      "end identity mismatch",
+      "external request pin mismatch",
+      "external metadata pin mismatch",
+      "unsafe range path",
+      "wrong end chunk count",
+      "wrong whole-file flag",
+      "duplicate JSON keys rejected",
+      "noncanonical base64 rejected",
+      "invalid UTF-8 rejected without replacement",
+      "partial fragments preserve split Unicode and need complete assembly",
+      "multiple complete sessions rejected as one export"
+    ],
+    "tests_are_transport_only": true,
+    "execution": "Independent code-mode V8 invocation of the exact retrieved source bodies",
+    "observed_at": "2026-12-11T00:49:29.807Z",
+    "no_filesystem_network_lean": true,
+    "author_result_names_and_count_match": true,
+    "source_bodies_executed_exactly": true,
+    "actual_receiver_output_used": false,
+    "native_python_exporter_tests_executed": false,
+    "native_receiver_tests_executed": false
+  },
+  "boundaries": [
+    "The 23 tests use synthetic transport fixtures; they do not test or confer proof acceptance.",
+    "The decoder deliberately accepts the current receiver's ASCII paths, which is a stricter path subset than the Python exporter.",
+    "Provider authentication, exact reviewed request binding and complete receiver verification/inventory consistency must be checked externally before mathematical review.",
+    "Initial observed metadata hashes must be checked against reconstructed metadata and the authenticated provider; optional expected arguments must be supplied once those identities are known.",
+    "The exporter's eight native tests and the receiver's own tests remain separate required execution gates.",
+    "No actual receiver output, source theorem, CI controller, workflow activation, or accepted publisher was changed in this review."
+  ]
+}
