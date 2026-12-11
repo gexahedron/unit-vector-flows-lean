@@ -1,0 +1,22 @@
+--- a/JainFirst/Unconditional/ContinuationClassLocalConstancy/Consumer.lean
++++ b/JainFirst/Unconditional/ContinuationClassLocalConstancy/Consumer.lean
+@@ -1,6 +1,7 @@
+ module
+ 
+ public import JainFirst.Unconditional.ContinuationClassLocalConstancy.Main
++public import JainFirst.Unconditional.ContinuationClassLocalConstancy.InitialReadoutConsumer
+ 
+ /-!
+ # Independent consumers of the original continuation-class action
+@@ -127,10 +128,8 @@
+     {B : Set Λ} (hB : IsOpen B) (hne : B.Nonempty) :
+     ∃ c ∈ B, (∀ i, PaperFamilyRegular hQ W ordinaryAxes F aL (problems i) δ c) ∧
+       (∀ i, PaperClassLocallyConstant hQ W ordinaryAxes F aL (problems i) c) := by
+-  obtain ⟨c, hc, hRegular⟩ := exists_oneParameter_for_paperContinuations_mem_open
++  exact exists_original_regular_parameter_with_class_constancy_from_initialReadout
+     hQ W ordinaryAxes F aL hWeight problems hB hne
+-  exact ⟨c, hc, hRegular,
+-    same_selected_parameter_has_localConstant_classes hQ W ordinaryAxes F aL problems hRegular⟩
+ 
+ local notation "Target" => JainFirst.Pairwise.NativeCylindricalBroken.Characters.CylindricalTarget edge
+ local notation "RD" => RemainingDart edge
