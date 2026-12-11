@@ -32,59 +32,16 @@ public import JainFirst.Pairwise.NativeRelativeContinuationSectionCompactOperato
 import all JainFirst.Pairwise.NativeRelativeContinuationSectionCompactOperatorCoefficients
 public import JainFirst.Unconditional.RelativeContinuationFredholm.Compact
 import all JainFirst.Unconditional.RelativeContinuationFredholm.Compact
+import all JainFirst.Unconditional.RelativeContinuationFredholm.RawSectionAudit
 import Lean
 
 /-! Exhaustive actual-origin audit, including unchanged reused compact
 dependencies and all private/generated declarations. Each recursive axiom
 must be one of Lean's three standard axioms. The terminal theorem's exact
-elaborated type is emitted for independent original-contract review. -/
+elaborated type is emitted as a lossless, round-trip-checked expression DAG
+for independent original-contract review. -/
 
 open Lean Elab Command
-
-/-- Explicit post-order tasks for the original indentation-erasure operation. -/
-private inductive CompactFredholmAuditEraseTask where
-  | visit (format : Std.Format)
-  | append
-  | group (behavior : Std.Format.FlattenBehavior)
-  | tag (value : Nat)
-
-/-- Preserve every original constructor and child order except `nest`.
-The worklist avoids recursive traversal; malformed reconstruction fails closed. -/
-private def compactFredholmAuditEraseIndent (format : Std.Format) :
-    Except String Std.Format := Id.run do
-  let mut tasks : List CompactFredholmAuditEraseTask := [.visit format]
-  let mut values : List Std.Format := []
-  while !tasks.isEmpty do
-    let task :: rest := tasks
-      | return .error "Indentation erasure has an empty active task stack"
-    tasks := rest
-    match task with
-    | .visit current =>
-        match current with
-        | .nil => values := .nil :: values
-        | .line => values := .line :: values
-        | .align force => values := .align force :: values
-        | .text text => values := .text text :: values
-        | .nest _ inner => tasks := .visit inner :: tasks
-        | .append left right =>
-            tasks := .visit left :: .visit right :: .append :: tasks
-        | .group inner behavior => tasks := .visit inner :: .group behavior :: tasks
-        | .tag value inner => tasks := .visit inner :: .tag value :: tasks
-    | .append =>
-        let right :: left :: rest := values
-          | return .error "Indentation erasure append reconstruction underflow"
-        values := .append left right :: rest
-    | .group behavior =>
-        let inner :: rest := values
-          | return .error "Indentation erasure group reconstruction underflow"
-        values := .group inner behavior :: rest
-    | .tag value =>
-        let inner :: rest := values
-          | return .error "Indentation erasure tag reconstruction underflow"
-        values := .tag value inner :: rest
-  match values with
-  | [result] => return .ok result
-  | _ => return .error "Indentation erasure did not produce exactly one result"
 
 run_cmd do
   -- Open the Linux process descriptor directly: Lean isolates ordinary stdout streams.
@@ -156,10 +113,8 @@ run_cmd do
           | throwError "Compact terminal head is not a theorem"
         if info.type.hasSorry || info.type.hasMVar || info.type.hasFVar then
           throwError "Compact terminal type is not closed and sorry-free"
-        let format ← match compactFredholmAuditEraseIndent (repr info.type) with
-          | .ok format => pure format
-          | .error message => throwError "{message}"
-        stdout.putStrLn s!"RELATIVE_COMPACT_FREDHOLM_TYPE {format.pretty}"
+        let renderedType ← JainFirst.Unconditional.RelativeContinuationFredholm.AuditExpr.encodeClosedExpr info.type
+        stdout.putStrLn s!"RELATIVE_COMPACT_FREDHOLM_TYPE {renderedType}"
         stdout.flush
         foundRequired := true
     total := total + names.size

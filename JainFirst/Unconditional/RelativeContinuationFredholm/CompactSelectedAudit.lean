@@ -2,6 +2,7 @@ module
 
 public import JainFirst.Unconditional.RelativeContinuationFredholm.CompactSelected
 import all JainFirst.Unconditional.RelativeContinuationFredholm.CompactSelected
+import all JainFirst.Unconditional.RelativeContinuationFredholm.RawSectionAudit
 import Lean
 
 /-!
@@ -10,7 +11,8 @@ import Lean
 All five required public heads must originate in the implementation
 module with the required declaration kind. Every actual-origin declaration,
 including private/generated declarations, is recursively checked for
-axioms. Complete closed types are printed for independent contract review.
+axioms. Complete closed types use the lossless, round-trip-checked expression DAG
+for independent contract review, retaining every constructor and payload.
 -/
 
 open Lean Elab Command
@@ -22,6 +24,7 @@ set_option pp.proofs true
 set_option maxHeartbeats 2400000
 
 run_cmd do
+  let stdout ← IO.FS.Handle.mk "/dev/stdout" .append
   let env ← getEnv
   let fullEnv := env.setExporting false
   let publicEnv := env.setExporting true
@@ -75,16 +78,7 @@ run_cmd do
         throwError m!"Unexpected recursive compact-selected axiom in {name}: {axiomName}"
       unless observedAxioms.contains axiomName do
         observedAxioms := observedAxioms.push axiomName
-    let renderedType ← liftTermElabM do
-      withOptions (fun opts =>
-          let opts := opts.setBool `pp.deepTerms true
-          let opts := opts.set `pp.maxSteps (1000000 : Nat)
-          let opts := opts.setBool `pp.proofs true
-          let opts := opts.setBool `pp.funBinderTypes true
-          opts.setBool `pp.letVarTypes true) do
-        return (← Meta.ppExpr info.type).pretty (width := 1000000)
-    if renderedType.contains '⋯' then
-      throwError m!"Incomplete compact-selected type rendering: {name}"
+    let renderedType ← JainFirst.Unconditional.RelativeContinuationFredholm.AuditExpr.encodeClosedExpr info.type
     let row := Json.mkObj [
       ("name", toJson name.toString),
       ("module", toJson owner.toString),
@@ -96,7 +90,8 @@ run_cmd do
       ("type_fingerprint", toJson ((hash info.type).toNat)),
       ("type", toJson renderedType),
       ("axioms", toJson ((axioms.qsort Name.quickLt).map Name.toString))]
-    logInfo m!"RELATIVE_COMPACT_SELECTED_DECLARATION {row.compress}"
+    stdout.putStrLn s!"RELATIVE_COMPACT_SELECTED_DECLARATION {row.compress}"
+    stdout.flush
   let summary := Json.mkObj [
     ("module", toJson owner.toString),
     ("declarations", toJson names.size),
@@ -105,5 +100,6 @@ run_cmd do
     ("required_public", toJson required.size),
     ("allowed_axioms", toJson (allowed.map Name.toString)),
     ("distinct_axioms", toJson ((observedAxioms.qsort Name.quickLt).map Name.toString))]
-  logInfo m!"RELATIVE_COMPACT_SELECTED_ORIGIN {summary.compress}"
+  stdout.putStrLn s!"RELATIVE_COMPACT_SELECTED_ORIGIN {summary.compress}"
+  stdout.flush
 
