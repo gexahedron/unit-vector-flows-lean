@@ -126,7 +126,8 @@ theorem CompactOriginalSignedRootCleanBands.nearest_root_probe_limit_of_endpoint
       rcases (hF k z).1 hz with hZ | ⟨j,hj⟩
       · exact hz0 hZ
       have hj' : points k j = some v := by
-        simpa only [z,compact_boundary_physical_offset_involutive top] using hj
+        exact hj.trans (congrArg (fun w : ℂ ↦ some w)
+          (compact_boundary_physical_offset_involutive top v))
       have hRole := (hSources k j).refine (hτ.comp hκ)
       rw [hj'] at hRole
       cases hRole with

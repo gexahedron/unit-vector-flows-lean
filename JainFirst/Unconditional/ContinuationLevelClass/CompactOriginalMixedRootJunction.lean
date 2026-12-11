@@ -111,7 +111,10 @@ theorem CompactActualForestPacking.exists_boundary_sphere_root_junction_clock
       hWin root.2.property hFilled hEnergy
   have hSigned' (z : ℂ) : z ∈ Zsigned ↔
       compactBoundaryPhysicalOffset top z+(if top then Complex.I else -Complex.I) ∈ Zphys := by
-    simpa only [compactMixedBoundaryOffsetEmbedding] using hSigned z
+    have hz := hSigned z
+    change z ∈ Zsigned ↔
+      (if top then Complex.I else -Complex.I)+compactBoundaryPhysicalOffset top z ∈ Zphys at hz
+    simpa only [add_comm] using hz
   refine ⟨sel,hSel,hOriginal,?_⟩
   intro τ hτ probe rad hRad hAt hStrip hOutside hClosest
   let distance (n : ℕ) := dist (probe n) ((P).center inner (sel (τ n)))

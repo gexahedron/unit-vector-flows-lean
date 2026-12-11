@@ -162,6 +162,7 @@ theorem compact_actual_mixed_parent_wide_nearest_probe_subsequence
       ((actual.shapes.anchors.anchor inner).1.comp hClock.tendsto_atTop)
   have hClearLocal : ∀ᶠ n in atTop,d (eta n) = cylindricalSphereClearance top (localCentre n) := by
     filter_upwards [hEta.tendsto_atTop.eventually hClear] with n hn
+    change d (eta n) = cylindricalSphereClearance top (P.center inner (clock n)) at hn
     cases top <;> simpa [localCentre,cylindricalSphereClearance] using hn
   have hCentre (n : ℕ) : (shift (clock n):ℂ)+localCentre n = P.center inner (clock n) := by
     dsimp [localCentre]
@@ -273,7 +274,9 @@ theorem compact_actual_mixed_parent_wide_nearest_probe_subsequence
         P.center inner (sel n))/(radius (extra n):ℂ)
     rw [add_comm (shift (sel n):ℂ) (LInv (boundarySourceAffine top q (c (extra n))))]
   have hSigned' (z : ℂ) : z ∈ F ↔ compactBoundaryPhysicalOffset top z+(0:ℂ) ∈ F₀ := by
-    simpa only [compactMixedBoundaryOffsetEmbedding,zero_add,add_zero] using hSigned z
+    have hz := hSigned z
+    change z ∈ F ↔ (0:ℂ)+compactBoundaryPhysicalOffset top z ∈ F₀ at hz
+    simpa only [zero_add,add_zero] using hz
   have hLimit := original_mixed_parent_projected_true_sources_probe_limit
     P inner parent forest hNearest hParent sel hSel shift top hq (radius ∘ extra)
     (fun n ↦ hRadius (extra n)) (hInner.comp hExtra.tendsto_atTop)

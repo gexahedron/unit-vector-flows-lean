@@ -78,7 +78,7 @@ theorem ParentExteriorJunctions.refine
     {forest : MatchedNativeBubbleForest A.packing roots} {σ : ℕ → ℕ}
     (h : A.ParentExteriorJunctions forest σ) (ν : ℕ → ℕ) (hν : StrictMono ν) :
     A.ParentExteriorJunctions forest (σ ∘ ν) := by
-  intro parent q hSite τ hτ z rad hAt hDomain hGrow hSlow hOutside
+  intro parent q hSite τ hτ z rad hAt hDomain hGrow hSlow _physical hOutside
   exact h parent q hSite (ν ∘ τ) (hν.comp hτ) z rad
     hAt hDomain hGrow hSlow hOutside
 
