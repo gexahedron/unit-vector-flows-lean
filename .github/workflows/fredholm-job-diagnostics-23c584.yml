@@ -30,20 +30,20 @@ jobs:
           
           REPOSITORY = "gexahedron/unit-vector-flows-lean"
           REPOSITORY_ID = 1477884363
-          RUN_ID = 48684330548
+          RUN_ID = 48696852128
           ATTEMPT = 1
-          JOB_ID = 149643021473
-          SOURCE = "e627232d6c13abebf4d5d03aef6feb030b3bc585"
-          PROOF_PARENT = "898a8225f4e8de89e8f091da928815b45788493f"
+          JOB_ID = 149686138968
+          SOURCE = "a1d5d8eeb9c57cfc1bbf33697a0355c5d53b63e7"
+          PROOF_PARENT = "5c2b6c836dd548fc1d7125d48ca10e27bcd769c8"
           WORKFLOW = ".github/workflows/relative-parameter-fredholm-validation-23c584.yml"
-          WORKFLOW_BLOB = "60e0bfca2f297e217b139526cd9b42b33204423f"
+          WORKFLOW_BLOB = "1352154baed7398e12b55faa535185ede0fa9d5d"
           WORKFLOW_ID = 448439328
-          ARTIFACT_ID = 16474828417
-          ARTIFACT_BYTES = 16200
-          ARTIFACT_SHA256 = "dc281fb0ba0726c12e710fcc92bb126aae097cc9f4084794ce675bad4114a541"
+          ARTIFACT_ID = 16481262923
+          ARTIFACT_BYTES = 122353
+          ARTIFACT_SHA256 = "2ec3b8bd73d0394f294c5e671ba9c8da1d43f15ab0fa8a9ad84da08ed5b51d7e"
           PACK_ARCHIVE = "/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lean-ci/checkpoint.tar.gz"
-          CHECKPOINT_ARTIFACT = {"id": 16475730738, "bytes": 3992297054,
-              "sha256": "fc328412db9bf4c7ac6cbc1e45cb2c3b5e1ff323755ab2e84023205e097af436"}
+          CHECKPOINT_ARTIFACT = {"id": 16482064346, "bytes": 4006743620,
+              "sha256": "70c7fa4de67fadd31ec61f37cfe8d3c95eaf4059bc792ae28d5e11cebd481bde"}
           MAX_INCREMENTAL = 128 * 1024**2
           MAX_STREAM = 256 * 1024**2
           MAX_CAPTURE = 1024**2
@@ -119,7 +119,7 @@ jobs:
               assert report["schema"] == "jain-current-diagnostics-23c584-v1"
               assert report["source_commit"] == SOURCE
               assert report["github_run_id"] == str(RUN_ID) and report["github_run_attempt"] == str(ATTEMPT)
-              assert report["build_step_outcome"] == "failure"
+              assert report["build_step_outcome"] == "success"
               assert isinstance(report["current_run"], str) and report["current_run"].isdigit()
               assert set(report["files_sha256"]) == set(bodies) - {"diagnostics.json"}
               for name, binding in report["files_sha256"].items():
@@ -128,9 +128,9 @@ jobs:
               # Exact expected bytes from the unchanged serializers and independently
               # reviewed source/manifest bindings; verified here against the packet.
               assert hashlib.sha256(bodies["requested-plan.json"]).hexdigest() == (
-                  "e5381267ccfd3b5e1fc6d165bafd6b12d11fb5c00a85d8d0d6a40e24c826e6f8")
+                  "f2a223440d0d165477b1d65934b4776996107de36539e8e046cb48203871d98b")
               assert hashlib.sha256(bodies["source-identity.json"]).hexdigest() == (
-                  "5d736fc13aeace341f9a4968f563ea5d6c8c9ccaa1a5ba5ca9c87563dc9a013f")
+                  "bba8b3859519410d42322e6cae1278b605aa9a394c741f2c97cd9f888aa36491")
               plan = json.loads(bodies["requested-plan.json"])
               assert json.loads(bodies["plan.json"]) == plan
               identity = json.loads(bodies["source-identity.json"])
@@ -141,8 +141,8 @@ jobs:
               assert plan["base"] is None and plan["comparison_base"] is None
               assert plan["changed_paths"] == [] and plan["whole_project"] is False
               summary = json.loads(bodies["summary.json"])
-              assert summary["plan"] == plan and summary["status"] == "failed"
-              assert summary["acceptance"] == "none" and summary["exit_code"] != 0
+              assert summary["plan"] == plan and summary["status"] == "strict-roots-passed-review-required"
+              assert summary["acceptance"] == "none" and summary["exit_code"] == 0
               logs = [entry for entry in report["logs"] if entry["path"] == "incremental.log"]
               assert len(logs) == 1
               receipt = logs[0]
@@ -455,9 +455,9 @@ jobs:
           assert commit["sha"] == SOURCE
           assert [p["sha"] for p in commit["parents"]] == [PROOF_PARENT]
           assert workflow_source["path"] == WORKFLOW and workflow_source["sha"] == WORKFLOW_BLOB
-          assert run["conclusion"] == job["conclusion"] == "failure"
+          assert run["conclusion"] == job["conclusion"] == "success"
           steps = {step["name"]: step["conclusion"] for step in job["steps"]}
-          assert steps["Incremental build and scoped fresh checks"] == "failure"
+          assert steps["Incremental build and scoped fresh checks"] == "success"
           for name in ["Verify the exact proof parent and owned source blobs",
                        "Plan exactly the owned contribution", "Restore authenticated failed-build dependency progress",
                        "Collect bounded current receipts, errors, and warnings",
