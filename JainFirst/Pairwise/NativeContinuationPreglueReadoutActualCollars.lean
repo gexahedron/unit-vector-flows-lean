@@ -98,6 +98,7 @@ private theorem negative_componentPoint_from_central
   rw [hMap]
   exact ((T.preglue_at.at_length R hR).central z hz hCentral).symm
 
+omit [FiniteDimensional ℝ Amb] in
 /-- The original framed centre equals the same represented continuation
 component on the literal negative central region. The component is not shifted. -/
 theorem negative_framedCentre_eq_component_on_central
@@ -254,6 +255,7 @@ private theorem positive_componentPoint_from_central
   rw [hMap]
   exact ((T.preglue_at.at_length R hR).central z hz hCentral).symm
 
+omit [FiniteDimensional ℝ Amb] in
 /-- The original framed centre equals the same represented continuation
 component on the literal positive central region. The component is not shifted. -/
 theorem positive_framedCentre_eq_component_on_central

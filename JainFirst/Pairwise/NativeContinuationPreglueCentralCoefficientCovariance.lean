@@ -71,6 +71,7 @@ variable {K : ContinuationData form}
   {lowerBrane upperBrane : ChordInterval → BraneData I M}
   {input output : C(ChordInterval, M)}
 
+omit [FiniteDimensional ℝ Amb] [I.Boundaryless] in
 /-- The literal fixed preglue coefficients use the same point-frozen
 Hamiltonian calculation. No equation for the centre is needed here. -/
 private theorem preglueCoefficientFirstJet_eq_pointFrozen
@@ -103,7 +104,7 @@ private theorem preglueCoefficientFirstJet_eq_pointFrozen
   have h := W.tube.spatialCoefficientFirstJet_eq_shiftedPairFirstJet
     (pointFrozenStripData K z) (fun _ : Point ↦ (0 : E)) z
     A.principal A.zeroth q hG hF hPG hPF j
-  simpa only [fderivWithin_const_apply, ContinuousLinearMap.zero_apply] using h
+  simpa only [fderivWithin_const_apply, zero_apply] using h
 
 variable {D₀ : ContinuationData form} {Pminus Pplus : StripData form}
   {O Kfamily : Set M}
@@ -197,17 +198,23 @@ private theorem componentPreglue_firstJet_covariance_of_germ
     have hFrameW := W.tube.frame_eq_tubeFrame_fullBoundedValue W.tube.zero_mem_region hqC
       (show W.tube.fullBoundedValue (0 : StripW1p δ W.planes 4) q ∈ ball 0 W.tube.radius by
         rw [hZeroCoordinate]; exact hBallW q hqC)
-    simpa only [Fwd, Rev, add_zero, hFrameC, hFrameW, hZeroCoordinate, η]
-      using And.intro hF hR
+    have hPairZero : ((0 : ℝ), (0 : ℝ)) = (0 : Point) := rfl
+    rw [hPairZero, add_zero, hFrameC, hFrameW, hZeroCoordinate] at hF hR
+    simpa only [Fwd, Rev, η] using And.intro hF hR
   have hZeroC : C.tube.shiftedPairResidual ξ Az z 0 = 0 := by
     change C.tube.shiftedPairResidual (C.tube.fullBoundedValue x) Az z 0 = 0
     rw [C.tube.shiftedPairResidual_fullBoundedValue_zero Az hx hz]
     change C.tube.frame x z
       (stripResidual (pointFrozenStripData (family.data a) z) (C.tube.map x) z) = 0
-    rw [pointFrozenStripData_residual, hMap, v.equation z hz, map_zero]
+    have hResidual : continuationNativeResidual (family.data a) v.map z = 0 :=
+      v.equation z hz
+    have hResidualC : continuationNativeResidual (family.data a) (C.tube.map x) z = 0 := by
+      rw [hMap]
+      exact hResidual
+    rw [pointFrozenStripData_residual, hResidualC, map_zero]
   have hZeroW' : W.tube.shiftedPairResidual η Az z 0 = 0 := by
     simp only [SpatialStripTube.shiftedPairResidual, η, fderivWithin_const_apply,
-      ContinuousLinearMap.zero_apply, map_zero, zero_add]
+      zero_apply, map_zero, zero_add]
     rw [pointFrozenStripData_zeroth,
       W.tube.continuationZerothResidualInFrame_eq_framed_origin (family.data a) hz,
       hZeroW, map_zero]
