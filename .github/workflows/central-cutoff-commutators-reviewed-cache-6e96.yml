@@ -3,13 +3,13 @@ name: Central cutoff commutators validation from authenticated portable progress
 # Prepared from the failed central producer's preserved checkpoint; it supplies progress.
 # Activation remains a separate reviewed step.
 # The workflow commit is the orchestration producer. Checkout/plan and fresh
-# proof evidence identify the immutable f61307d source explicitly.
+# proof evidence identify the immutable 7d05e3a source explicitly.
 # The exact central portable producer is authenticated before unchanged restore.
 # Terminal conclusions and archive measurements are pinned to the original completed records.
 # Pinned proof controllers and fresh gates are unchanged; progress grants no acceptance.
 on:
   push:
-    branches: ['validation/continuation-central-cutoff-commutators-repair8-6e96']
+    branches: ['validation/continuation-central-cutoff-commutators-repair9-6e96']
 
 permissions:
   contents: read
@@ -30,14 +30,14 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 'f61307dca5e06457f16390737e426383955f2f88'
-          fetch-depth: 10
+          ref: '7d05e3a259c1c6c90c2f848733f22c1ad2f72386'
+          fetch-depth: 11
           persist-credentials: false
       - name: Verify the immutable proof checkout
         shell: bash
         run: |
-          test "$(git rev-parse HEAD)" = 'f61307dca5e06457f16390737e426383955f2f88'
-          test "$(git rev-parse HEAD^)" = '4b6a3eb2d8c48bff9744ba342401545e35b7362f'
+          test "$(git rev-parse HEAD)" = '7d05e3a259c1c6c90c2f848733f22c1ad2f72386'
+          test "$(git rev-parse HEAD^)" = 'f61307dca5e06457f16390737e426383955f2f88'
           git diff --exit-code
       - uses: actions/setup-python@v5
         with:
@@ -274,7 +274,7 @@ jobs:
           producers = [json.loads(p.read_text())["source_commit"] for p in Path(".lean-ci/runs").glob("*/plan.json")]
           assert producers and set(producers) == {"d3886cba07dc5ef8405519a3cf645fa155d6550c"}
           plan = json.loads(Path(".lean-ci/plan.json").read_text())
-          assert plan["source_commit"] == "f61307dca5e06457f16390737e426383955f2f88"
+          assert plan["source_commit"] == "7d05e3a259c1c6c90c2f848733f22c1ad2f72386"
           assert plan["roots"] == ["JainFirst.Analysis.SpatialCoefficientFirstJetLp","JainFirst.Floer.V4.PairExistence.SpatialTubeHamiltonianLocalIntertwining","JainFirst.Native.StripAnalysis.StripLongitudinalCutoffDefect","JainFirst.Pairwise.NativeContinuationPreglueCentralCoefficientCovariance","JainFirst.Pairwise.NativeContinuationPreglueCentralCoefficientOperators","JainFirst.Pairwise.NativeContinuationPreglueCentralCutoffCommutators","JainFirst.Pairwise.NativeContinuationPreglueCentralCutoffCommutatorsAudit","JainFirst.Pairwise.NativeContinuationPreglueCentralCutoffMaps","JainFirst.Pairwise.NativeContinuationPreglueReadoutActualCollars","JainFirst.Pairwise.NativeContinuationPreglueReadoutRegionalFrame","JainFirst.Pairwise.NativeContinuationPreglueReadoutUniformJets","JainFirst.Pairwise.NativeFramedSectionCentreCoefficient","JainFirst.Pairwise.NativeRetainedContinuationStateCoefficient","JainFirst.Unconditional.ContinuationBreakingSlicedInverse.MovingFrameWeight"]
           assert plan["audits"] == ["JainFirst.Pairwise.NativeContinuationPreglueCentralCutoffCommutatorsAudit"]
           print("Restored exact portable producer and fourteen-root consumer plan verified.")
@@ -310,18 +310,18 @@ jobs:
           python3 - <<'PYRECORDS'
           import hashlib, json, os, subprocess
           from pathlib import Path
-          source = "f61307dca5e06457f16390737e426383955f2f88"
+          source = "7d05e3a259c1c6c90c2f848733f22c1ad2f72386"
           audit = "JainFirst.Pairwise.NativeContinuationPreglueCentralCutoffCommutatorsAudit"
           expected = {
               "JainFirst.Analysis.SpatialCoefficientFirstJetLp": "9a8f3532237e384992e33251650b3a9aebe173dbc4516cdb332c890f78044191",
               "JainFirst.Floer.V4.PairExistence.SpatialTubeHamiltonianLocalIntertwining": "4a4256f45ed6379728817ef1b1053a95d79222a42cabd21eda3eb4ffc9b64fea",
               "JainFirst.Native.StripAnalysis.StripLongitudinalCutoffDefect": "c2c9e8d5dbdd341fe7eb22e7aced584057e94b0db80eb6185ad85b7bca147fb2",
               "JainFirst.Pairwise.NativeContinuationPreglueCentralCoefficientCovariance": "a09875112141f46f02919bef848d26de19ff0a4801459a2ba70ea7a91e5d4606",
-              "JainFirst.Pairwise.NativeContinuationPreglueCentralCoefficientOperators": "6bcda95e67c2112c399bd09ef5b882a7548cd3cea7e3d8615836838ca9aa153d",
+              "JainFirst.Pairwise.NativeContinuationPreglueCentralCoefficientOperators": "0acea732f810d5d1fe68b8955572892dfebcddaa48d2c928070e0f130e0b5278",
               "JainFirst.Pairwise.NativeContinuationPreglueCentralCutoffCommutators": "199295558e9873d921c219f00032f209d834595259aa51b368347937d7527805",
               "JainFirst.Pairwise.NativeContinuationPreglueCentralCutoffCommutatorsAudit": "fd8b5fe7aa738dea83f186b2780547daea3550f1792f23c32853bd5146f8b7c7",
               "JainFirst.Pairwise.NativeContinuationPreglueCentralCutoffMaps": "daf45f982dbccb24fb0bab79e09c2855c5e7b30c5354721d71f8379d74e97c0d",
-              "JainFirst.Pairwise.NativeContinuationPreglueReadoutActualCollars": "b079129e09723bead3b1990c464d79ce64b6544ec805300bd5783c0bca7a9af6",
+              "JainFirst.Pairwise.NativeContinuationPreglueReadoutActualCollars": "bba708fce19f8ffdc2c778ac0b47daac249d49f541bce800179f7497a78327ec",
               "JainFirst.Pairwise.NativeContinuationPreglueReadoutRegionalFrame": "ecf053ede9ce08fb64d3e85c7fb267b1543a6e5b40f7f2fed5351a05e7a5b848",
               "JainFirst.Pairwise.NativeContinuationPreglueReadoutUniformJets": "3eefb1120061f1a60ddd15544ea3a0161dd2ae5e3a303d15f474bd39369082c7",
               "JainFirst.Pairwise.NativeFramedSectionCentreCoefficient": "1d016ea0cfa1918ccfc1963231cdc807eaad0ed5fa5936f0c7a7c4bcc3fe4066",
