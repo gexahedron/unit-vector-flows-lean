@@ -1,0 +1,154 @@
+✔ [22957/22967] Built JainFirst.Pairwise.NativeContinuationPreglueOrdinaryAmbientJet (18s)
+✖ [22959/22967] Building JainFirst.Pairwise.NativeContinuationPreglueOrdinaryResidualCovariance (16s)
+trace: .> LEAN_PATH=/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/Cli/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/batteries/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/Qq/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/aesop/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/importGraph/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/plausible/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/mathlib/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/TauCeti/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/build/lib/lean /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lean-ci/toolchains/46bc52e7df9951794fac271d46a5013a/bin/lean /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/JainFirst/Pairwise/NativeContinuationPreglueOrdinaryResidualCovariance.lean -o /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/build/lib/lean/JainFirst/Pairwise/NativeContinuationPreglueOrdinaryResidualCovariance.olean -i /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/build/lib/lean/JainFirst/Pairwise/NativeContinuationPreglueOrdinaryResidualCovariance.ilean -c /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/build/ir/JainFirst/Pairwise/NativeContinuationPreglueOrdinaryResidualCovariance.c --setup /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/build/ir/JainFirst/Pairwise/NativeContinuationPreglueOrdinaryResidualCovariance.setup.json --json
+error: JainFirst/Pairwise/NativeContinuationPreglueOrdinaryResidualCovariance.lean:114:2: Type mismatch: After simplification, term
+  Eq.symm h
+ has type
+  (mfderiv% ⇑(SmoothEmbedding.ofIsSmoothEmbedding ι ⋯) (W.tube.tube (z, x))) ((W.tube.tube_frame z x hx).symm v) =
+    (fderiv ℝ A.readout (stripMap W.features z, x) ∘SL ContinuousLinearMap.inr ℝ F (D → EuclideanSpace ℝ (Fin 2))) v
+but is expected to have type
+  (mfderiv% ι (W.tube.tube (z + (0, 0), x))) ((W.tube.tube_frame (z + (0, 0)) x hx).symm v) =
+    (fderiv ℝ A.readout (stripMap W.features z, x) ∘SL ContinuousLinearMap.inr ℝ F (D → EuclideanSpace ℝ (Fin 2))) v
+error: JainFirst/Pairwise/NativeContinuationPreglueOrdinaryResidualCovariance.lean:196:11: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  preglueToOrdinaryOffCentreReadout G φ axes u A C W shift ξ z
+in the target expression
+  (mfderiv% ι (C.tube.tube (z + (shift, 0), ξ z))) ((C.tube.tube_frame (z + (shift, 0)) (ξ z) hx).symm ((N z) a)) =
+    (fiberDerivative A.readout (stripMap W.features z, 0)) a
+
+V E F : Type
+inst✝⁵ : Fintype V
+inst✝⁴ : Fintype E
+inst✝³ : DecidableEq E
+inst✝² : NormedAddCommGroup F
+inst✝¹ : NormedSpace ℝ F
+inst✝ : FiniteDimensional ℝ F
+G : Graph V E
+φ : (v : V) → Fin 3 ≃ G.Incident v
+axes : D → Vec3
+P : StripData σ
+stage : Finset E
+i o : mixedStageChord G P stage
+u : Strip P i o
+δ : ℝ
+K : ContinuationData σ
+lower upper : ChordInterval → Set (D → ↑UnitSphere)
+lowerBrane upperBrane : ChordInterval → BraneData Iₛ (D → ↑UnitSphere)
+input output : C(ChordInterval, D → ↑UnitSphere)
+A : FixedCoefficients incl F
+C : CompletedPhysicalSection G φ axes u δ
+centre : C(ChordInterval × ChordInterval, D → ↑UnitSphere)
+W : FramedSectionAt K δ lower upper lowerBrane upperBrane input output A centre
+shift : ℝ
+ξ : ℝ × ℝ → D → EuclideanSpace ℝ (Fin 2)
+z : ℝ × ℝ
+hz : z ∈ openStrip
+hx : ξ z ∈ ball 0 C.tube.radius
+hPoint : C.tube.tube (z + (shift, 0), ξ z) = stripMap centre z
+v : D → EuclideanSpace ℝ (Fin 2)
+M : ℝ × ℝ → (D → EuclideanSpace ℝ (Fin 2)) →L[ℝ] D → EuclideanSpace ℝ (Fin 2) :=
+  ordinaryOffCentreToPreglueReadout G φ axes u A C W shift ξ
+N : ℝ × ℝ → (D → EuclideanSpace ℝ (Fin 2)) →L[ℝ] D → EuclideanSpace ℝ (Fin 2) :=
+  preglueToOrdinaryOffCentreReadout G φ axes u A C W shift ξ
+hzC : z ∈ Floer.closedStrip
+hV₀ : vertical (W.tube.ambientShift ι 0) z 0 = fiberDerivative A.readout (stripMap W.features z, 0)
+hV₁ :
+  vertical (C.tube.ambientShift ι shift) z (ξ z) =
+    fiberDerivative (mixedStageCompatibleCoreSpatialAmbient G φ axes (core u))
+      (mixedStageCompatibleCoreSpatialFeatureMap G axes (core u) C.frame (z + (shift, 0)), ξ z)
+hM :
+  ordinaryOffCentreToPreglueReadout G φ axes u A C W shift ξ z =
+    ↑(W.tube.frame 0 z) ∘SL ↑(C.tube.tube_frame (z + (shift, 0)) (ξ z) hx).symm
+hN :
+  preglueToOrdinaryOffCentreReadout G φ axes u A C W shift ξ z =
+    ↑(C.tube.tube_frame (z + (shift, 0)) (ξ z) hx) ∘SL ↑(W.tube.frame 0 z).symm
+a : D → EuclideanSpace ℝ (Fin 2)
+⊢ (mfderiv% ι (C.tube.tube (z + (shift, 0), ξ z))) ((C.tube.tube_frame (z + (shift, 0)) (ξ z) hx).symm ((N z) a)) =
+    (fiberDerivative A.readout (stripMap W.features z, 0)) a
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    (mfderiv% ι (C.tube.tube (z + (shift, 0), ξ z))) ((C.tube.tube_frame (z + (shift, 0)) (ξ z) hx).symm ((N z) a))
+  has type
+    TangentSpace 𝓘(ℝ, D → Vec3) (ι (C.tube.tube (z + (shift, 0), ξ z)))
+  but is expected to have type
+    D → Vec3
+  in the application
+    Eq ((mfderiv% ι (C.tube.tube (z + (shift, 0), ξ z))) ((C.tube.tube_frame (z + (shift, 0)) (ξ z) hx).symm ((N z) a)))
+error: JainFirst/Pairwise/NativeContinuationPreglueOrdinaryResidualCovariance.lean:259:35: unsolved goals
+V E F : Type
+inst✝⁵ : Fintype V
+inst✝⁴ : Fintype E
+inst✝³ : DecidableEq E
+inst✝² : NormedAddCommGroup F
+inst✝¹ : NormedSpace ℝ F
+inst✝ : FiniteDimensional ℝ F
+G : Graph V E
+φ : (v : V) → Fin 3 ≃ G.Incident v
+axes : D → Vec3
+P : StripData σ
+stage : Finset E
+i o : mixedStageChord G P stage
+u : Strip P i o
+δ : ℝ
+K : ContinuationData σ
+lower upper : ChordInterval → Set (D → ↑UnitSphere)
+lowerBrane upperBrane : ChordInterval → BraneData Iₛ (D → ↑UnitSphere)
+input output : C(ChordInterval, D → ↑UnitSphere)
+A : FixedCoefficients incl F
+C : CompletedPhysicalSection G φ axes u δ
+centre : C(ChordInterval × ChordInterval, D → ↑UnitSphere)
+W : FramedSectionAt K δ lower upper lowerBrane upperBrane input output A centre
+hH : P.hamiltonian = (mixedStageRoundData axes).hamiltonian
+S : Set ℝ
+hExact : K.ExactOnStripData P S
+shift : ℝ
+ξ : ℝ × ℝ → D → EuclideanSpace ℝ (Fin 2)
+z : ℝ × ℝ
+hz : z ∈ openStrip
+hzS : z.1 ∈ S
+hξ : ContDiffAt ℝ ∞ ξ z
+hx : ξ z ∈ ball 0 C.tube.radius
+hGerm : (fun q => C.tube.tube (q + (shift, 0), ξ q)) =ᶠ[𝓝 z] stripMap centre
+j : (D → EuclideanSpace ℝ (Fin 2)) × (D → EuclideanSpace ℝ (Fin 2)) × (D → EuclideanSpace ℝ (Fin 2))
+τ₀ : (ℝ × ℝ) × (D → EuclideanSpace ℝ (Fin 2)) → D → Vec3 := W.tube.ambientShift ι 0
+τ₁ : (ℝ × ℝ) × (D → EuclideanSpace ℝ (Fin 2)) → D → Vec3 := C.tube.ambientShift ι shift
+Jt : ℝ × (D → Vec3) → (D → Vec3) →L[ℝ] D → Vec3 := roundSpatialAmbientStructure D P.complexStructure
+X : ℝ × (D → Vec3) → D → Vec3 := fun q => (spatialAmbientHeightField D axes) q.2
+M : ℝ × ℝ → (D → EuclideanSpace ℝ (Fin 2)) →L[ℝ] D → EuclideanSpace ℝ (Fin 2) :=
+  ordinaryOffCentreToPreglueReadout G φ axes u A C W shift ξ
+N : ℝ × ℝ → (D → EuclideanSpace ℝ (Fin 2)) →L[ℝ] D → EuclideanSpace ℝ (Fin 2) :=
+  preglueToOrdinaryOffCentreReadout G φ axes u A C W shift ξ
+η : ℝ × ℝ → D → EuclideanSpace ℝ (Fin 2) := fun q => j.1 + (q.1 - z.1) • j.2.1 + (q.2 - z.2) • j.2.2
+hη : ContDiff ℝ ∞ η
+hFst : HasFDerivAt (fun q => q.1) (ContinuousLinearMap.fst ℝ ℝ ℝ) z
+hSnd : HasFDerivAt (fun q => q.2) (ContinuousLinearMap.snd ℝ ℝ ℝ) z
+hηD :
+  HasFDerivAt (((fun x => j.1) + fun y => (y.1 - z.1) • j.2.1) + fun y => (y.2 - z.2) • j.2.2)
+    (0 + (ContinuousLinearMap.fst ℝ ℝ ℝ).smulRight j.2.1 + (ContinuousLinearMap.snd ℝ ℝ ℝ).smulRight j.2.2) z
+⊢ (j.1, (fderiv ℝ (fun q => j.1 + (q.1 - z.1) • j.2.1 + (q.2 - z.2) • j.2.2) z) (1, 0),
+      (fderiv ℝ (fun q => j.1 + (q.1 - z.1) • j.2.1 + (q.2 - z.2) • j.2.2) z) (0, 1)) =
+    j
+error: JainFirst/Pairwise/NativeContinuationPreglueOrdinaryResidualCovariance.lean:278:10: Invalid projection: Projection operates on types of the form `C ...` where C is a constant. The expression
+  mem_coefficientDomain_of_tube G φ axes (core u) C.frame C.tube C.compactTube_eq (z + (shift, 0)) (ξ z) hx
+has type
+  (mixedStageCompatibleCoreSpatialCoefficientDomain G φ axes (core u)).1
+    (mixedStageCompatibleCoreSpatialFeatureMap G axes (core u) C.frame (z + (shift, 0)), ξ z)
+which does not have the necessary form.
+warning: JainFirst/Pairwise/NativeContinuationPreglueOrdinaryResidualCovariance.lean:260:20: This simp argument is unused:
+  hηD.fderiv
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [pointJet, η, ContinuousLinearMap.smulRight_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: JainFirst/Pairwise/NativeContinuationPreglueOrdinaryResidualCovariance.lean:260:35: This simp argument is unused:
+  ContinuousLinearMap.smulRight_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [pointJet, hηD.fderiv, η]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Some required targets logged failures:
+- JainFirst.Pairwise.NativeContinuationPreglueOrdinaryResidualCovariance
+error: build failed
