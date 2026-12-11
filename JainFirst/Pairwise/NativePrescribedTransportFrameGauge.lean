@@ -32,7 +32,7 @@ open JainFirst.NativeInterface.V2 JainFirst.Native.StripAnalysis
 open JainFirst.Pairwise.NativeRelativeContinuationSection
 open JainFirst.Unconditional.ContinuationBreakingPreglue
 open JainFirst.Unconditional.ContinuationData JainFirst.Unconditional.ContinuationEndJets
-open JainFirst.Native.Slice.Block (uniqueDiffOn_closedStrip stripFibreJetField)
+open JainFirst.Native.Slice.Block (stripFibreJetField)
 open JainFirst.Unconditional.StageGluing.Frames.Transport
   (rawPt transpose_mul_self_of_mem transpose_mem_of_mem)
 
@@ -92,7 +92,7 @@ def ChordRotationFlow.prescribedPhysicalRotationField
           (F.rot d (mid : ℝ))ᵀ =
         F.rot d z.2 * stripMap (Tu d).matrix z * (F.rot d (mid : ℝ))ᵀ
       rw [show (chordParameter z.2 : ℝ) = z.2 from
-        congrArg Subtype.val (projIcc_of_mem zero_le_one hz)]
+        congrArg Subtype.val (projIcc_of_mem zero_le_one hz), stripMap]
 
 /-- The original certified transports and original map bound give the
 matrix-derivative bound of the prescribed physical frame.  No transport
@@ -111,6 +111,11 @@ theorem ChordRotationFlow.prescribedPhysicalFrame_firstJetBound
       ‖fderivWithin ℝ (stripMap (F.prescribedPhysicalRotationField m Tu).ambientFrame.matrix)
         Floer.closedStrip z‖ ≤ BF := by
   classical
+  have hUnique : UniqueDiffOn ℝ Floer.closedStrip := by
+    have he : Floer.closedStrip = (univ : Set ℝ) ×ˢ Icc (0 : ℝ) 1 :=
+      Set.ext (fun z ↦ by simp [Floer.closedStrip])
+    rw [he]
+    exact uniqueDiffOn_univ.prod uniqueDiffOn_Icc_zero_one
   obtain ⟨Bstraight, hStraight⟩ := F.exists_straight_bound m hm hB
   have hTransport (d : D) : ∃ Bd ≥ (0 : ℝ), ∀ z ∈ Floer.closedStrip,
       ‖fderivWithin ℝ (stripMap (Tu d).matrix) Floer.closedStrip z‖ ≤ Bd := by
@@ -136,7 +141,7 @@ theorem ChordRotationFlow.prescribedPhysicalFrame_firstJetBound
       (L.hasFDerivAt.hasFDerivWithinAt).congr
         (fun w hw ↦ congrArg Subtype.val (projIcc_of_mem zero_le_one hw))
         (congrArg Subtype.val (projIcc_of_mem zero_le_one hz))
-    rw [hD.fderivWithin (uniqueDiffOn_closedStrip z hz)]
+    rw [hD.fderivWithin (hUnique z hz)]
   let RF := F.prescribedPhysicalRotationField m Tu
   have hRot (d : D) : ∃ Cd ≥ (0 : ℝ), ∀ z ∈ Floer.closedStrip,
       ‖fderivWithin ℝ (stripMap (RF.matrix d)) Floer.closedStrip z‖ ≤ Cd := by
@@ -161,7 +166,7 @@ theorem ChordRotationFlow.prescribedPhysicalFrame_firstJetBound
       apply hasFDerivWithinAt_pi.2
       intro d
       exact ((RF.smooth d).differentiableOn (by simp) z hz).hasFDerivWithinAt
-    rw [hp.fderivWithin (uniqueDiffOn_closedStrip z hz)]
+    rw [hp.fderivWithin (hUnique z hz)]
     apply ContinuousLinearMap.opNorm_le_bound _ hSum
     intro v
     rw [pi_norm_le_iff_of_nonneg (mul_nonneg hSum (norm_nonneg _))]
@@ -170,9 +175,11 @@ theorem ChordRotationFlow.prescribedPhysicalFrame_firstJetBound
     exact ((L d).le_opNorm v).trans (mul_le_mul_of_nonneg_right
       ((hRotD d z hz).trans hd) (norm_nonneg _))
   refine ⟨‖RotationField.readMap (m (mid, mid))‖ * sumC,
-    mul_nonneg (norm_nonneg _) hSum, fun z hz ↦ ?_⟩
+    mul_nonneg (ContinuousLinearMap.opNorm_nonneg (RotationField.readMap (m (mid, mid))))
+      hSum, fun z hz ↦ ?_⟩
   exact (RF.norm_fderivWithin_ambientFrame_matrix_le hz).trans
-    (mul_le_mul_of_nonneg_left (hProduct z hz) (norm_nonneg _))
+    (mul_le_mul_of_nonneg_left (hProduct z hz)
+      (ContinuousLinearMap.opNorm_nonneg (RotationField.readMap (m (mid, mid)))))
 
 end Prescribed
 
@@ -200,6 +207,11 @@ theorem retainedPhysicalGeometry_matrix_firstJetBound
     (g : FixedSphereProductReadoutGeometry C) :
     ∃ B ≥ (0 : ℝ), ∀ z ∈ Floer.closedStrip,
       ‖fderivWithin ℝ (stripMap g.ambientFrame.matrix) Floer.closedStrip z‖ ≤ B := by
+  have hUnique : UniqueDiffOn ℝ Floer.closedStrip := by
+    have he : Floer.closedStrip = (univ : Set ℝ) ×ˢ Icc (0 : ℝ) 1 :=
+      Set.ext (fun z ↦ by simp [Floer.closedStrip])
+    rw [he]
+    exact uniqueDiffOn_univ.prod uniqueDiffOn_Icc_zero_one
   obtain ⟨B, hB, hBound⟩ := g.physicalFeature_firstJetBound
   let L : CobordismFixedBoundaryFeatures (D → R²) (D → Vec3) →L[ℝ]
       ((D → R²) →L[ℝ] (D → Vec3)) :=
@@ -211,12 +223,13 @@ theorem retainedPhysicalGeometry_matrix_firstJetBound
     contDiffOn_cobordismFixedBoundary_physicalFeatures
       (cobordismFixedBoundary_sphereProductInclusion D) u.map g.ambientFrame u.smooth
   have hEq : stripMap g.ambientFrame.matrix = L ∘ χ := rfl
-  refine ⟨‖L‖ * B, mul_nonneg (norm_nonneg _) hB, fun z hz ↦ ?_⟩
+  refine ⟨‖L‖ * B, mul_nonneg (ContinuousLinearMap.opNorm_nonneg L) hB,
+    fun z hz ↦ ?_⟩
   have hd := L.hasFDerivAt.comp_hasFDerivWithinAt z
     ((hχ.differentiableOn (by simp) z hz).hasFDerivWithinAt)
-  rw [hEq, hd.fderivWithin (uniqueDiffOn_closedStrip z hz)]
+  rw [hEq, hd.fderivWithin (hUnique z hz)]
   exact (ContinuousLinearMap.opNorm_comp_le _ _).trans
-    (mul_le_mul_of_nonneg_left (hBound z hz) (norm_nonneg _))
+    (mul_le_mul_of_nonneg_left (hBound z hz) (ContinuousLinearMap.opNorm_nonneg L))
 
 local instance prescribedFrameGaugeFactFour : Fact ((1 : ℝ≥0∞) ≤ 4) := ⟨by norm_num⟩
 

@@ -1,0 +1,7 @@
+# Prescribed transport geometry: second compiler repair
+
+This direct child of `6a981a076d15e4f75b30cd0a207fd0969b02f3c1` promotes the exact independently reviewed FrameGauge source from candidate `24fc332acfefe9da8ad5f9dce528fdc11d78e5aa`. It is source-only and awaits genuine compilation and all eight fresh roots with the unchanged exhaustive audit.
+
+The nine edit groups at eleven positions replace an unavailable private uniqueness alias with the existing closed-strip product proof, expose the same stripMap expression in the smoothness goal, and use the actual continuous-linear-map operator norm nonnegativity lemma. Four complete written contracts, the concrete rotation/orthogonality/transport fields and the final theorem body are unchanged. Two paired final-bound normalizations are explicitly documented as consistency edits; no new geometric premise, budget, import or option is introduced.
+
+The exact bounded original failure excerpts and binding are retained alongside the author's repair and the independent source review. PROMOTION.json records every source/control/manifest/parser pin and the copy provenance. Complete original logs, indices, archives and raw audits remain internal. No failed-run receipt invocation or fresh acceptance is claimed. A separate inactive controller will preserve the authenticated a297 checkpoint, original planning base and all validation gates for root review before activation.
