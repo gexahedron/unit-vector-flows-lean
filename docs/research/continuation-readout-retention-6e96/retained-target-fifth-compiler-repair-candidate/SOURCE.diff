@@ -1,0 +1,56 @@
+--- a/JainFirst/Pairwise/NativeCompactAutonomousRetainedFredholm.lean
++++ b/JainFirst/Pairwise/NativeCompactAutonomousRetainedFredholm.lean
+@@ -110,6 +110,25 @@
+     ContMDiffAlmostComplexStructureFamily.ofContMDiff,
+     ContMDiffSection.coeFn_mk, ContMDiffMap.coeFn_mk]
+ 
++/-- Restricting only the radius preserves both actual finite coefficients
++at each point of the smaller ball. Prove this directly for a supplied tube,
++without unfolding a retained readout or its realization witnesses. -/
++private theorem withSmallerRadius_continuationCoefficients
++    {δ : ℝ} {planes : Bool → ℝ → Submodule ℝ Fibre}
++    (T : SpatialStripTube Model (M := Target) δ planes)
++    (K : ContinuationData Form) (r : ℝ) (hr : 0 < r) (hrT : r ≤ T.radius)
++    (z : Point) (x : Fibre) (hx : x ∈ ball 0 r) :
++    (T.withSmallerRadius r hr hrT).continuationPrincipalInFrame K z x =
++        T.continuationPrincipalInFrame K z x ∧
++      (T.withSmallerRadius r hr hrT).continuationZerothResidualInFrame K z x =
++        T.continuationZerothResidualInFrame K z x := by
++  have hxT : x ∈ ball 0 T.radius := ball_subset_ball hrT hx
++  constructor
++  · simp only [SpatialStripTube.continuationPrincipalInFrame,
++      SpatialStripTube.withSmallerRadius, dite_eq_left hx, dite_eq_left hxT]
++  · simp only [SpatialStripTube.continuationZerothResidualInFrame,
++      SpatialStripTube.withSmallerRadius, dite_eq_left hx, dite_eq_left hxT]
++
+ variable {B₀ B₁ H₀ H₁ N₀ N₁ : Type}
+   [NormedAddCommGroup B₀] [NormedSpace ℝ B₀] [FiniteDimensional ℝ B₀]
+   [NormedAddCommGroup B₁] [NormedSpace ℝ B₁] [FiniteDimensional ℝ B₁]
+@@ -171,19 +190,17 @@
+   have hGnativeS : ∀ z ∈ Floer.openStrip, ∀ x ∈ ball 0 S.radius,
+       G (C.background z, x) = S.continuationPrincipalInFrame K z x := by
+     intro z hz x hx
+-    change x ∈ ball (0 : Fibre) r at hx
+-    have hxC : x ∈ ball 0 C.tube.radius := ball_subset_ball hrC hx
+-    rw [hGnative z hz x hxC]
+-    unfold SpatialStripTube.continuationPrincipalInFrame
+-    rw [dite_eq_left hxC, dite_eq_left (show x ∈ ball 0 S.radius from hx)]
++    have hxr : x ∈ ball (0 : Fibre) r := hx
++    have hRestricted :=
++      withSmallerRadius_continuationCoefficients C.tube K r hr hrC z x hxr
++    exact (hGnative z hz x (ball_subset_ball hrC hxr)).trans hRestricted.1.symm
+   have hFnativeS : ∀ z ∈ Floer.openStrip, ∀ x ∈ ball 0 S.radius,
+       F (C.background z, x) = S.continuationZerothResidualInFrame K z x := by
+     intro z hz x hx
+-    change x ∈ ball (0 : Fibre) r at hx
+-    have hxC : x ∈ ball 0 C.tube.radius := ball_subset_ball hrC hx
+-    rw [hFnative z hz x hxC]
+-    unfold SpatialStripTube.continuationZerothResidualInFrame
+-    rw [dite_eq_left hxC, dite_eq_left (show x ∈ ball 0 S.radius from hx)]
++    have hxr : x ∈ ball (0 : Fibre) r := hx
++    have hRestricted :=
++      withSmallerRadius_continuationCoefficients C.tube K r hr hrC z x hxr
++    exact (hFnative z hz x (ball_subset_ball hrC hxr)).trans hRestricted.2.symm
+   have hMapZero : S.map 0 = v.map :=
+     (C.tube.withSmallerRadius_map_eq r hr hrC S.zero_mem_region).trans C.map_zero
+   have hCore := S.spatialSection_realized_of_continuationCoefficients K v hMapZero
