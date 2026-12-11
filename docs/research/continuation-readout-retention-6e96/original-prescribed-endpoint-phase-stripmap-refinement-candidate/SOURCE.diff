@@ -1,0 +1,19 @@
+--- a/JainFirst/Pairwise/NativePrescribedEndpointOriginalPhase.lean
++++ b/JainFirst/Pairwise/NativePrescribedEndpointOriginalPhase.lean
+@@ -4,6 +4,7 @@
+ public import JainFirst.Unconditional.ContinuationPhysicalPhase.CompactPhase
+ public import JainFirst.Unconditional.ContinuationPreglueResidual.Norm
+ public import JainFirst.Unconditional.ContinuationPhaseNormalization.ReferenceIntegral
++import all JainFirst.Floer.StripDomain
+ 
+ /-!
+ # The original compact physical phase on the prescribed endpoint translation
+@@ -154,7 +155,7 @@
+       (Tu d).matrix (stripParameter z.1, chordParameter z.2) *
+       (flow.rot d (stripTransportMidpoint : ℝ))ᵀ = _
+   rw [show (chordParameter z.2 : ℝ) = z.2 from
+-    congrArg Subtype.val (projIcc_of_mem zero_le_one hz)]
++    congrArg Subtype.val (projIcc_of_mem zero_le_one hz), stripMap]
+ 
+ end Rotation
+ 
