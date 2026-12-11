@@ -1,0 +1,53 @@
+name: Disc physical normalization original evidence dd90
+
+on:
+  push:
+    branches: [codex/disc-physical-normalization-evidence-20261211-dd90]
+    paths:
+      - '.github/workflows/disc-physical-normalization-evidence-dd90.yml'
+      - 'tools/evidence/disc_physical_normalization_dd90.py'
+      - 'ci/evidence/disc-physical-normalization-dd90.json'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: disc-physical-normalization-evidence-dd90
+  cancel-in-progress: false
+
+jobs:
+  extract:
+    if: github.repository == 'gexahedron/unit-vector-flows-lean' && github.ref == 'refs/heads/codex/disc-physical-normalization-evidence-20261211-dd90'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /JainFirst/Unconditional/DiscPhysicalNormalization/
+            /ci/lean/contributions/disc-physical-normalization-20261211-dd90.json
+            /ci/evidence/disc-physical-normalization-dd90.json
+            /tools/evidence/disc_physical_normalization_dd90.py
+            /tools/lean/ci.py
+            /tools/lean/lean_gate.py
+            /.github/workflows/lean-ci.yml
+            /lean-toolchain
+            /lakefile.toml
+            /lake-manifest.json
+      - name: Authenticate original successful producer and export exact receipts
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 tools/evidence/disc_physical_normalization_dd90.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: disc-physical-normalization-evidence-dd90-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            disc-physical-normalization-evidence-dd90/evidence.tar.gz
+            disc-physical-normalization-evidence-dd90/evidence.sha256
+          compression-level: 0
+          retention-days: 30
+          if-no-files-found: error
