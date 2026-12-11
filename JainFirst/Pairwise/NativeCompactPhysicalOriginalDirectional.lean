@@ -83,8 +83,7 @@ private theorem actualNormalizedEnds_directional_rightInverse
     (hJ : ∀ z ∈ Floer.closedStrip, C.statePrincipal z =
       S.continuationPrincipalInFrame (family.data a₀) z 0)
     (hLag : ∀ b s,
-      (continuationActualForm S hω (s, if b = true then (1 : ℝ) else 0))
-        .IsLagrangian (planes b s))
+      (continuationActualForm S hω (s, if b = true then (1 : ℝ) else 0)).IsLagrangian (planes b s))
     (β : Bool → ℝ → Z)
     (hβ : ∀ p, ContDiffOn ℝ ∞ (β p) Width)
     (hTail : ∀ p, ∃ B ≥ 0, ∀ᶠ s in tail p, ∀ t ∈ Width,
@@ -185,7 +184,7 @@ private theorem actualNormalizedEnds_directional_rightInverse
         q.2.1 + Jp z q.2.2 + Sa z q.1 := by
     filter_upwards [stripDirectionalSymbol_ae M₀ a,hActual] with z hn ho q
     rw [hn,ho]
-    simp only [Sa,sub_apply,ContinuousLinearMap.smul_apply,ContinuousLinearMap.id_apply]
+    simp only [Sa,sub_apply,smul_apply,ContinuousLinearMap.id_apply]
     abel
   have hWidth : MapsTo (Prod.snd : Point → ℝ) Floer.openStrip Width :=
     fun _ hz ↦ Ioo_subset_Icc_self hz
@@ -234,7 +233,7 @@ private theorem actualNormalizedEnds_directional_rightInverse
       filter_upwards [stripDirectionalSymbol_ae (B p) a,hB p] with z hn ho q
       change stripDirectionalSymbol (B p) a z q = _
       rw [hn,ho]
-      simp only [Za,sub_apply,ContinuousLinearMap.smul_apply,ContinuousLinearMap.id_apply]
+      simp only [Za,sub_apply,smul_apply,ContinuousLinearMap.id_apply]
       abel
     have hBaInv : (stripJetOperator 0 (Q p) 4
         (stripDirectionalSymbol Ba (if p then (0 : ℝ) else -0))).IsInvertible := by
