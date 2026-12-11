@@ -52,6 +52,7 @@ theorem discClockCore_nonempty (side : Bool) (node : ℝ) :
   have hcore : ‖(1 : ℂ) * q‖ < 1 / 8 := by norm_num [q, norm_div]
   refine ⟨rescaledPoint side node 1 q,
     rescaledPoint_mem_openStrip_of_clockCore side node zero_lt_one q hq hcore, ?_⟩
+  change ‖sideCoordinate side node (rescaledPoint side node 1 q)‖ < 1 / 8
   rw [sideCoordinate_rescaledPoint]
   exact hcore
 
@@ -154,16 +155,17 @@ theorem continuous_localizedDiscClock (hεL : 0 < εL) (hπ : εL < Real.pi) (j 
       ⟨⟨mem_univ _, p.1.property⟩, C.tsupport_interior hp⟩
     have hClock := (contDiffOn_discClockField R hεL hπ j).continuousOn.continuousAt
       (isOpen_discClockDomain.mem_nhds hDomain)
-    exact (C.bump.contDiff.continuous.continuousAt.comp p continuousAt_snd).smul
-      (hClock.comp p
+    exact (C.bump.contDiff.continuous.continuousAt.comp continuousAt_snd).smul
+      (hClock.comp
         ((continuousAt_const.prodMk
-          (continuous_subtype_val.continuousAt.comp p continuousAt_fst)).prodMk
+          (continuous_subtype_val.continuousAt.comp continuousAt_fst)).prodMk
           continuousAt_snd))
   · have he : ∀ᶠ q : {ε : ℝ // 0 < ε} × Point in 𝓝 p,
         q.2 ∉ tsupport (C.bump : Point → ℝ) :=
       continuousAt_snd.eventually
         ((isClosed_tsupport (C.bump : Point → ℝ)).isOpen_compl.mem_nhds hp)
-    apply continuousAt_const.congr_of_eventuallyEq
+    apply (show ContinuousAt (fun _ : {ε : ℝ // 0 < ε} × Point ↦ (0 : Fibre)) p from
+      continuousAt_const).congr_of_eventuallyEq
     filter_upwards [he] with q hq
     simp only [localizedDiscClock, image_eq_zero_of_notMem_tsupport hq, zero_smul]
 
@@ -171,11 +173,11 @@ theorem continuous_localizedDiscClock (hεL : 0 < εL) (hπ : εL < Real.pi) (j 
 used only to define moments; the original source norm is retained. -/
 def discClockHilbertEmbedding : Fibre →L[ℝ]
     PiLp 2 (fun _ : Fin 3 ↦ EuclideanSpace ℝ (Fin 2)) :=
-  ((PiLp.continuousLinearEquiv 2 ℝ (fun _ : Fin 3 ↦ EuclideanSpace ℝ (Fin 2))).symm
-    .toContinuousLinearMap).comp trineSpatialFibreEquiv.toContinuousLinearMap
+  (PiLp.continuousLinearEquiv 2 ℝ (fun _ : Fin 3 ↦ EuclideanSpace ℝ (Fin 2))).symm.toContinuousLinearMap.comp
+    trineSpatialFibreEquiv.toContinuousLinearMap
 
 theorem discClockHilbertEmbedding_injective : Injective discClockHilbertEmbedding :=
-  (PiLp.continuousLinearEquiv 2 ℝ (fun _ : Fin 3 ↦ EuclideanSpace ℝ (Fin 2))).symm.injective
-    .comp trineSpatialFibreEquiv.injective
+  ((PiLp.continuousLinearEquiv 2 ℝ (fun _ : Fin 3 ↦ EuclideanSpace ℝ (Fin 2))).symm.injective).comp
+    trineSpatialFibreEquiv.injective
 
 end JainFirst.Unconditional.DiscPhysicalNormalization

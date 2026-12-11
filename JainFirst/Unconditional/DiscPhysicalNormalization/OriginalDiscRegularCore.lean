@@ -3,6 +3,7 @@ module
 public import JainFirst.Unconditional.DiscPhysicalNormalization.DiscCentre
 public import JainFirst.Native.NativeDiscFacePreglueClock
 public import TauCeti.Analysis.Complex.UpperHalfPlane.Cayley
+import all TauCeti.Analysis.Complex.UpperHalfPlane.Cayley
 
 /-!
 # A genuine regular point in every physical disc core window

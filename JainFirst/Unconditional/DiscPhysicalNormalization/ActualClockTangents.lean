@@ -60,6 +60,7 @@ theorem contMDiffOn_discClockPhysicalCentre (hεL : 0 < εL) (hπ : εL < Real.p
   apply contMDiffOn_trineSpatialNormalize.comp
     (contDiffOn_discClockAmbientCentre R).contMDiffOn
   intro p hp
+  change discClockAmbientCentre R ((p.1.1, p.1.2), p.2) ∈ sphereProductAmbientOpen (Fin 3)
   rw [discClockAmbientCentre_eq_actual R hεL hπ p.1.1 p.1.2 hp.1.2 p.2
     (Ioo_subset_Icc_self hp.2)]
   exact trineSpatialInclusion_mem_ambientOpen _
@@ -104,10 +105,10 @@ theorem contDiffOn_discClockOperator (hεL : 0 < εL) (hπ : εL < Real.pi) :
 theorem discClockOperator_apply (p : ClockPoint) (u : ℝ × ℝ) :
     discClockOperator R p u =
       u.1 • discClockField R 0 p + u.2 • discClockField R 1 p := by
-  have hu : ((u.1, u.2), (0, 0) : ClockPoint) =
+  have hu : (u, (0 : Point)) =
       u.1 • discClockDirection 0 + u.2 • discClockDirection 1 := by
     ext <;> simp [discClockDirection]
-  change discClockRead R p (fderiv ℝ (discClockAmbientCentre R) p ((u.1, u.2), (0, 0))) = _
+  change discClockRead R p (fderiv ℝ (discClockAmbientCentre R) p (u, (0 : Point))) = _
   rw [hu, map_add, map_smul, map_smul, map_add, map_smul, map_smul]
   rfl
 
@@ -148,8 +149,10 @@ theorem discClockVertical_eq_native_frame
     rw [hτ]
     exact (contMDiff_trineSpatialCompactTube_fibre _ _ _).mdifferentiableAt (by simp)
   have hInc := contMDiff_trineSpatialInclusion.mdifferentiableAt (by simp) (x := τ 0)
-  have hD := DFunLike.congr_fun
-    (hInc.hasMFDerivAt.comp (0 : Fibre) hτD.hasMFDerivAt).hasFDerivAt.fderiv v
+  have hComposite : HasFDerivAt (fun a : Fibre ↦ trineSpatialInclusion (τ a))
+      ((dι (τ 0)).comp (mfderiv 𝓘(ℝ, Fibre) I₃ τ 0)) 0 :=
+    (hInc.hasMFDerivAt.comp (0 : Fibre) hτD.hasMFDerivAt).hasFDerivAt
+  have hD := congrArg (fun L : Fibre →L[ℝ] Ambient ↦ L v) hComposite.fderiv
   change fderiv ℝ (fun a : Fibre ↦ trineSpatialInclusion (S.tube (p, a))) 0 v =
     dι (S.tube (p, 0)) (mfderiv 𝓘(ℝ, Fibre) I₃ (fun a : Fibre ↦ S.tube (p, a)) 0 v) at hD
   rw [← S.tube_frame_symm p 0 (mem_ball_self S.radius_pos) v] at hD
@@ -201,9 +204,13 @@ theorem discClockOperator_injective_of_ambient
   have h := congrArg
     (fiberDerivative (trineSpatialResidualAmbient (discClockReference b))
       (discClockFeatures R ((node, ε), p), 0)) huv
-  change _ (discClockRead R ((node, ε), p)
+  change fiberDerivative (trineSpatialResidualAmbient (discClockReference b))
+      (discClockFeatures R ((node, ε), p), 0)
+      (discClockRead R ((node, ε), p)
       (fderiv ℝ (discClockAmbientCentre R) ((node, ε), p) (u, 0))) =
-    _ (discClockRead R ((node, ε), p)
+    fiberDerivative (trineSpatialResidualAmbient (discClockReference b))
+      (discClockFeatures R ((node, ε), p), 0)
+      (discClockRead R ((node, ε), p)
       (fderiv ℝ (discClockAmbientCentre R) ((node, ε), p) (v, 0))) at h
   rw [discClockRead_reconstruct_actual_derivative R node ε hε S hTube hεL hπ p hp,
     discClockRead_reconstruct_actual_derivative R node ε hε S hTube hεL hπ p hp] at h

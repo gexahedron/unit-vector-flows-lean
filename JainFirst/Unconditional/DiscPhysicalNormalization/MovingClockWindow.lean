@@ -246,13 +246,14 @@ theorem continuous_movingDiscClock (hεL : 0 < εL) (hπ : εL < Real.pi) (j : F
     have hClock := (contDiffOn_discClockField R hεL hπ j).continuousOn.continuousAt
       (isOpen_discClockDomain.mem_nhds hDomain)
     exact (continuous_movingDiscCutoff C).continuousAt.smul
-      ((continuous_subtype_val.continuousAt.comp p continuousAt_fst).smul (hClock.comp p
+      ((continuous_subtype_val.continuousAt.comp continuousAt_fst).smul (hClock.comp
         ((continuousAt_const.prodMk
-          (continuous_subtype_val.continuousAt.comp p continuousAt_fst)).prodMk
+          (continuous_subtype_val.continuousAt.comp continuousAt_fst)).prodMk
           continuousAt_snd)))
   · have he := continuous_discClockWindowInverse.continuousAt.eventually
       ((isClosed_tsupport (C.bump : Point → ℝ)).isOpen_compl.mem_nhds hp)
-    apply continuousAt_const.congr_of_eventuallyEq
+    apply (show ContinuousAt (fun _ : Pos × Point ↦ (0 : Fibre)) p from
+      continuousAt_const).congr_of_eventuallyEq
     filter_upwards [he] with q hq
     simp only [movingDiscClock, movingDiscCutoff, image_eq_zero_of_notMem_tsupport hq, zero_smul]
 
