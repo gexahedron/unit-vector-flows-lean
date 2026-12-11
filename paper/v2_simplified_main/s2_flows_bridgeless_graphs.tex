@@ -378,24 +378,26 @@ AI-Slop\\[-1pt]
 
 \begin{abstract}
 \noindent\newthought{Abstract. }
-We prove that every finite bridgeless graph admits an $S^2$-flow,
-settling Jain's first unit-vector-flow conjecture. For a cubic graph,
-the flow equations are the intersection equations for two monotone
-Lagrangian submanifolds of a product of two-spheres. The vertex
-constraints are equilateral-triangle Lagrangians, and the edge
-constraints are antidiagonal spheres. A nowhere-zero circulation
-over a rational function field of characteristic two determines
-multiplicative weights for finite counts of rigid pseudoholomorphic strips.
-On the four-generator vertex factor, a boundary count in each
-relative class gives a square-zero identity. Two commuting geometric involutions
-and automorphisms of the coefficient field then make the
-strip-counting operator vanish.
-An explicit Lagrangian cobordism replaces each pair of equators
-by an antidiagonal sphere. Finite weighted continuation counts and their
-boundary identities transport the failure of $\ker d\subseteq\operatorname{im}d$
-through the replacements. The final generator space is nonzero, giving
-the required intersection. The argument also yields flows with real
-algebraic coordinates.
+We give a conditional geometric argument for Jain's first
+unit-vector-flow conjecture. For a cubic graph, the flow equations
+are the intersection equations for two monotone Lagrangian
+submanifolds of a product of two-spheres. The vertex constraints are
+equilateral-triangle Lagrangians, and the edge constraints are
+antidiagonal spheres. A nowhere-zero circulation over a rational
+function field of characteristic two determines multiplicative
+weights for finite counts of rigid pseudoholomorphic strips.
+A local vertex calculation and four based continuation homotopy
+identities propagate a nonzero generator space to the final graph
+stage. The disc-gluing construction requires two unproved inputs
+for the same retained local family: an inverse bound $M_\varepsilon$
+in the original norms with $M_\varepsilon^2\sqrt\varepsilon\to0$,
+and quantitative entry of every normalized approaching strip into
+the same correction family. The first suffices for small corrections;
+the second is additionally needed for converse gluing and coverage.
+Subject to these inputs and the retained geometric constructions,
+the final intersection yields an $S^2$-flow, with real algebraic
+coordinates. This manuscript does not establish those disc inputs
+or an unconditional proof of the conjecture.
 \end{abstract}
 
 \noindent\rule{\linewidth}{0.4pt}
@@ -425,12 +427,22 @@ second conjecture was disproved in \bothcite[-5.6cm]{Ul26a}. For general bridgel
 graphs, the seven-cycle four-cover of Bermond, Jackson, and Jaeger
 \bothcite{BJJ83} yields the classical $S^6$-flow \citep{Th14}, and an
 explicit $S^5$-flow taking values in a universal finite set of $64$ vectors
-over $\Q(\sqrt{3})$ is constructed in \bothcite[1.4cm]{Ul26b}. Here we settle
-Jain's first conjecture.
+over $\Q(\sqrt{3})$ is constructed in \bothcite[1.4cm]{Ul26b}. Here we give a
+conditional argument for Jain's first conjecture. The two unresolved
+same-family disc-gluing inputs are stated explicitly below in
+\hyperref[par:disc-gluing-hypotheses]{(D1)--(D2)}.
 
-\begin{theorem}\label{thm:main}
-Every bridgeless graph admits an $S^2$-flow.
+\begin{theorem}[Conditional graph implication]\label{thm:main}
+If the geometric and analytic constructions used below are completed
+with the same-family inverse-growth and quantitative-entry hypotheses
+\hyperref[par:disc-gluing-hypotheses]{(D1)--(D2)}, then every finite
+bridgeless graph admits an $S^2$-flow.
 \end{theorem}
+
+The local disc construction, its coverage assertion, and every later
+geometric implication that uses them are conditional on these same
+inputs. Both inputs remain unproved here; the accompanying blueprint
+retains their geometric producers as Open actions.
 
 Several earlier papers develop other approaches to vector flows.
 Houdrouge, Miraftab, and Morin \citep{HMM26} give a geometric
@@ -923,7 +935,7 @@ transport \eqref{eq:kernel-image}.
 
 Hamiltonian transport preserves the same comparison identities.
 If $P'=\phi_1(P)$ for a Hamiltonian isotopy $\phi_r$, use the
-change of variables $v(s,t)=\phi_{1-t}(u(s,t))$. It sends the
+change of variables $v(s,t)=\phi_1(\phi_t^{-1}(u(s,t)))$. It sends the
 boundary pair $(P,Q)$ to $(P',Q)$ and sends the prescribed
 boundary structures to $\phi_{1*}J_P$ and $J_Q$.
 Pullback converts the equation to a Hamiltonian equation on the
@@ -1241,18 +1253,91 @@ formula gives a uniform bound on the physical displacement caused
 by small coordinate values in all the constructions. These choices
 retain the full residual of the preglued centre in the equation.
 
-The same construction applies to the local disc gluings with the
-original source and target norms, after fixing the finite assignment
-of attaching points. Their residual is $O(\sqrt\varepsilon)$, so
-one common small scale puts the corrections strictly inside the
-Newton ball. Continuity at each positive scale uses the original
-source identifications and the isometric target identifications.
-Near the selected zero, the equation is a composition of the
-continuous background, residual and pointwise evaluation maps
-with a smooth map between Banach spaces. The uniform source-ball
-estimate keeps the pointwise coordinate values strictly inside the
-tubular radius. This proves joint continuity there, independently
-of the size of the local differentiability ball at zero.
+\paragraph{Unproved disc-gluing hypotheses.}
+\label{par:disc-gluing-hypotheses}
+For disc gluing retain the originally selected local vertex datum,
+its original positive weight, the same tube family $W$, marked
+representatives, full chords and complete finite face carrier.
+Fix the finite assignment of attaching nodes before choosing common
+constants or the scale. All source and target norms in what follows
+are the original measured norms of that same family.
+
+\emph{(D1) Normalized inverse growth.}
+Choose one family of physical position-and-scale normalizations with
+closed linear kernels $K_{f,\varepsilon}$ in the original completed
+sources. Their pullbacks vary continuously in the retained local
+identifications at each positive base scale. Assume that the actual
+centre derivative restricted to $K_{f,\varepsilon}$ is an isomorphism
+onto the original target. Write $Q_{f,\varepsilon}$ for its inverse
+followed by the inherited subspace inclusion, and require one common
+bound $M_\varepsilon\ge1$ over the complete finite carrier such that
+\[
+ \|Q_{f,\varepsilon}\|\le M_\varepsilon,
+ \qquad M_\varepsilon^2\sqrt\varepsilon\longrightarrow0.
+\]
+The physical normalization construction and this inverse upper bound
+are unproved. No scale-uniform inverse is assumed. The known
+ordinary-disc measured-row obstruction does not by itself establish
+an obstruction for this local vertex row, nor does any inverse lower
+bound supply the upper bound required here.
+
+\emph{(D2) Quantitative entry into the same correction family.}
+For every native strip sequence converging to a designated disc face,
+use the same normalization's retained translations and positive
+scales $\varepsilon_m\to0$, keeping its attaching node, marked disc
+and full ends. The exact inverse tube coordinates $y_m$ must lie in
+the same actual region and kernel $K_{f,\varepsilon_m}$, represent
+that original strip, and satisfy its actual zero equation. In addition,
+assume
+\[
+ M_{\varepsilon_m}\|V_{\varepsilon_m}y_m\|_\infty
+ \longrightarrow0.
+\]
+Here $V_\varepsilon$ is the original physical-value reader. The
+normalization and exact coordinate producers remain required.
+Qualitative uniform closeness supplies only
+$\|V_{\varepsilon_m}y_m\|_\infty\to0$; it does not supply the
+displayed rate when $M_\varepsilon$ grows. This quantitative-entry
+hypothesis is separate from (D1) and remains unproved.
+
+\paragraph{Conditional disc corrections.}
+The actual centre residual and the original source-ball remainder
+bounds give constants $A,L,\rho_0>0$, common to the retained finite
+carrier after its node assignment, such that
+\[
+ \|\mathcal F_{f,\varepsilon}(0)\|\le A\sqrt\varepsilon,
+ \qquad
+ \|N_{f,\varepsilon}(u)-N_{f,\varepsilon}(v)\|
+ \le L(\|u\|+\|v\|)\|u-v\|
+\]
+on the closed $\rho_0$-ball, which lies in the actual coordinate
+region. Under (D1), put
+$r_\varepsilon=2AM_\varepsilon\sqrt\varepsilon$. Eventually
+$r_\varepsilon<\rho_0$ and
+$4LAM_\varepsilon^2\sqrt\varepsilon<1/2$. The Newton map
+\[
+ T_{f,\varepsilon}(u)
+ =-Q_{f,\varepsilon}\mathcal F_{f,\varepsilon}(0)
+  -Q_{f,\varepsilon}N_{f,\varepsilon}(u)
+\]
+is a contraction of the closed $r_\varepsilon$-ball in the exact
+slice into itself. Its Lipschitz constant is at most
+$2LM_\varepsilon r_\varepsilon<1/2$. It gives a unique zero there,
+with
+\[
+ \|x_{f,\varepsilon}\|
+ \le2M_\varepsilon\|\mathcal F_{f,\varepsilon}(0)\|
+ \le r_\varepsilon\longrightarrow0.
+\]
+This is uniqueness on the shrinking Newton ball, not on a fixed
+positive source ball. Fix this correction family once for every
+subsequent use. Uniform point-evaluation bounds place it strictly
+inside the original tube. A polylogarithmic inverse upper bound
+would suffice; such an upper bound has not been constructed.
+Positive-scale continuity uses the original source and target
+identifications and the following block-inverse argument. It does
+not require their norms to be uniformly comparable as the scale
+tends to zero.
 
 The disc gluing construction imposes two linear normalization
 equations; the corresponding functionals need not be independent.
@@ -1288,9 +1373,13 @@ is therefore surjective and has kernel exactly
 $\operatorname{im}\widehat Q_\varepsilon$: apply $B_\varepsilon$
 to $v$ and $\widehat Q_\varepsilon\widehat D_\varepsilon v$.
 This auxiliary functional describes the same physical slice.
-The preceding projection and contraction argument now proves
-continuity of the disc corrections, using the original norms
-and constants.
+The block-inverse argument gives local operator-norm continuity of
+the included slice inverse at each positive base scale. The strict
+local contraction and uniqueness argument therefore gives continuity
+of the same selected small corrections there. All norms are the
+original ones, and the local comparison constants are used only
+near that positive base scale. No bound uniform down to scale zero
+is inferred.
 
 \paragraph{Zeros and the physical equation.}
 The equation in these weighted coordinates retains the full residual
@@ -1424,18 +1513,21 @@ for the preglued map, $\xi_\varepsilon$ for its correction and
 $g_\varepsilon$ for the corrected map. Let $d_\infty$ denote uniform
 distance on the compactified strip. At each scale use the original
 tube for both maps and the original weighted source norm for the
-correction. The correction estimate, the uniform
-bound for point evaluation and the uniform Lipschitz bound for the tube
+correction. Under (D1), the correction estimate, the uniform bound
+for point evaluation and the uniform Lipschitz bound for the tube
 give, for sufficiently small positive $\varepsilon$,
 \[
  d_\infty(g_\varepsilon,p_\varepsilon)
  \le BC\|\xi_\varepsilon\|
- \le 2BCM\|\mathcal F_\varepsilon(0)\|\longrightarrow0.
+ \le 2BCM_\varepsilon\|\mathcal F_\varepsilon(0)\|
+ \le 2BCAM_\varepsilon\sqrt\varepsilon\longrightarrow0.
 \]
-Here $\mathcal F_\varepsilon$ is the equation in the tube and
-$B,C,M$ are independent of $\varepsilon$. The vanishing residual
-also places the correction inside the ball where the tube estimate
-holds. Both maps have the prescribed asymptotic chord paths, so the
+Here $\mathcal F_\varepsilon$ is the actual equation in the retained
+tube, $A,B,C$ are independent of $\varepsilon$, and
+$M_\varepsilon^2\sqrt\varepsilon\to0$ with $M_\varepsilon\ge1$
+implies $M_\varepsilon\sqrt\varepsilon\to0$. The shrinking
+correction ball is eventually inside the original coordinate region.
+Both maps have the prescribed asymptotic chord paths, so the
 estimate includes the compactified strip ends. For the fixed marked
 disc and attaching point, stability of the integral relative class
 gives $r>0$ and $\varepsilon_1>0$: whenever
@@ -1481,6 +1573,36 @@ no scale, marked representative or subsequence is changed. This
 argument proves spatial convergence, not differentiation in
 $\varepsilon$, and does not replace the separate signed class
 identity above.
+
+\paragraph{Conditional converse disc gluing.}
+\label{par:disc-quantitative-coverage}
+Use (D2) for the same normalized approaching native sequence and
+write $y_m$ for its actual regional sliced zero. The retained
+value-dependent remainder estimate gives, once its coordinate
+values lie in the original fixed physical ball,
+\[
+ \|N_{\varepsilon_m}(y_m)\|
+ \le2K\|V_{\varepsilon_m}y_m\|_\infty\|y_m\|.
+\]
+Since $y_m$ lies in the same slice and satisfies the actual equation,
+\[
+ \|y_m\|\le
+ M_{\varepsilon_m}\|\mathcal F_{\varepsilon_m}(0)\|
+ +2KM_{\varepsilon_m}\|V_{\varepsilon_m}y_m\|_\infty\|y_m\|.
+\]
+Hypothesis (D2) makes the second coefficient less than $1/2$
+eventually. Absorption gives
+\[
+ \|y_m\|\le2M_{\varepsilon_m}
+                 \|\mathcal F_{\varepsilon_m}(0)\|
+ \le r_{\varepsilon_m}.
+\]
+Uniqueness in the previously chosen Newton ball identifies $y_m$
+with that same correction at its retained scale. As
+$\varepsilon_m\to0$, this supplies the arbitrary-small-scale
+representation needed for collar coverage. This deduction uses both
+(D1) and (D2); existence of small corrections alone does not supply
+converse gluing.
 
 Continuous dependence of the corrections under the local source
 identifications gives continuity of the corrected maps at every
@@ -1593,9 +1715,10 @@ remain statements in the original source variables and physical
 scale; no regularity of $\theta$ is used. Cofinality preserves every
 tail condition in converse gluing. More explicitly, suppose a
 sequence $\gamma(r_j)$ converges to the designated disc face.
-For each fixed $n$, quantitative converse gluing represents all
-sufficiently late terms by original corrections at physical scales
-less than $\varepsilon_0/(t_n+1)$. Their old times are therefore
+Under (D2), the preceding quantitative converse-gluing deduction
+represents, for each fixed $n$, all sufficiently late terms by the
+same original corrections at their retained physical scales less
+than $\varepsilon_0/(t_n+1)$. Their old times are therefore
 greater than $t_n$, so exact equality of the open tail images puts
 them in $\gamma((n,\infty))$. Injectivity of $\gamma$ gives
 $r_j>n$. Hence $r_j\to\infty$ and $a_j\to0$. Conversely,
@@ -1860,12 +1983,17 @@ Suppose that $P,L,L_1,L_2$, with the prescribed boundary structures,
 have zero weighted disc potential. Let $d_0,d_1,d_2$ be the
 weighted strip-counting operators for regular data on
 $(P,L)$, $(P,L_1)$ and $(P,L_2)$, respectively.
-If
+Fix $j\in\{1,2\}$ and let $k$ be the other incoming index.
+Assume the compact and moving continuation, counted homotopy
+and exact endpoint-transport inputs below for these same selected data,
+retaining the compact based round trips only at $E_0$, $E_j$
+and $C_k$. Then
 \[
- \ker d_0\subseteq\operatorname{im}d_0
+ \ker d_0\subseteq\operatorname{im}d_0,\qquad
+ \ker d_j\subseteq\operatorname{im}d_j
+ \quad\Longrightarrow\quad
+ \ker d_k\subseteq\operatorname{im}d_k.
 \]
-and the same inclusion holds for either $d_1$ or $d_2$, it holds
-for the other one.
 \end{proposition}
 
 \begin{proof}
@@ -2970,65 +3098,65 @@ transfers $\ker Q_0\subseteq\operatorname{im}Q_0$ to
 $\ker D\subseteq\operatorname{im}D$. Only this based round trip
 is needed.
 
-The end-block identifications transport these same maps directly.
-If $\Psi:C\longrightarrow E_1\oplus E_2$ and
-$\Theta:S\longrightarrow E_0$ are the chosen linear isomorphisms
-with $D\Psi=\Psi d$ and $Q_0\Theta=\Theta q$, set
+Retain $D$ and $Q_0$ on their actual selected test-curve modules.
+The compact endpoint comparison is an additional geometric input.
+For each $\ell\in\{0,1,2\}$ it supplies the finite weighted
+continuation maps
 \[
- i=\Theta^{-1}F\Psi,\qquad
- p=\Psi^{-1}G\Theta,\qquad
- h=\Psi^{-1}H\Psi.
+ I_\ell:C_\ell\longrightarrow E_\ell,\qquad
+ R_\ell:E_\ell\longrightarrow C_\ell,
+ \qquad
+ Q_\ell I_\ell=I_\ell d_\ell,\qquad
+ d_\ell R_\ell=R_\ell Q_\ell.
 \]
-Conjugating \eqref{eq:test-curve-retract} gives
-$q\circ i=i\circ d$, $d\circ p=p\circ q$ and
-$\id_C=p\circ i+d\circ h+h\circ d$.
-Thus the three identities transport directly once these
-isomorphisms and the original counted identities are known.
-This uses the same selected end data and the same counted maps;
-comparison with independently selected ordinary data is the next
-step.
+All maps use the original full chord carriers, reference caps,
+labelled classes and coefficient character. Retain the same selected
+compact families throughout their analytic construction and counting.
+For the chosen implication, the only required compact based
+round-trip identities are
+\begin{equation}\label{eq:compact-one-sided-retracts}
+\begin{aligned}
+ \operatorname{id}_{E_0}
+   &=I_0R_0+Q_0k_0+k_0Q_0,\\
+ \operatorname{id}_{E_j}
+   &=I_jR_j+Q_jk_j+k_jQ_j,\\
+ \operatorname{id}_{C_k}
+   &=R_kI_k+d_kh_k+h_kd_k.
+\end{aligned}
+\end{equation}
+These are counted identities for the retained compact comparisons.
+Their parameter regularity, compactification, collars, coverage,
+class and weight conservation remain required geometric inputs;
+the moving-boundary identity \eqref{eq:test-curve-retract}
+does not supply them.
 
-For each compact end pair, compare the ordinary data defining
-$d_j$ with the data defining $Q_j$, including the Hamiltonian
-transport from $P$ to $P'$. Use the actual boundary labels,
-full endpoint paths and reference caps in both directions.
-The fixed-boundary continuation maps and their two based homotopies
-give
-\[
-\begin{gathered}
- I_j:C_j\longrightarrow E_j,\qquad
- R_j:E_j\longrightarrow C_j,\\
- Q_jI_j=I_jd_j,\qquad d_jR_j=R_jQ_j,\\
- \operatorname{id}_{C_j}=R_jI_j+d_jh_j+h_jd_j,\qquad
- \operatorname{id}_{E_j}=I_jR_j+Q_jk_j+k_jQ_j.
-\end{gathered}
-\]
-The same compactness and weighted boundary calculation applies to
-these fixed-boundary comparisons. Consequently
-\[
- \ker d_j\subseteq\operatorname{im}d_j
- \quad\Longleftrightarrow\quad
- \ker Q_j\subseteq\operatorname{im}Q_j .
-\]
-This conclusion compares the two operators through the displayed
-maps; it does not identify their individual coefficients.
+Apply \eqref{eq:operator-retract} first with
+$(d,d',i,p,h)=(Q_0,d_0,R_0,I_0,k_0)$ and then with
+$(Q_j,d_j,R_j,I_j,k_j)$.
+The assumed kernel-image inclusions for $d_0,d_j$ therefore give
+those for $Q_0,Q_j$. Equation~\eqref{eq:test-curve-retract}
+then gives the inclusion for $D$.
 
-It remains to use the triangular form \eqref{eq:two-block}.
-Suppose first that $\ker Q_1\subseteq\operatorname{im}Q_1$ and
-$Q_2w=0$. Equation~\eqref{eq:cross-block} gives $Q_1aw=0$.
-Choose $u$ with $Q_1u=aw$. Then $(-u,w)\in\ker D$.
-A preimage under $D$ has second coordinate mapping to $w$
-under $Q_2$, as required.
-Conversely, suppose that
-$\ker Q_2\subseteq\operatorname{im}Q_2$ and $Q_1u=0$.
-Choose $(p,q)$ with $D(p,q)=(u,0)$. Then $Q_2q=0$, so
-$q=Q_2z$ for some $z$. The cross-block relation gives
+It remains to pass from $D$ and $Q_j$ to $Q_k$.
+If $j=1$ and $Q_2w=0$, the cross identity
+\eqref{eq:cross-block} gives $Q_1aw=0$.
+Choose $u$ with $Q_1u=aw$. Then $(-u,w)\in\ker D$,
+and a preimage under $D$ has second coordinate mapping to $w$
+under $Q_2$.
+If $j=2$ and $Q_1u=0$, choose $(p,q)$ with $D(p,q)=(u,0)$.
+Then $Q_2q=0$, so $q=Q_2z$ for some $z$. The cross identity gives
 \[
  Q_1(p-az)=Q_1p+aQ_2z=u.
 \]
-Thus $\ker Q_1\subseteq\operatorname{im}Q_1$.
-Together with the fixed-end comparisons, these two implications
-prove the proposition.
+Thus the kernel-image inclusion holds for $Q_k$ in either case.
+Finally apply \eqref{eq:operator-retract} with
+$(d,d',i,p,h)=(d_k,Q_k,I_k,R_k,h_k)$ to obtain it for $d_k$.
+
+This implication uses four based round trips: the moving one on
+$E_1\oplus E_2$ and the three compact ones in
+\eqref{eq:compact-one-sided-retracts}. The original chosen operators
+remain independent; the algebra requires their displayed maps and
+identities. It constructs none of the stated geometric inputs.
 \end{proof}
 
 
@@ -3949,14 +4077,46 @@ Finally use the product cobordism
 $V_e\times R:A''\times R\leadsto(T^e_\lambda\times R,A\times R)$,
 with the product character. It is monotone of minimal Maslov
 number two, and its three ends have zero potential.
-Hamiltonian transport and the fixed-boundary continuation
-identities compare the operators on the two sphere ends.
-Their kernel-image conditions are equivalent by
-\eqref{eq:operator-retract}. Thus the condition for $d_A$
-holds both on the outgoing sphere end and on the incoming
-sphere end. Proposition~\ref{prop:cone} gives the condition
-on the remaining, torus end. Its fixed-end comparison with
-$d_T$ proves the implication.
+Write $s=d_A$, $t=d_T$ for the original selected ordinary-stage
+operators and $Q_U,Q_W,Q_O$ for the actual incoming sphere,
+incoming torus and outgoing sphere operators. The actual incoming
+triangle has these two incoming operators, in the order fixed by
+the test curves.
+
+Use the compact comparisons and their based identities exactly as
+in \eqref{eq:compact-one-sided-retracts}, with the sphere as the
+known incoming end and the torus as the other end. Choose the outgoing ordinary datum as the deterministic final
+Hamiltonian-frame transport of the original ordinary datum, including
+its transported lower brane, boundary brane decorations and the same
+installed class character. The native chord and isolated-strip
+homeomorphisms give the canonical transport on the complete carriers.
+If $g_x$ is the resulting endpoint gauge and $\chi$ the original
+unit-valued character, put $A=\operatorname{diag}(\chi(-g_x))$.
+The actual weighted count formula gives
+\[
+ d_0=A s A^{-1},\qquad J=A,\qquad d_0J=Js.
+\]
+Here the chord relabelling is included in $J$; its inverse diagonal
+exists because the character takes values in units. These are exact
+same-datum Hamiltonian change-of-variables formulas. Identifying this
+physical boundary pair and its installed brane and character readbacks
+with the actual outgoing compact comparison remains an explicit
+geometric input; the coordinate formulas alone do not supply it.
+If $I_0:C_0\to E_O$, $R_0:E_O\to C_0$ are its compact
+continuation maps, the required outgoing retract uses
+\[
+ i=J^{-1}R_0,\qquad p=I_0J,\qquad h=k_0.
+\]
+Its based identity is the already retained identity on $E_O$,
+since $pi=I_0R_0$.
+
+Consequently the kernel-image inclusion for $s$ passes to both
+$Q_U$ and $Q_O$. The moving retract passes it from $Q_O$ to the
+actual triangle; the cross identity then passes it to $Q_W$.
+The compact torus retract, based at the original $C_T$, passes
+it to $t$. This proves the claimed implication from the stated
+compact and moving geometric inputs, using only the four required
+based identities on their same selected spaces.
 \end{proof}
 
 \Needspace{8\baselineskip}
@@ -4076,6 +4236,7 @@ projection commutes and the antipodal map of $S^2$ has degree $-1$.
 Consequently $d_i(\rho_*B)=-d_i(B)$. Factor permutations similarly
 permute the three degrees.
 
+\Needspace{8\baselineskip}
 \begin{lemma}\label{lem:triangle-classes}
 Every relative class satisfies
 \[
@@ -4263,6 +4424,7 @@ Suppose that $K$ has an involutive automorphism $\sigma$ such that
 Use the disc weights of \Cref{lem:triangle-lift} and
 \Cref{lem:torus-potential}, with $\lambda_i=f_i^{-1}$.
 
+\Needspace{8\baselineskip}
 \begin{lemma}[An isolated orbit criterion]\label{lem:isolated-forward-slice}
 Let $W$ and $Y$ be real Banach spaces, let $U\subset W$ be an open
 neighbourhood of $0$, and let $\mathcal F:U\to Y$ be $C^1$, with

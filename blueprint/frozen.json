@@ -705,9 +705,10 @@
     },
     {
       "id": "face-pregluing--disc-slice-inverse",
-      "title": "Construct uniformly bounded normalized face inverses",
+      "title": "Bound normalized disc inverses with admissible scale growth",
       "group": "Nonlinear gluing",
       "needs": [
+        "face-pregluing--disc-physical-normalization",
         "face-pregluing--disc-scale-continuous-frames",
         "uniform-right-inverse--trine-disc-nodal-inverse"
       ]
@@ -1188,7 +1189,7 @@
       "group": "Nonlinear gluing",
       "needs": [
         "collar-coverage--disc-native-convergence",
-        "face-pregluing--disc-slice-inverse"
+        "face-pregluing--disc-physical-normalization"
       ]
     },
     {
@@ -4010,14 +4011,11 @@
     },
     {
       "id": "cylindrical-comparison--identify-end-complexes",
-      "title": "Identify actual continuation maps with the end complexes",
+      "title": "Attach the outgoing compact boundary pair",
       "group": "Replacing one edge",
       "needs": [
-        "transverse-test-image--continuation-class-local-constancy",
-        "canonical-stage-count",
-        "cross-block-equation",
-        "continuation-maps--one-dimensional-compactification",
-        "continuation-homotopies"
+        "continuation-data",
+        "cylindrical-test-curves--selected-comparison-endpoints"
       ]
     },
     {
@@ -4591,7 +4589,9 @@
         "collar-coverage--disc-slice-coordinates",
         "face-pregluing--disc-centre-residual",
         "face-pregluing--disc-equation-continuity",
-        "nonlinear-estimates"
+        "nonlinear-estimates",
+        "face-pregluing--disc-slice-inverse",
+        "collar-coverage--disc-quantitative-entry"
       ]
     },
     {
@@ -5044,16 +5044,6 @@
       ]
     },
     {
-      "id": "joint--edge-comparison",
-      "title": "Compare each pair of adjacent selected stages",
-      "group": "The graph theorem",
-      "needs": [
-        "cylindrical-comparison--identify-end-complexes",
-        "end-blocks--triangular-order",
-        "cylindrical-comparison--comparison-chain-maps"
-      ]
-    },
-    {
       "id": "target",
       "title": "Jain’s first conjecture",
       "group": "The graph theorem",
@@ -5064,9 +5054,16 @@
         "weights--fixed-first",
         "weights--swap-other-two",
         "joint--base-complex-structure",
-        "joint--edge-comparison",
         "joint--final-hamiltonian",
-        "vertex-zero"
+        "vertex-zero",
+        "cylindrical-comparison--identify-end-complexes",
+        "end-blocks--triangular-order",
+        "cylindrical-comparison--comparison-chain-maps",
+        "canonical-stage-count",
+        "cross-block-equation",
+        "continuation-homotopies",
+        "compact-comparisons--chain-map-identities",
+        "compact-comparisons--based-homotopy-identities"
       ]
     },
     {
@@ -5606,7 +5603,8 @@
         "capped-weights--continuation-parameter-class-addition",
         "generic-topology--proper-ray",
         "transverse-test-image--continuation-weight",
-        "continuation-homotopies--parameter-limit-energy"
+        "continuation-homotopies--parameter-limit-energy",
+        "continuation-homotopies--end-breaking-nonlinear-remainder"
       ]
     },
     {
@@ -5616,7 +5614,8 @@
       "needs": [
         "capped-weights--continuation-parameter-class-addition",
         "transverse-test-image--continuation-weight",
-        "continuation-homotopies--parameter-limit-energy"
+        "continuation-homotopies--parameter-limit-energy",
+        "continuation-homotopies--composition-nonlinear-remainder"
       ]
     },
     {
@@ -6070,6 +6069,421 @@
         "degree-energy-bound--compact-stage-class-area",
         "trace-maslov--image-even-integers",
         "cylindrical-test-curves--member-chords-finite"
+      ]
+    },
+    {
+      "id": "continuation-homotopies--composition-nonlinear-remainder",
+      "title": "Bound the composition nonlinear remainder",
+      "group": "Replacing one edge",
+      "needs": [
+        "continuation-homotopies--composition-uniform-frames",
+        "continuation-homotopies--composition-preglue-error"
+      ]
+    },
+    {
+      "id": "continuation-homotopies--end-breaking-nonlinear-remainder",
+      "title": "Bound the end-breaking nonlinear remainder",
+      "group": "Replacing one edge",
+      "needs": [
+        "continuation-homotopies--end-breaking-preglue",
+        "continuation-homotopies--end-breaking-uniform-frames"
+      ]
+    },
+    {
+      "id": "compact-comparisons--parameter-local-zeros",
+      "title": "Identify the compact homotopy native zero charts",
+      "group": "Replacing one edge",
+      "needs": [
+        "continuation-analysis--parameter-data",
+        "continuation-analysis--parameter-fredholm",
+        "continuation-analysis--native-local-zeros"
+      ]
+    },
+    {
+      "id": "compact-comparisons--parameter-universal-onto",
+      "title": "Realize the compact relative perturbation directions",
+      "group": "Replacing one edge",
+      "needs": [
+        "continuation-analysis--parameter-data",
+        "continuation-analysis--parameter-fredholm",
+        "compact-comparisons--parameter-local-zeros",
+        "continuation-analysis--universal-onto"
+      ]
+    },
+    {
+      "id": "compact-comparisons--identity-face-regularity",
+      "title": "Identify regular compact identity-face operators",
+      "group": "Replacing one edge",
+      "needs": [
+        "continuation-analysis--parameter-data",
+        "continuation-analysis--parameter-fredholm",
+        "compact-comparisons--parameter-local-zeros",
+        "mixed-regularity",
+        "cylindrical-test-curves--all-strip-regularity"
+      ]
+    },
+    {
+      "id": "compact-comparisons--parameter-regularity",
+      "title": "Select regular compact relative homotopies",
+      "group": "Replacing one edge",
+      "needs": [
+        "compact-comparisons--parameter-local-zeros",
+        "compact-comparisons--parameter-universal-onto",
+        "compact-comparisons--identity-face-regularity",
+        "continuation-analysis--parameter-fredholm"
+      ]
+    },
+    {
+      "id": "compact-comparisons--parameter-index-attachment",
+      "title": "Attach compact homotopy state indices to their classes",
+      "group": "Replacing one edge",
+      "needs": [
+        "continuation-analysis--parameter-fredholm",
+        "moving-boundary-index",
+        "degree-energy-bound--compact-stage-class-area"
+      ]
+    },
+    {
+      "id": "compact-comparisons--parameter-fixed-index-energy",
+      "title": "Bound compact homotopy energy at fixed state index",
+      "group": "Replacing one edge",
+      "needs": [
+        "compact-comparisons--parameter-regularity",
+        "compact-comparisons--parameter-index-attachment",
+        "degree-energy-bound--compact-stage-class-area",
+        "continuation-analysis--parameter-data"
+      ]
+    },
+    {
+      "id": "compact-comparisons--parameter-small-energy",
+      "title": "Bound compact homotopy derivatives by small energy",
+      "group": "Replacing one edge",
+      "needs": [
+        "compact-comparisons--parameter-regularity",
+        "continuation-analysis--parameter-data",
+        "interior-small-energy",
+        "boundary-small-energy"
+      ]
+    },
+    {
+      "id": "compact-comparisons--parameter-equation-passage",
+      "title": "Pass compact relative equations to local limits",
+      "group": "Replacing one edge",
+      "needs": [
+        "compact-comparisons--parameter-small-energy",
+        "continuation-analysis--parameter-data",
+        "equation-convergence"
+      ]
+    },
+    {
+      "id": "compact-comparisons--parameter-ordered-levels",
+      "title": "Order the levels of compact homotopy sequences",
+      "group": "Replacing one edge",
+      "needs": [
+        "compact-comparisons--parameter-small-energy",
+        "compact-comparisons--parameter-equation-passage",
+        "compact-comparisons--parameter-fixed-index-energy"
+      ]
+    },
+    {
+      "id": "compact-comparisons--parameter-bubble-extraction",
+      "title": "Extract bubbles of compact relative sequences",
+      "group": "Replacing one edge",
+      "needs": [
+        "compact-comparisons--parameter-small-energy",
+        "compact-comparisons--parameter-equation-passage",
+        "compact-comparisons--parameter-ordered-levels",
+        "continuation-maps--central-removable-singularities"
+      ]
+    },
+    {
+      "id": "compact-comparisons--parameter-level-chord-matching",
+      "title": "Match compact homotopy levels at their full chords",
+      "group": "Replacing one edge",
+      "needs": [
+        "compact-comparisons--parameter-ordered-levels",
+        "continuation-maps--central-removable-singularities",
+        "continuation-maps--central-level-chord-ends",
+        "continuation-maps--level-chord-matching"
+      ]
+    },
+    {
+      "id": "compact-comparisons--parameter-limit-classes",
+      "title": "Conserve classes in compact homotopy limits",
+      "group": "Replacing one edge",
+      "needs": [
+        "compact-comparisons--parameter-level-chord-matching",
+        "compact-comparisons--parameter-bubble-extraction",
+        "signed-classes"
+      ]
+    },
+    {
+      "id": "compact-comparisons--parameter-chain-index-identity",
+      "title": "Add state indices along compact homotopy chains",
+      "group": "Replacing one edge",
+      "needs": [
+        "compact-comparisons--parameter-index-attachment",
+        "continuation-maps--actual-index-attachment",
+        "local-index-gluing--proper-stage",
+        "local-index-gluing--base-stage",
+        "moving-boundary-index"
+      ]
+    },
+    {
+      "id": "compact-comparisons--parameter-bubble-negative-index",
+      "title": "Exclude low-dimensional compact homotopy bubble remainders",
+      "group": "Replacing one edge",
+      "needs": [
+        "compact-comparisons--parameter-chain-index-identity",
+        "degree-energy-bound--compact-stage-class-area",
+        "compact-comparisons--parameter-regularity",
+        "compact-comparisons--parameter-limit-classes"
+      ]
+    },
+    {
+      "id": "compact-comparisons--parameter-limit-energy",
+      "title": "Conserve energy in compact homotopy limits",
+      "group": "Replacing one edge",
+      "needs": [
+        "compact-comparisons--parameter-limit-classes",
+        "compact-comparisons--parameter-bubble-negative-index",
+        "compact-comparisons--parameter-fixed-index-energy"
+      ]
+    },
+    {
+      "id": "compact-homotopies--parameter-count-finiteness",
+      "title": "Make the compact homotopy counts finite",
+      "group": "Replacing one edge",
+      "needs": [
+        "compact-comparisons--parameter-regularity",
+        "compact-comparisons--parameter-local-zeros",
+        "compact-comparisons--parameter-ordered-levels",
+        "compact-comparisons--parameter-limit-classes",
+        "compact-comparisons--parameter-chain-index-identity",
+        "compact-comparisons--parameter-bubble-negative-index",
+        "compact-comparisons--parameter-limit-energy",
+        "compact-comparisons--parameter-fixed-index-energy"
+      ]
+    },
+    {
+      "id": "compact-homotopies--composition-preglue-error",
+      "title": "Bound the compact composition residual",
+      "group": "Replacing one edge",
+      "needs": [
+        "continuation-analysis--end-jets",
+        "continuation-maps--one-dimensional-compactification",
+        "compact-comparisons--parameter-regularity"
+      ]
+    },
+    {
+      "id": "compact-homotopies--composition-uniform-frames",
+      "title": "Frame the compact composition equations",
+      "group": "Replacing one edge",
+      "needs": [
+        "compact-homotopies--composition-preglue-error"
+      ]
+    },
+    {
+      "id": "compact-homotopies--composition-uniform-inverse",
+      "title": "Invert the compact composition derivatives",
+      "group": "Replacing one edge",
+      "needs": [
+        "compact-homotopies--composition-uniform-frames",
+        "compact-comparisons--parameter-regularity",
+        "continuation-regularity"
+      ]
+    },
+    {
+      "id": "compact-homotopies--composition-nonlinear-remainder",
+      "title": "Bound the compact composition remainder",
+      "group": "Replacing one edge",
+      "needs": [
+        "compact-homotopies--composition-uniform-frames"
+      ]
+    },
+    {
+      "id": "compact-homotopies--composition-value-remainder",
+      "title": "Bound compact composition remainders by values",
+      "group": "Replacing one edge",
+      "needs": [
+        "compact-homotopies--composition-uniform-frames"
+      ]
+    },
+    {
+      "id": "compact-homotopies--end-breaking-preglue-error",
+      "title": "Bound the compact end-breaking residual",
+      "group": "Replacing one edge",
+      "needs": [
+        "compact-homotopies--parameter-count-finiteness",
+        "continuation-analysis--end-jets"
+      ]
+    },
+    {
+      "id": "compact-homotopies--end-breaking-uniform-frames",
+      "title": "Frame the compact end-breaking equations",
+      "group": "Replacing one edge",
+      "needs": [
+        "compact-homotopies--end-breaking-preglue-error",
+        "compact-comparisons--parameter-local-zeros"
+      ]
+    },
+    {
+      "id": "compact-homotopies--end-breaking-physical-phase",
+      "title": "Construct the compact end-breaking phase",
+      "group": "Replacing one edge",
+      "needs": [
+        "compact-homotopies--end-breaking-uniform-frames"
+      ]
+    },
+    {
+      "id": "compact-homotopies--end-breaking-uniform-inverse",
+      "title": "Invert the compact end-breaking slice operators",
+      "group": "Replacing one edge",
+      "needs": [
+        "compact-homotopies--end-breaking-uniform-frames",
+        "compact-homotopies--end-breaking-physical-phase",
+        "compact-homotopies--parameter-count-finiteness",
+        "compact-comparisons--parameter-regularity",
+        "compact-comparisons--identity-face-regularity"
+      ]
+    },
+    {
+      "id": "compact-homotopies--end-breaking-nonlinear-remainder",
+      "title": "Bound the compact joint end-breaking remainder",
+      "group": "Replacing one edge",
+      "needs": [
+        "compact-homotopies--end-breaking-uniform-frames"
+      ]
+    },
+    {
+      "id": "compact-homotopies--end-breaking-value-remainder",
+      "title": "Bound compact joint remainders by values",
+      "group": "Replacing one edge",
+      "needs": [
+        "compact-homotopies--end-breaking-uniform-frames"
+      ]
+    },
+    {
+      "id": "compact-homotopies--parameter-class-addition",
+      "title": "Add classes in the same compact recovery families",
+      "group": "Replacing one edge",
+      "needs": [
+        "compact-homotopies--composition-preglue-error",
+        "compact-homotopies--composition-uniform-inverse",
+        "compact-homotopies--composition-nonlinear-remainder",
+        "compact-homotopies--end-breaking-preglue-error",
+        "compact-homotopies--end-breaking-uniform-inverse",
+        "compact-homotopies--end-breaking-nonlinear-remainder",
+        "compact-comparisons--parameter-limit-classes"
+      ]
+    },
+    {
+      "id": "compact-homotopies--composition-coverage",
+      "title": "Cover compact homotopy composition limits",
+      "group": "Replacing one edge",
+      "needs": [
+        "compact-homotopies--parameter-class-addition",
+        "compact-homotopies--composition-value-remainder",
+        "compact-comparisons--parameter-limit-energy",
+        "compact-comparisons--parameter-local-zeros",
+        "generic-topology--proper-ray",
+        "generic-topology--escape-from-unique-limits"
+      ]
+    },
+    {
+      "id": "compact-homotopies--end-breaking-coverage",
+      "title": "Cover compact homotopy end-breaking limits",
+      "group": "Replacing one edge",
+      "needs": [
+        "compact-homotopies--parameter-class-addition",
+        "compact-homotopies--end-breaking-value-remainder",
+        "compact-homotopies--end-breaking-physical-phase",
+        "compact-comparisons--parameter-limit-energy",
+        "compact-comparisons--parameter-local-zeros",
+        "generic-topology--proper-ray",
+        "generic-topology--escape-from-unique-limits"
+      ]
+    },
+    {
+      "id": "compact-homotopies--parameter-boundary-topology",
+      "title": "Give the compact homotopy fibres boundary charts",
+      "group": "Replacing one edge",
+      "needs": [
+        "compact-homotopies--composition-coverage",
+        "compact-homotopies--end-breaking-coverage",
+        "compact-homotopies--parameter-count-finiteness",
+        "compact-comparisons--parameter-local-zeros",
+        "compact-comparisons--parameter-regularity",
+        "compact-comparisons--identity-face-regularity",
+        "compact-comparisons--parameter-ordered-levels",
+        "compact-comparisons--parameter-limit-energy"
+      ]
+    },
+    {
+      "id": "compact-comparisons--chain-map-identities",
+      "title": "Intertwine the six compact comparison counts",
+      "group": "Replacing one edge",
+      "needs": [
+        "continuation-maps--one-dimensional-compactification",
+        "capped-weights--continuation-coherent-class-addition",
+        "transverse-test-image--continuation-sewing-weight",
+        "transverse-test-image--continuation-class-local-constancy",
+        "compact-comparisons--autonomous-weights"
+      ]
+    },
+    {
+      "id": "compact-comparisons--based-homotopy-identities",
+      "title": "Prove the three required compact based homotopies",
+      "group": "Replacing one edge",
+      "needs": [
+        "compact-homotopies--parameter-boundary-topology",
+        "compact-homotopies--parameter-class-addition",
+        "compact-homotopies--parameter-count-finiteness",
+        "compact-comparisons--chain-map-identities",
+        "transverse-test-image--continuation-sewing-weight",
+        "compact-comparisons--autonomous-weights",
+        "compact-comparisons--identity-face-count"
+      ]
+    },
+    {
+      "id": "compact-comparisons--autonomous-weights",
+      "title": "Read compact autonomous endpoint weights",
+      "group": "Replacing one edge",
+      "needs": [
+        "continuation-data",
+        "transverse-test-image--continuation-weight",
+        "quotient-exponents",
+        "cylindrical-comparison--identify-end-complexes"
+      ]
+    },
+    {
+      "id": "compact-comparisons--identity-face-count",
+      "title": "Count the compact homotopy identity face",
+      "group": "Replacing one edge",
+      "needs": [
+        "compact-comparisons--identity-face-regularity",
+        "compact-comparisons--parameter-local-zeros",
+        "compact-comparisons--parameter-index-attachment",
+        "compact-comparisons--autonomous-weights"
+      ]
+    },
+    {
+      "id": "face-pregluing--disc-physical-normalization",
+      "title": "Choose physical disc position and scale normalizations",
+      "group": "Nonlinear gluing",
+      "needs": [
+        "face-pregluing--disc-scale-continuous-frames"
+      ]
+    },
+    {
+      "id": "collar-coverage--disc-quantitative-entry",
+      "title": "Control normalized disc coordinate values at the inverse scale",
+      "group": "Nonlinear gluing",
+      "needs": [
+        "face-pregluing--disc-slice-inverse",
+        "collar-coverage--disc-slice-normalization",
+        "collar-coverage--disc-slice-preglue-closeness",
+        "collar-coverage--disc-slice-coordinates"
       ]
     }
   ]

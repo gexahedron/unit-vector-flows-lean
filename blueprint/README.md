@@ -28,17 +28,9 @@ structure, so a changed DAG cannot silently display an outdated tree.
 
 ## Current status
 
-Both views contain **650 actions and 1591 arrows: 609 Formalized, 38 Open and
-3 Conditional**. The full theorem remains Open. On 11 December, on the owner's
-explicit yes, twelve retired actions returned to the active graph as
-single-statement actions with their preserved statements and no status promotion;
-see [the audit record](evidence/complete-source-audit.md), section
-`singleStatementRestoration20261211`. The fixed-map halves of two actions that mixed
-the fixed continuation maps and the homotopy are actions of their own (section
-`fixedMapSplit20261211`). Two vague statements were made explicit and the
-parameter sections were unbundled (section `statementSharpening20261211`). The proof-reduction records that preceded it
-are in [the final reconciliation](evidence/proof-reduction-20261211-b3c/reconciliation-0c2/).
-The view switch changes presentation only.
+Both views contain **688 actions and 1739 arrows: 609 Formalized, 76 Open and 3 Conditional**. The full theorem remains Open. The [reconciliation record](evidence/finish-reconciliation-20261211/README.md) distinguishes the strictification requirement removed from the unfinished compact-relative, moving nonlinear and disc-gluing work made explicit. The manuscript is conditional on the retained geometric constructions and the stated same-family inverse-growth and quantitative-entry hypotheses.
+
+Shared fixed-K compact/moving analysis and existing compact data/section/Fredholm results are reused. All surviving frozen node and frame positions remain fixed; new actions have appended panels. The former strict comparison and all affected original contracts remain preserved outside the active proof. No status promotion or fresh Lean execution is claimed.
 
 ## Earlier proof checkpoint
 
