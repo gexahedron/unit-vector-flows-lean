@@ -122,6 +122,8 @@ def main():
     need(review.nodes(catalogue)[review.TARGET] == original
          and review.OWN_KEY not in catalogue["sourceEvidence"], "Catalogue precondition differs")
     catalogue = review.replace_target(catalogue, target)
+    catalogue = review.rebind_current_source_records(
+        repo, catalogue, metadata["approved_existing_source_fingerprint_updates"], inventory, base)
     catalogue["sourceEvidence"][review.OWN_KEY] = copy.deepcopy(approved["catalogueEvidence"])
     audit = review.parse(originals[review.AUDIT])
     need(review.OWN_KEY not in audit, "Owned source evidence already exists")

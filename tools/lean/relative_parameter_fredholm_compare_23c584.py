@@ -130,6 +130,42 @@ def replace_target(data, target):
     return result
 
 
+def rebind_current_source_records(repo, catalogue, updates, inventory, base):
+    """Rebind only approved current identities; retain every historical field."""
+    need(isinstance(updates, dict) and set(updates) <= CHANGED_EXISTING_SOURCES,
+         "Unapproved existing source-hash change")
+    identities = {}
+    for name, row in updates.items():
+        need(isinstance(row, dict) and set(row) == {"before", "after"}
+             and name in inventory["files"],
+             "Existing owned source update is not exactly bound")
+        prior, current = git(repo, "show", base + ":" + name), read(repo, name)
+        need(sha(prior) == row["before"]
+             and sha(current) == row["after"] == inventory["files"][name]["sha256"]
+             and blob(current) == inventory["files"][name]["git_blob"],
+             "Existing owned source update is not exactly bound")
+        identities[name] = (blob(prior), blob(current))
+    result, seen = copy.deepcopy(catalogue), Counter()
+    for packet in result["sourceEvidence"].values():
+        if not isinstance(packet, dict) or packet.get("current") is not True:
+            continue
+        for record in packet.get("records", []):
+            name = record.get("path")
+            if name not in updates:
+                continue
+            need(record.get("sourceSha256") == updates[name]["before"],
+                 "Current catalogue source fingerprint preimage differs: " + name)
+            record["sourceSha256"] = updates[name]["after"]
+            if "gitBlob" in record:
+                need(record["gitBlob"] == identities[name][0],
+                     "Current catalogue Git blob preimage differs: " + name)
+                record["gitBlob"] = identities[name][1]
+            seen[name] += 1
+    need(all(seen[name] == 1 for name in updates),
+         "Current catalogue source record is missing or duplicated")
+    return result
+
+
 def checked_reference(repo, row, source_commit=None):
     need(isinstance(row, dict), "Missing immutable file reference")
     path, expected = row.get("path"), row.get("sha256")
@@ -369,6 +405,8 @@ def compare(repo, request_path, request_sha):
     catalogue = parse(old(CATALOGUE))
     need(nodes(catalogue)[TARGET] == original and OWN_KEY not in catalogue["sourceEvidence"], "Catalogue precondition differs")
     catalogue = replace_target(catalogue, target)
+    catalogue = rebind_current_source_records(
+        repo, catalogue, metadata["approved_existing_source_fingerprint_updates"], inventory, base)
     catalogue["sourceEvidence"][OWN_KEY] = approved["catalogueEvidence"]
     need(parse(read(repo, CATALOGUE)) == catalogue, "Peer catalogue data changed")
     old_audit, audit = parse(old(AUDIT)), parse(read(repo, AUDIT))

@@ -95,8 +95,27 @@ class Fixture:
         self.approved = {"target": self.target, "targetReview": self.target_review,
                          "catalogueEvidence": {"fixture": True},
                          "auditEvidence": {"fixture": True}, "evidenceFiles": {}}
-        self.catalogue_before = dict(copy.deepcopy(self.before), sourceEvidence={"peer": "retained"})
+        current_records = [
+            {"path": self.changed[0], "sourceSha256": C.sha(self.old_sources[self.changed[0]]),
+             "gitBlob": C.blob(self.old_sources[self.changed[0]]), "activeSupport": ["prior-target"]},
+            {"path": self.changed[1], "sourceSha256": C.sha(self.old_sources[self.changed[1]]),
+             "activeSupport": []},
+            {"path": "JainFirst/TestSource0.lean",
+             "sourceSha256": C.sha(self.read("JainFirst/TestSource0.lean")), "activeSupport": []},
+        ]
+        self.catalogue_before = dict(copy.deepcopy(self.before), sourceEvidence={
+            "peer": "retained",
+            "currentPacket": {"current": True, "sourceCommit": self.base,
+                              "strictGate": {"run": 42}, "records": current_records},
+            "historicalPacket": {"current": False, "sourceCommit": self.base,
+                                 "records": copy.deepcopy(current_records)},
+            "currentWithoutRecords": {"current": True, "source": "retained"},
+        })
         self.catalogue_after = C.replace_target(self.catalogue_before, self.target)
+        expected_records = self.catalogue_after["sourceEvidence"]["currentPacket"]["records"]
+        expected_records[0].update(sourceSha256=C.sha(self.read(self.changed[0])),
+                                   gitBlob=C.blob(self.read(self.changed[0])))
+        expected_records[1]["sourceSha256"] = C.sha(self.read(self.changed[1]))
         self.catalogue_after["sourceEvidence"][C.OWN_KEY] = self.approved["catalogueEvidence"]
         self.audit_before = {"activeContracts": {C.TARGET: self.before_review,
                                                 "peer": {"unchanged": True}},
@@ -139,6 +158,7 @@ class Fixture:
             "dependency_graph.svg": C.sha(new_svg)}
         self.new[C.LAYOUT_AUDIT] = (json.dumps(layout_after, indent=2) + "\n").encode()
         self.old.update({p: self.read(p) for p in C.FROZEN | {"blueprint/template.html", "blueprint/build.py"}})
+        self.old.update(self.old_sources)
         for path, raw in self.new.items():
             self.write(path, raw)
         self.request = json.loads(TEMPLATE_BYTES)
@@ -266,6 +286,14 @@ class Fixture:
         with mock.patch.object(self.c, "git", side_effect=self.git), \
              mock.patch.object(self.c.subprocess, "run", side_effect=AssertionError("No subprocess allowed")):
             return self.c.admit_request(self.repo, self.request_path, self.write_request())
+
+    def rebind(self, catalogue=None, inventory=None):
+        with mock.patch.object(self.c, "git", side_effect=self.git), \
+             mock.patch.object(self.c.subprocess, "run", side_effect=AssertionError("No subprocess allowed")):
+            return self.c.rebind_current_source_records(
+                self.repo, self.catalogue_before if catalogue is None else catalogue,
+                self.request["metadata"]["approved_existing_source_fingerprint_updates"],
+                self.inventory if inventory is None else inventory, self.base)
 
     def compare(self):
         with mock.patch.object(self.c, "git", side_effect=self.git), \
@@ -403,6 +431,79 @@ class AdmissionAndCompleteComparisonTests(unittest.TestCase):
         self.f.request["metadata"]["approved_existing_source_fingerprint_updates"][self.f.changed[0]]["before"] = "0" * 64
         with self.assertRaisesRegex(ValueError, "Existing owned source update is not exactly bound"):
             self.f.compare()
+
+    def test_current_records_rebind_only_three_existing_identity_values(self):
+        before = copy.deepcopy(self.f.catalogue_before)
+        expected = copy.deepcopy(before)
+        records = expected["sourceEvidence"]["currentPacket"]["records"]
+        records[0]["sourceSha256"] = C.sha(self.f.read(self.f.changed[0]))
+        records[0]["gitBlob"] = C.blob(self.f.read(self.f.changed[0]))
+        records[1]["sourceSha256"] = C.sha(self.f.read(self.f.changed[1]))
+        self.assertEqual(self.f.rebind(), expected)
+        self.assertEqual(self.f.catalogue_before, before)
+        self.assertNotIn("gitBlob", records[1])
+
+    def test_current_record_sha_preimage_rejected(self):
+        bad = copy.deepcopy(self.f.catalogue_before)
+        bad["sourceEvidence"]["currentPacket"]["records"][1]["sourceSha256"] = "0" * 64
+        with self.assertRaisesRegex(ValueError, "Current catalogue source fingerprint preimage"):
+            self.f.rebind(bad)
+
+    def test_current_record_git_blob_preimage_rejected(self):
+        bad = copy.deepcopy(self.f.catalogue_before)
+        bad["sourceEvidence"]["currentPacket"]["records"][0]["gitBlob"] = "0" * 40
+        with self.assertRaisesRegex(ValueError, "Current catalogue Git blob preimage"):
+            self.f.rebind(bad)
+
+    def test_current_record_accepted_git_blob_mismatch_rejected(self):
+        bad = copy.deepcopy(self.f.inventory)
+        bad["files"][self.f.changed[0]]["git_blob"] = "0" * 40
+        with self.assertRaisesRegex(ValueError, "Existing owned source update is not exactly bound"):
+            self.f.rebind(inventory=bad)
+
+    def test_current_record_missing_or_duplicate_rejected(self):
+        for change in ("missing", "duplicate", "not-current"):
+            with self.subTest(change=change):
+                bad = copy.deepcopy(self.f.catalogue_before)
+                packet = bad["sourceEvidence"]["currentPacket"]
+                if change == "missing":
+                    packet["records"].pop(0)
+                elif change == "duplicate":
+                    packet["records"].append(copy.deepcopy(packet["records"][0]))
+                else:
+                    packet["current"] = False
+                with self.assertRaisesRegex(ValueError, "Current catalogue source record is missing or duplicated"):
+                    self.f.rebind(bad)
+
+    def test_current_rebind_rejects_collateral_catalogue_changes(self):
+        for change in ("historical", "provenance", "activeSupport", "peer-record"):
+            with self.subTest(change=change):
+                bad = copy.deepcopy(self.f.catalogue_after)
+                packets = bad["sourceEvidence"]
+                if change == "historical":
+                    packets["historicalPacket"]["records"][0]["sourceSha256"] = "0" * 64
+                elif change == "provenance":
+                    packets["currentPacket"]["strictGate"]["run"] = 43
+                elif change == "activeSupport":
+                    packets["currentPacket"]["records"][1]["activeSupport"] = [C.TARGET]
+                else:
+                    packets["currentPacket"]["records"][2]["sourceSha256"] = "0" * 64
+                self.f.write(C.CATALOGUE, C.encoded(bad))
+                with self.assertRaisesRegex(ValueError, "Peer catalogue data changed"):
+                    self.f.compare()
+
+    def test_current_rebind_rejects_stale_candidate_or_added_git_field(self):
+        for change in ("stale", "added-field"):
+            with self.subTest(change=change):
+                bad = copy.deepcopy(self.f.catalogue_after)
+                record = bad["sourceEvidence"]["currentPacket"]["records"][1]
+                if change == "stale":
+                    record["sourceSha256"] = C.sha(self.f.old_sources[self.f.changed[1]])
+                else:
+                    record["gitBlob"] = C.blob(self.f.read(self.f.changed[1]))
+                self.f.write(C.CATALOGUE, C.encoded(bad))
+                with self.assertRaisesRegex(ValueError, "Peer catalogue data changed"):
+                    self.f.compare()
 
     def test_peer_contract_change_rejected(self):
         bad = copy.deepcopy(self.f.after)
