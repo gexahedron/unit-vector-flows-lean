@@ -36,8 +36,8 @@ local notation "L" => Complex.equivRealProdCLM
 local notation "LInv" => Complex.equivRealProdCLM.symm
 local notation "OpenC" => (Complex.im ⁻¹' Ioo (0 : ℝ) 1)
 
-variable {D : ContinuationData Ω}
-  {L₀ L₁ : Set X} {input output : C(ChordInterval,X)}
+variable {D : ContinuationData (sphereProductForm (Dart E))}
+  {L₀ L₁ : Set (Dart E → UnitSphere)} {input output : C(ChordInterval,Dart E → UnitSphere)}
   {u : ℕ → ContinuationStrip D (fun _ ↦ L₀) (fun _ ↦ L₁) input output}
 
 /-- Whole vacant-band control for the already supplied compact ordered
@@ -91,7 +91,7 @@ theorem compact_selected_ordered_plane_vacant_whole_mark
     (hRadial _ _ (by change k.val < k.val+1; omega))
     (R.confined k.succ) hParent hrParent hOut (hClean k) hU
 
-variable {ι : Type} {D' : ι → ContinuationData Ω} {p : ι → R2}
+variable {ι : Type} {D' : ι → ContinuationData (sphereProductForm (Dart E))} {p : ι → R2}
   {δ₀ : ℝ} {N₀ N nLevels : ℕ}
   {P₀ : PhysicalAffinePacking u δ₀ N₀}
   {Q₀ : FrozenPayloadPackingTrimmed D' p

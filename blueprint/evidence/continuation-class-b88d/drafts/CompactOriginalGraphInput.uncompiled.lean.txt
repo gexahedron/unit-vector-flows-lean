@@ -42,8 +42,8 @@ local notation "L" => Complex.equivRealProdCLM
 local notation "OpenC" => (Complex.im ⁻¹' Ioo (0 : ℝ) 1)
 local notation "IdGraph" => Diffeomorph.refl IG (R2 × X) ∞
 
-variable {D : Floer.ContinuationData Ω}
-  {L₀ L₁ : Set X} {input output : C(ChordInterval,X)}
+variable {D : Floer.ContinuationData (sphereProductForm (Dart E))}
+  {L₀ L₁ : Set (Dart E → UnitSphere)} {input output : C(ChordInterval,Dart E → UnitSphere)}
 
 /-- Identity gauge retains the genuine local equation and density on
 the prescribed full real-product source window. -/
@@ -54,22 +54,22 @@ private theorem compact_identity_graph_input_from_real_window
       LocalContinuationEquation Dloc (selectedBubbleWindowMap u σ a n) (L z) ∧
         selectedShiftedBubbleDensity u σ a n z =
           localContinuationDensity Dloc (selectedBubbleWindowMap u σ a n) (L z)) :
-    SelectedBubbleGraphInput hΩ.isNondegenerate Dloc IdGraph
+    SelectedBubbleGraphInput (hΩ).isNondegenerate Dloc IdGraph
       u σ a (closedBall q 1) univ := by
-  exact selected_bubble_graph_input hΩ.isNondegenerate Dloc IdGraph
+  exact selected_bubble_graph_input (hΩ).isNondegenerate Dloc IdGraph
     u σ a (isCompact_closedBall q 1) (isCompact_univ : IsCompact (univ : Set X))
     (fun _ ↦ mapsTo_univ _ _) hNative
     (by simpa only [SmoothAlmostComplexStructure.pullback_refl] using
-      physicalGraph_horizontal hΩ.isNondegenerate Dloc)
+      physicalGraph_horizontal (hΩ).isNondegenerate Dloc)
     (by simpa only [SmoothAlmostComplexStructure.pullback_refl] using
-      physicalGraph_vertical_tame hΩ.isNondegenerate Dloc)
+      physicalGraph_vertical_tame (hΩ).isNondegenerate Dloc)
 
 /-- The central original equation supplies every prescribed compact
 unit source window, on any supplied original subsequence. -/
 theorem compact_central_identity_graph_input
     (u : ℕ → ContinuationStrip D (fun _ ↦ L₀) (fun _ ↦ L₁) input output)
     (σ : ℕ → ℕ) (q : R2) :
-    SelectedBubbleGraphInput hΩ.isNondegenerate D IdGraph
+    SelectedBubbleGraphInput (hΩ).isNondegenerate D IdGraph
       u σ (fun _ ↦ 0) (closedBall q 1) univ := by
   apply compact_identity_graph_input_from_real_window
   exact Eventually.of_forall fun n _ hz ↦
@@ -84,7 +84,7 @@ theorem compact_signed_identity_graph_input
     (u : ℕ → ContinuationStrip (F.family.data b) (fun _ ↦ L₀) (fun _ ↦ L₁) input output)
     (σ : ℕ → ℕ) (a : ℕ → ℝ) (positive : Bool)
     (ha : Tendsto a atTop (if positive then atTop else atBot)) (q : R2) :
-    SelectedBubbleGraphInput hΩ.isNondegenerate
+    SelectedBubbleGraphInput (hΩ).isNondegenerate
       (ContinuationData.ofStripData (if positive then Ppos else Pneg)) IdGraph
       u σ a (closedBall q 1) univ := by
   apply compact_identity_graph_input_from_real_window
@@ -115,7 +115,7 @@ theorem compact_all_site_identity_graph_input
     {δc δe B χ : ℝ}
     (W : CompactForestLevelReadback Pminus Pplus u δc δe B χ)
     (i : Fin (W.length+1)) (q : R2) :
-    SelectedBubbleGraphInput hΩ.isNondegenerate (W.datum i) IdGraph
+    SelectedBubbleGraphInput (hΩ).isNondegenerate (W.datum i) IdGraph
       u W.ordered.subsequence (W.ordered.centre i) (closedBall q 1) univ := by
   by_cases hi : i = W.ordered.zeroIndex
   · subst i
@@ -138,7 +138,7 @@ theorem CompactActualForestPacking.identity_graph_input
     (A : CompactActualForestPacking W)
     (F : CompactContinuationFamily (E := E) Pminus Pplus) (b : HilbertParameters)
     (hD : D = F.family.data b) (i : Fin (W.length+1)) (q : R2) :
-    SelectedBubbleGraphInput hΩ.isNondegenerate (W.datum i) IdGraph
+    SelectedBubbleGraphInput (hΩ).isNondegenerate (W.datum i) IdGraph
       u A.packing.subsequence (W.ordered.centre i ∘ A.τ ∘ A.retains.select)
       (closedBall q 1) univ := by
   subst D
@@ -152,7 +152,7 @@ mark and compact confinement, with exactly the original frozen label. -/
 theorem compact_identity_selected_disc_closure
     (Dloc : ContinuationData Ω) {K : Set X} (hK : IsCompact K)
     {q : R2} (top : Bool) {B : Set X} (hBrane : CompactRemovalBraneAt B) :
-    SelectedDiscClosure hΩ.isNondegenerate Dloc IdGraph q K top B B := by
+    SelectedDiscClosure (hΩ).isNondegenerate Dloc IdGraph q K top B B := by
   classical
   obtain ⟨Br,hM,hBoundary,hCompact,hLag,hRange⟩ := hBrane
   let _ := hM
@@ -164,17 +164,19 @@ theorem compact_identity_selected_disc_closure
   have hSource' : ∀ z ∈ boundaryHalfPlane, (Γ z).1 = q := hSource
   have hCR' : ∀ z ∈ boundaryHalfPlane,
       mfderivWithin IC IG Γ boundaryHalfPlane z Complex.I =
-        continuationPhysicalGraphACS hΩ.isNondegenerate Dloc (Γ z)
+        continuationPhysicalGraphACS (hΩ).isNondegenerate Dloc (Γ z)
           (mfderivWithin IC IG Γ boundaryHalfPlane z (1 : ℂ)) := by
     simpa only [SmoothAlmostComplexStructure.pullback_refl] using hCR
   have hTrace' (z : ℂ) (hz : z.im = 0) :
       Γ z ∈ range (Prod.map (graphBoundaryLine q.2) Br.embedding) := by
-    rw [graphProductLabel_range,hRange]
+    rw [graphProductLabel_range]
+    change Γ z ∈ {q' : R2 | q'.2 = q.2} ×ˢ Br.support
+    rw [hRange]
     have hzHP : z ∈ boundaryHalfPlane := by
       change 0 ≤ z.im
       rw [hz]
     exact ⟨congrArg Prod.snd (hSource' z hzHP),hTrace z hz⟩
-  exact fixed_boundary_disc_of_physical_graph hΩ.isNondegenerate hΩ.isClosed Dloc
+  exact fixed_boundary_disc_of_physical_graph (hΩ).isNondegenerate (hΩ).isClosed Dloc
     compact_bubble_native_embedding hLag hClosed hRange.symm hK hΓ hSource' hCR'
     hTrace' hConf hArea hNC
 

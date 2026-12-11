@@ -42,8 +42,8 @@ local notation "L" => Complex.equivRealProdCLM
 local notation "OpenC" => (Complex.im ⁻¹' Ioo (0 : ℝ) 1)
 local notation "IdGraph" => Diffeomorph.refl IG (R2 × X) ∞
 
-variable {D : Floer.ContinuationData Ω}
-  {L₀ L₁ : Set X} {input output : C(ChordInterval,X)}
+variable {D : Floer.ContinuationData (sphereProductForm (Dart E))}
+  {L₀ L₁ : Set (Dart E → UnitSphere)} {input output : C(ChordInterval,Dart E → UnitSphere)}
 
 /-- Identity gauge retains the genuine local equation and density on
 the prescribed full real-product source window. -/
