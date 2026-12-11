@@ -1,0 +1,305 @@
+{
+  "schema": "b88d-forest-I18-audit-instance-kind-repair-mechanical-v1",
+  "status": "SOURCE_CONTROL_REVIEW_ONLY_NOT_COMPILED",
+  "candidates": {
+    "audit": {
+      "old_blob": "349ef66b1c942441745506b3730151e09aaf21f1",
+      "new_blob": "84632060d1c6971a0890135b46df7ead5f94d649",
+      "old_sha256": "19d5f7fe7f456c40748a0a3a575235676d917d1d967e7037fdbbbb28f440b370",
+      "new_sha256": "2fd1665942ba95b4f721623615fa03b1d1bcc4ffc495156934825037f6cda41d",
+      "old_utf8_bytes": 66961,
+      "new_utf8_bytes": 68077,
+      "whole_file_inverse": true,
+      "changed_regions": 4,
+      "operations": [
+        {
+          "label": "exact-five-instance-kinds-and-source-namespaces",
+          "before": "  let materialInstances : Array (Name × Name × Bool) := #[\n    (`JainFirst.Unconditional.ContinuationLevelClass.SignedSquareEndCorrection, `ContractibleSpace, true),\n    (`JainFirst.Unconditional.ContinuationLevelClass.OriginalCoefficientFiniteForestExcision, `ChartedSpace, false),\n    (`JainFirst.Unconditional.ContinuationLevelClass.OriginalCoefficientFiniteForestExcision, `IsManifold, false),\n    (`JainFirst.Unconditional.ContinuationLevelClass.OriginalCylindricalForestClassConservation, `ChartedSpace, false),\n    (`JainFirst.Unconditional.ContinuationLevelClass.OriginalCylindricalForestClassConservation, `IsManifold, false)\n  ]",
+          "after": "  let materialInstances : Array (Name × Name × String × Name × Bool) := #[\n    (`JainFirst.Unconditional.ContinuationLevelClass.SignedSquareEndCorrection, `ContractibleSpace,\n      \"theorem\", `JainFirst.Unconditional.ContinuationLevelClass, true),\n    (`JainFirst.Unconditional.ContinuationLevelClass.OriginalCoefficientFiniteForestExcision, `ChartedSpace,\n      \"definition\", `JainFirst.Unconditional.ContinuationBubbles.CylindricalBubbleAllSitePacking, false),\n    (`JainFirst.Unconditional.ContinuationLevelClass.OriginalCoefficientFiniteForestExcision, `IsManifold,\n      \"theorem\", `JainFirst.Unconditional.ContinuationBubbles.CylindricalBubbleAllSitePacking, false),\n    (`JainFirst.Unconditional.ContinuationLevelClass.OriginalCylindricalForestClassConservation, `ChartedSpace,\n      \"definition\", `JainFirst.Unconditional.ContinuationLevelClass, false),\n    (`JainFirst.Unconditional.ContinuationLevelClass.OriginalCylindricalForestClassConservation, `IsManifold,\n      \"theorem\", `JainFirst.Unconditional.ContinuationLevelClass, false)\n  ]"
+        },
+        {
+          "label": "exact-kind-material-body-printer",
+          "before": "  let printMaterialBody : Name → Name → List (String × Json) → CommandElabM Unit :=\n      fun name owner extra => do\n    let some info := fullEnv.find? name\n      | throwError m!\"Missing forest material definition: {name}\"\n    let .defnInfo declaration := info\n      | throwError m!\"Forest material body is not a definition: {name}\"\n    if declaration.value.hasMVar || declaration.value.hasFVar ||\n        declaration.value.hasLooseBVars then\n      throwError m!\"Forest material definition has an open body: {name}\"\n    let renderedBody ← liftTermElabM do\n      withOptions (fun opts =>\n          let opts := opts.setBool `pp.deepTerms true\n          let opts := opts.set `pp.maxSteps (1000000 : Nat)\n          let opts := opts.setBool `pp.proofs true\n          let opts := opts.setBool `pp.funBinderTypes true\n          opts.setBool `pp.letVarTypes true) do\n        return (← Meta.ppExpr declaration.value).pretty (width := 1000000)\n    if renderedBody.contains '⋯' then\n      throwError m!\"Incomplete forest material definition body: {name}\"\n    let row := Json.mkObj (extra ++ [\n      (\"name\", toJson name.toString),\n      (\"module\", toJson owner.toString),\n      (\"private\", toJson (isPrivateName name)),\n      (\"type_fingerprint\", toJson ((hash info.type).toNat)),\n      (\"body_fingerprint\", toJson ((hash declaration.value).toNat)),\n      (\"body\", toJson renderedBody)])\n    logInfo m!\"CONTINUATION_LEVEL_CLASS_FOREST_B88D_CONTRACT {row.compress}\"\n",
+          "after": "  let printMaterialBody : Name → Name → String → List (String × Json) → CommandElabM Unit :=\n      fun name owner expectedKind extra => do\n    let some info := fullEnv.find? name\n      | throwError m!\"Missing forest material definition: {name}\"\n    unless kindOf info == expectedKind do\n      throwError m!\"Forest material body has the wrong declaration kind: {name}\"\n    let value ← match info with\n      | .defnInfo declaration => pure declaration.value\n      | .thmInfo declaration => pure declaration.value\n      | _ => throwError m!\"Forest material body is not a definition or theorem: {name}\"\n    if value.hasMVar || value.hasFVar ||\n        value.hasLooseBVars then\n      throwError m!\"Forest material definition has an open body: {name}\"\n    let renderedBody ← liftTermElabM do\n      withOptions (fun opts =>\n          let opts := opts.setBool `pp.deepTerms true\n          let opts := opts.set `pp.maxSteps (1000000 : Nat)\n          let opts := opts.setBool `pp.proofs true\n          let opts := opts.setBool `pp.funBinderTypes true\n          opts.setBool `pp.letVarTypes true) do\n        return (← Meta.ppExpr value).pretty (width := 1000000)\n    if renderedBody.contains '⋯' then\n      throwError m!\"Incomplete forest material definition body: {name}\"\n    let row := Json.mkObj (extra ++ [\n      (\"name\", toJson name.toString),\n      (\"module\", toJson owner.toString),\n      (\"private\", toJson (isPrivateName name)),\n      (\"type_fingerprint\", toJson ((hash info.type).toNat)),\n      (\"body_fingerprint\", toJson ((hash value).toNat)),\n      (\"body\", toJson renderedBody)])\n    logInfo m!\"CONTINUATION_LEVEL_CLASS_FOREST_B88D_CONTRACT {row.compress}\"\n"
+        },
+        {
+          "label": "named-private-definition-kind-retained",
+          "before": "    printMaterialBody name owner [\n      (\"material_kind\", toJson (\"named_private\" : String)),",
+          "after": "    printMaterialBody name owner \"definition\" [\n      (\"material_kind\", toJson (\"named_private\" : String)),"
+        },
+        {
+          "label": "source-instance-selection",
+          "before": "  -- Anonymous declarations are selected by their exact owner and elaborated\n  -- class head. This covers the private contraction instance and all four\n  -- source-local trace atlas/manifold instances without relying on auto names.\n  for (owner, expectedClass, mustBePrivate) in materialInstances do\n    unless owners.contains owner do\n      throwError m!\"Unknown forest instance owner: {owner}\"\n    let candidates := fullEnv.constants.fold (init := #[]) fun acc name _ =>\n      match fullEnv.getModuleIdxFor? name with\n      | some idx =>\n        if fullEnv.header.moduleNames[idx.toNat]! == owner then acc.push name else acc\n      | none => acc\n    let mut resolvedNames : Array Name := #[]\n    for name in candidates do\n      match fullEnv.find? name with\n      | some (.defnInfo declaration) =>\n        let matchesClass ← liftTermElabM do\n          Meta.forallTelescope declaration.type fun _ target => do\n            return match target.getAppFn with\n              | .const head _ => head == expectedClass\n              | _ => false\n        if matchesClass then resolvedNames := resolvedNames.push name\n      | _ => pure ()\n    unless resolvedNames.size == 1 do\n      throwError m!\"Forest instance must have one actual class-head match: {owner}, {expectedClass}\"\n    let name := resolvedNames[0]!\n    if mustBePrivate && !isPrivateName name then\n      throwError m!\"Forest contraction instance must remain private: {name}\"\n    if seenContractNames.contains name then\n      throwError m!\"Duplicate forest material instance body: {name}\"\n    seenContractNames := seenContractNames.push name\n    printMaterialBody name owner [\n      (\"material_kind\", toJson (\"instance\" : String)),\n      (\"instance_class\", toJson expectedClass.toString)]\n",
+          "after": "  -- Instances are selected by actual owner, exact source namespace, class head\n  -- and declaration kind. Prop-valued instances elaborate as theorems.\n  -- Nested generated helpers remain covered by the exhaustive origin audit.\n  for (owner, expectedClass, expectedKind, sourceNamespace, mustBePrivate) in materialInstances do\n    unless owners.contains owner do\n      throwError m!\"Unknown forest instance owner: {owner}\"\n    let candidates := fullEnv.constants.fold (init := #[]) fun acc name _ =>\n      match fullEnv.getModuleIdxFor? name with\n      | some idx =>\n        if fullEnv.header.moduleNames[idx.toNat]! == owner then acc.push name else acc\n      | none => acc\n    let mut resolvedNames : Array Name := #[]\n    for name in candidates do\n      match fullEnv.find? name with\n      | some info =>\n        if kindOf info == expectedKind &&\n            (privateToUserName name).getPrefix == sourceNamespace then\n          let matchesClass ← liftTermElabM do\n            Meta.forallTelescope info.type fun binders target => do\n              -- The private contraction instance has exactly one Bool index.\n              if mustBePrivate then\n                if binders.size != 1 then return false\n                let binderType ← Meta.inferType binders[0]!\n                if !binderType.isConstOf ``Bool then return false\n              return match target.getAppFn with\n                | .const head _ => head == expectedClass\n                | _ => false\n          if matchesClass then resolvedNames := resolvedNames.push name\n      | none => pure ()\n    unless resolvedNames.size == 1 do\n      throwError m!\"Forest instance must have one actual source match: {owner}, {expectedClass}, {expectedKind}; found {resolvedNames}\"\n    let name := resolvedNames[0]!\n    if mustBePrivate && !isPrivateName name then\n      throwError m!\"Forest contraction instance must remain private: {name}\"\n    if seenContractNames.contains name then\n      throwError m!\"Duplicate forest material instance body: {name}\"\n    seenContractNames := seenContractNames.push name\n    printMaterialBody name owner expectedKind [\n      (\"material_kind\", toJson (\"instance\" : String)),\n      (\"instance_class\", toJson expectedClass.toString)]\n"
+        }
+      ]
+    },
+    "material": {
+      "old_blob": "2dcc2aa0891d211c0267ad0da0c8a17501086948",
+      "new_blob": "489bef6960c50703cc27c6924d187c462689830f",
+      "old_sha256": "2de40ebef8d36c9298ad01ecb4259ac712c556e3b3a8f7e2df63ff86cd061d17",
+      "new_sha256": "3581df9ef84a796e88b0f0a7df6dc5cba40bcfb977ae08a46f7b78a79095e735",
+      "old_utf8_bytes": 10046,
+      "new_utf8_bytes": 10177,
+      "whole_file_inverse": true,
+      "changed_regions": 5,
+      "operations": "Five added exact kind fields only; deletion and original serialization reconstruct the old material file."
+    },
+    "primary": {
+      "old_blob": "ac3fa93cb04e3e3724d444fff2bf26ce7880b50c",
+      "new_blob": "b118ac184b27a8c32d7b8d362245ab50505bdbff",
+      "old_sha256": "edc45a99b6da500377b2dcea89d2ee74ba8a944b0aca2fd80575deff00fe6104",
+      "new_sha256": "cf0c6cac7c53b531d82cf9bf5337d779d6a5fca6c4cf12c39929056c8c5d88c7",
+      "old_utf8_bytes": 14016,
+      "new_utf8_bytes": 14505,
+      "whole_file_inverse": true,
+      "changed_regions": 2,
+      "operations": [
+        {
+          "label": "exact-instance-kind-recipe-check",
+          "before": "  const expectedGenerated=new Map(expectedMaterial.generated_state_members.map(row=>[row.name,row]));",
+          "after": "  const expectedGenerated=new Map(expectedMaterial.generated_state_members.map(row=>[row.name,row]));\n  const instanceKinds=new Map([[\"ContractibleSpace\",\"theorem\"],[\"ChartedSpace\",\"definition\"],[\"IsManifold\",\"theorem\"]]);\n  for(const row of expectedInstances.values())\n    require(instanceKinds.has(row.class_name)&&row.kind===instanceKinds.get(row.class_name),\n      \"Material instance declaration kind differs from its class: \"+row.class_name);"
+        },
+        {
+          "label": "role-specific-material-origin-kind",
+          "before": "    const a=axiomMap.get(name);\n    require(a && a.module===r.module && a.kind===\"definition\" &&",
+          "after": "    const a=axiomMap.get(name);\n    const expectedKind=r.material_kind===\"instance\"\n      ? expectedInstances.get(instanceKey(r.module,r.instance_class)).kind : \"definition\";\n    require(a && a.module===r.module && a.kind===expectedKind &&"
+        }
+      ]
+    },
+    "independent": {
+      "old_blob": "3e1b3fe1e0a472b2934ad124f4c60001340c418a",
+      "new_blob": "98214d41c6c68ab73016e143081db5012bbcd2d9",
+      "old_sha256": "e0a040678ca3f3b1d66e4884839ae70e323721b57f17506cd8aba49eb2c4e4f5",
+      "new_sha256": "4c935b7f8d60c36f952af73ddb04228dcdb6946a2552776af7365773ed7e33f0",
+      "old_utf8_bytes": 11253,
+      "new_utf8_bytes": 11682,
+      "whole_file_inverse": true,
+      "changed_regions": 2,
+      "operations": [
+        {
+          "label": "independent-exact-kind-recipe-check",
+          "before": "  require(privateIndex.size===10&&instanceIndex.size===5&&generatedIndex.size===20,\"Duplicate material selector\");",
+          "after": "  require(privateIndex.size===10&&instanceIndex.size===5&&generatedIndex.size===20,\"Duplicate material selector\");\n  for(const r of material.anonymous_instances){\n    const kind=r.class_name===\"ChartedSpace\" ? \"definition\"\n      : [\"ContractibleSpace\",\"IsManifold\"].includes(r.class_name) ? \"theorem\" : null;\n    require(kind!==null&&r.kind===kind,\"Anonymous instance recipe has the wrong declaration kind\");\n  }"
+        },
+        {
+          "label": "independent-role-specific-material-origin-kind",
+          "before": "    const actual=all.get(b.name);\n    require(actual&&actual.kind===\"definition\"&&actual.module===b.module&&actual.private===b.private&&actual.type_fingerprint===b.type_fingerprint,\"Material body/origin identity differs\");",
+          "after": "    const actual=all.get(b.name);\n    const expectedKind=b.material_kind===\"instance\"\n      ? instanceIndex.get(b.module+\"|\"+b.instance_class)?.kind : \"definition\";\n    require(actual&&actual.kind===expectedKind&&actual.module===b.module&&actual.private===b.private&&actual.type_fingerprint===b.type_fingerprint,\"Material body/origin identity differs\");"
+        }
+      ]
+    }
+  },
+  "protected_arrays": [
+    {
+      "name": "owners",
+      "sha256": "f6dfa0f6fecf20fb46f93dc68c5498352ef6ee3cc9a81dc7cb95220c29d2fa27",
+      "utf8_bytes": 3881
+    },
+    {
+      "name": "required",
+      "sha256": "476c279234a9c5e5b40f7ee2e21bb1307db5fed9395d5daabc52dc7c7ad22dc0",
+      "utf8_bytes": 27440
+    },
+    {
+      "name": "contractDefinitions",
+      "sha256": "305a359736def7ae653fcaced3b2056e10eac42bf0f0b48b5acc6547fa50209b",
+      "utf8_bytes": 1734
+    },
+    {
+      "name": "materialPrivate",
+      "sha256": "f774228ba6211c05c6776c9395f61536f216d081cfa8c98403b2fcdbe4bd3d08",
+      "utf8_bytes": 1589
+    },
+    {
+      "name": "generatedRequired",
+      "sha256": "6325ef349d1a51f1f934fd5e52a4bc4356b7f62b6b660ff5d43585580a284635",
+      "utf8_bytes": 3666
+    },
+    {
+      "name": "stateProjections",
+      "sha256": "e889196af86ba5a339bf59978e53d3735bedfcd302f074979357a4bc3faa843f",
+      "utf8_bytes": 1750
+    }
+  ],
+  "imports_options_header_exact": {
+    "sha256": "4a8f82a80ee16b8aa0fae2cc33ba8a5fda7a2e3507cd04d8eb0eef3bd14d51fc",
+    "utf8_bytes": 9212
+  },
+  "exhaustive_actual_origin_recursive_Std3_tail_exact": {
+    "sha256": "e1f8f0fa33381c1af0ca9ead12c9e28a9debfbd0fe87429619a76ccedbda0aca",
+    "utf8_bytes": 4246
+  },
+  "all_required_public_type_body_printer_checks_exact": true,
+  "scope": {
+    "owners": 45,
+    "required_public": 138,
+    "required_theorems": 118,
+    "required_definitions": 19,
+    "required_structure": 1,
+    "material_bodies": 34,
+    "public_material_definitions": 19,
+    "named_private_definitions": 10,
+    "anonymous_instances": 5,
+    "instance_definitions": 2,
+    "instance_theorems": 3,
+    "generated_state_members": 20,
+    "fresh_roots": 46
+  },
+  "implementation_inventory_unchanged": {
+    "sha256": "4364c203c384077613f86fe02ad3469ba9f6ea858fbaa30ea95d57e98bfc3ecc",
+    "utf8_bytes": 613513,
+    "implementation_utf8_bytes": 506751
+  },
+  "no_scope_deletion": true,
+  "source_fixtures_or_graph_walk": false,
+  "actual_failure": {
+    "source": "c6c59bccc9267fbee956626a94090d487b94d430",
+    "tree": "960d2255dde72f2831711fece6db68a9a4b1ab6f",
+    "run_id": 48874010954,
+    "job_id": 150297765089,
+    "attempt": 1,
+    "packet": "f89d7a3e853d56f06cf4b0f69581f4a18c601e94",
+    "canonical_manifest": "90ef47186548e67744a0e872be6413d0c9665800",
+    "raw_sha256": "49ba068b38ca2afb0fd7d184e4c76c899d9db99c54b8439b5c753a08d979a211",
+    "raw_utf8_bytes": 896458,
+    "normal_records": {
+      "PUBLIC": 138,
+      "CONTRACT": 29,
+      "AXIOMS": 0,
+      "ORIGIN": 0,
+      "TOTAL": 0
+    },
+    "actual_fresh_invocations": 0,
+    "source_cache": "53eb6ea127f7ed0ad13bd9344a51eab22fca7f8c",
+    "unchanged_primary_rejection": "c21a4c398a6f2f916c48af714a4d9e9fc1630dcf",
+    "root_terminal": "ccea4ab63a023c38bf3318bae39bcf30d8ce2cc0"
+  },
+  "material_changes": [
+    {
+      "owner": "JainFirst.Unconditional.ContinuationLevelClass.SignedSquareEndCorrection",
+      "class_name": "ContractibleSpace",
+      "must_be_private": true,
+      "kind": "theorem"
+    },
+    {
+      "owner": "JainFirst.Unconditional.ContinuationLevelClass.OriginalCoefficientFiniteForestExcision",
+      "class_name": "ChartedSpace",
+      "must_be_private": false,
+      "kind": "definition"
+    },
+    {
+      "owner": "JainFirst.Unconditional.ContinuationLevelClass.OriginalCoefficientFiniteForestExcision",
+      "class_name": "IsManifold",
+      "must_be_private": false,
+      "kind": "theorem"
+    },
+    {
+      "owner": "JainFirst.Unconditional.ContinuationLevelClass.OriginalCylindricalForestClassConservation",
+      "class_name": "ChartedSpace",
+      "must_be_private": false,
+      "kind": "definition"
+    },
+    {
+      "owner": "JainFirst.Unconditional.ContinuationLevelClass.OriginalCylindricalForestClassConservation",
+      "class_name": "IsManifold",
+      "must_be_private": false,
+      "kind": "theorem"
+    }
+  ],
+  "defined_source_slots": [
+    {
+      "owner": "JainFirst.Unconditional.ContinuationLevelClass.SignedSquareEndCorrection",
+      "source_blob": "8054680ac3ccc76def148b1f6d0243188b4384af",
+      "source_line": 47,
+      "namespace": "JainFirst.Unconditional.ContinuationLevelClass",
+      "class": "ContractibleSpace",
+      "expected_kind": "theorem",
+      "source_binders": "Exactly one explicit Bool index",
+      "private_required": true
+    },
+    {
+      "owner": "JainFirst.Unconditional.ContinuationLevelClass.OriginalCoefficientFiniteForestExcision",
+      "source_blob": "18ea8341a9cd88fbfe2e7b60748fe0a1ab917dcc",
+      "source_lines": [
+        103,
+        106
+      ],
+      "namespace": "JainFirst.Unconditional.ContinuationBubbles.CylindricalBubbleAllSitePacking",
+      "classes": [
+        "ChartedSpace",
+        "IsManifold"
+      ],
+      "expected_kinds": [
+        "definition",
+        "theorem"
+      ]
+    },
+    {
+      "owner": "JainFirst.Unconditional.ContinuationLevelClass.OriginalCylindricalForestClassConservation",
+      "source_blob": "70f8f655cbe1759c9d83c4085255a0d39d9a1183",
+      "source_lines": [
+        73,
+        76
+      ],
+      "namespace": "JainFirst.Unconditional.ContinuationLevelClass",
+      "classes": [
+        "ChartedSpace",
+        "IsManifold"
+      ],
+      "expected_kinds": [
+        "definition",
+        "theorem"
+      ]
+    }
+  ],
+  "primaries": [
+    {
+      "key": "predefinition",
+      "url": "https://raw.githubusercontent.com/leanprover/lean4/v4.36.0/src/Lean/Elab/PreDefinition/Basic.lean",
+      "git_blob": "e6c592b64d5bc9a76de33518c22f31b56ac340a2",
+      "sha256": "44501571eeb51e3104469864f568f7fad02f66a5fea9e1ae94b9500fc249cb74",
+      "utf8_bytes": 15686
+    },
+    {
+      "key": "contractible",
+      "url": "https://raw.githubusercontent.com/leanprover-community/mathlib4/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Topology/Homotopy/Contractible.lean",
+      "git_blob": "e800a9424cec43919376ec4185ea2d9f33b9439e",
+      "sha256": "4b844337f0229bafa358d4bf707e7f1eb9f66477872fb16fa87f90def2ed9359",
+      "utf8_bytes": 4717
+    },
+    {
+      "key": "isManifold",
+      "url": "https://raw.githubusercontent.com/leanprover-community/mathlib4/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Geometry/Manifold/IsManifold/Basic.lean",
+      "git_blob": "2c081d80c7c20d4e342c71cf6b8184de91425e8c",
+      "sha256": "a347cfaa327c73060ceb8305f392d736957288fd7556f57348f9443b39b3175b",
+      "utf8_bytes": 51284
+    },
+    {
+      "key": "chartedSpace",
+      "url": "https://raw.githubusercontent.com/leanprover-community/mathlib4/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Geometry/Manifold/ChartedSpace.lean",
+      "git_blob": "7bfc282a369faf220cc2ee614640eb698d59a4d9",
+      "sha256": "e996c057ade138cea4330500e3bafa2ff61b8d77228524e9a6e394431071027e",
+      "utf8_bytes": 33853
+    }
+  ],
+  "pinned_Lean_commit": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+  "pinned_Lean_path": "src/Lean/Elab/PreDefinition/Basic.lean",
+  "exact_actual_failure_gate_checks": [
+    {
+      "validator": "b118ac184b27a8c32d7b8d362245ab50505bdbff",
+      "syntax_parsed": true,
+      "actual_failure_rejected": true,
+      "message": "Compiler step has not succeeded"
+    },
+    {
+      "validator": "98214d41c6c68ab73016e143081db5012bbcd2d9",
+      "syntax_parsed": true,
+      "actual_failure_rejected": true,
+      "message": "The compiler step did not succeed"
+    }
+  ],
+  "compiler_success_claimed": false,
+  "no_new_fixtures_or_graph_walk": true,
+  "no_output_schema_change": true
+}

@@ -73,13 +73,20 @@ function independentlyCheckForest45Fresh(raw, inventory, sourceChecks, compilerS
   const instanceIndex=new Map(material.anonymous_instances.map(r=>[r.owner+"|"+r.class_name,r]));
   const generatedIndex=new Map(material.generated_state_members.map(r=>[r.name,r]));
   require(privateIndex.size===10&&instanceIndex.size===5&&generatedIndex.size===20,"Duplicate material selector");
+  for(const r of material.anonymous_instances){
+    const kind=r.class_name==="ChartedSpace" ? "definition"
+      : ["ContractibleSpace","IsManifold"].includes(r.class_name) ? "theorem" : null;
+    require(kind!==null&&r.kind===kind,"Anonymous instance recipe has the wrong declaration kind");
+  }
   const bodyNames=new Set(),seenPublicDefs=new Set(),seenPrivateDefs=new Set(),seenInstances=new Set();
   for(const b of groups.CONTRACT){
     require(typeof b.name==="string"&&!bodyNames.has(b.name),"Duplicate/missing material actual name");bodyNames.add(b.name);
     require(typeof b.body==="string"&&b.body.length>0&&!b.body.includes("⋯"),"Incomplete material definition body");
     require(typeof b.private==="boolean","Missing material visibility");fingerprint(b.body_fingerprint);fingerprint(b.type_fingerprint);
     const actual=all.get(b.name);
-    require(actual&&actual.kind==="definition"&&actual.module===b.module&&actual.private===b.private&&actual.type_fingerprint===b.type_fingerprint,"Material body/origin identity differs");
+    const expectedKind=b.material_kind==="instance"
+      ? instanceIndex.get(b.module+"|"+b.instance_class)?.kind : "definition";
+    require(actual&&actual.kind===expectedKind&&actual.module===b.module&&actual.private===b.private&&actual.type_fingerprint===b.type_fingerprint,"Material body/origin identity differs");
     if(b.material_kind==="public"){
       const r=required.get(b.name);
       require(r&&r.kind==="definition"&&r.module===b.module&&!b.private&&!seenPublicDefs.has(b.name),"Wrong public definition body");

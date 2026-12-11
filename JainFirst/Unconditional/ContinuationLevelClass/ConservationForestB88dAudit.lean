@@ -335,12 +335,17 @@ run_cmd do
     (`JainFirst.Unconditional.ContinuationLevelClass.frozenGraphShearHomotopy, `JainFirst.Unconditional.ContinuationLevelClass.FrozenGraphClassTransport),
     (`JainFirst.Unconditional.ContinuationBubbles.CylindricalBubbleAllSiteLevelReadback.sameFullPaths, `JainFirst.Unconditional.ContinuationLevelClass.OriginalMatchedLevelClocks)
   ]
-  let materialInstances : Array (Name × Name × Bool) := #[
-    (`JainFirst.Unconditional.ContinuationLevelClass.SignedSquareEndCorrection, `ContractibleSpace, true),
-    (`JainFirst.Unconditional.ContinuationLevelClass.OriginalCoefficientFiniteForestExcision, `ChartedSpace, false),
-    (`JainFirst.Unconditional.ContinuationLevelClass.OriginalCoefficientFiniteForestExcision, `IsManifold, false),
-    (`JainFirst.Unconditional.ContinuationLevelClass.OriginalCylindricalForestClassConservation, `ChartedSpace, false),
-    (`JainFirst.Unconditional.ContinuationLevelClass.OriginalCylindricalForestClassConservation, `IsManifold, false)
+  let materialInstances : Array (Name × Name × String × Name × Bool) := #[
+    (`JainFirst.Unconditional.ContinuationLevelClass.SignedSquareEndCorrection, `ContractibleSpace,
+      "theorem", `JainFirst.Unconditional.ContinuationLevelClass, true),
+    (`JainFirst.Unconditional.ContinuationLevelClass.OriginalCoefficientFiniteForestExcision, `ChartedSpace,
+      "definition", `JainFirst.Unconditional.ContinuationBubbles.CylindricalBubbleAllSitePacking, false),
+    (`JainFirst.Unconditional.ContinuationLevelClass.OriginalCoefficientFiniteForestExcision, `IsManifold,
+      "theorem", `JainFirst.Unconditional.ContinuationBubbles.CylindricalBubbleAllSitePacking, false),
+    (`JainFirst.Unconditional.ContinuationLevelClass.OriginalCylindricalForestClassConservation, `ChartedSpace,
+      "definition", `JainFirst.Unconditional.ContinuationLevelClass, false),
+    (`JainFirst.Unconditional.ContinuationLevelClass.OriginalCylindricalForestClassConservation, `IsManifold,
+      "theorem", `JainFirst.Unconditional.ContinuationLevelClass, false)
   ]
   let generatedRequired : Array (Name × Name × String) := #[
     (`JainFirst.Unconditional.ContinuationLevelClass.CoefficientForestCutState.clock_strict, `JainFirst.Unconditional.ContinuationLevelClass.OriginalCoefficientCutState, "theorem"),
@@ -523,14 +528,18 @@ run_cmd do
         logInfo m!"CONTINUATION_LEVEL_CLASS_FOREST_B88D_CONTRACT {contractRow.compress}"
   -- Resolve private declarations by their logical source name AND actual owner;
   -- never guess a compiler-generated private prefix.
-  let printMaterialBody : Name → Name → List (String × Json) → CommandElabM Unit :=
-      fun name owner extra => do
+  let printMaterialBody : Name → Name → String → List (String × Json) → CommandElabM Unit :=
+      fun name owner expectedKind extra => do
     let some info := fullEnv.find? name
       | throwError m!"Missing forest material definition: {name}"
-    let .defnInfo declaration := info
-      | throwError m!"Forest material body is not a definition: {name}"
-    if declaration.value.hasMVar || declaration.value.hasFVar ||
-        declaration.value.hasLooseBVars then
+    unless kindOf info == expectedKind do
+      throwError m!"Forest material body has the wrong declaration kind: {name}"
+    let value ← match info with
+      | .defnInfo declaration => pure declaration.value
+      | .thmInfo declaration => pure declaration.value
+      | _ => throwError m!"Forest material body is not a definition or theorem: {name}"
+    if value.hasMVar || value.hasFVar ||
+        value.hasLooseBVars then
       throwError m!"Forest material definition has an open body: {name}"
     let renderedBody ← liftTermElabM do
       withOptions (fun opts =>
@@ -539,7 +548,7 @@ run_cmd do
           let opts := opts.setBool `pp.proofs true
           let opts := opts.setBool `pp.funBinderTypes true
           opts.setBool `pp.letVarTypes true) do
-        return (← Meta.ppExpr declaration.value).pretty (width := 1000000)
+        return (← Meta.ppExpr value).pretty (width := 1000000)
     if renderedBody.contains '⋯' then
       throwError m!"Incomplete forest material definition body: {name}"
     let row := Json.mkObj (extra ++ [
@@ -547,7 +556,7 @@ run_cmd do
       ("module", toJson owner.toString),
       ("private", toJson (isPrivateName name)),
       ("type_fingerprint", toJson ((hash info.type).toNat)),
-      ("body_fingerprint", toJson ((hash declaration.value).toNat)),
+      ("body_fingerprint", toJson ((hash value).toNat)),
       ("body", toJson renderedBody)])
     logInfo m!"CONTINUATION_LEVEL_CLASS_FOREST_B88D_CONTRACT {row.compress}"
   for (sourceName, owner) in materialPrivate do
@@ -568,13 +577,13 @@ run_cmd do
     if seenContractNames.contains name then
       throwError m!"Duplicate forest material body: {name}"
     seenContractNames := seenContractNames.push name
-    printMaterialBody name owner [
+    printMaterialBody name owner "definition" [
       ("material_kind", toJson ("named_private" : String)),
       ("source_name", toJson sourceName.toString)]
-  -- Anonymous declarations are selected by their exact owner and elaborated
-  -- class head. This covers the private contraction instance and all four
-  -- source-local trace atlas/manifold instances without relying on auto names.
-  for (owner, expectedClass, mustBePrivate) in materialInstances do
+  -- Instances are selected by actual owner, exact source namespace, class head
+  -- and declaration kind. Prop-valued instances elaborate as theorems.
+  -- Nested generated helpers remain covered by the exhaustive origin audit.
+  for (owner, expectedClass, expectedKind, sourceNamespace, mustBePrivate) in materialInstances do
     unless owners.contains owner do
       throwError m!"Unknown forest instance owner: {owner}"
     let candidates := fullEnv.constants.fold (init := #[]) fun acc name _ =>
@@ -585,23 +594,30 @@ run_cmd do
     let mut resolvedNames : Array Name := #[]
     for name in candidates do
       match fullEnv.find? name with
-      | some (.defnInfo declaration) =>
-        let matchesClass ← liftTermElabM do
-          Meta.forallTelescope declaration.type fun _ target => do
-            return match target.getAppFn with
-              | .const head _ => head == expectedClass
-              | _ => false
-        if matchesClass then resolvedNames := resolvedNames.push name
-      | _ => pure ()
+      | some info =>
+        if kindOf info == expectedKind &&
+            (privateToUserName name).getPrefix == sourceNamespace then
+          let matchesClass ← liftTermElabM do
+            Meta.forallTelescope info.type fun binders target => do
+              -- The private contraction instance has exactly one Bool index.
+              if mustBePrivate then
+                if binders.size != 1 then return false
+                let binderType ← Meta.inferType binders[0]!
+                if !binderType.isConstOf ``Bool then return false
+              return match target.getAppFn with
+                | .const head _ => head == expectedClass
+                | _ => false
+          if matchesClass then resolvedNames := resolvedNames.push name
+      | none => pure ()
     unless resolvedNames.size == 1 do
-      throwError m!"Forest instance must have one actual class-head match: {owner}, {expectedClass}"
+      throwError m!"Forest instance must have one actual source match: {owner}, {expectedClass}, {expectedKind}; found {resolvedNames}"
     let name := resolvedNames[0]!
     if mustBePrivate && !isPrivateName name then
       throwError m!"Forest contraction instance must remain private: {name}"
     if seenContractNames.contains name then
       throwError m!"Duplicate forest material instance body: {name}"
     seenContractNames := seenContractNames.push name
-    printMaterialBody name owner [
+    printMaterialBody name owner expectedKind [
       ("material_kind", toJson ("instance" : String)),
       ("instance_class", toJson expectedClass.toString)]
   unless seenContractNames.size ==
