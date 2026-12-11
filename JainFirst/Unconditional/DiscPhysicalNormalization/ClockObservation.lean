@@ -80,46 +80,61 @@ variable {V E : Type} [Fintype V] [Fintype E] [DecidableEq E]
   (x : HamiltonianChord (F.data aL) globalTrine globalEquators) (side : Bool)
   (b : RetainedOriginalTrineFaceFibre F aL x side) (node : ℝ)
 
-local notation "Q" a:max =>
-  W.trineMeasured x side b node (a : Pos).val (a : Pos).property
-local notation "X" a:max =>
-  FaceConformalW1p side node (a : Pos).val δ (Q a).native.chart.planes
-
 /-- The retained physical observation for the literal original W row. -/
 def trineObservation (a : Pos) : C₀(ClosedStripDomain, Fibre) →L[ℝ] (ℝ × ℝ) :=
   discPhysicalObservation (W.trineFrames x side b) (discClockCutoff side node) hεL hπ a
 
 /-- The exact pullback to the original measured source. -/
-def trineNormalization (a : Pos) : X a →L[ℝ] (ℝ × ℝ) :=
-  pullback (Q a) (trineObservation W hεL hπ x side b node a)
+def trineNormalization (a : Pos) :
+    FaceConformalW1p side node a.val δ
+      (W.trineMeasured x side b node a.val a.property).native.chart.planes →L[ℝ] (ℝ × ℝ) :=
+  pullback (W.trineMeasured x side b node a.val a.property)
+    (trineObservation W hεL hπ x side b node a)
 
 /-- This same kernel, with the inherited source norm, is the one retained
 for all later inverse, correction and approaching-strip statements. -/
-def trineNormalizationKernel (a : Pos) : Submodule ℝ (X a) :=
+def trineNormalizationKernel (a : Pos) :
+    Submodule ℝ (FaceConformalW1p side node a.val δ
+      (W.trineMeasured x side b node a.val a.property).native.chart.planes) :=
   (trineNormalization W hεL hπ x side b node a).ker
 
 theorem trineNormalizationKernel_closed (a : Pos) :
-    IsClosed (trineNormalizationKernel W hεL hπ x side b node a : Set (X a)) :=
+    IsClosed (trineNormalizationKernel W hεL hπ x side b node a :
+      Set (FaceConformalW1p side node a.val δ
+        (W.trineMeasured x side b node a.val a.property).native.chart.planes)) :=
   (trineNormalization W hεL hπ x side b node a).isClosed_ker
 
 /-- The physical normalization is defined on physical maps by their
 unique original inverse field, without a completed source preimage. -/
-def trinePhysicalNormalization (a : Pos) : physicalDomain (Q a).native.tube → ℝ × ℝ :=
-  physicalPhase (Q a).native.tube (trineObservation W hεL hπ x side b node a)
+def trinePhysicalNormalization (a : Pos) :
+    physicalDomain (W.trineMeasured x side b node a.val a.property).native.tube → ℝ × ℝ :=
+  physicalPhase (W.trineMeasured x side b node a.val a.property).native.tube
+    (trineObservation W hεL hπ x side b node a)
 
 /-- Exact equality for every state in W's original full region. -/
-theorem trinePhysicalNormalization_pullback (a : Pos) (u : X a) (hu : u ∈ (Q a).region) :
+theorem trinePhysicalNormalization_pullback (a : Pos)
+    (u : FaceConformalW1p side node a.val δ
+      (W.trineMeasured x side b node a.val a.property).native.chart.planes)
+    (hu : u ∈ (W.trineMeasured x side b node a.val a.property).region) :
     trinePhysicalNormalization W hεL hπ x side b node a
-      ⟨(Q a).map u, measuredMap_mem_physicalDomain (Q a) u hu⟩ =
+      ⟨(W.trineMeasured x side b node a.val a.property).map u,
+        measuredMap_mem_physicalDomain
+          (W.trineMeasured x side b node a.val a.property) u hu⟩ =
       trineNormalization W hεL hπ x side b node a u :=
-  physicalPhase_map (Q a) (trineObservation W hεL hπ x side b node a) u hu
+  physicalPhase_map (W.trineMeasured x side b node a.val a.property)
+    (trineObservation W hεL hπ x side b node a) u hu
 
 theorem trineNormalizationKernel_iff_physical_zero
-    (a : Pos) (u : X a) (hu : u ∈ (Q a).region) :
+    (a : Pos)
+    (u : FaceConformalW1p side node a.val δ
+      (W.trineMeasured x side b node a.val a.property).native.chart.planes)
+    (hu : u ∈ (W.trineMeasured x side b node a.val a.property).region) :
     u ∈ trineNormalizationKernel W hεL hπ x side b node a ↔
       trinePhysicalNormalization W hεL hπ x side b node a
-        ⟨(Q a).map u, measuredMap_mem_physicalDomain (Q a) u hu⟩ = 0 :=
-  mem_pullback_ker_iff_physicalPhase_zero (Q a)
+        ⟨(W.trineMeasured x side b node a.val a.property).map u,
+          measuredMap_mem_physicalDomain
+            (W.trineMeasured x side b node a.val a.property) u hu⟩ = 0 :=
+  mem_pullback_ker_iff_physicalPhase_zero (W.trineMeasured x side b node a.val a.property)
     (trineObservation W hεL hπ x side b node a) u hu
 
 /-- Operator-norm continuity under precisely the original local source
@@ -129,7 +144,8 @@ theorem continuous_trineNormalization (hδ : 0 ≤ δ) (a₀ : Pos) :
       (trineNormalization W hεL hπ x side b node a.val).comp
         (W.trineSourceMap x side b node hεL hπ a₀ hδ a).toContinuousLinearMap) := by
   exact continuous_varying_pullback_source
-    (fun a : Pos ↦ Q a) a₀ (DiscScaleFrames.trineFrames W hδ hεL hπ x side b node a₀)
+    (fun a : Pos ↦ W.trineMeasured x side b node a.val a.property) a₀
+    (DiscScaleFrames.trineFrames W hδ hεL hπ x side b node a₀)
     (trineObservation W hεL hπ x side b node)
     (continuous_discPhysicalObservation (W.trineFrames x side b)
       (discClockCutoff side node) hεL hπ)

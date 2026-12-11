@@ -49,11 +49,6 @@ variable {V E : Type} [Fintype V] [Fintype E] [DecidableEq E]
   (x : HamiltonianChord (F.data aL) globalTrine globalEquators) (side : Bool)
   (b : RetainedOriginalTrineFaceFibre F aL x side) (node : ℝ)
 
-local notation "Q" a:max =>
-  W.trineMeasured x side b node (a : Pos).val (a : Pos).property
-local notation "X" a:max =>
-  FaceConformalW1p side node (a : Pos).val δ (Q a).native.chart.planes
-
 /-- Independence is derived from the same original holomorphic disc and
 the actual W tube. It is not input to the selected normalization. -/
 theorem trineClockCombination_independent (a : Pos) :
@@ -66,7 +61,7 @@ theorem trineClockCombination_independent (a : Pos) :
   let R := W.trineFrames x side b
   have hTube := (W.trine x side b node a.val a.property).property.2.2.1
   obtain ⟨p, hp, hRank⟩ := exists_discClockFields_independent_mem_open_core R node a.val
-    a.property (Q a).native.tube hTube hεL hπ
+    a.property (W.trineMeasured x side b node a.val a.property).native.tube hTube hεL hπ
     (movingDiscWindow C a) (movingDiscWindow_open C a) (movingDiscWindow_nonempty C a)
     (fun p hp ↦ (movingDiscWindow_core C a hp).1)
     (fun p hp ↦ (movingDiscWindow_core C a hp).2)
@@ -91,22 +86,25 @@ theorem trineNormalization_surjective (a : Pos) :
   let R := W.trineFrames x side b
   let A := movingCompactDiscClock C R hεL hπ a 0
   let B := movingCompactDiscClock C R hεL hπ a 1
-  obtain ⟨u, hu⟩ := exists_measured_compact_field (Q a) (movingDiscClock C R a 0)
+  obtain ⟨u, hu⟩ := exists_measured_compact_field
+    (W.trineMeasured x side b node a.val a.property) (movingDiscClock C R a 0)
     (movingDiscClock_smooth C R hεL hπ a 0).contDiffOn
     (movingDiscClock_compact C R a 0) (movingDiscClock_interior C R a 0)
-  obtain ⟨v, hv⟩ := exists_measured_compact_field (Q a) (movingDiscClock C R a 1)
+  obtain ⟨v, hv⟩ := exists_measured_compact_field
+    (W.trineMeasured x side b node a.val a.property) (movingDiscClock C R a 1)
     (movingDiscClock_smooth C R hεL hπ a 1).contDiffOn
     (movingDiscClock_compact C R a 1) (movingDiscClock_interior C R a 1)
   exact clockObservation_surjective_of_lifts discClockHilbertEmbedding
     discClockHilbertEmbedding_injective A B
     (trineClockCombination_independent W hεL hπ x side b node a)
-    (Q a).physicalValue u v hu hv
+    (W.trineMeasured x side b node a.val a.property).physicalValue u v hu hv
 
 /-- The retained source-coordinate expression near a positive base
 scale uses precisely W's already selected source maps. -/
 def trineTransportedNormalization (hδ : 0 ≤ δ) (a₀ : Pos)
     (a : (W.actualTrineSourceGauge x side b node hεL hπ a₀).neighborhood) :
-    X a₀ →L[ℝ] (ℝ × ℝ) :=
+    FaceConformalW1p side node a₀.val δ
+      (W.trineMeasured x side b node a₀.val a₀.property).native.chart.planes →L[ℝ] (ℝ × ℝ) :=
   (trineNormalization W hεL hπ x side b node a.val).comp
     (W.trineSourceMap x side b node hεL hπ a₀ hδ a).toContinuousLinearMap
 
@@ -121,7 +119,12 @@ def TrineNormalizationKernelsContinuous (hδ : 0 ≤ δ) (a₀ : Pos) : Prop :=
   let α := (W.actualTrineSourceGauge x side b node hεL hπ a₀).neighborhood
   let base : α := ⟨a₀, (W.actualTrineSourceGauge x side b node hεL hπ a₀).base_mem⟩
   let Λ := trineTransportedNormalization W hεL hπ x side b node hδ a₀
-  ∃ (U : Set α) (_hU : IsOpen U) (_ha : base ∈ U) (P : U → X a₀ →L[ℝ] X a₀),
+  ∃ (U : Set α) (_hU : IsOpen U) (_ha : base ∈ U)
+    (P : U →
+      FaceConformalW1p side node a₀.val δ
+        (W.trineMeasured x side b node a₀.val a₀.property).native.chart.planes →L[ℝ]
+      FaceConformalW1p side node a₀.val δ
+        (W.trineMeasured x side b node a₀.val a₀.property).native.chart.planes),
     Continuous P ∧ ∀ a : U,
       (P a).range = (Λ a.val).ker ∧ (P a).comp (P a) = P a ∧
       ∀ u ∈ (Λ a.val).ker, P a u = u
