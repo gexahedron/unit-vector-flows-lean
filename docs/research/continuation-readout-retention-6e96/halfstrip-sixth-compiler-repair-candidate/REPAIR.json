@@ -1,0 +1,211 @@
+{
+  "kind": "Authored, uncompiled sixth half-strip compiler-repair candidate",
+  "author": "evidence_review",
+  "independent_review": "Pending root review. This is an authored repair, not an independent review.",
+  "base": {
+    "commit": "ff308621b4923f963bbd1be81687f78144fae7ff",
+    "tree": "2b7e32378e3696f366bb281bfb8afbdcc362c302",
+    "source": "JainFirst/Pairwise/NativeContinuationPreglueOrdinaryOffCentreReadout.lean",
+    "bytes": 22575,
+    "sha256": "a3aae641e9d369f4c94a9ad95da21604daede1e35726bab173c58df081fa8396",
+    "git_blob": "74517bf611dae585c18cc39a5798556be1e8d23e"
+  },
+  "candidate": {
+    "path": "docs/research/continuation-readout-retention-6e96/halfstrip-sixth-compiler-repair-candidate/JainFirst/Pairwise/NativeContinuationPreglueOrdinaryOffCentreReadout.lean",
+    "bytes": 23305,
+    "sha256": "58b77fa2831f7c446deb861a098dd7d7182868f7ec19b408059bfff1fc619b2a",
+    "blob": "f56a0a3d056ad12b6b14e63b89e18a83affc0c1f",
+    "lines": 401,
+    "exact_inverse": true,
+    "public_headers": 5,
+    "public_headers_byte_identical": true,
+    "reader_definition_bodies_identical": true,
+    "edit_groups": 6
+  },
+  "observed_evidence": {
+    "run": 48683687064,
+    "attempt": 1,
+    "job": 149640816702,
+    "producer": "d073cd280f9c5eb2ee024881240cf0efdb28fad9",
+    "source_commit": "ff308621b4923f963bbd1be81687f78144fae7ff",
+    "original_completed_job": {
+      "bytes": 165867,
+      "sha256": "3aba6abcd03569ca650c81d6458336bbd94ac3725ca234a2cfbed02bc215336f",
+      "retrieval": "Exact decoded GitHub job-log response."
+    },
+    "incremental": {
+      "bytes": 6461,
+      "sha256": "83c85effc395fcbc24289fff6a516cc8d2078749b024e2f4b6de9030e004276b",
+      "recovery": "Removed each GitHub timestamp prefix from the literal incremental section ending at error: build failed; result matches the original printed index exactly."
+    },
+    "original_printed_index": {
+      "bytes": 4479,
+      "sha256": "5b1f29f761c92b0b374386868c74f0e5df1fef2f158379ddd8c1f13f6230408d"
+    },
+    "diagnostics": [
+      {
+        "line": 318,
+        "column": 6,
+        "finding": "Forward comparison remains expressed with sphereProductInclusion under mfderiv, while the target uses the bundled inclusion; the local function-equality simp did not transport the derivative."
+      },
+      {
+        "line": 323,
+        "column": 6,
+        "finding": "The centre-frame theorem and target print the same equation, but the compiler rejects their hidden elaborated types after simplification. The log names non-exposed SmoothEmbedding.ofIsSmoothEmbedding and also Real instances/fderiv; it does not establish which hidden comparison is decisive."
+      },
+      {
+        "line": 346,
+        "column": 6,
+        "finding": "The centre-frame theorem remains evaluated at (W.tube.frame 0 z) ((W.tube.frame 0 z).symm v), while the target is evaluated at v."
+      },
+      {
+        "line": 353,
+        "column": 4,
+        "finding": "The reverse Gram readback has the same sphereProductInclusion versus bundled-inclusion derivative discrepancy."
+      }
+    ],
+    "only_failed_owner": "JainFirst/Pairwise/NativeContinuationPreglueOrdinaryOffCentreReadout.lean",
+    "fresh_acceptance": "None. Incremental build failed; the acceptance wrapper was not invoked."
+  },
+  "repair_design": [
+    "Add import all only for the actual sphereProductInclusion defining owner StationarySphereFrameNorm and the actual bundled SmoothEmbedding defining owner TauCeti.Geometry.Manifold.SmoothEmbedding.Basic. The Mathlib SmoothEmbedding file defines the predicate, not this bundled constructor. The existing sphereProductModel is already an exposed abbreviation and needs no added import.",
+    "Preserve the fixed model DIncl : Pt → Fibre →L[ℝ] Ambient and the original congrArg DIncl hPoint. Derive a new equality of fixed-model continuous linear maps by congrArg of the explicitly typed function f ↦ mfderiv Iₛ 𝓘(ℝ, Ambient) f p, applied to the existing hInclFun equality.",
+    "Rewrite the new fixed-model CLM equality in the two actual ordinary vertical/Gram theorems, instead of asking simp to rewrite a function equality through mfderiv and its dependent tangent-space presentation.",
+    "State one shared typed centre identity for arbitrary w : Fibre. Change only its local goal to the literal fderiv.comp/inr expression, and call the existing readout_vertical_centre_frame with explicit original X/M/I/Amb/F/incl/A indices.",
+    "Derive the reverse centre readback by congrArg of the fixed fibreDerivative map applied to (FP.apply_symm_apply v).symm, followed by the shared centre identity. No simplifier cancellation or new inverse premise is required."
+  ],
+  "preserved": [
+    "All five public source headers are byte-identical: two reader definitions and three theorems.",
+    "Both complete reader definition bodies are byte-identical.",
+    "The full regional estimate theorem body and final two-inverse theorem body remain byte-identical.",
+    "Original G, φ, axes, u, A, C, centre, W, δ, shift, ξ, z, radius proof hx and physical point equality hPoint are retained.",
+    "Fixed actual frame equivalences FO/FP, original hDomain, and congrArg DIncl hPoint are unchanged.",
+    "No new mathematical hypothesis, coefficient or inverse certificate, reselected chart, radius, weight or residual premise.",
+    "No option, heartbeat budget, linter setting, audit, manifest, parser, workflow, production owner or cache is changed by this research-only checkpoint."
+  ],
+  "validation": {
+    "executed": "V8 byte/hash/Git-blob checks, exactly six disclosed substitutions, full inverse restoring the original source, all five header comparison, both reader-body comparison, original full-job and indexed incremental integrity, pinned primary-source reads.",
+    "no_native_environment": true,
+    "not_executed": [
+      "Lean or Lake",
+      "Python AST checks",
+      "Hosted fresh replay",
+      "Receipt acceptance"
+    ],
+    "limits": "The four diagnoses are original observations. The typed centre application and targeted visibility imports are a bounded elaboration repair hypothesis until the unchanged hosted gate succeeds. No source inspection is reported as compiler acceptance."
+  },
+  "primary_inputs": [
+    {
+      "repository": "gexahedron/unit-vector-flows-lean",
+      "commit": "ff308621b4923f963bbd1be81687f78144fae7ff",
+      "path": "JainFirst/Floer/SphereProduct.lean",
+      "bytes": 2667,
+      "sha256": "a1698f026388285a865f1449976e469254cb3d2ddf2e3b3cdb7b7052371d4f4f",
+      "git_blob": "57c23de20f062d3438b51944b05bbb50bea2ed23"
+    },
+    {
+      "repository": "gexahedron/unit-vector-flows-lean",
+      "commit": "ff308621b4923f963bbd1be81687f78144fae7ff",
+      "path": "JainFirst/Floer/V4/PairExistence/StationarySphereFrameNorm.lean",
+      "bytes": 8523,
+      "sha256": "663b0bf75e744e1436ff42b7b5723ef43aad2221ac8e4c9dcf72cd1b7b8b0206",
+      "git_blob": "f7c4b318e054dc4cd0a3168997eaa771293c0678"
+    },
+    {
+      "repository": "TauCetiProject/TauCeti",
+      "commit": "aa3cfad1274c06cff25f2b58848498b3c3f68d0f",
+      "path": "TauCeti/Geometry/Manifold/SmoothEmbedding/Basic.lean",
+      "bytes": 15090,
+      "sha256": "455b144fc75bdb91f438b4bf890959132b854472f78b144f4c55e66d911e8727",
+      "git_blob": "04571d35cba8bc9f993177653ebe555aba0345e6"
+    },
+    {
+      "repository": "gexahedron/unit-vector-flows-lean",
+      "commit": "ff308621b4923f963bbd1be81687f78144fae7ff",
+      "path": "JainFirst/Pairwise/CobordismFixedBoundaryAmbientFrame.lean",
+      "bytes": 14464,
+      "sha256": "391fe128bebdb60b1cf5f981c21678242415bbc147c7bc2e66c6f9c7bd5f2473",
+      "git_blob": "2455c600f1bbcb225310c2a25dd43b69cf689eaf"
+    },
+    {
+      "repository": "gexahedron/unit-vector-flows-lean",
+      "commit": "ff308621b4923f963bbd1be81687f78144fae7ff",
+      "path": "JainFirst/Unconditional/ContinuationPreglueResidual/Norm.lean",
+      "bytes": 9823,
+      "sha256": "c150b05b269ea0fcccf8d400fa6cfe314691117cf6c85fdbc59a5f00ee4843e9",
+      "git_blob": "bafc1b632c7de62f26a31bbc4e31422b508d63e8"
+    },
+    {
+      "repository": "gexahedron/unit-vector-flows-lean",
+      "commit": "ff308621b4923f963bbd1be81687f78144fae7ff",
+      "path": "JainFirst/Pairwise/MixedStageCompatibleCoreSpatialCoefficientIdentification.lean",
+      "bytes": 11400,
+      "sha256": "82d8f68b6d8e276ae7038e7e1371282c0fa24cdf41ae065294a767eb1bc40212",
+      "git_blob": "d2f779b0c3a253178660d537db0c322215d76c4a"
+    },
+    {
+      "repository": "gexahedron/unit-vector-flows-lean",
+      "commit": "ff308621b4923f963bbd1be81687f78144fae7ff",
+      "path": "JainFirst/Floer/V4/PairExistence/CompactFiberDerivative.lean",
+      "bytes": 6001,
+      "sha256": "09e11a45ae413acee780d969f027db5c453f8df8c6baac5bd8a7e30f4de0b31b",
+      "git_blob": "6d8ea24eef4b77515581e48c875278e8e5e57630"
+    },
+    {
+      "repository": "leanprover-community/mathlib4",
+      "commit": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+      "path": "Mathlib/Geometry/Manifold/MFDeriv/Defs.lean",
+      "bytes": 19161,
+      "sha256": "771f8674774a256a2b7c0233bc7222663feb2657e22a0db106c63dcf83473082",
+      "git_blob": "dbdd8077804326e44712b2ea02328ecfdd82d0f8"
+    },
+    {
+      "repository": "leanprover-community/mathlib4",
+      "commit": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+      "path": "Mathlib/Geometry/Manifold/IsManifold/Basic.lean",
+      "bytes": 51284,
+      "sha256": "a347cfaa327c73060ceb8305f392d736957288fd7556f57348f9443b39b3175b",
+      "git_blob": "2c081d80c7c20d4e342c71cf6b8184de91425e8c"
+    },
+    {
+      "repository": "gexahedron/unit-vector-flows-lean",
+      "commit": "ff308621b4923f963bbd1be81687f78144fae7ff",
+      "path": "lake-manifest.json",
+      "bytes": 3474,
+      "sha256": "540f08fed61b6db85a958104186d3ca2b97060c3ce2d23cad248225e81e60c10",
+      "git_blob": "91cb985e775b02a98ea5f72c4c696893702c6e03"
+    }
+  ],
+  "exact_substitutions": [
+    {
+      "label": "import actual inclusion and bundled embedding definitions",
+      "before": "import all JainFirst.Floer.V4.PairExistence.CompactFiberDerivative\n",
+      "after": "import all JainFirst.Floer.V4.PairExistence.CompactFiberDerivative\nimport all JainFirst.Floer.V4.PairExistence.StationarySphereFrameNorm\nimport all TauCeti.Geometry.Manifold.SmoothEmbedding.Basic\n"
+    },
+    {
+      "label": "fixed-model derivative equality and typed retained centre identity",
+      "before": "  have hPointD : DIncl (C.tube.tube (z + (shift, 0), ξ z)) =\n      DIncl (stripMap centre z) := congrArg DIncl hPoint\n  constructor\n",
+      "after": "  have hDIncl (p : Pt) :\n      DIncl p =\n        (mfderiv Iₛ 𝓘(ℝ, Ambient) (sphereProductInclusion D) p :\n          Fibre →L[ℝ] Ambient) :=\n    congrArg (fun f : Pt → Ambient ↦\n      (mfderiv Iₛ 𝓘(ℝ, Ambient) f p : Fibre →L[ℝ] Ambient)) hInclFun\n  have hPointD : DIncl (C.tube.tube (z + (shift, 0), ξ z)) =\n      DIncl (stripMap centre z) := congrArg DIncl hPoint\n  have hCentre (w : Fibre) :\n      fiberDerivative A.readout (stripMap W.features z, (0 : Fibre)) (FP w) =\n        DIncl (stripMap centre z) w := by\n    change ((fderiv ℝ A.readout (stripMap W.features z, (0 : Fibre))).comp\n        (ContinuousLinearMap.inr ℝ F Fibre)) (W.tube.frame 0 z w) =\n      (mfderiv Iₛ 𝓘(ℝ, Ambient) (incl : Pt → Ambient) (stripMap centre z)) w\n    exact JainFirst.Unconditional.ContinuationPreglueResidual.readout_vertical_centre_frame\n      (X := Fibre) (M := Pt) (I := Iₛ) (Amb := Ambient) (F := F)\n      (incl := incl) (A := A) W hz w\n  constructor\n"
+    },
+    {
+      "label": "forward derivative comparison",
+      "before": "      simpa only [DIncl, FO, hInclFun] using\n        mixedStageCompatibleCoreSpatialVertical_eq_tube G φ axes (core u) C.frame C.tube\n          C.compactTube_eq (z + (shift, 0)) (ξ z) hx v\n    have hCentre : fiberDerivative A.readout (stripMap W.features z, 0)\n        (FP (FO.symm v)) = DIncl (stripMap centre z) (FO.symm v) := by\n      simpa only [fiberDerivative, FP, DIncl] using\n        JainFirst.Unconditional.ContinuationPreglueResidual.readout_vertical_centre_frame\n          W hz (FO.symm v)\n",
+      "after": "      rw [hDIncl]\n      exact mixedStageCompatibleCoreSpatialVertical_eq_tube G φ axes (core u) C.frame C.tube\n        C.compactTube_eq (z + (shift, 0)) (ξ z) hx v\n"
+    },
+    {
+      "label": "use typed centre equality at the actual inverse frame vector",
+      "before": "        hPointD).trans hCentre.symm)\n",
+      "after": "        hPointD).trans (hCentre (FO.symm v)).symm)\n"
+    },
+    {
+      "label": "reverse direct frame inverse cancellation",
+      "before": "      simpa only [fiberDerivative, FP, DIncl, ContinuousLinearEquiv.apply_symm_apply] using\n        JainFirst.Unconditional.ContinuationPreglueResidual.readout_vertical_centre_frame\n          W hz (FP.symm v)\n",
+      "after": "      calc\n        _ = fiberDerivative A.readout (stripMap W.features z, (0 : Fibre))\n            (FP (FP.symm v)) :=\n          congrArg (fun w : Fibre ↦\n            fiberDerivative A.readout (stripMap W.features z, (0 : Fibre)) w)\n            (FP.apply_symm_apply v).symm\n        _ = _ := hCentre (FP.symm v)\n"
+    },
+    {
+      "label": "reverse derivative comparison",
+      "before": "    simpa only [DIncl, FO, FP, hInclFun] using\n      mixedStageCompatibleCoreSpatialRead_eq_tube G φ axes (core u) C.frame C.tube\n        C.compactTube_eq (z + (shift, 0)) (ξ z) hx hDomain (FP.symm v)\n",
+      "after": "    rw [hDIncl]\n    exact mixedStageCompatibleCoreSpatialRead_eq_tube G φ axes (core u) C.frame C.tube\n      C.compactTube_eq (z + (shift, 0)) (ξ z) hx hDomain (FP.symm v)\n"
+    }
+  ]
+}
