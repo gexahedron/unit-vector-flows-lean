@@ -2,6 +2,7 @@ module
 
 public import JainFirst.Pairwise.NativeContinuationPreglueReadoutRegionalFrame
 public import JainFirst.Unconditional.ContinuationBreakingFrames.Interfaces
+import all JainFirst.Floer.StripDomain
 
 /-!
 # The literal continuation-breaking collars supply the comparison identities
@@ -56,7 +57,7 @@ variable {E Amb F X H M V : Type}
   {form : SmoothTwoForm I M} {D₀ : ContinuationData form}
   {Pminus Pplus : StripData form} {O Kfamily : Set M}
   {family : AdmissibleContinuationFamily D₀ Pminus Pplus O Kfamily}
-  {a : HilbertParameters} {δ : ℝ}
+  {a : JainFirst.Analysis.HilbertParameters} {δ : ℝ}
   {incl : SmoothEmbedding I 𝓘(ℝ, Amb) ∞ M Amb}
   {P : StripData form} {L₀ L₁ : Set M}
   {lower upper : ChordInterval → Set M}
@@ -127,12 +128,13 @@ theorem negative_central_readout_eq_frames
       preglueToComponentReadout T.coefficients g (T.frames R hR) x 0 z =
         (C.tube.frame x z : E ≃L[ℝ] E).toContinuousLinearMap.comp
           ((T.frames R hR).tube.frame 0 z : E ≃L[ℝ] E).symm.toContinuousLinearMap := by
+  have hPairZero : ((0 : ℝ), (0 : ℝ)) = (0 : Point) := rfl
   have hPoint := negative_componentPoint_from_central T hMap R hR hz hCentral
   constructor
-  · simpa only [add_zero] using componentToPreglueReadout_eq_frames
-      T.coefficients g (T.frames R hR) hx 0 hz (by simpa only [add_zero] using hPoint)
-  · simpa only [add_zero] using preglueToComponentReadout_eq_frames
-      T.coefficients g (T.frames R hR) hx 0 hz (by simpa only [add_zero] using hPoint)
+  · simpa only [hPairZero, add_zero] using componentToPreglueReadout_eq_frames
+      T.coefficients g (T.frames R hR) hx 0 hz (by simpa only [hPairZero, add_zero] using hPoint)
+  · simpa only [hPairZero, add_zero] using preglueToComponentReadout_eq_frames
+      T.coefficients g (T.frames R hR) hx 0 hz (by simpa only [hPairZero, add_zero] using hPoint)
 
 /-- The two actual fields are mutual inverses on the negative central
 region, with the original chart/state and the literal retained preglue frame. -/
@@ -144,9 +146,10 @@ theorem negative_central_readout_inverse
       (componentToPreglueReadout T.coefficients g (T.frames R hR) x 0 z v) = v ∧
     componentToPreglueReadout T.coefficients g (T.frames R hR) x 0 z
       (preglueToComponentReadout T.coefficients g (T.frames R hR) x 0 z v) = v := by
+  have hPairZero : ((0 : ℝ), (0 : ℝ)) = (0 : Point) := rfl
   have hPoint := negative_componentPoint_from_central T hMap R hR hz hCentral
   exact preglue_component_readout_inverse T.coefficients g (T.frames R hR) hx 0 hz
-    (by simpa only [add_zero] using hPoint) v
+    (by simpa only [hPairZero, add_zero] using hPoint) v
 
 /-- The same physical brane gives forward trace-plane preservation on
 both boundary lines of the literal negative central region. -/
@@ -193,8 +196,11 @@ theorem negative_central_framedCentre_eventuallyEq_component
   have hStrip : ∀ᶠ q : Point in 𝓝 z, q ∈ openStrip :=
     (isOpen_Ioo.preimage continuous_snd).mem_nhds hz
   filter_upwards [hNear, hStrip] with q hq hqStrip
-  exact negative_framedCentre_eq_component_on_central T hMap R hR
-    (Ioo_subset_Icc_self hqStrip) hq.le
+  have hqClosed : q ∈ Floer.closedStrip := by
+    change q.2 ∈ Icc (0 : ℝ) 1
+    change q.2 ∈ Ioo (0 : ℝ) 1 at hqStrip
+    exact Ioo_subset_Icc_self hqStrip
+  exact negative_framedCentre_eq_component_on_central T hMap R hR hqClosed hq.le
 
 /-- Ambient first derivatives agree on the strict central region because
 the actual physical source germs agree there. This is not the full
@@ -273,12 +279,13 @@ theorem positive_central_readout_eq_frames
       preglueToComponentReadout T.coefficients g (T.frames R hR) x 0 z =
         (C.tube.frame x z : E ≃L[ℝ] E).toContinuousLinearMap.comp
           ((T.frames R hR).tube.frame 0 z : E ≃L[ℝ] E).symm.toContinuousLinearMap := by
+  have hPairZero : ((0 : ℝ), (0 : ℝ)) = (0 : Point) := rfl
   have hPoint := positive_componentPoint_from_central T hMap R hR hz hCentral
   constructor
-  · simpa only [add_zero] using componentToPreglueReadout_eq_frames
-      T.coefficients g (T.frames R hR) hx 0 hz (by simpa only [add_zero] using hPoint)
-  · simpa only [add_zero] using preglueToComponentReadout_eq_frames
-      T.coefficients g (T.frames R hR) hx 0 hz (by simpa only [add_zero] using hPoint)
+  · simpa only [hPairZero, add_zero] using componentToPreglueReadout_eq_frames
+      T.coefficients g (T.frames R hR) hx 0 hz (by simpa only [hPairZero, add_zero] using hPoint)
+  · simpa only [hPairZero, add_zero] using preglueToComponentReadout_eq_frames
+      T.coefficients g (T.frames R hR) hx 0 hz (by simpa only [hPairZero, add_zero] using hPoint)
 
 /-- The two actual fields are mutual inverses on the positive central
 region, with the original chart/state and the literal retained preglue frame. -/
@@ -290,9 +297,10 @@ theorem positive_central_readout_inverse
       (componentToPreglueReadout T.coefficients g (T.frames R hR) x 0 z v) = v ∧
     componentToPreglueReadout T.coefficients g (T.frames R hR) x 0 z
       (preglueToComponentReadout T.coefficients g (T.frames R hR) x 0 z v) = v := by
+  have hPairZero : ((0 : ℝ), (0 : ℝ)) = (0 : Point) := rfl
   have hPoint := positive_componentPoint_from_central T hMap R hR hz hCentral
   exact preglue_component_readout_inverse T.coefficients g (T.frames R hR) hx 0 hz
-    (by simpa only [add_zero] using hPoint) v
+    (by simpa only [hPairZero, add_zero] using hPoint) v
 
 /-- The same physical brane gives forward trace-plane preservation on
 both boundary lines of the literal positive central region. -/
@@ -339,8 +347,11 @@ theorem positive_central_framedCentre_eventuallyEq_component
   have hStrip : ∀ᶠ q : Point in 𝓝 z, q ∈ openStrip :=
     (isOpen_Ioo.preimage continuous_snd).mem_nhds hz
   filter_upwards [hNear, hStrip] with q hq hqStrip
-  exact positive_framedCentre_eq_component_on_central T hMap R hR
-    (Ioo_subset_Icc_self hqStrip) hq.le
+  have hqClosed : q ∈ Floer.closedStrip := by
+    change q.2 ∈ Icc (0 : ℝ) 1
+    change q.2 ∈ Ioo (0 : ℝ) 1 at hqStrip
+    exact Ioo_subset_Icc_self hqStrip
+  exact positive_framedCentre_eq_component_on_central T hMap R hR hqClosed hq.le
 
 /-- Ambient first derivatives agree on the strict central region because
 the actual physical source germs agree there. This is not the full
