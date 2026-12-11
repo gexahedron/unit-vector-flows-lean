@@ -1,0 +1,112 @@
+name: Verify exact retained Fredholm evidence 23c584
+
+# Exact reviewed receiver and successful a1d provider request.
+# Read-only evidence verification; independent mathematical review remains required.
+on:
+  push:
+    branches: ["codex/23c584-a1d5-evidence-receiver"]
+    paths: [".github/workflows/relative-parameter-fredholm-evidence-23c584.yml"]
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  verify:
+    if: ${{ github.ref == 'refs/heads/codex/23c584-a1d5-evidence-receiver' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 1387bf3fb51d2620a5f04f6b9c0537340e39de39
+          persist-credentials: false
+          fetch-depth: 1
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            tools/lean/relative_parameter_fredholm_evidence_23c584.py
+            tools/lean/test_relative_parameter_fredholm_evidence_23c584.py
+            tools/lean/relative_parameter_fredholm_readback_23c584.py
+            tools/lean/test_relative_parameter_fredholm_readback_23c584.py
+            docs/validation/relative-continuation-fredholm-23c584/evidence-preparation/
+            docs/validation/relative-continuation-fredholm-23c584/expr-dag-v1/independent-js/fixtures.json
+      - name: Check focused parser and provenance rejection cases
+        run: python3 -m unittest discover -s tools/lean -p 'test_relative_parameter_fredholm_evidence_23c584.py' -v
+      - name: Verify the reviewed readback source and transport tests
+        run: |
+          python3 - <<'PY'
+          import hashlib
+          from pathlib import Path
+          expected = {
+              "tools/lean/relative_parameter_fredholm_readback_23c584.py": (
+                  "8c4908991ebc40036267a5d6b955f06c31ce4043",
+                  "eb627b453daa125a8664c56b7a85780f71f0f52865bc9283c2ad54acb4e8ee0a"),
+              "tools/lean/test_relative_parameter_fredholm_readback_23c584.py": (
+                  "368b07b7c11f931e4e8e1b2e5584ec6381229cc6",
+                  "dbd12afc9d1339bb7834339390d755709a1362824c17c399f3769c8753260650"),
+          }
+          for name, (blob, digest) in expected.items():
+              raw = Path(name).read_bytes()
+              assert hashlib.sha256(raw).hexdigest() == digest, name
+              assert hashlib.sha1(b"blob " + str(len(raw)).encode() + b"\0" + raw).hexdigest() == blob, name
+          PY
+          python3 -m unittest discover -s tools/lean -p 'test_relative_parameter_fredholm_readback_23c584.py' -v
+      - name: Verify the reviewed exact successful artifact
+        id: receiver
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: >-
+          python3 tools/lean/relative_parameter_fredholm_evidence_23c584.py
+          --request docs/validation/relative-continuation-fredholm-23c584/evidence-preparation/current-a1d5d8ee/verification-request.enabled.json
+          --output "${{ runner.temp }}/relative-parameter-fredholm-evidence"
+      - name: Export complete receiver inventory for pending independent review
+        if: success() && steps.receiver.outcome == 'success'
+        env:
+          EVIDENCE_ROOT: ${{ runner.temp }}/relative-parameter-fredholm-evidence
+          READBACK_SELECTION: ${{ runner.temp }}/relative-parameter-fredholm-readback-selection.json
+        run: |
+          # These metadata hashes are observations from this exact successful
+          # receiver, not an independent acceptance decision. Preserve its files.
+          python3 - <<'PY'
+          import json, os, sys
+          from pathlib import Path
+          sys.path.insert(0, "tools/lean")
+          import relative_parameter_fredholm_readback_23c584 as readback
+          root = Path(os.environ["EVIDENCE_ROOT"])
+          names = ("verification.json", "evidence-files.json",
+                   "required-head-index.json", "audit-summary.json")
+          raw = {name: readback.bounded(readback.checked_file(root, name), 1024**2)
+                 for name in names[:2]}
+          index = json.loads(raw["evidence-files.json"], object_pairs_hook=readback.unique)
+          expected = dict(index["complete_retained_files"])
+          expected.update({name: {"bytes": len(body), "sha256": readback.sha(body)}
+                           for name, body in raw.items()})
+          rows = []
+          for name in names:
+              actual = readback.identity(readback.checked_file(root, name))
+              readback.need(actual == expected[name], "Bootstrap original inventory mismatch")
+              rows.append({"path": name, **actual, "start": 0,
+                           "end": actual["bytes"], "whole_file": True})
+          selection = {
+              "schema": readback.SCHEMA,
+              "verification_sha256": readback.sha(raw["verification.json"]),
+              "evidence_files_sha256": readback.sha(raw["evidence-files.json"]),
+              "max_export_bytes": 1048576,
+              "files": rows,
+          }
+          readback.need(sum(row["bytes"] for row in rows) <= selection["max_export_bytes"],
+                        "Bootstrap exceeds exact complete bound")
+          Path(os.environ["READBACK_SELECTION"]).write_text(json.dumps(selection, indent=2) + "\n")
+          PY
+          python3 tools/lean/relative_parameter_fredholm_readback_23c584.py \
+            --root "$EVIDENCE_ROOT" --request "$READBACK_SELECTION"
+      - name: Preserve complete records and bounded diagnostics separately
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: relative-parameter-fredholm-evidence-23c584-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/relative-parameter-fredholm-evidence
+          compression-level: 6
+          retention-days: 14
+          if-no-files-found: error
