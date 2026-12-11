@@ -4,6 +4,7 @@ public import JainFirst.Pairwise.NativeRetainedCompactPacketCentrePointwiseError
 public import JainFirst.Pairwise.NativeRetainedCompactRecoveryReadback
 public import JainFirst.Unconditional.ContinuationPreglueResidual.AmbientGlobal
 public import JainFirst.Unconditional.ContinuationBreakingSlicedInverse.PlateauData
+import all JainFirst.Native.BlockF2ClosedCore
 
 /-!
 # Complete half-strip coefficient estimates for a supplied original recovery
