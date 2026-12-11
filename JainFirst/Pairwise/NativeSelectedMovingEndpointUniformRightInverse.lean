@@ -2,6 +2,7 @@ module
 
 public import JainFirst.Pairwise.NativeSelectedMovingEndpointDirectional
 public import JainFirst.Native.StripAnalysis.StripDirectionalUniformRightInverse
+import Mathlib.Topology.Order.Compact
 
 /-!
 # A uniform directional right-inverse bound for one original moving endpoint
@@ -35,6 +36,26 @@ open GraphTrace NativeCylindricalGraph NativeCylindricalOriginalEnds
 
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
+
+/-- Package compactness before specializing the family to the large moving
+endpoint context. The pointwise proposition is retained without unfolding it. -/
+private theorem uniform_rightInverse_preserving_property
+    {X Y : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
+    [NormedAddCommGroup Y] [NormedSpace ℝ Y] [CompleteSpace Y]
+    (δ : ℝ) (D : ℝ → X →L[ℝ] Y) (hD : Continuous D)
+    (property : ℝ → Prop)
+    (hPointwise : ∀ α : ℝ, |α| ≤ δ →
+      property α ∧ ∃ Q : Y →L[ℝ] X,
+        (D α).comp Q = ContinuousLinearMap.id ℝ Y) :
+    ∃ M > (0 : ℝ), ∀ α : ℝ, |α| ≤ δ →
+      property α ∧ ∃ Q : Y →L[ℝ] X,
+        (D α).comp Q = ContinuousLinearMap.id ℝ Y ∧ ‖Q‖ ≤ M := by
+  obtain ⟨M, hM, hBound⟩ :=
+    JainFirst.Analysis.exists_uniform_rightInverse_on_compact
+      (Icc (-δ) δ) isCompact_Icc D hD
+      (fun α hα ↦ (hPointwise α (abs_le.mpr hα)).2)
+  exact ⟨M, hM, fun α hα ↦
+    ⟨(hPointwise α hα).1, hBound α (abs_le.mp hα)⟩⟩
 
 variable {V E : Type} [Fintype V] [Fintype E] [DecidableEq E]
   {G : Graph V E} {φ : ∀ v, Fin 3 ≃ G.Incident v} {edge : E}
@@ -119,12 +140,20 @@ theorem movingEndpoint_originalSection_directional_uniform_rightInverse
               ContinuousLinearMap.id ℝ _ ∧ ‖rightInverse‖ ≤ M := by
   intro outgoing v j₀ j₁ h₀ h₁ K C hC
   let _ : CompleteSpace Fibre := FiniteDimensional.completeSpace ℝ Fibre
-  obtain ⟨hOnto, hDirectional⟩ :=
-    movingEndpoint_originalSection_directional hQ W hWeight bEnd S s he bCyl
-      hRegular forward positive u C hC
-  obtain ⟨M, hM, hBound⟩ := exists_uniform_stripDirectional_rightInverse δ
-    (cobordismFixedBoundaryTracePlanes j₀ j₁ v.map K.frame.frame h₀ h₁) 4
-    C.centreSymbol (fun α hα ↦ (hDirectional α hα).2)
-  exact ⟨hOnto, M, hM, fun α hα ↦ ⟨(hDirectional α hα).1, hBound α hα⟩⟩
+  let planes : Bool → ℝ → Submodule ℝ Fibre :=
+    cobordismFixedBoundaryTracePlanes j₀ j₁ v.map K.frame.frame h₀ h₁
+  let D : ℝ → StripW1p 0 planes 4 →L[ℝ] StripLp (E := Fibre) 4 :=
+    fun α ↦ stripJetOperator 0 planes 4 (stripDirectionalSymbol C.centreSymbol α)
+  have hOriginal := movingEndpoint_originalSection_directional
+    (V := V) (E := E) (G := G) (φ := φ) (edge := edge)
+    (R := R) (hR := hR) (a := a) (U := U) (Q := Q)
+    hQ W (ordinaryAxes := ordinaryAxes) (ε := ε) (F := F)
+    (aL := aL) (δ := δ) hWeight bEnd S s he bCyl
+    hRegular forward positive (input := input) (output := output) u C hC
+  refine ⟨hOriginal.1, ?_⟩
+  exact uniform_rightInverse_preserving_property
+    (X := StripW1p 0 planes 4) (Y := StripLp (E := Fibre) 4)
+    δ D (continuous_stripJetOperator_directional_slope (E := Fibre) planes 4 C.centreSymbol)
+    (fun α ↦ (D α).IsFredholm) hOriginal.2
 
 end JainFirst.Pairwise.NativeSelectedMovingEndpointUniformRightInverse

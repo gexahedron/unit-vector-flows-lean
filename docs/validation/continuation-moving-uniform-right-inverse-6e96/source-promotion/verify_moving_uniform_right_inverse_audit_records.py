@@ -12,7 +12,7 @@ import hashlib
 import json
 import re
 
-AUDIT_SHA256 = '478b938d81337f10c259fa1fb33fdde2a17464074651d66b0bae44945b3786d6'
+AUDIT_SHA256 = 'c662a078e28c9d6147e2000c1cdb44776518e778f79f91b5bc9fea75821107d4'
 ALLOWED = {'propext', 'Classical.choice', 'Quot.sound'}
 PREFIX = 'MOVING_UNIFORM_RIGHT_INVERSE_'
 TAGS = ['PUBLIC', 'PRIVATE', 'CONTRACT', 'STRUCTURE', 'STRUCTURE_CTOR',
@@ -67,17 +67,19 @@ def inventory(source):
     require(source.count('  let privateContractDefinitions : Array Name := #[]\n') == 1 and
             source.count('  let structureContracts : Array (Name × Name × Array Name × Array Name) := #[]\n') == 1,
             'Unexpected private-definition or structure contract inventory')
-    require(len(owners) == len(set(owners)) == 3 and len(public) == 4 and len(private) == 0,
+    require(len(owners) == len(set(owners)) == 3 and len(public) == 4 and len(private) == 1,
             'Explicit source inventory size differs')
     require(Counter(r['kind'] for r in public.values()) == {'theorem': 4},
             'Public source kinds differ')
-    require(Counter(r['kind'] for r in private.values()) == {},
+    require(Counter(r['kind'] for r in private.values()) == {'theorem': 1},
             'Private source kinds differ')
     require(public_bodies == [] and private_bodies == [],
             'Unexpected definition contract inventory')
     require({r['module'] for r in public.values()} == set(owners) and
             all(r['module'] in owners for r in private.values()), 'Unexpected contract origin')
-    expected_private = {}
+    expected_private = {
+        'JainFirst.Pairwise.NativeSelectedMovingEndpointUniformRightInverse.uniform_rightInverse_preserving_property': {'module': 'JainFirst.Pairwise.NativeSelectedMovingEndpointUniformRightInverse', 'kind': 'theorem'}
+    }
     require(private == expected_private, 'Private contract escapes its reviewed origin')
     for owner in owners:
         require(source.count('public import ' + owner + '\n') == 1 and
