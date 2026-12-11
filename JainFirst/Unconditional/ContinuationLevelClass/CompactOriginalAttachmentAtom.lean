@@ -119,8 +119,10 @@ theorem CompactActualForestPacking.descendant_of_original_attachment_atom
       cases top
       · exact hLower
       · exact hUpper
-    have h := compact_identity_selected_disc_closure (W.datum root.1)
-      (K := univ) isCompact_univ (q := L (LInv root.2.val)) top hBrane
+    have h : SelectedDiscClosure (hΩ).isNondegenerate (W.datum root.1) IdGraph
+        (L (LInv root.2.val)) univ top (if top then L₁ else L₀) (if top then L₁ else L₀) :=
+      compact_identity_selected_disc_closure (W.datum root.1)
+        (K := univ) isCompact_univ (q := L (LInv root.2.val)) top hBrane
     change SelectedDiscClosure (hΩ).isNondegenerate (W.datum root.1) IdGraph
       (L (LInv root.2.val)) univ top
       (if top then Br₁.support else Br₀.support) (if top then L₁ else L₀)
