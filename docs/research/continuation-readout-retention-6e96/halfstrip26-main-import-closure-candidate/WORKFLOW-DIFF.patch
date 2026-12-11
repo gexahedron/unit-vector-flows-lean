@@ -1,0 +1,161 @@
+--- a/.github/workflows/halfstrip26-import-closure-6e96.yml
++++ b/.github/workflows/halfstrip26-import-closure-6e96.yml
+@@ -1,11 +1,11 @@
++name: Exact HALF26 import closure against pinned current main 6e96
+-name: Exact Moving5 import closure against pinned main 6e96
+ on:
+   push:
++    branches: ['validation/continuation-halfstrip26-main-import-closure-6e96']
+-    branches: ['validation/continuation-moving5-main-import-closure-6e96']
+ permissions:
+   contents: read
+ concurrency:
++  group: halfstrip26-main-import-closure-6e96
+-  group: moving5-main-import-closure-6e96
+   cancel-in-progress: false
+ jobs:
+   compare:
+@@ -15,37 +15,55 @@
+       - name: Checkout pinned main
+         uses: actions/checkout@v4
+         with:
++          ref: 'ef04b6cb587dc638cceeca038fa0834945651c5d'
+-          ref: 'abfcf8ec177627adf5835a3c8a39489e681c1424'
+           fetch-depth: 1
+           persist-credentials: false
+       - name: Fetch exact proof objects
++        run: git fetch --no-tags --depth=1 origin 5ff8e4b0e27da44a0a147ed3616de62ec55fe62c
+-        run: git fetch --no-tags --depth=1 origin d79557c08144c0e9a3b114d245c3c787594a9e0e
+       - name: Compare complete reachable project sources and compiler configuration
+         shell: bash
+         run: |
+           python3 - <<'PYCOMPARE'
+           #!/usr/bin/env python3
++          """Compare accepted HALF26 project imports with pinned current main."""
+-          """Compare Moving5 actual project imports with pinned main."""
+           import hashlib
+           import json
+           import re
+           import subprocess
+           
++          PROOF = "5ff8e4b0e27da44a0a147ed3616de62ec55fe62c"
++          MAIN = "ef04b6cb587dc638cceeca038fa0834945651c5d"
+-          PROOF = "d79557c08144c0e9a3b114d245c3c787594a9e0e"
+-          MAIN = "abfcf8ec177627adf5835a3c8a39489e681c1424"
+           ROOTS = [
++              "JainFirst.Analysis.TubeHamiltonianResidualCovariance",
++              "JainFirst.Floer.V4.PairExistence.SpatialTubeAmbientPairJet",
++              "JainFirst.Pairwise.NativeContinuationPreglueOrdinaryAmbientJet",
++              "JainFirst.Pairwise.NativeContinuationPreglueOrdinaryCentreCovariance",
++              "JainFirst.Pairwise.NativeContinuationPreglueOrdinaryHalfStripSymbol",
++              "JainFirst.Pairwise.NativeContinuationPreglueOrdinaryHalfStripSymbolAudit",
++              "JainFirst.Pairwise.NativeContinuationPreglueOrdinaryOffCentreReadout",
++              "JainFirst.Pairwise.NativeContinuationPreglueOrdinaryReaderCorrectionBound",
++              "JainFirst.Pairwise.NativeContinuationPreglueOrdinaryReadoutUniform",
++              "JainFirst.Pairwise.NativeContinuationPreglueOrdinaryResidualCovariance",
++              "JainFirst.Pairwise.NativeContinuationPreglueReadoutUniformJets",
++              "JainFirst.Unconditional.ContinuationPreglueResidual.AmbientGlobal"
+-              "JainFirst.Pairwise.NativeSelectedMovingEndpointAudit",
+-              "JainFirst.Pairwise.NativeSelectedMovingEndpointBranes",
+-              "JainFirst.Pairwise.NativeSelectedMovingEndpointDirectional"
+           ]
+           SOURCE_SHA256 = {
++              "JainFirst.Analysis.TubeHamiltonianResidualCovariance": "242ad38d8819bd08b29f512d6d323e5a7f30173b1161f6da01d3034f7b63aae1",
++              "JainFirst.Floer.V4.PairExistence.SpatialTubeAmbientPairJet": "b6e60d610426ebe7ffc6f982475ad42aae7d3863c2d92b160b7948f73225b7fd",
++              "JainFirst.Pairwise.NativeContinuationPreglueOrdinaryAmbientJet": "9b1f95fa9c716bbf212db3f6a4f5e4b6f8f47f40d825d838fe7f19e1d39cd8a9",
++              "JainFirst.Pairwise.NativeContinuationPreglueOrdinaryCentreCovariance": "6fb312430591e84ab041389b58231bc8cef725274d802d0eae4a51c33cb5e1f9",
++              "JainFirst.Pairwise.NativeContinuationPreglueOrdinaryHalfStripSymbol": "d11a7b8f9cb4502ce316a1d3b2682d13780e239304c979b3053b8791627f142c",
++              "JainFirst.Pairwise.NativeContinuationPreglueOrdinaryHalfStripSymbolAudit": "01b5a9df32c2ec3d20db47afc2a19fa12124c1511523e4ba0bf8a320cdc65f30",
++              "JainFirst.Pairwise.NativeContinuationPreglueOrdinaryOffCentreReadout": "d2c8f0c974f39092add6d57a0a09cb563744d4cc38c18225ba6634f02d014c49",
++              "JainFirst.Pairwise.NativeContinuationPreglueOrdinaryReaderCorrectionBound": "a85d507b1981598a9d87430f4c74740fe4eb30e778511e3c02faad2871c345df",
++              "JainFirst.Pairwise.NativeContinuationPreglueOrdinaryReadoutUniform": "c7fe8307bd250d161b04c49a017face758eea276e02e064be6d07bc490fc68ed",
++              "JainFirst.Pairwise.NativeContinuationPreglueOrdinaryResidualCovariance": "9a7b5d682531927e830f15d436dc80176e3e5ddc107c482a1d9d9e8aea27d287",
++              "JainFirst.Pairwise.NativeContinuationPreglueReadoutUniformJets": "3eefb1120061f1a60ddd15544ea3a0161dd2ae5e3a303d15f474bd39369082c7",
++              "JainFirst.Unconditional.ContinuationPreglueResidual.AmbientGlobal": "4055a50f89889f691dbbe7f19d5d23ce6f6230fb64488182b7c54197fcabeafa"
+-              "JainFirst.Pairwise.NativeSelectedMovingEndpointAudit": "6a04d8e910bb5459b4694fb410582b1a4f2096af6c199e25f596ad6c93cc7881",
+-              "JainFirst.Pairwise.NativeSelectedMovingEndpointBranes": "ff23ea70fdd936e267cc86ce657ee461c34372c044ae04f3ad6b60dd83c015e4",
+-              "JainFirst.Pairwise.NativeSelectedMovingEndpointDirectional": "1fdb9b317aca7abdf24e6a1107c7976fdd02faed4bf8985761041119f34a81a7"
+           }
++          EXISTING_OWNED = {"JainFirst.Pairwise.NativeContinuationPreglueReadoutUniformJets"}
++          PROOF_TREE = "778a1d1181de90ac3b3ca51dc4dcd800b5e53ab1"
++          MAIN_TREE = "c5209d3575162af8df7971ff5f0e2238331ca817"
+-          EXISTING_OWNED = set()
+-          PROOF_TREE = "978339990b9399d979857157242ebdb35b3a2982"
+-          MAIN_TREE = "a04de019961d612b7a2f7fef62ca6e4a047ccc80"
+           CONTROLS = [
+               "tools/lean/ci.py", "tools/lean/local_ci.py", "tools/lean/lean_gate.py",
+               "lean-toolchain", "lakefile.toml", "lake-manifest.json",
+@@ -76,18 +94,26 @@
+                   "main": "112ee4e83d9cdc8449ab3b20da586d1cb88d2836e49e399a5b8eb448a65ed19d"
+               },
+               ".github/workflows/lean-ci.yml": {
++                  "proof": "1810ad87399d2b1814c2b6eed86401532c14db881e8d9961d6db48a500982c45",
++                  "main": "d8dd40d87d2a1431360878ebc2fb6e51a5bb3e7bd273a1f876d34d96dfb06bf9"
+-                  "proof": "e192af5936d91b85dcf5ac3ff03b3aa3d5a708ebc39da7f63db4900d5a357599",
+-                  "main": "e192af5936d91b85dcf5ac3ff03b3aa3d5a708ebc39da7f63db4900d5a357599"
+               }
+           }
+           KNOWN_CHANGED_INHERITED = {
++              "JainFirst/Unconditional/ContinuationLevelClass/InteriorActualForestSphericalLeaf.lean": {
++                  "proof": "dcb945708b4bccb533ad850d24b2d95729737c94",
++                  "main": "cb7b4afbce378e61cb14a1db5972c1a231b830c3"
++              },
++              "JainFirst/Unconditional/ContinuationLevelClass/InteriorFixedSphericalLeaf.lean": {
++                  "proof": "d908176aa4563f31c4f55d866ed22e2672c0b113",
++                  "main": "4828c0682e741dd59a223a185197656f4e285439"
++              },
++              "JainFirst/Unconditional/ContinuationLevelClass/InteriorLeafActualSurgery.lean": {
++                  "proof": "7e35a4b0da2c237705e54cd54ecc3deff57d5ab7",
++                  "main": "b50138467234c73af91b59a3e180e3a50f2a53a9"
+-              "JainFirst/Unconditional/ContinuationIdentityFace/Selected.lean": {
+-                  "proof": "54e2109ce9aceb7494219047463b81a0c3f0c6c0",
+-                  "main": "5e260612522b652c2383ad5a0e034b57f4d3771d"
+               },
++              "JainFirst/Unconditional/ContinuationLevelClass/InteriorLeafHomotopy.lean": {
++                  "proof": "ee794dbe6fa2101a00a9113f06c8e406c4e35311",
++                  "main": "11de49c1d4047469a1731484024d384ed7fda7e5"
+-              "JainFirst/Unconditional/RelativeIdentityRegularity/SelectedIdentityAdoption.lean": {
+-                  "proof": "e38317e53f797d12a52703c36b9f9da8dd2e1af3",
+-                  "main": "6277c8c484c2daef37df704d92ce4118f86fb28a"
+               }
+           }
+           MODULE = re.compile(r"[A-Za-z_][A-Za-z0-9_.]*")
+@@ -161,8 +187,8 @@
+           require(git("status", "--porcelain") == b"", "Dirty checkout")
+           require(git("rev-parse", PROOF + "^{tree}").decode().strip() == PROOF_TREE, "Wrong accepted proof tree")
+           require(git("rev-parse", MAIN + "^{tree}").decode().strip() == MAIN_TREE, "Wrong pinned main tree")
++          require(len(ROOTS) == 12 and set(ROOTS) == set(SOURCE_SHA256), "Wrong accepted root inventory")
++          require(EXISTING_OWNED <= set(ROOTS) and len(EXISTING_OWNED) == 1, "Wrong existing-owned inventory")
+-          require(len(ROOTS) == 3 and set(ROOTS) == set(SOURCE_SHA256), "Wrong accepted root inventory")
+-          require(EXISTING_OWNED <= set(ROOTS) and len(EXISTING_OWNED) == 0, "Wrong existing-owned inventory")
+           old, current = inventory(PROOF), inventory(MAIN)
+           owned = {m.replace(".", "/") + ".lean" for m in ROOTS}
+           existing_owned_paths = {m.replace(".", "/") + ".lean" for m in EXISTING_OWNED}
+@@ -190,7 +216,10 @@
+               if path in CONTROLS:
+                   require(before == after, "Compiler configuration or shared driver changed: " + path)
+               else:
++                  require(path == ".github/workflows/lean-ci.yml" and
++                          pins["proof"] == "1810ad87399d2b1814c2b6eed86401532c14db881e8d9961d6db48a500982c45" and
++                          pins["main"] == "d8dd40d87d2a1431360878ebc2fb6e51a5bb3e7bd273a1f876d34d96dfb06bf9",
++                          "Unexpected reviewed default-workflow split")
+-                  require(before == after, "Shared default workflow differs from the reviewed common pin")
+               control_records.append({"path": path, "proof_sha256": pins["proof"], "main_sha256": pins["main"],
+                                       "identical": before == after})
+           seen, external, records, pending = set(), set(), [], list(ROOTS)
+@@ -233,13 +262,13 @@
+               "closure_record_bytes": len(closure_bytes),
+               "closure_record_sha256": hashlib.sha256(closure_bytes).hexdigest(),
+               "external_import_count": len(external),
++              "controls_equal": sorted(CONTROLS),
+-              "controls_equal": sorted(CONTROL_PINS),
+               "controls": control_records,
+               "existing_owned_identical": sorted(EXISTING_OWNED),
+               "new_owned_roots": sorted(set(ROOTS) - EXISTING_OWNED),
+               "changed_inherited_paths_outside_closure": sorted(KNOWN_CHANGED_INHERITED),
+               "proof_tree": PROOF_TREE, "main_tree": MAIN_TREE,
++              "shared_workflow_qualification": "The six compiler/package/driver controls are byte-identical. The historical proof default workflow and current-main default workflow are separately SHA256/OID-pinned to the reviewed 1810/d8dd split. The current PR163 workflow is preserved; neither default workflow is executed by this source-only job. No seven-control equality is asserted.",
+-              "shared_workflow_qualification": "All seven explicitly pinned compiler/package/driver/default-workflow controls are byte-identical. The shared lean-ci.yml is not executed by this source-only job; its common original/current SHA256 is explicitly recorded.",
+               "qualification": "Source closure comparison only against the exact pinned main tree. Acceptance on a later main requires independent successor compatibility. Original receipt and mathematical acceptance remain separate. External packages are pinned by identical lake-manifest, toolchain and lakefile. This is not a new Lean compiler execution."
+           }, indent=2, sort_keys=True))
+           PYCOMPARE

@@ -1,0 +1,375 @@
+{
+  "schema": "halfstrip26-inactive-source-closure-derivation/v1",
+  "status": "INACTIVE-awaiting-independent-root-review",
+  "parent_controller": "ae600456275153b15fcc2153be06ad2d775988cd",
+  "intended_branch": "validation/continuation-halfstrip26-main-import-closure-6e96",
+  "workflow_path": ".github/workflows/halfstrip26-import-closure-6e96.yml",
+  "helper_path": "docs/research/continuation-readout-retention-6e96/halfstrip26-main-import-closure-candidate/verify_import_closure.py",
+  "baseline": {
+    "ref": "ae600456275153b15fcc2153be06ad2d775988cd",
+    "helper_path": "docs/research/continuation-readout-retention-6e96/moving5-main-import-closure-candidate/verify_import_closure.py",
+    "helper": {
+      "bytes": 11232,
+      "sha256": "721c40abf78f51d62f078775db1ead54b5a2972c69c955891b213410d0e6e6b8",
+      "git_blob": "0efb323cdd80be43f52521e0e04a0d0ad9b72a5e"
+    },
+    "workflow_path": ".github/workflows/moving5-import-closure-6e96.yml",
+    "workflow": {
+      "bytes": 14257,
+      "sha256": "dbd0278ec11fe6c59436e6a4f678c3a60e8c060546b3c0aab55f3b73c04e3844",
+      "git_blob": "c13ae1e4d4e7dbb01dd265142b6038bcdcf19da3"
+    },
+    "independent_approval": {
+      "ref": "cb487f8edf460d67f25a3a14040fca11e80db7ed",
+      "path": "docs/research/continuation-readout-retention-6e96/moving5-main-import-closure-candidate/ROOT-CONTROLLER-REVIEW.json",
+      "bytes": 4509,
+      "sha256": "08a747e9bb8e9324f5f25f1606fa926a1279feddf81b2c9c5754dc094e8b1388",
+      "git_blob": "addb92045bbf5ce69438caef81d793ca59c133ec"
+    }
+  },
+  "candidate": {
+    "helper": {
+      "bytes": 14088,
+      "sha256": "9c056f30a2a16f9e58f169699ee64c691419149b9bedbbe44cf25f9403e0a767",
+      "git_blob": "cedbe07a43e3c523581da9773009446904f0daf0"
+    },
+    "workflow": {
+      "bytes": 17418,
+      "sha256": "03e442ca84260ab49d5487b7eaade4cee4f34baf5ebca4414a6c2672e15f64ab",
+      "git_blob": "1d0e04c02c47a039930fa6b45f2e9f62da36d3c8"
+    }
+  },
+  "exact_transformations": {
+    "helper": {
+      "current": "#!/usr/bin/env python3\n\"\"\"Compare accepted HALF26 project imports with pinned current main.\"\"\"\nimport hashlib\nimport json\nimport re\nimport subprocess\n\nPROOF = \"5ff8e4b0e27da44a0a147ed3616de62ec55fe62c\"\nMAIN = \"ef04b6cb587dc638cceeca038fa0834945651c5d\"\nROOTS = [\n    \"JainFirst.Analysis.TubeHamiltonianResidualCovariance\",\n    \"JainFirst.Floer.V4.PairExistence.SpatialTubeAmbientPairJet\",\n    \"JainFirst.Pairwise.NativeContinuationPreglueOrdinaryAmbientJet\",\n    \"JainFirst.Pairwise.NativeContinuationPreglueOrdinaryCentreCovariance\",\n    \"JainFirst.Pairwise.NativeContinuationPreglueOrdinaryHalfStripSymbol\",\n    \"JainFirst.Pairwise.NativeContinuationPreglueOrdinaryHalfStripSymbolAudit\",\n    \"JainFirst.Pairwise.NativeContinuationPreglueOrdinaryOffCentreReadout\",\n    \"JainFirst.Pairwise.NativeContinuationPreglueOrdinaryReaderCorrectionBound\",\n    \"JainFirst.Pairwise.NativeContinuationPreglueOrdinaryReadoutUniform\",\n    \"JainFirst.Pairwise.NativeContinuationPreglueOrdinaryResidualCovariance\",\n    \"JainFirst.Pairwise.NativeContinuationPreglueReadoutUniformJets\",\n    \"JainFirst.Unconditional.ContinuationPreglueResidual.AmbientGlobal\"\n]\nSOURCE_SHA256 = {\n    \"JainFirst.Analysis.TubeHamiltonianResidualCovariance\": \"242ad38d8819bd08b29f512d6d323e5a7f30173b1161f6da01d3034f7b63aae1\",\n    \"JainFirst.Floer.V4.PairExistence.SpatialTubeAmbientPairJet\": \"b6e60d610426ebe7ffc6f982475ad42aae7d3863c2d92b160b7948f73225b7fd\",\n    \"JainFirst.Pairwise.NativeContinuationPreglueOrdinaryAmbientJet\": \"9b1f95fa9c716bbf212db3f6a4f5e4b6f8f47f40d825d838fe7f19e1d39cd8a9\",\n    \"JainFirst.Pairwise.NativeContinuationPreglueOrdinaryCentreCovariance\": \"6fb312430591e84ab041389b58231bc8cef725274d802d0eae4a51c33cb5e1f9\",\n    \"JainFirst.Pairwise.NativeContinuationPreglueOrdinaryHalfStripSymbol\": \"d11a7b8f9cb4502ce316a1d3b2682d13780e239304c979b3053b8791627f142c\",\n    \"JainFirst.Pairwise.NativeContinuationPreglueOrdinaryHalfStripSymbolAudit\": \"01b5a9df32c2ec3d20db47afc2a19fa12124c1511523e4ba0bf8a320cdc65f30\",\n    \"JainFirst.Pairwise.NativeContinuationPreglueOrdinaryOffCentreReadout\": \"d2c8f0c974f39092add6d57a0a09cb563744d4cc38c18225ba6634f02d014c49\",\n    \"JainFirst.Pairwise.NativeContinuationPreglueOrdinaryReaderCorrectionBound\": \"a85d507b1981598a9d87430f4c74740fe4eb30e778511e3c02faad2871c345df\",\n    \"JainFirst.Pairwise.NativeContinuationPreglueOrdinaryReadoutUniform\": \"c7fe8307bd250d161b04c49a017face758eea276e02e064be6d07bc490fc68ed\",\n    \"JainFirst.Pairwise.NativeContinuationPreglueOrdinaryResidualCovariance\": \"9a7b5d682531927e830f15d436dc80176e3e5ddc107c482a1d9d9e8aea27d287\",\n    \"JainFirst.Pairwise.NativeContinuationPreglueReadoutUniformJets\": \"3eefb1120061f1a60ddd15544ea3a0161dd2ae5e3a303d15f474bd39369082c7\",\n    \"JainFirst.Unconditional.ContinuationPreglueResidual.AmbientGlobal\": \"4055a50f89889f691dbbe7f19d5d23ce6f6230fb64488182b7c54197fcabeafa\"\n}\nEXISTING_OWNED = {\"JainFirst.Pairwise.NativeContinuationPreglueReadoutUniformJets\"}\nPROOF_TREE = \"778a1d1181de90ac3b3ca51dc4dcd800b5e53ab1\"\nMAIN_TREE = \"c5209d3575162af8df7971ff5f0e2238331ca817\"\nCONTROLS = [\n    \"tools/lean/ci.py\", \"tools/lean/local_ci.py\", \"tools/lean/lean_gate.py\",\n    \"lean-toolchain\", \"lakefile.toml\", \"lake-manifest.json\",\n]\nCONTROL_PINS = {\n    \"tools/lean/ci.py\": {\n        \"proof\": \"8acf5bb0d143e712ac10061b4020c562c4ace0e749f4c41df753af29580335be\",\n        \"main\": \"8acf5bb0d143e712ac10061b4020c562c4ace0e749f4c41df753af29580335be\"\n    },\n    \"tools/lean/local_ci.py\": {\n        \"proof\": \"860f0aad1ddbd02554b12c5e6e2a49aa8452995cf1857aec63a7f77666a2ab28\",\n        \"main\": \"860f0aad1ddbd02554b12c5e6e2a49aa8452995cf1857aec63a7f77666a2ab28\"\n    },\n    \"tools/lean/lean_gate.py\": {\n        \"proof\": \"83bc9b2addcfe870bc211e0727cc0b376c7d6cdfa4e7a26ea908e1b41579bd3e\",\n        \"main\": \"83bc9b2addcfe870bc211e0727cc0b376c7d6cdfa4e7a26ea908e1b41579bd3e\"\n    },\n    \"lake-manifest.json\": {\n        \"proof\": \"540f08fed61b6db85a958104186d3ca2b97060c3ce2d23cad248225e81e60c10\",\n        \"main\": \"540f08fed61b6db85a958104186d3ca2b97060c3ce2d23cad248225e81e60c10\"\n    },\n    \"lean-toolchain\": {\n        \"proof\": \"582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a\",\n        \"main\": \"582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a\"\n    },\n    \"lakefile.toml\": {\n        \"proof\": \"112ee4e83d9cdc8449ab3b20da586d1cb88d2836e49e399a5b8eb448a65ed19d\",\n        \"main\": \"112ee4e83d9cdc8449ab3b20da586d1cb88d2836e49e399a5b8eb448a65ed19d\"\n    },\n    \".github/workflows/lean-ci.yml\": {\n        \"proof\": \"1810ad87399d2b1814c2b6eed86401532c14db881e8d9961d6db48a500982c45\",\n        \"main\": \"d8dd40d87d2a1431360878ebc2fb6e51a5bb3e7bd273a1f876d34d96dfb06bf9\"\n    }\n}\nKNOWN_CHANGED_INHERITED = {\n    \"JainFirst/Unconditional/ContinuationLevelClass/InteriorActualForestSphericalLeaf.lean\": {\n        \"proof\": \"dcb945708b4bccb533ad850d24b2d95729737c94\",\n        \"main\": \"cb7b4afbce378e61cb14a1db5972c1a231b830c3\"\n    },\n    \"JainFirst/Unconditional/ContinuationLevelClass/InteriorFixedSphericalLeaf.lean\": {\n        \"proof\": \"d908176aa4563f31c4f55d866ed22e2672c0b113\",\n        \"main\": \"4828c0682e741dd59a223a185197656f4e285439\"\n    },\n    \"JainFirst/Unconditional/ContinuationLevelClass/InteriorLeafActualSurgery.lean\": {\n        \"proof\": \"7e35a4b0da2c237705e54cd54ecc3deff57d5ab7\",\n        \"main\": \"b50138467234c73af91b59a3e180e3a50f2a53a9\"\n    },\n    \"JainFirst/Unconditional/ContinuationLevelClass/InteriorLeafHomotopy.lean\": {\n        \"proof\": \"ee794dbe6fa2101a00a9113f06c8e406c4e35311\",\n        \"main\": \"11de49c1d4047469a1731484024d384ed7fda7e5\"\n    }\n}\nMODULE = re.compile(r\"[A-Za-z_][A-Za-z0-9_.]*\")\n\ndef git(*args):\n    return subprocess.check_output([\"git\", *args])\n\ndef require(test, message):\n    if not test:\n        raise ValueError(message)\n\ndef inventory(ref):\n    rows = git(\"ls-tree\", \"-r\", \"-z\", ref, \"--\", \"JainFirst\", \"JainFirst.lean\").split(b\"\\0\")\n    result = {}\n    for row in rows:\n        if not row:\n            continue\n        left, raw_path = row.split(b\"\\t\", 1)\n        mode, kind, oid = left.decode(\"ascii\").split()\n        path = raw_path.decode(\"utf-8\")\n        require(kind == \"blob\" and mode == \"100644\", \"Nonregular project entry: \" + path)\n        require(path not in result, \"Duplicate project path\")\n        result[path] = oid\n    return result\n\ndef imports(source):\n    # Read only Lean's initial module/import header. Nested block and line\n    # comments are skipped structurally, so documentation cannot add imports.\n    pos, size, words = 0, len(source), []\n    while pos < size:\n        if source[pos].isspace():\n            pos += 1\n        elif source.startswith(\"--\", pos):\n            end = source.find(\"\\n\", pos)\n            pos = size if end < 0 else end + 1\n        elif source.startswith(\"/-\", pos):\n            depth, pos = 1, pos + 2\n            while depth:\n                require(pos < size, \"Unclosed header comment\")\n                if source.startswith(\"/-\", pos):\n                    depth, pos = depth + 1, pos + 2\n                elif source.startswith(\"-/\", pos):\n                    depth, pos = depth - 1, pos + 2\n                else:\n                    pos += 1\n        else:\n            match = re.match(r\"[A-Za-z_][A-Za-z0-9_.]*\", source[pos:])\n            if match is None:\n                break\n            word = match.group()\n            if word in (\"module\", \"prelude\"):\n                pos += len(word)\n                continue\n            start = pos\n            prefix = re.match(r\"(?:(?:public|meta)\\s+)*import\\s+(?:all\\s+)?\", source[pos:])\n            if prefix is None:\n                break\n            pos += len(prefix.group())\n            match = MODULE.match(source, pos)\n            require(match is not None, \"Unsupported import syntax at \" + str(start))\n            words.append(match.group())\n            pos = match.end()\n            # The repository uses one imported module per declaration. Reject\n            # extra tokens on the same line instead of silently losing them.\n            tail = source[pos:source.find(\"\\n\", pos) if \"\\n\" in source[pos:] else size].strip()\n            require(not tail or tail.startswith(\"--\") or tail.startswith(\"/-\"),\n                    \"Unsupported multi-module import\")\n    return words\n\nrequire(git(\"rev-parse\", \"HEAD\").decode().strip() == MAIN, \"Wrong pinned main checkout\")\nrequire(git(\"status\", \"--porcelain\") == b\"\", \"Dirty checkout\")\nrequire(git(\"rev-parse\", PROOF + \"^{tree}\").decode().strip() == PROOF_TREE, \"Wrong accepted proof tree\")\nrequire(git(\"rev-parse\", MAIN + \"^{tree}\").decode().strip() == MAIN_TREE, \"Wrong pinned main tree\")\nrequire(len(ROOTS) == 12 and set(ROOTS) == set(SOURCE_SHA256), \"Wrong accepted root inventory\")\nrequire(EXISTING_OWNED <= set(ROOTS) and len(EXISTING_OWNED) == 1, \"Wrong existing-owned inventory\")\nold, current = inventory(PROOF), inventory(MAIN)\nowned = {m.replace(\".\", \"/\") + \".lean\" for m in ROOTS}\nexisting_owned_paths = {m.replace(\".\", \"/\") + \".lean\" for m in EXISTING_OWNED}\nfor path in owned:\n    require(path in old, \"Owned source is missing: \" + path)\n    if path in existing_owned_paths:\n        require(current.get(path) == old[path], \"Existing owned source differs: \" + path)\n    else:\n        require(path not in current, \"New owned source collides with pinned main: \" + path)\nfor path, pins in KNOWN_CHANGED_INHERITED.items():\n    require(path not in owned, \"Changed inherited path was reclassified as owned\")\n    require(old.get(path) == pins[\"proof\"] and current.get(path) == pins[\"main\"],\n            \"Changed inherited source identity mismatch: \" + path)\ncontrol_records = []\nrequire(set(CONTROL_PINS) == set(CONTROLS) | {\".github/workflows/lean-ci.yml\"}, \"Wrong seven-control inventory\")\nfor path, pins in CONTROL_PINS.items():\n    before = git(\"show\", PROOF + \":\" + path)\n    after = git(\"show\", MAIN + \":\" + path)\n    require(hashlib.sha256(before).hexdigest() == pins[\"proof\"], \"Original control pin mismatch: \" + path)\n    require(hashlib.sha256(after).hexdigest() == pins[\"main\"], \"Current control pin mismatch: \" + path)\n    for ref, raw in [(PROOF, before), (MAIN, after)]:\n        oid = git(\"rev-parse\", ref + \":\" + path).decode().strip()\n        require(hashlib.sha1(b\"blob \" + str(len(raw)).encode() + b\"\\0\" + raw).hexdigest() == oid,\n                \"Control Git object mismatch: \" + path)\n    if path in CONTROLS:\n        require(before == after, \"Compiler configuration or shared driver changed: \" + path)\n    else:\n        require(path == \".github/workflows/lean-ci.yml\" and\n                pins[\"proof\"] == \"1810ad87399d2b1814c2b6eed86401532c14db881e8d9961d6db48a500982c45\" and\n                pins[\"main\"] == \"d8dd40d87d2a1431360878ebc2fb6e51a5bb3e7bd273a1f876d34d96dfb06bf9\",\n                \"Unexpected reviewed default-workflow split\")\n    control_records.append({\"path\": path, \"proof_sha256\": pins[\"proof\"], \"main_sha256\": pins[\"main\"],\n                            \"identical\": before == after})\nseen, external, records, pending = set(), set(), [], list(ROOTS)\nwhile pending:\n    module = pending.pop()\n    if module in seen:\n        continue\n    seen.add(module)\n    require(MODULE.fullmatch(module) is not None, \"Noncanonical module\")\n    path = module.replace(\".\", \"/\") + \".lean\"\n    require(path in old, \"Missing original project import: \" + path)\n    if path not in owned:\n        require(current.get(path) == old[path], \"Changed or missing reachable import: \" + path)\n    raw = git(\"show\", PROOF + \":\" + path)\n    require(hashlib.sha1(b\"blob \" + str(len(raw)).encode() + b\"\\0\" + raw).hexdigest() == old[path],\n            \"Original project Git object mismatch: \" + path)\n    if path in owned:\n        require(hashlib.sha256(raw).hexdigest() == SOURCE_SHA256[module], \"Accepted owned source pin mismatch: \" + path)\n    source = raw.decode(\"utf-8\")\n    children = imports(source)\n    records.append({\"module\": module, \"blob\": old[path],\n                    \"source_sha256\": hashlib.sha256(raw).hexdigest(),\n                    \"imports\": children})\n    for child in children:\n        if child == \"JainFirst\" or child.startswith(\"JainFirst.\"):\n            pending.append(child)\n        else:\n            external.add(child)\nreachable_paths = {module.replace(\".\", \"/\") + \".lean\" for module in seen}\nrequire(not (set(KNOWN_CHANGED_INHERITED) & reachable_paths),\n        \"A changed inherited source is reachable from the accepted roots\")\nrequire(owned <= reachable_paths, \"An accepted root was omitted from traversal\")\nrecords.sort(key=lambda row: row[\"module\"])\nclosure_bytes = (json.dumps(records, sort_keys=True, separators=(\",\", \":\")) + \"\\n\").encode()\nrequire(git(\"status\", \"--porcelain\") == b\"\", \"Checkout changed\")\nprint(json.dumps({\n    \"status\": \"PASS-exact-project-import-closure\",\n    \"proof\": PROOF, \"main\": MAIN, \"owned_roots\": ROOTS,\n    \"project_module_count\": len(records), \"unchanged_dependency_count\": len(records) - len(ROOTS),\n    \"closure_record_bytes\": len(closure_bytes),\n    \"closure_record_sha256\": hashlib.sha256(closure_bytes).hexdigest(),\n    \"external_import_count\": len(external),\n    \"controls_equal\": sorted(CONTROLS),\n    \"controls\": control_records,\n    \"existing_owned_identical\": sorted(EXISTING_OWNED),\n    \"new_owned_roots\": sorted(set(ROOTS) - EXISTING_OWNED),\n    \"changed_inherited_paths_outside_closure\": sorted(KNOWN_CHANGED_INHERITED),\n    \"proof_tree\": PROOF_TREE, \"main_tree\": MAIN_TREE,\n    \"shared_workflow_qualification\": \"The six compiler/package/driver controls are byte-identical. The historical proof default workflow and current-main default workflow are separately SHA256/OID-pinned to the reviewed 1810/d8dd split. The current PR163 workflow is preserved; neither default workflow is executed by this source-only job. No seven-control equality is asserted.\",\n    \"qualification\": \"Source closure comparison only against the exact pinned main tree. Acceptance on a later main requires independent successor compatibility. Original receipt and mathematical acceptance remain separate. External packages are pinned by identical lake-manifest, toolchain and lakefile. This is not a new Lean compiler execution.\"\n}, indent=2, sort_keys=True))\n",
+      "groups": [
+        {
+          "label": "scope label",
+          "old": "\"\"\"Compare Moving5 actual project imports with pinned main.\"\"\"",
+          "new": "\"\"\"Compare accepted HALF26 project imports with pinned current main.\"\"\"",
+          "expected": 1,
+          "input_positions": [
+            23
+          ],
+          "output_positions": [
+            23
+          ],
+          "before_sha256": "721c40abf78f51d62f078775db1ead54b5a2972c69c955891b213410d0e6e6b8",
+          "after_sha256": "ce1f39fed9e34199f8125e9838d5e7631c2a4cafc8ed2c87f9907f936effb353"
+        },
+        {
+          "label": "accepted proof identity",
+          "old": "PROOF = \"d79557c08144c0e9a3b114d245c3c787594a9e0e\"",
+          "new": "PROOF = \"5ff8e4b0e27da44a0a147ed3616de62ec55fe62c\"",
+          "expected": 1,
+          "input_positions": [
+            151
+          ],
+          "output_positions": [
+            151
+          ],
+          "before_sha256": "ce1f39fed9e34199f8125e9838d5e7631c2a4cafc8ed2c87f9907f936effb353",
+          "after_sha256": "4b80d827d589dbe9d3dee7adf8141a2bac46f1277d337cf76acb8d1f45828dd9"
+        },
+        {
+          "label": "current main identity",
+          "old": "MAIN = \"abfcf8ec177627adf5835a3c8a39489e681c1424\"",
+          "new": "MAIN = \"ef04b6cb587dc638cceeca038fa0834945651c5d\"",
+          "expected": 1,
+          "input_positions": [
+            202
+          ],
+          "output_positions": [
+            202
+          ],
+          "before_sha256": "4b80d827d589dbe9d3dee7adf8141a2bac46f1277d337cf76acb8d1f45828dd9",
+          "after_sha256": "f4f1e329559a47ba88acd4ac304539aea9286205394a011e8b7ca14053200f96"
+        },
+        {
+          "label": "exact twelve root hashes",
+          "old": "ROOTS = [\n    \"JainFirst.Pairwise.NativeSelectedMovingEndpointAudit\",\n    \"JainFirst.Pairwise.NativeSelectedMovingEndpointBranes\",\n    \"JainFirst.Pairwise.NativeSelectedMovingEndpointDirectional\"\n]\nSOURCE_SHA256 = {\n    \"JainFirst.Pairwise.NativeSelectedMovingEndpointAudit\": \"6a04d8e910bb5459b4694fb410582b1a4f2096af6c199e25f596ad6c93cc7881\",\n    \"JainFirst.Pairwise.NativeSelectedMovingEndpointBranes\": \"ff23ea70fdd936e267cc86ce657ee461c34372c044ae04f3ad6b60dd83c015e4\",\n    \"JainFirst.Pairwise.NativeSelectedMovingEndpointDirectional\": \"1fdb9b317aca7abdf24e6a1107c7976fdd02faed4bf8985761041119f34a81a7\"\n}\n",
+          "new": "ROOTS = [\n    \"JainFirst.Analysis.TubeHamiltonianResidualCovariance\",\n    \"JainFirst.Floer.V4.PairExistence.SpatialTubeAmbientPairJet\",\n    \"JainFirst.Pairwise.NativeContinuationPreglueOrdinaryAmbientJet\",\n    \"JainFirst.Pairwise.NativeContinuationPreglueOrdinaryCentreCovariance\",\n    \"JainFirst.Pairwise.NativeContinuationPreglueOrdinaryHalfStripSymbol\",\n    \"JainFirst.Pairwise.NativeContinuationPreglueOrdinaryHalfStripSymbolAudit\",\n    \"JainFirst.Pairwise.NativeContinuationPreglueOrdinaryOffCentreReadout\",\n    \"JainFirst.Pairwise.NativeContinuationPreglueOrdinaryReaderCorrectionBound\",\n    \"JainFirst.Pairwise.NativeContinuationPreglueOrdinaryReadoutUniform\",\n    \"JainFirst.Pairwise.NativeContinuationPreglueOrdinaryResidualCovariance\",\n    \"JainFirst.Pairwise.NativeContinuationPreglueReadoutUniformJets\",\n    \"JainFirst.Unconditional.ContinuationPreglueResidual.AmbientGlobal\"\n]\nSOURCE_SHA256 = {\n    \"JainFirst.Analysis.TubeHamiltonianResidualCovariance\": \"242ad38d8819bd08b29f512d6d323e5a7f30173b1161f6da01d3034f7b63aae1\",\n    \"JainFirst.Floer.V4.PairExistence.SpatialTubeAmbientPairJet\": \"b6e60d610426ebe7ffc6f982475ad42aae7d3863c2d92b160b7948f73225b7fd\",\n    \"JainFirst.Pairwise.NativeContinuationPreglueOrdinaryAmbientJet\": \"9b1f95fa9c716bbf212db3f6a4f5e4b6f8f47f40d825d838fe7f19e1d39cd8a9\",\n    \"JainFirst.Pairwise.NativeContinuationPreglueOrdinaryCentreCovariance\": \"6fb312430591e84ab041389b58231bc8cef725274d802d0eae4a51c33cb5e1f9\",\n    \"JainFirst.Pairwise.NativeContinuationPreglueOrdinaryHalfStripSymbol\": \"d11a7b8f9cb4502ce316a1d3b2682d13780e239304c979b3053b8791627f142c\",\n    \"JainFirst.Pairwise.NativeContinuationPreglueOrdinaryHalfStripSymbolAudit\": \"01b5a9df32c2ec3d20db47afc2a19fa12124c1511523e4ba0bf8a320cdc65f30\",\n    \"JainFirst.Pairwise.NativeContinuationPreglueOrdinaryOffCentreReadout\": \"d2c8f0c974f39092add6d57a0a09cb563744d4cc38c18225ba6634f02d014c49\",\n    \"JainFirst.Pairwise.NativeContinuationPreglueOrdinaryReaderCorrectionBound\": \"a85d507b1981598a9d87430f4c74740fe4eb30e778511e3c02faad2871c345df\",\n    \"JainFirst.Pairwise.NativeContinuationPreglueOrdinaryReadoutUniform\": \"c7fe8307bd250d161b04c49a017face758eea276e02e064be6d07bc490fc68ed\",\n    \"JainFirst.Pairwise.NativeContinuationPreglueOrdinaryResidualCovariance\": \"9a7b5d682531927e830f15d436dc80176e3e5ddc107c482a1d9d9e8aea27d287\",\n    \"JainFirst.Pairwise.NativeContinuationPreglueReadoutUniformJets\": \"3eefb1120061f1a60ddd15544ea3a0161dd2ae5e3a303d15f474bd39369082c7\",\n    \"JainFirst.Unconditional.ContinuationPreglueResidual.AmbientGlobal\": \"4055a50f89889f691dbbe7f19d5d23ce6f6230fb64488182b7c54197fcabeafa\"\n}\n",
+          "expected": 1,
+          "input_positions": [
+            252
+          ],
+          "output_positions": [
+            252
+          ],
+          "before_sha256": "f4f1e329559a47ba88acd4ac304539aea9286205394a011e8b7ca14053200f96",
+          "after_sha256": "d2dd2dbb6ee9f264ae54af2825a970df337d7678654d5d0da5392c3a687bb23a"
+        },
+        {
+          "label": "one already identical root",
+          "old": "EXISTING_OWNED = set()",
+          "new": "EXISTING_OWNED = {\"JainFirst.Pairwise.NativeContinuationPreglueReadoutUniformJets\"}",
+          "expected": 1,
+          "input_positions": [
+            2856
+          ],
+          "output_positions": [
+            2856
+          ],
+          "before_sha256": "d2dd2dbb6ee9f264ae54af2825a970df337d7678654d5d0da5392c3a687bb23a",
+          "after_sha256": "ff2b1d1bd87d10ad65da9420cc96f78773a12eb26b00e18fa440559790b25465"
+        },
+        {
+          "label": "accepted proof tree",
+          "old": "PROOF_TREE = \"978339990b9399d979857157242ebdb35b3a2982\"",
+          "new": "PROOF_TREE = \"778a1d1181de90ac3b3ca51dc4dcd800b5e53ab1\"",
+          "expected": 1,
+          "input_positions": [
+            2940
+          ],
+          "output_positions": [
+            2940
+          ],
+          "before_sha256": "ff2b1d1bd87d10ad65da9420cc96f78773a12eb26b00e18fa440559790b25465",
+          "after_sha256": "20d2e5c591bd0a9a0463e8c9a78cd9b66d0951854354b570887f7aaa473c2936"
+        },
+        {
+          "label": "current main tree",
+          "old": "MAIN_TREE = \"a04de019961d612b7a2f7fef62ca6e4a047ccc80\"",
+          "new": "MAIN_TREE = \"c5209d3575162af8df7971ff5f0e2238331ca817\"",
+          "expected": 1,
+          "input_positions": [
+            2996
+          ],
+          "output_positions": [
+            2996
+          ],
+          "before_sha256": "20d2e5c591bd0a9a0463e8c9a78cd9b66d0951854354b570887f7aaa473c2936",
+          "after_sha256": "b42c5f6cddbd9f6c788b06c62b012505702186930218500ad122bcb84c03a2ee"
+        },
+        {
+          "label": "separate exact default workflow pins",
+          "old": "    \".github/workflows/lean-ci.yml\": {\n        \"proof\": \"e192af5936d91b85dcf5ac3ff03b3aa3d5a708ebc39da7f63db4900d5a357599\",\n        \"main\": \"e192af5936d91b85dcf5ac3ff03b3aa3d5a708ebc39da7f63db4900d5a357599\"\n    }",
+          "new": "    \".github/workflows/lean-ci.yml\": {\n        \"proof\": \"1810ad87399d2b1814c2b6eed86401532c14db881e8d9961d6db48a500982c45\",\n        \"main\": \"d8dd40d87d2a1431360878ebc2fb6e51a5bb3e7bd273a1f876d34d96dfb06bf9\"\n    }",
+          "expected": 1,
+          "input_positions": [
+            4437
+          ],
+          "output_positions": [
+            4437
+          ],
+          "before_sha256": "b42c5f6cddbd9f6c788b06c62b012505702186930218500ad122bcb84c03a2ee",
+          "after_sha256": "8bf552d56e0a5c5d0f7c5a6324c663c4e7fc2b4ca3c7a341fccf186a9b0b3bf0"
+        },
+        {
+          "label": "four exact changed inherited leaf identities",
+          "old": "KNOWN_CHANGED_INHERITED = {\n    \"JainFirst/Unconditional/ContinuationIdentityFace/Selected.lean\": {\n        \"proof\": \"54e2109ce9aceb7494219047463b81a0c3f0c6c0\",\n        \"main\": \"5e260612522b652c2383ad5a0e034b57f4d3771d\"\n    },\n    \"JainFirst/Unconditional/RelativeIdentityRegularity/SelectedIdentityAdoption.lean\": {\n        \"proof\": \"e38317e53f797d12a52703c36b9f9da8dd2e1af3\",\n        \"main\": \"6277c8c484c2daef37df704d92ce4118f86fb28a\"\n    }\n}\n",
+          "new": "KNOWN_CHANGED_INHERITED = {\n    \"JainFirst/Unconditional/ContinuationLevelClass/InteriorActualForestSphericalLeaf.lean\": {\n        \"proof\": \"dcb945708b4bccb533ad850d24b2d95729737c94\",\n        \"main\": \"cb7b4afbce378e61cb14a1db5972c1a231b830c3\"\n    },\n    \"JainFirst/Unconditional/ContinuationLevelClass/InteriorFixedSphericalLeaf.lean\": {\n        \"proof\": \"d908176aa4563f31c4f55d866ed22e2672c0b113\",\n        \"main\": \"4828c0682e741dd59a223a185197656f4e285439\"\n    },\n    \"JainFirst/Unconditional/ContinuationLevelClass/InteriorLeafActualSurgery.lean\": {\n        \"proof\": \"7e35a4b0da2c237705e54cd54ecc3deff57d5ab7\",\n        \"main\": \"b50138467234c73af91b59a3e180e3a50f2a53a9\"\n    },\n    \"JainFirst/Unconditional/ContinuationLevelClass/InteriorLeafHomotopy.lean\": {\n        \"proof\": \"ee794dbe6fa2101a00a9113f06c8e406c4e35311\",\n        \"main\": \"11de49c1d4047469a1731484024d384ed7fda7e5\"\n    }\n}\n",
+          "expected": 1,
+          "input_positions": [
+            4652
+          ],
+          "output_positions": [
+            4652
+          ],
+          "before_sha256": "8bf552d56e0a5c5d0f7c5a6324c663c4e7fc2b4ca3c7a341fccf186a9b0b3bf0",
+          "after_sha256": "c06f2df5c3f42490cf73fecb5d636ed8080cb7f6a3dc38914bbb85a79feba05d"
+        },
+        {
+          "label": "twelve-root count",
+          "old": "require(len(ROOTS) == 3 and set(ROOTS) == set(SOURCE_SHA256)",
+          "new": "require(len(ROOTS) == 12 and set(ROOTS) == set(SOURCE_SHA256)",
+          "expected": 1,
+          "input_positions": [
+            8557
+          ],
+          "output_positions": [
+            8557
+          ],
+          "before_sha256": "c06f2df5c3f42490cf73fecb5d636ed8080cb7f6a3dc38914bbb85a79feba05d",
+          "after_sha256": "08e939c891ea973b1e666ccfc6a5c77b02976a5fc7b25a1ca5e153606eea0179"
+        },
+        {
+          "label": "one existing-root count",
+          "old": "and len(EXISTING_OWNED) == 0",
+          "new": "and len(EXISTING_OWNED) == 1",
+          "expected": 1,
+          "input_positions": [
+            8690
+          ],
+          "output_positions": [
+            8690
+          ],
+          "before_sha256": "08e939c891ea973b1e666ccfc6a5c77b02976a5fc7b25a1ca5e153606eea0179",
+          "after_sha256": "03d028f2ca04398ab547e623d1b91ff0f8f8a5237db4c635122e76897e92a8de"
+        },
+        {
+          "label": "explicit reviewed workflow split after both hash and Git OID checks",
+          "old": "        require(before == after, \"Shared default workflow differs from the reviewed common pin\")",
+          "new": "        require(path == \".github/workflows/lean-ci.yml\" and\n                pins[\"proof\"] == \"1810ad87399d2b1814c2b6eed86401532c14db881e8d9961d6db48a500982c45\" and\n                pins[\"main\"] == \"d8dd40d87d2a1431360878ebc2fb6e51a5bb3e7bd273a1f876d34d96dfb06bf9\",\n                \"Unexpected reviewed default-workflow split\")",
+          "expected": 1,
+          "input_positions": [
+            10404
+          ],
+          "output_positions": [
+            10404
+          ],
+          "before_sha256": "03d028f2ca04398ab547e623d1b91ff0f8f8a5237db4c635122e76897e92a8de",
+          "after_sha256": "95a69f2a8493038a7f3b1d2054bc7b3036106321909bf9b720fd211fb2945111"
+        },
+        {
+          "label": "honest six-control equality output",
+          "old": "\"controls_equal\": sorted(CONTROL_PINS)",
+          "new": "\"controls_equal\": sorted(CONTROLS)",
+          "expected": 1,
+          "input_positions": [
+            13009
+          ],
+          "output_positions": [
+            13009
+          ],
+          "before_sha256": "95a69f2a8493038a7f3b1d2054bc7b3036106321909bf9b720fd211fb2945111",
+          "after_sha256": "ba6a4ab468b6313d3f2947d8ffb3affb3e21c30937a5661d386842aa2f0470bf"
+        },
+        {
+          "label": "explicit workflow-change qualification",
+          "old": "All seven explicitly pinned compiler/package/driver/default-workflow controls are byte-identical. The shared lean-ci.yml is not executed by this source-only job; its common original/current SHA256 is explicitly recorded.",
+          "new": "The six compiler/package/driver controls are byte-identical. The historical proof default workflow and current-main default workflow are separately SHA256/OID-pinned to the reviewed 1810/d8dd split. The current PR163 workflow is preserved; neither default workflow is executed by this source-only job. No seven-control equality is asserted.",
+          "expected": 1,
+          "input_positions": [
+            13366
+          ],
+          "output_positions": [
+            13366
+          ],
+          "before_sha256": "ba6a4ab468b6313d3f2947d8ffb3affb3e21c30937a5661d386842aa2f0470bf",
+          "after_sha256": "9c056f30a2a16f9e58f169699ee64c691419149b9bedbbe44cf25f9403e0a767"
+        }
+      ],
+      "group_count": 14,
+      "occurrence_count": 14,
+      "original_bytes": 11232,
+      "current_bytes": 14088,
+      "original_sha256": "721c40abf78f51d62f078775db1ead54b5a2972c69c955891b213410d0e6e6b8",
+      "current_sha256": "9c056f30a2a16f9e58f169699ee64c691419149b9bedbbe44cf25f9403e0a767",
+      "exact_reverse": true
+    },
+    "outer": {
+      "current": "name: Exact HALF26 import closure against pinned current main 6e96\non:\n  push:\n    branches: ['validation/continuation-halfstrip26-main-import-closure-6e96']\npermissions:\n  contents: read\nconcurrency:\n  group: halfstrip26-main-import-closure-6e96\n  cancel-in-progress: false\njobs:\n  compare:\n    runs-on: ubuntu-24.04\n    timeout-minutes: 15\n    steps:\n      - name: Checkout pinned main\n        uses: actions/checkout@v4\n        with:\n          ref: 'ef04b6cb587dc638cceeca038fa0834945651c5d'\n          fetch-depth: 1\n          persist-credentials: false\n      - name: Fetch exact proof objects\n        run: git fetch --no-tags --depth=1 origin 5ff8e4b0e27da44a0a147ed3616de62ec55fe62c\n      - name: Compare complete reachable project sources and compiler configuration\n        shell: bash\n        run: |\n          python3 - <<'PYCOMPARE'\n          # EXACT_REVIEWED_HELPER_EMBEDDING\n          PYCOMPARE\n",
+      "groups": [
+        {
+          "label": "display",
+          "old": "Exact Moving5 import closure against pinned main 6e96",
+          "new": "Exact HALF26 import closure against pinned current main 6e96",
+          "expected": 1,
+          "input_positions": [
+            6
+          ],
+          "output_positions": [
+            6
+          ],
+          "before_sha256": "64eb84a7751236ee164a51d33705125d17a79b6940cb17add4566db45e53dcba",
+          "after_sha256": "a1f39b04fe095547867c1acd6dbf49f8490c0b5c9965e983c606708e0bf44a08"
+        },
+        {
+          "label": "trigger and concurrency",
+          "old": "moving5-main-import-closure-6e96",
+          "new": "halfstrip26-main-import-closure-6e96",
+          "expected": 2,
+          "input_positions": [
+            119,
+            206
+          ],
+          "output_positions": [
+            119,
+            210
+          ],
+          "before_sha256": "a1f39b04fe095547867c1acd6dbf49f8490c0b5c9965e983c606708e0bf44a08",
+          "after_sha256": "e7b7782a1a4895e166e29483ff3b4c8363c546e8eb8bed8e56a773e1022cad41"
+        },
+        {
+          "label": "checkout current main",
+          "old": "abfcf8ec177627adf5835a3c8a39489e681c1424",
+          "new": "ef04b6cb587dc638cceeca038fa0834945651c5d",
+          "expected": 1,
+          "input_positions": [
+            452
+          ],
+          "output_positions": [
+            452
+          ],
+          "before_sha256": "e7b7782a1a4895e166e29483ff3b4c8363c546e8eb8bed8e56a773e1022cad41",
+          "after_sha256": "562694be76dcc0bbb668ae5f713af79e6bedc58dd99467f85079d5c4559ab3e3"
+        },
+        {
+          "label": "fetch accepted proof",
+          "old": "d79557c08144c0e9a3b114d245c3c787594a9e0e",
+          "new": "5ff8e4b0e27da44a0a147ed3616de62ec55fe62c",
+          "expected": 1,
+          "input_positions": [
+            646
+          ],
+          "output_positions": [
+            646
+          ],
+          "before_sha256": "562694be76dcc0bbb668ae5f713af79e6bedc58dd99467f85079d5c4559ab3e3",
+          "after_sha256": "a843c2c68ebbde602b012d1cc9303cb03d55d6fde588e792b20b84a6b9ac9d1d"
+        }
+      ],
+      "group_count": 4,
+      "occurrence_count": 5,
+      "original_bytes": 889,
+      "current_bytes": 904,
+      "original_sha256": "64eb84a7751236ee164a51d33705125d17a79b6940cb17add4566db45e53dcba",
+      "current_sha256": "a843c2c68ebbde602b012d1cc9303cb03d55d6fde588e792b20b84a6b9ac9d1d",
+      "exact_reverse": true
+    },
+    "embedding": "Replace the unique ten-space-indented complete baseline helper with a placeholder before the outer four-group/five-position transform, then replace the placeholder with the complete candidate helper under exactly ten spaces. Both complete inverse chains pass.",
+    "checks": {
+      "helper_groups": 14,
+      "helper_positions": 14,
+      "outer_groups": 4,
+      "outer_positions": 5,
+      "whole_helper_inverse": true,
+      "whole_outer_inverse": true,
+      "original_import_scanner": {
+        "bytes": 1933,
+        "sha256": "a47ff74485a15e9be4d4416f8f337644bb0cf8ab09c6f6d4f360205478af7d0e",
+        "git_blob": "e7b1a96684c60da6367db6da87a4eae3f52abcb8"
+      },
+      "original_recursive_loop": {
+        "bytes": 1725,
+        "sha256": "721898acea639419dd31ad098857b32c55f252ac38c5b35b2c0948ef6c62672c",
+        "git_blob": "946d454a55765e1f679eab203c701d4280e6b391"
+      },
+      "exact_engine_bytes_unchanged": true,
+      "default_workflow_equality_changed_to_independent_exact_two_endpoint_pins": true,
+      "no_native_syntax_or_execution": true
+    }
+  },
+  "semantic_review": {
+    "unchanged": [
+      "Exact Git checkout/tree binding and clean-worktree assertions.",
+      "Original root existence, current collision and exact-existing-root equality checks.",
+      "All seven per-endpoint SHA256 and standard Git blob-OID checks.",
+      "Byte equality of all six compiler/package/shared-driver controls.",
+      "Original nested-comment-aware import-header scanner.",
+      "Full project recursion, exact original blob rehash, accepted root SHA256 checks and all reached inherited-source current equality.",
+      "Explicit prohibition of all four changed inherited leaf paths from the reached closure.",
+      "Internal-only complete graph size/hash; no graph export, artifact transfer, compiler or cache invocation."
+    ],
+    "intentional_control_change": "The prior default-workflow equality assertion cannot apply to original HALF26 proof1810 versus current main after PR163. It is replaced only for the exact .github/workflows/lean-ci.yml path by an additional assertion of the two already independently SHA256/OID-checked historical1810/currentd8dd identities. Every other control and source predicate stays intact. Output controls_equal lists only the six truly equal controls; both workflow hashes and identical=false are printed in the bounded control records.",
+    "current_workflow_review": "Complete historical5729-byte and current12064-byte default workflows and their full diff were read. Current changes add two independently owned PR-specific restore/base scopes and the reviewed optional manual-main checkpoint path, plus bounded termination preserving checkpoint progress. They do not alter this independent source-only push workflow or any source/compiler/config file. The current default workflow is retained unchanged in the intended integration.",
+    "identity_primary": "Unchanged tools/lean/ci.py CONFIGS is lean-toolchain/lakefile.toml/lake-manifest.json; identity binds compiler/platform/architecture/Lake and those configuration hashes. Default workflow is not an ABI or import-recipe substitute."
+  },
+  "accepted_historical_evidence": {
+    "proof": "5ff8e4b0e27da44a0a147ed3616de62ec55fe62c",
+    "original_run": 48795161242,
+    "original_job": 150018259749,
+    "actual_contract_review": "2a9a50f0f148d7cff3a78095519a2b96e256c8f9",
+    "actual_receipt_binding": "d2223a2c71c7610062ab9f1ee55f45aa5c777ea5",
+    "receipt_run": 48801712585,
+    "receipt_job": 150041195959,
+    "scope": "fixed-height Hamiltonian and explicit original recovery premises; not closure of the whole one-phase inverse action"
+  },
+  "validation_limits": [
+    "V8 exact forward and position-bound inverse checks only; no native Python/YAML/Bash syntax execution is claimed.",
+    "Only a genuine successful invocation can establish recursive source closure at the pinned current tree.",
+    "No new compiler/binary replay or imported mathematical acceptance is conferred.",
+    "Root independently reviews the explicit workflow-control split and activates the exact controller; this author does not activate it."
+  ]
+}
