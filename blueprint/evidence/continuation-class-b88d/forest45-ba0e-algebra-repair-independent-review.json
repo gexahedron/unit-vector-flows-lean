@@ -1,0 +1,130 @@
+{
+  "schema": "b88d-independent-forest-ba0e-algebra-repair-review-v1",
+  "reviewer": "root",
+  "status": "PASS source/contract review; strict retry required",
+  "diagnostic_packet": "74151975da966800e7d3f83f18c79c8054e48cbb",
+  "owner_receipt": "92719f4207d3d923fcbc882803955c67726770b1",
+  "rows": [
+    {
+      "module": "SignedSquareEndCorrection",
+      "before": "e69eaf60b52d43256df98832ea1f2f61350f1ce2",
+      "after": "8054680ac3ccc76def148b1f6d0243188b4384af",
+      "source_sha256": "cf9fed0b25e422801acb1c908acd77558aa1188538e93341b3dba6409387b7ee",
+      "full_delta": [
+        {
+          "kind": "+",
+          "newLine": 130,
+          "text": "  have hMap : (TopCat.ofHom H.toContinuousMap).hom = H.toContinuousMap := rfl"
+        },
+        {
+          "kind": "+",
+          "newLine": 131,
+          "text": "  simpa only [hMap,labels,h₀,h₁,squareHomotopyEnd,cubeEnd] using h"
+        },
+        {
+          "kind": "-",
+          "oldLine": 130,
+          "text": "  simpa only [h₀, h₁, squareHomotopyEnd,cubeEnd] using h"
+        }
+      ]
+    },
+    {
+      "module": "PolygonClassInclusionCriterion",
+      "before": "7cccea5d7363789a8912e5fbb047a1447190c98e",
+      "after": "7338fc339e3a98151fd41d97d1306f8601a0f595",
+      "source_sha256": "aac6ca8618db9a4cdefc251a49ec0616fb6b26b7fa068d105238b29d60f3d3dd",
+      "full_delta": [
+        {
+          "kind": "+",
+          "newLine": 84,
+          "text": "    rw [(ComplexShape.down ℕ).next_eq'"
+        },
+        {
+          "kind": "+",
+          "newLine": 85,
+          "text": "      (show (ComplexShape.down ℕ).Rel 1 0 from rfl)]"
+        },
+        {
+          "kind": "+",
+          "newLine": 107,
+          "text": "    change Mono (f.f ((ComplexShape.down ℕ).next 2))"
+        },
+        {
+          "kind": "+",
+          "newLine": 108,
+          "text": "    rw [(ComplexShape.down ℕ).next_eq'"
+        },
+        {
+          "kind": "+",
+          "newLine": 109,
+          "text": "      (show (ComplexShape.down ℕ).Rel 2 1 from rfl)]"
+        },
+        {
+          "kind": "-",
+          "oldLine": 105,
+          "text": "    change Mono (f.f 1)"
+        },
+        {
+          "kind": "+",
+          "newLine": 112,
+          "text": "    have hShort : Mono (ShortComplex.homologyMap"
+        },
+        {
+          "kind": "+",
+          "newLine": 113,
+          "text": "        ((shortComplexFunctor (ModuleCat ℤ) (ComplexShape.down ℕ) 2).map f)) := by"
+        },
+        {
+          "kind": "+",
+          "newLine": 114,
+          "text": "      change Mono (HomologicalComplex.homologyMap f 2)"
+        },
+        {
+          "kind": "+",
+          "newLine": 115,
+          "text": "      exact hHomologyMono"
+        },
+        {
+          "kind": "+",
+          "newLine": 116,
+          "text": "    exact @mono_opcyclesMap_from_homology_and_boundary (ModuleCat ℤ)"
+        },
+        {
+          "kind": "+",
+          "newLine": 117,
+          "text": "      _ _ _ _ ((shortComplexFunctor (ModuleCat ℤ) (ComplexShape.down ℕ) 2).map f)"
+        },
+        {
+          "kind": "+",
+          "newLine": 118,
+          "text": "      _ _ hShort hBoundaryMono"
+        },
+        {
+          "kind": "-",
+          "oldLine": 108,
+          "text": "    apply mono_opcyclesMap_from_homology_and_boundary"
+        }
+      ]
+    }
+  ],
+  "reason": {
+    "SignedSquareEndCorrection": "The ambient TopCat map projects definitionally to H.toContinuousMap; labels is precisely Bool.rec a b. The explicit projection equality and labels unfolding allow the existing H endpoint equalities to apply to the same oriented faces. The right-minus-left correction and squareHomotopyEnd full material body are unchanged.",
+    "PolygonClassInclusionCriterion": "ComplexShape.down.next is choice-defined, so the intended degrees require next_eq' at actual relations1→0 and2→1. The pinned shortComplexFunctor uses prev/current/next and τ₃=f.f(next2). Explicitly transporting the existing homology Mono and passing the two established Mono arguments preserves the injectivity proof without new assumptions."
+  },
+  "pinned_primary_sources": [
+    {
+      "repository": "leanprover-community/mathlib4",
+      "revision": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+      "path": "Mathlib/Algebra/Homology/ComplexShape.lean",
+      "blob": "30ac24f6bb3bc5886e7aaa2f86e8f2b78670c8a8"
+    },
+    {
+      "repository": "leanprover-community/mathlib4",
+      "revision": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+      "path": "Mathlib/Algebra/Homology/ShortComplex/HomologicalComplex.lean",
+      "blob": "ea15957f26a785353eea7dc8b23652fb74d39891"
+    }
+  ],
+  "all_public_headers_material_definition_bodies_imports_and_guards_unchanged": true,
+  "limits": "The original source failed; this review does not establish successful compilation. Both mapping-cone conditions remain explicit. No arbitrary label inclusion is asserted injective."
+}

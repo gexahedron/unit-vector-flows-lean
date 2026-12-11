@@ -1,0 +1,1457 @@
+ython/3.12.16/x64
+2026-12-11T00:38:27.7788614Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-11T00:38:27.7788885Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-11T00:38:27.7789160Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-11T00:38:27.7789393Z ##[endgroup]
+2026-12-11T00:38:27.8628300Z (node:3502) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-11T00:38:27.8628834Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-11T00:38:27.9409550Z Cache not found for input keys: lean-v1-46bc52e7df9951794fac271d46a5013a-ba0e19ffb539dfad4abb4307d83c0ef9e495b6d6-1, lean-v1-46bc52e7df9951794fac271d46a5013a-
+2026-12-11T00:38:27.9514341Z ##[group]Run python3 - <<'PY'
+2026-12-11T00:38:27.9514640Z [36;1mpython3 - <<'PY'[0m
+2026-12-11T00:38:27.9514814Z [36;1mimport hashlib[0m
+2026-12-11T00:38:27.9514977Z [36;1mimport json[0m
+2026-12-11T00:38:27.9515131Z [36;1mimport shutil[0m
+2026-12-11T00:38:27.9515343Z [36;1mimport stat[0m
+2026-12-11T00:38:27.9515498Z [36;1mimport subprocess[0m
+2026-12-11T00:38:27.9515668Z [36;1mimport tempfile[0m
+2026-12-11T00:38:27.9515834Z [36;1mimport zipfile[0m
+2026-12-11T00:38:27.9516002Z [36;1mfrom pathlib import Path[0m
+2026-12-11T00:38:27.9516336Z [36;1m# Successful accepted-24/33 producer; the current 45/138 forest-class scope still runs fresh.[0m
+2026-12-11T00:38:27.9516723Z [36;1mrepository = "repos/gexahedron/unit-vector-flows-lean"[0m
+2026-12-11T00:38:27.9516982Z [36;1mproducer_run = 48661574187[0m
+2026-12-11T00:38:27.9517231Z [36;1mproducer_head = "d8347a99b316ba28743dcffa0cdb74a1311b5b6e"[0m
+2026-12-11T00:38:27.9517509Z [36;1martifact_id = 16464584617[0m
+2026-12-11T00:38:27.9517727Z [36;1mzip_bytes = 3979093119[0m
+2026-12-11T00:38:27.9518106Z [36;1mzip_sha = "37feb81874c817453a37cffef75c7c6cbf2ff169ffa89030a828d75ccfe9da03"[0m
+2026-12-11T00:38:27.9518429Z [36;1mcheckpoint_bytes = 3979092761[0m
+2026-12-11T00:38:27.9518739Z [36;1mcheckpoint_sha = "a96d122e2d71dc825495c136a20e29c0a1615e511409d9ed70a93d754e769c12"[0m
+2026-12-11T00:38:27.9519059Z [36;1mdef api(path):[0m
+2026-12-11T00:38:27.9519268Z [36;1m    return json.loads(subprocess.check_output([0m
+2026-12-11T00:38:27.9519576Z [36;1m        ["gh", "api", "--method", "GET", f"{repository}/{path}"], text=True))[0m
+2026-12-11T00:38:27.9519877Z [36;1mproducer = api(f"actions/runs/{producer_run}")[0m
+2026-12-11T00:38:27.9520181Z [36;1mif (producer["id"] != producer_run or producer["run_attempt"] != 1[0m
+2026-12-11T00:38:27.9520485Z [36;1m    or producer["head_sha"] != producer_head[0m
+2026-12-11T00:38:27.9520783Z [36;1m    or producer["head_branch"] != "codex/continuation-level-class-b88d"[0m
+2026-12-11T00:38:27.9521073Z [36;1m    or producer["event"] != "push"[0m
+2026-12-11T00:38:27.9521399Z [36;1m    or producer["path"] != ".github/workflows/continuation-class-parent-junction-b88d.yml"[0m
+2026-12-11T00:38:27.9522068Z [36;1m    or producer["status"] != "completed" or producer["conclusion"] != "success"):[0m
+2026-12-11T00:38:27.9522442Z [36;1m    raise SystemExit("Pinned checkpoint producer identity differs")[0m
+2026-12-11T00:38:27.9522768Z [36;1mmetadata = api(f"actions/artifacts/{artifact_id}")[0m
+2026-12-11T00:38:27.9523015Z [36;1morigin = metadata["workflow_run"][0m
+2026-12-11T00:38:27.9523302Z [36;1mif (metadata["id"] != artifact_id or metadata["name"] != "lean-checkpoint-1"[0m
+2026-12-11T00:38:27.9523654Z [36;1m    or metadata["expired"] or metadata["size_in_bytes"] != zip_bytes[0m
+2026-12-11T00:38:27.9523945Z [36;1m    or metadata["digest"] != f"sha256:{zip_sha}"[0m
+2026-12-11T00:38:27.9524237Z [36;1m    or origin["id"] != producer_run or origin["head_sha"] != producer_head[0m
+2026-12-11T00:38:27.9524576Z [36;1m    or origin["head_branch"] != "codex/continuation-level-class-b88d"[0m
+2026-12-11T00:38:27.9524863Z [36;1m    or origin["repository_id"] != 1477884363[0m
+2026-12-11T00:38:27.9525116Z [36;1m    or origin["head_repository_id"] != 1477884363):[0m
+2026-12-11T00:38:27.9525402Z [36;1m    raise SystemExit("Pinned checkpoint artifact identity differs")[0m
+2026-12-11T00:38:27.9525866Z [36;1mwith tempfile.TemporaryDirectory(prefix="accepted-baseline-b88d-", dir=".lean-ci") as directory:[0m
+2026-12-11T00:38:27.9526244Z [36;1m    outer = Path(directory) / "artifact.zip"[0m
+2026-12-11T00:38:27.9526506Z [36;1m    checkpoint = Path(directory) / "checkpoint.tar.gz"[0m
+2026-12-11T00:38:27.9526764Z [36;1m    with outer.open("xb") as output:[0m
+2026-12-11T00:38:27.9527009Z [36;1m        subprocess.run(["gh", "api", "--method", "GET",[0m
+2026-12-11T00:38:27.9527303Z [36;1m                        f"{repository}/actions/artifacts/{artifact_id}/zip"],[0m
+2026-12-11T00:38:27.9527808Z [36;1m                       stdout=output, check=True)[0m
+2026-12-11T00:38:27.9528044Z [36;1m    if outer.stat().st_size != zip_bytes:[0m
+2026-12-11T00:38:27.9528304Z [36;1m        raise SystemExit("Pinned checkpoint ZIP size differs")[0m
+2026-12-11T00:38:27.9528574Z [36;1m    with outer.open("rb") as source:[0m
+2026-12-11T00:38:27.9528844Z [36;1m        if hashlib.file_digest(source, "sha256").hexdigest() != zip_sha:[0m
+2026-12-11T00:38:27.9529166Z [36;1m            raise SystemExit("Pinned checkpoint ZIP digest differs")[0m
+2026-12-11T00:38:27.9529450Z [36;1m    with zipfile.ZipFile(outer) as archive:[0m
+2026-12-11T00:38:27.9529678Z [36;1m        entries = archive.infolist()[0m
+2026-12-11T00:38:27.9530037Z [36;1m        if len(entries) != 2 or {entry.filename for entry in entries} != {"checkpoint.tar.gz", "checkpoint.sha256"}:[0m
+2026-12-11T00:38:27.9530451Z [36;1m            raise SystemExit("Unexpected checkpoint ZIP inventory")[0m
+2026-12-11T00:38:27.9530874Z [36;1m        if any(entry.is_dir() or stat.S_ISLNK(entry.external_attr >> 16) or entry.flag_bits & 1 for entry in entries):[0m
+2026-12-11T00:38:27.9531329Z [36;1m            raise SystemExit("Linked, directory or encrypted checkpoint ZIP member")[0m
+2026-12-11T00:38:27.9531703Z [36;1m        fields = archive.read("checkpoint.sha256").decode("ascii").split()[0m
+2026-12-11T00:38:27.9532200Z [36;1m        if fields != [checkpoint_sha, "checkpoint.tar.gz"]:[0m
+2026-12-11T00:38:27.9532552Z [36;1m            raise SystemExit("Pinned authenticated checkpoint checksum differs")[0m
+2026-12-11T00:38:27.9532945Z [36;1m        if archive.getinfo("checkpoint.tar.gz").file_size != checkpoint_bytes:[0m
+2026-12-11T00:38:27.9533303Z [36;1m            raise SystemExit("Pinned checkpoint member size differs")[0m
+2026-12-11T00:38:27.9533687Z [36;1m        with archive.open("checkpoint.tar.gz") as source, checkpoint.open("xb") as output:[0m
+2026-12-11T00:38:27.9534085Z [36;1m            shutil.copyfileobj(source, output, length=1024 * 1024)[0m
+2026-12-11T00:38:27.9534395Z [36;1m    if checkpoint.stat().st_size != checkpoint_bytes:[0m
+2026-12-11T00:38:27.9534704Z [36;1m        raise SystemExit("Pinned extracted checkpoint size differs")[0m
+2026-12-11T00:38:27.9535032Z [36;1m    # Release the outer ZIP before the common restorer stages cache files.[0m
+2026-12-11T00:38:27.9535307Z [36;1m    outer.unlink()[0m
+2026-12-11T00:38:27.9535579Z [36;1m    subprocess.run(["python3", "tools/lean/ci.py", "restore", str(checkpoint),[0m
+2026-12-11T00:38:27.9535899Z [36;1m                    "--sha256", checkpoint_sha], check=True)[0m
+2026-12-11T00:38:27.9536257Z [36;1mprint("Restored accepted dependency progress; fresh owned-root checks remain mandatory.")[0m
+2026-12-11T00:38:27.9536573Z [36;1mPY[0m
+2026-12-11T00:38:27.9566712Z shell: /usr/bin/bash -e {0}
+2026-12-11T00:38:27.9566932Z env:
+2026-12-11T00:38:27.9567134Z   BASE_SHA: 9b897821f0e5e5ab423abcfb658af9a77e7ad1fa
+2026-12-11T00:38:27.9567372Z   INPUT_MODULES: 
+2026-12-11T00:38:27.9567644Z   INPUT_CONTRIBUTION: ci/lean/contributions/continuation-class-forest-b88d.json
+2026-12-11T00:38:27.9567993Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-11T00:38:27.9568306Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-11T00:38:27.9568616Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-11T00:38:27.9568900Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-11T00:38:27.9569177Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-11T00:38:27.9569462Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-11T00:38:27.9571739Z   GH_TOKEN: ***
+2026-12-11T00:38:27.9572050Z ##[endgroup]
+2026-12-11T00:41:25.0109215Z Restored 108361 cache/progress files; proof acceptance remains separate.
+2026-12-11T00:41:25.1203652Z Restored accepted dependency progress; fresh owned-root checks remain mandatory.
+2026-12-11T00:41:25.1341930Z ##[group]Run lake --keep-toolchain env true
+2026-12-11T00:41:25.1343467Z [36;1mlake --keep-toolchain env true[0m
+2026-12-11T00:41:25.1343682Z [36;1mlake exe cache get[0m
+2026-12-11T00:41:25.1343958Z [36;1mgit diff --exit-code -- lean-toolchain lakefile.toml lake-manifest.json[0m
+2026-12-11T00:41:25.2301147Z shell: /usr/bin/bash -e {0}
+2026-12-11T00:41:25.2301390Z env:
+2026-12-11T00:41:25.2301592Z   BASE_SHA: 9b897821f0e5e5ab423abcfb658af9a77e7ad1fa
+2026-12-11T00:41:25.2301985Z   INPUT_MODULES: 
+2026-12-11T00:41:25.2302263Z   INPUT_CONTRIBUTION: ci/lean/contributions/continuation-class-forest-b88d.json
+2026-12-11T00:41:25.2302627Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-11T00:41:25.2302936Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-11T00:41:25.2303244Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-11T00:41:25.2303521Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-11T00:41:25.2393332Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-11T00:41:25.2393993Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-11T00:41:25.2394248Z ##[endgroup]
+2026-12-11T00:41:25.2960234Z info: TauCeti: materializing new dependency
+2026-12-11T00:41:25.3199934Z info: TauCeti: fetching revision 'aa3cfad1274c06cff25f2b58848498b3c3f68d0f' from https://github.com/TauCetiProject/TauCeti.git
+2026-12-11T00:41:28.6690545Z info: TauCeti: checking out revision 'aa3cfad1274c06cff25f2b58848498b3c3f68d0f'
+2026-12-11T00:41:56.4898424Z info: mathlib: materializing new dependency
+2026-12-11T00:41:56.4940905Z info: mathlib: fetching revision 'fc4f59e577feb1a4956671bc04ac18aaaf8cd842' from https://github.com/leanprover-community/mathlib4.git
+2026-12-11T00:41:57.3225520Z info: mathlib: checking out revision 'fc4f59e577feb1a4956671bc04ac18aaaf8cd842'
+2026-12-11T00:42:10.7828193Z info: plausible: materializing new dependency
+2026-12-11T00:42:10.7993301Z info: plausible: fetching revision '054b228ce0ac61d767c6e71ba73a24728f191b72' from https://github.com/leanprover-community/plausible
+2026-12-11T00:42:10.9565630Z info: plausible: checking out revision '054b228ce0ac61d767c6e71ba73a24728f191b72'
+2026-12-11T00:42:11.2583598Z info: LeanSearchClient: materializing new dependency
+2026-12-11T00:42:11.2728507Z info: LeanSearchClient: fetching revision '4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9' from https://github.com/leanprover-community/LeanSearchClient
+2026-12-11T00:42:11.4134285Z info: LeanSearchClient: checking out revision '4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9'
+2026-12-11T00:42:11.7103543Z info: importGraph: materializing new dependency
+2026-12-11T00:42:11.7233621Z info: importGraph: fetching revision '8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0' from https://github.com/leanprover-community/import-graph
+2026-12-11T00:42:11.8779574Z info: importGraph: checking out revision '8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0'
+2026-12-11T00:42:12.2578164Z info: proofwidgets: materializing new dependency
+2026-12-11T00:42:12.2727598Z info: proofwidgets: fetching revision '2f0f3520daeac2d9310ff25b7a877a0e5cdaa203' from https://github.com/leanprover-community/ProofWidgets4
+2026-12-11T00:42:12.4819980Z info: proofwidgets: checking out revision '2f0f3520daeac2d9310ff25b7a877a0e5cdaa203'
+2026-12-11T00:42:13.4979664Z info: aesop: materializing new dependency
+2026-12-11T00:42:13.5143941Z info: aesop: fetching revision '66ff77cf0c4c898799e4b94d14db55f7a02d0c5a' from https://github.com/leanprover-community/aesop
+2026-12-11T00:42:13.6674735Z info: aesop: checking out revision '66ff77cf0c4c898799e4b94d14db55f7a02d0c5a'
+2026-12-11T00:42:14.0351734Z info: Qq: materializing new dependency
+2026-12-11T00:42:14.0492247Z info: Qq: fetching revision 'ff055a2fcc835935e0ae607339b455a5f5896b4b' from https://github.com/leanprover-community/quote4
+2026-12-11T00:42:14.2013997Z info: Qq: checking out revision 'ff055a2fcc835935e0ae607339b455a5f5896b4b'
+2026-12-11T00:42:14.4912413Z info: batteries: materializing new dependency
+2026-12-11T00:42:14.5052211Z info: batteries: fetching revision 'b4b25a3886a16daacaf6615c2eea7170a6e8f458' from https://github.com/leanprover-community/batteries
+2026-12-11T00:42:14.8051941Z info: batteries: checking out revision 'b4b25a3886a16daacaf6615c2eea7170a6e8f458'
+2026-12-11T00:42:15.2508401Z info: Cli: materializing new dependency
+2026-12-11T00:42:15.2642605Z info: Cli: fetching revision '50810f72af7618bee62fe9800dc26e806c188703' from https://github.com/leanprover/lean4-cli
+2026-12-11T00:42:15.4391679Z info: Cli: checking out revision '50810f72af7618bee62fe9800dc26e806c188703'
+2026-12-11T00:42:16.8976761Z ✔ [4/61] Built Cache.Cli (239ms)
+2026-12-11T00:42:16.9983761Z ✔ [6/61] Built Cache.Lean (321ms)
+2026-12-11T00:42:17.0983666Z ✔ [8/61] Built Cache.Env (302ms)
+2026-12-11T00:42:17.1987013Z ✔ [10/61] Built Cache.Cli:c.o (327ms)
+2026-12-11T00:42:17.2013084Z ✔ [11/61] Built Cache.Lean:c.o (237ms)
+2026-12-11T00:42:17.2983667Z ✔ [12/61] Built Cache.Env:c.o (154ms)
+2026-12-11T00:42:17.4018388Z ✔ [13/61] Built Cache.Infra (242ms)
+2026-12-11T00:42:17.6029712Z ✔ [15/61] Built Batteries.Tactic.OpenPrivate (757ms)
+2026-12-11T00:42:17.6073040Z ✔ [17/61] Built Cache.Infra:c.o (154ms)
+2026-12-11T00:42:17.8063622Z ✔ [18/61] Built Cache.Location (340ms)
+2026-12-11T00:42:18.0056984Z ✔ [20/61] Built Cache.Location:c.o (233ms)
+2026-12-11T00:42:18.5063361Z ✔ [21/61] Built Batteries.Tactic.OpenPrivate:c.o (892ms)
+2026-12-11T00:42:18.6064617Z ✔ [22/61] Built Cache.IO (1.0s)
+2026-12-11T00:42:19.0084897Z ✔ [24/61] Built Cache.Hashing (376ms)
+2026-12-11T00:42:19.5091524Z ✔ [26/61] Built Cache.Hashing:c.o (459ms)
+2026-12-11T00:42:19.9097416Z ✔ [27/61] Built Cache.IO:c.o (1.3s)
+2026-12-11T00:42:20.3104100Z ✔ [28/61] Built Cache.Requests (1.4s)
+2026-12-11T00:42:20.6153801Z ✔ [30/61] Built Cache.Marker (220ms)
+2026-12-11T00:42:20.7126609Z ✔ [32/61] Built Cache.Marker:c.o (173ms)
+2026-12-11T00:42:21.0173901Z ✔ [33/61] Built Cache.Upload.Curl (396ms)
+2026-12-11T00:42:21.0196061Z ✔ [35/61] Built Cache.Upload.Rclone (454ms)
+2026-12-11T00:42:21.2225310Z ✔ [37/61] Built Cache.Query (525ms)
+2026-12-11T00:42:21.2253259Z ✔ [39/61] Built Cache.Upload.Curl:c.o (195ms)
+2026-12-11T00:42:21.4253518Z ✔ [40/61] Built Cache.Upload.Azure (361ms)
+2026-12-11T00:42:21.4272972Z ✔ [42/61] Built Cache.Upload.Rclone:c.o (265ms)
+2026-12-11T00:42:21.7253815Z ✔ [43/61] Built Cache.Upload.S3 (461ms)
+2026-12-11T00:42:21.7304733Z ✔ [45/61] Built Cache.Query:c.o (310ms)
+2026-12-11T00:42:21.8253568Z ✔ [46/61] Built Cache.Upload.Azure:c.o (162ms)
+2026-12-11T00:42:21.9242701Z ✔ [47/61] Built Cache.Warning (496ms)
+2026-12-11T00:42:22.0253652Z ✔ [49/61] Built Cache.Upload.S3:c.o (313ms)
+2026-12-11T00:42:22.2237237Z ✔ [50/61] Built Cache.Upload.Defs (340ms)
+2026-12-11T00:42:22.2238143Z ✔ [52/61] Built Cache.Warning:c.o (262ms)
+2026-12-11T00:42:22.3238548Z ✔ [53/61] Built Cache.Upload.Defs:c.o (125ms)
+2026-12-11T00:42:22.4251611Z ✔ [54/61] Built Cache.Upload (247ms)
+2026-12-11T00:42:22.5235778Z ✔ [56/61] Built Cache.Upload:c.o (94ms)
+2026-12-11T00:42:23.0241756Z ✔ [57/61] Built Cache.Main (604ms)
+2026-12-11T00:42:23.0242356Z ✔ [59/61] Built Cache.Requests:c.o (2.6s)
+2026-12-11T00:42:23.7252294Z ✔ [60/61] Built Cache.Main:c.o (674ms)
+2026-12-11T00:42:24.7270814Z ✔ [61/61] Built cache:exe (1.0s)
+2026-12-11T00:42:26.1311121Z Current branch: HEAD
+2026-12-11T00:42:26.1311443Z Using cache from origin: (some leanprover-community/mathlib4)
+2026-12-11T00:42:26.1312138Z Attempting to download 9117 file(s) from leanprover-community/mathlib4 cache at https://cache.mathlib.org/mathlib4-master
+2026-12-11T00:42:26.2344132Z 
+2026-12-11T00:42:26.3343517Z Downloaded: 101 file(s) [attempted 101/9117 = 1%, 1691 KB/s]
+2026-12-11T00:42:26.4343219Z Downloaded: 342 file(s) [attempted 342/9117 = 3%, 2186 KB/s]
+2026-12-11T00:42:26.5383403Z Downloaded: 550 file(s) [attempted 550/9117 = 6%, 2952 KB/s]
+2026-12-11T00:42:26.6533475Z Downloaded: 775 file(s) [attempted 775/9117 = 8%, 1342 KB/s]
+2026-12-11T00:42:26.7583333Z Downloaded: 980 file(s) [attempted 980/9117 = 10%, 1576 KB/s]
+2026-12-11T00:42:26.8580282Z Downloaded: 1128 file(s) [attempted 1128/9117 = 12%, 155 KB/s]
+2026-12-11T00:42:26.9563214Z Downloaded: 1374 file(s) [attempted 1374/9117 = 15%, 4045 KB/s]
+2026-12-11T00:42:27.0572414Z Downloaded: 1612 file(s) [attempted 1612/9117 = 17%, 1759 KB/s]
+2026-12-11T00:42:27.1593148Z Downloaded: 1856 file(s) [attempted 1856/9117 = 20%, 1007 KB/s]
+2026-12-11T00:42:27.2596736Z Downloaded: 2059 file(s) [attempted 2059/9117 = 22%, 6038 KB/s]
+2026-12-11T00:42:27.3728090Z Downloaded: 2298 file(s) [attempted 2298/9117 = 25%, 910 KB/s]
+2026-12-11T00:42:27.4733523Z Downloaded: 2489 file(s) [attempted 2489/9117 = 27%, 602 KB/s]
+2026-12-11T00:42:27.5749704Z Downloaded: 2699 file(s) [attempted 2699/9117 = 29%, 331 KB/s]
+2026-12-11T00:42:27.6742961Z Downloaded: 2919 file(s) [attempted 2919/9117 = 32%, 7077 KB/s]
+2026-12-11T00:42:27.7883490Z Downloaded: 3153 file(s) [attempted 3153/9117 = 34%, 2535 KB/s]
+2026-12-11T00:42:27.8892698Z Downloaded: 3360 file(s) [attempted 3360/9117 = 36%, 1278 KB/s]
+2026-12-11T00:42:27.9896263Z Downloaded: 3582 file(s) [attempted 3582/9117 = 39%, 4668 KB/s]
+2026-12-11T00:42:28.0901080Z Downloaded: 3766 file(s) [attempted 3766/9117 = 41%, 6685 KB/s]
+2026-12-11T00:42:28.1911446Z Downloaded: 3936 file(s) [attempted 3936/9117 = 43%, 3838 KB/s]
+2026-12-11T00:42:28.2977613Z Downloaded: 4203 file(s) [attempted 4203/9117 = 46%, 498 KB/s]
+2026-12-11T00:42:28.3934547Z Downloaded: 4452 file(s) [attempted 4452/9117 = 48%, 1068 KB/s]
+2026-12-11T00:42:28.4956245Z Downloaded: 4662 file(s) [attempted 4662/9117 = 51%, 1443 KB/s]
+2026-12-11T00:42:28.5993402Z Downloaded: 4886 file(s) [attempted 4886/9117 = 53%, 256 KB/s]
+2026-12-11T00:42:28.6979767Z Downloaded: 5139 file(s) [attempted 5139/9117 = 56%, 2291 KB/s]
+2026-12-11T00:42:28.7982396Z Downloaded: 5313 file(s) [attempted 5313/9117 = 58%, 4461 KB/s]
+2026-12-11T00:42:28.9001312Z Downloaded: 5552 file(s) [attempted 5552/9117 = 60%, 4601 KB/s]
+2026-12-11T00:42:29.0023434Z Downloaded: 5784 file(s) [attempted 5784/9117 = 63%, 1274 KB/s]
+2026-12-11T00:42:29.1023373Z Downloaded: 6027 file(s) [attempted 6027/9117 = 66%, 7298 KB/s]
+2026-12-11T00:42:29.2013283Z Downloaded: 6259 file(s) [attempted 6259/9117 = 68%, 1570 KB/s]
+2026-12-11T00:42:29.3034468Z Downloaded: 6507 file(s) [attempted 6507/9117 = 71%, 647 KB/s]
+2026-12-11T00:42:29.4043226Z Downloaded: 6662 file(s) [attempted 6662/9117 = 73%, 539 KB/s]
+2026-12-11T00:42:29.5031681Z Downloaded: 6877 file(s) [attempted 6877/9117 = 75%, 8441 KB/s]
+2026-12-11T00:42:29.6263599Z Downloaded: 7106 file(s) [attempted 7106/9117 = 77%, 809 KB/s]
+2026-12-11T00:42:29.7263673Z Downloaded: 7269 file(s) [attempted 7269/9117 = 79%, 2646 KB/s]
+2026-12-11T00:42:29.8271576Z Downloaded: 7496 file(s) [attempted 7496/9117 = 82%, 2184 KB/s]
+2026-12-11T00:42:29.9286523Z Downloaded: 7710 file(s) [attempted 7710/9117 = 84%, 778 KB/s]
+2026-12-11T00:42:30.0307778Z Downloaded: 7937 file(s) [attempted 7937/9117 = 87%, 8003 KB/s]
+2026-12-11T00:42:30.1406764Z Downloaded: 8078 file(s) [attempted 8078/9117 = 88%, 1162 KB/s]
+2026-12-11T00:42:30.2406148Z Downloaded: 8312 file(s) [attempted 8312/9117 = 91%, 11219 KB/s]
+2026-12-11T00:42:30.3433351Z Downloaded: 8528 file(s) [attempted 8528/9117 = 93%, 3797 KB/s]
+2026-12-11T00:42:30.4493571Z Downloaded: 8775 file(s) [attempted 8775/9117 = 96%, 1670 KB/s]
+2026-12-11T00:42:30.5173547Z Downloaded: 9016 file(s) [attempted 9016/9117 = 98%, 1178 KB/s]
+2026-12-11T00:42:30.5178605Z Downloaded: 9117 file(s) [attempted 9117/9117 = 100%, 1178 KB/s]
+2026-12-11T00:42:30.5204517Z Still decompressing downloaded files...
+2026-12-11T00:42:55.0390357Z Decompressed 9117 file(s)
+2026-12-11T00:42:55.0390984Z Already decompressed 9117 file(s)
+2026-12-11T00:42:55.0980302Z ##[group]Run args=()
+2026-12-11T00:42:55.0980613Z [36;1margs=()[0m
+2026-12-11T00:42:55.0980870Z [36;1mif [[ "$FRESH" == true ]]; then args+=(--fresh); fi[0m
+2026-12-11T00:42:55.0981293Z [36;1mpython3 tools/lean/ci.py build --plan .lean-ci/plan.json \[0m
+2026-12-11T00:42:55.0981683Z [36;1m  --jobs 1 --memory-mib 10000 "${args[@]}"[0m
+2026-12-11T00:42:55.1095209Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-11T00:42:55.1095612Z env:
+2026-12-11T00:42:55.1095802Z   BASE_SHA: 9b897821f0e5e5ab423abcfb658af9a77e7ad1fa
+2026-12-11T00:42:55.1096029Z   INPUT_MODULES: 
+2026-12-11T00:42:55.1096392Z   INPUT_CONTRIBUTION: ci/lean/contributions/continuation-class-forest-b88d.json
+2026-12-11T00:42:55.1096871Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-11T00:42:55.1097313Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-11T00:42:55.1097734Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-11T00:42:55.1098088Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-11T00:42:55.1098370Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-11T00:42:55.1098654Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-11T00:42:55.1098920Z   FRESH: true
+2026-12-11T00:42:55.1099098Z ##[endgroup]
+2026-12-11T00:42:55.3396463Z + lake --no-ansi --wfail build +JainFirst.Unconditional.ContinuationLevelClass.ActualCollaredForestClassTransfer:olean +JainFirst.Unconditional.ContinuationLevelClass.ActualParentCutShrinking:olean +JainFirst.Unconditional.ContinuationLevelClass.CoefficientCollarClassTransport:olean +JainFirst.Unconditional.ContinuationLevelClass.ConservationForestB88dAudit:olean +JainFirst.Unconditional.ContinuationLevelClass.ContinuousComplementCutReadings:olean +JainFirst.Unconditional.ContinuationLevelClass.ContinuousSquareClassSewing:olean +JainFirst.Unconditional.ContinuationLevelClass.FrozenGraphClassTransport:olean +JainFirst.Unconditional.ContinuationLevelClass.MovingCoefficientClassInclusion:olean +JainFirst.Unconditional.ContinuationLevelClass.MovingCoefficientLabelHomotopy:olean +JainFirst.Unconditional.ContinuationLevelClass.NativeBoundaryCutSupport:olean +JainFirst.Unconditional.ContinuationLevelClass.NativeContinuousCoefficientNodeExcision:olean +JainFirst.Unconditional.ContinuationLevelClass.NativeContinuousCoefficientSlowCuts:olean +JainFirst.Unconditional.ContinuationLevelClass.OriginalBoundedNativeStripGeometry:olean +JainFirst.Unconditional.ContinuationLevelClass.OriginalChildCutAbsorption:olean +JainFirst.Unconditional.ContinuationLevelClass.OriginalCoefficientCutState:olean +JainFirst.Unconditional.ContinuationLevelClass.OriginalCoefficientCutStateGeometry:olean +JainFirst.Unconditional.ContinuationLevelClass.OriginalCoefficientFiniteForestExcision:olean +JainFirst.Unconditional.ContinuationLevelClass.OriginalCoefficientForestClassSewing:olean +JainFirst.Unconditional.ContinuationLevelClass.OriginalCoefficientReadyCutUpdate:olean +JainFirst.Unconditional.ContinuationLevelClass.OriginalCoefficientStateParentClock:olean +JainFirst.Unconditional.ContinuationLevelClass.OriginalCompleteFilledLevelConvergence:olean +JainFirst.Unconditional.ContinuationLevelClass.OriginalCompleteLevelReadback:olean +JainFirst.Unconditional.ContinuationLevelClass.OriginalCutDiagonalAllCharts:olean +JainFirst.Unconditional.ContinuationLevelClass.OriginalCylindricalCollaredConservation:olean +JainFirst.Unconditional.ContinuationLevelClass.OriginalCylindricalConservationExistence:olean +JainFirst.Unconditional.ContinuationLevelClass.OriginalCylindricalForestClassConservation:olean +JainFirst.Unconditional.ContinuationLevelClass.OriginalCylindricalNearestExtraction:olean +JainFirst.Unconditional.ContinuationLevelClass.OriginalForestAntichainFootprintSeparation:olean +JainFirst.Unconditional.ContinuationLevelClass.OriginalForestPostorderFrontier:olean +JainFirst.Unconditional.ContinuationLevelClass.OriginalForestPostorderInduction:olean +JainFirst.Unconditional.ContinuationLevelClass.OriginalFrontierLocalExterior:olean +JainFirst.Unconditional.ContinuationLevelClass.OriginalFrontierParentReadback:olean +JainFirst.Unconditional.ContinuationLevelClass.OriginalFrozenCoefficientLabels:olean +JainFirst.Unconditional.ContinuationLevelClass.OriginalMatchedFilledLevelSquares:olean +JainFirst.Unconditional.ContinuationLevelClass.OriginalMatchedLevelClocks:olean +JainFirst.Unconditional.ContinuationLevelClass.OriginalMatchedLevelExistence:olean +JainFirst.Unconditional.ContinuationLevelClass.OriginalMixedRootJunction:olean +JainFirst.Unconditional.ContinuationLevelClass.OriginalMixedRootProbeRegimes:olean +JainFirst.Unconditional.ContinuationLevelClass.OriginalMovingNeckReadback:olean +JainFirst.Unconditional.ContinuationLevelClass.OriginalReadyParentConvergence:olean +JainFirst.Unconditional.ContinuationLevelClass.OriginalReadyParentCutSeparation:olean +JainFirst.Unconditional.ContinuationLevelClass.OriginalRootBoundaryProbeLimit:olean +JainFirst.Unconditional.ContinuationLevelClass.OriginalRootCutLevelWindows:olean +JainFirst.Unconditional.ContinuationLevelClass.OriginalRootCutNeckReadback:olean +JainFirst.Unconditional.ContinuationLevelClass.OriginalRootInteriorJunction:olean +JainFirst.Unconditional.ContinuationLevelClass.OriginalRootLevelOuterAnnulus:olean +JainFirst.Unconditional.ContinuationLevelClass.OriginalRootOrderedSources:olean +JainFirst.Unconditional.ContinuationLevelClass.OriginalRootPlaneProbeLimit:olean +JainFirst.Unconditional.ContinuationLevelClass.OriginalSlowGrowingFrontierCuts:olean +JainFirst.Unconditional.ContinuationLevelClass.PatchedParentJunctionRestoration:olean +JainFirst.Unconditional.ContinuationLevelClass.PolygonClassInclusionCriterion:olean +JainFirst.Unconditional.ContinuationLevelClass.PolygonClassLabelRetraction:olean +JainFirst.Unconditional.ContinuationLevelClass.SignedSquareEndCorrection:olean
+2026-12-11T00:43:03.0419098Z ✖ [19234/19278] Building JainFirst.Unconditional.ContinuationLevelClass.SignedSquareEndCorrection (4.9s)
+2026-12-11T00:43:03.0427943Z trace: .> LEAN_PATH=/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/Cli/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/batteries/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/Qq/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/aesop/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/importGraph/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/plausible/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/mathlib/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/TauCeti/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/build/lib/lean /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lean-ci/toolchains/46bc52e7df9951794fac271d46a5013a/bin/lean /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/JainFirst/Unconditional/ContinuationLevelClass/SignedSquareEndCorrection.lean -o /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/build/lib/lean/JainFirst/Unconditional/ContinuationLevelClass/SignedSquareEndCorrection.olean -i /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/build/lib/lean/JainFirst/Unconditional/ContinuationLevelClass/SignedSquareEndCorrection.ilean -c /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/build/ir/JainFirst/Unconditional/ContinuationLevelClass/SignedSquareEndCorrection.c --setup /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/build/ir/JainFirst/Unconditional/ContinuationLevelClass/SignedSquareEndCorrection.setup.json --json
+2026-12-11T00:43:03.0436974Z error: JainFirst/Unconditional/ContinuationLevelClass/SignedSquareEndCorrection.lean:130:2: Type mismatch: After simplification, term
+2026-12-11T00:43:03.0437775Z   h
+2026-12-11T00:43:03.0438743Z  has type
+2026-12-11T00:43:03.0439101Z   signedSquareClass L (labels false) (labels true)
+2026-12-11T00:43:03.0439844Z       ((TopCat.Hom.hom (TopCat.ofHom H.toContinuousMap)).comp (cubeSlice 1)) ⋯ ⋯ =
+2026-12-11T00:43:03.0440590Z     signedSquareClass L (labels false) (labels true)
+2026-12-11T00:43:03.0441087Z           ((TopCat.Hom.hom (TopCat.ofHom H.toContinuousMap)).comp (cubeSlice 0)) ⋯ ⋯ +
+2026-12-11T00:43:03.0441513Z         signedSquareClass L (labels false) (labels true)
+2026-12-11T00:43:03.0441996Z           ((TopCat.Hom.hom (TopCat.ofHom H.toContinuousMap)).comp
+2026-12-11T00:43:03.0442466Z             { toFun := fun q => (q.1, 1, q.2), continuous_toFun := ⋯ })
+2026-12-11T00:43:03.0443053Z           ⋯ ⋯ -
+2026-12-11T00:43:03.0443303Z       signedSquareClass L (labels false) (labels true)
+2026-12-11T00:43:03.0443667Z         ((TopCat.Hom.hom (TopCat.ofHom H.toContinuousMap)).comp
+2026-12-11T00:43:03.0444101Z           { toFun := fun q => (q.1, 0, q.2), continuous_toFun := ⋯ })
+2026-12-11T00:43:03.0444432Z         ⋯ ⋯
+2026-12-11T00:43:03.0444647Z but is expected to have type
+2026-12-11T00:43:03.0444941Z   signedSquareClass L a b v hv₀ hv₁ =
+2026-12-11T00:43:03.0445290Z     signedSquareClass L a b u hu₀ hu₁ +
+2026-12-11T00:43:03.0445792Z         signedSquareClass L a b (H.comp { toFun := fun q => (q.1, 1, q.2), continuous_toFun := ⋯ }) ⋯ ⋯ -
+2026-12-11T00:43:03.0446427Z       signedSquareClass L a b (H.comp { toFun := fun q => (q.1, 0, q.2), continuous_toFun := ⋯ }) ⋯ ⋯
+2026-12-11T00:43:03.0446754Z 
+2026-12-11T00:43:03.0446989Z Note: The following definitions were not unfolded because their definition is not exposed:
+2026-12-11T00:43:03.0447446Z   Limits.getColimitCocone ↦ 82
+2026-12-11T00:43:03.0448348Z info: JainFirst/Unconditional/ContinuationLevelClass/SignedSquareEndCorrection.lean:177:0: 'JainFirst.Unconditional.ContinuationLevelClass.signedSquareClass_homotopy_end_correction' depends on axioms: [propext,
+2026-12-11T00:43:03.0449197Z  sorryAx,
+2026-12-11T00:43:03.0449376Z  Classical.choice,
+2026-12-11T00:43:03.0449571Z  Quot.sound]
+2026-12-11T00:43:03.0450392Z info: JainFirst/Unconditional/ContinuationLevelClass/SignedSquareEndCorrection.lean:178:0: 'JainFirst.Unconditional.ContinuationLevelClass.signedSquareClass_homotopy_sub_of_end_readbacks' depends on axioms: [propext,
+2026-12-11T00:43:03.0451258Z  sorryAx,
+2026-12-11T00:43:03.0451436Z  Classical.choice,
+2026-12-11T00:43:03.0451634Z  Quot.sound]
+2026-12-11T00:43:04.5428192Z ✖ [19258/19302] Building JainFirst.Unconditional.ContinuationLevelClass.PolygonClassInclusionCriterion (3.6s)
+2026-12-11T00:43:04.5438570Z trace: .> LEAN_PATH=/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/Cli/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/batteries/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/Qq/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/aesop/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/importGraph/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/plausible/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/mathlib/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/TauCeti/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/build/lib/lean /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lean-ci/toolchains/46bc52e7df9951794fac271d46a5013a/bin/lean /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/JainFirst/Unconditional/ContinuationLevelClass/PolygonClassInclusionCriterion.lean -o /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/build/lib/lean/JainFirst/Unconditional/ContinuationLevelClass/PolygonClassInclusionCriterion.olean -i /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/build/lib/lean/JainFirst/Unconditional/ContinuationLevelClass/PolygonClassInclusionCriterion.ilean -c /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/build/ir/JainFirst/Unconditional/ContinuationLevelClass/PolygonClassInclusionCriterion.c --setup /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/build/ir/JainFirst/Unconditional/ContinuationLevelClass/PolygonClassInclusionCriterion.setup.json --json
+2026-12-11T00:43:04.5448887Z error: JainFirst/Unconditional/ContinuationLevelClass/PolygonClassInclusionCriterion.lean:84:4: 'change' tactic failed, pattern
+2026-12-11T00:43:04.5450090Z   Mono ((labelledMap L A (𝟙 X) _root_.id h).f 0)
+2026-12-11T00:43:04.5450570Z is not definitionally equal to target
+2026-12-11T00:43:04.5451129Z   Mono ((Arrow.Hom.left α).f ((ComplexShape.down ℕ).next 1))
+2026-12-11T00:43:04.5452102Z error: JainFirst/Unconditional/ContinuationLevelClass/PolygonClassInclusionCriterion.lean:105:4: 'change' tactic failed, pattern
+2026-12-11T00:43:04.5452954Z   Mono (f.f 1)
+2026-12-11T00:43:04.5453300Z is not definitionally equal to target
+2026-12-11T00:43:04.5453931Z   Mono ((shortComplexFunctor (ModuleCat ℤ) (ComplexShape.down ℕ) 2).map f).τ₃
+2026-12-11T00:43:04.5454797Z error: JainFirst/Unconditional/ContinuationLevelClass/PolygonClassInclusionCriterion.lean:108:4: failed to synthesize
+2026-12-11T00:43:04.5455881Z   Mono (ShortComplex.homologyMap ((shortComplexFunctor (ModuleCat ℤ) (ComplexShape.down ℕ) 2).map f))
+2026-12-11T00:43:04.5456478Z 
+2026-12-11T00:43:04.5456919Z Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+2026-12-11T00:43:04.5458248Z info: JainFirst/Unconditional/ContinuationLevelClass/PolygonClassInclusionCriterion.lean:113:0: 'JainFirst.PolygonClass.inclusion_map_injective_of_labelled_chain_quasiIso' depends on axioms: [propext,
+2026-12-11T00:43:04.5459327Z  sorryAx,
+2026-12-11T00:43:04.5459636Z  Classical.choice,
+2026-12-11T00:43:04.5459998Z  Quot.sound]
+2026-12-11T00:43:06.7458796Z ✔ [19272/19302] Built JainFirst.Unconditional.ContinuationCollaredClass.TransverseCorrection (5.8s)
+2026-12-11T00:43:11.3488988Z ℹ [19280/19376] Built JainFirst.Unconditional.ContinuationLevelClass.MovingCoefficientLabelHomotopy (10s)
+2026-12-11T00:43:11.3490289Z info: JainFirst/Unconditional/ContinuationLevelClass/MovingCoefficientLabelHomotopy.lean:209:0: 'JainFirst.Unconditional.ContinuationLevelClass.exists_physicalProfile_label_homotopyEquiv' depends on axioms: [propext,
+2026-12-11T00:43:11.3490966Z  Classical.choice,
+2026-12-11T00:43:11.3491153Z  Quot.sound]
+2026-12-11T00:43:11.3491997Z info: JainFirst/Unconditional/ContinuationLevelClass/MovingCoefficientLabelHomotopy.lean:210:0: 'JainFirst.Unconditional.ContinuationLevelClass.exists_selectedTrack_label_homotopyEquiv' depends on axioms: [propext,
+2026-12-11T00:43:11.3492710Z  Classical.choice,
+2026-12-11T00:43:11.3492900Z  Quot.sound]
+2026-12-11T00:43:11.3493505Z info: JainFirst/Unconditional/ContinuationLevelClass/MovingCoefficientLabelHomotopy.lean:211:0: 'JainFirst.Unconditional.ContinuationLevelClass.exists_relativeTrack_label_homotopyEquiv' depends on axioms: [propext,
+2026-12-11T00:43:11.3494183Z  Classical.choice,
+2026-12-11T00:43:11.3494376Z  Quot.sound]
+2026-12-11T00:43:13.3515518Z ✔ [21266/21312] Built JainFirst.Pairwise.NativeContinuationBoundaryCollarCore (8.8s)
+2026-12-11T00:43:16.3541593Z ✔ [21275/21312] Built JainFirst.Pairwise.NativeContinuationEndpointCaps (13s)
+2026-12-11T00:43:18.6567208Z ✔ [21277/21372] Built JainFirst.Unconditional.ContinuationLevelClass.ActualParentCutShrinking (5.3s)
+2026-12-11T00:43:21.6593787Z ✔ [21613/21657] Built JainFirst.Pairwise.NativeContinuationBoundaryCollar (5.3s)
+2026-12-11T00:43:23.5610813Z ✔ [21618/21659] Built JainFirst.Unconditional.ContinuationLevelClass.OriginalChildCutAbsorption (4.7s)
+2026-12-11T00:43:25.8632783Z ✔ [21619/21665] Built JainFirst.Pairwise.NativeContinuationEndpointCapsShear (19s)
+2026-12-11T00:44:29.7343681Z ✖ [21626/21671] Building JainFirst.Unconditional.ContinuationLevelClass.OriginalFrozenCoefficientLabels (77s)
+2026-12-11T00:44:29.7353399Z trace: .> LEAN_PATH=/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/Cli/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/batteries/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/Qq/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/aesop/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/importGraph/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/plausible/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/mathlib/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/TauCeti/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/build/lib/lean /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lean-ci/toolchains/46bc52e7df9951794fac271d46a5013a/bin/lean /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/JainFirst/Unconditional/ContinuationLevelClass/OriginalFrozenCoefficientLabels.lean -o /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/build/lib/lean/JainFirst/Unconditional/ContinuationLevelClass/OriginalFrozenCoefficientLabels.olean -i /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/build/lib/lean/JainFirst/Unconditional/ContinuationLevelClass/OriginalFrozenCoefficientLabels.ilean -c /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/build/ir/JainFirst/Unconditional/ContinuationLevelClass/OriginalFrozenCoefficientLabels.c --setup /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/build/ir/JainFirst/Unconditional/ContinuationLevelClass/OriginalFrozenCoefficientLabels.setup.json --json
+2026-12-11T00:44:29.7363058Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalFrozenCoefficientLabels.lean:93:55: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+2026-12-11T00:44:29.7363996Z   ?f ≫ 𝟙 ?m.151
+2026-12-11T00:44:29.7364355Z in the target expression
+2026-12-11T00:44:29.7364999Z   TopPair.Hom.fst d.pairMap ≫ 𝟙 ↧M = TopPair.Hom.fst (coefficientBoundary h d).pairMap
+2026-12-11T00:44:29.7365467Z 
+2026-12-11T00:44:29.7365636Z E H M : Type
+2026-12-11T00:44:29.7366049Z inst✝⁵ : NormedAddCommGroup E
+2026-12-11T00:44:29.7368354Z inst✝⁴ : NormedSpace ℝ E
+2026-12-11T00:44:29.7372600Z inst✝³ : TopologicalSpace H
+2026-12-11T00:44:29.7382132Z I : ModelWithCorners ℝ E H
+2026-12-11T00:44:29.7382469Z inst✝² : MetricSpace M
+2026-12-11T00:44:29.7382865Z inst✝¹ : ChartedSpace H M
+2026-12-11T00:44:29.7383175Z inst✝ : IsManifold I ∞ M
+2026-12-11T00:44:29.7383497Z L A : Set M
+2026-12-11T00:44:29.7385703Z h : L ⊆ A
+2026-12-11T00:44:29.7385864Z d : Disc I L
+2026-12-11T00:44:29.7386255Z ⊢ TopPair.Hom.fst d.pairMap ≫ 𝟙 ↧M = TopPair.Hom.fst (coefficientBoundary h d).pairMap
+2026-12-11T00:44:29.7386512Z 
+2026-12-11T00:44:29.7387607Z Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+2026-12-11T00:44:29.7388699Z Full error:
+2026-12-11T00:44:29.7388908Z   Application type mismatch: The argument
+2026-12-11T00:44:29.7389190Z     𝟙 ↧M
+2026-12-11T00:44:29.7389336Z   has type
+2026-12-11T00:44:29.7389500Z     ↧M ⟶ ↧M
+2026-12-11T00:44:29.7389661Z   but is expected to have type
+2026-12-11T00:44:29.7390012Z     TopPair.fst ⟶ TopPair.fst
+2026-12-11T00:44:29.7390200Z   in the application
+2026-12-11T00:44:29.7390433Z     TopPair.Hom.fst d.pairMap ≫ 𝟙 ↧M
+2026-12-11T00:44:29.7391017Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalFrozenCoefficientLabels.lean:165:10: (deterministic) timeout at `isDefEq`, maximum number of heartbeats (1600000) has been reached
+2026-12-11T00:44:29.7391520Z 
+2026-12-11T00:44:29.7391642Z Note: Use `set_option maxHeartbeats <num>` to set the limit.
+2026-12-11T00:44:29.7392029Z 
+2026-12-11T00:44:29.7392283Z Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+2026-12-11T00:44:29.7393344Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalFrozenCoefficientLabels.lean:160:24: (deterministic) timeout at `«tactic execution»`, maximum number of heartbeats (1600000) has been reached
+2026-12-11T00:44:29.7394140Z 
+2026-12-11T00:44:29.7394316Z Note: Use `set_option maxHeartbeats <num>` to set the limit.
+2026-12-11T00:44:29.7394590Z 
+2026-12-11T00:44:29.7394931Z Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+2026-12-11T00:44:29.7396275Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalFrozenCoefficientLabels.lean:164:69: (deterministic) timeout at `«synthesize pending MVars»`, maximum number of heartbeats (1600000) has been reached
+2026-12-11T00:44:29.7397105Z 
+2026-12-11T00:44:29.7397281Z Note: Use `set_option maxHeartbeats <num>` to set the limit.
+2026-12-11T00:44:29.7397532Z 
+2026-12-11T00:44:29.7397923Z Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+2026-12-11T00:44:29.7399113Z info: JainFirst/Unconditional/ContinuationLevelClass/OriginalFrozenCoefficientLabels.lean:217:0: 'JainFirst.PolygonClass.map_absolute_class' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-11T00:44:29.7400534Z info: JainFirst/Unconditional/ContinuationLevelClass/OriginalFrozenCoefficientLabels.lean:218:0: 'JainFirst.PolygonClass.map_absolute_class_of_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-11T00:44:29.7401621Z info: JainFirst/Unconditional/ContinuationLevelClass/OriginalFrozenCoefficientLabels.lean:219:0: 'JainFirst.Floer.Disc.coefficientBoundary_relClass' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+2026-12-11T00:44:29.7403014Z info: JainFirst/Unconditional/ContinuationLevelClass/OriginalFrozenCoefficientLabels.lean:220:0: 'JainFirst.Unconditional.ContinuationBubbles.NativeFrozenBubblePayload.coefficientLabels_readback' depends on axioms: [propext,
+2026-12-11T00:44:29.7403728Z  Classical.choice,
+2026-12-11T00:44:29.7403889Z  Quot.sound]
+2026-12-11T00:44:29.7404545Z info: JainFirst/Unconditional/ContinuationLevelClass/OriginalFrozenCoefficientLabels.lean:221:0: 'JainFirst.Unconditional.ContinuationBubbles.NativeFrozenBubblePayload.coefficientLabels_frozenClass' depends on axioms: [propext,
+2026-12-11T00:44:29.7405244Z  sorryAx,
+2026-12-11T00:44:29.7405389Z  Classical.choice,
+2026-12-11T00:44:29.7405538Z  Quot.sound]
+2026-12-11T00:44:29.7406396Z info: JainFirst/Unconditional/ContinuationLevelClass/OriginalFrozenCoefficientLabels.lean:222:0: 'JainFirst.Unconditional.ContinuationBubbles.OriginalRescaledMatchedBubbleTrees.coefficientNodeClass_eq_pushforward' depends on axioms: [propext,
+2026-12-11T00:44:29.7407161Z  sorryAx,
+2026-12-11T00:44:29.7407303Z  Classical.choice,
+2026-12-11T00:44:29.7407453Z  Quot.sound]
+2026-12-11T00:44:32.9368769Z ✔ [21640/21673] Built JainFirst.Pairwise.NativeContinuationEndpointSewnCaps (67s)
+2026-12-11T00:44:35.1389323Z ✔ [21644/21677] Built JainFirst.Unconditional.ContinuationLevelClass.NativeBoundaryCutSupport (5.4s)
+2026-12-11T00:44:37.0406598Z ✔ [21648/21677] Built JainFirst.Unconditional.ContinuationLevelClass.OriginalForestAntichainFootprintSeparation (75s)
+2026-12-11T00:44:38.9427311Z ✔ [21650/21677] Built JainFirst.Unconditional.ContinuationLevelClass.OriginalBoundedNativeStripGeometry (6.0s)
+2026-12-11T00:44:42.1467268Z ✔ [21651/21677] Built JainFirst.Pairwise.NativeContinuationBoundaryCollarSewing (78s)
+2026-12-11T00:44:43.3487226Z ✔ [21654/21679] Built JainFirst.Unconditional.ContinuationLevelClass.PatchedParentJunctionRestoration (8.2s)
+2026-12-11T00:44:45.7524008Z ✔ [21656/21681] Built JainFirst.Unconditional.ContinuationLevelClass.OriginalFrontierParentReadback (8.7s)
+2026-12-11T00:44:47.8538897Z ✔ [21660/21681] Built JainFirst.Unconditional.ContinuationLevelClass.OriginalForestPostorderFrontier (8.9s)
+2026-12-11T00:44:54.7613836Z ✔ [21664/21681] Built JainFirst.Pairwise.NativeContinuationEndpointActualSewing (11s)
+2026-12-11T00:44:56.7636895Z ✔ [21666/21691] Built JainFirst.Unconditional.ContinuationLevelClass.OriginalReadyParentCutSeparation (8.9s)
+2026-12-11T00:45:01.1689925Z ✔ [21668/21927] Built JainFirst.Unconditional.ContinuationCollaredClass.ActualTransverseCorrection (6.4s)
+2026-12-11T00:45:03.1710579Z ✔ [22385/22427] Built JainFirst.Unconditional.ContinuationLevelClass.OriginalFrontierLocalExterior (17s)
+2026-12-11T00:45:05.6743512Z ✔ [22401/22427] Built JainFirst.Unconditional.ContinuationLevelClass.OriginalSlowGrowingFrontierCuts (8.9s)
+2026-12-11T00:45:07.5754086Z ⚠ [22403/22443] Building JainFirst.Unconditional.ContinuationLevelClass.OriginalCutDiagonalAllCharts (25s)
+2026-12-11T00:45:07.5762548Z trace: .> LEAN_PATH=/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/Cli/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/batteries/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/Qq/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/aesop/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/importGraph/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/plausible/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/mathlib/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/TauCeti/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/build/lib/lean /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lean-ci/toolchains/46bc52e7df9951794fac271d46a5013a/bin/lean /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/JainFirst/Unconditional/ContinuationLevelClass/OriginalCutDiagonalAllCharts.lean -o /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/build/lib/lean/JainFirst/Unconditional/ContinuationLevelClass/OriginalCutDiagonalAllCharts.olean -i /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/build/lib/lean/JainFirst/Unconditional/ContinuationLevelClass/OriginalCutDiagonalAllCharts.ilean -c /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/build/ir/JainFirst/Unconditional/ContinuationLevelClass/OriginalCutDiagonalAllCharts.c --setup /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/build/ir/JainFirst/Unconditional/ContinuationLevelClass/OriginalCutDiagonalAllCharts.setup.json --json
+2026-12-11T00:45:07.5771339Z warning: JainFirst/Unconditional/ContinuationLevelClass/OriginalCutDiagonalAllCharts.lean:81:29: `if_pos` has been deprecated: Use `ite_eq_left` instead
+2026-12-11T00:45:07.5772258Z 
+2026-12-11T00:45:07.5772422Z Hint: Replace the deprecated name:
+2026-12-11T00:45:07.5772902Z   i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+2026-12-11T00:45:07.5773744Z warning: JainFirst/Unconditional/ContinuationLevelClass/OriginalCutDiagonalAllCharts.lean:83:29: `if_neg` has been deprecated: Use `ite_eq_right` instead
+2026-12-11T00:45:07.5774375Z 
+2026-12-11T00:45:07.5774533Z Hint: Replace the deprecated name:
+2026-12-11T00:45:07.5775106Z   i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+2026-12-11T00:45:07.5775813Z warning: JainFirst/Unconditional/ContinuationLevelClass/OriginalCutDiagonalAllCharts.lean:90:29: `if_pos` has been deprecated: Use `ite_eq_left` instead
+2026-12-11T00:45:07.5776431Z 
+2026-12-11T00:45:07.5776577Z Hint: Replace the deprecated name:
+2026-12-11T00:45:07.5776946Z   i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+2026-12-11T00:45:07.5777659Z warning: JainFirst/Unconditional/ContinuationLevelClass/OriginalCutDiagonalAllCharts.lean:91:29: `if_neg` has been deprecated: Use `ite_eq_right` instead
+2026-12-11T00:45:07.5778287Z 
+2026-12-11T00:45:07.5778447Z Hint: Replace the deprecated name:
+2026-12-11T00:45:07.5778805Z   i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+2026-12-11T00:45:07.5779507Z warning: JainFirst/Unconditional/ContinuationLevelClass/OriginalCutDiagonalAllCharts.lean:99:23: `if_pos` has been deprecated: Use `ite_eq_left` instead
+2026-12-11T00:45:07.5780126Z 
+2026-12-11T00:45:07.5780290Z Hint: Replace the deprecated name:
+2026-12-11T00:45:07.5780655Z   i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+2026-12-11T00:45:07.5781351Z warning: JainFirst/Unconditional/ContinuationLevelClass/OriginalCutDiagonalAllCharts.lean:102:23: `if_pos` has been deprecated: Use `ite_eq_left` instead
+2026-12-11T00:45:07.5782175Z 
+2026-12-11T00:45:07.5782318Z Hint: Replace the deprecated name:
+2026-12-11T00:45:07.5782667Z   i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+2026-12-11T00:45:07.5783584Z warning: JainFirst/Unconditional/ContinuationLevelClass/OriginalCutDiagonalAllCharts.lean:73:20: Local variable 'unit' resembles constructor 'PUnit.unit' - write '.unit' (with a dot) or 'PUnit.unit' to use the constructor.
+2026-12-11T00:45:07.5784392Z 
+2026-12-11T00:45:07.5784699Z Note: This linter can be disabled with `set_option linter.constructorNameAsVariable false`
+2026-12-11T00:45:09.2763900Z ✖ [22407/22443] Building JainFirst.Unconditional.ContinuationLevelClass.OriginalForestPostorderInduction (7.9s)
+2026-12-11T00:45:09.2774472Z trace: .> LEAN_PATH=/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/Cli/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/batteries/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/Qq/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/aesop/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/importGraph/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/plausible/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/mathlib/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/TauCeti/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/build/lib/lean /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lean-ci/toolchains/46bc52e7df9951794fac271d46a5013a/bin/lean /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/JainFirst/Unconditional/ContinuationLevelClass/OriginalForestPostorderInduction.lean -o /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/build/lib/lean/JainFirst/Unconditional/ContinuationLevelClass/OriginalForestPostorderInduction.olean -i /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/build/lib/lean/JainFirst/Unconditional/ContinuationLevelClass/OriginalForestPostorderInduction.ilean -c /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/build/ir/JainFirst/Unconditional/ContinuationLevelClass/OriginalForestPostorderInduction.c --setup /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/build/ir/JainFirst/Unconditional/ContinuationLevelClass/OriginalForestPostorderInduction.setup.json --json
+2026-12-11T00:45:09.2784574Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalForestPostorderInduction.lean:60:4: Invalid alternative name `h`: Expected `ind`
+2026-12-11T00:45:09.2785834Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalForestPostorderInduction.lean:59:4: Alternative `ind` has not been provided
+2026-12-11T00:45:09.2787081Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalForestPostorderInduction.lean:97:14: Tactic `rfl` failed: The left-hand side
+2026-12-11T00:45:09.2787913Z   {i | F.parent i = none}
+2026-12-11T00:45:09.2788803Z is not definitionally equal to the right-hand side
+2026-12-11T00:45:09.2789153Z   i
+2026-12-11T00:45:09.2789264Z 
+2026-12-11T00:45:09.2789344Z case mp.none
+2026-12-11T00:45:09.2789540Z E H M : Type
+2026-12-11T00:45:09.2789938Z inst✝⁵ : NormedAddCommGroup E
+2026-12-11T00:45:09.2790222Z inst✝⁴ : NormedSpace ℝ E
+2026-12-11T00:45:09.2790519Z inst✝³ : TopologicalSpace H
+2026-12-11T00:45:09.2790804Z I : ModelWithCorners ℝ E H
+2026-12-11T00:45:09.2791062Z inst✝² : MetricSpace M
+2026-12-11T00:45:09.2791306Z inst✝¹ : ChartedSpace H M
+2026-12-11T00:45:09.2791568Z inst✝ : IsManifold I ∞ M
+2026-12-11T00:45:09.2791962Z form : SmoothTwoForm I M
+2026-12-11T00:45:09.2792254Z D : ContinuationData form
+2026-12-11T00:45:09.2792546Z lower upper : ChordInterval → Set M
+2026-12-11T00:45:09.2792818Z input output : C(ChordInterval, M)
+2026-12-11T00:45:09.2793093Z ρ : Type u_1
+2026-12-11T00:45:09.2793410Z u : ℕ → ContinuationStrip D lower upper input output
+2026-12-11T00:45:09.2793717Z δ : ℝ
+2026-12-11T00:45:09.2793894Z N : ℕ
+2026-12-11T00:45:09.2794119Z P : PhysicalAffinePacking u δ N
+2026-12-11T00:45:09.2794416Z roots : ρ → NativeBubbleRootDatum form
+2026-12-11T00:45:09.2794702Z F : MatchedNativeBubbleForest P roots
+2026-12-11T00:45:09.2794957Z i : Fin N
+2026-12-11T00:45:09.2795185Z left✝ : i ∈ Finset.univ
+2026-12-11T00:45:09.2795547Z h : ∀ (parent : Fin N), F.IsParent parent i → parent ∉ Finset.univ
+2026-12-11T00:45:09.2795895Z hp : F.parent i = none
+2026-12-11T00:45:09.2796156Z ⊢ i ∈ {i | F.parent i = none}
+2026-12-11T00:45:09.2797142Z info: JainFirst/Unconditional/ContinuationLevelClass/OriginalForestPostorderInduction.lean:109:0: 'JainFirst.Unconditional.ContinuationBubbles.MatchedNativeBubbleForest.processed_state_induction' depends on axioms: [propext,
+2026-12-11T00:45:09.2798206Z  sorryAx,
+2026-12-11T00:45:09.2798397Z  Classical.choice,
+2026-12-11T00:45:09.2798596Z  Quot.sound]
+2026-12-11T00:45:09.2799538Z info: JainFirst/Unconditional/ContinuationLevelClass/OriginalForestPostorderInduction.lean:110:0: 'JainFirst.Unconditional.ContinuationBubbles.MatchedNativeBubbleForest.fully_processed_frontier_eq_roots' depends on axioms: [propext,
+2026-12-11T00:45:09.2800563Z  sorryAx,
+2026-12-11T00:45:09.2800751Z  Classical.choice,
+2026-12-11T00:45:09.2800949Z  Quot.sound]
+2026-12-11T00:45:38.9044044Z ✖ [22409/22449] Building JainFirst.Unconditional.ContinuationLevelClass.OriginalReadyParentConvergence (33s)
+2026-12-11T00:45:38.9072294Z trace: .> LEAN_PATH=/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/Cli/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/batteries/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/Qq/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/aesop/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/importGraph/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/plausible/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/mathlib/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/TauCeti/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/build/lib/lean /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lean-ci/toolchains/46bc52e7df9951794fac271d46a5013a/bin/lean /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/JainFirst/Unconditional/ContinuationLevelClass/OriginalReadyParentConvergence.lean -o /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/build/lib/lean/JainFirst/Unconditional/ContinuationLevelClass/OriginalReadyParentConvergence.olean -i /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/build/lib/lean/JainFirst/Unconditional/ContinuationLevelClass/OriginalReadyParentConvergence.ilean -c /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/build/ir/JainFirst/Unconditional/ContinuationLevelClass/OriginalReadyParentConvergence.c --setup /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/build/ir/JainFirst/Unconditional/ContinuationLevelClass/OriginalReadyParentConvergence.setup.json --json
+2026-12-11T00:45:38.9093078Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalReadyParentConvergence.lean:250:4: Type mismatch: After simplification, term
+2026-12-11T00:45:38.9102479Z   Tendsto.const_mul 2 (hSlow j (Exists.intro q hParent))
+2026-12-11T00:45:38.9102916Z  has type
+2026-12-11T00:45:38.9103840Z   @Tendsto ℕ ℝ (fun x => 2 * (rad j x * (|P.packing.scale j (sel (τ x))| / |P.packing.scale parent (sel (τ x))|))) atTop
+2026-12-11T00:45:38.9104449Z     (𝓝 0)
+2026-12-11T00:45:38.9104742Z but is expected to have type
+2026-12-11T00:45:38.9105383Z   @Tendsto ℕ ℝ (fun n => 2 * (rad j n * (|P.packing.scale j (σ n)| / |P.packing.scale parent (σ n)|))) atTop (𝓝 0)
+2026-12-11T00:45:38.9105857Z 
+2026-12-11T00:45:38.9106217Z Note: The following definitions were not unfolded because their definition is not exposed:
+2026-12-11T00:45:38.9106803Z   nhds ↦ 4
+2026-12-11T00:45:38.9107506Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalReadyParentConvergence.lean:259:4: Type mismatch: After simplification, term
+2026-12-11T00:45:38.9108337Z   Tendsto.const_mul 2 (hDistant j hj hNe hNoJP hNoPJ)
+2026-12-11T00:45:38.9108732Z  has type
+2026-12-11T00:45:38.9109038Z   @Tendsto ℕ ℝ
+2026-12-11T00:45:38.9109318Z     (fun x =>
+2026-12-11T00:45:38.9109590Z       2 *
+2026-12-11T00:45:38.9109856Z         (rad j x *
+2026-12-11T00:45:38.9110361Z           (max |P.packing.scale j (sel (τ x))| |P.packing.scale parent (sel (τ x))| /
+2026-12-11T00:45:38.9111094Z             dist (P.packing.center j (sel (τ x))) (P.packing.center parent (sel (τ x))))))
+2026-12-11T00:45:38.9111620Z     atTop (𝓝 0)
+2026-12-11T00:45:38.9112085Z but is expected to have type
+2026-12-11T00:45:38.9112445Z   @Tendsto ℕ ℝ
+2026-12-11T00:45:38.9112726Z     (fun n =>
+2026-12-11T00:45:38.9112997Z       2 *
+2026-12-11T00:45:38.9113269Z         (rad j n *
+2026-12-11T00:45:38.9113733Z           (max |P.packing.scale j (σ n)| |P.packing.scale parent (σ n)| /
+2026-12-11T00:45:38.9114361Z             dist (P.packing.center j (σ n)) (P.packing.center parent (σ n)))))
+2026-12-11T00:45:38.9114846Z     atTop (𝓝 0)
+2026-12-11T00:45:38.9115054Z 
+2026-12-11T00:45:38.9115408Z Note: The following definitions were not unfolded because their definition is not exposed:
+2026-12-11T00:45:38.9115975Z   Real.instAdd ↦ 2
+2026-12-11T00:45:38.9116280Z   nhds ↦ 4
+2026-12-11T00:45:38.9117683Z info: JainFirst/Unconditional/ContinuationLevelClass/OriginalReadyParentConvergence.lean:378:0: 'JainFirst.Unconditional.ContinuationBubbles.CylindricalBubbleAllSitePacking.exists_ready_parent_whole_domain_clock' depends on axioms: [propext,
+2026-12-11T00:45:38.9119109Z  sorryAx,
+2026-12-11T00:45:38.9119405Z  Classical.choice,
+2026-12-11T00:45:38.9119702Z  Quot.sound]
+2026-12-11T00:45:38.9120662Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalReadyParentConvergence.lean:377:0: ❌️ Docstring on `#guard_msgs` does not match generated message:
+2026-12-11T00:45:38.9121559Z 
+2026-12-11T00:45:38.9122606Z - info: 'JainFirst.Unconditional.ContinuationBubbles.CylindricalBubbleAllSitePacking.exists_ready_parent_whole_domain_clock' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-11T00:45:38.9124203Z + info: 'JainFirst.Unconditional.ContinuationBubbles.CylindricalBubbleAllSitePacking.exists_ready_parent_whole_domain_clock' depends on axioms: [propext,
+2026-12-11T00:45:38.9125109Z +  sorryAx,
+2026-12-11T00:45:38.9125400Z +  Classical.choice,
+2026-12-11T00:45:38.9125719Z +  Quot.sound]
+2026-12-11T00:45:55.6210180Z ✔ [22425/22457] Built JainFirst.Unconditional.ContinuationBubbles.CylindricalBubbleAllSiteRootWindow (52s)
+2026-12-11T00:45:57.7251948Z ✔ [22427/22469] Built JainFirst.Unconditional.ContinuationBubbles.PhysicalForestCylindricalOriginalRootOrderedInteriorTests (48s)
+2026-12-11T00:46:00.5276119Z ✔ [22429/22469] Built JainFirst.Unconditional.ContinuationBubbles.PhysicalForestCylindricalOriginalRootOrderedInterior (52s)
+2026-12-11T00:46:02.4297124Z ✔ [22431/22469] Built JainFirst.Unconditional.ContinuationLevelClass.OriginalRootOuterAnnulus (23s)
+2026-12-11T00:46:16.2442862Z ✔ [22433/22471] Built JainFirst.Unconditional.ContinuationLevelClass.OriginalRootBoundaryReadout (18s)
+2026-12-11T00:46:18.1467445Z ✔ [22435/22475] Built JainFirst.Unconditional.ContinuationLevelClass.OriginalRootProbeRefinement (22s)
+2026-12-11T00:46:21.0511209Z ✔ [22437/22479] Built JainFirst.Unconditional.ContinuationLevelClass.OriginalRootInteriorReadout (20s)
+2026-12-11T00:46:23.0526959Z ✔ [22439/22479] Built JainFirst.Unconditional.ContinuationLevelClass.OriginalMixedRootClearanceSources (4.9s)
+2026-12-11T00:46:25.3553003Z ✔ [22440/22481] Built JainFirst.Unconditional.ContinuationBubbles.PhysicalForestCylindricalOriginalRootOrderedInteriorFinish (22s)
+2026-12-11T00:46:32.1612022Z ✔ [22443/22481] Built JainFirst.Unconditional.ContinuationBubbles.PhysicalForestCylindricalOriginalRootMixedMass (9.2s)
+2026-12-11T00:46:35.6666641Z ✔ [22444/22493] Built JainFirst.Unconditional.ContinuationLevelClass.OriginalRootLevelOuterAnnulus (19s)
+2026-12-11T00:46:38.7698354Z ✔ [22447/22493] Built JainFirst.Unconditional.ContinuationLevelClass.OriginalRootPlaneProbeLimit (17s)
+2026-12-11T00:46:53.4869872Z ✔ [22448/22493] Built JainFirst.Unconditional.ContinuationLevelClass.OriginalRootNativeReadouts (28s)
+2026-12-11T00:47:00.6937055Z ✔ [22451/22499] Built JainFirst.Unconditional.ContinuationLevelClass.OriginalMixedRootClearanceReadout (24s)
+2026-12-11T00:47:03.1955413Z ✔ [22453/22499] Built JainFirst.Unconditional.ContinuationLevelClass.OriginalMixedRootEndpoints (24s)
+2026-12-11T00:47:05.6978020Z ✔ [22455/22499] Built JainFirst.Unconditional.ContinuationLevelClass.OriginalRootRayAnnulus (12s)
+2026-12-11T00:47:07.6992729Z ✔ [22457/22499] Built JainFirst.Unconditional.ContinuationLevelClass.OriginalMixedRootWideSources (7.0s)
+2026-12-11T00:47:09.9019135Z ✔ [22459/22501] Built JainFirst.Unconditional.ContinuationBubbles.PhysicalForestCylindricalOriginalRootOrderedInteriorSelected (37s)
+2026-12-11T00:47:21.5131995Z ✔ [22461/22501] Built JainFirst.Unconditional.ContinuationLevelClass.OriginalMixedRootReadoutPacket (13s)
+2026-12-11T00:47:23.8153900Z ✔ [22462/22501] Built JainFirst.Unconditional.ContinuationLevelClass.OriginalRootPlaneJunction (20s)
+2026-12-11T00:47:26.7176815Z ✔ [22464/22505] Built JainFirst.Unconditional.ContinuationLevelClass.OriginalRootOrderedSources (16s)
+2026-12-11T00:47:40.1315875Z ✔ [22467/22507] Built JainFirst.Unconditional.ContinuationLevelClass.OriginalMixedRootWideReadout (18s)
+2026-12-11T00:47:42.3330992Z ✔ [22469/22507] Built JainFirst.Unconditional.ContinuationLevelClass.OriginalRootLabelNearest (36s)
+2026-12-11T00:48:02.9561582Z ✔ [22470/22507] Built JainFirst.Unconditional.ContinuationBubbles.PhysicalForestCylindricalOriginalRootOrderedInteriorActual (36s)
+2026-12-11T00:48:05.4578514Z ✔ [22472/22507] Built JainFirst.Unconditional.ContinuationLevelClass.OriginalMixedRootClearanceProbeLimit (25s)
+2026-12-11T00:48:11.9639110Z ✔ [22475/22515] Built JainFirst.Unconditional.ContinuationBubbles.CylindricalBubbleAllSiteSelectedPacket (48s)
+2026-12-11T00:48:25.0774235Z ✔ [22477/22515] Built JainFirst.Unconditional.ContinuationBubbles.CylindricalBubbleAllSitePackedMarks (19s)
+2026-12-11T00:48:34.7846729Z ✔ [22478/22515] Built JainFirst.Unconditional.ContinuationBubbles.PhysicalForestCylindricalOriginalRootMixed (52s)
+2026-12-11T00:48:58.4084912Z ✔ [22479/22515] Built JainFirst.Unconditional.ContinuationLevelClass.OriginalRootInteriorJunction (33s)
+2026-12-11T00:49:33.4460367Z ✔ [22482/22521] Built JainFirst.Unconditional.ContinuationLevelClass.OriginalMixedRootWideProbeLimit (58s)
+2026-12-11T00:49:52.0644088Z ✔ [22486/22525] Built JainFirst.Unconditional.ContinuationBubbles.CylindricalBubbleAllSiteInteriorRoot (100s)
+2026-12-11T00:50:05.0766814Z ✔ [22490/22525] Built JainFirst.Unconditional.ContinuationLevelClass.OriginalMixedRootProbeRegimes (31s)
+2026-12-11T00:50:21.6946663Z ✔ [22492/22525] Built JainFirst.Unconditional.ContinuationLevelClass.OriginalRootBoundaryProbeLimit (138s)
+2026-12-11T00:50:25.2990946Z ✔ [22495/22525] Built JainFirst.Unconditional.ContinuationLevelClass.ContinuousSquareClassSewing (20s)
+2026-12-11T00:50:26.7007172Z ✔ [22497/22525] Built JainFirst.Unconditional.ContinuationLevelClass.ContinuousComplementCutReadings (34s)
+2026-12-11T00:50:42.7208783Z ✔ [22498/22529] Built JainFirst.Unconditional.ContinuationBubbles.CylindricalBubbleAllSitePlanarRoots (21s)
+2026-12-11T00:51:07.8473701Z ✔ [22503/22569] Built JainFirst.Unconditional.ContinuationLevelClass.OriginalRootBoundaryJunction (41s)
+2026-12-11T00:51:17.5585105Z ✔ [24874/24922] Built JainFirst.Unconditional.ContinuationBubbles.PhysicalForestCylindricalPackedMixedZero (139s)
+2026-12-11T00:51:28.6665654Z ✔ [24881/24927] Built JainFirst.Unconditional.ContinuationLevelClass.OriginalMixedRootJunction (63s)
+2026-12-11T00:51:41.5833882Z ✖ [24897/24927] Building JainFirst.Unconditional.ContinuationLevelClass.OriginalMatchedFilledLevelSquares (32s)
+2026-12-11T00:51:41.5844169Z trace: .> LEAN_PATH=/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/Cli/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/batteries/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/Qq/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/aesop/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/importGraph/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/plausible/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/mathlib/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/TauCeti/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/build/lib/lean /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lean-ci/toolchains/46bc52e7df9951794fac271d46a5013a/bin/lean /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/JainFirst/Unconditional/ContinuationLevelClass/OriginalMatchedFilledLevelSquares.lean -o /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/build/lib/lean/JainFirst/Unconditional/ContinuationLevelClass/OriginalMatchedFilledLevelSquares.olean -i /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/build/lib/lean/JainFirst/Unconditional/ContinuationLevelClass/OriginalMatchedFilledLevelSquares.ilean -c /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/build/ir/JainFirst/Unconditional/ContinuationLevelClass/OriginalMatchedFilledLevelSquares.c --setup /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/build/ir/JainFirst/Unconditional/ContinuationLevelClass/OriginalMatchedFilledLevelSquares.setup.json --json
+2026-12-11T00:51:41.5854734Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalMatchedFilledLevelSquares.lean:132:25: Unknown constant `hQ✝`
+2026-12-11T00:51:41.5855887Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalMatchedFilledLevelSquares.lean:132:25: Unknown constant `W✝`
+2026-12-11T00:51:41.5857023Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalMatchedFilledLevelSquares.lean:132:25: Unknown constant `p✝`
+2026-12-11T00:51:41.5858147Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalMatchedFilledLevelSquares.lean:132:25: Unknown constant `s✝`
+2026-12-11T00:51:41.5859293Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalMatchedFilledLevelSquares.lean:132:25: Unknown constant `b✝`
+2026-12-11T00:51:41.5860607Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalMatchedFilledLevelSquares.lean:132:30: Unknown constant `G✝`
+2026-12-11T00:51:41.5882432Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalMatchedFilledLevelSquares.lean:132:30: Unknown constant `edge✝`
+2026-12-11T00:51:41.5883734Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalMatchedFilledLevelSquares.lean:132:30: Unknown constant `hRef✝`
+2026-12-11T00:51:41.5884898Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalMatchedFilledLevelSquares.lean:132:30: Unknown constant `upper✝`
+2026-12-11T00:51:41.5886064Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalMatchedFilledLevelSquares.lean:132:30: Unknown constant `hUpper✝`
+2026-12-11T00:51:41.5887109Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalMatchedFilledLevelSquares.lean:132:30: Unknown constant `W✝`
+2026-12-11T00:51:41.5888117Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalMatchedFilledLevelSquares.lean:132:30: Unknown constant `a✝`
+2026-12-11T00:51:41.5889158Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalMatchedFilledLevelSquares.lean:132:30: Unknown constant `forward✝`
+2026-12-11T00:51:41.5890251Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalMatchedFilledLevelSquares.lean:132:42: Unknown constant `edge✝`
+2026-12-11T00:51:41.5891316Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalMatchedFilledLevelSquares.lean:132:42: Unknown constant `hR✝`
+2026-12-11T00:51:41.5892528Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalMatchedFilledLevelSquares.lean:132:42: Unknown constant `s✝`
+2026-12-11T00:51:41.5893561Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalMatchedFilledLevelSquares.lean:132:48: Unknown constant `edge✝`
+2026-12-11T00:51:41.5894637Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalMatchedFilledLevelSquares.lean:132:48: Unknown constant `W✝`
+2026-12-11T00:51:41.5895668Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalMatchedFilledLevelSquares.lean:132:25: Unknown constant `hQ✝`
+2026-12-11T00:51:41.5896721Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalMatchedFilledLevelSquares.lean:132:25: Unknown constant `W✝`
+2026-12-11T00:51:41.5897733Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalMatchedFilledLevelSquares.lean:132:25: Unknown constant `p✝`
+2026-12-11T00:51:41.5898818Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalMatchedFilledLevelSquares.lean:132:25: Unknown constant `s✝`
+2026-12-11T00:51:41.5900159Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalMatchedFilledLevelSquares.lean:132:25: Unknown constant `b✝`
+2026-12-11T00:51:41.5901146Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalMatchedFilledLevelSquares.lean:132:30: Unknown constant `G✝`
+2026-12-11T00:51:41.5902288Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalMatchedFilledLevelSquares.lean:132:30: Unknown constant `edge✝`
+2026-12-11T00:51:41.5903229Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalMatchedFilledLevelSquares.lean:132:30: Unknown constant `hRef✝`
+2026-12-11T00:51:41.5904463Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalMatchedFilledLevelSquares.lean:132:30: Unknown constant `upper✝`
+2026-12-11T00:51:41.5905517Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalMatchedFilledLevelSquares.lean:132:30: Unknown constant `hUpper✝`
+2026-12-11T00:51:41.5906443Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalMatchedFilledLevelSquares.lean:132:30: Unknown constant `W✝`
+2026-12-11T00:51:41.5907430Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalMatchedFilledLevelSquares.lean:132:30: Unknown constant `a✝`
+2026-12-11T00:51:41.5908786Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalMatchedFilledLevelSquares.lean:132:30: Unknown constant `forward✝`
+2026-12-11T00:51:41.5909767Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalMatchedFilledLevelSquares.lean:132:42: Unknown constant `edge✝`
+2026-12-11T00:51:41.5910794Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalMatchedFilledLevelSquares.lean:132:42: Unknown constant `hR✝`
+2026-12-11T00:51:41.5912106Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalMatchedFilledLevelSquares.lean:132:42: Unknown constant `s✝`
+2026-12-11T00:51:41.5913177Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalMatchedFilledLevelSquares.lean:132:48: Unknown constant `edge✝`
+2026-12-11T00:51:41.5914234Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalMatchedFilledLevelSquares.lean:132:48: Unknown constant `W✝`
+2026-12-11T00:51:41.5915294Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalMatchedFilledLevelSquares.lean:132:25: Unknown constant `hQ✝`
+2026-12-11T00:51:41.5916326Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalMatchedFilledLevelSquares.lean:132:25: Unknown constant `W✝`
+2026-12-11T00:51:41.5917323Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalMatchedFilledLevelSquares.lean:132:25: Unknown constant `p✝`
+2026-12-11T00:51:41.5918473Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalMatchedFilledLevelSquares.lean:132:25: Unknown constant `s✝`
+2026-12-11T00:51:41.5919532Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalMatchedFilledLevelSquares.lean:132:25: Unknown constant `b✝`
+2026-12-11T00:51:41.5920538Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalMatchedFilledLevelSquares.lean:132:30: Unknown constant `G✝`
+2026-12-11T00:51:41.5921519Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalMatchedFilledLevelSquares.lean:132:30: Unknown constant `edge✝`
+2026-12-11T00:51:41.5922828Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalMatchedFilledLevelSquares.lean:132:30: Unknown constant `hRef✝`
+2026-12-11T00:51:41.5923954Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalMatchedFilledLevelSquares.lean:132:30: Unknown constant `upper✝`
+2026-12-11T00:51:41.5925118Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalMatchedFilledLevelSquares.lean:132:30: Unknown constant `hUpper✝`
+2026-12-11T00:51:41.5926224Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalMatchedFilledLevelSquares.lean:132:30: Unknown constant `W✝`
+2026-12-11T00:51:41.5927265Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalMatchedFilledLevelSquares.lean:132:30: Unknown constant `a✝`
+2026-12-11T00:51:41.5928401Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalMatchedFilledLevelSquares.lean:132:30: Unknown constant `forward✝`
+2026-12-11T00:51:41.5929732Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalMatchedFilledLevelSquares.lean:132:42: Unknown constant `edge✝`
+2026-12-11T00:51:41.5930823Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalMatchedFilledLevelSquares.lean:132:42: Unknown constant `hR✝`
+2026-12-11T00:51:41.5931786Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalMatchedFilledLevelSquares.lean:132:42: Unknown constant `s✝`
+2026-12-11T00:51:41.5932940Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalMatchedFilledLevelSquares.lean:132:48: Unknown constant `edge✝`
+2026-12-11T00:51:41.5958645Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalMatchedFilledLevelSquares.lean:132:48: Unknown constant `W✝`
+2026-12-11T00:51:41.5959642Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalMatchedFilledLevelSquares.lean:132:25: Unknown constant `hQ✝`
+2026-12-11T00:51:41.5960604Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalMatchedFilledLevelSquares.lean:132:25: Unknown constant `W✝`
+2026-12-11T00:51:41.5961576Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalMatchedFilledLevelSquares.lean:132:25: Unknown constant `p✝`
+2026-12-11T00:51:41.5962745Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalMatchedFilledLevelSquares.lean:132:25: Unknown constant `s✝`
+2026-12-11T00:51:41.5963753Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalMatchedFilledLevelSquares.lean:132:25: Unknown constant `b✝`
+2026-12-11T00:51:41.5964730Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalMatchedFilledLevelSquares.lean:132:30: Unknown constant `G✝`
+2026-12-11T00:51:41.5965716Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalMatchedFilledLevelSquares.lean:132:30: Unknown constant `edge✝`
+2026-12-11T00:51:41.5966702Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalMatchedFilledLevelSquares.lean:132:30: Unknown constant `hRef✝`
+2026-12-11T00:51:41.5967698Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalMatchedFilledLevelSquares.lean:132:30: Unknown constant `upper✝`
+2026-12-11T00:51:41.5968704Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalMatchedFilledLevelSquares.lean:132:30: Unknown constant `hUpper✝`
+2026-12-11T00:51:41.5969740Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalMatchedFilledLevelSquares.lean:132:30: Unknown constant `W✝`
+2026-12-11T00:51:41.5970697Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalMatchedFilledLevelSquares.lean:132:30: Unknown constant `a✝`
+2026-12-11T00:51:41.5971692Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalMatchedFilledLevelSquares.lean:132:30: Unknown constant `forward✝`
+2026-12-11T00:51:41.5972817Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalMatchedFilledLevelSquares.lean:132:42: Unknown constant `edge✝`
+2026-12-11T00:51:41.5973782Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalMatchedFilledLevelSquares.lean:132:42: Unknown constant `hR✝`
+2026-12-11T00:51:41.5974729Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalMatchedFilledLevelSquares.lean:132:42: Unknown constant `s✝`
+2026-12-11T00:51:41.5975680Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalMatchedFilledLevelSquares.lean:132:48: Unknown constant `edge✝`
+2026-12-11T00:51:41.5976626Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalMatchedFilledLevelSquares.lean:132:48: Unknown constant `W✝`
+2026-12-11T00:51:41.5977563Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalMatchedFilledLevelSquares.lean:132:25: Unknown constant `hQ✝`
+2026-12-11T00:51:41.5978511Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalMatchedFilledLevelSquares.lean:132:25: Unknown constant `W✝`
+2026-12-11T00:51:41.5979440Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalMatchedFilledLevelSquares.lean:132:25: Unknown constant `p✝`
+2026-12-11T00:51:41.5980376Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalMatchedFilledLevelSquares.lean:132:25: Unknown constant `s✝`
+2026-12-11T00:51:41.5981540Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalMatchedFilledLevelSquares.lean:132:25: Unknown constant `b✝`
+2026-12-11T00:51:41.5983896Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalMatchedFilledLevelSquares.lean:132:30: Unknown constant `G✝`
+2026-12-11T00:51:41.5985027Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalMatchedFilledLevelSquares.lean:132:30: Unknown constant `edge✝`
+2026-12-11T00:51:41.5986152Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalMatchedFilledLevelSquares.lean:132:30: Unknown constant `hRef✝`
+2026-12-11T00:51:41.5987278Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalMatchedFilledLevelSquares.lean:132:30: Unknown constant `upper✝`
+2026-12-11T00:51:41.5988491Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalMatchedFilledLevelSquares.lean:132:30: Unknown constant `hUpper✝`
+2026-12-11T00:51:41.5989702Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalMatchedFilledLevelSquares.lean:132:30: Unknown constant `W✝`
+2026-12-11T00:51:41.5990677Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalMatchedFilledLevelSquares.lean:132:30: Unknown constant `a✝`
+2026-12-11T00:51:41.5991923Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalMatchedFilledLevelSquares.lean:132:30: Unknown constant `forward✝`
+2026-12-11T00:51:41.5993080Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalMatchedFilledLevelSquares.lean:132:42: Unknown constant `edge✝`
+2026-12-11T00:51:41.5994430Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalMatchedFilledLevelSquares.lean:132:42: Unknown constant `hR✝`
+2026-12-11T00:51:41.5998734Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalMatchedFilledLevelSquares.lean:132:42: Unknown constant `s✝`
+2026-12-11T00:51:41.5999796Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalMatchedFilledLevelSquares.lean:132:48: Unknown constant `edge✝`
+2026-12-11T00:51:41.6000927Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalMatchedFilledLevelSquares.lean:132:48: Unknown constant `W✝`
+2026-12-11T00:51:41.6002009Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalMatchedFilledLevelSquares.lean:132:25: Unknown constant `hQ✝`
+2026-12-11T00:51:41.6003014Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalMatchedFilledLevelSquares.lean:132:25: Unknown constant `W✝`
+2026-12-11T00:51:41.6003979Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalMatchedFilledLevelSquares.lean:132:25: Unknown constant `p✝`
+2026-12-11T00:51:41.6004962Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalMatchedFilledLevelSquares.lean:132:25: Unknown constant `s✝`
+2026-12-11T00:51:41.6005922Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalMatchedFilledLevelSquares.lean:132:25: Unknown constant `b✝`
+2026-12-11T00:51:41.6006875Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalMatchedFilledLevelSquares.lean:132:30: Unknown constant `G✝`
+2026-12-11T00:51:41.6007845Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalMatchedFilledLevelSquares.lean:132:30: Unknown constant `edge✝`
+2026-12-11T00:51:41.6009073Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalMatchedFilledLevelSquares.lean:132:30: Unknown constant `hRef✝`
+2026-12-11T00:51:41.6010082Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalMatchedFilledLevelSquares.lean:132:30: Unknown constant `upper✝`
+2026-12-11T00:51:41.6011249Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalMatchedFilledLevelSquares.lean:132:30: Unknown constant `hUpper✝`
+2026-12-11T00:51:41.6012423Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalMatchedFilledLevelSquares.lean:132:30: maximum number of errors (100; from option `maxErrors`) reached, exiting
+2026-12-11T00:51:44.9855063Z ✖ [24901/24927] Building JainFirst.Unconditional.ContinuationLevelClass.OriginalMatchedLevelExistence (16s)
+2026-12-11T00:51:44.9861733Z trace: .> LEAN_PATH=/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/Cli/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/batteries/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/Qq/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/aesop/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/importGraph/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/plausible/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/mathlib/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/TauCeti/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/build/lib/lean /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lean-ci/toolchains/46bc52e7df9951794fac271d46a5013a/bin/lean /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/JainFirst/Unconditional/ContinuationLevelClass/OriginalMatchedLevelExistence.lean -o /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/build/lib/lean/JainFirst/Unconditional/ContinuationLevelClass/OriginalMatchedLevelExistence.olean -i /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/build/lib/lean/JainFirst/Unconditional/ContinuationLevelClass/OriginalMatchedLevelExistence.ilean -c /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/build/ir/JainFirst/Unconditional/ContinuationLevelClass/OriginalMatchedLevelExistence.c --setup /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/build/ir/JainFirst/Unconditional/ContinuationLevelClass/OriginalMatchedLevelExistence.setup.json --json
+2026-12-11T00:51:44.9867968Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalMatchedLevelExistence.lean:58:24: Unknown constant `E✝`
+2026-12-11T00:51:44.9868665Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalMatchedLevelExistence.lean:58:29: Unknown constant `hR✝`
+2026-12-11T00:51:44.9869348Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalMatchedLevelExistence.lean:58:29: Unknown constant `edge✝`
+2026-12-11T00:51:44.9870031Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalMatchedLevelExistence.lean:58:35: Unknown constant `hR✝`
+2026-12-11T00:51:44.9870699Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalMatchedLevelExistence.lean:58:35: Unknown constant `edge✝`
+2026-12-11T00:51:44.9871364Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalMatchedLevelExistence.lean:59:28: Unknown constant `E✝`
+2026-12-11T00:51:44.9872218Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalMatchedLevelExistence.lean:59:33: Unknown constant `hR✝`
+2026-12-11T00:51:44.9872912Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalMatchedLevelExistence.lean:59:33: Unknown constant `edge✝`
+2026-12-11T00:51:44.9873573Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalMatchedLevelExistence.lean:59:39: Unknown constant `hR✝`
+2026-12-11T00:51:44.9874232Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalMatchedLevelExistence.lean:59:39: Unknown constant `edge✝`
+2026-12-11T00:51:44.9874898Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalMatchedLevelExistence.lean:58:24: Unknown constant `E✝`
+2026-12-11T00:51:44.9875546Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalMatchedLevelExistence.lean:58:29: Unknown constant `hR✝`
+2026-12-11T00:51:44.9876205Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalMatchedLevelExistence.lean:58:29: Unknown constant `edge✝`
+2026-12-11T00:51:44.9876926Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalMatchedLevelExistence.lean:58:35: Unknown constant `hR✝`
+2026-12-11T00:51:44.9877583Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalMatchedLevelExistence.lean:58:35: Unknown constant `edge✝`
+2026-12-11T00:51:44.9878283Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalMatchedLevelExistence.lean:59:28: Unknown constant `E✝`
+2026-12-11T00:51:44.9878952Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalMatchedLevelExistence.lean:59:33: Unknown constant `hR✝`
+2026-12-11T00:51:44.9879662Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalMatchedLevelExistence.lean:59:33: Unknown constant `edge✝`
+2026-12-11T00:51:44.9880351Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalMatchedLevelExistence.lean:59:39: Unknown constant `hR✝`
+2026-12-11T00:51:44.9881006Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalMatchedLevelExistence.lean:59:39: Unknown constant `edge✝`
+2026-12-11T00:51:44.9881672Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalMatchedLevelExistence.lean:58:24: Unknown constant `E✝`
+2026-12-11T00:51:44.9882488Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalMatchedLevelExistence.lean:58:29: Unknown constant `hR✝`
+2026-12-11T00:51:44.9883147Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalMatchedLevelExistence.lean:58:29: Unknown constant `edge✝`
+2026-12-11T00:51:44.9883865Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalMatchedLevelExistence.lean:58:35: Unknown constant `hR✝`
+2026-12-11T00:51:44.9884558Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalMatchedLevelExistence.lean:58:35: Unknown constant `edge✝`
+2026-12-11T00:51:44.9885233Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalMatchedLevelExistence.lean:59:28: Unknown constant `E✝`
+2026-12-11T00:51:44.9885918Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalMatchedLevelExistence.lean:59:33: Unknown constant `hR✝`
+2026-12-11T00:51:44.9886602Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalMatchedLevelExistence.lean:59:33: Unknown constant `edge✝`
+2026-12-11T00:51:44.9887277Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalMatchedLevelExistence.lean:59:39: Unknown constant `hR✝`
+2026-12-11T00:51:44.9887955Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalMatchedLevelExistence.lean:59:39: Unknown constant `edge✝`
+2026-12-11T00:51:44.9888624Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalMatchedLevelExistence.lean:58:24: Unknown constant `E✝`
+2026-12-11T00:51:44.9889289Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalMatchedLevelExistence.lean:58:29: Unknown constant `hR✝`
+2026-12-11T00:51:44.9889969Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalMatchedLevelExistence.lean:58:29: Unknown constant `edge✝`
+2026-12-11T00:51:44.9890642Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalMatchedLevelExistence.lean:58:35: Unknown constant `hR✝`
+2026-12-11T00:51:44.9891327Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalMatchedLevelExistence.lean:58:35: Unknown constant `edge✝`
+2026-12-11T00:51:44.9892115Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalMatchedLevelExistence.lean:59:28: Unknown constant `E✝`
+2026-12-11T00:51:44.9892802Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalMatchedLevelExistence.lean:59:33: Unknown constant `hR✝`
+2026-12-11T00:51:44.9893478Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalMatchedLevelExistence.lean:59:33: Unknown constant `edge✝`
+2026-12-11T00:51:44.9894208Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalMatchedLevelExistence.lean:59:39: Unknown constant `hR✝`
+2026-12-11T00:51:44.9894872Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalMatchedLevelExistence.lean:59:39: Unknown constant `edge✝`
+2026-12-11T00:51:44.9895529Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalMatchedLevelExistence.lean:58:24: Unknown constant `E✝`
+2026-12-11T00:51:44.9896241Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalMatchedLevelExistence.lean:58:29: Unknown constant `hR✝`
+2026-12-11T00:51:44.9896909Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalMatchedLevelExistence.lean:58:29: Unknown constant `edge✝`
+2026-12-11T00:51:44.9897565Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalMatchedLevelExistence.lean:58:35: Unknown constant `hR✝`
+2026-12-11T00:51:44.9898265Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalMatchedLevelExistence.lean:58:35: Unknown constant `edge✝`
+2026-12-11T00:51:44.9898919Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalMatchedLevelExistence.lean:59:28: Unknown constant `E✝`
+2026-12-11T00:51:44.9899564Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalMatchedLevelExistence.lean:59:33: Unknown constant `hR✝`
+2026-12-11T00:51:44.9900218Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalMatchedLevelExistence.lean:59:33: Unknown constant `edge✝`
+2026-12-11T00:51:44.9900866Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalMatchedLevelExistence.lean:59:39: Unknown constant `hR✝`
+2026-12-11T00:51:44.9901536Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalMatchedLevelExistence.lean:59:39: Unknown constant `edge✝`
+2026-12-11T00:51:44.9902355Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalMatchedLevelExistence.lean:58:24: Unknown constant `E✝`
+2026-12-11T00:51:44.9903017Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalMatchedLevelExistence.lean:58:29: Unknown constant `hR✝`
+2026-12-11T00:51:44.9903666Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalMatchedLevelExistence.lean:58:29: Unknown constant `edge✝`
+2026-12-11T00:51:44.9904358Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalMatchedLevelExistence.lean:58:35: Unknown constant `hR✝`
+2026-12-11T00:51:44.9905024Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalMatchedLevelExistence.lean:58:35: Unknown constant `edge✝`
+2026-12-11T00:51:44.9905680Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalMatchedLevelExistence.lean:59:28: Unknown constant `E✝`
+2026-12-11T00:51:44.9906332Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalMatchedLevelExistence.lean:59:33: Unknown constant `hR✝`
+2026-12-11T00:51:44.9907001Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalMatchedLevelExistence.lean:59:33: Unknown constant `edge✝`
+2026-12-11T00:51:44.9907664Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalMatchedLevelExistence.lean:59:39: Unknown constant `hR✝`
+2026-12-11T00:51:44.9908319Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalMatchedLevelExistence.lean:59:39: Unknown constant `edge✝`
+2026-12-11T00:51:44.9908977Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalMatchedLevelExistence.lean:58:24: Unknown constant `E✝`
+2026-12-11T00:51:44.9909628Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalMatchedLevelExistence.lean:58:29: Unknown constant `hR✝`
+2026-12-11T00:51:44.9910283Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalMatchedLevelExistence.lean:58:29: Unknown constant `edge✝`
+2026-12-11T00:51:44.9910951Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalMatchedLevelExistence.lean:58:35: Unknown constant `hR✝`
+2026-12-11T00:51:44.9911613Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalMatchedLevelExistence.lean:58:35: Unknown constant `edge✝`
+2026-12-11T00:51:44.9912449Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalMatchedLevelExistence.lean:59:28: Unknown constant `E✝`
+2026-12-11T00:51:44.9913104Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalMatchedLevelExistence.lean:59:33: Unknown constant `hR✝`
+2026-12-11T00:51:44.9913755Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalMatchedLevelExistence.lean:59:33: Unknown constant `edge✝`
+2026-12-11T00:51:44.9914521Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalMatchedLevelExistence.lean:59:39: Unknown constant `hR✝`
+2026-12-11T00:51:44.9915202Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalMatchedLevelExistence.lean:59:39: Unknown constant `edge✝`
+2026-12-11T00:51:44.9915838Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalMatchedLevelExistence.lean:58:24: Unknown constant `E✝`
+2026-12-11T00:51:44.9916472Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalMatchedLevelExistence.lean:58:29: Unknown constant `hR✝`
+2026-12-11T00:51:44.9917165Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalMatchedLevelExistence.lean:58:29: Unknown constant `edge✝`
+2026-12-11T00:51:44.9917796Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalMatchedLevelExistence.lean:58:35: Unknown constant `hR✝`
+2026-12-11T00:51:44.9918516Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalMatchedLevelExistence.lean:58:35: Unknown constant `edge✝`
+2026-12-11T00:51:44.9919177Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalMatchedLevelExistence.lean:59:28: Unknown constant `E✝`
+2026-12-11T00:51:44.9919817Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalMatchedLevelExistence.lean:59:33: Unknown constant `hR✝`
+2026-12-11T00:51:44.9920466Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalMatchedLevelExistence.lean:59:33: Unknown constant `edge✝`
+2026-12-11T00:51:44.9921115Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalMatchedLevelExistence.lean:59:39: Unknown constant `hR✝`
+2026-12-11T00:51:44.9921765Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalMatchedLevelExistence.lean:59:39: Unknown constant `edge✝`
+2026-12-11T00:51:44.9922556Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalMatchedLevelExistence.lean:58:24: Unknown constant `E✝`
+2026-12-11T00:51:44.9923211Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalMatchedLevelExistence.lean:58:29: Unknown constant `hR✝`
+2026-12-11T00:51:44.9923860Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalMatchedLevelExistence.lean:58:29: Unknown constant `edge✝`
+2026-12-11T00:51:44.9924498Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalMatchedLevelExistence.lean:58:35: Unknown constant `hR✝`
+2026-12-11T00:51:44.9925215Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalMatchedLevelExistence.lean:58:35: Unknown constant `edge✝`
+2026-12-11T00:51:44.9925873Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalMatchedLevelExistence.lean:59:28: Unknown constant `E✝`
+2026-12-11T00:51:44.9926528Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalMatchedLevelExistence.lean:59:33: Unknown constant `hR✝`
+2026-12-11T00:51:44.9927187Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalMatchedLevelExistence.lean:59:33: Unknown constant `edge✝`
+2026-12-11T00:51:44.9927857Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalMatchedLevelExistence.lean:59:39: Unknown constant `hR✝`
+2026-12-11T00:51:44.9928522Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalMatchedLevelExistence.lean:59:39: Unknown constant `edge✝`
+2026-12-11T00:51:44.9929181Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalMatchedLevelExistence.lean:58:24: Unknown constant `E✝`
+2026-12-11T00:51:44.9929829Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalMatchedLevelExistence.lean:58:29: Unknown constant `hR✝`
+2026-12-11T00:51:44.9930490Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalMatchedLevelExistence.lean:58:29: Unknown constant `edge✝`
+2026-12-11T00:51:44.9931152Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalMatchedLevelExistence.lean:58:35: Unknown constant `hR✝`
+2026-12-11T00:51:44.9931909Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalMatchedLevelExistence.lean:58:35: Unknown constant `edge✝`
+2026-12-11T00:51:44.9932577Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalMatchedLevelExistence.lean:59:28: Unknown constant `E✝`
+2026-12-11T00:51:44.9933367Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalMatchedLevelExistence.lean:59:33: Unknown constant `hR✝`
+2026-12-11T00:51:44.9934033Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalMatchedLevelExistence.lean:59:33: Unknown constant `edge✝`
+2026-12-11T00:51:44.9934692Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalMatchedLevelExistence.lean:59:39: Unknown constant `hR✝`
+2026-12-11T00:51:44.9935350Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalMatchedLevelExistence.lean:59:39: Unknown constant `edge✝`
+2026-12-11T00:51:44.9936217Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalMatchedLevelExistence.lean:58:24: maximum number of errors (100; from option `maxErrors`) reached, exiting
+2026-12-11T00:51:57.8974542Z ✔ [24903/24927] Built JainFirst.Unconditional.ContinuationLevelClass.OriginalMovingNeckReadback (16s)
+2026-12-11T00:52:10.3158456Z ✔ [24905/24927] Built JainFirst.Unconditional.ContinuationBubbles.CylindricalBubbleAllSiteRootMarks (87s)
+2026-12-11T00:52:24.9299617Z ✔ [24907/24927] Built JainFirst.Unconditional.ContinuationBubbles.CylindricalBubbleAllSiteMixedMarks (67s)
+2026-12-11T00:52:40.8464053Z ✔ [24909/24927] Built JainFirst.Unconditional.ContinuationBubbles.CylindricalBubbleAllSiteOriginalMixed (30s)
+2026-12-11T00:53:04.7708954Z ✖ [24911/24927] Building JainFirst.Unconditional.ContinuationLevelClass.OriginalCylindricalCommonRootJunction (54s)
+2026-12-11T00:53:04.7717047Z trace: .> LEAN_PATH=/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/Cli/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/batteries/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/Qq/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/aesop/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/importGraph/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/plausible/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/mathlib/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/TauCeti/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/build/lib/lean /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lean-ci/toolchains/46bc52e7df9951794fac271d46a5013a/bin/lean /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/JainFirst/Unconditional/ContinuationLevelClass/OriginalCylindricalCommonRootJunction.lean -o /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/build/lib/lean/JainFirst/Unconditional/ContinuationLevelClass/OriginalCylindricalCommonRootJunction.olean -i /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/build/lib/lean/JainFirst/Unconditional/ContinuationLevelClass/OriginalCylindricalCommonRootJunction.ilean -c /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/build/ir/JainFirst/Unconditional/ContinuationLevelClass/OriginalCylindricalCommonRootJunction.c --setup /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/build/ir/JainFirst/Unconditional/ContinuationLevelClass/OriginalCylindricalCommonRootJunction.setup.json --json
+2026-12-11T00:53:04.7723595Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalCylindricalCommonRootJunction.lean:211:14: Type mismatch: After simplification, term
+2026-12-11T00:53:04.7724080Z   hOutside
+2026-12-11T00:53:04.7724226Z  has type
+2026-12-11T00:53:04.7724508Z   @Filter.Eventually ℕ
+2026-12-11T00:53:04.7724670Z     (fun n =>
+2026-12-11T00:53:04.7725149Z       (stripParameter (probe n).re, chordParameter (probe n).im) ∈
+2026-12-11T00:53:04.7725417Z         if top = true then
+2026-12-11T00:53:04.7725836Z           nativeUpperDiscExterior (P.packing.center inner ((ψ ∘ ν) (τ n))).re |P.packing.scale inner ((ψ ∘ ν) (τ n))|
+2026-12-11T00:53:04.7726183Z             (rad n)
+2026-12-11T00:53:04.7726333Z         else
+2026-12-11T00:53:04.7726737Z           nativeLowerDiscExterior (P.packing.center inner ((ψ ∘ ν) (τ n))).re |P.packing.scale inner ((ψ ∘ ν) (τ n))|
+2026-12-11T00:53:04.7727284Z             (rad n))
+2026-12-11T00:53:04.7727431Z     atTop
+2026-12-11T00:53:04.7727578Z but is expected to have type
+2026-12-11T00:53:04.7727769Z   @Filter.Eventually ℕ
+2026-12-11T00:53:04.7727927Z     (fun n =>
+2026-12-11T00:53:04.7728146Z       (stripParameter (probe n).re, chordParameter (probe n).im) ∈
+2026-12-11T00:53:04.7728392Z         if top = true then
+2026-12-11T00:53:04.7728735Z           nativeUpperDiscExterior ((P.packing.refineOriginal ψ hψ).center inner (ν (τ n))).re
+2026-12-11T00:53:04.7729171Z             |(P.packing.refineOriginal ψ hψ).scale inner (ν (τ n))| (rad n)
+2026-12-11T00:53:04.7729425Z         else
+2026-12-11T00:53:04.7729726Z           nativeLowerDiscExterior ((P.packing.refineOriginal ψ hψ).center inner (ν (τ n))).re
+2026-12-11T00:53:04.7730131Z             |(P.packing.refineOriginal ψ hψ).scale inner (ν (τ n))| (rad n))
+2026-12-11T00:53:04.7730377Z     atTop
+2026-12-11T00:53:04.7730793Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalCylindricalCommonRootJunction.lean:213:8: Type mismatch: After simplification, term
+2026-12-11T00:53:04.7731256Z   hh
+2026-12-11T00:53:04.7731391Z  has type
+2026-12-11T00:53:04.7731747Z   Tendsto (fun n => stripMap (u ((P.packing.refineOriginal ψ hψ).subsequence (ν (τ n)))).map (L (probe n))) atTop
+2026-12-11T00:53:04.7733250Z     (𝓝 (V.full ↑(Qψ.root inner).snd))
+2026-12-11T00:53:04.7733506Z but is expected to have type
+2026-12-11T00:53:04.7733881Z   Tendsto (fun n => stripMap (u (P.packing.subsequence ((ψ ∘ ν) (τ n)))).map (L (probe n))) atTop
+2026-12-11T00:53:04.7734271Z     (𝓝 (A.roots (P.payload.root inner)).filledValue)
+2026-12-11T00:53:04.7734430Z 
+2026-12-11T00:53:04.7734615Z Note: The following definitions were not unfolded because their definition is not exposed:
+2026-12-11T00:53:04.7734939Z   nhds ↦ 32
+2026-12-11T00:53:04.7735363Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalCylindricalCommonRootJunction.lean:228:16: Type mismatch: After simplification, term
+2026-12-11T00:53:04.7735832Z   hOutside
+2026-12-11T00:53:04.7735969Z  has type
+2026-12-11T00:53:04.7736130Z   @Filter.Eventually ℕ
+2026-12-11T00:53:04.7736288Z     (fun n =>
+2026-12-11T00:53:04.7736502Z       rad n * |P.packing.scale inner ((ψ ∘ ν) (τ n))| ≤
+2026-12-11T00:53:04.7736965Z         ContinuationLevelClass.interiorPhysicalRadius (P.packing.center inner ((ψ ∘ ν) (τ n))).re
+2026-12-11T00:53:04.7737395Z           (P.packing.center inner ((ψ ∘ ν) (τ n))).im (L (probe n)))
+2026-12-11T00:53:04.7737624Z     atTop
+2026-12-11T00:53:04.7737794Z but is expected to have type
+2026-12-11T00:53:04.7737989Z   @Filter.Eventually ℕ
+2026-12-11T00:53:04.7738147Z     (fun n =>
+2026-12-11T00:53:04.7738393Z       rad n * |(P.packing.refineOriginal ψ hψ).scale inner (ν (τ n))| ≤
+2026-12-11T00:53:04.7738878Z         ContinuationLevelClass.interiorPhysicalRadius ((P.packing.refineOriginal ψ hψ).center inner (ν (τ n))).re
+2026-12-11T00:53:04.7739374Z           ((P.packing.refineOriginal ψ hψ).center inner (ν (τ n))).im (L (probe n)))
+2026-12-11T00:53:04.7739790Z     atTop
+2026-12-11T00:53:04.7740202Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalCylindricalCommonRootJunction.lean:230:10: Type mismatch: After simplification, term
+2026-12-11T00:53:04.7740656Z   hh
+2026-12-11T00:53:04.7740791Z  has type
+2026-12-11T00:53:04.7741140Z   Tendsto (fun n => stripMap (u ((P.packing.refineOriginal ψ hψ).subsequence (ν (τ n)))).map (L (probe n))) atTop
+2026-12-11T00:53:04.7741517Z     (𝓝 (V.full ↑(Qψ.root inner).snd))
+2026-12-11T00:53:04.7741714Z but is expected to have type
+2026-12-11T00:53:04.7742306Z   Tendsto (fun n => stripMap (u (P.packing.subsequence ((ψ ∘ ν) (τ n)))).map (L (probe n))) atTop
+2026-12-11T00:53:04.7742682Z     (𝓝 (A.roots (P.payload.root inner)).filledValue)
+2026-12-11T00:53:04.7742833Z 
+2026-12-11T00:53:04.7743016Z Note: The following definitions were not unfolded because their definition is not exposed:
+2026-12-11T00:53:04.7743332Z   nhds ↦ 32
+2026-12-11T00:53:04.7743740Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalCylindricalCommonRootJunction.lean:245:18: Type mismatch: After simplification, term
+2026-12-11T00:53:04.7744195Z   hOutside
+2026-12-11T00:53:04.7744332Z  has type
+2026-12-11T00:53:04.7744484Z   @Filter.Eventually ℕ
+2026-12-11T00:53:04.7744649Z     (fun n =>
+2026-12-11T00:53:04.7744858Z       rad n * |P.packing.scale inner ((ψ ∘ ν) (τ n))| ≤
+2026-12-11T00:53:04.7745257Z         ContinuationLevelClass.interiorPhysicalRadius (P.packing.center inner ((ψ ∘ ν) (τ n))).re
+2026-12-11T00:53:04.7745675Z           (P.packing.center inner ((ψ ∘ ν) (τ n))).im (L (probe n)))
+2026-12-11T00:53:04.7745900Z     atTop
+2026-12-11T00:53:04.7746042Z but is expected to have type
+2026-12-11T00:53:04.7746233Z   @Filter.Eventually ℕ
+2026-12-11T00:53:04.7746389Z     (fun n =>
+2026-12-11T00:53:04.7746630Z       rad n * |(P.packing.refineOriginal ψ hψ).scale inner (ν (τ n))| ≤
+2026-12-11T00:53:04.7747142Z         ContinuationLevelClass.interiorPhysicalRadius ((P.packing.refineOriginal ψ hψ).center inner (ν (τ n))).re
+2026-12-11T00:53:04.7747646Z           ((P.packing.refineOriginal ψ hψ).center inner (ν (τ n))).im (L (probe n)))
+2026-12-11T00:53:04.7747914Z     atTop
+2026-12-11T00:53:04.7748316Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalCylindricalCommonRootJunction.lean:247:12: Type mismatch: After simplification, term
+2026-12-11T00:53:04.7748759Z   hh
+2026-12-11T00:53:04.7748888Z  has type
+2026-12-11T00:53:04.7749230Z   Tendsto (fun n => stripMap (u ((P.packing.refineOriginal ψ hψ).subsequence (ν (τ n)))).map (L (probe n))) atTop
+2026-12-11T00:53:04.7749603Z     (𝓝 (V.full ↑(Qψ.root inner).snd))
+2026-12-11T00:53:04.7749795Z but is expected to have type
+2026-12-11T00:53:04.7750128Z   Tendsto (fun n => stripMap (u (P.packing.subsequence ((ψ ∘ ν) (τ n)))).map (L (probe n))) atTop
+2026-12-11T00:53:04.7750486Z     (𝓝 (A.roots (P.payload.root inner)).filledValue)
+2026-12-11T00:53:04.7750636Z 
+2026-12-11T00:53:04.7750815Z Note: The following definitions were not unfolded because their definition is not exposed:
+2026-12-11T00:53:04.7751125Z   nhds ↦ 32
+2026-12-11T00:53:04.7751961Z info: JainFirst/Unconditional/ContinuationLevelClass/OriginalCylindricalCommonRootJunction.lean:308:0: 'JainFirst.Unconditional.ContinuationBubbles.CylindricalBubbleAllSitePacking.exists_common_original_root_junction_clock' depends on axioms: [propext,
+2026-12-11T00:53:04.7752763Z  sorryAx,
+2026-12-11T00:53:04.7752909Z  Classical.choice,
+2026-12-11T00:53:04.7753062Z  Quot.sound]
+2026-12-11T00:53:04.7753680Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalCylindricalCommonRootJunction.lean:307:0: ❌️ Docstring on `#guard_msgs` does not match generated message:
+2026-12-11T00:53:04.7754122Z 
+2026-12-11T00:53:04.7754591Z - info: 'JainFirst.Unconditional.ContinuationBubbles.CylindricalBubbleAllSitePacking.exists_common_original_root_junction_clock' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-11T00:53:04.7755502Z + info: 'JainFirst.Unconditional.ContinuationBubbles.CylindricalBubbleAllSitePacking.exists_common_original_root_junction_clock' depends on axioms: [propext,
+2026-12-11T00:53:04.7756075Z +  sorryAx,
+2026-12-11T00:53:04.7756221Z +  Classical.choice,
+2026-12-11T00:53:04.7756382Z +  Quot.sound]
+2026-12-11T00:53:04.7757157Z info: JainFirst/Unconditional/ContinuationLevelClass/OriginalCylindricalCommonRootJunction.lean:312:0: 'JainFirst.Unconditional.ContinuationBubbles.CylindricalBubbleAllSitePacking.exists_common_original_root_junction_clock_after' depends on axioms: [propext,
+2026-12-11T00:53:04.7757973Z  sorryAx,
+2026-12-11T00:53:04.7758201Z  Classical.choice,
+2026-12-11T00:53:04.7758357Z  Quot.sound]
+2026-12-11T00:53:04.7758906Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalCylindricalCommonRootJunction.lean:311:0: ❌️ Docstring on `#guard_msgs` does not match generated message:
+2026-12-11T00:53:04.7759350Z 
+2026-12-11T00:53:04.7759824Z - info: 'JainFirst.Unconditional.ContinuationBubbles.CylindricalBubbleAllSitePacking.exists_common_original_root_junction_clock_after' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-11T00:53:04.7760776Z + info: 'JainFirst.Unconditional.ContinuationBubbles.CylindricalBubbleAllSitePacking.exists_common_original_root_junction_clock_after' depends on axioms: [propext,
+2026-12-11T00:53:04.7761303Z +  sorryAx,
+2026-12-11T00:53:04.7761445Z +  Classical.choice,
+2026-12-11T00:53:04.7761607Z +  Quot.sound]
+2026-12-11T00:53:10.7767565Z ✔ [24917/24927] Built JainFirst.Unconditional.ContinuationBubbles.CylindricalBubbleAllSitePaper (29s)
+2026-12-11T00:53:10.7768183Z Some required targets logged failures:
+2026-12-11T00:53:10.7768582Z - JainFirst.Unconditional.ContinuationLevelClass.SignedSquareEndCorrection
+2026-12-11T00:53:10.7769369Z - JainFirst.Unconditional.ContinuationLevelClass.PolygonClassInclusionCriterion
+2026-12-11T00:53:10.7770005Z - JainFirst.Unconditional.ContinuationLevelClass.OriginalFrozenCoefficientLabels
+2026-12-11T00:53:10.7770643Z - JainFirst.Unconditional.ContinuationLevelClass.OriginalCutDiagonalAllCharts
+2026-12-11T00:53:10.7771316Z - JainFirst.Unconditional.ContinuationLevelClass.OriginalForestPostorderInduction
+2026-12-11T00:53:10.7772153Z - JainFirst.Unconditional.ContinuationLevelClass.OriginalReadyParentConvergence
+2026-12-11T00:53:10.7772795Z - JainFirst.Unconditional.ContinuationLevelClass.OriginalMatchedFilledLevelSquares
+2026-12-11T00:53:10.7773483Z - JainFirst.Unconditional.ContinuationLevelClass.OriginalMatchedLevelExistence
+2026-12-11T00:53:10.7774147Z - JainFirst.Unconditional.ContinuationLevelClass.OriginalCylindricalCommonRootJunction
+2026-12-11T00:53:10.7774663Z error: build failed
+2026-12-11T00:53:11.1389192Z ##[error]Process completed with exit code 1.
+2026-12-11T00:53:11.1440670Z ##[group]Run actions/cache/save@v4
+2026-12-11T00:53:11.1440874Z with:
+2026-12-11T00:53:11.1441020Z   path: .lean-ci/cache
+2026-12-11T00:53:11.1441320Z   key: lean-v1-46bc52e7df9951794fac271d46a5013a-ba0e19ffb539dfad4abb4307d83c0ef9e495b6d6-1
+2026-12-11T00:53:11.1441668Z   enableCrossOsArchive: false
+2026-12-11T00:53:11.1442018Z env:
+2026-12-11T00:53:11.1442252Z   BASE_SHA: 9b897821f0e5e5ab423abcfb658af9a77e7ad1fa
+2026-12-11T00:53:11.1442480Z   INPUT_MODULES: 
+2026-12-11T00:53:11.1442743Z   INPUT_CONTRIBUTION: ci/lean/contributions/continuation-class-forest-b88d.json
+2026-12-11T00:53:11.1443098Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-11T00:53:11.1443412Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-11T00:53:11.1443719Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-11T00:53:11.1443996Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-11T00:53:11.1444307Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-11T00:53:11.1444588Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-11T00:53:11.1444825Z ##[endgroup]
+2026-12-11T00:53:11.2288243Z (node:5443) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-11T00:53:11.2288982Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-11T00:53:11.2452488Z [command]/usr/bin/tar --posix -cf cache.tzst --exclude cache.tzst -P -C /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean --files-from manifest.txt --use-compress-program zstdmt
+2026-12-11T00:53:41.7380480Z (node:5443) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-11T00:53:42.7260089Z Sent 0 of 3389928730 (0.0%), 0.0 MBs/sec
+2026-12-11T00:53:43.7259287Z Sent 536870912 of 3389928730 (15.8%), 256.0 MBs/sec
+2026-12-11T00:53:44.7258975Z Sent 939524096 of 3389928730 (27.7%), 298.7 MBs/sec
+2026-12-11T00:53:45.7258013Z Sent 1207959552 of 3389928730 (35.6%), 288.0 MBs/sec
+2026-12-11T00:53:46.7265961Z Sent 1610612736 of 3389928730 (47.5%), 307.1 MBs/sec
+2026-12-11T00:53:47.7293658Z Sent 2147483648 of 3389928730 (63.3%), 341.3 MBs/sec
+2026-12-11T00:53:48.7268719Z Sent 2483027968 of 3389928730 (73.2%), 338.2 MBs/sec
+2026-12-11T00:53:49.7313359Z Sent 2751463424 of 3389928730 (81.2%), 327.9 MBs/sec
+2026-12-11T00:53:50.7314002Z Sent 3255711002 of 3389928730 (96.0%), 344.9 MBs/sec
+2026-12-11T00:53:51.0737543Z Sent 3389928730 of 3389928730 (100.0%), 345.8 MBs/sec
+2026-12-11T00:53:51.2893386Z Cache saved with key: lean-v1-46bc52e7df9951794fac271d46a5013a-ba0e19ffb539dfad4abb4307d83c0ef9e495b6d6-1
+2026-12-11T00:53:51.2998532Z ##[group]Run python3 tools/lean/ci.py pack .lean-ci/checkpoint.tar.gz
+2026-12-11T00:53:51.2999138Z [36;1mpython3 tools/lean/ci.py pack .lean-ci/checkpoint.tar.gz[0m
+2026-12-11T00:53:51.2999509Z [36;1mcd .lean-ci[0m
+2026-12-11T00:53:51.2999822Z [36;1msha256sum checkpoint.tar.gz > checkpoint.sha256[0m
+2026-12-11T00:53:51.3857690Z shell: /usr/bin/bash -e {0}
+2026-12-11T00:53:51.3857952Z env:
+2026-12-11T00:53:51.3858156Z   BASE_SHA: 9b897821f0e5e5ab423abcfb658af9a77e7ad1fa
+2026-12-11T00:53:51.3858400Z   INPUT_MODULES: 
+2026-12-11T00:53:51.3858703Z   INPUT_CONTRIBUTION: ci/lean/contributions/continuation-class-forest-b88d.json
+2026-12-11T00:53:51.3859110Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-11T00:53:51.3859430Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-11T00:53:51.3859745Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-11T00:53:51.3860223Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-11T00:53:51.3860512Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-11T00:53:51.3860800Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-11T00:53:51.3861054Z ##[endgroup]
+2026-12-11T00:56:52.1753059Z {"archive": "/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lean-ci/checkpoint.tar.gz", "sha256": "8506cbef4d60d3c74aae87d83ed1f2eaf6a9046ed3c555fb33b967a071a15e27", "bytes": 3994729858, "files": 108711}
+2026-12-11T00:56:54.8387743Z ##[group]Run actions/upload-artifact@v4
+2026-12-11T00:56:54.8388002Z with:
+2026-12-11T00:56:54.8388159Z   name: lean-checkpoint-1
+2026-12-11T00:56:54.8388400Z   path: .lean-ci/checkpoint.tar.gz
+.lean-ci/checkpoint.sha256
+
+2026-12-11T00:56:54.8388664Z   compression-level: 0
+2026-12-11T00:56:54.8388875Z   retention-days: 14
+2026-12-11T00:56:54.8389045Z   if-no-files-found: error
+2026-12-11T00:56:54.8389220Z   overwrite: false
+2026-12-11T00:56:54.8389435Z   include-hidden-files: false
+2026-12-11T00:56:54.8389622Z env:
+2026-12-11T00:56:54.8389794Z   BASE_SHA: 9b897821f0e5e5ab423abcfb658af9a77e7ad1fa
+2026-12-11T00:56:54.8390011Z   INPUT_MODULES: 
+2026-12-11T00:56:54.8390280Z   INPUT_CONTRIBUTION: ci/lean/contributions/continuation-class-forest-b88d.json
+2026-12-11T00:56:54.8390629Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-11T00:56:54.8390939Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-11T00:56:54.8391281Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-11T00:56:54.8391566Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-11T00:56:54.8392493Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-11T00:56:54.8392789Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-11T00:56:54.8393032Z ##[endgroup]
+2026-12-11T00:56:54.9715663Z (node:5506) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-11T00:56:54.9716459Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-11T00:56:54.9793084Z Multiple search paths detected. Calculating the least common ancestor of all paths
+2026-12-11T00:56:54.9793909Z The least common ancestor is /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lean-ci. This will be the root directory of the artifact
+2026-12-11T00:56:54.9794405Z With the provided path, there will be 2 files uploaded
+2026-12-11T00:56:54.9794783Z Artifact name is valid!
+2026-12-11T00:56:54.9794965Z Root directory input is valid!
+2026-12-11T00:56:55.3166448Z Beginning upload of artifact content to blob storage
+2026-12-11T00:56:55.3513145Z (node:5506) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-11T00:56:55.5812417Z Uploaded bytes 8388608
+2026-12-11T00:56:55.6093284Z Uploaded bytes 16777216
+2026-12-11T00:56:55.6179489Z Uploaded bytes 25165824
+2026-12-11T00:56:55.6398949Z Uploaded bytes 33554432
+2026-12-11T00:56:55.7684440Z Uploaded bytes 41943040
+2026-12-11T00:56:55.8560024Z Uploaded bytes 50331648
+2026-12-11T00:56:55.8683155Z Uploaded bytes 58720256
+2026-12-11T00:56:55.8779578Z Uploaded bytes 67108864
+2026-12-11T00:56:55.9464101Z Uploaded bytes 75497472
+2026-12-11T00:56:56.0570250Z Uploaded bytes 83886080
+2026-12-11T00:56:56.0847741Z Uploaded bytes 92274688
+2026-12-11T00:56:56.0972781Z Uploaded bytes 100663296
+2026-12-11T00:56:56.1051354Z Uploaded bytes 109051904
+2026-12-11T00:56:56.2264186Z Uploaded bytes 117440512
+2026-12-11T00:56:56.2441603Z Uploaded bytes 125829120
+2026-12-11T00:56:56.2737362Z Uploaded bytes 134217728
+2026-12-11T00:56:56.3048202Z Uploaded bytes 142606336
+2026-12-11T00:56:56.4277661Z Uploaded bytes 150994944
+2026-12-11T00:56:56.4366058Z Uploaded bytes 159383552
+2026-12-11T00:56:56.4676295Z Uploaded bytes 167772160
+2026-12-11T00:56:56.4897263Z Uploaded bytes 176160768
+2026-12-11T00:56:56.5760370Z Uploaded bytes 184549376
+2026-12-11T00:56:56.6383925Z Uploaded bytes 192937984
+2026-12-11T00:56:56.6473793Z Uploaded bytes 201326592
+2026-12-11T00:56:56.7152495Z Uploaded bytes 209715200
+2026-12-11T00:56:56.7307791Z Uploaded bytes 218103808
+2026-12-11T00:56:56.8432736Z Uploaded bytes 226492416
+2026-12-11T00:56:56.8543208Z Uploaded bytes 234881024
+2026-12-11T00:56:56.8673327Z Uploaded bytes 243269632
+2026-12-11T00:56:56.9000563Z Uploaded bytes 251658240
+2026-12-11T00:56:57.0270448Z Uploaded bytes 260046848
+2026-12-11T00:56:57.0383261Z Uploaded bytes 268435456
+2026-12-11T00:56:57.0792798Z Uploaded bytes 276824064
+2026-12-11T00:56:57.0976423Z Uploaded bytes 285212672
+2026-12-11T00:56:57.1944606Z Uploaded bytes 293601280
+2026-12-11T00:56:57.2023759Z Uploaded bytes 301989888
+2026-12-11T00:56:57.2483592Z Uploaded bytes 310378496
+2026-12-11T00:56:57.3041385Z Uploaded bytes 318767104
+2026-12-11T00:56:57.3797980Z Uploaded bytes 327155712
+2026-12-11T00:56:57.4423903Z Uploaded bytes 335544320
+2026-12-11T00:56:57.4619036Z Uploaded bytes 343932928
+2026-12-11T00:56:57.4770617Z Uploaded bytes 352321536
+2026-12-11T00:56:57.5521116Z Uploaded bytes 360710144
+2026-12-11T00:56:57.6192297Z Uploaded bytes 369098752
+2026-12-11T00:56:57.6339230Z Uploaded bytes 377487360
+2026-12-11T00:56:57.6462862Z Uploaded bytes 385875968
+2026-12-11T00:56:57.7588406Z Uploaded bytes 394264576
+2026-12-11T00:56:57.8143873Z Uploaded bytes 402653184
+2026-12-11T00:56:57.8463540Z Uploaded bytes 411041792
+2026-12-11T00:56:57.8759205Z Uploaded bytes 419430400
+2026-12-11T00:56:57.9385286Z Uploaded bytes 427819008
+2026-12-11T00:56:57.9551732Z Uploaded bytes 436207616
+2026-12-11T00:56:58.0261946Z Uploaded bytes 444596224
+2026-12-11T00:56:58.0350651Z Uploaded bytes 452984832
+2026-12-11T00:56:58.1069396Z Uploaded bytes 461373440
+2026-12-11T00:56:58.1169183Z Uploaded bytes 469762048
+2026-12-11T00:56:58.1733551Z Uploaded bytes 478150656
+2026-12-11T00:56:58.2250694Z Uploaded bytes 486539264
+2026-12-11T00:56:58.2673269Z Uploaded bytes 494927872
+2026-12-11T00:56:58.2759015Z Uploaded bytes 503316480
+2026-12-11T00:56:58.3113991Z Uploaded bytes 511705088
+2026-12-11T00:56:58.4240510Z Uploaded bytes 520093696
+2026-12-11T00:56:58.4328949Z Uploaded bytes 528482304
+2026-12-11T00:56:58.4459135Z Uploaded bytes 536870912
+2026-12-11T00:56:58.4559531Z Uploaded bytes 545259520
+2026-12-11T00:56:58.5920173Z Uploaded bytes 553648128
+2026-12-11T00:56:58.6083104Z Uploaded bytes 562036736
+2026-12-11T00:56:58.6173169Z Uploaded bytes 570425344
+2026-12-11T00:56:58.6234028Z Uploaded bytes 578813952
+2026-12-11T00:56:58.8005269Z Uploaded bytes 587202560
+2026-12-11T00:56:58.8107327Z Uploaded bytes 595591168
+2026-12-11T00:56:58.8226748Z Uploaded bytes 603979776
+2026-12-11T00:56:58.8365542Z Uploaded bytes 612368384
+2026-12-11T00:56:58.9870711Z Uploaded bytes 620756992
+2026-12-11T00:56:59.0033191Z Uploaded bytes 629145600
+2026-12-11T00:56:59.0045278Z Uploaded bytes 637534208
+2026-12-11T00:56:59.0633381Z Uploaded bytes 645922816
+2026-12-11T00:56:59.1326738Z Uploaded bytes 654311424
+2026-12-11T00:56:59.2045036Z Uploaded bytes 662700032
+2026-12-11T00:56:59.2179263Z Uploaded bytes 671088640
+2026-12-11T00:56:59.2700941Z Uploaded bytes 679477248
+2026-12-11T00:56:59.2784191Z Uploaded bytes 687865856
+2026-12-11T00:56:59.3560747Z Uploaded bytes 696254464
+2026-12-11T00:56:59.4049994Z Uploaded bytes 704643072
+2026-12-11T00:56:59.4141287Z Uploaded bytes 713031680
+2026-12-11T00:56:59.4947945Z Uploaded bytes 721420288
+2026-12-11T00:56:59.5333584Z Uploaded bytes 729808896
+2026-12-11T00:56:59.5552464Z Uploaded bytes 738197504
+2026-12-11T00:56:59.5991279Z Uploaded bytes 746586112
+2026-12-11T00:56:59.6820109Z Uploaded bytes 754974720
+2026-12-11T00:56:59.7054279Z Uploaded bytes 763363328
+2026-12-11T00:56:59.7456856Z Uploaded bytes 771751936
+2026-12-11T00:56:59.7778525Z Uploaded bytes 780140544
+2026-12-11T00:56:59.8499606Z Uploaded bytes 788529152
+2026-12-11T00:56:59.9072936Z Uploaded bytes 796917760
+2026-12-11T00:56:59.9160920Z Uploaded bytes 805306368
+2026-12-11T00:56:59.9282642Z Uploaded bytes 813694976
+2026-12-11T00:57:00.0069641Z Uploaded bytes 822083584
+2026-12-11T00:57:00.0654623Z Uploaded bytes 830472192
+2026-12-11T00:57:00.0776212Z Uploaded bytes 838860800
+2026-12-11T00:57:00.1265085Z Uploaded bytes 847249408
+2026-12-11T00:57:00.1757572Z Uploaded bytes 855638016
+2026-12-11T00:57:00.2265224Z Uploaded bytes 864026624
+2026-12-11T00:57:00.2422560Z Uploaded bytes 872415232
+2026-12-11T00:57:00.3665551Z Uploaded bytes 880803840
+2026-12-11T00:57:00.3817898Z Uploaded bytes 889192448
+2026-12-11T00:57:00.3928059Z Uploaded bytes 897581056
+2026-12-11T00:57:00.4020588Z Uploaded bytes 905969664
+2026-12-11T00:57:00.5218484Z Uploaded bytes 914358272
+2026-12-11T00:57:00.5357142Z Uploaded bytes 922746880
+2026-12-11T00:57:00.5935817Z Uploaded bytes 931135488
+2026-12-11T00:57:00.6264907Z Uploaded bytes 939524096
+2026-12-11T00:57:00.6885796Z Uploaded bytes 947912704
+2026-12-11T00:57:00.7435783Z Uploaded bytes 956301312
+2026-12-11T00:57:00.7745629Z Uploaded bytes 964689920
+2026-12-11T00:57:00.8093993Z Uploaded bytes 973078528
+2026-12-11T00:57:00.8183962Z Uploaded bytes 981467136
+2026-12-11T00:57:00.9335003Z Uploaded bytes 989855744
+2026-12-11T00:57:00.9935834Z Uploaded bytes 998244352
+2026-12-11T00:57:01.0325557Z Uploaded bytes 1006632960
+2026-12-11T00:57:01.0513846Z Uploaded bytes 1015021568
+2026-12-11T00:57:01.1433493Z Uploaded bytes 1023410176
+2026-12-11T00:57:01.1583252Z Uploaded bytes 1031798784
+2026-12-11T00:57:01.2451504Z Uploaded bytes 1040187392
+2026-12-11T00:57:01.2594655Z Uploaded bytes 1048576000
+2026-12-11T00:57:01.3060146Z Uploaded bytes 1056964608
+2026-12-11T00:57:01.3510250Z Uploaded bytes 1065353216
+2026-12-11T00:57:01.3827933Z Uploaded bytes 1073741824
+2026-12-11T00:57:01.4617063Z Uploaded bytes 1082130432
+2026-12-11T00:57:01.4701737Z Uploaded bytes 1090519040
+2026-12-11T00:57:01.5222802Z Uploaded bytes 1098907648
+2026-12-11T00:57:01.6156163Z Uploaded bytes 1107296256
+2026-12-11T00:57:01.6250963Z Uploaded bytes 1115684864
+2026-12-11T00:57:01.6603394Z Uploaded bytes 1124073472
+2026-12-11T00:57:01.6689420Z Uploaded bytes 1132462080
+2026-12-11T00:57:01.8144805Z Uploaded bytes 1140850688
+2026-12-11T00:57:01.8283269Z Uploaded bytes 1149239296
+2026-12-11T00:57:01.8333167Z Uploaded bytes 1157627904
+2026-12-11T00:57:01.8925951Z Uploaded bytes 1166016512
+2026-12-11T00:57:01.9900172Z Uploaded bytes 1174405120
+2026-12-11T00:57:02.0068299Z Uploaded bytes 1182793728
+2026-12-11T00:57:02.0203503Z Uploaded bytes 1191182336
+2026-12-11T00:57:02.0819458Z Uploaded bytes 1199570944
+2026-12-11T00:57:02.1396895Z Uploaded bytes 1207959552
+2026-12-11T00:57:02.1907678Z Uploaded bytes 1216348160
+2026-12-11T00:57:02.2116414Z Uploaded bytes 1224736768
+2026-12-11T00:57:02.3023736Z Uploaded bytes 1233125376
+2026-12-11T00:57:02.3173830Z Uploaded bytes 1241513984
+2026-12-11T00:57:02.3284267Z Uploaded bytes 1249902592
+2026-12-11T00:57:02.4375515Z Uploaded bytes 1258291200
+2026-12-11T00:57:02.5079384Z Uploaded bytes 1266679808
+2026-12-11T00:57:02.5308935Z Uploaded bytes 1275068416
+2026-12-11T00:57:02.5512106Z Uploaded bytes 1283457024
+2026-12-11T00:57:02.5924210Z Uploaded bytes 1291845632
+2026-12-11T00:57:02.6594737Z Uploaded bytes 1300234240
+2026-12-11T00:57:02.6914749Z Uploaded bytes 1308622848
+2026-12-11T00:57:02.7264170Z Uploaded bytes 1317011456
+2026-12-11T00:57:02.7565042Z Uploaded bytes 1325400064
+2026-12-11T00:57:02.8014903Z Uploaded bytes 1333788672
+2026-12-11T00:57:02.8536908Z Uploaded bytes 1342177280
+2026-12-11T00:57:02.9271763Z Uploaded bytes 1350565888
+2026-12-11T00:57:03.0150384Z Uploaded bytes 1358954496
+2026-12-11T00:57:03.0263485Z Uploaded bytes 1367343104
+2026-12-11T00:57:03.0370042Z Uploaded bytes 1375731712
+2026-12-11T00:57:03.1814450Z Uploaded bytes 1384120320
+2026-12-11T00:57:03.1931228Z Uploaded bytes 1392508928
+2026-12-11T00:57:03.2061754Z Uploaded bytes 1400897536
+2026-12-11T00:57:03.2560150Z Uploaded bytes 1409286144
+2026-12-11T00:57:03.3423815Z Uploaded bytes 1417674752
+2026-12-11T00:57:03.3637870Z Uploaded bytes 1426063360
+2026-12-11T00:57:03.4106607Z Uploaded bytes 1434451968
+2026-12-11T00:57:03.4479601Z Uploaded bytes 1442840576
+2026-12-11T00:57:03.5483162Z Uploaded bytes 1451229184
+2026-12-11T00:57:03.5570494Z Uploaded bytes 1459617792
+2026-12-11T00:57:03.6137307Z Uploaded bytes 1468006400
+2026-12-11T00:57:03.6418959Z Uploaded bytes 1476395008
+2026-12-11T00:57:03.7171454Z Uploaded bytes 1484783616
+2026-12-11T00:57:03.7544413Z Uploaded bytes 1493172224
+2026-12-11T00:57:03.7913153Z Uploaded bytes 1501560832
+2026-12-11T00:57:03.8583457Z Uploaded bytes 1509949440
+2026-12-11T00:57:03.8833543Z Uploaded bytes 1518338048
+2026-12-11T00:57:03.9088230Z Uploaded bytes 1526726656
+2026-12-11T00:57:03.9306100Z Uploaded bytes 1535115264
+2026-12-11T00:57:04.0513434Z Uploaded bytes 1543503872
+2026-12-11T00:57:04.0716138Z Uploaded bytes 1551892480
+2026-12-11T00:57:04.0996147Z Uploaded bytes 1560281088
+2026-12-11T00:57:04.2312098Z Uploaded bytes 1568669696
+2026-12-11T00:57:04.2738588Z Uploaded bytes 1577058304
+2026-12-11T00:57:04.2922010Z Uploaded bytes 1585446912
+2026-12-11T00:57:04.3244898Z Uploaded bytes 1593835520
+2026-12-11T00:57:04.4230253Z Uploaded bytes 1602224128
+2026-12-11T00:57:04.4353254Z Uploaded bytes 1610612736
+2026-12-11T00:57:04.4976992Z Uploaded bytes 1619001344
+2026-12-11T00:57:04.5194199Z Uploaded bytes 1627389952
+2026-12-11T00:57:04.6253568Z Uploaded bytes 1635778560
+2026-12-11T00:57:04.6413092Z Uploaded bytes 1644167168
+2026-12-11T00:57:04.6979043Z Uploaded bytes 1652555776
+2026-12-11T00:57:04.7179581Z Uploaded bytes 1660944384
+2026-12-11T00:57:04.7883263Z Uploaded bytes 1669332992
+2026-12-11T00:57:04.8267035Z Uploaded bytes 1677721600
+2026-12-11T00:57:04.9036539Z Uploaded bytes 1686110208
+2026-12-11T00:57:04.9173142Z Uploaded bytes 1694498816
+2026-12-11T00:57:04.9986697Z Uploaded bytes 1702887424
+2026-12-11T00:57:05.0129858Z Uploaded bytes 1711276032
+2026-12-11T00:57:05.0885954Z Uploaded bytes 1719664640
+2026-12-11T00:57:05.1274808Z Uploaded bytes 1728053248
+2026-12-11T00:57:05.1652708Z Uploaded bytes 1736441856
+2026-12-11T00:57:05.2324524Z Uploaded bytes 1744830464
+2026-12-11T00:57:05.2708329Z Uploaded bytes 1753219072
+2026-12-11T00:57:05.3260477Z Uploaded bytes 1761607680
+2026-12-11T00:57:05.4011744Z Uploaded bytes 1769996288
+2026-12-11T00:57:05.4177250Z Uploaded bytes 1778384896
+2026-12-11T00:57:05.4839622Z Uploaded bytes 1786773504
+2026-12-11T00:57:05.5408417Z Uploaded bytes 1795162112
+2026-12-11T00:57:05.5691646Z Uploaded bytes 1803550720
+2026-12-11T00:57:05.6278929Z Uploaded bytes 1811939328
+2026-12-11T00:57:05.7005144Z Uploaded bytes 1820327936
+2026-12-11T00:57:05.7168856Z Uploaded bytes 1828716544
+2026-12-11T00:57:05.7613695Z Uploaded bytes 1837105152
+2026-12-11T00:57:05.8063766Z Uploaded bytes 1845493760
+2026-12-11T00:57:05.8948955Z Uploaded bytes 1853882368
+2026-12-11T00:57:05.9230141Z Uploaded bytes 1862270976
+2026-12-11T00:57:05.9760842Z Uploaded bytes 1870659584
+2026-12-11T00:57:05.9989190Z Uploaded bytes 1879048192
+2026-12-11T00:57:06.0767450Z Uploaded bytes 1887436800
+2026-12-11T00:57:06.1954534Z Uploaded bytes 1895825408
+2026-12-11T00:57:06.2356738Z Uploaded bytes 1904214016
+2026-12-11T00:57:06.2535594Z Uploaded bytes 1912602624
+2026-12-11T00:57:06.4171488Z Uploaded bytes 1920991232
+2026-12-11T00:57:06.4928387Z Uploaded bytes 1929379840
+2026-12-11T00:57:06.6179673Z Uploaded bytes 1937768448
+2026-12-11T00:57:06.6987378Z Uploaded bytes 1946157056
+2026-12-11T00:57:06.7877953Z Uploaded bytes 1954545664
+2026-12-11T00:57:06.7988816Z Uploaded bytes 1962934272
+2026-12-11T00:57:06.9428462Z Uploaded bytes 1971322880
+2026-12-11T00:57:06.9903238Z Uploaded bytes 1979711488
+2026-12-11T00:57:07.1170247Z Uploaded bytes 1988100096
+2026-12-11T00:57:07.1529150Z Uploaded bytes 1996488704
+2026-12-11T00:57:07.2243294Z Uploaded bytes 2004877312
+2026-12-11T00:57:07.3449122Z Uploaded bytes 2013265920
+2026-12-11T00:57:07.4133604Z Uploaded bytes 2021654528
+2026-12-11T00:57:07.5056115Z Uploaded bytes 2030043136
+2026-12-11T00:57:07.5263119Z Uploaded bytes 2038431744
+2026-12-11T00:57:07.5852307Z Uploaded bytes 2046820352
+2026-12-11T00:57:07.6389931Z Uploaded bytes 2055208960
+2026-12-11T00:57:07.7716924Z Uploaded bytes 2063597568
+2026-12-11T00:57:07.8034171Z Uploaded bytes 2071986176
+2026-12-11T00:57:07.8525370Z Uploaded bytes 2080374784
+2026-12-11T00:57:07.8936790Z Uploaded bytes 2088763392
+2026-12-11T00:57:07.9434087Z Uploaded bytes 2097152000
+2026-12-11T00:57:08.1030092Z Uploaded bytes 2105540608
+2026-12-11T00:57:08.1193249Z Uploaded bytes 2113929216
+2026-12-11T00:57:08.1442978Z Uploaded bytes 2122317824
+2026-12-11T00:57:08.1913213Z Uploaded bytes 2130706432
+2026-12-11T00:57:08.2659794Z Uploaded bytes 2139095040
+2026-12-11T00:57:08.4044112Z Uploaded bytes 2147483648
+2026-12-11T00:57:08.4202259Z Uploaded bytes 2155872256
+2026-12-11T00:57:08.4284046Z Uploaded bytes 2164260864
+2026-12-11T00:57:08.4478515Z Uploaded bytes 2172649472
+2026-12-11T00:57:08.6038284Z Uploaded bytes 2181038080
+2026-12-11T00:57:08.6762598Z Uploaded bytes 2189426688
+2026-12-11T00:57:08.6899069Z Uploaded bytes 2197815296
+2026-12-11T00:57:08.7206044Z Uploaded bytes 2206203904
+2026-12-11T00:57:08.8626828Z Uploaded bytes 2214592512
+2026-12-11T00:57:08.9310168Z Uploaded bytes 2222981120
+2026-12-11T00:57:08.9430586Z Uploaded bytes 2231369728
+2026-12-11T00:57:08.9592903Z Uploaded bytes 2239758336
+2026-12-11T00:57:09.1480377Z Uploaded bytes 2248146944
+2026-12-11T00:57:09.1593289Z Uploaded bytes 2256535552
+2026-12-11T00:57:09.2056072Z Uploaded bytes 2264924160
+2026-12-11T00:57:09.2492569Z Uploaded bytes 2273312768
+2026-12-11T00:57:09.3245679Z Uploaded bytes 2281701376
+2026-12-11T00:57:09.4241516Z Uploaded bytes 2290089984
+2026-12-11T00:57:09.4432615Z Uploaded bytes 2298478592
+2026-12-11T00:57:09.4733375Z Uploaded bytes 2306867200
+2026-12-11T00:57:09.5194236Z Uploaded bytes 2315255808
+2026-12-11T00:57:09.6360649Z Uploaded bytes 2323644416
+2026-12-11T00:57:09.6729650Z Uploaded bytes 2332033024
+2026-12-11T00:57:09.6943843Z Uploaded bytes 2340421632
+2026-12-11T00:57:09.7033427Z Uploaded bytes 2348810240
+2026-12-11T00:57:09.8323539Z Uploaded bytes 2357198848
+2026-12-11T00:57:09.8539142Z Uploaded bytes 2365587456
+2026-12-11T00:57:09.9185699Z Uploaded bytes 2373976064
+2026-12-11T00:57:09.9467331Z Uploaded bytes 2382364672
+2026-12-11T00:57:10.0004779Z Uploaded bytes 2390753280
+2026-12-11T00:57:10.0772945Z Uploaded bytes 2399141888
+2026-12-11T00:57:10.1266479Z Uploaded bytes 2407530496
+2026-12-11T00:57:10.1776887Z Uploaded bytes 2415919104
+2026-12-11T00:57:10.2159411Z Uploaded bytes 2424307712
+2026-12-11T00:57:10.3247343Z Uploaded bytes 2432696320
+2026-12-11T00:57:10.3423137Z Uploaded bytes 2441084928
+2026-12-11T00:57:10.4028268Z Uploaded bytes 2449473536
+2026-12-11T00:57:10.4798186Z Uploaded bytes 2457862144
+2026-12-11T00:57:10.5072151Z Uploaded bytes 2466250752
+2026-12-11T00:57:10.5944055Z Uploaded bytes 2474639360
+2026-12-11T00:57:10.6025631Z Uploaded bytes 2483027968
+2026-12-11T00:57:10.6493249Z Uploaded bytes 2491416576
+2026-12-11T00:57:10.7113030Z Uploaded bytes 2499805184
+2026-12-11T00:57:10.8016352Z Uploaded bytes 2508193792
+2026-12-11T00:57:10.8122365Z Uploaded bytes 2516582400
+2026-12-11T00:57:10.8402713Z Uploaded bytes 2524971008
+2026-12-11T00:57:10.9210396Z Uploaded bytes 2533359616
+2026-12-11T00:57:10.9894007Z Uploaded bytes 2541748224
+2026-12-11T00:57:10.9980965Z Uploaded bytes 2550136832
+2026-12-11T00:57:11.0099416Z Uploaded bytes 2558525440
+2026-12-11T00:57:11.1480037Z Uploaded bytes 2566914048
+2026-12-11T00:57:11.1918976Z Uploaded bytes 2575302656
+2026-12-11T00:57:11.2002029Z Uploaded bytes 2583691264
+2026-12-11T00:57:11.2218164Z Uploaded bytes 2592079872
+2026-12-11T00:57:11.3492427Z Uploaded bytes 2600468480
+2026-12-11T00:57:11.3934117Z Uploaded bytes 2608857088
+2026-12-11T00:57:11.4020571Z Uploaded bytes 2617245696
+2026-12-11T00:57:11.4099994Z Uploaded bytes 2625634304
+2026-12-11T00:57:11.5485976Z Uploaded bytes 2634022912
+2026-12-11T00:57:11.5685359Z Uploaded bytes 2642411520
+2026-12-11T00:57:11.6284047Z Uploaded bytes 2650800128
+2026-12-11T00:57:11.6622868Z Uploaded bytes 2659188736
+2026-12-11T00:57:11.7590433Z Uploaded bytes 2667577344
+2026-12-11T00:57:11.8494611Z Uploaded bytes 2675965952
+2026-12-11T00:57:11.8570459Z Uploaded bytes 2684354560
+2026-12-11T00:57:11.8651972Z Uploaded bytes 2692743168
+2026-12-11T00:57:11.9445929Z Uploaded bytes 2701131776
+2026-12-11T00:57:12.0594975Z Uploaded bytes 2709520384
+2026-12-11T00:57:12.1033125Z Uploaded bytes 2717908992
+2026-12-11T00:57:12.1345564Z Uploaded bytes 2726297600
+2026-12-11T00:57:12.1472962Z Uploaded bytes 2734686208
+2026-12-11T00:57:12.2642331Z Uploaded bytes 2743074816
+2026-12-11T00:57:12.3159951Z Uploaded bytes 2751463424
+2026-12-11T00:57:12.3507542Z Uploaded bytes 2759852032
+2026-12-11T00:57:12.3665128Z Uploaded bytes 2768240640
+2026-12-11T00:57:12.4624142Z Uploaded bytes 2776629248
+2026-12-11T00:57:12.5173469Z Uploaded bytes 2785017856
+2026-12-11T00:57:12.5376465Z Uploaded bytes 2793406464
+2026-12-11T00:57:12.6481036Z Uploaded bytes 2801795072
+2026-12-11T00:57:12.6636737Z Uploaded bytes 2810183680
+2026-12-11T00:57:12.7192586Z Uploaded bytes 2818572288
+2026-12-11T00:57:12.7331210Z Uploaded bytes 2826960896
+2026-12-11T00:57:12.8507964Z Uploaded bytes 2835349504
+2026-12-11T00:57:12.8586110Z Uploaded bytes 2843738112
+2026-12-11T00:57:12.9124694Z Uploaded bytes 2852126720
+2026-12-11T00:57:12.9294703Z Uploaded bytes 2860515328
+2026-12-11T00:57:13.0290554Z Uploaded bytes 2868903936
+2026-12-11T00:57:13.0982150Z Uploaded bytes 2877292544
+2026-12-11T00:57:13.1364581Z Uploaded bytes 2885681152
+2026-12-11T00:57:13.2073943Z Uploaded bytes 2894069760
+2026-12-11T00:57:13.2756913Z Uploaded bytes 2902458368
+2026-12-11T00:57:13.3232574Z Uploaded bytes 2910846976
+2026-12-11T00:57:13.3615871Z Uploaded bytes 2919235584
+2026-12-11T00:57:13.4391046Z Uploaded bytes 2927624192
+2026-12-11T00:57:13.4632802Z Uploaded bytes 2936012800
+2026-12-11T00:57:13.5574196Z Uploaded bytes 2944401408
+2026-12-11T00:57:13.5744385Z Uploaded bytes 2952790016
+2026-12-11T00:57:13.6120383Z Uploaded bytes 2961178624
+2026-12-11T00:57:13.7296605Z Uploaded bytes 2969567232
+2026-12-11T00:57:13.7442098Z Uploaded bytes 2977955840
+2026-12-11T00:57:13.7614824Z Uploaded bytes 2986344448
+2026-12-11T00:57:13.7753073Z Uploaded bytes 2994733056
+2026-12-11T00:57:13.9082878Z Uploaded bytes 3003121664
+2026-12-11T00:57:13.9543613Z Uploaded bytes 3011510272
+2026-12-11T00:57:13.9645722Z Uploaded bytes 3019898880
+2026-12-11T00:57:13.9762521Z Uploaded bytes 3028287488
+2026-12-11T00:57:14.0893894Z Uploaded bytes 3036676096
+2026-12-11T00:57:14.1440240Z Uploaded bytes 3045064704
+2026-12-11T00:57:14.1517378Z Uploaded bytes 3053453312
+2026-12-11T00:57:14.1663861Z Uploaded bytes 3061841920
+2026-12-11T00:57:14.2464730Z Uploaded bytes 3070230528
+2026-12-11T00:57:14.3419024Z Uploaded bytes 3078619136
+2026-12-11T00:57:14.3584633Z Uploaded bytes 3087007744
+2026-12-11T00:57:14.3828582Z Uploaded bytes 3095396352
+2026-12-11T00:57:14.4408757Z Uploaded bytes 3103784960
+2026-12-11T00:57:14.5033306Z Uploaded bytes 3112173568
+2026-12-11T00:57:14.5463543Z Uploaded bytes 3120562176
+2026-12-11T00:57:14.6126873Z Uploaded bytes 3128950784
+2026-12-11T00:57:14.6758536Z Uploaded bytes 3137339392
+2026-12-11T00:57:14.7263450Z Uploaded bytes 3145728000
+2026-12-11T00:57:14.7490902Z Uploaded bytes 3154116608
+2026-12-11T00:57:14.8287443Z Uploaded bytes 3162505216
+2026-12-11T00:57:14.8579938Z Uploaded bytes 3170893824
+2026-12-11T00:57:14.9752933Z Uploaded bytes 3179282432
+2026-12-11T00:57:15.0013276Z Uploaded bytes 3187671040
+2026-12-11T00:57:15.0144610Z Uploaded bytes 3196059648
+2026-12-11T00:57:15.1025639Z Uploaded bytes 3204448256
+2026-12-11T00:57:15.1651192Z Uploaded bytes 3212836864
+2026-12-11T00:57:15.1920841Z Uploaded bytes 3221225472
+2026-12-11T00:57:15.2143277Z Uploaded bytes 3229614080
+2026-12-11T00:57:15.2827243Z Uploaded bytes 3238002688
+2026-12-11T00:57:15.3298905Z Uploaded bytes 3246391296
+2026-12-11T00:57:15.3949215Z Uploaded bytes 3254779904
+2026-12-11T00:57:15.4109932Z Uploaded bytes 3263168512
+2026-12-11T00:57:15.4936081Z Uploaded bytes 3271557120
+2026-12-11T00:57:15.5043095Z Uploaded bytes 3279945728
+2026-12-11T00:57:15.5670581Z Uploaded bytes 3288334336
+2026-12-11T00:57:15.5756734Z Uploaded bytes 3296722944
+2026-12-11T00:57:15.6802018Z Uploaded bytes 3305111552
+2026-12-11T00:57:15.7144051Z Uploaded bytes 3313500160
+2026-12-11T00:57:15.7553069Z Uploaded bytes 3321888768
+2026-12-11T00:57:15.7803984Z Uploaded bytes 3330277376
+2026-12-11T00:57:15.8938978Z Uploaded bytes 3338665984
+2026-12-11T00:57:15.9072991Z Uploaded bytes 3347054592
+2026-12-11T00:57:15.9412806Z Uploaded bytes 3355443200
+2026-12-11T00:57:15.9561645Z Uploaded bytes 3363831808
+2026-12-11T00:57:16.0508667Z Uploaded bytes 3372220416
+2026-12-11T00:57:16.0872840Z Uploaded bytes 3380609024
+2026-12-11T00:57:16.1891693Z Uploaded bytes 3388997632
+2026-12-11T00:57:16.2296477Z Uploaded bytes 3397386240
+2026-12-11T00:57:16.2381971Z Uploaded bytes 3405774848
+2026-12-11T00:57:16.2956488Z Uploaded bytes 3414163456
+2026-12-11T00:57:16.3558576Z Uploaded bytes 3422552064
+2026-12-11T00:57:16.4140074Z Uploaded bytes 3430940672
+2026-12-11T00:57:16.4583724Z Uploaded bytes 3439329280
+2026-12-11T00:57:16.4669298Z Uploaded bytes 3447717888
+2026-12-11T00:57:16.5925998Z Uploaded bytes 3456106496
+2026-12-11T00:57:16.6043017Z Uploaded bytes 3464495104
+2026-12-11T00:57:16.6217527Z Uploaded bytes 3472883712
+2026-12-11T00:57:16.6307560Z Uploaded bytes 3481272320
+2026-12-11T00:57:16.8146724Z Uploaded bytes 3489660928
+2026-12-11T00:57:16.8243805Z Uploaded bytes 3498049536
+2026-12-11T00:57:16.8374573Z Uploaded bytes 3506438144
+2026-12-11T00:57:16.8634461Z Uploaded bytes 3514826752
+2026-12-11T00:57:17.0040701Z Uploaded bytes 3523215360
+2026-12-11T00:57:17.0348067Z Uploaded bytes 3531603968
+2026-12-11T00:57:17.0433570Z Uploaded bytes 3539992576
+2026-12-11T00:57:17.0520867Z Uploaded bytes 3548381184
+2026-12-11T00:57:17.1888063Z Uploaded bytes 3556769792
+2026-12-11T00:57:17.2022779Z Uploaded bytes 3565158400
+2026-12-11T00:57:17.2229371Z Uploaded bytes 3573547008
+2026-12-11T00:57:17.2783130Z Uploaded bytes 3581935616
+2026-12-11T00:57:17.3627797Z Uploaded bytes 3590324224
+2026-12-11T00:57:17.3891362Z Uploaded bytes 3598712832
+2026-12-11T00:57:17.4314257Z Uploaded bytes 3607101440
+2026-12-11T00:57:17.5070135Z Uploaded bytes 3615490048
+2026-12-11T00:57:17.5415750Z Uploaded bytes 3623878656
+2026-12-11T00:57:17.5803487Z Uploaded bytes 3632267264
+2026-12-11T00:57:17.6169795Z Uploaded bytes 3640655872
+2026-12-11T00:57:17.7318620Z Uploaded bytes 3649044480
+2026-12-11T00:57:17.7549847Z Uploaded bytes 3657433088
+2026-12-11T00:57:17.7664819Z Uploaded bytes 3665821696
+2026-12-11T00:57:17.8278733Z Uploaded bytes 3674210304
+2026-12-11T00:57:17.8928788Z Uploaded bytes 3682598912
+2026-12-11T00:57:17.9061374Z Uploaded bytes 3690987520
+2026-12-11T00:57:17.9284657Z Uploaded bytes 3699376128
+2026-12-11T00:57:17.9986523Z Uploaded bytes 3707764736
+2026-12-11T00:57:18.1133454Z Uploaded bytes 3716153344
+2026-12-11T00:57:18.1399966Z Uploaded bytes 3724541952
+2026-12-11T00:57:18.1933388Z Uploaded bytes 3732930560
+2026-12-11T00:57:18.2497856Z Uploaded bytes 3741319168
+2026-12-11T00:57:18.2908308Z Uploaded bytes 3749707776
+2026-12-11T00:57:18.3343053Z Uploaded bytes 3758096384
+2026-12-11T00:57:18.4234723Z Uploaded bytes 3766484992
+2026-12-11T00:57:18.4372644Z Uploaded bytes 3774873600
+2026-12-11T00:57:18.4473529Z Uploaded bytes 3783262208
+2026-12-11T00:57:18.5023095Z Uploaded bytes 3791650816
+2026-12-11T00:57:18.5899366Z Uploaded bytes 3800039424
+2026-12-11T00:57:18.6414487Z Uploaded bytes 3808428032
+2026-12-11T00:57:18.6719413Z Uploaded bytes 3816816640
+2026-12-11T00:57:18.7429299Z Uploaded bytes 3825205248
+2026-12-11T00:57:18.7678731Z Uploaded bytes 3833593856
+2026-12-11T00:57:18.8405279Z Uploaded bytes 3841982464
+2026-12-11T00:57:18.8682814Z Uploaded bytes 3850371072
+2026-12-11T00:57:18.8919587Z Uploaded bytes 3858759680
+2026-12-11T00:57:18.9421621Z Uploaded bytes 3867148288
+2026-12-11T00:57:19.0019315Z Uploaded bytes 3875536896
+2026-12-11T00:57:19.0428103Z Uploaded bytes 3883925504
+2026-12-11T00:57:19.1164974Z Uploaded bytes 3892314112
+2026-12-11T00:57:19.1628194Z Uploaded bytes 3900702720
+2026-12-11T00:57:19.1813728Z Uploaded bytes 3909091328
+2026-12-11T00:57:19.2285894Z Uploaded bytes 3917479936
+2026-12-11T00:57:19.3188395Z Uploaded bytes 3925868544
+2026-12-11T00:57:19.3401453Z Uploaded bytes 3934257152
+2026-12-11T00:57:19.3744869Z Uploaded bytes 3942645760
+2026-12-11T00:57:19.4158250Z Uploaded bytes 3951034368
+2026-12-11T00:57:19.4920720Z Uploaded bytes 3959422976
+2026-12-11T00:57:19.5188020Z Uploaded bytes 3967811584
+2026-12-11T00:57:19.5654962Z Uploaded bytes 3976200192
+2026-12-11T00:57:19.5667852Z Uploaded bytes 3984588800
+2026-12-11T00:57:19.6349552Z Uploaded bytes 3992977408
+2026-12-11T00:57:19.7428219Z Uploaded bytes 3994730216
+2026-12-11T00:57:19.7697050Z Finished uploading artifact content to blob storage!
+2026-12-11T00:57:19.7698088Z SHA256 digest of uploaded artifact zip is 03659a674abc81f1a7258f5d2f851207305e141ae33c8a7b8887fe0c849cc431
+2026-12-11T00:57:19.7698858Z Finalizing artifact upload
+2026-12-11T00:57:20.1044900Z Artifact lean-checkpoint-1.zip successfully finalized. Artifact ID 16472659901
+2026-12-11T00:57:20.1045657Z Artifact lean-checkpoint-1 has been successfully uploaded! Final size is 3994730216 bytes. Artifact ID is 16472659901
+2026-12-11T00:57:20.1051006Z Artifact download URL: https://github.com/gexahedron/unit-vector-flows-lean/actions/runs/48683158709/artifacts/16472659901
+2026-12-11T00:57:20.1306507Z Post job cleanup.
+2026-12-11T00:57:20.1962799Z [command]/usr/bin/git version
+2026-12-11T00:57:20.1995261Z git version 2.56.1
+2026-12-11T00:57:20.2026908Z Temporarily overriding HOME='/home/runner/work/_temp/9ac59b4f-bae4-4601-af7f-d30d49d0e5c3' before making global git config changes
+2026-12-11T00:57:20.2027725Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-11T00:57:20.2031975Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean
+2026-12-11T00:57:20.2066395Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-11T00:57:20.2092162Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-11T00:57:20.2325806Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-11T00:57:20.2369191Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-11T00:57:20.2576603Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-11T00:57:20.2605504Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-11T00:57:20.2956785Z Cleaning up orphan processes
+2026-12-11T00:57:20.3331412Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/cache/restore@v4, actions/cache/save@v4, actions/checkout@v4, actions/setup-python@v5, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

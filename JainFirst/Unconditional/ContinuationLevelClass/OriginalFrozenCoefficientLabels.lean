@@ -90,8 +90,8 @@ theorem Disc.coefficientBoundary_relClass (h : L ⊆ A) (d : Disc I L) :
   have hpair : d.pairMap ≫ TopPair.ofSubsetMap (𝟙 (TopCat.of M)) h =
       (d.coefficientBoundary h).pairMap := by
     apply TopPair.hom_ext_of_fst _
-    rw [TopPair.Hom.fst_comp, TopPair.ofSubsetMap_fst, Category.comp_id]
-    rfl
+    rw [TopPair.Hom.fst_comp, TopPair.ofSubsetMap_fst]
+    exact Category.comp_id _
   unfold Disc.relClass
   rw [← ModuleCat.comp_apply, ← TopPair.singularHomologyMap_comp,hpair]
 
@@ -139,6 +139,7 @@ theorem NativeFrozenBubblePayload.coefficientLabels_readback
   | disc top hp d hn ha =>
       cases top <;> exact ⟨rfl,rfl,rfl,rfl⟩
 
+set_option maxHeartbeats 16000000 in
 /-- The enlarged payload contributes the pushforward of its original
 integral class, including the original disc orientation and sphere class. -/
 theorem NativeFrozenBubblePayload.coefficientLabels_frozenClass

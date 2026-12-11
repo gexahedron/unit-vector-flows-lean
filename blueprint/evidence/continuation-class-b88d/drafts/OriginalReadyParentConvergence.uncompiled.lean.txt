@@ -247,7 +247,7 @@ theorem exists_ready_parent_whole_domain_clock
       Tendsto (fun n ↦ (2*rad j n)*|P.packing.scale j (σ n)|/
         |P.packing.scale parent (σ n)|) atTop (𝓝 0) := by
     intro j _hj q hParent
-    simpa only [mul_zero,mul_div_assoc,mul_assoc] using (hSlow j ⟨q,hParent⟩).const_mul 2
+    simpa only [σ,Function.comp_def,mul_zero,mul_div_assoc,mul_assoc] using (hSlow j ⟨q,hParent⟩).const_mul 2
   have hDistantWidth : ∀ j ∈ frontier,j ≠ parent →
       ¬ Relation.ReflTransGen (Function.swap T.forest.IsParent) j parent →
       ¬ Relation.ReflTransGen (Function.swap T.forest.IsParent) parent j →
@@ -256,7 +256,7 @@ theorem exists_ready_parent_whole_domain_clock
           dist (P.packing.center j (σ n)) (P.packing.center parent (σ n)))
         atTop (𝓝 0) := by
     intro j hj hNe hNoJP hNoPJ
-    simpa only [mul_zero,mul_div_assoc,mul_assoc] using
+    simpa only [σ,Function.comp_def,mul_zero,mul_div_assoc,mul_assoc] using
       (hDistant j hj hNe hNoJP hNoPJ).const_mul 2
   let original (n : ℕ) (z : ℂ) :=
     stripMap (u (P.packing.subsequence (σ n))).map

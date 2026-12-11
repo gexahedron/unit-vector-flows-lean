@@ -208,8 +208,12 @@ theorem exists_common_original_root_junction_clock_after
         refine ⟨ν,hν,?_⟩
         intro _hRoot τ hτ probe rad hRad hSlow hAt hStrip hOutside hClosest
         have hh := hLimit τ hτ probe rad hRad hSlow hAt hStrip
-          (by simpa only [hShape] using hOutside)
+          (by simpa only [hShape,PhysicalAffinePacking.refineOriginal,Function.comp_apply] using hOutside)
           (fun k hk ↦ hClosest k (by rw [← hParents]; exact hk))
+        change Tendsto
+          (fun n ↦ stripMap
+            (u (P.packing.subsequence ((ψ ∘ ν) (τ n)))).map (L (probe n)))
+          atTop (𝓝 (V.full j.2.val)) at hh
         simpa only [V.full_exact] using hh
       | none =>
         by_cases hInterior : j.2.val ∈ Floer.openStrip
@@ -225,8 +229,12 @@ theorem exists_common_original_root_junction_clock_after
           refine ⟨ν,hν,?_⟩
           intro _hRoot τ hτ probe rad hRad _hSlow hAt hStrip hOutside hClosest
           have hh := hLimit τ hτ probe rad hRad hAt hStrip
-            (by simpa only [hShape] using hOutside)
+            (by simpa only [hShape,PhysicalAffinePacking.refineOriginal,Function.comp_apply] using hOutside)
             (fun k hk ↦ hClosest k (by rw [← hParents]; exact hk))
+          change Tendsto
+            (fun n ↦ stripMap
+              (u (P.packing.subsequence ((ψ ∘ ν) (τ n)))).map (L (probe n)))
+            atTop (𝓝 (V.full j.2.val)) at hh
           simpa only [V.full_exact] using hh
         · have hBoundary (top : Bool) (hq : j.2.val.2 = if top then 1 else 0) :
               ∃ ν : ℕ → ℕ,StrictMono ν ∧ Good inner (ψ ∘ ν) := by
@@ -242,8 +250,12 @@ theorem exists_common_original_root_junction_clock_after
             refine ⟨ν,hν,?_⟩
             intro _hRoot τ hτ probe rad hRad _hSlow hAt hStrip hOutside hClosest
             have hh := hLimit τ hτ probe rad hRad hAt hStrip
-              (by simpa only [hShape] using hOutside)
+              (by simpa only [hShape,PhysicalAffinePacking.refineOriginal,Function.comp_apply] using hOutside)
               (fun k hk ↦ hClosest k (by rw [← hParents]; exact hk))
+            change Tendsto
+              (fun n ↦ stripMap
+                (u (P.packing.subsequence ((ψ ∘ ν) (τ n)))).map (L (probe n)))
+              atTop (𝓝 (V.full j.2.val)) at hh
             simpa only [V.full_exact] using hh
           have hqS := A.site_mem_closedStrip j
           change j.2.val.2 ∈ Icc (0:ℝ) 1 at hqS

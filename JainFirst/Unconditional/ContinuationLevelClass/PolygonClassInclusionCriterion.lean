@@ -81,6 +81,8 @@ theorem inclusion_map_injective_of_labelled_chain_quasiIso
     change QuasiIso (labelledMap L A (𝟙 X) id h)
     exact hQuasi
   have hLeftMono : Mono (α.left.f ((ComplexShape.down ℕ).next 1)) := by
+    rw [(ComplexShape.down ℕ).next_eq'
+      (show (ComplexShape.down ℕ).Rel 1 0 from rfl)]
     change Mono ((labelledMap L A (𝟙 X) id h).f 0)
     exact hZero
   have hRightQuasi : QuasiIso α.right := by
@@ -102,10 +104,18 @@ theorem inclusion_map_injective_of_labelled_chain_quasiIso
   have hHomologyMono : Mono (HomologicalComplex.homologyMap f 2) := inferInstance
   have hBoundaryMono :
       Mono (((shortComplexFunctor (ModuleCat ℤ) (ComplexShape.down ℕ) 2).map f).τ₃) := by
-    change Mono (f.f 1)
+    change Mono (f.f ((ComplexShape.down ℕ).next 2))
+    rw [(ComplexShape.down ℕ).next_eq'
+      (show (ComplexShape.down ℕ).Rel 2 1 from rfl)]
     exact hConeMono
   have hOpcyclesMono : Mono (HomologicalComplex.opcyclesMap f 2) := by
-    apply mono_opcyclesMap_from_homology_and_boundary
+    have hShort : Mono (ShortComplex.homologyMap
+        ((shortComplexFunctor (ModuleCat ℤ) (ComplexShape.down ℕ) 2).map f)) := by
+      change Mono (HomologicalComplex.homologyMap f 2)
+      exact hHomologyMono
+    exact @mono_opcyclesMap_from_homology_and_boundary (ModuleCat ℤ)
+      _ _ _ _ ((shortComplexFunctor (ModuleCat ℤ) (ComplexShape.down ℕ) 2).map f)
+      _ _ hShort hBoundaryMono
   exact (ModuleCat.mono_iff_injective (HomologicalComplex.opcyclesMap f 2)).1 hOpcyclesMono
 
 end JainFirst.PolygonClass

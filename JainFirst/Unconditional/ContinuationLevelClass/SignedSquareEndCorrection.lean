@@ -127,7 +127,8 @@ theorem signedSquareClass_homotopy_end_correction
   have h₁ : H.toContinuousMap.comp (cubeSlice 1) = v := by
     ext q
     exact H.apply_one q
-  simpa only [h₀, h₁, squareHomotopyEnd,cubeEnd] using h
+  have hMap : (TopCat.ofHom H.toContinuousMap).hom = H.toContinuousMap := rfl
+  simpa only [hMap,labels,h₀,h₁,squareHomotopyEnd,cubeEnd] using h
 
 private theorem signedClass_congr
     (L : O → Set Y) (a b : O) {F G : C(Square, Y)} (h : F = G)

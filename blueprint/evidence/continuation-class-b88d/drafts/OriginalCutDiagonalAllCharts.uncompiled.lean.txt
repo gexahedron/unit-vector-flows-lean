@@ -28,7 +28,7 @@ local notation "R2" => (ℝ × ℝ)
 
 namespace MatchedNativeBubbleForest
 
-variable {ρ : Type*} {u : ℕ → ContinuationStrip D lower upper input output}
+variable {ρ : Type} {u : ℕ → ContinuationStrip D lower upper input output}
   {δ : ℝ} {N : ℕ} {P : PhysicalAffinePacking u δ N}
   {roots : ρ → NativeBubbleRootDatum form}
   (F : MatchedNativeBubbleForest P roots)
@@ -70,25 +70,25 @@ theorem exists_original_cut_diagonal_with_distant_chart_control
           dist (P.center node n) (P.center other n) else 0
   have hWeight : ∀ tag,Tendsto (weight tag) atTop (𝓝 0) := by
     intro tag
-    rcases tag with unit | tag
-    · cases unit
+    rcases tag with unitTag | tag
+    · cases unitTag
       simpa only [weight,abs_zero] using hAnchor.abs
     · rcases tag with parent | other
       · by_cases hParent : ∃ q,F.parent node = some (parent,q)
         · obtain ⟨q,hq⟩ := hParent
           have h := (F.parent_site hq).2.2.2.2
           change Tendsto (fun n ↦ P.scale node n/P.scale parent n) atTop (𝓝 0) at h
-          simpa only [weight,if_pos (show ∃ q,F.parent node = some (parent,q) from ⟨q,hq⟩),
+          simpa only [weight,ite_eq_left (show ∃ q,F.parent node = some (parent,q) from ⟨q,hq⟩),
             abs_div,abs_zero] using h.abs
-        · simpa only [weight,if_neg hParent] using
+        · simpa only [weight,ite_eq_right hParent] using
             (tendsto_const_nhds : Tendsto (fun _ : ℕ ↦ (0:ℝ)) atTop (𝓝 0))
       · by_cases hPair : node ≠ other ∧
             ¬ Relation.ReflTransGen (Function.swap F.IsParent) node other ∧
             ¬ Relation.ReflTransGen (Function.swap F.IsParent) other node
         · have hD := hNearest.path_incomparable_pair_distant hPair.1 hPair.2.1 hPair.2.2
           have h := tendsto_inv_atTop_zero.comp hD
-          simpa only [weight,if_pos hPair,Function.comp_def,inv_div] using h
-        · simpa only [weight,if_neg hPair] using
+          simpa only [weight,ite_eq_left hPair,Function.comp_def,inv_div] using h
+        · simpa only [weight,ite_eq_right hPair] using
             (tendsto_const_nhds : Tendsto (fun _ : ℕ ↦ (0:ℝ)) atTop (𝓝 0))
   obtain ⟨τ,hτ,hCert,hSmall⟩ :=
     ContinuationLevelClass.exists_strict_refinement_vanishing_weighted_scales
@@ -96,10 +96,10 @@ theorem exists_original_cut_diagonal_with_distant_chart_control
   refine ⟨τ,hτ,hCert,?_,?_,?_⟩
   · simpa only [weight] using hSmall (.inl ())
   · intro parent q hParent
-    simpa only [weight,if_pos (show ∃ q,F.parent node = some (parent,q) from ⟨q,hParent⟩),
+    simpa only [weight,ite_eq_left (show ∃ q,F.parent node = some (parent,q) from ⟨q,hParent⟩),
       mul_div_assoc] using hSmall (.inr (.inl parent))
   · intro other hNe hForward hBack
-    simpa only [weight,if_pos (show node ≠ other ∧
+    simpa only [weight,ite_eq_left (show node ≠ other ∧
       ¬ Relation.ReflTransGen (Function.swap F.IsParent) node other ∧
       ¬ Relation.ReflTransGen (Function.swap F.IsParent) other node from
         ⟨hNe,hForward,hBack⟩),mul_div_assoc] using hSmall (.inr (.inr other))

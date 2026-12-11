@@ -129,8 +129,15 @@ namespace CylindricalBubbleAllSiteLevelReadback
 
 variable {hQ W s p b}
   (A : CylindricalBubbleAllSiteLevelReadback hQ W s p b K c u δc δe B χ)
-  (C : MatchedLevelChain Ends SignedLower Upper Carrier u A.ordered
-    δc δe B χ A.centralPunctures A.centralLimit)
+  (C : MatchedLevelChain
+    (fun _ : Bool ↦ retainedData hQ W p s b)
+    (fun plus : Bool ↦ NativeCylindricalSelectedComparison.movingLowerTrack
+      G edge hRef upper hUpper (NativeCylindricalAdmissible.bufferedWindow W) a forward
+      (if plus then chordFinish else chordStart))
+    (fun _ : Bool ↦ NativeInterface.V2.BraneData.support (upperBrane edge hR s))
+    (fun _ : Bool ↦ NativeCylindricalSelectedComparison.cylindricalCompactPerturbationRegion
+      edge (NativeCylindricalAdmissible.bufferedWindow W))
+    u A.ordered δc δe B χ A.centralPunctures A.centralLimit)
 
 local notation "Low" => movingCoefficientLower G edge hRef upper hUpper a
 
