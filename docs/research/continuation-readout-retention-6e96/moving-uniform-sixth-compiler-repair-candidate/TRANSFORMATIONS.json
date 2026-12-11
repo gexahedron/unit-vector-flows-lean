@@ -1,0 +1,58 @@
+{
+  "schema": "moving-uniform6-exact-source-transformations/v1",
+  "baseline": {
+    "ref": "37662c20db10dae9bd7d7741f9b24adfcc25dc7c",
+    "path": "JainFirst/Pairwise/NativeSelectedMovingEndpointUniformRightInverse.lean",
+    "bytes": 7050,
+    "sha256": "5f6769c1756ea72f3397757c15cc079d8d9dbe47fdedecc0211635b0abe3e03a",
+    "blob": "883e600247283abd27071170d7db6388c6448176"
+  },
+  "candidate": {
+    "path": "JainFirst/Pairwise/NativeSelectedMovingEndpointUniformRightInverse.lean",
+    "bytes": 8598,
+    "sha256": "ae0fe251d09a43c101bbc6088a9ff2ebf6711c673312ae9682d371f7e7c4cd8d",
+    "blob": "31ed4a60c1880eb1617ea2bb9f9a35cd9adb5771"
+  },
+  "groups": [
+    {
+      "id": "explicit-existing-compact-api-import",
+      "from": "public import JainFirst.Native.StripAnalysis.StripDirectionalUniformRightInverse\n",
+      "to": "public import JainFirst.Native.StripAnalysis.StripDirectionalUniformRightInverse\nimport Mathlib.Topology.Order.Compact\n",
+      "count": 1,
+      "positions": [
+        81
+      ],
+      "after_positions": [
+        81
+      ]
+    },
+    {
+      "id": "abstract-pointwise-packaging-helper",
+      "from": "set_option backward.isDefEq.respectTransparency false\n\n",
+      "to": "set_option backward.isDefEq.respectTransparency false\n\n/-- Package compactness before specializing the family to the large moving\nendpoint context. The pointwise proposition is retained without unfolding it. -/\nprivate theorem uniform_rightInverse_preserving_property\n    {X Y : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]\n    [NormedAddCommGroup Y] [NormedSpace ℝ Y] [CompleteSpace Y]\n    (δ : ℝ) (D : ℝ → X →L[ℝ] Y) (hD : Continuous D)\n    (property : ℝ → Prop)\n    (hPointwise : ∀ α : ℝ, |α| ≤ δ →\n      property α ∧ ∃ Q : Y →L[ℝ] X,\n        (D α).comp Q = ContinuousLinearMap.id ℝ Y) :\n    ∃ M > (0 : ℝ), ∀ α : ℝ, |α| ≤ δ →\n      property α ∧ ∃ Q : Y →L[ℝ] X,\n        (D α).comp Q = ContinuousLinearMap.id ℝ Y ∧ ‖Q‖ ≤ M := by\n  obtain ⟨M, hM, hBound⟩ :=\n    JainFirst.Analysis.exists_uniform_rightInverse_on_compact\n      (Icc (-δ) δ) isCompact_Icc D hD\n      (fun α hα ↦ (hPointwise α (abs_le.mpr hα)).2)\n  exact ⟨M, hM, fun α hα ↦\n    ⟨(hPointwise α hα).1, hBound α (abs_le.mp hα)⟩⟩\n\n",
+      "count": 1,
+      "positions": [
+        1666
+      ],
+      "after_positions": [
+        1666
+      ]
+    },
+    {
+      "id": "share-literal-family-and-explicit-supplier-arguments",
+      "from": "  intro outgoing v j₀ j₁ h₀ h₁ K C hC\n  let _ : CompleteSpace Fibre := FiniteDimensional.completeSpace ℝ Fibre\n  obtain ⟨hOnto, hDirectional⟩ :=\n    movingEndpoint_originalSection_directional hQ W hWeight bEnd S s he bCyl\n      hRegular forward positive u C hC\n  obtain ⟨M, hM, hBound⟩ := exists_uniform_stripDirectional_rightInverse δ\n    (cobordismFixedBoundaryTracePlanes j₀ j₁ v.map K.frame.frame h₀ h₁) 4\n    C.centreSymbol (fun α hα ↦ (hDirectional α hα).2)\n  exact ⟨hOnto, M, hM, fun α hα ↦ ⟨(hDirectional α hα).1, hBound α hα⟩⟩",
+      "to": "  intro outgoing v j₀ j₁ h₀ h₁ K C hC\n  let _ : CompleteSpace Fibre := FiniteDimensional.completeSpace ℝ Fibre\n  let planes : Bool → ℝ → Submodule ℝ Fibre :=\n    cobordismFixedBoundaryTracePlanes j₀ j₁ v.map K.frame.frame h₀ h₁\n  let D : ℝ → StripW1p 0 planes 4 →L[ℝ] StripLp (E := Fibre) 4 :=\n    fun α ↦ stripJetOperator 0 planes 4 (stripDirectionalSymbol C.centreSymbol α)\n  have hOriginal := movingEndpoint_originalSection_directional\n    (V := V) (E := E) (G := G) (φ := φ) (edge := edge)\n    (R := R) (hR := hR) (a := a) (U := U) (Q := Q)\n    hQ W (ordinaryAxes := ordinaryAxes) (ε := ε) (F := F)\n    (aL := aL) (δ := δ) hWeight bEnd S s he bCyl\n    hRegular forward positive (input := input) (output := output) u C hC\n  refine ⟨hOriginal.1, ?_⟩\n  exact uniform_rightInverse_preserving_property\n    (X := StripW1p 0 planes 4) (Y := StripLp (E := Fibre) 4)\n    δ D (continuous_stripJetOperator_directional_slope (E := Fibre) planes 4 C.centreSymbol)\n    (fun α ↦ (D α).IsFredholm) hOriginal.2",
+      "count": 1,
+      "positions": [
+        7167
+      ],
+      "after_positions": [
+        7167
+      ]
+    }
+  ],
+  "group_count": 3,
+  "position_count": 3,
+  "whole_forward_inverse_exact": true,
+  "position_semantics": "Record each group's replaced before/after spans; reverse groups in reverse order, after_positions descending. Preserve all unlisted bytes exactly."
+}

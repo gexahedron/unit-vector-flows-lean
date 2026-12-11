@@ -1,0 +1,184 @@
+{
+  "schema": "moving-uniform6-audit-adapter/v1",
+  "baseline": "37662c20db10dae9bd7d7741f9b24adfcc25dc7c",
+  "scope": "Inventory-only adaptation for one new explicitly named private proposition-packaging theorem; verification engines unchanged.",
+  "audit": {
+    "path": "JainFirst/Pairwise/NativeSelectedMovingEndpointUniformRightInverseAudit.lean",
+    "before": {
+      "bytes": 23394,
+      "sha256": "478b938d81337f10c259fa1fb33fdde2a17464074651d66b0bae44945b3786d6",
+      "blob": "8e2c53a73078b549fe693645e72a230694b2f8f8"
+    },
+    "after": {
+      "bytes": 23601,
+      "sha256": "c662a078e28c9d6147e2000c1cdb44776518e778f79f91b5bc9fea75821107d4",
+      "blob": "7fb002049d67415d68dab39f5a9a3b3b9cfb8a35"
+    },
+    "groups": [
+      {
+        "id": "written-census-description",
+        "from": "The three unchanged implementation owners have four public theorem\ncontracts, no explicit private helper, definition-body or structure\ncontracts. Every complete required type is printed. All actual origins\n",
+        "to": "The three implementation owners have four public theorem contracts and\none private proposition-packaging helper, with no definition-body or\nstructure contracts. Every complete required type is printed. All actual origins\n",
+        "count": 1,
+        "positions": [
+          532
+        ],
+        "after_positions": [
+          532
+        ]
+      },
+      {
+        "id": "private-helper-contract",
+        "from": "  let requiredPrivate : Array (Name × Name × String) := #[]\n",
+        "to": "  let requiredPrivate : Array (Name × Name × String) := #[\n    (`JainFirst.Pairwise.NativeSelectedMovingEndpointUniformRightInverse.uniform_rightInverse_preserving_property, `JainFirst.Pairwise.NativeSelectedMovingEndpointUniformRightInverse, \"theorem\")]\n",
+        "count": 1,
+        "positions": [
+          2834
+        ],
+        "after_positions": [
+          2834
+        ]
+      },
+      {
+        "id": "private-count",
+        "from": "      requiredPrivate.size == 0 && privateContractDefinitions.size == 0 &&\n",
+        "to": "      requiredPrivate.size == 1 && privateContractDefinitions.size == 0 &&\n",
+        "count": 1,
+        "positions": [
+          3306
+        ],
+        "after_positions": [
+          3306
+        ]
+      },
+      {
+        "id": "private-kind-count",
+        "from": "      (requiredPrivate.filter (fun row ↦ row.2.2 == \"theorem\")).size == 0 do\n",
+        "to": "      (requiredPrivate.filter (fun row ↦ row.2.2 == \"theorem\")).size == 1 do\n",
+        "count": 1,
+        "positions": [
+          3634
+        ],
+        "after_positions": [
+          3634
+        ]
+      },
+      {
+        "id": "private-engine-description",
+        "from": "  -- No explicit private helper contracts; generated origins are still exhaustive.\n",
+        "to": "  -- One explicit private helper contract; generated origins remain exhaustive.\n",
+        "count": 1,
+        "positions": [
+          15896
+        ],
+        "after_positions": [
+          15896
+        ]
+      }
+    ],
+    "group_count": 5,
+    "position_count": 5
+  },
+  "parser": {
+    "path": "docs/validation/continuation-moving-uniform-right-inverse-6e96/source-promotion/verify_moving_uniform_right_inverse_audit_records.py",
+    "before": {
+      "bytes": 16024,
+      "sha256": "d2d96b2c96a58ff1c0f6ae4c5ecde3417e0de689c61b4badf89aa03b29d80be5",
+      "blob": "4dfeb73f5f20eb5fd0648888af56006584727d82"
+    },
+    "after": {
+      "bytes": 16260,
+      "sha256": "01f8d5c5967e50943781747c363a0ca8dced2fd25ace0fb75c4bed77c05608fa",
+      "blob": "a919c6ca4799e1af97a166651dc02e1628c602c4"
+    },
+    "groups": [
+      {
+        "id": "audit-source-hash",
+        "from": "AUDIT_SHA256 = '478b938d81337f10c259fa1fb33fdde2a17464074651d66b0bae44945b3786d6'",
+        "to": "AUDIT_SHA256 = 'c662a078e28c9d6147e2000c1cdb44776518e778f79f91b5bc9fea75821107d4'",
+        "count": 1,
+        "positions": [
+          466
+        ],
+        "after_positions": [
+          466
+        ]
+      },
+      {
+        "id": "private-inventory-count",
+        "from": "len(public) == 4 and len(private) == 0,",
+        "to": "len(public) == 4 and len(private) == 1,",
+        "count": 1,
+        "positions": [
+          3312
+        ],
+        "after_positions": [
+          3312
+        ]
+      },
+      {
+        "id": "private-kind-inventory",
+        "from": "Counter(r['kind'] for r in private.values()) == {},",
+        "to": "Counter(r['kind'] for r in private.values()) == {'theorem': 1},",
+        "count": 1,
+        "positions": [
+          3535
+        ],
+        "after_positions": [
+          3535
+        ]
+      },
+      {
+        "id": "exact-private-owner",
+        "from": "    expected_private = {}\n",
+        "to": "    expected_private = {\n        'JainFirst.Pairwise.NativeSelectedMovingEndpointUniformRightInverse.uniform_rightInverse_preserving_property': {'module': 'JainFirst.Pairwise.NativeSelectedMovingEndpointUniformRightInverse', 'kind': 'theorem'}\n    }\n",
+        "count": 1,
+        "positions": [
+          3922
+        ],
+        "after_positions": [
+          3922
+        ]
+      }
+    ],
+    "group_count": 4,
+    "position_count": 4
+  },
+  "checks": {
+    "normalized_audit_core": {
+      "bytes": 19757,
+      "sha256": "437d1072fe3a064b5127216b1d41ca4373b5fa64435c5b04c8bf0b112137c6be",
+      "blob": "dd62cea9b38261d4484cec4f9df35293269afbff"
+    },
+    "parser_verify_suffix": {
+      "bytes": 11613,
+      "sha256": "b66e537d4c14549c58d0a8482baf16d51926b863d35dc5688ba87b4a0e1c72b8",
+      "blob": "2021e530771e1a8d41ed966b8d4f5bc745a994b7"
+    },
+    "whole_audit_inverse": true,
+    "whole_parser_inverse": true,
+    "public_inventory_unchanged": true,
+    "private_theorem_inventory": 1,
+    "definition_bodies": 0,
+    "prefix": "MOVING_UNIFORM_RIGHT_INVERSE_",
+    "tags": [
+      "PUBLIC",
+      "PRIVATE",
+      "CONTRACT",
+      "STRUCTURE",
+      "STRUCTURE_CTOR",
+      "STRUCTURE_FIELD",
+      "AXIOMS",
+      "ORIGIN",
+      "TOTAL"
+    ]
+  },
+  "written_census": {
+    "public_theorems": 4,
+    "private_theorems": 1,
+    "definition_bodies": 0,
+    "source_local_instances": 4,
+    "proof_local_class_bindings": 1
+  },
+  "actual_origin_requirement": "Every emitted declaration in all three owned modules remains exhaustively reconciled, including anonymous source-local instances and any generated helper declarations. No actual declaration type is used as its own expected independent written contract; the complete new authored helper and unchanged public statement require independent mathematical review."
+}
