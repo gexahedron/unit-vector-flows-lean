@@ -309,3 +309,10 @@ records; the native zero correspondence is the new Open action `continuation-ana
 no Lean source changes. The active graph has 650 actions and 1591 arrows (+15 arrows): 609
 Formalized, 38 Open and 3 Conditional. Previous records:
 `blueprint/atomic/history/statement-sharpening-20261211-before.json`.
+
+## Phase-slice pointer, 11 December 2026
+
+On the owner's order ("fix it anyway"), the statement of `continuation-maps--breaking-sliced-inverse` now marks its
+pointer to the retired action `continuation-maps--breaking-phase-slice` as such. Nothing else in the record changes.
+The active graph has 650 actions and 1591 arrows (+0 arrows): 609 Formalized, 38 Open and
+3 Conditional.
