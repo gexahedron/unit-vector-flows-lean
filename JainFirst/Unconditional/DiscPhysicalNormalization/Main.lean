@@ -30,7 +30,8 @@ open scoped ENNReal Manifold Topology
 
 namespace JainFirst.Unconditional.DiscPhysicalNormalization
 
-open Floer NativeInterface.V2 DiscNonlinear
+open Floer Floer.V4 _root_.JainFirst.Pairwise _root_.JainFirst.Pairwise.TrineAmbient NativeInterface.V2
+open NativeDiscFacePreglue DiscNonlinear DiscNonlinear.TrineFace
 open JainFirst.Analysis OrdinaryStage SelectedWeight
 
 set_option autoImplicit false
