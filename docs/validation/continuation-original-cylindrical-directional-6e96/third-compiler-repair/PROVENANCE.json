@@ -1,0 +1,112 @@
+{
+  "schema": "cylindrical-third-compiler-repair-v1",
+  "status": "SOURCE-ONLY-UNCOMPILED-PENDING-INDEPENDENT-REVIEW",
+  "parent_proof": "4039a3e9cb05f9c1acd54f50a9dd1755543e23c2",
+  "parent_tree": "77b8e28fd6d434c7ce0f45859c27606e7fc49247",
+  "original": {
+    "run": 48721313615,
+    "attempt": 1,
+    "job": 149768130629,
+    "producer": "8447b13439930bcc45d82c21cbc1386418304bc4",
+    "source": "4039a3e9cb05f9c1acd54f50a9dd1755543e23c2",
+    "conclusion": "failure",
+    "build_step14": "failure",
+    "steps15_through19": "success",
+    "full_job": {
+      "job": 149768130629,
+      "bytes": 294511,
+      "sha256": "8b2e99dd60f7793dfeb29d0889f851b3de041be8493fcb3ac9ebbbbed4dc6a22"
+    },
+    "original_index": {
+      "bytes": 3084,
+      "sha256": "358a82adaa024804d29b69e7c3098bb2d6106e5ad22064b53afde5be34f83df1"
+    },
+    "incremental_internal": {
+      "bytes": 143027,
+      "sha256": "64161856fea49d26b46d3d52443fe6ae04cb36d17912822857bf1c5bd7ee090f",
+      "path": "run/logs/incremental.log",
+      "zero_based_console_lines": [
+        880,
+        1037
+      ],
+      "qualification": "Exact hash-bound original retained internally. It contains raw incremental audit records and is not published."
+    }
+  },
+  "selected_original_excerpts": [
+    {
+      "path": "original-warning-excerpt.log",
+      "bytes": 927,
+      "sha256": "44c6e16907d84ae946f0c8f9b2edd68af2cc75639ef608bb8669623af0b5b759",
+      "zero_based_console_lines": [
+        883,
+        894
+      ],
+      "extraction": "Only original timestamp prefixes removed; exact contiguous original warning block, not the complete incremental log."
+    },
+    {
+      "path": "original-terminal-excerpt.log",
+      "bytes": 125,
+      "sha256": "a331a032196000a214c80e47f23a1697cd256abad7eddb6885afaf3de20b3208",
+      "zero_based_console_lines": [
+        1035,
+        1037
+      ],
+      "extraction": "Only original timestamp prefixes removed; exact contiguous original failure suffix."
+    }
+  ],
+  "diagnosis": "The only build-fatal messages are two deprecated ContinuousLinearMap.smul_apply references at source250:6 and285:28. The compiler explicitly prescribes smul_apply. Lake --wfail prevents fresh checks despite incremental owner/audit outputs.",
+  "primary_api": {
+    "repository": "leanprover-community/mathlib4",
+    "bytes": 46481,
+    "sha256": "dc0b1859240762386427a7f2c9396e1834cbd499ab65a06c00cdb20111620ba4",
+    "git_blob": "55e1a0b27845d099a65fe014c4e2e57db5b6710a",
+    "ref": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+    "path": "Mathlib/Topology/Algebra/Module/ContinuousLinearMap/Basic.lean",
+    "line": 302,
+    "exact_declaration": "@[deprecated (since := \"2026-05-20\")] protected alias smul_apply := _root_.smul_apply",
+    "finding": "The existing qualified name is a deprecated alias of the replacement; both occurrences are explicit simp-list names, not dot-notation applications."
+  },
+  "source": {
+    "path": "JainFirst/Pairwise/NativeCylindricalOriginalDirectionalFredholm.lean",
+    "old_bytes": 17923,
+    "old_sha256": "a5881ffe06f0f14903209b55a7cb5cd6036e600cca5eb1711f65038cc409f096",
+    "old_git_blob": "0e86c71657f4983c0dc284dbd92bd987caa8ea9d",
+    "new_bytes": 17883,
+    "new_sha256": "628e94044217d4937f8d9a9071b1ea03145f74ae8d42a3a0f369251e0a98f9a7",
+    "exact_two_occurrence_replacement": {
+      "from": "ContinuousLinearMap.smul_apply",
+      "to": "smul_apply"
+    },
+    "changed_lines": [
+      {
+        "line": 250,
+        "old": "      ContinuousLinearMap.smul_apply, ContinuousLinearMap.id_apply]",
+        "new": "      smul_apply, ContinuousLinearMap.id_apply]"
+      },
+      {
+        "line": 285,
+        "old": "      simp only [neg_apply, ContinuousLinearMap.smul_apply,",
+        "new": "      simp only [neg_apply, smul_apply,"
+      }
+    ],
+    "complete_reverse_equal": true,
+    "entire_theorem_header_equal": true
+  },
+  "preserved": {
+    "imports": true,
+    "public_header": true,
+    "local_instances": true,
+    "all_other_proof_bytes": true,
+    "options_and_budgets": true,
+    "other_four_roots": true,
+    "audit_parser_manifest": true,
+    "original_base": "5ceb6c9142e135eea4224b002142c639a39c1206",
+    "fresh_scope_roots": 5
+  },
+  "incremental_progress": "SpectralEnds, SelectedCylindricalOriginalDirectional, SelectedCylindricalDirectionalWitness and the audit were built incrementally. This is not fresh acceptance. No checker was invoked.",
+  "publication": "Only authored source, exact diff, two bounded diagnostic excerpts and this derived binding are published. Raw audit/type/origin records, full original incremental/job text, complete archive/index, inherited inventory and checker stdout remain internal.",
+  "native_validation": false,
+  "lean_execution": false,
+  "controller_activation": false,
+  "action_status": "Open"
+}
