@@ -1,0 +1,279 @@
+{
+  "schema": "prescribed-transport-geometry-third-repair-written-inventory/v1",
+  "source_parent": "3f8ba3471fcc62360ad218da46f3f54ad71aac51",
+  "qualification": "Exact written headers include source-bound implicit variables through the retained surrounding section; two diagnostic-scoped omitted automatic class telescopes are disclosed in REPAIR.json. No emitted count is forecast.",
+  "owners": [
+    {
+      "path": "JainFirst/Pairwise/NativePrescribedTransportFrameGauge.lean",
+      "old": {
+        "bytes": 15232,
+        "sha256": "f5eb8e78388dd46520dbdb9b7a6f5ddd2e476fd58141391486be835cec99edcc",
+        "blob": "b2256a15672df88360f025c773739f125c308896"
+      },
+      "new": {
+        "bytes": 15334,
+        "sha256": "93035a378c86c1024705b1aad470199c17bb5b3783c04105b5e30c9b344a46e4",
+        "blob": "c4de9462d3fb3757dca0e096230afc9aa0e34d7a"
+      },
+      "written_headers": [
+        {
+          "name": "JainFirst.Unconditional.ContinuationBreakingFrames.ChordRotationFlow.prescribedPhysicalRotationField",
+          "kind": "definition",
+          "private": false,
+          "local": false,
+          "source_command": "def",
+          "old_line": 62,
+          "new_line": 62,
+          "header": "def ChordRotationFlow.prescribedPhysicalRotationField\n    (F : ChordRotationFlow C) (m : C(Square, D → UnitSphere))\n    (Tu : ∀ d, SphereStripTransport (stripSphereCoordinate (C.straightC m) d)) :\n    RotationField m",
+          "header_sha256": "828cd368687982d98bbd99b7e66ee668e5ce168ff618dcd18f37ec7ab433a527",
+          "header_equal": true,
+          "body_equal": true,
+          "body": "\n  matrix d := ⟨\n    fun q ↦ F.rot d (q.2 : ℝ) * (Tu d).matrix q * (F.rot d (mid : ℝ))ᵀ,\n    (((F.smooth d).continuous.comp\n      (continuous_subtype_val.comp continuous_snd)).mul (Tu d).matrix.continuous).mul\n        continuous_const⟩\n  orthogonal d q := Submonoid.mul_mem _\n    (Submonoid.mul_mem _ (F.mem d _) ((Tu d).orthogonal q))\n    (transpose_mem_of_mem (F.mem d _))\n  transport d q := by\n    have hTu := (Tu d).transport q\n    rw [stripSphereCoordinate_apply_eq, stripSphereCoordinate_apply_eq] at hTu\n    have hCancel (x : Fin 3 → ℝ) :\n        (F.rot d (mid : ℝ))ᵀ *ᵥ (F.rot d (mid : ℝ) *ᵥ x) = x := by\n      rw [Matrix.mulVec_mulVec, transpose_mul_self_of_mem (F.mem d _), Matrix.one_mulVec]\n    change (F.rot d (q.2 : ℝ) * (Tu d).matrix q * (F.rot d (mid : ℝ))ᵀ) *ᵥ\n      rawPt (m (mid, mid) d) = rawPt (m q d)\n    rw [F.raw_straightC m (mid, mid) d]\n    simp only [← Matrix.mulVec_mulVec, hCancel]\n    rw [hTu]\n    exact (F.raw_straightC m q d).symm\n  smooth d := by\n    have h := (((F.smooth d).comp contDiff_snd).contDiffOn.mul (Tu d).smooth).mul\n      (contDiffOn_const (c := (F.rot d (mid : ℝ))ᵀ))\n    exact h.congr fun z hz ↦ by\n      change F.rot d (chordParameter z.2 : ℝ) *\n          (Tu d).matrix (stripParameter z.1, chordParameter z.2) *\n          (F.rot d (mid : ℝ))ᵀ =\n        F.rot d z.2 * stripMap (Tu d).matrix z * (F.rot d (mid : ℝ))ᵀ\n      rw [show (chordParameter z.2 : ℝ) = z.2 from\n        congrArg Subtype.val (projIcc_of_mem zero_le_one hz), stripMap]",
+          "body_sha256": "94aa46abd13bbe6ede168fb511648526c08a554daa49a1ca8fe4b0806b1b0389"
+        },
+        {
+          "name": "JainFirst.Unconditional.ContinuationBreakingFrames.ChordRotationFlow.prescribedPhysicalFrame_firstJetBound",
+          "kind": "theorem",
+          "private": false,
+          "local": false,
+          "source_command": "theorem",
+          "old_line": 100,
+          "new_line": 100,
+          "header": "theorem ChordRotationFlow.prescribedPhysicalFrame_firstJetBound\n    (F : ChordRotationFlow C) (m : C(Square, D → UnitSphere))\n    (hm : ContMDiffOn 𝓘(ℝ, Point) (sphereProductModel D) ∞ (stripMap m) Floer.closedStrip)\n    (Tu : ∀ d, SphereStripTransport (stripSphereCoordinate (C.straightC m) d))\n    (hTu : ∀ d, SphereStripCertifiedTails\n      (stripSphereCoordinate (C.straightC m) d) (Tu d).matrix)\n    {B : ℝ}\n    (hB : ∀ z ∈ Floer.closedStrip,\n      ‖fderivWithin ℝ (fun w ↦ cobordismFixedBoundary_sphereProductInclusion D\n        (stripMap m w)) Floer.closedStrip z‖ ≤ B) :\n    ∃ BF ≥ (0 : ℝ), ∀ z ∈ Floer.closedStrip,\n      ‖fderivWithin ℝ (stripMap (F.prescribedPhysicalRotationField m Tu).ambientFrame.matrix)\n        Floer.closedStrip z‖ ≤ BF",
+          "header_sha256": "f9e350fe89460a2283d0690bde48da1957e7b422a2179afa4ab629f874f67f94",
+          "header_equal": true,
+          "body_equal": true
+        },
+        {
+          "name": "JainFirst.Unconditional.ContinuationBreakingFrames.retainedPhysicalGeometry_matrix_firstJetBound",
+          "kind": "theorem",
+          "private": false,
+          "local": false,
+          "source_command": "theorem",
+          "old_line": 205,
+          "new_line": 206,
+          "header": "theorem retainedPhysicalGeometry_matrix_firstJetBound\n    {C : FixedSphereProductReadout j₀ j₁ u δ R}\n    (g : FixedSphereProductReadoutGeometry C) :\n    ∃ B ≥ (0 : ℝ), ∀ z ∈ Floer.closedStrip,\n      ‖fderivWithin ℝ (stripMap g.ambientFrame.matrix) Floer.closedStrip z‖ ≤ B",
+          "header_sha256": "7ba7ef57685c0afc63aedddda87081fc47538a35f524378ad338600c907f106c",
+          "header_equal": true,
+          "body_equal": true
+        },
+        {
+          "name": "JainFirst.Unconditional.ContinuationBreakingFrames.prescribedFrameGaugeFactFour",
+          "kind": "theorem",
+          "private": false,
+          "local": true,
+          "source_command": "instance",
+          "old_line": 234,
+          "new_line": 235,
+          "header": "local instance prescribedFrameGaugeFactFour : Fact ((1 : ℝ≥0∞) ≤ 4)",
+          "header_sha256": "83bf15ce460b0c7ef874b2913cf0557b9f177ade5bb1715630c4533e6ddf59ee",
+          "header_equal": true,
+          "body_equal": true
+        },
+        {
+          "name": "JainFirst.Unconditional.ContinuationBreakingFrames.exists_retained_to_prescribedTransport_completedEquivalences",
+          "kind": "theorem",
+          "private": false,
+          "local": false,
+          "source_command": "theorem",
+          "old_line": 240,
+          "new_line": 241,
+          "header": "theorem exists_retained_to_prescribedTransport_completedEquivalences\n    {A₀ : StripData form} {L₀ L₁ : Set (D → UnitSphere)}\n    {γ : C(ChordInterval, D → UnitSphere)}\n    {V : Type} [NormedAddCommGroup V] [NormedSpace ℝ V]\n    {coordinates : ChordFlowCoordinates A₀ L₀ L₁ γ V}\n    (flow : ChordRotationFlow coordinates)\n    {C : FixedSphereProductReadout j₀ j₁ u δ R}\n    (g : FixedSphereProductReadoutGeometry C)\n    (Tu : ∀ d, SphereStripTransport (stripSphereCoordinate (coordinates.straightC u.map) d))\n    (hTu : ∀ d, SphereStripCertifiedTails\n      (stripSphereCoordinate (coordinates.straightC u.map) d) (Tu d).matrix)\n    (hEnd : ContinuationStripFullEndJets u δ) (hδ : 0 ≤ δ) :\n    let F := (flow.prescribedPhysicalRotationField u.map Tu).ambientFrame\n    let Q := cobordismFixedBoundaryTracePlanes j₀ j₁ u.map F.frame u.atLower u.atUpper\n    ∃ (forward : StripFibreMap C.planes Q) (reverse : StripFibreMap Q C.planes)\n      (e : StripW1p δ C.planes 4 ≃L[ℝ] StripW1p δ Q 4)\n      (t : StripLp (E := D → R²) 4 ≃L[ℝ] StripLp (E := D → R²) 4),\n      forward.toFun = ambientFrameChange g.ambientFrame F ∧\n      reverse.toFun = ambientFrameChange F g.ambientFrame ∧\n      e.toContinuousLinearMap = forward.sourceMap δ 4 ∧\n      e.symm.toContinuousLinearMap = reverse.sourceMap δ 4 ∧\n      t.toContinuousLinearMap = forward.targetMap 4 ∧\n      t.symm.toContinuousLinearMap = reverse.targetMap 4 ∧\n      (∀ v : StripW1p δ C.planes 4, (e v).val =ᵐ[μStrip] fun z ↦\n        stripFibreJetField (ambientFrameChange g.ambientFrame F) z (v.val z)) ∧\n      (∀ f : StripLp (E := D → R²) 4, t f =ᵐ[μStrip] fun z ↦\n        ambientFrameChange g.ambientFrame F z (f z))",
+          "header_sha256": "29cc412308879226b0d6494461de9d4a52ab48b282a3e585f2acfa9b246dda3f",
+          "header_equal": true,
+          "body_equal": true
+        }
+      ],
+      "public": 5,
+      "private": 0,
+      "definition_bodies": 1,
+      "options": [
+        "set_option autoImplicit false",
+        "set_option backward.isDefEq.respectTransparency false",
+        "set_option maxHeartbeats 4800000"
+      ],
+      "options_unchanged": true,
+      "new_helper_count": 0
+    },
+    {
+      "path": "JainFirst/Pairwise/NativePrescribedTransportHamiltonianGauge.lean",
+      "old": {
+        "bytes": 15054,
+        "sha256": "1ea2441847edcb29205aa85480c499f2262dc6346beb09a4b284873024d52e7f",
+        "blob": "56e9883f8ea3e7bbd84c337c9dfb37bf7de84b48"
+      },
+      "new": {
+        "bytes": 15141,
+        "sha256": "b29677a2cad8dbef14df3805e65f87c8d2aa81b2ca3821bab237a4d2e8a7e7f2",
+        "blob": "fb757dccc4576f74440b4ef83c06dc9df50fcfcf"
+      },
+      "written_headers": [
+        {
+          "name": "JainFirst.Unconditional.ContinuationBreakingFrames.prescribedHamiltonianGaugeFactFour",
+          "kind": "theorem",
+          "private": false,
+          "local": true,
+          "source_command": "instance",
+          "old_line": 56,
+          "new_line": 56,
+          "header": "local instance prescribedHamiltonianGaugeFactFour : Fact ((1 : ℝ≥0∞) ≤ 4)",
+          "header_sha256": "fc24bc7893c01536466b8e9fd945734a2675d07e7874649e3fa8b8a8f1414dac",
+          "header_equal": true,
+          "body_equal": true
+        },
+        {
+          "name": "JainFirst.Unconditional.ContinuationBreakingFrames.shiftedPairResidual_zero_of_autonomousStrip",
+          "kind": "theorem",
+          "private": true,
+          "local": false,
+          "source_command": "theorem",
+          "old_line": 69,
+          "new_line": 69,
+          "header": "private theorem shiftedPairResidual_zero_of_autonomousStrip\n    (T : SpatialStripTube I (M := M) δ planes)\n    {A : StripData form} {K : ContinuationData form}\n    {L₀ L₁ : Set M} {input output : C(ChordInterval, M)}\n    (u : ContinuationStrip K (fun _ ↦ L₀) (fun _ ↦ L₁) input output)\n    (hK : K = ContinuationData.ofStripData A) (hmap : T.map 0 = u.map)\n    {z : Point} (hz : z ∈ Floer.openStrip) :\n    T.shiftedPairResidual (fun _ : Point ↦ (0 : E)) A z 0 = 0",
+          "header_sha256": "94b258e17f7b1dbf5babc9d9cfc24a44a1fb3f71c116ade6c915365be80b6cf3",
+          "header_equal": true,
+          "body_equal": true
+        },
+        {
+          "name": "JainFirst.Unconditional.ContinuationBreakingFrames.ambientFrameChange_eq_zeroTubeFrames",
+          "kind": "theorem",
+          "private": true,
+          "local": false,
+          "source_command": "theorem",
+          "old_line": 108,
+          "new_line": 109,
+          "header": "private theorem ambientFrameChange_eq_zeroTubeFrames\n    (F G : CobordismFixedBoundaryAmbientFrame i m)\n    (T : SpatialStripTube I (M := M) δ planes)\n    (T' : SpatialStripTube I (M := M) δ planes')\n    (hF : ∀ w v (h0 : (0 : E) ∈ ball 0 T.radius),\n      ((T.tube_frame w 0 h0).symm v : E) =\n        (F.frame (stripParameter w.1, chordParameter w.2) v : E))\n    (hG : ∀ w v (h0 : (0 : E) ∈ ball 0 T'.radius),\n      ((T'.tube_frame w 0 h0).symm v : E) =\n        (G.frame (stripParameter w.1, chordParameter w.2) v : E))\n    (z : Point) (h0 : (0 : E) ∈ ball 0 T.radius)\n    (h0' : (0 : E) ∈ ball 0 T'.radius) :\n    ambientFrameChange F G z =\n      (T'.tube_frame z 0 h0' : E ≃L[ℝ] E).toContinuousLinearMap.comp\n        (T.tube_frame z 0 h0 : E ≃L[ℝ] E).symm.toContinuousLinearMap",
+          "header_sha256": "a93e6b84f0d4e3a70b4db6614d9555274fef164ec4a754124e918851fd7cc20f",
+          "header_equal": true,
+          "body_equal": true
+        },
+        {
+          "name": "JainFirst.Unconditional.ContinuationBreakingFrames.exists_retained_to_prescribedTransport_hamiltonianGauge",
+          "kind": "theorem",
+          "private": false,
+          "local": false,
+          "source_command": "theorem",
+          "old_line": 159,
+          "new_line": 160,
+          "header": "theorem exists_retained_to_prescribedTransport_hamiltonianGauge\n    {A : StripData form} (hK : K = ContinuationData.ofStripData A)\n    (hσ : form.IsNondegenerate)\n    {A₀ : StripData form} {L₀ L₁ : Set (D → UnitSphere)}\n    {γ : C(ChordInterval, D → UnitSphere)}\n    {V : Type} [NormedAddCommGroup V] [NormedSpace ℝ V]\n    {coordinates : ChordFlowCoordinates A₀ L₀ L₁ γ V}\n    (flow : ChordRotationFlow coordinates)\n    {C : FixedSphereProductReadout j₀ j₁ u δ R}\n    (g : FixedSphereProductReadoutGeometry C)\n    (Tu : ∀ d, SphereStripTransport (stripSphereCoordinate (coordinates.straightC u.map) d))\n    (hTu : ∀ d, SphereStripCertifiedTails\n      (stripSphereCoordinate (coordinates.straightC u.map) d) (Tu d).matrix)\n    (hEnd : ContinuationStripFullEndJets u δ) (hδ : 0 ≤ δ) :\n    let F := (flow.prescribedPhysicalRotationField u.map Tu).ambientFrame\n    let Q := cobordismFixedBoundaryTracePlanes j₀ j₁ u.map F.frame u.atLower u.atUpper\n    ∃ (S : SpatialStripTube (sphereProductModel D) (M := D → UnitSphere) δ Q)\n      (forward : StripFibreMap C.planes Q) (reverse : StripFibreMap Q C.planes)\n      (e : StripW1p δ C.planes 4 ≃L[ℝ] StripW1p δ Q 4)\n      (t : StripLp (E := D → R²) 4 ≃L[ℝ] StripLp (E := D → R²) 4),\n      S.map 0 = u.map ∧\n      (∀ z v (h0 : (0 : D → R²) ∈ ball 0 S.radius),\n        ((S.tube_frame z 0 h0).symm v : D → R²) =\n          (F.frame (stripParameter z.1, chordParameter z.2) v : D → R²)) ∧\n      (∀ b s, S.map b (chordStart, s) = output s ∧\n        S.map b (chordFinish, s) = input s) ∧\n      (∀ b ∈ S.region, ∀ s,\n        S.map b (stripParameter s, chordStart) ∈ range j₀ ∧\n        S.map b (stripParameter s, chordFinish) ∈ range j₁) ∧\n      forward.toFun = ambientFrameChange g.ambientFrame F ∧\n      reverse.toFun = ambientFrameChange F g.ambientFrame ∧\n      e.toContinuousLinearMap = forward.sourceMap δ 4 ∧\n      e.symm.toContinuousLinearMap = reverse.sourceMap δ 4 ∧\n      t.toContinuousLinearMap = forward.targetMap 4 ∧\n      t.symm.toContinuousLinearMap = reverse.targetMap 4 ∧\n      (∀ z v, reverse.toFun z (forward.toFun z v) = v) ∧\n      (∀ z v, forward.toFun z (reverse.toFun z v) = v) ∧\n      (∀ v : StripW1p δ C.planes 4, (e v).val =ᵐ[μStrip] fun z ↦\n        stripFibreJetField forward.toFun z (v.val z)) ∧\n      (∀ f : StripLp (E := D → R²) 4, t f =ᵐ[μStrip] fun z ↦\n        forward.toFun z (f z)) ∧\n      (∀ z ∈ Floer.openStrip, ∀ j : (D → R²) × (D → R²) × (D → R²),\n        S.shiftedPairFirstJet A (fun _ : Point ↦ (0 : D → R²)) z\n            (stripFibreJetField forward.toFun z j) =\n          forward.toFun z\n            (C.tube.shiftedPairFirstJet A (fun _ : Point ↦ (0 : D → R²)) z j)) ∧\n      (∀ z ∈ Floer.openStrip, ∀ j : (D → R²) × (D → R²) × (D → R²),\n        C.tube.shiftedPairFirstJet A (fun _ : Point ↦ (0 : D → R²)) z\n            (stripFibreJetField reverse.toFun z j) =\n          reverse.toFun z\n            (S.shiftedPairFirstJet A (fun _ : Point ↦ (0 : D → R²)) z j))",
+          "header_sha256": "aed4c56802b65519ee4beb5659576b426330abac112af1ac327b17594a0948d3",
+          "header_equal": true,
+          "body_equal": false
+        }
+      ],
+      "public": 2,
+      "private": 2,
+      "definition_bodies": 0,
+      "options": [
+        "set_option autoImplicit false",
+        "set_option backward.isDefEq.respectTransparency false",
+        "set_option maxHeartbeats 4800000"
+      ],
+      "options_unchanged": true,
+      "new_helper_count": 0
+    },
+    {
+      "path": "JainFirst/Pairwise/NativePrescribedTransportNeckAlignment.lean",
+      "old": {
+        "bytes": 31157,
+        "sha256": "56bde0dd90ec38c026ab4588a92f61ac5b18df7a63c63df09cd6bbb96c88eb81",
+        "blob": "d3ff89aec625a1fc9d2294a830609b2c810a56ed"
+      },
+      "new": {
+        "bytes": 31171,
+        "sha256": "52ecb9b77bbb4b1e2e6654bad5d08a8ae562625cd79d3e077d82238747290b5d",
+        "blob": "dcbe77edcd54b62ebd6030cc013f5c52275be19a"
+      },
+      "written_headers": [
+        {
+          "name": "JainFirst.Unconditional.ContinuationBreakingFrames.exists_rotationReadout_normBounds",
+          "kind": "theorem",
+          "private": true,
+          "local": false,
+          "source_command": "theorem",
+          "old_line": 59,
+          "new_line": 60,
+          "header": "private theorem exists_rotationReadout_normBounds (p : D → UnitSphere) :\n    ∃ B : ℝ, 0 < B ∧ ∀ Ms ∈ rotationFamilies D, ∀ v : D → R²,\n      ‖RotationField.readMap p Ms v‖ ≤ B * ‖v‖ ∧\n        ‖v‖ ≤ B * ‖RotationField.readMap p Ms v‖",
+          "header_sha256": "4e907abf819fc36f87f5867f19561332a43162159ee35d6aaeb80306367b710e",
+          "header_equal": true,
+          "body_equal": true
+        },
+        {
+          "name": "JainFirst.Unconditional.ContinuationBreakingFrames.ambientAnchor_changes",
+          "kind": "theorem",
+          "private": true,
+          "local": false,
+          "source_command": "theorem",
+          "old_line": 103,
+          "new_line": 104,
+          "header": "private theorem ambientAnchor_changes\n    {m n : C(Square, D → UnitSphere)}\n    (F : CobordismFixedBoundaryAmbientFrame\n      (cobordismFixedBoundary_sphereProductInclusion D) m)\n    (G : CobordismFixedBoundaryAmbientFrame\n      (cobordismFixedBoundary_sphereProductInclusion D) n)\n    (q r : Square) (hpoint : m q = n r) :\n    let A := (cobordismFixedBoundary_smoothLeftInverse (F.matrix q)).comp (G.matrix r)\n    let B := (cobordismFixedBoundary_smoothLeftInverse (G.matrix r)).comp (F.matrix q)\n    (∀ v, F.matrix q (A v) = G.matrix r v) ∧\n      (∀ v, G.matrix r (B v) = F.matrix q v) ∧\n      (∀ v, B (A v) = v) ∧ (∀ v, A (B v) = v)",
+          "header_sha256": "532ca6f7dce19f4d0e4301dc90503f7d247888d7299d89456626da2ab0e150ef",
+          "header_equal": true,
+          "body_equal": true
+        },
+        {
+          "name": "JainFirst.Unconditional.ContinuationBreakingFrames.rotationReadout_change_leftFactor",
+          "kind": "theorem",
+          "private": true,
+          "local": false,
+          "source_command": "theorem",
+          "old_line": 159,
+          "new_line": 160,
+          "header": "private theorem rotationReadout_change_leftFactor\n    (p q : D → UnitSphere) (M₀ M A B : D → M₃)\n    (hM₀ : ∀ d, M₀ d ∈ SO₃) (C : (D → R²) →L[ℝ] (D → R²))\n    (hAnchor :\n      (RotationField.readMap p (fun d ↦ M₀ d * A d)).comp C =\n        RotationField.readMap q (fun d ↦ M₀ d * B d)) :\n    (RotationField.readMap p (fun d ↦ M d * A d)).comp C =\n      RotationField.readMap q (fun d ↦ M d * B d)",
+          "header_sha256": "80d02584ad778de01b27daf8e0d018fdf4a78b9d611bc18391149b8fdc256fbd",
+          "header_equal": true,
+          "body_equal": true
+        },
+        {
+          "name": "JainFirst.Unconditional.ContinuationBreakingFrames.prescribedPhysicalFrame_matrix_strip",
+          "kind": "theorem",
+          "private": true,
+          "local": false,
+          "source_command": "theorem",
+          "old_line": 199,
+          "new_line": 200,
+          "header": "private theorem prescribedPhysicalFrame_matrix_strip\n    (flow : ChordRotationFlow coordinates) (m : C(Square, D → UnitSphere))\n    (Tu : ∀ d, SphereStripTransport (stripSphereCoordinate (coordinates.straightC m) d))\n    {z : Point} (hz : z ∈ Floer.closedStrip) :\n    stripMap (flow.prescribedPhysicalRotationField m Tu).ambientFrame.matrix z =\n      RotationField.readMap (m (mid, mid)) (fun d ↦ flow.rot d z.2 *\n        stripMap (Tu d).matrix z * (flow.rot d (mid : ℝ))ᵀ)",
+          "header_sha256": "62ca83e2fed50cd14f2effc022bd64b2de708c456b8092e5da9951d4dde633c7",
+          "header_equal": true,
+          "body_equal": false
+        },
+        {
+          "name": "JainFirst.Unconditional.ContinuationBreakingFrames.NegativeCompactFrames.exists_prescribedTransport_neckAlignment",
+          "kind": "theorem",
+          "private": false,
+          "local": false,
+          "source_command": "theorem",
+          "old_line": 242,
+          "new_line": 243,
+          "header": "theorem exists_prescribedTransport_neckAlignment\n    (T : NegativeCompactFrames lowerBrane upperBrane δ coordinates w u) :\n    let U := (T.flow.prescribedPhysicalRotationField u.map T.spliced.Tu).ambientFrame\n    ∃ B : ℝ, 0 < B ∧ ∀ R (hR : T.start ≤ R),\n      let G := (T.spliced.field R (T.spliced_le R hR)).ambientFrame\n      let anchor : Point := (-R, (mid : ℝ))\n      ∃ toEndpoint toPreglue : (D → R²) →L[ℝ] (D → R²),\n        toEndpoint =\n          (cobordismFixedBoundary_smoothLeftInverse (U.matrix (mid, mid))).comp\n            (stripMap G.matrix anchor) ∧\n        toPreglue =\n          (cobordismFixedBoundary_smoothLeftInverse (stripMap G.matrix anchor)).comp\n            (U.matrix (mid, mid)) ∧\n        (∀ v, toPreglue (toEndpoint v) = v) ∧\n        (∀ v, toEndpoint (toPreglue v) = v) ∧\n        ‖toEndpoint‖ ≤ B ∧ ‖toPreglue‖ ≤ B ∧\n        (∀ z ∈ Floer.closedStrip, z.1 ≤ -(R / 2) - 1 →\n          (stripMap U.matrix (z + (R, 0))).comp toEndpoint = stripMap G.matrix z ∧\n          (stripMap G.matrix z).comp toPreglue = stripMap U.matrix (z + (R, 0))) ∧\n        (∀ z ∈ Floer.openStrip, z.1 < -(R / 2) - 1 →\n          ((fun q : Point ↦ stripMap G.matrix q) =ᶠ[𝓝 z]\n            fun q ↦ (stripMap U.matrix (q + (R, 0))).comp toEndpoint) ∧\n          fderiv ℝ (fun q : Point ↦ stripMap G.matrix q) z =\n            fderiv ℝ (fun q : Point ↦\n              (stripMap U.matrix (q + (R, 0))).comp toEndpoint) z ∧\n          ((fun q : Point ↦ stripMap U.matrix (q + (R, 0))) =ᶠ[𝓝 z]\n            fun q ↦ (stripMap G.matrix q).comp toPreglue) ∧\n          fderiv ℝ (fun q : Point ↦ stripMap U.matrix (q + (R, 0))) z =\n            fderiv ℝ (fun q : Point ↦ (stripMap G.matrix q).comp toPreglue) z)",
+          "header_sha256": "17655da9dc08d77c4d2e180a8e55a09ab71cf38901ab13e938978a3245266da2",
+          "header_equal": true,
+          "body_equal": false
+        },
+        {
+          "name": "JainFirst.Unconditional.ContinuationBreakingFrames.PositiveCompactFrames.exists_prescribedTransport_neckAlignment",
+          "kind": "theorem",
+          "private": false,
+          "local": false,
+          "source_command": "theorem",
+          "old_line": 423,
+          "new_line": 423,
+          "header": "theorem exists_prescribedTransport_neckAlignment\n    (T : PositiveCompactFrames lowerBrane upperBrane δ coordinates w u) :\n    let U := (T.flow.prescribedPhysicalRotationField u.map T.spliced.Tu).ambientFrame\n    ∃ B : ℝ, 0 < B ∧ ∀ R (hR : T.start ≤ R),\n      let G := (T.spliced.field R (T.spliced_le R hR)).ambientFrame\n      let anchor : Point := (R, (mid : ℝ))\n      ∃ toEndpoint toPreglue : (D → R²) →L[ℝ] (D → R²),\n        toEndpoint =\n          (cobordismFixedBoundary_smoothLeftInverse (U.matrix (mid, mid))).comp\n            (stripMap G.matrix anchor) ∧\n        toPreglue =\n          (cobordismFixedBoundary_smoothLeftInverse (stripMap G.matrix anchor)).comp\n            (U.matrix (mid, mid)) ∧\n        (∀ v, toPreglue (toEndpoint v) = v) ∧\n        (∀ v, toEndpoint (toPreglue v) = v) ∧\n        ‖toEndpoint‖ ≤ B ∧ ‖toPreglue‖ ≤ B ∧\n        (∀ z ∈ Floer.closedStrip, R / 2 + 1 ≤ z.1 →\n          (stripMap U.matrix (z + (-R, 0))).comp toEndpoint = stripMap G.matrix z ∧\n          (stripMap G.matrix z).comp toPreglue = stripMap U.matrix (z + (-R, 0))) ∧\n        (∀ z ∈ Floer.openStrip, R / 2 + 1 < z.1 →\n          ((fun q : Point ↦ stripMap G.matrix q) =ᶠ[𝓝 z]\n            fun q ↦ (stripMap U.matrix (q + (-R, 0))).comp toEndpoint) ∧\n          fderiv ℝ (fun q : Point ↦ stripMap G.matrix q) z =\n            fderiv ℝ (fun q : Point ↦\n              (stripMap U.matrix (q + (-R, 0))).comp toEndpoint) z ∧\n          ((fun q : Point ↦ stripMap U.matrix (q + (-R, 0))) =ᶠ[𝓝 z]\n            fun q ↦ (stripMap G.matrix q).comp toPreglue) ∧\n          fderiv ℝ (fun q : Point ↦ stripMap U.matrix (q + (-R, 0))) z =\n            fderiv ℝ (fun q : Point ↦ (stripMap G.matrix q).comp toPreglue) z)",
+          "header_sha256": "828f792348cbd77b98a42f98c8d17c239801f5720ea791e0527e7738d03429f4",
+          "header_equal": true,
+          "body_equal": false
+        }
+      ],
+      "public": 2,
+      "private": 4,
+      "definition_bodies": 0,
+      "options": [
+        "set_option autoImplicit false",
+        "set_option backward.isDefEq.respectTransparency false",
+        "set_option maxHeartbeats 4800000"
+      ],
+      "options_unchanged": true,
+      "new_helper_count": 0
+    }
+  ]
+}
