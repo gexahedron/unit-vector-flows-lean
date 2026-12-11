@@ -74,13 +74,13 @@ theorem component_cuts_gauge_transport
     intro x
     have h := congrArg G.symm (DFunLike.congr_fun hSource (G x))
     simpa only [sum_apply, ContinuousLinearMap.comp_apply,
-      ContinuousLinearMap.id_apply, map_sum,
+      ContinuousLinearMap.id_apply, ContinuousLinearEquiv.coe_coe, map_sum,
       ContinuousLinearEquiv.symm_apply_apply] using h
   · apply ContinuousLinearMap.ext
     intro y
     have h := congrArg T.symm (DFunLike.congr_fun hTarget (T y))
     simpa only [sum_apply, ContinuousLinearMap.comp_apply,
-      ContinuousLinearMap.id_apply, map_sum,
+      ContinuousLinearMap.id_apply, ContinuousLinearEquiv.coe_coe, map_sum,
       ContinuousLinearEquiv.symm_apply_apply] using h
   · apply ContinuousLinearMap.ext
     intro x
@@ -121,12 +121,22 @@ theorem native_component_cut_gauge_norms
     ‖G.symm.toContinuousLinearMap‖ ≤ Real.exp |δ| * (1 + |δ|) ∧
     ‖T.toContinuousLinearMap‖ ≤ Real.exp |δ| ∧
     ‖T.symm.toContinuousLinearMap‖ ≤ Real.exp |δ| := by
+  have hSourceInverse :
+      (stripWeightGauge δ 0 P p).symm.toContinuousLinearMap =
+        (stripWeightGauge 0 δ P p).toContinuousLinearMap := by
+    simp only [stripWeightGauge, ContinuousLinearEquiv.symm_equivOfInverse,
+      ContinuousLinearEquiv.toContinuousLinearMap_equivOfInverse]
+  have hTargetInverse :
+      (stripWeightTargetGauge (V := V) δ p).symm.toContinuousLinearMap =
+        (stripWeightTargetGauge (V := V) (-δ) p).toContinuousLinearMap := by
+    simp only [stripWeightTargetGauge, ContinuousLinearEquiv.symm_equivOfInverse,
+      ContinuousLinearEquiv.toContinuousLinearMap_equivOfInverse]
   refine ⟨?_, ?_, ?_, ?_⟩
   · simpa only [sub_zero] using norm_stripWeightGauge_le δ 0 P p
-  · change ‖(stripWeightGauge 0 δ P p).toContinuousLinearMap‖ ≤ _
+  · rw [hSourceInverse]
     simpa only [zero_sub, abs_neg] using norm_stripWeightGauge_le 0 δ P p
   · exact norm_stripWeightTargetGauge_le δ p
-  · change ‖(stripWeightTargetGauge (V := V) (-δ) p).toContinuousLinearMap‖ ≤ _
+  · rw [hTargetInverse]
     simpa only [abs_neg] using norm_stripWeightTargetGauge_le (-δ) p
 
 /-- The same selected weight and the actual complete strip symbol transport

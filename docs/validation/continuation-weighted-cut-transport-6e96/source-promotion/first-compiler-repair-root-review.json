@@ -1,0 +1,74 @@
+{
+  "schema": "independent-source-repair-review-v1",
+  "action": "continuation-maps--breaking-sliced-inverse",
+  "issue": 213,
+  "reviewer": "root",
+  "reviewed_at_utc": "2026-12-11T02:06:38Z",
+  "status": "independent source review passed; fresh compiler acceptance remains pending",
+  "original": {
+    "source_commit": "149b44b22a8c193e6ac89172ef0ad721695f3cbd",
+    "tree": "d7c07cbdf1bd6581a2d46212ef8df11b117115d7",
+    "owner_sha256": "5dcd1368c9c342c6c821bd5047d325f41c2f9552a0fbbc3e39f3ad6c2e4a8cdd",
+    "owner_bytes": 9508,
+    "controller": "80ef6e787c4f13f70af95a9ac8253f65403867e6",
+    "run": 48688912782,
+    "attempt": 1,
+    "job": 149658905875,
+    "job_log": {
+      "bytes": 141941,
+      "sha256": "fa41f371db35c6d18349834f64bbe549eb5a1f61fcd57ae8efd190a7d25bd14d"
+    },
+    "incremental_log": {
+      "bytes": 3145,
+      "sha256": "8f9c0af81d82409d39f2a3a6f1b40d96135f3d4f5b6fc97a7e1e9a108df828e8"
+    }
+  },
+  "proposal": {
+    "commit": "811f1bda9e19d95790a8fb851beed3c0e8192ba5",
+    "tree": "729c15f60262e6a798cc104666096494bb35c4c7",
+    "owner": "JainFirst/Unconditional/ContinuationBreakingSlicedInverse/GaugeTransport.lean",
+    "owner_blob": "b735b9f79d40b63d85d2f26815caaec1d36cec27",
+    "owner_bytes": 10075,
+    "owner_sha256": "22c709019ead6447c8f8338f3932cffe67804ecdb08c694838d371a2a04097b3"
+  },
+  "review": {
+    "full_source_read": true,
+    "author_report_and_delta_read": true,
+    "original_full_job_hash_reproduced": true,
+    "original_incremental_reproduced_and_read": true,
+    "exact_forward_substitution": true,
+    "exact_reverse_substitution": true,
+    "all_three_public_headers_imports_options_unchanged": true,
+    "final_native_application_unchanged": true,
+    "partition_repair": "ContinuousLinearEquiv.coe_coe normalizes the original continuous-linear-map application; the pointwise partition proof is unchanged.",
+    "norm_repair": "Two explicit equalities from equivOfInverse/symm/toContinuousLinearMap replace the inverse-gauge definitional changes. Existing forward norm estimates and all four exponential factors remain exact.",
+    "scope": "Same original components, Q, weight, trace planes, operators and defect hypotheses. No new hypothesis, private declaration, sorry, axiom, or compiler budget.",
+    "limitation": "Original kernel memory failure was attributed to the whole norm theorem. The new controlled compiler run, not this source review, must establish resolution."
+  },
+  "primary_api_checks": [
+    {
+      "path": "JainFirst/Native/BlockF2WeightGauge.lean",
+      "bytes": 20703,
+      "sha256": "a79358d0a9bbb45e59c41417e550f826b61971c4242a09131fbb0ab5034e4df4",
+      "checked": "Both actual gauge definitions use equivOfInverse with precisely reversed weights or negated target exponent."
+    },
+    {
+      "path": ".lake/packages/mathlib/Mathlib/Topology/Algebra/Module/Equiv/Basic.lean",
+      "bytes": 36717,
+      "sha256": "5ea242bbdfe0b5947303815c18e18cd4f1e0eae0e4b0f8192c8e241c0613172b",
+      "checked": "Exact coe_coe, symm_equivOfInverse and toContinuousLinearMap_equivOfInverse headers and proofs."
+    }
+  ],
+  "unchanged_validation": {
+    "fresh_roots": 2,
+    "manifest_sha256": "d7129bc8728ba8f5be8e38310dfd5371015c18f96eb61dd436d0af45371807b9",
+    "audit_sha256": "66f861ce98d3216b51587cc5abbe7abe2a6edaa17e7075706ae544531d0b9622",
+    "parser_sha256": "7ba580fdab5b56abd19b20430db463068d6c53a8875035bee9c1510cf6267049",
+    "comparison_base": "5cdc32f0f225d0a49e8c075f48a25482bbd55143",
+    "donor_artifact": 16469090517,
+    "donor_zip_sha256": "93cb177aaa7436a1eb094a774c7b5a8e15aa105b750cca21ec356e12df3edf9d",
+    "donor_tar_sha256": "44eb4bb306532ad5fed1655e935add524f2c06141063df7ec8ed5acd1d6adacf",
+    "fresh_run_pending": true
+  },
+  "full_action_status": "Open; no blueprint status reduction or complete sliced-inverse claim"
+}
