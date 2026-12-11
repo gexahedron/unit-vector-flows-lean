@@ -56,7 +56,9 @@ theorem original_disc_physical_normalizations
     (nodes : RetainedOriginalTrineDiscCarrier F aL → ℝ) :
     (∀ (c : RetainedOriginalTrineDiscCarrier F aL) (a : Pos),
       Surjective (trineNormalization W hεL hπ c.1 c.2.1 c.2.2 (nodes c) a) ∧
-      IsClosed (trineNormalizationKernel W hεL hπ c.1 c.2.1 c.2.2 (nodes c) a : Set _)) ∧
+      IsClosed (↑(trineNormalizationKernel W hεL hπ c.1 c.2.1 c.2.2 (nodes c) a) :
+        Set (FaceConformalW1p c.2.1 (nodes c) a.val δ
+          (W.trineMeasured c.1 c.2.1 c.2.2 (nodes c) a.val a.property).native.chart.planes))) ∧
     (∀ (c : RetainedOriginalTrineDiscCarrier F aL) (a₀ : Pos),
       Continuous (trineTransportedNormalization W hεL hπ c.1 c.2.1 c.2.2 (nodes c) hδ a₀) ∧
       TrineNormalizationKernelsContinuous W hεL hπ c.1 c.2.1 c.2.2 (nodes c) hδ a₀) ∧
