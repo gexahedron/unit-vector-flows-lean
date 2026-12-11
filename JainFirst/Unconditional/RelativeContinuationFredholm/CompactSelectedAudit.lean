@@ -2,7 +2,7 @@ module
 
 public import JainFirst.Unconditional.RelativeContinuationFredholm.CompactSelected
 import all JainFirst.Unconditional.RelativeContinuationFredholm.CompactSelected
-import all JainFirst.Unconditional.RelativeContinuationFredholm.RawSectionAudit
+meta import all JainFirst.Unconditional.RelativeContinuationFredholm.RawSectionAudit
 import Lean
 
 /-!

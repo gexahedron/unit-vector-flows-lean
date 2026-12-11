@@ -32,7 +32,7 @@ public import JainFirst.Pairwise.NativeRelativeContinuationSectionCompactOperato
 import all JainFirst.Pairwise.NativeRelativeContinuationSectionCompactOperatorCoefficients
 public import JainFirst.Unconditional.RelativeContinuationFredholm.Compact
 import all JainFirst.Unconditional.RelativeContinuationFredholm.Compact
-import all JainFirst.Unconditional.RelativeContinuationFredholm.RawSectionAudit
+meta import all JainFirst.Unconditional.RelativeContinuationFredholm.RawSectionAudit
 import Lean
 
 /-! Exhaustive actual-origin audit, including unchanged reused compact
