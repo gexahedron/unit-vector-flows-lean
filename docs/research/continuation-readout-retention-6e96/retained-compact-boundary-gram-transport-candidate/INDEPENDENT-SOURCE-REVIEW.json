@@ -1,0 +1,407 @@
+{
+  "schema": "independent-boundary-gram-transport-source-review/v1",
+  "verdict": "PASS_CORRECTED_SOURCE_AND_PRIMARY_APIS",
+  "reviewer": "compile_monitor, independent of witness_geometry author",
+  "action": {
+    "name": "continuation-maps--breaking-sliced-inverse",
+    "issue": 213,
+    "status": "Open"
+  },
+  "candidate": {
+    "commit": "9e03d110c979dfa9535eefd40d9b8c1e9134cd01",
+    "tree": "f3c553d4fc82b93e7f7853b46846d89f4764fda8",
+    "parent": "68917e2b5625d4b1829309235d5e7797572181b8",
+    "initial_candidate_parent": "6eb215129527d518b4fab03dae961290b3617b40",
+    "logical_source": "JainFirst/Pairwise/NativeRetainedCompactBoundaryGramTransport.lean",
+    "source": {
+      "path": "docs/research/continuation-readout-retention-6e96/retained-compact-boundary-gram-transport-candidate/JainFirst/Pairwise/NativeRetainedCompactBoundaryGramTransport.lean",
+      "bytes": 18958,
+      "sha256": "62fabd4479ab0d2e239a7f7983b930a5569a2c81962300e69436b41e50e0ae88",
+      "git_blob": "37fd6e12ba9278cac9070a2766cbf4b467ef53e0"
+    }
+  },
+  "review_scope": {
+    "entire_18915_byte_initial_source_read": true,
+    "exact_43_byte_successor_insertion_read": true,
+    "all_ten_written_declarations_and_proofs_read": true,
+    "all_governing_contexts_read": true,
+    "all_four_successor_files_full_readback_and_hash_checked": true,
+    "complete_git_deltas_and_parents_checked": true,
+    "primary_sources_full_bytes_rehashed": true,
+    "inspection_scopes_recorded_below": true,
+    "Lean_or_native_execution": false,
+    "actual_emitted_type_or_origin_acceptance": false,
+    "no_compiler_receipt_or_timeout_claim": true,
+    "no_source_edit": true,
+    "no_workflow_or_controller_mutation": true
+  },
+  "written_inventory": {
+    "public_mathematical_theorems": 3,
+    "public_named_local_Prop_instances": 1,
+    "public_total": 4,
+    "private_theorems": 6,
+    "definitions": 0,
+    "proof_local_instance_sites": 4,
+    "actual_generated_origins": null,
+    "public_names": [
+      "JainFirst.Pairwise.NativeRelativeContinuationSection.retainedGramTraceExponent",
+      "JainFirst.Pairwise.NativeRelativeContinuationSection.retainedCompactGramChange_apply_eq_native_closed",
+      "JainFirst.Pairwise.NativeRelativeContinuationSection.retainedCompact_tubeFrame_mem_iff_originalTangent",
+      "JainFirst.Pairwise.NativeRelativeContinuationSection.retainedCompactGramChange_original_boundary_mapsTo"
+    ],
+    "private_names": [
+      "JainFirst.Pairwise.NativeRelativeContinuationSection.retained_trace_vertical_closed",
+      "JainFirst.Pairwise.NativeRelativeContinuationSection.retained_trace_reader_closed",
+      "JainFirst.Pairwise.NativeRelativeContinuationSection.retained_trace_zero_frame",
+      "JainFirst.Pairwise.NativeRelativeContinuationSection.retained_trace_tube_side_mem",
+      "JainFirst.Pairwise.NativeRelativeContinuationSection.retained_trace_comap_finrank",
+      "JainFirst.Pairwise.NativeRelativeContinuationSection.retained_trace_zero_tangent"
+    ],
+    "Fact_kind_reason": "The named local Fact instance has a Prop-valued type, so it must be included as a theorem contract in a future audit. Local registration does not make its declaration private.",
+    "audit_requirement": "A future inventory must retain all four public heads, six explicit private helper heads, and all actual generated origins and their stored-body/closed/safety/axiom checks. No generated total is predicted."
+  },
+  "prospective_refinement": {
+    "classification": "Independent API review, not an observed compiler diagnostic.",
+    "baseline": {
+      "bytes": 18915,
+      "sha256": "441652bbdd5ea019c266f77a858487730b8af871e274c5bb0bb89c0094b3b851",
+      "git_blob": "9f543b49113f7be09cf190bb6c92ccfb9810b618"
+    },
+    "exact_edit": "One explicit ProperSpace (F × (Point →L[ℝ] F)) class binder after the generic F variable command.",
+    "UTF8_added_bytes": 43,
+    "transform_groups": 1,
+    "transform_positions": 1,
+    "V8_UTF16_position": 13136,
+    "whole_forward_and_position_bound_inverse_pass": true,
+    "all_ten_written_headers_and_bodies_identical": true,
+    "imports_options_and_remaining_source_bytes_identical": true,
+    "primary_reason": "Interfaces declares the feature-jet ProperSpace class before FramedSectionAt. Its section_eq field uses SpatialStripTube.spatialSection, which invokes the completed stripSpatialSection multiplier under the background ProperSpace instance. Generic F in the initial source had only normed-group and normed-space assumptions, so the existing structural interface requirement is now explicit.",
+    "scope_limit": "This changes the automatically included instance telescope where generic W is formed. No previously compiled or emitted type identity is claimed. It supplies no plane transport, geometric identity, inverse bound, Fredholm property or desired conclusion."
+  },
+  "mathematical_review": {
+    "closed_strip_fibre_differentiation": {
+      "verdict": "PASS",
+      "reasoning": [
+        "At a fixed closed-strip point, composing tube_smooth with the constant source and identity fibre map gives smoothness on the open original fibre ball.",
+        "This yields an ordinary derivative in the fibre at the actual x, even when the fixed source lies on the lower or upper boundary. The argument never infers smoothness in a source neighborhood extending beyond the strip.",
+        "The sphere-product inclusion chain rule and the actual tube_frame_symm identity identify the vertical ambient differential with the inclusion differential composed with the inverse native frame.",
+        "The inclusion immersion and native frame bijection imply injectivity of that vertical map. The existing Gram left-inverse identity therefore reads exactly the original tube frame on actual tangent vectors."
+      ]
+    },
+    "closed_gram_identity": {
+      "theorem": "retainedCompactGramChange_apply_eq_native_closed",
+      "verdict": "PASS",
+      "reasoning": [
+        "The literal Gram map is the first ambient vertical reader composed with the second ambient vertical map.",
+        "The supplied equality of physical points allows both inclusion derivatives to be evaluated at the same target point.",
+        "The resulting expression is precisely F0 composed with F1 inverse at the displayed states. Neither state is replaced by zero in this general theorem.",
+        "The same formula can be used with the tube arguments interchanged; no unproved equality between ambient extensions or independent frame choices is introduced."
+      ]
+    },
+    "original_nonzero_state_tangent": {
+      "theorem": "retainedCompact_tubeFrame_mem_iff_originalTangent",
+      "verdict": "PASS",
+      "reasoning": [
+        "The original geometry record identifies C.planes with the literal compact trace-plane comaps and identifies C.tube.compactTube with the original physical compact tube.",
+        "Original radius membership implies physical compact radius membership through g.tube_radius_le_compact.",
+        "Each of the two complete compactTube fibre-exactness theorems sends every original plane vector in that ball into the corresponding original embedding brane. This is valid at the actual recovered nonzero fibre point and on its nearby plane vectors.",
+        "The trace plane has the exact finrank of the original embedding model: comap by the original frame equivalence becomes a map by its inverse; that preserves dimension, while injectivity of the embedding derivative identifies its range dimension with the original model dimension.",
+        "No ambient-dimension or half-dimensional tangent conclusion is assumed. The proof uses the exact lower or upper embedding model dimension required by spatialFiberBoundary_tangentAt.",
+        "At the actual x, the fibre derivative is the inverse of the original tube frame. The production nonlinear fibre-boundary theorem combines smoothness, full plane-neighborhood image containment, exact dimension and this invertible derivative to give both directions of tangent membership.",
+        "The point is C.tube.tube((s, side), x), not the centre, a separately completed state or an independently selected brane point."
+      ]
+    },
+    "current_zero_state_tangent": {
+      "helper": "retained_trace_zero_tangent",
+      "verdict": "PASS",
+      "reasoning": [
+        "The supplied actual W.lower_tangent/W.upper_tangent fields apply at its zero smooth-core state using W.tube.zero_mem_core.",
+        "frame_eq_tubeFrame and zero linear-reader values identify the current frame with its actual tube frame at zero.",
+        "This zero is the current W centre only; the original C fibre state remains the supplied recovered xi throughout the subsequent comparison."
+      ]
+    },
+    "both_boundary_maps": {
+      "theorem": "retainedCompactGramChange_original_boundary_mapsTo",
+      "verdict": "PASS",
+      "reasoning": [
+        "The original input plane is C.planes side (s+shift); the current output plane is W.planes side s. The source shift and side coordinate are kept literally in every formula.",
+        "The supplied hPoint and the exact current zero-state stripMap/tube equality establish a single common physical point.",
+        "The supplied hBrane identifies the entire current BraneData record with the original embedding-brane record. It is not merely equality of supports.",
+        "The closed Gram identity gives M=F0 composed with F1 inverse and N=F1 composed with F0 inverse, with F1 evaluated at the recovered xi and original shifted source.",
+        "For M, apply the original tangent equivalence to F1 inverse of an original plane vector, then the current tangent equivalence to obtain current-plane membership.",
+        "For N, apply the current tangent equivalence to F0 inverse of a current plane vector, then the original tangent equivalence to obtain original-plane membership.",
+        "The two input memberships reduce through the exact frame inverse identities. Neither MapsTo conclusion nor a tangent equality is an assumption."
+      ]
+    }
+  },
+  "same_data_and_limits": {
+    "preserved": [
+      "Original C and g, physical compact tube, radius, lower and upper embeddings and full brane records.",
+      "Original weight delta and literal longitudinal source shift.",
+      "Supplied current W and Acoeff, with its actual frame/tube and full lower/upper BraneData.",
+      "Supplied recovered xi at its actual nonzero state; no recovery Q is selected or changed."
+    ],
+    "genuine_inputs": [
+      "Recovered xi is inside the original radius and belongs to the original side plane.",
+      "Original recovered tube point equals the current zero-state physical point.",
+      "The full current brane record at the current source equals the original embedding-brane record."
+    ],
+    "not_established": [
+      "The pointwise theorem does not automatically supply those inputs for an arbitrary generic NegativeCompactFrames or PositiveCompactFrames choice.",
+      "A signed attachment must derive the full-record identity from its actual original factory and obtain the same physical-point equality and trace membership from the retained native recovery certificate.",
+      "No Hamiltonian is set to zero, and no height specialization is used. The tangent/Gram law is independent of the Hamiltonian.",
+      "No bound on M, N, their source derivatives or completed multiplication operators is proved here.",
+      "No cutoff transport, current-neck parametrix, inverse, phase, index or full action closure is claimed."
+    ]
+  },
+  "primary_sources": [
+    {
+      "ref": "dbff243b168ee8f94f9964bcc8647b0c804b9418",
+      "path": "JainFirst/Floer/V4/PairExistence/SpatialStripTube.lean",
+      "bytes": 14977,
+      "sha256": "4d3d9dc8686dd10add936f375756df464f1676b1bb9415f614706462e57e8828",
+      "git_blob": "619b8a8ad66453c57fb04cebc3b494ed4be683e9",
+      "inspection": "Full fixed-fibre smoothness/derivative, zero/core and frame/tube interface read.",
+      "independent_inspection": "Complete SpatialStripTube source: tube_smooth, compactTube_pullback, tube_frame_symm, zero_mem_core, zero_mem_region, stripMap_eq_tube and frame_eq_tubeFrame.",
+      "full_readback_bytes_SHA256_Git_blob_match": true
+    },
+    {
+      "ref": "dbff243b168ee8f94f9964bcc8647b0c804b9418",
+      "path": "JainFirst/Floer/V4/PairExistence/SpatialFiberBoundary.lean",
+      "bytes": 4855,
+      "sha256": "0881fc2983500e20a33e35e8b3f4376b1b98e0799307d930515021f15dbac8df",
+      "git_blob": "a22d9f777690253265047611ecdd575d721d15d5",
+      "inspection": "Whole proof read; exact tangent criterion from fibre preservation, embedding, inverse derivative and dimensions.",
+      "independent_inspection": "Complete spatialFiberBoundary_tangentAt statement and proof, including tangent inclusion, equal finrank and injective fibre derivative.",
+      "full_readback_bytes_SHA256_Git_blob_match": true
+    },
+    {
+      "ref": "fd7de272e7e20f8bd347d5351bfbd9f3ec712a64",
+      "path": "JainFirst/Pairwise/CobordismFixedBoundaryOriginalSideTangents.lean",
+      "bytes": 6959,
+      "sha256": "29d776c798ffded536db651daecf1a2330fb3cd8638202a3d6954c39864a6601",
+      "git_blob": "d009a4d446dc63393b93cb25658a688db277fb77",
+      "inspection": "Whole owner read; full embedding-brane definition and exact comap finite-rank proof reused.",
+      "independent_inspection": "Complete original side-tangent source, especially actual embeddingBrane record and the exact same comap-finrank argument.",
+      "full_readback_bytes_SHA256_Git_blob_match": true
+    },
+    {
+      "ref": "dbff243b168ee8f94f9964bcc8647b0c804b9418",
+      "path": "JainFirst/Pairwise/CobordismFixedBoundaryNativeTube.lean",
+      "bytes": 13032,
+      "sha256": "5a5777076b6d13ce4ff788d11e827ab21ed33ae6dd45dca9b22d265b3b61d23b",
+      "git_blob": "c122488d5def30bbe8be90acdf1f65d2f3c32dfc",
+      "inspection": "Exact trace-plane definition and original compact/native tube construction inspected.",
+      "independent_inspection": "Complete native compact tube source: original trace-plane comaps and physical native tube construction.",
+      "full_readback_bytes_SHA256_Git_blob_match": true
+    },
+    {
+      "ref": "dbff243b168ee8f94f9964bcc8647b0c804b9418",
+      "path": "JainFirst/Unconditional/ContinuationBreakingFrames/UniformSections.lean",
+      "bytes": 29643,
+      "sha256": "01b9745c989c9a21e51fb61f9fc04b987486c8302b93e87399a30456a5eb55e1",
+      "git_blob": "2fdbd8f7792b646e1b27fdd8a7fa99f9d3bd10ec",
+      "inspection": "Both complete compactTube_lower_fibre/upper_fibre proofs and relevant declaration context read.",
+      "independent_inspection": "Full governing Fibres context and both complete compactTube_lower_fibre and compactTube_upper_fibre proofs.",
+      "full_readback_bytes_SHA256_Git_blob_match": true
+    },
+    {
+      "ref": "dbff243b168ee8f94f9964bcc8647b0c804b9418",
+      "path": "JainFirst/Unconditional/ContinuationBreakingFrames/Interfaces.lean",
+      "bytes": 38746,
+      "sha256": "04f4bdb0a04c9dc6ab9d2c74dd3386af1197c75d10a0d850a31817c57d85aeee",
+      "git_blob": "211f77a8006aa61664a9e69bfe470d4b260bb789",
+      "inspection": "Complete FixedCoefficients and FramedSectionAt fields, especially full brane lower/upper tangent contracts, read.",
+      "independent_inspection": "Complete FixedCoefficients and FramedSectionAt fields and governing class context, including section_eq and lower/upper_tangent.",
+      "full_readback_bytes_SHA256_Git_blob_match": true
+    },
+    {
+      "ref": "fd7de272e7e20f8bd347d5351bfbd9f3ec712a64",
+      "path": "JainFirst/Pairwise/NativeRelativeContinuationSectionCompactGeometryAttachment.lean",
+      "bytes": 7893,
+      "sha256": "8d8a44894994536396eac2f60df95c746ba53e25a24aeb54a121d82916f97fb8",
+      "git_blob": "c9c6a99748abd52a4d998de4aa0937ef2f610521",
+      "inspection": "Full geometry field contract read; original plane, physical tube and radius identifications retained.",
+      "independent_inspection": "Complete original geometry attachment contract, physical compact tube/radius equality and original plane equality.",
+      "full_readback_bytes_SHA256_Git_blob_match": true
+    },
+    {
+      "ref": "fd7de272e7e20f8bd347d5351bfbd9f3ec712a64",
+      "path": "JainFirst/Pairwise/NativeRelativeContinuationSectionCompactReadout.lean",
+      "bytes": 15873,
+      "sha256": "ce97ac475f3778e750e657421ac54a3afa0a863ffa35b69ff8bbf9668f7eb619",
+      "git_blob": "de1fea7715af8b45fe6160f69f54ab747bbf17f9",
+      "inspection": "Original readout/tube and geometry interface inspected.",
+      "independent_inspection": "Full FixedSphereProductReadout governing context and record, retaining original tube, planes, map and tangent fields.",
+      "full_readback_bytes_SHA256_Git_blob_match": true
+    },
+    {
+      "ref": "dbff243b168ee8f94f9964bcc8647b0c804b9418",
+      "path": "JainFirst/NativeInterface/V2/Data.lean",
+      "bytes": 3066,
+      "sha256": "3c18f7601d9a994607d2cec7db4dd2cc8b338a4b9569d99d261f78baa97e9df4",
+      "git_blob": "892debbd5d2d239c59f8b0adb28b7dbc04dc31dc",
+      "inspection": "Whole record/support/tangent/TangentAt definitions read; no inference of tangent equality from support equality.",
+      "independent_inspection": "Complete BraneData definitions, support, differential tangent and TangentAt equality transport.",
+      "full_readback_bytes_SHA256_Git_blob_match": true
+    },
+    {
+      "ref": "dbff243b168ee8f94f9964bcc8647b0c804b9418",
+      "path": "JainFirst/Floer/V4/PairExistence/SpatialTubeAmbientPairJet.lean",
+      "bytes": 11788,
+      "sha256": "b6e60d610426ebe7ffc6f982475ad42aae7d3863c2d92b160b7948f73225b7fd",
+      "git_blob": "0dd337136e037bb0bae426d15124466a82bcb4c9",
+      "inspection": "Whole vertical/reader identities and their actual open-strip scopes read.",
+      "independent_inspection": "Complete spatial ambient pair-jet source: vertical chain rule and Gram reader with its original open-strip limitation.",
+      "full_readback_bytes_SHA256_Git_blob_match": true
+    },
+    {
+      "ref": "b8afca4a728ee79202cc48868b0498dc0b0042ab",
+      "path": "docs/research/continuation-readout-retention-6e96/retained-compact-regional-audit-candidate/source/JainFirst/Pairwise/NativeRetainedCompactOffCentreCovariance.lean",
+      "bytes": 31054,
+      "sha256": "fe1ed7f6f583e3eaf814bac2034e5e858ca66b700699e4a578d772427113874e",
+      "git_blob": "d8409f2290eabf529430a34bd3dc673112156908",
+      "inspection": "Actual Gram definition and complete compatibility proof read; new law extends its pointwise interpretation to boundary by fibrewise differentiation.",
+      "independent_inspection": "Actual retainedCompactGramChange definition, governing contexts and complete original open-strip compatibility proof.",
+      "full_readback_bytes_SHA256_Git_blob_match": true
+    },
+    {
+      "ref": "fd7de272e7e20f8bd347d5351bfbd9f3ec712a64",
+      "path": "JainFirst/Floer/StripDomain.lean",
+      "bytes": 2554,
+      "sha256": "838141116f23eb85b7ba97d6c3c346008fd9a7091818b65c5b822a1e88d22b93",
+      "git_blob": "62cb92abf9466078052440dff701bfe872ce5452",
+      "inspection": "Closed strip/stripMap/chord endpoint definitions inspected; direct import-all retained.",
+      "independent_inspection": "Complete StripDomain source with exact side endpoints, closed-strip and stripMap pullback.",
+      "full_readback_bytes_SHA256_Git_blob_match": true
+    },
+    {
+      "ref": "dbff243b168ee8f94f9964bcc8647b0c804b9418",
+      "path": "JainFirst/Floer/V4/PairExistence/SpatialStripNonlinearSection.lean",
+      "bytes": 8186,
+      "sha256": "262a23740ff5515ebb9d571be3dde7580b51a5243ed417bc08c181bbd9830c3e",
+      "git_blob": "2469889f99536273699b24547959c5ad0d5fbb5b",
+      "inspection": "Exact completed spatialSection definition and ProperSpace input read to bind FramedSectionAt's existing structural requirement.",
+      "independent_inspection": "Complete SpatialStripNonlinearSection source: ProperSpace background requirement used in spatialSection.",
+      "full_readback_bytes_SHA256_Git_blob_match": true
+    },
+    {
+      "ref": "dbff243b168ee8f94f9964bcc8647b0c804b9418",
+      "path": "JainFirst/Native/StripSpatialSection.lean",
+      "bytes": 8220,
+      "sha256": "bfc373647c832ed61ec52c997018af0c22d7e42659124535fa8e17a7284ebc74",
+      "git_blob": "a9b3352c0eb87adf05e8b4eae69c05209922348b",
+      "inspection": "Exact completed spatialSection definition and ProperSpace input read to bind FramedSectionAt's existing structural requirement.",
+      "independent_inspection": "Complete StripSpatialSection source: completed spatial multiplier retains ProperSpace of the background space.",
+      "full_readback_bytes_SHA256_Git_blob_match": true
+    }
+  ],
+  "additional_primary_bindings": [
+    {
+      "ref": "dbff243b168ee8f94f9964bcc8647b0c804b9418",
+      "path": "JainFirst/Floer/SphereProduct.lean",
+      "bytes": 2667,
+      "sha256": "a1698f026388285a865f1449976e469254cb3d2ddf2e3b3cdb7b7052371d4f4f",
+      "git_blob": "57c23de20f062d3438b51944b05bbb50bea2ed23",
+      "inspection": "Complete sphereProductModel definition owner: the finite-product tangent model is exactly the original Fibre type."
+    },
+    {
+      "ref": "dbff243b168ee8f94f9964bcc8647b0c804b9418",
+      "path": "JainFirst/Floer/V4/PairExistence/StationarySphereFrameNorm.lean",
+      "bytes": 8523,
+      "sha256": "663b0bf75e744e1436ff42b7b5723ef43aad2221ac8e4c9dcf72cd1b7b8b0206",
+      "git_blob": "f7c4b318e054dc4cd0a3168997eaa771293c0678",
+      "inspection": "Actual sphereProductInclusion and its complete coordinatewise smoothness proof; exact norm-of-inclusion-derivative interface."
+    },
+    {
+      "ref": "dbff243b168ee8f94f9964bcc8647b0c804b9418",
+      "path": "JainFirst/Pairwise/CobordismFixedBoundaryAmbientFrame.lean",
+      "bytes": 14464,
+      "sha256": "391fe128bebdb60b1cf5f981c21678242415bbc147c7bc2e66c6f9c7bd5f2473",
+      "git_blob": "2455c600f1bbcb225310c2a25dd43b69cf689eaf",
+      "inspection": "Original ambient-frame contract and exact bundled sphere-product inclusion constructor, which retains the literal inclusion immersion."
+    },
+    {
+      "ref": "dbff243b168ee8f94f9964bcc8647b0c804b9418",
+      "path": "JainFirst/GraphNativeStripConcentration.lean",
+      "bytes": 5677,
+      "sha256": "83fcccd9428a947475d8980601d15bd2709f774a4d6f8b2289cf018505145ae1",
+      "git_blob": "fe3fbf844a60d5144163a01b949d6c5aacd2e8fe",
+      "inspection": "Whole direct owner read, including the complete sphereProductInclusion_isImmersion proof from the original norm identity. Its statement explicitly includes the zero-factor finite-product case."
+    },
+    {
+      "ref": "dbff243b168ee8f94f9964bcc8647b0c804b9418",
+      "path": "JainFirst/Pairwise/CobordismFixedBoundaryAmbientLeftInverse.lean",
+      "bytes": 6991,
+      "sha256": "92c7bd01571ce259641a077d8a807567717feed6800fdd707c6c726542e55f8b",
+      "git_blob": "c2ca5b076d94d7df9248a962cf60188c1fe54422",
+      "inspection": "Whole direct owner read: Gram invertibility, Hilbert left inverse, fixed Euclidean identifications and the complete smoothLeftInverse_left proof for the original normed models."
+    }
+  ],
+  "related_pointwise_scope_check": {
+    "subject_commit": "1466e93bcd900281b25efbb5a03d73ad0bb2985c",
+    "subject": {
+      "ref": "1466e93bcd900281b25efbb5a03d73ad0bb2985c",
+      "path": "docs/research/continuation-readout-retention-6e96/retained-compact-packet-centre-pointwise-error-candidate/JainFirst/Pairwise/NativeRetainedCompactPacketCentrePointwiseError.lean",
+      "bytes": 11788,
+      "sha256": "5b4a29fcca4e4fac76ad7456c937a8aa44e4800244576f68102f9302fb22bdef",
+      "git_blob": "b031c9cece6f81763df8d88baada25271cb6b034"
+    },
+    "classification": "Bounded generic-F interface check only; not a replacement for its full mathematical review.",
+    "finding": "This separate pointwise source already assumes FiniteDimensional over the reals for F. The pinned mathlib global ContinuousLinearMap.instModuleFinite and FiniteDimensional.proper_real instances provide the required derivation path for the feature jet. Imported named-local ProperJet declarations are not required to justify mathematical availability of that property.",
+    "qualification": "No native instance synthesis was executed. An explicit local derivation can clarify the same existing finite-dimensional scope, but it should not be characterized as a reproduced compiler failure or a demonstrated new geometric hypothesis.",
+    "primary_sources": [
+      {
+        "repository": "leanprover-community/mathlib4",
+        "ref": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+        "path": "Mathlib/Topology/Algebra/Module/FiniteDimension.lean",
+        "bytes": 41775,
+        "sha256": "59c7c60c646e0e9de235a461d0390d08162f3b66e2fe08fcb60ed78a41a76f9e",
+        "git_blob": "3397d61fba8c815c56f4a34fd771e5323f8bcaed",
+        "inspection": "Global ContinuousLinearMap.instModuleFinite and the protected finiteDimensional theorem whose proof is inferInstance."
+      },
+      {
+        "repository": "leanprover-community/mathlib4",
+        "ref": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+        "path": "Mathlib/Analysis/Normed/Module/FiniteDimension.lean",
+        "bytes": 37542,
+        "sha256": "46de2c472be0ed1aa212f55c90a4b4a03d444dfdf6a18529b2a5ce09af59d99b",
+        "git_blob": "a2fb0889dc03056192ad592ddd052957447536f4",
+        "inspection": "Exact global FiniteDimensional.proper_real instance and the underlying proper theorem."
+      }
+    ]
+  },
+  "validation_limits": [
+    "All mathematical conclusions above are bounded source/API review conclusions on exact immutable files; Lean elaboration and compilation are not claimed.",
+    "The actual owned-root fresh build, emitted full public/private contracts, exhaustive actual origins and unchanged receipt acceptance remain future gates.",
+    "Research-only prerequisite sources and the automatically included instance telescope must be bound explicitly in any future audit extension; the initial 68917 source is superseded for this review by corrected9e03.",
+    "The existing automatic-review compiler-workflow publication block is preserved. No equivalent workflow was authored, published or activated."
+  ],
+  "publication_boundary": "Only this authored bounded findings/identity report is added. Original jobs, full incrementals, audits, indices, origins, archives, inherited source inventories/graphs and complete checker output are not included.",
+  "candidate_documents": [
+    {
+      "path": "docs/research/continuation-readout-retention-6e96/retained-compact-boundary-gram-transport-candidate/JainFirst/Pairwise/NativeRetainedCompactBoundaryGramTransport.lean",
+      "bytes": 18958,
+      "sha256": "62fabd4479ab0d2e239a7f7983b930a5569a2c81962300e69436b41e50e0ae88",
+      "git_blob": "37fd6e12ba9278cac9070a2766cbf4b467ef53e0"
+    },
+    {
+      "path": "docs/research/continuation-readout-retention-6e96/retained-compact-boundary-gram-transport-candidate/API-REFINEMENT.json",
+      "bytes": 2712,
+      "sha256": "43295cb73e225ba87129a460505a40804f48b965d59ed37d4a0c5f35e2d89e2c",
+      "git_blob": "0a1563e5e1c4e19e329dad111007e71f71f54419"
+    },
+    {
+      "path": "docs/research/continuation-readout-retention-6e96/retained-compact-boundary-gram-transport-candidate/PROVENANCE.json",
+      "bytes": 17028,
+      "sha256": "6e75df1cb332db667040c00e3d6ea80c86446d57cabe0bec54b0c7ca0071c485",
+      "git_blob": "cb27b413827f355d152f5818be8812b9e1ba8e84"
+    },
+    {
+      "path": "docs/research/continuation-readout-retention-6e96/retained-compact-boundary-gram-transport-candidate/README.md",
+      "bytes": 2518,
+      "sha256": "c0763a9d5948547e251c61ad62e36d3dc3bb6ebb6808ad933fc4397340ade9d9",
+      "git_blob": "feedbfde26f65ab8084e082403a7e630aaf09697"
+    }
+  ]
+}
