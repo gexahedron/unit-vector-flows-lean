@@ -407,8 +407,8 @@ private def decodeRow (values : Array Value) (j : Json) : Except String Value :=
       return .level (.mvar ⟨← nameRef values (← arg 1)⟩)
   | "substring.raw" => do
       unless fields.size == 4 do throw "Wrong Expr DAG row arity: substring.raw"
-      return .substring { str := (← stringRef values (← arg 1)),
-        startPos := ⟨← natString (← arg 2)⟩, stopPos := ⟨← natString (← arg 3)⟩ }
+      return .substring ⟨(← stringRef values (← arg 1)),
+        ⟨← natString (← arg 2)⟩, ⟨← natString (← arg 3)⟩⟩
   | "source.none" => do
       unless fields.size == 1 do throw "Wrong Expr DAG row arity: source.none"
       return .source .none
