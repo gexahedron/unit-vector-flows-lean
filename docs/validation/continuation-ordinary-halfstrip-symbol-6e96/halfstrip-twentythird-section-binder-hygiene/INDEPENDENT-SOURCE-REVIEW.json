@@ -1,0 +1,266 @@
+{
+  "schema": "jain-halfstrip-section-binder-independent-source-review/v1",
+  "reviewer": "root",
+  "candidate_commit": "288e5a6568bf4a77c01fbe3e27f0ec6d1d0fd97d",
+  "candidate_tree": "91ef127547a3b90024172a07fc72a02347c74d33",
+  "candidate_direct_parent": "be884fb1a713734dfc59db85e86a78aec301ebfe",
+  "status": "PASS — independent source and pinned compiler-mechanism review only; hosted compilation required",
+  "readbacks": {
+    "complete_candidate_source": true,
+    "repair_primary_pins_readme_diff": true,
+    "all_13_pinned_primary_files_sha256_verified": true,
+    "original_bounded_failure_evidence": true,
+    "upstream_issues_independently_read": [
+      2257,
+      2535
+    ],
+    "git_parent_tree_and_exact_seven_research_additions": true
+  },
+  "exact_change": {
+    "exact_inverse": true,
+    "blocks": 1,
+    "alias_groups": 4,
+    "alias_positions": 11,
+    "full_theorem_body_unchanged": true,
+    "theorem_bytes": 7816,
+    "theorem_sha256": "bdd5ed1e91610faa18db84d1cc6efc0af031fcc19c8d98d4d3b34adf4e19d368",
+    "primary_files": 13,
+    "same_section_parameter_types_by_literal_notation_expansion": true,
+    "imports_options_instances_and_all_other_bytes_unchanged": true
+  },
+  "source_pin": {
+    "bytes": 11474,
+    "sha256": "6fb312430591e84ab041389b58231bc8cef725274d802d0eae4a51c33cb5e1f9",
+    "blob": "b06a64b717446b167f6adb958e05ddef0a39bb4b"
+  },
+  "old_source_pin": {
+    "bytes": 11190,
+    "sha256": "43e03b9343e2ceff9a5cfdcbd6a7ff491ccdf3246a35ecc7c54277e339b8d12f",
+    "blob": "c221a181215f05a1cbe95e9e9806a6d00398ce96"
+  },
+  "diagnosis": {
+    "established": "Pinned Lean Command.runTermElabM elaborates all saved section variable binders before installing sectionFVars, then clears replay messages. Term.resolveName resolves hygienically captured section identifiers through that map. The actual second variable block contains aliases capturing the earlier E, exactly the variable–notation–variable class in upstream issue2535; issue2257 gives a silent-declaration-omission reproducer.",
+    "limits": "This source pattern and upstream reproducer support the repair, but root did not execute a local reproducer or this candidate. The hH-unused and whole-body never-executed findings are symptoms, not proof of the unique cause. Future body errors remain possible.",
+    "specific_order": "The problematic replay precedes the theorem header/body and async/sync split; the existing scoped async=false option is unchanged. All remaining theorem/body aliases run after sectionFVars registration.",
+    "primary_spans": [
+      [
+        "src/Lean/Elab/Command.lean",
+        1047,
+        1064
+      ],
+      [
+        "src/Lean/Elab/Term/TermElabM.lean",
+        2199,
+        2221
+      ],
+      [
+        "src/Lean/Elab/BuiltinCommand.lean",
+        417,
+        431
+      ],
+      [
+        "src/Lean/Elab/MutualDef.lean",
+        1522,
+        1575
+      ],
+      [
+        "src/Lean/Elab/MutualDef.lean",
+        1236,
+        1243
+      ],
+      [
+        "Mathlib/Tactic/Linter/UnusedTactic.lean",
+        319,
+        345
+      ]
+    ]
+  },
+  "mathematics": {
+    "unchanged_theorem_header_and_full_proof": true,
+    "original_G_phi_axes_P_u_delta_K_lower_upper_full_branes_chords_A_C": true,
+    "original_nonzero_residual_corrections_retained": true,
+    "constants_before_all_members_shift_and_recovery": true,
+    "no_new_premise_or_omitted_binder": true,
+    "no_new_axiom_sorry_warning_suppression_or_budget_change": true
+  },
+  "original_failure": {
+    "run_id": 48769313810,
+    "attempt": 1,
+    "job_id": 149929049755,
+    "producer": "4ed81c29d982fd847014dab066309aaacac183e1",
+    "status": "terminal failure",
+    "evidence_ref": "4ca4584a25cf528b5e69b23a75129b7ef9cfc521",
+    "selected_diagnostics": {
+      "bytes": 4106,
+      "sha256": "8859cce28f540c595b7c4be500d347709c6ad98241c556a0ba524987af890c6d",
+      "blob": "062e6899bc0f890745467b9dc5a13b5111e70633"
+    },
+    "binding": {
+      "bytes": 10572,
+      "sha256": "cf36abfab740f7ff4c8f02abe690a91258fc661c6531cd9b8e94bf7bcc2d71d2",
+      "blob": "e6b1aa91df701f88bd980291e9ed90e6d30fbd44"
+    },
+    "full_originals": "Retained internally by compile_monitor. No duplicate full-job acquisition or raw payload export by this investigation.",
+    "root_full_original_log_reacquisition": false,
+    "root_basis": "Full already-public selected diagnostics/binding fetched at candidate and matched exact author pins; compile_monitor authenticated original logs."
+  },
+  "primary_files": [
+    {
+      "key": "leanMutual",
+      "repository": "leanprover/lean4",
+      "ref": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+      "path": "src/Lean/Elab/MutualDef.lean",
+      "bytes": 77749,
+      "sha256": "4a7931aa49ff563b97d5a062bb3e8202c56f411cec97b456e5ffe734e6afbce8",
+      "blob": "697b30d7fe1e618413bb486c33a669e158c16983"
+    },
+    {
+      "key": "leanDecl",
+      "repository": "leanprover/lean4",
+      "ref": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+      "path": "src/Lean/Elab/Declaration.lean",
+      "bytes": 16173,
+      "sha256": "88d46c4d24bff00043c9c4cc019c633e2c0d6b9bf25ec5ba6d7a83648cb7ef8b",
+      "blob": "2b85bccd611a741d99f7cb886c531b832aa7447f"
+    },
+    {
+      "key": "leanFrontend",
+      "repository": "leanprover/lean4",
+      "ref": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+      "path": "src/Lean/Elab/Frontend.lean",
+      "bytes": 19897,
+      "sha256": "623d22758bdda950ad706bda028c482356b909af9b462a398bcc195707399a56",
+      "blob": "2cc066851cb2b113fbf9d6f348343c3c18269d94"
+    },
+    {
+      "key": "ci",
+      "repository": "gexahedron/unit-vector-flows-lean",
+      "ref": "be884fb1a713734dfc59db85e86a78aec301ebfe",
+      "path": "tools/lean/ci.py",
+      "bytes": 29604,
+      "sha256": "8acf5bb0d143e712ac10061b4020c562c4ace0e749f4c41df753af29580335be",
+      "blob": "e54aab6a61d786c96d0ea94301f92240e4296ae5"
+    },
+    {
+      "key": "unusedVars",
+      "repository": "leanprover/lean4",
+      "ref": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+      "path": "src/Lean/Linter/UnusedVariables.lean",
+      "bytes": 28306,
+      "sha256": "b583c77e3d5a593a2804b1f61a42503bb598a726203eaddd93c5fe293bb4eda1",
+      "blob": "5fffdbe0d2d380a83e0aa43656b54af7c56c7b8c"
+    },
+    {
+      "key": "unusedTactic",
+      "repository": "leanprover-community/mathlib4",
+      "ref": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+      "path": "Mathlib/Tactic/Linter/UnusedTactic.lean",
+      "bytes": 14838,
+      "sha256": "2893152dd087d4e9eec1d12070f3dee634426663dbf57c53ce2cfbedeb3c17d6",
+      "blob": "8ec5bd2a7ca582bb92c784a922b1fa5f52a4761a"
+    },
+    {
+      "key": "linterBasic",
+      "repository": "leanprover/lean4",
+      "ref": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+      "path": "src/Lean/Linter/Basic.lean",
+      "bytes": 1854,
+      "sha256": "7cfce778451125e5a9d4d17ea1830702adf3f120d1bdb284347d547f3fbf75c0",
+      "blob": "ca1e8ac7e7c2aeeb9092c5958016668e37973cbc"
+    },
+    {
+      "key": "leanCommand",
+      "repository_full_name": "leanprover/lean4",
+      "ref": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+      "path": "src/Lean/Elab/Command.lean",
+      "bytes": 53689,
+      "sha256": "66c5f6e25fa3b9da8e1633665ad0bc9e1215f0c24cede6a0434a1ebd17925c7d",
+      "blob": "b9e0e1752b68961d03e2c12ce95d4640bcf797e3",
+      "reported_blob": "b9e0e1752b68961d03e2c12ce95d4640bcf797e3"
+    },
+    {
+      "key": "leanTerm",
+      "repository_full_name": "leanprover/lean4",
+      "ref": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+      "path": "src/Lean/Elab/Term/TermElabM.lean",
+      "bytes": 104261,
+      "sha256": "1ec30d4846d7b658cb87b29b3a989b472e1ba6477babce584c87abbbe58e3942",
+      "blob": "078679db07fa4b6b72b2fcb046ae9cef65eeef19",
+      "reported_blob": "078679db07fa4b6b72b2fcb046ae9cef65eeef19"
+    },
+    {
+      "key": "leanBuiltinCommand",
+      "repository_full_name": "leanprover/lean4",
+      "ref": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+      "path": "src/Lean/Elab/BuiltinCommand.lean",
+      "bytes": 36670,
+      "sha256": "7c028a08ec16c2ff94edc43cabf6ac3b46f96f2af88976f9689087f618ebf765",
+      "blob": "d2156d41f6d5721b6d14394aa49ba329ea41d74c",
+      "reported_blob": "d2156d41f6d5721b6d14394aa49ba329ea41d74c"
+    },
+    {
+      "key": "leanLanguage",
+      "repository_full_name": "leanprover/lean4",
+      "ref": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+      "path": "src/Lean/Language/Lean.lean",
+      "bytes": 43970,
+      "sha256": "bba6c18e26f5aec20dfebf8d7a5095be3b52e1d3f6e8464befd9d81498241dec",
+      "blob": "85743c0766d90a69b2c25310648091dd600c997f",
+      "reported_blob": "85743c0766d90a69b2c25310648091dd600c997f"
+    },
+    {
+      "key": "leanException",
+      "repository_full_name": "leanprover/lean4",
+      "ref": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+      "path": "src/Lean/Elab/Exception.lean",
+      "bytes": 3203,
+      "sha256": "0279d025d07271aec18f594b975004d462c2b11f7840edab038a1651fc09dc29",
+      "blob": "e8b657694bf015e5dffd6a396fbc6fb5bbe309e4",
+      "reported_blob": "e8b657694bf015e5dffd6a396fbc6fb5bbe309e4"
+    },
+    {
+      "key": "leanPrecheck",
+      "repository_full_name": "leanprover/lean4",
+      "ref": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+      "path": "src/Lean/Elab/Quotation/Precheck.lean",
+      "bytes": 7749,
+      "sha256": "a5024af07142420b76475d6336c9ad4804985245ae817c45514d72660e65e2da",
+      "blob": "0ae20abd959efcb78b1449ed643500823dbfdf9e",
+      "reported_blob": "0ae20abd959efcb78b1449ed643500823dbfdf9e"
+    }
+  ],
+  "upstream_reports": [
+    {
+      "url": "https://github.com/leanprover/lean4/issues/2257",
+      "number": 2257,
+      "title": "Declaration silently not added to environment when using local notation",
+      "state_when_fetched": "open",
+      "created_at": "2023-06-05T21:06:48Z",
+      "updated_at": "2025-02-11T14:42:58Z",
+      "scope": "Upstream primary bug report and reproducer. Not a local reproduction under this pinned compiler."
+    },
+    {
+      "url": "https://github.com/leanprover/lean4/issues/2535",
+      "number": 2535,
+      "title": "variable-notation-variable chain breaks hygiene tracking",
+      "state_when_fetched": "open",
+      "created_at": "2023-09-13T13:03:18Z",
+      "updated_at": "2025-01-14T14:36:44Z",
+      "scope": "Upstream primary bug report and reproducer. Not a local reproduction under this pinned compiler."
+    }
+  ],
+  "required_gates": {
+    "fresh_roots": 12,
+    "strict_incremental_wfail": true,
+    "full_owned_fresh_compilation": true,
+    "exhaustive_actual_origin_type_body_axiom_audit": true,
+    "receipt_validation": true,
+    "unchanged_manifest_audit_parser_controller_donor": true
+  },
+  "acceptance": {
+    "source_review_only": true,
+    "no_new_Lean_execution": true,
+    "no_compiler_receipt": true,
+    "action_213": "Open"
+  }
+}
