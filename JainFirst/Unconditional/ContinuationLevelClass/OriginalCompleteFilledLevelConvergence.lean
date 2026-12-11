@@ -207,7 +207,7 @@ theorem exists_complete_state_filled_level_clock_after
       (A.ordered.centre root.1
         ((P).τ ((P).retains.select (initial (sel ((τ ∘ ν) n))))):ℂ))
       atTop (𝓝 (LInv root.2.val)) := by
-    have h := (LInv.continuous.tendsto q).comp hz
+    have h := ((LInv).continuous.tendsto q).comp hz
     simpa only [probe,shift,σ,root,Function.comp_def,add_sub_cancel_left] using h
   have hProbeStrip : ∀ n,L (probe n) ∈ Floer.closedStrip :=
     fun n ↦ hStrip (ν n) (z n) (hzS n)
