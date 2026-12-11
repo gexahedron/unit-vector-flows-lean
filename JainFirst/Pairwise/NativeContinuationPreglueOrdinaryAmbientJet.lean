@@ -137,7 +137,7 @@ theorem ordinaryAmbientFirstJet_eq_finite
     change p.2.1 + C.tube.pairPrincipalInFrame P w p.1 p.2.2 +
       C.tube.pairZerothResidualInFrame P w p.1 =
         p.2.1 + g (C.background w, p.1) p.2.2 + f (C.background w, p.1)
-    rw [hG, hF]
+    rw [← hG, ← hF]
   rw [hEq.fderiv_eq]
   exact fderiv_coefficientJetResidual g f (C.background w) x xs xt hg hf j
 
@@ -196,6 +196,13 @@ theorem preglueAmbientFirstJet_eq_finite
     have hpTube : p.1 ∈ ball (0 : Fibre) W.tube.radius := by
       simpa only [W.tube_radius] using hp
     rw [heightTubeResidual_eq_pair axes hH W.tube 0 hz p.1 p.2.1 p.2.2 hpTube]
+    have hShift : z + ((0, 0) : Point) = z := by
+      apply Prod.ext
+      · change z.1 + 0 = z.1
+        exact add_zero _
+      · change z.2 + 0 = z.2
+        exact add_zero _
+    rw [hShift]
     change p.2.1 + W.tube.pairPrincipalInFrame P z p.1 p.2.2 +
       W.tube.pairZerothResidualInFrame P z p.1 =
         p.2.1 + A.principal (W.background z, p.1) p.2.2 + A.zeroth (W.background z, p.1)

@@ -1,0 +1,57 @@
+{
+  "action": "continuation-maps--breaking-sliced-inverse",
+  "status": "uncompiled minimal diagnostic-driven source repair; no acceptance or action closure",
+  "parent_commit": "7f25706cb12b5a7479df13fe7ea1cbbc524cce1b",
+  "parent_tree": "156ebc2fa8c4cc9f0d2d11b86ae031bd66212ecf",
+  "failed_run": {
+    "id": 48704302006,
+    "attempt": 1,
+    "job_id": 149711449276,
+    "diagnostic_path": "run/logs/incremental.log",
+    "diagnostic_bytes": 5451,
+    "diagnostic_sha256": "2ace35e1d71002b756c974e726453b41be84e668d9121deee8c0aac3da53f3e7"
+  },
+  "owner": {
+    "path": "JainFirst/Pairwise/NativeContinuationPreglueOrdinaryAmbientJet.lean",
+    "before_bytes": 11136,
+    "before_sha256": "a61c3bc44bdbfef8ff68298b698ff1052452a1e3d8d6826d6cc52f7e4e9672a9",
+    "before_blob": "dd6beed004e42a754953687df2ff6febeb566702",
+    "after_bytes": 11340,
+    "after_sha256": "27164f93e81c0a005825ebc29c7336f0659d21cb42082a8277ef963f3c59f75b",
+    "after_blob": "84cd380cb010d11bf7078a5ee6db75a462670cb7"
+  },
+  "changes": [
+    {
+      "before": "    rw [hG, hF]\n",
+      "after": "    rw [← hG, ← hF]\n",
+      "occurrences": 1
+    },
+    {
+      "before": "    rw [heightTubeResidual_eq_pair axes hH W.tube 0 hz p.1 p.2.1 p.2.2 hpTube]\n",
+      "after": "    rw [heightTubeResidual_eq_pair axes hH W.tube 0 hz p.1 p.2.1 p.2.2 hpTube]\n    have hShift : z + ((0, 0) : Point) = z := by\n      apply Prod.ext\n      · change z.1 + 0 = z.1\n        exact add_zero _\n      · change z.2 + 0 = z.2\n        exact add_zero _\n    rw [hShift]\n",
+      "occurrences": 1
+    }
+  ],
+  "reasoning": [
+    "The ordinary diagnostic shows literal tube coefficients on the left and let-bound mixed-stage functions on the right. Reverse the existing equalities to match the literal left side; the resulting mixed-stage expressions are definitionally the unchanged local functions.",
+    "The plateau diagnostic leaves z + (0, 0), which is not definitionally z. Prove this equality coordinatewise using Prod.ext and add_zero, then rewrite before the unchanged coefficientJetResidual change."
+  ],
+  "primary_contract": {
+    "path": "JainFirst/Unconditional/StageGluing/RightInverse/Retained/Comparison/Coefficients.lean",
+    "commit": "7f25706cb12b5a7479df13fe7ea1cbbc524cce1b",
+    "bytes": 12834,
+    "sha256": "cabdd2bfadbd7b5726e7120be88884fc33ce4e4382ffd9c065f5fa77704f1921",
+    "blob": "cc0ca1fc6a9025c947097ba2e9a596d37ec9507d",
+    "declaration": "completedSection_coefficients_eq_pair",
+    "orientation": "mixed-stage principal and zeroth residual equal retained tube pair coefficients"
+  },
+  "checks": {
+    "whole_file_forward_reverse": true,
+    "four_textual_theorem_headers_unchanged": true,
+    "imports_scopes_options_unchanged": true,
+    "no_sorry_admit_axiom": true,
+    "original_weight_tube_states_Hamiltonian_equality_preserved": true,
+    "original_twelve_root_scope_and_audit_parser_unchanged": true,
+    "native_Lean_invoked": false
+  }
+}
