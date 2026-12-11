@@ -1,0 +1,5 @@
+# Compact signed root readout: explicit finite-set argument correction
+
+The source-only CompactOriginalSignedRootReadoutSources cfd9e8b2631bdf80e0a3cfcf80cc152078d7dff0 is superseded by 71dda46512faba3793b19a122fa882c9995b8d89. There is exactly one change: the actual theorem's existential NativeSignedBoundaryOrderedMarkReadout type receives its required final explicit argument C.F. The generic same-R marks theorem, all proof bodies and axiom guards are byte-identical.
+
+The earlier actual readout type accidentally omitted this required final parameter. It was consequently an incomplete type expression, not a different verified proposition. The correction makes the intended same-C finite exceptional family explicit. Its proof already constructs precisely that readout from C.F, and the packet already returns C and its exact point/finite-set relation. No new hypothesis or conclusion weakening occurs. This is a source-readiness correction; no compiler acceptance is claimed. The public statement bytes at this one argument are intentionally changed and must be bound to the final source.
