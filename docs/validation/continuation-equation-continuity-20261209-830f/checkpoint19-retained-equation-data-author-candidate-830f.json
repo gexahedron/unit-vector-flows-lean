@@ -1,0 +1,256 @@
+{
+  "schema": "continuation-equation-continuity-author-strengthening-candidate-v1",
+  "checkpoint_candidate": 19,
+  "author": "equation_transport",
+  "provenance": "Root explicitly proposed and authorized this scratch-only strengthening after the checkpoint18 finite-neck consumer review. This is not an independently discovered implementation strategy. Frozen checkpoint18 source is untouched; parent controls review and application.",
+  "base_head": "36b150cad95f67da2dd14a0b91942531d300764c",
+  "source": "JainFirst/Unconditional/ContinuationEquationContinuity/EquationNativeContinuity.lean",
+  "before_sha256": "c8ea6b3335aea0b471a2fc69df2f44e8e011f201dfa4d48a7c721033957e668a",
+  "candidate_sha256": "000fdf02beb95a7769c9e3e9fa4812d7c118a9210348949ad0070a151079647e",
+  "candidate_path": "/home/agent/jain-830f/review/candidates/checkpoint19-retained-equation-data/EquationNativeContinuity.lean",
+  "before_path": "/home/agent/jain-830f/review/candidates/checkpoint19-retained-equation-data/EquationNativeContinuity.before.lean",
+  "patch_path": "/home/agent/jain-830f/review/candidates/checkpoint19-retained-equation-data/EquationNativeContinuity.patch",
+  "patch_sha256": "883fb220f9aaad85127ee2231d2cb02fdfcd01da44264d78120910c99282e4f6",
+  "exact_diff": "--- a/JainFirst/Unconditional/ContinuationEquationContinuity/EquationNativeContinuity.lean\n+++ b/JainFirst/Unconditional/ContinuationEquationContinuity/EquationNativeContinuity.lean\n@@ -12,7 +12,8 @@\n gauges, it therefore gives native compactified-map continuity on every common\n regional source ball. The final conclusion retains precisely the same ball\n on which the full nonlinear equation and its state derivative are uniformly\n-continuous in the neck parameter.\n+continuous in the neck parameter. It also retains continuity of the actual\n+physical jet background and the original offset for regional consumers.\n -/\n \n @[expose] public noncomputable section\n@@ -126,9 +127,13 @@\n     (fun p ↦ p.val.2) (continuous_snd.comp continuous_subtype_val)\n     (fun p ↦ hRegion p.val.1 p.property.1 p.property.2)\n \n-/-- The original native map and the complete C1 equation on exactly one\n-fixed closed ball of the base weighted source. -/\n+/-- Continuity of the actual physical jet background and original offset,\n+together with the original native map and complete C1 equation on exactly one\n+fixed closed ball of the base weighted source. The coefficient certificates\n+remain available for this same family at arbitrary regional states. -/\n def HasLocalGaugeNativeC1 (hδ : 0 ≤ δ) : Prop :=\n+  Continuous (equationJetBackground W) ∧\n+  Continuous (fun q ↦ (W q).offset) ∧\n   ∃ (ρ : ℝ) (_ : 0 < ρ) (N : Set G.neighborhood), IsOpen N ∧\n     (⟨q₀, G.base_mem⟩ : G.neighborhood) ∈ N ∧\n     (∀ q ∈ N, MapsTo ((G.gauge q).sourceEquiv δ hδ 4)\n@@ -145,6 +150,7 @@\n     (hBackground : Continuous (equationJetBackground W))\n     (hOffset : Continuous (fun q ↦ (W q).offset)) :\n     HasLocalGaugeNativeC1 W G hδ := by\n+  refine ⟨hBackground, hOffset, ?_⟩\n   obtain ⟨ρ, hρ, N, hN, hq₀, hRegion, hSmooth, hC1⟩ :=\n     hasLocalGaugeEquationC1 W G hδ hBackground hOffset\n   exact ⟨ρ, hρ, N, hN, hq₀, hRegion, hSmooth, hC1,\n",
+  "semantic_delta": {
+    "predicate": "HasLocalGaugeNativeC1 W G hδ now means Continuous(equationJetBackground W) AND Continuous(q -> (W q).offset) AND the unchanged old existential local-ball conclusion.",
+    "constructor": "The only direct constructor hasLocalGaugeNativeC1 already receives both proofs. It now stores them with refine before its byte-identical old ball proof.",
+    "preserved": "All eight existing declaration headers, all inputs, imports, options, instances and original local-ball body are unchanged. No theorem, axiom, premise, regional adapter, field/norm choice or gate is added. Audit remains 365 required public heads in 56 implementation origins, plus its own root.",
+    "qualification": "This strengthens the meaning of the conclusion predicate and all conclusions containing it. The resulting stronger existential jointly certifies its own selected T; equality with checkpoint18 weaker choice or the old arbitrary selector is not asserted."
+  },
+  "same_selected_family_argument": [
+    "CompactContinuousFramesOf and MovingContinuousFramesOf already place HasLocalGaugeNativeC1 after the SAME T, naturality certificate, universal base neck, source-gauge existential and universal hδ. Their shapes and quantifier order are unchanged.",
+    "retainCompactContinuousFrames and retainMovingContinuousFrames use each exact stronger existential’s choose and choose_spec, never an independently reselected T. RetainedCompactIsContinuous and RetainedMovingIsContinuous name S := that stored T component.",
+    "For any original nonnegative weight and matched pair, take a := start in Ici start, obtain its G from the retained certificate and instantiate hδ. The first and second projections then certify global background and original-offset continuity of exactly that stored family. Their statements do not depend on the chosen base or G.",
+    "The nine-branch retainedPaperFramesWithContinuity construction carries the unchanged subtype value/property pairs. continuousRetainedPaperFrames_continuous therefore exposes these added facts for the same final projection, including both signs and both moving directions."
+  ],
+  "regional_route_now_available": [
+    "For this exact retained W and any of its certified G, continuous_actualSourceGaugeValues and continuous_actualSourceGaugeRaw supply the original gauge readers in operator norm. Restrict the newly retained background and offset continuity to G.neighborhood.",
+    "Use equationJetBackground_mem_domain and equationJetBackground_closedStrip with the existing equationParameterWithBackground_mem_domain and pulledSection_eq_banach_withBackground. These identities hold at EVERY original regional completed state, keep the same section/offset/weight and require no agreement of arbitrary off-strip extensions.",
+    "continuousOn_equationParameterWithBackground and smoothness of the restored Banach model on its open parameter domain then support joint equation continuity at every regional point. This is a source-level derivation route, not a new compiled adapter in this patch.",
+    "The retained background also gives continuous_features_of_equationJetBackground. Together with the unchanged value reader, continuous_familyNativeMap applies to every continuous family of regional states. Thus the original existential radius need not become an artificial restriction on future regional continuity consumers.",
+    "Actual inverse, phase, Newton bounds, strict interior of the Newton ball, correction existence and infinity-neck/gluing obligations remain separate. This patch makes existing analytic input retrievable and does not prove those downstream results."
+  ],
+  "consumer_audit": {
+    "tracked_lean_files_scanned": 10630,
+    "direct_occurrences": 35,
+    "direct_files": [
+      "JainFirst/Unconditional/ContinuationEquationContinuity/Audit.lean",
+      "JainFirst/Unconditional/ContinuationEquationContinuity/CompactClass.lean",
+      "JainFirst/Unconditional/ContinuationEquationContinuity/CompactContinuity.lean",
+      "JainFirst/Unconditional/ContinuationEquationContinuity/EquationNativeContinuity.lean",
+      "JainFirst/Unconditional/ContinuationEquationContinuity/MovingClass.lean",
+      "JainFirst/Unconditional/ContinuationEquationContinuity/MovingEquationContinuity.lean",
+      "JainFirst/Unconditional/ContinuationEquationContinuity/Retained.lean"
+    ],
+    "occurrences": [
+      {
+        "file": "JainFirst/Unconditional/ContinuationEquationContinuity/Audit.lean",
+        "line": 195,
+        "text": "(`JainFirst.Unconditional.ContinuationEquationContinuity.HasLocalGaugeNativeC1, \"definition\"),"
+      },
+      {
+        "file": "JainFirst/Unconditional/ContinuationEquationContinuity/Audit.lean",
+        "line": 196,
+        "text": "(`JainFirst.Unconditional.ContinuationEquationContinuity.hasLocalGaugeNativeC1, \"theorem\"),"
+      },
+      {
+        "file": "JainFirst/Unconditional/ContinuationEquationContinuity/Audit.lean",
+        "line": 197,
+        "text": "(`JainFirst.Unconditional.ContinuationEquationContinuity.negative_hasLocalGaugeNativeC1, \"theorem\"),"
+      },
+      {
+        "file": "JainFirst/Unconditional/ContinuationEquationContinuity/Audit.lean",
+        "line": 198,
+        "text": "(`JainFirst.Unconditional.ContinuationEquationContinuity.positive_hasLocalGaugeNativeC1, \"theorem\")]),"
+      },
+      {
+        "file": "JainFirst/Unconditional/ContinuationEquationContinuity/CompactClass.lean",
+        "line": 71,
+        "text": "∀ hδ : 0 ≤ δ, HasLocalGaugeNativeC1 (fun R : Ici T.start ↦ T.frames R R.property) G hδ) ∧"
+      },
+      {
+        "file": "JainFirst/Unconditional/ContinuationEquationContinuity/CompactClass.lean",
+        "line": 78,
+        "text": "∀ hδ : 0 ≤ δ, HasLocalGaugeNativeC1 (fun R : Ici T.start ↦ T.frames R R.property) G hδ)"
+      },
+      {
+        "file": "JainFirst/Unconditional/ContinuationEquationContinuity/CompactClass.lean",
+        "line": 143,
+        "text": "HasLocalGaugeNativeC1 (fun R : Ici T.start ↦ T.frames R R.property) G hδ := by"
+      },
+      {
+        "file": "JainFirst/Unconditional/ContinuationEquationContinuity/CompactClass.lean",
+        "line": 170,
+        "text": "HasLocalGaugeNativeC1 (fun R : Ici T.start ↦ T.frames R R.property) G hδ := by"
+      },
+      {
+        "file": "JainFirst/Unconditional/ContinuationEquationContinuity/CompactClass.lean",
+        "line": 205,
+        "text": "HasLocalGaugeNativeC1 (fun R : Ici T.start ↦ T.frames R R.property) G hδ := by"
+      },
+      {
+        "file": "JainFirst/Unconditional/ContinuationEquationContinuity/CompactClass.lean",
+        "line": 245,
+        "text": "HasLocalGaugeNativeC1 (fun R : Ici T.start ↦ T.frames R R.property) G hδ := by"
+      },
+      {
+        "file": "JainFirst/Unconditional/ContinuationEquationContinuity/CompactContinuity.lean",
+        "line": 89,
+        "text": "HasLocalGaugeNativeC1 (fun R : Ici T.start ↦ T.frames R R.property) G hδ := by"
+      },
+      {
+        "file": "JainFirst/Unconditional/ContinuationEquationContinuity/CompactContinuity.lean",
+        "line": 105,
+        "text": "exact ⟨G, negative_hasLocalGaugeNativeC1 T.toNegativeBreakingFrames G hδ hBackground⟩"
+      },
+      {
+        "file": "JainFirst/Unconditional/ContinuationEquationContinuity/CompactContinuity.lean",
+        "line": 125,
+        "text": "HasLocalGaugeNativeC1 (fun R : Ici T.start ↦ T.frames R R.property) G hδ := by"
+      },
+      {
+        "file": "JainFirst/Unconditional/ContinuationEquationContinuity/CompactContinuity.lean",
+        "line": 141,
+        "text": "exact ⟨G, positive_hasLocalGaugeNativeC1 T.toPositiveBreakingFrames G hδ hBackground⟩"
+      },
+      {
+        "file": "JainFirst/Unconditional/ContinuationEquationContinuity/EquationNativeContinuity.lean",
+        "line": 131,
+        "text": "def HasLocalGaugeNativeC1 (hδ : 0 ≤ δ) : Prop :="
+      },
+      {
+        "file": "JainFirst/Unconditional/ContinuationEquationContinuity/EquationNativeContinuity.lean",
+        "line": 144,
+        "text": "theorem hasLocalGaugeNativeC1 (hδ : 0 ≤ δ)"
+      },
+      {
+        "file": "JainFirst/Unconditional/ContinuationEquationContinuity/EquationNativeContinuity.lean",
+        "line": 147,
+        "text": "HasLocalGaugeNativeC1 W G hδ := by"
+      },
+      {
+        "file": "JainFirst/Unconditional/ContinuationEquationContinuity/EquationNativeContinuity.lean",
+        "line": 163,
+        "text": "theorem negative_hasLocalGaugeNativeC1"
+      },
+      {
+        "file": "JainFirst/Unconditional/ContinuationEquationContinuity/EquationNativeContinuity.lean",
+        "line": 172,
+        "text": "HasLocalGaugeNativeC1 (fun R : Ici T.start ↦ T.frames R R.property) G hδ :="
+      },
+      {
+        "file": "JainFirst/Unconditional/ContinuationEquationContinuity/EquationNativeContinuity.lean",
+        "line": 173,
+        "text": "hasLocalGaugeNativeC1 (fun R : Ici T.start ↦ T.frames R R.property) G hδ hBackground"
+      },
+      {
+        "file": "JainFirst/Unconditional/ContinuationEquationContinuity/EquationNativeContinuity.lean",
+        "line": 178,
+        "text": "theorem positive_hasLocalGaugeNativeC1"
+      },
+      {
+        "file": "JainFirst/Unconditional/ContinuationEquationContinuity/EquationNativeContinuity.lean",
+        "line": 187,
+        "text": "HasLocalGaugeNativeC1 (fun R : Ici T.start ↦ T.frames R R.property) G hδ :="
+      },
+      {
+        "file": "JainFirst/Unconditional/ContinuationEquationContinuity/EquationNativeContinuity.lean",
+        "line": 188,
+        "text": "hasLocalGaugeNativeC1 (fun R : Ici T.start ↦ T.frames R R.property) G hδ hBackground"
+      },
+      {
+        "file": "JainFirst/Unconditional/ContinuationEquationContinuity/MovingClass.lean",
+        "line": 72,
+        "text": "∀ hδ : 0 ≤ δ, HasLocalGaugeNativeC1"
+      },
+      {
+        "file": "JainFirst/Unconditional/ContinuationEquationContinuity/MovingClass.lean",
+        "line": 80,
+        "text": "∀ hδ : 0 ≤ δ, HasLocalGaugeNativeC1"
+      },
+      {
+        "file": "JainFirst/Unconditional/ContinuationEquationContinuity/MovingEquationContinuity.lean",
+        "line": 97,
+        "text": "HasLocalGaugeNativeC1 (fun R : Ici T.start ↦ T.frames R R.property) G hδ := by"
+      },
+      {
+        "file": "JainFirst/Unconditional/ContinuationEquationContinuity/MovingEquationContinuity.lean",
+        "line": 109,
+        "text": "exact ⟨G, negative_hasLocalGaugeNativeC1 T.toNegativeBreakingFrames G hδ hBg⟩"
+      },
+      {
+        "file": "JainFirst/Unconditional/ContinuationEquationContinuity/MovingEquationContinuity.lean",
+        "line": 130,
+        "text": "HasLocalGaugeNativeC1 (fun R : Ici T.start ↦ T.frames R R.property) G hδ := by"
+      },
+      {
+        "file": "JainFirst/Unconditional/ContinuationEquationContinuity/MovingEquationContinuity.lean",
+        "line": 142,
+        "text": "exact ⟨G, positive_hasLocalGaugeNativeC1 T.toPositiveBreakingFrames G hδ hBg⟩"
+      },
+      {
+        "file": "JainFirst/Unconditional/ContinuationEquationContinuity/MovingEquationContinuity.lean",
+        "line": 168,
+        "text": "HasLocalGaugeNativeC1 (fun R : Ici T.start ↦ T.frames R R.property) G hδ :="
+      },
+      {
+        "file": "JainFirst/Unconditional/ContinuationEquationContinuity/MovingEquationContinuity.lean",
+        "line": 195,
+        "text": "HasLocalGaugeNativeC1 (fun R : Ici T.start ↦ T.frames R R.property) G hδ :="
+      },
+      {
+        "file": "JainFirst/Unconditional/ContinuationEquationContinuity/Retained.lean",
+        "line": 70,
+        "text": "∀ hδ : 0 ≤ δ, HasLocalGaugeNativeC1 (fun R : Ici S.start ↦ S.frames R R.property) G hδ) ∧"
+      },
+      {
+        "file": "JainFirst/Unconditional/ContinuationEquationContinuity/Retained.lean",
+        "line": 77,
+        "text": "∀ hδ : 0 ≤ δ, HasLocalGaugeNativeC1 (fun R : Ici S.start ↦ S.frames R R.property) G hδ)"
+      },
+      {
+        "file": "JainFirst/Unconditional/ContinuationEquationContinuity/Retained.lean",
+        "line": 140,
+        "text": "∀ hδ : 0 ≤ δ, HasLocalGaugeNativeC1 (fun R : Ici S.start ↦ S.frames R R.property) G hδ) ∧"
+      },
+      {
+        "file": "JainFirst/Unconditional/ContinuationEquationContinuity/Retained.lean",
+        "line": 147,
+        "text": "∀ hδ : 0 ≤ δ, HasLocalGaugeNativeC1 (fun R : Ici S.start ↦ S.frames R R.property) G hδ)"
+      }
+    ],
+    "finding": "Exactly one direct constructor, repaired here. All other non-audit uses are theorem conclusions, conjunction/quantifier bodies or calls forwarding the entire predicate. No current consumer destructures HasLocalGaugeNativeC1 as the old radius-first existential. Retained choose_spec proofs and class forgetful witnesses therefore need no source modification.",
+    "headers": [
+      "dist_features_le_dist_equationJetBackground",
+      "continuous_features_of_equationJetBackground",
+      "gaugeNativeMap",
+      "continuousOn_gaugeNativeMap",
+      "HasLocalGaugeNativeC1",
+      "hasLocalGaugeNativeC1",
+      "negative_hasLocalGaugeNativeC1",
+      "positive_hasLocalGaugeNativeC1"
+    ],
+    "source_sha256": {
+      "JainFirst/Unconditional/ContinuationEquationContinuity/Audit.lean": "9dc9d817602cca07b8a4bacd074d35c608a9f149685855aa5708e8052d8e0ca5",
+      "JainFirst/Unconditional/ContinuationEquationContinuity/CompactClass.lean": "1c4289a2888cd57e7cf9ff596febe7094e38afedfb0cb0dadb0e4a3e13925be7",
+      "JainFirst/Unconditional/ContinuationEquationContinuity/CompactContinuity.lean": "f24bae8ffcc5ee3547fcfcbf32315666f63f4894af143e66dc1cefe8517e89bc",
+      "JainFirst/Unconditional/ContinuationEquationContinuity/EquationGaugeContinuity.lean": "11eb5842a967c29211964dd4404f457465dfdfb89d9f8b18bfba83b44e1c62cc",
+      "JainFirst/Unconditional/ContinuationEquationContinuity/EquationGaugeReaders.lean": "09fd14ec2a2c998b5a60592c42ded7c0b026c38615efa919cbf3044377b16f96",
+      "JainFirst/Unconditional/ContinuationEquationContinuity/EquationModel.lean": "a54412b06fad171ec007c976082858134c28142c14bce08cf91d217b1b08d655",
+      "JainFirst/Unconditional/ContinuationEquationContinuity/EquationNativeContinuity.lean": "c8ea6b3335aea0b471a2fc69df2f44e8e011f201dfa4d48a7c721033957e668a",
+      "JainFirst/Unconditional/ContinuationEquationContinuity/EquationRepresentative.lean": "3ca2e38e58fa4efeb36a200b85d2cf4d1988886ca6afa331dcbf82d8b791ce36",
+      "JainFirst/Unconditional/ContinuationEquationContinuity/MovingClass.lean": "7c0e4c6e53463fa7fbb0b9c478b57c67bd6c39656960ab650fa5f9fe4bd569ab",
+      "JainFirst/Unconditional/ContinuationEquationContinuity/MovingEquationContinuity.lean": "2996697a63987097ef6d2b469699950a617f989e6ef88b636437c68184e64e93",
+      "JainFirst/Unconditional/ContinuationEquationContinuity/MovingPaper.lean": "64b7b673a9359a1c77cc457ab68b73978a7e30c1802c75d76a3bc13637dbc941",
+      "JainFirst/Unconditional/ContinuationEquationContinuity/NativeTube.lean": "7b4d3e7e0cc7826163695db100ab5a2917584b5474e989d989b61cbfe19ed3bd",
+      "JainFirst/Unconditional/ContinuationEquationContinuity/Paper.lean": "17735c5cb8ad59946eeec0b34a1ab11df6b8fed25d23773cb4204dd24938fa19",
+      "JainFirst/Unconditional/ContinuationEquationContinuity/PaperCompact.lean": "094bd84dd4a78986ee6ca7c34ebc868aea3686c1aa6f08b55b5cee853ad4696c",
+      "JainFirst/Unconditional/ContinuationEquationContinuity/PaperStatement.lean": "326add227738c08c92000078bb3940de6b9aa5bc3787fd4fd512231a76358924",
+      "JainFirst/Unconditional/ContinuationEquationContinuity/Retained.lean": "ec7778ae9cf53d884bfad5e76505ed06973d3aeb63446cd1e92b5e851102e007",
+      "JainFirst/Unconditional/ContinuationEquationContinuity/EquationRetainedOffset.lean": "0406d1b078571870c7d112126e66bfc36b614bbbb985a179285170fdb20a037f",
+      "JainFirst/Pairwise/NativeTrineRestoredEquation.lean": "cf0c703553e4fb89d221c9c89be43126802f9523f44827aa29e6a21052fe58ef"
+    }
+  },
+  "validation": "Read-only exact-source/header/import/option comparison and consumer inspection only. No Lean compilation, proof-performance claim, current-CI mutation or action acceptance. Candidate awaits independent review and parent integration."
+}

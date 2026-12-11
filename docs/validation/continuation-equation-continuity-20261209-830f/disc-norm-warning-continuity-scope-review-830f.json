@@ -1,0 +1,143 @@
+{
+  "actualFullTypeRowsReexamined": [
+    {
+      "kind": "definition",
+      "level_parameters": [],
+      "module": "JainFirst.Unconditional.ContinuationEquationContinuity.EquationNativeContinuity",
+      "name": "JainFirst.Unconditional.ContinuationEquationContinuity.HasLocalGaugeNativeC1",
+      "type": "{Q E H M Amb F : Type} →\n  [inst : TopologicalSpace Q] →\n    [inst_1 : NormedAddCommGroup E] →\n      [inst_2 : NormedSpace ℝ E] →\n        [inst_3 : ProperSpace E] →\n          [inst_4 : NormedAddCommGroup Amb] →\n            [inst_5 : NormedSpace ℝ Amb] →\n              [inst_6 : NormedAddCommGroup F] →\n                [inst_7 : NormedSpace ℝ F] →\n                  [inst_8 : ProperSpace (F × (ℝ × ℝ →L[ℝ] F))] →\n                    [inst_9 : TopologicalSpace H] →\n                      {I : ModelWithCorners ℝ E H} →\n                        [inst_10 : MetricSpace M] →\n                          [inst_11 : ChartedSpace H M] →\n                            [inst_12 : IsManifold I (↑⊤) M] →\n                              {form : TauCeti.SmoothTwoForm I M} →\n                                {K : JainFirst.Floer.ContinuationData form} →\n                                  {δ : ℝ} →\n                                    {lower upper : JainFirst.Floer.ChordInterval → Set M} →\n                                      {lowerBrane upperBrane :\n                                          JainFirst.Floer.ChordInterval → JainFirst.NativeInterface.V2.BraneData I M} →\n                                        {input output : C(JainFirst.Floer.ChordInterval, M)} →\n                                          {incl : TauCeti.SmoothEmbedding I (modelWithCornersSelf ℝ Amb) (↑⊤) M Amb} →\n                                            {A :\n                                                JainFirst.Unconditional.ContinuationBreakingFrames.FixedCoefficients\n                                                  incl F} →\n                                              {centre :\n                                                  Q →\n                                                    C(JainFirst.Floer.ChordInterval × JainFirst.Floer.ChordInterval,\n                                                      M)} →\n                                                (W :\n                                                    (q : Q) →\n                                                      JainFirst.Unconditional.ContinuationBreakingFrames.FramedSectionAt\n                                                        K δ lower upper lowerBrane upperBrane input output A\n                                                        (centre q)) →\n                                                  {q₀ : Q} →\n                                                    JainFirst.Pairwise.TrineAmbient.GluingProjectionGauge.ContinuousWeightedSourceGaugeFamily\n                                                        (fun (q : Q) => (W q).planes) q₀ →\n                                                      0 ≤ δ → Prop",
+      "type_fingerprint": 3816788868
+    },
+    {
+      "kind": "theorem",
+      "level_parameters": [],
+      "module": "JainFirst.Unconditional.ContinuationEquationContinuity.Paper",
+      "name": "JainFirst.Unconditional.ContinuationEquationContinuity.paperContinuousFrames",
+      "type": "∀ {V E : Type} [inst : Fintype V] [inst_1 : Fintype E] [inst_2 : DecidableEq E] {G : JainFirst.Graph V E}\n  {φ : (v : V) → Fin 3 ≃ G.Incident v} {edge : E} {R : ℝ} {hR : 0 < R} [inst_3 : Fact (R < 1 / 8)]\n  {a : JainFirst.Dart E → JainFirst.Vec3} {U : Set (JainFirst.Dart E → ↑JainFirst.UnitSphere)}\n  {Q :\n    JainFirst.Unconditional.CylindricalEndData.EndFamily\n      (JainFirst.Native.Slice.Block.productStructure_compatible (JainFirst.Dart E))\n      (JainFirst.Unconditional.CylindricalEndData.Boundary.manuscriptUpper hR edge)\n      (JainFirst.Unconditional.CylindricalEndData.Boundary.manuscriptUpper_compatible hR edge) a U}\n  (hQ :\n    JainFirst.Unconditional.CylindricalEndData.EndMembers G φ edge\n      (JainFirst.Native.Slice.Block.productStructure_compatible (JainFirst.Dart E))\n      (JainFirst.Unconditional.CylindricalEndData.Boundary.manuscriptUpper hR edge)\n      (JainFirst.Unconditional.CylindricalEndData.Boundary.manuscriptUpper_compatible hR edge) hR a U Q)\n  (W : JainFirst.Pairwise.NativeCylindricalTestWindow hR) (ordinaryAxes : JainFirst.Dart E → JainFirst.Vec3) {ε : ℝ}\n  (F : JainFirst.Pairwise.TrineAmbient.TrineKleinHilbertHeightFamily ε) (aL : ↥JainFirst.Analysis.HilbertParameters)\n  {δ : ℝ},\n  0 ≤ δ →\n    ∀ (problem : JainFirst.Pairwise.NativeSelectedContinuationRegularity.PaperContinuation hQ W ordinaryAxes F aL),\n      JainFirst.Unconditional.ContinuationEquationContinuity.PaperContinuousFrames hQ W ordinaryAxes F aL δ problem",
+      "type_fingerprint": 478533422
+    },
+    {
+      "kind": "theorem",
+      "level_parameters": [],
+      "module": "JainFirst.Unconditional.ContinuationEquationContinuity.Retained",
+      "name": "JainFirst.Unconditional.ContinuationEquationContinuity.continuousRetainedPaperFrames_continuous",
+      "type": "∀ {V E : Type} [inst : Fintype V] [inst_1 : Fintype E] [inst_2 : DecidableEq E] {G : JainFirst.Graph V E}\n  {φ : (v : V) → Fin 3 ≃ G.Incident v} {edge : E} {R : ℝ} {hR : 0 < R} [inst_3 : Fact (R < 1 / 8)]\n  {a : JainFirst.Dart E → JainFirst.Vec3} {U : Set (JainFirst.Dart E → ↑JainFirst.UnitSphere)}\n  {Q :\n    JainFirst.Unconditional.CylindricalEndData.EndFamily\n      (JainFirst.Native.Slice.Block.productStructure_compatible (JainFirst.Dart E))\n      (JainFirst.Unconditional.CylindricalEndData.Boundary.manuscriptUpper hR edge)\n      (JainFirst.Unconditional.CylindricalEndData.Boundary.manuscriptUpper_compatible hR edge) a U}\n  (hQ :\n    JainFirst.Unconditional.CylindricalEndData.EndMembers G φ edge\n      (JainFirst.Native.Slice.Block.productStructure_compatible (JainFirst.Dart E))\n      (JainFirst.Unconditional.CylindricalEndData.Boundary.manuscriptUpper hR edge)\n      (JainFirst.Unconditional.CylindricalEndData.Boundary.manuscriptUpper_compatible hR edge) hR a U Q)\n  (W : JainFirst.Pairwise.NativeCylindricalTestWindow hR) (ordinaryAxes : JainFirst.Dart E → JainFirst.Vec3) {ε : ℝ}\n  (F : JainFirst.Pairwise.TrineAmbient.TrineKleinHilbertHeightFamily ε) (aL : ↥JainFirst.Analysis.HilbertParameters)\n  {δ : ℝ} (hδ : 0 ≤ δ)\n  (problem : JainFirst.Pairwise.NativeSelectedContinuationRegularity.PaperContinuation hQ W ordinaryAxes F aL),\n  JainFirst.Unconditional.ContinuationEquationContinuity.PaperRetainedIsContinuous hQ W ordinaryAxes F aL δ problem\n    (JainFirst.Unconditional.ContinuationEquationContinuity.continuousRetainedPaperFrames hQ W ordinaryAxes F aL hδ\n      problem)",
+      "type_fingerprint": 4131555866
+    }
+  ],
+  "actualTypeDataset": {
+    "bytes": 762442,
+    "path": "/home/agent/jain-830f/review/run20-authenticated-audit/public.json",
+    "sha256": "c981e630b94c7a75b8e5689ca34bdd34b5fdc4866e6cf65a8b58e61e6714b5db"
+  },
+  "discNonlinearModulesInOurInventory": [
+    "JainFirst.Unconditional.DiscNonlinear.CompletedFaceActualGaugePhysicalValue"
+  ],
+  "finding": "The disc uniform-right-inverse obstruction does not affect the proved finite-neck equation-continuity contract; no such inverse premise is present in the inspected actual final types, predicates or producers. Separate disc inverse/correction obligations require their own resolution.",
+  "manuscriptEdits": false,
+  "mathematicalDistinctions": [
+    "Uniform C1 convergence on a local state ball is not a uniform-in-neck bound on a derivative right inverse.",
+    "The source-gauge inverse is an inverse coordinate equivalence, not an inverse of the equation derivative.",
+    "The peer theorem permits pointwise surjectivity and unbounded inverse norms as scale tends to zero.",
+    "The manuscript geometric gluing claim does not specify the disputed conformal disc norm."
+  ],
+  "narrative": {
+    "bytes": 4994,
+    "path": "/home/agent/jain-830f/review/disc-norm-warning-continuity-scope-review-830f.md",
+    "sha256": "418d381527099b5c0b8b6e55be6797374523b7e90adbb2f0160c264c8327b6b3"
+  },
+  "newLeanRun": false,
+  "ourActualTypesAlreadyAuthenticated": true,
+  "ourCheckedIntegration": "6f8e253b4d31f85943402b7810f9375e7a2dea9f",
+  "ourOriginalRun": 48302958398,
+  "ourProofHead": "ce64be11f681e2d7f4a14d503af8c8fc723df174",
+  "ourReadSources": {
+    "CONTRACT.md": {
+      "bytes": 10274,
+      "path": "/home/agent/jain-830f/repo/JainFirst/Unconditional/ContinuationEquationContinuity/CONTRACT.md",
+      "sha256": "9639972a75c6cb5876d4f45843e513b79a714c28454934faff0a3ef91e5ba021"
+    },
+    "CompactClass.lean": {
+      "bytes": 17810,
+      "path": "/home/agent/jain-830f/repo/JainFirst/Unconditional/ContinuationEquationContinuity/CompactClass.lean",
+      "sha256": "1c4289a2888cd57e7cf9ff596febe7094e38afedfb0cb0dadb0e4a3e13925be7"
+    },
+    "EquationContinuity.lean": {
+      "bytes": 8900,
+      "path": "/home/agent/jain-830f/repo/JainFirst/Unconditional/ContinuationEquationContinuity/EquationContinuity.lean",
+      "sha256": "1fa2bca189aa67acaf162558093a1152bfe60e45430533126e6a426f29f48d07"
+    },
+    "EquationGaugeContinuity.lean": {
+      "bytes": 7462,
+      "path": "/home/agent/jain-830f/repo/JainFirst/Unconditional/ContinuationEquationContinuity/EquationGaugeContinuity.lean",
+      "sha256": "11eb5842a967c29211964dd4404f457465dfdfb89d9f8b18bfba83b44e1c62cc"
+    },
+    "EquationNativeContinuity.lean": {
+      "bytes": 10038,
+      "path": "/home/agent/jain-830f/repo/JainFirst/Unconditional/ContinuationEquationContinuity/EquationNativeContinuity.lean",
+      "sha256": "000fdf02beb95a7769c9e3e9fa4812d7c118a9210348949ad0070a151079647e"
+    },
+    "MovingClass.lean": {
+      "bytes": 5549,
+      "path": "/home/agent/jain-830f/repo/JainFirst/Unconditional/ContinuationEquationContinuity/MovingClass.lean",
+      "sha256": "7c0e4c6e53463fa7fbb0b9c478b57c67bd6c39656960ab650fa5f9fe4bd569ab"
+    },
+    "Paper.lean": {
+      "bytes": 4616,
+      "path": "/home/agent/jain-830f/repo/JainFirst/Unconditional/ContinuationEquationContinuity/Paper.lean",
+      "sha256": "17735c5cb8ad59946eeec0b34a1ab11df6b8fed25d23773cb4204dd24938fa19"
+    },
+    "PaperStatement.lean": {
+      "bytes": 11745,
+      "path": "/home/agent/jain-830f/repo/JainFirst/Unconditional/ContinuationEquationContinuity/PaperStatement.lean",
+      "sha256": "326add227738c08c92000078bb3940de6b9aa5bc3787fd4fd512231a76358924"
+    },
+    "Retained.lean": {
+      "bytes": 15684,
+      "path": "/home/agent/jain-830f/repo/JainFirst/Unconditional/ContinuationEquationContinuity/Retained.lean",
+      "sha256": "1efcf260064e73b623636f67a00ecf7b7b4077513e6188fbfb5f05796b68e9e4"
+    },
+    "TrineSpatialGluingGaugeFamilyContinuous.lean": {
+      "bytes": 7020,
+      "path": "/home/agent/jain-830f/repo/JainFirst/Pairwise/TrineSpatialGluingGaugeFamilyContinuous.lean",
+      "sha256": "00e8bbe0bcb968e33684458721f93f3697be395f02fb45f3db9a459e1aac764c"
+    },
+    "manuscript": {
+      "bytes": 150909,
+      "path": "/home/agent/jain-830f/review/blueprint-stage-2095e801/paper/v2_simplified_main/s2_flows_bridgeless_graphs.tex",
+      "sha256": "f9470e810fc88096b03d4a6e4e86abea79eeea6d6ed021d31e6a8ecf64956e2e"
+    },
+    "original-action.json": {
+      "bytes": 1766,
+      "path": "/home/agent/jain-830f/repo/JainFirst/Unconditional/ContinuationEquationContinuity/original-action.json",
+      "sha256": "596ef6ffcc1cc9c77b72c3e91129651fa7dedb81b4dcab45ea4526223d4fc287"
+    }
+  },
+  "peerFreshCompilationIndependentlyChecked": false,
+  "peerMain": "b7e3f4be580b0e0d5ffbffddb8a4495224da2ecd",
+  "peerReportEarlierReviewedMain": "9dbd80da03fdfceed5a59da7c11d044bd89a5fa7",
+  "peerSources": [
+    {
+      "bytes": 3110,
+      "gitBlob": "655d46b4f700e1875f269519a975ced74f587599",
+      "path": "/home/agent/jain-830f/review/disc-norm-warning-readonly-830f/disc-norm-review.md",
+      "sha256": "49fc2725d1061b37e3cf693b9912c159fa2282d01621cdac17ef5ef2105d4a4f"
+    },
+    {
+      "bytes": 7524,
+      "gitBlob": "4be10f6aadda010774e18843d90265c632be42a6",
+      "path": "/home/agent/jain-830f/review/disc-norm-warning-readonly-830f/DiscSpliceCutoffLongNeckOrdinaryWInverseAudit.lean",
+      "sha256": "1086f9c806c8c5d4f87ec750da424a3705d5fa26868fe4fb4531a346d9438888"
+    }
+  ],
+  "proofEdits": false,
+  "remoteWrites": false,
+  "reviewer": "gap_scout",
+  "schema": "continuation-equation-continuity.disc-norm-warning-compatibility-review.830f/v1",
+  "sourceInventory": {
+    "bytes": 368233,
+    "path": "/home/agent/jain-830f/review/checkpoint20-source-inventory-830f.json",
+    "sha256": "43df8baba17a90f3877a8e6ce8d5b4f31d02e9a90ef46dff7f38b552d6ba523f"
+  },
+  "statusEdits": false
+}

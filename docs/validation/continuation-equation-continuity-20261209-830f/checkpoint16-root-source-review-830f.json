@@ -1,0 +1,68 @@
+{
+  "all_bound_support_and_policy_bytes_equal_immutable_parent": true,
+  "baseline_commit": "61d423b172266fc3e35bd93e93825df144fa6d38",
+  "candidates": {
+    "FramesJetsCompact": {
+      "before_matches_immutable_parent": true,
+      "before_sha256": "7239827a7076e4d193c47f480d1c77aa87b5163aa76b50e42f430e17ed5b4b03",
+      "candidate_path": "/home/agent/jain-830f/review/candidates/checkpoint16-compact-explicit-joint/FramesJetsCompact.lean",
+      "candidate_sha256": "9f6d14513ee378755a20abbd60167b8647039d9b1bc8c2cde5ef9ebede8df9b2",
+      "exact_diff": "--- parent/FramesJetsCompact\n+++ candidate/FramesJetsCompact\n@@ -202,10 +202,13 @@\n     funext d\n     have h := DFunLike.congr_fun (hT.matrix_eq R (T.spliced_le R R.property) d)\n       (stripParameter z.1, chordParameter z.2)\n-    simpa only [RotationField.matrixMap, ContinuousMap.coe_mk] using\n-      h.trans (jointSplicedMatrix_eq _ _ _ _ _ _\n-        (hT.neck R (T.spliced_le R R.property)) hT.fixed\n-        (hT.good R (T.spliced_le R R.property)) d hz)\n+    have hJoint := jointSplicedMatrix_eq\n+      (a := C.straightC u.map) (b := C.straightC w.map)\n+      (fun r ↦ C.straightC (negativeBreakingPreglue C w u r)) (fun r ↦ -(r / 2))\n+      T.spliced.Tu T.spliced.Tw (x.val chordStart) T.flow.toRotationFamily\n+      (R := (R : ℝ)) (hT.neck R (T.spliced_le R R.property)) hT.fixed\n+      (hT.good R (T.spliced_le R R.property)) d (z := z) hz\n+    simpa only [RotationField.matrixMap, ContinuousMap.coe_mk] using h.trans hJoint\n   simp only [negativeCompactBaseFeatures, stripMap, cobordismFixedBoundaryFeature,\n     ContinuousMap.coe_mk, negativeCompactBaseJoint]\n   apply Prod.ext\n@@ -305,10 +308,13 @@\n     funext d\n     have h := DFunLike.congr_fun (hT.matrix_eq R (T.spliced_le R R.property) d)\n       (stripParameter z.1, chordParameter z.2)\n-    simpa only [RotationField.matrixMap, ContinuousMap.coe_mk] using\n-      h.trans (jointSplicedMatrix_eq _ _ _ _ _ _\n-        (hT.neck R (T.spliced_le R R.property)) hT.fixed\n-        (hT.good R (T.spliced_le R R.property)) d hz)\n+    have hJoint := jointSplicedMatrix_eq\n+      (a := C.straightC w.map) (b := C.straightC u.map)\n+      (fun r ↦ C.straightC (positiveBreakingPreglue C w u r)) (fun r ↦ r / 2)\n+      T.spliced.Tw T.spliced.Tu (x.val chordStart) T.flow.toRotationFamily\n+      (R := (R : ℝ)) (hT.neck R (T.spliced_le R R.property)) hT.fixed\n+      (hT.good R (T.spliced_le R R.property)) d (z := z) hz\n+    simpa only [RotationField.matrixMap, ContinuousMap.coe_mk] using h.trans hJoint\n   simp only [positiveCompactBaseFeatures, stripMap, cobordismFixedBoundaryFeature,\n     ContinuousMap.coe_mk, positiveCompactBaseJoint]\n   apply Prod.ext\n",
+      "path": "JainFirst/Unconditional/ContinuationEquationContinuity/FramesJetsCompact.lean"
+    },
+    "MovingContinuity": {
+      "before_matches_immutable_parent": true,
+      "before_sha256": "4b32207c98b5766d24cfd40585cee2089f73902749bc8a6ab7721685a32b388d",
+      "candidate_path": "/home/agent/jain-830f/review/candidates/checkpoint16-moving-tuple/MovingContinuity.lean",
+      "candidate_sha256": "c922faacfafcda6ce14843d0692166793f92f9a299109756d6df2d328b6bbff8",
+      "exact_diff": "--- parent/MovingContinuity\n+++ candidate/MovingContinuity\n@@ -83,6 +83,15 @@\n     exact h.congr (fun q ↦ ((certificate q).right_eq d).symm)\n \n end Formula\n+\n+/-- Replace only the final coordinate of an already identified tuple. -/\n+private theorem tuple_replace_final\n+    {A B C D E : Type*} {p : A × B × C × D × E}\n+    {a : A} {b : B} {c : C} {d : D} {e e' : E}\n+    (h : p = (a, b, c, d, e)) (hLast : p.2.2.2.2 = e') :\n+    p = (a, b, c, d, e') := by\n+  subst p\n+  exact congrArg (fun z : E ↦ (a, b, c, d, z)) hLast\n \n section Moving\n \n@@ -155,21 +164,9 @@\n           (negativeBreakingPreglue C w u R) q),\n           movingAssemble (sphereCoords (w.map (mid, mid))) ((T.field R hR).matrixMap q)))) := by\n   have he := DFunLike.congr_fun (T.features_eq R hR) q\n-  have hClock := congrArg Prod.fst he\n-  have hTaper := congrArg (fun v ↦ v.2.1) he\n-  have hTime := congrArg (fun v ↦ v.2.2.1) he\n-  have hPosition := congrArg (fun v ↦ v.2.2.2.1) he\n-  apply Prod.ext\n-  · simpa only [compactContinuationPhysicalFeature, ContinuousMap.coe_mk] using hClock\n-  apply Prod.ext\n-  · simpa only [compactContinuationPhysicalFeature, ContinuousMap.coe_mk] using hTaper\n-  apply Prod.ext\n-  · simpa only [compactContinuationPhysicalFeature, cobordismFixedBoundaryFeature,\n-      ContinuousMap.coe_mk] using hTime\n-  apply Prod.ext\n-  · simpa only [compactContinuationPhysicalFeature, cobordismFixedBoundaryFeature,\n-      ContinuousMap.coe_mk] using hPosition\n-  exact T.features_frame R hR q\n+  simp only [compactContinuationPhysicalFeature, cobordismFixedBoundaryFeature,\n+    ContinuousMap.coe_mk] at he\n+  exact tuple_replace_final he (T.features_frame R hR q)\n \n include hFormula\n \n@@ -229,21 +226,9 @@\n           (positiveBreakingPreglue C w u R) q),\n           movingAssemble (sphereCoords (w.map (mid, mid))) ((T.field R hR).matrixMap q)))) := by\n   have he := DFunLike.congr_fun (T.features_eq R hR) q\n-  have hClock := congrArg Prod.fst he\n-  have hTaper := congrArg (fun v ↦ v.2.1) he\n-  have hTime := congrArg (fun v ↦ v.2.2.1) he\n-  have hPosition := congrArg (fun v ↦ v.2.2.2.1) he\n-  apply Prod.ext\n-  · simpa only [compactContinuationPhysicalFeature, ContinuousMap.coe_mk] using hClock\n-  apply Prod.ext\n-  · simpa only [compactContinuationPhysicalFeature, ContinuousMap.coe_mk] using hTaper\n-  apply Prod.ext\n-  · simpa only [compactContinuationPhysicalFeature, cobordismFixedBoundaryFeature,\n-      ContinuousMap.coe_mk] using hTime\n-  apply Prod.ext\n-  · simpa only [compactContinuationPhysicalFeature, cobordismFixedBoundaryFeature,\n-      ContinuousMap.coe_mk] using hPosition\n-  exact T.features_frame R hR q\n+  simp only [compactContinuationPhysicalFeature, cobordismFixedBoundaryFeature,\n+    ContinuousMap.coe_mk] at he\n+  exact tuple_replace_final he (T.features_frame R hR q)\n \n include hFormula\n \n",
+      "path": "JainFirst/Unconditional/ContinuationEquationContinuity/MovingContinuity.lean"
+    }
+  },
+  "diagnostic": {
+    "log_sha256": "9f46a074cdafe1163b39eee0a5c058553a3b7d121b439a2871fafc67e7a498fe",
+    "run_id": 48280138139
+  },
+  "findings": {
+    "compact_composition": "The literal joint equality is first instantiated without the final expected goal; it is then composed with the evaluated retained matrix_eq. hN,hF,hG,R,z are original values/certificates. All14 existing headers, both data definitions, tuple/readout/midpoint steps, imports/instances/options unchanged.",
+    "compact_negative": "a=straightC u.map,b=straightC w.map,Y(r)=straightC(negativeBreakingPreglue C w u r),κ(r)=-(r/2),Tu/Tw order,c=x.val chordStart,ρ=T.flow.toRotationFamily. All are the exact original retained formula data.",
+    "compact_positive": "a=straightC w.map,b=straightC u.map,Y(r)=straightC(positiveBreakingPreglue C w u r),κ(r)=r/2,Tw/Tu order,c=x.val chordStart,ρ=T.flow.toRotationFamily. All are the exact original retained formula data.",
+    "failure_interpretation": "Source locations identify dependent Good instantiation as first compact timeout; subsequent Prod.ext timeouts may be cascading but this is not established by the original log. Moving original-instance alignment did not eliminate the diagnosed memory errors. No term-size, memory, or timeout improvement is claimed.",
+    "mathematical_contract": "Checkpoint15 joint naturality/continuity predicates, all nine paper branches and original selected inputs/weights remain untouched. No manuscript edit, new assumption, choice, phase theorem or weakening.",
+    "moving_actual_tuple": "The five coordinates are the original clock/strip-time pair, original tapered gauge clock, width coordinate, included original planar pullback centre, and complete assembled frame. features_eq supplies the first four and an old final coordinate; features_frame supplies the actual desired final coordinate. Old and new final coordinates are distinct lemma parameters, so the final goal does not incorrectly constrain the original feature equality.",
+    "moving_generic_lemma": "For right-associated p:A×B×C×D×E, substitute p=(a,b,c,d,e). The existing last-coordinate equality becomes e=e′; congrArg (fun z => (a,b,c,d,z)) gives the target. No topology, norm, retained record, geometric premise or axiom is introduced.",
+    "moving_preservation": "Only two existing private proof bodies change; all12 existing headers, nine public heads, all other proof bodies, original6 local instances/imports/options remain. One proved private helper is added outside geometric section and is covered by the unchanged actual-origin audit."
+  },
+  "lean_executed": false,
+  "mathematical_acceptance": false,
+  "required_next": [
+    "Independent crossreviews of exact candidates",
+    "Apply only reviewed bytes",
+    "Full source/import/options delta binding",
+    "Fresh owned checks and exhaustive actual-origin audit",
+    "Independent complete closed-type/contract/evidence review",
+    "Actual checked-to-prospective-merge input identity reconciliation"
+  ],
+  "reviewer": "root",
+  "reviewer_independence": {
+    "FramesJetsCompact": "Candidate authored by gap_scout following root suggestion to instantiate data and separate hJoint. Root is not an independent strategy reviewer for this repair; separate equation_transport review is required before application.",
+    "MovingContinuity": "Candidate and generic-lemma strategy authored by equation_transport; root read exact diff and original defining sources independently."
+  },
+  "schema": "checkpoint16-root-candidate-source-review-830f/v1",
+  "source_application": false,
+  "status": "source-reviewed scratch candidates; no compiler or mathematical acceptance",
+  "support_and_policy_sha256": {
+    ".github/workflows/continuation-equation-continuity-check-830f.yml": "2c08c104efe7c8ad86523c8381942a9900029da3f1abe87b78be9855f44350a8",
+    "JainFirst/Pairwise/CobordismFixedBoundaryCompactTube.lean": "6438265d1755a602ac7f780df94a2575e668a8b64bafae84e68bca863fd20d56",
+    "JainFirst/Pairwise/NativeSelectedContinuationSectionReadout.lean": "a932d20d9151e43dae7ab31d1693efda00b4a429b0abd75c21278db736f8b0be",
+    "JainFirst/Unconditional/ContinuationBreakingFrames/MovingAssembly.lean": "68a8885d2726744befe7db0db59f7c10a370baebad0a80fe772429f53034dc59",
+    "JainFirst/Unconditional/ContinuationEquationContinuity/Audit.lean": "9dc9d817602cca07b8a4bacd074d35c608a9f149685855aa5708e8052d8e0ca5",
+    "JainFirst/Unconditional/ContinuationEquationContinuity/CONTRACT.md": "f55fce1a5109678929db4072ad8b34dac34b55bbac5fbea68ab08936cad956a4",
+    "JainFirst/Unconditional/ContinuationEquationContinuity/FrameJointSmooth.lean": "386056cf1fad37b3cbd666803df732162087358ac55cf8e1ec6d597105865648",
+    "JainFirst/Unconditional/ContinuationEquationContinuity/FramesCanonical.lean": "f33b53fd39d5b5f4b131488f30dd00e81e6416308b4d53fe46473c9a24490315",
+    "JainFirst/Unconditional/ContinuationEquationContinuity/original-action.json": "596ef6ffcc1cc9c77b72c3e91129651fa7dedb81b4dcab45ea4526223d4fc287",
+    "ci/lean/contributions/continuation-equation-continuity-20261209-830f.json": "b5598fa1a1fe5d11d4ce566c14136d1430ae215611bcc5a46eb2947ab79634cc",
+    "tools/lean/ci.py": "8acf5bb0d143e712ac10061b4020c562c4ace0e749f4c41df753af29580335be",
+    "tools/lean/lean_gate.py": "83bc9b2addcfe870bc211e0727cc0b376c7d6cdfa4e7a26ea908e1b41579bd3e"
+  }
+}

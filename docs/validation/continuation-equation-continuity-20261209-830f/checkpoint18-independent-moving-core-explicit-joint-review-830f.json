@@ -1,0 +1,180 @@
+{
+  "schema": "independent-moving-core-explicit-joint-review-830f/v1",
+  "reviewer": "equation_transport",
+  "status": "source-level review passed; scratch candidate not applied or compiled",
+  "frozen_commit": "23396bf893065b17bbdf812d7d37f74a6b2259e6",
+  "source": "JainFirst/Unconditional/ContinuationEquationContinuity/FramesJetsMovingCore.lean",
+  "before_sha256": "81d88ec422e51ae09322b81907632d5c4b97df6decce1f8b0e47ae7a357c5e72",
+  "candidate_path": "/home/agent/jain-830f/review/candidates/checkpoint18-moving-core-explicit-joint/FramesJetsMovingCore.lean",
+  "candidate_sha256": "03c4af7c43c356dc5deb4b69b9784ec1389f6a114ce6ea47be5204c758dd29d0",
+  "author_report": {
+    "path": "/home/agent/jain-830f/review/checkpoint18-moving-core-explicit-joint-author-candidate-830f.json",
+    "sha256": "19dc1ec675b1150ee28c3efe28b6ccf76d1a6e9addd1a15bf44240cf839ab05b"
+  },
+  "diagnostics": {
+    "run_id": 48289723159,
+    "checked_integration": "e45078d6a4f5bf8b63ae724acaf39d6724fe31fc",
+    "checked_base": "d4fc0635a5d477bde00afa3a6e6bb2ab6d996817",
+    "log_path": "/home/agent/jain-830f/hosted/run-48289723159/unpacked/run/logs/incremental.log",
+    "log_sha256": "7df47267edb80be3181d87652be2f394597cf18c6e89ed4c7fab86f5c8bafda0",
+    "actual_errors": [
+      {
+        "line": 107,
+        "column": 30,
+        "message": "(deterministic) timeout at `isDefEq`, maximum number of heartbeats (6200000) has been reached"
+      },
+      {
+        "line": 106,
+        "column": 44,
+        "message": "(deterministic) timeout at `«synthesize pending MVars»`, maximum number of heartbeats (6200000) has been reached"
+      },
+      {
+        "line": 202,
+        "column": 30,
+        "message": "(deterministic) timeout at `whnf`, maximum number of heartbeats (6200000) has been reached"
+      },
+      {
+        "line": 201,
+        "column": 44,
+        "message": "(deterministic) timeout at `«synthesize pending MVars»`, maximum number of heartbeats (6200000) has been reached"
+      }
+    ]
+  },
+  "verified_changes": {
+    "exactly_two_expected_replacements": true,
+    "exact_patch_independently_reproduced": true,
+    "all12_existing_headers_byte_identical": true,
+    "both_joint_data_definitions_byte_identical": true,
+    "remaining_source_bytes_unchanged": true,
+    "original_matrix_eq_rewrite_and_product_decomposition_unchanged": true,
+    "all_imports_options_instances_gates_unchanged": true,
+    "no_new_declarations_or_premises": true
+  },
+  "signed_argument_checks": [
+    {
+      "sign": "negative",
+      "a": "sphereCoordsC u.map",
+      "b": "sphereCoordsC w.map",
+      "Y": "fun r ↦ sphereCoordsC (negativeBreakingPreglue C w u r)",
+      "kappa": "fun r ↦ -(r / 2)",
+      "transport_order": [
+        "T.Tu",
+        "T.Tw"
+      ],
+      "centre": "sphereCoords (x.val chordStart)",
+      "rotation": "idRotationFamily (Bool ⊕ D)",
+      "neck": "(R : ℝ)",
+      "point": "z",
+      "same_certificate": "hT R R.property"
+    },
+    {
+      "sign": "positive",
+      "a": "sphereCoordsC w.map",
+      "b": "sphereCoordsC u.map",
+      "Y": "fun r ↦ sphereCoordsC (positiveBreakingPreglue C w u r)",
+      "kappa": "fun r ↦ r / 2",
+      "transport_order": [
+        "T.Tw",
+        "T.Tu"
+      ],
+      "centre": "sphereCoords (x.val chordStart)",
+      "rotation": "idRotationFamily (Bool ⊕ D)",
+      "neck": "(R : ℝ)",
+      "point": "z",
+      "same_certificate": "hT R R.property"
+    }
+  ],
+  "mathematical_assessment": [
+    "The original NegativeMovingFrames/PositiveMovingFrames transports are indexed by sphereCoordsC u.map and sphereCoordsC w.map. The explicit negative and positive argument orders are exactly those in NegativeMovingFormula and PositiveMovingFormula, not the compact chord-straightened endpoint formulas.",
+    "NeckRotationFormula.matrix_eq identifies the actual stored field with splicedMatrix for idRotationFamily on Bool ⊕ D using the same neck/fixed/good proof projections. The unchanged rewrite therefore leaves exactly the left-hand side of jointSplicedMatrix_eq.",
+    "jointSplicedMatrix_eq retains the same physical closed-strip evaluation (stripParameter z.1,chordParameter z.2), actual real neck R, original sphere chord-start centre and midpoint-normalized matrix. Its right-hand side is the unchanged joint formula at (R,z).",
+    "Materializing hJoint without an expected goal type before exact hJoint changes only elaboration order. No value identity, derivative statement, frame, trace, weight, preglue, source geometry or retained-family witness is changed.",
+    "The actual diagnostics are deterministic heartbeat exhaustion at dependent Good/pending-metavariable elaboration, under the unchanged6200000 limit. The current compact module provides an already incrementally built same-shape explicit-argument precedent. This supports a repair attempt but is not evidence that the present candidate has compiled or improved resource use."
+  ],
+  "support_bindings": [
+    {
+      "path": "JainFirst/Unconditional/ContinuationEquationContinuity/FrameJointSmooth.lean",
+      "sha256": "386056cf1fad37b3cbd666803df732162087358ac55cf8e1ec6d597105865648",
+      "line_range": [
+        53,
+        98
+      ],
+      "reason": "Exact generalized matrix identity arguments and conclusion."
+    },
+    {
+      "path": "JainFirst/Unconditional/ContinuationEquationContinuity/MovingCanonical.lean",
+      "sha256": "52b759e5be874ed7981c8d83005283c48534e2a83e3bf6a4732bd8c6809eec39",
+      "line_range": [
+        90,
+        118
+      ],
+      "reason": "Original negative Tu/Tw and positive Tw/Tu NeckRotationFormula predicates and signed splice centers."
+    },
+    {
+      "path": "JainFirst/Unconditional/ContinuationEquationContinuity/MovingSpliceFormula.lean",
+      "sha256": "7b3f1eedb72cddeeb1f5560bac9fa9c1b3b2ec0b942d9295650508b335c80ab3",
+      "line_range": [
+        45,
+        55
+      ],
+      "reason": "Original neck/fixed/good proof projections and identity RotationFamily in matrix_eq."
+    },
+    {
+      "path": "JainFirst/Unconditional/ContinuationBreakingFrames/MovingAssembly.lean",
+      "sha256": "68a8885d2726744befe7db0db59f7c10a370baebad0a80fe772429f53034dc59",
+      "line_range": [
+        212,
+        228
+      ],
+      "reason": "Retained Tu is based on sphereCoordsC u.map; retained Tw is based on sphereCoordsC w.map."
+    },
+    {
+      "path": "JainFirst/Unconditional/ContinuationEquationContinuity/FramesJetsCompact.lean",
+      "sha256": "9f6d14513ee378755a20abbd60167b8647039d9b1bc8c2cde5ef9ebede8df9b2",
+      "line_range": [
+        205,
+        211
+      ],
+      "reason": "Already incrementally built exact explicit-hJoint proof-structure precedent; this does not establish current candidate performance."
+    },
+    {
+      "path": "JainFirst/Unconditional/ContinuationEquationContinuity/Audit.lean",
+      "sha256": "9dc9d817602cca07b8a4bacd074d35c608a9f149685855aa5708e8052d8e0ca5"
+    },
+    {
+      "path": "JainFirst/Unconditional/ContinuationEquationContinuity/original-action.json",
+      "sha256": "596ef6ffcc1cc9c77b72c3e91129651fa7dedb81b4dcab45ea4526223d4fc287"
+    },
+    {
+      "path": "tools/lean/ci.py",
+      "sha256": "8acf5bb0d143e712ac10061b4020c562c4ace0e749f4c41df753af29580335be"
+    },
+    {
+      "path": "tools/lean/lean_gate.py",
+      "sha256": "83bc9b2addcfe870bc211e0727cc0b376c7d6cdfa4e7a26ea908e1b41579bd3e"
+    }
+  ],
+  "existing_public_head_names": [
+    "negativeMovingCoreJoint",
+    "contDiffOn_negativeMovingCoreJoint",
+    "negativeMovingCoreJoint_eq",
+    "contDiffOn_negativeMovingCoreFeatures",
+    "tendstoUniformlyOn_negativeMovingCoreFeatureJet",
+    "exists_negativeMovingCoreFeatureJet_bound",
+    "positiveMovingCoreJoint",
+    "contDiffOn_positiveMovingCoreJoint",
+    "positiveMovingCoreJoint_eq",
+    "contDiffOn_positiveMovingCoreFeatures",
+    "tendstoUniformlyOn_positiveMovingCoreFeatureJet",
+    "exists_positiveMovingCoreFeatureJet_bound"
+  ],
+  "limits": {
+    "source_or_index_changes": false,
+    "lean_executed": false,
+    "compiler_acceptance": false,
+    "resource_improvement_claimed": false,
+    "new_assumptions": false,
+    "full_action_acceptance": false,
+    "fresh_or_axiom_audit_reached": false
+  }
+}
