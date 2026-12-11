@@ -134,8 +134,9 @@ theorem exists_retainedCompact_regionalRecovery_bound_of_native
   have hEq : (fun q : Point ↦ Q (a q, e q) - Q (a q, 0)) =
       retainedCompactRecoveryCoordinates g Q shift e := by
     funext q
-    have h0 : Q (a q, 0) = 0 :=
-      hZero (stripParameter (q + (shift, 0)).1, chordParameter (q + (shift, 0)).2)
+    have h0 : Q (a q, 0) = 0 := by
+      dsimp only [a, χ, cobordismFixedBoundary_physicalFeatures]
+      exact hZero (stripParameter (q + (shift, 0)).1, chordParameter (q + (shift, 0)).2)
     rw [h0, sub_zero]
     rfl
   change ‖(fun q : Point ↦ Q (a q, e q) - Q (a q, 0)) z‖ +
