@@ -91,8 +91,7 @@ theorem exists_cobordismFixedBoundary_originalSpectralDirectionalEnd
     ∃ B : Lp (Jet →L[ℝ] E) ∞ ν,
       (∀ᵐ z ∂ν, ∀ v : Jet,
         B z v = v.2.1 +
-          (cobordismFixedBoundary_timeEndComplex A F positive z.2)
-            .toLinearMap.toContinuousLinearMap v.2.2) ∧
+          (cobordismFixedBoundary_timeEndComplex A F positive z.2).toLinearMap.toContinuousLinearMap v.2.2) ∧
       (∀ᵐ z ∂ν, ∀ v : Jet,
         B z v = v.2.1 +
           C.principal (cobordismFixedBoundary_limitBackground i u F positive z.2, 0)
@@ -101,38 +100,32 @@ theorem exists_cobordismFixedBoundary_originalSpectralDirectionalEnd
         (stripJetOperator 0 Q 4 (stripDirectionalSymbol B a)).IsInvertible := by
   let e : E ≃L[ℝ] TangentSpace I (g.val chordStart) :=
     F.frame (side positive, mid)
-  let σ := (hω.isNondegenerate.symplecticFormAt (g.val chordStart))
-    .transport e.symm.toLinearEquiv
+  let σ := (hω.isNondegenerate.symplecticFormAt (g.val chordStart)).transport e.symm.toLinearEquiv
   let J := zeroHEndNormalizedACS A (g.val chordStart) e
   let Q₀ := (mfderiv I₀ I j₀ p).range.map e.symm.toLinearEquiv.toLinearMap
   let Q₁ := (mfderiv I₁ I j₁ q).range.map e.symm.toLinearEquiv.toLinearMap
   have hJ (t : ℝ) :
       (J t).toLinearMap.toContinuousLinearMap =
-        (cobordismFixedBoundary_timeEndComplex A F positive t)
-          .toLinearMap.toContinuousLinearMap := by
+        (cobordismFixedBoundary_timeEndComplex A F positive t).toLinearMap.toContinuousLinearMap := by
     apply ContinuousLinearMap.ext
     intro v
     change e.symm (A.complexStructure.tangentEndomorphism
       (t, g.val chordStart) (e v)) =
-      e.symm ((A.complexStructure.freezeSmooth t)
-        .almostComplexStructureAt (u (side positive, mid)) (e v))
+      e.symm ((A.complexStructure.freezeSmooth t).almostComplexStructureAt (u (side positive, mid)) (e v))
     rw [fixedBoundary_frozen_native_apply, hPoint]
   have hJs : ContDiffOn ℝ ∞
       (fun t ↦ (J t).toLinearMap.toContinuousLinearMap) Width :=
-    (contDiffOn_cobordismFixedBoundary_timeEndComplex C positive hFace hFrame)
-      .congr (fun t _ ↦ hJ t)
+    (contDiffOn_cobordismFixedBoundary_timeEndComplex C positive hFace hFrame).congr (fun t _ ↦ hJ t)
   have hJc : Continuous (fun t ↦ (J t).toLinearMap.toContinuousLinearMap) :=
     zeroHEndNormalizedACS_continuous A (g.val chordStart) e
   have hComp (t : ℝ) (_ : t ∈ Width) : σ.Compatible (J t) :=
     zeroHEndNormalizedACS_compatible A hω (g.val chordStart) e t
   have hBase₀ :
-      (hω.isNondegenerate.symplecticFormAt (g.val chordStart))
-        .IsLagrangian (mfderiv I₀ I j₀ p).range := by
+      (hω.isNondegenerate.symplecticFormAt (g.val chordStart)).IsLagrangian (mfderiv I₀ I j₀ p).range := by
     rw [← hp.trans hPoint]
     exact hω.isNondegenerate.isLagrangianMap_iff_forall.1 hL₀.isLagrangianMap p
   have hBase₁ :
-      (hω.isNondegenerate.symplecticFormAt (g.val chordStart))
-        .IsLagrangian (mfderiv I₁ I j₁ q).range := by
+      (hω.isNondegenerate.symplecticFormAt (g.val chordStart)).IsLagrangian (mfderiv I₁ I j₁ q).range := by
     rw [← hq.trans hPoint]
     exact hω.isNondegenerate.isLagrangianMap_iff_forall.1 hL₁.isLagrangianMap q
   have hQ₀ : σ.IsLagrangian Q₀ := hBase₀.map_transport
@@ -169,8 +162,7 @@ theorem exists_cobordismFixedBoundary_originalSpectralDirectionalEnd
       LinearMap.coe_toContinuousLinearMap'] using hz v
   have hBT : ∀ᵐ z ∂ν, ∀ v : Jet,
       B z v = v.2.1 +
-        (cobordismFixedBoundary_timeEndComplex A F positive z.2)
-          .toLinearMap.toContinuousLinearMap v.2.2 := by
+        (cobordismFixedBoundary_timeEndComplex A F positive z.2).toLinearMap.toContinuousLinearMap v.2.2 := by
     filter_upwards [hBN] with z hz v
     have hApply := DFunLike.congr_fun (hJ z.2) v.2.2
     exact (hz v).trans (congrArg (fun w : E ↦ v.2.1 + w) hApply)

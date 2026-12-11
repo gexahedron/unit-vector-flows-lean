@@ -107,8 +107,7 @@ theorem exists_cobordismFixedBoundary_originalSpectralDirectional_rightInverse
     ∃ B : Bool → Symbol,
       (∀ b, ∀ᵐ z ∂ν, ∀ v : Jet,
         B b z v = v.2.1 +
-          (cobordismFixedBoundary_timeEndComplex A F b z.2)
-            .toLinearMap.toContinuousLinearMap v.2.2) ∧
+          (cobordismFixedBoundary_timeEndComplex A F b z.2).toLinearMap.toContinuousLinearMap v.2.2) ∧
       (∀ b, ∀ᵐ z ∂ν, ∀ v : Jet,
         B b z v = v.2.1 +
           C.principal (cobordismFixedBoundary_limitBackground i u F b z.2, 0)
@@ -273,8 +272,7 @@ theorem exists_cobordismFixedBoundary_originalSpectralDirectional_rightInverse
       exact ((le_add_of_nonneg_right (norm_nonneg _)).trans (hs t ht)).trans hεs
     have hZac : ContinuousOn (Za b) Floer.openStrip :=
       (continuousOn_const : ContinuousOn
-        (fun _ : Point ↦ -(a • ContinuousLinearMap.id ℝ E)) Floer.openStrip)
-        .congr (fun z hz ↦ hZa b z hz)
+        (fun _ : Point ↦ -(a • ContinuousLinearMap.id ℝ E)) Floer.openStrip).congr (fun z hz ↦ hZa b z hz)
     have hZab : ∃ K ≥ (0 : ℝ), ∀ z ∈ Floer.openStrip, ‖Za b z‖ ≤ K :=
       ⟨|a|, abs_nonneg _, fun z hz ↦ by rw [hZa b z hz, norm_neg]; exact hConst⟩
     let M₀ := stripDirectionalSymbol (B b) a
