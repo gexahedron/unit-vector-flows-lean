@@ -207,7 +207,7 @@ omit [NormedSpace ℝ V] in
 private theorem norm_L4_eq_fourth_root (f : Pt → V) (hf : MemLp f 4 ν) :
     ‖hf.toLp f‖ = (∫ z, ‖f z‖ ^ (4 : ℕ) ∂ν) ^ (1 / 4 : ℝ) := by
   rw [Lp.norm_toLp, toReal_eLpNorm,
-    lpNorm_eq_integral_norm_rpow_toReal (by norm_num) (by simp) hf.aestronglyMeasurable] <;>
+    lpNorm_eq_integral_norm_rpow_toReal (by norm_num) (by simp) hf.aestronglyMeasurable];
     simp only [ENNReal.toReal_ofNat, Real.rpow_ofNat, one_div]
 
 private theorem three_band_L4
@@ -277,7 +277,7 @@ private theorem three_band_L4
     rw [← Real.exp_nat_mul]
     apply Real.exp_le_exp.mpr
     have h := mul_le_mul_of_nonneg_right (min_le_right μ (1 - δ)) hT₀
-    norm_num <;> nlinarith only [h]
+    norm_num; nlinarith only [h]
   have hBC :
       2 * (B * Real.exp (-(μ * T))) ^ (4 : ℕ) ≤
         (2 * B ^ (4 : ℕ)) * Real.exp (-(κ * T)) ^ (4 : ℕ) := by

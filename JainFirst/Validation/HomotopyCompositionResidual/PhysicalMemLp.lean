@@ -59,7 +59,7 @@ def readTangent (i : M → V) (p : TangentBundle I M) : V :=
   mfderiv I 𝓘(ℝ, V) i p.1 p.2
 
 private theorem continuous_readTangent (i : SmoothEmbedding I 𝓘(ℝ, V) ∞ M V) :
-    Continuous (readTangent i) := by
+    Continuous (readTangent (I := I) i) := by
   have hT := i.contMDiff.continuous_tangentMap (by simp)
   simpa only [readTangent, Function.comp_apply, tangentMap,
     tangentBundleModelSpaceHomeomorph_coe] using
@@ -73,9 +73,9 @@ private theorem continuousOn_native_withinBundle (U : C(Sq, M))
         TangentBundle I M)) closedStrip := by
   let lift : Pt → TangentBundle IS Pt := fun z ↦ ⟨z, v⟩
   have hLift : Continuous lift := by
-    simpa only [lift, Function.comp_apply, tangentBundleModelSpaceHomeomorph_coe_symm] using
-      ((tangentBundleModelSpaceHomeomorph IS).symm.continuous.comp
-        (continuous_id.prodMk (continuous_const : Continuous (fun _ : Pt ↦ v))))
+    have hSmooth : ContMDiff IS (IS).tangent ∞ lift :=
+      (contMDiff_vectorSpace_iff_contDiff (V := fun _ : Pt ↦ v)).2 contDiff_const
+    exact hSmooth.continuous
   have hDeriv := hU.continuousOn_tangentMapWithin (by simp)
     uniqueDiffOn_closedStrip'.uniqueMDiffOn
   have hMaps : MapsTo lift closedStrip
@@ -158,12 +158,12 @@ theorem original_weightedPhysical_memLp_of_supported_closedStrip
   have hG : ContinuousOn G K :=
     (hWeight.continuousOn.smul (continuousOn_withinPhysicalResidual i hω D U hU)).mono hKstrip
   obtain ⟨B, hB⟩ := hK.exists_bound_of_continuousOn hG
-  have hMeas : AEStronglyMeasurable G (ν.restrict S) :=
+  have hMeas : AEStronglyMeasurable G (Measure.restrict ν S) :=
     hG.aestronglyMeasurable_of_subset_isCompact hK hmS hSK
   have hFin : ν S ≠ ∞ :=
     ((measure_mono hSK).trans_lt hK.measure_lt_top).ne
-  letI : IsFiniteMeasure (ν.restrict S) := isFiniteMeasure_restrict.2 hFin
-  have hGmem : MemLp G 4 (ν.restrict S) :=
+  letI : IsFiniteMeasure (Measure.restrict ν S) := isFiniteMeasure_restrict.2 hFin
+  have hGmem : MemLp G 4 (Measure.restrict ν S) :=
     MemLp.of_bound hMeas B ((ae_restrict_mem hmS).mono fun z hz ↦ hB z (hSK hz))
   have hInd := (memLp_indicator_iff_restrict hmS.nullMeasurableSet).2 hGmem
   have hAE : S.indicator G =ᵐ[ν] weightedPhysical δ (physicalResidual i D U) := by
