@@ -1,0 +1,233 @@
+{
+  "schema": "prescribed-geometry-second-compiler-repair-v1",
+  "status": "UNCOMPILED_PROOF_REPAIR_PROPOSAL",
+  "author": "root",
+  "parent": "a1621b115cb4a9e75c92e3c7789214b07857da42",
+  "parent_tree": "7bf7f7b65e291c9338bc3ba62d78867f5b167160",
+  "original": {
+    "ref": "6a981a076d15e4f75b30cd0a207fd0969b02f3c1",
+    "path": "JainFirst/Pairwise/NativePrescribedTransportFrameGauge.lean",
+    "bytes": 14604,
+    "sha256": "3cdd7cf9d599e65a6430688fcc6ad7eb24211e3a6ac3f1cc6371af8896939cdf"
+  },
+  "proposed": {
+    "path": "docs/research/continuation-readout-retention-6e96/prescribed-geometry-second-compiler-repair-candidate/JainFirst/Pairwise/NativePrescribedTransportFrameGauge.lean",
+    "bytes": 15232,
+    "sha256": "f5eb8e78388dd46520dbdb9b7a6f5ddd2e476fd58141391486be835cec99edcc"
+  },
+  "original_failure": {
+    "run": 48770954959,
+    "attempt": 1,
+    "job": 149934648059,
+    "producer": "d90cf8baba3e3879e9b05699d055429e9d7291d2",
+    "evidence_ref": "a1621b115cb4a9e75c92e3c7789214b07857da42",
+    "selected": {
+      "path": "docs/validation/continuation-prescribed-transport-geometry-6e96/failed-run-48770954959-attempt1/SELECTED-DIAGNOSTICS.md",
+      "bytes": 4402,
+      "sha256": "7f6e55ef3fae3d8aa7cdf013ac2b55e068479887d5e479c4f92ef1f139715525"
+    },
+    "binding": {
+      "path": "docs/validation/continuation-prescribed-transport-geometry-6e96/failed-run-48770954959-attempt1/ORIGINAL-FAILURE-BINDING.json",
+      "bytes": 8408,
+      "sha256": "e404c7ead8a0483330ceabf2e45cc897d28373f26fe5f59b3b9ae9ffda5cd4ae"
+    },
+    "errors": 7,
+    "warnings": 0,
+    "full_original_publication": false
+  },
+  "edits": {
+    "groups": [
+      {
+        "label": "Open the existing jet field without the nonexistent Block lemma",
+        "from": "open JainFirst.Native.Slice.Block (uniqueDiffOn_closedStrip stripFibreJetField)\n",
+        "to": "open JainFirst.Native.Slice.Block (stripFibreJetField)\n",
+        "count": 1,
+        "positions": [
+          1584
+        ],
+        "inverse_positions": [
+          1584
+        ]
+      },
+      {
+        "label": "Finish the exact smooth matrix equality by the public stripMap definition",
+        "from": "      rw [show (chordParameter z.2 : ℝ) = z.2 from\n        congrArg Subtype.val (projIcc_of_mem zero_le_one hz)]\n",
+        "to": "      rw [show (chordParameter z.2 : ℝ) = z.2 from\n        congrArg Subtype.val (projIcc_of_mem zero_le_one hz), stripMap]\n",
+        "count": 1,
+        "positions": [
+          4296
+        ],
+        "inverse_positions": [
+          4296
+        ]
+      },
+      {
+        "label": "Derive closed-strip unique differentiability in the prescribed-frame proof",
+        "from": "  classical\n  obtain ⟨Bstraight, hStraight⟩ := F.exists_straight_bound m hm hB\n",
+        "to": "  classical\n  have hUnique : UniqueDiffOn ℝ Floer.closedStrip := by\n    have he : Floer.closedStrip = (univ : Set ℝ) ×ˢ Icc (0 : ℝ) 1 :=\n      Set.ext (fun z ↦ by simp [Floer.closedStrip])\n    rw [he]\n    exact uniqueDiffOn_univ.prod uniqueDiffOn_Icc_zero_one\n  obtain ⟨Bstraight, hStraight⟩ := F.exists_straight_bound m hm hB\n",
+        "count": 1,
+        "positions": [
+          5350
+        ],
+        "inverse_positions": [
+          5350
+        ]
+      },
+      {
+        "label": "Derive the same closed-strip fact in the retained-feature proof",
+        "from": "  obtain ⟨B, hB, hBound⟩ := g.physicalFeature_firstJetBound\n",
+        "to": "  have hUnique : UniqueDiffOn ℝ Floer.closedStrip := by\n    have he : Floer.closedStrip = (univ : Set ℝ) ×ˢ Icc (0 : ℝ) 1 :=\n      Set.ext (fun z ↦ by simp [Floer.closedStrip])\n    rw [he]\n    exact uniqueDiffOn_univ.prod uniqueDiffOn_Icc_zero_one\n  obtain ⟨B, hB, hBound⟩ := g.physicalFeature_firstJetBound\n",
+        "count": 1,
+        "positions": [
+          10464
+        ],
+        "inverse_positions": [
+          10464
+        ]
+      },
+      {
+        "label": "Use the proved original closed-strip fact at the three derivative sites",
+        "from": "(uniqueDiffOn_closedStrip z hz)",
+        "to": "(hUnique z hz)",
+        "count": 3,
+        "positions": [
+          7066,
+          8524,
+          11620
+        ],
+        "inverse_positions": [
+          7066,
+          8507,
+          11586
+        ]
+      },
+      {
+        "label": "Use the exact operator-norm positivity for the physical read map",
+        "from": "    mul_nonneg (norm_nonneg _) hSum, fun z hz ↦ ?_⟩\n",
+        "to": "    mul_nonneg (ContinuousLinearMap.opNorm_nonneg (RotationField.readMap (m (mid, mid))))\n      hSum, fun z hz ↦ ?_⟩\n",
+        "count": 1,
+        "positions": [
+          8922
+        ],
+        "inverse_positions": [
+          8922
+        ]
+      },
+      {
+        "label": "Retain the same read-map operator norm in the final bound",
+        "from": "    (mul_le_mul_of_nonneg_left (hProduct z hz) (norm_nonneg _))\n",
+        "to": "    (mul_le_mul_of_nonneg_left (hProduct z hz)\n      (ContinuousLinearMap.opNorm_nonneg (RotationField.readMap (m (mid, mid)))))\n",
+        "count": 1,
+        "positions": [
+          9102
+        ],
+        "inverse_positions": [
+          9102
+        ]
+      },
+      {
+        "label": "Use exact operator-norm positivity for the retained-feature projection",
+        "from": "  refine ⟨‖L‖ * B, mul_nonneg (norm_nonneg _) hB, fun z hz ↦ ?_⟩\n",
+        "to": "  refine ⟨‖L‖ * B, mul_nonneg (ContinuousLinearMap.opNorm_nonneg L) hB,\n    fun z hz ↦ ?_⟩\n",
+        "count": 1,
+        "positions": [
+          11511
+        ],
+        "inverse_positions": [
+          11511
+        ]
+      },
+      {
+        "label": "Retain the projection operator norm in the final bound",
+        "from": "    (mul_le_mul_of_nonneg_left (hBound z hz) (norm_nonneg _))\n",
+        "to": "    (mul_le_mul_of_nonneg_left (hBound z hz) (ContinuousLinearMap.opNorm_nonneg L))\n",
+        "count": 1,
+        "positions": [
+          11813
+        ],
+        "inverse_positions": [
+          11813
+        ]
+      }
+    ],
+    "group_count": 9,
+    "position_count": 11,
+    "whole_forward": true,
+    "whole_inverse": true,
+    "all_four_public_headers": [
+      {
+        "kind": "def",
+        "name": "ChordRotationFlow.prescribedPhysicalRotationField",
+        "bytes": 220,
+        "sha256": "828cd368687982d98bbd99b7e66ee668e5ce168ff618dcd18f37ec7ab433a527",
+        "unchanged": true
+      },
+      {
+        "kind": "theorem",
+        "name": "ChordRotationFlow.prescribedPhysicalFrame_firstJetBound",
+        "bytes": 798,
+        "sha256": "f9e350fe89460a2283d0690bde48da1957e7b422a2179afa4ab629f874f67f94",
+        "unchanged": true
+      },
+      {
+        "kind": "theorem",
+        "name": "retainedPhysicalGeometry_matrix_firstJetBound",
+        "bytes": 296,
+        "sha256": "7ba7ef57685c0afc63aedddda87081fc47538a35f524378ad338600c907f106c",
+        "unchanged": true
+      },
+      {
+        "kind": "theorem",
+        "name": "exists_retained_to_prescribedTransport_completedEquivalences",
+        "bytes": 1750,
+        "sha256": "29cc412308879226b0d6494461de9d4a52ab48b282a3e585f2acfa9b246dda3f",
+        "unchanged": true
+      }
+    ],
+    "rotation_matrix_orthogonality_transport_fields_unchanged": true
+  },
+  "rationale": [
+    "The original open command named a nonexistent Block.uniqueDiffOn_closedStrip and aborted, also preventing the existing stripFibreJetField name from opening. Keep only the genuine field in that command.",
+    "Derive UniqueDiffOn on the literal closed strip locally from univ times Icc 0 1, using the exact established product proof from CobordismFixedBoundaryTranslationDecay. This adds no hypothesis, private exported helper or new source dependency.",
+    "The actual smoothness goal retains stripMap on the right; explicitly rewriting its public definition completes the same matrix identity.",
+    "The actual positivity goals use ContinuousLinearMap.hasOpNorm. Use its direct opNorm_nonneg theorem on the same readMap/projection, avoiding a generic SeminormedAddGroup norm projection. The matching final inequalities use the same exact quantity."
+  ],
+  "primary_inputs": [
+    {
+      "repository": "gexahedron/unit-vector-flows-lean",
+      "path": "JainFirst/Pairwise/CobordismFixedBoundaryTranslationDecay.lean",
+      "ref": "87902d293203e075fdf8d377aa7db3c0acc51da7",
+      "bytes": 7671,
+      "sha256": "5e7188dc7e862093836cb75f0770c4ae84dda37ffb4e3fb9c589259a7d468f36"
+    },
+    {
+      "repository": "gexahedron/unit-vector-flows-lean",
+      "path": "JainFirst/Floer/StripDomain.lean",
+      "ref": "87902d293203e075fdf8d377aa7db3c0acc51da7",
+      "bytes": 2554,
+      "sha256": "838141116f23eb85b7ba97d6c3c346008fd9a7091818b65c5b822a1e88d22b93"
+    },
+    {
+      "repository": "leanprover-community/mathlib4",
+      "path": "Mathlib/Analysis/Normed/Operator/Basic.lean",
+      "ref": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+      "bytes": 24694,
+      "sha256": "04aa2e67d3eaf133fe2b1048d719c079dbfc431ed38ec3ae6514abe1bdefe190"
+    }
+  ],
+  "preservation": {
+    "imports_unchanged": true,
+    "options_unchanged": true,
+    "all_theorem_contracts_unchanged": true,
+    "same_transport_and_original_delta": true,
+    "all_other_seven_owners_audit_parser_and_controls_unchanged": true,
+    "no_warning_or_heartbeat_gate_change": true
+  },
+  "limits": {
+    "native_execution": false,
+    "compiler_fix_verified": false,
+    "independent_source_review": "pending",
+    "new_index_claim": false,
+    "action_status": "Open"
+  }
+}
