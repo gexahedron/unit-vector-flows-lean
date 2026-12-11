@@ -104,6 +104,7 @@ theorem CompactActualForestPacking.exists_mixed_parent_clearance_packet
     funext n
     change (P).center inner n-(s n:ℂ) = c n
     rw [congrFun hC n]
+    dsimp only [s,root,Function.comp_apply]
     abel
   have hD : ∀ᶠ n in atTop,d n = cylindricalSphereClearance top ((P).center inner n) := by
     filter_upwards [hClear] with n hn
@@ -143,7 +144,7 @@ theorem CompactActualForestPacking.exists_mixed_parent_clearance_packet
   let ρ n := d (ξ n)/4
   have hρ (n : ℕ) : 0 < ρ n := div_pos (hd (ξ n)) (by norm_num)
   have hρ₀ : Tendsto ρ atTop (𝓝 0) := by
-    simpa only [zero_div] using (hd₀.comp hξ.tendsto_atTop).div_const (4:ℝ)
+    simpa only [ρ,Function.comp_apply,zero_div] using (hd₀.comp hξ.tendsto_atTop).div_const (4:ℝ)
   have hAbs : Tendsto (fun n ↦ |(P).scale inner (ξ n)|/d (ξ n)) atTop (𝓝 0) := by
     have h := (hSmall.comp hξ.tendsto_atTop).abs
     rw [abs_zero] at h
@@ -182,7 +183,7 @@ theorem CompactActualForestPacking.exists_mixed_parent_clearance_packet
         atTop (𝓝 ((P).map inner ((k ()*t:ℝ):ℂ))) := by
     refine (hIn t ht).congr' ?_
     filter_upwards [hξ.tendsto_atTop.eventually ((P).scale_nonzero inner)] with n hn
-    simp only [actualPackedBoundaryWidth,Function.comp_apply,ite_eq_right hn]
+    simp only [c₀,actualPackedBoundaryWidth,Function.comp_apply,ite_eq_right hn]
   obtain ⟨_α,_hα,_hOrig,⟨chain⟩⟩ :=
     compact_actual_maximal_interior_physical_neck_chain
       A.gap Qx Rx A.maximal (A.actual.refineOriginal hξ)

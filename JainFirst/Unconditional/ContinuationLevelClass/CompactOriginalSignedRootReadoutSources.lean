@@ -80,7 +80,7 @@ theorem CompactOriginalSignedRootCleanBands.marks_eq_of_original_gap_mass
     | zero => rfl
     | succ k ih => exact (hEdge k).symm.trans ih
   intro k
-  exact (hMarks k).trans Rmark.first
+  exact (hMarks k).trans ((hMarks (Fin.last C.m)).symm.trans Rmark.last)
 
 /-- The actual compact signed root construction retains its clean bands,
 the exact physical sources of their finite fences, and the same readout

@@ -62,12 +62,13 @@ theorem exists_compact_original_all_site_extraction_with_nearest_rows
   obtain ⟨T,hT,_⟩ := exists_original_rescaled_matched_bubble_trees
     A.payload A.retains A.actual hSeed (fun i ↦ W.filled i.1 i.2.val)
       (F := Forest) hForest
-  refine ⟨⟨A,T,?_,?_,A.sequence_exact⟩,rfl,?_⟩
+  have hRows : NativeForestNearestRows T.forest := by
+    rw [hT]
+    exact hNearest
+  refine ⟨⟨A,T,?_,?_,A.sequence_exact⟩,rfl,hRows⟩
   · rw [hT,hForest]
   · rw [hT]
     exact hPayload
-  · rw [hT]
-    exact hNearest
 
 /-- The actual compact selected-window input supplies all original trees and
 their nearest rows with uniform family constants. The single returned

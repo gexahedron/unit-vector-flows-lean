@@ -138,7 +138,7 @@ theorem CompactOriginalSignedRootCleanBands.nearest_direct_child_probe_limit_of_
       rcases (hF k z).1 hz with hZ | ⟨j,hj⟩
       · exact hz0 hZ
       have hj' : points k j = some v := by
-        simpa only [z,compact_boundary_physical_offset_involutive] using hj
+        simpa only [z,compact_boundary_physical_offset_involutive top] using hj
       have hRole := (hSources k j).refine (hτ.comp hκ)
       rw [hj'] at hRole
       cases hRole with
@@ -236,7 +236,11 @@ theorem CompactOriginalSignedRootCleanBands.nearest_direct_child_probe_limit_of_
       filter_upwards [hκ.tendsto_atTop.eventually (hImage A le_rfl b ⟨hb,hbb⟩),
         hHP,hBelow,hAbove] with n hn hz hLo hHi
       apply hn
-      exact ⟨hz,by rwa [hNorm],by rwa [hNorm]⟩
+      refine ⟨hz,?_,?_⟩
+      · change C.width k.castSucc (τ (κ n))*A ≤ ‖z n-c (κ n)‖
+        simpa only [hNorm] using hLo
+      · change ‖z n-c (κ n)‖ ≤ C.width k.succ (τ (κ n))*b
+        simpa only [hNorm] using hHi
     refine hLimit.congr' ?_
     filter_upwards [hκ.tendsto_atTop.eventually hBase] with n hn
     have hSource := root_signed_probe_source_eq top p (shift (sel (κ n)))

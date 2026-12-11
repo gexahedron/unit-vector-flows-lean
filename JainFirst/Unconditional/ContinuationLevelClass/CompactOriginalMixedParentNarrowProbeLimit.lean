@@ -5,6 +5,7 @@ public import JainFirst.Unconditional.ContinuationLevelClass.CompactOriginalPlan
 public import JainFirst.Unconditional.ContinuationLevelClass.OriginalPackedPlaneReadoutSources
 public import JainFirst.Unconditional.ContinuationLevelClass.OriginalPackedPlaneJunctionProbe
 public import JainFirst.Unconditional.ContinuationBubbles.CompactBubbleBoundaryRootMixedRays
+import JainFirst.Unconditional.ContinuationBubbles.CylindricalBubbleResidualActualMixedInteriorGap
 import all JainFirst.Unconditional.ContinuationBubbles.PhysicalForestCylindricalPackedPlaneOrdered
 import all JainFirst.StripCompactnessRescaling
 
@@ -144,6 +145,7 @@ theorem CompactActualForestPacking.mixed_parent_narrow_nearest_probe_subsequence
     filter_upwards [hParentRatio.eventually (Iio_mem_nhds zero_lt_one),
       hξ.tendsto_atTop.eventually ((P).scale_nonzero parent)] with n hn hne
     have hLt : dx n < |Px.scale parent n| := by
+      change dx n < |(P).scale parent (ξ n)|
       simpa only [one_mul] using (div_lt_iff₀ (abs_pos.2 hne)).1 hn
     change dx n/4 ≤ 1*|Px.scale parent n|
     linarith [hdx n]

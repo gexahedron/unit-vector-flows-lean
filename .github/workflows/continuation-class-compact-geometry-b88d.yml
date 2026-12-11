@@ -170,22 +170,22 @@ jobs:
           from pathlib import Path
           # Failed owned producer: cache/progress only; every current root still requires fresh validation.
           repository = "repos/gexahedron/unit-vector-flows-lean"
-          producer_run = 48699954065
-          producer_head = "aa26f07f0d19d5f2ac0de7a98772a54b0e7180a1"
-          artifact_id = 16483375736
-          zip_bytes = 4002310225
-          zip_sha = "e33bd17601fc1013bd6ef46fc5110b82d70dfff9286014dc4e2b5c8e1d94a00f"
-          checkpoint_bytes = 4002309867
-          checkpoint_sha = "e705bd48390a1d3d701673489ed470844abac6f17e30fc00ada619305c22bbb8"
+          producer_run = 48755586644
+          producer_head = "ea34355dbb5e1af253a024a25629740c6eb83e20"
+          artifact_id = 16510055395
+          zip_bytes = 4035559489
+          zip_sha = "76b58461dc07503a37ece9ae16580355364860ba72021157a664d412bf7c70fc"
+          checkpoint_bytes = 4035559131
+          checkpoint_sha = "d1895ddc264dd5ce0fb6efc21b1c7b337c209879d8514e8718cd6accb903d656"
           def api(path):
               return json.loads(subprocess.check_output(
                   ["gh", "api", "--method", "GET", f"{repository}/{path}"], text=True))
           producer = api(f"actions/runs/{producer_run}")
           if (producer["id"] != producer_run or producer["run_attempt"] != 1
               or producer["head_sha"] != producer_head
-              or producer["head_branch"] != "codex/continuation-level-forest-b88d"
+              or producer["head_branch"] != "codex/continuation-level-compact-geometry-b88d"
               or producer["event"] != "push"
-              or producer["path"] != ".github/workflows/continuation-class-forest-b88d.yml"
+              or producer["path"] != ".github/workflows/continuation-class-compact-geometry-b88d.yml"
               or producer["status"] != "completed" or producer["conclusion"] != "failure"):
               raise SystemExit("Pinned checkpoint producer identity differs")
           metadata = api(f"actions/artifacts/{artifact_id}")
@@ -194,7 +194,7 @@ jobs:
               or metadata["expired"] or metadata["size_in_bytes"] != zip_bytes
               or metadata["digest"] != f"sha256:{zip_sha}"
               or origin["id"] != producer_run or origin["head_sha"] != producer_head
-              or origin["head_branch"] != "codex/continuation-level-forest-b88d"
+              or origin["head_branch"] != "codex/continuation-level-compact-geometry-b88d"
               or origin["repository_id"] != 1477884363
               or origin["head_repository_id"] != 1477884363):
               raise SystemExit("Pinned checkpoint artifact identity differs")
