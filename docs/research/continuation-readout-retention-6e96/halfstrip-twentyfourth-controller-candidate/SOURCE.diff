@@ -1,0 +1,235 @@
+--- a/.github/workflows/ordinary-halfstrip-symbol-reviewed-cache-6e96.yml
++++ b/.github/workflows/ordinary-halfstrip-symbol-reviewed-cache-6e96.yml
+@@ -9,7 +9,7 @@
+ # Pinned proof controllers and fresh gates are unchanged; progress grants no acceptance.
+ on:
+   push:
++    branches: ['validation/continuation-ordinary-halfstrip-symbol-repair24-6e96']
+-    branches: ['validation/continuation-ordinary-halfstrip-symbol-repair23-6e96']
+ 
+ permissions:
+   contents: read
+@@ -30,14 +30,14 @@
+     steps:
+       - uses: actions/checkout@v4
+         with:
++          ref: '845467aaed3c4914935bd5e161bb617ae340d8fa'
++          fetch-depth: 28
+-          ref: '8dddffece033baa3b6cf47bc745d049c7b8df4d6'
+-          fetch-depth: 27
+           persist-credentials: false
+       - name: Verify the immutable proof checkout
+         shell: bash
+         run: |
++          test "$(git rev-parse HEAD)" = '845467aaed3c4914935bd5e161bb617ae340d8fa'
++          test "$(git rev-parse HEAD^)" = '8dddffece033baa3b6cf47bc745d049c7b8df4d6'
+-          test "$(git rev-parse HEAD)" = '8dddffece033baa3b6cf47bc745d049c7b8df4d6'
+-          test "$(git rev-parse HEAD^)" = '288e5a6568bf4a77c01fbe3e27f0ec6d1d0fd97d'
+           git diff --exit-code
+       - uses: actions/setup-python@v5
+         with:
+@@ -95,26 +95,26 @@
+           import base64, hashlib, json, subprocess
+           from pathlib import Path
+           repo = "gexahedron/unit-vector-flows-lean"
++          producer = "db1185ff17bc50fdc5777ca67b43e3b01187a7e6"
++          proof = "8dddffece033baa3b6cf47bc745d049c7b8df4d6"
+-          producer = "c7ed86d8e0d08615ef319a3aa162e312d8f7b601"
+-          proof = "69c2fd569fdb585bbfc4dd5837d89d05c307671a"
+           def api(path):
+               return json.loads(subprocess.check_output(["gh", "api", f"repos/{repo}/{path}"], text=True))
++          run = api("actions/runs/48777892860")
++          assert run["id"] == 48777892860
+-          run = api("actions/runs/48694880476")
+-          assert run["id"] == 48694880476
+           assert run["repository"]["full_name"] == repo and run["repository"]["id"] == 1477884363
+           assert run["head_repository"]["full_name"] == repo and run["head_repository"]["id"] == 1477884363
+           assert run["path"] == ".github/workflows/ordinary-halfstrip-symbol-reviewed-cache-6e96.yml"
+           assert run["event"] == "push"
+           assert run["head_sha"] == producer
++          assert run["head_branch"] == "validation/continuation-ordinary-halfstrip-symbol-repair23-6e96"
++          attempt = api("actions/runs/48777892860/attempts/1")
+-          assert run["head_branch"] == "validation/continuation-ordinary-halfstrip-symbol-repair8-6e96"
+-          attempt = api("actions/runs/48694880476/attempts/1")
+           assert attempt["run_attempt"] == 1
+           assert attempt["status"] == "completed" and attempt["conclusion"] == "failure"
+           assert attempt["head_sha"] == producer
++          jobs = api("actions/runs/48777892860/attempts/1/jobs?per_page=100")
+-          jobs = api("actions/runs/48694880476/attempts/1/jobs?per_page=100")
+           assert jobs["total_count"] == 1 and len(jobs["jobs"]) == 1
+           job = jobs["jobs"][0]
++          assert job["id"] == 149958414169 and job["head_sha"] == producer
+-          assert job["id"] == 149679346369 and job["head_sha"] == producer
+           assert job["status"] == "completed" and job["conclusion"] == "failure"
+           def completed(name, conclusion):
+               selected = [s for s in job["steps"] if s["name"] == name]
+@@ -127,8 +127,8 @@
+           completed("Upload checkpoint", "success")
+           workflow = api(f"contents/.github/workflows/ordinary-halfstrip-symbol-reviewed-cache-6e96.yml?ref={producer}")
+           assert workflow["encoding"] == "base64"
++          assert workflow["sha"] == "9ba23f853fc2a40e388ef1cb42c2e9d309706df3"
++          assert hashlib.sha256(base64.b64decode(workflow["content"])).hexdigest() == "0a76b054d50269d92d1d587898110142f24873b458faa086847b771248e64f10"
+-          assert workflow["sha"] == "6fa9c967a5a1d176ab32a44761620271d779afdb"
+-          assert hashlib.sha256(base64.b64decode(workflow["content"])).hexdigest() == "8a62c233b8d2a2350b5790d72f048bd6b82a75e63535b562678e09743220cc0d"
+           pins = {
+               "tools/lean/ci.py": "8acf5bb0d143e712ac10061b4020c562c4ace0e749f4c41df753af29580335be",
+               "tools/lean/local_ci.py": "860f0aad1ddbd02554b12c5e6e2a49aa8452995cf1857aec63a7f77666a2ab28",
+@@ -143,17 +143,17 @@
+               assert payload["encoding"] == "base64"
+               assert hashlib.sha256(base64.b64decode(payload["content"])).hexdigest() == expected
+               assert hashlib.sha256(Path(path).read_bytes()).hexdigest() == expected
++          listing = api("actions/runs/48777892860/artifacts?per_page=100")
+-          listing = api("actions/runs/48694880476/artifacts?per_page=100")
+           assert listing["total_count"] < 100
+           selected = [a for a in listing["artifacts"] if a["name"] == "lean-checkpoint-1"]
+           assert len(selected) == 1
+           artifact = selected[0]
++          assert artifact["id"] == 16519519939 and not artifact["expired"]
++          assert artifact["size_in_bytes"] == 3295984090
++          assert artifact["digest"] == "sha256:bd6ecd759c449e0402d466a4f5b64678f4697524d73b6697cd28ecf2246af6d9"
+-          assert artifact["id"] == 16479819450 and not artifact["expired"]
+-          assert artifact["size_in_bytes"] == 3293033833
+-          assert artifact["digest"] == "sha256:58a5d9f8d17ed31718b6aff934e66a1cbfb10d28f19e3b0eb874efd94d00c737"
+           binding = artifact["workflow_run"]
++          assert binding["id"] == 48777892860 and binding["head_sha"] == producer
++          assert binding["head_branch"] == "validation/continuation-ordinary-halfstrip-symbol-repair23-6e96"
+-          assert binding["id"] == 48694880476 and binding["head_sha"] == producer
+-          assert binding["head_branch"] == "validation/continuation-ordinary-halfstrip-symbol-repair8-6e96"
+           assert binding["repository_id"] == 1477884363 and binding["head_repository_id"] == 1477884363
+           for path in [Path(".lean-ci/cache"), Path(".lean-ci/runs")]:
+               assert not path.is_symlink()
+@@ -161,9 +161,9 @@
+           destination = Path(".lean-ci/portable-input")
+           destination.mkdir(exist_ok=False)
+           record = {"kind": "derived exact portable-producer authentication",
++              "repository": repo, "run": 48777892860, "attempt": 1, "job": 149958414169,
+-              "repository": repo, "run": 48694880476, "attempt": 1, "job": 149679346369,
+               "producer_commit": producer, "proof_source": proof, "artifact": artifact,
++              "workflow_sha256": "0a76b054d50269d92d1d587898110142f24873b458faa086847b771248e64f10",
+-              "workflow_sha256": "8a62c233b8d2a2350b5790d72f048bd6b82a75e63535b562678e09743220cc0d",
+               "controls": pins, "acceptance": "cache-and-progress-only"}
+           (destination / "producer-authentication.json").write_text(json.dumps(record, indent=2, sort_keys=True) + "\n")
+           print("Verified exact failed halfstrip producer, proof/control pins and portable artifact metadata; no proof acceptance.")
+@@ -179,9 +179,9 @@
+           import hashlib, importlib.util, json, stat, subprocess, tarfile, zipfile
+           from pathlib import Path
+           destination = Path(".lean-ci/portable-input")
++          archive_zip = destination / "artifact-16519519939.zip"
+-          archive_zip = destination / "artifact-16479819450.zip"
+           with archive_zip.open("xb") as stream:
++              subprocess.run(["gh", "api", "repos/gexahedron/unit-vector-flows-lean/actions/artifacts/16519519939/zip"],
+-              subprocess.run(["gh", "api", "repos/gexahedron/unit-vector-flows-lean/actions/artifacts/16479819450/zip"],
+                              stdout=stream, check=True)
+           def digest(path):
+               result = hashlib.sha256()
+@@ -189,8 +189,8 @@
+                   for block in iter(lambda: stream.read(1024 * 1024), b""):
+                       result.update(block)
+               return result.hexdigest()
++          assert archive_zip.stat().st_size == 3295984090
++          assert digest(archive_zip) == "bd6ecd759c449e0402d466a4f5b64678f4697524d73b6697cd28ecf2246af6d9"
+-          assert archive_zip.stat().st_size == 3293033833
+-          assert digest(archive_zip) == "58a5d9f8d17ed31718b6aff934e66a1cbfb10d28f19e3b0eb874efd94d00c737"
+           with zipfile.ZipFile(archive_zip) as source:
+               members = source.infolist()
+               assert len(members) == 2 and {m.filename for m in members} == {"checkpoint.tar.gz", "checkpoint.sha256"}
+@@ -198,15 +198,15 @@
+                   assert not member.is_dir() and not member.flag_bits & 1
+                   mode = member.external_attr >> 16
+                   assert stat.S_IFMT(mode) in (0, stat.S_IFREG)
++                  assert member.file_size == 3295983732 if member.filename == "checkpoint.tar.gz" else 0 < member.file_size <= 1024
+-                  assert member.file_size == 3293033475 if member.filename == "checkpoint.tar.gz" else 0 < member.file_size <= 1024
+                   target = destination / member.filename
+                   with source.open(member) as incoming, target.open("xb") as outgoing:
+                       while block := incoming.read(1024 * 1024):
+                           outgoing.write(block)
+                   assert target.stat().st_size == member.file_size
+           archive = destination / "checkpoint.tar.gz"
++          expected_sha = "69232e432048b8c578131caa42b48f2bcb2279cdf41c5460a279a0dc62319cc3"
++          assert archive.stat().st_size == 3295983732 and digest(archive) == expected_sha
+-          expected_sha = "6bfb788b2a5b3e23374b3f0f41478c5162316df69ab2dd37afc50016719dc8b2"
+-          assert archive.stat().st_size == 3293033475 and digest(archive) == expected_sha
+           checksum = (destination / "checkpoint.sha256").read_text(encoding="ascii").split()
+           assert checksum == [expected_sha, "checkpoint.tar.gz"]
+           # The packer places the marker first; unchanged restore checks every member and rejects duplicates.
+@@ -220,15 +220,15 @@
+           metadata = json.loads(marker_bytes)
+           assert metadata["schema"] == "jain-lean-checkpoint-v1"
+           assert metadata["acceptance"] == "cache-and-progress-only"
++          assert metadata["source_commit"] == "8dddffece033baa3b6cf47bc745d049c7b8df4d6"
+-          assert metadata["source_commit"] == "69c2fd569fdb585bbfc4dd5837d89d05c307671a"
+           expected_producer = {
+               "GITHUB_REPOSITORY": "gexahedron/unit-vector-flows-lean",
++              "GITHUB_RUN_ID": "48777892860", "GITHUB_RUN_ATTEMPT": "1",
++              "GITHUB_SHA": "db1185ff17bc50fdc5777ca67b43e3b01187a7e6",
++              "GITHUB_WORKFLOW_SHA": "db1185ff17bc50fdc5777ca67b43e3b01187a7e6",
+-              "GITHUB_RUN_ID": "48694880476", "GITHUB_RUN_ATTEMPT": "1",
+-              "GITHUB_SHA": "c7ed86d8e0d08615ef319a3aa162e312d8f7b601",
+-              "GITHUB_WORKFLOW_SHA": "c7ed86d8e0d08615ef319a3aa162e312d8f7b601",
+               "GITHUB_EVENT_NAME": "push"}
+           assert metadata["producer"] == expected_producer
++          assert isinstance(metadata["files_sha256"], dict) and len(metadata["files_sha256"]) == 92367
+-          assert isinstance(metadata["files_sha256"], dict) and len(metadata["files_sha256"]) == 92335
+           spec = importlib.util.spec_from_file_location("verified_checkpoint_driver", Path("tools/lean/ci.py"))
+           driver = importlib.util.module_from_spec(spec)
+           spec.loader.exec_module(driver)
+@@ -237,9 +237,9 @@
+           assert driver.abi_key(current) == "46bc52e7df9951794fac271d46a5013a"
+           receipt = {
+               "kind": "derived portable-input authentication; full member authentication follows in unchanged restore",
++              "artifact_id": 16519519939, "zip_bytes": 3295984090,
++              "zip_sha256": "bd6ecd759c449e0402d466a4f5b64678f4697524d73b6697cd28ecf2246af6d9",
++              "tar_bytes": 3295983732, "tar_sha256": expected_sha,
+-              "artifact_id": 16479819450, "zip_bytes": 3293033833,
+-              "zip_sha256": "58a5d9f8d17ed31718b6aff934e66a1cbfb10d28f19e3b0eb874efd94d00c737",
+-              "tar_bytes": 3293033475, "tar_sha256": expected_sha,
+               "marker_bytes": len(marker_bytes), "marker_sha256": hashlib.sha256(marker_bytes).hexdigest(),
+               "inventory_files": len(metadata["files_sha256"]), "source_commit": metadata["source_commit"],
+               "producer": metadata["producer"], "identity": metadata["identity"],
+@@ -255,7 +255,7 @@
+         shell: bash
+         run: |
+           python3 tools/lean/ci.py restore .lean-ci/portable-input/checkpoint.tar.gz \
++            --sha256 69232e432048b8c578131caa42b48f2bcb2279cdf41c5460a279a0dc62319cc3
+-            --sha256 6bfb788b2a5b3e23374b3f0f41478c5162316df69ab2dd37afc50016719dc8b2
+           python3 - <<'PYTRANSPORT'
+           from pathlib import Path
+           for name in ['checkpoint.tar.gz', 'checkpoint.sha256']:
+@@ -272,16 +272,16 @@
+           import json
+           from pathlib import Path
+           producers = [json.loads(p.read_text())["source_commit"] for p in Path(".lean-ci/runs").glob("*/plan.json")]
++          assert producers and set(producers) == {"8dddffece033baa3b6cf47bc745d049c7b8df4d6"}
+-          assert producers and set(producers) == {"69c2fd569fdb585bbfc4dd5837d89d05c307671a"}
+           plan = json.loads(Path(".lean-ci/plan.json").read_text())
++          assert plan["source_commit"] == "845467aaed3c4914935bd5e161bb617ae340d8fa"
+-          assert plan["source_commit"] == "8dddffece033baa3b6cf47bc745d049c7b8df4d6"
+           assert plan["roots"] == ["JainFirst.Analysis.TubeHamiltonianResidualCovariance","JainFirst.Floer.V4.PairExistence.SpatialTubeAmbientPairJet","JainFirst.Pairwise.NativeContinuationPreglueOrdinaryAmbientJet","JainFirst.Pairwise.NativeContinuationPreglueOrdinaryCentreCovariance","JainFirst.Pairwise.NativeContinuationPreglueOrdinaryHalfStripSymbol","JainFirst.Pairwise.NativeContinuationPreglueOrdinaryHalfStripSymbolAudit","JainFirst.Pairwise.NativeContinuationPreglueOrdinaryOffCentreReadout","JainFirst.Pairwise.NativeContinuationPreglueOrdinaryReaderCorrectionBound","JainFirst.Pairwise.NativeContinuationPreglueOrdinaryReadoutUniform","JainFirst.Pairwise.NativeContinuationPreglueOrdinaryResidualCovariance","JainFirst.Pairwise.NativeContinuationPreglueReadoutUniformJets","JainFirst.Unconditional.ContinuationPreglueResidual.AmbientGlobal"]
+           assert plan["audits"] == ["JainFirst.Pairwise.NativeContinuationPreglueOrdinaryHalfStripSymbolAudit"]
+           print("Restored exact portable producer and twelve-root consumer plan verified.")
+           
+           receipt = json.loads(Path(".lean-ci/portable-input/archive-authentication.json").read_text())
++          assert receipt["source_commit"] == "8dddffece033baa3b6cf47bc745d049c7b8df4d6"
++          assert receipt["tar_sha256"] == "69232e432048b8c578131caa42b48f2bcb2279cdf41c5460a279a0dc62319cc3"
+-          assert receipt["source_commit"] == "69c2fd569fdb585bbfc4dd5837d89d05c307671a"
+-          assert receipt["tar_sha256"] == "6bfb788b2a5b3e23374b3f0f41478c5162316df69ab2dd37afc50016719dc8b2"
+           print("Portable cache admission completed after unchanged full-inventory restore; no proof acceptance.")
+           
+           PYPLAN
+@@ -310,14 +310,14 @@
+           python3 - <<'PYRECORDS'
+           import hashlib, json, os, subprocess
+           from pathlib import Path
++          source = "845467aaed3c4914935bd5e161bb617ae340d8fa"
+-          source = "8dddffece033baa3b6cf47bc745d049c7b8df4d6"
+           audit = "JainFirst.Pairwise.NativeContinuationPreglueOrdinaryHalfStripSymbolAudit"
+           expected = {
+               "JainFirst.Analysis.TubeHamiltonianResidualCovariance": "242ad38d8819bd08b29f512d6d323e5a7f30173b1161f6da01d3034f7b63aae1",
+               "JainFirst.Floer.V4.PairExistence.SpatialTubeAmbientPairJet": "b6e60d610426ebe7ffc6f982475ad42aae7d3863c2d92b160b7948f73225b7fd",
+               "JainFirst.Pairwise.NativeContinuationPreglueOrdinaryAmbientJet": "9b1f95fa9c716bbf212db3f6a4f5e4b6f8f47f40d825d838fe7f19e1d39cd8a9",
+               "JainFirst.Pairwise.NativeContinuationPreglueOrdinaryCentreCovariance": "6fb312430591e84ab041389b58231bc8cef725274d802d0eae4a51c33cb5e1f9",
++              "JainFirst.Pairwise.NativeContinuationPreglueOrdinaryHalfStripSymbol": "79fa6e0e3a1e86b468ad3a05990eeea7ae7e7e9980d0488257de2eaa4fc54cc6",
+-              "JainFirst.Pairwise.NativeContinuationPreglueOrdinaryHalfStripSymbol": "a09470ac09e06a28483209d3e31dc3f16ce59f33d9eae1125ade0f969814a04e",
+               "JainFirst.Pairwise.NativeContinuationPreglueOrdinaryHalfStripSymbolAudit": "01b5a9df32c2ec3d20db47afc2a19fa12124c1511523e4ba0bf8a320cdc65f30",
+               "JainFirst.Pairwise.NativeContinuationPreglueOrdinaryOffCentreReadout": "d2c8f0c974f39092add6d57a0a09cb563744d4cc38c18225ba6634f02d014c49",
+               "JainFirst.Pairwise.NativeContinuationPreglueOrdinaryReaderCorrectionBound": "a85d507b1981598a9d87430f4c74740fe4eb30e778511e3c02faad2871c345df",
