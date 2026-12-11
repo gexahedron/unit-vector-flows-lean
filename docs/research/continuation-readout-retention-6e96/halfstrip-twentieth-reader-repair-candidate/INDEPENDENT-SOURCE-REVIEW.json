@@ -1,0 +1,343 @@
+{
+  "schema": "independent-halfstrip20-source-review-v1",
+  "status": "PASS — bounded source repair only; no new compiler or emitted-contract acceptance.",
+  "reviewer": "compile_monitor",
+  "source_author": "root",
+  "independence": "The reviewer preserved the actual original failure and independently read the complete frozen new source, immutable original source, all seven edit records, exact selected evidence and relevant pinned primary definitions. The reviewer did not author or modify this source candidate.",
+  "candidate": {
+    "commit": "86451df2c3c419e18168d66fe9496b9b21983a12",
+    "tree": "5c5e63d102df0eb46a1bb8d6b6fb09cd6d0ed262",
+    "parent": "b2985e75acd284e18759810d23cbf71e447f5caa",
+    "path": "JainFirst/Pairwise/NativeContinuationPreglueOrdinaryReaderCorrectionBound.lean",
+    "bytes": 22784,
+    "sha256": "a85d507b1981598a9d87430f4c74740fe4eb30e778511e3c02faad2871c345df",
+    "git_blob": "6702b7caf02a731278ff036c1dd06b16a6b5addc",
+    "production_mutation": false,
+    "research_delta": "Exactly seven added research files; no existing source/control/audit path modified."
+  },
+  "original": {
+    "proof": "b2985e75acd284e18759810d23cbf71e447f5caa",
+    "bytes": 22708,
+    "sha256": "bc4393521cd2a6ceab60ba7be09554c90e4ad556e0603689ec40d9b77bde1dfe",
+    "git_blob": "c95b2f5d1383ed773376532ea0aec3b7a17feca7",
+    "matches_prior_full_immutable_readback": true
+  },
+  "actual_failure": {
+    "run": 48748032026,
+    "attempt": 1,
+    "job": 149856497887,
+    "producer": "490c593cc81cbd4af7fe2c40ce227b471476ee89",
+    "conclusion": "failure",
+    "incremental_step": "failure",
+    "preservation_collection_upload_steps": "success",
+    "full_original_job": {
+      "bytes": 181520,
+      "sha256": "eea7dfa7fc137cd9f9852bd1bc7ee908d685dac921ff402188f2b6e68dbe3bbb"
+    },
+    "indexed_incremental": {
+      "bytes": 5537,
+      "sha256": "1ec4a7fada2e7e3b83dfff2bae56b7f6bbd6d5615d40e7506625068e8a4eefed",
+      "start_line": 912,
+      "end_line": 969
+    },
+    "index": {
+      "bytes": 4481,
+      "sha256": "cf24797bcb1838383f4ebb46bbd509e6bf5bbf5dd8323f38fbabc367ba8a46d4",
+      "start_line": 1324,
+      "end_line": 1423
+    },
+    "selected_checkpoint": "d83f0728d84180ad90591b824c37bd38681ad3b3",
+    "selected_documents": [
+      {
+        "path": "docs/validation/continuation-ordinary-halfstrip-symbol-6e96/failed-run-48748032026-attempt1/SELECTED-DIAGNOSTICS.md",
+        "bytes": 3236,
+        "sha256": "41d9c450a582b9c82a1b75ba910eef78b057ca64eef3de40bc1cb39c7210e12e",
+        "git_blob": "643c77e3e4d26c9f539dc71d6ca084274744c59a"
+      },
+      {
+        "path": "docs/validation/continuation-ordinary-halfstrip-symbol-6e96/failed-run-48748032026-attempt1/ORIGINAL-FAILURE-BINDING.json",
+        "bytes": 3596,
+        "sha256": "4e1f69f33ad6ecc41f45bff9e32202ff0d53ba87afab32adc86da387d2961a87",
+        "git_blob": "3e46bed2779e8bc8b30938a934cd9e5adb15e4a5"
+      }
+    ],
+    "copied_evidence_byte_identical": true,
+    "original_records_disposition": "Full original job, incremental log and index remain internal. The exact selected contexts alone are referenced here."
+  },
+  "observed_problems": [
+    {
+      "source_location": "105:50",
+      "finding": "The actual rewrite target contains the requested L b - L H0 expression, but Lean explicitly reports that the target is not type-correct at implicit transparency because a has a TangentSpace spelling while L expects the fixed Fibre spelling."
+    },
+    {
+      "source_location": "224:0",
+      "finding": "The actual compiler marks DecidableEq E unused in preglueAmbientReaderCorrection_eq_physical. This is fatal under the unchanged --wfail build."
+    },
+    {
+      "source_location": "296:36",
+      "finding": "The actual compiler marks ContinuousLinearMap.zero_apply deprecated and requests zero_apply. This is also fatal under --wfail."
+    }
+  ],
+  "exact_replay": {
+    "groups": 7,
+    "positions": 7,
+    "every_old_literal_occurs_once": true,
+    "every_new_literal_reverses_once": true,
+    "whole_forward_byte_identity": true,
+    "whole_inverse_recovers_original": true,
+    "no_unlisted_changes": true,
+    "original_sha256": "bc4393521cd2a6ceab60ba7be09554c90e4ad556e0603689ec40d9b77bde1dfe",
+    "new_sha256": "a85d507b1981598a9d87430f4c74740fe4eb30e778511e3c02faad2871c345df"
+  },
+  "edit_review": [
+    {
+      "scope": "Five private local type annotations",
+      "locals": [
+        "B",
+        "a",
+        "b",
+        "H₀",
+        "J"
+      ],
+      "pass": true,
+      "reasoning": "B receives Fibre≃L[ℝ]Fibre; a,b,H₀ receive Fibre; J receives Fibre→L[ℝ]Fibre. The existing local L already used this same literal Fibre domain. Every RHS stays byte-identical: the original tube_frame with z,0,h0; the two original mfderiv applications at z and (1,0)/(0,1); the original chordVectorField P; and P.complexStructure.tangentEndomorphism at(z.2,y). Pinning the local expected types avoids leaving semireducible TangentSpace spellings inside the later rewrite target. No original map, base point, geometric data or frame is replaced.",
+      "qualification": "This is a local elaboration repair using the existing model type, not a new geometric identification or norm/isometry hypothesis. The new typed declarations still require actual compilation."
+    },
+    {
+      "scope": "One public scoped unused-class omission",
+      "declaration": "preglueAmbientReaderCorrection_eq_physical",
+      "pass": true,
+      "reasoning": "The added omit [DecidableEq E] in occurs before that theorem's doc comment and scopes to this exact compiler-identified declaration. Its written signature and complete proof are unchanged. The already-built dependencies and original compiler warning establish that the class argument is unused.",
+      "effective_type_change": "The previously automatically included unused class binder is intentionally removed. This is a disclosed generalization of the eventual implicit telescope, so no claim of unchanged emitted full type is made.",
+      "preserved": "Fintype E, original axes/P/K/A/W, full branes, original centre, hH, exact-strip and point hypotheses remain."
+    },
+    {
+      "scope": "One proof-only deprecated alias replacement",
+      "pass": true,
+      "reasoning": "Pinned mathlib defines the former protected name as an alias of root zero_apply. The derivative formula, fderiv_const_apply, all remaining simp lemmas, original v and the fderiv_tube_section_apply application are unchanged. No workaround or linter suppression is added."
+    }
+  ],
+  "written_contracts": {
+    "public_definitions": 1,
+    "public_theorems": 5,
+    "private_theorems": 1,
+    "all_seven_headers_byte_identical": true,
+    "headers": [
+      {
+        "private": true,
+        "kind": "theorem",
+        "name": "heightTubeAmbientResidual_zero_eq_vertical",
+        "header_bytes": 95,
+        "header_sha256": "13c9c37797727db450ab417cb5745d5e99c557dd4ac87d0d6f6281c20614b848"
+      },
+      {
+        "private": false,
+        "kind": "def",
+        "name": "ordinaryCommonMetricReader",
+        "header_bytes": 83,
+        "header_sha256": "6261e70e2e87be1a41143e202779e3f64d9f823f3da09d47d29be3d4d255681b"
+      },
+      {
+        "private": false,
+        "kind": "theorem",
+        "name": "exists_uniform_originalOrdinary_commonReader_fibre_deriv_bound",
+        "header_bytes": 388,
+        "header_sha256": "a9f8bfa6e0e15aef7c4ade123208714b8df06aa28cf6ddd15d2c9524ca49d8d2"
+      },
+      {
+        "private": false,
+        "kind": "theorem",
+        "name": "preglueAmbientResidual_eq_native",
+        "header_bytes": 551,
+        "header_sha256": "706cdb94a426fb37858302bff737d7e3cd5c29149c200a624c32740929d4527b"
+      },
+      {
+        "private": false,
+        "kind": "theorem",
+        "name": "preglueAmbientReaderCorrection_eq_physical",
+        "header_bytes": 275,
+        "header_sha256": "9db94d392fe5bc155861769eb476deb1ba2d6cecd4e3b2e795ede9c9ab2d8203"
+      },
+      {
+        "private": false,
+        "kind": "theorem",
+        "name": "actualOffCentreAmbientResidual_eq_native",
+        "header_bytes": 779,
+        "header_sha256": "0819e1a24ff49686465cc2d13c08ba37fb3db6eb22431bccc35b791748f1f8b4"
+      },
+      {
+        "private": false,
+        "kind": "theorem",
+        "name": "exists_uniform_actualOffCentre_readerCorrection_bound",
+        "header_bytes": 702,
+        "header_sha256": "59e23f12043c2e75ea0c927ffdcb7f625a54476ad348b6d3c55413ae93d6668e"
+      }
+    ],
+    "public_definition_body_unchanged": true,
+    "all_imports_options_instances_notations_include_commands_identical": true,
+    "original_include_W_preserved": true
+  },
+  "primary_sources": [
+    {
+      "repository": "gexahedron/unit-vector-flows-lean",
+      "ref": "b2985e75acd284e18759810d23cbf71e447f5caa",
+      "path": "JainFirst/Floer/SphereProduct.lean",
+      "bytes": 2667,
+      "sha256": "a1698f026388285a865f1449976e469254cb3d2ddf2e3b3cdb7b7052371d4f4f",
+      "git_blob": "57c23de20f062d3438b51944b05bbb50bea2ed23",
+      "reviewed_lines": [
+        20,
+        35
+      ],
+      "finding": "sphereProductModel D is ModelWithCorners.pi (fun _ : D => 𝓡 2), so its underlying model vector space is the same D-indexed EuclideanSpace ℝ (Fin 2) used by the existing local Fibre notation.",
+      "full_file_bytes_hash_verified": true,
+      "relevant_definition_context_read": true
+    },
+    {
+      "repository": "gexahedron/unit-vector-flows-lean",
+      "ref": "b2985e75acd284e18759810d23cbf71e447f5caa",
+      "path": "JainFirst/Floer/V4/PairExistence/SpatialStripTube.lean",
+      "bytes": 14977,
+      "sha256": "4d3d9dc8686dd10add936f375756df464f1676b1bb9415f614706462e57e8828",
+      "git_blob": "619b8a8ad66453c57fb04cebc3b494ed4be683e9",
+      "reviewed_lines": [
+        31,
+        60
+      ],
+      "finding": "The actual tube_frame field is a continuous linear equivalence from the tangent-space spelling of the model to the same model E. The repair preserves its exact tube, point, zero displacement and original membership witness.",
+      "full_file_bytes_hash_verified": true,
+      "relevant_definition_context_read": true
+    },
+    {
+      "repository": "leanprover-community/mathlib4",
+      "ref": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+      "path": "Mathlib/Geometry/Manifold/IsManifold/Basic.lean",
+      "bytes": 51284,
+      "sha256": "a347cfaa327c73060ceb8305f392d736957288fd7556f57348f9443b39b3175b",
+      "git_blob": "2c081d80c7c20d4e342c71cf6b8184de91425e8c",
+      "reviewed_lines": [
+        1025,
+        1058
+      ],
+      "finding": "TangentSpace is defined to be the model E, with intentionally non-reducible type-synonym behavior for instance inference. This directly explains the actual implicit-transparency failure after local coordinate rewriting. The candidate does not invoke tangentSpaceCastModel, assert an isometry or substitute a physical chart.",
+      "full_file_bytes_hash_verified": true,
+      "relevant_definition_context_read": true
+    },
+    {
+      "repository": "leanprover-community/mathlib4",
+      "ref": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+      "path": "Mathlib/Geometry/Manifold/MFDeriv/Defs.lean",
+      "bytes": 19161,
+      "sha256": "771f8674774a256a2b7c0233bc7222663feb2657e22a0db106c63dcf83473082",
+      "git_blob": "dbdd8077804326e44712b2ea02328ecfdd82d0f8",
+      "reviewed_lines": [
+        298,
+        342
+      ],
+      "finding": "The manifold derivative uses the model tangent spaces; the candidate changes only local expected-type annotations, leaving both original derivative expressions and evaluation vectors unchanged.",
+      "full_file_bytes_hash_verified": true,
+      "relevant_definition_context_read": true
+    },
+    {
+      "repository": "leanprover-community/mathlib4",
+      "ref": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+      "path": "Mathlib/Topology/Algebra/Module/ContinuousLinearMap/Basic.lean",
+      "bytes": 46481,
+      "sha256": "dc0b1859240762386427a7f2c9396e1834cbd499ab65a06c00cdb20111620ba4",
+      "git_blob": "55e1a0b27845d099a65fe014c4e2e57db5b6710a",
+      "reviewed_lines": [
+        338,
+        346
+      ],
+      "finding": "The deprecated protected ContinuousLinearMap.zero_apply is exactly an alias of _root_.zero_apply. The replacement is the compiler-requested theorem name for the same zero-map application.",
+      "full_file_bytes_hash_verified": true,
+      "relevant_definition_context_read": true
+    }
+  ],
+  "dependency_lock": {
+    "proof": "b2985e75acd284e18759810d23cbf71e447f5caa",
+    "path": "lake-manifest.json",
+    "bytes": 3474,
+    "sha256": "540f08fed61b6db85a958104186d3ca2b97060c3ce2d23cad248225e81e60c10",
+    "git_blob": "91cb985e775b02a98ea5f72c4c696893702c6e03",
+    "mathlib_ref": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+  },
+  "mathematical_scope": {
+    "pass": true,
+    "new_assumptions": false,
+    "no_new_axiom_or_sorry": true,
+    "actual_original_hamiltonian_and_complex_structure": true,
+    "original_C_A_W_and_same_source_germ_preserved": true,
+    "physical_nonzero_continuation_residual_preserved": true,
+    "all_radius_weight_plane_branes_and_quantifiers_preserved": true,
+    "common_metric_reader_definition_unchanged": true,
+    "actual_frame_factors_retained": true,
+    "no_new_uniform_inverse_or_neck_bound": true,
+    "whole_action": "Open"
+  },
+  "research_files": [
+    {
+      "path": "docs/research/continuation-readout-retention-6e96/halfstrip-twentieth-reader-repair-candidate/DERIVATION.json",
+      "blob": "b321d1c5b1d48249d29d1b3012282b06a64cb62e",
+      "status": "added",
+      "bytes": 6318,
+      "sha256": "99a465cf53bdfded205bedc83e31fb6deeda20a7ca6aff1e57a53b96dc924042",
+      "verified": true
+    },
+    {
+      "path": "docs/research/continuation-readout-retention-6e96/halfstrip-twentieth-reader-repair-candidate/ORIGINAL-FAILURE-BINDING.json",
+      "blob": "3e46bed2779e8bc8b30938a934cd9e5adb15e4a5",
+      "status": "added",
+      "bytes": 3596,
+      "sha256": "4e1f69f33ad6ecc41f45bff9e32202ff0d53ba87afab32adc86da387d2961a87",
+      "verified": true
+    },
+    {
+      "path": "docs/research/continuation-readout-retention-6e96/halfstrip-twentieth-reader-repair-candidate/README.md",
+      "blob": "8ffcba61b2208df3067056fda5ab5d7643004f78",
+      "status": "added",
+      "bytes": 1506,
+      "sha256": "509a3a93ade41f0fd6c006d40a4b243c47849008e3415c3dacf4ed118433fd82",
+      "verified": true
+    },
+    {
+      "path": "docs/research/continuation-readout-retention-6e96/halfstrip-twentieth-reader-repair-candidate/SELECTED-DIAGNOSTICS.md",
+      "blob": "643c77e3e4d26c9f539dc71d6ca084274744c59a",
+      "status": "added",
+      "bytes": 3236,
+      "sha256": "41d9c450a582b9c82a1b75ba910eef78b057ca64eef3de40bc1cb39c7210e12e",
+      "verified": true
+    },
+    {
+      "path": "docs/research/continuation-readout-retention-6e96/halfstrip-twentieth-reader-repair-candidate/SOURCE.diff",
+      "blob": "384dc0cafad85f62593139792eae3cb64eec227b",
+      "status": "added",
+      "bytes": 2746,
+      "sha256": "8e964e9ac3f7d2fdf46ef8483672d28d37c443361a21147d912046cf272c9dc0",
+      "verified": true
+    },
+    {
+      "path": "docs/research/continuation-readout-retention-6e96/halfstrip-twentieth-reader-repair-candidate/original/JainFirst/Pairwise/NativeContinuationPreglueOrdinaryReaderCorrectionBound.lean",
+      "blob": "c95b2f5d1383ed773376532ea0aec3b7a17feca7",
+      "status": "added",
+      "bytes": 22708,
+      "sha256": "bc4393521cd2a6ceab60ba7be09554c90e4ad556e0603689ec40d9b77bde1dfe",
+      "verified": true
+    },
+    {
+      "path": "docs/research/continuation-readout-retention-6e96/halfstrip-twentieth-reader-repair-candidate/source/JainFirst/Pairwise/NativeContinuationPreglueOrdinaryReaderCorrectionBound.lean",
+      "blob": "6702b7caf02a731278ff036c1dd06b16a6b5addc",
+      "status": "added",
+      "bytes": 22784,
+      "sha256": "a85d507b1981598a9d87430f4c74740fe4eb30e778511e3c02faad2871c345df",
+      "verified": true
+    }
+  ],
+  "limits": [
+    "Native execution remains unavailable; this report claims no Lean compilation, new native syntax run, fresh audit, full emitted telescope equality or receipt acceptance.",
+    "All five local RHS values remain the original values, but their successful elaboration must still be checked by the unchanged compiler/fresh gates.",
+    "The public class-binder omission is explicitly recorded and must appear correctly in the future actual full-contract review.",
+    "No original full log, inventory, archive, raw audit payload or complete checker stdout is republished.",
+    "Root owns production promotion and separate controller activation. The existing twelve-root contribution/audit/parser gates remain mandatory."
+  ]
+}
