@@ -1,0 +1,52 @@
+--- a/accepted-cylindrical-verify_import_closure.py
++++ b/moving5-verify_import_closure.py
+@@ -1,29 +1,25 @@
+ #!/usr/bin/env python3
+-"""Compare cylindrical3 actual project imports with pinned main."""
++"""Compare Moving5 actual project imports with pinned main."""
+ import hashlib
+ import json
+ import re
+ import subprocess
+ 
+-PROOF = "6540fc04d579afebb498ac37bb09cf26bb2c489b"
+-MAIN = "b5cb59147d861ab9f8d6bf99dbfcee63080e464b"
++PROOF = "d79557c08144c0e9a3b114d245c3c787594a9e0e"
++MAIN = "abfcf8ec177627adf5835a3c8a39489e681c1424"
+ ROOTS = [
+-    "JainFirst.Pairwise.NativeCylindricalOriginalDirectionalAudit",
+-    "JainFirst.Pairwise.NativeCylindricalOriginalDirectionalFredholm",
+-    "JainFirst.Pairwise.NativeCylindricalOriginalSpectralEnds",
+-    "JainFirst.Pairwise.NativeSelectedCylindricalDirectionalWitness",
+-    "JainFirst.Pairwise.NativeSelectedCylindricalOriginalDirectional"
++    "JainFirst.Pairwise.NativeSelectedMovingEndpointAudit",
++    "JainFirst.Pairwise.NativeSelectedMovingEndpointBranes",
++    "JainFirst.Pairwise.NativeSelectedMovingEndpointDirectional"
+ ]
+ SOURCE_SHA256 = {
+-    "JainFirst.Pairwise.NativeCylindricalOriginalDirectionalAudit": "29f9b720433b445488e76c242f1cd8c33c156d35c57debe3e48140c6e2e497b6",
+-    "JainFirst.Pairwise.NativeCylindricalOriginalDirectionalFredholm": "628e94044217d4937f8d9a9071b1ea03145f74ae8d42a3a0f369251e0a98f9a7",
+-    "JainFirst.Pairwise.NativeCylindricalOriginalSpectralEnds": "d64f227a71d4214165ad95f7847dd16ca9bc21cae5415c1d924e598100eba730",
+-    "JainFirst.Pairwise.NativeSelectedCylindricalDirectionalWitness": "07f1c7623df775555a8f6ef80a4910efa43e51bf04a58f2d9fc858501064c25d",
+-    "JainFirst.Pairwise.NativeSelectedCylindricalOriginalDirectional": "e8a90273ccfbdbd5dd3388c2bbc8b0ded4461d7d9b0cde71e72fa20a44fe0cf6"
++    "JainFirst.Pairwise.NativeSelectedMovingEndpointAudit": "6a04d8e910bb5459b4694fb410582b1a4f2096af6c199e25f596ad6c93cc7881",
++    "JainFirst.Pairwise.NativeSelectedMovingEndpointBranes": "ff23ea70fdd936e267cc86ce657ee461c34372c044ae04f3ad6b60dd83c015e4",
++    "JainFirst.Pairwise.NativeSelectedMovingEndpointDirectional": "1fdb9b317aca7abdf24e6a1107c7976fdd02faed4bf8985761041119f34a81a7"
+ }
+ EXISTING_OWNED = set()
+-PROOF_TREE = "b99b23a8867c8ac981ef5f427ca42bbee8b13e5a"
+-MAIN_TREE = "85d7f0827ea1e9b4db1b8822cca007f2d764cbf8"
++PROOF_TREE = "978339990b9399d979857157242ebdb35b3a2982"
++MAIN_TREE = "a04de019961d612b7a2f7fef62ca6e4a047ccc80"
+ CONTROLS = [
+     "tools/lean/ci.py", "tools/lean/local_ci.py", "tools/lean/lean_gate.py",
+     "lean-toolchain", "lakefile.toml", "lake-manifest.json",
+@@ -139,7 +135,7 @@
+ require(git("status", "--porcelain") == b"", "Dirty checkout")
+ require(git("rev-parse", PROOF + "^{tree}").decode().strip() == PROOF_TREE, "Wrong accepted proof tree")
+ require(git("rev-parse", MAIN + "^{tree}").decode().strip() == MAIN_TREE, "Wrong pinned main tree")
+-require(len(ROOTS) == 5 and set(ROOTS) == set(SOURCE_SHA256), "Wrong accepted root inventory")
++require(len(ROOTS) == 3 and set(ROOTS) == set(SOURCE_SHA256), "Wrong accepted root inventory")
+ require(EXISTING_OWNED <= set(ROOTS) and len(EXISTING_OWNED) == 0, "Wrong existing-owned inventory")
+ old, current = inventory(PROOF), inventory(MAIN)
+ owned = {m.replace(".", "/") + ".lean" for m in ROOTS}
