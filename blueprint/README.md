@@ -28,7 +28,7 @@ structure, so a changed DAG cannot silently display an outdated tree.
 
 ## Current status
 
-Both views contain **680 actions and 1,689 arrows**, with **608 Formalized, 69 Open and 3 Conditional** actions. The theorem remains Open. The [proof note](evidence/energy-and-ends-20261211/README.md) explains the reduction from 76 Open actions, the two weaker disc estimates and the outstanding steps. One Formalized extraction result for continuation bubbles is now outside the active proof. Its source and earlier record are preserved.
+Both views contain **680 actions and 1,689 arrows**, with **609 Formalized, 68 Open and 3 Conditional** actions. The theorem remains Open. The [proof note](evidence/energy-and-ends-20261211/README.md) explains the reduction from 76 Open actions, the two weaker disc estimates and the outstanding steps. One Formalized extraction result for continuation bubbles is now outside the active proof. Its source and earlier record are preserved.
 
 ## Previous reconciliation
 
