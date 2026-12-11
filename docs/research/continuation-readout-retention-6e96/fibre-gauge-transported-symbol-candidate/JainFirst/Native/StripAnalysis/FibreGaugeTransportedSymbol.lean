@@ -2,6 +2,7 @@ module
 
 public import JainFirst.Native.StripAnalysis.FibreGaugeConjugacy
 public import TauCeti.MeasureTheory.Function.Lp.Operator.LpMultiplication
+import all JainFirst.Native.StripAnalysis.FibrePartition
 
 /-!
 # The bounded coefficient in a prescribed frame
