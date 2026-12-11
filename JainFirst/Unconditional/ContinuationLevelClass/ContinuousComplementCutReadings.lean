@@ -27,7 +27,7 @@ private theorem left_neck_far_from_ordered_centers
     (hx : x ≤ c 0-R) :
     ∀ k,R ≤ |x-c k| := by
   intro k
-  have hOrder := hc (show (0 : Fin (N+1)) ≤ k by omega)
+  have hOrder := hc (Fin.zero_le k)
   have hAbs : c k-x ≤ |x-c k| := by
     simpa only [abs_sub_comm] using le_abs_self (c k-x)
   linarith
@@ -51,7 +51,10 @@ private theorem middle_neck_far_from_ordered_centers
     have hAbs := le_abs_self (x-c k)
     have hLeft := hx.1
     linarith
-  · have hjk : j.succ ≤ k := by omega
+  · have hjk : j.succ ≤ k := by
+      change j.val+1 ≤ k.val
+      change ¬ k.val ≤ j.val at hk
+      omega
     have hOrder := hc hjk
     have hAbs : c k-x ≤ |x-c k| := by
       simpa only [abs_sub_comm] using le_abs_self (c k-x)

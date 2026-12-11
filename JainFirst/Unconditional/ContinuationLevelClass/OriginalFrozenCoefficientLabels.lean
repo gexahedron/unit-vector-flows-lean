@@ -17,7 +17,6 @@ original integral labelled class. No target deformation is selected. -/
 @[expose] public noncomputable section
 
 open AlgebraicTopology CategoryTheory CategoryTheory.Limits Complex Function Manifold Set TauCeti
-open HomologicalComplex HomologicalComplex.homotopyCofiber
 open scoped BigOperators ContDiff Manifold Topology
 
 set_option autoImplicit false
@@ -26,6 +25,8 @@ set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 1600000
 
 namespace JainFirst.PolygonClass
+
+open HomologicalComplex HomologicalComplex.homotopyCofiber
 
 local notation "Zₘ" => ModuleCat.of ℤ ℤ
 local notation "𝔐" f:max => SSet.chainComplexMap (TopCat.toSSet.map f) Zₘ
@@ -80,7 +81,7 @@ variable {E H M : Type}
 def Disc.coefficientBoundary (h : L ⊆ A) (d : Disc I L) : Disc I A where
   toFun := d.toFun
   smooth := d.smooth
-  boundary z hz := h (d.boundary hz)
+  boundary _z hz := h (d.boundary hz)
 
 /-- Relative homology uses precisely the inclusion of the original pair. -/
 theorem Disc.coefficientBoundary_relClass (h : L ⊆ A) (d : Disc I L) :
@@ -88,7 +89,9 @@ theorem Disc.coefficientBoundary_relClass (h : L ⊆ A) (d : Disc I L) :
       (ModuleCat.of ℤ ℤ) 2 d.relClass = (d.coefficientBoundary h).relClass := by
   have hpair : d.pairMap ≫ TopPair.ofSubsetMap (𝟙 (TopCat.of M)) h =
       (d.coefficientBoundary h).pairMap := by
-    ext <;> rfl
+    apply TopPair.hom_ext_of_fst _
+    rw [TopPair.Hom.fst_comp, TopPair.ofSubsetMap_fst, Category.comp_id]
+    rfl
   unfold Disc.relClass
   rw [← ModuleCat.comp_apply, ← TopPair.singularHomologyMap_comp,hpair]
 
@@ -106,7 +109,7 @@ variable {E H M ι : Type}
   {p : ℝ × ℝ} {lo hi low high : Set M}
 
 /-- The two boundary labels retain their distinct Boolean names. -/
-def coefficientStripLabelInclusion (hLo : lo ⊆ low) (hHi : hi ⊆ high) :
+abbrev coefficientStripLabelInclusion (hLo : lo ⊆ low) (hHi : hi ⊆ high) :
     ∀ top, stripLabels lo hi top ⊆ stripLabels low high top := by
   intro top
   cases top

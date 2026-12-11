@@ -54,7 +54,7 @@ theorem exists_unprocessed_node_with_processed_children
       intro hi
       by_cases hReady : ∀ child,F.IsParent i child → child ∈ done
       · exact ⟨i,hi,hReady⟩
-      · push_neg at hReady
+      · push Not at hReady
         obtain ⟨child,hChild,hNot⟩ := hReady
         exact ih child hChild hNot
   obtain ⟨i,hi⟩ := hMissing
@@ -113,11 +113,13 @@ theorem insert_node_frontier
         exact hi.2 parent hParent (Finset.mem_insert_of_mem hMem)
       · intro hChild
         exact hi.2 node hChild (Finset.mem_insert_self _ _)
-  · rintro (rfl | ⟨hi,hNotChild⟩)
-    · refine ⟨Finset.mem_insert_self _ _,?_⟩
+  · rintro (hEq | ⟨hi,hNotChild⟩)
+    · subst i
+      refine ⟨Finset.mem_insert_self _ _,?_⟩
       intro parent hParent hMem
-      rcases Finset.mem_insert.mp hMem with rfl | hMem
-      · exact F.parent_wellFounded.irrefl node hParent
+      rcases Finset.mem_insert.mp hMem with hEq | hMem
+      · have hSelf : F.IsParent node node := by simpa only [hEq] using hParent
+        exact F.parent_wellFounded.irrefl.irrefl node hSelf
       · exact hNode (hClosed parent hMem node hParent)
     · refine ⟨Finset.mem_insert_of_mem hi.1,?_⟩
       intro parent hParent hMem

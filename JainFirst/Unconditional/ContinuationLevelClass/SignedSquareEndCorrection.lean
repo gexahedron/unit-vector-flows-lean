@@ -78,13 +78,15 @@ private theorem cube_source_end_correction :
   apply polygonClass_boundary_injective_of_contractibleSpace
   simp only [map_add, map_sub, signedSquareClass_boundary, signedSquareEnd,
     signedSquareSide, cubeSlice, cubeEnd, ContinuousMap.coe_mk]
+  simp only [sub_eq_add_neg,neg_add_rev,neg_neg]
   abel
 
 variable {Y O : Type} [TopologicalSpace Y]
 
 /-- The literal two-parameter family of one full exterior chord path. -/
 def squareHomotopyEnd (H : C(Cube, Y)) (s : CI) : C(Square, Y) :=
-  H.comp (cubeEnd s)
+  H.comp ⟨fun q ↦ (q.1,s,q.2),
+    continuous_fst.prodMk (continuous_const.prodMk continuous_snd)⟩
 
 /-- Exact integral comparison under a homotopy preserving the two labels.
 The two complete exterior paths are allowed to move and are retained as
@@ -125,7 +127,7 @@ theorem signedSquareClass_homotopy_end_correction
   have h₁ : H.toContinuousMap.comp (cubeSlice 1) = v := by
     ext q
     exact H.apply_one q
-  simpa only [h₀, h₁, squareHomotopyEnd] using h
+  simpa only [h₀, h₁, squareHomotopyEnd,cubeEnd] using h
 
 private theorem signedClass_congr
     (L : O → Set Y) (a b : O) {F G : C(Square, Y)} (h : F = G)
@@ -162,7 +164,12 @@ theorem signedSquareClass_homotopy_sub_of_end_readbacks
   have hi : squareHomotopyEnd H.toContinuousMap 1 =
       squareHomotopyEnd H'.toContinuousMap 1 :=
     ContinuousMap.ext fun q ↦ hInput q.1 q.2
-  rw [signedClass_congr L a b ho _ _ _ _, signedClass_congr L a b hi _ _ _ _]
+  rw [signedClass_congr L a b ho
+      (fun τ ↦ hLower τ 0) (fun τ ↦ hUpper τ 0)
+      (fun τ ↦ hLower' τ 0) (fun τ ↦ hUpper' τ 0),
+    signedClass_congr L a b hi
+      (fun τ ↦ hLower τ 1) (fun τ ↦ hUpper τ 1)
+      (fun τ ↦ hLower' τ 1) (fun τ ↦ hUpper' τ 1)]
   abel
 
 end JainFirst.Unconditional.ContinuationLevelClass

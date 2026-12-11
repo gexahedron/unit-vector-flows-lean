@@ -50,7 +50,7 @@ private theorem mono_opcyclesMap_from_homology_and_boundary
   have hHomology : S₁.liftHomology x hBoundary ≫ ShortComplex.homologyMap φ = 0 := by
     apply (cancel_mono S₂.homologyι).1
     rw [Category.assoc,ShortComplex.homologyι_naturality,
-      ← Category.assoc,S₁.liftHomology_ι,hx,zero_comp,zero_comp]
+      ← Category.assoc,S₁.liftHomology_ι,hx,zero_comp]
   have hLift : S₁.liftHomology x hBoundary = 0 := by
     apply (cancel_mono (ShortComplex.homologyMap φ)).1
     simpa only [zero_comp] using hHomology
@@ -73,26 +73,40 @@ theorem inclusion_map_injective_of_labelled_chain_quasiIso
     (hZero : Mono ((labelledMap L A (𝟙 X) id h).f 0)) :
     Function.Injective (map L A (𝟙 X) id h) := by
   let f := mapComplex L A (𝟙 X) id h
+  let α := Arrow.homMk' (labelledMap L A (𝟙 X) id h)
+    (𝔐 (𝟙 X)) (labelledMap_comm L A (𝟙 X) id h)
   have hIdentity : 𝔐 (𝟙 X) = 𝟙 (Cₛ X) := by
-    simp only [SSet.chainComplexMap,Functor.map_id]
-  letI : QuasiIso (labelledMap L A (𝟙 X) id h) := hQuasi
-  letI : Mono ((labelledMap L A (𝟙 X) id h).f 0) := hZero
-  haveI : QuasiIso (𝔐 (𝟙 X)) := by
+    simp only [SSet.chainComplexMap,CategoryTheory.Functor.map_id]
+  have hLeftQuasi : QuasiIso α.left := by
+    change QuasiIso (labelledMap L A (𝟙 X) id h)
+    exact hQuasi
+  have hLeftMono : Mono (α.left.f ((ComplexShape.down ℕ).next 1)) := by
+    change Mono ((labelledMap L A (𝟙 X) id h).f 0)
+    exact hZero
+  have hRightQuasi : QuasiIso α.right := by
+    change QuasiIso (𝔐 (𝟙 X))
     rw [hIdentity]
     infer_instance
-  haveI : Mono ((𝔐 (𝟙 X)).f 1) := by
+  have hRightMono : Mono (α.right.f 1) := by
+    change Mono ((𝔐 (𝟙 X)).f 1)
     rw [hIdentity]
     infer_instance
-  haveI : QuasiIso f := by
-    dsimp only [f,mapComplex]
-    apply quasiIso_mapArrowHom
-  haveI : Mono (f.f 1) := by
-    dsimp only [f,mapComplex]
-    apply mono_mapArrowHom_f
-  haveI : Mono (HomologicalComplex.homologyMap f 2) := inferInstance
-  haveI : Mono (HomologicalComplex.opcyclesMap f 2) := by
+  have hConeQuasi : QuasiIso f := by
+    change QuasiIso (mapArrowHom (labelledInclusion X L) (labelledInclusion X A)
+      (fun j ↦ ⟨j + 1,rfl⟩) α)
+    exact quasiIso_mapArrowHom _ _ _ α
+  have hConeMono : Mono (f.f 1) := by
+    change Mono ((mapArrowHom (labelledInclusion X L) (labelledInclusion X A)
+      (fun j ↦ ⟨j + 1,rfl⟩) α).f 1)
+    exact mono_mapArrowHom_f _ _ _ α 1
+  have hHomologyMono : Mono (HomologicalComplex.homologyMap f 2) := inferInstance
+  have hBoundaryMono :
+      Mono (((shortComplexFunctor (ModuleCat ℤ) (ComplexShape.down ℕ) 2).map f).τ₃) := by
+    change Mono (f.f 1)
+    exact hConeMono
+  have hOpcyclesMono : Mono (HomologicalComplex.opcyclesMap f 2) := by
     apply mono_opcyclesMap_from_homology_and_boundary
-  exact (ModuleCat.mono_iff_injective (HomologicalComplex.opcyclesMap f 2)).1 inferInstance
+  exact (ModuleCat.mono_iff_injective (HomologicalComplex.opcyclesMap f 2)).1 hOpcyclesMono
 
 end JainFirst.PolygonClass
 

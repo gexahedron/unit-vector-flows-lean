@@ -28,7 +28,7 @@ local notation "R2" => (ℝ × ℝ)
 
 namespace MatchedNativeBubbleForest
 
-variable {ρ : Type*} {u : ℕ → ContinuationStrip D lower upper input output}
+variable {ρ : Type} {u : ℕ → ContinuationStrip D lower upper input output}
   {δ : ℝ} {N : ℕ} {P : PhysicalAffinePacking u δ N}
   {roots : ρ → NativeBubbleRootDatum form}
   (F : MatchedNativeBubbleForest P roots)

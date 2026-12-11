@@ -29,6 +29,7 @@ open Floer StripCompactness EquationPassage ContinuationCentralEquationPassage
   ContinuationRemovable ContinuationEndWindowPassage ContinuationChordMatching
 
 set_option autoImplicit false
+set_option quotPrecheck false
 set_option Elab.async false
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 5800000
@@ -40,7 +41,8 @@ section RetainedCylinder
 open Floer.V4 JainFirst.Analysis JainFirst.Pairwise
   JainFirst.Pairwise.GraphTrace JainFirst.Pairwise.CylindricalGraphBraneAttachment
   JainFirst.Pairwise.NativeCylindricalGraph JainFirst.Pairwise.NativeCylindricalSelectedComparison
-  JainFirst.Unconditional.CylindricalEndData JainFirst.Unconditional.CylindricalAlignedMembers
+  JainFirst.Unconditional.CylindricalEndData JainFirst.Unconditional.CylindricalEndData.Boundary
+  JainFirst.Unconditional.CylindricalAlignedMembers
   JainFirst.Pairwise.NativeCylindricalOriginalEnds JainFirst.Pairwise.NativeCylindricalReindex
   JainFirst.Pairwise.NativeFloerConfinement JainFirst.Pairwise.GraphCoefficients.NativeVertexSupport
 

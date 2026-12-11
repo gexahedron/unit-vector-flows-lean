@@ -58,8 +58,10 @@ private theorem exists_graph_label_homotopyEquiv
     (hA : ∀ z, z ∈ A ↔ (z.1.2, z.2) ∈ P)
     (prof : ℝ → ℝ) (hprof : Continuous prof) :
     ∃ e : ContinuousMap.HomotopyEquiv (cobordismFixedBoundaryLower prof P) A,
-      e.toFun = ContinuousMap.inclusion (fun z hz ↦ (hA z).2 hz.2) ∧
-      e.invFun.comp (ContinuousMap.inclusion (fun z hz ↦ (hA z).2 hz.2)) =
+      e.toFun = ContinuousMap.inclusion
+        (fun z (hz : z ∈ cobordismFixedBoundaryLower prof P) ↦ (hA z).2 hz.2) ∧
+      e.invFun.comp (ContinuousMap.inclusion
+        (fun z (hz : z ∈ cobordismFixedBoundaryLower prof P) ↦ (hA z).2 hz.2)) =
         ContinuousMap.id (cobordismFixedBoundaryLower prof P) ∧
       ∀ z : A, (e.invFun z).val =
         ((cobordismFixedPlanarParam prof z.val.1.1.re, z.val.1.2), z.val.2) := by

@@ -7,6 +7,7 @@ public import JainFirst.Unconditional.ContinuationLevelClass.OriginalForestNeare
 public import JainFirst.Unconditional.ContinuationBubbles.PhysicalForestCylindricalOriginalRootMixedRays
 public import JainFirst.Unconditional.ContinuationBubbles.PhysicalForestCylindricalOriginalRootOrderedBoundaryActual
 import all JainFirst.Unconditional.ContinuationBubbles.PhysicalForestCylindricalPackedPlaneOrdered
+import all JainFirst.StripCompactnessRescaling
 
 /-! Below-clearance and above-clearance actual root probes. These
 consumers retain the supplied middle value and clearance readout.
@@ -178,6 +179,7 @@ theorem cylindrical_actual_mixed_root_narrow_nearest_probe_subsequence
   have hρ₀ : Tendsto ρ atTop (𝓝 0) := by
     simpa only [zero_div] using hdx₀.div_const (4:ℝ)
   have hε₀ : Tendsto (fun n ↦ |Px.scale inner n|) atTop (𝓝 0) := by
+    change Tendsto (fun n ↦ |P.scale inner (ξ n)|) atTop (𝓝 0)
     simpa only [abs_zero,Function.comp_def] using
       ((actual.shapes.anchors.anchor inner).2.comp hξ.tendsto_atTop).abs
   have hSep : RadialBelow (fun n ↦ |Px.scale inner n|) ρ := by
@@ -362,12 +364,16 @@ theorem cylindrical_actual_mixed_root_wide_nearest_probe_subsequence
       (WBand.width (Fin.last WBand.m) ∘ α) := by
     rw [WBand.last]
     exact hHigh.comp hRefine.tendsto_atTop
+  have hStripC : ∀ᶠ n in atTop,(probe ∘ refineProbe) n ∈ complexStrip := by
+    filter_upwards [hRefine.tendsto_atTop.eventually hStrip] with n hn
+    change (probe (refineProbe n)).im ∈ Icc (0 : ℝ) 1 at hn ⊢
+    exact hn
   have hLimit := cylindrical_mixed_root_wide_nearest_probe_limit_of_endpoint_ratios
     Px inner (shift ∘ ξ) top hq hdx hClearX hSmallX
     (hc.comp hξ.tendsto_atTop) (D' root) A.gauge A.first A.horizontal A.vertical
     (A.edgeLag top) (A.edgeClosed top) A.compact hConfX Gx hTraceEdgeX hMass
     WBand points hSources hF α hα ForestX hRows hForestRootX Rmark (probe ∘ refineProbe)
-    (hRefine.tendsto_atTop.eventually hStrip) (hRefine.tendsto_atTop.eventually hPos)
+    hStripC (hRefine.tendsto_atTop.eventually hPos)
     hLow' hHigh' (fun j hj ↦ by
       rw [hParents] at hj
       exact hRefine.tendsto_atTop.eventually (hClosest j hj))

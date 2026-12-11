@@ -5,6 +5,7 @@ public import JainFirst.Unconditional.ContinuationLevelClass.OriginalMixedRootCl
 public import JainFirst.Unconditional.ContinuationLevelClass.OriginalMixedRootProbeRegimes
 public import JainFirst.Unconditional.ContinuationLevelClass.OriginalProbeSelection
 public import JainFirst.Unconditional.ContinuationLevelClass.OriginalProbeRadialClassification
+public import JainFirst.Unconditional.ContinuationLevelClass.InteriorClippedSupportReadback
 import all JainFirst.Unconditional.ContinuationLevelClass.OriginalRootInteriorJunction
 import all JainFirst.Unconditional.ContinuationLevelClass.OriginalMixedWideJunctionProbe
 import all JainFirst.StripCompactnessRescaling
@@ -163,7 +164,10 @@ theorem original_moving_boundary_sphere_root_junction_of_actual_maximality
     have hHigh : RadialBelow
         (fun n ↦ dist (probe (κ n)) (P.center inner (sel (τ (κ n)))))
         (ρ ∘ τ ∘ κ) := by
-      simpa only [x,Function.comp_apply,dist_sub_right] using hHighLocal
+      change Tendsto (fun n ↦
+        dist (probe (κ n)) (P.center inner (sel (τ (κ n)))) / ρ (τ (κ n)))
+        atTop (𝓝 0)
+      simpa only [x,Function.comp_def,dist_sub_right] using hHighLocal
     let distance' (n : ℕ) := dist (probe (κ n)) (P.center inner (sel (τ (κ n))))
     let clearance (n : ℕ) := d (τ (κ n))
     have hPos' : ∀ᶠ n in atTop,0 < distance' n := hκ.tendsto_atTop.eventually hPositive
