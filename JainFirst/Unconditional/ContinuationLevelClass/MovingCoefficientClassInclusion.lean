@@ -43,13 +43,17 @@ private theorem stripLabels_inclusion_injective_of_lower_retraction
     (hRetraction : e.invFun.comp (ContinuousMap.inclusion (h false)) =
       ContinuousMap.id lo) :
     Function.Injective (PolygonClass.map
-      (X := TopCat.of M) (stripLabels lo high) (stripLabels low high)
-      (𝟙 (TopCat.of M)) id h) := by
+      (X := TopCat.of M) (Y := TopCat.of M)
+      (stripLabels lo high) (stripLabels low high)
+      (𝟙 (TopCat.of M)) id (by
+        intro b z hz
+        change z ∈ stripLabels low high b
+        exact h b hz)) := by
   let E : ∀ b, ContinuousMap.HomotopyEquiv
       (stripLabels lo high b) (stripLabels low high b) :=
     fun b ↦ Bool.rec e (ContinuousMap.HomotopyEquiv.refl high) b
   apply PolygonClass.inclusion_map_injective_of_label_retractions
-    (stripLabels lo high) (stripLabels low high) h E
+    (X := TopCat.of M) (stripLabels lo high) (stripLabels low high) h E
   · intro b
     cases b with
     | false => exact hForward
@@ -95,9 +99,13 @@ class is required to have zero end data. -/
 theorem physicalProfile_coefficientClass_injective
     (prof : ℝ → ℝ) (hprof : Continuous prof) :
     Function.Injective (PolygonClass.map
-      (X := TopCat.of Target) (stripLabels (Track prof) High) (stripLabels Low High)
-      (𝟙 (TopCat.of Target)) id
-      (physicalProfile_coefficientLabels_subset G edge hRef upper hUpper a hR s prof)) := by
+      (X := TopCat.of Target) (Y := TopCat.of Target)
+      (stripLabels (Track prof) High) (stripLabels Low High)
+      (𝟙 (TopCat.of Target)) id (by
+        intro b z hz
+        change z ∈ stripLabels Low High b
+        exact physicalProfile_coefficientLabels_subset
+          G edge hRef upper hUpper a hR s prof b hz)) := by
   obtain ⟨e,hForward,hRetraction,_⟩ :=
     exists_physicalProfile_label_homotopyEquiv G edge hRef upper hUpper a prof hprof
   exact stripLabels_inclusion_injective_of_lower_retraction (Track prof) Low High
@@ -110,13 +118,15 @@ variable (W : NativeCylindricalTestWindow hR)
 with continuity supplied by its actual smooth profile. -/
 theorem selectedTrack_coefficientClass_injective (forward : Bool) (q : ChordInterval) :
     Function.Injective (PolygonClass.map
-      (X := TopCat.of Target)
+      (X := TopCat.of Target) (Y := TopCat.of Target)
       (stripLabels
         (Pairwise.NativeCylindricalSelectedComparison.movingLowerTrack
           G edge hRef upper hUpper W a forward q) High)
-      (stripLabels Low High) (𝟙 (TopCat.of Target)) id
-      (physicalProfile_coefficientLabels_subset G edge hRef upper hUpper a hR s
-        (Pairwise.NativeCylindricalSelectedComparison.movingProfile W forward q))) := by
+      (stripLabels Low High) (𝟙 (TopCat.of Target)) id (by
+        intro b z hz
+        change z ∈ stripLabels Low High b
+        exact physicalProfile_coefficientLabels_subset G edge hRef upper hUpper a hR s
+          (Pairwise.NativeCylindricalSelectedComparison.movingProfile W forward q) b hz)) := by
   obtain ⟨e,hForward,hRetraction,_⟩ :=
     exists_selectedTrack_label_homotopyEquiv G edge hRef upper hUpper a W forward q
   exact stripLabels_inclusion_injective_of_lower_retraction _ Low High
@@ -129,13 +139,15 @@ injectivity, for the caller's neck, direction, and compactified point. -/
 theorem relativeTrack_coefficientClass_injective
     (forward : Bool) (T : ℝ) (q : ChordInterval) :
     Function.Injective (PolygonClass.map
-      (X := TopCat.of Target)
+      (X := TopCat.of Target) (Y := TopCat.of Target)
       (stripLabels
         (Pairwise.NativeRelativeContinuationMoving.lowerTrack
           G edge hRef upper hUpper W a forward T q) High)
-      (stripLabels Low High) (𝟙 (TopCat.of Target)) id
-      (physicalProfile_coefficientLabels_subset G edge hRef upper hUpper a hR s
-        (Pairwise.NativeRelativeContinuationMoving.profile W forward T q))) := by
+      (stripLabels Low High) (𝟙 (TopCat.of Target)) id (by
+        intro b z hz
+        change z ∈ stripLabels Low High b
+        exact physicalProfile_coefficientLabels_subset G edge hRef upper hUpper a hR s
+          (Pairwise.NativeRelativeContinuationMoving.profile W forward T q) b hz)) := by
   obtain ⟨e,hForward,hRetraction,_⟩ :=
     exists_relativeTrack_label_homotopyEquiv G edge hRef upper hUpper a W forward T q
   exact stripLabels_inclusion_injective_of_lower_retraction _ Low High

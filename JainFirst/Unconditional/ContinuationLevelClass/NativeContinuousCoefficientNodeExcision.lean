@@ -247,7 +247,7 @@ theorem coefficient_matched_forest_continuous_upper_node_excision
     rfl
   have hPositive : ∀ᶠ n in atTop, 0 < -P.scale i (σ n) := hSign.mono fun _ h ↦ neg_pos.mpr h
   have hZero : Tendsto (fun n ↦ -P.scale i (σ n)) atTop (𝓝 0) := by
-    simpa only [neg_zero] using hScale.neg
+    simpa only [Function.comp_apply,neg_zero] using hScale.neg
   obtain ⟨r,hr,hRmin,Rcut,hrR,hExc⟩ := signed_square_upper_disc_class_excision
     ret hClosed hj hL w hw₀ hw₁
       (d.val.coefficientBoundary (hHi (T.forest.root i)))
@@ -343,6 +343,9 @@ theorem coefficient_matched_forest_continuous_sphere_node_excision
     (G := fun n z ↦ signedStripPhysicalMap (w n)
       (L (P.center i (σ n)+(P.scale i (σ n):ℂ)*z))) (by
     intro n z _
+    change stripMap (w n)
+      (L (planeRescale (P.center i (σ n)) (P.scale i (σ n)) z)) =
+        stripMap (w n) (L (P.center i (σ n)+(P.scale i (σ n):ℂ)*z))
     rw [planeRescale,Complex.real_smul])
   obtain ⟨Rcut,hRcut,hCut⟩ :=
     signed_square_native_single_sphere_leaf_excision ret w hw₀ hw₁
