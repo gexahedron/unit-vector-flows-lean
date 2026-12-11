@@ -1,0 +1,74 @@
+{
+  "schema": 1,
+  "reviewer": "claims_audit",
+  "status": "accepted_for_two_known_source_repairs_only",
+  "proof_acceptance": false,
+  "action_status": "Open",
+  "commit": "f257746ce7d2dbc191b1248b9b48835763ff4b3a",
+  "parent": "f66bbe0ce2429ab27d00c86a27c86a46d8e9bf97",
+  "whole_source_checks": [
+    {
+      "path": "JainFirst/Pairwise/NativeRelativeContinuationSectionCompactCoefficientTail.lean",
+      "new_blob": "de0f2a0d1ee7e6639e46b9a0ca67c85e4b001387",
+      "base_blob": "f5584792f884a870ee5487f76d2d79c962e52cf4",
+      "whole_source_reverse_exact": true
+    },
+    {
+      "path": "JainFirst/Pairwise/NativeRelativeContinuationSectionCompactOperatorCoefficients.lean",
+      "new_blob": "6e27e459ff81da3d9b05366916f7b81c7300def9",
+      "base_blob": "cca076f30017dc03fe8aceac5278c8bc25ed6a30",
+      "whole_source_reverse_exact": true
+    }
+  ],
+  "changes": {
+    "canonical_instance_aliases": 2,
+    "literal_inr_derivative_proofs": 3,
+    "public_contract_changes": 0,
+    "new_analytic_premises": 0,
+    "import_changes": 0,
+    "budget_changes": 0,
+    "linter_suppressions": 0
+  },
+  "mathematical_reasoning": [
+    "Each new private local NormedSpace aliases the pinned standard ContinuousLinearMap.toNormedSpace for exactly the existing Fibre→L[ℝ](Jet×Fibre), using smulCommClass_self for the same real scalar action. The existing standard operator norm and continuous-linear-map topology are retained.",
+    "Each repaired derivative proof uses the identical ι=ContinuousLinearMap.inr ℝ Jet Fibre, applies ι.hasFDerivAt at the same zero vector, and adds the constant (a,0). The identity ι x+(a,0)=(a,x) follows componentwise and does not change the derivative or completion.",
+    "Reversing all five exact source hunks recovers both complete f66 file byte strings and their expected Git blobs. Thus every unchanged public statement, definition, imported dependency and compiler option is preserved."
+  ],
+  "pinned_dependencies": {
+    "head": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+    "files": [
+      {
+        "path": "Mathlib/Analysis/Normed/Operator/Basic.lean",
+        "git_blob": "ee472dbc24591cc2192fd804db8c0f3ab1aa3511",
+        "sha256": "04aa2e67d3eaf133fe2b1048d719c079dbfc431ed38ec3ae6514abe1bdefe190",
+        "lines": "set_option backward.privateInPublic.warn false in\ninstance toPseudoMetricSpace : PseudoMetricSpace (E →SL[σ₁₂] F) := .replaceUniformity\n  ContinuousLinearMap.seminorm.toSeminormedAddCommGroup.toPseudoMetricSpace uniformity_eq_seminorm\n\n/-- Continuous linear maps themselves form a seminormed space with respect to the operator norm. -/\ninstance toSeminormedAddCommGroup : SeminormedAddCommGroup (E →SL[σ₁₂] F) where\n\n/-- If a normed space is (topologically) non-trivial, then the norm of the identity equals `1`. -/\n@[simp]\ntheorem nnNorm_id [NontrivialTopology E] : ‖ContinuousLinearMap.id 𝕜 E‖₊ = 1 :=\n  NNReal.eq norm_id\n\n@[deprecated (since := \"2026-10-31\")] alias nnnorm_id := nnNorm_id\n\ninstance toNormedSpace {𝕜' : Type*} [NormedField 𝕜'] [NormedSpace 𝕜' F] [SMulCommClass 𝕜₂ 𝕜' F] :\n    NormedSpace 𝕜' (E →SL[σ₁₂] F) :=\n  ⟨opNorm_smul_le⟩\n\ninstance {E F : Type*} [AddCommGroup E] [Module 𝕜 E] [TopologicalSpace E] [IsNormableSpace 𝕜 E]\n    [AddCommGroup F] [Module 𝕜₂ F] [TopologicalSpace F] [IsTopologicalAddGroup F]\n    [IsNormableSpace 𝕜₂ F] :\n    IsNormableSpace 𝕜₂ (E →SL[σ₁₂] F) := by\n  let : SeminormedAddCommGroup E := IsNormableSpace.toSeminormedAddCommGroup 𝕜 E\n  let : NormedSpace 𝕜 E := IsNormableSpace.toNormedSpace 𝕜 E\n  let : SeminormedAddCommGroup F := IsNormableSpace.toSeminormedAddCommGroup 𝕜₂ F\n  let : NormedSpace 𝕜₂ F := IsNormableSpace.toNormedSpace 𝕜₂ F\n  infer_instance\n\n/-- The operator norm is submultiplicative. -/\ntheorem opNorm_comp_le (f : E →SL[σ₁₂] F) : ‖h.comp f‖ ≤ ‖h‖ * ‖f‖ :=\n  csInf_le bounds_bddBelow ⟨by positivity, fun x => by\n    rw [mul_assoc]\n    exact h.le_opNorm_of_le (f.le_opNorm x)⟩"
+      },
+      {
+        "path": "Mathlib/Analysis/Calculus/FDeriv/Add.lean",
+        "git_blob": "214c5e9bcb7bcdb6e137e9871b0ad2deb28e6dda",
+        "sha256": "86be6346861130e39c34d477b5936ee8198bdb4eeb1796633d5dc6a938bf0efd",
+        "lines": "  simp [hasFDerivAtFilter_iff_isLittleOTVS]\n\nalias ⟨_, HasFDerivAtFilter.add_const⟩ := hasFDerivAtFilter_add_const_iff\n\n@[simp]\ntheorem hasStrictFDerivAt_add_const_iff (c : F) :\n    HasStrictFDerivAt (f · + c) f' x ↔ HasStrictFDerivAt f f' x := by\n  simp [hasStrictFDerivAt_iff_isLittleO]\n\n@[fun_prop]\nalias ⟨_, HasStrictFDerivAt.add_const⟩ := hasStrictFDerivAt_add_const_iff\n\n@[simp]\ntheorem hasFDerivWithinAt_add_const_iff (c : F) :\n    HasFDerivWithinAt (f · + c) f' s x ↔ HasFDerivWithinAt f f' s x :=\n  hasFDerivAtFilter_add_const_iff c\n\n@[fun_prop]\nalias ⟨_, HasFDerivWithinAt.add_const⟩ := hasFDerivWithinAt_add_const_iff\n\n@[simp]\ntheorem hasFDerivAt_add_const_iff (c : F) : HasFDerivAt (f · + c) f' x ↔ HasFDerivAt f f' x :=\n  hasFDerivAtFilter_add_const_iff c\n\n@[fun_prop]\nalias ⟨_, HasFDerivAt.add_const⟩ := hasFDerivAt_add_const_iff\n\n@[simp]"
+      }
+    ]
+  },
+  "audit": {
+    "path": "JainFirst/Unconditional/RelativeContinuationFredholm/CompactAudit.lean",
+    "git_blob": "96c9d2a66f0aece67490d591d5e557d6adcd7f68",
+    "both_origins_import_all": true,
+    "all_origin_declarations_folded_dynamically": true,
+    "new_private_instances_covered": true,
+    "recursive_axiom_allowlist": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "diagnostic_scope": {
+    "producer_run": 48601700300,
+    "job": 149349825266,
+    "incremental_sha256": "6919521abfa8a451ea093e52a28f0b59877f5ca0d3f6c10399984440d7d072bf",
+    "full_first_module_error_bytes": 747591,
+    "remaining": "Actual P.zeroth Module inference in the theorem statement remains unresolved in this checkpoint. The canonical CLM norm and derivative-shape fixes do not by themselves resolve that separate first error."
+  },
+  "verification_boundary": "Source-level mathematical and exact-byte review only. The builder reported a successful exact-shape Mathlib probe, but this reviewer did not execute Lean or infer full module acceptance from that probe. A successor source and the unchanged complete fresh 43-root/6-audit gate remain required."
+}
