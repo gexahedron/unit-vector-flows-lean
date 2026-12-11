@@ -259,7 +259,7 @@ theorem complete_state_root_cuts_avoid_compact_test
     · have hNot : (P.payload.root k).2.val ∉ C := by
         intro hx
         apply (hCF hx).2
-        simpa only [CylindricalBubbleAllSiteLevelReadback.punctures,hLevel] using
+        simpa only [Finset.mem_coe,CylindricalBubbleAllSiteLevelReadback.punctures,hLevel] using
           (P.payload.root k).2.property
       obtain ⟨δ,hδ,hδC⟩ :=
         Metric.mem_nhds_iff.1 (hC.isClosed.isOpen_compl.mem_nhds hNot)
