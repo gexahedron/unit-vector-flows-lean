@@ -1,0 +1,312 @@
+{
+  "schema": "retained-compact-raw-jet-error-independent-source-review/v1",
+  "reviewer": "/root/evidence_review",
+  "review_kind": "Independent mathematical source and pinned-API review",
+  "created_utc": "2026-12-11T15:08:08Z",
+  "action": "continuation-maps--breaking-sliced-inverse",
+  "action_status": "Open",
+  "execution": {
+    "native_runtime": false,
+    "lean_or_lake": false,
+    "python_ast": false,
+    "compiler_acceptance": false,
+    "actual_emitted_contract_audit": false,
+    "receipt_execution": false,
+    "controller_activation": false
+  },
+  "publication_scope": "Authored-source findings and bounded source/checksum metadata only. No original job, incremental log, archive, complete index, emitted audit, inherited inventory or checker stdout is included.",
+  "decision": {
+    "result": "PASS, bounded source mathematics and pinned API review of the unchanged 97b0a882 owner",
+    "remaining_source_blockers_found": [],
+    "compiler_status": "UNCOMPILED. Logical staging must use the reviewed ba0bdb uniform proof successor; 97b provenance still records the historical 9c source pin. No changes to 97b source are required for that unchanged public API."
+  },
+  "subject": {
+    "commit": "97b0a882c08251a47dc7064e30fcd09e3566703a",
+    "tree": "366ac90d5472c9ee9eb2d6287f5cc7b0d68fdaf5",
+    "direct_parent": "9c2ac1db23c9909efe7fabb79db57e26cca57cbc",
+    "path": "docs/research/continuation-readout-retention-6e96/retained-compact-raw-jet-error-candidate/JainFirst/Pairwise/NativeRetainedCompactRawJetError.lean",
+    "logical_path": "JainFirst/Pairwise/NativeRetainedCompactRawJetError.lean",
+    "bytes": 13745,
+    "sha256": "18d40cb290d360998ae5a27acdd322a5842292a8972ec047e88fe42425cd389f",
+    "blob": "0de740714d82f8aec00bae058c43dabd85fd5085"
+  },
+  "read_scope": "All 253 source lines, the complete three private helpers and public proof, all candidate metadata, and complete relevant primary definitions/theorem contracts were read. Primary files were fetched/hashmatched in full; unrelated parts of large supporting files are not claimed wholly reviewed.",
+  "contract": {
+    "fixed_data": "The original C and A remain fixed; the theorem quantifies each actual W and retains the same original radius, weight, full physical embeddings/branes/chords and original normalization.",
+    "quantifier_order": "Choose one r>0 with r<C.tube.radius and one B>0 before centre, W, shift, xi, z and the endpoint StripData P.",
+    "local_premises": [
+      "z is an interior strip point",
+      "xi is smooth at z, norm(xi z)<=r and norm(D xi z)<=1",
+      "the original form is nondegenerate",
+      "the original shifted C tube with xi equals the physical map of W.tube at zero on a neighborhood of z"
+    ],
+    "literal_operators": "Dpre is retainedCompactPairFirstJet P W.tube 0 zero z; Dcomp is retainedCompactPairFirstJet P C.tube shift xi z. M and N are the two actual Gram changes between those exact tubes/states. The jet-field maps retain the value and both product-rule derivative slots.",
+    "conclusion": "Both norm(Dpre - M o Dcomp o J(N)) and norm(Dcomp - N o Dpre o J(M)) are bounded by B times the same actual ambient Hamiltonian residual norm at W's zero state.",
+    "scope_limit": "The endpoint datum P is the same datum in both jets and both ambient fields. Equality of this P-based pair jet/residual with the continuation K coefficient/residual at W requires the original plateau attachment. That equality and residual decay are not asserted here."
+  },
+  "mathematical_checks": [
+    {
+      "id": "physical-germ",
+      "finding": "The physical germ is included in the original sphere-product ambient space. stripMap_eq_tube at W zero and the literal ambientShift definition identify the preglue and shifted component parameterizations near the same source point. Only the closed-strip neighborhood of the given interior point is used.",
+      "evidence": [
+        "source hNative",
+        "SpatialStripTube.stripMap_eq_tube",
+        "SpatialStripTube.ambientShift",
+        "stripClosed_mem_nhds"
+      ]
+    },
+    {
+      "id": "common-real-residual",
+      "finding": "For each smooth tube section, fderiv_tube_section_apply rewrites the two strip derivatives. Thus tubeAmbientResidualH is the actual included longitudinal derivative plus J times transverse derivative minus X. Equality of physical germs supplies equal value and complete derivative, hence equal residuals. Neither residual is assumed or inferred to vanish.",
+      "evidence": [
+        "retained_ambientResidual_eq_of_germ",
+        "TubeResidual.fderiv_tube_section_apply",
+        "Residual.tubeAmbientResidualH",
+        "pointJet"
+      ]
+    },
+    {
+      "id": "true-hamiltonian",
+      "finding": "Both residuals use retainedCompactAmbientStructure C P and retainedCompactAmbientHamiltonian C P. Those definitions retain C.normalize and the actual Hamiltonian of ContinuationData.ofStripData P. The zero in the auxiliary length slot does not set H or its derivative to zero.",
+      "evidence": [
+        "NativeRetainedCompactOffCentreCovariance.retainedCompactAmbientStructure",
+        "retainedCompactAmbientHamiltonian"
+      ]
+    },
+    {
+      "id": "reader-coefficient",
+      "finding": "tubeReaderResidualCoefficient is precisely the flip of the fibre derivative of the canonical Gram reader applied to the actual ambient residual. Its norm is bounded by the reader derivative norm times the residual norm, through two applications of the ordinary operator norm bound.",
+      "evidence": [
+        "retained_readerResidual_norm_le",
+        "TubeHamiltonianResidualCovariance.tubeReaderResidualCoefficient"
+      ]
+    },
+    {
+      "id": "uniform-constant",
+      "finding": "The prior uniform theorem supplies L>0 before W/shift/xi/z. It bounds the actual M,N values and both reader derivatives. The germ equality transfers the component residual norm to the same preglue residual rho. The final B=L+L*L*L is positive and independent of the subsequently quantified endpoint datum P.",
+      "evidence": [
+        "exists_retainedCompact_readout_uniform_bounds",
+        "hM/hN/hEpre/hEcomp",
+        "public witness construction"
+      ]
+    },
+    {
+      "id": "full-algebra",
+      "finding": "For every raw triple j, the covariance identity gives D0 j=M(D1(JN j))+E0 j.1-M(E1(N j.1)). Subtracting the full transported term yields exactly the two reader errors. norm(j.1)<=norm(j), norm(M),norm(N)<=L and norm(E0),norm(E1)<=L*rho give L*rho+L^3*rho. No norm bound on JN is silently required: that whole term cancels exactly.",
+      "evidence": [
+        "retained_raw_covariance_norm_le",
+        "retainedCompact_offCentre_covariance",
+        "stripFibreJetField definition"
+      ]
+    },
+    {
+      "id": "two-directions",
+      "finding": "The forward call uses (Dpre,Dcomp,M,N,Epre,Ecomp,J(N)); the reverse call swaps them to (Dcomp,Dpre,N,M,Ecomp,Epre,J(M)). The signs and transported opposite reader corrections match the actual two conjuncts of retainedCompact_offCentre_covariance.",
+      "evidence": [
+        "public proof lines233-251",
+        "covariance theorem complete displayed contract"
+      ]
+    },
+    {
+      "id": "no-extra-analytic-premise",
+      "finding": "The public theorem adds no full operator inverse, Fredholm, desired Gram/reader bound, completed covariance, full Frechet or residual-zero premise. Its private algebra lemma takes a covariance identity only as an internal input discharged by the actual native covariance theorem.",
+      "evidence": [
+        "public full header",
+        "hCov application",
+        "three private helper headers"
+      ]
+    },
+    {
+      "id": "all-original-norms",
+      "finding": "Every operator norm is the existing norm on the actual finite fibre/ambient spaces and raw product. The construction never shrinks delta, replaces C or W, reselects P, invokes a different phase, or divides by a potentially zero operator norm.",
+      "evidence": [
+        "public contract and proof",
+        "opNorm calculations",
+        "uniform theorem construction"
+      ]
+    }
+  ],
+  "written_inventory": {
+    "public_theorem_heads": 3,
+    "private_theorem_heads": 3,
+    "public_definitions": 0,
+    "private_definitions": 0,
+    "full_definition_bodies": 0,
+    "named_local_instances": 2,
+    "proof_local_instance_bindings": 1,
+    "public_mathematical_theorem": "JainFirst.Pairwise.NativeRelativeContinuationSection.exists_retainedCompact_rawJet_covariance_error_bound",
+    "public_proposition_instances": [
+      "retainedRawErrorExponent",
+      "retainedRawErrorFeatureJetProper"
+    ],
+    "private_helpers": [
+      "retained_ambientResidual_eq_of_germ",
+      "retained_readerResidual_norm_le",
+      "retained_raw_covariance_norm_le"
+    ],
+    "classification_basis": "Fact and ProperSpace are Prop; these explicitly named public-local instances require public theorem heads. The sole proof-local binding is the canonical FiniteDimensional instance inside the ProperSpace proof.",
+    "generated_origins": "Not predicted; every actual emitted origin/body must be reconciled by the future exhaustive audit."
+  },
+  "declared_inputs": [
+    {
+      "ref": "9c2ac1db23c9909efe7fabb79db57e26cca57cbc",
+      "path": "docs/research/continuation-readout-retention-6e96/retained-compact-readout-uniform-candidate/JainFirst/Pairwise/NativeRetainedCompactReadoutUniform.lean",
+      "logical_path": "JainFirst/Pairwise/NativeRetainedCompactReadoutUniform.lean",
+      "bytes": 21983,
+      "sha256": "99e8dae6ef9f91fbeb9f4d1cac6cfc5fa95344cc7ee0e428cb999a1136a7b1ac",
+      "status": "Uncompiled; independent source review requested.",
+      "repository": "gexahedron/unit-vector-flows-lean"
+    },
+    {
+      "ref": "060e5d4a48bdf7f896ce28453f9138ceea383187",
+      "path": "docs/research/continuation-readout-retention-6e96/retained-compact-offcentre-covariance-candidate/JainFirst/Pairwise/NativeRetainedCompactOffCentreCovariance.lean",
+      "bytes": 31054,
+      "sha256": "fe1ed7f6f583e3eaf814bac2034e5e858ca66b700699e4a578d772427113874e",
+      "source_review": "7d106713a3fa8b0d192684324a233badea7dda51",
+      "status": "Independent source review passed; uncompiled.",
+      "repository": "gexahedron/unit-vector-flows-lean"
+    },
+    {
+      "path": "JainFirst/Unconditional/StageGluing/BaseCorrection/Onto/Residual.lean",
+      "ref": "45d00a0e0cefcfea5cf6035dda0264f8a481bb1c",
+      "bytes": 22245,
+      "sha256": "ff3111fac32aac6ac88e0448d1a2613dc851ad816a147f486a65674e59da9b02",
+      "git_blob": "6f8b56437ceab99dffd3a8b8af49615d246f1212",
+      "repository": "gexahedron/unit-vector-flows-lean"
+    },
+    {
+      "path": "JainFirst/Unconditional/CylindricalRegularity/Conjugacy/TubeResidual.lean",
+      "ref": "45d00a0e0cefcfea5cf6035dda0264f8a481bb1c",
+      "bytes": 26096,
+      "sha256": "7225c05d0dad83e475896dae0a16d69551a6ef2972828958ee47be918b076b48",
+      "git_blob": "9968e734efc8577a397609b507403069741ed4d0",
+      "repository": "gexahedron/unit-vector-flows-lean"
+    }
+  ],
+  "reviewed_uniform_successor": {
+    "commit": "ba0bdb73276c73c771a0f5a1fb438741b47a68b1",
+    "path": "docs/research/continuation-readout-retention-6e96/retained-compact-readout-uniform-revision2-candidate/JainFirst/Pairwise/NativeRetainedCompactReadoutUniform.lean",
+    "bytes": 21941,
+    "sha256": "5dc8b720a3aa7ada386d6bbfb1165ac23ed95afa6d0f230df9e9ff529db72cdc",
+    "blob": "e47c88a41135933a873bb4120b329d32755579f9",
+    "same_eight_written_headers": true,
+    "whole_one_block_inverse": true,
+    "staging_requirement": "Use this exact proof successor in a future package; retain 97b's historical metadata honestly or explicitly update package provenance."
+  },
+  "additional_primary_api_pins": [
+    {
+      "repository": "gexahedron/unit-vector-flows-lean",
+      "ref": "c8eecb2464688a168bdfb3d65c7046772f6a4099",
+      "path": "JainFirst/Analysis/TubeHamiltonianResidualCovariance.lean",
+      "bytes": 11014,
+      "sha256": "242ad38d8819bd08b29f512d6d323e5a7f30173b1161f6da01d3034f7b63aae1",
+      "blob": "f158ed311ef5b257200509bc60c21a5c650fd1e4"
+    },
+    {
+      "repository": "gexahedron/unit-vector-flows-lean",
+      "ref": "c8eecb2464688a168bdfb3d65c7046772f6a4099",
+      "path": "JainFirst/Floer/V4/PairExistence/SpatialTubeAmbientPairJet.lean",
+      "bytes": 11788,
+      "sha256": "b6e60d610426ebe7ffc6f982475ad42aae7d3863c2d92b160b7948f73225b7fd",
+      "blob": "0dd337136e037bb0bae426d15124466a82bcb4c9"
+    },
+    {
+      "repository": "gexahedron/unit-vector-flows-lean",
+      "ref": "87902d293203e075fdf8d377aa7db3c0acc51da7",
+      "path": "JainFirst/Native/BlockF2FibreFieldTransport.lean",
+      "bytes": 6127,
+      "sha256": "1c3927e701d025527b8e21616ed8c455a6b06fdae729f19739b0bef98541c02c",
+      "blob": "3916fd09102fa859c96bc5e5f519f082319a9a7f"
+    },
+    {
+      "repo": "gexahedron/unit-vector-flows-lean",
+      "path": "JainFirst/Floer/StripDomain.lean",
+      "ref": "ffb7b137f159e4f1660dc8c8b0a0b7422484a747",
+      "bytes": 2554,
+      "sha256": "838141116f23eb85b7ba97d6c3c346008fd9a7091818b65c5b822a1e88d22b93",
+      "blob": "62cb92abf9466078052440dff701bfe872ce5452",
+      "git_blob_equal": true
+    },
+    {
+      "repo": "leanprover-community/mathlib4",
+      "path": "Mathlib/Topology/MetricSpace/ProperSpace.lean",
+      "ref": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+      "bytes": 6932,
+      "sha256": "4cf4d819700fa2053f9be5fb2b34fb8f088d58403c5dc5a6d4ff9c31d2070a7b",
+      "blob": "be0907a885c981fc0b20b3f058ee0ad1e3c1bb47",
+      "git_blob_equal": true
+    },
+    {
+      "repository": "leanprover/lean4",
+      "ref": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+      "path": "src/Lean/Elab/PreDefinition/Basic.lean",
+      "bytes": 15686,
+      "sha256": "44501571eeb51e3104469864f568f7fad02f66a5fea9e1ae94b9500fc249cb74",
+      "blob": "e6c592b64d5bc9a76de33518c22f31b56ac340a2"
+    },
+    {
+      "repository": "leanprover-community/mathlib4",
+      "ref": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+      "path": "Mathlib/Basic/Logic/Basic.lean",
+      "bytes": 45344,
+      "sha256": "c624cb92c71d803cfc58d634693f4f63b5b077f3b0b3e4ba0bab7ac4bde922e9",
+      "blob": "18849816900f6c9523cd2ef9d4b40c1f829c53bc"
+    },
+    {
+      "repository": "leanprover/lean4",
+      "ref": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+      "path": "src/Lean/Meta/SynthInstance.lean",
+      "bytes": 69135,
+      "sha256": "d09fa49878c8fa82d7b69fed0783f818cd29c8366ab57a7c39b6a3a25eb40d67",
+      "blob": "43581c3b42a3ad1c9222ddb355f691c73a67f4b6"
+    }
+  ],
+  "current_dependency_readback": {
+    "ref": "b9ccb0f231ba0e50b730d7dfc50ff08dd13a7855",
+    "three_direct_primaries_byte_identical": true,
+    "pins": [
+      {
+        "k": "current:JainFirst/Analysis/TubeHamiltonianResidualCovariance.lean",
+        "ref": "b9ccb0f231ba0e50b730d7dfc50ff08dd13a7855",
+        "path": "JainFirst/Analysis/TubeHamiltonianResidualCovariance.lean",
+        "bytes": 11014,
+        "sha256": "242ad38d8819bd08b29f512d6d323e5a7f30173b1161f6da01d3034f7b63aae1",
+        "blob": "f158ed311ef5b257200509bc60c21a5c650fd1e4",
+        "api_blob": "f158ed311ef5b257200509bc60c21a5c650fd1e4"
+      },
+      {
+        "k": "current:JainFirst/Floer/V4/PairExistence/SpatialTubeAmbientPairJet.lean",
+        "ref": "b9ccb0f231ba0e50b730d7dfc50ff08dd13a7855",
+        "path": "JainFirst/Floer/V4/PairExistence/SpatialTubeAmbientPairJet.lean",
+        "bytes": 11788,
+        "sha256": "b6e60d610426ebe7ffc6f982475ad42aae7d3863c2d92b160b7948f73225b7fd",
+        "blob": "0dd337136e037bb0bae426d15124466a82bcb4c9",
+        "api_blob": "0dd337136e037bb0bae426d15124466a82bcb4c9"
+      },
+      {
+        "k": "current:JainFirst/Native/BlockF2FibreFieldTransport.lean",
+        "ref": "b9ccb0f231ba0e50b730d7dfc50ff08dd13a7855",
+        "path": "JainFirst/Native/BlockF2FibreFieldTransport.lean",
+        "bytes": 6127,
+        "sha256": "1c3927e701d025527b8e21616ed8c455a6b06fdae729f19739b0bef98541c02c",
+        "blob": "3916fd09102fa859c96bc5e5f519f082319a9a7f",
+        "api_blob": "3916fd09102fa859c96bc5e5f519f082319a9a7f"
+      }
+    ],
+    "qualification": "This verifies those three source files only. The historical UNCOMPILED comments in their old source bytes do not establish or refute a separate accepted contribution; this report makes no new dependency compiler/receipt claim."
+  },
+  "git_binding": {
+    "all_three_subject_files_fullreadback": true,
+    "exact_delta_additions": 3,
+    "direct_parent_tree_verified": true,
+    "compare_ahead": 1,
+    "compare_behind": 0,
+    "no_subject_source_edits_by_reviewer": true
+  },
+  "remaining": [
+    "Genuine compilation with the reviewed uniform successor and complete original written-contract/body/origin/axiom audit.",
+    "The original plateau identification between the P-based ambient residual and the included native continuation residual, and actual signed residual decay.",
+    "Same-original-P endpoint coefficient identity and center difference, plus the trace-plane and completed cut-map/density attachments.",
+    "The fixed paper phase, correction columns and final full sliced inverse. No closure of the full action is claimed."
+  ]
+}
