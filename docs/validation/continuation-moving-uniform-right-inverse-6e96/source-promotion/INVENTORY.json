@@ -1,0 +1,111 @@
+{
+  "schema": "moving-uniform-source-inventory/v1",
+  "written_counts": {
+    "implementation_owners": 3,
+    "public_theorems": 4,
+    "public_definitions": 0,
+    "private_theorems": 0,
+    "private_definitions": 0,
+    "structure_contracts": 0,
+    "definition_body_contracts": 0,
+    "source_local_instance_commands": 3,
+    "proof_local_instance_bindings": 1,
+    "fresh_roots_including_audit": 4
+  },
+  "owners": [
+    {
+      "path": "JainFirst/Analysis/CompactRightInverseBound.lean",
+      "module": "JainFirst.Analysis.CompactRightInverseBound",
+      "bytes": 2845,
+      "sha256": "bb56c206c5a01533a04bb814433a479724642a7b714bf6aa7599dd2a8b91d650",
+      "blob": "62524207d3fbff38c83583478bfe025acc33179e",
+      "heads": [
+        {
+          "line": 31,
+          "private": false,
+          "kind": "theorem",
+          "name": "JainFirst.Analysis.exists_uniform_rightInverse_on_compact"
+        }
+      ],
+      "source_local_instances": [],
+      "proof_local_instances": []
+    },
+    {
+      "path": "JainFirst/Native/StripAnalysis/StripDirectionalUniformRightInverse.lean",
+      "module": "JainFirst.Native.StripAnalysis.StripDirectionalUniformRightInverse",
+      "bytes": 2694,
+      "sha256": "edd9f0cbffcedade3332f898d260f503e8926b94634ac42774d9a481c99af83a",
+      "blob": "1ac656904d1f45b52affbfda219120dd8bdc9f75",
+      "heads": [
+        {
+          "line": 32,
+          "private": false,
+          "kind": "theorem",
+          "name": "JainFirst.Native.StripAnalysis.continuous_stripJetOperator_directional_slope"
+        },
+        {
+          "line": 43,
+          "private": false,
+          "kind": "theorem",
+          "name": "JainFirst.Native.StripAnalysis.exists_uniform_stripDirectional_rightInverse"
+        }
+      ],
+      "source_local_instances": [],
+      "proof_local_instances": []
+    },
+    {
+      "path": "JainFirst/Pairwise/NativeSelectedMovingEndpointUniformRightInverse.lean",
+      "module": "JainFirst.Pairwise.NativeSelectedMovingEndpointUniformRightInverse",
+      "bytes": 6786,
+      "sha256": "751e49edcbf7081add32dce084104adb56b1ce09f60cecb61963c93cf08170e5",
+      "blob": "69afeb7cb20258411d2757554decde4017f5371c",
+      "heads": [
+        {
+          "line": 68,
+          "private": false,
+          "kind": "theorem",
+          "name": "JainFirst.Pairwise.NativeSelectedMovingEndpointUniformRightInverse.movingEndpoint_originalSection_directional_uniform_rightInverse"
+        }
+      ],
+      "source_local_instances": [
+        {
+          "line": 57,
+          "source": "local instance : Fact ((1 : ℝ≥0∞) ≤ 4) := ⟨by norm_num⟩"
+        },
+        {
+          "line": 59,
+          "source": "local instance : ChartedSpace ((ℝ × ℝ) × ℝ) (cylindricalTrace hR) :=\n  cylindricalTraceSmoothAtlas hR (Fact.out (p := R < 1 / 8))"
+        },
+        {
+          "line": 62,
+          "source": "local instance : IsManifold 𝓘(ℝ, (ℝ × ℝ) × ℝ) ∞ (cylindricalTrace hR) :=\n  cylindricalTraceSmoothAtlas_isManifold hR (Fact.out (p := R < 1 / 8))"
+        }
+      ],
+      "proof_local_instances": [
+        {
+          "line": 116,
+          "source": "let _ : CompleteSpace Fibre := FiniteDimensional.completeSpace ℝ Fibre"
+        }
+      ]
+    }
+  ],
+  "actual_origin_policy": "All actual compiler-origin constants in all three owner buckets are enumerated. Written/local-instance counts are source metadata only; elaborated names, generated declarations, stored body totals and origin totals are not predicted.",
+  "manifest": {
+    "name": "continuation-moving-uniform-right-inverse-20261211-6e96",
+    "action": "continuation-maps--breaking-sliced-inverse",
+    "roots": [
+      "JainFirst.Analysis.CompactRightInverseBound",
+      "JainFirst.Native.StripAnalysis.StripDirectionalUniformRightInverse",
+      "JainFirst.Pairwise.NativeSelectedMovingEndpointUniformRightInverse"
+    ],
+    "audits": [
+      "JainFirst.Pairwise.NativeSelectedMovingEndpointUniformRightInverseAudit"
+    ]
+  },
+  "final_scope": {
+    "fixed_inputs": "Original Moving5 datum, selection, full chords, physical strip, supplied C and certificate, original delta and literal trace planes.",
+    "quantifier_order": "For each supplied original C and certificate, obtain one positive M before every alpha with |alpha| <= delta.",
+    "conclusion": "Same C.linearization surjective; same literal directional operator Fredholm and has a bounded linear right inverse of norm at most M.",
+    "not_concluded": "No bound over varying strips/C/data, no continuous choice of right inverses, no cut/kernel/phase/gluing/action closure."
+  }
+}

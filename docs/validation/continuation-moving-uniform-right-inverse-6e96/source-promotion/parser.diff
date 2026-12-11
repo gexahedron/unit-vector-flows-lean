@@ -1,0 +1,51 @@
+--- a/verify_moving_endpoint_directional_audit_records.py
++++ b/verify_moving_uniform_right_inverse_audit_records.py
+@@ -1,5 +1,5 @@
+ #!/usr/bin/env python3
+-"""Read-only consistency review of the frozen two-owner MOVING_ENDPOINT_DIRECTIONAL audit.
++"""Read-only consistency review of the frozen three-owner MOVING_UNIFORM_RIGHT_INVERSE audit.
+ 
+ No Lean/Lake process is run. This checks original emitted records against the
+ reviewed source inventory. It is not a compiler receipt verifier or a substitute
+@@ -12,9 +12,9 @@
+ import json
+ import re
+ 
+-AUDIT_SHA256 = '6a04d8e910bb5459b4694fb410582b1a4f2096af6c199e25f596ad6c93cc7881'
++AUDIT_SHA256 = 'f59586d5cec5f32eb92e0fc8198f96239d9e9bdfcfbf63fce762ab428922e752'
+ ALLOWED = {'propext', 'Classical.choice', 'Quot.sound'}
+-PREFIX = 'MOVING_ENDPOINT_DIRECTIONAL_'
++PREFIX = 'MOVING_UNIFORM_RIGHT_INVERSE_'
+ TAGS = ['PUBLIC', 'PRIVATE', 'CONTRACT', 'STRUCTURE', 'STRUCTURE_CTOR',
+         'STRUCTURE_FIELD', 'AXIOMS', 'ORIGIN', 'TOTAL']
+ NAME = r'[A-Za-z_0-9.]+'
+@@ -67,24 +67,17 @@
+     require(source.count('  let privateContractDefinitions : Array Name := #[]\n') == 1 and
+             source.count('  let structureContracts : Array (Name × Name × Array Name × Array Name) := #[]\n') == 1,
+             'Unexpected private-definition or structure contract inventory')
+-    require(len(owners) == len(set(owners)) == 2 and len(public) == 20 and len(private) == 1,
++    require(len(owners) == len(set(owners)) == 3 and len(public) == 4 and len(private) == 0,
+             'Explicit source inventory size differs')
+-    require(Counter(r['kind'] for r in public.values()) == {'theorem': 14, 'definition': 6},
++    require(Counter(r['kind'] for r in public.values()) == {'theorem': 4},
+             'Public source kinds differ')
+-    require(Counter(r['kind'] for r in private.values()) == {'theorem': 1},
++    require(Counter(r['kind'] for r in private.values()) == {},
+             'Private source kinds differ')
+-    require(public_bodies == [
+-        'JainFirst.Pairwise.NativeSelectedMovingEndpointDirectional.movingEndpoint',
+-        'JainFirst.Pairwise.NativeSelectedMovingEndpointDirectional.movingEndpointOutgoing',
+-        'JainFirst.Pairwise.NativeSelectedMovingEndpointDirectional.selectedEndpointProfile',
+-        'JainFirst.Pairwise.NativeSelectedMovingEndpointDirectional.selectedEndpointSelection',
+-        'JainFirst.Pairwise.NativeSelectedMovingEndpointDirectional.selectedMovingEndpointChord',
+-        'JainFirst.Pairwise.NativeSelectedMovingEndpointDirectional.selectedMovingEndpointStrip'] and private_bodies == [],
++    require(public_bodies == [] and private_bodies == [],
+             'Unexpected definition contract inventory')
+     require({r['module'] for r in public.values()} == set(owners) and
+             all(r['module'] in owners for r in private.values()), 'Unexpected contract origin')
+-    expected_private = {
+-        'JainFirst.Pairwise.NativeSelectedMovingEndpointBranes.lowerBrane_congr_profiles': {'module': 'JainFirst.Pairwise.NativeSelectedMovingEndpointBranes', 'kind': 'theorem'}}
++    expected_private = {}
+     require(private == expected_private, 'Private contract escapes its reviewed origin')
+     for owner in owners:
+         require(source.count('public import ' + owner + '\n') == 1 and
