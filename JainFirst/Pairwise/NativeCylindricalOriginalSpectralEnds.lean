@@ -158,7 +158,7 @@ theorem exists_cobordismFixedBoundary_originalSpectralDirectionalEnd
   have hBN : ∀ᵐ z ∂ν, ∀ v : Jet,
       B z v = v.2.1 + J z.2 v.2.2 := by
     filter_upwards [hB] with z hz v
-    simpa only [Pi.zero_apply, ContinuousLinearMap.zero_apply, add_zero, J₀,
+    simpa only [Pi.zero_apply, zero_apply, add_zero, J₀,
       LinearMap.coe_toContinuousLinearMap'] using hz v
   have hBT : ∀ᵐ z ∂ν, ∀ v : Jet,
       B z v = v.2.1 +

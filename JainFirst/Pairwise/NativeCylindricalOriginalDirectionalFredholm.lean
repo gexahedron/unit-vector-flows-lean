@@ -207,7 +207,7 @@ theorem exists_cobordismFixedBoundary_originalSpectralDirectional_rightInverse
         (cobordismFixedBoundary_limitBackground i u F b t, v)) 0 = 0 :=
     cobordismFixedBoundary_limitZerothResidual_fderiv_zero
       C b t ht (hFace b) (hF b).1
-  obtain ⟨c, hCoreInv⟩ := exists_continuation_coreModel_of_one_actual_plane
+  obtain ⟨c, hCoreInv⟩ := exists_continuation_coreModel_of_one_actual_plane (V := E)
     actualForm (J (0, 0)) (P false 0) (hComp (0, 0)) (hLag false 0)
   have hExactSymbol : ∀ᵐ z ∂ν, ∀ v : Jet,
       C.centreSymbol z v = v.2.1 + Jp z v.2.2 + S z v.1 := by

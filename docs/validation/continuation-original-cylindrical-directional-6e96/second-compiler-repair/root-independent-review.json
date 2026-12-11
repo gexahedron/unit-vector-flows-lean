@@ -1,0 +1,86 @@
+{
+  "schema": "cylindrical-second-compiler-repair-root-independent-review-v1",
+  "status": "PASS-source-only-repair",
+  "reviewer": "root",
+  "author": "witness_geometry",
+  "candidate": "d0b1173a5864d00f949dc172da65f7b4ad20c68e",
+  "original": "7271c1d17b0f91810d5ff93eed3e5f8b83171700",
+  "original_failure": {
+    "run": 48714277599,
+    "attempt": 1,
+    "job": 149744844229,
+    "diagnostic_bytes": 7466,
+    "diagnostic_sha256": "ee1e8f2605a9efc28cf772f0efba73e6df32855ded2e4a3c5867224dfb51d745"
+  },
+  "complete_diagnostic_diff_provenance_read": true,
+  "exact_two_substitution_review": [
+    {
+      "path": "JainFirst/Pairwise/NativeCylindricalOriginalSpectralEnds.lean",
+      "oldHash": "52a4c9abd1ecee5a987e941894e43b73c3fbda894f7ea97916b0384006cb10f6",
+      "newHash": "d64f227a71d4214165ad95f7847dd16ca9bc21cae5415c1d924e598100eba730",
+      "wholeForward": true,
+      "wholeReverse": true,
+      "changedLines": [
+        161
+      ],
+      "theoremCommands": [
+        "theorem exists_cobordismFixedBoundary_originalSpectralDirectionalEnd"
+      ]
+    },
+    {
+      "path": "JainFirst/Pairwise/NativeCylindricalOriginalDirectionalFredholm.lean",
+      "oldHash": "99a202976b3ab44b72ae3726a6e891609ffc1f2e6a493899f057ffc5556c6573",
+      "newHash": "a5881ffe06f0f14903209b55a7cb5cd6036e600cca5eb1711f65038cc409f096",
+      "wholeForward": true,
+      "wholeReverse": true,
+      "changedLines": [
+        210
+      ],
+      "theoremCommands": [
+        "theorem exists_cobordismFixedBoundary_originalSpectralDirectional_rightInverse"
+      ]
+    }
+  ],
+  "public_header_prefixes_unchanged": true,
+  "primary_inputs": [
+    {
+      "ref": "7271c1d17b0f91810d5ff93eed3e5f8b83171700",
+      "path": "JainFirst/Pairwise/NativeSelectedContinuationFredholmCompactCoreModel.lean",
+      "repository": "gexahedron/unit-vector-flows-lean",
+      "bytes": 2124,
+      "sha256": "9ef8325cbf3a0532f992ed283266aa84e2f7f5b62ea9b03baa6537122d1138ec",
+      "blob": "7e1c8095056cfdb6ff923112205fbf2ed12837b1"
+    },
+    {
+      "ref": "7271c1d17b0f91810d5ff93eed3e5f8b83171700",
+      "path": "JainFirst/Pairwise/CobordismFixedBoundaryCommonPrincipal.lean",
+      "repository": "gexahedron/unit-vector-flows-lean",
+      "bytes": 8816,
+      "sha256": "cdcf1dab3751447a732ae1ec83fb07c9a42e01c29fb17967e5ba055405229ed9",
+      "blob": "61ee052e09528c8f385c8066f82482cf3e5334f8"
+    },
+    {
+      "ref": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+      "path": "Mathlib/Topology/Algebra/Module/ContinuousLinearMap/Basic.lean",
+      "repository": "leanprover-community/mathlib4",
+      "bytes": 46481,
+      "sha256": "dc0b1859240762386427a7f2c9396e1834cbd499ab65a06c00cdb20111620ba4",
+      "blob": "55e1a0b27845d099a65fe014c4e2e57db5b6710a"
+    },
+    {
+      "ref": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+      "path": "Mathlib/Geometry/Manifold/IsManifold/Basic.lean",
+      "repository": "leanprover-community/mathlib4",
+      "bytes": 51284,
+      "sha256": "a347cfaa327c73060ceb8305f392d736957288fd7556f57348f9443b39b3175b",
+      "blob": "2c081d80c7c20d4e342c71cf6b8184de91425e8c"
+    }
+  ],
+  "findings": [
+    "The pinned deprecated CLM zero_apply is literally an alias to the global zero_apply used by the replacement. This matches the actual warning without suppressing it.",
+    "The original core-model theorem has carrier binder V. The explicit (V := E) fixes elaboration to the existing model, norm and finite-dimensional instances; actualForm, original ACS, plane and their compatibility/Lagrangian proofs remain byte-identical.",
+    "The actual common-principal source already relates that form to the E-valued physical ACS and trace planes through the supplied original frame. The repair creates no tangent-space norm and no new geometric identification.",
+    "Only two proof-body lines change. Both public headers, imports/options, fixed weight, all slopes and geometric/onto premises remain unchanged. Other roots/audit/parser/manifest/control changes are not part of this promotion."
+  ],
+  "qualification": "Source/delta/primary-API approval only, not compiler acceptance. Host offline; no native parser or Lean execution. Actual fresh roots and exhaustive original contracts still need a successful hosted retry and independent review."
+}
