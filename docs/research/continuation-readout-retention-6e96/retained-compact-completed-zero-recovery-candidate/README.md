@@ -1,0 +1,5 @@
+# Same retained compact endpoint: completed zeros to native strips
+
+Uncompiled candidate for action #213. The three theorems recover closed-strip smoothness, finite original energy and a genuine native strip from every regional zero of the supplied P at its original autonomous reference parameter. They keep the original weight, full Hamiltonian, tube, readout, coefficients and complete ordered chords. The energy estimate subtracts at the given original finite-energy centre. Original Lagrangian and support certificates remain explicit inputs to be supplied by the actual caller.
+
+No unknown zero's smoothness, energy or representability is assumed. This candidate does not prove index one, arbitrary nonautonomous recovery, the prescribed paper phase, or the final sliced inverse. Independent source review and genuine fresh compiler/contract checks remain required. The separate translation-kernel candidate is the parent checkpoint but is not imported by this source. Native execution is unavailable; only JavaScript source/inventory/digest checks were performed.
