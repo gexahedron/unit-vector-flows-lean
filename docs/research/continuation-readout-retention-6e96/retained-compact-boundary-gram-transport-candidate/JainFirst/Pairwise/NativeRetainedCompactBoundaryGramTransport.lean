@@ -254,6 +254,7 @@ theorem retainedCompact_tubeFrame_mem_iff_originalTangent
     simpa only [ContinuousLinearEquiv.symm_symm] using h
 
 variable {F : Type} [NormedAddCommGroup F] [NormedSpace ℝ F]
+  [ProperSpace (F × (Point →L[ℝ] F))]
   {K : ContinuationData form}
   {lower upper : ChordInterval → Set (D → UnitSphere)}
   {lowerBrane upperBrane : ChordInterval → BraneData (sphereProductModel D) (D → UnitSphere)}

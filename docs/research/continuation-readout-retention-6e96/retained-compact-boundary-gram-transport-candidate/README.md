@@ -11,3 +11,5 @@ The current full BraneData record must still be identified literally with the or
 The written census is three public mathematical theorems plus one named public proposition instance, six private helper theorems and four proof-local instance sites. There are no authored definition bodies. Actual generated declarations are not predicted; a future exhaustive audit must inspect them.
 
 All work here is source only. No Lean compilation, actual-contract acceptance, completed cutoff transport or current-neck inverse is claimed. No workflow or production source is changed. The owned sliced-inverse action remains Open.
+
+A prospective one-line API refinement makes the production FramedSectionAt feature-jet ProperSpace instance explicit. Its exact field/definition chain is pinned in API-REFINEMENT.json; all remaining source bytes and all geometric conclusions are unchanged. This has not been diagnosed by a compiler run.
