@@ -318,7 +318,7 @@ theorem ordinaryOffCentreReadout_eq_frames
       (mfderiv Iₛ 𝓘(ℝ, Ambient) (incl : Pt → Ambient) (stripMap centre z)) w
     exact JainFirst.Unconditional.ContinuationPreglueResidual.readout_vertical_centre_frame
       (X := Fibre) (M := Pt) (I := Iₛ) (Amb := Ambient) (F := F)
-      (incl := incl) (A := A) W hz w
+      («incl» := incl) (A := A) W hz w
   constructor
   · apply ContinuousLinearMap.ext
     intro v

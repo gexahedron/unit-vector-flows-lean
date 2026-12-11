@@ -1,0 +1,45 @@
+{
+  "status": "UNCOMPILED seventh halfstrip repair; parser spelling only",
+  "source_parent": "1f58a32fb77597b31529036883582e2ab554e406",
+  "path": "JainFirst/Pairwise/NativeContinuationPreglueOrdinaryOffCentreReadout.lean",
+  "old": {
+    "bytes": 23305,
+    "sha256": "58b77fa2831f7c446deb861a098dd7d7182868f7ec19b408059bfff1fc619b2a"
+  },
+  "candidate": {
+    "bytes": 23309,
+    "sha256": "60d35d2fcb42dbb293b6d25fc5b3136bcf196b8be90d746d843c53ca286d5a6d"
+  },
+  "diagnostic": {
+    "run": 48689039025,
+    "attempt": 1,
+    "job": 149659340692,
+    "producer": "fd8396971b83a567d1b1e9c58513dc11ff73dc1e",
+    "full_job_bytes": 162916,
+    "full_job_sha256": "60ddc036eb1afc3d771665d2ec976c19089a909bd0659f9f094de96df55a7854",
+    "incremental_bytes": 2482,
+    "incremental_sha256": "01f9412beb42cd00243a6594d4b9d8d183ce44438542f31bba9c4597b2809ae7",
+    "exact_original_recovery": true,
+    "error": "321:11 unexpected token ':='; expected ')', ',' or ':'",
+    "fresh_acceptance": false
+  },
+  "diagnosis": "The local notation token incl shadows the plain identifier in the named-argument parser. The production Norm theorem has a binder literally named incl. Escape only the binder name with Lean's guillemet identifier spelling; the RHS remains the original inclusion notation.",
+  "substitution": {
+    "before": "      (incl := incl) (A := A) W hz w\n",
+    "after": "      («incl» := incl) (A := A) W hz w\n",
+    "count": 1
+  },
+  "primary": {
+    "path": "JainFirst/Unconditional/ContinuationPreglueResidual/Norm.lean",
+    "bytes": 9823,
+    "sha256": "c150b05b269ea0fcccf8d400fa6cfe314691117cf6c85fdbc59a5f00ee4843e9",
+    "binder": "{incl : SmoothEmbedding I 𝓘(ℝ, Amb) ∞ M Amb}"
+  },
+  "unchanged": [
+    "All5 public headers, both reader definitions, all options, assumptions and all other proof bytes",
+    "12-root manifest, audit01b5 and parserea801",
+    "Originalc60 contribution base and c9e portable donor"
+  ],
+  "qualification": "No claim that earlier type errors are resolved: the parser failure prevented full elaboration of this proof. Genuine fresh hosted replay remains required.",
+  "native_execution": false
+}
