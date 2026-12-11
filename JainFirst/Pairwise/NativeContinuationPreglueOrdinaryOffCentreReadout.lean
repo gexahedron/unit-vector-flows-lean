@@ -6,6 +6,8 @@ public import JainFirst.Unconditional.ContinuationPreglueResidual.Norm
 public import JainFirst.Unconditional.StageGluing.RightInverse.Retained.Comparison.Coefficients
 import all JainFirst.Analysis.RegionalReadoutJets
 import all JainFirst.Floer.V4.PairExistence.CompactFiberDerivative
+import all JainFirst.Floer.V4.PairExistence.StationarySphereFrameNorm
+import all TauCeti.Geometry.Manifold.SmoothEmbedding.Basic
 import all JainFirst.Floer.StripDomain
 import all JainFirst.Native.BlockF2ClosedCore
 
@@ -300,8 +302,23 @@ theorem ordinaryOffCentreReadout_eq_frames
   let DIncl : Pt → Fibre →L[ℝ] Ambient := fun p ↦ mfderiv Iₛ 𝓘(ℝ, Ambient) incl p
   have hInclFun : (incl : Pt → Ambient) = sphereProductInclusion D := by
     rw [cobordismFixedBoundary_sphereProductInclusion, SmoothEmbedding.coe_ofIsSmoothEmbedding]
+  have hDIncl (p : Pt) :
+      DIncl p =
+        (mfderiv Iₛ 𝓘(ℝ, Ambient) (sphereProductInclusion D) p :
+          Fibre →L[ℝ] Ambient) :=
+    congrArg (fun f : Pt → Ambient ↦
+      (mfderiv Iₛ 𝓘(ℝ, Ambient) f p : Fibre →L[ℝ] Ambient)) hInclFun
   have hPointD : DIncl (C.tube.tube (z + (shift, 0), ξ z)) =
       DIncl (stripMap centre z) := congrArg DIncl hPoint
+  have hCentre (w : Fibre) :
+      fiberDerivative A.readout (stripMap W.features z, (0 : Fibre)) (FP w) =
+        DIncl (stripMap centre z) w := by
+    change ((fderiv ℝ A.readout (stripMap W.features z, (0 : Fibre))).comp
+        (ContinuousLinearMap.inr ℝ F Fibre)) (W.tube.frame 0 z w) =
+      (mfderiv Iₛ 𝓘(ℝ, Ambient) (incl : Pt → Ambient) (stripMap centre z)) w
+    exact JainFirst.Unconditional.ContinuationPreglueResidual.readout_vertical_centre_frame
+      (X := Fibre) (M := Pt) (I := Iₛ) (Amb := Ambient) (F := F)
+      (incl := incl) (A := A) W hz w
   constructor
   · apply ContinuousLinearMap.ext
     intro v
@@ -315,21 +332,16 @@ theorem ordinaryOffCentreReadout_eq_frames
           (mixedStageCompatibleCoreSpatialFeatureMap G axes (core u) C.frame
             (z + (shift, 0)), ξ z) v =
         DIncl (C.tube.tube (z + (shift, 0), ξ z)) (FO.symm v) := by
-      simpa only [DIncl, FO, hInclFun] using
-        mixedStageCompatibleCoreSpatialVertical_eq_tube G φ axes (core u) C.frame C.tube
-          C.compactTube_eq (z + (shift, 0)) (ξ z) hx v
-    have hCentre : fiberDerivative A.readout (stripMap W.features z, 0)
-        (FP (FO.symm v)) = DIncl (stripMap centre z) (FO.symm v) := by
-      simpa only [fiberDerivative, FP, DIncl] using
-        JainFirst.Unconditional.ContinuationPreglueResidual.readout_vertical_centre_frame
-          W hz (FO.symm v)
+      rw [hDIncl]
+      exact mixedStageCompatibleCoreSpatialVertical_eq_tube G φ axes (core u) C.frame C.tube
+        C.compactTube_eq (z + (shift, 0)) (ξ z) hx v
     have hRead :
         fiberDerivative (mixedStageCompatibleCoreSpatialAmbient G φ axes (core u))
           (mixedStageCompatibleCoreSpatialFeatureMap G axes (core u) C.frame
             (z + (shift, 0)), ξ z) v =
         fiberDerivative A.readout (stripMap W.features z, 0) (FP (FO.symm v)) :=
       hVertical.trans ((congrArg (fun L : Fibre →L[ℝ] Ambient ↦ L (FO.symm v))
-        hPointD).trans hCentre.symm)
+        hPointD).trans (hCentre (FO.symm v)).symm)
     rw [hRead]
     simpa only [fiberDerivative, Floer.stripMap] using
       (cobordismFixedBoundary_smoothLeftInverse_left _
@@ -343,16 +355,20 @@ theorem ordinaryOffCentreReadout_eq_frames
         (fiberDerivative A.readout (stripMap W.features z, 0) v) = FO (FP.symm v)
     have hPre : fiberDerivative A.readout (stripMap W.features z, 0) v =
         DIncl (stripMap centre z) (FP.symm v) := by
-      simpa only [fiberDerivative, FP, DIncl, ContinuousLinearEquiv.apply_symm_apply] using
-        JainFirst.Unconditional.ContinuationPreglueResidual.readout_vertical_centre_frame
-          W hz (FP.symm v)
+      calc
+        _ = fiberDerivative A.readout (stripMap W.features z, (0 : Fibre))
+            (FP (FP.symm v)) :=
+          congrArg (fun w : Fibre ↦
+            fiberDerivative A.readout (stripMap W.features z, (0 : Fibre)) w)
+            (FP.apply_symm_apply v).symm
+        _ = _ := hCentre (FP.symm v)
     have hPrePoint : fiberDerivative A.readout (stripMap W.features z, 0) v =
         DIncl (C.tube.tube (z + (shift, 0), ξ z)) (FP.symm v) :=
       hPre.trans (congrArg (fun L : Fibre →L[ℝ] Ambient ↦ L (FP.symm v)) hPointD.symm)
     rw [hPrePoint]
-    simpa only [DIncl, FO, FP, hInclFun] using
-      mixedStageCompatibleCoreSpatialRead_eq_tube G φ axes (core u) C.frame C.tube
-        C.compactTube_eq (z + (shift, 0)) (ξ z) hx hDomain (FP.symm v)
+    rw [hDIncl]
+    exact mixedStageCompatibleCoreSpatialRead_eq_tube G φ axes (core u) C.frame C.tube
+      C.compactTube_eq (z + (shift, 0)) (ξ z) hx hDomain (FP.symm v)
 
 /-- Actual frame compositions, rather than injectivity of two unrelated
 Gram expressions, prove both inverse identities at the physical point. -/
