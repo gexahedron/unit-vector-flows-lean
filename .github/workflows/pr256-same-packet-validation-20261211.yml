@@ -1,0 +1,1418 @@
+name: Fresh same-packet parameter Fredholm scope 45 PR256
+
+on:
+  push:
+    branches: [codex/pr256-same-packet-validation-20261211-codex]
+    paths:
+      - '.github/workflows/pr256-same-packet-validation-20261211.yml'
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: relative-parameter-fredholm-final-validation-23c584
+  cancel-in-progress: false
+
+jobs:
+  lean:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 330
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Verify the exact proof parent and owned source blobs
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, os, subprocess
+          from pathlib import Path
+          proof = "11a4b0c44ba38ada09f101cf0ef44fc33e3836d3"
+          expected = {
+              ".github/workflows/lean-ci.yml": "9e81e5fcfde86b1f6cfe5fe24a2a33f241cc1e3d",
+              "JainFirst/Pairwise/NativeRelativeContinuationDensity.lean": "17b3d63ddb6f942d075cf1536f20ee5ad7216ebe",
+              "JainFirst/Pairwise/NativeRelativeContinuationMovingRelativeGeometry.lean": "6e1a3b5d474bea1a46b7508bab26de842dd51d10",
+              "JainFirst/Pairwise/NativeRelativeContinuationMovingRelativeSupport.lean": "77083c79b99d7d94d2720dd27566a99dae640bf4",
+              "JainFirst/Pairwise/NativeRelativeContinuationSectionCompactCapEndJets.lean": "eb4eb60f58288f2a5b4cd260365ca3e5061dd906",
+              "JainFirst/Pairwise/NativeRelativeContinuationSectionCompactCertifiedEnds.lean": "0803f3147a5c940e05298cbf1747a2053899253d",
+              "JainFirst/Pairwise/NativeRelativeContinuationSectionCompactCertifiedFredholm.lean": "22198661944208ee419d80d07e668d2674c8b6a0",
+              "JainFirst/Pairwise/NativeRelativeContinuationSectionCompactCertifiedReference.lean": "d4f83789ad8a6fa645520bb1ab5f2faf985ec513",
+              "JainFirst/Pairwise/NativeRelativeContinuationSectionCompactCoefficientTail.lean": "8df1458106dcdf73fa3ca20496997b25d550cb08",
+              "JainFirst/Pairwise/NativeRelativeContinuationSectionCompactCompletedFredholm.lean": "43a1b489694c209c356230c728ed3dd04b13b5f0",
+              "JainFirst/Pairwise/NativeRelativeContinuationSectionCompactConstruction.lean": "786547bf9bd4a995ddaaf622278ca8b5a86de532",
+              "JainFirst/Pairwise/NativeRelativeContinuationSectionCompactFrozenEndAttachment.lean": "f34e5a847c7fd8b2f517a3d9d8ab47cbff692cb4",
+              "JainFirst/Pairwise/NativeRelativeContinuationSectionCompactGeometryAttachment.lean": "c9c6a99748abd52a4d998de4aa0937ef2f610521",
+              "JainFirst/Pairwise/NativeRelativeContinuationSectionCompactLimitReadout.lean": "14a433e6ca6de28cef95bfa001496dbc176c935d",
+              "JainFirst/Pairwise/NativeRelativeContinuationSectionCompactNormalizedEnds.lean": "2ffec9e9d74f5a4fbba967013a010cf87b0a8cae",
+              "JainFirst/Pairwise/NativeRelativeContinuationSectionCompactOperatorCoefficients.lean": "797ed3cd14e919e88bf3ef3e32f313fa023e1906",
+              "JainFirst/Pairwise/NativeRelativeContinuationSectionCompactReferenceRetain.lean": "9877bcc2ef7a485525c0c6c37f42217032716c62",
+              "JainFirst/Pairwise/NativeRelativeContinuationSectionCompactSignedFrame.lean": "d8a606841e0a9bfd94376755e7f6f9a46f96c171",
+              "JainFirst/Pairwise/NativeRelativeContinuationSectionFixedZero.lean": "f2a22f5b75368a149b3e996792562742c5e3d8a1",
+              "JainFirst/Pairwise/NativeRelativeContinuationSectionMovingSelectedAttachment.lean": "8cacd7bfdd2845d6564cc0552735e85ae3fd0f54",
+              "JainFirst/Pairwise/NativeRelativeContinuationTranslatedDensity.lean": "429729591f8288b9ad2b2d9a2618e015acac8c2b",
+              "JainFirst/Unconditional/ContinuationIdentityFace/Selected.lean": "5e260612522b652c2383ad5a0e034b57f4d3771d",
+              "JainFirst/Unconditional/RelativeContinuationFredholm/Compact.lean": "b004c7a7289a23b9c5ebad88c73c24104bec20a1",
+              "JainFirst/Unconditional/RelativeContinuationFredholm/CompactAudit.lean": "96c9d2a66f0aece67490d591d5e557d6adcd7f68",
+              "JainFirst/Unconditional/RelativeContinuationFredholm/CompactCylindrical.lean": "657b8fa2ba1bbba9658122f4db5d158dd5223594",
+              "JainFirst/Unconditional/RelativeContinuationFredholm/CompactCylindricalAudit.lean": "714305c1e55e91b066d198b62ddc618ccd9eb78e",
+              "JainFirst/Unconditional/RelativeContinuationFredholm/CompactSelected.lean": "72c257a8a63debd3053f7fba52b9de12eb4ed82e",
+              "JainFirst/Unconditional/RelativeContinuationFredholm/CompactSelectedAudit.lean": "de93742944e82f3d13350cb0e98d678840d0d332",
+              "JainFirst/Unconditional/RelativeContinuationFredholm/JointFreeze.lean": "397f5d67b8d4e399cd6894d6a41bd74a627c8704",
+              "JainFirst/Unconditional/RelativeContinuationFredholm/Moving.lean": "2f3bbe0646629cc07eed478ee1f1268c52761c3d",
+              "JainFirst/Unconditional/RelativeContinuationFredholm/MovingAttachment.lean": "d2a782cdfdee94597826c16c87e743fbb2734da5",
+              "JainFirst/Unconditional/RelativeContinuationFredholm/MovingAudit.lean": "6292ca53b6194e1f56ade62f43c40d12f41fc99a",
+              "JainFirst/Unconditional/RelativeContinuationFredholm/MovingCoefficients.lean": "c22d33e39ef02581e680e402c3c5991955599adb",
+              "JainFirst/Unconditional/RelativeContinuationFredholm/MovingEndGeometry.lean": "7c50246a9b5578698b0b5dfe4d0905697fee5735",
+              "JainFirst/Unconditional/RelativeContinuationFredholm/MovingFeatureEnds.lean": "6d030765951f69e1d86414c8f85452c2c5931742",
+              "JainFirst/Unconditional/RelativeContinuationFredholm/MovingFrame.lean": "96e6b9e5c4eb2b3ba224fda6aa7dd26403d3d4ae",
+              "JainFirst/Unconditional/RelativeContinuationFredholm/MovingFrameEnds.lean": "704dc3432c389982a2f98c9c955475c1c50b8de1",
+              "JainFirst/Unconditional/RelativeContinuationFredholm/MovingOneEnd.lean": "09681ae5c57e9c86f4b0e8044dbb962ddc6355d8",
+              "JainFirst/Unconditional/RelativeContinuationFredholm/MovingProduction.lean": "7b6a28f902429dfc6323959d23a0d3fe9464c081",
+              "JainFirst/Unconditional/RelativeContinuationFredholm/MovingReference.lean": "5ae9c8653b0b40213088c61a9176fa33c909e6fe",
+              "JainFirst/Unconditional/RelativeContinuationFredholm/MovingRegularAttachment.lean": "5d3c22d6eb3e30f464e7197402c373213b156e30",
+              "JainFirst/Unconditional/RelativeContinuationFredholm/MovingRegularAttachmentAudit.lean": "d3b4d9121db4514dc3fee6b9e372cea3a49c0360",
+              "JainFirst/Unconditional/RelativeContinuationFredholm/MovingSelected.lean": "eace37f5a0a607cd251c1ea768987f3b5b3ee2b3",
+              "JainFirst/Unconditional/RelativeContinuationFredholm/RawEnds.lean": "beac0b9383ec0563eea984278ef3c271e4be7da9",
+              "JainFirst/Unconditional/RelativeContinuationFredholm/RawGeometry.lean": "ce030ea40137f827ad80c45b017e7dd38f8491e4",
+              "JainFirst/Unconditional/RelativeContinuationFredholm/RawSection.lean": "7080d5d067373a653894081c12b884ef64374bee",
+              "JainFirst/Unconditional/RelativeContinuationFredholm/RawSectionAudit.lean": "7c93f77ae3308a53ab95cf86af8312520a2f45e4",
+              "JainFirst/Unconditional/RelativeContinuationFredholm/UniversalPacketAttachment.lean": "a738a042f7276366e07baf01abfe46e91f84ddde",
+              "JainFirst/Unconditional/RelativeContinuationFredholm/UniversalPacketAttachmentAudit.lean": "1ba92c4430803b91c82d6b523aab63118e026bb5",
+              "JainFirst/Unconditional/RelativeContinuationUniversal/Actual.lean": "2558b7e824fff472633be37a6b05f8e50e43eb23",
+              "JainFirst/Unconditional/RelativeContinuationUniversal/GeometricFredholm.lean": "ffc5015a60dc1237a6b9af3e2c5ce8ac15116790",
+              "JainFirst/Unconditional/RelativeContinuationUniversal/ParameterDerivative.lean": "e2fb510e632922d602462ce332aed35118872afb",
+              "JainFirst/Unconditional/RelativeContinuationUniversal/RetainedCoefficients.lean": "47e6c9cf5fd77a88abfca9c9534ce33f28d0ac55",
+              "JainFirst/Unconditional/RelativeContinuationUniversal/Section.lean": "4401839337f96c72a1ccb5bba17a8cd8d792801c",
+              "JainFirst/Unconditional/RelativeContinuationUniversal/Surjectivity.lean": "45e0f69aba67720cb710a057a0a4b2cb33b559d6",
+              "JainFirst/Unconditional/RelativeContinuationUniversal/TranslatedDirections.lean": "9615ace97b61e50e20a4e24714eec29c6a647c04",
+              "JainFirst/Unconditional/RelativeIdentityRegularity/SelectedIdentityAdoption.lean": "cd41906534243e33ea4d155ec28f20edc8031845",
+              "ci/lean/contributions/relative-parameter-fredholm-23c584.json": "da4fb35cb3000afe2a81eee0a19421e75a499d67",
+              "ci/lean/contributions/relative-parameter-fredholm-same-packet-20261211.json": "ee071df9b20e593e52e7e4fb809d57bde166e510",
+              "lake-manifest.json": "91cb985e775b02a98ea5f72c4c696893702c6e03",
+              "lakefile.toml": "8ca984471b85e5b56644f7aa12d55f988beb7f58",
+              "lean-toolchain": "00f848359b1cdaf7c12cd6b7acc5b4364752e154",
+              "tools/lean/ci.py": "e54aab6a61d786c96d0ea94301f92240e4296ae5",
+              "tools/lean/lean_gate.py": "6ca3bf0ddf9629f721a4c1c494534d33da641d4b"
+          }
+          def git(*args):
+              return subprocess.check_output(["git", *args], text=True).strip()
+          assert git("rev-parse", "HEAD") == os.environ["GITHUB_SHA"]
+          assert git("rev-parse", "HEAD^") == proof
+          assert git("diff", "--name-only", proof, "HEAD").splitlines() == [
+              ".github/workflows/pr256-same-packet-validation-20261211.yml"]
+          for path, digest in expected.items():
+              raw = Path(path).read_bytes()
+              actual = hashlib.sha1(b"blob " + str(len(raw)).encode() + b"\0" + raw).hexdigest()
+              assert actual == digest, (path, actual, digest)
+          identity = {"proof_commit": proof, "source_commit": git("rev-parse", "HEAD"),
+              "files": {path: {"git_blob": blob, "sha256": hashlib.sha256(Path(path).read_bytes()).hexdigest()}
+                  for path, blob in expected.items()}}
+          Path(".lean-ci").mkdir(exist_ok=True)
+          Path(".lean-ci/source-identity.json").write_text(json.dumps(identity, indent=2) + "\n")
+          print("Exact proof parent, all 45 owned roots and eleven bounded existing project inputs, manifest, configuration, and unchanged controllers verified.")
+          PY
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install the pinned Lean toolchain
+        run: |
+          curl --proto '=https' --tlsv1.2 -sSf \
+            https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh \
+            -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/elan" toolchain install "$(cat lean-toolchain)"
+      - name: Test build infrastructure
+        run: python3 -m unittest discover -s tools/lean -p 'test_*.py' -v
+      - name: Compute compatible cache key
+        id: cache-key
+        run: echo "key=$(python3 tools/lean/ci.py key)" >> "$GITHUB_OUTPUT"
+      - name: Verify the pinned compiler and cache ABI
+        run: |
+          python3 - <<'PY'
+          import hashlib, subprocess
+          from pathlib import Path
+          key = subprocess.check_output(["python3", "tools/lean/ci.py", "key"], text=True).strip()
+          assert key == "46bc52e7df9951794fac271d46a5013a", key
+          prefix = Path(subprocess.check_output(["lean", "--print-prefix"], text=True).strip())
+          actual = hashlib.sha256((prefix / "bin" / "lean").read_bytes()).hexdigest()
+          assert actual == "db7f559d05795e7af52e42bc966c90240a39dcb9712161c54c97afa546e20c00", actual
+          print("Pinned Lean compiler and compatible cache ABI verified.")
+          PY
+      - name: Plan exactly the owned contribution
+        id: plan
+        shell: bash
+        run: |
+          python3 tools/lean/ci.py plan --contribution ci/lean/contributions/relative-parameter-fredholm-same-packet-20261211.json
+          python3 - <<'PY'
+          import hashlib, json, os
+          from pathlib import Path
+          implementation = [
+              "JainFirst.Pairwise.NativeRelativeContinuationSectionCompactCertifiedFredholm",
+              "JainFirst.Pairwise.NativeRelativeContinuationSectionCompactCertifiedEnds",
+              "JainFirst.Pairwise.NativeRelativeContinuationSectionCompactFrozenEndAttachment",
+              "JainFirst.Pairwise.NativeRelativeContinuationSectionCompactNormalizedEnds",
+              "JainFirst.Pairwise.NativeRelativeContinuationSectionCompactCompletedFredholm",
+              "JainFirst.Pairwise.NativeRelativeContinuationSectionCompactCertifiedReference",
+              "JainFirst.Pairwise.NativeRelativeContinuationSectionCompactCapEndJets",
+              "JainFirst.Pairwise.NativeRelativeContinuationSectionCompactLimitReadout",
+              "JainFirst.Pairwise.NativeRelativeContinuationSectionCompactSignedFrame",
+              "JainFirst.Pairwise.NativeRelativeContinuationSectionCompactReferenceRetain",
+              "JainFirst.Pairwise.NativeRelativeContinuationSectionCompactGeometryAttachment",
+              "JainFirst.Pairwise.NativeRelativeContinuationSectionCompactConstruction",
+              "JainFirst.Pairwise.NativeRelativeContinuationSectionCompactCoefficientTail",
+              "JainFirst.Pairwise.NativeRelativeContinuationSectionFixedZero",
+              "JainFirst.Pairwise.NativeRelativeContinuationSectionCompactOperatorCoefficients",
+              "JainFirst.Unconditional.RelativeContinuationFredholm.RawSection",
+              "JainFirst.Unconditional.RelativeContinuationFredholm.RawEnds",
+              "JainFirst.Unconditional.RelativeContinuationFredholm.RawGeometry",
+              "JainFirst.Unconditional.RelativeContinuationFredholm.MovingFrame",
+              "JainFirst.Unconditional.RelativeContinuationFredholm.MovingReference",
+              "JainFirst.Unconditional.RelativeContinuationFredholm.MovingFrameEnds",
+              "JainFirst.Unconditional.RelativeContinuationFredholm.MovingCoefficients",
+              "JainFirst.Unconditional.RelativeContinuationFredholm.MovingFeatureEnds",
+              "JainFirst.Unconditional.RelativeContinuationFredholm.MovingEndGeometry",
+              "JainFirst.Unconditional.RelativeContinuationFredholm.Compact",
+              "JainFirst.Unconditional.RelativeContinuationFredholm.JointFreeze",
+              "JainFirst.Unconditional.RelativeContinuationFredholm.MovingOneEnd",
+              "JainFirst.Unconditional.RelativeContinuationFredholm.Moving",
+              "JainFirst.Unconditional.RelativeContinuationFredholm.MovingProduction",
+              "JainFirst.Unconditional.RelativeContinuationFredholm.MovingSelected",
+              "JainFirst.Unconditional.RelativeContinuationFredholm.MovingAttachment",
+              "JainFirst.Unconditional.RelativeContinuationFredholm.CompactSelected",
+              "JainFirst.Unconditional.RelativeContinuationFredholm.CompactCylindrical",
+              "JainFirst.Unconditional.RelativeIdentityRegularity.SelectedIdentityAdoption",
+              "JainFirst.Pairwise.NativeRelativeContinuationSectionMovingSelectedAttachment",
+              "JainFirst.Unconditional.RelativeContinuationFredholm.MovingRegularAttachment",
+              "JainFirst.Unconditional.ContinuationIdentityFace.Selected",
+              "JainFirst.Unconditional.RelativeContinuationFredholm.UniversalPacketAttachment"
+          ]
+          audits = [
+              "JainFirst.Unconditional.RelativeContinuationFredholm.RawSectionAudit",
+              "JainFirst.Unconditional.RelativeContinuationFredholm.CompactAudit",
+              "JainFirst.Unconditional.RelativeContinuationFredholm.MovingAudit",
+              "JainFirst.Unconditional.RelativeContinuationFredholm.CompactSelectedAudit",
+              "JainFirst.Unconditional.RelativeContinuationFredholm.CompactCylindricalAudit",
+              "JainFirst.Unconditional.RelativeContinuationFredholm.MovingRegularAttachmentAudit",
+              "JainFirst.Unconditional.RelativeContinuationFredholm.UniversalPacketAttachmentAudit"
+          ]
+          roots = sorted(implementation + audits)
+          assert len(implementation) == len(set(implementation)) == 38
+          assert len(audits) == len(set(audits)) == 7
+          assert len(roots) == len(set(roots)) == 45
+          spec = json.loads(Path("ci/lean/contributions/relative-parameter-fredholm-same-packet-20261211.json").read_text())
+          assert spec["roots"] == implementation and spec["audits"] == audits
+          plan = json.loads(Path(".lean-ci/plan.json").read_text())
+          assert plan["source_commit"] == os.environ["GITHUB_SHA"]
+          assert plan["roots"] == roots and plan["audits"] == audits
+          assert plan["action"] == spec["action"] == "continuation-analysis--parameter-fredholm"
+          assert plan["whole_project"] is False
+          assert plan["base"] is None and plan["comparison_base"] is None and plan["changed_paths"] == []
+          assert plan["source_sha256"] == {
+              module: hashlib.sha256(Path(module.replace(".", "/") + ".lean").read_bytes()).hexdigest()
+              for module in roots}
+          print("EXACT_PARAMETER_FREDHOLM_PLAN_VERIFIED " + json.dumps(plan, sort_keys=True))
+          PY
+          echo 'has-roots=true' >> "$GITHUB_OUTPUT"
+      - name: Upload the bounded verified plan immediately
+        uses: actions/upload-artifact@v4
+        with:
+          name: relative-parameter-fredholm-plan-23c584-${{ github.run_attempt }}
+          path: |
+            .lean-ci/plan.json
+            .lean-ci/source-identity.json
+          compression-level: 6
+          retention-days: 14
+          if-no-files-found: error
+      - name: Restore authenticated failed-build dependency progress
+        id: baseline
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, shutil, stat, subprocess, tarfile, tempfile, zipfile
+          from pathlib import Path
+          # Restore one authenticated progress packet into an empty cache. Merging
+          # an unrelated Actions cache first could conflict with recipe metadata.
+          cache = Path('.lean-ci/cache')
+          assert not cache.exists() or not any(cache.iterdir())
+          artifact_id = 16455588948
+          api = f"repos/gexahedron/unit-vector-flows-lean/actions/artifacts/{artifact_id}"
+          zip_sha = "890040ff541037077e3e2b7b55c91bbad287760c3f0a23428c68d08d1d607e12"
+          meta = json.loads(subprocess.check_output(["gh", "api", api], text=True))
+          assert meta["id"] == artifact_id and meta["size_in_bytes"] == 3915293851
+          assert meta["digest"] == "sha256:" + zip_sha and not meta["expired"]
+          assert meta["workflow_run"]["id"] == 48641018339
+          assert meta["workflow_run"]["head_sha"] == "03c5ab97503f55cf6ec44ed09fef7db81dfd77dd"
+          producer_source = "03c5ab97503f55cf6ec44ed09fef7db81dfd77dd"
+          producer_run = json.loads(subprocess.check_output([
+              "gh", "api", "repos/gexahedron/unit-vector-flows-lean/actions/runs/48641018339/attempts/1"], text=True))
+          assert producer_run["id"] == 48641018339 and producer_run["run_attempt"] == 1
+          assert producer_run["head_sha"] == producer_source
+          assert producer_run["event"] == "push"
+          assert producer_run["path"] == ".github/workflows/relative-parameter-fredholm-validation-23c584.yml"
+          assert producer_run["workflow_id"] == 448439328
+          assert producer_run["head_branch"] == "codex/23c584-parameter-fredholm-validation43"
+          assert producer_run["status"] == "completed" and producer_run["conclusion"] == "failure"
+          producer_jobs = json.loads(subprocess.check_output([
+              "gh", "api", "repos/gexahedron/unit-vector-flows-lean/actions/runs/48641018339/attempts/1/jobs?per_page=100"], text=True))
+          assert producer_jobs["total_count"] == 1
+          producer_job = producer_jobs["jobs"][0]
+          assert producer_job["id"] == 149490253983 and producer_job["run_id"] == 48641018339
+          assert producer_job["name"] == "lean" and producer_job["status"] == "completed"
+          assert producer_job["conclusion"] == "failure"
+          producer_steps = {step["name"]: step["conclusion"] for step in producer_job["steps"]}
+          assert producer_steps["Verify the exact proof parent and owned source blobs"] == "success"
+          assert producer_steps["Plan exactly the owned contribution"] == "success"
+          assert producer_steps["Restore authenticated failed-build dependency progress"] == "success"
+          assert producer_steps["Incremental build and scoped fresh checks"] == "failure"
+          assert producer_steps["Collect bounded current receipts, errors, and warnings"] == "success"
+          assert producer_steps["Upload current diagnostic receipts before checkpoint packaging"] == "success"
+          assert producer_steps["Package a portable checkpoint and complete logs"] == "success"
+          assert producer_steps["Upload checkpoint"] == "success"
+          producer_blobs = {"lean-toolchain":"00f848359b1cdaf7c12cd6b7acc5b4364752e154","lakefile.toml":"8ca984471b85e5b56644f7aa12d55f988beb7f58","lake-manifest.json":"91cb985e775b02a98ea5f72c4c696893702c6e03","tools/lean/ci.py":"e54aab6a61d786c96d0ea94301f92240e4296ae5","tools/lean/lean_gate.py":"6ca3bf0ddf9629f721a4c1c494534d33da641d4b",".github/workflows/lean-ci.yml":"e0b977163e7c0807ed16a601cce58e8fb57b4c06",".github/workflows/relative-parameter-fredholm-validation-23c584.yml":"13eae82b505d504bf91a677fe98f10c56a80ddca"}
+          for path, expected_blob in producer_blobs.items():
+              body = json.loads(subprocess.check_output([
+                  "gh", "api", "repos/gexahedron/unit-vector-flows-lean/contents/" + path +
+                  "?ref=" + producer_source], text=True))
+              assert body["sha"] == expected_blob, ("Producer source mismatch", path)
+          with tempfile.TemporaryDirectory(prefix="fredholm-progress-23c584-", dir=".lean-ci") as directory:
+              outer = Path(directory) / "artifact.zip"
+              checkpoint = Path(directory) / "checkpoint.tar.gz"
+              with outer.open("xb") as output:
+                  subprocess.run(["gh", "api", "--method", "GET", api + "/zip"], stdout=output, check=True)
+              assert outer.stat().st_size == 3915293851
+              with outer.open("rb") as source:
+                  assert hashlib.file_digest(source, "sha256").hexdigest() == zip_sha
+              with zipfile.ZipFile(outer) as archive:
+                  entries = archive.infolist()
+                  assert len(entries) == 2 and {e.filename for e in entries} == {"checkpoint.tar.gz", "checkpoint.sha256"}
+                  assert not any(e.is_dir() or stat.S_ISLNK(e.external_attr >> 16) or e.flag_bits & 1 for e in entries)
+                  fields = archive.read("checkpoint.sha256").decode("ascii").split()
+                  assert len(fields) == 2 and fields[1] == "checkpoint.tar.gz"
+                  checkpoint_sha = fields[0]
+                  assert checkpoint_sha == "fb4a63db8f51e0380e54c2847d117b4280fc39923dbd7d36ebf5669e886b14fe"
+                  assert len(checkpoint_sha) == 64 and all(c in "0123456789abcdef" for c in checkpoint_sha)
+                  with archive.open("checkpoint.tar.gz") as source, checkpoint.open("xb") as output:
+                      shutil.copyfileobj(source, output, length=1024 * 1024)
+              assert checkpoint.stat().st_size == 3915293493
+              outer.unlink()
+              with checkpoint.open("rb") as source:
+                  assert hashlib.file_digest(source, "sha256").hexdigest() == checkpoint_sha
+              with tarfile.open(checkpoint, "r|gz") as archive:
+                  entry = archive.next()
+                  assert entry is not None and entry.name == "checkpoint.json" and entry.isfile()
+                  assert entry.size <= 64 * 1024**2
+                  marker = json.load(archive.extractfile(entry))
+              assert marker["producer"]["GITHUB_REPOSITORY"] == "gexahedron/unit-vector-flows-lean"
+              assert marker["producer"]["GITHUB_RUN_ID"] == "48641018339"
+              assert marker["producer"]["GITHUB_RUN_ATTEMPT"] == "1"
+              assert marker["producer"]["GITHUB_SHA"] == marker["source_commit"] == producer_source
+              assert marker["producer"]["GITHUB_WORKFLOW_SHA"] == producer_source
+              assert marker["producer"]["GITHUB_EVENT_NAME"] == "push"
+              assert len(marker["files_sha256"]) == 107421
+              # The unchanged controller authenticates every file body and identity
+              # before admitting any dependency-cache or progress file.
+              subprocess.run(["python3", "tools/lean/ci.py", "restore", str(checkpoint),
+                              "--sha256", checkpoint_sha], check=True)
+          output = Path(".lean-ci/previous-attempt-readable")
+          output.mkdir(exist_ok=True)
+          binding = {"artifact": meta, "checkpoint_sha256": checkpoint_sha,
+                     "source_commit": marker["source_commit"], "producer": marker["producer"],
+                     "identity": marker["identity"], "files_verified_by_standard_restore": len(marker["files_sha256"]),
+                     "acceptance": "failed build progress only; no theorem acceptance"}
+          binding["producer_attempt"] = producer_run
+          binding["producer_job"] = producer_job
+          binding["producer_source_blobs"] = producer_blobs
+          binding["checkpoint_bytes"] = 3915293493
+          binding["oversized_prior_receipts"] = []
+          run_tags = {name.split("/")[1] for name in marker["files_sha256"] if name.startswith("runs/")}
+          assert len(run_tags) == 1
+          previous = Path(".lean-ci/runs") / next(iter(run_tags))
+          prior_plan = json.loads((previous / "plan.json").read_text())
+          assert prior_plan["source_commit"] == producer_source
+          binding["previous_plan_source_commit"] = prior_plan["source_commit"]
+          for name in ["plan.json", "summary.json", "strict-results.json", "strict-inherited.json"]:
+              path = previous / name
+              if path.is_file():
+                  if name in ["plan.json", "summary.json"]:
+                      assert path.stat().st_size <= 2 * 1024**2
+                      if name == "summary.json":
+                          assert json.loads(path.read_text())["plan"] == prior_plan
+                  if path.stat().st_size > 16 * 1024**2:
+                      with path.open("rb") as source:
+                          digest = hashlib.file_digest(source, "sha256").hexdigest()
+                      binding["oversized_prior_receipts"].append({
+                          "path": name, "bytes": path.stat().st_size, "sha256": digest,
+                          "location": "complete prior receipt authenticated by standard restore; no proof acceptance transferred"})
+                      continue
+                  shutil.copyfile(path, output / name)
+          log = previous / "logs" / "incremental.log"
+          if log.is_file():
+              with log.open("rb") as source:
+                  source.seek(max(0, log.stat().st_size - 128 * 1024))
+                  (output / "incremental-tail.log").write_bytes(source.read(128 * 1024))
+              snippets, used, following = [], 0, 0
+              with log.open(errors="replace") as source:
+                  while used < 256 * 1024:
+                      line = source.readline(16384)
+                      if not line:
+                          break
+                      matched = any(word in line for word in ["error:", "error ", "failed", "Failed", "FAILED"])
+                      if matched:
+                          following = 6
+                      if following:
+                          piece = line[:4096]
+                          snippets.append(piece)
+                          used += len(piece.encode())
+                          following -= 1
+              (output / "incremental-errors.log").write_text("".join(snippets))
+          binding["diagnostic_packet_status"] = ("incomplete-bounded-prior-receipts"
+              if binding["oversized_prior_receipts"] else "bounded-prior-receipts")
+          (output / "binding.json").write_text(json.dumps(binding, indent=2) + "\n")
+          print("Authenticated prior dependency progress restored. Owned roots still require the new fresh gate.")
+          print("PRIOR_ATTEMPT_SCOPE " + (output / "plan.json").read_text())
+          PY
+      - name: Upload bounded previous-attempt diagnostics
+        if: always() && steps.baseline.outcome == 'success'
+        uses: actions/upload-artifact@v4
+        with:
+          name: relative-parameter-fredholm-prior-progress-23c584-${{ github.run_attempt }}
+          path: .lean-ci/previous-attempt-readable/
+          compression-level: 6
+          retention-days: 14
+          if-no-files-found: error
+      - name: Restore locked package sources and official mathlib cache
+        if: steps.plan.outputs.has-roots == 'true'
+        run: |
+          lake --keep-toolchain env true
+          lake exe cache get
+          git diff --exit-code -- lean-toolchain lakefile.toml lake-manifest.json
+      - name: Refuse cold inherited proof inputs before the bounded build
+        id: bounded-preflight
+        timeout-minutes: 15
+        run: |
+          python3 - preflight ci/lean/contributions/relative-parameter-fredholm-same-packet-20261211.json --proof 11a4b0c44ba38ada09f101cf0ef44fc33e3836d3 <<'PY'
+          #!/usr/bin/env python3
+          """Draft separately reviewed PR256 inherited-boundary preflight.
+
+          This file is NOT installed or run on any Lean workspace here. The future
+          controller embeds its exact code and reads an immutable guarded manifest.
+          Only --no-build may be used for the closed inherited boundary. ci.py and its
+          worker/fresh gates remain unchanged.
+          """
+          import argparse
+          import hashlib
+          import json
+          import os
+          import subprocess
+          import sys
+          from pathlib import Path
+
+          import re
+          from collections import deque
+          G = ['git', '--no-optional-locks', '-c', 'core.fsmonitor=false']
+          IMPORT_CACHE = {}
+
+          def strip_comments_and_strings(text):
+              out, depth, i = [], 0, 0
+              while i < len(text):
+                  if depth:
+                      if text.startswith('/-', i):
+                          depth += 1; i += 2
+                      elif text.startswith('-/', i):
+                          depth -= 1; i += 2
+                      else:
+                          out.append('\n' if text[i] == '\n' else ' '); i += 1
+                  elif text.startswith('/-', i):
+                      depth = 1; i += 2
+                  elif text.startswith('--', i):
+                      j = text.find('\n', i)
+                      if j < 0:
+                          break
+                      i = j
+                  elif text[i] == '"':
+                      out.append(' '); i += 1
+                      while i < len(text):
+                          if text[i] == '\\':
+                              i += 2
+                          elif text[i] == '"':
+                              i += 1; break
+                          else:
+                              out.append('\n' if text[i] == '\n' else ' '); i += 1
+                  else:
+                      out.append(text[i]); i += 1
+              need(depth == 0, 'Unclosed Lean block comment')
+              return ''.join(out)
+
+          def imports(text):
+              return sorted(set(n for match in re.finditer(
+                  r'^\s*(?:public\s+)?import\s+(?:all\s+)?([^\n]+)',
+                  strip_comments_and_strings(text), re.M) for n in match[1].split()))
+
+          class Store:
+              def __init__(self, path, ref, owner):
+                  self.path, self.ref, self.owner = path, ref, owner
+                  raw = subprocess.check_output(G + ['-C', str(path), 'ls-tree', '-rz', ref])
+                  self.tree = {}
+                  self.modules = {}
+                  for row in raw.split(b'\0'):
+                      if not row:
+                          continue
+                      header, name = row.split(b'\t', 1)
+                      mode, typ, oid = header.decode().split()
+                      name = name.decode()
+                      self.tree[name] = (mode, typ, oid)
+                      if name.endswith('.lean') and typ == 'blob' and mode == '100644':
+                          self.modules[name[:-5].replace('/', '.')] = name
+                  self.batch = subprocess.Popen(G + ['-C', str(path), 'cat-file', '--batch'], stdin=subprocess.PIPE, stdout=subprocess.PIPE)
+                  self.cache = {}
+
+              def read(self, path):
+                  oid = self.tree[path][2]
+                  if oid not in self.cache:
+                      self.batch.stdin.write((oid + '\n').encode())
+                      self.batch.stdin.flush()
+                      actual, typ, size = self.batch.stdout.readline().decode().split()
+                      need(actual == oid and typ == 'blob', 'Unexpected Git object response')
+                      raw = self.batch.stdout.read(int(size))
+                      need(len(raw) == int(size) and self.batch.stdout.read(1) == b'\n', 'Truncated Git object')
+                      self.cache[oid] = raw
+                  return self.cache[oid]
+
+              def close(self):
+                  self.batch.stdin.close()
+                  self.batch.stdout.close()
+                  self.batch.wait()
+
+          def closure(project, packages, roots, overrides=None):
+              overrides = overrides or {}
+              queue = deque(roots)
+              records, sdk = {}, set()
+              parent = {root: None for root in roots}
+              while queue:
+                  module = queue.popleft()
+                  if module in records or module in sdk:
+                      continue
+                  choices = [s for s in [project, *packages] if module in s.modules]
+                  if not choices:
+                      need(module.split('.')[0] in {'Init', 'Std', 'Lean', 'Lake'}, 'Unresolved external module ' + module)
+                      sdk.add(module)
+                      continue
+                  need(len(choices) == 1, 'Ambiguous module source ' + module)
+                  store = choices[0]
+                  path = store.modules[module]
+                  raw = overrides.get(path, store.read(path)) if store is project else store.read(path)
+                  blob = hashlib.sha1(b'blob ' + str(len(raw)).encode() + b'\0' + raw).hexdigest()
+                  if blob not in IMPORT_CACHE:
+                      IMPORT_CACHE[blob] = imports(raw.decode())
+                  direct_imports = IMPORT_CACHE[blob]
+                  records[module] = {
+                      'owner': store.owner, 'revision': store.ref, 'path': path,
+                      'git_blob': blob,
+                      'sha256': hashlib.sha256(raw).hexdigest(), 'bytes': len(raw), 'imports': direct_imports,
+                  }
+                  for dep in direct_imports:
+                      if dep not in parent:
+                          parent[dep] = module
+                      queue.append(dep)
+              return records, sdk, parent
+
+          SCHEMA = 'pr256-same-packet-bounded-source-policy-v1'
+          ABI = '46bc52e7df9951794fac271d46a5013a'
+          ADAPTER = 'JainFirst.Unconditional.RelativeContinuationFredholm.UniversalPacketAttachment'
+          AUDIT = ADAPTER + 'Audit'
+          EXTRA11 = frozenset([
+              'JainFirst.Pairwise.NativeRelativeContinuationDensity',
+              'JainFirst.Pairwise.NativeRelativeContinuationMovingRelativeGeometry',
+              'JainFirst.Pairwise.NativeRelativeContinuationMovingRelativeSupport',
+              'JainFirst.Pairwise.NativeRelativeContinuationTranslatedDensity',
+              'JainFirst.Unconditional.RelativeContinuationUniversal.Actual',
+              'JainFirst.Unconditional.RelativeContinuationUniversal.GeometricFredholm',
+              'JainFirst.Unconditional.RelativeContinuationUniversal.ParameterDerivative',
+              'JainFirst.Unconditional.RelativeContinuationUniversal.RetainedCoefficients',
+              'JainFirst.Unconditional.RelativeContinuationUniversal.Section',
+              'JainFirst.Unconditional.RelativeContinuationUniversal.Surjectivity',
+              'JainFirst.Unconditional.RelativeContinuationUniversal.TranslatedDirections',
+          ])
+
+
+          def names_digest(names):
+              return hashlib.sha256(('\n'.join(names) + '\n').encode()).hexdigest()
+
+
+          def need(condition, message):
+              if not condition:
+                  raise ValueError(message)
+
+
+          def digest(path):
+              with path.open('rb') as stream:
+                  return hashlib.file_digest(stream, 'sha256').hexdigest()
+
+
+          def command(args, cwd):
+              return subprocess.check_output(args, cwd=cwd, text=True).strip()
+
+
+          def build_policy(repo, proof, spec):
+              """Derive full input data from the immutable proof/package Git objects.
+
+              No large opaque control payload or mutable remote data is executed. Fixed
+              name-set digests below reject all project/package/SDK scope expansion except
+              the exact adapter/audit and11 enumerated existing project inputs.
+              """
+              need(re.fullmatch('[a-f0-9]{40}', proof) is not None, 'Full immutable proof required')
+              roots = spec['roots'] + spec['audits']
+              need(len(roots) == 45 and len(set(roots)) == 45, 'Expected exactly45 owned roots')
+              stores = []
+              try:
+                  project = Store(repo, proof, 'project'); stores.append(project)
+                  lock = json.loads(project.read('lake-manifest.json'))
+                  packages = []
+                  for package in lock['packages']:
+                      need(package['type'] == 'git' and package['subDir'] is None, 'Unreviewed package resolution')
+                      store = Store(repo / '.lake/packages' / package['name'], package['rev'], package['name'])
+                      packages.append(store); stores.append(store)
+                  records, sdk, _ = closure(project, packages, roots)
+                  projects = {module:record for module,record in records.items() if record['owner'] == 'project'}
+                  pkg = {module:record for module,record in records.items() if record['owner'] != 'project'}
+                  warm = (set(projects) - set(roots) - EXTRA11) | set(pkg)
+                  for module, record in pkg.items():
+                      need(set(record['imports']) <= warm | sdk, 'Package boundary imports a rebuildable/unclassified input: ' + module)
+                  return {
+                      'schema': SCHEMA, 'source_tree_anchor': proof,
+                      'original_implementation_roots':spec['roots'][:37], 'original_audit_roots':spec['audits'][:6],
+                      'cache_abi':ABI,
+                      'project_sources':{module:{key:record[key] for key in ['path','git_blob','sha256','imports']} for module,record in projects.items()},
+                      'package_modules':sorted(pkg), 'package_pins':lock['packages'], 'SDK_frontier':sorted(sdk),
+                      'bounded_existing_project_rebuild':sorted(EXTRA11), 'cached_coverage_of_extra11_claimed':False,
+                      'must_be_warm_project':sorted(set(projects) - set(roots) - EXTRA11),
+                  }
+              finally:
+                  for store in stores:
+                      store.close()
+
+
+          def validate_policy(spec, policy=None):
+              policy = spec['bounded_validation'] if policy is None else policy
+              need(policy['schema'] == SCHEMA, 'Unreviewed source-policy schema')
+              owned = spec['roots'] + spec['audits']
+              need(len(spec['roots']) == 38 and len(spec['audits']) == 7 and len(set(owned)) == 45, 'Expected exactly45 fresh/7audit roots')
+              need(spec['roots'][:37] == policy['original_implementation_roots'], 'Original37 implementation roots changed')
+              need(spec['audits'][:6] == policy['original_audit_roots'], 'Original6 audit roots changed')
+              need(names_digest(spec['roots'][:37] + spec['audits'][:6]) == 'd111990f58971be832bc630785794314e8ea4e61bdd764c2ce19e3dd025009b6', 'Original43 names/order changed')
+              need(spec['roots'][37:] == [ADAPTER] and spec['audits'][6:] == [AUDIT], 'Only the reviewed adapter+audit may extend fresh scope')
+              need(spec['action'] == 'continuation-analysis--parameter-fredholm', 'Wrong original action')
+              owned, extra = set(owned), set(policy['bounded_existing_project_rebuild'])
+              need(extra == EXTRA11 and not extra & owned, 'Expected the exact disjoint11 existing project dependency roots')
+              projects, packages = policy['project_sources'], policy['package_modules']
+              need(len(projects) == 3168 and len(packages) == 8018, 'Unexpected source-closure cardinality')
+              need(names_digest(sorted(set(projects) - extra - {ADAPTER, AUDIT})) == '8bb05cf8bbb171c5fa46cb32b142bc63735feb79d94503d40694c2f7bd62f6bd', 'Original project module set changed')
+              need(names_digest(sorted(packages)) == 'e950d0367ca2a101e59f8d735afb710d1187804f2837a2851f1437a82c509fe6', 'Package source frontier changed')
+              need(set(projects) == owned | extra | set(policy['must_be_warm_project']), 'Unclassified project source')
+              need(len(policy['SDK_frontier']) == 34, 'SDK frontier changed')
+              need(names_digest(sorted(policy['SDK_frontier'])) == 'ee88a5794f8631c033e1c9a9a93b099a90ee8a4b93aa84d5eff19f1aacaebb2a', 'SDK source frontier changed')
+              warm = set(policy['must_be_warm_project']) | set(packages)
+              need(not warm & (owned | extra), 'Allowed rebuild leaked into must-warm boundary')
+              sdk = set(policy['SDK_frontier'])
+              # This closure property makes a successful no-build probe remain valid
+              # while only the disjoint owned+11 targets subsequently change outputs.
+              for module, record in projects.items():
+                  need(record['path'] == module.replace('.', '/') + '.lean', 'Bad project source path')
+                  need(set(record['imports']) <= set(projects) | set(packages) | sdk, 'Unexpected project import')
+                  if module in warm:
+                      need(set(record['imports']) <= warm | sdk, 'Inherited boundary depends on a permitted rebuild: ' + module)
+              need(len(policy['package_pins']) == 10, 'Package set changed')
+              pins_digest = hashlib.sha256(json.dumps({entry['name']:entry['rev'] for entry in policy['package_pins']}, sort_keys=True, separators=(',', ':')).encode()).hexdigest()
+              need(pins_digest == '059cdb18c3c2f3a775682be75bcc4d211e69cc8d1cf5b2679740c8d5a3eb56cb', 'Package revisions changed')
+              need(policy['cache_abi'] == ABI, 'Cache ABI differs')
+              need(policy['cached_coverage_of_extra11_claimed'] is False, 'Do not claim unverified donor coverage')
+              return policy, sorted(warm)
+
+
+          def verify_sources(repo, policy):
+              records = {}
+              for module, entry in policy['project_sources'].items():
+                  relative = Path(entry['path'])
+                  need(not relative.is_absolute() and '..' not in relative.parts, 'Unsafe source path')
+                  path = repo / relative
+                  need(path.is_file() and not path.is_symlink() and path.resolve().is_relative_to(repo), 'Missing/nonregular project source')
+                  actual = digest(path)
+                  need(actual == entry['sha256'], 'Project source changed: ' + module)
+                  records[module] = actual
+              pins = {}
+              for entry in policy['package_pins']:
+                  path = repo / '.lake/packages' / entry['name']
+                  need(path.is_dir(), 'Missing pinned package')
+                  rev = command(['git', '--no-optional-locks', '-c', 'core.fsmonitor=false', 'rev-parse', 'HEAD'], path)
+                  need(rev == entry['rev'], 'Package revision differs: ' + entry['name'])
+                  result = subprocess.run(['git', '--no-optional-locks', '-c', 'core.fsmonitor=false', 'diff', '--quiet', entry['rev'], '--', '.'], cwd=path)
+                  need(result.returncode == 0, 'Tracked package source changed: ' + entry['name'])
+                  pins[entry['name']] = rev
+              return records, pins
+
+
+          def probe_command(targets):
+              # --wfail is deliberately absent here. Plain no-build refuses required
+              # rebuilding with exit3 independently of the warning failure threshold.
+              return ['lake', '--no-ansi', '--no-build', '--rehash', 'build', *('+' + module + ':olean' for module in targets)]
+
+
+          def main():
+              parser = argparse.ArgumentParser(description=__doc__)
+              parser.add_argument('mode', choices=['preflight', 'postcheck'])
+              parser.add_argument('manifest', type=Path)
+              parser.add_argument('--proof', required=True)
+              args = parser.parse_args()
+              repo = Path.cwd().resolve()
+              output = repo / '.lean-ci/bounded-preflight'
+              output.mkdir(parents=True, exist_ok=True)
+              receipt = {'schema': SCHEMA, 'mode': args.mode, 'status': 'refused-or-incomplete',
+                         'interpretation': 'Source/warm-boundary control only; no mathematical acceptance',
+                         'extra11_are_explicit_bounded_project_rebuild_inputs': True,
+                         'cached_coverage_of_extra11_claimed': False}
+              try:
+                  spec = json.loads(args.manifest.read_text())
+                  policy = build_policy(repo, args.proof, spec)
+                  policy, targets = validate_policy(spec, policy)
+                  policy_raw = (json.dumps(policy, indent=2, sort_keys=True) + '\n').encode()
+                  receipt['source_policy_sha256'] = hashlib.sha256(policy_raw).hexdigest()
+                  if args.mode == 'preflight':
+                      (output / 'source-policy.json').write_bytes(policy_raw)
+                  receipt['manifest_sha256'] = digest(args.manifest)
+                  receipt['source_commit'] = command(['git', 'rev-parse', 'HEAD'], repo)
+                  need(receipt['source_commit'] == os.environ['GITHUB_SHA'], 'Current controller HEAD differs')
+                  need(command(['git', 'rev-parse', 'HEAD^'], repo) == args.proof, 'Wrong immutable proof parent')
+                  receipt['proof_parent'] = args.proof
+                  before, pins = verify_sources(repo, policy)
+                  receipt.update(project_sources=len(before), package_pins=pins, must_warm_targets=len(targets),
+                                 must_warm_targets_sha256=hashlib.sha256(('\n'.join(targets) + '\n').encode()).hexdigest())
+                  if args.mode == 'preflight':
+                      argv = probe_command(targets)
+                      environment = os.environ.copy()
+                      environment.update(LAKE_ARTIFACT_CACHE='true', LAKE_RESTORE_ARTIFACTS='true',
+                                         LAKE_CACHE_DIR=str(repo / '.lean-ci/cache' / ABI))
+                      receipt['official_compiler_githash'] = command(['lean', '--githash'], repo)
+                      receipt['official_compiler_prefix'] = command(['lean', '--print-prefix'], repo)
+                      need(environment.get('LEAN_GITHASH') in (None, receipt['official_compiler_githash']), 'Conflicting externally supplied compiler trace identity')
+                      size = sum(len(x.encode()) + 1 for x in argv) + sum(len(k.encode()) + len(v.encode()) + 2 for k, v in environment.items())
+                      need(size < os.sysconf('SC_ARG_MAX') // 2, 'Probe argv/environment exceeds conservative bound; do not silently split or broaden the probe')
+                      receipt['command'] = argv
+                      receipt['warning_policy'] = 'No --wfail for inherited probe; original ci.py incremental and owned warningAsError remain unchanged'
+                      log = output / 'no-build.log'
+                      with log.open('wb') as stream:
+                          result = subprocess.run(argv, cwd=repo, env=environment, stdout=stream, stderr=subprocess.STDOUT, timeout=14 * 60)
+                      receipt['exit_code'] = result.returncode
+                      receipt['log_sha256'] = digest(log)
+                      need(result.returncode == 0, 'Inherited input is cold/outdated or probe failed; stop before ci.py build. Exit3 means required rebuild. Do not waive or fetch another donor automatically.')
+                      after, after_pins = verify_sources(repo, policy)
+                      need(before == after and pins == after_pins, 'Inputs changed during no-build probe')
+                      receipt['status'] = 'closed-inherited-boundary-up-to-date-no-proof-build-performed'
+                  else:
+                      prior = json.loads((output / 'preflight.json').read_text())
+                      need(prior['status'] == 'closed-inherited-boundary-up-to-date-no-proof-build-performed', 'No successful prior preflight')
+                      need(prior['source_commit'] == receipt['source_commit'] and prior['manifest_sha256'] == receipt['manifest_sha256'] and prior['source_policy_sha256'] == receipt['source_policy_sha256'], 'Preflight binding differs')
+                      receipt['status'] = 'full-project-source-and-package-pins-stable-after-build'
+              except Exception as error:
+                  receipt['error_type'] = type(error).__name__
+                  receipt['error'] = str(error)
+                  raise
+              finally:
+                  (output / (args.mode + '.json')).write_text(json.dumps(receipt, indent=2, sort_keys=True) + '\n')
+
+
+          if __name__ == '__main__':
+              main()
+          PY
+      - name: Upload the inherited-boundary probe immediately
+        if: always() && steps.bounded-preflight.outcome != 'skipped'
+        uses: actions/upload-artifact@v4
+        with:
+          name: pr256-same-packet-boundary-${{ github.run_attempt }}
+          path: .lean-ci/bounded-preflight/
+          compression-level: 6
+          retention-days: 14
+          if-no-files-found: error
+      - name: Incremental build and scoped fresh checks
+        id: build
+        if: success() && steps.bounded-preflight.outcome == 'success'
+        timeout-minutes: 180
+        run: |
+          python3 tools/lean/ci.py build --plan .lean-ci/plan.json --fresh --jobs 1 --memory-mib 10000
+      - name: Verify the full source boundary after the owned build
+        if: always() && steps.bounded-preflight.outcome == 'success' && steps.build.outcome != 'skipped'
+        timeout-minutes: 5
+        run: |
+          python3 - postcheck ci/lean/contributions/relative-parameter-fredholm-same-packet-20261211.json --proof 11a4b0c44ba38ada09f101cf0ef44fc33e3836d3 <<'PY'
+          #!/usr/bin/env python3
+          """Draft separately reviewed PR256 inherited-boundary preflight.
+
+          This file is NOT installed or run on any Lean workspace here. The future
+          controller embeds its exact code and reads an immutable guarded manifest.
+          Only --no-build may be used for the closed inherited boundary. ci.py and its
+          worker/fresh gates remain unchanged.
+          """
+          import argparse
+          import hashlib
+          import json
+          import os
+          import subprocess
+          import sys
+          from pathlib import Path
+
+          import re
+          from collections import deque
+          G = ['git', '--no-optional-locks', '-c', 'core.fsmonitor=false']
+          IMPORT_CACHE = {}
+
+          def strip_comments_and_strings(text):
+              out, depth, i = [], 0, 0
+              while i < len(text):
+                  if depth:
+                      if text.startswith('/-', i):
+                          depth += 1; i += 2
+                      elif text.startswith('-/', i):
+                          depth -= 1; i += 2
+                      else:
+                          out.append('\n' if text[i] == '\n' else ' '); i += 1
+                  elif text.startswith('/-', i):
+                      depth = 1; i += 2
+                  elif text.startswith('--', i):
+                      j = text.find('\n', i)
+                      if j < 0:
+                          break
+                      i = j
+                  elif text[i] == '"':
+                      out.append(' '); i += 1
+                      while i < len(text):
+                          if text[i] == '\\':
+                              i += 2
+                          elif text[i] == '"':
+                              i += 1; break
+                          else:
+                              out.append('\n' if text[i] == '\n' else ' '); i += 1
+                  else:
+                      out.append(text[i]); i += 1
+              need(depth == 0, 'Unclosed Lean block comment')
+              return ''.join(out)
+
+          def imports(text):
+              return sorted(set(n for match in re.finditer(
+                  r'^\s*(?:public\s+)?import\s+(?:all\s+)?([^\n]+)',
+                  strip_comments_and_strings(text), re.M) for n in match[1].split()))
+
+          class Store:
+              def __init__(self, path, ref, owner):
+                  self.path, self.ref, self.owner = path, ref, owner
+                  raw = subprocess.check_output(G + ['-C', str(path), 'ls-tree', '-rz', ref])
+                  self.tree = {}
+                  self.modules = {}
+                  for row in raw.split(b'\0'):
+                      if not row:
+                          continue
+                      header, name = row.split(b'\t', 1)
+                      mode, typ, oid = header.decode().split()
+                      name = name.decode()
+                      self.tree[name] = (mode, typ, oid)
+                      if name.endswith('.lean') and typ == 'blob' and mode == '100644':
+                          self.modules[name[:-5].replace('/', '.')] = name
+                  self.batch = subprocess.Popen(G + ['-C', str(path), 'cat-file', '--batch'], stdin=subprocess.PIPE, stdout=subprocess.PIPE)
+                  self.cache = {}
+
+              def read(self, path):
+                  oid = self.tree[path][2]
+                  if oid not in self.cache:
+                      self.batch.stdin.write((oid + '\n').encode())
+                      self.batch.stdin.flush()
+                      actual, typ, size = self.batch.stdout.readline().decode().split()
+                      need(actual == oid and typ == 'blob', 'Unexpected Git object response')
+                      raw = self.batch.stdout.read(int(size))
+                      need(len(raw) == int(size) and self.batch.stdout.read(1) == b'\n', 'Truncated Git object')
+                      self.cache[oid] = raw
+                  return self.cache[oid]
+
+              def close(self):
+                  self.batch.stdin.close()
+                  self.batch.stdout.close()
+                  self.batch.wait()
+
+          def closure(project, packages, roots, overrides=None):
+              overrides = overrides or {}
+              queue = deque(roots)
+              records, sdk = {}, set()
+              parent = {root: None for root in roots}
+              while queue:
+                  module = queue.popleft()
+                  if module in records or module in sdk:
+                      continue
+                  choices = [s for s in [project, *packages] if module in s.modules]
+                  if not choices:
+                      need(module.split('.')[0] in {'Init', 'Std', 'Lean', 'Lake'}, 'Unresolved external module ' + module)
+                      sdk.add(module)
+                      continue
+                  need(len(choices) == 1, 'Ambiguous module source ' + module)
+                  store = choices[0]
+                  path = store.modules[module]
+                  raw = overrides.get(path, store.read(path)) if store is project else store.read(path)
+                  blob = hashlib.sha1(b'blob ' + str(len(raw)).encode() + b'\0' + raw).hexdigest()
+                  if blob not in IMPORT_CACHE:
+                      IMPORT_CACHE[blob] = imports(raw.decode())
+                  direct_imports = IMPORT_CACHE[blob]
+                  records[module] = {
+                      'owner': store.owner, 'revision': store.ref, 'path': path,
+                      'git_blob': blob,
+                      'sha256': hashlib.sha256(raw).hexdigest(), 'bytes': len(raw), 'imports': direct_imports,
+                  }
+                  for dep in direct_imports:
+                      if dep not in parent:
+                          parent[dep] = module
+                      queue.append(dep)
+              return records, sdk, parent
+
+          SCHEMA = 'pr256-same-packet-bounded-source-policy-v1'
+          ABI = '46bc52e7df9951794fac271d46a5013a'
+          ADAPTER = 'JainFirst.Unconditional.RelativeContinuationFredholm.UniversalPacketAttachment'
+          AUDIT = ADAPTER + 'Audit'
+          EXTRA11 = frozenset([
+              'JainFirst.Pairwise.NativeRelativeContinuationDensity',
+              'JainFirst.Pairwise.NativeRelativeContinuationMovingRelativeGeometry',
+              'JainFirst.Pairwise.NativeRelativeContinuationMovingRelativeSupport',
+              'JainFirst.Pairwise.NativeRelativeContinuationTranslatedDensity',
+              'JainFirst.Unconditional.RelativeContinuationUniversal.Actual',
+              'JainFirst.Unconditional.RelativeContinuationUniversal.GeometricFredholm',
+              'JainFirst.Unconditional.RelativeContinuationUniversal.ParameterDerivative',
+              'JainFirst.Unconditional.RelativeContinuationUniversal.RetainedCoefficients',
+              'JainFirst.Unconditional.RelativeContinuationUniversal.Section',
+              'JainFirst.Unconditional.RelativeContinuationUniversal.Surjectivity',
+              'JainFirst.Unconditional.RelativeContinuationUniversal.TranslatedDirections',
+          ])
+
+
+          def names_digest(names):
+              return hashlib.sha256(('\n'.join(names) + '\n').encode()).hexdigest()
+
+
+          def need(condition, message):
+              if not condition:
+                  raise ValueError(message)
+
+
+          def digest(path):
+              with path.open('rb') as stream:
+                  return hashlib.file_digest(stream, 'sha256').hexdigest()
+
+
+          def command(args, cwd):
+              return subprocess.check_output(args, cwd=cwd, text=True).strip()
+
+
+          def build_policy(repo, proof, spec):
+              """Derive full input data from the immutable proof/package Git objects.
+
+              No large opaque control payload or mutable remote data is executed. Fixed
+              name-set digests below reject all project/package/SDK scope expansion except
+              the exact adapter/audit and11 enumerated existing project inputs.
+              """
+              need(re.fullmatch('[a-f0-9]{40}', proof) is not None, 'Full immutable proof required')
+              roots = spec['roots'] + spec['audits']
+              need(len(roots) == 45 and len(set(roots)) == 45, 'Expected exactly45 owned roots')
+              stores = []
+              try:
+                  project = Store(repo, proof, 'project'); stores.append(project)
+                  lock = json.loads(project.read('lake-manifest.json'))
+                  packages = []
+                  for package in lock['packages']:
+                      need(package['type'] == 'git' and package['subDir'] is None, 'Unreviewed package resolution')
+                      store = Store(repo / '.lake/packages' / package['name'], package['rev'], package['name'])
+                      packages.append(store); stores.append(store)
+                  records, sdk, _ = closure(project, packages, roots)
+                  projects = {module:record for module,record in records.items() if record['owner'] == 'project'}
+                  pkg = {module:record for module,record in records.items() if record['owner'] != 'project'}
+                  warm = (set(projects) - set(roots) - EXTRA11) | set(pkg)
+                  for module, record in pkg.items():
+                      need(set(record['imports']) <= warm | sdk, 'Package boundary imports a rebuildable/unclassified input: ' + module)
+                  return {
+                      'schema': SCHEMA, 'source_tree_anchor': proof,
+                      'original_implementation_roots':spec['roots'][:37], 'original_audit_roots':spec['audits'][:6],
+                      'cache_abi':ABI,
+                      'project_sources':{module:{key:record[key] for key in ['path','git_blob','sha256','imports']} for module,record in projects.items()},
+                      'package_modules':sorted(pkg), 'package_pins':lock['packages'], 'SDK_frontier':sorted(sdk),
+                      'bounded_existing_project_rebuild':sorted(EXTRA11), 'cached_coverage_of_extra11_claimed':False,
+                      'must_be_warm_project':sorted(set(projects) - set(roots) - EXTRA11),
+                  }
+              finally:
+                  for store in stores:
+                      store.close()
+
+
+          def validate_policy(spec, policy=None):
+              policy = spec['bounded_validation'] if policy is None else policy
+              need(policy['schema'] == SCHEMA, 'Unreviewed source-policy schema')
+              owned = spec['roots'] + spec['audits']
+              need(len(spec['roots']) == 38 and len(spec['audits']) == 7 and len(set(owned)) == 45, 'Expected exactly45 fresh/7audit roots')
+              need(spec['roots'][:37] == policy['original_implementation_roots'], 'Original37 implementation roots changed')
+              need(spec['audits'][:6] == policy['original_audit_roots'], 'Original6 audit roots changed')
+              need(names_digest(spec['roots'][:37] + spec['audits'][:6]) == 'd111990f58971be832bc630785794314e8ea4e61bdd764c2ce19e3dd025009b6', 'Original43 names/order changed')
+              need(spec['roots'][37:] == [ADAPTER] and spec['audits'][6:] == [AUDIT], 'Only the reviewed adapter+audit may extend fresh scope')
+              need(spec['action'] == 'continuation-analysis--parameter-fredholm', 'Wrong original action')
+              owned, extra = set(owned), set(policy['bounded_existing_project_rebuild'])
+              need(extra == EXTRA11 and not extra & owned, 'Expected the exact disjoint11 existing project dependency roots')
+              projects, packages = policy['project_sources'], policy['package_modules']
+              need(len(projects) == 3168 and len(packages) == 8018, 'Unexpected source-closure cardinality')
+              need(names_digest(sorted(set(projects) - extra - {ADAPTER, AUDIT})) == '8bb05cf8bbb171c5fa46cb32b142bc63735feb79d94503d40694c2f7bd62f6bd', 'Original project module set changed')
+              need(names_digest(sorted(packages)) == 'e950d0367ca2a101e59f8d735afb710d1187804f2837a2851f1437a82c509fe6', 'Package source frontier changed')
+              need(set(projects) == owned | extra | set(policy['must_be_warm_project']), 'Unclassified project source')
+              need(len(policy['SDK_frontier']) == 34, 'SDK frontier changed')
+              need(names_digest(sorted(policy['SDK_frontier'])) == 'ee88a5794f8631c033e1c9a9a93b099a90ee8a4b93aa84d5eff19f1aacaebb2a', 'SDK source frontier changed')
+              warm = set(policy['must_be_warm_project']) | set(packages)
+              need(not warm & (owned | extra), 'Allowed rebuild leaked into must-warm boundary')
+              sdk = set(policy['SDK_frontier'])
+              # This closure property makes a successful no-build probe remain valid
+              # while only the disjoint owned+11 targets subsequently change outputs.
+              for module, record in projects.items():
+                  need(record['path'] == module.replace('.', '/') + '.lean', 'Bad project source path')
+                  need(set(record['imports']) <= set(projects) | set(packages) | sdk, 'Unexpected project import')
+                  if module in warm:
+                      need(set(record['imports']) <= warm | sdk, 'Inherited boundary depends on a permitted rebuild: ' + module)
+              need(len(policy['package_pins']) == 10, 'Package set changed')
+              pins_digest = hashlib.sha256(json.dumps({entry['name']:entry['rev'] for entry in policy['package_pins']}, sort_keys=True, separators=(',', ':')).encode()).hexdigest()
+              need(pins_digest == '059cdb18c3c2f3a775682be75bcc4d211e69cc8d1cf5b2679740c8d5a3eb56cb', 'Package revisions changed')
+              need(policy['cache_abi'] == ABI, 'Cache ABI differs')
+              need(policy['cached_coverage_of_extra11_claimed'] is False, 'Do not claim unverified donor coverage')
+              return policy, sorted(warm)
+
+
+          def verify_sources(repo, policy):
+              records = {}
+              for module, entry in policy['project_sources'].items():
+                  relative = Path(entry['path'])
+                  need(not relative.is_absolute() and '..' not in relative.parts, 'Unsafe source path')
+                  path = repo / relative
+                  need(path.is_file() and not path.is_symlink() and path.resolve().is_relative_to(repo), 'Missing/nonregular project source')
+                  actual = digest(path)
+                  need(actual == entry['sha256'], 'Project source changed: ' + module)
+                  records[module] = actual
+              pins = {}
+              for entry in policy['package_pins']:
+                  path = repo / '.lake/packages' / entry['name']
+                  need(path.is_dir(), 'Missing pinned package')
+                  rev = command(['git', '--no-optional-locks', '-c', 'core.fsmonitor=false', 'rev-parse', 'HEAD'], path)
+                  need(rev == entry['rev'], 'Package revision differs: ' + entry['name'])
+                  result = subprocess.run(['git', '--no-optional-locks', '-c', 'core.fsmonitor=false', 'diff', '--quiet', entry['rev'], '--', '.'], cwd=path)
+                  need(result.returncode == 0, 'Tracked package source changed: ' + entry['name'])
+                  pins[entry['name']] = rev
+              return records, pins
+
+
+          def probe_command(targets):
+              # --wfail is deliberately absent here. Plain no-build refuses required
+              # rebuilding with exit3 independently of the warning failure threshold.
+              return ['lake', '--no-ansi', '--no-build', '--rehash', 'build', *('+' + module + ':olean' for module in targets)]
+
+
+          def main():
+              parser = argparse.ArgumentParser(description=__doc__)
+              parser.add_argument('mode', choices=['preflight', 'postcheck'])
+              parser.add_argument('manifest', type=Path)
+              parser.add_argument('--proof', required=True)
+              args = parser.parse_args()
+              repo = Path.cwd().resolve()
+              output = repo / '.lean-ci/bounded-preflight'
+              output.mkdir(parents=True, exist_ok=True)
+              receipt = {'schema': SCHEMA, 'mode': args.mode, 'status': 'refused-or-incomplete',
+                         'interpretation': 'Source/warm-boundary control only; no mathematical acceptance',
+                         'extra11_are_explicit_bounded_project_rebuild_inputs': True,
+                         'cached_coverage_of_extra11_claimed': False}
+              try:
+                  spec = json.loads(args.manifest.read_text())
+                  policy = build_policy(repo, args.proof, spec)
+                  policy, targets = validate_policy(spec, policy)
+                  policy_raw = (json.dumps(policy, indent=2, sort_keys=True) + '\n').encode()
+                  receipt['source_policy_sha256'] = hashlib.sha256(policy_raw).hexdigest()
+                  if args.mode == 'preflight':
+                      (output / 'source-policy.json').write_bytes(policy_raw)
+                  receipt['manifest_sha256'] = digest(args.manifest)
+                  receipt['source_commit'] = command(['git', 'rev-parse', 'HEAD'], repo)
+                  need(receipt['source_commit'] == os.environ['GITHUB_SHA'], 'Current controller HEAD differs')
+                  need(command(['git', 'rev-parse', 'HEAD^'], repo) == args.proof, 'Wrong immutable proof parent')
+                  receipt['proof_parent'] = args.proof
+                  before, pins = verify_sources(repo, policy)
+                  receipt.update(project_sources=len(before), package_pins=pins, must_warm_targets=len(targets),
+                                 must_warm_targets_sha256=hashlib.sha256(('\n'.join(targets) + '\n').encode()).hexdigest())
+                  if args.mode == 'preflight':
+                      argv = probe_command(targets)
+                      environment = os.environ.copy()
+                      environment.update(LAKE_ARTIFACT_CACHE='true', LAKE_RESTORE_ARTIFACTS='true',
+                                         LAKE_CACHE_DIR=str(repo / '.lean-ci/cache' / ABI))
+                      receipt['official_compiler_githash'] = command(['lean', '--githash'], repo)
+                      receipt['official_compiler_prefix'] = command(['lean', '--print-prefix'], repo)
+                      need(environment.get('LEAN_GITHASH') in (None, receipt['official_compiler_githash']), 'Conflicting externally supplied compiler trace identity')
+                      size = sum(len(x.encode()) + 1 for x in argv) + sum(len(k.encode()) + len(v.encode()) + 2 for k, v in environment.items())
+                      need(size < os.sysconf('SC_ARG_MAX') // 2, 'Probe argv/environment exceeds conservative bound; do not silently split or broaden the probe')
+                      receipt['command'] = argv
+                      receipt['warning_policy'] = 'No --wfail for inherited probe; original ci.py incremental and owned warningAsError remain unchanged'
+                      log = output / 'no-build.log'
+                      with log.open('wb') as stream:
+                          result = subprocess.run(argv, cwd=repo, env=environment, stdout=stream, stderr=subprocess.STDOUT, timeout=14 * 60)
+                      receipt['exit_code'] = result.returncode
+                      receipt['log_sha256'] = digest(log)
+                      need(result.returncode == 0, 'Inherited input is cold/outdated or probe failed; stop before ci.py build. Exit3 means required rebuild. Do not waive or fetch another donor automatically.')
+                      after, after_pins = verify_sources(repo, policy)
+                      need(before == after and pins == after_pins, 'Inputs changed during no-build probe')
+                      receipt['status'] = 'closed-inherited-boundary-up-to-date-no-proof-build-performed'
+                  else:
+                      prior = json.loads((output / 'preflight.json').read_text())
+                      need(prior['status'] == 'closed-inherited-boundary-up-to-date-no-proof-build-performed', 'No successful prior preflight')
+                      need(prior['source_commit'] == receipt['source_commit'] and prior['manifest_sha256'] == receipt['manifest_sha256'] and prior['source_policy_sha256'] == receipt['source_policy_sha256'], 'Preflight binding differs')
+                      receipt['status'] = 'full-project-source-and-package-pins-stable-after-build'
+              except Exception as error:
+                  receipt['error_type'] = type(error).__name__
+                  receipt['error'] = str(error)
+                  raise
+              finally:
+                  (output / (args.mode + '.json')).write_text(json.dumps(receipt, indent=2, sort_keys=True) + '\n')
+
+
+          if __name__ == '__main__':
+              main()
+          PY
+      - name: Upload the complete inherited-boundary receipts
+        if: always() && steps.bounded-preflight.outcome != 'skipped'
+        uses: actions/upload-artifact@v4
+        with:
+          name: pr256-same-packet-boundary-final-${{ github.run_attempt }}
+          path: .lean-ci/bounded-preflight/
+          compression-level: 6
+          retention-days: 14
+          if-no-files-found: error
+      - name: Collect bounded current receipts, errors, and warnings
+        id: current-diagnostics
+        if: always() && steps.plan.outcome == 'success'
+        env:
+          BUILD_OUTCOME: ${{ steps.build.outcome }}
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, os, re, shutil
+          from pathlib import Path
+          
+          state = Path(".lean-ci")
+          output = state / "current-readable"
+          output.mkdir(exist_ok=True)
+          assert (state / "plan.json").stat().st_size <= 2 * 1024**2
+          assert (state / "source-identity.json").stat().st_size <= 2 * 1024**2
+          plan = json.loads((state / "plan.json").read_text())
+          head = os.environ["GITHUB_SHA"]
+          assert plan["source_commit"] == head
+          assert json.loads((state / "source-identity.json").read_text())["source_commit"] == head
+          candidates = []
+          for path in (state / "runs").glob("*/plan.json"):
+              value = json.loads(path.read_text())
+              if value.get("source_commit") == head and value.get("roots") == plan["roots"]:
+                  assert value == plan
+                  candidates.append(path.parent)
+          assert len(candidates) <= 1, "Ambiguous current-run diagnostic source"
+          shutil.copyfile(state / "plan.json", output / "requested-plan.json")
+          shutil.copyfile(state / "source-identity.json", output / "source-identity.json")
+          report = {"schema": "jain-current-diagnostics-23c584-v1",
+              "source_commit": head, "github_run_id": os.environ["GITHUB_RUN_ID"],
+              "github_run_attempt": os.environ["GITHUB_RUN_ATTEMPT"],
+              "build_step_outcome": os.environ["BUILD_OUTCOME"],
+              "acceptance": "diagnostic progress only; complete fresh receipts and independent review remain required",
+              "current_run": candidates[0].name if candidates else None,
+              "diagnostics": [], "logs": [], "diagnostics_seen": 0, "capture_truncated": False,
+              "oversized_receipts": [], "receipt_copy_complete": True}
+          if candidates:
+              run = candidates[0]
+              for name in ["plan.json", "summary.json", "strict-results.json", "strict-inherited.json"]:
+                  path = run / name
+                  if path.is_file():
+                      if name in ["plan.json", "summary.json"]:
+                          assert path.stat().st_size <= 2 * 1024**2, ("Oversized binding receipt", name)
+                          if name == "summary.json":
+                              assert json.loads(path.read_text())["plan"] == plan
+                      if path.stat().st_size > 16 * 1024**2:
+                          with path.open("rb") as source:
+                              digest = hashlib.file_digest(source, "sha256").hexdigest()
+                          report["oversized_receipts"].append({
+                              "path": name, "bytes": path.stat().st_size, "sha256": digest,
+                              "location": "complete receipt retained in the standard checkpoint"})
+                          report["receipt_copy_complete"] = False
+                          continue
+                      shutil.copyfile(path, output / name)
+              captured = 0
+              for log in sorted((run / "logs").glob("*.log")):
+                  sha, size, number, following, current = hashlib.sha256(), 0, 0, 0, None
+                  with log.open("rb") as source:
+                      while True:
+                          raw = source.readline(65536)
+                          if not raw:
+                              break
+                          sha.update(raw)
+                          size += len(raw)
+                          number += 1
+                          line = raw.decode("utf-8", errors="replace")
+                          diagnostic = re.search(r"(?:^|\s)(error|warning):", line)
+                          if diagnostic:
+                              report["diagnostics_seen"] += 1
+                              if captured < 512 * 1024 and len(report["diagnostics"]) < 512:
+                                  current = {"log": log.name, "line_or_chunk": number,
+                                      "severity": diagnostic.group(1), "context": [], "truncated": False}
+                                  report["diagnostics"].append(current)
+                                  following = 17
+                              else:
+                                  report["capture_truncated"] = True
+                                  current, following = None, 0
+                          if following and current is not None:
+                              if line.startswith("trace: .> LEAN_PATH="):
+                                  following = 0
+                                  continue
+                              piece = line[:4096]
+                              encoded = len(piece.encode())
+                              if captured + encoded <= 512 * 1024:
+                                  current["context"].append(piece)
+                                  captured += encoded
+                              else:
+                                  report["capture_truncated"] = True
+                              current["truncated"] = current["truncated"] or len(line) > 4096
+                              following -= 1
+                  report["logs"].append({"path": log.name, "bytes": size, "sha256": sha.hexdigest()})
+          report["diagnostic_packet_status"] = ("bounded-current-receipts" if report["receipt_copy_complete"]
+              else "incomplete-bounded-current-receipts")
+          report["files_sha256"] = {
+              path.name: {"bytes": path.stat().st_size, "sha256": hashlib.sha256(path.read_bytes()).hexdigest()}
+              for path in output.iterdir() if path.is_file()}
+          (output / "diagnostics.json").write_text(json.dumps(report, indent=2) + "\n")
+          print("CURRENT_FREDHOLM_DIAGNOSTICS " + json.dumps(
+              {key: value for key, value in report.items() if key not in ["diagnostics", "files_sha256", "logs"]},
+              sort_keys=True))
+          for record in report["diagnostics"][:12]:
+              print("CURRENT_DIAGNOSTIC_HEAD " + "".join(record["context"][:4])[:2048])
+          
+          PY
+      - name: Preserve complete current owned stdout and raw receipts
+        id: owned-readable
+        if: always() && steps.plan.outcome == 'success'
+        env:
+          BUILD_OUTCOME: ${{ steps.build.outcome }}
+        run: |
+          python3 - ci/lean/contributions/relative-parameter-fredholm-same-packet-20261211.json --proof 11a4b0c44ba38ada09f101cf0ef44fc33e3836d3 <<'PY'
+          #!/usr/bin/env python3
+          """Copy exact current owned stdout/receipts and six owned native facets.
+
+          Only current passed owned facets are copied; no inherited/cache outputs enter.
+          Oversized/missing outputs are never silently truncated. A successful build
+          without the complete owned packet fails this step.
+          Independent actual-type/body/origin and mechanical acceptance remain required.
+          """
+          import argparse
+          import hashlib
+          import json
+          import os
+          import re
+          import shutil
+          from pathlib import Path, PurePosixPath
+
+          META_LIMIT = 32 * 1024**2
+          LOG_LIMIT = 16 * 1024**2
+          NATIVE_LIMIT = 64 * 1024**2
+          TOTAL_LIMIT = 512 * 1024**2
+          FACETS = ('.olean','.olean.private','.olean.server','.ilean','.ir','.ir.sig')
+          MANDATORY_RECEIPTS = ('requested-plan.json','source-identity.json','originals/plan.json',
+                                'originals/summary.json','originals/strict-results.json','originals/strict-inherited.json')
+
+
+          def need(condition, message):
+              if not condition:
+                  raise ValueError(message)
+
+
+          def digest(path):
+              with path.open('rb') as stream:
+                  return hashlib.file_digest(stream, 'sha256').hexdigest()
+
+
+          def main():
+              parser = argparse.ArgumentParser(description=__doc__)
+              parser.add_argument('manifest', type=Path)
+              parser.add_argument('--proof', required=True)
+              args = parser.parse_args()
+              state = Path('.lean-ci')
+              output = state / 'complete-owned-readable'
+              output.mkdir(parents=True, exist_ok=False)
+              copied = 0
+              report = {
+                  'schema':'pr256-complete-owned-stdout-v1',
+                  'status':'unavailable-or-incomplete',
+                  'acceptance':'Exact compiler stdout and raw receipts only; independent mechanical/original-contract review still required',
+                  'producer':{key:os.environ.get(key) for key in ['GITHUB_REPOSITORY','GITHUB_RUN_ID','GITHUB_RUN_ATTEMPT','GITHUB_SHA','GITHUB_WORKFLOW_SHA','GITHUB_EVENT_NAME','GITHUB_JOB']},
+                  'proof_parent':args.proof,'build_outcome':os.environ.get('BUILD_OUTCOME'),
+                  'complete_for_actual_owned_log_review':False,
+                  'mandatory_raw_receipts_complete':False,
+                  'complete_for_owned_native_rehash':False,
+                  'files':{},'owned_logs':[],'owned_native':[],'unavailable_or_oversized':[],
+                  'limits':{'per_metadata_bytes':META_LIMIT,'per_log_bytes':LOG_LIMIT,'per_native_file_bytes':NATIVE_LIMIT,'total_packet_bytes':TOTAL_LIMIT},
+                  'source_or_receipt_rewrites':False,'borrowed_cache_package_or_SDK_facets_copied':False,
+              }
+              def preserve(source, destination, limit, expected_sha=None):
+                  nonlocal copied
+                  need(source.is_file() and not source.is_symlink(),'Missing/nonregular original '+str(source))
+                  size = source.stat().st_size
+                  entry = {'original':str(source),'bytes':size,'sha256':digest(source),'copied':False}
+                  if expected_sha is not None:
+                      need(entry['sha256']==expected_sha,'Physical owned output differs from current strict receipt')
+                  report['files'][destination]=entry
+                  if size > limit or copied + size > TOTAL_LIMIT:
+                      report['unavailable_or_oversized'].append(entry | {'reason':'bounded-copy-limit; complete original remains in standard checkpoint'})
+                      return False
+                  target = output / destination
+                  target.parent.mkdir(parents=True,exist_ok=True)
+                  shutil.copyfile(source,target)
+                  need(target.stat().st_size == size and digest(target) == entry['sha256'],'Original changed during copy')
+                  entry['copied']=True;copied+=size
+                  return True
+              try:
+                  head = os.environ['GITHUB_SHA']
+                  spec = json.loads(args.manifest.read_text())
+                  roots, audits = sorted(spec['roots']+spec['audits']),spec['audits']
+                  need(len(roots)==len(set(roots))==45 and len(audits)==7,'Wrong45/7 capture scope')
+                  need(all(re.fullmatch(r'JainFirst(?:\.[A-Za-z_][A-Za-z_0-9]*)*',module) for module in roots),'Unsafe owned module name')
+                  plan = json.loads((state/'plan.json').read_text())
+                  identity = json.loads((state/'source-identity.json').read_text())
+                  need(plan['source_commit']==identity['source_commit']==head and identity['proof_commit']==args.proof,'Wrong current source/controller binding')
+                  need(plan['roots']==roots and plan['audits']==audits,'Requested/current owned scope differs')
+                  preserve(state/'plan.json','requested-plan.json',META_LIMIT)
+                  preserve(state/'source-identity.json','source-identity.json',META_LIMIT)
+                  candidates=[]
+                  for path in (state/'runs').glob('*/plan.json'):
+                      need(path.stat().st_size<=META_LIMIT,'Oversized run-plan candidate')
+                      value=json.loads(path.read_text())
+                      if value.get('source_commit')==head and value.get('roots')==roots:
+                          need(value==plan,'Current run plan differs')
+                          candidates.append(path.parent)
+                  need(len(candidates)<=1,'Ambiguous current run')
+                  if not candidates:
+                      report['status']='unavailable-current-build-did-not-create-a-run'
+                  else:
+                      run=candidates[0]
+                      report['current_run']=run.name
+                      preserve(run/'plan.json','originals/plan.json',META_LIMIT)
+                      summary_path=run/'summary.json'
+                      if summary_path.exists():
+                          need(summary_path.stat().st_size<=META_LIMIT,'Oversized summary')
+                          summary=json.loads(summary_path.read_text())
+                          need(summary['plan']==plan,'Summary plan mismatch')
+                          preserve(summary_path,'originals/summary.json',META_LIMIT)
+                      strict=run/'strict-results.json'
+                      if not strict.exists():
+                          report['status']='unavailable-fresh-gate-not-reached'
+                      else:
+                          need(strict.stat().st_size<=META_LIMIT,'Strict receipt exceeds readable parser/copy bound; no partial success evidence')
+                          records=json.loads(strict.read_text())
+                          need(records['audits']==audits,'Wrong strict audit set')
+                          rows=records['records']
+                          need(len({row['module'] for row in rows})==len(rows) and {row['module'] for row in rows}<=set(roots),'Unexpected/duplicate strict roots')
+                          preserve(strict,'originals/strict-results.json',META_LIMIT)
+                          inherited=run/'strict-inherited.json'
+                          if inherited.exists():
+                              preserve(inherited,'originals/strict-inherited.json',META_LIMIT)
+                          passed=set()
+                          native_passed=set()
+                          for row in rows:
+                              module=row['module'];path=run/'logs'/(module+'.log')
+                              entry={'module':module,'strict_status':row['status'],'audit':module in audits,'complete_log_copied':False}
+                              report['owned_logs'].append(entry)
+                              if not path.exists():
+                                  report['unavailable_or_oversized'].append({'module':module,'reason':'no fresh leaf log; blocked/unreached root is not acceptance'})
+                                  continue
+                              need(row.get('source_sha256')==plan['source_sha256'][module],'Wrong strict source hash')
+                              actual=digest(path)
+                              need(row.get('log_sha256')==actual,'Fresh leaf log differs from raw strict receipt')
+                              entry.update(log_sha256=actual,source_sha256=row['source_sha256'],bytes=path.stat().st_size)
+                              entry['complete_log_copied']=preserve(path,'originals/logs/'+path.name,LOG_LIMIT)
+                              if row['status']=='passed' and row.get('exit_code')==0 and row.get('inputs_stable') is True and entry['complete_log_copied']:
+                                  passed.add(module)
+                                  stem='strict/'+module.replace('.','/')
+                                  expected_paths={stem+suffix for suffix in FACETS}
+                                  outputs=row.get('outputs_sha256',{})
+                                  need(set(outputs)==expected_paths,'Passed root lacks exactly its six owned facets: '+module)
+                                  complete=True
+                                  for relative,wanted in sorted(outputs.items()):
+                                      path=PurePosixPath(relative)
+                                      need(not path.is_absolute() and '..' not in path.parts and '\\' not in relative and path.as_posix()==relative,'Unsafe owned output path')
+                                      source=run.joinpath(*path.parts)
+                                      cursor=run
+                                      for component in path.parts:
+                                          cursor=cursor/component
+                                          need(not cursor.is_symlink(),'Owned native output path contains a symlink')
+                                      need(source.resolve().is_relative_to(run.resolve()),'Owned output escaped current strict run')
+                                      copied_ok=preserve(source,'originals/'+relative,NATIVE_LIMIT,expected_sha=wanted)
+                                      report['owned_native'].append({'module':module,'path':relative,'sha256':wanted,'complete_copy':copied_ok})
+                                      complete=complete and copied_ok
+                                  if complete:native_passed.add(module)
+                          driver=run/'logs/fresh-driver.log'
+                          driver_ok=preserve(driver,'originals/logs/fresh-driver.log',LOG_LIMIT) if driver.exists() else False
+                          report['mandatory_raw_receipts_complete']=all(report['files'].get(name,{}).get('copied') is True for name in MANDATORY_RECEIPTS)
+                          report['complete_for_actual_owned_log_review']=(passed==set(roots) and driver_ok and not report['unavailable_or_oversized'] and report['mandatory_raw_receipts_complete'])
+                          report['complete_for_owned_native_rehash']=native_passed==set(roots) and len(report['owned_native'])==270 and not report['unavailable_or_oversized']
+                          report['status']='complete-all45-owned-logs-7audits-270native-facets' if report['complete_for_actual_owned_log_review'] and report['complete_for_owned_native_rehash'] else 'incomplete-current-fresh-logs-receipts-or-native-facets'
+                  report['copied_bytes']=copied
+                  if report['build_outcome']=='success':
+                      need(report['complete_for_actual_owned_log_review'] and report['complete_for_owned_native_rehash'],'Compiler succeeded but owned packet is incomplete; do not infer acceptance from truncated/missing stdout or facets')
+              except Exception as error:
+                  report['error_type']=type(error).__name__;report['error']=str(error)
+                  raise
+              finally:
+                  report['copied_bytes']=copied
+                  report['missing_mandatory_receipts']=[name for name in MANDATORY_RECEIPTS if report['files'].get(name,{}).get('copied') is not True]
+                  (output/'binding.json').write_text(json.dumps(report,indent=2,sort_keys=True)+'\n')
+                  print(json.dumps({key:report.get(key) for key in ['schema','status','current_run','build_outcome','complete_for_actual_owned_log_review','complete_for_owned_native_rehash','copied_bytes','error']}))
+
+
+          if __name__=='__main__':
+              main()
+          PY
+      - name: Upload complete current owned logs before checkpoint packaging
+        if: always() && steps.owned-readable.outcome != 'skipped'
+        uses: actions/upload-artifact@v4
+        with:
+          name: pr256-complete-owned-45-${{ github.run_attempt }}
+          path: .lean-ci/complete-owned-readable/
+          compression-level: 6
+          retention-days: 14
+          if-no-files-found: error
+      - name: Upload current diagnostic receipts before checkpoint packaging
+        if: always() && steps.current-diagnostics.outcome == 'success'
+        uses: actions/upload-artifact@v4
+        with:
+          name: relative-parameter-fredholm-current-diagnostics-23c584-${{ github.run_attempt }}
+          path: .lean-ci/current-readable/
+          compression-level: 6
+          retention-days: 14
+          if-no-files-found: error
+      - name: Preserve incremental progress, including failed builds
+        if: always() && steps.cache-key.outcome == 'success' && steps.plan.outputs.has-roots == 'true' && steps.bounded-preflight.outcome == 'success' && steps.build.outcome != 'skipped'
+        uses: actions/cache/save@v4
+        with:
+          path: .lean-ci/cache
+          key: lean-v1-${{ steps.cache-key.outputs.key }}-${{ github.sha }}-${{ github.run_attempt }}
+      - name: Package a portable checkpoint and complete logs
+        if: always() && steps.cache-key.outcome == 'success' && steps.plan.outputs.has-roots == 'true' && steps.bounded-preflight.outcome == 'success' && steps.build.outcome != 'skipped'
+        run: |
+          python3 tools/lean/ci.py pack .lean-ci/checkpoint.tar.gz
+          cd .lean-ci
+          sha256sum checkpoint.tar.gz > checkpoint.sha256
+      - name: Upload checkpoint
+        if: always() && steps.cache-key.outcome == 'success' && steps.plan.outputs.has-roots == 'true' && steps.bounded-preflight.outcome == 'success' && steps.build.outcome != 'skipped'
+        uses: actions/upload-artifact@v4
+        with:
+          name: lean-checkpoint-${{ github.run_attempt }}
+          path: |
+            .lean-ci/checkpoint.tar.gz
+            .lean-ci/checkpoint.sha256
+          compression-level: 0
+          retention-days: 14
+          if-no-files-found: error
+
